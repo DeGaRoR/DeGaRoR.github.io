@@ -9,10 +9,9 @@
 //                          serve it with tools/_serve.js, not file://)
 // Ordering authority for core concatenation is MANIFEST.core below.
 const fs = require('fs');
-const os = require('os');
 const path = require('path');
 const crypto = require('crypto');
-const { spawnSync } = require('child_process');
+const vm = require('vm');
 
 const ROOT = path.join(__dirname, '..');
 const CORE_DIR = path.join(ROOT, 'src', 'core');
@@ -87,7 +86,6 @@ const MANIFEST = {
     // accelerate-stop reject, trike rotation, taxi-back with a U-turn, a
     // published status). Generated builds fly it; 41_ stays for A/B.
     '43_pilot.js',
-    '44_machine_sheet.js',     // P0.4 (PILOT-ROADMAP): the one sheet the pilot reads the aeroplane from
     '44_machine_sheet.js',     // P0.4 (PILOT-ROADMAP): the one sheet the pilot reads the aeroplane from
     '50_model_codec.js',
     '51_prop_codec.js',
@@ -408,13 +406,16 @@ const MANIFEST = {
 const read = f => fs.readFileSync(f, 'utf8');
 const sha = s => crypto.createHash('sha256').update(s).digest('hex').slice(0, 16);
 
+// IN-PROCESS (2026-09-14, the gate rationalization): this used to write each
+// part to a temp file and spawn `node --check` on it - 151 spawns at ~350 ms
+// each, 45-50 s of every battery before the first gate ran. vm.Script runs the
+// same V8 parse without executing anything; it is stricter in exactly the way
+// a <script> body needs (a top-level `import`/`export`/`await`/`return` is a
+// syntax error here where --check may re-read the file as CommonJS or ESM).
 function syntaxCheck(label, code) {
-  const tmp = path.join(os.tmpdir(), `flydiy_check_${process.pid}_${label.replace(/[^\w.-]/g, '_')}.js`);
-  fs.writeFileSync(tmp, code);
-  const r = spawnSync(process.execPath, ['--check', tmp], { encoding: 'utf8' });
-  fs.unlinkSync(tmp);
-  if (r.status !== 0) {
-    console.error(`SYNTAX FAIL in ${label}:\n${r.stderr}`);
+  try { new vm.Script(code, { filename: label }); }
+  catch (e) {
+    console.error(`SYNTAX FAIL in ${label}:\n${(e.stack || String(e)).split('\n').slice(0, 5).join('\n')}`);
     process.exit(1);
   }
 }
@@ -552,10 +553,10 @@ function buildViewer(coreBody) {
     return Promise.all([get(T + '.json', 'json'), get(T + '.topo').then(u8), get(T + '.bin').then(gz),
                         get(G + '.json', 'json'), get(G + '.u8').then(u8), opt(G + '.canopy.u8'),
                         opt(G + '.coast.u8'), opt(G + '.albedo.rgb'), opt(G + '.tint.rgb'), opt(G + '.ori1.u8'), opt(G + '.ndvi.u8'),
-                        opt(G + '.lake.u8'), opt(G + '.ttype.u8'), opt(G + '.lakemask.u8'),
+                        opt(G + '.lake.u8'), opt(G + '.ttype.u8'), get(G + '.lakes.json', 'json').then(null, function () { return null; }),
                         get(F + '.json', 'json').then(null, function () { return null; }), opt(F + '.topo'), opt(F + '.bin').then(function (b) { return b ? gz(b.buffer) : null; })])
       .then(function (r) { window.ISLAND_BOOT = { id: name, header: r[0], topo: r[1], payload: r[2],
-        grid: { meta: r[3], cover: r[4], canopy: r[5], coast: r[6], albedo: r[7], tint: r[8], ori1: r[9], ndvi: r[10], lake: r[11], ttype: r[12], lakemask: r[13] },
+        grid: { meta: r[3], cover: r[4], canopy: r[5], coast: r[6], albedo: r[7], tint: r[8], ori1: r[9], ndvi: r[10], lake: r[11], ttype: r[12], lakes: r[13] },
         far: (r[14] && r[15] && r[16]) ? { header: r[14], topo: r[15], payload: r[16] } : null,
         hydro: new URLSearchParams(location.search).get('hydro') || 'map' }; });
   });
@@ -603,8 +604,11 @@ window.FLYDIY_BOOT.then(function () {
   // ...and the loading screen's markers: one line after the vendor and one
   // after the core, so the phase line moves while the 7 MB of scripts parse
   const MARK = id => `<script>window.BOOT&&BOOT.phase('${id}','${id === 'vendor' ? 'reading the renderer' : 'reading the model'}')</script>`;
+  // the core's sha (LOADING S2): a cache of something the physics computed
+  // (the shakedown) is only valid for the core that computed it
+  const CORE_SHA = `<script>window.FLYDIY_CORE_SHA='${sha(coreBody).slice(0, 12)}'</script>`;
   art = fill(art, 'VENDOR', `<script>\n${three}\n</script>\n<script>(function(){var cm=null;try{cm=localStorage.getItem('flydiy.cm');}catch(e){}if(cm==='0')THREE.ColorManagement.enabled=false;})();</script>\n${MARK('vendor')}`);
-  art = fill(art, 'CORE', `<script>\n${coreBody}</script>\n${MARK('core')}`);
+  art = fill(art, 'CORE', `<script>\n${coreBody}</script>\n${MARK('core')}\n${CORE_SHA}`);
   art = fill(art, 'MODELS', payloadRefs);
   // THE WORLD PACK'S PLACE (G386): after every viewer script the generators read and BEFORE app.js,
   // which makes the world - app.js is not the last viewer script (dev_panel.js is), so the refs go
@@ -663,7 +667,7 @@ window.FLYDIY_BOOT.then(function () {
     .join('\n'));
   dev = fill(dev, 'BODY', bodyDev);
   dev = fill(dev, 'VENDOR', DEV_LOADER);
-  dev = fill(dev, 'CORE', MANIFEST.core.map(f => dref(CORE_DIR, 'src/core', f)).join('\n'));
+  dev = fill(dev, 'CORE', MANIFEST.core.map(f => dref(CORE_DIR, 'src/core', f)).join('\n') + '\n' + CORE_SHA);
   dev = fill(dev, 'MODELS', payloadRefs.replace(/<script src=/g, '<script type="text/x-flydiy" src='));
   const devRender = V.scripts.slice(0, -1).map(f => dref(VIEW_DIR, 'src/viewer', f));
   devRender.splice(APP_AT, 0, MANIFEST.world.map(([d, f]) => dref(path.join(ROOT, d), d, f)).join('\n'));

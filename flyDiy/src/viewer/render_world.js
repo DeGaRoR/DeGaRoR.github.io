@@ -11,6 +11,7 @@ function buildWorldScene(scene, world, renderer, camera, shedDims) {
   let miniCanvas = null;              // W13 minimap underlay, baked with the outer ring
   let outerTexShared = null;          // W13.2: outer-ring texture, reused by strip patches
   let innerPatchShared = null;        // G386: the inner ring's material and uv law, for the premises' patch
+  let outerMatShared = null;          // G398.3: the outer ring's material (its canopy tint), for a premises' patch beyond the inner ring
   let groundApi = { on: () => false, get: () => ({}), set: () => ({}), modes: () => [] };   // G400: the island's live ground stack (set in the terrain block)
   const groundGeos = [];              // G387: the ring geometries, so a live premises edit can re-sample them
   let repaintStrips = () => {};       // v8: the premises' strip decals stood again after a live edit
@@ -528,14 +529,16 @@ function buildWorldScene(scene, world, renderer, camera, shedDims) {
   // first, so the fill's walk paid it on every one of a chunk's 12 544 grid
   // points; most points are not within 90 m of a woodland tree and never
   // reach it now. Same conjunction, same answer.
-  const forestHere = (x, z) => {
+  // `sc`: the caller's own classification of (x, z) when it has one (the
+  // colour bake, LOADING S2) - the classifier is 2.7 us and was asked twice
+  const forestHere = (x, z, sc) => {
     if (Math.abs(z) < 90 && x < 200 && x > -3400) return false;   // the corridor
     for (const e of treeEx) if ((x - e.x) * (x - e.x) + (z - e.z) * (z - e.z) < e.r2) return false;
     // THE WOODLAND GATE IS THE ANALYTIC WORLD'S (G400): on an island the map
     // says where the forest is, and the sparse collidable woodland (52/km2)
     // would have left the fill as 90 m blobs round single trees - it did
     if (!world.island && nearTree(x, z) < 0) return false;
-    if (world.surface(x, z) !== world.SURFACE.FOREST_FLOOR) return false;
+    if ((sc === undefined ? world.surface(x, z) : sc) !== world.SURFACE.FOREST_FLOOR) return false;
     const h = world.terrainH(x, z);
     return !(h < 1.5 || world.waterH(x, z) > h);
   };
@@ -572,7 +575,14 @@ function buildWorldScene(scene, world, renderer, camera, shedDims) {
     const c = new THREE.Color(), c2 = new THREE.Color();
     let _h = 0, _low = 0, _for = 0;
     const colorAt = (x, z) => {
-      const h = world.terrainH(x, z), e = 16;
+      // THE SLOPE STENCIL IS THE CLASSIFIER'S (LOADING S2, G407): +-8 m, not
+      // +-16, so the four taps are the same four the biome classifier takes
+      // for the same texel and the height memo answers them (20_world.js):
+      // nine height samples a texel became five. Measured: the colour bake
+      // was 3.7 s of the boot, and the taps were the cost, not the height.
+      // A finer stencil reads a hillside a shade rougher; the classifier,
+      // the far canopy mask and the tree placement are untouched.
+      const h = world.terrainH(x, z), e = 8;
       const slope = Math.min(1, Math.hypot(
         world.terrainH(x + e, z) - world.terrainH(x - e, z),
         world.terrainH(x, z + e) - world.terrainH(x, z - e)) / (2 * e) * 1.15);
@@ -598,7 +608,7 @@ function buildWorldScene(scene, world, renderer, camera, shedDims) {
       const sc = world.surface(x, z);
       // the forest floor's own colour, and the far tier's mask, only where
       // a forest IS (forestHere): the classifier alone painted the corridor
-      _for = (sc === world.SURFACE.FOREST_FLOOR && forestHere(x, z)) ? 1 : 0;
+      _for = (sc === world.SURFACE.FOREST_FLOOR && forestHere(x, z, sc)) ? 1 : 0;
       if (_for) c.lerp(c2.setHex(0x51602f), 0.42);
       else if (sc === world.SURFACE.SAND) c.lerp(c2.setHex(0xcfbe8a), 0.80);
       else if (sc === world.SURFACE.SCREE) c.lerp(c2.setHex(0x8f8570), 0.65);
@@ -1115,6 +1125,7 @@ function buildWorldScene(scene, world, renderer, camera, shedDims) {
       // under the inner ring's rim the leaves dip 1.5 m so the two never fight.
       const oMat = worldLambert({ map: outerTex });
       oMat.onBeforeCompile = islandGroundHook ? (sh => { canopyHook(sh); islandGroundHook(sh); }) : canopyHook;
+      outerMatShared = oMat;
       const FH = world.island.farHeader, N = FH.patch + 1, Pn = FH.patch;
       const groups = new Map();
       const leafIdx = []; for (let j = 0; j < Pn; j++) for (let i = 0; i < Pn; i++) { const a = j * N + i; leafIdx.push(a, a + N, a + 1, a + 1, a + N, a + N + 1); }
@@ -1153,6 +1164,7 @@ function buildWorldScene(scene, world, renderer, camera, shedDims) {
     } else { // outer ring: four coarse strips sharing one full-domain texture
       const oMat = worldLambert({ map: outerTex });
       oMat.onBeforeCompile = islandGroundHook ? (sh => { canopyHook(sh); islandGroundHook(sh); }) : canopyHook;   // the far tier lives mostly out here
+      outerMatShared = oMat;
       const strip = (x0, z0, x1, z1, sx, sz) => {
         const g2 = new THREE.PlaneGeometry(x1 - x0, z1 - z0, sx, sz);
         g2.rotateX(-Math.PI / 2);
@@ -1199,18 +1211,53 @@ function buildWorldScene(scene, world, renderer, camera, shedDims) {
     const seaNear = new THREE.Mesh(seaGeo, waterMat);
     seaNear.frustumCulled = false; seaNear.visible = false;
     scene.add(seaNear);
+    // THE SEA LANE IS MARKED (G396.2; the user: "we need to visualize the
+    // limits and the touchdown points"). Buoys on the water: orange every
+    // 100 m down both edges of every water aerodrome, a white pair across
+    // the lane at each end, a green pair at the touchdown target. They
+    // ride the waves (their y is the same waterH the floats read), so
+    // they are also the calm day's water line — the one thing on a flat
+    // sea that says where the surface is.
+    const buoys = [];
+    {
+      const geoB = new THREE.SphereGeometry(0.9, 12, 8);
+      const matOf = {};
+      const mat = hex => matOf[hex] || (matOf[hex] = new THREE.MeshStandardMaterial({ color: C(hex), emissive: C(hex), emissiveIntensity: 0.25, roughness: 0.6 }));
+      const put = (x, z, hex, r) => { const m = new THREE.Mesh(geoB, mat(hex)); if (r) m.scale.setScalar(r); m.position.set(x, 0, z); m.castShadow = false; scene.add(m); buoys.push(m); };
+      for (const a of (world.aerodromes || [])) {
+        if (a.kind !== 'water') continue;
+        const ca = Math.cos(a.hdg), sa = Math.sin(a.hdg);        // along the lane: (ca, sa) in x,z
+        const along = (s, w) => [a.x + s * ca - w * sa, a.z + s * sa + w * ca];
+        const half = a.len / 2, hw = a.wid / 2;
+        for (let s = -half; s <= half + 1e-6; s += 100) for (const w of [-hw, hw]) { const [x, z] = along(s, w); put(x, z, 0xff6a00); }
+        for (const s of [-half, half]) for (const w of [-hw * 0.5, 0, hw * 0.5]) { const [x, z] = along(s, w); put(x, z, 0xf4f2ea, 1.6); }
+        if (a.tdz) for (const w of [-hw, -hw * 0.5, hw * 0.5, hw]) { const dx = a.tdz[0] - a.x, dz = a.tdz[1] - a.z; const st = dx * ca + dz * sa; const [tx, tz] = along(st, w); put(tx, tz, 0x35c46a, 1.6); }
+      }
+    }
     let seaT = 0;
     function seaUpdate(cx, cz, dt) {
       const S = world.sea;
-      if (!S || !(S.A > 0) || world.waterH(cx, cz) !== 0) { seaNear.visible = false; return; }
       seaT += dt;
+      // the buoys ride the wave (and mark the level on a calm day)
+      for (const b of buoys) { if (Math.abs(b.position.x - cx) > 900 || Math.abs(b.position.z - cz) > 900) continue; b.position.y = (S && S.A > 0 ? world.waterH(b.position.x, b.position.z, seaT) : 0) + 0.15; }
+      // THE NEAR SEA IS AT THE TRUE LEVEL, WAVES OR NOT (G396.2; the user:
+      // "it's important that we get the water line right"): the far flat
+      // sea sits 0.4 m under it (the shore seam), so on a calm day the
+      // floats read 0.4 m too high against the water they were drawn on.
+      // The patch stays around the aeroplane, flat at 0 in calm, displaced
+      // by the wave otherwise.
+      if (world.waterH(cx, cz) !== 0) { seaNear.visible = false; return; }
       const step = SEAW / SEAN;
       const ox = Math.round(cx / step) * step, oz = Math.round(cz / step) * step;
       seaNear.position.set(ox, 0.0, oz);
       const pa = seaGeo.attributes.position;
-      for (let i = 0; i < pa.count; i++) pa.setY(i, world.waterH(pa.getX(i) + ox, pa.getZ(i) + oz, seaT));
-      pa.needsUpdate = true;
-      seaGeo.computeVertexNormals();
+      const waves = !!(S && S.A > 0);
+      if (waves || seaNear.userData.wavy !== false) {
+        for (let i = 0; i < pa.count; i++) pa.setY(i, waves ? world.waterH(pa.getX(i) + ox, pa.getZ(i) + oz, seaT) : 0);
+        pa.needsUpdate = true;
+        seaGeo.computeVertexNormals();
+        seaNear.userData.wavy = waves;
+      }
       seaNear.visible = true;
     }
 
@@ -1292,30 +1339,32 @@ function buildWorldScene(scene, world, renderer, camera, shedDims) {
       // THE MAP'S LAKES (G405): a flat quad per class-80 cell of the cover, at the
       // DEM's own level (the lake is flat in the DEM), 0.15 m under it like the
       // bake's; the ground shader paints the water's smooth edge underneath
-      if (world.island && (world.island.lakemask || world.island.cover) && world.island.hydro !== 'proc') {
-        // ONE LEVEL PER LAKE (G406): the mask (class 80 | NDWI water) flooded
-        // into components; each lake's surface at the 85th percentile of the
-        // DEM under it plus a hand's breadth, so it covers its own banks
-        // (per-cell heights had cut the terrain into hatching)
-        const G = world.island.grid, W = G.w, Hh = G.h, half = G.cell / 2;
-        const mk = world.island.lakemask || null, cv = world.island.cover;
-        const isLake = k => mk ? mk[k] > 0 : cv[k] === 80;
-        const seen = new Uint8Array(W * Hh); const stack = new Int32Array(W * Hh); let lakes = 0, nq = 0;
-        for (let k0 = 0; k0 < W * Hh; k0++) {
-          if (seen[k0] || !isLake(k0)) continue;
-          let sp = 0; stack[sp++] = k0; seen[k0] = 1; const cells = [];
-          while (sp) { const k = stack[--sp]; cells.push(k); const i = k % W, j = (k / W) | 0;
-            for (const nk of [k - 1, k + 1, k - W, k + W]) { if (nk < 0 || nk >= W * Hh || seen[nk]) continue;
-              const ni = nk % W; if (Math.abs(ni - i) > 1) continue; if (!isLake(nk)) continue; seen[nk] = 1; stack[sp++] = nk; } }
-          if (cells.length < 3) continue;
-          const hs = cells.map(k => world.terrainH(G.x0 + ((k % W) + 0.5) * G.cell, G.z0 + (((k / W) | 0) + 0.5) * G.cell)).sort((a, b) => a - b);
-          const lvl = hs[Math.min(hs.length - 1, Math.floor(hs.length * 0.85))] + 0.15;
-          if (lvl <= 0.2) continue;                    // the sea is the plane's
-          for (const k of cells) { const x = G.x0 + ((k % W) + 0.5) * G.cell, z = G.z0 + (((k / W) | 0) + 0.5) * G.cell;
-            quad(x - half - 1, z - half - 1, x + half + 1, z + half + 1, lvl); nq++; }
-          lakes++;
+      if (world.island && world.island.lakes && world.island.hydro !== 'proc' && gU.uGLake) {
+        // ONE QUAD PER LAKE (G407, the user: "why even bother with polygons? you
+        // have a good outline, just give it a material"): the DEM is flat under
+        // each lake now (island_prep), so a single rectangle over its bounding
+        // box at its level, in the sea's own material, discarding every
+        // fragment the lake field puts outside the water - a smooth edge, a
+        // real reflection, no per-cell geometry at all.
+        const lakeMat = waterMat.clone();
+        lakeMat.onBeforeCompile = sh => {
+          sh.uniforms.uGLake = gU.uGLake; sh.uniforms.uGGrid = gU.uGGrid;
+          sh.vertexShader = sh.vertexShader
+            .replace('#include <common>', '#include <common>\nvarying vec3 vWL;')
+            .replace('#include <begin_vertex>', '#include <begin_vertex>\nvWL = (modelMatrix * vec4(position, 1.0)).xyz;');
+          sh.fragmentShader = sh.fragmentShader
+            .replace('#include <common>', '#include <common>\nvarying vec3 vWL; uniform sampler2D uGLake; uniform vec4 uGGrid;')
+            .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n' +
+              'if ((texture2D(uGLake, (vWL.xz - uGGrid.xy) / uGGrid.zw).r * 255.0 - 128.0) * 4.0 <= 0.0) discard;');
+        };
+        let n = 0;
+        for (const L of world.island.lakes) {
+          if (L.level <= 0.2 || L.cells < 3) continue;
+          const g = new THREE.PlaneGeometry(L.x1 - L.x0 + 8, L.z1 - L.z0 + 8); g.rotateX(-Math.PI / 2);
+          const m = new THREE.Mesh(g, lakeMat); m.position.set((L.x0 + L.x1) / 2, L.level + 0.02, (L.z0 + L.z1) / 2);
+          m.receiveShadow = true; scene.add(m); n++;
         }
-        console.log('island lakes: ' + lakes + ' lakes, ' + nq + ' cells, one level each');
+        console.log('island lakes: ' + n + ' surfaces, one quad each, the field cuts the edge');
       }
       const hc = world.hydro.cellW / 2, skirt = world.hydro.cellW * 0.6;
       for (const [lx, lz, ws, mask] of world.hydro.lakeSurf) {
@@ -3420,7 +3469,8 @@ function buildWorldScene(scene, world, renderer, camera, shedDims) {
       const inner = innerPatchShared && corners.every(q => Math.abs(q[0]) < innerPatchShared.half - 60 && Math.abs(q[1]) < innerPatchShared.half - 60);
       premisesR = window.RENDER_PREMISES.make(THREE, scene, world, world.premises.rec, {
         game: true, pool: () => [], editing: () => !!(window.PREMISES_HOST_OPEN),
-        patchMat: inner ? innerPatchShared.mat : (outerTexShared ? worldLambert({ map: outerTexShared }) : null),
+        // beyond the inner ring the patch wears the outer ring's MATERIAL (its canopy tint; G398.3 - a bare Lambert on the bake read as sand under the woods)
+        patchMat: inner ? innerPatchShared.mat : (outerMatShared || (outerTexShared ? worldLambert({ map: outerTexShared }) : null)),
         patchUV: inner ? innerPatchShared.uv : (x, z) => [(x - world.bounds.x0) / (world.bounds.x1 - world.bounds.x0), 1 - (z - world.bounds.z0) / (world.bounds.x1 - world.bounds.x0)],
         site: { siteRunway, sitePattern, sitePatternIssues, patternPath },
       });
@@ -3672,8 +3722,11 @@ function buildWorldScene(scene, world, renderer, camera, shedDims) {
       if (n) { pa.needsUpdate = true; g.computeVertexNormals(); g.computeBoundingSphere(); }
     }
   }
+  let premTramLast = 0;
   function worldUpdate(cg) {
     if (premisesR && premisesR.stats.queued) premisesR.step(1);   // a live edit's builds, one a frame
+    // the premises' trams run on the wall clock (G398.3): the sim may be held, the cabins still move
+    if (premisesR && premisesR.tick && premisesR.stats.trams) { const now = performance.now(); premisesR.tick(premTramLast ? Math.min(0.1, (now - premTramLast) / 1000) : 0); premTramLast = now; }
     if (cg) seaUpdate(cg[0], cg[2], 1 / 60);                       // H4: the near sea, in the aeroplane's wave
     // Tree LOD reads the CHASE CAMERA, not the CG: the impostor picks its baked
     // view from the direction to the eye, and 30 m of chase offset is 4 deg of
@@ -3834,7 +3887,7 @@ function buildWorldScene(scene, world, renderer, camera, shedDims) {
     premisesStart() { if (premisesR || !world.premises || !window.RENDER_PREMISES) return premisesR;
       const inner = innerPatchShared;
       premisesR = window.RENDER_PREMISES.make(THREE, scene, world, world.premises.rec || null, { game: true, pool: () => [], editing: () => !!(window.PREMISES_HOST_OPEN),
-        patchMat: inner ? inner.mat : (outerTexShared ? worldLambert({ map: outerTexShared }) : null), patchUV: inner ? inner.uv : (x, z) => [(x - world.bounds.x0) / (world.bounds.x1 - world.bounds.x0), 1 - (z - world.bounds.z0) / (world.bounds.x1 - world.bounds.x0)],
+        patchMat: inner ? inner.mat : (outerMatShared || (outerTexShared ? worldLambert({ map: outerTexShared }) : null)), patchUV: inner ? inner.uv : (x, z) => [(x - world.bounds.x0) / (world.bounds.x1 - world.bounds.x0), 1 - (z - world.bounds.z0) / (world.bounds.x1 - world.bounds.x0)],
         site: { siteRunway, sitePattern, sitePatternIssues, patternPath } });
       return premisesR; },
            setShedDims: d => setShedDims(d),

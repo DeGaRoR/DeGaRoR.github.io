@@ -317,11 +317,33 @@ function makeModifier(m, y0) {
     for (const p of pts) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); z0 = Math.min(z0, p[1]); z1 = Math.max(z1, p[1]); }
     const bbox = { x0: x0 - hw - fall, z0: z0 - hw - fall, x1: x1 + hw + fall, z1: z1 + hw + fall };
     const abs = !!m.abs;
+    // THE SEGMENTS ARE INDEXED (LOADING S2, G407). This apply ran for every
+    // terrain vertex, ground texel and tree-walk point inside the road's
+    // bbox and scanned the WHOLE polyline each time: 6.3 s of the island's
+    // boot in this one function (measured, tools/boot_perf.js). A segment can
+    // only move a point within `reach` = hw + fall of itself (weight is 0
+    // past it), so each segment is filed under every cell its bbox grown by
+    // `reach` touches, and a query reads its own cell's list. Byte-identical
+    // to the scan: a segment within reach of the point is always in the
+    // list, one beyond it weighs nothing whether it is scanned or not, and
+    // the list keeps the polyline's order so ties resolve to the same index.
+    const reach = hw + fall, CS = Math.max(64, 2 * reach), cells = new Map();
+    const ck = (i, j) => i + ',' + j;
+    for (let i = 0; i + 1 < pts.length; i++) {
+      const a = pts[i], b = pts[i + 1];
+      const i0 = Math.floor((Math.min(a[0], b[0]) - reach) / CS), i1 = Math.floor((Math.max(a[0], b[0]) + reach) / CS);
+      const j0 = Math.floor((Math.min(a[1], b[1]) - reach) / CS), j1 = Math.floor((Math.max(a[1], b[1]) + reach) / CS);
+      for (let ci = i0; ci <= i1; ci++) for (let cj = j0; cj <= j1; cj++) {
+        const k = ck(ci, cj); let l = cells.get(k); if (!l) { l = []; cells.set(k, l); } l.push(i);
+      }
+    }
     return { id: m.id, kind: 'grade', bbox, apply: (x, z, h) => {
       if (x < bbox.x0 || x > bbox.x1 || z < bbox.z0 || z > bbox.z1 || pts.length < 2) return h;
+      const list = cells.get(ck(Math.floor(x / CS), Math.floor(z / CS)));
+      if (!list) return h;
       let best = Infinity, ty = 0;
-      for (let i = 0; i + 1 < pts.length; i++) {
-        const a = pts[i], b = pts[i + 1];
+      for (let n = 0; n < list.length; n++) {
+        const i = list[n], a = pts[i], b = pts[i + 1];
         const dx = b[0] - a[0], dz = b[1] - a[1], l2 = dx * dx + dz * dz;
         const t = l2 > 1e-12 ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / l2)) : 0;
         const d = Math.hypot(x - (a[0] + dx * t), z - (a[1] + dz * t));

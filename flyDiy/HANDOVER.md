@@ -12,16 +12,28 @@ validation anchors, and the roadmap.
 2. One chantier per session. Trace-first debugging: measure before hypothesizing —
    this beat guessing in every single forensic episode of this project.
 3. `node tools/run_gates.js` — rebuilds every generated file, syntax-checks every
-   script blob, runs the **CORE** battery (~10 min), exits non-zero on any FAIL.
-   **`node tools/run_gates.js --all` (~19 min) is the DELIVERY verdict** — core
-   skips the reference fiches and says so in its summary. Never deliver on a
-   non-zero exit, and never deliver on a core-only pass.
+   script blob, runs the **CORE** battery, exits non-zero on any FAIL.
+   **`node tools/run_gates.js --all` is the DELIVERY verdict** — core skips the
+   full-tier sweeps and says so in its summary. Never deliver on a non-zero
+   exit, and never deliver on a core-only pass.
    (`node tools/build.js` for a standalone build; `--only=ID[,ID]`, `--verbose`,
-   `--no-build` on the runner; `--only=` implies full, it is an explicit ask.)
+   `--no-build`, `--jobs=N` on the runner; `--only=` implies full, it is an
+   explicit ask.)
+   THE POOL (G407, 2026-09-14): the runner keeps `--jobs` gates running at
+   once (default 4, env `GATES_JOBS`; `--jobs=1` is the old sequential run,
+   byte for byte), longest first from `tools/perf/gate_wall.json` (the wall
+   each gate took last time, gitignored), and prints every gate's block in
+   table order so the log still diffs. GEN, PILOT, FLEX and ARCHETYPES are
+   SHARDED (`shards: N` on the row → N processes with `--shard=i/N`;
+   `tools/_shard.js` deals the heavy loop round-robin and every shard's
+   `SHARD i/N: k of K` line must agree — nothing dropped, nothing flown
+   twice). Measured G407 under peers' load: core 2 h 15 min sequential →
+   see the G407 entry for the after.
    TIERS (2026-08-11, user call; re-cut G184): core = GEN + PILOT + FLEX +
    STRESS + LOAD + UISMOKE + the editor's gates + the cheap world/skin/codec
-   gates; full = ARCHETYPES + HOTHIGH (the slow sweeps). The runner exports
-   `GATES_CORE=1` so a gate can scope a sweep by it. (The fleet tier — WIND,
+   gates; full = ARCHETYPES + PILOTMATRIX + SEAPLANE + HOTHIGH (the slow
+   sweeps). The runner exports `GATES_CORE=1` so a gate can scope a sweep by
+   it. (The fleet tier — WIND,
    M3, DRONE, DC3, JODEL, CHINOOK, XCTY/2/3/5 — retired with the fiches.)
 4. There is no "new aircraft checklist" any more (G184): an aeroplane is a
    spec, and a new KIND of aeroplane is an archetype in `_cage_design.js`
@@ -46557,6 +46569,38 @@ screenshots documenting your work".
   it); the user's cars; the base under a site on a slope (the lot is not
   flattened - the store's stair ran 20 m downhill on the mountain flank).
 
+## G401 — THE OLD FIELD AS A PREMISES RECORD, READ OFF THE MAP; THE WHOLE
+## GEOMETRY ALWAYS (2026-09-14, the user: "leverage the in game editor to draw an
+## airport and some scenery, in line with the old WWII airport ... let's do the 2
+## runways ... it is unacceptable that a mountain disappears completely in the
+## background ... show the full geometry")
+
+- THE MOUNTAIN THAT VANISHED was the camera's far plane: 7 000 m, the
+  analytic world's behind its fog wall. An island boots at 100 km (the
+  logarithmic depth buffer makes it free; the far mesh is the eps-4 asset).
+  No adaptive tessellation needed yet: the far mesh is 4.7 M triangles of
+  static merged leaves and the frame did not move; the day it does, the
+  quadtree's distance LOD (the bench has it) is the tool, never hiding.
+- THE FIELD FROM THE MAP: the built-up class round the origin fitted with
+  two axes (the pair-angle histogram, then the longest run of cells within
+  30 m of the best line): the long runway hdg 41 deg, 2 325 m (the real
+  13/31 is 7 500 ft = 2 286), centre (-301, 221), falling 36.9 -> 26.6 m;
+  the cross runway hdg 114 deg, 1 835 m (02/20, 5 600 ft), centre
+  (584, -94), flat at 28.5. tools/fixtures/island_jolene.json: the two
+  runways (paved, `worn`, 45 m, the long one on a profile), an apron and
+  the old base at (-160, 610) - a shop, two sheds, a bunkhouse, a mess
+  hall, an office, a junk car - a taxi road, the excludes.
+- THE ISLAND BRINGS ITS PREMISES: app.js loads tools/fixtures/island_<id>
+  .json when ?premises= is absent and nothing is saved (its own prefix:
+  GATE PREMISES composes every premises_v1_* on the ANALYTIC world, where
+  the field's profile is a 7 m step - it went red on the first name).
+  The stage-4 generator sites no strips on an island and grades none (A0-A2
+  had appeared at 94 / 94 / 321 m). HOME's cut strip stays as the spawn
+  between the two real runways; making w1 the spawn is owed.
+- Seen from the free camera at 1.6 km: the cross as the map drew it, the
+  markings, the base at the junction, the island to the horizon.
+- GATE WORLD + PREMISES green.
+
 ## G402 — ONE SEA (2026-09-14, the user: "the water is different for a
 ## particular tile ... infinite water on the sides ... do we need a terrain LOD")
 
@@ -46574,6 +46618,49 @@ screenshots documenting your work".
   flare height - W2b, the quadtree refining round the aircraft (the bench
   has the LOD), when the user flies low far from the field or islands are
   added.
+
+## THE TSL PORT IS GATED, NOT BACKGROUNDED — rulings (an)/(ao) (2026-09-14,
+## the user: "we have not moved all materials to TSL, and then we can't have
+## WebGPU renderer, is that right? Is this a good idea to move to TSL in case
+## we'd switch renderers at some point? Is this work worth doing? If yes, we
+## should start it in the background. In the meantime, I'm implementing a sky
+## in GLSL")
+
+- YES, AND STRICTER: the node renderer ignores every onBeforeCompile and
+  refuses ShaderMaterial / MeshDepthMaterial at draw, so W0.5b is a flag with
+  two variants per material and nothing draws right under it until the LAST
+  site is ported. All the value at the flip, none before.
+- COUNTED (node tools/tsl_census.js, new - the game page's script list):
+  34 hooks + 7 raw + 5 depth = 46 sites the node renderer cannot draw,
+  3 ported (the dome, the normal bake, the glass companion). Since the flag
+  landed (3176e5ee, one day, 88 commits): +14 sites on the page, 0 ported -
+  6 newly written (render_world +2, render_premises +2 hooks +1 depth,
+  lot_tex +1), 8 joined with the premises port (_house_gen 7, cabin 1).
+  `--since <ref>` prints the delta; `--all` scans every src/ and tools/ file.
+  A tool, not a gate: a count must never turn a peer's work red.
+- NO FRAME TO WIN: 13.1 ms full AA at 220 k impostors on WebGL2 (G400), the
+  CPU exonerated twice (W0c, §4f). The one feature the port unlocked
+  (@pmndrs/sky, WebGPU-only) is replaced by the user's own GLSL sky.
+- RULED (RENDERER-DECISION §4k, rulings (t) amended, (an), (ao)): the port
+  runs as ONE W0.5a-style chantier (6-10 sessions, the user's eye on the
+  same-frame A/Bs, aeroskin last) when a trigger fires - a measured wall
+  WebGPU addresses, a TSL-only shelf dependency (clouds), three deprecating
+  WebGLRenderer, or the world's shader set going stable. Not in the
+  background: the middle state is two variants with one unseen, and the
+  surface grows faster than a background port closes it.
+- EVERY NEW SHADER PORT-CHEAP (the rule, the sky first): the model and the
+  day-only LUTs in JS as DataTextures (headless-gateable, the key light and
+  the probe read them through light_rig with no shader); the dome and the
+  sky-view pass as standalone pure-function ShaderMaterials touching no
+  lighting chunk (the TSL bundle's glslFn bridges a pure GLSL function onto
+  the node renderer's WebGL backend at zero cost on flip day; a splice has
+  no bridge); aerial perspective ONE fog_fragment splice through
+  worldLambert()'s funnel, never per material; #include anchors only; the
+  census in the HANDOVER entry at every shader landing.
+- DOCS: RENDERER-DECISION §4k; SKY-ATMOSPHERE §4b ((ad) withdrawn, (ae)
+  superseded, S3-S6 un-gated from the port); WORLD-QUEST-BRIEFING §1/§2
+  (W0.5b/c off the spine); ROADMAP W0.5b gated, W1 in port-cheap GLSL.
+  No src/ change; dev.html?tsl=1 keeps booting, tools/_tsl.html stays.
 
 ## G398.1 — THE MOUSE NEVER SELECTED IN THE GAME; A SITE'S ITEMS AS A LIST (2026-09-14,
 ## the user: "the editor UI does not refresh the menus well; I select a site, then all the
@@ -46600,6 +46687,15 @@ cannot tell them and they fought. The layers now stand 3 cm apart (track
 +12/+13) and the dirt, court and track materials carry a polygon offset of
 their own under the lines' (-5) and the lot patch's (-3). Rule 41 widened
 to the stack. Seen: screenshots/lots/09_diamond_centre.png.
+
+## G403 — MAP LAYERS, TOP OF F8 (2026-09-14, the user: "I expected the map layer
+## options in the F8 menu, but can't find them")
+
+- They were there, as a SHUT sub-fold under environment with a long title -
+  a layout mistake. Now the first fold of the panel, open: `map layers (the
+  island)` - view (the bench's layer views), lightness, saturation, radar
+  overlay, canopy shade, shore band, snowline. The light stays under
+  environment; the trees under trees.
 
 ## G404 — THE STACK ON F8, AND THE START SCENE ON THE FIELD (2026-09-14, the
 ## user: "a way to edit the stack, like I did in the bench - every layer, on/off,
@@ -46839,39 +46935,6 @@ worker with version numbers and a refresh button. In S1 itself: a
 'loading…' label for dev.html's promote wait (index.html has the vendor/core
 markers, dev.html has none until app.js speaks).
 
-## G405 — THE MAPS AS METADATA: THE TERRAIN-TYPE MAP, THE VIEWS RECOLOURED, THE
-## CLASS SMOOTHING BACK, LAKES FROM THE MAP, ?hydro=proc (2026-09-14, the user:
-## "water using the class map ... then the procedural water, and let's check the
-## difference ... remap the canopy into a clear blue to red scale, the class into
-## clearly distinct colors ... what are we after exactly? A precise vegetation map
-## with clear tree-bush-stone-sand-grass for splatting and spawning")
-
-- THE TERRAIN TYPE, derived in island_prep from class x NDVI x canopy x slope
-  x coast (.ttype.u8; codes sea/lake/heath/muskeg/sand/scree/rock/scrub/
-  forest/snow/built): Jolene is forest 49.6 %, scrub 24.4 %, rock 9.4 % (a
-  slope over 38 deg, or bare over 28), lakes 6.9 %, heath 6.5 %, muskeg 2.9 %.
-  This is the splat-and-spawn map; the others are its inputs.
-- THE VIEWS: canopy = dark grey at zero, then blue > cyan > green > yellow >
-  red to 1.5 x the p90; class = eight DISTINCT colours (and smoothed);
-  NDVI = blue-grey under 0.2, brown to yellow to deep green; terrain type
-  and lakes as views of their own.
-- THE CLASS SMOOTHING in the game hook (the bench's): eight weight fields
-  in two linear textures, a 24-tap ring blur (metres) and a smooth wobble,
-  F8 > map layers > class blur / wobble; the stack's class layer and the
-  class view both read it.
-- WATER FROM THE MAP: .lake.u8 is a signed field of the cover's water class
-  over land (1 079 lakes, 24.8 km2); the ground paints the water inside it
-  with a smooth edge (F8 > map layers > water), and the water mesh gets a
-  flat quad per class-80 cell at the DEM's own level (the lake is flat in
-  the DEM). ?hydro=proc boots the analytic bake's lakes and rivers on the
-  island instead, to compare (28_island.hydro -> 20_world's bake params).
-- ANSWERED: the shade layer is the canopy normalised as a darkening (the
-  user's own ask); with the stack off the texture that remains is the far
-  tier's canopy crown multiplier (GRAPHICS > canopy), not the stack; no
-  free imagery above 10 m exists here (NAIP absent, Sentinel share-alike,
-  commercial non-redistributable) - close range is splatting from these
-  maps.
-
 ## G399.3 — THE PILOT TRACK, P0.5 + P0.6: TECS AND L1 OVER THE PATH — ONE
 ## LAW PER AXIS, THE DEFAULTS FLIPPED ON THE MATRIX'S WORD (2026-09-14)
 
@@ -47006,6 +47069,39 @@ SNAPSHOTS the core per run (`pilot_runs/core_<stamp>.js`, `pilot_trace
 - NEXT: P0.7 retire the exceptions behind the flags (a later commit, once a
   full --all run has judged every archetype), P0.8 the ground.
 
+## G405 — THE MAPS AS METADATA: THE TERRAIN-TYPE MAP, THE VIEWS RECOLOURED, THE
+## CLASS SMOOTHING BACK, LAKES FROM THE MAP, ?hydro=proc (2026-09-14, the user:
+## "water using the class map ... then the procedural water, and let's check the
+## difference ... remap the canopy into a clear blue to red scale, the class into
+## clearly distinct colors ... what are we after exactly? A precise vegetation map
+## with clear tree-bush-stone-sand-grass for splatting and spawning")
+
+- THE TERRAIN TYPE, derived in island_prep from class x NDVI x canopy x slope
+  x coast (.ttype.u8; codes sea/lake/heath/muskeg/sand/scree/rock/scrub/
+  forest/snow/built): Jolene is forest 49.6 %, scrub 24.4 %, rock 9.4 % (a
+  slope over 38 deg, or bare over 28), lakes 6.9 %, heath 6.5 %, muskeg 2.9 %.
+  This is the splat-and-spawn map; the others are its inputs.
+- THE VIEWS: canopy = dark grey at zero, then blue > cyan > green > yellow >
+  red to 1.5 x the p90; class = eight DISTINCT colours (and smoothed);
+  NDVI = blue-grey under 0.2, brown to yellow to deep green; terrain type
+  and lakes as views of their own.
+- THE CLASS SMOOTHING in the game hook (the bench's): eight weight fields
+  in two linear textures, a 24-tap ring blur (metres) and a smooth wobble,
+  F8 > map layers > class blur / wobble; the stack's class layer and the
+  class view both read it.
+- WATER FROM THE MAP: .lake.u8 is a signed field of the cover's water class
+  over land (1 079 lakes, 24.8 km2); the ground paints the water inside it
+  with a smooth edge (F8 > map layers > water), and the water mesh gets a
+  flat quad per class-80 cell at the DEM's own level (the lake is flat in
+  the DEM). ?hydro=proc boots the analytic bake's lakes and rivers on the
+  island instead, to compare (28_island.hydro -> 20_world's bake params).
+- ANSWERED: the shade layer is the canopy normalised as a darkening (the
+  user's own ask); with the stack off the texture that remains is the far
+  tier's canopy crown multiplier (GRAPHICS > canopy), not the stack; no
+  free imagery above 10 m exists here (NAIP absent, Sentinel share-alike,
+  commercial non-redistributable) - close range is splatting from these
+  maps.
+
 ## G405.1 — THE SHELL IS hangar.js's OWN (2026-09-14)
 
 The user: "did you actually get the dimension, models and textures of the
@@ -47064,3 +47160,78 @@ approximated leaves).
   deg thins to a third; species stay the pool's (altitude, wet, steep).
   Written in F8 > trees > from the map.
 - The terrain type legend is in F8 > map layers.
+
+## G407 — THE SHADERS COMPILE IN PARALLEL, AND THE CPU CUTS (2026-09-14, LOADING S2)
+
+Session 2 of `futureDesigns/LOADING-2026-09-14.md`. MEASURED FIRST on the
+commit's own build against HEAD's, both from clean worktrees on the same
+rig (`tools/boot_perf.js`, `tools/perf/boot_perf_{head,s2wt}_{cold,warm}.json`):
+
+|                          | HEAD (G406)            | this commit           |
+|--------------------------|------------------------|-----------------------|
+| COLD (fresh shader cache) overlay gone | > 60 s (landing at 66 s) | **28.1 s**  |
+| cold, main thread blocked in long tasks | 65.3 s                | 26.7 s                |
+| cold, bakeHangarEnv (first draw = the compile) | 22.5 s        | 1.8 s                 |
+| WARM overlay gone (2nd / 3rd boot)    | 25.9 s                 | 23.4 s / 20.2 s       |
+| stillness after the lift              | 0 / 0 / 0              | 0 / 0 / 0             |
+| programs after the compile step / after frame 1 | —            | 127 / 131 (four depth variants left for the frame) |
+
+WHAT LANDED:
+- THE COMPILE STEP (app.js, before `firstFrame`): `renderer.compileAsync`
+  issues every compile and link at once and polls KHR_parallel_shader_compile
+  (present on this rig) while the loading screen keeps moving - the driver
+  links on its own threads. TWO PASSES, because a program's key carries the
+  target it draws into (three r186: tone mapping and the output colour space
+  come from the renderer only for the canvas and an XR-flagged target - the AA
+  pass's; a plain target is linear and un-tone-mapped): the env probe's cube
+  target first, for the bake's set, then the AA pass's target (`aa.target()`,
+  new) for the frame's. The step WAITS (8 s at most) for props, crew and the
+  crew's rebuild to be in, or their materials would compile on their first
+  draw after it; and it gives the room a PLACEHOLDER ENVIRONMENT before the
+  first pass (a PMREM of the still-black probe target: zero radiance, the
+  same key as the real bake's) so the room is not compiled once without an
+  env map and again with one. The bake itself is HELD while the step is
+  pending (`envDeferred`: a bake asked for by a landing texture is only
+  noted) and runs between the two passes; a page without compileAsync (the
+  harness) takes the old road. `renderer.debug.checkShaderErrors = false` is
+  NOT a lever: it moves the stall from getProgramInfoLog to the uniform
+  introspection (read in the vendor at line 4165/4172).
+- boot.js: a step may return a promise (the chain waits; the harness never
+  gets one); `opt.probe` rides on every step's log entry (the program count);
+  the first step is its own task (run() used to call it inside app.js's eval,
+  so the overlay could not paint its label first); `BOOT.settled(keys)`.
+- THE ROAD-GRADE SEGMENT INDEX (27_premises.js grade.apply): every terrain
+  vertex, ground texel and tree-walk point in a road's bbox scanned the whole
+  polyline - 6.3 s of the island's boot in one function. Segments filed per
+  cell (CS = max(64, 2 x (hw + falloff))); a query reads its cell. Bit-exact
+  against HEAD over 43 431 samples on three roads (a segment within reach is
+  always listed, one beyond weighs nothing, the list keeps the polyline's
+  order so ties resolve alike); 28 x faster on the synthetic.
+- THE HEIGHT MEMO (20_world.js terrainH): a direct-mapped 16 384-entry cache
+  keyed on the exact doubles, cleared by setPremises; `var`, because
+  terrainH is hoisted and called before the line runs. Exact by construction.
+  What it revealed: the colour bake's cost is NOT the height, it is the SLOPE
+  TAPS - nine height samples a texel (colorAt's own +-16 m, the classifier's
+  +-8 m, asked twice). So colorAt's stencil is now the classifier's (+-8 m:
+  the same four points, answered by the memo) and forestHere takes the
+  caller's classification (`sc`) instead of classifying again: 9 samples a
+  texel became 5; the classifier, the far canopy mask and the tree placement
+  are untouched; the render compared on the roll-out shot is unchanged to
+  the eye. bakeGround 4.6 -> 4.1 s warm; the remaining 2.6 M height samples
+  at 1 us are the terrain function itself (S3 moves the whole bake under the
+  roll-out screen).
+- THE SHAKEDOWN MEMO (app.js shakeOf): keyed by a hash of the spec, in memory
+  and in localStorage under the core's own sha (build.js writes
+  `FLYDIY_CORE_SHA` into both pages; a rebuilt core is a new store; eight
+  entries). The boot built the same aeroplane three times and paid the settle
+  each time; the second boot pays none. genShakedown 4.7 -> 2.4 -> 1.2 s
+  (the 1.2 s left is the bench's own slim sheets, a different call).
+
+NOT DONE / OWED: the world's programs still compile at the first roll-out
+frame (S3, under the roll-out screen with the world scene, the tree ring and
+the atlases); the first `setAircraft('gen')` at script eval is still paid
+before the steps (the bridges may read it - not traced); the cold compile is
+9 s of wall on this rig (117 programs through ANGLE's HLSL compiler in
+parallel) - fewer, simpler programs is the only lever left there. HEAD was
+red on SITE, ENERGY and AERO before G406 (verified at G405 in a clean
+worktree: the same three) - another session's landing, not this chantier's.

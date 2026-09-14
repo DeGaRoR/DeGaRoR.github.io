@@ -53,6 +53,14 @@ function makeWorld(seed, opts) {
   // premises' (G404: Jolene's 13/31 is HOME), no analytic cut at the origin
   const ISL_CUT = ISL && !(opts && opts.premises);
   const PADH = ISL ? ISL.terrainH(-520, 0) : 0;
+  const EXACT_GROUND = !!(opts && opts.exactGround);
+  // THE SLOPE BOUND the solver's clearance cone stands on (30_solver.js): a
+  // Lipschitz constant on terrainH, metres of rise per metre. Measured on the
+  // analytic world: 4.46 at the steepest 0.25 m probe of the whole domain,
+  // 0.33 in the home corridor; 12 is the bound, and GATE GE re-measures and
+  // pins measured <= bound/2. The island's raster and a premises layer
+  // declare none yet, so a sim over them samples the ground the old way.
+  const SLOPE_MAX = ISL ? undefined : 12;
   function h0(x, z) {
     if (!ISL) return h0a(x, z);
     const h = ISL.terrainH(x, z);
@@ -61,6 +69,14 @@ function makeWorld(seed, opts) {
     return r >= 1 ? h : PADH + (h - PADH) * r;
   }
   function h0a(x, z) {
+    // THE PAD IS ZERO (2026-09-14, the gate rationalization): every term below
+    // is multiplied by sstep(0, 260, distance-to-the-pad-box) at the end, which
+    // is exactly 0 inside x in [-1180, 130], |z| <= 90 — so the whole noise
+    // stack was computed for a runway that reads 0. Measured +0 at every
+    // point of a 1 m grid over the box; GATE GE pins the identity. The island
+    // never reaches here (h0 routes it to its raster) and the premises layer
+    // composes on top. opts.exactGround keeps the long path for the proof.
+    if (!EXACT_GROUND && x >= -1180 && x <= 130 && z >= -90 && z <= 90) return 0;
     // IQ-style domain warp (W7): displace the sampling point by two noise
     // channels before the main field — ridges curve, valleys wind, the
     // value-noise blobbiness dies. ⚙ WARP 320 m; the continental masks
@@ -284,6 +300,7 @@ function makeWorld(seed, opts) {
   function setPremises(rec0, extra) {
     for (let i = aerodromes.length - 1; i >= 0; i--) if (aerodromes[i].premises) aerodromes.splice(i, 1);
     PM = null; PMrec = null;
+    if (typeof terrainClear === 'function') terrainClear();   // the ground moved (G407: the height memo)
     if (!rec0 || typeof PREMISES_GEN === 'undefined') return null;
     const rec = PREMISES_GEN.unwrap(rec0).rec;
     const globals = typeof window !== 'undefined' ? window : {};
@@ -299,9 +316,27 @@ function makeWorld(seed, opts) {
   }
   if (opts && opts.premises) setPremises(opts.premises);
 
+  // THE HEIGHT IS MEMOISED (LOADING S2, G407). One ground texel of the
+  // colour bake asked for the same (x, z) up to sixteen times - colorAt's
+  // own sample, the biome classifier's (once from colorAt, once again from
+  // forestHere), each with its slope taps - and the tree walks ask twice per
+  // point; measured 2.5 s of the boot in h0a/vnoise. A direct-mapped cache
+  // keyed on the EXACT doubles (a hit is the same x and the same z, so the
+  // answer is the same bits: every golden holds) folds the repeats. `var`,
+  // not const: terrainH is a hoisted declaration called before this line
+  // runs, and a const would be in its dead zone. Cleared when the premises
+  // change (setPremises), the one thing that moves the ground after make.
+  var thX, thZ, thH;
+  const TH_N = 16384;
+  function terrainClear() { if (thX) thX.fill(NaN); }
   function terrainH(x, z) {
-    const h = baseH(x, z);
-    return PM ? PM.terrainH(x, z, h) : h;
+    if (!thX) { thX = new Float64Array(TH_N).fill(NaN); thZ = new Float64Array(TH_N); thH = new Float64Array(TH_N); }
+    const i = (Math.imul((x * 4096) | 0, 73856093) ^ Math.imul((z * 4096) | 0, 19349663)) & (TH_N - 1);
+    if (thX[i] === x && thZ[i] === z) return thH[i];
+    const h0 = baseH(x, z);
+    const h = PM ? PM.terrainH(x, z, h0) : h0;
+    thX[i] = x; thZ[i] = z; thH[i] = h;
+    return h;
   }
 
   // ---- stage 2 biomes: analytic classifier + tree placement plan ----
@@ -607,9 +642,10 @@ function makeWorld(seed, opts) {
     island: ISL ? { id: ISL.id, canopyAt: ISL.canopyAt, effClass: ISL.effClass, classAt: ISL.classAt, coastAt: ISL.coastAt, seaFloor: ISL.seaFloor,
                     WC: ISL.WC, hMax: ISL.hMax, grid: ISL.grid, albedo: ISL.albedo,
                     tint: ISL.tint, ori1: ISL.ori1, coast: ISL.coastU8 || null, canopy: ISL.canopyU8 || null, canopyP90: ISL.canopyP90,
-                    cover: ISL.coverU8 || null, ndvi: ISL.ndvi || null, lake: ISL.lake || null, ttype: ISL.ttype || null, lakemask: ISL.lakemask || null, hydro: ISL.hydro, cellAt: ISL.cellAt,
+                    cover: ISL.coverU8 || null, ndvi: ISL.ndvi || null, lake: ISL.lake || null, ttype: ISL.ttype || null, lakes: ISL.lakes || null, hydro: ISL.hydro, cellAt: ISL.cellAt,
                     farHeader: ISL.farHeader, farRoot: ISL.farRoot } : null,
     terrainH, waterH, surface, SURFACE,
+    get slopeMax() { return PM ? undefined : SLOPE_MAX; },   // the cone's bound (30_solver.js); none under a premises layer
     TILE, tile, aerodromes, settlements: SET.settlements,
     treesNear,
     // informative stage-3 block (not contract surface): road/building

@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: baaa5c4167abdf4a
+// body-sha256: b67b533e5ecc8011
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -1116,6 +1116,14 @@ function makeWorld(seed, opts) {
   // premises' (G404: Jolene's 13/31 is HOME), no analytic cut at the origin
   const ISL_CUT = ISL && !(opts && opts.premises);
   const PADH = ISL ? ISL.terrainH(-520, 0) : 0;
+  const EXACT_GROUND = !!(opts && opts.exactGround);
+  // THE SLOPE BOUND the solver's clearance cone stands on (30_solver.js): a
+  // Lipschitz constant on terrainH, metres of rise per metre. Measured on the
+  // analytic world: 4.46 at the steepest 0.25 m probe of the whole domain,
+  // 0.33 in the home corridor; 12 is the bound, and GATE GE re-measures and
+  // pins measured <= bound/2. The island's raster and a premises layer
+  // declare none yet, so a sim over them samples the ground the old way.
+  const SLOPE_MAX = ISL ? undefined : 12;
   function h0(x, z) {
     if (!ISL) return h0a(x, z);
     const h = ISL.terrainH(x, z);
@@ -1124,6 +1132,14 @@ function makeWorld(seed, opts) {
     return r >= 1 ? h : PADH + (h - PADH) * r;
   }
   function h0a(x, z) {
+    // THE PAD IS ZERO (2026-09-14, the gate rationalization): every term below
+    // is multiplied by sstep(0, 260, distance-to-the-pad-box) at the end, which
+    // is exactly 0 inside x in [-1180, 130], |z| <= 90 — so the whole noise
+    // stack was computed for a runway that reads 0. Measured +0 at every
+    // point of a 1 m grid over the box; GATE GE pins the identity. The island
+    // never reaches here (h0 routes it to its raster) and the premises layer
+    // composes on top. opts.exactGround keeps the long path for the proof.
+    if (!EXACT_GROUND && x >= -1180 && x <= 130 && z >= -90 && z <= 90) return 0;
     // IQ-style domain warp (W7): displace the sampling point by two noise
     // channels before the main field — ridges curve, valleys wind, the
     // value-noise blobbiness dies. ⚙ WARP 320 m; the continental masks
@@ -1347,6 +1363,7 @@ function makeWorld(seed, opts) {
   function setPremises(rec0, extra) {
     for (let i = aerodromes.length - 1; i >= 0; i--) if (aerodromes[i].premises) aerodromes.splice(i, 1);
     PM = null; PMrec = null;
+    if (typeof terrainClear === 'function') terrainClear();   // the ground moved (G407: the height memo)
     if (!rec0 || typeof PREMISES_GEN === 'undefined') return null;
     const rec = PREMISES_GEN.unwrap(rec0).rec;
     const globals = typeof window !== 'undefined' ? window : {};
@@ -1362,9 +1379,27 @@ function makeWorld(seed, opts) {
   }
   if (opts && opts.premises) setPremises(opts.premises);
 
+  // THE HEIGHT IS MEMOISED (LOADING S2, G407). One ground texel of the
+  // colour bake asked for the same (x, z) up to sixteen times - colorAt's
+  // own sample, the biome classifier's (once from colorAt, once again from
+  // forestHere), each with its slope taps - and the tree walks ask twice per
+  // point; measured 2.5 s of the boot in h0a/vnoise. A direct-mapped cache
+  // keyed on the EXACT doubles (a hit is the same x and the same z, so the
+  // answer is the same bits: every golden holds) folds the repeats. `var`,
+  // not const: terrainH is a hoisted declaration called before this line
+  // runs, and a const would be in its dead zone. Cleared when the premises
+  // change (setPremises), the one thing that moves the ground after make.
+  var thX, thZ, thH;
+  const TH_N = 16384;
+  function terrainClear() { if (thX) thX.fill(NaN); }
   function terrainH(x, z) {
-    const h = baseH(x, z);
-    return PM ? PM.terrainH(x, z, h) : h;
+    if (!thX) { thX = new Float64Array(TH_N).fill(NaN); thZ = new Float64Array(TH_N); thH = new Float64Array(TH_N); }
+    const i = (Math.imul((x * 4096) | 0, 73856093) ^ Math.imul((z * 4096) | 0, 19349663)) & (TH_N - 1);
+    if (thX[i] === x && thZ[i] === z) return thH[i];
+    const h0 = baseH(x, z);
+    const h = PM ? PM.terrainH(x, z, h0) : h0;
+    thX[i] = x; thZ[i] = z; thH[i] = h;
+    return h;
   }
 
   // ---- stage 2 biomes: analytic classifier + tree placement plan ----
@@ -1670,9 +1705,10 @@ function makeWorld(seed, opts) {
     island: ISL ? { id: ISL.id, canopyAt: ISL.canopyAt, effClass: ISL.effClass, classAt: ISL.classAt, coastAt: ISL.coastAt, seaFloor: ISL.seaFloor,
                     WC: ISL.WC, hMax: ISL.hMax, grid: ISL.grid, albedo: ISL.albedo,
                     tint: ISL.tint, ori1: ISL.ori1, coast: ISL.coastU8 || null, canopy: ISL.canopyU8 || null, canopyP90: ISL.canopyP90,
-                    cover: ISL.coverU8 || null, ndvi: ISL.ndvi || null, lake: ISL.lake || null, ttype: ISL.ttype || null, hydro: ISL.hydro,
+                    cover: ISL.coverU8 || null, ndvi: ISL.ndvi || null, lake: ISL.lake || null, ttype: ISL.ttype || null, lakemask: ISL.lakemask || null, hydro: ISL.hydro, cellAt: ISL.cellAt,
                     farHeader: ISL.farHeader, farRoot: ISL.farRoot } : null,
     terrainH, waterH, surface, SURFACE,
+    get slopeMax() { return PM ? undefined : SLOPE_MAX; },   // the cone's bound (30_solver.js); none under a premises layer
     TILE, tile, aerodromes, settlements: SET.settlements,
     treesNear,
     // informative stage-3 block (not contract surface): road/building
@@ -4230,11 +4266,33 @@ function makeModifier(m, y0) {
     for (const p of pts) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); z0 = Math.min(z0, p[1]); z1 = Math.max(z1, p[1]); }
     const bbox = { x0: x0 - hw - fall, z0: z0 - hw - fall, x1: x1 + hw + fall, z1: z1 + hw + fall };
     const abs = !!m.abs;
+    // THE SEGMENTS ARE INDEXED (LOADING S2, G407). This apply ran for every
+    // terrain vertex, ground texel and tree-walk point inside the road's
+    // bbox and scanned the WHOLE polyline each time: 6.3 s of the island's
+    // boot in this one function (measured, tools/boot_perf.js). A segment can
+    // only move a point within `reach` = hw + fall of itself (weight is 0
+    // past it), so each segment is filed under every cell its bbox grown by
+    // `reach` touches, and a query reads its own cell's list. Byte-identical
+    // to the scan: a segment within reach of the point is always in the
+    // list, one beyond it weighs nothing whether it is scanned or not, and
+    // the list keeps the polyline's order so ties resolve to the same index.
+    const reach = hw + fall, CS = Math.max(64, 2 * reach), cells = new Map();
+    const ck = (i, j) => i + ',' + j;
+    for (let i = 0; i + 1 < pts.length; i++) {
+      const a = pts[i], b = pts[i + 1];
+      const i0 = Math.floor((Math.min(a[0], b[0]) - reach) / CS), i1 = Math.floor((Math.max(a[0], b[0]) + reach) / CS);
+      const j0 = Math.floor((Math.min(a[1], b[1]) - reach) / CS), j1 = Math.floor((Math.max(a[1], b[1]) + reach) / CS);
+      for (let ci = i0; ci <= i1; ci++) for (let cj = j0; cj <= j1; cj++) {
+        const k = ck(ci, cj); let l = cells.get(k); if (!l) { l = []; cells.set(k, l); } l.push(i);
+      }
+    }
     return { id: m.id, kind: 'grade', bbox, apply: (x, z, h) => {
       if (x < bbox.x0 || x > bbox.x1 || z < bbox.z0 || z > bbox.z1 || pts.length < 2) return h;
+      const list = cells.get(ck(Math.floor(x / CS), Math.floor(z / CS)));
+      if (!list) return h;
       let best = Infinity, ty = 0;
-      for (let i = 0; i + 1 < pts.length; i++) {
-        const a = pts[i], b = pts[i + 1];
+      for (let n = 0; n < list.length; n++) {
+        const i = list[n], a = pts[i], b = pts[i + 1];
         const dx = b[0] - a[0], dz = b[1] - a[1], l2 = dx * dx + dz * dz;
         const t = l2 > 1e-12 ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / l2)) : 0;
         const d = Math.hypot(x - (a[0] + dx * t), z - (a[1] + dz * t));
@@ -5346,7 +5404,7 @@ var ISLAND_GEN = (function () {
       terrainH, classAt, canopyAt, effClass, cellAt, coastAt, seaFloor: coast ? seaFloor : null, WC,
       albedo: src.grid.albedo || null,
       tint: src.grid.tint || null, ori1: src.grid.ori1 || null, coastU8: coast, canopyU8: canopy,
-      coverU8: cover, ndvi: src.grid.ndvi || null, lake: src.grid.lake || null, ttype: src.grid.ttype || null,
+      coverU8: cover, ndvi: src.grid.ndvi || null, lake: src.grid.lake || null, ttype: src.grid.ttype || null, lakemask: src.grid.lakemask || null,
       hydro: src.hydro || 'map',     // 'map': the cover's lakes, no bake water; 'proc': the analytic bake's lakes and rivers (G405, to compare)
       // the far terrain's own tree (eps 4): the leaves the renderer merges into the far mesh
       farHeader: src.far ? src.far.header : null,
@@ -5666,6 +5724,26 @@ function makeSim(def, world) {
   const FP = P_.flaps;   // per-aircraft high-lift deltas; undefined = no flaps
   let simT = 0;          // sim time for the deterministic wind field
   const out = { V: 0, alpha: 0, thrust: 0, wash: 0, alt: 0, vs: 0, thrustPer: [] };
+  // THE CLEARANCE CONE (2026-09-14, the gate rationalization). The ground pass
+  // below asked the world for the terrain under EVERY node EVERY substep —
+  // 73 to 156 times a frame, at 300 m as on the runway — and the noise stack
+  // behind terrainH was a third of a flown circuit's CPU. So the ground is
+  // sampled once per node per FRAME (gc*: where it was sampled and what it
+  // read), and inside the frame a node skips the sample while it is provably
+  // clear: the world publishes a slope bound S (world.slopeMax, a Lipschitz
+  // constant on terrainH), and a node c metres above its cached sample that
+  // has moved d metres sideways since cannot have met the ground while
+  // c > S·d. The skipped branch is EXACTLY the `pen <= 0 -> continue` the
+  // full sample would have taken (terrainH is pure and nothing else reads
+  // gy), so the trajectory is bit-identical — GATE GE flies it both ways and
+  // compares every p and v. A world without a bound (the island's raster, a
+  // premises layer) gets the old path; so does FLYDIY_EXACT_GROUND=1.
+  const GROUND_CONE_EPS = 0.01;
+  let coneOn = !(typeof process !== 'undefined' && process.env && process.env.FLYDIY_EXACT_GROUND === '1');
+  let coneLive = false, coneS2 = 0;
+  const gcx = new Float64Array(n), gcz = new Float64Array(n), gcy = new Float64Array(n);
+  out.gndSampled = 0; out.gndSkipped = 0;
+  function setGroundCone(on) { coneOn = !!on; }
   // THE FLOATS (H1, G382): a build on floats carries parts.floats — two
   // rigid node bodies — and the hydro law (32_hydro.js) runs on the hull
   // each float declares, its forces landing on the float's four frame
@@ -6516,7 +6594,13 @@ function makeSim(def, world) {
     const gH = world ? world.terrainH : null;
     for (let i = 0; i < n; i++) {
       const i3 = i*3;
-      const gy = gH ? gH(p[i3], p[i3+2]) : 0;
+      let gy;
+      if (coneLive) {
+        const dx = p[i3] - gcx[i], dz = p[i3+2] - gcz[i];
+        const c = p[i3+1] - r[i] - gcy[i] - GROUND_CONE_EPS;
+        if (c > 0 && c * c > coneS2 * (dx * dx + dz * dz)) { out.gndSkipped++; continue; }
+        gy = gH(p[i3], p[i3+2]); gcx[i] = p[i3]; gcz[i] = p[i3+2]; gcy[i] = gy; out.gndSampled++;
+      } else gy = gH ? gH(p[i3], p[i3+2]) : 0;
       const pen = gy + r[i] - p[i3+1];
       if (pen <= 0) continue;
       let Fn = KGn[i] * pen - CGn[i] * v[i3+1];
@@ -6623,6 +6707,15 @@ function makeSim(def, world) {
 
   function step(dtFrame, sub = P_.substeps ?? 24) {
     const dt = dtFrame / sub;
+    // the cone's frame-start samples (a bound the world declares, else off)
+    const S = coneOn && world ? world.slopeMax : undefined;
+    coneLive = typeof S === 'number' && Number.isFinite(S) && S >= 0;
+    out.gndSampled = 0; out.gndSkipped = 0;
+    if (coneLive) {
+      coneS2 = S * S;
+      const gH = world.terrainH;
+      for (let i = 0; i < n; i++) { gcx[i] = p[i*3]; gcz[i] = p[i*3+2]; gcy[i] = gH(p[i*3], p[i*3+2]); }
+    }
     for (let s = 0; s < sub; s++) { substep(dt); simT += dt; burn(dt); }
     readPanel(dtFrame);
   }
@@ -6745,7 +6838,7 @@ function makeSim(def, world) {
            // G197: the kernel's sources, readable (the gate asserts the weights' normalisation)
            induction: () => ({ WS: WS.slice(), plane: Array.from(PLANE), bHalf: Array.from(bHalf), Ez: Array.from(Ez), Dz: Array.from(Dz), Gam: Array.from(Gam), Wg: Array.from(Wg), zA: WS.map(j => sA[j*3+2]), zB: WS.map(j => sB[j*3+2]), A: WS.map(j => [sA[j*3], sA[j*3+1], sA[j*3+2]]), B: WS.map(j => [sB[j*3], sB[j*3+1], sB[j*3+2]]), d: sD.slice(), cpt: Array.from(cpt), pairs: pairs.length, loading: LOADING }),
            bodyOrigin,
-           setAtmos, setGroundRef, atmos: airOf, thrustAt, probeAir };
+           setAtmos, setGroundRef, setGroundCone, atmos: airOf, thrustAt, probeAir };
   return sim;
 }
 
@@ -10266,11 +10359,17 @@ function makeTestPilot(sim, def, world) {
 //
 // `makeCrosswindProbe(def, opts)` is the steppable form the page polls;
 // `genCrosswindLimit(def, opts)` runs it to the end for the gates. Both are
-// pure of THREE and of the page. opts: { world, band, step, res, cap, maxS }.
+// pure of THREE and of the page. opts: { world, band, step, res, cap, maxS,
+// memo }. `memo` (a Map) remembers each rung's flight by wind speed: a rung
+// is a function of the wind alone — the band, the step and the cap only
+// JUDGE it — so a second ladder over the same aeroplane (GATE TAKEOFF asks
+// three, with three bands) re-reads the rungs it already flew
+// (2026-09-14, the gate rationalization).
 // ============================================================
 function makeCrosswindProbe(def, opts) {
   opts = opts || {};
   const world = opts.world || makeWorld();
+  const memo = opts.memo instanceof Map ? opts.memo : null;
   const a = world.aerodromes[0];
   const site = (typeof siteOf === 'function') ? siteOf(a.id || 'HOME') : null;
   const R = siteRunway(a);
@@ -10284,6 +10383,13 @@ function makeCrosswindProbe(def, opts) {
   let cur = null, lo = 0, hi = null, calmTried = false, result = null;
 
   function start(w) {
+    if (memo && memo.has(w)) {                                // a rung already flown: re-judge it by THIS band
+      const m = memo.get(w);
+      const fin = m.why ? { ok: false, why: m.why }
+                        : { ok: m.roll <= band, why: m.roll <= band ? null : 'off the edge line' };
+      cur = { w, roll: m.roll, e: m.e, t: m.t, fin };
+      return;
+    }
     if (world.setWind) world.setWind({ base: [0, 0, w], gust: 0 });
     const sim = makeSim(def, world);
     sim.reset(0);
@@ -10297,6 +10403,7 @@ function makeCrosswindProbe(def, opts) {
   // one 1/60 s step of the departure in flight; true when it is decided
   function stepOne() {
     const c = cur;
+    if (c.fin) return true;                                   // remembered
     c.ap.update(1 / 60); c.sim.step(1 / 60); c.t += 1 / 60;
     const d = c.ap.dbg || {};
     if (c.ap.phase === 'ROLL') c.roll = Math.max(c.roll, Math.abs(d.z || 0));
@@ -10350,6 +10457,8 @@ function makeCrosswindProbe(def, opts) {
   }
   function record() {
     const c = cur, f = c.fin;
+    // the flight, not the verdict: the band judged `off the edge line`, every other why is the flight's own
+    if (memo && !memo.has(c.w)) memo.set(c.w, { roll: c.roll, e: c.e, t: c.t, why: f.why === 'off the edge line' ? null : f.why });
     runs.push({ w: c.w, ok: f.ok, roll: Math.round(c.roll * 100) / 100,
                 e: Math.round(c.e * 1000) / 1000, why: f.why });
     if (f.ok) lo = Math.max(lo, c.w);
@@ -10565,13 +10674,23 @@ function makePilot(sim, def, world, opts) {
     const PP = POWERPLANTS[def.params.powerplant];
     const PR = def.params.prop || PP.prop;
     const T0 = Math.max(1, PR.Tstatic * (def.params.nEngines || 1));
-    return () => Math.min(0.5, CRR * sim.totalM * 9.81 / T0);
+    // the surface's rolling resistance and the slope's pull, both live (P0.8)
+    return () => Math.min(0.5, (((gSurf && gSurf[0]) ?? CRR) + Math.max(0, -gGrade)) * sim.totalM * 9.81 / T0);
   })();
   // the stopping deceleration the accelerate-stop call plans with: the grass
   // datum's rolling + braking coefficients at the pilot's own brake limit,
   // taken at 80 % (a wet-side margin; the measured stop goes on the report)
-  const aStop = A.aStop || 9.81 * (CRR + (A.brakeMax || 0.3) * MU_BRAKE) * 0.8;
-  const stopDist = v => v * v / (2 * aStop) + v * 1.0;
+  // P0.8 (PILOT-ROADMAP §0.2): THE GROUND IS NOT LEVEL GRASS. The stop
+  // decelerates on the SURFACE under the wheels (GROUND_SURF's rolling and
+  // braking coefficients per class — the solver's own table) and on the
+  // GRADIENT along the run (g sin: uphill helps a stop, hurts a take-off);
+  // both read live (`groundHere`), the grass datum as the fallback.
+  let gSurf = null, gGrade = 0;                  // the surface row and the gradient under the aeroplane, per update
+  const aStopOf = () => {
+    const row = gSurf || (typeof GROUND_SURF === 'object' && GROUND_SURF[0]) || [CRR, MU_BRAKE, 0.8];
+    return A.aStop || 9.81 * ((row[0] ?? CRR) + (A.brakeMax || 0.3) * (row[1] ?? MU_BRAKE)) * 0.8 + 9.81 * gGrade;
+  };
+  const stopDist = v => v * v / (2 * Math.max(0.5, aStopOf())) + v * 1.0;
   // the run a take-off needs from a standstill: most of the sheet's roll
   // (Vr is reached before the sheet's lift-off point), the stop from Vr, the
   // reserve — the SAME arithmetic the roll rejects with, so the planner and
@@ -10703,6 +10822,7 @@ function makePilot(sim, def, world, opts) {
   let flI = 0, flCap = 0, flTau = 3.2, flVsF = 0, tdThree = false;
   // G381.1: the power assist on the approach (see apply)
   let pAsst = 0;
+  let gearH = null, onGT = 0;             // P0.8: the CG's rest height above the terrain; the contact's duration
   // P0.5 (PILOT-ROADMAP §6.3 rule 1): TECS's own state — the throttle and the
   // balance integrators, the filtered rates, the speed weight
   const useTecs = opts.tecs !== false;
@@ -10807,6 +10927,14 @@ function makePilot(sim, def, world, opts) {
   };
   // a point in a landing frame: s along u, c to the LEFT of u
   const wp = (F, s, c) => [F.ox + s * F.ux + c * F.uz, F.oz + s * F.uz - c * F.ux];
+  // P0.8: the slope ends on the AIM POINT'S GROUND — the CG's rest altitude
+  // there (terrain + gearH), not the flat datum; the runway's profile is
+  // read straight off the terrain (the premises' `profile` grades it)
+  const aimAlt = () => {
+    if (!world || typeof world.terrainH !== 'function' || !ap.frame) return ap.refAlt;
+    const P0 = wp(ap.frame, ap.xAim, 0);
+    return world.terrainH(P0[0], P0[1]) + (gearH || 0);
+  };
   const leftOf = (F, cg) => (cg[0] - F.ox) * F.uz - (cg[2] - F.oz) * F.ux;
   const alongOf = (F, cg) => (cg[0] - F.ox) * F.ux + (cg[2] - F.oz) * F.uz;
   const legGeom = (L) => {
@@ -10839,7 +10967,13 @@ function makePilot(sim, def, world, opts) {
     const hC = ap.hCruise;
     const Dfaf = hC / ap.gs;
     const Diaf = Dfaf + Math.max(400, 10 * VTurn);
-    const W = clamp(ST.patW * Rturn, 300, 1800);
+    // P0.8: the crosswind leg carries TWO fillets, each of the radius the
+    // aeroplane turns at the speed it flies there (the cruise speed plus the
+    // wind, at the planned bank) — a width planned on VTurn alone put the
+    // beaver's two 365 m fillets on a 565 m leg, patternPath halved them,
+    // and the aeroplane crossed the downwind by 240 m at its bank limit
+    const wv0 = windAt(to, 30), RcW = (ap.VCruise + Math.hypot(wv0[0], wv0[1])) ** 2 / (9.81 * Math.tan(bankLim)) * 1.05;
+    const W = clamp(Math.max(ST.patW * Rturn, 2.2 * RcW), 300, 1800);
     ap.plan = { F, sAim: ap.xAim, sFaf: ap.xAim - Dfaf, sIaf: ap.xAim - Diaf, W, hC, side: 1 };
     return ap.plan;
   };
@@ -10866,7 +11000,13 @@ function makePilot(sim, def, world, opts) {
     const nodes = [], ids = [];
     const add = (x, z, r) => { const id = 'p' + nodes.length; nodes.push({ id, x, z, kind: 'air', r }); ids.push(id); };
     const speedOf = L => L.V === 'turn' ? VTurn : L.V === 'climb' ? ap.VClimb : L.V === 'cruise' ? ap.VCruise : ap.VAppr;
-    const rOf = (Vl, climbing) => Vl * Vl / (9.81 * Math.tan(climbing ? bC : bankLim)) * 1.05;
+    // P0.8: the fillet is followed over the GROUND (L1 on the ground track),
+    // so it is planned at the ground speed a turn can reach — the airspeed
+    // plus the wind (the beaver / twin in 2 m/s across crossed the crosswind
+    // leg by 190-240 m on a fillet planned in still air); a wider fillet is
+    // always flyable, the aeroplane banks a little less
+    const wv = windAt(ap.route.to || ap.route.from, 30), wMag = Math.hypot(wv[0], wv[1]);
+    const rOf = (Vl, climbing) => (Vl + wMag) * (Vl + wMag) / (9.81 * Math.tan(climbing ? bC : bankLim)) * 1.05;
     if (from) add(from[0], from[1], 0);
     for (let k = 0; k < legs.length; k++) {
       const L = legs[k], N = legs[k + 1];
@@ -11000,6 +11140,22 @@ function makePilot(sim, def, world, opts) {
     nose[0] /= nL; nose[1] /= nL;
     const terrainNow = (world && typeof world.terrainH === 'function') ? world.terrainH(cg[0], cg[2]) : ap.refAlt;
     const aglT = cg[1] - terrainNow;
+    // P0.8: THE HEIGHT ABOVE THE GROUND UNDER THE WHEELS — `agl` is the height
+    // above one flat datum (the rest height at the spawn), and on a sloped
+    // strip that datum meets the ground 770 m before the aim or 34 m above it
+    // (G399.1's fixture). aglG subtracts the CG's rest height above the
+    // terrain (gearH, measured once at rest) from aglT; without a world it
+    // is agl. The flare, the screen height, the balk and the hold-off read it.
+    if (gearH == null && world && typeof world.terrainH === 'function') gearH = cg[1] - terrainNow;
+    const aglG = (world && typeof world.terrainH === 'function') ? aglT - (gearH || 0) : agl;
+    // the surface class and the gradient along the nose, read on the ground
+    if (world && typeof world.surface === 'function' && typeof GROUND_SURF === 'object') {
+      const sc = world.surface(cg[0], cg[2]); gSurf = GROUND_SURF[sc] || null;
+    }
+    if (world && typeof world.terrainH === 'function') {
+      const nx0 = -xA[0], nz0 = -xA[2], nl0 = Math.hypot(nx0, nz0) || 1;
+      gGrade = (world.terrainH(cg[0] + nx0 / nl0 * 40, cg[2] + nz0 / nl0 * 40) - world.terrainH(cg[0] - nx0 / nl0 * 40, cg[2] - nz0 / nl0 * 40)) / 80;
+    }
 
     let tx = ap.targetDir[0], tz = ap.targetDir[2];
     if (ap.trackHold) {
@@ -11046,7 +11202,11 @@ function makePilot(sim, def, world, opts) {
     vPrev = V;
 
     const c = sim.ctl, onG = sim.wheelsOnGround();
-    if (onG > 0 && agl < A.aglGuard && V < A.VRot * 0.9
+    let deFloor = -1;                         // G396.2: the water roll's back-stick floor, read by the servo (-1 = none; 0 froze every nose-down command — the pilot-track session, 2026-09-14)
+    // P0.8: A BUMP IS NOT A TOUCHDOWN — the balk detector wants the wheels
+    // on the ground for 0.3 s (a rough strip's contact flickers)
+    onGT = onG > 0 ? onGT + dt : 0;
+    if (onGT > 0.3 && aglG < A.aglGuard && V < A.VRot * 0.9
         && ['LIFTOFF', 'CLIMB'].includes(ap.phase)) {
       rollN++;
       if (rollN >= 3) {
@@ -11071,7 +11231,15 @@ function makePilot(sim, def, world, opts) {
       thCA += clamp(thC - thCA, -sl, sl);
       IthMax += clamp(IthMaxT - IthMax, -0.10 * dt, 0.10 * dt);
       Ith = clamp(Ith + (IthGain ?? (A.pitchI ?? 0.05)) * (thCA - th) * dt, -IthMax, IthMax);
-      c.de = clamp((A.pitchP ?? 1.2) * pitchK * (thCA - th) - (A.pitchD ?? 1.8) * pitchDK * q + Ith, -0.30, 0.35);
+      // G396.2: ON THE STEP THE STICK COMES ALL THE WAY BACK. The 0.35 stop
+      // is a wheel's rotation (the ground never pins the tail); a planing
+      // float rides nose-low against the thrust line and the servo sat on
+      // its stop from 20 m/s to a 145 km/h lift-off (Vs 66) — a seaplane
+      // pilot holds full back stick until the hull lets go, then eases.
+      // Measured on the card: 0.7 lifts at 102 km/h, the fixture at 86.
+      const deTop = (sim.hydro && onG > 0) ? (A.deWater ?? 0.70) : 0.35;
+      c.de = clamp((A.pitchP ?? 1.2) * pitchK * (thCA - th) - (A.pitchD ?? 1.8) * pitchDK * q + Ith, -0.30, deTop);
+      if (deFloor > c.de) c.de = deFloor;
     };
     // the roll servo alone: a bank command in, the aileron and the yaw damper out
     const rollTo = (phC) => {
@@ -11205,7 +11373,7 @@ function makePilot(sim, def, world, opts) {
       let hdotC;
       if (o.vs != null) hdotC = o.vs;
       else if (o.gs != null) {
-        const d = ap.xAim - sAl, hGS = ap.refAlt + Math.max(0, d) * o.gs;
+        const d = ap.xAim - sAl, hGS = aimAlt() + Math.max(0, d) * o.gs;
         hdotC = -(o_.Vg ?? V) * o.gs + 0.2 * (hGS - cg[1]);
       } else hdotC = 0.2 * ((o.alt ?? cg[1]) - cg[1]);
       hdotC = clamp(hdotC, vsDn, vsUp);
@@ -11315,7 +11483,7 @@ function makePilot(sim, def, world, opts) {
       c.brake = Vg > Vtgt + 0.8 ? clamp(0.3 * (Vg - Vtgt - 0.8), 0, 0.6) : 0;
       c.da = clamp(-2.0 * ph - 1.0 * p, -0.25, 0.25);
     };
-    const vsAgl = v => agl < A.hSafe ? Math.max(v, 1.0) : v;
+    const vsAgl = v => aglG < A.hSafe ? Math.max(v, 1.0) : v;
     const taxiV = (A.taxiV ?? 5.0) * ST.taxiK;
 
     // ---- THE AFCS: modes and selected targets --------------------------------------
@@ -11395,7 +11563,7 @@ function makePilot(sim, def, world, opts) {
         case 'FLC': holdPitch(clamp(A.climbThBase + A.climbThGain * (V - SEL.ias), 0.02, A.thMax)); break;
         case 'GS': {
           const d = ap.xAim - sAl;
-          const hGS = ap.refAlt + Math.max(0, d) * SEL.gs;
+          const hGS = aimAlt() + Math.max(0, d) * SEL.gs;
           holdVS(clamp(-(o_.Vg ?? V) * SEL.gs + 0.12 * (hGS - cg[1]), Math.min(-3.0, -1.6 * V * SEL.gs), 0.5));
           break;
         }
@@ -11812,6 +11980,13 @@ function makePilot(sim, def, world, opts) {
         IthMaxT = rotating ? (A.rotateIMax ?? 0.30) : 0.15;
         IthGain = rotating ? (A.rotateI ?? 0.8) : null;
         engage('RWY', vert, 'SET', { pitch, de: A.rollDe, thr: ap.t > 0.5 ? thrRoll : 0 });
+        // G396.2: ON THE WATER, FULL BACK STICK THROUGH THE HUMP AND OFF THE
+        // STEP. The attitude servo asks for the lift-off pitch and its gains
+        // (an air loop) reach 0.38 of stick, which a planing float ignores:
+        // the card rode the step nose-low to a 145 km/h lift-off (Vs 66).
+        // A seaplane pilot holds the stick back from the hump until the hull
+        // lets go; the servo eases it from there. Measured: 102 km/h.
+        if (sim.hydro && onG > 0 && V > 0.45 * vr) deFloor = A.deWater ?? 0.70;
         c.brake = 0;
         if (onG === 0 && V > vr) { go('LIFTOFF'); thLift0 = th; IthMaxT = 0.15; IthGain = null; }
         break;
@@ -11842,13 +12017,19 @@ function makePilot(sim, def, world, opts) {
         // VClimb instead of climbing for ever 0.5 m/s under VClimbMin (the
         // default garage build did exactly that; see 41_test_pilot.js)
         let thT = Math.min(thLift0 + (A.liftoffRamp ?? 9) * phaseT, A.liftoffTh);
-        if (agl > A.hSafe)
+        // G396.2: a seaplane's lift-off is TRIMMED, not held — the thrust line
+        // over the CG asks ~0.5 of stick to hold the attitude at 27 m/s, the
+        // integrator's 0.15 could not, the nose fell, the floats touched
+        // again and it skimmed the step to 145 km/h. The water's own
+        // integrator ceiling and gain, until CLIMB.
+        if (sim.hydro && agl < 2 * A.hSafe) { IthMaxT = A.liftoffIWater ?? 0.35; IthGain = A.rotateI ?? 0.8; }
+        if (aglG > A.hSafe)
           thT = Math.min(thT, clamp(A.climbThBase + A.climbThGain * (V - ap.VClimb), 0.02, A.thMax));
         engage('LOC', 'PITCH', 'FULL', { pitch: thT, bank: 0.15 });
         flapTgt = fTO;
         const left = runwayLeft();
         setStatus('climbing out of ground effect', [
-          cond('height', agl, A.hSafe, agl > A.hSafe, 'm'),
+          cond('height', aglG, A.hSafe, aglG > A.hSafe, 'm'),
           cond('airspeed', V, A.VClimbMin, V > A.VClimbMin, 'm/s')]);
         // THE PUT-DOWN, and V1. A hover in ground effect goes back on the
         // wheels after 25 s (the HOVER fixture) — or at once, while a stop on
@@ -11858,7 +12039,7 @@ function makePilot(sim, def, world, opts) {
         // the game on a marginal build (a 53 s roll to Vr, airborne with
         // 150 m left), the old rule dropped it three seconds after lift-off
         // into the last of the grass, which is the worse of the two ends.
-        const lowStuck = agl < A.hSafe * 0.6;
+        const lowStuck = aglG < A.hSafe * 0.6;
         const canStop = left > stopDist(V) + 40;
         if ((phaseT > 25 && lowStuck) || (lowStuck && vsSlow < 0.3 && canStop && left - stopDist(V) < 160 && phaseT > 3)) {
           say('wont-climb', 'airborne ' + Math.round(phaseT) + ' s and still at ' + agl.toFixed(1) +
@@ -11872,7 +12053,10 @@ function makePilot(sim, def, world, opts) {
         }
         // ...and clearly away (twice the screen height) goes to CLIMB whatever
         // its speed — CLIMB's law finishes the acceleration (G208.3)
-        if (agl > A.hSafe && (V > A.VClimbMin || agl > 2 * A.hSafe)) { go('CLIMB'); climbMode = true; ceilT = 0; }
+        if (aglG > A.hSafe && (V > A.VClimbMin || aglG > 2 * A.hSafe)) {
+          go('CLIMB'); climbMode = true; ceilT = 0;
+          IthMaxT = 0.15; IthGain = null;     // G396.2: the water's integrator stays on the water (left in, it hunted the whole circuit: 240 s on final, never down)
+        }
         break;
       }
 
@@ -11996,7 +12180,7 @@ function makePilot(sim, def, world, opts) {
         // throttle at the approach speed
         ap.dirX = 1;
         const d = ap.xAim - sAl;
-        const hGS = ap.refAlt + Math.max(0, d) * ap.gs;
+        const hGS = aimAlt() + Math.max(0, d) * ap.gs;
         const above = cg[1] - hGS;
         if (!slopeCaptured && above < 4) slopeCaptured = true;
         // G381: THE LEVEL SEGMENT IS LATCHED — its target was min(cg[1],
@@ -12039,7 +12223,7 @@ function makePilot(sim, def, world, opts) {
           cond('to the aim', Math.round(d), 0, d <= 0, 'm'),
           cond('above slope', Math.round(above), ST.gaHigh, above < ST.gaHigh, 'm'),
           cond('off centre', Math.round(Math.abs(sCr)), ST.gaXT, Math.abs(sCr) < ST.gaXT, 'm'),
-          cond('flare at', agl.toFixed(1), A.flareAgl, agl < A.flareAgl, 'm')]);
+          cond('flare at', aglG.toFixed(1), A.flareAgl, aglG < A.flareAgl, 'm')]);
         gaT = above > ST.gaHigh && d < 600 ? gaT + dt : 0;
         if (gaT > 3) { if (canGA) { goAround('high on the slope ' + Math.round(d) + ' m out'); break; }
                        else if (!committed) { committed = true; say('committed-landing', 'high but committed'); } }
@@ -12055,7 +12239,7 @@ function makePilot(sim, def, world, opts) {
         if (ap.t - finalT0 > 240 && canGA) { goAround('final took ' + Math.round(ap.t - finalT0) + ' s'); break; }
         // G381: the hold-off begins 1.3x higher than the ramp did — it has a
         // sink to arrest AND a speed to bleed, and the pull takes a second to bite
-        if (agl < (A.flareK ?? 1.3) * A.flareAgl) {
+        if (aglG < (A.flareK ?? 1.3) * A.flareAgl) {
           go('FLARE'); thFlare0 = th; arc = null;
           // G381: the hold-off's timescale (continuous with the sink it
           // arrives with), its cap (the three-point attitude on a
@@ -12117,7 +12301,7 @@ function makePilot(sim, def, world, opts) {
           // beats a stall from a metre
           const vr = A.VRot || 18;
           const sinkF = (A.flareSink ?? 0.35) + 0.35 * clamp((1.15 * vr - V) / (0.10 * vr), 0, 1);
-          const vsC = -Math.max(sinkF, Math.max(0, agl) / flTau);
+          const vsC = -Math.max(sinkF, Math.max(0, aglG) / flTau);
           const ev = vsC - flVsF;
           // the elevator has no more to give: stop winding the demand up
           const deSat = aDe > 0.30;
@@ -12213,7 +12397,7 @@ function makePilot(sim, def, world, opts) {
       aDr += clamp(c.dr - aDr, -A.slew * dt, A.slew * dt); c.dr = aDr;
     } else { aDa = c.da; aDr = c.dr; }
     holdWas = holdActive; holdActive = false;
-    ap.dbg = { e, th, ph, q, beta, V, alt: cg[1], z: sCr, s: sAl, agl, thRest, flCap, tecs: AF.vert === 'TECS' ? tecsDbg : null,
+    ap.dbg = { e, th, ph, q, beta, V, alt: cg[1], z: sCr, s: sAl, agl, aglG, grade: gGrade, thRest, flCap, tecs: AF.vert === 'TECS' ? tecsDbg : null,
                xt: taxiXT, sRem: taxiSRem, tailUp: tailUpNow };
     // the measurements a panel reads (ap.instruments), SI
     ap._m = { ias: V, tas: Vt, gs: Vg, alt: cg[1], agl, aglT, vs: vcg[1], pitch: th, bank: ph,
@@ -12222,116 +12406,6 @@ function makePilot(sim, def, world, opts) {
               beta, x: cg[0], z: cg[2], onGround: onG, t: ap.t };
   };
   return ap;
-}
-// ============================================================
-// THE MACHINE SHEET (P0.4 of PILOT-ROADMAP-2026-09-14.md) — the one place
-// the pilot reads the aeroplane from.
-//
-// PILOT-ROADMAP §6.3 rule 5: "the machine is a sheet of measured numbers,
-// and the sheet is the only source." Before this the pilot knew the
-// aeroplane through genAP's constants (ratios of the analytic stall) and
-// genTuneAP's fits; the bench measured the same aeroplane — the stall in
-// both configurations, the climb gradient, the glide ratio and its speed,
-// the take-off run, the ground power cap — and the pilot never read it.
-//
-// WHAT IT IS. One flat record, SI, built from what exists: `def.params.gen`
-// (the tunnel's measured block), `def.params.ap` (the speed ladder genAP
-// derived, kept as the fallback), and `genShakedown`'s output when the
-// caller has one (the garage memoises it; a gate passes it; the pilot asks
-// for it lazily and does without — the fields that need it read null).
-// Every field says where it came from (`src`): 'measured' (the tunnel or
-// the shakedown), 'derived' (a textbook ratio over a measured number, named
-// in the comment), 'genAP' (the old constant, until a measurement replaces
-// it). Nothing here is tuned; a number the bench cannot measure yet is null
-// and the consumer falls back, never a guess dressed as a fact.
-//
-// THE V-SPEEDS AND THE RATIOS (light-aeroplane practice, the same for a Cub
-// and a flying boat):
-//   Vs      clean stall (VsMeas when the tunnel measured it, else analytic)
-//   Vs0     stall in the landing configuration (VsFlap; = Vs when flapless)
-//   Vref    1.30 Vs0 — the approach reference speed
-//   Vrot    genAP's VRot (0.99 Vs, G159: the derived rotation)
-//   Vy      genAP's VClimb (1.38 Vs), where gammaClimb was measured
-//   Vx      0.87 Vy — derived; the best-angle speed is not measured yet
-//   Vbg     the best-glide speed, measured (the shakedown's L/D sweep)
-//   Vms     0.76 Vbg — the minimum-sink speed (3^-1/4, a parabolic polar)
-//   Vcruise genAP's VCruise (1.71 Vs)
-//   Vne     null — not measured; a consumer that needs a ceiling uses 1.5 Vcruise and says so
-// THE ENERGY LIMITS (what TECS reads, P0.5):
-//   climbMax  gammaClimb x Vy (m/s) — measured at full thrust
-//   sinkMin   0.877 x Vbg / LDbest (m/s) — the minimum sink at idle, derived
-//             from the measured glide (3^(3/4)/2 on a parabolic polar)
-//   sinkBg    Vbg / LDbest — the sink at best glide
-//   gammaClimb, LDbest — measured
-// THE RUNS: TORun (measured, the sheet's), LDGrun (derived: the stop from
-// 1.15 Vs0 at the grass datum's braking, the accelerate-stop's own law).
-// THE ATTITUDES (rad, measured): alphaAppr, alphaTD (1.10 Vs0), alphaCruise,
-// aStall, thMax / flareThMax / liftoffTh (genTuneAP's, from the measured
-// attitudes). THE THROTTLE: thrCruise (measured), thrAppr (genAP), groundCap
-// (measured: the power nose-over cap). THE EFFECTORS: what this machine
-// has — engines, flaps (and their landing setting), the gear type, floats.
-// ============================================================
-function machineSheet(def, opts) {
-  opts = opts || {};
-  const A = def.params.ap || {}, G = def.params.gen || {}, P = def.params;
-  const sh = typeof opts.shakedown === 'function' ? opts.shakedown() : (opts.shakedown || null);
-  const src = {};
-  const put = (k, v, s) => { src[k] = v == null ? null : s; return v == null ? null : v; };
-  const r2 = v => v == null ? null : Math.round(v * 100) / 100;
-  const Vs = put('Vs', G.VsMeas ?? G.Vs ?? (A.VRot ? A.VRot / 0.99 : null), G.VsMeas != null ? 'measured' : G.Vs != null ? 'measured' : 'genAP');
-  const flapsLdg = !!(P.flaps && (P.flaps.ldg ?? 1) > 0) && !G.landsFlapless;
-  const Vs0 = put('Vs0', flapsLdg && G.VsFlap != null ? G.VsFlap : Vs, flapsLdg && G.VsFlap != null ? 'measured' : src.Vs);
-  const Vy = put('Vy', A.VClimb ?? null, 'genAP');
-  const Vbg = put('Vbg', sh && sh.VbestLD != null ? sh.VbestLD : null, 'measured');
-  const LDbest = put('LDbest', sh && sh.LDbest != null ? sh.LDbest : null, 'measured');
-  const gammaClimb = put('gammaClimb', G.gammaClimb ?? null, 'measured');
-  const trike = P.ap && P.ap.rolloutMode === 'trike' || (P.twSteer || 0.5) < 0;
-  // the stop from 1.15 Vs0: the pilot's accelerate-stop law (43_pilot.js aStop)
-  const aStop = A.aStop || 9.81 * ((typeof CRR === 'number' ? CRR : 0.05) + (A.brakeMax || 0.3) * (typeof MU_BRAKE === 'number' ? MU_BRAKE : 0.5)) * 0.8;
-  const Vtd = Vs0 != null ? 1.15 * Vs0 : null;
-  const S = {
-    Vs, Vs0, Vref: put('Vref', Vs0 != null ? 1.30 * Vs0 : null, 'derived'),
-    Vrot: put('Vrot', A.VRot ?? null, 'genAP'), Vy, Vx: put('Vx', Vy != null ? 0.87 * Vy : null, 'derived'),
-    Vbg, Vms: put('Vms', Vbg != null ? 0.76 * Vbg : null, 'derived'),
-    Vcruise: put('Vcruise', A.VCruise ?? null, 'genAP'), Vne: put('Vne', null, 'derived'),
-    climbMax: put('climbMax', gammaClimb != null && Vy != null ? gammaClimb * Vy : null, 'measured'),
-    sinkBg: put('sinkBg', Vbg != null && LDbest ? Vbg / LDbest : null, 'measured'),
-    sinkMin: put('sinkMin', Vbg != null && LDbest ? 0.877 * Vbg / LDbest : null, 'derived'),
-    gammaClimb, LDbest,
-    TORun: put('TORun', A.TORun ?? (sh && sh.TORun) ?? null, 'measured'),
-    LDGrun: put('LDGrun', Vtd != null ? Vtd * Vtd / (2 * aStop) + Vtd * 1.0 : null, 'derived'),
-    alphaAppr: put('alphaAppr', G.alphaAppr ?? null, 'measured'),
-    alphaTD: put('alphaTD', G.alphaTD ?? null, 'measured'),
-    alphaCruise: put('alphaCruise', G.alphaCruise ?? null, 'measured'),
-    aStall: put('aStall', G.aStall ?? null, 'measured'),
-    thMax: put('thMax', A.thMax ?? null, 'genAP'), flareThMax: put('flareThMax', A.flareThMax ?? null, 'genAP'),
-    liftoffTh: put('liftoffTh', A.liftoffTh ?? null, 'genAP'),
-    thrCruise: put('thrCruise', A.thrCruise ?? null, 'measured'), thrAppr: put('thrAppr', A.thrAppr ?? null, 'genAP'),
-    groundCap: put('groundCap', sh && sh.groundThrCap != null ? sh.groundThrCap : null, 'measured'),
-    mass: put('mass', G.W != null ? G.W / 9.81 : (sh && sh.mass) || null, 'measured'),
-    W: put('W', G.W ?? (sh && sh.W) ?? null, 'measured'),
-    wingLoad: put('wingLoad', sh && sh.wingLoad != null ? sh.wingLoad : null, 'measured'),
-    staticMargin: put('staticMargin', sh && sh.staticMargin != null ? sh.staticMargin : null, 'measured'),
-    xwindLimit: put('xwindLimit', opts.xwind != null ? opts.xwind : null, 'measured'),
-    elevIdle: put('elevIdle', null, 'measured'),            // elevator authority at idle: not measured yet (the C172 / Caravan finding)
-    effectors: {
-      engines: P.nEngines || 1,
-      flaps: !!P.flaps, flapLdg: P.flaps ? (P.flaps.ldg ?? 1) : 0, flapTO: P.flaps ? (P.flaps.to ?? 0) : 0,
-      gear: trike ? 'trike' : 'taildragger',
-      floats: !!(def.hydro || (def.parts && def.parts.floats)),
-      spoilers: false,
-    },
-    src,
-    shakedown: !!sh,
-  };
-  // the same numbers, rounded, for a plaque or a status line
-  S.show = () => {
-    const o = {};
-    for (const k of ['Vs', 'Vs0', 'Vref', 'Vrot', 'Vx', 'Vy', 'Vbg', 'Vms', 'Vcruise', 'climbMax', 'sinkMin', 'LDbest', 'TORun', 'LDGrun', 'mass'])
-      o[k] = r2(S[k]);
-    return o;
-  };
-  return S;
 }
 // ============================================================
 // THE MACHINE SHEET (P0.4 of PILOT-ROADMAP-2026-09-14.md) — the one place
@@ -18560,8 +18634,11 @@ function genLattice(S, gearX, track, kScale, gross) {
     const bK = ((S.fuse.boom === 'rod' && cls === 'fus' && !mnt &&
                  P[a][0] >= S.fuse.boxRear - 1e-6 && P[b][0] >= S.fuse.boxRear - 1e-6)
       ? rodK() : 1) * ((opt && opt.kx > 0) ? opt.kx : 1);
-    const bm = { a, b, k: row(MM.k, cls) * (isG ? kG : KS) * kGain * mK * bK,
-                 c: row(MM.c, cls) * (isG ? cG : CS) * Math.sqrt(mK) * Math.sqrt(bK),
+    // G396.2: `opt.kMul` — a member of a class at a multiple of its k (the
+    // float truss: gear-class tube that is NOT a spring), c by its root
+    const kMul = (opt && opt.kMul) || 1;
+    const bm = { a, b, k: row(MM.k, cls) * (isG ? kG : KS) * kGain * mK * bK * kMul,
+                 c: row(MM.c, cls) * (isG ? cG : CS) * Math.sqrt(mK) * Math.sqrt(bK) * Math.sqrt(kMul),
                  gear: isG, cls, ext: vis === 'inner' ? false : (!!ext || isG),
                  vis: vis || null, L };
     if (opt && opt.tens) bm.tens = true;
@@ -20193,7 +20270,17 @@ function genLattice(S, gearX, track, kScale, gross) {
       // top of the 73 kg pair, and the single 582 sat at the hump at 6.7 m/s
       // (T/W 0.216). The struts, spreaders and wires below are real and stay
       // billed.
-      const NM = { noMass: true };
+      // ...and STIFF: the gear class is the suspension's (30x softer than a
+      // fuselage tube); the hull is a rigid body, x8 (still under the engine
+      // bearer's omega, so no substep is paid). THE STRUTS STAY AT THE GEAR
+      // CLASS — measured (2026-09-14, the fixture's circuit, three builds):
+      // struts at x8 or x3 and the pilot's approach goes into a lateral
+      // limit cycle (ailerons on the stops, circling at 25 m/s, 190-300 m
+      // off on short final, go-around); the hull and the spreaders at x8
+      // with the struts as they were flies the circuit as before. The
+      // struts' compliance is damping the pilot's roll loop, which is the
+      // pilot's matter (PILOT-ROADMAP), not the float's.
+      const NM = { noMass: true, kMul: 8 }, KM = { kMul: 1 };
       for (let i = 0; i + 1 < 4; i++) {
         B(K[i], K[i + 1], 'gear', false, 'inner', undefined, NM); B(DL[i], DL[i + 1], 'gear', false, 'inner', undefined, NM); B(DR[i], DR[i + 1], 'gear', false, 'inner', undefined, NM);
         B(K[i], DL[i + 1], 'gear', false, 'inner', undefined, NM); B(K[i], DR[i + 1], 'gear', false, 'inner', undefined, NM);
@@ -20203,9 +20290,14 @@ function genLattice(S, gearX, track, kScale, gross) {
       clusters.push({ cls: 'float', tag: 'FLT' + (sd < 0 ? 'L' : 'R'), nodes: all });
       const Din = sd < 0 ? DR : DL, Dout = sd < 0 ? DL : DR;
       const fB = sd < 0 ? fwdL : fwdR, aB = sd < 0 ? AA.BL : AA.BR, fT = sd < 0 ? F[iFwd].TL : F[iFwd].TR;
-      B(Din[1], fB, 'gear', true, 'leg'); B(Din[2], aB, 'gear', true);
-      B(Dout[2], fT, 'gear', false, 'inner'); B(Dout[1], fB, 'gear', true, 'wire');
-      B(Din[2], fB, 'gear', true, 'wire'); B(Din[1], aB, 'gear', true, 'wire');
+      // G396.2: A FLOAT INSTALLATION HAS NO SPRING (the user: "quite
+      // flexible, almost springy"). The forward strut was the gear's `leg`
+      // member — the suspension spring, KS x SUS — so the whole float pair
+      // rode on two bungees; every member here is BRACING (KS x ARCH.k),
+      // a streamlined steel tube like the rest of the truss.
+      B(Din[1], fB, 'gear', true, undefined, undefined, KM); B(Din[2], aB, 'gear', true, undefined, undefined, KM);
+      B(Dout[2], fT, 'gear', false, 'inner', undefined, KM); B(Dout[1], fB, 'gear', true, 'wire', undefined, KM);
+      B(Din[2], fB, 'gear', true, 'wire', undefined, KM); B(Din[1], aB, 'gear', true, 'wire', undefined, KM);
       // THE TRUSS MUST BE TALL (H2, G389): with the deck a hand under the
       // belly nodes the four points of the side truss are nearly collinear
       // and its pitch stiffness goes as the square of nothing — measured, a
@@ -20214,7 +20306,7 @@ function genLattice(S, gearX, track, kScale, gross) {
       // at 1 deg. The loads go up to the top longerons as well: two
       // diagonals to the frames' top corners, inside the covering
       const aT = sd < 0 ? AA.TL : AA.TR;
-      B(Din[1], aT, 'gear', false, 'inner'); B(Din[2], fT, 'gear', false, 'inner');
+      B(Din[1], aT, 'gear', false, 'inner', undefined, KM); B(Din[2], fT, 'gear', false, 'inner', undefined, KM);
       // the slab table for 32_hydro's force distribution: every station's
       // keel and deck edges, float-frame rest coordinates (x aft of the step)
       const slab = { x: stas.slice(), st: stas.map((xs, i) => ({ ids: [K[i], DL[i], DR[i]],
@@ -20223,7 +20315,7 @@ function genLattice(S, gearX, track, kScale, gross) {
                     tetraLocal: [Q[6], Q[0], Q[7], Q[8]], slab, P: FP, pos: [gx, yK, zc] });
     }
     const [FL, FR] = FLOATS;
-    for (const i of [1, 2]) { B(FL.DR[i], FR.DL[i], 'gear', true); B(FL.DR[i], FR.DL[i === 1 ? 2 : 1], 'gear', true, 'wire'); }
+    for (const i of [1, 2]) { B(FL.DR[i], FR.DL[i], 'gear', true, undefined, undefined, { kMul: 8 }); B(FL.DR[i], FR.DL[i === 1 ? 2 : 1], 'gear', true, 'wire', undefined, { kMul: 8 }); }
     GAL = FL.K[2]; GAR = FR.K[2]; TW = -1; twX = gx; twY = yK;
   }
 
