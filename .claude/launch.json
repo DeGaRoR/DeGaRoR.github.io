@@ -618,6 +618,16 @@
         "8450"
       ],
       "port": 8450
+    },
+    {
+      "name": "flydiy-triage",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "D:/Dev/DeGaRoR.github.io/.claude/worktrees/playtest-feedback-triage-70ae30/flyDiy/tools/_serve.js",
+        "8480",
+        "D:/Dev/DeGaRoR.github.io/.claude/worktrees/playtest-feedback-triage-70ae30"
+      ],
+      "port": 8480
     }
   ]
 }
