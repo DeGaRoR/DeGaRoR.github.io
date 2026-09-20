@@ -60,7 +60,17 @@ var SKY_GLARE = (function () {
     const occ = occluders() || [];
     if (occ.length && _ray.o) {
       _ray.o.set(origin, dir);
-      const hits = _ray.o.intersectObjects(occ, true);
+      // G437 (A5): a raycast over the whole shed threw "Cannot read properties of
+      // null (reading 'matrixWorld')" ~25 times on every mood change (a mesh in
+      // the scene mid-rebuild, or a skinned one whose bones are not bound yet);
+      // one bad object must not cost the frame. A RAY THAT CANNOT BE JUDGED IS
+      // A BLOCKED ONE: the first cut called it open, and the moon's glow then
+      // washed the whole field shed white at night with the Cessna aboard -
+      // the throw had been the only thing keeping the flare out of the room.
+      // (the thrower was every SPRITE in the scene - the CG/NP post labels:
+      // Sprite.raycast reads raycaster.camera, which this ray never had)
+      let hits = null;
+      try { hits = _ray.o.intersectObjects(occ, true); } catch (e) { return false; }
       for (const h of hits) if (h.object.visible && h.distance > 0.3) return false;
     }
     if (terrainH && dir.y < 0.35) {
@@ -72,6 +82,7 @@ var SKY_GLARE = (function () {
   // update(camera, dir (THREE.Vector3 world unit vector), o: { lum (the light's transmittance, 0..1), isMoon, phase, aspect })
   function update(camera, dir, o) {
     if (!init() || !camera) return;
+    if (_ray.o) _ray.o.camera = camera;   // G437: sprites (the CG/NP posts) raycast against the camera; without it they threw
     frame++;
     const lum = o.lum != null ? o.lum : 1;
     // the light's place on screen
