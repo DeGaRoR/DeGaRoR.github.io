@@ -64042,3 +64042,98 @@ in small increments."
 - **STILL OPEN (older, not this):** the flown pose is the solver's last step, not interpolated. A frame that owes 2 or 3
   steps after one that owed 1 moves the eye by that much more: in a climb at 60 fps (1-2 steps) the eye's height judders
   up to 57 mm; at a steady 30 (2 steps each) it does not. Interpolating the pose between steps is the fix (a bigger one).
+
+## G1085-G1087 - LOAD-COMPILE: THE ONE LOADING LINKS EACH PROGRAM ONCE, AND EARLY (2026-09-30, LOAD-COMPILE, local GPU)
+
+THE TASK (A0): B8+B9's one loading made the first flight slower than train 14's, and its three compile steps
+(worldCompile, compile, craft) summed 31-55 s, mostly waiting on the driver's links. "We fought hard for our load times
+and FPS, we accept no regression, unless really justified."
+
+**THE CENSUS FIRST** (tools/perf/lc_keyprobe.js, the page in node): every program three makes during the one loading,
+tagged with the boot step that made it and its full key, each later one diffed against the 'town' prelink's twin.
+The same 420 programs on the Cub and the metal Cessna. Where they came from:
+- worldCompile made 140 new programs, and most of them the prelink had ALREADY made: the same shader, the same
+  material, with key fields #37/#38 (numPointLights, numSpotLights) 0 -> 2 and 0 -> 1. **The prelink under 'town' (G999)
+  counted none of the craft's lights: the flight model does not exist at 'town'.** The loading builds it at 'spec',
+  from the snapshot's visual; the model before that is the generated skin with no lamps, and CK.setupLights makes the
+  nav / landing / taxi lights from the lamps. So everything G999 started early was keyed wrong and linked AGAIN at
+  worldCompile - including the ground's splat programs, which Chrome never caches (A5-LOAD): 20-29 s each, WARM, twice.
+- craft made 83: the shed as the roll-out shot dresses it (G1027's compileCraftShed), keyed and linked at the very end.
+- compile 83 (the shed), firstFrame 24 (the see-through twins): after worldCompile, awaited there.
+- the link timeline on the GPU (tools/perf/progtime_hook.js / _eval.js through rollout_perf --pre / --eval, read with
+  lc_linkreport.js): base warm worldCompile 29.4 s, its long pole the splats (MeshStandard 28.8 s, the Lambert trio
+  22-25 s) - the same keys the town prelink had linked 20-25 s before under the other light count.
+
+**G1085 THE CRAFT'S LIGHTS BEFORE THE CRAFT; A COMPILE'S DRESS IS PER TASK** (app.js).
+- `craftLightsGuess(fn)`: while the model has no light of its own (no model yet at 'town'), the prelink's tasks wear
+  STAND-INS of the flown model's light signature (point, spot: what the program key counts; intensity 0, no shadow, as
+  setupLights makes them) in the world scene. The signature is remembered from the last flown model
+  ('flydiy.craftLights', written when the loading builds it at 'spec'); a first visit takes the default build's
+  (the Cub's 2 point + 1 spot). A wrong guess costs what the base paid (worldCompile keys and links the difference).
+- `compileSliced(sc, target, lit, fogless, dress)`: `dress` = fn => fn() with the scenes dressed as the programs will be
+  drawn, the stand-ins gathered and each task's compile made INSIDE it - the dress never outlives a task: no frame, no
+  other step's compile meets it. `craftInWorldNow` (the craft in the world scene, model.grp shown, everything put back
+  before the call returns - a model rebuilt meanwhile included) and `craftInShed` (the craft home, its mesh and lights
+  shown, the cage down) are the two dresses. craftInWorld's hold across tasks was not enough anyway: the parked
+  captures' editor round trips re-stand the build (applyStand hides model.grp) under it.
+- compileDepthVariants(sc, sliced, dress): the depth helper gathered and compiled in the dress too.
+
+**G1086 EVERY PROGRAM STARTED WHEN ITS INPUTS ARE FINAL, NOT WHEN ITS STEP COMES** (app.js; nothing awaited early -
+each step still compiles its own set, finds the keys known, and waits for what is still linking: G732 holds).
+- 'snapshot' (the settle and the parked batch done): `worldPrelinkSettled` (what the settle added, the world's depth
+  variants) and `shedPrelink` (the shed's key environment - `shedEnvKey`, the compile step's placeholder PMREM, now a
+  helper -, the room for both targets, its shadow pass, the see-through twins), each in a task of its own.
+- 'spec' (the flown model built): `craftStart` - compileCraftLinks (the craft in the world's light + depth, then the
+  dressed shed) and the craft in the UNDRESSED shed (both targets, depth, see-through twins: ~25 CRAFT_NEAR_ONLY
+  programs the compile step used to link); in a task of its own (as a .then it ran inside the model's build: 1.36 s).
+  The craft step keeps its holdRender (it still runs; its programs are known by then).
+- node census after: worldCompile 140 -> 6 new programs, compile 83 -> 3, firstFrame 24 -> 2, craft 83 -> 2; 420 -> 395
+  in all (the prelinks no longer make keys nobody uses).
+
+**G1087 THE LOTS' GROUND, BEFORE THE FIRST LOT; NO NEW LONG TASK.**
+- With the rest keyed early, worldCompile still waited 10-14 s on ONE link: LOT_GROUND's material (lot_tex.js, the
+  lawn splat: a 5.7 KB key, ~20 s on the driver, never cached), made by the settle's first lot. `lotGroundPrelink` makes
+  the material at 'town' (as the game's turf path does: no load callback) and keys it through a one-triangle stand-in
+  with the lot mesh's layout (position, uv, normal, aSplat, aTone, aAlpha; receives shadows, casts none), dressed like
+  the town prelink. Node: the lot program is made at 'town' and never again.
+- The early kicks each in a task of their own (snapshot 0.9-1.3 s and spec 1.07-1.36 s tasks on the GPU box before);
+  a dressed compile's group grows to 16 at most (they run beside the steps over sets mixing known and new programs).
+
+**MEASURED** (RTX 3080, rollout_perf, one shared private profile for both builds, a warm-up discarded, ABBA; the
+after-build's FLYDIY_BUILD pinned to the landed id 0beb1cca0339 by tools/perf/lc_build.sh so the landed parked cook is
+taken as the landing's re-cook takes it; tools/perf/lc/ab_*.json, lc_abtable.js, rollout_ratchet --baseline <base runs>):
+
+| warm, medians (runs) | first flight | garage ready | roll-out | compile sum | worldCompile | tasks >= 1 s | taxi fps / uneven / p99 |
+|---|---|---|---|---|---|---|---|
+| Cub, base (3) | 86.6 s | 83.1 s | 3.51 s | 67.6 s * | 27.5 s | 2 | 31.9 / 9 % / 33.5 ms |
+| Cub, after (3: 2 on 102d017c, 1 on d4a1564e) | 68.7 s | 65.3 s | 3.49 s | 48.2 s * | 14.3 s | 3 -> 2 on the final build | 31.8 / 9 % / 33.5 ms |
+| metal Cessna, base (3) | 87.4 s | 83.9 s | 3.42 s | 32.9 s | 27.0 s | 2 | 31.8 / 10 % / 33.5 ms |
+| metal Cessna, after (3, the same split) | 68.4 s | 65.0 s | 3.41 s | 13.6 s | 12.5 s | 2 | 31.8 / 10 % / 33.5 ms |
+| cold, Cub (1 each) | 107.0 -> 79.0 s | 103.8 -> 75.9 s | 3.2 -> 3.1 s | 42.8 -> 12.4 s | 35.7 -> 11.7 s | 3 -> 6 ** | - |
+
+\* the Cub's sum carries the --settings probe's compile screens (~32 s in both builds): the ratchet's definition.
+\*\* on 102d017c: the snapshot and spec kicks (1.1 / 1.07 s), fixed in G1087 - the final build's warm runs show only
+the base's own two tasks over 1 s (the settle's, LOAD-SETTLE's). The settings probe's worst task 194-283 -> 200-238 ms.
+`rollout_ratchet --baseline <the base runs>`: RATCHET PASS, garage / flight / compile better, nothing else moved.
+The absolute numbers run higher than the train-16 baseline's 61.6 s (a private profile whose worldCompile pays the
+splats' uncached relink); the deltas are the result.
+
+**STILL OPEN.**
+- worldCompile still stands 12-15 s in the shared A/B profile (0.3 s in a private one, lca_diag): it keys 6 new programs
+  and blocks 55 ms (progwait) - it waits for the ~390 links started earlier to drain on the driver. The splats (~20-35 s
+  each, never cached - A5-LOAD's finding, confirmed: warm links of 20-29 s) are the long poles; which of them a profile
+  keeps varies (the private after-only profile kept the Standard splat and the lot splat, the shared one did not).
+  Why Chrome drops them is not answered here (cache size vs entry size is the lead: A5-LOAD's flags test was one run).
+- A graphics change on the settings screen relinks the splats the same way (the Cub's --settings compile screens ~32 s
+  in both builds) - the settle chain's, not this change's.
+- TRAIN 17 (A0's request, t17_diag / t17_warm1): its worldCompile (23-36 s) is this same double link, not slower links or
+  the array shaders; its 4.4 s task in 'parked' was the stale cook's live capture.
+
+**TOOLS** (tools/perf/): lc_keyprobe.js (the node census; PAGE_FALLBACK=<checkout> for a worktree's assets, LC_STACK /
+LC_DEBUG=<boot mark>), progtime_hook.js + progtime_eval.js (the link timeline), lc_linkreport.js, lc_abtable.js,
+lc_proftasks.js, lc_queue.sh (a GPU queue: ownership checked before each run, PASSTO / UNRESERVE hand-off), lc_build.sh
+(the measurement build, FLYDIY_BUILD pinned to the landed cook's). Evidence: tools/perf/lc/ (v_* the final build's A/B,
+lcb/lca_diag the link timelines, key_*.log the censuses; the rest of the series in D:/Dev/wt-loadcompile, not committed).
+Gates (targeted, the final state, one CPU lock): ROUNDTRIP, UISMOKE, PROGRAMS, BOOT, FRAMECOST PASS. The full tier: train
+17's battery (A0 merged 19c35a91, 102d017c, d4a1564e). Built outputs not committed; the parked cook goes stale with any
+viewer change (the landing re-cooks).

@@ -1,0 +1,18 @@
+boot done in 113 s, programs 395
+programs made, by step: {"garage:garage":2,"garage:world":13,"garage:town":41,"garage:settle":22,"garage:snapshot":80,"garage:bake":82,"garage:spec":141,"garage:worldCompile":6,"garage:compile":3,"garage:firstFrame":2,"garage:frames":1,"garage:craft":2}
+later programs vs the prelink's twin (count | step | differing key fields):
+     3  garage:worldCompile | 
+     1  garage:worldCompile | #0:basic->depth #5:false->uv1 #29:->false #50:0->3200 #51:0->8392704 #52:8389651->8530960
+     1  garage:worldCompile | #0:sprite->depth #29:->false #50:0->3200 #51:0->8389120 #52:8389651->8533008
+     1  garage:worldCompile | #0:basic->depth #5:false->uv1 #29:->false #50:0->3200 #51:0->8392704 #52:8389651->8530992
+     1  garage:compile | #0:basic->depth #5:false->uv1 #29:->false #34:2->1 #35:2->1 #36:1->5 #38:1->0 #41:2->1 #43:0->5 #50:0->3200 #51:0->8392704 #52:8389651->8530960
+     1  garage:compile | #0:sprite->depth #29:->false #34:2->1 #35:2->1 #36:1->5 #38:1->0 #41:2->1 #43:0->5 #50:0->3200 #51:0->8389120 #52:8389651->8533008
+     1  garage:compile | #0:basic->depth #5:false->uv1 #29:->false #34:2->1 #35:2->1 #36:1->5 #38:1->0 #41:2->1 #43:0->5 #50:0->3200 #51:0->8392704 #52:8389651->8530992
+     1  garage:firstFrame | #35:2->1 #36:2->1 #37:1->5 #39:1->0 #42:2->1 #44:0->5
+     1  garage:firstFrame | #1:8->9 #35:2->1 #36:2->1 #37:1->5 #39:1->0 #42:2->1 #44:0->5 #53:8524817->8393745
+     1  garage:frames | #0:15->32 #1:16->33 #52:8388608->8388609
+     1  garage:craft | #35:2->1 #36:2->3 #37:1->6 #39:1->0 #42:2->1 #44:0->5
+     1  garage:craft | #1:8->9 #35:2->1 #36:2->3 #37:1->6 #39:1->0 #42:2->1 #44:0->5 #53:8524817->8393745
+keys made twice (first step -> again in, name): {"garage:bake -> garage:bake ":2,"garage:town -> garage:worldCompile ":3}
+by step and name: {"garage:garage ":2,"garage:world ":9,"garage:world SphericalGaussianBlur":1,"garage:world PMREMGGXConvolution":1,"garage:world M_Bark.009":1,"garage:world M_Branch.009":1,"garage:town ":31,"garage:town water":2,"garage:town guardrail":1,"garage:town animal:elk:Chifre":1,"garage:town animal:elk:Head":1,"garage:town animal:elk:material":2,"garage:town animal:whale:lambert1":2,"garage:town animal:bird:Material":1,"garage:settle ":22,"garage:snapshot M_Branch.009":1,"garage:snapshot M_Bark.009":1,"garage:snapshot ":72,"garage:snapshot parked:baked":1,"garage:snapshot life:kit":1,"garage:snapshot grass1":1,"garage:snapshot BirchBranchAtlas":1,"garage:snapshot BirchBark":1,"garage:snapshot CubemapToCubeUV":1,"garage:bake ":80,"garage:bake char:ch22:Ch22_body":1,"garage:bake char:ch22:Ch22_hair":1,"garage:spec ":129,"garage:spec flown:baked:in":3,"garage:spec flown:baked":3,"garage:spec char:ch22:Ch22_body":3,"garage:spec char:ch22:Ch22_hair":3,"garage:worldCompile ":6,"garage:compile ":3,"garage:firstFrame ":2,"garage:frames ":1,"garage:craft ":2}
+trips: [{"kind":"boot","ran":["world:no key","town:first","parking:first","trees:first","ring:no key","settle:first","snapshot:first","bake:first","spec:first","images:first","upload:first","worldCompile:first","frames:first","craft:first"]}]

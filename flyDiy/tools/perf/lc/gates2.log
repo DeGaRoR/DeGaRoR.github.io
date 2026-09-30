@@ -1,0 +1,51 @@
+[run_gates] 2/5 jobs done · running ROUNDTRIP 30 s, UISMOKE 30 s, FRAMECOST 30 s
+[run_gates] 2/5 jobs done · running ROUNDTRIP 60 s, UISMOKE 60 s, FRAMECOST 60 s
+[run_gates] 2/5 jobs done · running ROUNDTRIP 90 s, UISMOKE 90 s, FRAMECOST 90 s
+[run_gates] 2/5 jobs done · running ROUNDTRIP 120 s, UISMOKE 120 s, FRAMECOST 120 s
+[run_gates] 2/5 jobs done · running ROUNDTRIP 150 s, UISMOKE 150 s, FRAMECOST 150 s
+=== UISMOKE ===
+the seam holds: 22 flight ids, 20 workshop ids, 17 retired
+ran app block: raf x1847, handlers wired: _ce1001 _ce1005 _ce1013 _ce1016 _ce102 _ce1020 _ce1029 _ce1033 _ce1037 _ce1045 _ce1048 _ce105 _ce1052 _ce1061 _ce1069 _ce1070 _ce1073 _ce108 _ce1082 _ce1090 _ce1093 _ce1097 _ce1106 _ce111 _ce1110 _ce1114 _ce1122 _ce1125 _ce1134 _ce1138 _ce114 _ce117 _ce120 _ce123 _ce126 _ce129 _ce137 _ce147 _ce151 _ce155 _ce161 _ce166 _ce167 _ce169 _ce170 _ce171 _ce174 _ce178 _ce182 _ce186 _ce190 _ce194 _ce198 _ce204 _ce209 _ce215 _ce222 _ce223 _ce224 _ce225 _ce226 _ce231 _ce232 _ce233 _ce234 _ce238 _ce239 _ce240 _ce241 _ce242 _ce243 _ce247 _ce248 _ce249 _ce253 _ce254 _ce257 _ce261 _ce265 _ce269 _ce273 _ce277 _ce288 _ce298 _ce304 _ce308 _ce314 _ce318 _ce322 _ce326 _ce330 _ce338 _ce344 _ce347 _ce354 _ce355 _ce360 _ce363 _ce368 _ce369 _ce371 _ce372 _ce373 _ce376 _ce380 _ce384 _ce388 _ce39 _ce394 _ce401 _ce405 _ce409 _ce413 _ce417 _ce421 _ce425 _ce429 _ce433 _ce437 _ce441 _ce447 _ce451 _ce455 _ce458 _ce464 _ce467 _ce468 _ce469 _ce472 _ce482 _ce483 _ce487 _ce490 _ce495 _ce517 _ce52 _ce523 _ce531 _ce532 _ce535 _ce542 _ce543 _ce544 _ce545 _ce546 _ce551 _ce552 _ce553 _ce554 _ce558 _ce559 _ce560 _ce561 _ce562 _ce563 _ce567 _ce568 _ce569 _ce573 _ce574 _ce577 _ce584 _ce585 _ce586 _ce587 _ce591 _ce592 _ce596 _ce597 _ce601 _ce602 _ce603 _ce604 _ce605 _ce606 _ce610 _ce611 _ce612 _ce613 _ce614 _ce615 _ce619 _ce620 _ce624 _ce625 _ce627 _ce634 _ce635 _ce636 _ce640 _ce641 _ce642 _ce646 _ce647 _ce648 _ce649 _ce653 _ce654 _ce658 _ce659 _ce66 _ce663 _ce664 _ce665 _ce667 _ce674 _ce675 _ce679 _ce680 _ce681 _ce683 _ce690 _ce691 _ce692 _ce696 _ce697 _ce698 _ce699 _ce703 _ce704 _ce706 _ce713 _ce714 _ce715 _ce719 _ce720 _ce721 _ce722 _ce726 _ce727 _ce728 _ce732 _ce733 _ce737 _ce738 _ce742 _ce743 _ce745 _ce752 _ce753 _ce757 _ce758 _ce759 _ce763 _ce764 _ce768 _ce769 _ce772 _ce780 _ce783 _ce79 _ce792 _ce800 _ce801 _ce804 _ce813 _ce818 _ce822 _ce828 _ce832 _ce837 _ce838 _ce840 _ce841 _ce842 _ce845 _ce849 _ce853 _ce857 _ce861 _ce865 _ce869 _ce873 _ce883 _ce887 _ce891 _ce899 _ce905 _ce908 _ce91 _ce912 _ce917 _ce92 _ce93 _ce939 _ce94 _ce945 _ce949 _ce95 _ce957 _ce96 _ce960 _ce969 _ce97 _ce973 _ce977 _ce985 _ce988 _ce99 _ce997 bEdit bGo bHangar2 bLog bMood bPause bReset bSkin bSkip bWhy bootFly edClose flLine mm pfdFold selAc selCond selDest selFrom selPilot tabBench tabDesign
+GATE UISMOKE: PASS
+=== BOOT ===
+  ok: a run the watchdog lifted finishes its chain quietly (one done(), still gone, not busy)
+  ok: a lifted screen's chain finishing under a newer one neither advances it nor speaks on it
+GATE BOOT: PASS
+=== PROGRAMS ===
+  ok   4 nothing else in src/viewer declares PROG_WARM
+  ok   4 shader_warm.js ships before app.js
+GATE PROGRAMS: PASS
+=== FRAMECOST ===
+  ALLOWED: 25 rises admitted by the ALLOW list
+  wall 170.4 s
+GATE FRAMECOST: PASS
+[run_gates] 4/5 jobs done · running ROUNDTRIP 180 s
+[run_gates] 4/5 jobs done · running ROUNDTRIP 210 s
+[run_gates] 4/5 jobs done · running ROUNDTRIP 240 s
+[run_gates] 4/5 jobs done · running ROUNDTRIP 270 s
+[run_gates] 4/5 jobs done · running ROUNDTRIP 300 s
+[run_gates] 4/5 jobs done · running ROUNDTRIP 330 s
+[run_gates] 4/5 jobs done · running ROUNDTRIP 360 s
+[run_gates] 4/5 jobs done · running ROUNDTRIP 390 s
+[run_gates] 4/5 jobs done · running ROUNDTRIP 420 s
+[run_gates] 4/5 jobs done · running ROUNDTRIP 450 s
+[run_gates] 4/5 jobs done · running ROUNDTRIP 480 s
+[run_gates] 4/5 jobs done · running ROUNDTRIP 510 s
+[run_gates] 4/5 jobs done · running ROUNDTRIP 540 s
+[run_gates] 4/5 jobs done · running ROUNDTRIP 570 s
+[run_gates] 4/5 jobs done · running ROUNDTRIP 600 s
+=== ROUNDTRIP ===
+  ok   setup: no script, timer or frame of the page threw
+  wall 604.2 s
+GATE ROUNDTRIP: PASS
+
+──────── summary ────────
+UISMOKE   PASS   166.2 s
+BOOT      PASS     0.3 s
+PROGRAMS  PASS     0.6 s
+FRAMECOST PASS   170.7 s
+ROUNDTRIP PASS   604.4 s
+total            942.2 s
+wall             604.4 s  (jobs 5)
+
+BATTERY: PASS

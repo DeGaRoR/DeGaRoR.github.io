@@ -1,0 +1,76 @@
+boot done in 111 s, programs 420
+programs made, by step: {"garage:garage":2,"garage:world":13,"garage:town":40,"garage:settle":22,"garage:bake":6,"garage:spec":2,"garage:images":4,"garage:worldCompile":140,"garage:compile":83,"garage:firstFrame":24,"garage:frames":1,"garage:craft":83}
+later programs vs the prelink's twin (count | step | differing key fields):
+    25  garage:worldCompile | no prelink twin
+    19  garage:worldCompile | #37:0->2 #38:0->1
+    15  garage:compile | no prelink twin
+    14  garage:firstFrame | no prelink twin
+    14  garage:craft | no prelink twin
+    11  garage:worldCompile | #35:0->2 #36:0->1
+     8  garage:compile | #36:2->1 #37:0->1 #38:0->5 #40:1->0 #43:2->1 #45:0->5
+     8  garage:craft | #36:2->1 #37:0->3 #38:0->6 #40:1->0 #43:2->1 #45:0->5
+     3  garage:worldCompile | #37:0->2 #38:0->1 #54:8520723->8522771
+     3  garage:compile | #34:2->1 #35:0->1 #36:0->5 #38:1->0 #41:2->1 #43:0->5
+     3  garage:craft | #34:2->1 #35:0->3 #36:0->6 #38:1->0 #41:2->1 #43:0->5
+     2  garage:images | no prelink twin
+     2  garage:worldCompile | #36:0->2 #37:0->1
+     2  garage:worldCompile | #39:0->2 #40:0->1
+     2  garage:worldCompile | #10:false->uv #15:false->uv #37:0->2 #38:0->1
+     2  garage:worldCompile | #15:false->uv #37:0->2 #38:0->1
+     2  garage:worldCompile | #37:0->2 #38:0->1 #54:8520723->8393747
+     2  garage:worldCompile | #37:0->2 #38:0->1 #54:8520723->8389651
+     2  garage:compile | #10:false->uv #15:false->uv #36:2->1 #37:0->1 #38:0->5 #40:1->0 #43:2->1 #45:0->5
+     2  garage:compile | #15:false->uv #36:2->1 #37:0->1 #38:0->5 #40:1->0 #43:2->1 #45:0->5
+     2  garage:compile | #36:2->1 #37:0->1 #38:0->5 #40:1->0 #43:2->1 #45:0->5 #54:8520723->8393747
+     2  garage:compile | #36:2->1 #37:0->1 #38:0->5 #40:1->0 #43:2->1 #45:0->5 #54:8520723->8389651
+     2  garage:compile | #36:2->1 #37:0->1 #38:0->5 #40:1->0 #43:2->1 #45:0->5 #54:8520723->8522771
+     2  garage:firstFrame | #36:2->1 #37:0->1 #38:0->5 #40:1->0 #43:2->1 #45:0->5 #56:atmo.inject->atmo.inject+atmo.inject
+     2  garage:craft | #10:false->uv #15:false->uv #36:2->1 #37:0->3 #38:0->6 #40:1->0 #43:2->1 #45:0->5
+     2  garage:craft | #15:false->uv #36:2->1 #37:0->3 #38:0->6 #40:1->0 #43:2->1 #45:0->5
+     2  garage:craft | #36:2->1 #37:0->3 #38:0->6 #40:1->0 #43:2->1 #45:0->5 #54:8520723->8393747
+     2  garage:craft | #36:2->1 #37:0->3 #38:0->6 #40:1->0 #43:2->1 #45:0->5 #54:8520723->8389651
+     2  garage:craft | #36:2->1 #37:0->3 #38:0->6 #40:1->0 #43:2->1 #45:0->5 #54:8520723->8522771
+     1  garage:images | #0:physical->depth #1:STANDARD->highp #2:->srgb-linear #3:highp->false #4:srgb-linear-> #5:306->uv #6:1024->false #7:uv->false #12:uv->false #16:uv->false #28:false-> #30:->false #31:->0 #32:false-> #34:->2 #35:0->2 #36:2->1 #38:0->1 #40:1->0 #41:0->2 #43:2->0 #46:0->1 #48:1->0 #50:0->3201 #51:0->8388611 #52:0->8533008 #53:8388688->srgb #54:8520723->atmo.inject+sh => {
+     #55:srgb-> BAND_DECL_V + '\nunifor #56:atmo.inject+sh => {
+    -> '#include <project_vert #57: uCloudMode;' + String.f-> true));
+        // no d #58: '#include <map_fragment-> BAND_DECL_F);
+      }
+     1  garage:images | #0:physical->depth #1:STANDARD->highp #2:->srgb-linear #3:highp->false #4:srgb-linear-> #5:306->uv #6:1024->false #7:uv->false #12:uv->false #16:uv->false #28:false-> #30:->false #31:->0 #32:false-> #34:->2 #35:0->2 #36:2->1 #38:0->1 #40:1->0 #41:0->2 #43:2->0 #46:0->1 #48:1->0 #50:0->3201 #51:0->8389123 #52:0->8530960 #53:8388688->srgb #54:8520723->atmo.inject+sh => {
+     #55:srgb-> BAND_DECL_V + '\nunifor #56:atmo.inject+sh => {
+    -> '#include <project_vert #57: uCloudMode;' + String.f-> true));
+        // no d #58: '#include <map_fragment-> BAND_DECL_F);
+      }
+     1  garage:worldCompile | #10:false->uv #15:false->uv #37:0->2 #38:0->1 #53:8388688->8388689
+     1  garage:worldCompile | #16:uv->false #37:0->2 #38:0->1 #53:8388688->8388689
+     1  garage:worldCompile | #37:0->2 #38:0->1 #53:8388624->8389136
+     1  garage:worldCompile | #35:0->2 #36:0->1 #51:0->8388608
+     1  garage:worldCompile | #14:false->uv #15:false->uv #37:0->2 #38:0->1
+     1  garage:worldCompile | #0:physical->basic #1:STANDARD->highp #2:->srgb-linear #3:highp->false #4:srgb-linear-> #5:306->false #6:1024->false #7:uv->false #12:uv->false #16:uv->false #28:false->0 #29:false-> #30:->false #31:->0 #32:false-> #34:->2 #35:0->2 #36:2->1 #38:0->1 #40:1->0 #41:0->2 #43:2->0 #46:0->1 #48:1->0 #51:0->8388608 #52:0->8389651 #53:8388688->srgb #54:8520723->atmo.inject+sh => {
+     #55:srgb-> '#include <begin_vertex #56:atmo.inject+sh => {
+    -> '#include <color_fragme #57: uCloudMode;' + String.f-> 0.0 #58: '#include <map_fragment-> 1.0);');   // G960: an 
+     1  garage:worldCompile | #10:false->uv #14:false->uv #15:false->uv #37:0->2 #38:0->1
+     1  garage:worldCompile | #10:false->uv #15:false->uv #37:0->2 #38:0->1 #54:8520723->8393747
+     1  garage:worldCompile | #10:false->uv #15:false->uv #37:0->2 #38:0->1 #54:8520723->8389651
+     1  garage:worldCompile | #16:uv->false #37:0->2 #38:0->1
+     1  garage:worldCompile | #37:0->2 #38:0->1 #53:8388624->8389648
+     1  garage:worldCompile | #37:0->2 #38:0->1 #56:atmo.inject->house_tarr:plain:0:0
+     1  garage:worldCompile | #37:0->2 #38:0->1 #56:atmo.inject->house_tarr:glass:0:0
+     1  garage:worldCompile | #37:0->2 #38:0->1 #54:8520723->8522771 #56:atmo.inject->house_tarr:plain:2:0
+     1  garage:worldCompile | #37:0->2 #38:0->1 #53:8388624->8389648 #56:atmo.inject->hlod:mid
+     1  garage:worldCompile | #37:0->2 #38:0->1 #56:atmo.inject->house_tarr:plain:0:0:lod
+     1  garage:worldCompile | #37:0->2 #38:0->1 #56:atmo.inject->house_tarr:glass:0:0:lod
+     1  garage:worldCompile | #7:uv->false #16:uv->false #37:0->2 #38:0->1
+     1  garage:worldCompile | #15:false->uv #37:0->2 #38:0->1 #54:8520723->8393747
+     1  garage:worldCompile | #15:false->uv #37:0->2 #38:0->1 #54:8520723->8389651
+     1  garage:worldCompile | #7:uv->false #37:0->2 #38:0->1 #54:8520723->8393747
+     1  garage:worldCompile | #7:uv->false #37:0->2 #38:0->1 #54:8520723->8389651
+     1  garage:worldCompile | #10:false->uv #15:false->uv #37:0->2 #38:0->1 #53:8388688->8388691
+     1  garage:worldCompile | #37:0->2 #38:0->1 #53:8388624->8388627 #54:8520723->8522771
+     1  garage:worldCompile | #15:false->uv #37:0->2 #38:0->1 #53:8388688->8388691
+     1  garage:worldCompile | #14:false->uv #15:false->uv #37:0->2 #38:0->1 #53:8388688->8388691
+     1  garage:worldCompile | #37:0->2 #38:0->1 #53:8388624->9699344 #56:island-ring->fade-rockcut
+     1  garage:worldCompile | #37:0->2 #38:0->1 #53:8388624->9699344 #56:island-ring->fade
+     1  garage:worldCompile | #37:0->2 #38:0->1 #53:8388624->8389139 #54:8520723->10488851 #56:island-ring->fade
+keys made twice (first step -> again in, name): {"garage:bake -> garage:bake ":2}
+by step and name: {"garage:garage ":2,"garage:world ":9,"garage:world SphericalGaussianBlur":1,"garage:world PMREMGGXConvolution":1,"garage:world M_Bark.009":1,"garage:world M_Branch.009":1,"garage:town ":30,"garage:town water":2,"garage:town guardrail":1,"garage:town animal:elk:Chifre":1,"garage:town animal:elk:Head":1,"garage:town animal:elk:material":2,"garage:town animal:whale:lambert1":2,"garage:town animal:bird:Material":1,"garage:settle ":22,"garage:bake ":6,"garage:spec ":2,"garage:images M_Bark.009":1,"garage:images M_Branch.009":1,"garage:images ":2,"garage:worldCompile ":125,"garage:worldCompile water":2,"garage:worldCompile parked:baked":1,"garage:worldCompile animal:elk:Head":1,"garage:worldCompile animal:elk:material":1,"garage:worldCompile animal:whale:lambert1":1,"garage:worldCompile animal:bird:Material":1,"garage:worldCompile life:kit":1,"garage:worldCompile grass1":1,"garage:worldCompile BirchBranchAtlas":1,"garage:worldCompile BirchBark":1,"garage:worldCompile flown:baked:in":1,"garage:worldCompile flown:baked":1,"garage:worldCompile char:ch22:Ch22_body":1,"garage:worldCompile char:ch22:Ch22_hair":1,"garage:compile CubemapToCubeUV":1,"garage:compile ":78,"garage:compile char:ch22:Ch22_body":1,"garage:compile char:ch22:Ch22_hair":1,"garage:compile flown:baked:in":1,"garage:compile flown:baked":1,"garage:firstFrame ":24,"garage:frames ":1,"garage:craft ":79,"garage:craft char:ch22:Ch22_body":1,"garage:craft char:ch22:Ch22_hair":1,"garage:craft flown:baked:in":1,"garage:craft flown:baked":1}
+trips: [{"kind":"boot","ran":["world:no key","town:first","parking:first","trees:first","ring:no key","settle:first","snapshot:first","bake:first","spec:first","images:first","upload:first","worldCompile:first","frames:first","craft:first"]}]
