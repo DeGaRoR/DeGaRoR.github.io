@@ -67095,3 +67095,11 @@ full GPU disk cache. A0 rotates the ratchet's profile per train from train 21's 
 **A5-LOAD's "Chrome never keeps the splat program's binary" is OVERTURNED:** in a clean profile it is kept (~1 s warm).
 What A5-LOAD (and the train-16 runs, 20-29 s warm) saw was a profile that did not keep it. A shader change to the
 ground's splat costs every profile ONE cold link (~60 s, under the town step's prelink: G1085).
+
+**G1178 BOTH FLOATPLANES** (the user, via A0: "the Cessna floats and the twin-something on floats" are validated too). The
+water section runs the Cessna floats (bugReports/cessnaFloatsWOrks.json) AND the twin-582 on floats: the user's twin
+ultralight (tools/fixtures/build_v7_ultralight_2026-09-05.json, the base of the 'floatplane' stock card) with its gear
+set to floats as GATE FLOATS flies it - spec.gear.type 'floats' AND the editor's own row, spec.cage.gearFloats 1 (the
+gear type alone is undone by the loading's commit from the editor: in node the twin then booted on wheels at HOME). Node
+check (the page, the bench's patch): hydro on, two engines, rolled out onto the water 711 m from the SEA lane's centre,
+the pilot's run under way (ROLL, 7 m/s). Its low pass at 32 m/s (the ultralight). --plan: 122 scenes, ~43 min.
