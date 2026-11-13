@@ -282,6 +282,11 @@ the body aft for exactly this reason.
 | a fuel tank OUTSIDE a pod: behind its aft face (the Lazair's jug strapped behind the seat back, in the open frame between the pod and the boom), on the tail rod, inside the aero aft fairing, inside the aero nose (the user 24 Nov: "the software prevents me from putting it there") | added (TANK-BAYS, 24 Nov): the energy page's bays `podAft` "Behind the pod (on its aft face)", `boom` "On the boom" (slung under a rod on two clamps; inside a lofted boom), `aeroAft` "Inside the aft fairing", `aeroNose` "Inside the aero nose" - each offered only where the drawing has the thing, the tank put by the first place that clears and weighed where it is drawn (GATE TANKBAYS) |
 | a clean plastic tank: the moulded finish wears a scanned grunge that no row takes off | added (TANK-BAYS): the finish "clean plastic (translucent)" (`cleanPoly`: natural HDPE, the tint row its colour, the fuel level showing through); the moulded one is kept as it was |
 
+| a push-pull's REAR cowl with its own axis rise (the 337's rear thrust line sweeps up to +0.50 m; the aft cowl is the nose cowl's clone turned round, `cw_lidRise` / `cw_faceRise` move both) (DRAFTING_TABLE.md, the Skymaster) | OPEN |
+| a scoop on the rear cowl only (`cw_scoopTop` is shared: the 337's dorsal scoop puts one on the nose cowl too) | OPEN |
+| the pusher disc's own efficiency in the pod's wake (the 337's manual: rear-only climbs 28 % better than front-only; ours +7 %) | OPEN |
+| a flap - elevator trim interconnect (the 337's: flaps down rotate the trim nose-down) | OPEN |
+
 ## 8. The Camel log (27 Oct 2026)
 
 Reference: `refs/camel.glb`, Sketchfab "Sopwith" by stealth86, CC-BY-4.0, scaled to the 8.53 m span (x 0.01325).
