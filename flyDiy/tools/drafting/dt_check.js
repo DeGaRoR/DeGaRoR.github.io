@@ -137,6 +137,11 @@ const DT = require('./dt_node.js'), C = DT.CORE;
   }
   const tilt = C.toPx(V3, 10, 0)[1] - V3.oy;          // 10 m aft at 3 deg clockwise: 10 * 80 * sin 3 deg = 41.9 px lower
   ok(worstF < 1e-9 && Math.abs(tilt - 800 * Math.sin(3 * Math.PI / 180)) < 0.01, 'a sheet turns by a fractional angle (3 deg: ' + tilt.toFixed(1) + ' px at 10 m, round trip ' + worstF.toExponential(1) + ')');
+  // THE SKYMASTER (13 Nov): the second plane builds through the table, its booms, both engines and its stab drawn
+  const sdoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds', 'candidates', 'c337_drafting_2026-11-13.json'), 'utf8'));
+  const SB = DT.build(sdoc.spec, null, { level: 0 });
+  const sp = new Set(Array.from(SB.parts).map(p => C.PARTS[p]));
+  ok(!SB.errors.length && ['body', 'wing', 'fin', 'stab', 'cowl', 'engine', 'gear'].every(p => sp.has(p)), 'the Skymaster builds, every part drawn');
 }
 console.log('GATE DRAFTING: ' + (fails ? 'FAIL' : 'PASS'));
 process.exit(fails ? 1 : 0);

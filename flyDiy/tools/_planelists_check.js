@@ -94,6 +94,9 @@ const CLASSES = {
   "Skymaster": ["wip", "builds/player/skymaster_2026-12-21.json", "S-MAST"],   // (the user 22 Dec: "replace the skymaster with the latest I provided": their own card on the row, its registration; the row was a shape row until then)
   "PC-6 Turbo Porter": ["wip", "builds/candidates/pc6_drafting_2026-11-11.json", "HB-FDY"],
   "PC-6 on Wiplines": ["wip", "builds/candidates/pc6_floats_2026-11-13.json", "PT-ZPO"],
+  // (13 Nov, FIT-PROCEDURE, the user: "put it as a candidate, and ensure I can edit it manually myself") the drafting
+  // table's two planes, candidates in the pool, opened and saved in the garage like any design
+  "Cessna 337D Super Skymaster": ["wip", "builds/candidates/c337_drafting_2026-11-13.json", "N1799M"],
   // (the Ruckus x2 join as reproductions with REAL-FIGURES' cards - Solo 103 = ruckus_std, Back-Country = ruckus_2026-11-09;
   //  the Spitfire: a shape row, the chooser's shape - no file, a registration at birth; the Skymaster has the user's card since 22 Dec)
 };
