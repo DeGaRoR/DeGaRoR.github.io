@@ -4639,6 +4639,10 @@ function makeSim(def, world) {
       } else {
         f[i3] += Fn * snx; f[i3+1] += Fn * sny; f[i3+2] += Fn * snz;
         cIx += Fn * snx * dt; cIy += Fn * sny * dt; cIz += Fn * snz * dt;
+        // (MASTER-GREEN 23 Nov, GATE ROUGHWHEEL) ROUGH GROUND on a slope: the stone still pushes back - by the part of the cams'
+        // slope along u that the ground's own grade there (read off the normal) does not already give
+        if (tcE !== 0) { const ux = ENVO[kE*7+2], uz = ENVO[kE*7+3], gU = -(snx * ux + snz * uz) / sny, d = tcE - gU;
+          f[i3] -= Fn * d * ux; f[i3+2] -= Fn * d * uz; }
       }
       const isMain = def.refs.mains.includes(i), isTW = i === TW1 || (TW2 >= 0 && i === TW2);
       const twQ = isTW && i === TW2 ? 1 : 0;   // G3800: which tail contact (a twin boom's two)

@@ -1475,10 +1475,10 @@ function cageHullFitAll(P, f, HY, opt) {
   // that rests it; short of it, reported
   if (r && r.trim >= REST_TRIM_MAX && o.balance !== false) {
     const d0 = +P.hullAftDeg > 0 ? +P.hullAftDeg : 7;
-    const atD = dg => { const P1 = Object.assign({}, P, fit, { hullAftDeg: dg }), f1 = cageHullFit(P1, (f.zFw - f.cg[0]) / FS, (f.cg[1] + f.yD) / FS, { exact: true });
+    const atDeg = dg => { const P1 = Object.assign({}, P, fit, { hullAftDeg: dg }), f1 = cageHullFit(P1, (f.zFw - f.cg[0]) / FS, (f.cg[1] + f.yD) / FS, { exact: true });
       return f1 && { fit: Object.assign({}, fit, f1, { hullAftDeg: +dg.toFixed(2) }), r: restOf(Object.assign({}, P1, f1)) }; };
     let got = null;
-    for (let dg = d0 - 0.5; dg >= AFT_DEG_MIN - 1e-9; dg -= 0.5) { const t = atD(dg); if (t && t.r && t.r.trim < REST_TRIM_MAX) { got = t; break; } if (t) got = t; }
+    for (let dg = d0 - 0.5; dg >= AFT_DEG_MIN - 1e-9; dg -= 0.5) { const t = atDeg(dg); if (t && t.r && t.r.trim < REST_TRIM_MAX) { got = t; break; } if (t) got = t; }
     if (got) { fit = got.fit; r = got.r; }
     if (!r || r.trim >= REST_TRIM_MAX) notes.push('rests ' + (r ? r.trim.toFixed(1) : '?') + ' deg bow UP with the afterbody at its shallowest (' + AFT_DEG_MIN + ' deg): the CG is aft of what this hull carries');
   }
@@ -9716,7 +9716,7 @@ function cageDefaults() {
 // flies. Declared here rather than guessed, and skipped in both directions.
 // (G63.)
 // (ENGINE-DIALS B: the propeller's pitch row is a view of spec.prop.pitch - _cage_eng.js PROP_PITCHES - never a cage key)
-const CAGE_VIEW_KEYS = { explodeD: 1, gearPos: 1, gearLvPos: 1, propPitch: 1 };   // (RETRACT: the gear preview's position is how you look at it, never saved; WILGA-GEAR: the trailing-link preview too)
+const CAGE_VIEW_KEYS = { explodeD: 1, gearPos: 1, gearLvPos: 1, skiPos: 1, propPitch: 1 };   // (RETRACT: the gear preview's position is how you look at it, never saved; WILGA-GEAR: the trailing-link preview too; SKIS: the wheel-ski's skiPos, which the save already skipped - GATE SAVE)
 
 // LAYER PARAMETERS RIDE THROUGH. The cage's own parameters are CAGE_PARAMS,
 // but a bench page also carries its layers' (the crew's seats, controls and
@@ -9908,6 +9908,16 @@ const CAGE_DEFAULT_ABSENT = { rodOn: 1, spinOn: 1,   // (CAR-1: the rod's tube a
   vtWheels: 0, vtD: 0.20, vtWide: 0, vtFork: 0.03, vtCastor: 0, vtBar: 0, vtBarAt: 0.5,   // (LAZAIR: the V hung down's tip wheels, off; their size, tyre, fork, castoring)
   wgBrake: 0, wgBrakeAt: 0.30, wgBrakeLen: 0.16, wgBrakeH: 0.20,   // (AIRBRAKES: none; a Standard Class's box when on)
   s2Nose: 0,                         // (MONOWHEEL: the third unit's leaf spring at the tail, as ever)
+  // (MASTER-GREEN 22 Nov: ELECTRIC-TRAINER cfe477466's four rows that had no entry here. Its message says "new rows, each
+  // absent at its default", but these four were WRITTEN at their defaults into every build the load door joined, and the
+  // certificate's fingerprint, the parked bake's, the certificate store's key and the procurement's all moved for every
+  // aeroplane at train L40h (GATE STOL: "keys MOVED" on all six validated builds; SKIS, the def). Absent again at these
+  // values; the Electric trainer's own card sets them and keeps them)
+  frLeanCap: 0, boomRound: 0, boomRoundAt: 0.5, finVentralLand: 0,
+  // (MASTER-GREEN 23 Nov, train L40J: CESSNA-REFIT 5a34dcfca's three cowl rows, the same leak. Its message says "new garage
+  // rows, all absent at default", but keelLevel, deckLevel and deckFall were WRITTEN at 0 into every build the load door
+  // joined, and the four keys moved again for every aeroplane. Absent at 0; the 172's card sets them and keeps them)
+  cw_keelLevel: 0, cw_deckLevel: 0, cw_deckFall: 0,
   s1Sink: 0, s2Sink: 0,              // (MONOWHEEL: no wheel sunk into the body)
   s1Ul: 0,                           // (WEIGHT STUDY L6: no ultralight monowheel)
   towHook: 0,                        // (no tow hook)
