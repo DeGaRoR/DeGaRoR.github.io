@@ -75,12 +75,13 @@ var STUDIO = (function () {
     for (const L of [key, fill, rim]) { L.castShadow = false; L.name = 'studio:' + (L === key ? 'key' : L === fill ? 'fill' : 'rim'); group.add(L); group.add(L.target); }
     const hemi = new THREE.HemisphereLight(0x48433c, 0x0c0b0a, 0.5); hemi.name = 'studio:hemi'; group.add(hemi);
     // the look's numbers on the standing lights (uniforms) and its env baked
-    let rt = null;
+    let rt = null, cur = null;
     function look(L) {
+      cur = L;
       hemi.color.setHex(L.hemi[0]); hemi.groundColor.setHex(L.hemi[1]); hemi.intensity = L.hemi[2];
       rim.position.set(L.rim[0], L.rim[1], L.rim[2]); rim.intensity = L.rim[3];
       const nrt = bakeEnv(THREE, renderer, L);
-      if (nrt) { scene.environment = nrt.texture; if (rt) rt.dispose(); rt = nrt; }
+      if (nrt) { scene.environment = nrt.texture; if (rt) rt.dispose(); rt = nrt; STUDIO.bakes++; }
     }
     const tex = poolTexture(THREE);
     const poolMat = (typeof MATLIB !== 'undefined' ? MATLIB : require('./matlib.js')).make(THREE, 'basic', { color: 0xffffff, map: tex, transparent: true, depthWrite: false }, 'garage / studio / floor pool');
@@ -92,11 +93,21 @@ var STUDIO = (function () {
     scene.background = new THREE.Color(BG);
     scene.fog = null;
     look(LOOKS.fill);
+    // WS-051 (MOBILE-LOOP, 28 Nov 2026): A RESTORED CONTEXT GETS ITS REFLECTIONS BAKED AGAIN. On a phone a tab switch can
+    // lose the WebGL context; three restores its state and re-uploads what it still holds the bytes of, but a render
+    // target's pixels are gone - this env (one PMREM, baked once) came back empty, and every metal panel and every pane
+    // of glass, which the studio lights through these reflections, went black until a manual reload (the user's S20).
+    // The restore bakes the standing look again, after three has re-initialised (the next task).
+    const cv = renderer && renderer.domElement;
+    const onRestore = () => { setTimeout(() => { try { if (cur) look(cur); STUDIO.restores++; } catch (e) { if (typeof console !== 'undefined') console.warn('studio: the restore did not re-bake -', e && e.message); } }, 0); };
+    if (cv && cv.addEventListener) cv.addEventListener('webglcontextrestored', onRestore);
+    STUDIO.last = scene;   // (the scene the studio stands in: GATE CTXRESTORE reads its environment)
     return {
       group, EXPOSURE,
       look(L) { look(typeof L === 'string' ? LOOKS[L] : L); },
       setY(v) { floor.position.y = v || 0; },
       dispose() {
+        if (cv && cv.removeEventListener) cv.removeEventListener('webglcontextrestored', onRestore);
         scene.remove(group);
         pool.geometry.dispose(); poolMat.dispose(); if (tex) tex.dispose();
         if (rt) { if (scene.environment === rt.texture) scene.environment = was.env || null; rt.dispose(); }
@@ -104,6 +115,6 @@ var STUDIO = (function () {
       },
     };
   }
-  return { build, BG, EXPOSURE, LOOKS };
+  return { build, BG, EXPOSURE, LOOKS, restores: 0, bakes: 0, last: null };
 })();
 if (typeof window !== 'undefined') window.STUDIO = STUDIO;

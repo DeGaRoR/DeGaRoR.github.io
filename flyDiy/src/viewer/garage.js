@@ -940,6 +940,19 @@ function garageInit(api) {
     if (touchT && typeof clearTimeout === 'function') clearTimeout(touchT);
     touchT = setTimeout(() => { touchT = null; const FR = window.FLIGHT_REC; if (FR && FR.time) FR.time('garage commit', commit); else commit(); }, 400);
   }
+  // WS-051 (MOBILE-LOOP, 28 Nov 2026): THE PAUSE NEVER COMES WHEN THE TAB GOES. On a phone the user switches to a photo of
+  // the reference aeroplane in the middle of an edit; mobile Chrome may then freeze or discard the page, and a commit
+  // still waiting out its 400 ms was lost - the reload came back on the build before the last edit. The page going
+  // hidden (visibilitychange) or away (pagehide, the last event a discarded tab gets) commits what is waiting, now.
+  function flushTouch() {
+    if (!touchT) return;
+    if (typeof clearTimeout === 'function') clearTimeout(touchT);
+    touchT = null;
+    try { commit(); } catch (e) {}
+  }
+  if (typeof document !== 'undefined' && document.addEventListener)
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushTouch(); });
+  if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('pagehide', flushTouch);
 
   // ---- the shelf --------------------------------------------------------
   // Load replaces the spec wholesale and rebuilds from it. It does NOT merge:
