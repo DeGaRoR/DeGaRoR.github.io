@@ -4871,6 +4871,10 @@ function makeSim(def, world) {
     return subN;
   }
   function step(dtFrame, sub = subN) {
+    // WS-092: A STEP THAT CANNOT STEP SAYS SO. A substep count that is not a positive number (a NaN spring in the rule:
+    // the Chinook STOL's strokeless tail oleo) ran zero substeps - nothing moved and nothing told: the same fault as a NaN
+    // velocity now (stats().bad, the flight's 'sim-diverged'), the frame still returning as before
+    if (!(sub > 0) && !VG.fault) VG.fault = { why: 'substeps', node: -1, v: NaN, t: simT };
     const dt = dtFrame / sub;
     if (softLive) { out.softZ = 0; out.softF = 0; SOFTW[0] = SOFTW[1] = SOFTW[2] = SOFTW[3] = 0; softLive = false; }   // SNOW-MUD: the soft layer's readouts (out.softZ / softF) are the frame's
     if (GR !== null) gearStep(dtFrame);              // RETRACT-1: the gear moves once a frame

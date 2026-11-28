@@ -32,6 +32,15 @@ function genQuadArea(P, a, b, c, d) {
 // returns `gauged` (the mass per class that would follow the gauge, and
 // its first moments) so genFrame can solve the design gross between the
 // two passes without a third.
+// WS-092 (the user's Chinook STOL: "generates no thrust"; "diverges on wing test"): A TAIL OLEO WITHOUT A STROKE IS NO
+// OLEO. Its design (62c gearOleoDesignTele) sizes the gas on the static stroke inside the full stroke; a strut drawn with
+// no travel (stroke 0, the STOL's: its spring drop below the post) gave volumes of 0, a static stiffness 0 / 0 = NaN, the
+// bearing member's k NaN and with it the build's substep count NaN - the step ran zero substeps and the aeroplane never
+// moved. Such a tail flies as the sprung tail leg (the drawing is unchanged: it reads nothing here). Usable: a stroke of
+// at least 2 cm and a static stroke inside it
+function genOleoUsable(TO) {
+  return !!TO && +TO.S >= 0.02 && +TO.sSt > 0 && +TO.sSt < +TO.S;
+}
 function genLattice(S, gearX, track, kScale, gross, gauge) {
   const M = GEN_MATERIALS[S.material];
   const GG = gauge || null;
@@ -3457,7 +3466,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
       twId[sd] = W_;
     }
     TW = twId[-1]; TW2 = twId[1];
-  } else if (S.gear.twOleo && !SKID && S.gear.twX != null && S.gear.twY != null) {
+  } else if (S.gear.twOleo && genOleoUsable(S.gear.twOleo) && !SKID && S.gear.twX != null && S.gear.twY != null) {
     // PC6-OLEO (15 Nov, the user: "we really need to build the actual [suspension] piece to it. That's essential, that's
     // its reason to be"): THE PC-6's TAILWHEEL, A TELESCOPIC OLEO. The cylinder (TOA its top, TOB its foot: on the
     // strut's line through the wheel's RELAXED place - the drawing is the strut fully extended, in flight) clamped to

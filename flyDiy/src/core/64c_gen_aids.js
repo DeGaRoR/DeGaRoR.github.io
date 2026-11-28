@@ -510,6 +510,24 @@ function genDesignAids(def, bal, opts) {
   // ---- ENGINE COOLING (ENGINE-COOLING, 12 Nov; the user via A0: "the cooling requirements will need to be part of the
   // CERTIFICATE ... if something fails for it, it should be CLEAR") -----------------------------------------------------
   for (const r of genCoolRows(def)) row(r);
+  // ---- THE SIMULATION CAN STEP IT (WS-092, the user 29 Nov: "our certification misses something here") ------------
+  // A member whose spring or damper is not a number makes the substep count not a number, and the flight then runs no
+  // substeps at all: frozen, no thrust, no fault, every flown test waiting for a settle that never comes (the Chinook
+  // STOL's strokeless tail oleo). The design check says so first, by member.
+  {
+    const sub = (def.params || {}).substeps, bad = [];
+    for (const b of def.beams || []) if (!isFinite(b.k) || !isFinite(b.c) || !(b.k >= 0)) bad.push(b);
+    for (const n of def.nodes || []) if (!isFinite(n.m) || !(n.m >= 0)) bad.push({ node: n });
+    const okSub = isFinite(sub) && sub > 0;
+    const nm = b => b.node ? 'node ' + (b.node.tag || '?') : ((def.nodes[b.a] || {}).tag || b.a) + '-' + ((def.nodes[b.b] || {}).tag || b.b);
+    row({ id: 'aid.sim', group: 'structure', tier: 'safe', label: 'The simulation can step this build',
+          value: okSub ? sub : String(sub), unit: 'substeps', level: okSub && !bad.length ? 'pass' : 'fail',
+          limit: 'every member\'s spring and damper a number, the substep count a whole number above 0',
+          why: okSub && !bad.length ? sub + ' substeps per frame' :
+               (bad.length ? bad.length + ' member(s) not a number: ' + bad.slice(0, 4).map(nm).join(', ') + (bad.length > 4 ? ', ...' : '') : '') +
+               (okSub ? '' : (bad.length ? '; ' : '') + 'the substep count is ' + sub + ': the flight would stand still'),
+          fix: okSub && !bad.length ? '' : 'a bug in the build, not the design: report it with the card' });
+  }
   return out;
 }
 // the drawn loading's CG by the same ledger arithmetic (the corners' reference)
