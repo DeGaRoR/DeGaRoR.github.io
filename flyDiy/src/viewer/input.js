@@ -131,10 +131,10 @@
     { id: 'brkIn', kind: 'step', ctl: 'airbrake', label: 'airbrakes in', group: 'flying', repeat: 0.12,
       hint: 'the blue handle forward', keys: { key: 'Digit7' } },
     { id: 'trimUp', kind: 'step', ctl: null, label: 'trim nose up', group: 'trim',
-      hint: 'a hand held on the stick; repeats while held', repeat: 0.15,
+      hint: 'fine adjustment; hold to repeat faster', repeat: 0.15,
       keys: { key: 'Numpad1' } },
     { id: 'trimDown', kind: 'step', ctl: null, label: 'trim nose down', group: 'trim',
-      hint: 'repeats while held', repeat: 0.15, keys: { key: 'Numpad7' } },
+      hint: 'fine adjustment; hold to repeat faster', repeat: 0.15, keys: { key: 'Numpad7' } },
     // G2480: RUDDER AND AILERON TRIM - biases on the pedals and the stick after the merge, exactly as the
     // elevator's (the model has no trim tab on any surface, and says so). The propeller swings the aeroplane since
     // G2080: the Cub's climb wants ~0.14 of right rudder held, and the autopilot holds it as its own trim
@@ -211,7 +211,7 @@
   // rates, per second of real input time: a centring axis reaches full in
   // 0.4 s and recentres in under 0.2; a lever walks its range in 2 s
   const RATES = { centre: 2.5, release: 6, latch: 0.5 };
-  const TRIM_STEP = 0.02, TRIM_MAX = 0.5;
+  const TRIM_STEP = 0.002, TRIM_MAX = 0.5;
   // G2480: the rudder's and the aileron's, in the PILOT's sense (+ = right pedal / right stick): the Cub's climb
   // holds 0.14 of right rudder against the swirl (G2080), the Cessna floats' roll 0.18 mean
   const TRIM_R_STEP = 0.01, TRIM_R_MAX = 0.30, TRIM_A_STEP = 0.01, TRIM_A_MAX = 0.20;
@@ -608,6 +608,23 @@
       return true;
     }
     function setProfile(p) { profile = normalise(p); save(); }
+    function hotasPreset() {
+      let count = 0;
+      for (const [id, expo] of [['pitch', 0.6], ['roll', 0.4]])
+        for (const b of profile.bindings[id] || []) if (b.type === 'axis') {
+          b.expo = expo; b.gain = 1; count++;
+        }
+      save();
+      return count;
+    }
+    // Re-arm against the current wheel/stick position when another source speaks.
+    function releaseAxis(id) {
+      const s = S[id]; s.owner = null; s.last = {}; s.live = false;
+      for (const b of profile.bindings[id] || []) if (b.type === 'axis') {
+        const r = rawAxis(b.dev, b.index);
+        if (r !== null) s.last[b.dev] = mapBinding({ ...b, expo: 0, gain: 1 }, r, BY_ID[id]);
+      }
+    }
     function resetDefaults() { profile = defaults(); save(); }
     const exportJSON = () => JSON.stringify(profile, null, 1);
     function importJSON(s) {
@@ -651,7 +668,12 @@
       abH = clamp(fin(c.airbrake, 0), 0, 1); // AIRBRAKES: the handle where the aeroplane has it
       for (const a of ACTIONS) {
         const s = S[a.id];
-        s.owner = null; s.last = {};
+        // Preserve only controls speaking now, not a stale throttle owner
+        // from a previous manual flight while the autopilot changed power.
+        const keyHeld = (profile.bindings[a.id] || []).some(b => b.type === 'keys' &&
+          [b.pos, b.neg, b.max, b.min].some(code => code && held[code]));
+        if (o && o.takeover && a.ctl && (t - s.spokeAt < 0.3 || keyHeld)) continue;
+        s.owner = null; s.last = {}; s.live = false; s.spokeAt = -1e9;
         if (a.kind !== 'axis') { s.kb = 0; s.out = 0; continue; }
         if (a.shape === 'latch') {
           const v = a.ctl === 'thr' ? clamp(fin(c.thr, 0), 0, 1)
@@ -686,16 +708,21 @@
           // key centres or latches). A device seen for the first time only
           // records itself: a throttle that idles at +1 must not pull the
           // lever to idle the moment it is plugged in.
-          let kbBind = null, padMoved = false, padVal = null, padDev = null, padOwn = null, kbTouch = false;
+          let kbBind = null, padMoved = false, padVal = null, padIntent = 0, padDev = null, padOwn = null, kbTouch = false;
           for (const b of list) {
             if (b.type === 'keys') { kbBind = b; continue; }
             if (b.type !== 'axis') continue;
             const r = rawAxis(b.dev, b.index);
-            if (r === null) continue;
+            if (r === null) { delete s.last[b.dev]; if (s.owner === b.dev) s.owner = null; continue; }
             const v = mapBinding(b, r, a);
+            const travel = mapBinding({ ...b, expo: 0, gain: 1 }, r, a);
             const prev = s.last[b.dev];
-            s.last[b.dev] = v;
-            if (prev !== undefined && Math.abs(v - prev) > 0.02) { padMoved = true; padVal = v; padDev = b.dev; }
+            // Displacement from an anchor, not velocity between frames. Expo
+            // must soften the command without delaying deliberate takeover.
+            if (prev === undefined) s.last[b.dev] = travel;
+            else if (Math.abs(travel - prev) > 0.02) {
+              s.last[b.dev] = travel; padMoved = true; padVal = v; padIntent = travel; padDev = b.dev;
+            }
             if (s.owner === b.dev) padOwn = v;
           }
           if (kbBind) {
@@ -713,14 +740,16 @@
             }
           }
           s.moved = padMoved;
+          if (padMoved || kbTouch) s.spokeAt = t;
           // G3325 (AP-TOGGLE): a hand on the stick, the pedals or the lever takes the aeroplane - a centring axis past 0.12 of
           // its travel (a pad's rest noise is not a hand), a lever moved, a key held; never a view or a trim
-          if (a.ctl && (kbTouch || (padMoved && (a.shape !== 'centre' || Math.abs(padVal) > 0.12)))) flownAt = t;
+          if (a.ctl && (kbTouch || (padMoved && (a.shape !== 'centre' || Math.abs(padIntent) > 0.12)))) flownAt = t;
           if (padMoved) { s.owner = padDev; s.out = padVal; touchedAt = t; anyPad = true; }
-          else if (kbTouch) { s.owner = 'keyboard'; s.out = s.kb; touchedAt = t; }
+          else if (kbTouch) { if (s.owner !== 'keyboard') releaseAxis(a.id); s.owner = 'keyboard'; s.out = s.kb; touchedAt = t; }
           else if (padOwn !== null) s.out = padOwn;
           else if (kbBind) s.out = s.kb;      // a released key centres; a lever holds
           s.out = clamp(fin(s.out, a.lo), a.lo, a.hi);
+          s.live = padMoved || (padOwn !== null && s.owner !== 'keyboard');
         } else {
           // button / step: any digital source pressed; an axis on a button
           // reads as analog (toe brakes); a step fires on the edge
@@ -747,14 +776,24 @@
           } else {
             const was = s.fired;
             s.fired = digital;
-            if (digital && !was) { firedNow.push(a.id); repeatAt[a.id] = t + REPEAT_DELAY; touchedAt = t; }
-            else if (digital && a.repeat && t >= repeatAt[a.id]) { firedNow.push(a.id); repeatAt[a.id] = t + a.repeat; }
+            if (digital && !was) { firedNow.push(a.id); s.pressedAt = t; repeatAt[a.id] = t + REPEAT_DELAY; touchedAt = t; }
+            else if (digital && a.repeat) {
+              while (t + 1e-9 >= repeatAt[a.id]) {
+                firedNow.push(a.id);
+                // Fine taps; after one second held, repeat at 50 clicks/s.
+                const fine = a.id === 'trimUp' || a.id === 'trimDown';
+                repeatAt[a.id] += fine && repeatAt[a.id] - s.pressedAt >= 1 - 1e-9 ? 0.02 : a.repeat;
+              }
+            }
           }
         }
       }
       while (fireQ.length) { const id = fireQ.shift(); if (ACTIONS.some(a => a.id === id)) { firedNow.push(id); touchedAt = t; } }
       // the steps this module consumes itself
       for (const id of firedNow) {
+        if (id === 'trimUp' || id === 'trimDown') releaseAxis('trimPitch');
+        if (id === 'trimRudR' || id === 'trimRudL' || id === 'trimCentre') releaseAxis('trimYaw');
+        if (id === 'trimRollR' || id === 'trimRollL' || id === 'trimCentre') releaseAxis('trimRoll');
         if (id === 'trimUp') trim = clamp(trim + TRIM_STEP, -TRIM_MAX, TRIM_MAX);
         else if (id === 'trimDown') trim = clamp(trim - TRIM_STEP, -TRIM_MAX, TRIM_MAX);
         else if (id === 'trimRudR') trimR = clamp(trimR + TRIM_R_STEP, -TRIM_R_MAX, TRIM_R_MAX);
@@ -773,11 +812,11 @@
         else if (id === 'flapDown') flapI = Math.min(notches.length - 1, flapI + 1);
         else if (id === 'flapUp') flapI = Math.max(0, flapI - 1);
       }
-      // G2480: a trim wheel or knob that MOVED this frame sets its trim (the steps step from there); a flap lever
+      // An owned trim wheel tracks every sample; a step releases it until deliberate movement. A flap lever
       // that moved picks the nearest notch (the steps walk on from it)
-      if (S.trimPitch.moved) trim = clamp(S.trimPitch.out * TRIM_MAX, -TRIM_MAX, TRIM_MAX);
-      if (S.trimYaw.moved) trimR = clamp(S.trimYaw.out * TRIM_R_MAX, -TRIM_R_MAX, TRIM_R_MAX);
-      if (S.trimRoll.moved) trimA = clamp(S.trimRoll.out * TRIM_A_MAX, -TRIM_A_MAX, TRIM_A_MAX);
+      if (S.trimPitch.live) trim = clamp(S.trimPitch.out * TRIM_MAX, -TRIM_MAX, TRIM_MAX);
+      if (S.trimYaw.live) trimR = clamp(S.trimYaw.out * TRIM_R_MAX, -TRIM_R_MAX, TRIM_R_MAX);
+      if (S.trimRoll.live) trimA = clamp(S.trimRoll.out * TRIM_A_MAX, -TRIM_A_MAX, TRIM_A_MAX);
       if (S.flapLever.moved) {
         const v = S.flapLever.out; let best = 0;
         for (let i = 0; i < notches.length; i++) if (Math.abs(notches[i] - v) < Math.abs(notches[best] - v)) best = i;
@@ -853,15 +892,15 @@
       press, releaseAll, update, write, seed, aircraft,
       listen, cancelListen, listening: () => listening ? listening.id : null,
       unbind, setBinding, bound, isBound, profile: () => JSON.parse(JSON.stringify(profile)),
-      setProfile, resetDefaults, exportJSON, importJSON,
+      setProfile, resetDefaults, hotasPreset, exportJSON, importJSON,
       devices, state, active: () => t - touchedAt < ACTIVE_FOR,
       flown: () => t - flownAt < 0.3,   // G3325: a flight control moved in the last 0.3 s (the takeover)
-      trim: () => trim, setTrim: v => { trim = clamp(fin(v, 0), -TRIM_MAX, TRIM_MAX); },
+      trim: () => trim, setTrim: v => { releaseAxis('trimPitch'); trim = clamp(fin(v, 0), -TRIM_MAX, TRIM_MAX); },
       // G2480: the rudder's and the aileron's trims (+ = right), the water rudders' handle, the options, the park
       trims: () => ({ e: trim, r: trimR, a: trimA }),
-      setTrims: o => { if (!o) return; if (o.e != null) trim = clamp(fin(o.e, 0), -TRIM_MAX, TRIM_MAX);
-                       if (o.r != null) trimR = clamp(fin(o.r, 0), -TRIM_R_MAX, TRIM_R_MAX);
-                       if (o.a != null) trimA = clamp(fin(o.a, 0), -TRIM_A_MAX, TRIM_A_MAX); },
+      setTrims: o => { if (!o) return; if (o.e != null) { releaseAxis('trimPitch'); trim = clamp(fin(o.e, 0), -TRIM_MAX, TRIM_MAX); }
+                       if (o.r != null) { releaseAxis('trimYaw'); trimR = clamp(fin(o.r, 0), -TRIM_R_MAX, TRIM_R_MAX); }
+                       if (o.a != null) { releaseAxis('trimRoll'); trimA = clamp(fin(o.a, 0), -TRIM_A_MAX, TRIM_A_MAX); } },
       waterRudder: () => wr,
       twLock: () => twLock, setTwLock: v => { twLock = v ? 1 : 0; },   // G3800 (the hand-off seeds it from the aeroplane's)
       gear: () => gearH,                     // RETRACT-1: the gear handle (1 down, 0 up)
@@ -876,7 +915,7 @@
       // device or a key speaks — a latch, like a key's own step
       axis: id => S[id] ? S[id].out : 0,
       setAxis: (id, v) => { const a = BY_ID[id], s = S[id]; if (!a || !s || a.kind !== 'axis') return;
-                            s.kb = s.out = clamp(fin(v, a.lo), a.lo, a.hi); s.owner = 'mouse'; touchedAt = t; },
+                            releaseAxis(id); s.kb = s.out = clamp(fin(v, a.lo), a.lo, a.hi); s.owner = 'mouse'; touchedAt = t; },
       fire: id => { fireQ.push(String(id)); },       // G318
       onChange: f => { onChange = typeof f === 'function' ? f : null; },
       keyLabel,

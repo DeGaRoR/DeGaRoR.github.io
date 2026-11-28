@@ -5227,7 +5227,7 @@
     // 1/60 moved the control surfaces at half their speed. A rig and the old clock read 1/60, as before.
     // (G2111: a catch-up pose - craftInShed / craftInWorld showing the hidden model - reuses this frame's linkage: the step
     // is stateful and runs once a frame)
-    const link = catchUp && model._lastLink ? model._lastLink : model.link.step(sim.ctl, frameDt());
+    const link = catchUp && model._lastLink ? model._lastLink : (manual ? model.link.snap(sim.ctl) : model.link.step(sim.ctl, frameDt()));
     model._lastLink = link;
     // G2111 (GARAGE-LAPTOP): NOT DRAWN, NOT DEFORMED. In the shed the editor's cage stands and the flown model hides behind it
     // (applyStand: model.grp.visible false), yet the control check's sweep moved its controls every frame and the skin was
@@ -10567,7 +10567,7 @@
     prefSet('flydiy.flManual', on ? '1' : '0');
     // G2480: in the air the pilot's rudder and aileron become the hand's trims (the elevator always did); on the
     // ground they start centred. Hand -> pilot: what only the hand writes leaves with it (sim_host handOff, the same)
-    if (on) { INP.seed(sim.ctl, { air: sim.wheelsOnGround() === 0 }); stillT = 0; }
+    if (on) { INP.seed(sim.ctl, { air: sim.wheelsOnGround() === 0, takeover: by === 'takeover' }); stillT = 0; }
     else {
       sim.ctl.brakeD = 0; sim.ctl.wr = null;
       ap.reEngage({ phase: resyncPhase() });
@@ -14689,10 +14689,10 @@
           .filter(Boolean).join(' · ');
         R('held', flew || '— never settled on the leg', short || !flew ? 'warn' : '');
         // G208: the elevator the pilot held on the settled leg, as the trim
-        // clicks the hand would set (input.js TRIM_STEP 0.02 per click)
+        // clicks the hand would set (input.js TRIM_STEP 0.002 per click)
       }
       if (rep.trimDe != null && isFinite(rep.trimDe)) {
-        const k = Math.round(rep.trimDe / 0.02);
+        const k = Math.round(rep.trimDe / 0.002);
         R('trim flown', k === 0 ? 'neutral'
           : Math.abs(k) + (Math.abs(k) === 1 ? ' click ' : ' clicks ') + (k > 0 ? 'nose up' : 'nose down'));
       }

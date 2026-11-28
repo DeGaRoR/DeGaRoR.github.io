@@ -63,6 +63,96 @@ ck('the pref key', API.PREF === 'flydiy.input');
 ck('head axes exist for the tracker that is not wired yet (six, pass-through)',
    ['headYaw', 'headPitch', 'headRoll', 'headX', 'headY', 'headZ'].every(k => byId[k] && byId[k].shape === 'pass'));
 
+// Controls precision regressions: slow travel, arbitration, repeat timing and preset.
+{
+  const box = { id: 'Precision HOTAS', axes: [0, 0, 0], buttons: [] };
+  const dv = API.deviceKeys([box])[0];
+  const make = () => { const I = API.make({});
+    I.setBinding('pitch', { dev: dv, type: 'axis', index: 0, dead: 0, expo: 0.6 });
+    I.setBinding('trimPitch', { dev: dv, type: 'axis', index: 1, dead: 0 });
+    I.seed({}); return I; };
+  for (const hz of [30, 60, 120]) {
+    box.axes = [0, 0, 0]; const I = make(); I.update(1/hz, [box]);
+    for (let i = 1; i <= hz; i++) { box.axes[0] = 0.2*i/hz; box.axes[1] = 0.1*i/hz; I.update(1/hz, [box]); }
+    ck('slow stick takes over despite expo at '+hz+' Hz', I.flown() && near(I.axis('pitch'), 0.0848));
+    ck('slow trim tracks continuously at '+hz+' Hz', near(I.trim(), 0.05));
+    I.seed({ de: 0.1 }, { air: true, takeover: true }); I.update(1/hz, [box]);
+    ck('takeover seed keeps held stick at '+hz+' Hz', near(I.axis('pitch'), 0.0848));
+  }
+  {
+    const J=API.make({}); box.axes=[0,0,0];
+    J.setBinding('pitch',{dev:dv,type:'axis',index:0,dead:0});
+    J.setBinding('throttle',{dev:dv,type:'axis',index:2,dead:0});
+    J.update(1/60,[box]); box.axes[0]=0.2; J.update(1/60,[box]);
+    J.seed({de:0.1,thr:0.8},{air:true,takeover:true});
+    ck('pitch takeover keeps initiating stick and seeds stale throttle from AP',near(J.axis('pitch'),0.2) && near(J.axis('throttle'),0.8));
+  }
+  box.axes = [0, 0, 0]; const I = make(); I.update(1/60, [box]);
+  for (let i=0;i<120;i++) { box.axes[0] = i%2 ? 0.005 : -0.005; I.update(1/60,[box]); }
+  ck('bounded noise does not accumulate takeover', !I.flown() && I.axis('pitch') === 0);
+  box.axes[1] = 0.4; I.update(1/60,[box]); I.fire('trimDown'); I.update(1/60,[box]);
+  for(let i=0;i<30;i++) I.update(1/60,[box]);
+  ck('trim key keeps ownership over stationary wheel', near(I.trim(),0.198));
+  box.axes[1] = 0.43; I.update(1/60,[box]); box.axes[1] = 0.431; I.update(1/60,[box]);
+  ck('wheel resumes and tracks sub-threshold motion',near(I.trim(),0.2155));
+  I.update(1/60,[]); box.axes[1] = -0.6; I.update(1/60,[box]);
+  ck('reconnected wheel does not jump trim',near(I.trim(),0.2155));
+  I.setTrim(0.12); I.update(1/60,[box]);
+  ck('cockpit trim keeps ownership',near(I.trim(),0.12));
+  const held = [];
+  for(const hz of [30,60,120]) { const J=API.make({}); J.press('Numpad1',true); J.update(1/hz,[]);
+    ck('fine trim tap at '+hz+' Hz',near(J.trim(),0.002));
+    for(let i=0;i<2*hz;i++) J.update(1/hz,[]); held.push(J.trim());
+    J.press('Numpad1',false); J.update(1/hz,[]); const stopped=J.trim();
+    for(let i=0;i<hz;i++) J.update(1/hz,[]);
+    ck('trim repeat stops on release at '+hz+' Hz',near(J.trim(),stopped));
+  }
+  ck('accelerated trim repeat is frame-rate independent',held.every(v=>near(v,held[0])) && held[0]>0.10);
+  I.setBinding('roll',{dev:dv,type:'axis',index:2,dead:0.07,invert:true,gain:0.5});
+  const before=I.bound('roll').find(b=>b.type==='axis'); ck('preset applies both bound axes',I.hotasPreset()===2);
+  const pb=I.bound('pitch').find(b=>b.type==='axis'), rb=I.bound('roll').find(b=>b.type==='axis');
+  ck('preset preserves calibration and restores full authority',pb.expo===0.6 && rb.expo===0.4 && rb.gain===1 && rb.dead===before.dead && rb.invert===before.invert && rb.index===before.index && near(Math.abs(API.mapBinding(rb,1,byId.roll)),1));
+  const J=API.make({}); J.importJSON(I.exportJSON());
+  ck('preset survives profile roundtrip',J.bound('pitch').find(b=>b.type==='axis').expo===0.6 && J.bound('roll').find(b=>b.type==='axis').expo===0.4);
+}
+
+// Execute the viewer's actual linkage selection with the real visual filter.
+{
+  const codec = R('src/core/50_model_codec.js');
+  const start = codec.indexOf('function makeLinkage('), brace = codec.indexOf('{', start);
+  let end = brace + 1, depth = 1;
+  for (; depth && end < codec.length; end++) { if (codec[end] === '{') depth++; if (codec[end] === '}') depth--; }
+  const makeLink = new Function(codec.slice(start,end)+'; return makeLinkage;')();
+  const line = app.match(/const link = (catchUp[^;]+);/)[1];
+  const draw = new Function('manual','catchUp','model','sim','frameDt','return '+line);
+  const model = {link:makeLink(0.15)}, sim = {ctl:{de:0.4,da:-0.3,dr:0.2,thr:0.7}};
+  const shown = draw(true,false,model,sim,()=>1/60);
+  ck('manual visual controls match actual command in one frame',shown.de===0.4 && shown.da===-0.3 && shown.dr===0.2 && shown.thr===0.7);
+  sim.ctl.de=0.1; const auto=draw(false,false,model,sim,()=>1/60);
+  ck('automatic presentation retains smoothing',auto.de>0.1 && auto.de<0.4);
+  model._lastLink=auto;
+  ck('catch-up drawing reuses existing linkage',draw(true,true,model,sim,()=>1/60)===auto);
+}
+
+// Open the actual controls panel and click its preset with a small DOM fixture.
+{
+  const nodes = [];
+  const element = () => { const e = { children:[], dataset:{}, style:{}, classList:{add(){},toggle(){}},
+    appendChild(c){this.children.push(c);return c;}, removeChild(c){this.children.splice(this.children.indexOf(c),1);},
+    get firstChild(){return this.children[0];} }; nodes.push(e); return e; };
+  const host=element(); host.id='ctlPanel';
+  const document={createElement:element,getElementById:id=>nodes.find(e=>e.id===id)};
+  const window={addEventListener(){}};
+  new Function('window','document','requestAnimationFrame','cancelAnimationFrame',R('src/viewer/input_panel.js'))(window,document,()=>1,()=>{});
+  const I=API.make({}); I.setTrim(0.002);
+  I.setBinding('pitch',{dev:'test#0',type:'axis',index:0});
+  window.INPUT_PANEL.open(I);
+  ck('fine trim is visible in the controls panel',nodes.some(e=>e.textContent && e.textContent.includes('elevator +0.002')));
+  const preset=nodes.find(e=>e.textContent==='HOTAS precise'); preset.onclick();
+  ck('HOTAS panel button updates the bound profile',I.bound('pitch').find(b=>b.type==='axis').expo===0.6);
+  window.INPUT_PANEL.close();
+}
+
 // ---- a hostile instance ----------------------------------------------------
 let made = null, threw = null;
 try { made = API.make({ win: { addEventListener() {} }, nav: {} }); made.update(1 / 60); } catch (e) { threw = e.message; }
@@ -101,14 +191,14 @@ const out = I => { const c = { eng: null }; I.write(c); return c; };
 {
   const I = fresh();
   for (let i = 0; i < 5; i++) { I.press('Numpad1', true); run(I, 1); I.press('Numpad1', false); run(I, 1); }
-  ck('five trim-up presses → resting de = 0.10', near(out(I).de, 0.10, 1e-9));
+  ck('five trim-up presses → resting de = 0.01', near(out(I).de, 0.01, 1e-9));
   I.press('ArrowDown', true); run(I, 60);
   ck('full pitch plus trim clamps at 1', near(out(I).de, 1, 1e-9));
   I.press('ArrowDown', false); run(I, 60);
   I.press('Numpad7', true); run(I, 120); I.press('Numpad7', false);
-  ck('a held trim key REPEATS (2 s held walks past a single step)', out(I).de < 0.10 - 0.05);
+  ck('a held trim key REPEATS (2 s held walks past a single step)', out(I).de < 0.01 - 0.05);
   const I2 = fresh();
-  for (let i = 0; i < 100; i++) { I2.press('Numpad1', true); run(I2, 1); I2.press('Numpad1', false); run(I2, 1); }
+  for (let i = 0; i < 300; i++) { I2.press('Numpad1', true); run(I2, 1); I2.press('Numpad1', false); run(I2, 1); }
   ck('trim is bounded (±0.5)', near(out(I2).de, 0.5, 1e-9));
 }
 {
@@ -389,7 +479,7 @@ const mainsOf = c => ({ L: Math.max(0, Math.min(1, c.brake + (c.brakeD || 0))), 
   ck('G2480: a trim WHEEL that moves sets the trim (full = +0.5 nose up)', near(out(I).de, 0.5, 1e-6));
   ck('G2480: a rudder trim KNOB half left → rudder trim −0.15 (dr +0.15)', near(out(I).dr, 0.15, 1e-6));
   I.press('Numpad7', true); run(I, 1, snap()); I.press('Numpad7', false); run(I, 1, snap());
-  ck('...a key steps from where the wheel left it', near(out(I).de, 0.48, 1e-6));
+  ck('...a key steps from where the wheel left it', near(out(I).de, 0.498, 1e-6));
   box.axes[2] = -0.1; run(I, 2, snap());      // the lever at 0.45 of its travel
   ck('G2480: a flap LEVER picks the nearest notch (0.45 → 0.5)', I.state().flapI === 1);
   run(I, 120, snap());
