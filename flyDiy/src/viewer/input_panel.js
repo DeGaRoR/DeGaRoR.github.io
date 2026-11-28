@@ -78,6 +78,14 @@
       if (inp && inp.importJSON(ta.value)) { ta.hidden = true; tuneFor = null; renderRows(); note('profile imported'); }
       else note('that is not a profile');
     };
+    const preset = el('button', 'act', 'HOTAS precise'); preset.type = 'button';
+    preset.title = 'Pitch expo 0.6, roll expo 0.4; full authority. Keeps bindings, calibration and deadzones.';
+    preset.onclick = () => {
+      const count = inp ? inp.hotasPreset() : 0;
+      renderRows();
+      note(count ? 'HOTAS preset applied: pitch 0.6 / roll 0.4, full authority' : 'Bind pitch and roll axes first');
+    };
+    foot.appendChild(preset);
     const n = el('span', 'note'); n.id = 'ctlNote';
     foot.appendChild(b1); foot.appendChild(b2); foot.appendChild(b3); foot.appendChild(n);
     host.appendChild(foot);
@@ -124,7 +132,7 @@
   const GROUPS = [['flying', 'Flying'], ['ground', 'Brakes · on the ground and the water'], ['trim', 'Trim'],
                   ['flight', 'The flight'], ['dash', 'The dash'], ['engines', 'Engines'], ['head', 'Head (a tracker as a gamepad)']];
   // G2480: what a group's header says live (the trims the hand holds, the brake on each main) and its options
-  const fmt = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(2);
+  const fmt = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(3);
   const LIVE = {
     trim: st => 'elevator ' + fmt(st.trim || 0) + ' · rudder ' + fmt(st.trimR || 0) + ' · aileron ' + fmt(st.trimA || 0) + '  (+ nose up / right)',
     ground: st => { const A = st.actions, sym = A.brake ? A.brake.value : 0, L = A.brakeL ? A.brakeL.value : 0, R = A.brakeR ? A.brakeR.value : 0;
