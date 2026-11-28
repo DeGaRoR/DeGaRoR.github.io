@@ -356,8 +356,11 @@ window.CAGE_PAGE = {
          { when: P => !(+P.boomStyle && +P.taperOn && !+P.hullOn), dim: 'len' }],
         ['frBoomWaistY', 'waist height',    -1.60, 1.80, 0.005,
          { when: P => !(+P.boomStyle && +P.taperOn && !+P.hullOn), dim: 'len', follow: 'boom.waistY' }],
+        // WS-011 (the user's register, 27 Nov): the bottom height FOLLOWS the reference section's keel as the waist and
+        // the widths follow theirs (null = following, _cage_gen cageFollowRows); a saved build's number is its own
         ['aftKeelY',     'bottom height',   -1.40, 0.60, 0.005,
-         { when: P => !(+P.boomStyle && +P.taperOn && !+P.hullOn), dim: 'len' }],
+         { when: P => !(+P.boomStyle && +P.taperOn && !+P.hullOn), dim: 'len', follow: 'boom.botY',
+           followTitle: "follows the reference section's keel; untick to set the boom's own bottom height" }],
         // BOOM-CORNER (the user, 15 Nov, the 172: the boom's bottom rounds differently from the cabin's): the boom frame's
         // bottom corner (its floor level) moved off the template's fraction, so its corner can match the cabin's. Absent = 0
         ['aftFloorDy',   'bottom corner height', -0.80, 0.80, 0.005,
@@ -638,7 +641,9 @@ window.CAGE_PAGE = {
         ['pilotLen',  'length',         0.10, 2.00, 0.01, { dim: 'len' }],
         // (halfW / roofHalfW / roofY / keelY are the frames' REFERENCE
         // SECTION since T2.1; the lean rows became the frames' fore/aft)
-        ['floorY',    'floor height',  -1.20, 0.00, 0.005, { dim: 'len' }],
+        // WS-010: this is the section's bottom CORNER (the ring's floor level, the chine), not the cabin floor - that
+        // is 'floor height' (floorUp) beside the length
+        ['floorY',    'bottom corner height',  -1.20, 0.00, 0.005, { dim: 'len' }],
       ], 'open'],
       ['windows', [
         // (wsRun / wsTopOff are the windscreen frame's waist / top fore-aft)
@@ -1019,7 +1024,7 @@ window.CAGE_PAGE = {
         // G331: THE FLOOR — cut from the cabin at the sill's height (+ the
         // lift); every seat, pedal and console stands on it
         ['floorOn',   'floor',          0, 1, 1],
-        ['floorLift', 'floor over sill', -0.10, 0.20, 0.005,
+        ['floorLift', 'boards over the sill (fine)', -0.10, 0.20, 0.005,
          { when: P => +P.crewOn && +P.floorOn }],
         // G3570 (DC3-2, the user 24 Oct: "in such plane, I guess the floor is quite high up in the fuselage, with the
         // storage below ... a control to get the floor higher up. Right now, pilots and passengers are buried"): THE
@@ -1028,7 +1033,7 @@ window.CAGE_PAGE = {
         // (cabin.floorUp, 61_gen_frame). NOT IN THE DEFAULTS TABLE: a build that never moved it carries no key (G377's
         // re-save writes every row the page knows - this one only once it is set), so no saved build changes by a byte;
         // the row shows 0 while it is absent (`absent`, _cage_ui mkRow / syncSliders)
-        ['floorUp',   'cabin floor height', 0, 1.20, 0.005, { when: P => +P.crewOn, absent: 0 }],
+        ['floorUp',   'floor height', 0, 1.20, 0.005, { when: P => +P.crewOn, absent: 0 }],
       ], 'open'],
       // G180: WHO IS ABOARD is per SECTION. The cockpit's second seat is
       // here with the pilot; each passenger bay's row is the bay's own

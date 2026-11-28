@@ -348,7 +348,12 @@ const CAGE_PARTS = [
     groups: [
       // (halfW / roofHalfW / roofY / keelY = the frames' REFERENCE SECTION
       // since T2.1; the cabin pillar pair is the CABIN FRAME there)
-      ['dimensions', ['pilotLen', 'floorY']],
+      // WS-010 (the user's register, 27 Nov: "floor height appears in several places ... only the Controls slider appears
+      // to work. Consolidate to one authoritative control in Cabin"): the cabin FLOOR's height (floorUp, the one that
+      // lifts the sills, the boards, the seats and the people) lives here; the boards' fine trim over the sill with it
+      // (expert); `floorY` was never the floor - it is the cabin section's bottom corner (the ring's chine), now named so
+      ['dimensions', ['pilotLen', 'floorUp']],
+      ['floor, detail', ['floorLift'], EXPERT],
       // G1321 (the user: "map these sections to their respective parts in
       // the editor's tree"): the frames this part shapes, moved from Fuselage
       // G1321.2 (the user, 2026-10-03, reversing G1321.1: "the windshield frame
@@ -362,7 +367,7 @@ const CAGE_PARTS = [
       ['door-post frame', ['frPostTopY', 'frPostWaistY', 'frPostBotY',
                            'frPostTopW', 'frPostWaistW', 'frPostBotW',
                            'frPostTopZ', 'frPostWaistZ', 'frPostBotZ'], EXPERT],
-      ['cabin frame', ['frCabTopY', 'frCabWaistW', 'frCabBotY']],
+      ['cabin frame', ['frCabTopY', 'frCabWaistW', 'frCabBotY', 'floorY']],
       ['cabin frame, detail', ['frCabWaistY', 'frCabTopW', 'frCabBotW',
                                'frCabTopZ', 'frCabWaistZ', 'frCabBotZ'], EXPERT],
       // mirror + canopy -> `design`: they decide whether there IS a pod and
@@ -1266,7 +1271,7 @@ const CAGE_PARTS = [
       ['trim wheel', ['trimX', 'trimY', 'trimZ']],         // G331
       ['parking brake', ['parkX', 'parkY', 'parkZ']],      // G2791
       ['fuel selector', ['fselX', 'fselY', 'fselZ']],      // G2791
-      ['floor', ['floorOn', 'floorLift', 'floorUp']],                 // G331
+      ['floor', ['floorOn']],                 // G331 (WS-010: its heights are the Cabin's)
     ] },
 
   { key: 'cockpit', name: 'Cockpit & dash', parent: 'fit', layer: 'cage',

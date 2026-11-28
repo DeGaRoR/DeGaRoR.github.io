@@ -1369,6 +1369,7 @@ function cageHullTable(L, FS) {
 function cageHullFit(P, cgZ, cgY, opt) {
   const o = opt || {};
   const aftDeg = o.aftDeg != null ? o.aftDeg : (+P.hullAftDeg > 0 ? +P.hullAftDeg : 7), rule = o.ruleDeg != null ? o.ruleDeg : 12;
+  P = cageFollowRows(P);                            // WS-011: a following boom bottom is raised from where it is drawn
   const PH = Object.assign({}, P, { hullOn: 1 });
   const S = cageSpec(PH), R = cageResolve(S), H = cageHullSpec(PH);
   const rs = R.rings.filter(r => r.lv.keel).slice().sort((a, b) => cageKeelZ(a) - cageKeelZ(b));
@@ -9781,6 +9782,7 @@ function cageFromSpec(spec) {
     for (const k in c) {
       if (k in CAGE_VIEW_KEYS) continue;          // an older file may carry one
       if (c[k] !== undefined && c[k] !== null) P[k] = c[k];
+      else if (c[k] === null && CAGE_FOLLOW_NULL.has(k)) P[k] = null;   // WS-011: a follow row whose default is a number
     }
   // G180 MIGRATIONS, at the one door a saved cage comes through. (1) The
   // TANDEM layout is retired: every bay seats the cockpit's row now, so a
@@ -10055,8 +10057,20 @@ function cageQuadWindow(P, pre, i) {
   return Object.assign({ shape: 'quad', z: cz, y: cy, q, w: z1 - z0, h: y1 - y0, corners: abs }, refused ? { refused } : {});
 }
 
+// WS-011 (the user's register, 27 Nov: "unlike the other boom properties, bottom height has no inheritance toggle and is
+// always explicitly set ... the boom does not match the reference/cabin"): the boom frame's bottom height FOLLOWS the
+// reference section's keel (keelY) while its row is null - the frames' follow tick, as the boom's waist and widths have.
+// A number is its own height, as every build before (none carries a null: the row is absent from no defaults table).
+// the rows whose default is a NUMBER yet follow while null: a saved null is kept on load (cageFromSpec), where a null of
+// any other row reads as its default
+const CAGE_FOLLOW_NULL = new Set(['aftKeelY']);
+function cageFollowRows(P) {
+  if (!P || !('aftKeelY' in P) || (P.aftKeelY != null && isFinite(+P.aftKeelY))) return P;
+  return Object.assign({}, P, { aftKeelY: +P.keelY });
+}
 function cageSpec(P) {
   if (cageHasLegacy(P)) P = cageLiftLegacy(P);     // T2.1: a retired row still reads
+  P = cageFollowRows(P);                            // WS-011: a following boom bottom reads the reference keel
   const T = CAGE_DEFAULT, S = JSON.parse(JSON.stringify(T));
   const fr = (v, a, b) => (v - a) / (b - a);          // fraction of v in [a,b]
   const ap = (f, a, b) => a + f * (b - a);

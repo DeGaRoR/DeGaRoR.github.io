@@ -655,6 +655,16 @@ function compose(chIn) {
   }
   // the bubble: the windscreen's own continuation (the G267 single bubble's numbers; the arceau fit is always on)
   if (sel.canopy === 'bubble') Object.assign(cage, { bubH: 0.79, bubW: 1.25, canLoops: 1 });
+  // THE NEW AEROPLANE'S FRAMES FOLLOW THEIR REFERENCE (the user's register, 27 Nov - a new plane only; no saved build
+  // and no archetype card moves):
+  //   WS-003 no taper section ("should probably start without one"), except where the template needs it: the rod and
+  //          twin booms (the boom tiles' own rule, 4 Sep: "the rod settings should automatically turn the taper on")
+  //   WS-002 the boom frame's widths follow (the class seed's taperW was lifted into three set widths, two of them
+  //          shown unticked); WS-011 its bottom height follows the reference keel too (null: the follow tick)
+  //   WS-004 the pillars follow the profile (PILLAR-FOLLOW)
+  //   WS-005 the windscreen frame's bottom height follows (the page's ringScrBot seed was lifted into a set height)
+  if (!rod && !twin) cage.taperOn = 0;
+  Object.assign(cage, { taperW: null, aftKeelY: null, pillarFollow: 1, ringScrBot: null });
   // the stance (STANCE, measured)
   Object.assign(cage, stanceFor(ch));
   // the colour on the body as the global paint pick writes it (every exterior section), the wing and tail with it
@@ -676,6 +686,8 @@ function compose(chIn) {
 function bake(chIn) {
   const c = compose(chIn);
   const spec = D().designBake(c.sel, c.over);
+  // (the retired seeds' nulls kept them from being lifted (compose, WS-002/005); the birth file does not carry them)
+  if (spec.cage) for (const k of ['taperW', 'ringScrBot']) if (spec.cage[k] == null) delete spec.cage[k];
   spec.meta = Object.assign({}, spec.meta || {}, { newPlane: c.choices });
   return Object.assign(c, { spec });
 }

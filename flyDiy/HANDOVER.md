@@ -319928,3 +319928,18 @@ NAMED, NOT HELD: PLANELISTS (the Lazair / Minimax test fixtures outside test_cop
 STOL chinook / floatplane fly + UNIFY cub expert + TOW / TREECRASH moves (slope-fix's contact normals on Jolene's non-flat ground and
 the physics - PILOT / PHYSICS), DMGSCAR skip runs (Deform); the Lazair's take-off at HOME (full power pitches it onto its nose - open);
 L40L+M's named list stands.
+
+## EDITOR-WINS 1 - NEW PLANES FOLLOW THEIR REFERENCE; ONE FLOOR HEIGHT; THE BOOM'S BOTTOM FOLLOWS (28 Nov 2026, wave D of the user's master register; branch claude/ready/editor-wins-1)
+- **WS-002 / 003 / 004 / 005 (_new_plane.js compose, a NEW plane only - no saved build, no archetype card moves).** The class
+  seed's taperW was lifted (cageLiftLegacy) into three SET boom widths, and the page's ringScrBot seed into a set windscreen
+  bottom height: both are nulled at the birth so the frames follow (the follow ticks on). No taper section (taperOn 0) except
+  on the rod and twin booms, whose tiles turn it on by their own rule (4 Sep). pillarFollow 1 (PILLAR-FOLLOW). The baked file
+  drops the two retired keys.
+- **WS-011 (_cage_gen cageFollowRows; the boom frame's 'bottom height' row).** aftKeelY null = FOLLOWS the reference keel (keelY),
+  as the boom's waist and widths follow theirs: the row has the follow tick. Its default is a number, so cageFromSpec keeps a
+  saved null for it (CAGE_FOLLOW_NULL) where any other row's null reads its default; the hull fit raises from where a following
+  bottom is drawn. A new plane is born following. Open: the boom's TOP height has no tick either (not asked).
+- **WS-010 (_cage_parts Cabin / Controls).** 'floor height' (floorUp, the one that lifts the sills, the boards, the seats, the
+  people) is the Cabin's, beside the length; the boards' fine trim over the sill (floorLift) is the Cabin's expert 'floor,
+  detail'; Controls keeps the boards' on/off. floorY was never the floor - it is the cabin section's chine: relabelled 'bottom
+  corner height', in the cabin frame group.
