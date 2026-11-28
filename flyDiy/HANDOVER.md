@@ -319928,3 +319928,30 @@ NAMED, NOT HELD: PLANELISTS (the Lazair / Minimax test fixtures outside test_cop
 STOL chinook / floatplane fly + UNIFY cub expert + TOW / TREECRASH moves (slope-fix's contact normals on Jolene's non-flat ground and
 the physics - PILOT / PHYSICS), DMGSCAR skip runs (Deform); the Lazair's take-off at HOME (full power pitches it onto its nose - open);
 L40L+M's named list stands.
+
+## WS-057 + WS-090 - THE SAILPLANE'S LAUNCHES BACK, THE PERSON AT THE WINGTIP (28 Nov 2026, [LOCAL-GPU] for A0; claude/ready/ws057-launch on origin/master)
+
+WS-057 (the register: "Sailplanes remain stationary and special launch options do not appear"). THE CAUSE: an engineless card
+(the LS4: the cage's engOn 0) keeps ONE engines[0] entry flagged `none` (60_gen_spec genUnpowered - the entry's shape kept for
+its readers), so def.params.nEngines reads 1, never 0; app.js's towWanted() and the start chooser's startPowered() read the
+COUNT. The LS4 rolled out as a powered aeroplane: no car tow at the roll-out (it stood on the runway with no engine) and the
+chooser offered the fields, never the car tow / the push off Skyline Altiport (the slope launch) / the winch. genSpec.motorOff
+(the other door) is written by nothing in src - a dead switch. THE FIX: app.js genEngineless() reads the flag (genUnpowered,
+the page's global), the build's own zero thrust as its fallback; towWanted() and startPowered() go through it. And a MOTOR
+GLIDER (startGliderBuild: one wheel on the centreline, or a tow release fitted - the Archaeopteryx-alike; the motorglider card
+has neither) keeps its fields and is offered the launches too (the motor switched off for the launch, as for any tow).
+GATE ENGINELESS section E: the trap (the count 1), app.js's own genEngineless() run on the sailplane / the motorglider /
+no spec, and the two readers.
+
+WS-090 (the person at the wingtip on a one-wheel glider's launch). The car tow's hands had it (tow.js WING_RUN, 15 Nov); the
+winch's hands did not, and a launch flown by hand had none. tow.js makeWingRunner(sim) is that runner on its own (makeTowHands
+uses it - bit-identical to master on the Archaeopteryx, the LS4 and the motorglider, 240 steps on a tip, node difference 0);
+winch.js makeWinchHands carries one; drive_mode.js / winch_mode.js towPre run one when no hands fly (the player's launch).
+GATE WINCH RUNNER: the LS4 let down 6 deg on a tip, on the cable, with and without: the hand 51 N at most; the bank 0.9 deg
+as it lets go at 6 m/s (1.2 without), 2.2 at most (2.4). Measured: the solver's LS4 does not stay on its tip (rolled 6 deg it
+settles back to ~0.4) - the row compares the run with and without the hand.
+
+GATES: ENGINELESS, STARTCHOOSER, TRAILER, DRIVE-TRIP PASS; WINCH every row PASS (RUNNER on its own after its criterion was
+set to the measurement). TOW: FAIL CIRCUIT archaeopteryx (released at 95 m, capsized) then the 1800 s wall - not this change
+(tow.js's hands bit-identical to master's; the TOW red is on master's list). OPEN: the push off the altiport keeps the tow
+hands' runner; no in-game GPU run of the LS4's launches this round.
