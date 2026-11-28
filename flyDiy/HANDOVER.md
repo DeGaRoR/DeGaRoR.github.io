@@ -319928,3 +319928,9 @@ NAMED, NOT HELD: PLANELISTS (the Lazair / Minimax test fixtures outside test_cop
 STOL chinook / floatplane fly + UNIFY cub expert + TOW / TREECRASH moves (slope-fix's contact normals on Jolene's non-flat ground and
 the physics - PILOT / PHYSICS), DMGSCAR skip runs (Deform); the Lazair's take-off at HOME (full power pitches it onto its nose - open);
 L40L+M's named list stands.
+
+## L40P (A0, Sun 29 Nov 2026, ~01:30) - Codex's manual controls, story-11, perf-trace-11 (and the two hotfixes before it)
+- HOTFIX (44de1cdc9, 26 Nov): ?farslots OFF by default again (the user: the far mountains went transparent with it on; ?farslots=1 turns it back on). HOTFIX 2 (8c26d35e1): perf-lead-10 (worldbuild-7 reverted: black tree stand-ins under load; nearfirst / settle=near off again under the host).
+- Codex codex/wingwright-controls-audit 715c6f1dc (as 2dc38f21c): manual control precision and HOTAS takeover in input.js / input_panel.js / app.js, tests in test_input.js; NO physics change (Codex's handoff reports/A0-controls-handoff.txt asked for the full battery on the merged tree: done, below).
+- story-11 (the STOL-kit cards moved, mission_feas / story_feas), perf-trace-11.
+- BATTERY (13 chunks of 30, two at a time, cc856084d): the red set is master's own (the same gates as L40N minus MEDIA, TOW, UISMOKE, now green); red_diff by check name vs L40N / L40M / L40L: NEW 0, except BENCHTIME (jodel 6755 ms, cessna 7908 ms vs 6000) which ran with the package at 100 C - re-run alone at 80 C: PASS. MASTER-GREEN owns the standing reds.
