@@ -165,7 +165,14 @@ function deskView(desk, v, B, C) {
     }
     if (err < bestE) { bestE = err; best = V; }
   }
-  if (best) best.from = 'desk';
+  if (best) {
+    best.from = 'desk';
+    // THE DRAWING'S OWN BOX (A0 28 Nov, on the first stills: a top view cut tilted on the sheet stood as a diamond): the
+    // view's EXTENT - the straight box its ink fills, what the desk registers it by - as four sheet pixels, so the view
+    // shows the drawing in its own frame and not the tilted crop around it (nor a neighbour's ink inside that crop)
+    var e = B.bpExt(v, d), cl = [[e[0], e[1]], [e[2], e[1]], [e[2], e[3]], [e[0], e[3]]];
+    best.clip = cl.map(function (q) { var p = B.bpFromOriented(v, q, d); return [+p[0].toFixed(2), +p[1].toFixed(2)]; });
+  }
   return best;
 }
 // every desk view the table has a name for (side, top, front; the first of each kind)

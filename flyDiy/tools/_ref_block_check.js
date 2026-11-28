@@ -78,6 +78,20 @@ function run(api, report) {
     }
   }
   ok(wd < TOL, `desk -> table: ${m} sheet pixels over every turn and mirror map where the desk maps them (worst ${wd.toExponential(1)} m)`);
+  // THE DRAWING'S OWN BOX: a view cut tilted on the sheet (the library's Chinook plan, -49.5 deg) shows its paper as a
+  // STRAIGHT box in its own metres (A0 28 Nov: it stood as a diamond, the crop's rectangle turned)
+  {
+    let worst = 0;
+    for (const rot of [-49.496, 17.5, 90, 133]) {
+      const desk = { scale: { a: [0, 0], b: [100, 0], len: 1, unit: 'm' }, views: [{ id: 1, kind: 'top',
+        pts: [[100, 100], [700, 100], [700, 600], [100, 600]], rot, flipH: false, flipV: false, ext: [40, 30, 380, 300], size: 1 }] };
+      const T = api.deskToViews(desk, B, C).top;
+      if (!T || !T.clip) { worst = Infinity; break; }
+      const q = T.clip.map(p => C.fromPx(T, p[0], p[1]));
+      worst = Math.max(worst, Math.abs(q[0][1] - q[1][1]), Math.abs(q[2][1] - q[3][1]), Math.abs(q[1][0] - q[2][0]), Math.abs(q[3][0] - q[0][0]));
+    }
+    ok(worst < 0.01, `a view's paper is its extent, straight in its own metres at any cut angle (worst ${worst === Infinity ? 'no clip' : (worst * 1000).toFixed(2) + ' mm'})`);
+  }
   // ---- THE DESK'S FIXTURE ----
   const L = B.bpLayout(FIX), FT = api.deskToViews(FIX, B, C);
   ok(FT.side && FT.top && FT.front, 'the fixture\'s three views each have a table projection');

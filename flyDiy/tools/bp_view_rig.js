@@ -3,7 +3,9 @@
 // able to swap the garage 3d view and the blueprint views without any loading or freeze, and a button should be
 // available on the main interface. The functionality should also be available for mobile").
 //
-//   node tools/bp_view_rig.js [--url http://127.0.0.1:8517/flyDiy/index.html] [--out <dir>] [--swaps 5]
+//   node tools/bp_view_rig.js [--url http://127.0.0.1:8517/flyDiy/index.html] [--out <dir>] [--swaps 5] [--mode desktop|phone]
+//                             [--plane builds/chinook_2026-09-21_corrected.json | none] [--sheet chinook2s] [--settle ms]
+//                             [--base ms] [--profile]
 //
 // A visible Chrome (the box's rule: GPU runs headed, through cpu_token.sh's --gpu lane) on the game's own page, a fresh
 // profile: the garage boots, the library's Chinook blueprint is pinned on the build through the desk's own door
@@ -95,7 +97,16 @@ const MEASURE = `(async (N, BASE_MS) => {
       await cmd('Page.navigate', { url: URL0 + '?world=none&mode=sandbox&audio=0&intro=0' + q });
       await garage();
       // the blueprint on the build, once (the profile keeps it: the phone run reloads the same working build)
-      if (mode === 'desktop' || ONLY) await ev(`(async () => { window.confirm = () => true; await window.BLUEPRINT.boot(); return await window.BLUEPRINT.loadLibrary('chinook2s'); })()`, true);
+      // --plane <file>: a listed aeroplane opened first (its own blueprint after it: the matching is judged on its own sheet)
+      const PLANE = arg('plane', 'builds/chinook_2026-09-21_corrected.json');
+      if (mode === 'desktop' || ONLY) {
+        if (PLANE !== 'none') {
+          await ev(`(async () => { const L = await window.GARAGE_SPEC.planeLists(); const p = L.find(x => x.file === ${JSON.stringify(PLANE)}) || { file: ${JSON.stringify(PLANE)} };
+            await window.GARAGE_SPEC.openListed(p); return true; })()`, true);
+          await sleep(8000);
+        }
+        await ev(`(async () => { window.confirm = () => true; await window.BLUEPRINT.boot(); return await window.BLUEPRINT.loadLibrary(${JSON.stringify(arg('sheet', 'chinook2s'))}); })()`, true);
+      }
       // the outline read behind the 3D view (the prewarm): wait until it is in
       for (let i = 0; i < 60; i++) { if (await ev(`!!window.BP_VIEW.state.tris`)) break; await sleep(500); }
       res[mode] = { prewarmed: await ev(`!!window.BP_VIEW.state.tris`) };

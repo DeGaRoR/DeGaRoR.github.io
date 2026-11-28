@@ -280,8 +280,8 @@ function sheet() {
 function fit() {
   var Cc = C(), Vv = V(), b = planeBox(S.view);
   var W = cv.width, H = cv.height, box = null;
-  if (Vv && Cc && Vv.box) {
-    var bx = Vv.box, pts = [[bx[0], bx[1]], [bx[2], bx[1]], [bx[2], bx[3]], [bx[0], bx[3]]];
+  if (Vv && Cc && (Vv.clip || Vv.box)) {
+    var bx = Vv.box, pts = Vv.clip && Vv.clip.length >= 3 ? Vv.clip : [[bx[0], bx[1]], [bx[2], bx[1]], [bx[2], bx[3]], [bx[0], bx[3]]];
     box = [1e9, 1e9, -1e9, -1e9];
     pts.forEach(function (p) { var m = Cc.fromPx(Vv, p[0], p[1]);
       box[0] = Math.min(box[0], m[0]); box[1] = Math.min(box[1], m[1]); box[2] = Math.max(box[2], m[0]); box[3] = Math.max(box[3], m[1]); });
@@ -312,9 +312,11 @@ function paint() {
     cx.save();
     cx.setTransform(s1[0] - s0[0], s1[1] - s0[1], s2[0] - s0[0], s2[1] - s0[1], s0[0], s0[1]);
     var bx = Vv.box || (S.img ? [0, 0, S.img.naturalWidth, S.img.naturalHeight] : null);
-    if (bx) {
-      cx.beginPath(); cx.rect(bx[0], bx[1], bx[2] - bx[0], bx[3] - bx[1]); cx.clip();
-      cx.fillStyle = '#f6f4ee'; cx.fillRect(bx[0], bx[1], bx[2] - bx[0], bx[3] - bx[1]);
+    // the paper: the drawing's own box (`clip`, the desk's extent: straight in the view's frame), else the crop
+    var poly = Vv.clip && Vv.clip.length >= 3 ? Vv.clip : bx ? [[bx[0], bx[1]], [bx[2], bx[1]], [bx[2], bx[3]], [bx[0], bx[3]]] : null;
+    if (poly) {
+      cx.beginPath(); poly.forEach(function (p, i) { if (i) cx.lineTo(p[0], p[1]); else cx.moveTo(p[0], p[1]); }); cx.closePath();
+      cx.fillStyle = '#f6f4ee'; cx.fill(); cx.clip();
       if (S.img) { cx.globalAlpha = S.opacity; cx.drawImage(S.img, 0, 0); cx.globalAlpha = 1; }
     }
     cx.restore();
