@@ -122,9 +122,11 @@ if (SELF) {
   brk('the swap drops a section\'s wear', "const LIVERY_NOT_SECTION = ['wearM'];", 'const LIVERY_NOT_SECTION = [];');
   brk('a measured width reads as an edit', "if (d.regLock === undefined || d.regLock) delete d.regW;", '');
   brk('the key sees the registration', "const GEN_CERT_KEY_LOOK = ['paint', 'finish', 'meta', 'v', 'name', 'reg'];", "const GEN_CERT_KEY_LOOK = ['paint', 'finish', 'meta', 'v', 'name'];");
-  // (the job reaches the key twice: paint.job itself, and the built spec's _frame masses its coats weigh into)
+  // (the job reaches the key three times: paint.job itself, the built spec's _frame masses its coats weigh into, and -
+  // since PHYSICS-AUDIT's step 3 (PHYSICS_V 10, genPropFit) - the propeller's fit, cut for the aeroplane's weight: the
+  // coats' mass moves prop.V0 / Vd / etaD. GREEN-5, 28 Nov: the mutant drops all three, or the key still sees the job)
   brk('the key loses the paint job', [['if (spec.paint && typeof spec.paint === \'object\' && spec.paint.job != null) c.paint = { job: spec.paint.job };', ''],
-    ['if (GEN_CERT_KEY_LOOK.indexOf(k) < 0) c[k] = spec[k];', "if (GEN_CERT_KEY_LOOK.indexOf(k) < 0 && k !== '_frame') c[k] = spec[k];"]]);
+    ['if (GEN_CERT_KEY_LOOK.indexOf(k) < 0) c[k] = spec[k];', "if (GEN_CERT_KEY_LOOK.indexOf(k) < 0 && k !== '_frame' && k !== 'prop') c[k] = spec[k];"]]);
   brk('the envelope always writes', "if (st.list.length === 1 && st.list[0].name === 'Livery 1') return null;", '');
   brk('remove takes the worn one', 'if (st.list.length <= 1 || id === st.on ||', 'if (st.list.length <= 1 ||');
   brk('the door always writes the rows', /\.\.\.\(\s*lv\s*\?/, '...(true ?', true);
