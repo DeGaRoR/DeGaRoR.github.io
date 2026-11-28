@@ -79,53 +79,93 @@
   // stand in when that is not the world - the game's mount, pitched and parked in the shed - read in ITS frame (absent:
   // the world, as before)
   function collect(W, scene, sh, FS, root) {
+    const job = collectJob(W, scene, sh, FS, root);
+    job.step(Infinity);
+    return job.result();
+  }
+  // THE SAME READING AS A JOB (REF-WIZARD: the garage's blueprint view reads the live aeroplane between frames, so the
+  // swap from the 3D view never waits on it): `step(ms)` works for about that long and says whether it is done;
+  // `result()` is collect's answer, the same arrays in the same order whatever the slices were.
+  function collectJob(W, scene, sh, FS, root) {
     const THREE = W.THREE;
+    const now = () => (typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now());
     const inv = root ? new THREE.Matrix4().copy(root.matrixWorld).invert() : null;
-    // ---- collect, in the garage's world (x span, y up, z fore) ----
     const xyz = [], pid = [];
-    for (const f of sh.F) {
-      if (f.v.length < 3) continue;
-      // the INSIDE is kept as its own part: never measured, but a check of its own - seen from outside, it is a hole
-      // (an open ring between the cowl and the body, a skin taken for the inside: the user, 11 Nov)
-      const part = INSIDE.test(f.m) ? 'inside' : /^windshield/.test(f.m) ? 'screen' : GLASS.test(f.m) ? 'glass' : SEAM_PILLAR.test(f.m) ? 'pillar' : SEAM_WAIST.test(f.m) ? 'waist' : 'body';
-      for (let t = 1; t + 1 < f.v.length; t++) {
-        for (const i of [f.v[0], f.v[t], f.v[t + 1]]) xyz.push(sh.V[i][0] * FS, sh.V[i][1] * FS, sh.V[i][2] * FS);
-        pid.push(PID[part]);
-      }
-    }
     const v = new THREE.Vector3();
     const vis = o => { for (let q = o; q; q = q.parent) if (q.visible === false) return false; return true; };
     let engZ = -1e9; const engPts = [];
-    scene.traverse(o => {
-      if (!o.isMesh || !o.geometry || !o.geometry.attributes.position || !vis(o)) return;
-      let layer = ''; for (let q = o; q; q = q.parent) if (/^cageLayer:/.test(q.name || '')) { layer = q.name.slice(10); break; }
-      const part = partOfMesh(layer, o);
-      if (!part) return;
-      const p = o.geometry.attributes.position, idx = o.geometry.index, n = idx ? idx.count : p.count;
-      for (let i = 0; i + 2 < n; i += 3) {
-        for (let e = 0; e < 3; e++) {
-          v.fromBufferAttribute(p, idx ? idx.getX(i + e) : i + e).applyMatrix4(o.matrixWorld);
-          if (inv) v.applyMatrix4(inv);
-          xyz.push(v.x, v.y, v.z);
-          if (part === 'engine') { if (v.z > engZ) engZ = v.z; engPts.push(v.x, v.y, v.z); }
+    let phase = 0, fi = 0, meshes = null, mi = 0, ti = 0, out = null;
+    // ---- collect, in the garage's world (x span, y up, z fore) ----
+    function faces(until) {
+      for (; fi < sh.F.length; fi++) {
+        if ((fi & 255) === 0 && now() > until) return false;
+        const f = sh.F[fi];
+        if (f.v.length < 3) continue;
+        // the INSIDE is kept as its own part: never measured, but a check of its own - seen from outside, it is a hole
+        // (an open ring between the cowl and the body, a skin taken for the inside: the user, 11 Nov)
+        const part = INSIDE.test(f.m) ? 'inside' : /^windshield/.test(f.m) ? 'screen' : GLASS.test(f.m) ? 'glass' : SEAM_PILLAR.test(f.m) ? 'pillar' : SEAM_WAIST.test(f.m) ? 'waist' : 'body';
+        for (let t = 1; t + 1 < f.v.length; t++) {
+          for (const i of [f.v[0], f.v[t], f.v[t + 1]]) xyz.push(sh.V[i][0] * FS, sh.V[i][1] * FS, sh.V[i][2] * FS);
+          pid.push(PID[part]);
         }
-        pid.push(PID[part]);
       }
-    });
-    // ---- the table frame: the spinner's tip and the thrust line ----
-    let tipZ = -1e9; for (let i = 2; i < xyz.length; i += 3) if (xyz[i] > tipZ) tipZ = xyz[i];
-    let hubY = 0, nh = 0;
-    if (engPts.length) {           // the thrust line: the mean height of the engine layer's points within 3 cm of its tip
-      for (let i = 0; i < engPts.length; i += 3) if (engPts[i + 2] > engZ - 0.03) { hubY += engPts[i + 1]; nh++; }
-      hubY = nh ? hubY / nh : 0;
+      return true;
     }
-    const tris = new Float32Array(xyz.length);
-    for (let i = 0; i < xyz.length; i += 3) {
-      tris[i] = tipZ - xyz[i + 2];          // a: aft of the tip
-      tris[i + 1] = xyz[i + 1] - hubY;      // h: above the thrust line
-      tris[i + 2] = xyz[i];                 // s: span
+    function listMeshes() {
+      meshes = [];
+      scene.traverse(o => {
+        if (!o.isMesh || !o.geometry || !o.geometry.attributes.position || !vis(o)) return;
+        let layer = ''; for (let q = o; q; q = q.parent) if (/^cageLayer:/.test(q.name || '')) { layer = q.name.slice(10); break; }
+        const part = partOfMesh(layer, o);
+        if (part) meshes.push([o, part]);
+      });
     }
-    return { tris, parts: Uint8Array.from(pid), frame: { tipZ, hubY, FS } };
+    function meshTris(until) {
+      for (; mi < meshes.length; mi++, ti = 0) {
+        const o = meshes[mi][0], part = meshes[mi][1];
+        const p = o.geometry.attributes.position, idx = o.geometry.index, n = idx ? idx.count : p.count;
+        for (; ti + 2 < n; ti += 3) {
+          if ((ti % 3072) === 0 && ti && now() > until) return false;
+          for (let e = 0; e < 3; e++) {
+            v.fromBufferAttribute(p, idx ? idx.getX(ti + e) : ti + e).applyMatrix4(o.matrixWorld);
+            if (inv) v.applyMatrix4(inv);
+            xyz.push(v.x, v.y, v.z);
+            if (part === 'engine') { if (v.z > engZ) engZ = v.z; engPts.push(v.x, v.y, v.z); }
+          }
+          pid.push(PID[part]);
+        }
+        if (now() > until && mi + 1 < meshes.length) { mi++; ti = 0; return false; }
+      }
+      return true;
+    }
+    function finish() {
+      // ---- the table frame: the spinner's tip and the thrust line ----
+      let tipZ = -1e9; for (let i = 2; i < xyz.length; i += 3) if (xyz[i] > tipZ) tipZ = xyz[i];
+      let hubY = 0, nh = 0;
+      if (engPts.length) {           // the thrust line: the mean height of the engine layer's points within 3 cm of its tip
+        for (let i = 0; i < engPts.length; i += 3) if (engPts[i + 2] > engZ - 0.03) { hubY += engPts[i + 1]; nh++; }
+        hubY = nh ? hubY / nh : 0;
+      }
+      const tris = new Float32Array(xyz.length);
+      for (let i = 0; i < xyz.length; i += 3) {
+        tris[i] = tipZ - xyz[i + 2];          // a: aft of the tip
+        tris[i + 1] = xyz[i + 1] - hubY;      // h: above the thrust line
+        tris[i + 2] = xyz[i];                 // s: span
+      }
+      out = { tris, parts: Uint8Array.from(pid), frame: { tipZ, hubY, FS } };
+    }
+    return {
+      step(ms) {
+        const until = now() + (ms == null ? Infinity : ms);
+        if (phase === 0) { if (!faces(until)) return false; phase = 1; }
+        if (phase === 1) { listMeshes(); phase = 2; }
+        if (phase === 2) { if (!meshTris(until)) return false; phase = 3; }
+        if (phase === 3) { finish(); phase = 4; }
+        return true;
+      },
+      done: () => phase === 4,
+      result: () => out,
+    };
   }
 
   // THE GARAGE'S OWN ROW DEFINITIONS: every [key, label, min, max, step, opts] row in the page's trees, by key
@@ -146,7 +186,7 @@
     return out;
   }
 
-  const api = { PARTS, PID, birth, build, collect, rowDefs };
+  const api = { PARTS, PID, birth, build, collect, collectJob, rowDefs };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.DT_BUILD = api;
 })(typeof self !== 'undefined' ? self : this);

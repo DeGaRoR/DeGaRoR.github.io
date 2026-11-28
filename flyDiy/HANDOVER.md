@@ -201,7 +201,7 @@ before every battery so stale hand-edits get overwritten, loudly.
   (the drafting table's: identity, figures, the sheet's hash, the blueprint desk's state, `views` = the table's
   projection) rides the build's envelope beside the spec (absent when none); REF_BLOCK owns the current one, the
   parts list's Reference > Figures form and the shared sheet store; blueprint.js's desk writes it; bp_view.js is the
-  garage's BLUEPRINT VIEW (the Indicators menu): the build's outline over its blueprint, side / top / front, live.
+  garage's BLUEPRINT VIEW (its button on the top bar; instant both ways): the build's outline over its blueprint, side / top / front, live.
   GATE REFBLOCK. tools/DRAFTING_TABLE.md "ONE REFERENCE".
 - `tools/make_probe.js` — renderer measurement instrument (hand-pumped frames,
   GL draw counters, before/after against the previous commit's viewer, and

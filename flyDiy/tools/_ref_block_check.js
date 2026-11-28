@@ -124,6 +124,21 @@ function run(api, report) {
   const shp = clone(PC6); api.setFig(shp, 'specs.power', 560, null);
   ok(shp.figures['specs.power'].unit === 'shp' && shp.figures['specs.power'].src === PC6.figures['specs.power'].src,
     'an edited figure keeps its own unit and source');
+  // ---- THE PLAQUE'S COMPARISON (REF-WIZARD 2) ----
+  if (api.compare) {
+    const rows = api.compare(PC6, { span: 15.87, len: 11.45, hgt: 3.2, Sw: 30.15, empty: 1100, Vs: 107 / 3.6, VCruise: 232 / 3.6 * 1.2, climbRate: 5.13 });
+    const by = k => rows.find(r => r.key === k);
+    ok(by('geometry.span') && by('geometry.span').d === 0 && by('geometry.span').cls === 'ok', 'the plaque: a figure matched is a match');
+    ok(by('geometry.length') && Math.abs(by('geometry.length').d - (11.45 - 10.9) / 10.9) < 1e-12 && by('geometry.length').cls === 'bad',
+      'the plaque: 5 % long is red on a length (2 % plain, 5 % amber)');
+    ok(by('specs.empty') && by('specs.empty').lo === 1250, 'the plaque: the empty mass read off its alias (the basic operating mass)');
+    ok(!rows.some(r => r.key === 'geometry.chord'), 'the plaque: a figure the comparison has no number for is left out');
+    const ft = { figures: { 'geometry.span': { v: 36, unit: 'ft' }, 'perf.Vs1': { v: [45, 48], unit: 'kt' }, 'geometry.length': { v: 'about 7 m' } } };
+    const r2 = api.compare(ft, { span: 36 * 0.3048, len: 7, Vs: 46 * 1.852 / 3.6 });
+    ok(r2.length === 2 && Math.abs(r2[0].d) < 1e-12 && r2[1].d === 0, 'the plaque: feet and knots converted, a range matched inside, words never compared');
+    ok(api.compare({ figures: { 'geometry.span': { v: 10, unit: 'parsec' } } }, { span: 10 }).length === 0, 'the plaque: an unknown unit is left out, never guessed');
+    ok(api.compare(null, { span: 1 }).length === 0 && api.compare({}, {}).length === 0, 'the plaque: no reference, no rows');
+  }
   // ---- THE ROOT FRAME (dt_build.collect) ----
   {
     const THREE = require(path.join(ROOT, 'vendor', 'three.min.js'));
@@ -143,6 +158,28 @@ function run(api, report) {
     let w = a.tris.length === b.tris.length ? 0 : Infinity;
     for (let i = 0; i < a.tris.length && w < Infinity; i++) w = Math.max(w, Math.abs(a.tris[i] - b.tris[i]));
     ok(w < 1e-5, `collect in the mount's frame reads the parked aeroplane as the one at rest (worst ${w === Infinity ? 'count differs' : w.toExponential(1)} m)`);
+    // THE SLICES (the blueprint view's instant swap): the read as a job in slices of no time at all, the raster in
+    // slices of triangles, the edges in bands of rows - each the same bytes as the whole
+    const big = new THREE.Scene(), g2 = mk();
+    for (let k = 0; k < 6; k++) { const L = new THREE.Group(); L.name = 'cageLayer:fin';
+      const m2 = new THREE.Mesh(new THREE.SphereGeometry(0.3 + k * 0.05, 24, 16)); m2.position.set(k * 0.2, 0.5, -3 - k * 0.3); L.add(m2); g2.add(L); }
+    big.add(g2); big.updateMatrixWorld(true);
+    const whole = DB.collect({ THREE }, big, sh, 1);
+    const job = DB.collectJob({ THREE }, big, sh, 1); let n = 0;
+    while (!job.step(0) && n < 1e6) n++;
+    const sl = job.result();
+    const same = (x, y) => x.length === y.length && x.every((q, i) => q === y[i]);
+    ok(n > 3 && same(Array.from(sl.tris), Array.from(whole.tris)) && same(Array.from(sl.parts), Array.from(whole.parts)) &&
+      sl.frame.tipZ === whole.frame.tipZ && sl.frame.hubY === whole.frame.hubY,
+      `the read in ${n + 1} slices is the whole read, byte for byte (${whole.parts.length} triangles)`);
+    const Vs = { ox: 40, oy: 160, k: 37, rot: 0, flip: false }, Wd = 420, Hd = 240;
+    const idW = C.raster('side', whole.tris, whole.parts, Vs, Wd, Hd);
+    const id = new Uint8Array(Wd * Hd), zb = new Float32Array(Wd * Hd).fill(-1e9);
+    for (let t = 0; t < whole.parts.length; t += 97) C.raster('side', whole.tris, whole.parts, Vs, Wd, Hd, 0, 0, zb, id, t, t + 97);
+    ok(same(Array.from(id), Array.from(idW)), 'the raster in slices of 97 triangles is the whole raster');
+    const eW = C.edges(idW, Wd, Hd), eS = new Uint8Array(Wd * Hd);
+    for (let y = 0; y < Hd; y += 13) C.edges(idW, Wd, Hd, eS, y, y + 13);
+    ok(same(Array.from(eS), Array.from(eW)) && eW.some(Boolean), 'the edges in bands of 13 rows are the whole edges');
   }
   return { worst, n };
 }

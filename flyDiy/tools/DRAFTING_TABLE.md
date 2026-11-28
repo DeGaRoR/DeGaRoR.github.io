@@ -810,7 +810,7 @@ plane". Ready `claude/ready/ref-wizard-1`:
   bottom, centreline).
 - **The reference section's Figures** (parts list: Reference plane > Figures): the identity and the published numbers,
   editable, partial.
-- **The blueprint view** (`src/viewer/bp_view.js`, the Indicators menu's "Blueprint view", the Blueprint section's
+- **The blueprint view** (`src/viewer/bp_view.js`, the garage top bar's Blueprint button, the Blueprint section's
   pill): a flat layer over the 3D view - side / top / front - the sheet through `ref.views` under the build's parted
   OUTLINE (dt_build.collect over the editor's live scene, read in the mount's frame - its new `root` argument - then
   dt_core raster + edges), redrawn after every editor build; snap, arrows (1 cm, shift 10 cm), opacity, parts colours.
@@ -819,3 +819,15 @@ plane". Ready `claude/ready/ref-wizard-1`:
   wing, the fin and the tail wheel lie on the drawing, and the main wheel's 5 cm is a real difference.
 - Next (ref-wizard-2): the wizard (the form, the desk, the guided steps in this view, the build into the garage with
   its screenshots) and the plaque's comparison against the figures.
+
+- **Instant both ways, a button on the top bar, the phone too** (the user 28 Nov: "swap the garage 3d view and the
+  blueprint views without any loading or freeze, and a button should be available on the main interface. The
+  functionality should also be available for mobile"): the swap is a layer shown or hidden over the 3D view, which
+  keeps drawing underneath - nothing is built or read on it. The two costly things are JOBS a few milliseconds a frame
+  (bp_view.js BUDGET: 6 ms while up, 3 ms behind the 3D view): the READ of the live aeroplane (`dt_build.collectJob`,
+  the table's collect in resumable slices; `collect` runs it to the end) and the RASTER of its outline for the screen
+  (`dt_core.raster` in slices of 1 500 triangles, `edges` in bands of rows; both whole by default). The read starts 0.6 s
+  after a build settles while the view is shut, when the build has a blueprint, so the first open is ready; a pan or a
+  zoom moves the last outline until the next lands. GATE REFBLOCK holds the slices byte for byte against the whole.
+  The button: the garage's top bar (editor.js QUICK `bpview`, beside Indicators), lit while the view is up. Touch: drag
+  pans, two fingers zoom (pointer events, `touch-action: none`).

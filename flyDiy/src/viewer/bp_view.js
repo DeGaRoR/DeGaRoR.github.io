@@ -2,7 +2,7 @@
 // accurate matching remains impossible or very hard. Probably we'll need the ability to switch to blueprint view,
 // straight from the garage, as it is often simpler matching the outline than the full plane").
 //
-// A switch in the garage (the Indicators menu, the reference's Blueprint section) lays a flat, orthographic picture
+// A button on the garage's top bar (and the reference's Blueprint section) lays a flat, orthographic picture
 // over the 3D view: the build's blueprint (the CURRENT build's reference block, ref_block.js) and, over it, the build
 // drawn as its OUTLINE - side, top or front - in parts (body, glass, wing, tail, cowl, gear ...), live: every editor
 // build redraws it, so a row moved in the properties column moves the line on the drawing.
@@ -42,7 +42,7 @@ function build() {
   if (layer) return;
   var host = document.getElementById('edView') || document.body;
   layer = E('div'); layer.id = 'bpvLayer';
-  cv = E('canvas'); cv.id = 'bpvCanvas'; layer.appendChild(cv);
+  cv = E('canvas'); cv.id = 'bpvCanvas'; layer.appendChild(cv); S.screenCv = cv;
   cx = cv.getContext('2d');
   bar = E('div'); bar.id = 'bpvBar';
   VIEWS.forEach(function (v) {
@@ -92,65 +92,154 @@ function paintBar() {
 }
 function size() {
   var r = layer.getBoundingClientRect(), d = window.devicePixelRatio || 1;
-  cv.width = Math.max(1, Math.round(r.width * d)); cv.height = Math.max(1, Math.round(r.height * d));
+  var w = Math.max(1, Math.round(r.width * d)), h = Math.max(1, Math.round(r.height * d));
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
 }
 
 // ---- the outline: the garage's own geometry, read the table's way -------------------------------------------------
-function collect() {
+// THE SWAP IS INSTANT (the user 28 Nov: "We should be able to swap the garage 3d view and the blueprint views without
+// any loading or freeze"). Nothing here runs on the swap itself: opening and closing are a layer shown and hidden, the
+// 3D scene untouched underneath. The two costly things - READING the aeroplane (dt_build.collectJob over the editor's
+// live scene) and RASTERING its outline for the screen (dt_core.raster in slices of triangles, edges and colours in bands
+// of rows) - are JOBS run a few milliseconds a frame (BUDGET), never in one go: the view shows the last outline moved
+// with the pan and zoom until the next one lands. The read starts after a build settles, also while the view is shut
+// when the build has a blueprint, so the first open finds it ready.
+var BUDGET = { open: 6, shut: 3 };          // ms of work a frame: while the view is up, and behind the 3D view
+var JOB = { read: null, rast: null, raf: 0 };
+var RAF = window.requestAnimationFrame ? window.requestAnimationFrame.bind(window) : function (f) { return setTimeout(f, 16); };
+function now() { return performance.now(); }
+function inputs() {
   var U = window.CAGE_UI, DB = window.DT_BUILD, G2 = window.CAGE2;
-  if (!U || !DB || !U.scene || !U.lastSheet) return false;
-  var P = U.P || {}, FS = ((G2 && G2.CAGE_UNIT) || 1) * (P.planeScale || 1);
-  try {
-    U.scene.updateMatrixWorld(true);
-    var B = DB.collect({ THREE: window.THREE }, U.scene, U.lastSheet, FS, U.scene);
-    S.tris = B.tris; S.partsArr = B.parts; S.frame = B.frame;
-  } catch (e) { S.tris = null; console.warn('blueprint view: the outline could not be read', e); return false; }
-  S.rastKey = '';
+  if (!U || !DB || !U.scene || !U.lastSheet) return null;
+  var P = U.P || {};
+  return { U: U, DB: DB, FS: ((G2 && G2.CAGE_UNIT) || 1) * (P.planeScale || 1) };
+}
+function took(B) {
+  S.tris = B.tris; S.partsArr = B.parts; S.frame = B.frame; S.boxes = {}; S.rastKey = ''; S.dirty = false;
+  if (S.snapWanted) { S.snapWanted = false; snap(); }    // a snap asked before the aeroplane was read
+}
+// the whole read at once - only for a still (the wizard's save), never on the swap
+function collect() {
+  var I = inputs();
+  if (!I) return false;
+  try { I.U.scene.updateMatrixWorld(true); took(I.DB.collect({ THREE: window.THREE }, I.U.scene, I.U.lastSheet, I.FS, I.U.scene)); }
+  catch (e) { S.tris = null; console.warn('blueprint view: the outline could not be read', e); return false; }
   return true;
 }
-// the plane's extent in a view's metres (for the first fit)
+function startRead() {
+  var I = inputs();
+  if (!I || !I.DB.collectJob) return false;
+  try { I.U.scene.updateMatrixWorld(true); JOB.read = I.DB.collectJob({ THREE: window.THREE }, I.U.scene, I.U.lastSheet, I.FS, I.U.scene); }
+  catch (e) { JOB.read = null; return false; }
+  pump();
+  return true;
+}
+// the plane's extent in a view's metres (for the fit, the snap), once a read
 function planeBox(view) {
   var T = S.tris, Cc = C();
   if (!T || !Cc) return null;
+  S.boxes = S.boxes || {};
+  if (S.boxes[view] !== undefined) return S.boxes[view];
   var b = [1e9, 1e9, -1e9, -1e9];
   for (var i = 0; i < T.length; i += 3) {
     var q = Cc.proj(view, T[i], T[i + 1], T[i + 2]);
     if (q[0] < b[0]) b[0] = q[0]; if (q[1] < b[1]) b[1] = q[1];
     if (q[0] > b[2]) b[2] = q[0]; if (q[1] > b[3]) b[3] = q[1];
   }
-  return b[2] > b[0] ? b : null;
+  return (S.boxes[view] = b[2] > b[0] ? b : null);
 }
 // the screen: view metres -> canvas pixels, pan + zoom (zoom: canvas px a metre; Y up)
 function scr(X, Y) { return [S.panX + X * S.zoom, S.panY - Y * S.zoom]; }
-function raster() {
-  var Cc = C(), W = cv.width, H = cv.height;
-  if (!Cc || !S.tris) { S.rast = null; return; }
-  var key = [S.view, W, H, S.zoom.toFixed(4), S.panX.toFixed(1), S.panY.toFixed(1), S.parts, S.tris.length].join('|');
-  if (key === S.rastKey && S.rast) return;
-  // the screen as a table view: origin at the pan, k the zoom, no turn
-  var Vs = { ox: S.panX, oy: S.panY, k: S.zoom, rot: 0, flip: false };
-  var id = Cc.raster(S.view, S.tris, S.partsArr, Vs, W, H, 0, 0);
-  var e = Cc.edges(id, W, H);
-  var c = document.createElement('canvas'); c.width = W; c.height = H;
-  var g = c.getContext('2d'), im = g.createImageData(W, H), D = im.data;
-  var col = {};
-  Cc.PARTS.forEach(function (p, i) { var h = Cc.COLOURS[p]; if (h) col[i] = [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; });
-  var one = [214, 40, 40];
-  // two pixels wide (the pixel, its right and lower neighbours): a one-pixel edge reads as a dotted line over a drawing
-  var lw = Math.max(2, Math.round(1.5 * (window.devicePixelRatio || 1)));
-  for (var i = 0; i < e.length; i++) {
-    var p = e[i]; if (!p) continue;
-    if (p === Cc.PID.inside) continue;               // the inside is the table's check, not a line to match
-    var c3 = S.parts ? (col[p] || [0, 0, 0]) : one, x = i % W;
-    for (var dy = 0; dy < lw; dy++) for (var dx = 0; dx < lw; dx++) {
-      if (x + dx >= W) continue;
-      var j = i + dx + dy * W; if (j >= e.length) continue;
-      D[j * 4] = c3[0]; D[j * 4 + 1] = c3[1]; D[j * 4 + 2] = c3[2]; D[j * 4 + 3] = 255;
+function rastKey() {
+  return [S.view, cv.width, cv.height, S.zoom.toFixed(4), S.panX.toFixed(1), S.panY.toFixed(1), S.parts, S.tris ? S.tris.length : 0,
+    S.frame ? S.frame.tipZ : 0].join('|');
+}
+var COL = null;
+function colours() {
+  if (COL) return COL;
+  var Cc = C(); COL = {};
+  Cc.PARTS.forEach(function (p, i) { var h = Cc.COLOURS[p]; if (h) COL[i] = [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; });
+  return COL;
+}
+// a raster job for the screen as it is: the triangles in slices, then the edges and the colours in bands of rows
+function startRaster() {
+  var Cc = C();
+  if (!Cc || !S.tris) return;
+  var key = rastKey();
+  if ((S.rast && key === S.rastKey) || (JOB.rast && JOB.rast.key === key)) return;
+  var W = cv.width, H = cv.height;
+  JOB.rast = { key: key, W: W, H: H, view: S.view, tris: S.tris, parts: S.partsArr, phase: 0, t: 0, y: 0,
+    Vs: { ox: S.panX, oy: S.panY, k: S.zoom, rot: 0, flip: false }, zoom: S.zoom, panX: S.panX, panY: S.panY,
+    id: new Uint8Array(W * H), zb: new Float32Array(W * H).fill(-1e9), e: new Uint8Array(W * H), im: null, c: null };
+  pump();
+}
+function stepRaster(R, until) {
+  var Cc = C(), W = R.W, H = R.H;
+  if (R.phase === 0) {                                   // the triangles, 1500 a slice
+    while (R.t < R.parts.length) {
+      Cc.raster(R.view, R.tris, R.parts, R.Vs, W, H, 0, 0, R.zb, R.id, R.t, R.t + 1500);
+      R.t += 1500;
+      if (now() > until) return false;
     }
+    R.phase = 1; R.y = 0;
+    R.c = document.createElement('canvas'); R.c.width = W; R.c.height = H;
+    R.im = R.c.getContext('2d').createImageData(W, H);
   }
-  g.putImageData(im, 0, 0);
-  S.rast = { cv: c, zoom: S.zoom, panX: S.panX, panY: S.panY };
-  S.rastKey = key;
+  if (R.phase === 1) {                                   // the edges and their colours, 48 rows a band
+    var col = colours(), one = [214, 40, 40], D = R.im.data, e = R.e, ins = Cc.PID.inside;
+    // two pixels wide (the pixel, its right and lower neighbours): a one-pixel edge reads as a dotted line over a drawing
+    var lw = Math.max(2, Math.round(1.5 * (window.devicePixelRatio || 1)));
+    while (R.y < H) {
+      var y1 = Math.min(H, R.y + 48);
+      Cc.edges(R.id, W, H, e, R.y, y1);
+      for (var i = R.y * W; i < y1 * W; i++) {
+        var p = e[i]; if (!p || p === ins) continue;    // the inside is the table's check, not a line to match
+        var c3 = S.parts ? (col[p] || [0, 0, 0]) : one, x = i % W;
+        for (var dy = 0; dy < lw; dy++) for (var dx = 0; dx < lw; dx++) {
+          if (x + dx >= W) continue;
+          var j = i + dx + dy * W; if (j >= e.length) continue;
+          D[j * 4] = c3[0]; D[j * 4 + 1] = c3[1]; D[j * 4 + 2] = c3[2]; D[j * 4 + 3] = 255;
+        }
+      }
+      R.y = y1;
+      if (now() > until && R.y < H) return false;
+    }
+    R.c.getContext('2d').putImageData(R.im, 0, 0);
+    S.rast = { cv: R.c, zoom: R.zoom, panX: R.panX, panY: R.panY };
+    S.rastKey = R.key;
+    return true;
+  }
+  return true;
+}
+// THE PUMP: one rAF loop while a job is owed, BUDGET ms of it a frame
+function pump() {
+  if (JOB.raf) return;
+  JOB.raf = RAF(function tick() {
+    JOB.raf = 0;
+    var until = now() + (S.open ? BUDGET.open : BUDGET.shut), landed = false;
+    try {
+      if (JOB.read) {
+        if (JOB.read.step(Math.max(0, until - now()))) { took(JOB.read.result()); JOB.read = null; if (S.open) { startRaster(); landed = true; } }
+      }
+      if (!JOB.read && JOB.rast && now() < until) {
+        if (JOB.rast.key !== rastKey() && S.open) JOB.rast = null, startRaster();
+        if (JOB.rast && stepRaster(JOB.rast, until)) { JOB.rast = null; landed = true; }
+      }
+    } catch (e) { JOB.read = null; JOB.rast = null; console.warn('blueprint view:', e); }
+    if (landed && S.open) paintNow();
+    if (JOB.read || JOB.rast) pump();
+  });
+}
+// the raster for the screen once it stands still (a pan or a zoom in progress moves the last one)
+function rasterSoon() {
+  clearTimeout(S.rastT);
+  S.rastT = setTimeout(function () { if (S.open) startRaster(); }, 90);
+}
+// the whole raster at once - only for a still
+function raster() {
+  startRaster();
+  var R = JOB.rast;
+  if (R) { stepRaster(R, Infinity); JOB.rast = null; }
 }
 
 // ---- the sheet: the build's reference image, by hash ---------------------------------------------------------------
@@ -183,11 +272,11 @@ function fit() {
   }
   if (b && box) box = [Math.min(b[0], box[0]), Math.min(b[1], box[1]), Math.max(b[2], box[2]), Math.max(b[3], box[3])];
   else box = box || b || [-1, -1, 10, 3];
-  var top = 150 * (window.devicePixelRatio || 1);          // the garage's top chrome and the bar
+  var top = cv === S.screenCv ? 150 * (window.devicePixelRatio || 1) : 0;   // the garage's top chrome and the bar (a still has none)
   S.zoom = Math.min(W / (box[2] - box[0]), (H - top) / (box[3] - box[1])) * 0.9;
   S.panX = W / 2 - (box[0] + box[2]) / 2 * S.zoom;
   S.panY = top + (H - top) / 2 + (box[1] + box[3]) / 2 * S.zoom;
-  S.fitDone[S.view] = true;
+  S.fitDone[S.view] = b ? true : 'sheet'; S.moved = false;
 }
 var drawQ = 0;
 function draw() {
@@ -198,7 +287,8 @@ function paint() {
   var W = cv.width, H = cv.height, Cc = C(), Vv = V();
   cx.setTransform(1, 0, 0, 1, 0, 0);
   cx.fillStyle = '#16191e'; cx.fillRect(0, 0, W, H);
-  if (!S.zoom || !S.fitDone[S.view]) fit();
+  // fitted once a view; a fit made before the aeroplane was read is made again when it lands, unless the hand moved it
+  if (!S.zoom || !S.fitDone[S.view] || (S.fitDone[S.view] === 'sheet' && S.tris && !S.moved)) fit();
   // the sheet, through the view's map: sheet px -> view metres (affine) -> screen
   if (Vv && Cc) {
     var o = Cc.fromPx(Vv, 0, 0), ax = Cc.fromPx(Vv, 1, 0), ay = Cc.fromPx(Vv, 0, 1);
@@ -225,13 +315,13 @@ function paint() {
   var oc = scr(0, 0), d = window.devicePixelRatio || 1;
   cx.strokeStyle = '#e03131'; cx.lineWidth = 1.5 * d;
   cx.beginPath(); cx.arc(oc[0], oc[1], 6 * d, 0, 7); cx.stroke();
-  // the raster follows when the view stands still
-  clearTimeout(S.rastT);
-  // (a raster that lands repaints once; the next pass finds the same key and stops)
-  S.rastT = setTimeout(function () { if (!S.open) return; var key0 = S.rastKey; raster(); if (S.rastKey !== key0) paint(); }, 90);
+  // the raster follows when the view stands still (a job: pump above)
+  if (cv === S.screenCv) rasterSoon();
   paintMsg();
 }
+function paintNow() { if (drawQ) { cancelAnimationFrame(drawQ); drawQ = 0; } paint(); }
 function paintMsg() {
+  if (cv !== S.screenCv) return;
   var r = ref(), Vv = V(), t = '';
   if (!r || !(r.views && (r.views.side || r.views.top || r.views.front)))
     t = 'No blueprint on this aeroplane yet: load and scale one at the desk (Reference plane > Blueprint), then come back.';
@@ -267,6 +357,7 @@ function nudge(dX, dY) {
 // same nudge the arrows write. A table registration (no desk view) is already placed on its marks: nothing to snap.
 function snap() {
   var B = window.BLUEPRINT, E = B && B.extentM ? B.extentM(S.view) : null, pb = planeBox(S.view);
+  if (!pb && (JOB.read || S.dirty)) { S.snapWanted = true; if (!JOB.read) startRead(); return; }
   if (!E || !pb) { msg.textContent = 'Nothing to snap: this view is registered on the drafting table\'s marks, or the outline is not read yet.'; msg.hidden = false; return; }
   var b = E.box, gy = E.ground != null ? E.ground : b[1], dX, dY;
   if (S.view === 'side') { dX = pb[0] - b[0]; dY = pb[1] - gy; }
@@ -291,9 +382,9 @@ function bindPointer() {
     if (ptrs.size === 2 && pinch) {
       var a = Array.from(ptrs.values()), dd = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]);
       var r = cv.getBoundingClientRect(), k = dd / pinch.d, mx = (pinch.mx - r.left) * d, my = (pinch.my - r.top) * d;
-      S.zoom = pinch.z * k; S.panX = mx - (mx - pinch.px) * k; S.panY = my - (my - pinch.py) * k; draw(); return;
+      S.zoom = pinch.z * k; S.panX = mx - (mx - pinch.px) * k; S.panY = my - (my - pinch.py) * k; S.moved = true; draw(); return;
     }
-    S.panX += (e.clientX - prev[0]) * d; S.panY += (e.clientY - prev[1]) * d; draw();
+    S.panX += (e.clientX - prev[0]) * d; S.panY += (e.clientY - prev[1]) * d; S.moved = true; draw();
   });
   var up = function (e) { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
@@ -301,12 +392,15 @@ function bindPointer() {
     e.preventDefault();
     var r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
     var mx = (e.clientX - r.left) * d, my = (e.clientY - r.top) * d, k = Math.exp(-e.deltaY * 0.0015);
-    S.zoom *= k; S.panX = mx - (mx - S.panX) * k; S.panY = my - (my - S.panY) * k; draw();
+    S.zoom *= k; S.panX = mx - (mx - S.panX) * k; S.panY = my - (my - S.panY) * k; S.moved = true; draw();
   }, { passive: false });
 }
 
 // ---- the doors ----------------------------------------------------------------------------------------------------
 function setView(v) { S.view = v; keep(); S.rastKey = ''; paintBar(); draw(); }
+// THE SWAP: a layer shown or hidden, nothing built, nothing read on the way (the jobs above do that between frames);
+// the 3D view keeps drawing underneath, so the way back is as instant as the way in. The framing a view was left at is
+// kept for the next open.
 function open(view) {
   build();
   if (view) S.view = view;
@@ -314,24 +408,26 @@ function open(view) {
   document.body.classList.add('bpvOpen');
   if (window.BLUEPRINT && window.BLUEPRINT.boot) window.BLUEPRINT.boot();
   size(); paintBar();
-  // the outline read afresh: builds that ran while the view was shut (a load, a new aeroplane) are not in the last one
-  if (S.dirty || !S.tris) { if (collect()) S.dirty = false; }
-  sheet(); S.fitDone = {};
+  // the outline read afresh when builds ran since the last read (a load, a new aeroplane): a job, between frames
+  if ((S.dirty || !S.tris) && !JOB.read) startRead();
+  sheet();
   draw();
   if (typeof window.REF_ON_CHANGE === 'function') window.REF_ON_CHANGE();
 }
 function close() {
   if (!layer) return;
   S.open = false; layer.hidden = true;
+  JOB.rast = null;                                       // a screen raster is for a screen that is not there now
   document.body.classList.remove('bpvOpen');
   if (typeof window.REF_ON_CHANGE === 'function') window.REF_ON_CHANGE();
 }
-// every editor build ends here (editor.js applyVis): the outline follows the rows, read once the builds settle
+// every editor build ends here (editor.js applyVis): the outline follows the rows, read once the builds settle - while
+// the view is up, and behind the 3D view when the build has a blueprint to be seen over (so the first open is ready)
 function after() {
   S.dirty = true;
-  if (!S.open) return;
   clearTimeout(S.buildT);
-  S.buildT = setTimeout(function () { if (S.open && collect()) { S.dirty = false; draw(); } }, 140);
+  if (!S.open && !(RB() && RB().hasViews && RB().hasViews())) return;
+  S.buildT = setTimeout(function () { if (S.open || (RB() && RB().hasViews())) startRead(); }, S.open ? 140 : 600);
 }
 if (RB()) RB().on(function (r, whole) {
   if (!S.open) return;
@@ -339,7 +435,51 @@ if (RB()) RB().on(function (r, whole) {
   sheet(); draw();
 });
 
+// THE MAIN WHEELS' TRACK off the outline: the gear's lowest 12 cm, each side's mean span station
+function track() {
+  var T = S.tris, P = S.partsArr, Cc = C();
+  if (!T || !Cc) return null;
+  var g = Cc.PID.gear, lo = 1e9, i;
+  for (i = 0; i < P.length; i++) if (P[i] === g) for (var e = 0; e < 3; e++) lo = Math.min(lo, T[i * 9 + e * 3 + 1]);
+  if (lo > 1e8) return null;
+  var sL = 0, nL = 0, sR = 0, nR = 0;
+  for (i = 0; i < P.length; i++) {
+    if (P[i] !== g) continue;
+    for (var f = 0; f < 3; f++) {
+      var h = T[i * 9 + f * 3 + 1], s = T[i * 9 + f * 3 + 2];
+      if (h > lo + 0.12 || Math.abs(s) < 0.15) continue;      // the wheels' bottoms, not a centreline wheel
+      if (s > 0) { sR += s; nR++; } else { sL += s; nL++; }
+    }
+  }
+  return nL && nR ? sR / nR - sL / nL : null;
+}
+// A VIEW AS MATCHED, for the build's record (the wizard's last step): drawn whole into a canvas of its own, fitted,
+// and handed back as a JPEG; the screen's own view is left as it was
+function snapshot(view, w, h) {
+  build();
+  if (S.dirty || !S.tris) { if (collect()) S.dirty = false; }
+  var keep = { cv: cv, cx: cx, view: S.view, zoom: S.zoom, panX: S.panX, panY: S.panY, fitDone: S.fitDone, rast: S.rast,
+    rastKey: S.rastKey, open: S.open };
+  var c = document.createElement('canvas'); c.width = w || 960; c.height = h || 540;
+  cv = c; cx = c.getContext('2d'); S.view = view; S.fitDone = {}; S.rastKey = ''; S.open = true;
+  var go = function () {
+    fit(); S.fitDone[view] = true;
+    raster(); paint(); clearTimeout(S.rastT);
+    return new Promise(function (res) { c.toBlob(function (b) { res(b); }, 'image/jpeg', 0.85); });
+  };
+  var done = function (b) {
+    cv = keep.cv; cx = keep.cx; S.view = keep.view; S.zoom = keep.zoom; S.panX = keep.panX; S.panY = keep.panY;
+    S.fitDone = keep.fitDone; S.rast = keep.rast; S.rastKey = keep.rastKey; S.open = keep.open;
+    if (S.open) draw();
+    return b;
+  };
+  return sheet().then(go).then(done, function () { done(null); return null; });
+}
+
 window.BP_VIEW = {
+  // REF-WIZARD 2: the wizard's handles - the snap, the build's box in a view (metres), the track, a matched still
+  snap: snap, box: function (v) { return planeBox(v || S.view); },
+  track: track, snapshot: snapshot,
   open: open, close: close, after: after, sheet: function () { if (S.open) { sheet(); draw(); } },
   toggle: function (v) { if (S.open) close(); else open(v); return S.open; },
   isOpen: function () { return S.open; },
