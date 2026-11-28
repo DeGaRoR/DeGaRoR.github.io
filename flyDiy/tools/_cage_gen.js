@@ -10505,7 +10505,11 @@ function cageSpec(P) {
             rimRivet: Math.max(0, +P.rimRivet || 0),
             paneInset: +P.paneInset || 0,
             paneThick: Math.max(0, +P.paneThick || 0),
-            rimWin: P.rimWin ? 1 : 0, rimWs: P.rimWs ? 1 : 0,
+            // WS-038 (the user's register, 27 Nov: "when glazing is disabled, the glazing disappears but the window joints
+            // remain. Remove the corresponding joints whenever their glazing is removed"): glazing off, no window or
+            // windscreen strip (the door's gap and an opening's coaming are not glazing's and stay)
+            rimWin: P.rimWin && !(P.glazeOn != null && !+P.glazeOn) ? 1 : 0,
+            rimWs: P.rimWs && !(P.glazeOn != null && !+P.glazeOn) ? 1 : 0,
             rimDoor: P.rimDoor ? 1 : 0,
             doorSill: Math.max(0, P.doorSill || 0),
             // pax doors carry their own sill; spec-level W.sills =

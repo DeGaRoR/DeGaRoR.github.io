@@ -4734,6 +4734,17 @@ function aeroSetFootwell(THREE, fw) {
   U.uFootB.value.x = fw.strength != null ? Math.max(0, Math.min(1, +fw.strength))
                                          : AERO_FOOT.strength;
 }
+// WS-039 (the user's register, 27 Nov: "even a small piece of glazing (a windscreen on an otherwise open, skinless
+// fuselage) darkens the entire fuselage structure, including fully exposed members. Apply interior darkening only to
+// genuinely enclosed glazed structures"): THE COVERAGE, ONE RULE for the four doors that set it (the editor, the flown
+// model, a parked one, the flown bake) - a skinned body with glass 1, a skinned body without 0.4 (the combing and the
+// floor, G206.1), an OPEN frame (the covering off) 0: its members are outside whatever glass it carries.
+// `spec` a build ({ cage, fuselage }) or a bare cage P; absent covering = skinned, as every build before
+function aeroCabinCoverage(hasGlass, spec) {
+  const c = spec && (spec.cage || spec);
+  const open = (c && c.skinOn != null && !+c.skinOn) || !!(spec && spec.fuselage && spec.fuselage.covering === 'open');
+  return open ? 0 : hasGlass ? 1 : 0.4;
+}
 function aeroSetCabin(THREE, o) {
   if (o && o.coverage != null) AERO_CABIN.coverage = Math.max(0, Math.min(1, +o.coverage));
   const amt = AERO_LAB.gain.cabin != null ? AERO_LAB.gain.cabin : AERO_CABIN_DEF;
@@ -6003,7 +6014,7 @@ if (typeof window !== 'undefined')
                       aeroMaterial, aeroGlass,
                       aeroGlassTint, aeroGlassCompanion, GLASS_DEF,
                       aeroGlassSpec,
-                      aeroIsInside, aeroCabinHook, aeroSetCabin, aeroSetFootwell, aeroSetHoles,
+                      aeroIsInside, aeroCabinHook, aeroSetCabin, aeroCabinCoverage, aeroSetFootwell, aeroSetHoles,
                       aeroRestBake,   // G2750
                       AERO_CABIN_DEF, aeroDecOk,
                       aeroSetEnv, aeroSetGlassBlend, aeroGlassLinear, aeroDispose, aeroLinear, AERO_TEX,

@@ -3683,8 +3683,8 @@
     // THE CABIN'S DARKNESS FOLLOWS THE GLAZING (G206.1), as in the editor
     if (typeof AEROSKIN !== 'undefined' && AEROSKIN.aeroSetCabin)
       AEROSKIN.aeroSetCabin(THREE, {
-        coverage: Object.keys(mats).some(k => mats[k] && mats[k].fin === 'glass')
-          ? 1 : 0.4 });
+        coverage: AEROSKIN.aeroCabinCoverage(Object.keys(mats).some(k => mats[k] && mats[k].fin === 'glass'),
+                                             curDef && curDef.spec) });   // WS-039: an open frame is not darkened
     // ...AND THE FOOTWELL'S (G272): the box the crew layer measured, in this
     // aeroplane's own frame through the join; an aeroplane without a dash
     // (or a payload from before it) has none

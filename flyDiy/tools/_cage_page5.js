@@ -996,15 +996,17 @@ window.CAGE_PAGE = {
          { when: P => +P.crewOn && +P.ctlPed }],
         ['pedalAngle','pedal angle',    0, 60, 1,
          { when: P => +P.crewOn && +P.ctlPed }],
-        ['flapCtl',   'flaps',           0, 1, 1, ['floor lever', 'dash switch']],   // G335
+        // G335; WS-030: shown only where flaps are fitted (the crew layer's CAGE_FLAPS_FITTED)
+        ['flapCtl',   'flaps',           0, 1, 1, ['floor lever', 'dash switch'],
+         { when: P => !window.CAGE_FLAPS_FITTED || window.CAGE_FLAPS_FITTED(P) }],
         // T2.3 (18): the floor lever's two axes — offsets from its default
         // spot beside the seat (+x the pilot's left, +z forward); the height
         // follows the floor at the new station, the base plate stays inside
         // the wall
         ['flapX',     'flap lever left', -0.80, 0.80, 0.005,
-         { when: P => +P.crewOn && +P.flapCtl === 0, dim: 'len' }],
+         { when: P => +P.crewOn && +P.flapCtl === 0 && (!window.CAGE_FLAPS_FITTED || window.CAGE_FLAPS_FITTED(P)), dim: 'len' }],
         ['flapZ',     'flap lever fore', -0.80, 0.80, 0.005,
-         { when: P => +P.crewOn && +P.flapCtl === 0, dim: 'len' }],
+         { when: P => +P.crewOn && +P.flapCtl === 0 && (!window.CAGE_FLAPS_FITTED || window.CAGE_FLAPS_FITTED(P)), dim: 'len' }],
         // G331: the trim wheel's own place (offsets from its wall seat: +x
         // the pilot's left, +y up, +z forward)
         ['trimX',     'trim wheel left', -0.60, 0.60, 0.005],

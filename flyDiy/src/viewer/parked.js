@@ -404,7 +404,7 @@
               // the block as the editor left it for THIS aeroplane, made explicit with
               // the payload's own numbers (the flight side's calls, on the same door)
               const hasGlass = Object.keys(vis.mats).some(k => vis.mats[k] && vis.mats[k].fin === 'glass');
-              if (A.aeroSetCabin) A.aeroSetCabin(THREE, { coverage: hasGlass ? 1 : 0.4 });
+              if (A.aeroSetCabin) A.aeroSetCabin(THREE, { coverage: A.aeroCabinCoverage ? A.aeroCabinCoverage(hasGlass, flown) : hasGlass ? 1 : 0.4 });   // WS-039
               if (A.aeroSetFootwell) A.aeroSetFootwell(THREE, vis.footwell || null);
               if (A.aeroSetHoles) A.aeroSetHoles(THREE, vis.holes || null);
               if (A.aeroApplySpecDecals) A.aeroApplySpecDecals(THREE, flown);

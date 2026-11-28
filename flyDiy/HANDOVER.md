@@ -319961,3 +319961,21 @@ L40L+M's named list stands.
 - **WS-060 (_cage_ui mkRow select).** A select whose range starts below 0 - only the passengers' seat type (-1 'as the
   pilots'', then presets 0..14) - wrote the option's INDEX, so every pick was the next preset. Its options hold lo + index
   now; every other select starts at 0 and is unchanged.
+
+## EDITOR-WINS 3 - NO FLAP LEVER WITHOUT FLAPS, NO KEY ON A HAND-PROPPED ENGINE, THE 2+1 ROW CENTRED, THE JOINTS GO WITH THE GLASS, AN OPEN FRAME IS NOT DARKENED (28 Nov 2026; branch claude/ready/editor-wins-3)
+- **WS-030 (_cage_crew crewFlapsFitted / window.CAGE_FLAPS_FITTED; _cage_panel flapSwitch; page5 flapCtl rows).** No floor
+  lever and no dash switch where no flaps are fitted (the wing's flap type, or the second plane's, 'none'; no wing, none);
+  the 'flaps' row and the lever's place rows hide with them. A P without the rows reads fitted, as before.
+- **WS-045 (_panel_gen layout o.handProp; _cage_panel: no starter fitted).** A hand-propped fuel engine draws no ignition
+  key; the magnetos stand live as the flight binds them (cockpit.js CK.key 'both'). A pack's POWER key stays; a bus keeps its
+  master and alternator rockers. Nothing invented for starting. GATE PANEL holds both (a new check, the old ones as they were).
+  Moves: every saved hand-propped build's dash (the Cub, the Jodel...) loses its key - the ask.
+- **WS-015 (_cage_crew aisleXs).** An airliner row was laid from the aisle on the centreline, so 2 + 1 / 3 + 2 stood off to
+  the pair's side. The row shifts by half the blocks' difference: its outer seats stand equally far from the walls (the aisle
+  off the centreline toward the single side). 2 + 2 and 3 + 3 seat for seat as before; 2 + 1 / 3 + 2 builds move (the ask).
+- **WS-038 (_cage_gen S.win rimWin / rimWs).** Glazing off: no window or windscreen strip (the doors' gap and an opening's
+  coaming are not the glazing's and stay). Builds with glazing on: to the bit.
+- **WS-039 (aeroskin aeroCabinCoverage, the four doors: the editor, the flown model, a parked one, the flown bake).** The
+  cabin darkness was 1 wherever any glass was drawn - a windscreen on a skinless frame darkened every exposed member. Now:
+  skinned with glass 1, skinned without 0.4 (as before), an open frame 0 (its members are outside). Moves: skinless builds'
+  look (glass or not).

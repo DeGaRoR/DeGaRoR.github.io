@@ -2803,7 +2803,8 @@ function* buildSteps() {
     // keeps the lab's whole darkness, an open one (no pane drawn) keeps
     // less — there is still a combing and a floor over it
     if (A0 && A0.aeroSetCabin)
-      A0.aeroSetCabin(THREE, { coverage: Object.keys(GLASS_EXT).length ? 1 : 0.4 });
+      A0.aeroSetCabin(THREE, { coverage: A0.aeroCabinCoverage ? A0.aeroCabinCoverage(Object.keys(GLASS_EXT).length > 0, P)
+                                                             : Object.keys(GLASS_EXT).length ? 1 : 0.4 });   // WS-039
   } catch (e) {}
   try { buildMatPanel(); decRange(); decApplyRanges(); applyDecals(); }
   catch (e) { console.error('CAGE_UI: the finish panels did not build —', e); }
