@@ -168,29 +168,43 @@ function startRaster() {
   var key = rastKey();
   if ((S.rast && key === S.rastKey) || (JOB.rast && JOB.rast.key === key)) return;
   var W = cv.width, H = cv.height;
-  JOB.rast = { key: key, W: W, H: H, view: S.view, tris: S.tris, parts: S.partsArr, phase: 0, t: 0, y: 0,
+  // the grids are kept between rasters of one size (a full-screen allocation a pan was a frame's worth on a desktop);
+  // cleared band by band as the job reaches them
+  var G = BUF.W === W && BUF.H === H ? BUF : (BUF = { W: W, H: H, id: new Uint8Array(W * H), zb: new Float32Array(W * H), e: new Uint8Array(W * H) });
+  JOB.rast = { key: key, W: W, H: H, view: S.view, tris: S.tris, parts: S.partsArr, phase: -1, t: 0, y: 0,
     Vs: { ox: S.panX, oy: S.panY, k: S.zoom, rot: 0, flip: false }, zoom: S.zoom, panX: S.panX, panY: S.panY,
-    id: new Uint8Array(W * H), zb: new Float32Array(W * H).fill(-1e9), e: new Uint8Array(W * H), im: null, c: null };
+    id: G.id, zb: G.zb, e: G.e, im: null, c: null, g: null };
   pump();
 }
+var BUF = {};
 function stepRaster(R, until) {
   var Cc = C(), W = R.W, H = R.H;
-  if (R.phase === 0) {                                   // the triangles, 1500 a slice
+  if (R.phase === -1) {                                  // the grids cleared, 64 rows a slice
+    while (R.y < H) {
+      var a = R.y * W, b = Math.min(H, R.y + 64) * W;
+      R.id.fill(0, a, b); R.zb.fill(-1e9, a, b); R.e.fill(0, a, b);
+      R.y = Math.min(H, R.y + 64);
+      if (now() > until && R.y < H) return false;
+    }
+    R.phase = 0; R.y = 0;
+  }
+  if (R.phase === 0) {                                   // the triangles, the clock read every 64 (a big one on screen is slow)
     while (R.t < R.parts.length) {
-      Cc.raster(R.view, R.tris, R.parts, R.Vs, W, H, 0, 0, R.zb, R.id, R.t, R.t + 1500);
-      R.t += 1500;
+      Cc.raster(R.view, R.tris, R.parts, R.Vs, W, H, 0, 0, R.zb, R.id, R.t, R.t + 64);
+      R.t += 64;
       if (now() > until) return false;
     }
     R.phase = 1; R.y = 0;
     R.c = document.createElement('canvas'); R.c.width = W; R.c.height = H;
-    R.im = R.c.getContext('2d').createImageData(W, H);
+    R.g = R.c.getContext('2d');
+    R.im = R.g.createImageData(W, H);
   }
-  if (R.phase === 1) {                                   // the edges and their colours, 48 rows a band
+  if (R.phase === 1) {                                   // the edges and their colours, 16 rows a band
     var col = colours(), one = [214, 40, 40], D = R.im.data, e = R.e, ins = Cc.PID.inside;
     // two pixels wide (the pixel, its right and lower neighbours): a one-pixel edge reads as a dotted line over a drawing
     var lw = Math.max(2, Math.round(1.5 * (window.devicePixelRatio || 1)));
     while (R.y < H) {
-      var y1 = Math.min(H, R.y + 48);
+      var y1 = Math.min(H, R.y + 16);
       Cc.edges(R.id, W, H, e, R.y, y1);
       for (var i = R.y * W; i < y1 * W; i++) {
         var p = e[i]; if (!p || p === ins) continue;    // the inside is the table's check, not a line to match
@@ -201,10 +215,12 @@ function stepRaster(R, until) {
           D[j * 4] = c3[0]; D[j * 4 + 1] = c3[1]; D[j * 4 + 2] = c3[2]; D[j * 4 + 3] = 255;
         }
       }
+      // the band onto the canvas as it is done (its last lines again with the next band: the lines are drawn two wide)
+      var y0p = Math.max(0, R.y - lw);
+      R.g.putImageData(R.im, 0, 0, 0, y0p, W, y1 - y0p);
       R.y = y1;
       if (now() > until && R.y < H) return false;
     }
-    R.c.getContext('2d').putImageData(R.im, 0, 0);
     S.rast = { cv: R.c, zoom: R.zoom, panX: R.panX, panY: R.panY };
     S.rastKey = R.key;
     return true;
@@ -430,7 +446,13 @@ function after() {
   S.buildT = setTimeout(function () { if (S.open || (RB() && RB().hasViews())) startRead(); }, S.open ? 140 : 600);
 }
 if (RB()) RB().on(function (r, whole) {
-  if (!S.open) return;
+  // a blueprint arriving (the desk, a load, the wizard) is a reason to read the aeroplane behind the 3D view too
+  if (!S.open) {
+    if ((S.dirty || !S.tris) && !JOB.read && RB().hasViews()) {
+      clearTimeout(S.buildT); S.buildT = setTimeout(function () { if (!JOB.read && (S.dirty || !S.tris)) startRead(); }, 600);
+    }
+    return;
+  }
   if (whole) S.fitDone = {};
   sheet(); draw();
 });

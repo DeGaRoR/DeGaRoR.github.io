@@ -98,7 +98,7 @@
     // ---- collect, in the garage's world (x span, y up, z fore) ----
     function faces(until) {
       for (; fi < sh.F.length; fi++) {
-        if ((fi & 255) === 0 && now() > until) return false;
+        if ((fi & 63) === 0 && now() > until) return false;
         const f = sh.F[fi];
         if (f.v.length < 3) continue;
         // the INSIDE is kept as its own part: never measured, but a check of its own - seen from outside, it is a hole
@@ -125,7 +125,7 @@
         const o = meshes[mi][0], part = meshes[mi][1];
         const p = o.geometry.attributes.position, idx = o.geometry.index, n = idx ? idx.count : p.count;
         for (; ti + 2 < n; ti += 3) {
-          if ((ti % 3072) === 0 && ti && now() > until) return false;
+          if ((ti % 768) === 0 && ti && now() > until) return false;
           for (let e = 0; e < 3; e++) {
             v.fromBufferAttribute(p, idx ? idx.getX(ti + e) : ti + e).applyMatrix4(o.matrixWorld);
             if (inv) v.applyMatrix4(inv);
