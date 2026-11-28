@@ -319943,3 +319943,21 @@ L40L+M's named list stands.
   people) is the Cabin's, beside the length; the boards' fine trim over the sill (floorLift) is the Cabin's expert 'floor,
   detail'; Controls keeps the boards' on/off. floorY was never the floor - it is the cabin section's chine: relabelled 'bottom
   corner height', in the cabin frame group.
+
+## EDITOR-WINS 2 - THE CLICK LANDS ON WHAT WAS CLICKED: THE ENGINE, THE THIRD WHEEL; THE DOOR UNDER A BUBBLE; THE CABIN SEAT TYPE (28 Nov 2026; branch claude/ready/editor-wins-2)
+- **WS-020 (app.js pickAt).** The engine mesh carries userData.matNames since PROPER-COWLS (9 Nov: its emCase / emBarrel groups
+  for the cowl's tools); the pick read ANY mesh with matNames as the cage's own and answered its draw group as a section,
+  which no part claims - the click fell to the Fuselage, inside view or out. Only the cage's own mesh answers by draw group
+  now; a mesh inside a `cageLayer:` group answers by its name and its layer (the engine: edEng, layer eng -> Engine; the
+  pod's edPod -> its layer's part, as its section did).
+- **WS-021 (parts `up`, editor.js stepOut).** The click-again way up: a part that covers another names it in `up` - the
+  cowl steps to the engine (when there is one), then the Powerplant, then My Plane. The spinner -> Propeller -> Engine
+  already did. No second mechanism.
+- **WS-019 / WS-095 (editor.js HIT_NAME).** The third station's tyre answered to Wheels & tyres, a child of the MAIN gear,
+  so the click and the click again landed on the mains; its low mechanism and its ski fell to the gear layer's first part,
+  the mains. Every unit-T mesh (edWheelT, edMechLowT, edSkiT, with edLegT / edCastorT as before) is the Third wheel's.
+- **WS-048 (parts pilotDoor).** The pilot door part is there under a bubble canopy again (G2770 hid it; the user's later
+  call restores access to its settings - nothing claimed about the door's working).
+- **WS-060 (_cage_ui mkRow select).** A select whose range starts below 0 - only the passengers' seat type (-1 'as the
+  pilots'', then presets 0..14) - wrote the option's INDEX, so every pick was the next preset. Its options hold lo + index
+  now; every other select starts at 0 and is unchanged.

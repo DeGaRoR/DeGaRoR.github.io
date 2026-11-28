@@ -113,6 +113,8 @@
 //             usual order. Absent = the trunk, then the groups.
 //   rename    (G2760) a trunk heading's own words for this part — the fin's
 //             trunk 'size' holds two outline POINTS, not the fin's size.
+//   up        (WS-021) where a click on the part ALREADY selected steps to, when not its tree parent: a part that
+//             covers another (the cowl over the engine) steps to the covered one, which then steps out as usual
 //   hidden    (G2760) a part the editor keeps out of the tree and out of
 //             the root's column (dev tools); its rows stay claimed.
 //   layerHome (G2760) the part a click on an unnamed mesh of its layer
@@ -454,8 +456,10 @@ const CAGE_PARTS = [
   // design part's row, so the way back never leaves the tree), and the deep
   // jamb - the door cut down through the floor band as well as the window
   // bands (_cage_gen.js, `doors.deep`), on by default - is an expert row
+  // WS-048 (the user's register, 27 Nov: "when a bubble canopy is fitted, the Pilot Door entry disappears from the
+  // editor part list. Restore access to the door's settings; no claim is made about physical door operation"): the
+  // part is there under a bubble too (G2770's hiding withdrawn by the user's own later call)
   { key: 'pilotDoor', name: 'pilot door', parent: 'fit', layer: 'cage',
-    when: P => Math.round(+P.canopy || 0) !== 3,
     sections: ['doorSeal'],                 // G214: the door's own rubber seal
     place: { on: 'doorOn', type: ['doorGone'], up: 'doorSill',
              at: 'cut from the cabin side' },
@@ -981,6 +985,10 @@ const CAGE_PARTS = [
 
   { key: 'cowl', name: 'Cowl', parent: 'power', layer: 'cowl',
     when: P => +P.cowlOn, gate: 'cowlOn',
+    // WS-021 (the user's register: "clicking again on a part moves up the hierarchy. This should allow selection of the
+    // engine from the exterior"): the cowl is wrapped round the engine, so its click-again steps IN to what it covers -
+    // cowl, the engine, the Powerplant, My Plane - where the tree's parent would skip the engine (`up`, editor.js stepOut)
+    up: 'engine',
     // ONLY the fit mode is a TYPE of the cowl (G213): the inlet count, the
     // nose ring and the lip edge were pulled up here too, which put "End"
     // and "Edge" a page away from the rows they switch

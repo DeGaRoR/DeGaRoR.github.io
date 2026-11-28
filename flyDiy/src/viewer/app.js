@@ -9711,7 +9711,14 @@
       // names the section directly. r128 stamps `materialIndex` on the face
       // for multi-material geometry; the group scan is the fallback for a
       // build where it does not.
-      const names = o.userData && o.userData.matNames;
+      // WS-020 (the user's register, 24 Nov: "the engine is not selectable even in the inside view"): only the cage's
+      // OWN mesh answers by its draw group. A layer's mesh may carry matNames too - the engine's (PROPER-COWLS, 9 Nov:
+      // its emCase / emBarrel groups for the cowl's tools) - and read as a cage face it named no part, so the click
+      // fell to the Fuselage; inside a `cageLayer:` group it answers by its name and its layer, as every layer does
+      let inLayer = false;
+      for (let q = o.parent; q && q !== edSitP; q = q.parent)
+        if ((q.name || '').lastIndexOf('cageLayer:', 0) === 0) { inLayer = true; break; }
+      const names = !inLayer && o.userData && o.userData.matNames;
       if (names && h.face) {
         let mi = h.face.materialIndex;
         if (mi == null && o.geometry.groups && h.faceIndex != null) {

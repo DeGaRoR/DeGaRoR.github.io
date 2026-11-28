@@ -3171,8 +3171,12 @@ const mkRow = (parent, k, label, lo, hi, st, val, oninput, names, opts) => {
       try { const o = opts.optOrder(); if (Array.isArray(o) && o.length >= 1 && o.length <= names.length && o.every(i => Number.isInteger(i) && i >= 0 && i < names.length)) order = o; }
       catch (e) {}
     }
+    // WS-060 (the user's register: "selecting a passenger seat type yields the N+1 type"): a select whose range starts
+    // BELOW 0 (the passengers' seat type: -1 'as the pilots'', then the presets 0..14) holds lo + the name's index - the
+    // option's value was the index alone, so every choice wrote the next preset. Every other select starts at 0: unchanged
+    const off = Number.isInteger(lo) && lo < 0 ? lo : 0;
     sel.innerHTML = order.map(i =>
-      `<option value="${i}"${+val === i ? ' selected' : ''}>` +
+      `<option value="${i + off}"${+val === i + off ? ' selected' : ''}>` +
       `${(shown && shown[i]) || names[i]}</option>`)
       .join('');
     d.appendChild(sel);
