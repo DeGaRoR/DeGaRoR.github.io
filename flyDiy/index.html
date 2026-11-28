@@ -2772,6 +2772,28 @@ body.shot #gmPanel, body.shot #gmMenu { display:none !important; }
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath fill='black' d='M9.8 2c.4 0 .7.4.7.9v4.3l5.9 2.6v1.4l-5.9-1.3v3.4l1.8 1.3v1.1L9 15l-3.3.7v-1.1l1.8-1.3V9.9L1.6 11.2V9.8l5.9-2.6V2.9c0-.5.3-.9.7-.9h1.6z'/%3E%3C/svg%3E") center / contain no-repeat;
           mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath fill='black' d='M9.8 2c.4 0 .7.4.7.9v4.3l5.9 2.6v1.4l-5.9-1.3v3.4l1.8 1.3v1.1L9 15l-3.3.7v-1.1l1.8-1.3V9.9L1.6 11.2V9.8l5.9-2.6V2.9c0-.5.3-.9.7-.9h1.6z'/%3E%3C/svg%3E") center / contain no-repeat; }
 
+/* REF-WIZARD (WS-101): THE REFERENCE'S FIGURES (ref_block.js panel). A typed box a row, its unit beside it, in the
+   column's row grammar; a box left empty is a figure nobody has. */
+#edRef .refFigs .r > input.refFigIn { flex:1; min-width:0; width:auto; text-align:right; }
+#edRef .refFigs .r > .refFigU { width:34px; flex:none; font:400 10px/1 'IBM Plex Sans'; color:var(--ed-faint);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+/* REF-WIZARD (WS-101): THE BLUEPRINT VIEW (bp_view.js) - a flat layer over the 3D view, under the floating chrome
+   (#edView is a stacking context: z-index -1 paints above its transparent background and below its own children) */
+#bpvLayer { position:absolute; inset:0; z-index:-1; background:#16191e; pointer-events:auto; }
+#bpvLayer[hidden] { display:none; }
+#bpvCanvas { position:absolute; inset:0; width:100%; height:100%; touch-action:none; cursor:grab; }
+#bpvBar { position:absolute; top:58px; left:50%; transform:translateX(-50%); display:flex; flex-wrap:wrap;
+  justify-content:center; gap:6px; align-items:center; max-width:calc(100% - 24px); padding:6px 8px;
+  background:var(--ed-plate); border:1px solid var(--ed-border); border-radius:8px; }
+#bpvBar .bpvOp { width:80px; accent-color:var(--ed-acc); }
+#bpvBar .bpvNudge { display:flex; gap:2px; }
+#bpvRead { position:absolute; left:12px; bottom:12px; font:400 11px/1.4 'IBM Plex Sans'; color:var(--ed-dim); pointer-events:none; }
+#bpvMsg { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); max-width:420px; padding:10px 14px;
+  background:var(--ed-plate); border:1px solid var(--ed-border); border-radius:8px; font:400 12px/1.5 'IBM Plex Sans';
+  color:var(--ed-ink); text-align:center; pointer-events:none; }
+#bpvMsg[hidden] { display:none; }
+
 /* =========================================================================
    THE FLIGHT INTERFACE (the flight-rebaseline handoff, Claude Design).
 
@@ -5001,7 +5023,7 @@ html.phone #phFlyOk:active { filter:brightness(.82); }
     </div>
   </aside>
 </div>
-<script>window.FLYDIY_BUILD='4b60c6435465';window.FLYDIY_BUILD_DATE='2026-11-26T20:38:11.403Z';</script>
+<script>window.FLYDIY_BUILD='8ee79d7a5bbc';window.FLYDIY_BUILD_DATE='2026-11-28T21:13:15.766Z';</script>
 <script>
 // ===========================================================================
 // THE NAMES (G3240 NAMES, 2026-10-22; GAME-PLAN-2026-10-15 §R and §13). The user, 15 Oct: "Everything should have a
@@ -74953,7 +74975,7 @@ if (typeof module !== 'undefined' && typeof require === 'function' && typeof __f
 })();
 </script>
 <script type="text/x-flydiy">window.BOOT&&BOOT.phase('core','reading the model')</script>
-<script type="text/x-flydiy">window.FLYDIY_CORE_SHA='cd6c4e56239f';window.FLYDIY_BUILD='4b60c6435465';window.FLYDIY_AUDIO_SRC={"engine_worklet":"src/viewer/audio/engine_worklet.js?v=26807db6","prop_worklet":"src/viewer/audio/prop_worklet.js?v=48283511","airframe_worklet":"src/viewer/audio/airframe_worklet.js?v=d627c4b0"};window.FLYDIY_MUSIC=[{"id":"fma238392","file":"media/audio/music/holiznacc0_yet_again.ae80f04f.mp3","title":"Yet Again","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/yet-again-lofi-peaceful/","station":"lofi","contexts":["garage","welcome"],"lufs":-16,"durationS":135.9},{"id":"fma275835","file":"media/audio/music/holiznacc0_break_from_reality.6cd41edd.mp3","title":"Break From Reality","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/break-from-reality-lofi-peaceful-mp3/","station":"lofi","contexts":["garage","welcome","cruise"],"lufs":-16,"durationS":207},{"id":"fma275843","file":"media/audio/music/holiznacc0_the_best_of_times.4c1984ae.mp3","title":"The Best Of Times","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/the-best-of-times-lofi-relaxing-mp3/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":168},{"id":"fma267057","file":"media/audio/music/holiznacc0_faded_in_the_sunlight.4ce1349b.mp3","title":"Faded in the Sunlight","artist":"HoliznaCC0","album":"Summer Air ( Lo-fi )","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/summer-air-lo-fi/faded-in-the-sunlight/","station":"lofi","contexts":["garage","welcome"],"lufs":-17.2,"durationS":178.2},{"id":"fma265836","file":"media/audio/music/holiznacc0_peaceful_drift.55118944.mp3","title":"Peaceful Drift","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/peaceful-drift-lofi-nostalgic-calm/","station":"lofi","contexts":["garage"],"lufs":-17.4,"durationS":128.3},{"id":"fma265847","file":"media/audio/music/holiznacc0_ease_into_night.32448511.mp3","title":"Ease into Night","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ease-into-night-lofi-relax-chill/","station":"lofi","contexts":["garage"],"lufs":-17.9,"durationS":151.8},{"id":"fma268742","file":"media/audio/music/holiznacc0_washed_up.eca2e877.mp3","title":"Washed Up","artist":"HoliznaCC0","album":"OCEAN MEMORY ( Lo-fi Chill )","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/ocean-memory-lo-fi-chill/washed-up/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":234.6},{"id":"fma275832","file":"media/audio/music/holiznacc0_down_time.c1f35243.mp3","title":"Down Time","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/down-time-lofi-peaceful-mp3/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":130.3},{"id":"fma275836","file":"media/audio/music/holiznacc0_ocean_breeze.1c28251e.mp3","title":"Ocean Breeze","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ocean-breeze-lofi-ukulele-peaceful-mp3/","station":"lofi","contexts":["garage","cruise"],"lufs":-16,"durationS":197.6},{"id":"fma164357","file":"media/audio/music/loyalty_freak_music_traveling_in_your_mind.993d471f.mp3","title":"Traveling in your mind","artist":"Loyalty Freak Music","album":"TO CHILL AND STAY AWAKE","licence":"CC0","source":"https://freemusicarchive.org/music/Loyalty_Freak_Music/TO_CHILL_AND_STAY_AWAKE/Loyalty_Freak_Music_-_TO_CHILL_AND_STAY_AWAKE_-_05_Traveling_in_your_mind/","station":"lofi","contexts":["cruise","welcome","garage"],"lufs":-18.2,"durationS":236.6},{"id":"fma171982","file":"media/audio/music/loyalty_freak_music_beach.b048753f.mp3","title":"Beach","artist":"Loyalty Freak Music","album":"MELODIES WITH A BEAT","licence":"CC0","source":"https://freemusicarchive.org/music/Loyalty_Freak_Music/MELODIES_WITH_A_BEAT/Loyalty_Freak_Music_-_MELODIES_WITH_A_BEAT_-_08_Beach/","station":"lofi","contexts":["garage"],"lufs":-17.3,"durationS":161},{"id":"fma279362","file":"media/audio/music/holiznacc0_kodama.566d47aa.mp3","title":"Kodama","artist":"HoliznaCC0","album":"Nature Spirit","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/nature-spirit/kodama/","station":"jazz","contexts":["garage"],"lufs":-18.7,"durationS":150.7},{"id":"fma278622","file":"media/audio/music/ketsa_as_above_so_below.89e379ac.mp3","title":"As Above So Below","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/soul-sighs/as-above-so-below-1/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":233.4},{"id":"fma279012","file":"media/audio/music/ketsa_time_runs_like_the_thames.6ff984d7.mp3","title":"Time Runs Like The Thames","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/vintage-modernity/time-runs-like-the-thames/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":274},{"id":"fmaia_shreveport_stomp","file":"media/audio/music/jelly_roll_morton_shreveport_stomp.e54398f1.mp3","title":"Shreveport Stomp","artist":"Jelly Roll Morton","album":"1924","licence":"Public domain","source":"https://archive.org/details/shreveport-stomp-jelly-roll-morton-1924","station":"jazz","contexts":["garage"],"lufs":-21,"durationS":171},{"id":"fmaia_wolverine_blues","file":"media/audio/music/benson_orchestra_of_chicago_jelly_roll_morton_wolverine_blues.1d938bf6.mp3","title":"Wolverine Blues","artist":"Benson Orchestra of Chicago (Jelly Roll Morton)","album":"1923, Library of Congress National Jukebox","licence":"Public domain","source":"https://archive.org/details/loc-jukebox-67806-wolverine-blues","station":"jazz","contexts":["garage"],"lufs":-17.5,"durationS":184.8},{"id":"fma278664","file":"media/audio/music/tommaso_croce_generic_sloppy_dub.9cc4f5ec.mp3","title":"Generic Sloppy Dub","artist":"Tommaso Croce","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Dilating_Times/backwards/generic-sloppy-dub/","station":"dubambient","contexts":["garage","cruise"],"lufs":-17.4,"durationS":316.7},{"id":"fma278757","file":"media/audio/music/1000_handz_greenery.6b82d1b4.mp3","title":"Greenery","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/greenery/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":209.4},{"id":"fma278845","file":"media/audio/music/guided_levitation_return_to_our_home.763873e2.mp3","title":"Return To Our Home","artist":"Guided Levitation","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/guided-levitation/eternal/return-to-our-home/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":430.2},{"id":"fma279307","file":"media/audio/music/matthew_c_wright_calming_royalty_free_piano_a_season_of_change.1228ba10.mp3","title":"Calming Royalty Free Piano - \"A Season of Change\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/calming-royalty-free-piano-a-season-of-change/","station":"classical","contexts":["garage","welcome"],"lufs":-17.6,"durationS":151},{"id":"fma279308","file":"media/audio/music/matthew_c_wright_gentle_royalty_free_piano_autumn_sunshine.cfc128af.mp3","title":"Gentle Royalty Free Piano - \"Autumn Sunshine\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/gentle-royalty-free-piano-autumn-sunshine/","station":"classical","contexts":["garage","welcome"],"lufs":-18.7,"durationS":186.2},{"id":"fma279304","file":"media/audio/music/matthew_c_wright_gentle_royalty_free_piano_rustling.3ea1a7a8.mp3","title":"Gentle Royalty Free Piano - \"Rustling\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/gentle-royalty-free-piano-rustling/","station":"classical","contexts":["garage","welcome"],"lufs":-17,"durationS":161.1},{"id":"fmaia_goldberg_14","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_13.e46289fd.mp3","title":"Goldberg Variations, BWV 988: Variatio 13","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-17.2,"durationS":254.5},{"id":"fmaia_goldberg_20","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_19.024a83f6.mp3","title":"Goldberg Variations, BWV 988: Variatio 19","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16.2,"durationS":85},{"id":"fmaia_goldberg_25","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_24_canone_a.38d27e77.mp3","title":"Goldberg Variations, BWV 988: Variatio 24, Canone all'Ottava","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16.4,"durationS":165.5},{"id":"fmaia_goldberg_27","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_26.cb2b4f50.mp3","title":"Goldberg Variations, BWV 988: Variatio 26","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16,"durationS":122.8},{"id":"fmaia_goldberg_31","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_aria_da_capo.b65c85c5.mp3","title":"Goldberg Variations, BWV 988: Aria da capo","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-17.2,"durationS":170.1},{"id":"fmaia_goldberg_01","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_aria.8a525c07.mp3","title":"Goldberg Variations, BWV 988: Aria","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-19.6,"durationS":299.5},{"id":"fma278391","file":"media/audio/music/matthew_c_wright_peaceful_royalty_free_guitar_i_m_callin_late.73576f4b.mp3","title":"Peaceful Royalty Free Guitar - \"I'm Callin' Late\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/peaceful-royalty-free-guitar-im-callin-late/","station":"roots","contexts":["garage","cruise"],"lufs":-19.2,"durationS":138.8},{"id":"fma279039","file":"media/audio/music/mr_smith_ranchero.03b7fda8.mp3","title":"Ranchero","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/synchromatic/ranchero/","station":"roots","contexts":["garage","cruise"],"lufs":-16.5,"durationS":114.2},{"id":"fma278388","file":"media/audio/music/matthew_c_wright_calming_royalty_free_guitar_a_cloudy_life.5400048e.mp3","title":"Calming Royalty Free Guitar - \"A Cloudy Life\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/calming-royalty-free-guitar-a-cloudy-life/","station":"roots","contexts":["garage"],"lufs":-19,"durationS":170.8},{"id":"fma237449","file":"media/audio/music/mr_smith_ships.d2277b62.mp3","title":"Ships","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/ships/","station":"roots","contexts":["garage","cruise"],"lufs":-16.6,"durationS":82.1},{"id":"fma248055","file":"media/audio/music/mr_smith_quidi_vidi.94325e9a.mp3","title":"Quidi Vidi","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/quidi-vidi/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":66.9},{"id":"fma248226","file":"media/audio/music/mr_smith_in_the_mist.4ca7d4da.mp3","title":"In the Mist","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/in-the-mist/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":54.7},{"id":"fma256748","file":"media/audio/music/maarten_schellekens_whispers_of_the_glen.a0af8efe.mp3","title":"Whispers of the Glen","artist":"Maarten Schellekens","album":null,"licence":"CC0","source":"https://freemusicarchive.org/music/maarten-schellekens/public-domain-1/whispers-of-the-glen/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":161.6},{"id":"fma273704p1","file":"media/audio/music/daniel_william_lawrence_ghostman_blues_full_album_part_1.cc7cdbdd.mp3","title":"Ghostman Blues, part 1","artist":"Daniel William Lawrence","album":"Ghostman Blues - Full Album (Traditional, Instrumental Blues)","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/ghostman-blues-full-album-traditional-instrumental-blues/ghostman-blues-full-album-traditional-instrumental-blues-album/","station":"blues","contexts":["garage"],"lufs":-16,"durationS":161},{"id":"fma273704p3","file":"media/audio/music/daniel_william_lawrence_ghostman_blues_full_album_part_3.0ee810e4.mp3","title":"Ghostman Blues, part 3","artist":"Daniel William Lawrence","album":"Ghostman Blues - Full Album (Traditional, Instrumental Blues)","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/ghostman-blues-full-album-traditional-instrumental-blues/ghostman-blues-full-album-traditional-instrumental-blues-album/","station":"blues","contexts":["garage"],"lufs":-16.1,"durationS":178.9},{"id":"fma271999p2","file":"media/audio/music/daniel_william_lawrence_a_land_of_corn_and_wine_part_2.1a3e2a6e.mp3","title":"A Land of Corn and Wine, part 2","artist":"Daniel William Lawrence","album":"A Land of Corn and Wine","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/a-land-of-corn-and-wine/a-land-of-corn-and-wine-traditional-instrumental-blues-full-album/","station":"blues","contexts":["garage"],"lufs":-16,"durationS":355.7},{"id":"fma277192","file":"media/audio/music/ketsa_time_falls_like_autumn_leaves.0b326725.mp3","title":"Time falls like Autumn Leaves","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/soul-sighs/time-falls-like-autumn-leaves/","station":"jazz","contexts":["garage","cruise"],"lufs":-16,"durationS":159.7},{"id":"fma279132","file":"media/audio/music/1000_handz_neighbor.194f378e.mp3","title":"Neighbor","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/neighbor/","station":"jazz","contexts":["garage","cruise"],"lufs":-16,"durationS":129.9},{"id":"fma279302","file":"media/audio/music/1000_handz_busted_tape.8ac88609.mp3","title":"Busted Tape","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/busted-tape/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":66},{"id":"fma277908","file":"media/audio/music/pamela_yuen_beloved.95635664.mp3","title":"Beloved","artist":"Pamela Yuen","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/pamela-yuen/ambient-music-1/beloved-1/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":211.7},{"id":"fma233918","file":"media/audio/music/mr_smith_the_newfie.010088ef.mp3","title":"The Newfie","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/the-newfie/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":87.3},{"id":"fma237242","file":"media/audio/music/mr_smith_da_rock.f15eeafe.mp3","title":"Da Rock","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/da-rock/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":119},{"id":"fma237915","file":"media/audio/music/mr_smith_nfld.ba344a97.mp3","title":"NFLD","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/nfld/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":105.5},{"id":"fma246044","file":"media/audio/music/mr_smith_the_newfie_pt_2.6d0e2be2.mp3","title":"The Newfie Pt 2","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/the-newfie-pt-2/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":85.4},{"id":"fma250186","file":"media/audio/music/mr_smith_sun_glitter.0a050709.mp3","title":"Sun Glitter","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/sun-glitter/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":66.5},{"id":"fma252236","file":"media/audio/music/mr_smith_birchy_nap.e91e17e6.mp3","title":"Birchy Nap","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/birchy-nap/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":55.2},{"id":"fma278389","file":"media/audio/music/matthew_c_wright_quiet_royalty_free_guitar_brown_hair_and_chacos.53071383.mp3","title":"Quiet Royalty Free Guitar - \"Brown Hair and Chacos\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/quiet-royalty-free-guitar-brown-hair-and-chacos/","station":"roots","contexts":["garage","cruise"],"lufs":-18.5,"durationS":151},{"id":"fma278390","file":"media/audio/music/matthew_c_wright_slow_royalty_free_guitar_how_about_forever.19ea0bdb.mp3","title":"Slow Royalty Free Guitar - \"How About Forever\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/slow-royalty-free-guitar-how-about-forever/","station":"roots","contexts":["garage","cruise"],"lufs":-20.4,"durationS":189.2},{"id":"fma278392","file":"media/audio/music/matthew_c_wright_relaxing_royalty_free_guitar_just_a_flight_away.b39b38a7.mp3","title":"Relaxing Royalty Free Guitar - \"Just a Flight Away\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/relaxing-royalty-free-guitar-just-a-flight-away/","station":"roots","contexts":["garage","cruise"],"lufs":-17.9,"durationS":124.3},{"id":"fma278394","file":"media/audio/music/matthew_c_wright_peaceful_royalty_free_guitar_montana.ac8ceebf.mp3","title":"Peaceful Royalty Free Guitar - \"Montana\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/peaceful-royalty-free-guitar-montana/","station":"roots","contexts":["garage","cruise"],"lufs":-18.9,"durationS":156},{"id":"fma278395","file":"media/audio/music/matthew_c_wright_soothing_royalty_free_guitar_old_steel.a75dce3f.mp3","title":"Soothing Royalty Free Guitar - \"Old Steel\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/soothing-royalty-free-guitar-old-steel/","station":"roots","contexts":["garage","cruise"],"lufs":-20.6,"durationS":131.9},{"id":"fma278396","file":"media/audio/music/matthew_c_wright_relaxing_royalty_free_guitar_so_proud_of_you.dd50ab59.mp3","title":"Relaxing Royalty Free Guitar - \"So Proud of You\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/relaxing-royalty-free-guitar-so-proud-of-you/","station":"roots","contexts":["garage","cruise"],"lufs":-19.5,"durationS":205.4},{"id":"fma278397","file":"media/audio/music/matthew_c_wright_quiet_royalty_free_guitar_this_here_house.560c1a4a.mp3","title":"Quiet Royalty Free Guitar - \"This Here House\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/quiet-royalty-free-guitar-this-here-house/","station":"roots","contexts":["garage","cruise"],"lufs":-22,"durationS":157},{"id":"fma278398","file":"media/audio/music/matthew_c_wright_calming_royalty_free_guitar_time_to_let_go.c14ebc99.mp3","title":"Calming Royalty Free Guitar - \"Time to Let Go\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/calming-royalty-free-guitar-time-to-let-go/","station":"roots","contexts":["garage","cruise"],"lufs":-20.4,"durationS":178.8},{"id":"fma278399","file":"media/audio/music/matthew_c_wright_simple_royalty_free_guitar_village_on_the_lake.b92784aa.mp3","title":"Simple Royalty Free Guitar - \"Village on the Lake\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/simple-royalty-free-guitar-village-on-the-lake/","station":"roots","contexts":["garage","cruise"],"lufs":-18.9,"durationS":130.3}];window.FLYDIY_AUDIO_MEDIA={"amb.forest.day":["media/audio/sfx/amb_forest_day_288899.157bf96e.mp3"],"amb.forest.night":["media/audio/sfx/amb_forest_night_333221.3df54da1.mp3"],"amb.wind.light":["media/audio/sfx/amb_wind_light_160469.4d45c6a1.mp3"],"amb.wind.clear":["media/audio/sfx/amb_wind_clear_156414.f23315bb.mp3"],"amb.wind.mountain":["media/audio/sfx/amb_wind_mountain_165526.140f3920.mp3"],"amb.wind.storm":["media/audio/sfx/amb_wind_storm_157280.9fdd2a2c.mp3"],"amb.shore.surf":["media/audio/sfx/amb_shore_surf_155641.27350310.mp3"],"amb.shore.rocks":["media/audio/sfx/amb_shore_rocks_155895.6ee71344.mp3"],"amb.lake.near":["media/audio/sfx/amb_lake_near_135046.22d12339.mp3"],"amb.lake.lap":["media/audio/sfx/amb_lake_lap_428088.0018a69a.mp3"],"amb.stream":["media/audio/sfx/amb_stream_264180.4ff25da2.mp3"],"amb.harbour":["media/audio/sfx/amb_harbour_339440.fc5b7cd1.mp3"],"amb.village":["media/audio/sfx/amb_village_435819.20299c23.mp3"],"amb.airfield":["media/audio/sfx/amb_airfield_319102.6b4237cf.mp3"],"amb.hangar":["media/audio/sfx/amb_hangar_427861.f9afe454.mp3"],"amb.rain.roof":["media/audio/sfx/amb_rain_roof_329578.c0aba715.mp3"],"amb.frogs.night":["media/audio/sfx/amb_frogs_night_135561.9aa1f6e9.mp3"],"amb.loons":["media/audio/sfx/amb_loons_39339.7d136ae5.mp3"],"amb.meadow":["media/audio/sfx/amb_meadow_639459.3facef88.mp3"],"bird.eagle":["media/audio/sfx/bird_eagle_381200.1d11590c.mp3","media/audio/sfx/bird_eagle_392212.13114290.mp3","media/audio/sfx/bird_eagle_nps-golden-eagle.ca760fa8.mp3"],"bird.gull":["media/audio/sfx/bird_gull_166710.bb2f19eb.mp3","media/audio/sfx/bird_gull_263786.51e3ecb8.mp3","media/audio/sfx/bird_gull_73497.919ce49c.mp3"],"bird.crow":["media/audio/sfx/bird_crow_182090.1a94cd39.mp3","media/audio/sfx/bird_crow_361470.92582da1.mp3","media/audio/sfx/bird_crow_75162.543a2c22.mp3","media/audio/sfx/bird_crow_nps-raven.8c13e1ca.mp3"],"bird.owl":["media/audio/sfx/bird_owl_465697.2ee834d0.mp3","media/audio/sfx/bird_owl_479588.817cca9b.mp3","media/audio/sfx/bird_owl_558396.fc398755.mp3"],"dog":["media/audio/sfx/dog_160366.86fe02dc.mp3"],"gnd.gravel":["media/audio/sfx/gnd_gravel_251661.0e48f11b.mp3"],"mech.creak":["media/audio/sfx/mech_creak_119468.101f6d88.mp3","media/audio/sfx/mech_creak_238289.6d8b72b3.mp3"],"mech.door":["media/audio/sfx/mech_door_345066.66dbaf6d.mp3"],"mech.switch":["media/audio/sfx/mech_switch_361371.9ced067b.mp3","media/audio/sfx/mech_switch_423957.6b08a0c1.mp3"],"water.drip":["media/audio/sfx/water_drip_166986.f81c294b.mp3"],"ui.click":["media/audio/sfx/ui_click_528561.bdd8b52e.mp3"],"vehicle.pickup":["media/audio/sfx/vehicle_pickup_450227.be208f91.mp3"],"amb.rain.outside":["media/audio/sfx/amb_rain_outside_523391.da71d15a.mp3"],"amb.birds.open":["media/audio/sfx/amb_birds_open_456766.c24bacac.mp3"],"amb.lake.shore":["media/audio/sfx/amb_lake_shore_352356.21fc75ef.mp3"],"amb.sea.open":["media/audio/sfx/amb_sea_open_460061.6c0c2f0e.mp3"],"bird.loon":["media/audio/sfx/bird_loon_39339.3c306d67.mp3","media/audio/sfx/bird_loon_nps-loon.ebce31d5.mp3","media/audio/sfx/bird_loon_nps-loon.c47baae3.mp3"],"tram.bell":["media/audio/sfx/tram_bell_497561.9e7279e8.mp3"],"tram.hum":["media/audio/sfx/tram_hum_442493.2b3fe7d3.mp3"],"boat.idle":["media/audio/sfx/boat_idle_637743.0d3d93e0.mp3"],"animal.bear":["media/audio/sfx/animal_bear_nps-grizzly-vocal.def683e6.mp3","media/audio/sfx/animal_bear_nps-grizzly-vocal.98163160.mp3","media/audio/sfx/animal_bear_nps-grizzly-roar.02f72aba.mp3"],"animal.elk":["media/audio/sfx/animal_elk_nps-elk-bugle-1.10ba252d.mp3","media/audio/sfx/animal_elk_nps-elk-bugle-2.d2390a80.mp3","media/audio/sfx/animal_elk_nps-elk-bugle-2.c7320d85.mp3"],"animal.deer":["media/audio/sfx/animal_deer_351113.97a7d90b.mp3","media/audio/sfx/animal_deer_351113.5b6da753.mp3"],"animal.whale.blow":["media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.58dfd4e5.mp3","media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.d2504229.mp3","media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.7663f71d.mp3"],"animal.orca.blow":["media/audio/sfx/animal_orca_blow_nps-porpoise.b8a0c8fc.mp3","media/audio/sfx/animal_orca_blow_nps-porpoise.5d0de2ec.mp3","media/audio/sfx/animal_orca_blow_nps-porpoise.45872e4e.mp3"],"bird.thrush":["media/audio/sfx/bird_thrush_nps-varied-thrush.603dc854.mp3","media/audio/sfx/bird_thrush_nps-varied-thrush.dc4d4664.mp3","media/audio/sfx/bird_thrush_nps-varied-thrush.dba365b7.mp3"],"mill.stamp":["media/audio/sfx/mill_stamp_322871.33f9ef7a.mp3"]};window.FLYDIY_VOICE={"voice":{"name":"norman","id":"en_US-norman-medium","who":"male, US, low and even","role":"Norman, the host","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/norman/medium","dataset":"LibriVox readings by one reader, ~15.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (1200 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"voices":{"norman":{"name":"norman","id":"en_US-norman-medium","who":"male, US, low and even","role":"Norman, the host","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/norman/medium","dataset":"LibriVox readings by one reader, ~15.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (1200 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"john":{"name":"john","id":"en_US-john-medium","who":"male, US","role":"Chief Walt Brennan (the interview)","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/john/medium","dataset":"LibriVox readings by one reader, ~12.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"fine-tuned (600 epochs) from en_US-kristin-medium, itself trained from scratch on public-domain LibriVox","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"kristin":{"name":"kristin","id":"en_US-kristin-medium","who":"female, US","role":"Officer Dana Hale (recorded messages)","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/kristin/medium","dataset":"LibriVox readings by one reader, ~11.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (2000 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"libritts":{"name":"libritts","id":"en_US-libritts-high","who":"US, 904 speakers (LibriTTS)","role":"the residents who phone in","quality":"high","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/libritts/high","dataset":"LibriTTS train-clean-360 (Zen et al. 2019; from LibriSpeech, from LibriVox)","datasetLicence":"CC BY 4.0","datasetUrl":"http://www.openslr.org/60/","lineage":"trained from scratch on train-clean-360","credit":"LibriTTS corpus by Heiga Zen et al. (Google), CC BY 4.0, http://www.openslr.org/60/","render":{"lufs":-20,"kbps":48,"takes":"whole"}}},"script":{"file":"media/audio/voice/radio_script.96bc74e6.json","items":352,"seconds":2085.9,"bytes":12743609}}</script>
+<script type="text/x-flydiy">window.FLYDIY_CORE_SHA='cd6c4e56239f';window.FLYDIY_BUILD='8ee79d7a5bbc';window.FLYDIY_AUDIO_SRC={"engine_worklet":"src/viewer/audio/engine_worklet.js?v=26807db6","prop_worklet":"src/viewer/audio/prop_worklet.js?v=48283511","airframe_worklet":"src/viewer/audio/airframe_worklet.js?v=d627c4b0"};window.FLYDIY_MUSIC=[{"id":"fma238392","file":"media/audio/music/holiznacc0_yet_again.ae80f04f.mp3","title":"Yet Again","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/yet-again-lofi-peaceful/","station":"lofi","contexts":["garage","welcome"],"lufs":-16,"durationS":135.9},{"id":"fma275835","file":"media/audio/music/holiznacc0_break_from_reality.6cd41edd.mp3","title":"Break From Reality","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/break-from-reality-lofi-peaceful-mp3/","station":"lofi","contexts":["garage","welcome","cruise"],"lufs":-16,"durationS":207},{"id":"fma275843","file":"media/audio/music/holiznacc0_the_best_of_times.4c1984ae.mp3","title":"The Best Of Times","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/the-best-of-times-lofi-relaxing-mp3/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":168},{"id":"fma267057","file":"media/audio/music/holiznacc0_faded_in_the_sunlight.4ce1349b.mp3","title":"Faded in the Sunlight","artist":"HoliznaCC0","album":"Summer Air ( Lo-fi )","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/summer-air-lo-fi/faded-in-the-sunlight/","station":"lofi","contexts":["garage","welcome"],"lufs":-17.2,"durationS":178.2},{"id":"fma265836","file":"media/audio/music/holiznacc0_peaceful_drift.55118944.mp3","title":"Peaceful Drift","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/peaceful-drift-lofi-nostalgic-calm/","station":"lofi","contexts":["garage"],"lufs":-17.4,"durationS":128.3},{"id":"fma265847","file":"media/audio/music/holiznacc0_ease_into_night.32448511.mp3","title":"Ease into Night","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ease-into-night-lofi-relax-chill/","station":"lofi","contexts":["garage"],"lufs":-17.9,"durationS":151.8},{"id":"fma268742","file":"media/audio/music/holiznacc0_washed_up.eca2e877.mp3","title":"Washed Up","artist":"HoliznaCC0","album":"OCEAN MEMORY ( Lo-fi Chill )","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/ocean-memory-lo-fi-chill/washed-up/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":234.6},{"id":"fma275832","file":"media/audio/music/holiznacc0_down_time.c1f35243.mp3","title":"Down Time","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/down-time-lofi-peaceful-mp3/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":130.3},{"id":"fma275836","file":"media/audio/music/holiznacc0_ocean_breeze.1c28251e.mp3","title":"Ocean Breeze","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ocean-breeze-lofi-ukulele-peaceful-mp3/","station":"lofi","contexts":["garage","cruise"],"lufs":-16,"durationS":197.6},{"id":"fma164357","file":"media/audio/music/loyalty_freak_music_traveling_in_your_mind.993d471f.mp3","title":"Traveling in your mind","artist":"Loyalty Freak Music","album":"TO CHILL AND STAY AWAKE","licence":"CC0","source":"https://freemusicarchive.org/music/Loyalty_Freak_Music/TO_CHILL_AND_STAY_AWAKE/Loyalty_Freak_Music_-_TO_CHILL_AND_STAY_AWAKE_-_05_Traveling_in_your_mind/","station":"lofi","contexts":["cruise","welcome","garage"],"lufs":-18.2,"durationS":236.6},{"id":"fma171982","file":"media/audio/music/loyalty_freak_music_beach.b048753f.mp3","title":"Beach","artist":"Loyalty Freak Music","album":"MELODIES WITH A BEAT","licence":"CC0","source":"https://freemusicarchive.org/music/Loyalty_Freak_Music/MELODIES_WITH_A_BEAT/Loyalty_Freak_Music_-_MELODIES_WITH_A_BEAT_-_08_Beach/","station":"lofi","contexts":["garage"],"lufs":-17.3,"durationS":161},{"id":"fma279362","file":"media/audio/music/holiznacc0_kodama.566d47aa.mp3","title":"Kodama","artist":"HoliznaCC0","album":"Nature Spirit","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/nature-spirit/kodama/","station":"jazz","contexts":["garage"],"lufs":-18.7,"durationS":150.7},{"id":"fma278622","file":"media/audio/music/ketsa_as_above_so_below.89e379ac.mp3","title":"As Above So Below","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/soul-sighs/as-above-so-below-1/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":233.4},{"id":"fma279012","file":"media/audio/music/ketsa_time_runs_like_the_thames.6ff984d7.mp3","title":"Time Runs Like The Thames","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/vintage-modernity/time-runs-like-the-thames/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":274},{"id":"fmaia_shreveport_stomp","file":"media/audio/music/jelly_roll_morton_shreveport_stomp.e54398f1.mp3","title":"Shreveport Stomp","artist":"Jelly Roll Morton","album":"1924","licence":"Public domain","source":"https://archive.org/details/shreveport-stomp-jelly-roll-morton-1924","station":"jazz","contexts":["garage"],"lufs":-21,"durationS":171},{"id":"fmaia_wolverine_blues","file":"media/audio/music/benson_orchestra_of_chicago_jelly_roll_morton_wolverine_blues.1d938bf6.mp3","title":"Wolverine Blues","artist":"Benson Orchestra of Chicago (Jelly Roll Morton)","album":"1923, Library of Congress National Jukebox","licence":"Public domain","source":"https://archive.org/details/loc-jukebox-67806-wolverine-blues","station":"jazz","contexts":["garage"],"lufs":-17.5,"durationS":184.8},{"id":"fma278664","file":"media/audio/music/tommaso_croce_generic_sloppy_dub.9cc4f5ec.mp3","title":"Generic Sloppy Dub","artist":"Tommaso Croce","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Dilating_Times/backwards/generic-sloppy-dub/","station":"dubambient","contexts":["garage","cruise"],"lufs":-17.4,"durationS":316.7},{"id":"fma278757","file":"media/audio/music/1000_handz_greenery.6b82d1b4.mp3","title":"Greenery","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/greenery/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":209.4},{"id":"fma278845","file":"media/audio/music/guided_levitation_return_to_our_home.763873e2.mp3","title":"Return To Our Home","artist":"Guided Levitation","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/guided-levitation/eternal/return-to-our-home/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":430.2},{"id":"fma279307","file":"media/audio/music/matthew_c_wright_calming_royalty_free_piano_a_season_of_change.1228ba10.mp3","title":"Calming Royalty Free Piano - \"A Season of Change\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/calming-royalty-free-piano-a-season-of-change/","station":"classical","contexts":["garage","welcome"],"lufs":-17.6,"durationS":151},{"id":"fma279308","file":"media/audio/music/matthew_c_wright_gentle_royalty_free_piano_autumn_sunshine.cfc128af.mp3","title":"Gentle Royalty Free Piano - \"Autumn Sunshine\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/gentle-royalty-free-piano-autumn-sunshine/","station":"classical","contexts":["garage","welcome"],"lufs":-18.7,"durationS":186.2},{"id":"fma279304","file":"media/audio/music/matthew_c_wright_gentle_royalty_free_piano_rustling.3ea1a7a8.mp3","title":"Gentle Royalty Free Piano - \"Rustling\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/gentle-royalty-free-piano-rustling/","station":"classical","contexts":["garage","welcome"],"lufs":-17,"durationS":161.1},{"id":"fmaia_goldberg_14","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_13.e46289fd.mp3","title":"Goldberg Variations, BWV 988: Variatio 13","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-17.2,"durationS":254.5},{"id":"fmaia_goldberg_20","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_19.024a83f6.mp3","title":"Goldberg Variations, BWV 988: Variatio 19","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16.2,"durationS":85},{"id":"fmaia_goldberg_25","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_24_canone_a.38d27e77.mp3","title":"Goldberg Variations, BWV 988: Variatio 24, Canone all'Ottava","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16.4,"durationS":165.5},{"id":"fmaia_goldberg_27","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_26.cb2b4f50.mp3","title":"Goldberg Variations, BWV 988: Variatio 26","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16,"durationS":122.8},{"id":"fmaia_goldberg_31","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_aria_da_capo.b65c85c5.mp3","title":"Goldberg Variations, BWV 988: Aria da capo","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-17.2,"durationS":170.1},{"id":"fmaia_goldberg_01","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_aria.8a525c07.mp3","title":"Goldberg Variations, BWV 988: Aria","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-19.6,"durationS":299.5},{"id":"fma278391","file":"media/audio/music/matthew_c_wright_peaceful_royalty_free_guitar_i_m_callin_late.73576f4b.mp3","title":"Peaceful Royalty Free Guitar - \"I'm Callin' Late\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/peaceful-royalty-free-guitar-im-callin-late/","station":"roots","contexts":["garage","cruise"],"lufs":-19.2,"durationS":138.8},{"id":"fma279039","file":"media/audio/music/mr_smith_ranchero.03b7fda8.mp3","title":"Ranchero","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/synchromatic/ranchero/","station":"roots","contexts":["garage","cruise"],"lufs":-16.5,"durationS":114.2},{"id":"fma278388","file":"media/audio/music/matthew_c_wright_calming_royalty_free_guitar_a_cloudy_life.5400048e.mp3","title":"Calming Royalty Free Guitar - \"A Cloudy Life\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/calming-royalty-free-guitar-a-cloudy-life/","station":"roots","contexts":["garage"],"lufs":-19,"durationS":170.8},{"id":"fma237449","file":"media/audio/music/mr_smith_ships.d2277b62.mp3","title":"Ships","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/ships/","station":"roots","contexts":["garage","cruise"],"lufs":-16.6,"durationS":82.1},{"id":"fma248055","file":"media/audio/music/mr_smith_quidi_vidi.94325e9a.mp3","title":"Quidi Vidi","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/quidi-vidi/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":66.9},{"id":"fma248226","file":"media/audio/music/mr_smith_in_the_mist.4ca7d4da.mp3","title":"In the Mist","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/in-the-mist/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":54.7},{"id":"fma256748","file":"media/audio/music/maarten_schellekens_whispers_of_the_glen.a0af8efe.mp3","title":"Whispers of the Glen","artist":"Maarten Schellekens","album":null,"licence":"CC0","source":"https://freemusicarchive.org/music/maarten-schellekens/public-domain-1/whispers-of-the-glen/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":161.6},{"id":"fma273704p1","file":"media/audio/music/daniel_william_lawrence_ghostman_blues_full_album_part_1.cc7cdbdd.mp3","title":"Ghostman Blues, part 1","artist":"Daniel William Lawrence","album":"Ghostman Blues - Full Album (Traditional, Instrumental Blues)","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/ghostman-blues-full-album-traditional-instrumental-blues/ghostman-blues-full-album-traditional-instrumental-blues-album/","station":"blues","contexts":["garage"],"lufs":-16,"durationS":161},{"id":"fma273704p3","file":"media/audio/music/daniel_william_lawrence_ghostman_blues_full_album_part_3.0ee810e4.mp3","title":"Ghostman Blues, part 3","artist":"Daniel William Lawrence","album":"Ghostman Blues - Full Album (Traditional, Instrumental Blues)","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/ghostman-blues-full-album-traditional-instrumental-blues/ghostman-blues-full-album-traditional-instrumental-blues-album/","station":"blues","contexts":["garage"],"lufs":-16.1,"durationS":178.9},{"id":"fma271999p2","file":"media/audio/music/daniel_william_lawrence_a_land_of_corn_and_wine_part_2.1a3e2a6e.mp3","title":"A Land of Corn and Wine, part 2","artist":"Daniel William Lawrence","album":"A Land of Corn and Wine","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/a-land-of-corn-and-wine/a-land-of-corn-and-wine-traditional-instrumental-blues-full-album/","station":"blues","contexts":["garage"],"lufs":-16,"durationS":355.7},{"id":"fma277192","file":"media/audio/music/ketsa_time_falls_like_autumn_leaves.0b326725.mp3","title":"Time falls like Autumn Leaves","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/soul-sighs/time-falls-like-autumn-leaves/","station":"jazz","contexts":["garage","cruise"],"lufs":-16,"durationS":159.7},{"id":"fma279132","file":"media/audio/music/1000_handz_neighbor.194f378e.mp3","title":"Neighbor","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/neighbor/","station":"jazz","contexts":["garage","cruise"],"lufs":-16,"durationS":129.9},{"id":"fma279302","file":"media/audio/music/1000_handz_busted_tape.8ac88609.mp3","title":"Busted Tape","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/busted-tape/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":66},{"id":"fma277908","file":"media/audio/music/pamela_yuen_beloved.95635664.mp3","title":"Beloved","artist":"Pamela Yuen","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/pamela-yuen/ambient-music-1/beloved-1/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":211.7},{"id":"fma233918","file":"media/audio/music/mr_smith_the_newfie.010088ef.mp3","title":"The Newfie","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/the-newfie/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":87.3},{"id":"fma237242","file":"media/audio/music/mr_smith_da_rock.f15eeafe.mp3","title":"Da Rock","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/da-rock/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":119},{"id":"fma237915","file":"media/audio/music/mr_smith_nfld.ba344a97.mp3","title":"NFLD","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/nfld/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":105.5},{"id":"fma246044","file":"media/audio/music/mr_smith_the_newfie_pt_2.6d0e2be2.mp3","title":"The Newfie Pt 2","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/the-newfie-pt-2/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":85.4},{"id":"fma250186","file":"media/audio/music/mr_smith_sun_glitter.0a050709.mp3","title":"Sun Glitter","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/sun-glitter/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":66.5},{"id":"fma252236","file":"media/audio/music/mr_smith_birchy_nap.e91e17e6.mp3","title":"Birchy Nap","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/birchy-nap/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":55.2},{"id":"fma278389","file":"media/audio/music/matthew_c_wright_quiet_royalty_free_guitar_brown_hair_and_chacos.53071383.mp3","title":"Quiet Royalty Free Guitar - \"Brown Hair and Chacos\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/quiet-royalty-free-guitar-brown-hair-and-chacos/","station":"roots","contexts":["garage","cruise"],"lufs":-18.5,"durationS":151},{"id":"fma278390","file":"media/audio/music/matthew_c_wright_slow_royalty_free_guitar_how_about_forever.19ea0bdb.mp3","title":"Slow Royalty Free Guitar - \"How About Forever\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/slow-royalty-free-guitar-how-about-forever/","station":"roots","contexts":["garage","cruise"],"lufs":-20.4,"durationS":189.2},{"id":"fma278392","file":"media/audio/music/matthew_c_wright_relaxing_royalty_free_guitar_just_a_flight_away.b39b38a7.mp3","title":"Relaxing Royalty Free Guitar - \"Just a Flight Away\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/relaxing-royalty-free-guitar-just-a-flight-away/","station":"roots","contexts":["garage","cruise"],"lufs":-17.9,"durationS":124.3},{"id":"fma278394","file":"media/audio/music/matthew_c_wright_peaceful_royalty_free_guitar_montana.ac8ceebf.mp3","title":"Peaceful Royalty Free Guitar - \"Montana\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/peaceful-royalty-free-guitar-montana/","station":"roots","contexts":["garage","cruise"],"lufs":-18.9,"durationS":156},{"id":"fma278395","file":"media/audio/music/matthew_c_wright_soothing_royalty_free_guitar_old_steel.a75dce3f.mp3","title":"Soothing Royalty Free Guitar - \"Old Steel\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/soothing-royalty-free-guitar-old-steel/","station":"roots","contexts":["garage","cruise"],"lufs":-20.6,"durationS":131.9},{"id":"fma278396","file":"media/audio/music/matthew_c_wright_relaxing_royalty_free_guitar_so_proud_of_you.dd50ab59.mp3","title":"Relaxing Royalty Free Guitar - \"So Proud of You\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/relaxing-royalty-free-guitar-so-proud-of-you/","station":"roots","contexts":["garage","cruise"],"lufs":-19.5,"durationS":205.4},{"id":"fma278397","file":"media/audio/music/matthew_c_wright_quiet_royalty_free_guitar_this_here_house.560c1a4a.mp3","title":"Quiet Royalty Free Guitar - \"This Here House\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/quiet-royalty-free-guitar-this-here-house/","station":"roots","contexts":["garage","cruise"],"lufs":-22,"durationS":157},{"id":"fma278398","file":"media/audio/music/matthew_c_wright_calming_royalty_free_guitar_time_to_let_go.c14ebc99.mp3","title":"Calming Royalty Free Guitar - \"Time to Let Go\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/calming-royalty-free-guitar-time-to-let-go/","station":"roots","contexts":["garage","cruise"],"lufs":-20.4,"durationS":178.8},{"id":"fma278399","file":"media/audio/music/matthew_c_wright_simple_royalty_free_guitar_village_on_the_lake.b92784aa.mp3","title":"Simple Royalty Free Guitar - \"Village on the Lake\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/simple-royalty-free-guitar-village-on-the-lake/","station":"roots","contexts":["garage","cruise"],"lufs":-18.9,"durationS":130.3}];window.FLYDIY_AUDIO_MEDIA={"amb.forest.day":["media/audio/sfx/amb_forest_day_288899.157bf96e.mp3"],"amb.forest.night":["media/audio/sfx/amb_forest_night_333221.3df54da1.mp3"],"amb.wind.light":["media/audio/sfx/amb_wind_light_160469.4d45c6a1.mp3"],"amb.wind.clear":["media/audio/sfx/amb_wind_clear_156414.f23315bb.mp3"],"amb.wind.mountain":["media/audio/sfx/amb_wind_mountain_165526.140f3920.mp3"],"amb.wind.storm":["media/audio/sfx/amb_wind_storm_157280.9fdd2a2c.mp3"],"amb.shore.surf":["media/audio/sfx/amb_shore_surf_155641.27350310.mp3"],"amb.shore.rocks":["media/audio/sfx/amb_shore_rocks_155895.6ee71344.mp3"],"amb.lake.near":["media/audio/sfx/amb_lake_near_135046.22d12339.mp3"],"amb.lake.lap":["media/audio/sfx/amb_lake_lap_428088.0018a69a.mp3"],"amb.stream":["media/audio/sfx/amb_stream_264180.4ff25da2.mp3"],"amb.harbour":["media/audio/sfx/amb_harbour_339440.fc5b7cd1.mp3"],"amb.village":["media/audio/sfx/amb_village_435819.20299c23.mp3"],"amb.airfield":["media/audio/sfx/amb_airfield_319102.6b4237cf.mp3"],"amb.hangar":["media/audio/sfx/amb_hangar_427861.f9afe454.mp3"],"amb.rain.roof":["media/audio/sfx/amb_rain_roof_329578.c0aba715.mp3"],"amb.frogs.night":["media/audio/sfx/amb_frogs_night_135561.9aa1f6e9.mp3"],"amb.loons":["media/audio/sfx/amb_loons_39339.7d136ae5.mp3"],"amb.meadow":["media/audio/sfx/amb_meadow_639459.3facef88.mp3"],"bird.eagle":["media/audio/sfx/bird_eagle_381200.1d11590c.mp3","media/audio/sfx/bird_eagle_392212.13114290.mp3","media/audio/sfx/bird_eagle_nps-golden-eagle.ca760fa8.mp3"],"bird.gull":["media/audio/sfx/bird_gull_166710.bb2f19eb.mp3","media/audio/sfx/bird_gull_263786.51e3ecb8.mp3","media/audio/sfx/bird_gull_73497.919ce49c.mp3"],"bird.crow":["media/audio/sfx/bird_crow_182090.1a94cd39.mp3","media/audio/sfx/bird_crow_361470.92582da1.mp3","media/audio/sfx/bird_crow_75162.543a2c22.mp3","media/audio/sfx/bird_crow_nps-raven.8c13e1ca.mp3"],"bird.owl":["media/audio/sfx/bird_owl_465697.2ee834d0.mp3","media/audio/sfx/bird_owl_479588.817cca9b.mp3","media/audio/sfx/bird_owl_558396.fc398755.mp3"],"dog":["media/audio/sfx/dog_160366.86fe02dc.mp3"],"gnd.gravel":["media/audio/sfx/gnd_gravel_251661.0e48f11b.mp3"],"mech.creak":["media/audio/sfx/mech_creak_119468.101f6d88.mp3","media/audio/sfx/mech_creak_238289.6d8b72b3.mp3"],"mech.door":["media/audio/sfx/mech_door_345066.66dbaf6d.mp3"],"mech.switch":["media/audio/sfx/mech_switch_361371.9ced067b.mp3","media/audio/sfx/mech_switch_423957.6b08a0c1.mp3"],"water.drip":["media/audio/sfx/water_drip_166986.f81c294b.mp3"],"ui.click":["media/audio/sfx/ui_click_528561.bdd8b52e.mp3"],"vehicle.pickup":["media/audio/sfx/vehicle_pickup_450227.be208f91.mp3"],"amb.rain.outside":["media/audio/sfx/amb_rain_outside_523391.da71d15a.mp3"],"amb.birds.open":["media/audio/sfx/amb_birds_open_456766.c24bacac.mp3"],"amb.lake.shore":["media/audio/sfx/amb_lake_shore_352356.21fc75ef.mp3"],"amb.sea.open":["media/audio/sfx/amb_sea_open_460061.6c0c2f0e.mp3"],"bird.loon":["media/audio/sfx/bird_loon_39339.3c306d67.mp3","media/audio/sfx/bird_loon_nps-loon.ebce31d5.mp3","media/audio/sfx/bird_loon_nps-loon.c47baae3.mp3"],"tram.bell":["media/audio/sfx/tram_bell_497561.9e7279e8.mp3"],"tram.hum":["media/audio/sfx/tram_hum_442493.2b3fe7d3.mp3"],"boat.idle":["media/audio/sfx/boat_idle_637743.0d3d93e0.mp3"],"animal.bear":["media/audio/sfx/animal_bear_nps-grizzly-vocal.def683e6.mp3","media/audio/sfx/animal_bear_nps-grizzly-vocal.98163160.mp3","media/audio/sfx/animal_bear_nps-grizzly-roar.02f72aba.mp3"],"animal.elk":["media/audio/sfx/animal_elk_nps-elk-bugle-1.10ba252d.mp3","media/audio/sfx/animal_elk_nps-elk-bugle-2.d2390a80.mp3","media/audio/sfx/animal_elk_nps-elk-bugle-2.c7320d85.mp3"],"animal.deer":["media/audio/sfx/animal_deer_351113.97a7d90b.mp3","media/audio/sfx/animal_deer_351113.5b6da753.mp3"],"animal.whale.blow":["media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.58dfd4e5.mp3","media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.d2504229.mp3","media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.7663f71d.mp3"],"animal.orca.blow":["media/audio/sfx/animal_orca_blow_nps-porpoise.b8a0c8fc.mp3","media/audio/sfx/animal_orca_blow_nps-porpoise.5d0de2ec.mp3","media/audio/sfx/animal_orca_blow_nps-porpoise.45872e4e.mp3"],"bird.thrush":["media/audio/sfx/bird_thrush_nps-varied-thrush.603dc854.mp3","media/audio/sfx/bird_thrush_nps-varied-thrush.dc4d4664.mp3","media/audio/sfx/bird_thrush_nps-varied-thrush.dba365b7.mp3"],"mill.stamp":["media/audio/sfx/mill_stamp_322871.33f9ef7a.mp3"]};window.FLYDIY_VOICE={"voice":{"name":"norman","id":"en_US-norman-medium","who":"male, US, low and even","role":"Norman, the host","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/norman/medium","dataset":"LibriVox readings by one reader, ~15.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (1200 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"voices":{"norman":{"name":"norman","id":"en_US-norman-medium","who":"male, US, low and even","role":"Norman, the host","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/norman/medium","dataset":"LibriVox readings by one reader, ~15.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (1200 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"john":{"name":"john","id":"en_US-john-medium","who":"male, US","role":"Chief Walt Brennan (the interview)","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/john/medium","dataset":"LibriVox readings by one reader, ~12.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"fine-tuned (600 epochs) from en_US-kristin-medium, itself trained from scratch on public-domain LibriVox","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"kristin":{"name":"kristin","id":"en_US-kristin-medium","who":"female, US","role":"Officer Dana Hale (recorded messages)","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/kristin/medium","dataset":"LibriVox readings by one reader, ~11.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (2000 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"libritts":{"name":"libritts","id":"en_US-libritts-high","who":"US, 904 speakers (LibriTTS)","role":"the residents who phone in","quality":"high","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/libritts/high","dataset":"LibriTTS train-clean-360 (Zen et al. 2019; from LibriSpeech, from LibriVox)","datasetLicence":"CC BY 4.0","datasetUrl":"http://www.openslr.org/60/","lineage":"trained from scratch on train-clean-360","credit":"LibriTTS corpus by Heiga Zen et al. (Google), CC BY 4.0, http://www.openslr.org/60/","render":{"lufs":-20,"kbps":48,"takes":"whole"}}},"script":{"file":"media/audio/voice/radio_script.96bc74e6.json","items":352,"seconds":2085.9,"bytes":12743609}}</script>
 <script type="text/x-flydiy" src="src/models/pa18_model.js?v=d854feec"></script>
 <script type="text/x-flydiy" src="src/models/c172_model.js?v=52c3ced6"></script>
 <script type="text/x-flydiy" src="src/models/d112_model.js?v=3678040d"></script>
@@ -160967,6 +160989,798 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
 })();
 </script>
 <script type="text/x-flydiy">
+// dt_core.js - THE DRAFTING TABLE'S PURE HALF: views, the parted outline, the key measurements, the comparison.
+// No THREE, no DOM, no garage: arrays in, numbers out. The page, its worker and the node CLI all run this same file.
+// Design: tools/DRAFTING_TABLE.md.
+//
+// FRAMES
+//   table frame (metres): a = aft of the spinner's tip, h = above the thrust line, s = to starboard
+//   view frame (metres):  side  X = a, Y = h      top  X = a, Y = s      front  X = s, Y = h
+//   sheet pixels:         the blueprint image as loaded, x right, y down
+// A VIEW on the sheet maps view metres to sheet pixels: px = o + R(rot) . diag(k, -k) . (X, Y)
+//   o = the sheet pixel of the view's origin (the spinner's tip; for the front view, the hub), k = pixels a metre,
+//   rot = the drawing's own turn of that view, degrees (quarter turns exact; any other angle also tilts the view about
+//   its pivot `rotAt`: tiltOf below), flip = mirror across the view's X axis, ky = the sheet's vertical px / m (absent = k).
+(function (root) {
+  'use strict';
+  const VIEWS = ['side', 'top', 'front'];
+  // PRIORITY when two parts meet at a pixel edge: the line belongs to the higher (glass and seams over skin)
+  const PARTS = ['none', 'body', 'glass', 'pillar', 'waist', 'wing', 'strut', 'fin', 'stab', 'cowl', 'engine',
+    'gear', 'float', 'other', 'screen', 'inside'];
+  const PID = {}; PARTS.forEach((p, i) => { PID[p] = i; });
+  const COLOURS = { body: '#1f6feb', glass: '#e8590c', pillar: '#7048e8', waist: '#7048e8', wing: '#0ca678',
+    strut: '#0ca678', fin: '#d6336c', stab: '#d6336c', cowl: '#f59f00', engine: '#f59f00', gear: '#495057',
+    float: '#1098ad', other: '#868e96', screen: '#e8590c', inside: '#ff00ff' };
+  // which parts make up "the fuselage" for profiles
+  const FUSE = new Set([PID.body, PID.glass, PID.pillar, PID.waist, PID.cowl, PID.screen]);
+
+  // ---- view mapping -------------------------------------------------------------------------------------------
+  function proj(view, a, h, s) {         // table frame -> view metres, plus depth (bigger = nearer the eye)
+    if (view === 'side') return [a, h, s];          // seen from starboard
+    if (view === 'top') return [a, s, h];           // seen from above
+    return [s, h, -a];                               // front: seen from ahead
+  }
+  function rotM(rot, flip) {
+    const r = ((Math.round((rot || 0) / 90) * 90) % 360 + 360) % 360;     // the QUARTER part of the turn, exact
+    const c = Math.round(Math.cos(r * Math.PI / 180)), sn = Math.round(Math.sin(r * Math.PI / 180));
+    const f = flip ? -1 : 1;
+    // screen: X right, Y up -> pixels y down; then the drawing's turn (clockwise on screen)
+    return [c, -sn * f, sn, c * f];   // applied to (X, -Y)
+  }
+  // THE FREE TILT (15 Nov, FLAGSHIP's Cessna fit: a brochure's side view is drawn 4.8 deg off, along its 26'11" line):
+  // `rot` is any angle in degrees. Its nearest quarter turn is rotM's (exact); the rest, the tilt (within +-45 deg),
+  // turns the view about its PIVOT, clockwise on the sheet like rot. The pivot: `rotAt` absent = the view's origin
+  // (ox, oy); `rotAt: [px, py]` a sheet pixel; `rotAt: { mark: 'name', at: [px, py] }` a named mark (setTilt copies the
+  // mark's pixel into `at`, so every runner - the page's worker included - maps a view from the view alone). With a pivot
+  // off the origin, (ox, oy) is where the origin sits BEFORE the tilt. The tilt acts in the drawing's own metres, inside
+  // the sheet's two scales: p = P + K . Rf . K^-1 . (p0 - P), K = diag(k, ky), p0 the untilted pixel.
+  function tiltOf(V) {
+    const t = (V.rot || 0) - Math.round((V.rot || 0) / 90) * 90;
+    if (Math.abs(t) < 1e-12) return null;
+    const P = V.rotAt == null ? [V.ox, V.oy] : Array.isArray(V.rotAt) ? V.rotAt : V.rotAt.at;
+    if (!P || !isFinite(P[0]) || !isFinite(P[1])) throw new Error('view rotAt ' + JSON.stringify(V.rotAt) + ' has no pixel: DT_CORE.setTilt(ref, view, deg, mark) places it');
+    return { c: Math.cos(t * Math.PI / 180), s: Math.sin(t * Math.PI / 180), P, k: V.k, ky: V.ky || V.k };
+  }
+  // THE SHEET'S OWN TWO SCALES (13 Nov, the Skymaster): a scanned or resized sheet is often stretched one way - the 337's
+  // reads 100.3 px/m across (29 ft 10 in) and 97.4 down (9 ft 4 in), and its top view, length running DOWN the page,
+  // came out 3-6 % short. `k` is the sheet's horizontal pixels per metre, `ky` its vertical (absent = k, as before):
+  // both act on the SHEET's axes, after the drawing's turn
+  function toPx(V, X, Y) {
+    const M = rotM(V.rot, V.flip), k = V.k, ky = V.ky || V.k, x = X, y = -Y;
+    const p = [V.ox + k * (M[0] * x + M[1] * y), V.oy + ky * (M[2] * x + M[3] * y)];
+    const T = tiltOf(V); if (!T) return p;
+    const u = (p[0] - T.P[0]) / T.k, w = (p[1] - T.P[1]) / T.ky;
+    return [T.P[0] + T.k * (T.c * u - T.s * w), T.P[1] + T.ky * (T.s * u + T.c * w)];
+  }
+  function fromPx(V, px, py) {
+    const T = tiltOf(V);
+    if (T) { const u = (px - T.P[0]) / T.k, w = (py - T.P[1]) / T.ky;
+      px = T.P[0] + T.k * (T.c * u + T.s * w); py = T.P[1] + T.ky * (-T.s * u + T.c * w); }
+    const M = rotM(V.rot, V.flip), dx = (px - V.ox) / V.k, dy = (py - V.oy) / (V.ky || V.k);
+    const det = M[0] * M[3] - M[1] * M[2];
+    const x = (M[3] * dx - M[1] * dy) / det, y = (-M[2] * dx + M[0] * dy) / det;
+    return [x, -y];
+  }
+  // a view's turn set to `deg` about a named mark (its first point) or, with no mark, about the view's origin: the
+  // mark's metres before and after are the same sheet point (the drawing turns round it)
+  function setTilt(ref, view, deg, mark) {
+    const V = ref.views[view];
+    if (!mark) { V.rot = deg; delete V.rotAt; return V; }
+    const m = ref.marks && ref.marks[mark];
+    if (!m || !m.pts || !m.pts.length) throw new Error('setTilt: no mark ' + mark);
+    const at = [m.pts[0][0], m.pts[0][1]], mm = fromPx(V, at[0], at[1]);
+    V.rot = deg; V.rotAt = { mark, at };
+    // the untilted origin re-placed so the mark's metres land on its pixel before the tilt (the tilt then keeps it there)
+    const q = toPx(Object.assign({}, V, { rotAt: undefined, rot: Math.round(deg / 90) * 90 }), mm[0], mm[1]);
+    V.ox += at[0] - q[0]; V.oy += at[1] - q[1];
+    return V;
+  }
+  // the view's origin put ON a sheet pixel (the page's "place the origin" click): with a tilt about a pivot off the
+  // origin, (ox, oy) is the untilted place, so the click is turned back first
+  function placeOrigin(V, px, py) {
+    const T = tiltOf(V);
+    if (!T || V.rotAt == null) { V.ox = px; V.oy = py; return V; }
+    const u = (px - T.P[0]) / T.k, w = (py - T.P[1]) / T.ky;
+    V.ox = T.P[0] + T.k * (T.c * u + T.s * w); V.oy = T.P[1] + T.ky * (-T.s * u + T.c * w);
+    return V;
+  }
+
+  // ---- the raster: the plane's parts drawn into a view's pixel grid, front-most part a pixel ------------------
+  // V: the view (ox, oy, k, rot, flip); W x H the grid; x0, y0 the grid's top-left in sheet pixels
+  function raster(view, tris, parts, V, W, H, x0, y0, zOut) {
+    x0 = x0 || 0; y0 = y0 || 0;
+    const id = new Uint8Array(W * H), zb = zOut || new Float32Array(W * H).fill(-1e9);
+    const nT = parts.length, P = new Float32Array(9);
+    for (let t = 0; t < nT; t++) {
+      for (let e = 0; e < 3; e++) {
+        const o = t * 9 + e * 3;
+        const q = proj(view, tris[o], tris[o + 1], tris[o + 2]);
+        const p = toPx(V, q[0], q[1]);
+        P[e * 3] = p[0] - x0; P[e * 3 + 1] = p[1] - y0; P[e * 3 + 2] = q[2];
+      }
+      fillTri(P, parts[t], id, zb, W, H);
+    }
+    return id;
+  }
+  function fillTri(P, pid, id, zb, W, H) {
+    const ax = P[0], ay = P[1], bx = P[3], by = P[4], cx = P[6], cy = P[7];
+    const area = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+    if (Math.abs(area) < 1e-9) {          // edge-on: still a line on the drawing (a thin strut, a fin seen ahead)
+      drawSeg(ax, ay, bx, by, P[2], P[5], pid, id, zb, W, H);
+      drawSeg(bx, by, cx, cy, P[5], P[8], pid, id, zb, W, H);
+      return;
+    }
+    let minX = Math.max(0, Math.floor(Math.min(ax, bx, cx))), maxX = Math.min(W - 1, Math.ceil(Math.max(ax, bx, cx)));
+    let minY = Math.max(0, Math.floor(Math.min(ay, by, cy))), maxY = Math.min(H - 1, Math.ceil(Math.max(ay, by, cy)));
+    if (minX > maxX || minY > maxY) return;
+    // tiny triangles (smaller than a pixel): one sample at their centre, so thin parts never vanish
+    if (maxX - minX <= 1 && maxY - minY <= 1) {
+      const x = Math.round((ax + bx + cx) / 3), y = Math.round((ay + by + cy) / 3);
+      if (x >= 0 && y >= 0 && x < W && y < H) { const z = (P[2] + P[5] + P[8]) / 3, i = y * W + x; if (z > zb[i]) { zb[i] = z; id[i] = pid; } }
+      return;
+    }
+    const inv = 1 / area;
+    for (let y = minY; y <= maxY; y++) {
+      const py = y + 0.5;
+      for (let x = minX; x <= maxX; x++) {
+        const px = x + 0.5;
+        const w0 = ((bx - px) * (cy - py) - (by - py) * (cx - px)) * inv;
+        const w1 = ((cx - px) * (ay - py) - (cy - py) * (ax - px)) * inv;
+        const w2 = 1 - w0 - w1;
+        if (w0 < -1e-6 || w1 < -1e-6 || w2 < -1e-6) continue;
+        const z = w0 * P[2] + w1 * P[5] + w2 * P[8], i = y * W + x;
+        if (z > zb[i]) { zb[i] = z; id[i] = pid; }
+      }
+    }
+  }
+  function drawSeg(ax, ay, bx, by, za, zb0, pid, id, zb, W, H) {
+    const n = Math.ceil(Math.max(Math.abs(bx - ax), Math.abs(by - ay))) + 1;
+    for (let i = 0; i <= n; i++) {
+      const t = i / n, x = Math.floor(ax + (bx - ax) * t), y = Math.floor(ay + (by - ay) * t);
+      if (x < 0 || y < 0 || x >= W || y >= H) continue;
+      const z = za + (zb0 - za) * t, k = y * W + x;
+      if (z > zb[k]) { zb[k] = z; id[k] = pid; }
+    }
+  }
+  // the outline: every pixel whose right or lower neighbour is another part (or empty) carries the line of the
+  // higher-priority of the two (an edge against the empty sheet is the part's own)
+  function edges(id, W, H) {
+    const out = new Uint8Array(W * H);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const i = y * W + x, a = id[i];
+      const r = x + 1 < W ? id[i + 1] : 0, d = y + 1 < H ? id[i + W] : 0;
+      const l = x > 0 ? id[i - 1] : 0, u = y > 0 ? id[i - W] : 0;
+      if (a && (a !== r || a !== d || a !== l || a !== u)) {
+        const other = a !== r ? r : a !== d ? d : a !== l ? l : u;
+        out[i] = other && other > a ? other : a;
+      }
+    }
+    return out;
+  }
+
+  // ---- slices: the precise measurements, off the triangles -----------------------------------------------------
+  // the triangles of a part set cut by the plane axis = value: the [min, max] of each other axis over the cut
+  // axis: 0 a, 1 h, 2 s
+  function slice(tris, parts, set, axis, value) {
+    const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; let n = 0;
+    const nT = parts.length;
+    for (let t = 0; t < nT; t++) {
+      if (!set.has(parts[t])) continue;
+      const o = t * 9;
+      for (let e = 0; e < 3; e++) {
+        const p = o + e * 3, q = o + ((e + 1) % 3) * 3;
+        const va = tris[p + axis] - value, vb = tris[q + axis] - value;
+        if ((va < 0 && vb < 0) || (va > 0 && vb > 0)) continue;
+        const f = va === vb ? 0 : va / (va - vb);
+        for (let k = 0; k < 3; k++) {
+          const c = tris[p + k] + (tris[q + k] - tris[p + k]) * f;
+          if (c < lo[k]) lo[k] = c; if (c > hi[k]) hi[k] = c;
+        }
+        n++;
+      }
+    }
+    return n ? { lo, hi } : null;
+  }
+  function extent(tris, parts, set, filt) {
+    const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; let n = 0;
+    for (let t = 0; t < parts.length; t++) {
+      if (!set.has(parts[t])) continue;
+      for (let e = 0; e < 3; e++) {
+        const o = t * 9 + e * 3, a = tris[o], h = tris[o + 1], s = tris[o + 2];
+        if (filt && !filt(a, h, s)) continue;
+        if (a < lo[0]) lo[0] = a; if (a > hi[0]) hi[0] = a;
+        if (h < lo[1]) lo[1] = h; if (h > hi[1]) hi[1] = h;
+        if (s < lo[2]) lo[2] = s; if (s > hi[2]) hi[2] = s;
+        n++;
+      }
+    }
+    return n ? { lo, hi } : null;
+  }
+  // connected components of one part in a raster: their boxes in pixels
+  function components(id, W, H, pid, minPx) {
+    const seen = new Uint8Array(W * H), out = [], st = [];
+    for (let i = 0; i < W * H; i++) {
+      if (id[i] !== pid || seen[i]) continue;
+      let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1, n = 0; st.length = 0; st.push(i); seen[i] = 1;
+      while (st.length) {
+        const j = st.pop(), x = j % W, y = (j - x) / W; n++;
+        if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+        for (const k of [j - 1, j + 1, j - W, j + W]) {
+          if (k < 0 || k >= W * H || seen[k] || id[k] !== pid) continue;
+          if ((k === j - 1 && x === 0) || (k === j + 1 && x === W - 1)) continue;
+          seen[k] = 1; st.push(k);
+        }
+      }
+      if (n >= (minPx || 1)) out.push({ x0, y0, x1, y1, n });
+    }
+    return out;
+  }
+
+  // ---- LINES: the drawing's outline traced densely (the user, 11 Nov: "you miss real big trends ... not enough
+  // reference points") -------------------------------------------------------------------------------------------
+  // trace(ink, W, H, x0, y0, x1, opts): follow a dark line on the sheet from (x0, y0) column by column to x1. At each
+  // column the ink run nearest the line's predicted height (its own slope, from the last points) is taken, within
+  // `jump` px; a gap (a crossing leg, a strut's shadow, a broken line) is bridged by the prediction for up to `gap`
+  // columns. ink: Uint8Array W x H, 1 = ink. Returns [[x, y], ...] every `step` columns (sheet pixels, y the run's centre).
+  function trace(ink, W, H, x0, y0, x1, opts) {
+    opts = opts || {};
+    if (opts.vertical) {            // a line that runs up the sheet (a fin's edge): trace the transposed sheet, x1 = the end ROW
+      const T = new Uint8Array(W * H);
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) T[x * H + y] = ink[y * W + x];
+      return trace(T, H, W, y0, x0, x1, Object.assign({}, opts, { vertical: false })).map(p => [p[1], p[0]]);
+    }
+    const jump = opts.jump || 3, gap = opts.gap || 12, step = opts.step || 1, dir = x1 >= x0 ? 1 : -1;
+    const pts = [[x0, y0]];
+    let y = y0, slope = 0, miss = 0, last = [x0, y0];
+    const hist = [[x0, y0]];
+    for (let x = x0 + dir; dir > 0 ? x <= x1 : x >= x1; x += dir) {
+      const pred = y + slope * dir;
+      let best = null, bd = 1e9;
+      for (let yy = Math.max(0, Math.floor(pred - jump - 1)); yy <= Math.min(H - 1, Math.ceil(pred + jump + 1)); yy++) {
+        if (!ink[yy * W + x]) continue;
+        let a = yy, b = yy; while (a > 0 && ink[(a - 1) * W + x]) a--; while (b < H - 1 && ink[(b + 1) * W + x]) b++;
+        if (b - a > (opts.maxRun || 6)) continue;             // a vertical stroke (a leg, a frame line) is not our line
+        const c = (a + b) / 2, d = Math.abs(c - pred);
+        if (d < bd && d <= jump) { bd = d; best = c; }
+      }
+      if (best == null) { if (++miss > gap) break; y = pred; continue; }
+      miss = 0; y = best; hist.push([x, y]);
+      if (hist.length > 8) hist.shift();
+      if (hist.length >= 4) { const a = hist[0], b = hist[hist.length - 1]; slope = (b[1] - a[1]) / Math.abs(b[0] - a[0]); }
+      if (Math.abs(x - last[0]) >= step) { pts.push([x, +y.toFixed(1)]); last = [x, y]; }
+    }
+    return pts;
+  }
+  // our outline along a reference line: the fuselage (or a named part set) sliced at each point's station, its top or
+  // bottom (side view), its half-width (top view); the line's points in view metres beside ours
+  function lineCompare(ref, line, B) {
+    const V = ref.views && ref.views[line.view]; if (!V) return null;
+    const set = new Set((line.parts || ['body', 'glass', 'screen', 'pillar', 'waist', 'cowl']).map(p => PID[p]));
+    // the line's own axes: along = the axis it runs along (where we slice), read = the axis compared; in the view's
+    // metres: side X = a, Y = h; top X = a, Y = s; front X = s, Y = h. Defaults: a fuselage line runs along a (side:
+    // reads h, its top or bottom; top: reads the half-width)
+    const AX = { a: 0, h: 1, s: 2 };
+    const viewAx = line.view === 'side' ? ['a', 'h'] : line.view === 'top' ? ['a', 's'] : ['s', 'h'];
+    const along = line.along || 'a', read = line.read || (line.view === 'top' ? 's' : 'h');
+    const lo = line.edge === 'bottom' || line.edge === 'lo';
+    const out = [];
+    for (const q of line.pts) {
+      const p = fromPx(V, q[0], q[1]), coord = { [viewAx[0]]: p[0], [viewAx[1]]: p[1] };
+      const c = slice(B.tris, B.parts, set, AX[along], coord[along]);
+      let o = null;
+      if (c) o = read === 's' && !line.signed ? Math.max(c.hi[2], -c.lo[2]) : lo ? c.lo[AX[read]] : c.hi[AX[read]];
+      const r = read === 's' && !line.signed ? Math.abs(coord.s) : coord[read];
+      out.push({ a: coord[along], ref: r, ours: o });
+    }
+    return out;
+  }
+  // a line's rows for the table: per named stretch (line.spans [[a0, a1, name], ...]) the mean offset (ours - ref), the
+  // worst point, and the SLOPE difference (the trend: a nose that falls where the drawing's rises reads here first)
+  function lineRows(ref, B) {
+    const rows = [];
+    for (const L of (ref.lines || [])) {
+      const P = lineCompare(ref, L, B); if (!P) continue;
+      for (const [a0, a1, name] of (L.spans || [[-1e9, 1e9, 'all']])) {
+        const q = P.filter(p => p.a >= a0 && p.a <= a1 && p.ours != null);
+        if (q.length < 2) continue;
+        const d = q.map(p => p.ours - p.ref), mean = d.reduce((x, y) => x + y, 0) / d.length;
+        const worst = d.reduce((x, y) => Math.abs(y) > Math.abs(x) ? y : x, 0);
+        const fit = arr => { const n = arr.length, mx = arr.reduce((s, p) => s + p[0], 0) / n, my = arr.reduce((s, p) => s + p[1], 0) / n;
+          let sxx = 0, sxy = 0; for (const p of arr) { sxx += (p[0] - mx) ** 2; sxy += (p[0] - mx) * (p[1] - my); } return sxx ? sxy / sxx : 0; };
+        const sOurs = fit(q.map(p => [p.a, p.ours])), sRef = fit(q.map(p => [p.a, p.ref]));
+        const tol = L.tol || 0.02, ang = (Math.atan(sOurs) - Math.atan(sRef)) * 180 / Math.PI;
+        rows.push({ id: 'line.' + L.id + '.' + name + '.offset', label: L.id + ', ' + name + ': mean offset', unit: 'm', ours: mean, ref: 0, src: 'line', diff: mean, tol, ok: Math.abs(mean) <= tol });
+        rows.push({ id: 'line.' + L.id + '.' + name + '.worst', label: L.id + ', ' + name + ': worst point', unit: 'm', ours: worst, ref: 0, src: 'line', diff: worst, tol: 2 * tol, ok: Math.abs(worst) <= 2 * tol });
+        // STRAIGHTNESS: the largest departure from the stretch's own chord, ours against the drawing's (a curved fin edge
+        // where the drawing is ruled straight); KINK: the sharpest turn between neighbouring 15 cm runs (a bump where a
+        // fitting meets the skin; the user: "aim for continuous lines and shapes wherever possible")
+        const dev = arr => { const a = arr[0], b = arr[arr.length - 1], k = (b[1] - a[1]) / ((b[0] - a[0]) || 1e-9);
+          return arr.reduce((m, p) => Math.max(m, Math.abs(p[1] - (a[1] + k * (p[0] - a[0])))), 0); };
+        const kink = arr => { let m = 0; const run = 0.15;
+          for (let i = 0; i < arr.length; i++) {
+            const j = arr.findIndex(p => p[0] >= arr[i][0] + run), l = arr.findIndex(p => p[0] >= arr[i][0] + 2 * run);
+            if (j < 0 || l < 0) break;
+            const s1 = Math.atan2(arr[j][1] - arr[i][1], arr[j][0] - arr[i][0]), s2 = Math.atan2(arr[l][1] - arr[j][1], arr[l][0] - arr[j][0]);
+            m = Math.max(m, Math.abs(s2 - s1) * 180 / Math.PI);
+          }
+          return m; };
+        const qo = q.map(p => [p.a, p.ours]), qr = q.map(p => [p.a, p.ref]);
+        const dO = dev(qo), dR = dev(qr), kO = kink(qo), kR = kink(qr);
+        rows.push({ id: 'line.' + L.id + '.' + name + '.straight', label: L.id + ', ' + name + ': bow (ours vs drawing)', unit: 'm', ours: dO, ref: dR, src: 'line', diff: dO - dR, tol, ok: Math.abs(dO - dR) <= tol });
+        rows.push({ id: 'line.' + L.id + '.' + name + '.kink', label: L.id + ', ' + name + ': sharpest turn', unit: 'deg', ours: kO, ref: kR, src: 'line', diff: kO - kR, tol: L.kinkTol || 6, ok: kO - kR <= (L.kinkTol || 6) });
+        rows.push({ id: 'line.' + L.id + '.' + name + '.slope', label: L.id + ', ' + name + ': slope', unit: 'deg', ours: Math.atan(sOurs) * 180 / Math.PI, ref: Math.atan(sRef) * 180 / Math.PI, src: 'line', diff: ang, tol: L.slopeTol || 1, ok: Math.abs(ang) <= (L.slopeTol || 1) });
+      }
+    }
+    return rows;
+  }
+
+  // ---- OUR key measurements (the plane as the generator built it) ------------------------------------------------
+  // stations: the table's own list of profile stations (metres aft of the tip), from the reference's marks
+  function measure(B, opts) {
+    opts = opts || {};
+    const T = B.tris, Pt = B.parts, S = n => new Set(n.map(x => PID[x]));
+    const all = extent(T, Pt, S(PARTS.slice(1)));
+    const M = {};
+    const put = (k, v) => { if (v != null && isFinite(v)) M[k] = +v.toFixed(4); };
+    if (!all) return M;
+    put('length', all.hi[0] - all.lo[0]);
+    const wingE = extent(T, Pt, S(['wing']));
+    if (wingE) {
+      put('span', wingE.hi[2] - wingE.lo[2]);
+      const body = extent(T, Pt, FUSE);
+      const sRoot = body ? body.hi[2] + 0.15 : 1;            // just outboard of the body
+      const r = slice(T, Pt, S(['wing']), 2, sRoot);
+      if (r) { put('wing.le', r.lo[0]); put('wing.te', r.hi[0]); put('wing.chord', r.hi[0] - r.lo[0]); put('wing.top', r.hi[1]); put('wing.bottom', r.lo[1]); }
+      const sTip = wingE.hi[2] - 0.4;
+      const t = slice(T, Pt, S(['wing']), 2, sTip);
+      if (t) { put('wing.tip.le', t.lo[0]); put('wing.tip.te', t.hi[0]); put('wing.tip.top', t.hi[1]); }
+      if (r && t) put('wing.dihedral', Math.atan2(t.hi[1] - r.hi[1], sTip - sRoot) * 180 / Math.PI);
+    }
+    // the body sheet starts at the FIREWALL (the cowl is its own layer): its front is the cowl's back edge; the cowl's
+    // front is the body's front face (the spinner sits ahead of it)
+    const body = extent(T, Pt, S(['body', 'glass', 'pillar', 'waist', 'screen']));
+    if (body) { put('cowl.back', body.lo[0]); put('tailpost', body.hi[0]); put('body.halfw', body.hi[2]); }
+    const fin = extent(T, Pt, S(['fin']));
+    if (fin) { put('fin.top', fin.hi[1]); put('fin.te', fin.hi[0]); put('fin.le', fin.lo[0]); }
+    const stab = extent(T, Pt, S(['stab']));
+    if (stab) {
+      put('stab.span', stab.hi[2] - stab.lo[2]);
+      const r = slice(T, Pt, S(['stab']), 2, Math.min(1.0, stab.hi[2] * 0.4));   // the stab's chord 40 % out (clear of the fin)
+      if (r) { put('stab.le', r.lo[0]); put('stab.te', r.hi[0]); }
+    }
+    // the propeller: twice the farthest engine point from the thrust line, in the prop's plane (the first 30 cm aft
+    // of the tip) - a box would read a three-blade disc 13 % small
+    let rMax = 0;
+    for (let t = 0; t < Pt.length; t++) {
+      if (Pt[t] !== PID.engine) continue;
+      for (let e = 0; e < 3; e++) { const o = t * 9 + e * 3; if (T[o] > 0.3) continue; const r = Math.hypot(T[o + 1], T[o + 2]); if (r > rMax) rMax = r; }
+    }
+    if (rMax) put('prop.dia', 2 * rMax);
+    const cowl = extent(T, Pt, S(['cowl']));
+    if (cowl) put('body.front', cowl.lo[0]);
+    // the wheels: the MAINS are the gear off the centreline (a side's tyre, starboard), the third wheel the gear ON it -
+    // a tail wheel when it is aft of the mains, a nose wheel when ahead (13 Nov, the Skymaster: the fore / aft halves
+    // of the body read a tricycle's nose wheel as the mains and its mains as a tail wheel)
+    const gear = extent(T, Pt, S(['gear']));
+    if (gear && body) {
+      const SIDE = 0.2, ON = 0.1;
+      const fore = extent(T, Pt, S(['gear']), (a, h, s) => s > SIDE);
+      let ac = null;
+      if (fore) {
+        const tyre = extent(T, Pt, S(['gear']), (a, h, s) => s > SIDE && h < fore.lo[1] + 0.12);
+        if (tyre) {
+          ac = (tyre.lo[0] + tyre.hi[0]) / 2;
+          put('wheel.a', ac); put('wheel.bottom', fore.lo[1]);
+          // the tyre's diameter from its chord a little above the ground (the legs above it never reach that low):
+          // a circle's chord c at height y from its bottom gives D = c^2 / (4 y) + y
+          const y = 0.06, ch = extent(T, Pt, S(['gear']), (a, h, s) => s > SIDE && h < fore.lo[1] + y);
+          if (ch) { const c = ch.hi[0] - ch.lo[0]; put('wheel.dia', c * c / (4 * y) + y); }
+          put('track', 2 * (tyre.lo[2] + tyre.hi[2]) / 2);
+        }
+      }
+      const third = extent(T, Pt, S(['gear']), (a, h, s) => Math.abs(s) < ON);
+      if (third) {
+        const low = extent(T, Pt, S(['gear']), (a, h, s) => Math.abs(s) < ON && h < third.lo[1] + 0.12);
+        const at = low ? (low.lo[0] + low.hi[0]) / 2 : (third.lo[0] + third.hi[0]) / 2;
+        if (ac == null || at > ac) { put('tailwheel.a', at); put('tailwheel.bottom', third.lo[1]); }
+        else { put('nosewheel.a', at); put('nosewheel.bottom', third.lo[1]); }
+      }
+    }
+    put('height', all.hi[1] - all.lo[1]);
+    // PROBES: a point marked on the drawing's OUTLINE is compared with ours at the same height (or station): the part
+    // sliced there, its fore (lo) or aft (hi) edge - the general way to match an edge the rows have no number for
+    for (const pr of (opts.probes || [])) {
+      const axis = pr.at === 'h' ? 1 : pr.at === 's' ? 2 : 0, read = pr.read === 'h' ? 1 : pr.read === 's' ? 2 : 0;
+      const c = slice(T, Pt, S(pr.parts), axis, pr.value);
+      if (c) put(pr.id, pr.edge === 'lo' ? c.lo[read] : c.hi[read]);
+    }
+    // the fuselage profile at the reference's stations
+    for (const st of (opts.stations || [])) {
+      const c = slice(T, Pt, FUSE, 0, st);
+      if (!c) continue;
+      put('profile.' + st.toFixed(2) + '.top', c.hi[1]); put('profile.' + st.toFixed(2) + '.bottom', c.lo[1]);
+      put('profile.' + st.toFixed(2) + '.halfw', Math.max(c.hi[2], -c.lo[2]));
+    }
+    return M;
+  }
+  // a window's SHAPE in two numbers: how full the top and the bottom quarters of its box are (a window rounded at the
+  // top reads tf < bf; the user, 11 Nov: "your windows are ... upside down in shape")
+  function shapeFill(inside, x0, y0, x1, y1) {
+    const h = y1 - y0 + 1, q = Math.max(1, Math.round(h / 4));
+    const frac = (ya, yb) => { let n = 0, t = 0; for (let y = ya; y <= yb; y++) for (let x = x0; x <= x1; x++) { t++; if (inside(x, y)) n++; } return t ? n / t : 0; };
+    return { tf: +frac(y0, y0 + q - 1).toFixed(3), bf: +frac(y1 - q + 1, y1).toFixed(3) };
+  }
+  // FOLDS: the fuselage's skin seen from the side, alone, at 2 cm: neighbouring skin pixels whose depth jumps by more
+  // than `jump` mean the skin folds in on itself or opens (a frame pulled through its neighbours: the PC-6's door-post
+  // bottom raised 0.4 m left the belly line straight and a dent inside it - a slice of the outline cannot see that).
+  // Returns the folds' total length (metres along the body) and where the worst one sits.
+  function folds(B, jump) {
+    jump = jump || 0.2;
+    const keep = new Set([PID.body, PID.pillar, PID.waist, PID.glass, PID.screen]);
+    const idx = []; for (let t = 0; t < B.parts.length; t++) if (keep.has(B.parts[t])) idx.push(t);
+    const T2 = new Float32Array(idx.length * 9), P2 = new Uint8Array(idx.length);
+    idx.forEach((t, i) => { T2.set(B.tris.subarray(t * 9, t * 9 + 9), i * 9); P2[i] = B.parts[t]; });
+    const all = extent(T2, P2, keep); if (!all) return { len: 0 };
+    const res = 50, V = { ox: -all.lo[0] * res + 2, oy: all.hi[1] * res + 2, k: res, rot: 0 };
+    const W = Math.ceil((all.hi[0] - all.lo[0]) * res) + 4, H = Math.ceil((all.hi[1] - all.lo[1]) * res) + 4;
+    const zb = new Float32Array(W * H).fill(-1e9), id = raster('side', T2, P2, V, W, H, 0, 0, zb);
+    const cols = new Uint8Array(W); let worst = null, wd = 0;
+    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+      const i = y * W + x; if (!id[i]) continue;
+      for (const j of [i + 1, i + W]) {
+        if (!id[j]) continue;
+        // a jump only counts INSIDE the silhouette: both neighbours' own neighbours are skin too (the outline's edge,
+        // where the far side shows past a curve, is not a fold)
+        if (!id[j + 1] || !id[j - 1] || !id[j + W] || !id[j - W] || !id[i - 1] || !id[i - W]) continue;
+        const d = Math.abs(zb[i] - zb[j]);
+        if (d > jump) { cols[x] = 1; if (d > wd) { wd = d; worst = fromPx(V, x, y); } }
+      }
+    }
+    let n = 0; for (let x = 0; x < W; x++) n += cols[x];
+    return { len: +(n / res).toFixed(2), at: worst ? +worst[0].toFixed(2) : null, h: worst ? +worst[1].toFixed(2) : null, depth: +wd.toFixed(2) };
+  }
+  // THE INSIDE SHOWS: the fuselage's inner faces (frames, firewall, floor, lining) seen from outside in a view, at 1 cm -
+  // an open ring between two parts, a missing panel. Returns the visible area per view (m2) and where.
+  function insideShows(B) {
+    const out = {};
+    const all = extent(B.tris, B.parts, new Set(PARTS.slice(1).map(p => PID[p])));
+    if (!all) return out;
+    for (const view of VIEWS) {
+      const res = 50, lo = view === 'side' ? [all.lo[0], all.lo[1]] : view === 'top' ? [all.lo[0], all.lo[2]] : [all.lo[2], all.lo[1]];
+      const hi = view === 'side' ? [all.hi[0], all.hi[1]] : view === 'top' ? [all.hi[0], all.hi[2]] : [all.hi[2], all.hi[1]];
+      const V = { ox: -lo[0] * res + 2, oy: hi[1] * res + 2, k: res, rot: 0 };
+      const W = Math.ceil((hi[0] - lo[0]) * res) + 4, H = Math.ceil((hi[1] - lo[1]) * res) + 4;
+      const id = raster(view, B.tris, B.parts, V, W, H, 0, 0);
+      let n = 0, sx = 0, sy = 0;
+      for (let i = 0; i < W * H; i++) if (id[i] === PID.inside) { n++; sx += i % W; sy += (i / W) | 0; }
+      const at = n ? fromPx(V, sx / n, sy / n) : null;
+      out[view] = { m2: +(n / res / res).toFixed(3), at: at ? at.map(v => +v.toFixed(2)) : null };
+    }
+    return out;
+  }
+  // the windows as the side view shows them (starboard): boxes in view metres, from a 1 cm raster
+  function windows(B) {
+    const res = 100;
+    const all = extent(B.tris, B.parts, new Set([PID.glass]));
+    if (!all) return [];
+    const V = { ox: -all.lo[0] * res + 4, oy: all.hi[1] * res + 4, k: res, rot: 0 };
+    const W = Math.ceil((all.hi[0] - all.lo[0]) * res) + 8, H = Math.ceil((all.hi[1] - all.lo[1]) * res) + 8;
+    // the FUSELAGE alone is drawn (its skin, glass and seams): a window is the body's, and a strut or a leg standing in
+    // front of it in the side view must not split it in two (the PC-6's strut ahead of its door)
+    const keep = new Set([PID.body, PID.glass, PID.pillar, PID.waist, PID.screen]);
+    const n = B.parts.length, idx = []; for (let t = 0; t < n; t++) if (keep.has(B.parts[t])) idx.push(t);
+    const T2 = new Float32Array(idx.length * 9), P2 = new Uint8Array(idx.length);
+    idx.forEach((t, i) => { T2.set(B.tris.subarray(t * 9, t * 9 + 9), i * 9); P2[i] = B.parts[t]; });
+    const id = raster('side', T2, P2, V, W, H, 0, 0);
+    return components(id, W, H, PID.glass, 20).map(c => {
+      const p0 = fromPx(V, c.x0, c.y1 + 1), p1 = fromPx(V, c.x1 + 1, c.y0);
+      const f = shapeFill((x, y) => id[y * W + x] === PID.glass, c.x0, c.y0, c.x1, c.y1);
+      return { a0: +p0[0].toFixed(3), a1: +p1[0].toFixed(3), h0: +p0[1].toFixed(3), h1: +p1[1].toFixed(3), tf: f.tf, bf: f.bf };
+    // A SLIVER IS NOT A WINDOW (11 Nov: a 3 cm strip of glass showing between the door and the band was paired with the
+    // drawing's cockpit window): a glazed patch under 6 cm in either direction is left out
+    }).filter(w => w.a1 - w.a0 >= 0.06 && w.h1 - w.h0 >= 0.06).sort((x, y) => x.a0 - y.a0);
+  }
+
+  // ---- THE REFERENCE'S key measurements, from its marks on the blueprint -------------------------------------------
+  // ref.views[view] = { ox, oy, k, rot, flip, box: [x0, y0, x1, y1] }
+  // ref.marks[id]  = { view, pts: [[px, py], ...] }      (sheet pixels)
+  // a mark's value: the KM table says which coordinate of which point (or the distance between two points)
+  const KM = [
+    // id,               label,                          unit, tol,    from: figure | mark rule
+    ['span',             'span',                         'm',  '1%',   { fig: 'geometry.span' }],
+    ['length',           'length',                       'm',  '1%',   { fig: 'geometry.length' }],
+    ['wing.chord',       'wing chord (root)',            'm',  0.02,   { fig: 'geometry.chord' }],
+    ['wing.le',          'wing LE, aft of the tip',      'm',  0.02,   { mark: 'wing.le', view: 'side', c: 'X' }],
+    ['wing.te',          'wing TE, aft of the tip',      'm',  0.02,   { mark: 'wing.te', view: 'side', c: 'X' }],
+    ['wing.top',         'wing top at the root',         'm',  0.02,   { mark: 'wing.top', view: 'side', c: 'Y' }],
+    ['wing.dihedral',    'dihedral',                     'deg', 0.5,   { fig: 'geometry.dihedral' }],
+    ['body.front',       'body front (cowl face)',       'm',  0.03,   { mark: 'body.front', view: 'side', c: 'X' }],
+    ['cowl.back',        'cowl back edge',               'm',  0.03,   { mark: 'cowl.back', view: 'side', c: 'X' }],
+    ['tailpost',         'tail post',                    'm',  0.01,   { mark: 'tailpost', view: 'side', c: 'X' }],
+    ['body.halfw',       'body half-width (max)',        'm',  0.02,   { mark: 'body.halfw', view: 'top', c: 'absY' }],
+    ['fin.top',          'fin top',                      'm',  0.03,   { mark: 'fin.top', view: 'side', c: 'Y' }],
+    ['fin.te',           'rudder trailing edge (aft-most)', 'm', 0.03,  { mark: 'fin.te', view: 'side', c: 'X' }],
+    ['fin.le.at',        'fin LE at the mark\'s height',  'm',  0.03,   { mark: 'fin.le.at', view: 'side', c: 'X', probe: { parts: ['fin'], at: 'h', read: 'a', edge: 'lo' } }],
+    ['fin.te.at',        'rudder TE at the mark\'s height', 'm', 0.03,  { mark: 'fin.te.at', view: 'side', c: 'X', probe: { parts: ['fin'], at: 'h', read: 'a', edge: 'hi' } }],
+    ['strut.at',         'wing strut at the mark\'s height', 'm', 0.04, { mark: 'strut.at', view: 'side', c: 'X', probe: { parts: ['strut'], at: 'h', read: 'a', edge: 'lo' } }],
+    ['stab.top',         'tailplane top at the mark',    'm',  0.02,   { mark: 'stab.top', view: 'side', c: 'Y', probe: { parts: ['stab'], at: 'a', read: 'h', edge: 'hi' } }],
+    ['stab.span',        'tailplane span',               'm',  0.03,   { fig: 'geometry.stabSpan' }],
+    ['stab.le',          'tailplane LE',                 'm',  0.03,   { mark: 'stab.le', view: 'top', c: 'X' }],
+    ['stab.te',          'tailplane TE',                 'm',  0.03,   { mark: 'stab.te', view: 'top', c: 'X' }],
+    ['prop.dia',         'propeller diameter',           'm',  0.02,   { fig: 'geometry.propDia' }],
+    ['wheel.a',          'main wheel centre, aft',       'm',  0.01,   { mark: 'wheel', view: 'side', c: 'X' }],
+    ['wheel.bottom',     'main wheel bottom',            'm',  0.01,   { mark: 'wheel.bottom', view: 'side', c: 'Y' }],
+    ['wheel.dia',        'main wheel diameter',          'm',  0.02,   { mark: 'wheel.dia', view: 'side', c: 'dist' }],
+    ['track',            'track',                        'm',  0.01,   { fig: 'geometry.track' }],
+    ['nosewheel.a',      'nose wheel, aft',              'm',  0.03,   { mark: 'nosewheel', view: 'side', c: 'X' }],
+    ['nosewheel.bottom', 'nose wheel bottom',            'm',  0.02,   { mark: 'nosewheel.bottom', view: 'side', c: 'Y' }],
+    ['tailwheel.a',      'tail wheel, aft',              'm',  0.03,   { mark: 'tailwheel', view: 'side', c: 'X' }],
+    ['tailwheel.bottom', 'tail wheel bottom',            'm',  0.02,   { mark: 'tailwheel.bottom', view: 'side', c: 'Y' }],
+  ];
+  function markValue(ref, m, rule) {
+    const V = ref.views && ref.views[rule.view];
+    if (!V || !m || !m.pts || !m.pts.length) return null;
+    const p = m.pts.map(q => fromPx(V, q[0], q[1]));
+    if (rule.c === 'X') return p[0][0];
+    if (rule.c === 'Y') return p[0][1];
+    if (rule.c === 'absY') return Math.abs(p[0][1]);
+    if (rule.c === 'dist' && p.length > 1) return Math.hypot(p[1][0] - p[0][0], p[1][1] - p[0][1]);
+    return null;
+  }
+  function figValue(ref, path) {
+    const r = ref.figures && ref.figures[path];
+    if (!r) return null;
+    return Array.isArray(r.v) ? (r.v[0] + r.v[1]) / 2 : r.v;
+  }
+  // the reference's own profile stations: marks 'profile.<i>' = [top point, bottom point] side view (+ halfw in top)
+  function refProfiles(ref) {
+    const out = [];
+    for (const k of Object.keys(ref.marks || {})) {
+      const mm = /^profile\.(\d+)$/.exec(k); if (!mm) continue;
+      const m = ref.marks[k], V = ref.views.side;
+      if (!V || !m.pts || m.pts.length < 2) continue;
+      const p = m.pts.map(q => fromPx(V, q[0], q[1]));
+      const a = (p[0][0] + p[1][0]) / 2;
+      const o = { i: +mm[1], a, top: Math.max(p[0][1], p[1][1]), bottom: Math.min(p[0][1], p[1][1]) };
+      const w = ref.marks['profileW.' + mm[1]];
+      if (w && ref.views.top && w.pts && w.pts.length) o.halfw = Math.abs(fromPx(ref.views.top, w.pts[0][0], w.pts[0][1])[1]);
+      out.push(o);
+    }
+    return out.sort((x, y) => x.a - y.a);
+  }
+  function refWindows(ref) {
+    const out = [], V = ref.views && ref.views.side;
+    for (const k of Object.keys(ref.marks || {})) {
+      if (!/^window\./.test(k) || !V) continue;
+      const p = ref.marks[k].pts.map(q => fromPx(V, q[0], q[1]));
+      if (p.length < 2) continue;
+      const xs = p.map(q => q[0]), ys = p.map(q => q[1]);
+      out.push({ id: k, a0: Math.min(...xs), a1: Math.max(...xs), h0: Math.min(...ys), h1: Math.max(...ys) });
+    }
+    return out.sort((x, y) => x.a0 - y.a0);
+  }
+  // THE TABLE: ours against the reference's, row by row
+  function compare(ref, ours, oursWin, B) {
+    const rows = B ? lineRows(ref, B) : [];
+    for (const [id, label, unit, tol, rule] of KM) {
+      const o = ours[id];
+      let r = null, src = '';
+      if (rule.fig) { r = figValue(ref, rule.fig); src = r != null ? 'figure' : ''; }
+      if (r == null && rule.mark) { r = markValue(ref, ref.marks && ref.marks[rule.mark], rule); src = r != null ? 'mark' : ''; }
+      if (r == null && rule.fig) { // a figure-less row can still be marked
+        const mk = ref.marks && ref.marks[id];
+        if (mk) { r = markValue(ref, mk, { view: mk.view, c: mk.c || 'dist' }); src = r != null ? 'mark' : ''; }
+      }
+      const t = typeof tol === 'string' ? (r != null ? Math.abs(r) * parseFloat(tol) / 100 : null) : tol;
+      const d = (o != null && r != null) ? o - r : null;
+      rows.push({ id, label, unit, ours: o == null ? null : o, ref: r, src, diff: d, tol: t,
+                  ok: d == null ? null : Math.abs(d) <= t + 1e-9 });
+    }
+    for (const p of refProfiles(ref)) {
+      const k = 'profile.' + p.a.toFixed(2);
+      for (const [c, lab] of [['top', 'top'], ['bottom', 'bottom'], ['halfw', 'half-width']]) {
+        if (p[c] == null) continue;
+        const o = ours[k + '.' + c], d = o == null ? null : o - p[c];
+        rows.push({ id: k + '.' + c, label: 'profile at ' + p.a.toFixed(2) + ' m: ' + lab, unit: 'm', ours: o == null ? null : o,
+                    ref: p[c], src: 'mark', diff: d, tol: 0.02, ok: d == null ? null : Math.abs(d) <= 0.02 });
+      }
+    }
+    // windows: each reference window against our nearest by centre
+    const W = oursWin || [];
+    for (const rw of refWindows(ref)) {
+      const cx = (rw.a0 + rw.a1) / 2, cy = (rw.h0 + rw.h1) / 2;
+      let best = null, bd = 1e9;
+      for (const w of W) { const d = Math.hypot((w.a0 + w.a1) / 2 - cx, (w.h0 + w.h1) / 2 - cy); if (d < bd) { bd = d; best = w; } }
+      const rm = ref.marks[rw.id];
+      if (best && rm && rm.tf != null && best.tf != null) {
+        const o = best.tf - best.bf, r = rm.tf - rm.bf, d = o - r;
+        rows.push({ id: rw.id + '.shape', label: rw.id.replace('window.', 'window ') + ' shape (top - bottom fullness)', unit: '', ours: o, ref: r,
+                    src: 'mark', diff: d, tol: 0.15, ok: Math.abs(d) <= 0.15 });
+      }
+      for (const c of ['a0', 'a1', 'h0', 'h1']) {
+        const o = best ? best[c] : null, d = o == null ? null : o - rw[c];
+        rows.push({ id: rw.id + '.' + c, label: rw.id.replace('window.', 'window ') + ' ' + ({ a0: 'fore edge', a1: 'aft edge', h0: 'bottom', h1: 'top' })[c],
+                    unit: 'm', ours: o, ref: rw[c], src: 'mark', diff: d, tol: 0.03, ok: d == null ? null : Math.abs(d) <= 0.03 });
+      }
+    }
+    const scored = rows.filter(r => r.ok != null);
+    return { rows, n: scored.length, pass: scored.filter(r => r.ok).length };
+  }
+  function stations(ref) { return refProfiles(ref).map(p => +p.a.toFixed(2)); }
+  // the probes the reference's marks ask for: each KM row with a probe rule and a placed mark
+  function probes(ref) {
+    const out = [];
+    for (const [id, , , , rule] of KM) {
+      if (!rule.probe) continue;
+      const m = ref.marks && ref.marks[rule.mark], V = ref.views && ref.views[rule.view];
+      if (!m || !V || !m.pts || !m.pts.length) continue;
+      const p = fromPx(V, m.pts[0][0], m.pts[0][1]);
+      out.push(Object.assign({ id, value: rule.probe.at === 'h' ? p[1] : p[0] }, rule.probe));
+    }
+    return out;
+  }
+
+  const api = { VIEWS, PARTS, PID, COLOURS, FUSE, proj, toPx, fromPx, setTilt, placeOrigin, raster, edges, slice, extent, components,
+    measure, windows, KM, markValue, figValue, refProfiles, refWindows, compare, stations, probes, shapeFill, folds, insideShows, trace, lineCompare, lineRows };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.DT_CORE = api;
+})(typeof self !== 'undefined' ? self : this);
+</script>
+<script type="text/x-flydiy">
+// dt_build.js - THE DRAFTING TABLE'S BUILD: a plane file (or an archetype card) through the GARAGE'S OWN generator,
+// out as triangles tagged by PART, in metres, in the table's frame. Design: tools/DRAFTING_TABLE.md.
+//
+// It runs where the garage's editor files are loaded as globals: a node vm context (dt_node.js) or the page's worker
+// (dt_worker.js). Nothing here makes geometry: the body is CAGE2.cageSheet, every other part is a garage layer drawn by
+// CAGE_PAGE.post, exactly as the garage draws them (the same files, the same order). This file only reads the result.
+//
+//   DT_BUILD.birth(W, key)                 -> spec        an archetype card's birth spec (CAGE_DESIGN.designBake)
+//   DT_BUILD.build(W, spec, over, opts)    -> { P, tris, parts, frame, ms, errors }
+//       spec  a plane file's spec ({cage, ...}) - the cage rows are its source of truth
+//       over  rows laid over the cage (a slider being tried)
+//       opts  { level: 0 (the sheet's subdivision; 0 is the draft, 2 the garage's), detail: false }
+//   tris: Float32Array, 9 floats a triangle, in the TABLE FRAME (metres):
+//       a = metres AFT of the spinner's tip, h = metres ABOVE the thrust line, s = metres to starboard
+//       stored per vertex as (a, h, s)
+//   parts: Uint8Array, one PART id a triangle (DT_BUILD.PARTS)
+//   frame: { tipZ, hubY, FS } - how the garage's world maps to the table frame (z fore, y up, x span)
+(function (root) {
+  'use strict';
+  // THE PARTS: what the outline draws as its own line, and the key measurements read
+  const PARTS = ['none', 'body', 'glass', 'pillar', 'waist', 'wing', 'strut', 'fin', 'stab', 'cowl', 'engine',
+    'gear', 'float', 'other', 'screen', 'inside'];
+  const PID = {}; PARTS.forEach((p, i) => { PID[p] = i; });
+  // the body sheet's materials (_cage_gen.js face tags): glazing, seams, what is inside (left out)
+  const GLASS = /window|windshield|pane$|^drawnPane|skylight|bubble|canopy|glass/i;
+  const SEAM_PILLAR = /^pillar/;
+  const SEAM_WAIST = /^waistband/;
+  // (the skin is 'body', 'joint', 'aluminium', 'toele' (tôle: the sheet-metal panels) and 'shoulder': all kept - leaving
+  // toele out made the fuselage see-through, the user caught it 11 Nov)
+  // ('floorLoop' and 'ceilingLoop' are bands of the OUTER skin too: 11 Nov, the inside check found them seen from outside)
+  const INSIDE = /bulkhead|firewall|fireProof|fireSeal|^tube|cloth|dash|plywood|floorBoard|seat|reveal|paneEdge/;
+  // the layers the outline needs (the others are fittings, lamps, hinges: detail the drafting never reads)
+  const LAYER_PART = { cowl: 'cowl', eng: 'engine', wing: 'wing', brace: 'strut', gear: 'gear', float: 'float',
+    fin: 'fin', stab: 'stab', pod: 'body' };
+
+  function birth(W, key) {
+    const D = W.CAGE_DESIGN;
+    const a = D.ARCHETYPES.find(x => x.key === key);
+    if (!a) throw new Error('no archetype ' + key + ' (one of: ' + D.ARCHETYPES.map(x => x.key).join(' ') + ')');
+    return D.designBake(a.sel, a.over);
+  }
+
+  function partOfMesh(layer, o) {
+    const n = (o.name || '') + ' ' + (o.parent && o.parent.name || '');
+    if (layer === 'wing' && /strut|jury/i.test(n)) return 'strut';
+    if (layer === 'eng' && /cowl/i.test(n)) return 'cowl';
+    return LAYER_PART[layer] || null;
+  }
+
+  // TWO PASSES by default: some garage layers read what a LATER layer published on the previous build (the order's own
+  // rule, _cage_chain.js), so the first build in a fresh context, or after a big change, is one pass stale. The garage
+  // runs builds continuously; a headless check settles with a second pass (opts.passes: 1 for a drag preview).
+  function build(W, spec, over, opts) {
+    opts = opts || {};
+    const passes = opts.passes == null ? 2 : opts.passes;
+    for (let i = 1; i < passes; i++) buildOnce(W, spec, over, opts);
+    return buildOnce(W, spec, over, opts);
+  }
+  function buildOnce(W, spec, over, opts) {
+    const t0 = Date.now();
+    const THREE = W.THREE, CG2 = W.CAGE2, PAGE = W.CAGE_PAGE;
+    W.GARAGE_SPEC = { get: () => spec };
+    const P = CG2.cageFromSpec(spec || null);
+    if (over) Object.assign(P, over);
+    const built = CG2.cageSheet(P, { step: PAGE.defaultStep || 'crease', level: opts.level == null ? 0 : opts.level });
+    const FS = (CG2.CAGE_UNIT || 1) * (P.planeScale || 1);
+    const scene = new THREE.Scene();
+    const errors = [];
+    try { if (PAGE.post) PAGE.post({ scene, spec: built.spec, mesh: built.sheet, P, stat: { textContent: '' } }); }
+    catch (e) { errors.push('post: ' + (e && e.message || e)); }
+    scene.updateMatrixWorld(true);
+    const r = collect(W, scene, built.sheet, FS);
+    return { P, spec: built.spec, tris: r.tris, parts: r.parts, frame: r.frame, ms: Date.now() - t0, errors };
+  }
+  // THE TABLE'S READING OF A DRAWN SCENE (QUICKSHOT-ONE: quickshot.js --sheet hands its own scene here, so the picture
+  // and the score are the table's rules on the geometry quickshot draws): the sheet's faces and the outline's layers,
+  // part-tagged, in the table frame. scene: the garage's world (x span, y up, z fore); sheet: the cage sheet in cage
+  // units; FS: the sheet's metres a unit. root (REF-WIZARD, the garage's blueprint view): the group the sheet and the layers
+  // stand in when that is not the world - the game's mount, pitched and parked in the shed - read in ITS frame (absent:
+  // the world, as before)
+  function collect(W, scene, sh, FS, root) {
+    const THREE = W.THREE;
+    const inv = root ? new THREE.Matrix4().copy(root.matrixWorld).invert() : null;
+    // ---- collect, in the garage's world (x span, y up, z fore) ----
+    const xyz = [], pid = [];
+    for (const f of sh.F) {
+      if (f.v.length < 3) continue;
+      // the INSIDE is kept as its own part: never measured, but a check of its own - seen from outside, it is a hole
+      // (an open ring between the cowl and the body, a skin taken for the inside: the user, 11 Nov)
+      const part = INSIDE.test(f.m) ? 'inside' : /^windshield/.test(f.m) ? 'screen' : GLASS.test(f.m) ? 'glass' : SEAM_PILLAR.test(f.m) ? 'pillar' : SEAM_WAIST.test(f.m) ? 'waist' : 'body';
+      for (let t = 1; t + 1 < f.v.length; t++) {
+        for (const i of [f.v[0], f.v[t], f.v[t + 1]]) xyz.push(sh.V[i][0] * FS, sh.V[i][1] * FS, sh.V[i][2] * FS);
+        pid.push(PID[part]);
+      }
+    }
+    const v = new THREE.Vector3();
+    const vis = o => { for (let q = o; q; q = q.parent) if (q.visible === false) return false; return true; };
+    let engZ = -1e9; const engPts = [];
+    scene.traverse(o => {
+      if (!o.isMesh || !o.geometry || !o.geometry.attributes.position || !vis(o)) return;
+      let layer = ''; for (let q = o; q; q = q.parent) if (/^cageLayer:/.test(q.name || '')) { layer = q.name.slice(10); break; }
+      const part = partOfMesh(layer, o);
+      if (!part) return;
+      const p = o.geometry.attributes.position, idx = o.geometry.index, n = idx ? idx.count : p.count;
+      for (let i = 0; i + 2 < n; i += 3) {
+        for (let e = 0; e < 3; e++) {
+          v.fromBufferAttribute(p, idx ? idx.getX(i + e) : i + e).applyMatrix4(o.matrixWorld);
+          if (inv) v.applyMatrix4(inv);
+          xyz.push(v.x, v.y, v.z);
+          if (part === 'engine') { if (v.z > engZ) engZ = v.z; engPts.push(v.x, v.y, v.z); }
+        }
+        pid.push(PID[part]);
+      }
+    });
+    // ---- the table frame: the spinner's tip and the thrust line ----
+    let tipZ = -1e9; for (let i = 2; i < xyz.length; i += 3) if (xyz[i] > tipZ) tipZ = xyz[i];
+    let hubY = 0, nh = 0;
+    if (engPts.length) {           // the thrust line: the mean height of the engine layer's points within 3 cm of its tip
+      for (let i = 0; i < engPts.length; i += 3) if (engPts[i + 2] > engZ - 0.03) { hubY += engPts[i + 1]; nh++; }
+      hubY = nh ? hubY / nh : 0;
+    }
+    const tris = new Float32Array(xyz.length);
+    for (let i = 0; i < xyz.length; i += 3) {
+      tris[i] = tipZ - xyz[i + 2];          // a: aft of the tip
+      tris[i + 1] = xyz[i + 1] - hubY;      // h: above the thrust line
+      tris[i + 2] = xyz[i];                 // s: span
+    }
+    return { tris, parts: Uint8Array.from(pid), frame: { tipZ, hubY, FS } };
+  }
+
+  // THE GARAGE'S OWN ROW DEFINITIONS: every [key, label, min, max, step, opts] row in the page's trees, by key
+  function rowDefs(W) {
+    const out = {};
+    const walk = (a, path) => {
+      if (!Array.isArray(a)) return;
+      if (typeof a[0] === 'string' && typeof a[1] === 'string' && typeof a[2] === 'number' && typeof a[3] === 'number') {
+        if (!out[a[0]]) out[a[0]] = { key: a[0], label: a[1], min: a[2], max: a[3], step: a[4], dim: a[5] && a[5].dim, group: path };
+        return;
+      }
+      const name = typeof a[0] === 'string' && Array.isArray(a[1]) ? a[0] : null;
+      for (const x of a) walk(x, name ? (path ? path + ' / ' : '') + name : path);
+    };
+    const PAGE = W.CAGE_PAGE || {};
+    walk(PAGE.groupsOverride, '');
+    if (W.CAGE_PARTS && W.CAGE_PARTS.groups) walk(W.CAGE_PARTS.groups, '');
+    return out;
+  }
+
+  const api = { PARTS, PID, birth, build, collect, rowDefs };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.DT_BUILD = api;
+})(typeof self !== 'undefined' ? self : this);
+</script>
+<script type="text/x-flydiy">
 // CAGE UI — the shared demonstrator runtime for _cage2/_cage3 (and later
 // pages). Throwaway, gitignored with the _cage* family, never in MANIFEST.
 //
@@ -167585,6 +168399,9 @@ window.CAGE_UI = { P, build, buildCg, releaseFlush, repaint, draw, applyPreset, 
   // G345: the render handles, for a bench that measures pixels off a
   // render target (tools/_weather_bench.js) — null under the game (EXT)
   get renderer() { return renderer; }, get scene() { return scene; },
+  // REF-WIZARD: the last build's body sheet (cage units; its mesh stands at FS in `scene`) - the garage's blueprint view
+  // reads the outline off it and the layers (bp_view.js through dt_build.collect)
+  get lastSheet() { return LAST_SHEET ? LAST_SHEET.mesh : null; },
   get camera() { return camera; },
   // ---- WHAT THE GAME'S EDITOR READS (G77) --------------------------------
   // The panel above is the BENCH's. The game builds its own two-column screen
@@ -219769,6 +220586,410 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GARAGE_VIE
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script type="text/x-flydiy">
+// ref_block.js — THE REFERENCE BLOCK, ONE OBJECT (REF-WIZARD, WS-101; the user 28 Nov: "it should unify the
+// blueprints interface. Blueprints loaded from new plane from ref, or loaded via the reference section should be the
+// same thing. The reference section on the part list should also hold the reference numbers, editable.").
+//
+// A build's REFERENCE is the drafting table's `ref` block (tools/DRAFTING_TABLE.md, "The reference block"), carried
+// in the build's envelope BESIDE the spec, like the plaque, the log and the liveries (garage.js envelope): the game's
+// join never reads it, and a build without one writes the bytes it always wrote (the key is absent).
+//
+//   identity   { name, maker, variant, engine, year }
+//   figures    { 'geometry.span': { v, unit, src, cond }, ... }   the published numbers; PARTIAL is fine - a figure
+//              nobody entered is absent, never a guess (FIGS below is the form's list; any other key is kept as is)
+//   image      { sha256, file, size: [w, h] }   the sheet, by its content hash; the pixels stay on the device, in ONE
+//              IndexedDB store shared by the garage and drafting.html ('drafting-table' / 'sheets'), never in a file
+//   desk       the blueprint desk's state (blueprint.js: scale, the views' cuts, orientation, extent, ground, the 3D
+//              pin-up) - the desk the reference section opens and the wizard opens are this one object
+//   views      { side, top, front }: each view's projection, sheet pixels <-> the table's metres (dt_core.js toPx /
+//              fromPx). DERIVED from `desk` whenever the desk has the view (deskToViews), so table.js, quickshot and
+//              the garage's blueprint view (bp_view.js) all read one projection
+//   marks, lines, architecture, gaps, history, ...   the drafting table's own; carried untouched
+//
+// This file never writes the spec (GATE REF scans it like refplane.js and blueprint.js): the reference is a display
+// and a yardstick, not an input to the aeroplane.
+(function () {
+'use strict';
+
+// ===========================================================================
+// THE NODE HALF — pure. tools/_ref_block_check.js (GATE REFBLOCK) holds it.
+// ===========================================================================
+
+// THE FIGURES THE FORM ASKS FOR, in the drafting table's keys (refs/pc6.json), with the unit a new entry takes. A
+// figure already in a block keeps its own unit (the PC-6's power is in shp). `alias`: a key that answers for this one
+// when it is absent (the PC-6's empty mass is its basic operating mass).
+var FIGS = [
+  ['geometry.span', 'span', 'm'], ['geometry.length', 'length', 'm'], ['geometry.height', 'height', 'm'],
+  ['geometry.wingArea', 'wing area', 'm2'], ['geometry.chord', 'wing chord', 'm'],
+  ['geometry.stabSpan', 'stabiliser span', 'm'], ['geometry.track', 'wheel track', 'm'],
+  ['geometry.propDia', 'propeller', 'm'],
+  ['specs.mtow', 'MTOW', 'kg'], ['specs.empty', 'empty mass', 'kg', 'specs.basicOperating'],
+  ['specs.power', 'power', 'hp'], ['specs.seats', 'seats', ''], ['specs.fuel', 'fuel', 'l'],
+  ['perf.Vs0', 'stall, flaps down', 'km/h'], ['perf.Vs1', 'stall, clean', 'km/h'],
+  ['perf.cruise', 'cruise', 'km/h'], ['perf.Vmax', 'top speed', 'km/h'], ['perf.VNE', 'VNE', 'km/h'],
+  ['perf.roc', 'climb', 'm/s'], ['perf.TO50', 'take-off over 15 m', 'm'], ['perf.LDG50', 'landing over 15 m', 'm'],
+  ['perf.TOroll', 'take-off roll', 'm'], ['perf.LDGroll', 'landing roll', 'm'],
+];
+var FIG_GROUPS = [['geometry', 'geometry'], ['specs', 'masses and engine'], ['perf', 'performance']];
+var IDENT = [['name', 'name'], ['maker', 'maker'], ['variant', 'variant'], ['engine', 'engine'], ['year', 'year']];
+
+// a figure's number: a value, or the middle of a range; null when it is not a number
+function figNum(f) {
+  if (!f) return null;
+  var v = f.v;
+  if (Array.isArray(v) && v.length === 2 && isFinite(v[0]) && isFinite(v[1])) return (+v[0] + +v[1]) / 2;
+  return typeof v === 'number' && isFinite(v) ? v : null;
+}
+function figOf(ref, key) {
+  var F = ref && ref.figures;
+  if (!F) return null;
+  if (F[key]) return F[key];
+  for (var i = 0; i < FIGS.length; i++) if (FIGS[i][0] === key && FIGS[i][3] && F[FIGS[i][3]]) return F[FIGS[i][3]];
+  return null;
+}
+// the form's text -> a figure value: '15.87' a number, '2.5-2.6' a range, '' nothing (the figure goes), anything else
+// kept as the words typed (the PC-6's CG envelope is a sentence)
+function parseFig(txt) {
+  var s = String(txt == null ? '' : txt).trim().replace(/,/g, '.');
+  if (!s) return null;
+  var m = /^(-?\d+(?:\.\d+)?)\s*(?:-|–|\.\.)\s*(-?\d+(?:\.\d+)?)$/.exec(s);
+  if (m) return [+m[1], +m[2]];
+  if (/^-?\d+(?:\.\d+)?$/.test(s)) return +s;
+  return s;
+}
+function fmtFig(v) {
+  if (v == null) return '';
+  if (Array.isArray(v)) return v.join(' - ');
+  if (typeof v === 'object') return JSON.stringify(v);
+  return String(v);
+}
+// set (or clear, v null) one figure; returns the block. A new figure gets the form's unit and `src: 'user'`
+function setFig(ref, key, v, unit) {
+  ref.figures = ref.figures || {};
+  if (v == null) { delete ref.figures[key]; return ref; }
+  var f = ref.figures[key] || {};
+  f.v = v;
+  if (unit != null && unit !== '') f.unit = unit;
+  else if (f.unit == null) for (var i = 0; i < FIGS.length; i++) if (FIGS[i][0] === key && FIGS[i][2]) f.unit = FIGS[i][2];
+  if (!f.src) f.src = 'user';
+  ref.figures[key] = f;
+  return ref;
+}
+
+// ---- THE DESK'S VIEWS AS THE TABLE'S PROJECTION --------------------------------------------------------------------
+// The desk (blueprint.js) knows a view as a cut of the sheet turned, mirrored and registered by its extent, at the
+// sheet's one scale x the view's own `size`. The table (dt_core.js) knows it as a map: the sheet pixel of its ORIGIN
+// (the spinner's tip; the hub head-on), pixels a metre, a turn and a mirror. The two describe one affine map, so the
+// table's form is FOUND numerically (every candidate turn and mirror tried, the one that maps three sheet points the
+// way the desk does kept) rather than derived by hand - the desk's turn is about its crop's centre and applied before
+// its mirror, the table's about its origin and after - and GATE REFBLOCK holds the round trip.
+//
+// THE ORIGIN, in the view's oriented pixels: `anchor` when the view has one (a view seeded from a table projection
+// keeps the table's origin exactly), else off the extent - the side view's nose at the middle of its leading edge, the
+// plan's on the centreline, the front view's hub on the centreline at the side view's height above its ground line.
+// `bvX` / `bvY` (metres) nudge the drawing against the aeroplane (+X moves it aft in side and plan, to starboard
+// head-on; +Y up) - the garage's blueprint view writes them.
+function deskMps(desk, v, B) {
+  var m = B.bpMpp(desk.scale);
+  return m ? m * (v.size > 0 ? v.size : 1) : null;
+}
+function deskBottom(v, d, B) {          // the oriented v of the view's ground: its ground line, else its extent's bottom
+  var e = B.bpExt(v, d), g = v.ground;
+  if (g && g.a) {
+    var a = B.bpToOriented(v, g.a, d);
+    if (!g.b) return a[1];
+    var b = B.bpToOriented(v, g.b, d);
+    return (a[1] + b[1]) / 2;
+  }
+  return e[3];
+}
+function deskAnchor(desk, v, B) {
+  var d = B.bpDims(v);
+  if (!d) return null;
+  if (v.anchor && v.anchor.length === 2) return v.anchor.slice();
+  var e = B.bpExt(v, d);
+  var face = v.kind === 'top' ? 'top' : v.kind === 'front' ? 'front' : 'side';
+  if (face === 'side') return [e[0], (e[1] + e[3]) / 2];
+  if (face === 'top') return [e[0], (e[1] + e[3]) / 2];
+  // front: the hub at the side view's own height above the ground, in this view's metres
+  var u0 = (e[0] + e[2]) / 2, side = null;
+  for (var i = 0; i < desk.views.length; i++) if (desk.views[i].kind === 'side') { side = desk.views[i]; break; }
+  var mF = deskMps(desk, v, B);
+  if (side && mF) {
+    var sd = B.bpDims(side), sa = deskAnchor(desk, side, B), mS = deskMps(desk, side, B);
+    if (sd && sa && mS) {
+      var hS = (deskBottom(side, sd, B) - sa[1]) * mS;           // the side origin's height over its ground, metres
+      return [u0, deskBottom(v, d, B) - hS / mF];
+    }
+  }
+  return [u0, (e[1] + e[3]) / 2];
+}
+// a sheet pixel -> the view's metres, the desk's way
+function deskMetres(desk, v, p, B) {
+  var d = B.bpDims(v), a = deskAnchor(desk, v, B), mps = deskMps(desk, v, B);
+  var q = B.bpToOriented(v, p, d);
+  return [(q[0] - a[0]) * mps + (v.bvX || 0), -(q[1] - a[1]) * mps + (v.bvY || 0)];
+}
+// the table's projection of one desk view, or null (no scale, no cut)
+function deskView(desk, v, B, C) {
+  var d = B.bpDims(v), mps = deskMps(desk, v, B);
+  if (!d || !mps) return null;
+  var box = B.bpBox(v.pts), k = 1 / mps, kyR = v.kyR > 0 ? v.kyR : 1;
+  // the sheet pixel of the metres' origin (the nudge moves the drawing, so the origin moves against it)
+  var a = deskAnchor(desk, v, B);
+  var o = B.bpFromOriented(v, [a[0] - (v.bvX || 0) / mps, a[1] + (v.bvY || 0) / mps], d);
+  var cx = (box[0] + box[2]) / 2, cy = (box[1] + box[3]) / 2, s = Math.max(box[2] - box[0], box[3] - box[1]) / 3;
+  var probes = [[cx, cy], [cx + s, cy], [cx, cy + s]], want = probes.map(function (p) { return deskMetres(desk, v, p, B); });
+  var r = v.rot || 0, best = null, bestE = Infinity;
+  var cands = [-r, r, 180 - r, 180 + r, -r + 90, -r - 90, r + 90, r - 90];
+  for (var i = 0; i < cands.length; i++) for (var f = 0; f < 2; f++) {
+    var rot = +(((cands[i] % 360) + 540) % 360 - 180).toFixed(9);
+    var V = { box: box, ox: o[0], oy: o[1], k: k, rot: rot, flip: !!f };
+    if (kyR !== 1) V.ky = k * kyR;
+    var err = 0;
+    for (var j = 0; j < probes.length; j++) {
+      var m = C.fromPx(V, probes[j][0], probes[j][1]);
+      err += Math.hypot(m[0] - want[j][0], m[1] - want[j][1]);
+    }
+    if (err < bestE) { bestE = err; best = V; }
+  }
+  if (best) best.from = 'desk';
+  return best;
+}
+// every desk view the table has a name for (side, top, front; the first of each kind)
+function deskToViews(desk, B, C) {
+  var out = {};
+  if (!desk || !desk.views) return out;
+  for (var i = 0; i < desk.views.length; i++) {
+    var v = desk.views[i];
+    if ((v.kind !== 'side' && v.kind !== 'top' && v.kind !== 'front') || out[v.kind]) continue;
+    var V = deskView(desk, v, B, C);
+    if (V) out[v.kind] = V;
+  }
+  return out;
+}
+// THE OTHER WAY: a table projection (drafting.html, table.js, a candidate's ref) seeded into a desk, so the reference
+// section shows that sheet, pins it up in 3D and edits it. The desk's scale is the side view's (else the first);
+// each view's `size` carries its own; its `anchor` keeps the table's origin exactly; a stretched sheet's `ky` rides as
+// `kyR` (the desk's 3D pin-up ignores it, the projection keeps it).
+function viewsToDesk(views, sheet, B, C) {
+  var names = ['side', 'top', 'front'].filter(function (n) { return views && views[n] && views[n].k > 0; });
+  if (!names.length) return null;
+  var k0 = views[names.indexOf('side') >= 0 ? 'side' : names[0]].k;
+  var desk = { v: 1, on: true, sheet: sheet || null, scale: { a: [0, 0], b: [k0, 0], len: 1, unit: 'm' },
+    views: [], nextId: 1, sel: null, step: 'place',
+    rig: { fore: 0, lat: 0, up: 0, pitch: 0, yaw: 0, alpha: 0.85, attitude: 'ground', over: false, placed: false } };
+  for (var i = 0; i < names.length; i++) {
+    var T = views[names[i]], box = T.box || (sheet ? [0, 0, sheet.w, sheet.h] : null);
+    if (!box) continue;
+    var dv = { id: desk.nextId++, kind: names[i], label: names[i], faces: 'side', shape: 'box',
+      pts: [[box[0], box[1]], [box[2], box[1]], [box[2], box[3]], [box[0], box[3]]],
+      rot: 0, flipH: false, flipV: false, ext: null, extAuto: true, ground: null, on: true, alpha: 1,
+      paper: 'clear', cut: 0.12, ink: 'cyan', dx: 0, dy: 0, dz: 0, spin: 0, size: k0 / T.k };
+    if (T.ky && T.ky !== T.k) dv.kyR = T.ky / T.k;
+    // the desk's turn and mirror that reproduce the table's: tried, as deskView does the other way
+    var o = C.toPx(T, 0, 0), best = null, bestE = Infinity;
+    var r = T.rot || 0, cands = [-r, r, 180 - r, 180 + r];
+    for (var c = 0; c < cands.length; c++) for (var fh = 0; fh < 2; fh++) for (var fv = 0; fv < 2; fv++) {
+      var t = { pts: dv.pts, rot: B.bpNormDeg(cands[c]), flipH: !!fh, flipV: !!fv };
+      var d = B.bpDims(t), a = B.bpToOriented(t, o, d), mps = 1 / T.k, err = 0;
+      for (var j = 0; j < 3; j++) {
+        var p = C.toPx(T, [1, 0, 0][j] + 0.5, [0, 1, 0][j] + 0.3);
+        var q = B.bpToOriented(t, p, d);
+        var X = (q[0] - a[0]) * mps, Y = -(q[1] - a[1]) * mps;
+        err += Math.hypot(X - ([1, 0, 0][j] + 0.5), Y - ([0, 1, 0][j] + 0.3));
+      }
+      if (err < bestE) { bestE = err; best = { rot: t.rot, flipH: t.flipH, flipV: t.flipV, anchor: a }; }
+    }
+    dv.rot = best.rot; dv.flipH = best.flipH; dv.flipV = best.flipV; dv.anchor = best.anchor;
+    desk.views.push(dv);
+  }
+  desk.sel = desk.views.length ? desk.views[0].id : null;
+  return desk;
+}
+// the desk's state as the block keeps it: the session's own fields (the selected view, the step) left out
+function deskForBlock(BP) {
+  var o = JSON.parse(JSON.stringify(BP));
+  delete o.sel; delete o.step;
+  return o;
+}
+
+var NODE_API = { FIGS: FIGS, FIG_GROUPS: FIG_GROUPS, IDENT: IDENT, figNum: figNum, figOf: figOf, parseFig: parseFig,
+  fmtFig: fmtFig, setFig: setFig, deskAnchor: deskAnchor, deskMetres: deskMetres, deskView: deskView,
+  deskToViews: deskToViews, viewsToDesk: viewsToDesk, deskForBlock: deskForBlock };
+if (typeof module !== 'undefined' && module.exports) { module.exports = NODE_API; return; }
+
+// ===========================================================================
+// THE VIEWER HALF: the CURRENT build's block, the sheet store, the change hook
+// ===========================================================================
+// garage.js binds the holder ({ get, set }: its own `ref` beside the spec, written into the autosave on set); before it
+// binds, or in a page without a garage, the block is a plain variable here. Listeners hear every change: a load (the
+// whole block replaced: `whole` true) or an edit.
+var holder = null, local = null, fns = [];
+function get() { return holder ? holder.get() : local; }
+function put(r, whole) {
+  if (holder) holder.set(r); else local = r;
+  for (var i = 0; i < fns.length; i++) { try { fns[i](r, !!whole); } catch (e) {} }
+}
+// an edit: `fn(block)` changes a COPY of the block (one made when there is none), which then replaces it - so the
+// envelope never shares an object with a closure that edits it later
+function edit(fn) {
+  var cur = get(), r = cur ? JSON.parse(JSON.stringify(cur)) : { what: 'flydiy-ref', v: 1 };
+  var out = fn(r);
+  put(out === undefined ? r : out, false);
+  return get();
+}
+
+// ---- THE SHEET STORE: one IndexedDB store, by SHA-256, shared with drafting.html ----------------------------------
+var DBN = 'drafting-table', ST = 'sheets';
+function idb() {
+  return new Promise(function (res) {
+    try {
+      var q = indexedDB.open(DBN, 1);
+      q.onupgradeneeded = function () { q.result.createObjectStore(ST); };
+      q.onsuccess = function () { res(q.result); };
+      q.onerror = function () { res(null); };
+    } catch (e) { res(null); }
+  });
+}
+function sheetGet(hash) {
+  if (!hash) return Promise.resolve(null);
+  return idb().then(function (db) {
+    if (!db) return null;
+    return new Promise(function (res) {
+      try {
+        var t = db.transaction(ST).objectStore(ST).get(hash);
+        t.onsuccess = function () { res(t.result || null); };
+        t.onerror = function () { res(null); };
+      } catch (e) { res(null); }
+    });
+  });
+}
+function sha256(blob) {
+  return blob.arrayBuffer().then(function (buf) { return crypto.subtle.digest('SHA-256', buf); })
+    .then(function (h) {
+      return Array.prototype.map.call(new Uint8Array(h), function (b) { return (b < 16 ? '0' : '') + b.toString(16); }).join('');
+    });
+}
+// keep a sheet; resolves its hash
+function sheetPut(blob) {
+  return sha256(blob).then(function (hash) {
+    return idb().then(function (db) {
+      if (!db) return hash;
+      return new Promise(function (res) {
+        try {
+          var tx = db.transaction(ST, 'readwrite');
+          tx.objectStore(ST).put(blob, hash);
+          tx.oncomplete = function () { res(hash); };
+          tx.onerror = function () { res(hash); };
+        } catch (e) { res(hash); }
+      });
+    });
+  });
+}
+
+// ---- THE REFERENCE SECTION'S FIGURES (the parts list's Reference > Figures; refplane.js hosts it) ------------------
+// The identity and the published numbers, typed. Partial is the rule: a box left empty is a figure nobody has, and it
+// is absent from the block (compared nowhere). A number, a range ('2.51-2.57') or words; the unit a figure was entered
+// with is kept (the PC-6's power is in shp). `U`: REFPLANE.ui, the panel's own row grammar.
+var figFolds = {}, figPaint = null;
+fns.push(function (r, whole) { if (whole && figPaint) figPaint(); });
+function textRow(U, host, label, val, onSet, title, unit) {
+  var d = U.row(host, label, title);
+  var i = document.createElement('input');
+  i.type = 'text'; i.className = 'v refFigIn'; i.value = val; i.spellcheck = false;
+  i.onchange = function () { onSet(i.value); };
+  i.onkeydown = function (e) { if (e.key === 'Enter') i.blur(); };
+  d.appendChild(i);
+  if (unit != null) { var u = document.createElement('small'); u.className = 'refFigU'; u.textContent = unit; d.appendChild(u); }
+  return i;
+}
+function summary() {
+  var r = get();
+  if (!r) return 'none';
+  var n = r.figures ? Object.keys(r.figures).length : 0, I = r.identity || {};
+  return (I.variant || I.name || 'unnamed') + ' · ' + n + ' figure' + (n === 1 ? '' : 's');
+}
+function panel(U) {
+  var host = U.el('div', 'refFigs');
+  var paint = function () {
+    host.innerHTML = '';
+    var r = get() || {}, I = r.identity || {};
+    U.note(host, 'The real aeroplane this build matches: its published numbers, any of them - leave a box empty when ' +
+      'the figure is not known. They ride with the build and the plaque compares against them.');
+    var idf = U.fold(host, 'identity', I.variant || I.name || '', figFolds.id !== false,
+      function (o) { figFolds.id = o; });
+    IDENT.forEach(function (p) {
+      textRow(U, idf, p[1], I[p[0]] == null ? '' : String(I[p[0]]), function (t) {
+        edit(function (b) {
+          b.identity = b.identity || {};
+          var s = String(t).trim();
+          if (s) b.identity[p[0]] = s; else delete b.identity[p[0]];
+        });
+      });
+    });
+    FIG_GROUPS.forEach(function (g) {
+      var have = FIGS.filter(function (f) { return f[0].indexOf(g[0] + '.') === 0 && figOf(r, f[0]); }).length;
+      var fb = U.fold(host, g[1], have ? have + ' given' : '', figFolds[g[0]] !== false,
+        function (o) { figFolds[g[0]] = o; });
+      FIGS.forEach(function (f) {
+        if (f[0].indexOf(g[0] + '.') !== 0) return;
+        var cur = figOf(r, f[0]);
+        textRow(U, fb, f[1], cur ? fmtFig(cur.v) : '', function (t) {
+          var v = parseFig(t);
+          edit(function (b) {
+            // an alias answering for this figure (the PC-6's basic operating mass) is edited where it lives
+            var key = (b.figures && !b.figures[f[0]] && f[3] && b.figures[f[3]]) ? f[3] : f[0];
+            setFig(b, key, v, null);
+          });
+          paint();
+        }, (cur && cur.cond) || (cur && cur.src ? 'source: ' + cur.src : ''), (cur && cur.unit) || f[2]);
+      });
+    });
+    // the figures the form has no box for (a drafting file's CG envelope, its seat stations ...): shown, kept
+    var extra = Object.keys(r.figures || {}).filter(function (k) {
+      for (var i = 0; i < FIGS.length; i++) if (FIGS[i][0] === k || FIGS[i][3] === k) return false;
+      return true;
+    });
+    if (extra.length) {
+      var xf = U.fold(host, 'other figures', extra.length + '', !!figFolds.x, function (o) { figFolds.x = o; });
+      extra.forEach(function (k) {
+        var f = r.figures[k];
+        textRow(U, xf, k.replace(/^\w+\./, ''), fmtFig(f.v), function (t) {
+          var v = parseFig(t);
+          edit(function (b) { setFig(b, k, v, null); });
+          paint();
+        }, f.cond || '', f.unit || '');
+      });
+    }
+  };
+  paint();
+  // a load (another build, the wizard's new reference) repaints the form
+  figPaint = function () { if (host.isConnected) paint(); };
+  return host;
+}
+
+window.REF_BLOCK = {
+  panel: panel, summary: summary,
+  FIGS: FIGS, FIG_GROUPS: FIG_GROUPS, IDENT: IDENT,
+  figNum: figNum, figOf: figOf, parseFig: parseFig, fmtFig: fmtFig, setFig: setFig,
+  deskToViews: deskToViews, viewsToDesk: viewsToDesk, deskForBlock: deskForBlock, deskMetres: deskMetres,
+  // garage.js: the holder of the current build's block (`ref` beside its spec), and the load's news
+  bind: function (h) { holder = h; },
+  loaded: function () { var r = get(); for (var i = 0; i < fns.length; i++) { try { fns[i](r, true); } catch (e) {} } },
+  get: get,
+  // the whole block replaced (the wizard's new reference; null takes the reference away)
+  set: function (r) { put(r ? JSON.parse(JSON.stringify(r)) : null, true); },
+  edit: edit,
+  on: function (fn) { if (typeof fn === 'function') fns.push(fn); },
+  sheetGet: sheetGet, sheetPut: sheetPut,
+  // has the build a projection a view can be drawn through?
+  hasViews: function () { var r = get(); return !!(r && r.views && (r.views.side || r.views.top || r.views.front)); },
+};
+
+})();
+</script>
+<script type="text/x-flydiy">
 // ============================================================
 // GARAGE — the builder's panel, and the paint.
 //
@@ -220409,7 +221630,10 @@ function garageInit(api) {
   // LIVERY-MANAGER (the user 13 Nov): THE LIVERIES RIDE THE ENVELOPE TOO, beside the spec as the plaque and the log
   // (G63) - `liveries` (the plane's saved liveries, 66c_livery.js) and `livery` (the id it wears; spec.paint /
   // spec.finish ARE that livery). Absent unless the plane has some: a build with only its own livery writes today's bytes.
-  const envelope = (name, s, pq, lg, loose, lv = livs) => envJSON({
+  // REF-WIZARD (WS-101): THE REFERENCE RIDES THE ENVELOPE TOO (`ref`, the drafting table's block: the real aeroplane's
+  // figures, its blueprint and the projection - src/viewer/ref_block.js), beside the spec like the plaque: the join never
+  // reads it. Absent unless the build has one: every build without a reference writes today's bytes.
+  const envelope = (name, s, pq, lg, loose, lv = livs, rf = refB) => envJSON({
     what: 'flydiy-build', v: (typeof GEN_SPEC_V === 'number' ? GEN_SPEC_V : null),
     // NULL when the build has no slot yet, never a placeholder: the working
     // build used to be written under the literal name 'working', so a user
@@ -220419,6 +221643,7 @@ function garageInit(api) {
     plaque: pq || null, log: lg || newLog(),
     // LIVERY-5 (4 Nov): no `images` any more - a livery is recipes, never pixels (the user: "nothing rasterized")
     ...(lv ? { liveries: lv.liveries, livery: lv.livery } : {}),
+    ...(rf ? { ref: rf } : {}),
   }, name ? 'the build ' + name : 'the working build', loose);
   // Accepts an envelope OR a bare spec, because a spec pasted out of a console
   // is a perfectly good thing to want to load.
@@ -220428,6 +221653,7 @@ function garageInit(api) {
       return { name: o.name, spec: o.spec, plaque: o.plaque || null,
                log: o.log || newLog(),
                liveries: o.liveries || null, livery: o.livery || null,   // LIVERY-MANAGER
+               ref: (o.ref && typeof o.ref === 'object') ? o.ref : null,   // REF-WIZARD: the reference block (a drafting file's too)
                images: null };   // LIVERY-5: an old save's image pages are read and dropped
     if (o && (o.wings || o.fuselage || o.cabin || o.cage))
       return { name: null, spec: o, plaque: null, log: newLog(), images: null };
@@ -220546,7 +221772,7 @@ function garageInit(api) {
   const loadCandidate = c => fetch(CAND_DIR + encodeURIComponent(c.file))
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
     // PC6-LIVERIES: a card's own liveries (the file's { liveries, livery }, 66c_livery.js) come with it; no plaque, an empty log
-    .then(t => { const g = unwrap(t); loadSpec(g.spec, '', null, null, null, lvOf(g)); })
+    .then(t => { const g = unwrap(t); loadSpec(g.spec, '', null, null, null, lvOf(g), g.ref); })
     .catch(e => alert('That candidate could not be loaded: ' + c.file + ' (' + ((e && e.message) || e) + ')'));
   // PLANE-LISTS (the user 4 Nov, off the all-planes sheet: "so we have an exhaustive list"): builds/lists/plane_lists.json, every
   // aeroplane we have. PLANE-LIST (the user 10 Nov, the classes): REPRODUCTIONS (the types REAL-FIGURES tests against the real
@@ -220590,7 +221816,7 @@ function garageInit(api) {
     if (p.gen) { loadSpec(api.defaults(), ''); return; }
     return fetch(p.file.split('/').map(encodeURIComponent).join('/'))
       .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
-      .then(t => { const g = unwrap(t); for (const k in p.over || {}) g.spec[k] = Object.assign({}, g.spec[k], p.over[k]); loadSpec(g.spec, '', null, null, null, lvOf(g));
+      .then(t => { const g = unwrap(t); for (const k in p.over || {}) g.spec[k] = Object.assign({}, g.spec[k], p.over[k]); loadSpec(g.spec, '', null, null, null, lvOf(g), g.ref);
         // the fiche's rec.listFile / listRow (FICHE_BOARD's ctx): the row this plane was opened from, while it is the one on the stand
         listedRow = { file: p.file, row: p.thumb || (p.n != null ? 'list:' + p.n : ''), spec }; })
       .catch(e => alert('That aeroplane could not be loaded: ' + p.file + ' (' + ((e && e.message) || e) + ')'));
@@ -220602,6 +221828,8 @@ function garageInit(api) {
   let plaque = null, log = newLog();
   // LIVERY-MANAGER: the build's saved liveries, { liveries, livery } or null (a hand-edited list is cleaned on use)
   let livs = null;
+  // REF-WIZARD: the build's reference block (ref_block.js), or null - never the previous plane's
+  let refB = null;
   const lvOf = g => (g && Array.isArray(g.liveries) && g.liveries.length ? { liveries: g.liveries, livery: g.livery || null } : null);
   // RESTORE THE WORKING BUILD. A reload used to be destructive — the spec lived
   // only in this closure and nothing wrote it anywhere — which is exactly how a
@@ -220611,7 +221839,7 @@ function garageInit(api) {
     const wip = lsGet(WIP);
     if (wip) try {
       const got = unwrap(wip);
-      spec = got.spec; plaque = got.plaque; log = got.log; livs = lvOf(got);
+      spec = got.spec; plaque = got.plaque; log = got.log; livs = lvOf(got); refB = got.ref || null;
       wipImages = null;                    // LIVERY-5: an old save's image pages are dropped
       try { if (typeof genNormaliseSpec === 'function') spec = genNormaliseSpec(spec); }
       catch (e) {}
@@ -220644,6 +221872,9 @@ function garageInit(api) {
     api.apply(spec);
     writeWip();
   }
+  // REF-WIZARD: the reference section, the blueprint desk and the wizard edit THIS build's block through ref_block.js;
+  // a write is kept at once (the working build), the slot on the next Save - as the liveries are
+  try { if (window.REF_BLOCK) window.REF_BLOCK.bind({ get: () => refB, set: v => { refB = v || null; writeWip(); } }); } catch (e) {}
 
   // ---- WHAT "THE BUILD" IS WHEN YOU SAVE IT (2026-09-03) ----------------
   // THE SPEC IS A CACHE OF THE EDITOR, and nothing refreshed it when you
@@ -220737,12 +221968,14 @@ function garageInit(api) {
     try { return (typeof genNormaliseSpec === 'function') ? genNormaliseSpec(s) : s; }
     catch (e) { return s; }
   };
-  function loadSpec(s, name, pq, lg, im, lv) {
+  function loadSpec(s, name, pq, lg, im, lv, rf) {
     spec = whole(s);
     slotName = name || '';
     plaque = pq || null;
     log = lg || newLog();
     livs = lv || null;               // LIVERY-MANAGER: this build's liveries, or none (never the previous plane's)
+    refB = rf || null;               // REF-WIZARD: this build's reference, or none (the blueprint desk and view follow it)
+    try { if (window.REF_BLOCK) window.REF_BLOCK.loaded(); } catch (e) {}
     // the image pages this build was saved with, or none: a load that only
     // brought pixels in when the file had some would leave the previous
     // aeroplane's picture on the next one's wing
@@ -220894,7 +222127,7 @@ function garageInit(api) {
     try { const g = unwrap(txt); let sp = g.spec;
           const now = window.FLYDIY_CAREER && window.FLYDIY_CAREER.agingOf ? window.FLYDIY_CAREER.agingOf(n) : null;
           if (now && typeof econAgingSpec === 'function') sp = econAgingSpec(sp, now);
-          loadSpec(sp, n, g.plaque, g.log, g.images, lvOf(g)); }
+          loadSpec(sp, n, g.plaque, g.log, g.images, lvOf(g), g.ref); }
     catch (e) { alert('That saved build could not be read: ' + e.message); return; }
     // G3800: a save from before the cards had pictures gets its side profile the first time it stands (nothing when the
     // stored picture is this build's)
@@ -221123,7 +222356,7 @@ function garageInit(api) {
           return void alert('That is an "export all" file of ' + o.builds.length + ' aeroplanes - import opens one build (export one from its slot).');
         const got = unwrap(String(r.result));
         loadSpec(got.spec, got.name || String(f.name || 'pasted').replace(/\.json$/i, ''),
-                 got.plaque, got.log, got.images, lvOf(got));
+                 got.plaque, got.log, got.images, lvOf(got), got.ref);
         slotsChanged({ imported: got.name || null });
       } catch (e) { alert('That file is not a ' + ((typeof GAME_NAMES !== 'undefined' && GAME_NAMES.game) || 'the game') + ' build: ' + e.message); }
     };
@@ -221372,6 +222605,8 @@ function garageInit(api) {
       // LIVERY-MANAGER: the build's saved liveries ({ liveries, livery } or null), read and written by the Finish tab's
       // picker (livery_ui.js); a write is kept at once (the working build), the slot on the next Save
       liveries: v => (v === undefined ? livs : (livs = v || null, writeWip(), livs)),
+      // REF-WIZARD: the build's reference block, the same way (ref_block.js holds the door: REF_BLOCK.bind below)
+      ref: v => (v === undefined ? refB : (refB = v || null, writeWip(), refB)),
       // ...and another saved build's, for the picker's "Copy from": its saved liveries, else the one it wears ({ name,
       // liveries: [...], livery }); null when the slot is gone or unreadable
       slotLiveries: n => { const t = lsGet(SLOT + n); if (!t) return null;
@@ -221396,7 +222631,7 @@ function garageInit(api) {
       vehicleLists: vehicleList,
       candidates, openCandidate: loadCandidate, exportAll: exportAllFile,
       load: n => { const t = lsGet(SLOT + n); if (!t) return;
-                   const g = unwrap(t); loadSpec(g.spec, n, g.plaque, g.log, null, lvOf(g)); },
+                   const g = unwrap(t); loadSpec(g.spec, n, g.plaque, g.log, null, lvOf(g), g.ref); },
     };
   } catch (e) {}
 
@@ -230101,7 +231336,10 @@ function buildModelTab(host) {
 // assembly carries its parts: the root shows both sections, each under its
 // own name heading (the column's part rung, .edHP) with its groups inside;
 // a kid row shows its own section alone, with nothing above its groups.
-var SRC_KEYS = { 'ref.model': 'model', 'ref.bp': 'bp' };
+// REF-WIZARD (WS-101): a third, `Figures` - the reference's identity and published numbers, editable
+// (ref_block.js builds it; the user: "The reference section on the part list should also hold the reference
+// numbers, editable")
+var SRC_KEYS = { 'ref.model': 'model', 'ref.bp': 'bp', 'ref.fig': 'fig' };
 function srcHead(host, key, name, meta) {
   var f = S.folds || (S.folds = {});
   var open = !(('src.' + key) in f) || f['src.' + key];
@@ -230123,6 +231361,7 @@ function srcHead(host, key, name, meta) {
   return { body: body, meta: em };
 }
 function srcMeta(k) {
+  if (k === 'fig') return window.REF_BLOCK ? window.REF_BLOCK.summary() : 'not in this build';
   if (k === 'model') {
     var p = presetOf(S.preset);
     return p && p.model ? p.name : 'none standing';
@@ -230134,14 +231373,21 @@ function buildPanel() {
   var host = el('div');
   host.id = 'edRef';
   var B = window.BLUEPRINT;
-  var one = S.src === 'model' || S.src === 'bp' ? S.src : null;
+  var one = S.src === 'model' || S.src === 'bp' || S.src === 'fig' ? S.src : null;
+  var RBk = window.REF_BLOCK;
   matsEl = dimsEl = statusEl = matsMeta = null;
   host.classList.toggle('refOne', !!one);
-  if (one === 'model') buildModelTab(host);
+  if (one === 'fig') {
+    if (RBk) host.appendChild(RBk.panel(UI));
+    else note(host, 'The reference figures are not in this build.');
+  } else if (one === 'model') buildModelTab(host);
   else if (one === 'bp') {
     if (B) host.appendChild(B.panel());
     else note(host, 'The blueprint is not in this build.');
   } else {
+    var fg = srcHead(host, 'fig', 'Figures', srcMeta('fig'));
+    if (RBk) fg.body.appendChild(RBk.panel(UI));
+    figMetaEl = fg.meta;
     var a = srcHead(host, 'model', '3D model', srcMeta('model'));
     buildModelTab(a.body);
     var b = srcHead(host, 'bp', 'Blueprint', srcMeta('bp'));
@@ -230151,7 +231397,12 @@ function buildPanel() {
   }
   return host;
 }
-var bpMetaEl = null;
+var bpMetaEl = null, figMetaEl = null;
+// REF-WIZARD: the Figures heading says what the build's reference is, after every edit and every load
+if (window.REF_BLOCK) window.REF_BLOCK.on(function () {
+  if (figMetaEl) figMetaEl.textContent = srcMeta('fig');
+  if (typeof window.REF_ON_CHANGE === 'function') window.REF_ON_CHANGE();
+});
 
 // THE CUT, FROM EITHER DOOR (2026-09-03). The panel's select and the editor's
 // quick-action button both land here, so the extra thing this control does
@@ -230194,6 +231445,8 @@ window.REFPLANE = {
     var b = (window.BLUEPRINT && window.BLUEPRINT.badge()) || '';
     if (which === 'model') return a;
     if (which === 'bp') return b;
+    if (which === 'fig') { var R = window.REF_BLOCK && window.REF_BLOCK.get();
+      return R && R.figures ? Object.keys(R.figures).length + '' : ''; }
     return a && b ? a + ' · ' + b : a || b;
   },
   // blueprint.js after placing, or after its summary changed: repaint what
@@ -230699,7 +231952,20 @@ var booted = false, bootP = null;
 var folds = {};
 try { folds = JSON.parse(localStorage.getItem(LS_FOLD) || '{}') || {}; } catch (e) {}
 
-// ---- storage: IndexedDB, two keys (the config and the image) --------------
+// ---- storage: THE BUILD'S REFERENCE BLOCK (REF-WIZARD, WS-101) -----------------
+// The desk's state is the CURRENT BUILD's: ref_block.js's `ref.desk`, carried in
+// the build's envelope beside the spec (garage.js), so a blueprint travels with
+// the aeroplane it was pinned up for, and the blueprint the wizard loads and the
+// one loaded here are one object. The sheet is kept by its content hash in the
+// one store the garage and drafting.html share (REF_BLOCK.sheetPut / sheetGet).
+// Every save also writes `ref.views`, the table's projection of each view
+// (REF_BLOCK.deskToViews), which the garage's blueprint view and the drafting
+// tools read. A reference with views and no desk (the drafting table's, a
+// candidate's) seeds the desk from its views (REF_BLOCK.viewsToDesk).
+//
+// MIGRATION: the desk used to be ONE per device (IndexedDB 'flydiy-blueprint',
+// keys cfg / img). Once, when the working build has no blueprint of its own, a
+// sheet left there is adopted into it (the old store is left as it was).
 function idb(fn) {
   return new Promise(function (res) {
     try {
@@ -230719,19 +231985,35 @@ function dbGet(key) {
     t.onerror = function () { res(null); };
   });
 }
-function dbPut(key, val) {
-  return idb(function (db, res) {
-    var tx = db.transaction(STORE, 'readwrite');
-    if (val == null) tx.objectStore(STORE).delete(key);
-    else tx.objectStore(STORE).put(val, key);
-    tx.oncomplete = function () { res(true); };
-    tx.onerror = function () { res(false); };
+var LS_MIGRATED = 'flydiy.bp.migrated';
+function RB() { return window.REF_BLOCK || null; }
+// the pure half, as ref_block.js's converters take it
+var PURE = { bpMpp: bpMpp, bpDims: bpDims, bpExt: bpExt, bpBox: bpBox, bpToOriented: bpToOriented,
+             bpFromOriented: bpFromOriented, bpNormDeg: bpNormDeg };
+function deskViews(state) {
+  var R = RB(), C = window.DT_CORE;
+  return R && C ? R.deskToViews(state, PURE, C) : {};
+}
+// the desk's state into the build's block: the desk, the sheet's hash, the views
+var saveT = 0, imgMeta = null;
+function writeBlock() {
+  var R = RB();
+  if (!R) return;
+  R.edit(function (r) {
+    r.desk = R.deskForBlock(BP);
+    if (imgMeta) r.image = Object.assign({}, r.image || {}, imgMeta);
+    var old = r.views || {}, nv = deskViews(BP), out = {};
+    // a view the desk has is the desk's; one it has not keeps the table's own (never one the desk made and dropped)
+    ['side', 'top', 'front'].forEach(function (k) {
+      if (nv[k]) out[k] = nv[k];
+      else if (old[k] && old[k].from !== 'desk') out[k] = old[k];
+    });
+    r.views = out;
   });
 }
-var saveT = 0;
 function save() {
   clearTimeout(saveT);
-  saveT = setTimeout(function () { dbPut('cfg', JSON.stringify(BP)); }, 300);
+  saveT = setTimeout(writeBlock, 300);
 }
 
 function decodeBlob(blob) {
@@ -230743,29 +232025,82 @@ function decodeBlob(blob) {
   });
 }
 
+// the old device-wide desk, adopted once into a build that has no blueprint
+function migrateOld(r) {
+  var done = false;
+  try { done = localStorage.getItem(LS_MIGRATED) === '1'; } catch (e) {}
+  if (done || (r && (r.desk || r.views || (r.image && r.image.sha256)))) return Promise.resolve(null);
+  return Promise.all([dbGet('cfg'), dbGet('img')]).then(function (q) {
+    var j = null;
+    try { j = q[0] ? JSON.parse(q[0]) : null; } catch (e) { j = null; }
+    // nothing to adopt: never asked again. A sheet to adopt marks the flag only once it is in the build's block (boot)
+    if (!q[1] || !j || !j.sheet) { try { localStorage.setItem(LS_MIGRATED, '1'); } catch (e) {} return null; }
+    return RB().sheetPut(q[1]).then(function (hash) {
+      return { desk: j, image: { sha256: hash, file: j.sheet.name || 'blueprint', size: [j.sheet.w, j.sheet.h] }, blob: q[1] };
+    });
+  });
+}
 function boot() {
   if (bootP) return bootP;
-  bootP = Promise.all([dbGet('cfg'), dbGet('img')]).then(function (r) {
-    if (r[0]) {
-      try {
-        var j = JSON.parse(r[0]), f = fresh();
-        for (var k in f) if (!(k in j)) j[k] = f[k];
-        for (var k2 in f.rig) if (!(k2 in j.rig)) j.rig[k2] = f.rig[k2];
-        BP = j;
-      } catch (e) {}
+  var R = RB(), r = R ? R.get() : null, blob = null;
+  bootP = (R ? migrateOld(r) : Promise.resolve(null)).then(function (mig) {
+    var f = fresh(), st = null;
+    imgMeta = null;
+    if (mig) {
+      st = mig.desk; blob = mig.blob; imgMeta = mig.image;
+      R.edit(function (b) { b.desk = R.deskForBlock(Object.assign(fresh(), st)); b.image = mig.image; });
+      r = R.get();
+      // the old store itself is left as it was: the flag only says it was adopted, the sheet is never deleted
+      if (r && r.desk) try { localStorage.setItem(LS_MIGRATED, '1'); } catch (e) {}
+    } else if (r && r.desk) st = JSON.parse(JSON.stringify(r.desk));
+    else if (r && r.views && window.DT_CORE) {
+      var sz = r.image && r.image.size;
+      st = R.viewsToDesk(r.views, sz ? { w: sz[0], h: sz[1], name: r.image.file || 'blueprint' } : null, PURE, window.DT_CORE);
     }
-    if (!r[1]) { if (BP.sheet) BP.sheet = null; return null; }
-    return decodeBlob(r[1]);
+    if (st) {
+      for (var k in f) if (!(k in st)) st[k] = f[k];
+      for (var k2 in f.rig) if (!(k2 in st.rig)) st.rig[k2] = f.rig[k2];
+      BP = st;
+      if (mig) save();              // an adopted desk writes its views (the projection) into the block
+    } else BP = f;
+    var hash = r && r.image && r.image.sha256;
+    if (blob) return decodeBlob(blob);
+    if (!hash) return null;
+    return R.sheetGet(hash).then(function (b) { return b ? decodeBlob(b) : null; });
   }).then(function (im) {
     IMG = im;
+    // a seeded desk learns its sheet's size off the image (a table block may not say it)
+    if (IMG && !BP.sheet) BP.sheet = { w: IMG.naturalWidth || IMG.width, h: IMG.naturalHeight || IMG.height,
+      name: (r && r.image && r.image.file) || 'blueprint' };
     booted = true;
+    disposeTex();
     sync3D();
     repaintPanel();
+    if (desk && !desk.el.hidden) { paintSide(); paintSteps(); fit(); }
+    if (window.BP_VIEW && window.BP_VIEW.sheet) window.BP_VIEW.sheet();
   });
   return bootP;
 }
+// ANOTHER BUILD ON THE STAND: its own reference, its own sheet (or none)
+function rebootFor() {
+  clearTimeout(saveT);
+  bootP = null; booted = false; IMG = null; prevCache = null;
+  boot();
+}
 
 // ---- loading a sheet --------------------------------------------------------
+// the sheet into the shared store; resolves when the build's block names it
+function keepSheet(blob, name, W, H) {
+  var R = RB();
+  imgMeta = { file: name, size: [W, H] };
+  if (!R) return Promise.resolve(null);
+  return R.sheetPut(blob).then(function (hash) {
+    imgMeta.sha256 = hash;
+    writeBlock();
+    if (window.BP_VIEW && window.BP_VIEW.sheet) window.BP_VIEW.sheet();
+    return hash;
+  });
+}
 function loadFile(file) {
   if (!file || !/^image\//.test(file.type || '')) {
     note('That is not an image. A blueprint is loaded as a PNG, JPEG or WebP.');
@@ -230783,9 +232118,8 @@ function loadFile(file) {
       BP.rig = keepRig; BP.rig.placed = false;
       BP.sheet = { w: W, h: H, name: file.name || 'blueprint' };
       IMG = img;
-      dbPut('img', blob);
+      keepSheet(blob, BP.sheet.name, W, H);
       disposeTex();
-      save();
       if (desk) { setStep('scale'); fit(); }
       sync3D(); repaintPanel();
     };
@@ -230838,7 +232172,7 @@ function loadLibrary(key) {
         BP.nextId = BP.views.reduce(function (n, v) { return Math.max(n, v.id + 1); }, 1);
         BP.sel = BP.views.length ? BP.views[0].id : null;
         IMG = im;
-        dbPut('img', blob);
+        keepSheet(blob, e.name, BP.sheet.w, BP.sheet.h);
         disposeTex();
         place3D();
         return true;
@@ -230847,12 +232181,19 @@ function loadLibrary(key) {
 }
 
 function clearAll() {
-  if (!confirm('Take the blueprint down? The sheet, its scale and its views are deleted.'))
-    return;
-  BP = fresh(); IMG = null;
-  dbPut('img', null); dbPut('cfg', null);
+  if (!confirm('Take the blueprint down? The sheet, its scale and its views leave this aeroplane\'s reference ' +
+      '(its figures stay).')) return;
+  BP = fresh(); IMG = null; imgMeta = null;
+  clearTimeout(saveT);
+  var R = RB();
+  if (R) R.edit(function (r) {
+    delete r.desk; delete r.image;
+    var v = r.views || {};
+    ['side', 'top', 'front'].forEach(function (k) { if (v[k] && v[k].from === 'desk') delete v[k]; });
+  });
   disposeTex(); sync3D(); repaintPanel();
   if (desk) closeDesk();
+  if (window.BP_VIEW && window.BP_VIEW.sheet) window.BP_VIEW.sheet();
 }
 
 // ---- views -----------------------------------------------------------------
@@ -231824,6 +233165,10 @@ function fillPanel(host, U) {
   var L = bpLayout(BP);
   var top = U.pills(host);
   U.pill(top, 'open the desk', function () { openDesk(); }, 'Scale, views, orientation, ground line');
+  // REF-WIZARD (1): the garage's blueprint view - the build's outline over this sheet, side, top or front
+  if (window.BP_VIEW && L.ok && BP.views.length)
+    U.pill(top, 'blueprint view', function () { window.BP_VIEW.open(); },
+      'Look at your build as its outline over the blueprint, straight from the side, the top or the front');
   if (L.ok && BP.views.length && !BP.rig.placed)
     U.pill(top, 'place in 3D', function () { place3D(); }, 'Pin the views up in the shed');
   var m = L.mpp;
@@ -231914,8 +233259,12 @@ function fillPanel(host, U) {
   U.pill(fb, 'take the blueprint down', clearAll, 'Delete the sheet and its views');
 }
 
+// REF-WIZARD: ANOTHER BUILD ON THE STAND (a load, a new aeroplane, the wizard's new reference) brings its own reference:
+// the desk follows it - its sheet, its views, its pin-up - or empties
+if (RB()) RB().on(function (r, whole) { if (whole && (booted || bootP)) rebootFor(); });
+
 window.BLUEPRINT = {
-  boot: function () { boot(); },
+  boot: function () { return boot(); },
   open: openDesk,
   panel: function () {
     if (!panelEl) { panelEl = E('div', 'bpPanel'); }
@@ -231933,6 +233282,22 @@ window.BLUEPRINT = {
       (BP.views.length === 1 ? '' : 's') + (BP.rig.placed ? '' : ' · not placed');
   },
   standing: function () { return !!(IMG && BP.rig.placed && BP.on); },
+  // REF-WIZARD: a view's drawn extent and its ground, in the table's metres for that view (its nudge included), for
+  // the blueprint view's snap: { id, box: [x0, y0, x1, y1], ground: y | null } or null
+  extentM: function (kind) {
+    var R = RB(), v = null;
+    for (var i = 0; i < BP.views.length; i++) if (BP.views[i].kind === kind) { v = BP.views[i]; break; }
+    if (!R || !v || !bpMpp(BP.scale)) return null;
+    var d = bpDims(v), e = bpExt(v, d);
+    var corner = function (u, w) { return R.deskMetres(BP, v, bpFromOriented(v, [u, w], d), PURE); };
+    var a = corner(e[0], e[1]), b = corner(e[2], e[3]);
+    var g = null;
+    if (v.ground && v.ground.a) {
+      var ga = R.deskMetres(BP, v, v.ground.a, PURE), gb = v.ground.b ? R.deskMetres(BP, v, v.ground.b, PURE) : ga;
+      g = Math.min(ga[1], gb[1]);
+    }
+    return { id: v.id, bvX: v.bvX || 0, bvY: v.bvY || 0, box: [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1])], ground: g };
+  },
   layout: function () { return bpLayout(BP); },
   state: function () { return BP; },
   // for the screenshot rig and the console: load a File, and where a
@@ -232028,6 +233393,359 @@ window.BLUEPRINT = {
       o[k] = val; save(); sync3D(); repaintPanel();
     },
   },
+};
+
+})();
+</script>
+<script type="text/x-flydiy">
+// bp_view.js — THE BLUEPRINT VIEW, STRAIGHT FROM THE GARAGE (REF-WIZARD, WS-101; the user 28 Nov: "Right now, plane
+// accurate matching remains impossible or very hard. Probably we'll need the ability to switch to blueprint view,
+// straight from the garage, as it is often simpler matching the outline than the full plane").
+//
+// A switch in the garage (the Indicators menu, the reference's Blueprint section) lays a flat, orthographic picture
+// over the 3D view: the build's blueprint (the CURRENT build's reference block, ref_block.js) and, over it, the build
+// drawn as its OUTLINE - side, top or front - in parts (body, glass, wing, tail, cowl, gear ...), live: every editor
+// build redraws it, so a row moved in the properties column moves the line on the drawing.
+//
+// ONE PROJECTION. The outline is the drafting table's own reading of the garage's geometry (tools/drafting/dt_build.js
+// collect: the body sheet and the drawing layers, part-tagged, in the table's frame - metres aft of the spinner's tip,
+// above the thrust line, to starboard) and the sheet is placed by the table's own map (dt_core.js toPx / fromPx, the
+// build's `ref.views`), so the garage, table.js, quickshot --sheet and GATE DRAFTING read one registration.
+//
+// It is a DISPLAY: it never writes the spec. The one thing it writes is the drawing's nudge against the aeroplane (the
+// arrows), into the reference block - the desk's `bvX` / `bvY` when the desk holds that view, else the table's origin.
+(function () {
+'use strict';
+
+var VIEWS = [['side', 'side'], ['top', 'top'], ['front', 'front']];
+var S = { open: false, view: 'side', zoom: 0, panX: 0, panY: 0, opacity: 0.6, parts: true,
+          tris: null, partsArr: null, rast: null, rastKey: '', img: null, imgHash: null, imgP: null,
+          dirty: true, buildT: 0, rastT: 0, fitDone: {} };
+var LS = 'flydiy.bpview';
+try { var sv = JSON.parse(localStorage.getItem(LS) || '{}'); if (sv.view) S.view = sv.view;
+  if (sv.opacity != null) S.opacity = +sv.opacity; if (sv.parts != null) S.parts = !!sv.parts; } catch (e) {}
+function keep() { try { localStorage.setItem(LS, JSON.stringify({ view: S.view, opacity: S.opacity, parts: S.parts })); } catch (e) {} }
+
+var layer = null, cv = null, cx = null, bar = null, msg = null, readout = null;
+function C() { return window.DT_CORE || null; }
+function RB() { return window.REF_BLOCK || null; }
+function ref() { var R = RB(); return R ? R.get() : null; }
+function V() { var r = ref(); return r && r.views ? r.views[S.view] || null : null; }
+
+// ---- the DOM: a layer under the garage's floating chrome, over the 3D view ---------------------------------------
+function E(tag, cls, txt) { var d = document.createElement(tag); if (cls) d.className = cls; if (txt != null) d.textContent = txt; return d; }
+function btn(host, label, fn, title, cls) {
+  var b = E('button', 'pill' + (cls ? ' ' + cls : ''), label);
+  b.type = 'button'; if (title) b.title = title; b.onclick = fn; host.appendChild(b); return b;
+}
+function build() {
+  if (layer) return;
+  var host = document.getElementById('edView') || document.body;
+  layer = E('div'); layer.id = 'bpvLayer';
+  cv = E('canvas'); cv.id = 'bpvCanvas'; layer.appendChild(cv);
+  cx = cv.getContext('2d');
+  bar = E('div'); bar.id = 'bpvBar';
+  VIEWS.forEach(function (v) {
+    btn(bar, v[1], function () { setView(v[0]); }, 'The ' + v[1] + ' view', 'bpvTab').dataset.v = v[0];
+  });
+  var op = E('input'); op.type = 'range'; op.min = 0; op.max = 1; op.step = 0.05; op.value = S.opacity;
+  op.title = 'The blueprint\'s opacity'; op.className = 'bpvOp';
+  op.oninput = function () { S.opacity = +op.value; keep(); draw(); };
+  bar.appendChild(op);
+  btn(bar, 'parts', function (e) { S.parts = !S.parts; keep(); S.rastKey = ''; paintBar(); draw(); },
+    'The outline in its parts\' colours, or one line', 'bpvParts');
+  var nud = E('span', 'bpvNudge');
+  [['←', -1, 0], ['→', 1, 0], ['↑', 0, 1], ['↓', 0, -1]].forEach(function (a) {
+    btn(nud, a[0], function (e) { nudge(a[1] * (e.shiftKey ? 0.1 : 0.01), a[2] * (e.shiftKey ? 0.1 : 0.01)); },
+      'Move the drawing against the aeroplane by 1 cm (shift: 10 cm)');
+  });
+  bar.appendChild(nud);
+  btn(bar, 'snap', function () { snap(); }, 'Line the drawing up with the build: the nose, the ground (or the bottom) and ' +
+    'the centreline - then the arrows for the last centimetres');
+  btn(bar, 'fit', function () { fit(); draw(); }, 'The whole view on screen');
+  btn(bar, 'desk', function () { if (window.BLUEPRINT && window.BLUEPRINT.open) window.BLUEPRINT.open(); },
+    'The blueprint desk: load the sheet, scale it, cut the views');
+  btn(bar, '✕', function () { close(); }, 'Back to the 3D view', 'bpvClose');
+  layer.appendChild(bar);
+  readout = E('div'); readout.id = 'bpvRead'; layer.appendChild(readout);
+  msg = E('div'); msg.id = 'bpvMsg'; layer.appendChild(msg);
+  host.insertBefore(layer, host.firstChild);
+  layer.hidden = true;
+  bindPointer();
+  window.addEventListener('resize', function () { if (S.open) { size(); S.rastKey = ''; draw(); } });
+  window.addEventListener('keydown', function (e) {
+    if (!S.open) return;
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'SELECT' || t === 'TEXTAREA') return;
+    var d = e.shiftKey ? 0.1 : 0.01;
+    if (e.key === 'Escape') { close(); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft') { nudge(-d, 0); e.preventDefault(); }
+    else if (e.key === 'ArrowRight') { nudge(d, 0); e.preventDefault(); }
+    else if (e.key === 'ArrowUp') { nudge(0, d); e.preventDefault(); }
+    else if (e.key === 'ArrowDown') { nudge(0, -d); e.preventDefault(); }
+  });
+}
+function paintBar() {
+  if (!bar) return;
+  bar.querySelectorAll('.bpvTab').forEach(function (b) { b.classList.toggle('on', b.dataset.v === S.view); });
+  var p = bar.querySelector('.bpvParts'); if (p) p.classList.toggle('on', S.parts);
+}
+function size() {
+  var r = layer.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+  cv.width = Math.max(1, Math.round(r.width * d)); cv.height = Math.max(1, Math.round(r.height * d));
+}
+
+// ---- the outline: the garage's own geometry, read the table's way -------------------------------------------------
+function collect() {
+  var U = window.CAGE_UI, DB = window.DT_BUILD, G2 = window.CAGE2;
+  if (!U || !DB || !U.scene || !U.lastSheet) return false;
+  var P = U.P || {}, FS = ((G2 && G2.CAGE_UNIT) || 1) * (P.planeScale || 1);
+  try {
+    U.scene.updateMatrixWorld(true);
+    var B = DB.collect({ THREE: window.THREE }, U.scene, U.lastSheet, FS, U.scene);
+    S.tris = B.tris; S.partsArr = B.parts; S.frame = B.frame;
+  } catch (e) { S.tris = null; console.warn('blueprint view: the outline could not be read', e); return false; }
+  S.rastKey = '';
+  return true;
+}
+// the plane's extent in a view's metres (for the first fit)
+function planeBox(view) {
+  var T = S.tris, Cc = C();
+  if (!T || !Cc) return null;
+  var b = [1e9, 1e9, -1e9, -1e9];
+  for (var i = 0; i < T.length; i += 3) {
+    var q = Cc.proj(view, T[i], T[i + 1], T[i + 2]);
+    if (q[0] < b[0]) b[0] = q[0]; if (q[1] < b[1]) b[1] = q[1];
+    if (q[0] > b[2]) b[2] = q[0]; if (q[1] > b[3]) b[3] = q[1];
+  }
+  return b[2] > b[0] ? b : null;
+}
+// the screen: view metres -> canvas pixels, pan + zoom (zoom: canvas px a metre; Y up)
+function scr(X, Y) { return [S.panX + X * S.zoom, S.panY - Y * S.zoom]; }
+function raster() {
+  var Cc = C(), W = cv.width, H = cv.height;
+  if (!Cc || !S.tris) { S.rast = null; return; }
+  var key = [S.view, W, H, S.zoom.toFixed(4), S.panX.toFixed(1), S.panY.toFixed(1), S.parts, S.tris.length].join('|');
+  if (key === S.rastKey && S.rast) return;
+  // the screen as a table view: origin at the pan, k the zoom, no turn
+  var Vs = { ox: S.panX, oy: S.panY, k: S.zoom, rot: 0, flip: false };
+  var id = Cc.raster(S.view, S.tris, S.partsArr, Vs, W, H, 0, 0);
+  var e = Cc.edges(id, W, H);
+  var c = document.createElement('canvas'); c.width = W; c.height = H;
+  var g = c.getContext('2d'), im = g.createImageData(W, H), D = im.data;
+  var col = {};
+  Cc.PARTS.forEach(function (p, i) { var h = Cc.COLOURS[p]; if (h) col[i] = [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; });
+  var one = [214, 40, 40];
+  // two pixels wide (the pixel, its right and lower neighbours): a one-pixel edge reads as a dotted line over a drawing
+  var lw = Math.max(2, Math.round(1.5 * (window.devicePixelRatio || 1)));
+  for (var i = 0; i < e.length; i++) {
+    var p = e[i]; if (!p) continue;
+    if (p === Cc.PID.inside) continue;               // the inside is the table's check, not a line to match
+    var c3 = S.parts ? (col[p] || [0, 0, 0]) : one, x = i % W;
+    for (var dy = 0; dy < lw; dy++) for (var dx = 0; dx < lw; dx++) {
+      if (x + dx >= W) continue;
+      var j = i + dx + dy * W; if (j >= e.length) continue;
+      D[j * 4] = c3[0]; D[j * 4 + 1] = c3[1]; D[j * 4 + 2] = c3[2]; D[j * 4 + 3] = 255;
+    }
+  }
+  g.putImageData(im, 0, 0);
+  S.rast = { cv: c, zoom: S.zoom, panX: S.panX, panY: S.panY };
+  S.rastKey = key;
+}
+
+// ---- the sheet: the build's reference image, by hash ---------------------------------------------------------------
+function sheet() {
+  var r = ref(), h = r && r.image && r.image.sha256, R = RB();
+  if (!h || !R) { S.img = null; S.imgHash = null; return Promise.resolve(null); }
+  if (h === S.imgHash && (S.img || S.imgP)) return S.imgP || Promise.resolve(S.img);
+  S.imgHash = h; S.img = null;
+  S.imgP = R.sheetGet(h).then(function (b) {
+    if (!b || S.imgHash !== h) return null;
+    return new Promise(function (res) {
+      var u = URL.createObjectURL(b), im = new Image();
+      im.onload = function () { if (S.imgHash === h) S.img = im; res(im); };
+      im.onerror = function () { URL.revokeObjectURL(u); res(null); };
+      im.src = u;
+    });
+  }).then(function (im) { S.imgP = null; draw(); return im; });
+  return S.imgP;
+}
+
+// ---- drawing ------------------------------------------------------------------------------------------------------
+function fit() {
+  var Cc = C(), Vv = V(), b = planeBox(S.view);
+  var W = cv.width, H = cv.height, box = null;
+  if (Vv && Cc && Vv.box) {
+    var bx = Vv.box, pts = [[bx[0], bx[1]], [bx[2], bx[1]], [bx[2], bx[3]], [bx[0], bx[3]]];
+    box = [1e9, 1e9, -1e9, -1e9];
+    pts.forEach(function (p) { var m = Cc.fromPx(Vv, p[0], p[1]);
+      box[0] = Math.min(box[0], m[0]); box[1] = Math.min(box[1], m[1]); box[2] = Math.max(box[2], m[0]); box[3] = Math.max(box[3], m[1]); });
+  }
+  if (b && box) box = [Math.min(b[0], box[0]), Math.min(b[1], box[1]), Math.max(b[2], box[2]), Math.max(b[3], box[3])];
+  else box = box || b || [-1, -1, 10, 3];
+  var top = 150 * (window.devicePixelRatio || 1);          // the garage's top chrome and the bar
+  S.zoom = Math.min(W / (box[2] - box[0]), (H - top) / (box[3] - box[1])) * 0.9;
+  S.panX = W / 2 - (box[0] + box[2]) / 2 * S.zoom;
+  S.panY = top + (H - top) / 2 + (box[1] + box[3]) / 2 * S.zoom;
+  S.fitDone[S.view] = true;
+}
+var drawQ = 0;
+function draw() {
+  if (!S.open || drawQ) return;
+  drawQ = requestAnimationFrame(function () { drawQ = 0; paint(); });
+}
+function paint() {
+  var W = cv.width, H = cv.height, Cc = C(), Vv = V();
+  cx.setTransform(1, 0, 0, 1, 0, 0);
+  cx.fillStyle = '#16191e'; cx.fillRect(0, 0, W, H);
+  if (!S.zoom || !S.fitDone[S.view]) fit();
+  // the sheet, through the view's map: sheet px -> view metres (affine) -> screen
+  if (Vv && Cc) {
+    var o = Cc.fromPx(Vv, 0, 0), ax = Cc.fromPx(Vv, 1, 0), ay = Cc.fromPx(Vv, 0, 1);
+    var s0 = scr(o[0], o[1]), s1 = scr(ax[0], ax[1]), s2 = scr(ay[0], ay[1]);
+    cx.save();
+    cx.setTransform(s1[0] - s0[0], s1[1] - s0[1], s2[0] - s0[0], s2[1] - s0[1], s0[0], s0[1]);
+    var bx = Vv.box || (S.img ? [0, 0, S.img.naturalWidth, S.img.naturalHeight] : null);
+    if (bx) {
+      cx.beginPath(); cx.rect(bx[0], bx[1], bx[2] - bx[0], bx[3] - bx[1]); cx.clip();
+      cx.fillStyle = '#f6f4ee'; cx.fillRect(bx[0], bx[1], bx[2] - bx[0], bx[3] - bx[1]);
+      if (S.img) { cx.globalAlpha = S.opacity; cx.drawImage(S.img, 0, 0); cx.globalAlpha = 1; }
+    }
+    cx.restore();
+  }
+  // the outline: the last raster, moved with the pan / zoom until the next one lands
+  if (S.rast) {
+    var k = S.zoom / S.rast.zoom;
+    cx.imageSmoothingEnabled = false;
+    cx.setTransform(k, 0, 0, k, S.panX - S.rast.panX * k, S.panY - S.rast.panY * k);
+    cx.drawImage(S.rast.cv, 0, 0);
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+  }
+  // the origin: the spinner's tip (the hub head-on) - what the drawing is registered on
+  var oc = scr(0, 0), d = window.devicePixelRatio || 1;
+  cx.strokeStyle = '#e03131'; cx.lineWidth = 1.5 * d;
+  cx.beginPath(); cx.arc(oc[0], oc[1], 6 * d, 0, 7); cx.stroke();
+  // the raster follows when the view stands still
+  clearTimeout(S.rastT);
+  // (a raster that lands repaints once; the next pass finds the same key and stops)
+  S.rastT = setTimeout(function () { if (!S.open) return; var key0 = S.rastKey; raster(); if (S.rastKey !== key0) paint(); }, 90);
+  paintMsg();
+}
+function paintMsg() {
+  var r = ref(), Vv = V(), t = '';
+  if (!r || !(r.views && (r.views.side || r.views.top || r.views.front)))
+    t = 'No blueprint on this aeroplane yet: load and scale one at the desk (Reference plane > Blueprint), then come back.';
+  else if (!Vv) t = 'This aeroplane\'s blueprint has no ' + S.view + ' view: cut one at the desk.';
+  else if (!S.img) t = r.image && r.image.sha256 ? 'The sheet is not on this device - add the image at the desk (it is kept here, never uploaded).' : '';
+  if (!S.tris) t = (t ? t + ' ' : '') + 'The outline appears with the next build.';
+  msg.textContent = t; msg.hidden = !t;
+  var I = (r && r.identity) || {};
+  readout.textContent = (I.variant || I.name || '') + (Vv && Vv.from === 'desk' ? '' : Vv ? ' · the drafting table\'s registration' : '');
+}
+
+// ---- the nudge: the drawing against the aeroplane, in metres ------------------------------------------------------
+function nudge(dX, dY) {
+  var r = ref(), B = window.BLUEPRINT, Cc = C(), R = RB();
+  if (!r || !R || !Cc || !r.views || !r.views[S.view]) return;
+  var st = B && B.state ? B.state() : null, dv = null;
+  if (r.desk && st && st.views) for (var i = 0; i < st.views.length; i++) if (st.views[i].kind === S.view) { dv = st.views[i]; break; }
+  if (dv && B.api && B.api.set) {
+    B.api.set(dv.id, 'bvX', +((dv.bvX || 0) + dX).toFixed(4));
+    B.api.set(dv.id, 'bvY', +((dv.bvY || 0) + dY).toFixed(4));
+  } else {
+    // a table registration (no desk view): the origin moves against the drawing
+    R.edit(function (b) {
+      var T = b.views[S.view], p = Cc.toPx(T, -dX, -dY);
+      Cc.placeOrigin(T, +p[0].toFixed(3), +p[1].toFixed(3));
+    });
+  }
+  draw();
+}
+
+// THE SNAP: the drawing's extent (the desk's, the box the ink fills) laid on the build's - the side view's nose and
+// ground line (else its bottom), the plan's nose and centreline, the front view's centreline and ground - through the
+// same nudge the arrows write. A table registration (no desk view) is already placed on its marks: nothing to snap.
+function snap() {
+  var B = window.BLUEPRINT, E = B && B.extentM ? B.extentM(S.view) : null, pb = planeBox(S.view);
+  if (!E || !pb) { msg.textContent = 'Nothing to snap: this view is registered on the drafting table\'s marks, or the outline is not read yet.'; msg.hidden = false; return; }
+  var b = E.box, gy = E.ground != null ? E.ground : b[1], dX, dY;
+  if (S.view === 'side') { dX = pb[0] - b[0]; dY = pb[1] - gy; }
+  else if (S.view === 'top') { dX = pb[0] - b[0]; dY = (pb[1] + pb[3]) / 2 - (b[1] + b[3]) / 2; }
+  else { dX = (pb[0] + pb[2]) / 2 - (b[0] + b[2]) / 2; dY = pb[1] - gy; }
+  B.api.set(E.id, 'bvX', +(E.bvX + dX).toFixed(4));
+  B.api.set(E.id, 'bvY', +(E.bvY + dY).toFixed(4));
+  draw();
+}
+
+// ---- pointer: drag to pan, wheel / pinch to zoom ------------------------------------------------------------------
+function bindPointer() {
+  var ptrs = new Map(), pinch = null;
+  cv.addEventListener('pointerdown', function (e) {
+    cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+    if (ptrs.size === 2) { var a = Array.from(ptrs.values()); pinch = { d: Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]), z: S.zoom, px: S.panX, py: S.panY, mx: (a[0][0] + a[1][0]) / 2, my: (a[0][1] + a[1][1]) / 2 }; }
+  });
+  cv.addEventListener('pointermove', function (e) {
+    if (!ptrs.has(e.pointerId)) return;
+    var prev = ptrs.get(e.pointerId), d = window.devicePixelRatio || 1;
+    ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+    if (ptrs.size === 2 && pinch) {
+      var a = Array.from(ptrs.values()), dd = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]);
+      var r = cv.getBoundingClientRect(), k = dd / pinch.d, mx = (pinch.mx - r.left) * d, my = (pinch.my - r.top) * d;
+      S.zoom = pinch.z * k; S.panX = mx - (mx - pinch.px) * k; S.panY = my - (my - pinch.py) * k; draw(); return;
+    }
+    S.panX += (e.clientX - prev[0]) * d; S.panY += (e.clientY - prev[1]) * d; draw();
+  });
+  var up = function (e) { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  cv.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    var r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    var mx = (e.clientX - r.left) * d, my = (e.clientY - r.top) * d, k = Math.exp(-e.deltaY * 0.0015);
+    S.zoom *= k; S.panX = mx - (mx - S.panX) * k; S.panY = my - (my - S.panY) * k; draw();
+  }, { passive: false });
+}
+
+// ---- the doors ----------------------------------------------------------------------------------------------------
+function setView(v) { S.view = v; keep(); S.rastKey = ''; paintBar(); draw(); }
+function open(view) {
+  build();
+  if (view) S.view = view;
+  S.open = true; layer.hidden = false;
+  document.body.classList.add('bpvOpen');
+  if (window.BLUEPRINT && window.BLUEPRINT.boot) window.BLUEPRINT.boot();
+  size(); paintBar();
+  // the outline read afresh: builds that ran while the view was shut (a load, a new aeroplane) are not in the last one
+  if (S.dirty || !S.tris) { if (collect()) S.dirty = false; }
+  sheet(); S.fitDone = {};
+  draw();
+  if (typeof window.REF_ON_CHANGE === 'function') window.REF_ON_CHANGE();
+}
+function close() {
+  if (!layer) return;
+  S.open = false; layer.hidden = true;
+  document.body.classList.remove('bpvOpen');
+  if (typeof window.REF_ON_CHANGE === 'function') window.REF_ON_CHANGE();
+}
+// every editor build ends here (editor.js applyVis): the outline follows the rows, read once the builds settle
+function after() {
+  S.dirty = true;
+  if (!S.open) return;
+  clearTimeout(S.buildT);
+  S.buildT = setTimeout(function () { if (S.open && collect()) { S.dirty = false; draw(); } }, 140);
+}
+if (RB()) RB().on(function (r, whole) {
+  if (!S.open) return;
+  if (whole) S.fitDone = {};
+  sheet(); draw();
+});
+
+window.BP_VIEW = {
+  open: open, close: close, after: after, sheet: function () { if (S.open) { sheet(); draw(); } },
+  toggle: function (v) { if (S.open) close(); else open(v); return S.open; },
+  isOpen: function () { return S.open; },
+  setView: setView,
+  // for a rig and the console: the state, and the outline's last read
+  state: S,
 };
 
 })();
@@ -240487,10 +242205,13 @@ function editorInit(api) {
   const REF_KEY = 'ref';
   registerRoot({
     key: REF_KEY, name: 'Reference plane', order: 10,
-    meta: 'display only · not part of your build',
+    meta: 'rides with your build · never flies it',
     // G573: two sources, two rows under the root. Selecting the root shows
     // both sections; selecting a row shows its own.
     kids: [
+      // REF-WIZARD (WS-101): the reference's own numbers, editable (ref_block.js)
+      { key: 'ref.fig', name: 'Figures',
+        badge: () => (window.REFPLANE && window.REFPLANE.badge('fig')) || '' },
       { key: 'ref.model', name: '3D model',
         badge: () => (window.REFPLANE && window.REFPLANE.badge('model')) || '' },
       { key: 'ref.bp', name: 'Blueprint',
@@ -241902,6 +243623,8 @@ function editorInit(api) {
     techApply();
     // the tiles relight when P moved under them (a load, an undo, a preset)
     if (window.DESIGN_FLOW && window.DESIGN_FLOW.sync) window.DESIGN_FLOW.sync();
+    // REF-WIZARD: the blueprint view's outline follows the build (nothing when it is shut)
+    if (window.BP_VIEW && window.BP_VIEW.after) window.BP_VIEW.after();
     const cEl = $('edChanged');
     if (cEl) cEl.textContent = changedHere ? changedHere + ' changed' : '';
     secAllLabel();
@@ -242746,11 +244469,16 @@ function editorInit(api) {
           (can ? '' : ' disabled title="nothing to show on this aeroplane"') + '><i></i>' + lab + '</button>';
       }).join('') : '') +
         '<button type="button" class="edAid edAidRef" data-aid="_ref"' + (standing ? '' : ' disabled title="no reference aeroplane standing"') +
-        '>Reference: ' + (standing ? SAYS[cut] || cut : 'none') + '</button></div>';
+        '>Reference: ' + (standing ? SAYS[cut] || cut : 'none') + '</button>' +
+        // REF-WIZARD (WS-101): THE BLUEPRINT VIEW - the build as its outline over its blueprint, side / top / front
+        (window.BP_VIEW ? '<button type="button" class="edAid' + (window.BP_VIEW.isOpen() ? ' on' : '') + '" data-aid="_bpv" aria-pressed="' +
+          window.BP_VIEW.isOpen() + '" title="The build as its outline over its blueprint, flat: side, top or front"><i></i>Blueprint view</button>' : '') +
+        '</div>';
       body.querySelectorAll('button[data-aid]').forEach(b => {
         b.onclick = () => {
           const k = b.dataset.aid;
           if (k === '_ref') { const R2 = window.REFPLANE; if (R2 && R2.cycleCut) R2.cycleCut(); }
+          else if (k === '_bpv') { if (window.BP_VIEW) window.BP_VIEW.toggle(); }
           else if (G) G.set(k, !G.on(k));
           paint(); syncQuick();
         };
