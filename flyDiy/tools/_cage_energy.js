@@ -2994,7 +2994,7 @@ function wingTankDress(group, s, i, bad, v) {
     return [[zF, y1], [zR, y1], [zR, y0], [zF, y0]];
   };
   const pos = [], idx = [];
-  const tube = (pts, r, n, closed) => {   // a round section swept along points
+  const tube = (pts, r, n, closed, endDisc) => {   // a round section swept along points
     const base = pos.length / 3, ring = pts.length;
     for (let j = 0; j < ring; j++) {
       const a = pts[j], b = pts[closed ? (j + 1) % ring : MathL.min(ring - 1, j + 1)], c = pts[closed ? (j - 1 + ring) % ring : MathL.max(0, j - 1)];
@@ -3005,9 +3005,18 @@ function wingTankDress(group, s, i, bad, v) {
       for (let k = 0; k < n; k++) { const an = 2 * MathL.PI * k / n, cs = MathL.cos(an) * r, sn = MathL.sin(an) * r;
         pos.push(a[0] + px * cs + qx * sn, a[1] + py * cs + qy * sn, a[2] + pz * cs + qz * sn); }
     }
+    // WS-043 (the user's register: "inverted normals on the cap of wing-mounted fuel tanks"): the quad (a, b, c) turned
+    // round -(p cos + q sin) - INTO the tube (t x (t x p) = -p) - so every piece swept here shaded inside out, the filler
+    // cap the most seen; wound the other way they face out
     for (let j = 0; j < (closed ? ring : ring - 1); j++) for (let k = 0; k < n; k++) {
       const a = base + j * n + k, b = base + ((j + 1) % ring) * n + k, c = base + ((j + 1) % ring) * n + (k + 1) % n, d = base + j * n + (k + 1) % n;
-      idx.push(a, b, c, a, c, d); }
+      idx.push(a, c, b, a, d, c); }
+    // an open tube's last ring closed by a disc facing along the sweep (the filler cap's top: it was a bare cylinder)
+    if (endDisc && !closed && ring >= 2) {
+      const L0 = base + (ring - 1) * n, e = pts[ring - 1], c0 = pos.length / 3;
+      pos.push(e[0], e[1], e[2]);
+      for (let k = 0; k < n; k++) idx.push(c0, L0 + k, L0 + (k + 1) % n);
+    }
   };
   const mesh = (slot, name) => {
     if (!idx.length) return;
@@ -3020,9 +3029,17 @@ function wingTankDress(group, s, i, bad, v) {
   const L = MathL.abs(s.x1 - s.x0), xa = s.x0 + sg * 0.004, xb = s.x1 - sg * 0.004;
   // THE END PLATES (the user 10 Nov: the bay's loft is open at its ends - the blue fuel showed through the closing rib's
   // holes): each end's outline filled, in the shell's own material
+  // (WS-043: both ends' fans were wound alike, so they faced the same way along x and one of the two faced INTO the
+  // tank. Each plate is wound to face out of its own end: the outboard one +sg, the inboard one -sg, the fan's own
+  // normal read off its outline - y, z - so the frame's fore / aft sign does not matter)
   { const ends = []; for (const x of [s.x0, s.x1]) { const O = outline(x), n = O.length, c = O.reduce((q, p) => [q[0] + p[0] / n, q[1] + p[1] / n], [0, 0]);
+      let nx = 0;
+      for (let j = 0; j < n; j++) { const a = O[j], b = O[(j + 1) % n];
+        nx += (a[1] - c[1]) * (b[0] - c[0]) - (a[0] - c[0]) * (b[1] - c[1]); }   // the fan (c, a, b)'s x, at (x, y, z) = (x, p1, p0)
+      const flip = nx * (x === s.x1 ? sg : -sg) < 0;
       const b0 = pos.length / 3; pos.push(x, c[1], c[0]); for (const p of O) pos.push(x, p[1], p[0]);
-      for (let j = 0; j < n; j++) idx.push(b0, b0 + 1 + j, b0 + 1 + (j + 1) % n); ends.push(1); }
+      for (let j = 0; j < n; j++) { const p1 = b0 + 1 + j, p2 = b0 + 1 + (j + 1) % n; if (flip) idx.push(b0, p2, p1); else idx.push(b0, p1, p2); }
+      ends.push(1); }
     if (idx.length) { const g = new T3.BufferGeometry(); g.setAttribute('position', new T3.Float32BufferAttribute(pos.slice(), 3)); g.setIndex(idx.slice()); g.computeVertexNormals();
       const m = new T3.Mesh(g, wingShellMat(bad, i, v)); m.name = nm + '_ends'; m.userData.edMarker = 1; group.add(m); }
     pos.length = 0; idx.length = 0; }
@@ -3040,7 +3057,7 @@ function wingTankDress(group, s, i, bad, v) {
     const z = 0.5 * (topPts[0][0] + topPts[topPts.length - 1][0]), y = topPts.reduce((m, p) => MathL.max(m, p[1]), -1e9);
     tube([at(x, z, y - 0.01), at(x, z, y + 0.045)], 0.032, 14, false);
     mesh('hard', 'neck');
-    tube([at(x, z, y + 0.045), at(x, z, y + 0.06)], 0.038, 14, false);
+    tube([at(x, z, y + 0.045), at(x, z, y + 0.06)], 0.038, 14, false, true);
     mesh('mark', 'cap');
     const vz = topPts[topPts.length - 1][0], vy = topPts[topPts.length - 1][1];
     tube([at(x + sg * 0.06, vz, vy), at(x + sg * 0.06, vz, vy + 0.03), at(x + sg * 0.25, vz, vy + 0.035)], 0.0045, 6, false);

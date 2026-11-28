@@ -5455,6 +5455,26 @@ function buildDecPanel() {
   num('width', 'regW', 0.10, 3.0, 0.02,
       'metres. Locked, this follows the height at the face aspect; unlocked ' +
       'it condenses or stretches the marking to fit the space it has');
+  // WS-053 (the user's register, 27 Nov: "registration width cannot readily be adjusted ... the aspect-ratio lock has
+  // moved far down the panel. Put the ratio-lock option adjacent to registration size controls"): the lock stands
+  // under the width it greys, unticked the width is its own slider (G113.1)
+  // THE REGISTRATION'S LOCK RUNS THE OTHER WAY, and that is not an
+  // inconsistency: a marking is specified by its legal HEIGHT ("300 mm is the
+  // usual"), so height drives width here where an image's width drives its
+  // height. The greyed slider is what says which of the pair is the input.
+  {
+    const apply = () => {
+      const on = !!DEC.regLock;
+      if (GREY.regW) GREY.regW(!on);
+      if (on) { DEC.regW = DEC.regH * Math.max(1.2, ASPECT.regOn || 3.2);
+                if (SYNC.regW) SYNC.regW(); }
+    };
+    LOCK.regH = () => { if (DEC.regLock) apply(); };
+    flag('lock ratio', 'regLock',
+         'hold the face aspect: the width follows the height', apply);
+    apply();
+  }
+
   // THE MARKING'S OWN COLOURS. Null follows the paint's trim (and white), so
   // an aeroplane that never touches these looks exactly as it always has;
   // double-click the label to go back to following.
@@ -5865,23 +5885,6 @@ function buildDecPanel() {
            (was, now) => decReframe(was, now, { l: q + 'L', c: q + 'C' }), det);
       redo();
     }
-  }
-
-  // THE REGISTRATION'S LOCK RUNS THE OTHER WAY, and that is not an
-  // inconsistency: a marking is specified by its legal HEIGHT ("300 mm is the
-  // usual"), so height drives width here where an image's width drives its
-  // height. The greyed slider is what says which of the pair is the input.
-  {
-    const apply = () => {
-      const on = !!DEC.regLock;
-      if (GREY.regW) GREY.regW(!on);
-      if (on) { DEC.regW = DEC.regH * Math.max(1.2, ASPECT.regOn || 3.2);
-                if (SYNC.regW) SYNC.regW(); }
-    };
-    LOCK.regH = () => { if (DEC.regLock) apply(); };
-    flag('lock ratio', 'regLock',
-         'hold the face aspect: the width follows the height', apply);
-    apply();
   }
 
   // THE CERTIFICATION STICKERS (G208.2, the user: "we should be able to

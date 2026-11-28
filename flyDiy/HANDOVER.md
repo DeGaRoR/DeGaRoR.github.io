@@ -319979,3 +319979,23 @@ L40L+M's named list stands.
   cabin darkness was 1 wherever any glass was drawn - a windscreen on a skinless frame darkened every exposed member. Now:
   skinned with glass 1, skinned without 0.4 (as before), an open frame 0 (its members are outside). Moves: skinless builds'
   look (glass or not).
+
+## EDITOR-WINS 4 - THE REGISTRATION'S LOCK BY ITS WIDTH, THE AILERONS' SIDES, THE WING TANK'S CAP, THE WHEEL'S GRIME, THE FIN'S WIRE (28 Nov 2026; branch claude/ready/editor-wins-4)
+- **WS-053 (_cage_ui buildDecPanel).** 'lock ratio' stood far down the decals panel, under the stickers' rows, so the width
+  row it greys could not be found to free. It stands under 'width' now (the registration's own block); unticked, the width
+  is its own slider (G113.1, unchanged).
+- **WS-061 (_cage_wing pickParts `ribSplit`).** A control surface's side caps shared their corner vertices with the skin;
+  computeVertexNormals averaged the two (a 90 deg edge) and the side read dark and smeared. A face standing across the span
+  (|n.x| > 0.85 |n|, the WING-ROOT-NORMALS test) takes its own vertices on the ailerons, flaps and brakes (both planes).
+  Moves: every build's surface meshes (vertex count), not their outline or hinge.
+- **WS-043 (_cage_energy wingTankDress).** The dress tubes were wound into themselves (the quad's normal -(p cos + q sin):
+  every neck, cap, flange, strap, vent and line shaded inside out) - wound outward now; the filler cap is closed by a disc;
+  the two end plates were wound alike so one faced into the tank - each faces out of its own end (its fan's normal read
+  off the outline, so the frame's fore / aft sign does not matter). Garage and fiche only (edMarker).
+- **WS-063 (aeroskin aeroRestBake + AERO_MAIN_VS; app.js buildModel grp.userData.aeroSpin).** A wheel turns as a whole in its
+  modelMatrix and its grime was read at its live craft place - the pattern stood still under the turning tyre. The flown
+  model's wheel parts bake their meshes' rest place IN CRAFT SPACE (aRest w 3, the flight's frame: lateral z, along x, up
+  y) and the shader reads it as it is. The rain / mud reader (app.js) takes w 3 as craft already. Open: under ?flownbake=1
+  the wheels are bones of the fold (skinned) and keep the old read.
+- **WS-075 (_cage_fin).** The fin's control-cage wire (the 2D cage) was drawn whenever the EXPERT rows were on (TAIL CHANTIER
+  2 P2): the player met a debug wire in the shed. It follows the view's 'control cage' display row alone, as the fuselage's.

@@ -3581,6 +3581,7 @@ const AERO_MAIN_VS = `
   // carries its motion in modelMatrix, so it turns with its own paint as before. No rest (the editor, a bench): the posed one, as before.
   vec3 aeroRestP = aRest.w > 1.5 ? aRest.xyz : transformed;
   vCraftPos = (uCraftInv * modelMatrix * vec4(aeroRestP, 1.0)).xyz;
+  if (aRest.w > 2.5) vCraftPos = aRest.xyz;   // WS-063: a spinning wheel's place, baked in craft space - its grime turns with it
   // ...AND WHICH WAY THE SURFACE FACES, IN THE SAME FRAME (2026-09-11). A
   // marking that must land on ONE SIDE of a thin surface cannot be decided
   // from the position: both faces of a centreline fin are the same 30 mm from
@@ -3608,6 +3609,20 @@ const AERO_MAIN_VS = `
 function aeroRestBake(THREE, obj) {
   let done = 0;
   if (!obj || !obj.traverse) return 0;
+  // WS-063 (the user's register: "wheel weathering remains stationary when the wheel rotates"): a WHEEL turns as a whole
+  // in its modelMatrix, so its craft place - where the grime is read - turned under a pattern fixed to the aeroplane.
+  // The objects the flown model lists as spinning (obj.userData.aeroSpin, app.js buildModel: its wheel parts) bake their
+  // meshes' rest place IN CRAFT SPACE (w 3: the flight's frame, model.grp's axes as app.js aeroSetCraft hands them -
+  // lateral z, along x, up y), read as it is: the grime rides the tyre round. Everything else: the object's rest, w 2
+  const spin = obj.userData && Array.isArray(obj.userData.aeroSpin) && obj.userData.aeroSpin.length
+    ? new Set(obj.userData.aeroSpin.filter(Boolean)) : null;
+  let craftM = null;
+  if (spin && THREE.Matrix4) {
+    obj.updateWorldMatrix(true, true);
+    craftM = new THREE.Matrix4().set(0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1)
+      .multiply(new THREE.Matrix4().copy(obj.matrixWorld).invert());
+  }
+  const spun = o => { for (let q = o; q && q !== obj; q = q.parent) if (spin.has(q)) return true; return false; };
   obj.traverse(o => {
     if (!o.isMesh || !o.geometry) return;
     const a = o.geometry.attributes, pa = a && a.position;
@@ -3615,6 +3630,15 @@ function aeroRestBake(THREE, obj) {
     const ms = Array.isArray(o.material) ? o.material : [o.material];
     if (!ms.some(m => m && (m.userData || {}).aeroskin)) return;
     const p = pa.array, n = pa.count, r = new Float32Array(n * 4);
+    if (craftM && !o.isSkinnedMesh && spun(o)) {
+      const M = new THREE.Matrix4().multiplyMatrices(craftM, o.matrixWorld), e = M.elements;
+      for (let i = 0; i < n; i++) { const x = p[i * 3], y = p[i * 3 + 1], z = p[i * 3 + 2];
+        r[i * 4] = e[0] * x + e[4] * y + e[8] * z + e[12]; r[i * 4 + 1] = e[1] * x + e[5] * y + e[9] * z + e[13];
+        r[i * 4 + 2] = e[2] * x + e[6] * y + e[10] * z + e[14]; r[i * 4 + 3] = 3; }
+      o.geometry.setAttribute('aRest', new THREE.BufferAttribute(r, 4));
+      done++;
+      return;
+    }
     for (let i = 0; i < n; i++) { r[i * 4] = p[i * 3]; r[i * 4 + 1] = p[i * 3 + 1]; r[i * 4 + 2] = p[i * 3 + 2]; r[i * 4 + 3] = 2; }
     o.geometry.setAttribute('aRest', new THREE.BufferAttribute(r, 4));
     done++;

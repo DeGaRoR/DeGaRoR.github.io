@@ -748,19 +748,23 @@ function bodyFrameOf(def) {
 // class computing its own (computeVertexNormals) drew a crease at every class boundary. The skin's deliberate hard
 // edges stay hard: those rows are emitted twice in genWing, so they never share a source vertex. Other classes (the
 // caps, the lamp bay) keep their own normals.
-function pickParts(g, keep, toCage, classOf, field, smooth) {
+// `ribSplit` (WS-061, the control surfaces): a face standing across the span (a side cap: its normal within ~30 deg of
+// the lateral axis, the WING-ROOT-NORMALS test) takes its OWN vertices, so the cap shades flat and the skin's normals
+// keep no share of it - one shared corner averaged the skin's normal with the cap's and the side read dark and smeared
+function pickParts(g, keep, toCage, classOf, field, smooth, ribSplit) {
   const nv = g.nv, ok = new Uint8Array(nv);
   for (let i = 0; i < nv; i++) ok[i] = keep(i) ? 1 : 0;
   const out = {};                     // class -> {map,pos,idx,wpos,eseen}
   const bucket = cl => out[cl] || (out[cl] = {
     cl,                               // G214: the field may depend on the class
-    map: new Int32Array(nv).fill(-1), pos: [], idx: [],
+    map: new Int32Array(nv).fill(-1), mapR: ribSplit ? new Int32Array(nv).fill(-1) : null, pos: [], idx: [],
     wpos: [], eseen: new Set(), fld: field ? [] : null });
   const raw = i => [g.pos[i*3], g.pos[i*3+1], g.pos[i*3+2]];
-  const vtx = (B2, i) => {
-    if (B2.map[i] < 0) {
+  const vtx = (B2, i, rib) => {
+    const M = rib && B2.mapR ? B2.mapR : B2.map;
+    if (M[i] < 0) {
       const p = toCage(raw(i));
-      B2.map[i] = B2.pos.length / 3;
+      M[i] = B2.pos.length / 3;
       B2.pos.push(p[0], p[1], p[2]);
       if (B2.src) B2.src.push(i);
       if (B2.fld) {
@@ -768,7 +772,7 @@ function pickParts(g, keep, toCage, classOf, field, smooth) {
         B2.fld.push(a[0], a[1], a[2], a[3]);
       }
     }
-    return B2.map[i];
+    return M[i];
   };
   const edge = (B2, a, b) => {
     const key = a < b ? a + '_' + b : b + '_' + a;
@@ -793,7 +797,14 @@ function pickParts(g, keep, toCage, classOf, field, smooth) {
       cen[0] += p[0] / vs.length; cen[1] += p[1] / vs.length;
       cen[2] += p[2] / vs.length;
     }
-    faces.push({ vs, isQuad, cl: classOf ? classOf(cen, vs) : 'x' });
+    let rib = false;
+    if (ribSplit) {
+      const A = toCage(raw(vs[0])), Bq = toCage(raw(vs[1])), Cq = toCage(raw(vs[2]));
+      const ux = Bq[0] - A[0], uy = Bq[1] - A[1], uz = Bq[2] - A[2], wx = Cq[0] - A[0], wy = Cq[1] - A[1], wz = Cq[2] - A[2];
+      const nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx;
+      rib = Math.abs(nx) > 0.85 * Math.hypot(nx, ny, nz);
+    }
+    faces.push({ vs, isQuad, cl: classOf ? classOf(cen, vs) : 'x', rib });
   }
   // the shared normals (cage space: toCage is a rigid map), area-weighted, one per source vertex
   const NRM = smooth ? new Float32Array(nv * 3) : null;
@@ -822,10 +833,11 @@ function pickParts(g, keep, toCage, classOf, field, smooth) {
     const vs = f.vs, isQuad = f.isQuad;
     const B2 = bucket(f.cl);
     if (NRM && smooth.has(f.cl) && !B2.src) B2.src = [];
+    const rb = f.rib;
     if (isQuad) {
-      const q = vs.map(i => vtx(B2, i));
+      const q = vs.map(i => vtx(B2, i, rb));
       B2.idx.push(q[0], q[1], q[2], q[0], q[2], q[3]);
-    } else B2.idx.push(vtx(B2, vs[0]), vtx(B2, vs[1]), vtx(B2, vs[2]));
+    } else B2.idx.push(vtx(B2, vs[0], rb), vtx(B2, vs[1], rb), vtx(B2, vs[2], rb));
     for (let k = 0; k < vs.length; k++)
       edge(B2, vs[k], vs[(k + 1) % vs.length]);
   }
@@ -2804,7 +2816,7 @@ const wingPost = ctx => {
       // AEROSKIN material and NOT the field would leave one material on
       // both shader branches at once, which is the one thing the split
       // cannot express (the same trap cageCut sprang in G66).
-      const parts = pickParts(gs[nm], yes, toCage, null, wingField(gs[nm]));
+      const parts = pickParts(gs[nm], yes, toCage, null, wingField(gs[nm]), null, true);   // WS-061: the side caps flat
       if (parts.x) {
         const o = WIRE ? new THREE.LineSegments(parts.x.wire, wireMat(nm))
                        : new THREE.Mesh(parts.x.geo, wingMat(nm));
@@ -3004,7 +3016,7 @@ const wingPost = ctx => {
     for (const nm of ['ailR', 'ailL', 'flapR', 'flapL']) {
       const g2 = gs[nm + '2'];
       if (!g2) continue;
-      const pr = pickParts(g2, yes2(), toCage, null, field2(g2));
+      const pr = pickParts(g2, yes2(), toCage, null, field2(g2), null, true);   // WS-061: the side caps flat
       if (pr && pr.x) {
         const o = new THREE.Mesh(pr.x.geo, wingMat(nm, 1));
         if (ex > 0) o.position.set(0, -0.18 * ex, -0.65 * ex);
