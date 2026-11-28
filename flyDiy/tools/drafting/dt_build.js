@@ -75,9 +75,12 @@
   // THE TABLE'S READING OF A DRAWN SCENE (QUICKSHOT-ONE: quickshot.js --sheet hands its own scene here, so the picture
   // and the score are the table's rules on the geometry quickshot draws): the sheet's faces and the outline's layers,
   // part-tagged, in the table frame. scene: the garage's world (x span, y up, z fore); sheet: the cage sheet in cage
-  // units; FS: the sheet's metres a unit
-  function collect(W, scene, sh, FS) {
+  // units; FS: the sheet's metres a unit. root (REF-WIZARD, the garage's blueprint view): the group the sheet and the layers
+  // stand in when that is not the world - the game's mount, pitched and parked in the shed - read in ITS frame (absent:
+  // the world, as before)
+  function collect(W, scene, sh, FS, root) {
     const THREE = W.THREE;
+    const inv = root ? new THREE.Matrix4().copy(root.matrixWorld).invert() : null;
     // ---- collect, in the garage's world (x span, y up, z fore) ----
     const xyz = [], pid = [];
     for (const f of sh.F) {
@@ -102,6 +105,7 @@
       for (let i = 0; i + 2 < n; i += 3) {
         for (let e = 0; e < 3; e++) {
           v.fromBufferAttribute(p, idx ? idx.getX(i + e) : i + e).applyMatrix4(o.matrixWorld);
+          if (inv) v.applyMatrix4(inv);
           xyz.push(v.x, v.y, v.z);
           if (part === 'engine') { if (v.z > engZ) engZ = v.z; engPts.push(v.x, v.y, v.z); }
         }

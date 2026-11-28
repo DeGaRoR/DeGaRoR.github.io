@@ -393,7 +393,20 @@ var booted = false, bootP = null;
 var folds = {};
 try { folds = JSON.parse(localStorage.getItem(LS_FOLD) || '{}') || {}; } catch (e) {}
 
-// ---- storage: IndexedDB, two keys (the config and the image) --------------
+// ---- storage: THE BUILD'S REFERENCE BLOCK (REF-WIZARD, WS-101) -----------------
+// The desk's state is the CURRENT BUILD's: ref_block.js's `ref.desk`, carried in
+// the build's envelope beside the spec (garage.js), so a blueprint travels with
+// the aeroplane it was pinned up for, and the blueprint the wizard loads and the
+// one loaded here are one object. The sheet is kept by its content hash in the
+// one store the garage and drafting.html share (REF_BLOCK.sheetPut / sheetGet).
+// Every save also writes `ref.views`, the table's projection of each view
+// (REF_BLOCK.deskToViews), which the garage's blueprint view and the drafting
+// tools read. A reference with views and no desk (the drafting table's, a
+// candidate's) seeds the desk from its views (REF_BLOCK.viewsToDesk).
+//
+// MIGRATION: the desk used to be ONE per device (IndexedDB 'flydiy-blueprint',
+// keys cfg / img). Once, when the working build has no blueprint of its own, a
+// sheet left there is adopted into it (the old store is left as it was).
 function idb(fn) {
   return new Promise(function (res) {
     try {
@@ -413,19 +426,35 @@ function dbGet(key) {
     t.onerror = function () { res(null); };
   });
 }
-function dbPut(key, val) {
-  return idb(function (db, res) {
-    var tx = db.transaction(STORE, 'readwrite');
-    if (val == null) tx.objectStore(STORE).delete(key);
-    else tx.objectStore(STORE).put(val, key);
-    tx.oncomplete = function () { res(true); };
-    tx.onerror = function () { res(false); };
+var LS_MIGRATED = 'flydiy.bp.migrated';
+function RB() { return window.REF_BLOCK || null; }
+// the pure half, as ref_block.js's converters take it
+var PURE = { bpMpp: bpMpp, bpDims: bpDims, bpExt: bpExt, bpBox: bpBox, bpToOriented: bpToOriented,
+             bpFromOriented: bpFromOriented, bpNormDeg: bpNormDeg };
+function deskViews(state) {
+  var R = RB(), C = window.DT_CORE;
+  return R && C ? R.deskToViews(state, PURE, C) : {};
+}
+// the desk's state into the build's block: the desk, the sheet's hash, the views
+var saveT = 0, imgMeta = null;
+function writeBlock() {
+  var R = RB();
+  if (!R) return;
+  R.edit(function (r) {
+    r.desk = R.deskForBlock(BP);
+    if (imgMeta) r.image = Object.assign({}, r.image || {}, imgMeta);
+    var old = r.views || {}, nv = deskViews(BP), out = {};
+    // a view the desk has is the desk's; one it has not keeps the table's own (never one the desk made and dropped)
+    ['side', 'top', 'front'].forEach(function (k) {
+      if (nv[k]) out[k] = nv[k];
+      else if (old[k] && old[k].from !== 'desk') out[k] = old[k];
+    });
+    r.views = out;
   });
 }
-var saveT = 0;
 function save() {
   clearTimeout(saveT);
-  saveT = setTimeout(function () { dbPut('cfg', JSON.stringify(BP)); }, 300);
+  saveT = setTimeout(writeBlock, 300);
 }
 
 function decodeBlob(blob) {
@@ -437,29 +466,82 @@ function decodeBlob(blob) {
   });
 }
 
+// the old device-wide desk, adopted once into a build that has no blueprint
+function migrateOld(r) {
+  var done = false;
+  try { done = localStorage.getItem(LS_MIGRATED) === '1'; } catch (e) {}
+  if (done || (r && (r.desk || r.views || (r.image && r.image.sha256)))) return Promise.resolve(null);
+  return Promise.all([dbGet('cfg'), dbGet('img')]).then(function (q) {
+    var j = null;
+    try { j = q[0] ? JSON.parse(q[0]) : null; } catch (e) { j = null; }
+    // nothing to adopt: never asked again. A sheet to adopt marks the flag only once it is in the build's block (boot)
+    if (!q[1] || !j || !j.sheet) { try { localStorage.setItem(LS_MIGRATED, '1'); } catch (e) {} return null; }
+    return RB().sheetPut(q[1]).then(function (hash) {
+      return { desk: j, image: { sha256: hash, file: j.sheet.name || 'blueprint', size: [j.sheet.w, j.sheet.h] }, blob: q[1] };
+    });
+  });
+}
 function boot() {
   if (bootP) return bootP;
-  bootP = Promise.all([dbGet('cfg'), dbGet('img')]).then(function (r) {
-    if (r[0]) {
-      try {
-        var j = JSON.parse(r[0]), f = fresh();
-        for (var k in f) if (!(k in j)) j[k] = f[k];
-        for (var k2 in f.rig) if (!(k2 in j.rig)) j.rig[k2] = f.rig[k2];
-        BP = j;
-      } catch (e) {}
+  var R = RB(), r = R ? R.get() : null, blob = null;
+  bootP = (R ? migrateOld(r) : Promise.resolve(null)).then(function (mig) {
+    var f = fresh(), st = null;
+    imgMeta = null;
+    if (mig) {
+      st = mig.desk; blob = mig.blob; imgMeta = mig.image;
+      R.edit(function (b) { b.desk = R.deskForBlock(Object.assign(fresh(), st)); b.image = mig.image; });
+      r = R.get();
+      // the old store itself is left as it was: the flag only says it was adopted, the sheet is never deleted
+      if (r && r.desk) try { localStorage.setItem(LS_MIGRATED, '1'); } catch (e) {}
+    } else if (r && r.desk) st = JSON.parse(JSON.stringify(r.desk));
+    else if (r && r.views && window.DT_CORE) {
+      var sz = r.image && r.image.size;
+      st = R.viewsToDesk(r.views, sz ? { w: sz[0], h: sz[1], name: r.image.file || 'blueprint' } : null, PURE, window.DT_CORE);
     }
-    if (!r[1]) { if (BP.sheet) BP.sheet = null; return null; }
-    return decodeBlob(r[1]);
+    if (st) {
+      for (var k in f) if (!(k in st)) st[k] = f[k];
+      for (var k2 in f.rig) if (!(k2 in st.rig)) st.rig[k2] = f.rig[k2];
+      BP = st;
+      if (mig) save();              // an adopted desk writes its views (the projection) into the block
+    } else BP = f;
+    var hash = r && r.image && r.image.sha256;
+    if (blob) return decodeBlob(blob);
+    if (!hash) return null;
+    return R.sheetGet(hash).then(function (b) { return b ? decodeBlob(b) : null; });
   }).then(function (im) {
     IMG = im;
+    // a seeded desk learns its sheet's size off the image (a table block may not say it)
+    if (IMG && !BP.sheet) BP.sheet = { w: IMG.naturalWidth || IMG.width, h: IMG.naturalHeight || IMG.height,
+      name: (r && r.image && r.image.file) || 'blueprint' };
     booted = true;
+    disposeTex();
     sync3D();
     repaintPanel();
+    if (desk && !desk.el.hidden) { paintSide(); paintSteps(); fit(); }
+    if (window.BP_VIEW && window.BP_VIEW.sheet) window.BP_VIEW.sheet();
   });
   return bootP;
 }
+// ANOTHER BUILD ON THE STAND: its own reference, its own sheet (or none)
+function rebootFor() {
+  clearTimeout(saveT);
+  bootP = null; booted = false; IMG = null; prevCache = null;
+  boot();
+}
 
 // ---- loading a sheet --------------------------------------------------------
+// the sheet into the shared store; resolves when the build's block names it
+function keepSheet(blob, name, W, H) {
+  var R = RB();
+  imgMeta = { file: name, size: [W, H] };
+  if (!R) return Promise.resolve(null);
+  return R.sheetPut(blob).then(function (hash) {
+    imgMeta.sha256 = hash;
+    writeBlock();
+    if (window.BP_VIEW && window.BP_VIEW.sheet) window.BP_VIEW.sheet();
+    return hash;
+  });
+}
 function loadFile(file) {
   if (!file || !/^image\//.test(file.type || '')) {
     note('That is not an image. A blueprint is loaded as a PNG, JPEG or WebP.');
@@ -477,9 +559,8 @@ function loadFile(file) {
       BP.rig = keepRig; BP.rig.placed = false;
       BP.sheet = { w: W, h: H, name: file.name || 'blueprint' };
       IMG = img;
-      dbPut('img', blob);
+      keepSheet(blob, BP.sheet.name, W, H);
       disposeTex();
-      save();
       if (desk) { setStep('scale'); fit(); }
       sync3D(); repaintPanel();
     };
@@ -532,7 +613,7 @@ function loadLibrary(key) {
         BP.nextId = BP.views.reduce(function (n, v) { return Math.max(n, v.id + 1); }, 1);
         BP.sel = BP.views.length ? BP.views[0].id : null;
         IMG = im;
-        dbPut('img', blob);
+        keepSheet(blob, e.name, BP.sheet.w, BP.sheet.h);
         disposeTex();
         place3D();
         return true;
@@ -541,12 +622,19 @@ function loadLibrary(key) {
 }
 
 function clearAll() {
-  if (!confirm('Take the blueprint down? The sheet, its scale and its views are deleted.'))
-    return;
-  BP = fresh(); IMG = null;
-  dbPut('img', null); dbPut('cfg', null);
+  if (!confirm('Take the blueprint down? The sheet, its scale and its views leave this aeroplane\'s reference ' +
+      '(its figures stay).')) return;
+  BP = fresh(); IMG = null; imgMeta = null;
+  clearTimeout(saveT);
+  var R = RB();
+  if (R) R.edit(function (r) {
+    delete r.desk; delete r.image;
+    var v = r.views || {};
+    ['side', 'top', 'front'].forEach(function (k) { if (v[k] && v[k].from === 'desk') delete v[k]; });
+  });
   disposeTex(); sync3D(); repaintPanel();
   if (desk) closeDesk();
+  if (window.BP_VIEW && window.BP_VIEW.sheet) window.BP_VIEW.sheet();
 }
 
 // ---- views -----------------------------------------------------------------
@@ -1518,6 +1606,10 @@ function fillPanel(host, U) {
   var L = bpLayout(BP);
   var top = U.pills(host);
   U.pill(top, 'open the desk', function () { openDesk(); }, 'Scale, views, orientation, ground line');
+  // REF-WIZARD (1): the garage's blueprint view - the build's outline over this sheet, side, top or front
+  if (window.BP_VIEW && L.ok && BP.views.length)
+    U.pill(top, 'blueprint view', function () { window.BP_VIEW.open(); },
+      'Look at your build as its outline over the blueprint, straight from the side, the top or the front');
   if (L.ok && BP.views.length && !BP.rig.placed)
     U.pill(top, 'place in 3D', function () { place3D(); }, 'Pin the views up in the shed');
   var m = L.mpp;
@@ -1608,8 +1700,12 @@ function fillPanel(host, U) {
   U.pill(fb, 'take the blueprint down', clearAll, 'Delete the sheet and its views');
 }
 
+// REF-WIZARD: ANOTHER BUILD ON THE STAND (a load, a new aeroplane, the wizard's new reference) brings its own reference:
+// the desk follows it - its sheet, its views, its pin-up - or empties
+if (RB()) RB().on(function (r, whole) { if (whole && (booted || bootP)) rebootFor(); });
+
 window.BLUEPRINT = {
-  boot: function () { boot(); },
+  boot: function () { return boot(); },
   open: openDesk,
   panel: function () {
     if (!panelEl) { panelEl = E('div', 'bpPanel'); }
@@ -1627,6 +1723,22 @@ window.BLUEPRINT = {
       (BP.views.length === 1 ? '' : 's') + (BP.rig.placed ? '' : ' · not placed');
   },
   standing: function () { return !!(IMG && BP.rig.placed && BP.on); },
+  // REF-WIZARD: a view's drawn extent and its ground, in the table's metres for that view (its nudge included), for
+  // the blueprint view's snap: { id, box: [x0, y0, x1, y1], ground: y | null } or null
+  extentM: function (kind) {
+    var R = RB(), v = null;
+    for (var i = 0; i < BP.views.length; i++) if (BP.views[i].kind === kind) { v = BP.views[i]; break; }
+    if (!R || !v || !bpMpp(BP.scale)) return null;
+    var d = bpDims(v), e = bpExt(v, d);
+    var corner = function (u, w) { return R.deskMetres(BP, v, bpFromOriented(v, [u, w], d), PURE); };
+    var a = corner(e[0], e[1]), b = corner(e[2], e[3]);
+    var g = null;
+    if (v.ground && v.ground.a) {
+      var ga = R.deskMetres(BP, v, v.ground.a, PURE), gb = v.ground.b ? R.deskMetres(BP, v, v.ground.b, PURE) : ga;
+      g = Math.min(ga[1], gb[1]);
+    }
+    return { id: v.id, bvX: v.bvX || 0, bvY: v.bvY || 0, box: [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1])], ground: g };
+  },
   layout: function () { return bpLayout(BP); },
   state: function () { return BP; },
   // for the screenshot rig and the console: load a File, and where a

@@ -256,10 +256,13 @@ function editorInit(api) {
   const REF_KEY = 'ref';
   registerRoot({
     key: REF_KEY, name: 'Reference plane', order: 10,
-    meta: 'display only · not part of your build',
+    meta: 'rides with your build · never flies it',
     // G573: two sources, two rows under the root. Selecting the root shows
     // both sections; selecting a row shows its own.
     kids: [
+      // REF-WIZARD (WS-101): the reference's own numbers, editable (ref_block.js)
+      { key: 'ref.fig', name: 'Figures',
+        badge: () => (window.REFPLANE && window.REFPLANE.badge('fig')) || '' },
       { key: 'ref.model', name: '3D model',
         badge: () => (window.REFPLANE && window.REFPLANE.badge('model')) || '' },
       { key: 'ref.bp', name: 'Blueprint',
@@ -1671,6 +1674,8 @@ function editorInit(api) {
     techApply();
     // the tiles relight when P moved under them (a load, an undo, a preset)
     if (window.DESIGN_FLOW && window.DESIGN_FLOW.sync) window.DESIGN_FLOW.sync();
+    // REF-WIZARD: the blueprint view's outline follows the build (nothing when it is shut)
+    if (window.BP_VIEW && window.BP_VIEW.after) window.BP_VIEW.after();
     const cEl = $('edChanged');
     if (cEl) cEl.textContent = changedHere ? changedHere + ' changed' : '';
     secAllLabel();
@@ -2515,11 +2520,16 @@ function editorInit(api) {
           (can ? '' : ' disabled title="nothing to show on this aeroplane"') + '><i></i>' + lab + '</button>';
       }).join('') : '') +
         '<button type="button" class="edAid edAidRef" data-aid="_ref"' + (standing ? '' : ' disabled title="no reference aeroplane standing"') +
-        '>Reference: ' + (standing ? SAYS[cut] || cut : 'none') + '</button></div>';
+        '>Reference: ' + (standing ? SAYS[cut] || cut : 'none') + '</button>' +
+        // REF-WIZARD (WS-101): THE BLUEPRINT VIEW - the build as its outline over its blueprint, side / top / front
+        (window.BP_VIEW ? '<button type="button" class="edAid' + (window.BP_VIEW.isOpen() ? ' on' : '') + '" data-aid="_bpv" aria-pressed="' +
+          window.BP_VIEW.isOpen() + '" title="The build as its outline over its blueprint, flat: side, top or front"><i></i>Blueprint view</button>' : '') +
+        '</div>';
       body.querySelectorAll('button[data-aid]').forEach(b => {
         b.onclick = () => {
           const k = b.dataset.aid;
           if (k === '_ref') { const R2 = window.REFPLANE; if (R2 && R2.cycleCut) R2.cycleCut(); }
+          else if (k === '_bpv') { if (window.BP_VIEW) window.BP_VIEW.toggle(); }
           else if (G) G.set(k, !G.on(k));
           paint(); syncQuick();
         };
