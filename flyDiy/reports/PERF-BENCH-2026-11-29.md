@@ -9,6 +9,13 @@ same rig, the same plane and the same window as the rows compared with it; the o
 Every change is judged on these four numbers, on the user's box (RTX 3080, 5120x1440, headed Chrome, cold profile unless said),
 and a change lands only when its row shows the gain (or no loss where it is a fix).
 
+THE AEROPLANE (the user, ~17:30: "benchmarks should use realistic planes, like the Cessna T-RUEX. Using the base little plane
+does not cut it"): B1-B3 fly the Cessna 172R T-RUEX (`builds/cessna172r_2026-11-08.json`, byte-identical on Suzanne, master and
+the lab), seeded into the working slot before the page (`boot_perf --seed-build`, the game's own door for a returning player's
+build); B4 the Chinook (`builds/chinook_2026-09-21_corrected.json`). NOTE: the earlier boot_perf rows named "the default Cub"
+flew the stock pin's GEN_DEFAULT ('Garage Special', `tools/_stock_pin.js`), not the Cub - context only, never compared.
+The run: scratchpad `bench_quiet.sh` (Suzanne, L40R, the lab: B1+B2 in one load, B4, then B3 while the window lasts).
+
 EVERY BENCH ROW IS A REAL BROWSER MEASUREMENT (the user: "All tests using real in browser numbers"): headed Chrome on the
 box's GPU. Node or headless figures appear only as diagnosis notes, labelled so; the plane_shot stills (SwiftShader) judge
 looks, never speed.

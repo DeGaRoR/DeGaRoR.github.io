@@ -11,7 +11,7 @@
       if (!B || B.state !== 'gone' || !FR || !U) { if (Date.now() - t0 < 300000) setTimeout(tick, 500); return; }
       if (!window.__dk) window.__dk = { gone: Date.now() };
       const K = window.__dk, age = Date.now() - K.gone;
-      if (!K.off && age > 40000) { K.n = U.uDecN.value; U.uDecN.value = 0; K.off = Date.now(); FR.event && FR.event('decalko', 0, { on: false, slots: K.n }); }
+      if (!K.off && age > (window.__DK_AT || 40000)) { K.n = U.uDecN.value; U.uDecN.value = 0; K.off = Date.now(); FR.event && FR.event('decalko', 0, { on: false, slots: K.n }); }
       if (K.off && !K.back && Date.now() - K.off > 25000) { U.uDecN.value = K.n; K.back = Date.now(); FR.event && FR.event('decalko', 0, { on: true, slots: K.n }); return; }
     } catch (e) {}
     setTimeout(tick, 250);

@@ -147,7 +147,11 @@ const stillness = (A, B) => { if (!A || !B || A.w !== B.w || A.h !== B.h) return
   { const f = opt('init-file', null); if (f) { await cmd('Page.addScriptToEvaluateOnNewDocument', { source: fs.readFileSync(f, 'utf8') }); console.log('  init ' + f); } }
   // a same-origin page first, so the profiler survives the navigation (a
   // cross-origin hop would swap the renderer process)
-  await cmd('Page.addScriptToEvaluateOnNewDocument', { source: require('./_stock_pin.js').pinScript() });   // G770: the OLD stock (GEN_DEFAULT), pinned - a fresh first boot is the Cub
+  // --seed-build <build.json> (29 Nov, the bench: the user's "realistic planes, like the Cessna T-RUEX"): THAT build in the
+  // working slot in place of the stock pin (which writes flydiy.wip unconditionally and so would overwrite any seed)
+  { const SB = opt('seed-build', null);
+    if (SB) { await cmd('Page.addScriptToEvaluateOnNewDocument', { source: 'try{localStorage.setItem("flydiy.wip",' + JSON.stringify(fs.readFileSync(SB, 'utf8')) + ')}catch(e){console.error("seed build:",e)}' }); console.log('  seed-build ' + SB); }
+    else await cmd('Page.addScriptToEvaluateOnNewDocument', { source: require('./_stock_pin.js').pinScript() }); }   // G770: the OLD stock (GEN_DEFAULT), pinned - a fresh first boot is the Cub
   await cmd('Page.navigate', { url: ORIGIN + '/__boot_perf_warm__' }); await sleep(800);
   if (HEADED) try { const v = JSON.parse(await ev('JSON.stringify([innerWidth, innerHeight])')); if (v[0] > 0 && v[1] > 0) VP = v; } catch (e) {}
   await cmd('Profiler.enable'); await cmd('Profiler.setSamplingInterval', { interval: 500 });
