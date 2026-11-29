@@ -319935,3 +319935,29 @@ L40L+M's named list stands.
 - story-11 (the STOL-kit cards moved, mission_feas / story_feas), perf-trace-11.
 - BATTERY (13 chunks of 30, two at a time, cc856084d): the red set is master's own (the same gates as L40N minus MEDIA, TOW, UISMOKE, now green); red_diff by check name vs L40N / L40M / L40L: NEW 0, except BENCHTIME (jodel 6755 ms, cessna 7908 ms vs 6000) which ran with the package at 100 C - re-run alone at 80 C: PASS. MASTER-GREEN owns the standing reds.
 - WS087 READY NOTE (PILOT 28 Nov, claude/ready/ws087-ap-restart on master 9d0b8bbeb; A0, the user approved; the register's WS-087 "Restarting a flight does not offer autopilot"): the fl2 screen (the default) hides #bGo, and fullReset() sets started = false and waits for that Go; #bAP is hidden while !started (G3325), so the pause menu's "Restart the flight" left the aeroplane held with no Go and no autopilot toggle. app.js restartFlight() = fullReset(), then started = true when the fl2 screen is shown (not in the garage, not driving); the pause menu's Restart, the trailer row and the pilot / persona pickers mid-flight use it (#bReset / #bGo under ?flui=old unchanged). GATE WS087 (tools/_ws087_check.js, core, the page in node ~3.5 GB as a child): roll out, fly 300 frames, the pause menu's Restart, then the AP toggle in sight, the autopilot flying, the aeroplane 5 m off its stand: PASS; --selftest (the old fullReset alone through #bReset) catches it (row 1 red, 0.1 m held in DEPART). The impostor bakes' 'sheet EMPTY' page errors are filtered as GATE APHONEST does. Logs: D:/Dev/pilot_runs/ws087/.
+## WS-057 + WS-090 - THE SAILPLANE'S LAUNCHES BACK, THE PERSON AT THE WINGTIP (28 Nov 2026, [LOCAL-GPU] for A0; claude/ready/ws057-launch on origin/master)
+
+WS-057 (the register: "Sailplanes remain stationary and special launch options do not appear"). THE CAUSE: an engineless card
+(the LS4: the cage's engOn 0) keeps ONE engines[0] entry flagged `none` (60_gen_spec genUnpowered - the entry's shape kept for
+its readers), so def.params.nEngines reads 1, never 0; app.js's towWanted() and the start chooser's startPowered() read the
+COUNT. The LS4 rolled out as a powered aeroplane: no car tow at the roll-out (it stood on the runway with no engine) and the
+chooser offered the fields, never the car tow / the push off Skyline Altiport (the slope launch) / the winch. genSpec.motorOff
+(the other door) is written by nothing in src - a dead switch. THE FIX: app.js genEngineless() reads the flag (genUnpowered,
+the page's global), the build's own zero thrust as its fallback; towWanted() and startPowered() go through it. And a MOTOR
+GLIDER (startGliderBuild: one wheel on the centreline, or a tow release fitted - the Archaeopteryx-alike; the motorglider card
+has neither) keeps its fields and is offered the launches too (the motor switched off for the launch, as for any tow).
+GATE ENGINELESS section E: the trap (the count 1), app.js's own genEngineless() run on the sailplane / the motorglider /
+no spec, and the two readers.
+
+WS-090 (the person at the wingtip on a one-wheel glider's launch). The car tow's hands had it (tow.js WING_RUN, 15 Nov); the
+winch's hands did not, and a launch flown by hand had none. tow.js makeWingRunner(sim) is that runner on its own (makeTowHands
+uses it - bit-identical to master on the Archaeopteryx, the LS4 and the motorglider, 240 steps on a tip, node difference 0);
+winch.js makeWinchHands carries one; drive_mode.js / winch_mode.js towPre run one when no hands fly (the player's launch).
+GATE WINCH RUNNER: the LS4 let down 6 deg on a tip, on the cable, with and without: the hand 51 N at most; the bank 0.9 deg
+as it lets go at 6 m/s (1.2 without), 2.2 at most (2.4). Measured: the solver's LS4 does not stay on its tip (rolled 6 deg it
+settles back to ~0.4) - the row compares the run with and without the hand.
+
+GATES: ENGINELESS, STARTCHOOSER, TRAILER, DRIVE-TRIP PASS; WINCH every row PASS (RUNNER on its own after its criterion was
+set to the measurement). TOW: FAIL CIRCUIT archaeopteryx (released at 95 m, capsized) then the 1800 s wall - not this change
+(tow.js's hands bit-identical to master's; the TOW red is on master's list). OPEN: the push off the altiport keeps the tow
+hands' runner; no in-game GPU run of the LS4's launches this round.

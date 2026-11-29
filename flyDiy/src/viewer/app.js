@@ -24153,9 +24153,20 @@
     const Wm = typeof window !== 'undefined' && window.WINCH_MODE; if (Wm && Wm.tow && Wm.tow.active) return Wm;
     const D = typeof window !== 'undefined' && window.DRIVE_MODE; return D && D.tow && D.tow.active ? D : null;
   }
-  function towWanted() {
+  // genEngineless(): the build has no powerplant. WS-057 (28 Nov - the register: "Sailplanes remain stationary and special
+  // launch options do not appear"): an ENGINELESS card (the LS4: the cage's engine switch off) keeps its engines[0] entry,
+  // flagged `none` (60_gen_spec genUnpowered: the entry's shape kept for its readers), so def.params.nEngines reads 1, never
+  // 0 - and this file took the sailplane for a powered aeroplane: no tow at the roll-out (it stood still on the runway)
+  // and the chooser's fields in place of its launches. The flag is the truth; the count stays for a card with no entry
+  function genEngineless() {
     if (curKey !== 'gen' || !def) return false;
     if (def.params && def.params.nEngines === 0) return true;
+    if (typeof genUnpowered === 'function' && genSpec && genUnpowered(genSpec)) return true;
+    return !!(def.params && def.params.prop && def.params.prop.Tstatic === 0);   // (the build's own word: a propeller of nothing, 64_gen_build)
+  }
+  function towWanted() {
+    if (curKey !== 'gen' || !def) return false;
+    if (genEngineless()) return true;
     if (genSpec && genSpec.motorOff === true) return true;
     if (START.mode === 'cartow' || START.mode === 'winch') return true;   // (the sandbox's start chooser: the car tow or the winch picked)
     try { return /[?&]tow(=1|=on|&|$)/.test(location.search); } catch (e) { return false; }
@@ -24287,7 +24298,10 @@
   const START = { mode: null, push: null };
   const startStory = () => { try { return !!(typeof DAY_CLOCK !== 'undefined' && DAY_CLOCK.isCareer && DAY_CLOCK.isCareer()); } catch (e) { return false; } };
   const startKind = () => (window.VEHICLE_KIND ? window.VEHICLE_KIND(genSpec || null) : 'plane');
-  const startPowered = () => !(curKey === 'gen' && def && ((def.params && def.params.nEngines === 0) || (genSpec && genSpec.motorOff === true)));
+  // a glider's build (WS-057): one wheel on the centreline (the monowheel) or a tow release fitted - a sailplane, a motor glider
+  const startGliderBuild = () => { const g = curKey === 'gen' && genSpec && genSpec.gear;
+    return !!(g && (g.mono === true || g.towHook === 'nose' || g.towHook === 'cg' || (genSpec.cage && Math.round(+genSpec.cage.towHook || 0) > 0))); };
+  const startPowered = () => !(curKey === 'gen' && def && (genEngineless() || (genSpec && genSpec.motorOff === true)));   // (WS-057: the engineless flag, genEngineless above)
   const CAR_PACK = ['cars_car', 'cars_lods', 'vehicle', 'vehicle_drive', 'vehicle_island', 'drive_mode'];
   const startFieldWords = { water: 'a water base', field: 'an aerodrome' };
   const startAero = id => (world.aerodromes || []).find(a => a.id === id) || null;
@@ -24310,20 +24324,24 @@
           sub: p.what === 'field' ? 'an aerodrome\'s stand' : p.what === 'town' ? 'the town' : 'a place by the road', ok: true }));
       }
       const gear = routeGear(true);
+      let pre = [];
       if (startPowered()) {
         const L = startPlaneFields(gear, false);
         if (floatBuild()) L.push({ id: 'trailer:HOME', mode: 'trailer', label: 'From the trailer', sub: 'behind the car on Jolene AFB 13/31, flown off it', ok: !!startAero('HOME') });
-        return L;
+        // WS-057 (28 Nov): a MOTOR GLIDER (one wheel on the centreline, or a tow release fitted) takes off on its motor from
+        // the fields AND is offered the glider's launches below - its motor off for the launch (towTick, pushTick)
+        if (!startGliderBuild()) return L;
+        pre = L;
       }
       const alt = startAero('tw_ski'), home = startAero('HOME'), al = a => (a && typeof stripAllows === 'function' ? stripAllows(gear, a) : { ok: !!a, why: 'no such field' });
       const pa = al(alt), ta = al(home);
       // (THE USER'S LAUNCH RULE, 13 Nov: from the altiport a glider starts by a simple PUSH only; the car tow and the winch
       //  only on a flat, long runway - Jolene AFB, HOME, alone. The car tow first: the user's glider start)
-      return [
+      return pre.concat([
         { id: 'cartow:HOME', mode: 'cartow', label: 'The car tow', sub: 'on a line behind the car down Jolene AFB 13/31, released at height', ok: !!home && ta.ok, why: !home ? 'no Jolene AFB' : ta.ok ? undefined : ta.why },
         { id: 'push:tw_ski', mode: 'push', label: 'A push off Skyline Altiport', sub: 'down its 10 % slope, lifted off over the edge', ok: !!alt && pa.ok, why: !alt ? 'no altiport on this island' : pa.ok ? undefined : pa.why },
         { id: 'winch:HOME', mode: 'winch', label: 'A winch launch', sub: 'on the cable to the club winch at the far end of Jolene AFB 13/31, released at the top', ok: !!home && ta.ok, why: !home ? 'no Jolene AFB' : ta.ok ? undefined : ta.why },
-      ];
+      ]);
     },
     async destinations(startId) {
       if (startStory()) return [];
