@@ -221,6 +221,7 @@ const now = () => Number(process.hrtime.bigint()) / 1e6;   // ms, the machine's 
   const res = { label: LABEL, query: QUERY, workers: WORKERS, build: W.FLYDIY_BUILD || null, node: process.version, cpus: os.cpus()[0].model, wall,
     boot: round(boot), world: { ms: Math.round(worldMs), slices: W.__WORLD_SLICES || null, steps: round(STEP), long: LONG.sort((a, b) => b.ms - a.ms), over20: OVER20.sort((a, b) => b[1] - a[1]) },
     settle: Object.assign(round({ x: SETTLE }).x, { over50: SETTLE.over50, over100: SETTLE.over100, state: W.FLYDIY_WORLD_SETTLE || null }), census, drain, units, compose: COMPOSE, raster: rasterEnd, mats, wx, stripw: W.FLYDIY_STRIPW ? Object.assign({}, W.FLYDIY_STRIPW, { jobs: undefined }) : null, top,
+    life: (() => { try { const L = W.WORLD.premises.life; if (!L || !L.stats) return null; const s = Object.assign({}, L.stats); delete s.byCat; return s; } catch (e) { return null; } })(),   // (LIFESTEPS: the life's stands - standLongest the longest call it held)
     errors: P.errors.slice(0, 10) };
   fs.writeFileSync(path.join(OUT, 'world_build_' + LABEL + '.json'), JSON.stringify(res, null, 1));
   // ---- the tables ---------------------------------------------------------------------------------------------
@@ -235,6 +236,7 @@ const now = () => Number(process.hrtime.bigint()) / 1e6;   // ms, the machine's 
     for (const k of Object.keys(by).sort((p, q) => by[q].max - by[p].max)) console.log('  ' + k.padEnd(36) + String(by[k].n).padStart(5) + String(Math.round(by[k].ms)).padStart(8) + String(Math.round(by[k].max)).padStart(8)); }
   console.log('\nSLICES OVER 50 ms IN THE WORLD STEP: ' + LONG.length + (LONG.length ? ' - ' + LONG.slice(0, 25).map(l => l.label + ' ' + Math.round(l.ms)).join(', ') : ''));
   console.log('\nSETTLE: ' + JSON.stringify(res.settle));
+  console.log('LIFE: ' + JSON.stringify(res.life));
   console.log('COMPOSITIONS: ' + JSON.stringify(COMPOSE));
   console.log('RASTER (at the garage): ' + JSON.stringify(rasterEnd));
   if (res.stripw) console.log('STRIP WORKER: ' + JSON.stringify(res.stripw) + ' | house worker ' + JSON.stringify(W.HOUSE_WORKER && W.HOUSE_WORKER.stats ? W.HOUSE_WORKER.stats() : null));

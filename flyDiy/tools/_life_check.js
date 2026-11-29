@@ -211,6 +211,47 @@ const stand = cfg => { L.set(cfg || null); L.standNow(); return L.items(); };
   host.houses = was; stand(null);
 }
 
+// ---- 2d. LIFESTEPS (29 Nov, ?lifesteps=1): THE STAND IN STEPS - the same generator run a step a tick gives the whole
+// stand's items, masts and parked cars to the bit, the last stand stays published until the new one is packed, a dirty()
+// meanwhile starts it again, a house landing meanwhile comes by its part; off by default ---------------------------------
+{
+  const snap = () => JSON.stringify({ items: L.items(), masts: L.masts(), cars: L.cars() });
+  verdict(L.steps() === false, 'the stand in steps is OFF by default (no ?lifesteps=1 in node)');
+  const ref = (stand(null), snap()), wholeMs = L.stats.placeMs;
+  stand({ seed: 2 }); const other = snap();             // what is published before the stepped stand (another seed)
+  // a step a tick (budget 0: the first step of a tick always runs, the next waits a tick), the draw between the ticks
+  L.steps(true, 0); L.set(null); L.dirty(0);
+  const s0 = L.stats.stands;
+  let ticks = 0, held = true;
+  L.tick(); ticks++;
+  while (L.stepping() && ticks < 20000) { if (snap() !== other) held = false; L.tick(); ticks++; }
+  const got = snap();
+  verdict(!L.stepping() && got === ref, 'the stand in steps = the whole stand: items, masts, cars to the bit (' + L.items().length + ' items, ' + L.masts().length + ' masts, ' + L.cars().length + ' cars; ' + L.stats.placeSteps + ' steps over ' + L.stats.placeFrames + ' ticks)');
+  verdict(L.stats.placeSteps > 20 && L.stats.placeFrames === L.stats.placeSteps && L.stats.stands - s0 === 1, 'it ran a step a tick (' + L.stats.placeSteps + ' steps, ' + L.stats.placeFrames + ' ticks, ' + (L.stats.stands - s0) + ' stand)');
+  verdict(held, 'meanwhile the last stand stayed published (the items, the masts, the cars) until the new one was packed');
+  console.log('   (node, synthetic premises: the whole stand ' + wholeMs.toFixed(1) + ' ms; in steps ' + L.stats.placeMs.toFixed(1) + ' ms, the longest step ' + L.stats.placeStepMax.toFixed(2) + ' ms)');
+  // a dirty() under way starts it again: the same end
+  stand({ seed: 2 }); L.set(null); L.dirty(0);
+  for (let i = 0; i < 25; i++) L.tick();
+  const mid = L.stepping(); L.dirty(0);
+  let n2 = 0; while ((L.stepping() || L.owedN() > 0) && n2 < 20000) { L.tick(); n2++; }
+  verdict(mid && snap() === ref, 'a dirty() under way drops the stand and stands again: the same end');
+  // houses landing under way: the stand takes the houses there when its base is done, the late one comes by built()
+  const all = [...HOUSES], LANDED = new Map(all.slice(0, 2)), was = host.houses;
+  host.houses = () => LANDED;
+  stand({ seed: 2 }); L.set(null); L.dirty(0); L.tick();
+  for (let i = 0; i < 10; i++) L.tick();
+  LANDED.set(all[2][0], all[2][1]); L.built();       // lands during the base: in the stand's houses
+  let n3 = 0; while (L.stepping() && n3 < 20000) { L.tick(); n3++; }
+  LANDED.set(all[3][0], all[3][1]); L.built();       // lands after: its own part
+  for (let i = 0; i < 60; i++) L.tick();
+  verdict(L.owedN() === 0 && snap() === ref, 'houses landing under way: the stand and the late part give the whole stand\'s items (' + L.items().length + ')');
+  host.houses = was;
+  // the default again: a dirty() stands whole in one tick
+  L.steps(false); L.set({ seed: 2 }); L.set(null); L.dirty(0); L.tick();
+  verdict(!L.stepping() && snap() === ref, 'switched off, a stand is whole again in one tick');
+}
+
 // ---- 3. THE DRAW ---------------------------------------------------------------------------------------------
 {
   stand(null);
