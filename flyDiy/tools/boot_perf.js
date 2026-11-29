@@ -163,6 +163,10 @@ const stillness = (A, B) => { if (!A || !B || A.w !== B.w || A.h !== B.h) return
       // ...and the full frame as a JPEG, for the eye (the PNG quarter is for the score)
       const j = await cmd('Page.captureScreenshot', { format: 'jpeg', quality: 85 });
       fs.writeFileSync(path.join(SHOTDIR, `boot_${TAG}_${name}.jpg`), Buffer.from(j.result.data, 'base64'));
+      // --snap-eval-file <js> (29 Nov, the black stand-ins): one expression read in the page at every still, saved beside it
+      const SE = opt('snap-eval-file', null);
+      if (SE) { let out; try { out = await ev(fs.readFileSync(SE, 'utf8')); } catch (e) { out = 'ERR ' + (e && e.message); }
+        fs.writeFileSync(path.join(SHOTDIR, `boot_${TAG}_${name}.state.json`), typeof out === 'string' ? out : JSON.stringify(out)); }
     }
     return readPNG(buf);
   };
