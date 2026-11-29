@@ -121,7 +121,60 @@
         W.addEventListener('pointerup', up, true);
         W.addEventListener('pointercancel', up, true);
       }
+      if (name === 'phone') P.land();
       return true;
+    },
+    // WS-097 LANDSCAPE IS THE PHONE'S WAY (the user, 29 Nov 20:35, on the loading pictures' phone cut: "orient them landscape
+    // for the phone, will be better. The app works well like that too, and we should probably encourage it, it's actually
+    // better ergonomy"). Encouraged, never forced:
+    //   - the installed app asks for it (manifest.webmanifest "orientation": "landscape");
+    //   - held in portrait, a small hint at the top - over the menu, the loading screen, the garage, the flight - that lets
+    //     every tap through but its own x; it goes by itself when the phone turns, and an x keeps it away for the session;
+    //   - the first tap locks landscape ONLY where the browser allows it without asking (installed, or already fullscreen);
+    //     the page never asks for fullscreen, and a refused lock is silent.
+    // State: PROFILE.landState() { hint (on screen), dismissed, locks (tried), lock ('ok' | the refusal | null) }.
+    // ?phland=0: none of it (the hint, the lock) - the old phone page
+    land: () => {
+      if (P.landOn || !W.document || !W.matchMedia) return;
+      try { if (/[?&]phland=0(&|$)/.test(W.location.search || '')) return; } catch (e) {}
+      P.landOn = true;
+      const D = W.document, KEY = 'flydiy.phLandHint', L = P.landS = { hint: false, dismissed: false, locks: 0, lock: null };
+      try { L.dismissed = W.sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+      const portrait = () => { try { return W.matchMedia('(orientation: portrait)').matches; } catch (e) { return false; } };
+      const app = () => { try { return W.matchMedia('(display-mode: standalone)').matches || W.matchMedia('(display-mode: fullscreen)').matches || !!D.fullscreenElement; } catch (e) { return false; } };
+      let el = null;
+      const show = () => {
+        const on = portrait() && !L.dismissed && P.name === 'phone';
+        if (on && !el && D.body) {
+          el = D.createElement('div'); el.id = 'phLandHint'; el.setAttribute('role', 'status');
+          el.style.cssText = 'position:fixed;left:50%;top:calc(env(safe-area-inset-top, 0px) + 8px);transform:translateX(-50%);z-index:2147483600;' +
+            'display:flex;align-items:center;gap:8px;max-width:calc(100vw - 24px);padding:6px 6px 6px 12px;border-radius:18px;pointer-events:none;' +
+            'background:rgba(20,18,16,.86);color:#f2e8d8;font:13px/1.3 system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.4)';
+          const t = D.createElement('span'); t.textContent = '↻ Turn your phone sideways: Wingsmith is made for landscape';
+          const x = D.createElement('button'); x.type = 'button'; x.id = 'phLandX'; x.setAttribute('aria-label', 'Hide this hint'); x.textContent = '×';
+          x.style.cssText = 'pointer-events:auto;flex:none;width:32px;height:32px;border:0;border-radius:16px;background:rgba(255,255,255,.12);color:inherit;font-size:18px;line-height:32px;padding:0';
+          x.addEventListener('click', e => { e.stopPropagation(); L.dismissed = true; try { W.sessionStorage.setItem(KEY, '1'); } catch (er) {} show(); });
+          el.appendChild(t); el.appendChild(x); D.body.appendChild(el);
+        }
+        if (el) el.style.display = on ? 'flex' : 'none';
+        L.hint = !!(el && on);
+      };
+      const lock = () => {
+        if (L.lock === 'ok' || !app()) return;
+        const o = W.screen && W.screen.orientation;
+        if (!o || typeof o.lock !== 'function') { L.lock = 'no screen.orientation.lock'; return; }
+        L.locks++;
+        try { Promise.resolve(o.lock('landscape')).then(() => { L.lock = 'ok'; show(); }, e => { L.lock = String(e && (e.name || e.message) || e); }); }
+        catch (e) { L.lock = String(e && (e.name || e.message) || e); }
+      };
+      const tap = () => { lock(); };
+      W.addEventListener('pointerdown', tap, { capture: true, passive: true });
+      try { const mq = W.matchMedia('(orientation: portrait)'); if (mq.addEventListener) mq.addEventListener('change', show); else if (mq.addListener) mq.addListener(show); } catch (e) {}
+      W.addEventListener('resize', show);
+      if (D.body) show(); else D.addEventListener('DOMContentLoaded', show);
+    },
+    landState: () => {
+      return Object.assign({}, P.landS || null);
     },
   };
   let q = '';

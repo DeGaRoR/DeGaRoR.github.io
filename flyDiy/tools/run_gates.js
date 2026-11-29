@@ -319,6 +319,9 @@ const GATES = [
   // MOBILE-LOOP 3 (WS-086 + WS-096): the phone's one-page trip (?phtrip=1) - the garage page on the test field, two Tests
   // and two ways back in the page, nothing reloaded; the default (reload) trip unchanged
   { id: 'PHONETRIP', file: '_phonetrip_check.js', tier: 'core', wall: 900 },
+  // WS-097 (MOBILE-LOOP 4, 29 Nov, the user: landscape is the phone's way): the manifest asks for landscape; the portrait hint lets
+  // taps through but its x, goes on a turn, an x keeps it away; the lock only installed / fullscreen, a refusal silent
+  { id: 'PHONELAND', file: '_phoneland_check.js', tier: 'core', wall: 30 },
   // G3790-G3794 (PHONE-TESTFLIGHT): THE TEST FIELD - makeWorld's opts.flat (the ground 0, HOME alone, no water, town or
   // tree; small), the page's switches (the loader's pill, the boot, the worker, the phone's flight variant), and the Cub,
   // the Jodel and the Cessna each flying the pilot's circuit on it and arriving (the Cub's also on the analytic world: the
