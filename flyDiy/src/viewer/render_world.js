@@ -3337,11 +3337,18 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       if (typeof window !== 'undefined') window.FLYDIY_FARSLOTS = FARLOD.slots;   // (the rig's read: tools/perf/load_matrix_eval.js)
       const slotAlloc = (cap, from) => {
         const gl = FSLOT, T = gl.COPY_WRITE_BUFFER, R = gl.COPY_READ_BUFFER, live = from ? from.n : 0;
-        const mk = (per, old) => { const b = gl.createBuffer(); gl.bindBuffer(T, b); gl.bufferData(T, cap * per, gl.DYNAMIC_DRAW);
+        // THE INDEX BUFFER'S TYPE (29 Nov, the transparent mountains' second cause): WebGL2 gives a buffer its type at its FIRST bind -
+        // a first bind to COPY_WRITE makes it 'other', and an 'other' buffer can never be bound to ELEMENT_ARRAY_BUFFER (INVALID_OPERATION):
+        // three's bind of the row's index failed and the draw read whatever index buffer the VAO held - the far ground drawn with
+        // another mesh's triangles. The index buffer is born as an element buffer: bound once to ELEMENT_ARRAY_BUFFER with no vertex
+        // array bound (so no VAO's element binding moves), then filled through COPY_WRITE like the others (an element buffer may be)
+        const born = b => { const vao = gl.getParameter(gl.VERTEX_ARRAY_BINDING); gl.bindVertexArray(null);
+          gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, b); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, null); gl.bindVertexArray(vao); };
+        const mk = (per, old, elem) => { const b = gl.createBuffer(); if (elem) born(b); gl.bindBuffer(T, b); gl.bufferData(T, cap * per, gl.DYNAMIC_DRAW);
           if (old && live) { gl.bindBuffer(R, old); gl.copyBufferSubData(R, T, 0, 0, live * per); gl.bindBuffer(R, null); }
           return b; };
         const S = { cap, n: live, fids: from ? from.fids.slice(0, live) : [], at: from ? new Map(from.at) : new Map(),
-                    pos: mk(NV * 12, from && from.pos), nor: mk(NV * 12, from && from.nor), uv: mk(NV * 8, from && from.uv), idx: mk(TPL.length * 4, from && from.idx) };
+                    pos: mk(NV * 12, from && from.pos), nor: mk(NV * 12, from && from.nor), uv: mk(NV * 8, from && from.uv), idx: mk(TPL.length * 4, from && from.idx, true) };
         // the indices of every slot past the LIVE ones (29 Nov, the transparent mountains: from.cap here left the slots between the old
         // row's live count and its capacity with zero indices - the copy above takes only the live part - so a patch written there later
         // was never drawn)

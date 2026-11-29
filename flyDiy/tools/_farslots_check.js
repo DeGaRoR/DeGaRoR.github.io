@@ -23,10 +23,23 @@ ok(src.includes("if (!/[?&]farslots=1(?:&|$)/.test(S) || !real) return null;"), 
 
 // ---- a fake GL that keeps the bytes
 const gl = (() => {
-  const bound = {}; let next = 1; const bufs = new Map();
-  const g = { COPY_WRITE_BUFFER: 1, COPY_READ_BUFFER: 2, DYNAMIC_DRAW: 3, FLOAT: 4, UNSIGNED_INT: 5,
+  // WebGL2's BUFFER TYPES (spec 5.1; the second cause of the transparent mountains, 29 Nov): a buffer's type is set at its
+  // first bind - ELEMENT_ARRAY_BUFFER makes it 'element', any other target but the two COPY ones makes it 'other', and a first
+  // bind to COPY_READ / COPY_WRITE makes it 'other' too; binding it later to a target of the other type is INVALID_OPERATION.
+  // Kept here as the real driver does, so a row's index buffer that could never be bound as an index fails this gate.
+  const bound = {}; let next = 1; const bufs = new Map(), types = new Map(); let vao = null;
+  const g = { COPY_WRITE_BUFFER: 1, COPY_READ_BUFFER: 2, DYNAMIC_DRAW: 3, FLOAT: 4, UNSIGNED_INT: 5, ELEMENT_ARRAY_BUFFER: 6, ARRAY_BUFFER: 7, VERTEX_ARRAY_BINDING: 8,
+    errors: 0, types,
     createBuffer() { const id = { id: next++ }; bufs.set(id, new Uint8Array(0)); return id; },
-    bindBuffer(t, b) { bound[t] = b; },
+    getParameter(p) { return p === 8 ? vao : null; },
+    bindVertexArray(v) { vao = v; },
+    bindBuffer(t, b) {
+      if (b) { const want = t === 6 ? 'element' : 'other', ty = types.get(b), copy = t === 1 || t === 2;
+        if (ty === undefined) types.set(b, want);
+        else if (!copy && ty !== want) { g.errors++; return; }   // INVALID_OPERATION: the bind does not happen
+        if (t === 6 && vao !== null) g.vaoMoved = (g.vaoMoved || 0) + 1; }   // (an element bind with a VAO bound moves that VAO's index)
+      bound[t] = b; },
+    canBindAsIndex(b) { const ty = types.get(b); return ty === undefined || ty === 'element'; },
     bufferData(t, n) { bufs.set(bound[t], new Uint8Array(n)); },
     bufferSubData(t, off, data) { const d = bufs.get(bound[t]), s = new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
       if (off + s.length > d.length) throw new Error('bufferSubData past the end'); d.set(s, off); },
@@ -75,11 +88,15 @@ for (let step = 0; step < 3000; step++) {
     for (let k = 0; k < TPL.length; k++) if (I[s * TPL.length + k] !== TPL[k] + s * NV) { why = 'slot ' + s + ' index ' + k + ' is ' + I[s * TPL.length + k] + ', not ' + (TPL[k] + s * NV) + ' (n ' + S.n + ', cap ' + S.cap + ')'; break; }
     if (!why && Pz[s * NV * 3] !== fid * 1000) why = 'slot ' + s + ' holds the vertices of ' + Pz[s * NV * 3] / 1000 + ', not node ' + fid;
   }
+  if (!why && !gl.canBindAsIndex(S.idx)) why = 'the row\'s index buffer is typed ' + gl.types.get(S.idx) + ': three cannot bind it to ELEMENT_ARRAY_BUFFER (the draw would read another mesh\'s indices)';
+  if (!why && (gl.types.get(S.pos) === 'element' || gl.types.get(S.nor) === 'element' || gl.types.get(S.uv) === 'element')) why = 'a vertex buffer is typed element';
   if (!why && live.size !== cur.size) why = live.size + ' live slots for a cut of ' + cur.size;
   if (!why) for (const f of cur) if (!live.has(f)) { why = 'node ' + f + ' of the cut has no slot'; break; }
   if (why) { bad++; if (!firstBad) firstBad = 'step ' + step + ': ' + why; }
 }
 ok(bad === 0, 'every cut of ' + checks + ' is drawn exactly: each live slot indexed and filled, no hole, no extra', bad ? bad + ' bad, first at ' + firstBad : '');
+ok(gl.errors === 0, 'no bind against a buffer\'s WebGL2 type (' + gl.errors + ' INVALID_OPERATION)');
+ok(!gl.vaoMoved, 'no index bind while a vertex array is bound (a VAO\'s index would move)', 'moved ' + gl.vaoMoved);
 ok(FARLOD.slots.grows >= 6 && FARLOD.slots.moved > 10, 'the walk grew rows and closed holes (grows ' + FARLOD.slots.grows + ', moved ' + FARLOD.slots.moved + ')');
 console.log('  ok   ' + oks + ' checks' + (fails ? ', ' + fails + ' failed' : ''));
 console.log('GATE FARSLOTS: ' + (fails ? 'FAIL' : 'PASS'));
