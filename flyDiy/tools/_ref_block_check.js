@@ -22,6 +22,9 @@
 //                            an alias answering (the PC-6's basic operating mass for its empty mass), partial blocks
 //   THE ROOT FRAME           dt_build.collect read in a group's frame (the game's mount, pitched and parked in the
 //                            shed) gives the triangles collect gives with the group at rest
+//   THE GUIDE'S SUBSETS      (REF-WIZARD 4) every row key ref_wizard.js shows on a step is a row of the part table
+//                            (tools/_cage_parts.js), every figure it asks is one of the form's, and the panel's own
+//                            visibility pass is the one that cuts the column (editor.js EDITOR_GUIDE, applyVis)
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
@@ -198,9 +201,32 @@ function run(api, report) {
   return { worst, n };
 }
 
+// THE GUIDE'S SUBSETS: the lists read out of ref_wizard.js's source (the file is a page script: it is not run here)
+function guideLists(src) {
+  const grab = name => { const m = src.match(new RegExp('var ' + name + ' = ([\\[{][\\s\\S]*?[\\]}]);')); return m ? Function('return ' + m[1])() : null; };
+  return { ROWS: grab('ROWS'), QUICK: grab('QUICK') };
+}
+function guideCheck(wizSrc, edSrc, ok) {
+  const PT = require(path.join(ROOT, 'tools', '_cage_parts.js'));
+  const L = guideLists(wizSrc), owner = {};
+  for (const p of PT.CAGE_PARTS) for (const g of (p.groups || [])) for (const k of g[1]) (owner[k] = owner[k] || []).push(p.key);
+  ok(L.ROWS && L.ROWS.side && L.ROWS.top && L.ROWS.front, 'the guide names its rows for the side, top and front steps');
+  if (L.ROWS) for (const v of Object.keys(L.ROWS)) {
+    const lost = L.ROWS[v].filter(k => !owner[k]);
+    ok(!lost.length && L.ROWS[v].length > 3, `the guide's ${v} step: ${L.ROWS[v].length} rows, each a row of the part table` + (lost.length ? ` - not there: ${lost.join(', ')}` : ''));
+  }
+  const figs = new Set(R.FIGS.map(f => f[0]));
+  ok(L.QUICK && L.QUICK.length && L.QUICK.every(k => figs.has(k)), `the guide's ${L.QUICK ? L.QUICK.length : 0} quick figures are the form's own`);
+  ok(/window\.EDITOR_GUIDE\s*=/.test(edSrc) && /guideOnly \? \(partOk && !g\.expert && guideOnly\.has\(m\.k\)\)/.test(edSrc),
+    'the column is cut by the panel\'s own visibility pass (editor.js applyVis reads the guide\'s set)');
+}
+const WIZ = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'ref_wizard.js'), 'utf8');
+const EDS = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'editor.js'), 'utf8');
+
 let fails = 0;
 const report = (c, m) => { console.log((c ? '  ok   ' : '  FAIL ') + m); if (!c) fails++; };
 const res = run(R, report);
+guideCheck(WIZ, EDS, report);
 
 if (process.argv.includes('--selftest')) {
   // the conversions broken the ways they could be: a turn's sign, a forgotten size, a nudge the wrong way
@@ -214,6 +240,16 @@ if (process.argv.includes('--selftest')) {
     ['an emptied figure kept', Object.assign({}, R, { setFig: (r, k, v, u) => (v == null ? r : R.setFig(r, k, v, u)) })],
   ];
   let bad = 0;
+  // the guide's lists: a row renamed in the part table (the step loses it unseen), a figure the form does not have
+  for (const [name, src, ed] of [
+    ['a guide row the part table does not have', WIZ.replace("'boomLen'", "'boomLength'"), EDS],
+    ['a quick figure the form does not have', WIZ.replace("'specs.mtow'", "'specs.mtowKg'"), EDS],
+    ['the column cut somewhere else than applyVis', WIZ, EDS.replace('guideOnly ? (partOk && !g.expert && guideOnly.has(m.k))', 'false ? 0')]]) {
+    let red = 0;
+    try { guideCheck(src, ed, c => { if (!c) red++; }); } catch (e) { red++; }
+    console.log(`  selftest ${red ? 'caught ' : 'MISSED '} ${name}${red ? ` (${red} red)` : ''}`);
+    if (!red) bad++;
+  }
   for (const [name, api] of cases) {
     let red = 0;
     try { run(api, c => { if (!c) red++; }); } catch (e) { red++; }

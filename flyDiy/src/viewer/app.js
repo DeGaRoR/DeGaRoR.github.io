@@ -14630,6 +14630,26 @@
       else if (Lg.partial != null) R('landing flaps', Math.round(Lg.partial * 100) + ' % of its flap: more will not trim', 'warn');
       if (Lg.trimFail != null) R('approach trim', 'out of reach: the elevator cannot hold the approach (' + n1(Lg.trimFail, 2) + ')', 'bad');
     }
+    // AGAINST THE REFERENCE (REF-WIZARD 2, the user: "have a new plaque function compare quickly to ref figures"):
+    // the figures the build's reference gives (ref_block.js), beside this plaque's own numbers and the build's span,
+    // length and height as the reference section measures them. Nothing when the build has no reference.
+    { const RBk = window.REF_BLOCK, rf = RBk && RBk.get && RBk.get();
+      if (rf && rf.figures) {
+        let dims = {};
+        try { const m = window.REF_MOUNT, bb = m && m.buildBox && m.buildBox(), gy = m && m.groundY ? m.groundY() : 0;
+              if (bb) dims = { span: bb.max.z - bb.min.z, len: bb.max.x - bb.min.x, hgt: bb.max.y - gy }; } catch (e) {}
+        const rows = RBk.compare(rf, Object.assign(dims, { Sw: s.Sw, empty: s.empty, Vs: s.Vs, VCruise: s.VCruise, climbRate: s.climbRate }));
+        if (rows.length) {
+          H('against the reference');
+          const fx = (v, u) => n1(v, u === 'm' ? 2 : u === 'm/s' ? 1 : u === 'm2' ? 1 : 0);
+          for (const r of rows) {
+            const refTxt = r.lo === r.hi ? fx(r.lo, r.unit) : fx(r.lo, r.unit) + '-' + fx(r.hi, r.unit);
+            R(r.label + ' · ref', fx(r.ours, r.unit) + ' ' + r.unit + ' · ref ' + refTxt + (r.d ? ' (' + (r.d > 0 ? '+' : '') + n1(r.d * 100, 1) + ' %)' : ' ✓'),
+              r.cls === 'ok' ? '' : r.cls, 'the reference figure: ' + r.label + (r.src ? ' (source: ' + r.src + ')' : '') +
+              ', against this build; inside 2-10 % is plain, past it amber, then red');
+          }
+        }
+      } }
     // IN THIN AIR (G72) — only when its own bench test has been run on THIS
     // build, so the section is earned the same way the plaque is.
     const da = densAltIfRun();
