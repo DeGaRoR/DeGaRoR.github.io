@@ -135,7 +135,7 @@ async function tripPass(b, save) {
     const T = { n }, a = await now(), t0 = Date.now();
     T.tap = await ev("(() => { try { return window.BENCH_RUN && window.BENCH_RUN('flight') ? 'tapped' : 'refused'; } catch (e) { return 'threw: ' + e.message; } })()", 20000);
     let t1 = null;
-    for (let i = 0; i < 360 && !t1; i++) { await sleep(500); const s = await st(); if (s.err) { T.err = s.err; break; } if (!s.ws && !s.shot && s.boot === 'gone' && s.ph && s.at > 0.5) { t1 = Date.now(); T.phase0 = s.ph; } }
+    for (let i = 0; i < 360 && !t1; i++) { await sleep(500); const s = await st(); if (s.err) { T.err = s.err; if (/__timeout/.test(s.err)) continue; break; } if (!s.ws && !s.shot && s.boot === 'gone' && s.ph && s.at > 0.5) { t1 = Date.now(); T.phase0 = s.ph; } }
     T.toFlying = t1 ? +((t1 - t0) / 1000).toFixed(1) : null;
     const b1 = await now(); T.worstOut = a === a && b1 === b1 ? await J(`__TR.worst(${a}, ${b1})`) : null;   // (NaN: the page did not answer)
     // the flight's frames IN THE CLIMB (the reload pass's own spot: ROLL + 25 s, past ROLL): the two trips compared at one place
