@@ -517,12 +517,12 @@ function genDesignAids(def, bal, opts) {
   // here"). An engine node held by members that all run across the line of flight is a mechanism along it: the user's
   // Chinook, its engine moved to stand over the frame it is bolted to, held fore-aft by 0.8 % of its bearers' stiffness,
   // 168 mm forward at full power, and rocked 30 cm against the cabin taxiing. Per engine node, the members to the airframe
-  // (not the engine's own ties): the share of their stiffness along each design axis (sum k (d.a)^2 / sum k). Under
+  // (not the engine's own ties - its pair, its CG node; a nose mount's MNT ring IS the airframe side): the share of their stiffness along each design axis (sum k (d.a)^2 / sum k). Under
   // GEN_AIDS.mountShare fore-aft - the axis the thrust loads - it fails. (Up-down is reported, not judged: a wing
   // nacelle's bearers lie in the wing's plane, 0.2-2.5 % up-down across the fleet's wing twins, none rocks.)
   {
     const E = (def.refs && def.refs.engine) || [], own = new Set(E);
-    def.nodes.forEach((n, i) => { if (/^(ENG|CGE|MNT)/.test(n.tag || '')) own.add(i); });
+    def.nodes.forEach((n, i) => { if (/^(ENG|CGE)/.test(n.tag || '')) own.add(i); });
     let worst = null;
     for (const e of E) {
       const sh = [0, 0, 0]; let kt = 0;

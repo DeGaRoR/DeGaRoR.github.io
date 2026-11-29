@@ -192,7 +192,7 @@ console.log('MOUNT (WS-068): the engine mount braced along the thrust line');
   const J = joined('builds/chinook_2026-09-21_corrected.json'), d = C.buildGen(J);
   const rm = row(C.genDesignAids(d, null, {}).rows, 'aid.mount');
   ok(rm.level === 'pass', `the Chinook as drawn: aid.mount ${rm.level}, ${rm.value} ${rm.unit} (${rm.why})`);
-  const E = d.refs.engine, own = new Set(E); d.nodes.forEach((n, i) => { if (/^(ENG|CGE|MNT)/.test(n.tag || '')) own.add(i); });
+  const E = d.refs.engine, own = new Set(E); d.nodes.forEach((n, i) => { if (/^(ENG|CGE)/.test(n.tag || '')) own.add(i); });
   const ends = d.beams.filter(b => (E.includes(b.a) || E.includes(b.b)) && !(own.has(b.a) && own.has(b.b)))
     .map(b => (E.includes(b.a) ? b.b : b.a));
   const xs = [...new Set(ends.map(i => Math.round(d.nodes[i].p[0] * 100) / 100))];

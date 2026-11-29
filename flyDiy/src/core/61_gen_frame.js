@@ -2158,8 +2158,11 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
         // they hold by 0.8 % of their stiffness, a mechanism: the engine 168 mm forward at full power (the original 11),
         // and the game's taxi turns rocked it 30 cm against the cabin, the fin and the tail with it. A real bed is braced
         // to a second frame: when the nearest ring's bearers lean under ~17 deg fore-aft (share < 0.3), the pair is also
-        // tied to the neighbour ring, the nearer of the two (four more bearers, billed as bearers). A mount that already
-        // leans is the bytes it was.
+        // tied to the neighbour ring, the nearer of the two, by its TOP corners only (two bearers a side, billed as bearers:
+        // the bed sits on the top longerons as a real one does). Measured on the stock Chinook: all four corners of the
+        // second ring held 25.9 % fore-aft for 8 bearers and 4.95 kg aft - the empty CG 0.7 % MAC aft and the Chinook-as-
+        // Lazair fixture ground-looping its roll-out (GATE TAILWHEEL K5); the two lower ones ran 1.2-1.3 m half across the
+        // line of flight and carried little of it. A mount that already leans is the bytes it was.
         {
           const pE = P[PL], lean = [rg.TL, rg.BL, rg.BR, rg.TR].map(q => {
             const d = [P[q][0] - pE[0], P[q][1] - pE[1], P[q][2] - pE[2]];
@@ -2169,8 +2172,8 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
             const nb = i0 === 0 ? 1 : i0 === ST.length - 1 ? i0 - 1
               : (Math.abs(ST[i0 - 1].x - e.x) <= Math.abs(ST[i0 + 1].x - e.x) ? i0 - 1 : i0 + 1);
             const r2 = F[nb];
-            BM(PL, r2.TL); BM(PL, r2.BL); BM(PL, r2.BR); BM(PL, r2.TR);
-            BM(PR, r2.TR); BM(PR, r2.BR); BM(PR, r2.BL); BM(PR, r2.TL);
+            BM(PL, r2.TL); BM(PL, r2.TR);
+            BM(PR, r2.TR); BM(PR, r2.TL);
           }
         }
         hangEngine(e, [PL, PR], [rg.TL, rg.TR, rg.BL, rg.BR], 0,
