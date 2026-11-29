@@ -320010,3 +320010,16 @@ The user's answers to wave D's questions (via A0, 29 Nov):
   follows the keel (`aftRoofY` null, `_cage_gen.js` CAGE_FOLLOW_OWN / cageFollowRows; the follow tick on the row). New
   planes are born with both null (`_new_plane.js` compose). GATE NEWPLANE: the boom-root ring meets the cabin within
   20 mm, top and bottom. Saved builds carry numbers and do not move.
+
+## EDITOR-WINS 6 - WS-103, the rod truss's cabin-side heights (29 Nov 2026)
+
+The user (via A0, 29 Nov): "the ability to edit the top/bottom heights of the taper section on the cabin side ... when
+it's a rod boom and the taper becomes this supporting structure ... on the Chinook ... the top height of this section
+comes under the engine". Two rows, Taper section > tightening, shown on a rod with a taper and no hull:
+`taperRootTopY` / `taperRootBotY` (cage units). ABSENT = follow: the truss lands on the bulkhead's ceiling / floor
+corners as before (bit-identical; the follow readout is `sheet.taperRoot`, published by cageInterior's rod block). A set
+height slides that side's root node along the bulkhead wall (between the corner and the waist node) and adds ONE cross
+tube between the two nodes; the top tubes and the TAPER-SHELL cover follow the nodes. Drawn members only: the cage's
+rings and skin do not move, so the frame's stations (61_gen_frame.js ST[], FLAGSHIP's WS-068 bearers) do not either.
+GATE PARTS pins it (follow = corners bit for bit, one cross tube at the set height, the lowered cover faces out).
+The Chinook card's own truss height is editor-wins-7, cut on FLAGSHIP's claude/ready/ws068-mount.

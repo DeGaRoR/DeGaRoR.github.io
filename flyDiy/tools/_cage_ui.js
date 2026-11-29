@@ -2690,6 +2690,8 @@ function* buildSteps() {
   // frame's station range (cage units) for the row-hover highlight
   meshObj.userData.frameZones = G.cageFrameZones ? G.cageFrameZones(spec) : null;
   if (window.CAGE_UI) window.CAGE_UI.frames = spec.frames || null;
+  // WS-103: the rod truss's derived cabin-side heights (cageInterior), the follow readout of its two rows
+  if (window.CAGE_UI) window.CAGE_UI.taperRoot = (s && s.taperRoot) || null;
   // T2.2: the windows the spec REFUSED (overlaps), for the rows' notes
   if (window.CAGE_UI) window.CAGE_UI.windowsRefused = (spec.windows || []).filter(w => w.refused);
   // T2.2: THE GLAZED AREA, measured on the sheet the skin is drawn from —
