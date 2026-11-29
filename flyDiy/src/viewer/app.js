@@ -3683,8 +3683,8 @@
     // THE CABIN'S DARKNESS FOLLOWS THE GLAZING (G206.1), as in the editor
     if (typeof AEROSKIN !== 'undefined' && AEROSKIN.aeroSetCabin)
       AEROSKIN.aeroSetCabin(THREE, {
-        coverage: Object.keys(mats).some(k => mats[k] && mats[k].fin === 'glass')
-          ? 1 : 0.4 });
+        coverage: AEROSKIN.aeroCabinCoverage(Object.keys(mats).some(k => mats[k] && mats[k].fin === 'glass'),
+                                             curDef && curDef.spec) });   // WS-039: an open frame is not darkened
     // ...AND THE FOOTWELL'S (G272): the box the crew layer measured, in this
     // aeroplane's own frame through the join; an aeroplane without a dash
     // (or a payload from before it) has none
@@ -4733,6 +4733,8 @@
     // (a map over objects that exist anyway; no frame reads it until a break)
     // (G1858, DMG-WALL: meshes0 - each bucket's own mesh by its payload key, before the fold and the still merge rename
     // them: what the wall's records read their section from; parentOf - each mesh's parent as built, as DMG-D4b keeps it)
+    // WS-063: the wheels turn as wholes - aeroRestBake bakes their meshes' rest place in craft space, so the grime turns with them
+    grp.userData.aeroSpin = wheelParts.map(w => w.obj).filter(Boolean);
     const wreckBuild = { geoOf: new Map(), parentOf: new Map(), meshes0: Object.assign({}, meshes), keyOf: keyOfMesh, rigsAll: null };   // (keyOf: G1860, DMG-D4b's debris)
     grp.traverse(o => { if (!o.isMesh || !o.geometry) return; wreckBuild.parentOf.set(o, o.parent);
       if (o.geometry.attributes.position) wreckBuild.geoOf.set(o.geometry.attributes.position, o.geometry); });
@@ -9226,6 +9228,7 @@
       const g = o.geometry, P = g.attributes.position, R = g.attributes.aRest, ix = g.index, n = ix ? ix.count : P.count;
       M4.multiplyMatrices(inv, o.matrixWorld);
       const at = (i, out) => { const k = ix ? ix.getX(i) : i;
+        if (R && R.getW(k) > 2.5) { out[0] = R.getX(k); out[1] = R.getY(k); out[2] = R.getZ(k); return; }   // WS-063: already craft
         if (R && R.getW(k) > 1.5) v.set(R.getX(k), R.getY(k), R.getZ(k)); else v.set(P.getX(k), P.getY(k), P.getZ(k));
         v.applyMatrix4(M4); out[0] = v.x; out[1] = v.y; out[2] = v.z; };
       for (let i = 0; i + 2 < n; i += 3) {
@@ -9714,7 +9717,14 @@
       // names the section directly. r128 stamps `materialIndex` on the face
       // for multi-material geometry; the group scan is the fallback for a
       // build where it does not.
-      const names = o.userData && o.userData.matNames;
+      // WS-020 (the user's register, 24 Nov: "the engine is not selectable even in the inside view"): only the cage's
+      // OWN mesh answers by its draw group. A layer's mesh may carry matNames too - the engine's (PROPER-COWLS, 9 Nov:
+      // its emCase / emBarrel groups for the cowl's tools) - and read as a cage face it named no part, so the click
+      // fell to the Fuselage; inside a `cageLayer:` group it answers by its name and its layer, as every layer does
+      let inLayer = false;
+      for (let q = o.parent; q && q !== edSitP; q = q.parent)
+        if ((q.name || '').lastIndexOf('cageLayer:', 0) === 0) { inLayer = true; break; }
+      const names = !inLayer && o.userData && o.userData.matNames;
       if (names && h.face) {
         let mi = h.face.materialIndex;
         if (mi == null && o.geometry.groups && h.faceIndex != null) {

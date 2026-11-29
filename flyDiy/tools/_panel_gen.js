@@ -708,7 +708,11 @@ function layoutCore(A, o, flexRow, glass) {
   // bus buys the START position, the master and the alternator rockers, not
   // the key. On a battery build the key is the pack's POWER key, two
   // positions (OFF / ON) on the same lock, `power: true` for the tape.
-  sw.push({ k: 'key', kind: 'key', power: o.energyKind === 'battery' });
+  // WS-045 (the user's register, 27 Nov: "when starter type is hand-propped, remove the physical ignition key from the
+  // generated dashboard. There is no supported startup sequence at present ... do not invent a final starting
+  // interaction"): a hand-propped fuel engine (o.handProp, the panel layer's: no starter fitted) draws no key - the
+  // magnetos stand live as the flight binds them (cockpit.js CK.key 'both'); a pack's POWER key stays
+  if (!o.handProp || o.energyKind === 'battery') sw.push({ k: 'key', kind: 'key', power: o.energyKind === 'battery' });
   if (o.elec && o.elec.hasBus) {
     sw.push({ k: 'master', kind: 'rocker' });
     if (o.elec.altA) sw.push({ k: 'alt', kind: 'rocker' });
