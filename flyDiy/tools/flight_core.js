@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: cd6c4e56239f94dc
+// body-sha256: 88ccfe5c7931f81a
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -20037,7 +20037,7 @@ function makeSim(def, world) {
   // ---- small vec helpers on flat arrays ----
   const norm3 = a => { const L = hyp3(a[0], a[1], a[2]) || 1e-9;
     a[0] /= L; a[1] /= L; a[2] /= L; return a; };
-  const xAft = [0,0,0], yUp = [0,0,0], zRt = [0,0,0], t1 = [0,0,0], t2 = [0,0,0];
+  const xAft = [0,0,0], yUp = [0,0,0], zRt = [0,0,0], t1 = [0,0,0], t2 = [0,0,0], WAXV = [0,0,0];
   const avgP = (ids, o) => { o[0]=o[1]=o[2]=0;
     for (const i of ids) { o[0]+=p[i*3]; o[1]+=p[i*3+1]; o[2]+=p[i*3+2]; }
     const k = 1 / ids.length; o[0]*=k; o[1]*=k; o[2]*=k; };
@@ -20427,12 +20427,17 @@ function makeSim(def, world) {
       // force is turned about the lateral axis, forward-and-down at the
       // front of the engine, so a high pusher's line of action passes
       // nearer the CG. Zero on every def that says nothing — to the bit.
-      const TL = P_.engTilt;
+      const TL = P_.engTilt, TAX = P_.thrAxis;   // (WS-027: thrAxis, a rod's shaft on the body axes - absent: the lines below)
       for (let j = 0; j < def.refs.engine.length; j++) {
         const e = def.refs.engine[j], k = EO[j] < nE ? EO[j] : 0;
         const per = Ti[k] / Math.max(1, cnt[k]);
         const tl = TL ? (TL[k] || 0) : 0;
-        if (tl) {
+        if (TAX && TAX[k]) {
+          const A = TAX[k][0], B = TAX[k][1];
+          f[e*3]   -= per * (A * xAft[0] + B * yUp[0]);
+          f[e*3+1] -= per * (A * xAft[1] + B * yUp[1]);
+          f[e*3+2] -= per * (A * xAft[2] + B * yUp[2]);
+        } else if (tl) {
           const cs = CORE_MATH.cos(tl), sn = CORE_MATH.sin(tl);
           f[e*3]   -= per * (cs * xAft[0] + sn * yUp[0]);
           f[e*3+1] -= per * (cs * xAft[1] + sn * yUp[1]);
@@ -20488,6 +20493,9 @@ function makeSim(def, world) {
     GamPrev.set(Gam);
 
     let stripIdx = -1;
+    // WS-027: a rod's wash blows along the first disc's shaft (params.thrAxis), not the body line; absent: xAft itself
+    const WAX = P_.thrAxis && P_.thrAxis[0] ? WAXV : xAft;
+    if (WAX !== xAft) { const A = P_.thrAxis[0][0], B = P_.thrAxis[0][1]; for (let q = 0; q < 3; q++) WAXV[q] = A * xAft[q] + B * yUp[q]; }
     const SWL = DMG.stripsSplit ? SW : null;   // G1898.4: a split strip's weights only once one exists (the lookup cost ~0.5 %)
     for (const st of def.strips) {
       stripIdx++;
@@ -20546,7 +20554,7 @@ function makeSim(def, world) {
       if (world && world.wind) { const wv = world.wind(spx, spy, spz, simT); wx_ = wv[0]; wy_ = wv[1]; wz_ = wv[2]; }
       // relative air velocity = air motion (wash + wind) - node motion
       const wsh = (WE && !probe ? (WE[stripIdx] >= 0 ? WASH_E[WE[stripIdx]] : WE[stripIdx] === -2 ? WASH_E[WASH_E.length - 1] : wash) : wash) * st.wash;
-      let rx = wsh*xAft[0]+wx_-vx, ry = wsh*xAft[1]+wy_-vy, rz = wsh*xAft[2]+wz_-vz;
+      let rx = wsh*WAX[0]+wx_-vx, ry = wsh*WAX[1]+wy_-vy, rz = wsh*WAX[2]+wz_-vz;
       // G2080: the slipstream's swirl, where the wash reaches
       if (swirlOn && st.wash > 0 && !probe && st.kind !== 'wing') { swirlAt(spx, spy, spz, _sw); rx += _sw[0] * st.wash; ry += _sw[1] * st.wash; rz += _sw[2] * st.wash; }
       // G185.5: ...plus the induced velocity of the other plane and, on a
@@ -52521,6 +52529,23 @@ function genParams(S, fr, strips) {
     // this must already be right.
     nEngines: S.engines.length,
     engTilt: S.engines.map(e => (+e.tilt || 0) * Math.PI / 180),   // G477: downthrust +, per engine
+    // WS-027 / WS-065 (the user's Lazair: "the thrust direction, not updated and pointing downwards"): THE SHAFT'S AXIS
+    // ON A ROD. The solver turns each engine's force from the body line (the nose ring to the tail post: xAft), which
+    // is the design's x on a fuselage, but a rod boom climbs (cage rodIncl): the Lazair's line stands 10.8 deg tail-up
+    // in the design frame, so its thrust (and a pusher's wash on the tail) pushed 10.8 deg DOWN of the drawn shaft
+    // (its -7.5 deg up-tilt flew as 3.3 deg down). On a rod the shaft (design x turned by the tilt) is written on the
+    // body's own axes: [A, B] per engine, the force -(A xAft + B yUp). Absent on every other build (the old line)
+    ...(S.fuse && S.fuse.boom === 'rod' && fr.refs && fr.refs.noseFrame && fr.refs.tailMid && fr.refs.upLo && fr.refs.upHi ? { thrAxis: (() => {
+      const N = fr.nodes, avg = ids => [0, 1].map(k => ids.reduce((s, i) => s + N[i].p[k], 0) / ids.length);
+      const n0 = avg(fr.refs.noseFrame), t0 = avg(fr.refs.tailMid), lo = avg(fr.refs.upLo), hi = avg(fr.refs.upHi);
+      let ax = t0[0] - n0[0], ay = t0[1] - n0[1], bx = hi[0] - lo[0], by = hi[1] - lo[1];
+      const la = Math.hypot(ax, ay) || 1, lb = Math.hypot(bx, by) || 1; ax /= la; ay /= la; bx /= lb; by /= lb;
+      const det = ax * by - ay * bx || 1;
+      // design X = al a + be b, design Y = ga a + de b; the shaft (downthrust +) = cos(t) X + sin(t) Y
+      const al = by / det, be = -ay / det, ga = -bx / det, de = ax / det;
+      return S.engines.map(e => { const t = (+e.tilt || 0) * Math.PI / 180, c = Math.cos(t), s = Math.sin(t);
+        return [c * al + s * ga, c * be + s * de]; });
+    })() } : {}),
     // G194: per engine, the hand and the side (the viewer spins each prop by
     // its own lever and sense; the solver reads only the count)
     engines: (S.engAt || []).map(e => ({ sense: e.sense || 1, side: e.side || 0 })),
@@ -56829,9 +56854,6 @@ function genDesignAids(def, bal, opts) {
     out.thrust = at.map((e0, i) => {
       const off = PO && PO[i] ? PO[i] : null;
       const e = off ? Object.assign({}, e0, { x: e0.x + off[0], y: e0.y + off[1] }) : e0;
-      const dy = e.y - cg[1];
-      // thrust forward (-x): about the CG the moment's nose-up part is -dy * T (a line above the CG pitches nose-down)
-      const Mup = -dy * T;
       // PROP-CHECK: the disc's axis is the drawn shaft's (the engine's tilt) when the editor measured it; the body axis else.
       // A pusher's shaft points aft in the model, its thrust forward all the same: the axis is taken pointing forward
       // (LAZAIR-TWIN: the editor's record is [dx, dy, ax, ay, R, fit, why]; without a measured shaft, the drawn tilt's axis)
@@ -56839,7 +56861,26 @@ function genDesignAids(def, bal, opts) {
       const ax = off && off[2] != null && off[3] != null ? (() => { const h = Math.hypot(off[2], off[3]) || 1, s = off[2] > 0 ? -1 : 1;
         return [s * off[2] / h, s * off[3] / h, 0]; })() : tl ? [-CORE_MATH.cos(tl), -CORE_MATH.sin(tl), 0] : [-1, 0, 0];
       const z = (e0.side < 0 ? -1 : 1) * (e.z || 0), Ri = off && off[4] > 0 ? off[4] : R;
-      return { at: [e.x, e.y, z], dir: ax, T, R: Ri, mount: e.mount || 'nose',
+      // WS-065 (LAZAIR-THRUST): ON A ROD THE FORCE IS THE SOLVER'S OWN AXIS (params.thrAxis: the shaft written on the body
+      // line and the up axis, 62_gen_aero), carried back to the design frame here - the arrow, the line and the moment are
+      // what flies. The disc's plane stays the drawn shaft's (ax). Every other build: ax, as before
+      const TXA = def.params && def.params.thrAxis && def.params.thrAxis[i];
+      const fdir = TXA && def.refs && def.refs.noseFrame && def.refs.tailMid && def.refs.upLo && def.refs.upHi ? (() => {
+        const N = def.nodes, avg = ids => [0, 1].map(k => ids.reduce((s, q) => s + N[q].p[k], 0) / ids.length);
+        const n0 = avg(def.refs.noseFrame), t0 = avg(def.refs.tailMid), lo = avg(def.refs.upLo), hi = avg(def.refs.upHi);
+        const la = Math.hypot(t0[0] - n0[0], t0[1] - n0[1]) || 1, lb = Math.hypot(hi[0] - lo[0], hi[1] - lo[1]) || 1;
+        const dx = -(TXA[0] * (t0[0] - n0[0]) / la + TXA[1] * (hi[0] - lo[0]) / lb), dy0 = -(TXA[0] * (t0[1] - n0[1]) / la + TXA[1] * (hi[1] - lo[1]) / lb);
+        const h = Math.hypot(dx, dy0) || 1;
+        return [dx / h, dy0 / h, 0]; })() : ax;
+      // WS-027 (the user: "changing engine tilt does not appear to change thrust direction ... the thrust arrow is in the
+      // wrong direction for pushers too"): THE LINE OF ACTION IS THE TILTED ONE. `dy` is the line's offset from the CG
+      // measured square to the line (the moment arm: r x dir, + above), and the nose-up moment is -dy * T - the same
+      // two numbers as before on an untilted line (dir -x: the arm is the engine's height over the CG), a downthrust
+      // pusher's line now passing nearer the CG as the physics already flew it (30_solver, G477: the force turned by tilt)
+      const rx = e.x - cg[0], ry = e.y - cg[1];
+      const dy = rx * fdir[1] - ry * fdir[0];
+      const Mup = -dy * T;
+      return { at: [e.x, e.y, z], dir: ax, ...(fdir !== ax ? { force: fdir } : {}), T, R: Ri, mount: e.mount || 'nose',
                side: e0.side || 0, dy, Mup, drawn: !!off, elev: Mde ? Math.abs(Mup) / Mde : null,
                ...(off && off[5] === 0 ? { skinHit: off[6] || 'the drawn skin' } : {}) };
     });
