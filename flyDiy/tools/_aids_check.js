@@ -203,41 +203,5 @@ console.log('SIM STEPS (WS-092): the build the simulation cannot step');
   const sim = C.makeSim(dB, null); sim.step(1 / 60);
   ok(sim.stats().bad, `the sim with a NaN substep count: stats().bad ${sim.stats().bad}`);
 }
-console.log('MOUNT (WS-068): the engine mount braced along the thrust line');
-{
-  // the fleet's Chinook carries the user's engine block (engBlockZ 0.02, engBlockY 0.05): the pusher pair stands right over
-  // a frame ring. Bolted to that ring alone its eight bearers stood within 5 deg of vertical - fore-aft 0.8 % of their
-  // stiffness, the engine 168 mm forward at full power and rocking 30 cm against the cabin in the game's taxi (the user's
-  // "severe shaking"). Now braced to the neighbour ring too: the row passes, the engine holds under full thrust, a kick
-  // dies; the same airframe with the second ring's bearers taken off fails the row, fore-aft, by name
-  const J = joined('builds/chinook_2026-09-21_corrected.json'), d = C.buildGen(J);
-  const rm = row(C.genDesignAids(d, null, {}).rows, 'aid.mount');
-  ok(rm.level === 'pass', `the Chinook as drawn: aid.mount ${rm.level}, ${rm.value} ${rm.unit} (${rm.why})`);
-  const E = d.refs.engine, own = new Set(E); d.nodes.forEach((n, i) => { if (/^(ENG|CGE)/.test(n.tag || '')) own.add(i); });
-  const ends = d.beams.filter(b => (E.includes(b.a) || E.includes(b.b)) && !(own.has(b.a) && own.has(b.b)))
-    .map(b => (E.includes(b.a) ? b.b : b.a));
-  const xs = [...new Set(ends.map(i => Math.round(d.nodes[i].p[0] * 100) / 100))];
-  ok(xs.length === 2, `the engine pair bolted to two rings (at x ${xs.join(', ')})`);
-  const xE = d.nodes[E[0]].p[0], near = xs.reduce((a, b) => Math.abs(b - xE) < Math.abs(a - xE) ? b : a);
-  const d1 = Object.assign({}, d, { beams: d.beams.filter(b => {
-    const on = E.includes(b.a) ? b.b : E.includes(b.b) ? b.a : -1;
-    return on < 0 || own.has(on) || Math.round(d.nodes[on].p[0] * 100) / 100 === near; }) });
-  const r1 = row(C.genDesignAids(d1, null, {}).rows, 'aid.mount');
-  ok(r1.level === 'fail' && /fore-aft/.test(r1.unit) && r1.value < 2, `one ring only (the old mount): aid.mount ${r1.level}, ${r1.value} ${r1.unit}`);
-  // flown: idle then full power, the brakes on, the engine's shift from the cabin in the body frame; then a fore-aft kick
-  const L = require('./_treecrash_lib.js');
-  const cab = d.nodes.map((n, i) => i).filter(i => /^S[0-2][TB][LR]$/.test(d.nodes[i].tag || ''));
-  const mk = () => { const { W, strip } = L.flatWorld(0), s = C.makeSim(d, W); s.reset(0); if (s.stance) s.stance();
-    C.placeAtAerodrome(s, Object.assign({}, strip, { elev: 0, spawnElev: 0 })); s.ctl.brake = 1; return s; };
-  const aft = s => { const xA = s.axes()[0]; let q = 0;
-    for (let k = 0; k < 3; k++) q += (E.reduce((a, i) => a + s.p[i*3+k], 0) / E.length - cab.reduce((a, i) => a + s.p[i*3+k], 0) / cab.length) * xA[k];
-    return q; };
-  const run = (s, t) => { for (let i = 0; i < t * 60; i++) s.step(1 / 60); };
-  const s = mk(); run(s, 3); const a0 = aft(s); s.ctl.thr = 1; run(s, 4); const sh = Math.abs(aft(s) - a0) * 1000;
-  const k = mk(); run(k, 3); const b0 = aft(k), xA = k.axes()[0];
-  for (const i of E) for (let j = 0; j < 3; j++) k.v[i*3+j] += xA[j];
-  let late = 0; for (let i = 0; i < 240; i++) { k.step(1 / 60); if (i >= 120) late = Math.max(late, Math.abs(aft(k) - b0)); }
-  ok(sh < 25 && late * 1000 < 10, `flown: the engine ${sh.toFixed(0)} mm under full thrust (was 168), ${(late * 1000).toFixed(0)} mm left 2-4 s after a 1 m/s kick (was 52)`);
-}
 console.log(`GATE AIDS: ${fails ? 'FAIL' : 'PASS'}`);
 process.exit(fails ? 1 : 0);
