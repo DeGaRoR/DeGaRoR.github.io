@@ -5344,6 +5344,7 @@ const AERO_FINISH_MERGE = (() => { try { return typeof location !== 'undefined' 
       plasticScr: 'plasticWorn', plasticGrn: 'plastic',
       rubberGrip: 'rubber' }
   : null;
+const AERO_CC_ALL = (() => { try { return typeof location !== 'undefined' && /[?&]ccall=1(?:&|$)/.test(location.search); } catch (e) { return false; } })();
 const AERO_FINISH_ADOPT = new Set(['leather', 'pleatLeather', 'hide', 'trimVinyl']);
 function aeroMaterial(THREE, o) {
   // (a section with no colour of its own keeps its OLD finish's colour - the 29 Nov stills: the C172's dark leather coaming came
@@ -5449,7 +5450,11 @@ function aeroMaterial(THREE, o) {
   // hand. One more program per SURF value (the material type is in three's
   // program key), which is four, not thirty.
   const ccK = o.ccK != null ? o.ccK : 1;
-  const Phys = (row.cc || 0) * ccK > 0;
+  // THE ONE CLEAR-COAT CLASS (29 Nov, the shader lever 1, ?ccall=1 for now): a row with no clear coat made a MeshStandardMaterial and
+  // the rows with one a MeshPhysicalMaterial with clearcoat - two programs for every part, flag and light layout (the key state:
+  // bare / hammered / cast alloy, tube and leather apart from fabric, ply, spruce, trim and acrylic). With the switch every skin is
+  // Physical with at least a 1e-4 coat: one class, the coat invisible where the row has none
+  const Phys = AERO_CC_ALL || (row.cc || 0) * ccK > 0;
   const m = new (Phys ? THREE.MeshPhysicalMaterial
                       : THREE.MeshStandardMaterial)({
     // the section's pick, or the finish's own colour. sRGB in, linear out
@@ -5479,7 +5484,7 @@ function aeroMaterial(THREE, o) {
   m.defines = { AEROSKIN_SURF: o.surf ? 1 : 0 };
   if (Phys) {
     m.defines.STANDARD = ''; m.defines.PHYSICAL = '';
-    m.clearcoat = Math.max(0, Math.min(1, row.cc * ccK));
+    m.clearcoat = Math.max(AERO_CC_ALL ? 1e-4 : 0, Math.min(1, (row.cc || 0) * ccK));
     m.clearcoatRoughness = row.ccR != null ? row.ccR : 0.2;
     m.transmission = 0;
   }
@@ -5958,7 +5963,7 @@ function aeroLabRefresh(THREE, kind, key, field) {
       // THE CLASS CHANGED: a clear coat on a row that had none (or gone from
       // one that had) — the material cannot become Physical in place, so it
       // leaves the pool and the next build makes the right one
-      const wantPhys = (row.cc || 0) * (ud.aeroCcK != null ? ud.aeroCcK : 1) > 0;
+      const wantPhys = AERO_CC_ALL || (row.cc || 0) * (ud.aeroCcK != null ? ud.aeroCcK : 1) > 0;
       if (wantPhys !== !!m.isMeshPhysicalMaterial)
         for (const [k, v] of AERO_POOL) if (v === m) AERO_POOL.delete(k);
     }
