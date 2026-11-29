@@ -97,6 +97,21 @@ function propTexture(THREE, id, srgb, kind) {
 // MATLIB), mostly because a prop's cut levels wear the full prop's records. `scope` keeps a record's material to itself where a
 // caller changes it on its own: a glowing record (the day's hand dims a fixture's
 // glass per key, propSetGlowOf) is shared only by the key and its levels.
+//
+// ONE MAP SET (?propmaps=1, PERF prototype, OFF by default). three keys a program on which maps a material has (USE_MAP,
+// USE_NORMALMAP, USE_AOMAP, ... and each one's uv channel), so records that differ only by which maps the baker kept link
+// a program each (~67 'baked record' programs, reports/shaders-2026-11-24). Under the switch EVERY record carries all six
+// slots: a slot the record lacks binds a shared 1x1 that changes nothing - white for map / roughness / metalness / ao
+// (each multiplies its factor by 1; ao (1 - 1) * k + 1 = 1, and the specular occlusion of ao 1 is 1), white for the
+// emissive map (emissive x 1: a record with no emissive is black either way), and a flat normal (128, 128, 255) read at
+// normalScale 0: mapN = (0, 0, 1), which the tangent frame turns into the surface normal itself. Channel 0 (uv) for all,
+// as the records' own maps. What still splits the programs is the material's own state (flat shading, double side,
+// glass, a dusted key's hook) and the draw's (lights, shadows, the target).
+const PROP_MAPS1 = typeof location !== 'undefined' && /[?&]propmaps=1(&|$)/.test(location.search || '');
+function propNeutral(THREE, kind) {
+  if (kind === 'normal') return TEX_FLAT([128, 128, 255], '');
+  return TEX_FLAT([255, 255, 255], kind === 'color' ? THREE.SRGBColorSpace : '');
+}
 function propMaterial(THREE, rec, scope) {
   const o = {
     color: new THREE.Color(rec.col[0], rec.col[1], rec.col[2]),
@@ -125,6 +140,14 @@ function propMaterial(THREE, rec, scope) {
   if (rec.emis) {
     o.emissive = new THREE.Color(rec.emis[0], rec.emis[1], rec.emis[2]);
     if (rec.emisMap) o.emissiveMap = propTexture(THREE, rec.emisMap, true, 'color');
+  }
+  if (PROP_MAPS1 && typeof TEX_FLAT === 'function') {   // ONE MAP SET (above): the missing slots, neutral
+    if (!o.map) o.map = propNeutral(THREE, 'color');
+    if (!o.roughnessMap) o.roughnessMap = propNeutral(THREE, 'data');
+    if (!o.metalnessMap) o.metalnessMap = propNeutral(THREE, 'data');
+    if (!o.aoMap) { o.aoMap = propNeutral(THREE, 'data'); o.aoMapIntensity = 1.0; }
+    if (!o.normalMap) { o.normalMap = propNeutral(THREE, 'normal'); o.normalScale = new THREE.Vector2(0, 0); }
+    if (!o.emissiveMap) o.emissiveMap = propNeutral(THREE, 'color');
   }
   if (rec.blend) { o.transparent = true; o.opacity = rec.opacity; }
   const m = MATLIB.shared(THREE, rec.blend ? 'glass' : rec.emis ? 'glow' : 'std', o, scope, 'props / prop library / baked record');
