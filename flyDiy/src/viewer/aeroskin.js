@@ -5327,8 +5327,19 @@ function aeroFinishU(THREE, m, U, row, o) {
 // user's word): the section keeps its own colour, dials and everything else; only the finish's row (its sheet, roughness, metal,
 // clear coat) and its scuff class follow the target. Off, nothing here runs.
 const AERO_FINISH_MERGE = (() => { try { return typeof location !== 'undefined' && /[?&]finmerge=1(?:&|$)/.test(location.search); } catch (e) { return false; } })()
-  ? { walnutFig: 'spruce', maple: 'ply', walnut: 'spruce', leatherDark: 'leather', pleatLeather: 'leather', alclad: 'bareAlu', agedAlu: 'bareAlu',
-      panelMetal: 'bareAlu', rubberGrip: 'rubber', castAlu: 'bareAlu', liner: 'trimVinyl', headliner: 'trimVinyl', exhaust: 'steelTube', plasticWorn: 'plastic' }
+  // v2, the user's rules (29 Nov ~14:00): "keep each big skin material, and some inside material; dashboard; liner; seats, merge
+  // all that can be merged. On the interior materials, only keep the hammered metal, a carbon finish ... a painted trim on top ...
+  // get rid of the exotic metals, we keep a clean and a dirty plastic ... a good rubber too ... 2 transparent materials".
+  // KEPT (16): the skins fabric, ply, alclad, composite (carbon), gelcoat, bareAlu, steelTube, spruce; inside sillAlu (hammered),
+  // trim (painted), liner (one cloth: liner, headliner, vinyl, webbing), leather (the seats); plastic (clean), plasticWorn (dirty),
+  // rubber; acrylicEdge (the transparent plastic; the glass is its own material). Interior woods go to painted trim.
+  ? { walnutFig: 'trim', maple: 'trim', walnut: 'trim',
+      leatherDark: 'leather', pleatLeather: 'leather', hide: 'leather',
+      headliner: 'liner', trimVinyl: 'liner', webbing: 'liner',
+      agedAlu: 'bareAlu', panelMetal: 'bareAlu', castAlu: 'bareAlu', fireFoil: 'bareAlu', chrome: 'bareAlu', bronze: 'bareAlu', copper: 'bareAlu',
+      exhaust: 'steelTube',
+      plasticScr: 'plasticWorn', plasticGrn: 'plastic',
+      rubberGrip: 'rubber' }
   : null;
 function aeroMaterial(THREE, o) {
   if (AERO_FINISH_MERGE && AERO_FINISH_MERGE[o.finish]) o = Object.assign({}, o, { finish: AERO_FINISH_MERGE[o.finish] });
