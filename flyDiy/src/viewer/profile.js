@@ -46,10 +46,22 @@
   const W = typeof window !== 'undefined' ? window : null;
   if (!W) return;
   const TABLE = {
-    desktop: { boot: 'full', fly: 'roll', ui: 'desk', preset: null, rail: null, benchOff: null, room: 'shed' },
+    desktop: { boot: 'full', fly: 'roll', ui: 'desk', preset: null, rail: null, benchOff: null, room: 'shed', fx: 'full', scale: null },
     phone: { boot: 'garage', fly: 'testfield', ui: 'touch', preset: 'laptop', rail: ['camera', 'display', 'explode', 'graphics'],
-             benchOff: ['xwind', 'load', 'hydro'], room: 'studio' },
+             benchOff: ['xwind', 'load', 'hydro'], room: 'studio', fx: 'few', scale: null },
   };
+  // WS-091 (MOBILE-LOOP 2, 29 Nov 2026; the user: "Remove or substantially reduce unnecessary particle effects on phones.
+  // Prefer slightly higher rendering resolution over particle effects, subject to mobile performance"):
+  //   fx 'few' - the dust's smallest pool (dust.js TIERS.few), no rain streaks (the drops on the glass stay), the water's
+  //   spray pools halved (app.js); 'full' - the preset's own. ?fx=full|few over the row, for this page.
+  //   scale - the render scale over the preset's (laptop: 0.5), null = the preset's. ?pscale=<a scale row step> over it.
+  //   It stays null until the S20 has timed a step (the user's "subject to mobile performance").
+  const OVER = {};
+  try {
+    const s = (W.location && W.location.search) || '';
+    const f = /[?&]fx=(full|few)(&|$)/.exec(s); if (f) OVER.fx = f[1];
+    const k = /[?&]pscale=(0\.5|0\.67|0\.75|0\.85|1)(&|$)/.exec(s); if (k) OVER.scale = +k[1];
+  } catch (e) {}
   // G3791: THE FLIGHT VARIANT's rows over the profile's own (a profile with none has no test flight)
   const FLIGHT = { phone: { boot: 'testfield' } };
   const FKEY = 'flydiy.phone.fly';
@@ -65,7 +77,7 @@
   };
   const P = W.PROFILE = {
     TABLE, FLIGHT, name: 'desktop', why: 'the trunk', flight: null,
-    get: k => { const f = P.flight && FLIGHT[P.name]; return f && k in f ? f[k] : TABLE[P.name][k]; },
+    get: k => { if (k in OVER) return OVER[k]; const f = P.flight && FLIGHT[P.name]; return f && k in f ? f[k] : TABLE[P.name][k]; },
     is: (k, v) => P.get(k) === v,
     // G3791: the garage's hand-off - the intent stored for the next load, the page reloaded on the test field (false when
     // the profile has no test flight). card: the bench's test card ({ alt, V }, the units app.js takes) or null

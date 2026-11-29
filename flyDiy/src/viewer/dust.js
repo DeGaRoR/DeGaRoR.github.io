@@ -126,6 +126,9 @@
     // mergeMax (m): no merge makes a puff wider than this - a take-off's trail stays a trail (a chain of puffs), not a
     // few discs 180 m across; the phone's smaller pool takes wider ones
     // splat (SNOW-MUD): the landed mud's ring - the aftermath (a full ring re-uses its oldest, already fading)
+    // few (WS-091, MOBILE-LOOP 2): the phone PROFILE's (profile.js fx 'few' - the user: "Remove or substantially reduce
+    // unnecessary particle effects on phones"): a few puffs that merge wider, shorter lives, the grit and the mud ring cut
+    few:    { puffs: 24,  grit: 48,  cover: 0.6, life: 45,  merge: 1.0, mergeMax: 40, splat: 16 },
     phone:  { puffs: 64,  grit: 160, cover: 1.5, life: 75,  merge: 1.0, mergeMax: 30, splat: 40 },
     potato: { puffs: 80,  grit: 240, cover: 2.0, life: 80,  merge: 1.0, mergeMax: 28, splat: 60 },
     retro:  { puffs: 160, grit: 400, cover: 3.5, life: 90,  merge: 0.9, mergeMax: 24, splat: 120 },

@@ -23,6 +23,7 @@
 var STUDIO = (function () {
   'use strict';
   const BG = 0x0d0c0b, EXPOSURE = 1.0;
+  const GLASS_K = 3;   // WS-052: the panes' reflection x this while the studio stands (build, below; to be set by the stills)
   // the numbers: v1 = G3726's (25 Oct), fill = PHONE-1b's (the default). hemi [sky, ground, intensity]; rim [x, y, z,
   // intensity]; dome the env's colour; floor the env floor disc's level (0 = none); rimBox the rim's soft strip in the env
   const LOOKS = {
@@ -102,12 +103,22 @@ var STUDIO = (function () {
     const onRestore = () => { setTimeout(() => { try { if (cur) look(cur); STUDIO.restores++; } catch (e) { if (typeof console !== 'undefined') console.warn('studio: the restore did not re-bake -', e && e.message); } }, 0); };
     if (cv && cv.addEventListener) cv.addEventListener('webglcontextrestored', onRestore);
     STUDIO.last = scene;   // (the scene the studio stands in: GATE CTXRESTORE reads its environment)
+    // WS-052 (MOBILE-LOOP 2, 29 Nov 2026): THE GLASS SHOWS IN THE STUDIO. The user: "Glass is barely visible when using the
+    // phone interface". A pane is seen by what it mirrors and what it darkens; on this black there is nothing behind to
+    // darken and only the dark dome to mirror, so the panes' reflection (alone - the metals keep the PHONE-1b look) is
+    // raised by GLASS_K while the studio stands (aeroskin.js aeroSetGlassRoom); ?studioglass=<k> tries another (1 = as before)
+    const AS = typeof AEROSKIN !== 'undefined' ? AEROSKIN : (typeof window !== 'undefined' ? window.AEROSKIN : null);
+    let gk = GLASS_K;
+    try { const m = /[?&]studioglass=([0-9.]+)(&|$)/.exec((typeof location !== 'undefined' && location.search) || ''); if (m) gk = +m[1]; } catch (e) {}
+    if (AS && AS.aeroSetGlassRoom) AS.aeroSetGlassRoom(gk);
+    STUDIO.glassK = AS && AS.aeroSetGlassRoom ? gk : null;
     return {
       group, EXPOSURE,
       look(L) { look(typeof L === 'string' ? LOOKS[L] : L); },
       setY(v) { floor.position.y = v || 0; },
       dispose() {
         if (cv && cv.removeEventListener) cv.removeEventListener('webglcontextrestored', onRestore);
+        if (AS && AS.aeroSetGlassRoom) AS.aeroSetGlassRoom(1);
         scene.remove(group);
         pool.geometry.dispose(); poolMat.dispose(); if (tex) tex.dispose();
         if (rt) { if (scene.environment === rt.texture) scene.environment = was.env || null; rt.dispose(); }
@@ -115,6 +126,6 @@ var STUDIO = (function () {
       },
     };
   }
-  return { build, BG, EXPOSURE, LOOKS, restores: 0, bakes: 0, last: null };
+  return { build, BG, EXPOSURE, LOOKS, GLASS_K, restores: 0, bakes: 0, last: null, glassK: null };
 })();
 if (typeof window !== 'undefined') window.STUDIO = STUDIO;

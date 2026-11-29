@@ -312,6 +312,10 @@ const GATES = [
   // the studio's reflections (they came back black: every metal panel and pane of glass), and an edit still waiting out
   // the autosave's 400 ms is written when the page goes (pagehide / hidden), with a negative control (_ctxrestore_check.js)
   { id: 'CTXRESTORE', file: '_ctxrestore_check.js', tier: 'core', wall: 240 },
+  // MOBILE-LOOP 2 (WS-052 + WS-091): the phone's studio raises the panes' reflection alone, its particles are few (the dust's
+  // few tier, no rain streaks, the spray halved), its render scale the preset's until the S20 times a step; the switches
+  // (?studioglass ?fx ?pscale) and the desktop untouched. Three pages in node
+  { id: 'PHONEFX', file: '_phonefx_check.js', tier: 'core', wall: 360 },
   // G3790-G3794 (PHONE-TESTFLIGHT): THE TEST FIELD - makeWorld's opts.flat (the ground 0, HOME alone, no water, town or
   // tree; small), the page's switches (the loader's pill, the boot, the worker, the phone's flight variant), and the Cub,
   // the Jodel and the Cessna each flying the pilot's circuit on it and arriving (the Cub's also on the analytic world: the

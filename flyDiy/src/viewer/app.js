@@ -8521,6 +8521,9 @@
   //   and fading with age. Two per float when planing: the step's own.
   // Cheap: one Points and one ribbon mesh per float, fixed buffers, on
   // `craft` in world coordinates. Nothing here touches the physics.
+  // WS-091 (MOBILE-LOOP 2): the phone PROFILE's fx 'few' (profile.js; ?fx=full gives the preset's back): the dust's few
+  // tier, no rain streaks, the water's spray pools halved - read when each pool is made
+  const FX_FEW = () => { try { return !!(window.PROFILE && window.PROFILE.is && window.PROFILE.is('fx', 'few')); } catch (e) { return false; } };
   const SPRAY_N = 1400, WAKE_N = 48;   // (G2838b: many small drops - the pool per float)
   let waterFx = null;
   // G2090 (WATER-LOOK): THE WET BODY'S SPRAY POOL - a build without floats meets the water on its belly, its flying
@@ -8537,7 +8540,7 @@
   function wetPoolGet() {
     if (typeof location !== 'undefined' && /[?&]waterfx=0(?:&|$)/.test(location.search)) return null;
     if (wetPool || !window.SPRAY || !THREE.InstancedBufferGeometry) return wetPool;
-    wetPool = SPRAY.make(THREE, WET_N); wetPool.mesh.visible = false;
+    wetPool = SPRAY.make(THREE, FX_FEW() ? WET_N >> 1 : WET_N); wetPool.mesh.visible = false;   // (WS-091: halved on the phone's few)
     scene.add(wetPool.mesh);
     return wetPool;
   }
@@ -8559,7 +8562,7 @@
     const nF = HY.floats.length;
     // THE SPRITES (H7.1, G460.9): spray.js's instanced quad batch - lit, soft, motion-stretched, two kinds
     // (droplets and puffs); the Points (0.1 m additive squares) are the fallback without the module
-    const NP = SPRAY_N * nF;
+    const NP = (FX_FEW() ? SPRAY_N >> 1 : SPRAY_N) * nF;   // (WS-091: halved on the phone's few)
     let spray = null, pts2;
     if (window.SPRAY && THREE.InstancedBufferGeometry) { spray = SPRAY.make(THREE, NP); pts2 = spray.mesh; }
     else {
@@ -9022,7 +9025,7 @@
   function dustMake() {
     if (dustFx || DUST_Q === 0 || typeof DUST === 'undefined' || !THREE.InstancedBufferGeometry) return dustFx;
     const G = window.GFX && window.GFX.get ? window.GFX.get() : null;
-    const sys = DUST.makeSystem((G && (G.build || G.preset)) || 'gamer');
+    const sys = DUST.makeSystem(FX_FEW() ? 'few' : ((G && (G.build || G.preset)) || 'gamer'));   // (WS-091: the phone's few)
     const draw = DUST.make(THREE, sys);
     draw.mesh.visible = false; scene.add(draw.mesh);
     const wetR = { R: null };
@@ -9150,7 +9153,7 @@
   }
   function syncRainFx(dt) {
     const R = typeof CLOUDS !== 'undefined' && CLOUDS.ready ? CLOUDS.rain : 0, G = window.GFX && window.GFX.get ? window.GFX.get() : null;
-    const pick = RAIN_Q === 0 ? 'off' : ((G && G.rain) || 'auto');
+    const pick = RAIN_Q === 0 || FX_FEW() ? 'off' : ((G && G.rain) || 'auto');   // (WS-091: no streaks on the phone's few)
     const tier = pick === 'auto' ? (G && /^(laptop|potato|retro)$/.test(G.preset || '') ? 'lean' : 'full') : pick;   // auto: lean on the light presets
     glassRainFrame(dt, R, RAIN_Q === 0);   // the drops on the glass (the streaks' tier does not switch them; ?rain=0 does)
     // NO FREEZE WHEN THE FIRST SHOWER COMES (RAIN, 21 Nov; the user's table rows 8-9: no frame over 100 ms in flight): the streaks'
