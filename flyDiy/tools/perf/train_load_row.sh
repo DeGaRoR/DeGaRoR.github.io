@@ -29,14 +29,16 @@ if [ -z "$TLR_DRY" ]; then
 fi
 X="--rollout --rollout-watch 60 --rollout-secs 200 --init-file tools/perf/init_longtasks.js"
 printf 'LOAD_1 ; %s ; - ; new ; H5K ; %s\nLOAD_2 ; %s ; - ; new ; H5K ; %s\n' "$B" "$X" "$B" "$X" > "$OUT/rows.txt"
-LM_DRY=$TLR_DRY LM_HELD=1 LM_NOTOK=1 LM_COOL=95 LM_AFTER=160 LM_SECS=420 LM_EST=60 bash tools/perf/load_matrix.sh "$OUT/rows.txt" "$OUT" 25 2>&1 | grep "server:\|NOT RUN\|FAILED\|^LOAD" | cut -c1-200
-python -I - "$OUT" "$LED" "$T" "$B/flyDiy/version.json" <<'PY'
+# TLR_XQ=<query>: ONE MORE cold load with that query (e.g. nearfirst=1&settle=near), printed beside the two, never in the ledger
+[ -n "$TLR_XQ" ] && printf 'LOAD_X ; %s ; %s ; new ; H5K ; %s\n' "$B" "$TLR_XQ" "$X" >> "$OUT/rows.txt"
+LM_DRY=$TLR_DRY LM_HELD=1 LM_NOTOK=1 LM_COOL=95 LM_AFTER=160 LM_SECS=420 LM_EST=60 bash tools/perf/load_matrix.sh "$OUT/rows.txt" "$OUT" 30 2>&1 | grep "server:\|NOT RUN\|FAILED\|^LOAD" | cut -c1-200
+python -I - "$OUT" "$LED" "$T" "$B/flyDiy/version.json" "$TLR_XQ" <<'PY'
 import io, json, sys, os, statistics as st
-O, LED, T, VF = sys.argv[1:5]
+O, LED, T, VF = sys.argv[1:5]; XQ = sys.argv[5] if len(sys.argv) > 5 else ''
 try: VER = json.load(io.open(VF, encoding='utf-8')).get('build') or '?'
 except Exception: VER = '?'
 rows = []
-for r in ('LOAD_1', 'LOAD_2'):
+for r in ('LOAD_1', 'LOAD_2') + (('LOAD_X',) if XQ else ()):
     try:
         d = json.load(io.open(O + '/' + r + '.json', encoding='utf-8')); ev = d.get('evalOut'); ev = json.loads(ev) if isinstance(ev, str) else ev
         g = (ev or {}).get('gf') or {}; P = {}; lk = {}
@@ -50,9 +52,10 @@ for r in ('LOAD_1', 'LOAD_2'):
                     for k, pre in (('pave', 'pavement / runways'), ('ground', 'terrain / island ground / fine'), ('skin', 'aircraft / skin')):
                         if o.startswith(pre): lk[k] = max(lk.get(k, 0), e[2] / 1000)
         except Exception: pass
-        rows.append({'garage': (d.get('bootGone') or 0) / 1000, 'world': (g.get('ms') or 0) / 1000, 'progs': len(P),
-                     'pave': lk.get('pave', 0), 'ground': lk.get('ground', 0), 'skin': lk.get('skin', 0)})
-        print('%s garage %.1f s, world %.1f s, programs %d, links: pavement %.1f ground %.1f skin %.1f s' % ((r,) + tuple(rows[-1][k] for k in ('garage', 'world', 'progs', 'pave', 'ground', 'skin'))))
+        x = {'garage': (d.get('bootGone') or 0) / 1000, 'world': (g.get('ms') or 0) / 1000, 'progs': len(P),
+             'pave': lk.get('pave', 0), 'ground': lk.get('ground', 0), 'skin': lk.get('skin', 0)}
+        if r != 'LOAD_X': rows.append(x)   # (the extra load is printed, never in the ledger)
+        print('%s garage %.1f s, world %.1f s, programs %d, links: pavement %.1f ground %.1f skin %.1f s' % ((r + (' ?' + XQ if r == 'LOAD_X' else ''),) + tuple(x[k] for k in ('garage', 'world', 'progs', 'pave', 'ground', 'skin'))))
     except Exception as e: print(r, 'no data:', e)
 if not rows: print('NO ROW: nothing written to the ledger'); sys.exit(2)
 m = {k: st.median([x[k] for x in rows]) for k in rows[0]}
