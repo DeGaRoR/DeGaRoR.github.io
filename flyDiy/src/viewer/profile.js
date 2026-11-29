@@ -159,13 +159,15 @@
         if (el) el.style.display = on ? 'flex' : 'none';
         L.hint = !!(el && on);
       };
+      // (a refusal's reason: a DOMException's name - NotSupportedError, SecurityError - else the message)
+      const why = e => String(e && (e.name && e.name !== 'Error' ? e.name : e.message) || e);
       const lock = () => {
         if (L.lock === 'ok' || !app()) return;
         const o = W.screen && W.screen.orientation;
         if (!o || typeof o.lock !== 'function') { L.lock = 'no screen.orientation.lock'; return; }
         L.locks++;
-        try { Promise.resolve(o.lock('landscape')).then(() => { L.lock = 'ok'; show(); }, e => { L.lock = String(e && (e.name || e.message) || e); }); }
-        catch (e) { L.lock = String(e && (e.name || e.message) || e); }
+        try { Promise.resolve(o.lock('landscape')).then(() => { L.lock = 'ok'; show(); }, e => { L.lock = why(e); }); }
+        catch (e) { L.lock = why(e); }
       };
       const tap = () => { lock(); };
       W.addEventListener('pointerdown', tap, { capture: true, passive: true });
