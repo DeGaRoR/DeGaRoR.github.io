@@ -80,6 +80,53 @@ const CJ0 = CAP && fs.existsSync(path.join(CAP, 'capture.json')) ? JSON.parse(fs
 const FARG = CJ0 ? CJ0.grabs.filter(g => g.kind === 'far' && g.ap === 1 && fs.existsSync(path.join(CAP, g.name + '.png'))) : [];
 const FAR = FARG.length >= 6 ? { R: FARG[0].near, eye: FARG[0].eye } : null;
 
+// ================= THE CARS' CONTACT SHADOWS ===================================================================================
+// (WS-107, the user, 29 Nov: "we could bake a static shadow below the cars parked in front of the garage"). The ground pictures were
+// shot with the vehicles hidden, so nothing darkens under them. Each vehicle the props capture holds (SITE.carShadow.name, default
+// prop:auto_* / prop:truck_*): its own triangles seen from straight above, rasterised at `cell` m, blurred (three box passes of `r` m:
+// soft, fading out about 2 r past the outline), multiplied into every ground picture that lies under it, in linear light:
+// texel x (1 - k x the blurred cover). A static, sunless contact shadow: no mesh, no program, no new texture - the ground's own texels.
+// Each picture that holds a car leaves a crop, before | after, round it: carshadow_<picture>_<n>.png (for the page).
+const CS = Object.assign({ k: 0.55, r: 0.3, cell: 0.05, name: '^prop:(auto_|truck_)' }, SITE.carShadow || {});
+const CARS = [];
+{ const seen = [], re = new RegExp(CS.name), f32 = b => { const u = Buffer.from(b, 'base64'); return new Float32Array(u.buffer, u.byteOffset, u.length / 4); },
+    u32 = b => { const u = Buffer.from(b, 'base64'); return new Uint32Array(u.buffer.slice(u.byteOffset, u.byteOffset + u.length)); };
+  for (const C of String(PCAP || '').split(',').filter(c => c && fs.existsSync(path.join(c, 'capture.json')))) {
+    const CJ = JSON.parse(fs.readFileSync(path.join(C, 'capture.json'), 'utf8')), PR = (CJ.steps.props && CJ.steps.props.kept) || [];
+    for (const pr of PR) { if (!re.test(pr.name || '')) continue; if (pr.c && seen.some(c => Math.hypot(c[0] - pr.c[0], c[2] - pr.c[2]) < 2)) continue;
+      const f = path.join(C, 'prop_' + String(pr.i).padStart(2, '0') + '.json'); if (!fs.existsSync(f)) continue; const J = JSON.parse(fs.readFileSync(f, 'utf8')); if (!J.tris) continue;
+      const P = f32(J.pos), Ix = u32(J.idx), cell = CS.cell, rc = Math.max(1, Math.round(CS.r / cell)), pad = 3 * rc + 2;
+      let x0 = 1e9, z0 = 1e9, x1 = -1e9, z1 = -1e9; for (let i = 0; i < P.length; i += 3) { x0 = Math.min(x0, P[i]); x1 = Math.max(x1, P[i]); z0 = Math.min(z0, P[i + 2]); z1 = Math.max(z1, P[i + 2]); }
+      x0 -= pad * cell; z0 -= pad * cell; const nx = Math.ceil((x1 - x0) / cell) + pad + 1, nz = Math.ceil((z1 - z0) / cell) + pad + 1; let g = new Float32Array(nx * nz);
+      // the silhouette from above: every triangle, filled cell by cell (a cell's centre inside it)
+      for (let t = 0; t < Ix.length; t += 3) { const a = Ix[t] * 3, b = Ix[t + 1] * 3, c = Ix[t + 2] * 3, ax = (P[a] - x0) / cell, az = (P[a + 2] - z0) / cell, bx = (P[b] - x0) / cell, bz = (P[b + 2] - z0) / cell, cx = (P[c] - x0) / cell, cz = (P[c + 2] - z0) / cell;
+        const D = (bx - ax) * (cz - az) - (cx - ax) * (bz - az); if (Math.abs(D) < 1e-9) continue;
+        for (let j = Math.max(0, Math.floor(Math.min(az, bz, cz))); j <= Math.min(nz - 1, Math.ceil(Math.max(az, bz, cz))); j++) for (let i = Math.max(0, Math.floor(Math.min(ax, bx, cx))); i <= Math.min(nx - 1, Math.ceil(Math.max(ax, bx, cx))); i++) {
+          const px = i + 0.5, pz = j + 0.5, w1 = ((bx - px) * (cz - pz) - (cx - px) * (bz - pz)) / D, w2 = ((cx - px) * (az - pz) - (ax - px) * (cz - pz)) / D; if (w1 >= 0 && w2 >= 0 && w1 + w2 <= 1) g[j * nx + i] = 1; } }
+      const cover = g.reduce((a, v) => a + v, 0) * cell * cell;
+      // three box passes each way (a near-gaussian of about r)
+      for (let pass = 0; pass < 3; pass++) for (const ax of [0, 1]) { const o = new Float32Array(g.length);
+        if (!ax) for (let j = 0; j < nz; j++) { let acc = 0; for (let i = -rc; i <= rc; i++) acc += i >= 0 && i < nx ? g[j * nx + i] : 0; for (let i = 0; i < nx; i++) { o[j * nx + i] = acc / (2 * rc + 1); const ia = i - rc, ib = i + rc + 1; if (ia >= 0) acc -= g[j * nx + ia]; if (ib < nx) acc += g[j * nx + ib]; } }
+        else for (let i = 0; i < nx; i++) { let acc = 0; for (let j = -rc; j <= rc; j++) acc += j >= 0 && j < nz ? g[j * nx + i] : 0; for (let j = 0; j < nz; j++) { o[j * nx + i] = acc / (2 * rc + 1); const ja = j - rc, jb = j + rc + 1; if (ja >= 0) acc -= g[ja * nx + i]; if (jb < nz) acc += g[jb * nx + i]; } }
+        g = o; }
+      CARS.push({ name: pr.name, x0, z0, nx, nz, cell, g, c: [(x0 + x0 + nx * cell) / 2, (z0 + z0 + nz * cell) / 2], cover: +cover.toFixed(1) }); if (pr.c) seen.push(pr.c); } } }
+const carAt = (C, x, z) => { const fx = (x - C.x0) / C.cell - 0.5, fz = (z - C.z0) / C.cell - 0.5, i = Math.floor(fx), j = Math.floor(fz); if (i < 0 || j < 0 || i >= C.nx - 1 || j >= C.nz - 1) return 0;
+  const tx = fx - i, tz = fz - j, g = C.g, o = j * C.nx + i; return (g[o] * (1 - tx) + g[o + 1] * tx) * (1 - tz) + (g[o + C.nx] * (1 - tx) + g[o + C.nx + 1] * tx) * tz; };
+// carShadow(buf, W, H, ch, F, key): the pass over one ground picture (frame F: row 0 = v 0); returns how many cars it darkened
+const carShadow = (buf, W, H, ch, F, key) => { if (!CARS.length || !(CS.k > 0)) return 0; let hit = 0;
+  const toUV = (x, z) => { const dx = x - F.o[0], dz = z - F.o[1]; return [dx * F.eu[0] + dz * F.eu[1], dx * F.ev[0] + dz * F.ev[1]]; };
+  for (const C of CARS) { const cs = [[C.x0, C.z0], [C.x0 + C.nx * C.cell, C.z0], [C.x0, C.z0 + C.nz * C.cell], [C.x0 + C.nx * C.cell, C.z0 + C.nz * C.cell]].map(q => toUV(q[0], q[1]));
+    const X0 = Math.max(0, Math.floor(Math.min(...cs.map(q => q[0])) / F.U * W)), X1 = Math.min(W - 1, Math.ceil(Math.max(...cs.map(q => q[0])) / F.U * W)), Y0 = Math.max(0, Math.floor(Math.min(...cs.map(q => q[1])) / F.V * H)), Y1 = Math.min(H - 1, Math.ceil(Math.max(...cs.map(q => q[1])) / F.V * H));
+    if (X1 <= X0 || Y1 <= Y0) continue; hit++;
+    // the crop, before | after (at most 512 texels a side, round the car)
+    const cw = Math.min(512, X1 - X0 + 1), chh = Math.min(512, Y1 - Y0 + 1), cx0 = Math.max(0, Math.round((X0 + X1 - cw) / 2)), cy0 = Math.max(0, Math.round((Y0 + Y1 - chh) / 2)), crop = new Uint8Array(cw * 2 * chh * 4);
+    const grab = side => { for (let y = 0; y < chh; y++) for (let x = 0; x < cw; x++) { const o = ((cy0 + y) * W + cx0 + x) * ch, d = (y * cw * 2 + side * cw + x) * 4; crop[d] = buf[o]; crop[d + 1] = buf[o + 1]; crop[d + 2] = buf[o + 2]; crop[d + 3] = 255; } };
+    grab(0);
+    for (let y = Y0; y <= Y1; y++) { const v = (y + 0.5) / H * F.V; for (let x = X0; x <= X1; x++) { const u = (x + 0.5) / W * F.U, wx = F.o[0] + F.eu[0] * u + F.ev[0] * v, wz = F.o[1] + F.eu[1] * u + F.ev[1] * v, a = carAt(C, wx, wz); if (!(a > 0.002)) continue;
+      const m = 1 - CS.k * Math.min(1, a), o = (y * W + x) * ch; buf[o] = l2s(s2l(buf[o]) * m); buf[o + 1] = l2s(s2l(buf[o + 1]) * m); buf[o + 2] = l2s(s2l(buf[o + 2]) * m); } }
+    grab(1); fs.writeFileSync(path.join(OUT, 'carshadow_' + key + '_' + CARS.indexOf(C) + '.png'), PNG.encode(cw * 2, chh, 4, crop)); }
+  return hit; };
+
 // ================= THE GROUND =================================================================================================
 const GJ = GDIR && fs.existsSync(path.join(GDIR, 'ground.json')) ? JSON.parse(fs.readFileSync(path.join(GDIR, 'ground.json'), 'utf8')) : null;
 const mos = tag => GJ ? GJ.mosaics.find(m => m.tag === tag) : null;
@@ -113,14 +160,16 @@ const groundTex = (key, F, FB) => { const I = PNG.decode(fs.readFileSync(path.jo
         else { r = f[0]; g = f[1]; b = f[2]; nb++; } }
       if (GGAIN && surfAt(wx, wz) !== WATER) { const q = gainPx(r, g, b); r = q[0]; g = q[1]; b = q[2]; }
       out[q] = r; out[q + 1] = g; out[q + 2] = b; out[q + 3] = 255; } }
+  const nCar = carShadow(out, W2, H2, 4, FB, key);
   fs.writeFileSync(path.join(OUT, F.file), PNG.encode(W2, H2, 4, out)); SCENE.textures[key] = { file: F.file, srgb: true };
-  (SCENE.stats.groundTex = SCENE.stats.groundTex || {})[key] = { size: [W2, H2], water: +(nw / (W2 * H2)).toFixed(3), floor: +(nf / (W2 * H2)).toFixed(3), beyond: +(nb / (W2 * H2)).toFixed(3), floorRGB: f.map(v => Math.round(v)) };
+  (SCENE.stats.groundTex = SCENE.stats.groundTex || {})[key] = { size: [W2, H2], water: +(nw / (W2 * H2)).toFixed(3), floor: +(nf / (W2 * H2)).toFixed(3), beyond: +(nb / (W2 * H2)).toFixed(3), floorRGB: f.map(v => Math.round(v)), cars: nCar };
   return key; };
 // A LAWN SHOT FROM STRAIGHT ABOVE IS DARKER THAN THE SAME LAWN SEEN ALONG THE GROUND (the blades' own shade, the soil between them; measured at the
 // Cabin Strip, 22 Nov: half the game's from the door). sites/<pack>.json ground.gain [r, g, b] (linear) lifts the ground pictures of such a site.
 const GGAIN = (SITE.ground && Array.isArray(SITE.ground.gain)) ? SITE.ground.gain : null;
 const gainPx = (r, g, b) => GGAIN ? [l2s(s2l(r) * GGAIN[0]), l2s(s2l(g) * GGAIN[1]), l2s(s2l(b) * GGAIN[2])] : [r, g, b];
-const copyTex = (key, file) => { if (GGAIN) { const I = PNG.decode(fs.readFileSync(path.join(GDIR, file))), d = I.data; for (let i = 0; i < I.w * I.h; i++) { const o = i * I.ch, q = gainPx(d[o], d[o + 1], d[o + 2]); d[o] = q[0]; d[o + 1] = q[1]; d[o + 2] = q[2]; }
+const copyTex = (key, file, F) => { if (GGAIN || (F && CARS.length)) { const I = PNG.decode(fs.readFileSync(path.join(GDIR, file))), d = I.data; for (let i = 0; i < I.w * I.h; i++) { const o = i * I.ch, q = gainPx(d[o], d[o + 1], d[o + 2]); d[o] = q[0]; d[o + 1] = q[1]; d[o + 2] = q[2]; }
+    if (F) { const nc = carShadow(d, I.w, I.h, I.ch, F, key); if (nc) (SCENE.stats.groundTex = SCENE.stats.groundTex || {})[key] = { cars: nc }; }
     fs.writeFileSync(path.join(OUT, file), PNG.encode(I.w, I.h, I.ch, d)); } else fs.copyFileSync(path.join(GDIR, file), path.join(OUT, file));
   SCENE.textures[key] = { file, srgb: true }; return key; };
 // the frames, the ones ground_merge.js draws its mosaics in (kept in step by ground.json when it is there)
@@ -131,7 +180,7 @@ const F_WIDE = mos('wide') || { o: [M.mid.x + d0[0] * (MO - MU / 2 - 180) - t0[0
 { const A = grid(F_MID, Math.round(F_MID.U / 4), Math.round(F_MID.V / 4)); A.nrm = smoothN(A); mesh('ground:mid', 'ground', mos('mid') ? groundTex('ground_mid', mos('mid')) : null, A, { order: 0 }); }
 for (const Sd of S) { const id = Sd.id.replace(/\W/g, '_'), F = mos('near_' + id); if (!F) continue; const rim = 3;
   const A = grid(F, Math.round(F.U / 2), Math.round(F.V / 2), { lift: 0.012, alpha: (u, v) => Math.max(0, Math.min(1, Math.min(u, v, F.U - u, F.V - v) / rim)) }); A.nrm = smoothN(A);
-  mesh('ground:near:' + Sd.id, 'decal', copyTex('ground_near_' + id, F.file), A, { order: 1, shed: Sd.id }); }
+  mesh('ground:near:' + Sd.id, 'decal', copyTex('ground_near_' + id, F.file, F), A, { order: 1, shed: Sd.id }); }
 { // the wide grid, 20 m: the cells under the mid picture left out but for one ring of them, sunk under it (no crack at the join)
   const st = 20, nu = Math.round(F_WIDE.U / st), nv = Math.round(F_WIDE.V / st);
   const inMid = (x, z, m) => { const dx = x - F_MID.o[0], dz = z - F_MID.o[1], u = dx * F_MID.eu[0] + dz * F_MID.eu[1], v = dx * F_MID.ev[0] + dz * F_MID.ev[1]; return u > m && v > m && u < F_MID.U - m && v < F_MID.V - m; };
@@ -398,6 +447,7 @@ if (PCAPS.length) {
   }
 }
 
+SCENE.stats.carShadow = { k: CS.k, r: CS.r, cars: CARS.map(C => ({ name: C.name, c: C.c.map(v => +v.toFixed(1)), m2: C.cover })) };
 SCENE.bytes = binAt;
 fs.writeFileSync(path.join(OUT, 'scene.bin'), Buffer.concat(BIN)); fs.writeFileSync(path.join(OUT, 'scene.json'), JSON.stringify(SCENE));
 console.log('cook: ' + SCENE.meshes.length + ' meshes, ' + SCENE.meshes.reduce((a, m) => a + m.tris, 0) + ' triangles, scene.bin ' + (binAt / 1024).toFixed(0) + ' kB -> ' + OUT);
