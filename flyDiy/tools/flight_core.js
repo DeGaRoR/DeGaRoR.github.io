@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 88ccfe5c7931f81a
+// body-sha256: 7fb0efa3c28300d1
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -56861,11 +56861,15 @@ function genDesignAids(def, bal, opts) {
       const ax = off && off[2] != null && off[3] != null ? (() => { const h = Math.hypot(off[2], off[3]) || 1, s = off[2] > 0 ? -1 : 1;
         return [s * off[2] / h, s * off[3] / h, 0]; })() : tl ? [-CORE_MATH.cos(tl), -CORE_MATH.sin(tl), 0] : [-1, 0, 0];
       const z = (e0.side < 0 ? -1 : 1) * (e.z || 0), Ri = off && off[4] > 0 ? off[4] : R;
-      // WS-065 (LAZAIR-THRUST): ON A ROD THE FORCE IS THE SOLVER'S OWN AXIS (params.thrAxis: the shaft written on the body
-      // line and the up axis, 62_gen_aero), carried back to the design frame here - the arrow, the line and the moment are
-      // what flies. The disc's plane stays the drawn shaft's (ax). Every other build: ax, as before
-      const TXA = def.params && def.params.thrAxis && def.params.thrAxis[i];
-      const fdir = TXA && def.refs && def.refs.noseFrame && def.refs.tailMid && def.refs.upLo && def.refs.upHi ? (() => {
+      // WS-065 (LAZAIR-THRUST): THE ARROW IS THE FLOWN LINE. The solver turns each engine's force on its own body axes - the
+      // body line (the nose ring to the tail post) and the up axis: on a rod by params.thrAxis (the drawn shaft written on
+      // them, 62_gen_aero), on every other build by the tilt alone (G477: cos t xAft + sin t yUp) - and that line is not
+      // the design x (the tail post stands 3-6 deg above the nose ring on most families: the Cub 3.4, the C172 4.1). The
+      // force's own direction is carried back to the design frame here: the arrow, the line and the moment are what
+      // flies. The disc's plane stays the drawn shaft's (ax)
+      const tlP = def.params && def.params.engTilt ? (def.params.engTilt[i] || 0) : 0;
+      const TXA = def.params && def.params.thrAxis && def.params.thrAxis[i] ? def.params.thrAxis[i] : [CORE_MATH.cos(tlP), CORE_MATH.sin(tlP)];
+      const fdir = def.refs && def.refs.noseFrame && def.refs.tailMid && def.refs.upLo && def.refs.upHi ? (() => {
         const N = def.nodes, avg = ids => [0, 1].map(k => ids.reduce((s, q) => s + N[q].p[k], 0) / ids.length);
         const n0 = avg(def.refs.noseFrame), t0 = avg(def.refs.tailMid), lo = avg(def.refs.upLo), hi = avg(def.refs.upHi);
         const la = Math.hypot(t0[0] - n0[0], t0[1] - n0[1]) || 1, lb = Math.hypot(hi[0] - lo[0], hi[1] - lo[1]) || 1;
