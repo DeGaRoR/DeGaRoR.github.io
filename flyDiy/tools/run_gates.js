@@ -928,6 +928,7 @@ const GATES = [
   // ap.route, the toggle keeping the plan, a forced go-around and divert said in #apWhy; --selftest strips the route /
   // the report from the snapshots (red)
   { id: 'APHONEST', file: '_aphonest_check.js', tier: 'core', timeout: 2 * 3600_000, weight: 2, wall: 300 },
+  { id: 'WS087', file: '_ws087_check.js', tier: 'core', timeout: 3600_000, weight: 2, wall: 300 },   // WS-087: the pause menu's Restart starts the new flight (the fl2 screen has no Go) and offers the autopilot
   // G3320 (PILOTPAGE, the user 18 Oct: "some actual browser-based flying ... in case the numerical simulations would not be
   // fully representative"): the validated builds' legs flown BY THE PAGE (tools/pilotpage_legs.json: the persona the user
   // flies, the student, beside the expert), the expert legs held to node's track; a GPU job on a quiet box, run when the
@@ -1053,6 +1054,9 @@ const GATES = [
   // cut into views and stood in 3D — its frames, its scale, its level tool,
   // its ink and its layout, on a fixture the desk itself produced
   { id: 'BLUEPRINT', file: '_blueprint_check.js', tier: 'core' },
+  // REF-WIZARD (WS-101): ONE REFERENCE - the build's `ref` block, the desk's views and the drafting table's projection
+  // as one map (both ways, every turn and mirror, the nudge), the figures form, collect in the mount's frame
+  { id: 'REFBLOCK', file: '_ref_block_check.js', tier: 'core', wall: 2 },
   // THE SITE (G123): the base aerodrome as ONE declared place. Asserts that
   // neither scene restates the runway the HOME record already carries, that
   // the frame conversion between the world and the shed round-trips, and the

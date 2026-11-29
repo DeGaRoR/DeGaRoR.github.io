@@ -470,6 +470,7 @@
     // (?towhands=1: the gate's hands fly the glider - a rig's, a player without a stick's; the player flies otherwise)
     // (ctx.hands: the autopilot flies the launch - app.js's LAUNCH; ?towhands=1 the rig's)
     TW.hands = ctx.hands || /[?&]towhands=1/.test(location.search || '') ? makeTowHands(sim, { ground: world_.terrainH(cg[0], cg[2]) }) : null;
+    TW.runner = typeof makeWingRunner === 'function' ? makeWingRunner(sim) : null;
     poseRig();
     return to;
   };
@@ -524,7 +525,8 @@
   DM.towPre = () => {
     if (!TW.active) return;
     if (TW.kind === 'trailer') { TW.launch.before(); if (TW.hands && TW.go) TW.hands(); return; }
-    if (TW.line && TW.line.on) TW.line.before(); if (TW.hands && TW.go) TW.hands(TW.line, 1 / 60);
+    if (TW.line && TW.line.on) TW.line.before();
+    if (TW.go) { if (TW.hands) TW.hands(TW.line, 1 / 60); else if (TW.runner) TW.runner(1 / 60); }   // (flown by hand: the person at the wingtip, WS-090)
   };
   DM.towPost = (dt) => {
     if (!TW.active) return;
@@ -576,7 +578,7 @@
     if (TW.rope && TW.rope.parent) TW.rope.parent.remove(TW.rope);
     if (TW.rings && TW.rings.group.parent) TW.rings.group.parent.remove(TW.rings.group);
     if (rig && rig.g.parent && !DM.on) rig.g.parent.remove(rig.g);
-    Object.assign(TW, { active: false, line: null, car: null, D: null, rope: null, rings: null, go: false, kind: null, launch: null, model: null, hitch: null });
+    Object.assign(TW, { active: false, line: null, car: null, D: null, rope: null, rings: null, go: false, kind: null, launch: null, model: null, hitch: null, runner: null });
   };
   // the graph's report (the joins made vehicle-side, the spans rebuilt): the console and the dev's handle
   DM.report = () => rep;

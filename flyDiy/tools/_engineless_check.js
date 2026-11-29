@@ -77,5 +77,23 @@ console.log('D. IT FLIES');
   const h = cy();
   ok(fin && h < 300 && h > 100, `D dropped at 300 m at 1.5 Vs (${r1(V)} m/s), hands off, 10 s: finite ${fin}, the CG at ${r1(h)} m`); }
 
+console.log('E. THE PAGE TAKES IT FOR A GLIDER (WS-057)');
+// (the register, 28 Nov: "Sailplanes remain stationary and special launch options do not appear" - the entry flagged none
+//  keeps the count at 1, and app.js read the count: the LS4 rolled out as a powered aeroplane, no tow, the fields offered.
+//  app.js's genEngineless() run here on the LS4's own spec and build; the start chooser and the roll-out's tow read it)
+{ const fs = require('fs'), APP = fs.readFileSync(path.join(T, '..', 'src', 'viewer', 'app.js'), 'utf8');
+  const m = /\n  function genEngineless\(\) \{[\s\S]*?\n  \}\n/.exec(APP);
+  // (the core's own genUnpowered, read from its file: the page has it as a global, flight_core does not export it)
+  const SPEC = fs.readFileSync(path.join(T, '..', 'src', 'core', '60_gen_spec.js'), 'utf8'), um = /function genUnpowered\(S\) \{[^\n]*\}/.exec(SPEC);
+  const genUnpowered = um ? new Function(um[0] + ' return genUnpowered;')() : null;
+  const run = (curKey, def, genSpec) => m ? new Function('curKey', 'def', 'genSpec', 'genUnpowered', m[0] + 'return genEngineless();')(curKey, def, genSpec, genUnpowered) : null;
+  ok(!!genUnpowered && genUnpowered(sOff) === true && genUnpowered(sOn) === false, `E the core's genUnpowered read from 60_gen_spec.js: the sailplane ${genUnpowered && genUnpowered(sOff)}, the motorglider ${genUnpowered && genUnpowered(sOn)}`);
+  ok(dOff.params.nEngines === 1, `E the trap: the sailplane's build (engOn 0, the LS4's row) counts ${dOff.params.nEngines} engine (the entry kept, flagged none)`);
+  ok(run('gen', dOff, sOff) === true && run('gen', dOff, null) === true && run('gen', dOn, sOn) === false,
+     `E app.js genEngineless(): the sailplane ${run('gen', dOff, sOff)} (with no spec at hand, by its build: ${run('gen', dOff, null)}), the motorglider ${run('gen', dOn, sOn)}`);
+  const reads = { towWanted: /function towWanted\(\) \{[^}]*?if \(genEngineless\(\)\) return true;/.test(APP),
+                  startPowered: /const startPowered = \(\) => !\(curKey === 'gen' && def && \(genEngineless\(\)/.test(APP) };
+  ok(reads.towWanted && reads.startPowered, `E the roll-out's tow and the chooser's launches read it: ${JSON.stringify(reads)}`); }
+
 console.log(fails.length ? 'GATE ENGINELESS: FAIL (' + fails.length + ')' : 'GATE ENGINELESS: PASS');
 process.exitCode = fails.length ? 1 : 0;

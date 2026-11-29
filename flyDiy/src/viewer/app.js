@@ -5227,7 +5227,7 @@
     // 1/60 moved the control surfaces at half their speed. A rig and the old clock read 1/60, as before.
     // (G2111: a catch-up pose - craftInShed / craftInWorld showing the hidden model - reuses this frame's linkage: the step
     // is stateful and runs once a frame)
-    const link = catchUp && model._lastLink ? model._lastLink : model.link.step(sim.ctl, frameDt());
+    const link = catchUp && model._lastLink ? model._lastLink : (manual ? model.link.snap(sim.ctl) : model.link.step(sim.ctl, frameDt()));
     model._lastLink = link;
     // G2111 (GARAGE-LAPTOP): NOT DRAWN, NOT DEFORMED. In the shed the editor's cage stands and the flown model hides behind it
     // (applyStand: model.grp.visible false), yet the control check's sweep moved its controls every frame and the skin was
@@ -8468,13 +8468,13 @@
     pilotChoice = e.target.value;
     // mid-flight the change takes effect through a fresh departure; in the
     // garage it simply decides who flies the next roll-out
-    if (!inGarage) fullReset();
+    if (!inGarage) restartFlight();   // WS-087
   };
   if ($('selPersona')) $('selPersona').onchange = e => {
     personaLoad();
     personaChoice = e.target.value === 'custom' || PERSONA_ORDER.includes(e.target.value) ? e.target.value : 'expert';
     personaSave();
-    if (!inGarage) fullReset();
+    if (!inGarage) restartFlight();   // WS-087
   };
   // THE FLOATS IN FLIGHT (H1, G383). A float build carries sim.hydro — the
   // hull each float declares (32_hydro.js) and the four frame nodes its
@@ -10567,7 +10567,7 @@
     prefSet('flydiy.flManual', on ? '1' : '0');
     // G2480: in the air the pilot's rudder and aileron become the hand's trims (the elevator always did); on the
     // ground they start centred. Hand -> pilot: what only the hand writes leaves with it (sim_host handOff, the same)
-    if (on) { INP.seed(sim.ctl, { air: sim.wheelsOnGround() === 0 }); stillT = 0; }
+    if (on) { INP.seed(sim.ctl, { air: sim.wheelsOnGround() === 0, takeover: by === 'takeover' }); stillT = 0; }
     else {
       sim.ctl.brakeD = 0; sim.ctl.wr = null;
       ap.reEngage({ phase: resyncPhase() });
@@ -14689,10 +14689,10 @@
           .filter(Boolean).join(' · ');
         R('held', flew || '— never settled on the leg', short || !flew ? 'warn' : '');
         // G208: the elevator the pilot held on the settled leg, as the trim
-        // clicks the hand would set (input.js TRIM_STEP 0.02 per click)
+        // clicks the hand would set (input.js TRIM_STEP 0.002 per click)
       }
       if (rep.trimDe != null && isFinite(rep.trimDe)) {
-        const k = Math.round(rep.trimDe / 0.02);
+        const k = Math.round(rep.trimDe / 0.002);
         R('trim flown', k === 0 ? 'neutral'
           : Math.abs(k) + (Math.abs(k) === 1 ? ' click ' : ' clicks ') + (k > 0 ? 'nose up' : 'nose down'));
       }
@@ -15180,11 +15180,19 @@
     if (want.indexOf('thrust') >= 0 && A.thrust) {
       const r = row('aid.thrust'), col = r && r.level !== 'pass' ? lvlC(r) : C.thrust;
       for (const t of A.thrust) {
+        // WS-027: THE ARROW IS THE FORCE - along the thrust's own direction (t.dir: the drawn shaft's, tilt and all, pointing
+        // where the thrust pushes, a pusher's too), the thrust line through the aeroplane along it, and the offset from the
+        // CG square to that line (it was all drawn level along -x, whatever the tilt)
         const p = t.at, L = 1.0 + 1.2 * Math.min(1, t.T / 3000);
-        rod(p, [p[0] - L, p[1], p[2]], col, 0.03, true);
-        seg([p[0] + 1.2, p[1], p[2]], [cg[0] - 2.5, p[1], p[2]], col);           // the thrust line, through the aeroplane
-        seg([cg[0], cg[1], 0], [cg[0], p[1], 0], col);                           // its offset from the CG
-        label([cg[0] - 0.9, p[1] + 0.25, 0], 'thrust ' + R2(Math.abs(t.dy)) + ' m ' + (t.dy >= 0 ? 'above' : 'below') + ' the CG', col,
+        const d = Array.isArray(t.dir) && Math.hypot(t.dir[0], t.dir[1]) > 1e-6 ? t.dir : [-1, 0, 0];
+        const along = k => [p[0] + d[0] * k, p[1] + d[1] * k, p[2]];
+        rod(p, along(L), col, 0.03, true);
+        const reach = Math.abs((cg[0] - p[0]) * d[0] + (cg[1] - p[1]) * d[1]) + 2.5;
+        seg(along(-1.2), along(reach), col);                                      // the thrust line, through the aeroplane
+        const k0 = (cg[0] - p[0]) * d[0] + (cg[1] - p[1]) * d[1];                 // the foot of the CG on the line
+        const foot = [p[0] + d[0] * k0, p[1] + d[1] * k0, 0];
+        seg([cg[0], cg[1], 0], foot, col);                                        // its offset from the CG
+        label([foot[0] - 0.9, foot[1] + 0.25, 0], 'thrust ' + R2(Math.abs(t.dy)) + ' m ' + (t.dy >= 0 ? 'above' : 'below') + ' the CG', col,
               'full power: nose-' + (t.Mup >= 0 ? 'up ' : 'down ') + Math.round(Math.abs(t.Mup)) + ' N m' + (t.elev != null ? ' · ' + Math.round(t.elev * 100) + ' % elevator' : ''));
       }
     }
@@ -17797,6 +17805,16 @@
     // produced kept disappearing. It empties, it does not close.
     $('tsum').textContent = '';
     railPhase = ''; setRail(null);
+  }
+  // WS-087 (the user's register: "Restarting a flight does not offer autopilot ... can leave the player unable to
+  // proceed"): fullReset leaves the flight NOT started, held for #bGo - but the fl2 screen has no #bGo (flight.css hides
+  // it: "No Fly ... Restart is in the pause menu"), and the autopilot toggle shows only once a flight has started
+  // (G3325). The pause menu's Restart left the aeroplane on its stand, held, no Go and no autopilot. A restart from
+  // the flight (the pause menu, the trailer row, a pilot or a persona changed mid-flight) now starts the new flight
+  // itself wherever no Go is shown, as #bGo's own reset-and-go always did (fullReset(); started = true)
+  function restartFlight() {
+    fullReset();
+    if (!inGarage && !driveOn() && document.body && document.body.classList.contains('fl2')) started = true;
   }
   $('bReset').onclick = fullReset;
   // G3325: the toggle hands the aeroplane over, either way (the key's apToggle the same); the state for the story's cards
@@ -22045,7 +22063,7 @@
     // the pause menu takes the rail's items (G3740 pages) and the bottom row's Restart; the log in one press
     const pg = (keys) => body => { for (const k of keys) { const d = FL_SEC_BY[k], b = flSection(body, k, d.head || d.label, d.sub); if (!b) continue;
       try { (FL_SEC_BUILD[k] || FL_BUILD[k])(b); } catch (e) { flNote(b, 'This section failed to build: ' + (e && e.message)); } } };
-    window.FLYDIY_MENU.add({ k: 'restart', label: 'Restart the flight', when: () => gmFlying(), act: () => { gmOpen(false); fullReset(); }, before: 'contracts' });
+    window.FLYDIY_MENU.add({ k: 'restart', label: 'Restart the flight', when: () => gmFlying(), act: () => { gmOpen(false); restartFlight(); }, before: 'contracts' });   // WS-087
     if (window.DRIVE) window.DRIVE.menu();   // TOW-LAUNCH: the menu's Drive row
     window.FLYDIY_MENU.add({ k: 'camera', label: 'Camera', when: () => !inGarage, page: pg(['camera']), before: 'graphics' });
     window.FLYDIY_MENU.add({ k: 'display', label: 'Display', when: () => !inGarage, page: pg(['instruments', 'map', 'trace', 'screen']), before: 'graphics' });
@@ -24135,9 +24153,20 @@
     const Wm = typeof window !== 'undefined' && window.WINCH_MODE; if (Wm && Wm.tow && Wm.tow.active) return Wm;
     const D = typeof window !== 'undefined' && window.DRIVE_MODE; return D && D.tow && D.tow.active ? D : null;
   }
-  function towWanted() {
+  // genEngineless(): the build has no powerplant. WS-057 (28 Nov - the register: "Sailplanes remain stationary and special
+  // launch options do not appear"): an ENGINELESS card (the LS4: the cage's engine switch off) keeps its engines[0] entry,
+  // flagged `none` (60_gen_spec genUnpowered: the entry's shape kept for its readers), so def.params.nEngines reads 1, never
+  // 0 - and this file took the sailplane for a powered aeroplane: no tow at the roll-out (it stood still on the runway)
+  // and the chooser's fields in place of its launches. The flag is the truth; the count stays for a card with no entry
+  function genEngineless() {
     if (curKey !== 'gen' || !def) return false;
     if (def.params && def.params.nEngines === 0) return true;
+    if (typeof genUnpowered === 'function' && genSpec && genUnpowered(genSpec)) return true;
+    return !!(def.params && def.params.prop && def.params.prop.Tstatic === 0);   // (the build's own word: a propeller of nothing, 64_gen_build)
+  }
+  function towWanted() {
+    if (curKey !== 'gen' || !def) return false;
+    if (genEngineless()) return true;
     if (genSpec && genSpec.motorOff === true) return true;
     if (START.mode === 'cartow' || START.mode === 'winch') return true;   // (the sandbox's start chooser: the car tow or the winch picked)
     try { return /[?&]tow(=1|=on|&|$)/.test(location.search); } catch (e) { return false; }
@@ -24269,7 +24298,10 @@
   const START = { mode: null, push: null };
   const startStory = () => { try { return !!(typeof DAY_CLOCK !== 'undefined' && DAY_CLOCK.isCareer && DAY_CLOCK.isCareer()); } catch (e) { return false; } };
   const startKind = () => (window.VEHICLE_KIND ? window.VEHICLE_KIND(genSpec || null) : 'plane');
-  const startPowered = () => !(curKey === 'gen' && def && ((def.params && def.params.nEngines === 0) || (genSpec && genSpec.motorOff === true)));
+  // a glider's build (WS-057): one wheel on the centreline (the monowheel) or a tow release fitted - a sailplane, a motor glider
+  const startGliderBuild = () => { const g = curKey === 'gen' && genSpec && genSpec.gear;
+    return !!(g && (g.mono === true || g.towHook === 'nose' || g.towHook === 'cg' || (genSpec.cage && Math.round(+genSpec.cage.towHook || 0) > 0))); };
+  const startPowered = () => !(curKey === 'gen' && def && (genEngineless() || (genSpec && genSpec.motorOff === true)));   // (WS-057: the engineless flag, genEngineless above)
   const CAR_PACK = ['cars_car', 'cars_lods', 'vehicle', 'vehicle_drive', 'vehicle_island', 'drive_mode'];
   const startFieldWords = { water: 'a water base', field: 'an aerodrome' };
   const startAero = id => (world.aerodromes || []).find(a => a.id === id) || null;
@@ -24292,20 +24324,24 @@
           sub: p.what === 'field' ? 'an aerodrome\'s stand' : p.what === 'town' ? 'the town' : 'a place by the road', ok: true }));
       }
       const gear = routeGear(true);
+      let pre = [];
       if (startPowered()) {
         const L = startPlaneFields(gear, false);
         if (floatBuild()) L.push({ id: 'trailer:HOME', mode: 'trailer', label: 'From the trailer', sub: 'behind the car on Jolene AFB 13/31, flown off it', ok: !!startAero('HOME') });
-        return L;
+        // WS-057 (28 Nov): a MOTOR GLIDER (one wheel on the centreline, or a tow release fitted) takes off on its motor from
+        // the fields AND is offered the glider's launches below - its motor off for the launch (towTick, pushTick)
+        if (!startGliderBuild()) return L;
+        pre = L;
       }
       const alt = startAero('tw_ski'), home = startAero('HOME'), al = a => (a && typeof stripAllows === 'function' ? stripAllows(gear, a) : { ok: !!a, why: 'no such field' });
       const pa = al(alt), ta = al(home);
       // (THE USER'S LAUNCH RULE, 13 Nov: from the altiport a glider starts by a simple PUSH only; the car tow and the winch
       //  only on a flat, long runway - Jolene AFB, HOME, alone. The car tow first: the user's glider start)
-      return [
+      return pre.concat([
         { id: 'cartow:HOME', mode: 'cartow', label: 'The car tow', sub: 'on a line behind the car down Jolene AFB 13/31, released at height', ok: !!home && ta.ok, why: !home ? 'no Jolene AFB' : ta.ok ? undefined : ta.why },
         { id: 'push:tw_ski', mode: 'push', label: 'A push off Skyline Altiport', sub: 'down its 10 % slope, lifted off over the edge', ok: !!alt && pa.ok, why: !alt ? 'no altiport on this island' : pa.ok ? undefined : pa.why },
         { id: 'winch:HOME', mode: 'winch', label: 'A winch launch', sub: 'on the cable to the club winch at the far end of Jolene AFB 13/31, released at the top', ok: !!home && ta.ok, why: !home ? 'no Jolene AFB' : ta.ok ? undefined : ta.why },
-      ];
+      ]);
     },
     async destinations(startId) {
       if (startStory()) return [];
@@ -24403,7 +24439,7 @@
     // the menu's trailer row (a float or hull build): on the trailer at the runway, or back to the water - each a restart
     if (window.FLYDIY_MENU) window.FLYDIY_MENU.add({ k: 'trailer', label: () => TRAILER.want ? 'Back to the water' : 'Launch from the trailer',
       when: () => !inGarage && (trailerAble() || TRAILER.want),
-      act: () => { window.FLYDIY_MENU.close(); TRAILER.want = !TRAILER.want; TOWS.failed = null; fullReset(); }, before: 'contracts' });
+      act: () => { window.FLYDIY_MENU.close(); TRAILER.want = !TRAILER.want; TOWS.failed = null; restartFlight(); }, before: 'contracts' });   // WS-087
     window.addEventListener('keydown', e => { if (e.code === 'KeyR' && towOn() && cam.mode !== 'free') { towOn().towRelease(); e.preventDefault(); } });
   }
   // THE SCENERY MODE (the world rail, 2026-09-24; the user: "launch only the graphics parts of the game, at least not

@@ -431,6 +431,13 @@ checkOneRoot(REF_TEXT);
 // the same one step from a blueprint you build from
 const BP_SRC = path.join(SRC, 'viewer', 'blueprint.js');
 if (fs.existsSync(BP_SRC)) checkOneRoot(fs.readFileSync(BP_SRC, 'utf8'), 'blueprint.js');
+// ...and REF-WIZARD's two (WS-101): the reference block a build carries (figures, the sheet's projection) and the
+// garage's blueprint view - a yardstick and a display, never a door into the spec
+for (const f of ['ref_block.js', 'bp_view.js']) {
+  const fp = path.join(SRC, 'viewer', f);
+  check(fs.existsSync(fp), `${f} is missing (REF-WIZARD)`);
+  if (fs.existsSync(fp)) checkOneRoot(fs.readFileSync(fp, 'utf8'), f);
+}
 
 // and the seams that carry it are really in the build
 {

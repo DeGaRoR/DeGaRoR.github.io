@@ -197,6 +197,12 @@ before every battery so stale hand-edits get overwritten, loudly.
   kinds, their laws in SPRAY.KIND); app.js's syncWaterFx emits and integrates,
   this module draws. The log-depth chunks are spliced in (the renderer's
   logarithmic depth buffer) - GATE WATER 6 holds it.
+- `src/viewer/ref_block.js` + `src/viewer/bp_view.js` (REF-WIZARD, WS-101) - ONE REFERENCE: a build's `ref` block
+  (the drafting table's: identity, figures, the sheet's hash, the blueprint desk's state, `views` = the table's
+  projection) rides the build's envelope beside the spec (absent when none); REF_BLOCK owns the current one, the
+  parts list's Reference > Figures form and the shared sheet store; blueprint.js's desk writes it; bp_view.js is the
+  garage's BLUEPRINT VIEW (its button on the top bar; instant both ways): the build's outline over its blueprint,
+  side / top / front, live. GATE REFBLOCK, tools/bp_view_rig.js. tools/DRAFTING_TABLE.md "ONE REFERENCE".
 - `tools/make_probe.js` — renderer measurement instrument (hand-pumped frames,
   GL draw counters, before/after against the previous commit's viewer, and
   handles on scene/renderer/camera/WF that are otherwise sealed in app.js's
@@ -319928,3 +319934,54 @@ NAMED, NOT HELD: PLANELISTS (the Lazair / Minimax test fixtures outside test_cop
 STOL chinook / floatplane fly + UNIFY cub expert + TOW / TREECRASH moves (slope-fix's contact normals on Jolene's non-flat ground and
 the physics - PILOT / PHYSICS), DMGSCAR skip runs (Deform); the Lazair's take-off at HOME (full power pitches it onto its nose - open);
 L40L+M's named list stands.
+
+## L40P (A0, Sun 29 Nov 2026, ~01:30) - Codex's manual controls, story-11, perf-trace-11 (and the two hotfixes before it)
+- HOTFIX (44de1cdc9, 26 Nov): ?farslots OFF by default again (the user: the far mountains went transparent with it on; ?farslots=1 turns it back on). HOTFIX 2 (8c26d35e1): perf-lead-10 (worldbuild-7 reverted: black tree stand-ins under load; nearfirst / settle=near off again under the host).
+- Codex codex/wingwright-controls-audit 715c6f1dc (as 2dc38f21c): manual control precision and HOTAS takeover in input.js / input_panel.js / app.js, tests in test_input.js; NO physics change (Codex's handoff reports/A0-controls-handoff.txt asked for the full battery on the merged tree: done, below).
+- story-11 (the STOL-kit cards moved, mission_feas / story_feas), perf-trace-11.
+- BATTERY (13 chunks of 30, two at a time, cc856084d): the red set is master's own (the same gates as L40N minus MEDIA, TOW, UISMOKE, now green); red_diff by check name vs L40N / L40M / L40L: NEW 0, except BENCHTIME (jodel 6755 ms, cessna 7908 ms vs 6000) which ran with the package at 100 C - re-run alone at 80 C: PASS. MASTER-GREEN owns the standing reds.
+- WS087 READY NOTE (PILOT 28 Nov, claude/ready/ws087-ap-restart on master 9d0b8bbeb; A0, the user approved; the register's WS-087 "Restarting a flight does not offer autopilot"): the fl2 screen (the default) hides #bGo, and fullReset() sets started = false and waits for that Go; #bAP is hidden while !started (G3325), so the pause menu's "Restart the flight" left the aeroplane held with no Go and no autopilot toggle. app.js restartFlight() = fullReset(), then started = true when the fl2 screen is shown (not in the garage, not driving); the pause menu's Restart, the trailer row and the pilot / persona pickers mid-flight use it (#bReset / #bGo under ?flui=old unchanged). GATE WS087 (tools/_ws087_check.js, core, the page in node ~3.5 GB as a child): roll out, fly 300 frames, the pause menu's Restart, then the AP toggle in sight, the autopilot flying, the aeroplane 5 m off its stand: PASS; --selftest (the old fullReset alone through #bReset) catches it (row 1 red, 0.1 m held in DEPART). The impostor bakes' 'sheet EMPTY' page errors are filtered as GATE APHONEST does. Logs: D:/Dev/pilot_runs/ws087/.
+## WS-057 + WS-090 - THE SAILPLANE'S LAUNCHES BACK, THE PERSON AT THE WINGTIP (28 Nov 2026, [LOCAL-GPU] for A0; claude/ready/ws057-launch on origin/master)
+
+WS-057 (the register: "Sailplanes remain stationary and special launch options do not appear"). THE CAUSE: an engineless card
+(the LS4: the cage's engOn 0) keeps ONE engines[0] entry flagged `none` (60_gen_spec genUnpowered - the entry's shape kept for
+its readers), so def.params.nEngines reads 1, never 0; app.js's towWanted() and the start chooser's startPowered() read the
+COUNT. The LS4 rolled out as a powered aeroplane: no car tow at the roll-out (it stood on the runway with no engine) and the
+chooser offered the fields, never the car tow / the push off Skyline Altiport (the slope launch) / the winch. genSpec.motorOff
+(the other door) is written by nothing in src - a dead switch. THE FIX: app.js genEngineless() reads the flag (genUnpowered,
+the page's global), the build's own zero thrust as its fallback; towWanted() and startPowered() go through it. And a MOTOR
+GLIDER (startGliderBuild: one wheel on the centreline, or a tow release fitted - the Archaeopteryx-alike; the motorglider card
+has neither) keeps its fields and is offered the launches too (the motor switched off for the launch, as for any tow).
+GATE ENGINELESS section E: the trap (the count 1), app.js's own genEngineless() run on the sailplane / the motorglider /
+no spec, and the two readers.
+
+WS-090 (the person at the wingtip on a one-wheel glider's launch). The car tow's hands had it (tow.js WING_RUN, 15 Nov); the
+winch's hands did not, and a launch flown by hand had none. tow.js makeWingRunner(sim) is that runner on its own (makeTowHands
+uses it - bit-identical to master on the Archaeopteryx, the LS4 and the motorglider, 240 steps on a tip, node difference 0);
+winch.js makeWinchHands carries one; drive_mode.js / winch_mode.js towPre run one when no hands fly (the player's launch).
+GATE WINCH RUNNER: the LS4 let down 6 deg on a tip, on the cable, with and without: the hand 51 N at most; the bank 0.9 deg
+as it lets go at 6 m/s (1.2 without), 2.2 at most (2.4). Measured: the solver's LS4 does not stay on its tip (rolled 6 deg it
+settles back to ~0.4) - the row compares the run with and without the hand.
+
+GATES: ENGINELESS, STARTCHOOSER, TRAILER, DRIVE-TRIP PASS; WINCH every row PASS (RUNNER on its own after its criterion was
+set to the measurement). TOW: FAIL CIRCUIT archaeopteryx (released at 95 m, capsized) then the 1800 s wall - not this change
+(tow.js's hands bit-identical to master's; the TOW red is on master's list). OPEN: the push off the altiport keeps the tow
+hands' runner; no in-game GPU run of the LS4's launches this round.
+
+## L40Q (A0, Sun 29 Nov 2026, ~07:00) - the thrust arrow, the new-plane chooser, the AP restart, the sailplane launches, the ref wizard (1), the physics audit
+- Merged on e58dfaa99 (L40P), in order: ws027-thrust 97b91f980 (FLAGSHIP: the garage thrust arrow along the solver's thrust), ws001-newplane e5e3aac0d, ws087-ap-restart bf1420e32, ws057-launch e2e818135 (WS-057 + WS-090), ref-wizard-1 419c16c0d (one ref block in the build, editable figures, the garage blueprint view), PHYSICS-AUDIT 6d624d1ec. Conflicts: built files and HANDOVER only (built re-made, HANDOVER union).
+- BATTERY (13 chunks of 30, one then two at a time under 85 C, ae0ea13a9): red_diff by check name vs L40P / L40N, now counting THROWN gates too (their table row "X FAIL n s" - a crashing gate prints no "GATE X: FAIL" line; 8 such gates were master's own since L40M: DERIVED FREIGHT GROUNDQUERY JOINPARITY LIFE LIVERYSET PATCHBOUNDS SCENERYLIGHTS). NEW: two, both fixed in the train:
+  - CARDS S1: ref-wizard-1's #bpvMsg (the blueprint view's message, editor.css) was centred (top 50 % + left 50 %). Now under the view's bar (top 120px, centred across only); GATE CARDS PASS.
+  - MEDIA: index.html 6.54 MiB gzipped vs 6.5 (+120.6 KB raw over 6d624d1e, most of it ref-wizard-1). WIRE_BUDGET_MIB 6.5 -> 7.0 with its reason in _media_check.js (the user 14 Oct: no page-size work, raise the budget and say so); GATE MEDIA PASS.
+  - Everything else red is master's own (MASTER-GREEN owns the standing reds).
+
+## WING-FILLET (cloud, Sun 29 Nov 2026) - the wing root's fillet, a garage option; line on L40Q 9a3445ea9, carried on claude/physics-audit (2nd parent of its head). NOT ON MASTER.
+The user (through A0): "give it to the old physics session, and land this as an option" - FUSELAGE-DRAG builds 12 / 12b's drawn fillet, for the DC-3, generic.
+- THE ROW: wgFillet (the wing's options), the fillet's radius at the trailing edge in root chords, 0..0.2; 0 = none, ABSENT (CAGE_DEFAULT_ABSENT, GEN_CAGE_ROW_NEUTRAL, `absent: 0`).
+- DRAWN (tools/_cage_wing.js wfDraw): a ball of that radius rolled along the root between the body and the wing as they stand; eased lines, a conic blend, a tapering tail. Nothing at 0.
+- BILLED: the root junction's drag x genFilletLeft (60_gen_spec GEN_FILLET: a full fillet, 0.08 c, leaves 0.3 of it; x 1 exactly at 0); its skin 3.0 kg/m2, its own ledger line 'fillet' (61_gen_frame 5e).
+- THE DC-3 (builds/candidates/dc3_2026-10.json wgFillet 0.08): +13.7 kg fillet, empty 7936.6 -> 7952.8 kg (the frame re-sizes for it; 16 kg further from the book's 7630-7650 - named for the user),
+  body CdA 1.8738 -> 1.8611 m2, glide 14.5 -> 14.6 (book 14.7), every real_check row in its band. Its fiche physics page re-baked; REALBAND re-written (only the DC-3's figures move).
+- GATES (master vs line, here): every check line of SKIS REALBAND PARTS DESIGN NEWPLANE BUILT STOL CLIP POD ENGCONFIG identical by value bar timings (bit-identical off); STOL CLIP POD ENGCONFIG red on master too.
+- STILLS TO SHOOT ON THE BOX: the DC-3's starboard root from aft-above and from ahead-below, its plan view, in the garage and on the ground in the game; the Cub and the Jodel at wgFillet 0.04 and 0.12 (one view each).
+- Note: reports/WING-FILLET-READY.md. claude/ready/wing-fillet-option NOT pushed (this session's clearance is claude/physics-audit only).
