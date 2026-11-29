@@ -6074,4 +6074,4 @@ if (typeof module !== 'undefined')
                      AERO_SEC, aeroSecResolve, aeroBaseReach, aeroFinishLegacy, aeroPlaneClone, aeroPlaneRepaint, aeroDupe,
                      AERO_FINISH_DEF, AERO_LAB_FIELDS, AERO_LAB_GRAM,
                      AERO_GAIN_DEF, GLASS_DEF, aeroIsInside, AERO_CABIN_DEF,
-                     aeroDecOk, aeroRestBake };
+                     aeroDecOk, aeroRestBake, aeroCraftOfModel };
