@@ -15184,7 +15184,7 @@
         // where the thrust pushes, a pusher's too), the thrust line through the aeroplane along it, and the offset from the
         // CG square to that line (it was all drawn level along -x, whatever the tilt)
         const p = t.at, L = 1.0 + 1.2 * Math.min(1, t.T / 3000);
-        // (WS-065: on a rod the force's own axis, t.force - the solver's params.thrAxis; else the shaft's, t.dir)
+        // (WS-065: the flown line, t.force - the solver's own axis: a rod's params.thrAxis, else the body line turned by the tilt)
         const d = Array.isArray(t.force) ? t.force : Array.isArray(t.dir) && Math.hypot(t.dir[0], t.dir[1]) > 1e-6 ? t.dir : [-1, 0, 0];
         const along = k => [p[0] + d[0] * k, p[1] + d[1] * k, p[2]];
         rod(p, along(L), col, 0.03, true);
