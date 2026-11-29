@@ -2148,10 +2148,31 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
         if (LAYF) engCowl.push([PL, PR]);
       } else if (e.mount === 'pusher') {
         const [PL, PR] = NM(e.x, e.y, 0.55 * cab.halfW, 'ENG');
-        const rg = F[iRing(e.x)];
+        const i0 = iRing(e.x), rg = F[i0];
         BM(PL, PR);
         BM(PL, rg.TL); BM(PL, rg.BL); BM(PL, rg.BR); BM(PL, rg.TR);
         BM(PR, rg.TR); BM(PR, rg.BR); BM(PR, rg.BL); BM(PR, rg.TL);
+        // WS-068 (the user 29 Nov, the Chinook "severe shaking ... the engine shakes fore aft"): A MOUNT IS TRIANGULATED
+        // FORE AND AFT. The four bearers run to ONE ring, the nearest; with the engine moved to stand right over it (the
+        // user's chinook_modified_5: the block 33 cm fwd, 35 cm down) all four stood within 5 deg of vertical - fore-aft
+        // they hold by 0.8 % of their stiffness, a mechanism: the engine 168 mm forward at full power (the original 11),
+        // and the game's taxi turns rocked it 30 cm against the cabin, the fin and the tail with it. A real bed is braced
+        // to a second frame: when the nearest ring's bearers lean under ~17 deg fore-aft (share < 0.3), the pair is also
+        // tied to the neighbour ring, the nearer of the two (four more bearers, billed as bearers). A mount that already
+        // leans is the bytes it was.
+        {
+          const pE = P[PL], lean = [rg.TL, rg.BL, rg.BR, rg.TR].map(q => {
+            const d = [P[q][0] - pE[0], P[q][1] - pE[1], P[q][2] - pE[2]];
+            return Math.abs(d[0]) / (Math.hypot(d[0], d[1], d[2]) || 1);
+          });
+          if (Math.max(...lean) < 0.3 && ST.length > 1) {
+            const nb = i0 === 0 ? 1 : i0 === ST.length - 1 ? i0 - 1
+              : (Math.abs(ST[i0 - 1].x - e.x) <= Math.abs(ST[i0 + 1].x - e.x) ? i0 - 1 : i0 + 1);
+            const r2 = F[nb];
+            BM(PL, r2.TL); BM(PL, r2.BL); BM(PL, r2.BR); BM(PL, r2.TR);
+            BM(PR, r2.TR); BM(PR, r2.BR); BM(PR, r2.BL); BM(PR, r2.TL);
+          }
+        }
         hangEngine(e, [PL, PR], [rg.TL, rg.TR, rg.BL, rg.BR], 0,
                    engDryM, S.prop.mass);
         engNodes.push(PL, PR); engIdx.push(iE, iE);
