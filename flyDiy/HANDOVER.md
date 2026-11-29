@@ -320113,3 +320113,22 @@ The user's answers to wave D's questions (via A0, 29 Nov):
   follows the keel (`aftRoofY` null, `_cage_gen.js` CAGE_FOLLOW_OWN / cageFollowRows; the follow tick on the row). New
   planes are born with both null (`_new_plane.js` compose). GATE NEWPLANE: the boom-root ring meets the cabin within
   20 mm, top and bottom. Saved builds carry numbers and do not move.
+
+## READY ws068-mount (FLAGSHIP, Sun 29 Nov 2026; on master L40P e58dfaa99) - claude/ready/ws068-mount, for L40R. WS-068 stays OPEN (partial fix: the engine)
+- THE USER (29 Nov): the Chinook's "severe shaking ... the engine shakes fore aft"; their chinook_modified_5 moved the engine block 33 cm fwd / 35 cm down to stand over the cabin's last ring, and the plain pusher mount (61_gen_frame) ties the ENG pair to ONE ring: all four bearers within 5 deg of vertical, a mechanism along the thrust line.
+- FIX (61_gen_frame, pusher branch): when the nearest ring's bearers lean under ~17 deg fore-aft, the pair is also tied to the neighbour ring's TOP corners (4 steel bearers, billed as bearers). A mount that already leans is its bytes. (All four corners of the second ring were tried first: +4.95 kg aft, REALBAND's min static margin 0.83 -> 0.24; the lower two carried little.)
+- NEW ROW aid.mount (64c, safe tier): the engine's bearers' stiffness share along the thrust line (sum k (d.x)^2 / sum k), FAIL under GEN_AIDS.mountShare 3 %. Fleet: stock Chinook 25.8 %, push-pull fixture 4.7 % (the lowest), Twin_busher_4b 6.3 %, Archaeopteryx 53 %, Stearman 74 %, Cessna 64 %, Cubs 85 %; the user's one-ring mount 0.8 % FAILS. Wing nacelles' up-down 0.2-2.5 % is reported, not judged. GATE AIDS: MOUNT section (row, one-ring fails, flown 3 mm under full thrust vs 168, 0 mm left after a kick vs 52).
+- AIRBORNE, a real page (headed, RTX 3080; shake_rig2: Expert AP circuit then a hand pass), the user's chinook_modified_5, the engine's fore-aft offset from the cabin, full range (p1-p99):
+    master e58dfaa99: stopped 101 mm (0) | taxi 541 (303) | in the air 536 (381), the median 25 cm FORWARD of its rest - the prop disc into the cabin's aft (the user's screenshot, crosswind 283 m)
+    this branch:      stopped 4 (4)      | taxi 13 (4)    | in the air 17 (15), the median at rest
+  The user, watching both live: "The engine does not move in taxi, it's good."
+- STILL OPEN (WS-068, next): the fin rocks sideways against the cabin (in the air 300 mm range, master 366), the wings and tail sway, the tail pole snapped in the hand pass's turn on both runs, the tail wheel stands 1-2 cm high; the strut tanks (their own ready). Design vs generator: being measured on the stock card.
+- GATES, master vs this by check name: SAME except
+    REALBAND: chinookm empty +1.85 kg (cgMAC, sm inside the band) - RE-PINNED with --write --reason (the bearers' steel; history row 2026-11-29); no other plane moved.
+    ENGCONFIG: red on master, the same two rows red here; only their fingerprints move (chinook_2026-09-21_corrected, build_v8_pusher_2026-09-11 gain the 4 bearers). Not re-pinned (a re-pin would clear master's red).
+    TAILWHEEL K5 (the Chinook as a Lazair, the AP circuit's roll-out): 8.1 -> 179.9 deg. A KNIFE-EDGE ON MASTER TOO, A0's ruling (a): carried red, not re-pinned, the roll-out's robustness goes to WS-065b. The same circuit under +-2 cm tip-wheel span / +-1 deg cant (roll-out deg):
+        master: 13.3, 11.7, 179.4 (stCant -24), 23.5, 8.1 (as is) - 2 of 5 over 20
+        branch:  3.9, 11.2, 12.6, 179.4 (stCant -26), 179.9 (as is) - 2 of 5 over 20
+      the tip wheels swing 10-18 deg at touchdown and the AP loses it.
+    PLANELISTS: the Lazair fixtures (master's, LAZAIR-TWIN).
+- BIT-IDENTITY: 13 cards gain bearers, all Chinook-type pushers - committed: builds/chinook_2026-09-21_corrected.json, builds/candidates/build_v8_pusher_2026-09-11.json, tools/fixtures/test_copies/build_v10_birdman_2026-09-18.json, build_v10_engcfg_pushpull_2026-10-22.json; the rest are the user's private test copies. Every other card's beams are master's.
