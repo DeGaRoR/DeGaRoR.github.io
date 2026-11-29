@@ -10,6 +10,9 @@
 //      FLYDIY_TRIPS 'rollout' done, the shed left), the aeroplane flies (the sim's time rises), the way back (#bHangar2)
 //      rolls in (a 'rollin' done, the shed again); a second Test and back the same - and NOTHING reloaded the page
 //      (location.reload / replace never called; no flight intent stored in sessionStorage). The trips' ms printed.
+//      THE HOLD (the S20, 29 Nov: no KHR_parallel_shader_compile, the world's links froze its garage up to 10.4 s): on a driver
+//      without parallel compile the world is NOT built behind the garage - armed and held (gfS.held), the first Test builds it
+//      under the roll-out's screen, and it is built after; with parallel compile it builds behind, as on the desktop.
 //   2. ?profile=phone (trip 'reload', the default until the S20 times the switch): the garage alone (FLYDIY_WORLD 'none'),
 //      Test stores the intent and reloads, as since G3791 - unchanged.
 // Usage: node --max-old-space-size=8192 tools/_phonetrip_check.js     (several minutes; exit 1 on a failure)
@@ -41,16 +44,22 @@ async function trip(P, W, kind, press) {
 }
 (async () => {
   // 1. the one-page trip
-  let { P, W, R } = await load('profile=phone&phtrip=1&fleet=0');
+  // (?boot=garagefirst: the node page runs garage first only when asked - REAL_PAGE; ?phbehind=0: the S20's hold, forced - the
+  //  node page reports KHR_parallel_shader_compile)
+  let { P, W, R } = await load('profile=phone&phtrip=1&fleet=0&boot=garagefirst&phbehind=0');
   ok(W.PROFILE && W.PROFILE.is('boot', 'garage') && W.PROFILE.is('trip', 'page'), 'the phone profile, trip page (?phtrip=1)');
   ok(W.FLYDIY_WORLD === 'testfield', 'the garage page boots on the test field (FLYDIY_WORLD ' + W.FLYDIY_WORLD + ')');
   ok(inShed(W) && !!(W.STUDIO && W.STUDIO.last), 'the garage is up first, in the studio');
+  // the hold (the S20, 29 Nov): without KHR_parallel_shader_compile every link blocks - the world waits for the first Test
+  const G = W.FLYDIY_LAB && W.FLYDIY_LAB.gfS;
+  ok(!!G && G.armed && G.held && !G.running && !G.done && !(W.FLYDIY_TRIPS || []).some(t => t.kind === 'gfworld'), 'the world is HELD for the first Test, not built behind the garage (' + (G && G.why) + ')');
   const ask = () => W.PHONE_FLY_UX.ask();
   const back = () => W.document.getElementById('bHangar2').click();
   const simT = () => { try { const s = W.FLIGHT_PROBE && W.FLIGHT_PROBE.sim && W.FLIGHT_PROBE.sim(); return s ? +s.t || 0 : NaN; } catch (e) { return NaN; } };
   for (const n of [1, 2]) {
     const o = await trip(P, W, 'rollout', ask);
     ok(o.done && !inShed(W), 'Test ' + n + ' rolls out IN THE PAGE (trip ' + o.ms + ' ms, wall ' + o.wall + ' ms; steps ' + o.ran.join(',') + ')');
+    if (n === 1) ok(!!G && G.done && !G.running, 'after the first Test the world is built (garage first ran ' + (G && G.ms) + ' ms' + (G && G.held ? ', under the roll-out\'s screen' : '') + ')');
     const s0 = simT(); await P.until(() => false, 4000); const s1 = simT();
     ok(s1 > s0, 'the aeroplane flies on the test field (sim t ' + s0 + ' -> ' + s1 + ')');
     const i = await trip(P, W, 'rollin', back);

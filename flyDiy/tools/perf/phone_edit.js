@@ -111,23 +111,32 @@ async function tripPass(b, save) {
     T.worst = (a, z) => { let m = 0; for (const g of T.gaps) if (g[0] >= a && g[0] <= z && g[1] > m) m = g[1]; return Math.round(m); };
     return 1; })()`);
   const now = () => J('performance.now()');
-  const st = () => J(`(() => { const b = document.body.classList, s = window.FLIGHT_PROBE && FLIGHT_PROBE.sim && FLIGHT_PROBE.sim();
-    return { ws: b.contains('mode-ws'), fly: b.contains('mode-fly'), shot: b.contains('rollShot'), boot: window.BOOT && BOOT.state, t: s && typeof s.t === 'number' ? s.t : null }; })()`);
+  // (flying = the autopilot has a phase and the screen is down - the sim's t is not on the phone's worker-backed sim)
+  const st = () => J(`(() => { const b = document.body.classList; let ph = null, at = null; try { const a = window.FLIGHT_PROBE && FLIGHT_PROBE.ap && FLIGHT_PROBE.ap(); if (a) { ph = a.phase || null; at = +a.t || 0; } } catch (e) {}
+    return { ws: b.contains('mode-ws'), shot: b.contains('rollShot'), boot: window.BOOT && BOOT.state, ph, at }; })()`);
   const mem = () => J(`(() => { const r = window.FLYDIY_RENDERER, m = performance.memory; return { heap: m ? Math.round(m.usedJSHeapSize / 1048576) : null, geo: r && r.info.memory.geometries, tex: r && r.info.memory.textures, programs: r && r.info.programs ? r.info.programs.length : null }; })()`);
   const frames = async s => { await sleep(s * 1000); return J(`(() => { const r = window.FLIGHT_REC && FLIGHT_REC.stats(${s * 1000}); return r ? { fps: +r.fps.toFixed(1), p50: +r.med.toFixed(1), max: r.max != null ? +(+r.max).toFixed(1) : null } : null; })()`); };
   F.world = await J('window.FLYDIY_WORLD');
   F.parallel = await J(`(() => { try { return FLYDIY_RENDERER.extensions.has('KHR_parallel_shader_compile'); } catch (e) { return null; } })()`);
   const g0 = Date.now();
-  for (let i = 0; i < 240; i++) { const d = await J(`(() => { try { const G = window.FLYDIY_LAB && FLYDIY_LAB.gfS; return G ? !!G.done : null; } catch (e) { return null; } })()`); if (d === true || d === null) { F.worldReadyWait = +((Date.now() - g0) / 1000).toFixed(1); F.worldReadyKnown = d === true; break; } await sleep(500); }
-  F.garage = { mem: await mem(), frames: await frames(10) }; save();
+  // (held: MOBILE-LOOP 3's no-parallel-compile hold - the world waits for the first Test; nothing to wait for here)
+  for (let i = 0; i < 240; i++) { const d = await J(`(() => { try { const G = window.FLYDIY_LAB && FLYDIY_LAB.gfS; return G ? (G.held ? 'held' : !!G.done) : null; } catch (e) { return null; } })()`); if (d === true || d === null || d === 'held') { F.worldReadyWait = +((Date.now() - g0) / 1000).toFixed(1); F.worldReadyKnown = d; break; } await sleep(500); }
+  F.garage = { mem: await mem(), frames: await frames(10) };
+  F.garage.worst = await J(`__TR.worst(0, ${Date.now() * 0 + 1e12})`);   // (the garage's longest frame gap since the tab opened: the build behind it, if any)
+  F.held = await J(`(() => { const G = window.FLYDIY_LAB && FLYDIY_LAB.gfS; return G ? { held: !!G.held, done: !!G.done, why: G.why || null } : null; })()`);
+  F.garage.rec = await J(`(() => { try { const s = FLIGHT_REC.stats(60000); return { max: Math.round(s.max), freezes: s.freezes }; } catch (e) { return null; } })()`);   // (the page's own recorder, the last minute)
+  save();
   for (const n of [1, 2]) {
     const T = { n }, a = await now(), t0 = Date.now();
     T.tap = await ev("(() => { try { return window.BENCH_RUN && window.BENCH_RUN('flight') ? 'tapped' : 'refused'; } catch (e) { return 'threw: ' + e.message; } })()", 20000);
     let t1 = null;
-    for (let i = 0; i < 240 && !t1; i++) { await sleep(500); const s = await st(); if (s.err) { T.err = s.err; break; } if (s.fly && !s.ws && !s.shot && s.boot === 'gone' && s.t > 0.5) t1 = Date.now(); }
+    for (let i = 0; i < 360 && !t1; i++) { await sleep(500); const s = await st(); if (s.err) { T.err = s.err; break; } if (!s.ws && !s.shot && s.boot === 'gone' && s.ph && s.at > 0.5) { t1 = Date.now(); T.phase0 = s.ph; } }
     T.toFlying = t1 ? +((t1 - t0) / 1000).toFixed(1) : null;
     const b1 = await now(); T.worstOut = await J(`__TR.worst(${a}, ${b1})`);
-    T.flight = { frames: await frames(15), mem: await mem() }; save();
+    // the flight's frames IN THE CLIMB (the reload pass's own spot: ROLL + 25 s, past ROLL): the two trips compared at one place
+    let c0 = null; for (let i = 0; i < 360 && t1 && !c0; i++) { await sleep(500); const s = await st(); if (s.ph === 'CLIMB') c0 = Date.now(); }
+    T.climbAt = c0 ? +((c0 - t0) / 1000).toFixed(1) : null;
+    T.flight = { phase: c0 ? 'CLIMB' : 'not reached', frames: await frames(10), mem: await mem() }; save();
     const c = await now(), t2 = Date.now();
     await ev("(() => { const e = document.getElementById('bHangar2'); if (!e) return 'no bHangar2'; e.click(); return 'ok'; })()");
     let t3 = null;

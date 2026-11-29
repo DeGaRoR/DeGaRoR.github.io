@@ -17459,8 +17459,21 @@
   function gfWait(id) { const G = LAB.gfS; return (G.passed[id] || !G.running) ? Promise.resolve() : new Promise(res => { const w = G.waits[id]; G.waits[id] = () => { if (w) w(); res(); }; }); }
   function gfEvent(ms, d) { try { if (window.FLIGHT_REC && window.FLIGHT_REC.event) window.FLIGHT_REC.event('gf', ms, d); } catch (e) {} }
   // armed as the boot's screen is done with: the run starts gfS.delayMs after the garage is on screen
+  // MOBILE-LOOP 3 (the S20, 29 Nov): on a driver WITHOUT KHR_parallel_shader_compile every program link blocks the page, and
+  // the world built behind the live garage froze the phone's garage for seconds at a time (its own log: 'world' 10.5 s with
+  // 10 programs, 'settle' 15.6 s, 'craft' 11.3 s with 76; the worst frame 10.4 s, 16 freezes in a minute). So the phone's
+  // one-page trip (PHONE_PAGE) on such a driver HOLDS the run: armed, never started behind the garage - the first Test
+  // starts it and joins it under the roll-out's screen (rollOut: gfRun + gfJoin), the user's "one loading sequence"; the
+  // world stays built for every later trip. ?phbehind=1 builds behind the garage anyway (the measure's other arm);
+  // ?phbehind=0 holds on any driver (GATE PHONETRIP: the node page links "in parallel" and runs garage-first only on ?boot=garagefirst).
+  function gfHeld() {
+    if (typeof PHONE_PAGE === 'undefined' || !PHONE_PAGE) return false;   // (GATE GARAGEFIRST's sandbox has no PHONE_PAGE)
+    try { const m = /[?&]phbehind=([01])(&|$)/.exec(location.search || ''); if (m) return m[1] === '0'; } catch (e) {}   // (?phbehind=0 holds on any driver: the node gate)
+    try { return !(renderer.extensions && renderer.extensions.has && renderer.extensions.has('KHR_parallel_shader_compile')); } catch (e) { return true; }
+  }
   function gfArm() {
     const G = LAB.gfS; if (G.armed) return; G.armed = true;
+    if (gfHeld()) { G.held = true; G.why = 'held for the first Test (no parallel shader compile)'; gfEvent(null, 'the world held for the first Test - this driver links on the page'); return; }
     try { for (const k of ['pointerdown', 'pointermove', 'wheel', 'keydown']) window.addEventListener(k, () => { G.inputAt = performance.now(); }, { capture: true, passive: true }); } catch (e) {}
     const wait = () => {
       if (G.done || G.running) return;
