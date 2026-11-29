@@ -5647,7 +5647,7 @@ function aeroGlass(THREE, o) {
   // few hours while the pane's alpha still hung off the specular; with
   // transmission gone (measured out, above) the alpha is the opacity and
   // the exemption was unjustified complexity, so it went.
-  m.envMapIntensity = m.userData.env0 * AERO_ENV_F;
+  m.envMapIntensity = m.userData.env0 * AERO_ENV_F * AERO_GLASS_K;   // (x the room's glass factor: aeroSetGlassRoom)
   m.onBeforeCompile = AEROGLASS_HOOK;
   m.fog = false;      // S4: the pane is an additive pass in the near field - no aerial perspective on it
   AERO_POOL.set(key, m);
@@ -5986,7 +5986,20 @@ function aeroSetGlassBlend(THREE, linear) {
 function aeroSetEnv(f) {
   AERO_ENV_F = f;
   for (const m of AERO_BUILT)
-    m.envMapIntensity = (m.userData.env0 || 1) * f;
+    m.envMapIntensity = (m.userData.env0 || 1) * f * (m.userData.aeroFinish === 'glass' ? AERO_GLASS_K : 1);
+}
+// THE ROOM'S GLASS FACTOR (MOBILE-LOOP 2, WS-052; the user: "Glass is barely visible when using the phone interface").
+// A pane is seen by what it reflects (the add pass) and what it darkens (the multiply pass). In the shed both have
+// something to work on: a lit room to mirror, a lit cabin and floor behind. The phone's black studio (studio.js) has
+// neither: the multiply darkens black, and the reflection is a near-black dome at the factor no room ever set (1) - so
+// the glass vanished. The studio raises the PANES' reflection alone (the metals keep the look the user tuned on the S20,
+// PHONE-1b) while it stands, and puts it back when it goes. Every pane built after takes it at birth.
+let AERO_GLASS_K = 1;
+function aeroSetGlassRoom(k) {
+  AERO_GLASS_K = k > 0 ? +k : 1;
+  for (const m of AERO_BUILT)
+    if (m.userData && m.userData.aeroFinish === 'glass') m.envMapIntensity = (m.userData.env0 || 1) * AERO_ENV_F * AERO_GLASS_K;
+  return AERO_GLASS_K;
 }
 
 // the pool is keyed on look, so a rebuild reuses; this is for a teardown that
@@ -6002,7 +6015,7 @@ if (typeof window !== 'undefined')
                       AERO_GLASS, AERO_SKIN_ROLES, aeroFinishFor, aeroIsSkin, GLASS_MATS, aeroGlassMat,
                       aeroMaterial, aeroGlass,
                       aeroGlassTint, aeroGlassCompanion, GLASS_DEF,
-                      aeroGlassSpec,
+                      aeroGlassSpec, aeroSetGlassRoom, get glassRoomK() { return AERO_GLASS_K; },
                       aeroIsInside, aeroCabinHook, aeroSetCabin, aeroSetFootwell, aeroSetHoles,
                       aeroRestBake,   // G2750
                       AERO_CABIN_DEF, aeroDecOk,
