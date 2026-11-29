@@ -3684,7 +3684,27 @@ function genEngPropD0(S, e0, PP0) {
 //  monowheel - GATE STOL's join-to-master parity on the saved builds read them as a moved spec)
 // (PHYSICS-AUDIT step 2, 2026-11-21: the tailplane's bracing, stBrace 0 = by its skin, and the flying wires' section,
 //  bpWireSec 0 = round cable)
-const GEN_CAGE_ROW_NEUTRAL = { stBrace: 0, bpWireSec: 0, eng_bmepK: 1, eng_massK: 1, eng_gearRatio: 1, eng_rpmMax: 0, eng_cs: 0, s1Stiff: 1,
+// WING-FILLET (29 Nov 2026; the user: "land this as an option", for the DC-3 - FUSELAGE-DRAG builds 10-12b, 22-23 Nov):
+// THE WING ROOT'S FILLET, one row (the cage's wgFillet: its radius at the trailing edge, in root chords; 0 = none, ABSENT -
+// every build before it, to the bit). The wing layer DRAWS it (tools/_cage_wing.js wfDraw: a ball of that radius rolled
+// along the root between the body and the wing as they stand, the lines eased, a conic blend, a tapering tail) and the
+// core bills it by the same number:
+//   left / full   the drag: a full fillet (radius `full` root chords and more; Hoerner's optimum 0.06-0.08 c, the
+//                 DC-3's 0.08) leaves `left` of the root junction's interference drag (Hoerner, Fluid-Dynamic Drag ch. 8:
+//                 a fillet takes most of it away); a smaller one in proportion; a parasol's plane meets no body
+//   areaK         its skin, per side: areaK x R x c (R the trailing-edge radius, c the root chord) - the quarter-circle
+//                 section (pi/2 r) over the chord at the drawing's mean radius (0.25 at the leading edge to 1 at the
+//                 trailing edge: 0.73) and a short tail past it (INFERRED, 0.85 of pi/2)
+//   kgPerM2 / pricePerM2  a formed aluminium fairing on its formers and attach strips (INFERRED: 0.8 mm skin 2.2 kg/m2,
+//                 the formers ~0.8), its own ledger line ('fillet', 61_gen_frame), the first plane's roots
+const GEN_FILLET = { left: 0.3, full: 0.08, areaK: 0.85 * Math.PI / 2, kgPerM2: 3.0, pricePerM2: 400 };
+// the junction's share a plane keeps (1 with no fillet - exactly: x 1 leaves every build's drag to the bit)
+function genFilletLeft(S, w) {
+  const r = S && S.cage ? Math.max(0, +S.cage.wgFillet || 0) : 0;
+  if (!(r > 0) || (w && w.position === 'parasol')) return 1;
+  return 1 - (1 - GEN_FILLET.left) * Math.min(1, r / GEN_FILLET.full);
+}
+const GEN_CAGE_ROW_NEUTRAL = { stBrace: 0, bpWireSec: 0, wgFillet: 0, eng_bmepK: 1, eng_massK: 1, eng_gearRatio: 1, eng_rpmMax: 0, eng_cs: 0, s1Stiff: 1,
                                finRudBelow: 0, bpCabPyAt: 0.4, bpCabPyLen: 0.55, wgTipSkid: 0, wgTipSkidH: 0.1,
                                ctlRuns: 0, rodMat: 0, rodWallMm: 1.2, s1Ul: 0, aeroAftOver: 0, instPod: 0, towHook: 0, canClear: 0,
                                brkHold: 0, wgStrutSec: 0, wgJury: 0, certCat: 0, wgBrake: 0, dashHood: 0, rodOn: 1, spinOn: 1,
