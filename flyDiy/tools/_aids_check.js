@@ -182,5 +182,26 @@ console.log('UI');
   const h = B.benchKeyHtml({ key: K });
   ok(h.indexOf('wing aft') > 0 && h.indexOf('not safe to fly') > 0 && (h.match(/not safe to fly/g) || []).length >= 4, 'the key-issue card renders the remedy and the tiers (the margin and the three promoted rows: not safe to fly)');
 }
+console.log('SIM STEPS (WS-092): the build the simulation cannot step');
+{
+  // the user's Chinook STOL (29 Nov): its tail oleo drawn with no stroke (S 0, sSt 0) made a NaN spring, a NaN substep
+  // count and a flight that ran no substeps - no thrust, no fault. On the PC-6 (the fleet's tail oleo) with its stroke
+  // zeroed: the tail flies as the sprung leg, the count is a number, the row passes; a NaN member fails it, by name
+  const J = joined('builds/candidates/pc6_drafting_2026-11-11.json');
+  const S = JSON.parse(JSON.stringify(J));
+  const had = !!(S.gear && S.gear.twOleo);
+  if (had) { S.gear.twOleo.S = 0; S.gear.twOleo.sSt = 0; }
+  const d = C.buildGen(S), A = C.genDesignAids(d, null, {}), rs = row(A.rows, 'aid.sim');
+  ok(had && isFinite(d.params.substeps) && d.params.substeps > 0 && rs.level === 'pass',
+     `the PC-6, its tail oleo strokeless: ${d.params.substeps} substeps, aid.sim ${rs.level} (${rs.why})`);
+  const d0 = C.buildGen(J), A0 = C.genDesignAids(d0, null, {}), r0 = row(A0.rows, 'aid.sim');
+  ok(r0.level === 'pass' && C.genCertTierOf('aid.sim') === 'safe', `the PC-6 as drawn: aid.sim ${r0.level}, ${r0.value} substeps, tier ${C.genCertTierOf('aid.sim')}`);
+  const dB = C.buildGen(J); dB.beams[3].k = NaN; dB.params.substeps = NaN;
+  const rB = row(C.genDesignAids(dB, null, {}).rows, 'aid.sim');
+  ok(rB.level === 'fail' && /not a number/.test(rB.why) && /stand still/.test(rB.why), `a NaN member: aid.sim ${rB.level} (${rB.why})`);
+  // the solver says it too: a step with no substeps is the velocity guard's fault (stats().bad), not a silent freeze
+  const sim = C.makeSim(dB, null); sim.step(1 / 60);
+  ok(sim.stats().bad, `the sim with a NaN substep count: stats().bad ${sim.stats().bad}`);
+}
 console.log(`GATE AIDS: ${fails ? 'FAIL' : 'PASS'}`);
 process.exit(fails ? 1 : 0);
