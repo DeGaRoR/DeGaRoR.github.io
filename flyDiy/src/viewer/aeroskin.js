@@ -2250,6 +2250,25 @@ function aeroSetCraft(THREE, rootMatrixWorld, axes) {
   if (rootMatrixWorld) inv.copy(rootMatrixWorld).invert();
   U.uCraftInv.value.copy(P).multiply(inv);
 }
+// WS-105 (the user 29 Nov: "a bigger black section below the glazing in the world than in the editor. Ensure the
+// rotation is well taken into account, and all other parameters"): THE FLOWN MODEL'S CRAFT MAP, model -> craft. The
+// garage reads the livery in the cage MOUNT's frame (x lateral, z forward, y up); a flown / parked model's vertices are
+// mount-local carried by the bake's own map, the payload's cageM (row-major: -> (-z, y, x) -> the G54.2 / G337 basis,
+// a turn and a shear), so the garage's frame on a model is P(the cage's axes) x cageM^-1. Every reader of a model's
+// craft frame takes it from here: the flown bake's atlas, the parked bake's and each parked placement (app.js poseModel
+// roots aeroSetCraft at model.grp x cageM, the same map). A payload with no cageM keeps the plain model axes (x aft,
+// y up, z left) - the old map, which is this one exactly when the basis is square.
+function aeroCraftOfModel(THREE, cageM, out) {
+  const M = out || new THREE.Matrix4();
+  if (Array.isArray(cageM) && cageM.length === 16 && cageM.every(Number.isFinite)) {
+    const C = new THREE.Matrix4().set(...cageM);
+    if (Math.abs(C.determinant()) > 1e-9) {
+      const P = new THREE.Matrix4().set(1, 0, 0, 0, 0, 0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1);   // aeroSetCraft's P for { lateral x, along z, aft, up y }
+      return M.copy(P).multiply(C.invert());
+    }
+  }
+  return M.set(0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1);
+}
 // ===========================================================================
 // THE MARKINGS OF A GIVEN AEROPLANE, from its spec (G160).
 // ===========================================================================
@@ -6007,7 +6026,7 @@ if (typeof window !== 'undefined')
                       aeroRestBake,   // G2750
                       AERO_CABIN_DEF, aeroDecOk,
                       aeroSetEnv, aeroSetGlassBlend, aeroGlassLinear, aeroDispose, aeroLinear, AERO_TEX,
-                      aeroSetDecals, aeroSetCraft,
+                      aeroSetDecals, aeroSetCraft, aeroCraftOfModel,
                       aeroDecalsFor, aeroApplySpecDecals, AERO_DEC_DEF,
                       aeroDecalText,
                       aeroAtlas, aeroPageRect, AERO_MAXD, AERO_ATLAS_N,

@@ -16,6 +16,11 @@
 //       (lateral x, along z, aft, up y) - static, the line itself
 //   F3  ALL OTHER PARAMETERS: the decal rows the flight reads (aeroDecalMerge of the flown spec, the join's export merged
 //       in) are the garage's (aeroDecalMerge of the build), every field
+//   F4  THE BAKES TOO: the flown aeroplane in the world is TEXTURE-BAKED (flown_bake.js) and a parked one is too
+//       (parked.js) - each baked its livery through its own fixed model-axes map, so the world kept the tilt whatever the
+//       live frame did (the 29 Nov stills: the black band unchanged). Their map is aeroskin aeroCraftOfModel(cageM) now:
+//       per card it lands every skin point on the garage's craft point (0.1 mm); static, flown_bake, parked (bake and
+//       placement) and plane_shot's take-off portraits take it
 //   (reported) per card, how far the old flown frame put the livery from the garage's: the most along / up over the skin
 //
 //   node tools/_livery_frame_check.js [--verbose]  -> "GATE LIVERYFRAME: PASS|FAIL"
@@ -61,6 +66,24 @@ for (const [name, file] of CARDS) {
       dAlong = Math.max(dAlong, Math.abs(-cz - x)); dUp = Math.max(dUp, Math.abs(cy - y));
     }
   }
+  // F4: the model -> craft map the BAKES use (flown_bake's and parked's craftP: aeroskin aeroCraftOfModel) lands every skin
+  // point where the garage reads it - the mount-local point (cageM^-1 p) in the cage's axes: (x, -z aft, y up)
+  let f4 = -1;
+  if (L.AS.aeroCraftOfModel && R.THREE) {
+    const H = L.AS.aeroCraftOfModel(R.THREE, M).elements;   // column-major
+    f4 = 0;
+    for (const g of R.groups) {
+      if (!g.sec) continue;
+      for (let i = 0; i < g.nv; i++) {
+        const x = g.pos[i * 3], y = g.pos[i * 3 + 1], z = g.pos[i * 3 + 2];
+        const cx = Mi[0] * x + Mi[1] * y + Mi[2] * z, cy = Mi[3] * x + Mi[4] * y + Mi[5] * z, cz = Mi[6] * x + Mi[7] * y + Mi[8] * z;
+        const hx = H[0] * x + H[4] * y + H[8] * z + H[12], hy = H[1] * x + H[5] * y + H[9] * z + H[13], hz = H[2] * x + H[6] * y + H[10] * z + H[14];
+        f4 = Math.max(f4, Math.abs(hx - cx), Math.abs(hy + cz), Math.abs(hz - cy));
+      }
+    }
+  }
+  check(f4 >= 0 && f4 < 1e-4, name + ': F4 the bakes\' model -> craft map (aeroCraftOfModel) is the garage\'s frame on every skin point',
+        f4 < 0 ? 'aeroCraftOfModel missing' : 'off ' + (f4 * 1000).toFixed(3) + ' mm');
   const off = Math.max(...bm.map((v, k) => Math.abs(v - bb[k])));
   check(n > 100 && off < 0.002, name + ': F1 the snapshot\'s sheet, back through cageM, is the mount-local sheet (box to 2 mm)',
         'off ' + (off * 1000).toFixed(2) + ' mm over ' + n + ' points');
@@ -77,6 +100,18 @@ check(/LIV_CM\.set\(\.\.\.model\.data\.cageM\);\s*\n\s*LIV_R\.copy\(model\.grp\.
   'F2 app.js roots the cage visual\'s livery frame at model.grp x cageM, with the cage\'s axes (the garage\'s frame)');
 check(/try \{ cageHid = !!\(edSit && edSit\.visible === false\); \} catch \(e\) \{\}/.test(APP) && /const mnt = \(showCage && !cageHid && window\.CAGE_JOIN && window\.CAGE_JOIN\.mount\)/.test(APP),
   'F2 ...and the cage mount\'s frame only while the CAGE is drawn: the flown model shown in the shed (craftInShed: the take-off portraits, the heroes) reads its own');
+// F4 (static): every model-frame reader takes the garage's map - the flown bake's atlas, the parked bake's, each parked
+// placement and the take-off portraits (tools/plane_shot.js); no payload-less fixed permutation is left as the only map
+const FB = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'flown_bake.js'), 'utf8');
+const PK = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'parked.js'), 'utf8');
+const PS = fs.readFileSync(path.join(T, 'plane_shot.js'), 'utf8');
+const CRAFTP = /const craftP = \(THREE, vis\) => \(W\.AEROSKIN && W\.AEROSKIN\.aeroCraftOfModel\) \? W\.AEROSKIN\.aeroCraftOfModel\(THREE, vis && vis\.cageM\)/;
+check(CRAFTP.test(FB) && /uCraftInv: \{ value: craftP\(THREE, vis\) \}/.test(FB),
+  'F4 flown_bake.js bakes the flown atlas in the garage\'s frame (craftP off the payload\'s cageM)');
+check(CRAFTP.test(PK) && /uCraftInv: \{ value: craftP\(THREE, vis\) \}/.test(PK) && /const P = craftP\(THREE, rec\.vis\);/.test(PK),
+  'F4 parked.js bakes and places each parked aeroplane in the garage\'s frame');
+check(/craft\.cageM \? m\.matrixWorld\.clone\(\)\.multiply\(new THREE\.Matrix4\(\)\.set\(\.\.\.craft\.cageM\)\)/.test(PS) && /\{ mount: g, cageM: cM, axes: \{ lateral: 'x', along: 'z', up: 'y', aft: true \} \}/.test(PS),
+  'F4 plane_shot.js frames the take-off portraits\' flown model as poseModel does (model.grp x cageM, the cage\'s axes)');
 console.log(`LIVERYFRAME: ${nOk} ok, ${fails.length} failed`);
 console.log('GATE LIVERYFRAME: ' + (fails.length ? 'FAIL' : 'PASS'));
 process.exit(fails.length ? 1 : 0);
