@@ -344,3 +344,15 @@ html.phone #phFlyOk { align-self:flex-start; min-width:112px; min-height:48px; p
   touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
 html.phone #phFlyOk[hidden] { display:none; }
 html.phone #phFlyOk:active { filter:brightness(.82); }
+
+/* ---- WS-097 LANDSCAPE IS THE PHONE'S WAY (MOBILE-LOOP 4, the user 29 Nov 20:35: "orient them landscape for the phone, will be
+   better ... it's actually better ergonomy"): THE LOADING SCREEN ON A PHONE HELD SIDEWAYS -----------------------------------
+   The pictures are whole 32:9 frames cut by `cover` round their focus (LOADING-SHOTS-2, data-fx): sideways the cut is wide and
+   low, and the panel (the brand, the line, the bar) laid the screen's full width over the lower third sat on the aeroplane.
+   Here it is a column of the screen's side, and the side AWAY from the aeroplane (boot.js activate: data-fside 'r' when the
+   focus is on the left); the corner caption stays off (style.css, under 900 px) */
+@media (orientation:landscape) and (max-height:520px) {
+  html.phone #bootPanel { left:16px; right:auto; bottom:calc(14px + env(safe-area-inset-bottom)); width:min(340px, 42%); }
+  html.phone #boot[data-fside="r"] #bootPanel { left:auto; right:calc(16px + env(safe-area-inset-right)); }
+  html.phone #bootShots figcaption { display:none; }
+}
