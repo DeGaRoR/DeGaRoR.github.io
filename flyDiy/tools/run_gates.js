@@ -1053,6 +1053,9 @@ const GATES = [
   // cut into views and stood in 3D — its frames, its scale, its level tool,
   // its ink and its layout, on a fixture the desk itself produced
   { id: 'BLUEPRINT', file: '_blueprint_check.js', tier: 'core' },
+  // REF-WIZARD (WS-101): ONE REFERENCE - the build's `ref` block, the desk's views and the drafting table's projection
+  // as one map (both ways, every turn and mirror, the nudge), the figures form, collect in the mount's frame
+  { id: 'REFBLOCK', file: '_ref_block_check.js', tier: 'core', wall: 2 },
   // THE SITE (G123): the base aerodrome as ONE declared place. Asserts that
   // neither scene restates the runway the HOME record already carries, that
   // the frame conversion between the world and the shed round-trips, and the

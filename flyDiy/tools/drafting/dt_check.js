@@ -18,7 +18,8 @@ console.log('GATE DRAFTING');
 const { MANIFEST } = require(path.join(ROOT, 'tools', 'build.js'));
 const MAN = require('./dt_manifest.js');
 {
-  const ed = MAN.EDITOR.map(f => path.basename(f)), out = new Set(MAN.LEFT_OUT);
+  // (the table's own files ride the game's editor list too since REF-WIZARD - the garage's blueprint view)
+  const ed = MAN.EDITOR.map(f => path.basename(f)), out = new Set(MAN.LEFT_OUT.concat(MAN.OWN.map(f => f.replace(/^tools\//, ''))));
   const missing = MANIFEST.editor.filter(f => !ed.includes(f) && !out.has(f));
   ok(!missing.length, 'every editor file is loaded or left out on purpose' + (missing.length ? ': new ' + missing.join(' ') : ''));
   const order = MANIFEST.editor.filter(f => ed.includes(f));

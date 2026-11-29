@@ -662,7 +662,7 @@ const MANIFEST = {
     // stands its planes in app.js's REF_MOUNT.bpGroup.
     // blueprint_library.js before it (G573.2): the prepared sheets, a plain
     // table (window.BLUEPRINT_LIBRARY) that blueprint.js reads lazily.
-              'wing_struct.js', 'vehicle_kind.js', 'garage.js', 'plane_thumb.js', 'plane_fiche.js', 'fiche_board.js', 'fiche_mass.js', 'fiche_kit.js', 'fiche_physics.js', 'storage_ui.js', 'workshop.js', 'plaque.js', 'stickers.js', 'bench_worker.js', 'bench.js', 'accept_rec.js', 'refplane.js', 'blueprint_library.js', 'blueprint.js',
+              'wing_struct.js', 'vehicle_kind.js', 'ref_block.js', 'garage.js', 'plane_thumb.js', 'plane_fiche.js', 'fiche_board.js', 'fiche_mass.js', 'fiche_kit.js', 'fiche_physics.js', 'storage_ui.js', 'workshop.js', 'plaque.js', 'stickers.js', 'bench_worker.js', 'bench.js', 'accept_rec.js', 'refplane.js', 'blueprint_library.js', 'blueprint.js', 'bp_view.js',
               'sim_host.js', 'sim_view.js', 'sim_link.js', 'sheet_link.js',
     // plane_thumb.js (G3800, the user's VIGNETTE) after garage.js: window.PLANE_THUMB, the plane cards' side profile -
     // drawn by the page's renderer once a saved build stands still (garage.js saveAs / loadSlot), the stock / candidate
@@ -853,6 +853,10 @@ const MANIFEST = {
     '_pod_gen.js',
     '_cage_pod.js',
     '_cage_join.js',        // the physics-bearing table (G45)
+    // REF-WIZARD (WS-101): the drafting table's pure projection and its reading of a drawn scene, for the garage's
+    // blueprint view (src/viewer/bp_view.js) - the same files table.js, quickshot --sheet and GATE DRAFTING run
+    'drafting/dt_core.js',
+    'drafting/dt_build.js',
     '_cage_ui.js',
   ],
 };

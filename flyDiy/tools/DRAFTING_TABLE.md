@@ -782,3 +782,52 @@ the drawing's lines), the parts' outline, the marks, the score table and the dim
 largest gap strut.at, 12 mm: the table's cut core and context against the garage's; the layers it leaves out are not
 the cause) and the score is the same 136 / 175; at the garage's level 2 the PC-6 scores 122, and the load door's
 clamps move no row on it.
+
+## ONE REFERENCE: the build carries it, the garage draws through it (REF-WIZARD, WS-101, 28 Nov)
+
+The user (28 Nov): "Blueprints loaded from new plane from ref, or loaded via the reference section should be the same
+thing. The reference section on the part list should also hold the reference numbers, editable", and "we'll need the
+ability to switch to blueprint view, straight from the garage, as it is often simpler matching the outline than the full
+plane". Ready `claude/ready/ref-wizard-1`:
+
+- **The `ref` block rides the build** (garage.js envelope, beside the spec like the plaque and the liveries; absent when
+  none: a build without one writes the bytes it always wrote). BUG FIXED: `unwrap` used to drop it, so a drafting
+  table file (`builds/candidates/pc6_drafting_*.json`) lost its reference on its first garage save. GATE SAVE `REF:` rows.
+- **`src/viewer/ref_block.js` (window.REF_BLOCK)** owns the current build's block: `get / set / edit / on`, the figures
+  form (`FIGS`: the drafting keys - `geometry.span`, `specs.mtow`, `perf.Vs1` ...; a number, a range or words; an empty
+  box is an absent figure, never a guess), the sheet store (ONE IndexedDB store by SHA-256, 'drafting-table' / 'sheets',
+  shared with drafting.html; the images never leave the device), and the two converters below.
+- **The desk writes the block.** blueprint.js's state (`ref.desk`) and the sheet's hash (`ref.image`) belong to the
+  build; every desk save also writes `ref.views`, the table's projection of each desk view (`deskToViews`). A block
+  with views and no desk (this table's) seeds the desk (`viewsToDesk`; the table's origin kept exactly as the view's
+  `anchor`, a stretched sheet's `ky` as `kyR`). The conversion is FOUND numerically (every turn and mirror tried on
+  three sheet points), not derived by hand: the desk turns about its crop's centre before its mirror, the table about
+  its origin after. GATE REFBLOCK holds both ways at 1e-9 m. MIGRATION: the old one-per-device desk ('flydiy-blueprint'
+  cfg / img) is adopted once into the working build when it has no blueprint; the old store is never deleted.
+- **The origin of a desk view** (`deskAnchor`): the side view's nose at the middle of its extent's leading edge, the
+  plan's on its centreline, the front view's hub at the side origin's height over the ground line. `bvX` / `bvY`
+  (metres) nudge the drawing; the blueprint view's SNAP sets them from the build's own extent (nose, ground line or
+  bottom, centreline).
+- **The reference section's Figures** (parts list: Reference plane > Figures): the identity and the published numbers,
+  editable, partial.
+- **The blueprint view** (`src/viewer/bp_view.js`, the garage top bar's Blueprint button, the Blueprint section's
+  pill): a flat layer over the 3D view - side / top / front - the sheet through `ref.views` under the build's parted
+  OUTLINE (dt_build.collect over the editor's live scene, read in the mount's frame - its new `root` argument - then
+  dt_core raster + edges), redrawn after every editor build; snap, arrows (1 cm, shift 10 cm), opacity, parts colours.
+  dt_core.js and dt_build.js ride the game's editor list (build.js MANIFEST.editor; GATE DRAFTING's manifest rule
+  knows them). First look (28 Nov, the Chinook build over the Chinook library sheet): after one snap the nose, the
+  wing, the fin and the tail wheel lie on the drawing, and the main wheel's 5 cm is a real difference.
+- Next (ref-wizard-2): the wizard (the form, the desk, the guided steps in this view, the build into the garage with
+  its screenshots) and the plaque's comparison against the figures.
+
+- **Instant both ways, a button on the top bar, the phone too** (the user 28 Nov: "swap the garage 3d view and the
+  blueprint views without any loading or freeze, and a button should be available on the main interface. The
+  functionality should also be available for mobile"): the swap is a layer shown or hidden over the 3D view, which
+  keeps drawing underneath - nothing is built or read on it. The two costly things are JOBS a few milliseconds a frame
+  (bp_view.js BUDGET: 6 ms while up, 3 ms behind the 3D view, the clock read every 64 triangles): the READ of the live aeroplane (`dt_build.collectJob`,
+  the table's collect in resumable slices; `collect` runs it to the end) and the RASTER of its outline for the screen
+  (`dt_core.raster` in slices of 64 triangles, `edges` in bands of 16 rows; both whole by default). The read starts 0.6 s
+  after a build settles while the view is shut, when the build has a blueprint, so the first open is ready; a pan or a
+  zoom moves the last outline until the next lands. GATE REFBLOCK holds the slices byte for byte against the whole.
+  The button: the garage's top bar (editor.js QUICK `bpview`, beside Indicators), lit while the view is up. Touch: drag
+  pans, two fingers zoom (pointer events, `touch-action: none`).

@@ -638,7 +638,10 @@ function garageInit(api) {
   // LIVERY-MANAGER (the user 13 Nov): THE LIVERIES RIDE THE ENVELOPE TOO, beside the spec as the plaque and the log
   // (G63) - `liveries` (the plane's saved liveries, 66c_livery.js) and `livery` (the id it wears; spec.paint /
   // spec.finish ARE that livery). Absent unless the plane has some: a build with only its own livery writes today's bytes.
-  const envelope = (name, s, pq, lg, loose, lv = livs) => envJSON({
+  // REF-WIZARD (WS-101): THE REFERENCE RIDES THE ENVELOPE TOO (`ref`, the drafting table's block: the real aeroplane's
+  // figures, its blueprint and the projection - src/viewer/ref_block.js), beside the spec like the plaque: the join never
+  // reads it. Absent unless the build has one: every build without a reference writes today's bytes.
+  const envelope = (name, s, pq, lg, loose, lv = livs, rf = refB) => envJSON({
     what: 'flydiy-build', v: (typeof GEN_SPEC_V === 'number' ? GEN_SPEC_V : null),
     // NULL when the build has no slot yet, never a placeholder: the working
     // build used to be written under the literal name 'working', so a user
@@ -648,6 +651,7 @@ function garageInit(api) {
     plaque: pq || null, log: lg || newLog(),
     // LIVERY-5 (4 Nov): no `images` any more - a livery is recipes, never pixels (the user: "nothing rasterized")
     ...(lv ? { liveries: lv.liveries, livery: lv.livery } : {}),
+    ...(rf ? { ref: rf } : {}),
   }, name ? 'the build ' + name : 'the working build', loose);
   // Accepts an envelope OR a bare spec, because a spec pasted out of a console
   // is a perfectly good thing to want to load.
@@ -657,6 +661,7 @@ function garageInit(api) {
       return { name: o.name, spec: o.spec, plaque: o.plaque || null,
                log: o.log || newLog(),
                liveries: o.liveries || null, livery: o.livery || null,   // LIVERY-MANAGER
+               ref: (o.ref && typeof o.ref === 'object') ? o.ref : null,   // REF-WIZARD: the reference block (a drafting file's too)
                images: null };   // LIVERY-5: an old save's image pages are read and dropped
     if (o && (o.wings || o.fuselage || o.cabin || o.cage))
       return { name: null, spec: o, plaque: null, log: newLog(), images: null };
@@ -775,7 +780,7 @@ function garageInit(api) {
   const loadCandidate = c => fetch(CAND_DIR + encodeURIComponent(c.file))
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
     // PC6-LIVERIES: a card's own liveries (the file's { liveries, livery }, 66c_livery.js) come with it; no plaque, an empty log
-    .then(t => { const g = unwrap(t); loadSpec(g.spec, '', null, null, null, lvOf(g)); })
+    .then(t => { const g = unwrap(t); loadSpec(g.spec, '', null, null, null, lvOf(g), g.ref); })
     .catch(e => alert('That candidate could not be loaded: ' + c.file + ' (' + ((e && e.message) || e) + ')'));
   // PLANE-LISTS (the user 4 Nov, off the all-planes sheet: "so we have an exhaustive list"): builds/lists/plane_lists.json, every
   // aeroplane we have. PLANE-LIST (the user 10 Nov, the classes): REPRODUCTIONS (the types REAL-FIGURES tests against the real
@@ -819,7 +824,7 @@ function garageInit(api) {
     if (p.gen) { loadSpec(api.defaults(), ''); return; }
     return fetch(p.file.split('/').map(encodeURIComponent).join('/'))
       .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
-      .then(t => { const g = unwrap(t); for (const k in p.over || {}) g.spec[k] = Object.assign({}, g.spec[k], p.over[k]); loadSpec(g.spec, '', null, null, null, lvOf(g));
+      .then(t => { const g = unwrap(t); for (const k in p.over || {}) g.spec[k] = Object.assign({}, g.spec[k], p.over[k]); loadSpec(g.spec, '', null, null, null, lvOf(g), g.ref);
         // the fiche's rec.listFile / listRow (FICHE_BOARD's ctx): the row this plane was opened from, while it is the one on the stand
         listedRow = { file: p.file, row: p.thumb || (p.n != null ? 'list:' + p.n : ''), spec }; })
       .catch(e => alert('That aeroplane could not be loaded: ' + p.file + ' (' + ((e && e.message) || e) + ')'));
@@ -831,6 +836,8 @@ function garageInit(api) {
   let plaque = null, log = newLog();
   // LIVERY-MANAGER: the build's saved liveries, { liveries, livery } or null (a hand-edited list is cleaned on use)
   let livs = null;
+  // REF-WIZARD: the build's reference block (ref_block.js), or null - never the previous plane's
+  let refB = null;
   const lvOf = g => (g && Array.isArray(g.liveries) && g.liveries.length ? { liveries: g.liveries, livery: g.livery || null } : null);
   // RESTORE THE WORKING BUILD. A reload used to be destructive — the spec lived
   // only in this closure and nothing wrote it anywhere — which is exactly how a
@@ -840,7 +847,7 @@ function garageInit(api) {
     const wip = lsGet(WIP);
     if (wip) try {
       const got = unwrap(wip);
-      spec = got.spec; plaque = got.plaque; log = got.log; livs = lvOf(got);
+      spec = got.spec; plaque = got.plaque; log = got.log; livs = lvOf(got); refB = got.ref || null;
       wipImages = null;                    // LIVERY-5: an old save's image pages are dropped
       try { if (typeof genNormaliseSpec === 'function') spec = genNormaliseSpec(spec); }
       catch (e) {}
@@ -873,6 +880,9 @@ function garageInit(api) {
     api.apply(spec);
     writeWip();
   }
+  // REF-WIZARD: the reference section, the blueprint desk and the wizard edit THIS build's block through ref_block.js;
+  // a write is kept at once (the working build), the slot on the next Save - as the liveries are
+  try { if (window.REF_BLOCK) window.REF_BLOCK.bind({ get: () => refB, set: v => { refB = v || null; writeWip(); } }); } catch (e) {}
 
   // ---- WHAT "THE BUILD" IS WHEN YOU SAVE IT (2026-09-03) ----------------
   // THE SPEC IS A CACHE OF THE EDITOR, and nothing refreshed it when you
@@ -966,12 +976,14 @@ function garageInit(api) {
     try { return (typeof genNormaliseSpec === 'function') ? genNormaliseSpec(s) : s; }
     catch (e) { return s; }
   };
-  function loadSpec(s, name, pq, lg, im, lv) {
+  function loadSpec(s, name, pq, lg, im, lv, rf) {
     spec = whole(s);
     slotName = name || '';
     plaque = pq || null;
     log = lg || newLog();
     livs = lv || null;               // LIVERY-MANAGER: this build's liveries, or none (never the previous plane's)
+    refB = rf || null;               // REF-WIZARD: this build's reference, or none (the blueprint desk and view follow it)
+    try { if (window.REF_BLOCK) window.REF_BLOCK.loaded(); } catch (e) {}
     // the image pages this build was saved with, or none: a load that only
     // brought pixels in when the file had some would leave the previous
     // aeroplane's picture on the next one's wing
@@ -1123,7 +1135,7 @@ function garageInit(api) {
     try { const g = unwrap(txt); let sp = g.spec;
           const now = window.FLYDIY_CAREER && window.FLYDIY_CAREER.agingOf ? window.FLYDIY_CAREER.agingOf(n) : null;
           if (now && typeof econAgingSpec === 'function') sp = econAgingSpec(sp, now);
-          loadSpec(sp, n, g.plaque, g.log, g.images, lvOf(g)); }
+          loadSpec(sp, n, g.plaque, g.log, g.images, lvOf(g), g.ref); }
     catch (e) { alert('That saved build could not be read: ' + e.message); return; }
     // G3800: a save from before the cards had pictures gets its side profile the first time it stands (nothing when the
     // stored picture is this build's)
@@ -1352,7 +1364,7 @@ function garageInit(api) {
           return void alert('That is an "export all" file of ' + o.builds.length + ' aeroplanes - import opens one build (export one from its slot).');
         const got = unwrap(String(r.result));
         loadSpec(got.spec, got.name || String(f.name || 'pasted').replace(/\.json$/i, ''),
-                 got.plaque, got.log, got.images, lvOf(got));
+                 got.plaque, got.log, got.images, lvOf(got), got.ref);
         slotsChanged({ imported: got.name || null });
       } catch (e) { alert('That file is not a ' + ((typeof GAME_NAMES !== 'undefined' && GAME_NAMES.game) || 'the game') + ' build: ' + e.message); }
     };
@@ -1601,6 +1613,8 @@ function garageInit(api) {
       // LIVERY-MANAGER: the build's saved liveries ({ liveries, livery } or null), read and written by the Finish tab's
       // picker (livery_ui.js); a write is kept at once (the working build), the slot on the next Save
       liveries: v => (v === undefined ? livs : (livs = v || null, writeWip(), livs)),
+      // REF-WIZARD: the build's reference block, the same way (ref_block.js holds the door: REF_BLOCK.bind below)
+      ref: v => (v === undefined ? refB : (refB = v || null, writeWip(), refB)),
       // ...and another saved build's, for the picker's "Copy from": its saved liveries, else the one it wears ({ name,
       // liveries: [...], livery }); null when the slot is gone or unreadable
       slotLiveries: n => { const t = lsGet(SLOT + n); if (!t) return null;
@@ -1625,7 +1639,7 @@ function garageInit(api) {
       vehicleLists: vehicleList,
       candidates, openCandidate: loadCandidate, exportAll: exportAllFile,
       load: n => { const t = lsGet(SLOT + n); if (!t) return;
-                   const g = unwrap(t); loadSpec(g.spec, n, g.plaque, g.log, null, lvOf(g)); },
+                   const g = unwrap(t); loadSpec(g.spec, n, g.plaque, g.log, null, lvOf(g), g.ref); },
     };
   } catch (e) {}
 

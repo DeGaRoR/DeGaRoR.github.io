@@ -6616,6 +6616,9 @@ window.CAGE_UI = { P, build, buildCg, releaseFlush, repaint, draw, applyPreset, 
   // G345: the render handles, for a bench that measures pixels off a
   // render target (tools/_weather_bench.js) — null under the game (EXT)
   get renderer() { return renderer; }, get scene() { return scene; },
+  // REF-WIZARD: the last build's body sheet (cage units; its mesh stands at FS in `scene`) - the garage's blueprint view
+  // reads the outline off it and the layers (bp_view.js through dt_build.collect)
+  get lastSheet() { return LAST_SHEET ? LAST_SHEET.mesh : null; },
   get camera() { return camera; },
   // ---- WHAT THE GAME'S EDITOR READS (G77) --------------------------------
   // The panel above is the BENCH's. The game builds its own two-column screen

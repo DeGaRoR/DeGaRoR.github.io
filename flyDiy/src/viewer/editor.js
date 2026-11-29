@@ -256,10 +256,13 @@ function editorInit(api) {
   const REF_KEY = 'ref';
   registerRoot({
     key: REF_KEY, name: 'Reference plane', order: 10,
-    meta: 'display only · not part of your build',
+    meta: 'rides with your build · never flies it',
     // G573: two sources, two rows under the root. Selecting the root shows
     // both sections; selecting a row shows its own.
     kids: [
+      // REF-WIZARD (WS-101): the reference's own numbers, editable (ref_block.js)
+      { key: 'ref.fig', name: 'Figures',
+        badge: () => (window.REFPLANE && window.REFPLANE.badge('fig')) || '' },
       { key: 'ref.model', name: '3D model',
         badge: () => (window.REFPLANE && window.REFPLANE.badge('model')) || '' },
       { key: 'ref.bp', name: 'Blueprint',
@@ -1671,6 +1674,8 @@ function editorInit(api) {
     techApply();
     // the tiles relight when P moved under them (a load, an undo, a preset)
     if (window.DESIGN_FLOW && window.DESIGN_FLOW.sync) window.DESIGN_FLOW.sync();
+    // REF-WIZARD: the blueprint view's outline follows the build (nothing when it is shut)
+    if (window.BP_VIEW && window.BP_VIEW.after) window.BP_VIEW.after();
     const cEl = $('edChanged');
     if (cEl) cEl.textContent = changedHere ? changedHere + ' changed' : '';
     secAllLabel();
@@ -2320,6 +2325,22 @@ function editorInit(api) {
           icon: '<path d="M5.6 15.6V5.2M3 5.2h5.2"/><path d="M12.4 15.6V7.4"/><path d="M12.4 3.2l-2.3 3.4h4.6z"/>' };
       },
       act: () => qPopOpen(qPop === 'aids' ? null : 'aids') },
+    // ---- REF-WIZARD (the user 28 Nov: "We should be able to swap the garage 3d view and the blueprint views without any
+    // loading or freeze, and a button should be available on the main interface. The functionality should also be
+    // available for mobile"): THE BLUEPRINT VIEW, one press each way. No `row`: bp_view.js is a viewer layer over the
+    // 3D view (the build's outline over its blueprint), it sets nothing of the build.
+    { k: 'bpview', state: 'BP_VIEW.isOpen (bp_view.js: a layer shown over the 3D view)',
+      why: 'a way of LOOKING at the build - its outline flat over its blueprint, side, top or front - drawn on a 2D layer ' +
+           'over the view; nothing of the build is set and no capture sees it',
+      view: () => {
+        const B = window.BP_VIEW, on = !!(B && B.isOpen());
+        return { on, off: !B,
+          title: on ? 'Blueprint view - click for the 3D view' : 'Blueprint view: the build as its outline over its blueprint (side, top, front)',
+          // a sheet with a plan view on it: the paper, the fuselage and the wing
+          icon: '<path d="M2.6 3.6h12.8v10.8H2.6z" stroke-dasharray="' + (on ? '0' : '2 1.4') + '"/>' +
+                '<path d="M9 5.4v7.2M5.2 8.4h7.6M7.4 12.2h3.2"/>' };
+      },
+      act: () => { const B = window.BP_VIEW; if (B) B.toggle(); syncQuick(); } },
     // ---- LIGHTS THAT CANNOT LIGHT (the user 4 Nov: "We need a warning for no electrics"): shown only while there is
     // something to say. No `row`: it reports the build (_cage_light.js lightWarnings), it sets nothing.
     { k: 'lightsWarn', state: 'CAGE_LIGHT.warnings (reads the build, keeps nothing)',
