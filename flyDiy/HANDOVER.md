@@ -319974,3 +319974,14 @@ hands' runner; no in-game GPU run of the LS4's launches this round.
   - CARDS S1: ref-wizard-1's #bpvMsg (the blueprint view's message, editor.css) was centred (top 50 % + left 50 %). Now under the view's bar (top 120px, centred across only); GATE CARDS PASS.
   - MEDIA: index.html 6.54 MiB gzipped vs 6.5 (+120.6 KB raw over 6d624d1e, most of it ref-wizard-1). WIRE_BUDGET_MIB 6.5 -> 7.0 with its reason in _media_check.js (the user 14 Oct: no page-size work, raise the budget and say so); GATE MEDIA PASS.
   - Everything else red is master's own (MASTER-GREEN owns the standing reds).
+
+## WING-FILLET (cloud, Sun 29 Nov 2026) - the wing root's fillet, a garage option; line on L40Q 9a3445ea9, carried on claude/physics-audit (2nd parent of its head). NOT ON MASTER.
+The user (through A0): "give it to the old physics session, and land this as an option" - FUSELAGE-DRAG builds 12 / 12b's drawn fillet, for the DC-3, generic.
+- THE ROW: wgFillet (the wing's options), the fillet's radius at the trailing edge in root chords, 0..0.2; 0 = none, ABSENT (CAGE_DEFAULT_ABSENT, GEN_CAGE_ROW_NEUTRAL, `absent: 0`).
+- DRAWN (tools/_cage_wing.js wfDraw): a ball of that radius rolled along the root between the body and the wing as they stand; eased lines, a conic blend, a tapering tail. Nothing at 0.
+- BILLED: the root junction's drag x genFilletLeft (60_gen_spec GEN_FILLET: a full fillet, 0.08 c, leaves 0.3 of it; x 1 exactly at 0); its skin 3.0 kg/m2, its own ledger line 'fillet' (61_gen_frame 5e).
+- THE DC-3 (builds/candidates/dc3_2026-10.json wgFillet 0.08): +13.7 kg fillet, empty 7936.6 -> 7952.8 kg (the frame re-sizes for it; 16 kg further from the book's 7630-7650 - named for the user),
+  body CdA 1.8738 -> 1.8611 m2, glide 14.5 -> 14.6 (book 14.7), every real_check row in its band. Its fiche physics page re-baked; REALBAND re-written (only the DC-3's figures move).
+- GATES (master vs line, here): every check line of SKIS REALBAND PARTS DESIGN NEWPLANE BUILT STOL CLIP POD ENGCONFIG identical by value bar timings (bit-identical off); STOL CLIP POD ENGCONFIG red on master too.
+- STILLS TO SHOOT ON THE BOX: the DC-3's starboard root from aft-above and from ahead-below, its plan view, in the garage and on the ground in the game; the Cub and the Jodel at wgFillet 0.04 and 0.12 (one view each).
+- Note: reports/WING-FILLET-READY.md. claude/ready/wing-fillet-option NOT pushed (this session's clearance is claude/physics-audit only).
