@@ -319974,3 +319974,23 @@ hands' runner; no in-game GPU run of the LS4's launches this round.
   - CARDS S1: ref-wizard-1's #bpvMsg (the blueprint view's message, editor.css) was centred (top 50 % + left 50 %). Now under the view's bar (top 120px, centred across only); GATE CARDS PASS.
   - MEDIA: index.html 6.54 MiB gzipped vs 6.5 (+120.6 KB raw over 6d624d1e, most of it ref-wizard-1). WIRE_BUDGET_MIB 6.5 -> 7.0 with its reason in _media_check.js (the user 14 Oct: no page-size work, raise the budget and say so); GATE MEDIA PASS.
   - Everything else red is master's own (MASTER-GREEN owns the standing reds).
+
+## LOADING-SHOTS (29 Nov 2026, for A0) - the user's new pictures behind the loading screen and the menu
+The user, 29 Nov: "D:\Devlydiy-notes\promo\manual\selectest contains new screenshots that should be used as
+backgrounds, and let's compress them so they don't make the loadings even longer. They should replace all old pictures,
+and I suggest image-1793954989710 (1) as the menu background".
+- tools/shots_prep.py: every old row out, the 10 captures of that folder in (5120x1440 -> a 2560x1440 16:9 crop around
+  the aeroplane; sources outside the repo, SHOTS_BEST overrides the folder; never committed). Defaults now 1600 wide,
+  q78 progressive; the busy pictures carry their own {w, q} (northern lights 1440/q66, cable car 1440/q70, the rain one
+  1280/q66, two at q74). Stems are made URL-safe ('image-1793954989710 (1)' -> 'image-1793954989710_1').
+- media/tex/shots: 19 files 3373 KB -> 10 files 1547 KB (the old 19 pruned by prune_media). Every picture 54-180 KB.
+  garage 6: northern lights 147 (row 0, the one fetched with the page), the wooden shed nose-on 164, the biplane in the
+  steel hangar 171, the amphibian 169, engine bare 163, twin on floats 158; world 4: banking into the sun 54 (the
+  roll-out's first), lifting off the grass 180, over the cable car 165, down in the scrub in rain 172.
+- welcome.js BACKDROP = 'image-1793954989710_1' (the float plane under the northern lights). It is row 0 and sits in
+  the GARAGE set although it is outdoors: boot.js shows the garage set's first picture from the first moment, and the
+  page's one eager image is row 0 - the menu and the boot share those bytes.
+- Left out: the folder's two WhatsApp pictures (1600x1066): plaque cards (cream sheet, figures table), not scenes.
+- GATES (cpu token, --jobs=1): MEDIA ASSETS BOOT UISMOKE UISMOKE-PHONE BUILT COMMITHYGIENE NAMES, branch vs master
+  9a3445ea9 in a second worktree: the same reds on both (ASSETS mats: tools/_cowl_gen.js; NAMES: "Alaska" in
+  aeroskin.js / livery_marks.js), no new red. index.html 6.54 MiB gzipped, -2.5 KB.
