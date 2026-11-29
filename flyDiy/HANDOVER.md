@@ -319967,3 +319967,10 @@ GATES: ENGINELESS, STARTCHOOSER, TRAILER, DRIVE-TRIP PASS; WINCH every row PASS 
 set to the measurement). TOW: FAIL CIRCUIT archaeopteryx (released at 95 m, capsized) then the 1800 s wall - not this change
 (tow.js's hands bit-identical to master's; the TOW red is on master's list). OPEN: the push off the altiport keeps the tow
 hands' runner; no in-game GPU run of the LS4's launches this round.
+
+## L40Q (A0, Sun 29 Nov 2026, ~07:00) - the thrust arrow, the new-plane chooser, the AP restart, the sailplane launches, the ref wizard (1), the physics audit
+- Merged on e58dfaa99 (L40P), in order: ws027-thrust 97b91f980 (FLAGSHIP: the garage thrust arrow along the solver's thrust), ws001-newplane e5e3aac0d, ws087-ap-restart bf1420e32, ws057-launch e2e818135 (WS-057 + WS-090), ref-wizard-1 419c16c0d (one ref block in the build, editable figures, the garage blueprint view), PHYSICS-AUDIT 6d624d1ec. Conflicts: built files and HANDOVER only (built re-made, HANDOVER union).
+- BATTERY (13 chunks of 30, one then two at a time under 85 C, ae0ea13a9): red_diff by check name vs L40P / L40N, now counting THROWN gates too (their table row "X FAIL n s" - a crashing gate prints no "GATE X: FAIL" line; 8 such gates were master's own since L40M: DERIVED FREIGHT GROUNDQUERY JOINPARITY LIFE LIVERYSET PATCHBOUNDS SCENERYLIGHTS). NEW: two, both fixed in the train:
+  - CARDS S1: ref-wizard-1's #bpvMsg (the blueprint view's message, editor.css) was centred (top 50 % + left 50 %). Now under the view's bar (top 120px, centred across only); GATE CARDS PASS.
+  - MEDIA: index.html 6.54 MiB gzipped vs 6.5 (+120.6 KB raw over 6d624d1e, most of it ref-wizard-1). WIRE_BUDGET_MIB 6.5 -> 7.0 with its reason in _media_check.js (the user 14 Oct: no page-size work, raise the budget and say so); GATE MEDIA PASS.
+  - Everything else red is master's own (MASTER-GREEN owns the standing reds).

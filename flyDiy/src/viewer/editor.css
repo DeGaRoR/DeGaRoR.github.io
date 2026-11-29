@@ -2407,7 +2407,7 @@ body.shot #gmPanel, body.shot #gmMenu { display:none !important; }
 #bpvBar .bpvOp { width:80px; accent-color:var(--ed-acc); }
 #bpvBar .bpvNudge { display:flex; gap:2px; }
 #bpvRead { position:absolute; left:12px; bottom:12px; font:400 11px/1.4 'IBM Plex Sans'; color:var(--ed-dim); pointer-events:none; }
-#bpvMsg { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); max-width:420px; padding:10px 14px;
+#bpvMsg { position:absolute; left:50%; top:120px; transform:translateX(-50%); max-width:420px; padding:10px 14px;
   background:var(--ed-plate); border:1px solid var(--ed-border); border-radius:8px; font:400 12px/1.5 'IBM Plex Sans';
   color:var(--ed-ink); text-align:center; pointer-events:none; }
 #bpvMsg[hidden] { display:none; }
