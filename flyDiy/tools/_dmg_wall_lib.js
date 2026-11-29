@@ -92,7 +92,10 @@ function snapshotOf(file, opts) {
   const rest = new Float64Array(N.length * 3); N.forEach((nd, i) => toVis(nd.p, rest, i * 3));
   const groups = Object.keys(snap.groups).map(key => { const g = snap.groups[key], m = snap.mats[key] || {};
     return { key, sec: m.sec || null, inside: !!m.inside, pos: Float32Array.from(g.pos), idx: Uint32Array.from(g.idx), nv: g.pos.length / 3, nrm: g.nrm ? Float32Array.from(g.nrm) : null }; });
-  return { snap, spec, spec0, def, groups, rest, o, X, Y, org, Mi, toVis, ms: Date.now() - t0, errors: W.CAGE_JOIN.errors(), sceneErrors: r.errors };
+  // (WS-105, GATE LIVERYFRAME: the sheet as the join read it - its vertices x FS are the MOUNT-LOCAL points the editor's
+  // livery frame reads; `sheetF` the faces the snapshot drew)
+  return { snap, spec, spec0, def, groups, rest, o, X, Y, org, Mi, toVis, ms: Date.now() - t0, errors: W.CAGE_JOIN.errors(), sceneErrors: r.errors,
+           sheetV: sd.V, sheetF: sd.F, FS: r.FS };
 }
 // the 3x3 inverse of the pose's oblique basis (columns X, Y, X x Y) - app.js brkCage's inv3, verbatim in its algebra
 function inv3(X, Y) {

@@ -688,6 +688,7 @@ const GATES = [
   // back) — B's finish, every section's material and the marking block equal
   // a clean load of B; the pool key covers every dial
   { id: 'LIVERY', file: '_livery_check.js', tier: 'core' },
+  { id: 'LIVERYFRAME', file: '_livery_frame_check.js', tier: 'core' },   // WS-105: the garage's and the flown livery frame are one (the Chinook, the Carbon Cub, the Petrel)
   // LIVERY-MANAGER (the user 13 Nov): a plane's saved liveries - the cert key blind to them and seeing the paint job, a swap
   // never moving the airframe or its masses, the library's operations, the envelope latent. ~10 s
   { id: 'LIVERYSET', file: '_liveryset_check.js', argv: ['--selftest'], tier: 'core', wall: 30 },
