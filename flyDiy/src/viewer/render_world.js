@@ -3327,7 +3327,10 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       //  is the old way; the node page (flydiy-node) keeps it off. No picture changes: big uploads 28 -> 0 in the journey)
       const FSLOT = (() => { if (typeof location === 'undefined' || !THREE.GLBufferAttribute) return null;
         { const S = location.search || '', real = typeof window !== 'undefined' && window.FLYDIY_REAL_PAGE === true;   // (the page says so - app.js: no device test here, GATE GFX's rule)
-          if (!/[?&]farslots=1(?:&|$)/.test(S)) return null; }   // (26 Nov: OFF by default again - the far mountains drawn TRANSPARENT on the user's L40N, the re-cut's missing nodes; ?farslots=1 to measure)
+          if (!(/[?&]farslots=1(?:&|$)/.test(S) || (real && !/[?&]farslots=0(?:&|$)/.test(S)))) return null; }
+        // (26 Nov it was turned OFF: the far mountains drawn TRANSPARENT on the user's L40N. 29 Nov, the cause, fixed in slotAlloc: a
+        //  row that GREW copied only its live slots' indices, so the slots between the old row's live count and its capacity kept
+        //  zero indices in the new row - the patches later written there were never drawn, holes in the far ground. ON again)
         const gl = renderer && renderer.getContext ? renderer.getContext() : null;
         return gl && gl.copyBufferSubData && gl.COPY_WRITE_BUFFER ? gl : null; })();
       FARLOD.slots = FSLOT ? { on: true, sentKB: 0, grows: 0, moved: 0, writes: 0 } : { on: false };
@@ -3339,7 +3342,10 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           return b; };
         const S = { cap, n: live, fids: from ? from.fids.slice(0, live) : [], at: from ? new Map(from.at) : new Map(),
                     pos: mk(NV * 12, from && from.pos), nor: mk(NV * 12, from && from.nor), uv: mk(NV * 8, from && from.uv), idx: mk(TPL.length * 4, from && from.idx) };
-        const c0 = from ? from.cap : 0, idx = new Uint32Array((cap - c0) * TPL.length);   // the new slots' indices (the old ones were copied)
+        // the indices of every slot past the LIVE ones (29 Nov, the transparent mountains: from.cap here left the slots between the old
+        // row's live count and its capacity with zero indices - the copy above takes only the live part - so a patch written there later
+        // was never drawn)
+        const c0 = live, idx = new Uint32Array((cap - c0) * TPL.length);
         for (let i = c0, o = 0; i < cap; i++) { const b = i * NV; for (let k = 0; k < TPL.length; k++) idx[o++] = TPL[k] + b; }
         gl.bindBuffer(T, S.idx); gl.bufferSubData(T, c0 * TPL.length * 4, idx); gl.bindBuffer(T, null);
         const geo = S.geo = new THREE.BufferGeometry();
