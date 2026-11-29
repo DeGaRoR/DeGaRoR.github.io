@@ -1296,10 +1296,16 @@
   // includes them. Light counts key every lit program. Dress each compile task
   // exactly like the cube draw, then restore before yielding to another task.
   const probePadPool = { point: [], spot: [] };
+  // THE AIRCRAFT'S LIGHT STAND-INS (craftLightsGuess, syncLightLayout): one group, held here so the cube's dress (below, it can
+  // run at boot) can set it aside - the cube excludes the subjects and their lights, so it must not see their stand-ins either
+  const LSI = { g: null, m: null, n: 0, sig: null };
   function probeLightPadding(subjects) {
     const enabled = typeof window !== 'undefined' && (window.FLYDIY_PROBE_PAD === true ||
       (window.FLYDIY_PROBE_PAD !== false && /[?&]probepad=1(&|$)/.test(location.search)));
-    if (!enabled || craftInProbe || !hangarScene) return () => {};
+    const aside = !!(LSI.g && hangarScene && LSI.g.parent === hangarScene);
+    if (aside) hangarScene.remove(LSI.g);
+    const back = () => { if (aside && LSI.g && !LSI.g.parent) hangarScene.add(LSI.g); };
+    if (!enabled || craftInProbe || !hangarScene) return back;
     const count = { point: 0, spot: 0 }, seen = new Set();
     for (const subject of subjects) {
       if (!subject || !subject.traverseVisible) continue;
@@ -1321,7 +1327,7 @@
       }
       hangarScene.add(light); added.push(light);
     }
-    return () => { for (const light of added) hangarScene.remove(light); };
+    return () => { for (const light of added) hangarScene.remove(light); back(); };
   }
   function probeCompileDress(fn) {
     const subjects = [craft, edSit, refSit, bpSit], was = subjects.map(o => o && o.visible);
@@ -16865,20 +16871,46 @@
     return p + ',' + sp;
   }
   function craftLightsKeep() { const sg = craftLightSig(); if (sg) try { localStorage.setItem(CRAFT_LIGHTS, sg); } catch (e) {} }
-  let lightStandIns = null;
-  function craftLightsGuess(fn) {
-    const sg = craftLightSig();
-    if (sg && sg !== '0,0') return fn();   // (no model yet at the town step: the one loading builds it at 'spec')
-    let want = '2,1'; try { want = localStorage.getItem(CRAFT_LIGHTS) || want; } catch (e) {}
-    if (!lightStandIns || lightStandIns.userData.sig !== want) {
+  function craftLightsWant() { let want = '2,1'; try { want = localStorage.getItem(CRAFT_LIGHTS) || want; } catch (e) {} return want; }
+  function lightStandIns(want) {
+    if (!LSI.g || LSI.g.userData.sig !== want) {
+      if (LSI.g && LSI.g.parent) LSI.g.parent.remove(LSI.g);
       const [np, ns] = want.split(',').map(Number), g = new THREE.Group();
       for (let i = 0; i < (np || 0); i++) g.add(new THREE.PointLight(0xffffff, 0, 2, 1.6));  // pre-ok: intensity 0: a compile stand-in
       for (let i = 0; i < (ns || 0); i++) { const L = new THREE.SpotLight(0xffffff, 0, 120, 0.42, 0.5, 1.2); g.add(L); g.add(L.target); }  // pre-ok: intensity 0: a compile stand-in
-      g.userData.sig = want; g.name = 'craftLightStandIns'; lightStandIns = g;
+      g.userData.sig = want; g.name = 'craftLightStandIns'; LSI.g = g;
     }
-    if (!lightStandIns.children.length) return fn();
-    scene.add(lightStandIns);
-    try { return fn(); } finally { scene.remove(lightStandIns); }
+    return LSI.g;
+  }
+  function craftLightsGuess(fn) {
+    const sg = craftLightSig();
+    if (sg && sg !== '0,0') return fn();   // (no model yet at the town step: the one loading builds it at 'spec')
+    const g = lightStandIns(craftLightsWant());
+    if (!g.children.length) return fn();
+    const was = g.parent; scene.add(g);
+    try { return fn(); } finally { scene.remove(g); if (was) was.add(g); }
+  }
+  // ONE LIGHT LAYOUT PER SCENE IN THE FRAMES TOO (29 Nov, the user's shader lever 2: "do"): the key state of a cold load (the
+  // program recorder's `ks`) showed every lit material of the shed linked TWICE - once before the aircraft was in it (1 point,
+  // 5 spots: 115 programs), once with the aircraft's own 2 point + 1 spot (95) - and the world's the same (13). The compile tasks
+  // already wore the stand-ins above; the FRAMES did not. Before each frame, the scene about to be drawn wears the same stand-ins
+  // (intensity 0, no shadow: no light, only the key) whenever the aircraft's lights are not drawn in it, so a lit material is keyed
+  // once per scene. ?lightlayout=0 the old way
+  const LIGHT_LAYOUT = !/[?&]lightlayout=0(?:&|$)/.test(typeof location !== 'undefined' ? location.search : '');
+  function craftLightsDrawnIn(S) {
+    if (!model || !model.grp) return false;
+    for (let o = model.grp; o; o = o.parent) { if (o.visible === false) return false; if (o === S) return true; }
+    return false;
+  }
+  function syncLightLayout(S) {
+    if (!LIGHT_LAYOUT || !S) return;
+    // (the model's signature walks its graph: once per model, and again every 120 frames - setupLights adds the lamps' lights
+    //  after the model is made)
+    if (LSI.m !== model || ++LSI.n >= 120) { LSI.m = model; LSI.n = 0; LSI.sig = craftLightSig(); }
+    const sg = LSI.sig, has = sg && sg !== '0,0';
+    if (has && craftLightsDrawnIn(S)) { if (LSI.g && LSI.g.parent === S) S.remove(LSI.g); return; }
+    const g = lightStandIns(has ? sg : craftLightsWant());
+    if (g.children.length && g.parent !== S) S.add(g);
   }
   // the shed as the roll-out shot draws it, for one synchronous call: the craft in the shed (a world compile may hold it
   // in the world scene - it goes back there), model.grp shown (its nav / landing / taxi lights: three counts only the
@@ -23220,6 +23252,7 @@
     if (inShed) hoTreesTick();   // HANGAR-OUTDOORS: the room's tree cards, once the world's sheets are baked   // G3630 (HANGAR-VIEW): a face a frame when a new view is wanted
     const shedSh = inShed && !studioOn && window.SHED_SHADOW ? SHED_SHADOW.pre(renderer, garageScene(), camera, hangar) : false;
     if ((!inGarage || studioOn) && window.SHED_SHADOW && SHED_SHADOW.held()) SHED_SHADOW.release();   // (G3726: no shed in the studio)
+    syncLightLayout(inGarage && !introAt ? garageScene() : scene);   // (lever 2: one light layout per scene)
     if (aa) framePresented = aa.render(inGarage && !introAt ? garageScene() : scene, camera) !== 'held';
     else renderer.render(inGarage && !introAt ? garageScene() : scene, camera);
     // PERF-LEAD (23 Nov, ROWS 14 / 15): THE TIME THE SCREEN SHOWED NO NEW PICTURE. A held frame costs its 100-230 ms in the
@@ -24078,6 +24111,7 @@
     shedCompileStarted = true;   // G1999b: from here a new light set preps (GARAGE_LIGHTS_PREP)
     const done = () => { envDeferred = false; if (envDirty || !envPM) { envDirty = false; bakeHangarEnv(); } if (hangar && hangar.bakeGroundShadow) hangar.bakeGroundShadow(renderer, hangarScene); };
     if (inGarage) shedDayTick();   // C0c: the day first - the passes compile what first light draws, the bake shoots it once
+    if (inGarage) syncLightLayout(garageScene());   // (lever 2, 29 Nov: the shed compiles with the light layout its frames draw)
     if (typeof renderer.compileAsync !== 'function' || !hangar) { done(); return; }
     // A PLACEHOLDER ENVIRONMENT FIRST: a program's key says whether the scene
     // has an environment map (and its size), so a room compiled without one
