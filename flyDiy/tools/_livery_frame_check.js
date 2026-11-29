@@ -75,6 +75,8 @@ for (const [name, file] of CARDS) {
 const APP = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'app.js'), 'utf8');
 check(/LIV_CM\.set\(\.\.\.model\.data\.cageM\);\s*\n\s*LIV_R\.copy\(model\.grp\.matrixWorld\)\.multiply\(LIV_CM\);\s*\n\s*window\.AEROSKIN\.aeroSetCraft\(THREE, LIV_R, \{ lateral: 'x', along: 'z', up: 'y', aft: true \}\);/.test(APP),
   'F2 app.js roots the cage visual\'s livery frame at model.grp x cageM, with the cage\'s axes (the garage\'s frame)');
+check(/try \{ cageHid = !!\(edSit && edSit\.visible === false\); \} catch \(e\) \{\}/.test(APP) && /const mnt = \(showCage && !cageHid && window\.CAGE_JOIN && window\.CAGE_JOIN\.mount\)/.test(APP),
+  'F2 ...and the cage mount\'s frame only while the CAGE is drawn: the flown model shown in the shed (craftInShed: the take-off portraits, the heroes) reads its own');
 console.log(`LIVERYFRAME: ${nOk} ok, ${fails.length} failed`);
 console.log('GATE LIVERYFRAME: ' + (fails.length ? 'FAIL' : 'PASS'));
 process.exit(fails.length ? 1 : 0);

@@ -5158,7 +5158,12 @@
     // payload cage -> model as x aft, y up, z left), so this is a change of
     // ROOT and nothing else — which is why the flight branch is untouched.
     if (window.AEROSKIN && window.AEROSKIN.aeroSetCraft) {
-      const mnt = (showCage && window.CAGE_JOIN && window.CAGE_JOIN.mount)
+      // WS-105: THE MOUNT ONLY WHILE THE CAGE IS WHAT IS DRAWN. craftInShed (the take-off portraits, the heroes) hides the
+      // cage (edSit) and shows the flown model with showCage still set - the flown model's livery was then read in the
+      // cage mount's frame, off by however far the take-off pose stood from it (the 29 Nov stills: the Chinook's black
+      // band larger under the glazing in every --takeoff shot, master and fix alike)
+      let cageHid = false; try { cageHid = !!(edSit && edSit.visible === false); } catch (e) {}   // (edSit is declared below: a boot-time pose must not throw)
+      const mnt = (showCage && !cageHid && window.CAGE_JOIN && window.CAGE_JOIN.mount)
         ? window.CAGE_JOIN.mount() : null;
       if (mnt) {
         mnt.updateWorldMatrix(true, false);
