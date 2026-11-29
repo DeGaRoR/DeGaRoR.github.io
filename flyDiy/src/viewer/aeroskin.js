@@ -5342,7 +5342,12 @@ const AERO_FINISH_MERGE = (() => { try { return typeof location !== 'undefined' 
       rubberGrip: 'rubber' }
   : null;
 function aeroMaterial(THREE, o) {
-  if (AERO_FINISH_MERGE && AERO_FINISH_MERGE[o.finish]) o = Object.assign({}, o, { finish: AERO_FINISH_MERGE[o.finish] });
+  // (a section with no colour of its own keeps its OLD finish's colour - the 29 Nov stills: the C172's dark leather coaming came
+  //  out brown as the merged leather; only the surface follows the target)
+  if (AERO_FINISH_MERGE && AERO_FINISH_MERGE[o.finish]) {
+    const src = AERO_FINISH[o.finish];
+    o = Object.assign({}, o, { finish: AERO_FINISH_MERGE[o.finish] }, (o.tint == null && o.tintLin == null && src) ? { tint: src.base } : {});
+  }
   // fieldM IS PART OF THE KEY, and leaving it out was a real bug: the cage
   // and the tail build in cage units and hand over CAGE_UNIT x planeScale,
   // while the wing and the flown payload are already metric and hand over 1.
