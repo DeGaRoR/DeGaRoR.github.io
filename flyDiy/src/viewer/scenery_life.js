@@ -676,7 +676,7 @@ function make(THREE, host) {
       group(rnd, wp[0], wp[1], rnd() < 0.35 ? 2 : 1, true);
     }
   }
-  const CARS = [];
+  let CARS = [], CARS_P = CARS;   // (LIFESTEPS: CARS the stand's own, CARS_P the published - the same once a stand is done)
   let CARS_REV = 0;   // (G3543: the host's vehicle prints re-list the parked cars when it moves)
 
   // THE APRONS: the edge's clutter (drums, jerrycans, tyres, cones), people round the parked aeroplanes
@@ -729,7 +729,7 @@ function make(THREE, host) {
   // THE MASTS: one by each settlement (a zone of houses), on the highest free ground 150-500 m out; one by each
   // aerodrome, 60-140 m from its site, clear of the runway's funnel (150 m either side of the centreline, 600 m
   // past the ends)
-  const MASTS = [];
+  let MASTS = [], MASTS_P = MASTS;   // (LIFESTEPS: MASTS the stand's own, MASTS_P the published - beacons, obstacles, masts())
   function mastAt(rnd, x, z, h, kind) {
     const k = procKind('mast', 'antennas', 6000, { shadowTo: 400 }), sh = procKind('shelter', 'antennas', 900, { shadowTo: 150 });
     const s = h / 30;
@@ -750,7 +750,9 @@ function make(THREE, host) {
     for (const r of runways) if (PG.inPoly(PG.runwayBox(r, 150), lx, lz)) return false;
     return true;
   }
-  function mastLife(seedM, zones, runways, plots, sites) {
+  // (LIFESTEPS: a generator - it yields after every candidate spot, the stand's driver checks its clock there; drained
+  // whole it is the loop it was. No law's state is swapped across a yield: cfg and PAVE_SKIP are untouched here)
+  function* mastLife(seedM, zones, runways, plots, sites) {
     const S = streams(seedM);   // one stream a field and a settlement: switching one off moves no other mast
     let rnd;
     if (cfg.antennas <= 0) return;
@@ -763,9 +765,11 @@ function make(THREE, host) {
       if (rnd() > Math.min(1, 0.9 * here.antennas)) continue;
       for (let i = 0; i < 60; i++) {
         const a = rnd() * 6.283, r = 70 + rnd() * 90, lx = st.x + Math.cos(a) * r, lz = st.z + Math.sin(a) * r, wp = F.toWorld(lx, lz);
-        if (!freeForMast(lx, lz, runways, 'field') || !clearAround(wp[0], wp[1], 7) || host.heightAt(wp[0], wp[1]) < wet(wp[0], wp[1]) + 2) continue;
+        const ok = freeForMast(lx, lz, runways, 'field') && clearAround(wp[0], wp[1], 7) && !(host.heightAt(wp[0], wp[1]) < wet(wp[0], wp[1]) + 2);
+        if (!ok) { yield; continue; }
         mastAt(rnd, wp[0], wp[1], 18 + rnd() * 8, 'field'); break;
       }
+      yield;
     }
     for (const zn of zones) {
       rnd = S('zone:' + zn.id);
@@ -775,8 +779,9 @@ function make(THREE, host) {
       let best = null, bh = -Infinity;
       for (let i = 0; i < 40; i++) {
         const a = rnd() * 6.283, r = 150 + rnd() * 350, lx = c[0] + Math.cos(a) * r, lz = c[1] + Math.sin(a) * r, wp = F.toWorld(lx, lz), gy = host.heightAt(wp[0], wp[1]);
-        if (!isFinite(gy) || gy < wet(wp[0], wp[1]) + 3 || !freeForMast(lx, lz, runways, 'settlement') || nearPlot(lx, lz) || !clearAround(wp[0], wp[1], 7)) continue;
+        if (!isFinite(gy) || gy < wet(wp[0], wp[1]) + 3 || !freeForMast(lx, lz, runways, 'settlement') || nearPlot(lx, lz) || !clearAround(wp[0], wp[1], 7)) { yield; continue; }
         if (gy > bh) { bh = gy; best = wp; }
+        yield;
       }
       if (best) mastAt(rnd, best[0], best[1], 26 + rnd() * 14, 'settlement');
     }
@@ -793,12 +798,28 @@ function make(THREE, host) {
   // houses in the same order give the same items (GATE LIFE).
   let BASE = { list: [], occ: [] }, PARTS = new Map(), PEND = [], SEED = 0, ADD = false, ADDED = false;
   const LIFE_SLICE_MS = 4;   // a frame's share of the houses' parts (a house over it finishes; the next waits a frame)
+  // LIFESTEPS (29 Nov, ?lifesteps=1, OFF by default): THE STAND IN STEPS. place() stood the base and every house in one
+  // call - 130-390 ms on the user's box, a hitch in flight and behind the garage (PERF-WORLDBUILD-HANDOVER 5, 0b). The
+  // stand is now ONE generator, placeSteps(), yielding between its units: the set-up, a road, an apron, a parked
+  // aeroplane's people, a mast's candidate spot, a house, the pack. Drained in one call (place(), the default and
+  // standNow) it is the stand it was; behind the switch tick() runs it a few ms a frame (LIFE_SLICE_MS, and never past a
+  // loading slice's clock). The same code in the same order: the same items, masts and cars (GATE LIFE 2d). A yield never
+  // falls inside withLife / roadLife / apronLife / standHouse (they swap cfg, PAVE_SKIP, LIST): those units are whole.
+  // What is drawn, the obstacles, the beacons and the parked cars stay the last stand's until the new one is packed (the
+  // stand builds MASTS and CARS, MASTS_P / CARS_P are published at the end); a set() or dirty() meanwhile drops it.
+  const LIFE_STEPS = (() => { try { return typeof location !== 'undefined' && /[?&]lifesteps=1(?:&|$)/.test(location.search || ''); } catch (e) { return false; } })();
+  let STEPS = LIFE_STEPS, STEP = null, STEP_MS = null;   // STEP: { g, ms, n, max, frames } - a stand under way; STEP_MS: a frame's share (null = LIFE_SLICE_MS; GATE LIFE 2d: 0, a step a tick)
   function place() {
     const t0 = performance.now();
+    const g = placeSteps();
+    while (!g.next().done);
+    stats.placeMs = performance.now() - t0;
+    if (stats.placeMs > (stats.standLongest || 0)) stats.standLongest = stats.placeMs;   // (LIFESTEPS: the longest call the stand held, whole or a tick's steps)
+  }
+  function* placeSteps() {
     stats.stands++;
-    LIST = []; OCCG = new Map(); CARS.length = 0; CARS_REV++; MASTS.length = 0; PARTS = new Map(); PEND.length = 0; ADD = false; ADDED = false; CUR_OCC = null;
-    dropObstacles();
-    if (!cfg.on) { BASE = { list: [], occ: [] }; packAll(); stats.placeMs = performance.now() - t0; return; }
+    LIST = []; OCCG = new Map(); CARS = []; CARS_REV++; MASTS = []; PARTS = new Map(); PEND.length = 0; ADD = false; ADDED = false; CUR_OCC = null;
+    if (!cfg.on) { dropObstacles(); BASE = { list: [], occ: [] }; MASTS_P = MASTS; CARS_P = CARS; packAll(); return; }
     if (!KIT) KIT = buildKit(T);
     const rec = host.record() || {}, seed = PG.hash32((rec.seed | 0) + 1, (cfg.seed | 0) * 7919 + 17);
     SEED = seed;
@@ -824,18 +845,45 @@ function make(THREE, host) {
     for (const it of ((host.items && host.items()) || [])) { const f = it && it.foot && it.foot.length > 2 ? PG.polyCentroid(it.foot) : it && isFinite(it.x) ? [it.x, it.z] : null; if (f) BUILT.push(F.toWorld(f[0], f[1])); }
     for (const ob of objs) BUILT.push([ob.x, ob.z]);
     const sites = [];
-    for (const rd of ROADS) { const re = entryOf('roads', rd.id); try { withLife([re && re.life], () => roadLife(rd, PG.hash32(seed, PG.fnv('r:' + rd.id)), zones, plots)); } catch (e) { console.warn('life: road', rd.id, e && e.message); } }
-    for (const [i, ap] of (host.aprons() || []).entries()) { try { apronLife(ap, PG.mulberry32(PG.hash32(seed, PG.fnv('a:' + i))), craft); } catch (e) { console.warn('life: apron', e && e.message); } }
-    for (const [i, c] of craft.entries()) craftLife(c, PG.mulberry32(PG.hash32(seed, PG.fnv('c:' + i))));
+    yield;
+    // (LIFESTEPS: a road, an apron, a parked aeroplane a step; LIST and CUR_OCC are the base's across the yields - nothing
+    // else stands while a stand is under way: tick runs no house part then)
+    for (const rd of ROADS) { const re = entryOf('roads', rd.id); try { withLife([re && re.life], () => roadLife(rd, PG.hash32(seed, PG.fnv('r:' + rd.id)), zones, plots)); } catch (e) { console.warn('life: road', rd.id, e && e.message); } yield; }
+    for (const [i, ap] of (host.aprons() || []).entries()) { try { apronLife(ap, PG.mulberry32(PG.hash32(seed, PG.fnv('a:' + i))), craft); } catch (e) { console.warn('life: apron', e && e.message); } yield; }
+    for (const [i, c] of craft.entries()) { craftLife(c, PG.mulberry32(PG.hash32(seed, PG.fnv('c:' + i)))); yield; }
     for (const s of (host.sites() || [])) sites.push(s);
-    try { mastLife(PG.hash32(seed, 0x6d617374), zones, runways, plots, sites); } catch (e) { console.warn('life: masts', e && e.message); }
+    try { yield* mastLife(PG.hash32(seed, 0x6d617374), zones, runways, plots, sites); } catch (e) { console.warn('life: masts', e && e.message); }
     BASE = { list: LIST, occ: CUR_OCC }; LIST = []; CUR_OCC = null;
-    // THE HOUSES, a part each
+    yield;
+    // THE HOUSES, a part each (LIFESTEPS: the houses as they are when the base is done - one that lands later comes by
+    // built(), as it would after a whole stand)
     const houses = host.houses();
-    if (houses) for (const [id, h] of houses) standHouse(id, h);
+    if (houses) for (const [id, h] of Array.from(houses)) { standHouse(id, h); yield; }
+    // the stand published: the masts and the cars, the obstacles swapped, the cells packed
+    MASTS_P = MASTS; CARS_P = CARS; CARS_REV++;
+    dropObstacles();
     packAll();
     addObstacles();
-    stats.placeMs = performance.now() - t0;
+  }
+  // a stepped stand, a slice a frame: steps while the frame's LIFE_SLICE_MS (and a loading slice's clock) last - the
+  // first always runs; done, the beacons and the traffic as after a whole stand
+  function stepOn(SL) {
+    const t0 = performance.now();
+    let done = false;
+    STEP.frames++;
+    try {
+      do {
+        const s0 = performance.now();
+        done = !!STEP.g.next().done;
+        const d = performance.now() - s0; STEP.ms += d; STEP.n++; if (d > STEP.max) STEP.max = d;
+      } while (!done && performance.now() - t0 < (STEP_MS != null ? STEP_MS : LIFE_SLICE_MS) && !(SL && performance.now() >= SL.until));
+    } catch (e) { console.warn('life: stand', e); done = true; }
+    const dt = performance.now() - t0; if (dt > (stats.standLongest || 0)) stats.standLongest = dt;
+    if (!done) return;
+    stats.placeMs = STEP.ms; stats.placeSteps = STEP.n; stats.placeStepMax = STEP.max; stats.placeFrames = STEP.frames;
+    STEP = null;
+    beaconSync();
+    if (host.onTraffic) host.onTraffic();
   }
   // one house's part: its own items and its own ground, over what stands already
   function standHouse(id, h) {
@@ -908,8 +956,8 @@ function make(THREE, host) {
   function addObstacles() {
     const R = host.obstacles && host.obstacles(); if (!R || typeof OBSTACLES === 'undefined') return;
     try {
-      for (const m of MASTS) lastObst.push(R.add({ x: m.x, z: m.z, yaw: 0, y0: m.y, shape: OBSTACLES.box(2.6, 2.6, m.h + 2, 0.5), tag: 'mast' }));
-      for (const c of CARS) lastObst.push(R.add({ x: c.x, z: c.z, yaw: c.yaw, y0: host.heightAt(c.x, c.z), shape: OBSTACLES.box(c.L, c.W, c.H, 0.5), tag: 'car' }));
+      for (const m of MASTS_P) lastObst.push(R.add({ x: m.x, z: m.z, yaw: 0, y0: m.y, shape: OBSTACLES.box(2.6, 2.6, m.h + 2, 0.5), tag: 'mast' }));
+      for (const c of CARS_P) lastObst.push(R.add({ x: c.x, z: c.z, yaw: c.yaw, y0: host.heightAt(c.x, c.z), shape: OBSTACLES.box(c.L, c.W, c.H, 0.5), tag: 'car' }));
     } catch (e) { console.warn('life: obstacles', e && e.message); }
   }
   function dropObstacles() { const R = host.obstacles && host.obstacles(); if (R) for (const id of lastObst) if (id) R.remove(id); lastObst = []; }
@@ -1049,11 +1097,11 @@ function make(THREE, host) {
   let beacon = null;
   function beaconSync() {
     if (beacon) { root.remove(beacon); beacon.geometry.dispose(); beacon.material.dispose(); beacon = null; }
-    if (!MASTS.length) return;
+    if (!MASTS_P.length) return;
     const g = new T.SphereGeometry(0.18, 8, 6), m = new T.MeshStandardMaterial({ userData: { progOwner: 'town / life / mast beacon' }, color: 0x300000, emissive: 0xff1a0a, emissiveIntensity: 1 });  // pre-ok: tick drives it x P
-    beacon = new T.InstancedMesh(g, m, MASTS.length);
+    beacon = new T.InstancedMesh(g, m, MASTS_P.length);
     const M4 = new T.Matrix4();
-    MASTS.forEach((q, i) => { M4.makeTranslation(q.x, q.y + q.h + 0.25, q.z); beacon.setMatrixAt(i, M4); });
+    MASTS_P.forEach((q, i) => { M4.makeTranslation(q.x, q.y + q.h + 0.25, q.z); beacon.setMatrixAt(i, M4); });
     beacon.castShadow = false; beacon.frustumCulled = false; beacon.name = 'life:beacons'; root.add(beacon);
   }
 
@@ -1062,11 +1110,16 @@ function make(THREE, host) {
     frame++;
     // (G1075: not in a loading settle slice already spent - app.js worldAtRest's FLYDIY_SLICE; the stand waits a call)
     const SL = typeof window !== 'undefined' && window.FLYDIY_SLICE;
-    if (owed && performance.now() >= owedAt && !(host.queued && host.queued() > 0) && !(SL && performance.now() >= SL.until)) {
+    if (STEP && owed) STEP = null;   // (LIFESTEPS: a newer stand owed - set() or dirty() - drops the one under way: nothing of it was published)
+    if (STEP) { if (!(SL && performance.now() >= SL.until)) stepOn(SL); }
+    else if (owed && performance.now() >= owedAt && !(host.queued && host.queued() > 0) && !(SL && performance.now() >= SL.until)) {
       owed = false;
-      try { place(); } catch (e) { console.warn('life: stand', e); }
-      beaconSync();
-      if (host.onTraffic) host.onTraffic();
+      if (STEPS) { STEP = { g: placeSteps(), ms: 0, n: 0, max: 0, frames: 0 }; stepOn(SL); }
+      else {
+        try { place(); } catch (e) { console.warn('life: stand', e); }
+        beaconSync();
+        if (host.onTraffic) host.onTraffic();
+      }
     } else if (!owed && (ADD || PEND.length || ADDED)) { try { standAdded(SL); } catch (e) { console.warn('life: stand a house', e); } }   // (TOWN-200: a part a house)
     const eye = host.eye && host.eye();
     if (!eye) return;
@@ -1087,7 +1140,7 @@ function make(THREE, host) {
     if (JSON.stringify(cfg) === was) return;
     owed = true; owedAt = performance.now() + 150;   // a slider's drag re-stands once it pauses
   }
-  function dirty() { owed = true; owedAt = performance.now() + 300; }
+  function dirty(ms) { owed = true; owedAt = performance.now() + (ms >= 0 ? ms : 300); }   // (ms: GATE LIFE 2d's stand at once)
   // houses landed (or were taken down): stand their parts only - the base stands (TOWN-200; a full stand owed covers them)
   function built() { if (!owed) ADD = true; }
   // TRAFFIC on a road the record left without: vehicles a km (taxiways, tracks and the short stubs excluded)
@@ -1099,6 +1152,7 @@ function make(THREE, host) {
     return 0.8 * rl.traffic;
   }
   function dispose() {
+    STEP = null;
     dropObstacles();
     for (const b of BATCH.values()) if (b.mesh) { root.remove(b.mesh); b.mesh.dispose(); }
     BATCH.clear();
@@ -1116,11 +1170,16 @@ function make(THREE, host) {
     return out;
   }
   // the stand NOW (the gate, a script): what tick does once the build queue is empty
-  function standNow() { owed = false; place(); beaconSync(); return stats.items; }
-  return { root, stats, set, dirty, built, tick, standNow, owedN: () => (owed ? 1 : 0) + PEND.length + (ADD || ADDED ? 1 : 0), draw: e => draw(e), trafficOf, dispose, items,   // (owedN, PERF-WORLDBUILD: the stand and the parts still owed - the settle gate's ledger) get cfg() { return Object.assign({}, cfg); }, masts: () => MASTS.slice(),
+  function standNow() { STEP = null; owed = false; place(); beaconSync(); return stats.items; }
+  // (owedN, PERF-WORLDBUILD: the stand and the parts still owed - the settle gate's ledger; a stepped stand under way is one.
+  //  LIFESTEPS: the comment had swallowed `get cfg` and `masts` - GATE LIFE's L.masts() - they are exports again)
+  return { root, stats, set, dirty, built, tick, standNow, owedN: () => (owed ? 1 : 0) + (STEP ? 1 : 0) + PEND.length + (ADD || ADDED ? 1 : 0), draw: e => draw(e), trafficOf, dispose, items,
+    get cfg() { return Object.assign({}, cfg); }, masts: () => MASTS_P.slice(),
+    // LIFESTEPS: the stand in steps on or off (the URL's ?lifesteps=1 at make; GATE LIFE 2d both ways), a stand under way
+    steps: (on, ms) => { if (on !== undefined) { STEPS = !!on; STEP_MS = ms >= 0 ? ms : null; if (!STEPS && STEP) { STEP = null; owed = true; } } return STEPS; }, stepping: () => !!STEP,
     // G3543 (VEHICLE PRINTS): the parked cars (world x, z, yaw, L, W), their revision, and how far they are drawn (the cars' cut
     // times the record's dist and the tier) - render_premises lays a soft dark rectangle under each within that reach
-    cars: () => CARS, carsRev: () => CARS_REV, carReach: () => CUT.cars * reach(), kinds: () => KINDS.map(k => ({ id: k.id, cat: k.cat, levels: k.levels.map(l => (l.prop || l.proc) + '<' + l.to) })), redraw: () => { dirtyDraw = true; } };
+    cars: () => CARS_P, carsRev: () => CARS_REV, carReach: () => CUT.cars * reach(), kinds: () => KINDS.map(k => ({ id: k.id, cat: k.cat, levels: k.levels.map(l => (l.prop || l.proc) + '<' + l.to) })), redraw: () => { dirtyDraw = true; } };
 }
 
 window.SCENERY_LIFE = { make, DEF, CATS, CUT, TIER_DIST, buildKit, QUIET, mergeLife };

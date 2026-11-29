@@ -319974,3 +319974,22 @@ hands' runner; no in-game GPU run of the LS4's launches this round.
   - CARDS S1: ref-wizard-1's #bpvMsg (the blueprint view's message, editor.css) was centred (top 50 % + left 50 %). Now under the view's bar (top 120px, centred across only); GATE CARDS PASS.
   - MEDIA: index.html 6.54 MiB gzipped vs 6.5 (+120.6 KB raw over 6d624d1e, most of it ref-wizard-1). WIRE_BUDGET_MIB 6.5 -> 7.0 with its reason in _media_check.js (the user 14 Oct: no page-size work, raise the budget and say so); GATE MEDIA PASS.
   - Everything else red is master's own (MASTER-GREEN owns the standing reds).
+
+## LIFESTEPS (Sun 29 Nov 2026) - the life's stand in steps, behind ?lifesteps=1 (OFF by default)
+- What: PERF-WORLDBUILD-HANDOVER 5 0b, unit (a). scenery_life.js place() stood the life's whole base and every house in one
+  call (130-390 ms on the user's box, a hitch in flight and behind the garage). The stand is now ONE generator,
+  placeSteps(), yielding between its units: the set-up, a road, an apron, a parked aeroplane's people, every candidate spot
+  of a mast (mastLife is a generator: the profile's hot stack was mastLife < freeForMast < offRoad < roadDist), a house, and
+  the pack. place() (the default, standNow) drains it in one call: the same code. With ?lifesteps=1 tick() runs it
+  LIFE_SLICE_MS (4 ms) a frame, the first step always, never past a loading slice's clock (FLYDIY_SLICE.until).
+- No yield inside withLife / roadLife / apronLife / standHouse (they swap cfg, PAVE_SKIP, LIST): those stay whole units.
+- What is drawn, the obstacles, the beacons and the parked cars stay the last stand's until the new one is packed: the
+  stand builds MASTS / CARS, MASTS_P / CARS_P are published at the end (the obstacles dropped there, not at the start). A
+  set() or dirty() under way drops the stand under way; no house part runs while one is under way; owedN counts it.
+- Fixed on the way: af0b361cf's comment on the export line had swallowed `get cfg` and `masts` - GATE LIFE threw
+  (L.masts is not a function) since L40M; it is green again.
+- GATE LIFE 2d: the stand a step a tick (95 steps) = the whole stand, items + masts + cars JSON-identical; the old stand
+  published until the end; a dirty() under way and houses landing under way end identical; off by default.
+- tools/perf/world_build_node.js prints the life's stats (LIFE: ..., standLongest = the longest call the stand held).
+- OPEN: a browser row - frames over 50 / 100 ms in an 8-minute flight, ?lifesteps=1 against off. Unit (b), the far-town
+  cell's merge, not started.
