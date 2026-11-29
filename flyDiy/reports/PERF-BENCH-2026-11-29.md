@@ -4,10 +4,14 @@ The user, 29 Nov: "keep going, don't forget to set clear benchmarks and improvem
 benchmark should be the version right before the credits restart. We'll call that one Suzanne, and compare against it".
 
 **SUZANNE** = master `9d0b8bbeb` (HOTFIX 2, Thu 26 Nov 21:43), the last master before the 28 Nov restart and the week's first
-train (L40P) - A0's reading, to be confirmed by the user. Every measure below is taken FRESH on Suzanne's own build, with the
+train (L40P) - CONFIRMED by the user (29 Nov ~17:15: "yes, Suzanne is HOTFIX 2 I guess"). Every measure below is taken FRESH on Suzanne's own build, with the
 same rig, the same plane and the same window as the rows compared with it; the older rows (L40N, L40P) stay as context only.
 Every change is judged on these four numbers, on the user's box (RTX 3080, 5120x1440, headed Chrome, cold profile unless said),
 and a change lands only when its row shows the gain (or no loss where it is a fix).
+
+EVERY BENCH ROW IS A REAL BROWSER MEASUREMENT (the user: "All tests using real in browser numbers"): headed Chrome on the
+box's GPU. Node or headless figures appear only as diagnosis notes, labelled so; the plane_shot stills (SwiftShader) judge
+looks, never speed.
 
 ## The four measures
 
