@@ -320003,3 +320003,17 @@ hands' runner; no in-game GPU run of the LS4's launches this round.
   - To do (A0): try page_rig on master once without the seed and once with it, after L40R.
   - Rig note: FLOWN_BAKE is null in the browser now (deferred), so a bake-vs-live rig needs ?flownbake=1.
 - THE STILLS (slot 4, ebb76e719 - a587391f8 adds only the node export - plane_shot hero:90/2/30): the flown Chinook's take-off portrait - the live shader the world flies - no longer has the thick black band under the glazing and round the nose; it matches the garage's. Before (master): the band, in slots 2-3 and on master alike.
+
+## PICTURES-REBAKE (AIRCRAFT-LOOKS, Sun 29 Nov 2026, 17:21-17:39 GPU) - every thumb and hero, on top of WS-105
+- The user (29 Nov): "the thumbnail pictures for the cessna is outdated, as well as the chinook, and some have no pictures, like the archeaopteryx. Can we rebake those?"
+- Tree: master 9a3445ea9 + claude/ready/ws105-livery-frame a22ce7cbb; ready claude/ready/pictures-rebake-1. WS-105's owed hero re-bake (the 21 cards) is in it.
+- Baked: thumb_bake.js whole bakes (thumbs, then --hero) with --plus list:1,7,25,26,41,47,50,53,54,61,85,38,48,49,90 and the ten arch: keys. 60 heroes, 66 thumbs.
+- New pictures: list:61 Electric trainer, list:85 Archaeopteryx-alike, list:48, list:49, list:90.
+- No picture still:
+  - list:38 / cand:sailPlane.json - plane_shot refuses it ("the page's build is not the file's (99 of 111 cage rows equal)"); the old file loads differently in today's garage. It never had one.
+  - list:52 - its file builds/cessna172r_floats_2026-11-08.json is missing.
+- thumb_bake.js: a Market design with no patch whose build file is a plane-list row's own file with no `over` takes that row's picture (design:c172 -> list_50.webp, as FRAME-DRAWN-3 set by hand on 24 Nov for GATE ASSETS' dupes; the bake had undone it).
+- Removed: the thumbs and heroes of cand:birdman.json and cand:build_v7_twin_2026-09-04.json (gone from the pool; the prune does not run while a pool plane - sailPlane - is missing).
+- Gates: MEDIA, ASSETBUDGET, PLANETHUMB, FLOWNBAKE, LIVERYFRAME PASS. ASSETS FAIL only on "mats: tools/_cowl_gen.js has 2", that file identical to master's (dupes pass).
+- Queue note: at 15:24 the --gpu waiter jumped FLAGSHIP and PERF-LEAD (cpu_token v8: the first queue name WITH a fresh WAIT marker goes, and theirs had none); stopped at A0's word, re-armed behind a wrapper that waits for no name above it in gpu_queue.txt.
+- Still owed (A0's train): the parked re-cook of arch:c172/chinook/cub/jodel (WS-105).
