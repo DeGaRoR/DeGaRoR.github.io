@@ -163,6 +163,14 @@
     "petrel42",
     "c172v2"
    ]
+  },
+  {
+   "date": "2026-11-29",
+   "reason": "WS-068 (FLAGSHIP, c49c15273): a pusher mount over its ring is braced to the neighbour ring's top corners, 4 steel bearers; chinookm empty +1.85 kg, CG and margin inside the band. No other plane moved.",
+   "core": "19c339397331acc5",
+   "moved": [
+    "chinookm"
+   ]
   }
  ],
  "planes": {
@@ -170,7 +178,7 @@
    "stamp": {
     "file": "builds/candidates/electric_trainer.json",
     "blob": "926f174a3cd611173d26d470eaff946bb79e1aa8",
-    "core": "e9b33eb505e76e2a"
+    "core": "19c339397331acc5"
    },
    "facts": {
     "empty": 419.626,
@@ -228,7 +236,7 @@
    "stamp": {
     "file": "builds/candidates/pc6_drafting_2026-11-11.json",
     "blob": "c5557d3fd061e36cbeefb6bc86421f18ec7a71f1",
-    "core": "e9b33eb505e76e2a"
+    "core": "19c339397331acc5"
    },
    "facts": {
     "empty": 1178.39,
@@ -286,7 +294,7 @@
    "stamp": {
     "file": "builds/cub_2026-09-20_corrected.json",
     "blob": "fd15d050554aa5a5010789fdd503f5568b483664",
-    "core": "e9b33eb505e76e2a"
+    "core": "19c339397331acc5"
    },
    "facts": {
     "empty": 354.899,
@@ -344,7 +352,7 @@
    "stamp": {
     "file": "builds/candidates/jodel_geo.json",
     "blob": "78513f734eb58ab6f71ef4d06e0850be9ce6d29e",
-    "core": "e9b33eb505e76e2a"
+    "core": "19c339397331acc5"
    },
    "facts": {
     "empty": 331.02,
@@ -402,7 +410,7 @@
    "stamp": {
     "file": "builds/candidates/pc6_floats_2026-11-13.json",
     "blob": "8a3952d24f1ba9bf58f978a01c0b4f206af88534",
-    "core": "e9b33eb505e76e2a"
+    "core": "19c339397331acc5"
    },
    "facts": {
     "empty": 1587.37,
@@ -460,7 +468,7 @@
    "stamp": {
     "file": "builds/pa18_floats_2026-10-23.json",
     "blob": "c11111188845b3d5c418b39a2a531229ec4fd182",
-    "core": "e9b33eb505e76e2a"
+    "core": "19c339397331acc5"
    },
    "facts": {
     "empty": 565.363,
@@ -518,7 +526,7 @@
    "stamp": {
     "file": "builds/candidates/ruckus_std_2026-11-09.json",
     "blob": "05cbd817a08f0d162aab12de4b9dea5b67c2ce3c",
-    "core": "e9b33eb505e76e2a"
+    "core": "19c339397331acc5"
    },
    "facts": {
     "empty": 156.118,
@@ -576,7 +584,7 @@
    "stamp": {
     "file": "builds/candidates/ruckus_2026-11-09.json",
     "blob": "5626d2ca8db1b0f8d490d4d1f7ca7c8e328c8e29",
-    "core": "e9b33eb505e76e2a"
+    "core": "19c339397331acc5"
    },
    "facts": {
     "empty": 201.862,
@@ -634,10 +642,10 @@
    "stamp": {
     "file": "builds/chinook_2026-09-21_corrected.json",
     "blob": "6becf4cfddeaa16368a333cf255c680a7a8a40e2",
-    "core": "e9b33eb505e76e2a"
+    "core": "19c339397331acc5"
    },
    "facts": {
-    "empty": 186.066,
+    "empty": 187.918,
     "fuelKg": 27.36
    },
    "dims": {
@@ -647,44 +655,44 @@
     "cRoot": 1.21,
     "cTip": 1.21,
     "hSpan": 3.12433,
-    "height": 2.12393,
+    "height": 2.1241,
     "length": 5.54,
     "span": 10.6,
     "track": 1.54
    },
    "cases": {
     "min": {
-     "mass": 262.906,
-     "Vs": 51.6423,
-     "V75": 134.346,
-     "Vmax": 153.044,
-     "roc": 5.50087,
-     "LD": 9.31422,
-     "TOgrass": 66,
-     "cgMAC": 44.0014,
-     "sm": 0.833572
+     "mass": 264.758,
+     "Vs": 51.8191,
+     "V75": 134.306,
+     "Vmax": 153.03,
+     "roc": 5.45368,
+     "LD": 9.3131,
+     "TOgrass": 67,
+     "cgMAC": 44.2695,
+     "sm": 0.589478
     },
     "typ": {
-     "mass": 279.746,
-     "Vs": 53.2706,
-     "V75": 133.901,
-     "Vmax": 152.767,
-     "roc": 5.08567,
-     "LD": 9.31422,
-     "TOgrass": 71,
-     "cgMAC": 40.4514,
-     "sm": 4.79746
+     "mass": 281.598,
+     "Vs": 53.4417,
+     "V75": 133.864,
+     "Vmax": 152.749,
+     "roc": 5.04356,
+     "LD": 9.3131,
+     "TOgrass": 72,
+     "cgMAC": 40.7269,
+     "sm": 4.54555
     },
     "mtow": {
      "mass": 476,
-     "Vs": 69.4879,
-     "V75": 125.333,
-     "Vmax": 147.851,
-     "roc": 2.20892,
-     "LD": 9.31422,
+     "Vs": 69.4814,
+     "V75": 125.34,
+     "Vmax": 147.86,
+     "roc": 2.20931,
+     "LD": 9.3131,
      "TOgrass": 180,
-     "cgMAC": 41.8256,
-     "sm": 9.16838
+     "cgMAC": 41.9515,
+     "sm": 9.00326
     }
    }
   },
@@ -692,7 +700,7 @@
    "stamp": {
     "file": "builds/candidates/tigermoth_2026-10.json",
     "blob": "95b53b8ab97bbf4228a7f0733a78b6803afb0e74",
-    "core": "e9b33eb505e76e2a"
+    "core": "19c339397331acc5"
    },
    "facts": {
     "empty": 524.888,
@@ -750,7 +758,7 @@
    "stamp": {
     "file": "builds/candidates/camel_2026-10.json",
     "blob": "f4919ced304edf686d9fd85c1e6f55691d5b5e6a",
-    "core": "e9b33eb505e76e2a"
+    "core": "19c339397331acc5"
    },
    "facts": {
     "empty": 556.739,
@@ -808,7 +816,7 @@
    "stamp": {
     "file": "builds/candidates/stearman_2026-10.json",
     "blob": "4a5a438591a6fc76c36ec5a1b89fbd6a350885fb",
-    "core": "e9b33eb505e76e2a"
+    "core": "19c339397331acc5"
    },
    "facts": {
     "empty": 881.988,
@@ -866,7 +874,7 @@
    "stamp": {
     "file": "builds/candidates/dc3_2026-10.json",
     "blob": "c624a000bf5adabeaf917c712830ddbeb52d1cc2",
-    "core": "e9b33eb505e76e2a"
+    "core": "19c339397331acc5"
    },
    "facts": {
     "empty": 7936.62,
@@ -924,7 +932,7 @@
    "stamp": {
     "file": "builds/candidates/ls4_2026-11.json",
     "blob": "8bda7c769a6dfc21c50700d1daef0ad09560f333",
-    "core": "e9b33eb505e76e2a"
+    "core": "19c339397331acc5"
    },
    "facts": {
     "empty": 231.706,
@@ -982,7 +990,7 @@
    "stamp": {
     "file": "builds/archaeopteryx_2026-11-10.json",
     "blob": "64c69e16ca8904955952ebc86062bc92640e13e4",
-    "core": "e9b33eb505e76e2a"
+    "core": "19c339397331acc5"
    },
    "facts": {
     "empty": 81.1626,
@@ -1040,7 +1048,7 @@
    "stamp": {
     "file": "builds/candidates/superpetrel_V4_2.json",
     "blob": "653a566174419a6e40fc9ef4f2945fc9922b27d7",
-    "core": "e9b33eb505e76e2a"
+    "core": "19c339397331acc5"
    },
    "facts": {
     "empty": 376.925,
@@ -1098,7 +1106,7 @@
    "stamp": {
     "file": "builds/cessna172r_2026-11-08.json",
     "blob": "f8b42cc4f6f3315a6c071d3c51470a628c5db987",
-    "core": "e9b33eb505e76e2a"
+    "core": "19c339397331acc5"
    },
    "facts": {
     "empty": 716.973,
@@ -1156,7 +1164,7 @@
    "stamp": {
     "file": "builds/candidates/carbon_cub_ss.json",
     "blob": "f442f51c6a5864d8e27edd13c7e675410f83d19b",
-    "core": "e9b33eb505e76e2a"
+    "core": "19c339397331acc5"
    },
    "facts": {
     "empty": 406.563,
