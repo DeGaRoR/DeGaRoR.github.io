@@ -9463,6 +9463,9 @@
         const pilot = ((model.data && model.data.people) || []).find(p => p.role === 'pilot');
         CK.bind(model, model.data || {}, sim, def.spec || genSpec,
                 { fieldElev: (fromA && fromA.elev) || 0, pilotKey: pilot && pilot.key });
+        // (lever 2, 29 Nov: the aircraft's own lights exist from here - the stand-ins leave the scene it is drawn in NOW; the
+        //  garage's frames under garage first do not pass the loop's sync, and the census showed stand-ins AND lights: 5 point, 7 spot)
+        try { LSI.m = null; syncLightLayout(garageScene()); syncLightLayout(scene); } catch (e) {}
         // G2803 (AVIONICS-GPS phase 2): the GPS on the panel, when one is fitted - its screen is the map's own
         // picture, the plan the pilot published and the field it is going to (gpsSource(): references, no copies)
         if (window.FLYDIY_GPS && CK.gpsFit)
@@ -16884,7 +16887,12 @@
   }
   function craftLightsGuess(fn) {
     const sg = craftLightSig();
-    if (sg && sg !== '0,0') return fn();   // (no model yet at the town step: the one loading builds it at 'spec')
+    if (sg && sg !== '0,0') {   // (no model yet at the town step: the one loading builds it at 'spec')
+      // (lever 2: the frames' stand-ins may stand in the world while the task draws the aircraft there - set aside meanwhile)
+      const p = LSI.g && LSI.g.parent && craftLightsDrawnIn(LSI.g.parent) ? LSI.g.parent : null;
+      if (!p) return fn();
+      p.remove(LSI.g); try { return fn(); } finally { if (!LSI.g.parent && !craftLightsDrawnIn(p)) p.add(LSI.g); }
+    }
     const g = lightStandIns(craftLightsWant());
     if (!g.children.length) return fn();
     const was = g.parent; scene.add(g);
