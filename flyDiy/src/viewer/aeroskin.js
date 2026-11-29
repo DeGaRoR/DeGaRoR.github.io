@@ -6003,11 +6003,14 @@ function aeroGlassRoomOn(m) {
   m.envMapIntensity = (m.userData.env0 || 1) * AERO_ENV_F * AERO_GLASS_K;
   if ((m.envMap || null) !== AERO_GLASS_ENV) { m.envMap = AERO_GLASS_ENV; m.needsUpdate = true; }
 }
-function aeroSetGlassRoom(k, env) {
+// scene: the room's scene, walked too - a pane CLONED off the pool (app.js's per-mesh copies) is not in AERO_BUILT, and
+// after a restored context it kept the old bake, disposed (GATE PHONEFX caught it, 29 Nov)
+function aeroSetGlassRoom(k, env, scene) {
   AERO_GLASS_K = k > 0 ? +k : 1;
   AERO_GLASS_ENV = env || null;
-  for (const m of AERO_BUILT)
-    if (m.userData && m.userData.aeroFinish === 'glass') aeroGlassRoomOn(m);
+  const fix = m => { if (m && m.userData && m.userData.aeroFinish === 'glass') aeroGlassRoomOn(m); };
+  for (const m of AERO_BUILT) fix(m);
+  if (scene && scene.traverse) scene.traverse(o => { if (o.isMesh) for (const m of (Array.isArray(o.material) ? o.material : [o.material])) fix(m); });
   return AERO_GLASS_K;
 }
 

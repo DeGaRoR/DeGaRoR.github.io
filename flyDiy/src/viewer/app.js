@@ -9153,7 +9153,7 @@
   }
   function syncRainFx(dt) {
     const R = typeof CLOUDS !== 'undefined' && CLOUDS.ready ? CLOUDS.rain : 0, G = window.GFX && window.GFX.get ? window.GFX.get() : null;
-    const pick = RAIN_Q === 0 || FX_FEW() ? 'off' : ((G && G.rain) || 'auto');   // (WS-091: no streaks on the phone's few)
+    const pick = RAIN_Q === 0 ? 'off' : FX_FEW() ? 'off' : ((G && G.rain) || 'auto');   // (WS-091: no streaks on the phone's few)
     const tier = pick === 'auto' ? (G && /^(laptop|potato|retro)$/.test(G.preset || '') ? 'lean' : 'full') : pick;   // auto: lean on the light presets
     glassRainFrame(dt, R, RAIN_Q === 0);   // the drops on the glass (the streaks' tier does not switch them; ?rain=0 does)
     // NO FREEZE WHEN THE FIRST SHOWER COMES (RAIN, 21 Nov; the user's table rows 8-9: no frame over 100 ms in flight): the streaks'

@@ -92,7 +92,7 @@ var STUDIO = (function () {
       if (nrt) { scene.environment = nrt.texture; if (rt) rt.dispose(); rt = nrt; STUDIO.bakes++; }
       if (gd > 0 && AS && AS.aeroSetGlassRoom) {
         const g = bakeEnv(THREE, renderer, Object.assign({}, L, { dome: new THREE.Color(gd, gd * 0.97, gd * 0.93) }));
-        if (g) { AS.aeroSetGlassRoom(1, g.texture); if (grt) grt.dispose(); grt = g; }
+        if (g) { AS.aeroSetGlassRoom(1, g.texture, scene); if (grt) grt.dispose(); grt = g; }
       }
     }
     const tex = poolTexture(THREE);
@@ -126,7 +126,7 @@ var STUDIO = (function () {
       setY(v) { floor.position.y = v || 0; },
       dispose() {
         if (cv && cv.removeEventListener) cv.removeEventListener('webglcontextrestored', onRestore);
-        if (grt) { if (AS && AS.aeroSetGlassRoom) AS.aeroSetGlassRoom(1, null); grt.dispose(); grt = null; }
+        if (grt) { if (AS && AS.aeroSetGlassRoom) AS.aeroSetGlassRoom(1, null, scene); grt.dispose(); grt = null; }
         scene.remove(group);
         pool.geometry.dispose(); poolMat.dispose(); if (tex) tex.dispose();
         if (rt) { if (scene.environment === rt.texture) scene.environment = was.env || null; rt.dispose(); }

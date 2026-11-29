@@ -51,10 +51,11 @@ const near = (a, b) => Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(b));
   ok(M.glass.every(m => m.envMap === GE), 'every pane mirrors the glass bake (material.envMap)');
   ok(M.other.length > 0 && M.other.every(m => m.envMap !== GE), 'the metals and the skin keep the room\'s (' + M.other.length + ' materials; the PHONE-1b look)');
   // the context lost and restored (WS-051's path): the glass bake goes with it and comes back NEW
-  const cv = W.FLYDIY_RENDERER && W.FLYDIY_RENDERER.domElement;
+  const cv = (W.FLYDIY_RENDERER && W.FLYDIY_RENDERER.domElement) || W.document.querySelector('canvas');
+  const n0 = W.STUDIO.restores;
   if (cv && cv.dispatchEvent) { cv.dispatchEvent(new W.Event('webglcontextlost')); cv.dispatchEvent(new W.Event('webglcontextrestored')); await P.until(() => false, 500); }
   const GE2 = W.AEROSKIN.glassRoomEnv;
-  ok(!!GE2 && GE2 !== GE && M.glass.every(m => m.envMap === GE2), 'a restored context re-bakes the glass\'s reflections too, and the panes take the new one');
+  ok(W.STUDIO.restores === n0 + 1 && !!GE2 && GE2 !== GE && M.glass.every(m => m.envMap === GE2), 'a restored context re-bakes the glass\'s reflections too, and the panes take the new one (canvas ' + !!cv + ', restores ' + n0 + ' -> ' + W.STUDIO.restores + ', new texture ' + (!!GE2 && GE2 !== GE) + ')');
   ok(W.PROFILE.get('fx') === 'few', 'PROFILE fx is few on the phone');
   let D = W.DUST_FX && W.DUST_FX.make();
   ok(!!(D && D.sys && D.sys.tierName === 'few' && D.sys.tier.puffs === W.DUST.TIERS.few.puffs), 'the dust is made on its few tier (' + (D && D.sys && D.sys.tierName) + ', ' + (D && D.sys && D.sys.tier.puffs) + ' puffs)');
