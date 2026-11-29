@@ -202,6 +202,7 @@ const stillness = (A, B) => { if (!A || !B || A.w !== B.w || A.h !== B.h) return
       if (f) { try { const v = await ev(fs.readFileSync(f, 'utf8')); preOut = typeof v === 'string' ? v : JSON.stringify(v); } catch (e) { preOut = 'failed: ' + e.message; } await sleep(1500); } }
     let progs0 = null; try { progs0 = await ev("WORLD.renderer.info.programs.length"); } catch (e) {}
     const t0r = Date.now(), RSECS = +opt('rollout-secs', 90);
+    const SNAPS = [...new Set([0.3, 3, 8].concat(String(opt('rollout-snaps', '')).split(',').map(Number).filter(v => v > 0)))].sort((a, b) => a - b);
     // the button is #bGo today ("Fly the circuit"); the 'roll out' text is the September page's. Pressed again every
     // 2 s until the roll-out's screen shows or the page flies (RIG-PROCEDURE: "click #bGo until flying").
     const GO = "(()=>{const b=document.getElementById('bGo');if(b){b.click();return 1;}let n=0;[...document.querySelectorAll('button')].filter(b=>/roll out/i.test(b.textContent)).forEach(x=>{x.click();n++;});return n;})()";
@@ -222,7 +223,8 @@ const stillness = (A, B) => { if (!A || !B || A.w !== B.w || A.h !== B.h) return
       let s = null; try { s = JSON.parse(await ev(`(() => { const B = window.BOOT; const st = (window.TREE_FILL && TREE_FILL.ringStat) ? TREE_FILL.ringStat() : null;
         return JSON.stringify({ state: B.state, set: B.set, phase: B.current && B.current.id, ring: st, flying: /TAXI|DOWNWIND|FINAL|STOPPED/.test(document.body.innerText) }); })()`)); } catch (e) { continue; }
       if (s.set === 'rollout' && s.state === 'gone' && !goneWall) { goneWall = Date.now(); rollout = { screenMs: goneWall - t0r, ring: s.ring }; }
-      if (goneWall) for (const k of [0.3, 3, 8]) if (!rt.has(k) && Date.now() - goneWall >= k * 1000) rt.set(k, await snap('rollout_plus' + k + 's'));
+      // --rollout-snaps 0.3,3,8,15,25 (29 Nov, the black stand-ins): more stills after the screen lifts (0.3, 3 and 8 are always taken)
+      if (goneWall) for (const k of SNAPS) if (!rt.has(k) && Date.now() - goneWall >= k * 1000) rt.set(k, await snap('rollout_plus' + k + 's'));
       if (flag('shots') && !goneWall && s.phase && !rt.has('ph:' + s.phase)) { rt.set('ph:' + s.phase, 1); await snap('rollout_' + s.phase); }
     }
     if (!rollout) rollout = { screenMs: null, note: 'the roll-out screen never lifted in ' + RSECS + ' s' };
