@@ -5320,7 +5320,18 @@ function aeroFinishU(THREE, m, U, row, o) {
 // that a second time is the exact trap this file's header describes, and it
 // would darken the flown aeroplane against the one in the editor by the
 // square of the transfer — visible, and easy to misread as a lighting bug.
+// THE FINISH MERGE (EXPERIMENTAL, ?finmerge=1 only; the user's picks on the shader ledger, 29 Nov: "walnutFig drop, maple drop,
+// walnut drop, leatherDark merge, pleatLeather merge, alclad merge, agedAlu merge, panelMetal merge, rubberGrip merge, castAlu
+// merge, liner merge, headliner merge, exhaust merge, plasticWorn merge ... This is experimental though, and we should assess the
+// change visually on existing planes"). A dropped or merged finish draws as its nearest kept one (PERF-LEAD's targets, open to the
+// user's word): the section keeps its own colour, dials and everything else; only the finish's row (its sheet, roughness, metal,
+// clear coat) and its scuff class follow the target. Off, nothing here runs.
+const AERO_FINISH_MERGE = (() => { try { return typeof location !== 'undefined' && /[?&]finmerge=1(?:&|$)/.test(location.search); } catch (e) { return false; } })()
+  ? { walnutFig: 'spruce', maple: 'ply', walnut: 'spruce', leatherDark: 'leather', pleatLeather: 'leather', alclad: 'bareAlu', agedAlu: 'bareAlu',
+      panelMetal: 'bareAlu', rubberGrip: 'rubber', castAlu: 'bareAlu', liner: 'trimVinyl', headliner: 'trimVinyl', exhaust: 'steelTube', plasticWorn: 'plastic' }
+  : null;
 function aeroMaterial(THREE, o) {
+  if (AERO_FINISH_MERGE && AERO_FINISH_MERGE[o.finish]) o = Object.assign({}, o, { finish: AERO_FINISH_MERGE[o.finish] });
   // fieldM IS PART OF THE KEY, and leaving it out was a real bug: the cage
   // and the tail build in cage units and hand over CAGE_UNIT x planeScale,
   // while the wing and the flown payload are already metric and hand over 1.
