@@ -315,7 +315,8 @@
   // numbers (parked.js does the same for a parked build); the caller restores the block after
   function blockFor(THREE, vis, spec) {
     const A = W.AEROSKIN, WX = (typeof W.AEROWX !== 'undefined') ? W.AEROWX : null;
-    if (A.aeroSetCabin) A.aeroSetCabin(THREE, { coverage: Object.keys(vis.mats).some(k => vis.mats[k] && vis.mats[k].fin === 'glass') ? 1 : 0.4 });
+    if (A.aeroSetCabin) { const g = Object.keys(vis.mats).some(k => vis.mats[k] && vis.mats[k].fin === 'glass');   // WS-039
+      A.aeroSetCabin(THREE, { coverage: A.aeroCabinCoverage ? A.aeroCabinCoverage(g, spec) : g ? 1 : 0.4 }); }
     if (A.aeroSetFootwell) A.aeroSetFootwell(THREE, vis.footwell || null);
     if (A.aeroSetHoles) A.aeroSetHoles(THREE, vis.holes || null);
     if (WX && WX.aeroWxSetSources) WX.aeroWxSetSources(THREE, Object.assign({ pivot: 1 }, vis.weather || {}));

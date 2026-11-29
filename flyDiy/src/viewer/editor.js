@@ -3202,6 +3202,13 @@ function editorInit(api) {
     // highlighted NOTHING, on either side of the bridge. The wheels answer to
     // the kit now and the legs to their station, which is also what makes
     // "click a tyre, get the tyre; click a leg, get the leg" true.
+    // WS-019 / WS-095 (the user's register: "the tailwheel is not selectable, or selection works poorly" - "selecting
+    // the third-gear or tail-gear opens the main landing gear editor ... the correct third-wheel controls are accessible
+    // only by selecting the corresponding physical part"): the third station's tyre answered to `Wheels & tyres`, a
+    // child of the MAIN gear, so a click there and the click again landed on the mains; its low mechanism and its ski
+    // fell to the gear layer's first part, the mains too. Every mesh of the third station (unit T: the tail or nose
+    // wheel) answers to the Third wheel; the main wheels' tyres keep the kit
+    [/^(?:edWheel|edMechLow|edSki)T(?![a-z])/, 'third'],
     [/^edWheel/, 'wheels'],
     // S1 (G451.1, playtest item 97 "floats not selectable in the garage"): the
     // float layer names its hulls, blades and truss `edFloat…`, but nothing
@@ -4435,6 +4442,9 @@ function editorInit(api) {
   const stepOut = k => {
     const p = PT.partByKey[k];
     if (!p || p.root) return k;
+    // WS-021: a part that covers another steps to it first (the cowl: the engine), when that one is there
+    const up = p.up && PT.partByKey[p.up];
+    if (up && exists(up)) return p.up;
     return p.parent || 'craft';
   };
   let lastPick = null;

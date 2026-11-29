@@ -113,6 +113,8 @@
 //             usual order. Absent = the trunk, then the groups.
 //   rename    (G2760) a trunk heading's own words for this part — the fin's
 //             trunk 'size' holds two outline POINTS, not the fin's size.
+//   up        (WS-021) where a click on the part ALREADY selected steps to, when not its tree parent: a part that
+//             covers another (the cowl over the engine) steps to the covered one, which then steps out as usual
 //   hidden    (G2760) a part the editor keeps out of the tree and out of
 //             the root's column (dev tools); its rows stay claimed.
 //   layerHome (G2760) the part a click on an unnamed mesh of its layer
@@ -348,7 +350,12 @@ const CAGE_PARTS = [
     groups: [
       // (halfW / roofHalfW / roofY / keelY = the frames' REFERENCE SECTION
       // since T2.1; the cabin pillar pair is the CABIN FRAME there)
-      ['dimensions', ['pilotLen', 'floorY']],
+      // WS-010 (the user's register, 27 Nov: "floor height appears in several places ... only the Controls slider appears
+      // to work. Consolidate to one authoritative control in Cabin"): the cabin FLOOR's height (floorUp, the one that
+      // lifts the sills, the boards, the seats and the people) lives here; the boards' fine trim over the sill with it
+      // (expert); `floorY` was never the floor - it is the cabin section's bottom corner (the ring's chine), now named so
+      ['dimensions', ['pilotLen', 'floorUp']],
+      ['floor, detail', ['floorLift'], EXPERT],
       // G1321 (the user: "map these sections to their respective parts in
       // the editor's tree"): the frames this part shapes, moved from Fuselage
       // G1321.2 (the user, 2026-10-03, reversing G1321.1: "the windshield frame
@@ -362,7 +369,7 @@ const CAGE_PARTS = [
       ['door-post frame', ['frPostTopY', 'frPostWaistY', 'frPostBotY',
                            'frPostTopW', 'frPostWaistW', 'frPostBotW',
                            'frPostTopZ', 'frPostWaistZ', 'frPostBotZ'], EXPERT],
-      ['cabin frame', ['frCabTopY', 'frCabWaistW', 'frCabBotY']],
+      ['cabin frame', ['frCabTopY', 'frCabWaistW', 'frCabBotY', 'floorY']],
       ['cabin frame, detail', ['frCabWaistY', 'frCabTopW', 'frCabBotW',
                                'frCabTopZ', 'frCabWaistZ', 'frCabBotZ'], EXPERT],
       // mirror + canopy -> `design`: they decide whether there IS a pod and
@@ -449,8 +456,10 @@ const CAGE_PARTS = [
   // design part's row, so the way back never leaves the tree), and the deep
   // jamb - the door cut down through the floor band as well as the window
   // bands (_cage_gen.js, `doors.deep`), on by default - is an expert row
+  // WS-048 (the user's register, 27 Nov: "when a bubble canopy is fitted, the Pilot Door entry disappears from the
+  // editor part list. Restore access to the door's settings; no claim is made about physical door operation"): the
+  // part is there under a bubble too (G2770's hiding withdrawn by the user's own later call)
   { key: 'pilotDoor', name: 'pilot door', parent: 'fit', layer: 'cage',
-    when: P => Math.round(+P.canopy || 0) !== 3,
     sections: ['doorSeal'],                 // G214: the door's own rubber seal
     place: { on: 'doorOn', type: ['doorGone'], up: 'doorSill',
              at: 'cut from the cabin side' },
@@ -540,7 +549,7 @@ const CAGE_PARTS = [
              at: 'aft of the last bay; on a rod, the boom’s first stretch' },
     groups: [
       // (taperW = the boom FRAME's widths since T2.1)
-      ['tightening', ['taperOn', 'boomMatch', 'taperLen', 'taperPanels', 'hullTailCut', 'tailDrawn']],   // (PETREL-LS: the float's tail cut, on a hull; REAL-CANON: the drawn tail, its row beside boomMatch)
+      ['tightening', ['taperOn', 'boomMatch', 'taperLen', 'taperPanels', 'taperRootTopY', 'taperRootBotY', 'hullTailCut', 'tailDrawn']],   // (PETREL-LS: the float's tail cut, on a hull; REAL-CANON: the drawn tail, its row beside boomMatch)
     ] },
 
   // G267 (the user: "the tail cone options appear under boom, while it has
@@ -976,6 +985,10 @@ const CAGE_PARTS = [
 
   { key: 'cowl', name: 'Cowl', parent: 'power', layer: 'cowl',
     when: P => +P.cowlOn, gate: 'cowlOn',
+    // WS-021 (the user's register: "clicking again on a part moves up the hierarchy. This should allow selection of the
+    // engine from the exterior"): the cowl is wrapped round the engine, so its click-again steps IN to what it covers -
+    // cowl, the engine, the Powerplant, My Plane - where the tree's parent would skip the engine (`up`, editor.js stepOut)
+    up: 'engine',
     // ONLY the fit mode is a TYPE of the cowl (G213): the inlet count, the
     // nose ring and the lip edge were pulled up here too, which put "End"
     // and "Edge" a page away from the rows they switch
@@ -1266,7 +1279,7 @@ const CAGE_PARTS = [
       ['trim wheel', ['trimX', 'trimY', 'trimZ']],         // G331
       ['parking brake', ['parkX', 'parkY', 'parkZ']],      // G2791
       ['fuel selector', ['fselX', 'fselY', 'fselZ']],      // G2791
-      ['floor', ['floorOn', 'floorLift', 'floorUp']],                 // G331
+      ['floor', ['floorOn']],                 // G331 (WS-010: its heights are the Cabin's)
     ] },
 
   { key: 'cockpit', name: 'Cockpit & dash', parent: 'fit', layer: 'cage',

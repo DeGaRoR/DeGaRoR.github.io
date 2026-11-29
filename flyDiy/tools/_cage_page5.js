@@ -352,12 +352,17 @@ window.CAGE_PAGE = {
       // (HULL-B23) - these rows shape it (its deck, bottom, widths, fore/aft) and were hidden while active; hidden now
       // only for the bare rod's truss)
       ['boom frame', [
+        // WS-011 (29 Nov): the top height follows the cabin's roof as the bottom follows its keel (null = following)
         ['aftRoofY',     'top height',      -0.60, 1.40, 0.005,
-         { when: P => !(+P.boomStyle && +P.taperOn && !+P.hullOn), dim: 'len' }],
+         { when: P => !(+P.boomStyle && +P.taperOn && !+P.hullOn), dim: 'len', follow: 'boom.topY',
+           followTitle: "follows the reference section's roof; untick to set the boom's own top height" }],
         ['frBoomWaistY', 'waist height',    -1.60, 1.80, 0.005,
          { when: P => !(+P.boomStyle && +P.taperOn && !+P.hullOn), dim: 'len', follow: 'boom.waistY' }],
+        // WS-011 (the user's register, 27 Nov): the bottom height FOLLOWS the reference section's keel as the waist and
+        // the widths follow theirs (null = following, _cage_gen cageFollowRows); a saved build's number is its own
         ['aftKeelY',     'bottom height',   -1.40, 0.60, 0.005,
-         { when: P => !(+P.boomStyle && +P.taperOn && !+P.hullOn), dim: 'len' }],
+         { when: P => !(+P.boomStyle && +P.taperOn && !+P.hullOn), dim: 'len', follow: 'boom.botY',
+           followTitle: "follows the reference section's keel; untick to set the boom's own bottom height" }],
         // BOOM-CORNER (the user, 15 Nov, the 172: the boom's bottom rounds differently from the cabin's): the boom frame's
         // bottom corner (its floor level) moved off the template's fraction, so its corner can match the cabin's. Absent = 0
         ['aftFloorDy',   'bottom corner height', -0.80, 0.80, 0.005,
@@ -638,7 +643,9 @@ window.CAGE_PAGE = {
         ['pilotLen',  'length',         0.10, 2.00, 0.01, { dim: 'len' }],
         // (halfW / roofHalfW / roofY / keelY are the frames' REFERENCE
         // SECTION since T2.1; the lean rows became the frames' fore/aft)
-        ['floorY',    'floor height',  -1.20, 0.00, 0.005, { dim: 'len' }],
+        // WS-010: this is the section's bottom CORNER (the ring's floor level, the chine), not the cabin floor - that
+        // is 'floor height' (floorUp) beside the length
+        ['floorY',    'bottom corner height',  -1.20, 0.00, 0.005, { dim: 'len' }],
       ], 'open'],
       ['windows', [
         // (wsRun / wsTopOff are the windscreen frame's waist / top fore-aft)
@@ -991,15 +998,17 @@ window.CAGE_PAGE = {
          { when: P => +P.crewOn && +P.ctlPed }],
         ['pedalAngle','pedal angle',    0, 60, 1,
          { when: P => +P.crewOn && +P.ctlPed }],
-        ['flapCtl',   'flaps',           0, 1, 1, ['floor lever', 'dash switch']],   // G335
+        // G335; WS-030: shown only where flaps are fitted (the crew layer's CAGE_FLAPS_FITTED)
+        ['flapCtl',   'flaps',           0, 1, 1, ['floor lever', 'dash switch'],
+         { when: P => !window.CAGE_FLAPS_FITTED || window.CAGE_FLAPS_FITTED(P) }],
         // T2.3 (18): the floor lever's two axes — offsets from its default
         // spot beside the seat (+x the pilot's left, +z forward); the height
         // follows the floor at the new station, the base plate stays inside
         // the wall
         ['flapX',     'flap lever left', -0.80, 0.80, 0.005,
-         { when: P => +P.crewOn && +P.flapCtl === 0, dim: 'len' }],
+         { when: P => +P.crewOn && +P.flapCtl === 0 && (!window.CAGE_FLAPS_FITTED || window.CAGE_FLAPS_FITTED(P)), dim: 'len' }],
         ['flapZ',     'flap lever fore', -0.80, 0.80, 0.005,
-         { when: P => +P.crewOn && +P.flapCtl === 0, dim: 'len' }],
+         { when: P => +P.crewOn && +P.flapCtl === 0 && (!window.CAGE_FLAPS_FITTED || window.CAGE_FLAPS_FITTED(P)), dim: 'len' }],
         // G331: the trim wheel's own place (offsets from its wall seat: +x
         // the pilot's left, +y up, +z forward)
         ['trimX',     'trim wheel left', -0.60, 0.60, 0.005],
@@ -1019,7 +1028,7 @@ window.CAGE_PAGE = {
         // G331: THE FLOOR — cut from the cabin at the sill's height (+ the
         // lift); every seat, pedal and console stands on it
         ['floorOn',   'floor',          0, 1, 1],
-        ['floorLift', 'floor over sill', -0.10, 0.20, 0.005,
+        ['floorLift', 'boards over the sill (fine)', -0.10, 0.20, 0.005,
          { when: P => +P.crewOn && +P.floorOn }],
         // G3570 (DC3-2, the user 24 Oct: "in such plane, I guess the floor is quite high up in the fuselage, with the
         // storage below ... a control to get the floor higher up. Right now, pilots and passengers are buried"): THE
@@ -1028,7 +1037,7 @@ window.CAGE_PAGE = {
         // (cabin.floorUp, 61_gen_frame). NOT IN THE DEFAULTS TABLE: a build that never moved it carries no key (G377's
         // re-save writes every row the page knows - this one only once it is set), so no saved build changes by a byte;
         // the row shows 0 while it is absent (`absent`, _cage_ui mkRow / syncSliders)
-        ['floorUp',   'cabin floor height', 0, 1.20, 0.005, { when: P => +P.crewOn, absent: 0 }],
+        ['floorUp',   'floor height', 0, 1.20, 0.005, { when: P => +P.crewOn, absent: 0 }],
       ], 'open'],
       // G180: WHO IS ABOARD is per SECTION. The cockpit's second seat is
       // here with the pilot; each passenger bay's row is the bay's own
@@ -1373,6 +1382,17 @@ window.CAGE_PAGE = {
        { when: P => +P.taperOn, dim: 'len' }],
       ['taperPanels','taper panels',   0, 1, 1,
        { when: P => +P.taperOn && +P.boomStyle === 1 }],
+      // WS-103 (the user 29 Nov, the Chinook: "the top height of this section comes under the engine, allowing for
+      // cleaner placement"): the rod truss's CABIN-SIDE heights - FOLLOW (absent: the bulkhead's ceiling / floor
+      // corners, _cage_gen.js cageInterior's truss); a set height slides the truss's root down (up) the bulkhead wall
+      ['taperRootTopY', 'truss top height (cabin side)', -1.40, 1.40, 0.005,
+       { when: P => +P.taperOn && +P.boomStyle === 1 && !+P.hullOn, dim: 'len',
+         follow: () => window.CAGE_UI && window.CAGE_UI.taperRoot ? window.CAGE_UI.taperRoot.topY : null,
+         followTitle: "follows the bulkhead's ceiling corners; untick to bring the truss's top down the wall" }],
+      ['taperRootBotY', 'truss bottom height (cabin side)', -1.40, 1.40, 0.005,
+       { when: P => +P.taperOn && +P.boomStyle === 1 && !+P.hullOn, dim: 'len',
+         follow: () => window.CAGE_UI && window.CAGE_UI.taperRoot ? window.CAGE_UI.taperRoot.botY : null,
+         followTitle: "follows the bulkhead's floor corners; untick to bring the truss's bottom up the wall" }],
       // THE AERO AFT (2026-09-04, TWIN-BOOM spec §1.2, cut 1): the pod's tail
       // when nothing sits on the bulkhead — off by a pusher (its cowl does
       // the job). Length, droop, and the tip from a rounded dome to a teardrop.

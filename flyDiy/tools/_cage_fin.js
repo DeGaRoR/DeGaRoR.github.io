@@ -677,8 +677,11 @@ PAGE.post = ctx => {
   // THE CONTROL CAGE FOLLOWS THE EXPERT SWITCH (TAIL CHANTIER 2 P2): the
   // cage is what the expert rows (corners, rows, edges, sharpness) move, so
   // turning them on shows it; the display row still shows it on its own
-  const EXP = window.CAGE_UI && window.CAGE_UI.EXPERT && window.CAGE_UI.EXPERT.on;
-  if (L > 0 && (($('cage') && $('cage').checked) || EXP))
+  // WS-075 (the user's register, 27 Nov: "an unwanted blue debug line appears on the fin, apparently showing its 2D cage
+  // representation. It is not a persistent selection outline"): it was this wire, drawn whenever the EXPERT rows were on
+  // - a debug view the player met in the shed. It follows the view's own 'control cage' display row alone now, as the
+  // fuselage's cage wire does (_cage_ui.js: $('cage'))
+  if (L > 0 && $('cage') && $('cage').checked)
     group.add(finWire(m0, 0x7fe0a8));
   // THE VENTRAL (G267, the user: "the fins should automatically get a little
   // fin at the bottom of their respective booms, take reference" — then

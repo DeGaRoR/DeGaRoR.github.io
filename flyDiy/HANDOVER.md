@@ -319953,3 +319953,98 @@ L40L+M's named list stands.
       the tip wheels swing 10-18 deg at touchdown and the AP loses it.
     PLANELISTS: the Lazair fixtures (master's, LAZAIR-TWIN).
 - BIT-IDENTITY: 13 cards gain bearers, all Chinook-type pushers - committed: builds/chinook_2026-09-21_corrected.json, builds/candidates/build_v8_pusher_2026-09-11.json, tools/fixtures/test_copies/build_v10_birdman_2026-09-18.json, build_v10_engcfg_pushpull_2026-10-22.json; the rest are the user's private test copies. Every other card's beams are master's.
+
+## EDITOR-WINS 1 - NEW PLANES FOLLOW THEIR REFERENCE; ONE FLOOR HEIGHT; THE BOOM'S BOTTOM FOLLOWS (28 Nov 2026, wave D of the user's master register; branch claude/ready/editor-wins-1)
+- **WS-002 / 003 / 004 / 005 (_new_plane.js compose, a NEW plane only - no saved build, no archetype card moves).** The class
+  seed's taperW was lifted (cageLiftLegacy) into three SET boom widths, and the page's ringScrBot seed into a set windscreen
+  bottom height: both are nulled at the birth so the frames follow (the follow ticks on). No taper section (taperOn 0) except
+  on the rod and twin booms, whose tiles turn it on by their own rule (4 Sep). pillarFollow 1 (PILLAR-FOLLOW). The baked file
+  drops the two retired keys.
+- **WS-011 (_cage_gen cageFollowRows; the boom frame's 'bottom height' row).** aftKeelY null = FOLLOWS the reference keel (keelY),
+  as the boom's waist and widths follow theirs: the row has the follow tick. Its default is a number, so cageFromSpec keeps a
+  saved null for it (CAGE_FOLLOW_NULL) where any other row's null reads its default; the hull fit raises from where a following
+  bottom is drawn. A new plane is born following. Open: the boom's TOP height has no tick either (not asked).
+- **WS-010 (_cage_parts Cabin / Controls).** 'floor height' (floorUp, the one that lifts the sills, the boards, the seats, the
+  people) is the Cabin's, beside the length; the boards' fine trim over the sill (floorLift) is the Cabin's expert 'floor,
+  detail'; Controls keeps the boards' on/off. floorY was never the floor - it is the cabin section's chine: relabelled 'bottom
+  corner height', in the cabin frame group.
+
+## EDITOR-WINS 2 - THE CLICK LANDS ON WHAT WAS CLICKED: THE ENGINE, THE THIRD WHEEL; THE DOOR UNDER A BUBBLE; THE CABIN SEAT TYPE (28 Nov 2026; branch claude/ready/editor-wins-2)
+- **WS-020 (app.js pickAt).** The engine mesh carries userData.matNames since PROPER-COWLS (9 Nov: its emCase / emBarrel groups
+  for the cowl's tools); the pick read ANY mesh with matNames as the cage's own and answered its draw group as a section,
+  which no part claims - the click fell to the Fuselage, inside view or out. Only the cage's own mesh answers by draw group
+  now; a mesh inside a `cageLayer:` group answers by its name and its layer (the engine: edEng, layer eng -> Engine; the
+  pod's edPod -> its layer's part, as its section did).
+- **WS-021 (parts `up`, editor.js stepOut).** The click-again way up: a part that covers another names it in `up` - the
+  cowl steps to the engine (when there is one), then the Powerplant, then My Plane. The spinner -> Propeller -> Engine
+  already did. No second mechanism.
+- **WS-019 / WS-095 (editor.js HIT_NAME).** The third station's tyre answered to Wheels & tyres, a child of the MAIN gear,
+  so the click and the click again landed on the mains; its low mechanism and its ski fell to the gear layer's first part,
+  the mains. Every unit-T mesh (edWheelT, edMechLowT, edSkiT, with edLegT / edCastorT as before) is the Third wheel's.
+- **WS-048 (parts pilotDoor).** The pilot door part is there under a bubble canopy again (G2770 hid it; the user's later
+  call restores access to its settings - nothing claimed about the door's working).
+- **WS-060 (_cage_ui mkRow select).** A select whose range starts below 0 - only the passengers' seat type (-1 'as the
+  pilots'', then presets 0..14) - wrote the option's INDEX, so every pick was the next preset. Its options hold lo + index
+  now; every other select starts at 0 and is unchanged.
+
+## EDITOR-WINS 3 - NO FLAP LEVER WITHOUT FLAPS, NO KEY ON A HAND-PROPPED ENGINE, THE 2+1 ROW CENTRED, THE JOINTS GO WITH THE GLASS, AN OPEN FRAME IS NOT DARKENED (28 Nov 2026; branch claude/ready/editor-wins-3)
+- **WS-030 (_cage_crew crewFlapsFitted / window.CAGE_FLAPS_FITTED; _cage_panel flapSwitch; page5 flapCtl rows).** No floor
+  lever and no dash switch where no flaps are fitted (the wing's flap type, or the second plane's, 'none'; no wing, none);
+  the 'flaps' row and the lever's place rows hide with them. A P without the rows reads fitted, as before.
+- **WS-045 (_panel_gen layout o.handProp; _cage_panel: no starter fitted).** A hand-propped fuel engine draws no ignition
+  key; the magnetos stand live as the flight binds them (cockpit.js CK.key 'both'). A pack's POWER key stays; a bus keeps its
+  master and alternator rockers. Nothing invented for starting. GATE PANEL holds both (a new check, the old ones as they were).
+  Moves: every saved hand-propped build's dash (the Cub, the Jodel...) loses its key - the ask.
+- **WS-015 (_cage_crew aisleXs).** An airliner row was laid from the aisle on the centreline, so 2 + 1 / 3 + 2 stood off to
+  the pair's side. The row shifts by half the blocks' difference: its outer seats stand equally far from the walls (the aisle
+  off the centreline toward the single side). 2 + 2 and 3 + 3 seat for seat as before; 2 + 1 / 3 + 2 builds move (the ask).
+- **WS-038 (_cage_gen S.win rimWin / rimWs).** Glazing off: no window or windscreen strip (the doors' gap and an opening's
+  coaming are not the glazing's and stay). Builds with glazing on: to the bit.
+- **WS-039 (aeroskin aeroCabinCoverage, the four doors: the editor, the flown model, a parked one, the flown bake).** The
+  cabin darkness was 1 wherever any glass was drawn - a windscreen on a skinless frame darkened every exposed member. Now:
+  skinned with glass 1, skinned without 0.4 (as before), an open frame 0 (its members are outside). Moves: skinless builds'
+  look (glass or not).
+
+## EDITOR-WINS 4 - THE REGISTRATION'S LOCK BY ITS WIDTH, THE AILERONS' SIDES, THE WING TANK'S CAP, THE WHEEL'S GRIME, THE FIN'S WIRE (28 Nov 2026; branch claude/ready/editor-wins-4)
+- **WS-053 (_cage_ui buildDecPanel).** 'lock ratio' stood far down the decals panel, under the stickers' rows, so the width
+  row it greys could not be found to free. It stands under 'width' now (the registration's own block); unticked, the width
+  is its own slider (G113.1, unchanged).
+- **WS-061 (_cage_wing pickParts `ribSplit`).** A control surface's side caps shared their corner vertices with the skin;
+  computeVertexNormals averaged the two (a 90 deg edge) and the side read dark and smeared. A face standing across the span
+  (|n.x| > 0.85 |n|, the WING-ROOT-NORMALS test) takes its own vertices on the ailerons, flaps and brakes (both planes).
+  Moves: every build's surface meshes (vertex count), not their outline or hinge.
+- **WS-043 (_cage_energy wingTankDress).** The dress tubes were wound into themselves (the quad's normal -(p cos + q sin):
+  every neck, cap, flange, strap, vent and line shaded inside out) - wound outward now; the filler cap is closed by a disc;
+  the two end plates were wound alike so one faced into the tank - each faces out of its own end (its fan's normal read
+  off the outline, so the frame's fore / aft sign does not matter). Garage and fiche only (edMarker).
+- **WS-063 (aeroskin aeroRestBake + AERO_MAIN_VS; app.js buildModel grp.userData.aeroSpin).** A wheel turns as a whole in its
+  modelMatrix and its grime was read at its live craft place - the pattern stood still under the turning tyre. The flown
+  model's wheel parts bake their meshes' rest place IN CRAFT SPACE (aRest w 3, the flight's frame: lateral z, along x, up
+  y) and the shader reads it as it is. The rain / mud reader (app.js) takes w 3 as craft already. Open: under ?flownbake=1
+  the wheels are bones of the fold (skinned) and keep the old read.
+- **WS-075 (_cage_fin).** The fin's control-cage wire (the 2D cage) was drawn whenever the EXPERT rows were on (TAIL CHANTIER
+  2 P2): the player met a debug wire in the shed. It follows the view's 'control cage' display row alone, as the fuselage's.
+
+## EDITOR-WINS 5 - wave D follow-ups (29 Nov 2026)
+
+The user's answers to wave D's questions (via A0, 29 Nov):
+- WS-041 aluminium tube ("do exactly like the steel tubes and give Alu material"): `aeroskin.js` AERO_BY_CONS had no
+  `aluTube` row, so intCons 4 fell through to tubeFabric's steelTube. It has its own row now: the steel tube's row with
+  `bareAlu` for the structure. Geometry, joints and mass do not change; an alu-tube build's tubes LOOK bare alloy.
+- WS-011 ("a new plane comes with sections fitting"): the boom frame's TOP height follows the cabin roof as its bottom
+  follows the keel (`aftRoofY` null, `_cage_gen.js` CAGE_FOLLOW_OWN / cageFollowRows; the follow tick on the row). New
+  planes are born with both null (`_new_plane.js` compose). GATE NEWPLANE: the boom-root ring meets the cabin within
+  20 mm, top and bottom. Saved builds carry numbers and do not move.
+
+## EDITOR-WINS 6 - WS-103, the rod truss's cabin-side heights (29 Nov 2026)
+
+The user (via A0, 29 Nov): "the ability to edit the top/bottom heights of the taper section on the cabin side ... when
+it's a rod boom and the taper becomes this supporting structure ... on the Chinook ... the top height of this section
+comes under the engine". Two rows, Taper section > tightening, shown on a rod with a taper and no hull:
+`taperRootTopY` / `taperRootBotY` (cage units). ABSENT = follow: the truss lands on the bulkhead's ceiling / floor
+corners as before (bit-identical; the follow readout is `sheet.taperRoot`, published by cageInterior's rod block). A set
+height slides that side's root node along the bulkhead wall (between the corner and the waist node) and adds ONE cross
+tube between the two nodes; the top tubes and the TAPER-SHELL cover follow the nodes. Drawn members only: the cage's
+rings and skin do not move, so the frame's stations (61_gen_frame.js ST[], FLAGSHIP's WS-068 bearers) do not either.
+GATE PARTS pins it (follow = corners bit for bit, one cross tube at the set height, the lowered cover faces out).
+The Chinook card's own truss height is editor-wins-7, cut on FLAGSHIP's claude/ready/ws068-mount.
