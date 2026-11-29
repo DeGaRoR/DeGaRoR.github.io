@@ -59,6 +59,13 @@ const PAVEMENT = (() => {
   const STATIC_ON = MICRO_SHADER_ON && typeof location !== 'undefined' && /[?&]pavstatic=1(?:&|$)/.test(location.search || '') && !/[?&]pave=old(?:&|$)/.test(location.search || '');
   const STATIC_U = { value: null }; let staticCache = null, staticReference = false;
   if (FIELD_ON && NOISE_ON) throw Error('Use one runway cache experiment at a time');
+  // ?pavlite=1 (PERF load, 29 Nov 2026; OFF by default, read once): THE LINK-TIME PROTOTYPE. The table program's fragment is
+  // the boot's heaviest link (43-58 s on ANGLE/D3D11 cold): fxc unrolls every constant-bound loop and inlines every call, and
+  // the micro relief's and the tracks' hash loops (no texture read, no derivative inside) unroll into thousands of ALU ops -
+  // the fleet's 4 x 4 passes x 3 wheels alone. With it on, the bounds of those loops are UNIFORMS of the same value (uPavL1 = 1,
+  // uPavL2 = 2, uPavL4 = 4): the same iterations, the same arithmetic in the same order, the loops left rolled. liteText()
+  // below; off: the text, the key and the uniforms exactly as before (GATE PAVEMENT 12b)
+  const PAVLITE = typeof location !== 'undefined' && /[?&]pavlite=1(?:&|$)/.test(location.search || '');
   const CLASSES = ['concrete', 'asphalt', 'gravel', 'dirt', 'sand', 'grass', 'snow', 'mud'];   // (SNOW-MUD: snow 6, mud 7 - the shader reads the index)
   // what each class reaches for in the library (keys of PAVEMENT_TEX_SETS), and its own numbers.
   // lanes: the concrete's paving lanes; hexRot: degrees a hex tile may turn (a brushed finish is
@@ -1996,7 +2003,51 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     for (const k of ['rough', 'normal', 'lights', 'debug']) T[k] = GLSL[k];
     T.miss = miss;
     if (miss.length) console.error('pavement: the table shader lost ' + miss.length + ' anchor(s) - ' + miss.join(' | '));
+    if (PAVLITE) { const L = liteText(T.common, T.map); T.common = L.common; T.map = L.map; T.liteMiss = L.miss; if (L.miss.length) console.warn('pavement: ?pavlite kept ' + L.miss.length + ' loop(s) constant - ' + L.miss.join(' | ')); }
     return (GLSLT = T);
+  }
+  // THE LITE TEXT (?pavlite=1): each anchor a constant-bound loop with no texture read and no derivative in its body, its
+  // bound turned into a uniform of the same value - [where, the loop head, the lite head, how many times it occurs].
+  // Anchors that are absent (a cache experiment rewrote that function) are reported and left constant.
+  const LITE_DECL = '\nuniform int uPavL1, uPavL2, uPavL4;   // ?pavlite: 1, 2, 4 - loop bounds the compiler cannot see (the loops stay rolled)';
+  const LITE_LOOPS = [
+    ['common', `for (int i = 0; i < ${NKEEP}; i++) {\n    if (i >= uKeepN) break;`, 'for (int i = 0; i < uPavL4; i++) {\n    if (i >= uKeepN) break;', 2],   // pvKeep, pvInside (a row's texelFetch: no derivative)
+    ['common', 'for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {', 'for (int y = -1; y <= uPavL1; y++) for (int x = -1; x <= uPavL1; x++) {', 1],   // pvVoro (x 3 call sites)
+    ['common', '  for (int k = 0; k < 2; k++) {', '  for (int k = 0; k < uPavL2; k++) {', 2],   // pvRuts, pvRuts2
+    ['common', 'for (int a = 0; a < 4; a++) {\n      if (a == 3) break;', 'for (int a = 0; a < uPavL4; a++) {\n      if (a == 3) break;', 1],   // pvHoles' cells
+    ['common', 'for (int m = 0; m < 2; m++) {', 'for (int m = 0; m < uPavL2; m++) {', 1],   // pvHoles' two candidates a cell
+    ['common', 'for (int j = 0; j < 4; j++) {\n    if (float(j) >= uMicro2.y) break;', 'for (int j = 0; j < uPavL4; j++) {\n    if (float(j) >= uMicro2.y) break;', 1],   // the hazards
+    ['common', 'for (int a = 0; a < 2; a++) for (int b = 0; b < 4; b++) {', 'for (int a = 0; a < uPavL2; a++) for (int b = 0; b < uPavL4; b++) {', 1],   // pvRelief's octaves
+    ['common', 'for (int b = 0; b < 2; b++) { int k = k0 + b;', 'for (int b = 0; b < uPavL2; b++) { int k = k0 + b;', 1],   // pvBand (x 10 call sites)
+    ['common', 'for (int i = 0; i < 4; i++) {\n    vec4 W = vec4(0.0);', 'for (int i = 0; i < uPavL4; i++) {\n    vec4 W = vec4(0.0);', 1],   // pvWays' four ways (x 3 call sites)
+    ['common', 'for (int s = -1; s <= 1; s += 2) {', 'for (int s = -1; s <= uPavL1; s += 2) {', 1],   // pvWays' two wheels a way
+    ['map', 'for (int ka = 0; ka < 4; ka++) for (int kb = 0; kb < 4; kb++) {', 'for (int ka = 0; ka < uPavL4; ka++) for (int kb = 0; kb < uPavL4; kb++) {', 1],   // the fleet's 16 passes
+    ['map', 'for (int j = 0; j < 4; j++) {\n            if (j == 3) break;', 'for (int j = 0; j < uPavL4; j++) {\n            if (j == 3) break;', 1],   // a pass's three wheels
+    ['map', 'for (int e = 0; e < 2; e++) {', 'for (int e = 0; e < uPavL2; e++) {', 1],   // the run-up's scour at each end
+    ['map', '        for (int k = 0; k < 2; k++) {', '        for (int k = 0; k < uPavL2; k++) {', 1],   // the strip's wandering wheel pairs
+    ['map', 'for (int k = 0; k < 4; k++) {\n        if (float(k) >= uRut2.w) break;', 'for (int k = 0; k < uPavL4; k++) {\n        if (float(k) >= uRut2.w) break;', 1],   // the shoulder's vehicle paths
+  ];
+  function liteText(common, map) {
+    const T = { common, map }, miss = [];
+    for (const [w, a, b, n] of LITE_LOOPS) { const k = T[w].split(a).length - 1; if (k !== n) { miss.push(w + ':' + a.split('\n')[0] + ' x' + k); continue; } T[w] = T[w].split(a).join(b); }
+    T.common = LITE_DECL + T.common;
+    return { common: T.common, map: T.map, miss };
+  }
+  const LITE_U = () => ({ uPavL1: { value: 1 }, uPavL2: { value: 2 }, uPavL4: { value: 4 } });
+  // ATMO's mist march in THIS program only (?pavlite): its 16-step loop holds the atlas tap (texture2D: a derivative, so fxc
+  // must unroll all 16 steps, each with its two value noises). The atlas is a render target WITHOUT mips (atmo.js rtAP:
+  // LinearFilter, generateMipmaps false), so textureLod(.., 0.0) reads exactly what texture2D reads - and with no derivative
+  // left the march may take a uniform bound (16 = uPavL4 * uPavL4) and stay rolled. The chunk is inlined at its include,
+  // patched; any anchor missing (FOREST-MIST on, a newer ATMO) leaves the include untouched
+  function liteMist(frag) {
+    const SC = typeof THREE !== 'undefined' && THREE.ShaderChunk, inc = '#include <fog_pars_fragment>';
+    if (!SC || !SC.fog_pars_fragment || frag.split(inc).length !== 2) return { text: frag, ok: false };
+    const A = 'vec4 mistField(vec2 xz) {', B = '      return texture2D(uApAtlas, t);\n    }', L = 'for (int i = 0; i < 16; i++) {\n        if (float(i) >= N) break;';
+    let c = SC.fog_pars_fragment; const a = c.indexOf(A), b = a < 0 ? -1 : c.indexOf(B, a);
+    if (a < 0 || b < 0 || c.split(L).length !== 2 || c.split(A).length !== 2) return { text: frag, ok: false };
+    c = c.slice(0, b) + '      return textureLod(uApAtlas, t, 0.0);   // ?pavlite: no mips - the same texel, no derivative\n    }' + c.slice(b + B.length);
+    c = c.replace(L, 'for (int i = 0; i < uPavL4 * uPavL4; i++) {\n        if (float(i) >= N) break;');
+    return { text: frag.replace(inc, c), ok: true };
   }
   // the table's hook: the same order as `hook`, the table text
   const hookT = sh => {
@@ -2290,8 +2341,10 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     m.name = 'pavement';
     m.uniforms = { uPavA: { value: L ? L.texA : null }, uPavN: { value: L ? L.texN : null }, uPavOn: { value: L && (L.ready || L.readyOld) ? 1 : 0 }, uPavDbg: DBG, uPavWet: WET, uPavT: { value: TAB.tex }, uPavNoise: NOISE_U, uPavField: FIELD_U, uPavWays: WAY_U, uPavStatic: STATIC_U };
     m.userData.pavTable = true;
+    if (PAVLITE) Object.assign(m.uniforms, LITE_U());
     m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hookT(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
-    m.customProgramCacheKey = () => 'pavement:T' + hookT.toString().length + PT.key + MICRO_KEY + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '');
+    if (PAVLITE) m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hookT(sh); sh.fragmentShader = liteMist(sh.fragmentShader).text; if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
+    m.customProgramCacheKey = () => 'pavement:T' + hookT.toString().length + PT.key + MICRO_KEY + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '') + (PAVLITE ? ':lite-v1' : '');
     m.heavyLink = true;   // BOOT-PROGRAMS: the boot's heaviest link (34 s cold, 10 Nov naming run) - paced links key it first
     if (PT.want && !PT.scene) m.onBeforeRender = PT.catch;
     return (TAB.mat = m);
@@ -2795,7 +2848,9 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     microWayReference: on => { wayReference = !!on; GLSLT = null; if (TAB.mat) TAB.mat.needsUpdate = true; },
     microStaticStats: () => ({ enabled: STATIC_ON && !staticReference, reference: staticReference, ...(staticCache ? staticCache.stats : {}) }),
     microStaticReference: on => { staticReference = !!on; GLSLT = null; if (TAB.mat) TAB.mat.needsUpdate = true; },
-    setSoilWet, WET, PV, PV_VEC, MODE, TAB, BATCH, tableGLSL, hookT, tableMat, isTable, pack, merge, mergeSteps, onRebuild, ab, census, get table() { return MODE.table; } };
+    setSoilWet, WET, PV, PV_VEC, MODE, TAB, BATCH, tableGLSL, hookT, tableMat, isTable, pack, merge, mergeSteps, onRebuild, ab, census, get table() { return MODE.table; },
+    // ?pavlite=1 (PERF load 29 Nov): the link-time prototype - on/off, the text transform and its loop list (GATE PAVEMENT 12b)
+    lite: { on: PAVLITE, text: liteText, mist: liteMist, loops: LITE_LOOPS, decl: LITE_DECL, uniforms: LITE_U } };
   return api;
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = PAVEMENT;
