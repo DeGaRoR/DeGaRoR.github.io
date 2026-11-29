@@ -40,6 +40,9 @@ first and the gpu lock inside (`gv.sh` writes it; RIG-PROCEDURE.md).
   camera), blended, and turned back into TEXTURE values by the card.
 - `cook.js` - the scene: terrain meshes wearing the mosaics, the far ring, every tree within the site's radius as a card
   of its species' sheet (8 level views, the game's tint, normals in the card's frame), the props textured by projection.
+  The parked vehicles' contact shadows are baked into the ground pictures (site `carShadow { k, r, cell, name }`,
+  default 0.8 / 0.45 m / 0.05 m / `^prop:(auto_|truck_)`): each vehicle's triangles from above, blurred, multiplied in
+  linear light; no mesh, no program, no texture; crops `carshadow_<picture>_<n>.png` before | after in the scene folder.
 - `install.js` - into `media/garage_view/<pack>/` and the pack list.
 - `src/viewer/garage_view.js` - the runtime: `load` (behind the first garage view), `build` (the scene in the shed's room
   frame by its true yaw; one haze uniform). `hangar.gviewFrom(pack)` stands it and takes the hand-drawn outdoors down.
@@ -164,6 +167,14 @@ put the side by side on a page for the user: a look lands whole, judged in the g
 - **jolene_cabin** (the Cabin Strip, field w1: the Shed), 22 Nov 2026: a steep valley (the ground runs 161 to 409 m
   within 420 m), 254 trees within 100 m. Its site file carries what a slope needs: `far { low -9, top 36 }`,
   `card { out 18 }`, `ground { cover true, gain [1.5, 1.5, 1.6] }`, its own `slices`.
+- **WS-107, the cars' contact shadows** (the user, 29 Nov: "bake a static shadow below the cars parked in front of the
+  garage"), 29 Nov 2026: cook.js bakes them (section 2). Cooked into jolene_home (8 vehicles, in ground_mid + ground_wide)
+  and jolene_cabin (the Unimog): plain in the ground pictures, but NOT visible from the doors. Only the works door looks
+  at cars, 60-100 m off, and from an eye 2-5 m up a 1 m ring round a car is under a pixel tall (depth shrinks by h/d^2);
+  the rest lies under the car's own body. Stills before | after, noon + golden, every room: evidence `ws107b_before`,
+  `ws107b_after` (and `cabin/`), cooked scenes `scene9`, `cabin/scene7`. The media was NOT installed (twenty pictures
+  re-encoded for no visible change); the next re-cook of a pack carries the shadows for free. A shadow seen from a door
+  needs a car within ~20 m of it.
 
 ## 7. Handover, 23 Nov 2026 (the session stood down; what a next one takes up)
 
