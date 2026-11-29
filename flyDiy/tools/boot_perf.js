@@ -217,7 +217,8 @@ const stillness = (A, B) => { if (!A || !B || A.w !== B.w || A.h !== B.h) return
     // 8.5 s saw no flight in three rows of the evening's window; a longer watch ends as soon as the flight is seen
     // (and the 8.5 s of stills are in).
     const WATCH = Math.max(8.5, +opt('rollout-watch', 8.5)) * 1000;
-    while (Date.now() - t0r < RSECS * 1000 && !(goneWall && (Date.now() - goneWall > WATCH || (flyWall && Date.now() - goneWall > 8500)))) {
+    const SNAP_END = Math.max(8500, SNAPS[SNAPS.length - 1] * 1000 + 500);   // (the watch lasts until the last still asked for is in)
+    while (Date.now() - t0r < RSECS * 1000 && !(goneWall && (Date.now() - goneWall > Math.max(WATCH, SNAP_END) || (flyWall && Date.now() - goneWall > SNAP_END)))) {
       await sleep(250);
       try { const f = JSON.parse(await ev("(()=>{const c=document.body.classList;return JSON.stringify({fly:c.contains('mode-fly')&&!c.contains('mode-ws')&&!c.contains('rollShot'),set:window.BOOT&&BOOT.set,state:window.BOOT&&BOOT.state});})()"));
         if (f.set === 'rollout' && f.state !== 'gone') seen = true;
