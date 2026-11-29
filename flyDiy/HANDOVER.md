@@ -320048,3 +320048,14 @@ tube between the two nodes; the top tubes and the TAPER-SHELL cover follow the n
 rings and skin do not move, so the frame's stations (61_gen_frame.js ST[], FLAGSHIP's WS-068 bearers) do not either.
 GATE PARTS pins it (follow = corners bit for bit, one cross tube at the set height, the lowered cover faces out).
 The Chinook card's own truss height is editor-wins-7, cut on FLAGSHIP's claude/ready/ws068-mount.
+
+## EDITOR-WINS 7 - the Chinook's truss top under its engine (WS-103's test case, 29 Nov 2026)
+
+The user (via A0, 29 Nov): "go on ws-103, and you may lower the chinook yourself first, so you can test a latest
+version". Cut on FLAGSHIP's claude/ready/ws068-mount (875482d01) with editor-wins-6 merged in. The live Chinook (plane
+list row 8, `builds/chinook_2026-09-21_corrected.json`, REALBAND's chinookm) gets `taperRootTopY: 0.42` (cage units).
+Measured headless on the merged tree (|x| < 0.35, the truss span z 0.336-0.986): the truss's cabin-side top followed
+the bulkhead's ceiling corners at 0.905 and its cover topped out at 0.945, INTO the engine (its underside 0.50-0.56 over
+the span); at 0.42 the cover tops out at 0.463, 0.057 cage units (4.2 cm) under the engine at the bulkhead and falling
+to the rod's crown at the collar. The truss is drawn members only: the frame (FLAGSHIP's bearers) does not move.
+The shed's stock row (`_cage_page5.js` "chinook") is not touched.
