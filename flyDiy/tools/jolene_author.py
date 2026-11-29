@@ -689,6 +689,10 @@ def main():
             'exclude': [
                 # the approach fans: 60 m wide at the bar, 320 m wide 450 m out (a 20 m tree at 25 m off a
                 # threshold asked A3 a 38 deg approach, G422)
+                # (THIS LIST IS BEHIND THE SHIPPED island_jolene.json: the user's rev 28 deleted x_fan13_1, x_fan02_1, x_fan3_1 (A0 then x_fan02_0), and
+                #  WS-108 - the user 29 Nov: "a vegetation exclusion zone remains at the northern end of the main runway, we need to
+                #  get rid of it and allow the trees to grow freely" - deleted x_fan13_0. The JSON is the truth; re-authoring would
+                #  bring them back)
                 {'id': 'x_fan13_0', 'poly': fan(HOME_C, HOME_HDG, HOME_LEN, 0, 60, 160, 450), 'what': ['trees']},
                 {'id': 'x_fan13_1', 'poly': fan(HOME_C, HOME_HDG, HOME_LEN, 1, 60, 160, 450), 'what': ['trees']},
                 {'id': 'x_fan02_0', 'poly': fan(W2_C, W2_HDG, W2_LEN, 0, 60, 160, 450), 'what': ['trees']},
