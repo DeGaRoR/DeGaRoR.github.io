@@ -110,7 +110,12 @@ async function tripPass(b, save) {
     const cv = (window.FLYDIY_RENDERER && FLYDIY_RENDERER.domElement) || document.querySelector('canvas'); if (cv) cv.addEventListener('webglcontextlost', () => { T.lost++; });
     T.worst = (a, z) => { let m = 0; for (const g of T.gaps) if (g[0] >= a && g[0] <= z && g[1] > m) m = g[1]; return Math.round(m); };
     return 1; })()`);
-  const now = () => J('performance.now()');
+  const now = async () => { const v = await J('performance.now()'); return typeof v === 'number' ? v : NaN; };
+  // (a hidden tab - the screen off, Chrome behind another app - draws no frame: every row would read 0 fps and time out. 29 Nov
+  //  15:22, the S20: both re-time runs came back empty that way. Say so and stop, rather than log a run of zeros.)
+  await sleep(2000);
+  F.visible = await J(`({ vis: document.visibilityState, frames: window.__TR ? __TR.gaps.length : null })`);
+  if (!F.visible || F.visible.vis !== 'visible' || !(F.visible.frames > 5)) { F.abort = 'the tab is hidden or draws no frame (' + JSON.stringify(F.visible) + '): the phone unlocked, Chrome in front'; log('trip: ' + F.abort); save(); return F; }
   // (flying = the autopilot has a phase and the screen is down - the sim's t is not on the phone's worker-backed sim)
   const st = () => J(`(() => { const b = document.body.classList; let ph = null, at = null; try { const a = window.FLIGHT_PROBE && FLIGHT_PROBE.ap && FLIGHT_PROBE.ap(); if (a) { ph = a.phase || null; at = +a.t || 0; } } catch (e) {}
     return { ws: b.contains('mode-ws'), shot: b.contains('rollShot'), boot: window.BOOT && BOOT.state, ph, at }; })()`);
@@ -132,7 +137,7 @@ async function tripPass(b, save) {
     let t1 = null;
     for (let i = 0; i < 360 && !t1; i++) { await sleep(500); const s = await st(); if (s.err) { T.err = s.err; break; } if (!s.ws && !s.shot && s.boot === 'gone' && s.ph && s.at > 0.5) { t1 = Date.now(); T.phase0 = s.ph; } }
     T.toFlying = t1 ? +((t1 - t0) / 1000).toFixed(1) : null;
-    const b1 = await now(); T.worstOut = await J(`__TR.worst(${a}, ${b1})`);
+    const b1 = await now(); T.worstOut = a === a && b1 === b1 ? await J(`__TR.worst(${a}, ${b1})`) : null;   // (NaN: the page did not answer)
     // the flight's frames IN THE CLIMB (the reload pass's own spot: ROLL + 25 s, past ROLL): the two trips compared at one place
     let c0 = null; for (let i = 0; i < 360 && t1 && !c0; i++) { await sleep(500); const s = await st(); if (s.ph === 'CLIMB') c0 = Date.now(); }
     T.climbAt = c0 ? +((c0 - t0) / 1000).toFixed(1) : null;
@@ -143,7 +148,7 @@ async function tripPass(b, save) {
     for (let i = 0; i < 240 && !t3; i++) { await sleep(250); const s = await st(); if (s.err) { T.err = s.err; break; } if (s.ws && s.boot === 'gone') t3 = Date.now(); }
     T.back = t3 ? +((t3 - t2) / 1000).toFixed(1) : null;
     await sleep(3000);
-    const d = await now(); T.worstBack = await J(`__TR.worst(${c}, ${d})`);
+    const d = await now(); T.worstBack = c === c && d === d ? await J(`__TR.worst(${c}, ${d})`) : null;
     T.garageAfter = { mem: await mem(), frames: await frames(8) };
     F.trips.push(T); save(); log('trip ' + n + ': ' + JSON.stringify(T).slice(0, 400));
   }
