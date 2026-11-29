@@ -308,6 +308,10 @@ const GATES = [
   // G3791 (PHONE-TESTFLIGHT): the phone's test-flight page (?profile=phone&testflight=1): the world's rows on the test
   // field, out on the pilot as the boot lifts, armed, the hand refused, the shed's button reloads the garage page
   { id: 'UISMOKE-PHONEFLY', file: 'test_ui_smoke.js', argv: ['--phonefly'], tier: 'core', wall: 120 },
+  // WS-051 (MOBILE-LOOP, 28 Nov 2026): THE GARAGE SURVIVES A PHONE'S TAB SWITCH - a lost and restored WebGL context re-bakes
+  // the studio's reflections (they came back black: every metal panel and pane of glass), and an edit still waiting out
+  // the autosave's 400 ms is written when the page goes (pagehide / hidden), with a negative control (_ctxrestore_check.js)
+  { id: 'CTXRESTORE', file: '_ctxrestore_check.js', tier: 'core', wall: 240 },
   // G3790-G3794 (PHONE-TESTFLIGHT): THE TEST FIELD - makeWorld's opts.flat (the ground 0, HOME alone, no water, town or
   // tree; small), the page's switches (the loader's pill, the boot, the worker, the phone's flight variant), and the Cub,
   // the Jodel and the Cessna each flying the pilot's circuit on it and arriving (the Cub's also on the analytic world: the
