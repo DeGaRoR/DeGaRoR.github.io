@@ -233,7 +233,43 @@ function deskForBlock(BP) {
   return o;
 }
 
-var NODE_API = { FIGS: FIGS, FIG_GROUPS: FIG_GROUPS, IDENT: IDENT, figNum: figNum, figOf: figOf, parseFig: parseFig,
+// ---- THE PLAQUE'S COMPARISON (REF-WIZARD 2; the user: "have a new plaque function compare quickly to ref figures") ----
+// Only the figures the reference GIVES are compared (partial is the rule); a range is a match anywhere inside it. `ours`:
+// the plaque's own numbers (genShakedown's sheet: Sw, empty, Vs, VCruise, climbRate) and the build's dimensions as the
+// reference section measures them (span, length, height off the floor). A figure in another unit is converted when
+// the unit is a common one, else left out (never guessed).
+var CMP = [
+  ['geometry.span', 'span', 'm', function (o) { return o.span; }, 0.02, 0.05],
+  ['geometry.length', 'length', 'm', function (o) { return o.len; }, 0.02, 0.05],
+  ['geometry.height', 'height', 'm', function (o) { return o.hgt; }, 0.03, 0.08],
+  ['geometry.wingArea', 'wing area', 'm2', function (o) { return o.Sw; }, 0.03, 0.08],
+  ['specs.empty', 'empty mass', 'kg', function (o) { return o.empty; }, 0.05, 0.12],
+  ['perf.Vs1', 'stall, clean', 'km/h', function (o) { return o.Vs != null ? o.Vs * 3.6 : null; }, 0.05, 0.12],
+  ['perf.cruise', 'cruise', 'km/h', function (o) { return o.VCruise != null ? o.VCruise * 3.6 : null; }, 0.05, 0.12],
+  ['perf.roc', 'climb', 'm/s', function (o) { return o.climbRate; }, 0.10, 0.25],
+];
+var UNIT = { 'm': ['m', 1], 'ft': ['m', 0.3048], 'in': ['m', 0.0254], 'm2': ['m2', 1], 'ft2': ['m2', 0.09290304],
+  'kg': ['kg', 1], 'lb': ['kg', 0.45359237], 'lbs': ['kg', 0.45359237], 'km/h': ['km/h', 1], 'kt': ['km/h', 1.852],
+  'kts': ['km/h', 1.852], 'mph': ['km/h', 1.609344], 'm/s': ['m/s', 1], 'ft/min': ['m/s', 0.00508], 'fpm': ['m/s', 0.00508] };
+function compare(ref, ours) {
+  var out = [];
+  for (var i = 0; i < CMP.length; i++) {
+    var c = CMP[i], f = figOf(ref, c[0]);
+    if (!f) continue;
+    var u = UNIT[f.unit || c[2]], o = c[3](ours || {});
+    if (!u || u[0] !== c[2] || o == null || !isFinite(o)) continue;
+    var lo, hi;
+    if (Array.isArray(f.v) && f.v.length === 2 && isFinite(f.v[0]) && isFinite(f.v[1])) { lo = Math.min(f.v[0], f.v[1]) * u[1]; hi = Math.max(f.v[0], f.v[1]) * u[1]; }
+    else if (typeof f.v === 'number' && isFinite(f.v)) lo = hi = f.v * u[1];
+    else continue;
+    var near = o < lo ? lo : o > hi ? hi : o, d = near ? (o - near) / near : 0;
+    out.push({ key: c[0], label: c[1], unit: c[2], ours: o, lo: lo, hi: hi, d: d,
+      cls: Math.abs(d) <= c[4] ? 'ok' : Math.abs(d) <= c[5] ? 'warn' : 'bad', src: f.src || '' });
+  }
+  return out;
+}
+
+var NODE_API = { compare: compare, CMP: CMP, FIGS: FIGS, FIG_GROUPS: FIG_GROUPS, IDENT: IDENT, figNum: figNum, figOf: figOf, parseFig: parseFig,
   fmtFig: fmtFig, setFig: setFig, deskAnchor: deskAnchor, deskMetres: deskMetres, deskView: deskView,
   deskToViews: deskToViews, viewsToDesk: viewsToDesk, deskForBlock: deskForBlock };
 if (typeof module !== 'undefined' && module.exports) { module.exports = NODE_API; return; }
@@ -389,7 +425,7 @@ function panel(U) {
 }
 
 window.REF_BLOCK = {
-  panel: panel, summary: summary,
+  panel: panel, summary: summary, compare: compare,
   FIGS: FIGS, FIG_GROUPS: FIG_GROUPS, IDENT: IDENT,
   figNum: figNum, figOf: figOf, parseFig: parseFig, fmtFig: fmtFig, setFig: setFig,
   deskToViews: deskToViews, viewsToDesk: viewsToDesk, deskForBlock: deskForBlock, deskMetres: deskMetres,

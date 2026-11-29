@@ -2411,3 +2411,29 @@ body.shot #gmPanel, body.shot #gmMenu { display:none !important; }
   background:var(--ed-plate); border:1px solid var(--ed-border); border-radius:8px; font:400 12px/1.5 'IBM Plex Sans';
   color:var(--ed-ink); text-align:center; pointer-events:none; }
 #bpvMsg[hidden] { display:none; }
+
+/* REF-WIZARD 2: THE GUIDE (ref_wizard.js) - a card at the view's lower left, over the blueprint view, never its centre */
+#rwCard { position:absolute; left:12px; bottom:72px; width:min(360px, calc(100% - 24px)); max-height:calc(100% - 220px);
+  overflow:auto; padding:10px 12px; background:var(--ed-plate); border:1px solid var(--ed-border); border-radius:8px;
+  font:400 12px/1.45 'IBM Plex Sans'; color:var(--ed-ink); }
+#rwCard[hidden] { display:none; }
+#rwCard .rwHead { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+#rwCard .rwHead .rwX { flex:none; margin-left:auto; padding:2px 7px; }
+#rwCard .rwHead > b { font-weight:600; flex:none; }
+#rwCard .rwDots { display:flex; gap:3px; flex:1; justify-content:flex-end; }
+#rwCard .rwDot { width:18px; height:18px; padding:0; border-radius:50%; border:1px solid var(--ed-btn-bd);
+  background:var(--ed-btn-bg); color:var(--ed-dim); font:500 10px/1 'IBM Plex Sans'; cursor:pointer; }
+#rwCard .rwDot.done { color:var(--ed-ink); }
+#rwCard .rwDot.on { background:var(--ed-acc); color:var(--ed-acc-ink); border-color:var(--ed-acc); }
+#rwCard h3 { margin:10px 0 2px; font:600 13px/1.3 'IBM Plex Sans'; }
+#rwCard .rwWhat, #rwCard .rwNote { margin:0 0 8px; color:var(--ed-dim); }
+#rwCard .rwForm { display:grid; grid-template-columns:1fr; gap:4px; }
+#rwCard .rwForm label, #rwCard .rwName { display:flex; align-items:center; gap:6px; color:var(--ed-dim); }
+#rwCard .rwForm input, #rwCard .rwName input { flex:1; min-width:0; margin-left:auto; max-width:190px; padding:3px 6px;
+  background:var(--ed-btn-bg); border:1px solid var(--ed-btn-bd); border-radius:5px; color:var(--ed-ink); font:inherit; }
+#rwCard .rwForm small { width:34px; flex:none; color:var(--ed-faint); }
+#rwCard .rwCards, #rwCard .rwBtns { display:flex; flex-wrap:wrap; gap:5px; margin:4px 0 8px; }
+#rwCard .rwChecks > div, #rwCard .rwNums > div { color:var(--ed-dim); }
+#rwCard .rwChecks > .ok, #rwCard .rwNums > .ok { color:var(--ed-ink); }
+#rwCard .rwNums > .bad { color:var(--ed-warn); }
+#rwCard .rwNav { display:flex; gap:6px; margin-top:8px; }

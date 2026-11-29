@@ -831,3 +831,24 @@ plane". Ready `claude/ready/ref-wizard-1`:
   zoom moves the last outline until the next lands. GATE REFBLOCK holds the slices byte for byte against the whole.
   The button: the garage's top bar (editor.js QUICK `bpview`, beside Indicators), lit while the view is up. Touch: drag
   pans, two fingers zoom (pointer events, `touch-action: none`).
+
+### The wizard and the plaque's comparison (ref-wizard-2)
+
+- **"✚ new from ref" opens the guide in the garage** (`src/viewer/ref_wizard.js`, window.REF_WIZARD; the shelf's
+  `gNewRef`): a card at the view's lower left, seven steps, each skippable and revisitable (partial is the rule):
+  1 the real aeroplane (name, variant, engine and nine quick figures - the rest in Reference plane > Figures; held as a
+  draft until a build is chosen, so it never lands on whatever was open); 2 start from (the aeroplane on the stand, or
+  a fresh archetype card: designBake + GARAGE_SPEC.set, then the reference set on it); 3 the blueprint (the desk - the
+  same one the reference section opens - and a checklist: sheet, scale, side / top / front, ground line); 4 sections and
+  lengths (the blueprint view from the side, snapped once, the fuselage's parts one tap away in the properties column,
+  ours against the reference length); 5 top (wing, stabiliser, fin; span); 6 front (wing placement, stabiliser seat,
+  main gear; span and track off the outline's wheels); 7 into the garage (a name, GARAGE_SPEC.save, the three views as
+  matched kept as small JPEGs in the sheet store and named in `ref.shots`).
+- **BP_VIEW's wizard handles** (they came with ref-wizard-1): `snap`, `box(view)` (the build's extent in a view's metres), `track()` (the main wheels' track off
+  the outline: the gear's lowest 12 cm, each side's mean span station) and `snapshot(view, w, h)` (a fitted still in a
+  canvas of its own, the screen's view untouched).
+- **The plaque's "against the reference" section** (app.js, plaque.js's section line, `REF_BLOCK.compare`): only the
+  figures the reference GIVES - span, length, height (the reference section's own measure: off the floor), wing area,
+  empty mass (or its basic operating alias), the clean stall, cruise, climb; a range is a match anywhere inside it;
+  feet, knots, mph, lb, ft2 and ft/min are converted, any other unit is left out, never guessed. Plain inside 2-10 %
+  (by figure), amber past it, red past the second band. GATE REFBLOCK holds the comparison.
