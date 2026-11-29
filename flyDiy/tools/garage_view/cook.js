@@ -83,11 +83,11 @@ const FAR = FARG.length >= 6 ? { R: FARG[0].near, eye: FARG[0].eye } : null;
 // ================= THE CARS' CONTACT SHADOWS ===================================================================================
 // (WS-107, the user, 29 Nov: "we could bake a static shadow below the cars parked in front of the garage"). The ground pictures were
 // shot with the vehicles hidden, so nothing darkens under them. Each vehicle the props capture holds (SITE.carShadow.name, default
-// prop:auto_* / prop:truck_*): its own triangles seen from straight above, rasterised at `cell` m, blurred (three box passes of `r` m:
+// prop:auto_* / prop:truck_*): its own triangles seen from straight above, rasterised at `cell` m, blurred (three box passes of `r` m - 0.55 / 0.3 did not show from the doors, 40-100 m off: 29 Nov:
 // soft, fading out about 2 r past the outline), multiplied into every ground picture that lies under it, in linear light:
 // texel x (1 - k x the blurred cover). A static, sunless contact shadow: no mesh, no program, no new texture - the ground's own texels.
 // Each picture that holds a car leaves a crop, before | after, round it: carshadow_<picture>_<n>.png (for the page).
-const CS = Object.assign({ k: 0.55, r: 0.3, cell: 0.05, name: '^prop:(auto_|truck_)' }, SITE.carShadow || {});
+const CS = Object.assign({ k: 0.8, r: 0.45, cell: 0.05, name: '^prop:(auto_|truck_)' }, SITE.carShadow || {});
 const CARS = [];
 { const seen = [], re = new RegExp(CS.name), f32 = b => { const u = Buffer.from(b, 'base64'); return new Float32Array(u.buffer, u.byteOffset, u.length / 4); },
     u32 = b => { const u = Buffer.from(b, 'base64'); return new Uint32Array(u.buffer.slice(u.byteOffset, u.byteOffset + u.length)); };
