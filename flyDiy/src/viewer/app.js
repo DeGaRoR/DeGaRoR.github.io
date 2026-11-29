@@ -1298,13 +1298,13 @@
   const probePadPool = { point: [], spot: [] };
   // THE AIRCRAFT'S LIGHT STAND-INS (craftLightsGuess, syncLightLayout): one group, held here so the cube's dress (below, it can
   // run at boot) can set it aside - the cube excludes the subjects and their lights, so it must not see their stand-ins either
-  const LSI = { g: null, m: null, n: 0, sig: null };
+  const LSI = { by: new Map(), m: null, n: 0, sig: null };
   function probeLightPadding(subjects) {
     const enabled = typeof window !== 'undefined' && (window.FLYDIY_PROBE_PAD === true ||
       (window.FLYDIY_PROBE_PAD !== false && /[?&]probepad=1(&|$)/.test(location.search)));
-    const aside = !!(LSI.g && hangarScene && LSI.g.parent === hangarScene);
-    if (aside) hangarScene.remove(LSI.g);
-    const back = () => { if (aside && LSI.g && !LSI.g.parent) hangarScene.add(LSI.g); };
+    const sg0 = hangarScene && LSI.by.get(hangarScene), aside = !!(sg0 && sg0.parent === hangarScene);
+    if (aside) hangarScene.remove(sg0);
+    const back = () => { if (aside && !sg0.parent) hangarScene.add(sg0); };
     if (!enabled || craftInProbe || !hangarScene) return back;
     const count = { point: 0, spot: 0 }, seen = new Set();
     for (const subject of subjects) {
@@ -16875,49 +16875,53 @@
   }
   function craftLightsKeep() { const sg = craftLightSig(); if (sg) try { localStorage.setItem(CRAFT_LIGHTS, sg); } catch (e) {} }
   function craftLightsWant() { let want = '2,1'; try { want = localStorage.getItem(CRAFT_LIGHTS) || want; } catch (e) {} return want; }
-  function lightStandIns(want) {
-    if (!LSI.g || LSI.g.userData.sig !== want) {
-      if (LSI.g && LSI.g.parent) LSI.g.parent.remove(LSI.g);
-      const [np, ns] = want.split(',').map(Number), g = new THREE.Group();
-      for (let i = 0; i < (np || 0); i++) g.add(new THREE.PointLight(0xffffff, 0, 2, 1.6));  // pre-ok: intensity 0: a compile stand-in
-      for (let i = 0; i < (ns || 0); i++) { const L = new THREE.SpotLight(0xffffff, 0, 120, 0.42, 0.5, 1.2); g.add(L); g.add(L.target); }  // pre-ok: intensity 0: a compile stand-in
-      g.userData.sig = want; g.name = 'craftLightStandIns'; LSI.g = g;
-    }
-    return LSI.g;
-  }
-  function craftLightsGuess(fn) {
-    const sg = craftLightSig();
-    if (sg && sg !== '0,0') {   // (no model yet at the town step: the one loading builds it at 'spec')
-      // (lever 2: the frames' stand-ins may stand in the world while the task draws the aircraft there - set aside meanwhile)
-      const p = LSI.g && LSI.g.parent && craftLightsDrawnIn(LSI.g.parent) ? LSI.g.parent : null;
-      if (!p) return fn();
-      p.remove(LSI.g); try { return fn(); } finally { if (!LSI.g.parent && !craftLightsDrawnIn(p)) p.add(LSI.g); }
-    }
-    const g = lightStandIns(craftLightsWant());
-    if (!g.children.length) return fn();
-    const was = g.parent; scene.add(g);
-    try { return fn(); } finally { scene.remove(g); if (was) was.add(g); }
-  }
-  // ONE LIGHT LAYOUT PER SCENE IN THE FRAMES TOO (29 Nov, the user's shader lever 2: "do"): the key state of a cold load (the
-  // program recorder's `ks`) showed every lit material of the shed linked TWICE - once before the aircraft was in it (1 point,
-  // 5 spots: 115 programs), once with the aircraft's own 2 point + 1 spot (95) - and the world's the same (13). The compile tasks
-  // already wore the stand-ins above; the FRAMES did not. Before each frame, the scene about to be drawn wears the same stand-ins
-  // (intensity 0, no shadow: no light, only the key) whenever the aircraft's lights are not drawn in it, so a lit material is keyed
-  // once per scene. ?lightlayout=0 the old way
+  // THE STAND-INS, ONE GROUP PER SCENE (lever 2): made with the aircraft's light signature (intensity 0, no shadow: no light, only
+  // the program key's counts). Their VISIBILITY IS READ LIVE (the 14:01 census: a group left in the shed while the aircraft was
+  // hidden, then paths that show it for one call - the roll-out shot, the craft step's compile - drew stand-ins AND lights, 5 point
+  // / 7 spot, 88 programs): three's own traversal asks at every render and compile, and a group shows only while the aircraft's
+  // own lights are not drawn in the scene it stands in. Without the live rule (?lightlayout=0) the group is the compile tasks' one,
+  // as before: visible, added for the task and taken out after it
   const LIGHT_LAYOUT = !/[?&]lightlayout=0(?:&|$)/.test(typeof location !== 'undefined' ? location.search : '');
   function craftLightsDrawnIn(S) {
     if (!model || !model.grp) return false;
     for (let o = model.grp; o; o = o.parent) { if (o.visible === false) return false; if (o === S) return true; }
     return false;
   }
+  function lightStandIns(want, S) {
+    const k = LIGHT_LAYOUT && S ? S : 'task';
+    let g = LSI.by.get(k);
+    if (!g || g.userData.sig !== want) {
+      if (g && g.parent) g.parent.remove(g);
+      const [np, ns] = want.split(',').map(Number); g = new THREE.Group();
+      for (let i = 0; i < (np || 0); i++) g.add(new THREE.PointLight(0xffffff, 0, 2, 1.6));  // pre-ok: intensity 0: a compile stand-in
+      for (let i = 0; i < (ns || 0); i++) { const L = new THREE.SpotLight(0xffffff, 0, 120, 0.42, 0.5, 1.2); g.add(L); g.add(L.target); }  // pre-ok: intensity 0: a compile stand-in
+      g.userData.sig = want; g.name = 'craftLightStandIns';
+      if (k !== 'task') Object.defineProperty(g, 'visible', { configurable: true,
+        get() { const P = this.parent, sg = LSI.sig; return !(P && sg && sg !== '0,0' && craftLightsDrawnIn(P)); },
+        set(v) {} });
+      LSI.by.set(k, g);
+    }
+    return g;
+  }
+  function craftLightsGuess(fn) {
+    const sg = craftLightSig();
+    if (sg && sg !== '0,0') return fn();   // (no model yet at the town step: the one loading builds it at 'spec'; lever 2's groups hide themselves)
+    if (LIGHT_LAYOUT) { syncLightLayout(scene); return fn(); }   // (lever 2: the world's own group, live)
+    const g = lightStandIns(craftLightsWant());
+    if (!g.children.length) return fn();
+    scene.add(g);
+    try { return fn(); } finally { scene.remove(g); }
+  }
+  // ONE LIGHT LAYOUT PER SCENE IN THE FRAMES TOO (29 Nov, the user's shader lever 2: "do"): the key state of a cold load showed
+  // every lit material of the shed linked TWICE - before the aircraft was in it (1 point, 5 spots) and with its own 2 point + 1
+  // spot - and the world's the same. Each scene keeps its group (above); this puts it there and keeps its signature the model's
   function syncLightLayout(S) {
     if (!LIGHT_LAYOUT || !S) return;
-    // (the model's signature walks its graph: once per model, and again every 120 frames - setupLights adds the lamps' lights
+    // (the model's signature walks its graph: once per model, and again every 120 calls - setupLights adds the lamps' lights
     //  after the model is made)
     if (LSI.m !== model || ++LSI.n >= 120) { LSI.m = model; LSI.n = 0; LSI.sig = craftLightSig(); }
     const sg = LSI.sig, has = sg && sg !== '0,0';
-    if (has && craftLightsDrawnIn(S)) { if (LSI.g && LSI.g.parent === S) S.remove(LSI.g); return; }
-    const g = lightStandIns(has ? sg : craftLightsWant());
+    const g = lightStandIns(has ? sg : craftLightsWant(), S);
     if (g.children.length && g.parent !== S) S.add(g);
   }
   // the shed as the roll-out shot draws it, for one synchronous call: the craft in the shed (a world compile may hold it
