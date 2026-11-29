@@ -319934,3 +319934,30 @@ L40L+M's named list stands.
 - Codex codex/wingwright-controls-audit 715c6f1dc (as 2dc38f21c): manual control precision and HOTAS takeover in input.js / input_panel.js / app.js, tests in test_input.js; NO physics change (Codex's handoff reports/A0-controls-handoff.txt asked for the full battery on the merged tree: done, below).
 - story-11 (the STOL-kit cards moved, mission_feas / story_feas), perf-trace-11.
 - BATTERY (13 chunks of 30, two at a time, cc856084d): the red set is master's own (the same gates as L40N minus MEDIA, TOW, UISMOKE, now green); red_diff by check name vs L40N / L40M / L40L: NEW 0, except BENCHTIME (jodel 6755 ms, cessna 7908 ms vs 6000) which ran with the package at 100 C - re-run alone at 80 C: PASS. MASTER-GREEN owns the standing reds.
+
+## WS-065 LAZAIR-THRUST (A0, 29 Nov 2026) - a rod boom's thrust along its drawn shaft; claude/ready/ws065-lazair-thrust
+THE CAUSE (the user: "the Lazair cannot taxi ... the pilot crashes it by doing an unintentional looping ... I think a problem
+is the thrust direction"): 30_solver turned each engine's force from the BODY axis (bodyAxes: refs.noseFrame -> refs.tailMid),
+which on a rod boom climbs with the rod (the Lazair's 10.78 deg; Archaeopteryx 7.80, buggy 5.87, superpetrel 5.79). Its
+-7.5 deg up-tilt flew as 3.3 deg DOWN; full power from rest put 504 N m nose-down about the CG and flipped it over the nose
+wheel in ~3 s (node), and the page's pilot rejected every take-off (ABORT at 5 s, both personas).
+THE FIX: 62_gen_aero genParams params.thrAxis (rod builds only, S.fuse.boom === 'rod'): per engine [A, B] so the force is
+-(A xAft + B yUp) along the DRAWN shaft; 30_solver's thrust and its wash (WAX/WAXV) read it. Non-rod builds: params
+identical, BIT-IDENTICAL flights (p/v md5 at 10/20/30/40 s: cub, c172, jodel, dc3, stearman, pc6_drafting). 64c_gen_aids +
+app.js: the garage's thrust arrow, line and moment read the FLOWN line on every build (t.force: thrAxis on a rod, else the
+body line turned by engTilt), carried back to the design frame.
+EVIDENCE: real page runs (headed, the user's Lazair loaded, expert + student, Skip to line-up): BEFORE rejected take-off at
+5 s both; AFTER rolls 5.6 s, lift-off 25.9 m/s at 11 s, climbs to ~320 m with no loop, flies the circuit. Rods that move
+(params same bar thrAxis): Rufus and the Chinook fly their pilot_trace circuits the same to 0.1 s / 1 m; the Archaeopteryx
+goes from a rejected take-off (331 N pointed 8.7 deg into the ground) to a full circuit and landing.
+STILL OPEN (separate, told the user): (1) TAXI: the Lazair spins on the ground (mains 0.21 m ahead of the CG, castoring tip
+wheels refs.xwFree give no side force) - WS-065b, the user: taxi by differential brake / differential thrust; the same
+castoring tips make TAILWHEEL K5 (the Chinook as a Lazair) a knife-edge on master. (2) The go-around tumble: Vh 0.127 and the
+thrust 0.47 m over the CG - full power from idle pitches it -60 deg.
+GATES (5 chunks, branch vs base e58dfaa99, by check name): NEW reds 0. PLANELISTS green (the 24 Nov Lazair / Minimax fixtures
+moved to tools/fixtures/test_copies/ with legacy rows). Rows that MOVE BY DESIGN on rod builds, on gates already red on
+master (not re-pinned - a re-pin would clear master's own reds; owners MASTER-GREEN): ENGCONFIG fingerprints of
+build_v8_pusher, chinook_2026-09-21_corrected, build_v7_ultralight, test_copies/build_v7_twin, test_copies/rufus; STOL's
+"draws to the bit master did" rows for the rod cards (chinook, roadster, ul1, floatplane, pusherPod ...) and rufus's row.
+TOW: the Archaeopteryx now LANDS its tow circuit on the runway (was capsized) but at 18.7 m/s sink - still red; ALTIPORT and
+PAGE are red on base too (run alone: identical; master's TOW battery never reached them - its 1800 s wall).
