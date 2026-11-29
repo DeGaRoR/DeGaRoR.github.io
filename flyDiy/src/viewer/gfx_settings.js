@@ -452,7 +452,9 @@
     // for THIS page only: not saved, so a desktop that looked at ?profile=phone keeps its own choice; ?gfx= still wins.
     // On the desktop profile the table says null and nothing here runs
     try { const pp = W.PROFILE && W.PROFILE.get && W.PROFILE.get('preset');
-          if (pp && PRESETS[pp] && !/[?&]gfx=/.test((W.location && W.location.search) || '')) { Object.assign(S, PRESETS[pp]); S.preset = pp; S.build = pp; if (!S.fpsOwn) S.fps = FPS_OF(pp); } } catch (e) {}
+          if (pp && PRESETS[pp] && !/[?&]gfx=/.test((W.location && W.location.search) || '')) { Object.assign(S, PRESETS[pp]); S.preset = pp; S.build = pp; if (!S.fpsOwn) S.fps = FPS_OF(pp);
+            // WS-091 (MOBILE-LOOP 2): the profile's render scale over its preset's (profile.js 'scale'; null = the preset's)
+            const ps = W.PROFILE.get('scale'); if (ps != null && (OPTIONS.find(o => o.k === 'scale') || { steps: [] }).steps.some(t => t.v === ps)) S.scale = ps; } } catch (e) {}
   };
   // G1526: the town this page builds - the row, under the budget's cap (potato / laptop) and the software rung (always 'nearby')
   const townAll = () => S.town === 'all' && budget().town !== 'nearby' && !SOFT;

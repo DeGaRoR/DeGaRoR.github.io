@@ -5647,7 +5647,8 @@ function aeroGlass(THREE, o) {
   // few hours while the pane's alpha still hung off the specular; with
   // transmission gone (measured out, above) the alpha is the opacity and
   // the exemption was unjustified complexity, so it went.
-  m.envMapIntensity = m.userData.env0 * AERO_ENV_F;
+  m.envMapIntensity = m.userData.env0 * AERO_ENV_F * AERO_GLASS_K;   // (x the room's glass factor: aeroSetGlassRoom)
+  if (AERO_GLASS_ENV) m.envMap = AERO_GLASS_ENV;                     // (the room's glass reflections, the studio's)
   m.onBeforeCompile = AEROGLASS_HOOK;
   m.fog = false;      // S4: the pane is an additive pass in the near field - no aerial perspective on it
   AERO_POOL.set(key, m);
@@ -5986,7 +5987,31 @@ function aeroSetGlassBlend(THREE, linear) {
 function aeroSetEnv(f) {
   AERO_ENV_F = f;
   for (const m of AERO_BUILT)
-    m.envMapIntensity = (m.userData.env0 || 1) * f;
+    m.envMapIntensity = (m.userData.env0 || 1) * f * (m.userData.aeroFinish === 'glass' ? AERO_GLASS_K : 1);
+}
+// THE ROOM'S GLASS FACTOR (MOBILE-LOOP 2, WS-052; the user: "Glass is barely visible when using the phone interface").
+// A pane is seen by what it reflects (the add pass) and what it darkens (the multiply pass). In the shed both have
+// something to work on: a lit room to mirror, a lit cabin and floor behind. The phone's black studio (studio.js) has
+// neither: the multiply darkens black, and the reflection is a near-black dome at the factor no room ever set (1) - so
+// the glass vanished. Scaling that reflection alone did nothing (the K ladder 1-5 on the box's card, 29 Nov: under 25
+// pixels of a 640 x 720 still moved - a multiple of black is black). So the studio gives the PANES their own, lighter
+// reflections (a second bake: the same soft boxes in a grey dome - studio.js) while it stands, and puts the room's back
+// when it goes; the metals keep the look the user tuned on the S20 (PHONE-1b). k still scales the panes' intensity.
+// Every pane built after takes both at birth.
+let AERO_GLASS_K = 1, AERO_GLASS_ENV = null;
+function aeroGlassRoomOn(m) {
+  m.envMapIntensity = (m.userData.env0 || 1) * AERO_ENV_F * AERO_GLASS_K;
+  if ((m.envMap || null) !== AERO_GLASS_ENV) { m.envMap = AERO_GLASS_ENV; m.needsUpdate = true; }
+}
+// scene: the room's scene, walked too - a pane CLONED off the pool (app.js's per-mesh copies) is not in AERO_BUILT, and
+// after a restored context it kept the old bake, disposed (GATE PHONEFX caught it, 29 Nov)
+function aeroSetGlassRoom(k, env, scene) {
+  AERO_GLASS_K = k > 0 ? +k : 1;
+  AERO_GLASS_ENV = env || null;
+  const fix = m => { if (m && m.userData && m.userData.aeroFinish === 'glass') aeroGlassRoomOn(m); };
+  for (const m of AERO_BUILT) fix(m);
+  if (scene && scene.traverse) scene.traverse(o => { if (o.isMesh) for (const m of (Array.isArray(o.material) ? o.material : [o.material])) fix(m); });
+  return AERO_GLASS_K;
 }
 
 // the pool is keyed on look, so a rebuild reuses; this is for a teardown that
@@ -6002,7 +6027,7 @@ if (typeof window !== 'undefined')
                       AERO_GLASS, AERO_SKIN_ROLES, aeroFinishFor, aeroIsSkin, GLASS_MATS, aeroGlassMat,
                       aeroMaterial, aeroGlass,
                       aeroGlassTint, aeroGlassCompanion, GLASS_DEF,
-                      aeroGlassSpec,
+                      aeroGlassSpec, aeroSetGlassRoom, get glassRoomK() { return AERO_GLASS_K; }, get glassRoomEnv() { return AERO_GLASS_ENV; },
                       aeroIsInside, aeroCabinHook, aeroSetCabin, aeroSetFootwell, aeroSetHoles,
                       aeroRestBake,   // G2750
                       AERO_CABIN_DEF, aeroDecOk,

@@ -8521,6 +8521,9 @@
   //   and fading with age. Two per float when planing: the step's own.
   // Cheap: one Points and one ribbon mesh per float, fixed buffers, on
   // `craft` in world coordinates. Nothing here touches the physics.
+  // WS-091 (MOBILE-LOOP 2): the phone PROFILE's fx 'few' (profile.js; ?fx=full gives the preset's back): the dust's few
+  // tier, no rain streaks, the water's spray pools halved - read when each pool is made
+  const FX_FEW = () => { try { return !!(window.PROFILE && window.PROFILE.is && window.PROFILE.is('fx', 'few')); } catch (e) { return false; } };
   const SPRAY_N = 1400, WAKE_N = 48;   // (G2838b: many small drops - the pool per float)
   let waterFx = null;
   // G2090 (WATER-LOOK): THE WET BODY'S SPRAY POOL - a build without floats meets the water on its belly, its flying
@@ -8537,7 +8540,7 @@
   function wetPoolGet() {
     if (typeof location !== 'undefined' && /[?&]waterfx=0(?:&|$)/.test(location.search)) return null;
     if (wetPool || !window.SPRAY || !THREE.InstancedBufferGeometry) return wetPool;
-    wetPool = SPRAY.make(THREE, WET_N); wetPool.mesh.visible = false;
+    wetPool = SPRAY.make(THREE, FX_FEW() ? WET_N >> 1 : WET_N); wetPool.mesh.visible = false;   // (WS-091: halved on the phone's few)
     scene.add(wetPool.mesh);
     return wetPool;
   }
@@ -8559,7 +8562,7 @@
     const nF = HY.floats.length;
     // THE SPRITES (H7.1, G460.9): spray.js's instanced quad batch - lit, soft, motion-stretched, two kinds
     // (droplets and puffs); the Points (0.1 m additive squares) are the fallback without the module
-    const NP = SPRAY_N * nF;
+    const NP = (FX_FEW() ? SPRAY_N >> 1 : SPRAY_N) * nF;   // (WS-091: halved on the phone's few)
     let spray = null, pts2;
     if (window.SPRAY && THREE.InstancedBufferGeometry) { spray = SPRAY.make(THREE, NP); pts2 = spray.mesh; }
     else {
@@ -9022,7 +9025,7 @@
   function dustMake() {
     if (dustFx || DUST_Q === 0 || typeof DUST === 'undefined' || !THREE.InstancedBufferGeometry) return dustFx;
     const G = window.GFX && window.GFX.get ? window.GFX.get() : null;
-    const sys = DUST.makeSystem((G && (G.build || G.preset)) || 'gamer');
+    const sys = DUST.makeSystem(FX_FEW() ? 'few' : ((G && (G.build || G.preset)) || 'gamer'));   // (WS-091: the phone's few)
     const draw = DUST.make(THREE, sys);
     draw.mesh.visible = false; scene.add(draw.mesh);
     const wetR = { R: null };
@@ -9150,7 +9153,7 @@
   }
   function syncRainFx(dt) {
     const R = typeof CLOUDS !== 'undefined' && CLOUDS.ready ? CLOUDS.rain : 0, G = window.GFX && window.GFX.get ? window.GFX.get() : null;
-    const pick = RAIN_Q === 0 ? 'off' : ((G && G.rain) || 'auto');
+    const pick = RAIN_Q === 0 ? 'off' : FX_FEW() ? 'off' : ((G && G.rain) || 'auto');   // (WS-091: no streaks on the phone's few)
     const tier = pick === 'auto' ? (G && /^(laptop|potato|retro)$/.test(G.preset || '') ? 'lean' : 'full') : pick;   // auto: lean on the light presets
     glassRainFrame(dt, R, RAIN_Q === 0);   // the drops on the glass (the streaks' tier does not switch them; ?rain=0 does)
     // NO FREEZE WHEN THE FIRST SHOWER COMES (RAIN, 21 Nov; the user's table rows 8-9: no frame over 100 ms in flight): the streaks'
@@ -14117,8 +14120,11 @@
       if (!went) phoneFlyNote('bad', 'Could not start the test flight: this browser would not open the test field. Try again, or reload the page.');
       return went;
     }
+    // MOBILE-LOOP 3: the one-page trip rolls out on the test field in this page (below, the desktop's own); floats as above
+    if (PHONE_PAGE && floatsOn()) { phoneFlyNote('bad', PHONE_FLY_FLOATS); return false; }
     const fp = card && card.fp;
     rollOut(() => {
+      if (PHONE_PAGE) phoneFlyNote(null);   // (MOBILE-LOOP 3: the hand-off screen went with the reload; here, with the roll-out)
       started = true;
       setManual(false);
       if (ap && ap.setCard && card && (card.alt || card.V)) {
@@ -17454,8 +17460,21 @@
   function gfWait(id) { const G = LAB.gfS; return (G.passed[id] || !G.running) ? Promise.resolve() : new Promise(res => { const w = G.waits[id]; G.waits[id] = () => { if (w) w(); res(); }; }); }
   function gfEvent(ms, d) { try { if (window.FLIGHT_REC && window.FLIGHT_REC.event) window.FLIGHT_REC.event('gf', ms, d); } catch (e) {} }
   // armed as the boot's screen is done with: the run starts gfS.delayMs after the garage is on screen
+  // MOBILE-LOOP 3 (the S20, 29 Nov): on a driver WITHOUT KHR_parallel_shader_compile every program link blocks the page, and
+  // the world built behind the live garage froze the phone's garage for seconds at a time (its own log: 'world' 10.5 s with
+  // 10 programs, 'settle' 15.6 s, 'craft' 11.3 s with 76; the worst frame 10.4 s, 16 freezes in a minute). So the phone's
+  // one-page trip (PHONE_PAGE) on such a driver HOLDS the run: armed, never started behind the garage - the first Test
+  // starts it and joins it under the roll-out's screen (rollOut: gfRun + gfJoin), the user's "one loading sequence"; the
+  // world stays built for every later trip. ?phbehind=1 builds behind the garage anyway (the measure's other arm);
+  // ?phbehind=0 holds on any driver (GATE PHONETRIP: the node page links "in parallel" and runs garage-first only on ?boot=garagefirst).
+  function gfHeld() {
+    if (typeof PHONE_PAGE === 'undefined' || !PHONE_PAGE) return false;   // (GATE GARAGEFIRST's sandbox has no PHONE_PAGE)
+    try { const m = /[?&]phbehind=([01])(&|$)/.exec(location.search || ''); if (m) return m[1] === '0'; } catch (e) {}   // (?phbehind=0 holds on any driver: the node gate)
+    try { return !(renderer.extensions && renderer.extensions.has && renderer.extensions.has('KHR_parallel_shader_compile')); } catch (e) { return true; }
+  }
   function gfArm() {
     const G = LAB.gfS; if (G.armed) return; G.armed = true;
+    if (gfHeld()) { G.held = true; G.why = 'held for the first Test (no parallel shader compile)'; gfEvent(null, 'the world held for the first Test - this driver links on the page'); return; }
     try { for (const k of ['pointerdown', 'pointermove', 'wheel', 'keydown']) window.addEventListener(k, () => { G.inputAt = performance.now(); }, { capture: true, passive: true }); } catch (e) {}
     const wait = () => {
       if (G.done || G.running) return;
@@ -22787,7 +22806,12 @@
   // runs exactly as it did: the world's boot rows, the parked cook, the flown bake, the world's compile / frames, the
   // craft's programs, the recheck's re-plan (with bake and craft out it would run the flown bake - the study's §1.3),
   // the sim worker, the setup screen (the flight's options and its Fly) and the roll-out itself
-  const GARAGE_ONLY = !!(typeof window !== 'undefined' && window.PROFILE && window.PROFILE.is && window.PROFILE.is('boot', 'garage'));
+  // MOBILE-LOOP 3 (WS-086 + WS-096): PHONE_PAGE - the phone's one-page trip (profile.js trip 'page', ?phtrip=1): the garage
+  // page boots on the test field (build.js's world choice), garage-first builds it behind the garage, and the test flight is
+  // the in-page roll-out / roll-in - so it is NOT garage-only: the world's boot runs, minus the desktop's extras (below:
+  // no tree models, no parked aeroplanes, no setup screen - the phone's Test is the bench's / the menu's / the plaque's)
+  const PHONE_PAGE = !!(typeof window !== 'undefined' && window.PROFILE && window.PROFILE.is && window.PROFILE.is('boot', 'garage') && window.PROFILE.is('trip', 'page'));
+  const GARAGE_ONLY = !PHONE_PAGE && !!(typeof window !== 'undefined' && window.PROFILE && window.PROFILE.is && window.PROFILE.is('boot', 'garage'));
   // G1898: ?damage=1|0 - the damage layer for this page's flights (and the worker's, through its init), ahead of
   // GEN_DAMAGE_DEFAULT; a build's own params.damage still wins
   try { const m = /[?&]damage=([01])(&|$)/.exec(location.search || ''); if (m) window.FLYDIY_DAMAGE = m[1] === '1'; } catch (e) {}
@@ -23339,7 +23363,7 @@
   // first time you roll out (rollOutScreen below), with the tree ring, the
   // atlases and the world's shaders. Only the tree bins are asked for now,
   // so they are in by the time the ring is grown.
-  bootStep('treeBins', 'the tree models', 1, () => { if (!GARAGE_ONLY && typeof treeWarm === 'function') treeWarm().catch(() => {}); });   // G2100: no trees in the phone garage
+  bootStep('treeBins', 'the tree models', 1, () => { if (!GARAGE_ONLY && !PHONE_PAGE && typeof treeWarm === 'function') treeWarm().catch(() => {}); });   // G2100: no trees in the phone garage
   bootStep('aircraft', 'building your aeroplane', 6, () => {
     const sel = $('selAc');
     if (sel) sel.value = 'gen';
@@ -23382,7 +23406,7 @@
     }
     setAircraft('gen');
   });
-  bootStep('garage', 'raising the shed', 15, () => { enterGarage(); if (!GARAGE_ONLY) setupOpen(); });   // (G2100: the phone garage has no flight to set up)   // B8: the setup screen from here (the shed and the aeroplane stand)
+  bootStep('garage', 'raising the shed', 15, () => { enterGarage(); if (!GARAGE_ONLY && !PHONE_PAGE) setupOpen(); });   // (G2100: the phone garage has no flight to set up)   // B8: the setup screen from here (the shed and the aeroplane stand)
   // THE EDITOR IS HELD FROM ITS BOOT TO THE END OF THE SEED (G995; parked.js holdEditor's lesson, A4-FREEZE). The
   // page's own first build (CAGE_UI_BOOT) arms the editor's timers - the autosave's touch, BENCH_DIRTY's fingerprint,
   // the energy layer's 120 ms commitLater -> GARAGE_SPEC.update - and those used to fire after the seed, in the same
@@ -23448,6 +23472,7 @@
   // - under the loading screen, where the seconds belong. PARKED.ready after
   // this: a build the world editor parks later captures on the spot.
   if (!GARAGE_ONLY && !GF_BOOT && !PHONE_FLY) bootStep('parked', 'parking the other aeroplanes', 8, () => {   // G2100: no world, no parked aeroplanes (G3791: none on the phone's test field either - its heap)
+    if (PHONE_PAGE) return;   // (MOBILE-LOOP 3: none on the phone's one-page test field either, under ?boot=loadfirst too)
     if (window.PARKED && window.PARKED.captureAll) window.PARKED.captureAll();
   });
   // (B9: before the commit too - a capture puts the player's build back through the editor, as the batch does)
