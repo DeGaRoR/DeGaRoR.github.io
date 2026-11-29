@@ -27,7 +27,9 @@ if [ -z "$TLR_DRY" ]; then
   trap 'bash $BL drop gpu $WHO' EXIT
   bash $BL take gpu $WHO "$WHO: train load row $T" || { echo "no gpu lock"; exit 3; }
 fi
-X="--rollout --rollout-watch 60 --rollout-secs 200 --init-file tools/perf/init_longtasks.js"
+# THE AEROPLANE (29 Nov, the user: "realistic planes, like the Cessna T-RUEX"): the Cessna seeded in the working slot (boot_perf
+# --seed-build); without it boot_perf's stock pin flew GEN_DEFAULT ('Garage Special') - the ledger's first row is that, context only
+X="--rollout --rollout-watch 60 --rollout-secs 200 --seed-build ${TLR_BUILD:-builds/cessna172r_2026-11-08.json} --init-file tools/perf/init_longtasks.js"
 printf 'LOAD_1 ; %s ; - ; new ; H5K ; %s\nLOAD_2 ; %s ; - ; new ; H5K ; %s\n' "$B" "$X" "$B" "$X" > "$OUT/rows.txt"
 # TLR_XQ=<query>: ONE MORE cold load with that query (e.g. nearfirst=1&settle=near), printed beside the two, never in the ledger
 [ -n "$TLR_XQ" ] && printf 'LOAD_X ; %s ; %s ; new ; H5K ; %s\n' "$B" "$TLR_XQ" "$X" >> "$OUT/rows.txt"
