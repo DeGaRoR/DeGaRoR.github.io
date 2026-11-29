@@ -10063,10 +10063,18 @@ function cageQuadWindow(P, pre, i) {
 // A number is its own height, as every build before (none carries a null: the row is absent from no defaults table).
 // the rows whose default is a NUMBER yet follow while null: a saved null is kept on load (cageFromSpec), where a null of
 // any other row reads as its default
-const CAGE_FOLLOW_NULL = new Set(['aftKeelY']);
+// WS-011 (EDITOR-WINS 5, the user 29 Nov: "it should have enough defaults that a new plane comes with sections
+// fitting"): the boom frame's TOP height follows the cabin's roof as its bottom follows the keel (null = following)
+const CAGE_FOLLOW_OWN = { aftKeelY: 'keelY', aftRoofY: 'roofY' };
+const CAGE_FOLLOW_NULL = new Set(Object.keys(CAGE_FOLLOW_OWN));
 function cageFollowRows(P) {
-  if (!P || !('aftKeelY' in P) || (P.aftKeelY != null && isFinite(+P.aftKeelY))) return P;
-  return Object.assign({}, P, { aftKeelY: +P.keelY });
+  if (!P) return P;
+  let out = null;
+  for (const k in CAGE_FOLLOW_OWN) {
+    if (!(k in P) || (P[k] != null && isFinite(+P[k]))) continue;
+    (out = out || Object.assign({}, P))[k] = +P[CAGE_FOLLOW_OWN[k]];
+  }
+  return out || P;
 }
 function cageSpec(P) {
   if (cageHasLegacy(P)) P = cageLiftLegacy(P);     // T2.1: a retired row still reads

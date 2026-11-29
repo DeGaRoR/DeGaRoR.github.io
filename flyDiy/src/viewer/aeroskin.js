@@ -529,6 +529,14 @@ const AERO_BY_CONS = {
                 bead: 'bareAlu', seal: 'rubber', fire: 'fireFoil',
                 edge: 'acrylicEdge', sill: 'sillAlu', doorPad: 'pleatLeather',
                 hdl: 'headliner', wall: 'trimVinyl' },
+  // WS-041 (EDITOR-WINS 5, the user 29 Nov: "Do exactly like the steel tubes and give Alu material"): the aluminium
+  // tube is the steel tube's row - its fabric skin and its whole tube idiom (_cage_gen.js consG 4) - with bare alloy
+  // for the tubes; it fell through to tubeFabric's steelTube before (no row of its own)
+  aluTube:    { skin: 'fabric', rail: 'fabric', pillar: 'fabric',
+                struct: 'bareAlu', panel: 'panelMetal', pad: 'leatherDark',
+                bead: 'bareAlu', seal: 'rubber', fire: 'fireFoil',
+                edge: 'acrylicEdge', sill: 'sillAlu', doorPad: 'pleatLeather',
+                hdl: 'headliner', wall: 'trimVinyl' },
   wood:       { skin: 'ply', rail: 'ply', pillar: 'ply',
                 struct: 'spruce', panel: 'panelMetal', pad: 'leatherDark',
                 bead: 'bareAlu', seal: 'rubber', fire: 'fireFoil',

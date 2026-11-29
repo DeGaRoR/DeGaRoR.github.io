@@ -352,8 +352,10 @@ window.CAGE_PAGE = {
       // (HULL-B23) - these rows shape it (its deck, bottom, widths, fore/aft) and were hidden while active; hidden now
       // only for the bare rod's truss)
       ['boom frame', [
+        // WS-011 (29 Nov): the top height follows the cabin's roof as the bottom follows its keel (null = following)
         ['aftRoofY',     'top height',      -0.60, 1.40, 0.005,
-         { when: P => !(+P.boomStyle && +P.taperOn && !+P.hullOn), dim: 'len' }],
+         { when: P => !(+P.boomStyle && +P.taperOn && !+P.hullOn), dim: 'len', follow: 'boom.topY',
+           followTitle: "follows the reference section's roof; untick to set the boom's own top height" }],
         ['frBoomWaistY', 'waist height',    -1.60, 1.80, 0.005,
          { when: P => !(+P.boomStyle && +P.taperOn && !+P.hullOn), dim: 'len', follow: 'boom.waistY' }],
         // WS-011 (the user's register, 27 Nov): the bottom height FOLLOWS the reference section's keel as the waist and

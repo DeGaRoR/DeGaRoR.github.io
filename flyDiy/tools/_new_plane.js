@@ -660,11 +660,11 @@ function compose(chIn) {
   //   WS-003 no taper section ("should probably start without one"), except where the template needs it: the rod and
   //          twin booms (the boom tiles' own rule, 4 Sep: "the rod settings should automatically turn the taper on")
   //   WS-002 the boom frame's widths follow (the class seed's taperW was lifted into three set widths, two of them
-  //          shown unticked); WS-011 its bottom height follows the reference keel too (null: the follow tick)
+  //          shown unticked); WS-011 its bottom and top heights follow the reference keel and roof (null: the tick)
   //   WS-004 the pillars follow the profile (PILLAR-FOLLOW)
   //   WS-005 the windscreen frame's bottom height follows (the page's ringScrBot seed was lifted into a set height)
   if (!rod && !twin) cage.taperOn = 0;
-  Object.assign(cage, { taperW: null, aftKeelY: null, pillarFollow: 1, ringScrBot: null });
+  Object.assign(cage, { taperW: null, aftKeelY: null, aftRoofY: null, pillarFollow: 1, ringScrBot: null });
   // the stance (STANCE, measured)
   Object.assign(cage, stanceFor(ch));
   // the colour on the body as the global paint pick writes it (every exterior section), the wing and tail with it

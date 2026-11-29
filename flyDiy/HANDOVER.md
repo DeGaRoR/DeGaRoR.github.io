@@ -319999,3 +319999,14 @@ L40L+M's named list stands.
   the wheels are bones of the fold (skinned) and keep the old read.
 - **WS-075 (_cage_fin).** The fin's control-cage wire (the 2D cage) was drawn whenever the EXPERT rows were on (TAIL CHANTIER
   2 P2): the player met a debug wire in the shed. It follows the view's 'control cage' display row alone, as the fuselage's.
+
+## EDITOR-WINS 5 - wave D follow-ups (29 Nov 2026)
+
+The user's answers to wave D's questions (via A0, 29 Nov):
+- WS-041 aluminium tube ("do exactly like the steel tubes and give Alu material"): `aeroskin.js` AERO_BY_CONS had no
+  `aluTube` row, so intCons 4 fell through to tubeFabric's steelTube. It has its own row now: the steel tube's row with
+  `bareAlu` for the structure. Geometry, joints and mass do not change; an alu-tube build's tubes LOOK bare alloy.
+- WS-011 ("a new plane comes with sections fitting"): the boom frame's TOP height follows the cabin roof as its bottom
+  follows the keel (`aftRoofY` null, `_cage_gen.js` CAGE_FOLLOW_OWN / cageFollowRows; the follow tick on the row). New
+  planes are born with both null (`_new_plane.js` compose). GATE NEWPLANE: the boom-root ring meets the cabin within
+  20 mm, top and bottom. Saved builds carry numbers and do not move.
