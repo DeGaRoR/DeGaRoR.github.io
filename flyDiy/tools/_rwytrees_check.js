@@ -123,7 +123,9 @@ console.log('GATE RWYTREES - the trees by the runways (' + (FULL ? 'core + full'
   //  met the drawn woods 25 m before the threshold, 19 Oct)
   // (OBSERVATORY-SITE 13 Nov: + mt_strip Ardent Altiport - 13 boxes; no fan: its approach over end 0 is the spur's nose, falling away)
   // (AFB-0220, 13 Nov: + xw_rough, 02/20's rough lane - 14 boxes with mt_strip)
-  check(by('fan').length === 6 && by('box').length === 14 && by('shoulder').join() === '',
+  // (WS-108, 29 Nov - the user: "a vegetation exclusion zone remains at the northern end of the main runway, we need to get rid
+  //  of it and allow the trees to grow freely"; asked about this count: "ok, go with 5 fans, no prob": x_fan13_0 deleted - 5 fans)
+  check(by('fan').length === 5 && by('box').length === 14 && by('shoulder').join() === '',
     '1 Jolene\'s runway clearances are named', 'fans ' + by('fan').join(' ') + ' | boxes ' + by('box').length + ' | shoulders ' + by('shoulder').join(' '));
   for (const v of VARIANTS) {
     const O = worlds[v].premises.overlay, off = O.rwyClearances().filter(c => c.off), kinds = [...new Set(off.map(c => c.kind))].sort().join('+') || 'none';
