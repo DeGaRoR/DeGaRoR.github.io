@@ -245,15 +245,26 @@ function genDesignAids(def, bal, opts) {
       const ax = off && off[2] != null && off[3] != null ? (() => { const h = Math.hypot(off[2], off[3]) || 1, s = off[2] > 0 ? -1 : 1;
         return [s * off[2] / h, s * off[3] / h, 0]; })() : tl ? [-CORE_MATH.cos(tl), -CORE_MATH.sin(tl), 0] : [-1, 0, 0];
       const z = (e0.side < 0 ? -1 : 1) * (e.z || 0), Ri = off && off[4] > 0 ? off[4] : R;
+      // WS-065 (LAZAIR-THRUST): ON A ROD THE FORCE IS THE SOLVER'S OWN AXIS (params.thrAxis: the shaft written on the body
+      // line and the up axis, 62_gen_aero), carried back to the design frame here - the arrow, the line and the moment are
+      // what flies. The disc's plane stays the drawn shaft's (ax). Every other build: ax, as before
+      const TXA = def.params && def.params.thrAxis && def.params.thrAxis[i];
+      const fdir = TXA && def.refs && def.refs.noseFrame && def.refs.tailMid && def.refs.upLo && def.refs.upHi ? (() => {
+        const N = def.nodes, avg = ids => [0, 1].map(k => ids.reduce((s, q) => s + N[q].p[k], 0) / ids.length);
+        const n0 = avg(def.refs.noseFrame), t0 = avg(def.refs.tailMid), lo = avg(def.refs.upLo), hi = avg(def.refs.upHi);
+        const la = Math.hypot(t0[0] - n0[0], t0[1] - n0[1]) || 1, lb = Math.hypot(hi[0] - lo[0], hi[1] - lo[1]) || 1;
+        const dx = -(TXA[0] * (t0[0] - n0[0]) / la + TXA[1] * (hi[0] - lo[0]) / lb), dy0 = -(TXA[0] * (t0[1] - n0[1]) / la + TXA[1] * (hi[1] - lo[1]) / lb);
+        const h = Math.hypot(dx, dy0) || 1;
+        return [dx / h, dy0 / h, 0]; })() : ax;
       // WS-027 (the user: "changing engine tilt does not appear to change thrust direction ... the thrust arrow is in the
       // wrong direction for pushers too"): THE LINE OF ACTION IS THE TILTED ONE. `dy` is the line's offset from the CG
       // measured square to the line (the moment arm: r x dir, + above), and the nose-up moment is -dy * T - the same
       // two numbers as before on an untilted line (dir -x: the arm is the engine's height over the CG), a downthrust
       // pusher's line now passing nearer the CG as the physics already flew it (30_solver, G477: the force turned by tilt)
       const rx = e.x - cg[0], ry = e.y - cg[1];
-      const dy = rx * ax[1] - ry * ax[0];
+      const dy = rx * fdir[1] - ry * fdir[0];
       const Mup = -dy * T;
-      return { at: [e.x, e.y, z], dir: ax, T, R: Ri, mount: e.mount || 'nose',
+      return { at: [e.x, e.y, z], dir: ax, ...(fdir !== ax ? { force: fdir } : {}), T, R: Ri, mount: e.mount || 'nose',
                side: e0.side || 0, dy, Mup, drawn: !!off, elev: Mde ? Math.abs(Mup) / Mde : null,
                ...(off && off[5] === 0 ? { skinHit: off[6] || 'the drawn skin' } : {}) };
     });
