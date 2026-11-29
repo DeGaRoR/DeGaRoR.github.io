@@ -1606,10 +1606,10 @@ function editorInit(api) {
       // whether the part they describe is on this aeroplane at all.
       if (g.finish) {
         const shut = underShut || secShutFinish(g.part.key, g.secG || g.group);
-        const exOff = (g.expert && !ex) || !!guideOnly;   // WEAR-TAB: an expert block, the expert rows off; the guide's subset
-        const want = (partOk && !shut && !exOff) ? '' : 'none';
+        const exOff = g.expert && !ex;            // WEAR-TAB: an expert block, the expert rows off
+        const want = (partOk && !shut && !exOff && !guideOnly) ? '' : 'none';   // REF-WIZARD 4: none in the guide's subset
         for (const el of g.els) if (el.style.display !== want) el.style.display = want;
-        g.head.classList.toggle('hide', !partOk || underShut || exOff);
+        g.head.classList.toggle('hide', !partOk || underShut || exOff || !!guideOnly);
         secPaint(g.head, shut, g.els.length);
         endsWith(g, (partOk && !shut && g.els.length)
           ? g.els[g.els.length - 1] : null);
