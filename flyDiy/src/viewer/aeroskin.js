@@ -5333,20 +5333,25 @@ const AERO_FINISH_MERGE = (() => { try { return typeof location !== 'undefined' 
   // KEPT (16): the skins fabric, ply, alclad, composite (carbon), gelcoat, bareAlu, steelTube, spruce; inside sillAlu (hammered),
   // trim (painted), liner (one cloth: liner, headliner, vinyl, webbing), leather (the seats); plastic (clean), plasticWorn (dirty),
   // rubber; acrylicEdge (the transparent plastic; the glass is its own material). Interior woods go to painted trim.
+  // v3 (the user, 29 Nov ~14:20): "keep the dash black material and the metal panel. Drop the hammered metal instead, and you may
+  // only use the black vynil/leather material instead of the brown one for now" - leatherDark and panelMetal kept, sillAlu goes to
+  // panelMetal, every leather and the vinyl go to the black leather AND take its colour (AERO_FINISH_ADOPT)
   ? { walnutFig: 'trim', maple: 'trim', walnut: 'trim',
-      leatherDark: 'leather', pleatLeather: 'leather', hide: 'leather',
-      headliner: 'liner', trimVinyl: 'liner', webbing: 'liner',
-      agedAlu: 'bareAlu', panelMetal: 'bareAlu', castAlu: 'bareAlu', fireFoil: 'bareAlu', chrome: 'bareAlu', bronze: 'bareAlu', copper: 'bareAlu',
+      leather: 'leatherDark', pleatLeather: 'leatherDark', hide: 'leatherDark', trimVinyl: 'leatherDark',
+      headliner: 'liner', webbing: 'liner', sillAlu: 'panelMetal',
+      agedAlu: 'bareAlu', castAlu: 'bareAlu', fireFoil: 'bareAlu', chrome: 'bareAlu', bronze: 'bareAlu', copper: 'bareAlu',
       exhaust: 'steelTube',
       plasticScr: 'plasticWorn', plasticGrn: 'plastic',
       rubberGrip: 'rubber' }
   : null;
+const AERO_FINISH_ADOPT = new Set(['leather', 'pleatLeather', 'hide', 'trimVinyl']);
 function aeroMaterial(THREE, o) {
   // (a section with no colour of its own keeps its OLD finish's colour - the 29 Nov stills: the C172's dark leather coaming came
   //  out brown as the merged leather; only the surface follows the target)
   if (AERO_FINISH_MERGE && AERO_FINISH_MERGE[o.finish]) {
     const src = AERO_FINISH[o.finish];
-    o = Object.assign({}, o, { finish: AERO_FINISH_MERGE[o.finish] }, (o.tint == null && o.tintLin == null && src) ? { tint: src.base } : {});
+    const adopt = AERO_FINISH_ADOPT.has(o.finish);   // (the black leather's own colour, the user's word: no brown left)
+    o = Object.assign({}, o, { finish: AERO_FINISH_MERGE[o.finish] }, (!adopt && o.tint == null && o.tintLin == null && src) ? { tint: src.base } : {});
   }
   // fieldM IS PART OF THE KEY, and leaving it out was a real bug: the cage
   // and the tail build in cage units and hand over CAGE_UNIT x planeScale,
