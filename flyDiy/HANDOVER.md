@@ -319974,3 +319974,32 @@ hands' runner; no in-game GPU run of the LS4's launches this round.
   - CARDS S1: ref-wizard-1's #bpvMsg (the blueprint view's message, editor.css) was centred (top 50 % + left 50 %). Now under the view's bar (top 120px, centred across only); GATE CARDS PASS.
   - MEDIA: index.html 6.54 MiB gzipped vs 6.5 (+120.6 KB raw over 6d624d1e, most of it ref-wizard-1). WIRE_BUDGET_MIB 6.5 -> 7.0 with its reason in _media_check.js (the user 14 Oct: no page-size work, raise the budget and say so); GATE MEDIA PASS.
   - Everything else red is master's own (MASTER-GREEN owns the standing reds).
+
+## WS-105 LIVERY-FRAME (AIRCRAFT-LOOKS, Sun 29 Nov 2026, ~14:00) - the flown aeroplane reads its livery in the garage's frame
+- The user (29 Nov): "there is still a discrepancy in the livery coordinates for the chinook; there is a bigger black section below the glazing in the world than in the editor. Ensure the rotation is well taken into account, and all other parameters".
+- THE CAUSE: the garage reads every box decal (side / plan; also the weathering, the holes, the marks: everything on aeroskin's uCraftInv) in the cage MOUNT's frame. The flown model's vertices are mount-local carried by the bake's map data.cageM (-> (-z, y, x) -> the G54.2 / G337 basis: the body axis's turn and the shear between it and the structure's up). Every flown reader used the plain model axes instead, so every box was read tilted.
+- THE FIX, one map everywhere: aeroskin aeroCraftOfModel(THREE, cageM) = P(the cage's axes) x cageM^-1 (the old map when a payload has no cageM). Commits on claude/ready/ws105-livery-frame:
+  - 740cf3ac2 app.js poseModel: the flown frame at model.grp x cageM, with the cage's axes;
+  - 8cbca4f1d the cage mount's frame only while the cage is drawn (craftInShed, the take-off portraits);
+  - ebb76e719 flown_bake.js craftP (the flown atlas, ?flownbake=1: the bake is DEFERRED in the browser since 21 Nov), parked.js (the parked bake and each placement), plane_shot.js --takeoff (it forced the old frame itself, which is why slots 2-3's portraits never moved);
+  - a587391f8 the helper in aeroskin's node exports.
+- GATE LIVERYFRAME (new, core; the Chinook, the Carbon Cub, the Petrel):
+  - F1 cageM is the bake's map;
+  - F2 poseModel's wiring;
+  - F3 every decal field the flight reads is the garage's;
+  - F4 aeroCraftOfModel lands every skin point on the garage's craft point (0.1 mm), and the three files are pinned.
+  - PASS on a587391f8; FLOWNBAKE PASS. On 740cf3ac2, DMGSETTLE / DMGWALL / CONTACT / SHADOWSKY / SKINMAT / PARKED were red with lines identical to master's.
+- THE 21 CARDS WHOSE FLOWN LIVERY MOVES. Old error = the most along / up over the skin, mm. Every player card with side / plan markings; tools-mine ws105_measure.js, the gate's own report over plane_lists.json:
+  - 2 Jodel D112 6/191 · 8 Chinook 4/158 · 9 Stearman-alike 1/58 · 10 Tiger Moth-alike 1/75 · 11 Camel-alike 0/12
+  - 12 DC-3-alike 1/191 · 25 PA-18 on floats 5/170 · 41 Super Petrel LS 18/348 · 47 Carbon Cub SS 5/170 · 50 Cessna 172 8/226
+  - 61 Electric trainer 1/59 · 4 Cessna 172 floats (career) 0/30 · 26 Client Cub 5/170 · 6 Twin busher floats 4b 7/221 · 13 STOL Cub 5/170
+  - 17 ugly bi 8/226 · 18 mosquito 6/171 · 21 pusherLight 4/155 · 22 twinBoomFail 3/126 · 57 PC-6 Turbo Porter 4/188 · 58 PC-6 on Wiplines 4/188
+- OWED, in the landing train (A0's slots):
+  - (a) the hero re-bake of those 21 cards (their portraits were shot through the old frame);
+  - (b) the parked RE-COOK of arch:c172, arch:chinook, arch:cub and arch:jodel (media/parked). The static trio (arch:cub, arch:c172, arch:jodel) bypasses the running-build key and would keep the OLD livery silently until re-cooked; arch:chinook's signature reads stale and is captured live.
+- OPEN FINDING (slot 1, 29 Nov):
+  - page_rig with a seeded flydiy.wip (the Chinook, fleet=0) was "not flying after 8 Go clicks" twice: fl2 mode-ws, craftAway 1, BOOT 'loading'.
+  - In slot 4, tools/live_driver.js with the same seeded build rolled out to the stand twice in about 3 min each (one #bGo click, then waiting for "Fly the circuit"). So the difference is page_rig's flow, not the seed.
+  - To do (A0): try page_rig on master once without the seed and once with it, after L40R.
+  - Rig note: FLOWN_BAKE is null in the browser now (deferred), so a bake-vs-live rig needs ?flownbake=1.
+- THE STILLS (slot 4, ebb76e719 - a587391f8 adds only the node export - plane_shot hero:90/2/30): the flown Chinook's take-off portrait - the live shader the world flies - no longer has the thick black band under the glazing and round the nose; it matches the garage's. Before (master): the band, in slots 2-3 and on master alike.
