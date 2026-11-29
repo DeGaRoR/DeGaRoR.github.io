@@ -48,8 +48,13 @@
   const TABLE = {
     desktop: { boot: 'full', fly: 'roll', ui: 'desk', preset: null, rail: null, benchOff: null, room: 'shed', fx: 'full', scale: null },
     phone: { boot: 'garage', fly: 'testfield', ui: 'touch', preset: 'laptop', rail: ['camera', 'display', 'explode', 'graphics'],
-             benchOff: ['xwind', 'load', 'hydro'], room: 'studio', fx: 'few', scale: null },
+             benchOff: ['xwind', 'load', 'hydro'], room: 'studio', fx: 'few', scale: null, trip: 'reload' },
   };
+  // WS-086 + WS-096 (MOBILE-LOOP 3, 29 Nov 2026; the user: "one loading sequence instead of two successive screens, with
+  // near-instant later transitions after the first load. Consider retaining the test environment"): trip 'reload' = the
+  // test flight on its own page (flyStart / flyEnd: two page loads a round trip, as since G3791); trip 'page' = the garage
+  // page boots on the test field, built behind the garage (garage-first), and the test flight is the in-page roll-out and
+  // roll-in - nothing reloads. ?phtrip=1 turns 'page' on for this page (?phtrip=0 'reload') until the S20 has timed it.
   // WS-091 (MOBILE-LOOP 2, 29 Nov 2026; the user: "Remove or substantially reduce unnecessary particle effects on phones.
   // Prefer slightly higher rendering resolution over particle effects, subject to mobile performance"):
   //   fx 'few' - the dust's smallest pool (dust.js TIERS.few), no rain streaks (the drops on the glass stay), the water's
@@ -61,6 +66,7 @@
     const s = (W.location && W.location.search) || '';
     const f = /[?&]fx=(full|few)(&|$)/.exec(s); if (f) OVER.fx = f[1];
     const k = /[?&]pscale=(0\.5|0\.67|0\.75|0\.85|1)(&|$)/.exec(s); if (k) OVER.scale = +k[1];
+    const t = /[?&]phtrip=([01])(&|$)/.exec(s); if (t) OVER.trip = t[1] === '1' ? 'page' : 'reload';
   } catch (e) {}
   // G3791: THE FLIGHT VARIANT's rows over the profile's own (a profile with none has no test flight)
   const FLIGHT = { phone: { boot: 'testfield' } };

@@ -14120,8 +14120,11 @@
       if (!went) phoneFlyNote('bad', 'Could not start the test flight: this browser would not open the test field. Try again, or reload the page.');
       return went;
     }
+    // MOBILE-LOOP 3: the one-page trip rolls out on the test field in this page (below, the desktop's own); floats as above
+    if (PHONE_PAGE && floatsOn()) { phoneFlyNote('bad', PHONE_FLY_FLOATS); return false; }
     const fp = card && card.fp;
     rollOut(() => {
+      if (PHONE_PAGE) phoneFlyNote(null);   // (MOBILE-LOOP 3: the hand-off screen went with the reload; here, with the roll-out)
       started = true;
       setManual(false);
       if (ap && ap.setCard && card && (card.alt || card.V)) {
@@ -22789,7 +22792,12 @@
   // runs exactly as it did: the world's boot rows, the parked cook, the flown bake, the world's compile / frames, the
   // craft's programs, the recheck's re-plan (with bake and craft out it would run the flown bake - the study's §1.3),
   // the sim worker, the setup screen (the flight's options and its Fly) and the roll-out itself
-  const GARAGE_ONLY = !!(typeof window !== 'undefined' && window.PROFILE && window.PROFILE.is && window.PROFILE.is('boot', 'garage'));
+  // MOBILE-LOOP 3 (WS-086 + WS-096): PHONE_PAGE - the phone's one-page trip (profile.js trip 'page', ?phtrip=1): the garage
+  // page boots on the test field (build.js's world choice), garage-first builds it behind the garage, and the test flight is
+  // the in-page roll-out / roll-in - so it is NOT garage-only: the world's boot runs, minus the desktop's extras (below:
+  // no tree models, no parked aeroplanes, no setup screen - the phone's Test is the bench's / the menu's / the plaque's)
+  const PHONE_PAGE = !!(typeof window !== 'undefined' && window.PROFILE && window.PROFILE.is && window.PROFILE.is('boot', 'garage') && window.PROFILE.is('trip', 'page'));
+  const GARAGE_ONLY = !PHONE_PAGE && !!(typeof window !== 'undefined' && window.PROFILE && window.PROFILE.is && window.PROFILE.is('boot', 'garage'));
   // G1898: ?damage=1|0 - the damage layer for this page's flights (and the worker's, through its init), ahead of
   // GEN_DAMAGE_DEFAULT; a build's own params.damage still wins
   try { const m = /[?&]damage=([01])(&|$)/.exec(location.search || ''); if (m) window.FLYDIY_DAMAGE = m[1] === '1'; } catch (e) {}
@@ -23341,7 +23349,7 @@
   // first time you roll out (rollOutScreen below), with the tree ring, the
   // atlases and the world's shaders. Only the tree bins are asked for now,
   // so they are in by the time the ring is grown.
-  bootStep('treeBins', 'the tree models', 1, () => { if (!GARAGE_ONLY && typeof treeWarm === 'function') treeWarm().catch(() => {}); });   // G2100: no trees in the phone garage
+  bootStep('treeBins', 'the tree models', 1, () => { if (!GARAGE_ONLY && !PHONE_PAGE && typeof treeWarm === 'function') treeWarm().catch(() => {}); });   // G2100: no trees in the phone garage
   bootStep('aircraft', 'building your aeroplane', 6, () => {
     const sel = $('selAc');
     if (sel) sel.value = 'gen';
@@ -23384,7 +23392,7 @@
     }
     setAircraft('gen');
   });
-  bootStep('garage', 'raising the shed', 15, () => { enterGarage(); if (!GARAGE_ONLY) setupOpen(); });   // (G2100: the phone garage has no flight to set up)   // B8: the setup screen from here (the shed and the aeroplane stand)
+  bootStep('garage', 'raising the shed', 15, () => { enterGarage(); if (!GARAGE_ONLY && !PHONE_PAGE) setupOpen(); });   // (G2100: the phone garage has no flight to set up)   // B8: the setup screen from here (the shed and the aeroplane stand)
   // THE EDITOR IS HELD FROM ITS BOOT TO THE END OF THE SEED (G995; parked.js holdEditor's lesson, A4-FREEZE). The
   // page's own first build (CAGE_UI_BOOT) arms the editor's timers - the autosave's touch, BENCH_DIRTY's fingerprint,
   // the energy layer's 120 ms commitLater -> GARAGE_SPEC.update - and those used to fire after the seed, in the same
@@ -23449,7 +23457,7 @@
   // captured now through the editor - a round trip, the user's build put back
   // - under the loading screen, where the seconds belong. PARKED.ready after
   // this: a build the world editor parks later captures on the spot.
-  if (!GARAGE_ONLY && !GF_BOOT && !PHONE_FLY) bootStep('parked', 'parking the other aeroplanes', 8, () => {   // G2100: no world, no parked aeroplanes (G3791: none on the phone's test field either - its heap)
+  if (!GARAGE_ONLY && !GF_BOOT && !PHONE_FLY && !PHONE_PAGE) bootStep('parked', 'parking the other aeroplanes', 8, () => {   // G2100: no world, no parked aeroplanes (G3791: none on the phone's test field either - its heap)
     if (window.PARKED && window.PARKED.captureAll) window.PARKED.captureAll();
   });
   // (B9: before the commit too - a capture puts the player's build back through the editor, as the batch does)
