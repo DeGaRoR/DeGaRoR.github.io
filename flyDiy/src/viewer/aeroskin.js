@@ -5326,7 +5326,8 @@ function aeroFinishU(THREE, m, U, row, o) {
 // change visually on existing planes"). A dropped or merged finish draws as its nearest kept one (PERF-LEAD's targets, open to the
 // user's word): the section keeps its own colour, dials and everything else; only the finish's row (its sheet, roughness, metal,
 // clear coat) and its scuff class follow the target. Off, nothing here runs.
-const AERO_FINISH_MERGE = (() => { try { return typeof location !== 'undefined' && /[?&]finmerge=1(?:&|$)/.test(location.search); } catch (e) { return false; } })()
+// (ON BY DEFAULT since 29 Nov ~15:00, the user on the v3 stills of six aeroplanes: "I'm fine with the new looks"; ?finmerge=0 the old way)
+const AERO_FINISH_MERGE = (() => { try { return !(typeof location !== 'undefined' && /[?&]finmerge=0(?:&|$)/.test(location.search)); } catch (e) { return true; } })()
   // v2, the user's rules (29 Nov ~14:00): "keep each big skin material, and some inside material; dashboard; liner; seats, merge
   // all that can be merged. On the interior materials, only keep the hammered metal, a carbon finish ... a painted trim on top ...
   // get rid of the exotic metals, we keep a clean and a dirty plastic ... a good rubber too ... 2 transparent materials".

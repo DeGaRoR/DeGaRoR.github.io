@@ -1329,18 +1329,45 @@
     }
     return () => { for (const light of added) hangarScene.remove(light); back(); };
   }
+  // THE CUBE WITH ONE PLAIN MATERIAL (29 Nov, the user: "ok, do the cube with one plain material"; ?cubeplain=0 the old way): the
+  // room's reflection cube drew every lit material of the shed again for its own target - 89 programs of a 502-program cold load
+  // (the census, 15:08). While the cube compiles and draws, each lit mesh wears a Lambert stand-in with its colour, its map, its
+  // emissive and its side (made once per material, its values copied at every swap: the ground bounce scales the colours first),
+  // so the cube links a handful of Lambert programs. What the paint and the glass reflect loses the shed's normal and roughness
+  // detail at 256 px; the lamps, the colours and the room's light stay
+  const CUBE_PLAIN = !/[?&]cubeplain=0(?:&|$)/.test(typeof location !== 'undefined' ? location.search : '');
+  const cubeProxy = new WeakMap();
+  function cubePlainOf(m) {
+    if (!m || !(m.isMeshStandardMaterial || m.isMeshPhysicalMaterial || m.isMeshPhongMaterial || m.isMeshLambertMaterial) || m.isShaderMaterial) return m;
+    let p = cubeProxy.get(m);
+    if (!p) { p = new THREE.MeshLambertMaterial({ userData: { progOwner: 'garage / env cube / plain stand-in' } }); cubeProxy.set(m, p); }  // pre-ok: copies its own material's colour and emissive (already x P), below
+    p.color.copy(m.color); p.map = m.map || null; if (m.emissive) p.emissive.copy(m.emissive); else p.emissive.setRGB(0, 0, 0); p.emissiveMap = m.emissiveMap || null;
+    p.emissiveIntensity = m.emissiveIntensity != null ? m.emissiveIntensity : 1; p.alphaMap = m.alphaMap || null; p.alphaTest = m.alphaTest || 0;   // pre-ok: its own material's intensity (that material carries P)
+    p.side = m.side; p.transparent = m.transparent; p.opacity = m.opacity; p.depthWrite = m.depthWrite; p.vertexColors = m.vertexColors; p.visible = m.visible;
+    return p;
+  }
+  function cubePlainSwap(S) {
+    if (!CUBE_PLAIN || !S) return () => {};
+    const back = [];
+    S.traverseVisible(o => { if (!o.isMesh || !o.material) return; const m = o.material;
+      const p = Array.isArray(m) ? m.map(cubePlainOf) : cubePlainOf(m);
+      if (p !== m) { back.push([o, m]); o.material = p; } });
+    return () => { for (let i = back.length - 1; i >= 0; i--) back[i][0].material = back[i][1]; };
+  }
   function probeCompileDress(fn) {
     const subjects = [craft, edSit, refSit, bpSit], was = subjects.map(o => o && o.visible);
     const shafts = hangar && hangar.shafts, shWas = shafts && shafts.visible;
     const mask = camera.layers.mask;
-    let unpad = () => {};
+    let unpad = () => {}, unplain = () => {};
     try {
       camera.layers.mask = 1;   // a CubeCamera's default layer; no UI or shadow helper layers
       if (shafts) shafts.visible = false;
       unpad = probeLightPadding(subjects);
       if (!craftInProbe) subjects.forEach(o => { if (o) o.visible = false; });
+      unplain = cubePlainSwap(hangarScene);
       return fn();
     } finally {
+      unplain();
       unpad();
       camera.layers.mask = mask;
       if (shafts) shafts.visible = shWas;
@@ -1509,13 +1536,14 @@
         gWas.push([m, m.color.clone()]);
         m.color.multiplyScalar(gb);
       }
+      const unplain = cubePlainSwap(hangarScene);   // (after the ground bounce scaled the colours: the stand-ins copy them)
       try { if (part === 'face') {
         // G2662: ONE FACE - the CubeCamera's own update (its targets, its faces' order, the mip rule on the last), the other
         // five renders skipped; the subjects hidden and the ground scaled around this face exactly as around all six
         const rr = renderer.render, want = cam.children[o.face];
         renderer.render = function (sc, c) { if (c === want) return rr.apply(this, arguments); };
         try { cam.update(renderer, hangarScene); } finally { renderer.render = rr; }
-      } else cam.update(renderer, hangarScene); } finally { unpad(); }
+      } else cam.update(renderer, hangarScene); } finally { unplain(); unpad(); }
       for (const [m, c0] of gWas) m.color.copy(c0);
       hangar.shafts.visible = shWas;
       subjects.forEach((o, i) => { if (o) o.visible = subWas[i]; });
