@@ -30,6 +30,7 @@ one turn ahead (build.js writes data-src).
 import io
 import json
 import os
+import re
 import sys
 
 from PIL import Image
@@ -42,60 +43,49 @@ SRC = os.path.join(ROOT, 'screenshots')
 OUT_JSON = os.path.join(ROOT, 'src', 'viewer', 'shots_pack.json')
 PREVIEW = os.path.join(ROOT, 'bench', 'shots_preview')
 
-W_OUT = 1920
-QUALITY = 82
+W_OUT = 1600
+QUALITY = 78
 
-# (source under screenshots/, set, crop or None, caption)
+# THE PICTURES OF 29 NOV 2026 (the user: "new screenshots that should be used as backgrounds ... compress them so they
+# don't make the loadings even longer. They should replace all old pictures, and I suggest image-1793954989710 (1) as
+# the menu background"). The sources are the user's 5120x1440 captures in the promo selection, outside the repository
+# (never committed; SHOTS_BEST points elsewhere on another machine): each row crops a 2560x1440 16:9 box around the
+# aeroplane and bakes it at 1600 wide, q78 progressive - every picture under ~180 KB, the pack under the old 3.4 MB
+# (the busy ones - stars, rain, foliage - drop to 1440 / 1280 wide or q66-74 to stay under it: their {w, q}).
+# Row 0 is fetched with the page: it is the menu's backdrop (welcome.js BACKDROP) and the garage boot's first picture,
+# so it sits in the garage set although it is outdoors, and is the garage's lightest; the roll-out's first is the
+# lightest of all (fetched one ahead at the garage lift).
+# Left out: the two WhatsApp pictures of that folder - they are plaque cards (cream sheet, figures table), not scenes;
+# a 16:9 crop cuts the table and the carousel's card would sit on their text.
+BEST = os.environ.get('SHOTS_BEST', 'D:/Dev/flydiy-notes/promo/manual/select/best')
+
+
+def _best(name):
+    return os.path.join(BEST, name)
+
+
+# (source - under screenshots/ or absolute, set, crop or None, caption, {w, q, txt})
 SHOTS = [
-    ('Screenshot 2026-09-12 223450.png', 'garage', None,
-     'the steel shed, afternoon', {'txt': 'The shed follows the clock: afternoon, golden, sunset, dusk, night - and overcast when the clouds close in.'}),
-    ('Screenshot 2026-09-12 214350.png', 'garage', None,
-     'cowl off, night', {'txt': 'The explode button pulls the aeroplane apart, part from part.'}),
-    ('Screenshot 2026-09-12 223748.png', 'garage', None,
-     'the wooden shed, door open'),
-    ('Screenshot 2026-09-12 223607.png', 'garage', None,
-     'a wing on the bench', {'txt': 'Wing loading is the weight over the wing area: a trainer near 40 kg/m², an ultralight under 25.'}),
-    ('Screenshot 2026-09-12 224119.png', 'garage', None,
-     'F-PGAR', {'txt': 'Every new aeroplane is registered F-PGAR until you letter your own.'}),
-    ('Screenshot 2026-09-12 223943.png', 'garage', None,
-     'from the loft', {'txt': 'The camera pills: 3/4 front, side, plan, nose, and the pilot’s own eyes.'}),
-    ('Screenshot 2026-09-12 022252.png', 'world', (0, 0, 1611, 906),
-     'over the fields', {'txt': 'The procedural world the game was built on, still one pick away in the graphics menu.'}),
-    ('Screenshot 2026-09-09 011423.png', 'world', (0, 60, 1133, 697),
-     'the stand'),
-    ('Screenshot 2026-09-09 012958.png', 'world', (0, 60, 1130, 696),
-     'the alps behind'),
-    # G640: the carousel's pictures (1600 wide, q80, fetched one turn ahead)
-    ('Screenshot 2026-09-01 031521.jpg', 'garage', (0, 46, 1708, 1007),
-     'the engineering bench', {'w': 1600, 'q': 80,
-     'txt': 'Bench check, wing loading, density altitude, test flight: the tests that earn the plaque, and the logbook under them.'}),
-    ('Screenshot 2026-08-30 234008.jpg', 'garage', (50, 20, 1786, 996),
-     'sun on the shed floor', {'w': 1600, 'q': 80,
-     'txt': 'The room is lit by the same sky as the island: the hour you pick in the shed is the hour you fly in.'}),
-    ('weather/g3455_side_grooves.png', 'garage', (200, 0, 1373, 660),
-     'centre of gravity, neutral point', {'w': 1600, 'q': 80,
-     'txt': 'Both are drawn on the aeroplane. The centre of gravity must sit ahead of the neutral point: the gap between them is the stability margin.'}),
-    ('Screenshot 2026-09-12 183934.png', 'garage', (0, 250, 976, 799),
-     'the switch row', {'w': 1600, 'q': 80,
-     'txt': 'The switches work: M the master, K the beacon, N the navigation lights, T the taxi light, I the instruments.'}),
-    ('Screenshot 2026-09-08 005742.png', 'world', (0, 0, 1210, 681),
-     'an evening on the apron', {'w': 1600, 'q': 80,
-     'txt': 'A garage build out on the concrete. The time of day, the clouds and the wind are yours to set.'}),
-    ('../bugReports/Screenshot 2026-09-26 144049.png', 'world', (1070, 128, 2204, 766),
-     'every field on the map', {'w': 1600, 'q': 80,
-     'txt': 'The island is built from real elevation data; its names are the game\'s own. The map names every field you can land on.'}),
-    ('../bugReports/Screenshot 2026-09-26 145815.png', 'world', (100, 0, 1908, 1017),
-     'climbing out over the muskeg', {'w': 1600, 'q': 80,
-     'txt': 'Forest, muskeg, heath and rock: the ground is read from the island\'s own land-cover maps.'}),
-    ('../bugReports/Screenshot 2026-09-17 195236.png', 'world', (0, 0, 1268, 713),
-     'floats, over the coast', {'w': 1600, 'q': 80,
-     'txt': 'Floats are a gear choice in the garage. The sea and the lakes are runways too.'}),
-    ('shoulder/30_flight_cockpit_forward.png', 'world', (0, 0, 1778, 1000),
-     'the cockpit, before the roll', {'w': 1600, 'q': 80,
-     'txt': 'C cycles the views: chase, orbit, cockpit, wing and tower.'}),
-    ('Screenshot 2026-09-12 213534.png', 'world', (350, 418, 1794, 1230),
-     'stilt houses, night', {'w': 1600, 'q': 80,
-     'txt': 'After dark the windows light up and the piers keep their lamps on.'}),
+    (_best('image-1793954989710 (1).png'), 'garage', (1280, 0, 3840, 1440),
+     'floats, under the northern lights', {'w': 1440, 'q': 66, 'txt': 'A float plane on the lake at night, its lights on, the northern lights over the hills.'}),
+    (_best('flydiy-chinook-shed-2026-11-26-031032.png'), 'garage', (1280, 0, 3840, 1440),
+     'nose on, the wooden shed at night', {'txt': 'The wooden shed after dark, under its lamps.'}),
+    (_best('moth-1.png'), 'garage', (1050, 0, 3610, 1440),
+     'a biplane in the steel hangar', {'q': 74, 'txt': 'The steel hangar, its doors open on the trees.'}),
+    (_best('petrel-1.png'), 'garage', (1500, 0, 4060, 1440),
+     'an amphibian, the door open'),
+    (_best('s-cub-5.png'), 'garage', (1450, 0, 4010, 1440),
+     'engine bare, the wooden shed', {'txt': 'A high wing on its gear under the lamps, the engine out in the open.'}),
+    (_best('s-twinFloats-1.png'), 'garage', (1620, 0, 4180, 1440),
+     'two engines, two floats', {'q': 74, 'txt': 'A twin on floats in the wooden shed, the drawings out on the table.'}),
+    (_best('flydiy-jodel-d112-2026-11-26-024958.png'), 'world', (1340, 0, 3900, 1440),
+     'banking, into the sun'),
+    (_best('flydiy-chinook-2026-11-26-031654.png'), 'world', (1300, 0, 3860, 1440),
+     'lifting off the grass', {'q': 74, 'txt': 'A grass strip in the trees; the wheels kick up the dust.'}),
+    (_best('flydiy-jodel-d112-2026-11-26-012816.png'), 'world', (1500, 0, 4060, 1440),
+     'over the cable car', {'w': 1440, 'q': 70, 'txt': 'A ridge with its cable-car station at the top, the sun low over the hills.'}),
+    (_best('flydiy-lazair-shed-2026-11-26-033141.png'), 'world', (1140, 0, 3700, 1440),
+     'down in the scrub, rain', {'w': 1280, 'q': 66, 'txt': 'Rain, and an ultralight down in the bushes.'}),
 ]
 
 
@@ -128,6 +118,7 @@ def bake(preview=False):
         if im.width > w_out:
             im = im.resize((w_out, int(round(im.height * w_out / im.width))), Image.LANCZOS)
         stem = os.path.splitext(os.path.basename(src))[0].replace('Screenshot ', 'shot_').replace(' ', '_')
+        stem = re.sub(r'[^A-Za-z0-9_.-]+', '_', stem); stem = re.sub(r'_+', '_', stem).strip('_')   # 'image-1793954989710 (1)' -> 'image-1793954989710_1'
         if preview:
             im.save(os.path.join(PREVIEW, stem + '.jpg'), 'JPEG', quality=q)
             print('  preview %s  %dx%d' % (stem, im.width, im.height))

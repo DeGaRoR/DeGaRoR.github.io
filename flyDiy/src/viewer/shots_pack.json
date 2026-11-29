@@ -1,170 +1,90 @@
 [
  {
-  "src": "media/tex/shots/shot_2026-09-12_223450.c6277660.jpg",
-  "w": 1920,
-  "h": 1080,
-  "kb": 260,
+  "src": "media/tex/shots/image-1793954989710_1.621eba02.jpg",
+  "w": 1440,
+  "h": 810,
+  "kb": 148,
   "set": "garage",
-  "cap": "the steel shed, afternoon",
-  "txt": "The shed follows the clock: afternoon, golden, sunset, dusk, night - and overcast when the clouds close in."
+  "cap": "floats, under the northern lights",
+  "txt": "A float plane on the lake at night, its lights on, the northern lights over the hills."
  },
  {
-  "src": "media/tex/shots/shot_2026-09-12_214350.023acbe1.jpg",
-  "w": 1920,
-  "h": 1080,
-  "kb": 262,
-  "set": "garage",
-  "cap": "cowl off, night",
-  "txt": "The explode button pulls the aeroplane apart, part from part."
- },
- {
-  "src": "media/tex/shots/shot_2026-09-12_223748.700b726c.jpg",
-  "w": 1920,
-  "h": 1080,
-  "kb": 316,
-  "set": "garage",
-  "cap": "the wooden shed, door open"
- },
- {
-  "src": "media/tex/shots/shot_2026-09-12_223607.c03488ba.jpg",
-  "w": 1920,
-  "h": 1080,
-  "kb": 275,
-  "set": "garage",
-  "cap": "a wing on the bench",
-  "txt": "Wing loading is the weight over the wing area: a trainer near 40 kg/m\u00b2, an ultralight under 25."
- },
- {
-  "src": "media/tex/shots/shot_2026-09-12_224119.f0c40363.jpg",
-  "w": 1920,
-  "h": 1080,
-  "kb": 259,
-  "set": "garage",
-  "cap": "F-PGAR",
-  "txt": "Every new aeroplane is registered F-PGAR until you letter your own."
- },
- {
-  "src": "media/tex/shots/shot_2026-09-12_223943.2205afec.jpg",
-  "w": 1920,
-  "h": 1080,
-  "kb": 276,
-  "set": "garage",
-  "cap": "from the loft",
-  "txt": "The camera pills: 3/4 front, side, plan, nose, and the pilot\u2019s own eyes."
- },
- {
-  "src": "media/tex/shots/shot_2026-09-12_022252.efc84a24.jpg",
-  "w": 1611,
-  "h": 906,
-  "kb": 108,
-  "set": "world",
-  "cap": "over the fields",
-  "txt": "The procedural world the game was built on, still one pick away in the graphics menu."
- },
- {
-  "src": "media/tex/shots/shot_2026-09-09_011423.1425d277.jpg",
-  "w": 1133,
-  "h": 637,
-  "kb": 200,
-  "set": "world",
-  "cap": "the stand"
- },
- {
-  "src": "media/tex/shots/shot_2026-09-09_012958.f1a58d6e.jpg",
-  "w": 1130,
-  "h": 636,
-  "kb": 219,
-  "set": "world",
-  "cap": "the alps behind"
- },
- {
-  "src": "media/tex/shots/shot_2026-09-01_031521.309c34ae.jpg",
+  "src": "media/tex/shots/flydiy-chinook-shed-2026-11-26-031032.b23a83d4.jpg",
   "w": 1600,
   "h": 900,
-  "kb": 198,
+  "kb": 164,
   "set": "garage",
-  "cap": "the engineering bench",
-  "txt": "Bench check, wing loading, density altitude, test flight: the tests that earn the plaque, and the logbook under them."
+  "cap": "nose on, the wooden shed at night",
+  "txt": "The wooden shed after dark, under its lamps."
  },
  {
-  "src": "media/tex/shots/shot_2026-08-30_234008.5f72b8f3.jpg",
+  "src": "media/tex/shots/moth-1.78bcca87.jpg",
   "w": 1600,
   "h": 900,
-  "kb": 173,
+  "kb": 172,
   "set": "garage",
-  "cap": "sun on the shed floor",
-  "txt": "The room is lit by the same sky as the island: the hour you pick in the shed is the hour you fly in."
+  "cap": "a biplane in the steel hangar",
+  "txt": "The steel hangar, its doors open on the trees."
  },
  {
-  "src": "media/tex/shots/g3455_side_grooves.16199905.jpg",
-  "w": 1173,
-  "h": 660,
-  "kb": 105,
+  "src": "media/tex/shots/petrel-1.bc20316f.jpg",
+  "w": 1600,
+  "h": 900,
+  "kb": 169,
   "set": "garage",
-  "cap": "centre of gravity, neutral point",
-  "txt": "Both are drawn on the aeroplane. The centre of gravity must sit ahead of the neutral point: the gap between them is the stability margin."
+  "cap": "an amphibian, the door open"
  },
  {
-  "src": "media/tex/shots/shot_2026-09-12_183934.07ee0c50.jpg",
-  "w": 976,
-  "h": 549,
+  "src": "media/tex/shots/s-cub-5.ebff8917.jpg",
+  "w": 1600,
+  "h": 900,
+  "kb": 163,
+  "set": "garage",
+  "cap": "engine bare, the wooden shed",
+  "txt": "A high wing on its gear under the lamps, the engine out in the open."
+ },
+ {
+  "src": "media/tex/shots/s-twinFloats-1.9fde6636.jpg",
+  "w": 1600,
+  "h": 900,
+  "kb": 158,
+  "set": "garage",
+  "cap": "two engines, two floats",
+  "txt": "A twin on floats in the wooden shed, the drawings out on the table."
+ },
+ {
+  "src": "media/tex/shots/flydiy-jodel-d112-2026-11-26-024958.05cff445.jpg",
+  "w": 1600,
+  "h": 900,
   "kb": 54,
-  "set": "garage",
-  "cap": "the switch row",
-  "txt": "The switches work: M the master, K the beacon, N the navigation lights, T the taxi light, I the instruments."
- },
- {
-  "src": "media/tex/shots/shot_2026-09-08_005742.67a12259.jpg",
-  "w": 1210,
-  "h": 681,
-  "kb": 81,
   "set": "world",
-  "cap": "an evening on the apron",
-  "txt": "A garage build out on the concrete. The time of day, the clouds and the wind are yours to set."
+  "cap": "banking, into the sun"
  },
  {
-  "src": "media/tex/shots/shot_2026-09-26_144049.1b4eff2f.jpg",
-  "w": 1134,
-  "h": 638,
-  "kb": 95,
-  "set": "world",
-  "cap": "every field on the map",
-  "txt": "The island is built from real elevation data; its names are the game's own. The map names every field you can land on."
- },
- {
-  "src": "media/tex/shots/shot_2026-09-26_145815.76f87664.jpg",
+  "src": "media/tex/shots/flydiy-chinook-2026-11-26-031654.dfb2e9c0.jpg",
   "w": 1600,
   "h": 900,
-  "kb": 206,
+  "kb": 181,
   "set": "world",
-  "cap": "climbing out over the muskeg",
-  "txt": "Forest, muskeg, heath and rock: the ground is read from the island's own land-cover maps."
+  "cap": "lifting off the grass",
+  "txt": "A grass strip in the trees; the wheels kick up the dust."
  },
  {
-  "src": "media/tex/shots/shot_2026-09-17_195236.e5334829.jpg",
-  "w": 1268,
-  "h": 713,
-  "kb": 62,
+  "src": "media/tex/shots/flydiy-jodel-d112-2026-11-26-012816.a0028fc5.jpg",
+  "w": 1440,
+  "h": 810,
+  "kb": 165,
   "set": "world",
-  "cap": "floats, over the coast",
-  "txt": "Floats are a gear choice in the garage. The sea and the lakes are runways too."
+  "cap": "over the cable car",
+  "txt": "A ridge with its cable-car station at the top, the sun low over the hills."
  },
  {
-  "src": "media/tex/shots/30_flight_cockpit_forward.98819e34.jpg",
-  "w": 1600,
-  "h": 900,
-  "kb": 100,
+  "src": "media/tex/shots/flydiy-lazair-shed-2026-11-26-033141.27f7809b.jpg",
+  "w": 1280,
+  "h": 720,
+  "kb": 172,
   "set": "world",
-  "cap": "the cockpit, before the roll",
-  "txt": "C cycles the views: chase, orbit, cockpit, wing and tower."
- },
- {
-  "src": "media/tex/shots/shot_2026-09-12_213534.ff29ceb7.jpg",
-  "w": 1444,
-  "h": 812,
-  "kb": 123,
-  "set": "world",
-  "cap": "stilt houses, night",
-  "txt": "After dark the windows light up and the piers keep their lamps on."
+  "cap": "down in the scrub, rain",
+  "txt": "Rain, and an ultralight down in the bushes."
  }
 ]
