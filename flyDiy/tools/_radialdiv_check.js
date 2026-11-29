@@ -54,7 +54,7 @@ const BUILDS = {
   // start puts its pod's keel, 3 cm over the grass, on the ground: the take-off's own chantier)
   // (its REST strain is the AIRFRAME's: its bungee legs stand 5-7 % into their stroke at rest - a soft ultralight's gear
   // compressed, not a ringing truss; every other build's row reads every member, as it always has)
-  lazair:     { file: 'tools/fixtures/lazair_user_2026-11-24.json', fly: false, airframe: true },
+  lazair:     { file: 'tools/fixtures/test_copies/lazair_user_2026-11-24.json', fly: false, airframe: true },
 };
 const NET_MAX = 3.0, REST_STRAIN = 0.05, REST_TURN = 5, HO_TURN = 15, AIR_BY = 300;
 const D = 180 / Math.PI;

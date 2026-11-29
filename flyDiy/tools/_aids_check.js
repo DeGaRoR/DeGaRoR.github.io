@@ -96,7 +96,7 @@ console.log('PROP DISCS: every disc where it is drawn, in its own plane (LAZAIR-
   // frame's engine nodes), every disc judged and the row the worst
   const CASES = [['the Cub', 'builds/cub_2026-09-20_corrected.json'], ['the metal Cessna', null],
                  ['the twin on floats', null], ['the twin-boom pusher (_2)', 'tools/fixtures/test_copies/Twin_busher_floats_2.json'],
-                 ['the Lazair', 'tools/fixtures/lazair_user_2026-11-24.json'], ['the Minimax', 'tools/fixtures/minimax_derived_2026-11-24.json']];
+                 ['the Lazair', 'tools/fixtures/test_copies/lazair_user_2026-11-24.json'], ['the Minimax', 'tools/fixtures/test_copies/minimax_derived_2026-11-24.json']];
   const LBv = require('./_load_build.js').VALIDATED;
   CASES[1][1] = LBv.metal && LBv.metal.build; CASES[2][1] = LBv.twinFloats && LBv.twinFloats.build;
   for (const [lab, file] of CASES) {
@@ -122,9 +122,9 @@ console.log('PROP DISCS: every disc where it is drawn, in its own plane (LAZAIR-
   }
 }
 {
-  // THE USER'S LAZAIR (tools/fixtures/lazair_user_2026-11-24.json): two pushers' engines on the wing (engines[] stores
+  // THE USER'S LAZAIR (tools/fixtures/test_copies/lazair_user_2026-11-24.json): two pushers' engines on the wing (engines[] stores
   // both at |z| 0.952, the frame mirrors them by side). The marker drew one disc over the other: both stood at +z
-  const J = joined('tools/fixtures/lazair_user_2026-11-24.json'), PL = PO, d = C.buildGen(J);
+  const J = joined('tools/fixtures/test_copies/lazair_user_2026-11-24.json'), PL = PO, d = C.buildGen(J);
   const A = C.genDesignAids(d, C.genShakedown(d, { corners: false, slim: true }), { propOff: PL });
   const eL = d.nodes.find(n => n.tag === 'ENGL'), eR = d.nodes.find(n => n.tag === 'ENGR');
   const D0 = A.prop[0] || {}, D1 = A.prop[1] || {};
@@ -153,9 +153,9 @@ console.log('PROP DISCS: every disc where it is drawn, in its own plane (LAZAIR-
   ok(A4.prop.every(q => q.discOver == null), `the Lazair, the nacelles 0.62 m out: the discs clear each other (${A4.prop.map(q => q.level + (q.who ? ' ' + q.who : '')).join(', ')})`);
 }
 {
-  // THE USER'S MINIMAX (tools/fixtures/minimax_derived_2026-11-24.json, the spec of the user's 24 Nov build): one nose
+  // THE USER'S MINIMAX (tools/fixtures/test_copies/minimax_derived_2026-11-24.json, the spec of the user's 24 Nov build): one nose
   // tractor, the drawn prop the cowl page's (cw_propD 1.72) - the disc at the drawn hub, its radius the drawn one
-  const J = joined('tools/fixtures/minimax_derived_2026-11-24.json'), PM = PO, d = C.buildGen(J);
+  const J = joined('tools/fixtures/test_copies/minimax_derived_2026-11-24.json'), PM = PO, d = C.buildGen(J);
   const sh = C.genShakedown(d, { corners: false, slim: true });
   const A = C.genDesignAids(d, sh, { propOff: PM }), D0 = A.prop[0] || {}, pr = row(A.rows, 'aid.prop');
   ok(A.prop.length === 1 && D0.drawn && PM && PM[0] && Math.abs(D0.R - PM[0][4]) < 1e-9 && Math.abs(D0.R - 0.86) < 0.01 && D0.at[2] === 0,
