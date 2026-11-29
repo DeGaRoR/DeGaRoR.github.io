@@ -380,6 +380,32 @@ const PAGE = `(() => {
 
     if (DO.includes('ground') && !groundDone) await ground(await setTime(TIMES.includes('noon') ? 'noon' : 'now'));
 
+    // ---- AERIAL (WS-107, the user 29 Nov: "past the ring where shadows are drawn, there's nothing"): the vehicles in front of the sheds
+    // from the air, 12 deg down, from 250 / 600 / 1000 m out of the doors (and 600 m 60 deg aside), the AIRCRAFT PLACED AT THE EYE - the
+    // sun map (+-540 m) follows the aircraft, so past 540 m the cars are outside it, as in flight. A narrow lens (20 / 10 deg) so a car
+    // is pixels. One run per URL flag (--q 'gview=0&vehprints=0' and without) is the A/B of the cars' prints. Run it on its own:
+    // it moves the aircraft (--do aerial).
+    if (DO.includes('aerial')) {
+      const VK = /^(auto_|car_|truck_|machine_|tractor_)/, V = (M.objects || []).filter(o => VK.test(o.key || '') && Math.hypot(o.x - M.mid.x, o.z - M.mid.z) < 300);
+      if (!V.length) log('aerial: no vehicle within 300 m of the sheds');
+      else {
+        const tx = V.reduce((a, o) => a + o.x, 0) / V.length, tz = V.reduce((a, o) => a + o.z, 0) / V.length, ty = await JJ(`FLIGHT_PROBE.world().terrainH(${tx}, ${tz})`);
+        const d0 = [S[0].doorDir.x, S[0].doorDir.z], P = Math.PI / 180, pit = 12 * P; let n = 0;
+        META.steps.aerial = { target: [+tx.toFixed(1), +ty.toFixed(1), +tz.toFixed(1)], vehicles: V.map(o => o.key), views: [] };
+        for (const [vn, dist, az, fov] of [['a250', 250, 0, 20], ['a600', 600, 0, 10], ['a1000', 1000, 0, 10], ['a600s', 600, 60, 10]]) {
+          const a = az * P, dx = d0[0] * Math.cos(a) - d0[1] * Math.sin(a), dz = d0[0] * Math.sin(a) + d0[1] * Math.cos(a);
+          const ex = tx + dx * dist, ez = tz + dz * dist, ey = ty + dist * Math.tan(pit), gy = await JJ(`FLIGHT_PROBE.world().terrainH(${ex}, ${ez})`);
+          await rig.place(ex, ez, Math.max(20, ey - gy));
+          for (const tm of TIMES) { await setTime(tm);
+            await rig.ev('GV.over = { fov: ' + fov + ' }');
+            await eyeAt(ex, ey, ez, yawOf(-dx, -dz), -pit, 40);
+            await grab('aerial_' + tm + '_' + vn, { kind: 'aerial', time: tm, view: vn, dist, az, fov, eye: [ex, ey, ez], target: [tx, ty, tz], q: opt('q', 'gview=0') }); n++;
+            await rig.ev('GV.over = null'); }
+          META.steps.aerial.views.push({ vn, dist, az, fov, craftAt: rig.plane && rig.plane.target }); save(); log('aerial ' + vn + ': ' + dist + ' m'); }
+        log('aerial: ' + n + ' grabs, ' + V.length + ' vehicles round ' + META.steps.aerial.target);
+      }
+    }
+
     // ---- what stands near: its real triangles, and its picture from each door's direction ----------------------------------------
     // (the buildings and vehicles are the game's own generators and array materials: no exporter of their materials would stay true.
     // So each is exported as GEOMETRY only and PHOTOGRAPHED from the directions the two doors see it - closer, same line of sight -
