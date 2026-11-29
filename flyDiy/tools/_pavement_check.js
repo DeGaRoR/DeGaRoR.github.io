@@ -575,6 +575,29 @@ console.log('12. THE TABLE - one material, a row a part; THE MERGE - per cell, i
   verdict(!/textureGrad|textureLod/.test(tall), 'the table text: no textureGrad / textureLod (fxc)');
   const tloops = tall.match(/for \(int \w+ = 0; \w+ < [^;]+;/g) || [];
   verdict(tloops.every(l => /< u[A-Z]\w*/.test(l) || /< (?:2|4|8);/.test(l) || /<= 1;/.test(l)), `every table loop bounded by a row count or a small constant (${tloops.length} loops)`);
+  // 12b ?pavlite=1 (PERF load 29 Nov, the link-time prototype): OFF in node (no location) - the table text, key and uniforms
+  // are the shipped ones; ON, the text is the shipped one with ONLY the listed loop heads' constant bounds turned into the
+  // uniforms of the same value (put back, it is the off text byte for byte), every anchor found, and no rolled loop's body
+  // holds a texture read or a derivative (fxc would force-unroll it)
+  {
+    const L = P.lite;
+    verdict(L && L.on === false && !/uPavL\d/.test(tall) && T.liteMiss === undefined, '?pavlite is off by default: no uPavL in the table text (its key and uniforms: below, on the one material)');
+    const R = L.text(T.common, T.map);
+    verdict(R.miss.length === 0, `?pavlite: every one of its ${L.loops.length} loop anchors found the expected number of times` + (R.miss.length ? ': ' + R.miss.join(' | ') : ''));
+    const back = s => s.split(L.decl).join('').replace(/\buPavL([124])\b/g, '$1');
+    verdict(back(R.common) === T.common && back(R.map) === T.map && R.common.startsWith(L.decl), '?pavlite: the lite text with uPavL1/2/4 put back to 1/2/4 is the shipped table text, byte for byte');
+    const U = L.uniforms(), bad = [];
+    for (const [w, , b] of L.loops) {
+      const src = R[w], i = src.indexOf(b); let d = 0, j = src.indexOf('{', i + b.indexOf('{'));
+      for (let q = j; q < src.length; q++) { if (src[q] === '{') d++; else if (src[q] === '}' && --d === 0) { j = q; break; } }
+      const body = src.slice(i, j + 1).replace(/\/\/[^\n]*/g, '');
+      // a call into a function that reads a texture counts: the bodies of the functions called from the loop are searched one level down
+      const called = (body.match(/\b(pv\w+|pm\w+)\s*\(/g) || []).map(c => c.replace(/\s*\($/, ''));
+      const deep = called.map(n => { const m = new RegExp('\\n\\w+ ' + n + '\\(').exec(R.common); if (!m) return ''; let dd = 0, e = R.common.indexOf('{', m.index); for (let q = e; q < R.common.length; q++) { if (R.common[q] === '{') dd++; else if (R.common[q] === '}' && --dd === 0) return R.common.slice(m.index, q + 1); } return ''; }).join('\n');
+      if (/\btexture(?:2D)?\s*\(|\bdFd[xy]\b|\bfwidth\b|\bpvSet\b|\bpvFetch\b|\bpvTile\b/.test(body + deep)) bad.push(b.split('\n')[0]);
+    }
+    verdict(bad.length === 0 && U.uPavL1.value === 1 && U.uPavL2.value === 2 && U.uPavL4.value === 4, `?pavlite: no rolled loop reads a texture or takes a derivative (${L.loops.length} loop heads), uPavL1/2/4 = 1/2/4` + (bad.length ? ': ' + bad.join(' | ') : ''));
+  }
   for (const [k, a] of [['t1', '    // ---- 7 the markings'], ['t1', '    // ---- 8 the rubber'], ['t2', 'diffuseColor.rgb = col; diffuseColor.a = gPavA;'], ['t5', '    gPavN = normalize(T * nTn.x + Bv * nTn.y + Ng * nTn.z);'], ['t8', '    float u = vPav.x, v = vPav.y, dE = vPav.z, shW = vPav.w;']])
     verdict(T.map.indexOf(a) >= 0, `PAVTEST ${k}'s anchor is in the table text too ("${a.trim().slice(0, 40)}")`);
   // the shared library (headless: the layers resolve, no arrays) and the parts
@@ -616,6 +639,8 @@ console.log('12. THE TABLE - one material, a row a part; THE MERGE - per cell, i
   }
   verdict(made.every(q => q.mNew === made[0].mNew) && made[0].mNew.customProgramCacheKey().startsWith('pavement:T') && made[0].mNew.transparent && !made[0].mNew.depthWrite,
     'ONE material for all three (transparent, no depth write), its program key the table hook\'s');
+  { const k0 = made[0].mNew.customProgramCacheKey();   // 12b: ?pavlite off - the key and the uniforms as shipped
+    verdict(!/:lite/.test(k0) && !Object.keys(made[0].mNew.uniforms).some(n => /^uPavL\d$/.test(n)), `?pavlite off: the one material's key ("${k0}") and uniforms carry nothing of it`); }
   const decl = new Set(); for (const mm of tall.match(/uniform [^;]+;/g) || []) for (const n of mm.replace(/uniform (?:highp )?\w+ /, '').replace(';', '').split(',')) decl.add(n.trim().replace(/\[.*\]/, ''));
   const undecl = Array.from(decl).filter(n => !(n in made[0].mNew.uniforms));
   // (DIRT-STRIP 2026-11-09: six - uPavWet, the soil's wetness every pavement's puddles read, joined uPavA uPavN uPavOn uPavDbg uPavT)
