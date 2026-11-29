@@ -515,6 +515,7 @@ ${compactLoop ? `      int surfN = int(ceil(clamp(uMist[10].x, 0.0, 8.0)));
       // hard cap flattened exactly the cores that gave the run11 pick its definition.
       return od / (1.0 + od / ${S.odCap.toFixed(2)});
     }`;
-  return { ON, A, B, C, automatic, methodForClouds, S, use, densCPU, rhoOf, level, bakeMap, bakeMapSteps, strengths, bake, bakeSteps, update, stats, GLSL };
+  const driftNow = () => st.drift;   // (WS-056: the clouds' history reprojects the mist by its own drift; no copy, read every frame)
+  return { ON, A, B, C, automatic, methodForClouds, S, use, densCPU, rhoOf, level, bakeMap, bakeMapSteps, strengths, bake, bakeSteps, update, stats, driftNow, GLSL };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = FMIST;
