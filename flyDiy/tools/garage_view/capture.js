@@ -259,7 +259,16 @@ const PAGE = `(() => {
     }
     // a run that asked for the garage's pictures only ends here (no flight)
     if (!DO.some(k => k !== 'garage')) { META.done = true; META.seconds = Math.round((Date.now() - t0) / 1000); save(); log('done (the garage only): ' + META.grabs.length + ' grabs, ' + (META.blank || 0) + ' blank, ' + META.seconds + ' s'); await rig.close(); process.exit(0); }
-    await rig.fly(); await rig.pause();
+    // THE ROLL-OUT'S COVER (WS-107's 00:27 slot, 30 Nov): the boot's cover now lifts at ~50 s and the world round the stand (the
+    // impostor bake among it) streams in under the ROLL-OUT's cover instead - still up 70 s later, so rig.fly's 8 Go presses all
+    // returned at app.js's BOOT-LOOP-GUARD and nothing flew (29 Nov the same work sat inside a 246 s boot). One press, then the
+    // cover is waited for (up to 6 min, BOOT.state 'gone'), then the usual presses
+    if (!rig.flying) { await rig.fly({ tries: 1, need: false });
+      if (!rig.flying) { const tc = Date.now(); let bs = '';
+        while (Date.now() - tc < 360000) { bs = await rig.ev("window.BOOT ? BOOT.state : 'none'"); if (bs === 'gone' || bs === 'none') break; await new Promise(r => setTimeout(r, 2000)); }
+        log('the roll-out cover: ' + bs + ' after ' + Math.round((Date.now() - tc) / 1000) + ' s'); } }
+    if (!rig.flying) await rig.fly();
+    await rig.pause();
     // the player's aeroplane off the stand: on the ground 30 m BEHIND the large hangar, paused - out of every door view and off the
     // apron (slot 1, 22 Nov: with it placed 400 m up and hidden the page stopped answering; nothing is hidden or lifted now)
     { const SL = S[S.length - 1], q = toWorld(SL, SL.HD + 30, 0); await rig.place(q[0], q[1], 1.2, 30); }   // (the LAST shed of the site: one shed is its own last)
