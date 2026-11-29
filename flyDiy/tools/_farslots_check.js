@@ -19,7 +19,7 @@ ok(a > 0 && b > a, 'the slot functions are found in render_world.js');
 if (!(a > 0 && b > a)) { console.log('GATE FARSLOTS: FAIL'); process.exit(1); }
 const body = src.slice(a, b);
 ok(/c0 = live\b/.test(body), 'a grown row writes the indices of every slot past the LIVE ones (not past the old capacity)');
-ok(src.includes("if (!/[?&]farslots=1(?:&|$)/.test(S) || !real) return null;"), 'OFF by default (29 Nov 11:40: the user still saw transparent mountains with the slot fix in); ?farslots=1 on a real page to look');
+ok(src.includes("if (!(real && !/[?&]farslots=0(?:&|$)/.test(S))) return null;"), 'ON by default on a real page (29 Nov 18:30: both causes fixed and proven in the browser); ?farslots=0 the old way, the node page off');
 
 // ---- a fake GL that keeps the bytes
 const gl = (() => {
