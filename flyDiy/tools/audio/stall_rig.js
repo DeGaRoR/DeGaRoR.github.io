@@ -160,7 +160,9 @@ async function pass(name, q, out, o) {
       const pcm = new Int16Array(Buffer.from(r.b64, 'base64').buffer.slice(0));
       wavWrite(path.join(out, name + '_load.wav'), pcm, r.sr, r.ch); delete r.b64;
       res.load = Object.assign(r, analyseLoad(wavRead(path.join(out, name + '_load.wav'))));
-      res.load.music = await rig.J("window.AUDIO_MUSIC ? { context: AUDIO_MUSIC.context, now: AUDIO_MUSIC.nowPlaying && AUDIO_MUSIC.nowPlaying(), musicLoading: AUDIO.get('musicLoading') } : null");
+      res.load.music = await rig.J(`window.AUDIO_MUSIC ? { context: AUDIO_MUSIC.context, now: AUDIO_MUSIC.nowPlaying && AUDIO_MUSIC.nowPlaying(), musicLoading: AUDIO.get('musicLoading'), station: AUDIO_MUSIC.station,
+        talks: AUDIO_MUSIC._C && AUDIO_MUSIC._C.talks, talkCuts: AUDIO_MUSIC._C && AUDIO_MUSIC._C.talkCuts, adopted: AUDIO_MUSIC._C && AUDIO_MUSIC._C.adopted, talking: AUDIO_MUSIC.talking,
+        plan: AUDIO_MUSIC.talker && AUDIO_MUSIC.talker.last ? AUDIO_MUSIC.talker.last.groups.map(g => (g.clips ? 'clips' : 'speech') + ':' + g.kinds.join('+')).join(' | ') : null } : null`);   // (WS-104: Norman on the loading)
       console.log('stall_rig: load ' + res.load.seconds + ' s recorded, ' + res.load.silentSeconds + ' silent, music ' + JSON.stringify(res.load.music));
     }
     await rig.fly();
@@ -256,6 +258,7 @@ async function pass(name, q, out, o) {
       }
       return { pass: why.length === 0, why: why.join('; ') || 'audible every second of ' + (L && L.seconds) + ' s' }; })(),
     behindS: j.behindS,
+    norman: j.load && j.load.music && { talks: j.load.music.talks, plan: j.load.music.plan, cuts: j.load.music.talkCuts, adopted: j.load.music.adopted, pass: j.load.music.talks >= 1 },   // WS-104
     stream: j.streamRec && { peak: j.streamRec.peak, clipped: j.streamRec.clipped, playout: j.streamRec.playout, worstGapMs: j.streamRec.worstGapMs, nGaps: j.streamRec.nGaps, jumpAtS: j.streamRec.jumpAtS } }; }
   fs.writeFileSync(path.join(out, 'summary.json'), JSON.stringify(brief, null, 1));
   console.log(JSON.stringify(brief, null, 1));
