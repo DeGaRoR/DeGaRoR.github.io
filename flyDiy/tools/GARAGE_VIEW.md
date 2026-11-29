@@ -172,9 +172,10 @@ put the side by side on a page for the user: a look lands whole, judged in the g
   and jolene_cabin (the Unimog): plain in the ground pictures, but NOT visible from the doors. Only the works door looks
   at cars, 60-100 m off, and from an eye 2-5 m up a 1 m ring round a car is under a pixel tall (depth shrinks by h/d^2);
   the rest lies under the car's own body. Stills before | after, noon + golden, every room: evidence `ws107b_before`,
-  `ws107b_after` (and `cabin/`), cooked scenes `scene9`, `cabin/scene7`. The media was NOT installed (twenty pictures
-  re-encoded for no visible change); the next re-cook of a pack carries the shadows for free. A shadow seen from a door
-  needs a car within ~20 m of it.
+  `ws107b_after` (and `cabin/`), cooked scenes `scene9`, `cabin/scene7`, both installed (the user, via A0: "the first
+  attempt did work, and I'm fine with how they look from the garage"). A shadow plain from a door needs a car within
+  ~20 m of it. The same cars in the WORLD wear G3543's car prints (render_premises.js printAdd, the editor's placed
+  vehicles since WS-107): a soft rectangle 0.5-0.6 m past the body, 0.75 dark - the bake's look (0.8, ~1 m soft).
 
 ## 7. Handover, 23 Nov 2026 (the session stood down; what a next one takes up)
 
