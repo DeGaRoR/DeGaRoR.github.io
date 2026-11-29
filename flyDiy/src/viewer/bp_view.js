@@ -288,10 +288,12 @@ function fit() {
   }
   if (b && box) box = [Math.min(b[0], box[0]), Math.min(b[1], box[1]), Math.max(b[2], box[2]), Math.max(b[3], box[3])];
   else box = box || b || [-1, -1, 10, 3];
-  var dpr = window.devicePixelRatio || 1, top = cv === S.screenCv ? 150 * dpr : 0;   // the garage's top chrome and the bar (a still has none)
+  // the garage's top chrome and the bar, measured (one row on a phone, two on a desktop); a still has neither
+  var dpr = window.devicePixelRatio || 1, top = 0;
+  if (cv === S.screenCv) { var lb = layer.getBoundingClientRect(), bb = bar.getBoundingClientRect(); top = bb.height ? (bb.bottom - lb.top + 8) * dpr : 150 * dpr; }
   // the guide's card (ref_wizard.js, lower left) is kept clear: the drawing fits above it
   var bot = 0, rc = cv === S.screenCv && document.getElementById('rwCard');
-  if (rc && !rc.hidden) { var lr = layer.getBoundingClientRect(), cr = rc.getBoundingClientRect(); bot = Math.max(0, (lr.bottom - cr.top + 8) * dpr); if (H - top - bot < H * 0.3) bot = 0; }
+  if (rc && !rc.hidden) { var lr = layer.getBoundingClientRect(), cr = rc.getBoundingClientRect(); bot = Math.max(0, (lr.bottom - cr.top + 8) * dpr); if (H - top - bot < H * 0.2) bot = 0; }
   S.zoom = Math.min(W / (box[2] - box[0]), (H - top - bot) / (box[3] - box[1])) * 0.9;
   S.panX = W / 2 - (box[0] + box[2]) / 2 * S.zoom;
   S.panY = top + (H - top - bot) / 2 + (box[1] + box[3]) / 2 * S.zoom;

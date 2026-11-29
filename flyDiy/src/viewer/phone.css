@@ -344,3 +344,35 @@ html.phone #phFlyOk { align-self:flex-start; min-width:112px; min-height:48px; p
   touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
 html.phone #phFlyOk[hidden] { display:none; }
 html.phone #phFlyOk:active { filter:brightness(.82); }
+
+/* REF-WIZARD 3 (the user's phone path; A0 29 Nov): THE BLUEPRINT VIEW AND THE GUIDE ON A PHONE. The view is the box above
+   the properties sheet, so nothing may stack: the blueprint bar is ONE row under the top bar, scrolling sideways (touch
+   pans and pinches the drawing, the arrows stay for the last centimetres); the guide's card is full width at the view's
+   foot, and on the matching steps (sections, top, front) a compact strip - the step, its parts in a scrolling row, the
+   numbers line, back / next - so the drawing keeps the view and the rows keep the sheet */
+html.phone:where(:not(.phfly)) #bpvBar { top:56px; left:8px; right:8px; transform:none; max-width:none; flex-wrap:nowrap;
+  justify-content:flex-start; overflow-x:auto; overflow-y:hidden; padding:4px; gap:4px; scrollbar-width:none; }
+html.phone:where(:not(.phfly)) #bpvBar::-webkit-scrollbar { display:none; }
+html.phone:where(:not(.phfly)) #bpvBar .pill { flex:none; min-height:32px; padding:0 9px; font-size:10px; }
+html.phone:where(:not(.phfly)) #bpvBar .bpvOp { flex:none; width:56px; }
+html.phone:where(:not(.phfly)) #bpvBar .bpvNudge { flex:none; }
+html.phone:where(:not(.phfly)) #bpvRead { display:none; }
+html.phone:where(:not(.phfly)) #rwCard { left:8px; right:8px; bottom:8px; width:auto; max-height:calc(100% - 104px); padding:8px 10px; }
+html.phone:where(:not(.phfly)) #rwCard .rwHead > b { font-size:11px; }
+html.phone:where(:not(.phfly)) #rwCard .rwDot { width:22px; height:22px; }
+html.phone:where(:not(.phfly)) #rwCard .pill { min-height:32px; }
+html.phone:where(:not(.phfly)) #rwCard .rwForm input, html.phone:where(:not(.phfly)) #rwCard .rwName input { min-height:32px; font-size:14px; max-width:none; }
+html.phone:where(:not(.phfly)) #rwCard.rwCompact h3 { margin:6px 0 4px; font-size:12px; }
+html.phone:where(:not(.phfly)) #rwCard.rwCompact :is(.rwWhat, .rwTools) { display:none; }
+html.phone:where(:not(.phfly)) #rwCard.rwCompact .rwBtns { flex-wrap:nowrap; overflow-x:auto; margin:2px 0 4px; scrollbar-width:none; }
+html.phone:where(:not(.phfly)) #rwCard.rwCompact .rwBtns .pill { flex:none; }
+html.phone:where(:not(.phfly)) #rwCard.rwCompact .rwNav { margin-top:4px; }
+/* (the card's own title goes on a phone: the step's heading says it, and the dots and the close share one row) */
+html.phone:where(:not(.phfly)) #rwCard .rwHead > b { display:none; }
+html.phone:where(:not(.phfly)) #rwCard .rwHead { flex-wrap:nowrap; }
+html.phone:where(:not(.phfly)) #rwCard .rwDots { justify-content:flex-start; }
+html.phone:where(:not(.phfly)) #rwCard .rwHead .rwX { min-height:28px; }
+html.phone:where(:not(.phfly)) #rwCard.rwCompact { padding:6px 8px; }
+html.phone:where(:not(.phfly)) #rwCard.rwCompact .rwDot { width:20px; height:20px; }
+html.phone:where(:not(.phfly)) #rwCard.rwCompact .pill { min-height:30px; }
+html.phone:where(:not(.phfly)) #rwCard.rwCompact .rwNums { font-size:11px; }

@@ -77,6 +77,8 @@ function paint() {
   head.appendChild(dots);
   btn(head, '✕', close, 'Close the guide (the build and its reference stay as they are)', 'rwX');
   card.appendChild(head);
+  // the matching steps are a compact strip on a phone (phone.css: the drawing keeps the view, the rows keep the sheet)
+  card.classList.toggle('rwCompact', !!MATCH[st[0]]);
   card.appendChild(E('h3', null, st[1]));
   card.appendChild(E('p', 'rwWhat', st[2]));
   var body = E('div', 'rwBody');
@@ -188,7 +190,7 @@ function stepMatch(body, key) {
     btn(parts, p[1], function () { if (window.EDITOR_SELECT) window.EDITOR_SELECT(p[0]); }, 'Its rows in the properties column');
   });
   body.appendChild(parts);
-  var tools = E('div', 'rwBtns');
+  var tools = E('div', 'rwBtns rwTools');
   btn(tools, 'snap the drawing', function () { if (window.BP_VIEW && window.BP_VIEW.snap) window.BP_VIEW.snap(); },
     'Line the drawing up on the build again (nose, ground, centreline); the arrows move it by 1 cm');
   btn(tools, 'show in 3D', function () { if (window.BP_VIEW) window.BP_VIEW.close(); }, 'Back to the 3D view for a look; the step\'s view returns on next');

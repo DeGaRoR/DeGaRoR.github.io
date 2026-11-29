@@ -852,3 +852,9 @@ plane". Ready `claude/ready/ref-wizard-1`:
   empty mass (or its basic operating alias), the clean stall, cruise, climb; a range is a match anywhere inside it;
   feet, knots, mph, lb, ft2 and ft/min are converted, any other unit is left out, never guessed. Plain inside 2-10 %
   (by figure), amber past it, red past the second band. GATE REFBLOCK holds the comparison.
+- **On a phone** (ref-wizard-3, the user's own phone path; phone.css): the view is the box above the properties sheet,
+  so nothing stacks. The blueprint bar is one row under the top bar, scrolling sideways; the guide's card is full width
+  at the view's foot, its own title dropped (the step's heading says it), and on the matching steps a compact strip -
+  the step, its parts in a scrolling row, the numbers line, back / next. The blueprint view's fit measures the bar and
+  keeps the card clear, so the drawing stands between them and the step's rows open in the sheet below.
+  `tools/ref_wizard_rig.js --mode phone` walks it at 375 x 812 with touch.

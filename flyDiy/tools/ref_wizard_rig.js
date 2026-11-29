@@ -6,7 +6,7 @@
 // steps 4-6 through the blueprint view (a picture each), step 7's save with its three matched views, then the bench's
 // plaque read for its "against the reference" section. Run it in cpu_token.sh's --gpu lane.
 //
-//   node tools/ref_wizard_rig.js [--url http://127.0.0.1:8517/flyDiy/index.html] [--out <dir>]
+//   node tools/ref_wizard_rig.js [--url http://127.0.0.1:8517/flyDiy/index.html] [--out <dir>] [--mode desktop|phone]
 //                                [--plane builds/chinook_2026-09-21_corrected.json] [--sheet chinook2s]
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os'), http = require('http');
@@ -37,8 +37,11 @@ const getJSON = url => new Promise((res, rej) => { http.get(url, r => { let b = 
       if (r.result.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails).slice(0, 400)); return r.result.result.value; };
     const shot = async name => { const r = await cmd('Page.captureScreenshot', { format: 'png' }); fs.writeFileSync(path.join(OUT, name + '.png'), Buffer.from(r.result.data, 'base64')); };
     await cmd('Page.enable');
-    await cmd('Emulation.setDeviceMetricsOverride', { width: 1600, height: 900, deviceScaleFactor: 1, mobile: false });
-    await cmd('Page.navigate', { url: URL0 + '?world=none&mode=sandbox&audio=0&intro=0' });
+    // --mode phone: the user's phone path (375 x 812, touch, the garage's phone profile)
+    const PHONE = arg('mode', 'desktop') === 'phone'; res.mode = PHONE ? 'phone' : 'desktop';
+    await cmd('Emulation.setDeviceMetricsOverride', PHONE ? { width: 375, height: 812, deviceScaleFactor: 2, mobile: true } : { width: 1600, height: 900, deviceScaleFactor: 1, mobile: false });
+    if (PHONE) await cmd('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
+    await cmd('Page.navigate', { url: URL0 + '?world=none&mode=sandbox&audio=0&intro=0' + (PHONE ? '&profile=phone' : '') });
     for (let i = 0; i < 240; i++) {
       const ok = await ev(`!!(window.CAGE_UI && window.CAGE_UI.lastSheet && window.REF_WIZARD && window.BOOT && window.BOOT.state === 'gone' && !document.getElementById('edView').hidden)`).catch(() => false);
       if (ok) break; await sleep(1000);
