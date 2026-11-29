@@ -63,7 +63,7 @@ if not rows: print('NO ROW: nothing written to the ledger'); sys.exit(2)
 m = {k: st.median([x[k] for x in rows]) for k in rows[0]}
 prev = None
 if os.path.exists(LED):
-    L = [l.rstrip('\n').split(',') for l in io.open(LED, encoding='utf-8') if l.strip() and not l.startswith('train,')]
+    L = [l.rstrip('\n').split(',') for l in io.open(LED, encoding='utf-8') if l.strip() and not l.startswith('train,') and 'context' not in l.split(',')[0]]
     if L: prev = L[-1]
 line = '%s,%s,%.1f,%.1f,%d,%.1f,%.1f,%.1f,%d' % (T, VER.strip(), m['garage'], m['world'], m['progs'], m['pave'], m['ground'], m['skin'], len(rows))
 new = not os.path.exists(LED)
