@@ -198,7 +198,8 @@ var CLOUDS = (function () {
           float Tstep = exp(-rho * dtp), a = 1.0 - Tstep;
           col += T * Ls * a; tw += T * a * tp; tsum += T * a; T *= Tstep;
         }
-      }` : '';
+      }
+      gFm = 1.0 - T;` : '';
   const MARCH_GLSL = () => `
     uniform vec4 uSun, uMoon;   // direction xyz, w: the moon lit?
     uniform vec3 uSunCol, uMoonCol, uAmbTop, uAmbBot;   // sun units
@@ -206,6 +207,7 @@ var CLOUDS = (function () {
     uniform float uScale, uFrame; uniform vec2 uSteps; uniform vec4 uDials, uDials2;   // dials: powder, g, ms decay, maxKm | jitter, the upper decks' shadow softness, the ambient's depth fall-off, 0
     // set by the screen march's main() only: the angle of a march texel (rad, 0 = the dome and the sky fit: level 0, as they were)
     float gPix = 0.0, gFullJ = 0.0, gTm = 0.0;   // gFullJ: the history is on: a whole step's jitter, per frame, at every distance; gTm: out: the cloud's mean distance (m)
+    ${FM_A ? 'float gFm = 0.0;   // FOREST-MIST A (WS-056): out: the opacity the forest\'s pockets laid on this ray (they are marched first), for the history\'s reprojection' : ''}
     ${DENSITY_GLSL}
     ${ATMO_GLSL()}
     // RAIN 13: the light falling on a full deck's top, as a grey (the sun x its height / pi + the sky); x 1 / (1 + 0.75 tau (1 - g)) below it
@@ -432,7 +434,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
       // painted clouds over the treetops - the first cut).
       bool thru = ${FM_A ? 'uMist[8].w < 0.5 && ' : ''}tScene < deckEntry(o, d);   // (FOREST-MIST A: the pockets begin at the eye, so a live pocket never marches through)
       vec4 mc = march(o, dr, thru ? 1e9 : tScene, uDials2.x);
-      outK = vec4((thru ? dzW1(uDZ.x > 0.5 ? 0.0 : 1.0) : dzW1(dz)) * 0.001, gTm * 0.001, 0.0, 1.0);    // r: the distance (km) this texel saw, for the upsample - a half float holds a distance to 0.1 %, a log depth only to 2 %; g: the cloud's own mean distance (km), for the reprojection
+      outK = vec4((thru ? dzW1(uDZ.x > 0.5 ? 0.0 : 1.0) : dzW1(dz)) * 0.001, gTm * 0.001, ${FM_A ? 'mc.a > 0.002 ? min(gFm / mc.a, 1.0) : 0.0' : '0.0'}, 1.0);    // r: the distance (km) this texel saw, for the upsample - a half float holds a distance to 0.1 %, a log depth only to 2 %; g: the cloud's own mean distance (km), for the reprojection; b (FOREST-MIST A): the forest mist's share of the texel's opacity
       gl_FragColor = mc;
     }`;
   // THE TEMPORAL PASS (LOOK-1 2a; the study's T1 and F2, Schneider & Vos 2015, Karis 2014, Salvi 2016). The march had no history, so a thin edge was re-cut on every camera
@@ -444,17 +446,18 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   const HIST_FRAG = () => `precision highp float; precision highp sampler2D;
     ${GLSL3_OUT}
     varying vec2 vUv; uniform sampler2D uCur, uKT, uHist; uniform mat4 uInvProj, uCamMat, uPrevVP; uniform vec3 uDelta; uniform vec4 uTK;   // uTK: a history exists, the current's weight, the unit's ratio (the night's pre-exposure), gamma
+    ${FM_A ? 'uniform float uFmW; uniform vec3 uDeltaM;   // FOREST-MIST A (WS-056): the eye\'s move plus the MIST\'s own drift (its pockets sit on the land; deck 0\'s wind is the clouds\')' : ''}
     vec3 toY(vec3 c) { return vec3(0.25 * c.r + 0.5 * c.g + 0.25 * c.b, 0.5 * c.r - 0.5 * c.b, -0.25 * c.r + 0.5 * c.g - 0.25 * c.b); }
     vec3 fromY(vec3 c) { return vec3(c.x + c.y - c.z, c.x + c.z, c.x - c.y - c.z); }
     void main() {
       ivec2 p = ivec2(gl_FragCoord.xy), sz = textureSize(uCur, 0);
-      vec4 m1 = vec4(0.0), m2 = vec4(0.0), cen = vec4(0.0); float bestA = -1.0, bestT = 0.0, k0 = 1e9, k1 = 0.0;
+      vec4 m1 = vec4(0.0), m2 = vec4(0.0), cen = vec4(0.0); float bestA = -1.0, bestT = 0.0, k0 = 1e9, k1 = 0.0;${FM_A ? ' float bestM = 0.0;' : ''}
       for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
         ivec2 q = clamp(p + ivec2(i, j), ivec2(0), sz - 1);
-        vec4 s = texelFetch(uCur, q, 0); vec2 k = texelFetch(uKT, q, 0).rg;
+        vec4 s = texelFetch(uCur, q, 0); ${FM_A ? 'vec3 k = texelFetch(uKT, q, 0).rgb;' : 'vec2 k = texelFetch(uKT, q, 0).rg;'}
         vec4 y = vec4(toY(s.rgb * s.a), s.a);
         m1 += y; m2 += y * y; if (i == 0 && j == 0) cen = y;
-        if (s.a > bestA) { bestA = s.a; bestT = k.y; }
+        if (s.a > bestA) { bestA = s.a; bestT = k.y;${FM_A ? ' bestM = k.z;' : ''} }
         k0 = min(k0, k.x); k1 = max(k1, k.x);
       }
       vec4 o = cen;
@@ -462,12 +465,16 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
         vec4 mu = m1 / 9.0, sg = sqrt(max(m2 / 9.0 - mu * mu, vec4(0.0)));
         vec4 v = uInvProj * vec4(vUv * 2.0 - 1.0, 1.0, 1.0);
         vec3 d = normalize(mat3(uCamMat) * normalize(v.xyz / v.w));
-        vec4 cp = uPrevVP * vec4(d * (bestA > 0.002 && bestT > 0.0 ? bestT * 1000.0 : 8000.0) + uDelta, 1.0);
+        // (WS-056: the forest mist was reprojected with deck 0's drift - its history slid downwind of the land it sits on, at a
+        // few hundred metres where a metre is many texels: the fog drifting. A texel is moved by its mist's share of the mist's
+        // own drift and the rest by the deck's)
+        vec4 cp = uPrevVP * vec4(d * (bestA > 0.002 && bestT > 0.0 ? bestT * 1000.0 : 8000.0) + ${FM_A ? 'mix(uDelta, uDeltaM, bestM)' : 'uDelta'}, 1.0);
         vec2 up = cp.xy / max(cp.w, 1e-4) * 0.5 + 0.5;
         if (cp.w > 0.0 && up.x >= 0.0 && up.x <= 1.0 && up.y >= 0.0 && up.y <= 1.0) {
           vec4 h = texture(uHist, up); h.rgb *= uTK.z; h = vec4(toY(h.rgb), h.a);
           h = clamp(h, mu - uTK.w * sg, mu + uTK.w * sg);
           float w = k1 / max(k0, 1e-3) > 1.15 ? max(uTK.y, 0.5) : uTK.y;
+          ${FM_A ? '// WS-056: the mist spans the eye to the ground - no one depth reprojects it, so its history is kept shorter (it lagged a moving eye)\n          w = mix(w, max(w, uFmW), bestM);' : ''}
           o = mix(h, cen, w);
         }
       }
@@ -751,11 +758,15 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   }
   const uMT = { value: (typeof THREE !== 'undefined' && THREE.Vector2) ? new THREE.Vector2() : null }, uMJ = { value: (typeof THREE !== 'undefined' && THREE.Vector2) ? new THREE.Vector2() : null };
   // THE HISTORY: two half-res targets ping-ponged, the previous frame's matrix (relative to its eye: world coordinates in a float lose the sub-texel), eye, drift and unit.
-  let histMat = null, hN = 0, hI = 0, hW = 0, hH = 0, hFrame = 0, hScale = 1; const hRT = [null, null], hEye = [0, 0, 0], hDrift = [0, 0];
+  let histMat = null, hN = 0, hI = 0, hW = 0, hH = 0, hFrame = 0, hScale = 1; const hRT = [null, null], hEye = [0, 0, 0], hDrift = [0, 0], hDriftM = [0, 0];
+  // WS-056 (histResolve): ?fmrep=0 the mist reprojected by deck 0's drift as before; ?fmtw=<0..1> the current frame's weight on a mist
+  // texel (0.25: about 3 frames of history in place of 9 - the deck's tBlend 0.1 - for a little more grain; ?fmtw=0.1 = as before)
+  let FM_REP = true, FM_W = 0.25;
+  try { const q = new URLSearchParams(location.search); FM_REP = q.get('fmrep') !== '0'; const v = parseFloat(q.get('fmtw')); if (v >= 0 && v <= 1) FM_W = v; } catch (e) {}
   const halton = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
   function histMats() {
     if (histMat) return;
-    histMat = new THREE.ShaderMaterial({ userData: { progOwner: 'sky / clouds / temporal history' }, glslVersion: THREE.GLSL3, uniforms: { uCur: { value: null }, uKT: { value: null }, uHist: { value: null }, uInvProj: U.uInvProj, uCamMat: U.uCamMat, uPrevVP: { value: new THREE.Matrix4() }, uDelta: { value: new THREE.Vector3() }, uTK: { value: new THREE.Vector4() } },
+    histMat = new THREE.ShaderMaterial({ userData: { progOwner: 'sky / clouds / temporal history' }, glslVersion: THREE.GLSL3, uniforms: { uCur: { value: null }, uKT: { value: null }, uHist: { value: null }, uInvProj: U.uInvProj, uCamMat: U.uCamMat, uPrevVP: { value: new THREE.Matrix4() }, uDelta: { value: new THREE.Vector3() }, uDeltaM: { value: new THREE.Vector3() }, uFmW: { value: FM_W }, uTK: { value: new THREE.Vector4() } },
       vertexShader: QUAD_VERT, fragmentShader: HIST_FRAG(), depthTest: false, depthWrite: false, toneMapped: false, transparent: false });
   }
   function histResolve(r, camera, w, h) {
@@ -768,6 +779,11 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
     u.uCur.value = rt.textures[0]; u.uKT.value = rt.textures[1]; u.uHist.value = hRT[hI].texture;
     // this cloud sits where last frame's ray ended, plus the drift's advance: p_prev = p + (drift_now - drift_prev) (density: q = (p + drift) / period), deck 0's: a metre a frame at most
     u.uDelta.value.set(e.x - hEye[0] + drifts[0][0] - hDrift[0], e.y - hEye[1], e.z - hEye[2] + drifts[0][1] - hDrift[1]);
+    // WS-056: the forest mist's texels move by the eye and the MIST's drift (forest_mist.js: q = (p + drift) / period, the same
+    // sign as a deck's), never by deck 0's wind. ?fmrep=0 puts the old reprojection back for an A/B
+    const fd = FM_A ? (FM_REP && FMIST.driftNow ? FMIST.driftNow() : null) : null;
+    if (fd) u.uDeltaM.value.set(e.x - hEye[0] + fd[0] - hDriftM[0], e.y - hEye[1], e.z - hEye[2] + fd[1] - hDriftM[1]);
+    else u.uDeltaM.value.copy(u.uDelta.value);
     u.uTK.value.set(hN > 0 ? 1 : 0, S.tBlend, hN > 0 && hScale > 0 ? sc / hScale : 1, S.tGamma);
     const q = tBegin('hist');
     r.setRenderTarget(hRT[1 - hI]); quad.material = histMat; r.render(fsScene, fsCam);
@@ -776,6 +792,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
     // the matrix for NEXT frame's reprojection, written after the draw: the shader read last frame's
     _hm.copy(camera.matrixWorld); _hm.setPosition(0, 0, 0); _hm.invert(); u.uPrevVP.value.multiplyMatrices(camera.projectionMatrix, _hm);
     hEye[0] = e.x; hEye[1] = e.y; hEye[2] = e.z; hDrift[0] = drifts[0][0]; hDrift[1] = drifts[0][1]; hScale = sc;
+    if (fd) { hDriftM[0] = fd[0]; hDriftM[1] = fd[1]; }
     return hRT[hI];
   }
   // both cubes' levels, once, when the last slice is in. OFF (S.noiseMips 0, ?cloudmip=1 for a bench): THE FREEZE OF 5 NOV (L32f): this one call stalled the GPU process 1-9 s,
