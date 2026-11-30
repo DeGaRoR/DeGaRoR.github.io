@@ -88,9 +88,10 @@ console.log('  1: ' + est + ' bags estimated; the darkest ' + (darkest ? (darkes
 
 // ---- 2 the snow signal (the shipped island)
 {
-  const C = require(path.join(TOOLS, 'flight_core.js')), IN = require(path.join(TOOLS, 'island_node.js'));
+  let C = null, IN = null;
+  try { C = require(path.join(TOOLS, 'flight_core.js')); IN = require(path.join(TOOLS, 'island_node.js')); } catch (e) { ok(false, '2 the core loads (' + String(e.message).slice(0, 160) + ')'); }
   const txt = fs.readFileSync(path.join(TOOLS, 'fixtures', 'island_jolene.json'), 'utf8'), REC = JSON.parse(txt);
-  let W = null; try { W = IN.islandWorld('jolene', { premises: txt }); } catch (e) { ok(false, '2 the island builds (' + e.message + ')'); }
+  let W = null; if (IN) try { W = IN.islandWorld('jolene', { premises: txt }); } catch (e) { ok(false, '2 the island builds (' + e.message + ')'); }
   if (W && ok(typeof W.snowAt === 'function', '2 the world answers snowAt')) {
     const F = W.premises.overlay.frame;
     const at = id => { const s = (REC.layers.sites || []).find(q => q.id === id); return s ? F.toWorld(s.at.x, s.at.z) : null; };
