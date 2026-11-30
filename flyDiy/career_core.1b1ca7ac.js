@@ -27,7 +27,7 @@
 // 74_career.js at call time.
 // ===========================================================================
 
-// ---- THE FIELDS (the 13 runways of Jolene; GATE CONTRACTS holds every row to the record) -------------------
+// ---- THE FIELDS (the 23 runways of Jolene; GATE CONTRACTS holds every row to the record) -------------------
 //   x, z     the strip's centre (the record's `c`, metres) — distances are centre to centre
 //   len      the strip's length (m); surf the vocabulary word (25_airfield.js stripSurface)
 //   alti     an altiport (the record's `altiport`): sloped, high, a surface bonus
@@ -56,8 +56,16 @@ const CONTRACT_FIELDS = {
   // (OBSERVATORY-SITE 13 Nov: the observatory's altiport on Mount Ardent, 210 m landed uphill to 1 039 m - in no provider's
   //  fields yet: the Game coordinator joins it to the jobs; OBSERVATORY-2 15 Nov: SNOW-MUD's powder - surf 'snow', skis)
   mt_strip: { id: 'mt_strip', name: GAME_NAMES.fields.mt_strip,      x: 9317,  z: -5962,  len: 210,  surf: 'snow', alti: true, lit: true },
-  // (AFB-0220, 13 Nov: 02/20 divided - the bumpy firm-mud lane east of the old concrete band; contracts may land there - STOL work)
-  xw_rough: { id: 'xw_rough', name: GAME_NAMES.fields.xw_rough,  x: 634,   z: -167,   len: 1000, surf: 'mud', lit: true },   // (firm mud, the user 13 Nov)
+  // (AFB-0220, 13 Nov: 02/20 divided - the bumpy lane east of the old concrete band; contracts may land there - STOL work)
+  xw_rough: { id: 'xw_rough', name: GAME_NAMES.fields.xw_rough,  x: 634,   z: -167,   len: 1000, surf: 'gravel', lit: true },   // (WS-114, the user 29 Nov: "plain bumpy gravel" - firm mud until then)
+  // (SCENERY-SHIP-23, the user's Jolene AFB (23) save, 30 Nov: the evening's six strips - fields of the island, in NO provider's
+  //  `fields` yet, so no job flies there: their story is the story session's, asked later; w11 / w14 show the record's own names)
+  w9:       { id: 'w9',       name: GAME_NAMES.fields.w9,        x: 4518,  z: -20341, len: 527,  surf: 'concrete', lit: true, glide: 'papi' },
+  w10:      { id: 'w10',      name: GAME_NAMES.fields.w10,       x: 6585,  z: -18675, len: 2150, surf: 'water', lit: false },
+  w11:      { id: 'w11',      name: fieldName('w11', 'strip 20'), x: 194,   z: -15933, len: 235,  surf: 'grass', lit: true, glide: 'papi' },
+  w12:      { id: 'w12',      name: GAME_NAMES.fields.w12,       x: -3868, z: -15815, len: 324,  surf: 'grass', lit: true, glide: 'papi' },
+  w13:      { id: 'w13',      name: GAME_NAMES.fields.w13,       x: 3276,  z: -6175,  len: 344,  surf: 'grass', lit: true },
+  w14:      { id: 'w14',      name: fieldName('w14', 'strip 23'), x: -4923, z: -13413, len: 1629, surf: 'asphalt', lit: true, glide: 'papi' },
 };
 
 // ---- THE VALIDATED DESIGNS (the user's five; HANDOVER G1985's LB.VALIDATED, _treecrash_lib's BUILDS) -------

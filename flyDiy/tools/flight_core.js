@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 77ba2f18aef264b3
+// body-sha256: 6ea620e1d5cd7e54
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -1459,7 +1459,13 @@ var GAME_NAMES = {
     w1:       'Cabin Strip',
     cb_sea:   'Cabin Lake',                   // (CABIN-LAKE 26 Oct: the seaplane lane in front of the Cabin Strip, by the user's piers)
     mt_strip: 'Ardent Altiport',              // (OBSERVATORY-SITE 13 Nov: the observatory's strip on Mount Ardent's north-east spur, landed uphill)
-    xw_rough: 'Jolene AFB 02R/20L',           // (AFB-0220, 13 Nov: 02/20's bumpy firm-mud lane, right of the old concrete band landing 02 - STOL practice; the map's place is Jolene AFB's)
+    xw_rough: 'Jolene AFB 02R/20L',           // (AFB-0220, 13 Nov: 02/20's bumpy lane, right of the old concrete band landing 02 - STOL practice; the map's place is Jolene AFB's; gravel since WS-114, 29 Nov)
+    // (SCENERY-SHIP-23, the user's Jolene AFB (23) save, 30 Nov: the strips they named; w11 'strip 20' and w14 'strip 23' carry the
+    //  editor's numbers and stay off this table - the record's own name shows, so the user's own naming in the editor reaches the game)
+    w9:       'Cove Land',                    // 527 m of concrete by the cove
+    w10:      'Cove Sea',                     // the cove's 2.15 km seaplane lane
+    w12:      'The Ridge',                    // 324 m of grass on a ridge
+    w13:      'Bear Hilltop',                 // 344 m of grass on a hilltop (grasswx: the weather's), a camp beside it
   },
 };
 
@@ -60213,7 +60219,10 @@ const PREM_STORE = {
   // w5-w8: the field club's and SHIP-2's contract fields, cooked since train 52 / 53 (GATE STORAGE caught the pack ahead of this table);
   // w4 strip 9 + w1 the Cabin Strip (G3097, SCENERY-ED-2's cook); mt_strip Ardent Altiport (OBSERVATORY-SITE: 0 - the flat top is the
   // stand and the helipad, no tie-down row fits, as tw_ski)
-  spots: { w2: 12, HOME: 12, w3: 12, SEA: 12, mk_sea: 12, nv_strip: 5, mn_strip: 0, tw_ski: 0, w5: 7, w6: 12, w7: 12, w8: 12, w4: 0, w1: 3, cb_sea: 12, mt_strip: 0 },
+  // (SCENERY-SHIP-23, the user's Jolene AFB (23) save 30 Nov: + its six strips as the fleet's cook stands them - w10 Cove Sea's lane
+  //  and w12 The Ridge's 15 m have no room: 0)
+  spots: { w2: 12, HOME: 12, w3: 12, SEA: 12, mk_sea: 12, nv_strip: 5, mn_strip: 0, tw_ski: 0, w5: 7, w6: 12, w7: 12, w8: 12, w4: 0, w1: 3, cb_sea: 12, mt_strip: 0,
+           w9: 12, w10: 0, w11: 9, w12: 0, w13: 9, w14: 12 },
   kinds: ['floor', 'inside', 'outside', 'long', 'away'],
 };
 // THE OUTSIDE WEAR (GQ7): visible chalking and streaks after ~10 flown hours
@@ -62344,7 +62353,7 @@ function acceptPlaqueLeg(legs, fp, alias) {
 // 74_career.js at call time.
 // ===========================================================================
 
-// ---- THE FIELDS (the 13 runways of Jolene; GATE CONTRACTS holds every row to the record) -------------------
+// ---- THE FIELDS (the 23 runways of Jolene; GATE CONTRACTS holds every row to the record) -------------------
 //   x, z     the strip's centre (the record's `c`, metres) — distances are centre to centre
 //   len      the strip's length (m); surf the vocabulary word (25_airfield.js stripSurface)
 //   alti     an altiport (the record's `altiport`): sloped, high, a surface bonus
@@ -62373,8 +62382,16 @@ const CONTRACT_FIELDS = {
   // (OBSERVATORY-SITE 13 Nov: the observatory's altiport on Mount Ardent, 210 m landed uphill to 1 039 m - in no provider's
   //  fields yet: the Game coordinator joins it to the jobs; OBSERVATORY-2 15 Nov: SNOW-MUD's powder - surf 'snow', skis)
   mt_strip: { id: 'mt_strip', name: GAME_NAMES.fields.mt_strip,      x: 9317,  z: -5962,  len: 210,  surf: 'snow', alti: true, lit: true },
-  // (AFB-0220, 13 Nov: 02/20 divided - the bumpy firm-mud lane east of the old concrete band; contracts may land there - STOL work)
-  xw_rough: { id: 'xw_rough', name: GAME_NAMES.fields.xw_rough,  x: 634,   z: -167,   len: 1000, surf: 'mud', lit: true },   // (firm mud, the user 13 Nov)
+  // (AFB-0220, 13 Nov: 02/20 divided - the bumpy lane east of the old concrete band; contracts may land there - STOL work)
+  xw_rough: { id: 'xw_rough', name: GAME_NAMES.fields.xw_rough,  x: 634,   z: -167,   len: 1000, surf: 'gravel', lit: true },   // (WS-114, the user 29 Nov: "plain bumpy gravel" - firm mud until then)
+  // (SCENERY-SHIP-23, the user's Jolene AFB (23) save, 30 Nov: the evening's six strips - fields of the island, in NO provider's
+  //  `fields` yet, so no job flies there: their story is the story session's, asked later; w11 / w14 show the record's own names)
+  w9:       { id: 'w9',       name: GAME_NAMES.fields.w9,        x: 4518,  z: -20341, len: 527,  surf: 'concrete', lit: true, glide: 'papi' },
+  w10:      { id: 'w10',      name: GAME_NAMES.fields.w10,       x: 6585,  z: -18675, len: 2150, surf: 'water', lit: false },
+  w11:      { id: 'w11',      name: fieldName('w11', 'strip 20'), x: 194,   z: -15933, len: 235,  surf: 'grass', lit: true, glide: 'papi' },
+  w12:      { id: 'w12',      name: GAME_NAMES.fields.w12,       x: -3868, z: -15815, len: 324,  surf: 'grass', lit: true, glide: 'papi' },
+  w13:      { id: 'w13',      name: GAME_NAMES.fields.w13,       x: 3276,  z: -6175,  len: 344,  surf: 'grass', lit: true },
+  w14:      { id: 'w14',      name: fieldName('w14', 'strip 23'), x: -4923, z: -13413, len: 1629, surf: 'asphalt', lit: true, glide: 'papi' },
 };
 
 // ---- THE VALIDATED DESIGNS (the user's five; HANDOVER G1985's LB.VALIDATED, _treecrash_lib's BUILDS) -------
