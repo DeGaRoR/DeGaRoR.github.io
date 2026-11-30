@@ -320268,3 +320268,19 @@ The user (through A0): "give it to the old physics session, and land this as an 
 - GATES (master vs line, here): every check line of SKIS REALBAND PARTS DESIGN NEWPLANE BUILT STOL CLIP POD ENGCONFIG identical by value bar timings (bit-identical off); STOL CLIP POD ENGCONFIG red on master too.
 - STILLS TO SHOOT ON THE BOX: the DC-3's starboard root from aft-above and from ahead-below, its plan view, in the garage and on the ground in the game; the Cub and the Jodel at wgFillet 0.04 and 0.12 (one view each).
 - Note: reports/WING-FILLET-READY.md. claude/ready/wing-fillet-option NOT pushed (this session's clearance is claude/physics-audit only).
+
+## L40S (A0, Mon 30 Nov 2026) - perf-lead-18 (farslots ON), the Chinook mount + axes (WS-068, the user validated), the livery frame re-bake (WS-105), full-frame loading pictures, car shadows in the world, the landscape phone (WS-097), the wing fillet as an option
+- Merged on ce878c683 (L40R): perf-lead-18 3f82cac4e, editor-wins-7 77597d158 (holds ws068-mount 875482d01 + editor-wins-6), ws068-axes 42d617f99, pictures-rebake-1 28624485f (holds ws105), loading-shots-2 bc6fc1d3b, garage-view-4 f6a87dba0, mobile-loop-4 8c68db444, wing-fillet-option 31aecbaae. REALBAND re-written on the merged tree (12c0e59af: mount, axes and fillet each moved chinookm). Then ws068-axes-2 6f4ff1fbb (FLAGSHIP: the SKIS re-anchor, fast-forward).
+- Train fix bf034246b: src/viewer/profile.js back to LF (mobile-loop-4 b6e1bbf4e wrote CRLF - COMMITHYGIENE); GATE PWA W1 asks orientation 'landscape' (WS-097, the user 29 Nov: the phone is landscape) - mobile-loop-4 changed the manifest without its gate. PWA, COMMITHYGIENE, PHONELAND PASS on the fixed tree.
+- A0's slip: the first battery (l40s_go.sh, 02:09) was never stopped when train_resume took over at 02:25 - two batteries ran on one tree until 08:30 (double heat; chunk am overwritten, re-run on 4d1ff91de). Memory rule: prove the first battery dead before a resume.
+- BATTERY (14 chunks, 3393e0237; ab + am re-run on 4d1ff91de) by check name vs L40R / L40Q - NEW reds, each tied by a bisect (174a89b0f perf-lead-18 / 2a5d93a58 +mount / 7e6a239eb +axes):
+  - COMMITHYGIENE, PWA: mobile-loop-4 - fixed on the train (above).
+  - ENGCONFIG fingerprints (pusher, chinook, ul1, twin, rufus), STOL rod rows: mount + axes by design (their ready notes); gates red on master - not re-pinned.
+  - SKIS (ul1, the Super Petrel copy - its carbon tail boom is a rod): ws068-axes reads a rod boom's attitude off its cabin box - RE-ANCHORED in ws068-axes-2 with the reason in skis/base.json.
+  - TAKEOFF turn-around stand, ul1: max stab roll 2.366 -> 2.504 deg against the < 2.5 bound - a real +0.14 deg (the AP's taxi steering reads the cabin frame), measured in both frames. CARRIED, the bound untouched (as K5) -> WS-135 FLAGSHIP.
+  - TOW CIRCUIT archaeopteryx: red BEFORE the L40S physics merges too (174a89b0f, 2a5d93a58: released at 95 m, capsized); axes brings the same CG-release pitch-up sooner (the 6 kN weak link breaks at 21.6 m). Master's own since L40R's late merges -> WS-134 FLAGSHIP.
+  - POD twinf rows: red before the physics merges too (master's own) - to check against L40R's re-anchor ee75900eb.
+  - DMGCERT: the same 6.49 g root-fitting break as L40R, on the right wing instead of the left (a tie flipped by the rounding).
+  - DMGFPS (2 rows): PASS on the L40S tip re-run (4d1ff91de) and on every bisect step - the double battery's heat.
+  - TAILWHEEL K5: carried since L40R (ruling (a), WS-065b).
+- FRAMECOST: still red on master since ~7 Nov - NOT 'master's own'; PERF-LEAD's bisect ties its steps (WS-126 the winch's +239 draws ready for L40T).
