@@ -22811,6 +22811,8 @@
   // no tree models, no parked aeroplanes, no setup screen - the phone's Test is the bench's / the menu's / the plaque's)
   const PHONE_PAGE = !!(typeof window !== 'undefined' && window.PROFILE && window.PROFILE.is && window.PROFILE.is('boot', 'garage') && window.PROFILE.is('trip', 'page'));
   const GARAGE_ONLY = !PHONE_PAGE && !!(typeof window !== 'undefined' && window.PROFILE && window.PROFILE.is && window.PROFILE.is('boot', 'garage'));
+  // MOBILE-LOOP 5: the phone's garage drawn at its full resolution, the render scale the flight's only (the frame loop's setFloor)
+  const GARAGE_FULL = !!(typeof window !== 'undefined' && window.PROFILE && window.PROFILE.name === 'phone');
   // G1898: ?damage=1|0 - the damage layer for this page's flights (and the worker's, through its init), ahead of
   // GEN_DAMAGE_DEFAULT; a build's own params.damage still wins
   try { const m = /[?&]damage=([01])(&|$)/.exec(location.search || ''); if (m) window.FLYDIY_DAMAGE = m[1] === '1'; } catch (e) {}
@@ -23242,6 +23244,11 @@
     if (inShed) hoTreesTick();   // HANGAR-OUTDOORS: the room's tree cards, once the world's sheets are baked   // G3630 (HANGAR-VIEW): a face a frame when a new view is wanted
     const shedSh = inShed && !studioOn && window.SHED_SHADOW ? SHED_SHADOW.pre(renderer, garageScene(), camera, hangar) : false;
     if ((!inGarage || studioOn) && window.SHED_SHADOW && SHED_SHADOW.held()) SHED_SHADOW.release();   // (G3726: no shed in the studio)
+    // MOBILE-LOOP 5 (the user via A0, 30 Nov: "don't downgrade the garage resolution in any case"): THE PHONE'S GARAGE IS DRAWN
+    // AT 1 whatever the render scale - the laptop preset's 0.5, a graphics row, ?pscale - which is the flight's only. (The scale
+    // reached the garage whenever GFX.apply ran there: the world built behind it on the one-page trip, a row changed in it.)
+    // The target is rebuilt only at a garage <-> flight crossing (aa_resolve.js setFloor). GATE PHONETRIP's resolution rows
+    if (aa && aa.setFloor && GARAGE_FULL) aa.setFloor(inGarage && !introAt ? 1 : 0);
     if (aa) framePresented = aa.render(inGarage && !introAt ? garageScene() : scene, camera) !== 'held';
     else renderer.render(inGarage && !introAt ? garageScene() : scene, camera);
     // PERF-LEAD (23 Nov, ROWS 14 / 15): THE TIME THE SCREEN SHOWED NO NEW PICTURE. A held frame costs its 100-230 ms in the
