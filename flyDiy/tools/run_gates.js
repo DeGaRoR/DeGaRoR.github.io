@@ -1091,6 +1091,9 @@ const GATES = [
   // the baked raster agrees with the live composition (WORLD-V2 6.3), and no
   // catalogue key is a literal in the editor (the contract held).
   { id: 'PREMISES', file: '_premises_check.js', tier: 'core' },
+  // WS-140: the buildings take the light - every generator's preset over an albedo floor (the real three, the library's
+  // own table), the ground's snow round the meteo station and not round HOME (world.snowAt), the house hook's snow term
+  { id: 'BLDLIGHT', file: '_bldlight_check.js', tier: 'core' },
   { id: 'PARKING', file: '_parking_check.js', tier: 'core' },
   // WS-142 (the user 30 Nov): PLACEABLE ROCKS - the tree pack's rocks as AFB-0220's ground pieces from the editor's rock tool:
   // sink and lean through compose, the save round-trip, the seeded scatter, one instance list a kind a cell, the hit chain
