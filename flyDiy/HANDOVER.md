@@ -320284,3 +320284,15 @@ The user (through A0): "give it to the old physics session, and land this as an 
   - DMGFPS (2 rows): PASS on the L40S tip re-run (4d1ff91de) and on every bisect step - the double battery's heat.
   - TAILWHEEL K5: carried since L40R (ruling (a), WS-065b).
 - FRAMECOST: still red on master since ~7 Nov - NOT 'master's own'; PERF-LEAD's bisect ties its steps (WS-126 the winch's +239 draws ready for L40T).
+
+## WS-133 - THE STRIP INSPECTOR SETS THE BUMPS (A0 agent, 30 Nov 2026; claude/ws133-bump-knobs off origin/master c0819f4c2, not pushed)
+The user, 30 Nov 13:10: "I can't set the bumpiness through the editor, I should be able." WHY: DIRT-STRIP gave a drawn strip its
+bumps (premises_ui: born at chaos 0.4) but never an inspector row - every later value rode the ship manifest's fieldPatches.
+NOW: PG.microSet / PG.MICRO_ROWS / PG.microSeed / PG.microKnobs (27_premises.js) - one setter for the inspector and the gate. The
+runway inspector (land strips): 'bumpiness' (0 flat = no micro key; 0.2-1 ISO class B-F), then a row per knob the field reads
+(crown, ruts, rut lanes, lumps, swell, holes, holeDepth, hazards, hazardSize, puddles, rocks, seed - STRIP_MICRO.resolve's ranges),
+each showing the value in force (marked when it is the bumpiness's), and 'knobs back to the bumpiness'. Saved with the strip's
+record (micro), read back on load; the surface stays the look's; a strip keeps its seed.
+GATE MICRO 6 (red on master: no setter, no rows): the rows wired through PG.microSet; w5 lumps 25 / swell 50 move world.terrainH (the
+wheels' ground) under its lanes; save -> load keeps them, the same ground bit for bit; bumpiness 0 removes the field. Branch: MICRO,
+SCENERYED, PREMISES, MUDLADDER, UISMOKE, BUILT, COMMITHYGIENE green; STAGES 7 and NAMES red as on master.
