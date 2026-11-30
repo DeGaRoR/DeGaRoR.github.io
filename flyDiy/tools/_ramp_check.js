@@ -11,7 +11,7 @@
 //   2 THE SURFACE     the composed ground under the deck IS the drawn deck (every 0.5 m along three lines, within the
 //                     kit's DECK_LIFT + 1 cm), the platform level, the slope at 1 in `grade`, PAVED to the wheels, the
 //                     water standing past the toe, no issue; the solver's ceiling (hMaxRect) never under the ground
-//   3 INTO THE WATER  the C172R on amphibious Wipline floats (GATE RETRACT's record), parked on the platform, gear
+//   3 INTO THE WATER  the Cessna floats card with the garage's amphibian row (wheels in the floats), parked on the platform, gear
 //                     down, rolls down the slope on its wheels (braked to a walk) and floats off past the toe: upright,
 //                     nothing broken, afloat with no tyre on the ground
 //   4 OUT OF IT       the same aeroplane afloat 15 m past the toe taxis up the slope on its wheels onto the platform and
@@ -180,15 +180,16 @@ if (item && sh) {
   check(under === 0, 'the solver\'s ceiling over the ramp is never under its ground (300 rectangles)', 'least margin ' + f2(worstC, 4) + ' m');
 }
 
-// ---- the amphibian: the C172R on Wipline 6100 amphibious floats (GATE RETRACT's own record) ---------------------------
-const raw = JSON.parse(fs.readFileSync(path.join(T, '..', 'builds', 'cessna172r_2026-11-08.json'), 'utf8'));
-const AMPH = { main: [0.26, 0.04], nose: [-4.28, 0.01], rM: 0.21, rN: 0.18, wM: 0.15, wN: 0.13, mainN: 2, kg: 189.6 };
+// ---- the amphibian: THE CESSNA FLOATS CARD (the validated 'floats' build, bugReports/cessnaFloatsWOrks.json) with the
+// garage's amphibian row on (cage.fltAmph 1: wheels in the floats, _cage_float.js), through the game's load door
+// (_load_build.js: the join writes gear.floats.amph, the frame hangs the four wheels) - the amphibious-floats card as the
+// player makes it. (RETRACT's spec test - the metal 172 with floats grafted on - sits its prop disc in the water: hub
+// 0.90 m, D 1.905 m; it drowns its engine on the SEA lane at rest and is no aeroplane to taxi)
+const AMPH_RAW = JSON.parse(fs.readFileSync(path.join(T, '..', 'bugReports', 'cessnaFloatsWOrks.json'), 'utf8'));
+let AMPH_SPEC = null;
 function amphDef() {
-  const s = LB.gameSpec(JSON.parse(JSON.stringify(raw)));
-  s.gear.retract = { time: 12, act: 'hydraulic', emerg: 'pump', lift: { mains: 0.34, nose: 0.75 } };
-  s.gear.type = 'floats';
-  s.gear.floats = { L: 7.49, preset: 'Wipline 6100', track: 1.4, amph: JSON.parse(JSON.stringify(AMPH)) };
-  const d = C.buildGen(C.genMigrateSpec(s));
+  if (!AMPH_SPEC) { const j = JSON.parse(JSON.stringify(AMPH_RAW)); j.spec.cage = Object.assign({}, j.spec.cage, { fltAmph: 1 }); AMPH_SPEC = LB.gameSpec(j); }
+  const d = C.buildGen(C.genMigrateSpec(JSON.parse(JSON.stringify(AMPH_SPEC))));
   d.params = Object.assign({}, d.params, { damage: true });
   return d;
 }
@@ -220,6 +221,7 @@ console.log('3 INTO THE WATER');
 if (!(W && item && sh)) { check(false, 'the amphibian rolls from the platform into the water and floats off', 'no ramp in this world - nothing to roll down'); }
 else {
   const d = amphDef(), uStart = S.x0 + 7, w0 = item.toWorld(uStart, 0);
+  check(!!(d.parts && d.parts.amph) && d.refs.tw >= 0 && d.refs.tw2 >= 0 && (d.refs.mains || []).length === 2, 'the card is an amphibian: floats with four wheels (mains on the steps, one in each bow)');
   const sim = stand(d, w0[0], w0[1], HDG_IN, sh.level, true);
   const R = { maxRoll: 0, maxPitch: -99, minPitch: 99, vMaxRamp: 0, t: null, broke: false, finite: true, last: null };
   for (let s = 0; s < 120 * 60; s++) {
