@@ -696,6 +696,19 @@ const TREE_HITS = (() => {
     }
     return out;
   }
+  // WS-142 (the user 30 Nov: "please make rocks placeable manually as assets"): A TILTED GROUND PIECE. A placed rock may lean
+  // (tilt [rx, rz], radians, about its own x and z after its turn): the chain stays lying's (upright cylinders down the long
+  // axis - the solver's trunk law), its top raised by what the lean lifts the box's far edge (half the longer extent x sin of
+  // the larger lean) and its radius kept, so a leaning slab is never lower than drawn. tilt absent or [0, 0]: lying's, to the bit
+  function lyingTilt(bb, s, sticks, x, z, foot, yaw, tilt) {
+    const out = lying(bb, s, sticks, x, z, foot, yaw);
+    const t = Array.isArray(tilt) ? Math.max(Math.abs(+tilt[0] || 0), Math.abs(+tilt[1] || 0)) : 0;
+    if (!(t > 0) || !bb || !out.length) return out;
+    s = s || 1;
+    const lift = 0.5 * Math.max((bb[3] - bb[0]) * s, (bb[5] - bb[2]) * s) * Math.sin(Math.min(t, Math.PI / 2));
+    for (const q of out) q[4] += lift;
+    return out;
+  }
   // AFB-0220: A POLE THAT IS A TRUNK TOO. A placed prop is solid by its drawn mesh (render_premises hitAdd: the OBSTACLES column
   // grid, met by the airframe's NODES) - a 0.3 m pole stands between a wing's nodes and the wing goes by it: measured, the
   // stock build taxied at a pole_b head-on rolled on past it (6 node contacts), its wing 2.5-4.5 m out met nothing. A pole prop
@@ -704,6 +717,6 @@ const TREE_HITS = (() => {
   // the record: every pole on the island (Metlakatla's 40) as a trunk is one line here, the town's call. -> [x, z, y0, r, y1]
   const POLES = { pole_a: { r: 0.16, h: 6.13 }, pole_b: { r: 0.16, h: 6.13 }, pole_c: { r: 0.16, h: 6.13 } };
   function pole(key, x, z, y0, s) { const P = POLES[key]; if (!P) return null; s = s > 0 ? s : 1; return [x, z, y0, P.r * s, y0 + P.h * s]; }
-  return { make, trunkOf, lying, pole, POLES, CELL, STRIDE };
+  return { make, trunkOf, lying, lyingTilt, pole, POLES, CELL, STRIDE };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = { OBSTACLES, TREE_HITS };
