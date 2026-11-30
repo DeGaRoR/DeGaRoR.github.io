@@ -103,11 +103,16 @@ const until = (f, ms) => new Promise((res, rej) => { const t0 = Date.now(); cons
     ok(runningAtLast === false, '4a whoever waits on the LAST step finds the run over (a Go joined at that instant cannot find it running with nothing left)');
   }
   { // Go joins a run mid-way
-    let cb = 0, runningAtCb = null, joined = false;
-    const sb = world({ at: (id, s) => { if (id === 'settle' && !joined) { joined = true; setTimeout(() => s.__gf.gfJoin(() => { cb++; runningAtCb = s.LAB.gfS.running; }), 0); } } });
+    // (the join fires one tick after 'settle' starts; under a loaded box that tick can land after settle's 2 ms step has
+    // passed, and the screen then rightly names one step fewer - 5b went red once under --jobs=2. So the steps left are
+    // read AT the join, by the run's own record (G.passed), and the join must still fall mid-run: the check stays exact)
+    let cb = 0, runningAtCb = null, joined = false, left = null;
+    const sb = world({ at: (id, s) => { if (id === 'settle' && !joined) { joined = true; setTimeout(() => {
+      left = s.__gf.GF_IDS.filter(k => !s.LAB.gfS.passed[k]); s.__gf.gfJoin(() => { cb++; runningAtCb = s.LAB.gfS.running; }); }, 0); } } });
     const G = sb.LAB.gfS, ids = sb.__gf.GF_IDS;
     sb.__gf.gfRun(); await until(() => G.done && cb > 0, 4000); await new Promise(r => setTimeout(r, 10));
-    const left = ids.slice(ids.indexOf('settle'));
+    left = left || [];
+    ok(left.length > 0 && left.length <= ids.length - ids.indexOf('settle') && left[left.length - 1] === ids[ids.length - 1], '5 the join fell mid-run, at or after settle', left.join(' '));
     ok(sb.shown.length === 1 && sb.shown[0].set === 'rollout', '5a Go on a live run puts ONE roll-out screen up');
     ok(sb.shown[0] && sb.shown[0].ids.join() === left.join(), '5b it names exactly the steps left, in order', (sb.shown[0] || { ids: [] }).ids.join(' '));
     ok(G.fast && cb === 1 && runningAtCb === false, '5c the run goes fast, and the roll-out goes on once, when the run is over', 'cb ' + cb + ', running at cb ' + runningAtCb);

@@ -170,7 +170,8 @@ const PAGE_RIG = `window.LT = (() => {
   fs.mkdirSync(OUT, { recursive: true });
   const srv = spawn(process.execPath, [path.join(__dirname, '_serve.js'), String(SPORT), REPO, '--fallback', FALLBACK], { stdio: 'ignore' });
   const port = 9300 + (process.pid % 300), udd = path.join(os.tmpdir(), 'cdp_look1_' + port + '_' + Date.now());
-  const ch = spawn(CHROME, ['--headless=new', '--remote-debugging-port=' + port, '--window-size=' + SIZE[0] + ',' + SIZE[1], '--hide-scrollbars', '--no-first-run',
+  // --headed: a visible window (the user's rule of 22 Nov: GPU runs headed, 5K when measuring)
+  const ch = spawn(CHROME, [...(flag('headed') ? ['--window-position=0,0'] : ['--headless=new']), '--remote-debugging-port=' + port, '--window-size=' + SIZE[0] + ',' + SIZE[1], '--hide-scrollbars', '--no-first-run',
     '--user-data-dir=' + udd, '--disable-gpu-sandbox', '--disable-frame-rate-limit', '--disable-gpu-vsync', 'about:blank'], { stdio: 'ignore' });
   const kill = () => { try { execSync('taskkill /PID ' + ch.pid + ' /T /F', { stdio: 'ignore' }); } catch (e) {} try { srv.kill(); } catch (e) {} };
   process.on('exit', kill); process.on('SIGINT', () => process.exit(130));

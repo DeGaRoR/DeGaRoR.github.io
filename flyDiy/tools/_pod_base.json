@@ -16,11 +16,12 @@
   "sh": "eacab22e:9943"
  },
  "twinf": {
-  "def": "79aab0c5:160587",
-  "sh": "d786fbf1:9946"
+  "def": "d9e7d1ac:160679",
+  "sh": "cd3194bc:9944"
  },
  "metal": {
   "def": "e394635c:176028",
   "sh": "fdd5799d:10243"
- }
+ },
+ "note": " RE-ANCHORED 29 Nov (A0, train L40R): WS-065 LAZAIR-THRUST - a rod boom's thrust and wash run along its drawn shaft (params.thrAxis), so the rod-boom witnesses (the v7 ultralight, the Super Petrel copy, the twin floatplane) fly new steps by design; non-rod witnesses unchanged to the bit."
 }

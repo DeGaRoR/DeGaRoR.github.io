@@ -3136,7 +3136,7 @@ function makeSim(def, world) {
   // ---- small vec helpers on flat arrays ----
   const norm3 = a => { const L = hyp3(a[0], a[1], a[2]) || 1e-9;
     a[0] /= L; a[1] /= L; a[2] /= L; return a; };
-  const xAft = [0,0,0], yUp = [0,0,0], zRt = [0,0,0], t1 = [0,0,0], t2 = [0,0,0];
+  const xAft = [0,0,0], yUp = [0,0,0], zRt = [0,0,0], t1 = [0,0,0], t2 = [0,0,0], WAXV = [0,0,0];
   const avgP = (ids, o) => { o[0]=o[1]=o[2]=0;
     for (const i of ids) { o[0]+=p[i*3]; o[1]+=p[i*3+1]; o[2]+=p[i*3+2]; }
     const k = 1 / ids.length; o[0]*=k; o[1]*=k; o[2]*=k; };
@@ -3526,12 +3526,17 @@ function makeSim(def, world) {
       // force is turned about the lateral axis, forward-and-down at the
       // front of the engine, so a high pusher's line of action passes
       // nearer the CG. Zero on every def that says nothing — to the bit.
-      const TL = P_.engTilt;
+      const TL = P_.engTilt, TAX = P_.thrAxis;   // (WS-027: thrAxis, a rod's shaft on the body axes - absent: the lines below)
       for (let j = 0; j < def.refs.engine.length; j++) {
         const e = def.refs.engine[j], k = EO[j] < nE ? EO[j] : 0;
         const per = Ti[k] / Math.max(1, cnt[k]);
         const tl = TL ? (TL[k] || 0) : 0;
-        if (tl) {
+        if (TAX && TAX[k]) {
+          const A = TAX[k][0], B = TAX[k][1];
+          f[e*3]   -= per * (A * xAft[0] + B * yUp[0]);
+          f[e*3+1] -= per * (A * xAft[1] + B * yUp[1]);
+          f[e*3+2] -= per * (A * xAft[2] + B * yUp[2]);
+        } else if (tl) {
           const cs = CORE_MATH.cos(tl), sn = CORE_MATH.sin(tl);
           f[e*3]   -= per * (cs * xAft[0] + sn * yUp[0]);
           f[e*3+1] -= per * (cs * xAft[1] + sn * yUp[1]);
@@ -3587,6 +3592,9 @@ function makeSim(def, world) {
     GamPrev.set(Gam);
 
     let stripIdx = -1;
+    // WS-027: a rod's wash blows along the first disc's shaft (params.thrAxis), not the body line; absent: xAft itself
+    const WAX = P_.thrAxis && P_.thrAxis[0] ? WAXV : xAft;
+    if (WAX !== xAft) { const A = P_.thrAxis[0][0], B = P_.thrAxis[0][1]; for (let q = 0; q < 3; q++) WAXV[q] = A * xAft[q] + B * yUp[q]; }
     const SWL = DMG.stripsSplit ? SW : null;   // G1898.4: a split strip's weights only once one exists (the lookup cost ~0.5 %)
     for (const st of def.strips) {
       stripIdx++;
@@ -3645,7 +3653,7 @@ function makeSim(def, world) {
       if (world && world.wind) { const wv = world.wind(spx, spy, spz, simT); wx_ = wv[0]; wy_ = wv[1]; wz_ = wv[2]; }
       // relative air velocity = air motion (wash + wind) - node motion
       const wsh = (WE && !probe ? (WE[stripIdx] >= 0 ? WASH_E[WE[stripIdx]] : WE[stripIdx] === -2 ? WASH_E[WASH_E.length - 1] : wash) : wash) * st.wash;
-      let rx = wsh*xAft[0]+wx_-vx, ry = wsh*xAft[1]+wy_-vy, rz = wsh*xAft[2]+wz_-vz;
+      let rx = wsh*WAX[0]+wx_-vx, ry = wsh*WAX[1]+wy_-vy, rz = wsh*WAX[2]+wz_-vz;
       // G2080: the slipstream's swirl, where the wash reaches
       if (swirlOn && st.wash > 0 && !probe && st.kind !== 'wing') { swirlAt(spx, spy, spz, _sw); rx += _sw[0] * st.wash; ry += _sw[1] * st.wash; rz += _sw[2] * st.wash; }
       // G185.5: ...plus the induced velocity of the other plane and, on a
@@ -4871,6 +4879,10 @@ function makeSim(def, world) {
     return subN;
   }
   function step(dtFrame, sub = subN) {
+    // WS-092: A STEP THAT CANNOT STEP SAYS SO. A substep count that is not a positive number (a NaN spring in the rule:
+    // the Chinook STOL's strokeless tail oleo) ran zero substeps - nothing moved and nothing told: the same fault as a NaN
+    // velocity now (stats().bad, the flight's 'sim-diverged'), the frame still returning as before
+    if (!(sub > 0) && !VG.fault) VG.fault = { why: 'substeps', node: -1, v: NaN, t: simT };
     const dt = dtFrame / sub;
     if (softLive) { out.softZ = 0; out.softF = 0; SOFTW[0] = SOFTW[1] = SOFTW[2] = SOFTW[3] = 0; softLive = false; }   // SNOW-MUD: the soft layer's readouts (out.softZ / softF) are the frame's
     if (GR !== null) gearStep(dtFrame);              // RETRACT-1: the gear moves once a frame

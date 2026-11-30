@@ -245,7 +245,7 @@
         }
         r.open = false;
         event('prog', r.t0, null, { n: r.n, id: r.id, name: r.name, type: r.type, own: r.owners.join(' | ') || null, mat: r.mats.join(' | ') || null,
-          obj: r.objs.join(' | ') || null, key: r.key, fp: r.fp, vs: r.vsLen, fs: r.fsLen, ctx: r.ctx, step: r.step, rt: r.rt });
+          obj: r.objs.join(' | ') || null, key: r.key, fp: r.fp, vs: r.vsLen, fs: r.fsLen, ctx: r.ctx, step: r.step, rt: r.rt, ks: r.ks || null });
       }
       fresh = keep;
     }
@@ -289,6 +289,10 @@
         if (r === undefined) { P.linked(pr.program || {}, null, clock(), null); r = rows[rows.length - 1]; }
         const ck = String(pr.cacheKey || '');
         r.id = pr.id; r.name = pr.name || ''; r.type = pr.type || ''; r.key = hex(fnv(ck)); r.keyLen = ck.length;
+        // the key's STATE tail (29 Nov, the shader list's analysis): three's cache key ends with the program's parameters (the
+        // light counts, the shadow counts, the clipping planes, tone mapping, the output space, the flag masks), so two programs of
+        // one material show here WHAT made them two. Short fields only: the shader's text and the defines stay out
+        r.ks = ck.split(',').slice(-64).filter(s => s.length <= 32).join(',');
         r.t0 = clock(); r.ctx = ctxNow(); r.step = bootStep(); r.rt = rtName(); r.open = true;
         byThree.set(pr, r); fresh.push(r);
       },

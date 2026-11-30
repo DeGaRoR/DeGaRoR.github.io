@@ -2250,6 +2250,52 @@ const tick = () => new Promise(r => setImmediate(r));
 const ticks = async n => { for (let i = 0; i < (n || 4); i++) await tick(); };
 const endClips = V => { const l = V.srcs[V.srcs.length - 1]; if (l && l.x.onended) l.x.onended(); };
 const planOf = M => (M.talker && M.talker.last ? M.talker.last.groups.map(g => (g.clips ? 'clips' : 'speech') + ':' + g.kinds.join('+')).join(' | ') : 'none');
+// ==== WS-104 RADIO JOLENE LIVE ON THE LOADING (the user, 29 Nov: "radio Jolene live during the loading for now, turned on
+//   by default") ====================================================================================================
+//   TUNE-IN  the menu's click plays a Radio Jolene song (menu_music.js), the loading screen's gesture hands it to music.js
+//            (the same element, no new start); when the broadcast script is in, Norman's tune-in talks OVER that song
+//            (joined 15-60 % in: past the 10 s late rule) - the station ID's takes only, no weather while the world has no
+//            climate - the song at the bed (16 %)
+//   HAND-OVER  the loading ends while he talks and the song plays on into the garage: the break runs on (no cut)
+//   OFF      'Radio Jolene talk' off: the same song, no voice
+function liveLoadPage(S, o) {
+  o = o || {};
+  const boot = { state: 'loading' };
+  const p = radioClipPage(S, Object.assign({ station: 'roots', noGesture: true, boot, pre: [[S.menu, 'menu_music.js']],
+    store: { 'flydiy.audio.station': 'roots', 'flydiy.audio.musicLoading': '1', 'flydiy.audio.musicGarage': '1' },
+    world: Object.assign(radioWorld(RW_DAY), { climate: null }) }, o));
+  const MM = p.win.MENU_MUSIC;
+  MM._gesture();
+  return Object.assign(p, { boot, MM, el: p.st.els[0] });
+}
+async function checkRadioLive(S) {
+  const F = [];
+  { const p = liveLoadPage(S), M = p.M, MM = p.MM, el = p.el;
+    if (!el || el.paused) return ['the menu click played no Radio Jolene song'];
+    p.gesture('pointerdown'); p.F.run(0.3); await ticks(); p.F.run(1.7);
+    if (!MM.adopted) F.push('music.js did not take the menu song over');
+    if (M.context !== 'welcome') F.push('the loading screen is in context ' + M.context + ' (want welcome)');
+    if (p.F.starts.length) F.push('the loading started ' + p.F.starts.length + ' new song(s) (want the menu\'s song on)');
+    const T = M.talker, plan = planOf(M);
+    if (!T || !T.last) F.push('no tune-in over the menu\'s song on the loading screen (Norman never talked; the song at ' + (el.currentTime || 0).toFixed(1) + ' s)');
+    else {
+      if (plan !== 'clips:id') F.push('the loading\'s tune-in played ' + plan + ' (want the station ID\'s takes alone: no climate, no weather)');
+      const d0 = deckNow(p);
+      if (!d0 || d0.k !== 0 || !near(d0.lvl, 0.16 * trimOfIdx(p, d0.t), 0.02)) F.push('under the loading\'s tune-in the menu\'s song is ' + (d0 ? 'deck ' + d0.k + ' at ' + (d0.lvl / trimOfIdx(p, d0.t) * 100).toFixed(1) + ' %' : 'gone') + ' (want deck 0 at the bed, 16 %)');
+      // the hand-over: the world is on screen, the garage takes the same song, the break runs on
+      const cuts = M._C.talkCuts;
+      p.boot.state = 'gone'; p.F.garage = true; p.F.run(0.5);
+      if (M.context !== 'garage') F.push('after the loading the context is ' + M.context + ' (want garage)');
+      if (!M.talking || M._C.talkCuts !== cuts) F.push('the loading ended and Norman was cut (talking ' + M.talking + ', cuts ' + (M._C.talkCuts - cuts) + ')');
+      if (p.F.starts.length || el.paused) F.push('the hand-over to the garage ' + (el.paused ? 'stopped the song' : 'started ' + p.F.starts.length + ' new song(s)'));
+    } }
+  { const p = liveLoadPage(S, { talk: false });
+    p.gesture('pointerdown'); p.F.run(0.3); await ticks(); p.F.run(1.7);
+    if (p.M.talker && p.M.talker.last) F.push('with Radio Jolene\'s talk off Norman talked on the loading');
+    if (!p.el || p.el.paused || p.F.starts.length) F.push('with the talk off the menu\'s song did not play on through the loading');
+  }
+  return F;
+}
 async function checkRadioClips(S) {
   const F = [];
   // THE LAZY SCRIPT AND THE LATE TUNE-IN: the gesture on Radio Jolene fetches the broadcast once; the first track starts
@@ -5011,7 +5057,7 @@ const CHECKS = { STALL: checkStall, CEILING: checkCeiling, MENUMUSIC: checkMenuM
                  MUSIC_GAPS: checkMusicGaps, MUSIC_XFADE: checkMusicXfade, MUSIC_DUCK: checkMusicDuck,
                  MUSIC_BUDGET: checkMusicBudget, MUSIC_CREDITS: checkMusicCredits, MUSIC_WIRING: checkMusicWiring,
                  RADIO_STATIONS: checkRadioStations, RADIO_PICKER: checkRadioPicker,
-                 RADIO_TALK: checkRadioTalk, RADIO_BUDGET: checkRadioBudget, RADIO_WIRING: checkRadioWiring, RADIO_CLIPS: checkRadioClips,
+                 RADIO_TALK: checkRadioTalk, RADIO_BUDGET: checkRadioBudget, RADIO_WIRING: checkRadioWiring, RADIO_CLIPS: checkRadioClips, RADIO_LIVE: checkRadioLive,
                  RADIO_LINT: checkRadioLint, RADIO_HORIZON: checkRadioHorizon, RADIO_WX: checkRadioWx, RADIO_XFADE: checkRadioXfade, VOICE_LICENCE: checkVoiceLicence,
                  AFMODEL: checkAfModel, AFVOICE: checkAfVoice, AFALLOC: checkAfAlloc, AFFLOWN: checkAfFlown, AFSOURCE: checkAfSource, CRASH: checkCrash,
                  SAMPLES: checkSamples, INERT: checkInert,
@@ -5467,6 +5513,10 @@ const MUT = [
   ['the talk off never silent', 'music', '  const gapped = c => GAPPED[c] === 1 && !(station === ST_TALK && talkOn);', '  const gapped = c => GAPPED[c] === 1 && station !== ST_TALK;', 'RADIO_XFADE'],
   ['the script fetched off Radio Jolene', 'music', '    if (!ctx || station !== ST_TALK || !RT || !RT.load || RT.ready()) return;', '    if (!ctx || !RT || !RT.load || RT.ready()) return;', 'RADIO_CLIPS'],
   ['no late tune-in', 'music', '    RT.load(G).then(ok => { if (ok) lateTuneIn(); });', '    RT.load(G);', 'RADIO_CLIPS'],
+  ['the menu song tuned in already (WS-104)', 'music', '    if (station === ST_TALK) PS[S_TUNE] = 1;', '    if (station === ST_TALK && !mm) PS[S_TUNE] = 1;', 'RADIO_LIVE'],
+  ['the loading keeps the 10 s rule (WS-104)', 'music', ' && !(PS[S_CUR] === C_WELCOME && room >= TUNE_ROOM_S)) return;', ') return;', 'RADIO_LIVE'],
+  ['the weather read calm on the loading (WS-104)', 'radio', 'b = opt.noWx ? null : wxSeg(c, wx);', 'b = wxSeg(c, wx);', 'RADIO_LIVE'],
+  ['the hand-over cuts Norman (WS-104)', 'music', '    if (!playsOn) cancelTalk();', '    cancelTalk();', 'RADIO_LIVE'],
   ['the takes not handed to the player', 'radio', '      if (ok && V && V.setClips) V.setClips(SCRIPT.items);', '', 'RADIO_CLIPS'],
   ['a cancelled break reads on', 'radio', '      if (h) { try { h.stop(); } catch (e) {} }\n      sp.cancel(true);', '      sp.cancel(true);', 'RADIO_CLIPS'],
   ['the watchdog on the text', 'music', '(speaker.seconds ? speaker.seconds(segs, RT.RATE) : RT.estSeconds(segs, RT.RATE))', '(RT.estSeconds(segs, RT.RATE) * 3)', 'RADIO_CLIPS'],

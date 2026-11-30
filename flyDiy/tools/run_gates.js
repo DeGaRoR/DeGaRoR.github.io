@@ -123,6 +123,7 @@ const GATES = [
   { id: 'ATMO', file: '_atmo_check.js', tier: 'core' },
   { id: 'FMIST', file: '_fmist_check.js', tier: 'core' },   // FOREST-MIST (2026-11-10): off is identical, the map, the weather's law, the row
   { id: 'CLOUD', file: '_cloud_check.js', tier: 'core' },
+  { id: 'FARSLOTS', file: '_farslots_check.js', tier: 'core' },   // PERF-LEAD 29 Nov: the far terrain's slot rows draw exactly their cut (the transparent mountains of L40N)
   { id: 'RAIN', file: '_rain_check.js', tier: 'core' },   // RAIN step 1 (LOOK-1, 16 Nov): the rain field - the weather map's A channel, rainAt, a dry day dry
   { id: 'GE', file: 'test_ground_effect.js', tier: 'core' },
   { id: 'FLAPS', file: 'test_flaps.js', tier: 'core' },
@@ -308,6 +309,17 @@ const GATES = [
   // G3791 (PHONE-TESTFLIGHT): the phone's test-flight page (?profile=phone&testflight=1): the world's rows on the test
   // field, out on the pilot as the boot lifts, armed, the hand refused, the shed's button reloads the garage page
   { id: 'UISMOKE-PHONEFLY', file: 'test_ui_smoke.js', argv: ['--phonefly'], tier: 'core', wall: 120 },
+  // WS-051 (MOBILE-LOOP, 28 Nov 2026): THE GARAGE SURVIVES A PHONE'S TAB SWITCH - a lost and restored WebGL context re-bakes
+  // the studio's reflections (they came back black: every metal panel and pane of glass), and an edit still waiting out
+  // the autosave's 400 ms is written when the page goes (pagehide / hidden), with a negative control (_ctxrestore_check.js)
+  { id: 'CTXRESTORE', file: '_ctxrestore_check.js', tier: 'core', wall: 240 },
+  // MOBILE-LOOP 2 (WS-052 + WS-091): the phone's studio raises the panes' reflection alone, its particles are few (the dust's
+  // few tier, no rain streaks, the spray halved), its render scale the preset's until the S20 times a step; the switches
+  // (?studioglass ?fx ?pscale) and the desktop untouched. Three pages in node
+  { id: 'PHONEFX', file: '_phonefx_check.js', tier: 'core', wall: 360 },
+  // MOBILE-LOOP 3 (WS-086 + WS-096): the phone's one-page trip (?phtrip=1) - the garage page on the test field, two Tests
+  // and two ways back in the page, nothing reloaded; the default (reload) trip unchanged
+  { id: 'PHONETRIP', file: '_phonetrip_check.js', tier: 'core', wall: 900 },
   // G3790-G3794 (PHONE-TESTFLIGHT): THE TEST FIELD - makeWorld's opts.flat (the ground 0, HOME alone, no water, town or
   // tree; small), the page's switches (the loader's pill, the boot, the worker, the phone's flight variant), and the Cub,
   // the Jodel and the Cessna each flying the pilot's circuit on it and arriving (the Cub's also on the analytic world: the
