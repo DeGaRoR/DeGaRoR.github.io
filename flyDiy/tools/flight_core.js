@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 6ea620e1d5cd7e54
+// body-sha256: 5a7a69aeb1c93276
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -1466,6 +1466,7 @@ var GAME_NAMES = {
     w10:      'Cove Sea',                     // the cove's 2.15 km seaplane lane
     w12:      'The Ridge',                    // 324 m of grass on a ridge
     w13:      'Bear Hilltop',                 // 344 m of grass on a hilltop (grasswx: the weather's), a camp beside it
+    w15:      'Plateau Wild Strip',           // (the user's Jolene AFB (24) save, 30 Nov) 831 m of grass up a plateau
   },
 };
 
@@ -60220,9 +60221,9 @@ const PREM_STORE = {
   // w4 strip 9 + w1 the Cabin Strip (G3097, SCENERY-ED-2's cook); mt_strip Ardent Altiport (OBSERVATORY-SITE: 0 - the flat top is the
   // stand and the helipad, no tie-down row fits, as tw_ski)
   // (SCENERY-SHIP-23, the user's Jolene AFB (23) save 30 Nov: + its six strips as the fleet's cook stands them - w10 Cove Sea's lane
-  //  and w12 The Ridge's 15 m have no room: 0)
+  //  and w12 The Ridge's 15 m have no room: 0; the AFB (24) export's w15 as cooked)
   spots: { w2: 12, HOME: 12, w3: 12, SEA: 12, mk_sea: 12, nv_strip: 5, mn_strip: 0, tw_ski: 0, w5: 7, w6: 12, w7: 12, w8: 12, w4: 0, w1: 3, cb_sea: 12, mt_strip: 0,
-           w9: 12, w10: 0, w11: 9, w12: 0, w13: 9, w14: 12 },
+           w9: 12, w10: 0, w11: 9, w12: 0, w13: 9, w14: 12, w15: 9 },
   kinds: ['floor', 'inside', 'outside', 'long', 'away'],
 };
 // THE OUTSIDE WEAR (GQ7): visible chalking and streaks after ~10 flown hours
@@ -62353,7 +62354,7 @@ function acceptPlaqueLeg(legs, fp, alias) {
 // 74_career.js at call time.
 // ===========================================================================
 
-// ---- THE FIELDS (the 23 runways of Jolene; GATE CONTRACTS holds every row to the record) -------------------
+// ---- THE FIELDS (the 24 runways of Jolene; GATE CONTRACTS holds every row to the record) -------------------
 //   x, z     the strip's centre (the record's `c`, metres) — distances are centre to centre
 //   len      the strip's length (m); surf the vocabulary word (25_airfield.js stripSurface)
 //   alti     an altiport (the record's `altiport`): sloped, high, a surface bonus
@@ -62392,6 +62393,8 @@ const CONTRACT_FIELDS = {
   w12:      { id: 'w12',      name: GAME_NAMES.fields.w12,       x: -3868, z: -15815, len: 324,  surf: 'grass', lit: true, glide: 'papi' },
   w13:      { id: 'w13',      name: GAME_NAMES.fields.w13,       x: 3276,  z: -6175,  len: 344,  surf: 'grass', lit: true },
   w14:      { id: 'w14',      name: fieldName('w14', 'strip 23'), x: -4923, z: -13413, len: 1629, surf: 'asphalt', lit: true, glide: 'papi' },
+  // (the user's Jolene AFB (24) save, 30 Nov, cumulative with (23): + w15 - in no provider's fields either)
+  w15:      { id: 'w15',      name: GAME_NAMES.fields.w15,       x: 740,   z: -8994,  len: 831,  surf: 'grass', lit: true, glide: 'papi' },
 };
 
 // ---- THE VALIDATED DESIGNS (the user's five; HANDOVER G1985's LB.VALIDATED, _treecrash_lib's BUILDS) -------

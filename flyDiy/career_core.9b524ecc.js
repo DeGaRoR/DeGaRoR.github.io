@@ -27,7 +27,7 @@
 // 74_career.js at call time.
 // ===========================================================================
 
-// ---- THE FIELDS (the 23 runways of Jolene; GATE CONTRACTS holds every row to the record) -------------------
+// ---- THE FIELDS (the 24 runways of Jolene; GATE CONTRACTS holds every row to the record) -------------------
 //   x, z     the strip's centre (the record's `c`, metres) — distances are centre to centre
 //   len      the strip's length (m); surf the vocabulary word (25_airfield.js stripSurface)
 //   alti     an altiport (the record's `altiport`): sloped, high, a surface bonus
@@ -66,6 +66,8 @@ const CONTRACT_FIELDS = {
   w12:      { id: 'w12',      name: GAME_NAMES.fields.w12,       x: -3868, z: -15815, len: 324,  surf: 'grass', lit: true, glide: 'papi' },
   w13:      { id: 'w13',      name: GAME_NAMES.fields.w13,       x: 3276,  z: -6175,  len: 344,  surf: 'grass', lit: true },
   w14:      { id: 'w14',      name: fieldName('w14', 'strip 23'), x: -4923, z: -13413, len: 1629, surf: 'asphalt', lit: true, glide: 'papi' },
+  // (the user's Jolene AFB (24) save, 30 Nov, cumulative with (23): + w15 - in no provider's fields either)
+  w15:      { id: 'w15',      name: GAME_NAMES.fields.w15,       x: 740,   z: -8994,  len: 831,  surf: 'grass', lit: true, glide: 'papi' },
 };
 
 // ---- THE VALIDATED DESIGNS (the user's five; HANDOVER G1985's LB.VALIDATED, _treecrash_lib's BUILDS) -------
