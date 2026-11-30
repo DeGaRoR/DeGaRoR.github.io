@@ -284,11 +284,32 @@ function stickerCells(lay, d, gap, ca, cy) {
   }
   return out;
 }
+// THE MARKINGS ALREADY ON THE FIN (WS-071, the after-stills: the Chinook's registration C-ICHK is painted on its fin, and
+// the first fitted block sat across its letters): every side-projected marking that lands on the tail - the
+// registration, a text piece - as a box in the side frame (its turned rectangle's bounds); a cell keeps 2 cm clear of each
+function stickerAvoid(fixed) {
+  const out = [];
+  for (const p of fixed || []) {
+    // (letters and stuck-on marks only - sdf 1 the registration / a text piece, 2 a LIVERY-STICKERS mark; a kit layer is
+    // paint, a sweep or a band the length of the aeroplane, and a sticker sits on paint)
+    if (!p || p.mode !== 'side' || !p.on || !(p.on.tail || p.on.stab) || !(p.sdf === 1 || p.sdf === true || p.sdf === 2)) continue;
+    if (p.page === STICKER_PAGE || p.page === STICKER_MASTER_PAGE) continue;
+    const c = Math.abs(Math.cos(p.rot || 0)), s = Math.abs(Math.sin(p.rot || 0)), hw = (p.w || 0) / 2, hh = (p.h || 0) / 2;
+    const ex = hw * c + hh * s, ey = hw * s + hh * c;
+    if (ex > 0 && ey > 0) out.push([(p.sL || 0) - ex, (p.sL || 0) + ex, (p.sC || 0) - ey, (p.sC || 0) + ey]);
+  }
+  return out;
+}
 // every cell clear on the fin's own pixels: the roundel's centre and three rings of twelve inside it (at 0.35, 0.7 and
-// 0.95 of its radius), each with its neighbours (vis3), and a ring 1 cm past its edge (the vinyl's bleed)
-function stickerClear(L, cells, d) {
+// 0.95 of its radius), each with its neighbours (vis3), and a ring 1 cm past its edge (the vinyl's bleed); and 2 cm
+// clear of every marking box in `avoid`
+function stickerClear(L, cells, d, avoid) {
   const r = d / 2, V3 = L.vis3 || L.vis;
   for (const [a, y] of cells) {
+    for (const b of avoid || []) {
+      const qx = Math.max(b[0], Math.min(a, b[1])), qy = Math.max(b[2], Math.min(y, b[3]));
+      if (Math.hypot(a - qx, y - qy) < r + 0.02) return false;
+    }
     if (!V3(a, y)) return false;
     for (let i = 0; i < 12; i++) {
       const c = Math.cos(2 * Math.PI * i / 12), s = Math.sin(2 * Math.PI * i / 12);
@@ -305,7 +326,7 @@ function stickerClear(L, cells, d) {
 // With the raster (a measured scene): the block's centre row tried from the top down, centred on the longest run of fin
 // pixels there, and taken when every cell is clear on the fin's pixels. Without it (a fin given as a chord alone), the
 // chord read at the block's top, middle and bottom
-function stickerFit(L, n, d, gap, rowsWant) {
+function stickerFit(L, n, d, gap, rowsWant, avoid) {
   if (!L || typeof L.chord !== 'function' || !isFinite(L.finTop2)) return null;
   const tries = rowsWant ? [rowsWant] : [1, 2, 3];
   for (let s = 1; s > 0.5; s -= 0.1) {
@@ -318,7 +339,7 @@ function stickerFit(L, n, d, gap, rowsWant) {
           if (!ru || ru[1] - ru[0] < lay.w) continue;
           for (const off of [0, -0.03, 0.03, -0.06, 0.06]) {
             const ca = (ru[0] + ru[1]) / 2 + off;
-            if (stickerClear(L, stickerCells(lay, dd, gg, ca, y), dd)) return Object.assign(lay, { d: dd, gap: gg, sL: ca, sC: y, scale: s });
+            if (stickerClear(L, stickerCells(lay, dd, gg, ca, y), dd, avoid)) return Object.assign(lay, { d: dd, gap: gg, sL: ca, sC: y, scale: s });
           }
         }
         continue;
@@ -344,7 +365,7 @@ function stickerFit(L, n, d, gap, rowsWant) {
 // the first worn sticker is never pushed off the fin by a test not yet passed); default all six. The block: stkRows
 // rows (0 = the fit's choice), stkGap between two. A master in the row resolves to { row: true } (drawn as the row's
 // first cell, stickerStripPlacements)
-function stickerResolve(D, L, kind, n) {
+function stickerResolve(D, L, kind, n, avoid) {
   D = D || {};
   const K = STICKER_KEYS[kind || 'strip'] || STICKER_KEYS.strip, master = K === STICKER_KEYS.master;
   if (D[K.on] != null && !D[K.on]) return null;
@@ -357,7 +378,7 @@ function stickerResolve(D, L, kind, n) {
   const rowsWant = master ? 1 : Math.max(0, Math.min(3, Math.round(+D[K.rows] || 0)));
   let lay = stickerLayout(cells, d, gap, rowsWant || 1);
   // THE FIN, MEASURED (WS-071): the block fitted on the faces that take the marking
-  const fit = p.land === 'fin' && L ? stickerFit(L, cells, d, gap, rowsWant) : null;
+  const fit = p.land === 'fin' && L ? stickerFit(L, cells, d, gap, rowsWant, avoid) : null;
   if (fit) {
     d = fit.d; gap = fit.gap; lay = fit;
     return { d, gap, rows: lay.rows, cols: lay.cols, n: cells, w: lay.w, h: lay.h, fit: true, scale: fit.scale,
@@ -559,12 +580,12 @@ let stickerSig = null, stickerPlacement = null;
 // decals) — the place, the fine tuning, the size and the turn come from it.
 // Returns the strip's placement and, when the whole certificate is held,
 // the master's (A9) — two vinyls, two pages, one list.
-function stickerPlacements(THREE, D) {
-  const out = stickerStripPlacements(THREE, D);
+function stickerPlacements(THREE, D, fixed) {
+  const out = stickerStripPlacements(THREE, D, fixed);
   const m = stickerMasterPlacement(THREE, D);
   return m ? out.concat([m]) : out;
 }
-function stickerStripPlacements(THREE, D) {
+function stickerStripPlacements(THREE, D, fixed) {
   const A = (typeof window !== 'undefined') ? window.AEROSKIN : null;
   const st = (typeof window !== 'undefined' && typeof window.BENCH_STATE === 'function')
            ? window.BENCH_STATE() : null;
@@ -579,7 +600,7 @@ function stickerStripPlacements(THREE, D) {
   const reg = masterIn ? ((D && D.reg) || stickerReg()) : '', mWhen = masterIn ? stickerMasterDate(st) : '';
   const list = (masterIn ? ['master'] : []).concat(ids);
   if (!ids.length && !masterIn) { stickerSig = null; return []; }
-  const R = stickerResolve(D, stickerLandmarks(), 'strip', list.length);
+  const R = stickerResolve(D, stickerLandmarks(), 'strip', list.length, stickerAvoid(fixed));
   if (!R) { stickerSig = null; return []; }
   const cells = list.map(id => id === 'master' ? 'master@' + reg + '@' + mWhen : id + '@' + (by[id].when || ''));
   // the page's drawing depends on the cells and the block (drawn in metres);
@@ -721,11 +742,11 @@ if (typeof window !== 'undefined') {
                       placements: stickerPlacements, resolve: stickerResolve,
                       landmarks: stickerLandmarks, MASTER_PLACES: STICKER_MASTER_PLACES, layout: stickerLayout, fit: stickerFit,
                       refresh: stickerRefresh, stripW: stickerStripW };
-  window.AERO_EXTRA_DECALS = (THREE, D) => stickerPlacements(THREE, D);
+  window.AERO_EXTRA_DECALS = (THREE, D, fixed) => stickerPlacements(THREE, D, fixed);
 }
 if (typeof module !== 'undefined' && module.exports)
   module.exports = { STICKER_ORDER, STICKER_META, STICKER_PLACE, STICKER_PLACES,
                      STICKER_PAGE, STICKER_MASTER, STICKER_MASTER_PAGE, STICKER_KEYS,
                      stickerRoundel, stickerArcText, stickerEmblem, stickerMasterDate,
                      stickerStripW, stickerResolve, stickerPlacements, stickerDilate,
-                     STICKER_MASTER_PLACES, STICKER_MASTER_ROW, stickerLayout, stickerFit, stickerLandmarks, stickerFinFaces };
+                     STICKER_MASTER_PLACES, STICKER_MASTER_ROW, stickerLayout, stickerFit, stickerLandmarks, stickerFinFaces, stickerAvoid };

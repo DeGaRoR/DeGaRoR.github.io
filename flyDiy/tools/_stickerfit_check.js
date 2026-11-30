@@ -23,7 +23,7 @@ SH.context({ whole: true });
 const C = SH.context({ whole: true }), W = C.ctx;
 const STK_SRC = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'stickers.js'), 'utf8');
 // stickers.js in its own function scope (so a mutated copy can load beside it): its resolve, landmarks and order
-const loadStickers = src => vm.runInContext('(function () {\n' + src + '\n;return { stickerResolve, stickerLandmarks, STICKER_ORDER, STICKER_MASTER, STICKER_MASTER_ROW };\n})()', W, { filename: 'stickers.js' });
+const loadStickers = src => vm.runInContext('(function () {\n' + src + '\n;return { stickerResolve, stickerLandmarks, stickerAvoid, STICKER_ORDER, STICKER_MASTER, STICKER_MASTER_ROW };\n})()', W, { filename: 'stickers.js' });
 const ST = loadStickers(STK_SRC);
 const A = W.AEROSKIN;
 
@@ -69,8 +69,17 @@ function checkCard(STK, f) {
     for (const t of fin) if (inTri(pa, pu, t)) { const x = xAt(pa, pu, t); if (x > best) { best = x; who = 'fin'; } }
     for (const t of cover) if (inTri(pa, pu, t)) { const x = xAt(pa, pu, t); if (x > best + 1e-4) { best = x; who = 'other'; } }
     return who; };
+  // CLEAR OF THE MARKINGS (the Chinook's registration is on its fin): the card's own fixed markings, as aeroskin lists
+  // them before it asks the stickers (aeroDecalsFor with the hook off); each cell 1 cm clear of each fin marking's box
+  const hook = W.AERO_EXTRA_DECALS; W.AERO_EXTRA_DECALS = null;
+  let fixed = [];
+  try { fixed = A.aeroDecalsFor(W.THREE, D, { reg: (spec.meta && spec.meta.reg) || spec.reg || null, trim: (spec.paint || {}).trim, base: (spec.paint || {}).base }).list; }
+  catch (e) { res.bad.push('the markings: ' + (e && e.message)); }
+  W.AERO_EXTRA_DECALS = hook;
+  const avoid = STK.stickerAvoid(fixed);
+  res.marks = avoid.length;
   for (let n = 1; n <= 7; n++) {
-    const R = STK.stickerResolve(D, L, 'strip', n);
+    const R = STK.stickerResolve(D, L, 'strip', n, avoid);
     if (!R) { res.bad.push(n + ' cells: no strip'); continue; }
     res.place = R.place;
     if (R.mode !== 'side') { res.rows.push(n + ':' + R.place); continue; }   // (a card that moved its strip off the fin: not this check's)
@@ -82,6 +91,8 @@ function checkCard(STK, f) {
         if (front(pa, pu) !== 'fin') miss++;
       }
       if (miss) res.bad.push(`${n} worn: cell ${j + 1} at ${ca.toFixed(3)} along, ${cu.toFixed(3)} up - ${miss} of 13 points not on a fin face seen from the strip's side`);
+      for (const b of avoid) { const qx = Math.max(b[0], Math.min(ca, b[1])), qy = Math.max(b[2], Math.min(cu, b[3]));
+        if (Math.hypot(ca - qx, cu - qy) < R.d / 2 + 0.01) res.bad.push(`${n} worn: cell ${j + 1} over a marking on the fin (its box ${b.map(v => v.toFixed(2)).join(' ')})`); }
     });
   }
   return res;
@@ -94,7 +105,7 @@ for (const f of files) {
   try { r = checkCard(ST, f); } catch (e) { fails.push(f + ': threw ' + (e && e.message)); console.log('  FAIL ' + f + ': threw ' + (e && e.stack || e)); continue; }
   const ok = !r.bad.length;
   if (ok && !r.rows.some(x => /mm/.test(x))) full++;
-  console.log(`  ${ok ? 'ok  ' : 'FAIL'} ${r.name} (${path.basename(f)}): ${r.faces} fin faces (${r.span}), ${r.place}; cells:rows x cols ${r.rows.join(' ')}${r.masterRow ? '' : ' - the master NOT in the row'}`);
+  console.log(`  ${ok ? 'ok  ' : 'FAIL'} ${r.name} (${path.basename(f)}): ${r.faces} fin faces (${r.span}), ${r.marks || 0} fin marking(s), ${r.place}; cells:rows x cols ${r.rows.join(' ')}${r.masterRow ? '' : ' - the master NOT in the row'}`);
   for (const b of r.bad.slice(0, 4)) console.log('         ' + b);
   if (!ok) fails.push(r.name + ': ' + r.bad.length + ' cell(s) off the fin');
   if (!r.masterRow) fails.push(r.name + ': the master is not in the row by default');
@@ -104,10 +115,10 @@ const M = ST.STICKER_MASTER;
 if (!(M.d === 0.12 && /^#[0-9a-f]{6}$/i.test(M.accent || ''))) fails.push('MASTER: not a cell\'s size with a coloured logo');
 if (SELF) {
   // the old strip: no fit (the measured band, every place kept) - the Chinook goes red
-  const old = loadStickers(STK_SRC.replace("const fit = p.land === 'fin' && L ? stickerFit(L, cells, d, gap, rowsWant) : null;", 'const fit = null;'));
+  const old = loadStickers(STK_SRC.replace("const fit = p.land === 'fin' && L ? stickerFit(L, cells, d, gap, rowsWant, avoid) : null;", 'const fit = null;'));
   const ch = files.find(f => /chinook/.test(f)) || 'builds/chinook_2026-09-21_corrected.json';
   const r = checkCard(old, ch);
-  const red = r.bad.length > 0 && STK_SRC.includes("const fit = p.land === 'fin' && L ? stickerFit(L, cells, d, gap, rowsWant) : null;");
+  const red = r.bad.length > 0 && STK_SRC.includes("const fit = p.land === 'fin' && L ? stickerFit(L, cells, d, gap, rowsWant, avoid) : null;");
   console.log('  selftest the old strip on the Chinook: ' + (red ? 'red (ok) - ' + r.bad[r.bad.length - 1] : 'GREEN - the check is blind'));
   if (!red) fails.push('selftest: the old strip passes');
 }

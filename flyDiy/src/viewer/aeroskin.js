@@ -3497,7 +3497,7 @@ function aeroDecalsFor(THREE, D, opts) {
   // certificate. Through a window hook so this file knows no bench.
   try {
     const X = (typeof window !== 'undefined' && typeof window.AERO_EXTRA_DECALS === 'function')
-            ? window.AERO_EXTRA_DECALS(THREE, D) : null;
+            ? window.AERO_EXTRA_DECALS(THREE, D, list.slice()) : null;   // (WS-071: the markings already placed, which the stickers keep clear of)
     if (X) for (const p of X) list.push(p);
   } catch (e) {}
   // THE BUDGET (LIVERY-STICKERS, the user's cap of 15): the fixed markings and LIVERY-TEXT's pieces first (`list`, never
