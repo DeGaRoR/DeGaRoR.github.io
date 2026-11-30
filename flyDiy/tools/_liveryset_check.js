@@ -12,6 +12,8 @@
 //   OPS    the library: an old save opens as one "Livery 1" and writes NOTHING (latent - today's bytes); save-as, wear,
 //          rename, remove (never the last, never the worn); the round trip through the envelope exact; a hand-edited list
 //          cleaned, never a throw
+//   SWATCH (WS-034) the livery card's three chips: the global tone, then the first two tones of the kit layers on (each
+//          new, not the global), else trim / base; every chip follows its livery; livery_ui.js draws them
 //   DOOR   garage.js writes `liveries` / `livery` beside the spec only when there are some (the envelope's own rows), and
 //          its unwrap hands them back
 //   node tools/_liveryset_check.js [--selftest]  -> "GATE LIVERYSET: PASS|FAIL"
@@ -21,10 +23,16 @@ const T = __dirname, ROOT = path.join(T, '..');
 const SELF = process.argv.includes('--selftest');
 const CORE_SRC = fs.readFileSync(path.join(T, 'flight_core.js'), 'utf8');
 const GARAGE_SRC = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'garage.js'), 'utf8');
+const LIVERY_UI_SRC = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'livery_ui.js'), 'utf8');
+// SWATCH (WS-034): how many colours each kit pattern paints - aeroskin's AERO_KIT cn, read from the source (node has no page)
+const KIT_COLS = (() => { const s = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'aeroskin.js'), 'utf8'), i = s.indexOf('const AERO_KIT = [');
+  return [...s.slice(i, s.indexOf('\n];', i)).matchAll(/\{ name: '[^']+', cn: \[([^\]]*)\]/g)].map(m => m[1].split(',').length); })();
 const load = src => { const m = new Module(path.join(T, 'flight_core.js'), null); m.filename = path.join(T, 'flight_core.js'); m.paths = Module._nodeModulePaths(T); m._compile(src, m.filename); return m.exports; };
+// (WS-034 batch, 30 Nov: 'metal' read bugReports/cessnaMetal (1).json, which ONE-CESSNA part 2 (2035cde7f, 15 Nov) moved to
+// tools/fixtures/test_copies/ - the gate threw ENOENT in every clean worktree, and passed only where an old copy was left)
 const BUILDS = {
   cub: 'builds/cub_2026-09-20_corrected.json', jodel: 'builds/jodel_2026-09-20_corrected.json',
-  metal: 'bugReports/cessnaMetal (1).json', floats: 'bugReports/cessnaFloatsWOrks.json',
+  metal: 'tools/fixtures/test_copies/cessnaMetal (1).json', floats: 'bugReports/cessnaFloatsWOrks.json',
   twin: 'tools/fixtures/build_v7_ultralight_2026-09-05.json', rufus: 'builds/rufus_2026-10-18_certified.json',
 };
 const DONOR = 'builds/candidates/carbon_cub_ss.json';
@@ -93,6 +101,22 @@ function checks(C, garageSrc) {
   let threw = false, cl = null;
   try { cl = C.liveriesClean([null, 7, { x: 1 }, { id: 'a', paint: {} }, { id: 'a', name: '', paint: { base: 1 }, finish: [] }]); } catch (e) { threw = true; }
   ok(!threw && cl && cl.length === 2 && cl[0].id !== cl[1].id && cl[1].name && cl[1].finish === null, 'OPS a hand-edited list is cleaned, never a throw');
+  // SWATCH (WS-034, the user: the card's three-colour preview showed the global tone, and the other two never changed):
+  // the global tone, then the liveries' (the kit layers on) first two tones, new and not the global; no layer: trim, base
+  { const hx = a => a.map(v => '#' + (v >>> 0).toString(16).padStart(6, '0')).join(' ');
+    const ces = C.liveryOf(rawSpec('builds/cessna172r_2026-11-08.json')), sw = C.liverySwatch(ces, KIT_COLS);
+    ok(KIT_COLS.length >= 10 && hx(sw) === '#f4f4f0 #c8102e #8e959e',
+       `SWATCH the Cessna T-RUEX: the white body, the cheat line's red, the lower band's grey (${hx(sw)}; ${KIT_COLS.length} patterns read)`);
+    const m1 = clone(ces); m1.finish.decals.m1A = 0x123456; m1.finish.decals.m1B = 0x123456;
+    const m2 = clone(ces); m2.finish.decals.m2A = 0x00a050;
+    const bt = clone(ces); bt.finish.sections.body = { tint: 0x203040 };
+    ok(C.liverySwatch(m1, KIT_COLS)[1] === 0x123456 && C.liverySwatch(m2, KIT_COLS)[2] === 0x00a050 && C.liverySwatch(bt, KIT_COLS)[0] === 0x203040,
+       "SWATCH every chip follows its livery: the first layer's colour moves the second chip, the next layer's the third, the body tint the first");
+    const off = clone(ces); for (let i = 1; i <= 5; i++) delete off.finish.decals['m' + i + 'On'];
+    ok(hx(C.liverySwatch(off, KIT_COLS)) === hx([ces.paint.base, ces.paint.trim, ces.paint.base]),
+       "SWATCH no layer on: the global tone, the paint's trim and base - as before");
+    ok(/liverySwatch\(e, kitCols\(\)\)/.test(LIVERY_UI_SRC) && !/hex\(p\.trim\)/.test(LIVERY_UI_SRC),
+       "SWATCH livery_ui.js draws the card's chips from liverySwatch (never paint.trim / paint.base again)"); }
   // DOOR: the envelope writes the rows only when there are some; the unwrap hands them back
   ok(/\.\.\.\(\s*lv\s*\?\s*\{\s*liveries:\s*lv\.liveries,\s*livery:\s*lv\.livery\s*\}\s*:\s*\{\}\s*\)/.test(garageSrc)
      && /liveries:\s*o\.liveries\s*\|\|\s*null,\s*livery:\s*o\.livery\s*\|\|\s*null/.test(garageSrc),
@@ -125,6 +149,7 @@ if (SELF) {
   // (the job reaches the key twice: paint.job itself, and the built spec's _frame masses its coats weigh into)
   brk('the key loses the paint job', [['if (spec.paint && typeof spec.paint === \'object\' && spec.paint.job != null) c.paint = { job: spec.paint.job };', ''],
     ['if (GEN_CERT_KEY_LOOK.indexOf(k) < 0) c[k] = spec[k];', "if (GEN_CERT_KEY_LOOK.indexOf(k) < 0 && k !== '_frame') c[k] = spec[k];"]]);
+  brk("the card's chips skip the liveries", "['A', 'B', 'D'].slice(0, n).forEach(c => add(D[q + c], true));", '');
   brk('the envelope always writes', "if (st.list.length === 1 && st.list[0].name === 'Livery 1') return null;", '');
   brk('remove takes the worn one', 'if (st.list.length <= 1 || id === st.on ||', 'if (st.list.length <= 1 ||');
   brk('the door always writes the rows', /\.\.\.\(\s*lv\s*\?/, '...(true ?', true);
