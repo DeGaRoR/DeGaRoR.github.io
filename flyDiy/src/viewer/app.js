@@ -4144,7 +4144,24 @@
             // elongates and shrinks between two fixed attachments. The
             // first cut weighted by distance-from-axle over the unit's
             // own extent, which let the fuselage end drift.
-            if (pt.root) {
+            // WS-111 (the user, 29 Nov: a vee leg's aft fitting and its shock's body pin "move on the skin when landing"):
+            // A LINK LEG'S MEMBERS, EACH FROM ITS OWN FIXED END (_gear_gen legLink). A vertex takes the NEAREST member's
+            // weight at its projection along it: a tube's fitting stays put (0) and its axle end rides the node (1), the
+            // shock's body pin stays and its foot moves with the leg it is lashed to. Absent: the one line below, as before
+            if (Array.isArray(pt.legMembers) && pt.legMembers.length) {
+              const M = pt.legMembers;
+              for (let i = 0; i < pa.count; i++) {
+                const x = base[i * 3], y = base[i * 3 + 1], z = base[i * 3 + 2];
+                let best = Infinity, wi = 0;
+                for (const [p0, p1, w0, w1] of M) {
+                  const ex = p1[0] - p0[0], ey = p1[1] - p0[1], ez = p1[2] - p0[2], L2 = Math.max(1e-6, ex * ex + ey * ey + ez * ez);
+                  const t = Math.max(0, Math.min(1, ((x - p0[0]) * ex + (y - p0[1]) * ey + (z - p0[2]) * ez) / L2));
+                  const d2 = (x - p0[0] - t * ex) ** 2 + (y - p0[1] - t * ey) ** 2 + (z - p0[2] - t * ez) ** 2;
+                  if (d2 < best) { best = d2; wi = w0 + (w1 - w0) * t; }
+                }
+                W[i] = wi;
+              }
+            } else if (pt.root) {
               const ax0 = pt.root, ax1 = pt.pivot;
               const ex = ax1[0] - ax0[0], ey = ax1[1] - ax0[1],
                     ez = ax1[2] - ax0[2];
