@@ -72,6 +72,10 @@ const bad = [];
         else if (x[k] !== y[k]) out.push('#' + i + ' ' + k + ': ' + String(x[k]).slice(0, 70) + ' / ' + String(y[k]).slice(0, 70)); } }
     return out.slice(0, 6).join(' | '); };
   const STAT = () => Object.assign({}, W.FLYDIY_STRIPINC_STAT || {});
+  // THE DAY'S TICK after a repaint, before its digest: a weather strip's pavement row carries the soil's rung as it was when the
+  // strip was stood, and the world re-applies the current rung at its next day tick (render_world wxGroundFrame, from dayApply) -
+  // two stands minutes apart differ there until then (shown 30 Nov: w6 / w8's uWet, puddle depth, ruts' knobs)
+  const dayTick = () => { try { if (W.WORLD.relight) W.WORLD.relight(); const a = world.aerodromes.find(q => q.id === 'HOME') || { x: 0, z: 0 }; W.WORLD.worldUpdate([a.x, 30, a.z]); } catch (e) { bad.push('the day tick threw: ' + (e && e.message)); } };
   const d0 = digest();
   console.log('GATE STRIPINC - build ' + W.FLYDIY_BUILD + '; ' + strips().length + ' premises strips, ' + d0.meshes + ' pavement meshes, ' + d0.objects + ' objects the strips stand, ' + d0.merged + ' merged at load');
   if (d0.merged) bad.push('the strips are merged at load (' + d0.merged + ' merged meshes): the first edit could not be incremental');
@@ -88,7 +92,7 @@ const bad = [];
   { const i = (L.sites || []).findIndex(s => Array.isArray(s.c) && (() => { const w = F.toWorld(s.c[0], s.c[1]); return near(w[0], w[1], 140); })());
     if (i >= 0) EDITS.push({ what: 'a site near a strip (' + L.sites[i].id + ')', layer: 'sites', i, edit: e => { e.c[0] += 4; }, box: e => ({ x0: e.c[0] - 30, z0: e.c[1] - 30, x1: e.c[0] + 34, z1: e.c[1] + 30 }) }); }
   { const i = (L.runways || []).findIndex(r => Array.isArray(r.c) && r.len > 300);
-    if (i >= 0) EDITS.push({ what: 'a strip\'s length (' + L.runways[i].id + ')', layer: 'runways', i, full: true, edit: e => { e.len += 10; }, box: e => { const h = e.len / 2 + 30; return { x0: e.c[0] - h, z0: e.c[1] - h, x1: e.c[0] + h, z1: e.c[1] + h }; } }); }
+    if (i >= 0) EDITS.push({ what: 'a strip\'s length (' + L.runways[i].id + ')', layer: 'runways', i, edit: e => { e.len += 10; }, box: e => { const h = e.len / 2 + 30; return { x0: e.c[0] - h, z0: e.c[1] - h, x1: e.c[0] + h, z1: e.c[1] + h }; } }); }
   { const i = (L.roads || []).findIndex(r => r.pts && r.pts.length >= 3 && !r.runway && (() => { const q = r.pts[Math.floor(r.pts.length / 2)], w = F.toWorld(q[0], q[1]); return near(w[0], w[1], 140); })());
     if (i >= 0) EDITS.push({ what: 'a road point near a strip (' + L.roads[i].id + ')', layer: 'roads', i, edit: e => { e.pts[Math.floor(e.pts.length / 2)][0] += 3; }, box: e => { const q = e.pts[Math.floor(e.pts.length / 2)]; return { x0: q[0] - 25, z0: q[1] - 25, x1: q[0] + 28, z1: q[1] + 25 }; } }); }
   { const i = (L.material || []).findIndex(m => m.poly && m.poly.length >= 3 && m.set && !m.look);
@@ -113,14 +117,13 @@ const bad = [];
     W.WORLD.refreshGround(wb);
     const s0 = STAT(), t0 = now();
     W.FLYDIY_STRIPINC = undefined; const rp = W.WORLD.repaintStrips(wb);
-    const tInc = now() - t0, s1 = STAT(), dInc = digest();
+    const tInc = now() - t0, s1 = STAT(); dayTick(); const dInc = digest();
     const t1 = now(); W.FLYDIY_STRIPINC = false; W.WORLD.repaintStrips(); W.FLYDIY_STRIPINC = undefined;
-    const tFull = now() - t1, dFull = digest();
+    const tFull = now() - t1; dayTick(); const dFull = digest();
     const inc = (s1.n || 0) > (s0.n || 0), stood = s1.last ? s1.last.stood : null, of = s1.last ? s1.last.of : strips().length;
     const ids = [...new Set([...Object.keys(dInc.per), ...Object.keys(dFull.per)])], diff = ids.filter(id => dInc.per[id] !== dFull.per[id]);
     console.log('  ' + E.what + ': ' + (rp === false ? 'no strip concerned (none stood); ' : '') + 'incremental ' + (inc ? 'yes, ' + stood + ' of ' + of + ' strips stood' : 'NO') + ' in ' + tInc.toFixed(0) + ' ms; the full repaint ' + tFull.toFixed(0) + ' ms; ' + (ids.length - diff.length) + ' of ' + ids.length + ' strips the same' + (diff.length ? ' - DIFFER: ' + diff.join(', ') : ''));
-    // (THE SAFE LINE, the 30 Nov hotfix: an edit that moves a strip's own record takes the full repaint - E.full; every other
-    //  edit near a strip the incremental one)
+    // (a strip's own edit takes the incremental way too since the safe line was lifted - E.full is for ?stripinc=safe's line)
     if (rp === false) { if (!E.mat) bad.push(E.what + ': the edit near a strip concerned no strip'); }
     else if (E.full) { if (inc) bad.push(E.what + ': a strip record moved and the repaint was incremental (the safe line says full)'); }
     else if (!inc) bad.push(E.what + ': the repaint was not incremental');

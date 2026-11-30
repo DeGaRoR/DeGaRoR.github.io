@@ -8461,10 +8461,14 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // renderOrder re-ranked (it is the strips' length rank). The strips are no longer merged once an edit stood one
       // (the merge disposes the per-strip geometry the next edit needs; it saved a handful of draws, G926).
       const nowSig = stripSigOf();
-      // (THE SAFE LINE, the 30 Nov hotfix: the incremental way only when NO strip's own composed record changed - a site, a road,
-      //  an area, an object near the strips; a strip whose record changed (its length, its place, a new or a gone strip) is a
-      //  full repaint, as before: a dependency between strips there is still being named, GATE STRIPINC holds this line)
-      let sigMoved = nowSig.size !== (stripSig ? stripSig.size : -1); if (!sigMoved && stripSig) for (const [id, sg] of nowSig) if (stripSig.get(id) !== sg) { sigMoved = true; break; }
+      // (A STRIP'S OWN EDIT TOO, 30 Nov evening: the hotfix's safe line - a strip whose record changed took the full repaint - is
+      //  lifted. The 'dependency' GATE STRIPINC had seen after a strip's length (two far strips, w6 and w8, unlike a full repaint)
+      //  was their WEATHER ROW: a weather strip's pavement row carries the soil's rung as it was when it was stood (uWet, the
+      //  puddles' depth, the ruts' and lumps' knobs) and wxGroundFrame re-applies the current rung at the next day tick - a full
+      //  repaint had simply stood them later. Nothing of one strip reads another but its keep boxes (within 30 m: the 60 m
+      //  neighbours here) and its length rank (re-applied below). ?stripinc=safe or FLYDIY_STRIPINC = 'safe': the hotfix's line.)
+      const safeLine = typeof window !== 'undefined' && (window.FLYDIY_STRIPINC === 'safe' || /[?&]stripinc=safe(?:&|$)/.test((typeof location !== 'undefined' && location.search) || ''));
+      let sigMoved = false; if (safeLine) { sigMoved = nowSig.size !== (stripSig ? stripSig.size : -1); if (!sigMoved && stripSig) for (const [id, sg] of nowSig) if (stripSig.get(id) !== sg) { sigMoved = true; break; } }
       if (stripIncOn() && box !== undefined && !stripMerged.length && stripSig && !STRIPW.late.size && !sigMoved) {
         const was = stripSig, ids = new Set();
         for (const [id, sg] of nowSig) if (was.get(id) !== sg) ids.add(id);
