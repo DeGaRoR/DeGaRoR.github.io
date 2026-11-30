@@ -32,14 +32,15 @@ var ROWS = {
 // the figures the numbers step shows (the rest stay in Reference plane > Figures)
 var QUICK = ['geometry.span', 'geometry.length', 'geometry.height', 'geometry.wingArea', 'specs.mtow', 'specs.empty',
   'specs.power', 'perf.Vs1', 'perf.cruise'];
-// [key, title, one line of help]
+// [key, title, one line of help]. The title is one word: the strip is ONE line, on a 375 px phone too (the user 30 Nov:
+// "in the phone, the pack of controls takes too much room. It needs to fit on a single line"); the help says the rest.
 var STEPS = [
-  ['start', 'Start from', 'Match the aeroplane on the stand, or start from one of the garage\'s designs.'],
-  ['numbers', 'The real aeroplane', 'Its name and the figures you have - any of them, leave the rest empty.'],
-  ['sheet', 'The blueprint', 'Pick a prepared sheet, or load your own at the desk: scale it, cut the side, top and front views.'],
-  ['side', 'Side: sections and lengths', 'Move the rows until the outline lies on the drawing.'],
-  ['top', 'Top: wing, stab and fin', 'The wing\'s planform, the stabiliser and the fin, from above.'],
-  ['front', 'Front: heights and track', 'The wing\'s height and dihedral, the stabiliser\'s height, the track.'],
+  ['start', 'Start', 'Match the aeroplane on the stand, or start from one of the garage\'s designs.'],
+  ['numbers', 'Figures', 'The real aeroplane: its name and the figures you have - any of them, leave the rest empty.'],
+  ['sheet', 'Blueprint', 'Pick a prepared sheet, or load your own at the desk: scale it, cut the side, top and front views.'],
+  ['side', 'Side', 'Sections and lengths: move the rows until the outline lies on the drawing.'],
+  ['top', 'Top', 'The wing\'s planform, the stabiliser and the fin, from above.'],
+  ['front', 'Front', 'The wing\'s height and dihedral, the stabiliser\'s height, the fin\'s height, the track.'],
 ];
 // the figure each matching step's line reads off the outline: [figure, word, how]
 var NUMS = { side: [['geometry.length', 'length', 'x']], top: [['geometry.span', 'span', 'y']],
