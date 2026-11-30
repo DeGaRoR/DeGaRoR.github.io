@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 0c84a860bba6c203
+// body-sha256: 50e8479648f76657
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -14570,7 +14570,10 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
     // for it. `planForest` and the `forest` zone kind remain for a place that genuinely
     // wants hand-placed trees; nothing on Jolene does.
     // the hand-placed trees (objects of kind 'tree'), in the premises frame, TREE_PLACE's record
-    for (const ob of rec.layers.objects) if (ob.kind === 'tree') O.records.trees.push({ x: ob.x, z: ob.z, key: ob.key, size: ob.size || 1, yaw: ob.yaw || 0, sink: 0, h: 12, id: ob.id, placed: true });
+    // (WS-142: a placed piece's `sink` - into the ground, x its size, as the cells and the hit chain read it - and `tilt`
+    //  [rx, rz] carried when the record says them; a record without them composes as it always did, to the byte)
+    for (const ob of rec.layers.objects) if (ob.kind === 'tree') O.records.trees.push(Object.assign({ x: ob.x, z: ob.z, key: ob.key, size: ob.size || 1, yaw: ob.yaw || 0, sink: 0, h: 12, id: ob.id, placed: true },
+      +ob.sink > 0 ? { sink: +ob.sink } : {}, tiltOf(ob) ? { tilt: tiltOf(ob) } : {}));
     // the hand-placed PROPS and BILLBOARDS (contract v1.6): a prop is a PROP_REG key stood on the
     // composed ground (tilted to it when `on` is 'ground'), a billboard a painted sign's key on its
     // posts at the width given; both in the premises frame, their y the ground plus `dy`
@@ -14733,7 +14736,9 @@ function issues(rec0) {
   const endsOn = (p, q) => { const E = runwayEnds(p), B = runwayBox(q, 0), i0 = inPoly(B, E.end0[0], E.end0[1]), i1 = inPoly(B, E.end1[0], E.end1[1]);
     let dh = Math.abs(((p.hdg - q.hdg) % Math.PI + Math.PI) % Math.PI); dh = Math.min(dh, Math.PI - dh); return i0 !== i1 && dh > 20 * Math.PI / 180; };
   for (let i = 0; i < rws.length; i++) for (let j = 0; j < i; j++) if (polysOverlap(runwayBox(rws[i], 0), runwayBox(rws[j], 0)) && !endsOn(rws[i], rws[j]) && !endsOn(rws[j], rws[i])) out.push('runways ' + rws[i].id + ' and ' + rws[j].id + ' cross');
-  for (const ob of rec.layers.objects) { if (ob.kind === 'tree' && !ob.key) out.push('tree ' + ob.id + ': no species'); if ((ob.kind === 'prop' || ob.kind === 'billboard' || ob.kind === 'aircraft') && !ob.key) out.push(ob.kind + ' ' + ob.id + ': no key');
+  for (const ob of rec.layers.objects) { if (ob.kind === 'tree' && !ob.key) out.push('tree ' + ob.id + ': no species');
+    if (ob.kind === 'tree' && ob.tilt !== undefined && !(Array.isArray(ob.tilt) && ob.tilt.length === 2 && ob.tilt.every(v => isFinite(+v) && Math.abs(+v) <= TILT_MAX))) out.push('tree ' + ob.id + ': tilt is [rx, rz] in radians, each within ' + TILT_MAX);
+    if (ob.kind === 'tree' && ob.sink !== undefined && !(isFinite(+ob.sink) && +ob.sink >= 0 && +ob.sink <= 3)) out.push('tree ' + ob.id + ': sink is 0 to 3 (x its size)'); if ((ob.kind === 'prop' || ob.kind === 'billboard' || ob.kind === 'aircraft') && !ob.key) out.push(ob.kind + ' ' + ob.id + ': no key');
     if (ob.kind === 'animal') { if (!ob.key) out.push('animal ' + ob.id + ': no species'); if (ob.n !== undefined && (!(+ob.n >= 1) || +ob.n > 24)) out.push('animal ' + ob.id + ': ' + ob.n + ' of them (1 to 24)'); } }
   for (const st of rec.layers.sites) { if (!st.at) out.push('site ' + st.id + ': no anchor'); for (const it of st.items || []) if (!it.key) out.push('site ' + st.id + ': an item without a key'); }
   for (const L of rec.layers.links) { if (!LINK_SOLVERS[L.kind]) out.push('link ' + L.id + ': unknown kind ' + L.kind); if (!L.from || !L.to || !L.from.item || !L.to.item) out.push('link ' + L.id + ': needs two ends'); }
@@ -14954,7 +14959,45 @@ function collect(globals) {
            byCat(c) { const out = []; entries.forEach(e => { if ((e.cat || (e.kind === 'park' ? 'landmark' : null)) === c) out.push(e); }); return out; } };
 }
 
-const API = { SURFACE_WX_NAMES, surfaceName, PREMISES_V, LAYERS, STAND_PAD, standPadOf, smoothPath, roadCurve, roadHandles, roadLine, roundPoly, roundOk, plotGroundOff, runwayGrab, objectPickR, plotFenceOff, plotCarOff, SURFACE, SURFACE_NAMES, ROAD_CLS, ROAD_LOOK, roadLook, PAVE_BAND, PAVE_FADE, PAVE_SIDE, GRASS_SIDES_DEF, grassSides, grassHard: () => GRASS_SIDES.hard > 0, RWY_TREES, rwyTreesMode, RWY_CLEAR_DEF, runwayClearOf, runwayClearPoly, inRwyClear, VEG_MODES, vegOf, vegMixOf, paveBand, PAV_KEYS, PAV_MARKS, STAND_KEYS, ZONE_GRASS, zoneGrass, ZONE_KINDS, ZONE_RULES, KIND_RULES, CATEGORIES, THEMES, THEME_DEF, themeOf, RUNWAY_LOOKS, runwaySite, runwayPlots, runwayIsWater, HANGAR_DIMS, PREMISES_MIGRATORS, GENERATORS, PAVE_SIDE_SOFT,
+// ---------------------------------------------------------------------------
+// WS-142 THE PLACED ROCKS (the user 30 Nov: "please make rocks placeable manually as assets"). A rock is AFB-0220's ground
+// piece: an objects[] record of kind 'tree' whose key names the tree pack's ROCK kind (render_premises groundPiece - drawn by
+// the record cells, met by the solver as TREE_HITS.lying's chain). Here: its lean, the editor's scatter, and the cells.
+// ---------------------------------------------------------------------------
+const TILT_MAX = 0.6;   // rad (34 deg): a lean, not a cartwheel
+const tiltOf = ob => (Array.isArray(ob.tilt) && ob.tilt.length === 2 && (+ob.tilt[0] || +ob.tilt[1]) ? [+ob.tilt[0] || 0, +ob.tilt[1] || 0] : null);
+// THE SCATTER (the editor's 'scatter n in r' on a placed rock): n records round (x, z) within r, seeded by the rock's own id
+// (the same press gives the same group), each its own record - one save, one hit chain each. base: the rock's record
+// (key, size, sink, tilt); keys: optional list to draw a variant from per rock (the same collection's subjects). Its size
+// 0.6-1.3 x the base's, a fresh turn, a small lean (<= 0.15 rad) when the base leans or `lean` is set. -> [records less id]
+function rockScatter(base, n, r, keys, opt) {
+  const rnd = mulberry32(fnv('scatter:' + (base.id || '') + ':' + n + ':' + r));
+  const out = [], N = Math.max(1, Math.min(60, n | 0)), R = Math.max(0.5, +r || 5), lean = !!(opt && opt.lean) || !!tiltOf(base);
+  for (let i = 0; i < N; i++) {
+    const a = rnd() * Math.PI * 2, d = R * Math.sqrt(rnd()), k = keys && keys.length ? keys[Math.floor(rnd() * keys.length)] : base.key;
+    const sz = +((+base.size || 1) * (0.6 + 0.7 * rnd())).toFixed(3), yaw = +(rnd() * Math.PI * 2).toFixed(4);
+    const e = { kind: 'tree', key: k, x: +(base.x + Math.cos(a) * d).toFixed(2), z: +(base.z + Math.sin(a) * d).toFixed(2), size: sz, yaw };
+    if (+base.sink > 0) e.sink = +base.sink;
+    if (lean) e.tilt = [+((rnd() - 0.5) * 0.3).toFixed(4), +((rnd() - 0.5) * 0.3).toFixed(4)];
+    out.push(e);
+  }
+  return out;
+}
+// THE RECORD CELLS (render_premises treeCells' grouping, lifted here so a gate can count it): the composed trees by 64 m world
+// cell, then by key - each (cell, key) ONE InstancedMesh per rung part, whatever its count. -> Map ck -> { x, z, keys: Map key -> [[x, y, z, yaw, size, tilt|null], ...] }
+function treeCellsOf(trees, F, CELL) {
+  const C = CELL || 64, cells = new Map();
+  for (const t of trees) {
+    if (!t.key || t.key === 'stub|tree') continue;
+    const w = F.toWorld(t.x, t.z), ck = Math.floor(w[0] / C) + ',' + Math.floor(w[1] / C);
+    let c = cells.get(ck); if (!c) cells.set(ck, c = { x: (Math.floor(w[0] / C) + 0.5) * C, z: (Math.floor(w[1] / C) + 0.5) * C, keys: new Map() });
+    let l = c.keys.get(t.key); if (!l) c.keys.set(t.key, l = []);
+    l.push([w[0], t.y - 0.05 - (t.sink || 0) * t.size, w[1], t.yaw + F.yaw, t.size, t.tilt || null]);
+  }
+  return cells;
+}
+
+const API = { TILT_MAX, tiltOf, rockScatter, treeCellsOf, SURFACE_WX_NAMES, surfaceName, PREMISES_V, LAYERS, STAND_PAD, standPadOf, smoothPath, roadCurve, roadHandles, roadLine, roundPoly, roundOk, plotGroundOff, runwayGrab, objectPickR, plotFenceOff, plotCarOff, SURFACE, SURFACE_NAMES, ROAD_CLS, ROAD_LOOK, roadLook, PAVE_BAND, PAVE_FADE, PAVE_SIDE, GRASS_SIDES_DEF, grassSides, grassHard: () => GRASS_SIDES.hard > 0, RWY_TREES, rwyTreesMode, RWY_CLEAR_DEF, runwayClearOf, runwayClearPoly, inRwyClear, VEG_MODES, vegOf, vegMixOf, paveBand, PAV_KEYS, PAV_MARKS, STAND_KEYS, ZONE_GRASS, zoneGrass, ZONE_KINDS, ZONE_RULES, KIND_RULES, CATEGORIES, THEMES, THEME_DEF, themeOf, RUNWAY_LOOKS, runwaySite, runwayPlots, runwayIsWater, HANGAR_DIMS, PREMISES_MIGRATORS, GENERATORS, PAVE_SIDE_SOFT,
   fnv, hash32, mulberry32, seedOf, fbm, roadBuildKeys, roadBoxTouch, objScale, roadLoneSegs, roadPatchChunks, LONE_R, roadCutAtPoly,
   polyBBox, polyCentroid, polyArea, polyCCW, inPoly, sdPoly, distPtSeg, polySimple, ensureCCW, smf01, polysOverlap,
   polyRoad, roadDist, roadDistNear, roadCrossesPoly, segIdx, roadClearOf, BED_DEF, bedOf, graphMake, graphOfPattern, junctionIds, newJunctionId, roadInPoly, shoreDepth, sowPlots, planForest, pickFor, PICK_TAGS, RUNWAY_DEF, STRIP_MIN_WID, ALTIPORT, hangarSquare, wayFrom, waysVia, runwayProfile, profileIssues, profileCheck, runwayShoulder, runwayEnds, runwayBox, runwayAerodrome, siteFrame, placeSite, siteShelves, slotAt, polyDrop, bankFalloff, shelfCovers, cellTol, deltaAt, LINK_SOLVERS, solveLinks, roadFeel, roadLayW, roadGradeW, ROAD_SIDE_FLAT, lookFeelsAs,
@@ -16643,6 +16686,19 @@ const TREE_HITS = (() => {
     }
     return out;
   }
+  // WS-142 (the user 30 Nov: "please make rocks placeable manually as assets"): A TILTED GROUND PIECE. A placed rock may lean
+  // (tilt [rx, rz], radians, about its own x and z after its turn): the chain stays lying's (upright cylinders down the long
+  // axis - the solver's trunk law), its top raised by what the lean lifts the box's far edge (half the longer extent x sin of
+  // the larger lean) and its radius kept, so a leaning slab is never lower than drawn. tilt absent or [0, 0]: lying's, to the bit
+  function lyingTilt(bb, s, sticks, x, z, foot, yaw, tilt) {
+    const out = lying(bb, s, sticks, x, z, foot, yaw);
+    const t = Array.isArray(tilt) ? Math.max(Math.abs(+tilt[0] || 0), Math.abs(+tilt[1] || 0)) : 0;
+    if (!(t > 0) || !bb || !out.length) return out;
+    s = s || 1;
+    const lift = 0.5 * Math.max((bb[3] - bb[0]) * s, (bb[5] - bb[2]) * s) * Math.sin(Math.min(t, Math.PI / 2));
+    for (const q of out) q[4] += lift;
+    return out;
+  }
   // AFB-0220: A POLE THAT IS A TRUNK TOO. A placed prop is solid by its drawn mesh (render_premises hitAdd: the OBSTACLES column
   // grid, met by the airframe's NODES) - a 0.3 m pole stands between a wing's nodes and the wing goes by it: measured, the
   // stock build taxied at a pole_b head-on rolled on past it (6 node contacts), its wing 2.5-4.5 m out met nothing. A pole prop
@@ -16651,7 +16707,7 @@ const TREE_HITS = (() => {
   // the record: every pole on the island (Metlakatla's 40) as a trunk is one line here, the town's call. -> [x, z, y0, r, y1]
   const POLES = { pole_a: { r: 0.16, h: 6.13 }, pole_b: { r: 0.16, h: 6.13 }, pole_c: { r: 0.16, h: 6.13 } };
   function pole(key, x, z, y0, s) { const P = POLES[key]; if (!P) return null; s = s > 0 ? s : 1; return [x, z, y0, P.r * s, y0 + P.h * s]; }
-  return { make, trunkOf, lying, pole, POLES, CELL, STRIDE };
+  return { make, trunkOf, lying, lyingTilt, pole, POLES, CELL, STRIDE };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = { OBSTACLES, TREE_HITS };
 // ============================================================
