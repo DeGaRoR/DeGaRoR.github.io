@@ -87,6 +87,15 @@ const drag = (k, key) => ({ name: 'drag:' + k, need: k, js: (T, rep) => `const e
   if (!ed.cmd('dragStart', { key: h.key })) return { err: 'no drag on ' + h.key };
   const mv = []; for (let i = 1; i <= ${MOVES}; i++) { const t0 = performance.now(); G.P.host.ground(innerWidth / 2, innerHeight / 2); ed.cmd('dragMove', { x: +(L0[0] + 1.5 * i * sg).toFixed(2), z: L0[1] }); const t1 = performance.now(); await G.raf(); const tB = await G.raf(); mv.push([+(t1 - t0).toFixed(1), +(tB - t0).toFixed(1)]); }
   const r = await G.beat(() => ed.cmd('dragEnd'), ${QUIET}); r.moves = mv; r.key = h.key; return r;` });
+// WS-132 (30 Nov 2026): THE DRAWS of a frame at the editor's view - every renderer.render() of a frame summed (the shadow
+// maps, the passes, the composite: renderer.info resets per render), the median over 60 frames; and the strips' pavement
+// meshes in the scene (each strip its own, or 'pavement:merged') - the A/B of the strips' merge (?stripmerge=1)
+const DRAWS = `(async () => { const r = window.FLYDIY_RENDERER, S = window.WORLD && window.WORLD.scene; if (!r || !r.render) return JSON.stringify({ err: 'no renderer' });
+  let sum = 0; const own = Object.prototype.hasOwnProperty.call(r, 'render'), o = r.render; r.render = function () { const v = o.apply(this, arguments); sum += (r.info && r.info.render ? r.info.render.calls : 0); return v; };
+  const fr = []; await new Promise(res => { let n = 0; const f = () => { if (n++) fr.push(sum); sum = 0; if (n > 60) return res(); requestAnimationFrame(f); }; requestAnimationFrame(f); });
+  if (own) r.render = o; else delete r.render;
+  fr.sort((a, b) => a - b); const pav = S ? S.children.filter(c => /^pavement:/.test(c.name || '')) : [];
+  return JSON.stringify({ median: fr[fr.length >> 1], min: fr[0], max: fr[fr.length - 1], stripMeshes: pav.filter(c => c.name !== 'pavement:merged').length, merged: pav.filter(c => c.name === 'pavement:merged').length }); })()`;
 const ACTIONS = [
   { name: 'close', js: () => `const r = await G.beat(() => G.P.close(), ${QUIET}); G.P.openEditor(); await G.quiet(performance.now(), 1000, 60000); return r;` },
   { name: 'open', js: () => `G.P.close(); await G.quiet(performance.now(), 800, 30000); return await G.beat(() => G.P.openEditor(), ${QUIET});` },
@@ -157,6 +166,7 @@ function hot(p) {
     log('harness ' + await b.ev(HARNESS, 180000));
     const tg = JSON.parse(await b.ev(TARGETS, 120000)); log('targets ' + JSON.stringify(tg));
     R.meta.push({ tree: T.key, town, load: l, targets: tg, exc: b.exc.slice() });
+    { let dr = null; try { dr = JSON.parse(await b.ev(DRAWS, 60000)); } catch (e) { dr = { err: String(e && e.message || e) }; } log('draws ' + JSON.stringify(dr)); R.meta[R.meta.length - 1].draws = dr; }
     const list = ACTIONS.slice();
     for (const k of SLIDERS) if (tg[k]) for (let i = 0; i < 6; i++) list.push({ name: 'slider:' + k + ':' + i, need: k, js: () => SLIDE(k, tg, i) });
     for (const m of CAMS) list.push({ name: 'cam:' + m, js: () => CAM(m) });

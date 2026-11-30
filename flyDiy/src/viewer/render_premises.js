@@ -550,7 +550,17 @@ function make(THREE, scene, world, rec0, opts) {
   // the map painted: every material polygon in priority order, "over" per pixel with its fade weight
   // (PERF-WORLDBUILD: cut in three - the set-up (the bounds, the slots, the tiles), the raster (PREM_MATERIAL_RASTER: here,
   // or the house worker's under ?patchw=1 - paintMaterialsSteps below), the finish (the uniforms, the slot count))
-  function paintMaterials() { const S = matSetup(); matFinish(PREM_MATERIAL_RASTER(O, MMD, MMN, mb, MW, MH, S.slots), S.mats); }
+  // WS-132 (30 Nov 2026, the user: every scenery edit 'almost 30 seconds'): THE MAP IS PAINTED AGAIN ONLY WHEN WHAT IT IS MADE
+  // OF CHANGED. The raster (2.7 s of every edit on the user's AFB, node) is a pure function of the composed material polygons
+  // (O.materials: id, poly, box, set, tile, fade - the record's material layer, nothing else), the frame, the map's size and,
+  // with no polygon, the bounds (matSetup, PREM_MATERIAL_RASTER: it reads nothing but its arguments); when their signature
+  // is the one the bytes were painted from, the bytes, the slots and the uniforms stand as they are. ?matskip=0 or
+  // window.FLYDIY_MATSKIP = false: painted on every rebuild, as before. GATE STRIPINC 2: the bytes after each edit = a full paint.
+  let matMapSig = null; const MATSKIP = { n: 0, painted: 0 };
+  const matSkipOn = () => !(typeof window !== 'undefined' && (window.FLYDIY_MATSKIP === false || /[?&]matskip=0(?:&|$)/.test((typeof location !== 'undefined' && location.search) || '')));
+  const matSigOf = () => { try { const mats = O.materials || []; return JSON.stringify([mats, O.frame || null, MMN, !!o.game, o.game && mats.length ? null : [bounds.x0, bounds.z0, bounds.x1, bounds.z1]]); } catch (e) { return null; } };
+  const matKept = sig => { if (!(matSkipOn() && sig && sig === matMapSig)) return false; MATSKIP.n++; stats.materials = (O.materials || []).length; return true; };
+  function paintMaterials() { const sig = matSigOf(); if (matKept(sig)) return; const S = matSetup(); matFinish(PREM_MATERIAL_RASTER(O, MMD, MMN, mb, MW, MH, S.slots), S.mats); matMapSig = sig; MATSKIP.painted++; }
   function matSetup() {
     const mats = O.materials || [], F = O.frame, N = MMN;
     const D = MMD; D.fill(0);
@@ -584,6 +594,7 @@ function make(THREE, scene, world, rec0, opts) {
   // the game's first rebuild (rebuildSteps): the raster asked of the house worker under ?patchw=1 - the page sets up, sleeps
   // on the answer through the host (FLYDIY_WORLD_WAIT), takes the bytes and finishes; any miss rasters here, as before
   function* paintMaterialsSteps() {
+    const sig = matSigOf(); if (matKept(sig)) return;
     const S = matSetup();
     let any = null;
     if (PATCHW.on && S.mats.length && typeof window !== 'undefined' && window.FLYDIY_WORLD_ASYNC === true && hwOn()) {
@@ -598,7 +609,7 @@ function make(THREE, scene, world, rec0, opts) {
       }
     }
     if (any === null) { any = PREM_MATERIAL_RASTER(O, MMD, MMN, mb, MW, MH, S.slots); PATCHW.matmap = 'here'; }
-    matFinish(any, S.mats);
+    matFinish(any, S.mats); matMapSig = sig; MATSKIP.painted++;
   }
   const OV = document.createElement('canvas'); OV.width = OV.height = 1024;
   const ovTex = new THREE.CanvasTexture(OV); ovTex.flipY = false; ovTex.wrapS = ovTex.wrapT = THREE.ClampToEdgeWrapping;
@@ -5437,6 +5448,11 @@ function make(THREE, scene, world, rec0, opts) {
     kit: KIT, kitSet,             // C3b: the town kit's look review (?kitab=...): .host (.stats, .rungs(), .setBand), kitSet('kit' | 'unique' | toggle)
     kitTown: KT, kitTownStats: ktStats, kitOf, city: CITY, cityStats,   // G3417: the town host from its pack (?cityhost=1)
       // C3c: Metlakatla on the kit (the town on): its state, its census, a plot's table row (-1: unique)
+    materialSkip: () => Object.assign({ on: matSkipOn() }, MATSKIP),
+    // (GATE STRIPINC 2) the map as a full paint would make it NOW - matSetup's bounds and slots, the raster into a scratch buffer -
+    // against the bytes standing: { same, any }. Nothing standing is touched (the uniforms the set-up writes are the same values)
+    materialFresh: () => { const keep = MMD.slice(); const S = matSetup(); const D2 = new Uint8Array(MMD.length); const any = PREM_MATERIAL_RASTER(O, D2, MMN, mb, MW, MH, S.slots); MMD.set(keep);
+      let same = D2.length === keep.length; for (let i = 0; same && i < D2.length; i++) if (D2[i] !== keep[i]) same = false; return { same, any, on: uMatOn.value }; },
     materialMap: () => ({ sum: () => { let h = 2166136261; for (let i = 0; i < MMD.length; i++) { h ^= MMD[i]; h = Math.imul(h, 16777619); } return h >>> 0; },   // (the map's bytes, hashed: GATE PATCHWORKER)
       on: uMatOn.value, bounds: Object.assign({}, mb), n: MMN, slots: SLOTS.slice(), loaded: uSet.map(u => !!(u.value && u.value.image && u.value.image.complete)), at: (x, z) => { const i = Math.floor((x - mb.x0) / MW * MMN), j = Math.floor((z - mb.z0) / MH * MMN); if (i < 0 || j < 0 || i >= MMN || j >= MMN) return null; const k = (j * MMN + i) * 4; return [MMD[k], MMD[k + 1], MMD[k + 2], MMD[k + 3]]; } }),
     get game() { return !!o.game; },
