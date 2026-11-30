@@ -4834,10 +4834,12 @@
       }
       SCUFF.W.classAudit = { checkedMaterials: seen.size, specialized: seen.size - unsafe.size, generalFallback: unsafe.size };
     }
+    if (CUTFOLD) brkCutFold(grp);   // CUTFOLD (?cutfold=1): the kept live meshes folded too, before they park
     // G1121: the kept live meshes (the cabin's; the hybrid's exterior) out of the graph until they are drawn
     for (const F of [fold, foldIn, foldEye]) if (F && F.park) F.park();
     wreckBuild.folds = [fold, foldIn, foldEye].filter(F => F && F.live);   // (DMG-D4b: the hybrid's folds - GATE DMGUPLOAD reads their members' visibility)
     const people = buildPeople(data, grp, ctlMoves);   // live crew
+    if (CUTFOLD) brkCutFold(grp);   // CUTFOLD (?cutfold=1): the crash's cut folded into every material's own program, before its first compile (the crew too)
     // G357: THE CAPTURE'S MAP, AND ITS INVERSE. The snapshot stores every
     // vertex through B⁻¹ (G337) so the oblique pose lands it exactly; a part
     // that turns must turn in the TRUE frame, so its rotation is conjugated
@@ -6438,10 +6440,73 @@
         '  roughnessFactor = mix(roughnessFactor, 0.95, cutE); }\n#include <lights_physical_fragment>');
     sh.fragmentShader = fs;
   }
+  // CUTFOLD (?cutfold=1, OFF by default; the user 29 Nov: "the cutout ... should be almost free in the game ideally, not
+  // quite acceptable that it multiplies every shader"). Off: the cut copy above, its program its own ('|cut4102'), one
+  // more program per skin material linked behind the garage. On: the cut is FOLDED into the base program - every mesh
+  // material of a freshly built model (buildModel, before its first compile) takes, LAST in its own chain (where the
+  // copy put it: after AEROSKIN's, the scuff's, the band's), the same cut GUARDED twice: uCutOn (0 on the base, 1 on a
+  // cut copy, set per material at its compile) and vCut.y (0 off a cut copy: no aCut attribute, the generic default).
+  // An intact pixel pays the varyings and one uniform test (a coherent branch) - no jag noise, no discard taken, no edge
+  // colour. A cut copy then keeps its source's OWN hook (brkCutMat below): the same function object, the same text, the
+  // same key - three finds the program linked. Not folded (the copy as before): a ShaderMaterial, a material keyed by a
+  // customProgramCacheKey of its own, a material made after the build (the wreck's wing structure is folded where
+  // its prelink makes it), a skinned host (its twin is a plain mesh: another program either way)
+  const CUTFOLD = LABQ('cutfold=1');
+  const CUT_FOLD_TAG = '|cutfold4102', CUT_FOLD = new WeakMap(), CUT_ON = [{ value: 0 }, { value: 1 }];
+  let cutFoldNull = null;
+  function brkCutInjectFold(sh) {
+    sh.vertexShader = CUT_VS + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vCut = aCut; vCutP = aCutP;');
+    let fs = 'uniform float uCutOn;\n' + CUT_FS + sh.fragmentShader.replace('void main() {', 'void main() {\n  bool cutOn4102 = uCutOn > 0.5 && vCut.y != 0.0;\n  float cutC = 0.0;\n' +
+      '  if (cutOn4102) { cutC = vCut.x + cutJag(vCutP); if (vCut.y * cutC < 0.0) discard; }');
+    if (fs.indexOf('#include <lights_physical_fragment>') >= 0)
+      fs = fs.replace('#include <lights_physical_fragment>', 'if (cutOn4102) { float cutE = 1.0 - smoothstep(0.004, 0.014, abs(cutC));\n' +
+        '  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.35 + vec3(0.02), cutE * (0.55 + 0.45 * cutN(vCutP * 140.0)));\n' +
+        '  roughnessFactor = mix(roughnessFactor, 0.95, cutE); }\n#include <lights_physical_fragment>');
+    sh.fragmentShader = fs;
+  }
+  // one folded hook per own hook (null included): materials on one hook share one function, one ATMO wrapper, one key
+  function brkCutFoldHook(own) {
+    let f = own ? CUT_FOLD.get(own) : cutFoldNull; if (f) return f;
+    f = function (sh, r) { if (own) own.call(this, sh, r); sh.uniforms.uCutOn = CUT_ON[this && this.userData && this.userData.cutOn4102 ? 1 : 0]; brkCutInjectFold(sh); };
+    f.toString = () => (own ? own.toString() : '') + CUT_FOLD_TAG;   // (the key flips with the source's, as the copy's did)
+    if (own && own.awakeTwin) f.awakeTwin = brkCutFoldHook(own.awakeTwin);   // (the scuff's awake twin, folded: the lab's background pass)
+    if (own) CUT_FOLD.set(own, f); else cutFoldNull = f;
+    return f;
+  }
+  const cutOwnHook = m => Object.prototype.hasOwnProperty.call(m, 'onBeforeCompile') ? m.onBeforeCompile : (m._atmoHook || null);
+  const cutFolded = h => !!h && h.toString().indexOf(CUT_FOLD_TAG) >= 0;   // (folded anywhere in the chain: a band or a scuff round it)
+  function brkCutFoldMat(m) {
+    if (!CUTFOLD || !m || !m.isMaterial || m.isShaderMaterial || Object.prototype.hasOwnProperty.call(m, 'customProgramCacheKey')) return false;
+    const own = cutOwnHook(m);
+    if (cutFolded(own)) return false;
+    m.onBeforeCompile = brkCutFoldHook(own);   // (no needsUpdate: a material already linked keeps its program; its copy links the folded one, as before)
+    return true;
+  }
+  function brkCutFold(root) {
+    let n = 0;
+    if (!CUTFOLD || !root) return n;
+    root.traverse(o => {
+      if (!o.isMesh || !o.material || (o.userData && o.userData.cutTwin) || o.name === 'dmglook:pool') return;
+      for (const m of (Array.isArray(o.material) ? o.material : [o.material])) if (brkCutFoldMat(m)) n++;
+    });
+    return n;
+  }
   function brkCutMat(m) {
     if (Array.isArray(m)) return m.map(brkCutMat);
     if (!m) return m;
     let c = CUT_MAT.get(m); if (c) return c;
+    if (CUTFOLD) {
+      // FOLDED: the copy (a mesh of its own may hide or fade its host's material) on its source's own hook, untouched
+      const own = cutOwnHook(m);
+      if (cutFolded(own)) {
+        const ud = m.userData; m.userData = {};
+        try { c = new m.constructor(); c.copy(m); } finally { m.userData = ud; }
+        c.userData = Object.assign({}, ud, { cutOn4102: true }); c.name = (m.name || '') + ':cut';
+        if (m.defines) c.defines = Object.assign({}, m.defines);
+        c.onBeforeCompile = own;
+        CUT_MAT.set(m, c); return c;
+      }
+    }
     // (copied as scuffMat copies: Material.copy JSON-copies userData, and a hook up the chain reads its uniforms from
     // there - a vector array turned plain objects threw in the renderer's upload every frame: the 13 Nov w6 stills
     // drew sky only once a Cub parted. And the material's OWN hook, not ATMO's accessor's wrapped one: wrapped twice)
@@ -7678,6 +7743,7 @@
     try {
       if (window.WING_STRUCT && window.FLYDIY_WINGSTRUCT !== false && model.wsRigs === undefined && def && def.parts && def.parts.wf) {
         WSG = WING_STRUCT.group(THREE, def, { map: p => [p[0], p[1], p[2]], lod: 1, name: 'wingStructPrelink' });
+        if (CUTFOLD) brkCutFold(WSG);   // (CUTFOLD: its library's materials folded before their first link - the wreck's group wears the same)
         for (const m of WSG.children) for (const mt of mats(m)) { plain(m.geometry, mt, 'crashPrelink:ws'); if (typeof brkCutMat === 'function') plain(m.geometry, brkCutMat(mt), 'crashPrelink:wscut'); }
       }
     } catch (e) { console.warn('crash prelink (wing structure):', e && e.message); }
