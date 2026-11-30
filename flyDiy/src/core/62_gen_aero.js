@@ -978,7 +978,7 @@ function genFusCdA(S, fr, o) {
   let junct = 0;
   for (const w of (S.wings || [])) {
     const k = w.position === 'low' && !strut ? D.junct.lowBare : strut ? D.junct.strutHigh : 1;
-    junct += 2 * D.junct.wing * k;
+    junct += 2 * D.junct.wing * k * genFilletLeft(S, w);   // (WING-FILLET: 60_gen_spec GEN_FILLET; x 1 with none)
   }
   junct += 3 * D.junct.tail;
   const nEng = Math.max(1, (S.engines && S.engines.length) || 1);

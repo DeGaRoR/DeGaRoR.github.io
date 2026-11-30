@@ -4043,6 +4043,22 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     }
   }
 
+  // ---- 5e. THE WING ROOT'S FILLET (WING-FILLET, 60_gen_spec GEN_FILLET): its skin, a side each ----------------------
+  // areaK x R x c a side (R the trailing-edge radius, the cage's wgFillet in root chords), on the root's spar pair -
+  // 30 % on the front, 70 % on the rear (the fillet is widest aft); its own ledger line; nothing without one (no section
+  // opened: the ledger's bytes). The first plane's roots (a biplane's upper plane meets the cabane, not the body)
+  {
+    const rF = S.cage ? Math.max(0, +S.cage.wgFillet || 0) : 0, w0 = S.wings && S.wings[0];
+    if (rF > 0 && w0 && w0.position !== 'parasol' && wf.L && wf.R && +w0.chord > 0) {
+      sec('fillet');
+      const c = +w0.chord, A = GEN_FILLET.areaK * rF * c * c, kgSide = GEN_FILLET.kgPerM2 * A;
+      for (const W of [wf.L, wf.R]) {
+        pt(W.F[0], 0.3 * kgSide); pt(W.R[0], 0.7 * kgSide);
+        spend(GEN_FILLET.pricePerM2 * A);
+      }
+    }
+  }
+
   // ---- 6. payload, fuel, systems --------------------------------------
   // tandem: pilot in the FRONT seat first (a J-3 is soloed from the rear, but
   // that is a CG choice the player can make by moving the seat, not a default)
