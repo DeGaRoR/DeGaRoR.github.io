@@ -22,9 +22,9 @@
     "farGain": 0.2
    },
    "inputs": {
-    "fixture": "e9796930c6d62a16",
-    "record": "09da07932df66b27",
-    "places": "87d6260afc2857fc",
+    "fixture": "1fa5cd802577cbbf",
+    "record": "e8f09d1f607aee2d",
+    "places": "36e305e7554630d8",
     "kitPack": "2e8c3968b3e6d9b8e62809e562f6adeb8da454db23fbf0da527b217980288011",
     "kitTable": "6a8464fb13937a9e",
     "cook": "a1c6aed7a7daa3b2",
@@ -886,7 +886,7 @@
      }
     ]
    },
-   "hash": "fc24b4418a4cca4a",
+   "hash": "da3c67a705f24d74",
    "counts": {
     "cells": 13,
     "plots": 383,
@@ -904,9 +904,9 @@
       -9,
       -17
      ],
-     "src": "media/city/jolene/metlakatla/c_m9_m17.2bc8612b.bin",
+     "src": "media/city/jolene/metlakatla/c_m9_m17.7dbdb0ff.bin",
      "raw": 70424,
-     "gz": 34438,
+     "gz": 34437,
      "box": [
       -4264.06,
       5.25,
@@ -956,9 +956,9 @@
       -8,
       -18
      ],
-     "src": "media/city/jolene/metlakatla/c_m8_m18.3102d48d.bin",
+     "src": "media/city/jolene/metlakatla/c_m8_m18.738e5bab.bin",
      "raw": 59660,
-     "gz": 28330,
+     "gz": 28331,
      "box": [
       -4097.8,
       -5.98,
@@ -982,9 +982,9 @@
       -8,
       -17
      ],
-     "src": "media/city/jolene/metlakatla/c_m8_m17.31da0889.bin",
+     "src": "media/city/jolene/metlakatla/c_m8_m17.8c24f3ba.bin",
      "raw": 412360,
-     "gz": 191355,
+     "gz": 191353,
      "box": [
       -4099.05,
       -5,
@@ -1008,9 +1008,9 @@
       -7,
       -18
      ],
-     "src": "media/city/jolene/metlakatla/c_m7_m18.cb7a4ed0.bin",
+     "src": "media/city/jolene/metlakatla/c_m7_m18.be95f9e7.bin",
      "raw": 283672,
-     "gz": 134404,
+     "gz": 134401,
      "box": [
       -3599.28,
       -5.54,
@@ -1034,9 +1034,9 @@
       -7,
       -17
      ],
-     "src": "media/city/jolene/metlakatla/c_m7_m17.9c19ae8c.bin",
+     "src": "media/city/jolene/metlakatla/c_m7_m17.5859093c.bin",
      "raw": 327788,
-     "gz": 152783,
+     "gz": 152785,
      "box": [
       -3587.09,
       9.05,
@@ -1060,9 +1060,9 @@
       -7,
       -16
      ],
-     "src": "media/city/jolene/metlakatla/c_m7_m16.bf5809a3.bin",
+     "src": "media/city/jolene/metlakatla/c_m7_m16.ed0dcc5c.bin",
      "raw": 31996,
-     "gz": 16536,
+     "gz": 16537,
      "box": [
       -3295.09,
       29.8,
@@ -1086,9 +1086,9 @@
       -6,
       -18
      ],
-     "src": "media/city/jolene/metlakatla/c_m6_m18.b5a8e774.bin",
+     "src": "media/city/jolene/metlakatla/c_m6_m18.6b19fcd4.bin",
      "raw": 56652,
-     "gz": 26698,
+     "gz": 26697,
      "box": [
       -3067.59,
       -5.19,
@@ -1112,9 +1112,9 @@
       -6,
       -17
      ],
-     "src": "media/city/jolene/metlakatla/c_m6_m17.5ea7888d.bin",
+     "src": "media/city/jolene/metlakatla/c_m6_m17.c15b45cc.bin",
      "raw": 209892,
-     "gz": 98698,
+     "gz": 98696,
      "box": [
       -3078.54,
       10.09,
@@ -1138,9 +1138,9 @@
       -6,
       -16
      ],
-     "src": "media/city/jolene/metlakatla/c_m6_m16.9927a891.bin",
+     "src": "media/city/jolene/metlakatla/c_m6_m16.bf722289.bin",
      "raw": 32560,
-     "gz": 15823,
+     "gz": 15822,
      "box": [
       -3063.17,
       30.32,
