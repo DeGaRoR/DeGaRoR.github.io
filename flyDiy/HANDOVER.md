@@ -319953,3 +319953,15 @@ L40L+M's named list stands.
       the tip wheels swing 10-18 deg at touchdown and the AP loses it.
     PLANELISTS: the Lazair fixtures (master's, LAZAIR-TWIN).
 - BIT-IDENTITY: 13 cards gain bearers, all Chinook-type pushers - committed: builds/chinook_2026-09-21_corrected.json, builds/candidates/build_v8_pusher_2026-09-11.json, tools/fixtures/test_copies/build_v10_birdman_2026-09-18.json, build_v10_engcfg_pushpull_2026-10-22.json; the rest are the user's private test copies. Every other card's beams are master's.
+
+## READY ws068-axes (FLAGSHIP, Mon 30 Nov 2026; on claude/ready/ws068-mount 875482d01) - claude/ready/ws068-axes, for L40S, WITH the mount
+- THE USER (29 Nov), watching the Chinook with mount + axes on a real page (the stock card's AP circuit; the STOL card's bumpy short-strip landing, ?farslots=0): "very good landing ... Other than that, all good". The one complaint left, the gear's aft fitting sliding on the skin at the touch, is WS-111 (its own branch, claude/ws111-leg-members baacc7f2d, L40T).
+- FIX (d852ca09b): a rod boom's body frame turns with its CABIN BOX (refs.attAft = the box's last ring), not the wagging tail post. 30_solver genAttFrame / genAttBasis / genAttXAft / bodyRateAtt; 61_gen_frame refs.attAft (rod booms only); sim_view.js axes() draws on the same frame. Without attAft, every byte is the old frame.
+- NODE AP circuit, L40R vs the fix (19 rod cards): stock Chinook fin 66 mm at 2.87 Hz -> 26 mm at 0.32 Hz; the yaw the AP senses vs the cabin's 12.5/4.3 -> 3.59/3.68 deg/s; the original Chinook 2.13 Hz -> 0.37 Hz; Birdman 2.79 Hz -> 0.21 Hz; every other rod card the same phases within 2 s.
+- BIT-IDENTITY (ax_ident): every non-rod card's def and 4 s sim are the old bytes. The rod cards: nodes and beams the same; params within 4e-13 relative (the generator's trim sim reads the new frame: chinook 7 numbers, rufus 10, twin 6).
+- GATES, FOCUSED (the box was the user's 21:40-02:00, so not the full battery): the gates that fly or measure rod cards, base 875482d01 vs this, by check name:
+    RODROW, ULTRALIGHT, LIGHTWING, MONOWHEEL, MOUNT, FRAMES, CGBAND: PASS both.
+    REALBAND: chinookm's standing height 2.1241 -> 2.09331 m (REALBAND tilts the drawn plane by sim.axes()' settled deck angle, now the cabin's); RE-PINNED by hand for that one number (history row 2026-11-30, the reason in it; a --write sweep needs the box). Nothing else moved past its tolerance.
+    STOL "every card ... to the bit master 1a223f427 did": red on the base too; the fix adds exactly the rod cards (chinook, roadster, ul1, floatplane, pusherPod, mw5, archaeopteryx, rufus: def by the params' rounding, 4 s by the frame). Expected; not re-pinned (a master tripwire).
+    DESIGNCHECK (the carbon post's 200 N sideways), PETRELTRIM (STABLE MIN/TYP margin), TAILWHEEL (I down & out, K5): the same checks red on the base.
+    NOT RUN (stopped for the user's quiet): GEN, GLIDE, UNIFY, APSMOOTH, SIMDIVERGE, ARCHETYPES, DESIGNSIM, TOW. L40S's battery covers them.

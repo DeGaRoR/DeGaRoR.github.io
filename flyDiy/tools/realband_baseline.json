@@ -171,6 +171,14 @@
    "moved": [
     "chinookm"
    ]
+  },
+  {
+   "date": "2026-11-30",
+   "reason": "WS-068 axes (FLAGSHIP, d852ca09b): a rod boom's attitude is read off its cabin box, not the sagging tail post; sim.axes() gives the settled deck angle REALBAND tilts the drawn plane by, so chinookm's standing height reads 2.1241 -> 2.09331 m. The def and the sim are bit-identical (nodes, beams; params within 4e-13); only the measured deck angle moved. Hand-pinned from the gate run of 30 Nov (the box quiet: no --write sweep); no other plane moved past its tolerance.",
+   "core": "f408e3281ece3aca",
+   "moved": [
+    "chinookm"
+   ]
   }
  ],
  "planes": {
@@ -642,7 +650,7 @@
    "stamp": {
     "file": "builds/chinook_2026-09-21_corrected.json",
     "blob": "6becf4cfddeaa16368a333cf255c680a7a8a40e2",
-    "core": "19c339397331acc5"
+    "core": "f408e3281ece3aca"
    },
    "facts": {
     "empty": 187.918,
@@ -655,7 +663,7 @@
     "cRoot": 1.21,
     "cTip": 1.21,
     "hSpan": 3.12433,
-    "height": 2.1241,
+    "height": 2.09331,
     "length": 5.54,
     "span": 10.6,
     "track": 1.54
