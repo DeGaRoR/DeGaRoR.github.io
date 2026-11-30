@@ -414,7 +414,7 @@ var COVER_RING = (() => {
     // height. Each card is a grid of quads bent along its height; the normals point into the upper half and lean halfway to
     // the sky (the bench's uUp 0.5), and the material keeps them on both faces (shapedMat) - a card tilted past 45 degrees
     // shows its back to the sky half the time, and three's back-face flip would draw it black from above.
-    const CARD_DEF = { bend: 0.22, lean: 0.18, tilt: 60, upright: 0.85 };
+    const CARD_DEF = { bend: 0.22, lean: 0.18, tilt: 60, upright: 0.85, vol: 0 };   // vol: WS-127's volume normals (0 = the card's own, bent up; 1 = the bush's dome)
     function cardInto(G, o) {
       const rows = o.rows || 1, base = G.pos.length / 3, ax = Math.cos(o.yaw), az = Math.sin(o.yaw), nx = -az, nz = ax, tl = o.tilt || 0;
       const u0 = o.u0 === undefined ? 0 : o.u0, u1 = o.u1 === undefined ? 1 : o.u1, v0 = o.v0 || 0, v1 = o.v1 === undefined ? 1 : o.v1;
@@ -460,8 +460,18 @@ var COVER_RING = (() => {
       g.setAttribute('position', new THREE.Float32BufferAttribute(G.pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(G.uv, 2)); g.setIndex(G.idx);
       g.computeVertexNormals();
       const N = g.getAttribute('normal');
-      for (let i = 0; i < N.count; i++) { let x = N.getX(i), y = N.getY(i), z = N.getZ(i); if (y < 0) { x = -x; y = -y; z = -z; } y += 1; const l = Math.hypot(x, y, z) || 1; N.setXYZ(i, x / l, y / l, z / l); }
-      g.computeBoundingBox(); g.computeBoundingSphere();
+      // WS-127 (the user 30 Nov: the red and yellow bushes "shade really odd and flat"): every card's normal was its own plane bent half
+      // way up - 6 to 8 cards of nearly one normal, one flat tone, no sun side and no shade side. VOLUME NORMALS (the foliage trick, free:
+      // no texture, no program): each vertex's normal leans toward the way out of the bush's own dome - from its centre a little under
+      // the ground, so the top faces the sky and the rim faces out - mixed with the card's by `vol` (place.vol, else CARD_DEF.vol; 0 = before)
+      g.computeBoundingBox();
+      const vol = shape === 'float' ? 0 : Math.max(0, Math.min(1, pl.vol === undefined ? CARD_DEF.vol : +pl.vol));
+      const bb = g.boundingBox, P3 = g.getAttribute('position'), top = Math.max(1e-3, bb.max.y), R = Math.max(1e-3, bb.max.x, -bb.min.x, bb.max.z, -bb.min.z);
+      for (let i = 0; i < N.count; i++) { let x = N.getX(i), y = N.getY(i), z = N.getZ(i); if (y < 0) { x = -x; y = -y; z = -z; } y += 1; let l = Math.hypot(x, y, z) || 1; x /= l; y /= l; z /= l;
+        if (vol > 0) { let vx = P3.getX(i) / R, vy = (P3.getY(i) + 0.35 * top) / top, vz = P3.getZ(i) / R; const lv = Math.hypot(vx, vy, vz) || 1;
+          x = x * (1 - vol) + vx / lv * vol; y = y * (1 - vol) + vy / lv * vol; z = z * (1 - vol) + vz / lv * vol; l = Math.hypot(x, y, z) || 1; x /= l; y /= l; z /= l; }
+        N.setXYZ(i, x, y, z); }
+      g.computeBoundingSphere();
       return g;
     }
     const flowerMat = (url, c) => {
@@ -1870,7 +1880,8 @@ var COVER_RING = (() => {
         for (const p of old) for (const q of p.parts) { if (q.geo && q.geo.dispose) q.geo.dispose(); if (q.mat && q.mat.dispose) q.mat.dispose(); }
         return true; },
       shapes: () => (FIELD || !pack ? [] : pack.collections).filter(shapedOf).map(c => c.name),   // the shaped species (the editor's rows; none on the grass field)
-      cardDef: () => Object.assign({}, CARD_DEF),   // the shaped cards' defaults where a species' place says nothing
+      cardDef: o => { if (o) { Object.assign(CARD_DEF, o); for (const c of (FIELD || !pack ? [] : pack.collections)) if (shapedOf(c)) protos.delete(c.name); api.replant(); }   // (WS-127: the rig's A/B - the shaped protos cut again)
+        return Object.assign({}, CARD_DEF); },   // the shaped cards' defaults where a species' place says nothing
       // SHED-FLOOR: only the cells a box touches (a shed stood or came down: render_world floorsChanged) - dropped, so the
       // ring plants them again on its budget, nearest first, with what the land test now says
       replantBox: (x0, z0, x1, z1) => { const C = S.cell; let n = 0;

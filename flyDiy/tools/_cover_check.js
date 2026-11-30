@@ -698,5 +698,35 @@ function exclRing() {
     for (const u of c.maps) if (row.indexOf(u.split('/').pop()) < 0) off.push(c.name + ' ' + u.split('/').pop());
     if (c.tint && row.indexOf('"alpha":' + c.tint.alpha) < 0) off.push(c.name + ' alpha ' + c.tint.alpha); }
   ok(shaped.length >= 4 && !off.length, '16c the baked manifest the game reads (trees_pack.js) and the pack agree on the shaped pictures and their cuts', shaped.length + ' species' + (off.length ? '; ' + off.join('; ') : '')); }
+// 16d WS-127 VOLUME NORMALS (the user 30 Nov: the red and yellow bushes "shade really odd and flat"): a shaped card's normal was its
+// own plane bent half way up - the bush one flat tone. With vol 1 (CARD_DEF.vol, or place.vol) each vertex's normal leans out of the
+// bush's dome: its sideways part follows the vertex's own side of the bush (the rim faces out, the top the sky); vol 0 (the default)
+// is today's normal - no lean out of the bush at all. Free: geometry normals, no texture, no new program
+{ let res = null;
+  try {
+    const Bt = boot(), { THREE, ctx } = Bt;
+    ctx.document = { createElementNS: () => ({ style: {}, addEventListener() {}, removeEventListener() {}, setAttribute() {} }) };
+    Bt.load(path.join('src', 'viewer', 'trees.js'));
+    const cols = ['carpet', 'crown'].map(s => ({ name: 'vn_' + s, kind: 'cover', maps: [s + '.png'], place: { shape: s, size: 1, density: 0.3, aspect: 1.2 }, tint: { alpha: 0.75 } }));
+    ctx.TREE_PACK = { collections: cols };
+    const mix = { species: Object.fromEntries(cols.map(c => [c.name, { density: 0.3 }])), forest: { cover: 1, reach: 220 } };
+    const camera = new THREE.PerspectiveCamera(60, 16 / 9, 0.5, 5000); camera.position.set(0, 3, 0); camera.lookAt(60, 0, 0); camera.updateMatrixWorld();
+    Bt.load(path.join('src', 'viewer', 'cover_ring.js'));
+    const CR = ctx.COVER_RING.make(THREE, { scene: new THREE.Scene(), world: { terrainH: () => 0, waterH: () => -10, island: null }, camera, treeBuild: () => null, treeList: () => [], LEAF: ctx.TREE_LEAF,
+      BIO: { mixAt: () => 'mix', mixOf: () => mix }, GF: null, biomeAt: () => 'mix', codeAt: () => 1, okAt: () => true });
+    CR.set({ batch: false, budgetMs: 1e9, blockBudget: 1e9, grow: 0 });
+    // per shape: the correlation of a vertex's side (x, z over the bush's reach) with its normal's sideways part, and the lowest up part
+    const read = () => { for (let i = 0; i < 4; i++) CR.update(); const out = {};
+      CR.root.traverse(m => { if (!m.isInstancedMesh || !m.material.map) return; const g = m.geometry, P = g.attributes.position, N = g.attributes.normal; let sxy = 0, sxx = 0, syy = 0, upLo = 1;
+        for (let i = 0; i < P.count; i++) { for (const [p, n] of [[P.getX(i), N.getX(i)], [P.getZ(i), N.getZ(i)]]) { sxy += p * n; sxx += p * p; syy += n * n; } upLo = Math.min(upLo, N.getY(i)); }
+        const k = m.material.map.image === undefined ? 'x' : String(out.__n = (out.__n || 0) + 1); out[k + ':' + P.count] = { corr: sxy / Math.sqrt(Math.max(1e-9, sxx * syy)), upLo }; });
+      delete out.__n; return Object.values(out); };
+    const v0 = read(), d0 = CR.cardDef(); CR.cardDef({ vol: 1 }); const v1 = read(); CR.cardDef({ vol: 0 }); const v0b = read();
+    res = { v0, v1, v0b, d0 };
+  } catch (e) { ok(false, '16d the volume normals plant', (e && e.message || String(e)).slice(0, 200)); }
+  if (res) { const lo = L => Math.min(...L.map(o => o.corr)), hi = L => Math.max(...L.map(o => Math.abs(o.corr))), up = L => Math.min(...L.map(o => o.upLo));
+    ok(res.d0.vol === 0 && res.v0.length >= 2 && res.v1.length >= 2 && hi(res.v0) < 0.35 && lo(res.v1) > 0.6 && up(res.v0) > 0.6 && JSON.stringify(res.v0b) === JSON.stringify(res.v0),
+      '16d WS-127 volume normals: vol 1 leans every shaped bush\'s normals out of its dome (side with side), vol 0 (the default) is today\'s - and back to it exactly',
+      'vol 0: |corr| at most ' + hi(res.v0).toFixed(2) + ', up at least ' + up(res.v0).toFixed(2) + '; vol 1: corr at least ' + lo(res.v1).toFixed(2) + '; back to 0 the same ' + (JSON.stringify(res.v0b) === JSON.stringify(res.v0))); } }
 console.log('GATE COVER: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
