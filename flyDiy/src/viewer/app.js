@@ -4288,10 +4288,13 @@
           // member and moves by t times the tip's travel: straight by
           // construction, at every deflection, with no length to get wrong.
           //
-          // Structural flex is deliberately not in it. The horn moves by
-          // tens of centimetres and the spar it hangs off by millimetres,
-          // and adding the node deform here would mean binding a rod that
-          // spans two bodies to one of them.
+          // WS-124 (30 Nov, the user on the T-RUEX: "a small piece in the wing does not move with the wing"): A LINK ON
+          // A WING RIDES THE WING'S FLEX, as its surface does. This said "the spar it hangs off moves by millimetres" -
+          // it moves by centimetres at 1 g on every strutted wing, and both ends of an aileron or flap run are on the
+          // wing (the bellcrank in it, the horn on a surface that takes the flex ADDED, G59.3), so the rod stood at its
+          // jig place under the bent wing. The rule is linkRidesWingFlex (50_model_codec: ail / flap / brk, the same
+          // one GATE CLIP's flex pose reads); its binding is the surfaces' box, built with them below, and the flex
+          // is added after the hinge's travel. A tail link keeps its anchor (G267.2).
           grp.add(pg);
           const M0 = pt.members[0];
           pg.traverse(o => {
@@ -4311,7 +4314,7 @@
             linkRigs.push({ posAttr: pa, base, w: W, hinge: pt.hinge,
               // G326: the tailwheel steering springs — the near end is the
               // castor's ear; it turns with the fork and rides its node
-              pinCastor: !!pt.pinCastor, pin: M0.pin,
+              pinCastor: !!pt.pinCastor, pin: M0.pin, surf: pt.linkSurf || null,   // (WS-124: a wing link rides the flex)
               // G267.2: a link on the tail rides the tail's anchor as a whole
               anchor: (pt.anchors && pt.anchors.length)
                 ? (() => { const idxs = pt.anchors.map(a => nearNodeVis(a)).filter(i => i != null);
@@ -4672,6 +4675,17 @@
       }
       s2.dsg = null;
     }
+    // WS-124: a wing link's flex binding - the surfaces' box (the second plane's for a second-plane surface), over the
+    // rod's rest vertices in the frame its pin and tip are in (the group's: the link is added unposed)
+    for (const r of linkRigs) {
+      r.bind = null;
+      if (!data.cage || !linkRidesWingFlex(r.surf) || r.anchor) continue;
+      try {
+        const nv = r.base.length / 3;
+        r.bind = makeSkinBinding(r.base, nv, def, (/2$/.test(r.surf) && cfg2) ? cfg2 : cfg);
+        r.ones = new Uint8Array(nv).fill(1);                 // applySkinDeform ADDS on every vertex (the hinge wrote them)
+      } catch (e) { r.bind = null; }
+    }
     const rigNames = data.cage ? Object.keys(dec) : (SKIN_CFG[key].rig || ['skin']);
     const rigs = rigNames.filter(n => dec[n]).map(name => {
       const posAttr = meshes[name].geometry.attributes.position;
@@ -4723,6 +4737,7 @@
     };
     for (const r of rigs) r.dl = deltaOf(r.bind);
     for (const s2 of surfParts) s2.dl = deltaOf(s2.bind);
+    for (const r of linkRigs) r.dl = deltaOf(r.bind);       // WS-124
     const deltas = rigs[0].dl;
     // C4b (G875): THE BAKED MODEL, A HANDFUL OF DRAWS - every mesh on the bake's material folded (flown_bake.js
     // mergeModel): the rigs keep writing their own attribute objects (now views into the fold), a part that moves as a
@@ -5778,6 +5793,10 @@
         out[i*3 + 1] = b[i*3 + 1] + W[i] * ty + u * py + da[1];
         out[i*3 + 2] = b[i*3 + 2] + W[i] * tz + u * pz + da[2];
       }
+      // WS-124: ...then the wing's own flex, ADDED on top, as its surface takes it (the B20 table it binds)
+      if (r.bind && r.bind.bound.length)
+        applySkinDeform(r.bind, b, out, (r.dl || model.deltas).P, (r.dl || model.deltas).N,
+                        skinMode === 1 ? SKIN_GAINS[1] : SKIN_GAINS[0], r.ones);
       r.posAttr.needsUpdate = true;
     }
     // G240: AND THE CONTROLS IN THE COCKPIT MOVE WITH THEM. The same linkage,

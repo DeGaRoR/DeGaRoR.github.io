@@ -1509,6 +1509,13 @@ const GATES = [
   { id: 'FLEX', file: 'test_flex.js', tier: 'core', shards: 3, wall: 900 },
   // the sandbag test: FAR 23 normal category limit + ultimate, on the rig.
   { id: 'LOAD', file: 'test_load.js', tier: 'core', wall: 190 },
+  // WS-122: every validated card's and archetype's wing tip, parked -> 1 g -> 2 g, static, against reality's band for
+  // its construction (braced / cantilever / sailplane), linear, and every strut foot held in three directions; the
+  // T-RUEX without its carry-through planted every run
+  { id: 'WINGFLEX', file: '_wingflex_check.js', tier: 'core', wall: 240 },
+  // WS-124: the wing's control rods ride the wing's flex - the page in node, the T-RUEX's wing at 2 g on the stand, the
+  // rod's horn end against its aileron's (a negative control without the binding)
+  { id: 'LINKFLEX', file: '_linkflex_check.js', tier: 'core', wall: 400 },
   // THE ENGINE BEARER (G179): every mount kind parked and settled — the
   // engine stays on its bearer, the bearer stops ringing, the wing root
   // stays put against the firewall. Negative control on the twin fixture.

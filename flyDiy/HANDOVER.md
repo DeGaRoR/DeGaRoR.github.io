@@ -298,6 +298,23 @@ the framework stays infinitesimally rigid throughout.
 Verdict: finiteness, determinism, and `doubling >= 1.80 everywhere`. Deflection
 bounds are still NOT asserted — they would be preferences until argued about.
 See STRUCTURAL REALISM.
+GATE WINGFLEX (WS-122, core, ~2 min, `tools/_wingflex_check.js`) is the one that ASSERTS a bend: every validated card
+and every archetype, static (no world, no aero): parked on its wheels, then the spar stations carrying 1 M g and 2 M g of
+lift (net zero, it floats), the outermost WF/WR against the cabin's S1/S2 rings along the body's up. Bands are
+reality's by construction, written before the fleet was measured: braced (strut / wires / interplane) 1 g - park
+<= 1.0 % of the semispan, cantilever <= 2.0 %, sailplane (role glider or AR >= 16) <= 6.0 %; |park - jig| <= half the
+band; linear, (2 g - park) / (1 g - park) in [1.6, 2.3]; and every lift-strut foot held in three directions (the
+smallest eigenvalue of sum(d d^T) of its non-strut members >= 0.10). Its selftest, every run: the T-RUEX with the
+WS-122 carry-through taken out is red on the band, the linearity and the lint. Why it exists: the T-RUEX
+(builds/cessna172r_2026-11-08.json, the A-post strut foot `bracing.strutFoot`) bent 93 cm parked -> 1 g with GATE
+GEN's rank test green (the strut fan closes the rank) - its feet were tied in the side wall only (two ties ALONG the
+longeron, one up the frame), so the strut's outboard pull had no member to go into. 61_gen_frame now ties both feet
+by a cross tube and a floor diagonal each (the 172's carry-through): 4.8 cm, linear. Full rank is not stiffness.
+GATE LINKFLEX (WS-124, core, the page in node, `tools/_linkflex_check.js`): the wing's control rods ride the wing's
+flex. app.js posed a link by its hinge only while its aileron took the flex added, so the rod hung at its jig place
+under a bent wing (the user's "small piece that does not move with the wing"). The rule is one function,
+50_model_codec `linkRidesWingFlex` (ail / flap / brk), read by app.js's linkRigs and GATE CLIP's flex pose
+(`_pose_headless.js`); CLIP also reds any part drawn on the wing that the flex pose leaves behind (DETACHED).
 GATE LOAD (appended after FLEX, ~16 s) is the SANDBAG TEST: FAR 23 normal
 category limit (+3.8 g) and ultimate (+5.7 g), bags over the wing strips,
 fuselage bolted to the rig, deflection from the unloaded jig shape, for all four

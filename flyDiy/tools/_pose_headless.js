@@ -205,6 +205,16 @@ function flexField(S) {
   return { inBox, dyAt, zR, semi, tipY, band: [zLo, zHi], yMin };
 }
 
+// WS-124: the page's link rule, one function for both (the core's 50_model_codec; a global in the page)
+let RIDES = null;
+function linkRides(surf) {
+  if (!RIDES) RIDES = (typeof linkRidesWingFlex === 'function') ? linkRidesWingFlex
+    : (typeof window !== 'undefined' && typeof window.linkRidesWingFlex === 'function') ? window.linkRidesWingFlex
+    : NODE ? require('./flight_core.js').linkRidesWingFlex : null;
+  if (typeof RIDES !== 'function') throw new Error('_pose_headless: linkRidesWingFlex is not in this core');
+  return RIDES(surf);
+}
+
 function poses(S, objects) {
   const W = S.W || {};
   const H = surfHinges(S, objects);
@@ -219,6 +229,10 @@ function poses(S, objects) {
   if (FX) list.push({ name: 'flex', label: 'wing flex (synthetic parabola, tip ' + (FX.tipY * 1000).toFixed(0) + ' mm, box |x| >= ' + FX.zR.toFixed(2) + ')',
     apply: o => {
       if (o.kind === 'prop' || o.kind === 'eng' || o.kind === 'cockpit') return null;
+      // WS-124: a control link rides the wing's flex ONLY by the page's own rule (50_model_codec linkRidesWingFlex,
+      // app.js linkRigs) - a tail run keeps its anchor. It was every in-box link here while the page flexed none, so
+      // this pose showed the aileron rods following a wing the flown one left them under
+      if (o.kind === 'link' && !linkRides(o.surf)) return null;
       let moved = false;
       const out = new Float64Array(o.base.length);
       if (o.kind === 'strut' && o.ud.strutMembers && o.ud.strutMembers.length) {
