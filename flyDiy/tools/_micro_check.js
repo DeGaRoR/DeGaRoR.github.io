@@ -54,7 +54,8 @@ const world = J => IN.islandWorld('jolene', { premises: JSON.stringify(J) });
                 w11: 0.4, w12: 0.4, w13: 0.4 };
   const recs = FIX.layers.runways.filter(r => r.micro).map(r => r.id + ':' + r.micro.chaos).sort().join(', ');
   world(FIX); const pub = [...SM.live.values()].flat().map(s => s.id).sort().join(', ');
-  const want = Object.keys(VET).sort().map(k => k + ':' + VET[k]).join(', ');
+  // (the pairs sorted as the record's are - 'w11:0.4' sorts before 'w1:0.6' as text, as w11 before w1 never does by id)
+  const want = Object.keys(VET).map(k => k + ':' + VET[k]).sort().join(', ');
   verdict(recs === want && pub === Object.keys(VET).sort().join(', '), `Jolene as shipped is bumpy at the user's marks (16 Nov) only: ${recs || 'none'} in the record (want ${want}), ${pub || 'none'} published; the mine strip and the rest flat`);
 }
 const FIX0 = JSON.parse(JSON.stringify(FIX)); for (const r of FIX0.layers.runways) delete r.micro;
