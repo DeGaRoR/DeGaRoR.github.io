@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 96ec4d82f0acd680
+// body-sha256: 0c84a860bba6c203
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -11694,6 +11694,36 @@ const RUNWAY_DEF = { name: 'strip', len: 480, wid: 24, surface: SURFACE.GRASS, l
 // the overlap and the profile warnings read the same strips); composition never filtered on it. The editor's width slider
 // starts at it (premises_ui.js)
 const STRIP_MIN_WID = 6;
+// THE STRIP'S BUMPS IN THE EDITOR (WS-133, the user 30 Nov: "I can't set the bumpiness through the editor, I should be able"): the
+// micro field (26b_strip_micro.js) had no row - DIRT-STRIP gave a new strip its bumps (premises_ui: chaos 0.4) and every later value
+// rode the ship manifest's fieldPatches. ONE setter for the inspector and GATE MICRO: `chaos` 0 takes the field away (absent = flat,
+// as HOME), above 0 keeps the strip's seed (its own from its id when it has none); a knob is written only on a bumpy strip and
+// overrides what chaos derives; 'reset' gives every knob back to chaos. The rows: [knob, label, min, max, step, unit] - the ranges
+// are STRIP_MICRO.resolve's clamps
+const MICRO_ROWS = [['crown', 'crown across (% at the edge)', 0, 5, 0.1, '%'], ['ruts', 'the vehicles\' ruts (cm)', 0, 25, 0.5, 'cm'],
+  ['rut', 'the aeroplanes\' lanes (cm)', 0, 20, 0.5, 'cm'], ['lumps', 'lumps 2-4 m (cm)', 0, 30, 0.5, 'cm'], ['swell', 'swell 12-25 m (cm)', 0, 60, 1, 'cm'],
+  ['holes', 'holes per 100 m', 0, 30, 0.5, ''], ['holeDepth', 'hole depth (cm)', 0, 25, 0.5, 'cm'], ['hazards', 'big bumps to avoid', 0, 4, 1, ''],
+  ['hazardSize', 'big bump height (cm)', 0, 50, 1, 'cm'], ['puddles', 'puddles (x the soil\'s water)', 0, 1, 0.05, ''], ['rocks', 'stones (chance a 1.2 m cell)', 0, 0.9, 0.01, ''],
+  ['seed', 'seed (another pattern)', 0, 996, 1, '']];
+const microSeed = id => [...String(id)].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 997, 7);
+const microOn = m => !!m && typeof m === 'object' && +m.chaos > 0;
+function microSet(e, k, v) {
+  if (!e) return e;
+  if (k === 'chaos') {
+    const c = Math.max(0, Math.min(1, +v || 0));
+    if (!(c > 0)) { delete e.micro; return e; }
+    e.micro = Object.assign({}, microOn(e.micro) || (e.micro && typeof e.micro === 'object') ? e.micro : {}, { chaos: +c.toFixed(2) });
+    if (!isFinite(+e.micro.seed) || e.micro.seed === null) e.micro.seed = microSeed(e.id);
+    return e;
+  }
+  if (!microOn(e.micro)) return e;
+  if (k === 'reset') { e.micro = { chaos: e.micro.chaos, seed: e.micro.seed }; return e; }
+  const row = MICRO_ROWS.find(q => q[0] === k); if (!row || !isFinite(+v)) return e;
+  e.micro = Object.assign({}, e.micro, { [k]: Math.max(row[2], Math.min(row[3], k === 'seed' || k === 'hazards' ? Math.round(+v) : +v)) });
+  return e;
+}
+// a strip's knobs as the field reads them (the record's where it says, chaos's elsewhere); null when flat
+const microKnobs = e => (microOn(e && e.micro) && typeof STRIP_MICRO !== 'undefined' ? STRIP_MICRO.resolve(e.micro) : null);
 const HANGAR_DIMS = { HW: 15, HD: 12.5, EAVE: 7.0 };   // hangar.js's own defaults; the player's sliders override them at the roll-out (playerShedDims)
 function runwayIsWater(r) { return +r.surface === SURFACE.WATER; }
 
@@ -14928,7 +14958,7 @@ const API = { SURFACE_WX_NAMES, surfaceName, PREMISES_V, LAYERS, STAND_PAD, stan
   fnv, hash32, mulberry32, seedOf, fbm, roadBuildKeys, roadBoxTouch, objScale, roadLoneSegs, roadPatchChunks, LONE_R, roadCutAtPoly,
   polyBBox, polyCentroid, polyArea, polyCCW, inPoly, sdPoly, distPtSeg, polySimple, ensureCCW, smf01, polysOverlap,
   polyRoad, roadDist, roadDistNear, roadCrossesPoly, segIdx, roadClearOf, BED_DEF, bedOf, graphMake, graphOfPattern, junctionIds, newJunctionId, roadInPoly, shoreDepth, sowPlots, planForest, pickFor, PICK_TAGS, RUNWAY_DEF, STRIP_MIN_WID, ALTIPORT, hangarSquare, wayFrom, waysVia, runwayProfile, profileIssues, profileCheck, runwayShoulder, runwayEnds, runwayBox, runwayAerodrome, siteFrame, placeSite, siteShelves, slotAt, polyDrop, bankFalloff, shelfCovers, cellTol, deltaAt, LINK_SOLVERS, solveLinks, roadFeel, roadLayW, roadGradeW, ROAD_SIDE_FLAT, lookFeelsAs,
-  makeModifier, SpatialIndex, DEF, migrate, normalise, envelope, unwrap, newId, findById, dropPlaces, restorePlaces, TOWN_OFF,
+  makeModifier, SpatialIndex, DEF, migrate, normalise, envelope, unwrap, newId, findById, dropPlaces, restorePlaces, TOWN_OFF, MICRO_ROWS, microSeed, microSet, microKnobs,
   AREA_PROPS, AREA_LAYERS, AREA_SLOT, AREA_SUFFIX, AREA_TERRAFORM, AREA_EXCLUDE, MARK_KINDS, MARK_DEF, rectPoly, rectOk, areaFoldable, foldAreas, areaEntries, expandAreas, areaOfEntry, areaMarks, areaLabel,
   STAGE_KITS, STAGE_FENCE, STAGE_RUNWAY_VARY, stageFrameKey, stageBand, stageValue, stageStands, stageVaryOf, stageKitObjects, stageKitPoly, stageView, stageRestore, stageIssues,
   frameOf, zoneWaterY: zoneWaterYOf, compose, composeSteps, issues, warnings, checks, bake, curvTol, collect, rasterCellIndex, rasterTileDecode, GRQ_A, GRQ_B };
