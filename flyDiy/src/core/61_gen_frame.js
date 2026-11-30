@@ -41,6 +41,11 @@ function genQuadArea(P, a, b, c, d) {
 function genOleoUsable(TO) {
   return !!TO && +TO.S >= 0.02 && +TO.sSt > 0 && +TO.sSt < +TO.S;
 }
+// WS-076: an oleo drawn too short to stroke (S under 2 cm: the crosshead's stop over the tyre leaves none) flies as a
+// RIGID strut on the drawn line - its drop and its cylinder real numbers, the stroke not
+function genOleoRigid(TO) {
+  return !!TO && !genOleoUsable(TO) && +TO.hd > 0 && isFinite(+TO.hd) && (TO.Lc == null || isFinite(+TO.Lc));
+}
 function genLattice(S, gearX, track, kScale, gross, gauge) {
   const M = GEN_MATERIALS[S.material];
   const GG = gauge || null;
@@ -3466,7 +3471,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
       twId[sd] = W_;
     }
     TW = twId[-1]; TW2 = twId[1];
-  } else if (S.gear.twOleo && genOleoUsable(S.gear.twOleo) && !SKID && S.gear.twX != null && S.gear.twY != null) {
+  } else if (S.gear.twOleo && (genOleoUsable(S.gear.twOleo) || genOleoRigid(S.gear.twOleo)) && !SKID && S.gear.twX != null && S.gear.twY != null) {
     // PC6-OLEO (15 Nov, the user: "we really need to build the actual [suspension] piece to it. That's essential, that's
     // its reason to be"): THE PC-6's TAILWHEEL, A TELESCOPIC OLEO. The cylinder (TOA its top, TOB its foot: on the
     // strut's line through the wheel's RELAXED place - the drawing is the strut fully extended, in flight) clamped to
@@ -3476,7 +3481,11 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     // orifice (62c gearOleoDesignTele, designed on the final masses below), across it the piston's bearing. The member
     // TW-TOB is the piston drawn (no force: kMul ~0 - the stroke is the solver's; it keeps the wheel in the airframe's
     // part). twX / twY: the relaxed axle; the static stroke settles it onto the drawn three-point attitude's ground
-    const TO = S.gear.twOleo;
+    // WS-076: a strut drawn with NO stroke (the Chinook STOL's: its drop too short for the crosshead over the tyre - S 0)
+    // is a RIGID strut on the same line: the piston a steel member (the gear class's), no oleo; the solver holds the wheel
+    // on the line (30_solver teleHold) - not the sprung leaf the WS-092 fix fell back to, which let the drawn slider wander
+    // off its cylinder
+    const TO = S.gear.twOleo, rigidTO = !genOleoUsable(TO);
     twX = S.gear.twX; twY = S.gear.twY;
     TW = N(twX, twY, 0, 'TW', twRN);
     const rk = (TO.rake || 0) * D, u = [-CORE_MATH.sin(rk), CORE_MATH.cos(rk), 0];   // up the strut (x aft: it leans forward)
@@ -3494,7 +3503,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     for (const q of [TPB, TPT, last.BL, last.BR]) B(OB, q, 'gear', false, 'inner', undefined, KC);
     for (const q of [TPT, TPB, last.TL, last.TR]) B(OA, q, 'gear', false, 'inner', undefined, KC);
     B(OA, OB, 'gear', false, 'leg', undefined, KC);                      // the cylinder
-    B(TW, OB, 'gear', false, 'leg', undefined, { kMul: 1e-9 });          // the piston (its force: the telescope pass)
+    B(TW, OB, 'gear', false, 'leg', undefined, rigidTO ? KC : { kMul: 1e-9 });   // the piston (its force: the telescope pass; rigid: steel)
     let SH = -1;
     if (TO.stab) {
       // the node ahead and low (the drawing's: twice the V's reach ahead, 0.62 of the static drop down), its tubes to the
@@ -3509,7 +3518,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     pt(TW, twKgK * R.wheelTwKg(S.gear.twR) + mFairTw + (TO.kgSlider || 0));   // the wheel, its fork, piston and V
     pt(OB, 0.6 * (TO.kgCyl || 0)); pt(OA, 0.4 * (TO.kgCyl || 0));
     if (SH >= 0) pt(SH, TO.kgStab || 0);
-    TWOLEO = { tw: TW, oa: OA, ob: OB, sh: SH, hd, S: TO.S, sSt: TO.sSt, dPiston: TO.dPiston,
+    TWOLEO = { tw: TW, oa: OA, ob: OB, sh: SH, hd, S: TO.S, sSt: TO.sSt, dPiston: TO.dPiston, ...(rigidTO ? { rigid: 1 } : {}),
                // PC6-BILL: the parts as billed (the drawing's, and the wheel's row here), for the fiche and the gates
                bill: (Array.isArray(TO.bill) ? TO.bill.slice() : []).concat([{ part: 'wheel and tyre', at: 'slider',
                  kg: Math.round(twKgK * R.wheelTwKg(S.gear.twR) * 1000) / 1000, usd: 500 }]) };
@@ -4758,7 +4767,8 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
   // piston; the bearing across the axis at 15 x the strut's static stiffness (~7 mm of give under a side load of the
   // static's order - as stiff as the bottom stop, which sets the substep: 60 x cost 40 % more substeps), damped at a
   // third of critical on the wheel's mass
-  if (TWOLEO) {
+  if (TWOLEO && TWOLEO.rigid) parts.twOleo = TWOLEO;   // (WS-076: a rigid strut - no oleo to design)
+  else if (TWOLEO) {
     let Mx = 0, Mt = 0;
     for (const nd of nodes) { Mx += nd.m * nd.p[0]; Mt += nd.m; }
     const xc = Mx / Math.max(1e-9, Mt), xm = 0.5 * (P[GAL][0] + P[GAR][0]), xt = P[TWOLEO.tw][0];

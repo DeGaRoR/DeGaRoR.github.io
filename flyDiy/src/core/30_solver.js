@@ -185,10 +185,13 @@ function makeSim(def, world) {
     ? def.parts.lever.sides.map(q => ({ a: q.u, b: q.h, O: q.O, s: 0, sd: 0, F: 0, sMax: 0, fMax: 0 })) : null;
   // PC6-OLEO: THE TELESCOPIC TAIL STRUT (61_gen_frame parts.twOleo): the wheel TW rides the line of the cylinder's two
   // anchors (TOA top, TOB foot) - along it the oleo's law (62c gearOleoF on the designed O; s = Lx less the wheel's
-  // drop below the foot, + compressed), across it the piston's bearing (kLat, cLat), each reaction on the two anchors
-  // by the lever rule (the force's line through the wheel: momentum and moment kept). null on every other build
-  const TELE = (def.parts && def.parts.twOleo && def.parts.twOleo.O)
-    ? Object.assign({ s: 0, sd: 0, F: 0, sMax: 0, fMax: 0, bottomed: 0 }, def.parts.twOleo) : null;
+  // drop below the foot, + compressed), across it HELD ON THE LINE (WS-076, teleHold: the wheel only strokes along the
+  // cylinder - "none of the assembly moves any right left or fore aft", the user 29 Nov; it was a lateral bearing spring
+  // kLat / cLat), the reaction on the two anchors by the lever rule (momentum kept). A strut drawn with no stroke (the
+  // Chinook STOL's: 61_gen_frame's twOleo.rigid, no O) is held on its line and its length by a steel member: the hold
+  // alone. null on every other build
+  const TELE = (def.parts && def.parts.twOleo && (def.parts.twOleo.O || def.parts.twOleo.rigid))
+    ? Object.assign({ s: 0, sd: 0, F: 0, sMax: 0, fMax: 0, bottomed: 0, off: 0, offMax: 0 }, def.parts.twOleo) : null;
   // THE TUBE (G294): RIGID CLUSTERS, shape-matched every substep. A group of
   // nodes (a twin boom's) is pulled onto the best-fit rigid transform of
   // its rest shape — Müller's shape matching: the mass-weighted centre,
@@ -3014,7 +3017,8 @@ function makeSim(def, world) {
     if (TELE !== null) {
       const T = TELE, w3 = T.tw * 3, a3 = T.oa * 3, b3 = T.ob * 3;
       let ux = p[a3] - p[b3], uy = p[a3 + 1] - p[b3 + 1], uz = p[a3 + 2] - p[b3 + 2];
-      const Lu = hyp3(ux, uy, uz) || 1e-9, sS = T.O.sSt || 0;
+      const Lu = hyp3(ux, uy, uz) || 1e-9, sS = T.O ? T.O.sSt || 0 : 0;
+      T.off = 0; T.offMax = 0;
       p[w3] += ux / Lu * sS; p[w3 + 1] += uy / Lu * sS; p[w3 + 2] += uz / Lu * sS;
       T.s = sS; T.sd = 0; T.F = 0; T.sMax = sS; T.fMax = 0; T.bottomed = 0;
     }
@@ -4010,7 +4014,7 @@ function makeSim(def, world) {
     return best;
   }
   const TWL = TWM ? { m: TWM, k: 0, trail: 0, Mf: 0, N: 0, E: TW_SCOTT.E,
-    st: [0, 0], ang: [0, 0], df: [0, 0], F: [0, 0], ff: [0, 0], fMax: [0, 0], rl: [0, 0] } : null;
+    st: [0, 0], ang: [0, 0], df: [0, 0], F: [0, 0], ff: [0, 0], fMax: [0, 0], rl: [0, 0], on: [0, 0] } : null;
   if (TWL) out.twState = [0, 0], out.twAng = [0, 0], out.twF = [0, 0], out.twFmax = TWL.fMax;
   // the law's sizes, from the static load (called by reset, once the masses are known)
   function twSize(Nst) {
@@ -4027,6 +4031,7 @@ function makeSim(def, world) {
   // the wheel's line this substep, as the angle off the body's line (the solver's steer convention: s = twSteer dr)
   function twLine(q, i3, hx, hz, s, Fn, cN, dt) {
     const S = TWL, vx = v[i3], vz = v[i3+2], V = hyp2(vx, vz);
+    S.on[q] = 1;
     let a = null, fwd = false;
     if (V > 0.03) {
       a = Math.atan2(hx * vz - hz * vx, hx * vx + hz * vz);           // the track off the body's line
@@ -4524,6 +4529,7 @@ function makeSim(def, world) {
   // PC6-OLEO: the telescope's pass - the strut's axis u up from the foot to the top anchor, the wheel's offset r from the
   // foot: its drop along -u (the stroke) and its offset across (the bearing)
   function telePass(dt) {
+    if (!TELE.O) return;                             // (a rigid strut: its member and the hold)
     const T = TELE, w3 = T.tw * 3, a3 = T.oa * 3, b3 = T.ob * 3;
     let ux = p[a3] - p[b3], uy = p[a3 + 1] - p[b3 + 1], uz = p[a3 + 2] - p[b3 + 2];
     const Lu = hyp3(ux, uy, uz) || 1e-9; ux /= Lu; uy /= Lu; uz /= Lu;
@@ -4531,23 +4537,44 @@ function makeSim(def, world) {
     const vx = v[w3] - v[b3], vy = v[w3 + 1] - v[b3 + 1], vz = v[w3 + 2] - v[b3 + 2], vu = vx * ux + vy * uy + vz * uz;
     const s = T.O.Lx + ru, sd = vu, mw = m[T.tw], mb = m[T.ob];
     const F = gearOleoF(T.O, s, sd, dt, mw * mb / (mw + mb));          // + pushes the wheel down the axis
-    // the bearing: the wheel's offset across the axis and its speed across it, pulled back to the line
-    const qx = rx - ru * ux, qy = ry - ru * uy, qz = rz - ru * uz, wx = vx - vu * ux, wy = vy - vu * uy, wz = vz - vu * uz;
-    const lx = -T.kLat * qx - T.cLat * wx, ly = -T.kLat * qy - T.cLat * wy, lz = -T.kLat * qz - T.cLat * wz;
-    const fx = -F * ux + lx, fy = -F * uy + ly, fz = -F * uz + lz;
-    f[w3] += fx; f[w3 + 1] += fy; f[w3 + 2] += fz;
-    // the reactions: the axial on the foot; the bearing's by the lever rule along the cylinder (tau: the wheel's place
-    // along TOB -> TOA, negative below the foot - a cantilever, the top anchor pulled the other way)
-    const tau = ru / Lu, kb = 1 - tau, ka = tau;
-    f[b3] += F * ux - kb * lx; f[b3 + 1] += F * uy - kb * ly; f[b3 + 2] += F * uz - kb * lz;
-    f[a3] += -ka * lx; f[a3 + 1] += -ka * ly; f[a3 + 2] += -ka * lz;
+    // (WS-076: across the axis nothing here - teleHold puts the wheel back on the line after the integration)
+    f[w3] -= F * ux; f[w3 + 1] -= F * uy; f[w3 + 2] -= F * uz;
+    f[b3] += F * ux; f[b3 + 1] += F * uy; f[b3 + 2] += F * uz;
     T.s = s; T.sd = sd; T.F = F;
     if (s > T.sMax) T.sMax = s;
     if (F > T.fMax) T.fMax = F;
   }
   // ...and its bottom stop, as the Wilga's: past S the wheel put back to S along the axis against the foot (mass-
   // weighted), its closing speed taken out - the load then goes into the cylinder's clamps
+  // WS-076: THE HOLD - the wheel on the cylinder's line, as a constraint after the integration (the bottom stop's way):
+  // its offset across the line, q, closed between the wheel and the line's point at the wheel's station (tau along
+  // TOB -> TOA, negative below the foot: a cantilever, the top anchor moved the other way) by their inverse masses -
+  // 1 / m_w against (1 - tau)^2 / m_b + tau^2 / m_a - so momentum is kept; the speed across likewise. Run twice: the
+  // anchors' move turns the line a little
+  function teleHold() {
+    const T = TELE, w3 = T.tw * 3, a3 = T.oa * 3, b3 = T.ob * 3, mw = m[T.tw], ma = m[T.oa], mb = m[T.ob];
+    for (let it = 0; it < 2; it++) {
+      let ux = p[a3] - p[b3], uy = p[a3 + 1] - p[b3 + 1], uz = p[a3 + 2] - p[b3 + 2];
+      const Lu = hyp3(ux, uy, uz) || 1e-9; ux /= Lu; uy /= Lu; uz /= Lu;
+      const rx = p[w3] - p[b3], ry = p[w3 + 1] - p[b3 + 1], rz = p[w3 + 2] - p[b3 + 2], ru = rx * ux + ry * uy + rz * uz;
+      const tau = ru / Lu, kb = 1 - tau, ka = tau, iw = 1 / mw, ic = kb * kb / mb + ka * ka / ma, sw = iw / (iw + ic), sc = 1 / (iw + ic);
+      const qx = rx - ru * ux, qy = ry - ru * uy, qz = rz - ru * uz;
+      if (it === 0) { const q = hyp3(qx, qy, qz); T.off = q; if (q > T.offMax) T.offMax = q; }
+      p[w3] -= qx * sw; p[w3 + 1] -= qy * sw; p[w3 + 2] -= qz * sw;
+      p[b3] += qx * sc * kb / mb; p[b3 + 1] += qy * sc * kb / mb; p[b3 + 2] += qz * sc * kb / mb;
+      p[a3] += qx * sc * ka / ma; p[a3 + 1] += qy * sc * ka / ma; p[a3 + 2] += qz * sc * ka / ma;
+      // the speed across the line: the wheel's against the line's point there ((1 - tau) v_b + tau v_a)
+      const cx = kb * v[b3] + ka * v[a3], cy = kb * v[b3 + 1] + ka * v[a3 + 1], cz = kb * v[b3 + 2] + ka * v[a3 + 2];
+      let wx = v[w3] - cx, wy = v[w3 + 1] - cy, wz = v[w3 + 2] - cz;
+      const wu = wx * ux + wy * uy + wz * uz; wx -= wu * ux; wy -= wu * uy; wz -= wu * uz;
+      v[w3] -= wx * sw; v[w3 + 1] -= wy * sw; v[w3 + 2] -= wz * sw;
+      v[b3] += wx * sc * kb / mb; v[b3 + 1] += wy * sc * kb / mb; v[b3 + 2] += wz * sc * kb / mb;
+      v[a3] += wx * sc * ka / ma; v[a3 + 1] += wy * sc * ka / ma; v[a3 + 2] += wz * sc * ka / ma;
+    }
+  }
   function teleStop() {
+    teleHold();                                      // (WS-076)
+    if (!TELE.O) return;
     const T = TELE, w3 = T.tw * 3, a3 = T.oa * 3, b3 = T.ob * 3;
     let ux = p[a3] - p[b3], uy = p[a3 + 1] - p[b3 + 1], uz = p[a3 + 2] - p[b3 + 2];
     const Lu = hyp3(ux, uy, uz) || 1e-9; ux /= Lu; uy /= Lu; uz /= Lu;
@@ -4618,6 +4645,12 @@ function makeSim(def, world) {
     }
     // ground: wheels roll, everything else scrapes. Terrain-aware.
     const gH = world ? world.terrainH : null;
+    // WS-076: the drawn fork of a tail wheel OFF the ground (twLine runs only on a contact) is its arm's, the springs'
+    // (a readout: out.twAng only - the drawing reads it in every state, app.js twDrawnAng)
+    if (TWL !== null) for (let q = 0; q < (TW2 >= 0 ? 2 : 1); q++) {
+      if (TWL.on[q] === 0 && TWL.st[q] === 0 && TWL.rl[q] === 0) out.twAng[q] = P_.twSteer * ctl.dr;
+      TWL.on[q] = 0;
+    }
     for (let i = 0; i < n; i++) {
       const i3 = i*3;
       let gy, tcE = 0, kE = -1;
@@ -5252,7 +5285,7 @@ function makeSim(def, world) {
            // (m/s), F (N), S (the stroke), sMax / fMax since the last oleoPeak(true) }
            oleo: () => (OLEO === null ? null : OLEO.map(Q => ({ s: Q.s, sd: Q.sd, F: Q.F, S: Q.O.S, sMax: Q.sMax, fMax: Q.fMax, bottomed: Q.bottomed || 0 }))),
            // PC6-OLEO: the telescopic tail strut's state (null without one): s, sd, F, S, sMax / fMax, bottomed
-           twOleo: () => (TELE === null ? null : { s: TELE.s, sd: TELE.sd, F: TELE.F, S: TELE.O.S, sSt: TELE.O.sSt, sMax: TELE.sMax, fMax: TELE.fMax, bottomed: TELE.bottomed }),
+           twOleo: () => (TELE === null ? null : { s: TELE.s, sd: TELE.sd, F: TELE.F, S: TELE.O ? TELE.O.S : 0, sSt: TELE.O ? TELE.O.sSt : 0, sMax: TELE.sMax, fMax: TELE.fMax, bottomed: TELE.bottomed, rigid: !TELE.O, off: TELE.off, offMax: TELE.offMax }),
            oleoPeak: clear => { if (OLEO !== null && clear) for (const Q of OLEO) { Q.sMax = Q.s; Q.fMax = Q.F; Q.bottomed = 0; } },
            gearPower: on => { if (GR !== null) GR.power = !!on; },
            gearEmergency: () => { if (GR !== null) { GR.emerg = true; ctl.gear = 1; } } };
