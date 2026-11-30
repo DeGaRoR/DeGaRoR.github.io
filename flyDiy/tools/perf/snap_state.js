@@ -12,5 +12,8 @@ JSON.stringify((() => {
   try { o.inGarage = !!document.body.classList.contains('inGarage') || !!(window.FLYDIY_LAB && FLYDIY_LAB.inGarage); } catch (e) {}
   try { const S = window.WORLD && WORLD.standCards; o.stand = S && S.stat ? S.stat() : null; } catch (e) {}
   try { o.ring = window.TREE_FILL && TREE_FILL.ringStat ? TREE_FILL.ringStat() : null; } catch (e) {}
+  try { o.farslots = window.FLYDIY_FARSLOTS ? Object.assign({}, FLYDIY_FARSLOTS) : null; } catch (e) {}
+  try { const gl = R.getContext(); o.glError = gl.getError(); } catch (e) {}
+  try { const W = window.WORLD, F = W && W.farLod; o.farlod = F && F.stats ? Object.assign({}, F.stats) : null; } catch (e) {}
   return o;
 })())
