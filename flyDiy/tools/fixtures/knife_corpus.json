@@ -1,10 +1,10 @@
 {
- "recordedAt": "2026-11-22T22:40:09.779Z",
- "head": "60115ff16",
+ "recordedAt": "2026-11-30T01:17:24.997Z",
+ "head": "ce878c683",
  "items": {
   "file:builds/archaeopteryx_2026-11-10.json": {
-   "nV": 29951,
-   "nF": 23316,
+   "nV": 30507,
+   "nF": 24084,
    "loops": [
     {
      "n": 110,
@@ -87,11 +87,11 @@
      ]
     }
    ],
-   "hash": "fe2315a468247335d1f0323a7a8bfb0949072d53"
+   "hash": "b35e109634e5e0efdca57b2c37c4b4d5c47700f8"
   },
   "file:builds/cessna172r_2026-11-08.json": {
-   "nV": 54652,
-   "nF": 31366,
+   "nV": 55142,
+   "nF": 32048,
    "loops": [
     {
      "n": 56,
@@ -154,11 +154,11 @@
      ]
     }
    ],
-   "hash": "65b1001b6b349496b344972ce7f2977434a71d99"
+   "hash": "116c9eb7f6fa6396ce37e6b41a4b9b4c6b571635"
   },
   "file:builds/client_cub_floats_2026-11-13.json": {
-   "nV": 21054,
-   "nF": 16874,
+   "nV": 21194,
+   "nF": 17054,
    "loops": [
     {
      "n": 70,
@@ -181,11 +181,11 @@
      ]
     }
    ],
-   "hash": "af7f0612d89ce80388676237facba85f4c0eecc9"
+   "hash": "039f8860826a65c4b1c95717021d737732f73b56"
   },
   "file:builds/client_cub_upgraded_2026-11-13.json": {
-   "nV": 21054,
-   "nF": 16874,
+   "nV": 21194,
+   "nF": 17054,
    "loops": [
     {
      "n": 70,
@@ -208,11 +208,11 @@
      ]
     }
    ],
-   "hash": "af7f0612d89ce80388676237facba85f4c0eecc9"
+   "hash": "039f8860826a65c4b1c95717021d737732f73b56"
   },
   "file:builds/cub_2026-09-20.json": {
-   "nV": 21054,
-   "nF": 16874,
+   "nV": 21194,
+   "nF": 17054,
    "loops": [
     {
      "n": 70,
@@ -235,11 +235,11 @@
      ]
     }
    ],
-   "hash": "af7f0612d89ce80388676237facba85f4c0eecc9"
+   "hash": "039f8860826a65c4b1c95717021d737732f73b56"
   },
   "file:builds/cub_2026-09-20_corrected.json": {
-   "nV": 21054,
-   "nF": 16874,
+   "nV": 21194,
+   "nF": 17054,
    "loops": [
     {
      "n": 70,
@@ -262,11 +262,11 @@
      ]
     }
    ],
-   "hash": "af7f0612d89ce80388676237facba85f4c0eecc9"
+   "hash": "039f8860826a65c4b1c95717021d737732f73b56"
   },
   "file:tools/fixtures/test_copies/c172r_wipline2350_landprop_2026-10-20.json": {
-   "nV": 54842,
-   "nF": 29512,
+   "nV": 55092,
+   "nF": 29840,
    "loops": [
     {
      "n": 68,
@@ -309,11 +309,11 @@
      ]
     }
    ],
-   "hash": "2035f4a12cd2531d344050bbb30bd21546285ddf"
+   "hash": "2b168558c7ffc9da0cd816f43ec261ba400fade1"
   },
   "file:tools/fixtures/test_copies/c172r_wipline2350_stcprop_2026-10-20.json": {
-   "nV": 54842,
-   "nF": 29512,
+   "nV": 55092,
+   "nF": 29840,
    "loops": [
     {
      "n": 68,
@@ -356,11 +356,11 @@
      ]
     }
    ],
-   "hash": "2035f4a12cd2531d344050bbb30bd21546285ddf"
+   "hash": "2b168558c7ffc9da0cd816f43ec261ba400fade1"
   },
   "file:tools/fixtures/test_copies/cessna172_2026-09-20_corrected.json": {
-   "nV": 55010,
-   "nF": 29724,
+   "nV": 55252,
+   "nF": 30036,
    "loops": [
     {
      "n": 64,
@@ -403,11 +403,11 @@
      ]
     }
    ],
-   "hash": "3f1c740a1da6d152f8b5058ba811e11a376d6311"
+   "hash": "2fd1fdd7fcea785504a5ca80a1f1dfded17e202f"
   },
   "file:tools/fixtures/test_copies/cessnaMetal (1).json": {
-   "nV": 55162,
-   "nF": 29780,
+   "nV": 55404,
+   "nF": 30092,
    "loops": [
     {
      "n": 64,
@@ -450,11 +450,11 @@
      ]
     }
    ],
-   "hash": "3bcfabe81cb37e865b9f265dc988aa2d5c21e84b"
+   "hash": "12bd9bf0d2712794694a69ea0a935a61e7cee95e"
   },
   "file:tools/fixtures/test_copies/cessnaMetal_pod_2026-10-22.json": {
-   "nV": 55162,
-   "nF": 29780,
+   "nV": 55404,
+   "nF": 30092,
    "loops": [
     {
      "n": 64,
@@ -497,11 +497,11 @@
      ]
     }
    ],
-   "hash": "3bcfabe81cb37e865b9f265dc988aa2d5c21e84b"
+   "hash": "12bd9bf0d2712794694a69ea0a935a61e7cee95e"
   },
   "file:tools/fixtures/test_copies/cub_quadwin_2026-10.json": {
-   "nV": 21054,
-   "nF": 16874,
+   "nV": 21194,
+   "nF": 17054,
    "loops": [
     {
      "n": 70,
@@ -524,11 +524,11 @@
      ]
     }
    ],
-   "hash": "af7f0612d89ce80388676237facba85f4c0eecc9"
+   "hash": "039f8860826a65c4b1c95717021d737732f73b56"
   },
   "file:tools/fixtures/test_copies/dc3_2026-10.json": {
-   "nV": 75523,
-   "nF": 39092,
+   "nV": 75793,
+   "nF": 39460,
    "loops": [
     {
      "n": 66,
@@ -571,11 +571,11 @@
      ]
     }
    ],
-   "hash": "5a589eee21a6e07957a765c8141a0c00104fd631"
+   "hash": "25028bebcf8ba5b43f776c643c2fb7f6fa35b948"
   },
   "file:tools/fixtures/test_copies/dc3_study_2026-10-23.json": {
-   "nV": 52363,
-   "nF": 31038,
+   "nV": 52543,
+   "nF": 31262,
    "loops": [
     {
      "n": 52,
@@ -638,11 +638,11 @@
      ]
     }
    ],
-   "hash": "ff4de8583b81aa13acb4e92ba8773f5b741f2613"
+   "hash": "8a52ebe0f2698dfe8f28d542e33c2abee1af2896"
   },
   "file:tools/fixtures/test_copies/dc3_study_fullsize_2026-10-23.json": {
-   "nV": 68857,
-   "nF": 34474,
+   "nV": 68965,
+   "nF": 34610,
    "loops": [
     {
      "n": 54,
@@ -685,11 +685,11 @@
      ]
     }
    ],
-   "hash": "d4eba0ed80458b041502cb470be1df82fb95a986"
+   "hash": "edd522115a727ecd12ba52b045fc48b214aaf8b0"
   },
   "file:tools/fixtures/test_copies/flydiy-build (3).json": {
-   "nV": 13654,
-   "nF": 11406,
+   "nV": 13892,
+   "nF": 11692,
    "loops": [
     {
      "n": 119,
@@ -712,7 +712,7 @@
      ]
     }
    ],
-   "hash": "02ee46f78e1750a73501b7f1694533fee17dc11d"
+   "hash": "0d196dbadb2b79389187dda18430578d4b99aba5"
   },
   "file:tools/fixtures/test_copies/mosquito.json": {
    "nV": 17205,
@@ -739,8 +739,8 @@
    "hash": "f22d35dfec206bd4f770c216db62676e9ecc2d7a"
   },
   "file:tools/fixtures/test_copies/Twin_busher_floats_3.json": {
-   "nV": 27792,
-   "nF": 16086,
+   "nV": 27974,
+   "nF": 16278,
    "loops": [
     {
      "n": 70,
@@ -763,11 +763,11 @@
      ]
     }
    ],
-   "hash": "48faea53ff738140a8bc789d7844671ced72ebc1"
+   "hash": "a84140dab25c2349fbf472d8d1d9b969cc65abfd"
   },
   "preset:cessna 172": {
-   "nV": 54842,
-   "nF": 29512,
+   "nV": 55092,
+   "nF": 29840,
    "loops": [
     {
      "n": 68,
@@ -810,7 +810,7 @@
      ]
     }
    ],
-   "hash": "2035f4a12cd2531d344050bbb30bd21546285ddf"
+   "hash": "2b168558c7ffc9da0cd816f43ec261ba400fade1"
   }
  }
 }
