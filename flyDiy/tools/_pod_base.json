@@ -8,8 +8,8 @@
   "sh": "7fc5c51e:10185"
  },
  "c172": {
-  "def": "e394635c:176028",
-  "sh": "fdd5799d:10243"
+  "def": "7ec9ee34:176650",
+  "sh": "5abc0ce7:10243"
  },
  "floats": {
   "def": "c3cf46f1:181090",
@@ -20,8 +20,8 @@
   "sh": "cd3194bc:9944"
  },
  "metal": {
-  "def": "e394635c:176028",
-  "sh": "fdd5799d:10243"
+  "def": "7ec9ee34:176650",
+  "sh": "5abc0ce7:10243"
  },
- "note": " RE-ANCHORED 29 Nov (A0, train L40R): WS-065 LAZAIR-THRUST - a rod boom's thrust and wash run along its drawn shaft (params.thrAxis), so the rod-boom witnesses (the v7 ultralight, the Super Petrel copy, the twin floatplane) fly new steps by design; non-rod witnesses unchanged to the bit."
+ "note": " RE-ANCHORED 29 Nov (A0, train L40R): WS-065 LAZAIR-THRUST - a rod boom's thrust and wash run along its drawn shaft (params.thrAxis), so the rod-boom witnesses (the v7 ultralight, the Super Petrel copy, the twin floatplane) fly new steps by design; non-rod witnesses unchanged to the bit. RE-ANCHORED 30 Nov (WS-122, claude/ws122-wing-flex): the T-RUEX (builds/cessna172r_2026-11-08.json, keys c172 and metal) builds three more members - its A-post strut feet braced across the floor (a cross tube and a floor diagonal each, no mass) - def e394635c:176028 -> 7ec9ee34:176650, shakedown sheet fdd5799d -> 5abc0ce7 (same length); every other witness unchanged to the bit."
 }
