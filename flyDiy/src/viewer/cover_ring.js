@@ -183,7 +183,7 @@ var COVER_RING = (() => {
   // size fade's reference length (LOOK-1: never the reed's 0.3 - an 8 cm card would fade at the eye)
   const LAWN_ON = true;   // ON (GRASS-CARDS 17 Nov, the user: "d is best looking" - the top rung D; the GRAPHICS row 'mown grass' picks the rung per preset; ?lawn=0 the A/B)
   const LAWN_DEF = { cell: 4, block: 8, reach: 20, near: 6, taper: 1, aglFull: 20, aglOff: 70, aglPre: 110, budgetMs: 2, preBudgetMs: 1, maxCells: 600,
-    dens: 300, cutH: 0.10, cutSigma: 0.2, tallH: 0.4, tallSigma: 0.3,   /* tallH 0.4: grass-edge's tall band (the user: 'taller grass on the strip side') */ stripH: 0.06, stripSigma: 0.15, lean: 1, hRef: 0.08, sizeFade: 1, sizeMax: 1.5,
+    dens: 300, cutH: 0.10, cutSigma: 0.2, tallH: 0.4, tallSigma: 0.3,   /* tallH 0.4: grass-edge's tall band (the user: 'taller grass on the strip side') */ stripH: 0.06, stripSigma: 0.15, stripDens: 0, lean: 1, hRef: 0.08, sizeFade: 1, sizeMax: 1.5,
     colour: 1, match: 1, vary: 0.06, tier: 1, trunc: 1, minCut: 0.05, lawnWet: 0.3, tallCards: 0, green: 0, texGrass: 0, weeds: 0, root: 0 };   // lawnWet: a square's ground over the drawn water it needs (m)
   const LAWN_SPECIES = ['grass_plates'];
   const LAWN_BUF = { cap: 0, xs: [], col: [], rand: [] };   // buildLawn's scratch (emitField copies out of it)
@@ -322,7 +322,7 @@ var COVER_RING = (() => {
           lakeMargin: 0.03,      // G2572: how far ABOVE a lake's water the ground must stand for a tuft (m; render_world okAt; the sea keeps 0.3)
           tufts: 70, cards: 3, variants: 2, block: 2, sizeFade: 1, sizeMax: 1, hRef: 0.3, blotch: 0.05, clumpM: 4, clumpAmp: 0.3, hK: 1, sigmaK: 1, tier: 1, trunc: 1, minAlb: 0.06,
           colour: 1, match: 1, vary: 0.05, cutH: 0.08, cutSigma: 0.1, cutDens: 1.2, tallH: 0.4, tallSigma: 0.3, minH: 0.3,   // tallH: the cut beside a soft strip (GRASS TO THE EDGE, the user: "taller grass on the strip side"); minH: THE SHORTEST GRASS - a floor on every mown height (the user, 16 Nov eve: "no grass should be smaller than 30 cm I think, even mown"; 0 = as before); a grass strip's running surface (stripH) is the runway's, not floored
-          stripH: 0.07, stripDens: 1,
+          stripH: 0.07, stripDens: 0,   // WS-119 (the user 30 Nov: "the very short grass on the central part of the grass runway does not look good, you may remove it"): 0 = none on a grass strip's running surface (1 = before); the lawn's stripDens likewise
           green: 1, greenDens: 0.8, greenLo: 1.05, greenSpan: 0.3,   // GRASS ON GREEN (15 Nov): green 0 = today's (the A/B)
           feather: 0,
           cutFloor: 0,
@@ -344,7 +344,7 @@ var COVER_RING = (() => {
     // string each, and split every live cell's key back into numbers to test its reach
     const cellKey = (cx, cz) => (cx + 32768) * 65536 + (cz + 32768);
     const protos = new Map();           // species key -> [{ key, w, parts:[{geo, mat}], h, kind }]
-    const STAT = { built: 0, lastMs: 0, maxMs: 0, live: 0, queued: 0, instances: 0, agl: 0, mixAt: null, by: {}, scarSkip: 0, floorSkip: 0 };
+    const STAT = { built: 0, lastMs: 0, maxMs: 0, live: 0, queued: 0, instances: 0, agl: 0, mixAt: null, by: {}, scarSkip: 0, floorSkip: 0, outSkip: 0 };
     const ALP = { cells: 0, worstMs: 0, sets: 0, ops: 0, hits: 0, logged: '', t: 0 };   // the alpine rocks' counter (PERF-LEAD's line)
     let flowerTex = new Map();
     const root = new THREE.Group(); root.name = LAWN ? 'coverRingLawn' : 'coverRing'; scene.add(root);   // (water.js skips /^coverRing/: both)
@@ -354,6 +354,11 @@ var COVER_RING = (() => {
     // (the field plants FIELD_SPECIES alone; the first ring every cover kind but what the field holds while it is on - ctx.owned)
     const SHAPES = ['carpet', 'cluster', 'crown', 'float'];   // the shaped cards' shapes (shapedCards below; 'float': one flat quad on the water, the lily pads - 17 Nov)
     const shapedOf = c => !!(c.maps && c.place && SHAPES.includes(c.place.shape));
+    // WS-117 (the user 29 Nov: the ferns, the lake borders and the new bushes "do not get effectively excluded from polygons with
+    // vegetation exclusion"): what a 'no trees' polygon keeps out besides the trees - the shrubs, the shaped bushes' cards (not
+    // the floating lily) and a cover mesh that is no grass (the fern, reed_marsh). The grass and the flowers stay (A0's default
+    // until the user says). ctx.vegOut(x, z) is the polygon test, asked in push() after the draws (the cell's stream unchanged)
+    const outOf = c => c.kind === 'shrub' || (shapedOf(c) && c.place.shape !== 'float') || (c.kind === 'cover' && !(c.maps && c.maps.length) && !/^grass/.test(c.name));
     // ?alpshrubs=0 (MOUNTAIN-VEG): the shaped species left out - the A/B of their cost (the subalpine mix plants the rest as before)
     let SHAPED_ON = true; try { const m = /[?&]alpshrubs=([01])/.exec(location.search); if (m) SHAPED_ON = m[1] === '1'; } catch (e) {}
     const speciesOf = () => (pack ? pack.collections : []).filter(c => ROCKS ? c.kind === 'rock' : LAWN ? LAWN_SPECIES.includes(c.name) : FIELD ? FIELD_SPECIES.includes(c.name)
@@ -430,13 +435,18 @@ var COVER_RING = (() => {
         const h = W / 2, y = 0.05; G.pos.push(-h, y, -h, h, y, -h, h, y, h, -h, y, h);
         G.uv.push(0, 0, 1, 0, 1, 1, 0, 1); G.idx.push(0, 2, 1, 0, 3, 2);
       } else if (shape === 'cluster' || shape === 'crown') {
-        cardInto(G, { cx: 0, cz: 0, yaw: r() * Math.PI, w: W * 0.8, h: 1, y0: -0.04, rows: 2, bend: B * 0.5 });
+        // WS-118 (the user 30 Nov, the red bushes at the Fishing Village Strip: "a lot of harsh cuts ... like the original texture has been cut
+        // straight to be projected onto its sprite ... Only sprites with the full texture are allowed"): the side and top cards drew a CROP of
+        // the picture (u 0.6 of it, v from 0.75, the top's middle 0.6 x 0.6) - a straight edge through the foliage, the dark inner leaves cut
+        // square. Every card now draws the WHOLE picture at its own proportions (w = W x h: W the picture's width at height 1), its margins
+        // clear (GATE COVER 16 holds every shaped card's rectangle edge transparent)
+        cardInto(G, { cx: 0, cz: 0, yaw: r() * Math.PI, w: W, h: 1, y0: -0.04, rows: 2, bend: B * 0.5 });
         for (let k = 0; k < 5; k++) {
-          const a = k * 2 * Math.PI / 5 + r() * 0.4, u0 = [0, 0.2, 0.4, 0.1, 0.3][k];
-          cardInto(G, { cx: Math.cos(a) * 0.2 * W, cz: Math.sin(a) * 0.2 * W, yaw: a + Math.PI / 2, w: W * 0.6, h: 0.7 + r() * 0.2, y0: -0.04, rows: 2, lean: L + 0.1, bend: B, u0, u1: u0 + 0.6, v0: 0, v1: 0.75 + r() * 0.25 });
+          const a = k * 2 * Math.PI / 5 + r() * 0.4, h = 0.7 + r() * 0.2;
+          cardInto(G, { cx: Math.cos(a) * 0.2 * W, cz: Math.sin(a) * 0.2 * W, yaw: a + Math.PI / 2, w: W * h, h, y0: -0.04, rows: 2, lean: L + 0.1, bend: B });
         }
         if (shape === 'crown') for (let k = 0; k < 3; k++) { const a = k * 2 * Math.PI / 3 + 0.5 + r() * 0.3;
-          cardInto(G, { cx: Math.cos(a) * 0.08 * W, cz: Math.sin(a) * 0.08 * W, yaw: a + Math.PI / 2, w: W * 0.55, h: 0.5, y0: 0.38, rows: 2, lean: 1.1, bend: 0.2, u0: 0.2, u1: 0.8, v0: 0.4, v1: 1 }); }
+          cardInto(G, { cx: Math.cos(a) * 0.08 * W, cz: Math.sin(a) * 0.08 * W, yaw: a + Math.PI / 2, w: W * 0.5, h: 0.5, y0: 0.38, rows: 2, lean: 1.1, bend: 0.2 }); }
       } else {   // 'carpet': 4 cards tilted past 45 degrees in a rosette (seen from above) and 2 upright ones (its volume)
         const tl = (pl.tilt === undefined ? CARD_DEF.tilt : +pl.tilt) * Math.PI / 180, up = pl.upright === undefined ? CARD_DEF.upright : +pl.upright;
         for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + r() * 0.5;
@@ -573,6 +583,7 @@ var COVER_RING = (() => {
           T.forEach((t, i) => P.push({ key: c.name + '|tuft' + i, w: 1 / T.length, kind: 'cover', h: t.top, h0: t.top, parts: [{ geo: t.geo, mat }], size: 1, r0: 1, tris: t.tris }));
         }
       }
+      for (const q of P) { q.out = outOf(c); q.sp = c.name; }   // WS-117: kept out by a 'no trees' polygon (push); its species (who)
       if (P.length) protos.set(c.name, P);   // G908: an empty set is not kept - its bins may come later (a grown tree catalogue)
       P.species = c.name;
       for (const p of P) p.all = P;   // a prototype knows its species' set (the batches are sized from it)
@@ -1153,6 +1164,7 @@ var COVER_RING = (() => {
           if (!ok || kind === 1 || kind === 3) continue;
           const surf = fk >= 0 ? F.surf[fk] : G.surf[gk], tl = fk >= 0 ? (F.tall ? F.tall[fk] : 0) : (G.tall ? G.tall[gk] : 0);
           if (tl > 0 && hq(kq, 6) * I32 >= 1 - tl * (1 - S.tallCards)) continue;   // the tall band: the field's tufts (tallCards 0), or cards
+          if (surf && hq(kq, 7) * I32 >= S.stripDens) continue;   // WS-119: a grass strip's running surface keeps stripDens of its cards (0: none - the user's call; 1: before)
           const hn = hq(kq, 4), r1 = mmax(1e-5, ((hn >>> 16) + 0.5) * I16), r2 = (hn & 0xffff) * I16;
           let nz = msqrt(-2 * mlog(r1)) * mcos(6.2831853 * r2); nz = mmax(-2.5, mmin(2.5, nz));
           const h = surf ? S.stripH * mexp(S.stripSigma * nz)
@@ -1277,7 +1289,7 @@ var COVER_RING = (() => {
       const items = new Map();   // proto -> { pos: [], col: [] | null }
       // the instance record: x y z s yaw tx tz - tx/tz the ground's slope under a rock that `tilt`s to it (0 0 = upright)
       // (G2358: none where a crash scarred the ground - after the draws, so the cell's stream is the same either way)
-      const push = (p, x, y, z, s, yaw, col, tx, tz) => { if (SCR.n && scarCut(p.kind, x, z)) { STAT.scarSkip++; return; } if (ctx.floorAt && ctx.floorAt(x, z)) { STAT.floorSkip++; return; } let it = items.get(p); if (!it) { it = { p, xs: [], col: col ? [] : null }; items.set(p, it); } it.xs.push(x, y, z, s, yaw, tx || 0, tz || 0); if (col) it.col.push(col[0], col[1], col[2]); };
+      const push = (p, x, y, z, s, yaw, col, tx, tz) => { if (SCR.n && scarCut(p.kind, x, z)) { STAT.scarSkip++; return; } if (ctx.floorAt && ctx.floorAt(x, z)) { STAT.floorSkip++; return; } if (p.out && ctx.vegOut && ctx.vegOut(x, z)) { STAT.outSkip++; return; } let it = items.get(p); if (!it) { it = { p, xs: [], col: col ? [] : null }; items.set(p, it); } it.xs.push(x, y, z, s, yaw, tx || 0, tz || 0); if (col) it.col.push(col[0], col[1], col[2]); };
       // THE LAWN (a plot's, kind 1): the dry tuft short and dense - the height from the plot's rule (0.10-0.15 m),
       // LAWN_D tufts a m2 x the rule's density factor - on the lawn nodes alone, the biome's rows skip them
       if (G.lawn > 0 && !ROCKS) {
@@ -1443,6 +1455,8 @@ var COVER_RING = (() => {
       if (cell.hits.length && world.treeHits) { cell.hitKey = 'alprocks:' + cellKey(cx, cz); world.treeHits.set(cell.hitKey, cell.hits); ALP.sets++; ALP.ops++; ALP.hits += cell.hits.length / 5; }   // (one op to the sim worker, sim_link)
       if (!ROCKS && ctx.edgeD && BIO.edgeOn) edgeBand(G, x0, z0, C, push, cell);   // FOREST-EDGE: the bushes and weeds on the open side of an edge
       if (!ROCKS && ctx.lakeSD && ctx.waterY && S.water !== false) waterBand(G, x0, z0, C, push, cell);   // THE WATER PLANTS: the lily pads on the shallow lake
+      // WS-117 (the gates' read): every plant of the cell by its species and its root, while who(true) is on - off, nothing kept
+      if (WHO.on) { cell.who = []; for (const it of items.values()) { const nm = it.p.sp || String(it.p.key || '?').split('|')[0]; for (let i = 0; i < it.xs.length; i += 7) cell.who.push(nm, it.xs[i], it.xs[i + 1], it.xs[i + 2]); } }
       // the meshes: one InstancedMesh per prototype part
       const T = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), SC = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
       let yLo = Infinity, yHi = -Infinity; for (const it of items.values()) for (let i = 1; i < it.xs.length; i += 7) { if (it.xs[i] < yLo) yLo = it.xs[i]; if (it.xs[i] > yHi) yHi = it.xs[i]; }
@@ -1615,6 +1629,7 @@ var COVER_RING = (() => {
     // budget) and the batched ones are deleted; a cell planted later skips them (push above). No shader, no uniform, no
     // program key moves: the fade's program draws fewer instances. `scar(null)` lets it go: the cells it touched are
     // dropped and plant again whole (the planting is hashed on the cell: the same cover as before the crash).
+    const WHO = { on: false };   // WS-117: who(true) keeps each cell's plants by species and root (the gates' census; off in the game)
     const SCR = { n: 0, prims: [], boxF: null, boxS: null, bx: null };   // (bx: each primitive's box - scarBoxes, G2382)
     const inBox = (b, x, z) => !!b && x >= b[0] && x <= b[2] && z >= b[1] && z <= b[3];
     // (scarIn is the core's, 34_scar.js: the one footprint the page and the gate test)
@@ -1835,7 +1850,7 @@ var COVER_RING = (() => {
         if (FIELD && (S.cards !== was.cards || S.variants !== was.variants)) protos.clear();   // the tufts are cut again
         if (FIELD && S.block !== was.block) { const nb = Math.max(1, S.block | 0); S.block = was.block; api.replant(); B = S.block = nb; }   // the old blocks emptied under the old grain, then the new one
         // what the planting reads (a replant); the fade's dials (near, reach, taper, AGL, the size fade's strength) are live
-        const PLANT = LAWN ? ['cell', 'dens', 'cutH', 'cutSigma', 'tallH', 'tallSigma', 'stripH', 'stripSigma', 'lean', 'hRef', 'sizeMax', 'colour', 'match', 'vary', 'tier', 'trunc', 'minCut', 'lawnWet', 'tallCards', 'lakeMargin']
+        const PLANT = LAWN ? ['cell', 'dens', 'cutH', 'cutSigma', 'tallH', 'tallSigma', 'stripH', 'stripSigma', 'stripDens', 'lean', 'hRef', 'sizeMax', 'colour', 'match', 'vary', 'tier', 'trunc', 'minCut', 'lawnWet', 'tallCards', 'lakeMargin']
                     : FIELD ? ['cell', 'cards', 'variants', 'tufts', 'sizeMax', 'lakeMargin', 'hK', 'sigmaK', 'blotch', 'clumpM', 'clumpAmp', 'tier', 'hRef', 'colour', 'match', 'vary', 'cutH', 'tallH', 'tallSigma', 'minH', 'cutSigma', 'cutDens', 'stripH', 'stripDens', 'trunc', 'weeds', 'weedsH', 'weedsD', 'green', 'greenDens', 'greenLo', 'greenSpan', 'feather', 'cutFloor', 'texGrass', 'minAlb']
                             : ['cell', 'density', 'shrubs', 'rocks', 'batch', 'castMinH', 'castMinDebris', 'castMinShrub', 'trunc', 'rockSplit'];   // (rockSplit: the rocks' own ring's split, 17 Nov)
         if (PLANT.some(k => S[k] !== was[k])) api.replant(); return api.get(); },
@@ -1864,6 +1879,8 @@ var COVER_RING = (() => {
       // is an instance of that kind cut there (the gate's read)
       scar: prims => scarApply(prims), scarNow: () => SCR.prims, scarCut: (kind, x, z) => SCR.n > 0 && scarCut(kind, x, z),
       // every live instance by kind, with its position (the gate's census: [kind, x, z, ...]) - the batched ones read back
+      // WS-117: who(true) replants keeping each plant's species and root; who() -> [name, x, y, z, ...] over the live cells
+      who: on => { if (on !== undefined && !!on !== WHO.on) { WHO.on = !!on; api.replant(); } const out = []; if (WHO.on) for (const cell of cells.values()) if (cell.who) for (const v of cell.who) out.push(v); return out; },
       census: () => { const out = []; for (const cell of cells.values()) {
         const seen = new Set(); for (const d of cell.parts.values()) { if (seen.has(d.mats)) continue; seen.add(d.mats); for (let i = 0; i < d.n; i++) out.push(d.kind, d.mats[i * 16 + 12], d.mats[i * 16 + 14]); }
         for (let k = 0; k < cell.inst.length; k += 2) { cell.inst[k].getMatrixAt(cell.inst[k + 1], GM); out.push(cell.inst[k].userData.coverKind, GM.elements[12], GM.elements[14]); } }

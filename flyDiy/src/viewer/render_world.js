@@ -5653,7 +5653,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // FOREST-EDGE (the user 16 Nov; 28c_biomes KNOBS edge*): the signed distance to the forest's edge over the trees' own ground
     // (FOREST_FLOOR, no strip) - a tree inside it stands at the interior's canopy x the size ramp (walkRows). ?forestedge=0 = before
     const EDGE_CAN = 1000;   // a fill record's canopy over this is an edge tree's own (EDGE_CAN + canopy x its size): the build sizes it under the island's floor
-    const edgeD = (BIO && BIO.edgeField && islRule && ISLC) ? BIO.edgeField((x, z) => world.treeGround(x, z) === world.SURFACE.FOREST_FLOOR && !world.treeAeroBlocked(x, z)) : null;
+    const edgeD = (BIO && BIO.edgeField && islRule && ISLC) ? BIO.edgeField((x, z) => world.treeGround(x, z) === world.SURFACE.FOREST_FLOOR && !world.treeAeroBlocked(x, z) && !premTreeEx(x, z)) : null;
+    // (WS-117, the user 29 Nov: the new bushes and weeds kept to the forest's edge as it was - the field read the strips' clearances
+    //  but never the 'no trees' polygons, and kept its tiles past an edit: now the polygons too, and TREE_FILL.replantBox / vegChanged clear it)
     if (edgeD) { try { if (/[?&]forestedge=0/.test(location.search)) BIO.edgeOn = false; } catch (e) {} }
     const biomeAt = (x, z, r) => BIO.mixHere(codeAt(x, z, r), x, z);
     // 18 LAKESHORE's MASK (G3430, BIOMES.SHORE): the land within shoreReach m of a drawn lake's line - drawnLakeSD, the
@@ -6679,7 +6681,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             const sl = Math.hypot(world.terrainH(x + d, z) - world.terrainH(x - d, z), world.terrainH(x, z + d) - world.terrainH(x, z - d)) / (2 * d);
             return SPA.meanAt(x, z, code, Math.atan(sl) * 180 / Math.PI); };
           coverRing = COVER_RING.make(THREE, { scene, world, camera, treeBuild, treeList, LEAF: TREE_LEAF, BIO,
-            GF: GF0, biomeAt, codeAt, okAt, poolAt, coverAt, floorAt, edgeD, rockExpoAt: (x, z) => rockExpoAt(x, z), lakeSD: (x, z) => drawnLakeSD(x, z), waterY: (x, z) => waterDrawY(x, z), owned: name => !!(grassField && grassField.get().on && grassField.species().includes(name)) });
+            GF: GF0, biomeAt, codeAt, okAt, poolAt, coverAt, floorAt, edgeD, vegOut: premTreeEx, rockExpoAt: (x, z) => rockExpoAt(x, z), lakeSD: (x, z) => drawnLakeSD(x, z), waterY: (x, z) => waterDrawY(x, z), owned: name => !!(grassField && grassField.get().on && grassField.species().includes(name)) });
           // the field's land test: the cover's, and - under the 'sides' law with `hard` (27_premises GRASS_SIDES, the user's call) - a
           // point the physics calls gravel / paved where nothing hard is drawn (kill under 1: a shoulder polygon, a strip box's margin)
           const PGN = (typeof PREMISES_GEN !== 'undefined') ? PREMISES_GEN : null;
@@ -6822,6 +6824,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           // only the chunks a changed one touches are evicted (the streamer walks them again with the new excludes)
           vegChanged: () => {
             const exN = exRegrow();
+            // WS-117: an exclusion moved, added or removed - the forest's edge is read again and the first ring (the bushes, the ferns,
+            // the lake borders it keeps out of a 'no trees' polygon) replants, whether or not a polygon's own vegetation changed
+            if (exN > 0) { if (edgeD && edgeD.clear) edgeD.clear(); if (coverRing) coverRing.replant(); }
             if (!BIO) return exN > 0;
             vegSync(); if (vegSigNow === vegPlanted) { if (!vegRegPlanted) { try { vegRegPlanted = vegRegions(); } catch (e) { vegRegPlanted = null; } } return exN > 0; }   // (the baseline, when the boot had no overlay yet)
             vegPlanted = vegSigNow; biomePools.clear();
@@ -6835,6 +6840,13 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             if (typeof groundTtypeRefresh === 'function') groundTtypeRefresh();
             if (coverRing) coverRing.replant(); if (grassField) grassField.replant(); if (lawnField) lawnField.replant(); if (rockLayer) rockLayer.replant(); reachRefresh(); return true; },
           exRegions: () => Array.from(exPlanted.values()),
+          // WS-117 (the user 29 Nov: the new vegetation "does not respond well to terraforming of the runways"): after a premises edit
+          // moved the ground (app.js onRebuilt, the world box it moved) the rings' cells over it stood at the old heights until the eye
+          // left them - the grass's small cells turned over soon, the first ring's kept their plants. Every ring's cells under the box
+          // (+ 40 m, refreshGround's margin) replant, and the forest's edge is read again
+          replantBox: bb => { if (!bb) return 0; if (edgeD && edgeD.clear) edgeD.clear(); let n = 0;
+            for (const r of [coverRing, grassField, lawnField, rockLayer]) if (r && r.replantBox) n += r.replantBox(bb.x0 - 40, bb.z0 - 40, bb.x1 + 40, bb.z1 + 40);
+            return n; },
           // L4 (the F8 biomes fold): one number of one mix moved live - a species row's
           // proportion / dead / density / patch / size, or the forest's count / under / rocks /
           // blotch - the fill re-pools and replants, the ring replants; the export carries it

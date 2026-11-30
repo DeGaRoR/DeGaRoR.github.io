@@ -579,5 +579,120 @@ function alpRing(height, off) {
   if (lo && hi && off) ok(hi.n > 2.5 * lo.n && off.n < 1.2 * lo.n && hi.sets > 0 && hi.cyl > hi.n * 0.5 && hi.after === 0 && off.sets === 0 && hi.alp === true && off.alp === false,
     '14 THE ALPINE ROCKS: above the band the rocks multiply (and the flat keeps more), each landed cell’s big rocks are ONE hit set dropped with the cell; ?alprocks=0 neither',
     'rocks low ' + lo.n + ' / high ' + hi.n + ' / high off ' + off.n + '; hit sets ' + hi.sets + ' (' + hi.cyl + ' cylinders), after replant ' + hi.after + ', off ' + off.sets); }
+// 15 WS-117 (the user 29 Nov: the ferns, the lake borders and the new bushes "do not respond well to terraforming of the runways"
+// and "do not get effectively excluded from polygons with vegetation exclusion"): ctx.vegOut(x, z) - the 'no trees' polygons, the
+// renderer's premTreeEx - keeps the bushes (the edge band's and the rows'), the shaped bushes' cards and the fern (reed_marsh) out,
+// asked after the draws: the grass and the flowers stand where they stood, in it and out of it, and everything outside it is the
+// same. Then the ground moves (a terraform) and the cells over it replant: every root on the new ground (within 5 cm)
+function exclRing() {
+  const B = boot(), { THREE, ctx } = B;
+  B.load(path.join('src', 'viewer', 'trees.js'));
+  ctx.document = { createElementNS: () => ({ style: {}, addEventListener() {}, removeEventListener() {}, setAttribute() {} }) };   // the flower's picture: an <img> that never loads
+  const t = new THREE.Texture(); t.image = { width: 4, height: 4 };
+  const cols = [{ name: 'raspberry', kind: 'shrub', place: { hMin: 0.6, hMax: 1.4 } }, { name: 'flower_fireweed', kind: 'cover', maps: ['fireweed.png'], place: { size: 1.2 } },
+    { name: 'grass_tuft', kind: 'cover', place: { density: 0.3, size: 0.3 } }, { name: 'reed_marsh', kind: 'cover', place: { density: 0.08, size: 0.6 } }];
+  const H = { raspberry: 1, flower_fireweed: 1.2, grass_tuft: 0.4, reed_marsh: 0.6 }, built = new Map();
+  const treeList = () => cols.map(c => ({ key: c.name + '_m', col: c, sub: { bb: [-0.5, 0, -0.5, 0.5, H[c.name], 0.5], h: H[c.name] } }));
+  const treeBuild = (T, key) => { if (built.has(key)) return built.get(key); const n = key.replace(/_m$/, ''), g = new THREE.BoxGeometry(1, H[n], 1); g.translate(0, H[n] / 2, 0);
+    const b = { parts: [{ geo: g, mat: new THREE.MeshStandardMaterial({ map: t }) }] }; built.set(key, b); return b; };
+  ctx.TREE_PACK = { collections: cols };
+  const K = { edgeShrubIn: 0.5, edgeShrubOut: 3, edgeWeedOut: 6, edgeShrubDens: 0.2, edgeWeedDens: 0.25 };
+  const mix = { species: { grass_tuft: { density: 0.3 }, reed_marsh: { density: 0.08 } }, forest: { cover: 1, reach: 220 } };
+  const BIO = { mixAt: () => 'mix', mixOf: () => mix, knobs: () => K, edgeOn: true, edgeReachAt: () => 10, edgeReachMax: () => 15 };
+  const st = { out: false, h: 0 };
+  const world = { terrainH: () => st.h, waterH: () => -10, island: null };
+  const camera = new THREE.PerspectiveCamera(60, 16 / 9, 0.5, 5000); camera.position.set(40, 3, 0); camera.lookAt(80, 0, 0); camera.updateMatrixWorld();
+  B.load(path.join('src', 'viewer', 'cover_ring.js'));
+  const inPoly = (x, z) => Math.abs(z) < 20;   // the 'no trees' polygon: a 40 m band across the forest's edge
+  const CR = ctx.COVER_RING.make(THREE, { scene: new THREE.Scene(), world, camera, treeBuild, treeList, LEAF: ctx.TREE_LEAF, BIO, GF: null,
+    biomeAt: () => 'mix', codeAt: () => 1, okAt: () => true, edgeD: (x, z) => x - 60, vegOut: (x, z) => st.out && inPoly(x, z) });
+  CR.set({ batch: false, budgetMs: 1e9, blockBudget: 1e9, grow: 0 });
+  const take = () => { for (let i = 0; i < 4; i++) CR.update(); const w = CR.who(), o = []; for (let i = 0; i < w.length; i += 4) o.push({ n: w[i], x: w[i + 1], y: w[i + 2], z: w[i + 3] }); return o; };
+  CR.who(true); const A = take();
+  st.out = true; CR.replant(); const Bp = take();
+  st.h = 1.5; const nBox = CR.replantBox(-40, -40, 120, 40); const C = take();
+  return { A, B: Bp, C, nBox, inPoly };
+}
+{ let r = null;
+  try { r = exclRing(); } catch (e) { ok(false, '15 the exclusion ring plants', (e && e.message || String(e)).slice(0, 200)); }
+  if (r) {
+    const OUT = ['raspberry', 'reed_marsh'], KEEP = ['grass_tuft', 'flower_fireweed'];
+    const cnt = (L, f) => { const o = {}; for (const p of L) if (f(p)) o[p.n] = (o[p.n] || 0) + 1; return o; };
+    const sig = (L, f) => L.filter(f).map(p => p.n + ':' + p.x.toFixed(2) + ',' + p.z.toFixed(2)).sort().join('|');
+    const inA = cnt(r.A, p => r.inPoly(p.x, p.z)), inB = cnt(r.B, p => r.inPoly(p.x, p.z));
+    const had = OUT.every(n => (inA[n] || 0) > 3) && KEEP.every(n => (inA[n] || 0) > 3);
+    const gone = OUT.every(n => !inB[n]);
+    const kept = KEEP.every(n => sig(r.A, p => p.n === n) === sig(r.B, p => p.n === n));
+    const outside = sig(r.A, p => !r.inPoly(p.x, p.z)) === sig(r.B, p => !r.inPoly(p.x, p.z));
+    ok(had && gone && kept && outside,
+      '15a WS-117 A \'NO TREES\' POLYGON keeps the bushes and the fern out (the edge band\'s and the rows\'), the grass and the flowers stand where they stood, outside it nothing moves',
+      'in it before ' + JSON.stringify(inA) + ', with it ' + JSON.stringify(inB) + '; grass and flowers the same ' + kept + ', outside the same ' + outside);
+    const inBox = p => p.x >= -40 && p.x <= 120 && p.z >= -40 && p.z <= 40, CB = r.C.filter(inBox);   // (the cells over the box replant; the ring's others stand where they stood)
+    const dy = CB.reduce((m, p) => Math.max(m, Math.abs(p.y - 1.5)), 0);
+    ok(r.nBox > 0 && CB.length > 50 && dy < 0.05 && !OUT.some(n => r.C.some(p => p.n === n && r.inPoly(p.x, p.z))),
+      '15b WS-117 THE GROUND MOVED (a terraform, 1.5 m up): the cells over it replant on it - every root within 5 cm of the new ground, the polygon still kept',
+      r.nBox + ' cells replanted, ' + CB.length + ' plants over the box, the worst root ' + dy.toFixed(3) + ' m off');
+  } }
+// 16 WS-118 THE CUT TEST (the user 30 Nov, the red bushes at the Fishing Village Strip: "a lot of harsh cuts into the red bushes ... like
+// the original texture has been cut straight to be projected onto its sprite ... Only sprites with the full texture are allowed"):
+//   a. every shaped card (carpet, cluster, crown) draws its WHOLE picture - each card's u is 0 or 1 and its v runs 0 to 1, no crop;
+//   b. every shaped species' picture in the game's pack keeps its top, left and right edge clear at its own cut (tint.alpha): no
+//      opaque texel on its rectangle's edge, so no card shows a straight cut through the plant (the bottom is the root's, on the ground);
+//   c. the baked manifest the game reads (src/viewer/trees_pack.js) and the pack (src/core/trees_pack.json) agree on those pictures and cuts
+{ let geo = null;
+  try {
+    const Bt = boot(), { THREE, ctx } = Bt;
+    ctx.document = { createElementNS: () => ({ style: {}, addEventListener() {}, removeEventListener() {}, setAttribute() {} }) };
+    Bt.load(path.join('src', 'viewer', 'trees.js'));
+    const cols = ['carpet', 'cluster', 'crown'].map(s => ({ name: 'sh_' + s, kind: 'cover', maps: [s + '.png'], place: { shape: s, size: 1, density: 0.3, aspect: 1.2 }, tint: { alpha: 0.75 } }));
+    ctx.TREE_PACK = { collections: cols };
+    const mix = { species: Object.fromEntries(cols.map(c => [c.name, { density: 0.3 }])), forest: { cover: 1, reach: 220 } };
+    const camera = new THREE.PerspectiveCamera(60, 16 / 9, 0.5, 5000); camera.position.set(0, 3, 0); camera.lookAt(60, 0, 0); camera.updateMatrixWorld();
+    Bt.load(path.join('src', 'viewer', 'cover_ring.js'));
+    const CR = ctx.COVER_RING.make(THREE, { scene: new THREE.Scene(), world: { terrainH: () => 0, waterH: () => -10, island: null }, camera, treeBuild: () => null, treeList: () => [], LEAF: ctx.TREE_LEAF,
+      BIO: { mixAt: () => 'mix', mixOf: () => mix }, GF: null, biomeAt: () => 'mix', codeAt: () => 1, okAt: () => true });
+    CR.set({ batch: false, budgetMs: 1e9, blockBudget: 1e9, grow: 0 });
+    for (let i = 0; i < 4; i++) CR.update();
+    geo = new Map();
+    CR.root.traverse(m => { if (!m.isInstancedMesh || !m.material.map || geo.has(m.geometry)) return; const uv = m.geometry.attributes.uv; let uBad = 0, vLo = 1, vHi = 0;
+      for (let i = 0; i < uv.count; i++) { const u = uv.getX(i), v = uv.getY(i); if (u !== 0 && u !== 1) uBad++; vLo = Math.min(vLo, v); vHi = Math.max(vHi, v); }
+      // per card (cardInto: (rows + 1) x 2 vertices, u 0 then 1 on each row, v = 1 at its foot down to 0 at its top - flipY false):
+      // the card's v from its first row to its last (a whole picture: 1 -> 0)
+      const cards = []; let i = 0; while (i < uv.count) { let j = i; while (j + 2 < uv.count && uv.getX(j + 2) === 0 && uv.getY(j + 2) < uv.getY(j)) j += 2; cards.push([1 - uv.getY(i), 1 - uv.getY(j)]); i = j + 2; }
+      geo.set(m.geometry, { name: m.material.map.image === undefined ? '?' : '', uBad, vLo, vHi, cards }); });
+  } catch (e) { ok(false, '16a the shaped cards plant', (e && e.message || String(e)).slice(0, 200)); }
+  if (geo) { const G = [...geo.values()], crop = G.reduce((s, g) => s + g.uBad + g.cards.filter(c => c[0] !== 0 || c[1] !== 1).length, 0), nCards = G.reduce((s, g) => s + g.cards.length, 0);
+    ok(G.length >= 3 && crop === 0, '16a WS-118 every shaped card (carpet, cluster, crown) draws its WHOLE picture: u 0 or 1, v 0 to 1 on every card - no crop',
+      G.length + ' shapes, ' + nCards + ' cards, ' + crop + ' cropped'); }
+  const fs = require('fs'), zlib = require('zlib'), ROOT = path.join(__dirname, '..');
+  const readPNG = buf => { let p = 8, w = 0, h = 0, ct = 0, bd = 0; const idat = [];
+    while (p < buf.length) { const len = buf.readUInt32BE(p), type = buf.toString('ascii', p + 4, p + 8);
+      if (type === 'IHDR') { w = buf.readUInt32BE(p + 8); h = buf.readUInt32BE(p + 12); bd = buf[p + 16]; ct = buf[p + 17]; } else if (type === 'IDAT') idat.push(buf.subarray(p + 8, p + 8 + len)); p += 12 + len; }
+    if (ct !== 6 || bd !== 8) return { w, h, ct, bd, data: null };
+    const raw = zlib.inflateSync(Buffer.concat(idat)), stride = w * 4, out = Buffer.alloc(w * h * 4);
+    for (let y = 0; y < h; y++) { const f = raw[y * (stride + 1)], src = y * (stride + 1) + 1, dst = y * stride;
+      for (let x = 0; x < stride; x++) { const a = x >= 4 ? out[dst + x - 4] : 0, b = y > 0 ? out[dst - stride + x] : 0, c = (x >= 4 && y > 0) ? out[dst - stride + x - 4] : 0; let v = raw[src + x];
+        if (f === 1) v += a; else if (f === 2) v += b; else if (f === 3) v += (a + b) >> 1; else if (f === 4) { const pp = a + b - c, pa = Math.abs(pp - a), pb = Math.abs(pp - b), pc = Math.abs(pp - c); v += (pa <= pb && pa <= pc) ? a : (pb <= pc ? b : c); }
+        out[dst + x] = v & 255; } }
+    return { w, h, ct, bd, data: out }; };
+  const PJ = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'core', 'trees_pack.json'), 'utf8'));
+  const SH = ['carpet', 'cluster', 'crown'], shaped = PJ.collections.filter(c => c.maps && c.maps.length && c.place && SH.includes(c.place.shape));
+  const bad = [], seen = []; let n = 0;
+  for (const c of shaped) { const cut = Math.round(255 * (c.tint && c.tint.alpha > 0 ? c.tint.alpha : 0.5));
+    for (const u of c.maps) { n++; const f = path.join(ROOT, u); if (!fs.existsSync(f)) { bad.push(u + ' missing'); continue; }
+      const I = readPNG(fs.readFileSync(f)); if (!I.data) { bad.push(u + ' not 8-bit RGBA'); continue; }
+      const A = (x, y) => I.data[(y * I.w + x) * 4 + 3]; let top = 0, left = 0, right = 0;
+      for (let x = 0; x < I.w; x++) if (A(x, 0) >= cut) top++;
+      for (let y = 0; y < I.h; y++) { if (A(0, y) >= cut) left++; if (A(I.w - 1, y) >= cut) right++; }
+      seen.push(u.split('/').pop().split('.')[0] + ' ' + I.w + 'x' + I.h);
+      if (top || left || right) bad.push(u.split('/').pop() + ' cut at ' + cut + ': top ' + top + ' left ' + left + ' right ' + right); } }
+  ok(n >= 6 && !bad.length, '16b WS-118 every shaped species\' picture keeps its top, left and right edge clear at its own cut - the whole plant on the card, no straight cut',
+    n + ' pictures (' + seen.join(', ') + ')' + (bad.length ? '; ' + bad.join('; ') : ''));
+  const JS = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'trees_pack.js'), 'utf8'), off = [];
+  for (const c of shaped) { const i = JS.indexOf('{"name":"' + c.name + '"'), row = i >= 0 ? JS.slice(i, JS.indexOf('\n', i)) : '';
+    if (!row) { off.push(c.name + ' not baked'); continue; }
+    for (const u of c.maps) if (row.indexOf(u.split('/').pop()) < 0) off.push(c.name + ' ' + u.split('/').pop());
+    if (c.tint && row.indexOf('"alpha":' + c.tint.alpha) < 0) off.push(c.name + ' alpha ' + c.tint.alpha); }
+  ok(shaped.length >= 4 && !off.length, '16c the baked manifest the game reads (trees_pack.js) and the pack agree on the shaped pictures and their cuts', shaped.length + ' species' + (off.length ? '; ' + off.join('; ') : '')); }
 console.log('GATE COVER: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
