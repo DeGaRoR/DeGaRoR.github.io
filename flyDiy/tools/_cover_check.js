@@ -658,12 +658,16 @@ function exclRing() {
       for (let i = 0; i < uv.count; i++) { const u = uv.getX(i), v = uv.getY(i); if (u !== 0 && u !== 1) uBad++; vLo = Math.min(vLo, v); vHi = Math.max(vHi, v); }
       // per card (cardInto: (rows + 1) x 2 vertices, u 0 then 1 on each row, v = 1 at its foot down to 0 at its top - flipY false):
       // the card's v from its first row to its last (a whole picture: 1 -> 0)
-      const cards = []; let i = 0; while (i < uv.count) { let j = i; while (j + 2 < uv.count && uv.getX(j + 2) === 0 && uv.getY(j + 2) < uv.getY(j)) j += 2; cards.push([1 - uv.getY(i), 1 - uv.getY(j)]); i = j + 2; }
-      geo.set(m.geometry, { name: m.material.map.image === undefined ? '?' : '', uBad, vLo, vHi, cards }); });
+      // and the card's FOOT (its first row: the picture's bottom, the root's) at the ground - a foot in the air is a straight edge through the bush
+      const pos = m.geometry.attributes.position, cards = []; let i = 0, footUp = 0;
+      while (i < uv.count) { let j = i; while (j + 2 < uv.count && uv.getX(j + 2) === 0 && uv.getY(j + 2) < uv.getY(j)) j += 2; cards.push([1 - uv.getY(i), 1 - uv.getY(j)]);
+        footUp = Math.max(footUp, pos.getY(i), pos.getY(i + 1)); i = j + 2; }
+      geo.set(m.geometry, { name: m.material.map.image === undefined ? '?' : '', uBad, vLo, vHi, cards, footUp }); });
   } catch (e) { ok(false, '16a the shaped cards plant', (e && e.message || String(e)).slice(0, 200)); }
   if (geo) { const G = [...geo.values()], crop = G.reduce((s, g) => s + g.uBad + g.cards.filter(c => c[0] !== 0 || c[1] !== 1).length, 0), nCards = G.reduce((s, g) => s + g.cards.length, 0);
-    ok(G.length >= 3 && crop === 0, '16a WS-118 every shaped card (carpet, cluster, crown) draws its WHOLE picture: u 0 or 1, v 0 to 1 on every card - no crop',
-      G.length + ' shapes, ' + nCards + ' cards, ' + crop + ' cropped'); }
+    const foot = G.reduce((m, g) => Math.max(m, g.footUp), -1);
+    ok(G.length >= 3 && crop === 0 && foot <= 0, '16a WS-118 every shaped card (carpet, cluster, crown) draws its WHOLE picture: u 0 or 1, v 0 to 1 on every card - no crop; its foot (the picture bottom, the root) at or under the ground',
+      G.length + ' shapes, ' + nCards + ' cards, ' + crop + ' cropped, the highest foot ' + foot.toFixed(3) + ' m'); }
   const fs = require('fs'), zlib = require('zlib'), ROOT = path.join(__dirname, '..');
   const readPNG = buf => { let p = 8, w = 0, h = 0, ct = 0, bd = 0; const idat = [];
     while (p < buf.length) { const len = buf.readUInt32BE(p), type = buf.toString('ascii', p + 4, p + 8);

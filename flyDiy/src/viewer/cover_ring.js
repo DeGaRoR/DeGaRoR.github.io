@@ -445,8 +445,10 @@ var COVER_RING = (() => {
           const a = k * 2 * Math.PI / 5 + r() * 0.4, h = 0.7 + r() * 0.2;
           cardInto(G, { cx: Math.cos(a) * 0.2 * W, cz: Math.sin(a) * 0.2 * W, yaw: a + Math.PI / 2, w: W * h, h, y0: -0.04, rows: 2, lean: L + 0.1, bend: B });
         }
-        if (shape === 'crown') for (let k = 0; k < 3; k++) { const a = k * 2 * Math.PI / 3 + 0.5 + r() * 0.3;
-          cardInto(G, { cx: Math.cos(a) * 0.08 * W, cz: Math.sin(a) * 0.08 * W, yaw: a + Math.PI / 2, w: W * 0.5, h: 0.5, y0: 0.38, rows: 2, lean: 1.1, bend: 0.2 }); }
+        // the crown's dome: two crossed centre cards a little taller, each ON THE GROUND. (30 Nov stills: three top cards leaning 63 degrees
+        // from 0.38 m up drew their picture's FOOT in the air - the red-grey pictures are half opaque 6 % above their bottom row - a straight
+        // line through the bush, the same cut by another edge; GATE COVER 16a holds every card's foot at the ground now)
+        if (shape === 'crown') { const a = r() * Math.PI; for (let k = 0; k < 2; k++) cardInto(G, { cx: 0, cz: 0, yaw: a + k * Math.PI / 2, w: W * 1.1, h: 1.1, y0: -0.04, rows: 2, bend: B * 0.4 }); }
       } else {   // 'carpet': 4 cards tilted past 45 degrees in a rosette (seen from above) and 2 upright ones (its volume)
         const tl = (pl.tilt === undefined ? CARD_DEF.tilt : +pl.tilt) * Math.PI / 180, up = pl.upright === undefined ? CARD_DEF.upright : +pl.upright;
         for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + r() * 0.5;
