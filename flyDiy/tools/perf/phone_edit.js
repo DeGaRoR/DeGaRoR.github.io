@@ -67,11 +67,12 @@ async function phoneBrowser() {
   if (!ver) throw new Error('no DevTools on :' + APORT + ' - Chrome open on the phone, USB debugging allowed? (adb devices)');
   // the browser's socket: a target of our own (Target.createTarget - the phone's /json/new refuses), attached flat
   const ws = new WebSocket(ver.webSocketDebuggerUrl); await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
-  let id = 0, sid = null; const waits = new Map(), exc = []; let closed = false;
+  let id = 0, sid = null; const waits = new Map(), exc = []; let closed = false, pausedW = null;
   ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && waits.has(m.id)) { waits.get(m.id)(m); waits.delete(m.id); }
     if (m.sessionId && m.sessionId !== sid) return;
     if (m.method === 'Runtime.exceptionThrown') exc.push(((m.params.exceptionDetails.exception || {}).description || m.params.exceptionDetails.text || '').split('\n')[0]);
-    if (m.method === 'Inspector.targetCrashed') exc.push('TARGET CRASHED'); };
+    if (m.method === 'Inspector.targetCrashed') exc.push('TARGET CRASHED');
+    if (m.method === 'Debugger.paused' && pausedW) { const f = pausedW; pausedW = null; f(m.params); } };
   ws.onclose = () => { closed = true; for (const f of waits.values()) f({ error: { message: 'closed' } }); waits.clear(); };
   const raw = (method, params, session) => closed ? Promise.resolve({ error: { message: 'closed' } }) : new Promise(r => { const i = ++id; waits.set(i, r);
     ws.send(JSON.stringify(Object.assign({ id: i, method, params: params || {} }, session ? { sessionId: session } : {}))); });
@@ -95,7 +96,20 @@ async function phoneBrowser() {
     return { state: r, sec: +((Date.now() - t0) / 1000).toFixed(1) };
   };
   const close = async () => { try { await raw('Target.closeTarget', { targetId }); } catch (e) {} try { ws.close(); } catch (e) {} };
-  return { ev, cmd, load, close, exc, device: adb('shell', 'getprop', 'ro.product.model').trim() };
+  // WHERE A HUNG PAGE IS (MOBILE-LOOP 4, 29 Nov: the S20's second one-page Test froze the page for minutes, node never does):
+  // the debugger pauses OUR tab's main thread wherever it runs and the call stack is read (function, file, line, column),
+  // then it resumes. Our own page's scripts only; nothing else of the phone is read
+  const stack = async (ms) => {
+    const got = new Promise(r => { pausedW = r; });
+    await Promise.race([cmd('Debugger.enable'), sleep(5000)]);
+    cmd('Debugger.pause');
+    const p = await Promise.race([got, sleep(ms || 8000).then(() => null)]); pausedW = null;
+    const out = p ? (p.callFrames || []).slice(0, 25).map(f => (f.functionName || '(anon)') + ' ' + String(f.url || '').replace(/^.*\//, '').replace(/\?.*$/, '') + ':' + (f.location.lineNumber + 1) + ':' + (f.location.columnNumber + 1)) : ['no pause within ' + (ms || 8000) + ' ms'];
+    if (p) await Promise.race([cmd('Debugger.resume'), sleep(5000)]);
+    await Promise.race([cmd('Debugger.disable'), sleep(5000)]);
+    return out;
+  };
+  return { ev, cmd, load, close, exc, stack, device: adb('shell', 'getprop', 'ro.product.model').trim() };
 }
 // --trip (MOBILE-LOOP 3, 29 Nov 2026): THE ONE-PAGE TEST FLIGHT (?phtrip=1 - pass it in --query), twice: the garage (frames,
 // heap, the world built behind it: LAB's garage-first run done, KHR_parallel_shader_compile), then per trip the tap
@@ -135,7 +149,7 @@ async function tripPass(b, save) {
     const T = { n }, a = await now(), t0 = Date.now();
     T.tap = await ev("(() => { try { return window.BENCH_RUN && window.BENCH_RUN('flight') ? 'tapped' : 'refused'; } catch (e) { return 'threw: ' + e.message; } })()", 20000);
     let t1 = null;
-    for (let i = 0; i < 360 && !t1; i++) { await sleep(500); const s = await st(); if (s.err) { T.err = s.err; if (/__timeout/.test(s.err)) continue; break; } if (!s.ws && !s.shot && s.boot === 'gone' && s.ph && s.at > 0.5) { t1 = Date.now(); T.phase0 = s.ph; } }
+    for (let i = 0; i < 360 && !t1; i++) { await sleep(500); const s = await st(); if (s.err) { T.err = s.err; if (/__timeout/.test(s.err)) { T.hangs = (T.hangs || 0) + 1; if (T.hangs === 2 && b.stack) { T.stack = await b.stack(); log('trip ' + n + ': the page does not answer - its stack: ' + T.stack.slice(0, 12).join(' < ')); save(); } continue; } break; } if (!s.ws && !s.shot && s.boot === 'gone' && s.ph && s.at > 0.5) { t1 = Date.now(); T.phase0 = s.ph; } }
     T.toFlying = t1 ? +((t1 - t0) / 1000).toFixed(1) : null;
     const b1 = await now(); T.worstOut = a === a && b1 === b1 ? await J(`__TR.worst(${a}, ${b1})`) : null;   // (NaN: the page did not answer)
     // the flight's frames IN THE CLIMB (the reload pass's own spot: ROLL + 25 s, past ROLL): the two trips compared at one place
