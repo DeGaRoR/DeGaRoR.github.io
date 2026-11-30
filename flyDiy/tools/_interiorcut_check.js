@@ -3,6 +3,7 @@
 //   node tools/_interiorcut_check.js              -> "GATE INTERIORCUT: PASS|FAIL"
 //   node tools/_interiorcut_check.js --selftest   -> prove the check goes red on a quad-only lining
 //   node tools/_interiorcut_check.js --verbose    -> every window's numbers
+//   node tools/_interiorcut_check.js --file <build.json>  -> the same checks on one build (any path; e.g. a user's card)
 //
 // The user, 30 Nov (the Cessna's back windows): "the issue with the coarse cut of the interior by the drawn windows
 // remains, didn't we already fix that? Let's fix that once for good". The register's WS-084: "Window cutouts are clean
@@ -38,7 +39,7 @@ function sheetOfSpec(spec) {
   return out.mesh;
 }
 function specOfFile(rel) {
-  const doc = JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8')); const s0 = doc.spec || doc;
+  const doc = JSON.parse(fs.readFileSync(path.resolve(ROOT, rel), 'utf8')); const s0 = doc.spec || doc;
   return LB.gameSpecFull({ v: s0.v, birth: 1, spec: s0 }).spec;
 }
 function specOfStock(name) {
@@ -144,6 +145,9 @@ const PLANES = [
   { key: 'list:8 Chinook', spec: () => specOfFile('builds/chinook_2026-09-21_corrected.json') },
   { key: 'stock chinook', spec: () => specOfStock('chinook') },
 ];
+
+const fi = args.indexOf('--file');
+if (fi >= 0) { const f = args[fi + 1]; PLANES.length = 0; PLANES.push({ key: path.basename(f), spec: () => specOfFile(path.resolve(f)) }); }
 
 let fail = 0;
 function verdict(name, ok, msg) { console.log('  ' + (ok ? 'ok  ' : 'FAIL') + ' ' + name + (msg ? ' - ' + msg : '')); if (!ok) fail++; }
