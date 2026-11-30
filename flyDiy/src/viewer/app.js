@@ -1296,10 +1296,16 @@
   // includes them. Light counts key every lit program. Dress each compile task
   // exactly like the cube draw, then restore before yielding to another task.
   const probePadPool = { point: [], spot: [] };
+  // THE AIRCRAFT'S LIGHT STAND-INS (craftLightsGuess, syncLightLayout): one group, held here so the cube's dress (below, it can
+  // run at boot) can set it aside - the cube excludes the subjects and their lights, so it must not see their stand-ins either
+  const LSI = { by: new Map(), m: null, n: 0, sig: null };
   function probeLightPadding(subjects) {
     const enabled = typeof window !== 'undefined' && (window.FLYDIY_PROBE_PAD === true ||
       (window.FLYDIY_PROBE_PAD !== false && /[?&]probepad=1(&|$)/.test(location.search)));
-    if (!enabled || craftInProbe || !hangarScene) return () => {};
+    const sg0 = hangarScene && LSI.by.get(hangarScene), aside = !!(sg0 && sg0.parent === hangarScene);
+    if (aside) hangarScene.remove(sg0);
+    const back = () => { if (aside && !sg0.parent) hangarScene.add(sg0); };
+    if (!enabled || craftInProbe || !hangarScene) return back;
     const count = { point: 0, spot: 0 }, seen = new Set();
     for (const subject of subjects) {
       if (!subject || !subject.traverseVisible) continue;
@@ -1321,20 +1327,47 @@
       }
       hangarScene.add(light); added.push(light);
     }
-    return () => { for (const light of added) hangarScene.remove(light); };
+    return () => { for (const light of added) hangarScene.remove(light); back(); };
+  }
+  // THE CUBE WITH ONE PLAIN MATERIAL (29 Nov, the user: "ok, do the cube with one plain material"; ?cubeplain=0 the old way): the
+  // room's reflection cube drew every lit material of the shed again for its own target - 89 programs of a 502-program cold load
+  // (the census, 15:08). While the cube compiles and draws, each lit mesh wears a Lambert stand-in with its colour, its map, its
+  // emissive and its side (made once per material, its values copied at every swap: the ground bounce scales the colours first),
+  // so the cube links a handful of Lambert programs. What the paint and the glass reflect loses the shed's normal and roughness
+  // detail at 256 px; the lamps, the colours and the room's light stay
+  const CUBE_PLAIN = !/[?&]cubeplain=0(?:&|$)/.test(typeof location !== 'undefined' ? location.search : '');
+  const cubeProxy = new WeakMap();
+  function cubePlainOf(m) {
+    if (!m || !(m.isMeshStandardMaterial || m.isMeshPhysicalMaterial || m.isMeshPhongMaterial || m.isMeshLambertMaterial) || m.isShaderMaterial) return m;
+    let p = cubeProxy.get(m);
+    if (!p) { p = (typeof MATLIB !== 'undefined' ? MATLIB : require('./matlib.js')).make(THREE, 'lambert', {}, 'garage / env cube / plain stand-in'); cubeProxy.set(m, p); }  // pre-ok: copies its own material's colour and emissive (already x P), below
+    p.color.copy(m.color); p.map = m.map || null; if (m.emissive) p.emissive.copy(m.emissive); else p.emissive.setRGB(0, 0, 0); p.emissiveMap = m.emissiveMap || null;
+    p.emissiveIntensity = m.emissiveIntensity != null ? m.emissiveIntensity : 1; p.alphaMap = m.alphaMap || null; p.alphaTest = m.alphaTest || 0;   // pre-ok: its own material's intensity (that material carries P)
+    p.side = m.side; p.transparent = m.transparent; p.opacity = m.opacity; p.depthWrite = m.depthWrite; p.vertexColors = m.vertexColors; p.visible = m.visible;
+    return p;
+  }
+  function cubePlainSwap(S) {
+    if (!CUBE_PLAIN || !S) return () => {};
+    const back = [];
+    S.traverseVisible(o => { if (!o.isMesh || !o.material) return; const m = o.material;
+      const p = Array.isArray(m) ? m.map(cubePlainOf) : cubePlainOf(m);
+      if (p !== m) { back.push([o, m]); o.material = p; } });
+    return () => { for (let i = back.length - 1; i >= 0; i--) back[i][0].material = back[i][1]; };
   }
   function probeCompileDress(fn) {
     const subjects = [craft, edSit, refSit, bpSit], was = subjects.map(o => o && o.visible);
     const shafts = hangar && hangar.shafts, shWas = shafts && shafts.visible;
     const mask = camera.layers.mask;
-    let unpad = () => {};
+    let unpad = () => {}, unplain = () => {};
     try {
       camera.layers.mask = 1;   // a CubeCamera's default layer; no UI or shadow helper layers
       if (shafts) shafts.visible = false;
       unpad = probeLightPadding(subjects);
       if (!craftInProbe) subjects.forEach(o => { if (o) o.visible = false; });
+      unplain = cubePlainSwap(hangarScene);
       return fn();
     } finally {
+      unplain();
       unpad();
       camera.layers.mask = mask;
       if (shafts) shafts.visible = shWas;
@@ -1503,13 +1536,14 @@
         gWas.push([m, m.color.clone()]);
         m.color.multiplyScalar(gb);
       }
+      const unplain = cubePlainSwap(hangarScene);   // (after the ground bounce scaled the colours: the stand-ins copy them)
       try { if (part === 'face') {
         // G2662: ONE FACE - the CubeCamera's own update (its targets, its faces' order, the mip rule on the last), the other
         // five renders skipped; the subjects hidden and the ground scaled around this face exactly as around all six
         const rr = renderer.render, want = cam.children[o.face];
         renderer.render = function (sc, c) { if (c === want) return rr.apply(this, arguments); };
         try { cam.update(renderer, hangarScene); } finally { renderer.render = rr; }
-      } else cam.update(renderer, hangarScene); } finally { unpad(); }
+      } else cam.update(renderer, hangarScene); } finally { unplain(); unpad(); }
       for (const [m, c0] of gWas) m.color.copy(c0);
       hangar.shafts.visible = shWas;
       subjects.forEach((o, i) => { if (o) o.visible = subWas[i]; });
@@ -4802,10 +4836,12 @@
       }
       SCUFF.W.classAudit = { checkedMaterials: seen.size, specialized: seen.size - unsafe.size, generalFallback: unsafe.size };
     }
+    if (CUTFOLD) brkCutFold(grp);   // CUTFOLD (?cutfold=1): the kept live meshes folded too, before they park
     // G1121: the kept live meshes (the cabin's; the hybrid's exterior) out of the graph until they are drawn
     for (const F of [fold, foldIn, foldEye]) if (F && F.park) F.park();
     wreckBuild.folds = [fold, foldIn, foldEye].filter(F => F && F.live);   // (DMG-D4b: the hybrid's folds - GATE DMGUPLOAD reads their members' visibility)
     const people = buildPeople(data, grp, ctlMoves);   // live crew
+    if (CUTFOLD) brkCutFold(grp);   // CUTFOLD (?cutfold=1): the crash's cut folded into every material's own program, before its first compile (the crew too)
     // G357: THE CAPTURE'S MAP, AND ITS INVERSE. The snapshot stores every
     // vertex through B⁻¹ (G337) so the oblique pose lands it exactly; a part
     // that turns must turn in the TRUE frame, so its rotation is conjugated
@@ -6426,10 +6462,73 @@
         '  roughnessFactor = mix(roughnessFactor, 0.95, cutE); }\n#include <lights_physical_fragment>');
     sh.fragmentShader = fs;
   }
+  // CUTFOLD (?cutfold=1, OFF by default; the user 29 Nov: "the cutout ... should be almost free in the game ideally, not
+  // quite acceptable that it multiplies every shader"). Off: the cut copy above, its program its own ('|cut4102'), one
+  // more program per skin material linked behind the garage. On: the cut is FOLDED into the base program - every mesh
+  // material of a freshly built model (buildModel, before its first compile) takes, LAST in its own chain (where the
+  // copy put it: after AEROSKIN's, the scuff's, the band's), the same cut GUARDED twice: uCutOn (0 on the base, 1 on a
+  // cut copy, set per material at its compile) and vCut.y (0 off a cut copy: no aCut attribute, the generic default).
+  // An intact pixel pays the varyings and one uniform test (a coherent branch) - no jag noise, no discard taken, no edge
+  // colour. A cut copy then keeps its source's OWN hook (brkCutMat below): the same function object, the same text, the
+  // same key - three finds the program linked. Not folded (the copy as before): a ShaderMaterial, a material keyed by a
+  // customProgramCacheKey of its own, a material made after the build (the wreck's wing structure is folded where
+  // its prelink makes it), a skinned host (its twin is a plain mesh: another program either way)
+  const CUTFOLD = !LABQ('cutfold=0');   // ON by default (perf-lead-20, the user 30 Nov: the bench's cut copies 24 -> 2); ?cutfold=0 the old copies
+  const CUT_FOLD_TAG = '|cutfold4102', CUT_FOLD = new WeakMap(), CUT_ON = [{ value: 0 }, { value: 1 }];
+  let cutFoldNull = null;
+  function brkCutInjectFold(sh) {
+    sh.vertexShader = CUT_VS + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vCut = aCut; vCutP = aCutP;');
+    let fs = 'uniform float uCutOn;\n' + CUT_FS + sh.fragmentShader.replace('void main() {', 'void main() {\n  bool cutOn4102 = uCutOn > 0.5 && vCut.y != 0.0;\n  float cutC = 0.0;\n' +
+      '  if (cutOn4102) { cutC = vCut.x + cutJag(vCutP); if (vCut.y * cutC < 0.0) discard; }');
+    if (fs.indexOf('#include <lights_physical_fragment>') >= 0)
+      fs = fs.replace('#include <lights_physical_fragment>', 'if (cutOn4102) { float cutE = 1.0 - smoothstep(0.004, 0.014, abs(cutC));\n' +
+        '  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.35 + vec3(0.02), cutE * (0.55 + 0.45 * cutN(vCutP * 140.0)));\n' +
+        '  roughnessFactor = mix(roughnessFactor, 0.95, cutE); }\n#include <lights_physical_fragment>');
+    sh.fragmentShader = fs;
+  }
+  // one folded hook per own hook (null included): materials on one hook share one function, one ATMO wrapper, one key
+  function brkCutFoldHook(own) {
+    let f = own ? CUT_FOLD.get(own) : cutFoldNull; if (f) return f;
+    f = function (sh, r) { if (own) own.call(this, sh, r); sh.uniforms.uCutOn = CUT_ON[this && this.userData && this.userData.cutOn4102 ? 1 : 0]; brkCutInjectFold(sh); };
+    f.toString = () => (own ? own.toString() : '') + CUT_FOLD_TAG;   // (the key flips with the source's, as the copy's did)
+    if (own && own.awakeTwin) f.awakeTwin = brkCutFoldHook(own.awakeTwin);   // (the scuff's awake twin, folded: the lab's background pass)
+    if (own) CUT_FOLD.set(own, f); else cutFoldNull = f;
+    return f;
+  }
+  const cutOwnHook = m => Object.prototype.hasOwnProperty.call(m, 'onBeforeCompile') ? m.onBeforeCompile : (m._atmoHook || null);
+  const cutFolded = h => !!h && h.toString().indexOf(CUT_FOLD_TAG) >= 0;   // (folded anywhere in the chain: a band or a scuff round it)
+  function brkCutFoldMat(m) {
+    if (!CUTFOLD || !m || !m.isMaterial || m.isShaderMaterial || Object.prototype.hasOwnProperty.call(m, 'customProgramCacheKey')) return false;
+    const own = cutOwnHook(m);
+    if (cutFolded(own)) return false;
+    m.onBeforeCompile = brkCutFoldHook(own);   // (no needsUpdate: a material already linked keeps its program; its copy links the folded one, as before)
+    return true;
+  }
+  function brkCutFold(root) {
+    let n = 0;
+    if (!CUTFOLD || !root) return n;
+    root.traverse(o => {
+      if (!o.isMesh || !o.material || (o.userData && o.userData.cutTwin) || o.name === 'dmglook:pool') return;
+      for (const m of (Array.isArray(o.material) ? o.material : [o.material])) if (brkCutFoldMat(m)) n++;
+    });
+    return n;
+  }
   function brkCutMat(m) {
     if (Array.isArray(m)) return m.map(brkCutMat);
     if (!m) return m;
     let c = CUT_MAT.get(m); if (c) return c;
+    if (CUTFOLD) {
+      // FOLDED: the copy (a mesh of its own may hide or fade its host's material) on its source's own hook, untouched
+      const own = cutOwnHook(m);
+      if (cutFolded(own)) {
+        const ud = m.userData; m.userData = {};
+        try { c = new m.constructor(); c.copy(m); } finally { m.userData = ud; }
+        c.userData = Object.assign({}, ud, { cutOn4102: true }); c.name = (m.name || '') + ':cut';
+        if (m.defines) c.defines = Object.assign({}, m.defines);
+        c.onBeforeCompile = own;
+        CUT_MAT.set(m, c); return c;
+      }
+    }
     // (copied as scuffMat copies: Material.copy JSON-copies userData, and a hook up the chain reads its uniforms from
     // there - a vector array turned plain objects threw in the renderer's upload every frame: the 13 Nov w6 stills
     // drew sky only once a Cub parted. And the material's OWN hook, not ATMO's accessor's wrapped one: wrapped twice)
@@ -7666,6 +7765,7 @@
     try {
       if (window.WING_STRUCT && window.FLYDIY_WINGSTRUCT !== false && model.wsRigs === undefined && def && def.parts && def.parts.wf) {
         WSG = WING_STRUCT.group(THREE, def, { map: p => [p[0], p[1], p[2]], lod: 1, name: 'wingStructPrelink' });
+        if (CUTFOLD) brkCutFold(WSG);   // (CUTFOLD: its library's materials folded before their first link - the wreck's group wears the same)
         for (const m of WSG.children) for (const mt of mats(m)) { plain(m.geometry, mt, 'crashPrelink:ws'); if (typeof brkCutMat === 'function') plain(m.geometry, brkCutMat(mt), 'crashPrelink:wscut'); }
       }
     } catch (e) { console.warn('crash prelink (wing structure):', e && e.message); }
@@ -9483,6 +9583,9 @@
         const pilot = ((model.data && model.data.people) || []).find(p => p.role === 'pilot');
         CK.bind(model, model.data || {}, sim, def.spec || genSpec,
                 { fieldElev: (fromA && fromA.elev) || 0, pilotKey: pilot && pilot.key });
+        // (lever 2, 29 Nov: the aircraft's own lights exist from here - the stand-ins leave the scene it is drawn in NOW; the
+        //  garage's frames under garage first do not pass the loop's sync, and the census showed stand-ins AND lights: 5 point, 7 spot)
+        try { LSI.m = null; syncLightLayout(garageScene()); syncLightLayout(scene); } catch (e) {}
         // G2803 (AVIONICS-GPS phase 2): the GPS on the panel, when one is fitted - its screen is the map's own
         // picture, the plan the pilot published and the field it is going to (gpsSource(): references, no copies)
         if (window.FLYDIY_GPS && CK.gpsFit)
@@ -16902,20 +17005,55 @@
     return p + ',' + sp;
   }
   function craftLightsKeep() { const sg = craftLightSig(); if (sg) try { localStorage.setItem(CRAFT_LIGHTS, sg); } catch (e) {} }
-  let lightStandIns = null;
-  function craftLightsGuess(fn) {
-    const sg = craftLightSig();
-    if (sg && sg !== '0,0') return fn();   // (no model yet at the town step: the one loading builds it at 'spec')
-    let want = '2,1'; try { want = localStorage.getItem(CRAFT_LIGHTS) || want; } catch (e) {}
-    if (!lightStandIns || lightStandIns.userData.sig !== want) {
-      const [np, ns] = want.split(',').map(Number), g = new THREE.Group();
+  function craftLightsWant() { let want = '2,1'; try { want = localStorage.getItem(CRAFT_LIGHTS) || want; } catch (e) {} return want; }
+  // THE STAND-INS, ONE GROUP PER SCENE (lever 2): made with the aircraft's light signature (intensity 0, no shadow: no light, only
+  // the program key's counts). Their VISIBILITY IS READ LIVE (the 14:01 census: a group left in the shed while the aircraft was
+  // hidden, then paths that show it for one call - the roll-out shot, the craft step's compile - drew stand-ins AND lights, 5 point
+  // / 7 spot, 88 programs): three's own traversal asks at every render and compile, and a group shows only while the aircraft's
+  // own lights are not drawn in the scene it stands in. Without the live rule (?lightlayout=0) the group is the compile tasks' one,
+  // as before: visible, added for the task and taken out after it
+  const LIGHT_LAYOUT = !/[?&]lightlayout=0(?:&|$)/.test(typeof location !== 'undefined' ? location.search : '');
+  function craftLightsDrawnIn(S) {
+    if (!model || !model.grp) return false;
+    for (let o = model.grp; o; o = o.parent) { if (o.visible === false) return false; if (o === S) return true; }
+    return false;
+  }
+  function lightStandIns(want, S) {
+    const k = LIGHT_LAYOUT && S ? S : 'task';
+    let g = LSI.by.get(k);
+    if (!g || g.userData.sig !== want) {
+      if (g && g.parent) g.parent.remove(g);
+      const [np, ns] = want.split(',').map(Number); g = new THREE.Group();
       for (let i = 0; i < (np || 0); i++) g.add(new THREE.PointLight(0xffffff, 0, 2, 1.6));  // pre-ok: intensity 0: a compile stand-in
       for (let i = 0; i < (ns || 0); i++) { const L = new THREE.SpotLight(0xffffff, 0, 120, 0.42, 0.5, 1.2); g.add(L); g.add(L.target); }  // pre-ok: intensity 0: a compile stand-in
-      g.userData.sig = want; g.name = 'craftLightStandIns'; lightStandIns = g;
+      g.userData.sig = want; g.name = 'craftLightStandIns';
+      if (k !== 'task') Object.defineProperty(g, 'visible', { configurable: true,
+        get() { const P = this.parent, sg = LSI.sig; return !(P && sg && sg !== '0,0' && craftLightsDrawnIn(P)); },
+        set(v) {} });
+      LSI.by.set(k, g);
     }
-    if (!lightStandIns.children.length) return fn();
-    scene.add(lightStandIns);
-    try { return fn(); } finally { scene.remove(lightStandIns); }
+    return g;
+  }
+  function craftLightsGuess(fn) {
+    const sg = craftLightSig();
+    if (sg && sg !== '0,0') return fn();   // (no model yet at the town step: the one loading builds it at 'spec'; lever 2's groups hide themselves)
+    if (LIGHT_LAYOUT) { syncLightLayout(scene); return fn(); }   // (lever 2: the world's own group, live)
+    const g = lightStandIns(craftLightsWant());
+    if (!g.children.length) return fn();
+    scene.add(g);
+    try { return fn(); } finally { scene.remove(g); }
+  }
+  // ONE LIGHT LAYOUT PER SCENE IN THE FRAMES TOO (29 Nov, the user's shader lever 2: "do"): the key state of a cold load showed
+  // every lit material of the shed linked TWICE - before the aircraft was in it (1 point, 5 spots) and with its own 2 point + 1
+  // spot - and the world's the same. Each scene keeps its group (above); this puts it there and keeps its signature the model's
+  function syncLightLayout(S) {
+    if (!LIGHT_LAYOUT || !S) return;
+    // (the model's signature walks its graph: once per model, and again every 120 calls - setupLights adds the lamps' lights
+    //  after the model is made)
+    if (LSI.m !== model || ++LSI.n >= 120) { LSI.m = model; LSI.n = 0; LSI.sig = craftLightSig(); }
+    const sg = LSI.sig, has = sg && sg !== '0,0';
+    const g = lightStandIns(has ? sg : craftLightsWant(), S);
+    if (g.children.length && g.parent !== S) S.add(g);
   }
   // the shed as the roll-out shot draws it, for one synchronous call: the craft in the shed (a world compile may hold it
   // in the world scene - it goes back there), model.grp shown (its nav / landing / taxi lights: three counts only the
@@ -23275,6 +23413,7 @@
     if (inShed) hoTreesTick();   // HANGAR-OUTDOORS: the room's tree cards, once the world's sheets are baked   // G3630 (HANGAR-VIEW): a face a frame when a new view is wanted
     const shedSh = inShed && !studioOn && window.SHED_SHADOW ? SHED_SHADOW.pre(renderer, garageScene(), camera, hangar) : false;
     if ((!inGarage || studioOn) && window.SHED_SHADOW && SHED_SHADOW.held()) SHED_SHADOW.release();   // (G3726: no shed in the studio)
+    syncLightLayout(inGarage && !introAt ? garageScene() : scene);   // (lever 2: one light layout per scene)
     if (aa) framePresented = aa.render(inGarage && !introAt ? garageScene() : scene, camera) !== 'held';
     else renderer.render(inGarage && !introAt ? garageScene() : scene, camera);
     // PERF-LEAD (23 Nov, ROWS 14 / 15): THE TIME THE SCREEN SHOWED NO NEW PICTURE. A held frame costs its 100-230 ms in the
@@ -24134,6 +24273,7 @@
     shedCompileStarted = true;   // G1999b: from here a new light set preps (GARAGE_LIGHTS_PREP)
     const done = () => { envDeferred = false; if (envDirty || !envPM) { envDirty = false; bakeHangarEnv(); } if (hangar && hangar.bakeGroundShadow) hangar.bakeGroundShadow(renderer, hangarScene); };
     if (inGarage) shedDayTick();   // C0c: the day first - the passes compile what first light draws, the bake shoots it once
+    if (inGarage) syncLightLayout(garageScene());   // (lever 2, 29 Nov: the shed compiles with the light layout its frames draw)
     if (typeof renderer.compileAsync !== 'function' || !hangar) { done(); return; }
     // A PLACEHOLDER ENVIRONMENT FIRST: a program's key says whether the scene
     // has an environment map (and its size), so a room compiled without one

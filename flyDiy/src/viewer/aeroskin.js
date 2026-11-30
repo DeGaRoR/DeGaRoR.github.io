@@ -5382,7 +5382,42 @@ function aeroFinishU(THREE, m, U, row, o) {
 // that a second time is the exact trap this file's header describes, and it
 // would darken the flown aeroplane against the one in the editor by the
 // square of the transfer — visible, and easy to misread as a lighting bug.
+// THE FINISH MERGE (EXPERIMENTAL, ?finmerge=1 only; the user's picks on the shader ledger, 29 Nov: "walnutFig drop, maple drop,
+// walnut drop, leatherDark merge, pleatLeather merge, alclad merge, agedAlu merge, panelMetal merge, rubberGrip merge, castAlu
+// merge, liner merge, headliner merge, exhaust merge, plasticWorn merge ... This is experimental though, and we should assess the
+// change visually on existing planes"). A dropped or merged finish draws as its nearest kept one (PERF-LEAD's targets, open to the
+// user's word): the section keeps its own colour, dials and everything else; only the finish's row (its sheet, roughness, metal,
+// clear coat) and its scuff class follow the target. Off, nothing here runs.
+// (ON BY DEFAULT since 29 Nov ~15:00, the user on the v3 stills of six aeroplanes: "I'm fine with the new looks"; ?finmerge=0 the old way)
+const AERO_FINISH_MERGE = (() => { try { return !(typeof location !== 'undefined' && /[?&]finmerge=0(?:&|$)/.test(location.search)); } catch (e) { return true; } })()
+  // v2, the user's rules (29 Nov ~14:00): "keep each big skin material, and some inside material; dashboard; liner; seats, merge
+  // all that can be merged. On the interior materials, only keep the hammered metal, a carbon finish ... a painted trim on top ...
+  // get rid of the exotic metals, we keep a clean and a dirty plastic ... a good rubber too ... 2 transparent materials".
+  // KEPT (16): the skins fabric, ply, alclad, composite (carbon), gelcoat, bareAlu, steelTube, spruce; inside sillAlu (hammered),
+  // trim (painted), liner (one cloth: liner, headliner, vinyl, webbing), leather (the seats); plastic (clean), plasticWorn (dirty),
+  // rubber; acrylicEdge (the transparent plastic; the glass is its own material). Interior woods go to painted trim.
+  // v3 (the user, 29 Nov ~14:20): "keep the dash black material and the metal panel. Drop the hammered metal instead, and you may
+  // only use the black vynil/leather material instead of the brown one for now" - leatherDark and panelMetal kept, sillAlu goes to
+  // panelMetal, every leather and the vinyl go to the black leather AND take its colour (AERO_FINISH_ADOPT)
+  ? { walnutFig: 'trim', maple: 'trim', walnut: 'trim',
+      leather: 'leatherDark', pleatLeather: 'leatherDark', hide: 'leatherDark', trimVinyl: 'leatherDark',
+      headliner: 'liner', webbing: 'liner', sillAlu: 'panelMetal',
+      agedAlu: 'bareAlu', castAlu: 'bareAlu', fireFoil: 'bareAlu', chrome: 'bareAlu', bronze: 'bareAlu', copper: 'bareAlu',
+      exhaust: 'steelTube',
+      plasticScr: 'plasticWorn', plasticGrn: 'plastic',
+      rubberGrip: 'rubber' }
+  : null;
+// ONE CLEAR-COAT CLASS ON BY DEFAULT (perf-lead-20, the user 30 Nov: "Yes, make the ready" on the 30 Nov bench; ?ccall=0 the old way)
+const AERO_CC_ALL = (() => { try { return typeof location !== 'undefined' && !/[?&]ccall=0(?:&|$)/.test(location.search); } catch (e) { return false; } })();
+const AERO_FINISH_ADOPT = new Set(['leather', 'pleatLeather', 'hide', 'trimVinyl']);
 function aeroMaterial(THREE, o) {
+  // (a section with no colour of its own keeps its OLD finish's colour - the 29 Nov stills: the C172's dark leather coaming came
+  //  out brown as the merged leather; only the surface follows the target)
+  if (AERO_FINISH_MERGE && AERO_FINISH_MERGE[o.finish]) {
+    const src = AERO_FINISH[o.finish];
+    const adopt = AERO_FINISH_ADOPT.has(o.finish);   // (the black leather's own colour, the user's word: no brown left)
+    o = Object.assign({}, o, { finish: AERO_FINISH_MERGE[o.finish] }, (!adopt && o.tint == null && o.tintLin == null && src) ? { tint: src.base } : {});
+  }
   // fieldM IS PART OF THE KEY, and leaving it out was a real bug: the cage
   // and the tail build in cage units and hand over CAGE_UNIT x planeScale,
   // while the wing and the flown payload are already metric and hand over 1.
@@ -5479,7 +5514,11 @@ function aeroMaterial(THREE, o) {
   // hand. One more program per SURF value (the material type is in three's
   // program key), which is four, not thirty.
   const ccK = o.ccK != null ? o.ccK : 1;
-  const Phys = (row.cc || 0) * ccK > 0;
+  // THE ONE CLEAR-COAT CLASS (29 Nov, the shader lever 1, ?ccall=1 for now): a row with no clear coat made a MeshStandardMaterial and
+  // the rows with one a MeshPhysicalMaterial with clearcoat - two programs for every part, flag and light layout (the key state:
+  // bare / hammered / cast alloy, tube and leather apart from fabric, ply, spruce, trim and acrylic). With the switch every skin is
+  // Physical with at least a 1e-4 coat: one class, the coat invisible where the row has none
+  const Phys = AERO_CC_ALL || (row.cc || 0) * ccK > 0;
   const m = new (Phys ? THREE.MeshPhysicalMaterial
                       : THREE.MeshStandardMaterial)({
     // the section's pick, or the finish's own colour. sRGB in, linear out
@@ -5509,7 +5548,7 @@ function aeroMaterial(THREE, o) {
   m.defines = { AEROSKIN_SURF: o.surf ? 1 : 0 };
   if (Phys) {
     m.defines.STANDARD = ''; m.defines.PHYSICAL = '';
-    m.clearcoat = Math.max(0, Math.min(1, row.cc * ccK));
+    m.clearcoat = Math.max(AERO_CC_ALL ? 1e-4 : 0, Math.min(1, (row.cc || 0) * ccK));
     m.clearcoatRoughness = row.ccR != null ? row.ccR : 0.2;
     m.transmission = 0;
   }
@@ -5989,7 +6028,7 @@ function aeroLabRefresh(THREE, kind, key, field) {
       // THE CLASS CHANGED: a clear coat on a row that had none (or gone from
       // one that had) — the material cannot become Physical in place, so it
       // leaves the pool and the next build makes the right one
-      const wantPhys = (row.cc || 0) * (ud.aeroCcK != null ? ud.aeroCcK : 1) > 0;
+      const wantPhys = AERO_CC_ALL || (row.cc || 0) * (ud.aeroCcK != null ? ud.aeroCcK : 1) > 0;
       if (wantPhys !== !!m.isMeshPhysicalMaterial)
         for (const [k, v] of AERO_POOL) if (v === m) AERO_POOL.delete(k);
     }

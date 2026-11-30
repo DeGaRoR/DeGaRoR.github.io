@@ -9,7 +9,8 @@
 # ROWS FILE: one row a line, fields split by ';' (blank lines and # comments skipped):
 #     TAG ; BUILT DIR ; QUERY ; PROFILE ; MODE ; EXTRA
 #   TAG      one word, the row's name (its log is <out>/<TAG>.log)
-#   BUILT DIR  a BUILT flyDiy parent dir (served read-only), e.g. D:/Dev/perfcodex-built
+#   BUILT DIR  a BUILT flyDiy parent dir (served read-only), e.g. D:/Dev/perfcodex-built - or a LIVE page's address
+#            (https://degaror.github.io/flyDiy/): loaded over the network as a player loads it, no server stood
 #   QUERY    the page's query without '?', or '-' (e.g. mode=sandbox&pace=16)
 #   PROFILE  'new' = a fresh Chrome profile (a COLD load), or a name: the profile <out>/profile_<name> is kept, so the
 #            first row that names it is cold and the next ones are a returning player's (WARM)
@@ -69,7 +70,7 @@ while IFS= read -r line || [ -n "$line" ]; do
   IFS=';' read -r a b c d e f <<< "$line"
   a=$(trim "$a"); b=$(trim "$b"); c=$(trim "$c"); d=$(trim "$d"); e=$(trim "$e"); f=$(trim "$f")
   [ -n "$a" ] && [ -n "$b" ] || { echo "load_matrix: a row needs a TAG and a BUILT DIR: $line"; exit 2; }
-  [ -n "$LM_DRY" ] || [ -f "$b/flyDiy/dev.html" ] || { echo "load_matrix: no built page at $b/flyDiy/dev.html (row $a)"; exit 2; }
+  [ -n "$LM_DRY" ] || [[ "$b" == http* ]] || [ -f "$b/flyDiy/dev.html" ] || { echo "load_matrix: no built page at $b/flyDiy/dev.html (row $a)"; exit 2; }
   case " ${R_TAG[*]} " in *" $a "*) echo "load_matrix: the tag $a is used twice"; exit 2 ;; esac
   R_TAG[$N]=$a; R_DIR[$N]=$b; R_Q[$N]=${c:--}; R_PROF[$N]=${d:-new}; R_MODE[$N]=${e:-H5K}; R_EXTRA[$N]=${f:--}; N=$((N + 1))
 done < "$ROWS"
@@ -107,12 +108,16 @@ for i in $(seq 0 $((N - 1))); do
   if [ "$PROF" = new ]; then UDD="$OUT/profile_new_$TAG"; rm -rf "$UDD"; KIND=cold
   else UDD="$OUT/profile_$PROF"; if [ -d "$UDD" ]; then KIND=warm; else KIND=cold; fi; fi
   case "$MODE" in H5K) M="--headed --size 5120,1440" ;; HL) M="--size 1920,1080" ;; H*) M="--headed --size ${MODE#H}" ;; *) echo "$TAG: NOT RUN - unknown MODE $MODE" | tee -a "$SUM"; continue ;; esac
-  URL="http://localhost:$PORT0/flyDiy/dev.html"; [ "$Q" = - ] || URL="$URL?$Q"
+  URL="http://localhost:$PORT0/flyDiy/dev.html"
+  # A BUILT DIR that is an address (http...) is a LIVE page, loaded as a player loads it (the network, GitHub Pages' headers,
+  # the service worker): no server is stood (the user 30 Nov: "the real page is live ... test it rather than localhost")
+  LIVE=; [[ "$DIR" == http* ]] && { URL=$DIR; LIVE=1; }
+  [ "$Q" = - ] || URL="$URL?$Q"
   X=; [ "$EXTRA" = - ] || X=$EXTRA
   if [ -n "$LM_DRY" ]; then t=dry; cp "$LM_DRY" "$L"; mkdir -p "$UDD"
   else
     t=$(COOL) || { echo "$TAG: NOT RUN - the package stayed too hot (LM_COOL) for 15 min, or the sensor feed is gone: STOP" | tee -a "$SUM"; exit 4; }
-    serve "$DIR" || exit 6; HOLD
+    [ -n "$LIVE" ] || serve "$DIR" || exit 6; HOLD
     timeout $(( SECS + 90 )) node "$T/boot_perf.js" --url "$URL" --udd "$UDD" --secs $SECS --after $AFTER --tag $TAG --out "$OUT/$TAG.json" ${EVALF:+--eval-file "$EVALF"} ${DUMPF:+--dump-file "$DUMPF" "$OUT/$TAG.flightlog.json"} $M $X > "$L" 2>&1 || mine "$UDD"
   fi
   # PERF-TRACE's ten lines on the row's flight log (the step's kind, the programs that held it, first uses, long tasks)
