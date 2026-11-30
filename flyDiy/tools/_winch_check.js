@@ -15,6 +15,8 @@
 //   AUTOPILOT the hands up the line, the game's pilot 2 s after the release (the page's handover): GLIDE
 //   CIRCUIT   the glider's circuit to a landing on the runway after the launch
 //   PERF      the line's cost a frame
+//   DRAWS     (WS-126) the winch merged by material: a handful of draws, no per-draw callback, the same box and fairlead,
+//             a LOD (whole with shadows / its large bags / nothing)
 //   MODULE    the page's half (winch_mode.js) run in node on a three scene: the winch drawn and weathered, a launch, the plate
 //   PAGE      the winch's wiring in the page (winch_mode.js, app.js, the start chooser), by its source
 //   PLACED    THE USER'S PERMANENT WINCH (22 Nov: "the winch on 13/31 at the end ... not where we are taking off usually,
@@ -154,6 +156,45 @@ if (want('PERF')) {
 // ---- MODULE: the page's half run in node - winch_mode.js on a real three scene and the island world, stepped as app.js's
 //      loop steps a tow (towPre, the aeroplane's step, towPost; towDraw a frame; the launch started 3 s on, the autopilot's
 //      hands; the release; towStop): the winch built and weathered in the scene at the far end, the cable drawn, the words ----
+// ---- DRAWS (WS-126, 30 Nov: the permanent winch was ~240 meshes, no LOD, each casting a shadow, each an onBeforeRender
+// forcing a full uniform upload - +239 main draws at the Cub's stand 2 km off). The winch as buildGenProp stands it,
+// before and after WINCH_WX.apply: merged by material (a handful of draws, the same materials), no per-mesh callback,
+// the same box in the world and the same fairlead, the parts' frames carried (aLoc, aBox); a LOD: the whole winch with
+// its shadows to LOD_NEAR, the large bags without shadow to LOD_GONE, nothing past it; a second apply changes nothing.
+if (want('DRAWS')) {
+  const THREE = global.THREE = require(path.join(ROOT, 'vendor', 'three.min.js'));
+  global.window = global.window || globalThis; window.THREE = THREE;
+  globalThis.AEROWX = globalThis.AEROWX || require(path.join(ROOT, 'src', 'viewer', 'aeroweather.js'));
+  globalThis.MATLIB = window.MATLIB = window.MATLIB || require(path.join(ROOT, 'src', 'viewer', 'matlib.js'));
+  for (const fl of ['_gear_kit.js', '_gear_gen.js', '_winch_gen.js', '_winch_weather.js']) require(path.join(__dirname, fl));
+  const WG = window.WINCH_GEN, WX = window.WINCH_WX, OBR = THREE.Object3D.prototype.onBeforeRender;
+  const g = new THREE.Group(); g.position.set(1234, 56, -789); g.rotation.y = 0.7; g.scale.setScalar(1.1);
+  const m = WG.build({ wx: 1, cableLen: 0, chute: 0 }); g.add(m);
+  m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); g.updateMatrixWorld(true);
+  const census = root => { let meshes = 0, obr = 0, tris = 0; const box = new THREE.Box3(), mats = new Set();
+    const walk = o => { if (o.isLOD) { walk(o.levels[0].object); return; }
+      if (o.isMesh) { meshes++; if (o.onBeforeRender !== OBR || (o.material.onBeforeRender && o.material.onBeforeRender !== THREE.Material.prototype.onBeforeRender)) obr++; mats.add(o.material); box.expandByObject(o, true); const q = o.geometry; tris += (q.index ? q.index.count : q.attributes.position.count) / 3; }
+      for (const c of o.children) walk(c); };
+    walk(root); return { meshes, obr, tris: Math.round(tris), mats: mats.size, box }; };
+  const B = census(m), fl0 = WG.fairlead(m, 0);
+  WX.apply(m, { macro: WX.PRESETS.club });
+  const A1 = census(m), fl1 = WG.fairlead(m, 0), lod = m.getObjectByName('winch:lod');
+  const near = lod ? lod.levels[0].object.children : [], far = lod && lod.levels[1] ? lod.levels[1].object.children : [];
+  const attrs = near.every(x => x.geometry.attributes.aLoc && x.geometry.attributes.aBox);
+  const dBox = Math.max(B.box.min.distanceTo(A1.box.min), B.box.max.distanceTo(A1.box.max)), dFl = fl0.distanceTo(fl1);
+  const levels = lod ? lod.levels.map(l => l.distance) : [];
+  const shadows = near.filter(x => x.castShadow).length === near.length && far.every(x => !x.castShadow) && far.length > 0 && far.length < near.length;
+  WX.apply(m, { macro: WX.PRESETS.club }); const A2 = census(m);
+  const cam = new THREE.PerspectiveCamera(60, 1, 0.1, 1e5), wp = new THREE.Vector3(), seen = [];
+  if (lod) { lod.getWorldPosition(wp); for (const d of [50, WX.LOD_NEAR + 20, WX.LOD_GONE + 20, 2000]) { cam.position.set(wp.x + d, wp.y + 2, wp.z); cam.updateMatrixWorld(true); lod.update(cam); seen.push(d + ' m ' + lod.levels.map(l => l.object.visible ? l.object.children.length : '-').join('/')); } }
+  const src = fs.readFileSync(path.join(__dirname, '_winch_weather.js'), 'utf8'), noPerDraw = !/uniformsNeedUpdate|onBeforeRender|uWxInv/.test(src.replace(/\/\/[^\n]*/g, ''));
+  const ok = B.meshes > 150 && A1.meshes <= 16 && A1.obr === 0 && A1.mats === B.mats && A1.tris === B.tris && dBox < 1e-3 && dFl < 1e-6 && attrs &&
+    levels.join() === [0, WX.LOD_NEAR, WX.LOD_GONE].join() && WX.LOD_NEAR <= 300 && WX.LOD_GONE <= 900 && shadows && A2.meshes === A1.meshes && noPerDraw &&
+    seen.length === 4 && /^2000 m -\/-\/0$/.test(seen[3]);
+  row('DRAWS', ok, 'the permanent winch: ' + B.meshes + ' meshes (' + B.obr + ' with an onBeforeRender) merged into ' + A1.meshes + ' (' + A1.obr + '), ' + A1.mats + ' materials of ' + B.mats + ', ' + A1.tris + ' triangles of ' + B.tris +
+    '; the world box moved ' + f(dBox * 1000, 3) + ' mm, the fairlead ' + f(dFl * 1000, 4) + ' mm; aLoc + aBox ' + (attrs ? 'carried' : 'MISSING') + '; the LOD at ' + levels.join(' / ') + ' m (far: ' + far.map(x => x.name.replace('winch:far:', '')).join(', ') + ', shadows ' + (shadows ? 'near only' : 'WRONG') + '); shown: ' + seen.join(', ') +
+    '; a second apply ' + (A2.meshes === A1.meshes ? 'a no-op' : 'MERGED AGAIN') + '; per draw ' + (noPerDraw ? 'nothing (no onBeforeRender, uniformsNeedUpdate or uWxInv in _winch_weather.js)' : 'SOMETHING'));
+}
 if (want('MODULE')) {
   const THREE = global.THREE = require(path.join(ROOT, 'vendor', 'three.min.js'));
   global.window = global.window || globalThis; window.THREE = THREE;
@@ -173,7 +214,8 @@ if (want('MODULE')) {
       res.to = await WMd.winchStart({ THREE, scene, world: W, sim, def, hands: true });
       const T = WMd.tow, mdl = T.model; res.inScene = !!mdl && mdl.parent === scene && !!T.rope && T.rope.parent === scene;
       let meshes = 0, hooked = 0; mdl.traverse(o => { if (o.isMesh) { meshes++; if (o.material && o.material.onBeforeCompile && /winch/.test(String(o.material.customProgramCacheKey && o.material.customProgramCacheKey()))) hooked++; } });
-      res.meshes = meshes; res.hooked = hooked;
+      // (WS-126: the winch is merged by material - its parts counted by the merge, its draws by the scene)
+      res.meshes = (mdl.userData.wxMerged && mdl.userData.wxMerged.meshes) || 0; res.draws = meshes; res.hooked = hooked;
       const fp = T.line.carP, d0 = Math.hypot(fp[0] - P0.x, fp[2] - P0.z); res.far = d0;
       res.words.push(WMd.towWords());
       for (let fr = 0; fr < 60 * 120; fr++) {
@@ -196,7 +238,7 @@ if (want('MODULE')) {
     } catch (e) { res.err = e.message; }
     const ok = !res.err && res.inScene && res.meshes > 150 && res.hooked > 0 && res.rel && /top of the launch/.test(res.rel) && res.relH > 150 && res.stopped && /^on the winch: /.test(res.words[1] || '') && /^off the cable/.test(res.words[2] || '') &&
       res.perm && res.perm.reused && res.perm.built === 0 && res.perm.stays && Math.abs(res.perm.L - 900) < 5;
-    row('MODULE', ok, res.err ? 'THREW: ' + res.err : 'winch_mode.js in node: ' + res.to + '; the winch in the scene (' + res.meshes + ' meshes, the club\'s weathering on ' + res.hooked + ' of them, the fairlead ' + f(res.far, 0) + ' m from the start), the cable drawn; ' +
+    row('MODULE', ok, res.err ? 'THREW: ' + res.err : 'winch_mode.js in node: ' + res.to + '; the winch in the scene (' + res.meshes + ' parts merged into ' + res.draws + ' meshes, the club\'s weathering on ' + res.hooked + ' of them, the fairlead ' + f(res.far, 0) + ' m from the start), the cable drawn; ' +
       'the launch by the hands: ' + (res.rel ? res.rel + ' at ' + f(res.relH, 0) + ' m' : 'NEVER RELEASED') + '; the plate: "' + res.words.join('" / "') + '"; towStop ' + (res.stopped ? 'cleared it' : 'LEFT IT') + '; a PERMANENT winch 900 m ahead: ' + (res.perm ? (res.perm.reused ? 'the cable to it (' + f(res.perm.L, 0) + ' m, ' + res.perm.built + ' built)' : 'NOT USED') + ', ' + (res.perm.stays ? 'still standing after the launch' : 'REMOVED') : '-'));
     placed().then(finish);
   })();
