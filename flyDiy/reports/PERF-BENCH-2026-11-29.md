@@ -1,4 +1,52 @@
-# The performance benchmark, 29 Nov 2026 (PERF-LEAD) - updated Mon 30 Nov 01:30
+# The performance benchmark, 29 Nov 2026 (PERF-LEAD) - updated Mon 30 Nov 02:10 (the prototypes' bench)
+
+## TONIGHT'S BENCH, 30 Nov 01:21-01:56 (the box quiet, the user's go via A0; evidence `flydiy-notes/evidence/perf-bench2-2026-11-30-0121`)
+
+The Cessna T-RUEX, headed 5K, cold profile. One load or one flight per line (Suzanne: her 3rd load; her reference becomes
+the median of 3). The lab = L40R + lever 2 + plain cube + finish merge + shortcuts on + far terrain rows on; "all on" adds
+the four prototypes and the two lab switches (`propmaps=1&cutfold=1&pavlite=1&lifesteps=1&ccall=1&scuffopt=liteone`).
+
+| Cold load | Garage on screen | World ready | Programs | Shader compile | Pavement link | Cutaway programs |
+|---|---|---|---|---|---|---|
+| **Suzanne** (load 3 tonight; median of 3) | 61.0 s (**56.3**) | 124.4 s (**147.2**) | 616 (**618**) | 27.1 s | 45.2 s | - |
+| Lab, prototypes off | 45.2 s | 96.8 s | 611 | 21.1 s | 44.0 s | 24 |
+| Lab, prototypes all on | **43.6 s** | 109.6 s | **500** | **17.8 s** | 43.4 s | **2** |
+
+| The 8-min Cessna journey (B3) | Seconds at 29+ fps | Frames over 50 ms | Time in frames over 50 ms | Frames over 100 ms (worst) | GPU median / 90th | Roll-out screen |
+|---|---|---|---|---|---|---|
+| **Suzanne** | 46.9 % | 7.4 % | 21.8 s | 14 (284 ms) | 34.1 / 48.6 ms | 96.4 s |
+| Lab, all on | **65.7 %** | **3.4 %** | **10.8 s** | 16 (350 ms) | **30.5 / 44.8 ms** | **83.9 s** |
+
+Notes: no page error in any load; the material programs with the crash cut went 24 -> 2 with cutfold (the cut is folded into
+the base programs). MOBILE-LOOP's phone build (4 s, 01:34:40-44, nice 19) fell in Suzanne's flight at world t ~132 s: no
+frame over 100 ms in that window, the row stands. There was no lab flight with the prototypes off, so the flight's gain is the
+lab and the prototypes together.
+
+### Tonight's reading
+
+1. **The garage comes ~11-13 s sooner than Suzanne (-20 %)**: 43.6 / 45.2 s against her 53-61 s (median 56.3). Half of it
+   is shader compile (27.1 -> 21.1 s with almost the same program count: the plain cube and the merged finishes make
+   programs cheaper, not fewer). Two lab loads against three of hers, on the same night for one of them - the first gain
+   at load that is outside the noise.
+2. **The prototypes do cut programs by the hundred** (611 -> 500, -18 %; compile -3.3 s), but the garage only moves 1.6 s
+   more. The compile is no longer the whole garage wait.
+3. **A lead for the garage: in the lab, the garage shows ~1 s after the pavement program links** (44.0 / 45.2 s and
+   43.4 / 43.6 s). The pavement program is still ~44 s on every build, pavlite or not (pavlite: no gain in the browser). If
+   the garage waits for it, linking it after the garage shows is the next lever - to prove first.
+4. **The flight is clearly smoother**: seconds at 29+ fps 47 -> 66 %, the time spent in slow frames halved, the GPU 3.6 ms
+   lighter, the roll-out screen 12.5 s shorter. **The freezes are not better** (14 vs 16 over 100 ms): the worst come in the
+   first 20 s of taxi on both builds (284 / 350 ms at t+11 s) - lifesteps does not reach them; they are the next target.
+5. **The world behind the garage stays noisy** (97 / 110 s lab, 124-181 s Suzanne): better on the lab, not ranked between the
+   lab's two loads.
+
+### Keep / drop (proposal)
+
+| Switch | Browser result | Proposal |
+|---|---|---|
+| propmaps + cutfold + ccall + scuffopt=liteone | programs -111, compile -3.3 s, cutaway 24 -> 2, no error | KEEP: default on in one ready, after the crash-cut look in game |
+| pavlite | pavement link unchanged (~44 s) | DROP for now; the lever is WHEN the pavement links, not its size |
+| lifesteps | the freezes not fewer | keep OFF; the taxi-start freezes need their own look |
+
 
 The user, 29 Nov: "keep going, don't forget to set clear benchmarks and improvements against it", and ~17:10: "the initial
 benchmark should be the version right before the credits restart. We'll call that one Suzanne, and compare against it".
@@ -22,11 +70,11 @@ GPU (RTX 3080, 5120x1440, cold profile). Node or headless figures appear only as
 
 | # | Measure | How it is taken | SUZANNE | State |
 |---|---|---|---|---|
-| B1 | Cold load: the garage on screen (s) | boot_perf, Cessna seeded, cold profile, headed 5K | **54.8 s** (56.3 / 53.3) | measured 29 Nov 20:55-21:30 (shared box) |
-| B1w | Cold load: the world ready behind the garage (s) | same load, `FLYDIY_LAB.gfS.ms` | **163.9 s** (147.2 / 180.5) | measured; this one swings 112-194 s between loads of one build - judge on 3+ loads, quiet |
-| B1p | Cold load: shader programs linked | same load, the 'prog' events | **618** (both loads) | measured |
+| B1 | Cold load: the garage on screen (s) | boot_perf, Cessna seeded, cold profile, headed 5K | **56.3 s** (56.3 / 53.3 / 61.0, median of 3) | measured 29 Nov 20:55-21:30 + 30 Nov 01:52 |
+| B1w | Cold load: the world ready behind the garage (s) | same load, `FLYDIY_LAB.gfS.ms` | **147.2 s** (147.2 / 180.5 / 124.4) | measured; this one swings 97-194 s between loads - judge on 3+ loads, quiet |
+| B1p | Cold load: shader programs linked | same load, the 'prog' events | **618** (618 / 618 / 616) | measured |
 | B2 | The garage's GPU frame, the livery's share | `?recgpu=pass:1`, markings on / off (`decal_knockout_init.js`) | **14.5 ms** (all passes); the scene pass 9.6 ms with the markings, 9.8 without: **the livery costs nothing measurable** | measured |
-| B3 | The flight: seconds at 29+ fps, frames > 100 ms, GPU median | the 8-min Cessna journey (`journey_first8_cessna.json`) | **not yet** (context L40N with the Cub: 73.2 %, 7 frames, 24.8 ms) | Suzanne's row booked Mon 06:00 |
+| B3 | The flight: seconds at 29+ fps, frames > 100 ms, GPU median | the 8-min Cessna journey (`journey_first8_cessna.json`) | **46.9 %**, **14** frames (worst 284 ms), GPU **34.1 ms**, roll-out screen 96.4 s | measured 30 Nov 01:30 |
 | B4 | The Chinook's roll-out: the screen after Go (s) | the Chinook from the garage, Go at once | **not yet** (context: the user's log, 146 s) | after B3 |
 
 ## The rows against Suzanne (B1, Cessna, shared box)
@@ -60,7 +108,7 @@ attempt also met a leftover hand-started server on port 8793 - killed; the port 
 | Prototype: lighter pavement program (?pavlite=1) | perf-lab2 | B1 (pavement link) | node estimate: 759 KB -> 273 KB of unrolled shader code | browser row Mon 06:00 |
 | Prototype: the world's build cut into small steps (?lifesteps=1) | perf-lab2 | B3 (hitches) | node: identical output; the HLOD steps not done (~1 day) | browser row Mon 06:00 |
 
-## What it means (the reading, 30 Nov 01:30)
+## What it meant before tonight's bench (the reading, 30 Nov 01:30 - points 3, 4 and 6 are superseded by "Tonight's reading" above)
 
 1. **Loading did not get worse; the plane got heavier.** The "it feels longer" of the evening is the switch from the stock
    'Garage Special' (garage 32-33 s) to the Cessna T-RUEX (garage 53-56 s on Suzanne itself). Same code, +22 s for a real
