@@ -90,9 +90,6 @@ const DEF = {
   crest: 6.0, crestH: 3.6, slope: 1.6, stones: 1, stoneR: 0.95, beacon: 0,
   // the net pens
   rows: 2, cols: 4, pen: 12, collar: 0.85, netD: 9, feedShed: 1, buoys: 1,
-  // the seaplane ramp (WS-131): a platform padL long at padH over the water, then a slope of 1 in `grade` to toeD
-  // under it (its length follows: (padH + toeD) x grade), rampW wide between its kerbs; rampMat 0 concrete, 1 timber
-  rampW: 12, padL: 15, padH: 1.2, grade: 9, toeD: 1.0, rampMat: 0, kerbs: 1, kerbH: 0.18,
   // the common ones
   floorY: 0, slopeX: 0, slopeZ: 0, seed: 1, weather: 0.6, aoGround: 0,
 };
@@ -108,6 +105,11 @@ const RAMP_ROWS = [
   ['kerbs', 'kerbs', 0, 1, 1, null, P => P.kind === 5],
   ['bollards', 'bollards', 0, 1, 1, null, P => P.kind === 5],
 ];
+// THE SEAPLANE RAMP'S OWN DEFAULTS (WS-131): a platform padL long at padH over the water, then a slope of 1 in `grade` to
+// toeD under it (its length follows: (padH + toeD) x grade), rampW wide between its kerbs; rampMat 0 concrete, 1 timber.
+// Kept OUT of DEF on purpose: every placed pier, float and wharf resolves its P over DEF, and the island's cook (tools/
+// premises_cook.js) keeps that P byte for byte - a key added there re-cooks the whole harbour for nothing
+const RAMP_DEF = { rampW: 12, padL: 15, padH: 1.2, grade: 9, toeD: 1.0, rampMat: 0, kerbs: 1, kerbH: 0.18 };
 const ROWS = [
   ['the water', [
     ['kind', 'kind', 0, 5, 1, KINDS],
@@ -187,7 +189,7 @@ const PRESETS = {
   'net pens, large': { kind: 4, rows: 3, cols: 5, pen: 14, netD: 12 },
   // WS-131 (the user 30 Nov): the amphibians' ramp - 15 x 12 m of platform 1.2 m over the water, 19.8 m of 1 in 9 to
   // 1 m under it; the tide mark a hand over the water (the slab wet and dark below it)
-  'seaplane ramp': { kind: 5, rampW: 12, padL: 15, padH: 1.2, grade: 9, toeD: 1.0, rampMat: 0, kerbs: 1, bollards: 1, tide: 0.35, lamps: 0, rail: 0 },
+  'seaplane ramp': { kind: 5, rampW: 12, padL: 15, padH: 1.2, grade: 9, toeD: 1.0, rampMat: 0, kerbs: 1, kerbH: 0.18, bollards: 1, tide: 0.35, lamps: 0, rail: 0 },
 };
 
 const CATS = {
@@ -234,7 +236,7 @@ function plan(P0) {
 // ground under it is cut to exactly this (27_premises siteShelves 'slip'); the kit draws its deck on it.
 const KERB_W = 0.3;
 function slipOf(P0) {
-  const P = Object.assign({}, DEF, P0 || {});
+  const P = Object.assign({}, DEF, RAMP_DEF, P0 || {});
   const padL = clamp(+P.padL, 4, 60), padH = clamp(+P.padH, 0.3, 4), toeD = clamp(+P.toeD, 0.3, 3), grade = clamp(+P.grade, 5, 20);
   const sl = (padH + toeD) * grade, L = padL + sl;
   return { x0: -L / 2, xb: -L / 2 + padL, x1: L / 2, hw: clamp(+P.rampW, 6, 40) / 2 + (P.kerbs ? KERB_W : 0), deckHw: clamp(+P.rampW, 6, 40) / 2,
@@ -530,8 +532,8 @@ function buildPens(bags, P, PL, g, wy, rnd, lights) {
 // part under the water wet, dark and weedy. Cost: the slab (+ the planks on timber) and two steel bollards - two draws
 // on concrete, ~150 triangles. The deck is the WORLD'S GROUND (27_premises 'slip'), so its bags carry hitGround.
 const DECK_LIFT = 0.02, SKIRT = 1.5;
-function buildRamp(bags, P, PL, g, wy0, rnd, lights, lod) {
-  const S = slipOf(P), timber = Math.round(+P.rampMat) === 1;
+function buildRamp(bags, P0, PL, g, wy0, rnd, lights, lod) {
+  const P = Object.assign({}, RAMP_DEF, P0), S = slipOf(P), timber = Math.round(+P.rampMat) === 1;
   // the water the cut used: the composer's (P.waterY); with none, the platform on the ground at its middle (the shelf's own fallback)
   const wy = isFinite(P.waterY) ? wy0 : g((S.x0 + S.xb) / 2, 0) - S.yP;
   const yAt = x => wy + slipY(S, x) + DECK_LIFT;
@@ -665,7 +667,7 @@ function randomMarine(seed) {
 }
 
 const catOf = name => CATS[name] || 'industrial';
-window.MARINE_GEN = { DEF, ROWS, PRESETS, BAGS, EXTRA, MAT, KINDS, build, plan, applyFinish, makeFinish, randomMarine, catOf, slipOf, slipY, DECK_LIFT, RAMP_ROWS };
+window.MARINE_GEN = { DEF, ROWS, PRESETS, BAGS, EXTRA, MAT, KINDS, build, plan, applyFinish, makeFinish, randomMarine, catOf, slipOf, slipY, DECK_LIFT, RAMP_ROWS, RAMP_DEF };
 // THE CATALOGUE (PREMISES-CONTRACT section 2). ground.need is 'none': everything
 // here stands in the water on its own piles or floats on it, and cutting a shelf
 // under a pier would flatten the seabed into a table.
