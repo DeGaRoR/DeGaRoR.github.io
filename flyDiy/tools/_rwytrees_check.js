@@ -123,7 +123,12 @@ console.log('GATE RWYTREES - the trees by the runways (' + (FULL ? 'core + full'
   //  met the drawn woods 25 m before the threshold, 19 Oct)
   // (OBSERVATORY-SITE 13 Nov: + mt_strip Ardent Altiport - 13 boxes; no fan: its approach over end 0 is the spur's nose, falling away)
   // (AFB-0220, 13 Nov: + xw_rough, 02/20's rough lane - 14 boxes with mt_strip)
-  check(by('fan').length === 6 && by('box').length === 14 && by('shoulder').join() === '',
+  // (WS-108, 29 Nov - the user: "a vegetation exclusion zone remains at the northern end of the main runway, we need to get rid
+  //  of it and allow the trees to grow freely"; asked about this count: "ok, go with 5 fans, no prob": x_fan13_0 deleted - 5 fans)
+  // (SCENERY-SHIP-23, 30 Nov - the user's Jolene AFB (23) save: + a36, the no-trees polygon they drew past The Ridge's (w12) end, read
+  //  as a fan - 6 fans; and 5 more boxes, the save's new strips and no-trees areas (14 -> 19, measured on the branch); the user's AFB (24)
+  //  export + 1 box, w15 Plateau Wild Strip's (19 -> 20))
+  check(by('fan').length === 6 && by('box').length === 20 && by('shoulder').join() === '',
     '1 Jolene\'s runway clearances are named', 'fans ' + by('fan').join(' ') + ' | boxes ' + by('box').length + ' | shoulders ' + by('shoulder').join(' '));
   for (const v of VARIANTS) {
     const O = worlds[v].premises.overlay, off = O.rwyClearances().filter(c => c.off), kinds = [...new Set(off.map(c => c.kind))].sort().join('+') || 'none';
@@ -322,7 +327,8 @@ if (FULL) {
   //  side 4 / taper -0.5; every other strip keeps today's box; no collidable tree stands inside any own clearance)
   // (G3020 rev 28: HOME 0 / 60, w2 4 / 5, w3 6 / 150, w4 0 / 20, w8 12 / 150 - every own clear as authored)
   // (AFB-0220, 13 Nov: + xw_rough, 02/20's rough lane, side 3 / beyond 10 - authored by AFB-0220, not the user; no tree inside it either)
-  const OWN = ['HOME', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7', 'w8', 'xw_rough'], ownNow = (env.premises || env).layers.runways.filter(q => q.clear).map(q => q.id).sort();
+  // (SCENERY-SHIP-23, the user's Jolene AFB (23) save 30 Nov: + w14 strip 23, its own clear as the user authored it - side 10 / beyond 150)
+  const OWN = ['HOME', 'w14', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7', 'w8', 'xw_rough'], ownNow = (env.premises || env).layers.runways.filter(q => q.clear).map(q => q.id).sort();
   const inOwn = OWN.map(id => { const q = land.find(z => z.id === id), a = W0.aerodromes.find(z => z.id === id); if (!q || !a || !a.treeClear) return id + ' none';
     const c = q.clear, Eq = [Math.cos(q.hdg), Math.sin(q.hdg)]; let n = 0;
     for (const Tr of W0.trees) { const dx = Tr.x - q.c[0], dz = Tr.z - q.c[1], u = Math.abs(dx * Eq[0] + dz * Eq[1]), v = Math.abs(-dx * Eq[1] + dz * Eq[0]);

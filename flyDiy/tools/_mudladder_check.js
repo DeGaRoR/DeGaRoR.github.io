@@ -62,12 +62,16 @@ const A = id => W.aerodromes.find(a => a.id === id);
   const w6 = A('w6'), w8 = A('w8'), w7 = A('w7');
   yes(w6 && w6.look === 'dirtwx' && w8 && w8.look === 'dirtwx', 'the Old Community Runway and the Hiking Strip (the showcase) are dirt (weather)', w6 && w6.look + ', ' + (w8 && w8.look));
   yes(w7 && w7.look === 'dirt', 'the New Community Runway (the story\'s) is untouched', w7 && w7.look);
-  const others = W.aerodromes.filter(a => a.premises && a.id !== 'w6' && a.id !== 'w8');
+  // (SCENERY-SHIP-23, 30 Nov: the user's Jolene AFB (23) save gives its new w13 Bear Hilltop the GRASS (weather) look - grasswx,
+  //  surface 21: it follows the weather too, on the grass rungs (dry 0 / wet 13), and is held to them below; every OTHER strip fixed)
+  const w13 = A('w13'), WX = new Set(['w6', 'w8', 'w13']);
+  const others = W.aerodromes.filter(a => a.premises && !WX.has(a.id));
   const fixedNow = () => others.map(a => W.surface(a.x, a.z)).join();
-  const f0 = fixedNow(), seen = {};
-  for (const lv of ['dry', 'firm', 'soft', null]) { W.setGround(lv); seen[lv] = [W.surface(w6.x, w6.z), W.surface(w8.x, w8.z), fixedNow() === f0]; }
+  const f0 = fixedNow(), seen = {}, g13 = {};
+  for (const lv of ['dry', 'firm', 'soft', null]) { W.setGround(lv); seen[lv] = [W.surface(w6.x, w6.z), W.surface(w8.x, w8.z), fixedNow() === f0]; g13[lv] = w13 ? W.surface(w13.x, w13.z) : null; }
   yes(seen.dry.join() === '6,6,true' && seen.firm.join() === '11,11,true' && seen.soft.join() === '12,12,true', 'world.setGround holds both on dirt / firm mud / soft mud; every other strip as it was',
     ['dry', 'firm', 'soft'].map(k => k + ' ' + seen[k][0] + '/' + seen[k][1]).join(', '));
+  yes(w13 && w13.look === 'grasswx' && g13.dry === 0 && [g13.firm, g13.soft].every(c => c === 0 || c === 13), 'Bear Hilltop (w13, the user\'s grass (weather)) stays on the grass rungs: dry ' + g13.dry + ', firm ' + g13.firm + ', soft ' + g13.soft + ' (0 / 13)');
   yes(seen.null[0] === 6 && W.groundForce === null, 'let go: the weather\'s (the sandbox day: dry)');
   // THE SEASON: the first storm day of the plan (rain >= 0.9) at 17:00, then the next days at 15:00 until the dirt is back
   const blocks = C.WEATHER_PLAN.BLOCKS, jdnOf = s => C.SOLAR.jdn(+s.slice(0, 4), +s.slice(5, 7), +s.slice(8, 10));

@@ -44,6 +44,9 @@ const POINTS = {
   ann: { lat: 55.060373, lon: -131.578509, x: -1010.1, z: -1663.3, why: 'the disc ~7 m W / 4 m S of the FAA point' },
   purple: { lat: 55.092773, lon: -131.544800, x: -174.7, z: -5780.2, why: 'the shed at the end of Hydroplant Rd (for the user)' },
   chester: { lat: 55.117115, lon: -131.545932, x: -1141.9, z: -8313.1, why: 'candidate A, picked by the user' },
+  // RE-PINNED 30 Nov (SCENERY-SHIP-23): the user's own scenery save, Jolene AFB (23), moved the Bayside powerhouse 350 m
+  // south-east of candidate A and turned it - the user's place is the point now (10 m, as before); its tree clear moved with it
+  bayside23: { x: -958.82, z: -8614.85, why: 'the user\'s placement in their Jolene AFB (23) save (30 Nov)' },
 };
 
 const fails = [], notes = [];
@@ -130,7 +133,7 @@ for (const e of cat) {
     }
   }
   // the hydro powerhouses (SCENERY-PLACE, 3 Nov): each placed near its point, its tree-clear exclude round it
-  for (const [id, pt, far] of [['hy_s_upper', POINTS.purple, 5], ['hy_s_bayside', POINTS.chester, 10]]) {
+  for (const [id, pt, far] of [['hy_s_upper', POINTS.purple, 5], ['hy_s_bayside', POINTS.bayside23, 10]]) {
     const S = (L.sites || []).find(s => s.id === id);
     if (!S || !(S.items || []).some(it => it.key === 'utility/hydro powerhouse')) { fail(`5 sites: ${id} (a hydro powerhouse) is not in the Jolene record`); continue; }
     const d = Math.hypot(S.at.x - pt.x, S.at.z - pt.z);

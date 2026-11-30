@@ -47,10 +47,15 @@ const world = J => IN.islandWorld('jolene', { premises: JSON.stringify(J) });
   //  harshest ones" - flown on flight_script.js 17 Nov 01:00-02:30, Cub / Jodel / C172 refit / Carbon Cub SS on w4 0.2, w7 0.4,
   //  w1 0.6, w6 0.8: the Cub clears 0.2-0.6, the Carbon Cub SS clears 0.8, the Jodel and the C172 fail some - the user's wish: "we
   //  just measure, and we hope that some can't"; page SvVC49X8qU65hMUy1Gixah). HOME stays flat; xw_rough keeps its 0.55
-  const VET = { w1: 0.6, w2: 0.4, w3: 0.2, w4: 0.2, w5: 0.4, w6: 0.8, w7: 0.4, w8: 0.6, mn_strip: 0.4, nv_strip: 0.4, tw_ski: 0.2, mt_strip: 0.2, xw_rough: 0.55 };
+  // (RE-PINNED 30 Nov, SCENERY-SHIP-23: the user's Jolene AFB (23) save adds three grass strips at the editor's default, the user's
+  //  own rule of 16 Nov - "dirt runways come with a default 2 as base bumpiness": w11 strip 20, w12 The Ridge, w13 Bear Hilltop 0.4,
+  //  the user's numbers, not flown yet; its paved w9 / w14 and the lane w10 flat - the editor's rule, the manifest's fieldPatches)
+  const VET = { w1: 0.6, w2: 0.4, w3: 0.2, w4: 0.2, w5: 0.4, w6: 0.8, w7: 0.4, w8: 0.6, mn_strip: 0.4, nv_strip: 0.4, tw_ski: 0.2, mt_strip: 0.2, xw_rough: 0.55,
+                w11: 0.4, w12: 0.4, w13: 0.4, w15: 0.4 };   // (+ w15 Plateau Wild Strip at the same default: the user's AFB (24) export)
   const recs = FIX.layers.runways.filter(r => r.micro).map(r => r.id + ':' + r.micro.chaos).sort().join(', ');
   world(FIX); const pub = [...SM.live.values()].flat().map(s => s.id).sort().join(', ');
-  const want = Object.keys(VET).sort().map(k => k + ':' + VET[k]).join(', ');
+  // (the pairs sorted as the record's are - 'w11:0.4' sorts before 'w1:0.6' as text, as w11 before w1 never does by id)
+  const want = Object.keys(VET).map(k => k + ':' + VET[k]).sort().join(', ');
   verdict(recs === want && pub === Object.keys(VET).sort().join(', '), `Jolene as shipped is bumpy at the user's marks (16 Nov) only: ${recs || 'none'} in the record (want ${want}), ${pub || 'none'} published; the mine strip and the rest flat`);
 }
 const FIX0 = JSON.parse(JSON.stringify(FIX)); for (const r of FIX0.layers.runways) delete r.micro;

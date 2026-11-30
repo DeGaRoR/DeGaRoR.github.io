@@ -19,7 +19,8 @@
 # THE LAYOUT (v, metres):
 #   east forest    v < -48               tree-system vegetation (areas, `cover.veg`), denser outward
 #   east scrub     -48 .. -27            young spruce / saplings / shrubs; two dirt side tracks to clearings
-#   ROUGH LANE     -26.25 .. -8.25       xw_rough, 18 m FIRM MUD, micro chaos 0.55 (u 330 .. 1330) - Pilot-vetted
+#   ROUGH LANE     -26.25 .. -8.25       xw_rough, 18 m of GRAVEL (WS-114; firm mud until 29 Nov), micro chaos 0.55
+#                                        (u 330 .. 1330) - Pilot-vetted
 #   gap            -8.25 .. -7.5         0.75 m of graded ground (two strips' boxes must not overlap: issues())
 #   CENTRAL BAND   -7.5 .. +7.5          w2 itself, 15 m of the old concrete (fieldPatch: wid 45 -> 15, falloff 60 -> 8),
 #                                        crumbled to dirt but a CLEAN CORE 3-5 m down the middle (the user's choice, 13 Nov)
@@ -286,15 +287,17 @@ LANE_C = P((LANE_U0 + LANE_U1) / 2, LANE_V)
 # after two passes), then held. Its falloff 6 m stops 2.25 m short of the band's centreline (10 m moved the band too)
 LANE_PROFILE = [[0, -1.085], [0.25, -0.936], [0.5, -0.804], [0.75, -0.699], [1, -0.615]]
 RUNWAYS = [{'id': PREFIX + 'rough', 'name': 'Jolene AFB 02R/20L', 'c': list(LANE_C), 'hdg': HDG, 'len': LANE_U1 - LANE_U0, 'wid': LANE_W,
-            'surface': 11, 'look': 'mud', 'band': 1.5, 'pav': {'wet': 0.7}, 'crossfall': 0, 'disp': [0, 0], 'papi': [False, False],
+            'surface': 6, 'look': 'gravel', 'band': 1.5, 'pav': {'wet': 0}, 'crossfall': 0, 'disp': [0, 0], 'papi': [False, False],
             'falloff': 6, 'site': None, 'pattern': None, 'profile': LANE_PROFILE, 'approach': None,
             'clear': {'side': 3, 'beyond': 10, 'taper': 0, 'bushes': True},
             # unmaintained: no windsock on its mast (the user's toppled one), no tie-down spots (the fleet's cook put them on the
             # heaved slabs) - the stage keys 27_premises stageAero reads off any runway entry
             'sock': False, 'ties': False,
             # the bumps (26b_strip_micro.js): chaos 0.55 - between w8's 0.4 (Pilot-vetted) and a rough bush strip's 0.8; class
-            # D roughness, ruts ~6.6 cm, lumps ~4.4 cm, two hazards to see and avoid, the swell's long rolls ~16 cm. FIRM MUD
-            # (SNOW-MUD's 'mud' look, surface 11 MUD_FIRM - the user 13 Nov: mud on the sides)
+            # D roughness, ruts ~6.6 cm, lumps ~4.4 cm, two hazards to see and avoid, the swell's long rolls ~16 cm. GRAVEL
+            # (WS-114, the user 29 Nov: 02R/20L "too dark/unnatural" - "plain bumpy gravel": look 'gravel', surface 6 GRAVEL, the
+            # wet sheen off - pav.wet 0 over the record's 0.45; it was SNOW-MUD's 'mud', surface 11 MUD_FIRM, wet 0.7 - the user
+            # 13 Nov: mud on the sides). The AFB (23) save keeps the mud: the ship manifest's fieldPatches.xw_rough
             'micro': {'chaos': 0.55, 'seed': 20}}]
 
 # ---- 8. w2 ITSELF (the user's entry): applied by the splice as a fieldPatch, never a part entry ---------------------

@@ -320284,3 +320284,47 @@ The user (through A0): "give it to the old physics session, and land this as an 
   - DMGFPS (2 rows): PASS on the L40S tip re-run (4d1ff91de) and on every bisect step - the double battery's heat.
   - TAILWHEEL K5: carried since L40R (ruling (a), WS-065b).
 - FRAMECOST: still red on master since ~7 Nov - NOT 'master's own'; PERF-LEAD's bisect ties its steps (WS-126 the winch's +239 draws ready for L40T).
+
+## SCENERY-SHIP-24 - THE USER'S JOLENE AFB (24) SAVE SHIPPED (+ WS-108 fan off, WS-114 02R/20L gravel) (A0 agent, 30 Nov 2026; claude/ready/scenery-ship-24, READY WITH KNOWN REDS)
+THE FORMAT: the editor's save is record v2 - every polygon an AREA (terrain / surface / material / exclude / ttype empty, their
+entries under `areas` with `src` naming their v1 sources). The same data moved, not a loss: tools/scenery_ship.js folds each
+area back into its v1 entries; the shipped fixture stays v1, and its readers (contracts, the cook, the town kit) read it as before.
+WHAT SHIPPED (the user's saves kept byte for byte: tools/fixtures/scenery_user_jolene_afb24.json, sha 9a1146dc; (23)'s
+scenery_user_jolene_afb23.json stays for PERF-WORLDBUILD's WS-132; the manifest tools/fixtures/scenery_ship_afb19.json keeps its
+name - SCENERYED 15, AFB0220, MUDLADDER and the 02/20 splice read it - and names (24)):
+  - 7 strips: w9 Cove Land (527 m concrete), w10 Cove Sea (2150 m sea lane), w11 strip 20 (235 m grass, profile 8.5 % - warnings
+    only), w12 The Ridge (324 m grass), w13 Bear Hilltop (344 m grass, weather look grasswx), w14 strip 23 (1629 m asphalt, a 29 m
+    cut into the hill at its worst, its own tree clear), w15 Plateau Wild Strip (831 m grass); roads r48-r55 (r1 joined at j12),
+    sites s44-s57 (strip 23's terminal / tower / services, the floats, the lookout cabs, the hydro), objects o94-o117, areas a35-a38.
+  - each strip: an aerodrome (stripAllows: land strips wheels, w10 floats), a CONTRACT_FIELDS row (in NO provider's fields: no job
+    flies there - the story session's, parked), GAME_NAMES for the named ones (w11 / w14 keep the editor's 'strip 20' / 'strip 23':
+    the user's own renaming then reaches the game), cooked fleet spots (w9 12, w10 0, w11 9, w12 0, w13 9, w14 12, w15 9 -
+    PREM_STORE.spots), on the map, no tree on any of them (analysed on the composed island). Bumps: the grass ones keep the
+    editor's 0.4; the paved w9 / w14 and the lane w10 flat (the editor's own rule for paved strips: fieldPatches micro null, no key).
+  - the town (Metlakatla) is in the save, identical to the shipped one entry by entry: held back (except), ships as it stands.
+  - the user moved the Bayside hydro hy_s_bayside 350 m: shipped, its tree clear moved with it (fieldPatch; NAVAID re-pinned to the
+    user's place). xw_o_plough (02/20's playground) is not in the save: KEPT until the user confirms (the ship's rule).
+  - every older fieldPatch stays (the save now carries their values; MUDLADDER / AFB0220 read them). A re-ship lays them on again
+    (this ship did: the (24) save's xw_rough, w9 / w10 / w14, hy_s_bayside_clear shipped as patched).
+WS-108: x_fan13_0 deleted (the user 29 Nov; their save removes it too), RWYTREES 1's fan count (5, + the user's a36 = 6).
+WS-114 (the user 29 Nov: "plain bumpy gravel"): xw_rough look gravel, surface 6, pav.wet 0, micro 0.55 / 20 kept - in the part
+(tools/jolene_parts/afb0220.py, re-spliced) and as fieldPatches.xw_rough; AFB0220 2 re-pinned with the user's words + a row that
+the manifest's patch is the fixture's lane; CONTRACT_FIELDS xw_rough surf 'gravel'.
+RE-PINS (each the user's export as the reason, by name): CONTRACTS / TAXICLEAR / MAPBAKE 17 -> 24 runways; MAPBAKE sizes (projection
+108 KB, infra 83 / 22.5 KB); MICRO VET + w11 / w12 / w13 / w15 0.4 (and its pair sort fixed: 'w11:0.4' sorts before 'w1:0.6');
+MUDLADDER: w13's grass (weather) held to the grass rungs, every other strip fixed; RWYTREES 1 boxes 20, 9 own clears + w14;
+RWYLIGHTS w14 37 of 68 as measured (the user's roads / apron along it); NAVAID hy_s_bayside; SCENERYED 13 r1 = the save's;
+PREMISES 21c the user's road beds r48-r54; UISMOKE map places + 7, roads 128.
+GATES (branch chunks on 03656e62a, jobs=1; no base slice - A0 diffs L40T's battery by name against L40S's). KNOWN REDS, explained:
+  - LINEUP (HOME cub's departure) and WORLD 'island: 13/31 approaches under 4 % both ways': WS-108's trees at 13/31's NW end - the
+    user: "teach the pilot, keep 31" (the pilot's queue).
+  - TAXICLEAR 6 / 11a and STAGES 3: the user's camp props o96 / o99 stand inside w13 Bear Hilltop's 24 m box (8 m off the centreline,
+    10-19 m from end 1): routes keep 8.15 m where 8.35-8.5 are asked - a user question (A0 asking: move the camp or accept).
+  - STORYPACK 13 'every aerodrome is a place of some mission': w9-w15 have none, by design (their story is parked).
+  - seen red, judged not this branch's (to confirm by L40S's battery): NAMES (Alaska in aeroskin / livery_marks), CONTRACTS (c172
+    certificate rows, minedock / resort stage 0), STORAGE (tw_ski 2 / w4 12 in the pack vs 0 / 0 in the table - older rows), STAGES 7
+    (nv_strip / tw_ski stage and micro key order through stageRestore - measured identical on ce878c683's fixture), OBSTACLE, MISSIONS
+    bush run, TAXICLEAR 11c / ALTIPORT (Skyline Altiport), RADIALDIV, TERRAINMATCH, LAKEBED, PREMRASTER, ROUTE, TREES, CONTACT, PARKED,
+    UISMOKE-PHONE*, DESTTO (1800 s wall). SCENERYED 20b is a timing row on the rev 26 fixture (2730 ms on a loaded box).
+FOR THE USER: the camp at Bear Hilltop's end (above); strip 23 cuts up to 29 m into the hill (shipped as drawn); w11 / w14 still
+carry the editor's numbers as names; xw_o_plough's removal to confirm; the hydro's 350 m move (shipped as placed).
