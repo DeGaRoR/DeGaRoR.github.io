@@ -1340,7 +1340,7 @@
   function cubePlainOf(m) {
     if (!m || !(m.isMeshStandardMaterial || m.isMeshPhysicalMaterial || m.isMeshPhongMaterial || m.isMeshLambertMaterial) || m.isShaderMaterial) return m;
     let p = cubeProxy.get(m);
-    if (!p) { p = new THREE.MeshLambertMaterial({ userData: { progOwner: 'garage / env cube / plain stand-in' } }); cubeProxy.set(m, p); }  // pre-ok: copies its own material's colour and emissive (already x P), below
+    if (!p) { p = (typeof MATLIB !== 'undefined' ? MATLIB : require('./matlib.js')).make(THREE, 'lambert', {}, 'garage / env cube / plain stand-in'); cubeProxy.set(m, p); }  // pre-ok: copies its own material's colour and emissive (already x P), below
     p.color.copy(m.color); p.map = m.map || null; if (m.emissive) p.emissive.copy(m.emissive); else p.emissive.setRGB(0, 0, 0); p.emissiveMap = m.emissiveMap || null;
     p.emissiveIntensity = m.emissiveIntensity != null ? m.emissiveIntensity : 1; p.alphaMap = m.alphaMap || null; p.alphaTest = m.alphaTest || 0;   // pre-ok: its own material's intensity (that material carries P)
     p.side = m.side; p.transparent = m.transparent; p.opacity = m.opacity; p.depthWrite = m.depthWrite; p.vertexColors = m.vertexColors; p.visible = m.visible;
