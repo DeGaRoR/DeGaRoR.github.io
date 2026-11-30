@@ -113,8 +113,9 @@ function infraCheck(proj, rec, O, C) {
   //  content back" (the user, JOLENE-FOLD above): master L40e 2157a2f98's infra is 20 416 B gzipped, Skyline's three summit
   //  footpaths (tw_p_ridge / _launch / _lookout, already the fewest points) bring it to 20 531 B)
   // (SCENERY-SHIP-23, 30 Nov: 76 -> 78 KB raw, 20.5 -> 21 KB gzipped, re-pinned by name for the user's content - their Jolene AFB
-  //  (23) save's three roads r48-r50, eight sites s44-s51 and six strips bring it to 77.3 / 20.9 KB)
-  ok(raw <= 78 * 1024 && gz <= 21 * 1024, 'its budget: ' + (raw / 1024).toFixed(1) + ' KB raw <= 78 KB, ' + (gz / 1024).toFixed(1) + ' KB gzipped <= 21 KB (sha8 ' + require('./_media_lib.js').sha8(Buffer.from(JSON.stringify(I))) + ')');
+  //  (23) save's three roads r48-r50, eight sites s44-s51 and six strips bring it to 77.3 / 20.9 KB; its AFB (24) export - w15, roads r51-r55,
+  //  sites s49 / s52-s57 - to 82.4 / 22.2 KB: 83 / 22.5)
+  ok(raw <= 83 * 1024 && gz <= 22.5 * 1024, 'its budget: ' + (raw / 1024).toFixed(1) + ' KB raw <= 83 KB, ' + (gz / 1024).toFixed(1) + ' KB gzipped <= 22.5 KB (sha8 ' + require('./_media_lib.js').sha8(Buffer.from(JSON.stringify(I))) + ')');
   return W;
 }
 
@@ -149,7 +150,7 @@ function check(o) {
   ok(png.length <= 2 * 1024 * 1024, 'the picture ' + (png.length / 1024).toFixed(0) + ' KB <= 2048 KB');
   // (AFB-0220-B3, DIRT-STRIP integrating, A0 17 Nov: 96 -> 100 KB - the merged island's projection 96.2 KB: 02/20's 17th runway and its
   //  dressing, SKYLINE-RESORT's footpaths and resort, the vegetation rail together; a named growth for A0's ruling, as G3014's was)
-  ok(projBuf.length <= 102 * 1024, 'the projection ' + (projBuf.length / 1024).toFixed(1) + ' KB <= 102 KB');   // (G3014: 64 -> 96 KB, the user's accepted growth - see its budget above; AFB-0220-B3: 100; SCENERY-SHIP-23: 102 - the user's AFB (23) save, six strips + their roads and sites: 101.3 KB)
+  ok(projBuf.length <= 108 * 1024, 'the projection ' + (projBuf.length / 1024).toFixed(1) + ' KB <= 108 KB');   // (G3014: 64 -> 96 KB, the user's accepted growth - see its budget above; AFB-0220-B3: 100; SCENERY-SHIP-23: 102 - the user's AFB (23) save, six strips + their roads and sites: 101.3 KB; its AFB (24) export, w15 + its roads and sites: 107.5 KB - 108)
   ok(img.w <= 4096 && img.h <= 4096 && img.w * img.h * 4 <= 32 * 1024 * 1024, 'phone-safe: ' + img.w + ' x ' + img.h + ' px, ' + (img.w * img.h * 4 / 1048576).toFixed(1) + ' MB decoded');
   ok(files.length === 3 && files.includes(path.basename(pack.img)) && files.includes(path.basename(pack.proj)) && pack.art && files.includes(path.basename(pack.art.img)),
     'media/map/ holds the three files the pack names (' + files.join(', ') + ')');
