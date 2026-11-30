@@ -860,7 +860,7 @@ function mount(host, ctx) {
       const e = Object.assign({ id: PG.newId(rec, 'runways') }, JSON.parse(JSON.stringify(PG.RUNWAY_DEF)), { name: 'strip ' + (rec.layers.runways.length + 1), c: [+((a[0] + b[0]) / 2).toFixed(2), +((a[1] + b[1]) / 2).toFixed(2)], hdg: +Math.atan2(b[1] - a[1], b[0] - a[0]).toFixed(4), len: +len.toFixed(1), wid: 24 });
       // (BUMPINESS, the user 16 Nov: "dirt runways come with a default 2 as base bumpiness" - two dots of the strip table, chaos 0.4):
       // a new strip (grass, unpaved) is born bumpy; its own seed from its id (a paved strip: drop its micro from the record)
-      e.micro = { chaos: 0.4, seed: [...String(e.id)].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 997, 7) };
+      e.micro = { chaos: 0.4, seed: PG.microSeed(e.id) };
       run({ layer: 'runways', id: e.id, before: null, after: e, label: 'runway ' + e.id });
       // (G3016, the user 12 Oct: two strips stacked - rev 24's w1 + w4: the tool stayed armed after a strip, so the next two
       //  clicks drew another) a strip placed hands the tool back to SELECT; another strip is the runway tool picked again
@@ -1674,6 +1674,20 @@ function mount(host, ctx) {
         }, 'look of ' + id));
       if (WATER) rows.note(insp, 'a floats lane: on the water\'s own level - nothing graded, painted or lit; the floats land on it, the slips (its plots) stand on the shore');
       if (PG.RUNWAY_LOOKS[e.look || 'grass'] && PG.RUNWAY_LOOKS[e.look || 'grass'].cls) pavRows(e, id, 'runways', ed, PG.RUNWAY_LOOKS[e.look || 'grass']);
+      // THE BUMPS (WS-133, the user 30 Nov: "I can't set the bumpiness through the editor, I should be able"): the strip's micro field -
+      // the bumpiness (chaos: 0 flat, 0.2 class B ... 1 class F), then each knob it derives, overridden here and saved with the strip.
+      // The ground's own: the wheels and the drawn strip carry it, the surface stays the look's (PG.microSet, GATE MICRO 6)
+      if (!WATER) {
+        rows.slider(insp, 'bumpiness', 0, 1, 0.05, () => (e.micro && +e.micro.chaos > 0 ? +e.micro.chaos : 0), v => ed(x => { PG.microSet(x, 'chaos', v); }, 'bumpiness of ' + id, 'mChaos'),
+          v => v > 0 ? v.toFixed(2) + ' (ISO class ' + 'ABCDEF'[Math.min(5, Math.round(v * 5))] + ')' : 'flat');
+        const MK = PG.microKnobs(e);
+        if (MK) {
+          for (const [k, label, lo, hi, st, unit] of PG.MICRO_ROWS) rows.slider(insp, label, lo, hi, st, () => MK[k], v => ed(x => { PG.microSet(x, k, v); }, label + ' of ' + id, 'm_' + k),
+            v => (st >= 1 ? v.toFixed(0) : v.toFixed(2)) + (unit ? ' ' + unit : '') + (e.micro[k] === undefined ? ' (the bumpiness\'s)' : ''));
+          rows.button(insp, 'knobs back to the bumpiness', () => ed(x => { PG.microSet(x, 'reset'); }, 'bump knobs of ' + id));
+          rows.note(insp, 'the bumps are the ground: the wheels feel what is drawn; a knob set here stays (saved with the strip) until "back to the bumpiness"');
+        }
+      }
       // THE ONE-WAY STRIP (v9): which end the landing comes over in calm air; a ridge at one end wants the other
       rows.pills(insp, 'approach', [['', 'either end', 'the pilot picks the runway direction nearest its inbound track'], ['0', 'over end 0', 'land toward end 1, depart the other way'], ['1', 'over end 1', 'land toward end 0']], () => (e.approach === 0 || e.approach === 1) ? String(e.approach) : '',
         v => ed(x => { x.approach = v === '' ? null : +v; }, 'approach of ' + id));

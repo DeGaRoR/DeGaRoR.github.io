@@ -320298,3 +320298,15 @@ The hotfix's safe line - a strip whose own composed record changed (its length, 
 - GATE STRIPINC: the day's tick (WORLD.relight + worldUpdate) after each repaint before its digest; a strip's length now expected incremental (3 of 14 strips stood, every strip equal to a full repaint), a road point near a strip the same.
 - NODE (the user's AFB (23), the editor open): a strip's length edit 14.6 s (1 of 19 strips stood again: the strip itself 6.8 s), was a full repaint (~27 s). Browser not measured: expected about a site's cost (~5.5-7 s).
 - GATES (build 825dca37ffd1, --prio): STRIPINC, SCENERYED, PREMISES, MAPBAKE, AFB0220, STRIPWORKER, PAVEMENT, BUILT, COMMITHYGIENE PASS (COMMITHYGIENE after 76a4c60ef: the gate file's endings back to LF). RWYLIGHTS red on its one check of master ("jolene tw_ski: the strip keeps its lights (17 of 24, 2 flush)"). RWYTREES did not finish: the runner's 30-minute spawn limit on a busy box after 10 checks green (it passed in 19.5 min on the hotfix, whose code it reads the same way: it reads the composition and the fill, not repaintStrips); a re-run follows.
+
+## WS-133 - THE STRIP INSPECTOR SETS THE BUMPS (A0 agent, 30 Nov 2026; claude/ws133-bump-knobs off origin/master c0819f4c2, not pushed)
+The user, 30 Nov 13:10: "I can't set the bumpiness through the editor, I should be able." WHY: DIRT-STRIP gave a drawn strip its
+bumps (premises_ui: born at chaos 0.4) but never an inspector row - every later value rode the ship manifest's fieldPatches.
+NOW: PG.microSet / PG.MICRO_ROWS / PG.microSeed / PG.microKnobs (27_premises.js) - one setter for the inspector and the gate. The
+runway inspector (land strips): 'bumpiness' (0 flat = no micro key; 0.2-1 ISO class B-F), then a row per knob the field reads
+(crown, ruts, rut lanes, lumps, swell, holes, holeDepth, hazards, hazardSize, puddles, rocks, seed - STRIP_MICRO.resolve's ranges),
+each showing the value in force (marked when it is the bumpiness's), and 'knobs back to the bumpiness'. Saved with the strip's
+record (micro), read back on load; the surface stays the look's; a strip keeps its seed.
+GATE MICRO 6 (red on master: no setter, no rows): the rows wired through PG.microSet; w5 lumps 25 / swell 50 move world.terrainH (the
+wheels' ground) under its lanes; save -> load keeps them, the same ground bit for bit; bumpiness 0 removes the field. Branch: MICRO,
+SCENERYED, PREMISES, MUDLADDER, UISMOKE, BUILT, COMMITHYGIENE green; STAGES 7 and NAMES red as on master.
