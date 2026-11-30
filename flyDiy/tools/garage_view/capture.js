@@ -243,13 +243,15 @@ const PAGE = `(() => {
           await rig.frames(90); await rig.settleLoad(); await rig.frames(60);
           if (TAG === 'gview') { const st = await JJ('(() => { const h = GARAGE_ENV._debug().hangar; return JSON.stringify(h.gviewState ? h.gviewState() : null); })()'); (META.steps.gvstate = META.steps.gvstate || {})[shell + '_' + tm] = st; log('gview state ' + shell + ' ' + tm + ': ' + JSON.stringify(st).slice(0, 520));
             const ps = await JJ(STATE_JS); (META.steps.pstate = META.steps.pstate || {})['garage_' + shell + '_' + tm] = ps; log('page state garage ' + shell + ' ' + tm + ': ' + JSON.stringify(ps)); }
-          const V = [['door_out', -HD - 0.3, 1.7, 0, 0], ['door_left', -HD - 0.3, 1.7, 0, -45], ['door_right', -HD - 0.3, 1.7, 0, 45], ['door_high', -HD - 0.3, 4.0, 0, 0], ['inside', HD * 0.55, 2.2, -HWd * 0.25, null], ['back', -HD * 0.55, 1.8, 0, 180], ['back_high', HD - 2.5, (I.dims.EAVE || 6) - 1.3, 0, 180]];   // (back_high: 2.5 m from the window, past the lamps)
+          const V = [['door_out', -HD - 0.3, 1.7, 0, 0], ['door_left', -HD - 0.3, 1.7, 0, -45], ['door_right', -HD - 0.3, 1.7, 0, 45], ['door_high', -HD - 0.3, 4.0, 0, 0], ['inside', HD * 0.55, 2.2, -HWd * 0.25, null], ['back', -HD * 0.55, 1.8, 0, 180], ['back_high', HD - 2.5, (I.dims.EAVE || 6) - 1.3, 0, 180],
+            // (WS-055, the user: "the sand is covering the back half of the large hangar, when inside it": the back half's floor from the door, 3.5 m up, and from a corner)
+            ['back_floor', -HD + 2, 3.5, 0, 0], ['back_floor_c', -HD + 2, 3.5, -HWd + 2, 0]];   // (back_high: 2.5 m from the window, past the lamps)
           for (let vk = 0; vk < VARS.length; vk++) { const VT = TAG + (vk ? 'v' + vk : '');
             if (TAG === 'gview' && VARS.length > 1) { await rig.ev('Object.assign(GARAGE_VIEW.S, ' + JSON.stringify(Object.assign({}, S0G, VARS[vk] || {})) + ')'); await rig.frames(90); log('variant ' + vk + ': ' + JSON.stringify(VARS[vk])); }
             else if (vk) break;
           for (const [vn, lx, ey, lz, az] of (vk ? V.filter(q => VARV.includes(q[0])) : V)) {
             // (back: the eye looks at the back wall's high window from the floor; back_high: level through it, the eye at its height)
-            const a = az === null ? -Math.atan2(HWd * 0.25, HD * 1.55) : az * Math.PI / 180, t = vn === 'back' ? [HD, (I.dims.EAVE || 6) - 1.3, 0] : vn === 'back_high' ? [HD + 50, ey - 1.0, 0] : [lx - Math.cos(a) * 50, ey - 1.0, lz - Math.sin(a) * 50];
+            const a = az === null ? -Math.atan2(HWd * 0.25, HD * 1.55) : az * Math.PI / 180, t = vn === 'back' ? [HD, (I.dims.EAVE || 6) - 1.3, 0] : vn === 'back_high' ? [HD + 50, ey - 1.0, 0] : vn === 'back_floor' ? [HD * 0.5, 0, 0] : vn === 'back_floor_c' ? [HD * 0.5, 0, HWd * 0.3] : [lx - Math.cos(a) * 50, ey - 1.0, lz - Math.sin(a) * 50];
             await rig.ev('FLYDIY_ROOM_EYE(' + JSON.stringify([lx, ey, lz]) + ', ' + JSON.stringify(t) + ')'); await rig.frames(16);
             await gshot(VT + '_' + tm + '_' + shell + '_' + vn, { kind: 'garage', tag: VT, time: tm, shell, view: vn, eyeRoom: [lx, ey, lz], az: az === null ? +(a * 180 / Math.PI).toFixed(1) : az });
           }
