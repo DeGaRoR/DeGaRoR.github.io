@@ -5,7 +5,7 @@
 // Cache Storage, and src/viewer/update_now.js's force sync run over a stubbed window.
 //
 //   W1  THE MANIFEST (manifest.webmanifest): JSON; name / short_name; id, start_url and scope './'; display standalone;
-//       orientation any; background and theme colours #rrggbb; an icon 192 and 512 ('any') and a 512 'maskable'
+//       orientation landscape (WS-097, the user 29 Nov: the phone is landscape - mobile-loop-4's manifest); background and theme colours #rrggbb; an icon 192 and 512 ('any') and a 512 'maskable'
 //   W2  THE ICONS: every file the manifest names exists, is a PNG, and its IHDR says the size the manifest says
 //   W3  THE PAGES LINK IT: shell.html (both pages' head) and the built index.html carry the manifest link and a
 //       theme-color equal to the manifest's
@@ -125,7 +125,7 @@ function pngSize(file) {
   const GAME = (() => { try { const b = vm.createContext({}); vm.runInContext(fs.readFileSync(path.join(ROOT, 'src', 'core', '01_names.js'), 'utf8'), b); return b.GAME_NAMES && b.GAME_NAMES.game; } catch (e) { return null; } })();
   check(!!GAME && M.name === GAME && M.short_name === GAME, 'W1 name and short_name are the game\'s name (GAME_NAMES.game)', M.name + ' / ' + M.short_name + ' vs ' + GAME);
   check(M.id === './' && M.start_url === './' && M.scope === './', 'W1 id, start_url and scope are ./ (the folder; ?v= and the user\'s query stay the page\'s)');
-  check(M.display === 'standalone' && M.orientation === 'any', 'W1 display standalone, orientation any');
+  check(M.display === 'standalone' && M.orientation === 'landscape', 'W1 display standalone, orientation landscape (WS-097: the user rules the phone landscape)');
   check(/^#[0-9a-f]{6}$/i.test(M.background_color || '') && /^#[0-9a-f]{6}$/i.test(M.theme_color || ''), 'W1 background and theme colours');
   const icons = Array.isArray(M.icons) ? M.icons : [];
   const has = (sz, purpose) => icons.find(i => i.sizes === sz && String(i.purpose || 'any').split(/\s+/).includes(purpose));
