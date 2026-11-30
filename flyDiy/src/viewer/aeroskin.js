@@ -5388,7 +5388,8 @@ const AERO_FINISH_MERGE = (() => { try { return !(typeof location !== 'undefined
       plasticScr: 'plasticWorn', plasticGrn: 'plastic',
       rubberGrip: 'rubber' }
   : null;
-const AERO_CC_ALL = (() => { try { return typeof location !== 'undefined' && /[?&]ccall=1(?:&|$)/.test(location.search); } catch (e) { return false; } })();
+// ONE CLEAR-COAT CLASS ON BY DEFAULT (perf-lead-20, the user 30 Nov: "Yes, make the ready" on the 30 Nov bench; ?ccall=0 the old way)
+const AERO_CC_ALL = (() => { try { return typeof location !== 'undefined' && !/[?&]ccall=0(?:&|$)/.test(location.search); } catch (e) { return false; } })();
 const AERO_FINISH_ADOPT = new Set(['leather', 'pleatLeather', 'hide', 'trimVinyl']);
 function aeroMaterial(THREE, o) {
   // (a section with no colour of its own keeps its OLD finish's colour - the 29 Nov stills: the C172's dark leather coaming came

@@ -46,7 +46,8 @@
 (function () {
   'use strict';
   let optMode = '';
-  try { optMode = new URLSearchParams(location.search).get('scuffopt') || ''; } catch (e) {}
+  // the one-state scuff ('liteone') is the page's default (perf-lead-20, the user 30 Nov); ?scuffopt=off the old scuff
+  try { const q = new URLSearchParams(location.search).get('scuffopt'); optMode = q == null ? 'liteone' : (q === 'off' || q === '0' ? '' : q); } catch (e) {}
   const OPT = { sharedGrunge: ['1','share','lite','liteone'].includes(optMode), specialize: optMode === '1' || optMode === 'class', simplify: optMode === 'lite' || optMode === 'liteone', always:optMode === 'liteone' };
   // ---- THE TABLE (every number the drawing reads off the physics) ----
   const SC = {

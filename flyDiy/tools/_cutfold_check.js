@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// _cutfold_check.js - GATE CUTFOLD: the crash's cut folded into the base program (app.js ?cutfold=1, OFF by default).
+// _cutfold_check.js - GATE CUTFOLD: the crash's cut folded into the base program (app.js; ON by default since perf-lead-20, the user
+// 30 Nov "Yes, make the ready" on the bench's cut copies 24 -> 2; ?cutfold=0 the old copies).
 //
 // The user, 29 Nov: "the cutout ... should be almost free in the game ideally, not quite acceptable that it multiplies
 // every shader". Off, a cut copy (G4102 brkCutMat) wears its source's hook + the cut under its own key ('|cut4102'):
@@ -28,7 +29,7 @@ const APP = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'app.js'), 'utf8').
 const i0 = APP.indexOf('  const CUT_MAT = new WeakMap();'), i1 = APP.indexOf('  // (FLY-AGAIN DEBRIS', i0);
 ok(i0 > 0 && i1 > i0, 'the cut block found in app.js');
 const BLOCK = APP.slice(i0, i1);
-ok(/const CUTFOLD = LABQ\('cutfold=1'\);/.test(BLOCK), 'the switch is ?cutfold=1 through LABQ (read once, node-safe)');
+ok(/const CUTFOLD = !LABQ\('cutfold=0'\);/.test(BLOCK), 'the switch is ON by default, ?cutfold=0 off, through LABQ (read once, node-safe)');
 {
   const F1 = APP.indexOf('    if (CUTFOLD) brkCutFold(grp);'), F2 = APP.indexOf('    if (CUTFOLD) brkCutFold(grp);', F1 + 1);
   const park = APP.indexOf('for (const F of [fold, foldIn, foldEye]) if (F && F.park) F.park();'), audit = APP.indexOf('SCUFF.W.classAudit = {');
@@ -49,7 +50,7 @@ function world(on) {
   const B = boot(), { THREE, ctx, renderer: R } = B;
   for (const f of ['atmo.js', 'skin_scuff.js']) B.load(path.join('src', 'viewer', f));
   const SKIN = vm.runInContext(SKIN_SRC, ctx);
-  const api = vm.runInContext('(function (LABQ) {\n' + BLOCK + '\nreturn { CUTFOLD, brkCutMat, brkCutFold, brkCutFoldMat, brkCutInject, brkCutInjectFold }; })', ctx)(k => on && k === 'cutfold=1');
+  const api = vm.runInContext('(function (LABQ) {\n' + BLOCK + '\nreturn { CUTFOLD, brkCutMat, brkCutFold, brkCutFoldMat, brkCutInject, brkCutInjectFold }; })', ctx)(k => !on && k === 'cutfold=0');   // OFF = the page with ?cutfold=0
   const sc = new THREE.Scene(); sc.add(new THREE.DirectionalLight(0xffffff, 1)); sc.add(new THREE.HemisphereLight());
   const cam = new THREE.PerspectiveCamera(60, 1, 0.1, 100); cam.position.set(0, 0, 5); cam.updateMatrixWorld();
   const skinMat = () => { const m = new THREE.MeshStandardMaterial({ color: 0x8090a0 }); m.userData.aeroU = { uSkinK: { value: 0.9 } }; m.onBeforeCompile = SKIN; return m; };
@@ -67,7 +68,7 @@ function world(on) {
 // ---- OFF ---------------------------------------------------------------------------------------------
 {
   const W = world(false), { api, THREE } = W;
-  ok(api.CUTFOLD === false, 'OFF the switch is off by default');
+  ok(api.CUTFOLD === false, 'OFF ?cutfold=0 reads off');
   const m = W.skinMat(), own = m._atmoHook, grp = new THREE.Group(); grp.add(new THREE.Mesh(new THREE.BoxGeometry(), m));
   ok(api.brkCutFold(grp) === 0 && api.brkCutFoldMat(m) === false && m._atmoHook === own, 'OFF brkCutFold folds nothing, the hook untouched');
   const c = api.brkCutMat(m);
@@ -82,7 +83,7 @@ function world(on) {
 // ---- ON ----------------------------------------------------------------------------------------------
 {
   const W = world(true), { api, THREE, S } = W;
-  ok(api.CUTFOLD === true, 'ON ?cutfold=1 reads on');
+  ok(api.CUTFOLD === true, 'ON the switch is on by default');
   const m = W.skinMat(), own0 = m._atmoHook, plain = new THREE.MeshStandardMaterial(), grp = new THREE.Group();
   grp.add(new THREE.Mesh(new THREE.BoxGeometry(), m)); grp.add(new THREE.Mesh(new THREE.BoxGeometry(), [plain, m]));
   const sm = new THREE.ShaderMaterial({ vertexShader: 'void main() { gl_Position = vec4(0.0); }', fragmentShader: 'void main() { gl_FragColor = vec4(1.0); }' });

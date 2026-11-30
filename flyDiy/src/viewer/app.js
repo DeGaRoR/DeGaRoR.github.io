@@ -6453,7 +6453,7 @@
   // same key - three finds the program linked. Not folded (the copy as before): a ShaderMaterial, a material keyed by a
   // customProgramCacheKey of its own, a material made after the build (the wreck's wing structure is folded where
   // its prelink makes it), a skinned host (its twin is a plain mesh: another program either way)
-  const CUTFOLD = LABQ('cutfold=1');
+  const CUTFOLD = !LABQ('cutfold=0');   // ON by default (perf-lead-20, the user 30 Nov: the bench's cut copies 24 -> 2); ?cutfold=0 the old copies
   const CUT_FOLD_TAG = '|cutfold4102', CUT_FOLD = new WeakMap(), CUT_ON = [{ value: 0 }, { value: 1 }];
   let cutFoldNull = null;
   function brkCutInjectFold(sh) {

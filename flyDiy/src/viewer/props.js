@@ -107,7 +107,8 @@ function propTexture(THREE, id, srgb, kind) {
 // normalScale 0: mapN = (0, 0, 1), which the tangent frame turns into the surface normal itself. Channel 0 (uv) for all,
 // as the records' own maps. What still splits the programs is the material's own state (flat shading, double side,
 // glass, a dusted key's hook) and the draw's (lights, shadows, the target).
-const PROP_MAPS1 = typeof location !== 'undefined' && /[?&]propmaps=1(&|$)/.test(location.search || '');
+// ON by default (perf-lead-20, the user 30 Nov, the bench: with the other three, programs 611 -> 500); ?propmaps=0 the old way
+const PROP_MAPS1 = typeof location !== 'undefined' && !/[?&]propmaps=0(&|$)/.test(location.search || '');
 function propNeutral(THREE, kind) {
   if (kind === 'normal') return TEX_FLAT([128, 128, 255], '');
   return TEX_FLAT([255, 255, 255], kind === 'color' ? THREE.SRGBColorSpace : '');
