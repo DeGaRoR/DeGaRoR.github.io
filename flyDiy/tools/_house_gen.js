@@ -760,6 +760,10 @@ function makeShadeU() {
   // repeat and no two panels look alike. It rides on albedo and roughness
   // only: no normal, because the surface is not actually bumpy at that scale.
   uNoiseK: { value: 0.16 }, uNoiseS: { value: 3.7 },
+  // SNOW ON TOP (WS-140, the user: "we may need to put some snow on top of this too"): how much of the ground round
+  // the building is snow, 0-1, set where it is placed (render_premises placeBuilt, the world's snowAt - the very
+  // signal the ground and the wheels read). 0 on the benches and everywhere off snow: the term is a uniform branch.
+  uSnowK: { value: 0.0 },
 };
 }
 const SHADE_U = makeShadeU();
@@ -807,6 +811,7 @@ function shadeHouse(m, U) {
               // building that wants its shingles larger scales the uv here
               uUvK: { value: 1.0 } };
   if (!SU.uDirtCol.value) SU.uDirtCol.value = new THREE.Color(0x6d6353);
+  if (!SU.uSnowK) SU.uSnowK = { value: 0.0 };   // WS-140: a uniform set made before the snow had none
   // THE TOWN ON TEXTURE ARRAYS (G574) reads a finish off its material: the uniform set it was shaded with and the
   // raw hook (a hook wrapped over this one - a steel mix - is how house_tarr.js knows the bag is not plain)
   ud.houseU = SU;
@@ -852,6 +857,7 @@ function shadeHouse(m, U) {
       'uniform float uDirtTop, uDirtY0, uDirtH, uDirtK, uSat, uCon, uAOd, uNoiseK, uNoiseS;\n' +
       'uniform vec3 uDirtCol, uDirtOwn, uPaintCol;\n' +
       'uniform float uPaintMode, uDirtGain, uAgeDesat, uAgeDark, uWander, uUvK;\n' +
+      'uniform float uSnowK;\n' +   // WS-140 (its own line: house_tarr's globals() keeps it a uniform, 0 there)
       'float hHash(vec3 p) { return fract(sin(dot(floor(p), ' +
       'vec3(127.1, 311.7, 74.7))) * 43758.5453); }\n' +
       'float hNoise(vec3 p) {\n' +
@@ -915,7 +921,22 @@ function shadeHouse(m, U) {
         '#include <roughnessmap_fragment>\n' +
         '  roughnessFactor = clamp(roughnessFactor + (hNoise(vHouseP / ' +
         '(uNoiseS * 0.61)) - 0.5) * uNoiseK * 1.2 + pow(' + DIRT_EXPR +
-        ', 1.7) * uDirtK * uDirtGain * 0.5, 0.04, 1.0);');
+        ', 1.7) * uDirtK * uDirtGain * 0.5, 0.04, 1.0);')
+      // SNOW ON TOP (WS-140): the faces that look up, where the ground round the building is snow, take the
+      // ground's snow - a white near the snow ground's own, matte, not metal - its edge broken by the noise this
+      // program already has. After the normal map (the surface's own bumps break the line too), before the light.
+      // Off snow uSnowK is 0 and the branch is skipped whole: no program, define or sampler of its own.
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' +
+        '#ifdef STANDARD\n' +
+        '  if (uSnowK > 0.0) {\n' +
+        '    float hsUp = dot(normal, normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz));\n' +
+        '    float hsN = hNoise(vHouseP * 0.8) * 0.6 + hNoise(vHouseP * 3.1) * 0.4;\n' +
+        '    float hsW = uSnowK * smoothstep(0.5, 0.82, hsUp + (hsN - 0.5) * 0.4);\n' +
+        '    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.78, 0.80, 0.84) * (0.92 + hsN * 0.16), hsW);\n' +
+        '    roughnessFactor = mix(roughnessFactor, 0.82, hsW);\n' +
+        '    metalnessFactor = mix(metalnessFactor, 0.0, hsW);\n' +
+        '  }\n' +
+        '#endif');
     sh.fragmentShader = wanderUV(sh.fragmentShader);
   };
   m.needsUpdate = true;

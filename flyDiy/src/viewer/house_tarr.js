@@ -225,6 +225,9 @@ mat3 tFrame(vec3 eye_pos, vec3 surf_norm, vec2 uv) {
         return { kind: 'glass', side, dith, key: 'glass:' + side + ':' + dith };
       }
       if (!ud.houseShaded || !ud.houseU || !ud.paint || !ud.dirt) return null;
+      // WS-140: a building with snow on top keeps its own draw (the slot table has no room for uSnowK; the town's
+      // program reads it as 0) - a handful of houses on the snow, never a town
+      if (ud.houseU.uSnowK && ud.houseU.uSnowK.value > 0) return null;
       if (hook !== (ud.clouded ? ud.hookCloud : ud.hookHouse)) return null;
       const ts = [m.map, m.normalMap, m.roughnessMap].filter(Boolean);
       for (const t of ts) if (t.channel || (!flatOf(t) && (!ready(imgOf(t)) || t.isDataTexture || t.isCompressedTexture))) return null;
