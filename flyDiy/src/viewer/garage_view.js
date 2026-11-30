@@ -141,6 +141,28 @@ var GARAGE_VIEW = (() => {
     return { J, buf, tex, base, pictures: st };
   }
 
+  // ---- WS-055: THE ROOM'S FLOOR, AND THE GROUND HELD UNDER IT -----------------------------------------------------------
+  // roomFloor(dims) -> { x0, x1, z0, z1 } the room's slab in its own frame (the door at -x): the hall's HD x HW, and a gallery
+  // `lean` deep outside its +z wall (the large hangar's offices, DERELICT_GEN's lean-to) - null without dims
+  function roomFloor(d) {
+    if (!d || !(d.HD > 0) || !(d.HW > 0)) return null;
+    return { x0: -d.HD, x1: d.HD, z0: -d.HW, z1: d.HW + (d.lean > 0 ? +d.lean : 0) };
+  }
+  // underFloor(P, I, R, F, top) -> { pos, n }: every vertex of a triangle whose plan (its box, in the room's frame) reaches over
+  // the floor F is held no higher than `top` (the room's y; R = the scene's place in the room: its yaw's cos / sin and position).
+  // A copy of P when a vertex moves (n of them), P itself when none does. The triangles outside the floor that share a held
+  // vertex lean down to it: the ground round a hall is levelled toward its sill, as a builder levels a pad.
+  function underFloor(P, I, R, F, top) {
+    const N = P.length / 3, rx = new Float32Array(N), rz = new Float32Array(N), mark = new Uint8Array(N);
+    for (let v = 0; v < N; v++) { const x = P[3 * v], z = P[3 * v + 2]; rx[v] = x * R.c - z * R.s + R.x; rz[v] = x * R.s + z * R.c + R.z; }
+    for (let t = 0; t + 2 < I.length; t += 3) { const a = I[t], b = I[t + 1], c = I[t + 2];
+      if (Math.max(rx[a], rx[b], rx[c]) < F.x0 || Math.min(rx[a], rx[b], rx[c]) > F.x1 || Math.max(rz[a], rz[b], rz[c]) < F.z0 || Math.min(rz[a], rz[b], rz[c]) > F.z1) continue;
+      mark[a] = mark[b] = mark[c] = 1; }
+    let out = P, n = 0; const yTop = top - R.y;
+    for (let v = 0; v < N; v++) if (mark[v] && P[3 * v + 1] > yTop) { if (out === P) out = new Float32Array(P); out[3 * v + 1] = yTop; n++; }
+    return { pos: out, n };
+  }
+
   // ---- the scene, in a shed's room frame ---------------------------------------------------------------------------------
   function build(THREE, pack, o) {
     const J = pack.J, sh = o.shed, group = new THREE.Group(), mats = [], out = o.outdoor || (m => m);
@@ -156,12 +178,20 @@ var GARAGE_VIEW = (() => {
     // the door's opening (the plane the lamps' light leaves by) and the scene's place in the room's frame (the group's own matrix)
     { const dm = o.dims || {}, dr = o.door || {}; U.door.value.set(-(dm.HD || 12.5), (dr.w || 12) / 2, dr.h || 5, dr.z || 0); U.room.value.copy(group.matrix); }
     const arr = a => a.t === 'f32' ? new Float32Array(pack.buf, a.at, a.n) : a.t === 'u32' ? new Uint32Array(pack.buf, a.at, a.n) : a.t === 'i8' ? new Int8Array(pack.buf, a.at, a.n) : new Uint16Array(pack.buf, a.at, a.n);
+    // WS-055 (the user's register: "a sand texture shows through the large hangar"): the scene's ground is the game's terrain, and
+    // under a 60 x 50 m hall the terrain is not level - at HOME.2 it rose 0.20 m over the room's slab (77 vertices of ground:mid),
+    // the field's sandy ground through the floor. Every ground and decal triangle over the room's floor is held under it
+    // (underFloor: a copy of the pack's array, the pack is shared by the airfield's rooms)
+    const FL = roomFloor(o.dims), toRoom = { c: Math.cos(sh.ry), s: Math.sin(sh.ry), x: group.position.x, y: group.position.y, z: group.position.z };
+    let held = 0;
     const std = (p, nrm) => { const m = lit(THREE, MATLIB.make(THREE, 'basic', Object.assign({ fog: false }, p), 'garage / door view / scene'), nrm || null); mats.push(m); return m; };   // pre-ok: the garage's scene - the shed has no pre-exposure (hangar.js applyDay: LIGHT_RIG.setPre(1)); its light and exposure arrive by uGvSun / uGvSky / uGvEx
     let tris = 0;
     for (const M of J.meshes) {
       if (M.at && Math.hypot(M.at[0] - sh.x, M.at[1] - sh.z) < 12) continue;   // this room's own shed, as the world shows it from outside: not round the room itself
       const g = new THREE.BufferGeometry();
-      g.setAttribute('position', new THREE.BufferAttribute(arr(M.pos), 3));
+      let pos = arr(M.pos);
+      if (FL && (M.kind === 'ground' || M.kind === 'decal')) { const U2 = underFloor(pos, arr(M.idx), toRoom, FL, M.kind === 'decal' ? S.sill / 2 : S.sill); pos = U2.pos; held += U2.n; }
+      g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
       if (M.nrm) g.setAttribute('normal', new THREE.BufferAttribute(arr(M.nrm), 3, M.nrm.t === 'i8'));   // (signed bytes, normalised: the bin's diet)
       if (M.uv) g.setAttribute('uv', new THREE.BufferAttribute(arr(M.uv), 2));
       if (M.col) g.setAttribute('color', new THREE.BufferAttribute(arr(M.col), M.kind === 'decal' ? 4 : 3));
@@ -206,7 +236,7 @@ var GARAGE_VIEW = (() => {
       // the scene's exposure state ({ ex, exG: the world's exposure over the room's, kRoom: the room's own level, world: the world's lights are in })
       light: () => ({ ex: U.ex.value, exDay: LAST.ex, exG: LAST.exG, kRoom: LAST.kRoom, world: LAST.world, sun: U.sun.value.toArray(), sky: U.sky.value.toArray(), cloud: U.cloud.value.toArray() }),
       // bake(on): the room's own probe is being shot - the scene at the ROOM's level while it is (the room's walls are lit as before)
-      bake(on) { LAST.bake = !!on; U.ex.value = on ? LAST.kRoom : LAST.ex; }, stats: { meshes: J.meshes.length, tris, textures: Object.keys(pack.tex).length, pictures: pack.pictures || null, bytes: pack.buf.byteLength },
+      bake(on) { LAST.bake = !!on; U.ex.value = on ? LAST.kRoom : LAST.ex; }, stats: { meshes: J.meshes.length, tris, underFloor: held, textures: Object.keys(pack.tex).length, pictures: pack.pictures || null, bytes: pack.buf.byteLength },
       // THE DAY: L = { dir (the light's direction in the room's frame), keyI + keyC (the room's key as sky_light.js set it: the sun
       // or the moon, the cloud's transmittance in it), cloudT, isMoon }. The scene's four colours, in radiance per unit albedo
       update(day, L) {
@@ -254,7 +284,7 @@ var GARAGE_VIEW = (() => {
       },
       dispose() { group.traverse(m => { if (m.geometry) m.geometry.dispose(); }); for (const m of mats) m.dispose(); for (const k of Object.keys(pack.tex)) pack.tex[k].dispose(); } };
   }
-  return { S, find, load, build, light: U };
+  return { S, find, load, build, roomFloor, underFloor, light: U };
 })();
 if (typeof window !== 'undefined') window.GARAGE_VIEW = GARAGE_VIEW;
 if (typeof module !== 'undefined' && module.exports) module.exports = GARAGE_VIEW;

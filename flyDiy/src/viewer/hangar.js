@@ -4830,7 +4830,9 @@ return {
     cloudMs: typeof CLOUDS !== 'undefined' && CLOUDS.stats ? CLOUDS.stats.ms : null }),
   gviewFrom: (pack, hold) => {
     if (GVIEW || GV_PEND || !pack || !SHED_W || typeof GARAGE_VIEW === 'undefined') return null;
-    const B = GARAGE_VIEW.build(THREE, pack, { shed: SHED_W, outdoor: outdoor, dims: { HW: HW, HD: HD, EAVE: EAVE, RIDGE: RIDGE }, door: { w: DOOR_W, h: DOOR_H, z: DOOR_Z } });
+    // (WS-055: `lean`, the shell's gallery outside the hall's +z wall - its floor is the room's too: the scene's ground is held under it)
+    const GAL = (typeof SHELLS !== 'undefined' && SHELLS[SHELL] && SHELLS[SHELL].galleries) || null;
+    const B = GARAGE_VIEW.build(THREE, pack, { shed: SHED_W, outdoor: outdoor, dims: { HW: HW, HD: HD, EAVE: EAVE, RIDGE: RIDGE, lean: GAL ? +GAL.lean || 0 : 0 }, door: { w: DOOR_W, h: DOOR_H, z: DOOR_Z } });
     // (built DOWN: not yet an 'outdoor' of the room - outdoorsShow would stand it up - until gvShow; hold = the caller links its programs first)
     B.group.visible = false; B.group.userData.outdoor = false; G.add(B.group);
     if (B.shadow) { B.shadow.visible = false; B.shadow.userData.outdoor = false; G.add(B.shadow); }   // the shed's shadow on the apron (the room's frame)
