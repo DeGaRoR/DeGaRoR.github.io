@@ -7456,6 +7456,43 @@ function cageInterior(m, S) {
             w: fb(md && jn(md.wM), cl && -cl.waist.x, cl && cl.waist.y),
             b: fb(md && jn(md.M), cl && -cl.floor.x, cl && cl.floor.y) };
       const NS = { 1: sideN(1), '-1': sideN(-1) };
+      // WS-103 (EDITOR-WINS 6, the user 29 Nov: "the ability to edit the top/bottom heights of the taper section on the
+      // cabin side ... when it's a rod boom and the taper becomes this supporting structure. We can see on the Chinook,
+      // that the top height of this section comes under the engine"): the truss's CABIN-SIDE top and bottom heights
+      // (S.taper.rootTop / rootBot, cage units; absent = the bulkhead's own ceiling / floor corners, every build as it
+      // was). A set height slides that side's node ALONG THE BULKHEAD WALL (its x read off the aft ring's section at
+      // that height, the node's own inset kept), between the waist node and the corner; a cross tube joins the two
+      // nodes on the bulkhead so tube meets tube. The top tubes and the TAPER-SHELL cover are built on the same nodes
+      // and follow. The derived heights are published (m.taperRoot) for the rows' follow tick.
+      {
+        const yAvg = q => { const a = NS[1][q], b = NS['-1'][q]; return a && b ? (a[1] + b[1]) / 2 : a ? a[1] : b ? b[1] : null; };
+        m.taperRoot = { topY: yAvg('t'), botY: yAvg('b') };
+        const rT = S.taper.rootTop, rB = S.taper.rootBot;
+        if ((rT != null || rB != null) && cl) {
+          const prof = ['roof', 'ceil', 'band', 'waist', 'floor', 'keel'].map(k => cl[k]).filter(Boolean)
+            .map(p => [Math.abs(p.x), p.y]).sort((a, b) => b[1] - a[1]);
+          const wallX = y => {
+            if (y >= prof[0][1]) return prof[0][0];
+            for (let i = 0; i + 1 < prof.length; i++) {
+              const a = prof[i], b = prof[i + 1];
+              if (y <= a[1] && y >= b[1]) return a[1] - b[1] > 1e-9 ? b[0] + (a[0] - b[0]) * (y - b[1]) / (a[1] - b[1]) : a[0];
+            }
+            return prof[prof.length - 1][0];
+          };
+          const slide = (n, y, sx) => [sx * Math.max(0.01, wallX(y) - (wallX(n[1]) - Math.abs(n[0]))), y, n[2]];
+          const moved = { t: false, b: false };
+          for (const sx of [1, -1]) {
+            const N = NS[sx], yw = N.w ? N.w[1] : cl.waist.y;
+            const yT = rT != null && N.t ? Math.max(yw + 0.03, Math.min(N.t[1], rT)) : null;
+            const yB = rB != null && N.b ? Math.min(yw - 0.03, Math.max(N.b[1], rB)) : null;
+            if (yT != null && N.t[1] - yT > 1e-3) { N.t = slide(N.t, yT, sx); moved.t = true; }
+            if (yB != null && yB - N.b[1] > 1e-3) { N.b = slide(N.b, yB, sx); moved.b = true; }
+          }
+          // (a height at or past its corner moves nothing and adds nothing)
+          if (moved.t && NS[1].t && NS['-1'].t) mem(NS[1].t, NS['-1'].t, 0.030);
+          if (moved.b && NS[1].b && NS['-1'].b) mem(NS[1].b, NS['-1'].b, 0.030);
+        }
+      }
       for (const sx of [1, -1]) {
         const N = NS[sx];
         if (N.t) mem(N.t, cp(0.785, sx), 0.042);
@@ -10309,7 +10346,10 @@ function cageSpec(P) {
   S.taper = P.taperOn
     ? { len: Math.max(0.08, P.taperLen || 0.6),
         w: 1,                                        // T2.1: the boom frame's width rows replace taperW
-        panels: P.taperPanels ? 1 : 0 }
+        panels: P.taperPanels ? 1 : 0,
+        // WS-103: the rod truss's cabin-side heights (absent: the bulkhead's corners, cageInterior's truss)
+        ...(P.taperRootTopY != null && isFinite(+P.taperRootTopY) ? { rootTop: +P.taperRootTopY } : {}),
+        ...(P.taperRootBotY != null && isFinite(+P.taperRootBotY) ? { rootBot: +P.taperRootBotY } : {}) }
     : 0;
   // boomStyle 2 (twin booms) is the ROD's table — the pod ends at the
   // bulkhead — with no tube of its own: the wing layer draws the two booms

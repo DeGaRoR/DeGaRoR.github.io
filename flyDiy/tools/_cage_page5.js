@@ -1382,6 +1382,17 @@ window.CAGE_PAGE = {
        { when: P => +P.taperOn, dim: 'len' }],
       ['taperPanels','taper panels',   0, 1, 1,
        { when: P => +P.taperOn && +P.boomStyle === 1 }],
+      // WS-103 (the user 29 Nov, the Chinook: "the top height of this section comes under the engine, allowing for
+      // cleaner placement"): the rod truss's CABIN-SIDE heights - FOLLOW (absent: the bulkhead's ceiling / floor
+      // corners, _cage_gen.js cageInterior's truss); a set height slides the truss's root down (up) the bulkhead wall
+      ['taperRootTopY', 'truss top height (cabin side)', -1.40, 1.40, 0.005,
+       { when: P => +P.taperOn && +P.boomStyle === 1 && !+P.hullOn, dim: 'len',
+         follow: () => window.CAGE_UI && window.CAGE_UI.taperRoot ? window.CAGE_UI.taperRoot.topY : null,
+         followTitle: "follows the bulkhead's ceiling corners; untick to bring the truss's top down the wall" }],
+      ['taperRootBotY', 'truss bottom height (cabin side)', -1.40, 1.40, 0.005,
+       { when: P => +P.taperOn && +P.boomStyle === 1 && !+P.hullOn, dim: 'len',
+         follow: () => window.CAGE_UI && window.CAGE_UI.taperRoot ? window.CAGE_UI.taperRoot.botY : null,
+         followTitle: "follows the bulkhead's floor corners; untick to bring the truss's bottom up the wall" }],
       // THE AERO AFT (2026-09-04, TWIN-BOOM spec §1.2, cut 1): the pod's tail
       // when nothing sits on the bulkhead — off by a pusher (its cowl does
       // the job). Length, droop, and the tip from a rounded dome to a teardrop.
