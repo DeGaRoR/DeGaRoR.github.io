@@ -169,72 +169,22 @@
    "reason": "WING-FILLET: the DC-3 card's root fillet on (wgFillet 0.08: +16.2 kg empty, the junction's drag x 0.3); every other plane to the digit",
    "core": "a900916f5490f59f",
    "moved": []
+  },
+  {
+   "date": "2026-11-30",
+   "reason": "L40S (A0, 30 Nov): the train's merged tree - WS-068 ws068-mount (FLAGSHIP: the pusher mount braced to the neighbour ring, chinook + v8 pusher +1.85 kg), WS-068 ws068-axes (FLAGSHIP: a rod boom's attitude read off its cabin box - chinookm standing height 2.124 -> 2.093 m), WS-116 wing-fillet-option (PHYSICS-AUDIT: the DC-3's root fillet on, +16.2 kg, the user accepted 30 Nov); the three readies each re-wrote this file and the merge kept one side",
+   "core": "96ec4d82f0acd680",
+   "moved": [
+    "chinookm"
+   ]
   }
  ],
  "planes": {
-  "cub": {
-   "stamp": {
-    "file": "builds/cub_2026-09-20_corrected.json",
-    "blob": "fd15d050554aa5a5010789fdd503f5568b483664",
-    "core": "a900916f5490f59f"
-   },
-   "facts": {
-    "empty": 354.899,
-    "fuelKg": 32.4
-   },
-   "dims": {
-    "S": 17.5698,
-    "Sh": 2.47818,
-    "Sv": 0.982858,
-    "cRoot": 1.7,
-    "cTip": 1.7,
-    "hSpan": 2.83914,
-    "height": 2.0864,
-    "length": 6.93,
-    "span": 10.7,
-    "track": 1.78
-   },
-   "cases": {
-    "min": {
-     "mass": 432.999,
-     "Vs": 54.5906,
-     "V75": 127.446,
-     "Vmax": 144.447,
-     "roc": 3.59372,
-     "LD": 9.3917,
-     "TOgrass": 87,
-     "cgMAC": 23.9075,
-     "sm": 16.1374
-    },
-    "typ": {
-     "mass": 451.099,
-     "Vs": 55.7199,
-     "V75": 126.902,
-     "Vmax": 144.129,
-     "roc": 3.37504,
-     "LD": 9.3917,
-     "TOgrass": 91,
-     "cgMAC": 22.9055,
-     "sm": 17.1666
-    },
-    "mtow": {
-     "mass": 550,
-     "Vs": 61.5255,
-     "V75": 123.121,
-     "Vmax": 142.037,
-     "roc": 2.38468,
-     "LD": 9.3917,
-     "TOgrass": 118,
-     "cgMAC": 35.3224,
-     "sm": 5.03248
-    }
-   }
-  },
   "etrainer": {
    "stamp": {
     "file": "builds/candidates/electric_trainer.json",
     "blob": "926f174a3cd611173d26d470eaff946bb79e1aa8",
-    "core": "a900916f5490f59f"
+    "core": "96ec4d82f0acd680"
    },
    "facts": {
     "empty": 419.626,
@@ -292,7 +242,7 @@
    "stamp": {
     "file": "builds/candidates/pc6_drafting_2026-11-11.json",
     "blob": "c5557d3fd061e36cbeefb6bc86421f18ec7a71f1",
-    "core": "a900916f5490f59f"
+    "core": "96ec4d82f0acd680"
    },
    "facts": {
     "empty": 1178.39,
@@ -346,119 +296,61 @@
     }
    }
   },
-  "ruckus": {
+  "cub": {
    "stamp": {
-    "file": "builds/candidates/ruckus_std_2026-11-09.json",
-    "blob": "05cbd817a08f0d162aab12de4b9dea5b67c2ce3c",
-    "core": "a900916f5490f59f"
+    "file": "builds/cub_2026-09-20_corrected.json",
+    "blob": "fd15d050554aa5a5010789fdd503f5568b483664",
+    "core": "96ec4d82f0acd680"
    },
    "facts": {
-    "empty": 156.118,
-    "fuelKg": 13.68
+    "empty": 354.899,
+    "fuelKg": 32.4
    },
    "dims": {
-    "S": 11.3446,
-    "Sh": 1.63978,
-    "Sv": 0.690931,
-    "cRoot": 1.31,
-    "cTip": 1.31,
-    "hSpan": 2.17401,
-    "height": 2.21728,
-    "length": 5.33,
-    "span": 8.72,
-    "track": 1.6
+    "S": 17.5698,
+    "Sh": 2.47818,
+    "Sv": 0.982858,
+    "cRoot": 1.7,
+    "cTip": 1.7,
+    "hSpan": 2.83914,
+    "height": 2.0864,
+    "length": 6.93,
+    "span": 10.7,
+    "track": 1.78
    },
    "cases": {
     "min": {
-     "mass": 229.538,
-     "Vs": 43.1752,
-     "V75": 82.3166,
-     "Vmax": 92.1779,
-     "roc": 3.49906,
-     "LD": 5.26353,
-     "TOgrass": 35,
-     "cgMAC": 35.0661,
-     "sm": 14.5364
+     "mass": 432.999,
+     "Vs": 54.5906,
+     "V75": 127.446,
+     "Vmax": 144.447,
+     "roc": 3.59372,
+     "LD": 9.3917,
+     "TOgrass": 87,
+     "cgMAC": 23.9075,
+     "sm": 16.1374
     },
     "typ": {
-     "mass": 242.958,
-     "Vs": 44.4194,
-     "V75": 81.7018,
-     "Vmax": 91.8025,
-     "roc": 3.17453,
-     "LD": 5.26353,
-     "TOgrass": 41,
-     "cgMAC": 35.3268,
-     "sm": 15.3432
+     "mass": 451.099,
+     "Vs": 55.7199,
+     "V75": 126.902,
+     "Vmax": 144.129,
+     "roc": 3.37504,
+     "LD": 9.3917,
+     "TOgrass": 91,
+     "cgMAC": 22.9055,
+     "sm": 17.1666
     },
     "mtow": {
-     "mass": 249,
-     "Vs": 44.9683,
-     "V75": 81.4056,
-     "Vmax": 91.6246,
-     "roc": 3.0372,
-     "LD": 5.26353,
-     "TOgrass": 43,
-     "cgMAC": 35.3189,
-     "sm": 15.5258
-    }
-   }
-  },
-  "jodelg": {
-   "stamp": {
-    "file": "builds/candidates/jodel_geo.json",
-    "blob": "78513f734eb58ab6f71ef4d06e0850be9ce6d29e",
-    "core": "a900916f5490f59f"
-   },
-   "facts": {
-    "empty": 331.02,
-    "fuelKg": 42.48
-   },
-   "dims": {
-    "S": 12.7649,
-    "Sh": 2.20784,
-    "Sv": 1.02731,
-    "cRoot": 1.72,
-    "cTip": 1.2,
-    "hSpan": 2.71369,
-    "height": 1.99653,
-    "length": 6.21,
-    "span": 8.2,
-    "track": 1.96
-   },
-   "cases": {
-    "min": {
-     "mass": 411.64,
-     "Vs": 65.6364,
-     "V75": 156.678,
-     "Vmax": 177.892,
-     "roc": 3.84556,
-     "LD": 9.92957,
-     "TOgrass": 127,
-     "cgMAC": 29.2315,
-     "sm": 3.16876
-    },
-    "typ": {
-     "mass": 432.26,
-     "Vs": 67.2603,
-     "V75": 155.663,
-     "Vmax": 177.291,
-     "roc": 3.5503,
-     "LD": 9.92957,
-     "TOgrass": 136,
-     "cgMAC": 27.9633,
-     "sm": 4.4064
-    },
-    "mtow": {
-     "mass": 530,
-     "Vs": 74.4774,
-     "V75": 149.385,
-     "Vmax": 173.84,
-     "roc": 2.40007,
-     "LD": 9.92957,
-     "TOgrass": 193,
-     "cgMAC": 27.3068,
-     "sm": 5.53941
+     "mass": 550,
+     "Vs": 61.5255,
+     "V75": 123.121,
+     "Vmax": 142.037,
+     "roc": 2.38468,
+     "LD": 9.3917,
+     "TOgrass": 118,
+     "cgMAC": 35.3224,
+     "sm": 5.03248
     }
    }
   },
@@ -466,7 +358,7 @@
    "stamp": {
     "file": "builds/candidates/pc6_floats_2026-11-13.json",
     "blob": "8a3952d24f1ba9bf58f978a01c0b4f206af88534",
-    "core": "a900916f5490f59f"
+    "core": "96ec4d82f0acd680"
    },
    "facts": {
     "empty": 1587.37,
@@ -520,11 +412,185 @@
     }
    }
   },
+  "jodelg": {
+   "stamp": {
+    "file": "builds/candidates/jodel_geo.json",
+    "blob": "78513f734eb58ab6f71ef4d06e0850be9ce6d29e",
+    "core": "96ec4d82f0acd680"
+   },
+   "facts": {
+    "empty": 331.02,
+    "fuelKg": 42.48
+   },
+   "dims": {
+    "S": 12.7649,
+    "Sh": 2.20784,
+    "Sv": 1.02731,
+    "cRoot": 1.72,
+    "cTip": 1.2,
+    "hSpan": 2.71369,
+    "height": 1.99653,
+    "length": 6.21,
+    "span": 8.2,
+    "track": 1.96
+   },
+   "cases": {
+    "min": {
+     "mass": 411.64,
+     "Vs": 65.6364,
+     "V75": 156.678,
+     "Vmax": 177.892,
+     "roc": 3.84556,
+     "LD": 9.92957,
+     "TOgrass": 127,
+     "cgMAC": 29.2315,
+     "sm": 3.16876
+    },
+    "typ": {
+     "mass": 432.26,
+     "Vs": 67.2603,
+     "V75": 155.663,
+     "Vmax": 177.291,
+     "roc": 3.5503,
+     "LD": 9.92957,
+     "TOgrass": 136,
+     "cgMAC": 27.9633,
+     "sm": 4.4064
+    },
+    "mtow": {
+     "mass": 530,
+     "Vs": 74.4774,
+     "V75": 149.385,
+     "Vmax": 173.84,
+     "roc": 2.40007,
+     "LD": 9.92957,
+     "TOgrass": 193,
+     "cgMAC": 27.3068,
+     "sm": 5.53941
+    }
+   }
+  },
+  "ruckus": {
+   "stamp": {
+    "file": "builds/candidates/ruckus_std_2026-11-09.json",
+    "blob": "05cbd817a08f0d162aab12de4b9dea5b67c2ce3c",
+    "core": "96ec4d82f0acd680"
+   },
+   "facts": {
+    "empty": 156.118,
+    "fuelKg": 13.68
+   },
+   "dims": {
+    "S": 11.3446,
+    "Sh": 1.63978,
+    "Sv": 0.690931,
+    "cRoot": 1.31,
+    "cTip": 1.31,
+    "hSpan": 2.17401,
+    "height": 2.21514,
+    "length": 5.33,
+    "span": 8.72,
+    "track": 1.6
+   },
+   "cases": {
+    "min": {
+     "mass": 229.538,
+     "Vs": 43.1752,
+     "V75": 82.3166,
+     "Vmax": 92.1779,
+     "roc": 3.49906,
+     "LD": 5.26353,
+     "TOgrass": 35,
+     "cgMAC": 35.0661,
+     "sm": 14.5364
+    },
+    "typ": {
+     "mass": 242.958,
+     "Vs": 44.4194,
+     "V75": 81.7018,
+     "Vmax": 91.8025,
+     "roc": 3.17453,
+     "LD": 5.26353,
+     "TOgrass": 41,
+     "cgMAC": 35.3268,
+     "sm": 15.3432
+    },
+    "mtow": {
+     "mass": 249,
+     "Vs": 44.9683,
+     "V75": 81.4056,
+     "Vmax": 91.6246,
+     "roc": 3.0372,
+     "LD": 5.26353,
+     "TOgrass": 43,
+     "cgMAC": 35.3189,
+     "sm": 15.5258
+    }
+   }
+  },
+  "ruckusbc": {
+   "stamp": {
+    "file": "builds/candidates/ruckus_2026-11-09.json",
+    "blob": "5626d2ca8db1b0f8d490d4d1f7ca7c8e328c8e29",
+    "core": "96ec4d82f0acd680"
+   },
+   "facts": {
+    "empty": 201.862,
+    "fuelKg": 27.36
+   },
+   "dims": {
+    "S": 11.3446,
+    "Sh": 2.41022,
+    "Sv": 0.690931,
+    "cRoot": 1.31,
+    "cTip": 1.31,
+    "hSpan": 2.61592,
+    "height": 2.32219,
+    "length": 5.45,
+    "span": 8.72,
+    "track": 1.6
+   },
+   "cases": {
+    "min": {
+     "mass": 278.702,
+     "Vs": 47.2772,
+     "V75": 98.1198,
+     "Vmax": 112.696,
+     "roc": 4.84406,
+     "LD": 5.14245,
+     "TOgrass": 34,
+     "cgMAC": 26.586,
+     "sm": 26.4411
+    },
+    "typ": {
+     "mass": 295.542,
+     "Vs": 48.6846,
+     "V75": 97.5071,
+     "Vmax": 112.353,
+     "roc": 4.42497,
+     "LD": 5.14245,
+     "TOgrass": 39,
+     "cgMAC": 27.2828,
+     "sm": 26.5628
+    },
+    "mtow": {
+     "mass": 288.702,
+     "Vs": 48.1179,
+     "V75": 97.7589,
+     "Vmax": 112.534,
+     "roc": 4.58973,
+     "LD": 5.14245,
+     "TOgrass": 37,
+     "cgMAC": 27.0999,
+     "sm": 26.605
+    }
+   }
+  },
   "pa18f": {
    "stamp": {
     "file": "builds/pa18_floats_2026-10-23.json",
     "blob": "c11111188845b3d5c418b39a2a531229ec4fd182",
-    "core": "a900916f5490f59f"
+    "core": "96ec4d82f0acd680"
    },
    "facts": {
     "empty": 565.363,
@@ -578,72 +644,14 @@
     }
    }
   },
-  "ruckusbc": {
-   "stamp": {
-    "file": "builds/candidates/ruckus_2026-11-09.json",
-    "blob": "5626d2ca8db1b0f8d490d4d1f7ca7c8e328c8e29",
-    "core": "a900916f5490f59f"
-   },
-   "facts": {
-    "empty": 201.862,
-    "fuelKg": 27.36
-   },
-   "dims": {
-    "S": 11.3446,
-    "Sh": 2.41022,
-    "Sv": 0.690931,
-    "cRoot": 1.31,
-    "cTip": 1.31,
-    "hSpan": 2.61592,
-    "height": 2.32438,
-    "length": 5.45,
-    "span": 8.72,
-    "track": 1.6
-   },
-   "cases": {
-    "min": {
-     "mass": 278.702,
-     "Vs": 47.2772,
-     "V75": 98.1198,
-     "Vmax": 112.696,
-     "roc": 4.84406,
-     "LD": 5.14245,
-     "TOgrass": 34,
-     "cgMAC": 26.586,
-     "sm": 26.4411
-    },
-    "typ": {
-     "mass": 295.542,
-     "Vs": 48.6846,
-     "V75": 97.5071,
-     "Vmax": 112.353,
-     "roc": 4.42497,
-     "LD": 5.14245,
-     "TOgrass": 39,
-     "cgMAC": 27.2828,
-     "sm": 26.5628
-    },
-    "mtow": {
-     "mass": 288.702,
-     "Vs": 48.1179,
-     "V75": 97.7589,
-     "Vmax": 112.534,
-     "roc": 4.58973,
-     "LD": 5.14245,
-     "TOgrass": 37,
-     "cgMAC": 27.0999,
-     "sm": 26.605
-    }
-   }
-  },
   "chinookm": {
    "stamp": {
     "file": "builds/chinook_2026-09-21_corrected.json",
-    "blob": "6becf4cfddeaa16368a333cf255c680a7a8a40e2",
-    "core": "a900916f5490f59f"
+    "blob": "6fa663a1dad26e96c558601edc157bd55b8e2f23",
+    "core": "96ec4d82f0acd680"
    },
    "facts": {
-    "empty": 186.063,
+    "empty": 186.078,
     "fuelKg": 27.36
    },
    "dims": {
@@ -653,44 +661,44 @@
     "cRoot": 1.21,
     "cTip": 1.21,
     "hSpan": 3.12433,
-    "height": 2.12393,
+    "height": 2.08927,
     "length": 5.54,
     "span": 10.6,
     "track": 1.54
    },
    "cases": {
     "min": {
-     "mass": 262.903,
-     "Vs": 51.6421,
-     "V75": 134.347,
-     "Vmax": 153.046,
-     "roc": 5.50097,
-     "LD": 9.3144,
+     "mass": 262.918,
+     "Vs": 51.6434,
+     "V75": 134.337,
+     "Vmax": 153.035,
+     "roc": 5.50041,
+     "LD": 9.31339,
      "TOgrass": 66,
-     "cgMAC": 44.0012,
-     "sm": 0.835108
+     "cgMAC": 44.0022,
+     "sm": 0.826391
     },
     "typ": {
-     "mass": 279.743,
-     "Vs": 53.2703,
-     "V75": 133.903,
-     "Vmax": 152.769,
-     "roc": 5.08576,
-     "LD": 9.3144,
+     "mass": 279.758,
+     "Vs": 53.2716,
+     "V75": 133.892,
+     "Vmax": 152.758,
+     "roc": 5.08525,
+     "LD": 9.31339,
      "TOgrass": 71,
-     "cgMAC": 40.4512,
-     "sm": 4.79902
+     "cgMAC": 40.4524,
+     "sm": 4.79017
     },
     "mtow": {
      "mass": 476,
-     "Vs": 69.4879,
-     "V75": 125.335,
-     "Vmax": 147.853,
-     "roc": 2.20894,
-     "LD": 9.3144,
+     "Vs": 69.4877,
+     "V75": 125.324,
+     "Vmax": 147.841,
+     "roc": 2.2088,
+     "LD": 9.31339,
      "TOgrass": 180,
-     "cgMAC": 41.8256,
-     "sm": 9.16989
+     "cgMAC": 41.8259,
+     "sm": 9.1613
     }
    }
   },
@@ -698,7 +706,7 @@
    "stamp": {
     "file": "builds/candidates/tigermoth_2026-10.json",
     "blob": "95b53b8ab97bbf4228a7f0733a78b6803afb0e74",
-    "core": "a900916f5490f59f"
+    "core": "96ec4d82f0acd680"
    },
    "facts": {
     "empty": 524.888,
@@ -752,69 +760,11 @@
     }
    }
   },
-  "camelm": {
-   "stamp": {
-    "file": "builds/candidates/camel_2026-10.json",
-    "blob": "f4919ced304edf686d9fd85c1e6f55691d5b5e6a",
-    "core": "a900916f5490f59f"
-   },
-   "facts": {
-    "empty": 556.739,
-    "fuelKg": 70.56
-   },
-   "dims": {
-    "S": 22.0833,
-    "Sh": 2.20222,
-    "Sv": 0.698785,
-    "cRoot": 1.37,
-    "cTip": 1.37,
-    "hSpan": 2.45854,
-    "height": 2.73578,
-    "length": 5.73,
-    "span": 8.56,
-    "track": 1.05
-   },
-   "cases": {
-    "min": {
-     "mass": 644.379,
-     "Vs": 64.4923,
-     "V75": 161.674,
-     "Vmax": 182.283,
-     "roc": 5.3052,
-     "LD": 8.70986,
-     "TOgrass": 88,
-     "cgMAC": 28.1425,
-     "sm": 2.08654
-    },
-    "typ": {
-     "mass": 672.019,
-     "Vs": 65.8609,
-     "V75": 161.022,
-     "Vmax": 181.887,
-     "roc": 4.98452,
-     "LD": 8.70986,
-     "TOgrass": 97,
-     "cgMAC": 27.9436,
-     "sm": 2.40664
-    },
-    "mtow": {
-     "mass": 674.379,
-     "Vs": 65.9764,
-     "V75": 160.961,
-     "Vmax": 181.855,
-     "roc": 4.95786,
-     "LD": 8.70986,
-     "TOgrass": 98,
-     "cgMAC": 30.2226,
-     "sm": 0.266886
-    }
-   }
-  },
   "dc3r": {
    "stamp": {
     "file": "builds/candidates/dc3_2026-10.json",
     "blob": "a8bf7d76fd7d35b22f54912c373bfda87d840aeb",
-    "core": "a900916f5490f59f"
+    "core": "96ec4d82f0acd680"
    },
    "facts": {
     "empty": 7952.8,
@@ -872,7 +822,7 @@
    "stamp": {
     "file": "builds/candidates/stearman_2026-10.json",
     "blob": "4a5a438591a6fc76c36ec5a1b89fbd6a350885fb",
-    "core": "a900916f5490f59f"
+    "core": "96ec4d82f0acd680"
    },
    "facts": {
     "empty": 881.988,
@@ -926,11 +876,127 @@
     }
    }
   },
+  "camelm": {
+   "stamp": {
+    "file": "builds/candidates/camel_2026-10.json",
+    "blob": "f4919ced304edf686d9fd85c1e6f55691d5b5e6a",
+    "core": "96ec4d82f0acd680"
+   },
+   "facts": {
+    "empty": 556.739,
+    "fuelKg": 70.56
+   },
+   "dims": {
+    "S": 22.0833,
+    "Sh": 2.20222,
+    "Sv": 0.698785,
+    "cRoot": 1.37,
+    "cTip": 1.37,
+    "hSpan": 2.45854,
+    "height": 2.73578,
+    "length": 5.73,
+    "span": 8.56,
+    "track": 1.05
+   },
+   "cases": {
+    "min": {
+     "mass": 644.379,
+     "Vs": 64.4923,
+     "V75": 161.674,
+     "Vmax": 182.283,
+     "roc": 5.3052,
+     "LD": 8.70986,
+     "TOgrass": 88,
+     "cgMAC": 28.1425,
+     "sm": 2.08654
+    },
+    "typ": {
+     "mass": 672.019,
+     "Vs": 65.8609,
+     "V75": 161.022,
+     "Vmax": 181.887,
+     "roc": 4.98452,
+     "LD": 8.70986,
+     "TOgrass": 97,
+     "cgMAC": 27.9436,
+     "sm": 2.40664
+    },
+    "mtow": {
+     "mass": 674.379,
+     "Vs": 65.9764,
+     "V75": 160.961,
+     "Vmax": 181.855,
+     "roc": 4.95786,
+     "LD": 8.70986,
+     "TOgrass": 98,
+     "cgMAC": 30.2226,
+     "sm": 0.266886
+    }
+   }
+  },
+  "archaeo": {
+   "stamp": {
+    "file": "builds/archaeopteryx_2026-11-10.json",
+    "blob": "64c69e16ca8904955952ebc86062bc92640e13e4",
+    "core": "96ec4d82f0acd680"
+   },
+   "facts": {
+    "empty": 81.1626,
+    "fuelKg": 0
+   },
+   "dims": {
+    "S": 12.8143,
+    "Sh": 1.34929,
+    "Sv": 1.32168,
+    "cRoot": 1.19,
+    "cTip": 0.56,
+    "hSpan": 2.65325,
+    "height": 3.67521,
+    "length": 6.02,
+    "span": 13.5,
+    "track": null
+   },
+   "cases": {
+    "min": {
+     "mass": 160.076,
+     "Vs": 39.9428,
+     "V75": 110.141,
+     "Vmax": 123.823,
+     "roc": 2.53343,
+     "LD": 16.8372,
+     "TOgrass": 52,
+     "cgMAC": 65.1824,
+     "sm": 6.97288
+    },
+    "typ": {
+     "mass": 166.163,
+     "Vs": 40.6951,
+     "V75": 109.921,
+     "Vmax": 124.321,
+     "roc": 2.41709,
+     "LD": 16.8372,
+     "TOgrass": 57,
+     "cgMAC": 63.7711,
+     "sm": 8.5762
+    },
+    "mtow": {
+     "mass": 191,
+     "Vs": 43.6307,
+     "V75": 108.904,
+     "Vmax": 123.764,
+     "roc": 2.01257,
+     "LD": 16.8372,
+     "TOgrass": 79,
+     "cgMAC": 65.5202,
+     "sm": 7.50564
+    }
+   }
+  },
   "ls4": {
    "stamp": {
     "file": "builds/candidates/ls4_2026-11.json",
     "blob": "8bda7c769a6dfc21c50700d1daef0ad09560f333",
-    "core": "a900916f5490f59f"
+    "core": "96ec4d82f0acd680"
    },
    "facts": {
     "empty": 231.706,
@@ -984,61 +1050,61 @@
     }
    }
   },
-  "archaeo": {
+  "petrel42": {
    "stamp": {
-    "file": "builds/archaeopteryx_2026-11-10.json",
-    "blob": "64c69e16ca8904955952ebc86062bc92640e13e4",
-    "core": "a900916f5490f59f"
+    "file": "builds/candidates/superpetrel_V4_2.json",
+    "blob": "653a566174419a6e40fc9ef4f2945fc9922b27d7",
+    "core": "96ec4d82f0acd680"
    },
    "facts": {
-    "empty": 81.1626,
-    "fuelKg": 0
+    "empty": 376.925,
+    "fuelKg": 68.4
    },
    "dims": {
-    "S": 12.8143,
-    "Sh": 1.34929,
-    "Sv": 1.32168,
-    "cRoot": 1.19,
-    "cTip": 0.56,
-    "hSpan": 2.65325,
-    "height": 3.70461,
-    "length": 6.02,
-    "span": 13.5,
-    "track": null
+    "S": 14.5085,
+    "Sh": 1.74978,
+    "Sv": 1.17371,
+    "cRoot": 1,
+    "cTip": 1,
+    "hSpan": 2.70448,
+    "height": 3.09129,
+    "length": 5.92347,
+    "span": 8.86,
+    "track": 1.72
    },
    "cases": {
     "min": {
-     "mass": 160.076,
-     "Vs": 39.9428,
-     "V75": 110.141,
-     "Vmax": 123.823,
-     "roc": 2.53343,
-     "LD": 16.8372,
-     "TOgrass": 52,
-     "cgMAC": 65.1824,
-     "sm": 6.97288
+     "mass": 464.025,
+     "Vs": 66.0458,
+     "V75": 185.842,
+     "Vmax": 207.052,
+     "roc": 6.43719,
+     "LD": 10.7052,
+     "TOgrass": 97,
+     "cgMAC": 38.1418,
+     "sm": 0.362037
     },
     "typ": {
-     "mass": 166.163,
-     "Vs": 40.6951,
-     "V75": 109.921,
-     "Vmax": 124.321,
-     "roc": 2.41709,
-     "LD": 16.8372,
-     "TOgrass": 57,
-     "cgMAC": 63.7711,
-     "sm": 8.5762
+     "mass": 491.125,
+     "Vs": 67.947,
+     "V75": 185.163,
+     "Vmax": 206.67,
+     "roc": 5.97072,
+     "LD": 10.7052,
+     "TOgrass": 104,
+     "cgMAC": 37.2494,
+     "sm": 1.45987
     },
     "mtow": {
-     "mass": 191,
-     "Vs": 43.6307,
-     "V75": 108.904,
-     "Vmax": 123.764,
-     "roc": 2.01257,
-     "LD": 16.8372,
-     "TOgrass": 79,
-     "cgMAC": 65.5202,
-     "sm": 7.50564
+     "mass": 649,
+     "Vs": 78.1082,
+     "V75": 180.104,
+     "Vmax": 203.908,
+     "roc": 3.94709,
+     "LD": 10.7052,
+     "TOgrass": 147,
+     "cgMAC": 27.7929,
+     "sm": 12.3357
     }
    }
   },
@@ -1046,7 +1112,7 @@
    "stamp": {
     "file": "builds/candidates/carbon_cub_ss.json",
     "blob": "f442f51c6a5864d8e27edd13c7e675410f83d19b",
-    "core": "a900916f5490f59f"
+    "core": "96ec4d82f0acd680"
    },
    "facts": {
     "empty": 406.563,
@@ -1100,69 +1166,11 @@
     }
    }
   },
-  "petrel42": {
-   "stamp": {
-    "file": "builds/candidates/superpetrel_V4_2.json",
-    "blob": "653a566174419a6e40fc9ef4f2945fc9922b27d7",
-    "core": "a900916f5490f59f"
-   },
-   "facts": {
-    "empty": 376.925,
-    "fuelKg": 68.4
-   },
-   "dims": {
-    "S": 14.5085,
-    "Sh": 1.74978,
-    "Sv": 1.17371,
-    "cRoot": 1,
-    "cTip": 1,
-    "hSpan": 2.70448,
-    "height": 3.09014,
-    "length": 5.92358,
-    "span": 8.86,
-    "track": 1.72
-   },
-   "cases": {
-    "min": {
-     "mass": 464.025,
-     "Vs": 66.0458,
-     "V75": 185.842,
-     "Vmax": 207.052,
-     "roc": 6.43719,
-     "LD": 10.7052,
-     "TOgrass": 97,
-     "cgMAC": 38.1418,
-     "sm": 0.362037
-    },
-    "typ": {
-     "mass": 491.125,
-     "Vs": 67.947,
-     "V75": 185.163,
-     "Vmax": 206.67,
-     "roc": 5.97072,
-     "LD": 10.7052,
-     "TOgrass": 104,
-     "cgMAC": 37.2494,
-     "sm": 1.45987
-    },
-    "mtow": {
-     "mass": 649,
-     "Vs": 78.1082,
-     "V75": 180.104,
-     "Vmax": 203.908,
-     "roc": 3.94709,
-     "LD": 10.7052,
-     "TOgrass": 147,
-     "cgMAC": 27.7929,
-     "sm": 12.3357
-    }
-   }
-  },
   "c172v2": {
    "stamp": {
     "file": "builds/cessna172r_2026-11-08.json",
     "blob": "f8b42cc4f6f3315a6c071d3c51470a628c5db987",
-    "core": "a900916f5490f59f"
+    "core": "96ec4d82f0acd680"
    },
    "facts": {
     "empty": 716.973,
