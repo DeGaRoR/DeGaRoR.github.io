@@ -620,7 +620,9 @@ const MANIFEST = {
               'dust.js',   // DIRT-DUST (2026-11-09): the strip's dust - the system, its sources and its batch; app.js's syncDustFx feeds it
               'ground_deposit.js',   // GROUND-FX (15 Nov): the mud and the dust film on the aeroplane, computed from its geometry (pure; the page's grid rides it)
               'groundfx_look.js',   // GROUND-FX (16 Nov): the world editor's Ground FX knobs over DUST / AEROWX / GROUND_DEPOSIT (the rail draws them, the look keeps them)
-              'trees_pack.js', 'trees.js', 'cover_ring.js', 'ground_scar.js', 'stand_cards.js', 'rock_map.js', 'cliffs.js', 'render_world.js',
+              'trees_pack.js', 'trees.js', 'cover_ring.js', 'ground_scar.js', 'stand_cards.js', 'rock_map.js', 'cliffs.js',
+              'rwy_kit.js',   // WS-138: THE RUNWAY KIT (the sock's model and law, the merged pools) - before render_world.js, hangar.js and pattern_vis.js, which stand through it
+              'render_world.js',
               'hangar_floor.js', 'hangar_walls.js',
               'hangar_sky.js', 'props.js', 'wood_tex.js', 'skin_tex.js',
               'vessel_tex.js', 'panel_tex.js',

@@ -141,7 +141,89 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   let cliffs = null;                  // the photoscanned cliff faces (cliffs.js)
   let repaintStrips = () => {};       // v8: the premises' strip decals stood again after a live edit
   let detailApply = null;             // W13.2: close-range grain hook for patch materials
-  const socks = [];                   // every windsock: { pole:[x,y,z], mesh }
+  const socks = [];                   // every windsock: { pole:[x,y,z], mesh, poleMesh, key, far } (kitSock)
+  // THE RUNWAY KIT'S SOCKS (WS-138 step 1, rwy_kit.js; no look change). A sock is two plain meshes (its pole, its cone) while it
+  // can reach the sun's shadow map - the far map's frustum, grown by a margin (kitSockFrame) - exactly as before, shadow and
+  // all; past it, where it cannot cast into any map, it is a SLOT of two merged pools (the poles', the cones'), the same
+  // material objects, no shadow: one draw each for every far sock of the island instead of two a sock. The cone's slot is
+  // written with the pose aimSock gives the mesh (the same law, the same quaternion), only when it changed.
+  const KIT = (typeof RWY_KIT !== 'undefined') ? RWY_KIT : null;
+  const v3a = v => [v.x, v.y, v.z], q4a = q => [q.x, q.y, q.z, q.w];   // (the headless world test's stubs carry no toArray)
+  const sockPools = new Map(), sockPoolsR = new Map();   // material -> pool (the far socks: one pool a material - the strips' share theirs)
+  const KSOCK = { n: 0, far: 0, near: 0, flips: 0, margin: 40, half: 0, wind: [0, 0, 0],
+    on: !(typeof window !== 'undefined' && (window.FLYDIY_KITSOCK === false || /[?&]kitsock=0(?:&|$)/.test((typeof location !== 'undefined' && location.search) || ''))) };
+  function sockPoolOf(mesh, name) {
+    if (!KIT) return null;
+    const M = mesh.receiveShadow ? sockPoolsR : sockPools;   // (receiveShadow is a program key: a pool keeps its meshes' value)
+    let P = M.get(mesh.material);
+    if (!P) { P = KIT.pool(THREE, mesh.geometry, mesh.material, { name, receiveShadow: mesh.receiveShadow }); M.set(mesh.material, P); scene.add(P.mesh); }
+    return P;
+  }
+  // a sock stood: its two meshes (in the scene, near) and its two far slots (hidden); -> the record socks holds
+  function kitSock(poleMesh, sockMesh, pole) {
+    const rec = { pole, mesh: sockMesh, poleMesh, key: 'sock' + (KSOCK.n++), far: false };
+    sockMesh.userData.kitSock = poleMesh.userData.kitSock = rec.key;
+    const PP = sockPoolOf(poleMesh, 'kit:sock poles'), SP = sockPoolOf(sockMesh, 'kit:sock cones');
+    if (PP) PP.add(rec.key, v3a(poleMesh.position), null, 1, true);
+    if (SP) SP.add(rec.key, v3a(sockMesh.position), q4a(sockMesh.quaternion), 1, true);
+    rec.pools = [PP, SP];
+    socks.push(rec);
+    return rec;
+  }
+  function kitSockGone(rec) {
+    const k = socks.indexOf(rec); if (k >= 0) socks.splice(k, 1);
+    if (rec.pools) for (const P of rec.pools) if (P) P.remove(rec.key);
+    for (const m of [rec.mesh, rec.poleMesh]) if (m && m.parent) m.parent.remove(m);
+    if (rec.poleMesh && rec.poleMesh.geometry && !rec.poleMesh.userData.sharedGeo) rec.poleMesh.geometry.dispose();
+  }
+  function kitSockFlush() { for (const M of [sockPools, sockPoolsR]) for (const P of M.values()) P.flush(); }
+  // W13: aim a windsock down the wind vector (mouth upwind), sagging as the wind drops; a calm sock hangs. ONE sag law
+  // (rwy_kit.js sockDir), two callers (setWindVis: the boot's single vector; sockFrame: K4's per-sock field). The mesh is
+  // posed near or far (it is the far slot's pose too); a far sock's slot is written from it, when it moved.
+  const _sdA = [0, 0, 0], _sd = new THREE.Vector3(), _su = new THREE.Vector3(0, 1, 0), _sm = new THREE.Vector3();
+  function aimSock(s, wx, wz) {
+    KIT.sockDir(wx, wz, _sdA); _sd.set(_sdA[0], _sdA[1], _sdA[2]);
+    s.mesh.quaternion.setFromUnitVectors(_su, _sm.set(-_sd.x, -_sd.y, -_sd.z));
+    const H = KIT.SOCK.hang;
+    s.mesh.position.set(s.pole[0] + _sd.x * H, s.pole[1] + _sd.y * H, s.pole[2] + _sd.z * H);
+    if (s.far && s.pools && s.pools[1]) s.pools[1].place(s.key, v3a(s.mesh.position), q4a(s.mesh.quaternion), 1);
+  }
+  // near or far: the sock's sphere (its pole and the cone at full reach) against the far map's box - the sun's ortho camera
+  // round sun.target, `half` wide, along the sun from 20 to 1500 m (render_world's own shadow setup) - as a CYLINDER of radius
+  // half x sqrt 2 about the light's axis (a superset of the box at any roll), grown by KSOCK.margin. No shadow map (the
+  // renderer's off, the sun casts nothing): every sock is far. ?kitsock=0 or FLYDIY_KITSOCK = false: every sock near (today's).
+  const _kd = [0, 0, 0];
+  function kitSockNear(rec, half, mapOn) {
+    if (!KSOCK.on) return true;
+    if (!mapOn) return false;
+    const tg = sun.target.position, sp = sun.position;
+    let lx = tg.x - sp.x, ly = tg.y - sp.y, lz = tg.z - sp.z; const ll = Math.hypot(lx, ly, lz) || 1; lx /= ll; ly /= ll; lz /= ll;
+    const r = KIT.SOCK.poleH / 2 + KIT.SOCK.len + KIT.SOCK.hang + KSOCK.margin;
+    const cx = rec.pole[0], cy = rec.pole[1] - KIT.SOCK.poleH / 2, cz = rec.pole[2];
+    _kd[0] = cx - sp.x; _kd[1] = cy - sp.y; _kd[2] = cz - sp.z;
+    const along = _kd[0] * lx + _kd[1] * ly + _kd[2] * lz;
+    if (along < sun.shadow.camera.near - r || along > sun.shadow.camera.far + r) return false;
+    const px = _kd[0] - along * lx, py = _kd[1] - along * ly, pz = _kd[2] - along * lz;
+    return Math.hypot(px, py, pz) <= half * Math.SQRT2 + r;
+  }
+  function kitSockSet(rec, far) {
+    if (rec.far === far) return;
+    rec.far = far; KSOCK.flips++;
+    rec.mesh.visible = rec.poleMesh.visible = !far;
+    if (rec.pools[0]) rec.pools[0].hide(rec.key, !far);
+    if (rec.pools[1]) { if (far) rec.pools[1].place(rec.key, v3a(rec.mesh.position), q4a(rec.mesh.quaternion), 1); rec.pools[1].hide(rec.key, !far); }
+  }
+  // every third frame (and at once when a strip is stood): which socks are near the sun's map
+  let kitSockN = 0;
+  function kitSockFrame(half, force) {
+    if (!KIT || (!force && (kitSockN++ % 3))) return;
+    const mapOn = !!(renderer && renderer.shadowMap && renderer.shadowMap.enabled && sun.castShadow);
+    let nf = 0;
+    if (half > 0) KSOCK.half = half;
+    for (const s of socks) { if (!s.pools) continue; const far = !kitSockNear(s, KSOCK.half || 540, mapOn); kitSockSet(s, far); if (far) nf++; }
+    KSOCK.far = nf; KSOCK.near = socks.length - nf;
+    kitSockFlush();
+  }
   // THE RUNWAY LIGHTS (G443, the user: "do the runway edge lights too"; G417's owed). Every land
   // strip carries its lights as GEOMETRY - white lenses down both edges every 60 m, green ones
   // across each threshold - and the day says whether they glow: on from two degrees of sun down
@@ -3611,7 +3693,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // ride the waves (their y is the same waterH the floats read), so
     // they are also the calm day's water line — the one thing on a flat
     // sea that says where the surface is.
-    const buoys = [], buoyMats = [];
+    const buoys = [], buoyMats = [], buoyPools = new Map();   // (WS-138: a buoy is { key, pool, s, position } - a slot of its lane's colour's pool)
     {
       const geoB = new THREE.SphereGeometry(0.9, 20, 14);
       // BUOY-LOOK (the user 4 Nov: they "read as flat plain plastic while real buoys are nicely textured"): one small painted sheet, shared: chalked paint, rust and grime running down, scuffs, and
@@ -3635,16 +3717,21 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       const buoyDull = c => { const g = 0.3 * c.r + 0.5 * c.g + 0.2 * c.b; c.r += (g - c.r) * 0.5; c.g += (g - c.g) * 0.5; c.b += (g - c.b) * 0.5; return c; };
       const mat = hex => matOf[hex] || (matOf[hex] = new THREE.MeshStandardMaterial({ userData: { progOwner: 'water / buoys / body' }, color: buoyDull(C(hex)), map: buoyMap, emissive: C(hex), emissiveIntensity: 0, roughness: 0.78 }));  // pre-ok: 0 here; seaUpdate drives it x P
       const matP = hex => { const m = mat(hex); if (!buoyMats.includes(m)) buoyMats.push(m); return m; };
-      const put = (x, z, hex, r) => { const m = new THREE.Mesh(geoB, matP(hex)); if (r) m.scale.setScalar(r); m.position.set(x, 0, z); m.castShadow = false; scene.add(m); buoys.push(m); };
+      // THE BUOYS POOLED (WS-138 step 1, rwy_kit.js; no look change): a lane's buoys of one colour are ONE merged mesh (its
+      // material the colour's, as before; no shadow, as before) - a draw a lane and a colour where it was a draw a buoy (~40 a
+      // 1.5 km lane). The places are rwy_kit's buoyPlaces (G396.2's, verbatim); a buoy is a slot posed where its mesh stood:
+      // y 0 until the bob first reaches it, then the wave's (seaUpdate), written only when it moved
       for (const a of (world.aerodromes || [])) {
         if (a.kind !== 'water') continue;
-        const ca = Math.cos(a.hdg), sa = Math.sin(a.hdg);        // along the lane: (ca, sa) in x,z
-        const along = (s, w) => [a.x + s * ca - w * sa, a.z + s * sa + w * ca];
-        const half = a.len / 2, hw = a.wid / 2;
-        for (let s = -half; s <= half + 1e-6; s += 100) for (const w of [-hw, hw]) { const [x, z] = along(s, w); put(x, z, 0xff6a00); }
-        for (const s of [-half, half]) for (const w of [-hw * 0.5, 0, hw * 0.5]) { const [x, z] = along(s, w); put(x, z, 0xf4f2ea, 1.6); }
-        if (a.tdz) for (const w of [-hw, -hw * 0.5, hw * 0.5, hw]) { const dx = a.tdz[0] - a.x, dz = a.tdz[1] - a.z; const st = dx * ca + dz * sa; const [tx, tz] = along(st, w); put(tx, tz, 0x35c46a, 1.6); }
+        for (const q of KIT.buoyPlaces(a)) {
+          const pk = a.id + ':' + q.hex;
+          let P = buoyPools.get(pk);
+          if (!P) { P = KIT.pool(THREE, geoB, matP(q.hex), { name: 'kit:buoys ' + pk }); buoyPools.set(pk, P); scene.add(P.mesh); }
+          const b = { key: 'b' + buoys.length, pool: P, s: q.r || 1, position: { x: q.x, y: 0, z: q.z } };
+          P.add(b.key, [q.x, 0, q.z], null, b.s); buoys.push(b);
+        }
       }
+      for (const P of buoyPools.values()) P.flush();
     }
     // THE CLOCK IS THE SOLVER'S (G460, ruling ap honoured): app.js hands sim.t
     // to WATER.setTime every step; the free-running 1/60 accumulator that drew
@@ -3666,7 +3753,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         for (const m of buoyMats) m.emissiveIntensity = kB * litB;   // pre-ok: kB carries P
       }
       // the buoys ride the wave (and mark the level on a calm day)
-      for (const b of buoys) { if (Math.abs(b.position.x - cx) > 900 || Math.abs(b.position.z - cz) > 900) continue; b.position.y = (S && S.A > 0 ? world.waterH(b.position.x, b.position.z, t) : 0) + 0.15; }
+      for (const b of buoys) { if (Math.abs(b.position.x - cx) > 900 || Math.abs(b.position.z - cz) > 900) continue; const y = (S && S.A > 0 ? world.waterH(b.position.x, b.position.z, t) : 0) + 0.15;
+        if (y !== b.position.y) { b.position.y = y; b.pool.place(b.key, [b.position.x, y, b.position.z], null, b.s); } }
+      for (const P of buoyPools.values()) P.flush();
       // THE NEAR SEA IS AT THE TRUE LEVEL, WAVES OR NOT (G396.2; the user:
       // "it's important that we get the water line right"). With the shader
       // the far plane is at the level too, so the patch is shown only when it
@@ -7827,15 +7916,16 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     shellDial = o => { Object.assign(SHELL, o || {}); standShed(shedDimsNow); let n = 0; if (shedNode) shedNode.traverse(m => { if (m.isMesh) n++; }); return Object.assign({ meshes: n }, SHELL); };
     if (!ISLAND_SITE) {   // the analytic furniture (G434: the premises draw an island's)
 
-    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, SITE.windsock.h),
-      worldLambert({ color: C(0xd8d2c4) }));
+    // the sock: the runway kit's model (rwy_kit.js, WS-138) - its pole, its cone, its sag law
+    const pole = new THREE.Mesh(KIT.poleGeometry(THREE, SITE.windsock.h),
+      worldLambert({ color: C(KIT.SOCK.poleCol) }));
     pole.position.set(SITE.windsock.x, SITE.windsock.h / 2, SITE.windsock.z);
     pole.castShadow = true; pole.receiveShadow = true; scene.add(pole);
-    const sock = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.35, 2.6, 10, 1, true),
-      worldLambert({ color: C(0xe4622e), side: THREE.DoubleSide }));
+    const sock = new THREE.Mesh(KIT.sockGeometry(THREE),
+      worldLambert({ color: C(KIT.SOCK.sockCol), side: THREE.DoubleSide }));
     sock.castShadow = true; scene.add(sock);
     // W13: wind-driven, see setWindVis
-    socks.push({ pole: [SITE.windsock.x, SITE.windsock.h - 0.5, SITE.windsock.z], mesh: sock });
+    kitSock(pole, sock, [SITE.windsock.x, SITE.windsock.h - KIT.SOCK.pivot, SITE.windsock.z]);
 
     // THE BOUNDARY, in runs with a gate in it. The old fence was one line from
     // x 60 to -80 that walked straight through the taxiway.
@@ -8243,8 +8333,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       if (S.diff.complete && S.diff.naturalWidth) t.needsUpdate = true; else S.diff.addEventListener('load', () => { t.needsUpdate = true; }, { once: true });
       return t;
     };
-    const poleMat = worldLambert({ color: C(0xd8d2c4) });
-    const sockMat = worldLambert({ color: C(0xe4622e), side: THREE.DoubleSide });
+    const poleMat = worldLambert({ color: C(KIT.SOCK.poleCol) });
+    const sockMat = worldLambert({ color: C(KIT.SOCK.sockCol), side: THREE.DoubleSide });
+    const sockGeo = KIT.sockGeometry(THREE), poleGeo = KIT.poleGeometry(THREE);   // (WS-138: one cone and one pole for every strip's sock)
     const patchMat = worldLambert({ userData: { progOwner: 'terrain / island ground / outer ring patch' }, map: outerTexShared });
     // patch uvs span the full 24 km domain: 613 tiles ~= the inner ring's
     // on-ground grain density (230 tiles over 9 km)
@@ -8386,13 +8477,15 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // windsock off the strip edge (G2300 STAGES: none where the strip's stage says `sock: false` - East Point before
       // the survey's first stage; the sandbox's strips never say it)
       if (a.sock === false) return;
-      const px2 = a.x - Math.sin(a.hdg) * (a.wid / 2 + 9);
-      const pz2 = a.z + Math.cos(a.hdg) * (a.wid / 2 + 9);
-      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 6), poleMat);
-      pole.position.set(px2, a.elev + 3, pz2); pole.castShadow = true; scene.add(keep(pole));
-      const sock = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.35, 2.6, 10, 1, true), sockMat);
-      sock.castShadow = true; sock.userData.stripSock = true; scene.add(keep(sock));   // (stripSock: the wind places it every frame - GATE STRIPINC reads its shape, not its place)
-      const sk = { pole: [px2, a.elev + 5.5, pz2], mesh: sock }; socks.push(sk); stood.push(sk);   // W13 wind-driven
+      // (WS-138: the runway kit's sock - rwy_kit.js's place, model and law; its two meshes are the kit's, not the strip's stood
+      //  objects: the record stands in the strip's list, GATE STRIPINC reads the kit's slots)
+      const [px2, pz2] = KIT.sockPlace(a);
+      const pole = new THREE.Mesh(poleGeo, poleMat); pole.userData.sharedGeo = true;
+      pole.position.set(px2, a.elev + KIT.SOCK.poleH / 2, pz2); pole.castShadow = true; scene.add(pole);
+      const sock = new THREE.Mesh(sockGeo, sockMat);
+      sock.castShadow = true; sock.userData.stripSock = true; scene.add(sock);
+      const sk = kitSock(pole, sock, [px2, a.elev + (KIT.SOCK.poleH - KIT.SOCK.pivot), pz2]); sk.stripId = a.id; stood.push(sk);   // W13 wind-driven
+      aimSock(sk, KSOCK.wind[0], KSOCK.wind[2]);   // (WS-138: aimed at once in the last wind - it stood at the origin until the next wind frame)
     };
     // a premises HOME (an island's field, G404) is stood like every premises strip - it was skipped
     // with the analytic HOME until G434 (no paint, no sock, until the first live edit repainted it);
@@ -8417,7 +8510,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // one strip taken away (a repaint's removal, one strip's): everything it stood, its windsock, its weather entry
     const unstandStrip = id => {
       const stood = stripStood.get(id); if (!stood) return;
-      for (const o of stood) { if (o.mesh && !o.isMesh) { const k = socks.indexOf(o); if (k >= 0) socks.splice(k, 1); continue; } scene.remove(o); if (o.userData && o.userData.rockBatches) for (const b of o.userData.rockBatches) b.dispose(); if (o.geometry && !o.isInstancedMesh) o.geometry.dispose(); if (o.userData && o.userData.pavMat && PAV) PAV.dispose(o.material, o.geometry); if (o.userData && o.userData.rwyLight) { const L = o.userData.rwyGlow ? RWY.glows : RWY.meshes, k = L.indexOf(o); if (k >= 0) L.splice(k, 1); } }
+      for (const o of stood) { if (o.mesh && !o.isMesh) { kitSockGone(o); continue; } scene.remove(o); if (o.userData && o.userData.rockBatches) for (const b of o.userData.rockBatches) b.dispose(); if (o.geometry && !o.isInstancedMesh) o.geometry.dispose(); if (o.userData && o.userData.pavMat && PAV) PAV.dispose(o.material, o.geometry); if (o.userData && o.userData.rwyLight) { const L = o.userData.rwyGlow ? RWY.glows : RWY.meshes, k = L.indexOf(o); if (k >= 0) L.splice(k, 1); } }
       stripStood.delete(id);
       for (let i = WXG.length - 1; i >= 0; i--) if (WXG[i].id === id) WXG.splice(i, 1);
     };
@@ -8490,7 +8583,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       for (const [id, stood] of stripStood) {
         const a0 = world.aerodromes.find(q => q.id === id);
         if (a0 && !a0.premises) continue;
-        for (const o of stood) { if (o.mesh && !o.isMesh) { const k = socks.indexOf(o); if (k >= 0) socks.splice(k, 1); continue; } scene.remove(o); if (o.userData && o.userData.rockBatches) for (const b of o.userData.rockBatches) b.dispose(); if (o.geometry && !o.isInstancedMesh) o.geometry.dispose(); if (o.userData && o.userData.pavMat && PAV) PAV.dispose(o.material, o.geometry); if (o.userData && o.userData.rwyLight) { const L = o.userData.rwyGlow ? RWY.glows : RWY.meshes, k = L.indexOf(o); if (k >= 0) L.splice(k, 1); } }
+        for (const o of stood) { if (o.mesh && !o.isMesh) { kitSockGone(o); continue; } scene.remove(o); if (o.userData && o.userData.rockBatches) for (const b of o.userData.rockBatches) b.dispose(); if (o.geometry && !o.isInstancedMesh) o.geometry.dispose(); if (o.userData && o.userData.pavMat && PAV) PAV.dispose(o.material, o.geometry); if (o.userData && o.userData.rwyLight) { const L = o.userData.rwyGlow ? RWY.glows : RWY.meshes, k = L.indexOf(o); if (k >= 0) L.splice(k, 1); } }
         stripStood.delete(id);
       }
       for (const a of world.aerodromes) if (a.premises && a.kind !== 'meadow' && a.kind !== 'water') standStrip(a);
@@ -8534,23 +8627,12 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
 
   // W13: aim every windsock down the wind vector (mouth upwind), sagging
   // as the wind drops; calm socks hang. Called by the viewer on wind change.
-  const _sd = new THREE.Vector3(), _su = new THREE.Vector3(0, 1, 0), _sm = new THREE.Vector3();
   function setWindVis(base) {
     const mag = base ? Math.hypot(base[0], base[2]) : 0;
     if (typeof WATER !== 'undefined' && WATER.setWind) WATER.setWind(mag, base ? Math.atan2(base[2], base[0]) : 0);   // G460: the detail band and the slope variance are the wind's
+    KSOCK.wind = base ? [base[0], base[1] || 0, base[2]] : [0, 0, 0];   // (WS-138: a sock stood later is aimed in it)
     for (const s of socks) aimSock(s, base ? base[0] : 0, base ? base[2] : 0);
-  }
-  // ONE sag law, two callers (the boot's single vector, and K4's per-sock field)
-  function aimSock(s, wx, wz) {
-    const mag = Math.hypot(wx, wz);
-    if (mag < 0.3) _sd.set(0.30, -0.92, 0.18).normalize();
-    else {
-      const sag = 0.85 * Math.max(0, 1 - mag / 8);
-      _sd.set(wx / mag, 0, wz / mag).multiplyScalar(Math.sqrt(1 - sag * sag));
-      _sd.y = -sag;
-    }
-    s.mesh.quaternion.setFromUnitVectors(_su, _sm.set(-_sd.x, -_sd.y, -_sd.z));
-    s.mesh.position.set(s.pole[0] + _sd.x * 1.3, s.pole[1] + _sd.y * 1.3, s.pole[2] + _sd.z * 1.3);
+    kitSockFlush();
   }
   setWindVis(null);
   // EVERY SOCK IN ITS OWN WIND (K4). setWindVis aims them all down ONE vector,
@@ -8568,6 +8650,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       W.climate.sample(s.pole[0], s.pole[1] + 1.0, s.pole[2], t, _sw);
       aimSock(s, _sw[0], _sw[2]);
     }
+    kitSockFlush();
   }
 
   // per-frame: keep the aircraft AND the spot its shadow falls on inside the
@@ -8808,6 +8891,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     sun.target.position.copy(_sT);
     sun.position.set(_sT.x + SUN.x * 700, _sT.y + SUN.y * 700, _sT.z + SUN.z * 700);
     uShadowR.value = half;
+    kitSockFrame(Math.max(half, shadowHalf));   // WS-138: which socks can reach the sun's map (plain meshes) and which are the pools' slots
     if (sunNear) { SHADOW_NEAR.follow(sunNear, cg, SUN, agl, snapToTexels, camera, groundAt); nearTag(SHADOW_NEAR.aimPoint ? SHADOW_NEAR.aimPoint(cg) : cg); }   // G1080: aimed at the drawn aeroplane (shadow_near.js aim)
     farRender(uCam.value);
     let resized = false;
@@ -9315,7 +9399,10 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // F1: the TRUE visibility - what the eye can see through the mist we actually drew, as
     // against `day.visibilityKm`, which is what the day was AUTHORED with. The climate chantier
     // asked for this so the WEATHER panel and the pilot's briefing can quote the real one.
-    visM: () => VIS.visM, SUN, SUN_SKY, KEY_SKY, relight: () => { dayVer = -1; }, sun, hemi, minimap: miniCanvas, minimapBox, setWindVis, get envMap() { return envMap; }, get skyDome() { return worldSky; }, exposureNow: () => LE.ex, waterDrawY, probe, rig: worldRig, ground: groundApi, envAlbedo, treeShadowed, scene, camera, far: FAR, cover: COVER, premises: premisesR, refreshGround, repaintStrips: (box) => repaintStrips(box), townGeoFinish: () => geoStep(0, true), get farLod() { return farLod; },   // (G2063: the far tier's cut and patch cache, for a rig)
+    visM: () => VIS.visM, SUN, SUN_SKY, KEY_SKY, relight: () => { dayVer = -1; }, sun, hemi, minimap: miniCanvas, minimapBox, setWindVis,
+    // WS-138: the runway kit (rwy_kit.js) - every sock (its strip, its pole, near or a far slot) and the pools' counts (GATE STRIPINC, the digest)
+    rwyKit: { socks: () => socks.map(s => ({ key: s.key, strip: s.stripId || null, pole: s.pole.slice(), foot: s.poleMesh ? v3a(s.poleMesh.position) : null, far: !!s.far })),
+      stats: () => { const P = [...sockPools.values(), ...sockPoolsR.values()]; return Object.assign({}, KSOCK, { wind: KSOCK.wind.slice(), pools: P.map(q => Object.assign({ name: q.mesh.name, drawn: q.mesh.visible }, q.stats())) }); } }, get envMap() { return envMap; }, get skyDome() { return worldSky; }, exposureNow: () => LE.ex, waterDrawY, probe, rig: worldRig, ground: groundApi, envAlbedo, treeShadowed, scene, camera, far: FAR, cover: COVER, premises: premisesR, refreshGround, repaintStrips: (box) => repaintStrips(box), townGeoFinish: () => geoStep(0, true), get farLod() { return farLod; },   // (G2063: the far tier's cut and patch cache, for a rig)
     // THE ROLL-OUT SCREEN'S HANDLES (LOADING S3): the ring grown under the
     // overlay, and the payload's settle to wait on (a rejected settle = cones)
     prewarm: (cg, o) => fillApi ? fillApi.prewarm(cg, o) : { phase: 'done', done: true, trees: 'fallback' },

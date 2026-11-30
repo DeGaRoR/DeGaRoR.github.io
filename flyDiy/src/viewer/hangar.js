@@ -2242,16 +2242,15 @@ if (!EXT) {
       put(g);
     }
     // the windsock: the one thing on an airfield that tells you it is working
-    const wc = LP(SITE.windsock.x, SITE.windsock.z);
-    const pole = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.09, 0.11, SITE.windsock.h), lam(0xd8d2c4));
+    // (WS-138: the runway kit's sock - rwy_kit.js, the model the world's strips stand; here it hangs still along -x)
+    const wc = LP(SITE.windsock.x, SITE.windsock.z), SK = RWY_KIT.SOCK;
+    const pole = new THREE.Mesh(RWY_KIT.poleGeometry(THREE, SITE.windsock.h), lam(SK.poleCol));
     pole.position.set(wc.x, Y_FIELD + SITE.windsock.h / 2, wc.z);
     pole.castShadow = true;
     put(pole);
-    const sockM = lam(0xe4622e); sockM.side = THREE.DoubleSide;
-    const sock = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.75, 0.35, 2.6, 10, 1, true), sockM);
-    sock.position.set(wc.x - 1.3, Y_FIELD + SITE.windsock.h - 0.5, wc.z);
+    const sockM = lam(SK.sockCol); sockM.side = THREE.DoubleSide;
+    const sock = new THREE.Mesh(RWY_KIT.sockGeometry(THREE), sockM);
+    sock.position.set(wc.x - SK.hang, Y_FIELD + SITE.windsock.h - SK.pivot, wc.z);
     sock.rotation.z = Math.PI / 2;
     sock.castShadow = true;
     put(sock);

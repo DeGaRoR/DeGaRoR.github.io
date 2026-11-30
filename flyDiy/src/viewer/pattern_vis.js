@@ -217,9 +217,28 @@ function buildPatternVis(THREE, pattern, groundY, core) {
   // approach's own (ap.gs, re-aimed by setActive when the pilot's planned slope changes), never a
   // number of their own - the lights show the glideslope the pilot flies.
   const papis = [];
+  // WS-138 step 1 (rwy_kit.js, no look change): THE UNITS POOLED. A unit was a box with its own material (8 draws a field, never
+  // culled); now the units of one kind (PAPI 1.2 m, VASI 1.6 m) READING one colour (dark, white, red) are the shown slots of ONE
+  // merged mesh with that reading's material - a unit changing colour is hidden in one and shown in another (only then is
+  // anything written): 2-3 draws a field, culled by their sphere. The housing, its place, its turn, its law are as before.
+  const KITP = (typeof RWY_KIT !== 'undefined') ? RWY_KIT : (typeof require === 'function' ? require('./rwy_kit.js') : null);
+  const white = 0xfff4d6, red = 0xff3a2a, dark = 0x2a2622;
+  const papiGroups = new Map();   // kind + ':' + reading -> { pool, m, col, kind }
+  let papiN = 0;
+  const papiGroup = (kind, col) => {
+    const k = kind + ':' + col;
+    let G = papiGroups.get(k);
+    if (!G) {
+      const g = new THREE.BoxGeometry(kind === 'vasi' ? 1.6 : 1.2, 0.9, 1.2);
+      const m = new THREE.MeshStandardMaterial({ userData: { progOwner: 'ui / pattern display / papi unit' }, color: dark, emissive: 0x000000, emissiveIntensity: 0, roughness: 0.6, metalness: 0.1 });  // pre-ok: 0 here; papiUpdate drives it x P
+      G = { pool: KITP.pool(THREE, g, m, { name: 'papi:' + k, slack: 1 }), m, col, kind };
+      g.dispose();   // (the pool keeps its arrays; the template is never drawn)
+      layers.papi.add(G.pool.mesh); papiGroups.set(k, G);
+    }
+    return G;
+  };
   const kindAt = k => { const A = core && core.aero; if (!A || !Array.isArray(A.papi)) return 'papi'; const v = A.papi[k === 0 ? 1 : 0]; return v === 'vasi' ? 'vasi' : v ? 'papi' : 'none'; };
   if (pattern && pattern.approaches) {
-    const white = 0xfff4d6, red = 0xff3a2a, dark = 0x2a2622;
     for (const ap of pattern.approaches) {
       const kind = kindAt(ap.k);
       if (kind === 'none') continue;
@@ -234,14 +253,10 @@ function buildPatternVis(THREE, pattern, groundY, core) {
       // red below, nothing from behind - at the level papiUpdate is handed (app.js: the runway
       // lenses' law, 1.2 x (0.92 / exposure)^0.9; a PAPI is lit by day too).
       const unit = (x, z, bar, off) => {
-        const g = new THREE.BoxGeometry(kind === 'vasi' ? 1.6 : 1.2, 0.9, 1.2);
-        const m = new THREE.MeshStandardMaterial({ userData: { progOwner: 'ui / pattern display / papi unit' }, color: dark, emissive: 0x000000, emissiveIntensity: 0, roughness: 0.6, metalness: 0.1 });  // pre-ok: 0 here; papiUpdate drives it x P
-        const box = new THREE.Mesh(g, m);
-        box.position.set(x, gy(x, z) + 0.6, z);
-        box.rotation.y = Math.atan2(-u[1], u[0]);
-        box.frustumCulled = false;
-        layers.papi.add(box);
-        units.push({ box, m, x, z, y: gy(x, z) + 0.6, bar, off });
+        const y = gy(x, z) + 0.6, th = Math.atan2(-u[1], u[0]), q = [0, Math.sin(th / 2), 0, Math.cos(th / 2)];   // (box.rotation.y = th, as a quaternion)
+        const U = { key: 'u' + (papiN++), kind, col: 0, x, z, y, bar, off };
+        for (const col of [0, white, red]) papiGroup(kind, col).pool.add(U.key, [x, y, z], q, 1, col !== 0);   // dark until papiUpdate reads it
+        units.push(U);
       };
       if (kind === 'vasi') {
         // the downwind bar (2 units) at the aim, the upwind bar 210 m on; `off` is each bar's setting about the slope
@@ -252,9 +267,11 @@ function buildPatternVis(THREE, pattern, groundY, core) {
       }
       papis.push({ k: ap.k, u, units, gs: ap.gs || 0.07, white, red, dark, kind });
     }
+    for (const G of papiGroups.values()) G.pool.flush();
   }
   const papiUpdate = (x, y, z, level) => {
     const lv = level == null ? 1.2 : level;
+    let moved = false;
     for (const P of papis) {
       for (const U of P.units) {
         // each unit reads its own distance along the landing direction (a VASI's bars stand 210 m apart)
@@ -264,9 +281,15 @@ function buildPatternVis(THREE, pattern, groundY, core) {
           const ang = Math.atan2(y - U.y, dist);
           col = ang > P.gs + U.off ? P.white : P.red;
         }
-        if (U.m.emissive.getHex() !== col) U.m.emissive.setHex(col);
-        U.m.emissiveIntensity = col ? lv : 0;  // pre-ok: lv carries P (app.js papiUpdate)
+        if (U.col !== col) { papiGroup(U.kind, U.col).pool.hide(U.key, true); papiGroup(U.kind, col).pool.hide(U.key, false); U.col = col; moved = true; }
       }
+    }
+    if (moved) for (const G of papiGroups.values()) G.pool.flush();
+    // a reading's group is lit in its colour (WS-138: one mesh a kind and a reading, its units the slots shown in it)
+    for (const U of papiGroups.values()) {
+      const col = U.col;
+      if (U.m.emissive.getHex() !== col) U.m.emissive.setHex(col);
+      U.m.emissiveIntensity = col ? lv : 0;  // pre-ok: lv carries P (app.js papiUpdate)
     }
   };
   // ---- THE PILOT'S LEGS (G202): the circuit as planned, a line in the air
