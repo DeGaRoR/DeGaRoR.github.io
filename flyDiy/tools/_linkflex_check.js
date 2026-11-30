@@ -28,13 +28,13 @@ const ok = (c, msg, detail) => { if (!c) fails++; console.log((c ? '  PASS ' : '
 
 // the rod's horn end against the surface it drives: mean displacement of the rod's vertices near its tip (w >= 0.85)
 // and of the nearest surface part's vertices within 8 cm of that end (both in the model group's frame)
-function gaps(m) {
+function gaps(m, ref) {
   const out = [];
   for (const r of m.linkRigs || []) {
     if (!r.surf || !r.posAttr || !r.w) continue;
-    const b = r.base, p = r.posAttr.array, W = r.w;
+    const b = r.base, p = r.posAttr.array, W = r.w, b0 = (ref && ref.get(r.posAttr)) || b;
     let n = 0; const e = [0, 0, 0], dl = [0, 0, 0];
-    for (let i = 0; i < W.length; i++) if (W[i] >= 0.85) { n++; for (let k = 0; k < 3; k++) { e[k] += b[i * 3 + k]; dl[k] += p[i * 3 + k] - b[i * 3 + k]; } }
+    for (let i = 0; i < W.length; i++) if (W[i] >= 0.85) { n++; for (let k = 0; k < 3; k++) { e[k] += b[i * 3 + k]; dl[k] += p[i * 3 + k] - b0[i * 3 + k]; } }
     if (!n) continue;
     for (let k = 0; k < 3; k++) { e[k] /= n; dl[k] /= n; }
     let best = null, bd = Infinity;
@@ -43,10 +43,10 @@ function gaps(m) {
       for (let i = 0; i < sb.length; i += 3) { const d = Math.hypot(sb[i] + pv[0] - e[0], sb[i + 1] + pv[1] - e[1], sb[i + 2] + pv[2] - e[2]); if (d < bd) { bd = d; best = s; } }
     }
     if (!best || bd > 0.25) { out.push({ surf: r.surf, err: 'no surface within 25 cm of the rod\'s horn end (' + bd.toFixed(3) + ' m)' }); continue; }
-    const sb = best.base, sp = best.posAttr.array, pv = best.pivot || [0, 0, 0];
+    const sb = best.base, sp = best.posAttr.array, pv = best.pivot || [0, 0, 0], s0 = (ref && ref.get(best.posAttr)) || sb;
     let ns = 0; const ds = [0, 0, 0];
     for (let i = 0; i < sb.length; i += 3) if (Math.hypot(sb[i] + pv[0] - e[0], sb[i + 1] + pv[1] - e[1], sb[i + 2] + pv[2] - e[2]) <= Math.max(0.08, bd + 0.03)) {
-      ns++; for (let k = 0; k < 3; k++) ds[k] += sp[i + k] - sb[i + k]; }
+      ns++; for (let k = 0; k < 3; k++) ds[k] += sp[i + k] - s0[i + k]; }
     for (let k = 0; k < 3; k++) ds[k] /= ns || 1;
     out.push({ surf: r.surf, bound: r.bind && r.bind.bound ? r.bind.bound.length : 0, nv: W.length, ds, dl,
                gap: Math.hypot(dl[0] - ds[0], dl[1] - ds[1], dl[2] - ds[2]), bend: Math.hypot(ds[0], ds[1], ds[2]) });
@@ -77,23 +77,36 @@ function gaps(m) {
   const zs = [...new Set(spar.map(i => +Math.abs(N[i].p[2]).toFixed(3)))].sort((a, b) => a - b);
   const strip = z => { const k = zs.indexOf(z); return (k > 0 ? (z - zs[k - 1]) / 2 : z) + (k < zs.length - 1 ? (zs[k + 1] - z) / 2 : 0.15); };
   let wSum = 0; const lp = spar.map(i => { const w = strip(+Math.abs(N[i].p[2]).toFixed(3)); wSum += w; return [i, w]; });
+  // THE REFERENCE: the parked pose once the stand's control check is over (the surfaces still) - the bend is read
+  // AGAINST it, so a control's own travel (the same in both) cancels; the stand does not step the solver, so the
+  // gate steps it (the load on every step, the page's own steps too) and then lets the page pose a frame
+  await P.frames(600);
+  const posed = () => { m._poseNG = null; return P.frames(2); };
+  await posed();
+  const ref = new Map();
+  for (const r of m.linkRigs) if (r.posAttr) ref.set(r.posAttr, Float32Array.from(r.posAttr.array));
+  for (const s of m.surfParts || []) if (s.posAttr) ref.set(s.posAttr, Float32Array.from(s.posAttr.array));
+  const ctl0 = { da: +(sim.ctl.da || 0).toFixed(4), flap: +(sim.ctl.flap || 0).toFixed(4) };
   const step0 = sim.step.bind(sim);
   sim.step = function (dt) {
     for (const [i, w] of lp) sim.impulse(i, 0, nG * Mt * g * (w / wSum) * dt, 0);
     for (let i = 0; i < N.length; i++) sim.impulse(i, 0, -(nG - 1) * N[i].m * g * dt, 0);
     return step0(dt);
   };
-  await P.frames(360);
-  const G = gaps(m).filter(q => W.linkRidesWingFlex(q.surf));
+  for (let k = 0; k < 480; k++) sim.step(1 / 60);
+  await posed();
+  console.log('    controls at the reference ' + JSON.stringify(ctl0) + ', now ' + JSON.stringify({ da: +(sim.ctl.da || 0).toFixed(4), flap: +(sim.ctl.flap || 0).toFixed(4) }));
+  const G = gaps(m, ref).filter(q => W.linkRidesWingFlex(q.surf));
   for (const q of G) console.log('    ' + q.surf + (q.err ? ': ' + q.err : `: the aileron by the horn moved ${(q.bend * 100).toFixed(1)} cm, the rod's end ${(Math.hypot(...q.dl) * 100).toFixed(1)} cm, apart ${(q.gap * 100).toFixed(2)} cm`));
-  ok(G.length >= 2 && G.every(q => !q.err && q.bend >= 0.02), '2 the wing bent: the surface by every rod\'s horn moved >= 2 cm', G.map(q => q.surf + ' ' + (q.bend ? (q.bend * 100).toFixed(1) : '?')).join(' '));
+  const ail = q => /^ail/.test(q.surf);
+  ok(G.filter(ail).length >= 2 && G.filter(ail).every(q => !q.err && q.bend >= 0.02), '2 the wing bent: each aileron by its rod\'s horn moved >= 2 cm (the flaps sit inboard, by the strut)', G.map(q => q.surf + ' ' + (q.bend ? (q.bend * 100).toFixed(1) : '?')).join(' '));
   ok(G.length >= 2 && G.every(q => !q.err && q.gap <= 0.01), '3 every rod\'s horn end moved with its surface, within 1 cm', G.map(q => q.surf + ' ' + (q.gap != null ? (q.gap * 100).toFixed(2) : '?') + ' cm').join(' '));
   // NEGATIVE CONTROL: the old pose (no flex on a link) on the same bent wing
   for (const r of wing) r.bind = null;
-  m._poseNG = null;                                  // (the pose cache: re-pose now, the wing is at rest in its 2 g)
-  await P.frames(8);
-  const Gn = gaps(m).filter(q => W.linkRidesWingFlex(q.surf));
-  ok(Gn.length >= 2 && Gn.every(q => !q.err && q.gap > 0.01), 'NEGATIVE CONTROL: without the binding the rods part from the bent wing by > 1 cm', Gn.map(q => q.surf + ' ' + (q.gap != null ? (q.gap * 100).toFixed(1) : '?') + ' cm').join(' '));
+  for (let k = 0; k < 4; k++) sim.step(1 / 60);       // (still in its 2 g)
+  await posed();
+  const Gn = gaps(m, ref).filter(q => W.linkRidesWingFlex(q.surf));
+  ok(Gn.filter(ail).length >= 2 && Gn.filter(ail).every(q => !q.err && q.gap > 0.01), 'NEGATIVE CONTROL: without the binding the aileron rods part from the bent wing by > 1 cm', Gn.map(q => q.surf + ' ' + (q.gap != null ? (q.gap * 100).toFixed(1) : '?') + ' cm').join(' '));
   const errs = P.errors.filter(e => !/impostor bake/.test(e));
   ok(errs.length === 0, 'no page error', errs.slice(0, 2).join(' | '));
   console.log('GATE LINKFLEX: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));

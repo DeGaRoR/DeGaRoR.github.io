@@ -1512,7 +1512,7 @@ const GATES = [
   // WS-122: every validated card's and archetype's wing tip, parked -> 1 g -> 2 g, static, against reality's band for
   // its construction (braced / cantilever / sailplane), linear, and every strut foot held in three directions; the
   // T-RUEX without its carry-through planted every run
-  { id: 'WINGFLEX', file: '_wingflex_check.js', tier: 'core', wall: 240 },
+  { id: 'WINGFLEX', file: '_wingflex_check.js', tier: 'core', wall: 600 },
   // WS-124: the wing's control rods ride the wing's flex - the page in node, the T-RUEX's wing at 2 g on the stand, the
   // rod's horn end against its aileron's (a negative control without the binding)
   { id: 'LINKFLEX', file: '_linkflex_check.js', tier: 'core', wall: 400 },

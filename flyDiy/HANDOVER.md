@@ -298,13 +298,22 @@ the framework stays infinitesimally rigid throughout.
 Verdict: finiteness, determinism, and `doubling >= 1.80 everywhere`. Deflection
 bounds are still NOT asserted — they would be preferences until argued about.
 See STRUCTURAL REALISM.
-GATE WINGFLEX (WS-122, core, ~2 min, `tools/_wingflex_check.js`) is the one that ASSERTS a bend: every validated card
+GATE WINGFLEX (WS-122, core, ~8 min on a loaded box, `tools/_wingflex_check.js`) is the one that ASSERTS a bend: every validated card
 and every archetype, static (no world, no aero): parked on its wheels, then the spar stations carrying 1 M g and 2 M g of
 lift (net zero, it floats), the outermost WF/WR against the cabin's S1/S2 rings along the body's up. Bands are
 reality's by construction, written before the fleet was measured: braced (strut / wires / interplane) 1 g - park
 <= 1.0 % of the semispan, cantilever <= 2.0 %, sailplane (role glider or AR >= 16) <= 6.0 %; |park - jig| <= half the
 band; linear, (2 g - park) / (1 g - park) in [1.6, 2.3]; and every lift-strut foot held in three directions (the
-smallest eigenvalue of sum(d d^T) of its non-strut members >= 0.10). Its selftest, every run: the T-RUEX with the
+smallest eigenvalue of sum(d d^T) of its non-strut members >= 0.10). THE INSTRUMENT, as it had to be built: the
+n g states in a second sim let go in the air with every rigid-body motion taken out after each step (the free-free
+static: on its wheels the gear springs' release pitched low wings 40-65 deg and every low wing read NEGATIVE), the
+lift's front/rear shares put over the CG (moment-free), lift and extra weight along the body's up; it reads the
+flown figures (Jodel 1.38 % static / 5.1 cm flown, C172-alike 4.0 / 3.9 cm). A RATCHET like CLIP's
+(`tools/fixtures/wingflex_baseline.json`): the first fleet run found wings outside reality's band that are not
+WS-122's - the Super Petrel 1.79 % (braced), the motor glider 2.81 %, the Archaeopteryx (parks on its wingtip skid),
+the LS4 6.04 %, the DA62 2.13 %, the trimotor and four-engine 1.3 % (braced), linearity off on the Tiger Moth,
+Skymaster, twin bush, four-engine - each printed KNOWN every run, red only NEW or WORSE; the lint is never known;
+`--rebase` only on purpose. That list is debt, owned by its cards' chantiers. Its selftest, every run: the T-RUEX with the
 WS-122 carry-through taken out is red on the band, the linearity and the lint. Why it exists: the T-RUEX
 (builds/cessna172r_2026-11-08.json, the A-post strut foot `bracing.strutFoot`) bent 93 cm parked -> 1 g with GATE
 GEN's rank test green (the strut fan closes the rank) - its feet were tied in the side wall only (two ties ALONG the
