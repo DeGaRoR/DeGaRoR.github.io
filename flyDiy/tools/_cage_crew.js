@@ -172,6 +172,16 @@ function seatGeom(A, P, sx, zBack, sbs, SP) {
   return { szc, floor, panY, rake, tilt, hw, backH, sx };
 }
 
+// WS-030: are flaps FITTED - the wing's flap type (or the second plane's) other than 'none' (GEN_FLAPS' order, the
+// wing layer's FLAP_KEYS). A page without the table, or a P without the row: fitted, as every build before
+function crewFlapsFitted(P) {
+  const K = typeof GEN_FLAPS !== 'undefined' ? Object.keys(GEN_FLAPS) : null;
+  if (!K || !P || (P.wgFlapType == null && P.w2FlapType == null)) return true;
+  const fit = v => v != null && isFinite(+v) && (K[Math.round(+v)] || 'none') !== 'none';
+  if (P.wingOn != null && !+P.wingOn) return false;               // no wing, no flaps
+  return fit(P.wgFlapType) || (+P.w2On > 0 && fit(P.w2FlapType));
+}
+if (typeof window !== 'undefined') window.CAGE_FLAPS_FITTED = crewFlapsFitted;
 function buildSeat(parent, A, P, sx, zBack, sbs, SP, pl) {
   const g = seatGeom(A, P, sx, zBack, sbs, SP);
   const SG = typeof window !== 'undefined' ? window.SEAT_GEN : null;
@@ -3139,11 +3149,17 @@ function seatPlaces(A, P) {
   // from the bay's first row (by its aft ring) forward, each row from the aisle out. Absent / 0-3: every build before, seat for seat
   const AISLE = { 4: [2, 1], 5: [2, 2], 6: [3, 2], 7: [3, 3] };
   const perRowOf = ab => AISLE[ab] ? AISLE[ab][0] + AISLE[ab][1] : ab;
+  // WS-015 (the user's register, 27 Nov: "with a 2+1 arrangement ... the two-seat side is too close to the fuselage and
+  // the single-seat side too far away. Center the full seating assembly using its outer left/right bounds, not the aisle
+  // centerline"): the row is shifted by half the blocks' difference, so its outer edges stand equally far from the walls
+  // (the aisle moves off the centreline toward the single side); an even row (2 + 2, 3 + 3) has no shift, seat for seat
   const aisleXs = (ab, halfW) => {
     const [nl, nr] = AISLE[ab], w = +P.paxSeatW > 0 ? +P.paxSeatW : 0.50, a = +P.paxAisle > 0 ? +P.paxAisle : 0.45;
-    const at = i => a / 2 + w / 2 + i * w, outer = at(Math.max(nl, nr) - 1), room = Math.max(0.18, halfW - 0.25);
+    const sh = -(nl - nr) * w / 2;
+    const at = i => a / 2 + w / 2 + i * w, room = Math.max(0.18, halfW - 0.25);
+    const outer = Math.max(at(nl - 1) + sh, at(nr - 1) - sh);
     const k = outer > room ? room / outer : 1, xs = [];
-    for (let i = 0; i < Math.max(nl, nr); i++) { if (i < nl) xs.push(at(i) * k); if (i < nr) xs.push(-at(i) * k); }
+    for (let i = 0; i < Math.max(nl, nr); i++) { if (i < nl) xs.push((at(i) + sh) * k); if (i < nr) xs.push((-at(i) + sh) * k); }
     return xs;
   };
   // the outer shoulder sits ~0.21 m outboard of the seat centre (the
@@ -3516,7 +3532,9 @@ PAGE.post = ({ scene, spec, mesh, P, stat }) => {
   // G318: the flap lever, the brake, the fuel selector and the trim wheel —
   // the pilot's, drawn with the controls so the join carries them
   try {
-    if (Math.round(+P.flapCtl || 0) !== 1) buildFlapLever(tg, A, P, pilot.x, pilot, sbs);   // G335: else the panel's switch
+    // WS-030 (the user's register, re-reported 24 Nov: "do not generate or show the flap lever when no flaps are
+    // installed"): no lever on a wing with no flaps (either plane's)
+    if (Math.round(+P.flapCtl || 0) !== 1 && crewFlapsFitted(P)) buildFlapLever(tg, A, P, pilot.x, pilot, sbs);   // G335: else the panel's switch
     // AIRBRAKES: the blue handle (a build with brakes only) - with no throttle, on the left wall, in the free hand
     const abH = buildAirbrakeHandle(tg, A, P, pilot.x, pilot, !thr);
     if (!thr && abH) st1.thr = abH;

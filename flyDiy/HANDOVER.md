@@ -319974,3 +319974,152 @@ hands' runner; no in-game GPU run of the LS4's launches this round.
   - CARDS S1: ref-wizard-1's #bpvMsg (the blueprint view's message, editor.css) was centred (top 50 % + left 50 %). Now under the view's bar (top 120px, centred across only); GATE CARDS PASS.
   - MEDIA: index.html 6.54 MiB gzipped vs 6.5 (+120.6 KB raw over 6d624d1e, most of it ref-wizard-1). WIRE_BUDGET_MIB 6.5 -> 7.0 with its reason in _media_check.js (the user 14 Oct: no page-size work, raise the budget and say so); GATE MEDIA PASS.
   - Everything else red is master's own (MASTER-GREEN owns the standing reds).
+
+## WS-065 LAZAIR-THRUST (A0, 29 Nov 2026) - a rod boom's thrust along its drawn shaft; claude/ready/ws065-lazair-thrust
+THE CAUSE (the user: "the Lazair cannot taxi ... the pilot crashes it by doing an unintentional looping ... I think a problem
+is the thrust direction"): 30_solver turned each engine's force from the BODY axis (bodyAxes: refs.noseFrame -> refs.tailMid),
+which on a rod boom climbs with the rod (the Lazair's 10.78 deg; Archaeopteryx 7.80, buggy 5.87, superpetrel 5.79). Its
+-7.5 deg up-tilt flew as 3.3 deg DOWN; full power from rest put 504 N m nose-down about the CG and flipped it over the nose
+wheel in ~3 s (node), and the page's pilot rejected every take-off (ABORT at 5 s, both personas).
+THE FIX: 62_gen_aero genParams params.thrAxis (rod builds only, S.fuse.boom === 'rod'): per engine [A, B] so the force is
+-(A xAft + B yUp) along the DRAWN shaft; 30_solver's thrust and its wash (WAX/WAXV) read it. Non-rod builds: params
+identical, BIT-IDENTICAL flights (p/v md5 at 10/20/30/40 s: cub, c172, jodel, dc3, stearman, pc6_drafting). 64c_gen_aids +
+app.js: the garage's thrust arrow, line and moment read the FLOWN line on every build (t.force: thrAxis on a rod, else the
+body line turned by engTilt), carried back to the design frame.
+EVIDENCE: real page runs (headed, the user's Lazair loaded, expert + student, Skip to line-up): BEFORE rejected take-off at
+5 s both; AFTER rolls 5.6 s, lift-off 25.9 m/s at 11 s, climbs to ~320 m with no loop, flies the circuit. Rods that move
+(params same bar thrAxis): Rufus and the Chinook fly their pilot_trace circuits the same to 0.1 s / 1 m; the Archaeopteryx
+goes from a rejected take-off (331 N pointed 8.7 deg into the ground) to a full circuit and landing.
+STILL OPEN (separate, told the user): (1) TAXI: the Lazair spins on the ground (mains 0.21 m ahead of the CG, castoring tip
+wheels refs.xwFree give no side force) - WS-065b, the user: taxi by differential brake / differential thrust; the same
+castoring tips make TAILWHEEL K5 (the Chinook as a Lazair) a knife-edge on master. (2) The go-around tumble: Vh 0.127 and the
+thrust 0.47 m over the CG - full power from idle pitches it -60 deg.
+GATES (5 chunks, branch vs base e58dfaa99, by check name): NEW reds 0. PLANELISTS green (the 24 Nov Lazair / Minimax fixtures
+moved to tools/fixtures/test_copies/ with legacy rows). Rows that MOVE BY DESIGN on rod builds, on gates already red on
+master (not re-pinned - a re-pin would clear master's own reds; owners MASTER-GREEN): ENGCONFIG fingerprints of
+build_v8_pusher, chinook_2026-09-21_corrected, build_v7_ultralight, test_copies/build_v7_twin, test_copies/rufus; STOL's
+"draws to the bit master did" rows for the rod cards (chinook, roadster, ul1, floatplane, pusherPod ...) and rufus's row.
+TOW: the Archaeopteryx now LANDS its tow circuit on the runway (was capsized) but at 18.7 m/s sink - still red; ALTIPORT and
+PAGE are red on base too (run alone: identical; master's TOW battery never reached them - its 1800 s wall).
+## MOBILE-LOOP 1 - WS-051: THE GARAGE SURVIVES A PHONE'S TAB SWITCH; GATE CTXRESTORE (MOBILE-LOOP, 29 Nov 2026, claude/ready/mobile-loop-1 off origin/master 9d0b8bbeb)
+READY. The user (the master register, WS-051): after a tab switch on mobile Chrome the garage sometimes came back with parts completely black, a manual reload cured it. Two causes, found in the code, each fixed and held:
+- A LOST AND RESTORED WEBGL CONTEXT: three re-uploads what it still holds, but the studio's reflections are one PMREM render target baked once - its pixels went with the context, so every metal panel and pane of glass lit by scene.environment came back black. src/viewer/studio.js now bakes the current look again on the canvas's 'webglcontextrestored' (STUDIO.restores, STUDIO.bakes, STUDIO.last for the check; the listener goes with dispose).
+- AN EDIT WAITING OUT THE AUTOSAVE'S 400 ms when the tab went: the reload came back on the build before it. src/viewer/garage.js flushTouch commits it on pagehide and on visibilitychange to hidden.
+- GATE CTXRESTORE (tools/_ctxrestore_check.js, core, ~30 s): the phone profile in node; a lost+restored context re-bakes (a NEW scene.environment); a move then pagehide at once is in flydiy.wip; the negative control (the move alone is NOT there yet) proves the wait is real.
+- GATES on 41b3f7c46: CTXRESTORE, UISMOKE, UISMOKE-PHONE, UISMOKE-PHONEFLY, TESTFIELD, GARAGEFIRST PASS. ROUNDTRIP FAIL (6) - THE BASE'S OWN: the same 6 checks with the same numbers on an exported 9d0b8bbeb (roll-out 1 links 1 program; roll-out 2 links 16 / 5, terrainH ~96 000; the worker row), logs D:/Dev/flydiy-notes/evidence/mobile-loop-2026-11-28/gates_ready1.log and rt_control_base.log. _page_node.js never fires pagehide/visibilitychange and nothing loses a context there, so this ready's code does not run in that gate.
+- OPEN: not seen on a real phone (a WEBGL_lose_context test on the S20 needs the user's yes). "The symmetry looks wrong" in the same register line is NOT explained by this; it needs the user's picture.
+
+## MOBILE-LOOP 2 - WS-052: THE PHONE'S GLASS SHOWS; WS-091: FEW PARTICLES ON THE PHONE; GATE PHONEFX (MOBILE-LOOP, 29 Nov 2026, claude/ready/mobile-loop-2 = origin/master 9a3445ea9 + mobile-loop-1 merged)
+READY. Carries mobile-loop-1 (WS-051) merged in (studio.js would conflict otherwise); merge it after or with mobile-loop-1.
+- WS-052 (the user: "Glass is barely visible when using the phone interface"): in the black studio a pane has nothing to darken behind and mirrors a near-black dome at the factor no room ever set (1). Scaling that reflection alone moved NOTHING (K 1-5 on the box's card: under 25 px of a 640 x 720 still on the Cub, 0 on the DC-3 - a multiple of black). Now the studio bakes the panes their OWN reflections - its soft boxes in a grey dome, STUDIO.GLASS_DOME 0.5 - put on the glass alone (material.envMap, aeroskin.js aeroSetGlassRoom; the metals keep the PHONE-1b look), re-baked on a restored context (WS-051's path), reaching the panes cloned off the pool (the studio's scene walked). ?studioglass=0 the look before, ?studioglass=<grey> another. The ladder 0 / 0.1 / 0.25 / 0.5 (GPU, A0's slot 07:42-07:49, headed): 0.5 the first that reads as glass with the pilot seen through it; stills sent to the user, D:/Dev/flydiy-notes/evidence/mobile-loop-2026-11-29/glass2/zoom_*.png. Not compared with the desktop hangar's glass.
+- WS-091 (the user: "Remove or substantially reduce unnecessary particle effects on phones. Prefer slightly higher rendering resolution ... subject to mobile performance"): profile.js fx 'few' on the phone (?fx=full the preset's): dust.js TIERS.few (24 puffs, 48 grit - the phone tier had 64/160), no rain streaks (the drops on the glass stay), the water's spray pools halved. profile.js 'scale' (null = the preset's 0.5; ?pscale=0.67 etc.) - NOT raised by default: the S20 has not timed a step (the user's phone yes is pending).
+- GATE PHONEFX (tools/_phonefx_check.js, core, ~80 s, three pages in node): the glass bake on every pane (clones too) and not on the metals, re-baked on a restore; fx few and the dust's few tier; scale 0.5; the switches; the desktop untouched.
+- GATES: on the final tree PHONEFX, CTXRESTORE, DMGGLASS, UISMOKE-PHONE, RAIN PASS; on d13d447cb (before the clone walk and the rain line's wording) UISMOKE, UISMOKE-PHONEFLY, TESTFIELD, DUST, GFX, GFXLOOK, LIGHT, WATER, SNOWMUDFX, ROOMMERGE, GARAGEFIRST PASS. FRAMECOST FAIL (45) = MASTER'S OWN: the same 45 lines on an exported 9a3445ea9 (diff empty). ROUNDTRIP not run (red on master, mobile-loop-1's note). Logs: D:/Dev/flydiy-notes/evidence/mobile-loop-2026-11-29/.
+- OPEN: no S20 timing (render scale, particles), the glass not seen on a device; the glass strength is the user's call (0.5 by default).
+
+## MOBILE-LOOP 3 - WS-086 + WS-096: THE PHONE'S TEST FLIGHT IN ONE PAGE, behind ?phtrip=1; GATE PHONETRIP (MOBILE-LOOP, 29 Nov 2026, claude/ready/mobile-loop-3 = mobile-loop-2 5f574c452 + this)
+READY. Carries mobile-loop-1 and -2 (stacked): merge it with or after them.
+- The user (WS-086): "one loading sequence instead of two successive screens, with near-instant later transitions after the first load. Consider retaining the test environment"; WS-096 background loading. Today the phone's round trip is two page loads (profile.js flyStart / flyEnd).
+- profile.js trip: 'reload' (the default, unchanged) | 'page' (?phtrip=1). On 'page' the garage page boots on the TEST FIELD (build.js's world choice, so dev.html / index.html follow at build), app.js PHONE_PAGE: not GARAGE_ONLY, so garage-first (GF_BOOT) builds the world BEHIND the garage; no tree models, no parked aeroplanes (guard inside the step: GARAGEFIRST 1d pins the line), no setup screen; Test (PHONE_FLY_UX.ask / the bench / the menu / the plaque) falls through to the desktop's in-page rollOut (the hand-off note taken down as it starts), the way back the in-page roll-in. Nothing reloads; the world, the programs and the aircraft stay resident.
+- PERF-LEAD's advice (29 Nov, shared notes): garage-first is the one carrier, no phone step list; measure on the S20 before cutting (KHR_parallel_shader_compile, the F8 log through tools/perf/user_log.py and gf_garage.py's "picture standing still", webglcontextlost count, memory); cut only what the S20 names, each behind its own switch. Its two hangar-bound freezes are off on the phone already: the clouds' first draw (laptop preset clouds off: CLOUDS.warmDraw returns) and the door's scene (no hangar in the studio: gviewTick returns).
+- GATE PHONETRIP (tools/_phonetrip_check.js, core, ~55 s): ?profile=phone&phtrip=1 boots on the test field, the garage first in the studio; Test 1 and 2 roll out in the page and fly (sim t rises), the ways back roll in; no reload / replace / stored intent; the default trip still reloads. In node: roll-out 1 wall ~7.1 s, roll-out 2 ~0.8 s, roll-in ~0.04 s (node, not the phone).
+- GATES on 03e2f87e1 (PERF-LEAD's list + the phone's): PHONETRIP, BOOT, PROGRAMS, COMPSTEPS, ROLLANIM, UILAYER, UISMOKE, HANGAR, HANGARVIEW, GARAGEVIEW, CLOUD, UISMOKE-PHONE, UISMOKE-PHONEFLY, TESTFIELD, PHONEFX, CTXRESTORE PASS; GARAGEFIRST red on 1d (fixed) and 5b (the sandbox's mid-run join named the steps from 'images', not 'settle' - did not recur: 3/3 PASS on the final tree, 3/3 on master's own file; a timing slip under --jobs=2). Final tree: PHONETRIP, BOOT, GARAGEFIRST PASS. Logs: D:/Dev/flydiy-notes/evidence/mobile-loop-2026-11-29/.
+- OPEN: never run on a phone. The S20 rows PERF-LEAD names (garage on screen, world ready behind it, Test to flying, the way back, the worst picture standing still; parallel compile; context losses; memory) need the user's yes for the phone; until then the default stays 'reload'.
+
+## MOBILE-LOOP 3b - THE S20 ROWS AND THE HOLD: on a phone without parallel shader compile the test field is built at the first Test, not behind the garage (MOBILE-LOOP, 29 Nov 2026, claude/ready/mobile-loop-3b = mobile-loop-3 95f5485c2 + this)
+READY. Stacked on mobile-loop-1/-2/-3: merge with or after them. All behind ?phtrip=1 (the default trip is unchanged).
+- THE S20 (Galaxy S20 FE, the user's yes 29 Nov; our own tab, closed; rows in the shared notes MOBILE-LOOP-S20-ROWS.md, raw in D:/Dev/flydiy-notes/evidence/mobile-loop-2026-11-29/s20, never in git): the reload trip = the flight page loaded 73.7 s after Test, the way back 27.9 s; the one-page trip = the way back 0.6-0.7 s. KHR_parallel_shader_compile FALSE. WS-051 proven on the device (a real loseContext / restoreContext: STUDIO.restores 0 -> 1, a new env and a new glass bake, no black parts, 30 fps through it). Render scale 0.67 = 27.5 fps p90 50.8 in the climb vs 0.5 = 30 fps: 0.5 stays.
+- THE FREEZE, NAMED BY THE PHONE'S OWN gfS.log: the world built behind the live garage on a driver that links on the page - 'world' 10.5 s (10 programs), 'settle' 15.6 s, 'frames' 2.4 s, 'craft' 11.3 s (76 programs); the garage's worst frame 10.4 s, 16 freezes in a minute. THE CURE (PERF-LEAD's: links under a screen, never behind a live picture on such a driver): app.js gfHeld() - on PHONE_PAGE without KHR_parallel_shader_compile garage first is ARMED but HELD (gfS.held); the first Test starts it and joins it under the roll-out's screen (rollOut's own gfRun + gfJoin); the world stays built for every later trip. ?phbehind=1 builds behind anyway; ?phbehind=0 holds on any driver.
+- THE 22-23 fps "regression" was the MEASURE: phone_edit --trip read the sim's t (absent on the worker-backed sim on the phone), never saw "flying", and timed a different stretch than the reload pass (the climb). In node both flights draw the same scene (lights, meshes, shadow casters, scale, preset - evidence cmp_flight.log). The tool now waits on the autopilot's phase and takes the flight's frames in the CLIMB. NOT YET RE-TIMED ON THE S20 (the phone was unplugged): Test-to-flying with the hold, the flight in the climb, the garage's worst frame.
+- GATES on 0f7d14079: PHONETRIP (now ?boot=garagefirst&phbehind=0: the world HELD, built by the first Test, then two trips in the page), GARAGEFIRST, BOOT, UISMOKE-PHONE PASS. (A first run without the forced switches was red: the node page runs garage first only on ?boot=garagefirst - REAL_PAGE - and reports parallel compile.)
+## EDITOR-WINS 1 - NEW PLANES FOLLOW THEIR REFERENCE; ONE FLOOR HEIGHT; THE BOOM'S BOTTOM FOLLOWS (28 Nov 2026, wave D of the user's master register; branch claude/ready/editor-wins-1)
+- **WS-002 / 003 / 004 / 005 (_new_plane.js compose, a NEW plane only - no saved build, no archetype card moves).** The class
+  seed's taperW was lifted (cageLiftLegacy) into three SET boom widths, and the page's ringScrBot seed into a set windscreen
+  bottom height: both are nulled at the birth so the frames follow (the follow ticks on). No taper section (taperOn 0) except
+  on the rod and twin booms, whose tiles turn it on by their own rule (4 Sep). pillarFollow 1 (PILLAR-FOLLOW). The baked file
+  drops the two retired keys.
+- **WS-011 (_cage_gen cageFollowRows; the boom frame's 'bottom height' row).** aftKeelY null = FOLLOWS the reference keel (keelY),
+  as the boom's waist and widths follow theirs: the row has the follow tick. Its default is a number, so cageFromSpec keeps a
+  saved null for it (CAGE_FOLLOW_NULL) where any other row's null reads its default; the hull fit raises from where a following
+  bottom is drawn. A new plane is born following. Open: the boom's TOP height has no tick either (not asked).
+- **WS-010 (_cage_parts Cabin / Controls).** 'floor height' (floorUp, the one that lifts the sills, the boards, the seats, the
+  people) is the Cabin's, beside the length; the boards' fine trim over the sill (floorLift) is the Cabin's expert 'floor,
+  detail'; Controls keeps the boards' on/off. floorY was never the floor - it is the cabin section's chine: relabelled 'bottom
+  corner height', in the cabin frame group.
+
+## EDITOR-WINS 2 - THE CLICK LANDS ON WHAT WAS CLICKED: THE ENGINE, THE THIRD WHEEL; THE DOOR UNDER A BUBBLE; THE CABIN SEAT TYPE (28 Nov 2026; branch claude/ready/editor-wins-2)
+- **WS-020 (app.js pickAt).** The engine mesh carries userData.matNames since PROPER-COWLS (9 Nov: its emCase / emBarrel groups
+  for the cowl's tools); the pick read ANY mesh with matNames as the cage's own and answered its draw group as a section,
+  which no part claims - the click fell to the Fuselage, inside view or out. Only the cage's own mesh answers by draw group
+  now; a mesh inside a `cageLayer:` group answers by its name and its layer (the engine: edEng, layer eng -> Engine; the
+  pod's edPod -> its layer's part, as its section did).
+- **WS-021 (parts `up`, editor.js stepOut).** The click-again way up: a part that covers another names it in `up` - the
+  cowl steps to the engine (when there is one), then the Powerplant, then My Plane. The spinner -> Propeller -> Engine
+  already did. No second mechanism.
+- **WS-019 / WS-095 (editor.js HIT_NAME).** The third station's tyre answered to Wheels & tyres, a child of the MAIN gear,
+  so the click and the click again landed on the mains; its low mechanism and its ski fell to the gear layer's first part,
+  the mains. Every unit-T mesh (edWheelT, edMechLowT, edSkiT, with edLegT / edCastorT as before) is the Third wheel's.
+- **WS-048 (parts pilotDoor).** The pilot door part is there under a bubble canopy again (G2770 hid it; the user's later
+  call restores access to its settings - nothing claimed about the door's working).
+- **WS-060 (_cage_ui mkRow select).** A select whose range starts below 0 - only the passengers' seat type (-1 'as the
+  pilots'', then presets 0..14) - wrote the option's INDEX, so every pick was the next preset. Its options hold lo + index
+  now; every other select starts at 0 and is unchanged.
+
+## EDITOR-WINS 3 - NO FLAP LEVER WITHOUT FLAPS, NO KEY ON A HAND-PROPPED ENGINE, THE 2+1 ROW CENTRED, THE JOINTS GO WITH THE GLASS, AN OPEN FRAME IS NOT DARKENED (28 Nov 2026; branch claude/ready/editor-wins-3)
+- **WS-030 (_cage_crew crewFlapsFitted / window.CAGE_FLAPS_FITTED; _cage_panel flapSwitch; page5 flapCtl rows).** No floor
+  lever and no dash switch where no flaps are fitted (the wing's flap type, or the second plane's, 'none'; no wing, none);
+  the 'flaps' row and the lever's place rows hide with them. A P without the rows reads fitted, as before.
+- **WS-045 (_panel_gen layout o.handProp; _cage_panel: no starter fitted).** A hand-propped fuel engine draws no ignition
+  key; the magnetos stand live as the flight binds them (cockpit.js CK.key 'both'). A pack's POWER key stays; a bus keeps its
+  master and alternator rockers. Nothing invented for starting. GATE PANEL holds both (a new check, the old ones as they were).
+  Moves: every saved hand-propped build's dash (the Cub, the Jodel...) loses its key - the ask.
+- **WS-015 (_cage_crew aisleXs).** An airliner row was laid from the aisle on the centreline, so 2 + 1 / 3 + 2 stood off to
+  the pair's side. The row shifts by half the blocks' difference: its outer seats stand equally far from the walls (the aisle
+  off the centreline toward the single side). 2 + 2 and 3 + 3 seat for seat as before; 2 + 1 / 3 + 2 builds move (the ask).
+- **WS-038 (_cage_gen S.win rimWin / rimWs).** Glazing off: no window or windscreen strip (the doors' gap and an opening's
+  coaming are not the glazing's and stay). Builds with glazing on: to the bit.
+- **WS-039 (aeroskin aeroCabinCoverage, the four doors: the editor, the flown model, a parked one, the flown bake).** The
+  cabin darkness was 1 wherever any glass was drawn - a windscreen on a skinless frame darkened every exposed member. Now:
+  skinned with glass 1, skinned without 0.4 (as before), an open frame 0 (its members are outside). Moves: skinless builds'
+  look (glass or not).
+
+## EDITOR-WINS 4 - THE REGISTRATION'S LOCK BY ITS WIDTH, THE AILERONS' SIDES, THE WING TANK'S CAP, THE WHEEL'S GRIME, THE FIN'S WIRE (28 Nov 2026; branch claude/ready/editor-wins-4)
+- **WS-053 (_cage_ui buildDecPanel).** 'lock ratio' stood far down the decals panel, under the stickers' rows, so the width
+  row it greys could not be found to free. It stands under 'width' now (the registration's own block); unticked, the width
+  is its own slider (G113.1, unchanged).
+- **WS-061 (_cage_wing pickParts `ribSplit`).** A control surface's side caps shared their corner vertices with the skin;
+  computeVertexNormals averaged the two (a 90 deg edge) and the side read dark and smeared. A face standing across the span
+  (|n.x| > 0.85 |n|, the WING-ROOT-NORMALS test) takes its own vertices on the ailerons, flaps and brakes (both planes).
+  Moves: every build's surface meshes (vertex count), not their outline or hinge.
+- **WS-043 (_cage_energy wingTankDress).** The dress tubes were wound into themselves (the quad's normal -(p cos + q sin):
+  every neck, cap, flange, strap, vent and line shaded inside out) - wound outward now; the filler cap is closed by a disc;
+  the two end plates were wound alike so one faced into the tank - each faces out of its own end (its fan's normal read
+  off the outline, so the frame's fore / aft sign does not matter). Garage and fiche only (edMarker).
+- **WS-063 (aeroskin aeroRestBake + AERO_MAIN_VS; app.js buildModel grp.userData.aeroSpin).** A wheel turns as a whole in its
+  modelMatrix and its grime was read at its live craft place - the pattern stood still under the turning tyre. The flown
+  model's wheel parts bake their meshes' rest place IN CRAFT SPACE (aRest w 3, the flight's frame: lateral z, along x, up
+  y) and the shader reads it as it is. The rain / mud reader (app.js) takes w 3 as craft already. Open: under ?flownbake=1
+  the wheels are bones of the fold (skinned) and keep the old read.
+- **WS-075 (_cage_fin).** The fin's control-cage wire (the 2D cage) was drawn whenever the EXPERT rows were on (TAIL CHANTIER
+  2 P2): the player met a debug wire in the shed. It follows the view's 'control cage' display row alone, as the fuselage's.
+
+## EDITOR-WINS 5 - wave D follow-ups (29 Nov 2026)
+
+The user's answers to wave D's questions (via A0, 29 Nov):
+- WS-041 aluminium tube ("do exactly like the steel tubes and give Alu material"): `aeroskin.js` AERO_BY_CONS had no
+  `aluTube` row, so intCons 4 fell through to tubeFabric's steelTube. It has its own row now: the steel tube's row with
+  `bareAlu` for the structure. Geometry, joints and mass do not change; an alu-tube build's tubes LOOK bare alloy.
+- WS-011 ("a new plane comes with sections fitting"): the boom frame's TOP height follows the cabin roof as its bottom
+  follows the keel (`aftRoofY` null, `_cage_gen.js` CAGE_FOLLOW_OWN / cageFollowRows; the follow tick on the row). New
+  planes are born with both null (`_new_plane.js` compose). GATE NEWPLANE: the boom-root ring meets the cabin within
+  20 mm, top and bottom. Saved builds carry numbers and do not move.
+
+## L40R (A0, Sun 29 Nov 2026, evening) - perf-lead-13/14/15, the Chinook take-off freeze (WS-092), the Lazair thrust (WS-065), the phone loop (WS-051/052/086/091/096), editor wave D (22 entries + WS-041 + WS-011), radio Jolene live (WS-104)
+- Merged on 9a3445ea9 (L40Q): perf-lead-13 (holds -11/-12: GARAGEFIRST race, WS-056 fog drift, the standing load row), ws092-068-chinook, ws065-lazair-thrust, mobile-loop-3b (holds -1/-2/-3), editor-wins-5 (holds 1-4), radio-live-1, perf-lead-14, then LATE perf-lead-15 (farslots OFF by default again - the user saw the far ground see-through; the index-buffer type fix and farslots ON come in L40S). Conflicts: aeroskin's export list (both kept), HANDOVER (union), built files (rebuilt).
+- WS-068 ws068-mount TAKEN OUT (reverted on the train): pilot_trace's raw-spec take-off of the stock Chinook off HOME refused (0.02-0.23 m/s^2) with it. FLAGSHIP: not drag or thrust (same 2.0-2.2 m/s^2 at full power, flat); the AP's take-off-roll directional loop (rudder +-0.5 at ~1 Hz, the tail wheel's breakout) is a knife edge on master too (base escapes at 6 s) and the mount's +1.85 kg aft tips it. The game's own host lifts off at 15 s on both. The mount + FLAGSHIP's axes fix go together in L40S; the roll loop goes to A0's gear & taxi package (WS-110 / WS-065b / K5).
+- BATTERY (14 chunks, 11b5ddd97) by check name vs L40Q / L40P: NEW reds, each answered:
+  - SKIS and POD: the rod-boom witnesses (the v7 ultralight, the Super Petrel copy, the twin floatplane) fly new steps by design (WS-065 params.thrAxis) - RE-ANCHORED on this tree with the reason in each base file's note (skis/base.json, _pod_base.json); POD's 'NO BASE' rows are master's own and left as they were.
+  - FLIGHTQ (the Birdman witness flew better and passed bank) and REALBAND / ENGCONFIG rows of the Chinook + v8 pusher: from ws068-mount, gone with its revert (FLIGHTQ PASS on the reverted tree).
+  - ENGCONFIG fingerprints of the rod cards and STOL's 'draws to the bit master did' rod rows: by design (WS-065), gates already red on master - not re-pinned (a re-pin would clear master's reds).
+  - TOW ALTIPORT / PAGE: reached now that the Archaeopteryx lands its tow circuit (no 1800 s wall); both red on base too (ALTIPORT run alone identical; PAGE's 'plate' hook absent on master).
+  - JOINPARITY 'no tool flies a validated build raw': master's own row, + mobile-loop's three new gates (_ctxrestore, _phonefx, _phonetrip) - PERF-SLIDERS asked to route them through the join (L40S).

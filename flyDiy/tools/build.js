@@ -1285,7 +1285,9 @@ function buildViewer(core) {
   window.FLYDIY_BOOT = window.FLYDIY_BOOT.then(function () {
     // G2100 (MOBILE-GARAGE 1): the phone profile (profile.js - ?profile=phone, or welcome.js on a phone or tablet, chosen
     // by now) boots the garage alone: the island is never fetched, the world is the analytic one (as ?world=none)
-    if (window.PROFILE && window.PROFILE.is('boot', 'garage')) { name = 'none'; window.FLYDIY_WORLD = 'none'; }
+    // MOBILE-LOOP 3 (WS-086): the one-page trip (PROFILE trip 'page', ?phtrip=1) boots the garage on the test field
+    // instead, built behind it - the test flight is then the in-page roll-out
+    if (window.PROFILE && window.PROFILE.is('boot', 'garage')) { name = window.PROFILE.is('trip', 'page') ? 'testfield' : 'none'; window.FLYDIY_WORLD = name; }
     // G3791 (PHONE-TESTFLIGHT): the phone's test flight (profile.js, the flight variant: boot 'testfield') boots the test
     // field whatever the menu saved - a few KB of world (makeWorld's opts.flat), never the island
     else if (window.PROFILE && window.PROFILE.is('boot', 'testfield')) { name = 'testfield'; window.FLYDIY_WORLD = 'testfield'; }
