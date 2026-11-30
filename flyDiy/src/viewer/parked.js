@@ -1211,14 +1211,16 @@ self.onmessage = function (e) {
     const R = (W.PARKED && W.PARKED.renderer) || W.FLYDIY_RENDERER || null;
     return R && R.isWebGLRenderer && typeof R.readRenderTargetPixels === 'function' ? R : null;
   }
-  const craftP = THREE => new THREE.Matrix4().set(0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1);
+  // model -> craft in the GARAGE's frame (WS-105: the payload's cageM, aeroskin aeroCraftOfModel), as the flown bake's
+  const craftP = (THREE, vis) => (W.AEROSKIN && W.AEROSKIN.aeroCraftOfModel) ? W.AEROSKIN.aeroCraftOfModel(THREE, vis && vis.cageM)
+    : new THREE.Matrix4().set(0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1);
   // the flown materials, drawn into the atlas: each bucket's corners as a soup carrying the
   // snapshot's own attributes and the corner's atlas uv; the edges first (lines reach the
   // charts too small for a texel centre), the faces over them; read back, then every
   // unwritten texel takes its nearest written one's value so no mip reaches the black
   async function bakeAtlas(THREE, R, rec, ext, uw) {
     const S = uw.S, vis = rec.vis;
-    const block = rec.block ? Object.assign({}, rec.block, { uCraftInv: { value: craftP(THREE) } }) : null;
+    const block = rec.block ? Object.assign({}, rec.block, { uCraftInv: { value: craftP(THREE, vis) } }) : null;
     const matFor = makeMats(THREE, rec, block);
     const tris = new Map();
     for (let t = 0; t < ext.nt; t++) { const b = ext.wb[ext.idx[t * 3]]; let l = tris.get(b); if (!l) tris.set(b, l = []); l.push(t); }
@@ -1807,7 +1809,7 @@ self.onmessage = function (e) {
       // is the world's own group at the origin, or the holder is not placed yet)
       grp.updateWorldMatrix(true, true);
       if (block) {
-        const P = new THREE.Matrix4().set(0, 0, 1, 0,  1, 0, 0, 0,  0, 1, 0, 0,  0, 0, 0, 1);
+        const P = craftP(THREE, rec.vis);   // WS-105: the garage's frame (the payload's cageM), not the plain model axes
         block.uCraftInv.value.copy(P).multiply(new THREE.Matrix4().copy(models[0].matrixWorld).invert());
       }
       lod.userData.craftInv = block ? block.uCraftInv : null;

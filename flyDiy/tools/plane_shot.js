@@ -200,7 +200,8 @@ const PORTRAIT_BODY = `(o, root, fwd0, craft) => {
   if (o.kind !== 'profile' && !fwd0) root.rotation.x = 0;   // the air's attitude for the hero and the board's 3-view; the thumbnail stands
   root.updateMatrixWorld(true);
   const AK = window.AEROSKIN, CU = AK && AK.aeroSetCraft && AK.aeroSharedU ? AK.aeroSharedU(THREE).uCraftInv : null, craft0 = CU ? CU.value.clone() : null;
-  const reframe = () => { if (!CU || !craft) return; const m = craft.mount || root; m.updateWorldMatrix(true, false); AK.aeroSetCraft(THREE, m.matrixWorld, craft.axes); };
+  // WS-105: a flown model's frame is the garage's - its root x the payload's cageM, with the cage's axes (app.js poseModel)
+  const reframe = () => { if (!CU || !craft) return; const m = craft.mount || root; m.updateWorldMatrix(true, false); AK.aeroSetCraft(THREE, craft.cageM ? m.matrixWorld.clone().multiply(new THREE.Matrix4().set(...craft.cageM)) : m.matrixWorld, craft.axes); };
   reframe();
   // the box of what is drawn (the hidden overlays out), and the aeroplane's own axes (z forward in the cage, the mount
   // turned to the room; up is the room's)
@@ -385,7 +386,7 @@ const PORTRAIT = `(o) => {
   const body = ${PORTRAIT_BODY};
   const cage = window.CAGE_UI_SCENE, P = window.FLIGHT_PROBE;
   // the craft frame of each root, as app.js poseModel sets it: the cage's mount (x lateral, z forward, y up), the flown
-  // model.grp (x along, y up, z left)
+  // model.grp x the payload's cageM with the same axes (WS-105; a payload without cageM: model.grp, x along, y up, z left)
   const J = window.CAGE_JOIN, CAGE_F = { mount: (J && J.mount && J.mount()) || cage, axes: { lateral: 'x', along: 'z', up: 'y', aft: true } };
   if (!o.takeoff) return body(o, cage, null, CAGE_F);
   const M = P.model && P.model(), g = M && M.grp, sim = P.sim && P.sim(), def = P.def && P.def(), CK = window.FLYDIY_COCKPIT_I;
@@ -404,7 +405,9 @@ const PORTRAIT = `(o) => {
       let lamps = 0;
       if (CK && CK.sw) { for (const k of ['sw_nav', 'sw_beacon', 'sw_land', 'sw_taxi', 'sw_strobe']) if (k in CK.sw) { CK.sw[k] = 1; lamps++; if (CK.handSw) CK.handSw[k] = true; } try { if (CK.glow) CK.glow(0); } catch (e) {} }
       disc(2400); g.updateMatrixWorld(true);
-      const r = body(o, g, fwd0, { mount: g, axes: { lateral: 'z', along: 'x', up: 'y', aft: false } });
+      const cM = M.data && Array.isArray(M.data.cageM) && M.data.cageM.length === 16 ? M.data.cageM : null;   // WS-105: the garage's frame
+      const r = body(o, g, fwd0, cM ? { mount: g, cageM: cM, axes: { lateral: 'x', along: 'z', up: 'y', aft: true } }
+        : { mount: g, axes: { lateral: 'z', along: 'x', up: 'y', aft: false } });
       if (plain) { const hero = r.cuts.find(c => /^hero/.test(c.name)); plain.cuts = plain.cuts.map(c => /^hero/.test(c.name) && hero ? hero : c); }
       const out = plain || r;
       out.takeoff = { flap: flapTO, props: (M.props || []).length, lamps };

@@ -320177,3 +320177,45 @@ The shed's stock row (`_cage_page5.js` "chinook") is not touched.
     STOL "every card ... to the bit master 1a223f427 did": red on the base too; the fix adds exactly the rod cards (chinook, roadster, ul1, floatplane, pusherPod, mw5, archaeopteryx, rufus: def by the params' rounding, 4 s by the frame). Expected; not re-pinned (a master tripwire).
     DESIGNCHECK (the carbon post's 200 N sideways), PETRELTRIM (STABLE MIN/TYP margin), TAILWHEEL (I down & out, K5): the same checks red on the base.
     NOT RUN (stopped for the user's quiet): GEN, GLIDE, UNIFY, APSMOOTH, SIMDIVERGE, ARCHETYPES, DESIGNSIM, TOW. L40S's battery covers them.
+## WS-105 LIVERY-FRAME (AIRCRAFT-LOOKS, Sun 29 Nov 2026, ~14:00) - the flown aeroplane reads its livery in the garage's frame
+- The user (29 Nov): "there is still a discrepancy in the livery coordinates for the chinook; there is a bigger black section below the glazing in the world than in the editor. Ensure the rotation is well taken into account, and all other parameters".
+- THE CAUSE: the garage reads every box decal (side / plan; also the weathering, the holes, the marks: everything on aeroskin's uCraftInv) in the cage MOUNT's frame. The flown model's vertices are mount-local carried by the bake's map data.cageM (-> (-z, y, x) -> the G54.2 / G337 basis: the body axis's turn and the shear between it and the structure's up). Every flown reader used the plain model axes instead, so every box was read tilted.
+- THE FIX, one map everywhere: aeroskin aeroCraftOfModel(THREE, cageM) = P(the cage's axes) x cageM^-1 (the old map when a payload has no cageM). Commits on claude/ready/ws105-livery-frame:
+  - 740cf3ac2 app.js poseModel: the flown frame at model.grp x cageM, with the cage's axes;
+  - 8cbca4f1d the cage mount's frame only while the cage is drawn (craftInShed, the take-off portraits);
+  - ebb76e719 flown_bake.js craftP (the flown atlas, ?flownbake=1: the bake is DEFERRED in the browser since 21 Nov), parked.js (the parked bake and each placement), plane_shot.js --takeoff (it forced the old frame itself, which is why slots 2-3's portraits never moved);
+  - a587391f8 the helper in aeroskin's node exports.
+- GATE LIVERYFRAME (new, core; the Chinook, the Carbon Cub, the Petrel):
+  - F1 cageM is the bake's map;
+  - F2 poseModel's wiring;
+  - F3 every decal field the flight reads is the garage's;
+  - F4 aeroCraftOfModel lands every skin point on the garage's craft point (0.1 mm), and the three files are pinned.
+  - PASS on a587391f8; FLOWNBAKE PASS. On 740cf3ac2, DMGSETTLE / DMGWALL / CONTACT / SHADOWSKY / SKINMAT / PARKED were red with lines identical to master's.
+- THE 21 CARDS WHOSE FLOWN LIVERY MOVES. Old error = the most along / up over the skin, mm. Every player card with side / plan markings; tools-mine ws105_measure.js, the gate's own report over plane_lists.json:
+  - 2 Jodel D112 6/191 · 8 Chinook 4/158 · 9 Stearman-alike 1/58 · 10 Tiger Moth-alike 1/75 · 11 Camel-alike 0/12
+  - 12 DC-3-alike 1/191 · 25 PA-18 on floats 5/170 · 41 Super Petrel LS 18/348 · 47 Carbon Cub SS 5/170 · 50 Cessna 172 8/226
+  - 61 Electric trainer 1/59 · 4 Cessna 172 floats (career) 0/30 · 26 Client Cub 5/170 · 6 Twin busher floats 4b 7/221 · 13 STOL Cub 5/170
+  - 17 ugly bi 8/226 · 18 mosquito 6/171 · 21 pusherLight 4/155 · 22 twinBoomFail 3/126 · 57 PC-6 Turbo Porter 4/188 · 58 PC-6 on Wiplines 4/188
+- OWED, in the landing train (A0's slots):
+  - (a) the hero re-bake of those 21 cards (their portraits were shot through the old frame);
+  - (b) the parked RE-COOK of arch:c172, arch:chinook, arch:cub and arch:jodel (media/parked). The static trio (arch:cub, arch:c172, arch:jodel) bypasses the running-build key and would keep the OLD livery silently until re-cooked; arch:chinook's signature reads stale and is captured live.
+- OPEN FINDING (slot 1, 29 Nov):
+  - page_rig with a seeded flydiy.wip (the Chinook, fleet=0) was "not flying after 8 Go clicks" twice: fl2 mode-ws, craftAway 1, BOOT 'loading'.
+  - In slot 4, tools/live_driver.js with the same seeded build rolled out to the stand twice in about 3 min each (one #bGo click, then waiting for "Fly the circuit"). So the difference is page_rig's flow, not the seed.
+  - To do (A0): try page_rig on master once without the seed and once with it, after L40R.
+  - Rig note: FLOWN_BAKE is null in the browser now (deferred), so a bake-vs-live rig needs ?flownbake=1.
+- THE STILLS (slot 4, ebb76e719 - a587391f8 adds only the node export - plane_shot hero:90/2/30): the flown Chinook's take-off portrait - the live shader the world flies - no longer has the thick black band under the glazing and round the nose; it matches the garage's. Before (master): the band, in slots 2-3 and on master alike.
+
+## PICTURES-REBAKE (AIRCRAFT-LOOKS, Sun 29 Nov 2026, 17:21-17:39 GPU) - every thumb and hero, on top of WS-105
+- The user (29 Nov): "the thumbnail pictures for the cessna is outdated, as well as the chinook, and some have no pictures, like the archeaopteryx. Can we rebake those?"
+- Tree: master 9a3445ea9 + claude/ready/ws105-livery-frame a22ce7cbb; ready claude/ready/pictures-rebake-1. WS-105's owed hero re-bake (the 21 cards) is in it.
+- Baked: thumb_bake.js whole bakes (thumbs, then --hero) with --plus list:1,7,25,26,41,47,50,53,54,61,85,38,48,49,90 and the ten arch: keys. 60 heroes, 66 thumbs.
+- New pictures: list:61 Electric trainer, list:85 Archaeopteryx-alike, list:48, list:49, list:90.
+- No picture still:
+  - list:38 / cand:sailPlane.json - plane_shot refuses it ("the page's build is not the file's (99 of 111 cage rows equal)"); the old file loads differently in today's garage. It never had one.
+  - list:52 - its file builds/cessna172r_floats_2026-11-08.json is missing.
+- thumb_bake.js: a Market design with no patch whose build file is a plane-list row's own file with no `over` takes that row's picture (design:c172 -> list_50.webp, as FRAME-DRAWN-3 set by hand on 24 Nov for GATE ASSETS' dupes; the bake had undone it).
+- Removed: the thumbs and heroes of cand:birdman.json and cand:build_v7_twin_2026-09-04.json (gone from the pool; the prune does not run while a pool plane - sailPlane - is missing).
+- Gates: MEDIA, ASSETBUDGET, PLANETHUMB, FLOWNBAKE, LIVERYFRAME PASS. ASSETS FAIL only on "mats: tools/_cowl_gen.js has 2", that file identical to master's (dupes pass).
+- Queue note: at 15:24 the --gpu waiter jumped FLAGSHIP and PERF-LEAD (cpu_token v8: the first queue name WITH a fresh WAIT marker goes, and theirs had none); stopped at A0's word, re-armed behind a wrapper that waits for no name above it in gpu_queue.txt.
+- Still owed (A0's train): the parked re-cook of arch:c172/chinook/cub/jodel (WS-105).
