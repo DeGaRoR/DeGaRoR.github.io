@@ -117,7 +117,51 @@ function gearAdvisoryOf(o, st, vs) {
   st.said = true;
   return o.gear > 0.98 ? 'down' : o.gear < 0.02 ? 'up' : 'transit';
 }
+// WS-068 (the user 29 Nov, the Chinook "the wings and tail move left-right continuously"): THE ATTITUDE OFF RIGID
+// STRUCTURE. bodyAxes' aft reference is refs.tailMid, the tail post; on a ROD boom it hangs at the end of a thin tube and
+// wags (the stock Chinook: 1.2 deg sd against the cabin's own heading at 2.9 Hz, the sensed yaw rate 16 deg/s sd against
+// the cabin's 4): the AP's rudder and ailerons chased it at 3 Hz and fed the wag (the stick held still, it died in 4 s).
+// A frame with refs.attAft (61_gen_frame: a rod boom's last box ring) turns with the box instead: xAft is the noseFrame ->
+// attAft direction carried to the rest direction of noseFrame -> tailMid by the rest coefficients on the box's own
+// orthonormal basis (xc, yc, zc), so at rest every reading is tailMid's to the rounding, and in flight only the box's
+// turn moves it. genAttFrame(def) -> null (no attAft: the old frame, every byte) or the coefficients; genAttXAft(K, p, o)
+// writes xAft from the flat positions p (the solver's, and the page's view, sim_view.js).
+function genAttFrame(def) {
+  const R = def && def.refs;
+  if (!R || !R.attAft || !R.attAft.length || !R.tailMid || !R.tailMid.length || !R.noseFrame || !R.upLo || !R.upHi) return null;
+  const N = def.nodes, p = new Float64Array(N.length * 3);
+  for (let i = 0; i < N.length; i++) { p[i*3] = N[i].p[0]; p[i*3+1] = N[i].p[1]; p[i*3+2] = N[i].p[2]; }
+  const K = { aft: R.attAft, nose: R.noseFrame, lo: R.upLo, hi: R.upHi, a: 1, b: 0, c: 0 };
+  const B = genAttBasis(K, p), av = ids => { let x = 0, y = 0, z = 0; for (const i of ids) { x += p[i*3]; y += p[i*3+1]; z += p[i*3+2]; } return [x / ids.length, y / ids.length, z / ids.length]; };
+  const n0 = av(R.noseFrame), t0 = av(R.tailMid);
+  let x = t0[0] - n0[0], y = t0[1] - n0[1], z = t0[2] - n0[2]; const L = Math.hypot(x, y, z) || 1e-9; x /= L; y /= L; z /= L;
+  K.a = x * B[0] + y * B[1] + z * B[2]; K.b = x * B[3] + y * B[4] + z * B[5]; K.c = x * B[6] + y * B[7] + z * B[8];
+  return K;
+}
+// the box's orthonormal basis off the positions: xc noseFrame -> attAft, yc the up pair made square to it, zc = yc x xc
+function genAttBasis(K, p, o) {
+  o = o || new Array(9);
+  let nx = 0, ny = 0, nz = 0, ax = 0, ay = 0, az = 0, lx = 0, ly = 0, lz = 0, hx = 0, hy = 0, hz = 0;
+  for (const i of K.nose) { nx += p[i*3]; ny += p[i*3+1]; nz += p[i*3+2]; } nx /= K.nose.length; ny /= K.nose.length; nz /= K.nose.length;
+  for (const i of K.aft) { ax += p[i*3]; ay += p[i*3+1]; az += p[i*3+2]; } ax /= K.aft.length; ay /= K.aft.length; az /= K.aft.length;
+  for (const i of K.lo) { lx += p[i*3]; ly += p[i*3+1]; lz += p[i*3+2]; } lx /= K.lo.length; ly /= K.lo.length; lz /= K.lo.length;
+  for (const i of K.hi) { hx += p[i*3]; hy += p[i*3+1]; hz += p[i*3+2]; } hx /= K.hi.length; hy /= K.hi.length; hz /= K.hi.length;
+  let xx = ax - nx, xy = ay - ny, xz = az - nz, L = Math.hypot(xx, xy, xz) || 1e-9; xx /= L; xy /= L; xz /= L;
+  let yx = hx - lx, yy = hy - ly, yz = hz - lz; const d = yx * xx + yy * xy + yz * xz;
+  yx -= d * xx; yy -= d * xy; yz -= d * xz; L = Math.hypot(yx, yy, yz) || 1e-9; yx /= L; yy /= L; yz /= L;
+  o[0] = xx; o[1] = xy; o[2] = xz; o[3] = yx; o[4] = yy; o[5] = yz;
+  o[6] = yy * xz - yz * xy; o[7] = yz * xx - yx * xz; o[8] = yx * xy - yy * xx;
+  return o;
+}
+function genAttXAft(K, p, o, B) {
+  B = genAttBasis(K, p, B);
+  let x = K.a * B[0] + K.b * B[3] + K.c * B[6], y = K.a * B[1] + K.b * B[4] + K.c * B[7], z = K.a * B[2] + K.b * B[5] + K.c * B[8];
+  const L = Math.hypot(x, y, z) || 1e-9; o[0] = x / L; o[1] = y / L; o[2] = z / L;
+  return o;
+}
 function makeSim(def, world) {
+  // WS-068: a rod boom's frame turns with its box (genAttFrame); null - every other build - is the old frame, every byte
+  const ATT = genAttFrame(def), ATTB = new Array(9);
   const P_ = def.params;
   const PP = POWERPLANTS[P_.powerplant];
   // The PROP may be the aeroplane's own rather than the powerplant's: a GARAGE
@@ -3141,8 +3185,9 @@ function makeSim(def, world) {
     for (const i of ids) { o[0]+=p[i*3]; o[1]+=p[i*3+1]; o[2]+=p[i*3+2]; }
     const k = 1 / ids.length; o[0]*=k; o[1]*=k; o[2]*=k; };
   function bodyAxes() {
-    avgP(def.refs.noseFrame, t1); avgP(def.refs.tailMid, t2);
-    xAft[0]=t2[0]-t1[0]; xAft[1]=t2[1]-t1[1]; xAft[2]=t2[2]-t1[2]; norm3(xAft);
+    if (ATT) genAttXAft(ATT, p, xAft, ATTB);
+    else { avgP(def.refs.noseFrame, t1); avgP(def.refs.tailMid, t2);
+      xAft[0]=t2[0]-t1[0]; xAft[1]=t2[1]-t1[1]; xAft[2]=t2[2]-t1[2]; norm3(xAft); }
     avgP(def.refs.upLo, t1); avgP(def.refs.upHi, t2);
     yUp[0]=t2[0]-t1[0]; yUp[1]=t2[1]-t1[1]; yUp[2]=t2[2]-t1[2]; norm3(yUp);
     zRt[0]=yUp[1]*xAft[2]-yUp[2]*xAft[1];   // right = up x aft (nose -x)
@@ -3262,6 +3307,7 @@ function makeSim(def, world) {
   const _cm = [0, 0, 0], _wb = [0, 0, 0];
   // the airframe's angular velocity off the axes' own reference nodes: w = x . xdot + (ydot . (x X y)) x
   function bodyRate(o) {
+    if (ATT) return bodyRateAtt(o);
     const ax = def.refs.noseFrame, bx = def.refs.tailMid, ay = def.refs.upLo, by = def.refs.upHi;
     let lx = 0, ly = 0, lz = 0, dx = 0, dy = 0, dz = 0;
     for (const i of bx) { lx += p[i*3] / bx.length; ly += p[i*3+1] / bx.length; lz += p[i*3+2] / bx.length; dx += v[i*3] / bx.length; dy += v[i*3+1] / bx.length; dz += v[i*3+2] / bx.length; }
@@ -3277,6 +3323,31 @@ function makeSim(def, world) {
     o[0] = xAft[1]*xdz - xAft[2]*xdy + wx * xAft[0];
     o[1] = xAft[2]*xdx - xAft[0]*xdz + wx * xAft[1];
     o[2] = xAft[0]*xdy - xAft[1]*xdx + wx * xAft[2];
+    return o;
+  }
+  // WS-068: the rate off the box (ATT): the turn of noseFrame -> attAft gives w across it; w along it from the up pair's
+  // turn as bodyRate reads it (-(ydot . zRt) / |y| = w . x', x' the aft axis made square to yUp), solved exactly for
+  // the component along the box line (xc . x' is ~0.99, not 1: the box line is not the tail line)
+  function bodyRateAtt(o) {
+    const ax = ATT.nose, bx = ATT.aft, ay = def.refs.upLo, by = def.refs.upHi;
+    let lx = 0, ly = 0, lz = 0, dx = 0, dy = 0, dz = 0;
+    for (const i of bx) { lx += p[i*3] / bx.length; ly += p[i*3+1] / bx.length; lz += p[i*3+2] / bx.length; dx += v[i*3] / bx.length; dy += v[i*3+1] / bx.length; dz += v[i*3+2] / bx.length; }
+    for (const i of ax) { lx -= p[i*3] / ax.length; ly -= p[i*3+1] / ax.length; lz -= p[i*3+2] / ax.length; dx -= v[i*3] / ax.length; dy -= v[i*3+1] / ax.length; dz -= v[i*3+2] / ax.length; }
+    let L = hyp3(lx, ly, lz) || 1;
+    const cx = lx / L, cy = ly / L, cz = lz / L, cd = dx*cx + dy*cy + dz*cz;
+    const xdx = (dx - cd*cx) / L, xdy = (dy - cd*cy) / L, xdz = (dz - cd*cz) / L;
+    // w across the box line
+    const px = cy*xdz - cz*xdy, py = cz*xdx - cx*xdz, pz = cx*xdy - cy*xdx;
+    lx = ly = lz = dx = dy = dz = 0;
+    for (const i of by) { lx += p[i*3] / by.length; ly += p[i*3+1] / by.length; lz += p[i*3+2] / by.length; dx += v[i*3] / by.length; dy += v[i*3+1] / by.length; dz += v[i*3+2] / by.length; }
+    for (const i of ay) { lx -= p[i*3] / ay.length; ly -= p[i*3+1] / ay.length; lz -= p[i*3+2] / ay.length; dx -= v[i*3] / ay.length; dy -= v[i*3+1] / ay.length; dz -= v[i*3+2] / ay.length; }
+    L = hyp3(lx, ly, lz) || 1;
+    const wq = -(dx*zRt[0] + dy*zRt[1] + dz*zRt[2]) / L;          // w . x'
+    // x' = xAft square to yUp, unit
+    const yd = xAft[0]*yUp[0] + xAft[1]*yUp[1] + xAft[2]*yUp[2];
+    let qx = xAft[0] - yd*yUp[0], qy = xAft[1] - yd*yUp[1], qz = xAft[2] - yd*yUp[2]; const Lq = hyp3(qx, qy, qz) || 1; qx /= Lq; qy /= Lq; qz /= Lq;
+    const cq = cx*qx + cy*qy + cz*qz, s = Math.abs(cq) > 0.2 ? (wq - (px*qx + py*qy + pz*qz)) / cq : wq;
+    o[0] = px + s * cx; o[1] = py + s * cy; o[2] = pz + s * cz;
     return o;
   }
   // a pure couple M over the node set S: f_i = (J^-1 M) x r_i about the set's centroid
