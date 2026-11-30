@@ -320170,3 +320170,25 @@ The user's answers to wave D's questions (via A0, 29 Nov):
 
 The user on the Cessna T-RUEX: "its pillar keep some odd shading despite the livery". THE CAUSE, the card: builds/cessna172r_2026-11-08.json's finish.sections carried {metal:1} on pillarWindow, pillarCabin, pillarPassenger, pillarFront and pillarTaper (the body and the taper are metal 0), so aeroskin's metal dial (G215, metalness = metal + (0.85 - metal) x metalK) drew those five at metalness 0.85 - a darker, mirror-like band wherever the cheat line and the grey band crossed a post. Proven in the page (plane_shot --probe, CAGE_UI_SCENE's matNames slots): before, the five pillar slots shared their own material (metal 0.85); after, the body's own material (metal 0). THE FIX: the five rows removed from the card (pillarTail {metal:0} kept); cards changed: list:50 (and design:c172, the same file). GATE LIVERYFRAME F5 (new): on every player card, each pillar section resolves to its skin's finish (fin equal, metalK and ccK within 0.05, roughK within 15 %) - master's card FAILs naming all five, the fixed one PASSes. The garage stills (GPU slot 06:24-06:30, three views before / after) went to the user. list:50's thumb and hero re-baked; design:cub now points at list_1.webp (thumb_bake's same-aeroplane rule).
 Gates (cpu_token, 30 Nov 10:35): MEDIA, ASSETBUDGET, PLANETHUMB, LIVERYFRAME, LIVERY, LIVERYREACH, LIVERYSTICKERS, DESIGN, FLEET, PLANELISTS, PROCURE, EDBUGS green. Red, the same on the base 7d542df48 by check name: ASSETS (mats in tools/_cowl_gen.js), PARKED check 11 (mine:parkC172's atlas digests d2b0981b / f448101f, identical), SAVE (skiPos lost), LIVERYSET (throws: bugReports/cessnaMetal (1).json moved by ONE-CESSNA on 15 Nov - fixed in bugs-looks-1).
+
+## BUGS-LOOKS-1 (AIRCRAFT-LOOKS, 30 Nov) - WS-034, WS-071, WS-073 - ready claude/ready/bugs-looks-1, on ws123-pillar
+
+The user's bug batch (30 Nov, via A0: "let's get going on these 15 ones first"), three for AIRCRAFT-LOOKS.
+- WS-034 LIVERY-SWATCH: the livery card's three chips read paint.trim / paint.base, which no row edits any more. Core
+  liverySwatch (66c_livery.js): the global tone, then the first two tones of the kit layers on (each new, not the global),
+  trim / base when no layer is on. GATE LIVERYSET SWATCH (+ selftest). LIVERYSET's 'metal' fixture path follows ONE-CESSNA's
+  move (it threw ENOENT in every clean tree). Its selftest 'the key loses the paint job' is GREEN (blind) - old, unmasked.
+- WS-071 STICKER-FIT: the strip reserved six cells (0.87 m) on the fin's chord, and the fin was measured from scattered
+  vertices (the Cessna's read 6 mm). Now stickers.js rasterises what shows from the strip's side (+x, the front face wins:
+  a fin marking face against the rudder, the fuselage, hardware), packs only the stickers worn, fits one row / two / three
+  at the highest clear height, shrinks only when nothing fits, and keeps 2 cm off the letters already on the fin (the
+  Chinook's C-ICHK: aeroskin passes its placed markings to the hook). Gap 15 mm; rows stkGap / stkRows; the master 120 mm
+  with gold wings, first cell of the row by default (mstPlace 5). GATE STICKERFIT (new, core, ~80 s): 31 bundled cards,
+  1-7 worn, every roundel on a fin face seen from its side and clear of the fin's letters, from the triangles themselves;
+  selftest red. BENCH re-pinned. Stills (SwiftShader) before / after: the Chinook, the Cub, the Cessna, Rufus.
+- WS-073 OFFICIAL-MEDIA: GATE MEDIA asks every official row with a file for its thumb, hero and fiche (two selftests).
+  Eight fiches baked on the GPU (list:38/53/54/61/85, the LS4-alike, both PC-6), with physics pages; the sailPlane's first
+  thumb and hero - plane_shot no longer counts rows the game RETIRED (v8's ringCabW, dum*) as a changed load.
+- TRAP (this session): a GPU waiter armed on a tree still being edited lost its turn (the slot came 40 min early); the
+  slot's restore then rewrote the built core under a running gate (BENCH's fingerprints all null). Arm on a committed
+  tree only; never gate in the tree a slot bakes from.
