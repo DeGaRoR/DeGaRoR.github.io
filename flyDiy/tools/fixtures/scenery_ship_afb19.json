@@ -1,8 +1,8 @@
 {
- "what": "the user's Jolene AFB (19) scenery folded into island_jolene.json (the user, 25 Oct via A0: 'my new scenery gets folded in right away'; tools/scenery_ship.js + .py, ED-2's Sun 25 Oct slot); GATE SCENERYED 15 holds it - rev 28's manifest (scenery_ship_rev28.json) stays as the record of that ship",
- "save": "scenery_user_jolene_afb19.json",
- "source": "D:/Dev/DeGaRoR.github.io/flyDiy/bugReports/Jolene AFB (19).json (the user, 24 Oct)",
- "sha256": "039026d76a44727db4e4ed07ab0459b35405ee60e84e4913ae4373e00fe62357",
+ "what": "the user's Jolene AFB (23) scenery (30 Nov 01:17, rev 23: 'here's the scenery update' - six new strips w9-w14, roads r48-r50, sites s44-s51, objects o94-o103, the no-trees areas a35 / a36) folded into island_jolene.json (tools/scenery_ship.js + .py, SCENERY-SHIP-23); GATE SCENERYED 15 holds it. The manifest keeps its file name (SCENERYED 15, AFB0220, MUDLADDER and tools/afb0220_splice.py read it); the AFB (19) ship it recorded is git history (and scenery_user_jolene_afb19.json stays beside it: GATE PREMISES reads it), as rev 28's manifest (scenery_ship_rev28.json) stays the record of that ship",
+ "save": "scenery_user_jolene_afb23.json",
+ "source": "D:/Dev/flydiy-notes/scenery/Jolene AFB (23) 2026-11-30.json (the user, 30 Nov 01:17, relayed by A0)",
+ "sha256": "bb38613f03c2284d001a39910a893e13e0b15ab57002b11fb623f089aae2956f",
  "except": [
   "sg_k_club:0",
   "sg_k_club:1",
@@ -38,7 +38,227 @@
   "af_wk_tin1",
   "af_wk_tin2",
   "af_wk_bags",
-  "af_wk_junk"
+  "af_wk_junk",
+  "mk_sa00",
+  "mk_sa01",
+  "mk_sa02",
+  "mk_sa03",
+  "mk_sa04",
+  "mk_sa05",
+  "mk_sa06",
+  "mk_sa08",
+  "mk_sa12",
+  "mk_sa15",
+  "mk_sa17",
+  "mk_sa20",
+  "mk_sa22",
+  "mk_sa23",
+  "mk_sa29",
+  "mk_sa30",
+  "mk_sc33",
+  "mk_sc34",
+  "mk_sc35",
+  "mk_sc36",
+  "mk_sc37",
+  "mk_sc38",
+  "mk_sc40",
+  "mk_sc41",
+  "mk_sc42",
+  "mk_sc43",
+  "mk_sc44",
+  "mk_sc45",
+  "mk_sc46",
+  "mk_sc47",
+  "mk_sc48",
+  "mk_sc49",
+  "mk_sc50",
+  "mk_sc51",
+  "mk_sc52",
+  "mk_sc55",
+  "mk_sc56",
+  "mk_sc61",
+  "mk_sc63",
+  "mk_sc64",
+  "mk_sc65",
+  "mk_sc69",
+  "mk_sc70",
+  "mk_r_shore",
+  "mk_ax00",
+  "mk_ax01",
+  "mk_ax02",
+  "mk_ax03",
+  "mk_ax04",
+  "mk_ax05",
+  "mk_ax06",
+  "mk_ax07",
+  "mk_ax08",
+  "mk_ax09",
+  "mk_ax10",
+  "mk_r_walden",
+  "mk_r_airport",
+  "mk_r_skaters",
+  "mk_r_graveyard",
+  "mk_r_raven",
+  "mk_r_wolf",
+  "mk_r_breakwater",
+  "mk_z_core",
+  "mk_z_res_n",
+  "mk_z_res_e",
+  "mk_z_res_c",
+  "mk_z_res_w",
+  "mk_z_res_s",
+  "mk_z_res_sub",
+  "mk_z_ind",
+  "mk_z_park_hayward",
+  "mk_z_park_gardens",
+  "mk_z_bayside",
+  "mk_z_harbour",
+  "mk_z_town",
+  "mk_z_wood0",
+  "mk_z_wood1",
+  "mk_z_wood2",
+  "mk_z_wq_core",
+  "mk_z_wq_res_n",
+  "mk_z_wq_res_e",
+  "mk_z_wq_res_c",
+  "mk_z_wq_res_w",
+  "mk_z_wq_res_s",
+  "mk_z_wq_res_sub",
+  "mk_z_wq_town",
+  "mk_hall",
+  "mk_church_presb",
+  "mk_church_duncan",
+  "mk_church_cong",
+  "mk_kingdom_hall",
+  "mk_school_elem",
+  "mk_school_high",
+  "mk_store_acc",
+  "mk_cafe_als",
+  "mk_inn",
+  "mk_museum",
+  "mk_post",
+  "mk_police",
+  "mk_clinic",
+  "mk_fire",
+  "mk_credit_union",
+  "mk_employment",
+  "mk_senior",
+  "mk_longhouse",
+  "mk_harbormaster",
+  "mk_se_winds",
+  "mk_marine",
+  "mk_fuel_float",
+  "mk_boatshed",
+  "mk_power",
+  "mk_minimart",
+  "mk_gardens_shed",
+  "mk_coffee",
+  "mk_gas",
+  "mk_housing",
+  "mk_social",
+  "mk_landscaping",
+  "mk_wildlife",
+  "mk_ballpark",
+  "mk_court",
+  "mk_mp_west",
+  "mk_mf_harb_a",
+  "mk_mf_harb_b",
+  "mk_mw_cannery",
+  "mk_mw_small",
+  "mk_mf_small",
+  "mk_mp_bayside",
+  "mk_mn_bayside",
+  "mk_ma_outer_0",
+  "mk_ma_outer_1",
+  "mk_ma_outer_2",
+  "mk_ma_outer_3",
+  "mk_ma_outer_4",
+  "mk_ma_outer_5",
+  "mk_ma_ne_0",
+  "mk_ma_ne_1",
+  "mk_ma_ne_2",
+  "mk_ma_ne_3",
+  "mk_ma_ne_4",
+  "mk_ma_ne_5",
+  "mk_ma_small_0",
+  "mk_ma_small_1",
+  "mk_ma_bayside_0",
+  "mk_ma_bayside_1",
+  "mk_o_pole1",
+  "mk_o_pole2",
+  "mk_o_pole3",
+  "mk_o_pole4",
+  "mk_o_pole5",
+  "mk_o_pole6",
+  "mk_o_pole7",
+  "mk_o_pole8",
+  "mk_o_pole9",
+  "mk_o_pole10",
+  "mk_o_pole11",
+  "mk_o_pole12",
+  "mk_o_pole13",
+  "mk_o_pole14",
+  "mk_o_pole15",
+  "mk_o_pole16",
+  "mk_o_pole17",
+  "mk_o_pole18",
+  "mk_o_pole19",
+  "mk_o_pole20",
+  "mk_o_pole21",
+  "mk_o_pole22",
+  "mk_o_pole23",
+  "mk_o_pole24",
+  "mk_o_pole25",
+  "mk_o_pole26",
+  "mk_o_pole27",
+  "mk_o_pole28",
+  "mk_o_pole29",
+  "mk_o_pole30",
+  "mk_o_pole31",
+  "mk_o_pole32",
+  "mk_o_pole33",
+  "mk_o_pole34",
+  "mk_o_pole35",
+  "mk_o_pole36",
+  "mk_o_pole37",
+  "mk_o_pole38",
+  "mk_o_pole39",
+  "mk_o_pole40",
+  "mk_o_tractor_farm",
+  "mk_o_tractor_scan",
+  "mk_c_east",
+  "mk_c_north",
+  "mk_c_south",
+  "mk_y_bw_outer",
+  "mk_y_bw_ne",
+  "mk_y_bw_small",
+  "mk_y_bw_bayside",
+  "mk_y_harbour",
+  "mk_y_cannery",
+  "mk_y_gas",
+  "mk_y_bayside",
+  "mk_f_ferry_apron",
+  "mk_y_ferry",
+  "mk_x_lake",
+  "mk_x_ballpark",
+  "mk_x_quarry",
+  "mk_tt_walden",
+  "mk_tt_airport",
+  "mk_tt_skaters",
+  "mk_tt_cut0",
+  "mk_tt_cut1",
+  "mk_tt_cut2",
+  "mk_tt_cut3",
+  "mk_tt_bw_outer",
+  "mk_tt_bw_ne",
+  "mk_tt_bw_small",
+  "mk_tt_bw_bayside",
+  "mk_tt_wood00",
+  "mk_tt_wood02",
+  "mk_tt_wood03",
+  "mk_tt_wood04",
+  "mk_tt_wood05",
+  "mk_tt_wood06"
  ],
  "remove": [
   "r_airport",
@@ -52,13 +272,14 @@
   "y_sh13_1",
   "y_sh02_0",
   "y_sh02_1",
-  "x_fan02_0"
+  "x_fan02_0",
+  "x_fan13_0"
  ],
  "record": [
   "pavement"
  ],
  "trim": {},
- "answers": "the user, 11 Oct ~23:55 (relayed by A0): the 4 village roads go (-53 houses accepted); the runway shoulders y_sh13_0/1, y_sh02_0/1 and the fan x_fan02_0 stay (untested); the pavement settings ship; r25 stops at strip 10 (w5); 12 Oct 03:05: 'all new editions can be considered default' - rev 26 (strip 11 w6 ships, flat like w5); 12 Oct 15:47 rev 27: w7 'strip 12' (1020 m dirt, the North East strip) + its roads r37 / r38, r31 joined to r37 (j1), the pavement's look - shipped (A0: w7 joins CONTRACT_FIELDS like w5 / w6, no own clear); 13 Oct 00:50 rev 28 (A0 relaying): 'I have fixed the altiports, so the current save is all you need, nothing to ignore. I have added a few runways; they need integrating in the trunk.' - w4 'strip 9' ships (the one altiport left; w1 gone), w8 'strip 13' new, w2 / w3 moved and shortened, HOME's area reworked (r_airport, r_strip, y_taxi_ne, y_taxi_e and the fans x_fan13_1 / x_fan02_1 / x_fan3_1 removed in the save); A0 13 Oct ~01:00: the ship-only shoulders y_sh13_0/1, y_sh02_0/1 and the fan x_fan02_0 (never in a save; the 40 m tree cut at HOME) dropped too; w4 + w8 join CONTRACT_FIELDS; every own clear as authored 25 Oct 00:50 (via A0): Jolene AFB (19) folds into master now; the game always loads master.",
+ "answers": "the user, 11 Oct ~23:55 (relayed by A0): the 4 village roads go (-53 houses accepted); the runway shoulders y_sh13_0/1, y_sh02_0/1 and the fan x_fan02_0 stay (untested); the pavement settings ship; r25 stops at strip 10 (w5); 12 Oct 03:05: 'all new editions can be considered default' - rev 26 (strip 11 w6 ships, flat like w5); 12 Oct 15:47 rev 27: w7 'strip 12' (1020 m dirt, the North East strip) + its roads r37 / r38, r31 joined to r37 (j1), the pavement's look - shipped (A0: w7 joins CONTRACT_FIELDS like w5 / w6, no own clear); 13 Oct 00:50 rev 28 (A0 relaying): 'I have fixed the altiports, so the current save is all you need, nothing to ignore. I have added a few runways; they need integrating in the trunk.' - w4 'strip 9' ships (the one altiport left; w1 gone), w8 'strip 13' new, w2 / w3 moved and shortened, HOME's area reworked (r_airport, r_strip, y_taxi_ne, y_taxi_e and the fans x_fan13_1 / x_fan02_1 / x_fan3_1 removed in the save); A0 13 Oct ~01:00: the ship-only shoulders y_sh13_0/1, y_sh02_0/1 and the fan x_fan02_0 (never in a save; the 40 m tree cut at HOME) dropped too; w4 + w8 join CONTRACT_FIELDS; every own clear as authored 25 Oct 00:50 (via A0): Jolene AFB (19) folds into master now; the game always loads master. | 30 Nov 01:19 (A0 relaying the user's export, Jolene AFB (23)): 'here's the scenery update' - the evening's strips; WS-108 (the user 29 Nov: 'a vegetation exclusion zone remains at the northern end of the main runway, we need to get rid of it and allow the trees to grow freely'; on GATE RWYTREES' count 'ok, go with 5 fans, no prob'): x_fan13_0 removed - the save removes it too; xw_o_plough (02/20's crash-playground plough, a ship-only AFB-0220 piece) is not in the save: kept until the user confirms (the ship's rule)",
  "clearDefault": [],
  "clearDefaultWhy": "none: every strip's own clear is the user's authored one (A0 12 Oct ~16:10, and 13 Oct: 'keep every own clear as authored') - HOME 0 / 60, w2 4 / 5, w3 6 / 150, w4 0 / 20, w5, w6, w7, w8 12 / 150",
  "plotMoves": {
@@ -5863,10 +6084,126 @@
     ],
     null
    ]
+  },
+  "xw_rough": {
+   "look": "gravel",
+   "surface": 6,
+   "pav": {
+    "wet": 0
+   }
+  },
+  "hy_s_bayside_clear": {
+   "poly": [
+    [
+     -928.82,
+     -8614.85
+    ],
+    [
+     -929.84,
+     -8607.09
+    ],
+    [
+     -932.84,
+     -8599.85
+    ],
+    [
+     -937.61,
+     -8593.64
+    ],
+    [
+     -943.82,
+     -8588.87
+    ],
+    [
+     -951.06,
+     -8585.87
+    ],
+    [
+     -958.82,
+     -8584.85
+    ],
+    [
+     -966.58,
+     -8585.87
+    ],
+    [
+     -973.82,
+     -8588.87
+    ],
+    [
+     -980.03,
+     -8593.64
+    ],
+    [
+     -984.8,
+     -8599.85
+    ],
+    [
+     -987.8,
+     -8607.09
+    ],
+    [
+     -988.82,
+     -8614.85
+    ],
+    [
+     -987.8,
+     -8622.61
+    ],
+    [
+     -984.8,
+     -8629.85
+    ],
+    [
+     -980.03,
+     -8636.06
+    ],
+    [
+     -973.82,
+     -8640.83
+    ],
+    [
+     -966.58,
+     -8643.83
+    ],
+    [
+     -958.82,
+     -8644.85
+    ],
+    [
+     -951.06,
+     -8643.83
+    ],
+    [
+     -943.82,
+     -8640.83
+    ],
+    [
+     -937.61,
+     -8636.06
+    ],
+    [
+     -932.84,
+     -8629.85
+    ],
+    [
+     -929.84,
+     -8622.61
+    ]
+   ]
+  },
+  "w9": {
+   "micro": null
+  },
+  "w10": {
+   "micro": null
+  },
+  "w14": {
+   "micro": null
   }
  },
  "fieldPatchesWhy": "(t53, 13 Oct: taxiOut1 ends where r_taxi_e's own line meets 13/31's centreline - (175.8, 635.49) - its 16 m dogleg onto the strip was a 1.9 m corner under the 6 m TAXICLEAR 3 holds) SCENERY-ED-1 G2890 (A0 13 Oct ~01:20 'GO'): HOME's main hangar beside the user's long club hangar, its stand, and the two taxi-outs rerouted over rev 28's y_pad and r_taxi_ne / r_taxi_e (r_airport / r_strip are gone); applied after the ship - a re-ship must apply it again; the user's import with the same patch: D:/Dev/flydiy-notes/inbox/jolene_rev28d_home_hangar.json. plots HOME.2 unchanged (pending the user); + plots (ED-1, A0's (a), 13 Oct ~02:15): HOME.2 keeps its shed position and heading and loses its own stand + taxiOut - two of its points ((-130,705), (-138,690)) lay inside the new main hangar; runwaySite serves it the field's new stand / route. The user's import: D:/Dev/flydiy-notes/inbox/jolene_rev28e_home_hangar.json (supersedes rev28d); + the three parked aeroplanes o3 / af_park1 / af_park2 moved onto the pad (t_pad's flatten), keys kept (SCENERY-ED-1, 13 Oct ~15:00: the user's rev 28 note 'the aircraft collection must be redone'; rev 28's y_pad no longer reached them - GATE PARKED 7) - in a row, noses to the eastbound route G3240 NAMES (22 Oct, GAME-PLAN §13, the user: 'Everything should have a fictional name'): w3, SEA, mn_strip, s_strip, mn_s_mine, nv_grounds take their fictional names (src/core/01_names.js; the record renamed without a rev bump) - the save keeps the user's old ones. + mn_y_stand (LOT-CLEAR, the user 22 Oct at the old mine: 'a surface for the starting zone ... the starting zone itself has no pavement'): the mine strip's stand drawn gravel like its lane (band 2) - shipped as the v1 material mn_y_stand_d beside the save's surface; applied after the ship - a re-ship must apply it again + s_vor_ann (JOLENE-FOLD, 25 Oct): the AFB (19) save carries the VOR site with its old name - names' fictional one kept. Every fieldPatch is applied after the ship (the save predates names and lot-clear) - a re-ship must apply them again | AFB-NO-FENCES (the user, 26 Oct via A0: 'can we also just get rid of the fences on the apron? No fences for anything on the WWII site please.'): s_club ships with no fences (its 4 rail runs, the save's) | DC-3 PARKING (the user 28 Oct via A0; DC3-2's 43bce3a68): o3 / af_park1 / af_park2 to the pad's west pocket by the fire bay, off the DC-3's swept wings | HOME-LAYOUT (the user, 9 Nov ~20:10 via A0, validating the plan they drew on the satellite view: \"yes the plan looks good, let's go for it\" - \"it won't move again\"): the big derelict hangar (plot HOME.2, 50 x 60) at the centre, at the foot of the taxiways' Y, with its own stand and way out up the Y; the medium (HOME's club hangar, the start) 25 m to its left with its stand and both ways out; the clubhouse (s_club) at the medium's far-left front corner, turned 90 deg, the club's sheds beside it and its terrace (af_club_*) on the apron side - the long club hangar (s_club hangar_long) gone (\"the medium-long hangar ... has no reason to exist\"); the fire point (af_s_fire, af_fire_truck) 15 m further left; the loose parked aircraft (o1, o2, o3, af_park1, af_park2) to the two open parking spots; the freight truck behind the medium; the club's exclusion (x_club) widened to the new footprints. The back road (r39) untouched. Applied after the ship: a re-ship must apply it again | S39-LIGHTS (the user 4 Nov: \"cabin should be lit means the plane and the building\"; 5ffb534dd): the cottage on the stilts at site s39 ships lit - windows 0.8, porch lamp, stair lights (its house/saltbox cottage item's P) - the save's cottage is unlit; applied after the ship - a re-ship must apply it again TOW-LAUNCH 2a/4b (the user, 12 Nov: \"join the roads\" - tools/road_join_drawn.js, 50 junctions, level-checked): 57 roads ship with their drawn crossings joined - their `nodes` (the junction ids jd*), `pts` (the joining points inserted) and `tan` patched after the ship, so HOME and Cedar Harbour are one road network (GATE DRIVE-TRIP GRAPH); the save (AFB 19) predates the joins. Computed as the merge's record against master's (23ce68c1f), whose record is the save's.",
- "exceptWhy": "sg_k_club:0..22, :frame, :clear - the club kit's STAGE EXPANSION (the editor's stage view expands a kit into its pieces and the save kept them: an editor bug, not the user's scenery); mk_sea, mk_mp_air, mk_mf_air - the town's seaplane base, which the save keeps (TOWN_OFF.keep) and the gate's town cut drops: shipped as they stand (names' fictional names) | AFB-NO-FENCES (the user 26 Oct): af_wk_fence (fence_old, the save's prop by the works) is held back - no fences on the WWII site | af_wk_* (HOME-LAYOUT, 9 Nov): the long club hangar's building site junk, removed with its construction kit (sg_k_hangar, ship-only) - the save still carries the six props",
+ "exceptWhy": "sg_k_club:0..22, :frame, :clear - the club kit's STAGE EXPANSION (the editor's stage view expands a kit into its pieces and the save kept them: an editor bug, not the user's scenery); mk_sea, mk_mp_air, mk_mf_air - the town's seaplane base, which the save keeps (TOWN_OFF.keep) and the gate's town cut drops: shipped as they stand (names' fictional names) | AFB-NO-FENCES (the user 26 Oct): af_wk_fence (fence_old, the save's prop by the works) is held back - no fences on the WWII site | af_wk_* (HOME-LAYOUT, 9 Nov): the long club hangar's building site junk, removed with its construction kit (sg_k_hangar, ship-only) - the save still carries the six props | SCENERY-SHIP-23 (AFB (23), 30 Nov): the save carries the whole town (Metlakatla, mk_*: 220 entries - the user's town switch on when saved; AFB (19) had it cut) - each the shipped town's entry by entry (normalised, every v2 area by the v1 entries it makes), so it is held back and ships as it stands; the town is not the ship's (TOWN_OFF)",
  "itemPatches": {
   "mn_s_mine": {
    "airtaxi": {
@@ -5878,5 +6215,9 @@
  "fieldPatchesWhyLadder": "SNOW-MUD LADDER (15-16 Nov; A0, SCENERYED row 15): w6 (Old Community Runway) and w8 (Hiking Strip, the showcase) follow the weather - look 'dirtwx', surface 20 (dirt / firm mud / soft mud off the soil's water, 07f GROUND_WX). The user: 'these 3 options, and maybe an auto setting ... let some evolve with the weather', 'I would be completely okay that you give the hiking strip and the old community strips these settings', 'Do the hiking strip as our showcase', and to A0 on w8 'c, mud when wet'; applied after the ship - a re-ship must apply it again; the save keeps its gravel / sand, byte for byte",
  "fieldPatchesWhyStrips": "DIRT-STRIP (L37a strip-names + chaos-on, 10 Nov; A0, SCENERYED row 15): the six unpaved strips w3-w8 carry the names the user gave them on the strip map (9 Nov) - w3 was Ridgeback Strip here - and w3/w8 the bumps the Pilot vetted (micro chaos 0.2 seed 3, 0.4 seed 13); the save keeps its own strip 9-13 names, byte for byte | BUMPINESS (the user 16 Nov ~23:00, red marks on the Jolene Airstrips table, a dot = 0.2 chaos): w1 0.6, w3 0.2, w5 0.4, w6 0.8, w7 0.4, w8 0.6, mn_strip 0.4, nv_strip 0.4, w4 0.2, tw_ski 0.2 (+ mt_strip 0.2 and 02/20 w2 0.4 outside the save: the record and B's part); HOME flat; seeds kept, new ones the strip's own | TOP PADS (the user 16 Nov: always reach the flat part, wider to turn and park): w4 Mountainside its stand on pad a30 past end 0 (the top, 24 m on) + a taxiOut; w3 a 40 x 40 m gravel turn pad w3_toppad past its top end (end 1, level with it; ship-only area), its stand stays at the village | AFB-0220-B3 (DIRT-STRIP integrating, A0 17 Nov): SKYLINE-RESORT's new tw_ski taxiOut (the resort's apron route) named here with its other tw_ski patches - the fixture carried it, the manifest did not",
  "fieldPatchesWhyAfb0220": "AFB-0220 (the user 13 Nov via A0: 02/20 \"an UNMAINTAINED, DEGRADED strip divided into several runways\"): w2 is the NARROW CENTRAL BAND where the old concrete still shows - 45 -> 15 m wide, its band 40 -> 1.5 m (the grass to its edge), its grade's falloff 60 -> 8 m (the old corridor's rough ground and its ponds come back beside it), the pavement at its worst (crackK 1, mossK 1, patchK 0.3, paintAge 1.2, wet 0.6, laneW 5); the rough lane xw_rough, the crash playground and the forest are ship-only xw_ entries (tools/jolene_parts/afb0220.py, spliced by tools/afb0220_splice.py) - applied after the ship: a re-ship must apply it again",
- "fieldPatchesWhySkyline": "SKYLINE-RESORT (the user 13 Nov: the altiport 'much too wide and much too long, probably 2 times for each'; 16 Nov: 'make it the limit for the cessna in terms of length ... 6 meters only of runway'): tw_ski 380 x 18 -> 280 x 6 m, the top end kept (tools/skyline_resort.py) - the user's AFB (19) save still carries the old strip; this patch brings it to the shipped one"
+ "fieldPatchesWhySkyline": "SKYLINE-RESORT (the user 13 Nov: the altiport 'much too wide and much too long, probably 2 times for each'; 16 Nov: 'make it the limit for the cessna in terms of length ... 6 meters only of runway'): tw_ski 380 x 18 -> 280 x 6 m, the top end kept (tools/skyline_resort.py) - the user's AFB (19) save still carries the old strip; this patch brings it to the shipped one",
+ "fieldPatchesWhyWs114": "WS-114 (the user 29 Nov 17:36 via A0: 02R/20L 'too dark/unnatural'; 17:50: 'plain bumpy gravel'): xw_rough, Jolene AFB 02R/20L, look 'gravel', surface 6 (GRAVEL) and the wet sheen off (pav.wet 0 over the record's 0.45); its bumps kept (micro chaos 0.55, seed 20). The part (tools/jolene_parts/afb0220.py) carries it; the AFB (23) save keeps the old 'mud' (11, pav.wet 0.7) - applied after the ship: a re-ship must apply it again",
+ "fieldPatchesInSave": "AFB (23) (30 Nov): the save carries every fieldPatch above but xw_rough's (213 fields: the save was made on the shipped record) - they stay: re-applied they change nothing, GATE MUDLADDER (w6 / w8) and GATE AFB0220 (w2) read them, and an older save re-shipped still needs them",
+ "fieldPatchesWhyHydro": "SCENERY-SHIP-23 (AFB (23), 30 Nov): the user moved the Bayside hydro powerhouse hy_s_bayside 350 m (-1135.9, -8315.4) -> (-958.82, -8614.85) and turned it (0.8476 -> 1.0821 rad); its tree clear hy_s_bayside_clear (30 m round it, GATE NAVAID 5) stayed behind in the save - it follows the powerhouse, the same circle moved by (177.08, -299.45); applied after the ship: a re-ship must apply it again",
+ "fieldPatchesWhyPaved": "SCENERY-SHIP-23 (AFB (23), 30 Nov): the editor gives every strip it draws the unpaved default bumps (micro chaos 0.4 - BUMPINESS, the user 16 Nov: 'dirt runways come with a default 2 as base bumpiness') and says a paved strip drops them (premises_ui.js); the save kept them on its two paved strips, w9 Cove Land (concrete) and w14 strip 23 (asphalt), and on the sea lane w10 Cove Sea (a lane composes none): micro null - flat, as HOME. The grass strips w11 / w12 / w13 keep the save's 0.4. Applied after the ship: a re-ship must apply it again"
 }

@@ -76,7 +76,13 @@ console.log('2. the runways');
     'the rough lane runs beside it, parallel, ' + gap.toFixed(2) + ' m between their boxes, on the ' + (lc[1] < 0 ? 'east' : 'west') + ' (v ' + lc[1].toFixed(2) + ')');
   const u0 = lc[0] - lane.len / 2, u1 = lc[0] + lane.len / 2;
   yes(lane.len >= 600 && u0 > 50 && u1 < w2.len - 50, 'the lane is ' + lane.len + ' m (u ' + u0.toFixed(0) + '-' + u1.toFixed(0) + '), inside the band\'s length, its ends clear of 13/31 and the turnaround');
-  yes(lane.micro && +lane.micro.chaos >= 0.4 && +lane.micro.chaos <= 0.7 && lane.surface === 11 && lane.look === 'mud', 'its bumps are on: micro chaos ' + (lane.micro && lane.micro.chaos) + ' (w8 0.4 vetted, a rough bush strip 0.8), firm mud (look ' + lane.look + ', surface ' + lane.surface + ' MUD_FIRM - the user: mud on the sides)');
+  // (RE-PINNED 30 Nov, WS-114 - the user 29 Nov 17:36 via A0: 02R/20L "too dark/unnatural"; 17:50: "plain bumpy gravel": the lane
+  //  GRAVEL, look 'gravel', surface 6, its wet sheen off - pav.wet 0 over the record's 0.45; firm mud since 13 Nov, the user's "mud
+  //  on the sides". Its bumps as they were. The manifest's fieldPatches.xw_rough carries it over the user's AFB (23) save)
+  yes(lane.micro && +lane.micro.chaos >= 0.4 && +lane.micro.chaos <= 0.7 && lane.surface === 6 && lane.look === 'gravel' && !!lane.pav && lane.pav.wet === 0,
+    'its bumps are on: micro chaos ' + (lane.micro && lane.micro.chaos) + ' (w8 0.4 vetted, a rough bush strip 0.8), plain bumpy gravel (look ' + lane.look + ', surface ' + lane.surface + ' GRAVEL, pav.wet ' + (lane.pav && lane.pav.wet) + ' - the user 29 Nov: "plain bumpy gravel")');
+  const fpx = (MAN.fieldPatches || {}).xw_rough || {};
+  yes(fpx.look === lane.look && fpx.surface === lane.surface && JSON.stringify(fpx.pav) === JSON.stringify(lane.pav), 'the manifest\'s fieldPatch is the fixture\'s lane (look, surface, pav) - a re-ship of the user\'s save keeps the gravel');
   // THE CLEAN CORE (the user 13 Nov ~19:00: "the CLEAN concrete part ... between 3 and 5 metres, so you can put the wheels"): the
   // core polygon's width across, every 5 m along the band, and the crumble over the rest of the old band
   // (the core and the crumble are SEGMENTS - xw_a_core<k>, xw_a_crumble<k>: polyGeometry draws a polygon's whole bounding box -
@@ -309,17 +315,17 @@ console.log('9. the cost (static: what the part draws; FRAMECOST measures the fr
 // carrying the ready; the user 16-17 Nov: "dare, don't decline" - the autopilot tries, never declines politely; on L40e's pilot the
 // C172 no longer rejects): the pilot's own circuit off xw_rough with the C172 TAKES OFF, flies the circuit and lands back on the lane,
 // stopped on it, no damage; flown off w2 onto it, it lands on the lane's centreline and stops, undamaged. tools/afb0220_ap_probe.js, the composed island, every bump (two children, ~3 min)
-console.log('10. the C172 on the mud lane (the pilot, the composed island)');
+console.log('10. the C172 on the rough lane (the pilot, the composed island; gravel since WS-114)');
 {
   const probe = args => cp.spawnSync(process.execPath, [path.join(T, 'afb0220_ap_probe.js')].concat(args), { encoding: 'utf8', maxBuffer: 64 << 20, timeout: 1200000 });
   const off = probe(['arch:c172', 'xw_rough']), on = probe(['arch:c172', 'w2', 'xw_rough']);
   const line = (r, k) => ((r.stdout || '').split('\n').find(l => l.indexOf(k) >= 0) || '').trim();
   const phOff = line(off, 'phases'), endOff = line(off, 'end:'), dmgOff = line(off, 'damage:');
   yes(/LIFTOFF/.test(phOff) && /STOPPED/.test(phOff) && /ON xw_rough/.test(endOff) && /none crashed, 0 members/.test(dmgOff),
-    'the C172 dares the mud lane: takes off, flies the circuit and stops back on it, undamaged (' + phOff.replace(/^.*phases /, '') + '; ' + endOff.replace(/^end: /, '') + '; ' + dmgOff.replace(/^damage: /, '') + ')', (off.stderr || '').slice(-200));
+    'the C172 dares the rough lane: takes off, flies the circuit and stops back on it, undamaged (' + phOff.replace(/^.*phases /, '') + '; ' + endOff.replace(/^end: /, '') + '; ' + dmgOff.replace(/^damage: /, '') + ')', (off.stderr || '').slice(-200));
   const phOn = line(on, 'phases'), td = line(on, 'touchdown:'), dmgOn = line(on, 'damage:'), vOn = line(on, 'verdict:');
   yes(/STOPPED/.test(phOn) && /ON xw_rough'S CENTRELINE/.test(vOn) && /none crashed, 0 members/.test(dmgOn),
-    'flown off w2 onto the mud lane, the C172 lands fine (' + td.replace(/^touchdown: /, '') + '; ' + dmgOn.replace(/^damage: /, '') + ')', (on.stderr || '').slice(-200));
+    'flown off w2 onto the rough lane, the C172 lands fine (' + td.replace(/^touchdown: /, '') + '; ' + dmgOn.replace(/^damage: /, '') + ')', (on.stderr || '').slice(-200));
 }
 
 console.log(n + ' checks, ' + bad + ' failed');

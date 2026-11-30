@@ -3944,100 +3944,100 @@
     "id": "hy_s_bayside_clear",
     "poly": [
      [
-      -1105.9,
-      -8315.4
+      -928.82,
+      -8614.85
      ],
      [
-      -1106.92,
-      -8307.64
+      -929.84,
+      -8607.09
      ],
      [
-      -1109.92,
-      -8300.4
+      -932.84,
+      -8599.85
      ],
      [
-      -1114.69,
-      -8294.19
+      -937.61,
+      -8593.64
      ],
      [
-      -1120.9,
-      -8289.42
+      -943.82,
+      -8588.87
      ],
      [
-      -1128.14,
-      -8286.42
+      -951.06,
+      -8585.87
      ],
      [
-      -1135.9,
-      -8285.4
+      -958.82,
+      -8584.85
      ],
      [
-      -1143.66,
-      -8286.42
+      -966.58,
+      -8585.87
      ],
      [
-      -1150.9,
-      -8289.42
+      -973.82,
+      -8588.87
      ],
      [
-      -1157.11,
-      -8294.19
+      -980.03,
+      -8593.64
      ],
      [
-      -1161.88,
-      -8300.4
+      -984.8,
+      -8599.85
      ],
      [
-      -1164.88,
-      -8307.64
+      -987.8,
+      -8607.09
      ],
      [
-      -1165.9,
-      -8315.4
+      -988.82,
+      -8614.85
      ],
      [
-      -1164.88,
-      -8323.16
+      -987.8,
+      -8622.61
      ],
      [
-      -1161.88,
-      -8330.4
+      -984.8,
+      -8629.85
      ],
      [
-      -1157.11,
-      -8336.61
+      -980.03,
+      -8636.06
      ],
      [
-      -1150.9,
-      -8341.38
+      -973.82,
+      -8640.83
      ],
      [
-      -1143.66,
-      -8344.38
+      -966.58,
+      -8643.83
      ],
      [
-      -1135.9,
-      -8345.4
+      -958.82,
+      -8644.85
      ],
      [
-      -1128.14,
-      -8344.38
+      -951.06,
+      -8643.83
      ],
      [
-      -1120.9,
-      -8341.38
+      -943.82,
+      -8640.83
      ],
      [
-      -1114.69,
-      -8336.61
+      -937.61,
+      -8636.06
      ],
      [
-      -1109.92,
-      -8330.4
+      -932.84,
+      -8629.85
      ],
      [
-      -1106.92,
-      -8323.16
+      -929.84,
+      -8622.61
      ]
     ],
     "what": [
@@ -10385,7 +10385,7 @@
      null,
      null,
      null,
-     null,
+     "j12",
      null,
      null,
      null,
@@ -15752,6 +15752,205 @@
       null
      ]
     }
+   },
+   {
+    "id": "r48",
+    "pts": [
+     [
+      4766.11,
+      -19948.79
+     ],
+     [
+      4604.47,
+      -19938.64
+     ],
+     [
+      4386.05,
+      -20008.37
+     ],
+     [
+      4025.81,
+      -20123.62
+     ],
+     [
+      3825.1,
+      -20397.14
+     ],
+     [
+      4040.25,
+      -20502.37
+     ],
+     [
+      4267.63,
+      -20421.37
+     ],
+     [
+      4742.49,
+      -20211.76
+     ]
+    ],
+    "w": 7,
+    "cls": "gravel",
+    "graded": true,
+    "falloff": 6,
+    "curve": "spline",
+    "clear": 2,
+    "bed": true,
+    "tan": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     [
+      157.86,
+      72.18
+     ],
+     null
+    ],
+    "poles": "off",
+    "rail": "off"
+   },
+   {
+    "id": "r49",
+    "pts": [
+     [
+      -5709.5,
+      -13190.69
+     ],
+     [
+      -5911.77,
+      -13199.21
+     ],
+     [
+      -6085.62,
+      -13138.8
+     ],
+     [
+      -6421.15,
+      -13173.09
+     ],
+     [
+      -6671.19,
+      -13270.11
+     ],
+     [
+      -6884.88,
+      -13208.65
+     ]
+    ],
+    "w": 6.4,
+    "cls": "paved",
+    "graded": true,
+    "falloff": 6,
+    "curve": "spline",
+    "clear": 2,
+    "bed": true,
+    "tan": [
+     [
+      -128.84,
+      33.23
+     ],
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "nodes": [
+     "j11",
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "id": "r50",
+    "pts": [
+     [
+      -5709.5,
+      -13190.69
+     ],
+     [
+      -4399.58,
+      -13531.88
+     ],
+     [
+      -4184.21,
+      -13552.97
+     ],
+     [
+      -4092.29,
+      -13569
+     ],
+     [
+      -3966.97,
+      -13589.76
+     ],
+     [
+      -3811.71,
+      -13614.73
+     ],
+     [
+      -3738.94,
+      -13674.68
+     ],
+     [
+      -3466.66,
+      -14018.04
+     ],
+     [
+      -3346.01,
+      -14284.71
+     ],
+     [
+      -3319.67,
+      -14362.71
+     ]
+    ],
+    "w": 7,
+    "cls": "paved",
+    "graded": true,
+    "falloff": 6,
+    "curve": "spline",
+    "clear": 2,
+    "bed": true,
+    "nodes": [
+     "j11",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "j12"
+    ],
+    "tan": [
+     [
+      564.77,
+      -144.94
+     ],
+     [
+      95.43,
+      -25.81
+     ],
+     [
+      35.36,
+      -9.15
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
    }
   ],
   "runways": [
@@ -15825,11 +16024,11 @@
     "hdg": 1.9908,
     "len": 1000.0,
     "wid": 18.0,
-    "surface": 11,
-    "look": "mud",
+    "surface": 6,
+    "look": "gravel",
     "band": 1.5,
     "pav": {
-     "wet": 0.7
+     "wet": 0
     },
     "crossfall": 0,
     "disp": [
@@ -17262,6 +17461,280 @@
     "micro": {
      "chaos": 0.2,
      "seed": 24
+    }
+   },
+   {
+    "id": "w9",
+    "name": "Cove Land",
+    "len": 526.8,
+    "wid": 15,
+    "surface": 5,
+    "look": "concrete",
+    "slope": 0,
+    "crossfall": 0,
+    "disp": [
+     0,
+     0
+    ],
+    "papi": [
+     true,
+     true
+    ],
+    "falloff": null,
+    "site": null,
+    "pattern": null,
+    "stand": null,
+    "taxiOut": null,
+    "taxiOut1": null,
+    "profile": null,
+    "approach": null,
+    "hangar": null,
+    "plots": null,
+    "circuit": null,
+    "band": null,
+    "pav": {
+     "paintAge": 1.04
+    },
+    "altiport": false,
+    "c": [
+     4517.72,
+     -20340.62
+    ],
+    "hdg": -2.7062,
+    "micro": null
+   },
+   {
+    "id": "w10",
+    "name": "Cove Sea",
+    "len": 2150,
+    "wid": 24,
+    "surface": 4,
+    "look": "none",
+    "slope": 0,
+    "crossfall": 0,
+    "disp": [
+     0,
+     0
+    ],
+    "papi": [
+     false,
+     false
+    ],
+    "falloff": null,
+    "site": null,
+    "pattern": null,
+    "stand": null,
+    "taxiOut": null,
+    "taxiOut1": null,
+    "profile": null,
+    "approach": null,
+    "hangar": null,
+    "plots": null,
+    "circuit": null,
+    "band": null,
+    "pav": null,
+    "c": [
+     6584.63,
+     -18675.03
+    ],
+    "hdg": -2.4286,
+    "micro": null
+   },
+   {
+    "id": "w11",
+    "name": "strip 20",
+    "len": 235.2,
+    "wid": 24,
+    "surface": 0,
+    "look": "grass",
+    "slope": 0,
+    "crossfall": 0,
+    "disp": [
+     0,
+     0
+    ],
+    "papi": [
+     true,
+     true
+    ],
+    "falloff": 15,
+    "site": null,
+    "pattern": null,
+    "stand": null,
+    "taxiOut": null,
+    "taxiOut1": null,
+    "profile": [
+     [
+      0,
+      -6.07
+     ],
+     [
+      0.225,
+      -5.12
+     ],
+     [
+      0.713,
+      3.33
+     ],
+     [
+      1,
+      5.78
+     ]
+    ],
+    "approach": null,
+    "hangar": null,
+    "plots": null,
+    "circuit": null,
+    "band": null,
+    "pav": null,
+    "altiport": false,
+    "c": [
+     194.45,
+     -15933.21
+    ],
+    "hdg": 1.4374,
+    "micro": {
+     "chaos": 0.4,
+     "seed": 439
+    }
+   },
+   {
+    "id": "w12",
+    "name": "The Ridge",
+    "len": 323.8,
+    "wid": 15,
+    "surface": 0,
+    "look": "grass",
+    "slope": 0,
+    "crossfall": 0,
+    "disp": [
+     0,
+     0
+    ],
+    "papi": [
+     true,
+     true
+    ],
+    "falloff": 25,
+    "site": null,
+    "pattern": null,
+    "stand": null,
+    "taxiOut": null,
+    "taxiOut1": null,
+    "profile": [
+     [
+      0,
+      -1.99
+     ],
+     [
+      0.295,
+      -1.29
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "approach": 0,
+    "hangar": null,
+    "plots": null,
+    "circuit": null,
+    "band": null,
+    "pav": null,
+    "altiport": false,
+    "c": [
+     -3867.77,
+     -15814.6
+    ],
+    "hdg": -1.5651,
+    "micro": {
+     "chaos": 0.4,
+     "seed": 440
+    }
+   },
+   {
+    "id": "w13",
+    "name": "Bear Hilltop",
+    "len": 344.2,
+    "wid": 24,
+    "surface": 21,
+    "look": "grasswx",
+    "slope": 0,
+    "crossfall": 0,
+    "disp": [
+     0,
+     0
+    ],
+    "papi": [
+     false,
+     false
+    ],
+    "falloff": 25,
+    "site": null,
+    "pattern": null,
+    "stand": null,
+    "taxiOut": null,
+    "taxiOut1": null,
+    "profile": null,
+    "approach": 0,
+    "hangar": null,
+    "plots": null,
+    "circuit": null,
+    "band": null,
+    "pav": null,
+    "altiport": false,
+    "c": [
+     3275.82,
+     -6174.99
+    ],
+    "hdg": -0.8095,
+    "micro": {
+     "chaos": 0.4,
+     "seed": 441
+    }
+   },
+   {
+    "id": "w14",
+    "name": "strip 23",
+    "len": 1628.9,
+    "wid": 24,
+    "surface": 5,
+    "look": "asphalt",
+    "slope": 0,
+    "crossfall": 0,
+    "disp": [
+     0,
+     0
+    ],
+    "papi": [
+     true,
+     true
+    ],
+    "falloff": null,
+    "site": null,
+    "pattern": null,
+    "stand": null,
+    "taxiOut": null,
+    "taxiOut1": null,
+    "profile": null,
+    "approach": null,
+    "hangar": null,
+    "plots": null,
+    "circuit": null,
+    "band": 6.5,
+    "pav": null,
+    "altiport": false,
+    "c": [
+     -4923.2,
+     -13413.3
+    ],
+    "hdg": -0.2543,
+    "micro": null,
+    "clear": {
+     "side": 10,
+     "beyond": 150,
+     "taper": 0,
+     "bushes": false
     }
    }
   ],
@@ -22247,9 +22720,9 @@
     "id": "hy_s_bayside",
     "name": "Island Power - Bayside hydro",
     "at": {
-     "x": -1135.9,
-     "z": -8315.4,
-     "yaw": 0.8476
+     "x": -958.82,
+     "z": -8614.85,
+     "yaw": 1.0821041362364843
     },
     "items": [
      {
@@ -22267,6 +22740,143 @@
       }
      }
     ]
+   },
+   {
+    "id": "s44",
+    "name": "hip cottage",
+    "at": {
+     "x": 4764.68,
+     "z": -19960.15,
+     "yaw": -1.6231562043547263
+    },
+    "items": [
+     {
+      "id": "i1",
+      "key": "house/town hall",
+      "x": 0,
+      "z": 0,
+      "yaw": 0,
+      "P": {
+       "plotGround": false
+      }
+     }
+    ],
+    "yard": null
+   },
+   {
+    "id": "s45",
+    "name": "saltbox cottage",
+    "at": {
+     "x": 4756.54,
+     "z": -19940.44,
+     "yaw": 3.141592653589793
+    },
+    "items": [
+     {
+      "id": "i1",
+      "key": "house/saltbox cottage",
+      "x": 0,
+      "z": 0,
+      "yaw": 0,
+      "P": {
+       "plotGround": false
+      }
+     }
+    ],
+    "yard": null
+   },
+   {
+    "id": "s46",
+    "name": "saltbox cottage",
+    "at": {
+     "x": 4772.24,
+     "z": -19943.86,
+     "yaw": -1.5882496193148399
+    },
+    "items": [
+     {
+      "id": "i1",
+      "key": "house/shore cabin",
+      "x": 0,
+      "z": 0,
+      "yaw": 0,
+      "P": {
+       "plotGround": false
+      }
+     }
+    ],
+    "yard": null
+   },
+   {
+    "id": "s48",
+    "name": "boat harbour floats",
+    "at": {
+     "x": 4820.97,
+     "z": -19936.81,
+     "yaw": 2.775073510670984
+    },
+    "items": [
+     {
+      "id": "i1",
+      "key": "marine/boat harbour floats",
+      "x": 0,
+      "z": 0,
+      "yaw": 0,
+      "P": {}
+     }
+    ],
+    "yard": null
+   },
+   {
+    "id": "s47",
+    "name": "lighthouse octagon",
+    "at": {
+     "x": -6883.94,
+     "z": -13189.94,
+     "yaw": 0
+    },
+    "items": [
+     {
+      "id": "i1",
+      "key": "house/lighthouse octagon",
+      "x": 0,
+      "z": 0,
+      "yaw": 0,
+      "P": {}
+     }
+    ],
+    "yard": null
+   },
+   {
+    "id": "s50",
+    "name": "club hangar",
+    "at": {
+     "x": -4192.55,
+     "z": -13504.73,
+     "yaw": 0
+    },
+    "items": [
+     {
+      "id": "i1",
+      "key": "hangar/club hangar",
+      "x": 0,
+      "z": 0,
+      "yaw": 0,
+      "P": {}
+     }
+    ],
+    "yard": null
+   },
+   {
+    "id": "s51",
+    "name": "club hangar",
+    "at": {
+     "x": -4891.75,
+     "z": -13507.21,
+     "yaw": 0
+    },
+    "items": [],
+    "yard": null
    }
   ],
   "links": [
@@ -26857,6 +27467,107 @@
     "z": -496.19,
     "yaw": -2.2864,
     "on": "flat"
+   },
+   {
+    "id": "o94",
+    "kind": "prop",
+    "key": "tent_frame",
+    "x": 3392.51,
+    "z": -6282.14,
+    "yaw": 2.6354471705114375,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o95",
+    "kind": "prop",
+    "key": "tent_small",
+    "x": 3388.89,
+    "z": -6278.54,
+    "yaw": 2.2165681500327987,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o96",
+    "kind": "prop",
+    "key": "tent_hiking",
+    "x": 3393.58,
+    "z": -6286.59,
+    "yaw": 1.0472,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o97",
+    "kind": "prop",
+    "key": "camp_table",
+    "x": 3387.47,
+    "z": -6281.77,
+    "yaw": 1.0472,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o98",
+    "kind": "prop",
+    "key": "camp_chair",
+    "x": 3388.68,
+    "z": -6282.05,
+    "yaw": 1.0472,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o99",
+    "kind": "prop",
+    "key": "camp_chair",
+    "x": 3387.19,
+    "z": -6280.63,
+    "yaw": 0.2618,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o100",
+    "kind": "prop",
+    "key": "camp_firepit",
+    "x": 3390.51,
+    "z": -6284.67,
+    "yaw": 0.2618,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o101",
+    "kind": "prop",
+    "key": "camp_lantern",
+    "x": 3388.9,
+    "z": -6284.23,
+    "yaw": 0.2618,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o102",
+    "kind": "prop",
+    "key": "picnic_table",
+    "x": 3376.39,
+    "z": -6294.46,
+    "yaw": 0.2618,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o103",
+    "kind": "animal",
+    "key": "bear",
+    "x": 3379.08,
+    "z": -6296.44,
+    "yaw": 0,
+    "n": 3,
+    "r": 60,
+    "dy": 0
    }
   ],
   "junctions": [
@@ -42195,6 +42906,78 @@
       "look": "gravel",
       "band": 2,
       "z": 0
+     }
+    }
+   },
+   {
+    "id": "a35",
+    "poly": [
+     [
+      214,
+      -15831.1
+     ],
+     [
+      204.8,
+      -15830.25
+     ],
+     [
+      177.4,
+      -15991.07
+     ],
+     [
+      163.84,
+      -16052.14
+     ],
+     [
+      171.35,
+      -16066.9
+     ],
+     [
+      181.53,
+      -16069.06
+     ],
+     [
+      199.15,
+      -16055.51
+     ],
+     [
+      193.8,
+      -15990.37
+     ]
+    ],
+    "props": {
+     "exclude": {
+      "what": [
+       "trees"
+      ]
+     }
+    }
+   },
+   {
+    "id": "a36",
+    "poly": [
+     [
+      -3887.84,
+      -15611.31
+     ],
+     [
+      -3876.36,
+      -15652.94
+     ],
+     [
+      -3862.61,
+      -15652.85
+     ],
+     [
+      -3848.09,
+      -15600.02
+     ]
+    ],
+    "props": {
+     "exclude": {
+      "what": [
+       "trees"
+      ]
      }
     }
    }
