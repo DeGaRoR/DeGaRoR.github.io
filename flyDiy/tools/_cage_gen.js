@@ -4655,6 +4655,20 @@ function cageInterior(m, S) {
                             cz += V[vi][2] / f.v.length; }
     return [cy, cz];
   };
+  // WS-084 (EDITOR-WINS 8): ONE RULE for what a lining may copy - any polygon (the knife leaves triangles and n-gons
+  // round every drawn window, and a lining that skips them stops in steps short of the opening) - and its normal:
+  // a quad's from its diagonals, exactly as every lining pass computed it (bit-identical), an n-gon's by Newell
+  const lineable = f => !!(f && f.v && f.v.length >= 3);
+  const polyN = p => {
+    if (p.length === 4) {
+      const u = [p[2][0]-p[0][0], p[2][1]-p[0][1], p[2][2]-p[0][2]], w = [p[3][0]-p[1][0], p[3][1]-p[1][1], p[3][2]-p[1][2]];
+      return [u[1]*w[2]-u[2]*w[1], u[2]*w[0]-u[0]*w[2], u[0]*w[1]-u[1]*w[0]];
+    }
+    const n = [0, 0, 0];
+    for (let k = 0; k < p.length; k++) { const q = p[k], r = p[(k + 1) % p.length];
+      n[0] += (q[1] - r[1]) * (q[2] + r[2]); n[1] += (q[2] - r[2]) * (q[0] + r[0]); n[2] += (q[0] - r[0]) * (q[1] + r[1]); }
+    return n;
+  };
   // panels are SINGLE sheets with their own vertices: materials render
   // double-sided, and a doubled sheet would put 4 faces on every interior
   // edge. Interior components may therefore carry open boundary edges —
@@ -5564,7 +5578,12 @@ function cageInterior(m, S) {
     // the posts; the structure (posts, beams, webs) stays as built.
     const selPan = [], selPil = [], selPanM = [];
     F.forEach((f, i) => {
-      if (f.v.length !== 4 || f.cutPart || f.paneEdge || (f.m === 'joint' || f.m === 'doorSeal') || f.capFace
+      // WS-084 (EDITOR-WINS 8, the user 30 Nov, the Cessna's back windows: "the coarse cut of the interior by the drawn
+      // windows remains ... Let's fix that once for good"): every SHEET lining takes the knife's triangles and n-gons
+      // (LINER-NGON gave them to the composite shell only, 17 Nov - the Virus got clean, the metal, wood and cloth
+      // linings still stopped at the last whole quad round a drawn window: a stepped hole with the skin's bare back in
+      // it). linerBack copies any polygon; the wooden posts (liner, a solid) stay on quads, as the composite's doublers
+      if (!lineable(f) || f.cutPart || f.paneEdge || (f.m === 'joint' || f.m === 'doorSeal') || f.capFace
           || f.m === 'boomTube')            // the rod lines nothing
         return;
       const [cy, cz] = cenOf(f);
@@ -5573,7 +5592,7 @@ function cageInterior(m, S) {
       if (PM.has(f.m)) {
         // wood gets thick posts; metal pillar frames are slim punched
         // webs built in the bands loop — the toele runs behind them
-        if (c === 'wood') { selPil.push(i); selPan.push(i); }
+        if (c === 'wood') { if (f.v.length === 4) selPil.push(i); selPan.push(i); }
         else selPanM.push(i);
         return;
       }
@@ -5596,7 +5615,7 @@ function cageInterior(m, S) {
     // keeps its seal and its view). Rides the exploded part.
     const selDoor = [], selDoorM = [];
     F.forEach((f, i) => {
-      if (!f.doorKey || f.v.length !== 4 || GLM.has(f.m)) return;
+      if (!f.doorKey || !lineable(f) || GLM.has(f.m)) return;   // (WS-084: a pane drawn on a door: its knife polygons too)
       const [cy, cz] = cenOf(f);
       const c = consAt(cy, cz);
       if (c === 'wood') selDoor.push(i);
@@ -7295,7 +7314,7 @@ function cageInterior(m, S) {
       const covered = new Set([...selPan, ...selPil, ...selDoor]);
       const selC = [];
       F.forEach((f, i) => {
-        if (f.v.length !== 4 || (f.m === 'joint' || f.m === 'doorSeal') || f.paneEdge || f.capFace) return;
+        if (!lineable(f) || (f.m === 'joint' || f.m === 'doorSeal') || f.paneEdge || f.capFace) return;   // (WS-084)
         if (GLM.has(f.m) || f.m === 'boomTube') return;
         const [cy, cz] = cenOf(f);
         const c = consAt(cy, cz);
@@ -8313,16 +8332,17 @@ function cageInterior(m, S) {
     // deep, starting on the shell's inner face (the composite's skin liner, skinT), in the headliner's material - the
     // roof's hoops and the pillars' heads inside it, its edge a padded step down to the wall trim. Absent / 0 = the
     // recoloured skin liner, as before
+    let ceilY = null;                                   // WS-125: the ceiling's lowest height (an aeroplane's padded roof)
     if (I.hdl && I.hdlD > 0) {
-      const GLH = new Set(['windshield', 'pilotWindow', 'pasengerWindow', 'drawnPane', 'skyWindows', 'joint', 'doorSeal']);
+      const GLH =new Set(['windshield', 'pilotWindow', 'pasengerWindow', 'drawnPane', 'skyWindows', 'joint', 'doorSeal']);
       const t0 = I.pillars ? (I.skinT > 0 ? I.skinT : (I.shellT || 0.035) * 0.35) : 0;
       const sel = [], hoop = [];
       F.forEach((f, i) => {
-        if (f.v.length !== 4 || GLH.has(f.m) || f.paneEdge || f.capFace || f.doorKey) return;
+        if (!lineable(f) || GLH.has(f.m) || f.paneEdge || f.capFace || f.doorKey) return;   // (WS-084: any polygon)
         const p = f.v.map(k => V[k]);
-        const u = [p[2][0]-p[0][0], p[2][1]-p[0][1], p[2][2]-p[0][2]], w = [p[3][0]-p[1][0], p[3][1]-p[1][1], p[3][2]-p[1][2]];
-        const nx = u[1]*w[2]-u[2]*w[1], ny = u[2]*w[0]-u[0]*w[2], nz = u[0]*w[1]-u[1]*w[0];
-        const cz = (p[0][2] + p[1][2] + p[2][2] + p[3][2]) / 4, cy = (p[0][1] + p[1][1] + p[2][1] + p[3][1]) / 4;
+        const [nx, ny, nz] = polyN(p);
+        const cz = p.length === 4 ? (p[0][2] + p[1][2] + p[2][2] + p[3][2]) / 4 : p.reduce((a, q) => a + q[2], 0) / p.length;
+        const cy = p.length === 4 ? (p[0][1] + p[1][1] + p[2][1] + p[3][1]) / 4 : p.reduce((a, q) => a + q[1], 0) / p.length;
         // the skin's outward normal points UP on the roof: the cabin sees it from below
         if (cz < zA || cz >= zNose0 || cy < S.bandY) return;
         if (ny / (Math.hypot(nx, ny, nz) || 1) >= 0.8) sel.push(i);
@@ -8339,7 +8359,19 @@ function cageInterior(m, S) {
       // of its crown
       // (VAN-TOW-2, 23 Nov: these three fixes are the van's - a car's thin shell, t0 0 - and kept to cars: on master's C172 they
       //  moved GATE KNIFE's pinned sheet; an aeroplane's liner is as master draws it)
+      // WS-125 (EDITOR-WINS 8, the user 30 Nov, the Cessna: "there is a black bar at the bottom of the back windows"):
+      // the same ledge on an aeroplane - the cabin side's shoulder under every side and back window (list:50: |x| 0.7,
+      // y 0.43-0.54 under glass whose sill is at 0.44-0.49) passed as ceiling and its padded slab hung under the sill.
+      // An aeroplane's roof dips to its windscreen (list:50's padded roof runs down to y 0.81 at the windscreen's
+      // corners), so not the van's 30 cm: the ceiling is above HALF the cabin's side, between the sill line (bandY)
+      // and the crown. A ledge dropped here keeps its skin's lining, in the wall trim's colour (below)
       const CAR = !!I.car;
+      const ceilMin = CAR ? null : (S.bandY + crown) / 2;
+      ceilY = ceilMin;
+      if (!CAR) for (let j = sel.length - 1; j >= 0; j--) {
+        const cy = F[sel[j]].v.reduce((a, k) => a + V[k][1], 0) / F[sel[j]].v.length;
+        if (cy < ceilMin) sel.splice(j, 1);
+      }
       if (CAR) for (let j = sel.length - 1; j >= 0; j--) {
         const cy = F[sel[j]].v.reduce((a, k) => a + V[k][1], 0) / F[sel[j]].v.length;
         if (cy < crown - 0.3 / (S.FS || 1)) sel.splice(j, 1);
@@ -8349,7 +8381,7 @@ function cageInterior(m, S) {
         if (cy > crown - 0.12) { sel.push(i); continue; }
         // (13 Nov, the user: "there are protruding things at the back"): the rear corner's pillar faces (within 15 cm
         // of the cabin's aft end) fold round the door frame; inset 5 cm they came out through the skin - left bare
-        const czF = F[i].v.reduce((a, k) => a + V[k][2], 0) / 4;
+        const czF = F[i].v.reduce((a, k) => a + V[k][2], 0) / F[i].v.length;   // (WS-084: an n-gon hoop face too)
         if (CAR && czF < zA + 0.15 / (S.FS || 1)) continue;
         pil.push(i);
       }
@@ -8370,16 +8402,17 @@ function cageInterior(m, S) {
       }
     }
     for (const f of add) {
-      if (!f.lin || !LINM.has(f.m) || f.v.length !== 4) continue;
+      if (!f.lin || !LINM.has(f.m) || !lineable(f)) continue;        // (WS-084: the knife's polygons take their colour)
       const p = f.v.map(i => V[i]);
-      const u = [p[2][0]-p[0][0], p[2][1]-p[0][1], p[2][2]-p[0][2]];
-      const w = [p[3][0]-p[1][0], p[3][1]-p[1][1], p[3][2]-p[1][2]];
-      const nx = u[1]*w[2]-u[2]*w[1], ny = u[2]*w[0]-u[0]*w[2], nz = u[0]*w[1]-u[1]*w[0];
+      const [nx, ny, nz] = polyN(p);
       // (LINER-BACK: a back face keeps the skin's winding - its normal is the skin's outward one; the cabin sees -n)
       const ly = (f.back ? -ny : ny) / (Math.hypot(nx, ny, nz) || 1);
-      const cy = (p[0][1] + p[1][1] + p[2][1] + p[3][1]) / 4, cz = (p[0][2] + p[1][2] + p[2][2] + p[3][2]) / 4;
+      const cy = p.length === 4 ? (p[0][1] + p[1][1] + p[2][1] + p[3][1]) / 4 : p.reduce((a, q) => a + q[1], 0) / p.length;
+      const cz = p.length === 4 ? (p[0][2] + p[1][2] + p[2][2] + p[3][2]) / 4 : p.reduce((a, q) => a + q[2], 0) / p.length;
       if (cz < zA || cz >= zNose0) continue;
-      if (I.hdl && ly <= -0.8) f.m = 'headliner';
+      // (WS-125: a shoulder under the glass is wall, not ceiling - the slab's own rule above)
+      if (I.hdl && ly <= -0.8 && ceilY != null && cy < ceilY) { if (I.wall) f.m = 'cabWall'; }
+      else if (I.hdl && ly <= -0.8) f.m = 'headliner';
       else if (I.wall && cy >= S.bandY && ly < 0.5) f.m = 'cabWall';
     }
   }
