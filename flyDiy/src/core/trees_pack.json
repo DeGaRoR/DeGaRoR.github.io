@@ -9396,7 +9396,7 @@
     "sat": 1,
     "light": 1,
     "bark": 1,
-    "alpha": 0.85
+    "alpha": 0.75
    },
    "maps": [
     "media/tex/flowers/alp_greyred_round.b9f50dc3.png",
@@ -9447,7 +9447,7 @@
     "sat": 1,
     "light": 1,
     "bark": 1,
-    "alpha": 0.85
+    "alpha": 0.75
    },
    "maps": [
     "media/tex/flowers/alp_vaccinium.7337f8d5.png"
@@ -9482,10 +9482,10 @@
     "size": 1.3,
     "shape": "carpet",
     "aspects": [
-     0.91,
-     1.61
+     0.942,
+     1.684
     ],
-    "aspect": 1.26,
+    "aspect": 1.313,
     "density": 0.01,
     "patch": 6,
     "patchShare": 0.4,
@@ -9501,11 +9501,11 @@
     "sat": 1,
     "light": 1,
     "bark": 1,
-    "alpha": 0.85
+    "alpha": 0.75
    },
    "maps": [
-    "media/tex/flowers/alp_elliottia_tall.7765e604.png",
-    "media/tex/flowers/alp_elliottia_low.32a6d1d6.png"
+    "media/tex/flowers/alp_elliottia_tall.42059fd5.png",
+    "media/tex/flowers/alp_elliottia_low.45e23e4d.png"
    ],
    "bin": null,
    "bytes": 0,
@@ -9554,7 +9554,7 @@
     "sat": 1,
     "light": 1,
     "bark": 1,
-    "alpha": 0.85
+    "alpha": 0.75
    },
    "maps": [
     "media/tex/flowers/alp_cassiope.5fae9be0.png"

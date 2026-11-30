@@ -24,6 +24,7 @@
 //     roll, the landing), every land runway's stand and way out, against every collidable tree's cylinder (the
 //     solver's: 0.7 s + 0.12) and the WIDEST parked footprint's half-span; the climb-out and the approach over each
 //     end against a 5 % surface from the threshold - margins printed
+//   10 (WS-117, 30 Nov) no bush inside a strip's own outline (len/2 x wid/2 + 1 m) whatever its clearance (world.bushAeroBlocked)
 // FULL (--all, or run by hand; ~12 min):
 //   7 the fill, per variant, in the page harness (tools/_page_node.js, dev.html's scripts, Jolene, rolled out):
 //     nearest visible tree per side (the map's forest rule / the biome's open ground), none on paving, every one
@@ -344,6 +345,19 @@ if (FULL) {
   check(bW && bW.treeClear && Ww.treeAeroBlocked(r.c[0] + E[0] * (r.len / 2 + 400) - E[1] * (r.wid / 2 + 250), r.c[1] + E[1] * (r.len / 2 + 400) + E[0] * (r.wid / 2 + 250)) &&
     !Ww.treeAeroBlocked(r.c[0] - E[1] * (r.wid / 2 + 250), r.c[1] + E[0] * (r.wid / 2 + 250)), '9 the taper: 400 m past the end the clearance reaches 260 m, beside the strip 200 m');
 }
+// 10 WS-117 A STRIP'S OWN OUTLINE KEEPS THE BUSHES OUT (the user 30 Nov, a mountain strip: the red bushes stood inside the white
+// outline, on the shoulders by the track): world.bushAeroBlocked (the cover ring's tall-vegetation test) is true within len/2 along
+// and wid/2 + 1 m across every land strip whatever its clearance says, and false just outside unless another strip's outline or a
+// clearance with `bushes` speaks there - sampled per strip at the shoulder, the far end, just past the side and just past the end
+{ const inRect = (q, x, z) => { const E = [Math.cos(q.hdg), Math.sin(q.hdg)], dx = x - q.c[0], dz = z - q.c[1], u = Math.abs(dx * E[0] + dz * E[1]), v = Math.abs(-dx * E[1] + dz * E[0]);
+    const c = q.clear || {}; return (u < q.len / 2 && v < q.wid / 2 + 1) || (!!c.bushes && u < q.len / 2 + (+c.beyond || 0) && v < q.wid / 2 + (+c.side || 0) + (c.taper && u > q.len / 2 ? c.taper * (u - q.len / 2) : 0)); };
+  const want = (x, z) => land.some(q => inRect(q, x, z)), bad = []; let n = 0, nIn = 0;
+  for (const q of land) { const E = [Math.cos(q.hdg), Math.sin(q.hdg)], at = (u, v) => [q.c[0] + E[0] * u - E[1] * v, q.c[1] + E[1] * u + E[0] * v];
+    for (const [u, v, inside] of [[0, q.wid / 2 - 0.3, 1], [0, -(q.wid / 2 + 0.5), 1], [q.len / 2 - 2, 0, 1], [0, q.wid / 2 + 3, 0], [0, -(q.wid / 2 + 3), 0], [q.len / 2 + 6, 0, 0]]) {
+      const p = at(u, v), got = !!W0.bushAeroBlocked(p[0], p[1]), w = want(p[0], p[1]); n++; if (inside) nIn += got ? 1 : 0;
+      if (got !== w || (inside && !got)) bad.push(q.id + ' (' + u.toFixed(0) + ', ' + v.toFixed(1) + ') ' + got); } }
+  check(!bad.length && nIn === land.length * 3, "10 WS-117 no bush inside a strip's own outline (len/2 x wid/2 + 1 m), whatever its clearance; outside it the clearances as authored",
+    n + ' points on ' + land.length + ' strips, ' + nIn + ' inside blocked' + (bad.length ? '; wrong: ' + bad.slice(0, 5).join('; ') : '')); }
 
 // THE TABLE
 console.log('\n  metres past the paved edge, inside the runway\'s length: the MAP\'s nearest TREE cell (canopy >= 2.5 m);');

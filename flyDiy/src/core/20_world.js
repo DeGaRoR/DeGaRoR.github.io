@@ -510,7 +510,7 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
   function premisesDrop() {
     for (let i = aerodromes.length - 1; i >= 0; i--) if (aerodromes[i].premises) aerodromes.splice(i, 1);
     PM = null; PMrec = null;
-    aeroTreeBox = null;   // G1091: the aerodromes change with the premises
+    aeroTreeBox = null; aeroBushRect = null;   // G1091: the aerodromes change with the premises
     if (typeof terrainClear === 'function') terrainClear();   // the ground moved (G407: the height memo)
   }
   function premisesArgs(rec0, extra) {
@@ -829,8 +829,15 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
     return !!(PM && PM.treePaveAt && PM.treePaveAt(x, z));
   }
   // the tall vegetation (the cover ring's shrubs) a strip's own clearance keeps out when it says `bushes`
+  // and, whatever the clearance says, a strip's OWN outline (WS-117, the user 30 Nov: the red bushes stood inside a mountain strip's
+  // outline, on the shoulders by the track): no bush within len/2 along and wid/2 + 1 m across (a bush's half reach) - every land
+  // strip with a heading and a width, the sea lanes and the analytic meadows aside
+  var aeroBushRect = null;   // (`var`: premisesDrop clears it and runs before this line)
+  const bushRects = () => aeroBushRect || (aeroBushRect = aerodromes.filter(a => typeof a.hdg === 'number' && a.wid > 0 && a.len > 0 && a.kind !== 'meadow' && a.kind !== 'water' && a.surface !== SURFACE.WATER)
+    .map(a => ({ x: a.x, z: a.z, cx: CORE_MATH.cos(a.hdg), sz: CORE_MATH.sin(a.hdg), rl: a.len / 2, rw: a.wid / 2 + 1 })));
   function bushAeroBlocked(x, z) {
     for (const e of aeroBoxes()) if (e.bushes && inAeroBox(e, x, z)) return true;
+    for (const e of bushRects()) { const dx = x - e.x, dz = z - e.z; if (Math.abs(dx * e.cx + dz * e.sz) < e.rl && Math.abs(-dx * e.sz + dz * e.cx) < e.rw) return true; }
     return false;
   }
 

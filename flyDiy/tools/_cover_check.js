@@ -579,5 +579,186 @@ function alpRing(height, off) {
   if (lo && hi && off) ok(hi.n > 2.5 * lo.n && off.n < 1.2 * lo.n && hi.sets > 0 && hi.cyl > hi.n * 0.5 && hi.after === 0 && off.sets === 0 && hi.alp === true && off.alp === false,
     '14 THE ALPINE ROCKS: above the band the rocks multiply (and the flat keeps more), each landed cell’s big rocks are ONE hit set dropped with the cell; ?alprocks=0 neither',
     'rocks low ' + lo.n + ' / high ' + hi.n + ' / high off ' + off.n + '; hit sets ' + hi.sets + ' (' + hi.cyl + ' cylinders), after replant ' + hi.after + ', off ' + off.sets); }
+// 15 WS-117 (the user 29 Nov: the ferns, the lake borders and the new bushes "do not respond well to terraforming of the runways"
+// and "do not get effectively excluded from polygons with vegetation exclusion"): ctx.vegOut(x, z) - the 'no trees' polygons, the
+// renderer's premTreeEx - keeps the bushes (the edge band's and the rows'), the shaped bushes' cards and the fern (reed_marsh) out,
+// asked after the draws: the grass and the flowers stand where they stood, in it and out of it, and everything outside it is the
+// same. Then the ground moves (a terraform) and the cells over it replant: every root on the new ground (within 5 cm)
+function exclRing() {
+  const B = boot(), { THREE, ctx } = B;
+  B.load(path.join('src', 'viewer', 'trees.js'));
+  ctx.document = { createElementNS: () => ({ style: {}, addEventListener() {}, removeEventListener() {}, setAttribute() {} }) };   // the flower's picture: an <img> that never loads
+  const t = new THREE.Texture(); t.image = { width: 4, height: 4 };
+  const cols = [{ name: 'raspberry', kind: 'shrub', place: { hMin: 0.6, hMax: 1.4 } }, { name: 'flower_fireweed', kind: 'cover', maps: ['fireweed.png'], place: { size: 1.2 } },
+    { name: 'grass_tuft', kind: 'cover', place: { density: 0.3, size: 0.3 } }, { name: 'reed_marsh', kind: 'cover', place: { density: 0.08, size: 0.6 } }];
+  const H = { raspberry: 1, flower_fireweed: 1.2, grass_tuft: 0.4, reed_marsh: 0.6 }, built = new Map();
+  const treeList = () => cols.map(c => ({ key: c.name + '_m', col: c, sub: { bb: [-0.5, 0, -0.5, 0.5, H[c.name], 0.5], h: H[c.name] } }));
+  const treeBuild = (T, key) => { if (built.has(key)) return built.get(key); const n = key.replace(/_m$/, ''), g = new THREE.BoxGeometry(1, H[n], 1); g.translate(0, H[n] / 2, 0);
+    const b = { parts: [{ geo: g, mat: new THREE.MeshStandardMaterial({ map: t }) }] }; built.set(key, b); return b; };
+  ctx.TREE_PACK = { collections: cols };
+  const K = { edgeShrubIn: 0.5, edgeShrubOut: 3, edgeWeedOut: 6, edgeShrubDens: 0.2, edgeWeedDens: 0.25 };
+  const mix = { species: { grass_tuft: { density: 0.3 }, reed_marsh: { density: 0.08 } }, forest: { cover: 1, reach: 220 } };
+  const BIO = { mixAt: () => 'mix', mixOf: () => mix, knobs: () => K, edgeOn: true, edgeReachAt: () => 10, edgeReachMax: () => 15 };
+  const st = { out: false, h: 0 };
+  const world = { terrainH: () => st.h, waterH: () => -10, island: null };
+  const camera = new THREE.PerspectiveCamera(60, 16 / 9, 0.5, 5000); camera.position.set(40, 3, 0); camera.lookAt(80, 0, 0); camera.updateMatrixWorld();
+  B.load(path.join('src', 'viewer', 'cover_ring.js'));
+  const inPoly = (x, z) => Math.abs(z) < 20;   // the 'no trees' polygon: a 40 m band across the forest's edge
+  const CR = ctx.COVER_RING.make(THREE, { scene: new THREE.Scene(), world, camera, treeBuild, treeList, LEAF: ctx.TREE_LEAF, BIO, GF: null,
+    biomeAt: () => 'mix', codeAt: () => 1, okAt: () => true, edgeD: (x, z) => x - 60, vegOut: (x, z) => st.out && inPoly(x, z) });
+  CR.set({ batch: false, budgetMs: 1e9, blockBudget: 1e9, grow: 0 });
+  const take = () => { for (let i = 0; i < 4; i++) CR.update(); const w = CR.who(), o = []; for (let i = 0; i < w.length; i += 4) o.push({ n: w[i], x: w[i + 1], y: w[i + 2], z: w[i + 3] }); return o; };
+  CR.who(true); const A = take();
+  st.out = true; CR.replant(); const Bp = take();
+  st.h = 1.5; const nBox = CR.replantBox(-40, -40, 120, 40); const C = take();
+  return { A, B: Bp, C, nBox, inPoly };
+}
+{ let r = null;
+  try { r = exclRing(); } catch (e) { ok(false, '15 the exclusion ring plants', (e && e.message || String(e)).slice(0, 200)); }
+  if (r) {
+    const OUT = ['raspberry', 'reed_marsh'], KEEP = ['grass_tuft', 'flower_fireweed'];
+    const cnt = (L, f) => { const o = {}; for (const p of L) if (f(p)) o[p.n] = (o[p.n] || 0) + 1; return o; };
+    const sig = (L, f) => L.filter(f).map(p => p.n + ':' + p.x.toFixed(2) + ',' + p.z.toFixed(2)).sort().join('|');
+    const inA = cnt(r.A, p => r.inPoly(p.x, p.z)), inB = cnt(r.B, p => r.inPoly(p.x, p.z));
+    const had = OUT.every(n => (inA[n] || 0) > 3) && KEEP.every(n => (inA[n] || 0) > 3);
+    const gone = OUT.every(n => !inB[n]);
+    const kept = KEEP.every(n => sig(r.A, p => p.n === n) === sig(r.B, p => p.n === n));
+    const outside = sig(r.A, p => !r.inPoly(p.x, p.z)) === sig(r.B, p => !r.inPoly(p.x, p.z));
+    ok(had && gone && kept && outside,
+      '15a WS-117 A \'NO TREES\' POLYGON keeps the bushes and the fern out (the edge band\'s and the rows\'), the grass and the flowers stand where they stood, outside it nothing moves',
+      'in it before ' + JSON.stringify(inA) + ', with it ' + JSON.stringify(inB) + '; grass and flowers the same ' + kept + ', outside the same ' + outside);
+    const inBox = p => p.x >= -40 && p.x <= 120 && p.z >= -40 && p.z <= 40, CB = r.C.filter(inBox);   // (the cells over the box replant; the ring's others stand where they stood)
+    const dy = CB.reduce((m, p) => Math.max(m, Math.abs(p.y - 1.5)), 0);
+    ok(r.nBox > 0 && CB.length > 50 && dy < 0.05 && !OUT.some(n => r.C.some(p => p.n === n && r.inPoly(p.x, p.z))),
+      '15b WS-117 THE GROUND MOVED (a terraform, 1.5 m up): the cells over it replant on it - every root within 5 cm of the new ground, the polygon still kept',
+      r.nBox + ' cells replanted, ' + CB.length + ' plants over the box, the worst root ' + dy.toFixed(3) + ' m off');
+  } }
+// 16 WS-118 THE CUT TEST (the user 30 Nov, the red bushes at the Fishing Village Strip: "a lot of harsh cuts into the red bushes ... like
+// the original texture has been cut straight to be projected onto its sprite ... Only sprites with the full texture are allowed"):
+//   a. every shaped card (carpet, cluster, crown) draws its WHOLE picture - each card's u is 0 or 1 and its v runs 0 to 1, no crop;
+//   b. every shaped species' picture in the game's pack keeps its top, left and right edge clear at its own cut (tint.alpha): no
+//      opaque texel on its rectangle's edge, so no card shows a straight cut through the plant (the bottom is the root's, on the ground);
+//   c. the baked manifest the game reads (src/viewer/trees_pack.js) and the pack (src/core/trees_pack.json) agree on those pictures and cuts
+{ let geo = null;
+  try {
+    const Bt = boot(), { THREE, ctx } = Bt;
+    ctx.document = { createElementNS: () => ({ style: {}, addEventListener() {}, removeEventListener() {}, setAttribute() {} }) };
+    Bt.load(path.join('src', 'viewer', 'trees.js'));
+    const cols = ['carpet', 'cluster', 'crown'].map(s => ({ name: 'sh_' + s, kind: 'cover', maps: [s + '.png'], place: { shape: s, size: 1, density: 0.3, aspect: 1.2 }, tint: { alpha: 0.75 } }));
+    ctx.TREE_PACK = { collections: cols };
+    const mix = { species: Object.fromEntries(cols.map(c => [c.name, { density: 0.3 }])), forest: { cover: 1, reach: 220 } };
+    const camera = new THREE.PerspectiveCamera(60, 16 / 9, 0.5, 5000); camera.position.set(0, 3, 0); camera.lookAt(60, 0, 0); camera.updateMatrixWorld();
+    Bt.load(path.join('src', 'viewer', 'cover_ring.js'));
+    const CR = ctx.COVER_RING.make(THREE, { scene: new THREE.Scene(), world: { terrainH: () => 0, waterH: () => -10, island: null }, camera, treeBuild: () => null, treeList: () => [], LEAF: ctx.TREE_LEAF,
+      BIO: { mixAt: () => 'mix', mixOf: () => mix }, GF: null, biomeAt: () => 'mix', codeAt: () => 1, okAt: () => true });
+    CR.set({ batch: false, budgetMs: 1e9, blockBudget: 1e9, grow: 0 });
+    for (let i = 0; i < 4; i++) CR.update();
+    geo = new Map();
+    CR.root.traverse(m => { if (!m.isInstancedMesh || !m.material.map || geo.has(m.geometry)) return; const uv = m.geometry.attributes.uv; let uBad = 0, vLo = 1, vHi = 0;
+      for (let i = 0; i < uv.count; i++) { const u = uv.getX(i), v = uv.getY(i); if (u !== 0 && u !== 1) uBad++; vLo = Math.min(vLo, v); vHi = Math.max(vHi, v); }
+      // per card (cardInto: (rows + 1) x 2 vertices, u 0 then 1 on each row, v = 1 at its foot down to 0 at its top - flipY false):
+      // the card's v from its first row to its last (a whole picture: 1 -> 0)
+      // and the card's FOOT (its first row: the picture's bottom, the root's) at the ground - a foot in the air is a straight edge through the bush
+      const pos = m.geometry.attributes.position, cards = []; let i = 0, footUp = 0;
+      while (i < uv.count) { let j = i; while (j + 2 < uv.count && uv.getX(j + 2) === 0 && uv.getY(j + 2) < uv.getY(j)) j += 2; cards.push([1 - uv.getY(i), 1 - uv.getY(j)]);
+        footUp = Math.max(footUp, pos.getY(i), pos.getY(i + 1)); i = j + 2; }
+      geo.set(m.geometry, { name: m.material.map.image === undefined ? '?' : '', uBad, vLo, vHi, cards, footUp }); });
+  } catch (e) { ok(false, '16a the shaped cards plant', (e && e.message || String(e)).slice(0, 200)); }
+  if (geo) { const G = [...geo.values()], crop = G.reduce((s, g) => s + g.uBad + g.cards.filter(c => c[0] !== 0 || c[1] !== 1).length, 0), nCards = G.reduce((s, g) => s + g.cards.length, 0);
+    const foot = G.reduce((m, g) => Math.max(m, g.footUp), -1);
+    ok(G.length >= 3 && crop === 0 && foot <= 0, '16a WS-118 every shaped card (carpet, cluster, crown) draws its WHOLE picture: u 0 or 1, v 0 to 1 on every card - no crop; its foot (the picture bottom, the root) at or under the ground',
+      G.length + ' shapes, ' + nCards + ' cards, ' + crop + ' cropped, the highest foot ' + foot.toFixed(3) + ' m'); }
+  const fs = require('fs'), zlib = require('zlib'), ROOT = path.join(__dirname, '..');
+  const readPNG = buf => { let p = 8, w = 0, h = 0, ct = 0, bd = 0; const idat = [];
+    while (p < buf.length) { const len = buf.readUInt32BE(p), type = buf.toString('ascii', p + 4, p + 8);
+      if (type === 'IHDR') { w = buf.readUInt32BE(p + 8); h = buf.readUInt32BE(p + 12); bd = buf[p + 16]; ct = buf[p + 17]; } else if (type === 'IDAT') idat.push(buf.subarray(p + 8, p + 8 + len)); p += 12 + len; }
+    if (ct !== 6 || bd !== 8) return { w, h, ct, bd, data: null };
+    const raw = zlib.inflateSync(Buffer.concat(idat)), stride = w * 4, out = Buffer.alloc(w * h * 4);
+    for (let y = 0; y < h; y++) { const f = raw[y * (stride + 1)], src = y * (stride + 1) + 1, dst = y * stride;
+      for (let x = 0; x < stride; x++) { const a = x >= 4 ? out[dst + x - 4] : 0, b = y > 0 ? out[dst - stride + x] : 0, c = (x >= 4 && y > 0) ? out[dst - stride + x - 4] : 0; let v = raw[src + x];
+        if (f === 1) v += a; else if (f === 2) v += b; else if (f === 3) v += (a + b) >> 1; else if (f === 4) { const pp = a + b - c, pa = Math.abs(pp - a), pb = Math.abs(pp - b), pc = Math.abs(pp - c); v += (pa <= pb && pa <= pc) ? a : (pb <= pc ? b : c); }
+        out[dst + x] = v & 255; } }
+    return { w, h, ct, bd, data: out }; };
+  const PJ = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'core', 'trees_pack.json'), 'utf8'));
+  const SH = ['carpet', 'cluster', 'crown'], shaped = PJ.collections.filter(c => c.maps && c.maps.length && c.place && SH.includes(c.place.shape));
+  const bad = [], seen = []; let n = 0;
+  for (const c of shaped) { const cut = Math.round(255 * (c.tint && c.tint.alpha > 0 ? c.tint.alpha : 0.5));
+    for (const u of c.maps) { n++; const f = path.join(ROOT, u); if (!fs.existsSync(f)) { bad.push(u + ' missing'); continue; }
+      const I = readPNG(fs.readFileSync(f)); if (!I.data) { bad.push(u + ' not 8-bit RGBA'); continue; }
+      const A = (x, y) => I.data[(y * I.w + x) * 4 + 3]; let top = 0, left = 0, right = 0;
+      for (let x = 0; x < I.w; x++) if (A(x, 0) >= cut) top++;
+      for (let y = 0; y < I.h; y++) { if (A(0, y) >= cut) left++; if (A(I.w - 1, y) >= cut) right++; }
+      seen.push(u.split('/').pop().split('.')[0] + ' ' + I.w + 'x' + I.h);
+      if (top || left || right) bad.push(u.split('/').pop() + ' cut at ' + cut + ': top ' + top + ' left ' + left + ' right ' + right); } }
+  ok(n >= 6 && !bad.length, '16b WS-118 every shaped species\' picture keeps its top, left and right edge clear at its own cut - the whole plant on the card, no straight cut',
+    n + ' pictures (' + seen.join(', ') + ')' + (bad.length ? '; ' + bad.join('; ') : ''));
+  const JS = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'trees_pack.js'), 'utf8'), off = [];
+  for (const c of shaped) { const i = JS.indexOf('{"name":"' + c.name + '"'), row = i >= 0 ? JS.slice(i, JS.indexOf('\n', i)) : '';
+    if (!row) { off.push(c.name + ' not baked'); continue; }
+    for (const u of c.maps) if (row.indexOf(u.split('/').pop()) < 0) off.push(c.name + ' ' + u.split('/').pop());
+    if (c.tint && row.indexOf('"alpha":' + c.tint.alpha) < 0) off.push(c.name + ' alpha ' + c.tint.alpha); }
+  ok(shaped.length >= 4 && !off.length, '16c the baked manifest the game reads (trees_pack.js) and the pack agree on the shaped pictures and their cuts', shaped.length + ' species' + (off.length ? '; ' + off.join('; ') : '')); }
+// 16d WS-127 VOLUME NORMALS (the user 30 Nov: the red and yellow bushes "shade really odd and flat"): a shaped card's normal was its
+// own plane bent half way up - the bush one flat tone. With vol 1 (CARD_DEF.vol, or place.vol) each vertex's normal leans out of the
+// bush's dome: its sideways part follows the vertex's own side of the bush (the rim faces out, the top the sky); vol 0 (the default)
+// is today's normal - no lean out of the bush at all. Free: geometry normals, no texture, no new program
+{ let res = null;
+  try {
+    const Bt = boot(), { THREE, ctx } = Bt;
+    ctx.document = { createElementNS: () => ({ style: {}, addEventListener() {}, removeEventListener() {}, setAttribute() {} }) };
+    Bt.load(path.join('src', 'viewer', 'trees.js'));
+    const cols = ['carpet', 'crown'].map(s => ({ name: 'vn_' + s, kind: 'cover', maps: [s + '.png'], place: { shape: s, size: 1, density: 0.3, aspect: 1.2 }, tint: { alpha: 0.75 } }));
+    ctx.TREE_PACK = { collections: cols };
+    const mix = { species: Object.fromEntries(cols.map(c => [c.name, { density: 0.3 }])), forest: { cover: 1, reach: 220 } };
+    const camera = new THREE.PerspectiveCamera(60, 16 / 9, 0.5, 5000); camera.position.set(0, 3, 0); camera.lookAt(60, 0, 0); camera.updateMatrixWorld();
+    Bt.load(path.join('src', 'viewer', 'cover_ring.js'));
+    const CR = ctx.COVER_RING.make(THREE, { scene: new THREE.Scene(), world: { terrainH: () => 0, waterH: () => -10, island: null }, camera, treeBuild: () => null, treeList: () => [], LEAF: ctx.TREE_LEAF,
+      BIO: { mixAt: () => 'mix', mixOf: () => mix }, GF: null, biomeAt: () => 'mix', codeAt: () => 1, okAt: () => true });
+    CR.set({ batch: false, budgetMs: 1e9, blockBudget: 1e9, grow: 0 });
+    // per shape: the correlation of a vertex's side (x, z over the bush's reach) with its normal's sideways part, and the lowest up part
+    const read = () => { for (let i = 0; i < 4; i++) CR.update(); const out = {};
+      CR.root.traverse(m => { if (!m.isInstancedMesh || !m.material.map) return; const g = m.geometry, P = g.attributes.position, N = g.attributes.normal; let sxy = 0, sxx = 0, syy = 0, upLo = 1;
+        for (let i = 0; i < P.count; i++) { for (const [p, n] of [[P.getX(i), N.getX(i)], [P.getZ(i), N.getZ(i)]]) { sxy += p * n; sxx += p * p; syy += n * n; } upLo = Math.min(upLo, N.getY(i)); }
+        const k = m.material.map.image === undefined ? 'x' : String(out.__n = (out.__n || 0) + 1); out[k + ':' + P.count] = { corr: sxy / Math.sqrt(Math.max(1e-9, sxx * syy)), upLo }; });
+      delete out.__n; return Object.values(out); };
+    const v0 = read(), d0 = CR.cardDef(); CR.cardDef({ vol: 1 }); const v1 = read(); CR.cardDef({ vol: 0 }); const v0b = read();
+    // 16e: the shaped material's own compile hook on a stand-in shader (its three hooks chained: the fade's, the flowers' colour, the shape's)
+    let mat = null; CR.root.traverse(m => { if (!mat && m.isInstancedMesh && m.material.map) mat = m.material; });
+    const sh = { vertexShader: '#include <begin_vertex>\n#include <beginnormal_vertex>\n#include <project_vertex>\n', fragmentShader: '#include <map_fragment>\n#include <normal_fragment_maps>\n#include <lights_fragment_end>\n#include <dithering_fragment>\n', uniforms: {} };
+    try { mat.onBeforeCompile(sh, {}); } catch (e) { sh.err = e.message; }
+    res = { v0, v1, v0b, d0, sh, look: CR.cardLook ? CR.cardLook() : null, LEAF: ctx.TREE_LEAF };
+  } catch (e) { ok(false, '16d the volume normals plant', (e && e.message || String(e)).slice(0, 200)); }
+  if (res) { const lo = L => Math.min(...L.map(o => o.corr)), hi = L => Math.max(...L.map(o => Math.abs(o.corr))), up = L => Math.min(...L.map(o => o.upLo));
+    ok(res.d0.vol === 0 && res.v0.length >= 2 && res.v1.length >= 2 && hi(res.v0) < 0.35 && lo(res.v1) > 0.6 && up(res.v0) > 0.6 && JSON.stringify(res.v0b) === JSON.stringify(res.v0),
+      '16d WS-127 volume normals: vol 1 leans every shaped bush\'s normals out of its dome (side with side), vol 0 (the default) is today\'s - and back to it exactly',
+      'vol 0: |corr| at most ' + hi(res.v0).toFixed(2) + ', up at least ' + up(res.v0).toFixed(2) + '; vol 1: corr at least ' + lo(res.v1).toFixed(2) + '; back to 0 the same ' + (JSON.stringify(res.v0b) === JSON.stringify(res.v0))); }
+  if (res) { const F = res.sh.fragmentShader || '', U = res.sh.uniforms || {}, L = res.LEAF || {};
+    const leafIn = !!L.terms && F.indexOf(L.terms) >= 0 && U.uWrap === (L.uniforms || {}).uWrap && U.uSSS === (L.uniforms || {}).uSSS && !!U.uLeaf;
+    const specOff = /reflectedLight\.directSpecular \*= uCardSpec; reflectedLight\.indirectSpecular \*= uCardSpec;/.test(F) && U.uCardSpec && U.uCardSpec.value === 0;
+    ok(!res.sh.err && leafIn && specOff && res.look && res.look.leaf === 1 && res.look.spec === 0,
+      '16e WS-127 the shaped cards light as the old bushes (the leaves\' wrap and sun-through, the same TREE_LEAF dials) with NO specular, direct or the environment\'s (the user: "delete the specular")',
+      (res.sh.err ? 'hook threw ' + res.sh.err + '; ' : '') + 'leaf terms in ' + leafIn + ', specular x uCardSpec ' + specOff + ', look ' + JSON.stringify(res.look)); } }
+// 17 WS-064 THE ROOT'S FLOOR (the user 30 Nov ~11:05: "If it's too dark, then don't darken it anymore ... it could very well be the dead
+// grass ... there's a point it shouldn't cross"): the SHIPPED fragment line (TREE_LEAF.rootFloorFs) run on four tufts - its GLSL read
+// as JS (vec3 -> an array, *= on rgb -> a scale). A dead tuft already under the floor is not darkened; a green one darkened by its root
+// stops AT the floor; one the root leaves over the floor and one with no root are untouched; floor 0 is the old law (black returns)
+{ let r = null;
+  try {
+    const B = boot(), { ctx } = B; B.load(path.join('src', 'viewer', 'trees.js'));
+    const L = ctx.TREE_LEAF, fs = L && L.rootFloorFs;
+    if (!fs) throw new Error('no TREE_LEAF.rootFloorFs (the floor is not in this build)');
+    const js = fs.replace(/float /g, 'let ').replace(/vec3\(([^)]*)\)/g, '[$1]').replace(/diffuseColor\.rgb \*= ([^;]+);/g, 'diffuseColor.rgb = diffuseColor.rgb.map(v => v * ($1));');
+    const run = new Function('vRoot', 'uRootFloor', 'diffuseColor', 'clamp', 'dot', 'min', 'max', js + '; return diffuseColor.rgb;');
+    const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const lum = c => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    // a tuft: its own albedo (grey g, the root not yet in), the root's factor vR - the fragment sees g x vR (ROOT_FS ran first)
+    const tuft = (g, vR, F) => lum(run(vR, F, { rgb: [g * vR, g * vR, g * vR] }, clamp, dot, Math.min, Math.max));
+    const F = L.rootFloor.value;
+    r = { F, dead: tuft(0.03, 0.2, F), green: tuft(0.2, 0.1, F), over: tuft(0.2, 0.5, F), none: tuft(0.2, 1, F), deadOld: tuft(0.03, 0.2, 0) };
+  } catch (e) { ok(false, '17 the root\'s floor runs', (e && e.message || String(e)).slice(0, 200)); }
+  if (r) { const near = (a, b) => Math.abs(a - b) < 1e-6;
+    ok(r.F === 0.05 && near(r.dead, 0.03) && near(r.green, 0.05) && near(r.over, 0.1) && near(r.none, 0.2) && near(r.deadOld, 0.006),
+      '17 WS-064 THE ROOT\'S FLOOR: the root darkens a tuft down to the floor (' + r.F + ' albedo) and never under; a tuft already under it (the dead grass) is not darkened; the rest untouched; floor 0 = before',
+      'dead 0.03 at root 0.2 -> ' + r.dead.toFixed(4) + ' (floor 0: ' + r.deadOld.toFixed(4) + '), green 0.2 at 0.1 -> ' + r.green.toFixed(4) + ', at 0.5 -> ' + r.over.toFixed(4) + ', no root -> ' + r.none.toFixed(4)); } }
 console.log('GATE COVER: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);

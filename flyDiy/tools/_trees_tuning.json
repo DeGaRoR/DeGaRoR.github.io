@@ -2912,7 +2912,7 @@
    "vary": 0.06,
    "root": 0.9,
    "rootH": 0.9,
-   "alpha": 0.85,
+   "alpha": 0.75,
    "size": 1.9,
    "shape": "crown",
    "aspects": [
@@ -2950,7 +2950,7 @@
    "vary": 0.06,
    "root": 0.9,
    "rootH": 0.9,
-   "alpha": 0.85,
+   "alpha": 0.75,
    "size": 1.4,
    "shape": "carpet",
    "aspect": 1.455,
@@ -2983,14 +2983,14 @@
    "vary": 0.06,
    "root": 0.9,
    "rootH": 0.9,
-   "alpha": 0.85,
+   "alpha": 0.75,
    "size": 1.3,
    "shape": "carpet",
    "aspects": [
-    0.91,
-    1.61
+    0.942,
+    1.684
    ],
-   "aspect": 1.26,
+   "aspect": 1.313,
    "maps": [
     "../assets/vegetation/flowers/alp_elliottia_tall.png",
     "../assets/vegetation/flowers/alp_elliottia_low.png"
@@ -3021,7 +3021,7 @@
    "vary": 0.06,
    "root": 0.9,
    "rootH": 0.9,
-   "alpha": 0.85,
+   "alpha": 0.75,
    "size": 1.1,
    "shape": "carpet",
    "tilt": 70,

@@ -228,10 +228,13 @@ function reach() {
     for (const c of seen) { const m = B.mixAt(c); if (m) for (const sp of Object.keys(B.mixOf(m).species || {})) if (all.includes(sp) && !got.includes(sp)) miss.push(c + ':' + sp); }
     for (const c of TP.collections) if (['rock', 'debris', 'cliff'].includes(c.kind) && !got.includes(c.name)) miss.push(c.kind + ':' + c.name);
     if (!got.includes('grass_dry')) miss.push('grass_dry');
+    if (!got.includes('grass_plates')) miss.push('grass_plates (the lawn ring, GRASS-CARDS)');
     if (miss.length) fail.push('reach (' + nm + '): a reachable species is not reached: ' + miss.join(', '));
   }
   // the six the asset census found unplantable on the map's own biomes; the cut's expectation drops those its premises names
-  const six = ['ash', 'birch_autumn', 'grass_plates', 'grass_scan', 'maple', 'pine_lampi.glb'];
+  // (grass_plates left the census's six with GRASS-CARDS 3d66d2a4e, 16 Nov: the lawn ring's cards, reached on every map like grass_dry -
+  //  trees.js treeReachOf's `names`; pinned as reached above, re-pinned here 30 Nov, WS-117, on A0's ask: TREES was red on master ce878c683)
+  const six = ['ash', 'birch_autumn', 'grass_scan', 'maple', 'pine_lampi.glb'];
   const sixCut = six.filter(n => !(named.cut && named.cut.has(n)));
   const outCut = (out.cut || []).slice().sort();
   if (JSON.stringify(outCut) !== JSON.stringify(sixCut)) fail.push('reach: with Metlakatla cut the unreached should be exactly ' + sixCut.join(', ') + ' (the census six less what the premises names: ' + (six.filter(n => !sixCut.includes(n)).join(', ') || 'none') + ') - got ' + outCut.join(', '));
