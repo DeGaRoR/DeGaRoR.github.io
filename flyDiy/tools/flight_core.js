@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 77ba2f18aef264b3
+// body-sha256: c3c371f524bb255b
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -1396,7 +1396,10 @@ const TYRE_CN = { standard: 8, tundra: 4.5, slim: 10, tailwheel: 10, nosewheel: 
 //          cut a lightly loaded tail's cornering stiffness 5x (the inverted V's tip wheels ground-looped on the roll-out,
 //          132 deg) and even 0.06 tightened the Jodel's taxi turn by 21 % (GATE DMGTYRE); the arc's breakout needs no give
 //  E       the pawl's catch: it drops in within 0.12 rad of the arm (G3575's, kept)
-const TW_SCOTT = { arc: 0.61, vSlide: 0.15, Mf0: 2.8, Nref: 980, trailK: 0.35, defl: 0.06, tau: 0.25, E: 0.12 };
+//  wRl     WS-076: the rate (rad/s) the steering springs (or the lock pin's cam) bring a caught fork onto its arm once the
+//          pawl is in - the fork was where the castor left it, within E: no step in the line or the drawing (a CHOSEN
+//          rate, 0.12 rad in 30 ms; nothing published)
+const TW_SCOTT = { arc: 0.61, vSlide: 0.15, Mf0: 2.8, Nref: 980, trailK: 0.35, defl: 0.06, tau: 0.25, E: 0.12, wRl: 4 };
 // G3800: THE TAIL SKID's steel shoe, sliding mu by the SURFACE enum (GROUND_SURF's keys). A flat steel skid on a dry
 // lakebed averages 0.36 (NASA TM, Sefie 1979, after Dreher & Batterson TN D-999, metal skids on concrete, asphalt and
 // lakebed) - the grass row; steel on concrete 0.45 (casex's aircraft-materials table) - the paved rows; the loose and
@@ -17086,10 +17089,13 @@ function makeSim(def, world) {
     ? def.parts.lever.sides.map(q => ({ a: q.u, b: q.h, O: q.O, s: 0, sd: 0, F: 0, sMax: 0, fMax: 0 })) : null;
   // PC6-OLEO: THE TELESCOPIC TAIL STRUT (61_gen_frame parts.twOleo): the wheel TW rides the line of the cylinder's two
   // anchors (TOA top, TOB foot) - along it the oleo's law (62c gearOleoF on the designed O; s = Lx less the wheel's
-  // drop below the foot, + compressed), across it the piston's bearing (kLat, cLat), each reaction on the two anchors
-  // by the lever rule (the force's line through the wheel: momentum and moment kept). null on every other build
-  const TELE = (def.parts && def.parts.twOleo && def.parts.twOleo.O)
-    ? Object.assign({ s: 0, sd: 0, F: 0, sMax: 0, fMax: 0, bottomed: 0 }, def.parts.twOleo) : null;
+  // drop below the foot, + compressed), across it HELD ON THE LINE (WS-076, teleHold: the wheel only strokes along the
+  // cylinder - "none of the assembly moves any right left or fore aft", the user 29 Nov; it was a lateral bearing spring
+  // kLat / cLat), the reaction on the two anchors by the lever rule (momentum kept). A strut drawn with no stroke (the
+  // Chinook STOL's: 61_gen_frame's twOleo.rigid, no O) is held on its line and its length by a steel member: the hold
+  // alone. null on every other build
+  const TELE = (def.parts && def.parts.twOleo && (def.parts.twOleo.O || def.parts.twOleo.rigid))
+    ? Object.assign({ s: 0, sd: 0, F: 0, sMax: 0, fMax: 0, bottomed: 0, off: 0, offMax: 0 }, def.parts.twOleo) : null;
   // THE TUBE (G294): RIGID CLUSTERS, shape-matched every substep. A group of
   // nodes (a twin boom's) is pulled onto the best-fit rigid transform of
   // its rest shape — Müller's shape matching: the mass-weighted centre,
@@ -19915,7 +19921,8 @@ function makeSim(def, world) {
     if (TELE !== null) {
       const T = TELE, w3 = T.tw * 3, a3 = T.oa * 3, b3 = T.ob * 3;
       let ux = p[a3] - p[b3], uy = p[a3 + 1] - p[b3 + 1], uz = p[a3 + 2] - p[b3 + 2];
-      const Lu = hyp3(ux, uy, uz) || 1e-9, sS = T.O.sSt || 0;
+      const Lu = hyp3(ux, uy, uz) || 1e-9, sS = T.O ? T.O.sSt || 0 : 0;
+      T.off = 0; T.offMax = 0;
       p[w3] += ux / Lu * sS; p[w3 + 1] += uy / Lu * sS; p[w3 + 2] += uz / Lu * sS;
       T.s = sS; T.sd = 0; T.F = 0; T.sMax = sS; T.fMax = 0; T.bottomed = 0;
     }
@@ -20910,8 +20917,8 @@ function makeSim(def, world) {
     }
     return best;
   }
-  const TWL = TWM ? { m: TWM, k: 0, trail: 0, Mf: 0, E: TW_SCOTT.E,
-    st: [0, 0], ang: [0, 0], df: [0, 0], F: [0, 0], ff: [0, 0], fMax: [0, 0] } : null;
+  const TWL = TWM ? { m: TWM, k: 0, trail: 0, Mf: 0, N: 0, E: TW_SCOTT.E,
+    st: [0, 0], ang: [0, 0], df: [0, 0], F: [0, 0], ff: [0, 0], fMax: [0, 0], rl: [0, 0], on: [0, 0], ox: [0, 0] } : null;
   if (TWL) out.twState = [0, 0], out.twAng = [0, 0], out.twF = [0, 0], out.twFmax = TWL.fMax;
   // the law's sizes, from the static load (called by reset, once the masses are known)
   function twSize(Nst) {
@@ -20919,23 +20926,45 @@ function makeSim(def, world) {
     TWL.trail = TW_SCOTT.trailK * R0;
     TWL.k = TWL.trail * GROUND_DEF[2] * N / TW_SCOTT.defl;
     TWL.Mf = TW_SCOTT.Mf0 * N / TW_SCOTT.Nref;
+    TWL.N = N;                                                   // (WS-076: the castor's band at the static load)
     out.twGrip = GROUND_DEF[2] * N;                              // (read by tools/tw_probe.js)
   }
   function twReset() {
-    for (let q = 0; q < 2; q++) { TWL.st[q] = TWL.m === 2 ? 2 : TWL.m === 3 ? 3 : TWL.m === 4 ? 4 : 0; TWL.ang[q] = 0; TWL.df[q] = 0; TWL.F[q] = 0; TWL.ff[q] = 0; TWL.fMax[q] = 0; }
+    for (let q = 0; q < 2; q++) { TWL.st[q] = TWL.m === 2 ? 2 : TWL.m === 3 ? 3 : TWL.m === 4 ? 4 : 0; TWL.ang[q] = 0; TWL.df[q] = 0; TWL.F[q] = 0; TWL.ff[q] = 0; TWL.fMax[q] = 0; TWL.rl[q] = 0; TWL.ox[q] = 0; }
   }
   // the wheel's line this substep, as the angle off the body's line (the solver's steer convention: s = twSteer dr)
   function twLine(q, i3, hx, hz, s, Fn, cN, dt) {
     const S = TWL, vx = v[i3], vz = v[i3+2], V = hyp2(vx, vz);
-    let a = null;
+    S.on[q] = 1;
+    let a = null, fwd = false;
     if (V > 0.03) {
       a = Math.atan2(hx * vz - hz * vx, hx * vx + hz * vz);           // the track off the body's line
+      fwd = hx * vx + hz * vz > 0;
       if (a > Math.PI / 2) a -= Math.PI; else if (a < -Math.PI / 2) a += Math.PI;   // rolling back: the same line
     }
-    // the castoring fork: it follows its track but lags it by the kingpin's friction (Mf / (C_alpha trail))
+    // WS-076 (the user, 29 Nov: "only allowed rotating on its axis ... The wheel rotates around this cylinder"): THE SWIVEL
+    // IS A STATE. The castoring fork turns about the swivel's axis toward its track at a rolling castor's own rate,
+    // V sin(e) / trail (the contact trails the axis by `trail` and rolls without slipping sideways), outside the kingpin's
+    // friction band b = Mf / (C_alpha trail); at rest (no track) it stays where it is. It was an instant clamp onto the
+    // track +- b, and b grew as 1 / Fn LIVE: a light or bouncing tail froze the fork at any angle. Rolling forward faster
+    // than vSlide the band is the static load's (the swivel bearing's friction is the load through it): it trails.
     const castor = () => {
-      if (a !== null) { const b = S.Mf / Math.max(1e-6, cN * Fn * S.trail);
-        if (S.ang[q] < a - b) S.ang[q] = a - b; else if (S.ang[q] > a + b) S.ang[q] = a + b; }
+      if (a !== null) {
+        let b = S.Mf / Math.max(1e-6, cN * Fn * S.trail);
+        if (fwd && V > TW_SCOTT.vSlide) b = Math.min(b, S.Mf / Math.max(1e-6, cN * S.N * S.trail));
+        const g = S.ang[q], e = g < a - b ? a - b - g : g > a + b ? a + b - g : 0;
+        if (e !== 0) {
+          const r = V * dt / S.trail * Math.sin(Math.min(Math.abs(e), Math.PI / 2));
+          S.ang[q] = Math.abs(e) <= r ? g + e : g + (e > 0 ? r : -r);
+        }
+      }
+      return S.ang[q];
+    };
+    // WS-076: the pawl (the lock pin) in, the springs bring the fork from where the castor left it (within E) onto its
+    // arm at TW_SCOTT.wRl - the line and the drawn fork without a step; S.rl[q] 0 again once it is there
+    const relax = (to) => {
+      const e = to - S.ang[q], r = TW_SCOTT.wRl * dt;
+      if (Math.abs(e) <= r) { S.ang[q] = to; S.rl[q] = 0; } else S.ang[q] += e > 0 ? r : -r;
       return S.ang[q];
     };
     let st = S.st[q], line;
@@ -20944,6 +20973,8 @@ function makeSim(def, world) {
         // the fork on its springs: the arm's angle plus trail F / k, toward the track and never past it (the drawing's)
         let d = s;
         if (a !== null) { const sl = a - s, g = S.trail * Math.abs(S.F[q]) / S.k; d = s + (Math.abs(sl) > g ? Math.sign(sl) * g : sl); }
+        const rl = S.rl[q] !== 0;
+        if (rl) d = relax(d);                                           // (WS-076: a caught fork still settling)
         S.df[q] = d;
         // THE BREAKOUT: the tail DRAGGED past the pawl's arc - the contact sliding (faster than TW_SCOTT.vSlide) along a
         // track more than TW_SCOTT.arc off the body's line, held TW_SCOTT.tau (the lattice's jitter out): the tyre turns
@@ -20952,17 +20983,20 @@ function makeSim(def, world) {
         const sl = (a !== null && V > TW_SCOTT.vSlide) ? Math.abs(a) : Math.abs(s);
         S.ff[q] += (sl - S.ff[q]) * Math.min(1, dt / TW_SCOTT.tau);
         if (S.ff[q] > S.fMax[q]) S.fMax[q] = S.ff[q];
-        if (Fn > 0 && S.ff[q] > TW_ARC) { st = 1; S.ang[q] = a !== null ? a : d; S.ff[q] = 0; }
-        line = st === 0 ? s : S.ang[q];
+        // (WS-076: the fork breaks out WHERE IT WAS, d - it was the track a, past the arc by construction: a 30+ deg step)
+        if (Fn > 0 && S.ff[q] > TW_ARC) { st = 1; S.ang[q] = d; S.ff[q] = 0; S.rl[q] = 0; S.ox[q] = 0; }
+        line = st === 0 ? (rl ? d : s) : S.ang[q];
       } else {
         line = castor();
-        if (Math.abs(S.ang[q] - s) < S.E) { st = 0; S.df[q] = S.ang[q]; line = s; }
+        // (WS-076: the fork broke out at the arm, so the pawl catches it only once it has been out of E and comes back)
+        if (S.ox[q] === 0 && Math.abs(S.ang[q] - s) >= S.E) S.ox[q] = 1;
+        if (S.ox[q] !== 0 && Math.abs(S.ang[q] - s) < S.E) { st = 0; S.df[q] = S.ang[q]; line = S.ang[q]; S.rl[q] = 1; }
       }
     } else if (S.m === 2) {
       const lock = ctl.twLock == null ? 1 : ctl.twLock;
-      if (st === 2 && !lock) { st = 1; S.ang[q] = 0; }
-      if (st === 1) { line = castor(); if (lock && Math.abs(S.ang[q]) < S.E) { st = 2; S.ang[q] = 0; line = 0; } }
-      else line = 0;
+      if (st === 2 && !lock) { st = 1; S.rl[q] = 0; }                   // (WS-076: from where it is - 0 unless still settling)
+      if (st === 1) { line = castor(); if (lock && Math.abs(S.ang[q]) < S.E) { st = 2; S.rl[q] = 1; line = S.ang[q]; } }
+      else line = S.rl[q] !== 0 ? relax(0) : 0;
     } else line = 0;                                                    // 3 fixed (4, the skid, never rolls)
     S.st[q] = st;
     out.twState[q] = st; out.twAng[q] = st === 0 ? S.df[q] : line; out.twF[q] = S.ff[q] / TW_ARC;
@@ -21401,6 +21435,7 @@ function makeSim(def, world) {
   // PC6-OLEO: the telescope's pass - the strut's axis u up from the foot to the top anchor, the wheel's offset r from the
   // foot: its drop along -u (the stroke) and its offset across (the bearing)
   function telePass(dt) {
+    if (!TELE.O) return;                             // (a rigid strut: its member and the hold)
     const T = TELE, w3 = T.tw * 3, a3 = T.oa * 3, b3 = T.ob * 3;
     let ux = p[a3] - p[b3], uy = p[a3 + 1] - p[b3 + 1], uz = p[a3 + 2] - p[b3 + 2];
     const Lu = hyp3(ux, uy, uz) || 1e-9; ux /= Lu; uy /= Lu; uz /= Lu;
@@ -21408,23 +21443,44 @@ function makeSim(def, world) {
     const vx = v[w3] - v[b3], vy = v[w3 + 1] - v[b3 + 1], vz = v[w3 + 2] - v[b3 + 2], vu = vx * ux + vy * uy + vz * uz;
     const s = T.O.Lx + ru, sd = vu, mw = m[T.tw], mb = m[T.ob];
     const F = gearOleoF(T.O, s, sd, dt, mw * mb / (mw + mb));          // + pushes the wheel down the axis
-    // the bearing: the wheel's offset across the axis and its speed across it, pulled back to the line
-    const qx = rx - ru * ux, qy = ry - ru * uy, qz = rz - ru * uz, wx = vx - vu * ux, wy = vy - vu * uy, wz = vz - vu * uz;
-    const lx = -T.kLat * qx - T.cLat * wx, ly = -T.kLat * qy - T.cLat * wy, lz = -T.kLat * qz - T.cLat * wz;
-    const fx = -F * ux + lx, fy = -F * uy + ly, fz = -F * uz + lz;
-    f[w3] += fx; f[w3 + 1] += fy; f[w3 + 2] += fz;
-    // the reactions: the axial on the foot; the bearing's by the lever rule along the cylinder (tau: the wheel's place
-    // along TOB -> TOA, negative below the foot - a cantilever, the top anchor pulled the other way)
-    const tau = ru / Lu, kb = 1 - tau, ka = tau;
-    f[b3] += F * ux - kb * lx; f[b3 + 1] += F * uy - kb * ly; f[b3 + 2] += F * uz - kb * lz;
-    f[a3] += -ka * lx; f[a3 + 1] += -ka * ly; f[a3 + 2] += -ka * lz;
+    // (WS-076: across the axis nothing here - teleHold puts the wheel back on the line after the integration)
+    f[w3] -= F * ux; f[w3 + 1] -= F * uy; f[w3 + 2] -= F * uz;
+    f[b3] += F * ux; f[b3 + 1] += F * uy; f[b3 + 2] += F * uz;
     T.s = s; T.sd = sd; T.F = F;
     if (s > T.sMax) T.sMax = s;
     if (F > T.fMax) T.fMax = F;
   }
   // ...and its bottom stop, as the Wilga's: past S the wheel put back to S along the axis against the foot (mass-
   // weighted), its closing speed taken out - the load then goes into the cylinder's clamps
+  // WS-076: THE HOLD - the wheel on the cylinder's line, as a constraint after the integration (the bottom stop's way):
+  // its offset across the line, q, closed between the wheel and the line's point at the wheel's station (tau along
+  // TOB -> TOA, negative below the foot: a cantilever, the top anchor moved the other way) by their inverse masses -
+  // 1 / m_w against (1 - tau)^2 / m_b + tau^2 / m_a - so momentum is kept; the speed across likewise. Run twice: the
+  // anchors' move turns the line a little
+  function teleHold() {
+    const T = TELE, w3 = T.tw * 3, a3 = T.oa * 3, b3 = T.ob * 3, mw = m[T.tw], ma = m[T.oa], mb = m[T.ob];
+    for (let it = 0; it < 2; it++) {
+      let ux = p[a3] - p[b3], uy = p[a3 + 1] - p[b3 + 1], uz = p[a3 + 2] - p[b3 + 2];
+      const Lu = hyp3(ux, uy, uz) || 1e-9; ux /= Lu; uy /= Lu; uz /= Lu;
+      const rx = p[w3] - p[b3], ry = p[w3 + 1] - p[b3 + 1], rz = p[w3 + 2] - p[b3 + 2], ru = rx * ux + ry * uy + rz * uz;
+      const tau = ru / Lu, kb = 1 - tau, ka = tau, iw = 1 / mw, ic = kb * kb / mb + ka * ka / ma, sw = iw / (iw + ic), sc = 1 / (iw + ic);
+      const qx = rx - ru * ux, qy = ry - ru * uy, qz = rz - ru * uz;
+      if (it === 0) { const q = hyp3(qx, qy, qz); T.off = q; if (q > T.offMax) T.offMax = q; }
+      p[w3] -= qx * sw; p[w3 + 1] -= qy * sw; p[w3 + 2] -= qz * sw;
+      p[b3] += qx * sc * kb / mb; p[b3 + 1] += qy * sc * kb / mb; p[b3 + 2] += qz * sc * kb / mb;
+      p[a3] += qx * sc * ka / ma; p[a3 + 1] += qy * sc * ka / ma; p[a3 + 2] += qz * sc * ka / ma;
+      // the speed across the line: the wheel's against the line's point there ((1 - tau) v_b + tau v_a)
+      const cx = kb * v[b3] + ka * v[a3], cy = kb * v[b3 + 1] + ka * v[a3 + 1], cz = kb * v[b3 + 2] + ka * v[a3 + 2];
+      let wx = v[w3] - cx, wy = v[w3 + 1] - cy, wz = v[w3 + 2] - cz;
+      const wu = wx * ux + wy * uy + wz * uz; wx -= wu * ux; wy -= wu * uy; wz -= wu * uz;
+      v[w3] -= wx * sw; v[w3 + 1] -= wy * sw; v[w3 + 2] -= wz * sw;
+      v[b3] += wx * sc * kb / mb; v[b3 + 1] += wy * sc * kb / mb; v[b3 + 2] += wz * sc * kb / mb;
+      v[a3] += wx * sc * ka / ma; v[a3 + 1] += wy * sc * ka / ma; v[a3 + 2] += wz * sc * ka / ma;
+    }
+  }
   function teleStop() {
+    teleHold();                                      // (WS-076)
+    if (!TELE.O) return;
     const T = TELE, w3 = T.tw * 3, a3 = T.oa * 3, b3 = T.ob * 3;
     let ux = p[a3] - p[b3], uy = p[a3 + 1] - p[b3 + 1], uz = p[a3 + 2] - p[b3 + 2];
     const Lu = hyp3(ux, uy, uz) || 1e-9; ux /= Lu; uy /= Lu; uz /= Lu;
@@ -21495,6 +21551,12 @@ function makeSim(def, world) {
     }
     // ground: wheels roll, everything else scrapes. Terrain-aware.
     const gH = world ? world.terrainH : null;
+    // WS-076: the drawn fork of a tail wheel OFF the ground (twLine runs only on a contact) is its arm's, the springs'
+    // (a readout: out.twAng only - the drawing reads it in every state, app.js twDrawnAng)
+    if (TWL !== null) for (let q = 0; q < (TW2 >= 0 ? 2 : 1); q++) {
+      if (TWL.on[q] === 0 && TWL.st[q] === 0 && TWL.rl[q] === 0) out.twAng[q] = P_.twSteer * ctl.dr;
+      TWL.on[q] = 0;
+    }
     for (let i = 0; i < n; i++) {
       const i3 = i*3;
       let gy, tcE = 0, kE = -1;
@@ -22129,7 +22191,7 @@ function makeSim(def, world) {
            // (m/s), F (N), S (the stroke), sMax / fMax since the last oleoPeak(true) }
            oleo: () => (OLEO === null ? null : OLEO.map(Q => ({ s: Q.s, sd: Q.sd, F: Q.F, S: Q.O.S, sMax: Q.sMax, fMax: Q.fMax, bottomed: Q.bottomed || 0 }))),
            // PC6-OLEO: the telescopic tail strut's state (null without one): s, sd, F, S, sMax / fMax, bottomed
-           twOleo: () => (TELE === null ? null : { s: TELE.s, sd: TELE.sd, F: TELE.F, S: TELE.O.S, sSt: TELE.O.sSt, sMax: TELE.sMax, fMax: TELE.fMax, bottomed: TELE.bottomed }),
+           twOleo: () => (TELE === null ? null : { s: TELE.s, sd: TELE.sd, F: TELE.F, S: TELE.O ? TELE.O.S : 0, sSt: TELE.O ? TELE.O.sSt : 0, sMax: TELE.sMax, fMax: TELE.fMax, bottomed: TELE.bottomed, rigid: !TELE.O, off: TELE.off, offMax: TELE.offMax }),
            oleoPeak: clear => { if (OLEO !== null && clear) for (const Q of OLEO) { Q.sMax = Q.s; Q.fMax = Q.F; Q.bottomed = 0; } },
            gearPower: on => { if (GR !== null) GR.power = !!on; },
            gearEmergency: () => { if (GR !== null) { GR.emerg = true; ctl.gear = 1; } } };
@@ -45471,6 +45533,11 @@ function genQuadArea(P, a, b, c, d) {
 function genOleoUsable(TO) {
   return !!TO && +TO.S >= 0.02 && +TO.sSt > 0 && +TO.sSt < +TO.S;
 }
+// WS-076: an oleo drawn too short to stroke (S under 2 cm: the crosshead's stop over the tyre leaves none) flies as a
+// RIGID strut on the drawn line - its drop and its cylinder real numbers, the stroke not
+function genOleoRigid(TO) {
+  return !!TO && !genOleoUsable(TO) && +TO.hd > 0 && isFinite(+TO.hd) && (TO.Lc == null || isFinite(+TO.Lc));
+}
 function genLattice(S, gearX, track, kScale, gross, gauge) {
   const M = GEN_MATERIALS[S.material];
   const GG = gauge || null;
@@ -48896,7 +48963,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
       twId[sd] = W_;
     }
     TW = twId[-1]; TW2 = twId[1];
-  } else if (S.gear.twOleo && genOleoUsable(S.gear.twOleo) && !SKID && S.gear.twX != null && S.gear.twY != null) {
+  } else if (S.gear.twOleo && (genOleoUsable(S.gear.twOleo) || genOleoRigid(S.gear.twOleo)) && !SKID && S.gear.twX != null && S.gear.twY != null) {
     // PC6-OLEO (15 Nov, the user: "we really need to build the actual [suspension] piece to it. That's essential, that's
     // its reason to be"): THE PC-6's TAILWHEEL, A TELESCOPIC OLEO. The cylinder (TOA its top, TOB its foot: on the
     // strut's line through the wheel's RELAXED place - the drawing is the strut fully extended, in flight) clamped to
@@ -48906,7 +48973,11 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     // orifice (62c gearOleoDesignTele, designed on the final masses below), across it the piston's bearing. The member
     // TW-TOB is the piston drawn (no force: kMul ~0 - the stroke is the solver's; it keeps the wheel in the airframe's
     // part). twX / twY: the relaxed axle; the static stroke settles it onto the drawn three-point attitude's ground
-    const TO = S.gear.twOleo;
+    // WS-076: a strut drawn with NO stroke (the Chinook STOL's: its drop too short for the crosshead over the tyre - S 0)
+    // is a RIGID strut on the same line: the piston a steel member (the gear class's), no oleo; the solver holds the wheel
+    // on the line (30_solver teleHold) - not the sprung leaf the WS-092 fix fell back to, which let the drawn slider wander
+    // off its cylinder
+    const TO = S.gear.twOleo, rigidTO = !genOleoUsable(TO);
     twX = S.gear.twX; twY = S.gear.twY;
     TW = N(twX, twY, 0, 'TW', twRN);
     const rk = (TO.rake || 0) * D, u = [-CORE_MATH.sin(rk), CORE_MATH.cos(rk), 0];   // up the strut (x aft: it leans forward)
@@ -48924,7 +48995,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     for (const q of [TPB, TPT, last.BL, last.BR]) B(OB, q, 'gear', false, 'inner', undefined, KC);
     for (const q of [TPT, TPB, last.TL, last.TR]) B(OA, q, 'gear', false, 'inner', undefined, KC);
     B(OA, OB, 'gear', false, 'leg', undefined, KC);                      // the cylinder
-    B(TW, OB, 'gear', false, 'leg', undefined, { kMul: 1e-9 });          // the piston (its force: the telescope pass)
+    B(TW, OB, 'gear', false, 'leg', undefined, rigidTO ? KC : { kMul: 1e-9 });   // the piston (its force: the telescope pass; rigid: steel)
     let SH = -1;
     if (TO.stab) {
       // the node ahead and low (the drawing's: twice the V's reach ahead, 0.62 of the static drop down), its tubes to the
@@ -48939,7 +49010,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     pt(TW, twKgK * R.wheelTwKg(S.gear.twR) + mFairTw + (TO.kgSlider || 0));   // the wheel, its fork, piston and V
     pt(OB, 0.6 * (TO.kgCyl || 0)); pt(OA, 0.4 * (TO.kgCyl || 0));
     if (SH >= 0) pt(SH, TO.kgStab || 0);
-    TWOLEO = { tw: TW, oa: OA, ob: OB, sh: SH, hd, S: TO.S, sSt: TO.sSt, dPiston: TO.dPiston,
+    TWOLEO = { tw: TW, oa: OA, ob: OB, sh: SH, hd, S: TO.S, sSt: TO.sSt, dPiston: TO.dPiston, ...(rigidTO ? { rigid: 1 } : {}),
                // PC6-BILL: the parts as billed (the drawing's, and the wheel's row here), for the fiche and the gates
                bill: (Array.isArray(TO.bill) ? TO.bill.slice() : []).concat([{ part: 'wheel and tyre', at: 'slider',
                  kg: Math.round(twKgK * R.wheelTwKg(S.gear.twR) * 1000) / 1000, usd: 500 }]) };
@@ -50188,7 +50259,8 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
   // piston; the bearing across the axis at 15 x the strut's static stiffness (~7 mm of give under a side load of the
   // static's order - as stiff as the bottom stop, which sets the substep: 60 x cost 40 % more substeps), damped at a
   // third of critical on the wheel's mass
-  if (TWOLEO) {
+  if (TWOLEO && TWOLEO.rigid) parts.twOleo = TWOLEO;   // (WS-076: a rigid strut - no oleo to design)
+  else if (TWOLEO) {
     let Mx = 0, Mt = 0;
     for (const nd of nodes) { Mx += nd.m * nd.p[0]; Mt += nd.m; }
     const xc = Mx / Math.max(1e-9, Mt), xm = 0.5 * (P[GAL][0] + P[GAR][0]), xt = P[TWOLEO.tw][0];
@@ -52669,7 +52741,9 @@ function genParams(S, fr, strips) {
         cd: GEN_RULES.airbrake.cdPlate * S.wings[0].airbrake.h } } : {}),
     // (WILGA-GEAR: a trailing-link leg's struts are no members - each stands in here at its stiffest, bottomed on its
     // stops, so the step is one the integrator carries; its orifice is semi-implicit and asks no step - 62c gearOleoF)
-    // (PC6-OLEO: the telescopic tail strut likewise - its stop and its bearing as two members on the wheel and the foot)
+    // (PC6-OLEO: the telescopic tail strut likewise - its stop and its bearing as two members on the wheel and the foot;
+    // WS-076: the bearing flies as a hold now (30_solver teleHold) - its member KEPT in the rule, the PC-6's substeps as
+    // they were: dropping it is a perf question for its own A/B)
     ...genSubsteps(fr.nodes, (fr.parts && fr.parts.lever ? fr.beams.concat(fr.parts.lever.sides.map(q => ({ a: q.u, b: q.h, k: q.O.kS + q.O.kFull, c: 0, L: q.O.Lx }))) : fr.beams)
                     .concat(fr.parts && fr.parts.twOleo && fr.parts.twOleo.O ? [{ a: fr.parts.twOleo.tw, b: fr.parts.twOleo.ob, k: fr.parts.twOleo.O.kS + fr.parts.twOleo.O.kFull, c: 0, L: fr.parts.twOleo.hd },
                                                                               { a: fr.parts.twOleo.tw, b: fr.parts.twOleo.ob, k: fr.parts.twOleo.kLat, c: fr.parts.twOleo.cLat, L: fr.parts.twOleo.hd }] : []), fr.clusters),   // substeps (+ substepsTrue where the flight box is softened, G610; a float's rigid hull out of its network, G790)
