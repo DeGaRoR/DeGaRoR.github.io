@@ -320335,3 +320335,51 @@ carry the editor's numbers as names; xw_o_plough's removal to confirm; the hydro
 - PROOF (node, FRAMECOST --census cub, master's _winch_weather.js against this): stand draws.main 1414 -> 1175 (-239), cb.onBeforeRender 241 -> 2, frustum tests -239, GL calls 10619 -> 9432, uniform bytes 468864 -> 426372; taxi the same (-239 / 241 -> 2).
 - GATE WINCH: new row DRAWS (239 meshes -> 13, no callback, the same triangles, the precise world box and the fairlead unmoved, aLoc + aBox carried, the LOD's three levels by camera distance, a second apply a no-op, nothing per draw in the source); MODULE now reads the parts merged (`userData.wxMerged.meshes > 150`) beside the meshes left in the scene.
 - OWED: the close-up stills before/after on the GPU (A0 queues them after L40S's battery).
+
+## WS-076 TAILWHEEL-MODEL (A0-GEAR, 30 Nov 2026) - the castor is a swivel state; the PC-6 tail wheel held on its cylinder's axis; claude/ready/ws076-tailwheel-model
+The user (via A0, 29 Nov): "the PC6 type backwheel should only be allowed rotating on its axis, none of the assembly moves
+any right left or fore aft, only up down in the direction of the oleo. The wheel rotates around this cylinder. It's a
+simple setup, hopefully robust". Items b + c of A0's gear & taxi plan (D:/Dev/flydiy-notes/GEAR-TAXI-NOTES-2026-11-29.md);
+the autopilot's ground technique (a1-a7, 43_pilot / 39b_servos) is Pilot Coordinator's and is not touched here.
+- THE CASTOR (30_solver twLine): (1) the fork breaks out WHERE IT WAS (the spring-given fork d) - it was set to the track,
+  past the 35 deg arc by construction: a 30+ deg step in one substep (17 -> 52 deg in the HOME Chinook trace); (2) castoring,
+  the fork is a STATE turning toward its track at a rolling castor's rate V sin(e) / trail outside the kingpin's friction band,
+  still at rest; rolling forward faster than vSlide the band is the static load's (the bearing's friction is the load through
+  it) - the old band Mf / (cN Fn trail) grew as 1 / Fn LIVE and froze a light or bouncing tail's fork at any angle; (3) caught
+  (the pawl in, mode 1; the lock pin in, mode 2) the fork settles onto its arm / onto 0 at TW_SCOTT.wRl 4 rad/s (new key,
+  CHOSEN) instead of a step of up to E (7 deg); since the fork now breaks out AT the arm, the pawl catches it only once it
+  has been out of E (S.ox) - without that it re-engaged the next substep and nothing castored (caught by K9's A1 / I / K5).
+  The state-0 path and a never-unlocked lockable are the bytes they were.
+- THE PC-6 TAIL (30_solver teleHold, 61_gen_frame): the across-axis bearing SPRING (kLat / cLat) is gone - the wheel node is
+  put back on the cylinder's line TOB -> TOA after every integration (position and speed, the line's point at the wheel's
+  station by the lever rule, inverse-mass weighted: momentum kept), the oleo's gas and orifice along it as before. The
+  substep rule keeps the bearing's member (the PC-6's count unchanged; dropping it is a perf A/B of its own). A drawn oleo
+  too short to stroke (S < 2 cm: the Chinook STOL's hd 0.085 with R 0.135) flies as a RIGID strut on the same line
+  (genOleoRigid: the piston a steel member, the hold, no oleo) - WS-092's fallback flew it as the sprung leaf, which let the
+  drawn slider wander off its cylinder. sim.twOleo() reads rigid, off, offMax (the hold's correction).
+- THE DRAWING (app.js): twTravel - a PC-6 tail's slider, V bands and cable ears ride the wheel node's travel ALONG the axis
+  only (the across-axis rest is the airframe's flex, which the drawn cylinder does not show either); twDrawnAng - the slider,
+  the collar and the V turn by the solver's out.twAng in every state (the arm's twSteer x dr only without a flight). The
+  solver writes out.twAng = twSteer x dr for a steering fork OFF the ground (a readout: twLine runs on a contact only).
+  def.params IS the solver's P_ (one object): the drawing's twSteer is the flown 0.5; the card's twSteer is the garage pose.
+  Frame axis: TOA / TOB / TW on the drawn rake (8 deg = PC6_RAKE) through the axle - parallel to the drawn cylinder, aft of
+  it by the fork's trail (the swivel's trail is twLine's).
+- BIT-IDENTITY (base origin/master ce878c683 vs this, def + 300 settle steps + 300 pilot steps from the line-up, md5 of every
+  node's place and speed): cub, jodel, c172, dc3, stearman, the Chinook corrected - ALL IDENTICAL. The PC-6 (def identical,
+  flight moves: the hold) and the STOL Chinook (rigid strut) move by design. GATE TAILWHEEL K10 holds it in the battery: a
+  never-castoring roll (the Cub's; the DC-3 locked) is the same to the bit with the castor's own constants changed.
+- GATE TAILWHEEL K9: the PC-6 pivoted on the brake and released (tw_probe's new `axis` case, one substep at a time): it
+  breaks out and re-engages, the wheel within 1 mm of its line after every substep, out.twAng under 2 deg a substep, the rig's
+  twTravel / twDrawnAng in place.
+- GATES, base origin/master ce878c683 (its core, FLYDIY_STALE_OK) vs this branch, by check name, --jobs=1: NEW REDS 0.
+  TAILWHEEL: base 3 (K9 x2 - the new rows - and I down & out's 21 m/s landing), branch 1 (I down & out, master's own);
+  AIDS, QSPARITY, TAKEOFF, SKIS, REALBAND PASS both; DRAFTING, BUILT, COMMITHYGIENE PASS (branch); STOL 3 = 3 (master's
+  bit rows; the 'radial' card's 4 s flight joins its 'every card ... to the bit' list: it breaks out at 1.7 s on both cores -
+  a castoring flight, by design), POD 7 = 7, ENGCONFIG 23 = 23 (identical fingerprints: the validated cards' bytes kept),
+  DMGTYRE 8 = 8, TAXICLEAR 2 = 2 (11c C172 altiport), CANDIDATES 3 = 3. NOT RUN (time): ARCHETYPES, MUDFLY, SNOWFLY,
+  SKISARDENT (full tier: every taildragger's roll / the PC-6 on snow and skis - the train's battery).
+- Probes (tw_probe, the fixed core): the Cub pivot breaks out at 1.25 s, re-locks 4.5 s after the release, 7.9 deg drift;
+  the Lazair pivot 1.67 s / 2.5 s; the PC-6 axis 3 breakouts / 3 re-engages, 0 mm off its line (hold 0.06 mm), twAng 1.74 deg
+  worst a substep, stroke 191 mm; the STOL Chinook (the user's card, locked) rigid on its line, hold 0.02 mm, no crash.
+- Stills owed (A0, on the box): the PC-6 in a brake pivot and its release (slider, collar, V on one axis; the fork turning
+  with no jump at the breakout and the catch); the STOL Chinook's tail strut standing and taxiing (rigid on its cylinder).

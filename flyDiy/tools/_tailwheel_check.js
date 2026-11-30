@@ -49,6 +49,12 @@
 //    box), and the join's declared hinge line is the panel's own (the vertices it catches are the surface's: 'declared');
 //    G3801: in all four ways, and the drawn ruddervators' trailing edges swing to PORT on a nose-left pedal on both
 //    panels (the join's sgn2, by the hinge axis's own lean).
+// K9-K10 (WS-076, the user 29 Nov on the PC-6's tail wheel: "only allowed rotating on its axis ... only up down in the
+//    direction of the oleo"): K9 the PC-6 pivoted on the brake and released (tw_probe's axis case, one substep at a time):
+//    it breaks out and re-engages, its wheel node stays within 1 mm of the cylinder's line after every substep, the
+//    drawn fork's angle (out.twAng) never steps 2 deg in a substep (breakout and re-engage included), the viewer's rig
+//    rides the axial travel only and the solver's angle; K10 a roll that never castors (the Cub's; the DC-3's locked)
+//    is the same to the bit with the castor's own constants changed (TW_SCOTT.wRl, E): the castor's code is off its path.
 'use strict';
 const path = require('path'), { spawn } = require('child_process');
 const T = __dirname;
@@ -96,6 +102,10 @@ async function pool(jobs, n) {
     bvIn: ['--build', 'twiniv', '--cage', 'stIvDir=2', '--case', 'stand,pivot,circuit'],
     bvOut: ['--build', 'twiniv', '--cage', 'stIvDir=3', '--case', 'stand,pivot,circuit'],
     lazair: ['--build', 'lazair', '--case', 'stand,pivot,circuit'],                              // LAZAIR (K)
+    pc6Ax: ['--build', 'pc6', '--case', 'axis'],                                                 // WS-076 (K9)
+    cubR: ['--build', 'cub', '--case', 'roll'],                                                  // WS-076 (K10)
+    cubRw: ['--build', 'cub', '--scott', 'wRl=0.5,E=0.3', '--case', 'roll'],
+    dc3lkw: ['--build', 'dc3', '--scott', 'wRl=0.5', '--case', 'roll'],
   };
   const keys = Object.keys(JOBS);
   const res = await pool(keys.map(k => JOBS[k]), +(process.env.TW_JOBS || 4));
@@ -364,6 +374,27 @@ async function pool(jobs, n) {
     ok(/LIFTOFF/.test(c.phases || '') && /STOPPED/.test(c.phases || '') && !c.crashed && c.touchdowns && c.touchdowns.length
        && c.touchdowns[0].sink < 3 && c.rolloutHdgMaxDeg < 20,
        `K5 it takes off, flies HOME's circuit and lands (${c.touchdowns && c.touchdowns[0] ? c.touchdowns[0].sink : '-'} m/s), the roll-out ${c.rolloutHdgMaxDeg} deg (< 20)`); }
+
+  // WS-076 (the user, 29 Nov: the PC-6's tail wheel "only allowed rotating on its axis, none of the assembly moves any
+  // right left or fore aft, only up down in the direction of the oleo. The wheel rotates around this cylinder"; A0's plan:
+  // the fork breaks out WHERE IT IS, swivels at a castor's rate, settles onto the arm when caught - no jump)
+  console.log('K9-K10. THE SWIVEL ON ITS AXIS (WS-076)');
+  { const a = g('pc6Ax', 'axis');
+    ok(a.tele && a.casts >= 1 && a.relocks >= 1 && !a.crashed,
+       `K9 the PC-6 (its oleo tail) pivots on the brake and is released: broken out ${a.casts}x (${a.castAt} s), re-engaged ${a.relocks}x (${a.relockAt} s), ${a.turnedDeg} deg, ${a.substeps} substeps`);
+    ok(a.offAxisMaxMm != null && a.offAxisMaxMm < 1,
+       `K9 the wheel on its cylinder's line after every substep: ${a.offAxisMaxMm} mm off (< 1; the hold's worst correction ${a.holdMaxMm} mm), the stroke ${a.strokeMax} mm`);
+    ok(a.twStepMaxDeg != null && a.twStepMaxDeg < 2 && a.twFlipStepMaxDeg < 2,
+       `K9 the fork's angle (out.twAng) steps under 2 deg a substep: ${a.twStepMaxDeg} deg worst, ${a.twFlipStepMaxDeg} at the breakout and the re-engage`);
+    const app = require('fs').readFileSync(path.join(T, '..', 'src', 'viewer', 'app.js'), 'utf8');
+    const tr = (app.match(/twTravel\(model, (c|r)\.axis/g) || []).length, an = (app.match(/twDrawnAng\(tws, link\.dr\)/g) || []).length;
+    ok(tr === 3 && an === 2 && /function twTravel[\s\S]{0,200}d\[0\] = t \* axis\[0\]/.test(app),
+       `K9 the drawn rig coaxial: the slider, the V's bands and the cables' ears ride the travel along the axis only (${tr} of 3), the slider and the collar turn by the solver's fork (${an} of 2)`); }
+  { const c0 = g('cubR', 'roll'), c1 = g('cubRw', 'roll'), d0 = g('dc3lk', 'roll'), d1 = g('dc3lkw', 'roll');
+    ok(c0.md5 && c0.castAt == null && c0.md5 === c1.md5,
+       `K10 the Cub's take-off roll never castors (${c0.castAt == null ? 'no breakout' : 'castored at ' + c0.castAt + ' s'}): the castor's own constants (wRl, E) cannot touch it - ${c0.md5} = ${c1.md5}`);
+    ok(d0.md5 && d0.castAt == null && d0.md5 === d1.md5,
+       `K10 the DC-3's locked roll never castors: the lock's settling rate cannot touch it - ${d0.md5} = ${d1.md5}`); }
 
   console.log(`(${((Date.now() - t0) / 1000).toFixed(0)} s)`);
   console.log('GATE TAILWHEEL: ' + (fails.length ? 'FAIL (' + fails.length + ')' : 'PASS'));

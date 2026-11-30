@@ -38,6 +38,7 @@ FILES.twintd = FILES.twiniv = FILES.twin;
 // tip wheels as the tail wheel (the gear page's 'V tip wheels' row) - the Lazair's layout
 PRESET.lazair = { stCant: -25, stSpan: 0.7, stMount: 1, stX: 0, stY: 0, stZ: 0, finOn: 0, vtWheels: 1 };
 FILES.lazair = 'builds/chinook_2026-09-21_corrected.json';
+FILES.pc6 = 'builds/candidates/pc6_drafting_2026-11-11.json';   // (WS-076: the oleo tail wheel - the axis case)
 const BUILD = opt('build', 'cub'), FILE = FILES[BUILD] || BUILD;
 // raw:tb / raw:iv / raw:tbpush - the generator's own default as a twin boom (a tailwheel a boom), as the inverted V on
 // twin booms (its tip wheels), or as a twin-boom pusher on its tailwheels - no drawing, no join (the spec as the
@@ -156,7 +157,9 @@ function roll() {
     if (gV(sim) > 25 || sim.wheelsOnGround() === 0) { t25 = r2(t); break; }
   }
   const D = sim.damage ? sim.damage() : null;
-  return { case: 'roll', build: BUILD, twTrackMaxOfArc: sim.out.twFmax ? r2(Math.max(...sim.out.twFmax) / C.TW_SCOTT.arc) : null, tEnd: t25, Vend: r2(gV(sim)), hdgMaxDeg: r2(hMax * 180 / Math.PI), crossMaxM: r2(crMax), castAt, crashed: !!(D && D.crashed) };
+  return { case: 'roll', build: BUILD, twTrackMaxOfArc: sim.out.twFmax ? r2(Math.max(...sim.out.twFmax) / C.TW_SCOTT.arc) : null, tEnd: t25, Vend: r2(gV(sim)), hdgMaxDeg: r2(hMax * 180 / Math.PI), crossMaxM: r2(crMax), castAt, crashed: !!(D && D.crashed),
+           // (WS-076 K10: the end state's md5 - every node's place and speed, to the bit)
+           md5: require('crypto').createHash('md5').update(Buffer.from(sim.p.buffer)).update(Buffer.from(sim.v.buffer)).digest('hex').slice(0, 16) };
 }
 function stop() {
   const { sim } = ready(), V = +opt('V', 12), secs = +opt('secs', 30);
@@ -218,7 +221,63 @@ function stand() {
            contacts: sim.wheelContacts(), smaxPct: r2(sim.stats().smax * 100), mode: def.params.twMode || 1, tailType: def.spec.tail.type,
            iv: def.spec.tail.ivAngle != null ? def.spec.tail.ivAngle : null, vAngle: def.spec.tail.vAngle != null ? def.spec.tail.vAngle : null };
 }
-const CASES = { pivot, rudder, roll, stop, circuit, stand };
+// WS-076 (the user, 29 Nov, the PC-6's tail wheel: "only allowed rotating on its axis, none of the assembly moves any
+// right left or fore aft, only up down in the direction of the oleo"): THE AXIS CASE, stepped ONE SUBSTEP AT A TIME (the
+// frame's dt over the build's count, sub 1): the pivot's breakout (inside toe brake, full rudder, power), then the release
+// (the brakes, the pedals centred, a little power, the line held) and the re-lock - the drawn fork's angle (out.twAng)
+// step per substep, worst at the breakout and the re-engage (+-0.1 s of each flip) and over all; the wheel node's
+// distance off the cylinder's line TOB -> TOA after every substep (sim.p) and the hold's correction (twOleo().offMax)
+function axis() {
+  const { sim, def } = ready(), thr = +opt('thr', 0.5), N = Math.max(1, Math.round(def.params.substeps || 24));
+  const T = def.parts && def.parts.twOleo, P = sim.p;
+  const offOf = () => {
+    if (!T) return 0;
+    const a = T.oa * 3, b = T.ob * 3, w = T.tw * 3, ux = P[a] - P[b], uy = P[a + 1] - P[b + 1], uz = P[a + 2] - P[b + 2], L = Math.hypot(ux, uy, uz) || 1e-9;
+    const rx = P[w] - P[b], ry = P[w + 1] - P[b + 1], rz = P[w + 2] - P[b + 2], t = (rx * ux + ry * uy + rz * uz) / L;
+    return Math.hypot(rx - t * ux / L, ry - t * uy / L, rz - t * uz / L);
+  };
+  let pa = sim.out.twAng ? sim.out.twAng[0] : 0, ps = twState(sim) ? twState(sim)[0] : 0, k = 0;
+  let stepMax = 0, flipStepMax = 0, offMax = offOf(), flips = 0, casts = 0, relocks = 0, lastFlip = -1e9, castT = null, relockT = null;
+  const win = [];                                    // the steps since the last flip (0.1 s), the flip's window
+  // (the feet move as a pilot's do: the pedals slewed at 3 /s - a stepped pedal is the ARM's step, which the drawn fork
+  // follows by design; the measure is the castor's own jumps)
+  let drNow = sim.ctl.dr || 0;
+  const sub = (ctl) => {
+    const dS = 3 / (60 * N); drNow += Math.max(-dS, Math.min(dS, (ctl.dr || 0) - drNow));
+    Object.assign(sim.ctl, ctl, { dr: drNow });
+    sim.step(1 / (60 * N), 1); k++;
+    const a = sim.out.twAng ? sim.out.twAng[0] : 0, st = twState(sim) ? twState(sim)[0] : 0, d = Math.abs(a - pa);
+    if (d > stepMax) stepMax = d;
+    if (st !== ps) { flips++; lastFlip = k; if (st === 1) { casts++; if (castT == null) castT = r2(k / (60 * N)); } else if (ps === 1) { relocks++; if (relockT == null) relockT = r2(k / (60 * N)); }
+      for (const x of win) if (x > flipStepMax) flipStepMax = x; }
+    win.push(d); if (win.length > 6 * N) win.shift();
+    if (k - lastFlip <= 6 * N && d > flipStepMax) flipStepMax = d;
+    pa = a; ps = st;
+    const o = offOf(); if (o > offMax) offMax = o;
+  };
+  const h0 = hdgOf(sim); let turned = 0, hp = h0;
+  for (let f = 0; f < 60 * +opt('secs', 12); f++) {
+    for (let j = 0; j < N; j++) sub({ thr: f < 60 ? 0 : thr, brake: 0, brakeD: 1, dr: 1, de: -0.3, da: 0 });
+    const h = hdgOf(sim); turned += wrap(h - hp); hp = h;
+    if (Math.abs(turned) >= Math.PI && casts) break;
+  }
+  let hRel = null, hp2 = hdgOf(sim);
+  for (let f = 0; f < 60 * 12; f++) {
+    const h = hdgOf(sim), r = wrap(h - hp2) * 60, tR = f / 60; hp2 = h;
+    if (tR >= 2 && hRel == null) hRel = h;
+    const eh = hRel == null ? 0 : 2 * wrap(h - hRel) + 1.0 * r;
+    const bd = Math.max(-0.5, Math.min(0.5, eh)), drH = Math.max(-1, Math.min(1, 1.5 * eh));
+    const c = tR < 2 ? { thr: 0, brake: 1, brakeD: 0, dr: 0, de: -0.3 } : { thr: Math.max(0.15, Math.min(0.8, 0.35 + 0.4 * (1.5 - gV(sim)))), brake: 0, brakeD: bd, dr: drH, de: -0.3 };
+    for (let j = 0; j < N; j++) { sub(c); if (LOCK != null) sim.ctl.twLock = 1; }
+  }
+  const to = sim.twOleo ? sim.twOleo() : null, D = sim.damage ? sim.damage() : null;
+  return { case: 'axis', build: BUILD, tele: !!T, rigid: !!(T && T.rigid), substeps: N, turnedDeg: Math.round(turned * 180 / Math.PI),
+           casts, relocks, castAt: castT, relockAt: relockT, endState: twState(sim),
+           twStepMaxDeg: r2(stepMax * 180 / Math.PI * 100) / 100, twFlipStepMaxDeg: r2(flipStepMax * 180 / Math.PI * 100) / 100,
+           offAxisMaxMm: r2(offMax * 1000 * 100) / 100, holdMaxMm: to && to.offMax != null ? r2(to.offMax * 1000 * 100) / 100 : null,
+           strokeMax: to ? r2(to.sMax * 1000) : null, bottomed: to ? to.bottomed : null, crashed: !!(D && D.crashed), Vend: r2(gV(sim)) };
+}
+const CASES = { pivot, rudder, roll, stop, circuit, stand, axis };
 const out = [];
 for (const c of opt('case', 'pivot,rudder,roll').split(',')) { const r = CASES[c](); out.push(r); console.log(JSON.stringify(r)); }
 if (opt('json')) fs.writeFileSync(opt('json'), JSON.stringify(out, null, 1));

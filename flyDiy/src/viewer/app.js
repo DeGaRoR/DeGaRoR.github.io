@@ -5112,6 +5112,26 @@
     model.grp.matrix.premultiply(SINK_M.fromArray(groundSinkMatrix(SINK_V, cg[0], cg[1], cg[2], SINK_A)));
   }
   let PC6Q = null;                           // PC6-OLEO: the mechanism rig's scratch quaternions and vectors
+  // WS-076 (the user, 29 Nov: "none of the assembly moves any right left or fore aft, only up down in the direction of
+  // the oleo"): THE PC-6 TAILWHEEL'S TRAVEL is the wheel node's displacement ALONG the strut's axis only - the solver
+  // holds the wheel on that line (30_solver teleHold), so what is left across it is the airframe's own flex, which the
+  // drawn cylinder (on the airframe) does not show either: slider, bands and collar stay coaxial. Any other castor rides
+  // the node's whole travel (a leaf's give). d: the node's local displacement from rest (overwritten)
+  function twTravel(model, axis, d) {
+    if (!model.pc6Rigs || !axis) return d;
+    const t = d[0] * axis[0] + d[1] * axis[1] + d[2] * axis[2];
+    d[0] = t * axis[0]; d[1] = t * axis[1]; d[2] = t * axis[2];
+    return d;
+  }
+  // WS-076: THE FORK'S ANGLE AS THE SOLVER FLIES IT, in every state (30_solver twLine: out.twAng - the spring-given fork
+  // steering, the castor's own angle castoring, the lock settling and holding) - the drawing no longer switches between
+  // the arm (twSteer x dr) and the castor's track when the state flips (a 30+ deg jump at the breakout). No flight (the
+  // garage): the arm's. def.params IS the solver's P_ (one object), so twSteer here is the flown one
+  function twDrawnAng(tws, dr) {
+    const so = typeof sim !== 'undefined' && sim && sim.out;
+    if (so && so.twAng && so.twState) return so.twAng[0];
+    return tws * (dr || 0);
+  }
   // ROW 8 / 13 / 14 (PERF-LEAD 23 Nov: after the Cub's nose-down impact the frames ran at 5 a second for 13 s, the
   // recorder's 'scene' slot +115-142 ms each): THE BREAK PATH'S OWN CLOCK - the four damage calls of poseModel and two
   // steps inside brkCage, summed and their worst kept; a ring of the last 900 frames that did damage work (t, gen,
@@ -5804,9 +5824,10 @@
         const qx = r.pin[0] - c.pivot[0], qy = r.pin[1] - c.pivot[1], qz = r.pin[2] - c.pivot[2];
         // G357: the ear swings about the swivel in the true frame (conjRot)
         const Q9 = conjRot(c.axis || [0, -1, 0], a, M9b);
-        px = (Q9[0] * qx + Q9[1] * qy + Q9[2] * qz) - qx + L[0] - r0[0];
-        py = (Q9[3] * qx + Q9[4] * qy + Q9[5] * qz) - qy + L[1] - r0[1];
-        pz = (Q9[6] * qx + Q9[7] * qy + Q9[8] * qz) - qz + L[2] - r0[2];
+        const dT = twTravel(model, c.axis, [L[0] - r0[0], L[1] - r0[1], L[2] - r0[2]]);   // (WS-076: the ear rides the slider)
+        px = (Q9[0] * qx + Q9[1] * qy + Q9[2] * qz) - qx + dT[0];
+        py = (Q9[3] * qx + Q9[4] * qy + Q9[5] * qz) - qy + dT[1];
+        pz = (Q9[6] * qx + Q9[7] * qy + Q9[8] * qz) - qz + dT[2];
       }
       for (let i = 0; i < W.length; i++) {
         const u = 1 - W[i];
@@ -5854,10 +5875,8 @@
       if (c.obj.position && c.obj.position.set && c.obj.quaternion) {
         const L = nodeLocal(c.idx);
         if (!c.rest0) c.rest0 = L;          // fallback only — see nodeRest
-        c.obj.position.set(
-          c.pivot[0] + L[0] - c.rest0[0],
-          c.pivot[1] + L[1] - c.rest0[1],
-          c.pivot[2] + L[2] - c.rest0[2]);
+        const dT = twTravel(model, c.axis, [L[0] - c.rest0[0], L[1] - c.rest0[1], L[2] - c.rest0[2]]);   // (WS-076)
+        c.obj.position.set(c.pivot[0] + dT[0], c.pivot[1] + dT[1], c.pivot[2] + dT[2]);
         if (c.axis && c.obj.quaternion.setFromAxisAngle) {
           vY.set(c.axis[0], c.axis[1], c.axis[2]);
           // THE DRAWN CASTOR STEERS THE WAY THE SOLVER'S WHEEL ROLLS
@@ -5875,8 +5894,7 @@
           const up = c.axis[1] < 0 ? -1 : 1;
           // G3800 (TAILWHEELS): the fork as the solver has it (30_solver twLine: out.twState / twAng) - the rudder's
           // while it steers, its own track while it castors, straight when locked or fixed (a skid has no fork)
-          const so = typeof sim !== 'undefined' && sim && sim.out, tst = so && so.twState ? so.twState[0] : 0;
-          const sA = tst === 1 && so.twAng ? so.twAng[0] : (tst === 2 || tst === 3) ? 0 : tws * (link.dr || 0);
+          const sA = twDrawnAng(tws, link.dr);               // (WS-076: the solver's fork in every state)
           c.obj.quaternion.setFromAxisAngle(vY, -sA * up);
         }
         poseRigid(c.obj);                             // G357: in the true frame
@@ -5888,13 +5906,12 @@
     // drawing's own table (castorUnit, the scissor solved over the stroke) at the stroke the wheel node reads: its travel
     // up the strut's axis from the drawn, relaxed place. Every pin stays a pin at every stroke and every steering angle
     if (model.pc6Rigs) {
-      const so = typeof sim !== 'undefined' && sim && sim.out, tst = so && so.twState ? so.twState[0] : 0;
       const tws = (def && def.params && typeof def.params.twSteer === 'number') ? def.params.twSteer : 0.5;
-      const sA = tst === 1 && so.twAng ? so.twAng[0] : (tst === 2 || tst === 3) ? 0 : tws * (link.dr || 0);
+      const sA = twDrawnAng(tws, link.dr);                   // (WS-076: the slider's angle, the collar's and the V's: one)
       const Q = PC6Q || (PC6Q = { y: new THREE.Quaternion(), r: new THREE.Quaternion(), a: new THREE.Vector3(), b: new THREE.Vector3(), o: new THREE.Vector3() });
       for (const r of model.pc6Rigs) {
         if (!r.obj.position || !r.obj.quaternion) continue;
-        const L = nodeLocal(r.idx), d = [L[0] - r.rest0[0], L[1] - r.rest0[1], L[2] - r.rest0[2]];
+        const L = nodeLocal(r.idx), d = twTravel(model, r.axis, [L[0] - r.rest0[0], L[1] - r.rest0[1], L[2] - r.rest0[2]]);   // (WS-076: along the axis)
         const up = r.axis[1] < 0 ? -1 : 1;
         const comp = Math.max(0, (d[0] * r.axis[0] + d[1] * r.axis[1] + d[2] * r.axis[2]) * up);   // the travel up the strut (its axis points down)
         const tb = r.tab, n = tb.comp.length - 1, cM = tb.comp[n] || 1e-9, f = Math.min(n, Math.max(0, comp / cM * n));
