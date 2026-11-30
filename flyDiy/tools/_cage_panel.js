@@ -2066,10 +2066,12 @@ function build(parent, A, P, pilotX) {
     elec: { hasBus: R.hasBus, altA: R.altA },
     avionics: ['com', 'xpdr', 'nav', 'gps'].some(k => R.avionics[k] !== 'none'),   // G2801: the avionics bus's master
     energyKind: R.energyKind,                                 // G442.1: the key's kind (a pack's power key)
+    handProp: !!(R.elec && R.elec.starter === 'none'),         // WS-045: no starter fitted - no ignition key drawn
     // G2796: a switch only for a light that is FITTED
     extLights: lightsOn && +P.lightSw ? EXT_LIGHTS.filter(k => litFitted(P, k)) : [],
     intLights: lightsOn && +P.lightSw ? INT_LIGHTS.filter(k => litFitted(P, k)) : [],
-    flapSwitch: P && Math.round(+P.flapCtl || 0) === 1,      // G335
+    // G335; WS-030: no flaps fitted, no flap switch either (the crew layer's own test)
+    flapSwitch: P && Math.round(+P.flapCtl || 0) === 1 && (!window.CAGE_FLAPS_FITTED || window.CAGE_FLAPS_FITTED(P)),
     skiSwitch: P && Math.round(+P.gearSki || 0) === 3 && !+P.gearRetract && !+P.gearFloats,   // SKIS: the wheel-skis' selector
     swStyle: (SY.look && SY.look.sw) || 'toggle',             // G371
     // G2802 / G2803: the breaker row and the GPS unit, placed in what the dials and switches left free

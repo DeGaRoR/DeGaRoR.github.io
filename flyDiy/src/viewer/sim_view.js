@@ -184,6 +184,8 @@ function makeSimView(def, opts) {
   }
   const mismatch = R.n !== n || (R.defSig && R.defSig !== simViewDefSig(def));
   const p = new Float64Array(N3), m = new Float64Array(n);
+  // WS-068: a rod boom's attitude off its box (30_solver genAttFrame: core, loaded before the viewer); null: the old frame
+  const ATT = typeof genAttFrame === 'function' ? genAttFrame(def) : null;
   for (let i = 0; i < n; i++) { const q = def.nodes[i].p; p[i * 3] = q[0]; p[i * 3 + 1] = q[1]; p[i * 3 + 2] = q[2]; m[i] = def.nodes[i].m; }
   const fuelIdx = R.fuelIdx || [];
   const oP = S.HEAD, oV = R.withV ? S.HEAD + N3 : -1, oM = S.HEAD + N3 * (R.withV ? 2 : 1);
@@ -355,7 +357,8 @@ function makeSimView(def, opts) {
     cgVel() { return B ? cv.slice() : [0, 0, 0]; },
     axes() {
       const t1 = avgP(def.refs.noseFrame, [0, 0, 0]), t2 = avgP(def.refs.tailMid, [0, 0, 0]);
-      const xAft = norm3([t2[0] - t1[0], t2[1] - t1[1], t2[2] - t1[2]]);
+      // WS-068: a rod boom's frame turns with its box, as the solver's (30_solver genAttFrame); absent: the line below
+      const xAft = ATT ? genAttXAft(ATT, p, [0, 0, 0]) : norm3([t2[0] - t1[0], t2[1] - t1[1], t2[2] - t1[2]]);
       avgP(def.refs.upLo, t1); avgP(def.refs.upHi, t2);
       const yUp = norm3([t2[0] - t1[0], t2[1] - t1[1], t2[2] - t1[2]]);
       const zRt = norm3([yUp[1] * xAft[2] - yUp[2] * xAft[1], yUp[2] * xAft[0] - yUp[0] * xAft[2], yUp[0] * xAft[1] - yUp[1] * xAft[0]]);

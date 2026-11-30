@@ -32,6 +32,15 @@ function genQuadArea(P, a, b, c, d) {
 // returns `gauged` (the mass per class that would follow the gauge, and
 // its first moments) so genFrame can solve the design gross between the
 // two passes without a third.
+// WS-092 (the user's Chinook STOL: "generates no thrust"; "diverges on wing test"): A TAIL OLEO WITHOUT A STROKE IS NO
+// OLEO. Its design (62c gearOleoDesignTele) sizes the gas on the static stroke inside the full stroke; a strut drawn with
+// no travel (stroke 0, the STOL's: its spring drop below the post) gave volumes of 0, a static stiffness 0 / 0 = NaN, the
+// bearing member's k NaN and with it the build's substep count NaN - the step ran zero substeps and the aeroplane never
+// moved. Such a tail flies as the sprung tail leg (the drawing is unchanged: it reads nothing here). Usable: a stroke of
+// at least 2 cm and a static stroke inside it
+function genOleoUsable(TO) {
+  return !!TO && +TO.S >= 0.02 && +TO.sSt > 0 && +TO.sSt < +TO.S;
+}
 function genLattice(S, gearX, track, kScale, gross, gauge) {
   const M = GEN_MATERIALS[S.material];
   const GG = gauge || null;
@@ -3457,7 +3466,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
       twId[sd] = W_;
     }
     TW = twId[-1]; TW2 = twId[1];
-  } else if (S.gear.twOleo && !SKID && S.gear.twX != null && S.gear.twY != null) {
+  } else if (S.gear.twOleo && genOleoUsable(S.gear.twOleo) && !SKID && S.gear.twX != null && S.gear.twY != null) {
     // PC6-OLEO (15 Nov, the user: "we really need to build the actual [suspension] piece to it. That's essential, that's
     // its reason to be"): THE PC-6's TAILWHEEL, A TELESCOPIC OLEO. The cylinder (TOA its top, TOB its foot: on the
     // strut's line through the wheel's RELAXED place - the drawing is the strut fully extended, in flight) clamped to
@@ -4030,6 +4039,22 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
         for (let q = 1; q < W.F.length; q++) if (Math.abs(Math.abs(P[W.F[q]][2]) - zm) < Math.abs(Math.abs(P[W.F[j]][2]) - zm)) j = q;
         pt(W.F[j], 0.4 * kgSide); pt(W.R[Math.min(j, W.R.length - 1)], 0.6 * kgSide);
         spend(R.airbrake.pricePerM * lenM);
+      }
+    }
+  }
+
+  // ---- 5e. THE WING ROOT'S FILLET (WING-FILLET, 60_gen_spec GEN_FILLET): its skin, a side each ----------------------
+  // areaK x R x c a side (R the trailing-edge radius, the cage's wgFillet in root chords), on the root's spar pair -
+  // 30 % on the front, 70 % on the rear (the fillet is widest aft); its own ledger line; nothing without one (no section
+  // opened: the ledger's bytes). The first plane's roots (a biplane's upper plane meets the cabane, not the body)
+  {
+    const rF = S.cage ? Math.max(0, +S.cage.wgFillet || 0) : 0, w0 = S.wings && S.wings[0];
+    if (rF > 0 && w0 && w0.position !== 'parasol' && wf.L && wf.R && +w0.chord > 0) {
+      sec('fillet');
+      const c = +w0.chord, A = GEN_FILLET.areaK * rF * c * c, kgSide = GEN_FILLET.kgPerM2 * A;
+      for (const W of [wf.L, wf.R]) {
+        pt(W.F[0], 0.3 * kgSide); pt(W.R[0], 0.7 * kgSide);
+        spend(GEN_FILLET.pricePerM2 * A);
       }
     }
   }
@@ -4653,6 +4678,13 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     noseFrame: [F[0].BL, F[0].BR, F[0].TL, F[0].TR],
     tailMid: [TPB, TPT],
     upLo: [F[0].BL, F[0].BR], upHi: [F[0].TL, F[0].TR],
+    // WS-068 (the user 29 Nov, the Chinook's in-flight shake): A ROD BOOM'S ATTITUDE IS READ OFF THE BOX. The tail post
+    // hangs at the end of a thin tube: its sideways wag (the Chinook's 2.9 Hz) went into every attitude the pilot, the
+    // AP and the page read off noseFrame -> tailMid, and the AP chased it (the sensed yaw rate 16 deg/s against the
+    // cabin's 4). `attAft`, the box's last ring (at boxRear), turns the body frame instead (30_solver genAttFrame: the
+    // frame's rest direction kept, so every reading at rest is tailMid's). The key only on a rod boom
+    ...(S.fuse && S.fuse.boom === 'rod' ? (() => { const iB = ST.findIndex(q => Math.abs(q.x - boxRear) < 1e-6);
+      return iB > 0 ? { attAft: [F[iB].BL, F[iB].BR, F[iB].TL, F[iB].TR] } : {}; })() : {}),
     fusDrag: [F[iCabR].BL, F[iCabR].BR, F[iCabR].TL, F[iCabR].TR],
     fusDragAft: [F[F.length-2].BL, F[F.length-2].BR, F[F.length-2].TL, F[F.length-2].TR],
     ...(strutDragRefs.length ? { strutDrag: strutDragRefs } : {}),   // STRUT-OPTIONS (the key only then)

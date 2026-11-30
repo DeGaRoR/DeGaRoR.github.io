@@ -395,6 +395,13 @@ function run() {
       const kNo = L4.switches.map(s => s.k);
       check(kNo[0] === 'key' && !kNo.includes('master') && !kNo.includes('alt'), 'no bus: the key row has the magneto key and no rockers', kNo.join());
       check(!L4.switches[0].power, 'a fuel build: the key is the magneto switch');
+      // WS-045 (the user's register, 27 Nov): a hand-propped fuel build draws no ignition key; a pack keeps its power key
+      { const Lh = G.layout(A4, { items: ['asi', 'alt', 'tacho', 'compass', 'fuel'], side: 'pilot', pilotX: 0, radios: [], elec: { hasBus: false }, handProp: true });
+        const Lhb = G.layout(A4, { items: ['asi', 'alt'], side: 'pilot', pilotX: 0, radios: [], elec: { hasBus: true, altA: 20 }, handProp: true });
+        const Lhp = G.layout(A4, { items: ['asi', 'alt'], side: 'pilot', pilotX: 0, radios: [], elec: { hasBus: false }, energyKind: 'battery', handProp: true });
+        check(!Lh.switches.some(s => s.k === 'key') && Lhb.switches.map(s => s.k).join() === 'master,alt' && Lhp.switches[0].k === 'key' && Lhp.switches[0].power === true,
+          'hand-propped: no ignition key (a bus keeps its rockers); a pack build keeps its power key',
+          [Lh.switches.map(s => s.k).join(), Lhb.switches.map(s => s.k).join(), Lhp.switches.map(s => s.k).join()].join(' | ')); }
       const L5 = G.layout(A4, { items: ['asi', 'alt', 'tacho', 'compass', 'fuel'], side: 'pilot', pilotX: 0, radios: [], elec: { hasBus: false }, energyKind: 'battery' });
       check(L5.switches[0].k === 'key' && L5.switches[0].power === true, 'a pack build: the key is its POWER key');
       const L6 = G.layout(A4, { items: ['asi', 'alt'], side: 'pilot', pilotX: 0, radios: [], elec: { hasBus: true, altA: 20 } });

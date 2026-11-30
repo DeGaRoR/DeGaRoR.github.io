@@ -102,6 +102,21 @@ for (const png of fs.readdirSync(tmp).filter(f => f.endsWith(SUFFIX)).sort()) {
   jobs.push([path.join(tmp, png), path.join(OUT, file)]);
   index[FIELD][key] = file;
 }
+// THE SAME AEROPLANE, ONE PICTURE (PICTURES-REBAKE 29 Nov; FRAME-DRAWN-3 did it by hand on 24 Nov, GATE ASSETS' dupes): a
+// Market design with no patch whose build file is a plane-list row's own file with no `over` is that row's aeroplane - it
+// takes the row's picture (when the index has one) instead of a second drawing of it
+try {
+  const rows = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds', 'lists', 'plane_lists.json'), 'utf8')).planes;
+  for (const id of Object.keys(designs)) {
+    const D = designs[id], row = !D.patch && rows.find(p => p.file === D.build && !(p.over && Object.keys(p.over).length));
+    const lk = row && 'list:' + row.n, own = 'design_' + id + '.webp';
+    if (!lk || !index[FIELD][lk] || index[FIELD][lk] === own) continue;
+    index[FIELD]['design:' + id] = index[FIELD][lk];
+    for (let i = jobs.length - 1; i >= 0; i--) if (path.basename(jobs[i][1]) === own) jobs.splice(i, 1);
+    try { fs.unlinkSync(path.join(OUT, own)); } catch (e) {}
+    console.log('thumb_bake: design:' + id + ' is ' + lk + "'s aeroplane - its picture, " + index[FIELD][lk]);
+  }
+} catch (e) { console.log('thumb_bake: the design/list match skipped (' + e.message + ')'); }
 fs.mkdirSync(OUT, { recursive: true });
 const py = path.join(tmp, '_resize.py'), jf = path.join(tmp, '_jobs.json');
 fs.writeFileSync(py, 'import sys, json\nfrom PIL import Image\nfor a, b in json.load(open(sys.argv[1])):\n    Image.open(a).convert("RGB").resize((' + SIZE.join(', ') + '), Image.LANCZOS).save(b, "WEBP", quality=86, method=6)\n    print("' + (HERO ? 'hero' : 'thumb') + '", b)\n');

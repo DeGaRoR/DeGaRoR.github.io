@@ -118,6 +118,7 @@ PAGE.defaults = Object.assign({
   // jury strut (0 none, 1 up to the wing's spar - the J-3 / PA-18's, 2 aft to the cabin - the Ruckus's). Both at 0
   // are absent from every key (GEN_CAGE_ROW_NEUTRAL) and from the spec (bracing.section / .jury, 60_gen_spec)
   wgStrutSec: 0, wgJury: 0,
+  wgFillet: 0,                     // WING-FILLET (FUSELAGE-DRAG builds 10-12): the wing root's fillet radius, root chords at the trailing edge; 0 none = every build before (absent at 0)
   wgFlapType: Math.max(0, FLAP_KEYS.indexOf('none')),
   wgFlapSpan: 0.50, wgFlapChord: 0.20,
   // G185: ailerons are a switch per plane (a biplane's upper plane may carry
@@ -379,6 +380,11 @@ const WING_ITEMS = [
     // gear is then a fixed truss with the wing. Absent at 0: the fuselage ring, as every build before it
     ['wgStrutAxle', 'strut foot', 0, 1, 1, ['on the fuselage', 'on the main axle (outboard of the wheel)'],
      { when: P => +P.wingOn && !Math.round(P.wgBrace) && +P.s1On && Math.round(+P.s1Leg) === 1 && +P.s1_linkAxle, absent: 0 }],
+    // FUSELAGE-DRAG builds 10 and 12 (2026-11-22, the user: "size the junction rows to the aeroplane"; "we need something
+    // WYSIWYG"): the root's fillet, DRAWN (wfDraw: a ball of this radius rolled along the root between the body and
+    // the wing as they stand) and billed by the same radius (62_gen_aero: the junction's interference drag is the
+    // root's own, a full fillet leaves GEN_DRAG.junct.fillet of it)
+    ['wgFillet', 'root fillet radius (root chords, at the trailing edge; 0 = none)', 0, 0.2, 0.005, { when: P => +P.wingOn, absent: 0 }],
   ], on],
   ['control surfaces', [
     ['wgFlapType', 'flaps',      0, FLAP_KEYS.length - 1, 1,
@@ -432,7 +438,7 @@ const WING_ITEMS = [
 // (biplane audit, 2026-09-21: wgDy dropped too — the second plane's
 // `up / down` is the explicit row below, in the spec's own metres; the
 // generated twin was a second row of the same key that moved nothing)
-const W2_DROP = new Set(['wingOn', 'wgPos', 'wgBrace', 'wgStruts', 'wgStrutZ', 'wgStrutX', 'pilSnap', 'wgStrutPil', 'wgStrutSec', 'wgJury', 'wgStrutAxle',   // T2.3: the strut count is the fuselage fan's
+const W2_DROP = new Set(['wingOn', 'wgPos', 'wgBrace', 'wgStruts', 'wgStrutZ', 'wgStrutX', 'pilSnap', 'wgStrutPil', 'wgStrutSec', 'wgJury', 'wgStrutAxle', 'wgFillet',   // T2.3: the strut count is the fuselage fan's
                          'wgDx', 'wgDy', 'wgParaH',
                          'wgTipBow', 'wgTipDroop', 'wgTipFull', 'wgTipSkid', 'wgTipSkidH',
                          'wgBrake', 'wgBrakeAt', 'wgBrakeLen', 'wgBrakeH',   // (AIRBRAKES: the first plane's) TIP-SKID too; HULL-B26: the tip's own shape is the first plane's (cageJoinPlane2 writes none)
@@ -748,19 +754,23 @@ function bodyFrameOf(def) {
 // class computing its own (computeVertexNormals) drew a crease at every class boundary. The skin's deliberate hard
 // edges stay hard: those rows are emitted twice in genWing, so they never share a source vertex. Other classes (the
 // caps, the lamp bay) keep their own normals.
-function pickParts(g, keep, toCage, classOf, field, smooth) {
+// `ribSplit` (WS-061, the control surfaces): a face standing across the span (a side cap: its normal within ~30 deg of
+// the lateral axis, the WING-ROOT-NORMALS test) takes its OWN vertices, so the cap shades flat and the skin's normals
+// keep no share of it - one shared corner averaged the skin's normal with the cap's and the side read dark and smeared
+function pickParts(g, keep, toCage, classOf, field, smooth, ribSplit) {
   const nv = g.nv, ok = new Uint8Array(nv);
   for (let i = 0; i < nv; i++) ok[i] = keep(i) ? 1 : 0;
   const out = {};                     // class -> {map,pos,idx,wpos,eseen}
   const bucket = cl => out[cl] || (out[cl] = {
     cl,                               // G214: the field may depend on the class
-    map: new Int32Array(nv).fill(-1), pos: [], idx: [],
+    map: new Int32Array(nv).fill(-1), mapR: ribSplit ? new Int32Array(nv).fill(-1) : null, pos: [], idx: [],
     wpos: [], eseen: new Set(), fld: field ? [] : null });
   const raw = i => [g.pos[i*3], g.pos[i*3+1], g.pos[i*3+2]];
-  const vtx = (B2, i) => {
-    if (B2.map[i] < 0) {
+  const vtx = (B2, i, rib) => {
+    const M = rib && B2.mapR ? B2.mapR : B2.map;
+    if (M[i] < 0) {
       const p = toCage(raw(i));
-      B2.map[i] = B2.pos.length / 3;
+      M[i] = B2.pos.length / 3;
       B2.pos.push(p[0], p[1], p[2]);
       if (B2.src) B2.src.push(i);
       if (B2.fld) {
@@ -768,7 +778,7 @@ function pickParts(g, keep, toCage, classOf, field, smooth) {
         B2.fld.push(a[0], a[1], a[2], a[3]);
       }
     }
-    return B2.map[i];
+    return M[i];
   };
   const edge = (B2, a, b) => {
     const key = a < b ? a + '_' + b : b + '_' + a;
@@ -793,7 +803,14 @@ function pickParts(g, keep, toCage, classOf, field, smooth) {
       cen[0] += p[0] / vs.length; cen[1] += p[1] / vs.length;
       cen[2] += p[2] / vs.length;
     }
-    faces.push({ vs, isQuad, cl: classOf ? classOf(cen, vs) : 'x' });
+    let rib = false;
+    if (ribSplit) {
+      const A = toCage(raw(vs[0])), Bq = toCage(raw(vs[1])), Cq = toCage(raw(vs[2]));
+      const ux = Bq[0] - A[0], uy = Bq[1] - A[1], uz = Bq[2] - A[2], wx = Cq[0] - A[0], wy = Cq[1] - A[1], wz = Cq[2] - A[2];
+      const nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx;
+      rib = Math.abs(nx) > 0.85 * Math.hypot(nx, ny, nz);
+    }
+    faces.push({ vs, isQuad, cl: classOf ? classOf(cen, vs) : 'x', rib });
   }
   // the shared normals (cage space: toCage is a rigid map), area-weighted, one per source vertex
   const NRM = smooth ? new Float32Array(nv * 3) : null;
@@ -822,10 +839,11 @@ function pickParts(g, keep, toCage, classOf, field, smooth) {
     const vs = f.vs, isQuad = f.isQuad;
     const B2 = bucket(f.cl);
     if (NRM && smooth.has(f.cl) && !B2.src) B2.src = [];
+    const rb = f.rib;
     if (isQuad) {
-      const q = vs.map(i => vtx(B2, i));
+      const q = vs.map(i => vtx(B2, i, rb));
       B2.idx.push(q[0], q[1], q[2], q[0], q[2], q[3]);
-    } else B2.idx.push(vtx(B2, vs[0]), vtx(B2, vs[1]), vtx(B2, vs[2]));
+    } else B2.idx.push(vtx(B2, vs[0], rb), vtx(B2, vs[1], rb), vtx(B2, vs[2], rb));
     for (let k = 0; k < vs.length; k++)
       edge(B2, vs[k], vs[(k + 1) % vs.length]);
   }
@@ -1505,6 +1523,234 @@ const drawBooms = (scene, P, teAt, leAt) => {
   }
 };
 let STRUT_PIL = null;                 // PILLAR-ANCHORS P4: this build's picked strut pillar
+// ---- THE WING-ROOT FILLET, DRAWN (FUSELAGE-DRAG build 12, 2026-11-22) ----------------------------------------------------
+// The user: "Better try and draw a fillet rather than removing the rows ... We need something WYSIWYG" - and of the
+// earlier attempt (claude/wing-fillet, 9 Nov): "I think the whole philosophy and anatomy was bad". It was a PART: a
+// fairing sheet laid over the junction, its feet sunk into the skins, returns, a beak ahead of the leading edge, a
+// tongue aft and a seal bead along every edge. A fillet is not a part. It is THE CORNER MADE ROUND:
+//   A ROLLING BALL. At each station along the root chord, in the cross plane, a circle of the local radius is pressed
+//   into the corner between the body AS DRAWN (the cage sheet sliced at that station, read by rays) and the wing AS
+//   DRAWN (the layer's own probes: overAt / underAt). The fillet is the arc between the two points it touches:
+//   tangent to both skins, so its two edges have no step and need no bead - it has no outline of its own.
+//   THE RADIUS is von Karman's law (the DC-1's): next to nothing at the leading edge, growing to the row's value at
+//   the trailing edge. Behind the trailing edge the wing's surface is carried on as a plane and the radius runs out to
+//   nothing: the two edges close to a point on the body. The underside of that tail is closed flat.
+//   ONE ROW: wgFillet, the radius at the trailing edge in root chords (0 = none). The same number is what the drag
+//   reads (62_gen_aero: GEN_DRAG.junct). The corner that takes it is the one the body stands over: above a low wing,
+//   below a high one, both on a mid wing. Where the ball finds no corner (a parasol, a wing under the belly) nothing
+//   is drawn, station by station.
+const WF = { NS: 40, NA: 22, NJ: 12, NB: 200, kLE: 0.25, ramp: 0.15, ext: 6.0, sink: 0.0015 };
+// the body's section at station z (metres, cage frame): the drawn sheet cut by the plane, its outline read by rays from
+// the section's centre (the outermost hit an angle), the +x half from the keel (k 0) to the crown -> [[x, y], ...]
+function wfSection(mesh, FS, z) {
+  const V = mesh.V, F = mesh.F, zc = z / FS, segs = [];
+  for (const f of F) {
+    const q = f.v || f, n = q.length; let p0 = null, done = false;
+    for (let k = 0; k < n && !done; k++) {
+      const a = V[q[k]], b = V[q[(k + 1) % n]], da = a[2] - zc, db = b[2] - zc;
+      if ((da > 0) !== (db > 0)) { const u = da / (da - db), c = [(a[0] + (b[0] - a[0]) * u) * FS, (a[1] + (b[1] - a[1]) * u) * FS];
+        if (p0) { segs.push([p0, c]); done = true; } else p0 = c; }
+    }
+  }
+  if (segs.length < 3) return null;
+  let yLo = Infinity, yHi = -Infinity;
+  for (const g of segs) for (const q of g) { if (q[1] < yLo) yLo = q[1]; if (q[1] > yHi) yHi = q[1]; }
+  const cy = 0.5 * (yLo + yHi), out = [];
+  for (let k = 0; k <= WF.NB; k++) {
+    const th = -Math.PI / 2 + Math.PI * k / WF.NB, dx = Math.cos(th), dy = Math.sin(th); let r = 0;
+    for (const g of segs) {
+      const ax = g[0][0], ay = g[0][1] - cy, ex = g[1][0] - g[0][0], ey = g[1][1] - g[0][1], den = dx * ey - dy * ex;
+      if (Math.abs(den) < 1e-12) continue;
+      const u = (ax * ey - ay * ex) / den, w = (ax * dy - ay * dx) / den;
+      if (u > 0 && w >= -1e-9 && w <= 1 + 1e-9 && u > r) r = u;
+    }
+    out.push(r > 0 ? [r * dx, cy + r * dy] : null);
+  }
+  // (a ray through an opening in the sheet - a door's cut, an open cockpit - meets nothing: the outline is carried
+  //  straight across it from its neighbours; a section mostly open is no section)
+  if (out.filter(Boolean).length < 0.7 * out.length || !out[0] && !out.find(Boolean)) return null;
+  for (let k = 0; k < out.length; k++) if (!out[k]) { let a = k - 1, b = k; while (b < out.length && !out[b]) b++;
+    const A = a >= 0 ? out[a] : out[b], B2 = b < out.length ? out[b] : out[a]; if (!A || !B2) return null;
+    for (let q = k; q < b; q++) { const f = (q - a) / (b - a); out[q] = [A[0] + (B2[0] - A[0]) * f, A[1] + (B2[1] - A[1]) * f]; } k = b - 1; }
+  return out;
+}
+// the ball of radius r in the corner between the section B and the wing's surface y = surf(x), on the side `up` (+1:
+// the body rises over the wing's top; -1: it hangs under its bottom) -> { C, body, wing } (the centre and the two
+// touch points), or null where the ball finds no corner
+function wfBall(B, surf, r, up) {
+  const n = B.length, at = u => { const k = Math.max(0, Math.min(n - 2, Math.floor(u))), f = u - k; return [B[k][0] + (B[k + 1][0] - B[k][0]) * f, B[k][1] + (B[k + 1][1] - B[k][1]) * f]; };
+  const nrm = u => { const k = Math.max(1, Math.min(n - 2, Math.round(u))), a = B[k - 1], b = B[k + 1], tx = b[0] - a[0], ty = b[1] - a[1], L = Math.hypot(tx, ty) || 1; return [ty / L, -tx / L]; };
+  const f = u => { const b = at(u), m = nrm(u), cx = b[0] + r * m[0], cy = b[1] + r * m[1], s = surf(cx); return s == null ? null : up * (cy - s) - r; };
+  // the corner: where the outline crosses the wing's surface, walking the way `up` points
+  let u0 = null;
+  for (let i = 1; i < n - 1; i++) { const k = up > 0 ? i : n - 1 - i, s = surf(Math.max(0.02, B[k][0])); if (s == null) continue;
+    if (up * (B[k][1] - s) > 0 && B[k][0] > 0.03) { u0 = k; break; } }
+  if (u0 == null) { wfBall.why = 'no corner'; return null; }
+  let a = u0 - up, fa = f(a);
+  for (let i = 0; i < n; i++) {
+    const b = a + up * 0.5; if (b < 1 || b > n - 2) { wfBall.why = 'ran off the outline (u0 ' + u0 + ', fa ' + (fa == null ? null : fa.toFixed(3)) + ')'; return null; }
+    const fb = f(b); if (fb == null) { wfBall.why = 'no wing under the ball at u ' + b; return null; }
+    if (fa != null && fa <= 0 && fb > 0) {
+      let lo = a, hi = b; for (let j = 0; j < 24; j++) { const m = 0.5 * (lo + hi), fm = f(m); if (fm == null) return null; if (fm > 0) hi = m; else lo = m; }
+      const u = 0.5 * (lo + hi), body = at(u), m = nrm(u), C = [body[0] + r * m[0], body[1] + r * m[1]], s = surf(C[0]);
+      if (m[0] < 0.05 || s == null) { wfBall.why = 'inboard normal ' + m[0].toFixed(2); return null; }   // (the ball must stand outboard of the flank)
+      return { C, body, wing: [C[0], s] };
+    }
+    a = b; fa = fb;
+  }
+  return null;
+}
+// one plane's fillet (W: that plane's probes and group; tag '' | '2')
+function wfDraw(P, mesh, FS, W, tag) {
+  const R0 = +P.wgFillet;
+  if (!(R0 > 0) || !mesh || !mesh.V || !mesh.F || !W.overAt || !W.underAt || !W.leAt || !W.teAt || !W.group) return;
+  // the root: just outboard of the body at the wing's mid chord
+  const probe = W.leAt(0.02) || W.leAt(0.3); if (!probe) return;
+  let xr = 0.3;
+  { const te0 = W.teAt(0.02) || W.teAt(0.3); if (!te0) return;
+    const B = wfSection(mesh, FS, 0.5 * (probe.z + te0.z)), ym = 0.5 * (probe.yTop + probe.yBot);
+    if (B) { let best = null; for (const q of B) if (best == null || Math.abs(q[1] - ym) < Math.abs(best[1] - ym)) best = q; if (best) xr = Math.max(0.05, best[0]) + 0.04; } }
+  const le = W.leAt(xr), te = W.teAt(xr);
+  if (!le || !te) return;
+  const c = le.z - te.z; if (!(c > 0.2)) return;
+  const R = Math.min(0.35, R0) * c, ext = WF.ext * R;
+  const te2 = W.teAt(xr + 0.4) || te, dih = ((te2.yTop + te2.yBot) - (te.yTop + te.yBot)) / 2 / 0.4;
+  // (the tail lies on the wing's CHORD line carried aft - its upper surface's own slope would dive under the belly)
+  const yTE = 0.5 * (te.yTop + te.yBot), slope = (0.5 * (le.yTop + le.yBot) - yTE) / c;
+  // THE WING'S SURFACE AT THE ROOT is a LINE across the span at each station (read at the root and 0.4 m out, carried
+  // inboard under the body and outboard alike: what the probes meet inside the body is not the wing's surface) and
+  // SMOOTH along the chord (the probes fall into a flap's gap and step onto the flap as it hangs: a lone outlier is
+  // dropped - the median of five - and the run eased)
+  const s01 = i => 0.015 + 0.965 * i / WF.NS;
+  const zs = []; for (let i = 0; i <= WF.NS; i++) zs.push(le.z - s01(i) * c);
+  const ease = (v, passes) => { for (let q = 0; q < passes; q++) v = v.map((x, i) => i === 0 || i === v.length - 1 ? x : (v[i - 1] + 2 * x + v[i + 1]) / 4); return v; };
+  const smooth = probeF => { const raw = zs.map(z => { const a = probeF(xr, z) || probeF(xr + 0.12, z), b = probeF(xr + 0.4, z); return a ? [a.y, b ? (b.y - a.y) / 0.4 : dih] : null; });
+    const out = [0, 1].map(q => { let v = raw.map(r => r ? r[q] : null);
+      for (let i = 0; i < v.length; i++) if (v[i] == null) { let k = i; while (k < v.length && v[k] == null) k++; v[i] = k < v.length ? v[k] : (i ? v[i - 1] : 0); }
+      if (q === 1) { const w = v.slice().sort((a, b) => a - b), md = w[w.length >> 1]; return v.map(() => md); }   // (the span's slope: one figure, the median)
+      // the height along the chord: a SECTION's own form fitted by least squares (a0 + a1 sqrt(s) + a2 s + a3 s^2 +
+      // a4 s^3: the family every aerofoil's surface is written in), the points that stand off it by more than twice
+      // the scatter refused and the fit made again - a flap hanging at rest, a gap, an aileron's cove are not the
+      // section, and the fillet lies on the section
+      const basis = s => [1, Math.sqrt(s), s, s * s, s * s * s], NBs = 5; let use = v.map(() => true), co = null;
+      for (let it = 0; it < 4; it++) {
+        const A = Array.from({ length: NBs }, () => new Array(NBs + 1).fill(0));
+        v.forEach((y, i) => { if (!use[i]) return; const b = basis(s01(i)); for (let r = 0; r < NBs; r++) { for (let c2 = 0; c2 < NBs; c2++) A[r][c2] += b[r] * b[c2]; A[r][NBs] += b[r] * y; } });
+        for (let r = 0; r < NBs; r++) { let pv = r; for (let k = r + 1; k < NBs; k++) if (Math.abs(A[k][r]) > Math.abs(A[pv][r])) pv = k; [A[r], A[pv]] = [A[pv], A[r]];
+          if (Math.abs(A[r][r]) < 1e-12) { co = null; break; } for (let k = 0; k < NBs; k++) if (k !== r) { const f = A[k][r] / A[r][r]; for (let c2 = r; c2 <= NBs; c2++) A[k][c2] -= f * A[r][c2]; } co = A; }
+        if (!co) break;
+        const cf = co.map((row, r) => row[NBs] / row[r]), fit = i => basis(s01(i)).reduce((a, b, r) => a + b * cf[r], 0);
+        const res = v.map((y, i) => y - fit(i)), on = res.filter((_, i) => use[i]), sd = Math.sqrt(on.reduce((a, x) => a + x * x, 0) / Math.max(1, on.length));
+        const next = res.map(x => Math.abs(x) <= Math.max(0.004, 2 * sd)); co = cf;
+        if (next.filter(Boolean).length < 12 || next.every((b, i) => b === use[i])) break; use = next;
+      }
+      return co ? v.map((_, i) => basis(s01(i)).reduce((a, b, r) => a + b * co[r], 0)) : ease(v, 3); });
+    return i => ({ y0: out[0][i], k: out[1][i] }); };
+  const topS = smooth(W.overAt), botS = smooth(W.underAt);
+  // behind the wing: its two surfaces as the chord's last station read them, carried aft along the chord line and
+  // closing on each other - no step where the wing ends
+  const zA = zs[WF.NS], hT = topS(WF.NS), hB = botS(WF.NS), ym = 0.5 * (hT.y0 + hB.y0);
+  const virt = (z, h) => { const u = Math.max(0, Math.min(1, (zA - z) / Math.max(1e-6, ext))); return { y0: ym + (h.y0 - ym) * (1 - u) + slope * (z - zA), k: h.k }; };
+  // THE STATIONS: on the chord the radius grows from kLE x R and eases level into the trailing edge; behind it the
+  // radius leaves level and runs out level (an S: the tail closes on the body tangentially, a boat tail, not a cone)
+  const sm = u => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
+  const ST = [];
+  for (let i = 0; i <= WF.NS; i++) { const s = s01(i); ST.push({ z: zs[i], r: R * (WF.kLE + (1 - WF.kLE) * Math.sin(0.5 * Math.PI * s)) * sm(s / WF.ramp), aft: false, up: topS(i), dn: botS(i) }); }
+  // (THE TAIL ENDS WHERE THE BODY LETS IT: walked first at half the radius to find how far aft the body still stands
+  //  over the wing's line - a belly that lifts away ends it early - and the radius then runs out exactly there)
+  let extU = ext;
+  { for (let i = 1; i <= 24; i++) { const z = zA - ext * i / 24, B = wfSection(mesh, FS, z), L = virt(z, hT), Lb = virt(z, hB);
+      const ok = B && (wfBall(B, x => L.y0 + L.k * (x - xr), 0.5 * R * (1 - sm(i / 24)) + 0.004, 1) || wfBall(B, x => Lb.y0 + Lb.k * (x - xr), 0.5 * R * (1 - sm(i / 24)) + 0.004, -1));
+      if (!ok) { extU = ext * (i - 1) / 24; break; } } }
+  if (extU > 0.3 * R) for (let i = 1; i <= WF.NA; i++) { const u = i / WF.NA, z = zA - u * extU; ST.push({ z, r: R * (1 - sm(u)), aft: true, up: virt(z, hT), dn: virt(z, hB) }); }
+  for (const s of ST) s.B = wfSection(mesh, FS, s.z);
+  const pos = [], idx = [];
+  const put = row => { if (row.vAt == null) { row.vAt = pos.length / 3; for (const q of row) pos.push(q[0], q[1], q[2]); } return row.vAt; };   // (not `.at`: that is Array's own)
+  // (each row's vertices are written once and shared by the strips either side of it: the normals run smooth)
+  const strip = (ra, rb) => { const oa = put(ra), ob = put(rb), n = ra.length;
+    for (let j = 0; j < n - 1; j++) idx.push(oa + j, ob + j, oa + j + 1, oa + j + 1, ob + j, ob + j + 1); };
+  const edge = {};                                  // the upper sheet's outer edge and body foot, a station (the tail's underside)
+  for (const [key, sgn] of [['up', 1], ['dn', -1]]) {
+    // 1. the ball, station by station (wfBall on the section as drawn)
+    const H = ST.map(s => { if (!s.B || !(s.r > 0.004)) return null; const L = s[key], h = wfBall(s.B, x => L.y0 + L.k * (x - xr), s.r, sgn); if (!h && window.WF_DEBUG && key === 'up') console.log('  miss z ' + s.z.toFixed(2) + ' r ' + s.r.toFixed(3) + ' ' + wfBall.why); return h ? { C: h.C.slice(), body: h.body.slice() } : null; });
+    // 2. the longest unbroken run (a lone station either side of a gap is not a fillet)
+    let a0 = H.findIndex(Boolean), a1 = H.length - 1; while (a1 >= 0 && !H[a1]) a1--;
+    // (a station where the ball found nothing between two that did - a facet's fold, a window's rim - is bridged from
+    //  its neighbours: the lines are eased and seated on the skins afterwards anyway; but the body must be there, and
+    //  most of the run must have answered)
+    if (a0 >= 0) { let got = 0; for (let i = a0; i <= a1; i++) if (H[i]) got++;
+      if (got < 0.6 * (a1 - a0 + 1)) a0 = a1 = -1;
+      else for (let i = a0; i <= a1; i++) if (!H[i]) { let b = i; while (!H[b]) b++; const A = H[i - 1], B2 = H[b];
+        for (let q = i; q < b; q++) { const f = (q - i + 1) / (b - i + 1); H[q] = ST[q].B ? { C: [A.C[0] + (B2.C[0] - A.C[0]) * f, A.C[1] + (B2.C[1] - A.C[1]) * f], body: [A.body[0] + (B2.body[0] - A.body[0]) * f, A.body[1] + (B2.body[1] - A.body[1]) * f] } : null; }
+        if (H.slice(i, b).some(h => !h)) { a0 = a1 = -1; break; } i = b - 1; } }
+    if (window.WF_DEBUG) console.log('WF' + (tag || '') + ' ' + key + ' valid ' + H.map(h => h ? '#' : '.').join('') + ' run ' + a0 + '-' + a1 + ' xr ' + xr.toFixed(2) + ' y0 ' + [0, 10, 20, 30, 40].map(i => ST[i][key].y0.toFixed(3)).join(',') + ' k ' + ST[20][key].k.toFixed(3) + ' raw ' + [0, 10, 20, 30, 40].map(i => { const h = (key === 'up' ? W.overAt : W.underAt)(xr, zs[i]); return h ? h.y.toFixed(3) : 'null'; }).join(','));
+    if (a1 - a0 < 4) continue;
+    // 3. THE LINES ARE EASED ALONG THE RUN (the user: "smoother, more continuous lines"): the ball's centre and its
+    //    foot on the body are read off a faceted sheet, a section at a time, and wander by a facet from one station to
+    //    the next. Each is eased as a curve along the root (sixteen passes of a 1-2-1 mean, the ends held)...
+    const n = a1 - a0 + 1, col = (f) => ease(Array.from({ length: n }, (_, i) => f(H[a0 + i])), 16);
+    const Cx = col(h => h.C[0]), Cy = col(h => h.C[1]), Bx = col(h => h.body[0]), By = col(h => h.body[1]);
+    const rowsOut = [];
+    for (let q = 0; q < n; q++) {
+      const s = ST[a0 + q], L = s[key], B = s.B, surf = x => L.y0 + L.k * (x - xr);
+      // ...then SEATED again: the wing's foot straight onto the wing's line under the eased centre, the body's foot
+      // onto the section as drawn, along the ray from the centre through the eased foot
+      const C = [Cx[q], surf(Cx[q]) + sgn * s.r];
+      const dx = Bx[q] - C[0], dy = By[q] - C[1], dl = Math.hypot(dx, dy) || 1, ux = dx / dl, uy = dy / dl;
+      let tHit = null, kHit = 0;
+      for (let k = 0; k < B.length - 1; k++) { const ax = B[k][0] - C[0], ay = B[k][1] - C[1], ex = B[k + 1][0] - B[k][0], ey = B[k + 1][1] - B[k][1], den = ux * ey - uy * ex;
+        if (Math.abs(den) < 1e-12) continue; const tt = (ax * ey - ay * ex) / den, w = (ax * uy - ay * ux) / den;
+        if (tt > 0 && w >= -1e-6 && w <= 1 + 1e-6 && (tHit == null || tt < tHit)) { tHit = tt; kHit = k; } }
+      const P0 = tHit != null ? [C[0] + ux * tHit, C[1] + uy * tHit] : [Bx[q], By[q]];
+      const P1 = [C[0], surf(C[0])];
+      // the body's own direction at the foot (over five samples: not one facet's)
+      const ka = Math.max(0, kHit - 2), kb = Math.min(B.length - 1, kHit + 3); let tbx = B[kb][0] - B[ka][0], tby = B[kb][1] - B[ka][1];
+      { const tl = Math.hypot(tbx, tby) || 1; tbx /= tl; tby /= tl; if ((P1[0] - P0[0]) * tbx + (P1[1] - P0[1]) * tby < 0) { tbx = -tbx; tby = -tby; } }
+      // the wing's own direction at its foot, toward the body
+      let twx = -1, twy = -L.k; { const tl = Math.hypot(twx, twy); twx /= tl; twy /= tl; }
+      // 4. THE BLEND: a conic from foot to foot, tangent to the body at one and to the wing at the other - its control
+      //    point where the two tangents cross, its weight a circle's (exactly the ball's arc where the feet stand
+      //    equally far from that point)
+      const den = tbx * twy - tby * twx; let Q;
+      if (Math.abs(den) > 1e-6) { const tq = ((P1[0] - P0[0]) * twy - (P1[1] - P0[1]) * twx) / den; Q = [P0[0] + tbx * tq, P0[1] + tby * tq]; }
+      if (!Q || !isFinite(Q[0]) || Math.hypot(Q[0] - P0[0], Q[1] - P0[1]) > 6 * s.r) { const mx = 0.5 * (P0[0] + P1[0]), my = 0.5 * (P0[1] + P1[1]); Q = [mx + 0.6 * (mx - C[0]), my + 0.6 * (my - C[1])]; }   // (tangents all but parallel: the chord's middle pushed into the corner)
+      const ch = Math.hypot(P1[0] - P0[0], P1[1] - P0[1]) || 1e-6, l0 = Math.hypot(Q[0] - P0[0], Q[1] - P0[1]) || 1e-6;
+      const wq = Math.max(0.3, Math.min(1, ((Q[0] - P0[0]) * (P1[0] - P0[0]) + (Q[1] - P0[1]) * (P1[1] - P0[1])) / (l0 * ch)));
+      const row = [];
+      for (let m = 0; m <= WF.NJ; m++) { const u = m / WF.NJ, b0 = (1 - u) * (1 - u), b1 = 2 * u * (1 - u) * wq, b2 = u * u, bw = b0 + b1 + b2;
+        row.push([(b0 * P0[0] + b1 * Q[0] + b2 * P1[0]) / bw, (b0 * P0[1] + b1 * Q[1] + b2 * P1[1]) / bw, s.z]); }
+      // (the feet a hair into what they stand on: an edge, never two coplanar faces)
+      row[0] = [P0[0] - ux * WF.sink, P0[1] - uy * WF.sink, s.z]; row[WF.NJ] = [P1[0], P1[1] - sgn * WF.sink, s.z];
+      row.aft = s.aft; row.i = a0 + q;
+      if (s.aft) { let xb = P0[0]; const yv = P1[1];                      // the body at the edge's own height (the tail's underside)
+        for (let k = 0; k < B.length - 1; k++) if ((B[k][1] - yv) * (B[k + 1][1] - yv) <= 0 && B[k + 1][1] !== B[k][1]) { xb = B[k][0] + (B[k + 1][0] - B[k][0]) * (yv - B[k][1]) / (B[k + 1][1] - B[k][1]); break; }
+        row.under = [Math.min(xb, P1[0]), yv, s.z]; }
+      rowsOut.push(row);
+    }
+    for (let q = 0; q < n - 1; q++) strip(rowsOut[q], rowsOut[q + 1]);
+    // the run's two ends: the sheet runs out to a point on the body, half a station on
+    { const f = rowsOut[0], l = rowsOut[n - 1], dzf = Math.abs(rowsOut[1][0][2] - f[0][2]), dzl = Math.abs(l[0][2] - rowsOut[n - 2][0][2]);
+      strip(f.map(() => [f[0][0], f[0][1], f[0][2] + 0.5 * dzf]), f); strip(l, l.map(() => [l[0][0], l[0][1], l[0][2] - 0.5 * dzl])); }
+    edge[key] = rowsOut;
+  }
+  // behind the trailing edge: the tail's underside, closed from the upper sheet's outer edge to the lower sheet's
+  // (where there is one at that station) or flat to the body
+  if (edge.up) { const U = edge.up, D = {}; if (edge.dn) for (const r of edge.dn) D[r.i] = r;
+    for (let q = 0; q < U.length - 1; q++) { const a = U[q], b = U[q + 1]; if (!b.aft) continue;
+      const da = D[a.i], db = D[b.i], ea = a[WF.NJ], eb = b[WF.NJ];
+      strip([ea, da ? da[WF.NJ] : (a.under || ea)], [eb, db ? db[WF.NJ] : (b.under || eb)]); } }
+  if (!idx.length) return;
+  const nV = pos.length / 3;
+  for (let i = 0; i < nV; i++) pos.push(-pos[3 * i], pos[3 * i + 1], pos[3 * i + 2]);
+  const nI = idx.length; for (let i = 0; i < nI; i += 3) idx.push(nV + idx[i], nV + idx[i + 2], nV + idx[i + 1]);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  const mat = (window.CAGE_SECMAT && window.CAGE_SECMAT('wingSkin', { surf: 0, fieldM: 1, struct: 0, side: THREE.DoubleSide })) || wingMat('main');
+  const m = new THREE.Mesh(g, mat); m.name = 'edWingFillet' + (tag || '');
+  W.group.add(m);
+  if (window.WF_DEBUG) console.log('WF' + (tag || '') + ' root x ' + xr.toFixed(2) + ' chord ' + c.toFixed(2) + ' R ' + R.toFixed(3) + ' up ' + (edge.up ? edge.up.length : 0) + ' dn ' + (edge.dn ? edge.dn.length : 0) + ' tris ' + idx.length / 3);
+}
+
 const wingPost = ctx => {
   if (prevPost) prevPost(ctx);
   const { scene, spec, mesh, P, stat } = ctx;
@@ -2804,7 +3050,7 @@ const wingPost = ctx => {
       // AEROSKIN material and NOT the field would leave one material on
       // both shader branches at once, which is the one thing the split
       // cannot express (the same trap cageCut sprang in G66).
-      const parts = pickParts(gs[nm], yes, toCage, null, wingField(gs[nm]));
+      const parts = pickParts(gs[nm], yes, toCage, null, wingField(gs[nm]), null, true);   // WS-061: the side caps flat
       if (parts.x) {
         const o = WIRE ? new THREE.LineSegments(parts.x.wire, wireMat(nm))
                        : new THREE.Mesh(parts.x.geo, wingMat(nm));
@@ -3004,7 +3250,7 @@ const wingPost = ctx => {
     for (const nm of ['ailR', 'ailL', 'flapR', 'flapL']) {
       const g2 = gs[nm + '2'];
       if (!g2) continue;
-      const pr = pickParts(g2, yes2(), toCage, null, field2(g2));
+      const pr = pickParts(g2, yes2(), toCage, null, field2(g2), null, true);   // WS-061: the side caps flat
       if (pr && pr.x) {
         const o = new THREE.Mesh(pr.x.geo, wingMat(nm, 1));
         if (ex > 0) o.position.set(0, -0.18 * ex, -0.65 * ex);
@@ -3054,6 +3300,9 @@ const wingPost = ctx => {
                    return [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
                  })() : null });
   }
+  // THE ROOT FILLET (FUSELAGE-DRAG build 12): drawn off the body and the wing as they stand - wfDraw below
+  try { planes.forEach((pl, k) => wfDraw(P, mesh, FS, pl, k ? '2' : '')); }
+  catch (e) { if (stat) stat.textContent += '  ·  fillet: ' + e.message; if (window.WF_DEBUG) console.log('WF threw ' + e.stack); }
   window.CAGE_WING = { surfs,
                        struts: STRUTS_OUT,   // G477: the drawn lift struts, {pin, tip} in cage metres
                        strutPil: STRUT_PIL,  // PILLAR-ANCHORS P4: the picked pillar { key, zNode } (the join writes its station)

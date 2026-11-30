@@ -3683,8 +3683,8 @@
     // THE CABIN'S DARKNESS FOLLOWS THE GLAZING (G206.1), as in the editor
     if (typeof AEROSKIN !== 'undefined' && AEROSKIN.aeroSetCabin)
       AEROSKIN.aeroSetCabin(THREE, {
-        coverage: Object.keys(mats).some(k => mats[k] && mats[k].fin === 'glass')
-          ? 1 : 0.4 });
+        coverage: AEROSKIN.aeroCabinCoverage(Object.keys(mats).some(k => mats[k] && mats[k].fin === 'glass'),
+                                             curDef && curDef.spec) });   // WS-039: an open frame is not darkened
     // ...AND THE FOOTWELL'S (G272): the box the crew layer measured, in this
     // aeroplane's own frame through the join; an aeroplane without a dash
     // (or a payload from before it) has none
@@ -4733,6 +4733,8 @@
     // (a map over objects that exist anyway; no frame reads it until a break)
     // (G1858, DMG-WALL: meshes0 - each bucket's own mesh by its payload key, before the fold and the still merge rename
     // them: what the wall's records read their section from; parentOf - each mesh's parent as built, as DMG-D4b keeps it)
+    // WS-063: the wheels turn as wholes - aeroRestBake bakes their meshes' rest place in craft space, so the grime turns with them
+    grp.userData.aeroSpin = wheelParts.map(w => w.obj).filter(Boolean);
     const wreckBuild = { geoOf: new Map(), parentOf: new Map(), meshes0: Object.assign({}, meshes), keyOf: keyOfMesh, rigsAll: null };   // (keyOf: G1860, DMG-D4b's debris)
     grp.traverse(o => { if (!o.isMesh || !o.geometry) return; wreckBuild.parentOf.set(o, o.parent);
       if (o.geometry.attributes.position) wreckBuild.geoOf.set(o.geometry.attributes.position, o.geometry); });
@@ -5017,6 +5019,7 @@
   // stick's second axis and the drawn castor stood on the runway 3.7 m
   // from its node (the user: "my tail wheel went flying meters away").
   const vCtl = new THREE.Vector3(), vCtl2 = new THREE.Vector3();
+  const LIV_CM = new THREE.Matrix4(), LIV_R = new THREE.Matrix4();   // WS-105: the livery frame's cage -> model map, its root (poseModel)
   const mBasis = new THREE.Matrix4(), vX = new THREE.Vector3(),
         vY = new THREE.Vector3(), vZ = new THREE.Vector3(),
         vSpin = new THREE.Vector3();          // G59.1 prop shaft axis
@@ -5157,13 +5160,32 @@
     // payload cage -> model as x aft, y up, z left), so this is a change of
     // ROOT and nothing else — which is why the flight branch is untouched.
     if (window.AEROSKIN && window.AEROSKIN.aeroSetCraft) {
-      const mnt = (showCage && window.CAGE_JOIN && window.CAGE_JOIN.mount)
+      // WS-105: THE MOUNT ONLY WHILE THE CAGE IS WHAT IS DRAWN. craftInShed (the take-off portraits, the heroes) hides the
+      // cage (edSit) and shows the flown model with showCage still set - the flown model's livery was then read in the
+      // cage mount's frame, off by however far the take-off pose stood from it (the 29 Nov stills: the Chinook's black
+      // band larger under the glazing in every --takeoff shot, master and fix alike)
+      let cageHid = false; try { cageHid = !!(edSit && edSit.visible === false); } catch (e) {}   // (edSit is declared below: a boot-time pose must not throw)
+      const mnt = (showCage && !cageHid && window.CAGE_JOIN && window.CAGE_JOIN.mount)
         ? window.CAGE_JOIN.mount() : null;
       if (mnt) {
         mnt.updateWorldMatrix(true, false);
         // the cage's own axes: x lateral, z forward, y up (`aft` flips along)
         window.AEROSKIN.aeroSetCraft(THREE, mnt.matrixWorld,
           { lateral: 'x', along: 'z', up: 'y', aft: true });
+      } else if (model.data && Array.isArray(model.data.cageM) && model.data.cageM.length === 16) {
+        // WS-105 (the user 29 Nov: "there is still a discrepancy in the livery coordinates for the chinook; there is a
+        // bigger black section below the glazing in the world than in the editor. Ensure the rotation is well taken into
+        // account"): THE CAGE VISUAL'S VERTICES ARE NOT ROTATED CAGE AXES. The bake maps mount-local -> (-z, y, x) and
+        // then through the G54.2 / G337 basis (the body axis and the structure's up: a turn by the axis's inclination and
+        // the shear between the two - 3.7 deg on the default build, more on the Chinook), so model.grp-local read as plain
+        // rotated cage axes tilted every side / plan box against the editor's: the Chinook's black band (m5, side) sat
+        // lower aft and higher fore. The root here is model.grp times the bake's own cage -> model map (data.cageM), so
+        // vCraftPos is the MOUNT-LOCAL point - the editor's frame, axes and origin - for every box decal, the grunge,
+        // the holes and the marks that read uCraftInv.
+        model.grp.updateWorldMatrix(true, false);
+        LIV_CM.set(...model.data.cageM);
+        LIV_R.copy(model.grp.matrixWorld).multiply(LIV_CM);
+        window.AEROSKIN.aeroSetCraft(THREE, LIV_R, { lateral: 'x', along: 'z', up: 'y', aft: true });
       } else {
         model.grp.updateWorldMatrix(true, false);
         window.AEROSKIN.aeroSetCraft(THREE, model.grp.matrixWorld,
@@ -9226,6 +9248,7 @@
       const g = o.geometry, P = g.attributes.position, R = g.attributes.aRest, ix = g.index, n = ix ? ix.count : P.count;
       M4.multiplyMatrices(inv, o.matrixWorld);
       const at = (i, out) => { const k = ix ? ix.getX(i) : i;
+        if (R && R.getW(k) > 2.5) { out[0] = R.getX(k); out[1] = R.getY(k); out[2] = R.getZ(k); return; }   // WS-063: already craft
         if (R && R.getW(k) > 1.5) v.set(R.getX(k), R.getY(k), R.getZ(k)); else v.set(P.getX(k), P.getY(k), P.getZ(k));
         v.applyMatrix4(M4); out[0] = v.x; out[1] = v.y; out[2] = v.z; };
       for (let i = 0; i + 2 < n; i += 3) {
@@ -9714,7 +9737,14 @@
       // names the section directly. r128 stamps `materialIndex` on the face
       // for multi-material geometry; the group scan is the fallback for a
       // build where it does not.
-      const names = o.userData && o.userData.matNames;
+      // WS-020 (the user's register, 24 Nov: "the engine is not selectable even in the inside view"): only the cage's
+      // OWN mesh answers by its draw group. A layer's mesh may carry matNames too - the engine's (PROPER-COWLS, 9 Nov:
+      // its emCase / emBarrel groups for the cowl's tools) - and read as a cage face it named no part, so the click
+      // fell to the Fuselage; inside a `cageLayer:` group it answers by its name and its layer, as every layer does
+      let inLayer = false;
+      for (let q = o.parent; q && q !== edSitP; q = q.parent)
+        if ((q.name || '').lastIndexOf('cageLayer:', 0) === 0) { inLayer = true; break; }
+      const names = !inLayer && o.userData && o.userData.matNames;
       if (names && h.face) {
         let mi = h.face.materialIndex;
         if (mi == null && o.geometry.groups && h.faceIndex != null) {
@@ -15190,7 +15220,8 @@
         // where the thrust pushes, a pusher's too), the thrust line through the aeroplane along it, and the offset from the
         // CG square to that line (it was all drawn level along -x, whatever the tilt)
         const p = t.at, L = 1.0 + 1.2 * Math.min(1, t.T / 3000);
-        const d = Array.isArray(t.dir) && Math.hypot(t.dir[0], t.dir[1]) > 1e-6 ? t.dir : [-1, 0, 0];
+        // (WS-065: the flown line, t.force - the solver's own axis: a rod's params.thrAxis, else the body line turned by the tilt)
+        const d = Array.isArray(t.force) ? t.force : Array.isArray(t.dir) && Math.hypot(t.dir[0], t.dir[1]) > 1e-6 ? t.dir : [-1, 0, 0];
         const along = k => [p[0] + d[0] * k, p[1] + d[1] * k, p[2]];
         rod(p, along(L), col, 0.03, true);
         const reach = Math.abs((cg[0] - p[0]) * d[0] + (cg[1] - p[1]) * d[1]) + 2.5;
@@ -17498,8 +17529,10 @@
     window.FLYDIY_WORLD_BUDGET = { left: () => G.deadline - performance.now() };
     // (the user, 23 Nov 22:10: "turn them on by default" - the strips stood coarse for a moment and the settle on the near set,
     //  PERF-WORLDBUILD's two switches with a visible state: on under the live host, ?nearfirst=0 and ?settle=0 turn each off)
-    // (26 Nov, the user on L40N: the trees drawn as black stand-ins under load, "unacceptable at any level of detail": the two
-    //  world-build switches with a visible state are OFF again - ?nearfirst=1 and ?settle=near turn them on)
+    // (26 Nov, the user on L40N: the trees drawn as black stand-ins under load - the two were turned OFF. 29 Nov, the user: "Turn
+    //  them on now" - four cold loads with Go at once on a busy box (29 Nov 11:17-11:34) showed no black tree in the world; they are
+    //  ON again under the live host, ?nearfirst=0 and ?settle=0 turn each off)
+    if (!window.FLYDIY_WORLD_DEFAULTS) window.FLYDIY_WORLD_DEFAULTS = { nearfirst: true, settle: 'near' };
     let i = 0;
     const end = () => {
       G.running = false; G.done = true; G.step = null; G.ms = Math.round(performance.now() - G.t0); tripClose(t); behind(false);

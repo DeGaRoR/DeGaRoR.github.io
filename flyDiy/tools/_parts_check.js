@@ -1060,6 +1060,33 @@ if (process.argv.includes('--selftest')) {
     console.log('  selftest ' + (s.bad > 0 ? 'caught  ' : 'MISSED  ') + 'taper eye test, the inner skin pushed outside the outer (' + name + ')');
     check(s.bad > 0, 'the taper eye test is not inert (' + name + ')');
   }
+  // WS-103 (EDITOR-WINS 6, the user 29 Nov): the rod truss's cabin-side top height. Following (absent or null) is the
+  // bulkhead's own ceiling corners, bit for bit; a set height brings the truss's top down the wall with ONE cross tube
+  // joining its two nodes at that height, and the cover shell over it still shows its outside to the eye
+  if (fs3.existsSync(chin)) {
+    const P0 = Object.assign({}, PAGE_BASE, JSON.parse(fs3.readFileSync(chin, 'utf8')).spec.cage);
+    delete P0.taperRootTopY; delete P0.taperRootBotY;
+    const sig = r => JSON.stringify([r.sheet.V, r.sheet.F.map(f => [f.v, f.m])]);
+    const b0 = G.cageSheet(P0, { step: 'crease', level: 2 }), r0 = b0.mesh && b0.mesh.taperRoot;
+    const bN = G.cageSheet(Object.assign({}, P0, { taperRootTopY: null, taperRootBotY: null }), { step: 'crease', level: 2 });
+    const okF = check(!!r0 && sig(bN) === sig(b0), 'WS-103: a following truss top / bottom is the bulkhead\'s corners, bit for bit',
+      r0 ? 'derived top ' + r0.topY.toFixed(3) : 'no taperRoot published');
+    console.log('  WS-103 ' + (okF ? 'ok   ' : 'FAIL ') + 'follow = the corners, bit for bit (the Chinook, derived top ' + (r0 ? r0.topY.toFixed(3) : '-') + ')');
+    if (r0) {
+      const yT = r0.topY - 0.25;
+      const b1 = G.cageSheet(Object.assign({}, P0, { taperRootTopY: yT }), { step: 'crease', level: 2 });
+      const m0 = b0.mesh.members || [], m1 = b1.mesh.members || [];
+      const cross = m1.filter(q => q.a && q.b && Math.abs(q.a[1] - yT) < 0.01 && Math.abs(q.b[1] - yT) < 0.01 && q.a[0] * q.b[0] < 0);
+      const okX = check(m1.length === m0.length + 1 && cross.length === 1,
+        'WS-103: a set truss top (' + yT.toFixed(3) + ') adds one cross tube on the bulkhead at that height',
+        m0.length + ' -> ' + m1.length + ' members, ' + cross.length + ' across at the height');
+      console.log('  WS-103 ' + (okX ? 'ok   ' : 'FAIL ') + 'top set to ' + yT.toFixed(3) + ': ' + m0.length + ' -> ' + m1.length + ' members, ' + cross.length + ' across at that height');
+      const r = eyeTest(trisOf(b1.sheet));
+      const okE = check(r.n > 20 && r.bad === 0, 'WS-103: the cover shell over a lowered truss top still shows its outside',
+        r.n + ' rays, ' + r.bad + ' met a back face first');
+      console.log('  WS-103 ' + (okE ? 'ok   ' : 'FAIL ') + 'the lowered cover faces out: ' + r.n + ' rays, ' + r.bad + ' met a back face');
+    }
+  }
 }
 
 // ---------------------------------------------------------------------------

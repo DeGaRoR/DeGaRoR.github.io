@@ -319974,6 +319974,33 @@ hands' runner; no in-game GPU run of the LS4's launches this round.
   - CARDS S1: ref-wizard-1's #bpvMsg (the blueprint view's message, editor.css) was centred (top 50 % + left 50 %). Now under the view's bar (top 120px, centred across only); GATE CARDS PASS.
   - MEDIA: index.html 6.54 MiB gzipped vs 6.5 (+120.6 KB raw over 6d624d1e, most of it ref-wizard-1). WIRE_BUDGET_MIB 6.5 -> 7.0 with its reason in _media_check.js (the user 14 Oct: no page-size work, raise the budget and say so); GATE MEDIA PASS.
   - Everything else red is master's own (MASTER-GREEN owns the standing reds).
+
+## WS-065 LAZAIR-THRUST (A0, 29 Nov 2026) - a rod boom's thrust along its drawn shaft; claude/ready/ws065-lazair-thrust
+THE CAUSE (the user: "the Lazair cannot taxi ... the pilot crashes it by doing an unintentional looping ... I think a problem
+is the thrust direction"): 30_solver turned each engine's force from the BODY axis (bodyAxes: refs.noseFrame -> refs.tailMid),
+which on a rod boom climbs with the rod (the Lazair's 10.78 deg; Archaeopteryx 7.80, buggy 5.87, superpetrel 5.79). Its
+-7.5 deg up-tilt flew as 3.3 deg DOWN; full power from rest put 504 N m nose-down about the CG and flipped it over the nose
+wheel in ~3 s (node), and the page's pilot rejected every take-off (ABORT at 5 s, both personas).
+THE FIX: 62_gen_aero genParams params.thrAxis (rod builds only, S.fuse.boom === 'rod'): per engine [A, B] so the force is
+-(A xAft + B yUp) along the DRAWN shaft; 30_solver's thrust and its wash (WAX/WAXV) read it. Non-rod builds: params
+identical, BIT-IDENTICAL flights (p/v md5 at 10/20/30/40 s: cub, c172, jodel, dc3, stearman, pc6_drafting). 64c_gen_aids +
+app.js: the garage's thrust arrow, line and moment read the FLOWN line on every build (t.force: thrAxis on a rod, else the
+body line turned by engTilt), carried back to the design frame.
+EVIDENCE: real page runs (headed, the user's Lazair loaded, expert + student, Skip to line-up): BEFORE rejected take-off at
+5 s both; AFTER rolls 5.6 s, lift-off 25.9 m/s at 11 s, climbs to ~320 m with no loop, flies the circuit. Rods that move
+(params same bar thrAxis): Rufus and the Chinook fly their pilot_trace circuits the same to 0.1 s / 1 m; the Archaeopteryx
+goes from a rejected take-off (331 N pointed 8.7 deg into the ground) to a full circuit and landing.
+STILL OPEN (separate, told the user): (1) TAXI: the Lazair spins on the ground (mains 0.21 m ahead of the CG, castoring tip
+wheels refs.xwFree give no side force) - WS-065b, the user: taxi by differential brake / differential thrust; the same
+castoring tips make TAILWHEEL K5 (the Chinook as a Lazair) a knife-edge on master. (2) The go-around tumble: Vh 0.127 and the
+thrust 0.47 m over the CG - full power from idle pitches it -60 deg.
+GATES (5 chunks, branch vs base e58dfaa99, by check name): NEW reds 0. PLANELISTS green (the 24 Nov Lazair / Minimax fixtures
+moved to tools/fixtures/test_copies/ with legacy rows). Rows that MOVE BY DESIGN on rod builds, on gates already red on
+master (not re-pinned - a re-pin would clear master's own reds; owners MASTER-GREEN): ENGCONFIG fingerprints of
+build_v8_pusher, chinook_2026-09-21_corrected, build_v7_ultralight, test_copies/build_v7_twin, test_copies/rufus; STOL's
+"draws to the bit master did" rows for the rod cards (chinook, roadster, ul1, floatplane, pusherPod ...) and rufus's row.
+TOW: the Archaeopteryx now LANDS its tow circuit on the runway (was capsized) but at 18.7 m/s sink - still red; ALTIPORT and
+PAGE are red on base too (run alone: identical; master's TOW battery never reached them - its 1800 s wall).
 ## MOBILE-LOOP 1 - WS-051: THE GARAGE SURVIVES A PHONE'S TAB SWITCH; GATE CTXRESTORE (MOBILE-LOOP, 29 Nov 2026, claude/ready/mobile-loop-1 off origin/master 9d0b8bbeb)
 READY. The user (the master register, WS-051): after a tab switch on mobile Chrome the garage sometimes came back with parts completely black, a manual reload cured it. Two causes, found in the code, each fixed and held:
 - A LOST AND RESTORED WEBGL CONTEXT: three re-uploads what it still holds, but the studio's reflections are one PMREM render target baked once - its pixels went with the context, so every metal panel and pane of glass lit by scene.environment came back black. src/viewer/studio.js now bakes the current look again on the canvas's 'webglcontextrestored' (STUDIO.restores, STUDIO.bakes, STUDIO.last for the check; the listener goes with dispose).
@@ -320006,6 +320033,217 @@ READY. Stacked on mobile-loop-1/-2/-3: merge with or after them. All behind ?pht
 - THE 22-23 fps "regression" was the MEASURE: phone_edit --trip read the sim's t (absent on the worker-backed sim on the phone), never saw "flying", and timed a different stretch than the reload pass (the climb). In node both flights draw the same scene (lights, meshes, shadow casters, scale, preset - evidence cmp_flight.log). The tool now waits on the autopilot's phase and takes the flight's frames in the CLIMB. NOT YET RE-TIMED ON THE S20 (the phone was unplugged): Test-to-flying with the hold, the flight in the climb, the garage's worst frame.
 - GATES on 0f7d14079: PHONETRIP (now ?boot=garagefirst&phbehind=0: the world HELD, built by the first Test, then two trips in the page), GARAGEFIRST, BOOT, UISMOKE-PHONE PASS. (A first run without the forced switches was red: the node page runs garage first only on ?boot=garagefirst - REAL_PAGE - and reports parallel compile.)
 
+## READY ws068-mount (FLAGSHIP, Sun 29 Nov 2026; on master L40P e58dfaa99) - claude/ready/ws068-mount, for L40R. WS-068 stays OPEN (partial fix: the engine)
+- THE USER (29 Nov): the Chinook's "severe shaking ... the engine shakes fore aft"; their chinook_modified_5 moved the engine block 33 cm fwd / 35 cm down to stand over the cabin's last ring, and the plain pusher mount (61_gen_frame) ties the ENG pair to ONE ring: all four bearers within 5 deg of vertical, a mechanism along the thrust line.
+- FIX (61_gen_frame, pusher branch): when the nearest ring's bearers lean under ~17 deg fore-aft, the pair is also tied to the neighbour ring's TOP corners (4 steel bearers, billed as bearers). A mount that already leans is its bytes. (All four corners of the second ring were tried first: +4.95 kg aft, REALBAND's min static margin 0.83 -> 0.24; the lower two carried little.)
+- NEW ROW aid.mount (64c, safe tier): the engine's bearers' stiffness share along the thrust line (sum k (d.x)^2 / sum k), FAIL under GEN_AIDS.mountShare 3 %. Fleet: stock Chinook 25.8 %, push-pull fixture 4.7 % (the lowest), Twin_busher_4b 6.3 %, Archaeopteryx 53 %, Stearman 74 %, Cessna 64 %, Cubs 85 %; the user's one-ring mount 0.8 % FAILS. Wing nacelles' up-down 0.2-2.5 % is reported, not judged. GATE AIDS: MOUNT section (row, one-ring fails, flown 3 mm under full thrust vs 168, 0 mm left after a kick vs 52).
+- AIRBORNE, a real page (headed, RTX 3080; shake_rig2: Expert AP circuit then a hand pass), the user's chinook_modified_5, the engine's fore-aft offset from the cabin, full range (p1-p99):
+    master e58dfaa99: stopped 101 mm (0) | taxi 541 (303) | in the air 536 (381), the median 25 cm FORWARD of its rest - the prop disc into the cabin's aft (the user's screenshot, crosswind 283 m)
+    this branch:      stopped 4 (4)      | taxi 13 (4)    | in the air 17 (15), the median at rest
+  The user, watching both live: "The engine does not move in taxi, it's good."
+- STILL OPEN (WS-068, next): the fin rocks sideways against the cabin (in the air 300 mm range, master 366), the wings and tail sway, the tail pole snapped in the hand pass's turn on both runs, the tail wheel stands 1-2 cm high; the strut tanks (their own ready). Design vs generator: being measured on the stock card.
+- GATES, master vs this by check name: SAME except
+    REALBAND: chinookm empty +1.85 kg (cgMAC, sm inside the band) - RE-PINNED with --write --reason (the bearers' steel; history row 2026-11-29); no other plane moved.
+    ENGCONFIG: red on master, the same two rows red here; only their fingerprints move (chinook_2026-09-21_corrected, build_v8_pusher_2026-09-11 gain the 4 bearers). Not re-pinned (a re-pin would clear master's red).
+    TAILWHEEL K5 (the Chinook as a Lazair, the AP circuit's roll-out): 8.1 -> 179.9 deg. A KNIFE-EDGE ON MASTER TOO, A0's ruling (a): carried red, not re-pinned, the roll-out's robustness goes to WS-065b. The same circuit under +-2 cm tip-wheel span / +-1 deg cant (roll-out deg):
+        master: 13.3, 11.7, 179.4 (stCant -24), 23.5, 8.1 (as is) - 2 of 5 over 20
+        branch:  3.9, 11.2, 12.6, 179.4 (stCant -26), 179.9 (as is) - 2 of 5 over 20
+      the tip wheels swing 10-18 deg at touchdown and the AP loses it.
+    PLANELISTS: the Lazair fixtures (master's, LAZAIR-TWIN).
+- BIT-IDENTITY: 13 cards gain bearers, all Chinook-type pushers - committed: builds/chinook_2026-09-21_corrected.json, builds/candidates/build_v8_pusher_2026-09-11.json, tools/fixtures/test_copies/build_v10_birdman_2026-09-18.json, build_v10_engcfg_pushpull_2026-10-22.json; the rest are the user's private test copies. Every other card's beams are master's.
+
+## EDITOR-WINS 1 - NEW PLANES FOLLOW THEIR REFERENCE; ONE FLOOR HEIGHT; THE BOOM'S BOTTOM FOLLOWS (28 Nov 2026, wave D of the user's master register; branch claude/ready/editor-wins-1)
+- **WS-002 / 003 / 004 / 005 (_new_plane.js compose, a NEW plane only - no saved build, no archetype card moves).** The class
+  seed's taperW was lifted (cageLiftLegacy) into three SET boom widths, and the page's ringScrBot seed into a set windscreen
+  bottom height: both are nulled at the birth so the frames follow (the follow ticks on). No taper section (taperOn 0) except
+  on the rod and twin booms, whose tiles turn it on by their own rule (4 Sep). pillarFollow 1 (PILLAR-FOLLOW). The baked file
+  drops the two retired keys.
+- **WS-011 (_cage_gen cageFollowRows; the boom frame's 'bottom height' row).** aftKeelY null = FOLLOWS the reference keel (keelY),
+  as the boom's waist and widths follow theirs: the row has the follow tick. Its default is a number, so cageFromSpec keeps a
+  saved null for it (CAGE_FOLLOW_NULL) where any other row's null reads its default; the hull fit raises from where a following
+  bottom is drawn. A new plane is born following. Open: the boom's TOP height has no tick either (not asked).
+- **WS-010 (_cage_parts Cabin / Controls).** 'floor height' (floorUp, the one that lifts the sills, the boards, the seats, the
+  people) is the Cabin's, beside the length; the boards' fine trim over the sill (floorLift) is the Cabin's expert 'floor,
+  detail'; Controls keeps the boards' on/off. floorY was never the floor - it is the cabin section's chine: relabelled 'bottom
+  corner height', in the cabin frame group.
+
+## EDITOR-WINS 2 - THE CLICK LANDS ON WHAT WAS CLICKED: THE ENGINE, THE THIRD WHEEL; THE DOOR UNDER A BUBBLE; THE CABIN SEAT TYPE (28 Nov 2026; branch claude/ready/editor-wins-2)
+- **WS-020 (app.js pickAt).** The engine mesh carries userData.matNames since PROPER-COWLS (9 Nov: its emCase / emBarrel groups
+  for the cowl's tools); the pick read ANY mesh with matNames as the cage's own and answered its draw group as a section,
+  which no part claims - the click fell to the Fuselage, inside view or out. Only the cage's own mesh answers by draw group
+  now; a mesh inside a `cageLayer:` group answers by its name and its layer (the engine: edEng, layer eng -> Engine; the
+  pod's edPod -> its layer's part, as its section did).
+- **WS-021 (parts `up`, editor.js stepOut).** The click-again way up: a part that covers another names it in `up` - the
+  cowl steps to the engine (when there is one), then the Powerplant, then My Plane. The spinner -> Propeller -> Engine
+  already did. No second mechanism.
+- **WS-019 / WS-095 (editor.js HIT_NAME).** The third station's tyre answered to Wheels & tyres, a child of the MAIN gear,
+  so the click and the click again landed on the mains; its low mechanism and its ski fell to the gear layer's first part,
+  the mains. Every unit-T mesh (edWheelT, edMechLowT, edSkiT, with edLegT / edCastorT as before) is the Third wheel's.
+- **WS-048 (parts pilotDoor).** The pilot door part is there under a bubble canopy again (G2770 hid it; the user's later
+  call restores access to its settings - nothing claimed about the door's working).
+- **WS-060 (_cage_ui mkRow select).** A select whose range starts below 0 - only the passengers' seat type (-1 'as the
+  pilots'', then presets 0..14) - wrote the option's INDEX, so every pick was the next preset. Its options hold lo + index
+  now; every other select starts at 0 and is unchanged.
+
+## EDITOR-WINS 3 - NO FLAP LEVER WITHOUT FLAPS, NO KEY ON A HAND-PROPPED ENGINE, THE 2+1 ROW CENTRED, THE JOINTS GO WITH THE GLASS, AN OPEN FRAME IS NOT DARKENED (28 Nov 2026; branch claude/ready/editor-wins-3)
+- **WS-030 (_cage_crew crewFlapsFitted / window.CAGE_FLAPS_FITTED; _cage_panel flapSwitch; page5 flapCtl rows).** No floor
+  lever and no dash switch where no flaps are fitted (the wing's flap type, or the second plane's, 'none'; no wing, none);
+  the 'flaps' row and the lever's place rows hide with them. A P without the rows reads fitted, as before.
+- **WS-045 (_panel_gen layout o.handProp; _cage_panel: no starter fitted).** A hand-propped fuel engine draws no ignition
+  key; the magnetos stand live as the flight binds them (cockpit.js CK.key 'both'). A pack's POWER key stays; a bus keeps its
+  master and alternator rockers. Nothing invented for starting. GATE PANEL holds both (a new check, the old ones as they were).
+  Moves: every saved hand-propped build's dash (the Cub, the Jodel...) loses its key - the ask.
+- **WS-015 (_cage_crew aisleXs).** An airliner row was laid from the aisle on the centreline, so 2 + 1 / 3 + 2 stood off to
+  the pair's side. The row shifts by half the blocks' difference: its outer seats stand equally far from the walls (the aisle
+  off the centreline toward the single side). 2 + 2 and 3 + 3 seat for seat as before; 2 + 1 / 3 + 2 builds move (the ask).
+- **WS-038 (_cage_gen S.win rimWin / rimWs).** Glazing off: no window or windscreen strip (the doors' gap and an opening's
+  coaming are not the glazing's and stay). Builds with glazing on: to the bit.
+- **WS-039 (aeroskin aeroCabinCoverage, the four doors: the editor, the flown model, a parked one, the flown bake).** The
+  cabin darkness was 1 wherever any glass was drawn - a windscreen on a skinless frame darkened every exposed member. Now:
+  skinned with glass 1, skinned without 0.4 (as before), an open frame 0 (its members are outside). Moves: skinless builds'
+  look (glass or not).
+
+## EDITOR-WINS 4 - THE REGISTRATION'S LOCK BY ITS WIDTH, THE AILERONS' SIDES, THE WING TANK'S CAP, THE WHEEL'S GRIME, THE FIN'S WIRE (28 Nov 2026; branch claude/ready/editor-wins-4)
+- **WS-053 (_cage_ui buildDecPanel).** 'lock ratio' stood far down the decals panel, under the stickers' rows, so the width
+  row it greys could not be found to free. It stands under 'width' now (the registration's own block); unticked, the width
+  is its own slider (G113.1, unchanged).
+- **WS-061 (_cage_wing pickParts `ribSplit`).** A control surface's side caps shared their corner vertices with the skin;
+  computeVertexNormals averaged the two (a 90 deg edge) and the side read dark and smeared. A face standing across the span
+  (|n.x| > 0.85 |n|, the WING-ROOT-NORMALS test) takes its own vertices on the ailerons, flaps and brakes (both planes).
+  Moves: every build's surface meshes (vertex count), not their outline or hinge.
+- **WS-043 (_cage_energy wingTankDress).** The dress tubes were wound into themselves (the quad's normal -(p cos + q sin):
+  every neck, cap, flange, strap, vent and line shaded inside out) - wound outward now; the filler cap is closed by a disc;
+  the two end plates were wound alike so one faced into the tank - each faces out of its own end (its fan's normal read
+  off the outline, so the frame's fore / aft sign does not matter). Garage and fiche only (edMarker).
+- **WS-063 (aeroskin aeroRestBake + AERO_MAIN_VS; app.js buildModel grp.userData.aeroSpin).** A wheel turns as a whole in its
+  modelMatrix and its grime was read at its live craft place - the pattern stood still under the turning tyre. The flown
+  model's wheel parts bake their meshes' rest place IN CRAFT SPACE (aRest w 3, the flight's frame: lateral z, along x, up
+  y) and the shader reads it as it is. The rain / mud reader (app.js) takes w 3 as craft already. Open: under ?flownbake=1
+  the wheels are bones of the fold (skinned) and keep the old read.
+- **WS-075 (_cage_fin).** The fin's control-cage wire (the 2D cage) was drawn whenever the EXPERT rows were on (TAIL CHANTIER
+  2 P2): the player met a debug wire in the shed. It follows the view's 'control cage' display row alone, as the fuselage's.
+
+## EDITOR-WINS 5 - wave D follow-ups (29 Nov 2026)
+
+The user's answers to wave D's questions (via A0, 29 Nov):
+- WS-041 aluminium tube ("do exactly like the steel tubes and give Alu material"): `aeroskin.js` AERO_BY_CONS had no
+  `aluTube` row, so intCons 4 fell through to tubeFabric's steelTube. It has its own row now: the steel tube's row with
+  `bareAlu` for the structure. Geometry, joints and mass do not change; an alu-tube build's tubes LOOK bare alloy.
+- WS-011 ("a new plane comes with sections fitting"): the boom frame's TOP height follows the cabin roof as its bottom
+  follows the keel (`aftRoofY` null, `_cage_gen.js` CAGE_FOLLOW_OWN / cageFollowRows; the follow tick on the row). New
+  planes are born with both null (`_new_plane.js` compose). GATE NEWPLANE: the boom-root ring meets the cabin within
+  20 mm, top and bottom. Saved builds carry numbers and do not move.
+
+## L40R (A0, Sun 29 Nov 2026, evening) - perf-lead-13/14/15, the Chinook take-off freeze (WS-092), the Lazair thrust (WS-065), the phone loop (WS-051/052/086/091/096), editor wave D (22 entries + WS-041 + WS-011), radio Jolene live (WS-104)
+- Merged on 9a3445ea9 (L40Q): perf-lead-13 (holds -11/-12: GARAGEFIRST race, WS-056 fog drift, the standing load row), ws092-068-chinook, ws065-lazair-thrust, mobile-loop-3b (holds -1/-2/-3), editor-wins-5 (holds 1-4), radio-live-1, perf-lead-14, then LATE perf-lead-15 (farslots OFF by default again - the user saw the far ground see-through; the index-buffer type fix and farslots ON come in L40S). Conflicts: aeroskin's export list (both kept), HANDOVER (union), built files (rebuilt).
+- WS-068 ws068-mount TAKEN OUT (reverted on the train): pilot_trace's raw-spec take-off of the stock Chinook off HOME refused (0.02-0.23 m/s^2) with it. FLAGSHIP: not drag or thrust (same 2.0-2.2 m/s^2 at full power, flat); the AP's take-off-roll directional loop (rudder +-0.5 at ~1 Hz, the tail wheel's breakout) is a knife edge on master too (base escapes at 6 s) and the mount's +1.85 kg aft tips it. The game's own host lifts off at 15 s on both. The mount + FLAGSHIP's axes fix go together in L40S; the roll loop goes to A0's gear & taxi package (WS-110 / WS-065b / K5).
+- BATTERY (14 chunks, 11b5ddd97) by check name vs L40Q / L40P: NEW reds, each answered:
+  - SKIS and POD: the rod-boom witnesses (the v7 ultralight, the Super Petrel copy, the twin floatplane) fly new steps by design (WS-065 params.thrAxis) - RE-ANCHORED on this tree with the reason in each base file's note (skis/base.json, _pod_base.json); POD's 'NO BASE' rows are master's own and left as they were.
+  - FLIGHTQ (the Birdman witness flew better and passed bank) and REALBAND / ENGCONFIG rows of the Chinook + v8 pusher: from ws068-mount, gone with its revert (FLIGHTQ PASS on the reverted tree).
+  - ENGCONFIG fingerprints of the rod cards and STOL's 'draws to the bit master did' rod rows: by design (WS-065), gates already red on master - not re-pinned (a re-pin would clear master's reds).
+  - TOW ALTIPORT / PAGE: reached now that the Archaeopteryx lands its tow circuit (no 1800 s wall); both red on base too (ALTIPORT run alone identical; PAGE's 'plate' hook absent on master).
+  - JOINPARITY 'no tool flies a validated build raw': master's own row, + mobile-loop's three new gates (_ctxrestore, _phonefx, _phonetrip) - PERF-SLIDERS asked to route them through the join (L40S).
+## EDITOR-WINS 6 - WS-103, the rod truss's cabin-side heights (29 Nov 2026)
+
+The user (via A0, 29 Nov): "the ability to edit the top/bottom heights of the taper section on the cabin side ... when
+it's a rod boom and the taper becomes this supporting structure ... on the Chinook ... the top height of this section
+comes under the engine". Two rows, Taper section > tightening, shown on a rod with a taper and no hull:
+`taperRootTopY` / `taperRootBotY` (cage units). ABSENT = follow: the truss lands on the bulkhead's ceiling / floor
+corners as before (bit-identical; the follow readout is `sheet.taperRoot`, published by cageInterior's rod block). A set
+height slides that side's root node along the bulkhead wall (between the corner and the waist node) and adds ONE cross
+tube between the two nodes; the top tubes and the TAPER-SHELL cover follow the nodes. Drawn members only: the cage's
+rings and skin do not move, so the frame's stations (61_gen_frame.js ST[], FLAGSHIP's WS-068 bearers) do not either.
+GATE PARTS pins it (follow = corners bit for bit, one cross tube at the set height, the lowered cover faces out).
+The Chinook card's own truss height is editor-wins-7, cut on FLAGSHIP's claude/ready/ws068-mount.
+
+## EDITOR-WINS 7 - the Chinook's truss top under its engine (WS-103's test case, 29 Nov 2026)
+
+The user (via A0, 29 Nov): "go on ws-103, and you may lower the chinook yourself first, so you can test a latest
+version". Cut on FLAGSHIP's claude/ready/ws068-mount (875482d01) with editor-wins-6 merged in. The live Chinook (plane
+list row 8, `builds/chinook_2026-09-21_corrected.json`, REALBAND's chinookm) gets `taperRootTopY: 0.42` (cage units).
+Measured headless on the merged tree (|x| < 0.35, the truss span z 0.336-0.986): the truss's cabin-side top followed
+the bulkhead's ceiling corners at 0.905 and its cover topped out at 0.945, INTO the engine (its underside 0.50-0.56 over
+the span); at 0.42 the cover tops out at 0.463, 0.057 cage units (4.2 cm) under the engine at the bulkhead and falling
+to the rod's crown at the collar. The truss is drawn members only: the frame (FLAGSHIP's bearers) does not move.
+The shed's stock row (`_cage_page5.js` "chinook") is not touched.
+## READY ws068-axes (FLAGSHIP, Mon 30 Nov 2026; on claude/ready/ws068-mount 875482d01) - claude/ready/ws068-axes, for L40S, WITH the mount
+- THE USER (29 Nov), watching the Chinook with mount + axes on a real page (the stock card's AP circuit; the STOL card's bumpy short-strip landing, ?farslots=0): "very good landing ... Other than that, all good". The one complaint left, the gear's aft fitting sliding on the skin at the touch, is WS-111 (its own branch, claude/ws111-leg-members baacc7f2d, L40T).
+- FIX (d852ca09b): a rod boom's body frame turns with its CABIN BOX (refs.attAft = the box's last ring), not the wagging tail post. 30_solver genAttFrame / genAttBasis / genAttXAft / bodyRateAtt; 61_gen_frame refs.attAft (rod booms only); sim_view.js axes() draws on the same frame. Without attAft, every byte is the old frame.
+- NODE AP circuit, L40R vs the fix (19 rod cards): stock Chinook fin 66 mm at 2.87 Hz -> 26 mm at 0.32 Hz; the yaw the AP senses vs the cabin's 12.5/4.3 -> 3.59/3.68 deg/s; the original Chinook 2.13 Hz -> 0.37 Hz; Birdman 2.79 Hz -> 0.21 Hz; every other rod card the same phases within 2 s.
+- BIT-IDENTITY (ax_ident): every non-rod card's def and 4 s sim are the old bytes. The rod cards: nodes and beams the same; params within 4e-13 relative (the generator's trim sim reads the new frame: chinook 7 numbers, rufus 10, twin 6).
+- GATES, FOCUSED (the box was the user's 21:40-02:00, so not the full battery): the gates that fly or measure rod cards, base 875482d01 vs this, by check name:
+    RODROW, ULTRALIGHT, LIGHTWING, MONOWHEEL, MOUNT, FRAMES, CGBAND: PASS both.
+    REALBAND: chinookm's standing height 2.1241 -> 2.09331 m (REALBAND tilts the drawn plane by sim.axes()' settled deck angle, now the cabin's); RE-PINNED by hand for that one number (history row 2026-11-30, the reason in it; a --write sweep needs the box). Nothing else moved past its tolerance.
+    STOL "every card ... to the bit master 1a223f427 did": red on the base too; the fix adds exactly the rod cards (chinook, roadster, ul1, floatplane, pusherPod, mw5, archaeopteryx, rufus: def by the params' rounding, 4 s by the frame). Expected; not re-pinned (a master tripwire).
+    DESIGNCHECK (the carbon post's 200 N sideways), PETRELTRIM (STABLE MIN/TYP margin), TAILWHEEL (I down & out, K5): the same checks red on the base.
+    NOT RUN (stopped for the user's quiet): GEN, GLIDE, UNIFY, APSMOOTH, SIMDIVERGE, ARCHETYPES, DESIGNSIM, TOW. L40S's battery covers them.
+## WS-105 LIVERY-FRAME (AIRCRAFT-LOOKS, Sun 29 Nov 2026, ~14:00) - the flown aeroplane reads its livery in the garage's frame
+- The user (29 Nov): "there is still a discrepancy in the livery coordinates for the chinook; there is a bigger black section below the glazing in the world than in the editor. Ensure the rotation is well taken into account, and all other parameters".
+- THE CAUSE: the garage reads every box decal (side / plan; also the weathering, the holes, the marks: everything on aeroskin's uCraftInv) in the cage MOUNT's frame. The flown model's vertices are mount-local carried by the bake's map data.cageM (-> (-z, y, x) -> the G54.2 / G337 basis: the body axis's turn and the shear between it and the structure's up). Every flown reader used the plain model axes instead, so every box was read tilted.
+- THE FIX, one map everywhere: aeroskin aeroCraftOfModel(THREE, cageM) = P(the cage's axes) x cageM^-1 (the old map when a payload has no cageM). Commits on claude/ready/ws105-livery-frame:
+  - 740cf3ac2 app.js poseModel: the flown frame at model.grp x cageM, with the cage's axes;
+  - 8cbca4f1d the cage mount's frame only while the cage is drawn (craftInShed, the take-off portraits);
+  - ebb76e719 flown_bake.js craftP (the flown atlas, ?flownbake=1: the bake is DEFERRED in the browser since 21 Nov), parked.js (the parked bake and each placement), plane_shot.js --takeoff (it forced the old frame itself, which is why slots 2-3's portraits never moved);
+  - a587391f8 the helper in aeroskin's node exports.
+- GATE LIVERYFRAME (new, core; the Chinook, the Carbon Cub, the Petrel):
+  - F1 cageM is the bake's map;
+  - F2 poseModel's wiring;
+  - F3 every decal field the flight reads is the garage's;
+  - F4 aeroCraftOfModel lands every skin point on the garage's craft point (0.1 mm), and the three files are pinned.
+  - PASS on a587391f8; FLOWNBAKE PASS. On 740cf3ac2, DMGSETTLE / DMGWALL / CONTACT / SHADOWSKY / SKINMAT / PARKED were red with lines identical to master's.
+- THE 21 CARDS WHOSE FLOWN LIVERY MOVES. Old error = the most along / up over the skin, mm. Every player card with side / plan markings; tools-mine ws105_measure.js, the gate's own report over plane_lists.json:
+  - 2 Jodel D112 6/191 · 8 Chinook 4/158 · 9 Stearman-alike 1/58 · 10 Tiger Moth-alike 1/75 · 11 Camel-alike 0/12
+  - 12 DC-3-alike 1/191 · 25 PA-18 on floats 5/170 · 41 Super Petrel LS 18/348 · 47 Carbon Cub SS 5/170 · 50 Cessna 172 8/226
+  - 61 Electric trainer 1/59 · 4 Cessna 172 floats (career) 0/30 · 26 Client Cub 5/170 · 6 Twin busher floats 4b 7/221 · 13 STOL Cub 5/170
+  - 17 ugly bi 8/226 · 18 mosquito 6/171 · 21 pusherLight 4/155 · 22 twinBoomFail 3/126 · 57 PC-6 Turbo Porter 4/188 · 58 PC-6 on Wiplines 4/188
+- OWED, in the landing train (A0's slots):
+  - (a) the hero re-bake of those 21 cards (their portraits were shot through the old frame);
+  - (b) the parked RE-COOK of arch:c172, arch:chinook, arch:cub and arch:jodel (media/parked). The static trio (arch:cub, arch:c172, arch:jodel) bypasses the running-build key and would keep the OLD livery silently until re-cooked; arch:chinook's signature reads stale and is captured live.
+- OPEN FINDING (slot 1, 29 Nov):
+  - page_rig with a seeded flydiy.wip (the Chinook, fleet=0) was "not flying after 8 Go clicks" twice: fl2 mode-ws, craftAway 1, BOOT 'loading'.
+  - In slot 4, tools/live_driver.js with the same seeded build rolled out to the stand twice in about 3 min each (one #bGo click, then waiting for "Fly the circuit"). So the difference is page_rig's flow, not the seed.
+  - To do (A0): try page_rig on master once without the seed and once with it, after L40R.
+  - Rig note: FLOWN_BAKE is null in the browser now (deferred), so a bake-vs-live rig needs ?flownbake=1.
+- THE STILLS (slot 4, ebb76e719 - a587391f8 adds only the node export - plane_shot hero:90/2/30): the flown Chinook's take-off portrait - the live shader the world flies - no longer has the thick black band under the glazing and round the nose; it matches the garage's. Before (master): the band, in slots 2-3 and on master alike.
+
+## PICTURES-REBAKE (AIRCRAFT-LOOKS, Sun 29 Nov 2026, 17:21-17:39 GPU) - every thumb and hero, on top of WS-105
+- The user (29 Nov): "the thumbnail pictures for the cessna is outdated, as well as the chinook, and some have no pictures, like the archeaopteryx. Can we rebake those?"
+- Tree: master 9a3445ea9 + claude/ready/ws105-livery-frame a22ce7cbb; ready claude/ready/pictures-rebake-1. WS-105's owed hero re-bake (the 21 cards) is in it.
+- Baked: thumb_bake.js whole bakes (thumbs, then --hero) with --plus list:1,7,25,26,41,47,50,53,54,61,85,38,48,49,90 and the ten arch: keys. 60 heroes, 66 thumbs.
+- New pictures: list:61 Electric trainer, list:85 Archaeopteryx-alike, list:48, list:49, list:90.
+- No picture still:
+  - list:38 / cand:sailPlane.json - plane_shot refuses it ("the page's build is not the file's (99 of 111 cage rows equal)"); the old file loads differently in today's garage. It never had one.
+  - list:52 - its file builds/cessna172r_floats_2026-11-08.json is missing.
+- thumb_bake.js: a Market design with no patch whose build file is a plane-list row's own file with no `over` takes that row's picture (design:c172 -> list_50.webp, as FRAME-DRAWN-3 set by hand on 24 Nov for GATE ASSETS' dupes; the bake had undone it).
+- Removed: the thumbs and heroes of cand:birdman.json and cand:build_v7_twin_2026-09-04.json (gone from the pool; the prune does not run while a pool plane - sailPlane - is missing).
+- Gates: MEDIA, ASSETBUDGET, PLANETHUMB, FLOWNBAKE, LIVERYFRAME PASS. ASSETS FAIL only on "mats: tools/_cowl_gen.js has 2", that file identical to master's (dupes pass).
+- Queue note: at 15:24 the --gpu waiter jumped FLAGSHIP and PERF-LEAD (cpu_token v8: the first queue name WITH a fresh WAIT marker goes, and theirs had none); stopped at A0's word, re-armed behind a wrapper that waits for no name above it in gpu_queue.txt.
+- Still owed (A0's train): the parked re-cook of arch:c172/chinook/cub/jodel (WS-105).
+## LOADING-SHOTS-2 (29 Nov 2026, for A0) - the user's new pictures, whole, behind the loading screen and the menu
+The user, 29 Nov: "D:\Dev\flydiy-notes\promo\manual\select\best contains new screenshots that should be used as
+backgrounds, and let's compress them so they don't make the loadings even longer. They should replace all old pictures,
+and I suggest image-1793954989710 (1) as the menu background"; then, on the 16:9 crops of claude/ready/loading-shots:
+"Why did you crop the pictures? I thought we could use the wide ones, cropped auto per screen resolution?"
+This ready replaces that one (built on master 9a3445ea9 again, not on it).
+- tools/shots_prep.py: every old row out, the 10 captures in, each frame WHOLE (5120x1440, 32:9; the four garage
+  captures lose only the 140 px strip on the right where the game's BACK pill sits). 3840 wide (75 %), WebP q75
+  (media_lib, the service worker's media cache and GATE MEDIA already carry WebP; every browser the game runs in
+  decodes it). A row's `fx` = the aeroplane's x in % of the frame, written into shots_pack.json.
+- build.js: each boot <figure> carries data-fx, its <img> object-position fx% 50% (and the Ken Burns transform-origin);
+  the carousel was object-fit: cover already. welcome.js: BACKDROP = 'image-1793954989710_1' (the float plane under
+  the northern lights) and the menu's background-position follows the figure's data-fx. A 32:9 screen sees the frame
+  whole; a 16:9 or phone screen a cut around the aeroplane.
+- media/tex/shots: 19 JPEGs 3373 KB -> 10 WebP 2300 KB. garage: northern lights 2560x720 160 (row 0, fetched with the
+  page, the garage's lightest), wooden shed nose-on 3840x1080 212, biplane 3840x1110 195, amphibian 181, engine bare
+  175, twin on floats 186; world: banking into the sun 3840x1080 36 (the roll-out's first), lifting off the grass 378,
+  over the cable car 352, down in the scrub (rain) 3200x900 q70 419.
+- Card check (geometry of style.css drawn over the cuts, no browser run): at 16:9 no aeroplane under the carousel card
+  or the loading panel; at 375 px the top card touches the amphibian's upper wing and the low-wing over the cable car
+  (the aeroplane sits high in that frame; a cover cut cannot move it down).
+- Left out: the folder's two WhatsApp pictures (1600x1066): plaque cards (cream sheet, figures table), not scenes.
+- GATES (cpu token, --jobs=1): MEDIA ASSETS BOOT UISMOKE UISMOKE-PHONE BUILT COMMITHYGIENE NAMES: the same reds as
+  master 9a3445ea9 (ASSETS mats: tools/_cowl_gen.js; NAMES: "Alaska" in aeroskin.js / livery_marks.js), no new red.
+  index.html 6.54 MiB gzipped.
 ## MOBILE-LOOP 4 - JOINPARITY's door for the three phone gates; LANDSCAPE IS THE PHONE'S WAY (WS-097) (MOBILE-LOOP, 29 Nov 2026, claude/ready/mobile-loop-4)
 READY. Stacked on mobile-loop-1/-2/-3/-3b: merge with or after them.
 - JOINPARITY (A0, L40R: "no tool flies a validated build raw" listed my three): GATES CTXRESTORE / PHONEFX / PHONETRIP name the Cub through the load door (tools/_load_build.js VALIDATED.cub.build; the page then loads it as its autosave, its own chain). The row now lists only master's old offenders (large_hangar_shot, large_hangar_store_shot, _muddeposit, _qscut, _tutorlock, _unify).
@@ -320019,6 +320257,33 @@ READY. Stacked on mobile-loop-1/-2/-3/-3b: merge with or after them.
 - GATES (the tree of this ready, built): PHONELAND, CTXRESTORE, PHONEFX, PHONETRIP, UISMOKE-PHONE PASS. JOINPARITY: the raw-door row = master's six only (my three gone); its three node = page rows (metal Cessna mass / engine x, twin floatplane) are the join capture's staleness ("the load chain's files changed since the capture of 2026-11-22"), not this ready's (no cage / physics / join-chain file touched) - not control-checked on a bare master before the quiet window.
 - OPEN: the landscape stills at 800x375 / 915x412 (menu, loading over loading-shots-2's pictures, garage) - tools/phone_still.js needs playwright, absent on the box; next with Chrome over CDP. The S20's SECOND one-page Test hang (?phtrip=1 only; the default trip unchanged) is still being reproduced.
 - phone_edit --trip: stops with a clear line when the phone's tab is hidden (the 15:22 re-time came back all zeros that way); a probe that times out while the page is busy waits on.
+
+## WING-FILLET (cloud, Sun 29 Nov 2026) - the wing root's fillet, a garage option; line on L40Q 9a3445ea9, carried on claude/physics-audit (2nd parent of its head). NOT ON MASTER.
+The user (through A0): "give it to the old physics session, and land this as an option" - FUSELAGE-DRAG builds 12 / 12b's drawn fillet, for the DC-3, generic.
+- THE ROW: wgFillet (the wing's options), the fillet's radius at the trailing edge in root chords, 0..0.2; 0 = none, ABSENT (CAGE_DEFAULT_ABSENT, GEN_CAGE_ROW_NEUTRAL, `absent: 0`).
+- DRAWN (tools/_cage_wing.js wfDraw): a ball of that radius rolled along the root between the body and the wing as they stand; eased lines, a conic blend, a tapering tail. Nothing at 0.
+- BILLED: the root junction's drag x genFilletLeft (60_gen_spec GEN_FILLET: a full fillet, 0.08 c, leaves 0.3 of it; x 1 exactly at 0); its skin 3.0 kg/m2, its own ledger line 'fillet' (61_gen_frame 5e).
+- THE DC-3 (builds/candidates/dc3_2026-10.json wgFillet 0.08): +13.7 kg fillet, empty 7936.6 -> 7952.8 kg (the frame re-sizes for it; 16 kg further from the book's 7630-7650 - named for the user),
+  body CdA 1.8738 -> 1.8611 m2, glide 14.5 -> 14.6 (book 14.7), every real_check row in its band. Its fiche physics page re-baked; REALBAND re-written (only the DC-3's figures move).
+- GATES (master vs line, here): every check line of SKIS REALBAND PARTS DESIGN NEWPLANE BUILT STOL CLIP POD ENGCONFIG identical by value bar timings (bit-identical off); STOL CLIP POD ENGCONFIG red on master too.
+- STILLS TO SHOOT ON THE BOX: the DC-3's starboard root from aft-above and from ahead-below, its plan view, in the garage and on the ground in the game; the Cub and the Jodel at wgFillet 0.04 and 0.12 (one view each).
+- Note: reports/WING-FILLET-READY.md. claude/ready/wing-fillet-option NOT pushed (this session's clearance is claude/physics-audit only).
+
+## L40S (A0, Mon 30 Nov 2026) - perf-lead-18 (farslots ON), the Chinook mount + axes (WS-068, the user validated), the livery frame re-bake (WS-105), full-frame loading pictures, car shadows in the world, the landscape phone (WS-097), the wing fillet as an option
+- Merged on ce878c683 (L40R): perf-lead-18 3f82cac4e, editor-wins-7 77597d158 (holds ws068-mount 875482d01 + editor-wins-6), ws068-axes 42d617f99, pictures-rebake-1 28624485f (holds ws105), loading-shots-2 bc6fc1d3b, garage-view-4 f6a87dba0, mobile-loop-4 8c68db444, wing-fillet-option 31aecbaae. REALBAND re-written on the merged tree (12c0e59af: mount, axes and fillet each moved chinookm). Then ws068-axes-2 6f4ff1fbb (FLAGSHIP: the SKIS re-anchor, fast-forward).
+- Train fix bf034246b: src/viewer/profile.js back to LF (mobile-loop-4 b6e1bbf4e wrote CRLF - COMMITHYGIENE); GATE PWA W1 asks orientation 'landscape' (WS-097, the user 29 Nov: the phone is landscape) - mobile-loop-4 changed the manifest without its gate. PWA, COMMITHYGIENE, PHONELAND PASS on the fixed tree.
+- A0's slip: the first battery (l40s_go.sh, 02:09) was never stopped when train_resume took over at 02:25 - two batteries ran on one tree until 08:30 (double heat; chunk am overwritten, re-run on 4d1ff91de). Memory rule: prove the first battery dead before a resume.
+- BATTERY (14 chunks, 3393e0237; ab + am re-run on 4d1ff91de) by check name vs L40R / L40Q - NEW reds, each tied by a bisect (174a89b0f perf-lead-18 / 2a5d93a58 +mount / 7e6a239eb +axes):
+  - COMMITHYGIENE, PWA: mobile-loop-4 - fixed on the train (above).
+  - ENGCONFIG fingerprints (pusher, chinook, ul1, twin, rufus), STOL rod rows: mount + axes by design (their ready notes); gates red on master - not re-pinned.
+  - SKIS (ul1, the Super Petrel copy - its carbon tail boom is a rod): ws068-axes reads a rod boom's attitude off its cabin box - RE-ANCHORED in ws068-axes-2 with the reason in skis/base.json.
+  - TAKEOFF turn-around stand, ul1: max stab roll 2.366 -> 2.504 deg against the < 2.5 bound - a real +0.14 deg (the AP's taxi steering reads the cabin frame), measured in both frames. CARRIED, the bound untouched (as K5) -> WS-135 FLAGSHIP.
+  - TOW CIRCUIT archaeopteryx: red BEFORE the L40S physics merges too (174a89b0f, 2a5d93a58: released at 95 m, capsized); axes brings the same CG-release pitch-up sooner (the 6 kN weak link breaks at 21.6 m). Master's own since L40R's late merges -> WS-134 FLAGSHIP.
+  - POD twinf rows: red before the physics merges too (master's own) - to check against L40R's re-anchor ee75900eb.
+  - DMGCERT: the same 6.49 g root-fitting break as L40R, on the right wing instead of the left (a tie flipped by the rounding).
+  - DMGFPS (2 rows): PASS on the L40S tip re-run (4d1ff91de) and on every bisect step - the double battery's heat.
+  - TAILWHEEL K5: carried since L40R (ruling (a), WS-065b).
+- FRAMECOST: still red on master since ~7 Nov - NOT 'master's own'; PERF-LEAD's bisect ties its steps (WS-126 the winch's +239 draws ready for L40T).
 
 ## MOBILE-LOOP 5 - THE PHONE'S GARAGE NEVER DROPS ITS RESOLUTION; the S20's one-page trip re-timed (MOBILE-LOOP, 30 Nov 2026, claude/ready/mobile-loop-5)
 - The user via A0, 30 Nov 01:30: render scale 0.5 on the phone yes, "don't downgrade the garage resolution in any case" - any scale-down is the flight's only. The phone's 0.5 (the laptop preset's) reached the GARAGE whenever GFX.apply ran there: the world built behind it on the one-page trip (?phtrip=1 - likely the user's "pixelated picture of the cub") or a graphics row changed in it. Now aa_resolve.js setFloor(f): the drawn scale is max(render scale, floor), the target rebuilt only when that changes; app.js holds the floor at 1 in the garage and 0 in the flight, on the PHONE PROFILE only (GARAGE_FULL; the desktop's garage keeps its preset's scale, unchanged - asked A0 whether the rule covers the desktop). FLYDIY_AA.report() carries floor and drawScale.
