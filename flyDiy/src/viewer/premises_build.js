@@ -169,6 +169,7 @@ function packedShape(THREE, pb, F, BAGS, Mw, cell) {
   const add = (p, mt) => {
     if (!p || p.e || !p.i || !p.i.length || !mt) return;
     if (mt.transparent && (mt.opacity < 0.5 || mt.depthWrite === false)) return;   // smoke, skirts, glows (shapeOf's ghost)
+    if (mt.userData && mt.userData.hitGround === true) return;   // (WS-131) the world's ground (a slipway's deck): shapeOf's rule
     let A = null; for (const [n, s, arr] of p.a) if (n === 'position' && s === 3) A = arr;
     if (!A) return;
     const base = pos.length / 3, n = A.length / 3; let y0 = Infinity, y1 = -Infinity;

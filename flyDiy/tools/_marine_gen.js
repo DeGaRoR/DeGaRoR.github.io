@@ -41,10 +41,13 @@ const { clamp, sub, add, mul, len, nrm, dot, crs, off, Bag, face, uvFrame, boxAB
 // guides, the beacon's mast; body: a pontoon's sides (grey plastic or concrete);
 // rock: the armour stone; net: the pens' netting, drawn as one translucent
 // sheet; buoy: the mooring floats; glass: a lamp's lens.
-const BAGS = ['deck', 'pile', 'beam', 'steel', 'body', 'rock', 'net', 'buoy', 'glass'];
+// WS-131: slab: a slipway's deck, its kerbs and its skirt (concrete, or the dark timber under the planks); planks: a
+// timber slipway's boards. Both are the WORLD'S GROUND (userData.hitGround): the deck is cut into world.terrainH
+// (27_premises 'slip'), which is what the wheels roll on - neither obstacle raster may make a staircase of it.
+const BAGS = ['deck', 'pile', 'beam', 'steel', 'body', 'rock', 'net', 'buoy', 'glass', 'slab', 'planks'];
 const EXTRA = [];
 const T = (typeof THREE !== 'undefined') ? THREE : null;
-const std = (col, o) => T ? new T.MeshStandardMaterial(Object.assign({ userData: { progOwner: 'props / marine kit / piers floats and pens' }, color: col, roughness: 0.92, metalness: 0.0 }, o || {})) : { color: col };
+const std = (col, o) => T ? new T.MeshStandardMaterial(Object.assign({ userData: { progOwner: 'props / marine kit / piers floats and pens' }, color: col, roughness: 0.92, metalness: 0.0 }, o || {})) : Object.assign({ color: col }, o && o.userData ? { userData: o.userData } : {});
 
 function makeMats() {
   const M = {
@@ -56,6 +59,9 @@ function makeMats() {
     rock: std(0x7c7a76, { roughness: 1.0 }),
     net: std(0x2f3a33, { roughness: 0.95, transparent: true, opacity: 0.30, side: T ? T.DoubleSide : 2, depthWrite: false }),
     buoy: std(0xe2583a, { roughness: 0.7 }),
+    // (WS-131) the slipway: weathered concrete (applyFinish turns it to timber for a wooden ramp); the planks' boards
+    slab: std(0xa29f96, { roughness: 0.93, userData: { progOwner: 'props / marine kit / piers floats and pens', hitGround: true } }),
+    planks: std(0x8b7f6b, { roughness: 0.94, userData: { progOwner: 'props / marine kit / piers floats and pens', hitGround: true } }),
     glass: std(0xfff2cc, { roughness: 0.3, emissive: T ? 0xffcc66 : undefined, emissiveIntensity: T ? 0.6 : undefined }),  // pre-ok: held x P below (preHold)
   };
   if (T && M.glass && typeof LIGHT_RIG !== 'undefined' && LIGHT_RIG.preHold) LIGHT_RIG.preHold(M.glass, 'emissiveIntensity', 0.6);   // G2620: the pier lamp's glass x P
@@ -65,7 +71,7 @@ const makeFinish = () => ({ MAT: makeMats(), SHADE_U: T && HG && HG.makeShadeU ?
 const DEFAULT_FINISH = makeFinish();
 const MAT = DEFAULT_FINISH.MAT;
 
-const KINDS = ['trestle pier', 'float dock', 'breakwater', 'wharf deck', 'net pens'];
+const KINDS = ['trestle pier', 'float dock', 'breakwater', 'wharf deck', 'net pens', 'seaplane ramp'];
 
 const DEF = {
   kind: 0,
@@ -84,13 +90,27 @@ const DEF = {
   crest: 6.0, crestH: 3.6, slope: 1.6, stones: 1, stoneR: 0.95, beacon: 0,
   // the net pens
   rows: 2, cols: 4, pen: 12, collar: 0.85, netD: 9, feedShed: 1, buoys: 1,
+  // the seaplane ramp (WS-131): a platform padL long at padH over the water, then a slope of 1 in `grade` to toeD
+  // under it (its length follows: (padH + toeD) x grade), rampW wide between its kerbs; rampMat 0 concrete, 1 timber
+  rampW: 12, padL: 15, padH: 1.2, grade: 9, toeD: 1.0, rampMat: 0, kerbs: 1, kerbH: 0.18,
   // the common ones
   floorY: 0, slopeX: 0, slopeZ: 0, seed: 1, weather: 0.6, aoGround: 0,
 };
 
+// THE RAMP'S ROWS (WS-131): the editor's knobs on a placed ramp too (its catalogue entry's `knobs`, premises_ui)
+const RAMP_ROWS = [
+  ['rampW', 'ramp width', 6, 40, 0.5, null, P => P.kind === 5],
+  ['padL', 'platform length', 4, 60, 0.5, null, P => P.kind === 5],
+  ['padH', 'platform over the water', 0.3, 4, 0.05, null, P => P.kind === 5],
+  ['grade', 'slope (1 in ...)', 5, 20, 0.5, null, P => P.kind === 5],
+  ['toeD', 'toe under the water', 0.3, 3, 0.05, null, P => P.kind === 5],
+  ['rampMat', 'material', 0, 1, 1, ['concrete', 'timber'], P => P.kind === 5],
+  ['kerbs', 'kerbs', 0, 1, 1, null, P => P.kind === 5],
+  ['bollards', 'bollards', 0, 1, 1, null, P => P.kind === 5],
+];
 const ROWS = [
   ['the water', [
-    ['kind', 'kind', 0, 4, 1, KINDS],
+    ['kind', 'kind', 0, 5, 1, KINDS],
     ['waterY', 'water level', -6, 3, 0.05],
     ['tide', 'tide range', 0, 8, 0.1],
   ]],
@@ -111,7 +131,7 @@ const ROWS = [
     ['lampSpc', 'lamp spacing', 6, 60, 1, null, P => P.lamps],
     ['ladder', 'ladder down', 0, 1, 1, null, P => P.kind === 0 || P.kind === 3],
     ['fenders', 'fender piles', 0, 1, 1, null, P => P.kind === 3],
-    ['bollards', 'bollards', 0, 1, 1, null, P => P.kind === 3],
+    ['bollards', 'bollards', 0, 1, 1, null, P => P.kind === 3 || P.kind === 5],
   ]],
   ['the float', [
     ['floatL', 'main float', 6, 120, 0.5, null, P => P.kind === 1],
@@ -145,6 +165,7 @@ const ROWS = [
     ['feedShed', 'feed shed', 0, 1, 1, null, P => P.kind === 4],
     ['buoys', 'mooring buoys', 0, 1, 1, null, P => P.kind === 4],
   ]],
+  ['the ramp', RAMP_ROWS],
   ['the finish', [
     ['seed', 'seed', 0, 9999, 1],
     ['weather', 'weathering', 0, 1, 0.05],
@@ -164,6 +185,9 @@ const PRESETS = {
   'wharf deck, small': { kind: 3, L: 24, w: 12, deck: 2.8, bay: 4.0, pilesPerBent: 4, rail: 0 },
   'net pens': { kind: 4, rows: 2, cols: 4, pen: 12, netD: 9 },
   'net pens, large': { kind: 4, rows: 3, cols: 5, pen: 14, netD: 12 },
+  // WS-131 (the user 30 Nov): the amphibians' ramp - 15 x 12 m of platform 1.2 m over the water, 19.8 m of 1 in 9 to
+  // 1 m under it; the tide mark a hand over the water (the slab wet and dark below it)
+  'seaplane ramp': { kind: 5, rampW: 12, padL: 15, padH: 1.2, grade: 9, toeD: 1.0, rampMat: 0, kerbs: 1, bollards: 1, tide: 0.35, lamps: 0, rail: 0 },
 };
 
 const CATS = {
@@ -172,6 +196,7 @@ const CATS = {
   'breakwater': 'landmark', 'breakwater, light': 'landmark',
   'wharf deck': 'industrial', 'wharf deck, small': 'industrial',
   'net pens': 'industrial', 'net pens, large': 'industrial',
+  'seaplane ramp': 'airport s',
 };
 
 // ---- the plan (headless, no geometry) -----------------------------------
@@ -182,6 +207,9 @@ function plan(P0) {
   if (kind === 1) {                                   // the float: the main plus its fingers
     L = Math.max(P.floatL, (Math.max(0, Math.round(P.fingers)) - 1) * P.pitch + P.fingerW) + (P.gangway ? P.gangL : 0);
     w = P.floatW + (P.fingers > 0 ? 2 * P.fingerL : 0);
+  } else if (kind === 5) {                            // the seaplane ramp: its platform, its slope, its kerbs
+    const S = slipOf(P);
+    L = S.x1 - S.x0; w = 2 * S.hw;
   } else if (kind === 4) {                            // the pens
     L = Math.round(P.cols) * P.pen + P.collar;
     w = Math.round(P.rows) * P.pen + P.collar;
@@ -200,6 +228,20 @@ function plan(P0) {
   const foot = [[-L / 2, -w / 2], [L / 2, -w / 2], [L / 2, w / 2], [-L / 2, w / 2]];
   return { kind, L, w, foot, name: KINDS[kind] };
 }
+
+// THE SLIPWAY'S PROFILE (WS-131), in the item's frame: x0 the platform's back, xb the head of the slope, x1 the toe,
+// hw the half width of the cut (the deck and its kerbs), yP / yT the platform's top and the toe over the water. The
+// ground under it is cut to exactly this (27_premises siteShelves 'slip'); the kit draws its deck on it.
+const KERB_W = 0.3;
+function slipOf(P0) {
+  const P = Object.assign({}, DEF, P0 || {});
+  const padL = clamp(+P.padL, 4, 60), padH = clamp(+P.padH, 0.3, 4), toeD = clamp(+P.toeD, 0.3, 3), grade = clamp(+P.grade, 5, 20);
+  const sl = (padH + toeD) * grade, L = padL + sl;
+  return { x0: -L / 2, xb: -L / 2 + padL, x1: L / 2, hw: clamp(+P.rampW, 6, 40) / 2 + (P.kerbs ? KERB_W : 0), deckHw: clamp(+P.rampW, 6, 40) / 2,
+           yP: padH, yT: -toeD, slope: sl, grade, padL };
+}
+// the deck's height over the water at x along it (the profile; the same expression as the modifier's target)
+const slipY = (S, x) => (x <= S.xb ? S.yP : S.yP + (S.yT - S.yP) * (x - S.xb) / (S.x1 - S.xb));
 
 // a little deterministic stream, the village's
 function rng(seed) {
@@ -480,6 +522,71 @@ function buildPens(bags, P, PL, g, wy, rnd, lights) {
   return { deckY: y, pens: R * C, ex0, ex1, ez0, ez1 };
 }
 
+// THE SEAPLANE RAMP (WS-131, the user 30 Nov: "a simple asset, but well made ... A flat part as a platform to start from,
+// then a slope getting into the water"). ONE SLAB on the cut ground: its deck exactly on the profile the world cut
+// (slipOf, + DECK_LIFT so the 0.5 / 2 m terrain under it never shows through), a skirt down into the bank on every side
+// (the feather meets the deck at its edge; the skirt hides the coarse ground mesh's chord), a toe footing, kerbs along
+// both sides; timber = boards across on a dark sub-deck. Its tide mark (applyFinish, P.tide over the water) makes the
+// part under the water wet, dark and weedy. Cost: the slab (+ the planks on timber) and two steel bollards - two draws
+// on concrete, ~150 triangles. The deck is the WORLD'S GROUND (27_premises 'slip'), so its bags carry hitGround.
+const DECK_LIFT = 0.02, SKIRT = 1.5;
+function buildRamp(bags, P, PL, g, wy0, rnd, lights, lod) {
+  const S = slipOf(P), timber = Math.round(+P.rampMat) === 1;
+  // the water the cut used: the composer's (P.waterY); with none, the platform on the ground at its middle (the shelf's own fallback)
+  const wy = isFinite(P.waterY) ? wy0 : g((S.x0 + S.xb) / 2, 0) - S.yP;
+  const yAt = x => wy + slipY(S, x) + DECK_LIFT;
+  const B = bags.slab, hw = S.deckHw, kw = P.kerbs ? KERB_W : 0, ow = hw + kw, kh = P.kerbs ? clamp(+P.kerbH || 0.18, 0.08, 0.4) : 0;
+  const xs = [S.x0, S.xb, S.x1];
+  const up = [0, 1, 0];
+  // the deck: the platform and the slope (two planes, the crease at xb); on timber a sub-deck 4 cm down under the boards
+  const subD = timber ? 0.04 : 0;
+  for (let i = 0; i < 2; i++) {
+    const a = xs[i], b = xs[i + 1];
+    face(B, [[a, yAt(a) - subD, -hw], [b, yAt(b) - subD, -hw], [b, yAt(b) - subD, hw], [a, yAt(a) - subD, hw]], up,
+         uvFrame([a, yAt(a), -hw], nrm([b - a, yAt(b) - yAt(a), 0]), [0, 0, 1]));
+  }
+  // the boards (timber): across the ramp, 0.28 m with a 2 cm gap, a board boundary on the crease; far LODs keep the sub-deck
+  if (timber && !(lod >= 2)) {
+    const bw = 0.30;
+    for (let i = 0; i < 2; i++) {
+      const a = xs[i], b = xs[i + 1], n = Math.max(1, Math.round((b - a) / bw));
+      for (let k = 0; k < n; k++) {
+        const u0 = a + (b - a) * k / n + 0.01, u1 = a + (b - a) * (k + 1) / n - 0.01;
+        face(bags.planks, [[u0, yAt(u0), -hw + 0.05], [u1, yAt(u1), -hw + 0.05], [u1, yAt(u1), hw - 0.05], [u0, yAt(u0), hw - 0.05]], up,
+             uvFrame([u0, yAt(u0), -hw], [0, 0, 1], nrm([u1 - u0, yAt(u1) - yAt(u0), 0]), [rnd() * 3, rnd() * 3]));
+      }
+    }
+  }
+  // the kerbs: a band kw wide, kh over the deck, along both sides (their tops follow the profile)
+  if (kw > 0) for (const sd of [-1, 1]) for (let i = 0; i < 2; i++) {
+    const a = xs[i], b = xs[i + 1], zi = sd * hw, zo = sd * ow;
+    face(B, [[a, yAt(a) + kh, zi], [b, yAt(b) + kh, zi], [b, yAt(b) + kh, zo], [a, yAt(a) + kh, zo]], up);
+    face(B, [[a, yAt(a) - subD, zi], [b, yAt(b) - subD, zi], [b, yAt(b) + kh, zi], [a, yAt(a) + kh, zi]], [0, 0, -sd]);
+  }
+  // the skirt: the outer sides (from the kerb's top) and the two ends, SKIRT under the deck; the toe a footing 0.6 m deeper
+  for (const sd of [-1, 1]) for (let i = 0; i < 2; i++) {
+    const a = xs[i], b = xs[i + 1], z = sd * ow, t = kh;
+    const da = SKIRT + (i === 1 ? 0.6 * (a - S.xb) / (S.x1 - S.xb) : 0), db = SKIRT + (i === 1 ? 0.6 : 0);
+    face(B, [[a, yAt(a) + t, z], [b, yAt(b) + t, z], [b, yAt(b) - db, z], [a, yAt(a) - da, z]], [0, 0, sd]);
+  }
+  face(B, [[S.x0, yAt(S.x0) + kh, -ow], [S.x0, yAt(S.x0) + kh, ow], [S.x0, yAt(S.x0) - SKIRT, ow], [S.x0, yAt(S.x0) - SKIRT, -ow]], [-1, 0, 0]);
+  // the toe's end face, down to the footing
+  face(B, [[S.x1, yAt(S.x1) - subD, -ow], [S.x1, yAt(S.x1) - subD, ow], [S.x1, yAt(S.x1) - SKIRT - 0.6, ow], [S.x1, yAt(S.x1) - SKIRT - 0.6, -ow]], [1, 0, 0]);
+  if (kw > 0) for (const sd of [-1, 1]) {   // the kerbs' ends over the deck, at the back and at the toe
+    face(B, [[S.x0, yAt(S.x0) - subD, sd * hw], [S.x0, yAt(S.x0) + kh, sd * hw], [S.x0, yAt(S.x0) + kh, sd * ow], [S.x0, yAt(S.x0) - subD, sd * ow]], [-1, 0, 0]);
+    face(B, [[S.x1, yAt(S.x1) - subD, sd * hw], [S.x1, yAt(S.x1) + kh, sd * hw], [S.x1, yAt(S.x1) + kh, sd * ow], [S.x1, yAt(S.x1) - subD, sd * ow]], [1, 0, 0]);
+  }
+  // two mooring bollards on the kerbs at the head of the slope (a line ashore while the floats sit at the toe)
+  if (P.bollards && kw > 0 && !(lod >= 2)) for (const sd of [-1, 1]) {
+    const x = S.xb - 1.2, z = sd * (hw + kw / 2), y = yAt(x) + kh;
+    cyl(bags.steel, [x, y, z], [0, 1, 0], 0.13, 0.45, 8, true, {});
+    cyl(bags.steel, [x, y + 0.45, z], [0, 1, 0], 0.18, 0.1, 8, true, {});
+  }
+  // the ground the deck IS, in the item's frame (the people and the yard stand on it; stats.ground)
+  const groundAt = (lx, lz) => (Math.abs(lz) <= ow ? yAt(clamp(lx, S.x0, S.x1)) : g(lx, lz));
+  return { deckY: wy + S.yP + DECK_LIFT, top: wy + S.yP + DECK_LIFT + kh, slip: S, waterLine: wy, groundAt };
+}
+
 // ---- build --------------------------------------------------------------
 function build(P0, lod, F) {
   const P = Object.assign({}, DEF, P0 || {});
@@ -500,6 +607,7 @@ function build(P0, lod, F) {
   else if (PL.kind === 1) out = buildFloat(bags, P, PL, g, wy, rnd, lights);
   else if (PL.kind === 2) out = buildMound(bags, P, PL, g, wy, rnd, lights);
   else if (PL.kind === 3) out = buildWharf(bags, P, PL, g, wy, rnd, lights);
+  else if (PL.kind === 5) out = buildRamp(bags, P, PL, g, wy, rnd, lights, lod);
   else out = buildPens(bags, P, PL, g, wy, rnd, lights);
 
   let tris = 0, verts = 0, nan = 0; const per = {};
@@ -519,7 +627,7 @@ function build(P0, lod, F) {
     lod: lod === undefined ? 0 : lod, tris, verts, per, bbox: bb, nan, degen: 0,
     kind: KINDS[PL.kind], role: 'marine', foot: PL.foot,
     // every generator publishes a height function: the DECK is what stands on this
-    ground: () => deckY, floorY: deckY, waterY: wy, deckY,
+    ground: out.groundAt || (() => deckY), floorY: deckY, waterY: wy, deckY,
     ridgeY: bb.y1, eaveY: deckY, footprint: PL.L * PL.w, area: PL.L * PL.w,
     lit: { windows: 0, panes: 0, bulbs: 0, lights: lights },
     groundAO: [],
@@ -531,13 +639,15 @@ function applyFinish(P, F) {
   if (!T) return;
   const M = F ? F.MAT : DEFAULT_FINISH.MAT, SHADE_U = F ? F.SHADE_U : DEFAULT_FINISH.SHADE_U;
   if (!HG || !HG.shadeHouse) return;
-  for (const k of ['deck', 'pile', 'beam', 'steel', 'body', 'rock', 'buoy']) HG.shadeHouse(M[k], SHADE_U);
+  // (WS-131) a timber slipway's sub-deck and kerbs are the dark timber, a concrete one's the weathered concrete
+  if (M.slab && M.slab.color && M.slab.color.setHex) M.slab.color.setHex(Math.round(+P.rampMat) === 1 ? 0x5e5446 : 0xa29f96);
+  for (const k of ['deck', 'pile', 'beam', 'steel', 'body', 'rock', 'buoy', 'slab', 'planks']) HG.shadeHouse(M[k], SHADE_U);
   // salt and weed: the timber below the tide is darker and greener than the deck
-  for (const k of ['deck', 'pile', 'beam', 'body', 'rock']) HG.cloudWeather(M[k], P.weather === undefined ? 0.6 : P.weather, 0);
+  for (const k of ['deck', 'pile', 'beam', 'body', 'rock', 'slab', 'planks']) HG.cloudWeather(M[k], P.weather === undefined ? 0.6 : P.weather, 0);
   SHADE_U.uDirtTop.value = (P.waterY === undefined ? DEF.waterY : P.waterY) + (P.tide || 2.4);
   SHADE_U.uDirtH.value = Math.max(0.8, P.tide || 2.4);
   SHADE_U.uDirtK.value = 0.55; SHADE_U.uNoiseK.value = 0.3; SHADE_U.uAOd.value = 0.3; SHADE_U.uSag.value = 0;
-  for (const k of ['deck', 'pile', 'beam', 'body', 'rock']) {
+  for (const k of ['deck', 'pile', 'beam', 'body', 'rock', 'slab', 'planks']) {
     const ud = M[k].userData && M[k].userData.dirt; if (!ud) continue;
     ud.uDirtGain.value = k === 'pile' ? 1.5 : 1.0;
     ud.uAgeDesat.value = 0.4; ud.uAgeDark.value = 0.35;
@@ -555,7 +665,7 @@ function randomMarine(seed) {
 }
 
 const catOf = name => CATS[name] || 'industrial';
-window.MARINE_GEN = { DEF, ROWS, PRESETS, BAGS, EXTRA, MAT, KINDS, build, plan, applyFinish, makeFinish, randomMarine, catOf };
+window.MARINE_GEN = { DEF, ROWS, PRESETS, BAGS, EXTRA, MAT, KINDS, build, plan, applyFinish, makeFinish, randomMarine, catOf, slipOf, slipY, DECK_LIFT, RAMP_ROWS };
 // THE CATALOGUE (PREMISES-CONTRACT section 2). ground.need is 'none': everything
 // here stands in the water on its own piles or floats on it, and cutting a shelf
 // under a pier would flatten the seabed into a table.
@@ -568,7 +678,13 @@ window.MARINE_GEN.CATALOGUE = Object.keys(PRESETS).map(name => {
     params: ov => Object.assign({}, Pd, ov || {}),
     foot: P => plan(Object.assign({}, Pd, P || {})).foot,
     keepOut: 2,
-    ground: { need: 'none', standing: 'none' },
+    // (WS-131) the seaplane ramp CUTS its ground: the world's terrain under it is its deck's profile ('slip'), so the
+    // wheels roll on what is drawn; everything else stands in the water on its own piles or floats
+    ground: Math.round(Pd.kind) === 5 ? { need: 'slip', standing: 'none', falloff: 4, slip: P => slipOf(Object.assign({}, Pd, P || {})) } : { need: 'none', standing: 'none' },
+    // (WS-131) where it reads its water (27_premises placeSite / siteShelves): the ramp at its toe, in the water it runs into
+    waterAt: Math.round(Pd.kind) === 5 ? (P => [slipOf(Object.assign({}, Pd, P || {})).x1 - 0.5, 0]) : undefined,
+    // (WS-131) the knobs a placed item shows in the scenery editor's inspector (premises_ui: the item's P)
+    knobs: Math.round(Pd.kind) === 5 ? RAMP_ROWS.map(r => r.slice(0, 6)) : undefined,
     size: P => { const pl = plan(Object.assign({}, Pd, P || {})); return { L: pl.L, w: pl.w }; },
     hooks: () => [], hooksOf: () => [], lod: { dist: [0, 220, 700, 1800] },
     slots: {}, tags: ['marine', KINDS[Math.round(Pd.kind)]], role: 'marine',

@@ -1790,6 +1790,23 @@ function mount(host, ctx) {
         rows.slider(insp, 'turn (°)', -180, 180, 1, () => (it.yaw || 0) * 180 / Math.PI, v => ed(x => { x.items.find(q => q.id === it.id).yaw = v * Math.PI / 180; }, 'turn of ' + it.id, 'yaw:' + it.id), v => v.toFixed(0) + '°');
         // (v1.35, G2890) the lot's ground under it: drawn (never under the water line), or the island's own
         rows.check(insp, 'its lot\'s ground drawn', () => !(it.P && it.P.plotGround === false), v => ed(x => { const q = x.items.find(o => o.id === it.id); q.P = Object.assign({}, q.P); if (v) delete q.P.plotGround; else q.P.plotGround = false; }, 'lot ground of ' + it.id));
+        // (WS-131) THE ENTRY'S KNOBS: a catalogue entry that declares `knobs` (its generator's rows: [key, label, min, max,
+        // step, choices]) gets them here, written into the item's P over the preset's (the seaplane ramp's width, platform,
+        // slope, toe, material...); a knob at the preset's value is dropped from the record
+        { const en = E && E.get((ctx.catalogue.aliases || {})[it.key] || it.key);
+          if (en && Array.isArray(en.knobs) && en.knobs.length) {
+            const base = k => (en.P && en.P[k] !== undefined ? +en.P[k] : 0), cur = k => (it.P && it.P[k] !== undefined ? +it.P[k] : base(k));
+            const setK = (k, v, why, co) => ed(x => { const q = x.items.find(o => o.id === it.id); q.P = Object.assign({}, q.P); if (Math.abs(v - base(k)) < 1e-9) delete q.P[k]; else q.P[k] = v; if (!Object.keys(q.P).length) delete q.P; }, why, co);
+            for (const [k, label, lo, hi, st, ch] of en.knobs) {
+              if (Array.isArray(ch)) rows.select(insp, label, ch.map((c, i) => [String(i), c]), () => String(Math.round(cur(k))), v => setK(k, +v, label + ' of ' + it.id));
+              else if (lo === 0 && hi === 1 && st === 1) rows.check(insp, label, () => !!cur(k), v => setK(k, v ? 1 : 0, label + ' of ' + it.id));
+              else rows.slider(insp, label, lo, hi, st, () => cur(k), v => setK(k, +v, label + ' of ' + it.id, 'knob:' + k + ':' + it.id), v => (+v).toFixed(st < 0.1 ? 2 : st < 1 ? 1 : 0));
+            }
+            if (en.gen === 'MARINE_GEN' && window.MARINE_GEN && window.MARINE_GEN.slipOf && en.ground && en.ground.need === 'slip') {
+              const S = window.MARINE_GEN.slipOf(Object.assign({}, en.P, it.P || {}));
+              rows.note(insp, 'the slope runs ' + S.slope.toFixed(1) + ' m at 1 in ' + S.grade + ' (' + (Math.atan(1 / S.grade) * 180 / Math.PI).toFixed(1) + '°); the ramp is ' + (S.x1 - S.x0).toFixed(1) + ' x ' + (2 * S.deckHw).toFixed(1) + ' m. Its platform end is the shore end: turn it so the slope runs out into the water');
+            }
+          } }
         rows.button(insp, 'remove ' + labelOf(it.key).split(' · ')[0], () => { ITEM_FOCUS = null; ed(x => { x.items = x.items.filter(q => q.id !== it.id); }, 'remove ' + it.id); });
       }
     } else if (layer === 'objects' && e.kind === 'animal') {

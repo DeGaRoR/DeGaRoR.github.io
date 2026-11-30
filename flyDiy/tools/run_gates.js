@@ -1086,7 +1086,11 @@ const GATES = [
   // the baked raster agrees with the live composition (WORLD-V2 6.3), and no
   // catalogue key is a literal in the editor (the contract held).
   { id: 'PREMISES', file: '_premises_check.js', tier: 'core' },
-  { id: 'PARKING', file: '_parking_check.js', tier: 'core' },   // PARKING-AREA (13 Nov): an area the parked fleet fills (25_airfield fleetSpots)
+  { id: 'PARKING', file: '_parking_check.js', tier: 'core' },
+  // WS-131 (the user 30 Nov): THE SEAPLANE RAMP - the marine kit's row, its ground cut into world.terrainH = the drawn deck,
+  // PAVED, the solver's ceiling, the obstacle rasters skipping it; the C172R on amphibious floats rolls from the platform
+  // into the water and taxis back up onto it (analytic world, the Sound's shore)
+  { id: 'WATERRAMP', file: '_ramp_check.js', tier: 'core', wall: 120 },   // PARKING-AREA (13 Nov): an area the parked fleet fills (25_airfield fleetSpots)
   // G2890 (SCENERY-ED-1): the scenery editor's HAND, headless - premises_ui.js under a DOM stub on the real core: a polygon's
   // corner added on its edge / picked / removed / subdivided / undone, the round pad, the smooth road's handles, the plot pick (~1 s)
   { id: 'SCENERYED', file: '_scenery_ed_check.js', tier: 'core' },
