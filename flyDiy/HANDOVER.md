@@ -320317,3 +320317,21 @@ The user (30 Nov ~21:40): "please make rocks placeable manually as assets".
 - The record carries `sink` (x size, as the cells and the chain read it) and `tilt` [rx, rz] (rad, <= 0.6): compose passes them only when present (a record without them composes to the byte as before; issues() refuses a wild lean or sink). PG.treeCellsOf is treeCells' grouping lifted (the page uses it); the lean turns the instance after its yaw; TREE_HITS.lyingTilt tops the chain by the lean's lift (lying's to the bit unleant).
 - GATE ROCKS (tools/_rocks_check.js, core, ~1 min): the record (sink, tilt, issues, the envelope round-trip), the scatter (n within r, seeded, the pool), the draw (25 boulders + a slab in a cell = one list a kind), the hit (the chain's footprint and top; the stock aeroplane at 0.35 throttle stopped by a 1.5 x coast_rocks_05 at HOME - x -43 against -60 without it, 5 members broken), the editor's wiring. FAILS on master (9). PREMISES, SCENERYED, UISMOKE, STAND, WORLD, HITBOX, AFB0220, PREMCOOK green.
 
+## WS-144 HOTFIX - THE PAPI / VASI FOLLOW THE RUNWAY INSPECTOR (1 Dec 2026; A0-RWYKIT helper; claude/ws144-papioff-hotfix off origin/master 94796d2f6)
+The user (1 Dec ~00:50): "the papi/vasi lights do not disappear when unselected". "Unselected" = the runway inspector's
+"lights at end k" set to none. Two causes, both on master's path (pattern_vis.js draws the PAPI / VASI boxes):
+- THE EDITOR'S OVERLAY (render_premises.js: every strip's taxi pattern while editing) built pattern_vis at its four call
+  sites WITHOUT the aerodrome; pattern_vis reads the record's `papi` off `core.aero` and, with none handed, stands a PAPI at
+  both ends - so in the editor a strip showed a PAPI at both ends whatever was chosen (none, VASI). Now every call hands
+  `aero: A` (the composed aerodrome, its `papi` the record's).
+- THE GAME'S OVERLAY (app.js patternVisFor: the route's field) was built once per route, off the aerodrome as it stood: an
+  edit of that field's lights reached it at the next route. Now `patWatch` ({ id, st, papi as built }) is compared every
+  frame with the field as composed now (one find, two short strings): a change rebuilds the overlay the next frame, a
+  field taken away drops it.
+GATE PAPIOFF (tools/_papioff_check.js, core, ~2 s, real three): none at both ends = no mesh drawn and no unit shown, over
+eight eyes x three levels (the day's 1.2 and two nights'); a PAPI at one end, none at the other = 4 units; a VASI at both =
+8; off then on = 0 then 8; no aerodrome handed = a PAPI at both ends (why every builder must hand one); the four editor
+calls hand `aero`, app.js carries the watch.
+WS-138 (the runway kit, claude/ws138-kit-1) takes the PAPI / VASI out of pattern_vis in its step 3 (the aids become the
+world's, every field's, the colour by the eye); PAPIOFF's rows move into GATE RWYKIT then, and the app.js watch retires
+with the overlay's PAPI.

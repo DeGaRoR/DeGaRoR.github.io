@@ -1508,6 +1508,9 @@ function make(THREE, scene, world, rec0, opts) {
   // geometry before that is given back, and handed to the part again. RC.flush (a full rebuild, the pavement's A/B, the
   // game out of the editor) starts over; ?pavcache=0 (window.FLYDIY_PAVCACHE = false) builds every road as before.
   const RC = { map: new Map(), flush: true, box: null, on: !(typeof location !== 'undefined' && /[?&]pavcache=0(&|$)/.test(location.search || '')) };
+  // (WS-144, the user 1 Dec: "the papi/vasi lights do not disappear when unselected") every overlay here is handed its
+  // aerodrome (`aero`): pattern_vis reads the record's PAPI / VASI / none off it - without it, a PAPI at both ends whatever
+  // the runway inspector said (GATE PAPIOFF)
   // (G2961 RUNWAY-ED-PERF) THE STRIPS' PATTERN VIS KEPT: while editing in the game every rebuild drew every strip's taxi pattern
   // again (sitePattern + buildPatternVis, each strip); a strip's is kept when its key (the strip + its aerodrome) is the same and
   // the rebuild's ground box missed it (PVC_PAD: the pattern's reach); a whole rebuild, the editor closed, ?pvcache=0 start over
@@ -1946,7 +1949,7 @@ function make(THREE, scene, world, rec0, opts) {
           { const c = PVC.map.get(r.id); if (c && keepPV.has(c.grp)) return; }   // (G2961) kept
           try {
             const pat = SITE.sitePattern(A, r.site || null);
-            const pv = window.PATTERN_VIS.buildPatternVis(THREE, pat, (x, z) => heightAt(x, z), { patternPath: SITE.patternPath, siteRunway: SITE.siteRunway });
+            const pv = window.PATTERN_VIS.buildPatternVis(THREE, pat, (x, z) => heightAt(x, z), { patternPath: SITE.patternPath, siteRunway: SITE.siteRunway, aero: A });
             const grp = pv.group || pv; if (pv.setLayers) pv.setLayers({ graph: true, slope: true, targets: true }); grp.name = 'pattern:' + r.id; G.runways.add(grp);
             if (usePV) { const bb = PG.polyBBox(PG.runwayBox(Object.assign({}, PG.RUNWAY_DEF, r), 0)); PVC.map.set(r.id, { key: pvKey(r, A), grp, bb: { x0: bb.x0 - PVC_PAD, z0: bb.z0 - PVC_PAD, x1: bb.x1 + PVC_PAD, z1: bb.z1 + PVC_PAD } }); }   // (G2961)
           } catch (e) { console.warn('premises pattern', r.id, e && e.message); }
@@ -1964,7 +1967,7 @@ function make(THREE, scene, world, rec0, opts) {
         const pm = new THREE.Mesh(geo, mat); pm.renderOrder = 2; pm.receiveShadow = true; pm.name = 'runway:' + r.id; pm.userData.premId = r.id; pm.userData.pavMat = true;
         G.runways.add(pm);
         if (SITE.sitePattern && window.PATTERN_VIS) {
-          try { const pat = SITE.sitePattern(A, r.site || null); const pv = window.PATTERN_VIS.buildPatternVis(THREE, pat, (x, z) => heightAt(x, z), { patternPath: SITE.patternPath, siteRunway: SITE.siteRunway }); const grp = pv.group || pv; if (pv.setLayers) pv.setLayers({ graph: true, slope: true, targets: true }); grp.name = 'pattern:' + r.id; G.runways.add(grp); } catch (e) { console.warn('premises pattern', r.id, e && e.message); }
+          try { const pat = SITE.sitePattern(A, r.site || null); const pv = window.PATTERN_VIS.buildPatternVis(THREE, pat, (x, z) => heightAt(x, z), { patternPath: SITE.patternPath, siteRunway: SITE.siteRunway, aero: A }); const grp = pv.group || pv; if (pv.setLayers) pv.setLayers({ graph: true, slope: true, targets: true }); grp.name = 'pattern:' + r.id; G.runways.add(grp); } catch (e) { console.warn('premises pattern', r.id, e && e.message); }
         }
         return;
       }
@@ -2013,7 +2016,7 @@ function make(THREE, scene, world, rec0, opts) {
       if (SITE.sitePattern && window.PATTERN_VIS) {
         try {
           const pat = SITE.sitePattern(A, r.site || null);
-          const pv = window.PATTERN_VIS.buildPatternVis(THREE, pat, (x, z) => heightAt(x, z), { patternPath: SITE.patternPath, siteRunway: SITE.siteRunway });
+          const pv = window.PATTERN_VIS.buildPatternVis(THREE, pat, (x, z) => heightAt(x, z), { patternPath: SITE.patternPath, siteRunway: SITE.siteRunway, aero: A });
           const grp = pv.group || pv;
           if (pv.setLayers) pv.setLayers({ graph: true, slope: true, targets: true });
           grp.name = 'pattern:' + r.id;
@@ -3858,7 +3861,7 @@ function make(THREE, scene, world, rec0, opts) {
           const S = PG.runwaySite(r, F) || {}, C = R0.site || {};
           if (C.parked) S.parked = C.parked;
           if (S.stand) S.stand.elev = C.stand && C.stand.x === S.stand.x && C.stand.z === S.stand.z ? C.stand.elev : +heightAt(S.stand.x, S.stand.z).toFixed(2);
-          const pv = window.PATTERN_VIS.buildPatternVis(THREE, SITE.sitePattern(A, S), (x, z) => heightAt(x, z), { patternPath: SITE.patternPath, siteRunway: SITE.siteRunway });
+          const pv = window.PATTERN_VIS.buildPatternVis(THREE, SITE.sitePattern(A, S), (x, z) => heightAt(x, z), { patternPath: SITE.patternPath, siteRunway: SITE.siteRunway, aero: A });
           const grp = pv.group || pv; if (pv.setLayers) pv.setLayers({ graph: true, slope: true, targets: true }); grp.name = 'pattern:' + id;
           if (old) { G.runways.remove(old); old.traverse(m => { if (m.geometry && !m.userData.sharedGeo) m.geometry.dispose(); }); }
           G.runways.add(grp);
