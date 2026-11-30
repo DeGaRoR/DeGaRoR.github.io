@@ -738,5 +738,27 @@ function exclRing() {
     ok(!res.sh.err && leafIn && specOff && res.look && res.look.leaf === 1 && res.look.spec === 0,
       '16e WS-127 the shaped cards light as the old bushes (the leaves\' wrap and sun-through, the same TREE_LEAF dials) with NO specular, direct or the environment\'s (the user: "delete the specular")',
       (res.sh.err ? 'hook threw ' + res.sh.err + '; ' : '') + 'leaf terms in ' + leafIn + ', specular x uCardSpec ' + specOff + ', look ' + JSON.stringify(res.look)); } }
+// 17 WS-064 THE ROOT'S FLOOR (the user 30 Nov ~11:05: "If it's too dark, then don't darken it anymore ... it could very well be the dead
+// grass ... there's a point it shouldn't cross"): the SHIPPED fragment line (TREE_LEAF.rootFloorFs) run on four tufts - its GLSL read
+// as JS (vec3 -> an array, *= on rgb -> a scale). A dead tuft already under the floor is not darkened; a green one darkened by its root
+// stops AT the floor; one the root leaves over the floor and one with no root are untouched; floor 0 is the old law (black returns)
+{ let r = null;
+  try {
+    const B = boot(), { ctx } = B; B.load(path.join('src', 'viewer', 'trees.js'));
+    const L = ctx.TREE_LEAF, fs = L && L.rootFloorFs;
+    if (!fs) throw new Error('no TREE_LEAF.rootFloorFs (the floor is not in this build)');
+    const js = fs.replace(/float /g, 'let ').replace(/vec3\(([^)]*)\)/g, '[$1]').replace(/diffuseColor\.rgb \*= ([^;]+);/g, 'diffuseColor.rgb = diffuseColor.rgb.map(v => v * ($1));');
+    const run = new Function('vRoot', 'uRootFloor', 'diffuseColor', 'clamp', 'dot', 'min', 'max', js + '; return diffuseColor.rgb;');
+    const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const lum = c => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    // a tuft: its own albedo (grey g, the root not yet in), the root's factor vR - the fragment sees g x vR (ROOT_FS ran first)
+    const tuft = (g, vR, F) => lum(run(vR, F, { rgb: [g * vR, g * vR, g * vR] }, clamp, dot, Math.min, Math.max));
+    const F = L.rootFloor.value;
+    r = { F, dead: tuft(0.03, 0.2, F), green: tuft(0.2, 0.1, F), over: tuft(0.2, 0.5, F), none: tuft(0.2, 1, F), deadOld: tuft(0.03, 0.2, 0) };
+  } catch (e) { ok(false, '17 the root\'s floor runs', (e && e.message || String(e)).slice(0, 200)); }
+  if (r) { const near = (a, b) => Math.abs(a - b) < 1e-6;
+    ok(r.F === 0.05 && near(r.dead, 0.03) && near(r.green, 0.05) && near(r.over, 0.1) && near(r.none, 0.2) && near(r.deadOld, 0.006),
+      '17 WS-064 THE ROOT\'S FLOOR: the root darkens a tuft down to the floor (' + r.F + ' albedo) and never under; a tuft already under it (the dead grass) is not darkened; the rest untouched; floor 0 = before',
+      'dead 0.03 at root 0.2 -> ' + r.dead.toFixed(4) + ' (floor 0: ' + r.deadOld.toFixed(4) + '), green 0.2 at 0.1 -> ' + r.green.toFixed(4) + ', at 0.5 -> ' + r.over.toFixed(4) + ', no root -> ' + r.none.toFixed(4)); } }
 console.log('GATE COVER: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
