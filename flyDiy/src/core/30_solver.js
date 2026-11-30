@@ -4014,7 +4014,7 @@ function makeSim(def, world) {
     return best;
   }
   const TWL = TWM ? { m: TWM, k: 0, trail: 0, Mf: 0, N: 0, E: TW_SCOTT.E,
-    st: [0, 0], ang: [0, 0], df: [0, 0], F: [0, 0], ff: [0, 0], fMax: [0, 0], rl: [0, 0], on: [0, 0] } : null;
+    st: [0, 0], ang: [0, 0], df: [0, 0], F: [0, 0], ff: [0, 0], fMax: [0, 0], rl: [0, 0], on: [0, 0], ox: [0, 0] } : null;
   if (TWL) out.twState = [0, 0], out.twAng = [0, 0], out.twF = [0, 0], out.twFmax = TWL.fMax;
   // the law's sizes, from the static load (called by reset, once the masses are known)
   function twSize(Nst) {
@@ -4026,7 +4026,7 @@ function makeSim(def, world) {
     out.twGrip = GROUND_DEF[2] * N;                              // (read by tools/tw_probe.js)
   }
   function twReset() {
-    for (let q = 0; q < 2; q++) { TWL.st[q] = TWL.m === 2 ? 2 : TWL.m === 3 ? 3 : TWL.m === 4 ? 4 : 0; TWL.ang[q] = 0; TWL.df[q] = 0; TWL.F[q] = 0; TWL.ff[q] = 0; TWL.fMax[q] = 0; TWL.rl[q] = 0; }
+    for (let q = 0; q < 2; q++) { TWL.st[q] = TWL.m === 2 ? 2 : TWL.m === 3 ? 3 : TWL.m === 4 ? 4 : 0; TWL.ang[q] = 0; TWL.df[q] = 0; TWL.F[q] = 0; TWL.ff[q] = 0; TWL.fMax[q] = 0; TWL.rl[q] = 0; TWL.ox[q] = 0; }
   }
   // the wheel's line this substep, as the angle off the body's line (the solver's steer convention: s = twSteer dr)
   function twLine(q, i3, hx, hz, s, Fn, cN, dt) {
@@ -4080,11 +4080,13 @@ function makeSim(def, world) {
         S.ff[q] += (sl - S.ff[q]) * Math.min(1, dt / TW_SCOTT.tau);
         if (S.ff[q] > S.fMax[q]) S.fMax[q] = S.ff[q];
         // (WS-076: the fork breaks out WHERE IT WAS, d - it was the track a, past the arc by construction: a 30+ deg step)
-        if (Fn > 0 && S.ff[q] > TW_ARC) { st = 1; S.ang[q] = d; S.ff[q] = 0; S.rl[q] = 0; }
+        if (Fn > 0 && S.ff[q] > TW_ARC) { st = 1; S.ang[q] = d; S.ff[q] = 0; S.rl[q] = 0; S.ox[q] = 0; }
         line = st === 0 ? (rl ? d : s) : S.ang[q];
       } else {
         line = castor();
-        if (Math.abs(S.ang[q] - s) < S.E) { st = 0; S.df[q] = S.ang[q]; line = S.ang[q]; S.rl[q] = 1; }
+        // (WS-076: the fork broke out at the arm, so the pawl catches it only once it has been out of E and comes back)
+        if (S.ox[q] === 0 && Math.abs(S.ang[q] - s) >= S.E) S.ox[q] = 1;
+        if (S.ox[q] !== 0 && Math.abs(S.ang[q] - s) < S.E) { st = 0; S.df[q] = S.ang[q]; line = S.ang[q]; S.rl[q] = 1; }
       }
     } else if (S.m === 2) {
       const lock = ctl.twLock == null ? 1 : ctl.twLock;

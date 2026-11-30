@@ -239,8 +239,12 @@ function axis() {
   let pa = sim.out.twAng ? sim.out.twAng[0] : 0, ps = twState(sim) ? twState(sim)[0] : 0, k = 0;
   let stepMax = 0, flipStepMax = 0, offMax = offOf(), flips = 0, casts = 0, relocks = 0, lastFlip = -1e9, castT = null, relockT = null;
   const win = [];                                    // the steps since the last flip (0.1 s), the flip's window
+  // (the feet move as a pilot's do: the pedals slewed at 3 /s - a stepped pedal is the ARM's step, which the drawn fork
+  // follows by design; the measure is the castor's own jumps)
+  let drNow = sim.ctl.dr || 0;
   const sub = (ctl) => {
-    Object.assign(sim.ctl, ctl);
+    const dS = 3 / (60 * N); drNow += Math.max(-dS, Math.min(dS, (ctl.dr || 0) - drNow));
+    Object.assign(sim.ctl, ctl, { dr: drNow });
     sim.step(1 / (60 * N), 1); k++;
     const a = sim.out.twAng ? sim.out.twAng[0] : 0, st = twState(sim) ? twState(sim)[0] : 0, d = Math.abs(a - pa);
     if (d > stepMax) stepMax = d;
