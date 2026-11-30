@@ -77,7 +77,9 @@ function places(name, W) {
     // (DECLARED, MASTER-GREEN 10 Nov: the shipped scenery - scenery-ship-g3010 214e8b6cb, 12 Oct - lays gravel aprons and roads across Jolene's
     //  w4 (poly a30~d, road r45) and w5 (poly a12~d, a10~d, road r25): the law flushes or leaves out the lights that would stand on them, as it
     //  should; those two strips keep what they stood with that scenery, AS MEASURED (w4 16 of 22, w5 15 of 24). Fewer is red; the rest keep 80 %)
-    const KEEP = { 'jolene w4': 16, 'jolene w5': 15 }, keepMin = KEEP[name + ' ' + a.id] != null ? KEEP[name + ' ' + a.id] : 0.8 * was;
+    // (SCENERY-SHIP-23, 30 Nov: the user's Jolene AFB (23) save lays its asphalt road r50 along w14 strip 23's edge (and r49 at its end):
+    //  the law leaves out the 23 lights that would stand on them (r50 22, r49 1) and flushes 1 - w14 keeps 45 of 68, AS MEASURED)
+    const KEEP = { 'jolene w4': 16, 'jolene w5': 15, 'jolene w14': 45 }, keepMin = KEEP[name + ' ' + a.id] != null ? KEEP[name + ' ' + a.id] : 0.8 * was;
     check(pts.length >= keepMin, name + ' ' + a.id + ': the strip keeps its lights (' + pts.length + ' of ' + was + ', ' + L.inset.length + ' flush' + (KEEP[name + ' ' + a.id] != null ? '; declared ' + keepMin + ', the shipped scenery' : '') + ')', pts.length + ' of ' + was);
     if (VERBOSE) console.log('         ' + name + ' ' + a.id + ': ' + (pts.length - L.inset.length) + ' elevated, ' + L.inset.length + ' flush' + (L.inset.length ? ' (' + per[a.id].insetWhys.join('; ') + ')' : '') +
       ', ' + L.cut.length + ' left out' + (L.cut.length ? ' (' + per[a.id].whys.join('; ') + ')' : ''));
