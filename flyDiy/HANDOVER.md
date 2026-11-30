@@ -320132,3 +320132,32 @@ The user's answers to wave D's questions (via A0, 29 Nov):
       the tip wheels swing 10-18 deg at touchdown and the AP loses it.
     PLANELISTS: the Lazair fixtures (master's, LAZAIR-TWIN).
 - BIT-IDENTITY: 13 cards gain bearers, all Chinook-type pushers - committed: builds/chinook_2026-09-21_corrected.json, builds/candidates/build_v8_pusher_2026-09-11.json, tools/fixtures/test_copies/build_v10_birdman_2026-09-18.json, build_v10_engcfg_pushpull_2026-10-22.json; the rest are the user's private test copies. Every other card's beams are master's.
+
+## READY ws109-final (PILOT, Mon 30 Nov - Tue 1 Dec 2026; on master edde7ef2b) - claude/ready/ws109-final
+WS-109 (the approach) + WS-112 (the altiports' landing roll), the user's register 29-30 Nov via A0. One file of flight code: src/core/43_pilot.js.
+- THE APPROACH: the last turn's bank capped and the final stabilised (every fleet circuit rolls out 30 s or more from the aim); the
+  sink may grow to recover a high path (vsDnHi, highRegain: no throttle added in the last turn when already high); go-arounds rare.
+- THE CHINOOK onto 02/20 (stock card, w2): a power flare (the throttle eased, not cut, through the flare). Expert: down first time,
+  47 m past the aim, touchdown sink 0.75-0.96 m/s over the runs (the user: "well under 1 m/s"). The Student's take-off is rejected
+  by the branch physics ("not accelerating") - its landing is not judged, said in the gate.
+- THE ALTIPORTS (the user: "land faster, and push the throttle directly when touching down ... You can't let the plane slowdown"):
+  an uphill energy plan (upE) ONLY on a hill full power cannot start the aeroplane up from rest (its steepest 10 m vs static T/W):
+  the approach faster (Vbase up to 1.4x), the flare a level-off over the ground ahead, power on at the first wheel down, the roll
+  held up the grade on the throttle (slopeRollV 3 m/s) to the top. If it cannot climb (backward, stuck 2 s, or the nose swung
+  20 deg off the roll - the ground-loop guard), it PARKS ON THE BRAKES (STOPPED on a grade over 2 % = full brakes, never 0.25).
+  The taxi on to the level part (G630.1) now reports how it ended (slopeRoll parked-taxi / top / timeout).
+  Mountainside (w4, 33 %): Expert to the top (2 m short), Student parked (ground loop guard, 82 m short, back 1 m).
+  Skyline (tw_ski): Expert to the top on power (108 m, 2 m short, sink 0.44); Student landed long (193 m in, sink 2.44), stopped
+  on 3.7 %, the taxi parked it on the brakes 10 m short of the level part, back 0 m (the user: "student could fail that").
+  Ardent (mt_strip) is SNOW - NOT FLYABLE ON WHEELS, whatever the pilot: a wheeled Jodel noses over at 14.5-19 m/s (0.65-1.1 g of
+  deceleration; master's slow arrival pitched to -49 deg in 1.2 s on idle). It is the skis' strip: GATE SKISARDENT.
+- GATE WS109 (tools/_ws109_check.js, in run_gates, sharded; each row flown as ONE job so a shard judges a whole row) + --selftest
+  (the flights before the fix, edde7ef2b, go red on rows 1, 3, 4). Rows: 1 the Chinook, 2 stabilised finals, 3 no go-arounds,
+  4 Mountainside + Skyline (Expert to the top; Student top or parked; back <= 3 m; no capsize), 5 the roll forced to 0.12 of
+  throttle parks, never rolls back. tools/final_probe.js = one cell per process; pilot_trace gains --hold, --roll-thr-cap,
+  the flare columns and slopeRoll (its default run unchanged).
+- GATES: ALTIPORT, SLOPE, WS109 flown on the branch: SLOPE PASS, WS109 PASS, ALTIPORT = master's own lines only. The battery's
+  other reds are ALL master's own by check name (the trains' L40R/L40S logs): STOL, TAXICLEAR 11c, TAILWHEEL I, ROUGHWHEEL,
+  ALTIPORT 2b/3/4/5b, TOW archaeopteryx, SKISARDENT (its fixture deleted in a052552dd), PILOTMATRIX Cub cells (the baseline is
+  stale on master: the base core flies them identically).
+- LOGS: D:/Dev/pilot_runs/ws109 (jobN = the gates, jobO = the Skyline probe, jobP = WS109's Skyline shard after the report fix).
