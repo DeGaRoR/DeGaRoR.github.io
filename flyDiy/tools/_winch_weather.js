@@ -89,15 +89,17 @@ function resolve(macro, pin) {
 }
 
 // ---- the GLSL (no backticks, no ${ - the aeroweather rule; every number a uniform or a constant) ----
+// (WS-126: the winch is MERGED by material in its own frame - merge() below - so `transformed` and `objectNormal` ARE
+//  prop space, and each part's own frame rides in the attribute aLoc beside its aBox: no per-winch matrix, no per-mesh
+//  callback, nothing uploaded per draw)
 const VS_HEAD = [
-  'attribute vec4 aBox;',
-  'uniform mat4 uWxInv;',
+  'attribute vec4 aBox; attribute vec3 aLoc;',
   'varying vec3 vWxP; varying vec3 vWxN; varying vec3 vWxL; varying vec4 vWxB;',
 ].join('\n');
 const VS_BODY = [
-  '  vWxP = (uWxInv * modelMatrix * vec4(transformed, 1.0)).xyz;',
-  '  vWxN = normalize(mat3(uWxInv * modelMatrix) * objectNormal);',
-  '  vWxL = transformed; vWxB = aBox;',
+  '  vWxP = transformed;',
+  '  vWxN = normalize(objectNormal);',
+  '  vWxL = aLoc; vWxB = aBox;',
 ].join('\n');
 const FS_HEAD = [
   'varying vec3 vWxP; varying vec3 vWxN; varying vec3 vWxL; varying vec4 vWxB;',
@@ -277,7 +279,7 @@ function sharedU(T) {
   if (WX.U) return WX.U;
   const v4 = n => Array.from({ length: n }, () => new T.Vector4());
   WX.U = {
-    uWxInv: { value: new T.Matrix4() }, uWxL: { value: v4(NL) },
+    uWxL: { value: v4(NL) },
     uWxC: { value: COLS().map(c => new T.Vector4(c.v[0], c.v[1], c.v[2], c.v[3])) },
     tWxG: { value: grungeTex(T) }, uWxG: { value: new T.Vector4(0.35, 2.4, 0.22, 2.6) },
     uWxE: { value: new T.Vector4() }, uWxW: { value: v4(4) }, uWxGr: { value: v4(8) },
@@ -291,15 +293,76 @@ function setMacro(macro, pin) {
   for (let i = 0; i < NL; i++) U.uWxL.value[i].set(L[i * 4], L[i * 4 + 1], L[i * 4 + 2], L[i * 4 + 3]);
   WX.macro = Object.assign({}, macro);
 }
-// the weathering onto a built winch: its materials hooked once each, the placements from its userData.wx
+// THE DRAWS (WS-126, 30 Nov - A0 / PERF-LEAD: the permanent club winch was ~240 meshes, no LOD, each casting a shadow
+// and each with an onBeforeRender forcing a full uniform upload: +239 main draws at the Cub's stand 2 km away). A built
+// winch is MERGED BY MATERIAL into its own frame (one mesh a MATLIB material, ~14 draws; the same materials), each
+// vertex carrying its part's own frame (aLoc, the edge read's) and its part's aBox, and stood in a LOD:
+//   0 .. LOD_NEAR   the whole winch, with its shadows;
+//   .. LOD_GONE     the large bags only (FAR_BAGS), no shadow;
+//   past LOD_GONE   nothing (a 4 m machine at 900 m is a few pixels).
+// The parts are gone after it: nothing reads them (WINCH_GEN.fairlead reads the group's matrix and userData; the
+// hitbox and the premises' walkers take a LOD's level 0). Once a group: a second call returns the first's census.
+const LOD_NEAR = 300, LOD_GONE = 900;
+const FAR_BAGS = { body: 1, trim: 1, steel: 1, deck: 1, rubber: 1 };
+function merge(group, T) {
+  if (group.userData.wxMerged) return group.userData.wxMerged;
+  group.updateMatrixWorld(true);
+  const inv = new T.Matrix4().copy(group.matrixWorld).invert(), M = new T.Matrix4(), N = new T.Matrix3(), v = new T.Vector3();
+  const bags = new Map(), drop = [];
+  group.traverse(m => {
+    if (!m.isMesh || !m.geometry || !m.geometry.attributes.position || !m.material || Array.isArray(m.material)) return;
+    drop.push(m);
+    let b = bags.get(m.material); if (!b) bags.set(m.material, b = { list: [], cast: false, recv: false, nv: 0, ni: 0 });
+    const g = m.geometry, n = g.attributes.position.count;
+    b.list.push(m); b.cast = b.cast || m.castShadow; b.recv = b.recv || m.receiveShadow;
+    b.nv += n; b.ni += g.index ? g.index.count : n;
+  });
+  const near = new T.Group(), far = new T.Group(); near.name = 'winch:near'; far.name = 'winch:far';
+  for (const [mat, b] of bags) {
+    const pos = new Float32Array(b.nv * 3), nor = new Float32Array(b.nv * 3), loc = new Float32Array(b.nv * 3), box = new Float32Array(b.nv * 4);
+    const idx = b.nv > 65535 ? new Uint32Array(b.ni) : new Uint16Array(b.ni);
+    let o = 0, k = 0;
+    for (const m of b.list) {
+      const g = m.geometry, pa = g.attributes.position, na = g.attributes.normal, ba = g.attributes.aBox, n = pa.count;
+      M.multiplyMatrices(inv, m.matrixWorld); N.getNormalMatrix(M);
+      for (let i = 0; i < n; i++) {
+        const j = o + i;
+        loc[j * 3] = pa.getX(i); loc[j * 3 + 1] = pa.getY(i); loc[j * 3 + 2] = pa.getZ(i);
+        v.fromBufferAttribute(pa, i).applyMatrix4(M); pos[j * 3] = v.x; pos[j * 3 + 1] = v.y; pos[j * 3 + 2] = v.z;
+        if (na) { v.fromBufferAttribute(na, i).applyMatrix3(N).normalize(); nor[j * 3] = v.x; nor[j * 3 + 1] = v.y; nor[j * 3 + 2] = v.z; }
+        if (ba) { box[j * 4] = ba.getX(i); box[j * 4 + 1] = ba.getY(i); box[j * 4 + 2] = ba.getZ(i); box[j * 4 + 3] = ba.getW(i); }
+        else box[j * 4 + 3] = 1;   // (no aBox: no edges - what the attribute's default read)
+      }
+      const flip = M.determinant() < 0, ni = g.index ? g.index.count : n;
+      for (let t = 0; t < ni; t += 3) {
+        const a = g.index ? g.index.getX(t) : t, c1 = g.index ? g.index.getX(t + 1) : t + 1, c2 = g.index ? g.index.getX(t + 2) : t + 2;
+        idx[k++] = o + a; idx[k++] = o + (flip ? c2 : c1); idx[k++] = o + (flip ? c1 : c2);
+      }
+      o += n;
+    }
+    const geo = new T.BufferGeometry();
+    geo.setAttribute('position', new T.BufferAttribute(pos, 3)); geo.setAttribute('normal', new T.BufferAttribute(nor, 3));
+    geo.setAttribute('aLoc', new T.BufferAttribute(loc, 3)); geo.setAttribute('aBox', new T.BufferAttribute(box, 4));
+    geo.setIndex(new T.BufferAttribute(idx, 1)); geo.computeBoundingBox(); geo.computeBoundingSphere();
+    const role = (mat.userData && mat.userData.wxRole) || 'part';
+    const m0 = new T.Mesh(geo, mat); m0.name = 'winch:' + role; m0.castShadow = b.cast; m0.receiveShadow = b.recv; near.add(m0);
+    if (FAR_BAGS[role]) { const m1 = new T.Mesh(geo, mat); m1.name = 'winch:far:' + role; m1.castShadow = false; m1.receiveShadow = b.recv; far.add(m1); }
+  }
+  for (const m of drop) { if (m.parent) m.parent.remove(m); m.geometry.dispose(); }
+  // the parts' empty holders go too (a group with nothing under it)
+  const empty = []; group.traverse(x => { if (x !== group && !x.isMesh && !x.children.length) empty.push(x); });
+  for (const x of empty) { let p = x; while (p && p !== group && !p.isMesh && !p.children.length) { const q = p.parent; if (q) q.remove(p); p = q; } }
+  const lod = new T.LOD(); lod.name = 'winch:lod';
+  lod.addLevel(near, 0); lod.addLevel(far, LOD_NEAR); lod.addLevel(new T.Group(), LOD_GONE);
+  group.add(lod); lod.updateMatrixWorld(true);
+  return (group.userData.wxMerged = { meshes: drop.length, draws: near.children.length, far: far.children.length, near: LOD_NEAR, gone: LOD_GONE });
+}
+
+// the weathering onto a built winch: merged (above), its materials hooked once each, the placements from its userData.wx
 function apply(group, o) {
   const T = root.THREE || THREE; o = o || {};
   const U = sharedU(T), wx = (group.userData && group.userData.wx) || {};
-  group.updateMatrixWorld(true);
-  // PROP SPACE PER WINCH: each placed winch keeps its own inverse world matrix, set on the shared uniform before each of
-  // its meshes draws (a permanent winch at the runway's end and a bench's both right - one uniform, many winches)
-  const inv = group.userData.wxInv = new T.Matrix4().copy(group.matrixWorld).invert();
-  U.uWxInv.value.copy(inv);
+  merge(group, T);
   if (wx.exhaust) U.uWxE.value.set(wx.exhaust[0], wx.exhaust[1], wx.exhaust[2], 1); else U.uWxE.value.set(0, 0, 0, 0);
   (wx.wheels || []).slice(0, 4).forEach((w, i) => U.uWxW.value[i].set(w[0], w[1], w[2], w[3]));
   for (let i = 0; i < 8; i++) { const g = (wx.grease || [])[i]; if (g) U.uWxGr.value[i].set(g[0], g[1], g[2], g[3]); else U.uWxGr.value[i].set(0, -99, 0, 0); }
@@ -307,9 +370,6 @@ function apply(group, o) {
   setMacro(o.macro || WX.macro || PRESETS.club, o.pin);
   const tex = o.tex || WX.tex || TEX_REPO, base = o.base || '';
   const seen = new Set();
-  group.traverse(m => {
-    if (m.isMesh && m.material && ROLE[m.material.userData.wxRole]) m.onBeforeRender = () => { U.uWxInv.value.copy(inv); m.material.uniformsNeedUpdate = true; };
-  });
   group.traverse(m => {
     if (!m.isMesh || !m.material || seen.has(m.material)) return;
     const mat = m.material; seen.add(mat);
@@ -332,13 +392,13 @@ function apply(group, o) {
         .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + FS_ROUGH)
         .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n' + FS_METAL);
     };
-    mat.customProgramCacheKey = () => 'winchwx1';
+    mat.customProgramCacheKey = () => 'winchwx2';
     mat.needsUpdate = true;
   });
   return group;
 }
 
-const WX = { MACRO, LAYERS, PRESETS, ROLE, SETS, TEX_REPO, resolve, apply, setMacro, macro: null, U: null, tex: null, onLoad: null };
+const WX = { MACRO, LAYERS, PRESETS, ROLE, SETS, TEX_REPO, LOD_NEAR, LOD_GONE, FAR_BAGS, resolve, apply, merge, setMacro, macro: null, U: null, tex: null, onLoad: null };
 root.WINCH_WX = WX;
 if (typeof module !== 'undefined' && module.exports) module.exports = WX;
 })(typeof window !== 'undefined' ? window : globalThis);
