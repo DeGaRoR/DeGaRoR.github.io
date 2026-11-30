@@ -105,6 +105,13 @@ const PAGE = `(() => {
         if (G.p.length < 3) { c.getWorldPosition(V3); let rad = 0; if (c.geometry) { if (!c.geometry.boundingSphere) c.geometry.computeBoundingSphere(); rad = c.geometry.boundingSphere ? c.geometry.boundingSphere.radius : 0; } G.p.push([+V3.x.toFixed(0), +V3.y.toFixed(0), +V3.z.toFixed(0), +rad.toFixed(0), c.isInstancedMesh ? c.count : 0]); } } }
       return r; };
       return scene ? row(scene, 0) : null; },
+    // the car prints (G3543 / WS-107) drawn near (x, z): each print mesh's count, whether it shows, and its instances within r
+    prints: (x, z, r) => { const out = [], M = new THREE.Matrix4(), P = new THREE.Vector3(); if (!scene) return out;
+      scene.traverse(o => { if (!o.isInstancedMesh || !/^premises:carprints/.test(o.name || '')) return; let vis = true; for (let p = o; p; p = p.parent) if (!p.visible) vis = false;
+        o.updateWorldMatrix(true, false); const near = [];
+        for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M); M.premultiply(o.matrixWorld); P.setFromMatrixPosition(M); if (Math.hypot(P.x - x, P.z - z) < r) near.push([+P.x.toFixed(1), +P.y.toFixed(2), +P.z.toFixed(1)]); }
+        out.push({ name: o.name, count: o.count, vis, near: near.length, at: near.slice(0, 10) }); });
+      return out; },
     // the world boxes of what stands at given places (buildings, vehicles): the scene's objects whose own origin is within r
     boxes: (list, r) => { const B = new THREE.Box3(), P = new THREE.Vector3(), out = []; if (!scene) return out;
       const cand = []; scene.traverse(o => { if (o.name && /^(item:|prop:|parkedAt:|shed:|houses:near)/.test(o.name)) cand.push(o); });
@@ -399,18 +406,23 @@ const PAGE = `(() => {
       if (!V.length) log('aerial: no vehicle within 300 m of the sheds');
       else {
         const tx = V.reduce((a, o) => a + o.x, 0) / V.length, tz = V.reduce((a, o) => a + o.z, 0) / V.length, ty = await JJ(`FLIGHT_PROBE.world().terrainH(${tx}, ${tz})`);
-        const d0 = [S[0].doorDir.x, S[0].doorDir.z], P = Math.PI / 180, pit = 12 * P; let n = 0;
+        const d0 = [S[0].doorDir.x, S[0].doorDir.z], P = Math.PI / 180; let n = 0;
         META.steps.aerial = { target: [+tx.toFixed(1), +ty.toFixed(1), +tz.toFixed(1)], vehicles: V.map(o => o.key), views: [] };
-        for (const [vn, dist, az, fov] of [['a250', 250, 0, 20], ['a600', 600, 0, 10], ['a1000', 1000, 0, 10], ['a600s', 600, 60, 10]]) {
-          const a = az * P, dx = d0[0] * Math.cos(a) - d0[1] * Math.sin(a), dz = d0[0] * Math.sin(a) + d0[1] * Math.cos(a);
+        // (a600t: 35 deg down, the prints seen from above as a pilot overhead sees them - from 12 deg the body hides most of each)
+        for (const [vn, dist, az, fov, pd] of [['a250', 250, 0, 20, 12], ['a600', 600, 0, 10, 12], ['a600t', 600, 0, 10, 35], ['a1000', 1000, 0, 10, 12], ['a600s', 600, 60, 10, 12]]) {
+          const pit = pd * P, a = az * P, dx = d0[0] * Math.cos(a) - d0[1] * Math.sin(a), dz = d0[0] * Math.sin(a) + d0[1] * Math.cos(a);
           const ex = tx + dx * dist, ez = tz + dz * dist, ey = ty + dist * Math.tan(pit), gy = await JJ(`FLIGHT_PROBE.world().terrainH(${ex}, ${ez})`);
-          await rig.place(ex, ez, Math.max(20, ey - gy));
+          // the aircraft 50 m BEHIND the eye (away from the cars), at its height: the sun map still centres within 50 m of the eye, and
+          // the eye is out of the cabin (30 Nov: placed AT the eye, grab's craft hide left the seat in front of every lens)
+          const px = ex + dx * 50, pz = ez + dz * 50, gp = await JJ(`FLIGHT_PROBE.world().terrainH(${px}, ${pz})`);
+          await rig.place(px, pz, Math.max(20, ey - gp));
+          { await rig.frames(40); const pr = await JJ(`JSON.stringify(GV.prints(${tx}, ${tz}, 300))`); log('aerial ' + vn + ' prints: ' + JSON.stringify(pr)); (META.steps.aerialPrints = META.steps.aerialPrints || {})[vn] = pr; }
           for (const tm of TIMES) { await setTime(tm);
             await rig.ev('GV.over = { fov: ' + fov + ' }');
             await eyeAt(ex, ey, ez, yawOf(-dx, -dz), -pit, 40);
             await grab('aerial_' + tm + '_' + vn, { kind: 'aerial', time: tm, view: vn, dist, az, fov, eye: [ex, ey, ez], target: [tx, ty, tz], q: opt('q', 'gview=0') }); n++;
             await rig.ev('GV.over = null'); }
-          META.steps.aerial.views.push({ vn, dist, az, fov, craftAt: rig.plane && rig.plane.target }); save(); log('aerial ' + vn + ': ' + dist + ' m'); }
+          META.steps.aerial.views.push({ vn, dist, az, fov, pitch: pd, craftAt: rig.plane && rig.plane.target }); save(); log('aerial ' + vn + ': ' + dist + ' m'); }
         log('aerial: ' + n + ' grabs, ' + V.length + ' vehicles round ' + META.steps.aerial.target);
       }
     }
