@@ -320219,3 +320219,28 @@ The shed's stock row (`_cage_page5.js` "chinook") is not touched.
 - Gates: MEDIA, ASSETBUDGET, PLANETHUMB, FLOWNBAKE, LIVERYFRAME PASS. ASSETS FAIL only on "mats: tools/_cowl_gen.js has 2", that file identical to master's (dupes pass).
 - Queue note: at 15:24 the --gpu waiter jumped FLAGSHIP and PERF-LEAD (cpu_token v8: the first queue name WITH a fresh WAIT marker goes, and theirs had none); stopped at A0's word, re-armed behind a wrapper that waits for no name above it in gpu_queue.txt.
 - Still owed (A0's train): the parked re-cook of arch:c172/chinook/cub/jodel (WS-105).
+## LOADING-SHOTS-2 (29 Nov 2026, for A0) - the user's new pictures, whole, behind the loading screen and the menu
+The user, 29 Nov: "D:\Dev\flydiy-notes\promo\manual\select\best contains new screenshots that should be used as
+backgrounds, and let's compress them so they don't make the loadings even longer. They should replace all old pictures,
+and I suggest image-1793954989710 (1) as the menu background"; then, on the 16:9 crops of claude/ready/loading-shots:
+"Why did you crop the pictures? I thought we could use the wide ones, cropped auto per screen resolution?"
+This ready replaces that one (built on master 9a3445ea9 again, not on it).
+- tools/shots_prep.py: every old row out, the 10 captures in, each frame WHOLE (5120x1440, 32:9; the four garage
+  captures lose only the 140 px strip on the right where the game's BACK pill sits). 3840 wide (75 %), WebP q75
+  (media_lib, the service worker's media cache and GATE MEDIA already carry WebP; every browser the game runs in
+  decodes it). A row's `fx` = the aeroplane's x in % of the frame, written into shots_pack.json.
+- build.js: each boot <figure> carries data-fx, its <img> object-position fx% 50% (and the Ken Burns transform-origin);
+  the carousel was object-fit: cover already. welcome.js: BACKDROP = 'image-1793954989710_1' (the float plane under
+  the northern lights) and the menu's background-position follows the figure's data-fx. A 32:9 screen sees the frame
+  whole; a 16:9 or phone screen a cut around the aeroplane.
+- media/tex/shots: 19 JPEGs 3373 KB -> 10 WebP 2300 KB. garage: northern lights 2560x720 160 (row 0, fetched with the
+  page, the garage's lightest), wooden shed nose-on 3840x1080 212, biplane 3840x1110 195, amphibian 181, engine bare
+  175, twin on floats 186; world: banking into the sun 3840x1080 36 (the roll-out's first), lifting off the grass 378,
+  over the cable car 352, down in the scrub (rain) 3200x900 q70 419.
+- Card check (geometry of style.css drawn over the cuts, no browser run): at 16:9 no aeroplane under the carousel card
+  or the loading panel; at 375 px the top card touches the amphibian's upper wing and the low-wing over the cable car
+  (the aeroplane sits high in that frame; a cover cut cannot move it down).
+- Left out: the folder's two WhatsApp pictures (1600x1066): plaque cards (cream sheet, figures table), not scenes.
+- GATES (cpu token, --jobs=1): MEDIA ASSETS BOOT UISMOKE UISMOKE-PHONE BUILT COMMITHYGIENE NAMES: the same reds as
+  master 9a3445ea9 (ASSETS mats: tools/_cowl_gen.js; NAMES: "Alaska" in aeroskin.js / livery_marks.js), no new red.
+  index.html 6.54 MiB gzipped.
