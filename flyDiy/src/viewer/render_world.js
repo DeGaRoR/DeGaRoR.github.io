@@ -3334,7 +3334,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       //  is the old way; the node page (flydiy-node) keeps it off. No picture changes: big uploads 28 -> 0 in the journey)
       const FSLOT = (() => { if (typeof location === 'undefined' || !THREE.GLBufferAttribute) return null;
         { const S = location.search || '', real = typeof window !== 'undefined' && window.FLYDIY_REAL_PAGE === true;   // (the page says so - app.js: no device test here, GATE GFX's rule)
-          if (!/[?&]farslots=1(?:&|$)/.test(S) || !real) return null; }   // (29 Nov 11:40, the user: "mountains still transparent" WITH the fix below - OFF by default again until the second cause is found; ?farslots=1 on a real page to look)
+          if (!(real && !/[?&]farslots=0(?:&|$)/.test(S))) return null; }   // (ON on a real page again, 29 Nov 18:30: the second cause - the index buffer's WebGL2 type - fixed and proven in the browser: getError 1282 at every still on the old build, 0 at all 10 stills on the fixed one, the ground solid from the strip to 308 m; ?farslots=0 the old way)
         // (26 Nov it was turned OFF: the far mountains drawn TRANSPARENT on the user's L40N. 29 Nov, the cause, fixed in slotAlloc: a
         //  row that GREW copied only its live slots' indices, so the slots between the old row's live count and its capacity kept
         //  zero indices in the new row - the patches later written there were never drawn, holes in the far ground. ON again)
