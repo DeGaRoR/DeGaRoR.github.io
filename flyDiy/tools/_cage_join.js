@@ -2593,6 +2593,7 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
         PARTS.others.push({ src: 'edLeg' + u.kind,
           kind: 'leg' + (u.kind === 'T' ? 'T' : u.kind),
           stretch: true, axleC: u.moving || u.axle, rootC: u.root || null,
+          ...(u.members ? { legMembersC: u.members } : {}),   // WS-111 (not membersC: the struts' {pin, tip} lines)
           groups: {} });
       // RETRACT GM3: THE MECHANISM'S PARTS (a brace's links, an actuator's body and rod) - each its own rigid part,
       // pivoted on its rest base point; the flight poses it with the core's gearMechPose (the snapshot's gearMech)
@@ -3382,6 +3383,8 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
       if (pt.kind === 'lever') out2.lever = { role: pt.lever.role, axle: rotP(-pt.lever.axle[2], pt.lever.axle[1], pt.lever.axle[0]) };   // WILGA-GEAR
       if (pt.stretch && pt.rootC)          // G58.7: the fixed airframe end
         out2.root = rotP(-pt.rootC[2], pt.rootC[1], pt.rootC[0]);
+      if (pt.stretch && pt.legMembersC)    // WS-111: each member [fixed end, moving end, w there, w here], model frame
+        out2.legMembers = pt.legMembersC.map(m => [rotP(-m[0][2], m[0][1], m[0][0]), rotP(-m[1][2], m[1][1], m[1][0]), m[2], m[3]]);
       // G267.2: THE TAIL'S ANCHOR — the points whose nodes' mean travel the
       // part translates by (the two boom tails on twin booms); on a boom, the
       // anchor its TIP end takes instead of its member's own tip node

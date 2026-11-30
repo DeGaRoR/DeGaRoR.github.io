@@ -3999,6 +3999,7 @@ PAGE.post = ctx => {
       // the start and end anchor points remain in original position".
       legUnits.push({ bags: lb, kind: wu.wb.kind, axle: r.axle,
                       root: r.root || null, moving: r.tip || r.axle,
+                      ...(r.members ? { members: r.members } : {}),   // WS-111: a link leg's members, each from its fixed end
                       fixed: !!r.pc6Oleo,   // PC6-OLEO: the cylinder, its clamps and the truss are airframe - nothing in the leg moves
                       wing: !!m,      // RETRACT-1: rooted on the wing (the inward fold) or on the body (aft)
                       waxis: r.axis || null, R: st.R,      // G1: the wheel's axis and radius (the lift)
@@ -4442,7 +4443,8 @@ PAGE.post = ctx => {
     onWing,                              // G1441: legs rooted on the wing (the drag preview's wing -> gear edge)
     // G58.3: the separable units' anchors, for the join's moving parts
     units: { legs: legUnits.map(u => ({ kind: u.kind, axle: u.axle,
-                                        root: u.root, moving: u.moving, wing: u.wing, fixed: !!u.fixed })),
+                                        root: u.root, moving: u.moving, wing: u.wing, fixed: !!u.fixed,
+                                        ...(u.members ? { members: u.members } : {}) })),
              castor: castorUnitOut
                ? { top: castorUnitOut.top, ax: castorUnitOut.ax,
                    axle: castorUnitOut.axle,
