@@ -47,7 +47,36 @@ const GEN_AIDS = {
   noseShare: [0.08, 0.20],  // the nose wheel's share of the weight
   tailDragger: [12, 25],    // deg: a taildragger's mains ahead of the CG (genShakedown noseOver)
   Vh: [0.30, 0.50], Vv: [0.020, 0.040],   // the design check's warn edges and Raymer's homebuilt typical
+  thrustTail: 0.40,         // TAIL-vs-THRUST (30 Nov): aid.thrust warns when a tail under Vh[0] meets a full-power moment at
+                            // Vref that takes, weighed by Vh[0] / Vh, more than this share of the stick left after the
+                            // approach trim (the Lazair 0.57, the next small tail 0.08: genAidThrustTail)
 };
+
+// TAIL-vs-THRUST (USER via A0, 30 Nov: the user's Lazair tumbled on a go-around, "the design check warns about the
+// small tail"). aid.thrust's first rule weighs the full-power moment against the elevator at 1.3 Vs: the Lazair (two
+// engines 0.55 m over the CG, 628 N m) read 41 % and passed - and so does the v7 ultralight on floats at 41 %, which
+// flies its go-arounds. What sets the Lazair apart is its tail: Vh 0.18 (the v7's 0.32). A small tail has less elevator
+// AND less pitch damping, so the same push runs further before the stick catches it. Here: the moment at Vref against
+// the stick LEFT after the idle approach trim (gen.deAppr; the sim's whole travel, ctl.de -1..1, on the side the moment
+// needs), weighed by GEN_AIDS.Vh[0] / Vh. A small tail (under the design check's Vh warn edge) whose weighed share passes
+// GEN_AIDS.thrustTail warns; a moment the whole stick left cannot hold fails, whatever the tail. Measured (30 Nov, L40R,
+// every card + the Lazair): the Lazair 34 % of the stick left, x1.67 = 57 % (warn); the v7 floats 46 % on Vh 0.32 (a
+// tail at its edge: pass); every other card 26 % or less. Returns null when it cannot judge.
+function genAidThrustTail(def, S, sumM) {
+  const g = def.params.gen || {}, A = def.params.ap || {}, t = S.tail, gm = S.geom;
+  if (!sumM || !(g.plant && g.plant.Mde > 0) || !(A.VCruise > 0) || !t || !gm || !(gm.Sw > 0) || !(t.Sh > 0)) return null;
+  const Va = A.VAppr > 0 ? A.VAppr : 1.3 * (g.Vs || 20);
+  const MdeA = g.plant.Mde * Math.pow(Va / A.VCruise, 2);
+  const deA = isFinite(g.deAppr) ? g.deAppr : 0;
+  const stop = 1, left = sumM < 0 ? 1 - deA : deA + 1;
+  const need = Math.abs(sumM) / MdeA, Vh = t.Sh * t.lh / (gm.Sw * gm.cBar), E = GEN_AIDS.thrustTail, V0 = GEN_AIDS.Vh[0];
+  const frac = left > 1e-6 ? need / left : Infinity, damp = Math.max(1, V0 / Vh), eff = frac * damp;
+  const level = frac > 1 ? 'fail' : Vh < V0 && eff > E ? 'warn' : 'pass';
+  // the remedies, each alone: the tail (the elevator ~ Sh lh and the weight V0 / Vh: the weighed share ~ 1 / Vh^2,
+  // passing at the edge or at V0, whichever is first); the line's offset (the moment ~ the offset: moved by `move` of it)
+  const VhFix = Math.min(V0, Vh * Math.sqrt(eff / E));
+  return { Va, need, left, stop, frac, Vh, damp, eff, level, VhFix, move: Math.max(0, 1 - E / eff) };
+}
 
 // the strips' force point (their quarter chord, by their node weights) - the solver's own application point
 function genAidStripPt(def, st) {
@@ -274,7 +303,26 @@ function genDesignAids(def, bal, opts) {
     });
     const sumM = out.thrust.reduce((s, t) => s + t.Mup, 0), share = Mde ? Math.abs(sumM) / Mde : null;
     const t0 = out.thrust[0];
-    if (t0 && T > 0) {
+    const tt = t0 && T > 0 ? genAidThrustTail(def, S, sumM) : null;
+    if (tt && tt.level !== 'pass') {
+      // TAIL-vs-THRUST (USER via A0, 30 Nov): the row below judges the moment against the whole elevator at 1.3 Vs; this
+      // one against what is LEFT of it once the approach is trimmed, at Vref, weighed by the tail's damping (genAidThrustTail).
+      // A card it does not trip keeps the row below word for word
+      const lvl = tt.level;
+      const r2v = Math.round(tt.Vh * 100) / 100;
+      row({ id: 'aid.thrust', group: 'power', tier: 'comm', label: 'Thrust line against the CG',
+            value: r2(t0.dy), unit: 'm ' + (t0.dy >= 0 ? 'above' : 'below'), level: lvl,
+            limit: 'a tail under Vh ' + GEN_AIDS.Vh[0] + ' (less elevator, less pitch damping): on a go-around at Vref the full-power ' +
+                   'pitch change, weighed by ' + GEN_AIDS.Vh[0] + ' / Vh, under ' + Math.round(GEN_AIDS.thrustTail * 100) +
+                   ' % of the stick left after the approach trim (warn above); fail when the stick left cannot hold full power',
+            why: 'the thrust line ' + Math.abs(r2(t0.dy)) + ' m ' + (t0.dy >= 0 ? 'above' : 'below') + ' the CG: full power at ' +
+                 r2(tt.Va) + ' m/s pitches the nose ' + (sumM >= 0 ? 'UP' : 'DOWN') + ' ' + Math.round(Math.abs(sumM)) + ' N m, ' +
+                 Math.round(tt.frac * 100) + ' % of the stick left after the approach trim (' + r2(tt.left) + ' of the travel ' + tt.stop +
+                 '); the tail volume Vh ' + r2v + (tt.Vh < GEN_AIDS.Vh[0] ? ' (under ' + GEN_AIDS.Vh[0] + ': x' + r2(tt.damp) + ', ' + Math.round(tt.eff * 100) + ' %)' : '') +
+                 (lvl === 'fail' ? ': the elevator cannot hold it' : ''),
+            fix: 'a bigger tail (Vh ' + r2(tt.VhFix) + ' or more), or the thrust line ' + r2(Math.abs(t0.dy) * tt.move) + ' m ' +
+                 (t0.dy >= 0 ? 'lower' : 'higher') + '; a gentle throttle on the go-around in the meantime' });
+    } else if (t0 && T > 0) {
       const lvl = share != null && share > 0.5 ? 'warn' : 'pass';
       row({ id: 'aid.thrust', group: 'power', tier: 'comm', label: 'Thrust line against the CG',
             value: r2(t0.dy), unit: 'm ' + (t0.dy >= 0 ? 'above' : 'below'), level: lvl,

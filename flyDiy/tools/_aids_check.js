@@ -20,6 +20,9 @@
 //                   meet, a fail that sizes the spacing; its nose wheel a bumper (it rests on the V tips). The user's
 //                   Minimax (one nose tractor): the disc at the drawn hub and radius, clear as built, a smaller drawn prop
 //                   never fails, a disc grown into the ground fails
+//   THRUST          (TAIL-vs-THRUST, 30 Nov) the user's Lazair: a small tail (Vh 0.18) under a thrust line 0.55 m over
+//                   the CG warns (aid.thrust, the tail named, both remedies sized); the v7 floats (the same moment
+//                   share, Vh 0.32) pass word for word; the remedy's tail passes; a moment the stick left cannot hold fails
 //   UI              the quick bar has the indicators' button and no reference-cut button; the menu carries the nine aids
 //                   and the reference item; the bench's key-issue card renders the remedy
 //
@@ -202,6 +205,31 @@ console.log('SIM STEPS (WS-092): the build the simulation cannot step');
   // the solver says it too: a step with no substeps is the velocity guard's fault (stats().bad), not a silent freeze
   const sim = C.makeSim(dB, null); sim.step(1 / 60);
   ok(sim.stats().bad, `the sim with a NaN substep count: stats().bad ${sim.stats().bad}`);
+}
+console.log('THRUST (TAIL-vs-THRUST, the user via A0 30 Nov): a small tail under a high thrust line warns, by name');
+{
+  // the user's Lazair (two engines 0.55 m over the CG, a tail at Vh 0.18) tumbled on a go-around and the design check
+  // said nothing: against the whole elevator at 1.3 Vs it read 41 %, under the row's 50 %. Now its moment at Vref is
+  // weighed against the stick left after the approach trim and by its small tail: it warns, naming the tail and sizing
+  // both remedies. The v7 ultralight on floats reads the same 41 % on a tail at Vh 0.32 and flies its go-arounds: it
+  // passes, its row the old one word for word
+  const J = joined('tools/fixtures/test_copies/lazair_user_2026-11-24.json'), d = C.buildGen(J);
+  const A = C.genDesignAids(d, null, { propOff: PO }), r = row(A.rows, 'aid.thrust');
+  ok(r.level === 'warn' && /Vh 0\.18/.test(r.why) && /bigger tail \(Vh 0\.\d+/.test(r.fix) && /lower/.test(r.fix),
+     `the Lazair: aid.thrust ${r.level} - ${r.why} - ${r.fix}`);
+  const J7 = joined('builds/candidates/build_v7_ultralight_2026-09-05_floats.json'), d7 = C.buildGen(J7);
+  const r7 = row(C.genDesignAids(d7, null, { propOff: PO }).rows, 'aid.thrust');
+  ok(r7.level === 'pass' && /half the elevator at 1\.3 Vs/.test(r7.limit), `the v7 floats (Vh 0.32): aid.thrust ${r7.level} - ${r7.why}`);
+  // the rule itself, on the Lazair: its tail grown to the remedy's own size passes; its moment four times over is more
+  // than the whole stick left can hold: a fail, whatever the tail
+  const S = d.spec, sumM = A.thrust.reduce((s, t) => s + t.Mup, 0), tt = C.genAidThrustTail(d, S, sumM);
+  // (the tail's area and its elevator grow together: the plant's Mde is Sh-proportional, 62_gen_aero)
+  const k = tt.VhFix / tt.Vh * 1.01, G = d.params.gen;
+  const dG = Object.assign({}, d, { params: Object.assign({}, d.params, { gen: Object.assign({}, G, { plant: Object.assign({}, G.plant, { Mde: G.plant.Mde * k }) }) }) });
+  const grown = C.genAidThrustTail(dG, Object.assign({}, S, { tail: Object.assign({}, S.tail, { Sh: S.tail.Sh * k }) }), sumM);
+  ok(tt.level === 'warn' && grown.level === 'pass', `the tail grown from Vh ${r2(tt.Vh)} to ${r2(grown.Vh)} (the remedy's ${r2(tt.VhFix)}): ${tt.level} -> ${grown.level}`);
+  const hard = C.genAidThrustTail(d, S, sumM * 4);
+  ok(hard.level === 'fail' && hard.frac > 1, `the moment x4: ${Math.round(hard.frac * 100)} % of the stick left - ${hard.level}`);
 }
 console.log(`GATE AIDS: ${fails ? 'FAIL' : 'PASS'}`);
 process.exit(fails ? 1 : 0);
