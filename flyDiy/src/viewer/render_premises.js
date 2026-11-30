@@ -161,6 +161,9 @@ function make(THREE, scene, world, rec0, opts) {
   const PRINT = { on: !(typeof location !== 'undefined' && /[?&]carprints=0\b/.test(location.search || '')),
                   geo: null, mat: null, st: null, tr: null, cars: [], frame: 0, life: -1, lifeList: [], trN: -1, tick: 0, n: 0, nTr: 0 };
   const PRINT_LIFT = { st: 0.25, tr: 0.25 };   // (G3543: the parked cars' and the traffic's, prints_probe.js)
+  // WS-107: the editor's placed vehicles join (buildObject); ?vehprints=0 leaves them out (the bench's on/off pair)
+  PRINT.veh = !(typeof location !== 'undefined' && /[?&]vehprints=0\b/.test(location.search || ''));
+  const VEH_PRINT_KEY = /^(auto_|car_|truck_|machine_|tractor_)/;
   const PRINT_REACH = 800;   // a 4.5 m car's print is ~3 px there (the standing ones; a car's own cull distance is ~3.5 km)
   const PRINT_TMP = { m: new THREE.Matrix4(), ri: new THREE.Matrix4(), s: new THREE.Matrix4(), o: new THREE.Object3D() };
   // THE STATIC SUBTREES LEAVE THE MATRIX WALK (PERF 2026-09-23). The frame is CPU-bound on Jolene (three's render()
@@ -4269,6 +4272,9 @@ function make(THREE, scene, world, rec0, opts) {
       if (ob.on === 'ground') tiltToGround(g, (x, z) => O.terrainAt(x, z), w[0], w[1], yaw);
       G.houses.add(g);
       hitAdd(g, 'prop', 0.5);
+      // WS-107 (the user, 29 Nov: "past the ring where shadows are drawn, there's nothing"): a vehicle the editor placed (the cars
+      // in front of HOME) wears G3543's print like the yards' and the lots' - the sun map ends ~540 m out. ?vehprints=0: not these
+      if (PRINT.veh && VEH_PRINT_KEY.test(ob.key) && !g.userData.propInst) printAdd(g, ob.key);
       // G2893: AN ASSEMBLY's other parts (`with`: the ALMA's fork and dish with its base) - baked in ONE frame, so each stands
       // at the head's own pose; they come and go with it (the entry's `extra`)
       const extra = [], placed = [];
