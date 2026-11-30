@@ -1,7 +1,7 @@
 {
  "what": "flydiy-heroes",
  "v": 1,
- "baked": "2026-11-29",
+ "baked": "2026-11-30",
  "view": "hero:38/-12/35/0.84/1000x800",
  "heroes": {
   "arch:c172": "arch_c172.webp",
@@ -35,7 +35,7 @@
   "cand:dc3_2026-10.json": "cand_dc3_2026-10.webp",
   "design:c172": "list_50.webp",
   "design:c172f": "design_c172f.webp",
-  "design:cub": "design_cub.webp",
+  "design:cub": "list_1.webp",
   "design:jodel": "design_jodel.webp",
   "design:twinf": "design_twinf.webp",
   "cand:electric_trainer.json": "cand_electric_trainer.webp",
