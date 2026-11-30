@@ -60,6 +60,7 @@ var GAME_NAMES = {
     w10:      'Cove Sea',                     // the cove's 2.15 km seaplane lane
     w12:      'The Ridge',                    // 324 m of grass on a ridge
     w13:      'Bear Hilltop',                 // 344 m of grass on a hilltop (grasswx: the weather's), a camp beside it
+    w15:      'Plateau Wild Strip',           // (the user's Jolene AFB (24) save, 30 Nov) 831 m of grass up a plateau
   },
 };
 
