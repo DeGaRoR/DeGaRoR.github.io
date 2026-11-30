@@ -21,6 +21,8 @@
 //       live frame did (the 29 Nov stills: the black band unchanged). Their map is aeroskin aeroCraftOfModel(cageM) now:
 //       per card it lands every skin point on the garage's craft point (0.1 mm); static, flown_bake, parked (bake and
 //       placement) and plane_shot's take-off portraits take it
+//   F5  THE PILLARS WEAR THE SKIN'S PAINT (WS-123): per player card, each cabin pillar's finish, metal flake, clear coat
+//       and roughness are the body's (the taper's pillar the taper's) - a colour of its own is allowed, a paint is not
 //   (reported) per card, how far the old flown frame put the livery from the garage's: the most along / up over the skin
 //
 //   node tools/_livery_frame_check.js [--verbose]  -> "GATE LIVERYFRAME: PASS|FAIL"
@@ -112,6 +114,43 @@ check(CRAFTP.test(PK) && /uCraftInv: \{ value: craftP\(THREE, vis\) \}/.test(PK)
   'F4 parked.js bakes and places each parked aeroplane in the garage\'s frame');
 check(/craft\.cageM \? m\.matrixWorld\.clone\(\)\.multiply\(new THREE\.Matrix4\(\)\.set\(\.\.\.craft\.cageM\)\)/.test(PS) && /\{ mount: g, cageM: cM, axes: \{ lateral: 'x', along: 'z', up: 'y', aft: true \} \}/.test(PS),
   'F4 plane_shot.js frames the take-off portraits\' flown model as poseModel does (model.grp x cageM, the cage\'s axes)');
+// F5 THE PILLARS WEAR THE SKIN'S PAINT (WS-123, the user 30 Nov on the T-RUEX: "its pillar keep some odd shading despite
+// the livery"): the cabin's pillars are the fuselage's own skin between the windows, under the same livery - their
+// paint is the body's (the taper's pillar, the taper's). The T-RUEX's card gave five pillar sections G215's metallic
+// flake (metal 1: metalness 0.85) over a plain-painted body (metal 0) - a darker, mirror-like band across the cheatline
+// in the hangar (CESSNA-FINAL step 2, 8 Nov, from the Sep corrected 172's finish). Per player card (plane_lists.json,
+// not legacy / archive), through aeroSecResolve over the card's finish as the garage loads it: each pillar's finish,
+// metal flake and clear coat equal its skin's, and its roughness dial within 15 % (a pillar may carry a colour of its
+// own - the Chinook's white tail tubes - not another paint).
+{
+  const A = require(path.join(ROOT, 'src', 'viewer', 'aeroskin.js'));
+  const PL = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds', 'lists', 'plane_lists.json'), 'utf8')).planes;
+  const PIL = [['pillarWindow', 'body'], ['pillarCabin', 'body'], ['pillarPassenger', 'body'], ['pillarTail', 'body'],
+    ['pillarFront', 'body'], ['pillarTaper', 'taper']];
+  const MAPS = ['tint', 'tile', 'rough', 'nrm', 'cc', 'field', 'metal', 'fieldL'];
+  let cards = 0;
+  for (const p of PL) {
+    if (p.list === 'legacy' || p.list === 'archive' || !p.file || !fs.existsSync(path.join(ROOT, p.file))) continue;
+    const t = JSON.parse(fs.readFileSync(path.join(ROOT, p.file), 'utf8')), s = t.spec || t;
+    let S = Object.assign({}, (s.finish && s.finish.sections) || {}, ((p.over || {}).finish || {}).sections || {});
+    if (A.aeroFinishLegacy) S = A.aeroFinishLegacy(S).sections;
+    const over = { fin: {} }; for (const k of MAPS) over[k] = {};
+    for (const nm in S) { const r = S[nm] || {}; if (r.fin) over.fin[nm] = r.fin; for (const k of MAPS) if (typeof r[k] === 'number') over[k][nm] = r[k]; }
+    const ctx = { cons: (s.cage && s.cage.cons) || 'alloy' }, bad = [];
+    for (const [sec, skin] of PIL) {
+      const r = A.aeroSecResolve(sec, over, ctx), b = A.aeroSecResolve(skin, over, ctx);
+      const z = v => (v == null ? 0 : +v), one = v => (v == null ? 1 : +v);
+      if (r.fin !== b.fin) bad.push(sec + ' finish ' + r.fin + ' (' + skin + ' ' + b.fin + ')');
+      if (Math.abs(z(r.metalK) - z(b.metalK)) > 0.05) bad.push(sec + ' metal ' + z(r.metalK) + ' (' + skin + ' ' + z(b.metalK) + ')');
+      if (Math.abs(one(r.ccK) - one(b.ccK)) > 0.05) bad.push(sec + ' clear coat ' + one(r.ccK) + ' (' + skin + ' ' + one(b.ccK) + ')');
+      if (Math.abs(one(r.roughK) / one(b.roughK) - 1) > 0.15) bad.push(sec + ' roughness x' + one(r.roughK) + ' (' + skin + ' x' + one(b.roughK) + ')');
+    }
+    cards++;
+    if (bad.length || VERBOSE) check(!bad.length, 'F5 list:' + p.n + ' ' + p.name + ': the pillars wear the skin\'s paint', bad.join('; '));
+    else nOk++;
+  }
+  check(cards >= 20, 'F5 the player cards read', cards + ' cards');
+}
 console.log(`LIVERYFRAME: ${nOk} ok, ${fails.length} failed`);
 console.log('GATE LIVERYFRAME: ' + (fails.length ? 'FAIL' : 'PASS'));
 process.exit(fails.length ? 1 : 0);

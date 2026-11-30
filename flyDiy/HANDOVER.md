@@ -319975,6 +319975,48 @@ hands' runner; no in-game GPU run of the LS4's launches this round.
   - MEDIA: index.html 6.54 MiB gzipped vs 6.5 (+120.6 KB raw over 6d624d1e, most of it ref-wizard-1). WIRE_BUDGET_MIB 6.5 -> 7.0 with its reason in _media_check.js (the user 14 Oct: no page-size work, raise the budget and say so); GATE MEDIA PASS.
   - Everything else red is master's own (MASTER-GREEN owns the standing reds).
 
+## WS-105 LIVERY-FRAME (AIRCRAFT-LOOKS, Sun 29 Nov 2026, ~14:00) - the flown aeroplane reads its livery in the garage's frame
+- The user (29 Nov): "there is still a discrepancy in the livery coordinates for the chinook; there is a bigger black section below the glazing in the world than in the editor. Ensure the rotation is well taken into account, and all other parameters".
+- THE CAUSE: the garage reads every box decal (side / plan; also the weathering, the holes, the marks: everything on aeroskin's uCraftInv) in the cage MOUNT's frame. The flown model's vertices are mount-local carried by the bake's map data.cageM (-> (-z, y, x) -> the G54.2 / G337 basis: the body axis's turn and the shear between it and the structure's up). Every flown reader used the plain model axes instead, so every box was read tilted.
+- THE FIX, one map everywhere: aeroskin aeroCraftOfModel(THREE, cageM) = P(the cage's axes) x cageM^-1 (the old map when a payload has no cageM). Commits on claude/ready/ws105-livery-frame:
+  - 740cf3ac2 app.js poseModel: the flown frame at model.grp x cageM, with the cage's axes;
+  - 8cbca4f1d the cage mount's frame only while the cage is drawn (craftInShed, the take-off portraits);
+  - ebb76e719 flown_bake.js craftP (the flown atlas, ?flownbake=1: the bake is DEFERRED in the browser since 21 Nov), parked.js (the parked bake and each placement), plane_shot.js --takeoff (it forced the old frame itself, which is why slots 2-3's portraits never moved);
+  - a587391f8 the helper in aeroskin's node exports.
+- GATE LIVERYFRAME (new, core; the Chinook, the Carbon Cub, the Petrel):
+  - F1 cageM is the bake's map;
+  - F2 poseModel's wiring;
+  - F3 every decal field the flight reads is the garage's;
+  - F4 aeroCraftOfModel lands every skin point on the garage's craft point (0.1 mm), and the three files are pinned.
+  - PASS on a587391f8; FLOWNBAKE PASS. On 740cf3ac2, DMGSETTLE / DMGWALL / CONTACT / SHADOWSKY / SKINMAT / PARKED were red with lines identical to master's.
+- THE 21 CARDS WHOSE FLOWN LIVERY MOVES. Old error = the most along / up over the skin, mm. Every player card with side / plan markings; tools-mine ws105_measure.js, the gate's own report over plane_lists.json:
+  - 2 Jodel D112 6/191 · 8 Chinook 4/158 · 9 Stearman-alike 1/58 · 10 Tiger Moth-alike 1/75 · 11 Camel-alike 0/12
+  - 12 DC-3-alike 1/191 · 25 PA-18 on floats 5/170 · 41 Super Petrel LS 18/348 · 47 Carbon Cub SS 5/170 · 50 Cessna 172 8/226
+  - 61 Electric trainer 1/59 · 4 Cessna 172 floats (career) 0/30 · 26 Client Cub 5/170 · 6 Twin busher floats 4b 7/221 · 13 STOL Cub 5/170
+  - 17 ugly bi 8/226 · 18 mosquito 6/171 · 21 pusherLight 4/155 · 22 twinBoomFail 3/126 · 57 PC-6 Turbo Porter 4/188 · 58 PC-6 on Wiplines 4/188
+- OWED, in the landing train (A0's slots):
+  - (a) the hero re-bake of those 21 cards (their portraits were shot through the old frame);
+  - (b) the parked RE-COOK of arch:c172, arch:chinook, arch:cub and arch:jodel (media/parked). The static trio (arch:cub, arch:c172, arch:jodel) bypasses the running-build key and would keep the OLD livery silently until re-cooked; arch:chinook's signature reads stale and is captured live.
+- OPEN FINDING (slot 1, 29 Nov):
+  - page_rig with a seeded flydiy.wip (the Chinook, fleet=0) was "not flying after 8 Go clicks" twice: fl2 mode-ws, craftAway 1, BOOT 'loading'.
+  - In slot 4, tools/live_driver.js with the same seeded build rolled out to the stand twice in about 3 min each (one #bGo click, then waiting for "Fly the circuit"). So the difference is page_rig's flow, not the seed.
+  - To do (A0): try page_rig on master once without the seed and once with it, after L40R.
+  - Rig note: FLOWN_BAKE is null in the browser now (deferred), so a bake-vs-live rig needs ?flownbake=1.
+- THE STILLS (slot 4, ebb76e719 - a587391f8 adds only the node export - plane_shot hero:90/2/30): the flown Chinook's take-off portrait - the live shader the world flies - no longer has the thick black band under the glazing and round the nose; it matches the garage's. Before (master): the band, in slots 2-3 and on master alike.
+
+## PICTURES-REBAKE (AIRCRAFT-LOOKS, Sun 29 Nov 2026, 17:21-17:39 GPU) - every thumb and hero, on top of WS-105
+- The user (29 Nov): "the thumbnail pictures for the cessna is outdated, as well as the chinook, and some have no pictures, like the archeaopteryx. Can we rebake those?"
+- Tree: master 9a3445ea9 + claude/ready/ws105-livery-frame a22ce7cbb; ready claude/ready/pictures-rebake-1. WS-105's owed hero re-bake (the 21 cards) is in it.
+- Baked: thumb_bake.js whole bakes (thumbs, then --hero) with --plus list:1,7,25,26,41,47,50,53,54,61,85,38,48,49,90 and the ten arch: keys. 60 heroes, 66 thumbs.
+- New pictures: list:61 Electric trainer, list:85 Archaeopteryx-alike, list:48, list:49, list:90.
+- No picture still:
+  - list:38 / cand:sailPlane.json - plane_shot refuses it ("the page's build is not the file's (99 of 111 cage rows equal)"); the old file loads differently in today's garage. It never had one.
+  - list:52 - its file builds/cessna172r_floats_2026-11-08.json is missing.
+- thumb_bake.js: a Market design with no patch whose build file is a plane-list row's own file with no `over` takes that row's picture (design:c172 -> list_50.webp, as FRAME-DRAWN-3 set by hand on 24 Nov for GATE ASSETS' dupes; the bake had undone it).
+- Removed: the thumbs and heroes of cand:birdman.json and cand:build_v7_twin_2026-09-04.json (gone from the pool; the prune does not run while a pool plane - sailPlane - is missing).
+- Gates: MEDIA, ASSETBUDGET, PLANETHUMB, FLOWNBAKE, LIVERYFRAME PASS. ASSETS FAIL only on "mats: tools/_cowl_gen.js has 2", that file identical to master's (dupes pass).
+- Queue note: at 15:24 the --gpu waiter jumped FLAGSHIP and PERF-LEAD (cpu_token v8: the first queue name WITH a fresh WAIT marker goes, and theirs had none); stopped at A0's word, re-armed behind a wrapper that waits for no name above it in gpu_queue.txt.
+- Still owed (A0's train): the parked re-cook of arch:c172/chinook/cub/jodel (WS-105).
 ## WS-065 LAZAIR-THRUST (A0, 29 Nov 2026) - a rod boom's thrust along its drawn shaft; claude/ready/ws065-lazair-thrust
 THE CAUSE (the user: "the Lazair cannot taxi ... the pilot crashes it by doing an unintentional looping ... I think a problem
 is the thrust direction"): 30_solver turned each engine's force from the BODY axis (bodyAxes: refs.noseFrame -> refs.tailMid),
@@ -320393,3 +320435,8 @@ the autopilot's ground technique (a1-a7, 43_pilot / 39b_servos) is Pilot Coordin
 - GATE INTERIORCUT (new, core, ~18 s, --selftest): rays through the skin round every drawn window (3/10/25 mm off the pane's outline, inward) must find the lining behind; and no headliner slab under the cabin's mid height. Master -> branch: list:50 2196 -> 0 of 2513 rays on bare skin (slab 0.431 -> 0.815); list:8 1445 -> 0 of 1875; list:61 0 -> 0 of 1912; the selftest (a quad-only lining) red, 2197. The shed's stock chinook has no drawn window (reported, not judged); the user's STOL card is not in git (checked by hand in the stills).
 - GATE KNIFE re-pinned (A0 30 Nov): "WS-084: the cabin linings copy the knife's triangles and n-gons round every drawn window (they stopped at the last whole quad); loops unchanged; and WS-125: an aeroplane's ceiling is above half the cabin side (the sill shoulder no longer passes as roof); cars keep the van rule bit for bit". 18 of the 22 items move, EVERY loop identical, e.g. list:50 54652/31366 -> 55142/32048 (WS-125 alone: -112/-108 on list:50 only). The record's 5 new items (list:8 and 4 test copies) were NOT added: the corpus keeps its 22.
 - SAVED BUILDS THAT MOVE: every build with drawn windows on a metal, wood or cloth section gains lining faces (drawing only); list:50's headliner loses its sill slabs.
+
+## WS-123 PILLAR-PAINT (AIRCRAFT-LOOKS, 30 Nov) - ready claude/ready/ws123-pillar, on pictures-rebake-1, rides L40T
+
+The user on the Cessna T-RUEX: "its pillar keep some odd shading despite the livery". THE CAUSE, the card: builds/cessna172r_2026-11-08.json's finish.sections carried {metal:1} on pillarWindow, pillarCabin, pillarPassenger, pillarFront and pillarTaper (the body and the taper are metal 0), so aeroskin's metal dial (G215, metalness = metal + (0.85 - metal) x metalK) drew those five at metalness 0.85 - a darker, mirror-like band wherever the cheat line and the grey band crossed a post. Proven in the page (plane_shot --probe, CAGE_UI_SCENE's matNames slots): before, the five pillar slots shared their own material (metal 0.85); after, the body's own material (metal 0). THE FIX: the five rows removed from the card (pillarTail {metal:0} kept); cards changed: list:50 (and design:c172, the same file). GATE LIVERYFRAME F5 (new): on every player card, each pillar section resolves to its skin's finish (fin equal, metalK and ccK within 0.05, roughK within 15 %) - master's card FAILs naming all five, the fixed one PASSes. The garage stills (GPU slot 06:24-06:30, three views before / after) went to the user. list:50's thumb and hero re-baked; design:cub now points at list_1.webp (thumb_bake's same-aeroplane rule).
+Gates (cpu_token, 30 Nov 10:35): MEDIA, ASSETBUDGET, PLANETHUMB, LIVERYFRAME, LIVERY, LIVERYREACH, LIVERYSTICKERS, DESIGN, FLEET, PLANELISTS, PROCURE, EDBUGS green. Red, the same on the base 7d542df48 by check name: ASSETS (mats in tools/_cowl_gen.js), PARKED check 11 (mine:parkC172's atlas digests d2b0981b / f448101f, identical), SAVE (skiPos lost), LIVERYSET (throws: bugReports/cessnaMetal (1).json moved by ONE-CESSNA on 15 Nov - fixed in bugs-looks-1).
