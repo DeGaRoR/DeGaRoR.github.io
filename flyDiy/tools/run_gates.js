@@ -1091,7 +1091,11 @@ const GATES = [
   // the baked raster agrees with the live composition (WORLD-V2 6.3), and no
   // catalogue key is a literal in the editor (the contract held).
   { id: 'PREMISES', file: '_premises_check.js', tier: 'core' },
-  { id: 'PARKING', file: '_parking_check.js', tier: 'core' },   // PARKING-AREA (13 Nov): an area the parked fleet fills (25_airfield fleetSpots)
+  { id: 'PARKING', file: '_parking_check.js', tier: 'core' },
+  // WS-142 (the user 30 Nov): PLACEABLE ROCKS - the tree pack's rocks as AFB-0220's ground pieces from the editor's rock tool:
+  // sink and lean through compose, the save round-trip, the seeded scatter, one instance list a kind a cell, the hit chain
+  // (its lean's lift) and the stock aeroplane stopped by a placed boulder
+  { id: 'ROCKS', file: '_rocks_check.js', tier: 'core', wall: 120 },   // PARKING-AREA (13 Nov): an area the parked fleet fills (25_airfield fleetSpots)
   // G2890 (SCENERY-ED-1): the scenery editor's HAND, headless - premises_ui.js under a DOM stub on the real core: a polygon's
   // corner added on its edge / picked / removed / subdivided / undone, the round pad, the smooth road's handles, the plot pick (~1 s)
   { id: 'SCENERYED', file: '_scenery_ed_check.js', tier: 'core' },

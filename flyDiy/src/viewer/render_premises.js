@@ -4967,7 +4967,8 @@ function make(THREE, scene, world, rec0, opts) {
   function groundChain(t, F) {
     const g = groundPiece(t.key); if (!g || !g.bb || typeof TREE_HITS === 'undefined') return [];
     const w = F.toWorld(t.x, t.z), s = t.size || 1;
-    return TREE_HITS.lying(g.bb, s, g.sticks, w[0], w[1], t.y - 0.05 - (t.sink || 0) * s, (t.yaw || 0) + F.yaw);   // (29_obstacles.js: the one law)
+    // (29_obstacles.js: the one law; WS-142: a leaning piece's chain topped by what its lean lifts - lyingTilt, lying's to the bit unleant)
+    return (TREE_HITS.lyingTilt || TREE_HITS.lying)(g.bb, s, g.sticks, w[0], w[1], t.y - 0.05 - (t.sink || 0) * s, (t.yaw || 0) + F.yaw, t.tilt);
   }
   function groundHits(t, F, a) { for (const q of groundChain(t, F)) a.push(q[0], q[1], q[2], q[3], q[4]); }
   if (typeof window !== 'undefined') window.PREMISES_GROUND_CHAIN = (t, F) => groundChain(t, F || O.frame);   // (GATE AFB0220 / the probes)
@@ -4999,14 +5000,9 @@ function make(THREE, scene, world, rec0, opts) {
   function treeCells(trees) {
     let tris = 0;
     const F = O.frame;
-    const CELL = 64, cells = new Map(), mtx = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), pos = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
-    for (const t of trees) {
-      if (!t.key || t.key === 'stub|tree') continue;
-      const w = F.toWorld(t.x, t.z), ck = Math.floor(w[0] / CELL) + ',' + Math.floor(w[1] / CELL);
-      let c = cells.get(ck); if (!c) cells.set(ck, c = { x: (Math.floor(w[0] / CELL) + 0.5) * CELL, z: (Math.floor(w[1] / CELL) + 0.5) * CELL, keys: new Map() });
-      let l = c.keys.get(t.key); if (!l) c.keys.set(t.key, l = []);
-      l.push([w[0], t.y - 0.05 - (t.sink || 0) * t.size, w[1], t.yaw + F.yaw, t.size]);
-    }
+    // (WS-142: the grouping is PG.treeCellsOf - one list per (cell, key), so N rocks of one kind in a cell are ONE InstancedMesh a
+    //  rung part; a placed rock's lean [rx, rz] turns its instance after its yaw)
+    const CELL = 64, cells = PG.treeCellsOf(trees, F, CELL), mtx = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), pos = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), qt = new THREE.Quaternion(), eu = new THREE.Euler();
     const rungs = new Map();
     const rungOf = (key, r) => { const k = key + '#' + r; if (!rungs.has(k)) { let B = null; try { B = treeBuild(THREE, key, r, 'rungs'); } catch (e) {} rungs.set(k, B); } return rungs.get(k); };
     for (const c of cells.values()) {
@@ -5022,7 +5018,7 @@ function make(THREE, scene, world, rec0, opts) {
           if (r === 0) tris += B.tris * list.length;
           for (const p of B.parts) {
             const m = new THREE.InstancedMesh(p.geo, p.mat, list.length);
-            list.forEach((e, i) => { pos.set(e[0] - c.x, e[1], e[2] - c.z); q.setFromAxisAngle(up, e[3]); sc.setScalar(e[4]); m.setMatrixAt(i, mtx.compose(pos, q, sc)); });
+            list.forEach((e, i) => { pos.set(e[0] - c.x, e[1], e[2] - c.z); q.setFromAxisAngle(up, e[3]); if (e[5]) q.multiply(qt.setFromEuler(eu.set(e[5][0], 0, e[5][1]))); sc.setScalar(e[4]); m.setMatrixAt(i, mtx.compose(pos, q, sc)); });
             m.instanceMatrix.needsUpdate = true; m.computeBoundingSphere();
             m.castShadow = r < 2; m.receiveShadow = true; m.userData.sharedGeo = true;   // the far rung (132-900 m) casts none (G557)
             if (p.cutout) m.customDepthMaterial = treeDepth(p.mat);
