@@ -4009,8 +4009,8 @@ function makeSim(def, world) {
     }
     return best;
   }
-  const TWL = TWM ? { m: TWM, k: 0, trail: 0, Mf: 0, E: TW_SCOTT.E,
-    st: [0, 0], ang: [0, 0], df: [0, 0], F: [0, 0], ff: [0, 0], fMax: [0, 0] } : null;
+  const TWL = TWM ? { m: TWM, k: 0, trail: 0, Mf: 0, N: 0, E: TW_SCOTT.E,
+    st: [0, 0], ang: [0, 0], df: [0, 0], F: [0, 0], ff: [0, 0], fMax: [0, 0], rl: [0, 0] } : null;
   if (TWL) out.twState = [0, 0], out.twAng = [0, 0], out.twF = [0, 0], out.twFmax = TWL.fMax;
   // the law's sizes, from the static load (called by reset, once the masses are known)
   function twSize(Nst) {
@@ -4018,23 +4018,44 @@ function makeSim(def, world) {
     TWL.trail = TW_SCOTT.trailK * R0;
     TWL.k = TWL.trail * GROUND_DEF[2] * N / TW_SCOTT.defl;
     TWL.Mf = TW_SCOTT.Mf0 * N / TW_SCOTT.Nref;
+    TWL.N = N;                                                   // (WS-076: the castor's band at the static load)
     out.twGrip = GROUND_DEF[2] * N;                              // (read by tools/tw_probe.js)
   }
   function twReset() {
-    for (let q = 0; q < 2; q++) { TWL.st[q] = TWL.m === 2 ? 2 : TWL.m === 3 ? 3 : TWL.m === 4 ? 4 : 0; TWL.ang[q] = 0; TWL.df[q] = 0; TWL.F[q] = 0; TWL.ff[q] = 0; TWL.fMax[q] = 0; }
+    for (let q = 0; q < 2; q++) { TWL.st[q] = TWL.m === 2 ? 2 : TWL.m === 3 ? 3 : TWL.m === 4 ? 4 : 0; TWL.ang[q] = 0; TWL.df[q] = 0; TWL.F[q] = 0; TWL.ff[q] = 0; TWL.fMax[q] = 0; TWL.rl[q] = 0; }
   }
   // the wheel's line this substep, as the angle off the body's line (the solver's steer convention: s = twSteer dr)
   function twLine(q, i3, hx, hz, s, Fn, cN, dt) {
     const S = TWL, vx = v[i3], vz = v[i3+2], V = hyp2(vx, vz);
-    let a = null;
+    let a = null, fwd = false;
     if (V > 0.03) {
       a = Math.atan2(hx * vz - hz * vx, hx * vx + hz * vz);           // the track off the body's line
+      fwd = hx * vx + hz * vz > 0;
       if (a > Math.PI / 2) a -= Math.PI; else if (a < -Math.PI / 2) a += Math.PI;   // rolling back: the same line
     }
-    // the castoring fork: it follows its track but lags it by the kingpin's friction (Mf / (C_alpha trail))
+    // WS-076 (the user, 29 Nov: "only allowed rotating on its axis ... The wheel rotates around this cylinder"): THE SWIVEL
+    // IS A STATE. The castoring fork turns about the swivel's axis toward its track at a rolling castor's own rate,
+    // V sin(e) / trail (the contact trails the axis by `trail` and rolls without slipping sideways), outside the kingpin's
+    // friction band b = Mf / (C_alpha trail); at rest (no track) it stays where it is. It was an instant clamp onto the
+    // track +- b, and b grew as 1 / Fn LIVE: a light or bouncing tail froze the fork at any angle. Rolling forward faster
+    // than vSlide the band is the static load's (the swivel bearing's friction is the load through it): it trails.
     const castor = () => {
-      if (a !== null) { const b = S.Mf / Math.max(1e-6, cN * Fn * S.trail);
-        if (S.ang[q] < a - b) S.ang[q] = a - b; else if (S.ang[q] > a + b) S.ang[q] = a + b; }
+      if (a !== null) {
+        let b = S.Mf / Math.max(1e-6, cN * Fn * S.trail);
+        if (fwd && V > TW_SCOTT.vSlide) b = Math.min(b, S.Mf / Math.max(1e-6, cN * S.N * S.trail));
+        const g = S.ang[q], e = g < a - b ? a - b - g : g > a + b ? a + b - g : 0;
+        if (e !== 0) {
+          const r = V * dt / S.trail * Math.sin(Math.min(Math.abs(e), Math.PI / 2));
+          S.ang[q] = Math.abs(e) <= r ? g + e : g + (e > 0 ? r : -r);
+        }
+      }
+      return S.ang[q];
+    };
+    // WS-076: the pawl (the lock pin) in, the springs bring the fork from where the castor left it (within E) onto its
+    // arm at TW_SCOTT.wRl - the line and the drawn fork without a step; S.rl[q] 0 again once it is there
+    const relax = (to) => {
+      const e = to - S.ang[q], r = TW_SCOTT.wRl * dt;
+      if (Math.abs(e) <= r) { S.ang[q] = to; S.rl[q] = 0; } else S.ang[q] += e > 0 ? r : -r;
       return S.ang[q];
     };
     let st = S.st[q], line;
@@ -4043,6 +4064,8 @@ function makeSim(def, world) {
         // the fork on its springs: the arm's angle plus trail F / k, toward the track and never past it (the drawing's)
         let d = s;
         if (a !== null) { const sl = a - s, g = S.trail * Math.abs(S.F[q]) / S.k; d = s + (Math.abs(sl) > g ? Math.sign(sl) * g : sl); }
+        const rl = S.rl[q] !== 0;
+        if (rl) d = relax(d);                                           // (WS-076: a caught fork still settling)
         S.df[q] = d;
         // THE BREAKOUT: the tail DRAGGED past the pawl's arc - the contact sliding (faster than TW_SCOTT.vSlide) along a
         // track more than TW_SCOTT.arc off the body's line, held TW_SCOTT.tau (the lattice's jitter out): the tyre turns
@@ -4051,17 +4074,18 @@ function makeSim(def, world) {
         const sl = (a !== null && V > TW_SCOTT.vSlide) ? Math.abs(a) : Math.abs(s);
         S.ff[q] += (sl - S.ff[q]) * Math.min(1, dt / TW_SCOTT.tau);
         if (S.ff[q] > S.fMax[q]) S.fMax[q] = S.ff[q];
-        if (Fn > 0 && S.ff[q] > TW_ARC) { st = 1; S.ang[q] = a !== null ? a : d; S.ff[q] = 0; }
-        line = st === 0 ? s : S.ang[q];
+        // (WS-076: the fork breaks out WHERE IT WAS, d - it was the track a, past the arc by construction: a 30+ deg step)
+        if (Fn > 0 && S.ff[q] > TW_ARC) { st = 1; S.ang[q] = d; S.ff[q] = 0; S.rl[q] = 0; }
+        line = st === 0 ? (rl ? d : s) : S.ang[q];
       } else {
         line = castor();
-        if (Math.abs(S.ang[q] - s) < S.E) { st = 0; S.df[q] = S.ang[q]; line = s; }
+        if (Math.abs(S.ang[q] - s) < S.E) { st = 0; S.df[q] = S.ang[q]; line = S.ang[q]; S.rl[q] = 1; }
       }
     } else if (S.m === 2) {
       const lock = ctl.twLock == null ? 1 : ctl.twLock;
-      if (st === 2 && !lock) { st = 1; S.ang[q] = 0; }
-      if (st === 1) { line = castor(); if (lock && Math.abs(S.ang[q]) < S.E) { st = 2; S.ang[q] = 0; line = 0; } }
-      else line = 0;
+      if (st === 2 && !lock) { st = 1; S.rl[q] = 0; }                   // (WS-076: from where it is - 0 unless still settling)
+      if (st === 1) { line = castor(); if (lock && Math.abs(S.ang[q]) < S.E) { st = 2; S.rl[q] = 1; line = S.ang[q]; } }
+      else line = S.rl[q] !== 0 ? relax(0) : 0;
     } else line = 0;                                                    // 3 fixed (4, the skid, never rolls)
     S.st[q] = st;
     out.twState[q] = st; out.twAng[q] = st === 0 ? S.df[q] : line; out.twF[q] = S.ff[q] / TW_ARC;
