@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 77ba2f18aef264b3
+// body-sha256: a4a6519ca1130149
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -10653,6 +10653,37 @@ function makeModifier0(m, y0) {
       return level + (h - level) * sm;
     } };
   }
+  if (m.kind === 'slip') {
+    // THE SLIPWAY (WS-131, the user 30 Nov: "a ramp for going into or out of the water for amphibious planes ... A flat
+    // part as a platform to start from, then a slope getting into the water"): a rect in the ITEM's frame (c, yaw; u along
+    // +x out to the water, v across) - `level` (world height) from x0 to xb, then falling linearly to `toe` at x1; past
+    // the ends the profile carries on (level behind the platform, the slope's line beyond the toe), the base beyond a
+    // smoothstep feather of `falloff` round the rect (the shelf's square law). Inside the rect the weight is 1: every
+    // wheel on the ramp reads the profile EXACTLY, which is what the kit's slab is drawn on (MARINE_GEN 'seaplane ramp')
+    const c = m.c, cy = CORE_MATH.cos(m.yaw), sy = CORE_MATH.sin(m.yaw);
+    const x0 = +m.x0, xb = +m.xb, x1 = +m.x1, hw = Math.max(0.5, +m.hw), f = Math.max(0.5, +m.falloff || 6);
+    const level = +m.level, toe = +m.toe, k1 = x1 > xb + 1e-6 ? (toe - level) / (x1 - xb) : 0;
+    const target = u => (u <= xb ? level : level + (u - xb) * k1);
+    const corners = [[x0 - f, -hw - f], [x1 + f, -hw - f], [x1 + f, hw + f], [x0 - f, hw + f]].map(q => [c[0] + q[0] * cy + q[1] * sy, c[1] - q[0] * sy + q[1] * cy]);
+    const bbox = polyBBox(corners);
+    const loc = (x, z) => { const dx = x - c[0], dz = z - c[1]; return [dx * cy - dz * sy, dx * sy + dz * cy]; };
+    const inR = (x, z) => { const q = loc(x, z); return q[0] >= x0 + 1e-6 && q[0] <= x1 - 1e-6 && Math.abs(q[1]) <= hw - 1e-6; };
+    const covers = (ax, az, bx, bz) => inR(ax, az) && inR(bx, az) && inR(ax, bz) && inR(bx, bz);
+    // the ceiling: the profile never rises along u (k1 <= 0 for a ramp into the water; a positive k1 is read at x1), so
+    // its highest over a rectangle is at a corner - the blend lies between it and the ground under it
+    const bound = (ax, az, bx, bz) => { let t = -Infinity; for (const q of [[ax, az], [bx, az], [ax, bz], [bx, bz]]) { const u = loc(q[0], q[1])[0]; t = Math.max(t, target(Math.max(x0 - f, Math.min(x1 + f, u)))); } return { t: Math.max(t, k1 > 0 ? target(x1 + f) : -Infinity), add: 0 }; };
+    return { id: m.id, kind: 'slip', bbox, bound, covers, feather: Math.min(f, 2), apply: (x, z, h) => {
+      if (x < bbox.x0 || x > bbox.x1 || z < bbox.z0 || z > bbox.z1) return h;
+      const dx = x - c[0], dz = z - c[1];
+      const u = dx * cy - dz * sy, v = dx * sy + dz * cy;
+      const k = Math.max(0, x0 - u, u - x1, Math.abs(v) - hw) / f;
+      if (k >= 1) return h;
+      const T = target(u);
+      if (k <= 0) return T;
+      const sm = k * k * (3 - 2 * k);
+      return T + (h - T) * sm;
+    } };
+  }
   if (m.kind === 'grade') {
     const pts = m.pts, hw = Math.max(0.5, (+m.width || 4) / 2);
     let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity;
@@ -11181,6 +11212,27 @@ function frameOf(rec, world) {
   const y0 = world && world.terrainH ? world.terrainH(a.x, a.z) : 0;
   // c, s: toLocal's own rotation, for a reader that must not allocate (the height query, G611)
   return { anchor: a, toWorld, toLocal, y0, worldId: wid, yaw: a.yaw || 0, c, s };
+}
+// THE WATER THAT REACHES AN ITEM (placement's waterAt, hoisted for WS-131's slipway shelf). world.waterH answers with
+// the body that TOUCHES a point and -Infinity where none does, so a mole whose middle has been raised out of the sea, or a
+// wharf standing on its own piles, reads no water at all under itself. Ring-sample outward until some is found: the
+// nearest water IS the water that thing floats in. (lx, lz) in the premises frame.
+function waterAtOf(world, F) {
+  return (lx, lz) => {
+    if (!world.waterH) return -Infinity;
+    for (const r of [0, 18, 40, 90, 160]) {
+      const n = r ? 8 : 1;
+      let best = -Infinity;
+      for (let k = 0; k < n; k++) {
+        const a = Math.PI * 2 * k / n;
+        const w = F.toWorld(lx + CORE_MATH.cos(a) * r, lz + CORE_MATH.sin(a) * r);
+        const v = world.waterH(w[0], w[1]);
+        if (isFinite(v) && v > best) best = v;
+      }
+      if (isFinite(best)) return best;
+    }
+    return -Infinity;
+  };
 }
 
 // THE ZONES' MEMO (G2960 RUNWAY-ED-PERF; the user: "editing the runways is the worst lag"; the profile, 12 Oct: a strip moved
@@ -12077,7 +12129,10 @@ function placeSite(site, cat, ctx) {
     // so it reads -Infinity (the same trap that stopped a harbour zone sowing,
     // G434): every pier, float and wharf was then built at -Infinity. A marine
     // entry lives ON the water and has to be told which water.
-    const wHere = ctx.waterAt ? ctx.waterAt(c[0], c[1]) : ctx.waterY;
+    // (WS-131) an entry may name WHERE in its own frame it reads its water (entry.waterAt(P) -> [lx, lz]): a slipway's toe,
+    // in the water it runs into - its middle stands on the beach, where a stream's reach may answer first
+    const wp = typeof entry.waterAt === 'function' ? (q => toWorld(+q[0] || 0, +q[1] || 0))(entry.waterAt(P)) : c;
+    const wHere = ctx.waterAt ? ctx.waterAt(wp[0], wp[1]) : ctx.waterY;
     P.waterY = (isFinite(wHere) ? wHere : ctx.waterY) - oy;
     if (entry.gen === 'BIG_GEN') P.big = 1;
     if (entry.gen === 'HOUSE_GEN') { P.water = 0; P.pier = 0; }
@@ -12125,7 +12180,7 @@ function placeSite(site, cat, ctx) {
 // ground.shelf(P) (the mill's pad: rect, zLevel, marginF, marginB - the level is the
 // ground at zLevel ahead along the item's own z), else the foot at its median;
 // 'level' is the foot at its high corner (a slab); 'none' stands over whatever is there
-function siteShelves(site, cat, T) {
+function siteShelves(site, cat, T, W) {   // (WS-131: W(lx, lz) the water an item reads, premises frame - waterAtOf)
   const SF = siteFrame(site), out = [];
   (site.items || []).forEach((it, k) => {
     const entry = cat.entries.get(cat.aliases[it.key] || it.key);
@@ -12136,6 +12191,36 @@ function siteShelves(site, cat, T) {
     const toWorld = (lx, lz) => [c[0] + lx * cy + lz * sy, c[1] - lx * sy + lz * cy];
     const P = entry.params ? entry.params(Object.assign({ recvZ: it.z || 0 }, it.P || {})) : Object.assign({}, entry.P || {}, it.bottomOnRoad ? { recvZ: it.z || 0 } : {}, it.P || {});
     const id = site.id + '/' + (it.id || ('i' + k)) + ':ground';
+    if (entry.ground.need === 'slip' && typeof entry.ground.slip === 'function') {
+      // WS-131 THE SLIPWAY: the entry's profile in its own frame ({ x0, xb, x1, hw, yP, yT }: the platform's top yP and
+      // the toe yT over the WATER the item reads - the same ring sampler at the same point (entry.waterAt) placeSite hands the kit as P.waterY, so the slab
+      // the kit draws and the ground cut here are one surface); no water within reach: the platform on the ground at its
+      // middle, said as an issue by issues() (slipIssues)
+      const S = entry.ground.slip(P);
+      if (!S || !(S.x1 > S.x0) || !(S.hw > 0)) return;
+      const wp = typeof entry.waterAt === 'function' ? (q => toWorld(+q[0] || 0, +q[1] || 0))(entry.waterAt(P)) : c;   // (placeSite's own point)
+      const wHere = typeof W === 'function' ? W(wp[0], wp[1]) : -Infinity;
+      const pm = toWorld((S.x0 + S.xb) / 2, 0);
+      const base = isFinite(wHere) ? wHere : T(pm[0], pm[1]) - S.yP;
+      const level = base + S.yP, toe = base + S.yT, k1 = S.x1 > S.xb ? (toe - level) / (S.x1 - S.xb) : 0;
+      const prof = u => (u <= S.xb ? level : level + (Math.min(u, S.x1 + 40) - S.xb) * k1);
+      // THE BANK LAW (v6) on a profile: the falloff the least margin, widened so the bank never passes 3:1 where it runs
+      // (the drop measured along the rect grown by the falloff itself, three passes - bankFalloff's iteration)
+      let f = Math.max(0.5, +entry.ground.falloff || 4);
+      for (let itr = 0; itr < 3; itr++) {
+        let drop = 0;
+        const n = Math.max(8, Math.ceil((S.x1 - S.x0) / 3));
+        for (let i = 0; i <= n; i++) { const u = S.x0 - f + (S.x1 - S.x0 + 2 * f) * i / n; for (const v of [-S.hw - f, S.hw + f]) { const w = toWorld(u, v); drop = Math.max(drop, Math.abs(T(w[0], w[1]) - prof(u))); } }
+        for (let j = 0; j <= 4; j++) { const v = -S.hw - f + (2 * S.hw + 2 * f) * j / 4; for (const u of [S.x0 - f, S.x1 + f]) { const w = toWorld(u, v); drop = Math.max(drop, Math.abs(T(w[0], w[1]) - prof(u))); } }
+        f = Math.max(+entry.ground.falloff || 4, drop / 1.8);
+      }
+      f = Math.min(+f.toFixed(2), 40);   // (a ramp off a cliff is the author's to move; 40 m of bank is the most it cuts)
+      const poly = [[S.x0, -S.hw], [S.x1, -S.hw], [S.x1, S.hw], [S.x0, S.hw]].map(q => toWorld(q[0], q[1])).map(q => [+q[0].toFixed(3), +q[1].toFixed(3)]);
+      out.push({ id, kind: 'slip', abs: true, c: [+c[0].toFixed(3), +c[1].toFixed(3)], yaw: +yaw.toFixed(6), x0: S.x0, xb: S.xb, x1: S.x1, hw: S.hw,
+                 level: +level.toFixed(3), toe: +toe.toFixed(3), falloff: f, poly, surface: isFinite(+S.surface) ? +S.surface : SURFACE.PAVED,
+                 water: isFinite(wHere) ? +wHere.toFixed(3) : null });
+      return;
+    }
     if (entry.ground.need === 'ramp' && typeof entry.ground.outline === 'function') {
       // G3660 THE RAMP (the meteo station; the user 25 Oct: "Keep the level pad tight around the building. The real one is
       // positioned slightly on a slope, but a small one"): the pad is the entry's OUTLINE (its own walls + a margin, not the
@@ -13156,7 +13241,17 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
   const catS = o.catalogue || collect(o.globals || (typeof window !== 'undefined' ? window : {}));
   const T1s = (lx, lz) => { const w = F.toWorld(lx, lz); let h = world.terrainH(w[0], w[1]); for (const M of mods) h = M.apply(lx, lz, h); return h; };
   const shelves = [];
-  for (const st of rec.layers.sites) for (const sh of siteShelves(st, catS, T1s)) { const M = makeModifier(sh, F.y0); if (M) { mods.push(M); shelves.push(sh); } }
+  const waterAtS = waterAtOf(world, F);   // (WS-131: the slipway's level - placeSite's own water, below)
+  for (const st of rec.layers.sites) for (const sh of siteShelves(st, catS, T1s, waterAtS)) { const M = makeModifier(sh, F.y0); if (M) { mods.push(M); shelves.push(sh); } }
+  // (WS-131) A SLIPWAY MUST REACH THE WATER: its toe where the water stands over the ground it was given (the sea is
+  // composed ground under 0 that was sea before the cut - 20_world waterAt - so a toe dug into the beach stays dry)
+  const slipIssues = [];
+  for (const sh of shelves) if (sh.kind === 'slip') {
+    const cy = CORE_MATH.cos(sh.yaw), sy = CORE_MATH.sin(sh.yaw), tw = F.toWorld(sh.c[0] + (sh.x1 - 0.5) * cy, sh.c[1] - (sh.x1 - 0.5) * sy);
+    const wl = world.waterH ? world.waterH(tw[0], tw[1]) : -Infinity;
+    if (sh.water === null) slipIssues.push(sh.id.replace(/:ground$/, '') + ': the seaplane ramp finds no water within 160 m');
+    else if (!(isFinite(wl) && wl > T1s(sh.c[0] + (sh.x1 - 0.5) * cy, sh.c[1] - (sh.x1 - 0.5) * sy) + 0.3)) slipIssues.push(sh.id.replace(/:ground$/, '') + ': the seaplane ramp\'s toe is on dry ground - move it out into the water');
+  }
   const index = SpatialIndex(256);
   for (const MM of microMods) mods.push(MM);   // (DIRT-STRIP) the bush strips' bumps, over everything the strip's ground is made of
   mods.forEach((M, i) => { M.ord = i; index.add(M.bbox, M); });   // ord: the order every point applies them in (G611)
@@ -13165,6 +13260,8 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
   const surf = rec.layers.surface.filter(s => s.poly && s.poly.length >= 3).map((s, i) => ({ poly: s.poly, bbox: polyBBox(s.poly), surface: +s.surface, z: +s.z || 0, i }))
     .concat(rec.layers.material.filter(m => roundOk(m.round) && m.poly && m.poly.length >= 3 && m.look && RUNWAY_LOOKS[m.look] && RUNWAY_LOOKS[m.look].surface !== null && RUNWAY_LOOKS[m.look].surface !== undefined)
       .map((m, k) => ({ poly: m.poly, bbox: polyBBox(m.poly), surface: +RUNWAY_LOOKS[m.look].surface, z: +m.z || 0, i: 1e6 + k, pad: m.id })))
+    // (WS-131) a slipway's deck is its surface - concrete or planks, PAVED to the wheels - over every authored polygon
+    .concat(shelves.filter(sh => sh.kind === 'slip' && sh.poly && isFinite(+sh.surface)).map((sh, k) => ({ poly: sh.poly, bbox: polyBBox(sh.poly), surface: +sh.surface, z: 1e3, i: 2e6 + k, slip: sh.id })))
     .sort((a, b) => (a.z - b.z) || (a.i - b.i));
   // THE MATERIALS (v8, contract v1.9): a PBR set projected on the ground inside a polygon, its contour
   // fading over `fade` metres (half in, half out) into what lies under it, composited in priority order
@@ -13983,7 +14080,7 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
     },
     roadNear(x, z) { const L = F.toLocal(x, z); let d = Infinity; for (const r of roadObjs) d = Math.min(d, roadDist(r, L[0], L[1])); return d; },
     inExtent(x, z) { const L = F.toLocal(x, z); return inBB(ext, L[0], L[1]); },
-    records: { plots: [], trees: [], items: [], links: [], issues: [], excludes: excl.filter(e => !e.roadClear).map(e => e.poly) },   // (G2918: a road's clearing is the trees' and the grass's, not a plot's)
+    records: { plots: [], trees: [], items: [], links: [], issues: slipIssues.slice(), excludes: excl.filter(e => !e.roadClear).map(e => e.poly) },   // (G2918: a road's clearing is the trees' and the grass's, not a plot's)
   };
   // ---- THE ROAD GRAPH (contract v1.37, G2950 ROAD-GRAPH; the user: "a scenic tour of the island's roads, probably with a
   // simple car ... it would be good that we have the premises of a graph then") - made on its first ask, kept with the
@@ -14373,21 +14470,7 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
     // been raised out of the sea, or a wharf standing on its own piles, reads no
     // water at all under itself. Ring-sample outward until some is found: the
     // nearest water IS the water that thing floats in.
-    const waterAt = (lx, lz) => {
-      if (!world.waterH) return -Infinity;
-      for (const r of [0, 18, 40, 90, 160]) {
-        const n = r ? 8 : 1;
-        let best = -Infinity;
-        for (let k = 0; k < n; k++) {
-          const a = Math.PI * 2 * k / n;
-          const w = F.toWorld(lx + CORE_MATH.cos(a) * r, lz + CORE_MATH.sin(a) * r);
-          const v = world.waterH(w[0], w[1]);
-          if (isFinite(v) && v > best) best = v;
-        }
-        if (isFinite(best)) return best;
-      }
-      return -Infinity;
-    };
+    const waterAt = waterAtOf(world, F);   // (WS-131: hoisted - the slipway's shelf reads the same water)
     // (G2918: a road's clearing keeps the TREES and the grass out, never the plots a zone sows along it - the forest's planting
     // takes it below, the sower does not)
     const ctx = { T: O.localH, waterY, waterAt, seed: rec.seed, excludes: excl.filter(e => e.what.indexOf('trees') >= 0 && !e.roadClear).map(e => e.poly), plots: O.records.plots, keepOut: excl.filter(e => e.what.indexOf('plots') >= 0).map(e => e.poly) };
