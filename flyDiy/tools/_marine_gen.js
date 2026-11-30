@@ -234,13 +234,15 @@ function plan(P0) {
 // THE SLIPWAY'S PROFILE (WS-131), in the item's frame: x0 the platform's back, xb the head of the slope, x1 the toe,
 // hw the half width of the cut (the deck and its kerbs), yP / yT the platform's top and the toe over the water. The
 // ground under it is cut to exactly this (27_premises siteShelves 'slip'); the kit draws its deck on it.
-const KERB_W = 0.3;
+const KERB_W = 0.3, APRON = 3;
 function slipOf(P0) {
   const P = Object.assign({}, DEF, RAMP_DEF, P0 || {});
   const padL = clamp(+P.padL, 4, 60), padH = clamp(+P.padH, 0.3, 4), toeD = clamp(+P.toeD, 0.3, 3), grade = clamp(+P.grade, 5, 20);
   const sl = (padH + toeD) * grade, L = padL + sl;
+  // pad (WS-131 (a)): the apron the ground is cut flat to round the deck (27_premises slip modifier) - the core's slipOf is this
+  // function's twin (the first composition has no kit: 27_premises CORE_GROUND), GATE WATERRAMP holds them equal
   return { x0: -L / 2, xb: -L / 2 + padL, x1: L / 2, hw: clamp(+P.rampW, 6, 40) / 2 + (P.kerbs ? KERB_W : 0), deckHw: clamp(+P.rampW, 6, 40) / 2,
-           yP: padH, yT: -toeD, slope: sl, grade, padL };
+           yP: padH, yT: -toeD, slope: sl, grade, padL, pad: APRON };
 }
 // the deck's height over the water at x along it (the profile; the same expression as the modifier's target)
 const slipY = (S, x) => (x <= S.xb ? S.yP : S.yP + (S.yT - S.yP) * (x - S.xb) / (S.x1 - S.xb));

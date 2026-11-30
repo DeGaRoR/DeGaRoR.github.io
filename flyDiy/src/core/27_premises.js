@@ -631,8 +631,13 @@ function makeModifier0(m, y0) {
     // smoothstep feather of `falloff` round the rect (the shelf's square law). Inside the rect the weight is 1: every
     // wheel on the ramp reads the profile EXACTLY, which is what the kit's slab is drawn on (MARINE_GEN 'seaplane ramp')
     const c = m.c, cy = CORE_MATH.cos(m.yaw), sy = CORE_MATH.sin(m.yaw);
-    const x0 = +m.x0, xb = +m.xb, x1 = +m.x1, hw = Math.max(0.5, +m.hw), f = Math.max(0.5, +m.falloff || 6);
-    const level = +m.level, toe = +m.toe, k1 = x1 > xb + 1e-6 ? (toe - level) / (x1 - xb) : 0;
+    // (WS-131 (a), 1 Dec: THE APRON - the rect is the deck grown by `pad` m on every side, the profile the deck's own: level
+    //  behind the platform, the slope's line past the toe. The page draws the ground near a premises on a 2 m lattice (its
+    //  patch) and 0.5 m round the aircraft: a lattice triangle touching the deck has every corner within 2.83 m of it, so a pad
+    //  of 3 m keeps every such triangle ON the profile - no chord of the uncut bank over the slab's edge, as the stills showed)
+    const pad = Math.max(0, +m.pad || 0), xt = +m.x1;
+    const x0 = +m.x0 - pad, xb = +m.xb, x1 = xt + pad, hw = Math.max(0.5, +m.hw) + pad, f = Math.max(0.5, +m.falloff || 6);
+    const level = +m.level, toe = +m.toe, k1 = xt > xb + 1e-6 ? (toe - level) / (xt - xb) : 0;
     const target = u => (u <= xb ? level : level + (u - xb) * k1);
     const corners = [[x0 - f, -hw - f], [x1 + f, -hw - f], [x1 + f, hw + f], [x0 - f, hw + f]].map(q => [c[0] + q[0] * cy + q[1] * sy, c[1] - q[0] * sy + q[1] * cy]);
     const bbox = polyBBox(corners);
@@ -2180,10 +2185,27 @@ function placeSite(site, cat, ctx) {
 // ground.shelf(P) (the mill's pad: rect, zLevel, marginF, marginB - the level is the
 // ground at zLevel ahead along the item's own z), else the foot at its median;
 // 'level' is the foot at its high corner (a slab); 'none' stands over whatever is there
+// WS-131 (b), 1 Dec: THE GROUND A RECORD CUTS MUST NOT WAIT FOR ITS PICTURE. The marine kit is a LAZY generator (build.js
+// MANIFEST.lazy): the page composes the record at boot (world_boot makeWorld) before _marine_gen.js is in, so a seaplane
+// ramp's cut was missing from that first world - and whatever planted on it then (the cover ring's tufts) kept the uncut
+// bank's height and stood in the air over the dug ground once the renderer recomposed (the stills, 30 Nov). The slipway's
+// profile is the core's (slipOf below, the kit's own twin - GATE WATERRAMP holds them equal); its ground row answers when
+// the catalogue has no entry: the cut is in EVERY composition from the first (the page's, the physics worker's, a gate's)
+const SLIP_DEF = { rampW: 12, padL: 15, padH: 1.2, grade: 9, toeD: 1.0, kerbs: 1, kerbW: 0.3, apron: 3 };
+function slipOf(P0) {
+  const P = Object.assign({}, SLIP_DEF, P0 || {});
+  const padL = clamp(+P.padL, 4, 60), padH = clamp(+P.padH, 0.3, 4), toeD = clamp(+P.toeD, 0.3, 3), grade = clamp(+P.grade, 5, 20);
+  const sl = (padH + toeD) * grade, L = padL + sl, deckHw = clamp(+P.rampW, 6, 40) / 2;
+  return { x0: -L / 2, xb: -L / 2 + padL, x1: L / 2, hw: deckHw + (P.kerbs ? SLIP_DEF.kerbW : 0), deckHw, yP: padH, yT: -toeD, slope: sl, grade, padL, pad: SLIP_DEF.apron };
+}
+const CORE_GROUND = {
+  'marine/seaplane ramp': { key: 'marine/seaplane ramp', gen: 'MARINE_GEN', core: true, params: ov => Object.assign({}, SLIP_DEF, ov || {}),
+    ground: { need: 'slip', falloff: 4, slip: P => slipOf(P) }, waterAt: P => [slipOf(P).x1 - 0.5, 0] },
+};
 function siteShelves(site, cat, T, W) {   // (WS-131: W(lx, lz) the water an item reads, premises frame - waterAtOf)
   const SF = siteFrame(site), out = [];
   (site.items || []).forEach((it, k) => {
-    const entry = cat.entries.get(cat.aliases[it.key] || it.key);
+    const entry = cat.entries.get(cat.aliases[it.key] || it.key) || CORE_GROUND[it.key] || null;   // (WS-131 (b): the core's own ground rows)
     if (!entry || !entry.ground || entry.ground.need === 'none' || !entry.ground.need) return;
     const c = SF.toLocal(it.x || 0, it.z || 0);
     const yaw = (SF.at.yaw || 0) + Math.PI + (it.yaw || 0);
@@ -2207,16 +2229,17 @@ function siteShelves(site, cat, T, W) {   // (WS-131: W(lx, lz) the water an ite
       // THE BANK LAW (v6) on a profile: the falloff the least margin, widened so the bank never passes 3:1 where it runs
       // (the drop measured along the rect grown by the falloff itself, three passes - bankFalloff's iteration)
       let f = Math.max(0.5, +entry.ground.falloff || 4);
+      const pd = +S.pad || 0, X0 = S.x0 - pd, X1 = S.x1 + pd, HW = S.hw + pd;   // (WS-131 (a): the bank runs round the apron)
       for (let itr = 0; itr < 3; itr++) {
         let drop = 0;
-        const n = Math.max(8, Math.ceil((S.x1 - S.x0) / 3));
-        for (let i = 0; i <= n; i++) { const u = S.x0 - f + (S.x1 - S.x0 + 2 * f) * i / n; for (const v of [-S.hw - f, S.hw + f]) { const w = toWorld(u, v); drop = Math.max(drop, Math.abs(T(w[0], w[1]) - prof(u))); } }
-        for (let j = 0; j <= 4; j++) { const v = -S.hw - f + (2 * S.hw + 2 * f) * j / 4; for (const u of [S.x0 - f, S.x1 + f]) { const w = toWorld(u, v); drop = Math.max(drop, Math.abs(T(w[0], w[1]) - prof(u))); } }
+        const n = Math.max(8, Math.ceil((X1 - X0) / 3));
+        for (let i = 0; i <= n; i++) { const u = X0 - f + (X1 - X0 + 2 * f) * i / n; for (const v of [-HW - f, HW + f]) { const w = toWorld(u, v); drop = Math.max(drop, Math.abs(T(w[0], w[1]) - prof(u))); } }
+        for (let j = 0; j <= 4; j++) { const v = -HW - f + (2 * HW + 2 * f) * j / 4; for (const u of [X0 - f, X1 + f]) { const w = toWorld(u, v); drop = Math.max(drop, Math.abs(T(w[0], w[1]) - prof(u))); } }
         f = Math.max(+entry.ground.falloff || 4, drop / 1.8);
       }
       f = Math.min(+f.toFixed(2), 40);   // (a ramp off a cliff is the author's to move; 40 m of bank is the most it cuts)
       const poly = [[S.x0, -S.hw], [S.x1, -S.hw], [S.x1, S.hw], [S.x0, S.hw]].map(q => toWorld(q[0], q[1])).map(q => [+q[0].toFixed(3), +q[1].toFixed(3)]);
-      out.push({ id, kind: 'slip', abs: true, c: [+c[0].toFixed(3), +c[1].toFixed(3)], yaw: +yaw.toFixed(6), x0: S.x0, xb: S.xb, x1: S.x1, hw: S.hw,
+      out.push({ id, kind: 'slip', abs: true, c: [+c[0].toFixed(3), +c[1].toFixed(3)], yaw: +yaw.toFixed(6), x0: S.x0, xb: S.xb, x1: S.x1, hw: S.hw, pad: +S.pad || 0,
                  level: +level.toFixed(3), toe: +toe.toFixed(3), falloff: f, poly, surface: isFinite(+S.surface) ? +S.surface : SURFACE.PAVED,
                  water: isFinite(wHere) ? +wHere.toFixed(3) : null });
       return;
@@ -5007,7 +5030,7 @@ function collect(globals) {
            byCat(c) { const out = []; entries.forEach(e => { if ((e.cat || (e.kind === 'park' ? 'landmark' : null)) === c) out.push(e); }); return out; } };
 }
 
-const API = { SURFACE_WX_NAMES, surfaceName, PREMISES_V, LAYERS, STAND_PAD, standPadOf, smoothPath, roadCurve, roadHandles, roadLine, roundPoly, roundOk, plotGroundOff, runwayGrab, objectPickR, plotFenceOff, plotCarOff, SURFACE, SURFACE_NAMES, ROAD_CLS, ROAD_LOOK, roadLook, PAVE_BAND, PAVE_FADE, PAVE_SIDE, GRASS_SIDES_DEF, grassSides, grassHard: () => GRASS_SIDES.hard > 0, RWY_TREES, rwyTreesMode, RWY_CLEAR_DEF, runwayClearOf, runwayClearPoly, inRwyClear, VEG_MODES, vegOf, vegMixOf, paveBand, PAV_KEYS, PAV_MARKS, STAND_KEYS, ZONE_GRASS, zoneGrass, ZONE_KINDS, ZONE_RULES, KIND_RULES, CATEGORIES, THEMES, THEME_DEF, themeOf, RUNWAY_LOOKS, runwaySite, runwayPlots, runwayIsWater, HANGAR_DIMS, PREMISES_MIGRATORS, GENERATORS, PAVE_SIDE_SOFT,
+const API = { SLIP_DEF, slipOf, CORE_GROUND, SURFACE_WX_NAMES, surfaceName, PREMISES_V, LAYERS, STAND_PAD, standPadOf, smoothPath, roadCurve, roadHandles, roadLine, roundPoly, roundOk, plotGroundOff, runwayGrab, objectPickR, plotFenceOff, plotCarOff, SURFACE, SURFACE_NAMES, ROAD_CLS, ROAD_LOOK, roadLook, PAVE_BAND, PAVE_FADE, PAVE_SIDE, GRASS_SIDES_DEF, grassSides, grassHard: () => GRASS_SIDES.hard > 0, RWY_TREES, rwyTreesMode, RWY_CLEAR_DEF, runwayClearOf, runwayClearPoly, inRwyClear, VEG_MODES, vegOf, vegMixOf, paveBand, PAV_KEYS, PAV_MARKS, STAND_KEYS, ZONE_GRASS, zoneGrass, ZONE_KINDS, ZONE_RULES, KIND_RULES, CATEGORIES, THEMES, THEME_DEF, themeOf, RUNWAY_LOOKS, runwaySite, runwayPlots, runwayIsWater, HANGAR_DIMS, PREMISES_MIGRATORS, GENERATORS, PAVE_SIDE_SOFT,
   fnv, hash32, mulberry32, seedOf, fbm, roadBuildKeys, roadBoxTouch, objScale, roadLoneSegs, roadPatchChunks, LONE_R, roadCutAtPoly,
   polyBBox, polyCentroid, polyArea, polyCCW, inPoly, sdPoly, distPtSeg, polySimple, ensureCCW, smf01, polysOverlap,
   polyRoad, roadDist, roadDistNear, roadCrossesPoly, segIdx, roadClearOf, BED_DEF, bedOf, graphMake, graphOfPattern, junctionIds, newJunctionId, roadInPoly, shoreDepth, sowPlots, planForest, pickFor, PICK_TAGS, RUNWAY_DEF, STRIP_MIN_WID, ALTIPORT, hangarSquare, wayFrom, waysVia, runwayProfile, profileIssues, profileCheck, runwayShoulder, runwayEnds, runwayBox, runwayAerodrome, siteFrame, placeSite, siteShelves, slotAt, polyDrop, bankFalloff, shelfCovers, cellTol, deltaAt, LINK_SOLVERS, solveLinks, roadFeel, roadLayW, roadGradeW, ROAD_SIDE_FLAT, lookFeelsAs,

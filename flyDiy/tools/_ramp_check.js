@@ -180,6 +180,44 @@ if (item && sh) {
   check(under === 0, 'the solver\'s ceiling over the ramp is never under its ground (300 rectangles)', 'least margin ' + f2(worstC, 4) + ' m');
 }
 
+// ---- 2b THE DRAWN GROUND AND THE FIRST WORLD (WS-131 (a) and (b), 1 Dec, the stills of 30 Nov) ---------------------------
+console.log('2b THE DRAWN GROUND AND THE FIRST WORLD');
+if (item && sh) {
+  // (a) THE COARSE GROUND NEVER CHORDS OVER THE SLAB. The page draws the ground near a premises on a 2 m lattice (the patch)
+  // and 0.5 m round the aircraft; a lattice triangle reads world.terrainH at its corners. Over every point of the deck and its
+  // kerbs (0.5 m steps), the triangle through the four corners of its lattice cell - either diagonal, the higher - stands no
+  // higher than the drawn deck (the profile + DECK_LIFT): on two lattices (2 m, 0.5 m), each at two phases
+  const prof = (u) => (u <= S.xb ? sh.level : sh.level + (u - S.xb) * (sh.toe - sh.level) / (S.x1 - S.xb));
+  const triMax = (x, z, L, o) => {
+    const i = Math.floor((x - o) / L), j = Math.floor((z - o) / L), x0 = o + i * L, z0 = o + j * L, fx = (x - x0) / L, fz = (z - z0) / L;
+    const h00 = W.terrainH(x0, z0), h10 = W.terrainH(x0 + L, z0), h01 = W.terrainH(x0, z0 + L), h11 = W.terrainH(x0 + L, z0 + L);
+    const a = fx + fz <= 1 ? h00 + (h10 - h00) * fx + (h01 - h00) * fz : h11 + (h01 - h11) * (1 - fx) + (h10 - h11) * (1 - fz);   // the 00-11 split's other diagonal
+    const b = fx >= fz ? h00 + (h10 - h00) * fx + (h11 - h10) * fz : h00 + (h11 - h01) * fx + (h01 - h00) * fz;                       // the 00-11 diagonal
+    return Math.max(a, b);
+  };
+  let over = 0, worstO = -Infinity, at = null, nP = 0;
+  for (const [L, o] of [[2, 0], [2, 1], [0.5, 0], [0.5, 0.25]]) for (let u = S.x0; u <= S.x1 + 1e-9; u += 0.5) for (let v = -S.hw; v <= S.hw + 1e-9; v += 0.5) {
+    const w = item.toWorld(u, v), e = triMax(w[0], w[1], L, o) - (prof(u) + MG.DECK_LIFT); nP++;
+    if (e > worstO) { worstO = e; at = [L, o, u, v]; }
+    if (e > 1e-3) over++;
+  }
+  check(over === 0, '(a) the drawn ground (2 m and 0.5 m lattices, both phases) never stands over the deck: the cut is flat ' + f2(+S.pad || 0, 1) + ' m past it',
+        nP + ' points, ' + over + ' over; the highest ' + f2(worstO * 100, 1) + ' cm vs the deck at lattice ' + (at && at.join(' / ')));
+  // (b) THE FIRST COMPOSITION HAS THE CUT. The page composes the record at boot before the lazy marine kit is in: composed
+  // with NO generator at all, the ground under the deck is the same cut (the core's own ground row) - the item waits for
+  // its kit (an issue), its ground does not
+  let O2 = null; try { O2 = C.PREMISES_GEN.compose(C.PREMISES_GEN.unwrap(W.premises.rec ? C.PREMISES_GEN.envelope('x', W.premises.rec, null, null) : '').rec, W.premises.base, { catalogue: C.PREMISES_GEN.collect({}) }); } catch (e) { O2 = null; }
+  const sh2 = O2 && (O2.shelves || []).find(q => q.kind === 'slip');
+  let dMax = Infinity;
+  if (O2 && sh2) { dMax = 0; for (let u = S.x0 - 2; u <= S.x1 + 2; u += 0.5) for (const v of [-S.hw - 2, 0, S.hw]) { const w = item.toWorld(u, v); dMax = Math.max(dMax, Math.abs(O2.terrainAt(w[0], w[1]) - W.terrainH(w[0], w[1]))); } }
+  check(!!sh2 && dMax < 1e-9, '(b) composed with NO generator (the boot\'s first world, the lazy kit not in), the ground is the same cut', sh2 ? 'largest difference ' + f2(dMax * 1000, 4) + ' mm' : 'no slip cut without the kit');
+  check(!!O2 && O2.records.items.every(r => r.key !== KEY), '(b) ...and the item itself waits for its kit (nothing drawn without it)');
+  // the twins: the core's slipOf (the first world's) and the kit's (the drawn deck's) give the same deck, the preset and wild knobs
+  const PSO = C.PREMISES_GEN.slipOf, cases = [{}, { rampW: 20, padL: 30, padH: 2.5, grade: 6, toeD: 2, kerbs: 0 }, { rampW: 7, padL: 5, padH: 0.4, grade: 18, toeD: 0.5 }];
+  const same = !!PSO && cases.every(k => { const a = PSO(Object.assign({}, entry.P, k)), b = MG.slipOf(Object.assign({}, entry.P, k)); return ['x0', 'xb', 'x1', 'hw', 'deckHw', 'yP', 'yT', 'pad'].every(f => Math.abs(a[f] - b[f]) < 1e-12); });
+  check(same, '(b) the core\'s slipway profile and the kit\'s are twins (the preset and two wild ones)');
+}
+
 // ---- the amphibian: THE CESSNA FLOATS CARD (the validated 'floats' build, bugReports/cessnaFloatsWOrks.json) with the
 // garage's amphibian row on (cage.fltAmph 1: wheels in the floats, _cage_float.js), through the game's load door
 // (_load_build.js: the join writes gear.floats.amph, the frame hangs the four wheels) - the amphibious-floats card as the
