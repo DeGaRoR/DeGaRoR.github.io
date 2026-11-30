@@ -19,7 +19,8 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
-const FILE = 'builds/cub_2026-09-20_corrected.json';
+// (JOIN-PARITY, L40R: the Cub named through the load door, tools/_load_build.js - the page then loads it as its autosave, its own chain)
+const FILE = require('./_load_build.js').VALIDATED.cub.build;
 let bad = 0;
 const ok = (c, s) => { console.log((c ? 'PASS ' : 'FAIL ') + s); if (!c) bad++; };
 async function load(query) {
