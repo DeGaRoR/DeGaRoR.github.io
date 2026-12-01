@@ -417,8 +417,8 @@
       for (let i = 0; i < t.length; i++) for (const sgm of (ON[t[i]] || '')) {
         const [sx0, sy0, hz] = SEG[sgm], lx = -t.length * cw / 2 + i * cw + (cw - dw) / 2 + sx0 * dw + (hz ? dw / 2 : 0), ly = y0 - dh / 2 + sy0 * dh + (hz ? 0 : dh / 4);
         const w = hz ? dw : st, h = hz ? st : dh / 2;
-        const lr = -lx;   // (read from the face's side, +z: the eye's right is the board's -x)
-        boxParts(w, h, 0.012, K.white, out, [M[0] + c * lr + s * 0.045, ly, M[2] - s * lr + c * 0.045, M[3]]);
+        // (read from the face's side, +z, looking toward -z: the eye's right is the board's +x - the text runs along +x)
+        boxParts(w, h, 0.012, K.white, out, [M[0] + c * lx + s * 0.045, ly, M[2] - s * lx + c * 0.045, M[3]]);
       }
       return out;
     },

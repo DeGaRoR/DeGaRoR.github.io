@@ -229,6 +229,26 @@ console.log('GATE RWYKIT - the runway kit (WS-138)');
   ok(!inward.length, 'CLASS every piece\'s triangles face out, its colour and surface on every vertex', inward.join(', '));
   const over = Object.entries(pieceTris).filter(([k, n]) => n > (k === 'beacon' ? 400 : k.startsWith('bar') ? 500 : k.startsWith('sign') ? 600 : 260));
   ok(!over.length, 'CLASS every piece within its triangle row', Object.entries(pieceTris).map(([k, n]) => k + ' ' + n).join(', '));
+  // the hold sign READS from the hold (the user's contact sheet, 1 Dec: "13-31" came out "I E-EI", mirrored): seen from its
+  // face (+z of its turn, the side toward the hold), the text runs left to right - the digit of "1-" stands to the EYE's
+  // left of its dash. The white strokes are boxes of 24 vertices: the tall ones the 1, the flat one the dash; the eye's
+  // right along the board is the piece's local +x turned by its yaw, (cos yaw, -sin yaw), the face's normal (sin yaw, cos yaw)
+  { const bad = [];
+    for (const yaw of [0, 0.4, 0.4 + Math.PI, -2.1]) {
+      const Pa = { pos: [], nor: [], col: [], uv: [], idx: [] }; KIT.PIECE.sign(Pa, [0, 0, 0, yaw], '1-');
+      const rx = Math.cos(yaw), rz = -Math.sin(yaw), fx = Math.sin(yaw), fz = Math.cos(yaw), W = KIT.KIT_COL.white;
+      let one = [], dash = [], front = 0;
+      for (let b = 0; b < Pa.pos.length / 3; b += 24) {
+        if (Pa.col[b * 3] !== W[0] || Pa.col[b * 3 + 1] !== W[1]) continue;
+        let cx = 0, cz = 0, y0 = Infinity, y1 = -Infinity;
+        for (let k = 0; k < 24; k++) { const i = (b + k) * 3; cx += Pa.pos[i] / 24; cz += Pa.pos[i + 2] / 24; y0 = Math.min(y0, Pa.pos[i + 1]); y1 = Math.max(y1, Pa.pos[i + 1]); }
+        const r = cx * rx + cz * rz; front += cx * fx + cz * fz > 0 ? 1 : 0;
+        (y1 - y0 > 0.1 ? one : dash).push(r);
+      }
+      const m = a => a.reduce((s, v) => s + v, 0) / (a.length || 1);
+      if (!(one.length === 2 && dash.length === 1 && m(one) < m(dash) && front === 3)) bad.push(yaw.toFixed(2) + ': 1 at ' + m(one).toFixed(3) + ', - at ' + m(dash).toFixed(3) + ', ' + front + ' on the face');
+    }
+    ok(!bad.length, 'CLASS the hold sign reads left to right from its face (the side toward the hold), at any turn - not mirrored', bad.join('; ')); }
   // the static kit is two meshes for the island on the fixtures' own program; the aids one layer; the bars' lamps the lights'
   ok(/KSTAT\.meshN = kitMergeMesh\(ids\.filter\(id => KSTAT\.near\.has\(id\)\), true\);/.test(RW) && /KSTAT\.meshF = kitMergeMesh\(ids\.filter\(id => !KSTAT\.near\.has\(id\)\), false\);/.test(RW) && /new THREE\.InstancedMesh\(g, rwyFixtureMat\(\), 1\)/.test(RW),
     'BUDGET the static kit: two meshes for the island (near the sun\'s map, cast; the rest), on the runway fixtures\' own material and program');
