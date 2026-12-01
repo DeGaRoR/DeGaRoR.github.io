@@ -1093,6 +1093,9 @@ const GATES = [
   // catalogue key is a literal in the editor (the contract held).
   { id: 'PREMISES', file: '_premises_check.js', tier: 'core' },
   { id: 'PARKING', file: '_parking_check.js', tier: 'core' },
+  // WS-146 (the user 1 Dec): A SITE'S FENCES OFF - its runs and its items' lot fences, through the page's own placement code
+  // (the cook's harness): as built, none, one lot alone, back; the save; the editor's rows
+  { id: 'FENCES', file: '_fences_check.js', tier: 'core', wall: 120 },
   // WS-142 (the user 30 Nov): PLACEABLE ROCKS - the tree pack's rocks as AFB-0220's ground pieces from the editor's rock tool:
   // sink and lean through compose, the save round-trip, the seeded scatter, one instance list a kind a cell, the hit chain
   // (its lean's lift) and the stock aeroplane stopped by a placed boulder

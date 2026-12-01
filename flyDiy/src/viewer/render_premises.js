@@ -4403,7 +4403,7 @@ function make(THREE, scene, world, rec0, opts) {
     return { grp, tris: Math.round(tris), house: pk, extra };
   }
   function buildSiteFences(st, R) {
-    R = R || BLD.genFences(st.fences, (PG.fnv(String(st.id)) % 1000) * 7 + 3);
+    R = R || BLD.genFences(PG.siteFencesOf(st), (PG.fnv(String(st.id)) % 1000) * 7 + 3);   // (WS-146: none when the site says so)
     const fg = placeFence(R.fence);
     return { grp: fg || new THREE.Group(), tris: 0, house: st, extra: [] };
   }
@@ -4479,11 +4479,11 @@ function make(THREE, scene, world, rec0, opts) {
   function syncHouses() {
     const want = new Map();
     for (const p of O.records.plots) if (p.kind !== 'park' && p.kind !== 'airfield') want.set(p.id, p);
-    for (const it of O.records.items) want.set(it.id, Object.assign({ seed: itemSeed(it), isItem: true, rec: it }, { id: it.id }));
+    for (const it of O.records.items) want.set(it.id, Object.assign({ seed: itemSeed(it), isItem: true, rec: it }, { id: it.id }, it.noFence ? { noFence: true } : {}));   // (WS-146: a lot fence switched rebuilds the item)
     for (const pk of O.records.parks || []) want.set(pk.id, { id: pk.id, seed: parkSeed(pk), isPark: true, rec: pk });
     for (const ob of O.records.objects || []) want.set('ob:' + ob.id, { id: 'ob:' + ob.id, seed: objectSeed(ob), isObject: true, rec: ob });
     // a site's own fences (G393.3): the theme's segments in premises coordinates, the village's fence
-    for (const st of rec.layers.sites || []) if (st.fences && st.fences.length) want.set('sf:' + st.id, { id: 'sf:' + st.id, seed: PG.fnv(JSON.stringify(st.fences)), isFence: true, rec: st });
+    for (const st of rec.layers.sites || []) if (PG.siteFencesOf(st).length) want.set('sf:' + st.id, { id: 'sf:' + st.id, seed: PG.fnv(JSON.stringify(PG.siteFencesOf(st))), isFence: true, rec: st });   // (WS-146)
     const VGe = window.VILLAGE_GEN;
     // (G842: an entry in a cell a ground edit marked dirty is taken down too - its seed is its own, the ground under it is not)
     // (G3007: a plot whose fence was switched - its seed the same - is taken down and built again too)
