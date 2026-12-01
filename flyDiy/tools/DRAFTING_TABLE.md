@@ -831,3 +831,27 @@ plane". Ready `claude/ready/ref-wizard-1`:
   zoom moves the last outline until the next lands. GATE REFBLOCK holds the slices byte for byte against the whole.
   The button: the garage's top bar (editor.js QUICK `bpview`, beside Indicators), lit while the view is up. Touch: drag
   pans, two fingers zoom (pointer events, `touch-action: none`).
+
+## LITTLE UI: the view replaces the 3D view, the guide is the sliders (REF-WIZARD 4, 29 Nov)
+
+The user (29 Nov), on the first guide (a card over the view with its own form and buttons, ready-2 and ready-3, never
+landed): "there's too much UI. In my mind, it's simply the blueprint view replacing the 3d view in most cases, and for
+the new plane wizard, it should probably just present selected controls only, but using the normal slider interface.
+Like a slider sub selection to help newbies."
+
+- **The blueprint view** has only its three tabs (side / top / front) over it, and its message when there is nothing to
+  draw. The top bar's Blueprint button is the swap both ways (Esc too); a double click or a double tap fits the view;
+  a desk view never snapped nor nudged (no bvX / bvY) is snapped by itself the first time it shows. Its opacity, the
+  shown view's drawing fore / aft and up / down (the desk's bvX / bvY) and a re-snap are rows of Reference plane >
+  Blueprint ("blueprint view" fold). The outline is one colour; the part selected in the tree draws brighter (a map
+  from the garage's parts to the table's part classes, bp_view.js HI_OF).
+- **The guide** ("new from ref" on the shelf, `src/viewer/ref_wizard.js`) builds no controls: one line at the head of
+  the properties column (the step, back / next, "all controls" to leave it) and, per step, what the column shows -
+  1 start (the stand, or the garage's new-plane chooser), 2 Reference plane > Figures cut to the 9 quick figures
+  (REF_BLOCK.only), 3 Reference plane > Blueprint, 4-6 the blueprint view on side / top / front with the column cut to
+  that step's rows (ref_wizard.js ROWS; editor.js EDITOR_GUIDE, read by applyVis: inside the set a row shows even when
+  it is an expert row, outside it nothing shows; the header, the view tabs and the design tiles step aside). The last
+  step keeps the three views as matched (ref.shots) and presses the shelf's own Save. GATE REFBLOCK holds every row
+  key to the part table and every quick figure to the form.
+- The plaque's "against the reference" section (app.js, REF_BLOCK.compare) is unchanged from ready-2.
+- tools/ref_wizard_rig.js walks it in a headed Chrome (desktop, `--mode phone`; `--base` takes the page before).

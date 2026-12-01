@@ -43,6 +43,12 @@ function editorInit(api) {
 
   const PT = window.CAGE_PARTS;            // the declared assembly (G76)
   if (!PT) return;
+  // THE GUIDE'S SUBSET (REF-WIZARD 4, the user 29 Nov: "for the new plane wizard, it should probably just present
+  // selected controls only, but using the normal slider interface. Like a slider sub selection to help newbies"):
+  // a set of row keys, or null (the default: every row as before). Set by window.EDITOR_GUIDE (ref_wizard.js), read by
+  // applyVis only - the rows are the panel's own, nothing is built for the guide. Inside the subset a row shows even
+  // when it is an expert row; outside it nothing shows, the expert switch on or off.
+  let guideOnly = null, guideParts = null;
 
   const treeEl = $('edTree'), rowsEl = $('edRows');
   // G2760: a part the table marks `hidden` (the dev 'Build' assembly), or
@@ -1600,9 +1606,9 @@ function editorInit(api) {
       if (g.finish) {
         const shut = underShut || secShutFinish(g.part.key, g.secG || g.group);
         const exOff = g.expert && !ex;            // WEAR-TAB: an expert block, the expert rows off
-        const want = (partOk && !shut && !exOff) ? '' : 'none';
+        const want = (partOk && !shut && !exOff && !guideOnly) ? '' : 'none';   // REF-WIZARD 4: none in the guide's subset
         for (const el of g.els) if (el.style.display !== want) el.style.display = want;
-        g.head.classList.toggle('hide', !partOk || underShut || exOff);
+        g.head.classList.toggle('hide', !partOk || underShut || exOff || !!guideOnly);
         secPaint(g.head, shut, g.els.length);
         endsWith(g, (partOk && !shut && g.els.length)
           ? g.els[g.els.length - 1] : null);
@@ -1619,10 +1625,11 @@ function editorInit(api) {
       // it is the writes below that a drag cannot afford.
       const vises = [];
       for (const m of g.rows) {
-        let vis = (partOk || m.k === gateK) && !(g.expert && !ex);
+        let vis = guideOnly ? (partOk && !g.expert && guideOnly.has(m.k))
+          : (partOk || m.k === gateK) && !(g.expert && !ex);
         if (vis) {
           const o = m.opts || {};
-          if (o.level === 'expert' && !ex) vis = false;
+          if (o.level === 'expert' && !ex && !guideOnly) vis = false;
           if (vis && o.when) { try { vis = !!o.when(P); } catch (e) {} }
         }
         if (vis) for (const w of (inherited.get(m.src || m.row) || [])) {
@@ -1663,7 +1670,7 @@ function editorInit(api) {
       // headings (group === null) follow their part instead — and a group
       // whose part is rolled up goes with the part.
       g.head.classList.toggle('hide',
-        isPartHead ? (!partOk && !gateK) : (live === 0 || underShut));
+        isPartHead ? ((!partOk && !gateK) || (!!guideOnly && !guideParts.has(g.part.key))) : (live === 0 || underShut));
     }
     // THE REFERENCE'S GAP FOLLOWS THE BUILD. applyVis is the end of every
     // build and every syncSliders, which is exactly when the geometry the
@@ -1916,6 +1923,8 @@ function editorInit(api) {
     sel = key;
     rootPicked = key === 'craft' && !!picked;
     pref(LS_SEL, key);
+    // REF-WIZARD 4: the blueprint view draws the selected part's outline brighter
+    if (window.BP_VIEW && window.BP_VIEW.hi) window.BP_VIEW.hi(key);
     // A ROOT THAT BUILDS ITS OWN PANEL HAS NO TWO VIEWS. The shape/finish
     // split is the aeroplane's — the reference plane is a display, the shed is
     // a room, and neither has a livery you can paint.
@@ -3959,6 +3968,21 @@ function editorInit(api) {
   }
   window.EDITOR_FRAME_HILITE = frameBuild;      // the screenshot rig's handle
   window.EDITOR_SELECT = select;                // (tools/frames_shot.js)
+  window.EDITOR_SELECTED = () => sel;
+  // REF-WIZARD 4: the guide's subset of rows (see `guideOnly` at the top); keys null / [] = every row again
+  window.EDITOR_GUIDE = {
+    set(keys) {
+      guideOnly = keys && keys.length ? new Set(keys) : null;
+      guideParts = new Set();
+      if (guideOnly) for (const p of PT.CAGE_PARTS) {
+        if (!(p.groups || []).some(g => g[1].some(k => guideOnly.has(k)))) continue;
+        for (let q = p; q; q = q.parent ? PT.partByKey[q.parent] : null) guideParts.add(q.key);
+      }
+      document.body.classList.toggle('edGuided', !!guideOnly);
+      applyVis();
+    },
+    on: () => !!guideOnly,
+  };
 
   // THE ROW SAYS WHICH POINT. Delegated, because the rows are _cage_ui's own
   // elements moved in and out of this column on every selection — a listener

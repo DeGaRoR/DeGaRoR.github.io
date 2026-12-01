@@ -203,6 +203,10 @@ before every battery so stale hand-edits get overwritten, loudly.
   parts list's Reference > Figures form and the shared sheet store; blueprint.js's desk writes it; bp_view.js is the
   garage's BLUEPRINT VIEW (its button on the top bar; instant both ways): the build's outline over its blueprint,
   side / top / front, live. GATE REFBLOCK, tools/bp_view_rig.js. tools/DRAFTING_TABLE.md "ONE REFERENCE".
+- `src/viewer/ref_wizard.js` (REF-WIZARD 4) - "new from ref": no controls of its own - one line at the head of the
+  properties column and, per step, what the column shows (Figures cut to the quick figures, the Blueprint section, then
+  the blueprint view with the rows cut to the step's: editor.js EDITOR_GUIDE). The view itself has only its three
+  tabs; its opacity / nudge / re-snap are Blueprint-section rows. tools/ref_wizard_rig.js. DRAFTING_TABLE.md "LITTLE UI".
 - `tools/make_probe.js` — renderer measurement instrument (hand-pumped frames,
   GL draw counters, before/after against the previous commit's viewer, and
   handles on scene/renderer/camera/WF that are otherwise sealed in app.js's

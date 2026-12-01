@@ -2401,13 +2401,25 @@ body.shot #gmPanel, body.shot #gmMenu { display:none !important; }
 #bpvLayer { position:absolute; inset:0; z-index:-1; background:#16191e; pointer-events:auto; }
 #bpvLayer[hidden] { display:none; }
 #bpvCanvas { position:absolute; inset:0; width:100%; height:100%; touch-action:none; cursor:grab; }
-#bpvBar { position:absolute; top:58px; left:50%; transform:translateX(-50%); display:flex; flex-wrap:wrap;
-  justify-content:center; gap:6px; align-items:center; max-width:calc(100% - 24px); padding:6px 8px;
-  background:var(--ed-plate); border:1px solid var(--ed-border); border-radius:8px; }
-#bpvBar .bpvOp { width:80px; accent-color:var(--ed-acc); }
-#bpvBar .bpvNudge { display:flex; gap:2px; }
-#bpvRead { position:absolute; left:12px; bottom:12px; font:400 11px/1.4 'IBM Plex Sans'; color:var(--ed-dim); pointer-events:none; }
+/* REF-WIZARD 4 (the user 29 Nov: "too much UI"): three small tabs at the view's top edge, nothing else over it */
+#bpvBar { position:absolute; top:58px; left:50%; transform:translateX(-50%); display:flex; gap:2px; align-items:center;
+  padding:3px; background:var(--ed-plate); border:1px solid var(--ed-border); border-radius:8px; }
+#bpvBar .pill { padding:3px 12px; }
 #bpvMsg { position:absolute; left:50%; top:120px; transform:translateX(-50%); max-width:420px; padding:10px 14px;
   background:var(--ed-plate); border:1px solid var(--ed-border); border-radius:8px; font:400 12px/1.5 'IBM Plex Sans';
   color:var(--ed-ink); text-align:center; pointer-events:none; }
 #bpvMsg[hidden] { display:none; }
+
+/* REF-WIZARD 4: THE GUIDE (ref_wizard.js) is the properties column itself, filtered to a step's rows (editor.js
+   EDITOR_GUIDE): one line at the column's head - the step, back / next, every control - and nothing over the view */
+body.edGuided #edOpts, body.edGuided #edRows .dfInline, body.edGuided #edPropHead, body.edGuided #edViewTabs { display:none; }
+#rwStrip { display:flex; align-items:center; gap:6px; padding:6px 10px; border-bottom:1px solid var(--ed-border);
+  background:var(--ed-plate); font:500 12px/1.3 'IBM Plex Sans'; color:var(--ed-ink); }
+#rwStrip[hidden] { display:none; }
+/* ONE line, on the phone too (the user 30 Nov): the title never wraps, it ellipses */
+#rwStrip .rwT { flex:1; min-width:0; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#rwStrip .rwT em { font-style:normal; color:var(--ed-dim); margin-left:6px; font-weight:400; }
+#rwStrip .pill { padding:3px 9px; flex:none; white-space:nowrap; }
+#rwHint { padding:6px 10px 2px; font:400 11px/1.45 'IBM Plex Sans'; color:var(--ed-dim); }
+#rwHint[hidden] { display:none; }
+#rwHint .pill { margin:4px 6px 0 0; }

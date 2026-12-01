@@ -1616,6 +1616,9 @@ function fillPanel(host, U) {
   U.note(host, BP.sheet.name + (m ? ' · 1 px = ' + (m * 1000).toFixed(1) + ' mm' : ' · not scaled yet') +
     ' · ' + BP.views.length + ' view' + (BP.views.length === 1 ? '' : 's') +
     (L.len ? ' · ' + L.len.toFixed(2) + ' m long' : '') + (L.span ? ' · ' + L.span.toFixed(2) + ' m span' : ''));
+  // REF-WIZARD 4 (the user 29 Nov: "too much UI"): THE BLUEPRINT VIEW'S OWN ROWS, here rather than over the view - the
+  // sheet's opacity, and the shown view's drawing against the build (the desk's bvX / bvY: what the snap writes)
+  if (window.BP_VIEW && L.ok && BP.views.length) bpViewRows(host, U);
   if (!L.ok || !BP.views.length || !BP.rig.placed) return;
   var R = BP.rig;
   U.check(host, 'show', function () { return BP.on; }, function (c) { BP.on = c; onRig(); },
@@ -1700,6 +1703,31 @@ function fillPanel(host, U) {
   U.pill(fb, 'take the blueprint down', clearAll, 'Delete the sheet and its views');
 }
 
+function bpViewRows(host, U) {
+  var V = window.BP_VIEW, kind = V.view(), dv = null;
+  for (var i = 0; i < BP.views.length; i++) if (BP.views[i].kind === kind) { dv = BP.views[i]; break; }
+  var f = fold(U, host, 'bpview', 'blueprint view', 'the ' + kind + ' view', true);
+  U.slider(f, { label: 'sheet opacity', lo: 0, hi: 1, step: 0.05, dflt: 0.6,
+    get: function () { return V.opacity(); }, set: function (x) { V.opacity(x); },
+    fmt: function (x) { return x.toFixed(2); }, title: 'How strongly the sheet shows under the outline' });
+  if (!dv) {
+    U.note(f, 'No ' + kind + ' view cut at the desk' + (kind === 'side' ? '.' : ' - the tabs over the view pick another.'));
+    return;
+  }
+  // the range follows the value (a snap can land the drawing a long way off its first place)
+  var rng = function (v, r) { v = v || 0; return { lo: Math.min(-r, Math.floor(v - r / 2)), hi: Math.max(r, Math.ceil(v + r / 2)) }; };
+  var rx = rng(dv.bvX, 2), ry = rng(dv.bvY, 1);
+  U.slider(f, { label: kind === 'front' ? 'drawing left / right' : 'drawing fore / aft', lo: rx.lo, hi: rx.hi, step: 0.005, dflt: 0,
+    get: function () { return dv.bvX || 0; }, set: function (x) { dv.bvX = x; clearTimeout(saveT); writeBlock(); },
+    fmt: function (x) { return x.toFixed(3) + ' m'; }, title: 'Move the drawing against the build' });
+  U.slider(f, { label: kind === 'top' ? 'drawing to port / starboard' : 'drawing up / down', lo: ry.lo, hi: ry.hi, step: 0.005, dflt: 0,
+    get: function () { return dv.bvY || 0; }, set: function (x) { dv.bvY = x; clearTimeout(saveT); writeBlock(); },
+    fmt: function (x) { return x.toFixed(3) + ' m'; }, title: 'Move the drawing against the build' });
+  var pb = U.pills(f);
+  U.pill(pb, 're-snap', function () { V.snap(); setTimeout(repaintPanel, 50); },
+    'Line the drawing up on the build again: the nose, the ground (or the bottom) and the centreline');
+}
+
 // REF-WIZARD: ANOTHER BUILD ON THE STAND (a load, a new aeroplane, the wizard's new reference) brings its own reference:
 // the desk follows it - its sheet, its views, its pin-up - or empties
 if (RB()) RB().on(function (r, whole) { if (whole && (booted || bootP)) rebootFor(); });
@@ -1713,6 +1741,8 @@ window.BLUEPRINT = {
     return panelEl;
   },
   refresh: function () { sync3D(); },
+  // REF-WIZARD 4: the blueprint view's tab moved: its rows are the shown view's
+  repaint: function () { repaintPanel(); },
   badge: function () {
     return IMG && BP.rig.placed ? BP.views.length + ' view' + (BP.views.length === 1 ? '' : 's') : '';
   },

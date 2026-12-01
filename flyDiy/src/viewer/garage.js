@@ -1359,7 +1359,10 @@ function garageInit(api) {
   });
   // NEW FROM REF (the user 22 Nov: "the start reference plane should actually not be its own option in the start menu. It should be
   // when you push on the little disk there, it should say new or new from ref"): the drafting table, its own light page
-  if ($('gNewRef')) $('gNewRef').addEventListener('click', () => { try { location.href = 'drafting.html'; } catch (e) {} });
+  // REF-WIZARD 2 (the user 28 Nov: "the new plane from reference is crap. It expects a json starting file"): the guided
+  // flow in the garage (ref_wizard.js); the light page stays for sessions and for a plane file (drafting.html)
+  if ($('gNewRef')) $('gNewRef').addEventListener('click', () => {
+    try { if (window.REF_WIZARD) window.REF_WIZARD.open(); else location.href = 'drafting.html'; } catch (e) {} });
   if ($('gLoad')) $('gLoad').addEventListener('click', () => openFleet('mine'));
   if ($('gSave')) $('gSave').addEventListener('click', () =>
     saveAs(slotName || (prompt('Name this aeroplane:', 'My aeroplane') || '').trim()));
