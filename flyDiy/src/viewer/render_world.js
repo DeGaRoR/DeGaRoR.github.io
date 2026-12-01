@@ -2165,6 +2165,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       { src: 'snow',  on: 1, mode: 0, op: 1.0 },
     ];
     try { const sv = JSON.parse(localStorage.getItem('flydiy.ground.stack') || 'null'); if (sv && sv.length === 5) sv.forEach((l, i) => Object.assign(STACK[i], { on: l.on, mode: l.mode, op: l.op })); } catch (e) {}
+    // WS-141: a matched snow strip draws snow where this ground does - the snow layer's snowline, shared with the pavement (1e6: the layer off)
+    const pavSnow = () => { if (PAV && PAV.setSnowline) PAV.setSnowline(THREE, STACK[4].on && +STACK[4].op > 0 ? GROUND.snow : 1e6); };
+    pavSnow();
     // THE STACK STARTS AT ITS LAST FULL REPLACE (PERF 2026-09-23): a layer that is on, in mode 0 (the
     // replace), at op 1 and with no alpha of its own (snow's is its height) hides every layer under it - the
     // class layer's 48-tap blur ran on every ground pixel and was painted over, whole, by the tint above it
@@ -2624,13 +2627,13 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       blends: () => BLENDS.slice(),
       stack: () => STACK.map(l => Object.assign({}, l)),
       setLayer: (i, o) => { const l = STACK[i]; if (!l) return null; Object.assign(l, o);
-        if (gU.uLOn) { gU.uLOn.value[i] = l.on ? 1 : 0; gU.uLMode.value[i] = l.mode | 0; gU.uLOp.value[i] = +l.op; if (gU.uLStart) gU.uLStart.value = stackStart(); classWeights(); groundSync(); }
+        if (gU.uLOn) { gU.uLOn.value[i] = l.on ? 1 : 0; gU.uLMode.value[i] = l.mode | 0; gU.uLOp.value[i] = +l.op; if (gU.uLStart) gU.uLStart.value = stackStart(); classWeights(); groundSync(); pavSnow(); }
         try { localStorage.setItem('flydiy.ground.stack', JSON.stringify(STACK)); } catch (e) {}
         return Object.assign({}, l); },
       set: o => { for (const k in o) if (k in GROUND && k !== 'on') { GROUND[k] = +o[k];
         const u = { overlay: 'uGOverlay', shade: 'uGShade', light: 'uGLight', sat: 'uGSat', snow: 'uGSnow', shore: 'uGShore', mode: 'uGMode',
                     classBlur: 'uGBlur', edgeWobble: 'uGWobble', waterMap: 'uGWaterMap' }[k];
-        if (u && gU[u]) gU[u].value = GROUND[k]; } classWeights(); groundSync(); return groundApi.get(); },
+        if (u && gU[u]) gU[u].value = GROUND[k]; } classWeights(); groundSync(); pavSnow(); return groundApi.get(); },
       classWeights: () => !!(gU.uGW1 && gU.uGW1.value.image.width > 1),   // built yet? (AS1, G906: on demand)
       gpuTex: () => ({ list: gpuTex.map(([t]) => t), restore: gpuRestore }),   // the GPU-only island textures and their re-derive (GATE FRAMECOST reads it)
       warm: () => groundWarmList(),   // PERF-WORLDBUILD: the family's stand-ins (groundWarm above), whole from the 'ground programs' step
