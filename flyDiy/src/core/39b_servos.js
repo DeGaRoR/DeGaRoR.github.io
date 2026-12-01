@@ -605,8 +605,10 @@ function makeServos(sim, def, opts) {
     // PIVOT at 0.3-1.5 m/s, the tail dragged past the pawl's 35 deg arc and the wheel broke out at 1.4 s; at 3-4.7 m/s
     // it turned the nose at 0.48 rad/s, twice what the wheel steers, and broke it out again. Tail down under brakeDVTail
     // of VTailUp a taildragger turns on its steerable wheel and the wash, never on a locked main (G3077's crosswind case
-    // is the tail-up roll's, unchanged)
-    const pivot = !trike && !tailUp && (S.Vg ?? V) < g('brakeDVTail') * g('VTailUp');
+    // is the tail-up roll's, unchanged). ...ONLY IN A TURN (GATE TOUR 6, 1 Dec: the user's Cub off East Point, lined up within
+    // a few degrees, full power at 0.6 m/s: the guard took the toe brake's 0.19 that held the start of the roll, the tail
+    // wheel broke out at 1.5 s and the Cub looped 30 deg at 6.3 m/s). Within brakeCatchE of the line the roll keeps G3077
+    const pivot = !trike && !tailUp && (S.Vg ?? V) < g('brakeDVTail') * g('VTailUp') && Math.abs(e) > g('brakeCatchE');
     if (FT.groundP1D && !onWater && onG > 0 && (c.thr || 0) > 0.5 && !pivot) {
       const over = Math.abs(-kP * e - kD * S.eR - S.gI) - drMax;
       if (over > 0) { c.brakeD = clamp(Math.sign(-kP * e - kD * S.eR - S.gI) * g('brakeDK') * over, -g('brakeDMax'), g('brakeDMax')); S.bdOn = true; }
