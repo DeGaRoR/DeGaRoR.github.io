@@ -381,7 +381,7 @@ const PAGE_RIG = `window.LT = (() => {
         if (C.mistLive == null && v.mist !== 0) C.mistLive = await ev('(ATMO.apUniforms.uMist.value[35] || 0)');
         for (const [sp, dd] of [['fast', fast], ['slow', 1]]) {
           const pose = { x: p.x, y: p.y, z: p.z, yaw: p.yaw - (12 * dd * DEG) / 2, pitch: p.pitch };
-          const g = await J(`LT.ghost(${JSON.stringify(pose)}, ${dd * DEG})`);
+          let g; try { g = await J(`LT.ghost(${JSON.stringify(pose)}, ${dd * DEG})`); } catch (e) { log(`ghost ${cs} ${vn} ${sp}: FAILED ${String(e.message).slice(0, 160)}`); C.rows[vn + '_' + sp] = { err: String(e.message).slice(0, 300) }; save(); continue; }   // (05:13: one call past 150 s ended the run)
           if (!g.jpgM) { log(`ghost ${cs} ${vn} ${sp}: NO FRAMES ${JSON.stringify(g).slice(0, 300)}`); C.rows[vn + '_' + sp] = g; continue; }
           if (sp === 'fast' && (vn === 'asis' || vn === 'fix')) { wr(`ghost_${cs}_${vn}_moving.jpg`, g.jpgM); wr(`ghost_${cs}_${vn}_still.jpg`, g.jpgS); wr(`ghost_${cs}_${vn}_diff.png`, g.heat); }
           delete g.jpgM; delete g.jpgS; delete g.heat; C.rows[vn + '_' + sp] = g;

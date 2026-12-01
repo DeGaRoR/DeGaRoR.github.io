@@ -412,13 +412,20 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   // composite's depth-aware upsample, weighing by the same stale depth, kept it. The depth is read where this ray met that
   // frame: the direction first (exact for a turn), then the point at that depth (the eye's move, the parallax). Two reads
   // and two products a texel. uRP.x 0 (a mirror, a capture, the first frame, ?cldrp=0): the plain read as it was.
+  // A RAY THAT WAS OFF THE SCREEN last frame (the strip a turn brings in at the leading edge: ~250 px a frame at 5K on a
+  // 3 deg turn) has no depth to read: it is SKY (rpDepth), as G650 marches what it cannot trust - the clouds marched whole,
+  // the key the far plane, the composite's depth test against THIS frame's scene hiding them behind a crown. (The first cut
+  // read the plain stale depth there: the box's 05:13 run, a block of cut-out cloud at the leading edge, 1.7 px.)
   const RP_GLSL = `
     uniform vec4 uRP; uniform mat4 uPrevD;   // x: on; yzw: this eye less the depth frame's | that frame's view-projection, relative to its eye
-    vec2 rpUv(vec3 p, float w, vec2 dflt) { vec4 c = uPrevD * vec4(p, w); if (c.w <= 1e-6) return dflt; vec2 u = c.xy / c.w * 0.5 + 0.5; return (u.x >= 0.0 && u.x <= 1.0 && u.y >= 0.0 && u.y <= 1.0) ? u : dflt; }
-    vec2 rpDepthUv(vec3 d, vec3 dv, vec2 uv) {
-      if (uRP.x < 0.5) return uv;
-      vec2 u = rpUv(d, 0.0, uv); float z = texture(uDepth, u).r;
-      return rpUv(d * (dzSky(z) ? 1e5 : (dzW1(z) - 1.0) / max(1e-4, -dv.z)) + uRP.yzw, 1.0, u);
+    vec2 rpUv(vec3 p, float w) { vec4 c = uPrevD * vec4(p, w); if (c.w <= 1e-6) return vec2(-1.0); vec2 u = c.xy / c.w * 0.5 + 0.5; return (u.x >= 0.0 && u.x <= 1.0 && u.y >= 0.0 && u.y <= 1.0) ? u : vec2(-1.0); }
+    float rpDepth(vec3 d, vec3 dv, vec2 uv) {
+      if (uRP.x < 0.5) return texture(uDepth, uv).r;
+      float zSky = uDZ.x > 0.5 ? 0.0 : 1.0;
+      vec2 u = rpUv(d, 0.0); if (u.x < 0.0) return zSky;
+      float z = texture(uDepth, u).r;
+      vec2 u2 = rpUv(d * (dzSky(z) ? 1e5 : (dzW1(z) - 1.0) / max(1e-4, -dv.z)) + uRP.yzw, 1.0);
+      return u2.x < 0.0 ? z : texture(uDepth, u2).r;
     }`;
   const marchFrag = () => `precision highp float; precision highp sampler3D; precision highp sampler2DArray;
     ${GLSL3_OUT}
@@ -439,7 +446,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
       vec3 dr = d;
       if (uMT.x > 0.5) { vec4 vj = uInvProj * vec4(ndc + uMJ * 2.0, 1.0, 1.0); dr = normalize(mat3(uCamMat) * normalize(vj.xyz / vj.w)); }
       // the scene's depth (logarithmic: w = (far + 1)^depth - 1, the clip w = the view depth), where this ray was last frame (WS-149)
-      float dz = texture(uDepth, rpDepthUv(d, dv, vUv)).r;
+      float dz = rpDepth(d, dv, vUv);
       float tScene = dzSky(dz) ? 1e9 : (dzW1(dz) - 1.0) / max(1e-4, -dv.z);
       // G650 THE STALE DEPTH NEARER THAN THE CLOUDS IS SKY: this depth is the PREVIOUS frame's (the march runs before the
       // scene), and while the camera orbits a near silhouette (the aeroplane 15 m away) stood a frame behind - the march
@@ -607,7 +614,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
         vec2 q = vUv / uTexel - 0.5, b = (floor(q) + 0.5) * uTexel, f = fract(q);
         // (WS-149: the pixel's depth where its ray was last frame - the march's keys are, so the two agree on where a crown is)
         vec2 ndcP = vUv * 2.0 - 1.0; vec4 vP = uInvProj * vec4(ndcP, 1.0, 1.0); vec3 dvP = normalize(vP.xyz / vP.w);
-        float dm = dist(texture2D(uDepth, rpDepthUv(normalize(mat3(uCamMat) * dvP), dvP, vUv)).r);
+        float dm = dist(rpDepth(normalize(mat3(uCamMat) * dvP), dvP, vUv));
         vec4 acc = vec4(0.0); float wsum = 0.0; vec4 lin = vec4(0.0); float lsum = 0.0;
         for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
           vec2 o = vec2(float(i), float(j));

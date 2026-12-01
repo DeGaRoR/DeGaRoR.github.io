@@ -20,10 +20,11 @@ const yes = (c, m) => { checks++; if (c) console.log('  ok   ' + m); else { fail
 const cj = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'clouds.js'), 'utf8');
 
 console.log('1. the source');
-yes(/vec2 rpDepthUv\(vec3 d, vec3 dv, vec2 uv\) \{\s*if \(uRP\.x < 0\.5\) return uv;/.test(cj), 'RP_GLSL: rpDepthUv, the plain read when off');
-yes(/return rpUv\(d \* \(dzSky\(z\) \? 1e5 : \(dzW1\(z\) - 1\.0\) \/ max\(1e-4, -dv\.z\)\) \+ uRP\.yzw, 1\.0, u\);/.test(cj), 'the second read: the point at that depth, moved by the eye');
-yes(/float dz = texture\(uDepth, rpDepthUv\(d, dv, vUv\)\)\.r;/.test(cj), 'the march reads its depth (tScene, the key) through rpDepthUv');
-yes(/float dm = dist\(texture2D\(uDepth, rpDepthUv\(normalize\(mat3\(uCamMat\) \* dvP\), dvP, vUv\)\)\.r\);/.test(cj), 'the composite\'s upsample weighs by the same depth');
+yes(/float rpDepth\(vec3 d, vec3 dv, vec2 uv\) \{\s*if \(uRP\.x < 0\.5\) return texture\(uDepth, uv\)\.r;/.test(cj), 'RP_GLSL: rpDepth, the plain read when off');
+yes(/vec2 u = rpUv\(d, 0\.0\); if \(u\.x < 0\.0\) return zSky;/.test(cj), 'a ray off the screen last frame (the strip a turn brings in) is SKY: marched whole, hidden by this frame\'s depth test');
+yes(/vec2 u2 = rpUv\(d \* \(dzSky\(z\) \? 1e5 : \(dzW1\(z\) - 1\.0\) \/ max\(1e-4, -dv\.z\)\) \+ uRP\.yzw, 1\.0\);/.test(cj), 'the second read: the point at that depth, moved by the eye');
+yes(/float dz = rpDepth\(d, dv, vUv\);/.test(cj), 'the march reads its depth (tScene, the key) through rpDepth');
+yes(/float dm = dist\(rpDepth\(normalize\(mat3\(uCamMat\) \* dvP\), dvP, vUv\)\);/.test(cj), 'the composite\'s upsample weighs by the same depth');
 yes((cj.match(/\$\{RP_GLSL\}/g) || []).length === 2, 'RP_GLSL in the march and the composite');
 yes(/uni\.uRP = uRP; uni\.uPrevD = uPrevD;/.test(cj) && /uCamMat: U\.uCamMat, uRP: uRP, uPrevD: uPrevD \}/.test(cj), 'the march and the composite share the uniforms');
 const dr = cj.slice(cj.indexOf('function draw(r, camera, target, main)'));
