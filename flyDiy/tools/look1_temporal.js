@@ -170,48 +170,55 @@ const PAGE_RIG = `window.LT = (() => {
   // WS-149 THE SILHOUETTE GHOST (the user, 1 Dec: the trees' outline at dusk and the ridges in drizzle "lag behind the sky ...
   // when moving the camera quickly"). Held WARM frames at the turn's start (the history filled), a fast turn of N frames, then the
   // LAST pose held HOLD frames: M = the first frame at that pose (arrived turning), S = the last (still: the depth this frame's,
-  // the history settled). The trailing band's mean width beside the silhouettes, in px (the masks below); the stills M and S
-  // (the picture's middle band), |M - S| as a heat map, and the eye's miss.
+  // the history settled).
+  // THE OBJECTS are what the clouds' own march saw in S (its key, rt.textures[1].r: the distance in km each half texel's ray
+  // met - the sky's is the far plane's), so a dark crown at dusk and a grey ridge in the drizzle's haze are found alike (luma
+  // missed half the ridge: the 05:00 run). Every other pixel is SKY (the clouds included). THE PROFILE: the share of sky pixels
+  // whose |M - S| luma is over tol, by their distance to the nearest object (a chamfer distance, 4 px bins to far px); FAR =
+  // the share between far*0.75 and far px (the clouds' own lag on a turn, away from every edge). THE GHOST = the sky pixels
+  // over tol within far*0.75 of an object, less FAR's share of them, per silhouette pixel (an object pixel with a sky
+  // neighbour): the trailing band's mean width, in px. (A fast turn moves the picture ~80 px a frame at 5K: the first
+  // measure's 12 px band and 36-72 px control both sat inside the ghost.)
   async function ghost(P0, dYaw, opts) {
-    const o = Object.assign({ warm: 20, n: 12, hold: 36, near: 12, objK: 0.45, skyK: 0.7, tol: 10 }, opts || {}), poses = [];
+    const o = Object.assign({ warm: 20, n: 12, hold: 36, tol: 10, far: 400 }, opts || {}), poses = [];
     for (let i = 0; i < o.warm; i++) poses.push(Object.assign({}, P0));
     for (let i = 1; i <= o.n; i++) poses.push(Object.assign({}, P0, { yaw: P0.yaw + i * dYaw }));
     const PN = poses[poses.length - 1]; for (let i = 0; i < o.hold; i++) poses.push(Object.assign({}, PN));
-    const iM = o.warm + o.n - 1, iS = poses.length - 1; let M = null, Sx = null, W = 0, H = 0;
+    const iM = o.warm + o.n - 1, iS = poses.length - 1; let M = null, Sx = null, W = 0, H = 0, K = null, KW = 0, KH = 0;
     // the read-back only on the two frames kept (a 5K read every frame stalled the walk past its 110 s: the first box run).
     // walk's step sees i = (this render's count) - 2
     let cnt = 0;
-    const r = await walk(poses, (i, px, w, h) => { W = w; H = h; if (i === iM) M = px.slice(); else if (i === iS) Sx = px.slice(); },
+    const r = await walk(poses, (i, px, w, h) => { W = w; H = h; if (i === iM) M = px.slice(); else if (i === iS) { Sx = px.slice();
+        const kt = CLOUDS.rt && CLOUDS.rt(); if (kt) { KW = kt.width; KH = kt.height; const b = new Uint16Array(KW * KH * 4); R.readRenderTargetPixels(kt, 0, 0, KW, KH, b, undefined, 1); K = new Float32Array(KW * KH); for (let q = 0; q < KW * KH; q++) K[q] = THREE.DataUtils.fromHalfFloat(b[q * 4]); } } },
       { noRead: true, before() { cnt++; this.noRead = !(cnt - 2 === iM || cnt - 2 === iS); } });
     if (!M || !Sx) return Object.assign(r, { err: 'no frames' });
-    const Lm = luma(M, W, H, new Float32Array(W * H)), Ls = luma(Sx, W, H, new Float32Array(W * H));
-    // THE MASKS off the still frame S: the sky's reference = the median luma of the picture's top tenth (readPixels rows run
-    // bottom-up: the top is the last rows); an OBJECT pixel (a crown, a ridge) is darker than objK x that, a SKY pixel brighter
-    // than skyK x that. NEAR = sky within o.near px of an object (any direction: a turn moves the ghost sideways), CONTROL =
-    // sky 3 x near .. 6 x near from any object (the clouds' own lag in a turn). The SILHOUETTE = object pixels with a sky
-    // 4-neighbour. ghost px = (NEAR's share over tol - CONTROL's) x NEAR's size / the silhouette's length: the trailing
-    // band's mean width, in px.
-    const N = W * H, top = []; for (let y = Math.floor(H * 0.9); y < H; y++) for (let x = 0; x < W; x += 4) top.push(Ls[y * W + x]);
-    top.sort((a, b) => a - b); const ref = top[top.length >> 1] || 1;
-    const obj = new Uint8Array(N), sky = new Uint8Array(N);
-    for (let i = 0; i < N; i++) { if (Ls[i] < o.objK * ref) obj[i] = 1; else if (Ls[i] > o.skyK * ref) sky[i] = 1; }
-    // the object's dilation by r (a square: two passes of a running count)
-    const dil = (src, r) => { const t = new Uint8Array(N), d = new Uint8Array(N);
-      for (let y = 0; y < H; y++) { let c = 0; const row = y * W; for (let x = -r; x < W; x++) { const a = x + r, b = x - r - 1; if (a < W && src[row + a]) c++; if (b >= 0 && src[row + b]) c--; if (x >= 0) t[row + x] = c > 0 ? 1 : 0; } }
-      for (let x = 0; x < W; x++) { let c = 0; for (let y = -r; y < H; y++) { const a = y + r, b = y - r - 1; if (a < H && t[a * W + x]) c++; if (b >= 0 && t[b * W + x]) c--; if (y >= 0) d[y * W + x] = c > 0 ? 1 : 0; } }
-      return d; };
-    const dN = dil(obj, o.near), d3 = dil(obj, 3 * o.near), d6 = dil(obj, 6 * o.near);
-    let nN = 0, nNo = 0, nC = 0, nCo = 0, sil = 0;
+    if (!K) return Object.assign(r, { err: 'no cloud key (the pass off?)' });
+    const N = W * H, Lm = luma(M, W, H, new Float32Array(N)), Ls = luma(Sx, W, H, new Float32Array(N));
+    // the objects: a key nearer than 0.9 x the frame's farthest (the sky's), the half texel's answer for its 2 x 2 pixels
+    let kMax = 0; for (let q = 0; q < K.length; q++) if (K[q] > kMax) kMax = K[q];
+    const obj = new Uint8Array(N);
+    for (let y = 0; y < H; y++) { const ky = Math.min(KH - 1, (y * KH / H) | 0); for (let x = 0; x < W; x++) obj[y * W + x] = K[ky * KW + Math.min(KW - 1, (x * KW / W) | 0)] < 0.9 * kMax ? 1 : 0; }
+    // the chamfer distance to the nearest object (3-4: /3 = px)
+    const D = new Float32Array(N), BIG = 1e9;
+    for (let i = 0; i < N; i++) D[i] = obj[i] ? 0 : BIG;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; let d = D[i]; if (!d) continue;
+      if (x > 0) d = Math.min(d, D[i - 1] + 3); if (y > 0) { d = Math.min(d, D[i - W] + 3); if (x > 0) d = Math.min(d, D[i - W - 1] + 4); if (x < W - 1) d = Math.min(d, D[i - W + 1] + 4); } D[i] = d; }
+    for (let y = H - 1; y >= 0; y--) for (let x = W - 1; x >= 0; x--) { const i = y * W + x; let d = D[i]; if (!d) continue;
+      if (x < W - 1) d = Math.min(d, D[i + 1] + 3); if (y < H - 1) { d = Math.min(d, D[i + W] + 3); if (x < W - 1) d = Math.min(d, D[i + W + 1] + 4); if (x > 0) d = Math.min(d, D[i + W - 1] + 4); } D[i] = d; }
+    const NB = Math.ceil(o.far / 4), bn = new Float64Array(NB), bo = new Float64Array(NB); let sil = 0;
     for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x;
-      if (obj[i] && (sky[i - 1] || sky[i + 1] || sky[i - W] || sky[i + W])) sil++;
-      if (!sky[i]) continue; const over = Math.abs(Lm[i] - Ls[i]) > o.tol;
-      if (dN[i]) { nN++; if (over) nNo++; } else if (d6[i] && !d3[i]) { nC++; if (over) nCo++; } }
-    const shareN = nN ? nNo / nN : 0, shareC = nC ? nCo / nC : 0, ghostPx = sil ? Math.max(0, shareN - shareC) * nN / sil : null;
+      if (obj[i]) { if (!obj[i - 1] || !obj[i + 1] || !obj[i - W] || !obj[i + W]) sil++; continue; }
+      const dp = D[i] / 3; if (dp >= o.far) continue; const k = (dp / 4) | 0; bn[k]++; if (Math.abs(Lm[i] - Ls[i]) > o.tol) bo[k]++; }
+    const k0 = Math.floor(NB * 0.75); let fn = 0, fo = 0, nIn = 0, oIn = 0;
+    for (let k = k0; k < NB; k++) { fn += bn[k]; fo += bo[k]; }
+    for (let k = 0; k < k0; k++) { nIn += bn[k]; oIn += bo[k]; }
+    const farShare = fn ? fo / fn : 0, ghostPx = sil && fn > 1000 ? Math.max(0, oIn - farShare * nIn) / sil : null;
+    const prof = []; for (let k = 0; k < NB; k += 4) { let n = 0, v = 0; for (let j = k; j < Math.min(NB, k + 4); j++) { n += bn[j]; v += bo[j]; } prof.push(n ? +(100 * v / n).toFixed(1) : null); }   // 16 px steps, % over tol
     const crop = (px) => { const y0 = Math.max(0, Math.round(H * 0.15)), y1 = Math.min(H, Math.round(H * 0.75)), w = W, h = y1 - y0;
       return png(w, h, dst => { for (let y = 0; y < h; y++) { const sr = (H - 1 - (y0 + y)) * W * 4, t = y * w * 4; for (let x = 0; x < w * 4; x += 4) { dst[t + x] = px[sr + x]; dst[t + x + 1] = px[sr + x + 1]; dst[t + x + 2] = px[sr + x + 2]; dst[t + x + 3] = 255; } } }, 0.93); };
-    const diffImg = png(W, H, heatFill((() => { const d = new Float32Array(W * H); for (let i = 0; i < W * H; i++) d[i] = Math.abs(Lm[i] - Ls[i]); return d; })(), W, H, 4));
-    return Object.assign(r, { ghostPx: ghostPx == null ? null : +ghostPx.toFixed(3), silPx: sil, nearPx: nN, nearOver: +(100 * shareN).toFixed(2), controlPx: nC, controlOver: +(100 * shareC).toFixed(2),
-      skyRef: +ref.toFixed(1), objPct: +(100 * obj.reduce((a, b) => a + b, 0) / N).toFixed(1), degPerFrame: +(dYaw * 180 / Math.PI).toFixed(2),
+    const diffImg = png(W, H, heatFill((() => { const d = new Float32Array(N); for (let i = 0; i < N; i++) d[i] = Math.abs(Lm[i] - Ls[i]); return d; })(), W, H, 4));
+    return Object.assign(r, { ghostPx: ghostPx == null ? null : +ghostPx.toFixed(3), silPx: sil, farShare: +(100 * farShare).toFixed(2), farPx: fn, nearPx: nIn, profile16: prof,
+      objPct: +(100 * obj.reduce((a, b) => a + b, 0) / N).toFixed(1), keyMaxKm: +kMax.toFixed(1), degPerFrame: +(dYaw * 180 / Math.PI).toFixed(2),
       jpgM: await crop(M), jpgS: await crop(Sx), heat: await diffImg });
   }
   return { d2, spread, clip, clipped, blue, moon, still, go, camera, ghost };
@@ -377,7 +384,7 @@ const PAGE_RIG = `window.LT = (() => {
           if (!g.jpgM) { log(`ghost ${cs} ${vn} ${sp}: NO FRAMES ${JSON.stringify(g).slice(0, 300)}`); C.rows[vn + '_' + sp] = g; continue; }
           if (sp === 'fast' && (vn === 'asis' || vn === 'fix')) { wr(`ghost_${cs}_${vn}_moving.jpg`, g.jpgM); wr(`ghost_${cs}_${vn}_still.jpg`, g.jpgS); wr(`ghost_${cs}_${vn}_diff.png`, g.heat); }
           delete g.jpgM; delete g.jpgS; delete g.heat; C.rows[vn + '_' + sp] = g;
-          log(`ghost ${cs} ${vn} ${sp} (${dd} deg/frame): ${g.ghostPx} px (near ${g.nearOver} % over vs control ${g.controlOver} %, silhouette ${g.silPx} px, miss ${(+g.yawMiss).toExponential(1)})`);
+          log(`ghost ${cs} ${vn} ${sp} (${dd} deg/frame): ${g.ghostPx} px (far sky ${g.farShare} % over, silhouette ${g.silPx} px, objects ${g.objPct} %, profile by 16 px ${JSON.stringify(g.profile16.slice(0, 12))}, miss ${(+g.yawMiss).toExponential(1)})`);
         }
         save();
       }
