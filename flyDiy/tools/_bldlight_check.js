@@ -9,10 +9,13 @@
 //   1  THE ALBEDO FLOOR. Every premises generator's every preset (HOUSE, BIG, SHED, SPORT, MARINE, HANGAR, TOWER, NAVAID,
 //      METEO), its finish made and applied as the page does (makeFinish, applyFinish): no opaque bag's estimated albedo
 //      under FLOOR. The estimate is the colour the page multiplies the map by (material.color, linear, its luminance)
-//      times the map's mean: a PAINT map is re-based to 0.78 (house_tex_import.py's PAINT_MEAN: ~0.57 linear), a flat
-//      colour is itself, a scanned DIFF map is not estimated (its mean is the scan's own, not the finish's). FLOOR 2 %:
-//      a plain charcoal paint (~2.4 %) passes; a tone that darkens a paint below the darkest of the palette does not
-//      (the meteo station's tar roofs at 1.2 % on master).
+//      times the map's own mean - THE PAGE'S TABLE (src/viewer/tex_means.js, TEX_MEANS: every shipped albedo map's sRGB
+//      mean, what render_premises' far town reads), decoded to linear; a flat map is its [r, g, b]; no map, the colour.
+//      (WS-140b: a paint was estimated at the paint map's 0.78 and a scanned DIFF map skipped - so charcoal on the
+//      concrete scan, whose mean is sRGB 79/67/54, ~6 % linear, read as nothing: the meteo station's tower core at 0.2 %
+//      on master and 1.1 % with WS-140's tone, black in the game.) --list prints the 40 darkest bags. The houses' and
+//      sheds' bags it found dark on 1 Dec are a named WARN ledger (LEDGER below: WS-150, the user to rule); METEO is a
+//      hard floor.
 //   2  THE SNOW SIGNAL. world.snowAt (20_world.js) on the shipped island: the ground round the meteo station on Mount
 //      Ardent's summit is snow (the rings render_premises snowRound reads: > 70 %), the ground round HOME is not (0).
 //   3  THE SNOW TERM. The house hook (shadeHouse) declares uSnowK on its own line (house_tarr keeps it a uniform), its
@@ -23,7 +26,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const TOOLS = __dirname, ROOT = path.join(TOOLS, '..');
-const FLOOR = 0.02, PAINT_LIN = 0.57;
+const FLOOR = 0.02;
 let fails = [], checks = 0;
 const ok = (c, msg) => { checks++; if (!c) fails.push(msg); return !!c; };
 
@@ -34,7 +37,7 @@ function library() {
   const starts = []; let m; while ((m = re.exec(src))) starts.push({ i: m.index, k: m[1], metal: +m[6], tile: +m[4], px: +m[5], kind: m[2], name: m[3] });
   starts.forEach((s, j) => {
     const body = src.slice(s.i, j + 1 < starts.length ? starts[j + 1].i : src.length);
-    const map = n => { if (new RegExp('get ' + n + '\\(\\)').test(body)) return 'media/' + s.k + '_' + n; const f = new RegExp('\\b' + n + ': \\[(\\d+), (\\d+), (\\d+)\\]').exec(body); return f ? [+f[1], +f[2], +f[3]] : null; };
+    const map = n => { const g = new RegExp('get ' + n + "\\(\\) \\{ return mk\\('([^']+)'").exec(body); if (g) return g[1]; const f = new RegExp('\\b' + n + ': \\[(\\d+), (\\d+), (\\d+)\\]').exec(body); return f ? [+f[1], +f[2], +f[3]] : null; };
     out[s.k] = { kind: s.kind, name: s.name, tile: s.tile, px: s.px, metal: s.metal, ribbed: false, diff: map('diff'), nor: map('nor'), rough: map('rough'), paint: map('paint') };
   });
   return out;
@@ -55,7 +58,25 @@ for (const f of GENS) {
 const lum = c => 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
 const SKIP = /^(glass|pane|h_pane|smoke|aoskirt|lamp|lit|glow|sign)$/;
 const imgOf = t => t && t.image;
-const PAINT_IMG = new Set(Object.values(ctx.HOUSE_TEX_SETS).map(s => s.paint).filter(p => typeof p === 'string'));
+// the page's own map means (tools/tex_means.py): "media/...": [r, g, b] sRGB bytes -> a linear luminance
+const MEANS = {};
+{ const t = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'tex_means.js'), 'utf8'), re = /"([^"]+)": \[([\d.]+), ([\d.]+), ([\d.]+)\]/g; let q;
+  while ((q = re.exec(t))) MEANS[q[1]] = lum(new THREE.Color().setRGB(+q[2] / 255, +q[3] / 255, +q[4] / 255, THREE.SRGBColorSpace)); }
+const meanOf = img => typeof img === 'string' ? (MEANS[img] != null ? MEANS[img] : null)
+  : Array.isArray(img) ? lum(new THREE.Color().setRGB(img[0] / 255, img[1] / 255, img[2] / 255, THREE.SRGBColorSpace)) : null;
+const LIST = process.argv.includes('--list'), all = [];
+// THE WS-150 LEDGER (A0, 1 Dec 2026): the bags the stricter TEX_MEANS reading found under the floor in the houses and sheds
+// on the day it came in - never checked before. A paint multiplied onto a dark SCAN (a deck's, a shed's siding, the dark
+// metal): the rule that would lift them changes many houses' look, so it waits for the user (WS-150, "stills first, then
+// the user chooses"). Each is a WARN, named; a bag NOT on this list still FAILS, METEO_GEN is never on it (a hard floor),
+// and an entry that is no longer dark FAILS until it is taken off (the ledger only shrinks). Format: GEN|preset|bag.
+const LEDGER = new Set([
+  ...['shore cabin', 'bear tours', 'garage', 'woodshed', 'saltbox farmhouse', 'gambrel barn', 'tram top station', 'tram base station', 'log cabin'].map(p => 'HOUSE_GEN|' + p + '|deck'),
+  ...['wood shed', 'tool shed', 'trapper cabin', 'lean-to'].map(p => 'SHED_GEN|' + p + '|siding'),
+  ...['modern dark', 'lighthouse', 'lighthouse octagon', 'school', 'police', 'control tower', 'flight service', 'vet clinic'].map(p => 'HOUSE_GEN|' + p + '|metal'),
+  ...['siding', 'siding2', 'siding3'].map(b => 'HOUSE_GEN|gambrel barn|' + b),
+]);
+const ledgerSeen = new Set(), warns = [];
 let est = 0, darkest = null;
 for (const name of ['HOUSE_GEN', 'BIG_GEN', 'SHED_GEN', 'SPORT_GEN', 'MARINE_GEN', 'HANGAR_GEN', 'TOWER_GEN', 'NAVAID_GEN', 'METEO_GEN']) {
   const G = win[name];
@@ -73,17 +94,24 @@ for (const name of ['HOUSE_GEN', 'BIG_GEN', 'SHED_GEN', 'SPORT_GEN', 'MARINE_GEN
       const img = imgOf(m.map);
       let a = null;
       if (!m.map) a = lum(m.color);
-      else if (typeof img === 'string' && PAINT_IMG.has(img)) a = lum(m.color) * PAINT_LIN;
-      else if (Array.isArray(img)) a = lum(m.color) * lum(new THREE.Color().setRGB(img[0] / 255, img[1] / 255, img[2] / 255, THREE.SRGBColorSpace));
+      else { const mm = meanOf(img); if (mm != null) a = lum(m.color) * mm; }
       if (a === null) continue;
+      if (LIST) all.push([a, name + ' ' + (pre || '-') + ' ' + k]);
       est++;
       if (!darkest || a < darkest.a) darkest = { a, at: name + ' ' + (pre || '-') + ' ' + k };
-      if (a < FLOOR) low.push(k + ' ' + (a * 100).toFixed(1) + ' %');
+      if (a < FLOOR) { const id = name + '|' + pre + '|' + k;
+        if (name !== 'METEO_GEN' && LEDGER.has(id)) { ledgerSeen.add(id); warns.push(id + ' ' + (a * 100).toFixed(2) + ' %'); }
+        else low.push(k + ' ' + (a * 100).toFixed(1) + ' %'); }
     }
     ok(!low.length, '1 ' + name + ' "' + pre + '": no bag under ' + FLOOR * 100 + ' % of the light: ' + low.join(', '));
   }
 }
+// the ledger kept honest: an entry that is no longer dark (fixed) or no longer exists comes off it
+{ const stale = [...LEDGER].filter(id => !ledgerSeen.has(id));
+  ok(!stale.length, '1 the WS-150 ledger names only bags still under the floor (take off: ' + stale.join(', ') + ')');
+  if (warns.length) console.log('  WARN 1 (WS-150, 1 Dec 2026, the user to rule: QUESTIONS-FOR-USER-2026-12-01 q10): ' + warns.length + ' bags under ' + FLOOR * 100 + ' % - ' + warns.join('; ')); }
 ok(est > 100, '1 the floor estimated enough bags (' + est + ')');
+if (LIST) for (const [a, at] of all.sort((x, y) => x[0] - y[0]).slice(0, 40)) console.log('    ' + (a * 100).toFixed(2).padStart(6) + ' %  ' + at);
 console.log('  1: ' + est + ' bags estimated; the darkest ' + (darkest ? (darkest.a * 100).toFixed(2) + ' % (' + darkest.at + ')' : '-'));
 
 // ---- 2 the snow signal (the shipped island)

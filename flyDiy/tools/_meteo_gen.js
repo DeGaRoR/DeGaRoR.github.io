@@ -154,10 +154,16 @@ const DEF = {
   // took half of that again (roofTone 0.5): 1.2 %, darker than coal, a hole beside snow at 80 %. The tones lift the
   // same paints to what the materials are: a weathered tar membrane ~6-7 %, the dark sheet ~10 %, the concrete core
   // ~14 % - three dark saucers still, not a black cut-out.
+  // WS-140b (1 Dec, measured: the page's own map means, TEX_MEANS): A PAINT MULTIPLIES THE SCAN. The concrete scan's mean
+  // is sRGB 79/67/54 (~6 % linear): charcoal on it was 0.2 % (1.1 % at WS-140's tone 5.5) - the tower's core black in
+  // the game whatever its tone. The core is the LIGHT concrete scan, natural (~9 %, x 1.2 = ~11 %), the saucers' sheet the
+  // steelgrey scan, natural (~27 %, x 0.4 = ~11 %) at the old 0.35 metalness (the set's own is 0.8), the deck the light
+  // concrete, natural (~9 %). The roof keeps charcoal on the render's PAINT map (re-based to 0.78): ~6.4 % at tone 2.7.
   roofSet: SET_IDX('roof', 'render'), roofCol: COL('charcoal'), roofTone: 2.7,
   copperSet: SET_IDX('copper', 'galv'), copperCol: COL('seafoam'),
-  darkSet: SET_IDX('dark', 'steelgrey'), darkCol: COL('charcoal'), darkTone: 4.0,
-  shaftSet: SET_IDX('shaft', 'concrete'), shaftCol: COL('charcoal'), shaftTone: 5.5,
+  darkSet: SET_IDX('dark', 'steelgrey'), darkCol: 0, darkTone: 0.4, darkMetal: 0.35,
+  shaftSet: SET_IDX('shaft', 'concretec'), shaftCol: 0, shaftTone: 1.2,
+  deckSet: SET_IDX('deck', 'concretec'),
   stoneSet: SET_IDX('stone', 'concretec'), stoneCol: 0,
   trimSet: 'veneerwarm', trimCol: COL('ochre'),
   rubble: 1, rubbleS: 0.34, streaks: 0.55, rust: 0.18,
@@ -189,7 +195,8 @@ const ROWS = [
   ['finish', [
     ['roofSet', 'roofs', 0, SETS.roof.length - 1, 1, setNames('roof')], ['roofCol', 'roof paint', 0, HG.COLS.length - 1, 1, HG.COL_NAMES], ['roofTone', 'roof tone', 0.3, 4, 0.01],
     ['copperSet', 'skirt and edges', 0, SETS.copper.length - 1, 1, setNames('copper')], ['copperCol', 'skirt paint', 0, HG.COLS.length - 1, 1, HG.COL_NAMES],
-    ['darkSet', 'saucer and fascias', 0, SETS.dark.length - 1, 1, setNames('dark')], ['darkCol', 'saucer paint', 0, HG.COLS.length - 1, 1, HG.COL_NAMES], ['darkTone', 'saucer tone', 0.3, 6, 0.01],
+    ['darkSet', 'saucer and fascias', 0, SETS.dark.length - 1, 1, setNames('dark')], ['darkCol', 'saucer paint', 0, HG.COLS.length - 1, 1, HG.COL_NAMES], ['darkTone', 'saucer tone', 0.3, 6, 0.01], ['darkMetal', 'saucer metalness', 0, 1, 0.05],
+    ['deckSet', 'decks', 0, SETS.deck.length - 1, 1, setNames('deck')],
     ['shaftSet', 'core', 0, SETS.shaft.length - 1, 1, setNames('shaft')], ['shaftCol', 'core paint', 0, HG.COLS.length - 1, 1, HG.COL_NAMES], ['shaftTone', 'core tone', 0.3, 8, 0.01],
     ['stoneSet', 'ground storey', 0, SETS.stone.length - 1, 1, setNames('stone')], ['stoneCol', 'ground storey paint', 0, HG.COLS.length - 1, 1, HG.COL_NAMES],
     ['trimCol', 'window frames', 0, HG.COLS.length - 1, 1, HG.COL_NAMES],
@@ -208,7 +215,7 @@ const PRESETS = {
   'meteo station 1974': {
     groundKind: 1, shaftKind: 1,
     roofSet: SET_IDX('roof', 'galv'), roofCol: 0, roofTone: 1.0, copperSet: SET_IDX('copper', 'galv'), copperCol: 0,
-    darkSet: SET_IDX('dark', 'galv'), darkCol: 0, darkTone: 1.0, shaftSet: SET_IDX('shaft', 'concrete'), shaftCol: 0, shaftTone: 1.0,
+    darkSet: SET_IDX('dark', 'galv'), darkCol: 0, darkTone: 1.0, darkMetal: null, shaftSet: SET_IDX('shaft', 'concrete'), shaftCol: 0, shaftTone: 1.0,
     stoneSet: SET_IDX('stone', 'render'), stoneCol: COL('white'), trimSet: 'veneerpale', trimCol: COL('white'),
     rubble: 0, streaks: 0.3, rust: 0.05, dirt: 0.25, clouds: 0.15, roofClouds: 0.08, obelisk: 1,
   },
@@ -985,7 +992,7 @@ function applyFinish(P0, F) {
   // a tar membrane is matte: the render scan's roughness is a wall's, so the roof takes a flat 0.9 instead
   if (pick('roof', P.roofSet) === 'render') { M.roof.roughnessMap = null; M.roof.roughness = 0.9; M.roof.needsUpdate = true; }
   dress(M.copper, 'copper', P.copperSet, P.copperCol, { nrm: 1.0, metal: P.copperCol ? 0.3 : undefined });
-  dress(M.dark, 'dark', P.darkSet, P.darkCol, { nrm: 1.0, metal: P.darkCol ? 0.35 : undefined });
+  dress(M.dark, 'dark', P.darkSet, P.darkCol, { nrm: 1.0, metal: P.darkMetal != null ? +P.darkMetal : (P.darkCol ? 0.35 : undefined) });   // (WS-140b: darkMetal)
   if (M.dark.color && M.dark.color.multiplyScalar) M.dark.color.multiplyScalar(P.darkTone === undefined ? 1 : P.darkTone);   // WS-140
   dress(M.shaft, 'shaft', P.shaftSet, P.shaftCol, { nrm: 1.2 });
   if (M.shaft.color && M.shaft.color.multiplyScalar) M.shaft.color.multiplyScalar(P.shaftTone === undefined ? 1 : P.shaftTone);   // WS-140
@@ -996,7 +1003,7 @@ function applyFinish(P0, F) {
   dress(M.flue, 'flue', 0, 0, { nrm: 1.2 });
   dress(M.paint, 'paint', 0, COL('white'), { nrm: 0.8 });
   dress(M.conc, 'conc', 0, 0, { nrm: 1.3 });
-  dress(M.deck, 'deck', 0, COL('charcoal'), { nrm: 1.2 });
+  dress(M.deck, 'deck', P.deckSet === undefined ? 0 : P.deckSet, P.deckSet === undefined ? COL('charcoal') : 0, { nrm: 1.2 });   // (WS-140b: deckSet, natural; absent = the charcoal deck of before)
   dress(M.patch, 'patch', 0, Math.round(P.roofCol) ? P.roofCol : 0, { nrm: 1.6 });
   if (M.patch.color && M.patch.color.multiplyScalar) M.patch.color.multiplyScalar((P.roofTone === undefined ? 1 : P.roofTone) * 0.72);
   if (pick('patch', 0) === 'render') { M.patch.roughnessMap = null; M.patch.roughness = 0.82; M.patch.needsUpdate = true; }
