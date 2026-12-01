@@ -414,7 +414,8 @@ var COVER_RING = (() => {
     // height. Each card is a grid of quads bent along its height; the normals point into the upper half and lean halfway to
     // the sky (the bench's uUp 0.5), and the material keeps them on both faces (shapedMat) - a card tilted past 45 degrees
     // shows its back to the sky half the time, and three's back-face flip would draw it black from above.
-    const CARD_DEF = { bend: 0.22, lean: 0.18, tilt: 60, upright: 0.85, vol: 0 };
+    // (vol 1 the default: the user 1 Dec, the bush stills' sheet - column TL1, "volume normals")
+    const CARD_DEF = { bend: 0.22, lean: 0.18, tilt: 60, upright: 0.85, vol: 1 };
     const CARD_LOOK = { leaf: { value: 1 }, spec: { value: 0 } };   // WS-127: the shaped cards' old-bush light (leaf) and their specular (0 = none); live uniforms   // vol: WS-127's volume normals (0 = the card's own, bent up; 1 = the bush's dome)
     function cardInto(G, o) {
       const rows = o.rows || 1, base = G.pos.length / 3, ax = Math.cos(o.yaw), az = Math.sin(o.yaw), nx = -az, nz = ax, tl = o.tilt || 0;
