@@ -383,7 +383,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     if (rwyAid.y > 0.5) {   // WS-138: an approach aid's lens (PAPI / APAPI / VASI): WHITE above its setting, RED below - the EYE's angle
       float rwEl = atan(rwE.y, max(length(rwE.xz), 1e-3));
       float rwK = smoothstep(rwyAid.x - ${RWY_AID_BAND.toFixed(5)}, rwyAid.x + ${RWY_AID_BAND.toFixed(5)}, rwEl);
-      vColor = mix(vec3(dot(vColor, vec3(0.2126, 0.7152, 0.0722)) * ${(0.15 / 0.2126).toFixed(5)}, 0.0, 0.0), vColor, rwK);
+      vColor.rgb = mix(vec3(dot(vColor.rgb, vec3(0.2126, 0.7152, 0.0722)) * ${(0.15 / 0.2126).toFixed(5)}, 0.0, 0.0), vColor.rgb, rwK);   // (.rgb: three r186's vColor is a vec4 here - a vec3 swizzle either way)
     }
     vec2 rwA = normalize((modelMatrix * vec4(rwyAx.x, 0.0, rwyAx.y, 0.0)).xz);
     float rwC = dot(rwE.xz, rwA) / max(length(rwE.xz), 1e-3);
@@ -588,7 +588,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // vertex shader (RWY_GLOW_VS rwyAid) - shrouded like the threshold's (one way, its approach).
   const RWY_AID = { cd: 2500, day: 0.3, lensY: 0.62, band: 0.0009, red: 0.15 };   // cd: the glow's sqrt(cd) / 3 law; day: the layer's level by day; band: the white/red transition (rad, ~3 arcmin); red: the red's share of the white's luminance
   const KSTAT = { parts: new Map(), near: new Set(), dirty: true, meshN: null, meshF: null, aids: new Map(), aidsDirty: true, aidsPts: null,
-    U: { lvl: { value: 0 }, px: RWY.U.px, pre: RWY.U.pre }, gs: new Map(), stats: { rebuilds: 0, aidRebuilds: 0, flips: 0 },
+    U: { lvl: { value: 0 }, px: RWY.U.px, pre: RWY.U.pre }, stats: { rebuilds: 0, aidRebuilds: 0, flips: 0 },
     night: new Map(), beacon: new Map(), nightDirty: true, nightPts: null, beaconPts: null, beaconPhase: -1 };
   const kitStaticSet = (id, P) => { if (P && P.pos.length) KSTAT.parts.set(id, P); else KSTAT.parts.delete(id); KSTAT.near.delete(id); KSTAT.dirty = true; };
   const kitAidsSet = (id, L) => { if (L && L.length) KSTAT.aids.set(id, L); else KSTAT.aids.delete(id); KSTAT.aidsDirty = true; };
@@ -648,18 +648,13 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     }
     KSTAT.aidsDirty = false; KSTAT.stats.aidRebuilds++;
   }
-  // an end's slope (deg): the record's kit.papiGs[e], else the runway model's approach over that end (the slope the obstacles
-  // ask, x 1.05 - the pilot's own margin) floored at 3 deg, capped at 6 - fixed per runway end, not the aeroplane's
+  // an end's slope (deg): the record's kit.papiGs[e], else 3 deg - EVERY end (A0 1 Dec, the user's explicit expectation; the
+  // pilot is aligned to 3 deg with its obstacle exceptions named, WS-153). Where the runway model asks more over an end (trees
+  // or a ridge in the approach) the PAPI is NOT raised: those ends are listed for the user, and a record can set its own
+  const RWY_AID_GS = 3;
   function aidGsOf(a, e) {
     const K = typeof runwayKitOf === 'function' ? runwayKitOf(a) : null, said = K && K.papiGs ? +K.papiGs[e] : NaN;
-    if (said > 0) return said;
-    const key = a.id + '|' + a.x + '|' + a.z + '|' + a.len + '|' + a.hdg + '|' + e;
-    if (KSTAT.gs.has(key)) return KSTAT.gs.get(key);
-    let deg = 3;
-    try { const M = typeof siteRunwayModel === 'function' ? siteRunwayModel(a, world) : null, D = M && M.dir ? M.dir[1 - e] : null;
-      if (D && D.reqGs > 0) deg = Math.max(3, Math.atan(1.05 * D.reqGs) * 180 / Math.PI); } catch (err) {}
-    deg = Math.min(6, deg); KSTAT.gs.set(key, deg);
-    return deg;
+    return said > 0 ? said : RWY_AID_GS;
   }
   const RWY_AID_C = (() => { const L = RWY_KIND.edge.light, l = 0.2126 * L[0] + 0.7152 * L[1] + 0.0722 * L[2] || 1, k = Math.sqrt(RWY_AID.cd) / 3 / l; return [L[0] * k, L[1] * k, L[2] * k]; })();
   // one strip's kit stood: its aids (the housings into the static pieces, the lenses into the aids' layer) and (step 4) its

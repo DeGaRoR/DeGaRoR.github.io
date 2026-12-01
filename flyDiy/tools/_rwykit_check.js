@@ -125,8 +125,19 @@ console.log('GATE RWYKIT - the runway kit (WS-138)');
   // the shader's lobe, transcribed (held to its text below): the eye's elevation over the lens -> white above the setting
   const band = +(/const RWY_AID_BAND = ([0-9.]+);/.exec(RW) || [])[1];
   ok(band > 0 && band < 0.002 && /float rwEl = atan\(rwE\.y, max\(length\(rwE\.xz\), 1e-3\)\);/.test(RW) && /float rwK = smoothstep\(rwyAid\.x - \$\{RWY_AID_BAND\.toFixed\(5\)\}, rwyAid\.x \+ \$\{RWY_AID_BAND\.toFixed\(5\)\}, rwEl\);/.test(RW)
-    && /vColor = mix\(vec3\(dot\(vColor, vec3\(0\.2126, 0\.7152, 0\.0722\)\) \* \$\{\(0\.15 \/ 0\.2126\)\.toFixed\(5\)\}, 0\.0, 0\.0\), vColor, rwK\);/.test(RW),
+    && /vColor\.rgb = mix\(vec3\(dot\(vColor\.rgb, vec3\(0\.2126, 0\.7152, 0\.0722\)\) \* \$\{\(0\.15 \/ 0\.2126\)\.toFixed\(5\)\}, 0\.0, 0\.0\), vColor\.rgb, rwK\);/.test(RW),
     'AIDS the lens\'s colour is the EYE\'s angle in the glow\'s vertex shader (white above its setting, red below, ' + (band / D * 60).toFixed(1) + '\' between)');
+  // THE TYPES (the GPU slot, 1 Dec: the glow's program did not compile - "'dot' : no matching overloaded function" - and every
+  // runway light went dark at night; no node gate compiles GLSL): the vendor's three declares vColor a vec4, so the glow's
+  // vertex chunk reads and writes it only through .rgb (a vec3 swizzle on either type)
+  { const V = rd(path.join(ROOT, 'vendor', 'three.min.js')), a = RW.indexOf('const RWY_GLOW_VS = `'), b = RW.indexOf('`;', a), vs = a > 0 ? RW.slice(a, b) : '';
+    const bare = (vs.match(/vColor(?!\.rgb)/g) || []).length;
+    ok(/varying vec4 vColor;/.test(V) && !/varying vec3 vColor;/.test(V) && vs.length > 0 && bare === 0 && /vColor\.rgb/.test(vs),
+      'AIDS the glow\'s GLSL fits the vendor\'s types: vColor is a vec4 in three r186, touched only as vColor.rgb (the program compiles)', bare + ' bare uses'); }
+  // 3 DEG EVERY END (A0 1 Dec, the user's expectation; WS-153 aligns the pilot): the record's kit.papiGs, else 3 - never the
+  // runway model's raised slope (those ends are listed for the user)
+  { const f = RW.slice(RW.indexOf('  function aidGsOf(a, e) {'), RW.indexOf('\n  }\n', RW.indexOf('  function aidGsOf(a, e) {')));
+    ok(/const RWY_AID_GS = 3;/.test(RW) && /return said > 0 \? said : RWY_AID_GS;/.test(f) && !/siteRunwayModel/.test(f), 'AIDS every end\'s aids at 3 deg unless its record sets kit.papiGs (the runway model never raises them)'); }
   const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   const whiteK = (u, eye) => smooth(u.set - band, u.set + band, Math.atan2(eye[1] - u.y, Math.hypot(eye[0] - u.x, eye[2] - u.z)));
   // the shroud (the threshold's, one way): full within 10 deg of the axis, gone by 35; full to 7 deg up, gone by 14
