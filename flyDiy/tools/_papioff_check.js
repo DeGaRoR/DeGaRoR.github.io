@@ -48,5 +48,6 @@ const RP = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'render_premises.js'
 const calls = RP.match(/PATTERN_VIS\.buildPatternVis\([^;]*?\{[^}]*\}\)/g) || [];
 ok(calls.length >= 4 && calls.every(c => /aero: /.test(c)), 'the editor\'s overlay hands pattern_vis the aerodrome at every build (' + calls.length + ' calls)', calls.filter(c => !/aero: /.test(c)).length + ' without');
 ok(/patWatch/.test(AP) && /JSON\.stringify\(cur\.papi \|\| null\) !== patWatch\.papi/.test(AP) && /patternVisFor\(cur, patWatch\.st\)/.test(AP), 'the game\'s overlay is rebuilt when its field\'s lights change (and dropped when the field is gone)');
-console.log('GATE PAPIOFF: ' + (fails ? 'FAIL' : 'PASS') + ' (' + nOk + ' ok, ' + fails + ' failed)');
+console.log('  ' + nOk + ' ok, ' + fails + ' failed');
+console.log('GATE PAPIOFF: ' + (fails ? 'FAIL (' + fails + ' of ' + (nOk + fails) + ')' : 'PASS'));   // (the runner reads the PASS line bare)
 process.exit(fails ? 1 : 0);
