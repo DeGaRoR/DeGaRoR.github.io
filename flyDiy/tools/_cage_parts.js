@@ -945,7 +945,7 @@ const CAGE_PARTS = [
       // (G2760: what the trunk leaves here is the thrust line and the mount's
       // own dials — no second 'fitted' heading under the trunk's)
       ['thrust line & mounting', ['engOn', 'spinOn', 'engMount', 'engAim', 'engNacAt', 'engNacAt2', 'engNacOver', 'engNacLift', 'engRotate', 'engPylonH', 'engFinAt', 'engFinFwd', 'engPylonAt', 'engPylonAft', 'engPylonFwd', 'engPylonForm', 'engPylonFair',
-                  'engBlockZ', 'engBlockY', 'engTilt', 'engPower', 'engPreset', 'engY']],   // G477: the thrust line's tilt
+                  'engBlockZ', 'engBlockY', 'engTilt', 'engShaftDy', 'engPower', 'engPreset', 'engY']],   // G477: the thrust line's tilt; SPIT-SHAFT: the prop shaft's offset
       // THE STAND FIRST (2026-09-03, the user: "the stand is very important for
       // engine placement"): the mount's stand-off is the engine's fore / aft seat
       // and rides in the trunk; the rest of the mount follows it here, before any

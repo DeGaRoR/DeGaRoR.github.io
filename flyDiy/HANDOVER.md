@@ -320649,3 +320649,36 @@ green; STAGES 3 green at every stage. STILL RED, named: TAXICLEAR 11b / 11c (the
 - Rows: paxSeatBays 0-4 -> 0-12; NEW paxBay1Empty (the first passenger bay seatless, never the pilot's row; absent 0); every drawn-window row's count 0-4 -> 0-24 (and _cage_gen's clamp); NEW tailEndOn + tailEndRoofY / tailEndKeelY / tailEndHalfW (the tail cone's END loop, the cap, on its own section; absent = follows the front). The user: the cone "was only a pillar ... I only want the ability to control [its fore and aft edge loops] independently" (NOT the boom: boomMid* is the boom's).
 - builds/candidates/dc3_2026-10.json = the user's card (inbox dc3_manual_user_2026-12-01, v10) WITHOUT its ref block (a private blueprint), plaque and log; our wgFillet 0.08 kept. It still states 4 windows / 4 seat bays (the old caps): the user sets 7. GATE REALBAND re-written (dc3r only; reason in the history).
 - Flights (CPU): flightq_fly PASS (design WARN: Dutch roll 0.061) vs master's card WARN + design FAIL (static margin -0.009); pilot_trace HOME: 2 go-arounds (sinking 5.6 m/s at 78 m - master's card does the same) then landed 0.72 m/s, 33.1 m/s, 56 m past the aim, rollout 577 m. No stand taxi tool run.
+## SPIT-FIX — THE SPITFIRE'S WING, PROP SHAFT AND MAINS (A0 helper, 2026-12-01)
+The user, 1 Dec, building a Spitfire (Merlin 66): "I need to get the wing further fore, but a limit does not let me ...
+it tips over because the engine is so heavy. The [propeller] is not straight from the engine shaft here, probably a
+gearbox ... When I move the wheels only ... the CG updates bizarrely sometimes, jumping a meter forward". GATE SPITFIX
+(`tools/_spitfix_check.js`, core, ~1 min) holds all three.
+- THE MAINS' FLOOR WAS THE REAL LIMIT. clampSpec held `gear.x` to 0.50 m ahead of the firewall. The user's mains, drawn
+  1.02 m ahead (CG -0.71: the 744 kg Merlin), flew at -0.50: 0.21 m BEHIND the CG, the plaque's nose-over ("the mains
+  -7.8 deg"), and no wheel row could move the flown wheels. The garage draws the physics through the wheels' calibration
+  (the drawn mains on the frame's axles, app.js), so every step a wheel row took past the floor slid the drawn CG marker
+  by that step: s1AxZ 0.43 alone moved it 0.43 m - the "meter" with the leg. Measured on the card: the CG did not move at
+  all for s1AxZ 0 / 0.2 / 0.43 or s1Z +0.43 (all past the floor). The floor is now the FIREWALL-REACH
+  (GEN_WING_ENVELOPE.xLE[0], -2.5 m); an axle ahead of every frame hangs its forward leg on the nose engine's mount
+  (61_gen_frame aheadOfAll, as it always could). WHEELS: the axles stand where drawn; 0.43 m of wheel moves the CG cm.
+- THE WING'S FLOOR: GEN_WING_ENVELOPE.xLE / big.xLE / placeDx -1.20 -> -2.50 (the named FIREWALL-REACH), the editor's
+  wgDx row to 3.0 m forward; GATE JOIN's station-cut probe moved past it (-2.65). The card's wing did NOT need to move:
+  wgDx 1.5 (LE 1.44 ahead) drops its margin 0.154 -> 0.065.
+- THE PROP SHAFT (`engShaftDy`, engine page "thrust line & mounting", -0.4..0.4 m, + up; the single nose mount's):
+  the join writes engines[0].shaftDy (absent at 0); clampSpec keeps it on the first nose entry only; engAt[0].shaftDy;
+  the frame's flange pair (ENG L/R: the thrust nodes, the blades' mass) stands on y + shaftDy, the engine's own mass
+  (CGE) stays on the crank; 62_gen_aero's wash line, 64 propClear and the thrust aid (without the editor's measure) read
+  the hub. Drawn: the cone and the blades ride it (_cage_eng ng/pg), _eng_mesh draws the reduction case, the shaft and
+  the flange on it (SO) with the crank's base ring and a web (piston families; an electric's or turbine's flange stays).
+  NOT done: the cowl's nose still centres on the crank axis (shape it with the cowl rows).
+- THE CARD (D:/Dev/flydiy-notes/inbox/spitfire_wip_A0_2026-12-01.json; the user's test copy, never committed): Merlin
+  upright (eng_inlineAim 1), engShaftDy 0.15 (an estimate of the Merlin's reduction offset), engY -0.025 (the hub where
+  it was), s1AxZ 0.6: the design check passes (stance 16.8 deg, margin 0.154); cooling still fails (left). flightq_fly
+  on the default field: it does NOT take off - the tail lifts at ~20 m/s, it swings, and it noses over (pitch -70) with
+  full up elevator at ~9 s; the user's own card (inverted, mains now flown where drawn) ground-loops onto a wingtip.
+  The airframe weighs 1 836 kg against a real Mk IX's ~3 400 with the full 1 283 kW: the next chantier is the
+  take-off roll's directional control at that power (ground power ramp, the tailwheel), not the stance.
+- The Merlin's heads (out of scope, noted): preset 'Rolls-Royce Merlin 66' (vee 60, 12 x 137 x 152 mm, liquid, geared);
+  the heads are dressed by the generic per-bore rocker covers (rockerW 0.95 b, rockerH 0.66 b, finR 1.34 b) - the real
+  Merlin's bank wears one slim continuous cam cover, so the drawn tops read bulkier.

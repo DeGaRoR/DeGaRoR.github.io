@@ -711,7 +711,7 @@ function genShakedown(def, opts) {
     // drag are a bare truss's, so the two rows do not look mis-measured
     out.covering = S.fuselage.covering || 'skin';
     // the lowest disc is the one that strikes (2026-09-04): a nose mount is engY
-    out.propClear = ((S.engAt ? Math.min(...S.engAt.map(e => e.y)) : S.engY)
+    out.propClear = ((S.engAt ? Math.min(...S.engAt.map(e => e.y + (+e.shaftDy || 0))) : S.engY)   // (SPIT-SHAFT: the hub's)
                      - S.propR) - ground;
     out.engMount = S.engAt ? S.engAt[0].mount : 'nose';
     // G2790 ENGINE-CONFIGS: THE REAR DISC BETWEEN THE BOOMS. A push-pull's
