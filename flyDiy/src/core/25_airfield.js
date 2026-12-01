@@ -272,6 +272,43 @@ function runwayLightPoints(a, aerodromes, paved) {
 }
 
 
+// ---- THE APPROACH AIDS' PLACES (WS-138 step 3: PAPI, APAPI, VASI on every field that has one) ----------------------------
+// ICAO Annex 14 5.3.5: on the LEFT of the landing direction, square to the runway; a PAPI's four units 9 m apart (an
+// APAPI's two 6 m), the unit NEAREST the runway 15 m from its edge (a narrow strip: never inside wid/2 + 10 m); along, the
+// distance that puts the eye on the slope 15 m over the threshold (TCH: d = 15 / tan gs), held inside the strip's first
+// third and 60 m from the threshold. The SETTINGS: a PAPI's nearest unit gs + 0.5 deg, then + 0.17, - 0.17, - 0.5 (the
+// standard 3 deg: 3 deg 30', 3 deg 10', 2 deg 50', 2 deg 30' - two red nearest the runway and two white on the slope); an
+// APAPI gs +- 0.25 deg; a VASI (two bars of two, G434's): the downwind bar at the PAPI's place set gs - 0.25 deg, the
+// upwind bar 210 m on set gs + 0.25 deg (red over white on the slope). A unit shows WHITE above its setting, RED below,
+// seen from inside +-10 deg (gone by 35) of its axis, the approach's - the colour is the EYE's angle, in the glow's shader.
+// end e (0 | 1): the threshold at that end, landed over toward the other (`papi[e]`; e = 1 serves pattern approach k = 0)
+// -> [{ x, z, y?, set (rad), ax: [x, z] (toward the approach), kind, end, unit }]
+const RWY_AIDS = { tch: 15, inner: 15, innerMin: 10, step: 9, stepA: 6, stepV: 4, vasiGap: 210, minIn: 60, spread: [0.5, 0.17], spreadA: 0.25, spreadV: 0.25 };
+function approachAidPlaces(a, e, kind, gsDeg) {
+  const A = RWY_AIDS, out = [];
+  if (!kind || kind === 'none') return out;
+  const k = kind === true ? 'papi' : kind;
+  const ca = CORE_MATH.cos(a.hdg), sa = CORE_MATH.sin(a.hdg), sg = e === 1 ? -1 : 1;   // landing direction: end 0 lands along +hdg
+  const ux = sg * ca, uz = sg * sa, lx = uz, lz = -ux;                                  // pattern_vis's left of the landing direction
+  const tx = a.x - ux * a.len / 2, tz = a.z - uz * a.len / 2;                           // the threshold landed over
+  const gs = Math.max(0.5, +gsDeg || 3) * Math.PI / 180;
+  const d = Math.max(A.minIn, Math.min(a.len / 3, A.tch / Math.tan(gs)));
+  const w0 = Math.max(a.wid / 2 + A.innerMin, a.wid / 2 + A.inner);
+  const put = (dd, w, set, unit) => out.push({ x: tx + ux * dd + lx * w, z: tz + uz * dd + lz * w, set, ax: [-ux, -uz], kind: k, end: e, unit });
+  const D = Math.PI / 180;
+  if (k === 'vasi') {
+    for (let i = 0; i < 2; i++) put(d, w0 + i * A.stepV, gs - A.spreadV * D, i);
+    for (let i = 0; i < 2; i++) put(Math.min(a.len - A.minIn, d + A.vasiGap), w0 + i * A.stepV, gs + A.spreadV * D, 2 + i);
+  } else if (k === 'apapi') {
+    put(d, w0, gs + A.spreadA * D, 0); put(d, w0 + A.stepA, gs - A.spreadA * D, 1);
+  } else {
+    const s = [A.spread[0], A.spread[1], -A.spread[1], -A.spread[0]];
+    for (let i = 0; i < 4; i++) put(d, w0 + i * A.step, gs + s[i] * D, i);
+  }
+  return out;
+}
+
+
 // ---- THE RUNWAY MODEL (P1.A, PILOT-ROADMAP-2026-09-14.md) ------------------
 // What the pilot reads a runway FROM, with the world around it: the strip's
 // profile off the terrain, and for each of its two landing directions the

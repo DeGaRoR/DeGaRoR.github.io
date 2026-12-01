@@ -119,6 +119,67 @@ console.log('GATE RWYKIT - the runway kit (WS-138)');
   ok(inside, 'BUDGET a near pool\'s sphere bounds its SHOWN socks (it is culled as they are)', 'r ' + sp.radius.toFixed(0) + ' m');
 }
 
+// ---- AIDS --------------------------------------------------------------------------------------------------------------------
+{
+  const RW = rd(path.join(ROOT, 'src', 'viewer', 'render_world.js'));
+  // the shader's lobe, transcribed (held to its text below): the eye's elevation over the lens -> white above the setting
+  const band = +(/const RWY_AID_BAND = ([0-9.]+);/.exec(RW) || [])[1];
+  ok(band > 0 && band < 0.002 && /float rwEl = atan\(rwE\.y, max\(length\(rwE\.xz\), 1e-3\)\);/.test(RW) && /float rwK = smoothstep\(rwyAid\.x - \$\{RWY_AID_BAND\.toFixed\(5\)\}, rwyAid\.x \+ \$\{RWY_AID_BAND\.toFixed\(5\)\}, rwEl\);/.test(RW)
+    && /vColor = mix\(vec3\(dot\(vColor, vec3\(0\.2126, 0\.7152, 0\.0722\)\) \* \$\{\(0\.15 \/ 0\.2126\)\.toFixed\(5\)\}, 0\.0, 0\.0\), vColor, rwK\);/.test(RW),
+    'AIDS the lens\'s colour is the EYE\'s angle in the glow\'s vertex shader (white above its setting, red below, ' + (band / D * 60).toFixed(1) + '\' between)');
+  const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const whiteK = (u, eye) => smooth(u.set - band, u.set + band, Math.atan2(eye[1] - u.y, Math.hypot(eye[0] - u.x, eye[2] - u.z)));
+  // the shroud (the threshold's, one way): full within 10 deg of the axis, gone by 35; full to 7 deg up, gone by 14
+  const shroud = (u, eye) => { const ex = eye[0] - u.x, ez = eye[2] - u.z, ey = eye[1] - u.y, L = Math.hypot(ex, ez) || 1, c = (ex * u.ax[0] + ez * u.ax[1]) / L;
+    return smooth(Math.cos(35 * D), Math.cos(10 * D), c) * (1 - smooth(Math.sin(7 * D), Math.sin(14 * D), ey / Math.hypot(ex, ey, ez))); };
+  ok(/const RWY_CONE = \[10, 35, 7, 14\];/.test(RW), 'AIDS the shroud is the threshold lights\' (10 / 35 deg about the approach, 7 / 14 deg up)');
+  // a strip at an odd heading, 3 deg
+  const a = { id: 'T', x: 1234, z: -567, hdg: 0.7, len: 1200, wid: 30, elev: 0 };
+  const P = approachAidPlaces(a, 0, true, 3), A2 = approachAidPlaces(a, 1, 'apapi', 3), V = approachAidPlaces(a, 0, 'vasi', 3);
+  const ux = Math.cos(a.hdg), uz = Math.sin(a.hdg), tx = a.x - ux * a.len / 2, tz = a.z - uz * a.len / 2;
+  const sAlong = u => (u.x - tx) * ux + (u.z - tz) * uz, wLeft = u => (u.x - a.x) * uz - (u.z - a.z) * ux;
+  ok(P.length === 4 && P.every(u => Math.abs(sAlong(u) - 15 / Math.tan(3 * D)) < 1e-6) && Math.abs(wLeft(P[0]) - (a.wid / 2 + 15)) < 1e-6 && Math.abs(wLeft(P[3]) - wLeft(P[0]) - 27) < 1e-6,
+    'AIDS a PAPI: four units on the left, the nearest 15 m from the edge, 9 m apart, ' + (15 / Math.tan(3 * D)).toFixed(0) + ' m in (15 m over the threshold on the slope)');
+  ok(P.map(u => +(u.set / D).toFixed(2)).join() === '3.5,3.17,2.83,2.5', 'AIDS its settings 3.5 / 3.17 / 2.83 / 2.5 deg, the highest nearest the runway', P.map(u => (u.set / D).toFixed(2)).join(' '));
+  for (const u of P.concat(A2, V)) u.y = 0.62;
+  const eyeAt = (U, d, deg, off) => { const u = U[0], ex = -u.ax[0], ez = -u.ax[1]; return [u.x - ex * d + ez * (off || 0), 0.62 + d * Math.tan(deg * D), u.z - ez * d - ex * (off || 0)]; };   // d metres out along the approach from the units
+  const reading = (U, eye) => U.map(u => whiteK(u, eye) > 0.5 ? 'W' : 'R').join('');
+  let bad = [];
+  for (const d of [500, 1000, 3000, 5000]) for (const off of [-100, 0, 100]) {
+    const want = [[1, 'RRRR'], [2.4, 'RRRR'], [2.7, 'RRRW'], [3.0, 'RRWW'], [3.3, 'RWWW'], [3.6, 'WWWW'], [5, 'WWWW']];
+    for (const [deg, w] of want) { const r = reading(P, eyeAt(P, d, deg, off)); if (r !== w) bad.push(d + ' m ' + deg + ' deg ' + off + ': ' + r + ' (' + w + ')'); }
+  }
+  ok(!bad.length, 'AIDS the PAPI by the eye: all red under 2.5 deg, all white over 3.5, two and two on the slope, 3/1 and 1/3 between - at 0.5 / 1 / 3 / 5 km, 100 m either side', bad.slice(0, 3).join('; '));
+  bad = [];
+  for (const d of [800, 3000]) for (const [deg, w] of [[2.5, 'RR'], [3.0, 'RW'], [3.5, 'WW']]) { const r = reading(A2, eyeAt(A2, d, deg)); if (r !== w) bad.push(d + ' ' + deg + ': ' + r); }
+  ok(!bad.length && A2.length === 2, 'AIDS an APAPI: one red and one white on the slope (red nearest the runway), both red low, both white high', bad.join('; '));
+  bad = [];
+  for (const [deg, w] of [[2.4, 'RRRR'], [3.0, 'WWRR'], [4.2, 'WWWW']]) { const r = reading(V, eyeAt(V, 1500, deg)); if (r !== w) bad.push(deg + ': ' + r); }
+  ok(!bad.length && V.length === 4, 'AIDS a VASI: the near bar white and the far bar red on the slope (red over white), both white high, both red low', bad.join('; '));
+  const u0 = P[0], sides = [eyeAt(P, 1000, 3), [u0.x + u0.ax[1] * 1000, 52, u0.z - u0.ax[0] * 1000], [u0.x - u0.ax[0] * 1000, 52, u0.z - u0.ax[1] * 1000], [u0.x + u0.ax[0] * 300, 300, u0.z + u0.ax[1] * 300]].map(e => shroud(u0, e));
+  ok(sides[0] === 1 && sides[1] === 0 && sides[2] === 0 && sides[3] === 0, 'AIDS seen on the approach, dark from abeam, from behind and from overhead', sides.map(v => v.toFixed(2)).join(' '));
+  // the size at 5 km: the glow's floor (rwMin = max(1.5, px / 360)) - a lens is never under 1.5 px
+  ok(/float rwMin = max\(1\.5, uRwyPx \/ 360\.0\);/.test(RW), 'AIDS a lens is never under 1.5 px - it reads at 5 km and beyond');
+  ok(/KSTAT\.U\.lvl\.value = lit \? Math\.max\(on \* 1\.2 \* k, RWY_AID\.day\) : 0;/.test(RW) && +(/day: ([0-9.]+), lensY/.exec(RW) || [])[1] > 0, 'AIDS lit day and night (a day level of their own), muted with the runway lights');
+  ok(/function rwyGlowCompile\(sh\)/.test(RW) && (RW.match(/onBeforeCompile = rwyGlowCompile/g) || []).length === 2 && !/m\.onBeforeCompile = sh => \{\n\s+sh\.uniforms\.uRwyL = RWY\.U\.lvl/.test(RW), 'AIDS the aids\' layer is a second material on the runway lights\' ONE glow program (one compile function, one cache key)');
+  // every Jolene field with a PAPI / VASI stands them (the record's), not only the departure's
+  const IN = require(path.join(T, 'island_node.js'));
+  const world = C.makeWorld(0, { island: C.ISLAND_GEN.makeIsland(IN.islandBoot('jolene')), premises: rd(path.join(T, 'fixtures', 'island_jolene.json')) });
+  let fields = 0, units = 0, miss = [];
+  for (const f of world.aerodromes) { if (f.kind === 'water' || !Array.isArray(f.papi)) continue; const K = typeof runwayKitOf === 'function' ? runwayKitOf(f) : { papi: f.papi };
+    for (const e of [0, 1]) { if (!K.papi[e]) continue; const U = approachAidPlaces(f, e, K.papi[e], 3); if (!U.length) miss.push(f.id + ':' + e); units += U.length; }
+    if (K.papi.some(v => v)) fields++; }
+  ok(fields >= 5 && !miss.length, 'AIDS Jolene: ' + fields + ' fields stand ' + units + ' aid units (HOME\'s VASI, w2 / w3 / w4 / w5\'s PAPI)', miss.join(' '));
+  // WS-144 (the user 1 Dec: "the papi/vasi lights do not disappear when unselected") - the kit's version of GATE PAPIOFF's
+  // rows: an end switched to none stands no unit (no housing, no lens - nothing in any pool, day or night); a strip whose
+  // aids changed is stood again and the island's kit merged again at the repaint's end (the next frame); back when switched on
+  ok(approachAidPlaces(a, 0, false, 3).length === 0 && approachAidPlaces(a, 0, 'none', 3).length === 0 && approachAidPlaces(a, 0, true, 3).length === 4,
+    'AIDS (WS-144) an end switched to none stands nothing - no housing, no lens; switched on, four units again');
+  ok((RW.match(/kitStaticBuild\(\); kitAidsBuild\(\);[^\n]*\/\/ \(WS-144/g) || []).length === 2 && /function standKit\(a\)[\s\S]*?kitStaticSet\(a\.id, P\); kitAidsSet\(a\.id, lobes\);/.test(RW) && /if \(o\.kitStrip\) \{ kitStaticSet\(o\.kitStrip, null\); kitAidsSet\(o\.kitStrip, null\);/.test(RW),
+    'AIDS (WS-144) a strip taken down takes its housings and lenses out of the pools; the repaint (incremental or full) merges the island\'s kit again at its end - the next frame, by day (the static kit) and by night (the lenses)');
+  ok(/stood\.push\(standKit\(a\)\);/.test(RW) && !/papiUpdate/.test(rd(path.join(ROOT, 'src', 'viewer', 'pattern_vis.js'))), 'AIDS every strip stands its kit; the pattern overlay carries no PAPI any more');
+}
+
 console.log('  ' + nOk + ' ok, ' + fails + ' failed');
 console.log('GATE RWYKIT: ' + (fails ? 'FAIL (' + fails + ' of ' + (nOk + fails) + ')' : 'PASS'));   // (the runner reads the PASS line bare)
 process.exit(fails ? 1 : 0);

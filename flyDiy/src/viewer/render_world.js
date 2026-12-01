@@ -185,6 +185,14 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   function kitSockFlush() { if (sockKit) for (const q of [sockKit.mastNear, sockKit.mastFar, sockKit.fabNear, sockKit.fabFar]) q.flush(); }
   // near or far: the sock's sphere (its mast and its fabric at full reach) against the far map's box (see step 1's note)
   const _kd = [0, 0, 0];
+  // the far map's box as a cylinder of radius half x sqrt 2 about the light's axis (a superset at any roll), 20..1500 m along it
+  function sunMapReach(cx, cy, cz, r, half) {
+    const tg = sun.target.position, sp = sun.position;
+    let lx = tg.x - sp.x, ly = tg.y - sp.y, lz = tg.z - sp.z; const ll = Math.hypot(lx, ly, lz) || 1; lx /= ll; ly /= ll; lz /= ll;
+    const dx = cx - sp.x, dy = cy - sp.y, dz = cz - sp.z, along = dx * lx + dy * ly + dz * lz;
+    if (along < sun.shadow.camera.near - r || along > sun.shadow.camera.far + r) return false;
+    return Math.hypot(dx - along * lx, dy - along * ly, dz - along * lz) <= half * Math.SQRT2 + r;
+  }
   function kitSockNear(rec, half, mapOn) {
     if (!KSOCK.on) return true;
     if (!mapOn) return false;
@@ -213,6 +221,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     for (const s of socks) { const far = !kitSockNear(s, KSOCK.half || 540, mapOn); kitSockSet(s, far); if (far) nf++; }
     KSOCK.far = nf; KSOCK.near = socks.length - nf;
     kitSockFlush();
+    kitStaticFrame(KSOCK.half || 540, mapOn);   // (WS-138 step 3: the static pieces' and the aids' turn)
   }
   // W13 + WS-138: a windsock in its wind - the heading swings to it (rwy_kit sockStep), the fabric takes the shape the wind
   // gives (sockShape, written by the fabric pools' writer) - only when something moved: the heading, the wind, or the clock
@@ -303,6 +312,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   };
   // the shroud (G1545): full within RWY_CONE[0] deg of the lobe's axis, gone at [1]; full up to [2] deg of elevation, gone at [3]
   const RWY_CONE = [10, 35, 7, 14];
+  const RWY_AID_BAND = 0.0009;   // WS-138: an approach aid's white / red transition (rad, ~3 arcmin - a real PAPI's)
   const rwyF = (f, a) => f(a * Math.PI / 180).toFixed(5);
   // the profiles, bottom to top along the outside: bands of [r, y] (m), smooth inside a band, a crease between bands;
   // part 0 the painted iron, 1 the glass (uv.x 0.25 / 0.75 on the roughness / metalness map)
@@ -370,6 +380,11 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // axis (x, z: toward where the light is seen from) and 1 for a two-way (edge) fitting.
   const RWY_GLOW_VS = `
     vec3 rwE = cameraPosition - (modelMatrix * vec4(transformed, 1.0)).xyz;
+    if (rwyAid.y > 0.5) {   // WS-138: an approach aid's lens (PAPI / APAPI / VASI): WHITE above its setting, RED below - the EYE's angle
+      float rwEl = atan(rwE.y, max(length(rwE.xz), 1e-3));
+      float rwK = smoothstep(rwyAid.x - ${RWY_AID_BAND.toFixed(5)}, rwyAid.x + ${RWY_AID_BAND.toFixed(5)}, rwEl);
+      vColor = mix(vec3(dot(vColor, vec3(0.2126, 0.7152, 0.0722)) * ${(0.15 / 0.2126).toFixed(5)}, 0.0, 0.0), vColor, rwK);
+    }
     vec2 rwA = normalize((modelMatrix * vec4(rwyAx.x, 0.0, rwyAx.y, 0.0)).xz);
     float rwC = dot(rwE.xz, rwA) / max(length(rwE.xz), 1e-3);
     if (rwyAx.z > 0.5) rwC = abs(rwC);                          // an edge fitting: open both ways along the strip
@@ -401,19 +416,31 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     #if defined( TONE_MAPPING )
     gl_FragColor.rgb = toneMapping( gl_FragColor.rgb );
     #endif`;
-  function rwyGlowMat() {
+  // (WS-138: the uniforms are the MATERIAL's (userData.rwyU) - the approach aids' layer, drawn day and night at a level of its
+  //  own, is a second material on the SAME program: one onBeforeCompile, one cache key)
+  function rwyGlowCompile(sh) {
+    const U = this.userData.rwyU;
+    sh.uniforms.uRwyL = U.lvl; sh.uniforms.uRwyPx = U.px; sh.uniforms.uRwyP = U.pre;
+    sh.vertexShader = sh.vertexShader.replace('void main() {', 'uniform float uRwyL, uRwyPx;\nattribute vec3 rwyAx;\nattribute vec2 rwyAid;\nvarying vec3 vRwy;\nvoid main() {')
+      .replace('gl_PointSize = size;', RWY_GLOW_VS);
+    sh.fragmentShader = sh.fragmentShader.replace('void main() {', 'uniform float uRwyP;\nvarying vec3 vRwy;\nvoid main() {')
+      .replace('outgoingLight = diffuseColor.rgb;', RWY_GLOW_FS)
+      .replace('#include <tonemapping_fragment>', RWY_GLOW_AP);
+  }
+  function rwyGlowMat(U) {
+    if (U && U !== RWY.U) {
+      if (U.mat) return U.mat;
+      const ap = !!(THREE.ShaderChunk && /atmoAP/.test(THREE.ShaderChunk.fog_pars_fragment || ''));
+      const m = MATLIB.make(THREE, 'points', { size: 1, sizeAttenuation: false, vertexColors: true, transparent: true, depthWrite: false,
+        fog: ap, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendEquation: THREE.AddEquation }, 'pavement / runway lights / approach aids');
+      m.userData.rwyU = U; m.onBeforeCompile = rwyGlowCompile;
+      return (U.mat = m);
+    }
     if (RWY.glow) return RWY.glow;
     const ap = !!(THREE.ShaderChunk && /atmoAP/.test(THREE.ShaderChunk.fog_pars_fragment || ''));   // the atmosphere's splice is in
     const m = MATLIB.make(THREE, 'points', { size: 1, sizeAttenuation: false, vertexColors: true, transparent: true, depthWrite: false,
       fog: ap, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendEquation: THREE.AddEquation }, 'pavement / runway lights / glow points');
-    m.onBeforeCompile = sh => {
-      sh.uniforms.uRwyL = RWY.U.lvl; sh.uniforms.uRwyPx = RWY.U.px; sh.uniforms.uRwyP = RWY.U.pre;
-      sh.vertexShader = sh.vertexShader.replace('void main() {', 'uniform float uRwyL, uRwyPx;\nattribute vec3 rwyAx;\nvarying vec3 vRwy;\nvoid main() {')
-        .replace('gl_PointSize = size;', RWY_GLOW_VS);
-      sh.fragmentShader = sh.fragmentShader.replace('void main() {', 'uniform float uRwyP;\nvarying vec3 vRwy;\nvoid main() {')
-        .replace('outgoingLight = diffuseColor.rgb;', RWY_GLOW_FS)
-        .replace('#include <tonemapping_fragment>', RWY_GLOW_AP);
-    };
+    m.userData.rwyU = RWY.U; m.onBeforeCompile = rwyGlowCompile;
     return (RWY.glow = m);
   }
   // the bound target's height, read as the layer draws (the scene's target is the resolve's: the canvas x its supersample
@@ -422,7 +449,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   function rwyGlowBefore(r) {
     const t = r.getRenderTarget ? r.getRenderTarget() : null;
     const h = t ? t.height : (r.getDrawingBufferSize && rwyV2 ? r.getDrawingBufferSize(rwyV2).y : 1080);
-    if (RWY.U.px.value !== h * 0.5) { RWY.U.px.value = h * 0.5; RWY.glow.uniformsNeedUpdate = true; }
+    if (RWY.U.px.value !== h * 0.5) { RWY.U.px.value = h * 0.5; if (RWY.glow) RWY.glow.uniformsNeedUpdate = true; if (KSTAT.U.mat) KSTAT.U.mat.uniformsNeedUpdate = true; }
   }
   // one strip's lights: the edge rows and the threshold rows, elevated and flush, as ONE instanced fixture mesh and ONE
   // points layer (the two draws a strip the two colour meshes were); `keep` is the strip's own record of what it stood
@@ -457,6 +484,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     gg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     gg.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
     gg.setAttribute('rwyAx', new THREE.Float32BufferAttribute(ax, 3));
+    gg.setAttribute('rwyAid', new THREE.Float32BufferAttribute(new Float32Array(pos.length / 3 * 2), 2));   // (WS-138: a plain light - no aid; never left to a stale generic attribute)
     if (gg.computeBoundingSphere) gg.computeBoundingSphere();
     const glow = new THREE.Points(gg, rwyGlowMat());
     glow.onBeforeRender = rwyGlowBefore; glow.renderOrder = 4; glow.visible = !!RWY.shown;
@@ -464,6 +492,112 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     scene.add(keep(glow)); RWY.glows.push(glow);
   }
   let fillUpdate = () => {};          // W13 woodland fill streamer (set in the tree block)
+  // ---- THE RUNWAY KIT: THE STATIC PIECES AND THE APPROACH AIDS (WS-138 steps 3-4; rwy_kit.js, 25_airfield.js) ----------------
+  // THE STATIC PIECES (the aids' housings, the cones, the tyres, the snow poles, the boards, the signs, the approach bars, the
+  // beacon's mast) of every strip are built as arrays (rwy_kit kitPieces) and MERGED into TWO meshes for the island: the
+  // strips whose kit can reach the sun's map (cast) and the rest (no shadow) - each an InstancedMesh of ONE instance wearing
+  // the runway lights' own fixture material (vertex colours x the painted / glass surface map: the fixtures' program, no
+  // new one). The merge is redone only when a strip is stood or taken away, or a strip crosses the sun map's reach.
+  // THE APPROACH AIDS' LIGHTS (PAPI, APAPI, VASI - the record's `papi` at each end, on EVERY field that has one) are lobes of
+  // the runway lights' glow program in ONE island-wide points layer of their own, drawn day and night (a PAPI is a day aid:
+  // its own level, RWY_AID.day): each lens WHITE when the eye is above its setting, RED below - the eye's angle, in the
+  // vertex shader (RWY_GLOW_VS rwyAid) - shrouded like the threshold's (one way, its approach).
+  const RWY_AID = { cd: 2500, day: 0.3, lensY: 0.62, band: 0.0009, red: 0.15 };   // cd: the glow's sqrt(cd) / 3 law; day: the layer's level by day; band: the white/red transition (rad, ~3 arcmin); red: the red's share of the white's luminance
+  const KSTAT = { parts: new Map(), near: new Set(), dirty: true, meshN: null, meshF: null, aids: new Map(), aidsDirty: true, aidsPts: null,
+    U: { lvl: { value: 0 }, px: RWY.U.px, pre: RWY.U.pre }, gs: new Map(), stats: { rebuilds: 0, aidRebuilds: 0, flips: 0 } };
+  const kitStaticSet = (id, P) => { if (P && P.pos.length) KSTAT.parts.set(id, P); else KSTAT.parts.delete(id); KSTAT.near.delete(id); KSTAT.dirty = true; };
+  const kitAidsSet = (id, L) => { if (L && L.length) KSTAT.aids.set(id, L); else KSTAT.aids.delete(id); KSTAT.aidsDirty = true; };
+  function kitMergeMesh(ids, cast) {
+    let nv = 0, ni = 0;
+    for (const id of ids) { const P = KSTAT.parts.get(id); nv += P.pos.length / 3; ni += P.idx.length; }
+    if (!nv || !THREE.BufferAttribute) return null;
+    const pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), col = new Float32Array(nv * 3), uv = new Float32Array(nv * 2), idx = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni);
+    let v = 0, k = 0;
+    for (const id of ids) { const P = KSTAT.parts.get(id);
+      pos.set(P.pos, v * 3); nor.set(P.nor, v * 3); col.set(P.col, v * 3); uv.set(P.uv, v * 2);
+      for (let i = 0; i < P.idx.length; i++) idx[k++] = P.idx[i] + v;
+      v += P.pos.length / 3; }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+    g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    g.setIndex(new THREE.BufferAttribute(idx, 1)); if (g.computeBoundingSphere) g.computeBoundingSphere();
+    const im = new THREE.InstancedMesh(g, rwyFixtureMat(), 1);
+    im.setMatrixAt(0, new THREE.Matrix4()); if (im.setColorAt) im.setColorAt(0, new THREE.Color(1, 1, 1));
+    im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true;
+    if (im.computeBoundingSphere) im.computeBoundingSphere();
+    im.castShadow = cast; im.receiveShadow = false; im.name = 'kit:static' + (cast ? ' (near)' : ''); im.userData.kitStatic = true;
+    return im;
+  }
+  function kitStaticBuild() {
+    if (!KSTAT.dirty) return;
+    for (const m of [KSTAT.meshN, KSTAT.meshF]) if (m) { scene.remove(m); m.geometry.dispose(); if (m.dispose) m.dispose(); }
+    const ids = [...KSTAT.parts.keys()].sort();
+    KSTAT.meshN = kitMergeMesh(ids.filter(id => KSTAT.near.has(id)), true);
+    KSTAT.meshF = kitMergeMesh(ids.filter(id => !KSTAT.near.has(id)), false);
+    for (const m of [KSTAT.meshN, KSTAT.meshF]) if (m) scene.add(m);
+    KSTAT.dirty = false; KSTAT.stats.rebuilds++;
+  }
+  // which strips' kits can reach the sun's map (the socks' test, on each strip's kit sphere) - with the socks, every third frame
+  function kitStaticFrame(half, mapOn) {
+    for (const [id, P] of KSTAT.parts) {
+      const near = KSOCK.on && mapOn && sunMapReach(P.c[0], P.c[1], P.c[2], P.r + KSOCK.margin, half);
+      if (near !== KSTAT.near.has(id)) { if (near) KSTAT.near.add(id); else KSTAT.near.delete(id); KSTAT.dirty = true; KSTAT.stats.flips++; }
+    }
+    kitStaticBuild(); kitAidsBuild();
+  }
+  // the aids' layer: one points geometry for the island (position, colour = the white's light, rwyAx = the approach's axis,
+  // one way; rwyAid = the lens's setting and 1)
+  function kitAidsBuild() {
+    if (!KSTAT.aidsDirty) return;
+    const pos = [], col = [], ax = [], aid = [];
+    for (const id of [...KSTAT.aids.keys()].sort()) for (const L of KSTAT.aids.get(id)) { pos.push(L.x, L.y, L.z); col.push(L.c[0], L.c[1], L.c[2]); ax.push(L.ax[0], L.ax[1], 0); aid.push(L.set, 1); }
+    if (KSTAT.aidsPts) { scene.remove(KSTAT.aidsPts); KSTAT.aidsPts.geometry.dispose(); KSTAT.aidsPts = null; }
+    if (pos.length && THREE.Float32BufferAttribute) {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+      g.setAttribute('rwyAx', new THREE.Float32BufferAttribute(ax, 3)); g.setAttribute('rwyAid', new THREE.Float32BufferAttribute(aid, 2));
+      if (g.computeBoundingSphere) g.computeBoundingSphere();
+      const p = new THREE.Points(g, rwyGlowMat(KSTAT.U));
+      p.onBeforeRender = rwyGlowBefore; p.renderOrder = 4; p.visible = KSTAT.U.lvl.value > 0; p.name = 'kit:approach aids'; p.userData.rwyAids = true;
+      scene.add(p); KSTAT.aidsPts = p;
+    }
+    KSTAT.aidsDirty = false; KSTAT.stats.aidRebuilds++;
+  }
+  // an end's slope (deg): the record's kit.papiGs[e], else the runway model's approach over that end (the slope the obstacles
+  // ask, x 1.05 - the pilot's own margin) floored at 3 deg, capped at 6 - fixed per runway end, not the aeroplane's
+  function aidGsOf(a, e) {
+    const K = typeof runwayKitOf === 'function' ? runwayKitOf(a) : null, said = K && K.papiGs ? +K.papiGs[e] : NaN;
+    if (said > 0) return said;
+    const key = a.id + '|' + a.x + '|' + a.z + '|' + a.len + '|' + a.hdg + '|' + e;
+    if (KSTAT.gs.has(key)) return KSTAT.gs.get(key);
+    let deg = 3;
+    try { const M = typeof siteRunwayModel === 'function' ? siteRunwayModel(a, world) : null, D = M && M.dir ? M.dir[1 - e] : null;
+      if (D && D.reqGs > 0) deg = Math.max(3, Math.atan(1.05 * D.reqGs) * 180 / Math.PI); } catch (err) {}
+    deg = Math.min(6, deg); KSTAT.gs.set(key, deg);
+    return deg;
+  }
+  const RWY_AID_C = (() => { const L = RWY_KIND.edge.light, l = 0.2126 * L[0] + 0.7152 * L[1] + 0.0722 * L[2] || 1, k = Math.sqrt(RWY_AID.cd) / 3 / l; return [L[0] * k, L[1] * k, L[2] * k]; })();
+  // one strip's kit stood: its aids (the housings into the static pieces, the lenses into the aids' layer) and (step 4) its
+  // class's pieces; -> a record for the strip's stood list ({ kitStrip: id }: unstandStrip takes the strip's parts away)
+  function standKit(a) {
+    const K = typeof runwayKitOf === 'function' ? runwayKitOf(a) : { papi: Array.isArray(a.papi) ? a.papi : [false, false] };
+    const P = { pos: [], nor: [], col: [], uv: [], idx: [] }, lobes = [];
+    for (const e of [0, 1]) {
+      const kind = K.papi[e]; if (!kind || kind === 'none') continue;
+      for (const u of approachAidPlaces(a, e, kind, aidGsOf(a, e))) {
+        const y = world.terrainH(u.x, u.z), yaw = Math.atan2(u.ax[0], u.ax[1]);
+        KIT.PIECE.aid(P, [u.x, y, u.z, yaw], u.kind === 'vasi' ? 1.6 : 1.2);
+        lobes.push({ x: u.x + u.ax[0] * 0.5, y: y + RWY_AID.lensY, z: u.z + u.ax[1] * 0.5, c: RWY_AID_C, ax: u.ax, set: u.set });
+      }
+    }
+    if (typeof standKitPieces === 'function') standKitPieces(a, K, P, lobes);   // (step 4: the class's pieces)
+    if (P.pos.length) { let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity;
+      for (let i = 0; i < P.pos.length; i += 3) { x0 = Math.min(x0, P.pos[i]); x1 = Math.max(x1, P.pos[i]); y0 = Math.min(y0, P.pos[i + 1]); y1 = Math.max(y1, P.pos[i + 1]); z0 = Math.min(z0, P.pos[i + 2]); z1 = Math.max(z1, P.pos[i + 2]); }
+      P.c = [(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2]; P.r = Math.hypot(x1 - x0, y1 - y0, z1 - z0) / 2; }
+    KIT.linearColours(P);
+    kitStaticSet(a.id, P); kitAidsSet(a.id, lobes);
+    return { kitStrip: a.id };
+  }
   const lakeQuads = [];   // the drawn lake surfaces (box + y): waterDrawY reads them
   let seaPlaneY = 0;      // the drawn sea plane's y: 0, the level the floats ride, on every tier (G1563, REVIEW B25)
   // SHED-FLOOR (A0 8 Nov, at the works' door: "tall grass growing on the shed's floor"): the player's sheds stand on the
@@ -1756,6 +1890,10 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // when the state turns)
     const show = RWY.U.lvl.value > 0;
     if (RWY.shown !== show) { RWY.shown = show; for (const g of RWY.glows) g.visible = show; }
+    // WS-138: the approach aids - a PAPI is a day aid too: the night's law, never under its day level (RWY_AID.day); muted with
+    // the runway lights
+    KSTAT.U.lvl.value = lit ? Math.max(on * 1.2 * k, RWY_AID.day) : 0; KSTAT.U.pre.value = RWY.U.pre.value;
+    if (KSTAT.aidsPts) KSTAT.aidsPts.visible = KSTAT.U.lvl.value > 0;
   }
   function applyWorldLights() {
     if (!worldSwitch) return;
@@ -8466,6 +8604,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         scene.add(keep(m));
       }
       standRunwayLights(a, keep);                       // G443: the edge and threshold lenses, stood with the strip
+      stood.push(standKit(a));                          // WS-138: the strip's kit - its approach aids (and step 4's class pieces)
       // windsock off the strip edge (G2300 STAGES: none where the strip's stage says `sock: false` - East Point before
       // the survey's first stage; the sandbox's strips never say it)
       if (a.sock === false) return;
@@ -8496,11 +8635,12 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // entire island here was one measured 7.2-second, uninterruptible task.
       yield 'strip ' + a.id;
     }
+    kitStaticBuild(); kitAidsBuild();   // (WS-138: the island's kit, merged once the strips stand)
     for (const id of Array.from(STRIPW.jobs.keys())) if (!STRIPW.late.has(id)) STRIPW.jobs.delete(id);   // (an answer nobody stood: a strip the loop skipped)
     // one strip taken away (a repaint's removal, one strip's): everything it stood, its windsock, its weather entry
     const unstandStrip = id => {
       const stood = stripStood.get(id); if (!stood) return;
-      for (const o of stood) { if (o.kitSockRec) { kitSockGone(o); continue; } scene.remove(o); if (o.userData && o.userData.rockBatches) for (const b of o.userData.rockBatches) b.dispose(); if (o.geometry && !o.isInstancedMesh) o.geometry.dispose(); if (o.userData && o.userData.pavMat && PAV) PAV.dispose(o.material, o.geometry); if (o.userData && o.userData.rwyLight) { const L = o.userData.rwyGlow ? RWY.glows : RWY.meshes, k = L.indexOf(o); if (k >= 0) L.splice(k, 1); } }
+      for (const o of stood) { if (o.kitStrip) { kitStaticSet(o.kitStrip, null); kitAidsSet(o.kitStrip, null); continue; } if (o.kitSockRec) { kitSockGone(o); continue; } scene.remove(o); if (o.userData && o.userData.rockBatches) for (const b of o.userData.rockBatches) b.dispose(); if (o.geometry && !o.isInstancedMesh) o.geometry.dispose(); if (o.userData && o.userData.pavMat && PAV) PAV.dispose(o.material, o.geometry); if (o.userData && o.userData.rwyLight) { const L = o.userData.rwyGlow ? RWY.glows : RWY.meshes, k = L.indexOf(o); if (k >= 0) L.splice(k, 1); } }
       stripStood.delete(id);
       for (let i = WXG.length - 1; i >= 0; i--) if (WXG[i].id === id) WXG.splice(i, 1);
     };
@@ -8564,6 +8704,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         for (const [id, stood] of stripStood) { const a = world.aerodromes.find(q => q.id === id); if (!a) continue;
           const rank = world.aerodromes.filter(b => b.len && b.kind !== 'meadow' && b.kind !== 'water' && (b.len < a.len || (b.len === a.len && String(b.id) < String(a.id)))).length;
           for (const o of stood) if (o.isMesh && o.name === 'pavement:' + id) o.renderOrder = 1.99 + Math.min(19, rank) * 0.0005; }
+        kitStaticBuild(); kitAidsBuild();   // (WS-144: the kit as the record says now, the next frame)
         STRIP_INC.last = { stood: ids.size, of: nowSig.size, ids: [...ids], at: Math.round(performance.now()) }; STRIP_INC.n++;
         return true;
       }
@@ -8573,11 +8714,12 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       for (const [id, stood] of stripStood) {
         const a0 = world.aerodromes.find(q => q.id === id);
         if (a0 && !a0.premises) continue;
-        for (const o of stood) { if (o.kitSockRec) { kitSockGone(o); continue; } scene.remove(o); if (o.userData && o.userData.rockBatches) for (const b of o.userData.rockBatches) b.dispose(); if (o.geometry && !o.isInstancedMesh) o.geometry.dispose(); if (o.userData && o.userData.pavMat && PAV) PAV.dispose(o.material, o.geometry); if (o.userData && o.userData.rwyLight) { const L = o.userData.rwyGlow ? RWY.glows : RWY.meshes, k = L.indexOf(o); if (k >= 0) L.splice(k, 1); } }
+        for (const o of stood) { if (o.kitStrip) { kitStaticSet(o.kitStrip, null); kitAidsSet(o.kitStrip, null); continue; } if (o.kitSockRec) { kitSockGone(o); continue; } scene.remove(o); if (o.userData && o.userData.rockBatches) for (const b of o.userData.rockBatches) b.dispose(); if (o.geometry && !o.isInstancedMesh) o.geometry.dispose(); if (o.userData && o.userData.pavMat && PAV) PAV.dispose(o.material, o.geometry); if (o.userData && o.userData.rwyLight) { const L = o.userData.rwyGlow ? RWY.glows : RWY.meshes, k = L.indexOf(o); if (k >= 0) L.splice(k, 1); } }
         stripStood.delete(id);
       }
       for (const a of world.aerodromes) if (a.premises && a.kind !== 'meadow' && a.kind !== 'water') standStrip(a);
       STRIP_INC.full++;
+      kitStaticBuild(); kitAidsBuild();   // (WS-144: the kit as the record says now, the next frame)
       if (!(stripIncOn() && box !== undefined) && !STRIPW.near && stripMergeOn()) mergeStrips();   // (WS-132: an edit's repaint leaves them unmerged - the next one stands one strip)
     };
     // (WS-132, 30 Nov 2026: NOT MERGED BY DEFAULT - the merge disposes each strip's own geometry, so the scenery editor's first
@@ -9395,7 +9537,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // asked for this so the WEATHER panel and the pilot's briefing can quote the real one.
     visM: () => VIS.visM, SUN, SUN_SKY, KEY_SKY, relight: () => { dayVer = -1; }, sun, hemi, minimap: miniCanvas, minimapBox, setWindVis,
     // WS-138: the runway kit (rwy_kit.js) - every sock (its strip, its pole, near or a far slot) and the pools' counts (GATE STRIPINC, the digest)
-    rwyKit: { socks: () => socks.map(s => ({ key: s.key, strip: s.stripId || null, pole: s.pole.slice(), foot: s.foot.slice(), far: !!s.far, yaw: s.st.yaw, V: s.st.V })),
+    rwyKit: { aids: () => { const o = []; for (const [id, L] of KSTAT.aids) for (const q of L) o.push(Object.assign({ strip: id }, q)); return o; },
+      kitStats: () => Object.assign({ parts: KSTAT.parts.size, near: [...KSTAT.near], meshN: !!KSTAT.meshN, meshF: !!KSTAT.meshF, aidsLevel: KSTAT.U.lvl.value, aidsShown: !!(KSTAT.aidsPts && KSTAT.aidsPts.visible) }, KSTAT.stats),
+      socks: () => socks.map(s => ({ key: s.key, strip: s.stripId || null, pole: s.pole.slice(), foot: s.foot.slice(), far: !!s.far, yaw: s.st.yaw, V: s.st.V })),
       stats: () => { const P = sockKit ? [sockKit.mastNear, sockKit.mastFar, sockKit.fabNear, sockKit.fabFar] : []; return Object.assign({}, KSOCK, { wind: KSOCK.wind.slice(), pools: P.map(q => Object.assign({ name: q.mesh.name, drawn: q.mesh.visible }, q.stats())) }); } }, get envMap() { return envMap; }, get skyDome() { return worldSky; }, exposureNow: () => LE.ex, waterDrawY, probe, rig: worldRig, ground: groundApi, envAlbedo, treeShadowed, scene, camera, far: FAR, cover: COVER, premises: premisesR, refreshGround, repaintStrips: (box) => repaintStrips(box), townGeoFinish: () => geoStep(0, true), get farLod() { return farLod; },   // (G2063: the far tier's cut and patch cache, for a rig)
     // THE ROLL-OUT SCREEN'S HANDLES (LOADING S3): the ring grown under the
     // overlay, and the payload's settle to wait on (a rejected settle = cones)

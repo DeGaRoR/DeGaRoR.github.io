@@ -328,6 +328,110 @@
     return [-s0, s0].map(s => [a.x + ca * s - Math.sin(a.hdg) * off, a.z + sa * s + Math.cos(a.hdg) * off]);
   }
 
+  // ---- STEP 4: THE STATIC KIT'S PIECES (WS-138) -----------------------------------------------------------------------------
+  // Every piece a strip stands that does not move - the cones, the tyres, the snow poles, the boards, the hold-position
+  // signs, the approach bars' posts and lamps, the beacon's mast - is built here as plain arrays (position, normal, colour,
+  // uv) and MERGED per strip into ONE geometry that the runway lights' own fixture material draws (render_world
+  // rwyFixtureMat: vertex colours x the painted / glass surface map on two texels, uv.x 0.25 / 0.75) through an
+  // InstancedMesh of one - the fixtures' own program, so the whole kit of a strip is one draw and no new program.
+  // A lathe of creased bands, each band its colour: [[r, y], ...] -> parts
+  function latheParts(bands, sides, out, M) {
+    for (const [col, pts, glass] of bands) {
+      const v0 = out.pos.length / 3, n = pts.length;
+      for (let i = 0; i < n; i++) {
+        const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)];
+        let nr = b[1] - a[1], ny = -(b[0] - a[0]); const l = Math.hypot(nr, ny) || 1; nr /= l; ny /= l;
+        for (let j = 0; j <= sides; j++) {
+          const t = (j / sides) * Math.PI * 2, c = Math.cos(t), s = Math.sin(t), [r, y] = pts[i];
+          pushV(out, M, r * c, y, -r * s, nr * c, ny, -nr * s, col, glass);
+        }
+      }
+      for (let i = 0; i < n - 1; i++) for (let j = 0; j < sides; j++) { const p = v0 + i * (sides + 1) + j, q = p + sides + 1; out.idx.push(p, p + 1, q + 1, p, q + 1, q); }
+    }
+    return out;
+  }
+  // a box (w x h x d about its centre) in one colour
+  function boxParts(w, h, d, col, out, M, glass) {
+    const F = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+    for (const n of F) {
+      const v0 = out.pos.length / 3, a = n[0] ? [0, 1, 0] : [1, 0, 0], b = [n[1] * a[2] - n[2] * a[1], n[2] * a[0] - n[0] * a[2], n[0] * a[1] - n[1] * a[0]];
+      for (const [s, t] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
+        const x = (n[0] + a[0] * s + b[0] * t) * w / 2, y = (n[1] + a[1] * s + b[1] * t) * h / 2, z = (n[2] + a[2] * s + b[2] * t) * d / 2;
+        pushV(out, M, x, y, z, n[0], n[1], n[2], col, glass);
+      }
+      out.idx.push(v0, v0 + 1, v0 + 2, v0, v0 + 2, v0 + 3);
+    }
+    return out;
+  }
+  // a torus (R about y's ring, r the tube) - a tyre stood on its tread, half sunk
+  function torusParts(R, r, seg, tseg, col, out, M) {
+    const v0 = out.pos.length / 3;
+    for (let i = 0; i <= seg; i++) for (let j = 0; j <= tseg; j++) {
+      const u = i / seg * Math.PI * 2, v = j / tseg * Math.PI * 2;
+      const cx = Math.cos(u) * R, cy = Math.sin(u) * R, nx = Math.cos(u) * Math.cos(v), ny = Math.sin(u) * Math.cos(v), nz = Math.sin(v);
+      pushV(out, M, cx + nx * r, cy + ny * r, nz * r, nx, ny, nz, col);
+    }
+    for (let i = 0; i < seg; i++) for (let j = 0; j < tseg; j++) { const a = v0 + i * (tseg + 1) + j, b = a + tseg + 1; out.idx.push(a, b, a + 1, b, b + 1, a + 1); }
+    return out;
+  }
+  // one vertex through the piece's placement M = [x, y, z, yaw] (a turn about y, then the place)
+  function pushV(out, M, x, y, z, nx, ny, nz, col, glass) {
+    const c = M ? Math.cos(M[3] || 0) : 1, s = M ? Math.sin(M[3] || 0) : 0;
+    out.pos.push((M ? M[0] : 0) + x * c + z * s, (M ? M[1] : 0) + y, (M ? M[2] : 0) - x * s + z * c);
+    out.nor.push(nx * c + nz * s, ny, -nx * s + nz * c);
+    out.col.push(col[0], col[1], col[2]); out.uv.push(glass ? 0.75 : 0.25, 0.5);
+  }
+  const KIT_COL = { orange: [0.86, 0.32, 0.08], white: [0.86, 0.85, 0.80], black: [0.05, 0.05, 0.05], tyre: [0.08, 0.08, 0.08], tyreW: [0.80, 0.79, 0.74],
+    steel: [0.55, 0.55, 0.52], red: [0.62, 0.06, 0.05], glass: [0.55, 0.60, 0.58], post: [0.35, 0.33, 0.30], wood: [0.42, 0.33, 0.22], yellow: [0.85, 0.66, 0.10] };
+  // the pieces, each at its placement (the ground's y read by the caller)
+  const PIECE = {
+    // a traffic cone, 0.7 m: a square foot, orange with two white reflective bands
+    cone(out, M) {
+      const K = KIT_COL; boxParts(0.38, 0.03, 0.38, K.orange, out, [M[0], M[1] + 0.015, M[2], M[3]]);
+      return latheParts([[K.orange, [[0.15, 0.03], [0.12, 0.25]]], [K.white, [[0.12, 0.25], [0.105, 0.36]]], [K.orange, [[0.105, 0.36], [0.08, 0.47]]],
+        [K.white, [[0.08, 0.47], [0.06, 0.56]]], [K.orange, [[0.06, 0.56], [0.025, 0.7], [0, 0.71]]]], 8, out, M);
+    },
+    // a tyre half sunk on its tread, painted white (worn: the rubber shows)
+    tyre(out, M) { return torusParts(0.32, 0.11, 10, 6, KIT_COL.tyreW, out, [M[0], M[1] - 0.18, M[2], M[3]]); },
+    // a snow stake: 2 m, orange and black bands
+    pole(out, M) { const K = KIT_COL, b = []; for (let i = 0; i < 8; i++) b.push([i % 2 ? K.black : K.orange, [[0.025, i * 0.25], [0.025, (i + 1) * 0.25]]]); b.push([K.orange, [[0.025, 2.0], [0, 2.02]]]); return latheParts(b, 5, out, M); },
+    // a threshold board: 1.5 x 0.3 white on two stakes
+    board(out, M) { const K = KIT_COL; boxParts(1.5, 0.3, 0.04, K.white, out, [M[0], M[1] + 0.45, M[2], M[3]]);
+      for (const sx of [-0.6, 0.6]) boxParts(0.05, 0.6, 0.05, K.wood, out, [M[0] + Math.cos(M[3]) * sx, M[1] + 0.3, M[2] - Math.sin(M[3]) * sx, M[3]]); return out; },
+    // an approach barrette: a post to the crossbar, five lamps across 4 m
+    bar(out, M, h) { const K = KIT_COL, H = Math.max(0.4, h || 0.6); boxParts(0.08, H, 0.08, K.post, out, [M[0], M[1] + H / 2, M[2], M[3]]);
+      boxParts(4.2, 0.08, 0.08, K.steel, out, [M[0], M[1] + H, M[2], M[3]]);
+      for (let i = 0; i < 5; i++) { const sx = -2 + i; latheParts([[K.steel, [[0.07, 0], [0.07, 0.06]]], [K.glass, [[0.07, 0.06], [0.05, 0.1], [0, 0.11]], true]], 6, out, [M[0] + Math.cos(M[3]) * sx, M[1] + H + 0.04, M[2] - Math.sin(M[3]) * sx, M[3]]); }
+      return out; },
+    // the beacon: a 9 m mast, a platform, the lamp's drum
+    beacon(out, M) { const K = KIT_COL; latheParts([[K.steel, [[0.16, 0], [0.09, 9]]], [K.steel, [[0.5, 9], [0.5, 9.08]]], [K.red, [[0.22, 9.08], [0.22, 9.5]]], [K.glass, [[0.2, 9.5], [0.2, 9.75], [0, 9.8]], true]], 8, out, M); return out; },
+    // a hold-position sign: a red board 0.6 m tall on two legs, the runway's designators in white seven-segment strokes on
+    // the face toward the hold (local +z), its back plain
+    sign(out, M, text) {
+      const K = KIT_COL, t = String(text || ''), cw = 0.26, W = Math.max(1.0, t.length * cw + 0.3), y0 = M[1] + 0.75;
+      boxParts(W, 0.6, 0.08, K.red, out, [M[0], y0, M[2], M[3]]);
+      for (const sx of [-W * 0.38, W * 0.38]) boxParts(0.06, 0.45, 0.06, K.post, out, [M[0] + Math.cos(M[3]) * sx, M[1] + 0.225, M[2] - Math.sin(M[3]) * sx, M[3]]);
+      const SEG = { a: [0, 1, 1, 0], b: [1, 0.5, 0, 1], c: [1, 0, 0, 1], d: [0, 0, 1, 0], e: [0, 0, 0, 1], f: [0, 0.5, 0, 1], g: [0, 0.5, 1, 0] };   // [x0, y0, horizontal?, vertical?] in a 1 x 1 cell
+      const ON = { 0: 'abcdef', 1: 'bc', 2: 'abdeg', 3: 'abcdg', 4: 'bcfg', 5: 'acdfg', 6: 'acdefg', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg', '-': 'g' };
+      const dw = 0.18, dh = 0.34, st = 0.04, c = Math.cos(M[3]), s = Math.sin(M[3]);
+      for (let i = 0; i < t.length; i++) for (const sgm of (ON[t[i]] || '')) {
+        const [sx0, sy0, hz] = SEG[sgm], lx = -t.length * cw / 2 + i * cw + (cw - dw) / 2 + sx0 * dw + (hz ? dw / 2 : 0), ly = y0 - dh / 2 + sy0 * dh + (hz ? 0 : dh / 4);
+        const w = hz ? dw : st, h = hz ? st : dh / 2;
+        const lr = -lx;   // (read from the face's side, +z: the eye's right is the board's -x)
+        boxParts(w, h, 0.012, K.white, out, [M[0] + c * lr + s * 0.045, ly, M[2] - s * lr + c * 0.045, M[3]]);
+      }
+      return out;
+    },
+    // the PAPI / APAPI / VASI unit's housing: 1.2 m (VASI 1.6), three lenses' dark face toward the approach, two legs
+    aid(out, M, w) { const K = KIT_COL, W = w || 1.2; boxParts(W, 0.55, 0.9, [0.16, 0.15, 0.14], out, [M[0], M[1] + 0.62, M[2], M[3]]);
+      for (const sx of [-W * 0.35, W * 0.35]) boxParts(0.08, 0.36, 0.08, K.steel, out, [M[0] + Math.cos(M[3]) * sx, M[1] + 0.18, M[2] - Math.sin(M[3]) * sx, M[3]]);
+      for (let i = 0; i < 3; i++) { const sx = (i - 1) * W * 0.3; boxParts(0.22, 0.22, 0.02, K.glass, out, [M[0] + Math.cos(M[3]) * sx + Math.sin(M[3]) * 0.46, M[1] + 0.62, M[2] - Math.sin(M[3]) * sx + Math.cos(M[3]) * 0.46, M[3]], true); }
+      return out; },
+  };
+
+  // the pieces' colours are authored in display (sRGB) values: to the linear the fixture material's vertex colours are read in
+  function linearColours(Pa) { const c = Pa.col; for (let i = 0; i < c.length; i++) { const v = c[i]; c[i] = v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); } return Pa; }
+
   // ---- THE MERGED POOL ---------------------------------------------------------------------------------------------------
   // pool(THREE, geo, mat, { name, receiveShadow, slack, writer, sphereShown }) -> { mesh, add(key, p, q, s, hidden, data),
   // place(key, p, q, s), touch(key), hide(key, h), remove(key), has(key), flush(), stats(), slots() }. p [x, y, z] (the slot's
@@ -455,6 +559,7 @@
   }
 
   const RWY_KIT = { SOCK, BUOY, sockDir, sockPlace, poleGeometry, sockGeometry, buoyPlaces, pool,
+    PIECE, KIT_COL, latheParts, boxParts, torusParts, linearColours,
     SOCK2, KT, sockState, sockStep, sockFill, sockShape, sockRing, sockPlaces, sockSheet, sockTopology, mastArrays, mastGeometry, fabricLayout, fabricGeometry, fabricWrite, FAB_U, STEEL_U };
   if (typeof window !== 'undefined') window.RWY_KIT = RWY_KIT;
   if (typeof globalThis !== 'undefined') globalThis.RWY_KIT = RWY_KIT;
