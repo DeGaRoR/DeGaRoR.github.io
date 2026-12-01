@@ -320588,3 +320588,60 @@ The user (1 Dec ~01:15): "there are still no option for removing the fences arou
 - Master red count: L40S 67 of 384 (MASTER-RED-LEDGER.md in flydiy-notes, started 1 Dec). Next: green-6 (claude/ready/green-6, 20 fixed) in L40U.
 - FRAMECOST by value (PERF-LEAD GO 1 Dec; censuses in flydiy-notes/evidence/fc-bisect-1201, the log L40T_framecost_144c60dfc.log): draws.main cub 1425/1546 -> 1295/1416, cessna 1461/1580 -> 1326/1445 (WS-126 -239, scenery 24/30 +108); cb.onBeforeRender 241 -> 2; texSubImage2D and uniform bytes down. UP and tied by a census of master + scenery-ship-30 alone: the town step's grHeight 339 -> 134 k and 238 draws, tris +1.6 M, the world build's terrainH / grHeight / +57 MB buffers (the user's content), and updateMatrixWorld +20 % a frame = WS-154 NAMED (freeze the new sites' static objects; the scenery clean-up ready). NOT scenery, to tie: stand uniform4fv +138, uniform2f +14, rollout:click links 3 -> 7 - likely perf-lead-20 (PERF-LEAD).
 - Train fixes (9c6da1a88, 144c60dfc): UISMOKE stub, the weather-surface validator, SOFTGROUND / SNAPSHOTS / POD / STOL re-pins with reasons. Re-run on the final tree: UISMOKE x3, SOFTGROUND, SNAPSHOTS, GARAGEBUGS(-PAGE), SCENERYED, MEDIA, BUILT, COMMITHYGIENE PASS; STOL / POD / CONTRACTS (4, was 6) / CONTACT / PREMISES (the user's a44 overlap + High Lake float) = master's own or named.
+
+## SCENERY-CLEANUP - THE USER'S 1 DEC CLEAN-UP OF JOLENE (A0 agent, 1 Dec 2026; branch scenery-cleanup on claude/ready/scenery-ship-30 e7259553f, for L40U, not pushed)
+The user (1 Dec, via A0): "the plough you can definitely remove. You can also remove the F104, and we can actually remove all the
+scanned assets that we have in that category, like the beach bunker, the derelict cement structure ..., the old factory ... We can just
+delete them. And just move the things from the Bear Hilltop." Data only; the user's (30) export stays byte for byte (the manifest
+holds every change: `except` + `remove` for the removals, fieldPatches for the moves and names, fieldPatchesWhyCleanup).
+REMOVED (placements only; no media deleted):
+  - xw_o_plough (loader_wreck, 02R/20L's playground, (768.97, -606.65)) and xw_o_boneyard_jet (starfighter, the F-104G, (848.86,
+    -765.92)): out of the part tools/jolene_parts/afb0220.py (the boneyard's tyres and drums stay) and re-spliced (AFB0220 1 green);
+  - qy_o_loader_wreck (the same loader_wreck scan, the quarry, (-2738, -7750)).
+  - the bunker, the sky-rest ruin (the "hotel") and the heating plant (the "factory", scenery_landmark) stand NOWHERE on Jolene
+    (withdrawn 3-4 Nov, SCENERY-PLACE): nothing to remove - if the user sees them, it is the editor's catalogue (a question).
+  - kept, a question: mk_o_tractor_scan (the town's small tractor scan; the user OK'd "the tractors" 3 Nov; the town ships as it stands).
+MOVED off the taxi routes, keys and looks kept, each cluster rigidly (old -> new, the strip's frame):
+  - Bear Hilltop (w13): the camp o94-o101 16 m further off the strip's side (6.5-10.6 -> 22.5-26.6 m off the centreline, 153-162 m
+    along): the C172's U-turn at end 1 swings 9.5 m out, so a smaller move stays red (+6 m measured red); its picnic table o102 4 m
+    the other way (-9.6 -> -13.6 m). o96 (3393.58, -6286.59) -> (3405.16, -6275.55), o99 (3387.19, -6280.63) -> (3398.77, -6269.59).
+  - Top of the World Strip (w16): its camp and Cub o162-o168 4.5 m further off (o167 (-591.82, -17197.54) -> (-587.76, -17199.48)).
+  - New Community Runway (w7): o155 (the parked C172) 3 m off ((-3984.73, -23616.07) -> (-3984.11, -23613.14)); o153 (the van) 1.5 m.
+  - Skyline Altiport: the summit's glider hangar (tw_s_summit item glider, stage resort 3) back where it stood before the user turned the
+    site 10 deg in (30) - it had swung 19 m onto the strip (world (281.4, -7758.9) -> (262.4, -7759.8), its heading kept; a fieldPatch
+    carries the site's item list). The cook then stands one tie-down on tw_m_park: PREM_STORE.spots tw_ski 0 -> 1 (STORAGE's row).
+NAMED: w11 strip 20 = Cabin Lake Meadow (A0's default: 235 m of grass in the woods 2.5 km west of Cabin Lake - nothing named nearer),
+w14 strip 23 = Forest Air Club (the user's own) - the record, GAME_NAMES, CONTRACT_FIELDS, the map smoke's places.
+COOKED as SCENERY-SHIP-30 (premises, city, map, town kit table unchanged, fleet spots), rebuilt. RE-PINS: PREM_STORE.spots tw_ski 1 only.
+GATES (jobs=1, one lane, on 7a4711a6d) by check name against SCENERY-SHIP-30's: green - SCENERYED, PREMCOOK, MAPBAKE, MEDIA, AFB0220,
+UISMOKE, UISMOKE-PHONE, RWYTREES, BUILT, COMMITHYGIENE. GONE RED: TAXICLEAR 6 w13 / w7 / w16 and the glider rows; 11a w13 / w16 / w7's
+o155 rows; STAGES 3's camp / o155 / o167 / glider rows; STAGES 7 green. STILL RED, named:
+  - TAXICLEAR 6 tw_ski out[0] / out[1] 6.89 / 6.59 m (8.0-8.5 asked) and STAGES 3 (every stage): the user's own taxi-out passes the
+    tram station the user turned 10 deg - not a prop; the user's to choose: the taxi-out's third point ~2 m east, or the station back.
+  - TAXICLEAR 11a w7 (the C172 back-taxiing, 8 poses): the user's (30) worksite on apron a42 - a row of tyres (o147-o151, o156-o160) at
+    4.3-4.7 m and 25 cement bags at 5.6-10.4 m off a centreline the user narrowed to 5 m; shifting the yard ~5 m puts it into the fuel
+    shed s59: the user's to choose (shift the yard, accept, or widen w7 back).
+  - TAXICLEAR 11b / 11c (the altiport calibrations and the C172 roll-on): the altiport's older reds + the turned summit (the blind route
+    now meets the pilot hut's bin, not the station).
+  - STAGES 1 / 2 and PREMISES 14a / 14q: w7 / w16 / w17 / w18 under 6 m (base L40R; master's WS-145 makes it a warning). PREMISES 14e
+    (a float at (6151, -5556), nothing within 2.7 km moved), STORAGE (w4 12 vs 0, the older row), CONTRACTS (c172 certificate,
+    minedock / resort stage 0, the mine street), NAMES (Alaska), CONTACT - as on (24) / (30).
+
+## SCENERY-CLEANUP-2 - THE USER'S ANSWERS TO THE CLEAN-UP'S FOUR QUESTIONS (A0 agent, 1 Dec 2026; branch scenery-cleanup-2 on fafea5067, not pushed)
+The user (1 Dec ~14:50, via A0): "defaults yes to all 4 q, but the 4th one, accept: that narrow zone is for going through, not turning
+around, that's done in the bush".
+  - THE SCANS OUT OF THE EDITOR: the beach bunker, the sky-rest ruin (the "hotel") and the heating plant (the "old factory") are
+    WITHDRAWN - src/core/51_prop_codec.js PROP_WITHDRAWN flags them at registration (packs and media kept: a record naming one still
+    stands it); src/viewer/premises_ui.js's placer tiles (bankTiles) and the prop tool's key list (objectKeys) skip a `withdrawn`
+    prop (no key named in the UI: rule 13). GATE SCENERYED 27b (a withdrawn stub is no tile; the registry withdraws those three alone).
+  - mk_o_tractor_scan KEPT.
+  - SKYLINE ALTIPORT: the user's (30) taxi-out's third point (334.2, -7868.29) -> (338.7, -7866.79), 4.5 m east and 1.5 m north (2 m
+    east alone kept 7.47 m off the tram station the user turned 10 deg, 3 m + 1 m 8.34 m; the station's nearest corner is south-west of
+    the bend): both ways out 9.28-9.31 m now (8.5 asked). fieldPatches.tw_ski.taxiOut is the (30) taxi-out whole - it still carried
+    the pre-(30) one (and its `band` 0 where the fixture has the user's 11: a re-ship would lay them back - the band is A0's to settle).
+  - NEW COMMUNITY RUNWAY w7, ACCEPTED as drawn: GATE TAXICLEAR 11a plans no turn-around on w7 (THROUGH, by name, the user's words);
+    its row holds that the through strips are w7 alone and 5 m wide - every other strip keeps its poses.
+Re-cooked (premises, city; map / town kit unchanged; spots unchanged), rebuilt.
+GATES (jobs=1, one lane, CPU, on 9ff8ef3f9): SCENERYED (310 checks), PREMCOOK, UISMOKE green; TAXICLEAR 6 all green (tw_ski too), 11a
+green; STAGES 3 green at every stage. STILL RED, named: TAXICLEAR 11b / 11c (the altiport's calibrations and the C172's roll-on - older,
++ the turned summit), STAGES 1 / 2 (w7 5 m < 6 m: base L40R; master's WS-145 makes it a warning).
