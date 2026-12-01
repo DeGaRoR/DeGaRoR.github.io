@@ -8,9 +8,11 @@
 //    the march and this frame's kept AFTER it (the composite, drawn later in the scene pass, reads the same); a mirror or a
 //    capture reads as before; a paused pass forgets the last frame; ?cldrp=0 / S.depthRP is the A/B.
 // 2. THE MEASURE (tools/evidence/ws149_ghost.json, look1_temporal.js --ghost on the box, headed 5120x1440): a FAST turn
-//    (>= 3 deg a frame: 90 deg/s at 30 fps) at dusk (a forest's edge) and in drizzle (a ridge), the forest mist live: with the
-//    fix the trailing band beside the silhouettes is at most 1 px wide on both; the fix off it was wider (the record shows
-//    the defect it cures).
+//    (>= 3 deg a frame: 90 deg/s at 30 fps) at dusk (a forest's edge) and in drizzle (a ridge), the forest mist live. The LAG
+//    = the band beside the silhouettes on the turn less the same measure with no turn (HOLD: what changes on its own in 36
+//    frames - the rain falling, the mist drifting); the strip the turn brings in at the screen's edge (no depth a frame
+//    before) is left out and recorded apart (stripPx). With the fix the lag is at most 1 px on both; the fix off it was wider
+//    (the record shows the defect it cures).
 //
 // Run: node tools/_cloudghost_check.js   (contract: one final `GATE CLOUDGHOST: PASS|FAIL`)
 'use strict';
@@ -46,8 +48,8 @@ if (R) {
     if (!C) continue;
     yes(C.mistLive === 1, cs + ': the forest mist was live (the case the march stops in)');
     yes(C.fastDeg >= 3, cs + ': a fast turn (' + C.fastDeg + ' deg a frame)');
-    yes(C.fix != null && C.fix <= 1, cs + ': with the fix the trailing band is ' + C.fix + ' px (<= 1)');
-    yes(C.asis != null && C.asis > C.fix, cs + ': the fix off it was ' + C.asis + ' px (the defect the record cures)');
+    yes(C.fix != null && C.fix <= 1, cs + ': with the fix the lag beside the silhouettes is ' + C.fix + ' px (<= 1; turn ' + C.fixTurn + ' - hold ' + C.fixHold + ')');
+    yes(C.asis != null && C.asis > C.fix, cs + ': the fix off it was ' + C.asis + ' px (turn ' + C.asisTurn + ' - hold ' + C.asisHold + '; the defect the record cures)');
   }
 }
 console.log('GATE CLOUDGHOST: ' + (fails ? 'FAIL' : 'PASS') + ' (' + (checks - fails) + '/' + checks + ')');
