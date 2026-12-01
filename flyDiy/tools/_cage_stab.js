@@ -31,7 +31,7 @@ if (!FIN) { console.error('cage stab layer: _fin_gen.js not loaded'); return; }
 // THE MAP LIVES IN _fin_gen.js (TAIL CHANTIER 2, P0): one home, read by
 // this layer, the headless tail and the sweep alike
 const ST2FIN = FIN.ST2FIN;
-const stDef = { stOn: 1, stCut: 1, stCutGap: 0.012,
+const stDef = { stOn: 1, stCut: 1, stCutGap: 0.012, stAllMove: 0, stabUp: 14, stabDn: 4,
   stSolid: 1, stThick: 0.05, stThickTE: 0.012,
   stX: 0.05, stY: 0.25, stZ: 0, stCons: 0, stOver: 0,
   // THE ROOT'S SEAT + THE CANT (2026-09-04, the user's "V tail and T tail
@@ -98,10 +98,16 @@ const GROUP = ['8b · tail — stab & elevator', [
     ['stCant', 'cant (V-tail; below 0 the V hangs down) °', -55, 55, 0.5],
   ], 'open', { when: P => +P.stOn }],
   ['cut', [
+    // STABILATOR (1 Dec, the user: "another option as a stab type" - the PA-28's and the Jodel D112's all-moving
+    // tailplane): the whole panel turns about its quarter chord (60_gen_spec GEN_STABILATOR: tail.ctl 'stabilator',
+    // its travel up and down at full stick); no elevator is cut. Off: stab + elevator, every build before it
+    ['stAllMove', 'all-moving tailplane (stabilator)', 0, 1, 1, ['no: stab + elevator', 'yes: the whole tailplane turns']],
+    ['stabUp',   'stabilator travel up (deg)',   3, 30, 0.5, { when: P => !!+P.stAllMove }],
+    ['stabDn',   'stabilator travel down (deg)', 1, 20, 0.5, { when: P => !!+P.stAllMove }],
     ['stCut',    'stab / elevator', 0, 2, 1,
-     ['uncut', 'hinge only', 'horn balance']],
+     ['uncut', 'hinge only', 'horn balance'], { when: P => !+P.stAllMove }],
     ['stCutGap', 'slot width',      0, 0.05, 0.001,
-     { when: P => +P.stCut > 0 }],
+     { when: P => +P.stCut > 0 && !+P.stAllMove }],
   ], 'open', { when: P => +P.stOn }],
   ['thickness', [
     ['stSolid',   'volume',         0, 1, 1, ['2D sheet', 'solid']],
@@ -122,7 +128,7 @@ const GROUP = ['8b · tail — stab & elevator', [
     ['stChord',    'chord (× the drawn, about the hinge)', 0.50, 2.20, 0.01],
     ['stChordTip', 'tip chord (of the root)',           0.30, 1.50, 0.01],
     ['stSweep',    'sweep (deg, the hinge rakes)',      -10, 45, 0.5],
-    ['stHinge',    'elevator chord (of the root)',      0.08, 0.45, 0.005],
+    ['stHinge',    'elevator chord (of the root)',      0.08, 0.45, 0.005, { when: P => !+P.stAllMove }],
     // PHYSICS-AUDIT step 2 (2026-11-21): the tailplane's BRACING is its drag - a fabric-covered stab is wire-braced to
     // the fin post (four cables in the wind), a stressed-skin one is a cantilever (none); the row says otherwise when
     // the aeroplane does (60_gen_spec genTailBraced, tail.brace). Absent at 0 (by its skin)
@@ -211,7 +217,9 @@ const stabBuild = (ctx, dry) => {
   // spec: the fin grammar under the st* values, dorsal and keel forced out
   const finP = {};
   for (const [sk, fk] of Object.entries(ST2FIN)) finP[fk] = P[sk];
-  const cutMode = Math.round(P.stCut || 0);
+  // STABILATOR: an all-moving tailplane is drawn uncut - the whole panel is the moving part (below)
+  const allMove = !!Math.round(+P.stAllMove || 0);
+  const cutMode = allMove ? 0 : Math.round(P.stCut || 0);
   const S = FIN.finSpec(finP);
   S.dorsal = 0;
   S.keelExt = 0;
@@ -405,7 +413,7 @@ const stabBuild = (ctx, dry) => {
                        : DRAW.finMesh(sub, bySec,
                            part === 'rudder' ? 'stabElev' : 'stabSkin');
       if (part === 'rudder' && ex) obj.position.z = -ex;  // elevator, aft
-      if (part === 'rudder')                               // G59
+      if (part === 'rudder' || allMove)                    // G59 (STABILATOR: the whole panel is the surface)
         obj.name = 'edSurf_elev' + (side > 0 ? 'R' : 'L');
       else obj.name = 'edStabSkin' + (side > 0 ? 'R' : 'L');   // G267.2: a part on twin booms
       group.add(obj);
@@ -481,6 +489,7 @@ const stabBuild = (ctx, dry) => {
   // object with no page; GATE FIN pins the two.
   window.CAGE_STAB = { spec: S, cage: m0, mesh: s, disp, lay, layOf,
     cant: cantDeg, mount, inc: incDeg,
+    allMove, stabUp: allMove ? (+P.stabUp > 0 ? +P.stabUp : stDef.stabUp) : null,   // STABILATOR: the join's pivot and travel
     measure: Object.assign(
       FIN.finMeasure(sheet, { FS, zCut: m0.cutZ, cut: cutMode, hingeLine: m0.hingeLine }),
       { rootX: IV ? TB.x : (P.stX || 0) * FS, cant: cantDeg, mount, ivGap: IV ? ivGapOf(P) : null,

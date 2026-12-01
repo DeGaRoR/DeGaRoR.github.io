@@ -2956,6 +2956,9 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
   B(HF.L[0], HF.R[0], 'tail'); B(HR.L[0], HR.R[0], 'tail');   // the carry-through
   B(HB.L[0], HB.R[0], 'tail');
   cover(1.9 * 2 * zRootH * 0.5 * (chordH(0) + chordH(zRootH)), [HF.L[0], HF.R[0], HR.L[0], HR.R[0]]);
+  // STABILATOR (1 Dec): the all-moving tail's pivot tube, its bearings and its mass balance (forward of the pivot, in
+  // the cone) - GEN_STABILATOR's ESTIMATE on the stab's root front nodes, the tail section's bill
+  if (genStabilatorOf(S)) { const hw = GEN_STABILATOR.hwKg + GEN_STABILATOR.hwKgM2 * (+t.Sh || 0); pt(HF.L[0], 0.5 * hw); pt(HF.R[0], 0.5 * hw); }
   // THE FIN'S OWN MATERIAL (G116): the stab was billed above under the
   // tail section's default; the fin bills its own from here — sec('gear')
   // below resets the marker, so nothing after can inherit it by accident

@@ -916,6 +916,12 @@ function cageJoinSpec(P, M, T) {
   // PHYSICS-AUDIT step 2 (2026-11-21): the tailplane's bracing, stated in both states (null at "by its skin": the merge
   // takes it off, the normaliser deletes it)
   if (P.stBrace != null) tl.brace = [null, 'wires', 'none'][Math.round(+P.stBrace)] || null;
+  // STABILATOR (1 Dec): the all-moving tailplane and its travel, stated in both states (null when off: the merge takes
+  // a stale one off, the normaliser deletes it - 60_gen_spec GEN_STABILATOR)
+  const allMove = !!Math.round(+P.stAllMove || 0);
+  tl.ctl = allMove ? 'stabilator' : null;
+  tl.stabUp = allMove ? (+P.stabUp > 0 ? +P.stabUp : 14) : null;
+  tl.stabDn = allMove ? (+P.stabDn > 0 ? +P.stabDn : 4) : null;
   if (M.hTaper > 0) tl.hTaper = M.hTaper;          // P4: the trusses' trapezoids
   if (M.vTaper > 0) tl.vTaper = M.vTaper;
   if (typeof M.dorsalArea === 'number' && isFinite(M.dorsalArea))
@@ -1288,6 +1294,13 @@ function cageSurfHinge(pts, surf, opts) {
     for (const p of pts)
       if (Math.abs(H.n[0] * p[0] + H.n[1] * p[1] + H.n[2] * p[2] - H.d) <= eps) B.push(p);
     if (B.length >= 4) hingeFrom = 'declared'; else B = [];
+  }
+  // STABILATOR (1 Dec): an all-moving tailplane turns about its QUARTER CHORD - the band of vertices there, not the
+  // forward edge's (the whole panel is the surface; no declared hinge line)
+  if (opts && opts.allMove && (S2 === 'elevR' || S2 === 'elevL')) {
+    const Lc = Math.max(0.02, mxx - mnx), x25 = mnx + 0.25 * Lc;
+    B = []; for (const p of pts) if (Math.abs(p[0] - x25) <= 0.07 * Lc) B.push(p);
+    if (B.length >= 4) hingeFrom = 'quarter'; else B = [];
   }
   if (hingeFrom === 'vertices') for (const p of pts) if (p[0] <= band) B.push(p);
   for (const p of B) {
@@ -3329,9 +3342,10 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
         };
         const cagePts = cageSurfLine(pt.surf, { FIN: FNh, STAB: SBh, FIN_GEN: window.FIN_GEN });
         const hplane = cagePts ? cageSurfPlane(cagePts, toModel) : null;
-        hinge = cageSurfHinge(pts, pt.surf, { cant: SBh ? SBh.cant : 0, hinge: hplane });
+        const allMove = !!(SBh && SBh.allMove);   // STABILATOR: the whole panel turns about its quarter chord
+        hinge = cageSurfHinge(pts, pt.surf, { cant: SBh ? SBh.cant : 0, hinge: allMove ? null : hplane, allMove });
         if (!hinge) continue;
-        if (hplane && hinge.hingeFrom !== 'declared')
+        if (hplane && !allMove && hinge.hingeFrom !== 'declared')
           console.warn('CAGE JOIN: ' + pt.surf + ' declared hinge line caught no vertices — the forward-edge heuristic stands in');
         pt.pivotM = hinge.pivot;
       }
@@ -3436,6 +3450,9 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
           const ft = spec && spec.controls && spec.controls.flap
                      && spec.controls.flap.type;
           out2.k = genTravel(which, ft);
+          // STABILATOR: the drawn panel turns through ITS travel (up; the down travel is the physics', not drawn apart)
+          const SBk = window.CAGE_STAB;
+          if (which === 'elevator' && SBk && SBk.allMove && SBk.stabUp > 0) out2.k = SBk.stabUp * Math.PI / 180;
           // REVIEW 2026-10-04 B22: THE RUDDERVATOR'S SECOND DRIVE IS THE
           // RUDDER'S, AT THE RUDDER'S TRAVEL. It carried no k2, and every
           // consumer read the missing factor as 1 rad: full pedal turned the

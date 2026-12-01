@@ -3750,7 +3750,8 @@ function makeSim(def, world) {
         // G185.5: the vortex model's downwash is already in the local wind
         // (vi above), so the calibrated constant stands aside on a def that
         // asks for it; every other def keeps the constant, to the bit
-        al = (DWM === 'vortex' ? al : (1 - P_.downwash) * al) + P_.stabTrim - P_.elevTau * ctl.de;
+        // (STABILATOR, 1 Dec: an all-moving tail's down travel is its own - elevTauDn, there only on a stabilator)
+        al = (DWM === 'vortex' ? al : (1 - P_.downwash) * al) + P_.stabTrim - (ctl.de < 0 && P_.elevTauDn != null ? P_.elevTauDn : P_.elevTau) * ctl.de;
         P = P_.polarTail;
       } else if (st.kind === 'vtail') {
         // ruddervator: elevator SYMMETRIC (both panels the same way, vertical
@@ -3766,7 +3767,7 @@ function makeSim(def, world) {
         // OUTWARD, so the same lift asked of the port panel pushes the tail to PORT: the rudder's share is the other
         // panel's - the mix's sign is the lean's (the join's drawn ruddervators read it off the hinge axis, G3801).
         // sinV >= 0 on every V before it: the old line, to the bit
-        al = (DWM === 'vortex' ? al : (1 - P_.downwash) * al) + P_.stabTrim - P_.elevTau * ctl.de
+        al = (DWM === 'vortex' ? al : (1 - P_.downwash) * al) + P_.stabTrim - (ctl.de < 0 && P_.elevTauDn != null ? P_.elevTauDn : P_.elevTau) * ctl.de
              + P_.rudTau * ctl.dr * PAR.rudderSign * (st.sinV < 0 ? -st.side : st.side);
         P = P_.polarTail;
       } else {
