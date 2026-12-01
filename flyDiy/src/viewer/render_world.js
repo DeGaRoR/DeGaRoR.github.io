@@ -584,9 +584,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // new one). The merge is redone only when a strip is stood or taken away, or a strip crosses the sun map's reach.
   // THE APPROACH AIDS' LIGHTS (PAPI, APAPI, VASI - the record's `papi` at each end, on EVERY field that has one) are lobes of
   // the runway lights' glow program in ONE island-wide points layer of their own, drawn day and night (a PAPI is a day aid:
-  // its own level, RWY_AID.day): each lens WHITE when the eye is above its setting, RED below - the eye's angle, in the
+  // its own level, RWY_AID.dayScreen): each lens WHITE when the eye is above its setting, RED below - the eye's angle, in the
   // vertex shader (RWY_GLOW_VS rwyAid) - shrouded like the threshold's (one way, its approach).
-  const RWY_AID = { cd: 2500, day: 0.3, lensY: 0.62, band: 0.0009, red: 0.15 };   // cd: the glow's sqrt(cd) / 3 law; day: the layer's level by day; band: the white/red transition (rad, ~3 arcmin); red: the red's share of the white's luminance
+  const RWY_AID = { cd: 2500, dayScreen: 3, lensY: 0.62, band: 0.0009, red: 0.15 };   // cd: the glow's sqrt(cd) / 3 law; dayScreen: a lens's core on screen at 1 km by day (exposed); band: the white/red transition (rad, ~3 arcmin); red: the red's share of the white's luminance
   const KSTAT = { parts: new Map(), near: new Set(), dirty: true, meshN: null, meshF: null, aids: new Map(), aidsDirty: true, aidsPts: null,
     U: { lvl: { value: 0 }, px: RWY.U.px, pre: RWY.U.pre }, stats: { rebuilds: 0, aidRebuilds: 0, flips: 0 },
     night: new Map(), beacon: new Map(), nightDirty: true, nightPts: null, beaconPts: null, beaconPhase: -1 };
@@ -1970,9 +1970,12 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // when the state turns)
     const show = RWY.U.lvl.value > 0;
     if (RWY.shown !== show) { RWY.shown = show; for (const g of RWY.glows) g.visible = show; }
-    // WS-138: the approach aids - a PAPI is a day aid too: the night's law, never under its day level (RWY_AID.day); muted with
+    // WS-138: the approach aids - a PAPI is a day aid too: the night's law, never under its DAY level - EXPOSURE-RELATIVE (kit-5,
+    // the GPU slot 1 Dec: a fixed 0.3 was under the daylight sky's radiance and the PAPI could not be seen by day): the level
+    // that puts a lens's core at RWY_AID.dayScreen on screen at 1 km - its colour's luminance (sqrt(cd) / 3) x the level x
+    // 1000 / d x the exposure = dayScreen; at night the exposure is large, this term small, the night's law wins. Muted with
     // the runway lights
-    KSTAT.U.lvl.value = lit ? Math.max(on * 1.2 * k, RWY_AID.day) : 0; KSTAT.U.pre.value = RWY.U.pre.value;
+    KSTAT.U.lvl.value = lit ? Math.max(on * 1.2 * k, RWY_AID.dayScreen / (Math.sqrt(RWY_AID.cd) / 3 * Math.max(ex, 1e-6))) : 0; KSTAT.U.pre.value = RWY.U.pre.value;
     if (KSTAT.aidsPts) KSTAT.aidsPts.visible = KSTAT.U.lvl.value > 0;
     if (KSTAT.beaconPts && KSTAT.beaconPts.visible) kitBeaconFrame((typeof performance !== "undefined" ? performance.now() : 0) / 1000);   // (by night only: no clock read by day)
   }

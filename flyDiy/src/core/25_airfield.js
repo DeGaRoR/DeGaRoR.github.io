@@ -299,8 +299,13 @@ function runwayKitClass(a) {
 function runwayKitOf(a) {
   const K = (a && a.kit) || {}, cls = runwayKitClass(a), said = v => v !== undefined && v !== null && v !== 'auto';
   const grass = typeof stripSurface === 'function' && stripSurface(a).key === 'grass';   // (a grass field: markers, no APAPI)
+  // (kit-5) a CLOSED approach stands no aid: a one-way strip (the record's `approach`: 0 = landed over end 0; the aerodrome's
+  // landHdg) is landed over its one end alone - the scenery clean-up closes the tree-walled approaches that way (A0 1 Dec:
+  // w5 end 0, w4 end 0, w2 end 1)
+  const land = a.landHdg != null && Number.isFinite(+a.landHdg) ? (CORE_MATH.cos(a.landHdg - a.hdg) > 0 ? 0 : 1) : (a.approach === 0 || a.approach === 1 ? a.approach : null);
   const papi = (Array.isArray(a.papi) ? a.papi : [true, true]).map(v => v === 'auto'
-    ? (cls === 'paved' ? true : cls === 'gravel' && !grass && a.len >= RWY_KIT_DEF.apapiMin ? 'apapi' : false) : v);
+    ? (cls === 'paved' ? true : cls === 'gravel' && !grass && a.len >= RWY_KIT_DEF.apapiMin ? 'apapi' : false) : v)
+    .map((v, e) => land != null && e !== land ? false : v);
   const aid = papi.some(v => v);
   const lights = K.lights === undefined ? cls !== 'water' : said(K.lights) ? K.lights === 'on' : (cls === 'paved' || (aid && cls !== 'water'));
   const edge = cls === 'water' ? 'none' : lights ? 'lights' : said(K.edge) ? K.edge : cls === 'snow' ? 'poles' : cls === 'bush' ? 'tyres' : cls === 'paved' ? 'none' : 'cones';

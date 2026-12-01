@@ -171,7 +171,9 @@ console.log('GATE RWYKIT - the runway kit (WS-138)');
   ok(sides[0] === 1 && sides[1] === 0 && sides[2] === 0 && sides[3] === 0, 'AIDS seen on the approach, dark from abeam, from behind and from overhead', sides.map(v => v.toFixed(2)).join(' '));
   // the size at 5 km: the glow's floor (rwMin = max(1.5, px / 360)) - a lens is never under 1.5 px
   ok(/float rwMin = max\(1\.5, uRwyPx \/ 360\.0\);/.test(RW), 'AIDS a lens is never under 1.5 px - it reads at 5 km and beyond');
-  ok(/KSTAT\.U\.lvl\.value = lit \? Math\.max\(on \* 1\.2 \* k, RWY_AID\.day\) : 0;/.test(RW) && +(/day: ([0-9.]+), lensY/.exec(RW) || [])[1] > 0, 'AIDS lit day and night (a day level of their own), muted with the runway lights');
+  // (kit-5, the GPU slot: a fixed day level of 0.3 sat under the daylight sky - no PAPI by day) the day level is EXPOSURE-
+  // relative: the lens's core at dayScreen on screen at 1 km, whatever the day's exposure; the night's law above it at night
+  ok(/KSTAT\.U\.lvl\.value = lit \? Math\.max\(on \* 1\.2 \* k, RWY_AID\.dayScreen \/ \(Math\.sqrt\(RWY_AID\.cd\) \/ 3 \* Math\.max\(ex, 1e-6\)\)\) : 0;/.test(RW) && +(/dayScreen: ([0-9.]+), lensY/.exec(RW) || [])[1] >= 1, 'AIDS lit day and night (a day level of their own), muted with the runway lights');
   ok(/function rwyGlowCompile\(sh\)/.test(RW) && (RW.match(/onBeforeCompile = rwyGlowCompile/g) || []).length === 2 && !/m\.onBeforeCompile = sh => \{\n\s+sh\.uniforms\.uRwyL = RWY\.U\.lvl/.test(RW), 'AIDS the aids\' layer is a second material on the runway lights\' ONE glow program (one compile function, one cache key)');
   // every Jolene field with a PAPI / VASI stands them (the record's), not only the departure's
   const IN = require(path.join(T, 'island_node.js'));
@@ -223,6 +225,9 @@ console.log('GATE RWYKIT - the runway kit (WS-138)');
   const Kr = runwayKitOf(mk({ len: 1500, look: 'asphalt', surface: 5, kit: { lights: 'off', edge: 'boards', sock: 'off', approach: 'on', beacon: 'on', signs: 'off', papiGs: [3.5, null] }, papi: ['vasi', false] }));
   ok(!Kr.lights && Kr.edge === 'boards' && Kr.sock === 0 && Kr.approach && Kr.beacon && !Kr.signs && Kr.papi.join() === 'vasi,false' && Kr.papiGs[0] === 3.5, 'CLASS the record\'s switches win over the class');
   ok(runwayKitOf(Object.assign(mk({ len: 1500, look: 'asphalt', surface: 5 }), { sock: false })).sock === 0, 'CLASS a stage\'s sock: false still takes the sock away');
+  { const base = mk({ len: 1500, look: 'asphalt', surface: 5, papi: [true, 'vasi'] });
+    const k1 = runwayKitOf(Object.assign({}, base, { approach: 1 })).papi, k0 = runwayKitOf(Object.assign({}, base, { landHdg: base.hdg })).papi, kb = runwayKitOf(base).papi;
+    ok(k1.join() === 'false,vasi' && k0.join() === 'true,false' && kb.join() === 'true,vasi', 'CLASS a CLOSED approach stands no aid: a one-way strip (the record\'s approach / the aerodrome\'s landHdg) keeps the aid of its landed end alone', [k1, k0, kb].map(x => x.join('/')).join(' | ')); }
   // the edge markers stand on the lights' places at their pitch - none on another strip's pavement (the lights' own test)
   const f3 = F('w3'), L = runwayLightPoints(f3, world.aerodromes, null, { every: 50 }), L0 = runwayLightPoints(f3, world.aerodromes, null);
   ok(L.edge.length > L0.edge.length && runwayLightPoints(f3, world.aerodromes, null).edge.length === L0.edge.length, 'CLASS the markers\' places: the lights\' own, at their class\'s pitch (the lights\' default untouched)', L.edge.length + ' vs ' + L0.edge.length);
