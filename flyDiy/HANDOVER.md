@@ -320167,3 +320167,38 @@ GATES (branch chunks on 03656e62a, jobs=1; no base slice - A0 diffs L40T's batte
     UISMOKE-PHONE*, DESTTO (1800 s wall). SCENERYED 20b is a timing row on the rev 26 fixture (2730 ms on a loaded box).
 FOR THE USER: the camp at Bear Hilltop's end (above); strip 23 cuts up to 29 m into the hill (shipped as drawn); w11 / w14 still
 carry the editor's numbers as names; xw_o_plough's removal to confirm; the hydro's 350 m move (shipped as placed).
+
+## SCENERY-SHIP-30 - THE USER'S JOLENE AFB (30) MERGED 3-WAY ON THE SHIPPED (24) (A0 agent, 1 Dec 2026; claude/scenery-ship-30 on claude/ready/scenery-ship-24, not pushed)
+The user: "here is my last update. I might have forgotten to reload my previous edits, so these have to add to the previous ones, it
+can't simply replace." (30) was made on master's island (before (23) / (24) shipped): base = ce878c683's fixture, ours = (24),
+theirs = (30) (the ship tool's own diff against base). 0 conflicts. Report: D:/Dev/flydiy-notes/scenery/MERGE-24-30.md.
+  - (30)'s additions kept, renumbered where (24) held the id: w9-w12 -> w16 Top of the World Strip (176 x 5 grass, an altiport), w17
+    Barely A Strip (217 x 5 grass (weather)), w18 Sand Bar (151 x 5 sand (weather)), w19 High Lake (a 1 036 m floats lane on a lake);
+    r48 -> r56, s44-s49 -> s58-s63, o94-o117 -> o188-o211, a35-a38 -> a42-a45, junction j11 -> j16. The manifest
+    (scenery_ship_afb19.json) records them (`renames`, `renamesJunction`); SCENERYED 15 puts the save's entries under their shipped
+    ids before comparing; an area that grew a source (tw_m_platform, nv_dance: + wheels) compares by its v1 entries.
+  - (30)'s 22 edits of base entries taken: w6 Old Community Runway GRAVEL 294 x 14 m, w7 New Community Runway DIRT (WEATHER) 5 m wide,
+    nv_strip East Point grass (weather) 6 m, tw_ski (band 11, a new taxi-out), East Point's paths / grounds, the resort's platform /
+    groves / summit, the record's pavement (sfBright 0.34 -> 0.76 ...). The mud ladder's patch moved w6 -> w7 (MUDLADDER re-pinned).
+  - (30)'s deletion of nv_fan_n (East Point's north fan) applied; (24)'s entries all kept (x_fan13_0 stays deleted - held back from
+    the save; r1's j12 join and the hydro's move as fieldPatches).
+BUMPS (the user: "give them all various bumpiness, the larger and longer ones being the least bumpy, the shorter, narrower ones being
+less bumpy" - read with A0 as MORE for the short ones, the contrast): every new unpaved land strip graded by size - w15 0.25, w13 0.39,
+w11 0.45, w12 0.49, w17 0.64, w16 0.67, w18 0.70; lumps 6 x chaos / swell 30 x chaos cm on grass (4 / 40 on sand); seeds from the ids;
+the paved w9 / w14 and the lanes w10 / w19 none. NAMES: all named; w11 'strip 20' and w14 'strip 23' are the editor's placeholders.
+RE-PINS (the user's AFB (30) export, merged on (24)): CONTRACTS / TAXICLEAR / MAPBAKE 24 -> 28 runways; MAPBAKE projection 110 KB, infra
+84 / 23 KB; MICRO VET the graded bumps, and its stones row on a strip too narrow for taller stones (w7 is 5 m now) asks the clear
+band's cap; MUDLADDER the ladder w7 + w8, every weather-look strip held to its rungs; RWYTREES 5 fans (nv_fan_n gone), 23 boxes;
+RWYLIGHTS w18 14 of 20, nv_strip's lights flush only where the user's road r56 crosses; PREMISES 21c beds under shipped ids; UISMOKE
+places + 4, roads 129; SCENERYED 13 r1 + its patch; PREM_STORE.spots nv_strip 3, w6 3, w16 1, w17 0, w18 12, w19 0 as cooked.
+GATES (branch chunks on 621fa02ba + the fix slice on 33ae3db6d): green after the re-pins - SCENERYED, MUDLADDER, MICRO, MAPBAKE,
+RWYTREES, UISMOKE, UISMOKE-PHONE, PREMCOOK, MEDIA, BUILT, COMMITHYGIENE. RED, named:
+  - PREMISES 14a / 14q: w7 / w16 / w17 / w18 are 5 m wide - this branch's base (L40R) refuses < 6 m; master's WS-145 makes it a
+    warning ("it ships"): clears on the merge with master.
+  - TAXICLEAR (now the 1800 s wall too) / STAGES 3: the user's content - w13's camp props o96 / o99, w7's parked aircraft o155 by its
+    way, w16's prop o167 on its way, tw_ski's new taxi-out past the rotated summit's glider - the user's to move or accept.
+  - GRASSSIDES 3: its probe strip tw_ski now has the user's 11 m band (cut grass where wild was asked) - the probe's owner.
+  - ALTIPORT (10, was 5): tw_ski as the user edited it (taxi-out, band, the summit's glider) on top of the older altiport reds.
+  - LINEUP, WORLD 13/31 (WS-108, the pilot's); STORYPACK 13 (w9-w19 no missions, by design); RWYLIGHTS tw_ski 17 of 24 and
+    STORAGE w4 0 / 12 (older rows); NAMES, CONTRACTS, OBSTACLE, MISSIONS, RADIALDIV, TERRAINMATCH, LAKEBED, PREMRASTER, ROUTE, TREES,
+    CONTACT, PARKED, STAGES 7, DESTTO (1800 s wall) as on (24).
