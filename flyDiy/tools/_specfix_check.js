@@ -302,6 +302,11 @@ else {
     { cage: { stCant: 30 }, paths: ['tail.type'] },
     { cage: { wgPos: 3, bpCabane: 1 }, paths: ['bracing.cabane'] },
     { cage: { w2On: 1 }, paths: ['bracing.interplane', 'bracing.interplaneAt', 'bracing.wires'] },
+    // WS-159 (the user's DC-3, 1 Dec: "even when I select steerable" the tail wheel stayed locked): the gear page's
+    // tail contact and brakes rows, joined as a key only when chosen - back to steerable / no brakes left the old key
+    // on through the merge. Not GEN_FIELDS rows (the join's own), so not in the coverage list above: their own cases
+    { cage: { s2Steer: 2 }, paths: ['gear.twMode'] },
+    { cage: { brkHold: 2 }, paths: ['gear.brakes'] },
   ];
   {
     const covered = new Set([].concat(...ROWS.map(r => r.paths)));
