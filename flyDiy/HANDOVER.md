@@ -320123,3 +320123,11 @@ The user's answers to wave D's questions (via A0, 29 Nov):
   - ENGCONFIG fingerprints of the rod cards and STOL's 'draws to the bit master did' rod rows: by design (WS-065), gates already red on master - not re-pinned (a re-pin would clear master's reds).
   - TOW ALTIPORT / PAGE: reached now that the Archaeopteryx lands its tow circuit (no 1800 s wall); both red on base too (ALTIPORT run alone identical; PAGE's 'plate' hook absent on master).
   - JOINPARITY 'no tool flies a validated build raw': master's own row, + mobile-loop's three new gates (_ctxrestore, _phonefx, _phonetrip) - PERF-SLIDERS asked to route them through the join (L40S).
+
+## WS-127 VOL 1 - THE SHAPED BUSHES' VOLUME NORMALS ON BY DEFAULT (1 Dec 2026; MOUNTAIN-VEG; claude/ready/ws127-vol1 on ws117-strip-outline d69714343)
+The user picked column TL1 from the bush sheet (1 Dec; the red / yellow bushes at Skyline, low sun and noon, M = master, T = whole
+textures with the old light, TL = + the old bushes' light without specular, TL1 = + volume normals, TLD = a darker foot; stills
+D:/Dev/flydiy-notes/evidence/bench1201/bush/S_*.jpg). cover_ring.js CARD_DEF.vol 0 -> 1: each shaped card vertex's normal leans out of
+the bush's own dome (the old crown's law), so crossed cards no longer read as flat slabs. Geometry normals only: no texture, no new
+program, no per-frame cost. A species' place.vol still overrides; cardDef({ vol: 0 }) is the old normal, live. GATE COVER 16d reads vol 1
+as the default. The root darkening (rootOf, the LOW row) is unchanged.
