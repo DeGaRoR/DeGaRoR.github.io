@@ -17,6 +17,9 @@
 //   --stills: composed frames for the eye: the forest by day (noon, golden) and the hero's spot at night, default bands and real trees to 1000 m (--tag names the side, ?l1tree=0 the before)
 //   --clip: the frames of a short turn as JPEGs (<out>/clip_<view>/), the same path every run: the before / after pair.
 //   --timed: no read-back: 150 frames per view, the median frame and the clouds' pass off their GPU timer. A TIMED slot.
+//   --ghost: WS-149, the silhouette ghost on a fast turn (the trees' edge at dusk, a ridge in drizzle; the forest mist live):
+//        the trailing band's width in px, the fix off / on / the mist off / the history off (--ghost-deg <deg a frame, 3>,
+//        --ghost-cases dusk,drizzle). The moving and still frames as JPEGs. GATE CLOUDGHOST reads the JSON.
 //
 //   --cap <s> (default 600): the HARD CAP: at this age the rig exits, closing its own Chrome and server (a run hung for 76 min on 5 Nov
 //        holding the GPU lock: a page call that never answered). A single page call over 150 s is a failure too.
@@ -60,7 +63,9 @@ const PAGE_RIG = `window.LT = (() => {
   const luma = (px, w, h, L) => { for (let i = 0, n = w * h; i < n; i++) { const o = i * 4; L[i] = 0.2126 * px[o] + 0.7152 * px[o + 1] + 0.0722 * px[o + 2]; } return L; };
   function alpha() { const rt = CLOUDS.rt && CLOUDS.rt(); if (!rt || !CLOUDS.active) return null; const w = rt.width, h = rt.height, b = new Uint16Array(w * h * 4); R.readRenderTargetPixels(rt, 0, 0, w, h, b);
     const a = new Float32Array(w * h); for (let i = 0; i < w * h; i++) a[i] = THREE.DataUtils.fromHalfFloat(b[i * 4 + 3]); return { w, h, a }; }
+  window.LT_RENDERS = 0;
   AA.render = function (scene, cam) {
+    window.LT_RENDERS++;
     if (job && job.before) job.before();
     const r = orig.apply(this, arguments);
     if (job) { const c = R.domElement, w = c.width, h = c.height;
@@ -162,7 +167,68 @@ const PAGE_RIG = `window.LT = (() => {
       const m = sL / n; out[V.tag] = { meanLuma: +m.toFixed(2), lumaSD: +Math.sqrt(Math.max(0, sq / n - m * m)).toFixed(2), rOverB: +(sR / Math.max(1, sB)).toFixed(3), goldPct: +(100 * gold / n).toFixed(3), jpg: await png(w, h, flipRGB(px, w, h), 0.94) }; }
     await grab(4); return out; }
   async function still(pose) { st.yaw = pose.yaw; st.pitch = pose.pitch; const [px, w, h] = await grab(6); return png(w, h, flipRGB(px, w, h), 0.94); }
-  return { d2, spread, clip, clipped, blue, moon, still, go, camera };
+  // WS-149 THE SILHOUETTE GHOST (the user, 1 Dec: the trees' outline at dusk and the ridges in drizzle "lag behind the sky ...
+  // when moving the camera quickly"). Held WARM frames at the turn's start (the history filled), a fast turn of N frames, then the
+  // LAST pose held HOLD frames: M = the first frame at that pose (arrived turning), S = the last (still: the depth this frame's,
+  // the history settled).
+  // THE OBJECTS are what the clouds' own march saw in S (its key, rt.textures[1].r: the distance in km each half texel's ray
+  // met - the sky's is the far plane's), so a dark crown at dusk and a grey ridge in the drizzle's haze are found alike (luma
+  // missed half the ridge: the 05:00 run). Every other pixel is SKY (the clouds included). THE PROFILE: the share of pixels (both
+  // sides: the sky beside a crown, the ridge's own face) whose |M - S| luma is over tol, by their distance to the silhouette (a chamfer distance, 4 px bins to far px); FAR =
+  // the share between far*0.75 and far px (the clouds' own lag on a turn, away from every edge). THE GHOST = the pixels
+  // over tol within far*0.75 of the silhouette, less FAR's share of them, per silhouette pixel (an object pixel with a sky
+  // neighbour): the trailing band's mean width, in px. (A fast turn moves the picture ~80 px a frame at 5K: the first
+  // measure's 12 px band and 36-72 px control both sat inside the ghost.)
+  async function ghost(P0, dYaw, opts) {
+    const o = Object.assign({ warm: 20, n: 12, hold: 36, tol: 10, far: 400 }, opts || {}), poses = [];
+    for (let i = 0; i < o.warm; i++) poses.push(Object.assign({}, P0));
+    for (let i = 1; i <= o.n; i++) poses.push(Object.assign({}, P0, { yaw: P0.yaw + i * dYaw }));
+    const PN = poses[poses.length - 1]; for (let i = 0; i < o.hold; i++) poses.push(Object.assign({}, PN));
+    const iM = o.warm + o.n - 1, iS = poses.length - 1; let M = null, Sx = null, W = 0, H = 0, K = null, KW = 0, KH = 0;
+    // the read-back only on the two frames kept (a 5K read every frame stalled the walk past its 110 s: the first box run).
+    // walk's step sees i = (this render's count) - 2
+    let cnt = 0;
+    const r = await walk(poses, (i, px, w, h) => { W = w; H = h; if (i === iM) M = px.slice(); else if (i === iS) { Sx = px.slice();
+        const kt = CLOUDS.rt && CLOUDS.rt(); if (kt) { KW = kt.width; KH = kt.height; const b = new Uint16Array(KW * KH * 4); R.readRenderTargetPixels(kt, 0, 0, KW, KH, b, undefined, 1); K = new Float32Array(KW * KH); for (let q = 0; q < KW * KH; q++) K[q] = THREE.DataUtils.fromHalfFloat(b[q * 4]); } } },
+      { noRead: true, before() { cnt++; this.noRead = !(cnt - 2 === iM || cnt - 2 === iS); } });
+    if (!M || !Sx) return Object.assign(r, { err: 'no frames' });
+    if (!K) return Object.assign(r, { err: 'no cloud key (the pass off?)' });
+    const N = W * H, Lm = luma(M, W, H, new Float32Array(N)), Ls = luma(Sx, W, H, new Float32Array(N));
+    // the objects: a key nearer than 0.9 x the frame's farthest (the sky's), the half texel's answer for its 2 x 2 pixels
+    let kMax = 0; for (let q = 0; q < K.length; q++) if (K[q] > kMax) kMax = K[q];
+    const obj = new Uint8Array(N);
+    for (let y = 0; y < H; y++) { const ky = Math.min(KH - 1, (y * KH / H) | 0); for (let x = 0; x < W; x++) obj[y * W + x] = K[ky * KW + Math.min(KW - 1, (x * KW / W) | 0)] < 0.9 * kMax ? 1 : 0; }
+    // the silhouette (an object pixel with a sky 4-neighbour) and the chamfer distance to it (3-4: /3 = px), ON BOTH SIDES: the
+    // ghost is the sky cut out beside a crown AND the haze missing on a ridge's face (the drizzle's diff, 05:00)
+    const D = new Float32Array(N), BIG = 1e9; let sil = 0;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; const e = obj[i] && x > 0 && x < W - 1 && y > 0 && y < H - 1 && (!obj[i - 1] || !obj[i + 1] || !obj[i - W] || !obj[i + W]); D[i] = e ? 0 : BIG; if (e) sil++; }
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; let d = D[i]; if (!d) continue;
+      if (x > 0) d = Math.min(d, D[i - 1] + 3); if (y > 0) { d = Math.min(d, D[i - W] + 3); if (x > 0) d = Math.min(d, D[i - W - 1] + 4); if (x < W - 1) d = Math.min(d, D[i - W + 1] + 4); } D[i] = d; }
+    for (let y = H - 1; y >= 0; y--) for (let x = W - 1; x >= 0; x--) { const i = y * W + x; let d = D[i]; if (!d) continue;
+      if (x < W - 1) d = Math.min(d, D[i + 1] + 3); if (y < H - 1) { d = Math.min(d, D[i + W] + 3); if (x < W - 1) d = Math.min(d, D[i + W + 1] + 4); if (x > 0) d = Math.min(d, D[i + W - 1] + 4); } D[i] = d; }
+    // THE NEW STRIP: the columns the last frame's turn brought in (their rays were off the screen a frame before M: no depth
+    // there to reproject - a separate, one-frame artefact, reported as stripPx and left out of the silhouette's ghost; the
+    // 05:43 run: 88 % of the fix's residual at dusk). Both edges, the turn's angle + 8 px.
+    const cam = camera(), vf = cam.fov * Math.PI / 360, hf = Math.atan(Math.tan(vf) * W / H), fpx = (W / 2) / Math.tan(hf);
+    const xIn = Math.abs(dYaw) > 0 ? Math.max(0, W / 2 - fpx * Math.tan(Math.max(0, hf - Math.abs(dYaw)))) + 8 : 0;   // the strip's width
+    const NB = Math.ceil(o.far / 4), bn = new Float64Array(NB), bo = new Float64Array(NB); let silIn = 0;
+    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x;
+      if (x < xIn || x >= W - xIn) continue;
+      if (D[i] === 0) silIn++;
+      const dp = D[i] / 3; if (dp >= o.far) continue; const k = (dp / 4) | 0; bn[k]++; if (Math.abs(Lm[i] - Ls[i]) > o.tol) bo[k]++; }
+    const k0 = Math.floor(NB * 0.75); let fn = 0, fo = 0, nIn = 0, oIn = 0;
+    for (let k = k0; k < NB; k++) { fn += bn[k]; fo += bo[k]; }
+    for (let k = 0; k < k0; k++) { nIn += bn[k]; oIn += bo[k]; }
+    const farShare = fn ? fo / fn : 0, ghostPx = silIn && fn > 1000 ? Math.max(0, oIn - farShare * nIn) / silIn : null;
+    const prof = []; for (let k = 0; k < NB; k += 4) { let n = 0, v = 0; for (let j = k; j < Math.min(NB, k + 4); j++) { n += bn[j]; v += bo[j]; } prof.push(n ? +(100 * v / n).toFixed(1) : null); }   // 16 px steps, % over tol
+    const crop = (px) => { const y0 = Math.max(0, Math.round(H * 0.15)), y1 = Math.min(H, Math.round(H * 0.75)), w = W, h = y1 - y0;
+      return png(w, h, dst => { for (let y = 0; y < h; y++) { const sr = (H - 1 - (y0 + y)) * W * 4, t = y * w * 4; for (let x = 0; x < w * 4; x += 4) { dst[t + x] = px[sr + x]; dst[t + x + 1] = px[sr + x + 1]; dst[t + x + 2] = px[sr + x + 2]; dst[t + x + 3] = 255; } } }, 0.93); };
+    const diffImg = png(W, H, heatFill((() => { const d = new Float32Array(N); for (let i = 0; i < N; i++) d[i] = Math.abs(Lm[i] - Ls[i]); return d; })(), W, H, 4));
+    return Object.assign(r, { ghostPx: ghostPx == null ? null : +ghostPx.toFixed(3), silPx: sil, stripPx: Math.round(xIn), farShare: +(100 * farShare).toFixed(2), farPx: fn, nearPx: nIn, profile16: prof,
+      objPct: +(100 * obj.reduce((a, b) => a + b, 0) / N).toFixed(1), keyMaxKm: +kMax.toFixed(1), degPerFrame: +(dYaw * 180 / Math.PI).toFixed(2),
+      jpgM: await crop(M), jpgS: await crop(Sx), heat: await diffImg });
+  }
+  return { d2, spread, clip, clipped, blue, moon, still, go, camera, ghost };
 })(); 'LT ok'`;
 
 // ---- the driver ----------------------------------------------------------------------------------------------------------
@@ -193,10 +259,32 @@ const PAGE_RIG = `window.LT = (() => {
   await cmd('Page.enable'); await cmd('Runtime.enable');
   await cmd('Page.addScriptToEvaluateOnNewDocument', { source: 'try{for(const k of Object.keys(localStorage)) if(/^flydiy\\./.test(k)) localStorage.removeItem(k)}catch(e){}' });
   await cmd('Emulation.setDeviceMetricsOverride', { width: SIZE[0], height: SIZE[1], deviceScaleFactor: 1, mobile: false });
-  await cmd('Page.navigate', { url: 'http://localhost:' + SPORT + '/flyDiy/index.html' + (Q ? '?' + Q : '') });
+  await cmd('Page.navigate', { url: 'http://localhost:' + SPORT + '/flyDiy/' + opt('page', 'index.html') + (Q ? '?' + Q : '') });   // --page dev.html: the sources as they stand, no build
   await sleep(1500);
   try { await ev("Promise.race([(window.BOOT && BOOT.whenReady) ? BOOT.whenReady().then(() => 'ready') : new Promise(r => setTimeout(() => r('no BOOT'), 18500)), new Promise(r => setTimeout(() => r('timeout'), 150000))])"); } catch (e) { await sleep(18500); }
   let flying = false;
+  if (flag('ghost')) {
+    // THE ROLL-OUT AS page_rig.fly() DOES IT (PAGE-RIG-FLY, master 47d370524 - its COVER, SIMT and flyStep, not a copy): the
+    // cover is waited for, never pressed through (the world round the stand streams in under the roll-out's cover and every
+    // Go under it returns at app.js's BOOT-LOOP-GUARD); flying = the sim's clock rising. WS-149's first box runs drew no frame.
+    const PR = require('./page_rig.js');
+    let presses = 0, coverT = 0;
+    for (;;) {
+      const c = JSON.parse(await ev('JSON.stringify(' + PR.COVER + ')'));
+      let fl = false;
+      if (!c.up) { const ta = await ev(PR.SIMT); await sleep(1500); const tb = await ev(PR.SIMT); fl = ta >= 0 && tb > ta; }
+      const step = PR.flyStep(c, fl, presses, 4);
+      if (step === 'done') { flying = true; break; }
+      if (step === 'stop') break;
+      if (step === 'wait') { if (coverT >= 360000) { log('the cover stayed up: ' + JSON.stringify(c)); break; } if (coverT % 30000 === 0) log('the cover is up (' + coverT / 1000 + ' s): ' + JSON.stringify(c)); await sleep(2000); coverT += 2000; continue; }
+      await ev("(() => { const b = document.getElementById('bGo'); if (b) b.click(); return !!b; })()"); presses++; log('Go pressed (' + presses + ')'); await sleep(3000);
+    }
+    log('flying: ' + flying);
+    if (!flying) throw new Error('not flying (page_rig COVER / SIMT): no measure');
+    // a screen that holds the frame (the fourth box run: 'new plane' open over the flight - FLYDIY_UI_HOLD, no aa.render at all):
+    // closed as page_rig does, its own UI_HOLDS and ESCAPE
+    for (let k = 0; k < 4; k++) { const h = JSON.parse(await ev('JSON.stringify(' + PR.UI_HOLDS + ')')); if (!h.length) break; log('a UI hold is open: ' + h.join(', ') + ' - Escape'); await ev(PR.ESCAPE); await sleep(1500); }
+  } else
   for (let a = 0; a < 8 && !flying; a++) { await ev("(()=>{const b=document.getElementById('bGo'); if (b) b.click();})()"); await sleep(6000); flying = await ev("/TAXI|TAKEOFF|ROLL|DOWNWIND|FINAL|DEPART/.test(document.body.innerText) && !!window.FLIGHT_PROBE"); }
   for (let i = 0; i < 150; i++) { const bs = await ev("window.BOOT ? BOOT.state : 'none'"); if (bs === 'gone' || bs === 'none') break; await sleep(1000); }
   await sleep(3000);
@@ -260,6 +348,57 @@ const PAGE_RIG = `window.LT = (() => {
         R.matrix[tag] = { spread: sp, pan: { crown: d.crown, low: d.low, all: d.all }, samples: await ev('(FLYDIY_AA.target && FLYDIY_AA.target() ? FLYDIY_AA.target().samples : -1)'), a2cMaterials: await ev('window.__a2cN || 0') };
         log(tag + ' flicker ' + sp.flicker_all + ' pan crown ' + (d.crown && d.crown.over4) + ' low ' + d.low.over4 + ' samples ' + R.matrix[tag].samples); save(); }
       await ev(`(GFX.set('aa', 'msaa'), TREE_LEAF.sharp(0.9), TREE_LOD.imp({ gain: 1 }), 1)`); }
+  } else if (flag('ghost')) {
+    // WS-149: the two cases the user saw (dusk: the forest's edge against the sky; drizzle: a ridge against the rain's haze),
+    // the forest mist live in both, each turned FAST (--ghost-deg, default 3 deg a frame: 90 deg/s at 30 fps, 180 at 60) and
+    // slow (1); per case the toggles that name the pass: the fix off (S.depthRP 0) = as it was; on; the mist off; the history off.
+    const DEG = Math.PI / 180, fast = +opt('ghost-deg', 3), CASES = (opt('ghost-cases', 'dusk,drizzle')).split(',');
+    const VARS = opt('ghost-vars', '') === 'all' ? [['asis', { rp: 0 }], ['fix', { rp: 1 }], ['nomist', { rp: 0, mist: 0 }], ['nohist', { rp: 0, hist: 0 }], ['fix_nohist', { rp: 1, hist: 0 }]]
+      : [['asis', { rp: 0 }], ['fix', { rp: 1 }]];   // (--ghost-vars all: the toggles that named the pass - the 05:00-05:43 runs: the history changes nothing, the mist off has no ghost)
+    const MIST_ON = '{ pool: 0.7, wisp: 0.7, oro: 0 }', MIST_OFF = '{ pool: 0, wisp: 0, oro: 0 }';
+    R.ghost = {};
+    await ev("(window.GFX && GFX.set && GFX.set('sway', 'off'), 1)");   // the leaves still: a swaying crown differs frame to frame on its own
+    // the frames drawn through the hook in 3 s, and the page's state: no frame = no measure (stop here, not 20 minutes later)
+    const drawn = async () => { const n0 = await ev('window.LT_RENDERS'); await sleep(3000); return (await ev('window.LT_RENDERS')) - n0; };
+    let nR = await drawn(); log('renders in 3 s: ' + nR + ' ' + await ev("JSON.stringify({ st: window.BOOT && BOOT.state, garage: document.body.classList.contains('garage'), hidden: document.hidden, vis: document.visibilityState, pause: (document.getElementById('bPause') || {}).textContent })"));
+    if (!nR) { await ev("(()=>{const b=document.getElementById('bPause'); if (b) b.click(); return 1;})()"); nR = await drawn(); log('after the pause button: renders in 3 s: ' + nR); }
+    R.ghostRenders = nR;
+    if (!nR) { try { R.ghostWhy = await J(require('./page_rig.js').WHY); } catch (e) { R.ghostWhy = 'WHY failed: ' + e.message; } log('ghost: NO FRAMES DRAWN - stopped; page_rig WHY: ' + JSON.stringify(R.ghostWhy).slice(0, 600)); CASES.length = 0; }
+    for (const cs of CASES) {
+      let p;
+      if (cs === 'dusk') {
+        const day = await J(`(() => { let lo = 15, hi = 23.5; const D = '2026-09-10'; for (let i = 0; i < 20; i++) { const m = 0.5 * (lo + hi); DAY_CLOCK.set({ date: D, localHours: m, rate: 0, cloudCover: 0.45, cloudType: 'cu' }); const s = Math.asin(DAY_CLOCK.day().sun[1]) * 180 / Math.PI; if (s > -2.5) lo = m; else hi = m; } return { date: D, localHours: 0.5 * (lo + hi), rate: 0, cloudCover: 0.45, cloudType: 'cu' }; })()`);
+        p = await place({ name: 'ghost_dusk', day, where: 'tree', d: 90, h: 1.8, pitch: 6 });
+      } else {
+        const dz = await J(`(() => { const P = WEATHER_PLAN; for (const B of P.BLOCKS) { const j0 = SOLAR.jdn(2026, +B.day1.slice(0, 2), +B.day1.slice(3, 5)); const i = (B.days || []).findIndex(D => D.id === 'grey-drizzle'); if (i >= 0) { const c = SOLAR.civil(j0 + i); return c.y + '-' + String(c.m).padStart(2, '0') + '-' + String(c.d).padStart(2, '0'); } } return null; })()`);
+        if (!dz) { log('ghost: no grey-drizzle day in the plan'); continue; }
+        await ev(`(DAY_CLOCK.set({ plan: { id: 'season' }, date: '${dz}', localHours: 12, rate: 0 }), 1)`); await ev(FRAMES(30)); await sleep(1500);
+        // the ridge: from the stand's spot, 20 m up, the bearing whose terrain stands highest under 11 deg, 0.8-9 km out
+        p = await J(`(() => { const cg = FLIGHT_PROBE.camGet().target, W = FLIGHT_PROBE.world(), g = Math.max(0, W.terrainH(cg[0], cg[2])), ey = g + 20; let best = null;
+          for (let a = 0; a < 360; a += 4) { const s = Math.sin(a * Math.PI / 180), c = -Math.cos(a * Math.PI / 180); let m = -1;
+            for (let d = 800; d <= 9000; d += 150) { const e = Math.atan2(W.terrainH(cg[0] + s * d, cg[2] + c * d) - ey, d); if (e > m) m = e; }
+            if (m < 0.19 && (!best || m > best.e)) best = { a, e: m }; }
+          return best ? { x: cg[0], y: ey, z: cg[2], yaw: best.a * Math.PI / 180, ridgeDeg: +(best.e * 180 / Math.PI).toFixed(2), date: '${dz}', rain: DAY_CLOCK.day().rain } : null; })()`);
+        if (p) { p.pitch = Math.max(0, p.ridgeDeg * 0.6) * DEG; await ev(`(LT.go(${JSON.stringify({ x: p.x, y: p.y, z: p.z, yaw: p.yaw, pitch: p.pitch })}), 1)`); await ev(FRAMES(90)); await sleep(6000); await ev(FRAMES(30)); }
+      }
+      if (!p) { log('ghost: no spot for ' + cs); continue; }
+      const C = R.ghost[cs] = { eye: p, sunDeg: await ev('Math.asin(DAY_CLOCK.day().sun[1]) * 180 / Math.PI'), rain: await ev('DAY_CLOCK.day().rain || 0'), mistLive: null, rows: {} };
+      for (const [vn, v] of VARS) {
+        await ev(`(CLOUDS.S.depthRP = ${v.rp}, CLOUDS.S.temporal = ${v.hist === 0 ? 0 : 1}, FMIST.S.force = ${v.mist === 0 ? MIST_OFF : MIST_ON}, 1)`);
+        await ev(FRAMES(20));
+        if (C.mistLive == null && v.mist !== 0) C.mistLive = await ev('(ATMO.apUniforms.uMist.value[35] || 0)');
+        for (const [sp, dd] of [['fast', fast], ['slow', 1], ['hold', 0]]) {   // hold: no turn, the same 36 frames apart - what changes on its own (the rain falling, the mist drifting): the baseline a lag is read against
+          const pose = { x: p.x, y: p.y, z: p.z, yaw: p.yaw - (12 * dd * DEG) / 2, pitch: p.pitch };
+          let g; try { g = await J(`LT.ghost(${JSON.stringify(pose)}, ${dd * DEG})`); } catch (e) { log(`ghost ${cs} ${vn} ${sp}: FAILED ${String(e.message).slice(0, 160)}`); C.rows[vn + '_' + sp] = { err: String(e.message).slice(0, 300) }; save(); continue; }   // (05:13: one call past 150 s ended the run)
+          if (!g.jpgM) { log(`ghost ${cs} ${vn} ${sp}: NO FRAMES ${JSON.stringify(g).slice(0, 300)}`); C.rows[vn + '_' + sp] = g; continue; }
+          if (sp === 'fast' && (vn === 'asis' || vn === 'fix')) { wr(`ghost_${cs}_${vn}_moving.jpg`, g.jpgM); wr(`ghost_${cs}_${vn}_still.jpg`, g.jpgS); wr(`ghost_${cs}_${vn}_diff.png`, g.heat); }
+          delete g.jpgM; delete g.jpgS; delete g.heat; C.rows[vn + '_' + sp] = g;
+          log(`ghost ${cs} ${vn} ${sp} (${dd} deg/frame): ${g.ghostPx} px (far sky ${g.farShare} % over, silhouette ${g.silPx} px, objects ${g.objPct} %, profile by 16 px ${JSON.stringify(g.profile16.slice(0, 12))}, miss ${(+g.yawMiss).toExponential(1)})`);
+        }
+        save();
+      }
+      await ev(`(CLOUDS.S.depthRP = 1, CLOUDS.S.temporal = 1, FMIST.S.force = null, 1)`);
+    }
   } else if (flag('stills')) {
     const G = { date: '2026-06-22', utc: 4.6 * 3600, rate: 0, cloudCover: 0, cloudType: 'cu' };
     const shots = [['stand_noon', 'stand', CLEAR], ['stand_golden', 'stand', G], ['canopy_noon', 'canopy', CLEAR], ['canopy_golden', 'canopy', G]];

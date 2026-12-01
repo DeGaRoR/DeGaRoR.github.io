@@ -271,7 +271,8 @@ const PAGE = `(() => {
     // THE ROLL-OUT'S COVER (WS-107's 00:27 slot, 30 Nov): the boot's cover now lifts at ~50 s and the world round the stand (the
     // impostor bake among it) streams in under the ROLL-OUT's cover instead - still up 70 s later, so rig.fly's 8 Go presses all
     // returned at app.js's BOOT-LOOP-GUARD and nothing flew (29 Nov the same work sat inside a 246 s boot). One press, then the
-    // cover is waited for (up to 6 min, BOOT.state 'gone'), then the usual presses
+    // cover is waited for (up to 6 min, BOOT.state 'gone'), then the usual presses. (page-rig-fly, 1 Dec: rig.fly waits for the
+    // cover itself now; this stays as the belt to its braces)
     if (!rig.flying) { await rig.fly({ tries: 1, need: false });
       if (!rig.flying) { const tc = Date.now(); let bs = '';
         while (Date.now() - tc < 360000) { bs = await rig.ev("window.BOOT ? BOOT.state : 'none'"); if (bs === 'gone' || bs === 'none') break; await new Promise(r => setTimeout(r, 2000)); }

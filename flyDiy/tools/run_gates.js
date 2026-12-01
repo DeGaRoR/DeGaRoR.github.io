@@ -123,6 +123,7 @@ const GATES = [
   { id: 'ATMO', file: '_atmo_check.js', tier: 'core' },
   { id: 'FMIST', file: '_fmist_check.js', tier: 'core' },   // FOREST-MIST (2026-11-10): off is identical, the map, the weather's law, the row
   { id: 'CLOUD', file: '_cloud_check.js', tier: 'core' },
+  { id: 'CLOUDGHOST', file: '_cloudghost_check.js', tier: 'core' },   // WS-149 (1 Dec): the clouds' depth read where the ray was last frame; the box's fast-turn record <= 1 px
   { id: 'FARSLOTS', file: '_farslots_check.js', tier: 'core' },   // PERF-LEAD 29 Nov: the far terrain's slot rows draw exactly their cut (the transparent mountains of L40N)
   { id: 'RAIN', file: '_rain_check.js', tier: 'core' },   // RAIN step 1 (LOOK-1, 16 Nov): the rain field - the weather map's A channel, rainAt, a dry day dry
   { id: 'GE', file: 'test_ground_effect.js', tier: 'core' },
@@ -614,6 +615,7 @@ const GATES = [
   // And NEAR FIRST (?nearfirst=1): the held strips stand coarse at the load, land one a task, each byte-equal to the inline
   // build, the end state one refined mesh a strip, unmerged. Two page processes one after the other
   { id: 'STRIPWORKER', file: '_stripworker_check.js', tier: 'core', wall: 480 },
+  { id: 'STRIPINC', file: '_stripinc_check.js', tier: 'core', wall: 300 },   // WS-132: after a scenery edit, the strips stood again one by one = a full repaint, strip by strip; unmerged at load
   // PERF-WORLDBUILD (22 Nov 2026): the premises' patch sampled from the house worker's answers (?patchw=1) is the page's own,
   // byte for byte, every chunk read from the worker; the other families untouched. Two page processes one after the other
   { id: 'PATCHWORKER', file: '_patchworker_check.js', tier: 'core', wall: 300 },
@@ -668,6 +670,7 @@ const GATES = [
   { id: 'TERRAINMATCH', file: '_terrainmatch_check.js', tier: 'core', wall: 240 },   // TERRAIN-MATCH G2115-G2119: the drawn ground the solver's at every stand / strip / lane / over-run (the 1 m tier under the aeroplane), the wheels on it, no budget's triangles grown
   { id: 'SHADOWSKY', file: '_shadowsky_check.js', tier: 'core' },   // A2-SHADOW-SKY G650-G655: the PCF bias under the reversed buffer + a still kernel, the craft's shadow at any height, the mirror's clip, cloud sync, the cover pass, the pause
   { id: 'LOOKS', file: '_looks_check.js', tier: 'core' },   // B4a-LOOKS G750-G754: the patch's border (tuck + ring sink), the drawn lakes (filled / coastal), the sea's cut + grid + mouths, the texture libraries after a failed map, the cover ring's water
+  { id: 'PAPIOFF', file: '_papioff_check.js', tier: 'core' },   // WS-144 (the user 1 Dec: "the papi/vasi lights do not disappear when unselected"): none at an end = nothing drawn, no unit in any pool, day and night, the next frame; back when switched on; every overlay builder hands pattern_vis the aerodrome
   { id: 'RWYLIGHTS', file: '_rwylights_check.js', tier: 'core' },   // POLISH-1 G1066: no elevated runway light on another strip or a pavement (Jolene, the procedural world); G1415: the WWII-style fitting (elevated + flush in one geometry), the glow layer's law, one fixture + one glow draw a strip
   { id: 'LAKEBED', file: '_lakebed_check.js', tier: 'core' },   // LAKE-HOLES G1335-G1339: no lake edge has a gap - the ground is not cut under a lake (no lake discard, one far material), the bed carved under every drawn lake's water, continuous across every line, the physics' water over it
   // the external asset store (2026-09-01): referenced == present both ways,
@@ -1094,7 +1097,14 @@ const GATES = [
   // the baked raster agrees with the live composition (WORLD-V2 6.3), and no
   // catalogue key is a literal in the editor (the contract held).
   { id: 'PREMISES', file: '_premises_check.js', tier: 'core' },
-  { id: 'PARKING', file: '_parking_check.js', tier: 'core' },   // PARKING-AREA (13 Nov): an area the parked fleet fills (25_airfield fleetSpots)
+  { id: 'PARKING', file: '_parking_check.js', tier: 'core' },
+  // WS-146 (the user 1 Dec): A SITE'S FENCES OFF - its runs and its items' lot fences, through the page's own placement code
+  // (the cook's harness): as built, none, one lot alone, back; the save; the editor's rows
+  { id: 'FENCES', file: '_fences_check.js', tier: 'core', wall: 120 },
+  // WS-142 (the user 30 Nov): PLACEABLE ROCKS - the tree pack's rocks as AFB-0220's ground pieces from the editor's rock tool:
+  // sink and lean through compose, the save round-trip, the seeded scatter, one instance list a kind a cell, the hit chain
+  // (its lean's lift) and the stock aeroplane stopped by a placed boulder
+  { id: 'ROCKS', file: '_rocks_check.js', tier: 'core', wall: 120 },   // PARKING-AREA (13 Nov): an area the parked fleet fills (25_airfield fleetSpots)
   // G2890 (SCENERY-ED-1): the scenery editor's HAND, headless - premises_ui.js under a DOM stub on the real core: a polygon's
   // corner added on its edge / picked / removed / subdivided / undone, the round pad, the smooth road's handles, the plot pick (~1 s)
   { id: 'SCENERYED', file: '_scenery_ed_check.js', tier: 'core' },

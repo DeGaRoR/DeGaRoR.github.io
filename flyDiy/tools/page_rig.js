@@ -5,7 +5,8 @@
 //
 // A MODULE:
 //   const rig = await require('./page_rig.js').start({ cap: 600, q: 'glint=0', size: '1600x900' });
-//   await rig.fly();                      // Go until FLYING (BOOT gone, mode-fly, no mode-ws, no rollShot, sim t rising);
+//   await rig.fly();                      // Go until FLYING (BOOT gone, mode-fly, no mode-ws, no rollShot, sim t rising); a loading
+//                                         // cover (the boot's or the roll-out's) waited for up to 6 min, never pressed through;
 //                                         // a float / hull build's start dialog answered: { launch: 'water' (default) | 'trailer' };
 //                                         // then the world must DRAW: an open fleet screen / new-plane panel closed (Escape),
 //                                         // the AA renders > 0 a second, else a throw naming the hold (rig.plane.aaPerS)
@@ -69,6 +70,13 @@ const getJSON = url => new Promise((res, rej) => { http.get(url, r => { let b = 
 const httpOk = url => new Promise(res => { const q = http.get(url, r => { r.resume(); res(r.statusCode > 0 && r.statusCode < 500); }); q.on('error', () => res(false)); q.setTimeout(3000, () => { q.destroy(); res(false); }); });
 const parseSize = s => Array.isArray(s) ? s.map(Number) : String(s || '1600x900').split('x').map(Number);
 const REAL_GPU = g => /NVIDIA|AMD|Radeon|Intel/i.test(g || '') && !/SwiftShader|llvmpipe|Software|Basic Render/i.test(g || '');
+// PAGE-RIG-FLY (1 Dec): THE COVER - a loading screen up (the boot's, or the roll-out's: BOOT.state back to 'loading' while the
+// world round the stand streams in), BOOT.current named; and each poll's decision of fly()'s loop (pure, GATE PAGERIG 4f):
+// flying -> 'done'; the cover up -> 'wait' (never a press under it: app.js's BOOT-LOOP-GUARD returns it); the presses spent ->
+// 'stop'; else 'press'
+const COVER = "(() => { const B = window.BOOT; if (!B) return { up: false, state: 'none' }; let cur = B.current; if (cur && typeof cur === 'object') cur = cur.key || cur.name || cur.label || '(object)';" +
+  " const busy = typeof B.busy === 'function' ? !!B.busy() : false; return { up: B.state !== 'gone' || busy, state: B.state, busy, current: cur == null ? null : String(cur).slice(0, 80) }; })()";
+const flyStep = (c, flying, presses, tries) => flying ? 'done' : (c && c.up) ? 'wait' : presses >= tries ? 'stop' : 'press';
 // (page-rig-2) THE ANCHOR: the aircraft's CG from the sim, camGet().target the cross-check; see the header. Pure, for GATE PAGERIG
 const ORIGIN_R = 5, STALE_M = 25;
 const okP = p => Array.isArray(p) && p.length === 3 && p.every(Number.isFinite);
@@ -274,14 +282,38 @@ async function start(o) {
     if(o.live){const r=await require('./perf/native_fly_wait')({timeoutMs:fo.timeoutMs||180000,sleep,
       state:()=>rig.J(`({t:(${SIMT}),ready:document.body.classList.contains('mode-fly')&&!document.body.classList.contains('mode-ws')&&!document.body.classList.contains('rollShot')&&BOOT.state==='gone'&&!BOOT.busy(),garage:document.body.classList.contains('mode-ws'),roll:document.body.classList.contains('rollShot'),busy:BOOT.state!=='gone'||BOOT.busy()})`),
       click:()=>rig.ev("(()=>{const b=document.getElementById('bGo');if(b&&!b.disabled)b.click();" + LAUNCH_ANSWER(launch) + ";return !!b;})()"),progress:s=>log('native flight wait '+JSON.stringify(s))});rig.flying=r.ok;
-    }else for (let a = 0; a < tries && !rig.flying; a++) {
-      await rig.ev("(() => { const b = document.getElementById('bGo'); if (b) b.click(); return !!b; })()");
-      await sleep(400); const la = await rig.ev(LAUNCH_ANSWER(launch)); if (la) log('launch dialog answered: ' + la);
-      await sleep(fo.waitMs || 6000);
-      const ta = await rig.ev(SIMT); await sleep(1500); const tb = await rig.ev(SIMT);
-      rig.flying = ta >= 0 && tb > ta; log('fly try ' + (a + 1) + ': sim t ' + ta + ' -> ' + tb + ', body ' + await rig.ev('document.body.className'));
+    }else{
+      // PAGE-RIG-FLY (1 Dec; A0: the box's biggest waste - WINCH-LAND two slots, A0-RAMP three, GARAGE-VIEW one, 30 Nov-1 Dec):
+      // THE COVER IS WAITED FOR, NEVER PRESSED THROUGH. The boot's cover lifts at ~50 s now and the world round the stand (the
+      // impostor bake among it) streams in under the ROLL-OUT's cover, BOOT.state back to 'loading' for 70 s and more; every Go
+      // pressed under it returns at app.js's BOOT-LOOP-GUARD - the old loop spent its 8 presses there and threw. Now: one press,
+      // then the cover is polled (BOOT.state, BOOT.busy(), BOOT.current logged every 15 s) up to fo.coverMs (6 min, all the
+      // cover's time in this call), and only with the cover down is the sim's clock read - flying, done; not flying, the next
+      // press (fo.tries in all). flyStep (pure, GATE PAGERIG 4f) is each poll's decision.
+      const coverMs = fo.coverMs || 360000;
+      let presses = 0, coverT = 0, lastLog = 0, lastC = null;
+      for (;;) {
+        const c = await rig.J(COVER); lastC = c;
+        let flying = false, ta = -1, tb = -1;
+        if (!c.up) { ta = await rig.ev(SIMT); await sleep(1500); tb = await rig.ev(SIMT); flying = ta >= 0 && tb > ta;
+          if (presses) log('fly check after press ' + presses + ': sim t ' + ta + ' -> ' + tb + ', body ' + await rig.ev('document.body.className')); }
+        const step = flyStep(c, flying, presses, tries);
+        if (step === 'done') { rig.flying = true; break; }
+        if (step === 'stop') break;
+        if (step === 'wait') {
+          if (coverT >= coverMs) { log('the cover stayed up ' + Math.round(coverT / 1000) + ' s: ' + JSON.stringify(c)); break; }
+          if (coverT - lastLog >= 15000 || !coverT) { log('the cover is up (' + Math.round(coverT / 1000) + ' s): ' + JSON.stringify(c)); lastLog = coverT; }
+          await sleep(2000); coverT += 2000; continue;
+        }
+        await rig.ev("(() => { const b = document.getElementById('bGo'); if (b) b.click(); return !!b; })()"); presses++;
+        await sleep(400); const la = await rig.ev(LAUNCH_ANSWER(launch)); if (la) log('launch dialog answered: ' + la);
+        log('Go pressed (' + presses + ' of ' + tries + ')' + (coverT ? ', the cover up ' + Math.round(coverT / 1000) + ' s so far' : ''));
+        await sleep(fo.waitMs || 6000);
+      }
+      rig.coverS = Math.round(coverT / 1000); rig.presses = presses;
+      if (!rig.flying) rig.lastCover = lastC;
     }
-    if (!rig.flying) { const w = await rig.why(); log('WHY ' + JSON.stringify(w)); if (fo.need !== false) throw new Error(o.live?'page_rig: native flight readiness deadline (no two advancing sim samples)':'page_rig: not flying after ' + tries + ' Go clicks (the free eye would be inert)'); return false; }
+    if (!rig.flying) { const w = await rig.why(); log('WHY ' + JSON.stringify(w)); if (fo.need !== false) throw new Error(o.live?'page_rig: native flight readiness deadline (no two advancing sim samples)':'page_rig: not flying after ' + (rig.presses || 0) + ' Go presses, the cover up ' + (rig.coverS || 0) + ' s' + (rig.lastCover && rig.lastCover.up ? ' and still up (' + JSON.stringify(rig.lastCover) + ')' : '') + ' (the free eye would be inert)'); return false; }
     // (page-rig-4) FLYING IS NOT DRAWING: a UI hold returns the loop before the world - close it (Escape, as a player does)
     // and see the AA render before going on; a hold that stays is named (rig.why().uiHolds) and the run stops
     let aa = 0, uh = [];
@@ -446,5 +478,5 @@ async function cli(argv) {
   return bad ? 1 : 0;
 }
 
-module.exports = { start, parseViews, cli, REAL_GPU, SIMT, LAUNCH_ANSWER, UI_HOLDS, ESCAPE, AA_RATE, BOOT_HEALTH, PAGE_HOOK, WHY, RAFRATE, SETTLE_RAF, pickAnchor, frameVerdict, ANCHOR, INFRAME, ORIGIN_R, STALE_M };
+module.exports = { start, parseViews, cli, REAL_GPU, SIMT, COVER, flyStep, LAUNCH_ANSWER, UI_HOLDS, ESCAPE, AA_RATE, BOOT_HEALTH, PAGE_HOOK, WHY, RAFRATE, SETTLE_RAF, pickAnchor, frameVerdict, ANCHOR, INFRAME, ORIGIN_R, STALE_M };
 if (require.main === module) cli(process.argv.slice(2)).then(c => process.exit(c), e => { console.error('page_rig: ' + (e && e.stack || e)); process.exit(1); });

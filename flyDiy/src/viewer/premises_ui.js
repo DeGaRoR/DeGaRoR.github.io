@@ -40,7 +40,7 @@ const SECTIONS = [
   { k: 'zones',      label: 'ZONES',      icon: '▦',  tools: ['select', 'zone', 'probe'] },
   { k: 'vegetation', label: 'TREES',      icon: '♣',  tools: ['select', 'forest', 'biome', 'clear', 'tree', 'probe'] },
   { k: 'sites',      label: 'SITES',      icon: '⌂',  tools: ['select', 'building', 'theme', 'cable', 'probe'] },
-  { k: 'objects',    label: 'OBJECTS',    icon: '⚑',  tools: ['select', 'prop', 'billboard', 'aircraft', 'animal', 'probe'] },
+  { k: 'objects',    label: 'OBJECTS',    icon: '⚑',  tools: ['select', 'prop', 'rock', 'billboard', 'aircraft', 'animal', 'probe'] },   // (WS-142: 'rock')
   { k: 'assets',     label: 'ASSETS',     icon: '▣',  tools: ['select', 'place', 'scatter'] },   // G2914: the model placer
   { k: 'file',       label: 'FILE',       icon: '▤',  tools: [] },
   { k: 'view',       label: 'VIEW',       icon: '◎',  tools: [] },
@@ -66,8 +66,9 @@ const ICONS = {
   sounds: 'M2.5 7h3l4-3.5v11l-4-3.5h-3Z|M12 6.5a3.5 3.5 0 0 1 0 5|M14 4.5a6.3 6.3 0 0 1 0 9',
 };
 const iconSvg = k => { const d = ICONS[k]; if (!d) return null; const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 0 18 18'); svg.setAttribute('aria-hidden', 'true'); for (const q of d.split('|')) { const pth = document.createElementNS('http://www.w3.org/2000/svg', 'path'); pth.setAttribute('d', q); svg.appendChild(pth); } return svg; };
-const TOOL_LABEL = { area: 'an area', rect: 'a rectangle', concrete: 'concrete', parking: 'parking', dock: 'a dock', hatch: 'keep clear', place: 'place a model', scatter: 'scatter', select: 'select', flatten: 'flatten', raise: 'raise / lower', ramp: 'slope', material: 'material', road: 'trace a road', surface: 'surface', zone: 'zone', forest: 'forest', biome: 'vegetation', clear: 'no trees', tree: 'a tree', runway: 'runway', apron: 'apron / taxiway', pad: 'round pad', stand: 'the stand', building: 'a building', theme: 'the mine (theme)', cable: 'a cable', prop: 'a prop', billboard: 'a billboard', aircraft: 'an aeroplane', animal: 'animals', probe: 'probe', soundpt: 'a point sound', soundarea: 'a sound area' };
+const TOOL_LABEL = { area: 'an area', rect: 'a rectangle', concrete: 'concrete', parking: 'parking', dock: 'a dock', hatch: 'keep clear', place: 'place a model', scatter: 'scatter', select: 'select', flatten: 'flatten', raise: 'raise / lower', ramp: 'slope', material: 'material', road: 'trace a road', surface: 'surface', zone: 'zone', forest: 'forest', biome: 'vegetation', clear: 'no trees', tree: 'a tree', runway: 'runway', apron: 'apron / taxiway', pad: 'round pad', stand: 'the stand', building: 'a building', theme: 'the mine (theme)', cable: 'a cable', prop: 'a prop', billboard: 'a billboard', aircraft: 'an aeroplane', animal: 'animals', rock: 'a rock', probe: 'probe', soundpt: 'a point sound', soundarea: 'a sound area' };
 const TOOL_HELP = {
+  rock: 'pick a rock in the palette and click the ground: ONE record, solid to the aeroplane (a boulder, a slab, a coast rock - the tree pack\'s rocks). The inspector turns it, sizes it, sinks it, leans it, and scatters a group round it',   // WS-142
   // G2890 (the user: "I don't know how to edit an existing polygon"): the shape's whole grammar, said where the tool is
   select: 'click a feature to select it. Its shape: drag an orange disc to move a corner, a faint one to add a corner there, click its edge to add one; click a corner (white) and Del removes it - Del with no corner picked deletes the feature. A smooth road: drag a cyan disc to bend it',
   flatten: 'click the corners of the flat, then ✓ close (or double-click)',
@@ -112,7 +113,7 @@ function materialSets() {
 }
 const TWO_POINT_TOOLS = { runway: 'runways', pad: 'areas', rect: 'areas', parking: 'areas' };   // (G2890: the round pad - its centre, then its rim; G2910: a rectangle's two corners)
 const LINE_TOOLS = { road: 'roads' };
-const POINT_TOOLS = { tree: 'objects', building: 'sites', theme: 'sites', prop: 'objects', billboard: 'objects', aircraft: 'objects', animal: 'objects' };
+const POINT_TOOLS = { rock: 'objects', tree: 'objects', building: 'sites', theme: 'sites', prop: 'objects', billboard: 'objects', aircraft: 'objects', animal: 'objects' };
 const OBJ_PICK = { prop: null, billboard: null, aircraft: null, animal: null };   // what the prop, billboard, aircraft and animal tools stand
 let PALETTE_KEY = null;   // the building the 'building' tool stands
 let SITE_THEME = null;    // the site theme the 'theme' tool stands (VILLAGE_GEN.THEMES; G393.3)
@@ -154,6 +155,14 @@ function objectKeys(kind, rec) {
     if (!AN || !AN.list) return [];
     const K = { land: 'on the ground', sea: 'in the water', air: 'in the air' };
     return AN.list().map(a => [a.key, (K[a.kind] || a.kind) + ' \u00b7 ' + (a.label || a.key) + ' (' + a.length.toFixed(1) + ' m)']);
+  }
+  // WS-142 THE ROCKS: the tree pack's ROCK kind (trees.js treeList('rock') - the collection's subjects; a placed one is AFB-0220's
+  // ground piece: a record tree, solid as TREE_HITS.lying's chain), labelled by collection and footprint
+  if (kind === 'rock') {
+    const TL = typeof treeList === 'function' ? treeList : ((typeof window !== 'undefined' && window.treeList) || null);
+    if (!TL) return [];
+    return TL('rock').map(e => { const bb = e.sub && e.sub.bb, d = bb ? ' (' + (bb[3] - bb[0]).toFixed(1) + ' x ' + (bb[5] - bb[2]).toFixed(1) + ' x ' + (bb[4] - bb[1]).toFixed(1) + ' m)' : '';
+      return [e.key, String(e.col && e.col.name || '').replace(/\.glb$/, '').replace(/_/g, ' ') + ' · ' + String(e.sub && (e.sub.name || e.sub.id) || e.key.split('|')[1] || '') + d]; });
   }
   if (kind === 'prop') {
     const PR = typeof PROP_REG !== 'undefined' ? PROP_REG : ((typeof window !== 'undefined' && window.PROP_REG) || null);   // a script-scope const of flight_core.js
@@ -856,11 +865,14 @@ function mount(host, ctx) {
       if (T.pts.length < 2) { strip.status('click the other end'); return; }
       const a = T.pts[0], b = T.pts[1];
       const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-      if (len < 150) { strip.status('refused: a strip is at least 150 m (' + len.toFixed(0) + ')'); return; }
+      // (WS-145, the user 1 Dec: "restrictions on length, slope, width are useless and should never be blocking") only two clicks
+      //  on one spot are refused (no strip to draw); a short one is drawn and WARNED about (the checks panel)
+      if (!(len >= 1)) { strip.status('click the other end away from the first'); return; }
+      if (len < PG.STRIP_WARN_LEN) strip.status('a short strip: ' + len.toFixed(0) + ' m (under ' + PG.STRIP_WARN_LEN + ' m warns, it ships)');
       const e = Object.assign({ id: PG.newId(rec, 'runways') }, JSON.parse(JSON.stringify(PG.RUNWAY_DEF)), { name: 'strip ' + (rec.layers.runways.length + 1), c: [+((a[0] + b[0]) / 2).toFixed(2), +((a[1] + b[1]) / 2).toFixed(2)], hdg: +Math.atan2(b[1] - a[1], b[0] - a[0]).toFixed(4), len: +len.toFixed(1), wid: 24 });
       // (BUMPINESS, the user 16 Nov: "dirt runways come with a default 2 as base bumpiness" - two dots of the strip table, chaos 0.4):
       // a new strip (grass, unpaved) is born bumpy; its own seed from its id (a paved strip: drop its micro from the record)
-      e.micro = { chaos: 0.4, seed: [...String(e.id)].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 997, 7) };
+      e.micro = { chaos: 0.4, seed: PG.microSeed(e.id) };
       run({ layer: 'runways', id: e.id, before: null, after: e, label: 'runway ' + e.id });
       // (G3016, the user 12 Oct: two strips stacked - rev 24's w1 + w4: the tool stayed armed after a strip, so the next two
       //  clicks drew another) a strip placed hands the tool back to SELECT; another strip is the runway tool picked again
@@ -1090,7 +1102,7 @@ function mount(host, ctx) {
         const fixed = drag.runway === 'e0' ? E.end1 : E.end0, mv = [L[0], L[1]];
         const a = drag.runway === 'e0' ? mv : fixed, b = drag.runway === 'e0' ? fixed : mv;
         const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-        if (len >= 150) { e.c = [+((a[0] + b[0]) / 2).toFixed(2), +((a[1] + b[1]) / 2).toFixed(2)]; e.hdg = +Math.atan2(b[1] - a[1], b[0] - a[0]).toFixed(4); e.len = +len.toFixed(1); }
+        if (len >= 1) { e.c = [+((a[0] + b[0]) / 2).toFixed(2), +((a[1] + b[1]) / 2).toFixed(2)]; e.hdg = +Math.atan2(b[1] - a[1], b[0] - a[0]).toFixed(4); e.len = +len.toFixed(1); }
       }
     }
     else if (drag.round) {
@@ -1263,10 +1275,11 @@ function mount(host, ctx) {
     }
     if (tool === 'place') { const id = placeAsset(L); if (id) { strip.status('dropped ' + id + ' (' + ASSET.key + ') - click to drop another, Esc stops'); } return; }
     if (tool === 'scatter') { scatterAsset(L); return; }
-    if (tool === 'prop' || tool === 'billboard' || tool === 'aircraft' || tool === 'animal') {
+    if (tool === 'prop' || tool === 'billboard' || tool === 'aircraft' || tool === 'animal' || tool === 'rock') {
       const key = OBJ_PICK[tool] || (objectKeys(tool, rec)[0] || [null])[0];
       if (!key) { strip.status('no ' + tool + ' to place here'); return; }
-      const e = tool === 'animal' ? animalRecord(key, L) : tool === 'prop' ? { id: PG.newId(rec, 'objects'), kind: 'prop', key, x: +L[0].toFixed(2), z: +L[1].toFixed(2), yaw: 0, dy: 0, on: 'ground' }
+      const e = tool === 'rock' ? { id: PG.newId(rec, 'objects'), kind: 'tree', key, x: +L[0].toFixed(2), z: +L[1].toFixed(2), size: 1, yaw: +(Math.random() * 6.28).toFixed(2) }   // WS-142: a ground piece
+              : tool === 'animal' ? animalRecord(key, L) : tool === 'prop' ? { id: PG.newId(rec, 'objects'), kind: 'prop', key, x: +L[0].toFixed(2), z: +L[1].toFixed(2), yaw: 0, dy: 0, on: 'ground' }
               : tool === 'aircraft' ? { id: PG.newId(rec, 'objects'), kind: 'aircraft', key, x: +L[0].toFixed(2), z: +L[1].toFixed(2), yaw: 0 }
                                 : { id: PG.newId(rec, 'objects'), kind: 'billboard', key, x: +L[0].toFixed(2), z: +L[1].toFixed(2), yaw: 0, w: 3.6 };
       run({ layer: 'objects', id: e.id, before: null, after: e, label: tool + ' ' + e.id });
@@ -1654,8 +1667,10 @@ function mount(host, ctx) {
       const nm = $('input', { type: 'text', value: e.name || '' }); nm.className = 'pr-name'; nm.onchange = () => ed(x => { x.name = nm.value; }, 'name of ' + id); insp.appendChild(nm);
       numRow(insp, 'centre x (m)', () => e.c[0], v => ed(x => { x.c = [+v.toFixed(2), x.c[1]]; }, 'centre of ' + id, 'cx'), metres);
       numRow(insp, 'centre z (m)', () => e.c[1], v => ed(x => { x.c = [x.c[0], +v.toFixed(2)]; }, 'centre of ' + id, 'cz'), metres);
-      rows.slider(insp, 'length (m)', 150, 3000, 5, () => e.len, v => ed(x => { x.len = v; }, 'length of ' + id, 'len'), v => v.toFixed(0) + ' m');
-      rows.slider(insp, 'width (m)', PG.STRIP_MIN_WID, 300, 1, () => e.wid,   // (G3019 (2): a water lane is 200 m wide; SKYLINE-RESORT: from the strip's least width, 6 m)
+      rows.slider(insp, 'length (m)', 10, 3000, 5, () => e.len,   // (WS-145: the thumb from 10 m; typed, any length over 0 is kept - under 150 m warns)
+        v => ed(x => { x.len = v; }, 'length of ' + id, 'len'), v => v.toFixed(0) + ' m');
+      rows.slider(insp, 'width (m)', 1, 300, 0.5, () => e.wid,   // (WS-145: from 1 m; typed, any width over 0 kept - under 6 m warns)
+          // (G3019 (2): a water lane is 200 m wide; SKYLINE-RESORT: from the strip's least width, 6 m)
         v => ed(x => { x.wid = v; }, 'width of ' + id, 'wid'), v => v.toFixed(0) + ' m');
       rows.slider(insp, 'heading (°)', -180, 180, 1, () => e.hdg * 180 / Math.PI, v => ed(x => { x.hdg = v * Math.PI / 180; }, 'heading of ' + id, 'hdg'), v => v.toFixed(0) + '°');
       // THE SURFACE (v9; ONE SURFACE, 18 Oct): what the strip is drawn as IS what the wheels feel - the look sets both
@@ -1674,6 +1689,20 @@ function mount(host, ctx) {
         }, 'look of ' + id));
       if (WATER) rows.note(insp, 'a floats lane: on the water\'s own level - nothing graded, painted or lit; the floats land on it, the slips (its plots) stand on the shore');
       if (PG.RUNWAY_LOOKS[e.look || 'grass'] && PG.RUNWAY_LOOKS[e.look || 'grass'].cls) pavRows(e, id, 'runways', ed, PG.RUNWAY_LOOKS[e.look || 'grass']);
+      // THE BUMPS (WS-133, the user 30 Nov: "I can't set the bumpiness through the editor, I should be able"): the strip's micro field -
+      // the bumpiness (chaos: 0 flat, 0.2 class B ... 1 class F), then each knob it derives, overridden here and saved with the strip.
+      // The ground's own: the wheels and the drawn strip carry it, the surface stays the look's (PG.microSet, GATE MICRO 6)
+      if (!WATER) {
+        rows.slider(insp, 'bumpiness', 0, 1, 0.05, () => (e.micro && +e.micro.chaos > 0 ? +e.micro.chaos : 0), v => ed(x => { PG.microSet(x, 'chaos', v); }, 'bumpiness of ' + id, 'mChaos'),
+          v => v > 0 ? v.toFixed(2) + ' (ISO class ' + 'ABCDEF'[Math.min(5, Math.round(v * 5))] + ')' : 'flat');
+        const MK = PG.microKnobs(e);
+        if (MK) {
+          for (const [k, label, lo, hi, st, unit] of PG.MICRO_ROWS) rows.slider(insp, label, lo, hi, st, () => MK[k], v => ed(x => { PG.microSet(x, k, v); }, label + ' of ' + id, 'm_' + k),
+            v => (st >= 1 ? v.toFixed(0) : v.toFixed(2)) + (unit ? ' ' + unit : '') + (e.micro[k] === undefined ? ' (the bumpiness\'s)' : ''));
+          rows.button(insp, 'knobs back to the bumpiness', () => ed(x => { PG.microSet(x, 'reset'); }, 'bump knobs of ' + id));
+          rows.note(insp, 'the bumps are the ground: the wheels feel what is drawn; a knob set here stays (saved with the strip) until "back to the bumpiness"');
+        }
+      }
       // THE ONE-WAY STRIP (v9): which end the landing comes over in calm air; a ridge at one end wants the other
       rows.pills(insp, 'approach', [['', 'either end', 'the pilot picks the runway direction nearest its inbound track'], ['0', 'over end 0', 'land toward end 1, depart the other way'], ['1', 'over end 1', 'land toward end 0']], () => (e.approach === 0 || e.approach === 1) ? String(e.approach) : '',
         v => ed(x => { x.approach = v === '' ? null : +v; }, 'approach of ' + id));
@@ -1762,6 +1791,10 @@ function mount(host, ctx) {
       numRow(insp, 'z (m)', () => e.at.z, v => ed(x => { x.at = Object.assign({}, x.at, { z: +v.toFixed(2) }); }, 'place of ' + id, 'atz'), metres);
       rows.slider(insp, 'turn (°)', -180, 180, 1, () => (e.at.yaw || 0) * 180 / Math.PI, v => ed(x => { x.at.yaw = v * Math.PI / 180; }, 'turn of ' + id, 'yaw'), v => v.toFixed(0) + '°');
       const items = e.items || [];
+      // WS-146 (the user 1 Dec: "there are still no option for removing the fences around the plots, despite my previous request"):
+      // the site's FENCES - its own runs and every item's lot fence - as built, or none (saved as `noFence: true`; absent = as built)
+      rows.pills(insp, 'fences', [['auto', 'as built', 'the site\'s fence runs and each item\'s lot fence as they are planned'], ['off', 'none', 'no fence on this site: its runs and its items\' lots']],
+        () => (e.noFence === true ? 'off' : 'auto'), v => ed(x => { if (v === 'off') x.noFence = true; else delete x.noFence; }, 'fences of ' + id));
       rows.note(insp, items.length + ' item' + (items.length === 1 ? '' : 's') + ' - the faint discs move each in the site\'s frame; the bright one moves the site whole');
       const links = rec.layers.links.filter(L => (L.from.site === id) || (L.to.site === id));
       const solved = (R.links ? R.links() : []);
@@ -1789,6 +1822,8 @@ function mount(host, ctx) {
         numRow(insp, 'z in the site (m)', () => it.z || 0, v => ed(x => { x.items.find(q => q.id === it.id).z = +v.toFixed(2); }, 'place of ' + it.id, 'iz:' + it.id), metres);
         rows.slider(insp, 'turn (°)', -180, 180, 1, () => (it.yaw || 0) * 180 / Math.PI, v => ed(x => { x.items.find(q => q.id === it.id).yaw = v * Math.PI / 180; }, 'turn of ' + it.id, 'yaw:' + it.id), v => v.toFixed(0) + '°');
         // (v1.35, G2890) the lot's ground under it: drawn (never under the water line), or the island's own
+        // (WS-146) the item's LOT fence (its site's 'fences: none' takes every one off)
+        rows.check(insp, 'its lot\'s fence', () => !(it.P && it.P.lotFence === false) && e.noFence !== true, v => ed(x => { const q = x.items.find(o => o.id === it.id); q.P = Object.assign({}, q.P); if (v) delete q.P.lotFence; else q.P.lotFence = false; if (!Object.keys(q.P).length) delete q.P; }, 'lot fence of ' + it.id));
         rows.check(insp, 'its lot\'s ground drawn', () => !(it.P && it.P.plotGround === false), v => ed(x => { const q = x.items.find(o => o.id === it.id); q.P = Object.assign({}, q.P); if (v) delete q.P.plotGround; else q.P.plotGround = false; }, 'lot ground of ' + it.id));
         rows.button(insp, 'remove ' + labelOf(it.key).split(' · ')[0], () => { ITEM_FOCUS = null; ed(x => { x.items = x.items.filter(q => q.id !== it.id); }, 'remove ' + it.id); });
       }
@@ -1832,6 +1867,7 @@ function mount(host, ctx) {
       rows.note(insp, 'how far a sound carries is the ambience\'s (each sound its own reach); the ground\'s sounds still fade above ~150 m, the winds do not');
       soundProbeRows(e.poly ? PG.polyCentroid ? PG.polyCentroid(e.poly) : e.poly[0] : [e.x, e.z], insp);
     }
+    else if (layer === 'objects' && e.kind === 'tree' && objectKeys('rock').some(q => q[0] === e.key)) rockRows(e, id, ed);   // WS-142
     else if (layer === 'objects' && e.kind === 'tree') {
       const pool = ctx.pool ? ctx.pool() : [];
       if (pool.length) rows.select(insp, 'species', pool.map(p => [p.key, p.key.replace(/\.glb\|/, ' · ').slice(0, 30)]), () => e.key, v => ed(x => { x.key = v; }, 'species of ' + id));
@@ -1843,6 +1879,33 @@ function mount(host, ctx) {
     shapeRows(e, id);
     rows.button(insp, 'delete ' + id, deleteSelected);
   } };
+  // ---- WS-142 A PLACED ROCK: which rock, its size, turn, sink and lean, and a group scattered round it ----------------------
+  const SCAT = { n: 8, r: 10, mix: true };
+  function rockRows(e, id, ed) {
+    const keys = objectKeys('rock');
+    rows.select(insp, 'rock', keys, () => e.key, v => ed(x => { x.key = v; }, 'rock of ' + id));
+    rows.slider(insp, 'size', 0.2, 4, 0.05, () => e.size || 1, v => ed(x => { x.size = +v.toFixed(3); }, 'size of ' + id, 'size'), v => 'x' + (+v).toFixed(2));
+    numRow(insp, 'x (m)', () => e.x, v => ed(x => { x.x = +v.toFixed(2); }, 'place of ' + id, 'x'), metres);
+    numRow(insp, 'z (m)', () => e.z, v => ed(x => { x.z = +v.toFixed(2); }, 'place of ' + id, 'z'), metres);
+    rows.slider(insp, 'turn (°)', 0, 360, 1, () => (e.yaw || 0) * 180 / Math.PI, v => ed(x => { x.yaw = +(v * Math.PI / 180).toFixed(4); }, 'turn of ' + id, 'yaw'), v => v.toFixed(0) + '°');
+    // sink: metres into the ground at this size (the record keeps it per unit of size, as the cells and the hit chain read it)
+    rows.slider(insp, 'sink into the ground (m)', 0, 2, 0.02, () => (+e.sink || 0) * (e.size || 1), v => ed(x => { const k = +(v / (x.size || 1)).toFixed(4); if (k > 0) x.sink = Math.min(3, k); else delete x.sink; }, 'sink of ' + id, 'sink'), v => (+v).toFixed(2) + ' m');
+    const tiltRow = (i, label) => rows.slider(insp, label, -30, 30, 1, () => (Array.isArray(e.tilt) ? +e.tilt[i] || 0 : 0) * 180 / Math.PI,
+      v => ed(x => { const t = Array.isArray(x.tilt) ? x.tilt.slice() : [0, 0]; t[i] = +(v * Math.PI / 180).toFixed(4); if (t[0] || t[1]) x.tilt = t; else delete x.tilt; }, 'lean of ' + id, 'tilt' + i), v => (+v).toFixed(0) + '°');
+    tiltRow(0, 'lean forward / back (°)'); tiltRow(1, 'lean left / right (°)');
+    rows.section(insp, 'SCATTER A GROUP ROUND IT');
+    rows.slider(insp, 'how many', 2, 40, 1, () => SCAT.n, v => { SCAT.n = Math.round(v); }, v => (+v).toFixed(0));
+    rows.slider(insp, 'within (m)', 2, 60, 1, () => SCAT.r, v => { SCAT.r = Math.round(v); }, v => (+v).toFixed(0) + ' m');
+    rows.check(insp, 'mix the rocks of its collection', () => SCAT.mix, v => { SCAT.mix = !!v; });
+    rows.button(insp, 'scatter ' + SCAT.n + ' rocks within ' + SCAT.r + ' m', () => {
+      const col = String(e.key).split('|')[0], pool = SCAT.mix ? keys.map(q => q[0]).filter(k => String(k).split('|')[0] === col) : null;
+      const made = PG.rockScatter(e, SCAT.n, SCAT.r, pool);
+      for (const r of made) { const ne = Object.assign({ id: PG.newId(rec, 'objects') }, r); run({ layer: 'objects', id: ne.id, before: null, after: ne, label: 'scatter round ' + id }); }
+      strip.status('scattered ' + made.length + ' rocks round ' + id + ' (each its own record: drag, turn, delete as any)');
+      select(id);
+    });
+    rows.note(insp, 'a rock is solid: the aeroplane meets it as it meets a tree (its chain of low cylinders down its long axis, topped by its lean)');
+  }
   // ---- THE SHAPE (G2890; the user: "I don't know how to edit an existing polygon ... add more sides, subdivide the shape,
   // move the points individually"): what the hand does, the corner picked, and the buttons that do it without the mouse's
   // art. G2910: an area's round or rectangle too
@@ -2153,7 +2216,7 @@ function mount(host, ctx) {
     return cats.concat(Array.from(extra).sort());
   }
   function objectsPalette(P) {
-    for (const kind of ['prop', 'billboard', 'aircraft', 'animal']) {
+    for (const kind of ['prop', 'rock', 'billboard', 'aircraft', 'animal']) {   // (WS-142: the rocks)
       const keys = objectKeys(kind, rec);
       if (!keys.length) { rows.note(P, 'no ' + kind + 's registered here'); continue; }
       if (!OBJ_PICK[kind]) OBJ_PICK[kind] = keys[0][0];
