@@ -1106,7 +1106,11 @@ const GATES = [
   // WS-142 (the user 30 Nov): PLACEABLE ROCKS - the tree pack's rocks as AFB-0220's ground pieces from the editor's rock tool:
   // sink and lean through compose, the save round-trip, the seeded scatter, one instance list a kind a cell, the hit chain
   // (its lean's lift) and the stock aeroplane stopped by a placed boulder
-  { id: 'ROCKS', file: '_rocks_check.js', tier: 'core', wall: 120 },   // PARKING-AREA (13 Nov): an area the parked fleet fills (25_airfield fleetSpots)
+  { id: 'ROCKS', file: '_rocks_check.js', tier: 'core', wall: 120 },
+  // WS-131 (the user 30 Nov): THE SEAPLANE RAMP - the marine kit's row, its ground cut into world.terrainH = the drawn deck,
+  // PAVED, the solver's ceiling, the obstacle rasters skipping it; the C172R on amphibious floats rolls from the platform
+  // into the water and taxis back up onto it (analytic world, the Sound's shore)
+  { id: 'WATERRAMP', file: '_ramp_check.js', tier: 'core', wall: 120 },   // PARKING-AREA (13 Nov): an area the parked fleet fills (25_airfield fleetSpots)
   // G2890 (SCENERY-ED-1): the scenery editor's HAND, headless - premises_ui.js under a DOM stub on the real core: a polygon's
   // corner added on its edge / picked / removed / subdivided / undone, the round pad, the smooth road's handles, the plot pick (~1 s)
   { id: 'SCENERYED', file: '_scenery_ed_check.js', tier: 'core' },

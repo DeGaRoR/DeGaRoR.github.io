@@ -3972,7 +3972,9 @@ function make(THREE, scene, world, rec0, opts) {
     };
     function addMesh(geometry, mt, matrixWorld) {
       {
-        const ghost = mt && mt.transparent && (mt.opacity < 0.5 || mt.depthWrite === false);   // smoke, skirts, glows
+        // smoke, skirts, glows; and (WS-131) a bag that IS the world's ground (userData.hitGround: a slipway's deck, cut into
+        // world.terrainH) - the wheels roll on the terrain, a 1 m column grid of a slope would be a staircase over it
+        const ghost = mt && ((mt.transparent && (mt.opacity < 0.5 || mt.depthWrite === false)) || (mt.userData && mt.userData.hitGround === true));
         if (!ghost) {
           M.multiplyMatrices(inv, matrixWorld);
           const P = geometry.attributes.position, base = pos.length / 3;
