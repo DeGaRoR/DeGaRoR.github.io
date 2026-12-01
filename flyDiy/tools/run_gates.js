@@ -733,6 +733,8 @@ const GATES = [
   // tundra is a torus, every tail cone has its zone (the mirrored pod's too), the Mosquito's whole-cabin shoulder,
   // and the comment strip the source-scan gates share is a lexer. Seconds.
   { id: 'EDBUGS', file: '_edbugs_check.js', tier: 'core' },
+  { id: 'GARAGEBUGS', file: '_garagebugs_check.js', argv: ['--only=node'], tier: 'core', wall: 60 },   // WS-148 (1 Dec): the yoke's height row moves the collar and the wheel together; unset = today; a centre stick's `stick up` moves its floor fitting
+  { id: 'GARAGEBUGS-PAGE', file: '_garagebugs_check.js', argv: ['--only=page'], tier: 'core', wall: 420 },   // WS-147 (1 Dec): in the real garage (plane_shot's page, SwiftShader) no view toggle moves on select / edit / livery tab / rebuild, all on and all off (~2-4 min)
   { id: 'REFLOCK', file: '_reflock_check.js', argv: ['--selftest'], tier: 'core', wall: 3 },   // REF-LOCK (the user 21 Nov): a locked row shows no slider
   // THE FITTINGS (G81-G85): GEN_ACCESS resolved against the built skin, and
   // the geometry that lands there. Every fitting on its own skin, one per
