@@ -8,7 +8,7 @@
   "wet": 0.45,
   "mossK": 0.6,
   "sfWear": 1.35,
-  "sfBright": 0.34,
+  "sfBright": 0.76,
   "sfSideBright": 0.38,
   "sfSideW": 7.4,
   "sfTint": 0.2,
@@ -1097,40 +1097,56 @@
    {
     "id": "tw_t_platform",
     "kind": "flatten",
+    "level": 708.7,
+    "falloff": 8,
+    "abs": true,
+    "order": 0,
     "poly": [
      [
       280,
       -7807.3
      ],
      [
-      273,
-      -7825.2
+      281.68,
+      -7811.07
      ],
      [
-      284.2,
-      -7854.6
+      291.51,
+      -7827.9
      ],
      [
-      309.4,
-      -7886.2
+      305.3,
+      -7830.65
      ],
      [
-      327,
-      -7888.7
+      319.52,
+      -7849.8
      ],
      [
-      345.2,
-      -7878.2
+      314.11,
+      -7875.23
      ],
      [
-      298.2,
-      -7796.8
+      334.94,
+      -7874.83
+     ],
+     [
+      348.32,
+      -7869.83
+     ],
+     [
+      340.42,
+      -7855.93
+     ],
+     [
+      321.8,
+      -7823.12
+     ],
+     [
+      295.76,
+      -7802.62
      ]
-    ],
-    "level": 708.7,
-    "falloff": 8,
-    "abs": true,
-    "order": 0
+    ]
    },
    {
     "id": "mn_t_garage",
@@ -2273,6 +2289,182 @@
       null
      ]
     }
+   },
+   {
+    "id": "tw_m_platform~w",
+    "surface": 6,
+    "poly": [
+     [
+      280,
+      -7807.3
+     ],
+     [
+      281.68,
+      -7811.07
+     ],
+     [
+      291.51,
+      -7827.9
+     ],
+     [
+      305.3,
+      -7830.65
+     ],
+     [
+      319.52,
+      -7849.8
+     ],
+     [
+      314.11,
+      -7875.23
+     ],
+     [
+      334.94,
+      -7874.83
+     ],
+     [
+      348.32,
+      -7869.83
+     ],
+     [
+      340.42,
+      -7855.93
+     ],
+     [
+      321.8,
+      -7823.12
+     ],
+     [
+      295.76,
+      -7802.62
+     ]
+    ]
+   },
+   {
+    "id": "nv_dance~w",
+    "surface": 6,
+    "poly": [
+     [
+      10113.02,
+      -11600.66
+     ],
+     [
+      10112.65,
+      -11597.31
+     ],
+     [
+      10111.5,
+      -11594.16
+     ],
+     [
+      10109.73,
+      -11591.35
+     ],
+     [
+      10107.51,
+      -11588.9
+     ],
+     [
+      10104.85,
+      -11586.93
+     ],
+     [
+      10101.81,
+      -11585.63
+     ],
+     [
+      10098.58,
+      -11584.91
+     ],
+     [
+      10095.24,
+      -11584.62
+     ],
+     [
+      10091.82,
+      -11584.97
+     ],
+     [
+      10088.68,
+      -11586.38
+     ],
+     [
+      10086.17,
+      -11588.72
+     ],
+     [
+      10084.23,
+      -11591.44
+     ],
+     [
+      10082.6,
+      -11594.28
+     ],
+     [
+      10081.43,
+      -11597.37
+     ],
+     [
+      10081.02,
+      -11600.66
+     ],
+     [
+      10081.35,
+      -11603.97
+     ],
+     [
+      10082.27,
+      -11607.18
+     ],
+     [
+      10083.84,
+      -11610.16
+     ],
+     [
+      10086.1,
+      -11612.68
+     ],
+     [
+      10088.85,
+      -11614.64
+     ],
+     [
+      10091.92,
+      -11616.06
+     ],
+     [
+      10095.23,
+      -11616.74
+     ],
+     [
+      10098.58,
+      -11616.44
+     ],
+     [
+      10101.71,
+      -11615.41
+     ],
+     [
+      10104.68,
+      -11614.1
+     ],
+     [
+      10107.59,
+      -11612.5
+     ],
+     [
+      10110.12,
+      -11610.25
+     ],
+     [
+      10111.84,
+      -11607.3
+     ],
+     [
+      10112.73,
+      -11604.02
+     ]
+    ]
    }
   ],
   "material": [
@@ -2771,34 +2963,45 @@
    },
    {
     "id": "nv_meadow",
+    "look": "grass",
+    "band": 4,
+    "z": 0,
     "poly": [
      [
-      10026.63,
-      -11747.87
+      10039.86,
+      -11739.54
      ],
      [
-      10008.79,
-      -11696.74
+      10027.83,
+      -11698.8
      ],
      [
-      9993.26,
-      -11638.79
+      10011.68,
+      -11643.85
      ],
      [
-      9984.11,
-      -11585.33
+      9990.46,
+      -11583.78
      ],
      [
-      10007.22,
-      -11575
+      10020.17,
+      -11568.77
      ],
      [
-      10031.44,
-      -11572.65
+      10036.08,
+      -11603.26
      ],
      [
-      10048.97,
-      -11576.24
+      10045.27,
+      -11642.42
+     ],
+     [
+      10057.71,
+      -11630.57
+     ],
+     [
+      10066.21,
+      -11606.54
      ],
      [
       10080.39,
@@ -2821,12 +3024,12 @@
       -11628.46
      ],
      [
-      10097.1,
-      -11639.95
+      10079.79,
+      -11649.39
      ],
      [
-      10078.95,
-      -11657.24
+      10068.22,
+      -11656.01
      ],
      [
       10070.61,
@@ -2844,13 +3047,14 @@
       10053.29,
       -11746.93
      ]
-    ],
-    "look": "grass",
-    "band": 4,
-    "z": 0
+    ]
    },
    {
     "id": "nv_dance",
+    "look": "gravel",
+    "band": 1.5,
+    "z": 2,
+    "yaw": 0.6632251157578452,
     "poly": [
      [
       10113.02,
@@ -2972,10 +3176,7 @@
       10112.73,
       -11604.02
      ]
-    ],
-    "look": "dirt",
-    "band": 1.5,
-    "z": 2
+    ]
    },
    {
     "id": "nv_hearth",
@@ -3072,40 +3273,56 @@
    },
    {
     "id": "tw_m_platform",
+    "z": 1,
+    "look": "dirt",
+    "band": 1,
+    "yaw": -1.0472,
     "poly": [
      [
       280,
       -7807.3
      ],
      [
-      273,
-      -7825.2
+      281.68,
+      -7811.07
      ],
      [
-      284.2,
-      -7854.6
+      291.51,
+      -7827.9
      ],
      [
-      309.4,
-      -7886.2
+      305.3,
+      -7830.65
      ],
      [
-      327,
-      -7888.7
+      319.52,
+      -7849.8
      ],
      [
-      345.2,
-      -7878.2
+      314.11,
+      -7875.23
      ],
      [
-      298.2,
-      -7796.8
+      334.94,
+      -7874.83
+     ],
+     [
+      348.32,
+      -7869.83
+     ],
+     [
+      340.42,
+      -7855.93
+     ],
+     [
+      321.8,
+      -7823.12
+     ],
+     [
+      295.76,
+      -7802.62
      ]
-    ],
-    "z": 1,
-    "look": "concrete",
-    "band": 1,
-    "yaw": -1.0472
+    ]
    },
    {
     "id": "tw_t_valley~d",
@@ -3274,6 +3491,14 @@
    },
    {
     "id": "tw_m_park",
+    "look": "dirt",
+    "band": 0.6,
+    "yaw": -1.0472,
+    "z": 0,
+    "parking": {
+     "gap": 2,
+     "max": 2
+    },
     "poly": [
      [
       294.71,
@@ -3292,14 +3517,6 @@
       -7806.52
      ]
     ],
-    "look": "gravel",
-    "band": 0.6,
-    "yaw": -1.0472,
-    "z": 0,
-    "parking": {
-     "gap": 2,
-     "max": 2
-    },
     "stage": {
      "track": "resort",
      "show": [
@@ -3544,38 +3761,6 @@
      [
       7268.14,
       -15562.48
-     ]
-    ],
-    "what": [
-     "trees"
-    ]
-   },
-   {
-    "id": "nv_fan_n",
-    "poly": [
-     [
-      10062.93,
-      -11728.82
-     ],
-     [
-      10072.01,
-      -11778.15
-     ],
-     [
-      10078.19,
-      -11828.26
-     ],
-     [
-      10072.4,
-      -11829.81
-     ],
-     [
-      10052.69,
-      -11783.33
-     ],
-     [
-      10035.89,
-      -11736.07
      ]
     ],
     "what": [
@@ -8884,8 +9069,8 @@
     "id": "nv_path_strip",
     "pts": [
      [
-      10067.69,
-      -11723.4
+      10068.54,
+      -11722.81
      ],
      [
       10065.47,
@@ -8904,16 +9089,26 @@
       -11609.96
      ]
     ],
-    "w": 2.2,
-    "cls": "track",
-    "look": "dirt",
-    "graded": false,
+    "w": 6,
+    "cls": "gravel",
+    "look": "gravel",
+    "graded": true,
     "poles": "off",
     "rail": "off",
     "pav": {
      "marks": "none"
     },
-    "surface": 6
+    "nodes": [
+     "j16",
+     null,
+     null,
+     null,
+     null
+    ],
+    "curve": "spline",
+    "bed": {
+     "grade": 0.08
+    }
    },
    {
     "id": "nv_path_beach",
@@ -8935,8 +9130,8 @@
       -11497
      ],
      [
-      10144,
-      -11476
+      10146.71,
+      -11464.13
      ]
     ],
     "w": 2.2,
@@ -8948,7 +9143,9 @@
     "pav": {
      "marks": "none"
     },
-    "surface": 6
+    "surface": 6,
+    "falloff": 3,
+    "curve": "spline"
    },
    {
     "id": "tw_r_access",
@@ -13503,7 +13700,9 @@
      "j1"
     ],
     "look": "dirt",
-    "bed": true
+    "bed": true,
+    "poles": "off",
+    "rail": "off"
    },
    {
     "id": "r32",
@@ -13898,7 +14097,7 @@
     "w": 3.8,
     "cls": "gravel",
     "graded": true,
-    "falloff": 11,
+    "falloff": 17,
     "curve": "spline",
     "clear": 2,
     "tan": [
@@ -16276,6 +16475,51 @@
      null,
      null
     ]
+   },
+   {
+    "id": "r56",
+    "pts": [
+     [
+      10068.54,
+      -11722.81
+     ],
+     [
+      10068.27,
+      -11736.84
+     ],
+     [
+      10054.31,
+      -11739.61
+     ],
+     [
+      10049.9,
+      -11732
+     ]
+    ],
+    "w": 6,
+    "cls": "gravel",
+    "graded": true,
+    "falloff": 6,
+    "curve": "spline",
+    "clear": 2,
+    "bed": true,
+    "nodes": [
+     "j16",
+     null,
+     null,
+     null
+    ],
+    "poles": "off",
+    "rail": "off",
+    "tan": [
+     [
+      0.44,
+      -4.92
+     ],
+     null,
+     null,
+     null
+    ]
    }
   ],
   "runways": [
@@ -17098,10 +17342,10 @@
     ],
     "hdg": 1.8326,
     "len": 150,
-    "wid": 12,
-    "surface": 6,
-    "look": "gravel",
-    "band": 3,
+    "wid": 6,
+    "surface": 21,
+    "look": "grasswx",
+    "band": 27,
     "crossfall": 0,
     "disp": [
      0,
@@ -17122,8 +17366,8 @@
      "wet": 0.35
     },
     "stand": {
-     "x": 10063.83,
-     "z": -11724.44,
+     "x": 10062.86,
+     "z": -11719.75,
      "hdg": null
     },
     "taxiOut": [
@@ -17146,6 +17390,10 @@
     },
     "treeBox": false,
     "departure": 1,
+    "micro": {
+     "chaos": 0.4,
+     "seed": 22
+    },
     "stage": {
      "track": "survey",
      "show": [
@@ -17162,10 +17410,6 @@
        "ties": false
       }
      ]
-    },
-    "micro": {
-     "chaos": 0.4,
-     "seed": 22
     }
    },
    {
@@ -17195,19 +17439,19 @@
     },
     "taxiOut": [
      [
-      328.54,
-      -7839.36
+      323.2,
+      -7846.51
      ],
      [
-      345.54,
-      -7868.81
+      329.39,
+      -7854.87
      ],
      [
-      340.61,
-      -7876.27
+      334.2,
+      -7868.29
      ],
      [
-      348.0,
+      348,
       -7865.08
      ]
     ],
@@ -17240,16 +17484,20 @@
     "approach": 0,
     "hangar": null,
     "circuit": null,
-    "band": 0,
+    "band": 11,
     "pav": {
      "marks": "none"
     },
     "altiport": true,
     "c": [
-     282.0,
+     282,
      -7750.76
     ],
     "hdg": -1.0472,
+    "micro": {
+     "chaos": 0.2,
+     "seed": 23
+    },
     "stage": {
      "track": "resort",
      "show": [
@@ -17266,10 +17514,6 @@
        "ties": false
       }
      ]
-    },
-    "micro": {
-     "chaos": 0.2,
-     "seed": 23
     }
    },
    {
@@ -17322,10 +17566,10 @@
    {
     "id": "w6",
     "name": "Old Community Runway",
-    "len": 311.5,
-    "wid": 21,
-    "surface": 20,
-    "look": "dirtwx",
+    "len": 294.4,
+    "wid": 14,
+    "surface": 6,
+    "look": "gravel",
     "slope": 0,
     "crossfall": 0,
     "disp": [
@@ -17336,7 +17580,7 @@
      false,
      false
     ],
-    "falloff": 75,
+    "falloff": 35,
     "site": null,
     "pattern": null,
     "stand": null,
@@ -17345,25 +17589,33 @@
     "profile": [
      [
       0,
+      -1.69
+     ],
+     [
+      0.221,
+      0
+     ],
+     [
+      0.806,
       0
      ],
      [
       1,
-      0
+      1.71
      ]
     ],
     "approach": null,
     "hangar": null,
     "plots": null,
     "circuit": null,
-    "band": null,
+    "band": 14.5,
     "pav": null,
     "altiport": false,
     "c": [
-     -4171.69,
-     -22109.99
+     -4180.1,
+     -22110.19
     ],
-    "hdg": -3.12413936106985,
+    "hdg": -3.1248,
     "clear": {
      "side": 0,
      "beyond": 0,
@@ -17379,9 +17631,9 @@
     "id": "w7",
     "name": "New Community Runway",
     "len": 1020,
-    "wid": 9,
-    "surface": 6,
-    "look": "dirt",
+    "wid": 5,
+    "surface": 20,
+    "look": "dirtwx",
     "slope": 0,
     "crossfall": 0,
     "disp": [
@@ -17403,7 +17655,7 @@
     "hangar": null,
     "plots": null,
     "circuit": null,
-    "band": null,
+    "band": 37.5,
     "pav": null,
     "altiport": false,
     "c": [
@@ -17917,8 +18169,10 @@
     ],
     "hdg": 1.4374,
     "micro": {
-     "chaos": 0.4,
-     "seed": 439
+     "chaos": 0.45,
+     "seed": 439,
+     "lumps": 2.7,
+     "swell": 13.5
     }
    },
    {
@@ -17971,8 +18225,10 @@
     ],
     "hdg": -1.5651,
     "micro": {
-     "chaos": 0.4,
-     "seed": 440
+     "chaos": 0.49,
+     "seed": 440,
+     "lumps": 2.9,
+     "swell": 14.7
     }
    },
    {
@@ -18012,8 +18268,10 @@
     ],
     "hdg": -0.8095,
     "micro": {
-     "chaos": 0.4,
-     "seed": 441
+     "chaos": 0.39,
+     "seed": 441,
+     "lumps": 2.3,
+     "swell": 11.7
     }
    },
    {
@@ -18109,9 +18367,210 @@
     ],
     "hdg": -0.1814,
     "micro": {
-     "chaos": 0.4,
-     "seed": 443
+     "chaos": 0.25,
+     "seed": 443,
+     "lumps": 1.5,
+     "swell": 7.5
     }
+   },
+   {
+    "id": "w16",
+    "name": "Top of the World Strip",
+    "len": 176.4,
+    "wid": 5,
+    "surface": 0,
+    "look": "grass",
+    "slope": 0,
+    "crossfall": 0,
+    "disp": [
+     0,
+     0
+    ],
+    "papi": [
+     false,
+     false
+    ],
+    "falloff": 65,
+    "site": null,
+    "pattern": null,
+    "stand": null,
+    "taxiOut": null,
+    "taxiOut1": null,
+    "profile": [
+     [
+      0,
+      -12.26
+     ],
+     [
+      0.543,
+      2.53
+     ],
+     [
+      0.857,
+      0
+     ],
+     [
+      1,
+      -3.84
+     ]
+    ],
+    "approach": 0,
+    "hangar": null,
+    "plots": null,
+    "circuit": null,
+    "band": 27.5,
+    "pav": null,
+    "altiport": true,
+    "c": [
+     -617.27,
+     -17238.31
+    ],
+    "hdg": 1.1252,
+    "micro": {
+     "chaos": 0.67,
+     "seed": 444,
+     "lumps": 4.0,
+     "swell": 20.1
+    }
+   },
+   {
+    "id": "w17",
+    "name": "Barely A Strip",
+    "len": 216.6,
+    "wid": 5,
+    "surface": 21,
+    "look": "grasswx",
+    "slope": 0,
+    "crossfall": 0,
+    "disp": [
+     0,
+     0
+    ],
+    "papi": [
+     true,
+     true
+    ],
+    "falloff": 40,
+    "site": null,
+    "pattern": null,
+    "stand": null,
+    "taxiOut": null,
+    "taxiOut1": null,
+    "profile": [
+     [
+      0,
+      -16.89
+     ],
+     [
+      0.221,
+      -1.83
+     ],
+     [
+      0.771,
+      7.32
+     ],
+     [
+      1,
+      24.34
+     ]
+    ],
+    "approach": null,
+    "hangar": null,
+    "plots": null,
+    "circuit": null,
+    "band": 4.5,
+    "pav": null,
+    "altiport": false,
+    "c": [
+     10830.28,
+     -5725.18
+    ],
+    "hdg": -2.5374,
+    "micro": {
+     "chaos": 0.64,
+     "seed": 445,
+     "lumps": 3.8,
+     "swell": 19.2
+    }
+   },
+   {
+    "id": "w18",
+    "name": "Sand Bar",
+    "len": 150.8,
+    "wid": 5,
+    "surface": 22,
+    "look": "sandwx",
+    "slope": 0,
+    "crossfall": 0,
+    "disp": [
+     0,
+     0
+    ],
+    "papi": [
+     false,
+     false
+    ],
+    "falloff": 10,
+    "site": null,
+    "pattern": null,
+    "stand": null,
+    "taxiOut": null,
+    "taxiOut1": null,
+    "profile": null,
+    "approach": null,
+    "hangar": null,
+    "plots": null,
+    "circuit": null,
+    "band": null,
+    "pav": null,
+    "altiport": false,
+    "c": [
+     8102.69,
+     149.09
+    ],
+    "hdg": -0.9421,
+    "micro": {
+     "chaos": 0.7,
+     "seed": 446,
+     "lumps": 2.8,
+     "swell": 28.0
+    }
+   },
+   {
+    "id": "w19",
+    "name": "High Lake",
+    "len": 1036.2,
+    "wid": 24,
+    "surface": 4,
+    "look": "none",
+    "slope": 0,
+    "crossfall": 0,
+    "disp": [
+     0,
+     0
+    ],
+    "papi": [
+     false,
+     false
+    ],
+    "falloff": null,
+    "site": null,
+    "pattern": null,
+    "stand": null,
+    "taxiOut": null,
+    "taxiOut1": null,
+    "profile": null,
+    "approach": null,
+    "hangar": null,
+    "plots": null,
+    "circuit": null,
+    "band": null,
+    "pav": null,
+    "c": [
+     6325.03,
+     -6162.63
+    ],
+    "hdg": -0.9987
    }
   ],
   "zones": [
@@ -19497,34 +19956,51 @@
    {
     "id": "nv_clearing",
     "kind": "clear",
+    "density": 1,
+    "life": {
+     "clutter": 0,
+     "rubbish": 0,
+     "cars": 0,
+     "traffic": 0,
+     "small": 0,
+     "antennas": 0
+    },
     "poly": [
      [
-      10026.63,
-      -11747.87
+      10039.86,
+      -11739.54
      ],
      [
-      10008.79,
-      -11696.74
+      10027.83,
+      -11698.8
      ],
      [
-      9993.26,
-      -11638.79
+      10011.68,
+      -11643.85
      ],
      [
-      9984.11,
-      -11585.33
+      9990.46,
+      -11583.78
      ],
      [
-      10007.22,
-      -11575
+      10020.17,
+      -11568.77
      ],
      [
-      10031.44,
-      -11572.65
+      10036.08,
+      -11603.26
      ],
      [
-      10048.97,
-      -11576.24
+      10045.27,
+      -11642.42
+     ],
+     [
+      10057.71,
+      -11630.57
+     ],
+     [
+      10066.21,
+      -11606.54
      ],
      [
       10080.39,
@@ -19547,12 +20023,12 @@
       -11628.46
      ],
      [
-      10097.1,
-      -11639.95
+      10079.79,
+      -11649.39
      ],
      [
-      10078.95,
-      -11657.24
+      10068.22,
+      -11656.01
      ],
      [
       10070.61,
@@ -19570,16 +20046,7 @@
       10053.29,
       -11746.93
      ]
-    ],
-    "density": 1,
-    "life": {
-     "clutter": 0,
-     "rubbish": 0,
-     "cars": 0,
-     "traffic": 0,
-     "small": 0,
-     "antennas": 0
-    }
+    ]
    },
    {
     "id": "tw_z_clear",
@@ -21893,8 +22360,8 @@
      {
       "id": "clanhouse",
       "key": "house/log cabin",
-      "x": -11.73,
-      "z": -23.2,
+      "x": -20.13,
+      "z": -50.1,
       "yaw": -0.4681,
       "onRoad": false,
       "bottomOnRoad": false,
@@ -21931,8 +22398,8 @@
      {
       "id": "smokehouse",
       "key": "house/fish shack",
-      "x": 26.03,
-      "z": 4.32,
+      "x": -48.57,
+      "z": -32.44,
       "yaw": -1.5153,
       "onRoad": false,
       "bottomOnRoad": false,
@@ -21957,7 +22424,7 @@
     "at": {
      "x": 277,
      "z": -7868,
-     "yaw": 0
+     "yaw": 0.17453292519943295
     },
     "yard": null,
     "items": [
@@ -21972,9 +22439,9 @@
      {
       "id": "lodge",
       "key": "house/cafe",
-      "x": 8,
-      "z": 34,
-      "yaw": 0,
+      "x": 4.64,
+      "z": 39.35,
+      "yaw": 0.8726646259971648,
       "P": {
        "lot": false,
        "name": "Summit Lodge"
@@ -21990,9 +22457,9 @@
      {
       "id": "patrol",
       "key": "house/log cabin",
-      "x": -3,
-      "z": 42,
-      "yaw": 0,
+      "x": -6.74,
+      "z": 53.3,
+      "yaw": -2.321287905152458,
       "P": {
        "lot": false
       }
@@ -22000,9 +22467,9 @@
      {
       "id": "pilothut",
       "key": "house/pilot hut",
-      "x": 20,
-      "z": 39,
-      "yaw": 0,
+      "x": 37.34,
+      "z": 12.61,
+      "yaw": -3.141592653589793,
       "P": {
        "lot": false
       }
@@ -22030,9 +22497,9 @@
      {
       "id": "wc",
       "key": "house/outhouse",
-      "x": 14,
-      "z": 46,
-      "yaw": 0,
+      "x": 7.43,
+      "z": 31.25,
+      "yaw": 1.0471975511965976,
       "P": {
        "lot": false
       }
@@ -23397,6 +23864,130 @@
      }
     ],
     "yard": null
+   },
+   {
+    "id": "s58",
+    "name": "hut tower",
+    "at": {
+     "x": -3929.36,
+     "z": -23654.95,
+     "yaw": -1.2915436464758039
+    },
+    "items": [
+     {
+      "id": "i1",
+      "key": "tower/field cab",
+      "x": 0,
+      "z": 0,
+      "yaw": 0,
+      "P": {}
+     }
+    ],
+    "yard": null
+   },
+   {
+    "id": "s59",
+    "name": "fuel shed",
+    "at": {
+     "x": -3916.8,
+     "z": -23662.82,
+     "yaw": -2.8623399732707
+    },
+    "items": [
+     {
+      "id": "i1",
+      "key": "big/fuel shed",
+      "x": 0,
+      "z": 0,
+      "yaw": 0,
+      "P": {
+       "plotGround": false
+      }
+     }
+    ],
+    "yard": null
+   },
+   {
+    "id": "s60",
+    "name": "seaplane float",
+    "at": {
+     "x": 10153.43,
+     "z": -11433.25,
+     "yaw": 1.7278759594743864
+    },
+    "items": [
+     {
+      "id": "i1",
+      "key": "marine/seaplane float",
+      "x": 0,
+      "z": 0,
+      "yaw": 0,
+      "P": {}
+     }
+    ],
+    "yard": null
+   },
+   {
+    "id": "s61",
+    "name": "lighthouse",
+    "at": {
+     "x": 7305.11,
+     "z": 1223.19,
+     "yaw": 1.43116998663535
+    },
+    "items": [
+     {
+      "id": "i1",
+      "key": "house/lighthouse",
+      "x": 0,
+      "z": 0,
+      "yaw": 0,
+      "P": {}
+     }
+    ],
+    "yard": null
+   },
+   {
+    "id": "s62",
+    "name": "shore cabin",
+    "at": {
+     "x": 6149.15,
+     "z": -5514.46,
+     "yaw": 0
+    },
+    "items": [
+     {
+      "id": "i1",
+      "key": "house/shore cabin",
+      "x": 0,
+      "z": 0,
+      "yaw": 0,
+      "P": {
+       "plotGround": false
+      }
+     }
+    ],
+    "yard": null
+   },
+   {
+    "id": "s63",
+    "name": "seaplane float",
+    "at": {
+     "x": 6153.67,
+     "z": -5538.04,
+     "yaw": -1.3962634015954636
+    },
+    "items": [
+     {
+      "id": "i1",
+      "key": "marine/seaplane float",
+      "x": 0,
+      "z": 0,
+      "yaw": 0,
+      "P": {}
+     }
+    ],
+    "yard": null
    }
   ],
   "links": [
@@ -24173,14 +24764,38 @@
    },
    {
     "id": "tw_k_grove_e",
+    "code": null,
+    "veg": {
+     "mode": "new",
+     "species": {
+      "realistic_fir_trees_pack_lods_gameready.glb": {
+       "proportion": 2
+      },
+      "spruce_tree.glb": {
+       "proportion": 1.5
+      },
+      "pine_georgeous.glb": {
+       "proportion": 0.8
+      },
+      "dead_conifer": {
+       "proportion": 0.25
+      },
+      "shrub_deciduous": {
+       "proportion": 1
+      }
+     },
+     "density": 70,
+     "under": 6,
+     "cover": 1
+    },
     "poly": [
      [
-      372.44,
-      -7839.42
+      367.48,
+      -7841.93
      ],
      [
-      325.44,
-      -7758.01
+      306.09,
+      -7731.11
      ],
      [
       358.35,
@@ -24190,7 +24805,10 @@
       405.35,
       -7820.42
      ]
-    ],
+    ]
+   },
+   {
+    "id": "tw_k_grove_w",
     "code": null,
     "veg": {
      "mode": "new",
@@ -24214,18 +24832,15 @@
      "density": 70,
      "under": 6,
      "cover": 1
-    }
-   },
-   {
-    "id": "tw_k_grove_w",
+    },
     "poly": [
      [
-      274.99,
-      -7902.61
+      331.25,
+      -7895.79
      ],
      [
-      249.99,
-      -7859.31
+      252.63,
+      -7882.74
      ],
      [
       218.81,
@@ -24235,31 +24850,7 @@
       243.81,
       -7920.61
      ]
-    ],
-    "code": null,
-    "veg": {
-     "mode": "new",
-     "species": {
-      "realistic_fir_trees_pack_lods_gameready.glb": {
-       "proportion": 2
-      },
-      "spruce_tree.glb": {
-       "proportion": 1.5
-      },
-      "pine_georgeous.glb": {
-       "proportion": 0.8
-      },
-      "dead_conifer": {
-       "proportion": 0.25
-      },
-      "shrub_deciduous": {
-       "proportion": 1
-      }
-     },
-     "density": 70,
-     "under": 6,
-     "cover": 1
-    }
+    ]
    },
    {
     "id": "tw_k_grove_nw",
@@ -25443,9 +26034,9 @@
     "id": "nv_o1",
     "kind": "prop",
     "key": "totem_voice",
-    "x": 10089.34,
-    "z": -11615.65,
-    "yaw": -1.1027
+    "x": 10114.96,
+    "z": -11600.96,
+    "yaw": 1.3264502315156903
    },
    {
     "id": "nv_o2",
@@ -26425,7 +27016,7 @@
     "x": -4725.67,
     "z": -23156.49,
     "yaw": -2.0944,
-    "dy": 0,
+    "dy": -0.65,
     "on": "flat"
    },
    {
@@ -26434,8 +27025,8 @@
     "key": "totem_sentinel",
     "x": -4727.48,
     "z": -23163.17,
-    "yaw": -2.8798,
-    "dy": 0,
+    "yaw": -2.5656340004316647,
+    "dy": -0.95,
     "on": "flat"
    },
    {
@@ -27157,8 +27748,8 @@
     "dy": 0,
     "on": "ground",
     "key": "chair_wood",
-    "x": 281.63,
-    "z": -7824.53,
+    "x": 284.67,
+    "z": -7817.84,
     "yaw": 2.0944,
     "stage": {
      "track": "resort",
@@ -28226,6 +28817,942 @@
     "yaw": 2.0944,
     "dy": 0,
     "on": "ground"
+   },
+   {
+    "id": "o188",
+    "kind": "prop",
+    "key": "drum_steel",
+    "x": -3911.12,
+    "z": -23659.8,
+    "yaw": 5.3914,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o189",
+    "kind": "prop",
+    "key": "drum_steel",
+    "x": -3911.79,
+    "z": -23659.87,
+    "yaw": 4.4717,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o190",
+    "kind": "prop",
+    "key": "drum_steel",
+    "x": -3909.86,
+    "z": -23660.41,
+    "yaw": 0.6984,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o191",
+    "kind": "prop",
+    "key": "drum_steel",
+    "x": -3910.33,
+    "z": -23659.08,
+    "yaw": 5.0369,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o192",
+    "kind": "prop",
+    "key": "drum_steel",
+    "x": -3910.25,
+    "z": -23657.91,
+    "yaw": 1.6584,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o193",
+    "kind": "prop",
+    "key": "drum_steel",
+    "x": -3911.56,
+    "z": -23658.51,
+    "yaw": 2.649,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o194",
+    "kind": "prop",
+    "key": "drum_steel",
+    "x": -3910.8,
+    "z": -23660.62,
+    "yaw": 2.4671,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o195",
+    "kind": "prop",
+    "key": "drum_steel",
+    "x": -3912.84,
+    "z": -23659.35,
+    "yaw": 5.4749,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o196",
+    "kind": "prop",
+    "key": "bin_metal_rust",
+    "x": -3918.97,
+    "z": -23658.96,
+    "yaw": 0.5603,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o197",
+    "kind": "prop",
+    "key": "bin_metal_rust",
+    "x": -3917.89,
+    "z": -23659.07,
+    "yaw": 3.9548,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o198",
+    "kind": "prop",
+    "key": "bin_metal_rust",
+    "x": -3913.2,
+    "z": -23660.42,
+    "yaw": 0.3102,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o199",
+    "kind": "prop",
+    "key": "bottle_propane",
+    "x": -3912.5,
+    "z": -23660.78,
+    "yaw": 1.2685,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o200",
+    "kind": "prop",
+    "key": "bottle_propane",
+    "x": -3909.77,
+    "z": -23666.56,
+    "yaw": 2.524,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o201",
+    "kind": "prop",
+    "key": "bottle_propane",
+    "x": -3912.39,
+    "z": -23667.93,
+    "yaw": 1.3031,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o202",
+    "kind": "prop",
+    "key": "picnic_table",
+    "x": -3916.26,
+    "z": -23652.01,
+    "yaw": 0,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o203",
+    "kind": "prop",
+    "key": "chair_plastic",
+    "x": -3912.78,
+    "z": -23657.44,
+    "yaw": 0,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o204",
+    "kind": "prop",
+    "key": "chair_plastic",
+    "x": -3916.37,
+    "z": -23656.25,
+    "yaw": 2.0944,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o205",
+    "kind": "prop",
+    "key": "pallets_stack",
+    "x": -3908.26,
+    "z": -23659.01,
+    "yaw": 2.0944,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o206",
+    "kind": "prop",
+    "key": "load_tub",
+    "x": -3911.37,
+    "z": -23656.42,
+    "yaw": 1.0472,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o207",
+    "kind": "prop",
+    "key": "load_tub",
+    "x": -3910.45,
+    "z": -23656.33,
+    "yaw": 1.309,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o208",
+    "kind": "prop",
+    "key": "load_tub",
+    "x": -3909.43,
+    "z": -23656.46,
+    "yaw": 1.5708,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o209",
+    "kind": "prop",
+    "key": "load_bag_cement",
+    "x": -3905.93,
+    "z": -23654.28,
+    "yaw": 1.5708,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o210",
+    "kind": "prop",
+    "key": "load_bag_cement",
+    "x": -3908,
+    "z": -23652.77,
+    "yaw": 3.4244,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o211",
+    "kind": "prop",
+    "key": "load_bag_cement",
+    "x": -3906.3,
+    "z": -23651.98,
+    "yaw": 0.3315,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o118",
+    "kind": "prop",
+    "key": "load_bag_cement",
+    "x": -3906.84,
+    "z": -23653.26,
+    "yaw": 1.1635,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o119",
+    "kind": "prop",
+    "key": "load_bag_cement",
+    "x": -3905.71,
+    "z": -23652.67,
+    "yaw": 6.1439,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o120",
+    "kind": "prop",
+    "key": "load_bag_cement",
+    "x": -3907.54,
+    "z": -23654.16,
+    "yaw": 0.5806,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o121",
+    "kind": "prop",
+    "key": "load_bag_cement",
+    "x": -3908.14,
+    "z": -23651.87,
+    "yaw": 2.2296,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o122",
+    "kind": "prop",
+    "key": "load_bag_cement",
+    "x": -3907.4,
+    "z": -23652.26,
+    "yaw": 4.879,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o123",
+    "kind": "prop",
+    "key": "load_bag_cement",
+    "x": -3905.56,
+    "z": -23653.42,
+    "yaw": 5.7918,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o124",
+    "kind": "prop",
+    "key": "load_bag_cement",
+    "x": -3907.31,
+    "z": -23652.88,
+    "yaw": 3.8006,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o125",
+    "kind": "prop",
+    "key": "load_bag_cement",
+    "x": -3906.59,
+    "z": -23654.28,
+    "yaw": 3.3279,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o126",
+    "kind": "prop",
+    "key": "load_bag_cement",
+    "x": -3906.22,
+    "z": -23653.6,
+    "yaw": 5.1042,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o127",
+    "kind": "prop",
+    "key": "load_bag_cement",
+    "x": -3906.31,
+    "z": -23652.74,
+    "yaw": 5.9544,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o128",
+    "kind": "prop",
+    "key": "load_bag_cement",
+    "x": -3905.3,
+    "z": -23654.41,
+    "yaw": 0.2472,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o129",
+    "kind": "prop",
+    "key": "load_bag_cement",
+    "x": -3905.99,
+    "z": -23656.24,
+    "yaw": 1.3972,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o130",
+    "kind": "prop",
+    "key": "load_bag_cement",
+    "x": -3906.27,
+    "z": -23656.91,
+    "yaw": 6.2592,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o131",
+    "kind": "prop",
+    "key": "load_bag_cement",
+    "x": -3904.15,
+    "z": -23654.72,
+    "yaw": 1.666,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o132",
+    "kind": "prop",
+    "key": "load_bag_cement",
+    "x": -3906.48,
+    "z": -23655.54,
+    "yaw": 5.7809,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o133",
+    "kind": "prop",
+    "key": "load_bag_cement",
+    "x": -3905.61,
+    "z": -23657.01,
+    "yaw": 4.3509,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o134",
+    "kind": "prop",
+    "key": "load_bag_cement",
+    "x": -3904.67,
+    "z": -23655.87,
+    "yaw": 3.6242,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o135",
+    "kind": "prop",
+    "key": "load_bag_cement",
+    "x": -3906.9,
+    "z": -23654.95,
+    "yaw": 4.5836,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o136",
+    "kind": "prop",
+    "key": "load_bag_cement",
+    "x": -3907.06,
+    "z": -23655.71,
+    "yaw": 0.5494,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o137",
+    "kind": "prop",
+    "key": "load_bag_cement",
+    "x": -3904.77,
+    "z": -23655.11,
+    "yaw": 5.7497,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o138",
+    "kind": "prop",
+    "key": "load_bag_cement",
+    "x": -3905.27,
+    "z": -23656.11,
+    "yaw": 2.6577,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o139",
+    "kind": "prop",
+    "key": "load_bag_cement",
+    "x": -3905.75,
+    "z": -23655.03,
+    "yaw": 5.556,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o140",
+    "kind": "prop",
+    "key": "load_generator",
+    "x": -3918.16,
+    "z": -23649.67,
+    "yaw": 1.5708,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o141",
+    "kind": "animal",
+    "key": "elk",
+    "x": -3546.48,
+    "z": -23702.17,
+    "yaw": 1.5708,
+    "n": 4,
+    "r": 120,
+    "dy": 0
+   },
+   {
+    "id": "o142",
+    "kind": "prop",
+    "key": "crowd_3",
+    "x": -3916.97,
+    "z": -23655.78,
+    "yaw": 1.5708,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o143",
+    "kind": "prop",
+    "key": "person_andrew",
+    "x": -3909.77,
+    "z": -23658.3,
+    "yaw": -0.7854,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o144",
+    "kind": "prop",
+    "key": "stove_barrel",
+    "x": -3914.63,
+    "z": -23654.89,
+    "yaw": -0.7854,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o145",
+    "kind": "prop",
+    "key": "camp_firepit",
+    "x": -3913.28,
+    "z": -23651.92,
+    "yaw": -0.7854,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o146",
+    "kind": "prop",
+    "key": "handtruck",
+    "x": -3912.05,
+    "z": -23655.7,
+    "yaw": -0.7854,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o147",
+    "kind": "prop",
+    "key": "tyre",
+    "x": -3918.51,
+    "z": -23648.44,
+    "yaw": -0.7854,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o148",
+    "kind": "prop",
+    "key": "tyre",
+    "x": -3914.96,
+    "z": -23649.22,
+    "yaw": -0.7854,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o149",
+    "kind": "prop",
+    "key": "tyre",
+    "x": -3911.73,
+    "z": -23649.9,
+    "yaw": -0.7854,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o150",
+    "kind": "prop",
+    "key": "tyre",
+    "x": -3908.77,
+    "z": -23650.46,
+    "yaw": -0.7854,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o151",
+    "kind": "prop",
+    "key": "tyre",
+    "x": -3905.81,
+    "z": -23651.05,
+    "yaw": -0.7854,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o152",
+    "kind": "prop",
+    "key": "car_junk",
+    "x": -3847.6,
+    "z": -23649.37,
+    "yaw": -0.7854,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o153",
+    "kind": "prop",
+    "key": "auto_van_econoline",
+    "x": -3977.8,
+    "z": -23640.65,
+    "yaw": 1.8326,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o154",
+    "kind": "prop",
+    "key": "auto_flatbed_cabover",
+    "x": -3913.71,
+    "z": -23634.69,
+    "yaw": 1.8326,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o155",
+    "kind": "aircraft",
+    "key": "arch:c172",
+    "x": -3984.73,
+    "z": -23616.07,
+    "yaw": 0.5934119456780721
+   },
+   {
+    "id": "o156",
+    "kind": "prop",
+    "key": "tyre",
+    "x": -3902.07,
+    "z": -23651.83,
+    "yaw": 1.8326,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o157",
+    "kind": "prop",
+    "key": "tyre",
+    "x": -3898.05,
+    "z": -23652.67,
+    "yaw": 1.8326,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o158",
+    "kind": "prop",
+    "key": "tyre",
+    "x": -3893.6,
+    "z": -23653.48,
+    "yaw": 1.8326,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o159",
+    "kind": "prop",
+    "key": "tyre",
+    "x": -3922.56,
+    "z": -23647.32,
+    "yaw": 1.8326,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o160",
+    "kind": "prop",
+    "key": "tyre",
+    "x": -3927.05,
+    "z": -23646.22,
+    "yaw": 1.8326,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o161",
+    "kind": "prop",
+    "key": "totem_wings",
+    "x": -3819.22,
+    "z": -23651.67,
+    "yaw": 1.0472,
+    "dy": 0,
+    "on": "flat"
+   },
+   {
+    "id": "o162",
+    "kind": "aircraft",
+    "key": "arch:cub",
+    "x": -586.37,
+    "z": -17205.57,
+    "yaw": 1.0471975511965976
+   },
+   {
+    "id": "o163",
+    "kind": "prop",
+    "key": "tent_frame",
+    "x": -585.38,
+    "z": -17198.74,
+    "yaw": 3.141592653589793,
+    "dy": 0,
+    "on": "flat"
+   },
+   {
+    "id": "o164",
+    "kind": "prop",
+    "key": "tent_big",
+    "x": -585.47,
+    "z": -17193.35,
+    "yaw": -2.618,
+    "dy": 0,
+    "on": "flat"
+   },
+   {
+    "id": "o165",
+    "kind": "prop",
+    "key": "camp_firepit",
+    "x": -591.69,
+    "z": -17215.92,
+    "yaw": -2.618,
+    "dy": 0,
+    "on": "flat"
+   },
+   {
+    "id": "o166",
+    "kind": "prop",
+    "key": "camp_firepit",
+    "x": -589.94,
+    "z": -17196,
+    "yaw": -2.618,
+    "dy": 0,
+    "on": "flat"
+   },
+   {
+    "id": "o167",
+    "kind": "prop",
+    "key": "tent_hiking",
+    "x": -591.82,
+    "z": -17197.54,
+    "yaw": -0.5236,
+    "dy": 0,
+    "on": "flat"
+   },
+   {
+    "id": "o168",
+    "kind": "prop",
+    "key": "camp_table",
+    "x": -588.65,
+    "z": -17197.07,
+    "yaw": -0.5236,
+    "dy": 0,
+    "on": "flat"
+   },
+   {
+    "id": "o169",
+    "kind": "prop",
+    "key": "auto_suv_black_box",
+    "x": 10793.04,
+    "z": -5730.62,
+    "yaw": 0.7854,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o170",
+    "kind": "prop",
+    "key": "auto_flatbed_unimog",
+    "x": 10792.04,
+    "z": -5725.11,
+    "yaw": 1.8326,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o171",
+    "kind": "prop",
+    "key": "crowd_5",
+    "x": 10793.16,
+    "z": -5727.39,
+    "yaw": 1.8326,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o172",
+    "kind": "prop",
+    "key": "person_charles",
+    "x": 10794.48,
+    "z": -5726.44,
+    "yaw": 1.8326,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o173",
+    "kind": "prop",
+    "key": "person_koky",
+    "x": 10794.76,
+    "z": -5728.84,
+    "yaw": 1.8326,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o174",
+    "kind": "prop",
+    "key": "load_tub",
+    "x": 10795.29,
+    "z": -5728,
+    "yaw": 2.618,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o175",
+    "kind": "prop",
+    "key": "load_tub",
+    "x": 10795.08,
+    "z": -5727.12,
+    "yaw": 2.3562,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o176",
+    "kind": "prop",
+    "key": "load_tub",
+    "x": 10795.9,
+    "z": -5726.47,
+    "yaw": 1.0472,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o177",
+    "kind": "prop",
+    "key": "load_tub",
+    "x": 10796.47,
+    "z": -5725.68,
+    "yaw": 0.7854,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o178",
+    "kind": "prop",
+    "key": "load_tub",
+    "x": 10796.41,
+    "z": -5727.56,
+    "yaw": 0,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o179",
+    "kind": "animal",
+    "key": "doe",
+    "x": 10815.55,
+    "z": -5729.47,
+    "yaw": 0,
+    "n": 4,
+    "r": 120,
+    "dy": 0
+   },
+   {
+    "id": "o180",
+    "kind": "aircraft",
+    "key": "arch:cub",
+    "x": 8076.28,
+    "z": 100.34,
+    "yaw": 0
+   },
+   {
+    "id": "o181",
+    "kind": "prop",
+    "key": "person_luke",
+    "x": 8086.89,
+    "z": 105.06,
+    "yaw": 0,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o182",
+    "kind": "prop",
+    "key": "boat_clinker",
+    "x": 8170.65,
+    "z": 153.67,
+    "yaw": 0,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o183",
+    "kind": "prop",
+    "key": "boat_runabout",
+    "x": 8168.92,
+    "z": 157.4,
+    "yaw": 0.2618,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o184",
+    "kind": "prop",
+    "key": "boat_painted",
+    "x": 8173.18,
+    "z": 155.82,
+    "yaw": -1.0472,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o185",
+    "kind": "prop",
+    "key": "boat_assault",
+    "x": 8166.85,
+    "z": 161.3,
+    "yaw": -1.5708,
+    "dy": 0,
+    "on": "ground"
+   },
+   {
+    "id": "o186",
+    "kind": "prop",
+    "key": "crowd_5",
+    "x": 8171.84,
+    "z": 154.31,
+    "yaw": -1.5708,
+    "dy": 0,
+    "on": "flat"
+   },
+   {
+    "id": "o187",
+    "kind": "prop",
+    "key": "person_koky",
+    "x": 8170.89,
+    "z": 157.96,
+    "yaw": -1.5708,
+    "dy": 0,
+    "on": "flat"
    }
   ],
   "junctions": [
@@ -43736,6 +45263,538 @@
      },
      "wheels": {
       "surface": 6
+     }
+    }
+   },
+   {
+    "id": "a42",
+    "poly": [
+     [
+      -3964.07,
+      -23637.49
+     ],
+     [
+      -3959.02,
+      -23640.98
+     ],
+     [
+      -3956.5,
+      -23654.19
+     ],
+     [
+      -3941.03,
+      -23663.78
+     ],
+     [
+      -3929.02,
+      -23665.83
+     ],
+     [
+      -3914.22,
+      -23669.12
+     ],
+     [
+      -3903.96,
+      -23666.8
+     ],
+     [
+      -3896.44,
+      -23662.97
+     ],
+     [
+      -3893.71,
+      -23656.29
+     ],
+     [
+      -3889.98,
+      -23653.51
+     ]
+    ],
+    "props": {
+     "terraform": {
+      "kind": "flatten",
+      "level": 9.52,
+      "falloff": 10,
+      "abs": false,
+      "order": 0
+     },
+     "draw": {
+      "look": "dirtwx",
+      "z": 0
+     },
+     "wheels": {
+      "surface": 20
+     }
+    }
+   },
+   {
+    "id": "a43",
+    "poly": [
+     [
+      10035.33,
+      -11674.81
+     ],
+     [
+      10051.18,
+      -11732.17
+     ],
+     [
+      10055.07,
+      -11737.22
+     ],
+     [
+      10065.65,
+      -11736.17
+     ],
+     [
+      10066.44,
+      -11731.66
+     ],
+     [
+      10059.74,
+      -11672.12
+     ]
+    ],
+    "props": {
+     "draw": {
+      "look": "gravel",
+      "z": 0
+     },
+     "wheels": {
+      "surface": 6,
+      "apron": true
+     }
+    }
+   },
+   {
+    "id": "a44",
+    "poly": [
+     [
+      274.41,
+      -7823.91
+     ],
+     [
+      285.84,
+      -7843.91
+     ],
+     [
+      293.84,
+      -7858.46
+     ],
+     [
+      310.62,
+      -7875.38
+     ],
+     [
+      313.78,
+      -7875.24
+     ],
+     [
+      322.54,
+      -7862.22
+     ],
+     [
+      319.45,
+      -7849.83
+     ],
+     [
+      305.34,
+      -7830.5
+     ],
+     [
+      291.44,
+      -7827.67
+     ],
+     [
+      279.57,
+      -7805.98
+     ]
+    ],
+    "props": {
+     "draw": {
+      "look": "grass",
+      "z": 0,
+      "yaw": 2.199114857512855
+     },
+     "wheels": {
+      "surface": 0,
+      "z": 2,
+      "apron": true
+     },
+     "terraform": {
+      "kind": "flatten",
+      "level": 674.88,
+      "falloff": 10,
+      "abs": false,
+      "order": 0
+     }
+    }
+   },
+   {
+    "id": "a45",
+    "poly": [
+     [
+      10829.28,
+      -5723.21
+     ],
+     [
+      10823.82,
+      -5719.51
+     ],
+     [
+      10816.62,
+      -5717.5
+     ],
+     [
+      10803.13,
+      -5720.92
+     ],
+     [
+      10798.47,
+      -5723.09
+     ],
+     [
+      10794.85,
+      -5725.75
+     ],
+     [
+      10790.75,
+      -5730.99
+     ],
+     [
+      10794.73,
+      -5746.34
+     ]
+    ],
+    "props": {
+     "wheels": {
+      "surface": 20,
+      "apron": true,
+      "z": 1
+     },
+     "draw": {
+      "look": "dirtwx",
+      "z": 0
+     }
+    }
+   },
+   {
+    "id": "a39",
+    "poly": [
+     [
+      10755.09,
+      -5795.68
+     ],
+     [
+      10792.58,
+      -5776.53
+     ],
+     [
+      10835.99,
+      -5742.71
+     ],
+     [
+      10871.32,
+      -5715.3
+     ],
+     [
+      10906.91,
+      -5689.62
+     ],
+     [
+      10932.91,
+      -5674.14
+     ],
+     [
+      10961.88,
+      -5656.32
+     ],
+     [
+      10940.33,
+      -5625.25
+     ],
+     [
+      10930.64,
+      -5638.85
+     ],
+     [
+      10911.39,
+      -5653.73
+     ],
+     [
+      10898.57,
+      -5658.32
+     ],
+     [
+      10878.07,
+      -5668.87
+     ],
+     [
+      10856.21,
+      -5683.77
+     ],
+     [
+      10839.07,
+      -5700.43
+     ],
+     [
+      10811.79,
+      -5706.14
+     ],
+     [
+      10785,
+      -5727.51
+     ],
+     [
+      10770.38,
+      -5746.16
+     ],
+     [
+      10740.5,
+      -5768.76
+     ],
+     [
+      10720.91,
+      -5799.57
+     ]
+    ],
+    "props": {
+     "exclude": {
+      "what": [
+       "trees"
+      ]
+     }
+    }
+   },
+   {
+    "id": "a40",
+    "poly": [
+     [
+      10739,
+      -5794.73
+     ],
+     [
+      10776.08,
+      -5769.91
+     ],
+     [
+      10802.87,
+      -5750.54
+     ],
+     [
+      10826.73,
+      -5732.9
+     ],
+     [
+      10851.18,
+      -5718.18
+     ],
+     [
+      10859.6,
+      -5713.25
+     ],
+     [
+      10875.73,
+      -5702.43
+     ],
+     [
+      10895.21,
+      -5687.91
+     ],
+     [
+      10900.92,
+      -5682.55
+     ],
+     [
+      10904.53,
+      -5677.43
+     ],
+     [
+      10912.21,
+      -5674.57
+     ],
+     [
+      10915.4,
+      -5671.1
+     ],
+     [
+      10923.95,
+      -5669.34
+     ],
+     [
+      10928.8,
+      -5662.85
+     ],
+     [
+      10933.03,
+      -5657.38
+     ],
+     [
+      10928.45,
+      -5655.6
+     ],
+     [
+      10922.17,
+      -5656.61
+     ],
+     [
+      10918.12,
+      -5658.83
+     ],
+     [
+      10911.93,
+      -5662.46
+     ],
+     [
+      10906.92,
+      -5666.63
+     ],
+     [
+      10900.22,
+      -5670.43
+     ],
+     [
+      10893.34,
+      -5674.26
+     ],
+     [
+      10885.37,
+      -5677.97
+     ],
+     [
+      10876.66,
+      -5683.9
+     ],
+     [
+      10864.94,
+      -5693.78
+     ],
+     [
+      10854.47,
+      -5701.11
+     ],
+     [
+      10838.11,
+      -5710.52
+     ],
+     [
+      10823.69,
+      -5712.13
+     ],
+     [
+      10808.32,
+      -5715.65
+     ],
+     [
+      10797.98,
+      -5718.49
+     ],
+     [
+      10787.62,
+      -5733.95
+     ],
+     [
+      10782.04,
+      -5748.39
+     ],
+     [
+      10770.44,
+      -5758.38
+     ],
+     [
+      10754.06,
+      -5767.74
+     ],
+     [
+      10731.08,
+      -5789.36
+     ]
+    ],
+    "props": {
+     "draw": {
+      "look": "grass",
+      "z": 0
+     },
+     "wheels": {
+      "surface": 0
+     }
+    }
+   },
+   {
+    "id": "a41",
+    "poly": [
+     [
+      8173.11,
+      156.03
+     ],
+     [
+      8147.65,
+      183.31
+     ],
+     [
+      8130.9,
+      199.96
+     ],
+     [
+      8112.64,
+      210.36
+     ],
+     [
+      8088.22,
+      218.93
+     ],
+     [
+      8066.13,
+      217.44
+     ],
+     [
+      8050.05,
+      205.66
+     ],
+     [
+      8043.76,
+      197.7
+     ],
+     [
+      8046.4,
+      185.16
+     ],
+     [
+      8057.79,
+      148.91
+     ],
+     [
+      8077.8,
+      114.49
+     ],
+     [
+      8103.19,
+      84.25
+     ],
+     [
+      8154.36,
+      80.37
+     ],
+     [
+      8172.8,
+      127.52
+     ]
+    ],
+    "props": {
+     "cover": {
+      "code": null,
+      "veg": {
+       "mode": "biome",
+       "mix": "shore"
+      }
+     },
+     "draw": {
+      "look": "sandwx",
+      "z": 0,
+      "yaw": 1.6755160819145563
+     },
+     "wheels": {
+      "surface": 22
      }
     }
    }

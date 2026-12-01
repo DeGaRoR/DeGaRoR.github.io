@@ -144,7 +144,7 @@ function check(o) {
       rc.per[a.id] + ' px for ' + expect.toFixed(1) + ' px of true area');
   }
   // (G3014: the user's rev 26 / 27 strips w5, w6, w7 shipped - eleven; G3020 rev 28: w4 strip 9, w8 strip 13 - thirteen)
-  ok(proj.aerodromes.length === 24, 'the 24 runways are in the projection (' + proj.aerodromes.map(a => a.id).join(', ') + ')');   // (CABIN-LAKE: + cb_sea; OBSERVATORY-SITE: + mt_strip; AFB-0220: + xw_rough; SCENERY-SHIP-23, the user's Jolene AFB (23) save 30 Nov: + w9-w14; the user's AFB (24) export: + w15)
+  ok(proj.aerodromes.length === 28, 'the 28 runways are in the projection (' + proj.aerodromes.map(a => a.id).join(', ') + ')');   // (CABIN-LAKE: + cb_sea; OBSERVATORY-SITE: + mt_strip; AFB-0220: + xw_rough; SCENERY-SHIP-23, the user's Jolene AFB (23) save 30 Nov: + w9-w14; the user's AFB (24) export: + w15; the user's AFB (30) export, merged on (24): + w16-w19)
 
   console.log('THE BUDGET');
   ok(png.length <= 2 * 1024 * 1024, 'the picture ' + (png.length / 1024).toFixed(0) + ' KB <= 2048 KB');

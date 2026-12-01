@@ -61,6 +61,11 @@ var GAME_NAMES = {
     w12:      'The Ridge',                    // 324 m of grass on a ridge
     w13:      'Bear Hilltop',                 // 344 m of grass on a hilltop (grasswx: the weather's), a camp beside it
     w15:      'Plateau Wild Strip',           // (the user's Jolene AFB (24) save, 30 Nov) 831 m of grass up a plateau
+    // (the user's Jolene AFB (30) save, 1 Dec, merged on (24): its four strips, renumbered from its w9-w12)
+    w16:      'Top of the World Strip',       // 176 x 5 m of grass, an altiport
+    w17:      'Barely A Strip',               // 217 x 5 m of grass (weather)
+    w18:      'Sand Bar',                     // 151 x 5 m of sand (weather)
+    w19:      'High Lake',                    // a 1 036 m floats lane on a lake
   },
 };
 

@@ -51,7 +51,7 @@ const world = J => IN.islandWorld('jolene', { premises: JSON.stringify(J) });
   //  own rule of 16 Nov - "dirt runways come with a default 2 as base bumpiness": w11 strip 20, w12 The Ridge, w13 Bear Hilltop 0.4,
   //  the user's numbers, not flown yet; its paved w9 / w14 and the lane w10 flat - the editor's rule, the manifest's fieldPatches)
   const VET = { w1: 0.6, w2: 0.4, w3: 0.2, w4: 0.2, w5: 0.4, w6: 0.8, w7: 0.4, w8: 0.6, mn_strip: 0.4, nv_strip: 0.4, tw_ski: 0.2, mt_strip: 0.2, xw_rough: 0.55,
-                w11: 0.4, w12: 0.4, w13: 0.4, w15: 0.4 };   // (+ w15 Plateau Wild Strip at the same default: the user's AFB (24) export)
+                w11: 0.45, w12: 0.49, w13: 0.39, w15: 0.25, w16: 0.67, w17: 0.64, w18: 0.7 };   // (+ w15 Plateau Wild Strip: the user's AFB (24) export; RE-PINNED 1 Dec - the user's AFB (30) export, merged on (24): 'give them all various bumpiness, the larger and longer ones being the least bumpy, the shorter, narrower ones being less [read: more] bumpy' - the new unpaved strips graded by size, scenery_ship_afb19.json fieldPatchesWhyMerge30)
   const recs = FIX.layers.runways.filter(r => r.micro).map(r => r.id + ':' + r.micro.chaos).sort().join(', ');
   world(FIX); const pub = [...SM.live.values()].flat().map(s => s.id).sort().join(', ');
   // (the pairs sorted as the record's are - 'w11:0.4' sorts before 'w1:0.6' as text, as w11 before w1 never does by id)

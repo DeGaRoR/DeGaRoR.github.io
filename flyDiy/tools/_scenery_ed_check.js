@@ -518,7 +518,8 @@ if (plots.length) {
   //  j12) - r1 is AFB (23)'s now, bit for bit: the save the ship manifest names, row 15's)
   const M28 = JSON.parse(fs.readFileSync(path.join(TOOLS, 'fixtures', 'scenery_ship_afb19.json'), 'utf8'));
   const S28 = JSON.parse(fs.readFileSync(path.join(TOOLS, 'fixtures', M28.save), 'utf8'));
-  const K = { road: (S28.premises || S28).layers.roads.find(r => r.id === 'r1'), sha256: M28.sha256, save: null };
+  // (SCENERY-SHIP-30: a save made on an older island carries r1 without (23)'s join - the manifest's fieldPatches.r1 carries it, as row 15 reads it)
+  const K = { road: Object.assign({}, (S28.premises || S28).layers.roads.find(r => r.id === 'r1'), (M28.fieldPatches || {}).r1 || {}), sha256: M28.sha256, save: null };
   const FX = JSON.parse(fs.readFileSync(path.join(TOOLS, 'fixtures', 'island_jolene.json'), 'utf8')), FL = (FX.premises || FX).layers;
   const shipped = FL.roads.find(r => r.id === 'r1');
   check(shipped && JSON.stringify(shipped) === JSON.stringify(K.road), '13 the shipped r1 is the user\'s save\'s r1 bit for bit (' + (K.road.pts || []).length + ' points, save sha256 ' + String(K.sha256).slice(0, 16) + ')');
@@ -630,6 +631,12 @@ if (plots.length) {
   const stxt = fs.readFileSync(path.join(TOOLS, 'fixtures', M.save), 'utf8');
   check(require('crypto').createHash('sha256').update(stxt).digest('hex') === M.sha256, '15 the save beside the manifest is the user\'s, byte for byte (' + M.sha256.slice(0, 16) + ')');
   const A = PG.dropPlaces(PG.unwrap(fs.readFileSync(path.join(TOOLS, 'fixtures', 'island_jolene.json'), 'utf8')).rec, ['mk_']).rec, B = PG.unwrap(stxt).rec;
+  // (SCENERY-SHIP-30, 1 Dec: a save made on an older island and MERGED on the shipped one - its new ids that the shipped record already
+  //  held were renumbered: the manifest's `renames` (save id -> shipped id) and `renamesJunction` (a road node's token) put the save's
+  //  entries under the ids they ship as, before anything is compared - every one of them still compared whole)
+  { const RN = M.renames || {}, RJ = M.renamesJunction || {}; let nR = 0;
+    for (const L of Object.keys(B.layers)) for (const e of B.layers[L] || []) { if (e && RN[e.id]) { e.id = RN[e.id]; nR++; } if (e && Array.isArray(e.nodes)) e.nodes = e.nodes.map(n => (n && RJ[n]) || n); }
+    if (Object.keys(RN).length) check(nR === Object.keys(RN).length, '15 the save\'s renumbered entries ship under their new ids (' + nR + ' of ' + Object.keys(RN).length + ' renames)'); }
   const EX = new Set(M.except), RM = new Set(M.remove);
   // (G3014) a road the user stopped at a strip: the save's road cut by the same function the ship used
   for (const [rid, wid] of Object.entries(M.trim || {})) { const r = B.layers.roads.find(q => q.id === rid), w = B.layers.runways.find(q => q.id === wid);
@@ -682,11 +689,18 @@ if (plots.length) {
   //  record's staged entries do not - sg_x_mill, sg_x_lodge): its entries against those sources, stage aside
   const fromStaged = e => !!(e.src && Object.keys(e.src).length) && Object.entries(e.src).every(([k, s]) => (A.layers[k] || []).some(q => q.id === s[0] && q.stage));
   const srcSame = e => PG.areaEntries(e).every(q => { const f = (A.layers[q.layer] || []).find(z => z.id === q.entry.id); return !!f && JSON.stringify(sk(JSON.parse(un(f)))) === JSON.stringify(sk(JSON.parse(un(q.entry)))); });
+  const RAWL = JSON.parse(fs.readFileSync(path.join(TOOLS, 'fixtures', 'island_jolene.json'), 'utf8')).layers;
+  const srcSameRaw = e => PG.areaEntries(e).every(q => { const f = (RAWL[q.layer] || []).find(z => z.id === q.entry.id); return !!f && JSON.stringify(sk(JSON.parse(un(f)))) === JSON.stringify(sk(JSON.parse(un(q.entry)))); });
   const bad = [], pending = [];
   for (const L of PG.LAYERS) {
     const a = new Map((A.layers[L] || []).map(e => [e.id, e])), b = new Map((B.layers[L] || []).map(e => [e.id, e]));
     for (const [id, e] of b) { if (EX.has(id)) { if (a.has(id)) bad.push(L + ' ' + id + ' held back, but shipped'); continue; }
-      if (!a.has(id)) { if (L === 'areas' && fromStaged(e)) { if (!srcSame(e)) bad.push(L + ' ' + id + ' differs from its staged sources'); } else bad.push(L + ' ' + id + ' not shipped'); }
+      if (!a.has(id)) { if (L === 'areas' && fromStaged(e)) { if (!srcSame(e)) bad.push(L + ' ' + id + ' differs from its staged sources'); }
+        // (SCENERY-SHIP-30: an area the user grew a NEW source on - tw_m_platform and nv_dance got wheels: their surface '~w' - ships as
+        //  its v1 entries, and the loader folds them under another of its sources' ids: each v1 entry it makes, in the shipped record's
+        //  raw layers, field for field)
+        else if (L === 'areas' && e.src && Object.keys(e.src).length && srcSameRaw(e)) continue;
+        else bad.push(L + ' ' + id + ' not shipped'); }
       else if (!same(L, a.get(id), e)) bad.push(L + ' ' + id + ' differs'); }
     for (const [id, e] of a) if (!b.has(id)) { if (RM.has(id)) bad.push(L + ' ' + id + ' removal confirmed, still shipped'); else if (!staged(e)) pending.push(id); }
   }
