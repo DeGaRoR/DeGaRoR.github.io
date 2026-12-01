@@ -1077,7 +1077,10 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
   // G2361 (DMG-MOUNTRIG): the nose mount's ring, when it has one ([TL, TR, BL, BR]; the nose leg is braced to its lower pair)
   let MRING = null;
   if (noseEng) {
-    [EL, ER] = NM(S.engX, S.engY, 0.55 * cab.halfW, 'ENG');
+    // SPIT-SHAFT (the user, 1 Dec): THE FLANGE PAIR IS THE PROP SHAFT'S - the thrust nodes and the blades' mass on the
+    // shaft a reduction gearbox raises over the crank (engAt[0].shaftDy, absent = 0 = these bytes); the engine's own mass
+    // (the CG node below, on S.engY) stays on the crank
+    [EL, ER] = NM(S.engX, S.engY + (+EAT[0].shaftDy || 0), 0.55 * cab.halfW, 'ENG');
     // G2361-G2364 (DMG-MOUNTRIG): THE NOSE ENGINE ON A REAL MOUNT. Since G445.1 `engX` is the DRAWN FLANGE (and node flies it
     // since JOIN-PARITY, G1985): on the metal Cessna 1.16 m ahead of the firewall, its 199 kg CG node 0.83. The rig below
     // it (the bearers from the flange pair and the CG node to the firewall's corners, 1.1-1.5 m of 4130 at the class's

@@ -1016,6 +1016,10 @@ const GATES = [
   // live classes inside the wing clamps, archetypes resolvable. ~8 s (every
   // card's tail is drawn headless).
   { id: 'DESIGN', file: '_design_check.js', tier: 'core' },
+  // SPIT-FIX (the user 1 Dec, the Spitfire): the wing's FIREWALL-REACH (-2.5 m), the prop shaft's offset over the crank
+  // (engShaftDy -> engines[0].shaftDy: the flange pair, the thrust and the hub on it, the engine's mass on the crank) and
+  // the mains' axle offset's CG (WHEELS)
+  { id: 'SPITFIX', file: '_spitfix_check.js', tier: 'core', wall: 60 },
   // THE NEW-AEROPLANE GENERATOR (NEW-PLANE, 3 Nov): the small recurring gate the user asked for ("a test once,
   // then small recurring tests") - the rule units, the chooser's flow over a DOM stub (nothing built before
   // Generate, always reaches the editor), three fixed joined builds (one per gear kind) + the saved failure

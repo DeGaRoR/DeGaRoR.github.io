@@ -384,6 +384,11 @@ function cageJoinSpec(P, M, T) {
         // flange (a layout's nose is unit 0, so a single reads EU[0] as before).
         ...(mk === 'nose' && EU[i] && isFinite(EU[i].x)
           ? Object.assign({ x: EU[i].x }, isFinite(EU[i].y) ? { y: EU[i].y } : {}) : {}),
+        // SPIT-SHAFT (the user, 1 Dec): the prop shaft's offset over the crank (the reduction gearbox), the single nose
+        // mount's - absent when 0. `y` stays the crank's (the flange the layer measured); the frame hangs the blades and
+        // the thrust on y + shaftDy (60_gen_spec engShaftDy)
+        ...(mk === 'nose' && i === 0 && !LAY && Math.abs(+P.engShaftDy || 0) > 1e-6 && Math.round(+P.engMount || 0) === 0
+          ? { shaftDy: Math.max(-0.4, Math.min(0.4, +P.engShaftDy)) } : {}),
         ...(mk === 'wingTop' ? { pylon: Math.max(0.05, +P.engPylonH || 0.30) } : {}),
         // G134: THE DRAWN ENGINE IS THE PHYSICS' AUTHOR — the G132 prop rule,
         // applied to the engine itself. M.engineFacts is engResolve over the
