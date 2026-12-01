@@ -320682,3 +320682,19 @@ gearbox ... When I move the wheels only ... the CG updates bizarrely sometimes, 
 - The Merlin's heads (out of scope, noted): preset 'Rolls-Royce Merlin 66' (vee 60, 12 x 137 x 152 mm, liquid, geared);
   the heads are dressed by the generic per-bore rocker covers (rockerW 0.95 b, rockerH 0.66 b, finR 1.34 b) - the real
   Merlin's bank wears one slim continuous cam cover, so the drawn tops read bulkier.
+
+## SPIT-FIX-2 — THE LOADING CORNERS CARRY THE WATER (A0 helper, 2026-12-01)
+The user's Spitfire card b: water tanks for the kit behind the cockpit (cabin, 360 L at 2.0 m aft of the firewall) and
+"simulating the guns" (wingRoot, 400 L). Its plaque had two CGs: pitch.sm -0.26 m (margin -5 %, mass 2 941 kg) and
+aid.range "-0.58 .. -0.58 m, margin 12 %". The second was wrong: genAidCorners (64c) rebuilds the corners from the
+ledger's non-payload rows plus the seats, the fuel and the cargo, and 61_gen_frame bills the water ('water') and the
+pod's freight ('podLoad') as payload sections - so 760 kg of water left every corner (its drawnOf correction reads the
+whole ledger, so it never put them back). The nodes (pitch.sm, the sim, the inertia, the flown mass) always carried
+the water: only the range row missed it. Now the water and the pod's freight ride every corner as drawn, as
+genShakedown's envelope (four rebuilds of the spec with them aboard) always had them. GATE SPITFIX BALLAST: a stock
+build with 180 kg of water - billed as payload, in the flown mass, every corner within 3 % of the envelope's, the drawn
+corner's mass the flown mass, the range bracketing the flown CG.
+The card itself: the 360 kg behind the cockpit is the margin's whole story (a Mk IX carries ~90 kg there: the radio,
+the battery, the oxygen, the IFF); the plaque's own remedy is "~306 kg forward 2 m (0.21 m of CG)". Its stance row
+(9.8 deg, "the mains 0.06 m forward") was read with the old mains floor (-0.50): since HOTFIX 15 the mains fly where
+drawn (-1.26), and the user's "30 cm back" is then right.
