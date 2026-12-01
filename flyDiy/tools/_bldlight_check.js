@@ -17,7 +17,7 @@
 //      Ardent's summit is snow (the rings render_premises snowRound reads: > 70 %), the ground round HOME is not (0).
 //   3  THE SNOW TERM. The house hook (shadeHouse) declares uSnowK on its own line (house_tarr keeps it a uniform), its
 //      block is a uniform branch after the normal map, every finish's uniform set carries it at 0, and the town on
-//      texture arrays leaves a snowy building on its own draw.
+//      texture arrays leaves a snowy building on its own draw (its program fills uSnowK with 0: GATE TARR 1c/1d/1r).
 //
 //   node tools/_bldlight_check.js            -> "GATE BLDLIGHT: PASS|FAIL (n)"
 'use strict';
