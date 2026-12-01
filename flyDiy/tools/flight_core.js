@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 50e8479648f76657
+// body-sha256: 0e17f75c7077d886
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -11129,7 +11129,9 @@ function stageIssues(rec0, maxes) {
         // a varied strip is still a strip: 150 m, 8 m wide, its profile inside the pilot's (or the altiport's) limits
         if (kind === 'runway' && e && q) {
           const r = Object.assign({}, RUNWAY_DEF, e, q); delete r.stage; delete r.show;
-          if (!(r.len >= 150) || !(r.wid >= STRIP_MIN_WID)) out.push(what + ' vary[' + i + ']: a strip is at least 150 m by ' + STRIP_MIN_WID + ' m');
+          // (WS-145, the user 1 Dec: "restrictions on length, slope, width are useless and should never be blocking": only a
+          //  strip with no length or width at all is refused; short and narrow WARN - warnings())
+          if (!(isFinite(+r.len) && +r.len > 0) || !(isFinite(+r.wid) && +r.wid > 0)) out.push(what + ' vary[' + i + ']: a strip needs a length and a width (over 0)');
           else for (const pi of profileCheck(r).refuse) out.push(what + ' vary[' + i + ']: ' + pi);
         }
       });
@@ -11694,6 +11696,8 @@ const RUNWAY_DEF = { name: 'strip', len: 480, wid: 24, surface: SURFACE.GRASS, l
 // the overlap and the profile warnings read the same strips); composition never filtered on it. The editor's width slider
 // starts at it (premises_ui.js)
 const STRIP_MIN_WID = 6;
+// WS-145 (the user 1 Dec): the old least length - a WARNING's threshold now (warnings()), never a refusal or a clamp
+const STRIP_WARN_LEN = 150;
 // THE STRIP'S BUMPS IN THE EDITOR (WS-133, the user 30 Nov: "I can't set the bumpiness through the editor, I should be able"): the
 // micro field (26b_strip_micro.js) had no row - DIRT-STRIP gave a new strip its bumps (premises_ui: chaos 0.4) and every later value
 // rode the ship manifest's fieldPatches. ONE setter for the inspector and GATE MICRO: `chaos` 0 takes the field away (absent = flat,
@@ -14680,8 +14684,12 @@ function issues(rec0) {
     for (const [id, l] of J) { let d = 0; for (const [, q] of l) d = Math.max(d, Math.hypot(q[0] - l[0][1][0], q[1] - l[0][1][1])); if (d > 0.05) out.push('junction ' + id + ': its waypoints are ' + d.toFixed(2) + ' m apart (' + l.map(x => x[0]).join(', ') + ')'); } }
   const plotIds = new Set();   // G2310: plot ids are hangar ids - unique in the record
   for (const r of rec.layers.runways) {
-    if (!r.c || !(r.len >= 150)) out.push('runway ' + r.id + ': a strip is at least 150 m');
-    else if (!(r.wid >= STRIP_MIN_WID)) out.push('runway ' + r.id + ': a strip is at least ' + STRIP_MIN_WID + ' m wide');
+    // WS-145 (the user 1 Dec: "restrictions on length, slope, width are useless and should never be blocking"): the record
+    // refuses only what cannot be drawn - no centre, no length, no width (0, negative, not a number); the old 150 m and 6 m
+    // floors are WARNINGS now (warnings(): the strip's length, width and profile, it ships). The pilot's own minimums and the
+    // contracts' needs are theirs, untouched
+    if (!r.c || !(isFinite(+r.len) && +r.len > 0)) out.push('runway ' + r.id + ': a strip needs a length (over 0 m)');
+    else if (!(isFinite(+r.wid) && +r.wid > 0)) out.push('runway ' + r.id + ': a strip needs a width (over 0 m)');
     else for (const i of profileCheck(Object.assign({}, RUNWAY_DEF, r)).refuse) out.push(i);
     if (r.look !== undefined && r.look !== null && !RUNWAY_LOOKS[r.look]) out.push('runway ' + r.id + ': unknown look ' + r.look);
     if (r.approach !== undefined && r.approach !== null && r.approach !== 0 && r.approach !== 1) out.push('runway ' + r.id + ': approach is 0, 1 or null');
@@ -14814,7 +14822,12 @@ function curvTol(O, F, lx, lz, c, world) {
 // limits (profileCheck's `warn`). The ship, the gates and the loaders read issues(); a warning ships.
 function warnings(rec0) {
   const rec = expandAreas(normalise(rec0)), out = [];
-  for (const r of rec.layers.runways) if (r.c && r.len >= 150 && r.wid >= STRIP_MIN_WID) for (const i of profileCheck(Object.assign({}, RUNWAY_DEF, r)).warn) out.push(i);
+  // (WS-145: every strip that can be drawn is warned about - its length and width under the old floors, then its profile)
+  for (const r of rec.layers.runways) if (r.c && +r.len > 0 && +r.wid > 0) {
+    if (+r.len < STRIP_WARN_LEN && +r.surface !== SURFACE.WATER) out.push('runway ' + r.id + ': ' + (+r.len).toFixed(0) + ' m long, under ' + STRIP_WARN_LEN + ' m - a warning, it ships');
+    if (+r.wid < STRIP_MIN_WID) out.push('runway ' + r.id + ': ' + (+r.wid).toFixed(1) + ' m wide, under ' + STRIP_MIN_WID + ' m - a warning, it ships');
+    for (const i of profileCheck(Object.assign({}, RUNWAY_DEF, r)).warn) out.push(i);
+  }
   return out;
 }
 function checks(rec0, world, opts) {
@@ -14997,7 +15010,7 @@ function treeCellsOf(trees, F, CELL) {
   return cells;
 }
 
-const API = { TILT_MAX, tiltOf, rockScatter, treeCellsOf, SURFACE_WX_NAMES, surfaceName, PREMISES_V, LAYERS, STAND_PAD, standPadOf, smoothPath, roadCurve, roadHandles, roadLine, roundPoly, roundOk, plotGroundOff, runwayGrab, objectPickR, plotFenceOff, plotCarOff, SURFACE, SURFACE_NAMES, ROAD_CLS, ROAD_LOOK, roadLook, PAVE_BAND, PAVE_FADE, PAVE_SIDE, GRASS_SIDES_DEF, grassSides, grassHard: () => GRASS_SIDES.hard > 0, RWY_TREES, rwyTreesMode, RWY_CLEAR_DEF, runwayClearOf, runwayClearPoly, inRwyClear, VEG_MODES, vegOf, vegMixOf, paveBand, PAV_KEYS, PAV_MARKS, STAND_KEYS, ZONE_GRASS, zoneGrass, ZONE_KINDS, ZONE_RULES, KIND_RULES, CATEGORIES, THEMES, THEME_DEF, themeOf, RUNWAY_LOOKS, runwaySite, runwayPlots, runwayIsWater, HANGAR_DIMS, PREMISES_MIGRATORS, GENERATORS, PAVE_SIDE_SOFT,
+const API = { STRIP_WARN_LEN, TILT_MAX, tiltOf, rockScatter, treeCellsOf, SURFACE_WX_NAMES, surfaceName, PREMISES_V, LAYERS, STAND_PAD, standPadOf, smoothPath, roadCurve, roadHandles, roadLine, roundPoly, roundOk, plotGroundOff, runwayGrab, objectPickR, plotFenceOff, plotCarOff, SURFACE, SURFACE_NAMES, ROAD_CLS, ROAD_LOOK, roadLook, PAVE_BAND, PAVE_FADE, PAVE_SIDE, GRASS_SIDES_DEF, grassSides, grassHard: () => GRASS_SIDES.hard > 0, RWY_TREES, rwyTreesMode, RWY_CLEAR_DEF, runwayClearOf, runwayClearPoly, inRwyClear, VEG_MODES, vegOf, vegMixOf, paveBand, PAV_KEYS, PAV_MARKS, STAND_KEYS, ZONE_GRASS, zoneGrass, ZONE_KINDS, ZONE_RULES, KIND_RULES, CATEGORIES, THEMES, THEME_DEF, themeOf, RUNWAY_LOOKS, runwaySite, runwayPlots, runwayIsWater, HANGAR_DIMS, PREMISES_MIGRATORS, GENERATORS, PAVE_SIDE_SOFT,
   fnv, hash32, mulberry32, seedOf, fbm, roadBuildKeys, roadBoxTouch, objScale, roadLoneSegs, roadPatchChunks, LONE_R, roadCutAtPoly,
   polyBBox, polyCentroid, polyArea, polyCCW, inPoly, sdPoly, distPtSeg, polySimple, ensureCCW, smf01, polysOverlap,
   polyRoad, roadDist, roadDistNear, roadCrossesPoly, segIdx, roadClearOf, BED_DEF, bedOf, graphMake, graphOfPattern, junctionIds, newJunctionId, roadInPoly, shoreDepth, sowPlots, planForest, pickFor, PICK_TAGS, RUNWAY_DEF, STRIP_MIN_WID, ALTIPORT, hangarSquare, wayFrom, waysVia, runwayProfile, profileIssues, profileCheck, runwayShoulder, runwayEnds, runwayBox, runwayAerodrome, siteFrame, placeSite, siteShelves, slotAt, polyDrop, bankFalloff, shelfCovers, cellTol, deltaAt, LINK_SOLVERS, solveLinks, roadFeel, roadLayW, roadGradeW, ROAD_SIDE_FLAT, lookFeelsAs,
