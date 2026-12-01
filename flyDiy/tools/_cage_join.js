@@ -1093,6 +1093,9 @@ const VIEW_STATE = [
   { row: 'int skin α',      ..._vView('skinA'),     to: 1 },
   { row: 'structure α',     ..._vView('structA'),   to: 1 },
   { row: 'cowl α',          ..._vView('cowlA'),     to: 1 },
+  // WS-147: the ghost cowl's toggle (the dial above takes the cowl back to 1 for the capture; the box is unticked
+  // with it and both come back after) - a ghost that stayed ticked over an opaque cowl would be a box that lies
+  { row: 'ghost cowl',      ..._vChk('cowlGhost'),  to: false },
   // SEE INSIDE is the sixth X-ray knob and the most dangerous of them: one
   // click takes the whole covering to 0.12, so an aeroplane captured with it
   // on would FLY see-through. It is neutralised here and not exempted for

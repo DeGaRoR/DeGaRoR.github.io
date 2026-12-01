@@ -302,6 +302,7 @@ const XRAY_A = 0.12;
 // their own: a cowl at 0.15 over a fuselage at 0.12 is two x-rays, and the
 // eye reads the difference as the cowl still being there.
 VIEW.xrayA = XRAY_A;
+const COWL_GHOST = 0.15;   // WS-147: the ghost cowl's dial, "transparent, or almost" (G113.4's value; the builder's toggle now)
 // (G1985: the one list, _cage_gen.js's - cageGlazedM2 measures the same set)
 const GLASSM = G.CAGE_GLASS_MATS;
 const INTSKIN = new Set(['plywood', 'cloth', 'composite', 'toele', 'headliner', 'cabWall']);   // + CABIN-INTERIOR's split
@@ -3571,12 +3572,38 @@ fillPresetSel();
       dd.querySelector('.v').textContent = (+e.target.value).toFixed(2);
       build();
     };
+    return dd;
   };
   mkA('glass α', 'glassA');
   mkA('fuselage α', 'bodyA');
   mkA('int skin α', 'skinA');
   mkA('structure α', 'structA');
-  mkA('cowl α', 'cowlA');          // see the engine through the shell (G29)
+  const cowlRow = mkA('cowl α', 'cowlA');          // see the engine through the shell (G29)
+  // GHOST COWL (WS-147, the user 1 Dec: "These views should not enable or disable auto, always manual and stay
+  // there"): the engine's ghost (G113.4) was switched on BY SELECTING the engine in the livery view; it is the
+  // builder's own toggle now, off by default, and nothing but this box turns it on or off. On: the cowl dial to
+  // COWL_GHOST ("transparent, or almost"), unless the builder already sees further through it; off: the dial back to
+  // what it was, unless the builder moved it meanwhile (then it is theirs). The dial's slider moves with it.
+  {
+    const dg = document.createElement('div'); dg.className = 'r';
+    dg.title = 'See the engine through an almost transparent cowl - stays as set until you untick it';
+    dg.innerHTML = `<span class="k">ghost cowl</span>
+      <label style="flex:none"><input type="checkbox" id="cowlGhost"${VIEW.cowlGhost ? ' checked' : ''}></label>`;
+    det.appendChild(dg);
+    dg.querySelector('input').onchange = e => {
+      VIEW.cowlGhost = e.target.checked ? 1 : 0;
+      if (VIEW.cowlGhost) {
+        if (VIEW.cowlA > COWL_GHOST) { VIEW.cowlGhostWas = VIEW.cowlA; VIEW.cowlA = COWL_GHOST; }
+      } else {
+        if (VIEW.cowlA === COWL_GHOST && VIEW.cowlGhostWas != null) VIEW.cowlA = VIEW.cowlGhostWas;
+        VIEW.cowlGhostWas = null;
+      }
+      const ci = cowlRow.querySelector('input'), cv = cowlRow.querySelector('.v');
+      if (ci) ci.value = VIEW.cowlA;
+      if (cv) cv.textContent = (+VIEW.cowlA).toFixed(2);
+      build();
+    };
+  }
   // SEE INSIDE — the five dials in one gesture, plus the click-through the
   // dials never had. It is a CHECKBOX and not a sixth slider on purpose: the
   // dials are for looking, this is for working on what is underneath.
