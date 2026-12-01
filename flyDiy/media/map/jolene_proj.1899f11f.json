@@ -335,7 +335,7 @@
   },
   {
    "id": "w11",
-   "name": "strip 20",
+   "name": "Cabin Lake Meadow",
    "kind": "strip",
    "x": 194.45,
    "z": -15933.21,
@@ -386,7 +386,7 @@
   },
   {
    "id": "w14",
-   "name": "strip 23",
+   "name": "Forest Air Club",
    "kind": "strip",
    "x": -4923.2,
    "z": -13413.3,
@@ -3011,7 +3011,7 @@
    {
     "id": "tw_s_summit/glider",
     "key": "hangar/club hangar",
-    "r": "940,1603,21,13,110"
+    "r": "939,1603,21,13,120"
    },
    {
     "id": "tw_s_valley/station",
