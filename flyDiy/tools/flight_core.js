@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: dfd51a48aaed7656
+// body-sha256: a42e843ffa163567
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -35505,13 +35505,22 @@ function decodeProp(prop, bin) {
 // exists — nothing downstream scans a directory or a filename.
 // ---------------------------------------------------------------------------
 const PROP_REG = { groups: [], props: {}, order: [], texs: {} };
+// SCENERY-CLEANUP-2 (the user, 1 Dec: "we can actually remove all the scanned assets that we have in that category, like the
+// beach bunker, the derelict cement structure ... which was like a hotel ..., the old factory, all of these look really bad. We can
+// just delete them"): the three scanned landmarks are WITHDRAWN from the scenery editor's bank - registered still (their packs and
+// media stay; a record naming one still stands it), flagged `withdrawn` so the editor's placer and key list offer them no more
+const PROP_WITHDRAWN = {
+  bunker:        'the beach bunker scan looks bad (the user, 1 Dec)',
+  sky_rest:      'the derelict concrete resort (the "hotel") scan looks bad (the user, 1 Dec)',
+  heating_plant: 'the old factory scan looks bad (the user, 1 Dec)',
+};
 
 function registerPropPack(pack) {
   for (const g of pack.groups || [])
     if (!PROP_REG.groups.some(x => x[0] === g[0])) PROP_REG.groups.push(g);
   for (const id in pack.texs) PROP_REG.texs[id] = pack.texs[id];
   for (const key of pack.order) {
-    PROP_REG.props[key] = pack.props[key];
+    PROP_REG.props[key] = PROP_WITHDRAWN[key] ? Object.assign({}, pack.props[key], { withdrawn: PROP_WITHDRAWN[key] }) : pack.props[key];
     PROP_REG.order.push(key);
   }
   return PROP_REG;
@@ -35524,7 +35533,7 @@ function propList(group) {
 }
 
 if (typeof module !== 'undefined' && module.exports)
-  module.exports = { decodeProp, decodePropPart, registerPropPack, propList, PROP_REG };
+  module.exports = { decodeProp, decodePropPart, registerPropPack, propList, PROP_REG, PROP_WITHDRAWN };
 // char_codec.js — decode baked RIGGED CHARACTER payloads (see tools/char_prep.py).
 // Pure JS, no three.js: the same code runs in the page and in the node gates.
 //
