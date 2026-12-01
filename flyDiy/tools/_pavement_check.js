@@ -695,7 +695,8 @@ console.log('13. THE RUNWAY LOOK (G1390-G1394) - the declared width drawn whatev
   // (c) THE LOOK: 9 knobs x 3 surface types, every one a KNOB row with its default inside its range; a class's look
   // through lookOf; the defaults draw the plain surface (multipliers 1, the edge zone's side)
   const K = {}; for (const row of P.KNOBS) if (row.length > 1) K[row[0]] = row;
-  const okK = P.LOOK_KEYS.length === 30 + 2 + 6 + 2 &&   // + G2570's two grass-strip keys (grMatch, grMowA) + DIRT-STRIP look 3's six (16 Nov) + MUD's two (L40f)
+  const okK = P.LOOK_KEYS.length === 30 + 2 + 6 + 2 + 10 + 5 &&   // + G2570's two grass-strip keys (grMatch, grMowA) + DIRT-STRIP look 3's six (16 Nov) + MUD's two (L40f)
+                                                         // + WS-141's snow surface type (its ten) and its five (snMatch, snPackA, snEdge, snDrift, snDriftW)
     P.LOOK_KEYS.every(k => K[k] && P.RECIPE[k] >= K[k][2] && P.RECIPE[k] <= K[k][3]);
   verdict(okK, `the runway look: ${P.LOOK_KEYS.length} knobs (${Object.keys(P.LOOK_GROUPS).join(', ')} x 10), each a KNOBS row, its default in range`);
   // (MUD, DIRT-STRIP L40f) a strip's mud drives its marks (uLookG.z, GROUND-FX's hook) and drawn relief (.w) and adds passes; no mud
@@ -759,6 +760,50 @@ console.log('13. THE RUNWAY LOOK (G1390-G1394) - the declared width drawn whatev
       && Math.abs(MU.uStain.value.w - P.RECIPE.grMowA) < 1e-9 && P.RECIPE.grMowA <= 0.2 && law && P.LOOK_KEYS.indexOf('grMatch') >= 0 && P.LOOK_KEYS.indexOf('grMowA') >= 0,
       `a grass strip is a trail through its own drawn tundra (grMatch ${P.RECIPE.grMatch}): not sunk, its tufts the ground's colour, the tundra drawn round the worn lanes and faded into the ground over a ragged ~2 m, the tracks in it - two look keys, the law in GLSL.map`);
     P.dispose(mm); }
+  // WS-141 A SNOW STRIP IS THE GROUND'S OWN SNOW, GROOMED (the user, 30 Nov on Ardent Altiport: "the snow material for the runway is
+  // rubbish, it absolutely does not blend"). On master snow sat in the soft surface type, so the island's dirt look (sfBright 0.34,
+  // a yellow-green sfTint) drew its 0.70 white as a linear ~0.25 olive, opaque, the ground sunk under it: a rectangle laid on the
+  // snow. Under the island's OWN runway look: snow is its own surface type and that look leaves it white; a snow strip is matched -
+  // its ground not sunk (the ground's snow drawn under it), its part carrying the match and the wash / edge / drifts; the shader's
+  // law in GLSL.map (the cover the ground snow layer's own law, off the shared snowline); and its wash BLENDS: at most snPackA
+  // over the ground's snow anywhere, no step at the declared edge, a transition over metres, its line wandering along the strip
+  { const JP = require('./fixtures/island_jolene.json').pavement || {};
+    const sr = P.resolve({ cls: 'snow' }, { pavement: JP }).recipe, lk = P.lookOf('snow', sr);
+    const lib3 = P.library(THREE, P.keysFor(['snow'])), sm = P.make(THREE, { lib: lib3, cls: 'snow', recipe: sr, band: 6 }), SU = sm.uniforms;
+    const L = c => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    const drawn = [SU.uMean.value.x * SU.uWet.value.y, SU.uMean.value.y * SU.uWet.value.z, SU.uMean.value.z * SU.uWet.value.w];
+    const sat = (Math.max(...drawn) - Math.min(...drawn)) / Math.max(...drawn);
+    verdict(P.groupOf('snow') === 'sn' && P.groupOf('dirt') === 'sf' && lk.surf.every(c => Math.abs(c - 1) < 1e-9) && L(drawn) > 0.55 && sat < 0.12,
+      `snow is its own surface type (${P.groupOf('snow')}): under the island's runway look (sfBright ${JP.sfBright}, sfTint ${JP.sfTint}) a snow strip's surface is snow's - linear ${drawn.map(c => f(c, 3)).join(' ')} (luma ${f(L(drawn), 3)} > 0.55, saturation ${f(sat, 3)} < 0.12), not the dirt look's olive`);
+    const law = ['if (cls > 5.5 && cls < 6.5 && (!road || isPoly) && uMacro.w > 0.0) {',
+      'float cover = smoothstep(uSnow.w - 60.0, uSnow.w + 60.0, vPavW.y) * (1.0 - smoothstep(0.436, 0.698, slS));',
+      'float eS = dE + uSnow.y * (1.1 * (eL - 0.5) + 0.6 * (eN - 0.5));', 'float washA = smoothstep(-0.25 * uSnow.y, uSnow.y, eS) * uSnow.x;',
+      'float aSnow = max(max(washA, trkA * 0.85) * (1.0 - 0.9 * drift), lip * 0.5);', 'a = mix(a, min(a, 0.15), paint);'];
+    const lost = law.filter(a => P.GLSL.map.indexOf(a) < 0);
+    const sl0 = SU.uSnow.value.w; P.setSnowline(THREE, 1234); const sl = sl0 === 890 && SU.uSnow.value.w === 1234; P.setSnowline(THREE, 890);
+    verdict(P.RECIPE.snMatch === 1 && P.opaqueDepth('snow', 6, sr, 'strip') === Infinity && P.opaqueDepth('snow', 6, sr, 'poly') === Infinity && P.opaqueDepth('snow', 3, sr, 'road') !== Infinity
+      && SU.uMacro.value.w === 1 && Math.abs(SU.uSnow.value.x - lk.snow[0]) < 1e-9 && Math.abs(SU.uSnow.value.y - lk.snow[1]) < 1e-9 && Math.abs(SU.uSnow.value.z - lk.snow[2] * lk.snow[3]) < 1e-9 && sl && !lost.length,
+      `a snow strip reads the ground's snow: matched (snMatch ${P.RECIPE.snMatch}), the ground under it not sunk (a strip, a platform), its row the wash ${f(lk.snow[0], 2)} / edge ${f(lk.snow[1], 1)} m / drifts ${f(lk.snow[2], 2)} over ${f(lk.snow[3], 1)} m, the cover off the world's snowline (in its row, re-applied when it moves); the law in GLSL.map` + (lost.length ? ' - LOST: ' + lost.join(' | ') : ''));
+    // the edge's blend, on the wash's CPU twin across 400 stations of a 210 x 12 m strip
+    const halfW = 6, packA = lk.snow[0]; let maxA = 0, atEdge = 0, widths = 0, cross = [], n = 0;
+    for (let i = 0; i < 400; i++) {
+      const u = 5 + i * 0.5, prof = [];
+      for (let v = -halfW - 6; v <= 0.001; v += 0.05) prof.push([v, P.snowWashTwin({ cls: 'snow', recipe: sr, u, v, halfW, seed: 0.37 })]);
+      const a = prof.map(q => q[1]); maxA = Math.max(maxA, ...a);
+      atEdge += P.snowWashTwin({ cls: 'snow', recipe: sr, u, v: -halfW, halfW, seed: 0.37 }) / packA;
+      const at = k => { const q = prof.find(p => p[1] >= k * packA); return q ? q[0] : 0; };
+      widths += at(0.9) - at(0.1); cross.push(at(0.5)); n++;
+    }
+    const mc = cross.reduce((s, x) => s + x, 0) / n, sd = Math.sqrt(cross.reduce((s, x) => s + (x - mc) * (x - mc), 0) / n);
+    verdict(packA <= 0.6 && maxA <= packA + 1e-9 && atEdge / n > 0.05 && atEdge / n < 0.8 && widths / n >= 1.5 && sd >= 0.4,
+      `its edge blends: the wash at most ${f(maxA, 2)} (<= snPackA ${f(packA, 2)} <= 0.6: the ground's snow shows through), at the declared edge ${f(atEdge / n, 2)} of it (no step), 10-90 % over ${f(widths / n, 2)} m (>= 1.5), its half line wandering ${f(sd, 2)} m along the strip (>= 0.4: no straight edge)`);
+    P.dispose(sm); }
+  // WS-141: NO OTHER SURFACE MOVED - every other class as a strip, a road and a polygon, under the island's runway look: its row (less
+  // WS-141's own texel), its sink depth, its side's and its dust's colour equal to master's (tools/fixtures/pave_rows_master.json,
+  // captured off 2b6aaae43 by tools/_pave_rows.js)
+  { const RW = require('./_pave_rows.js'), gold = require('./fixtures/pave_rows_master.json');
+    const now = RW.rowsOf(P, THREE, require('./fixtures/island_jolene.json').pavement || {}), d = RW.diff(gold, now);
+    verdict(Object.keys(gold).length === 21 && d.length === 0, `no other surface changed: ${Object.keys(now).length} class x kind rows equal to master's` + (d.length ? ' - MOVED: ' + d.slice(0, 6).join(' | ') : '')); }
   P.dispose(m);
 }
 
