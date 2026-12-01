@@ -128,7 +128,9 @@ console.log('GATE RWYTREES - the trees by the runways (' + (FULL ? 'core + full'
   // (SCENERY-SHIP-23, 30 Nov - the user's Jolene AFB (23) save: + a36, the no-trees polygon they drew past The Ridge's (w12) end, read
   //  as a fan - 6 fans; and 5 more boxes, the save's new strips and no-trees areas (14 -> 19, measured on the branch); the user's AFB (24)
   //  export + 1 box, w15 Plateau Wild Strip's (19 -> 20))
-  check(by('fan').length === 6 && by('box').length === 20 && by('shoulder').join() === '',
+  // (SCENERY-SHIP-30, 1 Dec - the user's AFB (30) export merged on (24): the user deleted nv_fan_n, East Point's north fan - 5 fans; its
+  //  four strips and areas + 3 boxes - 23, measured)
+  check(by('fan').length === 5 && by('box').length === 23 && by('shoulder').join() === '',
     '1 Jolene\'s runway clearances are named', 'fans ' + by('fan').join(' ') + ' | boxes ' + by('box').length + ' | shoulders ' + by('shoulder').join(' '));
   for (const v of VARIANTS) {
     const O = worlds[v].premises.overlay, off = O.rwyClearances().filter(c => c.off), kinds = [...new Set(off.map(c => c.kind))].sort().join('+') || 'none';

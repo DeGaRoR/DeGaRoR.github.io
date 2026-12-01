@@ -59,6 +59,9 @@ const world = J => IN.islandWorld('jolene', { premises: JSON.stringify(J) });
   verdict(recs === want && pub === Object.keys(VET).sort().join(', '), `Jolene as shipped is bumpy at the user's marks (16 Nov) only: ${recs || 'none'} in the record (want ${want}), ${pub || 'none'} published; the mine strip and the rest flat`);
 }
 const FIX0 = JSON.parse(JSON.stringify(FIX)); for (const r of FIX0.layers.runways) delete r.micro;
+// (SCENERY-SHIP-30, 1 Dec: the user's AFB (30) made w7 - the strip these sections judge the field on - 5 m wide; a stone taller than the
+//  3 m clear band's 6 cm stands only past it, so none fits: the field is judged on w7 at its old 9 m, as before - the law is the strip's, not its look)
+{ const w7t = FIX0.layers.runways.find(r => r.id === 'w7'); if (w7t && w7t.wid < 9) w7t.wid = 9; }
 const withMicro = (id, micro) => { const J = JSON.parse(JSON.stringify(FIX0)); const r = J.layers.runways.find(q => q.id === id); r.micro = micro; return J; };
 const W0 = world(FIX0);
 const A7 = W0.aerodromes.find(a => a.id === 'w7');
