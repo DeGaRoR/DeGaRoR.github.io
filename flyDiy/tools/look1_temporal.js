@@ -173,10 +173,10 @@ const PAGE_RIG = `window.LT = (() => {
   // the history settled).
   // THE OBJECTS are what the clouds' own march saw in S (its key, rt.textures[1].r: the distance in km each half texel's ray
   // met - the sky's is the far plane's), so a dark crown at dusk and a grey ridge in the drizzle's haze are found alike (luma
-  // missed half the ridge: the 05:00 run). Every other pixel is SKY (the clouds included). THE PROFILE: the share of sky pixels
-  // whose |M - S| luma is over tol, by their distance to the nearest object (a chamfer distance, 4 px bins to far px); FAR =
-  // the share between far*0.75 and far px (the clouds' own lag on a turn, away from every edge). THE GHOST = the sky pixels
-  // over tol within far*0.75 of an object, less FAR's share of them, per silhouette pixel (an object pixel with a sky
+  // missed half the ridge: the 05:00 run). Every other pixel is SKY (the clouds included). THE PROFILE: the share of pixels (both
+  // sides: the sky beside a crown, the ridge's own face) whose |M - S| luma is over tol, by their distance to the silhouette (a chamfer distance, 4 px bins to far px); FAR =
+  // the share between far*0.75 and far px (the clouds' own lag on a turn, away from every edge). THE GHOST = the pixels
+  // over tol within far*0.75 of the silhouette, less FAR's share of them, per silhouette pixel (an object pixel with a sky
   // neighbour): the trailing band's mean width, in px. (A fast turn moves the picture ~80 px a frame at 5K: the first
   // measure's 12 px band and 36-72 px control both sat inside the ghost.)
   async function ghost(P0, dYaw, opts) {
@@ -198,16 +198,16 @@ const PAGE_RIG = `window.LT = (() => {
     let kMax = 0; for (let q = 0; q < K.length; q++) if (K[q] > kMax) kMax = K[q];
     const obj = new Uint8Array(N);
     for (let y = 0; y < H; y++) { const ky = Math.min(KH - 1, (y * KH / H) | 0); for (let x = 0; x < W; x++) obj[y * W + x] = K[ky * KW + Math.min(KW - 1, (x * KW / W) | 0)] < 0.9 * kMax ? 1 : 0; }
-    // the chamfer distance to the nearest object (3-4: /3 = px)
-    const D = new Float32Array(N), BIG = 1e9;
-    for (let i = 0; i < N; i++) D[i] = obj[i] ? 0 : BIG;
+    // the silhouette (an object pixel with a sky 4-neighbour) and the chamfer distance to it (3-4: /3 = px), ON BOTH SIDES: the
+    // ghost is the sky cut out beside a crown AND the haze missing on a ridge's face (the drizzle's diff, 05:00)
+    const D = new Float32Array(N), BIG = 1e9; let sil = 0;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; const e = obj[i] && x > 0 && x < W - 1 && y > 0 && y < H - 1 && (!obj[i - 1] || !obj[i + 1] || !obj[i - W] || !obj[i + W]); D[i] = e ? 0 : BIG; if (e) sil++; }
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; let d = D[i]; if (!d) continue;
       if (x > 0) d = Math.min(d, D[i - 1] + 3); if (y > 0) { d = Math.min(d, D[i - W] + 3); if (x > 0) d = Math.min(d, D[i - W - 1] + 4); if (x < W - 1) d = Math.min(d, D[i - W + 1] + 4); } D[i] = d; }
     for (let y = H - 1; y >= 0; y--) for (let x = W - 1; x >= 0; x--) { const i = y * W + x; let d = D[i]; if (!d) continue;
       if (x < W - 1) d = Math.min(d, D[i + 1] + 3); if (y < H - 1) { d = Math.min(d, D[i + W] + 3); if (x < W - 1) d = Math.min(d, D[i + W + 1] + 4); if (x > 0) d = Math.min(d, D[i + W - 1] + 4); } D[i] = d; }
-    const NB = Math.ceil(o.far / 4), bn = new Float64Array(NB), bo = new Float64Array(NB); let sil = 0;
+    const NB = Math.ceil(o.far / 4), bn = new Float64Array(NB), bo = new Float64Array(NB);
     for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x;
-      if (obj[i]) { if (!obj[i - 1] || !obj[i + 1] || !obj[i - W] || !obj[i + W]) sil++; continue; }
       const dp = D[i] / 3; if (dp >= o.far) continue; const k = (dp / 4) | 0; bn[k]++; if (Math.abs(Lm[i] - Ls[i]) > o.tol) bo[k]++; }
     const k0 = Math.floor(NB * 0.75); let fn = 0, fo = 0, nIn = 0, oIn = 0;
     for (let k = k0; k < NB; k++) { fn += bn[k]; fo += bo[k]; }
@@ -349,6 +349,7 @@ const PAGE_RIG = `window.LT = (() => {
     const VARS = [['asis', { rp: 0 }], ['fix', { rp: 1 }], ['nomist', { rp: 0, mist: 0 }], ['nohist', { rp: 0, hist: 0 }], ['fix_nohist', { rp: 1, hist: 0 }]];
     const MIST_ON = '{ pool: 0.7, wisp: 0.7, oro: 0 }', MIST_OFF = '{ pool: 0, wisp: 0, oro: 0 }';
     R.ghost = {};
+    await ev("(window.GFX && GFX.set && GFX.set('sway', 'off'), 1)");   // the leaves still: a swaying crown differs frame to frame on its own
     // the frames drawn through the hook in 3 s, and the page's state: no frame = no measure (stop here, not 20 minutes later)
     const drawn = async () => { const n0 = await ev('window.LT_RENDERS'); await sleep(3000); return (await ev('window.LT_RENDERS')) - n0; };
     let nR = await drawn(); log('renders in 3 s: ' + nR + ' ' + await ev("JSON.stringify({ st: window.BOOT && BOOT.state, garage: document.body.classList.contains('garage'), hidden: document.hidden, vis: document.visibilityState, pause: (document.getElementById('bPause') || {}).textContent })"));
@@ -358,7 +359,7 @@ const PAGE_RIG = `window.LT = (() => {
     for (const cs of CASES) {
       let p;
       if (cs === 'dusk') {
-        const day = await J(`(() => { let lo = 12 * 3600, hi = 22 * 3600; const D = '2026-09-10'; for (let i = 0; i < 20; i++) { const m = 0.5 * (lo + hi); DAY_CLOCK.set({ date: D, utc: m, rate: 0, cloudCover: 0.45, cloudType: 'cu' }); const s = Math.asin(DAY_CLOCK.day().sun[1]) * 180 / Math.PI; if (s > -2.5) lo = m; else hi = m; } return { date: D, utc: 0.5 * (lo + hi), rate: 0, cloudCover: 0.45, cloudType: 'cu' }; })()`);
+        const day = await J(`(() => { let lo = 15, hi = 23.5; const D = '2026-09-10'; for (let i = 0; i < 20; i++) { const m = 0.5 * (lo + hi); DAY_CLOCK.set({ date: D, localHours: m, rate: 0, cloudCover: 0.45, cloudType: 'cu' }); const s = Math.asin(DAY_CLOCK.day().sun[1]) * 180 / Math.PI; if (s > -2.5) lo = m; else hi = m; } return { date: D, localHours: 0.5 * (lo + hi), rate: 0, cloudCover: 0.45, cloudType: 'cu' }; })()`);
         p = await place({ name: 'ghost_dusk', day, where: 'tree', d: 90, h: 1.8, pitch: 6 });
       } else {
         const dz = await J(`(() => { const P = WEATHER_PLAN; for (const B of P.BLOCKS) { const j0 = SOLAR.jdn(2026, +B.day1.slice(0, 2), +B.day1.slice(3, 5)); const i = (B.days || []).findIndex(D => D.id === 'grey-drizzle'); if (i >= 0) { const c = SOLAR.civil(j0 + i); return c.y + '-' + String(c.m).padStart(2, '0') + '-' + String(c.d).padStart(2, '0'); } } return null; })()`);
