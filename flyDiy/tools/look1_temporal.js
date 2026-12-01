@@ -206,18 +206,25 @@ const PAGE_RIG = `window.LT = (() => {
       if (x > 0) d = Math.min(d, D[i - 1] + 3); if (y > 0) { d = Math.min(d, D[i - W] + 3); if (x > 0) d = Math.min(d, D[i - W - 1] + 4); if (x < W - 1) d = Math.min(d, D[i - W + 1] + 4); } D[i] = d; }
     for (let y = H - 1; y >= 0; y--) for (let x = W - 1; x >= 0; x--) { const i = y * W + x; let d = D[i]; if (!d) continue;
       if (x < W - 1) d = Math.min(d, D[i + 1] + 3); if (y < H - 1) { d = Math.min(d, D[i + W] + 3); if (x < W - 1) d = Math.min(d, D[i + W + 1] + 4); if (x > 0) d = Math.min(d, D[i + W - 1] + 4); } D[i] = d; }
-    const NB = Math.ceil(o.far / 4), bn = new Float64Array(NB), bo = new Float64Array(NB);
+    // THE NEW STRIP: the columns the last frame's turn brought in (their rays were off the screen a frame before M: no depth
+    // there to reproject - a separate, one-frame artefact, reported as stripPx and left out of the silhouette's ghost; the
+    // 05:43 run: 88 % of the fix's residual at dusk). Both edges, the turn's angle + 8 px.
+    const cam = camera(), vf = cam.fov * Math.PI / 360, hf = Math.atan(Math.tan(vf) * W / H), fpx = (W / 2) / Math.tan(hf);
+    const xIn = Math.abs(dYaw) > 0 ? Math.max(0, W / 2 - fpx * Math.tan(Math.max(0, hf - Math.abs(dYaw)))) + 8 : 0;   // the strip's width
+    const NB = Math.ceil(o.far / 4), bn = new Float64Array(NB), bo = new Float64Array(NB); let silIn = 0;
     for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x;
+      if (x < xIn || x >= W - xIn) continue;
+      if (D[i] === 0) silIn++;
       const dp = D[i] / 3; if (dp >= o.far) continue; const k = (dp / 4) | 0; bn[k]++; if (Math.abs(Lm[i] - Ls[i]) > o.tol) bo[k]++; }
     const k0 = Math.floor(NB * 0.75); let fn = 0, fo = 0, nIn = 0, oIn = 0;
     for (let k = k0; k < NB; k++) { fn += bn[k]; fo += bo[k]; }
     for (let k = 0; k < k0; k++) { nIn += bn[k]; oIn += bo[k]; }
-    const farShare = fn ? fo / fn : 0, ghostPx = sil && fn > 1000 ? Math.max(0, oIn - farShare * nIn) / sil : null;
+    const farShare = fn ? fo / fn : 0, ghostPx = silIn && fn > 1000 ? Math.max(0, oIn - farShare * nIn) / silIn : null;
     const prof = []; for (let k = 0; k < NB; k += 4) { let n = 0, v = 0; for (let j = k; j < Math.min(NB, k + 4); j++) { n += bn[j]; v += bo[j]; } prof.push(n ? +(100 * v / n).toFixed(1) : null); }   // 16 px steps, % over tol
     const crop = (px) => { const y0 = Math.max(0, Math.round(H * 0.15)), y1 = Math.min(H, Math.round(H * 0.75)), w = W, h = y1 - y0;
       return png(w, h, dst => { for (let y = 0; y < h; y++) { const sr = (H - 1 - (y0 + y)) * W * 4, t = y * w * 4; for (let x = 0; x < w * 4; x += 4) { dst[t + x] = px[sr + x]; dst[t + x + 1] = px[sr + x + 1]; dst[t + x + 2] = px[sr + x + 2]; dst[t + x + 3] = 255; } } }, 0.93); };
     const diffImg = png(W, H, heatFill((() => { const d = new Float32Array(N); for (let i = 0; i < N; i++) d[i] = Math.abs(Lm[i] - Ls[i]); return d; })(), W, H, 4));
-    return Object.assign(r, { ghostPx: ghostPx == null ? null : +ghostPx.toFixed(3), silPx: sil, farShare: +(100 * farShare).toFixed(2), farPx: fn, nearPx: nIn, profile16: prof,
+    return Object.assign(r, { ghostPx: ghostPx == null ? null : +ghostPx.toFixed(3), silPx: sil, stripPx: Math.round(xIn), farShare: +(100 * farShare).toFixed(2), farPx: fn, nearPx: nIn, profile16: prof,
       objPct: +(100 * obj.reduce((a, b) => a + b, 0) / N).toFixed(1), keyMaxKm: +kMax.toFixed(1), degPerFrame: +(dYaw * 180 / Math.PI).toFixed(2),
       jpgM: await crop(M), jpgS: await crop(Sx), heat: await diffImg });
   }
@@ -346,7 +353,8 @@ const PAGE_RIG = `window.LT = (() => {
     // the forest mist live in both, each turned FAST (--ghost-deg, default 3 deg a frame: 90 deg/s at 30 fps, 180 at 60) and
     // slow (1); per case the toggles that name the pass: the fix off (S.depthRP 0) = as it was; on; the mist off; the history off.
     const DEG = Math.PI / 180, fast = +opt('ghost-deg', 3), CASES = (opt('ghost-cases', 'dusk,drizzle')).split(',');
-    const VARS = [['asis', { rp: 0 }], ['fix', { rp: 1 }], ['nomist', { rp: 0, mist: 0 }], ['nohist', { rp: 0, hist: 0 }], ['fix_nohist', { rp: 1, hist: 0 }]];
+    const VARS = opt('ghost-vars', '') === 'all' ? [['asis', { rp: 0 }], ['fix', { rp: 1 }], ['nomist', { rp: 0, mist: 0 }], ['nohist', { rp: 0, hist: 0 }], ['fix_nohist', { rp: 1, hist: 0 }]]
+      : [['asis', { rp: 0 }], ['fix', { rp: 1 }]];   // (--ghost-vars all: the toggles that named the pass - the 05:00-05:43 runs: the history changes nothing, the mist off has no ghost)
     const MIST_ON = '{ pool: 0.7, wisp: 0.7, oro: 0 }', MIST_OFF = '{ pool: 0, wisp: 0, oro: 0 }';
     R.ghost = {};
     await ev("(window.GFX && GFX.set && GFX.set('sway', 'off'), 1)");   // the leaves still: a swaying crown differs frame to frame on its own
@@ -379,7 +387,7 @@ const PAGE_RIG = `window.LT = (() => {
         await ev(`(CLOUDS.S.depthRP = ${v.rp}, CLOUDS.S.temporal = ${v.hist === 0 ? 0 : 1}, FMIST.S.force = ${v.mist === 0 ? MIST_OFF : MIST_ON}, 1)`);
         await ev(FRAMES(20));
         if (C.mistLive == null && v.mist !== 0) C.mistLive = await ev('(ATMO.apUniforms.uMist.value[35] || 0)');
-        for (const [sp, dd] of [['fast', fast], ['slow', 1]]) {
+        for (const [sp, dd] of [['fast', fast], ['slow', 1], ['hold', 0]]) {   // hold: no turn, the same 36 frames apart - what changes on its own (the rain falling, the mist drifting): the baseline a lag is read against
           const pose = { x: p.x, y: p.y, z: p.z, yaw: p.yaw - (12 * dd * DEG) / 2, pitch: p.pitch };
           let g; try { g = await J(`LT.ghost(${JSON.stringify(pose)}, ${dd * DEG})`); } catch (e) { log(`ghost ${cs} ${vn} ${sp}: FAILED ${String(e.message).slice(0, 160)}`); C.rows[vn + '_' + sp] = { err: String(e.message).slice(0, 300) }; save(); continue; }   // (05:13: one call past 150 s ended the run)
           if (!g.jpgM) { log(`ghost ${cs} ${vn} ${sp}: NO FRAMES ${JSON.stringify(g).slice(0, 300)}`); C.rows[vn + '_' + sp] = g; continue; }
