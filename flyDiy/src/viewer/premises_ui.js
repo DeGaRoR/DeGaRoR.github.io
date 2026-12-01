@@ -1791,6 +1791,10 @@ function mount(host, ctx) {
       numRow(insp, 'z (m)', () => e.at.z, v => ed(x => { x.at = Object.assign({}, x.at, { z: +v.toFixed(2) }); }, 'place of ' + id, 'atz'), metres);
       rows.slider(insp, 'turn (°)', -180, 180, 1, () => (e.at.yaw || 0) * 180 / Math.PI, v => ed(x => { x.at.yaw = v * Math.PI / 180; }, 'turn of ' + id, 'yaw'), v => v.toFixed(0) + '°');
       const items = e.items || [];
+      // WS-146 (the user 1 Dec: "there are still no option for removing the fences around the plots, despite my previous request"):
+      // the site's FENCES - its own runs and every item's lot fence - as built, or none (saved as `noFence: true`; absent = as built)
+      rows.pills(insp, 'fences', [['auto', 'as built', 'the site\'s fence runs and each item\'s lot fence as they are planned'], ['off', 'none', 'no fence on this site: its runs and its items\' lots']],
+        () => (e.noFence === true ? 'off' : 'auto'), v => ed(x => { if (v === 'off') x.noFence = true; else delete x.noFence; }, 'fences of ' + id));
       rows.note(insp, items.length + ' item' + (items.length === 1 ? '' : 's') + ' - the faint discs move each in the site\'s frame; the bright one moves the site whole');
       const links = rec.layers.links.filter(L => (L.from.site === id) || (L.to.site === id));
       const solved = (R.links ? R.links() : []);
@@ -1818,6 +1822,8 @@ function mount(host, ctx) {
         numRow(insp, 'z in the site (m)', () => it.z || 0, v => ed(x => { x.items.find(q => q.id === it.id).z = +v.toFixed(2); }, 'place of ' + it.id, 'iz:' + it.id), metres);
         rows.slider(insp, 'turn (°)', -180, 180, 1, () => (it.yaw || 0) * 180 / Math.PI, v => ed(x => { x.items.find(q => q.id === it.id).yaw = v * Math.PI / 180; }, 'turn of ' + it.id, 'yaw:' + it.id), v => v.toFixed(0) + '°');
         // (v1.35, G2890) the lot's ground under it: drawn (never under the water line), or the island's own
+        // (WS-146) the item's LOT fence (its site's 'fences: none' takes every one off)
+        rows.check(insp, 'its lot\'s fence', () => !(it.P && it.P.lotFence === false) && e.noFence !== true, v => ed(x => { const q = x.items.find(o => o.id === it.id); q.P = Object.assign({}, q.P); if (v) delete q.P.lotFence; else q.P.lotFence = false; if (!Object.keys(q.P).length) delete q.P; }, 'lot fence of ' + it.id));
         rows.check(insp, 'its lot\'s ground drawn', () => !(it.P && it.P.plotGround === false), v => ed(x => { const q = x.items.find(o => o.id === it.id); q.P = Object.assign({}, q.P); if (v) delete q.P.plotGround; else q.P.plotGround = false; }, 'lot ground of ' + it.id));
         rows.button(insp, 'remove ' + labelOf(it.key).split(' · ')[0], () => { ITEM_FOCUS = null; ed(x => { x.items = x.items.filter(q => q.id !== it.id); }, 'remove ' + it.id); });
       }
