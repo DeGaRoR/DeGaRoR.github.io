@@ -111,7 +111,7 @@ AR.make = function (THREE, ctx) {
   // NO EYE, NO CULL (asked, never assumed): a host that does not hand one - the premises bench -
   // gets every animal stepped rather than every animal culled against the origin
   const eye = ctx.eye || null;
-  const root = new THREE.Group();
+  const root = new THREE.Group(); let sceneHooked = false;
   root.name = 'animals';
   if (scene) scene.add(root);
 
@@ -788,6 +788,9 @@ AR.make = function (THREE, ctx) {
     obj.traverse(o => { o.matrixAutoUpdate = on; o.matrixWorldAutoUpdate = on; });
   };
   function tick(dt) {
+    // FRAMECOST 4 (PERF-LEAD 1 Dec): the herds' far levels instanced (animals.js farGather) ride the renders of the SCENE
+    // this root stands in - the host hands a group (the premises' G.animals), so the scene is found by walking up, once
+    if (!sceneHooked) { let p = root; while (p && !p.isScene) p = p.parent; const AN = ANI(); if (p && AN && AN.farAttach) { AN.farAttach(THREE, p); sceneHooked = true; } }
     if (!(dt > 0)) dt = 0;
     dt = Math.min(0.1, dt);
     T += dt;
