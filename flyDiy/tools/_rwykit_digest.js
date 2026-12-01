@@ -16,6 +16,7 @@
 //     and level the same; the draws counted (master: a mesh a unit; branch: a pool a kind and a reading, shown or not).
 //
 //   node tools/_rwykit_digest.js --master <dir>   -> "RWYKIT DIGEST: SAME|DIFF"
+// (STEP 1's proof: run it at 6b4da6cd3 - step 2 replaces the sock, and its sections would read the new one as a difference)
 'use strict';
 const fs = require('fs'), path = require('path');
 const T = __dirname, ROOT = path.join(T, '..');

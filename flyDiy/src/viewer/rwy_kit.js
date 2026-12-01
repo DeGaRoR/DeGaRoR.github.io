@@ -60,9 +60,281 @@
     return out;
   }
 
+  // ---- STEP 2: THE NEW SOCK (WS-138) -------------------------------------------------------------------------------------
+  // A real one (ICAO Annex 14 5.1.1, FAA AC 150/5345-27): a truncated cone of fabric 3.6 m long, 0.9 m across the throat and
+  // 0.45 m at the tail, FIVE bands orange / white / orange / white / orange (the user's "orange/white bands"), each band ~3 kt
+  // of wind (full at 15 kt); the throat held open by a steel ring on a yoke that swivels on the mast's head; the mast 6 m, a
+  // galvanised tube on a concrete pad with a tip-down hinge, a red obstruction lamp on the head (lit with the strip's lights).
+  // THE SHAPE IS THE WIND'S, computed on the CPU (no new GLSL): sockShape(state) -> the fabric's world vertices and normals:
+  //   - the inflated length: V / 15 kt of the sock (a band a 3 kt), the rest limp;
+  //   - the centreline leaves the ring at the droop the inflated share holds (90 deg limp .. ~4 deg at full), the limp tail
+  //     falls to hanging; a sock in no wind hangs from its last heading;
+  //   - the heading SWINGS to the wind (a damped second-order: it overshoots and settles, it does not snap);
+  //   - a travelling ripple down the fabric (flutter), its amplitude growing with the wind and the gust, its rate with V;
+  //   - the cross-section: round where inflated, flattened and folded where limp.
+  // Every number is a ROW of SOCK2 (the bench and the editor's sheet read it).
+  const KT = 0.514444;   // m/s a knot
+  const SOCK2 = {
+    len: 3.6, mouthR: 0.45, tailR: 0.225, sides: 16, rings: 14,          // the fabric (m)
+    bands: 5, fullKt: 15, hangKt: 1.5,                                    // the wind's reading
+    droopFull: 4, droopLimp: 88,                                          // deg: the throat's droop full / limp
+    swingHz: 0.6, swingDamp: 0.45,                                        // the heading's swing
+    flutter: 0.09, flutterHz: 0.9, flutterHzPerMs: 0.11, flutterWave: 2.4, // m at the tail at full wind; Hz; Hz per m/s; m
+    limpFlat: 0.28, folds: 5, foldDepth: 0.12,                            // a limp section: its thickness share, its folds
+    mastH: 6.0, mastR: [0.045, 0.07], padW: 0.9, padH: 0.18, hingeH: 0.8,  // the mast (m)
+    yoke: 0.32, ringTube: 0.022, headDrop: 0.18,                          // the ring's centre: out from the mast, down from the head
+    lampR: 0.07,
+    fade: 0.45, grime: 0.35, seed: 7,                                     // the fabric's weathering (the sheet)
+    off: 9, twinMin: 1500, twinIn: 250,                                   // a strip's sock(s): off the edge; two on a strip >= twinMin, twinIn from each end
+    orange: [226, 98, 42], white: [236, 232, 223], mast: 0xd8d2c4,
+  };
+
+  // THE SOCK'S SHEET (procedural, deterministic; the buoys' precedent, BUOY-LOOK): 512 x 256, u round the fabric (0 .. FAB_U),
+  // v along it (0 the throat .. 1 the tail; the canvas is drawn with the throat at the BOTTOM - three's flipY). Five bands, the
+  // nylon's sun fade (chalky, streaked where the folds kept the light off), grime and green-grey mildew gathering toward the
+  // tail and in the seams, the stitched band seams and the long seam, the frayed tail. The last 26 px are the steel ring and
+  // yoke's paint (galvanised, a little rust), so the ring is drawn in the fabric's own draw.
+  const FAB_U = 0.94, STEEL_U = 0.97;
+  function sockSheet(doc) {
+    if (!doc || !doc.createElement) return null;
+    const S = SOCK2, W = 512, H = 256, c = doc.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d'); if (!g) return null;
+    let sd = S.seed | 0 || 7;
+    const rnd = () => { sd = (sd * 16807) % 2147483647; return (sd - 1) / 2147483646; };
+    const FW = Math.round(W * FAB_U), Y = v => H - v * H;   // v -> canvas y (the throat at the bottom)
+    const fadeC = (rgb, k) => { const gy = 0.3 * rgb[0] + 0.55 * rgb[1] + 0.15 * rgb[2]; return rgb.map(x => Math.round(x + (Math.min(255, gy * 1.12 + 18) - x) * k)); };
+    for (let b = 0; b < S.bands; b++) {
+      const rgb = fadeC(b % 2 ? S.white : S.orange, b % 2 ? S.fade * 0.25 : S.fade * 0.55);
+      g.fillStyle = 'rgb(' + rgb.join(',') + ')';
+      g.fillRect(0, Y((b + 1) / S.bands), FW, H / S.bands + 1);
+    }
+    // the sun's streaks along the length (the outer folds bleach, the inner keep their dye)
+    for (let i = 0; i < 46; i++) {
+      const x = rnd() * FW, w = 3 + 14 * rnd(), lite = rnd() > 0.45;
+      g.fillStyle = lite ? 'rgba(255,248,236,' + (0.05 + 0.10 * S.fade * rnd()) + ')' : 'rgba(90,40,20,' + (0.03 + 0.06 * rnd()) + ')';
+      g.fillRect(x, 0, w, H);
+    }
+    // grime: a wash darkening toward the tail, and runs down from the seams
+    const gr = g.createLinearGradient(0, Y(0), 0, Y(1));
+    gr.addColorStop(0, 'rgba(40,36,28,0)'); gr.addColorStop(0.55, 'rgba(46,40,30,' + (0.10 * S.grime) + ')'); gr.addColorStop(1, 'rgba(38,34,26,' + (0.42 * S.grime) + ')');
+    g.fillStyle = gr; g.fillRect(0, 0, FW, H);
+    for (let i = 0; i < 90; i++) {
+      const x = rnd() * FW, y0 = Y(Math.floor(rnd() * S.bands) / S.bands + 0.01), l = 8 + 40 * rnd();
+      g.strokeStyle = 'rgba(52,46,34,' + (0.06 + 0.16 * S.grime * rnd()) + ')'; g.lineWidth = 0.6 + 1.6 * rnd();
+      g.beginPath(); g.moveTo(x, y0); g.lineTo(x + (rnd() - 0.5) * 3, y0 - l); g.stroke();
+    }
+    // mildew: grey-green blooms, most near the seams and the tail
+    for (let i = 0; i < 140; i++) {
+      const v = Math.min(0.999, Math.pow(rnd(), 0.55)), x = rnd() * FW, r = 1 + 5 * rnd();
+      g.fillStyle = 'rgba(' + (70 + 20 * rnd() | 0) + ',' + (84 + 20 * rnd() | 0) + ',' + (62 + 10 * rnd() | 0) + ',' + (0.05 + 0.18 * S.grime * v) + ')';
+      g.beginPath(); g.arc(x, Y(v), r, 0, 6.3); g.fill();
+    }
+    // the seams: the bands' stitched joins (a darker double line), the long seam at u 0
+    g.strokeStyle = 'rgba(40,30,22,0.45)'; g.lineWidth = 1;
+    for (let b = 1; b < S.bands; b++) for (const d of [-1.5, 1.5]) { g.beginPath(); g.moveTo(0, Y(b / S.bands) + d); g.lineTo(FW, Y(b / S.bands) + d); g.stroke(); }
+    g.fillStyle = 'rgba(40,30,22,0.35)'; g.fillRect(0, 0, 2, H); g.fillRect(FW - 2, 0, 2, H);
+    // the throat's hem (doubled cloth, a tape) and the frayed tail
+    g.fillStyle = 'rgba(30,26,20,0.35)'; g.fillRect(0, Y(0.025), FW, H * 0.025);
+    for (let x = 0; x < FW; x += 2) { const l = 1 + 7 * rnd(); g.fillStyle = 'rgba(28,24,18,' + (0.25 + 0.35 * rnd()) + ')'; g.fillRect(x, 0, 2, l); }
+    // the steel: the ring and its yoke, galvanised, rust at the welds
+    g.fillStyle = '#b9bab4'; g.fillRect(FW, 0, W - FW, H);
+    for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(' + (120 + 30 * rnd() | 0) + ',70,40,' + (0.1 + 0.3 * rnd()) + ')'; g.fillRect(FW + rnd() * (W - FW), rnd() * H, 2 + 3 * rnd(), 2 + 6 * rnd()); }
+    return c;
+  }
+
+  // a sock's state: { ring: [x, y, z] (the throat's centre), yaw (rad, the heading the fabric streams to: (cos, sin) in x, z),
+  // yawV (its rate), last (the last calm-free heading) }; sockStep(st, wx, wz, t) moves it to time t; sockShape(st, V, gust, t,
+  // pos, nor) writes the fabric's (sides + 1) x (rings + 1) vertices in the world
+  const S2 = () => SOCK2;
+  function sockState(head, yaw) { const st = { head: head.slice(), ring: null, yaw: yaw || 0, yawV: 0, t: null, V: 0, gust: 0 }; sockRing(st); return st; }
+  const wrapPi = a => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
+  // the heading's swing toward the wind's (a calm sock keeps its heading); dt from the sim's clock (paused: no step)
+  function sockStep(st, wx, wz, t) {
+    const S = SOCK2, V = Math.hypot(wx, wz);
+    const dt = st.t == null ? 0 : Math.max(0, Math.min(0.5, t - st.t)); st.t = t;
+    // the gust: how fast the wind is changing, decaying on the clock (a paused clock: nothing moves, nothing is written)
+    if (V !== st.V || dt > 0) st.gust = Math.min(1, Math.abs(V - st.V) * 2 + st.gust * Math.exp(-dt * 0.7));
+    st.V = V;
+    if (V < S.hangKt * KT * 0.5) { st.yawV *= Math.exp(-dt * 2); return st; }
+    const target = Math.atan2(wz, wx);
+    if (dt <= 0) { if (st.t0 == null) { st.yaw = target; st.t0 = t; } return st; }   // the first sight: on the wind
+    const w = 2 * Math.PI * S.swingHz, z = S.swingDamp;
+    // semi-implicit, sub-stepped at 1/60 s
+    for (let n = Math.max(1, Math.ceil(dt * 60)), h = dt / n, i = 0; i < n; i++) {
+      const e = wrapPi(st.yaw - target);
+      st.yawV += (-w * w * e - 2 * z * w * st.yawV) * h;
+      st.yaw = wrapPi(st.yaw + st.yawV * h);
+    }
+    return st;
+  }
+  // the inflated share of the length (0 .. 1): V / full, a band at a time read continuously
+  const sockFill = V => { const S = SOCK2, kt = V / KT; return kt <= S.hangKt ? 0 : Math.min(1, (kt - S.hangKt) / (S.fullKt - S.hangKt)); };
+  function sockShape(st, t, pos, nor, off) {
+    const S = SOCK2, N = S.rings, M = S.sides, L = S.len, f = sockFill(st.V);
+    const hx = Math.cos(st.yaw), hz = Math.sin(st.yaw);            // the heading (downwind)
+    const px = -hz, pz = hx;                                       // across it, horizontal
+    const d0 = (S.droopLimp + (S.droopFull - S.droopLimp) * Math.pow(f, 0.7)) * Math.PI / 180;
+    const amp = S.flutter * f * (0.35 + 0.65 * Math.min(1, st.gust + 0.3)), fr = S.flutterHz + S.flutterHzPerMs * st.V;
+    let cx = st.ring[0], cy = st.ring[1], cz = st.ring[2];
+    const o = off || 0;
+    for (let i = 0; i <= N; i++) {
+      const u = i / N, s = u * L;
+      // the droop at this station: the inflated share holds the throat's, the limp share falls toward hanging
+      const limp = f >= 1 ? 0 : Math.min(1, Math.max(0, (u - f) / 0.3));
+      const ph = d0 + (Math.PI / 2 - d0) * limp * limp * (3 - 2 * limp);
+      let dx = hx * Math.cos(ph), dy = -Math.sin(ph), dz = hz * Math.cos(ph);
+      if (i > 0) { const ds = L / N; cx += dx * ds; cy += dy * ds; cz += dz * ds; }
+      else { dx = hx; dy = 0; dz = hz; }   // (the throat: square to the heading, held by the ring)
+      // the ripple: across (and a third of it up), growing toward the tail
+      const wv = amp * u * u * Math.sin(2 * Math.PI * (fr * t - s / S.flutterWave) + st.ring[0] * 0.37);
+      const rx = cx + px * wv, ry = cy + wv * 0.33 * Math.cos(ph), rz = cz + pz * wv;
+      // the section's frame: e1 across (horizontal), e2 = d x e1
+      const e1x = px, e1y = 0, e1z = pz;
+      const e2x = dy * e1z - dz * e1y, e2y = dz * e1x - dx * e1z, e2z = dx * e1y - dy * e1x;
+      const R = S.mouthR + (S.tailR - S.mouthR) * u, infl = 1 - limp;
+      const flat = i === 0 ? 1 : S.limpFlat + (1 - S.limpFlat) * infl;
+      for (let j = 0; j <= M; j++) {
+        const a = j / M * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
+        const fold = 1 + (i === 0 ? 0 : S.foldDepth * (1 - infl) * Math.sin(S.folds * a + u * 3));
+        const ax = R * fold, ay = R * fold * flat;
+        const k = (o + i * (M + 1) + j) * 3;
+        pos[k] = rx + e1x * ca * ax + e2x * sa * ay; pos[k + 1] = ry + e1y * ca * ax + e2y * sa * ay; pos[k + 2] = rz + e1z * ca * ax + e2z * sa * ay;
+        if (nor) {   // the ellipse's normal (its taper ignored: the sock is thin)
+          let nx = e1x * ca * ay + e2x * sa * ax, ny = e1y * ca * ay + e2y * sa * ax, nz = e1z * ca * ay + e2z * sa * ax;
+          const l = Math.hypot(nx, ny, nz) || 1; nor[k] = nx / l; nor[k + 1] = ny / l; nor[k + 2] = nz / l;
+        }
+      }
+    }
+    return { f, droop: d0 * 180 / Math.PI, tail: [cx, cy, cz] };
+  }
+  // the fabric's topology: uv (u round, v along), the index (open both ends)
+  function sockTopology() {
+    const S = SOCK2, N = S.rings, M = S.sides, uv = new Float32Array((N + 1) * (M + 1) * 2), idx = [];
+    for (let i = 0; i <= N; i++) for (let j = 0; j <= M; j++) { const k = (i * (M + 1) + j) * 2; uv[k] = j / M * FAB_U; uv[k + 1] = i / N; }
+    for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) { const a = i * (M + 1) + j, b = a + M + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+    return { nv: (N + 1) * (M + 1), uv, idx };
+  }
+
+  // THE MAST (static; its foot at the origin): a concrete pad, a galvanised tube tapering up, the tip-down hinge's collar and
+  // plates, the head's swivel housing and the obstruction lamp's dome. ~330 triangles.
+  function mastArrays() {
+    const S = SOCK2, out = { pos: [], nor: [], idx: [], uv: [] };
+    const lathe = (pts, sides) => {
+      const v0 = out.pos.length / 3, n = pts.length;
+      for (let i = 0; i < n; i++) {
+        const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)];
+        let nr = b[1] - a[1], ny = -(b[0] - a[0]); const l = Math.hypot(nr, ny) || 1; nr /= l; ny /= l;
+        for (let j = 0; j <= sides; j++) { const t = j / sides * Math.PI * 2, c = Math.cos(t), s = Math.sin(t), [r, y] = pts[i];
+          out.pos.push(r * c, y, -r * s); out.nor.push(nr * c, ny, -nr * s); out.uv.push(j / sides, y / S.mastH); }
+      }
+      for (let i = 0; i < n - 1; i++) for (let j = 0; j < sides; j++) { const p = v0 + i * (sides + 1) + j, q = p + sides + 1; out.idx.push(p, p + 1, q + 1, p, q + 1, q); }
+    };
+    const box = (cx, cy, cz, w, h, d) => {
+      for (const n of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) {
+        const v0 = out.pos.length / 3, a = n[0] ? [0, 1, 0] : [1, 0, 0], b = [n[1] * a[2] - n[2] * a[1], n[2] * a[0] - n[0] * a[2], n[0] * a[1] - n[1] * a[0]];
+        for (const [s, t] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
+          out.pos.push(cx + (n[0] + a[0] * s + b[0] * t) * w / 2, cy + (n[1] + a[1] * s + b[1] * t) * h / 2, cz + (n[2] + a[2] * s + b[2] * t) * d / 2);
+          out.nor.push(n[0], n[1], n[2]); out.uv.push((s + 1) / 2, (t + 1) / 2);
+        }
+        out.idx.push(v0, v0 + 1, v0 + 2, v0, v0 + 2, v0 + 3);
+      }
+    };
+    box(0, S.padH / 2 - 0.05, 0, S.padW, S.padH, S.padW);                       // the pad (sunk 5 cm)
+    const r0 = S.mastR[1], r1 = S.mastR[0], H = S.mastH, rh = r0 + (r1 - r0) * (S.hingeH / H);
+    lathe([[r0 + 0.035, S.padH - 0.05], [r0 + 0.035, S.padH + 0.02], [r0, S.padH + 0.03], [r0, S.hingeH - 0.08]], 10);   // the foot flange, the lower tube
+    lathe([[rh + 0.03, S.hingeH - 0.08], [rh + 0.03, S.hingeH + 0.08]], 10);                                           // the hinge collar
+    for (const s of [-1, 1]) box(s * (rh + 0.045), S.hingeH, 0, 0.012, 0.22, 0.1);                                    // its two plates
+    lathe([[rh, S.hingeH + 0.08], [r1, H - 0.2]], 10);                                                                 // the upper tube
+    lathe([[r1 + 0.03, H - 0.2], [r1 + 0.03, H - 0.02], [S.lampR * 0.8, H], [S.lampR, H + 0.03], [S.lampR * 0.7, H + 0.1], [0, H + 0.12]], 10);   // the swivel housing, the lamp's dome
+    return out;
+  }
+  const mastGeometry = THREE => arraysGeometry(THREE, mastArrays());
+  function arraysGeometry(THREE, A) {
+    const g = new THREE.BufferGeometry();
+    if (!THREE.Float32BufferAttribute) return g;
+    g.setAttribute('position', new THREE.Float32BufferAttribute(A.pos, 3));
+    g.setAttribute('normal', new THREE.Float32BufferAttribute(A.nor, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(A.uv, 2));
+    g.setIndex(A.idx);
+    return g;
+  }
+  // THE FABRIC'S SLOT: the fabric ((rings + 1) x (sides + 1)) then the steel - the throat's ring (a torus about the sock's
+  // axis, its centre the ring) and the yoke's two arms from the swivel - in the sock's frame (x downwind, y up, z across),
+  // turned by the heading when written. uv: the fabric's 0 .. FAB_U round, the steel at STEEL_U on the sheet.
+  function steelArrays() {
+    const S = SOCK2, out = { pos: [], nor: [], idx: [], uv: [] }, R = S.mouthR + S.ringTube, r = S.ringTube, seg = 20, ts = 5;
+    for (let i = 0; i <= seg; i++) for (let j = 0; j <= ts; j++) {
+      const u = i / seg * Math.PI * 2, v = j / ts * Math.PI * 2;
+      const cy = Math.cos(u) * R, cz = Math.sin(u) * R, ny = Math.cos(u) * Math.cos(v), nz = Math.sin(u) * Math.cos(v), nx = Math.sin(v);
+      out.pos.push(nx * r, cy + ny * r, cz + nz * r); out.nor.push(nx, ny, nz); out.uv.push(STEEL_U, 0.5);
+    }
+    for (let i = 0; i < seg; i++) for (let j = 0; j < ts; j++) { const a = i * (ts + 1) + j, b = a + ts + 1; out.idx.push(a, a + 1, b, b, a + 1, b + 1); }
+    // the yoke: from the swivel (x -yoke, y +headDrop) to the ring's two sides (z +-R), a square rod 3 cm
+    for (const sz of [-1, 1]) {
+      const A = [-S.yoke, S.headDrop, 0], B = [0, 0, sz * R], v0 = out.pos.length / 3, w = 0.015;
+      const dx = B[0] - A[0], dy = B[1] - A[1], dz = B[2] - A[2], L = Math.hypot(dx, dy, dz), t = [dx / L, dy / L, dz / L];
+      const e1 = [0, 1, 0], e2 = [t[1] * e1[2] - t[2] * e1[1], t[2] * e1[0] - t[0] * e1[2], t[0] * e1[1] - t[1] * e1[0]];
+      const l2 = Math.hypot(...e2) || 1; e2[0] /= l2; e2[1] /= l2; e2[2] /= l2;
+      const e3 = [t[1] * e2[2] - t[2] * e2[1], t[2] * e2[0] - t[0] * e2[2], t[0] * e2[1] - t[1] * e2[0]];
+      for (const P of [A, B]) for (let k = 0; k < 4; k++) {
+        const a = k * Math.PI / 2 + Math.PI / 4, c = Math.cos(a), s = Math.sin(a), n = [e2[0] * c + e3[0] * s, e2[1] * c + e3[1] * s, e2[2] * c + e3[2] * s];
+        out.pos.push(P[0] + n[0] * w, P[1] + n[1] * w, P[2] + n[2] * w); out.nor.push(n[0], n[1], n[2]); out.uv.push(STEEL_U, 0.5);
+      }
+      for (let k = 0; k < 4; k++) { const a = v0 + k, b = v0 + (k + 1) % 4, c = a + 4, d = b + 4; out.idx.push(a, c, b, b, c, d); }
+    }
+    return out;
+  }
+  let FAB = null;   // the slot's layout, made once: { nvF, nvS, steel, top }
+  function fabricLayout() {
+    if (FAB) return FAB;
+    const T = sockTopology(), St = steelArrays();   // (made once: the rows are read at the first sock)
+    const idx = T.idx.slice(); for (const k of St.idx) idx.push(k + T.nv);
+    const uv = new Float32Array((T.nv + St.pos.length / 3) * 2); uv.set(T.uv, 0); uv.set(St.uv, T.nv * 2);
+    return (FAB = { nvF: T.nv, nvS: St.pos.length / 3, steel: St, idx, uv });
+  }
+  // the fabric's template for a pool: the topology (positions zero - every slot is written by fabricWrite)
+  function fabricGeometry(THREE) {
+    const L = fabricLayout(), n = L.nvF + L.nvS, g = new THREE.BufferGeometry();
+    if (!THREE.BufferAttribute) return g;
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+    g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+    g.setAttribute('uv', new THREE.BufferAttribute(L.uv, 2));
+    g.setIndex(L.idx);
+    return g;
+  }
+  // a fabric slot written: the shape at time t, then the steel turned by the heading about the ring (vertex offset o)
+  function fabricWrite(st, t, pos, nor, o) {
+    const L = fabricLayout();
+    sockShape(st, t, pos, nor, o);
+    const c = Math.cos(st.yaw), s = Math.sin(st.yaw), R = st.ring, P = L.steel.pos, N = L.steel.nor, b = (o + L.nvF) * 3;
+    for (let i = 0; i < L.nvS; i++) {   // local x downwind (cos, sin), z across (-sin, cos)
+      const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2], k = b + i * 3;
+      pos[k] = R[0] + x * c - z * s; pos[k + 1] = R[1] + y; pos[k + 2] = R[2] + x * s + z * c;
+      if (nor) { const nx = N[i * 3], ny = N[i * 3 + 1], nz = N[i * 3 + 2]; nor[k] = nx * c - nz * s; nor[k + 1] = ny; nor[k + 2] = nx * s + nz * c; }
+    }
+  }
+
+  function sockRing(st) {
+    const S = SOCK2, h = st.head;
+    st.ring = [h[0] + Math.cos(st.yaw) * S.yoke, h[1] - S.headDrop, h[2] + Math.sin(st.yaw) * S.yoke];
+    return st.ring;
+  }
+  // a strip's socks: one off the edge abeam its centre (step 1's place), or two (a strip >= twinMin) off the same edge,
+  // twinIn from each end -> [[x, z], ...]
+  function sockPlaces(a, n) {
+    const S = SOCK2, off = a.wid / 2 + S.off, ca = Math.cos(a.hdg), sa = Math.sin(a.hdg);
+    if ((n || 1) < 2) return [sockPlace(a)];
+    const s0 = a.len / 2 - S.twinIn;
+    return [-s0, s0].map(s => [a.x + ca * s - Math.sin(a.hdg) * off, a.z + sa * s + Math.cos(a.hdg) * off]);
+  }
+
   // ---- THE MERGED POOL ---------------------------------------------------------------------------------------------------
-  // pool(THREE, geo, mat, { name, receiveShadow }) -> { mesh, add(key, p, q, s, hidden), place(key, p, q, s), hide(key, h),
-  // remove(key), has(key), flush(), stats(), slots() }. p [x, y, z]; q [x, y, z, w] or null (no turn); s a uniform scale (1).
+  // pool(THREE, geo, mat, { name, receiveShadow, slack, writer, sphereShown }) -> { mesh, add(key, p, q, s, hidden, data),
+  // place(key, p, q, s), touch(key), hide(key, h), remove(key), has(key), flush(), stats(), slots() }. p [x, y, z] (the slot's
+  // anchor); q [x, y, z, w] or null (no turn); s a uniform scale (1). A WRITER pool (step 2: the sock's fabric, whose shape is
+  // the wind's) writes a slot through writer(slot, pos, nor | null, vertexOffset) - the template gives the topology only -
+  // and `touch` says its shape changed. sphereShown: the sphere bounds the SHOWN slots alone (re-made when that set changes)
+  // - a pool of the few things near the sun's map is culled as they are.
   function pool(THREE, geo, mat, opt) {
     const o = opt || {};
     const A = geo && geo.attributes ? geo.attributes : {}, TP = A.position && A.position.array, TN = A.normal && A.normal.array, TU = A.uv && A.uv.array;
@@ -76,14 +348,18 @@
     let struct = true, lo = Infinity, hi = -1, nlo = Infinity, nhi = -1, shown = 0;
     const slack = o.slack != null ? o.slack : 5;   // (m) a slot may move this far from where the last rebuild saw it and stay in the sphere
     const ST = { rebuilds: 0, writes: 0, uploads: 0 };
+    const writer = typeof o.writer === 'function' ? o.writer : null;
+    let visDirty = false;
     let pos = null, nor = null;
     // one slot's vertices: v' = p + q (s v), n' = q n; a hidden slot collapses to p
     function write(sl, withN) {
       const b = sl.i * nv * 3, p = sl.p, s = sl.s, q = sl.q, hid = sl.hidden;
+      if (writer && !hid) { writer(sl, pos, withN ? nor : null, sl.i * nv); ST.writes++; return; }
       const qx = q ? q[0] : 0, qy = q ? q[1] : 0, qz = q ? q[2] : 0, qw = q ? q[3] : 1;
       for (let k = 0; k < nv; k++) {
         const j = k * 3, d = b + j;
         if (hid) { pos[d] = p[0]; pos[d + 1] = p[1]; pos[d + 2] = p[2]; continue; }
+        if (writer) continue;
         let x = TP[j] * s, y = TP[j + 1] * s, z = TP[j + 2] * s;
         if (q) {   // three's Vector3.applyQuaternion
           const tx = 2 * (qy * z - qz * y), ty = 2 * (qz * x - qx * z), tz = 2 * (qx * y - qy * x);
@@ -111,21 +387,29 @@
         if (uv) uv.set(TU, i * nv * 2);
         for (let k = 0; k < ni; k++) idx[i * ni + k] = (TI ? TI[k] : k) + i * nv;
       });
-      if (n && nv) {
+      if (n && nv && THREE.BufferAttribute) {   // (the headless world test's THREE stub has no BufferAttribute: an empty pool there)
         g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
         if (nor) g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
         if (uv) g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
         g.setIndex(new THREE.BufferAttribute(idx, 1));
-        // the sphere: every slot's anchor and the template's reach (a hidden slot too - it can be shown without a rebuild)
-        let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity, rr = 0;
-        for (const key of order) { const sl = slots.get(key), p = sl.p; x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); z0 = Math.min(z0, p[2]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); z1 = Math.max(z1, p[2]); rr = Math.max(rr, tr * sl.s); }
-        const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, cz = (z0 + z1) / 2;
-        let R = 0; for (const key of order) { const p = slots.get(key).p; R = Math.max(R, Math.hypot(p[0] - cx, p[1] - cy, p[2] - cz)); }
-        if (THREE.Sphere && THREE.Vector3) g.boundingSphere = new THREE.Sphere(new THREE.Vector3(cx, cy, cz), R + rr + slack);
-        else if (g.computeBoundingSphere) g.computeBoundingSphere();
       }
       const old = mesh.geometry; mesh.geometry = g; if (old && old.dispose) old.dispose();
+      sphere();
       mesh.visible = shown > 0; struct = false; lo = Infinity; hi = -1; nlo = Infinity; nhi = -1; ST.rebuilds++;
+    }
+    // the sphere: the slots' anchors and the template's reach + slack - every slot (a hidden one can be shown without a
+    // rebuild), or (sphereShown) the shown ones alone
+    function sphere() {
+      const g = mesh.geometry; if (!g || !order.length || !nv) return;
+      let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity, rr = 0, n = 0;
+      const use = sl => !o.sphereShown || !sl.hidden;
+      for (const key of order) { const sl = slots.get(key), p = sl.p; if (!use(sl)) continue; n++; x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); z0 = Math.min(z0, p[2]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); z1 = Math.max(z1, p[2]); rr = Math.max(rr, tr * sl.s); }
+      if (!n) { x0 = x1 = y0 = y1 = z0 = z1 = 0; }
+      const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, cz = (z0 + z1) / 2;
+      let R = 0; for (const key of order) { const sl = slots.get(key), p = sl.p; if (use(sl)) R = Math.max(R, Math.hypot(p[0] - cx, p[1] - cy, p[2] - cz)); }
+      if (THREE.Sphere && THREE.Vector3) g.boundingSphere = new THREE.Sphere(new THREE.Vector3(cx, cy, cz), R + rr + slack);
+      else if (g.computeBoundingSphere) g.computeBoundingSphere();
+      visDirty = false;
     }
     const same = (a, b) => (a === b) || (!!a && !!b && a[0] === b[0] && a[1] === b[1] && a[2] === b[2] && (a.length < 4 || a[3] === b[3]));
     // (a move alone leaves the normals: a buoy's bob writes and uploads its positions only)
@@ -133,10 +417,11 @@
     const api = {
       mesh, nv, stats: () => Object.assign({ slots: order.length, shown, verts: order.length * nv }, ST),
       has: key => slots.has(key),
-      add(key, p, q, s, hidden) {
+      add(key, p, q, s, hidden, data) {
         if (slots.has(key)) api.remove(key);
-        slots.set(key, { key, i: -1, p: p.slice(), q: q ? q.slice() : null, s: s || 1, hidden: !!hidden }); order.push(key); struct = true;
+        slots.set(key, { key, i: -1, p: p.slice(), q: q ? q.slice() : null, s: s || 1, hidden: !!hidden, data: data || null }); order.push(key); struct = true;
       },
+      touch(key, p) { const sl = slots.get(key); if (!sl) return; if (p) sl.p = p.slice(); if (!sl.hidden) mark(sl, true); },
       remove(key) { if (!slots.has(key)) return; slots.delete(key); order.splice(order.indexOf(key), 1); struct = true; },
       place(key, p, q, s) {
         const sl = slots.get(key); if (!sl) return false;
@@ -149,11 +434,12 @@
       },
       hide(key, h) {
         const sl = slots.get(key); if (!sl || sl.hidden === !!h) return;
-        sl.hidden = !!h; shown += h ? -1 : 1; mark(sl, !h);
+        sl.hidden = !!h; shown += h ? -1 : 1; mark(sl, !h); visDirty = true;
         if (!struct) mesh.visible = shown > 0;
       },
       flush() {
         if (struct) { rebuild(); return; }
+        if (visDirty && o.sphereShown) sphere();
         if (hi < 0) return;
         const g = mesh.geometry, P = g.attributes.position, N = g.attributes.normal;
         const up = (at, a, b) => { if (!at || b < 0) return; if (at.clearUpdateRanges) { at.clearUpdateRanges(); at.addUpdateRange(a * nv * 3, (b - a + 1) * nv * 3); } at.needsUpdate = true; };
@@ -168,7 +454,8 @@
     return api;
   }
 
-  const RWY_KIT = { SOCK, BUOY, sockDir, sockPlace, poleGeometry, sockGeometry, buoyPlaces, pool };
+  const RWY_KIT = { SOCK, BUOY, sockDir, sockPlace, poleGeometry, sockGeometry, buoyPlaces, pool,
+    SOCK2, KT, sockState, sockStep, sockFill, sockShape, sockRing, sockPlaces, sockSheet, sockTopology, mastArrays, mastGeometry, fabricLayout, fabricGeometry, fabricWrite, FAB_U, STEEL_U };
   if (typeof window !== 'undefined') window.RWY_KIT = RWY_KIT;
   if (typeof globalThis !== 'undefined') globalThis.RWY_KIT = RWY_KIT;
   if (typeof module !== 'undefined' && module.exports) module.exports = RWY_KIT;

@@ -2242,16 +2242,22 @@ if (!EXT) {
       put(g);
     }
     // the windsock: the one thing on an airfield that tells you it is working
-    // (WS-138: the runway kit's sock - rwy_kit.js, the model the world's strips stand; here it hangs still along -x)
-    const wc = LP(SITE.windsock.x, SITE.windsock.z), SK = RWY_KIT.SOCK;
-    const pole = new THREE.Mesh(RWY_KIT.poleGeometry(THREE, SITE.windsock.h), lam(SK.poleCol));
-    pole.position.set(wc.x, Y_FIELD + SITE.windsock.h / 2, wc.z);
-    pole.castShadow = true;
-    put(pole);
-    const sockM = lam(SK.sockCol); sockM.side = THREE.DoubleSide;
-    const sock = new THREE.Mesh(RWY_KIT.sockGeometry(THREE), sockM);
-    sock.position.set(wc.x - SK.hang, Y_FIELD + SITE.windsock.h - SK.pivot, wc.z);
-    sock.rotation.z = Math.PI / 2;
+    // (WS-138: the runway kit's sock - rwy_kit.js, the model the world's strips stand: its mast, its ring, its weathered
+    //  five-band fabric in a steady 10 kt from the east, streaming west - the room's view holds still)
+    const wc = LP(SITE.windsock.x, SITE.windsock.z), SKIT = RWY_KIT;
+    const mast = new THREE.Mesh(SKIT.mastGeometry(THREE), lam(SKIT.SOCK2.mast));
+    mast.position.set(wc.x, Y_FIELD, wc.z);
+    mast.castShadow = true;
+    put(mast);
+    const sockSheetC = SKIT.sockSheet(typeof document !== 'undefined' ? document : null);
+    const sockTex = sockSheetC && THREE.CanvasTexture ? new THREE.CanvasTexture(sockSheetC) : null;
+    if (sockTex && THREE.SRGBColorSpace) sockTex.colorSpace = THREE.SRGBColorSpace;
+    const sockM = lam(0xffffff); sockM.map = sockTex; sockM.side = THREE.DoubleSide; sockM.roughness = 0.92;   // (the outdoors' own material: its weathered sheet, both faces)
+    const sockG = SKIT.fabricGeometry(THREE), sockSt = SKIT.sockState([wc.x, Y_FIELD + SKIT.SOCK2.mastH, wc.z], Math.PI);
+    sockSt.V = 10 * 0.514444; SKIT.sockRing(sockSt);
+    SKIT.fabricWrite(sockSt, 0, sockG.attributes.position.array, sockG.attributes.normal.array, 0);
+    sockG.computeBoundingSphere();
+    const sock = new THREE.Mesh(sockG, sockM);
     sock.castShadow = true;
     put(sock);
     // the boundary, in runs, with the taxiway's gate left open
