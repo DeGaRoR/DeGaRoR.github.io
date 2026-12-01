@@ -320728,3 +320728,10 @@ NOW (src/viewer/pavement.js; render_world.js pavSnow; world_rail.js names):
   snPackA, no step at the edge, 10-90 % over >= 1.5 m, its line wandering >= 0.4 m). And one row that NO OTHER SURFACE MOVED: every
   other class as a strip, a road and a polygon under the island's look - its row less uSnow, sink depth, side and dust colour - equal to
   master's (tools/_pave_rows.js; golden tools/fixtures/pave_rows_master.json, captured off 2b6aaae43). LOOK_KEYS 40 -> 55.
+
+## READY ws134-hung-pod (FLAGSHIP, Tue 1 Dec 2026; on master 64d9b4c6e) - claude/ready/ws134-hung-pod
+- L40S's GATE TOW, CIRCUIT archaeopteryx: released at 22 m since WS-068's axes (the weak link, 6 kN at 11 s), at 95 m before. CAUSE: the axes frame (refs.attAft) went on every rod boom; on a HUNG POD (fuse.hang: the Archaeopteryx, the Lazair) the "box" is the pod swung under the mast. The line on its CG release turned it; the tow hands read the pod's pitch, held de -0.70, and the glider went to 75 deg.
+- FIX (61_gen_frame refs): attAft only on a rod boom that is not hung. The hung cards fly noseFrame -> tailMid, as before WS-068.
+- PROOF: every archetype (69) and every test copy (44) built on master and on master + fix: identical but the Archaeopteryx and the Lazair (attAft dropped, their defs back to pre-axes); the floatplane and 8 test copies fail the probe's hash in BOTH trees. GLIDE PASS. TOW: CIRCUIT archaeopteryx back to its L40R line word for word (released at 95 m ... capsized); ALTIPORT, PAGE ('plate') red as on every train since L40N.
+- THE 95 m RED IS THE CARD'S: the joined Archaeopteryx's static margin -8.4 % MAC (CG aft of the neutral point; -11.6 % on 15 Nov, before the pack moved). The user's 15 Nov ruling: the wing moves only after the user sees the numbers - not touched.
+- WS-135 (ul1's taxi stab roll) is not the same cause: ul1 is no hung pod.
