@@ -86,6 +86,11 @@ const SERVO_GAINS = {
   // G3800 (TAILWHEELS): the toe brakes as THE steer while the tailwheel castors (groundSteer): per unit of the heading
   // law's rudder demand, and its cap
   brakeCastK: 1.0, brakeCastMax: 0.8, brakeCastD: 3.0,
+  // GEAR-TAXI a2: ...UNSATURATED: full brake (brakeCastMax) at brakeCastE rad (60 deg) of heading error, the rate term brakeCastTd s,
+  // full below brakeCastV0 m/s of ground speed, none by half VTailUp; the rudder catches the fork within brakeCatchE rad
+  brakeCastE: 1.05, brakeCastTd: 0.8, brakeCastV0: 3.0, brakeCatchE: 0.26,
+  // GEAR-TAXI a4: no toe brake past the rudder's stop on a taildragger's tail-down roll under this fraction of VTailUp
+  brakeDVTail: 0.5,
   // G1937 (PILOT-ONE, for DMG-DAMP): the water-step entry - kP x waterStepK on the water with the hull on the step
   // (tail up); 1 today (no change), DAMP's only pilot gain (0.6 once the solver's rigid-rotation damper is gone)
   waterStepK: 1,
@@ -595,7 +600,14 @@ function makeServos(sim, def, opts) {
     // ladder, 4 m/s from +z): the tail up at 10 m/s, the rudder on its 0.95 stop from 11 m/s, the nose swung 40 deg (ENGINE-
     // TORQUE's reaction torque; off: 15 deg) and the wheels left 34.6 deg off - past the plaque's 30; with the toe brake 18.6
     // deg, the limit 3.5 -> 4.0 m/s. Not on the water (no brakes) nor at idle (a roll-out's own law)
-    if (FT.groundP1D && !onWater && onG > 0 && (c.thr || 0) > 0.5) {
+    // GEAR-TAXI a4 (the Chinook off Jolene's HOME, A0-GEAR's trace 29 Nov): ...NOT IN A TAILDRAGGER'S SLOW TURN. The roll
+    // began 84 deg off its line, the rudder on its stop at full power: this brake (0.30) turned the turn into a BRAKED
+    // PIVOT at 0.3-1.5 m/s, the tail dragged past the pawl's 35 deg arc and the wheel broke out at 1.4 s; at 3-4.7 m/s
+    // it turned the nose at 0.48 rad/s, twice what the wheel steers, and broke it out again. Tail down under brakeDVTail
+    // of VTailUp a taildragger turns on its steerable wheel and the wash, never on a locked main (G3077's crosswind case
+    // is the tail-up roll's, unchanged)
+    const pivot = !trike && !tailUp && (S.Vg ?? V) < g('brakeDVTail') * g('VTailUp');
+    if (FT.groundP1D && !onWater && onG > 0 && (c.thr || 0) > 0.5 && !pivot) {
       const over = Math.abs(-kP * e - kD * S.eR - S.gI) - drMax;
       if (over > 0) { c.brakeD = clamp(Math.sign(-kP * e - kD * S.eR - S.gI) * g('brakeDK') * over, -g('brakeDMax'), g('brakeDMax')); S.bdOn = true; }
       else if (S.bdOn) { c.brakeD = 0; S.bdOn = false; }
@@ -606,8 +618,18 @@ function makeServos(sim, def, opts) {
     // differential brake as well as the rudder, at any power. Not one line runs while the wheel steers
     { const tws = o.twState;
       if (tws && (tws[0] === 1 || tws[1] === 1) && FT.groundP1D && !onWater && onG > 0 && !tailUp) {
-        const u = -kP * e - kD * S.eR;
-        c.brakeD = clamp(g('brakeCastK') * u, -g('brakeCastMax'), g('brakeCastMax')); S.bdOn = true;
+        // GEAR-TAXI a2: ...ON ITS OWN UNSATURATED LAW. The heading law's demand (kP 3.8 at walking speed: 7 deg saturated it)
+        // slammed +-0.8 bang-bang: the Chinook's heading overshot -84 -> +43 -> -25 deg, breaking out again at each swing,
+        // and the Student (lag) never converged - the take-off rejected (A0-GEAR's trace). Now: full brake at brakeCastE
+        // (60 deg: at 30 the castoring Student still swept +-170 deg) of error, damped by the yaw rate (brakeCastTd s), and faded out with speed (full under brakeCastV0, none
+        // by half VTailUp: by then the rudder flies the tail). And the pilot CATCHES THE FORK: near the line, the rudder
+        // sets the steering arm on the castoring fork, so the pawl drops in (30_solver twLine: |fork - arm| < E)
+        const Vg = S.Vg ?? V, v0 = g('brakeCastV0'), v1 = Math.max(v0 + 0.5, 0.5 * g('VTailUp'));
+        const fade = clamp((v1 - Vg) / (v1 - v0), 0, 1);
+        const u = -(e + g('brakeCastTd') * S.eR) / g('brakeCastE');
+        c.brakeD = clamp(g('brakeCastMax') * u, -g('brakeCastMax'), g('brakeCastMax')) * fade; S.bdOn = true;
+        const q = tws[0] === 1 ? 0 : 1, fk = o.twAng && o.twAng[q];
+        if (fade > 0 && fk != null && Math.abs(e) < g('brakeCatchE') && TW.steer > 0) c.dr = clamp(fk / TW.steer, -drMax, drMax);
       } }
     if (FT.xwBank && F) {
       // AILERON INTO THE WIND (2026-09-08, 43): a bank bias the level-wing
