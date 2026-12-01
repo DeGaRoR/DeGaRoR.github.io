@@ -236,6 +236,22 @@ console.log('GATE RWYKIT - the runway kit (WS-138)');
   ok(/if \(runwayKitOf\(a\)\.lights\) standRunwayLights\(a, keep\);/.test(RW), 'CLASS an unlit strip stands no edge lights (its class\'s markers)');
 }
 
+// ---- WS-144 (was GATE PAPIOFF, folded here with the PAPI's move out of the overlay) -------------------------------------
+// The user (1 Dec): "the papi/vasi lights do not disappear when unselected". The kit's rows are in AIDS above (an end set to
+// none stands nothing; the repaint merges the kit again at its end). Here the overlay's half: it carries no PAPI to leave
+// behind, and the editor still hands it the aerodrome (the taxi pattern reads the record).
+{
+  const PV = rd(path.join(ROOT, 'src', 'viewer', 'pattern_vis.js')), RP = rd(path.join(ROOT, 'src', 'viewer', 'render_premises.js'));
+  const { buildPatternVis } = require(path.join(ROOT, 'src', 'viewer', 'pattern_vis.js'));
+  const world = C.makeWorld(), home = world.aerodromes.find(a => a.id === 'HOME') || world.aerodromes[0];
+  const pat = C.sitePattern(home, C.siteOf(home.id)), gy = (x, z) => world.terrainH(x, z);
+  let drawn = 0;
+  for (const papi of [[true, true], ['vasi', 'vasi'], [false, false]]) { const pv = buildPatternVis(THREE, pat, gy, { patternPath: C.patternPath, aero: Object.assign({}, home, { papi }) }); pv.layers.papi.traverse(o => { if (o.isMesh) drawn++; }); pv.dispose(); }
+  ok(!drawn && !/papiUpdate/.test(PV), 'WS-144 the taxi-pattern overlay stands no PAPI / VASI whatever the record says - nothing of it to linger');
+  const calls = RP.match(/PATTERN_VIS\.buildPatternVis\([^;]*?\{[^}]*\}\)/g) || [];
+  ok(calls.length >= 4 && calls.every(c => /aero: /.test(c)), 'WS-144 the editor\'s overlay is handed the aerodrome at every build (' + calls.length + ' calls)');
+}
+
 console.log('  ' + nOk + ' ok, ' + fails + ' failed');
 console.log('GATE RWYKIT: ' + (fails ? 'FAIL (' + fails + ' of ' + (nOk + fails) + ')' : 'PASS'));   // (the runner reads the PASS line bare)
 process.exit(fails ? 1 : 0);

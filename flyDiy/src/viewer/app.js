@@ -8146,7 +8146,6 @@
   // aeroplane steers to. Its layers are the rail's `patterns` flyout; off by
   // default, so nothing on screen changes until asked.
   let patVis = null, patVisOld = null, patVisK = -1, patLegsRef = null;
-  let patWatch = null;   // WS-144: the field the overlay was built for, and its lights as built ({ id, st, papi })
   const patOnGet = () => {
     try { return patOn; } catch (e) { return { graph: false, slope: false, targets: false, map: false }; }
   };
@@ -8168,7 +8167,6 @@
     const gy = (x, z) => (world && typeof world.terrainH === 'function')
       ? world.terrainH(x, z) : (from.elev || 0);
     try {
-      patWatch = { id: from.id, st: st || null, papi: JSON.stringify(from.papi || null) };
       patVis = window.PATTERN_VIS.buildPatternVis(THREE, P, gy,
         { patternPath: (typeof patternPath === 'function') ? patternPath : null, aero: from });   // G434: the record says PAPI, VASI or none at each end
       scene.add(patVis.group);
@@ -10430,16 +10428,8 @@
     railStatus(ap.status);
     railPlan(ap.intent);
     apWhyTick();   // G3560 (AP-HONEST): a go-around, a divert, an abort - said the moment the pilot says it
-    // G202: the PAPI reads the aeroplane's position; the planned legs are
-    // drawn the moment the pilot plans them
-    // WS-144 (the user 1 Dec: "the papi/vasi lights do not disappear when unselected"): THE FIELD'S LIGHTS AS THE RECORD SAYS
-    // NOW - an edit of "lights at end k" (none, a PAPI, a VASI) rebuilds the overlay on the next frame; a field taken away
-    // takes it (one find over the fields and two short strings a frame)
-    if (patVis && patWatch) {
-      const cur = world.aerodromes.find(a => a.id === patWatch.id);
-      if (!cur) { patternVisFor(null); patWatch = null; }
-      else if (JSON.stringify(cur.papi || null) !== patWatch.papi) patternVisFor(cur, patWatch.st);   // (its slope and legs re-taken below: patVisK, patLegsRef reset)
-    }
+    // G202: the planned legs are drawn the moment the pilot plans them (WS-138 step 3: the PAPI / VASI left the overlay for the
+    // runway kit, and with them WS-144's watch here - the kit follows the record through the strips' repaint, GATE RWYKIT)
     if (patVis) {
       // (WS-138: the PAPI / VASI are the runway kit's - lit by the world, read by the eye; nothing to feed here)
       if (patVis.setLegs && ap.legs !== patLegsRef) { patLegsRef = ap.legs; try { patVis.setLegs(ap.legs, ap.altRef); } catch (e) {} }
