@@ -1239,6 +1239,7 @@ const GATES = [
   // variant and the circuits flown in 'map' (~20 min). WEIGHT 4, THE WHOLE POOL: its page children (up to 6 GB heap each,
   // one at a time) beside ROUNDTRIP's page and an ARCHETYPES shard took a 15 GB cloud box out of memory (measured)
   { id: 'RWYTREES', file: '_rwytrees_check.js', tier: 'core', weight: 4, wall: 1200 },
+  { id: 'COVERBOOT', file: '_coverboot_check.js', tier: 'core', weight: 4, wall: 1200 },   // WS-152: the cover ring's boot block runs to its end (rockSync lost in L40F, 17 Nov)
   // THE SCENERY'S LIFE (2026-09-23): the procedural kit, the placement laws on a synthetic premises, the draw's
   // distances, the hooks (~1 s)
   { id: 'LIFE', file: '_life_check.js', tier: 'core' },
