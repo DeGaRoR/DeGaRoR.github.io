@@ -320346,3 +320346,28 @@ The user (1 Dec ~01:15): "there are still no option for removing the fences arou
 - Where fences come from: a zone's plots (already switchable since G3007: the zone's 'plot fences' and the plot pick's noFence); a park plot (its rails, 27_premises - now off with its plot's noFence); a SITE's own runs (site.fences, G393.3); every hand-placed item's LOT (the synthetic plot premises_build genItem dresses: VILLAGE_GEN.finishPlot plans its fence).
 - NEW: the site inspector's 'fences: as built / none' (site.noFence true; absent = today's look) - its runs and every item's lot fence off; each item's 'its lot's fence' (P.lotFence false). PG.siteFencesOf(site) is the ONE reader of a site's runs (render_premises want/buildSiteFences, premises_build's SOWN/jobs/gen); placeSite marks the item record noFence (only when off) and genItem gives its lot plot.noFence; the item's want carries it, so a switch rebuilds it. Nothing drawn = nothing to hit (a fence is an obstacle only by its mesh).
 - GATE FENCES (tools/_fences_check.js, core): the island cook's harness (premises_cook cookPlaces: the page's own lifted placement code + premises_build.js) over a site with four runs and a house: as built (4 runs, a fenced lot), none (no fence thing, the lot bare, the record noFence), the item alone (runs kept, its lot bare), back (thing for thing); the save round-trip; the rows. premises_build.js moved the cook's page hash: jolene re-cooked (the places unchanged).
+
+## WS-152 - THE COVER RING'S BOOT BLOCK RUNS TO ITS END AGAIN (1 Dec 2026; MOUNTAIN-VEG; claude/ready/ws152-rocksync-1 off master 0fde9d243)
+Found by WS-139 (the rock map was never made in the node page). Train L40F's merge of grass-cards-2b (c6fd6134d, 17 Nov) dropped
+render_world.js's `const rockSync = () => {...}` and kept its call. Since then the cover ring's boot block (a callback held till after
+the sliced build) threw 'rockSync is not defined' and skipped what follows the call, on every machine: fillPoolAt, THE STAND CARDS (the
+far forest past 4 km), the rock map, the cliffs' api, the rock ring (?rocks=1 only), GFX.reapply (G1460: the menu's cover row reaching
+the ring). The cover ring also never took the rocks' ring's split, so the big rocks (>= 0.6 m) were drawn by both rings. The held
+callbacks' runner only warned ('world: after the build'), so no gate saw it for two weeks.
+- Fix: the line restored as f55881a81 wrote it. The runner records what a held callback throws (BUILT.errs, WORLD.afterBuildErrs()).
+- GATE COVERBOOT (tools/_coverboot_check.js, core, node page, gamer): 1 nothing held threw; 2 the stand cards and the cliffs' api made;
+  3 GFX.reapply ran once the ring was made; 4 the cover ring's rockSplit = the rocks' ring's (0.6 m). Master 0fde9d243: FAIL on all four.
+- THE COST, by value (FRAMECOST censuses, master vs restore vs restore with ?stands=0; evidence D:/Dev/flydiy-notes/evidence/ws152):
+  - the stand cards carry ALL of it. Per frame (Cub / Cessna): main draws +81 / +82 (stand 1425 -> 1506, taxi 1546 -> 1628: +5.5 %),
+    taxi tris +320k (+1.6 %), uniform bytes +2 %, matrix uploads +6 %; no new program. Memory after the roll-out: heap +23 MB, buffers
+    +23 MB. Boot (garage:settle, their bake): draws 6167 -> 8236, canvas reads 346 -> 513 MB (getImageData 337 -> 496), grHeight
+    9.1 M -> 28.3 M calls, terrainH 8.2 M -> 10.2 M. 239 593 card instances at the start.
+  - with ?stands=0 the restore equals master on every per-frame count except tris at the stand: -231k (the rocks' split: no big rock
+    drawn twice; the cover ring 36 655 -> 36 390 instances at the start).
+  - the cliffs: OFF by default since their trial (cliffs.js, ?cliffs=1) - the restore only makes their api: 0 cost.
+  - GFX.reapply: 0 per frame (one call at boot).
+  - the stand cards' levers, if they must cost less (none touched here - the user's rule: never drop a feature): their dials in
+    stand_cards.js S (near 4000 m, far 30 km, spacing 32 m, block 4: cards merged per draw), the F8 rail, ?stands=0 for an A/B.
+- FRAMECOST stays at master's 45 reds (no new red row name; the deltas above are on rows master already has red). TREES is red on master
+  with the same line (reach: grass_plates), not this change. COVER, PROGRAMS, LIGHT, RWYTREES, COVERBOOT green.
+- Owed: the headed bench on the box (A0's slot: Cessna T-RUEX on SUZANNE, master vs restore, then restore + WS-139).
