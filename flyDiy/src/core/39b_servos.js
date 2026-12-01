@@ -634,8 +634,11 @@ function makeServos(sim, def, opts) {
         // ...ONLY A FORK THE ARM CAN MEET (GATE SKIS' Carbon Cub, 1 Dec: its tail ski castored to 1.1-1.35 rad, past the arm's
         // 0.5 x drMax: the catch only held the rudder full over the wrong way, the nose swung out of the line, the line-up
         // hold took the power and the Cub stood in the powder 25 s). A fork beyond twSteer * drMax + E is left alone and the
-        // rudder stays on the heading law, as before the catch
-        if (fade > 0 && fk != null && Math.abs(e) < g('brakeCatchE') && TW.steer > 0 && Math.abs(fk) < TW.steer * drMax + TW_SCOTT.E) c.dr = clamp(fk / TW.steer, -drMax, drMax);
+        // rudder stays on the heading law, as before the catch. ...AND ONLY ON A TAXI'S POWER (GATE TOUR 6, 1 Dec: the user's
+        // Cub's wheel broke out 0.5 s into a full-power roll off East Point; the catch set the rudder on the swinging fork,
+        // -0.63 -> +0.28 in 0.5 s, and the Cub looped 30 deg at 5.5 m/s; on the heading law the rudder held -0.25 and the pawl
+        // dropped back in). Over half throttle the rudder flies the heading
+        if ((c.thr || 0) <= 0.5 && fade > 0 && fk != null && Math.abs(e) < g('brakeCatchE') && TW.steer > 0 && Math.abs(fk) < TW.steer * drMax + TW_SCOTT.E) c.dr = clamp(fk / TW.steer, -drMax, drMax);
       } }
     if (FT.xwBank && F) {
       // AILERON INTO THE WIND (2026-09-08, 43): a bank bias the level-wing
