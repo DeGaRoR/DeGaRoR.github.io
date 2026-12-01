@@ -632,8 +632,10 @@ function makeServos(sim, def, opts) {
         // ...ONLY A FORK THE ARM CAN MEET (GATE SKIS' Carbon Cub, 1 Dec: its tail ski castored to 1.1-1.35 rad, past the arm's
         // 0.5 x drMax: the catch only held the rudder full over the wrong way, the nose swung out of the line, the line-up
         // hold took the power and the Cub stood in the powder 25 s). A fork beyond twSteer * drMax + E is left alone and the
-        // rudder stays on the heading law, as before the catch
-        if (fade > 0 && fk != null && Math.abs(e) < g('brakeCatchE') && TW.steer > 0 && Math.abs(fk) < TW.steer * drMax + TW_SCOTT.E) c.dr = clamp(fk / TW.steer, -drMax, drMax);
+        // rudder stays on the heading law, as before the catch. AND ONLY A FORK POINTED THE WAY THE LAW STEERS: at 2.4 s the
+        // Cub's ski at +0.33 rad was caught against the law's -0.47 - re-engaged it steers off the line, the nose went 0.12 ->
+        // 0.29 rad and the hold took the power again
+        if (fade > 0 && fk != null && Math.abs(e) < g('brakeCatchE') && TW.steer > 0 && Math.abs(fk) < TW.steer * drMax + TW_SCOTT.E && fk * (c.dr || 0) >= 0) c.dr = clamp(fk / TW.steer, -drMax, drMax);
       } }
     if (FT.xwBank && F) {
       // AILERON INTO THE WIND (2026-09-08, 43): a bank bias the level-wing
