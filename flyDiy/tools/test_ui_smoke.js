@@ -309,6 +309,10 @@ const THREE = {
   MeshStandardMaterial: class { constructor(o) { Object.assign(this, o); } },
   LineBasicMaterial: class {}, PointsMaterial: class {},
   HemisphereLight: class { constructor(){ Object.assign(this, mkObj()); } },
+  // (L40T, 1 Dec: perf-lead-20's lightStandIns builds intensity-0 PointLight / SpotLight stand-ins at boot - the stub
+  //  lacked both, so the smoke threw 'THREE.PointLight is not a constructor'; a SpotLight carries its .target)
+  PointLight: class { constructor(){ Object.assign(this, mkObj()); } },
+  SpotLight: class { constructor(){ Object.assign(this, mkObj()); this.target = mkObj(); } },
   // the studio's key light casts, so it carries a shadow camera the viewer
   // sizes to an aeroplane rather than to a world
   DirectionalLight: class { constructor(){ Object.assign(this, mkObj());

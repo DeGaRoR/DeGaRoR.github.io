@@ -1,5 +1,5 @@
 {
- "what": "GATE SOFTGROUND: the cg after 4 s at full power + 2 s braked with 0.3 of rudder, on flat ground of each legacy SURFACE code 0-7, stock buildGen() and its tricycle; read off origin/master 6ccacc63c (train L40d built; fb8fb633b only re-cooked the parked aircraft) with ITS OWN flight_core.js, in a clean worktree - re-recorded 15 Nov (A0's ask) because L40d's real-canon physics (the ULTRALIGHT G fix, physics 9) moved the ground roll by centimetres in the same train that landed SNOW-MUD FINISH; before: 6a8d705c4 (train L40a, re-recorded 14 Nov when L40a moved the brakes), first 23ce68c1 (train L39b), before SNOW-MUD touched the solver (re-blessed 2026-11-22: PHYSICS-AUDIT, PHYSICS_V 10 - the stock's fixed-pitch propeller is now cut for its own top speed (genPropFit: the static thrust the same to the bit, the fall-off kV2 0.1941 -> 0.1964), so 4 s at full power end 4-34 mm from where 6ccacc63c left them; re-recorded off this branch's core, on purpose)",
+ "what": "GATE SOFTGROUND: the cg after 4 s at full power + 2 s braked with 0.3 of rudder, on flat ground of each legacy SURFACE code 0-7, stock buildGen() and its tricycle; read off origin/master 6ccacc63c (train L40d built; fb8fb633b only re-cooked the parked aircraft) with ITS OWN flight_core.js, in a clean worktree - re-recorded 15 Nov (A0's ask) because L40d's real-canon physics (the ULTRALIGHT G fix, physics 9) moved the ground roll by centimetres in the same train that landed SNOW-MUD FINISH; before: 6a8d705c4 (train L40a, re-recorded 14 Nov when L40a moved the brakes), first 23ce68c1 (train L39b), before SNOW-MUD touched the solver (re-blessed 2026-11-22: PHYSICS-AUDIT, PHYSICS_V 10 - the stock's fixed-pitch propeller is now cut for its own top speed (genPropFit: the static thrust the same to the bit, the fall-off kV2 0.1941 -> 0.1964), so 4 s at full power end 4-34 mm from where 6ccacc63c left them; re-recorded off this branch's core, on purpose) (re-blessed 2026-12-01)",
  "master": "6ccacc63c",
  "rolls": {
   "stock:0": [
@@ -23,9 +23,9 @@
    4.491505897811223
   ],
   "stock:4": [
-   -0.6961205617539015,
-   1.2090936749758812,
-   0.3607464371830042
+   -0.6945219714258732,
+   1.2090871789356916,
+   0.3575702916581332
   ],
   "stock:5": [
    -25.588817334031877,
