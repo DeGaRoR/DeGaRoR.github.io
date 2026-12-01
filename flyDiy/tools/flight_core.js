@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 5d793848af86deee
+// body-sha256: 47fc315ab2565c77
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -1470,6 +1470,11 @@ var GAME_NAMES = {
     w12:      'The Ridge',                    // 324 m of grass on a ridge
     w13:      'Bear Hilltop',                 // 344 m of grass on a hilltop (grasswx: the weather's), a camp beside it
     w15:      'Plateau Wild Strip',           // (the user's Jolene AFB (24) save, 30 Nov) 831 m of grass up a plateau
+    // (the user's Jolene AFB (30) save, 1 Dec, merged on (24): its four strips, renumbered from its w9-w12)
+    w16:      'Top of the World Strip',       // 176 x 5 m of grass, an altiport
+    w17:      'Barely A Strip',               // 217 x 5 m of grass (weather)
+    w18:      'Sand Bar',                     // 151 x 5 m of sand (weather)
+    w19:      'High Lake',                    // a 1 036 m floats lane on a lake
   },
 };
 
@@ -11146,7 +11151,9 @@ function stageIssues(rec0, maxes) {
         // a varied strip is still a strip: 150 m, 8 m wide, its profile inside the pilot's (or the altiport's) limits
         if (kind === 'runway' && e && q) {
           const r = Object.assign({}, RUNWAY_DEF, e, q); delete r.stage; delete r.show;
-          if (!(r.len >= 150) || !(r.wid >= STRIP_MIN_WID)) out.push(what + ' vary[' + i + ']: a strip is at least 150 m by ' + STRIP_MIN_WID + ' m');
+          // (WS-145, the user 1 Dec: "restrictions on length, slope, width are useless and should never be blocking": only a
+          //  strip with no length or width at all is refused; short and narrow WARN - warnings())
+          if (!(isFinite(+r.len) && +r.len > 0) || !(isFinite(+r.wid) && +r.wid > 0)) out.push(what + ' vary[' + i + ']: a strip needs a length and a width (over 0)');
           else for (const pi of profileCheck(r).refuse) out.push(what + ' vary[' + i + ']: ' + pi);
         }
       });
@@ -11711,6 +11718,38 @@ const RUNWAY_DEF = { name: 'strip', len: 480, wid: 24, surface: SURFACE.GRASS, l
 // the overlap and the profile warnings read the same strips); composition never filtered on it. The editor's width slider
 // starts at it (premises_ui.js)
 const STRIP_MIN_WID = 6;
+// WS-145 (the user 1 Dec): the old least length - a WARNING's threshold now (warnings()), never a refusal or a clamp
+const STRIP_WARN_LEN = 150;
+// THE STRIP'S BUMPS IN THE EDITOR (WS-133, the user 30 Nov: "I can't set the bumpiness through the editor, I should be able"): the
+// micro field (26b_strip_micro.js) had no row - DIRT-STRIP gave a new strip its bumps (premises_ui: chaos 0.4) and every later value
+// rode the ship manifest's fieldPatches. ONE setter for the inspector and GATE MICRO: `chaos` 0 takes the field away (absent = flat,
+// as HOME), above 0 keeps the strip's seed (its own from its id when it has none); a knob is written only on a bumpy strip and
+// overrides what chaos derives; 'reset' gives every knob back to chaos. The rows: [knob, label, min, max, step, unit] - the ranges
+// are STRIP_MICRO.resolve's clamps
+const MICRO_ROWS = [['crown', 'crown across (% at the edge)', 0, 5, 0.1, '%'], ['ruts', 'the vehicles\' ruts (cm)', 0, 25, 0.5, 'cm'],
+  ['rut', 'the aeroplanes\' lanes (cm)', 0, 20, 0.5, 'cm'], ['lumps', 'lumps 2-4 m (cm)', 0, 30, 0.5, 'cm'], ['swell', 'swell 12-25 m (cm)', 0, 60, 1, 'cm'],
+  ['holes', 'holes per 100 m', 0, 30, 0.5, ''], ['holeDepth', 'hole depth (cm)', 0, 25, 0.5, 'cm'], ['hazards', 'big bumps to avoid', 0, 4, 1, ''],
+  ['hazardSize', 'big bump height (cm)', 0, 50, 1, 'cm'], ['puddles', 'puddles (x the soil\'s water)', 0, 1, 0.05, ''], ['rocks', 'stones (chance a 1.2 m cell)', 0, 0.9, 0.01, ''],
+  ['seed', 'seed (another pattern)', 0, 996, 1, '']];
+const microSeed = id => [...String(id)].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 997, 7);
+const microOn = m => !!m && typeof m === 'object' && +m.chaos > 0;
+function microSet(e, k, v) {
+  if (!e) return e;
+  if (k === 'chaos') {
+    const c = Math.max(0, Math.min(1, +v || 0));
+    if (!(c > 0)) { delete e.micro; return e; }
+    e.micro = Object.assign({}, microOn(e.micro) || (e.micro && typeof e.micro === 'object') ? e.micro : {}, { chaos: +c.toFixed(2) });
+    if (!isFinite(+e.micro.seed) || e.micro.seed === null) e.micro.seed = microSeed(e.id);
+    return e;
+  }
+  if (!microOn(e.micro)) return e;
+  if (k === 'reset') { e.micro = { chaos: e.micro.chaos, seed: e.micro.seed }; return e; }
+  const row = MICRO_ROWS.find(q => q[0] === k); if (!row || !isFinite(+v)) return e;
+  e.micro = Object.assign({}, e.micro, { [k]: Math.max(row[2], Math.min(row[3], k === 'seed' || k === 'hazards' ? Math.round(+v) : +v)) });
+  return e;
+}
+// a strip's knobs as the field reads them (the record's where it says, chaos's elsewhere); null when flat
+const microKnobs = e => (microOn(e && e.micro) && typeof STRIP_MICRO !== 'undefined' ? STRIP_MICRO.resolve(e.micro) : null);
 const HANGAR_DIMS = { HW: 15, HD: 12.5, EAVE: 7.0 };   // hangar.js's own defaults; the player's sliders override them at the roll-out (playerShedDims)
 function runwayIsWater(r) { return +r.surface === SURFACE.WATER; }
 
@@ -12124,8 +12163,12 @@ function placeSite(site, cat, ctx) {
       if (isFinite(P.floorOverWater) && isFinite(P.waterY)) P.floorY = P.waterY + P.floorOverWater;
     }
     P.site = site.name || site.id;
+    // (WS-146, the user 1 Dec: "there are still no option for removing the fences around the plots") the item's LOT fence off
+    // when its site says `noFence` (the site's own runs too: siteFencesOf) or the item's P says lotFence false - the key only then
+    const noFence = site.noFence === true || !!(it.P && it.P.lotFence === false);
     const rec = { id: site.id + '/' + (it.id || ('i' + k)), item: it.id || ('i' + k), site: site.id, key, entry, gen: entry.gen, P, x: c[0], z: c[1], y: oy, yaw, toWorld, ground,
                   seed: hash32(seedOf(ctx.seed, 'site', site.id), fnv(String(it.id || k))), size };
+    if (noFence) rec.noFence = true;   // (WS-146)
     out.push(rec);
     // the keep-out: the foot and a margin, in the premises frame
     const foot = entry.foot ? entry.foot(P) : [[-size.L / 2, -size.w / 2], [size.L / 2, -size.w / 2], [size.L / 2, size.w / 2], [-size.L / 2, size.w / 2]];
@@ -12136,6 +12179,10 @@ function placeSite(site, cat, ctx) {
   });
   return { items: out, keepOut, issues };
 }
+// WS-146 (the user 1 Dec: "there are still no option for removing the fences around the plots, despite my previous request"):
+// A SITE'S OWN FENCE RUNS as they stand - none when the site says `noFence: true` (the editor's site row 'fences: none'); the
+// renderer, the house worker and the cook read the runs through this, never `site.fences` straight
+function siteFencesOf(st) { return st && st.noFence !== true && Array.isArray(st.fences) ? st.fences : []; }
 
 // THE GROUND UNDER AN ITEM (contract §1.3 stage 5 -> T2, §2 rule 5): an entry that says
 // ground.need 'flatten' publishes the SHAPE; the world cuts it - a shelf from
@@ -14524,7 +14571,7 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
           for (let i = 0; i <= 10; i++) { const u = i / 10, sw = CORE_MATH.sin(u * Math.PI) * sway; pts.push([+(p0[0] + (front[0] - p0[0]) * u + tg[0] * sw).toFixed(3), +(p0[1] + (front[1] - p0[1]) * u + tg[1] * sw).toFixed(3)]); }
           park.path = { pts, width: 1.4 };
           const q = p.poly;
-          park.fences = [
+          park.fences = p.noFence ? [] : [   // (WS-146: a park plot is a plot - its zone's fence switch takes its rails off)
             { a: q[0], b: q[1], kind: 'front', style: 'rail', gap: [w / 2 - 1.2, w / 2 + 1.2] },
             { a: q[1], b: q[2], kind: 'side', style: 'rail', gap: null },
             { a: q[2], b: q[3], kind: 'back', style: 'rail', gap: null },
@@ -14557,7 +14604,10 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
     // for it. `planForest` and the `forest` zone kind remain for a place that genuinely
     // wants hand-placed trees; nothing on Jolene does.
     // the hand-placed trees (objects of kind 'tree'), in the premises frame, TREE_PLACE's record
-    for (const ob of rec.layers.objects) if (ob.kind === 'tree') O.records.trees.push({ x: ob.x, z: ob.z, key: ob.key, size: ob.size || 1, yaw: ob.yaw || 0, sink: 0, h: 12, id: ob.id, placed: true });
+    // (WS-142: a placed piece's `sink` - into the ground, x its size, as the cells and the hit chain read it - and `tilt`
+    //  [rx, rz] carried when the record says them; a record without them composes as it always did, to the byte)
+    for (const ob of rec.layers.objects) if (ob.kind === 'tree') O.records.trees.push(Object.assign({ x: ob.x, z: ob.z, key: ob.key, size: ob.size || 1, yaw: ob.yaw || 0, sink: 0, h: 12, id: ob.id, placed: true },
+      +ob.sink > 0 ? { sink: +ob.sink } : {}, tiltOf(ob) ? { tilt: tiltOf(ob) } : {}));
     // the hand-placed PROPS and BILLBOARDS (contract v1.6): a prop is a PROP_REG key stood on the
     // composed ground (tilted to it when `on` is 'ground'), a billboard a painted sign's key on its
     // posts at the width given; both in the premises frame, their y the ground plus `dy`
@@ -14664,8 +14714,12 @@ function issues(rec0) {
     for (const [id, l] of J) { let d = 0; for (const [, q] of l) d = Math.max(d, Math.hypot(q[0] - l[0][1][0], q[1] - l[0][1][1])); if (d > 0.05) out.push('junction ' + id + ': its waypoints are ' + d.toFixed(2) + ' m apart (' + l.map(x => x[0]).join(', ') + ')'); } }
   const plotIds = new Set();   // G2310: plot ids are hangar ids - unique in the record
   for (const r of rec.layers.runways) {
-    if (!r.c || !(r.len >= 150)) out.push('runway ' + r.id + ': a strip is at least 150 m');
-    else if (!(r.wid >= STRIP_MIN_WID)) out.push('runway ' + r.id + ': a strip is at least ' + STRIP_MIN_WID + ' m wide');
+    // WS-145 (the user 1 Dec: "restrictions on length, slope, width are useless and should never be blocking"): the record
+    // refuses only what cannot be drawn - no centre, no length, no width (0, negative, not a number); the old 150 m and 6 m
+    // floors are WARNINGS now (warnings(): the strip's length, width and profile, it ships). The pilot's own minimums and the
+    // contracts' needs are theirs, untouched
+    if (!r.c || !(isFinite(+r.len) && +r.len > 0)) out.push('runway ' + r.id + ': a strip needs a length (over 0 m)');
+    else if (!(isFinite(+r.wid) && +r.wid > 0)) out.push('runway ' + r.id + ': a strip needs a width (over 0 m)');
     else for (const i of profileCheck(Object.assign({}, RUNWAY_DEF, r)).refuse) out.push(i);
     if (r.look !== undefined && r.look !== null && !RUNWAY_LOOKS[r.look]) out.push('runway ' + r.id + ': unknown look ' + r.look);
     if (r.approach !== undefined && r.approach !== null && r.approach !== 0 && r.approach !== 1) out.push('runway ' + r.id + ': approach is 0, 1 or null');
@@ -14720,7 +14774,9 @@ function issues(rec0) {
   const endsOn = (p, q) => { const E = runwayEnds(p), B = runwayBox(q, 0), i0 = inPoly(B, E.end0[0], E.end0[1]), i1 = inPoly(B, E.end1[0], E.end1[1]);
     let dh = Math.abs(((p.hdg - q.hdg) % Math.PI + Math.PI) % Math.PI); dh = Math.min(dh, Math.PI - dh); return i0 !== i1 && dh > 20 * Math.PI / 180; };
   for (let i = 0; i < rws.length; i++) for (let j = 0; j < i; j++) if (polysOverlap(runwayBox(rws[i], 0), runwayBox(rws[j], 0)) && !endsOn(rws[i], rws[j]) && !endsOn(rws[j], rws[i])) out.push('runways ' + rws[i].id + ' and ' + rws[j].id + ' cross');
-  for (const ob of rec.layers.objects) { if (ob.kind === 'tree' && !ob.key) out.push('tree ' + ob.id + ': no species'); if ((ob.kind === 'prop' || ob.kind === 'billboard' || ob.kind === 'aircraft') && !ob.key) out.push(ob.kind + ' ' + ob.id + ': no key');
+  for (const ob of rec.layers.objects) { if (ob.kind === 'tree' && !ob.key) out.push('tree ' + ob.id + ': no species');
+    if (ob.kind === 'tree' && ob.tilt !== undefined && !(Array.isArray(ob.tilt) && ob.tilt.length === 2 && ob.tilt.every(v => isFinite(+v) && Math.abs(+v) <= TILT_MAX))) out.push('tree ' + ob.id + ': tilt is [rx, rz] in radians, each within ' + TILT_MAX);
+    if (ob.kind === 'tree' && ob.sink !== undefined && !(isFinite(+ob.sink) && +ob.sink >= 0 && +ob.sink <= 3)) out.push('tree ' + ob.id + ': sink is 0 to 3 (x its size)'); if ((ob.kind === 'prop' || ob.kind === 'billboard' || ob.kind === 'aircraft') && !ob.key) out.push(ob.kind + ' ' + ob.id + ': no key');
     if (ob.kind === 'animal') { if (!ob.key) out.push('animal ' + ob.id + ': no species'); if (ob.n !== undefined && (!(+ob.n >= 1) || +ob.n > 24)) out.push('animal ' + ob.id + ': ' + ob.n + ' of them (1 to 24)'); } }
   for (const st of rec.layers.sites) { if (!st.at) out.push('site ' + st.id + ': no anchor'); for (const it of st.items || []) if (!it.key) out.push('site ' + st.id + ': an item without a key'); }
   for (const L of rec.layers.links) { if (!LINK_SOLVERS[L.kind]) out.push('link ' + L.id + ': unknown kind ' + L.kind); if (!L.from || !L.to || !L.from.item || !L.to.item) out.push('link ' + L.id + ': needs two ends'); }
@@ -14796,7 +14852,12 @@ function curvTol(O, F, lx, lz, c, world) {
 // limits (profileCheck's `warn`). The ship, the gates and the loaders read issues(); a warning ships.
 function warnings(rec0) {
   const rec = expandAreas(normalise(rec0)), out = [];
-  for (const r of rec.layers.runways) if (r.c && r.len >= 150 && r.wid >= STRIP_MIN_WID) for (const i of profileCheck(Object.assign({}, RUNWAY_DEF, r)).warn) out.push(i);
+  // (WS-145: every strip that can be drawn is warned about - its length and width under the old floors, then its profile)
+  for (const r of rec.layers.runways) if (r.c && +r.len > 0 && +r.wid > 0) {
+    if (+r.len < STRIP_WARN_LEN && +r.surface !== SURFACE.WATER) out.push('runway ' + r.id + ': ' + (+r.len).toFixed(0) + ' m long, under ' + STRIP_WARN_LEN + ' m - a warning, it ships');
+    if (+r.wid < STRIP_MIN_WID) out.push('runway ' + r.id + ': ' + (+r.wid).toFixed(1) + ' m wide, under ' + STRIP_MIN_WID + ' m - a warning, it ships');
+    for (const i of profileCheck(Object.assign({}, RUNWAY_DEF, r)).warn) out.push(i);
+  }
   return out;
 }
 function checks(rec0, world, opts) {
@@ -14941,11 +15002,49 @@ function collect(globals) {
            byCat(c) { const out = []; entries.forEach(e => { if ((e.cat || (e.kind === 'park' ? 'landmark' : null)) === c) out.push(e); }); return out; } };
 }
 
-const API = { SURFACE_WX_NAMES, surfaceName, PREMISES_V, LAYERS, STAND_PAD, standPadOf, smoothPath, roadCurve, roadHandles, roadLine, roundPoly, roundOk, plotGroundOff, runwayGrab, objectPickR, plotFenceOff, plotCarOff, SURFACE, SURFACE_NAMES, ROAD_CLS, ROAD_LOOK, roadLook, PAVE_BAND, PAVE_FADE, PAVE_SIDE, GRASS_SIDES_DEF, grassSides, grassHard: () => GRASS_SIDES.hard > 0, RWY_TREES, rwyTreesMode, RWY_CLEAR_DEF, runwayClearOf, runwayClearPoly, inRwyClear, VEG_MODES, vegOf, vegMixOf, paveBand, PAV_KEYS, PAV_MARKS, STAND_KEYS, ZONE_GRASS, zoneGrass, ZONE_KINDS, ZONE_RULES, KIND_RULES, CATEGORIES, THEMES, THEME_DEF, themeOf, RUNWAY_LOOKS, runwaySite, runwayPlots, runwayIsWater, HANGAR_DIMS, PREMISES_MIGRATORS, GENERATORS, PAVE_SIDE_SOFT,
+// ---------------------------------------------------------------------------
+// WS-142 THE PLACED ROCKS (the user 30 Nov: "please make rocks placeable manually as assets"). A rock is AFB-0220's ground
+// piece: an objects[] record of kind 'tree' whose key names the tree pack's ROCK kind (render_premises groundPiece - drawn by
+// the record cells, met by the solver as TREE_HITS.lying's chain). Here: its lean, the editor's scatter, and the cells.
+// ---------------------------------------------------------------------------
+const TILT_MAX = 0.6;   // rad (34 deg): a lean, not a cartwheel
+const tiltOf = ob => (Array.isArray(ob.tilt) && ob.tilt.length === 2 && (+ob.tilt[0] || +ob.tilt[1]) ? [+ob.tilt[0] || 0, +ob.tilt[1] || 0] : null);
+// THE SCATTER (the editor's 'scatter n in r' on a placed rock): n records round (x, z) within r, seeded by the rock's own id
+// (the same press gives the same group), each its own record - one save, one hit chain each. base: the rock's record
+// (key, size, sink, tilt); keys: optional list to draw a variant from per rock (the same collection's subjects). Its size
+// 0.6-1.3 x the base's, a fresh turn, a small lean (<= 0.15 rad) when the base leans or `lean` is set. -> [records less id]
+function rockScatter(base, n, r, keys, opt) {
+  const rnd = mulberry32(fnv('scatter:' + (base.id || '') + ':' + n + ':' + r));
+  const out = [], N = Math.max(1, Math.min(60, n | 0)), R = Math.max(0.5, +r || 5), lean = !!(opt && opt.lean) || !!tiltOf(base);
+  for (let i = 0; i < N; i++) {
+    const a = rnd() * Math.PI * 2, d = R * Math.sqrt(rnd()), k = keys && keys.length ? keys[Math.floor(rnd() * keys.length)] : base.key;
+    const sz = +((+base.size || 1) * (0.6 + 0.7 * rnd())).toFixed(3), yaw = +(rnd() * Math.PI * 2).toFixed(4);
+    const e = { kind: 'tree', key: k, x: +(base.x + Math.cos(a) * d).toFixed(2), z: +(base.z + Math.sin(a) * d).toFixed(2), size: sz, yaw };
+    if (+base.sink > 0) e.sink = +base.sink;
+    if (lean) e.tilt = [+((rnd() - 0.5) * 0.3).toFixed(4), +((rnd() - 0.5) * 0.3).toFixed(4)];
+    out.push(e);
+  }
+  return out;
+}
+// THE RECORD CELLS (render_premises treeCells' grouping, lifted here so a gate can count it): the composed trees by 64 m world
+// cell, then by key - each (cell, key) ONE InstancedMesh per rung part, whatever its count. -> Map ck -> { x, z, keys: Map key -> [[x, y, z, yaw, size, tilt|null], ...] }
+function treeCellsOf(trees, F, CELL) {
+  const C = CELL || 64, cells = new Map();
+  for (const t of trees) {
+    if (!t.key || t.key === 'stub|tree') continue;
+    const w = F.toWorld(t.x, t.z), ck = Math.floor(w[0] / C) + ',' + Math.floor(w[1] / C);
+    let c = cells.get(ck); if (!c) cells.set(ck, c = { x: (Math.floor(w[0] / C) + 0.5) * C, z: (Math.floor(w[1] / C) + 0.5) * C, keys: new Map() });
+    let l = c.keys.get(t.key); if (!l) c.keys.set(t.key, l = []);
+    l.push([w[0], t.y - 0.05 - (t.sink || 0) * t.size, w[1], t.yaw + F.yaw, t.size, t.tilt || null]);
+  }
+  return cells;
+}
+
+const API = { siteFencesOf, STRIP_WARN_LEN, TILT_MAX, tiltOf, rockScatter, treeCellsOf, SURFACE_WX_NAMES, surfaceName, PREMISES_V, LAYERS, STAND_PAD, standPadOf, smoothPath, roadCurve, roadHandles, roadLine, roundPoly, roundOk, plotGroundOff, runwayGrab, objectPickR, plotFenceOff, plotCarOff, SURFACE, SURFACE_NAMES, ROAD_CLS, ROAD_LOOK, roadLook, PAVE_BAND, PAVE_FADE, PAVE_SIDE, GRASS_SIDES_DEF, grassSides, grassHard: () => GRASS_SIDES.hard > 0, RWY_TREES, rwyTreesMode, RWY_CLEAR_DEF, runwayClearOf, runwayClearPoly, inRwyClear, VEG_MODES, vegOf, vegMixOf, paveBand, PAV_KEYS, PAV_MARKS, STAND_KEYS, ZONE_GRASS, zoneGrass, ZONE_KINDS, ZONE_RULES, KIND_RULES, CATEGORIES, THEMES, THEME_DEF, themeOf, RUNWAY_LOOKS, runwaySite, runwayPlots, runwayIsWater, HANGAR_DIMS, PREMISES_MIGRATORS, GENERATORS, PAVE_SIDE_SOFT,
   fnv, hash32, mulberry32, seedOf, fbm, roadBuildKeys, roadBoxTouch, objScale, roadLoneSegs, roadPatchChunks, LONE_R, roadCutAtPoly,
   polyBBox, polyCentroid, polyArea, polyCCW, inPoly, sdPoly, distPtSeg, polySimple, ensureCCW, smf01, polysOverlap,
   polyRoad, roadDist, roadDistNear, roadCrossesPoly, segIdx, roadClearOf, BED_DEF, bedOf, graphMake, graphOfPattern, junctionIds, newJunctionId, roadInPoly, shoreDepth, sowPlots, planForest, pickFor, PICK_TAGS, RUNWAY_DEF, STRIP_MIN_WID, ALTIPORT, hangarSquare, wayFrom, waysVia, runwayProfile, profileIssues, profileCheck, runwayShoulder, runwayEnds, runwayBox, runwayAerodrome, siteFrame, placeSite, siteShelves, slotAt, polyDrop, bankFalloff, shelfCovers, cellTol, deltaAt, LINK_SOLVERS, solveLinks, roadFeel, roadLayW, roadGradeW, ROAD_SIDE_FLAT, lookFeelsAs,
-  makeModifier, SpatialIndex, DEF, migrate, normalise, envelope, unwrap, newId, findById, dropPlaces, restorePlaces, TOWN_OFF,
+  makeModifier, SpatialIndex, DEF, migrate, normalise, envelope, unwrap, newId, findById, dropPlaces, restorePlaces, TOWN_OFF, MICRO_ROWS, microSeed, microSet, microKnobs,
   AREA_PROPS, AREA_LAYERS, AREA_SLOT, AREA_SUFFIX, AREA_TERRAFORM, AREA_EXCLUDE, MARK_KINDS, MARK_DEF, rectPoly, rectOk, areaFoldable, foldAreas, areaEntries, expandAreas, areaOfEntry, areaMarks, areaLabel,
   STAGE_KITS, STAGE_FENCE, STAGE_RUNWAY_VARY, stageFrameKey, stageBand, stageValue, stageStands, stageVaryOf, stageKitObjects, stageKitPoly, stageView, stageRestore, stageIssues,
   frameOf, zoneWaterY: zoneWaterYOf, compose, composeSteps, issues, warnings, checks, bake, curvTol, collect, rasterCellIndex, rasterTileDecode, GRQ_A, GRQ_B };
@@ -16630,6 +16729,19 @@ const TREE_HITS = (() => {
     }
     return out;
   }
+  // WS-142 (the user 30 Nov: "please make rocks placeable manually as assets"): A TILTED GROUND PIECE. A placed rock may lean
+  // (tilt [rx, rz], radians, about its own x and z after its turn): the chain stays lying's (upright cylinders down the long
+  // axis - the solver's trunk law), its top raised by what the lean lifts the box's far edge (half the longer extent x sin of
+  // the larger lean) and its radius kept, so a leaning slab is never lower than drawn. tilt absent or [0, 0]: lying's, to the bit
+  function lyingTilt(bb, s, sticks, x, z, foot, yaw, tilt) {
+    const out = lying(bb, s, sticks, x, z, foot, yaw);
+    const t = Array.isArray(tilt) ? Math.max(Math.abs(+tilt[0] || 0), Math.abs(+tilt[1] || 0)) : 0;
+    if (!(t > 0) || !bb || !out.length) return out;
+    s = s || 1;
+    const lift = 0.5 * Math.max((bb[3] - bb[0]) * s, (bb[5] - bb[2]) * s) * Math.sin(Math.min(t, Math.PI / 2));
+    for (const q of out) q[4] += lift;
+    return out;
+  }
   // AFB-0220: A POLE THAT IS A TRUNK TOO. A placed prop is solid by its drawn mesh (render_premises hitAdd: the OBSTACLES column
   // grid, met by the airframe's NODES) - a 0.3 m pole stands between a wing's nodes and the wing goes by it: measured, the
   // stock build taxied at a pole_b head-on rolled on past it (6 node contacts), its wing 2.5-4.5 m out met nothing. A pole prop
@@ -16638,7 +16750,7 @@ const TREE_HITS = (() => {
   // the record: every pole on the island (Metlakatla's 40) as a trunk is one line here, the town's call. -> [x, z, y0, r, y1]
   const POLES = { pole_a: { r: 0.16, h: 6.13 }, pole_b: { r: 0.16, h: 6.13 }, pole_c: { r: 0.16, h: 6.13 } };
   function pole(key, x, z, y0, s) { const P = POLES[key]; if (!P) return null; s = s > 0 ? s : 1; return [x, z, y0, P.r * s, y0 + P.h * s]; }
-  return { make, trunkOf, lying, pole, POLES, CELL, STRIDE };
+  return { make, trunkOf, lying, lyingTilt, pole, POLES, CELL, STRIDE };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = { OBSTACLES, TREE_HITS };
 // ============================================================
@@ -60465,8 +60577,9 @@ const PREM_STORE = {
   // stand and the helipad, no tie-down row fits, as tw_ski)
   // (SCENERY-SHIP-23, the user's Jolene AFB (23) save 30 Nov: + its six strips as the fleet's cook stands them - w10 Cove Sea's lane
   //  and w12 The Ridge's 15 m have no room: 0; the AFB (24) export's w15 as cooked)
-  spots: { w2: 12, HOME: 12, w3: 12, SEA: 12, mk_sea: 12, nv_strip: 5, mn_strip: 0, tw_ski: 0, w5: 7, w6: 12, w7: 12, w8: 12, w4: 0, w1: 3, cb_sea: 12, mt_strip: 0,
-           w9: 12, w10: 0, w11: 9, w12: 0, w13: 9, w14: 12, w15: 9 },
+  // (SCENERY-SHIP-30, 1 Dec: the user's AFB (30) made nv_strip 6 m and w6 14 m wide - the cook stands nv_strip 3, w6 3)
+  spots: { w2: 12, HOME: 12, w3: 12, SEA: 12, mk_sea: 12, nv_strip: 3, mn_strip: 0, tw_ski: 0, w5: 7, w6: 3, w7: 12, w8: 12, w4: 0, w1: 3, cb_sea: 12, mt_strip: 0,
+           w9: 12, w10: 0, w11: 9, w12: 0, w13: 9, w14: 12, w15: 9, w16: 1, w17: 0, w18: 12, w19: 0 },
   kinds: ['floor', 'inside', 'outside', 'long', 'away'],
 };
 // THE OUTSIDE WEAR (GQ7): visible chalking and streaks after ~10 flown hours
@@ -62597,7 +62710,7 @@ function acceptPlaqueLeg(legs, fp, alias) {
 // 74_career.js at call time.
 // ===========================================================================
 
-// ---- THE FIELDS (the 24 runways of Jolene; GATE CONTRACTS holds every row to the record) -------------------
+// ---- THE FIELDS (the 28 runways of Jolene; GATE CONTRACTS holds every row to the record) -------------------
 //   x, z     the strip's centre (the record's `c`, metres) — distances are centre to centre
 //   len      the strip's length (m); surf the vocabulary word (25_airfield.js stripSurface)
 //   alti     an altiport (the record's `altiport`): sloped, high, a surface bonus
@@ -62611,11 +62724,11 @@ const CONTRACT_FIELDS = {
   SEA:      { id: 'SEA',      name: GAME_NAMES.fields.SEA,             x: 361,   z: -3661,  len: 1500, surf: 'water', lit: false },
   mk_sea:   { id: 'mk_sea',   name: GAME_NAMES.fields.mk_sea,          x: -3980, z: -9420,  len: 1500, surf: 'water', lit: false },
   mn_strip: { id: 'mn_strip', name: GAME_NAMES.fields.mn_strip,        x: 7250,  z: -15429, len: 250,  surf: 'gravel', lit: true },
-  nv_strip: { id: 'nv_strip', name: GAME_NAMES.fields.nv_strip,        x: 10030, z: -11660, len: 150,  surf: 'gravel', lit: true },
+  nv_strip: { id: 'nv_strip', name: GAME_NAMES.fields.nv_strip,        x: 10030, z: -11660, len: 150,  surf: 'grass', lit: true },   // (the user's AFB (30): grass (weather), 6 m wide)
   tw_ski:   { id: 'tw_ski',   name: GAME_NAMES.fields.tw_ski,          x: 282,   z: -7751,  len: 280,  surf: 'grass', alti: true, lit: true },
   // (G3014, the user 12 Oct: 'add them' - their rev 26 strips 10 and 11, contracts may land there)
   w5:       { id: 'w5',       name: GAME_NAMES.fields.w5,        x: 3055,  z: -2837,  len: 310,  surf: 'gravel', lit: true, glide: 'papi' },
-  w6:       { id: 'w6',       name: GAME_NAMES.fields.w6,        x: -4172, z: -22110, len: 312,  surf: 'dirt', lit: true },
+  w6:       { id: 'w6',       name: GAME_NAMES.fields.w6,        x: -4180, z: -22110, len: 294,  surf: 'gravel', lit: true },   // (the user's AFB (30): gravel, 294 x 14 m)
   w7:       { id: 'w7',       name: GAME_NAMES.fields.w7,        x: -3554, z: -23721, len: 1020, surf: 'dirt', lit: true },   // (rev 27: the user's North East strip)
   // (G3020, rev 28: 'I have fixed the altiports ... I have added a few runways; they need integrating in the trunk')
   w4:       { id: 'w4',       name: GAME_NAMES.fields.w4,        x: -1404, z: -17699, len: 216,  surf: 'gravel', alti: true, lit: true, glide: 'papi' },
@@ -62638,6 +62751,11 @@ const CONTRACT_FIELDS = {
   w14:      { id: 'w14',      name: fieldName('w14', 'strip 23'), x: -4923, z: -13413, len: 1629, surf: 'asphalt', lit: true, glide: 'papi' },
   // (the user's Jolene AFB (24) save, 30 Nov, cumulative with (23): + w15 - in no provider's fields either)
   w15:      { id: 'w15',      name: GAME_NAMES.fields.w15,       x: 740,   z: -8994,  len: 831,  surf: 'grass', lit: true, glide: 'papi' },
+  // (the user's Jolene AFB (30) save, 1 Dec, merged on (24): + w16-w19 - in no provider's fields either)
+  w16:      { id: 'w16',      name: GAME_NAMES.fields.w16,       x: -617,  z: -17238, len: 176,  surf: 'grass', alti: true, lit: true },
+  w17:      { id: 'w17',      name: GAME_NAMES.fields.w17,       x: 10830, z: -5725,  len: 217,  surf: 'grass', lit: true, glide: 'papi' },
+  w18:      { id: 'w18',      name: GAME_NAMES.fields.w18,       x: 8103,  z: 149,    len: 151,  surf: 'sand', lit: true },
+  w19:      { id: 'w19',      name: GAME_NAMES.fields.w19,       x: 6325,  z: -6163,  len: 1036, surf: 'water', lit: false },
 };
 
 // ---- THE VALIDATED DESIGNS (the user's five; HANDOVER G1985's LB.VALIDATED, _treecrash_lib's BUILDS) -------
