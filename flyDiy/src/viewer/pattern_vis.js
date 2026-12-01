@@ -197,78 +197,9 @@ function buildPatternVis(THREE, pattern, groundY, core) {
     // (drawn by app.js from the runway record; here only the pattern's own)
   }
 
-  // ---- THE PAPI (G202, the user: "a glideslope following thing, with the
-  // lights (VASI?) if it helps"). Four lights abeam the slope's ground
-  // intercept, on the LEFT of each landing direction, 22 m off the
-  // centreline. Unit i shows WHITE when the aeroplane is above its own
-  // angle and RED below it; the four angles straddle the slope flown
-  // (gs -0.5, -0.17, +0.17, +0.5 deg), so two white and two red is ON the
-  // slope, the way a real PAPI reads. `papiUpdate(x, y, z)` recolours them
-  // from the aeroplane's position every frame; `setActive(k, gs)` re-aims
-  // the boxes when the slope flown changes. Dark from behind.
-  // ...AND THE VASI (G434, the user: "setup of the VASI systems (automatic glideslope)"). The
-  // record says which system stands at each end (`aero.papi[end]`: true a PAPI, 'vasi' a two-bar
-  // VASI, false none - the approach that lands over end k reads papi[k]; k = 0 lands over thr1).
-  // A VASI is TWO BARS of two lights, both on the left: the downwind bar where the PAPI stands,
-  // the upwind bar 210 m further along the landing direction; each bar reads its own angle to the
-  // aeroplane, the downwind bar set a quarter degree under the slope and the upwind bar a quarter
-  // over - on the slope the near bar is white and the far one red (red over white, "you're all
-  // right"), both white high, both red low. AUTOMATIC: the slope both systems are set to is the
-  // approach's own (ap.gs, re-aimed by setActive when the pilot's planned slope changes), never a
-  // number of their own - the lights show the glideslope the pilot flies.
-  const papis = [];
-  const kindAt = k => { const A = core && core.aero; if (!A || !Array.isArray(A.papi)) return 'papi'; const v = A.papi[k === 0 ? 1 : 0]; return v === 'vasi' ? 'vasi' : v ? 'papi' : 'none'; };
-  if (pattern && pattern.approaches) {
-    const white = 0xfff4d6, red = 0xff3a2a, dark = 0x2a2622;
-    for (const ap of pattern.approaches) {
-      const kind = kindAt(ap.k);
-      if (kind === 'none') continue;
-      const u = ap.u, aim = ap.aimAP;
-      const lx = u[1], lz = -u[0];                     // left of the landing direction
-      const bx = aim[0] + lx * 22, bz = aim[1] + lz * 22;
-      const units = [];
-      // G449: A PAPI UNIT IS A LIGHT, not an unlit box. The old MeshBasicMaterial ignored the day:
-      // its "dark" housing (0x2a2622) went through the night's exposure to four white blocks off
-      // every threshold (the emitter nobody claimed, seen in every night frame of G443). Now a
-      // lit Standard housing, dark, whose EMISSIVE is the reading - white above the unit's angle,
-      // red below, nothing from behind - at the level papiUpdate is handed (app.js: the runway
-      // lenses' law, 1.2 x (0.92 / exposure)^0.9; a PAPI is lit by day too).
-      const unit = (x, z, bar, off) => {
-        const g = new THREE.BoxGeometry(kind === 'vasi' ? 1.6 : 1.2, 0.9, 1.2);
-        const m = new THREE.MeshStandardMaterial({ userData: { progOwner: 'ui / pattern display / papi unit' }, color: dark, emissive: 0x000000, emissiveIntensity: 0, roughness: 0.6, metalness: 0.1 });  // pre-ok: 0 here; papiUpdate drives it x P
-        const box = new THREE.Mesh(g, m);
-        box.position.set(x, gy(x, z) + 0.6, z);
-        box.rotation.y = Math.atan2(-u[1], u[0]);
-        box.frustumCulled = false;
-        layers.papi.add(box);
-        units.push({ box, m, x, z, y: gy(x, z) + 0.6, bar, off });
-      };
-      if (kind === 'vasi') {
-        // the downwind bar (2 units) at the aim, the upwind bar 210 m on; `off` is each bar's setting about the slope
-        for (let i = 0; i < 2; i++) unit(bx + lx * (i * 4.0), bz + lz * (i * 4.0), 0, -0.0044);
-        for (let i = 0; i < 2; i++) unit(bx + u[0] * 210 + lx * (i * 4.0), bz + u[1] * 210 + lz * (i * 4.0), 1, +0.0044);
-      } else {
-        for (let i = 0; i < 4; i++) unit(bx + lx * (i * 3.2), bz + lz * (i * 3.2), 0, (i - 1.5) * 0.0058);   // -0.5 .. +0.5 deg about the slope
-      }
-      papis.push({ k: ap.k, u, units, gs: ap.gs || 0.07, white, red, dark, kind });
-    }
-  }
-  const papiUpdate = (x, y, z, level) => {
-    const lv = level == null ? 1.2 : level;
-    for (const P of papis) {
-      for (const U of P.units) {
-        // each unit reads its own distance along the landing direction (a VASI's bars stand 210 m apart)
-        const dist = (U.x - x) * P.u[0] + (U.z - z) * P.u[1];
-        let col = 0;
-        if (dist > 40) {
-          const ang = Math.atan2(y - U.y, dist);
-          col = ang > P.gs + U.off ? P.white : P.red;
-        }
-        if (U.m.emissive.getHex() !== col) U.m.emissive.setHex(col);
-        U.m.emissiveIntensity = col ? lv : 0;  // pre-ok: lv carries P (app.js papiUpdate)
-      }
-    }
-  };
+  // ---- THE PAPI (G202) AND THE VASI (G434) LEFT THIS OVERLAY (WS-138 step 3): they are the runway kit's now
+  // (render_world standKit, 25_airfield approachAidPlaces) - real aids on EVERY field that has one, their colour the EYE's
+  // angle in the glow's shader, fixed to each runway end's slope. The `papi` layer stays (empty) for the flyout's switch.
   // ---- THE PILOT'S LEGS (G202): the circuit as planned, a line in the air
   // G710: AT THE HEIGHT IT WILL BE FLOWN. It drew altRef + h, the leg's height over the departure's
   // datum - under the pilot's own terrain floor wherever the ground rises (legAlt: 2 hSafe over the
@@ -346,7 +277,7 @@ function buildPatternVis(THREE, pattern, groundY, core) {
 
   let activeK = -1;
   const api = {
-    papiUpdate, setLegs,
+    setLegs,
     group, layers, UI_KEYS,
     // the direction the pilot is landing (frame.k) brightens that slope and
     // redraws it at the slope actually flown
@@ -361,7 +292,6 @@ function buildPatternVis(THREE, pattern, groundY, core) {
         }
         so.obj.material.opacity = on ? 0.9 : 0.3;
       }
-      for (const P of papis) if (P.k === k && gsActive) P.gs = gsActive;
       activeK = k;
     },
     // the PAPI and the legs are ON unless the flyout says otherwise; the

@@ -57,6 +57,12 @@ const bad = [];
     // (two things a strip stands are not the repaint's to decide, and are read apart: its ROCKS - stood a promise later by
     //  standRocks, the tree maps' turn - and the SOCK's place, which the wind sets every frame: its shape is read, not its place)
     for (const o of scene.children) { const id = o.userData && o.userData.stripId; if (!id || !out[id]) continue; if (o.userData.rockBatches || /^rocks:/.test(o.name || '')) continue; add(out[id], o, det[id]); all++; if (/^pavement:/.test(o.name || '')) n++; }
+    // (WS-138 step 1) a strip's windsock is the RUNWAY KIT's now (rwy_kit.js: its two meshes carry no strip id, a far one is a
+    //  slot of the island's pools): its record - the strip it stands for, the pole's foot, the swivel - is hashed in its place
+    //  (its pose is still the wind's, read apart as before)
+    for (const s of (W.WORLD.rwyKit ? W.WORLD.rwyKit.socks() : [])) { if (!s.strip || !out[s.strip]) continue;
+      const f = (s.foot || []).map(v => v.toFixed(4)).join(','), p = s.pole.map(v => v.toFixed(4)).join(',');
+      det[s.strip].push({ head: 'kitsock at ' + f + ' swivel ' + p }); out[s.strip].update('kitsock|' + f + '|' + p); all++; }
     const r = {}; for (const id of Object.keys(out)) r[id] = out[id].digest('hex').slice(0, 16);
     return { per: r, det, meshes: n, objects: all, merged: scene.children.filter(o => o.name === 'pavement:merged').length };
   };
@@ -80,6 +86,7 @@ const bad = [];
   console.log('GATE STRIPINC - build ' + W.FLYDIY_BUILD + '; ' + strips().length + ' premises strips, ' + d0.meshes + ' pavement meshes, ' + d0.objects + ' objects the strips stand, ' + d0.merged + ' merged at load');
   if (d0.merged) bad.push('the strips are merged at load (' + d0.merged + ' merged meshes): the first edit could not be incremental');
   if (!d0.meshes) bad.push('no strip pavement mesh found: the gate compared nothing');
+  if (!(W.WORLD.rwyKit && W.WORLD.rwyKit.socks().some(s => s.strip))) bad.push('no strip windsock found in the runway kit (WS-138): the socks were compared to nothing');
   // ---- the editor open, and its commits
   W.PREMISES_HOST_OPEN = true;
   const O = () => world.premises.overlay;

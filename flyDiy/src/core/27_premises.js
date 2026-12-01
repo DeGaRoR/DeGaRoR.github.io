@@ -2103,7 +2103,8 @@ function runwayAerodrome(r, F, elev, flats, hAt, gradedRoads) {
            // (0|1); without it a one-way strip is left the way it is landed. East Point is landed over the sea and left
            // back out over it - the trees close in at the other end
            takeoffHdg: r.departure === 1 ? hdg : r.departure === 0 ? hdg + Math.PI : null,
-           slope: +r.slope || 0, disp: r.disp || [0, 0], papi: r.papi || [true, true], circuit: r.circuit || null, ...(r.fly ? { fly: flyWorld(r.fly, F) } : {}) };
+           slope: +r.slope || 0, disp: r.disp || [0, 0], papi: r.papi || [true, true], circuit: r.circuit || null, ...(r.fly ? { fly: flyWorld(r.fly, F) } : {}),
+           ...(r.kit ? { kit: JSON.parse(JSON.stringify(r.kit)) } : {}) };   // (WS-138: the runway kit's switches - 25_airfield runwayKitOf)
 }
 
 // ---------------------------------------------------------------------------
@@ -4796,7 +4797,17 @@ function issues(rec0) {
         if (c.join != null && c.join !== 'downwind' && c.join !== 'straight') out.push('runway ' + r.id + ': circuit.join is downwind or straight');
       }
     }
-    if (r.papi && (!Array.isArray(r.papi) || r.papi.length !== 2 || !r.papi.every(v => v === true || v === false || v === 'vasi'))) out.push('runway ' + r.id + ': papi is [end 0, end 1] of true, false or vasi');
+    if (r.papi && (!Array.isArray(r.papi) || r.papi.length !== 2 || !r.papi.every(v => v === true || v === false || v === 'vasi' || v === 'apapi' || v === 'auto'))) out.push('runway ' + r.id + ': papi is [end 0, end 1] of true, false, vasi, apapi or auto');
+    // (WS-138) the runway kit's switches: every key known, every value one of its words
+    if (r.kit != null) {
+      const KW = { lights: ['auto', 'on', 'off'], edge: ['auto', 'lights', 'cones', 'tyres', 'poles', 'boards', 'none'], sock: ['auto', 1, 2, 'off'], approach: ['auto', 'on', 'off'], beacon: ['auto', 'on', 'off'], signs: ['auto', 'on', 'off'] };
+      if (typeof r.kit !== 'object' || Array.isArray(r.kit)) out.push('runway ' + r.id + ': kit is an object of switches');
+      else for (const k of Object.keys(r.kit)) {
+        if (k === 'papiGs') { const g = r.kit.papiGs; if (!Array.isArray(g) || g.length !== 2 || !g.every(v => v === null || (+v >= 2 && +v <= 8))) out.push('runway ' + r.id + ': kit.papiGs is [deg | null, deg | null], 2 to 8 deg'); }
+        else if (!KW[k]) out.push('runway ' + r.id + ': kit.' + k + ' is not a switch of the runway kit');
+        else if (!KW[k].includes(r.kit[k])) out.push('runway ' + r.id + ': kit.' + k + ' is one of ' + KW[k].join(', '));
+      }
+    }
     if (r.hangar && !(isFinite(+r.hangar.x) && isFinite(+r.hangar.z))) out.push('runway ' + r.id + ': the hangar needs x and z');
     // G2310 (v1.34): the plots - an array of { id, x, z, hdg?, stand?, taxiOut? }, every id unique in the record (a plot
     // id is a hangar id), a stand finite, a way out a list of points, and the first plot (the hangar's) written once

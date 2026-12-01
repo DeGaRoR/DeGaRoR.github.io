@@ -873,6 +873,9 @@ function mount(host, ctx) {
       // (BUMPINESS, the user 16 Nov: "dirt runways come with a default 2 as base bumpiness" - two dots of the strip table, chaos 0.4):
       // a new strip (grass, unpaved) is born bumpy; its own seed from its id (a paved strip: drop its micro from the record)
       e.micro = { chaos: 0.4, seed: PG.microSeed(e.id) };
+      // (WS-138: a NEW strip takes its class's runway kit - its lights, its edge markers, its approach aids; the strips that
+      //  stood before keep theirs, as their records never said)
+      e.kit = { lights: 'auto' }; e.papi = ['auto', 'auto'];
       run({ layer: 'runways', id: e.id, before: null, after: e, label: 'runway ' + e.id });
       // (G3016, the user 12 Oct: two strips stacked - rev 24's w1 + w4: the tool stayed armed after a strip, so the next two
       //  clicks drew another) a strip placed hands the tool back to SELECT; another strip is the runway tool picked again
@@ -1735,9 +1738,12 @@ function mount(host, ctx) {
       if (!WATER) rows.note(insp, 'how far the ground is terraformed either side of the strip and past its ends: the box is graded to the profile, then the bank back to the terrain (a 3:1 bank at the steepest). The drawn band above is a different thing. Aprons and flats beside it are flatten polygons of their own.');
       // THE GLIDESLOPE LIGHTS (G434): a PAPI (four units), a two-bar VASI or none at each end; both are set
       // to the approach's own slope (the lights show the glideslope the pilot flies)
-      if (!WATER) for (const k of [0, 1]) rows.pills(insp, 'lights at end ' + k, [['papi', 'PAPI', 'four units abeam the aim, two white two red on the slope'], ['vasi', 'VASI', 'two bars 210 m apart: red over white on the slope'], ['none', 'none', 'no lights at this end']],
-        () => { const v = (e.papi || [true, true])[k]; return v === 'vasi' ? 'vasi' : v ? 'papi' : 'none'; },
-        v => ed(x => { const p = (x.papi || [true, true]).slice(); p[k] = v === 'vasi' ? 'vasi' : v === 'papi'; x.papi = p; }, 'lights of ' + id));
+      // (WS-138: the runway kit's - an APAPI too, and 'auto': the class's (a paved strip a PAPI, gravel >= 500 m an APAPI, else none);
+      //  each end's SLOPE fixed to the runway end: auto is the runway model's approach, >= 3 deg)
+      if (!WATER) for (const k of [0, 1]) rows.pills(insp, 'lights at end ' + k, [['papi', 'PAPI', 'four units on the left, 15 m out: two red nearest the runway, two white on the slope'], ['apapi', 'APAPI', 'two units: one red one white on the slope'], ['vasi', 'VASI', 'two bars 210 m apart: red over white on the slope'], ['none', 'none', 'no lights at this end'], ['auto', 'auto', 'the strip\'s class decides']],
+        () => { const v = (e.papi || [true, true])[k]; return v === 'vasi' ? 'vasi' : v === 'apapi' ? 'apapi' : v === 'auto' ? 'auto' : v ? 'papi' : 'none'; },
+        v => ed(x => { const p = (x.papi || [true, true]).slice(); p[k] = v === 'vasi' || v === 'apapi' || v === 'auto' ? v : v === 'papi'; x.papi = p; }, 'lights of ' + id));
+      if (!WATER) kitRows(insp, e, id, ed);
       const A = (R.aerodromes ? R.aerodromes() : []).find(a => a.id === id);
       if (A) {
         rows.note(insp, 'elev ' + A.elev.toFixed(1) + ' m · heading ' + ((A.hdg * 180 / Math.PI + 360) % 360).toFixed(0) + '° in the world · tdz ' + A.tdz.map(v => v.toFixed(0)).join(', '));
@@ -2416,6 +2422,28 @@ function mount(host, ctx) {
     strip.status(n + ' x ' + k + ' scattered within ' + r.toFixed(0) + ' m');
     return many.map(c => c.id);
   }
+  // THE RUNWAY KIT'S ROWS (WS-138; 25_airfield runwayKitOf): every switch of a strip's kit, 'auto' its class's (the resolved
+  // value shown beside it). A strip that never said keeps today's (lit, its own lights' places); a new strip says 'auto'.
+  function kitRows(insp, e, id, ed) {
+    const KO = () => { try { const A = Object.assign({}, PG.RUNWAY_DEF, e, { surface: e.surface, look: e.look, len: e.len, papi: e.papi, kit: e.kit }); return typeof runwayKitOf === 'function' ? runwayKitOf(A) : null; } catch (err) { return null; } };
+    const get = k => () => { const v = e.kit && e.kit[k]; return v === undefined || v === null ? (k === 'lights' ? 'today' : 'auto') : String(v); };
+    const set = k => v => ed(x => { x.kit = Object.assign({}, x.kit || {}); if (v === 'today') delete x.kit[k]; else x.kit[k] = (k === 'sock' && (v === '1' || v === '2')) ? +v : v; if (!Object.keys(x.kit).length) delete x.kit; }, 'kit of ' + id);
+    const AUTO = ['auto', 'auto', 'the strip\'s class decides'], ONOFF = [['on', 'on', ''], ['off', 'off', ''], AUTO];
+    rows.pills(insp, 'edge lights', [['today', 'as stood', 'lit, as every strip stood before the kit'], ['on', 'on', ''], ['off', 'off', 'unlit: its class\'s markers instead'], AUTO], get('lights'), set('lights'));
+    rows.pills(insp, 'edge markers', [['cones', 'cones', 'every 60 m'], ['tyres', 'tyres', 'white, half sunk, every 50 m'], ['poles', 'poles', 'snow stakes every 40 m'], ['boards', 'boards', 'every 90 m'], ['none', 'none', ''], AUTO], get('edge'), set('edge'));
+    rows.pills(insp, 'windsock', [['1', 'one', 'abeam the centre'], ['2', 'two', 'one near each end'], ['off', 'none', ''], AUTO], get('sock'), set('sock'));
+    rows.pills(insp, 'approach bars', ONOFF, get('approach'), set('approach'));
+    rows.pills(insp, 'hold signs', ONOFF, get('signs'), set('signs'));
+    rows.pills(insp, 'beacon', ONOFF, get('beacon'), set('beacon'));
+    for (const k of [0, 1]) {
+      const gs = () => (e.kit && Array.isArray(e.kit.papiGs) && e.kit.papiGs[k] != null) ? +e.kit.papiGs[k] : null;
+      rows.check(insp, 'slope at end ' + k + ' set by hand', () => gs() != null, v => ed(x => { x.kit = Object.assign({}, x.kit || {}); const g = Array.isArray(x.kit.papiGs) ? x.kit.papiGs.slice() : [null, null]; g[k] = v ? 3.0 : null; x.kit.papiGs = g; if (g[0] == null && g[1] == null) delete x.kit.papiGs; if (!Object.keys(x.kit).length) delete x.kit; }, 'slope of ' + id));
+      if (gs() != null) rows.slider(insp, 'slope at end ' + k + ' (deg)', 2.5, 6, 0.1, () => gs(), v => ed(x => { const g = x.kit.papiGs.slice(); g[k] = +(+v).toFixed(1); x.kit = Object.assign({}, x.kit, { papiGs: g }); }, 'slope of ' + id, 'papiGs' + k), v => (+v).toFixed(1) + ' deg');
+    }
+    const K = KO();
+    if (K) rows.note(insp, 'the kit as stood: ' + K.cls + ' class · ' + (K.lights ? 'lit' : 'unlit, ' + K.edge) + ' · ' + K.sock + ' windsock' + (K.sock === 1 ? '' : 's') + ' · aids ' + K.papi.map(v => v === true ? 'PAPI' : v || 'none').join(' / ') + (K.approach ? ' · approach bars' : '') + (K.signs ? ' · hold signs' : '') + (K.beacon ? ' · beacon' : ''));
+  }
+
   function profileGraph(host, e, ed) {
     const pts = () => (Array.isArray(e.profile) && e.profile.length >= 2) ? e.profile : [[0, -(e.slope || 0) * e.len / 2], [1, (e.slope || 0) * e.len / 2]];
     const wrap = $('div', { class: 'r', style: 'display:block' });

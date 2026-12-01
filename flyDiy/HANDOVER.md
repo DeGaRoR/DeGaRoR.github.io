@@ -320824,3 +320824,39 @@ WS-109 (the approach) + WS-112 (the altiports' landing roll), the user's registe
   ALTIPORT 2b/3/4/5b, TOW archaeopteryx, SKISARDENT (its fixture deleted in a052552dd), PILOTMATRIX Cub cells (the baseline is
   stale on master: the base core flies them identically).
 - LOGS: D:/Dev/pilot_runs/ws109 (jobN = the gates, jobO = the Skyline probe, jobP = WS109's Skyline shard after the report fix).
+
+## WS-138 - THE RUNWAY KIT: THE WINDSOCK, THE PAPI / APAPI / VASI, THE ACCESSORIES BY CLASS (30 Nov - 1 Dec 2026; A0-RWYKIT helper; claude/ws138-kit-1)
+The user (30 Nov): "we need a new, proper, professional and optimized, textures and weathered wind sock model, as well as
+the PAPI and VASI, and all accessories of runways". Plan, rulings and the run log: D:/Dev/flydiy-notes/WS-138-RUNWAY-KIT-PLAN.md
+(the user: "defaults fine, go on all steps"; A0: no night job moves; WS-144 folded in). Five steps, each its commit + gates.
+- src/viewer/rwy_kit.js (MANIFEST before render_world.js): THE KIT's host - the sock (SOCK2 rows: ICAO 3.6 x 0.9 m, five
+  bands, a band a 3 kt, full at 15 kt; 6 m mast, pad, hinge, swivel, lamp; ring on a yoke), its CPU shape (sockFill / sockStep
+  - a damped swing - / sockShape: droop, limp tail, ripple; sockSheet: the weathered 512 x 256 sheet), the static PIECES
+  (cone, tyre, snow pole, board, hold sign with seven-segment designators, approach barrette, beacon mast, the aids'
+  housing), the buoys' places, and THE MERGED POOL (slots written on the CPU with the transform the GPU applied, the same
+  material: no new program; writes only what moved; writer slots; sphereShown).
+- core 25_airfield: approachAidPlaces (RWY_AIDS: ICAO 5.3.5 places and settings), runwayKitOf / runwayKitClass (RWY_KIT_DEF;
+  the record's `kit` first, else the class; a record that NEVER says keeps today's - lit, its lights, its papi),
+  runwayDesignators, runwayLightPoints(opts.every).
+- render_world: socks = four pools for the island (masts / fabrics, near the sun's far map with their shadow, and the
+  rest); buoys one pool a lane and a colour; the static kit two InstancedMesh-of-one for the island on the runway fixtures'
+  own material and program; the approach aids' lenses = lobes of the runway lights' ONE glow program (rwyAid: white above the
+  lens's setting, red below, by the EYE's elevation; a second material, day and night), the approach bars' lamps and the
+  turning beacon on the lights' material. Each end's aid slope fixed (kit.papiGs, else the runway model's, >= 3 deg).
+  pattern_vis carries no PAPI any more. The repaint (incremental or full) merges the kit again at its end (WS-144: the next
+  frame).
+- the record: runway `kit` { lights, edge, sock, approach, beacon, signs: auto | on | off ..., papiGs: [deg|null x2] } and
+  `papi` values true | false | 'vasi' | 'apapi' | 'auto' (27_premises issues names a bad one); the runway inspector's rows
+  (premises_ui kitRows: edge lights, edge markers, windsock, approach bars, hold signs, beacon, the two slopes; the aids'
+  pills with APAPI and auto); a NEW strip says kit.lights 'auto', papi auto/auto; the contracts read the kit (a record that
+  never says: lit as before).
+- GATE RWYKIT (tools/_rwykit_check.js, core): SOCK, AIDS (the colour by the eye swept 1-5 deg at 0.5-5 km +-100 m; APAPI;
+  VASI; the shroud; the 1.5 px floor; one program; WS-144), CLASS, EDITOR, BUDGET, and GATE PAPIOFF's rows (retired into it).
+  tools/_rwykit_digest.js is step 1's proof against master (run it at 6b4da6cd3).
+- FRAMECOST by value, master c6c60a187 -> step 4 (medians, Cub / Cessna, stand / taxi): draws.main 1417 / 1546 / 1452 / 1580
+  -> 1290 / 1414 / 1325 / 1448 (-127..-132); shadow equal; programs +1 a view and +1 linked (the glow program by day: a PAPI
+  is a day aid); onBeforeRender +1 (the aids' layer); uploads equal; tris +0.1 %. A clock read a frame (the beacon, by day)
+  moved FRAMECOST's virtual clock and with it the streamers (+5 draws, a shadow flip): the beacon reads it by night only.
+- Owed: stills on a GPU slot (looks judged in game): the sock at calm / 8 / 15 kt, the PAPI at 2.5 / 3 / 3.6 deg from 1 km
+  and from 5 km by day and night, HOME's bars and beacon at night, cones / tyres on a test strip set to auto. The stricter
+  night rule (night jobs follow the drawn lights) waits for the user (A0). Runway paint (ICAO marks) later.
