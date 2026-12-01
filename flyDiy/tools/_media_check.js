@@ -565,6 +565,34 @@ const present = walkMedia(MEDIA);
     if (fetched && /'physics\.json'/.test(FP))
       for (const b of Object.values((J && J.fiches) || {})) { const side = b && b.pics && b.pics.side; if (typeof side === 'string' && side.includes('/')) { const r = 'media/fiches/' + (typeof b.physicsAt === 'string' && b.physicsAt ? b.physicsAt : side.replace(/[^/]*$/, 'physics.json')); if (!refs.has(r)) refs.set(r, 'src/viewer/fiche_physics.js'); } }
     if (/'media\/fiches\/references\.json'/.test(FP) && !refs.has('media/fiches/references.json')) refs.set('media/fiches/references.json', 'src/viewer/fiche_physics.js'); } }
+// EVERY OFFICIAL PLANE HAS ITS PICTURES AND ITS FICHE (WS-073, the user's register: "Some bundled aircraft (e.g.
+// Archaeopteryx) have never had pictures generated; most new aircraft get side views, but several certified aircraft still
+// lack fiches"). The official planes' pictures and fiches are BAKED (thumb_bake.js, fiche_bake.js), and nothing asked for
+// them when a row joined the list: list:53/54 (the Ruckus pair), list:61, list:85 (the Archaeopteryx-alike), the LS4-alike
+// and the two PC-6 cards came in after the last fiche bake (14-18 Nov) and shipped without one. So: every row of the player
+// classes (fiche_bake's: reproduction, story, original, wip) whose file is in the tree has its thumb, its hero and its baked
+// fiche under its picture key (fleet_screen / fiche_bake: p.thumb || 'list:' + n). A row without a file (an arch: picture
+// alone) is the bakers' to skip, and so is this.
+const OFFICIAL = ['reproduction', 'story', 'original', 'wip'];
+function checkOfficialPlanes(rows, idx, exists) {
+  let n = 0;
+  for (const p of rows || []) {
+    if (!p || OFFICIAL.indexOf(p.list) < 0 || !p.file || !exists(p.file)) continue;
+    const k = p.thumb || (p.n != null ? 'list:' + p.n : null);
+    if (!k) continue;
+    n++;
+    const miss = ['thumbs', 'heroes', 'fiches'].filter(d => !(idx[d] && idx[d][k]));
+    check(!miss.length, `${k} (${p.name}, ${p.list}): no ${miss.join(' / ')} - bake it (tools/thumb_bake.js --keys ${k} [--hero]; tools/fiche_bake.js --only ${k})`);
+  }
+  return n;
+}
+const readIdx = (rel, field) => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'))[field] || {}; } catch (e) { return {}; } };
+const PLANE_ROWS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'builds', 'lists', 'plane_lists.json'), 'utf8')).planes; } catch (e) { return null; } })();
+const PLANE_IDX = { thumbs: readIdx('media/thumbs/index.json', 'thumbs'), heroes: readIdx('media/heroes/index.json', 'heroes'), fiches: readIdx('media/fiches/index.json', 'fiches') };
+const fileIn = f => fs.existsSync(path.join(ROOT, f));
+check(Array.isArray(PLANE_ROWS), 'builds/lists/plane_lists.json reads (the official planes)');
+const officialN = checkOfficialPlanes(PLANE_ROWS, PLANE_IDX, fileIn);
+console.log(`  the official planes: ${officialN} rows with a file, each with its thumb, hero and fiche asked`);
 checkStore(refs, present);
 // MEDIA ACCEPTED BY NAME (a media file the user accepted by its size; the gate holds it to that size - a re-encode that
 // grows it is a new ask, not a silent pass)
@@ -606,6 +634,23 @@ console.log(`  the named chunks: ${chunkN} (${chunkPages.map(([f, h]) => f + ': 
 if (process.argv.includes('--selftest')) {
   console.log('  --selftest: breaking each rule in turn');
   const cases = [
+    ['an official plane with no fiche (WS-073)', () => {
+      const before = fail.length;
+      const row = (PLANE_ROWS || []).find(p => OFFICIAL.indexOf(p.list) >= 0 && p.file && fileIn(p.file) && PLANE_IDX.fiches[p.thumb || 'list:' + p.n]);
+      const idx = Object.assign({}, PLANE_IDX, { fiches: Object.assign({}, PLANE_IDX.fiches) });
+      if (row) delete idx.fiches[row.thumb || 'list:' + row.n];
+      checkOfficialPlanes(row ? [row] : [], idx, fileIn);
+      const caught = !!row && fail.length > before;
+      fail.length = before;
+      return caught; }],
+    ['an official plane with no picture (WS-073)', () => {
+      const before = fail.length;
+      const row = (PLANE_ROWS || []).find(p => OFFICIAL.indexOf(p.list) >= 0 && p.file && fileIn(p.file) && PLANE_IDX.thumbs[p.thumb || 'list:' + p.n]);
+      const idx = Object.assign({}, PLANE_IDX, { thumbs: {} });
+      checkOfficialPlanes(row ? [row] : [], idx, fileIn);
+      const caught = !!row && fail.length > before;
+      fail.length = before;
+      return caught; }],
     ['a manifest referencing a file that is not on disk', () => {
       const before = fail.length;
       checkStore(new Map([['media/tex/nothing.deadbeef.jpg', 'synthetic']]),

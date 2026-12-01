@@ -503,18 +503,25 @@ async function shoot(o) {
       const d0 = C.S.dialogs.length;
       await C.cmd('DOM.setFileInputFiles', { nodeId: fileNode, files: [path.resolve(file)] });
       const probe = 'JSON.stringify((() => { const s = GARAGE_SPEC.get(); return s && s.cage; })())';
-      let same = 0, keys = Object.keys(wantCage).filter(k => typeof wantCage[k] === 'number');
-      for (let i = 0; ; i++) {
+      const all = Object.keys(wantCage).filter(k => typeof wantCage[k] === 'number');
+      let same = 0, keys = all, retired = 0;
+      for (let i = 0; i < 1e9; i++) {
         await sleep(1000);
         if (C.S.dialogs.length > d0) break;
         let got = {}; try { got = JSON.parse(await C.ev(probe, 60000)) || {}; } catch (e) {}
+        // WS-073 (the sailPlane, a v8 export, never pictured: "99 of 111 cage rows equal"): a row the game has RETIRED
+        // (absent from the loaded cage altogether: ringCabW, the dummy's dum* rows) is not a row the load changed - it is
+        // left out of the share, once the page holds at least 80 % of the file's rows (a page still loading holds none)
+        const live = all.filter(k => k in got);
+        keys = live.length >= 0.8 * all.length ? live : all; retired = all.length - keys.length;
         same = keys.filter(k => typeof got[k] === 'number' && Math.abs(got[k] - wantCage[k]) <= 1e-6 * Math.max(1, Math.abs(wantCage[k]))).length;
         if (keys.length && same / keys.length >= o.same) break;
         if (i > 120 || left() <= 0) break;
       }
       BR.cageRows = keys.length; BR.cageSame = same;
       if (C.S.dialogs.length > d0) { fail(EXIT.build, base + ': the import said "' + C.S.dialogs.slice(d0).join(' / ') + '"'); continue; }
-      if (!keys.length || same / keys.length < o.same) { fail(EXIT.build, base + ': the page\'s build is not the file\'s (' + same + ' of ' + keys.length + ' cage rows equal)'); continue; }
+      if (!keys.length || same / keys.length < o.same) { fail(EXIT.build, base + ': the page\'s build is not the file\'s (' + same + ' of ' + keys.length + ' cage rows equal' + (retired ? ', ' + retired + ' retired rows left out' : '') + ')'); continue; }
+      if (retired) log(base, retired, 'of the file\'s cage rows are retired by this game (left out of the share)');
       // the build settles: its box the same over two looks a few frames apart (the join's second round, the floats' datum)
       const box = '(() => { const o = window.CAGE_UI_SCENE; if (!o || typeof THREE === "undefined") return null; const b = new THREE.Box3().setFromObject(o); return b.isEmpty() ? null : [b.min.toArray(), b.max.toArray()].flat().map(v => +v.toFixed(3)); })()';
       let prev = null;

@@ -322,8 +322,10 @@ console.log('THE STRIP');
   threw = null;
   try { ST.stickerRoundel(g, 0.125, 0.125, 0.12, { title: ST.STICKER_MASTER.title, ring: ST.STICKER_MASTER.ring, emblem: ST.STICKER_MASTER.emblem, sub: 'F-PGAR', date: '2026-09-21' }); }
   catch (e) { threw = e; }
-  ok(!threw && ST.STICKER_MASTER.title === 'AIRWORTHY' && ST.STICKER_MASTER_PAGE === 7 && ST.STICKER_MASTER.d === 0.25,
-     'the master roundel draws: AIRWORTHY, 250 mm, on page 7' + (threw ? ': ' + threw.message : ''));
+  // (WS-071, the user 30 Nov: "the same size as the other ones ... a little colored logo inside" - was 250 mm, ink only)
+  ok(!threw && ST.STICKER_MASTER.title === 'AIRWORTHY' && ST.STICKER_MASTER_PAGE === 7 && ST.STICKER_MASTER.d === 0.12
+     && /^#[0-9a-f]{6}$/i.test(ST.STICKER_MASTER.accent || '') && ST.STICKER_MASTER.accent.toLowerCase() !== '#1f3552',
+     'the master roundel draws: AIRWORTHY, 120 mm (a cell\'s size), its wings in a colour of their own, on page 7' + (threw ? ': ' + threw.message : ''));
   ok(ST.stickerMasterDate({ certs: [{ id: 'shake', when: '2026-09-20' }, { id: 'dalt', when: '2026-09-22' }, { id: 'flight', when: '2026-09-21' }] }) === '2026-09-21',
      'the master is dated by the last GATING certificate (a rating does not date it)');
   ok(calls.includes('arc') && calls.includes('fillText') && calls.includes('rotate'), 'a roundel is a disc with lettering round it');
@@ -332,38 +334,54 @@ console.log('THE STRIP');
      && BE.BENCH_TESTS.every(t => t.sticker === false || ST.STICKER_ORDER.includes(t.id))
      && BE.BENCH_TESTS.filter(t => t.sticker === false).map(t => t.id).join() === 'pod',
      'one sticker per declared test, and every test has one (six: the crosswind\'s A9, the hydroplane\'s S1 G451.1; the belly pod\'s G2410 row, an option measured, wears none)');
-  ok(Math.abs(ST.stickerStripW() - 0.87) < 1e-9 && ST.STICKER_PLACE.d === 0.12, 'six 120 mm roundels in a 0.87 m strip');
+  // (WS-071, the user 30 Nov: "too much spacing between them": the gap 15 mm, was 30 - the strip 0.795 m, was 0.87)
+  ok(Math.abs(ST.stickerStripW() - 0.795) < 1e-9 && ST.STICKER_PLACE.d === 0.12 && ST.STICKER_PLACE.gap === 0.015, 'six 120 mm roundels 15 mm apart: a 0.795 m strip');
   // G208.2: a place plus fine tuning, like a tank's bay plus offset
   const R0 = ST.stickerResolve({}), Rf = ST.stickerResolve({ stkPlace: 3, stkL: 0.5, stkC: -0.2, stkSize: 0.08, stkRot: 0.1 });
-  ok(R0 && R0.place === 'aft' && Math.abs(R0.sL - (1.70 + 0.435)) < 1e-9 && R0.sC === -0.16 && R0.on.body === 1, 'no decal block = the rear fuselage under the registration');
+  ok(R0 && R0.place === 'aft' && Math.abs(R0.sL - (1.70 + 0.3975)) < 1e-9 && R0.sC === -0.16 && R0.on.body === 1, 'no decal block = the rear fuselage under the registration');
   ok(Rf && Rf.place === 'fin' && Rf.on.tail === 1 && Rf.mode === 'side' && Math.abs(Rf.d - 0.08) < 1e-9 && Math.abs(Rf.sL - (5.20 + 0.5 + ST.stickerStripW(0.08) / 2)) < 1e-9
      && Math.abs(Rf.sC - 1.0) < 1e-9 && Rf.rot === 0.1, 'the fin place (box side frame), fine-tuned, smaller, turned');
   const Rl = ST.stickerResolve({ stkPlace: 3 }, { finTop: 2.0, finAlong: 6.0, finBand: [5.0, 5.8], wingAlong: 1.4 });
   ok(Rl && Math.abs(Rl.sL - 5.4) < 1e-9 && Math.abs(Rl.sC - 1.65) < 1e-9, 'with a measured fin, the strip is centred on its chord 0.35 m under the top');
   const Rn = ST.stickerResolve({ stkPlace: 3 }, { finTop: 2.0, finAlong: 6.0, finBand: null, wingAlong: 1.4 });
-  ok(Rn && Math.abs(Rn.sL - (6.0 - 0.45 - 0.87 + 0.435)) < 1e-9, 'without a chord, hung short of the top\'s station');
-  // A9: the master resolves on its own keys, one roundel wide
-  const Rm = ST.stickerResolve({}, null, 'master'), Rm2 = ST.stickerResolve({ mstPlace: 3, mstL: 0.1, mstC: 0.2, mstSize: 0.3, mstRot: -0.2 }, null, 'master');
-  ok(Rm && Rm.place === 'aft' && Math.abs(Rm.d - 0.25) < 1e-9 && Math.abs(Rm.w - 0.25) < 1e-9 && Math.abs(Rm.sL - (1.70 + 0.125)) < 1e-9,
-     'no decal block = the master 250 mm, one roundel wide');
+  ok(Rn && Math.abs(Rn.sL - (6.0 - 0.45 - 0.795 + 0.3975)) < 1e-9, 'without a chord, hung short of the top\'s station');
+  // WS-071: THE FIT on a measured fin's faces (stickerFinFaces' chord): a fin 1.0-2.0 m up, its leading edge raked
+  // back 0.3 m a metre, its trailing edge at 5.9 - the chord 0.9 m at the root, 0.6 at the tip
+  const finL = { finTop: 2.0, finAlong: 5.3, finBand: [5.3, 5.9], finTop2: 2.0, finBot2: 1.0,
+                 chord: y => (y < 1.0 || y > 2.0) ? null : [5.0 + 0.3 * (y - 1.0), 5.9] };
+  const inChord = R => { const c = finL.chord(R.sC + R.h / 2), c2 = finL.chord(R.sC - R.h / 2);
+    return !!(c && c2) && R.sL - R.w / 2 >= Math.max(c[0], c2[0]) - 1e-9 && R.sL + R.w / 2 <= Math.min(c[1], c2[1]) + 1e-9; };
+  const F3 = ST.stickerResolve({ stkPlace: 3 }, finL, 'strip', 3), F6 = ST.stickerResolve({ stkPlace: 3 }, finL, 'strip', 6);
+  ok(F3 && F3.fit && F3.rows === 1 && F3.d === 0.12 && inChord(F3) && F6 && F6.fit && F6.rows === 2 && F6.cols === 3 && F6.d === 0.12 && inChord(F6),
+     `the fin's fit: three worn stickers in one row, six in two rows of three, full size, every one inside the chord (3: ${F3 && F3.rows} row(s); 6: ${F6 && F6.rows} x ${F6 && F6.cols})`);
+  const F1 = ST.stickerResolve({ stkPlace: 3, stkRows: 1 }, finL, 'strip', 6);
+  ok(F1 && F1.fit && F1.rows === 1 && F1.d < 0.12 && inChord(F1), 'one row asked of a fin too short for it: the roundels shrink to fit, never past the edge');
+  // A9: the master resolves on its own keys, one roundel wide; WS-071: in the sticker row by default, a cell's size
+  const Rm = ST.stickerResolve({}, null, 'master'), Rm0 = ST.stickerResolve({ mstPlace: 0 }, null, 'master'),
+        Rm2 = ST.stickerResolve({ mstPlace: 3, mstL: 0.1, mstC: 0.2, mstSize: 0.3, mstRot: -0.2 }, null, 'master');
+  ok(Rm && Rm.row === true && Rm.place === 'row' && ST.STICKER_MASTER_PLACES[ST.STICKER_MASTER_ROW].row === 1
+     && Rm0 && Rm0.place === 'aft' && Math.abs(Rm0.d - 0.12) < 1e-9 && Math.abs(Rm0.w - 0.12) < 1e-9 && Math.abs(Rm0.sL - (1.70 + 0.06)) < 1e-9,
+     'no decal block = the master in the sticker row; on a place of its own, 120 mm, one roundel wide');
   ok(Rm2 && Rm2.place === 'fin' && Math.abs(Rm2.d - 0.3) < 1e-9 && Math.abs(Rm2.sL - (5.20 + 0.1 + 0.15)) < 1e-9 && Math.abs(Rm2.sC - 1.4) < 1e-9 && Rm2.rot === -0.2,
      'the master on the fin, fine-tuned, bigger, turned — on its own keys');
   ok(ST.stickerResolve({ mstOn: 0 }, null, 'master') === null && ST.stickerResolve({ mstOn: 0 }) !== null, 'the master off hides the master and not the strip');
   const Rw = ST.stickerResolve({ stkPlace: 4 }, { finTop: 2.0, finAlong: 6.0, wingAlong: 1.4 });
-  ok(Rw && Rw.mode === 'plan' && Rw.on.wing === 1 && Math.abs(Rw.sL - (0.9 + 0.435)) < 1e-9 && Math.abs(Rw.sC - 1.4) < 1e-9, 'with a measured wing, the strip lies across the span on its chord station');
+  ok(Rw && Rw.mode === 'plan' && Rw.on.wing === 1 && Math.abs(Rw.sL - (0.9 + 0.3975)) < 1e-9 && Math.abs(Rw.sC - 1.4) < 1e-9, 'with a measured wing, the strip lies across the span on its chord station');
   ok(ST.stickerResolve({ stkOn: 0 }) === null, 'stickers shown off = no strip');
   ok(ST.STICKER_PLACES.length === 5 && ST.STICKER_PLACES.every(p => p.name && p.on && p.mode), 'five named places, each with surfaces and a projection');
   // stkPlace 3 = THE FIN (G242.1, the user: "stick them on the fin, that's
   // about the only part all planes share") — a rule that pinned the rear
   // fuselage went red on the change it was there to notice, which is the
   // job; it now pins the place that was chosen, so the next move is noticed too
-  ok(/stkOn: 1, stkPlace: 3, stkL: 0, stkC: 0, stkSize: 0.12, stkRot: 0,/.test(SKIN), 'the sticker keys are decal defaults, so they ride finish.decals — and the default place is the fin');
-  ok(/mstOn: 1, mstPlace: 0, mstL: 0, mstC: 0, mstSize: 0.25, mstRot: 0,/.test(SKIN) && /'mstOn'/.test(rd('tools/_cage_ui.js')) && /'mstPlace'/.test(rd('tools/_cage_ui.js')),
-     'the master keys are decal defaults too (the rear fuselage under the registration), with their panel rows');
+  ok(/stkOn: 1, stkPlace: 3, stkL: 0, stkC: 0, stkSize: 0.12, stkRot: 0, stkGap: 0\.015, stkRows: 0,/.test(SKIN)
+     && /'stkGap'/.test(rd('tools/_cage_ui.js')) && /'stkRows'/.test(rd('tools/_cage_ui.js')),
+     'the sticker keys are decal defaults, so they ride finish.decals — the default place the fin, the spacing and the rows with their panel rows (WS-071)');
+  ok(/mstOn: 1, mstPlace: 5, mstL: 0, mstC: 0, mstSize: 0\.12, mstRot: 0,/.test(SKIN) && /'mstOn'/.test(rd('tools/_cage_ui.js')) && /'mstPlace'/.test(rd('tools/_cage_ui.js')),
+     'the master keys are decal defaults too (in the sticker row, 120 mm - WS-071), with their panel rows');
   ok(/DECG\.cur = 'stk'/.test(rd('tools/_cage_ui.js')) && /stk: \[\]/.test(rd('src/viewer/editor.js')), 'the panel has a stickers block and the finish view a heading for it');
   ok(ST.STICKER_PAGE === 6, 'the strip lives on atlas page 6 (0 reg, 1-2 images, 3-5 the kit)');
   ok(/const AERO_MAXD = 15/.test(SKIN) && /#define AERO_MAXD 15/.test(SKIN), 'the shader has the strip\'s and the master\'s slots (15: LIVERY-5\'s five layers, LIVERY-TEXT\'s six pieces)');
-  ok(/window\.AERO_EXTRA_DECALS\(THREE, D\)/.test(SKIN), 'aeroDecalsFor takes the stickers through the hook, with the decal block');
+  ok(/window\.AERO_EXTRA_DECALS\(THREE, D, list\.slice\(\)\)/.test(SKIN), 'aeroDecalsFor takes the stickers through the hook, with the decal block and the markings already placed (WS-071: kept clear of)');
   ok(/'plaque\.js', 'stickers\.js', 'bench_worker\.js', 'bench\.js'/.test(BUILD) && /'bench\.css'/.test(BUILD), 'the manifest carries plaque.js, stickers.js, bench_worker.js, bench.js and bench.css');
   ok(/redecal:/.test(rd('tools/_cage_ui.js')), 'the editor can be asked to rebuild its decal list');
 }

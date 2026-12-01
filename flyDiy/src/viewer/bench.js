@@ -1323,7 +1323,7 @@ function benchInit(api) {
     U.aw.dataset.test = 'master';
     try {
       const g = U.aw.querySelector('canvas').getContext('2d');
-      window.STICKERS.roundel(g, 180, 180, 172, { title: M.title, ring: M.ring, emblem: M.emblem, sub: reg, date: when });
+      window.STICKERS.roundel(g, 180, 180, 172, { title: M.title, ring: M.ring, emblem: M.emblem, accent: M.accent, sub: reg, date: when });
     } catch (e) {}
     U.aw.onclick = done;
     awardT = setTimeout(done, 5000);

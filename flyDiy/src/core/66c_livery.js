@@ -132,6 +132,29 @@ function liveryModified(st) {
   const e = st.list.find(x => x.id === st.on);
   return !e || !liverySame(e, liveryOf(st.spec));
 }
+// THE CARD'S THREE COLOURS (WS-034, the user: the livery's three-colour preview showed the global tone first, and the
+// other two never changed - they read paint.trim / paint.base, which no garage row edits any more; the colours a livery
+// is drawn in are its kit layers'). Now: the global tone (the body's tint, else the paint's base), then the first two
+// tones of the liveries - the kit layers m1-m5 that are on, in order, each layer's A, B, D as far as its pattern paints
+// (kitCols[pat] = how many colours the pattern takes: aeroskin's AERO_KIT cn; unknown = 3) - each new and not the global
+// tone. Of A0's two readings ("the first livery's first two tones" / "the first tone of each of the first two") this is
+// the first carried on to the next layer: the Cessna's cheat line is one red in A and B, so its second colour is the
+// next layer's grey (white / red / grey), not red twice. Short of two (no layer on), the paint's trim and base fill in,
+// as before. Pure: returns three 0xRRGGBB numbers.
+function liverySwatch(lv, kitCols) {
+  const P = (lv && lv.paint) || {}, F = (lv && lv.finish) || {}, S = F.sections || {}, D = F.decals || {};
+  const g = S.body && S.body.tint != null && isFinite(+S.body.tint) ? +S.body.tint : (P.base != null && isFinite(+P.base) ? +P.base : 0);
+  const t = [], add = (v, notG) => { if (t.length < 2 && v != null && isFinite(+v) && t.indexOf(+v) < 0 && !(notG && +v === g)) t.push(+v); };
+  for (let i = 1; i <= 5; i++) {
+    const q = 'm' + i;
+    if (!D[q + 'On']) continue;
+    const pi = Math.round(+D[q + 'Pat'] || 0), n = Array.isArray(kitCols) && kitCols[pi] > 0 ? kitCols[pi] : 3;
+    ['A', 'B', 'D'].slice(0, n).forEach(c => add(D[q + c], true));
+  }
+  add(P.trim, false); add(P.base, false);
+  while (t.length < 2) t.push(g);
+  return [g, t[0], t[1]];
+}
 const LIVERY_OPS = {
   // overwrite the worn entry with what the spec wears now
   save(st) { const w = liveryOf(st.spec); return Object.assign({}, st, { list: st.list.map(e => e.id === st.on ? Object.assign({}, e, w) : e) }); },

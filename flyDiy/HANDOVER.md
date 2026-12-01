@@ -320675,3 +320675,24 @@ The user (30 Nov): "a simple asset, but well made ... a ramp for going into or o
 - WS-047: a half-width row (label matches CAGE_HALF_ROW) reads out the WHOLE width in metres through CAGE2.cageLenReadout (the editor's row; the phone's bar shows its text). Mini-Max: "≈ 0.52 m wide" (sheet 0.53 m), was "≈ 0.26 m".
 - WS-058 CAUSE: a tank in a non-strut bay kept the strut pod's ogive form: drawn as a W x W x L box, billed as a W x H x L spindle at 0.55 - the height row changed litres only. FIX: off the strut it turns into the box it was drawn as (H = W, written back); an ogive's litres use W for H. The user's STOL card (not in git): drawn unchanged, 54 -> 47 L; raising H now draws taller (red past 0.28 m: 12 mm into a frame tube - a true verdict). No build in git moves (3 ogive vessels in 166 files, strut pods, no dims).
 - GATE BUGBATCH (new, core, ~60 s): rows per WS number; branch PASS, master FAIL on every fix row. The later batch items (WS-009, WS-013/129, WS-077, checks WS-016/017/032) add their rows here.
+## BUGS-LOOKS-1 (AIRCRAFT-LOOKS, 30 Nov) - WS-034, WS-071, WS-073 - ready claude/ready/bugs-looks-1, on ws123-pillar
+
+The user's bug batch (30 Nov, via A0: "let's get going on these 15 ones first"), three for AIRCRAFT-LOOKS.
+- WS-034 LIVERY-SWATCH: the livery card's three chips read paint.trim / paint.base, which no row edits any more. Core
+  liverySwatch (66c_livery.js): the global tone, then the first two tones of the kit layers on (each new, not the global),
+  trim / base when no layer is on. GATE LIVERYSET SWATCH (+ selftest). LIVERYSET's 'metal' fixture path follows ONE-CESSNA's
+  move (it threw ENOENT in every clean tree). Its selftest 'the key loses the paint job' is GREEN (blind) - old, unmasked.
+- WS-071 STICKER-FIT: the strip reserved six cells (0.87 m) on the fin's chord, and the fin was measured from scattered
+  vertices (the Cessna's read 6 mm). Now stickers.js rasterises what shows from the strip's side (+x, the front face wins:
+  a fin marking face against the rudder, the fuselage, hardware), packs only the stickers worn, fits one row / two / three
+  at the highest clear height, shrinks only when nothing fits, and keeps 2 cm off the letters already on the fin (the
+  Chinook's C-ICHK: aeroskin passes its placed markings to the hook). Gap 15 mm; rows stkGap / stkRows; the master 120 mm
+  with gold wings, first cell of the row by default (mstPlace 5). GATE STICKERFIT (new, core, ~80 s): 31 bundled cards,
+  1-7 worn, every roundel on a fin face seen from its side and clear of the fin's letters, from the triangles themselves;
+  selftest red. BENCH re-pinned. Stills (SwiftShader) before / after: the Chinook, the Cub, the Cessna, Rufus.
+- WS-073 OFFICIAL-MEDIA: GATE MEDIA asks every official row with a file for its thumb, hero and fiche (two selftests).
+  Eight fiches baked on the GPU (list:38/53/54/61/85, the LS4-alike, both PC-6), with physics pages; the sailPlane's first
+  thumb and hero - plane_shot no longer counts rows the game RETIRED (v8's ringCabW, dum*) as a changed load.
+- TRAP (this session): a GPU waiter armed on a tree still being edited lost its turn (the slot came 40 min early); the
+  slot's restore then rewrote the built core under a running gate (BENCH's fingerprints all null). Arm on a committed
+  tree only; never gate in the tree a slot bakes from.
