@@ -320346,3 +320346,35 @@ The user (1 Dec ~01:15): "there are still no option for removing the fences arou
 - Where fences come from: a zone's plots (already switchable since G3007: the zone's 'plot fences' and the plot pick's noFence); a park plot (its rails, 27_premises - now off with its plot's noFence); a SITE's own runs (site.fences, G393.3); every hand-placed item's LOT (the synthetic plot premises_build genItem dresses: VILLAGE_GEN.finishPlot plans its fence).
 - NEW: the site inspector's 'fences: as built / none' (site.noFence true; absent = today's look) - its runs and every item's lot fence off; each item's 'its lot's fence' (P.lotFence false). PG.siteFencesOf(site) is the ONE reader of a site's runs (render_premises want/buildSiteFences, premises_build's SOWN/jobs/gen); placeSite marks the item record noFence (only when off) and genItem gives its lot plot.noFence; the item's want carries it, so a switch rebuilds it. Nothing drawn = nothing to hit (a fence is an obstacle only by its mesh).
 - GATE FENCES (tools/_fences_check.js, core): the island cook's harness (premises_cook cookPlaces: the page's own lifted placement code + premises_build.js) over a site with four runs and a house: as built (4 runs, a fenced lot), none (no fence thing, the lot bare, the record noFence), the item alone (runs kept, its lot bare), back (thing for thing); the save round-trip; the rows. premises_build.js moved the cook's page hash: jolene re-cooked (the places unchanged).
+
+## WS-141 - A SNOW STRIP IS THE GROUND'S OWN SNOW, GROOMED (A0 agent, 30 Nov 2026; claude/ws141-snow-runway off origin/master 2b6aaae43, not pushed)
+The user, 30 Nov ~21:25, on Ardent Altiport (mt_strip, look 'powder'): "the snow material for the runway is rubbish, it absolutely
+does not blend" - a flat olive-grey rectangle with hard edges on the bright summit snow. WHY (arithmetic, then the gate): the pavement's
+snow class (SNOW-MUD) recolours fine gravel to ~0.70 white, but snow sat in the SOFT surface type with gravel / dirt / sand / mud, and
+the island's saved runway look is the dirt strips' (sfBright 0.34, sfTint 0.2 at hue 0.23, an olive side): 0.70 x 0.34 x the tint =
+linear [0.25 0.28 0.21], opaque, the ground sunk under it. The wheels' snow spray (surfaceColor) took the same olive; a bumpy snow
+strip also painted grass on its ridge.
+NOW (src/viewer/pavement.js; render_world.js pavSnow; world_rail.js names):
+- snow is its own surface type `sn` (LOOK_GROUPS; ten look keys, neutral by default), so no dirt look reaches it, nor its spray.
+- `snMatch` (1): a snow STRIP or PLATFORM (a material polygon: mt_m_platform, mt_m_helipad) shows the ground's own snow under it, the
+  way a grass strip shows the ground (G2570): opaqueDepth Infinity (the patch not sunk, the splat drawn under it), uMacro.w the match.
+  The mesh draws only a groomed WASH (`snPackA` 0.45: the class's packed snow, a shade greyer, smoother normal, a soft sheen) torn over
+  `snEdge` 3 m (a 13 m wander, 2.4 m and 0.6 m breakup: no rectangle), the passes pressed in (the soft path's lanes / ruts / tread),
+  wind DRIFTS (`snDrift` 1, `snDriftW` 2.5 m: lobes off the sides, the windward side's twice the lee's, a lip catching the light), the
+  paint at 15 %, no puddles and no ridge grass. One texel more in the row (uSnow), no new program.
+- THE COVER IS THE GROUND'S: the snow layer's own law (render_world snowA: GROUND.snow +- 60 m, shed off 25-40 deg) per pixel, the
+  snowline in the snow row (uSnow.w; PAVEMENT.setSnowline(THREE, h) re-applies the snow rows - render_world pavSnow on the world
+  look's snowline and the snow layer, 1e6 with it off). Under it the strip is the bare ground with its passes in earth. The FELT
+  surface is the record's, unchanged (A0's call). No new uniform (GATE PAVEMENT's six held), no new program.
+- COST: GATE PROGRAMS green; GATE FRAMECOST's 139 counters equal to master's by value (559 / 595 programs; its red is master's own -
+  the same 60 red lines on master's sources, A/B in one tree), CONTACT and TERRAINMATCH the same (master's own); GROUNDQUERY red on
+  master (27_premises' anchor gone, not this). Load unchanged (no asset). The pavement program's source grows by the snow block:
+  the table text 89 823 -> 93 615 characters (+4.2 %, +39 lines of the map chunk) - its link time (the boot's heaviest) to be read
+  in the GPU stills slot. GATES (rebased on 0a8b2a973): PAVEMENT, STRIPINC, PREMISES, PROGRAMS, WORLDRENDER, UISMOKE, BUILT,
+  COMMITHYGIENE PASS; earlier on 2b6aaae43 also STRIPWORKER, PAVEXACT, MICRO, DUST, SNOWMUDFX, MUDLADDER, GFXLOOK, STRIPSURF PASS.
+- OWED: the stills from the user's angle (the slope below the strip's low east end, looking west up it to the station), before/after.
+- GATE PAVEMENT: three rows (red on master): snow its own type and white under the island's look; a snow strip reads the ground's snow
+  (matched, not sunk, its row, the law in GLSL.map, the shared snowline); its edge blends (snowWashTwin, the wash's CPU twin: at most
+  snPackA, no step at the edge, 10-90 % over >= 1.5 m, its line wandering >= 0.4 m). And one row that NO OTHER SURFACE MOVED: every
+  other class as a strip, a road and a polygon under the island's look - its row less uSnow, sink depth, side and dust colour - equal to
+  master's (tools/_pave_rows.js; golden tools/fixtures/pave_rows_master.json, captured off 2b6aaae43). LOOK_KEYS 40 -> 55.
