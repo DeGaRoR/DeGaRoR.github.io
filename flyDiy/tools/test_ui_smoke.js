@@ -220,6 +220,7 @@ function mkObj() {
                   multiply() { return this; } },
     matrix: { copy: () => {}, },
     visible: true, frustumCulled: true, matrixAutoUpdate: true,
+    userData: {}, name: '', parent: null,   // (L40T, 1 Dec: every three Object3D has these - lightStandIns tags its group's userData.sig)
     add(c) { this.children.push(c); return this; },
     remove() {}, traverse(f) { f(o); this.children.forEach(c => f(c)); },
     lookAt() {},
