@@ -971,6 +971,9 @@ window.CAGE_PAGE = {
         // G446.2: the wheel's stand-off from the dash face (the hub's face to the plate)
         ['yokeGap',   'yoke off the dash', 0.02, 0.80, 0.005,
          { when: P => +P.crewOn && +P.ctlStick === 1 }],
+        // WS-148: the whole yoke up or down the panel (collar, column, wheel); ABSENT = 0, the yoke where it always was
+        ['yokeH',     'yoke height',   -0.40, 0.40, 0.005,
+         { when: P => +P.crewOn && +P.ctlStick === 1, absent: 0, dim: 'len' }],
         // a double bend: the grip this much nearer the seat than the base
         ['stickCrank', 'stick crank',   0, 0.20, 0.005,
          { when: P => +P.crewOn && +P.ctlStick === 0 }],
