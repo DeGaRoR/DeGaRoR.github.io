@@ -4240,8 +4240,14 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
   // `pave` (2026-09-22): the PAVEMENT half only - the caller wants to know whether it may stand
   // something here, not which plot's lawn it is. It skips the plot walk, which is the query's cost
   // (36 polygons in a village), and the tree fill calls this on every lattice point of every chunk.
+  // WS-131 (the final stills, 1 Dec: grass growing through the ramp's concrete): A SLIPWAY'S DECK grows nothing - its slab is
+  // a PAVED surface polygon (the wheels'), but the cover's kill reads the pavement index, not the surface polygons; the decks
+  // (the shelves' 'slip' polys, the deck and its kerbs) kill it here, first, in both of the query's laws
+  const SLIPS = shelves.filter(sh => sh.kind === 'slip' && sh.poly && sh.poly.length >= 3).map(sh => ({ poly: sh.poly, bbox: polyBBox(sh.poly) }));
+  const onSlip = (lx, lz) => { for (const s of SLIPS) if (inBB(s.bbox, lx, lz) && inPoly(s.poly, lx, lz)) return true; return false; };
   function coverAt(x, z, pave) {
     const L = F.toLocal(x, z), lx = L[0], lz = L[1];
+    if (SLIPS.length && onSlip(lx, lz)) return pave ? { kill: 1, boost: 0, kind: null, cls: 'paved', grass: null } : withPlot(lx, lz, 1, 0, 'paved', 0, 0);
     const cell = CIDX.query(lx, lz);
     if (!pave && GRASS_SIDES.law === 'sides') return coverSides(lx, lz, cell);
     let kill = 0, boost = 0, cls = null, best = -Infinity;
@@ -4475,6 +4481,12 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
     return best;
   }
 
+  // WS-131 fix-2 (the final stills, 1 Dec: a town plot's picket fence across the ramp, its yard's crates on the deck): A SLIPWAY
+  // KEEPS EVERY PLOT OFF ITS DECK AND APRON. The item's keep-out rejects a plot by its sampled frontage, not its polygon, so a
+  // plot reaching over the ramp from beside it was sown (and fenced, and dressed); a plot whose polygon meets a slip's deck
+  // grown by its apron is dropped here (after the zone memo: the sowing itself is untouched). Only where a slipway stands
+  const SLIP_KEEP = shelves.filter(sh => sh.kind === 'slip').map(sh => { const p = +sh.pad || 0, cy = CORE_MATH.cos(sh.yaw), sy = CORE_MATH.sin(sh.yaw);
+    return [[sh.x0 - p, -sh.hw - p], [sh.x1 + p, -sh.hw - p], [sh.x1 + p, sh.hw + p], [sh.x0 - p, sh.hw + p]].map(q => [sh.c[0] + q[0] * cy + q[1] * sy, sh.c[1] - q[0] * sy + q[1] * cy]); });
   yield 'premises: the placement';
   // PLACEMENT (stage 5): the zones sown in array order — a later zone's plots
   // reject against the earlier ones; forest zones plant after every plot is known
@@ -4542,7 +4554,7 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
       yield 'premises: plots';
       if (['residential', 'commercial', 'industrial', 'harbour', 'park'].indexOf(z.kind) >= 0)
         { let n = 0; const zc = Object.assign({}, ctx, { waterY: zoneWaterY(z) });
-          for (const p of yield* zoneMemoSteps(ZM, 'sow', z.id, () => zmKey(z, zc, roads, null), () => sowPlotsSteps(z, roads, zc))) { p.pick = pickFor(p, cat, mulberry32(p.seed ^ 0x51ed), themeOf(rec), z); if (z.stageSown) p.stageSown = true; if (plotGroundOff(z, p.id)) p.noGround = true; if (plotFenceOff(z, p.id)) p.noFence = true; if (plotCarOff(z, p.id)) p.noCar = true; O.records.plots.push(p); n++; }
+          for (const p of yield* zoneMemoSteps(ZM, 'sow', z.id, () => zmKey(z, zc, roads, null), () => sowPlotsSteps(z, roads, zc))) { p.pick = pickFor(p, cat, mulberry32(p.seed ^ 0x51ed), themeOf(rec), z); if (z.stageSown) p.stageSown = true; if (plotGroundOff(z, p.id)) p.noGround = true; if (plotFenceOff(z, p.id)) p.noFence = true; if (plotCarOff(z, p.id)) p.noCar = true; if (SLIP_KEEP.length && SLIP_KEEP.some(k => polysOverlap(k, p.poly))) continue; O.records.plots.push(p); n++; }   // (WS-131 fix-2: no plot ON a slipway)
           if (!n && z.kind === 'harbour' && roads.some(rd => roadInPoly(polyRoad(rd.pts, rd.w || 3.6), z.poly).length)) O.records.issues.push('harbour ' + z.id + ': no plot of its road reaches the water'); }
     }
     // (v1.33) a zone below its stage's band sowed to hold its land; its plots go now, their ground kept clear of trees

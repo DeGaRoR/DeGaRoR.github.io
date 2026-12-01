@@ -235,6 +235,9 @@ function plan(P0) {
 // hw the half width of the cut (the deck and its kerbs), yP / yT the platform's top and the toe over the water. The
 // ground under it is cut to exactly this (27_premises siteShelves 'slip'); the kit draws its deck on it.
 const KERB_W = 0.3, APRON = 3;
+// the ramp's look (applyFinish): the 'concrete' set x gain (its diffuse's mean 79/67/54 -> ~ the aprons' 104 luma), the flat
+// stand-in at that brightness, the timber's sub-deck
+const RAMP_LOOK = { set: 'concrete', gain: 1.5, flat: 0x6f6a62, subdeck: 0x3e372e };
 function slipOf(P0) {
   const P = Object.assign({}, DEF, RAMP_DEF, P0 || {});
   const padL = clamp(+P.padL, 4, 60), padH = clamp(+P.padH, 0.3, 4), toeD = clamp(+P.toeD, 0.3, 3), grade = clamp(+P.grade, 5, 20);
@@ -644,7 +647,17 @@ function applyFinish(P, F) {
   const M = F ? F.MAT : DEFAULT_FINISH.MAT, SHADE_U = F ? F.SHADE_U : DEFAULT_FINISH.SHADE_U;
   if (!HG || !HG.shadeHouse) return;
   // (WS-131) a timber slipway's sub-deck and kerbs are the dark timber, a concrete one's the weathered concrete
-  if (M.slab && M.slab.color && M.slab.color.setHex) M.slab.color.setHex(Math.round(+P.rampMat) === 1 ? 0x5e5446 : 0xa29f96);
+  // (WS-131 fix-2, the final stills 1 Dec: "the concrete looks very pale and flat") THE RAMP WEARS THE HOUSE KIT'S SCANNED SETS:
+  // concrete = the 'concrete' set (damaged concrete: its diffuse, normal and roughness maps, tiled in metres as the deck's UVs
+  // are) lifted by RAMP_LOOK.gain to the island's apron concrete's brightness (the pavement's concreteA x its grade - GATE
+  // WATERRAMP 1 holds the two within 15 %); timber = the 'deckwood' boards on a dark sub-deck. The flat colours stand in
+  // where no set is loaded (a bench, a gate), at the same brightness. Was 0xa29f96 flat: ~50 % brighter than the aprons
+  if (M.slab && M.slab.color && M.slab.color.setHex && Math.round(+P.kind) === 5) {
+    const sets = HG && HG.libSets ? HG.libSets() : null, timber = Math.round(+P.rampMat) === 1;
+    if (timber) { M.slab.color.setHex(RAMP_LOOK.subdeck); if (sets && sets.deckwood && HG.dressMat) HG.dressMat(M.planks, 'deckwood', 0); }
+    else if (sets && sets.concrete && HG.dressMat) { HG.dressMat(M.slab, 'concrete', 0); M.slab.color.setScalar(RAMP_LOOK.gain); }
+    else M.slab.color.setHex(RAMP_LOOK.flat);
+  } else if (M.slab && M.slab.color && M.slab.color.setHex) M.slab.color.setHex(RAMP_LOOK.flat);
   for (const k of ['deck', 'pile', 'beam', 'steel', 'body', 'rock', 'buoy', 'slab', 'planks']) HG.shadeHouse(M[k], SHADE_U);
   // salt and weed: the timber below the tide is darker and greener than the deck
   for (const k of ['deck', 'pile', 'beam', 'body', 'rock', 'slab', 'planks']) HG.cloudWeather(M[k], P.weather === undefined ? 0.6 : P.weather, 0);
@@ -669,7 +682,7 @@ function randomMarine(seed) {
 }
 
 const catOf = name => CATS[name] || 'industrial';
-window.MARINE_GEN = { DEF, ROWS, PRESETS, BAGS, EXTRA, MAT, KINDS, build, plan, applyFinish, makeFinish, randomMarine, catOf, slipOf, slipY, DECK_LIFT, RAMP_ROWS, RAMP_DEF };
+window.MARINE_GEN = { DEF, ROWS, PRESETS, BAGS, EXTRA, MAT, KINDS, build, plan, applyFinish, makeFinish, randomMarine, catOf, slipOf, slipY, DECK_LIFT, RAMP_ROWS, RAMP_DEF, RAMP_LOOK };
 // THE CATALOGUE (PREMISES-CONTRACT section 2). ground.need is 'none': everything
 // here stands in the water on its own piles or floats on it, and cutting a shelf
 // under a pier would flatten the seabed into a table.
