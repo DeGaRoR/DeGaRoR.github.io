@@ -1674,6 +1674,9 @@ function engPlace(ctx, prev) {
   })();
   const propInfo = P.propOn ? CW.propGeometry() : null;
   const ex = Math.max(0, P.explodeD || 0) * FS;
+  // WING-BARE: a nacelle on the wing itself (not a pod housing the engine, not a pylon) - drawn without the bench mount
+  const wingBare = u => !!(u && u.kind === 'nacelle' && u.face && !u.face.over && !u.face.podSized);
+  let MBare = null;
   units.forEach((u, k) => {
     const f = u.face, sfx = k ? '#' + k : '';
     const ug = new THREE.Group();
@@ -1688,7 +1691,17 @@ function engPlace(ctx, prev) {
     // a unit whose face is synthetic when the first unit's is not draws
     // its own mount plate, sized to its face
     let MU = M;
-    if (!!f.synthetic !== !!face.synthetic || !!f.podSized !== !!face.podSized) {
+    if (wingBare(u)) {
+      // WING-BARE (the user 1 Dec, the Lazair: "2 plates meaning nothing, and struts meaning nothing either" - "park the
+      // mount. Just remove the visuals for now"): an engine bolted on the wing itself draws NO bench mount - no plate, no
+      // mount tubes, no braces, and so nothing on the plate's plane (battery, ECU, services: G32's fwPlane). DRAWING
+      // ONLY: the flown frame hangs it on the spars as before (61_gen_frame's wing branch: the spar fans and the foot)
+      // and the billed mass is the rows', not the mesh's. A pod that houses the engine (its plate is the nacelle's
+      // firewall, PROPER-COWLS), an over-wing pylon and a stub pylon off the body keep theirs; nose engines untouched.
+      // The spar anchor itself is PARKED (flydiy-notes/PARKED-WING-SPAR-ANCHOR-2026-12-01.md)
+      if (!MBare) { try { MBare = EM.engMeshBuild(Object.assign({}, spec, { fwOn: 0, mount: 0, mountX: 0, fwShape: undefined })); } catch (e) { MBare = M; } }
+      MU = MBare;
+    } else if (!!f.synthetic !== !!face.synthetic || !!f.podSized !== !!face.podSized) {
       try { MU = EM.engMeshBuild(Object.assign({}, spec, { fwOn: f.synthetic ? 1 : 0, fwShape: podOutline(f, P) || undefined,
         fwW: Math.max(0.2, Math.min(2.2, 2 * f.halfW)), fwH: Math.max(0.2, Math.min(2.2, 2 * f.halfH)) })); }
       catch (e) { MU = M; }
