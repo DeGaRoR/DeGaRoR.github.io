@@ -6,7 +6,8 @@
 // ring's split (the big rocks drawn twice). The held callbacks' runner only warned ('world: after the build'), so no gate saw it for
 // two weeks. In the page in node (tools/_page_node.js, gamer), after the boot and the roll-out:
 //   1 NOTHING HELD THREW: WORLD.afterBuildErrs() is empty, and no 'world: after the build' / 'cover ring:' line was logged
-//   2 THE COVER BLOCK RAN TO ITS END: the stand cards made (TREE_FILL.stands()), the cliffs made (WORLD.ground.cliffs()) on the island
+//   2 THE COVER BLOCK RAN TO ITS END: the cliffs' api made (WORLD.ground.cliffs()) on the island, the block's last maker; and the STAND
+//     CARDS NOT made (WS-152-2, the user 1 Dec after the bench: "a steep cost, I don't think it's worth it": off unless ?stands=1)
 //   3 THE MENU REACHED THE RING: GFX.reapply ran once the cover ring was made (G1460)
 //   4 NO ROCK DRAWN TWICE: with the rocks' own ring on, the cover ring keeps only the rocks under its split (rockSplit the same, > 0)
 // Prints the rings' instances by value (the cover ring, the rocks' ring, the stand cards) at the start. Exit 1 on a FAIL.
@@ -37,11 +38,12 @@ const ok = (c, label, detail) => { if (!c) fails++; console.log((c ? 'ok   ' : '
     '1 nothing held till after the build threw (WORLD.afterBuildErrs() empty, no \'world: after the build\' / \'cover ring:\' line)',
     (errs ? errs.length + ' recorded' + (errs.length ? ': ' + errs.join(' | ') : '') : 'no WORLD.afterBuildErrs') + (logged.length ? '; logged: ' + logged.slice(0, 3).join(' | ') : ''));
   // 2
-  const stands = TF && TF.stands ? TF.stands() : null, standsDue = typeof W.STAND_CARDS !== 'undefined';
+  // (WS-152-2, the user 1 Dec after the bench: the stand cards "a steep cost, I don't think it's worth it" - off unless ?stands=1)
+  const stands = TF && TF.stands ? TF.stands() : null;
   const cliffs = WF && WF.ground && WF.ground.cliffs ? WF.ground.cliffs() : null, cliffsDue = typeof W.CLIFFS !== 'undefined' && !!(Wd && Wd.island);
-  ok((!standsDue || !!stands) && (!cliffsDue || !!cliffs) && (standsDue || cliffsDue),
-    '2 the cover ring\'s boot block ran to its end: the stand cards made, the cliffs made',
-    'stand cards ' + (standsDue ? (stands ? 'made' : 'MISSING') : 'not in this page') + ', cliffs ' + (cliffsDue ? (cliffs ? 'made' : 'MISSING') : 'not due'));
+  ok(!stands && cliffsDue && !!cliffs,
+    '2 the cover ring\'s boot block ran to its end (the cliffs\' api made) and the stand cards stay off by default (?stands=1 only)',
+    'stand cards ' + (stands ? 'MADE (they should be off)' : 'off') + ', cliffs ' + (cliffsDue ? (cliffs ? 'made' : 'MISSING') : 'not due (no CLIFFS / island)'));
   // 3
   ok(reAfterRing > 0, '3 the graphics menu reached the ring: GFX.reapply ran once the cover ring was made (G1460)', reAfterRing + ' call(s) after the ring');
   // 4

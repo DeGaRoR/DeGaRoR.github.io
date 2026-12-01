@@ -6752,7 +6752,10 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           rockSync();
           fillPoolAt = poolAt;
           // THE STAND CARDS (2026-09-22): the far forest beyond the ring, one card per 32 m of treed ground
-          if (typeof STAND_CARDS !== 'undefined' && !/[?&]stands=0/.test(location.search))
+          // WS-152-2 (the user 1 Dec, the bench: "That sounds like a steep cost, I don't think it's worth it"): OFF unless ?stands=1, as the
+          // world has drawn since 17 Nov (the lost rockSync threw before this line). On, they cost per frame +81 draws, +320k tris, flying
+          // GPU +6.5-8.5 ms at 5K; at boot +2070 draws, +167 MB canvas reads (FRAMECOST; flyDiy/HANDOVER.md WS-152)
+          if (typeof STAND_CARDS !== 'undefined' && /[?&]stands=1(?:&|$)/.test(location.search))
             standCards = STAND_CARDS.make(THREE, { scene, world, ISLC, BIO, FILL, treeBuild, chunkBounds, bakeImpostorAtlas, impostorMat, tintUniformsOf,
                                                     ttypeAt, codeAt, forestHere, openHere, edgeD, vnoise, hsh, U_NOTHIN, treesSettled, rdy: RDY && RDY.U, rdyMin: RDY && RDY.minIn, polyMix, polyGround, POLY_CAN, sheetMean, composeCardAtlas });   // composeCardAtlas: G3184, the card from its species' sheets   // sheetMean: G3180, the card matched to its species' sheets   // rdy: G2930, the cards stand in for an unbuilt fill
           // THE ROCK MAP (rock_map.js): the rocks' far tier, on the island's ground programs (gU.uRockMap)
