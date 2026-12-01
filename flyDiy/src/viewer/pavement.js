@@ -212,6 +212,15 @@ const PAVEMENT = (() => {
   // record's. 0 = the strip's own recoloured surface, as before
   LOOK_KEYS.push('snMatch', 'snPackA', 'snEdge', 'snDrift', 'snDriftW');
   Object.assign(RECIPE, { snMatch: 1, snPackA: 0.45, snEdge: 3, snDrift: 1, snDriftW: 2.5 });
+  // THE SOFT CLASSES' OWN LIFT (SOFT-LIFT; the user 1 Dec ~23:35: "Gravel was great as it was, as well as grass, but dirt and sand
+  // needed a colour lift ... The gravel looks wrong now, for example the Old Community Runway"). The soft surface type's sfBright is
+  // one number for gravel, dirt, sand and mud; the user's scenery 30 export moved it 0.34 -> 0.76 for the dirt and the sand, and the
+  // gravel went with it. Each soft class now carries a FACTOR on it (sfGravelK, sfDirtK, sfSandK, sfMudK; 1 = the soft type's own,
+  // as before - every record without them draws byte for byte as it did): the surface's brightness is sfBright x the class's.
+  // Saved with the premises (rec.pavement), live in the world look's RUNWAY section, the editor's PAVEMENT section (the 'sf' rows)
+  const SOFT_K = { gravel: 'sfGravelK', dirt: 'sfDirtK', sand: 'sfSandK', mud: 'sfMudK' };
+  LOOK_KEYS.push('sfGravelK', 'sfDirtK', 'sfSandK', 'sfMudK');
+  Object.assign(RECIPE, { sfGravelK: 1, sfDirtK: 1, sfSandK: 1, sfMudK: 1 });
   // what WEAR scales, per surface type: the paved class's ageing, the soft ground's traffic
   const LOOK_WEAR = { pv: ['crackK', 'damageK', 'patchK', 'mossK', 'stainK', 'rubberK'], sf: ['wheelBand', 'coarseK', 'rutDepth', 'treadK'], gr: ['wheelBand', 'coarseK', 'rutDepth', 'treadK'],
     sn: ['wheelBand', 'coarseK', 'rutDepth', 'treadK'] };
@@ -255,6 +264,8 @@ const PAVEMENT = (() => {
       ...(g === 'gr' ? [['grMatch', 'a grass strip shows the ground under it (1) / its own lawn (0)', 0, 1, 0.05], ['grMowA', 'the mown tint over it (lighter, yellower)', 0, 0.5, 0.01]] : []),
       ...(g === 'sf' ? [['sfMound', 'bumpy strip: a hazard mound drier (0 = none)', 0, 1, 0.02], ['sfCrownLift', 'bumpy strip: crowns lighter by', 0, 0.3, 0.01],
         ['sfGrassK', 'bumpy strip: grass on the middle ridge', 0, 1, 0.02], ['sfPudMirror', 'puddles: full mirror at depth (m)', 0.002, 0.1, 0.001],
+        ['sfGravelK', 'gravel: brightness x (on the surface brightness)', 0.2, 3, 0.01], ['sfDirtK', 'dirt: brightness x (on the surface brightness)', 0.2, 3, 0.01],
+        ['sfSandK', 'sand: brightness x (on the surface brightness)', 0.2, 3, 0.01], ['sfMudK', 'mud: brightness x (on the surface brightness)', 0.2, 3, 0.01],
         ['sfMudMarks', 'mud: tyre marks (denser, deeper, wet; 0 = as dry)', 0, 2, 0.05], ['sfMudBump', 'mud: the relief drawn sharper (0 = as dry)', 0, 2, 0.05]] : []),
       ...(g === 'gr' ? [['grTrackW', 'grass strip trail: tundra past the lanes (m)', 0, 10, 0.1], ['grTrackFade', 'grass strip trail: fade into the ground over (m)', 0.1, 10, 0.1]] : []),
       ...(g === 'sn' ? [['snMatch', "a snow strip is the ground's own snow, groomed (1) / its own surface (0)", 0, 1, 0.05], ['snPackA', 'the groomed wash over the running surface (alpha)', 0, 1, 0.01],
@@ -2166,7 +2177,8 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     const qa = k => (LIVE && LIVE[k] !== undefined ? +LIVE[k] : (r[k] !== undefined ? +r[k] : RECIPE[k]));   // (DIRT-STRIP look 3's keys)
     // (WS-141: no painted grass on a snow strip's ridge)
     const dirt = [Math.max(0, qa('sfMound')), Math.max(0, qa('sfCrownLift')), g === 'sn' ? 0 : Math.max(0, qa('sfGrassK')), Math.max(0.002, qa('sfPudMirror'))], trail = [Math.max(0, qa('grTrackW')), Math.max(0.1, qa('grTrackFade'))];
-    return { g, surf: mul(q('Bright'), q('Hue'), q('Tint')), side: mul(q('SideBright'), q('SideHue'), q('SideTint')), wear: Math.max(0, q('Wear')), sat: isFinite(q('Sat')) ? Math.max(0, q('Sat')) : 1,
+    const clsK = g === 'sf' && SOFT_K[cls] ? Math.max(0, qa(SOFT_K[cls])) : 1;   // (SOFT-LIFT: the soft class's own factor on the type's brightness)
+    return { g, surf: mul(q('Bright') * clsK, q('Hue'), q('Tint')), side: mul(q('SideBright'), q('SideHue'), q('SideTint')), wear: Math.max(0, q('Wear')), sat: isFinite(q('Sat')) ? Math.max(0, q('Sat')) : 1,
       match: (g === 'gr' || g === 'sn') ? Math.max(0, Math.min(1, q('Match'))) : 0, mowA: g === 'gr' ? Math.max(0, Math.min(1, q('MowA'))) : 0,   // G2570 (WS-141: snow's too)
       snow: g === 'sn' ? [Math.max(0, Math.min(1, q('PackA'))), Math.max(0.5, q('Edge')), Math.max(0, q('Drift')), Math.max(0, q('DriftW'))] : [0, 0, 0, 0],   // WS-141
       dirt, trail, mudK: [Math.max(0, qa('sfMudMarks')), Math.max(0, qa('sfMudBump'))],   // (MUD, L40f)
