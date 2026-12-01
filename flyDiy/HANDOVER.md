@@ -320588,3 +320588,36 @@ The user (1 Dec ~01:15): "there are still no option for removing the fences arou
 - Master red count: L40S 67 of 384 (MASTER-RED-LEDGER.md in flydiy-notes, started 1 Dec). Next: green-6 (claude/ready/green-6, 20 fixed) in L40U.
 - FRAMECOST by value (PERF-LEAD GO 1 Dec; censuses in flydiy-notes/evidence/fc-bisect-1201, the log L40T_framecost_144c60dfc.log): draws.main cub 1425/1546 -> 1295/1416, cessna 1461/1580 -> 1326/1445 (WS-126 -239, scenery 24/30 +108); cb.onBeforeRender 241 -> 2; texSubImage2D and uniform bytes down. UP and tied by a census of master + scenery-ship-30 alone: the town step's grHeight 339 -> 134 k and 238 draws, tris +1.6 M, the world build's terrainH / grHeight / +57 MB buffers (the user's content), and updateMatrixWorld +20 % a frame = WS-154 NAMED (freeze the new sites' static objects; the scenery clean-up ready). NOT scenery, to tie: stand uniform4fv +138, uniform2f +14, rollout:click links 3 -> 7 - likely perf-lead-20 (PERF-LEAD).
 - Train fixes (9c6da1a88, 144c60dfc): UISMOKE stub, the weather-surface validator, SOFTGROUND / SNAPSHOTS / POD / STOL re-pins with reasons. Re-run on the final tree: UISMOKE x3, SOFTGROUND, SNAPSHOTS, GARAGEBUGS(-PAGE), SCENERYED, MEDIA, BUILT, COMMITHYGIENE PASS; STOL / POD / CONTRACTS (4, was 6) / CONTACT / PREMISES (the user's a44 overlap + High Lake float) = master's own or named.
+
+## WS-152 - THE COVER RING'S BOOT BLOCK RUNS TO ITS END AGAIN (1 Dec 2026; MOUNTAIN-VEG; claude/ready/ws152-rocksync-1 off master 0fde9d243)
+Found by WS-139 (the rock map was never made in the node page). Train L40F's merge of grass-cards-2b (c6fd6134d, 17 Nov) dropped
+render_world.js's `const rockSync = () => {...}` and kept its call. Since then the cover ring's boot block (a callback held till after
+the sliced build) threw 'rockSync is not defined' and skipped what follows the call, on every machine: fillPoolAt, THE STAND CARDS (the
+far forest past 4 km), the rock map, the cliffs' api, the rock ring (?rocks=1 only), GFX.reapply (G1460: the menu's cover row reaching
+the ring). The cover ring also never took the rocks' ring's split, so the big rocks (>= 0.6 m) were drawn by both rings. The held
+callbacks' runner only warned ('world: after the build'), so no gate saw it for two weeks.
+- Fix: the line restored as f55881a81 wrote it. The runner records what a held callback throws (BUILT.errs, WORLD.afterBuildErrs()).
+- GATE COVERBOOT (tools/_coverboot_check.js, core, node page, gamer): 1 nothing held threw; 2 the stand cards and the cliffs' api made;
+  3 GFX.reapply ran once the ring was made; 4 the cover ring's rockSplit = the rocks' ring's (0.6 m). Master 0fde9d243: FAIL on all four.
+- THE COST, by value (FRAMECOST censuses, master vs restore vs restore with ?stands=0; evidence D:/Dev/flydiy-notes/evidence/ws152):
+  - the stand cards carry ALL of it. Per frame (Cub / Cessna): main draws +81 / +82 (stand 1425 -> 1506, taxi 1546 -> 1628: +5.5 %),
+    taxi tris +320k (+1.6 %), uniform bytes +2 %, matrix uploads +6 %; no new program. Memory after the roll-out: heap +23 MB, buffers
+    +23 MB. Boot (garage:settle, their bake): draws 6167 -> 8236, canvas reads 346 -> 513 MB (getImageData 337 -> 496), grHeight
+    9.1 M -> 28.3 M calls, terrainH 8.2 M -> 10.2 M. 239 593 card instances at the start.
+  - with ?stands=0 the restore equals master on every per-frame count except tris at the stand: -231k (the rocks' split: no big rock
+    drawn twice; the cover ring 36 655 -> 36 390 instances at the start).
+  - the cliffs: OFF by default since their trial (cliffs.js, ?cliffs=1) - the restore only makes their api: 0 cost.
+  - GFX.reapply: 0 per frame (one call at boot).
+  - the stand cards' levers, if they must cost less (none touched here - the user's rule: never drop a feature): their dials in
+    stand_cards.js S (near 4000 m, far 30 km, spacing 32 m, block 4: cards merged per draw), the F8 rail, ?stands=0 for an A/B.
+- FRAMECOST stays at master's 45 reds (no new red row name; the deltas above are on rows master already has red). TREES is red on master
+  with the same line (reach: grass_plates), not this change. COVER, PROGRAMS, LIGHT, RWYTREES, COVERBOOT green.
+- Owed: the headed bench on the box (A0's slot: Cessna T-RUEX on SUZANNE, master vs restore, then restore + WS-139).
+- THE BENCH (1 Dec 15:46, headed 5120x1440, RTX 3080, Cessna T-RUEX B12, cold, evidence D:/Dev/flydiy-notes/evidence/bench1201): master
+  1106fe6c4 boot 47.0 s, world 85.1-85.7 s; + WS-152 + WS-139: boot 48.1 s, world 87.3 s, garage frames equal, the first seconds of
+  flight GPU 42-44 -> 50.7 ms (calls 1890 -> 2006, tris +0.3 M) at the same 50 ms frame. The user (1 Dec ~16:50): "That sounds like a
+  steep cost, I don't think it's worth it."
+- WS-152-2 (claude/ready/ws152-rocksync-2 on master 1106fe6c4): THE STAND CARDS STAY OFF unless ?stands=1 - as the world has drawn
+  since 17 Nov - and one switch away. The rest of the restored block stays (fillPoolAt, the rock map's line, the cliffs' api,
+  GFX.reapply, the rocks' split). GATE COVERBOOT 2 checks the cards stay off. With the cards off, FRAMECOST per frame = master's
+  except -231k tris at the stand (no big rock drawn twice).
