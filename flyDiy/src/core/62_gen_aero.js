@@ -978,7 +978,7 @@ function genFusCdA(S, fr, o) {
   let junct = 0;
   for (const w of (S.wings || [])) {
     const k = w.position === 'low' && !strut ? D.junct.lowBare : strut ? D.junct.strutHigh : 1;
-    junct += 2 * D.junct.wing * k;
+    junct += 2 * D.junct.wing * k * genFilletLeft(S, w);   // (WING-FILLET: 60_gen_spec GEN_FILLET; x 1 with none)
   }
   junct += 3 * D.junct.tail;
   const nEng = Math.max(1, (S.engines && S.engines.length) || 1);
@@ -2170,6 +2170,23 @@ function genParams(S, fr, strips) {
     // this must already be right.
     nEngines: S.engines.length,
     engTilt: S.engines.map(e => (+e.tilt || 0) * Math.PI / 180),   // G477: downthrust +, per engine
+    // WS-027 / WS-065 (the user's Lazair: "the thrust direction, not updated and pointing downwards"): THE SHAFT'S AXIS
+    // ON A ROD. The solver turns each engine's force from the body line (the nose ring to the tail post: xAft), which
+    // is the design's x on a fuselage, but a rod boom climbs (cage rodIncl): the Lazair's line stands 10.8 deg tail-up
+    // in the design frame, so its thrust (and a pusher's wash on the tail) pushed 10.8 deg DOWN of the drawn shaft
+    // (its -7.5 deg up-tilt flew as 3.3 deg down). On a rod the shaft (design x turned by the tilt) is written on the
+    // body's own axes: [A, B] per engine, the force -(A xAft + B yUp). Absent on every other build (the old line)
+    ...(S.fuse && S.fuse.boom === 'rod' && fr.refs && fr.refs.noseFrame && fr.refs.tailMid && fr.refs.upLo && fr.refs.upHi ? { thrAxis: (() => {
+      const N = fr.nodes, avg = ids => [0, 1].map(k => ids.reduce((s, i) => s + N[i].p[k], 0) / ids.length);
+      const n0 = avg(fr.refs.noseFrame), t0 = avg(fr.refs.tailMid), lo = avg(fr.refs.upLo), hi = avg(fr.refs.upHi);
+      let ax = t0[0] - n0[0], ay = t0[1] - n0[1], bx = hi[0] - lo[0], by = hi[1] - lo[1];
+      const la = Math.hypot(ax, ay) || 1, lb = Math.hypot(bx, by) || 1; ax /= la; ay /= la; bx /= lb; by /= lb;
+      const det = ax * by - ay * bx || 1;
+      // design X = al a + be b, design Y = ga a + de b; the shaft (downthrust +) = cos(t) X + sin(t) Y
+      const al = by / det, be = -ay / det, ga = -bx / det, de = ax / det;
+      return S.engines.map(e => { const t = (+e.tilt || 0) * Math.PI / 180, c = Math.cos(t), s = Math.sin(t);
+        return [c * al + s * ga, c * be + s * de]; });
+    })() } : {}),
     // G194: per engine, the hand and the side (the viewer spins each prop by
     // its own lever and sense; the solver reads only the count)
     engines: (S.engAt || []).map(e => ({ sense: e.sense || 1, side: e.side || 0 })),

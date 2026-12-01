@@ -238,9 +238,6 @@ function genDesignAids(def, bal, opts) {
     out.thrust = at.map((e0, i) => {
       const off = PO && PO[i] ? PO[i] : null;
       const e = off ? Object.assign({}, e0, { x: e0.x + off[0], y: e0.y + off[1] }) : e0;
-      const dy = e.y - cg[1];
-      // thrust forward (-x): about the CG the moment's nose-up part is -dy * T (a line above the CG pitches nose-down)
-      const Mup = -dy * T;
       // PROP-CHECK: the disc's axis is the drawn shaft's (the engine's tilt) when the editor measured it; the body axis else.
       // A pusher's shaft points aft in the model, its thrust forward all the same: the axis is taken pointing forward
       // (LAZAIR-TWIN: the editor's record is [dx, dy, ax, ay, R, fit, why]; without a measured shaft, the drawn tilt's axis)
@@ -248,7 +245,30 @@ function genDesignAids(def, bal, opts) {
       const ax = off && off[2] != null && off[3] != null ? (() => { const h = Math.hypot(off[2], off[3]) || 1, s = off[2] > 0 ? -1 : 1;
         return [s * off[2] / h, s * off[3] / h, 0]; })() : tl ? [-CORE_MATH.cos(tl), -CORE_MATH.sin(tl), 0] : [-1, 0, 0];
       const z = (e0.side < 0 ? -1 : 1) * (e.z || 0), Ri = off && off[4] > 0 ? off[4] : R;
-      return { at: [e.x, e.y, z], dir: ax, T, R: Ri, mount: e.mount || 'nose',
+      // WS-065 (LAZAIR-THRUST): THE ARROW IS THE FLOWN LINE. The solver turns each engine's force on its own body axes - the
+      // body line (the nose ring to the tail post) and the up axis: on a rod by params.thrAxis (the drawn shaft written on
+      // them, 62_gen_aero), on every other build by the tilt alone (G477: cos t xAft + sin t yUp) - and that line is not
+      // the design x (the tail post stands 3-6 deg above the nose ring on most families: the Cub 3.4, the C172 4.1). The
+      // force's own direction is carried back to the design frame here: the arrow, the line and the moment are what
+      // flies. The disc's plane stays the drawn shaft's (ax)
+      const tlP = def.params && def.params.engTilt ? (def.params.engTilt[i] || 0) : 0;
+      const TXA = def.params && def.params.thrAxis && def.params.thrAxis[i] ? def.params.thrAxis[i] : [CORE_MATH.cos(tlP), CORE_MATH.sin(tlP)];
+      const fdir = def.refs && def.refs.noseFrame && def.refs.tailMid && def.refs.upLo && def.refs.upHi ? (() => {
+        const N = def.nodes, avg = ids => [0, 1].map(k => ids.reduce((s, q) => s + N[q].p[k], 0) / ids.length);
+        const n0 = avg(def.refs.noseFrame), t0 = avg(def.refs.tailMid), lo = avg(def.refs.upLo), hi = avg(def.refs.upHi);
+        const la = Math.hypot(t0[0] - n0[0], t0[1] - n0[1]) || 1, lb = Math.hypot(hi[0] - lo[0], hi[1] - lo[1]) || 1;
+        const dx = -(TXA[0] * (t0[0] - n0[0]) / la + TXA[1] * (hi[0] - lo[0]) / lb), dy0 = -(TXA[0] * (t0[1] - n0[1]) / la + TXA[1] * (hi[1] - lo[1]) / lb);
+        const h = Math.hypot(dx, dy0) || 1;
+        return [dx / h, dy0 / h, 0]; })() : ax;
+      // WS-027 (the user: "changing engine tilt does not appear to change thrust direction ... the thrust arrow is in the
+      // wrong direction for pushers too"): THE LINE OF ACTION IS THE TILTED ONE. `dy` is the line's offset from the CG
+      // measured square to the line (the moment arm: r x dir, + above), and the nose-up moment is -dy * T - the same
+      // two numbers as before on an untilted line (dir -x: the arm is the engine's height over the CG), a downthrust
+      // pusher's line now passing nearer the CG as the physics already flew it (30_solver, G477: the force turned by tilt)
+      const rx = e.x - cg[0], ry = e.y - cg[1];
+      const dy = rx * fdir[1] - ry * fdir[0];
+      const Mup = -dy * T;
+      return { at: [e.x, e.y, z], dir: ax, ...(fdir !== ax ? { force: fdir } : {}), T, R: Ri, mount: e.mount || 'nose',
                side: e0.side || 0, dy, Mup, drawn: !!off, elev: Mde ? Math.abs(Mup) / Mde : null,
                ...(off && off[5] === 0 ? { skinHit: off[6] || 'the drawn skin' } : {}) };
     });
@@ -510,6 +530,24 @@ function genDesignAids(def, bal, opts) {
   // ---- ENGINE COOLING (ENGINE-COOLING, 12 Nov; the user via A0: "the cooling requirements will need to be part of the
   // CERTIFICATE ... if something fails for it, it should be CLEAR") -----------------------------------------------------
   for (const r of genCoolRows(def)) row(r);
+  // ---- THE SIMULATION CAN STEP IT (WS-092, the user 29 Nov: "our certification misses something here") ------------
+  // A member whose spring or damper is not a number makes the substep count not a number, and the flight then runs no
+  // substeps at all: frozen, no thrust, no fault, every flown test waiting for a settle that never comes (the Chinook
+  // STOL's strokeless tail oleo). The design check says so first, by member.
+  {
+    const sub = (def.params || {}).substeps, bad = [];
+    for (const b of def.beams || []) if (!isFinite(b.k) || !isFinite(b.c) || !(b.k >= 0)) bad.push(b);
+    for (const n of def.nodes || []) if (!isFinite(n.m) || !(n.m >= 0)) bad.push({ node: n });
+    const okSub = isFinite(sub) && sub > 0;
+    const nm = b => b.node ? 'node ' + (b.node.tag || '?') : ((def.nodes[b.a] || {}).tag || b.a) + '-' + ((def.nodes[b.b] || {}).tag || b.b);
+    row({ id: 'aid.sim', group: 'structure', tier: 'safe', label: 'The simulation can step this build',
+          value: okSub ? sub : String(sub), unit: 'substeps', level: okSub && !bad.length ? 'pass' : 'fail',
+          limit: 'every member\'s spring and damper a number, the substep count a whole number above 0',
+          why: okSub && !bad.length ? sub + ' substeps per frame' :
+               (bad.length ? bad.length + ' member(s) not a number: ' + bad.slice(0, 4).map(nm).join(', ') + (bad.length > 4 ? ', ...' : '') : '') +
+               (okSub ? '' : (bad.length ? '; ' : '') + 'the substep count is ' + sub + ': the flight would stand still'),
+          fix: okSub && !bad.length ? '' : 'a bug in the build, not the design: report it with the card' });
+  }
   return out;
 }
 // the drawn loading's CG by the same ledger arithmetic (the corners' reference)

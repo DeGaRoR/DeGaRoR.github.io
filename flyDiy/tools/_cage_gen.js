@@ -1369,6 +1369,7 @@ function cageHullTable(L, FS) {
 function cageHullFit(P, cgZ, cgY, opt) {
   const o = opt || {};
   const aftDeg = o.aftDeg != null ? o.aftDeg : (+P.hullAftDeg > 0 ? +P.hullAftDeg : 7), rule = o.ruleDeg != null ? o.ruleDeg : 12;
+  P = cageFollowRows(P);                            // WS-011: a following boom bottom is raised from where it is drawn
   const PH = Object.assign({}, P, { hullOn: 1 });
   const S = cageSpec(PH), R = cageResolve(S), H = cageHullSpec(PH);
   const rs = R.rings.filter(r => r.lv.keel).slice().sort((a, b) => cageKeelZ(a) - cageKeelZ(b));
@@ -7455,6 +7456,43 @@ function cageInterior(m, S) {
             w: fb(md && jn(md.wM), cl && -cl.waist.x, cl && cl.waist.y),
             b: fb(md && jn(md.M), cl && -cl.floor.x, cl && cl.floor.y) };
       const NS = { 1: sideN(1), '-1': sideN(-1) };
+      // WS-103 (EDITOR-WINS 6, the user 29 Nov: "the ability to edit the top/bottom heights of the taper section on the
+      // cabin side ... when it's a rod boom and the taper becomes this supporting structure. We can see on the Chinook,
+      // that the top height of this section comes under the engine"): the truss's CABIN-SIDE top and bottom heights
+      // (S.taper.rootTop / rootBot, cage units; absent = the bulkhead's own ceiling / floor corners, every build as it
+      // was). A set height slides that side's node ALONG THE BULKHEAD WALL (its x read off the aft ring's section at
+      // that height, the node's own inset kept), between the waist node and the corner; a cross tube joins the two
+      // nodes on the bulkhead so tube meets tube. The top tubes and the TAPER-SHELL cover are built on the same nodes
+      // and follow. The derived heights are published (m.taperRoot) for the rows' follow tick.
+      {
+        const yAvg = q => { const a = NS[1][q], b = NS['-1'][q]; return a && b ? (a[1] + b[1]) / 2 : a ? a[1] : b ? b[1] : null; };
+        m.taperRoot = { topY: yAvg('t'), botY: yAvg('b') };
+        const rT = S.taper.rootTop, rB = S.taper.rootBot;
+        if ((rT != null || rB != null) && cl) {
+          const prof = ['roof', 'ceil', 'band', 'waist', 'floor', 'keel'].map(k => cl[k]).filter(Boolean)
+            .map(p => [Math.abs(p.x), p.y]).sort((a, b) => b[1] - a[1]);
+          const wallX = y => {
+            if (y >= prof[0][1]) return prof[0][0];
+            for (let i = 0; i + 1 < prof.length; i++) {
+              const a = prof[i], b = prof[i + 1];
+              if (y <= a[1] && y >= b[1]) return a[1] - b[1] > 1e-9 ? b[0] + (a[0] - b[0]) * (y - b[1]) / (a[1] - b[1]) : a[0];
+            }
+            return prof[prof.length - 1][0];
+          };
+          const slide = (n, y, sx) => [sx * Math.max(0.01, wallX(y) - (wallX(n[1]) - Math.abs(n[0]))), y, n[2]];
+          const moved = { t: false, b: false };
+          for (const sx of [1, -1]) {
+            const N = NS[sx], yw = N.w ? N.w[1] : cl.waist.y;
+            const yT = rT != null && N.t ? Math.max(yw + 0.03, Math.min(N.t[1], rT)) : null;
+            const yB = rB != null && N.b ? Math.min(yw - 0.03, Math.max(N.b[1], rB)) : null;
+            if (yT != null && N.t[1] - yT > 1e-3) { N.t = slide(N.t, yT, sx); moved.t = true; }
+            if (yB != null && yB - N.b[1] > 1e-3) { N.b = slide(N.b, yB, sx); moved.b = true; }
+          }
+          // (a height at or past its corner moves nothing and adds nothing)
+          if (moved.t && NS[1].t && NS['-1'].t) mem(NS[1].t, NS['-1'].t, 0.030);
+          if (moved.b && NS[1].b && NS['-1'].b) mem(NS[1].b, NS['-1'].b, 0.030);
+        }
+      }
       for (const sx of [1, -1]) {
         const N = NS[sx];
         if (N.t) mem(N.t, cp(0.785, sx), 0.042);
@@ -9781,6 +9819,7 @@ function cageFromSpec(spec) {
     for (const k in c) {
       if (k in CAGE_VIEW_KEYS) continue;          // an older file may carry one
       if (c[k] !== undefined && c[k] !== null) P[k] = c[k];
+      else if (c[k] === null && CAGE_FOLLOW_NULL.has(k)) P[k] = null;   // WS-011: a follow row whose default is a number
     }
   // G180 MIGRATIONS, at the one door a saved cage comes through. (1) The
   // TANDEM layout is retired: every bay seats the cockpit's row now, so a
@@ -9905,6 +9944,7 @@ const CAGE_HULL_ROWS = ['hullBeta', 'hullBetaBow', 'hullBetaA', 'hullStepZ', 'hu
 const CAGE_DEFAULT_ABSENT = { rodOn: 1, spinOn: 1,   // (CAR-1: the rod's tube and the spinner's cone, drawn - absent at 1, as every build before them)
   canClear: 0, certCat: 0, dashHood: 0, wgBrake: 0, wgBrakeAt: 0.30, wgBrakeLen: 0.16, wgBrakeH: 0.20, towHook: 0, instPod: 0, s1Ul: 0, finRudBelow: 0, ctlRuns: 0, rodMat: 0, rodWallMm: 1.2, pilSnap: 1, doorStop: 75, wgStrutPil: 0, wgTipBow: 0, wgTipDroop: 0, wgTipFull: 1,
   wgTipSkid: 0, wgTipSkidH: 0.10,   // (TIP-SKID: the wingtip skid, off; its depth)
+  wgFillet: 0,   // (WING-FILLET: the wing root's fillet radius, none - every build before it)
   vtWheels: 0, vtD: 0.20, vtWide: 0, vtFork: 0.03, vtCastor: 0, vtBar: 0, vtBarAt: 0.5,   // (LAZAIR: the V hung down's tip wheels, off; their size, tyre, fork, castoring)
   wgBrake: 0, wgBrakeAt: 0.30, wgBrakeLen: 0.16, wgBrakeH: 0.20,   // (AIRBRAKES: none; a Standard Class's box when on)
   s2Nose: 0,                         // (MONOWHEEL: the third unit's leaf spring at the tail, as ever)
@@ -10065,8 +10105,28 @@ function cageQuadWindow(P, pre, i) {
   return Object.assign({ shape: 'quad', z: cz, y: cy, q, w: z1 - z0, h: y1 - y0, corners: abs }, refused ? { refused } : {});
 }
 
+// WS-011 (the user's register, 27 Nov: "unlike the other boom properties, bottom height has no inheritance toggle and is
+// always explicitly set ... the boom does not match the reference/cabin"): the boom frame's bottom height FOLLOWS the
+// reference section's keel (keelY) while its row is null - the frames' follow tick, as the boom's waist and widths have.
+// A number is its own height, as every build before (none carries a null: the row is absent from no defaults table).
+// the rows whose default is a NUMBER yet follow while null: a saved null is kept on load (cageFromSpec), where a null of
+// any other row reads as its default
+// WS-011 (EDITOR-WINS 5, the user 29 Nov: "it should have enough defaults that a new plane comes with sections
+// fitting"): the boom frame's TOP height follows the cabin's roof as its bottom follows the keel (null = following)
+const CAGE_FOLLOW_OWN = { aftKeelY: 'keelY', aftRoofY: 'roofY' };
+const CAGE_FOLLOW_NULL = new Set(Object.keys(CAGE_FOLLOW_OWN));
+function cageFollowRows(P) {
+  if (!P) return P;
+  let out = null;
+  for (const k in CAGE_FOLLOW_OWN) {
+    if (!(k in P) || (P[k] != null && isFinite(+P[k]))) continue;
+    (out = out || Object.assign({}, P))[k] = +P[CAGE_FOLLOW_OWN[k]];
+  }
+  return out || P;
+}
 function cageSpec(P) {
   if (cageHasLegacy(P)) P = cageLiftLegacy(P);     // T2.1: a retired row still reads
+  P = cageFollowRows(P);                            // WS-011: a following boom bottom reads the reference keel
   const T = CAGE_DEFAULT, S = JSON.parse(JSON.stringify(T));
   const fr = (v, a, b) => (v - a) / (b - a);          // fraction of v in [a,b]
   const ap = (f, a, b) => a + f * (b - a);
@@ -10297,7 +10357,10 @@ function cageSpec(P) {
   S.taper = P.taperOn
     ? { len: Math.max(0.08, P.taperLen || 0.6),
         w: 1,                                        // T2.1: the boom frame's width rows replace taperW
-        panels: P.taperPanels ? 1 : 0 }
+        panels: P.taperPanels ? 1 : 0,
+        // WS-103: the rod truss's cabin-side heights (absent: the bulkhead's corners, cageInterior's truss)
+        ...(P.taperRootTopY != null && isFinite(+P.taperRootTopY) ? { rootTop: +P.taperRootTopY } : {}),
+        ...(P.taperRootBotY != null && isFinite(+P.taperRootBotY) ? { rootBot: +P.taperRootBotY } : {}) }
     : 0;
   // boomStyle 2 (twin booms) is the ROD's table — the pod ends at the
   // bulkhead — with no tube of its own: the wing layer draws the two booms
@@ -10501,7 +10564,11 @@ function cageSpec(P) {
             rimRivet: Math.max(0, +P.rimRivet || 0),
             paneInset: +P.paneInset || 0,
             paneThick: Math.max(0, +P.paneThick || 0),
-            rimWin: P.rimWin ? 1 : 0, rimWs: P.rimWs ? 1 : 0,
+            // WS-038 (the user's register, 27 Nov: "when glazing is disabled, the glazing disappears but the window joints
+            // remain. Remove the corresponding joints whenever their glazing is removed"): glazing off, no window or
+            // windscreen strip (the door's gap and an opening's coaming are not glazing's and stay)
+            rimWin: P.rimWin && !(P.glazeOn != null && !+P.glazeOn) ? 1 : 0,
+            rimWs: P.rimWs && !(P.glazeOn != null && !+P.glazeOn) ? 1 : 0,
             rimDoor: P.rimDoor ? 1 : 0,
             doorSill: Math.max(0, P.doorSill || 0),
             // pax doors carry their own sill; spec-level W.sills =

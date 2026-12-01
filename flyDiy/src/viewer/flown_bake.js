@@ -309,13 +309,18 @@
     const R = FB.renderer || W.FLYDIY_RENDERER || null;
     return R && R.isWebGLRenderer && typeof R.readRenderTargetPixels === 'function' ? R : null;
   }
-  const craftP = THREE => new THREE.Matrix4().set(0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1);   // model (x aft, y up, z left) -> craft (x lat, y aft, z up)
+  // model -> craft (x lat, y aft, z up) in the GARAGE's frame (WS-105: the payload's cageM, aeroskin aeroCraftOfModel - the
+  // plain model axes x aft, y up, z left read every box decal tilted by the body axis's turn and shear: the Chinook's black
+  // band under the glazing 158 mm off in height, baked into the flown atlas)
+  const craftP = (THREE, vis) => (W.AEROSKIN && W.AEROSKIN.aeroCraftOfModel) ? W.AEROSKIN.aeroCraftOfModel(THREE, vis && vis.cageM)
+    : new THREE.Matrix4().set(0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1);
 
   // THE SHARED BLOCK AS THE FLOWN AEROPLANE WEARS IT - the calls buildModel and setAircraft make, from the payload's own
   // numbers (parked.js does the same for a parked build); the caller restores the block after
   function blockFor(THREE, vis, spec) {
     const A = W.AEROSKIN, WX = (typeof W.AEROWX !== 'undefined') ? W.AEROWX : null;
-    if (A.aeroSetCabin) A.aeroSetCabin(THREE, { coverage: Object.keys(vis.mats).some(k => vis.mats[k] && vis.mats[k].fin === 'glass') ? 1 : 0.4 });
+    if (A.aeroSetCabin) { const g = Object.keys(vis.mats).some(k => vis.mats[k] && vis.mats[k].fin === 'glass');   // WS-039
+      A.aeroSetCabin(THREE, { coverage: A.aeroCabinCoverage ? A.aeroCabinCoverage(g, spec) : g ? 1 : 0.4 }); }
     if (A.aeroSetFootwell) A.aeroSetFootwell(THREE, vis.footwell || null);
     if (A.aeroSetHoles) A.aeroSetHoles(THREE, vis.holes || null);
     if (WX && WX.aeroWxSetSources) WX.aeroWxSetSources(THREE, Object.assign({ pivot: 1 }, vis.weather || {}));
@@ -332,7 +337,7 @@
   async function bakeAtlas(THREE, R, vis, list, t, S) {
     const A = W.AEROSKIN, WX = (typeof W.AEROWX !== 'undefined') ? W.AEROWX : null;
     const U = A.aeroSharedU(THREE);
-    const block = Object.assign({}, U, { uCraftInv: { value: craftP(THREE) } });
+    const block = Object.assign({}, U, { uCraftInv: { value: craftP(THREE, vis) } });
     const solid = new THREE.Scene(), wire = new THREE.Scene(), made = [];
     const PK = W.PARKED;
     let cc = 0;

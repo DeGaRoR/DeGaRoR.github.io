@@ -97,6 +97,64 @@ async function phoneBrowser() {
   const close = async () => { try { await raw('Target.closeTarget', { targetId }); } catch (e) {} try { ws.close(); } catch (e) {} };
   return { ev, cmd, load, close, exc, device: adb('shell', 'getprop', 'ro.product.model').trim() };
 }
+// --trip (MOBILE-LOOP 3, 29 Nov 2026): THE ONE-PAGE TEST FLIGHT (?phtrip=1 - pass it in --query), twice: the garage (frames,
+// heap, the world built behind it: LAB's garage-first run done, KHR_parallel_shader_compile), then per trip the tap
+// (BENCH_RUN('flight')) -> flying (mode-fly, no rollShot, the sim's t rising), 20 s of flight frames, the way back
+// (#bHangar2) -> the garage (mode-ws, BOOT gone); the longest gap between two frames in each stretch (the picture
+// standing still) and every webglcontextlost. No reload is expected: one is counted if it happens.
+async function tripPass(b, save) {
+  const F = { trips: [] }, ev = (expr, ms) => b.ev(expr, ms || 15000).catch(e => '__err ' + e.message);
+  const J = async (expr, ms) => { const v = await ev('JSON.stringify(' + expr + ')', ms); try { return JSON.parse(v); } catch (e) { return { err: String(v) }; } };
+  await ev(`(() => { if (window.__TR) return 1; const T = window.__TR = { gaps: [], last: 0, lost: 0, loads: 0 };
+    const loop = t => { if (T.last) T.gaps.push([t, t - T.last]); T.last = t; if (T.gaps.length > 60000) T.gaps.splice(0, 30000); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+    const cv = (window.FLYDIY_RENDERER && FLYDIY_RENDERER.domElement) || document.querySelector('canvas'); if (cv) cv.addEventListener('webglcontextlost', () => { T.lost++; });
+    T.worst = (a, z) => { let m = 0; for (const g of T.gaps) if (g[0] >= a && g[0] <= z && g[1] > m) m = g[1]; return Math.round(m); };
+    return 1; })()`);
+  const now = async () => { const v = await J('performance.now()'); return typeof v === 'number' ? v : NaN; };
+  // (a hidden tab - the screen off, Chrome behind another app - draws no frame: every row would read 0 fps and time out. 29 Nov
+  //  15:22, the S20: both re-time runs came back empty that way. Say so and stop, rather than log a run of zeros.)
+  await sleep(2000);
+  F.visible = await J(`({ vis: document.visibilityState, frames: window.__TR ? __TR.gaps.length : null })`);
+  if (!F.visible || F.visible.vis !== 'visible' || !(F.visible.frames > 5)) { F.abort = 'the tab is hidden or draws no frame (' + JSON.stringify(F.visible) + '): the phone unlocked, Chrome in front'; log('trip: ' + F.abort); save(); return F; }
+  // (flying = the autopilot has a phase and the screen is down - the sim's t is not on the phone's worker-backed sim)
+  const st = () => J(`(() => { const b = document.body.classList; let ph = null, at = null; try { const a = window.FLIGHT_PROBE && FLIGHT_PROBE.ap && FLIGHT_PROBE.ap(); if (a) { ph = a.phase || null; at = +a.t || 0; } } catch (e) {}
+    return { ws: b.contains('mode-ws'), shot: b.contains('rollShot'), boot: window.BOOT && BOOT.state, ph, at }; })()`);
+  const mem = () => J(`(() => { const r = window.FLYDIY_RENDERER, m = performance.memory; return { heap: m ? Math.round(m.usedJSHeapSize / 1048576) : null, geo: r && r.info.memory.geometries, tex: r && r.info.memory.textures, programs: r && r.info.programs ? r.info.programs.length : null }; })()`);
+  const frames = async s => { await sleep(s * 1000); return J(`(() => { const r = window.FLIGHT_REC && FLIGHT_REC.stats(${s * 1000}); return r ? { fps: +r.fps.toFixed(1), p50: +r.med.toFixed(1), max: r.max != null ? +(+r.max).toFixed(1) : null } : null; })()`); };
+  F.world = await J('window.FLYDIY_WORLD');
+  F.parallel = await J(`(() => { try { return FLYDIY_RENDERER.extensions.has('KHR_parallel_shader_compile'); } catch (e) { return null; } })()`);
+  const g0 = Date.now();
+  // (held: MOBILE-LOOP 3's no-parallel-compile hold - the world waits for the first Test; nothing to wait for here)
+  for (let i = 0; i < 240; i++) { const d = await J(`(() => { try { const G = window.FLYDIY_LAB && FLYDIY_LAB.gfS; return G ? (G.held ? 'held' : !!G.done) : null; } catch (e) { return null; } })()`); if (d === true || d === null || d === 'held') { F.worldReadyWait = +((Date.now() - g0) / 1000).toFixed(1); F.worldReadyKnown = d; break; } await sleep(500); }
+  F.garage = { mem: await mem(), frames: await frames(10) };
+  F.garage.worst = await J(`__TR.worst(0, ${Date.now() * 0 + 1e12})`);   // (the garage's longest frame gap since the tab opened: the build behind it, if any)
+  F.held = await J(`(() => { const G = window.FLYDIY_LAB && FLYDIY_LAB.gfS; return G ? { held: !!G.held, done: !!G.done, why: G.why || null } : null; })()`);
+  F.garage.rec = await J(`(() => { try { const s = FLIGHT_REC.stats(60000); return { max: Math.round(s.max), freezes: s.freezes }; } catch (e) { return null; } })()`);   // (the page's own recorder, the last minute)
+  save();
+  for (const n of [1, 2]) {
+    const T = { n }, a = await now(), t0 = Date.now();
+    T.tap = await ev("(() => { try { return window.BENCH_RUN && window.BENCH_RUN('flight') ? 'tapped' : 'refused'; } catch (e) { return 'threw: ' + e.message; } })()", 20000);
+    let t1 = null;
+    for (let i = 0; i < 360 && !t1; i++) { await sleep(500); const s = await st(); if (s.err) { T.err = s.err; if (/__timeout/.test(s.err)) continue; break; } if (!s.ws && !s.shot && s.boot === 'gone' && s.ph && s.at > 0.5) { t1 = Date.now(); T.phase0 = s.ph; } }
+    T.toFlying = t1 ? +((t1 - t0) / 1000).toFixed(1) : null;
+    const b1 = await now(); T.worstOut = a === a && b1 === b1 ? await J(`__TR.worst(${a}, ${b1})`) : null;   // (NaN: the page did not answer)
+    // the flight's frames IN THE CLIMB (the reload pass's own spot: ROLL + 25 s, past ROLL): the two trips compared at one place
+    let c0 = null; for (let i = 0; i < 360 && t1 && !c0; i++) { await sleep(500); const s = await st(); if (s.ph === 'CLIMB') c0 = Date.now(); }
+    T.climbAt = c0 ? +((c0 - t0) / 1000).toFixed(1) : null;
+    T.flight = { phase: c0 ? 'CLIMB' : 'not reached', frames: await frames(10), mem: await mem() }; save();
+    const c = await now(), t2 = Date.now();
+    await ev("(() => { const e = document.getElementById('bHangar2'); if (!e) return 'no bHangar2'; e.click(); return 'ok'; })()");
+    let t3 = null;
+    for (let i = 0; i < 240 && !t3; i++) { await sleep(250); const s = await st(); if (s.err) { T.err = s.err; break; } if (s.ws && s.boot === 'gone') t3 = Date.now(); }
+    T.back = t3 ? +((t3 - t2) / 1000).toFixed(1) : null;
+    await sleep(3000);
+    const d = await now(); T.worstBack = c === c && d === d ? await J(`__TR.worst(${c}, ${d})`) : null;
+    T.garageAfter = { mem: await mem(), frames: await frames(8) };
+    F.trips.push(T); save(); log('trip ' + n + ': ' + JSON.stringify(T).slice(0, 400));
+  }
+  F.lost = await J('__TR.lost');
+  return F;
+}
 async function flyPass(b, save) {
   const F = { cap: FLYCAP, phases: [] }, T0 = Date.now(), left = () => FLYCAP * 1000 - (Date.now() - T0), sec = t => +((t - F.tapAt) / 1000).toFixed(1);
   const dead = () => b.exc.includes('TARGET CRASHED');
@@ -263,6 +321,12 @@ const CENSUS_JS = `(() => { if (window.__CEN) return 'again'; const C = window._
   R.meta = JSON.parse(await b.ev(`JSON.stringify({ profile: window.PROFILE && PROFILE.name, catcher: window.POST_FX && POST_FX.catcher && POST_FX.catcher.summary(),
     menuLog: !!(window.FLYDIY_MENU), dpr: devicePixelRatio, canvas: (() => { const c = document.getElementById('c'); return c ? [c.width, c.height] : null; })() })`));
   log('page: ' + JSON.stringify(R.meta));
+  if (flag('trip')) {
+    R.trip = await tripPass(b, () => save());
+    save(); log('trip: ' + JSON.stringify(R.trip).slice(0, 1500));
+    R.exceptions = b.exc.slice(0, 20); save();
+    await b.close(); process.exit(0);
+  }
   if (FLY) {
     R.fly = await flyPass(b, () => save());
     save();

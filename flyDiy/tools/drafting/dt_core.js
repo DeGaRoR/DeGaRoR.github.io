@@ -96,11 +96,13 @@
 
   // ---- the raster: the plane's parts drawn into a view's pixel grid, front-most part a pixel ------------------
   // V: the view (ox, oy, k, rot, flip); W x H the grid; x0, y0 the grid's top-left in sheet pixels
-  function raster(view, tris, parts, V, W, H, x0, y0, zOut) {
+  // (REF-WIZARD, the garage's blueprint view: a raster in SLICES - `idOut` the grid a previous slice filled, `t0` / `t1`
+  // the triangles of this slice - so a frame never carries the whole aeroplane; absent, the whole raster as before)
+  function raster(view, tris, parts, V, W, H, x0, y0, zOut, idOut, t0, t1) {
     x0 = x0 || 0; y0 = y0 || 0;
-    const id = new Uint8Array(W * H), zb = zOut || new Float32Array(W * H).fill(-1e9);
-    const nT = parts.length, P = new Float32Array(9);
-    for (let t = 0; t < nT; t++) {
+    const id = idOut || new Uint8Array(W * H), zb = zOut || new Float32Array(W * H).fill(-1e9);
+    const nT = t1 == null ? parts.length : Math.min(t1, parts.length), P = new Float32Array(9);
+    for (let t = t0 || 0; t < nT; t++) {
       for (let e = 0; e < 3; e++) {
         const o = t * 9 + e * 3;
         const q = proj(view, tris[o], tris[o + 1], tris[o + 2]);
@@ -153,9 +155,11 @@
   }
   // the outline: every pixel whose right or lower neighbour is another part (or empty) carries the line of the
   // higher-priority of the two (an edge against the empty sheet is the part's own)
-  function edges(id, W, H) {
-    const out = new Uint8Array(W * H);
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+  // (REF-WIZARD: by bands of rows - `out` the grid a previous band filled, rows y0 to y1 - for the blueprint view's slices)
+  function edges(id, W, H, out, y0, y1) {
+    out = out || new Uint8Array(W * H);
+    const yE = y1 == null ? H : Math.min(y1, H);
+    for (let y = y0 || 0; y < yE; y++) for (let x = 0; x < W; x++) {
       const i = y * W + x, a = id[i];
       const r = x + 1 < W ? id[i + 1] : 0, d = y + 1 < H ? id[i + W] : 0;
       const l = x > 0 ? id[i - 1] : 0, u = y > 0 ? id[i - W] : 0;

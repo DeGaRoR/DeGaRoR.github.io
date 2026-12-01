@@ -157,8 +157,9 @@ function mkStore() {
            removeItem: k => { m.delete(k); }, _map: m };
 }
 
-function mkShelf(src, extraApi) {
+function mkShelf(src, extraApi, seed) {
   const els = {}, store = mkStore();
+  if (seed) for (const [k, v] of seed) store.setItem(k, v);   // REF-WIZARD: a reload (another page on the same storage)
   // THE EDITOR. `P` is the live parameter set a slider moves; applySpec and
   // toSpec are the real conversions, so the only thing stubbed is the panel.
   const P = Object.assign(CAGE2.cageDefaults(), CAGE_PAGE.defaults || {});
@@ -583,6 +584,42 @@ function slotsDoor(src, report) {
 slotsDoor(GARAGE_SRC, ok);
 
 // ---------------------------------------------------------------------------
+// REF-WIZARD (WS-101): THE REFERENCE RIDES THE BUILD. A build's reference block (`ref`: the real aeroplane's figures,
+// its blueprint's projection - src/viewer/ref_block.js) is kept beside the spec in the envelope, like the liveries: a
+// build without one writes the bytes it always wrote (no `ref` key), a build with one carries it through save, the
+// working build, export and load, and loading another build never keeps the previous plane's reference. A drafting
+// table file's `ref` (builds/candidates/pc6_drafting_*.json) survives the garage - before this, `unwrap` dropped it.
+// ---------------------------------------------------------------------------
+function refDoor(src, report) {
+  const H = mkShelf(src);
+  const R = { what: 'flydiy-ref', v: 1, identity: { name: 'Test Type' },
+              figures: { 'geometry.span': { v: 10.7, unit: 'm', src: 'user' } },
+              views: { side: { box: [0, 0, 100, 50], ox: 5, oy: 25, k: 9, rot: 0, flip: false } } };
+  H.S.set(clone(GEN_DEFAULT));
+  H.S.save('no ref');
+  const plain = H.store.getItem('flydiy.build.no ref') || '';
+  report(plain.length > 0 && !/"ref"\s*:/.test(plain), 'REF: a build with no reference writes no `ref` key (today\'s bytes)');
+  report(typeof H.S.ref === 'function', 'REF: the shelf has a `ref` door');
+  if (typeof H.S.ref !== 'function') return;
+  H.S.ref(clone(R));
+  report(/"ref"\s*:/.test(H.store.getItem('flydiy.wip') || ''), 'REF: a reference written is in the working build at once');
+  H.S.save('with ref');
+  const got = JSON.parse(H.store.getItem('flydiy.build.with ref') || 'null');
+  report(!!got && JSON.stringify(got.ref) === JSON.stringify(R), 'REF: the saved slot carries the reference, value for value');
+  const exp = JSON.parse(H.S.json() || 'null');
+  report(!!exp && JSON.stringify(exp.ref) === JSON.stringify(R), 'REF: the exported file carries it');
+  H.S.load('no ref');
+  report(H.S.ref() == null, 'REF: loading a build without one clears it (never the previous plane\'s)');
+  H.S.load('with ref');
+  report(JSON.stringify(H.S.ref()) === JSON.stringify(R), 'REF: loading the build brings its reference back');
+  // a reload: a second shelf on the same storage restores the working build's reference
+  const H2 = mkShelf(src, null, H.store._map);
+  report(JSON.stringify(H2.S.ref()) === JSON.stringify(R), 'REF: a reload restores the working build\'s reference');
+  return 1;
+}
+refDoor(GARAGE_SRC, ok);
+
+// ---------------------------------------------------------------------------
 // NEGATIVE VERIFICATION — both bugs, put back.
 // ---------------------------------------------------------------------------
 if (process.argv.includes('--selftest')) {
@@ -602,6 +639,8 @@ if (process.argv.includes('--selftest')) {
      rep => doorsIn(NO_COMMIT, rep)],
     ['a save that never tells the fleet ledger (PREM-S2)',
      rep => slotsDoor(GARAGE_SRC.replace('slotsChanged({ saved: name, repainted });', ''), rep)],
+    ['an envelope that drops the reference (REF-WIZARD)',
+     rep => refDoor(GARAGE_SRC.replace('...(rf ? { ref: rf } : {}),', ''), rep)],
   ];
   let bad = 0;
   for (const [name, fn] of cases) {

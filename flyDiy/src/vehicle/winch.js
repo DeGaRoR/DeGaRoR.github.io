@@ -147,6 +147,9 @@ function makeWinchHands(sim, o) {
   const g0 = o.ground || 0, maxP = o.maxPitch ?? 42, vMin = o.vMin || 20;
   const cl = (x, m) => Math.max(-m, Math.min(m, x));
   let trim = 0;   // (the pitch hold's integral: the elevator held, per deg x s of error; zeroed on the ground run)
+  // THE WING RUNNER (WS-090, 28 Nov): tow.js's - a person at the tip holding the wings level to 6 m/s, as on the car tow
+  const runner = o.wingRunner === false ? null : typeof makeWingRunner === 'function' ? makeWingRunner(sim)
+    : typeof require === 'function' ? require('./tow.js').makeWingRunner(sim) : null;
   // (the signs are tow.js's, flown: bank + = the right wing down, a negative aileron rolls it up; the nose left of the
   //  line +, a negative rudder yaws it right)
   return (line, dt) => {
@@ -156,7 +159,7 @@ function makeWinchHands(sim, o) {
     let headL = 0;
     if (line && line.on) { const dx = line.carP[0] - cg[0], dz = line.carP[2] - cg[2], l = Math.hypot(dx, dz) || 1, ux = dx / l, uz = dz / l;
       headL = Math.atan2(fx * uz - fz * ux, fx * ux + fz * uz) * 57.3; }
-    const onG = sim.wheelsOnGround() > 0;
+    const onG = sim.wheelsOnGround() > 0, runF = runner ? runner(dt) : 0;
     if (onG && V < 15) { sim.ctl.de = 0; trim = 0; }
     else {
       let want;
@@ -175,7 +178,7 @@ function makeWinchHands(sim, o) {
     sim.ctl.da = cl(-0.03 * bankR + 0.02 * headL, 0.7);
     sim.ctl.dr = cl(-0.04 * headL, 0.7);
     sim.ctl.thr = 0;
-    return { pitch, bank: bankR, agl, headL, V };
+    return { pitch, bank: bankR, agl, headL, V, runF };
   };
 }
 

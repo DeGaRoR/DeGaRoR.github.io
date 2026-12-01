@@ -2690,6 +2690,8 @@ function* buildSteps() {
   // frame's station range (cage units) for the row-hover highlight
   meshObj.userData.frameZones = G.cageFrameZones ? G.cageFrameZones(spec) : null;
   if (window.CAGE_UI) window.CAGE_UI.frames = spec.frames || null;
+  // WS-103: the rod truss's derived cabin-side heights (cageInterior), the follow readout of its two rows
+  if (window.CAGE_UI) window.CAGE_UI.taperRoot = (s && s.taperRoot) || null;
   // T2.2: the windows the spec REFUSED (overlaps), for the rows' notes
   if (window.CAGE_UI) window.CAGE_UI.windowsRefused = (spec.windows || []).filter(w => w.refused);
   // T2.2: THE GLAZED AREA, measured on the sheet the skin is drawn from —
@@ -2803,7 +2805,8 @@ function* buildSteps() {
     // keeps the lab's whole darkness, an open one (no pane drawn) keeps
     // less — there is still a combing and a floor over it
     if (A0 && A0.aeroSetCabin)
-      A0.aeroSetCabin(THREE, { coverage: Object.keys(GLASS_EXT).length ? 1 : 0.4 });
+      A0.aeroSetCabin(THREE, { coverage: A0.aeroCabinCoverage ? A0.aeroCabinCoverage(Object.keys(GLASS_EXT).length > 0, P)
+                                                             : Object.keys(GLASS_EXT).length ? 1 : 0.4 });   // WS-039
   } catch (e) {}
   try { buildMatPanel(); decRange(); decApplyRanges(); applyDecals(); }
   catch (e) { console.error('CAGE_UI: the finish panels did not build —', e); }
@@ -3171,8 +3174,12 @@ const mkRow = (parent, k, label, lo, hi, st, val, oninput, names, opts) => {
       try { const o = opts.optOrder(); if (Array.isArray(o) && o.length >= 1 && o.length <= names.length && o.every(i => Number.isInteger(i) && i >= 0 && i < names.length)) order = o; }
       catch (e) {}
     }
+    // WS-060 (the user's register: "selecting a passenger seat type yields the N+1 type"): a select whose range starts
+    // BELOW 0 (the passengers' seat type: -1 'as the pilots'', then the presets 0..14) holds lo + the name's index - the
+    // option's value was the index alone, so every choice wrote the next preset. Every other select starts at 0: unchanged
+    const off = Number.isInteger(lo) && lo < 0 ? lo : 0;
     sel.innerHTML = order.map(i =>
-      `<option value="${i}"${+val === i ? ' selected' : ''}>` +
+      `<option value="${i + off}"${+val === i + off ? ' selected' : ''}>` +
       `${(shown && shown[i]) || names[i]}</option>`)
       .join('');
     d.appendChild(sel);
@@ -5450,6 +5457,26 @@ function buildDecPanel() {
   num('width', 'regW', 0.10, 3.0, 0.02,
       'metres. Locked, this follows the height at the face aspect; unlocked ' +
       'it condenses or stretches the marking to fit the space it has');
+  // WS-053 (the user's register, 27 Nov: "registration width cannot readily be adjusted ... the aspect-ratio lock has
+  // moved far down the panel. Put the ratio-lock option adjacent to registration size controls"): the lock stands
+  // under the width it greys, unticked the width is its own slider (G113.1)
+  // THE REGISTRATION'S LOCK RUNS THE OTHER WAY, and that is not an
+  // inconsistency: a marking is specified by its legal HEIGHT ("300 mm is the
+  // usual"), so height drives width here where an image's width drives its
+  // height. The greyed slider is what says which of the pair is the input.
+  {
+    const apply = () => {
+      const on = !!DEC.regLock;
+      if (GREY.regW) GREY.regW(!on);
+      if (on) { DEC.regW = DEC.regH * Math.max(1.2, ASPECT.regOn || 3.2);
+                if (SYNC.regW) SYNC.regW(); }
+    };
+    LOCK.regH = () => { if (DEC.regLock) apply(); };
+    flag('lock ratio', 'regLock',
+         'hold the face aspect: the width follows the height', apply);
+    apply();
+  }
+
   // THE MARKING'S OWN COLOURS. Null follows the paint's trim (and white), so
   // an aeroplane that never touches these looks exactly as it always has;
   // double-click the label to go back to following.
@@ -5860,23 +5887,6 @@ function buildDecPanel() {
            (was, now) => decReframe(was, now, { l: q + 'L', c: q + 'C' }), det);
       redo();
     }
-  }
-
-  // THE REGISTRATION'S LOCK RUNS THE OTHER WAY, and that is not an
-  // inconsistency: a marking is specified by its legal HEIGHT ("300 mm is the
-  // usual"), so height drives width here where an image's width drives its
-  // height. The greyed slider is what says which of the pair is the input.
-  {
-    const apply = () => {
-      const on = !!DEC.regLock;
-      if (GREY.regW) GREY.regW(!on);
-      if (on) { DEC.regW = DEC.regH * Math.max(1.2, ASPECT.regOn || 3.2);
-                if (SYNC.regW) SYNC.regW(); }
-    };
-    LOCK.regH = () => { if (DEC.regLock) apply(); };
-    flag('lock ratio', 'regLock',
-         'hold the face aspect: the width follows the height', apply);
-    apply();
   }
 
   // THE CERTIFICATION STICKERS (G208.2, the user: "we should be able to
@@ -6616,6 +6626,9 @@ window.CAGE_UI = { P, build, buildCg, releaseFlush, repaint, draw, applyPreset, 
   // G345: the render handles, for a bench that measures pixels off a
   // render target (tools/_weather_bench.js) — null under the game (EXT)
   get renderer() { return renderer; }, get scene() { return scene; },
+  // REF-WIZARD: the last build's body sheet (cage units; its mesh stands at FS in `scene`) - the garage's blueprint view
+  // reads the outline off it and the layers (bp_view.js through dt_build.collect)
+  get lastSheet() { return LAST_SHEET ? LAST_SHEET.mesh : null; },
   get camera() { return camera; },
   // ---- WHAT THE GAME'S EDITOR READS (G77) --------------------------------
   // The panel above is the BENCH's. The game builds its own two-column screen

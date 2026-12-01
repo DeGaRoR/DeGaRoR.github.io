@@ -78,14 +78,16 @@
     const gm = new THREE_.BufferGeometry(); gm.setAttribute('position', new THREE_.BufferAttribute(new Float32Array((ROPE_N + 1) * 3), 3));
     const rope = new THREE_.Line(gm, window.MATLIB.shared(THREE_, 'line', { color: new THREE_.Color(0x2b2b2b) }, 'winch', 'vehicles / winch / cable line')); rope.frustumCulled = false; scene_.add(rope);
     Object.assign(TW, { active: true, go: false, t: 0, line, winch, model, own, rope, sim, L, why: null, vT, rel: null,
-      hands: ctx.hands || /[?&]towhands=1/.test(location.search || '') ? makeWinchHands(sim, { ground: world_.terrainH(hx, hz), vMin: 1.25 * Vs }) : null });
+      hands: ctx.hands || /[?&]towhands=1/.test(location.search || '') ? makeWinchHands(sim, { ground: world_.terrainH(hx, hz), vMin: 1.25 * Vs }) : null,
+      runner: typeof makeWingRunner === 'function' ? makeWingRunner(sim) : null });
     WM.towDraw();
     return Math.round(L) + ' m of cable to ' + (own ? 'a winch set up at ' : 'the winch standing at ') + (R.a.name || R.a.id) + '\'s far end';
   };
   // the launch called: the driver takes up the slack (app.js starts it 3 s after the roll-out, as the car tow's)
   TW.start = () => { if (TW.active && !TW.go) { TW.go = true; TW.winch.hold = false; } };
 
-  WM.towPre = () => { if (!TW.active) return; const L = TW.line; if (L.on) L.before(); if (TW.hands && TW.go) TW.hands(L, 1 / 60); };
+  // (a launch flown BY HAND keeps the person at the wingtip - WS-090, tow.js makeWingRunner; the hands carry their own)
+  WM.towPre = () => { if (!TW.active) return; const L = TW.line; if (L.on) L.before(); if (TW.go) { if (TW.hands) TW.hands(L, 1 / 60); else if (TW.runner) TW.runner(1 / 60); } };
   WM.towPost = (dt) => {
     if (!TW.active) return;
     TW.line.after(dt); TW.t += dt;
@@ -124,6 +126,6 @@
     if (TW.line) TW.line.detach();
     if (TW.model && TW.own && TW.model.parent) TW.model.parent.remove(TW.model);   // (a permanent winch stays)
     if (TW.rope && TW.rope.parent) TW.rope.parent.remove(TW.rope);
-    Object.assign(TW, { active: false, go: false, line: null, winch: null, model: null, own: false, rope: null, hands: null, rel: null });
+    Object.assign(TW, { active: false, go: false, line: null, winch: null, model: null, own: false, rope: null, hands: null, runner: null, rel: null });
   };
 })();

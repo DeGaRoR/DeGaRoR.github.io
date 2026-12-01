@@ -87,7 +87,14 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // ROCK-STUDY R1: the rock's terrain bias, in a worker from here (the 'island ground' step waits for it): null = made on the
   // main thread there (no Worker), or not at all (?rocks=0, no island, no hydrology)
   const rockBiasJob = rockBiasStart(world, BUD);
-  const afterBuild = fn => { if (BUILT.done) fn(); else BUILT.q.push(fn); };
+  // (PERF-WORLDBUILD, 24 Nov 2026: a callback may hand back a promise - the trees' early upload before the replant - and
+  //  what comes after it waits for it, in the queue below and here once the build is done: the order of the callbacks stays)
+  const afterBuild = fn => {
+    if (!BUILT.done) { BUILT.q.push(fn); return; }
+    if (BUILT.wait) { BUILT.wait.then(() => afterBuild(fn)); return; }
+    const r = fn();
+    if (r && typeof r.then === 'function') { const clear = () => { BUILT.wait = null; }; BUILT.wait = r.then(clear, clear); }
+  };
   // (12 Nov, FIT-PROCEDURE: under r186's MANAGED colour, Color(hex) already decodes sRGB - the second conversion drew
   // every world colour twice decoded; convert only when management is off, the 'as authored' step: once in either mode)
   const C = h => { const c = new THREE.Color(h); return THREE.ColorManagement && THREE.ColorManagement.enabled ? c : c.convertSRGBToLinear(); };
@@ -3327,19 +3334,32 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       //  is the old way; the node page (flydiy-node) keeps it off. No picture changes: big uploads 28 -> 0 in the journey)
       const FSLOT = (() => { if (typeof location === 'undefined' || !THREE.GLBufferAttribute) return null;
         { const S = location.search || '', real = typeof window !== 'undefined' && window.FLYDIY_REAL_PAGE === true;   // (the page says so - app.js: no device test here, GATE GFX's rule)
-          if (!/[?&]farslots=1(?:&|$)/.test(S)) return null; }   // (26 Nov: OFF by default again - the far mountains drawn TRANSPARENT on the user's L40N, the re-cut's missing nodes; ?farslots=1 to measure)
+          if (!(real && !/[?&]farslots=0(?:&|$)/.test(S))) return null; }   // (ON on a real page again, 29 Nov 18:30: the second cause - the index buffer's WebGL2 type - fixed and proven in the browser: getError 1282 at every still on the old build, 0 at all 10 stills on the fixed one, the ground solid from the strip to 308 m; ?farslots=0 the old way)
+        // (26 Nov it was turned OFF: the far mountains drawn TRANSPARENT on the user's L40N. 29 Nov, the cause, fixed in slotAlloc: a
+        //  row that GREW copied only its live slots' indices, so the slots between the old row's live count and its capacity kept
+        //  zero indices in the new row - the patches later written there were never drawn, holes in the far ground. ON again)
         const gl = renderer && renderer.getContext ? renderer.getContext() : null;
         return gl && gl.copyBufferSubData && gl.COPY_WRITE_BUFFER ? gl : null; })();
       FARLOD.slots = FSLOT ? { on: true, sentKB: 0, grows: 0, moved: 0, writes: 0 } : { on: false };
       if (typeof window !== 'undefined') window.FLYDIY_FARSLOTS = FARLOD.slots;   // (the rig's read: tools/perf/load_matrix_eval.js)
       const slotAlloc = (cap, from) => {
         const gl = FSLOT, T = gl.COPY_WRITE_BUFFER, R = gl.COPY_READ_BUFFER, live = from ? from.n : 0;
-        const mk = (per, old) => { const b = gl.createBuffer(); gl.bindBuffer(T, b); gl.bufferData(T, cap * per, gl.DYNAMIC_DRAW);
+        // THE INDEX BUFFER'S TYPE (29 Nov, the transparent mountains' second cause): WebGL2 gives a buffer its type at its FIRST bind -
+        // a first bind to COPY_WRITE makes it 'other', and an 'other' buffer can never be bound to ELEMENT_ARRAY_BUFFER (INVALID_OPERATION):
+        // three's bind of the row's index failed and the draw read whatever index buffer the VAO held - the far ground drawn with
+        // another mesh's triangles. The index buffer is born as an element buffer: bound once to ELEMENT_ARRAY_BUFFER with no vertex
+        // array bound (so no VAO's element binding moves), then filled through COPY_WRITE like the others (an element buffer may be)
+        const born = b => { const vao = gl.getParameter(gl.VERTEX_ARRAY_BINDING); gl.bindVertexArray(null);
+          gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, b); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, null); gl.bindVertexArray(vao); };
+        const mk = (per, old, elem) => { const b = gl.createBuffer(); if (elem) born(b); gl.bindBuffer(T, b); gl.bufferData(T, cap * per, gl.DYNAMIC_DRAW);
           if (old && live) { gl.bindBuffer(R, old); gl.copyBufferSubData(R, T, 0, 0, live * per); gl.bindBuffer(R, null); }
           return b; };
         const S = { cap, n: live, fids: from ? from.fids.slice(0, live) : [], at: from ? new Map(from.at) : new Map(),
-                    pos: mk(NV * 12, from && from.pos), nor: mk(NV * 12, from && from.nor), uv: mk(NV * 8, from && from.uv), idx: mk(TPL.length * 4, from && from.idx) };
-        const c0 = from ? from.cap : 0, idx = new Uint32Array((cap - c0) * TPL.length);   // the new slots' indices (the old ones were copied)
+                    pos: mk(NV * 12, from && from.pos), nor: mk(NV * 12, from && from.nor), uv: mk(NV * 8, from && from.uv), idx: mk(TPL.length * 4, from && from.idx, true) };
+        // the indices of every slot past the LIVE ones (29 Nov, the transparent mountains: from.cap here left the slots between the old
+        // row's live count and its capacity with zero indices - the copy above takes only the live part - so a patch written there later
+        // was never drawn)
+        const c0 = live, idx = new Uint32Array((cap - c0) * TPL.length);
         for (let i = c0, o = 0; i < cap; i++) { const b = i * NV; for (let k = 0; k < TPL.length; k++) idx[o++] = TPL[k] + b; }
         gl.bindBuffer(T, S.idx); gl.bufferSubData(T, c0 * TPL.length * 4, idx); gl.bindBuffer(T, null);
         const geo = S.geo = new THREE.BufferGeometry();
@@ -5948,35 +5968,59 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       }
     };
     yield 'trees';
-    // PERF-WORLDBUILD (24 Nov 2026): UNDER A HOST'S BUDGET THE TREE PACKS MEET THE GPU BEFORE THE PLANTING. plantWoodland bakes
-    // the impostors' atlases, and the bake's draws were the tree models' FIRST: three uploaded their maps (377 ms) and their
-    // buffers (115-142 ms) at those draws - the 648 ms task of the live garage, the worst left (PERF-LEAD's GF_READY profile,
-    // 23 Nov 19:57: plantWoodland < impMatsFor < bakeImpostorAtlas < bakeImpostorAtlasNow < drawAll). Here, a step each: every
-    // series' L0 build of the pool's packs (treeBuild's own cache: what ladderFor hands the bake), its maps initTextured one a
-    // step, its geometry uploaded 16 MB a step (assets.js GPU_ONLY_GEO.upload). The bake then only draws; its own code - its
-    // layers' order, its sheets' checks - is untouched. scene.userData.treeWarm = { packs, tex, geo, bytes } for the host's log.
-    if (HOSTB && renderer && typeof renderer.initTexture === 'function' && treesSettled() && typeof treeBuild === 'function') {
-      const tw = { packs: 0, tex: 0, geo: 0, bytes: 0 }; scene.userData.treeWarm = tw;
-      try {
-        const GUP = typeof GPU_ONLY_GEO === 'function' && typeof GPU_ONLY_GEO.upload === 'function' ? GPU_ONLY_GEO : null;
-        const seenT = new Set(), seenG = new Set(); let batch = [], bb = 0;
-        const gbytes = g => { let b = 0; for (const k in g.attributes) { const at = g.attributes[k]; if (at && at.array) b += at.array.byteLength; } if (g.index && g.index.array) b += g.index.array.byteLength; return b; };
-        for (const p of treePool()) for (const ser of SERIES) {
-          if (hostDue()) yield 'trees: a pack';
-          let B0 = null; try { B0 = treeBuild(THREE, p.key, 0, ser); } catch (e) { B0 = null; }
-          if (!B0 || !B0.parts) continue;
-          tw.packs++;
-          for (const q of B0.parts) {
-            const mt = q.mat, cand = [];
-            if (mt) { for (const k in mt) cand.push(mt[k]); if (mt.uniforms) for (const k in mt.uniforms) cand.push(mt.uniforms[k] && mt.uniforms[k].value); }
-            for (const t of cand) if (t && t.isTexture && t.image && !seenT.has(t)) { seenT.add(t); yield 'trees: a texture'; try { renderer.initTexture(t); tw.tex++; } catch (e) {} }
-            const g = q.geo;
-            if (GUP && g && g.attributes && !seenG.has(g)) { seenG.add(g); const b = gbytes(g);
-              if (batch.length && bb + b > 16777216) { yield 'trees: the geometry'; tw.geo += GUP.upload(renderer, batch) | 0; batch = []; bb = 0; }
-              batch.push(g); bb += b; tw.bytes += b; }
-          }
+    // PERF-WORLDBUILD (24 Nov 2026): UNDER A HOST'S BUDGET THE TREE PACKS MEET THE GPU BEFORE THE PLANTING THAT BAKES THEM.
+    // plantWoodland bakes the impostors' atlases, and the bake's draws were the tree models' FIRST: three uploaded their maps
+    // (377 ms) and their buffers (115-142 ms) at those draws - a 650-750 ms task of the live garage, the worst left (PERF-LEAD's
+    // profiles, 23-24 Nov: plantWoodland < impMatsFor < bakeImpostorAtlas < bakeImpostorAtlasNow < drawAll). treeWarmPlan lists
+    // what the bakes will draw - every series' L0 build of the pool's packs (treeBuild's own cache: what ladderFor hands the
+    // bake): its maps, its geometry in batches of 16 MB - and each is handed to the GPU alone (a map: initTexture; a batch:
+    // assets.js GPU_ONLY_GEO.upload). The bake then only draws; its own code - its layers' order, its sheets' checks - is
+    // untouched. WHERE: the tree maps land by a promise (treeSettle), and on a cold load that is AFTER this step - the first
+    // planting below stands cones and the real one is the replant queued after the build (afterBuild(plantWoodland)): that
+    // is where the bake ran in every row, and where round eight's first form (here only) never fired. So: here a step each
+    // when the maps are already in (a warm cache), and before the queued replant a tick each otherwise (treeWarmTicks; the
+    // after-build queue waits for it, so what is queued behind the replant still runs after it).
+    // scene.userData.treeWarm = { via: 'build' | 'after', packs, tex, geo, bytes, done } for a host's log.
+    const treeWarmOn = () => HOSTB && !!renderer && typeof renderer.initTexture === 'function' && treesSettled() && typeof treeBuild === 'function';
+    const treeWarmPlan = via => {
+      const tw = { via, packs: 0, tex: 0, geo: 0, bytes: 0, done: false }, texs = [], batches = [];
+      const seenT = new Set(), seenG = new Set(); let batch = [], bb = 0;
+      const gbytes = g => { let b = 0; for (const k in g.attributes) { const at = g.attributes[k]; if (at && at.array) b += at.array.byteLength; } if (g.index && g.index.array) b += g.index.array.byteLength; return b; };
+      for (const p of treePool()) for (const ser of SERIES) {
+        let B0 = null; try { B0 = treeBuild(THREE, p.key, 0, ser); } catch (e) { B0 = null; }
+        if (!B0 || !B0.parts) continue;
+        tw.packs++;
+        for (const q of B0.parts) {
+          const mt = q.mat, cand = [];
+          if (mt) { for (const k in mt) cand.push(mt[k]); if (mt.uniforms) for (const k in mt.uniforms) cand.push(mt.uniforms[k] && mt.uniforms[k].value); }
+          for (const t of cand) if (t && t.isTexture && t.image && !seenT.has(t)) { seenT.add(t); texs.push(t); }
+          const g = q.geo;
+          if (g && g.attributes && !seenG.has(g)) { seenG.add(g); const b = gbytes(g); if (batch.length && bb + b > 16777216) { batches.push(batch); batch = []; bb = 0; } batch.push(g); bb += b; tw.bytes += b; }
         }
-        if (GUP && batch.length) { yield 'trees: the geometry'; tw.geo += GUP.upload(renderer, batch) | 0; }
+      }
+      if (batch.length) batches.push(batch);
+      scene.userData.treeWarm = tw;
+      return { tw, texs, batches };
+    };
+    const treeWarmTex = (W, t) => { try { renderer.initTexture(t); W.tw.tex++; } catch (e) {} };
+    const treeWarmGeo = (W, b) => { try { const GUP = typeof GPU_ONLY_GEO === 'function' && typeof GPU_ONLY_GEO.upload === 'function' ? GPU_ONLY_GEO : null; if (GUP) W.tw.geo += GUP.upload(renderer, b) | 0; } catch (e) {} };
+    // (the after-build form: a map or a batch a task, then `then`; with no host budget, or on any failure, `then` at once)
+    const treeWarmTicks = () => new Promise(res => {
+      let W = null; try { W = treeWarmOn() ? treeWarmPlan('after') : null; } catch (e) { W = null; console.warn('trees: the packs\' early upload: ' + (e && e.message)); }
+      if (!W) { res(); return; }
+      let i = 0, j = 0;
+      const tick = () => {
+        if (i < W.texs.length) treeWarmTex(W, W.texs[i++]); else if (j < W.batches.length) treeWarmGeo(W, W.batches[j++]);
+        if (i < W.texs.length || j < W.batches.length) setTimeout(tick, 0); else { W.tw.done = true; res(); }
+      };
+      setTimeout(tick, 0);
+    });
+    if (treeWarmOn()) {
+      try {
+        const W = treeWarmPlan('build');
+        for (const t of W.texs) { yield 'trees: a texture'; treeWarmTex(W, t); }
+        for (const b of W.batches) { yield 'trees: the geometry'; treeWarmGeo(W, b); }
+        W.tw.done = true;
         yield 'trees: the planting';
       } catch (e) { console.warn('trees: the packs\' early upload: ' + (e && e.message)); }
     }
@@ -5987,7 +6031,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // world drew the 14-triangle cone it has drawn since W17. A rejection is
     // the asset-absent path and already handled — the cone stays.
     if (!treesSettled())
-      treeSettle().then(() => afterBuild(plantWoodland)).catch(() => {});
+      treeSettle().then(() => afterBuild(HOSTB ? (() => treeWarmTicks().then(plantWoodland, plantWoodland)) : plantWoodland)).catch(() => {});
 
     // ---- W13 dense fill: the collidable set is a 64 m stage-2 grid, so
     // stands render sparse even with the clump layer. This plants
@@ -8214,6 +8258,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // transparent object sorts between 1.990 and 1.9995). The sources leave the scene and their stood lists (the rows
     // are the merged geometries' now); repaintStrips takes the merged meshes away first and merges again after.
     let stripMerged = [];
+    const stripMergeOn = () => typeof window !== 'undefined' && (window.FLYDIY_STRIPMERGE === true || /[?&]stripmerge=1(?:&|$)/.test((typeof location !== 'undefined' && location.search) || ''));
     const unmergeStrips = () => { for (const m of stripMerged) { scene.remove(m); PAV.dispose(m.material, m.geometry); m.geometry.dispose(); } stripMerged = []; };
     const mergeStrips = () => {
       if (!PAV || !PAV.merge) return;
@@ -8236,7 +8281,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         : a.surface === world.SURFACE.GRAVEL ? 'gravel' : 'grass';
       // (G927: the kind's 512 x 64 canvas is painted only for a strip that wears it - a PAVEMENT strip never did)
       const stood = []; stripStood.set(a.id, stood);
-      const keep = o => { stood.push(o); return o; };
+      const keep = o => { stood.push(o); if (o && o.userData && !o.userData.stripId) o.userData.stripId = a.id; return o; };   // (WS-132: whose it is - GATE STRIPINC's digest)
       // W13.2 ground patch: every strip outside the inner ring sits on the
       // coarse outer mesh (~100 m polys, tucked 2 m LOW) — the graded
       // bench and its banks exist in terrainH but were unrenderable, so
@@ -8346,7 +8391,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 6), poleMat);
       pole.position.set(px2, a.elev + 3, pz2); pole.castShadow = true; scene.add(keep(pole));
       const sock = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.35, 2.6, 10, 1, true), sockMat);
-      sock.castShadow = true; scene.add(keep(sock));
+      sock.castShadow = true; sock.userData.stripSock = true; scene.add(keep(sock));   // (stripSock: the wind places it every frame - GATE STRIPINC reads its shape, not its place)
       const sk = { pole: [px2, a.elev + 5.5, pz2], mesh: sock }; socks.push(sk); stood.push(sk);   // W13 wind-driven
     };
     // a premises HOME (an island's field, G404) is stood like every premises strip - it was skipped
@@ -8388,16 +8433,62 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // again. Now: repaintStrips(box) with a world box (a ground edit's) stands them again when a strip's composed record
     // changed or the box reaches one; repaintStrips(null) (no ground moved) when a record changed; repaintStrips() always
     let stripSig = null;
+    const stripIncOn = () => !(typeof window !== 'undefined' && (window.FLYDIY_STRIPINC === false || /[?&]stripinc=0(?:&|$)/.test((typeof location !== 'undefined' && location.search) || '')));
+    // (WS-132) does a world box come within `m` of a strip - its rectangle (len along its heading, wid across), each side grown
+    // by m? The box's four corners projected on the strip's two axes against the grown half sizes (the strip's own axes only:
+    // a box it does not reach can be taken for one it does, never the other way)
+    const stripReaches = (a, box, m) => { const c = Math.cos(a.hdg || 0), s = Math.sin(a.hdg || 0), hl = (+a.len || 0) / 2 + m, hw = (+a.wid || 0) / 2 + m;
+      let u0 = Infinity, u1 = -Infinity, v0 = Infinity, v1 = -Infinity;
+      for (const [x, z] of [[box.x0, box.z0], [box.x1, box.z0], [box.x1, box.z1], [box.x0, box.z1]]) { const dx = x - a.x, dz = z - a.z, u = dx * c + dz * s, v = -dx * s + dz * c;   // (standStrip's axes: its length along (cos hdg, sin hdg), its width along (-sin hdg, cos hdg))
+        u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v); }
+      return u1 >= -hl && u0 <= hl && v1 >= -hw && v0 <= hw; };
+    const STRIP_INC = { n: 0, full: 0, last: null }; if (typeof window !== 'undefined') window.FLYDIY_STRIPINC_STAT = STRIP_INC;
     const stripSigOf = () => { const m = new Map(); for (const a of world.aerodromes) if (a.premises && a.kind !== 'meadow' && a.kind !== 'water') { let s; try { s = JSON.stringify(a); } catch (e) { s = String(Math.random()); } m.set(a.id, s); } return m; };
     repaintStrips = (box) => {
       if (box !== undefined && stripSig && typeof window !== 'undefined' && window.FLYDIY_STRIPALWAYS !== true) {
         const now = stripSigOf(); let need = now.size !== stripSig.size;
         for (const [id, s] of now) { if (stripSig.get(id) !== s) { need = true; break; } }
         if (!need && box) for (const a of world.aerodromes) { if (!a.premises || !now.has(a.id)) continue; const r = (+a.len || 0) / 2 + 160;
-          if (a.x + r >= box.x0 && a.x - r <= box.x1 && a.z + r >= box.z0 && a.z - r <= box.z1) { need = true; break; } }
+          if (stripIncOn() ? stripReaches(a, box, 160) : (a.x + r >= box.x0 && a.x - r <= box.x1 && a.z + r >= box.z0 && a.z - r <= box.z1)) { need = true; break; } }
         if (!need) return false;
       }
-      stripSig = stripSigOf();
+      // WS-132 (30 Nov 2026, the user: "Any action on a runway, any site building, any road is taking almost 30 seconds to
+      // update"): ONLY THE STRIPS THE EDIT CONCERNS ARE STOOD AGAIN. A repaint stood EVERY premises strip of the island
+      // (23 on the user's AFB, each its fine pavement, its look canvas, its lights, its sock) because one was concerned.
+      // Now, when the strips are not merged (stripIncOn; ?stripinc=0 or FLYDIY_STRIPINC = false: every strip, as before): a
+      // strip whose composed record changed, a new or a gone one, one the edit's box reaches, and their NEIGHBOURS (a strip
+      // within 60 m of one of those, old place or new: its keep boxes name them); the others stay as they stand, their
+      // renderOrder re-ranked (it is the strips' length rank). The strips are no longer merged once an edit stood one
+      // (the merge disposes the per-strip geometry the next edit needs; it saved a handful of draws, G926).
+      const nowSig = stripSigOf();
+      // (A STRIP'S OWN EDIT TOO, 30 Nov evening: the hotfix's safe line - a strip whose record changed took the full repaint - is
+      //  lifted. The 'dependency' GATE STRIPINC had seen after a strip's length (two far strips, w6 and w8, unlike a full repaint)
+      //  was their WEATHER ROW: a weather strip's pavement row carries the soil's rung as it was when it was stood (uWet, the
+      //  puddles' depth, the ruts' and lumps' knobs) and wxGroundFrame re-applies the current rung at the next day tick - a full
+      //  repaint had simply stood them later. Nothing of one strip reads another but its keep boxes (within 30 m: the 60 m
+      //  neighbours here) and its length rank (re-applied below). ?stripinc=safe or FLYDIY_STRIPINC = 'safe': the hotfix's line.)
+      const safeLine = typeof window !== 'undefined' && (window.FLYDIY_STRIPINC === 'safe' || /[?&]stripinc=safe(?:&|$)/.test((typeof location !== 'undefined' && location.search) || ''));
+      let sigMoved = false; if (safeLine) { sigMoved = nowSig.size !== (stripSig ? stripSig.size : -1); if (!sigMoved && stripSig) for (const [id, sg] of nowSig) if (stripSig.get(id) !== sg) { sigMoved = true; break; } }
+      if (stripIncOn() && box !== undefined && !stripMerged.length && stripSig && !STRIPW.late.size && !sigMoved) {
+        const was = stripSig, ids = new Set();
+        for (const [id, sg] of nowSig) if (was.get(id) !== sg) ids.add(id);
+        for (const id of was.keys()) if (!nowSig.has(id)) ids.add(id);
+        if (box) for (const a of world.aerodromes) { if (!a.premises || !nowSig.has(a.id)) continue; if (stripReaches(a, box, 160)) ids.add(a.id); }
+        const placeOf = (sig) => { try { const q = JSON.parse(sig); return { x: +q.x, z: +q.z, len: +q.len || 0 }; } catch (e) { return null; } };
+        const places = []; for (const id of ids) { for (const sg of [was.get(id), nowSig.get(id)]) { if (sg) { const p = placeOf(sg); if (p) places.push(p); } } }
+        for (const a of world.aerodromes) { if (!nowSig.has(a.id) || ids.has(a.id)) continue;
+          for (const p of places) if (Math.hypot(a.x - p.x, a.z - p.z) - ((+a.len || 0) + p.len) / 2 < 60) { ids.add(a.id); break; } }
+        stripSig = nowSig;
+        for (const id of ids) unstandStrip(id);
+        for (const a of world.aerodromes) if (ids.has(a.id) && a.premises && a.kind !== 'meadow' && a.kind !== 'water') standStrip(a);
+        // the length rank of every strip stood (standStrip's own rule), the pavement meshes' order as a full repaint gives it
+        for (const [id, stood] of stripStood) { const a = world.aerodromes.find(q => q.id === id); if (!a) continue;
+          const rank = world.aerodromes.filter(b => b.len && b.kind !== 'meadow' && b.kind !== 'water' && (b.len < a.len || (b.len === a.len && String(b.id) < String(a.id)))).length;
+          for (const o of stood) if (o.isMesh && o.name === 'pavement:' + id) o.renderOrder = 1.99 + Math.min(19, rank) * 0.0005; }
+        STRIP_INC.last = { stood: ids.size, of: nowSig.size, ids: [...ids], at: Math.round(performance.now()) }; STRIP_INC.n++;
+        return true;
+      }
+      stripSig = nowSig;
       if (STRIPW.late.size) { STRIPW.late.clear(); STRIPW.jobs.clear(); }   // (NEAR FIRST: a repaint stands every strip whole, here - nothing left to land)
       unmergeStrips();
       for (const [id, stood] of stripStood) {
@@ -8407,9 +8498,15 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         stripStood.delete(id);
       }
       for (const a of world.aerodromes) if (a.premises && a.kind !== 'meadow' && a.kind !== 'water') standStrip(a);
-      mergeStrips();
+      STRIP_INC.full++;
+      if (!(stripIncOn() && box !== undefined) && !STRIPW.near && stripMergeOn()) mergeStrips();   // (WS-132: an edit's repaint leaves them unmerged - the next one stands one strip)
     };
-    if (!STRIPW.near) mergeStrips();   // (NEAR FIRST: the strips stay unmerged - see STRIPW)
+    // (WS-132, 30 Nov 2026: NOT MERGED BY DEFAULT - the merge disposes each strip's own geometry, so the scenery editor's first
+    //  edit had to stand every strip again (20 s on the user's 23); it saved about one draw (G926: strips 6 -> 5 meshes), and
+    //  near first already ships them unmerged - the draw order is each strip's renderOrder either way. ?stripmerge=1 or
+    //  window.FLYDIY_STRIPMERGE = true: merged, as before)
+    stripSig = stripSigOf();   // (WS-132: the strips as the load stood them - the first edit's repaint compares against it)
+    if (!STRIPW.near && stripMergeOn()) mergeStrips();   // (NEAR FIRST: the strips stay unmerged - see STRIPW)
     else { STRIPW.t0 = performance.now(); stripwPump(); }   // ...and the ones standing coarse land as their answers come
     if (PAV && PAV.onRebuild) PAV.onRebuild(() => { if (typeof window === 'undefined' || !window.WORLD || window.WORLD.scene === scene) repaintStrips(); });   // G928: the A/B stands them again the other way (this world's scene only)
   }
@@ -9214,7 +9311,10 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // G680: the callbacks held while the build was in slices (only a sliced build holds any: a synchronous one runs no
   // .then before it returns), each in a task of its own after the last slice - the cover ring's make, a rock job
   BUILT.done = true;
-  if (BUILT.q.length) { const q = BUILT.q.splice(0); const next = () => { const f = q.shift(); if (!f) return; try { f(); } catch (e) { console.warn('world: after the build', e); } if (q.length) setTimeout(next, 0); }; setTimeout(next, 0); }
+  if (BUILT.q.length) { const q = BUILT.q.splice(0); const next = () => { const f = q.shift(); if (!f) return; let r = null; try { r = f(); } catch (e) { console.warn('world: after the build', e); }
+      const on = () => { if (q.length) setTimeout(next, 0); };
+      if (r && typeof r.then === 'function') { const clear = () => { BUILT.wait = null; }; BUILT.wait = r.then(clear, clear); BUILT.wait.then(on); } else on(); };   // (PERF-WORLDBUILD, 24 Nov: a callback that hands back a promise is waited for - the trees' early upload before the replant)
+    setTimeout(next, 0); }
   return { worldUpdate, vis: VIS, sunw: SUNW,   // (G1080: the SHADOW-EYES A/B's handle)
     // F1: the TRUE visibility - what the eye can see through the mist we actually drew, as
     // against `day.visibilityKm`, which is what the day was AUTHORED with. The climate chantier

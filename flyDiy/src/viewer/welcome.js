@@ -195,7 +195,7 @@
   };
 
   // ---- THE SCREENS ------------------------------------------------------------------------------------------------
-  const BACKDROP = 'shot_2026-09-12_224119';   // the hangar Cub (media/tex/shots, shots_pack.json)
+  const BACKDROP = 'image-1793954989710_1';   // the float plane under the northern lights, the user's pick 29 Nov (media/tex/shots, shots_pack.json row 0)
   const CSS = `
 #welcome { position:fixed; inset:0; z-index:90; display:flex; align-items:center; justify-content:center; padding:16px; overflow:auto;
   background:#1a1815 center / cover no-repeat; color:#f4efe6; font:400 14px/1.45 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif; }
@@ -288,12 +288,18 @@
     if (o) o.remove();
     o = el('div'); o.id = 'welcome'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true');
     // THE BACKDROP (A0, the user 2026-10-03: "pick a nice screenshot to put behind - we'll update all these later"): the
-    // boot deck's own picture of the yellow Cub in the lit hangar, read off its <figure> in #bootShots (the build hashes
-    // the file name, so it is found, not spelled), darkened under the card. No picture (a rig, a trimmed deck): the plain.
+    // boot deck's own picture (29 Nov, the user's pick: the float plane under the northern lights), read off its
+    // <figure> in #bootShots (the build hashes the file name, so it is found, not spelled), darkened under the card.
+    // No picture (a rig, a trimmed deck): the plain. The picture is a whole 32:9 frame under `cover`: a narrower screen
+    // sees a cut centred on the figure's data-fx (the aeroplane's x in %), as the boot overlay does.
     try {
       const host = W.document.getElementById('bootShots'), imgs = host ? host.getElementsByTagName('img') : [];
       for (let i = 0; i < imgs.length; i++) { const u = imgs[i].getAttribute('src') || imgs[i].getAttribute('data-src') || '';
-        if (u.indexOf(BACKDROP) >= 0) { o.style.backgroundImage = 'linear-gradient(rgba(20,18,15,.58), rgba(20,18,15,.72)), url("' + u + '")'; break; } }
+        if (u.indexOf(BACKDROP) >= 0) {
+          o.style.backgroundImage = 'linear-gradient(rgba(20,18,15,.58), rgba(20,18,15,.72)), url("' + u + '")';
+          const fig = imgs[i].parentNode, fx = fig && fig.getAttribute ? parseFloat(fig.getAttribute('data-fx')) : NaN;
+          if (isFinite(fx)) o.style.backgroundPosition = 'center, ' + fx + '% 50%';
+          break; } }
     } catch (e) {}
     const card = el('div', 'wcard'); o.appendChild(card);
     card.appendChild(el('div', 'wbrand', ((typeof GAME_NAMES !== 'undefined' && GAME_NAMES.game) || 'the game')));   // WINGSMITH: the game's name (01_names.js)

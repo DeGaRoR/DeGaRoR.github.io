@@ -323,5 +323,28 @@ const W8 = world(withMicro('w7', MICRO8));
   if (L) for (let i = 0; i < pav.length / 4; i += 7) { const q = L.toLocal(pos[i * 3], pos[i * 3 + 2]), uv = L.f.toUV(q[0], q[1]); nn++; if (Math.abs(uv[0] - pav[i * 4]) > 0.01 || Math.abs(uv[1] + pav[i * 4 + 1]) > 0.01) flip++; }
   verdict(L && nn > 20 && flip === 0, `the ribbon's (u, v) is the field's (u, -v) at ${nn} vertices of w7 (${flip} off by more than 1 cm)`);
 }
+// ---- 6. THE EDITOR'S BUMP ROWS (WS-133, the user 30 Nov 13:10: "I can't set the bumpiness through the editor, I should be able") --
+// the inspector writes the strip's micro through PG.microSet; an edited knob moves the ground under a wheel (world.terrainH, what the
+// solver's wheels stand on) and survives the editor's save -> load with the same ground; bumpiness 0 takes the field away
+{
+  const PG = C.PREMISES_GEN;   // (the core's own: its STRIP_MICRO resolves the knobs)
+  const UI = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'premises_ui.js'), 'utf8');
+  verdict(typeof PG.microSet === 'function' && Array.isArray(PG.MICRO_ROWS) && /PG\.microSet\(x, 'chaos', v\)/.test(UI) && /for \(const \[k, label, lo, hi, st, unit\] of PG\.MICRO_ROWS\)/.test(UI),
+    'the strip inspector carries the bumps: the bumpiness and every knob row (' + (Array.isArray(PG.MICRO_ROWS) ? PG.MICRO_ROWS.map(q => q[0]).join(', ') : 'none') + ') through PG.microSet');
+  if (typeof PG.microSet === 'function') {
+    const J1 = JSON.parse(JSON.stringify(FIX)), w = J1.layers.runways.find(r => r.id === 'w5');
+    const W0 = world(FIX), A = W0.aerodromes.find(a => a.id === 'w5'), d = [Math.cos(A.hdg), Math.sin(A.hdg)], n = [-d[1], d[0]];
+    const wheel = []; for (let i = 0; i < 60; i++) { const u = (i / 59 - 0.5) * (A.len - 20), v = (i % 2 ? 1 : -1) * 1.1; wheel.push([A.x + d[0] * u + n[0] * v, A.z + d[1] * u + n[1] * v]); }
+    const H = Wx => wheel.map(p => Wx.terrainH(p[0], p[1]));
+    const h0 = H(W0); PG.microSet(w, 'lumps', 25); PG.microSet(w, 'swell', 50);
+    const W1 = world(J1), h1 = H(W1), dmax = Math.max(...h1.map((h, i) => Math.abs(h - h0[i])));
+    verdict(w.micro.lumps === 25 && w.micro.swell === 50 && w.micro.chaos === 0.4 && dmax > 0.02, 'w5 Cannery Runway: lumps 25 cm and swell 50 cm set through the editor\'s setter move the ground under the wheels (' + (dmax * 100).toFixed(1) + ' cm at most over ' + wheel.length + ' points of its lanes)');
+    const back = PG.unwrap(PG.envelope('jolene', PG.unwrap(JSON.stringify(J1)).rec)).rec, wb = back.layers.runways.find(r => r.id === 'w5');
+    const W2 = world(back), h2 = H(W2);
+    verdict(!!wb.micro && wb.micro.lumps === 25 && wb.micro.swell === 50 && h2.every((h, i) => h === h1[i]), 'the editor\'s save -> load keeps them: lumps ' + (wb.micro && wb.micro.lumps) + ', swell ' + (wb.micro && wb.micro.swell) + ', the same ground bit for bit');
+    PG.microSet(w, 'chaos', 0); const W3 = world(J1);
+    verdict(!('micro' in w) && ![...SM.live.values()].flat().some(s => s.id === 'w5'), 'bumpiness 0 takes the field away (no micro key, w5 published no more)');
+  }
+}
 console.log(fails ? 'GATE MICRO: FAIL' : 'GATE MICRO: PASS');
 process.exitCode = fails ? 1 : 0;

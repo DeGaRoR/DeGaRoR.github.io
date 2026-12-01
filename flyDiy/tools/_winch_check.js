@@ -49,25 +49,33 @@ const P0 = { x: aH.x - ux * (aH.len / 2 - 60), z: aH.z - uz * (aH.len / 2 - 60) 
 // one launch: o = { L (m of cable), relDeg, weak, releaseAt (m), T (s), pilot, after (s after the release), noLine }
 function launch(o) {
   o = Object.assign({ L: 1000, T: 150, after: 15 }, o || {});
-  const def = DEF0, sim = C.makeSim(def, W); sim.reset(0);
+  const def = o.key ? C.buildGen(DS.designBake(DS.ARCHETYPES.find(x => x.key === o.key).sel, DS.ARCHETYPES.find(x => x.key === o.key).over)) : DEF0, sim = C.makeSim(def, W); sim.reset(0);
   let hdg = Math.atan2(dz, dx);
   C.placeAtLineup(sim, aH, { x: P0.x, z: P0.z, hdg }, W, def.refs); for (let i = 0; i < 120; i++) sim.step(1 / 60);
   let xA = sim.axes()[0];
   if (-xA[0] * dx - xA[2] * dz < 0) { sim.reset(0); hdg += Math.PI; C.placeAtLineup(sim, aH, { x: P0.x, z: P0.z, hdg }, W, def.refs); for (let i = 0; i < 120; i++) sim.step(1 / 60); xA = sim.axes()[0]; }
+  // (o.tip: a glider on ONE wheel let down on its wingtip, as it waits on the grass - the placement stands it level: its
+  //  nodes rolled `tip` deg right about the fore-aft axis through the CG, then 2 s to settle onto the tip skid)
+  if (o.tip) { const c = sim.cgPos(), ax = sim.axes()[0], n = Math.hypot(ax[0], ax[1], ax[2]), k = [ax[0] / n, ax[1] / n, ax[2] / n], th = o.tip / 57.3, cs = Math.cos(th), sn = Math.sin(th);
+    for (let i = 0; i < sim.n; i++) { const r = [sim.p[i * 3] - c[0], sim.p[i * 3 + 1] - c[1], sim.p[i * 3 + 2] - c[2]], d = k[0] * r[0] + k[1] * r[1] + k[2] * r[2];
+      const x = [k[1] * r[2] - k[2] * r[1], k[2] * r[0] - k[0] * r[2], k[0] * r[1] - k[1] * r[0]];
+      for (let j = 0; j < 3; j++) { sim.p[i * 3 + j] = c[j] + r[j] * cs + x[j] * sn + k[j] * d * (1 - cs); sim.v[i * 3 + j] = 0; } }
+    for (let i = 0; i < 120; i++) sim.step(1 / 60); }
   sim.setEngine(0, { key: 'off' });
   const hook = WI.winchHookNodes(sim); let hx = 0, hz = 0; hook.nodes.forEach((i, k) => { hx += sim.p[i * 3] * hook.w[k]; hz += sim.p[i * 3 + 2] * hook.w[k]; });
   const ax = hx + dx * o.L, az = hz + dz * o.L, anchor = [ax, W.terrainH(ax, az) + WI.WINCH_FAIRLEAD.y, az];
   const sheet = C.machineSheet(def), Vs = sheet.Vs, vT = Math.max(1.6 * Vs, def.params.ap.VClimb * 1.15);
   const wn = WI.makeWinch({ anchor });
   const line = o.noLine ? null : WI.makeWinchLine(sim, wn, { hook, weak: o.weak, relDeg: o.relDeg, vTarget: vT, groundAt: (x, z) => W.terrainH(x, z) });
-  const hands = WI.makeWinchHands(sim, { ground: W.terrainH(hx, hz), vMin: 1.25 * Vs });
+  const hands = WI.makeWinchHands(sim, { ground: W.terrainH(hx, hz), vMin: 1.25 * Vs, wingRunner: o.wingRunner });
   const ap = o.pilot ? C.makePilot(sim, def, W) : null; if (ap) ap.setRoute(aH, aH);
-  const R = { mass: sim.totalM, hook: hook.nodes.length, vT, Vs, lift: null, rel: null, relT: null, relH: null, relV: null, relX: null, maxH: 0, bad: false, vdMax: 0, after: [], ms: 0, n: 0, line, wn, vClimb: [], handed: null };
+  const R = { mass: sim.totalM, hook: hook.nodes.length, vT, Vs, lift: null, rel: null, relT: null, relH: null, relV: null, relX: null, maxH: 0, bad: false, vdMax: 0, after: [], ms: 0, n: 0, line, wn, vClimb: [], handed: null, runMax: 0, bankG: 0, bank0: null };
   const dt = 1 / 60;
   for (let fr = 0, t = 0; fr < o.T * 60; fr++, t = fr * dt) {
     if (line) line.before();
     if (ap && !R.handed && line && !line.on && R.relT !== null && t - R.relT > 2) { R.handed = { t }; ap.reEngage({ phase: 'CLIMB' }); }
-    if (R.handed) ap.update(dt); else hands(line, dt);
+    if (R.handed) ap.update(dt); else { const hr = hands(line, dt); if (hr && hr.runF) R.runMax = Math.max(R.runMax, Math.abs(hr.runF)); }
+    if (R.lift === null && sim.wheelsOnGround()) { const b = Math.abs(Math.asin(Math.max(-1, Math.min(1, sim.axes()[2][1])))) * 57.3; if (R.bank0 === null) R.bank0 = b; R.bankG = Math.max(R.bankG, b); if (R.bank6 == null && Math.hypot(...sim.cgVel()) >= 6) R.bank6 = b; }   // (WS-090: the wings on the ground run)
     const a = process.hrtime.bigint(); sim.step(dt); R.ms += Number(process.hrtime.bigint() - a) / 1e6; R.n++;
     if (line) line.after(dt);
     if (sim.stats().bad) { R.bad = true; break; }
@@ -94,6 +102,18 @@ if (want('LAUNCH') || want('GLIDE')) {
   if (want('LAUNCH')) row('LAUNCH', ok, 'the motorglider (motor off, ' + f(L1.mass, 0) + ' kg; the hook ' + L1.hook + ' nodes) on 1000 m of cable to the winch, Jolene AFB 13/31 from runway 13\'s end: lift-off ' +
     (L1.lift ? f(L1.lift.t) + ' s, ' + f(L1.lift.V) + ' m/s, ' + f(L1.lift.x, 0) + ' m' : 'NONE') + '; the climb at ' + span(L1.vClimb) + ' m/s (the driver holds ' + f(L1.vT) + ', Vs ' + f(L1.Vs) + '); released at ' +
     (L1.relH != null ? f(L1.relH, 0) + ' m, ' + f(L1.relT, 0) + ' s, ' + f(L1.relV) + ' m/s, ' + f(L1.relX, 0) + ' m short of the winch (' + L1.rel + ')' : 'NEVER') + '; the line ' + f(L1.line.Tmax / 1000, 2) + ' kN at most (weak link ' + f(L1.line.weak / 1000, 1) + ' kN); the drum ' + f(L1.vdMax) + ' m/s at most');
+}
+// WS-090 (28 Nov - the register: "for sailplanes with a single/central wheel, keep the wings level during initial launch until
+// sufficient lift is generated, analogous to a person running alongside and holding the wingtip"): the LS4 - one wheel,
+// resting on a wingtip skid - on the cable, its winch hands with the person at the tip (tow.js makeWingRunner, as the car
+// tow's) and without, both let down 6 deg onto a tip first: the hand works, the wings are more level with it than without
+// as it lets go and over the whole ground run, and it lifts off. (Measured 28 Nov: the solver's LS4 does not stay on the
+// tip - rolled 6 deg it settles back to ~0.4 - so the row compares the run with and without the hand, not tip vs level)
+if (want('RUNNER')) {
+  const Rn = launch({ key: 'ls4', T: 20, after: 0, tip: 6 }), R0 = launch({ key: 'ls4', T: 20, after: 0, tip: 6, wingRunner: false });
+  row('RUNNER', !Rn.bad && Rn.lift && Rn.runMax > 0 && R0.runMax === 0 && Rn.bank6 != null && R0.bank6 != null && Rn.bank6 < R0.bank6 && Rn.bankG <= R0.bankG,
+    'the LS4 (one wheel, let down on a tip) on the cable: the hand at the tip ' + f(Rn.runMax, 0) + ' N at most (without the runner ' + f(R0.runMax, 0) + '); the bank on the ground run ' +
+    f(Rn.bank0) + ' deg settled, ' + f(Rn.bank6) + ' as the runner lets go at 6 m/s (without: ' + f(R0.bank6) + '), ' + f(Rn.bankG) + ' at most (without: ' + f(R0.bankG) + '); lift-off ' + (Rn.lift ? f(Rn.lift.t) + ' s, ' + f(Rn.lift.V) + ' m/s' : 'NONE') + (R0.lift ? ' (without: ' + f(R0.lift.t) + ' s)' : ' (without: NONE)'));
 }
 if (want('GLIDE')) {
   const A2 = L1.after, last = A2[A2.length - 1] || [0, 0, 0, 0, 0], vMin = Math.min(...A2.map(a => a[1])), vMax = Math.max(...A2.map(a => a[1])), bMax = Math.max(...A2.map(a => a[2]));

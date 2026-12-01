@@ -157,20 +157,16 @@ function makeTowHands(sim, o) {
   // holds the wings level - a vertical hand on the tip, a spring and a damper on the bank, at most WING_RUN.F - and runs
   // with it to WING_RUN.V (a sprint), then lets go; the ailerons have the air by then. Its tip: the node farthest to the
   // right at the start
-  let tip = -1, bank0 = null, pitch0 = null, head0 = null, runner = o.wingRunner !== false;
-  { const c0 = sim.cgPos(), z0 = sim.axes()[2]; let best = -1e9;
-    for (let i = 0; i < sim.n; i++) { const s = (sim.p[i * 3] - c0[0]) * z0[0] + (sim.p[i * 3 + 1] - c0[1]) * z0[1] + (sim.p[i * 3 + 2] - c0[2]) * z0[2]; if (s > best) { best = s; tip = i; } } }
+  // right at the start (makeWingRunner below - WS-090 shares it with the winch launch and a launch flown by hand)
+  let bank0 = null, pitch0 = null, head0 = null;
+  const runner = o.wingRunner !== false ? makeWingRunner(sim) : null;
   const hands = (tow, dt) => {
     const A = sim.axes(), xA = A[0], zR = A[2], cg = sim.cgPos(), agl = cg[1] - g0, v = sim.cgVel(), V = Math.hypot(v[0], v[1], v[2]);
     const pitch = Math.asin(cl(-xA[1], 1)) * 57.3, bankR = -Math.asin(cl(zR[1], 1)) * 57.3;
     const rate = bank0 == null || !(dt > 0) ? 0 : (bankR - bank0) / dt; bank0 = bankR;
     const pRate = pitch0 == null || !(dt > 0) ? 0 : (pitch - pitch0) / dt; pitch0 = pitch;
     const gam = Math.atan2(v[1], Math.hypot(v[0], v[2])) * 57.3;   // (the flight path's angle)
-    hands.runF = 0;
-    if (runner && tip >= 0 && V < WING_RUN.V && sim.wheelsOnGround() > 0) {
-      const F = cl(WING_RUN.k * bankR / 57.3 + WING_RUN.c * rate / 57.3, WING_RUN.F);   // (bank + = the right wing down: lift it)
-      sim.impulse(tip, 0, F * dt, 0); hands.runF = F;
-    } else if (V >= WING_RUN.V) runner = false;     // (let go - the run is over for good)
+    hands.runF = runner ? runner(dt) : 0;
     const fx = -xA[0], fz = -xA[2];
     let headL = 0;
     if (tow && tow.on) { const dx = tow.carP[0] - cg[0], dz = tow.carP[2] - cg[2], l = Math.hypot(dx, dz) || 1, ux = dx / l, uz = dz / l;   // the line's direction
@@ -202,6 +198,26 @@ function makeTowHands(sim, o) {
 }
 // (the runner: a hand of at most 200 N on the tip, ~700 N a radian of bank and its rate damped, to 6 m/s - a sprint)
 const WING_RUN = { V: 6, F: 200, k: 700, c: 250 };
+// THE WING RUNNER ON ITS OWN (WS-090, 28 Nov - the register: "for sailplanes with a single/central wheel, keep the wings
+// level during initial launch until sufficient lift is generated, analogous to a person running alongside and holding the
+// wingtip"): makeWingRunner(sim) -> run(dt), called once a 1/60 s step while the launch rolls; it returns the hand's force
+// (N, 0 once let go). The tow's hands carry one (above); the winch's hands carry one (winch.js makeWinchHands); a launch
+// flown BY HAND gets one from its mode (drive_mode.js / winch_mode.js towPre) - the person at the tip is there whoever flies
+function makeWingRunner(sim) {
+  const cl = (x, m) => Math.max(-m, Math.min(m, x));
+  let tip = -1, bank0 = null, on = true;
+  { const c0 = sim.cgPos(), z0 = sim.axes()[2]; let best = -1e9;
+    for (let i = 0; i < sim.n; i++) { const s = (sim.p[i * 3] - c0[0]) * z0[0] + (sim.p[i * 3 + 1] - c0[1]) * z0[1] + (sim.p[i * 3 + 2] - c0[2]) * z0[2]; if (s > best) { best = s; tip = i; } } }
+  return dt => {
+    if (!on || tip < 0) return 0;
+    const v = sim.cgVel(), V = Math.hypot(v[0], v[1], v[2]), bankR = -Math.asin(cl(sim.axes()[2][1], 1)) * 57.3;
+    const rate = bank0 == null || !(dt > 0) ? 0 : (bankR - bank0) / dt; bank0 = bankR;
+    if (V >= WING_RUN.V || sim.wheelsOnGround() === 0) { if (V >= WING_RUN.V) on = false; return 0; }   // (let go - the run is over for good)
+    const F = cl(WING_RUN.k * bankR / 57.3 + WING_RUN.c * rate / 57.3, WING_RUN.F);   // (bank + = the right wing down: lift it)
+    sim.impulse(tip, 0, F * dt, 0);
+    return F;
+  };
+}
 // (the angle of attack the hands allow on the line, deg: under 15 m up, and above)
 const TOW_AOA = { low: 6, high: 9 };
 
@@ -248,4 +264,4 @@ function towRingRig(T) {
   } };
 }
 
-if (typeof module !== 'undefined') module.exports = { towHookNodes, towNoseNodes, makeTowLine, makeTowHands, towRingRig, TOW_CG, WING_RUN, TOW_AOA };
+if (typeof module !== 'undefined') module.exports = { towHookNodes, towNoseNodes, makeTowLine, makeTowHands, makeWingRunner, towRingRig, TOW_CG, WING_RUN, TOW_AOA };

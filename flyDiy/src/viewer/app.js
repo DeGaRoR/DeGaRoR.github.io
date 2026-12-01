@@ -3683,8 +3683,8 @@
     // THE CABIN'S DARKNESS FOLLOWS THE GLAZING (G206.1), as in the editor
     if (typeof AEROSKIN !== 'undefined' && AEROSKIN.aeroSetCabin)
       AEROSKIN.aeroSetCabin(THREE, {
-        coverage: Object.keys(mats).some(k => mats[k] && mats[k].fin === 'glass')
-          ? 1 : 0.4 });
+        coverage: AEROSKIN.aeroCabinCoverage(Object.keys(mats).some(k => mats[k] && mats[k].fin === 'glass'),
+                                             curDef && curDef.spec) });   // WS-039: an open frame is not darkened
     // ...AND THE FOOTWELL'S (G272): the box the crew layer measured, in this
     // aeroplane's own frame through the join; an aeroplane without a dash
     // (or a payload from before it) has none
@@ -4733,6 +4733,8 @@
     // (a map over objects that exist anyway; no frame reads it until a break)
     // (G1858, DMG-WALL: meshes0 - each bucket's own mesh by its payload key, before the fold and the still merge rename
     // them: what the wall's records read their section from; parentOf - each mesh's parent as built, as DMG-D4b keeps it)
+    // WS-063: the wheels turn as wholes - aeroRestBake bakes their meshes' rest place in craft space, so the grime turns with them
+    grp.userData.aeroSpin = wheelParts.map(w => w.obj).filter(Boolean);
     const wreckBuild = { geoOf: new Map(), parentOf: new Map(), meshes0: Object.assign({}, meshes), keyOf: keyOfMesh, rigsAll: null };   // (keyOf: G1860, DMG-D4b's debris)
     grp.traverse(o => { if (!o.isMesh || !o.geometry) return; wreckBuild.parentOf.set(o, o.parent);
       if (o.geometry.attributes.position) wreckBuild.geoOf.set(o.geometry.attributes.position, o.geometry); });
@@ -5017,6 +5019,7 @@
   // stick's second axis and the drawn castor stood on the runway 3.7 m
   // from its node (the user: "my tail wheel went flying meters away").
   const vCtl = new THREE.Vector3(), vCtl2 = new THREE.Vector3();
+  const LIV_CM = new THREE.Matrix4(), LIV_R = new THREE.Matrix4();   // WS-105: the livery frame's cage -> model map, its root (poseModel)
   const mBasis = new THREE.Matrix4(), vX = new THREE.Vector3(),
         vY = new THREE.Vector3(), vZ = new THREE.Vector3(),
         vSpin = new THREE.Vector3();          // G59.1 prop shaft axis
@@ -5157,13 +5160,32 @@
     // payload cage -> model as x aft, y up, z left), so this is a change of
     // ROOT and nothing else — which is why the flight branch is untouched.
     if (window.AEROSKIN && window.AEROSKIN.aeroSetCraft) {
-      const mnt = (showCage && window.CAGE_JOIN && window.CAGE_JOIN.mount)
+      // WS-105: THE MOUNT ONLY WHILE THE CAGE IS WHAT IS DRAWN. craftInShed (the take-off portraits, the heroes) hides the
+      // cage (edSit) and shows the flown model with showCage still set - the flown model's livery was then read in the
+      // cage mount's frame, off by however far the take-off pose stood from it (the 29 Nov stills: the Chinook's black
+      // band larger under the glazing in every --takeoff shot, master and fix alike)
+      let cageHid = false; try { cageHid = !!(edSit && edSit.visible === false); } catch (e) {}   // (edSit is declared below: a boot-time pose must not throw)
+      const mnt = (showCage && !cageHid && window.CAGE_JOIN && window.CAGE_JOIN.mount)
         ? window.CAGE_JOIN.mount() : null;
       if (mnt) {
         mnt.updateWorldMatrix(true, false);
         // the cage's own axes: x lateral, z forward, y up (`aft` flips along)
         window.AEROSKIN.aeroSetCraft(THREE, mnt.matrixWorld,
           { lateral: 'x', along: 'z', up: 'y', aft: true });
+      } else if (model.data && Array.isArray(model.data.cageM) && model.data.cageM.length === 16) {
+        // WS-105 (the user 29 Nov: "there is still a discrepancy in the livery coordinates for the chinook; there is a
+        // bigger black section below the glazing in the world than in the editor. Ensure the rotation is well taken into
+        // account"): THE CAGE VISUAL'S VERTICES ARE NOT ROTATED CAGE AXES. The bake maps mount-local -> (-z, y, x) and
+        // then through the G54.2 / G337 basis (the body axis and the structure's up: a turn by the axis's inclination and
+        // the shear between the two - 3.7 deg on the default build, more on the Chinook), so model.grp-local read as plain
+        // rotated cage axes tilted every side / plan box against the editor's: the Chinook's black band (m5, side) sat
+        // lower aft and higher fore. The root here is model.grp times the bake's own cage -> model map (data.cageM), so
+        // vCraftPos is the MOUNT-LOCAL point - the editor's frame, axes and origin - for every box decal, the grunge,
+        // the holes and the marks that read uCraftInv.
+        model.grp.updateWorldMatrix(true, false);
+        LIV_CM.set(...model.data.cageM);
+        LIV_R.copy(model.grp.matrixWorld).multiply(LIV_CM);
+        window.AEROSKIN.aeroSetCraft(THREE, LIV_R, { lateral: 'x', along: 'z', up: 'y', aft: true });
       } else {
         model.grp.updateWorldMatrix(true, false);
         window.AEROSKIN.aeroSetCraft(THREE, model.grp.matrixWorld,
@@ -5227,7 +5249,7 @@
     // 1/60 moved the control surfaces at half their speed. A rig and the old clock read 1/60, as before.
     // (G2111: a catch-up pose - craftInShed / craftInWorld showing the hidden model - reuses this frame's linkage: the step
     // is stateful and runs once a frame)
-    const link = catchUp && model._lastLink ? model._lastLink : model.link.step(sim.ctl, frameDt());
+    const link = catchUp && model._lastLink ? model._lastLink : (manual ? model.link.snap(sim.ctl) : model.link.step(sim.ctl, frameDt()));
     model._lastLink = link;
     // G2111 (GARAGE-LAPTOP): NOT DRAWN, NOT DEFORMED. In the shed the editor's cage stands and the flown model hides behind it
     // (applyStand: model.grp.visible false), yet the control check's sweep moved its controls every frame and the skin was
@@ -8124,6 +8146,7 @@
   // aeroplane steers to. Its layers are the rail's `patterns` flyout; off by
   // default, so nothing on screen changes until asked.
   let patVis = null, patVisOld = null, patVisK = -1, patLegsRef = null;
+  let patWatch = null;   // WS-144: the field the overlay was built for, and its lights as built ({ id, st, papi })
   const patOnGet = () => {
     try { return patOn; } catch (e) { return { graph: false, slope: false, targets: false, map: false }; }
   };
@@ -8145,6 +8168,7 @@
     const gy = (x, z) => (world && typeof world.terrainH === 'function')
       ? world.terrainH(x, z) : (from.elev || 0);
     try {
+      patWatch = { id: from.id, st: st || null, papi: JSON.stringify(from.papi || null) };
       patVis = window.PATTERN_VIS.buildPatternVis(THREE, P, gy,
         { patternPath: (typeof patternPath === 'function') ? patternPath : null, aero: from });   // G434: the record says PAPI, VASI or none at each end
       scene.add(patVis.group);
@@ -8468,13 +8492,13 @@
     pilotChoice = e.target.value;
     // mid-flight the change takes effect through a fresh departure; in the
     // garage it simply decides who flies the next roll-out
-    if (!inGarage) fullReset();
+    if (!inGarage) restartFlight();   // WS-087
   };
   if ($('selPersona')) $('selPersona').onchange = e => {
     personaLoad();
     personaChoice = e.target.value === 'custom' || PERSONA_ORDER.includes(e.target.value) ? e.target.value : 'expert';
     personaSave();
-    if (!inGarage) fullReset();
+    if (!inGarage) restartFlight();   // WS-087
   };
   // THE FLOATS IN FLIGHT (H1, G383). A float build carries sim.hydro — the
   // hull each float declares (32_hydro.js) and the four frame nodes its
@@ -8521,6 +8545,9 @@
   //   and fading with age. Two per float when planing: the step's own.
   // Cheap: one Points and one ribbon mesh per float, fixed buffers, on
   // `craft` in world coordinates. Nothing here touches the physics.
+  // WS-091 (MOBILE-LOOP 2): the phone PROFILE's fx 'few' (profile.js; ?fx=full gives the preset's back): the dust's few
+  // tier, no rain streaks, the water's spray pools halved - read when each pool is made
+  const FX_FEW = () => { try { return !!(window.PROFILE && window.PROFILE.is && window.PROFILE.is('fx', 'few')); } catch (e) { return false; } };
   const SPRAY_N = 1400, WAKE_N = 48;   // (G2838b: many small drops - the pool per float)
   let waterFx = null;
   // G2090 (WATER-LOOK): THE WET BODY'S SPRAY POOL - a build without floats meets the water on its belly, its flying
@@ -8537,7 +8564,7 @@
   function wetPoolGet() {
     if (typeof location !== 'undefined' && /[?&]waterfx=0(?:&|$)/.test(location.search)) return null;
     if (wetPool || !window.SPRAY || !THREE.InstancedBufferGeometry) return wetPool;
-    wetPool = SPRAY.make(THREE, WET_N); wetPool.mesh.visible = false;
+    wetPool = SPRAY.make(THREE, FX_FEW() ? WET_N >> 1 : WET_N); wetPool.mesh.visible = false;   // (WS-091: halved on the phone's few)
     scene.add(wetPool.mesh);
     return wetPool;
   }
@@ -8559,7 +8586,7 @@
     const nF = HY.floats.length;
     // THE SPRITES (H7.1, G460.9): spray.js's instanced quad batch - lit, soft, motion-stretched, two kinds
     // (droplets and puffs); the Points (0.1 m additive squares) are the fallback without the module
-    const NP = SPRAY_N * nF;
+    const NP = (FX_FEW() ? SPRAY_N >> 1 : SPRAY_N) * nF;   // (WS-091: halved on the phone's few)
     let spray = null, pts2;
     if (window.SPRAY && THREE.InstancedBufferGeometry) { spray = SPRAY.make(THREE, NP); pts2 = spray.mesh; }
     else {
@@ -9022,7 +9049,7 @@
   function dustMake() {
     if (dustFx || DUST_Q === 0 || typeof DUST === 'undefined' || !THREE.InstancedBufferGeometry) return dustFx;
     const G = window.GFX && window.GFX.get ? window.GFX.get() : null;
-    const sys = DUST.makeSystem((G && (G.build || G.preset)) || 'gamer');
+    const sys = DUST.makeSystem(FX_FEW() ? 'few' : ((G && (G.build || G.preset)) || 'gamer'));   // (WS-091: the phone's few)
     const draw = DUST.make(THREE, sys);
     draw.mesh.visible = false; scene.add(draw.mesh);
     const wetR = { R: null };
@@ -9150,7 +9177,7 @@
   }
   function syncRainFx(dt) {
     const R = typeof CLOUDS !== 'undefined' && CLOUDS.ready ? CLOUDS.rain : 0, G = window.GFX && window.GFX.get ? window.GFX.get() : null;
-    const pick = RAIN_Q === 0 ? 'off' : ((G && G.rain) || 'auto');
+    const pick = RAIN_Q === 0 ? 'off' : FX_FEW() ? 'off' : ((G && G.rain) || 'auto');   // (WS-091: no streaks on the phone's few)
     const tier = pick === 'auto' ? (G && /^(laptop|potato|retro)$/.test(G.preset || '') ? 'lean' : 'full') : pick;   // auto: lean on the light presets
     glassRainFrame(dt, R, RAIN_Q === 0);   // the drops on the glass (the streaks' tier does not switch them; ?rain=0 does)
     // NO FREEZE WHEN THE FIRST SHOWER COMES (RAIN, 21 Nov; the user's table rows 8-9: no frame over 100 ms in flight): the streaks'
@@ -9223,6 +9250,7 @@
       const g = o.geometry, P = g.attributes.position, R = g.attributes.aRest, ix = g.index, n = ix ? ix.count : P.count;
       M4.multiplyMatrices(inv, o.matrixWorld);
       const at = (i, out) => { const k = ix ? ix.getX(i) : i;
+        if (R && R.getW(k) > 2.5) { out[0] = R.getX(k); out[1] = R.getY(k); out[2] = R.getZ(k); return; }   // WS-063: already craft
         if (R && R.getW(k) > 1.5) v.set(R.getX(k), R.getY(k), R.getZ(k)); else v.set(P.getX(k), P.getY(k), P.getZ(k));
         v.applyMatrix4(M4); out[0] = v.x; out[1] = v.y; out[2] = v.z; };
       for (let i = 0; i + 2 < n; i += 3) {
@@ -9711,7 +9739,14 @@
       // names the section directly. r128 stamps `materialIndex` on the face
       // for multi-material geometry; the group scan is the fallback for a
       // build where it does not.
-      const names = o.userData && o.userData.matNames;
+      // WS-020 (the user's register, 24 Nov: "the engine is not selectable even in the inside view"): only the cage's
+      // OWN mesh answers by its draw group. A layer's mesh may carry matNames too - the engine's (PROPER-COWLS, 9 Nov:
+      // its emCase / emBarrel groups for the cowl's tools) - and read as a cage face it named no part, so the click
+      // fell to the Fuselage; inside a `cageLayer:` group it answers by its name and its layer, as every layer does
+      let inLayer = false;
+      for (let q = o.parent; q && q !== edSitP; q = q.parent)
+        if ((q.name || '').lastIndexOf('cageLayer:', 0) === 0) { inLayer = true; break; }
+      const names = !inLayer && o.userData && o.userData.matNames;
       if (names && h.face) {
         let mi = h.face.materialIndex;
         if (mi == null && o.geometry.groups && h.faceIndex != null) {
@@ -10397,6 +10432,14 @@
     apWhyTick();   // G3560 (AP-HONEST): a go-around, a divert, an abort - said the moment the pilot says it
     // G202: the PAPI reads the aeroplane's position; the planned legs are
     // drawn the moment the pilot plans them
+    // WS-144 (the user 1 Dec: "the papi/vasi lights do not disappear when unselected"): THE FIELD'S LIGHTS AS THE RECORD SAYS
+    // NOW - an edit of "lights at end k" (none, a PAPI, a VASI) rebuilds the overlay on the next frame; a field taken away
+    // takes it (one find over the fields and two short strings a frame)
+    if (patVis && patWatch) {
+      const cur = world.aerodromes.find(a => a.id === patWatch.id);
+      if (!cur) { patternVisFor(null); patWatch = null; }
+      else if (JSON.stringify(cur.papi || null) !== patWatch.papi) patternVisFor(cur, patWatch.st);   // (its slope and legs re-taken below: patVisK, patLegsRef reset)
+    }
     if (patVis) {
       if (patVis.papiUpdate) {   // G449: the PAPI's lenses at the runway lights' level (a lamp judged at the day's exposure, dimmed back through the night's schedule)
         const cgP = sim.cgPos(), exP = (window.GFX && GFX.exposureBase && GFX.exposureBase() != null) ? GFX.exposureBase() : 0.92;
@@ -10567,7 +10610,7 @@
     prefSet('flydiy.flManual', on ? '1' : '0');
     // G2480: in the air the pilot's rudder and aileron become the hand's trims (the elevator always did); on the
     // ground they start centred. Hand -> pilot: what only the hand writes leaves with it (sim_host handOff, the same)
-    if (on) { INP.seed(sim.ctl, { air: sim.wheelsOnGround() === 0 }); stillT = 0; }
+    if (on) { INP.seed(sim.ctl, { air: sim.wheelsOnGround() === 0, takeover: by === 'takeover' }); stillT = 0; }
     else {
       sim.ctl.brakeD = 0; sim.ctl.wr = null;
       ap.reEngage({ phase: resyncPhase() });
@@ -14117,8 +14160,11 @@
       if (!went) phoneFlyNote('bad', 'Could not start the test flight: this browser would not open the test field. Try again, or reload the page.');
       return went;
     }
+    // MOBILE-LOOP 3: the one-page trip rolls out on the test field in this page (below, the desktop's own); floats as above
+    if (PHONE_PAGE && floatsOn()) { phoneFlyNote('bad', PHONE_FLY_FLOATS); return false; }
     const fp = card && card.fp;
     rollOut(() => {
+      if (PHONE_PAGE) phoneFlyNote(null);   // (MOBILE-LOOP 3: the hand-off screen went with the reload; here, with the roll-out)
       started = true;
       setManual(false);
       if (ap && ap.setCard && card && (card.alt || card.V)) {
@@ -14689,10 +14735,10 @@
           .filter(Boolean).join(' · ');
         R('held', flew || '— never settled on the leg', short || !flew ? 'warn' : '');
         // G208: the elevator the pilot held on the settled leg, as the trim
-        // clicks the hand would set (input.js TRIM_STEP 0.02 per click)
+        // clicks the hand would set (input.js TRIM_STEP 0.002 per click)
       }
       if (rep.trimDe != null && isFinite(rep.trimDe)) {
-        const k = Math.round(rep.trimDe / 0.02);
+        const k = Math.round(rep.trimDe / 0.002);
         R('trim flown', k === 0 ? 'neutral'
           : Math.abs(k) + (Math.abs(k) === 1 ? ' click ' : ' clicks ') + (k > 0 ? 'nose up' : 'nose down'));
       }
@@ -15180,11 +15226,20 @@
     if (want.indexOf('thrust') >= 0 && A.thrust) {
       const r = row('aid.thrust'), col = r && r.level !== 'pass' ? lvlC(r) : C.thrust;
       for (const t of A.thrust) {
+        // WS-027: THE ARROW IS THE FORCE - along the thrust's own direction (t.dir: the drawn shaft's, tilt and all, pointing
+        // where the thrust pushes, a pusher's too), the thrust line through the aeroplane along it, and the offset from the
+        // CG square to that line (it was all drawn level along -x, whatever the tilt)
         const p = t.at, L = 1.0 + 1.2 * Math.min(1, t.T / 3000);
-        rod(p, [p[0] - L, p[1], p[2]], col, 0.03, true);
-        seg([p[0] + 1.2, p[1], p[2]], [cg[0] - 2.5, p[1], p[2]], col);           // the thrust line, through the aeroplane
-        seg([cg[0], cg[1], 0], [cg[0], p[1], 0], col);                           // its offset from the CG
-        label([cg[0] - 0.9, p[1] + 0.25, 0], 'thrust ' + R2(Math.abs(t.dy)) + ' m ' + (t.dy >= 0 ? 'above' : 'below') + ' the CG', col,
+        // (WS-065: the flown line, t.force - the solver's own axis: a rod's params.thrAxis, else the body line turned by the tilt)
+        const d = Array.isArray(t.force) ? t.force : Array.isArray(t.dir) && Math.hypot(t.dir[0], t.dir[1]) > 1e-6 ? t.dir : [-1, 0, 0];
+        const along = k => [p[0] + d[0] * k, p[1] + d[1] * k, p[2]];
+        rod(p, along(L), col, 0.03, true);
+        const reach = Math.abs((cg[0] - p[0]) * d[0] + (cg[1] - p[1]) * d[1]) + 2.5;
+        seg(along(-1.2), along(reach), col);                                      // the thrust line, through the aeroplane
+        const k0 = (cg[0] - p[0]) * d[0] + (cg[1] - p[1]) * d[1];                 // the foot of the CG on the line
+        const foot = [p[0] + d[0] * k0, p[1] + d[1] * k0, 0];
+        seg([cg[0], cg[1], 0], foot, col);                                        // its offset from the CG
+        label([foot[0] - 0.9, foot[1] + 0.25, 0], 'thrust ' + R2(Math.abs(t.dy)) + ' m ' + (t.dy >= 0 ? 'above' : 'below') + ' the CG', col,
               'full power: nose-' + (t.Mup >= 0 ? 'up ' : 'down ') + Math.round(Math.abs(t.Mup)) + ' N m' + (t.elev != null ? ' · ' + Math.round(t.elev * 100) + ' % elevator' : ''));
       }
     }
@@ -17445,8 +17500,21 @@
   function gfWait(id) { const G = LAB.gfS; return (G.passed[id] || !G.running) ? Promise.resolve() : new Promise(res => { const w = G.waits[id]; G.waits[id] = () => { if (w) w(); res(); }; }); }
   function gfEvent(ms, d) { try { if (window.FLIGHT_REC && window.FLIGHT_REC.event) window.FLIGHT_REC.event('gf', ms, d); } catch (e) {} }
   // armed as the boot's screen is done with: the run starts gfS.delayMs after the garage is on screen
+  // MOBILE-LOOP 3 (the S20, 29 Nov): on a driver WITHOUT KHR_parallel_shader_compile every program link blocks the page, and
+  // the world built behind the live garage froze the phone's garage for seconds at a time (its own log: 'world' 10.5 s with
+  // 10 programs, 'settle' 15.6 s, 'craft' 11.3 s with 76; the worst frame 10.4 s, 16 freezes in a minute). So the phone's
+  // one-page trip (PHONE_PAGE) on such a driver HOLDS the run: armed, never started behind the garage - the first Test
+  // starts it and joins it under the roll-out's screen (rollOut: gfRun + gfJoin), the user's "one loading sequence"; the
+  // world stays built for every later trip. ?phbehind=1 builds behind the garage anyway (the measure's other arm);
+  // ?phbehind=0 holds on any driver (GATE PHONETRIP: the node page links "in parallel" and runs garage-first only on ?boot=garagefirst).
+  function gfHeld() {
+    if (typeof PHONE_PAGE === 'undefined' || !PHONE_PAGE) return false;   // (GATE GARAGEFIRST's sandbox has no PHONE_PAGE)
+    try { const m = /[?&]phbehind=([01])(&|$)/.exec(location.search || ''); if (m) return m[1] === '0'; } catch (e) {}   // (?phbehind=0 holds on any driver: the node gate)
+    try { return !(renderer.extensions && renderer.extensions.has && renderer.extensions.has('KHR_parallel_shader_compile')); } catch (e) { return true; }
+  }
   function gfArm() {
     const G = LAB.gfS; if (G.armed) return; G.armed = true;
+    if (gfHeld()) { G.held = true; G.why = 'held for the first Test (no parallel shader compile)'; gfEvent(null, 'the world held for the first Test - this driver links on the page'); return; }
     try { for (const k of ['pointerdown', 'pointermove', 'wheel', 'keydown']) window.addEventListener(k, () => { G.inputAt = performance.now(); }, { capture: true, passive: true }); } catch (e) {}
     const wait = () => {
       if (G.done || G.running) return;
@@ -17471,8 +17539,10 @@
     window.FLYDIY_WORLD_BUDGET = { left: () => G.deadline - performance.now() };
     // (the user, 23 Nov 22:10: "turn them on by default" - the strips stood coarse for a moment and the settle on the near set,
     //  PERF-WORLDBUILD's two switches with a visible state: on under the live host, ?nearfirst=0 and ?settle=0 turn each off)
-    // (26 Nov, the user on L40N: the trees drawn as black stand-ins under load, "unacceptable at any level of detail": the two
-    //  world-build switches with a visible state are OFF again - ?nearfirst=1 and ?settle=near turn them on)
+    // (26 Nov, the user on L40N: the trees drawn as black stand-ins under load - the two were turned OFF. 29 Nov, the user: "Turn
+    //  them on now" - four cold loads with Go at once on a busy box (29 Nov 11:17-11:34) showed no black tree in the world; they are
+    //  ON again under the live host, ?nearfirst=0 and ?settle=0 turn each off)
+    if (!window.FLYDIY_WORLD_DEFAULTS) window.FLYDIY_WORLD_DEFAULTS = { nearfirst: true, settle: 'near' };
     let i = 0;
     const end = () => {
       G.running = false; G.done = true; G.step = null; G.ms = Math.round(performance.now() - G.t0); tripClose(t); behind(false);
@@ -17797,6 +17867,16 @@
     // produced kept disappearing. It empties, it does not close.
     $('tsum').textContent = '';
     railPhase = ''; setRail(null);
+  }
+  // WS-087 (the user's register: "Restarting a flight does not offer autopilot ... can leave the player unable to
+  // proceed"): fullReset leaves the flight NOT started, held for #bGo - but the fl2 screen has no #bGo (flight.css hides
+  // it: "No Fly ... Restart is in the pause menu"), and the autopilot toggle shows only once a flight has started
+  // (G3325). The pause menu's Restart left the aeroplane on its stand, held, no Go and no autopilot. A restart from
+  // the flight (the pause menu, the trailer row, a pilot or a persona changed mid-flight) now starts the new flight
+  // itself wherever no Go is shown, as #bGo's own reset-and-go always did (fullReset(); started = true)
+  function restartFlight() {
+    fullReset();
+    if (!inGarage && !driveOn() && document.body && document.body.classList.contains('fl2')) started = true;
   }
   $('bReset').onclick = fullReset;
   // G3325: the toggle hands the aeroplane over, either way (the key's apToggle the same); the state for the story's cards
@@ -22045,7 +22125,7 @@
     // the pause menu takes the rail's items (G3740 pages) and the bottom row's Restart; the log in one press
     const pg = (keys) => body => { for (const k of keys) { const d = FL_SEC_BY[k], b = flSection(body, k, d.head || d.label, d.sub); if (!b) continue;
       try { (FL_SEC_BUILD[k] || FL_BUILD[k])(b); } catch (e) { flNote(b, 'This section failed to build: ' + (e && e.message)); } } };
-    window.FLYDIY_MENU.add({ k: 'restart', label: 'Restart the flight', when: () => gmFlying(), act: () => { gmOpen(false); fullReset(); }, before: 'contracts' });
+    window.FLYDIY_MENU.add({ k: 'restart', label: 'Restart the flight', when: () => gmFlying(), act: () => { gmOpen(false); restartFlight(); }, before: 'contracts' });   // WS-087
     if (window.DRIVE) window.DRIVE.menu();   // TOW-LAUNCH: the menu's Drive row
     window.FLYDIY_MENU.add({ k: 'camera', label: 'Camera', when: () => !inGarage, page: pg(['camera']), before: 'graphics' });
     window.FLYDIY_MENU.add({ k: 'display', label: 'Display', when: () => !inGarage, page: pg(['instruments', 'map', 'trace', 'screen']), before: 'graphics' });
@@ -22768,7 +22848,12 @@
   // runs exactly as it did: the world's boot rows, the parked cook, the flown bake, the world's compile / frames, the
   // craft's programs, the recheck's re-plan (with bake and craft out it would run the flown bake - the study's §1.3),
   // the sim worker, the setup screen (the flight's options and its Fly) and the roll-out itself
-  const GARAGE_ONLY = !!(typeof window !== 'undefined' && window.PROFILE && window.PROFILE.is && window.PROFILE.is('boot', 'garage'));
+  // MOBILE-LOOP 3 (WS-086 + WS-096): PHONE_PAGE - the phone's one-page trip (profile.js trip 'page', ?phtrip=1): the garage
+  // page boots on the test field (build.js's world choice), garage-first builds it behind the garage, and the test flight is
+  // the in-page roll-out / roll-in - so it is NOT garage-only: the world's boot runs, minus the desktop's extras (below:
+  // no tree models, no parked aeroplanes, no setup screen - the phone's Test is the bench's / the menu's / the plaque's)
+  const PHONE_PAGE = !!(typeof window !== 'undefined' && window.PROFILE && window.PROFILE.is && window.PROFILE.is('boot', 'garage') && window.PROFILE.is('trip', 'page'));
+  const GARAGE_ONLY = !PHONE_PAGE && !!(typeof window !== 'undefined' && window.PROFILE && window.PROFILE.is && window.PROFILE.is('boot', 'garage'));
   // G1898: ?damage=1|0 - the damage layer for this page's flights (and the worker's, through its init), ahead of
   // GEN_DAMAGE_DEFAULT; a build's own params.damage still wins
   try { const m = /[?&]damage=([01])(&|$)/.exec(location.search || ''); if (m) window.FLYDIY_DAMAGE = m[1] === '1'; } catch (e) {}
@@ -23320,7 +23405,7 @@
   // first time you roll out (rollOutScreen below), with the tree ring, the
   // atlases and the world's shaders. Only the tree bins are asked for now,
   // so they are in by the time the ring is grown.
-  bootStep('treeBins', 'the tree models', 1, () => { if (!GARAGE_ONLY && typeof treeWarm === 'function') treeWarm().catch(() => {}); });   // G2100: no trees in the phone garage
+  bootStep('treeBins', 'the tree models', 1, () => { if (!GARAGE_ONLY && !PHONE_PAGE && typeof treeWarm === 'function') treeWarm().catch(() => {}); });   // G2100: no trees in the phone garage
   bootStep('aircraft', 'building your aeroplane', 6, () => {
     const sel = $('selAc');
     if (sel) sel.value = 'gen';
@@ -23363,7 +23448,7 @@
     }
     setAircraft('gen');
   });
-  bootStep('garage', 'raising the shed', 15, () => { enterGarage(); if (!GARAGE_ONLY) setupOpen(); });   // (G2100: the phone garage has no flight to set up)   // B8: the setup screen from here (the shed and the aeroplane stand)
+  bootStep('garage', 'raising the shed', 15, () => { enterGarage(); if (!GARAGE_ONLY && !PHONE_PAGE) setupOpen(); });   // (G2100: the phone garage has no flight to set up)   // B8: the setup screen from here (the shed and the aeroplane stand)
   // THE EDITOR IS HELD FROM ITS BOOT TO THE END OF THE SEED (G995; parked.js holdEditor's lesson, A4-FREEZE). The
   // page's own first build (CAGE_UI_BOOT) arms the editor's timers - the autosave's touch, BENCH_DIRTY's fingerprint,
   // the energy layer's 120 ms commitLater -> GARAGE_SPEC.update - and those used to fire after the seed, in the same
@@ -23429,6 +23514,7 @@
   // - under the loading screen, where the seconds belong. PARKED.ready after
   // this: a build the world editor parks later captures on the spot.
   if (!GARAGE_ONLY && !GF_BOOT && !PHONE_FLY) bootStep('parked', 'parking the other aeroplanes', 8, () => {   // G2100: no world, no parked aeroplanes (G3791: none on the phone's test field either - its heap)
+    if (PHONE_PAGE) return;   // (MOBILE-LOOP 3: none on the phone's one-page test field either, under ?boot=loadfirst too)
     if (window.PARKED && window.PARKED.captureAll) window.PARKED.captureAll();
   });
   // (B9: before the commit too - a capture puts the player's build back through the editor, as the batch does)
@@ -24135,9 +24221,20 @@
     const Wm = typeof window !== 'undefined' && window.WINCH_MODE; if (Wm && Wm.tow && Wm.tow.active) return Wm;
     const D = typeof window !== 'undefined' && window.DRIVE_MODE; return D && D.tow && D.tow.active ? D : null;
   }
-  function towWanted() {
+  // genEngineless(): the build has no powerplant. WS-057 (28 Nov - the register: "Sailplanes remain stationary and special
+  // launch options do not appear"): an ENGINELESS card (the LS4: the cage's engine switch off) keeps its engines[0] entry,
+  // flagged `none` (60_gen_spec genUnpowered: the entry's shape kept for its readers), so def.params.nEngines reads 1, never
+  // 0 - and this file took the sailplane for a powered aeroplane: no tow at the roll-out (it stood still on the runway)
+  // and the chooser's fields in place of its launches. The flag is the truth; the count stays for a card with no entry
+  function genEngineless() {
     if (curKey !== 'gen' || !def) return false;
     if (def.params && def.params.nEngines === 0) return true;
+    if (typeof genUnpowered === 'function' && genSpec && genUnpowered(genSpec)) return true;
+    return !!(def.params && def.params.prop && def.params.prop.Tstatic === 0);   // (the build's own word: a propeller of nothing, 64_gen_build)
+  }
+  function towWanted() {
+    if (curKey !== 'gen' || !def) return false;
+    if (genEngineless()) return true;
     if (genSpec && genSpec.motorOff === true) return true;
     if (START.mode === 'cartow' || START.mode === 'winch') return true;   // (the sandbox's start chooser: the car tow or the winch picked)
     try { return /[?&]tow(=1|=on|&|$)/.test(location.search); } catch (e) { return false; }
@@ -24269,7 +24366,10 @@
   const START = { mode: null, push: null };
   const startStory = () => { try { return !!(typeof DAY_CLOCK !== 'undefined' && DAY_CLOCK.isCareer && DAY_CLOCK.isCareer()); } catch (e) { return false; } };
   const startKind = () => (window.VEHICLE_KIND ? window.VEHICLE_KIND(genSpec || null) : 'plane');
-  const startPowered = () => !(curKey === 'gen' && def && ((def.params && def.params.nEngines === 0) || (genSpec && genSpec.motorOff === true)));
+  // a glider's build (WS-057): one wheel on the centreline (the monowheel) or a tow release fitted - a sailplane, a motor glider
+  const startGliderBuild = () => { const g = curKey === 'gen' && genSpec && genSpec.gear;
+    return !!(g && (g.mono === true || g.towHook === 'nose' || g.towHook === 'cg' || (genSpec.cage && Math.round(+genSpec.cage.towHook || 0) > 0))); };
+  const startPowered = () => !(curKey === 'gen' && def && (genEngineless() || (genSpec && genSpec.motorOff === true)));   // (WS-057: the engineless flag, genEngineless above)
   const CAR_PACK = ['cars_car', 'cars_lods', 'vehicle', 'vehicle_drive', 'vehicle_island', 'drive_mode'];
   const startFieldWords = { water: 'a water base', field: 'an aerodrome' };
   const startAero = id => (world.aerodromes || []).find(a => a.id === id) || null;
@@ -24292,20 +24392,24 @@
           sub: p.what === 'field' ? 'an aerodrome\'s stand' : p.what === 'town' ? 'the town' : 'a place by the road', ok: true }));
       }
       const gear = routeGear(true);
+      let pre = [];
       if (startPowered()) {
         const L = startPlaneFields(gear, false);
         if (floatBuild()) L.push({ id: 'trailer:HOME', mode: 'trailer', label: 'From the trailer', sub: 'behind the car on Jolene AFB 13/31, flown off it', ok: !!startAero('HOME') });
-        return L;
+        // WS-057 (28 Nov): a MOTOR GLIDER (one wheel on the centreline, or a tow release fitted) takes off on its motor from
+        // the fields AND is offered the glider's launches below - its motor off for the launch (towTick, pushTick)
+        if (!startGliderBuild()) return L;
+        pre = L;
       }
       const alt = startAero('tw_ski'), home = startAero('HOME'), al = a => (a && typeof stripAllows === 'function' ? stripAllows(gear, a) : { ok: !!a, why: 'no such field' });
       const pa = al(alt), ta = al(home);
       // (THE USER'S LAUNCH RULE, 13 Nov: from the altiport a glider starts by a simple PUSH only; the car tow and the winch
       //  only on a flat, long runway - Jolene AFB, HOME, alone. The car tow first: the user's glider start)
-      return [
+      return pre.concat([
         { id: 'cartow:HOME', mode: 'cartow', label: 'The car tow', sub: 'on a line behind the car down Jolene AFB 13/31, released at height', ok: !!home && ta.ok, why: !home ? 'no Jolene AFB' : ta.ok ? undefined : ta.why },
         { id: 'push:tw_ski', mode: 'push', label: 'A push off Skyline Altiport', sub: 'down its 10 % slope, lifted off over the edge', ok: !!alt && pa.ok, why: !alt ? 'no altiport on this island' : pa.ok ? undefined : pa.why },
         { id: 'winch:HOME', mode: 'winch', label: 'A winch launch', sub: 'on the cable to the club winch at the far end of Jolene AFB 13/31, released at the top', ok: !!home && ta.ok, why: !home ? 'no Jolene AFB' : ta.ok ? undefined : ta.why },
-      ];
+      ]);
     },
     async destinations(startId) {
       if (startStory()) return [];
@@ -24403,7 +24507,7 @@
     // the menu's trailer row (a float or hull build): on the trailer at the runway, or back to the water - each a restart
     if (window.FLYDIY_MENU) window.FLYDIY_MENU.add({ k: 'trailer', label: () => TRAILER.want ? 'Back to the water' : 'Launch from the trailer',
       when: () => !inGarage && (trailerAble() || TRAILER.want),
-      act: () => { window.FLYDIY_MENU.close(); TRAILER.want = !TRAILER.want; TOWS.failed = null; fullReset(); }, before: 'contracts' });
+      act: () => { window.FLYDIY_MENU.close(); TRAILER.want = !TRAILER.want; TOWS.failed = null; restartFlight(); }, before: 'contracts' });   // WS-087
     window.addEventListener('keydown', e => { if (e.code === 'KeyR' && towOn() && cam.mode !== 'free') { towOn().towRelease(); e.preventDefault(); } });
   }
   // THE SCENERY MODE (the world rail, 2026-09-24; the user: "launch only the graphics parts of the game, at least not

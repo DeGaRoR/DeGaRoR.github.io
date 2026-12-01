@@ -234,7 +234,7 @@ var RADIO_TALK = (function () {
     fit(c);
     const S = [];
     if (opt && opt.tuneIn) {
-      const a = idSeg(c, wx), b = wxSeg(c, wx);
+      const a = idSeg(c, wx), b = opt.noWx ? null : wxSeg(c, wx);   // (WS-104: noWx = no climate yet, the loading)
       if (a) S.push(a); if (b) S.push(b);
       c.n++;
       return S;
@@ -244,7 +244,7 @@ var RADIO_TALK = (function () {
       let x = null;
       if (t === '@id') x = idSeg(c, wx);
       else if (t === '@ba') x = backSeg(c, tr);
-      else if (t === '@wx') x = wxSeg(c, wx);
+      else if (t === '@wx') x = opt && opt.noWx ? null : wxSeg(c, wx);
       else if (SCRIPT.segments[t]) { const sg = SCRIPT.segments[t]; x = segOf(sg.cat, t, sg.items, /call|interview|officer/.test(sg.cat) ? R_TURN : R_SENT); if (sg.th) { x.th = sg.th; x.st = sg.st; } }
       if (x) S.push(x);
     }

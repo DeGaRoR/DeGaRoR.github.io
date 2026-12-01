@@ -529,6 +529,14 @@ const AERO_BY_CONS = {
                 bead: 'bareAlu', seal: 'rubber', fire: 'fireFoil',
                 edge: 'acrylicEdge', sill: 'sillAlu', doorPad: 'pleatLeather',
                 hdl: 'headliner', wall: 'trimVinyl' },
+  // WS-041 (EDITOR-WINS 5, the user 29 Nov: "Do exactly like the steel tubes and give Alu material"): the aluminium
+  // tube is the steel tube's row - its fabric skin and its whole tube idiom (_cage_gen.js consG 4) - with bare alloy
+  // for the tubes; it fell through to tubeFabric's steelTube before (no row of its own)
+  aluTube:    { skin: 'fabric', rail: 'fabric', pillar: 'fabric',
+                struct: 'bareAlu', panel: 'panelMetal', pad: 'leatherDark',
+                bead: 'bareAlu', seal: 'rubber', fire: 'fireFoil',
+                edge: 'acrylicEdge', sill: 'sillAlu', doorPad: 'pleatLeather',
+                hdl: 'headliner', wall: 'trimVinyl' },
   wood:       { skin: 'ply', rail: 'ply', pillar: 'ply',
                 struct: 'spruce', panel: 'panelMetal', pad: 'leatherDark',
                 bead: 'bareAlu', seal: 'rubber', fire: 'fireFoil',
@@ -2251,6 +2259,25 @@ function aeroSetCraft(THREE, rootMatrixWorld, axes) {
   if (rootMatrixWorld) inv.copy(rootMatrixWorld).invert();
   U.uCraftInv.value.copy(P).multiply(inv);
 }
+// WS-105 (the user 29 Nov: "a bigger black section below the glazing in the world than in the editor. Ensure the
+// rotation is well taken into account, and all other parameters"): THE FLOWN MODEL'S CRAFT MAP, model -> craft. The
+// garage reads the livery in the cage MOUNT's frame (x lateral, z forward, y up); a flown / parked model's vertices are
+// mount-local carried by the bake's own map, the payload's cageM (row-major: -> (-z, y, x) -> the G54.2 / G337 basis,
+// a turn and a shear), so the garage's frame on a model is P(the cage's axes) x cageM^-1. Every reader of a model's
+// craft frame takes it from here: the flown bake's atlas, the parked bake's and each parked placement (app.js poseModel
+// roots aeroSetCraft at model.grp x cageM, the same map). A payload with no cageM keeps the plain model axes (x aft,
+// y up, z left) - the old map, which is this one exactly when the basis is square.
+function aeroCraftOfModel(THREE, cageM, out) {
+  const M = out || new THREE.Matrix4();
+  if (Array.isArray(cageM) && cageM.length === 16 && cageM.every(Number.isFinite)) {
+    const C = new THREE.Matrix4().set(...cageM);
+    if (Math.abs(C.determinant()) > 1e-9) {
+      const P = new THREE.Matrix4().set(1, 0, 0, 0, 0, 0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1);   // aeroSetCraft's P for { lateral x, along z, aft, up y }
+      return M.copy(P).multiply(C.invert());
+    }
+  }
+  return M.set(0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1);
+}
 // ===========================================================================
 // THE MARKINGS OF A GIVEN AEROPLANE, from its spec (G160).
 // ===========================================================================
@@ -3582,6 +3609,7 @@ const AERO_MAIN_VS = `
   // carries its motion in modelMatrix, so it turns with its own paint as before. No rest (the editor, a bench): the posed one, as before.
   vec3 aeroRestP = aRest.w > 1.5 ? aRest.xyz : transformed;
   vCraftPos = (uCraftInv * modelMatrix * vec4(aeroRestP, 1.0)).xyz;
+  if (aRest.w > 2.5) vCraftPos = aRest.xyz;   // WS-063: a spinning wheel's place, baked in craft space - its grime turns with it
   // ...AND WHICH WAY THE SURFACE FACES, IN THE SAME FRAME (2026-09-11). A
   // marking that must land on ONE SIDE of a thin surface cannot be decided
   // from the position: both faces of a centreline fin are the same 30 mm from
@@ -3609,6 +3637,20 @@ const AERO_MAIN_VS = `
 function aeroRestBake(THREE, obj) {
   let done = 0;
   if (!obj || !obj.traverse) return 0;
+  // WS-063 (the user's register: "wheel weathering remains stationary when the wheel rotates"): a WHEEL turns as a whole
+  // in its modelMatrix, so its craft place - where the grime is read - turned under a pattern fixed to the aeroplane.
+  // The objects the flown model lists as spinning (obj.userData.aeroSpin, app.js buildModel: its wheel parts) bake their
+  // meshes' rest place IN CRAFT SPACE (w 3: the flight's frame, model.grp's axes as app.js aeroSetCraft hands them -
+  // lateral z, along x, up y), read as it is: the grime rides the tyre round. Everything else: the object's rest, w 2
+  const spin = obj.userData && Array.isArray(obj.userData.aeroSpin) && obj.userData.aeroSpin.length
+    ? new Set(obj.userData.aeroSpin.filter(Boolean)) : null;
+  let craftM = null;
+  if (spin && THREE.Matrix4) {
+    obj.updateWorldMatrix(true, true);
+    craftM = new THREE.Matrix4().set(0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1)
+      .multiply(new THREE.Matrix4().copy(obj.matrixWorld).invert());
+  }
+  const spun = o => { for (let q = o; q && q !== obj; q = q.parent) if (spin.has(q)) return true; return false; };
   obj.traverse(o => {
     if (!o.isMesh || !o.geometry) return;
     const a = o.geometry.attributes, pa = a && a.position;
@@ -3616,6 +3658,15 @@ function aeroRestBake(THREE, obj) {
     const ms = Array.isArray(o.material) ? o.material : [o.material];
     if (!ms.some(m => m && (m.userData || {}).aeroskin)) return;
     const p = pa.array, n = pa.count, r = new Float32Array(n * 4);
+    if (craftM && !o.isSkinnedMesh && spun(o)) {
+      const M = new THREE.Matrix4().multiplyMatrices(craftM, o.matrixWorld), e = M.elements;
+      for (let i = 0; i < n; i++) { const x = p[i * 3], y = p[i * 3 + 1], z = p[i * 3 + 2];
+        r[i * 4] = e[0] * x + e[4] * y + e[8] * z + e[12]; r[i * 4 + 1] = e[1] * x + e[5] * y + e[9] * z + e[13];
+        r[i * 4 + 2] = e[2] * x + e[6] * y + e[10] * z + e[14]; r[i * 4 + 3] = 3; }
+      o.geometry.setAttribute('aRest', new THREE.BufferAttribute(r, 4));
+      done++;
+      return;
+    }
     for (let i = 0; i < n; i++) { r[i * 4] = p[i * 3]; r[i * 4 + 1] = p[i * 3 + 1]; r[i * 4 + 2] = p[i * 3 + 2]; r[i * 4 + 3] = 2; }
     o.geometry.setAttribute('aRest', new THREE.BufferAttribute(r, 4));
     done++;
@@ -4735,6 +4786,17 @@ function aeroSetFootwell(THREE, fw) {
   U.uFootB.value.x = fw.strength != null ? Math.max(0, Math.min(1, +fw.strength))
                                          : AERO_FOOT.strength;
 }
+// WS-039 (the user's register, 27 Nov: "even a small piece of glazing (a windscreen on an otherwise open, skinless
+// fuselage) darkens the entire fuselage structure, including fully exposed members. Apply interior darkening only to
+// genuinely enclosed glazed structures"): THE COVERAGE, ONE RULE for the four doors that set it (the editor, the flown
+// model, a parked one, the flown bake) - a skinned body with glass 1, a skinned body without 0.4 (the combing and the
+// floor, G206.1), an OPEN frame (the covering off) 0: its members are outside whatever glass it carries.
+// `spec` a build ({ cage, fuselage }) or a bare cage P; absent covering = skinned, as every build before
+function aeroCabinCoverage(hasGlass, spec) {
+  const c = spec && (spec.cage || spec);
+  const open = (c && c.skinOn != null && !+c.skinOn) || !!(spec && spec.fuselage && spec.fuselage.covering === 'open');
+  return open ? 0 : hasGlass ? 1 : 0.4;
+}
 function aeroSetCabin(THREE, o) {
   if (o && o.coverage != null) AERO_CABIN.coverage = Math.max(0, Math.min(1, +o.coverage));
   const amt = AERO_LAB.gain.cabin != null ? AERO_LAB.gain.cabin : AERO_CABIN_DEF;
@@ -5648,7 +5710,8 @@ function aeroGlass(THREE, o) {
   // few hours while the pane's alpha still hung off the specular; with
   // transmission gone (measured out, above) the alpha is the opacity and
   // the exemption was unjustified complexity, so it went.
-  m.envMapIntensity = m.userData.env0 * AERO_ENV_F;
+  m.envMapIntensity = m.userData.env0 * AERO_ENV_F * AERO_GLASS_K;   // (x the room's glass factor: aeroSetGlassRoom)
+  if (AERO_GLASS_ENV) m.envMap = AERO_GLASS_ENV;                     // (the room's glass reflections, the studio's)
   m.onBeforeCompile = AEROGLASS_HOOK;
   m.fog = false;      // S4: the pane is an additive pass in the near field - no aerial perspective on it
   AERO_POOL.set(key, m);
@@ -5987,7 +6050,31 @@ function aeroSetGlassBlend(THREE, linear) {
 function aeroSetEnv(f) {
   AERO_ENV_F = f;
   for (const m of AERO_BUILT)
-    m.envMapIntensity = (m.userData.env0 || 1) * f;
+    m.envMapIntensity = (m.userData.env0 || 1) * f * (m.userData.aeroFinish === 'glass' ? AERO_GLASS_K : 1);
+}
+// THE ROOM'S GLASS FACTOR (MOBILE-LOOP 2, WS-052; the user: "Glass is barely visible when using the phone interface").
+// A pane is seen by what it reflects (the add pass) and what it darkens (the multiply pass). In the shed both have
+// something to work on: a lit room to mirror, a lit cabin and floor behind. The phone's black studio (studio.js) has
+// neither: the multiply darkens black, and the reflection is a near-black dome at the factor no room ever set (1) - so
+// the glass vanished. Scaling that reflection alone did nothing (the K ladder 1-5 on the box's card, 29 Nov: under 25
+// pixels of a 640 x 720 still moved - a multiple of black is black). So the studio gives the PANES their own, lighter
+// reflections (a second bake: the same soft boxes in a grey dome - studio.js) while it stands, and puts the room's back
+// when it goes; the metals keep the look the user tuned on the S20 (PHONE-1b). k still scales the panes' intensity.
+// Every pane built after takes both at birth.
+let AERO_GLASS_K = 1, AERO_GLASS_ENV = null;
+function aeroGlassRoomOn(m) {
+  m.envMapIntensity = (m.userData.env0 || 1) * AERO_ENV_F * AERO_GLASS_K;
+  if ((m.envMap || null) !== AERO_GLASS_ENV) { m.envMap = AERO_GLASS_ENV; m.needsUpdate = true; }
+}
+// scene: the room's scene, walked too - a pane CLONED off the pool (app.js's per-mesh copies) is not in AERO_BUILT, and
+// after a restored context it kept the old bake, disposed (GATE PHONEFX caught it, 29 Nov)
+function aeroSetGlassRoom(k, env, scene) {
+  AERO_GLASS_K = k > 0 ? +k : 1;
+  AERO_GLASS_ENV = env || null;
+  const fix = m => { if (m && m.userData && m.userData.aeroFinish === 'glass') aeroGlassRoomOn(m); };
+  for (const m of AERO_BUILT) fix(m);
+  if (scene && scene.traverse) scene.traverse(o => { if (o.isMesh) for (const m of (Array.isArray(o.material) ? o.material : [o.material])) fix(m); });
+  return AERO_GLASS_K;
 }
 
 // the pool is keyed on look, so a rebuild reuses; this is for a teardown that
@@ -6003,12 +6090,12 @@ if (typeof window !== 'undefined')
                       AERO_GLASS, AERO_SKIN_ROLES, aeroFinishFor, aeroIsSkin, GLASS_MATS, aeroGlassMat,
                       aeroMaterial, aeroGlass,
                       aeroGlassTint, aeroGlassCompanion, GLASS_DEF,
-                      aeroGlassSpec,
-                      aeroIsInside, aeroCabinHook, aeroSetCabin, aeroSetFootwell, aeroSetHoles,
+                      aeroGlassSpec, aeroSetGlassRoom, get glassRoomK() { return AERO_GLASS_K; }, get glassRoomEnv() { return AERO_GLASS_ENV; },
+                      aeroIsInside, aeroCabinHook, aeroSetCabin, aeroCabinCoverage, aeroSetFootwell, aeroSetHoles,
                       aeroRestBake,   // G2750
                       AERO_CABIN_DEF, aeroDecOk,
                       aeroSetEnv, aeroSetGlassBlend, aeroGlassLinear, aeroDispose, aeroLinear, AERO_TEX,
-                      aeroSetDecals, aeroSetCraft,
+                      aeroSetDecals, aeroSetCraft, aeroCraftOfModel,
                       aeroDecalsFor, aeroApplySpecDecals, AERO_DEC_DEF,
                       aeroDecalText,
                       aeroAtlas, aeroPageRect, AERO_MAXD, AERO_ATLAS_N,
@@ -6056,4 +6143,4 @@ if (typeof module !== 'undefined')
                      AERO_SEC, aeroSecResolve, aeroBaseReach, aeroFinishLegacy, aeroPlaneClone, aeroPlaneRepaint, aeroDupe,
                      AERO_FINISH_DEF, AERO_LAB_FIELDS, AERO_LAB_GRAM,
                      AERO_GAIN_DEF, GLASS_DEF, aeroIsInside, AERO_CABIN_DEF,
-                     aeroDecOk, aeroRestBake };
+                     aeroDecOk, aeroRestBake, aeroCraftOfModel };

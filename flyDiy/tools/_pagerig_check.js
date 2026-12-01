@@ -39,6 +39,21 @@ ok(/\/\^flydiy\\\\\.\//.test(code) && /sessionStorage\.setItem\("page_rig_wiped"
 ok(/HARD CAP/.test(code) && /process\.exit\(3\)/.test(code) && /clearTimeout\(capT\)/.test(code), '4d the hard cap (exit 3), disarmed by close()');
 ok(['mode-fly', 'rollShot', 'mode-ws', "BOOT.state !== 'gone'", 's.t'].every(k => P.SIMT.includes(k)), "4e flying = BOOT gone + mode-fly + no rollShot + no mode-ws + the sim's clock");
 ok(/--user-data-dir=' \+ udd/.test(code) && /mkdtempSync/.test(code) && /--headless=new/.test(code), '4f headless=new, a fresh profile folder of its own');
+// 4k-4m PAGE-RIG-FLY (1 Dec): the cover is waited for, never pressed through - flyStep's table, the COVER probe on a stub BOOT,
+// and fly()'s loop pressing Go only on flyStep's 'press'
+{ const S = P.flyStep, up = { up: true }, down = { up: false };
+  const cov = B => new Function('window', 'return ' + P.COVER)({ BOOT: B });
+  const cl = cov({ state: 'loading', busy: () => false, current: { key: 'world: impostors' } }), cb = cov({ state: 'gone', busy: () => true, current: null }),
+        cg = cov({ state: 'gone', busy: () => false, current: null }), cn = new Function('window', 'return ' + P.COVER)({});
+  ok(typeof S === 'function' && S(up, false, 0, 8) === 'wait' && S(up, false, 8, 8) === 'wait' && S(down, false, 0, 8) === 'press' && S(down, false, 1, 8) === 'press' &&
+     S(down, false, 8, 8) === 'stop' && S(down, true, 3, 8) === 'done' && S(up, true, 1, 8) === 'done' && S(null, false, 0, 1) === 'press',
+     "4k flyStep: the cover up -> wait (whatever the presses), down -> press until the tries are spent, then stop; flying -> done");
+  ok(cl.up === true && cl.state === 'loading' && cl.current === 'world: impostors' && cb.up === true && cg.up === false && cn.up === false && cn.state === 'none',
+     "4l COVER: BOOT not 'gone' or busy() -> up, BOOT.current named; gone and idle -> down; no BOOT -> down");
+  const flyBody = (code.match(/rig\.fly = async[\s\S]*?\n  \};/) || [''])[0];
+  ok(/const step = flyStep\(c, flying, presses, tries\)/.test(flyBody) && /if \(step === 'wait'\)[\s\S]{0,400}continue;\s*\}\s*await rig\.ev\("\(\(\) => \{ const b = document\.getElementById\('bGo'\)/.test(flyBody) &&
+     (flyBody.match(/getElementById\('bGo'\)/g) || []).length === 2 && /coverMs = fo\.coverMs \|\| 360000/.test(flyBody),
+     "4m fly() presses Go only past flyStep's 'wait' (one press site besides the live run's), the cover waited up to 6 min"); }
 ok(/gl\.readPixels/.test(code) && /AA\.render = function/.test(code), '4g the grab: FLYDIY_AA.render wrapped, readPixels after it');
 const parses = js => { try { new Function('return ' + js); return true; } catch (e) { console.log('    ' + e.message); return false; } };
 ok(parses(P.PAGE_HOOK) && parses(P.WHY) && parses(P.SIMT), '4h the page-side code (the grab hook, WHY, the flying test) parses');

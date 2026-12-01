@@ -341,6 +341,11 @@
       if (B._shotWant !== f) return;               // another picture was asked for since
       for (const g of (B._shots || [])) if (g !== f && g.classList) g.classList.remove('on');
       f.classList.add('on');
+      // WS-097 (MOBILE-LOOP 4, the user 29 Nov: landscape is the phone's way): the picture's focus (data-fx, the aeroplane's
+      // x in % - LOADING-SHOTS-2) says which side the aeroplane stands on; the panel takes the other (phone.css, the phone in
+      // landscape alone). No focus: no side, the panel where it always was
+      try { const bt = $('boot'), fx = parseFloat(f.getAttribute && f.getAttribute('data-fx'));
+        if (bt && bt.setAttribute) { if (isFinite(fx) && fx < 45) bt.setAttribute('data-fside', 'r'); else if (bt.removeAttribute) bt.removeAttribute('data-fside'); } } catch (e) {}
     };
     const im = fetchShot(f);
     if (im && im.complete === false && im.addEventListener) { im.addEventListener('load', swap); im.addEventListener('error', swap); }

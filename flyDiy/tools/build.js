@@ -662,7 +662,7 @@ const MANIFEST = {
     // stands its planes in app.js's REF_MOUNT.bpGroup.
     // blueprint_library.js before it (G573.2): the prepared sheets, a plain
     // table (window.BLUEPRINT_LIBRARY) that blueprint.js reads lazily.
-              'wing_struct.js', 'vehicle_kind.js', 'garage.js', 'plane_thumb.js', 'plane_fiche.js', 'fiche_board.js', 'fiche_mass.js', 'fiche_kit.js', 'fiche_physics.js', 'storage_ui.js', 'workshop.js', 'plaque.js', 'stickers.js', 'bench_worker.js', 'bench.js', 'accept_rec.js', 'refplane.js', 'blueprint_library.js', 'blueprint.js',
+              'wing_struct.js', 'vehicle_kind.js', 'ref_block.js', 'garage.js', 'plane_thumb.js', 'plane_fiche.js', 'fiche_board.js', 'fiche_mass.js', 'fiche_kit.js', 'fiche_physics.js', 'storage_ui.js', 'workshop.js', 'plaque.js', 'stickers.js', 'bench_worker.js', 'bench.js', 'accept_rec.js', 'refplane.js', 'blueprint_library.js', 'blueprint.js', 'bp_view.js',
               'sim_host.js', 'sim_view.js', 'sim_link.js', 'sheet_link.js',
     // plane_thumb.js (G3800, the user's VIGNETTE) after garage.js: window.PLANE_THUMB, the plane cards' side profile -
     // drawn by the page's renderer once a saved build stands still (garage.js saveAs / loadSlot), the stock / candidate
@@ -853,6 +853,10 @@ const MANIFEST = {
     '_pod_gen.js',
     '_cage_pod.js',
     '_cage_join.js',        // the physics-bearing table (G45)
+    // REF-WIZARD (WS-101): the drafting table's pure projection and its reading of a drawn scene, for the garage's
+    // blueprint view (src/viewer/bp_view.js) - the same files table.js, quickshot --sheet and GATE DRAFTING run
+    'drafting/dt_core.js',
+    'drafting/dt_build.js',
     '_cage_ui.js',
   ],
 };
@@ -1067,10 +1071,14 @@ function buildViewer(core) {
   // pictures when the roll-out screen opens). An <img src> under display:none
   // is still fetched: all nine pictures used to race the boot's own bytes.
   const esc = t => String(t || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  // LOADING-SHOTS-2 (29 Nov): the pictures are whole 32:9 frames; the page cuts them per screen (object-fit: cover)
+  // around the row's focus `fx` (the aeroplane's x in %), so a narrow screen keeps the aeroplane, not the empty sky
   const figures = shots.map((r, i) => {
     const set = r.set === 'world' ? 'rollout' : 'garage';
     const img = i === 0 ? `src="${r.src}" fetchpriority="high"` : `data-src="${r.src}"`;
-    return `<figure class="bs" data-set="${set}"${r.txt ? ` data-txt="${esc(r.txt)}"` : ''}><img ${img} alt="" decoding="async"><figcaption>${esc(r.cap)}</figcaption></figure>`;
+    const fx = Number.isFinite(r.fx) ? Math.max(0, Math.min(100, r.fx)) : null;
+    const pos = fx === null ? '' : ` style="object-position:${fx}% 50%;transform-origin:${fx}% 55%"`;
+    return `<figure class="bs" data-set="${set}"${fx === null ? '' : ` data-fx="${fx}"`}${r.txt ? ` data-txt="${esc(r.txt)}"` : ''}><img ${img}${pos} alt="" decoding="async"><figcaption>${esc(r.cap)}</figcaption></figure>`;
   }).join('\n');
   let bodyHtml = fillGameName(read(path.join(VIEW_DIR, V.body)), V.body);
   bodyHtml = fill(bodyHtml, 'SHOTS', figures);
@@ -1281,7 +1289,9 @@ function buildViewer(core) {
   window.FLYDIY_BOOT = window.FLYDIY_BOOT.then(function () {
     // G2100 (MOBILE-GARAGE 1): the phone profile (profile.js - ?profile=phone, or welcome.js on a phone or tablet, chosen
     // by now) boots the garage alone: the island is never fetched, the world is the analytic one (as ?world=none)
-    if (window.PROFILE && window.PROFILE.is('boot', 'garage')) { name = 'none'; window.FLYDIY_WORLD = 'none'; }
+    // MOBILE-LOOP 3 (WS-086): the one-page trip (PROFILE trip 'page', ?phtrip=1) boots the garage on the test field
+    // instead, built behind it - the test flight is then the in-page roll-out
+    if (window.PROFILE && window.PROFILE.is('boot', 'garage')) { name = window.PROFILE.is('trip', 'page') ? 'testfield' : 'none'; window.FLYDIY_WORLD = name; }
     // G3791 (PHONE-TESTFLIGHT): the phone's test flight (profile.js, the flight variant: boot 'testfield') boots the test
     // field whatever the menu saved - a few KB of world (makeWorld's opts.flat), never the island
     else if (window.PROFILE && window.PROFILE.is('boot', 'testfield')) { name = 'testfield'; window.FLYDIY_WORLD = 'testfield'; }

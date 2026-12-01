@@ -155,6 +155,12 @@ var AUDIO_MUSIC = (function () {
   // bed; a late tune-in (the broadcast script still loading when the station was tuned) talks over a track at most
   // TUNE_LATE_S into it
   const TALK_UP_S = 6, TUNE_LATE_S = 10;
+  // WS-104 RADIO JOLENE LIVE ON THE LOADING (the user, 29 Nov: "radio Jolene live during the loading for now, turned on by
+  // default"): the song taken over from the menu owes the tune-in too; on a loading screen Norman's ID talks over it at
+  // any point with TUNE_ROOM_S of it left (the menu's song joins 15-60 % in: the 10 s rule would never let him in), else at
+  // the next song. While the world has no climate the weather is left out (it would read calm): it comes in a later break.
+  // A break running when the loading ends is NOT cut if the song plays on into the garage or the flight.
+  const TUNE_ROOM_S = 20;
   // G1683 THE RECORDED VOICE's level: its clips are levelled to VOICE_LUFS (prep_voice.js; the catalogue's render.lufs),
   // the tracks to LUFS_TARGET - the radio gain lifts the clips by the difference, then VOICE_K (the voice over the music)
   const VOICE_LUFS = -20;
@@ -449,12 +455,12 @@ var AUDIO_MUSIC = (function () {
   }
   function switchTo(c) {
     const prev = PS[S_CUR], a = PS[S_ACT];
-    cancelTalk();
+    const at = a >= 0 ? DK[a * K_N + K_TRACK] : -1, playsOn = a >= 0 && c >= 0 && eligible(at, c);
+    if (!playsOn) cancelTalk();   // WS-104: a break over a song that plays on into the new context runs to its end
     PS[S_CUR] = c; PS[S_GAP] = -1; PS[S_RETRY] = 0;
-    const at = a >= 0 ? DK[a * K_N + K_TRACK] : -1;
     // a preloaded deck for the old context goes
     for (let k = 0; k < 2; k++) if (DK[k * K_N + K_STATE] === ST_LOADED && !eligible(DK[k * K_N + K_TRACK], c)) release(k);
-    if (a >= 0 && c >= 0 && eligible(at, c)) return;   // the track plays on into the new context
+    if (playsOn) return;   // the track plays on into the new context
     if (a >= 0) {
       const pos = DK[a * K_N + K_POS];
       // (a loading screen never resumes: each one deals a new song)
@@ -482,7 +488,10 @@ var AUDIO_MUSIC = (function () {
   // the script came in after the station was tuned: the owed tune-in talks over the track now playing, if it is young
   function lateTuneIn() {
     const a = PS[S_ACT];
-    if (!(PS[S_TUNE] > 0) || a < 0 || DK[a * K_N + K_STATE] !== ST_PLAYING || DK[a * K_N + K_POS] > TUNE_LATE_S || PS[S_TALK] > 0 || !talkDue()) return;
+    if (!(PS[S_TUNE] > 0) || a < 0 || DK[a * K_N + K_STATE] !== ST_PLAYING || PS[S_TALK] > 0) return;
+    const pos = DK[a * K_N + K_POS], room = DK[a * K_N + K_DUR] - pos;
+    if (pos > TUNE_LATE_S && !(PS[S_CUR] === C_WELCOME && room >= TUNE_ROOM_S)) return;   // WS-104: the loading's song, any point with room
+    if (!talkDue()) return;
     if (talk(true)) fadeTo(a, trims[DK[a * K_N + K_TRACK]] * BED_K, BED_IN_S);
   }
   const trackRow = t => (t >= 0 && cat[t] ? { id: cat[t].id, title: cat[t].title, artist: cat[t].artist } : null);   // (id: the back-announce's clips)
@@ -497,7 +506,8 @@ var AUDIO_MUSIC = (function () {
   function talk(tune) {
     const RT = G.RADIO_TALK;
     const wx = RT.readGame(A.world, { sim: A.sim });
-    const segs = RT.breakScript(CUR, wx, tune ? [] : [trackRow(REC[0])], { tuneIn: tune });
+    const W = A.world, noWx = !(W && W.climate && W.climate.surfaceWind);   // WS-104: no climate yet (the loading) = no weather
+    const segs = RT.breakScript(CUR, wx, tune ? [] : [trackRow(REC[0])], { tuneIn: tune, noWx });
     if (RT.saveCursor) RT.saveCursor(CUR, G);
     lastSegs = segs;
     // (the recorded takes into radioIn - the duck, the music bus, the suspend - per segment; speechSynthesis for the rest)
@@ -639,6 +649,7 @@ var AUDIO_MUSIC = (function () {
     if (PS[S_TALK] > 0) { PS[S_TALK] -= dt; if (PS[S_TALK] <= 0) { if (speaker) speaker.cancel(true); endTalk(); } }   // the watchdog
     const c = PS[S_CUR];
     if (c < 0) return;
+    if (PS[S_TUNE] > 0 && c === C_WELCOME && scriptReady()) lateTuneIn();   // WS-104: the tune-in owed on the loading (the script came before the context)
     if (PS[S_RETRY] > 0) { PS[S_RETRY] -= dt; if (PS[S_RETRY] <= 0) { PS[S_RETRY] = 0; startNext(c, 0); } return; }
     const a = PS[S_ACT];
     if (gap(c)) {
@@ -821,7 +832,7 @@ var AUDIO_MUSIC = (function () {
     const RT = typeof G.RADIO_TALK !== 'undefined' ? G.RADIO_TALK : null;
     speaker = RT ? (RT.makeTalker ? RT.makeTalker(G, voiceApi) : RT.makeSpeaker(G)) : null;
     if (G.addEventListener) G.addEventListener('keydown', onKey);
-    if (station === ST_TALK && !mm) PS[S_TUNE] = 1;   // the first music of the page on the roots station opens with its ID (a song taken over from the menu: tuned in already)
+    if (station === ST_TALK) PS[S_TUNE] = 1;   // the first music of the page on the roots station opens with its ID (WS-104: a song taken over from the menu too - Norman tunes in over it, lateTuneIn)
     if (RT && RT.cursor) CUR = RT.cursor(G);   // G1702: the broadcast continues where the last session left it
     loadScript();
     // G1723: a music switch (music in flight, in the garage, while loading) answers on its own event - at 3-4 fps the next

@@ -23,6 +23,10 @@
 var STUDIO = (function () {
   'use strict';
   const BG = 0x0d0c0b, EXPOSURE = 1.0;
+  // WS-052: the panes' own reflections' grey dome (linear) while the studio stands (build, below). The ladder 0 / 0.1 / 0.25 /
+  // 0.5 on the box's card, 29 Nov (the Cub and the DC-3, D:/Dev/flydiy-notes/evidence/mobile-loop-2026-11-29/glass2): 0.25
+  // a hint, 0.5 the first that reads as glass with the pilot still seen through it
+  const GLASS_DOME = 0.5;
   // the numbers: v1 = G3726's (25 Oct), fill = PHONE-1b's (the default). hemi [sky, ground, intensity]; rim [x, y, z,
   // intensity]; dome the env's colour; floor the env floor disc's level (0 = none); rimBox the rim's soft strip in the env
   const LOOKS = {
@@ -75,12 +79,21 @@ var STUDIO = (function () {
     for (const L of [key, fill, rim]) { L.castShadow = false; L.name = 'studio:' + (L === key ? 'key' : L === fill ? 'fill' : 'rim'); group.add(L); group.add(L.target); }
     const hemi = new THREE.HemisphereLight(0x48433c, 0x0c0b0a, 0.5); hemi.name = 'studio:hemi'; group.add(hemi);
     // the look's numbers on the standing lights (uniforms) and its env baked
-    let rt = null;
+    let rt = null, cur = null, grt = null;
+    // WS-052: the panes' own reflections - the look's soft boxes in a GREY dome (gd, linear; 0 = none: the room's, as before)
+    const AS = typeof AEROSKIN !== 'undefined' ? AEROSKIN : (typeof window !== 'undefined' ? window.AEROSKIN : null);
+    let gd = GLASS_DOME;
+    try { const m = /[?&]studioglass=([0-9.]+)(&|$)/.exec((typeof location !== 'undefined' && location.search) || ''); if (m) gd = +m[1]; } catch (e) {}
     function look(L) {
+      cur = L;
       hemi.color.setHex(L.hemi[0]); hemi.groundColor.setHex(L.hemi[1]); hemi.intensity = L.hemi[2];
       rim.position.set(L.rim[0], L.rim[1], L.rim[2]); rim.intensity = L.rim[3];
       const nrt = bakeEnv(THREE, renderer, L);
-      if (nrt) { scene.environment = nrt.texture; if (rt) rt.dispose(); rt = nrt; }
+      if (nrt) { scene.environment = nrt.texture; if (rt) rt.dispose(); rt = nrt; STUDIO.bakes++; }
+      if (gd > 0 && AS && AS.aeroSetGlassRoom) {
+        const g = bakeEnv(THREE, renderer, Object.assign({}, L, { dome: new THREE.Color(gd, gd * 0.97, gd * 0.93) }));
+        if (g) { AS.aeroSetGlassRoom(1, g.texture, scene); if (grt) grt.dispose(); grt = g; }
+      }
     }
     const tex = poolTexture(THREE);
     const poolMat = (typeof MATLIB !== 'undefined' ? MATLIB : require('./matlib.js')).make(THREE, 'basic', { color: 0xffffff, map: tex, transparent: true, depthWrite: false }, 'garage / studio / floor pool');
@@ -92,11 +105,28 @@ var STUDIO = (function () {
     scene.background = new THREE.Color(BG);
     scene.fog = null;
     look(LOOKS.fill);
+    // WS-051 (MOBILE-LOOP, 28 Nov 2026): A RESTORED CONTEXT GETS ITS REFLECTIONS BAKED AGAIN. On a phone a tab switch can
+    // lose the WebGL context; three restores its state and re-uploads what it still holds the bytes of, but a render
+    // target's pixels are gone - this env (one PMREM, baked once) came back empty, and every metal panel and every pane
+    // of glass, which the studio lights through these reflections, went black until a manual reload (the user's S20).
+    // The restore bakes the standing look again, after three has re-initialised (the next task).
+    const cv = renderer && renderer.domElement;
+    const onRestore = () => { setTimeout(() => { try { if (cur) look(cur); STUDIO.restores++; } catch (e) { if (typeof console !== 'undefined') console.warn('studio: the restore did not re-bake -', e && e.message); } }, 0); };
+    if (cv && cv.addEventListener) cv.addEventListener('webglcontextrestored', onRestore);
+    STUDIO.last = scene;   // (the scene the studio stands in: GATE CTXRESTORE reads its environment)
+    // WS-052 (MOBILE-LOOP 2, 29 Nov 2026): THE GLASS SHOWS IN THE STUDIO. The user: "Glass is barely visible when using the
+    // phone interface". A pane is seen by what it mirrors and what it darkens; on this black there is nothing behind to
+    // darken and only the dark dome to mirror. So the panes (alone - the metals keep the PHONE-1b look) mirror their own
+    // bake, a grey dome of GLASS_DOME (look(), above; aeroskin.js aeroSetGlassRoom); ?studioglass=<grey> tries another,
+    // ?studioglass=0 the look before
+    STUDIO.glassDome = grt ? gd : 0;
     return {
       group, EXPOSURE,
       look(L) { look(typeof L === 'string' ? LOOKS[L] : L); },
       setY(v) { floor.position.y = v || 0; },
       dispose() {
+        if (cv && cv.removeEventListener) cv.removeEventListener('webglcontextrestored', onRestore);
+        if (grt) { if (AS && AS.aeroSetGlassRoom) AS.aeroSetGlassRoom(1, null, scene); grt.dispose(); grt = null; }
         scene.remove(group);
         pool.geometry.dispose(); poolMat.dispose(); if (tex) tex.dispose();
         if (rt) { if (scene.environment === rt.texture) scene.environment = was.env || null; rt.dispose(); }
@@ -104,6 +134,6 @@ var STUDIO = (function () {
       },
     };
   }
-  return { build, BG, EXPOSURE, LOOKS };
+  return { build, BG, EXPOSURE, LOOKS, GLASS_DOME, restores: 0, bakes: 0, last: null, glassDome: 0 };
 })();
 if (typeof window !== 'undefined') window.STUDIO = STUDIO;

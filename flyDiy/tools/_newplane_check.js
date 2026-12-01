@@ -129,6 +129,19 @@ function ruleUnits(np) {
     t(c.sel.canopy === 'bubble' && c.over.cage.bubH === 0.79 && c.sel.mirror === 1, 'a bubble over a turtledeck: the G267 bubble (bubH 0.79)'); }
   { const c = np.compose({ class: 'eab', top: 'open', canopy: 'bubble' });
     t(c.sel.canopy === 'screen' && c.over.cage.cpOpen === 1, 'an open cockpit has no hood (the bubble falls back to its screens)'); }
+  // WS-011 (EDITOR-WINS 5, the user 29 Nov: "a new plane comes with sections fitting"): the boom frame's top and bottom
+  // heights FOLLOW (null), so the boom-root ring meets the cabin's roof and keel (within the ring's corner pull-in)
+  { const bad = [];
+    for (const ch of [{ class: 'eab' }, { class: 'n23', bays: 1 }, { class: 'lsa', body: 'open' }]) {
+      const g = np.bake(ch).spec.cage || {};
+      const Pn = Object.assign(W.CAGE2.cageDefaults(), W.CAGE_PAGE.defaults || {}, g);
+      const R = W.CAGE2.cageResolve(W.CAGE2.cageSpec(Pn));
+      const a = R.rings.find(r => r.name === 'pilPaxA'), b = R.rings.find(r => r.name === 'pilCabA');
+      const dT = a && b ? Math.abs(a.lv.roof.y - b.lv.roof.y) : 1, dB = a && b ? Math.abs(a.lv.keel.y - b.lv.keel.y) : 1;
+      if (g.aftRoofY !== null || g.aftKeelY !== null || dT > 0.02 || dB > 0.02)
+        bad.push(JSON.stringify(ch) + ' aftRoofY ' + g.aftRoofY + ' aftKeelY ' + g.aftKeelY + ' top ' + dT.toFixed(3) + ' bottom ' + dB.toFixed(3));
+    }
+    t(!bad.length, 'WS-011: a new plane\'s boom heights follow and its boom-root ring meets the cabin (top and bottom within 20 mm)', bad.join('; ')); }
   // colour and material into the spec
   { const c = np.compose({ class: 'eab', colour: 0x7fa8c9, material: 3 });
     t(c.over.spec.paint.base === 0x7fa8c9 && c.over.spec.finish.sections.body.tint === 0x7fa8c9 && c.sel.intCons === 3,
@@ -162,7 +175,7 @@ function domStub() {
       insertAdjacentHTML() {}, set innerHTML(v) { this.children = []; this._html = v; }, get innerHTML() { return this._html || ''; },
       querySelector(sel) { if (sel === 'img.npThumb') return this.children.find(c => c.tagName === 'IMG' && c.className === 'npThumb') || null; return this._q[sel] || (this._q[sel] = mk('div')); },
       prepend(c) { this.children.unshift(c); c.parentNode = this; return c; },
-      querySelectorAll() { return []; }, click() { for (const f of (this._l.click || [])) f(); },
+      querySelectorAll(sel) { return /button/.test(sel || '') ? Object.values(this._q).concat(tilesIn(this)) : []; }, click() { for (const f of (this._l.click || [])) f(); },
       get isConnected() { return true; }, scrollTop: 0 };
     all.push(e);
     return e;
@@ -322,6 +335,14 @@ async function flowCheck(np) {
   t(cnt.bake === 1 && cnt.set === 2 && UI.LOG.generated === 1 && UI.LOG.fit && UI.LOG.fit.passes === 1,
     'ONE generate: one bake, one load, + one load for the fit pass that moved a leg (and none for the pass that did not) - bake ' + cnt.bake + ', loads ' + cnt.set + (UI.LOG.fit ? ' fit ' + JSON.stringify(UI.LOG.fit) : ''));
   t(store.spec && store.spec.meta && store.spec.meta.newPlane && store.spec.meta.newPlane.class, 'the spec on the stand says what was chosen (meta.newPlane)');
+  // WS-001 (the user's register, BLOCKER): a SECOND new plane after a generate - the panel opens with its buttons live (the spinner
+  // disabled them all; the stub's 'button' sweep reaches the head and foot buttons as a page's does)
+  UI.open();
+  const ws1 = ['.npNext', '.npCancel'].filter(s => body.querySelector(s).disabled);
+  t(UI.isOpen() && ws1.length === 0, 'WS-001: New plane again after a generate - start / next and cancel are live', ws1.length ? 'disabled: ' + ws1.join(', ') : undefined);
+  UI._next();
+  t(UI._state().page === 'step', 'WS-001: the second chooser moves forward (start -> the first step)');
+  UI.close();
   D.designBake = realBake;
   global.document = prevDoc; W.requestAnimationFrame = prevRaf;
   return out;

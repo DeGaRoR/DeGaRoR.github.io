@@ -1004,7 +1004,10 @@ function buildModelTab(host) {
 // assembly carries its parts: the root shows both sections, each under its
 // own name heading (the column's part rung, .edHP) with its groups inside;
 // a kid row shows its own section alone, with nothing above its groups.
-var SRC_KEYS = { 'ref.model': 'model', 'ref.bp': 'bp' };
+// REF-WIZARD (WS-101): a third, `Figures` - the reference's identity and published numbers, editable
+// (ref_block.js builds it; the user: "The reference section on the part list should also hold the reference
+// numbers, editable")
+var SRC_KEYS = { 'ref.model': 'model', 'ref.bp': 'bp', 'ref.fig': 'fig' };
 function srcHead(host, key, name, meta) {
   var f = S.folds || (S.folds = {});
   var open = !(('src.' + key) in f) || f['src.' + key];
@@ -1026,6 +1029,7 @@ function srcHead(host, key, name, meta) {
   return { body: body, meta: em };
 }
 function srcMeta(k) {
+  if (k === 'fig') return window.REF_BLOCK ? window.REF_BLOCK.summary() : 'not in this build';
   if (k === 'model') {
     var p = presetOf(S.preset);
     return p && p.model ? p.name : 'none standing';
@@ -1037,14 +1041,21 @@ function buildPanel() {
   var host = el('div');
   host.id = 'edRef';
   var B = window.BLUEPRINT;
-  var one = S.src === 'model' || S.src === 'bp' ? S.src : null;
+  var one = S.src === 'model' || S.src === 'bp' || S.src === 'fig' ? S.src : null;
+  var RBk = window.REF_BLOCK;
   matsEl = dimsEl = statusEl = matsMeta = null;
   host.classList.toggle('refOne', !!one);
-  if (one === 'model') buildModelTab(host);
+  if (one === 'fig') {
+    if (RBk) host.appendChild(RBk.panel(UI));
+    else note(host, 'The reference figures are not in this build.');
+  } else if (one === 'model') buildModelTab(host);
   else if (one === 'bp') {
     if (B) host.appendChild(B.panel());
     else note(host, 'The blueprint is not in this build.');
   } else {
+    var fg = srcHead(host, 'fig', 'Figures', srcMeta('fig'));
+    if (RBk) fg.body.appendChild(RBk.panel(UI));
+    figMetaEl = fg.meta;
     var a = srcHead(host, 'model', '3D model', srcMeta('model'));
     buildModelTab(a.body);
     var b = srcHead(host, 'bp', 'Blueprint', srcMeta('bp'));
@@ -1054,7 +1065,12 @@ function buildPanel() {
   }
   return host;
 }
-var bpMetaEl = null;
+var bpMetaEl = null, figMetaEl = null;
+// REF-WIZARD: the Figures heading says what the build's reference is, after every edit and every load
+if (window.REF_BLOCK) window.REF_BLOCK.on(function () {
+  if (figMetaEl) figMetaEl.textContent = srcMeta('fig');
+  if (typeof window.REF_ON_CHANGE === 'function') window.REF_ON_CHANGE();
+});
 
 // THE CUT, FROM EITHER DOOR (2026-09-03). The panel's select and the editor's
 // quick-action button both land here, so the extra thing this control does
@@ -1097,6 +1113,8 @@ window.REFPLANE = {
     var b = (window.BLUEPRINT && window.BLUEPRINT.badge()) || '';
     if (which === 'model') return a;
     if (which === 'bp') return b;
+    if (which === 'fig') { var R = window.REF_BLOCK && window.REF_BLOCK.get();
+      return R && R.figures ? Object.keys(R.figures).length + '' : ''; }
     return a && b ? a + ' · ' + b : a || b;
   },
   // blueprint.js after placing, or after its summary changed: repaint what

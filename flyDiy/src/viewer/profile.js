@@ -46,10 +46,28 @@
   const W = typeof window !== 'undefined' ? window : null;
   if (!W) return;
   const TABLE = {
-    desktop: { boot: 'full', fly: 'roll', ui: 'desk', preset: null, rail: null, benchOff: null, room: 'shed' },
+    desktop: { boot: 'full', fly: 'roll', ui: 'desk', preset: null, rail: null, benchOff: null, room: 'shed', fx: 'full', scale: null },
     phone: { boot: 'garage', fly: 'testfield', ui: 'touch', preset: 'laptop', rail: ['camera', 'display', 'explode', 'graphics'],
-             benchOff: ['xwind', 'load', 'hydro'], room: 'studio' },
+             benchOff: ['xwind', 'load', 'hydro'], room: 'studio', fx: 'few', scale: null, trip: 'reload' },
   };
+  // WS-086 + WS-096 (MOBILE-LOOP 3, 29 Nov 2026; the user: "one loading sequence instead of two successive screens, with
+  // near-instant later transitions after the first load. Consider retaining the test environment"): trip 'reload' = the
+  // test flight on its own page (flyStart / flyEnd: two page loads a round trip, as since G3791); trip 'page' = the garage
+  // page boots on the test field, built behind the garage (garage-first), and the test flight is the in-page roll-out and
+  // roll-in - nothing reloads. ?phtrip=1 turns 'page' on for this page (?phtrip=0 'reload') until the S20 has timed it.
+  // WS-091 (MOBILE-LOOP 2, 29 Nov 2026; the user: "Remove or substantially reduce unnecessary particle effects on phones.
+  // Prefer slightly higher rendering resolution over particle effects, subject to mobile performance"):
+  //   fx 'few' - the dust's smallest pool (dust.js TIERS.few), no rain streaks (the drops on the glass stay), the water's
+  //   spray pools halved (app.js); 'full' - the preset's own. ?fx=full|few over the row, for this page.
+  //   scale - the render scale over the preset's (laptop: 0.5), null = the preset's. ?pscale=<a scale row step> over it.
+  //   It stays null until the S20 has timed a step (the user's "subject to mobile performance").
+  const OVER = {};
+  try {
+    const s = (W.location && W.location.search) || '';
+    const f = /[?&]fx=(full|few)(&|$)/.exec(s); if (f) OVER.fx = f[1];
+    const k = /[?&]pscale=(0\.5|0\.67|0\.75|0\.85|1)(&|$)/.exec(s); if (k) OVER.scale = +k[1];
+    const t = /[?&]phtrip=([01])(&|$)/.exec(s); if (t) OVER.trip = t[1] === '1' ? 'page' : 'reload';
+  } catch (e) {}
   // G3791: THE FLIGHT VARIANT's rows over the profile's own (a profile with none has no test flight)
   const FLIGHT = { phone: { boot: 'testfield' } };
   const FKEY = 'flydiy.phone.fly';
@@ -65,7 +83,7 @@
   };
   const P = W.PROFILE = {
     TABLE, FLIGHT, name: 'desktop', why: 'the trunk', flight: null,
-    get: k => { const f = P.flight && FLIGHT[P.name]; return f && k in f ? f[k] : TABLE[P.name][k]; },
+    get: k => { if (k in OVER) return OVER[k]; const f = P.flight && FLIGHT[P.name]; return f && k in f ? f[k] : TABLE[P.name][k]; },
     is: (k, v) => P.get(k) === v,
     // G3791: the garage's hand-off - the intent stored for the next load, the page reloaded on the test field (false when
     // the profile has no test flight). card: the bench's test card ({ alt, V }, the units app.js takes) or null
@@ -103,7 +121,62 @@
         W.addEventListener('pointerup', up, true);
         W.addEventListener('pointercancel', up, true);
       }
+      if (name === 'phone') P.land();
       return true;
+    },
+    // WS-097 LANDSCAPE IS THE PHONE'S WAY (the user, 29 Nov 20:35, on the loading pictures' phone cut: "orient them landscape
+    // for the phone, will be better. The app works well like that too, and we should probably encourage it, it's actually
+    // better ergonomy"). Encouraged, never forced:
+    //   - the installed app asks for it (manifest.webmanifest "orientation": "landscape");
+    //   - held in portrait, a small hint at the top - over the menu, the loading screen, the garage, the flight - that lets
+    //     every tap through but its own x; it goes by itself when the phone turns, and an x keeps it away for the session;
+    //   - the first tap locks landscape ONLY where the browser allows it without asking (installed, or already fullscreen);
+    //     the page never asks for fullscreen, and a refused lock is silent.
+    // State: PROFILE.landState() { hint (on screen), dismissed, locks (tried), lock ('ok' | the refusal | null) }.
+    // ?phland=0: none of it (the hint, the lock) - the old phone page
+    land: () => {
+      if (P.landOn || !W.document || !W.matchMedia) return;
+      try { if (/[?&]phland=0(&|$)/.test(W.location.search || '')) return; } catch (e) {}
+      P.landOn = true;
+      const D = W.document, KEY = 'flydiy.phLandHint', L = P.landS = { hint: false, dismissed: false, locks: 0, lock: null };
+      try { L.dismissed = W.sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+      const portrait = () => { try { return W.matchMedia('(orientation: portrait)').matches; } catch (e) { return false; } };
+      const app = () => { try { return W.matchMedia('(display-mode: standalone)').matches || W.matchMedia('(display-mode: fullscreen)').matches || !!D.fullscreenElement; } catch (e) { return false; } };
+      let el = null;
+      const show = () => {
+        const on = portrait() && !L.dismissed && P.name === 'phone';
+        if (on && !el && D.body) {
+          el = D.createElement('div'); el.id = 'phLandHint'; el.setAttribute('role', 'status');
+          el.style.cssText = 'position:fixed;left:50%;top:calc(env(safe-area-inset-top, 0px) + 8px);transform:translateX(-50%);z-index:2147483600;' +
+            'display:flex;align-items:center;gap:8px;max-width:calc(100vw - 24px);padding:6px 6px 6px 12px;border-radius:18px;pointer-events:none;' +
+            'background:rgba(20,18,16,.86);color:#f2e8d8;font:13px/1.3 system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.4)';
+          const t = D.createElement('span'); t.textContent = '↻ Turn your phone sideways: Wingsmith is made for landscape';
+          const x = D.createElement('button'); x.type = 'button'; x.id = 'phLandX'; x.setAttribute('aria-label', 'Hide this hint'); x.textContent = '×';
+          x.style.cssText = 'pointer-events:auto;flex:none;width:32px;height:32px;border:0;border-radius:16px;background:rgba(255,255,255,.12);color:inherit;font-size:18px;line-height:32px;padding:0';
+          x.addEventListener('click', e => { e.stopPropagation(); L.dismissed = true; try { W.sessionStorage.setItem(KEY, '1'); } catch (er) {} show(); });
+          el.appendChild(t); el.appendChild(x); D.body.appendChild(el);
+        }
+        if (el) el.style.display = on ? 'flex' : 'none';
+        L.hint = !!(el && on);
+      };
+      // (a refusal's reason: a DOMException's name - NotSupportedError, SecurityError - else the message)
+      const why = e => String(e && (e.name && e.name !== 'Error' ? e.name : e.message) || e);
+      const lock = () => {
+        if (L.lock === 'ok' || !app()) return;
+        const o = W.screen && W.screen.orientation;
+        if (!o || typeof o.lock !== 'function') { L.lock = 'no screen.orientation.lock'; return; }
+        L.locks++;
+        try { Promise.resolve(o.lock('landscape')).then(() => { L.lock = 'ok'; show(); }, e => { L.lock = why(e); }); }
+        catch (e) { L.lock = why(e); }
+      };
+      const tap = () => { lock(); };
+      W.addEventListener('pointerdown', tap, { capture: true, passive: true });
+      try { const mq = W.matchMedia('(orientation: portrait)'); if (mq.addEventListener) mq.addEventListener('change', show); else if (mq.addListener) mq.addListener(show); } catch (e) {}
+      W.addEventListener('resize', show);
+      if (D.body) show(); else D.addEventListener('DOMContentLoaded', show);
+    },
+    landState: () => {
+      return Object.assign({}, P.landS || null);
     },
   };
   let q = '';
