@@ -180,6 +180,62 @@ console.log('GATE RWYKIT - the runway kit (WS-138)');
   ok(/stood\.push\(standKit\(a\)\);/.test(RW) && !/papiUpdate/.test(rd(path.join(ROOT, 'src', 'viewer', 'pattern_vis.js'))), 'AIDS every strip stands its kit; the pattern overlay carries no PAPI any more');
 }
 
+// ---- CLASS -------------------------------------------------------------------------------------------------------------------
+{
+  const RW = rd(path.join(ROOT, 'src', 'viewer', 'render_world.js'));
+  const IN = require(path.join(T, 'island_node.js'));
+  const world = C.makeWorld(0, { island: C.ISLAND_GEN.makeIsland(IN.islandBoot('jolene')), premises: rd(path.join(T, 'fixtures', 'island_jolene.json')) });
+  const land = world.aerodromes.filter(f => f.len && f.wid && f.kind !== 'meadow' && f.kind !== 'water');
+  // A0 30 Nov: no night job moves - every strip stood before the kit (its record never says) stays lit, its lights where they were
+  const unlit = land.filter(f => !runwayKitOf(f).lights);
+  ok(!unlit.length && land.length >= 13, 'CLASS every Jolene strip (' + land.length + ', records that never say) keeps its lights - no night job moves', unlit.map(f => f.id).join(' '));
+  const F = id => world.aerodromes.find(f => f.id === id);
+  const KH = runwayKitOf(F('HOME')), K2 = runwayKitOf(F('w2')), K3 = runwayKitOf(F('w3'));
+  ok(KH.cls === 'paved' && KH.signs && KH.approach && KH.beacon && KH.sock === 2 && K2.cls === 'paved' && K2.approach && !K2.beacon && K2.sock === 2 && K3.cls === 'gravel' && K3.sock === 1 && !K3.signs && !K3.approach,
+    'CLASS the AFB (HOME 2325 m concrete): signs, approach bars, the beacon, two socks; w2 (1758 m): bars, two socks, no beacon; w3 (gravel): one sock, none of them');
+  // 'auto' takes its class
+  const mk = (o) => Object.assign({ id: 'X', x: 0, z: 0, hdg: 0.3, wid: 18, elev: 0, kit: { lights: 'auto' }, papi: ['auto', 'auto'] }, o);
+  const cases = [
+    [mk({ len: 1500, look: 'asphalt', surface: 5 }), { cls: 'paved', lights: true, edge: 'lights', papi: 'true,true', approach: true }],
+    [mk({ len: 700, look: 'gravel', surface: 6 }), { cls: 'gravel', lights: true, edge: 'lights', papi: 'apapi,apapi', approach: false }],
+    [mk({ len: 450, look: 'gravel', surface: 6 }), { cls: 'gravel', lights: false, edge: 'cones', papi: 'false,false' }],
+    [mk({ len: 250, look: 'dirt', surface: 6 }), { cls: 'bush', lights: false, edge: 'tyres', papi: 'false,false' }],
+    [mk({ len: 600, look: 'mud', surface: 11 }), { cls: 'bush', lights: false, edge: 'tyres' }],
+    [mk({ len: 400, look: 'powder', surface: 9 }), { cls: 'snow', lights: false, edge: 'poles' }],
+    [mk({ len: 600, look: 'grass', surface: 0 }), { cls: 'gravel', lights: false, edge: 'cones' }],
+    [mk({ len: 1500, kind: 'water', surface: 4 }), { cls: 'water', lights: false, edge: 'none', sock: 0 }],
+  ];
+  const bad = [];
+  for (const [a, want] of cases) { const K = runwayKitOf(a); for (const k of Object.keys(want)) { const v = k === 'papi' ? K.papi.join() : K[k]; if (String(v) !== String(want[k])) bad.push(a.look + ' ' + a.len + ' ' + k + ' ' + v + ' (' + want[k] + ')'); } }
+  ok(!bad.length, 'CLASS a new strip (auto) takes its class: paved lights + PAPI + bars; gravel >= 500 m an APAPI and lit by it, shorter cones; bush tyres; mud tyres; snow poles; grass cones; water nothing', bad.join('; '));
+  // the record's words win
+  const Kr = runwayKitOf(mk({ len: 1500, look: 'asphalt', surface: 5, kit: { lights: 'off', edge: 'boards', sock: 'off', approach: 'on', beacon: 'on', signs: 'off', papiGs: [3.5, null] }, papi: ['vasi', false] }));
+  ok(!Kr.lights && Kr.edge === 'boards' && Kr.sock === 0 && Kr.approach && Kr.beacon && !Kr.signs && Kr.papi.join() === 'vasi,false' && Kr.papiGs[0] === 3.5, 'CLASS the record\'s switches win over the class');
+  ok(runwayKitOf(Object.assign(mk({ len: 1500, look: 'asphalt', surface: 5 }), { sock: false })).sock === 0, 'CLASS a stage\'s sock: false still takes the sock away');
+  // the edge markers stand on the lights' places at their pitch - none on another strip's pavement (the lights' own test)
+  const f3 = F('w3'), L = runwayLightPoints(f3, world.aerodromes, null, { every: 50 }), L0 = runwayLightPoints(f3, world.aerodromes, null);
+  ok(L.edge.length > L0.edge.length && runwayLightPoints(f3, world.aerodromes, null).edge.length === L0.edge.length, 'CLASS the markers\' places: the lights\' own, at their class\'s pitch (the lights\' default untouched)', L.edge.length + ' vs ' + L0.edge.length);
+  // every piece's triangles face out (the outward normal and the winding agree) and its budget
+  const pieceTris = {}, inward = [];
+  for (const [name, args] of [['cone'], ['tyre'], ['pole'], ['board'], ['bar', [0.6]], ['beacon'], ['aid', [1.2]], ['aid', [1.6]], ['sign', ['13-31']]].map(q => [q[0], q[1] || []])) {
+    const Pa = { pos: [], nor: [], col: [], uv: [], idx: [] }; KIT.PIECE[name](Pa, [0, 0, 0, 0.4], ...args);
+    let n = 0, b = 0; for (let i = 0; i < Pa.idx.length; i += 3) { const v = [Pa.idx[i], Pa.idx[i + 1], Pa.idx[i + 2]].map(k => [Pa.pos[k * 3], Pa.pos[k * 3 + 1], Pa.pos[k * 3 + 2]]);
+      const u = [v[1][0] - v[0][0], v[1][1] - v[0][1], v[1][2] - v[0][2]], w = [v[2][0] - v[0][0], v[2][1] - v[0][1], v[2][2] - v[0][2]];
+      const nx = u[1] * w[2] - u[2] * w[1], ny = u[2] * w[0] - u[0] * w[2], nz = u[0] * w[1] - u[1] * w[0]; if (Math.hypot(nx, ny, nz) < 1e-12) continue;
+      const k = Pa.idx[i], d = nx * Pa.nor[k * 3] + ny * Pa.nor[k * 3 + 1] + nz * Pa.nor[k * 3 + 2]; n++; if (d < 0) b++; }
+    pieceTris[name + (args.length ? args[0] : '')] = n; if (b) inward.push(name + ' ' + b + '/' + n);
+    if (Pa.col.length !== Pa.pos.length || Pa.uv.length * 3 !== Pa.pos.length * 2) inward.push(name + ' attributes');
+  }
+  ok(!inward.length, 'CLASS every piece\'s triangles face out, its colour and surface on every vertex', inward.join(', '));
+  const over = Object.entries(pieceTris).filter(([k, n]) => n > (k === 'beacon' ? 400 : k.startsWith('bar') ? 500 : k.startsWith('sign') ? 600 : 260));
+  ok(!over.length, 'CLASS every piece within its triangle row', Object.entries(pieceTris).map(([k, n]) => k + ' ' + n).join(', '));
+  // the static kit is two meshes for the island on the fixtures' own program; the aids one layer; the bars' lamps the lights'
+  ok(/KSTAT\.meshN = kitMergeMesh\(ids\.filter\(id => KSTAT\.near\.has\(id\)\), true\);/.test(RW) && /KSTAT\.meshF = kitMergeMesh\(ids\.filter\(id => !KSTAT\.near\.has\(id\)\), false\);/.test(RW) && /new THREE\.InstancedMesh\(g, rwyFixtureMat\(\), 1\)/.test(RW),
+    'BUDGET the static kit: two meshes for the island (near the sun\'s map, cast; the rest), on the runway fixtures\' own material and program');
+  ok(/KSTAT\.nightPts = mk\(all, 'kit:approach bars'\);/.test(RW) && /p = new THREE\.Points\(g, rwyGlowMat\(\)\);/.test(RW) && /if \(rwyAx\.z > 1\.5\) rwC = 1\.0;/.test(RW), 'BUDGET the approach bars\' lamps one layer for the island on the runway lights\' material (with them by night); the beacon all round, turning');
+  ok(/if \(runwayKitOf\(a\)\.lights\) standRunwayLights\(a, keep\);/.test(RW), 'CLASS an unlit strip stands no edge lights (its class\'s markers)');
+}
+
 console.log('  ' + nOk + ' ok, ' + fails + ' failed');
 console.log('GATE RWYKIT: ' + (fails ? 'FAIL (' + fails + ' of ' + (nOk + fails) + ')' : 'PASS'));   // (the runner reads the PASS line bare)
 process.exit(fails ? 1 : 0);

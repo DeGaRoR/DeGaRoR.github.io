@@ -388,6 +388,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     vec2 rwA = normalize((modelMatrix * vec4(rwyAx.x, 0.0, rwyAx.y, 0.0)).xz);
     float rwC = dot(rwE.xz, rwA) / max(length(rwE.xz), 1e-3);
     if (rwyAx.z > 0.5) rwC = abs(rwC);                          // an edge fitting: open both ways along the strip
+    if (rwyAx.z > 1.5) rwC = 1.0;                                 // (WS-138) the beacon: all round - its turn is its flash
     float rwF = smoothstep(${rwyF(Math.cos, RWY_CONE[1])}, ${rwyF(Math.cos, RWY_CONE[0])}, rwC)
       * (1.0 - smoothstep(${rwyF(Math.sin, RWY_CONE[2])}, ${rwyF(Math.sin, RWY_CONE[3])}, rwE.y / max(length(rwE), 1e-3)));   // the shroud: the approach's cone, dark from above
     float rwD = length(mvPosition.xyz);
@@ -492,6 +493,89 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     scene.add(keep(glow)); RWY.glows.push(glow);
   }
   let fillUpdate = () => {};          // W13 woodland fill streamer (set in the tree block)
+  // (WS-138 step 4) THE CLASS'S PIECES of a strip (25_airfield runwayKitOf: the record's `kit`, else its class - a record that
+  // never says keeps today's lit strip): the edge markers of an UNLIT strip (cones, tyres, snow poles or boards, on the
+  // edge lights' own places at their class's pitch - none on another strip or a pavement), the hold-position signs at the
+  // two holds (a lit paved strip: red, its designators in white), the approach bars (five barrettes of five lamps, 60 m
+  // apart out along each approach) and the aerodrome beacon's mast (white / green, a lit paved strip >= 2 km: Jolene AFB).
+  // Their lamps are the runway lights' lobes (the night's layer, KSTAT.night - one points layer for the island, the lights'
+  // own material); the beacon turns (kitBeaconFrame).
+  const KIT_EDGE_EVERY = { cones: 60, tyres: 50, poles: 40, boards: 90 };
+  const RWY_BAR = { n: 5, step: 60, lamps: 5, lampStep: 1, h: 0.6 };
+  const RWY_BEACON = { off: 60, period: 5, flash: 0.35 };   // m off the strip's edge; s a turn (12 rpm), a flash's share of half a turn
+  function standKitPieces(a, K, P, lobes) {
+    const ca = Math.cos(a.hdg), sa = Math.sin(a.hdg), hw = a.wid / 2, yawAlong = Math.atan2(ca, sa);
+    const along = (s, w) => [a.x + s * ca - w * sa, a.z + s * sa + w * ca];
+    const night = [];
+    if (!K.lights && KIT.PIECE[K.edge === 'cones' ? 'cone' : K.edge === 'tyres' ? 'tyre' : K.edge === 'poles' ? 'pole' : K.edge === 'boards' ? 'board' : '']) {
+      const fn = KIT.PIECE[K.edge === 'cones' ? 'cone' : K.edge === 'tyres' ? 'tyre' : K.edge === 'poles' ? 'pole' : 'board'];
+      const PO = world.premises && world.premises.overlay;
+      const L = runwayLightPoints(a, world.aerodromes, PO && PO.pavedNear ? PO.pavedNear : null, { every: KIT_EDGE_EVERY[K.edge] || 60 });
+      for (const p of L.edge.concat(L.thr)) { if (p[2]) continue; fn(P, [p[0], world.terrainH(p[0], p[1]), p[1], yawAlong]); }
+    }
+    if (K.signs) {
+      const D = runwayDesignators(a), txt = D[0] + '-' + D[1];
+      const hIn = siteRunway(a).holdIn;   // (the hold-short line, in from each end)
+      for (const s of [-(a.len / 2 - hIn), a.len / 2 - hIn]) {
+        const [x, z] = along(s, -(hw + 12));
+        KIT.PIECE.sign(P, [x, world.terrainH(x, z), z, yawAlong + (s < 0 ? Math.PI : 0)], txt);
+      }
+    }
+    if (K.approach) for (const e of [0, 1]) {
+      const sg = e === 1 ? -1 : 1, ux = sg * ca, uz = sg * sa, tx = a.x - ux * a.len / 2, tz = a.z - uz * a.len / 2;
+      for (let i = 1; i <= RWY_BAR.n; i++) {
+        const d = i * RWY_BAR.step, x = tx - ux * d, z = tz - uz * d, y = world.terrainH(x, z);
+        if (world.waterH && world.waterH(x, z) > y + 0.2) continue;   // (none in the sea)
+        const yaw = Math.atan2(ux, uz);   // (the crossbar square to the approach)
+        KIT.PIECE.bar(P, [x, y, z, yaw], RWY_BAR.h);
+        for (let k = 0; k < RWY_BAR.lamps; k++) { const o = (k - (RWY_BAR.lamps - 1) / 2) * RWY_BAR.lampStep;
+          night.push({ x: x - uz * o, y: y + RWY_BAR.h + 0.14, z: z + ux * o, c: RWY_KIND.edge.light, ax: [-ux, -uz], two: 0 }); }
+      }
+    }
+    if (K.beacon) {
+      const [x, z] = along(0, hw + RWY_BEACON.off), y = world.terrainH(x, z);
+      KIT.PIECE.beacon(P, [x, y, z, 0]);
+      KSTAT.beacon.set(a.id, [{ x, y: y + 9.62, z }]);
+    }
+    KSTAT.night.set(a.id, night); KSTAT.nightDirty = true;
+  }
+  // the night's lamps of the kit (the approach bars): one points layer for the island on the runway lights' own material,
+  // shown and hidden with them (it is one of RWY.glows); the beacon's lamp a layer of its own, its colour turned on the clock
+  function kitNightBuild() {
+    if (!KSTAT.nightDirty) return;
+    for (const p of [KSTAT.nightPts, KSTAT.beaconPts]) if (p) { scene.remove(p); p.geometry.dispose(); const k = RWY.glows.indexOf(p); if (k >= 0) RWY.glows.splice(k, 1); }
+    KSTAT.nightPts = KSTAT.beaconPts = null;
+    const mk = (L, name) => {
+      if (!L.length || !THREE.Float32BufferAttribute) return null;
+      const pos = [], col = [], ax = [];
+      for (const q of L) { pos.push(q.x, q.y, q.z); col.push(q.c[0], q.c[1], q.c[2]); ax.push(q.ax[0], q.ax[1], q.two); }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setAttribute('rwyAx', new THREE.Float32BufferAttribute(ax, 3));
+      g.setAttribute('rwyAid', new THREE.Float32BufferAttribute(new Float32Array(L.length * 2), 2));   // (plain lights)
+      if (g.computeBoundingSphere) g.computeBoundingSphere();
+      const p = new THREE.Points(g, rwyGlowMat()); p.onBeforeRender = rwyGlowBefore; p.renderOrder = 4; p.visible = !!RWY.shown; p.name = name;
+      p.userData.rwyLight = 1; p.userData.rwyGlow = 1; scene.add(p); RWY.glows.push(p); return p;
+    };
+    const all = []; for (const id of [...KSTAT.night.keys()].sort()) for (const q of KSTAT.night.get(id)) all.push(q);
+    KSTAT.nightPts = mk(all, 'kit:approach bars');
+    // the beacon: a lobe seen all round (rwyAx.z 2: no axis - the turn is the flash)
+    const bs = []; for (const id of [...KSTAT.beacon.keys()].sort()) for (const b of KSTAT.beacon.get(id)) bs.push({ x: b.x, y: b.y, z: b.z, c: [0, 0, 0], ax: [1, 0], two: 2 });
+    KSTAT.beaconPts = mk(bs, 'kit:beacon');
+    KSTAT.nightDirty = false; KSTAT.beaconPhase = -1;
+  }
+  // the beacon turns: a white flash then a green one, a turn every RWY_BEACON.period s (12 rpm) - its one vertex's colour
+  // written when the phase changes (four writes a turn, at night only)
+  const RWY_BEACON_C = { white: RWY_KIND.edge.light.map(v => v * 4), green: [0, 1.370 * 4, 0.282 * 4] };
+  function kitBeaconFrame(t) {
+    const p = KSTAT.beaconPts; if (!p || !p.visible) return;
+    const f = (t / RWY_BEACON.period) % 1, half = f < 0.5 ? 0 : 1, lit = (f % 0.5) < RWY_BEACON.flash * 0.5;
+    const ph = lit ? half + 1 : 0;
+    if (ph === KSTAT.beaconPhase) return;
+    KSTAT.beaconPhase = ph;
+    const c = ph === 1 ? RWY_BEACON_C.white : ph === 2 ? RWY_BEACON_C.green : [0, 0, 0], A = p.geometry.attributes.color;
+    for (let i = 0; i < A.count; i++) A.setXYZ(i, c[0], c[1], c[2]);
+    A.needsUpdate = true;
+  }
   // ---- THE RUNWAY KIT: THE STATIC PIECES AND THE APPROACH AIDS (WS-138 steps 3-4; rwy_kit.js, 25_airfield.js) ----------------
   // THE STATIC PIECES (the aids' housings, the cones, the tyres, the snow poles, the boards, the signs, the approach bars, the
   // beacon's mast) of every strip are built as arrays (rwy_kit kitPieces) and MERGED into TWO meshes for the island: the
@@ -504,7 +588,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // vertex shader (RWY_GLOW_VS rwyAid) - shrouded like the threshold's (one way, its approach).
   const RWY_AID = { cd: 2500, day: 0.3, lensY: 0.62, band: 0.0009, red: 0.15 };   // cd: the glow's sqrt(cd) / 3 law; day: the layer's level by day; band: the white/red transition (rad, ~3 arcmin); red: the red's share of the white's luminance
   const KSTAT = { parts: new Map(), near: new Set(), dirty: true, meshN: null, meshF: null, aids: new Map(), aidsDirty: true, aidsPts: null,
-    U: { lvl: { value: 0 }, px: RWY.U.px, pre: RWY.U.pre }, gs: new Map(), stats: { rebuilds: 0, aidRebuilds: 0, flips: 0 } };
+    U: { lvl: { value: 0 }, px: RWY.U.px, pre: RWY.U.pre }, gs: new Map(), stats: { rebuilds: 0, aidRebuilds: 0, flips: 0 },
+    night: new Map(), beacon: new Map(), nightDirty: true, nightPts: null, beaconPts: null, beaconPhase: -1 };
   const kitStaticSet = (id, P) => { if (P && P.pos.length) KSTAT.parts.set(id, P); else KSTAT.parts.delete(id); KSTAT.near.delete(id); KSTAT.dirty = true; };
   const kitAidsSet = (id, L) => { if (L && L.length) KSTAT.aids.set(id, L); else KSTAT.aids.delete(id); KSTAT.aidsDirty = true; };
   function kitMergeMesh(ids, cast) {
@@ -543,7 +628,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       const near = KSOCK.on && mapOn && sunMapReach(P.c[0], P.c[1], P.c[2], P.r + KSOCK.margin, half);
       if (near !== KSTAT.near.has(id)) { if (near) KSTAT.near.add(id); else KSTAT.near.delete(id); KSTAT.dirty = true; KSTAT.stats.flips++; }
     }
-    kitStaticBuild(); kitAidsBuild();
+    kitStaticBuild(); kitAidsBuild(); kitNightBuild();
   }
   // the aids' layer: one points geometry for the island (position, colour = the white's light, rwyAx = the approach's axis,
   // one way; rwyAid = the lens's setting and 1)
@@ -1894,6 +1979,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // the runway lights
     KSTAT.U.lvl.value = lit ? Math.max(on * 1.2 * k, RWY_AID.day) : 0; KSTAT.U.pre.value = RWY.U.pre.value;
     if (KSTAT.aidsPts) KSTAT.aidsPts.visible = KSTAT.U.lvl.value > 0;
+    if (KSTAT.beaconPts && KSTAT.beaconPts.visible) kitBeaconFrame((typeof performance !== "undefined" ? performance.now() : 0) / 1000);   // (by night only: no clock read by day)
   }
   function applyWorldLights() {
     if (!worldSwitch) return;
@@ -8603,7 +8689,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         m.receiveShadow = true;
         scene.add(keep(m));
       }
-      standRunwayLights(a, keep);                       // G443: the edge and threshold lenses, stood with the strip
+      if (runwayKitOf(a).lights) standRunwayLights(a, keep);   // G443: the edge and threshold lenses (WS-138: a lit strip's - every record that never says)
       stood.push(standKit(a));                          // WS-138: the strip's kit - its approach aids (and step 4's class pieces)
       // windsock off the strip edge (G2300 STAGES: none where the strip's stage says `sock: false` - East Point before
       // the survey's first stage; the sandbox's strips never say it)
@@ -8635,12 +8721,12 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // entire island here was one measured 7.2-second, uninterruptible task.
       yield 'strip ' + a.id;
     }
-    kitStaticBuild(); kitAidsBuild();   // (WS-138: the island's kit, merged once the strips stand)
+    kitStaticBuild(); kitAidsBuild(); kitNightBuild();   // (WS-138: the island's kit, merged once the strips stand)
     for (const id of Array.from(STRIPW.jobs.keys())) if (!STRIPW.late.has(id)) STRIPW.jobs.delete(id);   // (an answer nobody stood: a strip the loop skipped)
     // one strip taken away (a repaint's removal, one strip's): everything it stood, its windsock, its weather entry
     const unstandStrip = id => {
       const stood = stripStood.get(id); if (!stood) return;
-      for (const o of stood) { if (o.kitStrip) { kitStaticSet(o.kitStrip, null); kitAidsSet(o.kitStrip, null); continue; } if (o.kitSockRec) { kitSockGone(o); continue; } scene.remove(o); if (o.userData && o.userData.rockBatches) for (const b of o.userData.rockBatches) b.dispose(); if (o.geometry && !o.isInstancedMesh) o.geometry.dispose(); if (o.userData && o.userData.pavMat && PAV) PAV.dispose(o.material, o.geometry); if (o.userData && o.userData.rwyLight) { const L = o.userData.rwyGlow ? RWY.glows : RWY.meshes, k = L.indexOf(o); if (k >= 0) L.splice(k, 1); } }
+      for (const o of stood) { if (o.kitStrip) { kitStaticSet(o.kitStrip, null); kitAidsSet(o.kitStrip, null); KSTAT.night.delete(o.kitStrip); KSTAT.beacon.delete(o.kitStrip); KSTAT.nightDirty = true; continue; } if (o.kitSockRec) { kitSockGone(o); continue; } scene.remove(o); if (o.userData && o.userData.rockBatches) for (const b of o.userData.rockBatches) b.dispose(); if (o.geometry && !o.isInstancedMesh) o.geometry.dispose(); if (o.userData && o.userData.pavMat && PAV) PAV.dispose(o.material, o.geometry); if (o.userData && o.userData.rwyLight) { const L = o.userData.rwyGlow ? RWY.glows : RWY.meshes, k = L.indexOf(o); if (k >= 0) L.splice(k, 1); } }
       stripStood.delete(id);
       for (let i = WXG.length - 1; i >= 0; i--) if (WXG[i].id === id) WXG.splice(i, 1);
     };
@@ -8704,7 +8790,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         for (const [id, stood] of stripStood) { const a = world.aerodromes.find(q => q.id === id); if (!a) continue;
           const rank = world.aerodromes.filter(b => b.len && b.kind !== 'meadow' && b.kind !== 'water' && (b.len < a.len || (b.len === a.len && String(b.id) < String(a.id)))).length;
           for (const o of stood) if (o.isMesh && o.name === 'pavement:' + id) o.renderOrder = 1.99 + Math.min(19, rank) * 0.0005; }
-        kitStaticBuild(); kitAidsBuild();   // (WS-144: the kit as the record says now, the next frame)
+        kitStaticBuild(); kitAidsBuild(); kitNightBuild();   // (WS-144: the kit as the record says now, the next frame)
         STRIP_INC.last = { stood: ids.size, of: nowSig.size, ids: [...ids], at: Math.round(performance.now()) }; STRIP_INC.n++;
         return true;
       }
@@ -8714,12 +8800,12 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       for (const [id, stood] of stripStood) {
         const a0 = world.aerodromes.find(q => q.id === id);
         if (a0 && !a0.premises) continue;
-        for (const o of stood) { if (o.kitStrip) { kitStaticSet(o.kitStrip, null); kitAidsSet(o.kitStrip, null); continue; } if (o.kitSockRec) { kitSockGone(o); continue; } scene.remove(o); if (o.userData && o.userData.rockBatches) for (const b of o.userData.rockBatches) b.dispose(); if (o.geometry && !o.isInstancedMesh) o.geometry.dispose(); if (o.userData && o.userData.pavMat && PAV) PAV.dispose(o.material, o.geometry); if (o.userData && o.userData.rwyLight) { const L = o.userData.rwyGlow ? RWY.glows : RWY.meshes, k = L.indexOf(o); if (k >= 0) L.splice(k, 1); } }
+        for (const o of stood) { if (o.kitStrip) { kitStaticSet(o.kitStrip, null); kitAidsSet(o.kitStrip, null); KSTAT.night.delete(o.kitStrip); KSTAT.beacon.delete(o.kitStrip); KSTAT.nightDirty = true; continue; } if (o.kitSockRec) { kitSockGone(o); continue; } scene.remove(o); if (o.userData && o.userData.rockBatches) for (const b of o.userData.rockBatches) b.dispose(); if (o.geometry && !o.isInstancedMesh) o.geometry.dispose(); if (o.userData && o.userData.pavMat && PAV) PAV.dispose(o.material, o.geometry); if (o.userData && o.userData.rwyLight) { const L = o.userData.rwyGlow ? RWY.glows : RWY.meshes, k = L.indexOf(o); if (k >= 0) L.splice(k, 1); } }
         stripStood.delete(id);
       }
       for (const a of world.aerodromes) if (a.premises && a.kind !== 'meadow' && a.kind !== 'water') standStrip(a);
       STRIP_INC.full++;
-      kitStaticBuild(); kitAidsBuild();   // (WS-144: the kit as the record says now, the next frame)
+      kitStaticBuild(); kitAidsBuild(); kitNightBuild();   // (WS-144: the kit as the record says now, the next frame)
       if (!(stripIncOn() && box !== undefined) && !STRIPW.near && stripMergeOn()) mergeStrips();   // (WS-132: an edit's repaint leaves them unmerged - the next one stands one strip)
     };
     // (WS-132, 30 Nov 2026: NOT MERGED BY DEFAULT - the merge disposes each strip's own geometry, so the scenery editor's first
@@ -9538,6 +9624,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     visM: () => VIS.visM, SUN, SUN_SKY, KEY_SKY, relight: () => { dayVer = -1; }, sun, hemi, minimap: miniCanvas, minimapBox, setWindVis,
     // WS-138: the runway kit (rwy_kit.js) - every sock (its strip, its pole, near or a far slot) and the pools' counts (GATE STRIPINC, the digest)
     rwyKit: { aids: () => { const o = []; for (const [id, L] of KSTAT.aids) for (const q of L) o.push(Object.assign({ strip: id }, q)); return o; },
+      kitOf: id => { const a = world.aerodromes.find(q => q.id === id); return a ? runwayKitOf(a) : null; },
+      night: () => { const o = []; for (const [id, L] of KSTAT.night) for (const q of L) o.push(Object.assign({ strip: id }, q)); return o; }, beacons: () => [...KSTAT.beacon.entries()],
       kitStats: () => Object.assign({ parts: KSTAT.parts.size, near: [...KSTAT.near], meshN: !!KSTAT.meshN, meshF: !!KSTAT.meshF, aidsLevel: KSTAT.U.lvl.value, aidsShown: !!(KSTAT.aidsPts && KSTAT.aidsPts.visible) }, KSTAT.stats),
       socks: () => socks.map(s => ({ key: s.key, strip: s.stripId || null, pole: s.pole.slice(), foot: s.foot.slice(), far: !!s.far, yaw: s.st.yaw, V: s.st.V })),
       stats: () => { const P = sockKit ? [sockKit.mastNear, sockKit.mastFar, sockKit.fabNear, sockKit.fabFar] : []; return Object.assign({}, KSOCK, { wind: KSOCK.wind.slice(), pools: P.map(q => Object.assign({ name: q.mesh.name, drawn: q.mesh.visible }, q.stats())) }); } }, get envMap() { return envMap; }, get skyDome() { return worldSky; }, exposureNow: () => LE.ex, waterDrawY, probe, rig: worldRig, ground: groundApi, envAlbedo, treeShadowed, scene, camera, far: FAR, cover: COVER, premises: premisesR, refreshGround, repaintStrips: (box) => repaintStrips(box), townGeoFinish: () => geoStep(0, true), get farLod() { return farLod; },   // (G2063: the far tier's cut and patch cache, for a rig)

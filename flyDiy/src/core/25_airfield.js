@@ -254,8 +254,9 @@ function runwayLightSite(x, z, a, strips, paved, clear) {
   }
   return near;
 }
-function runwayLightPoints(a, aerodromes, paved) {
-  const L = RWY_LIGHTS, strips = runwayLightStrips(aerodromes);
+// (WS-138: `opts` { every, edgeOff } - the runway kit's edge markers stand on the lights' own places at their class's pitch)
+function runwayLightPoints(a, aerodromes, paved, opts) {
+  const L = opts ? Object.assign({}, RWY_LIGHTS, opts) : RWY_LIGHTS, strips = runwayLightStrips(aerodromes);
   const ca = CORE_MATH.cos(a.hdg), sa = CORE_MATH.sin(a.hdg);
   const along = (s, w) => [a.x + s * ca - w * sa, a.z + s * sa + w * ca];   // the sea lane's frame (G396.2)
   const half = a.len / 2, hw = a.wid / 2, out = { edge: [], thr: [], inset: [], cut: [] };
@@ -269,6 +270,53 @@ function runwayLightPoints(a, aerodromes, paved) {
   for (let i = 0; i <= nE; i++) { const s = -half + (a.len * i) / nE; for (const w of [-(hw + L.edgeOff), hw + L.edgeOff]) put(out.edge, along(s, w)); }
   for (const s of [-half - L.thrOff, half + L.thrOff]) for (let k = 0; k < L.thrN; k++) put(out.thr, along(s, -hw + (a.wid * (k + 0.5)) / L.thrN));
   return out;
+}
+
+
+// ---- THE RUNWAY KIT, RESOLVED (WS-138; D:/Dev/flydiy-notes/WS-138-RUNWAY-KIT-PLAN.md) ------------------------------------
+// What a strip stands beside it, by its class, each piece a switch on the record (`kit`, the world editor's rows). The
+// record's word wins; 'auto' (or a NEW strip's: the editor writes kit.lights 'auto') takes the class; a record that never
+// says (every strip stood before WS-138, the player's saved islands) keeps TODAY'S: lit, its edge lights, its record's papi.
+//   lights    'on' | 'off' | 'auto'       the edge / threshold / end lights (auto: a paved strip, or one with a PAPI or a VASI)
+//   edge      'auto' | 'lights' | 'cones' | 'tyres' | 'poles' | 'boards' | 'none'   the edge markers of an UNLIT strip (auto by
+//             class: gravel / dirt / mud cones, a bush strip (< 300 m, or a bumpy one) tyres, snow poles)
+//   sock      'auto' | 1 | 2 | 'off'      (the stage's `sock: false` still wins) auto: two on a strip >= RWY_KIT_DEF.twinMin
+//   approach  'auto' | 'on' | 'off'       the approach bars (auto: a lit paved strip >= RWY_KIT_DEF.approachMin)
+//   beacon    'auto' | 'on' | 'off'       the aerodrome beacon (auto: a lit paved strip >= RWY_KIT_DEF.beaconMin - Jolene AFB)
+//   signs     'auto' | 'on' | 'off'       the hold-position signs at the two holds (auto: a lit paved strip)
+//   papiGs    [deg | null, deg | null]    each end's approach-aid slope (null: auto - the runway model's, >= 3 deg)
+// The approach aids themselves are the record's `papi` [end 0, end 1]: true (a PAPI), 'apapi', 'vasi', false, or 'auto'
+// (a paved strip a PAPI, a gravel one >= RWY_KIT_DEF.apapiMin an APAPI, else none).
+const RWY_KIT_DEF = { twinMin: 1500, approachMin: 1200, beaconMin: 2000, apapiMin: 500, bushMax: 300, gsMin: 3.0, gsMax: 6.0 };
+function runwayKitClass(a) {
+  const S = typeof stripSurface === 'function' ? stripSurface(a) : null, key = S ? S.key : 'grass';
+  if (key === 'water') return 'water';
+  if (key === 'asphalt' || key === 'concrete' || key === 'paved') return 'paved';
+  if (key === 'snow') return 'snow';
+  if ((a.len || 0) < RWY_KIT_DEF.bushMax || key === 'mud') return 'bush';   // (a bumpy strip is not a bush strip: every new strip is born bumpy)
+  return 'gravel';
+}
+function runwayKitOf(a) {
+  const K = (a && a.kit) || {}, cls = runwayKitClass(a), said = v => v !== undefined && v !== null && v !== 'auto';
+  const grass = typeof stripSurface === 'function' && stripSurface(a).key === 'grass';   // (a grass field: markers, no APAPI)
+  const papi = (Array.isArray(a.papi) ? a.papi : [true, true]).map(v => v === 'auto'
+    ? (cls === 'paved' ? true : cls === 'gravel' && !grass && a.len >= RWY_KIT_DEF.apapiMin ? 'apapi' : false) : v);
+  const aid = papi.some(v => v);
+  const lights = K.lights === undefined ? cls !== 'water' : said(K.lights) ? K.lights === 'on' : (cls === 'paved' || (aid && cls !== 'water'));
+  const edge = cls === 'water' ? 'none' : lights ? 'lights' : said(K.edge) ? K.edge : cls === 'snow' ? 'poles' : cls === 'bush' ? 'tyres' : cls === 'paved' ? 'none' : 'cones';
+  const sockN = a.sock === false || K.sock === 'off' ? 0 : said(K.sock) ? Math.max(0, Math.min(2, +K.sock | 0)) : cls === 'water' ? 0 : (a.len >= RWY_KIT_DEF.twinMin ? 2 : 1);
+  const lp = lights && cls === 'paved';
+  const flag = (v, auto) => said(v) ? v === 'on' : auto;
+  return { cls, lights, edge, sock: sockN, papi, approach: flag(K.approach, lp && a.len >= RWY_KIT_DEF.approachMin),
+    beacon: flag(K.beacon, lp && a.len >= RWY_KIT_DEF.beaconMin), signs: flag(K.signs, lp),
+    papiGs: Array.isArray(K.papiGs) ? K.papiGs.slice(0, 2) : [null, null] };
+}
+// a runway's two designators, from its heading (x east, -z north): [end 0's, end 1's] - the number painted at an end is the
+// bearing you land on from it (map_menu.js designators, the same formula)
+function runwayDesignators(a) {
+  const ux = CORE_MATH.cos(a.hdg), uz = CORE_MATH.sin(a.hdg);
+  const num = s => { const b = (Math.atan2(-s * ux, s * uz) * 180 / Math.PI + 360) % 360; return String(Math.round(b / 10) || 36).padStart(2, '0'); };
+  return [num(-1), num(1)];
 }
 
 
