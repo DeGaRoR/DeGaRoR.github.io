@@ -1135,10 +1135,11 @@ if (plots.length) {
 //    `with` - composed with it (the objects' record carries `with`), so the renderer stands every part at that pose
 // 28 THE ZONE DRAWS FROM EVERY CATEGORY (G2893): its 'draws from' pills are the theme's and every category the catalogue carries
 {
-  const PRs = { groups: [['landmark', 'landmark buildings'], ['knob', 'knobs'], ['vessel', 'drums & bins']], order: ['ant_base', 'ant_fork', 'ant_dish', 'drum', 'knob_a', 'stray', 'bear_l1'],
+  const PRs = { groups: [['landmark', 'landmark buildings'], ['knob', 'knobs'], ['vessel', 'drums & bins']], order: ['ant_base', 'ant_fork', 'ant_dish', 'drum', 'knob_a', 'stray', 'bear_l1', 'old_scan'],
     props: { ant_base: { key: 'ant_base', group: 'landmark', label: 'antenna base', asm: 'ant', nt: 10 }, ant_fork: { key: 'ant_fork', group: 'landmark', asm: 'ant', asmParent: 'base', nt: 20 },
              ant_dish: { key: 'ant_dish', group: 'landmark', asm: 'ant', asmParent: 'fork', nt: 30 }, drum: { key: 'drum', group: 'vessel', label: 'drum' }, knob_a: { key: 'knob_a', group: 'knob' },
-             stray: { key: 'stray', group: 'vessel', part: true }, bear_l1: { key: 'bear_l1', group: 'animal', lodOf: 'bear', lodDist: 40 } }, texs: {} };
+             stray: { key: 'stray', group: 'vessel', part: true }, bear_l1: { key: 'bear_l1', group: 'animal', lodOf: 'bear', lodDist: 40 },
+             old_scan: { key: 'old_scan', group: 'landmark', label: 'a withdrawn scan', withdrawn: 'looks bad' } }, texs: {} };
   win.PROP_REG = PRs;
   win.ANIMALS = { list: k => [{ key: 'bear', kind: 'land', label: 'bear', length: 2.2, nt: 9000, clips: [] }, { key: 'doe', kind: 'land', label: 'doe', length: 1.6, nt: 5000, clips: [] }].filter(a => !k || a.kind === k),
                   reg: k => ({ bear: { key: 'bear', kind: 'land', label: 'bear', length: 2.2, nt: 9000, clips: [] }, doe: { key: 'doe', kind: 'land', label: 'doe', length: 1.6, nt: 5000, clips: [] } })[k] || null };
@@ -1161,6 +1162,13 @@ if (plots.length) {
   check(objs().filter(o => o.kind === 'animal').length === 3, '26 the OBJECTS tool still writes a herd');
   check(K.indexOf('ant_fork') < 0 && K.indexOf('ant_dish') < 0 && K.indexOf('ant_base') < 0 && K.indexOf('knob_a') < 0 && K.indexOf('stray') < 0 && K.indexOf('bear_l1') < 0 && K.indexOf('drum') >= 0,
     '27 parts, flagged pieces, a kit\'s groups and the LOD cuts are no tiles; a whole model is', K.join(','));
+  // 27b SCENERY-CLEANUP-2 (the user, 1 Dec: the beach bunker, the derelict 'hotel' and the old factory scans "look really bad. We
+  //  can just delete them"): a prop the registry WITHDRAWS is no tile and no key the prop tool offers; the registry flags the three
+  //  (their packs and media stay - a record naming one still stands it)
+  { const PC = require(path.join(ROOT, 'src', 'core', '51_prop_codec.js')), UIs = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'premises_ui.js'), 'utf8');
+    check(K.indexOf('old_scan') < 0 && /!PR\.props\[k\]\.withdrawn\)/.test(UIs), '27b a withdrawn prop is no tile of the bank and no key of the prop tool', K.join(','));
+    const W = ['bunker', 'sky_rest', 'heating_plant'], reg = PC.registerPropPack({ groups: [], texs: {}, order: W.concat(['drum_x']), props: { bunker: { key: 'bunker' }, sky_rest: { key: 'sky_rest' }, heating_plant: { key: 'heating_plant' }, drum_x: { key: 'drum_x' } } });
+    check(W.every(k => !!reg.props[k].withdrawn) && !reg.props.drum_x.withdrawn && Object.keys(PC.PROP_WITHDRAWN).length === 3, '27b the registry withdraws the bunker, the sky-rest ruin and the heating plant - and nothing else', Object.keys(PC.PROP_WITHDRAWN).join(', ')); }
   const asm = bank.find(t => t.k === 'asm:ant');
   check(asm && asm.key === 'ant_base' && JSON.stringify(asm.with) === '["ant_fork","ant_dish"]', '27 the assembly is ONE tile: its head part and the others with it', JSON.stringify(asm));
   edz.setSection('assets'); edz.cmd('tool', { name: 'place' }); edz.cmd('pick', { key: 'asm:ant' }); edz.cmd('click', { x: 500, z: 500 });

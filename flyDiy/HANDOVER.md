@@ -320861,3 +320861,42 @@ the PAPI and VASI, and all accessories of runways". Plan, rulings and the run lo
   and from 5 km by day and night, HOME's bars and beacon at night, cones / tyres on a test strip set to auto. The stricter
   night rule (night jobs follow the drawn lights) waits for the user (A0). Runway paint (ICAO marks) later.
 - WS-131 FIX-2 (1 Dec, claude/ws131-ramp-fix-2 on 12798d1c4; the final stills, evidence/ws131-ramp/final/ws131_ramp_sheet.jpg): (c) NOTHING GROWS ON THE DECK - the cover's kill read the pavement index, not the surface polygons, so tufts (and scenery life's clutter, which keeps off kill > 0.97) stood on the concrete: coverAt now kills on the slip decks first, in both of its laws. (d) NO PLOT ON THE RAMP - the item's keep-out rejects a plot by its sampled frontage, so a town plot reaching over the ramp from beside it was sown, fenced and dressed (its picket fence across the ramp, its yard's crates on the deck): a plot whose polygon meets a slip's deck + apron is dropped after the sowing (SLIP_KEEP; only where a slipway stands - the cook is unchanged). (look) THE CONCRETE was a flat 0xa29f96, ~50 % brighter than the island's aprons: MARINE_GEN applyFinish dresses the slab with the house kit's scanned 'concrete' set x RAMP_LOOK.gain 1.5 (the aprons' brightness: concreteA's mean x its grade gain 1.7, luma ~104), the flat stand-in 0x6f6a62, the timber's boards the 'deckwood' set. GATE WATERRAMP: (c), (d) at the stills' own spot on the Cedar Harbour dock's line with the island's record round it, and the brightness row (within 15 % of the aprons) - green; red (3) on 12798d1c4.
+
+## SCENERY-CLEANUP-2 - THE USER'S ANSWERS TO THE CLEAN-UP'S FOUR QUESTIONS (A0 agent, 1 Dec 2026; branch scenery-cleanup-2 on fafea5067, not pushed)
+The user (1 Dec ~14:50, via A0): "defaults yes to all 4 q, but the 4th one, accept: that narrow zone is for going through, not turning
+around, that's done in the bush".
+  - THE SCANS OUT OF THE EDITOR: the beach bunker, the sky-rest ruin (the "hotel") and the heating plant (the "old factory") are
+    WITHDRAWN - src/core/51_prop_codec.js PROP_WITHDRAWN flags them at registration (packs and media kept: a record naming one still
+    stands it); src/viewer/premises_ui.js's placer tiles (bankTiles) and the prop tool's key list (objectKeys) skip a `withdrawn`
+    prop (no key named in the UI: rule 13). GATE SCENERYED 27b (a withdrawn stub is no tile; the registry withdraws those three alone).
+  - mk_o_tractor_scan KEPT.
+  - SKYLINE ALTIPORT: the user's (30) taxi-out's third point (334.2, -7868.29) -> (338.7, -7866.79), 4.5 m east and 1.5 m north (2 m
+    east alone kept 7.47 m off the tram station the user turned 10 deg, 3 m + 1 m 8.34 m; the station's nearest corner is south-west of
+    the bend): both ways out 9.28-9.31 m now (8.5 asked). fieldPatches.tw_ski.taxiOut is the (30) taxi-out whole - it still carried
+    the pre-(30) one (and its `band` 0 where the fixture has the user's 11: a re-ship would lay them back - the band is A0's to settle).
+  - NEW COMMUNITY RUNWAY w7, ACCEPTED as drawn: GATE TAXICLEAR 11a plans no turn-around on w7 (THROUGH, by name, the user's words);
+    its row holds that the through strips are w7 alone and 5 m wide - every other strip keeps its poses.
+Re-cooked (premises, city; map / town kit unchanged; spots unchanged), rebuilt.
+GATES (jobs=1, one lane, CPU, on 9ff8ef3f9): SCENERYED (310 checks), PREMCOOK, UISMOKE green; TAXICLEAR 6 all green (tw_ski too), 11a
+green; STAGES 3 green at every stage. STILL RED, named: TAXICLEAR 11b / 11c (the altiport's calibrations and the C172's roll-on - older,
++ the turned summit), STAGES 1 / 2 (w7 5 m < 6 m: base L40R; master's WS-145 makes it a warning).
+
+## SCENERY-CLEANUP-3 - THE TREE-BLOCKED APPROACHES CLOSED (A0 agent, 1 Dec 2026; branch scenery-cleanup-3 on f9b6ddaff, not pushed)
+The user (1 Dec ~16:55, via A0): "airstrips with big trees should just be closed on that approach instead, I forgot to do it". The ends
+from the runway kit's survey (D:/Dev/flydiy-notes/evidence/ws138/steep_ends.json). No new field: the record's own one-way fields -
+`approach` (the end landed over: the pilot's landHdg and its -500 one-way rule, the kit's landed end), `departure` (the end left over,
+G527.3: without it a one-way strip is left the way it is landed - over the trees) and `papi` per end:
+  - w5 Cannery Runway, end 0 closed (a tree wall 25 m out, 22 deg): approach 1, departure 1, papi [false, true];
+  - w2 Jolene AFB 02/20, end 1 closed (trees 16 m tall 200 m out, 4.8 deg): approach 0, departure 0, papi [true, false] - in the part's
+    W2_PATCH (tools/jolene_parts/afb0220.py), re-spliced (fieldPatches.w2 is the splice's; AFB0220 green);
+  - w4 Mountainside Strip, end 0: already closed (an altiport landed over end 1); its downhill take-off over end 0 kept (A0): papi
+    [false, true] only.
+  - left as they are: w4 end 1 (a 4 m object), w2 end 0 (a ridge 5 km out), w5 end 1.
+  - fieldPatches.tw_ski.band 0 -> 11 (the user's AFB (30) band: a re-ship laid 0 back). Every change a manifest fieldPatch
+    (fieldPatchesWhyClosures).
+The readers: the pilot (43_pilot dirAt: landHdg / takeoffHdg, one-way -500), the renderer's PAPI (papi[k]); the contracts collapse
+`papi` to one glide value per field (still 'papi' with one end lit) and model no landing direction. Re-cooked (premises, city; map /
+town kit / spot counts unchanged), rebuilt.
+GATES (jobs=1, CPU, on 94f51aa29): SCENERYED, PREMCOOK, UISMOKE, AFB0220 green; ROUTE's fly:dest / fly:dest-air (the Cub HOME -> w2)
+ok. RED, the same rows as on -2 / (30): ROUTE fly:jodel (hands) and fly:metal (WP1 climb, hands) - the HOME routes; CONTRACTS 6 (c172
+certificate, minedock / resort stage 0, the mine street); STAGES 1 / 2 (w7 5 m); TAXICLEAR 11b / 11c (the altiport's).
