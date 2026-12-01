@@ -533,7 +533,11 @@ function ringsIdle(fill) {
   for (const key of ['cover', 'grass']) {
     const ring = fill && typeof fill[key] === 'function' ? fill[key]() : null;
     const s = ring && ring.stat ? ring.stat() : null;
-    if (s && (s.queued > 0 || s.dirty > 0 || s.building || s.tierUp > 0)) return false;
+    // (+ growing, PERF-LEAD 1 Dec, A0's approval: THE STEADY VIEWS WAIT FOR THE GROWS. A cell built near the aeroplane grows
+    //  for S.grow (0.8 s), its batches' matrices re-uploaded whole every frame (cover_ring growTick); the views counted inside
+    //  that window (6 + 12 frames after the placement): the stand's texSubImage2D 1.81 MB a frame against 0.13 MB once the
+    //  grows end. The window's cost is not dropped: it is its own row, grow.texSubImage2D, below)
+    if (s && (s.queued > 0 || s.dirty > 0 || s.building || s.tierUp > 0 || s.growing > 0)) return false;
   }
   return true;
 }
@@ -619,10 +623,15 @@ async function census(build) {
     settled[tag] = { frames: n, unsettled: true }; process.stderr.write('SETTLE ' + tag + ' still moving after ' + n + ' frames\n');
   };
   let viewTag = 'stand';
-  const measure = async (warm, frames) => { rows = null; FP.camSettle(); await settle(viewTag); await P.frames(warm === undefined ? WARM : warm);
+  // THE GROW ROW (PERF-LEAD 1 Dec, A0: "a transient that gets worse stays visible"): grow.texSubImage2D = the texture bytes
+  // uploaded between the view's placement and its rings at rest (the warm frames and the settle) - the near cells' grow
+  // after a placement, the 0.8 s every near cell built while taxiing pays. A ratcheted row like the others
+  const texUp = () => (P.rec.bytes && P.rec.bytes.texSubImage2D) || 0;
+  const measure = async (warm, frames) => { rows = null; FP.camSettle(); await settle(viewTag); const tex0 = texUp(); await P.frames(warm === undefined ? WARM : warm);
     const more = await settleUploads(n => P.frames(n), ringIdle, () => P.rec.bytes.bufferData || 0);
     if (more) console.error('  (framecost: ' + more + ' more warm frame' + (more > 1 ? 's' : '') + ' for both cover rings to go idle)');
-    rows = []; await P.frames(frames || FRAMES); const r = median(rows); rows = null; for (const k of Object.keys(r)) if (/^house\.ms/.test(k)) delete r[k]; return r; };
+    const grow = texUp() - tex0;
+    rows = []; await P.frames(frames || FRAMES); const r = median(rows); rows = null; for (const k of Object.keys(r)) if (/^house\.ms/.test(k)) delete r[k]; r['grow.texSubImage2D'] = grow; return r; };
   const views = {};
   C.phase = () => P.rec.phase;
   if (SHADOW_PASSES) shadowPassHooks(W, C);
