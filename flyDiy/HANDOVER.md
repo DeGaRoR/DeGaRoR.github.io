@@ -320240,3 +320240,22 @@ o155 rows; STAGES 3's camp / o155 / o167 / glider rows; STAGES 7 green. STILL RE
   - STAGES 1 / 2 and PREMISES 14a / 14q: w7 / w16 / w17 / w18 under 6 m (base L40R; master's WS-145 makes it a warning). PREMISES 14e
     (a float at (6151, -5556), nothing within 2.7 km moved), STORAGE (w4 12 vs 0, the older row), CONTRACTS (c172 certificate,
     minedock / resort stage 0, the mine street), NAMES (Alaska), CONTACT - as on (24) / (30).
+
+## SCENERY-CLEANUP-2 - THE USER'S ANSWERS TO THE CLEAN-UP'S FOUR QUESTIONS (A0 agent, 1 Dec 2026; branch scenery-cleanup-2 on fafea5067, not pushed)
+The user (1 Dec ~14:50, via A0): "defaults yes to all 4 q, but the 4th one, accept: that narrow zone is for going through, not turning
+around, that's done in the bush".
+  - THE SCANS OUT OF THE EDITOR: the beach bunker, the sky-rest ruin (the "hotel") and the heating plant (the "old factory") are
+    WITHDRAWN - src/core/51_prop_codec.js PROP_WITHDRAWN flags them at registration (packs and media kept: a record naming one still
+    stands it); src/viewer/premises_ui.js's placer tiles (bankTiles) and the prop tool's key list (objectKeys) skip a `withdrawn`
+    prop (no key named in the UI: rule 13). GATE SCENERYED 27b (a withdrawn stub is no tile; the registry withdraws those three alone).
+  - mk_o_tractor_scan KEPT.
+  - SKYLINE ALTIPORT: the user's (30) taxi-out's third point (334.2, -7868.29) -> (338.7, -7866.79), 4.5 m east and 1.5 m north (2 m
+    east alone kept 7.47 m off the tram station the user turned 10 deg, 3 m + 1 m 8.34 m; the station's nearest corner is south-west of
+    the bend): both ways out 9.28-9.31 m now (8.5 asked). fieldPatches.tw_ski.taxiOut is the (30) taxi-out whole - it still carried
+    the pre-(30) one (and its `band` 0 where the fixture has the user's 11: a re-ship would lay them back - the band is A0's to settle).
+  - NEW COMMUNITY RUNWAY w7, ACCEPTED as drawn: GATE TAXICLEAR 11a plans no turn-around on w7 (THROUGH, by name, the user's words);
+    its row holds that the through strips are w7 alone and 5 m wide - every other strip keeps its poses.
+Re-cooked (premises, city; map / town kit unchanged; spots unchanged), rebuilt.
+GATES (jobs=1, one lane, CPU, on 9ff8ef3f9): SCENERYED (310 checks), PREMCOOK, UISMOKE green; TAXICLEAR 6 all green (tw_ski too), 11a
+green; STAGES 3 green at every stage. STILL RED, named: TAXICLEAR 11b / 11c (the altiport's calibrations and the C172's roll-on - older,
++ the turned summit), STAGES 1 / 2 (w7 5 m < 6 m: base L40R; master's WS-145 makes it a warning).
