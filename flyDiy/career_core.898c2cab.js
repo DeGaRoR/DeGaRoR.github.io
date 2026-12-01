@@ -1082,8 +1082,12 @@ function contractFieldsOf(aerodromes) {
     // glideslope lights: a VASI, else a PAPI at either end
     const wet = row.surf === 'water';
     row.lit = typeof runwayLightStrips === 'function' ? runwayLightStrips([{ kind: a.kind || (wet ? 'water' : 'strip'), len: a.len, wid: a.wid || 1 }]).length > 0 : !wet;
-    const pp = Array.isArray(a.papi) ? a.papi : [];
-    if (row.lit && pp.includes('vasi')) row.glide = 'vasi'; else if (row.lit && pp.includes(true)) row.glide = 'papi';
+    // (WS-138) the runway kit: a strip whose `kit.lights` is off (or 'auto' on an unlit class) is not lit; a record that never
+    // says is lit as before - no field of today's takes or loses a night job. Its aids resolved ('auto', an APAPI is a PAPI)
+    const KO = typeof runwayKitOf === 'function' && !wet ? runwayKitOf(a) : null;
+    if (KO && !KO.lights) row.lit = false;
+    const pp = KO ? KO.papi : Array.isArray(a.papi) ? a.papi : [];
+    if (row.lit && pp.includes('vasi')) row.glide = 'vasi'; else if (row.lit && (pp.includes(true) || pp.includes('apapi'))) row.glide = 'papi';
     out[a.id] = row;
   }
   return out;
