@@ -235,7 +235,7 @@ function genStrips(S, fr) {
   const NONE_CT = { aileron: { span: 0, chord: 0.22 }, flap: { type: 'none', span: 0.5, chord: 0.2 } };
   const flapRef = genFlapRef(S);
   // the thrustline, for the second plane's share of the wash (see below)
-  const yProp = S.engY != null ? S.engY : 0;
+  const yProp = (S.engY != null ? S.engY : 0) + (S.engAt && S.engAt[0] && +S.engAt[0].shaftDy || 0);   // SPIT-SHAFT: the shaft's line
   for (let k = 0; k < PLANES.length; k++) {
   const PL = PLANES[k], wk = S.wings[k] || S.wing;
   const semi = k === 0 ? S.geom.semi : (PL.semi != null ? PL.semi : 0.5 * wk.span);

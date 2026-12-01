@@ -342,7 +342,9 @@ const WING_ITEMS = [
    on],
   // G3503 (DC3-BUILD): aft to 6 m (negative is aft) - a full-size DC-3's wing stands
   // ~4 m behind its cockpit ring; the flown envelope's xLE window still holds it (DC3-EDITABLE: to 9 m, the big box's 12 m LE)
-  ['wgDx',     'fore / aft',       -9.0, 1.8, 0.05, { ...on, note: heldNote('wgDx') }],
+  // SPIT-FORE (the user, 1 Dec): forward to 3.0 m - the envelope's leading edge 2.5 m ahead of the firewall (GEN_WING_ENVELOPE
+  // FIREWALL-REACH) is reached from a wing drawn on a long cabin; the window (wingDxWindow) holds the rest and says so
+  ['wgDx',     'fore / aft',       -9.0, 3.0, 0.05, { ...on, note: heldNote('wgDx') }],
   ['wgDy',     'up / down',         -1.0, 1.0, 0.02, on],
   ['wgParaH',  'height (cabane)',    0.25, 1.20, 0.01,
    { when: P => +P.wingOn && Math.round(P.wgPos) === 3, dim: 'm' }],

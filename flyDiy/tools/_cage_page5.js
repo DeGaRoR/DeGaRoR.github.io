@@ -62,7 +62,7 @@ const winRowMore = (n) => {
   const rad = (k, lab) => [pre + k, 'radius · ' + lab, -0.01, 0.45, 0.005,
     Object.assign({ when: P => on(P) && +P[pre + 'Shape'] !== 1, dim: 'len', link: { sentinel: -1, from: pre + 'R', test: v => v == null || v < 0 } }, ab(k))];
   return ['row ' + n, [
-    [pre + 'N', 'windows', 0, 4, 1, Object.assign({
+    [pre + 'N', 'windows', 0, 24, 1, Object.assign({   // (DC3-USER: no fixed 4)
       note: P => { const R = (window.CAGE_UI && window.CAGE_UI.windowsRefused) || [];
                    const own = R.filter(w => w.row === n && /^quad:/.test(w.refused || ''));
                    if (own.length) return own.map(w => 'window ' + (w.i + 1) + ': ' + w.refused.slice(6)).join('; ');
@@ -393,6 +393,13 @@ window.CAGE_PAGE = {
          { when: P => !+P.boomStyle && !(+P.topRound >= 1), dim: 'len', follow: 'tail.topW' }],
         ['tailHalfW',    'waist half-width', 0.02, 0.40, 0.002,
          { when: P => !+P.boomStyle, dim: 'len' }],
+        // DC3-USER (the user, 1 Dec: the tail cone "was only a pillar originally, just aft the boom. Therefore it did not
+        // have the ability to independently control its fore and aft edge loops"): THE CONE'S END on its own - its top,
+        // bottom and half-width (the cap's loop); off (absent) = the end follows the front, as every build before
+        ['tailEndOn',    'cone end on its own', 0, 1, 1, ['follows the front', 'its own'], { when: P => !+P.boomStyle, absent: 0 }],
+        ['tailEndRoofY', 'end top height',   -0.60, 1.20, 0.005, { when: P => !+P.boomStyle && +P.tailEndOn, dim: 'len' }],
+        ['tailEndKeelY', 'end bottom height', -1.00, 0.60, 0.005, { when: P => !+P.boomStyle && +P.tailEndOn, dim: 'len' }],
+        ['tailEndHalfW', 'end half-width',   0.01, 0.40, 0.002, { when: P => !+P.boomStyle && +P.tailEndOn, dim: 'len' }],
         ['frTailBotW',   'bottom half-width', 0.00, 1.20, 0.005,
          { when: P => !+P.boomStyle, dim: 'len', follow: 'tail.botW' }],
         ['frTailTopZ',   'top fore/aft',    -0.60, 0.60, 0.005,
@@ -1122,7 +1129,7 @@ window.CAGE_PAGE = {
     // =====================================================================
     ['4b · drawn windows', [
       ['row 1', [
-        ['paxWinN',     'windows',         0, 4, 1,
+        ['paxWinN',     'windows',         0, 24, 1,   // (DC3-USER 1 Dec: no fixed 4 - the DC-3 has 7; an overlap is refused, never cut)
          { note: P => { const R = (window.CAGE_UI && window.CAGE_UI.windowsRefused) || [];
                         const own = R.filter(w => w.row === 1 && /^quad:/.test(w.refused || ''));
                         if (own.length) return own.map(w => 'window ' + (w.i + 1) + ': ' + w.refused.slice(6)).join('; ');
@@ -1274,7 +1281,11 @@ window.CAGE_PAGE = {
       ['paxOpen4',  'bay 4 open at the top', 0, 1, 1, ['closed', 'open'], { when: P => +P.paxCount >= 4 }],
       // (G3573: a COUNT, 0-48 - rows x the row's seats - filled from the bay's first row (by its aft ring) forward, each row from the aisle out; the old
       // dropdown's 0-3 are the same numbers)
-      ['paxSeatBays', 'bays with seats (from the front)', 0, 4, 1, { when: P => +P.paxCount > 0 }],   // CAR-3: absent = all
+      // (DC3-USER 1 Dec: to 12, the bays' own cap - the user's DC-3 seats 7 of 8; 4 stopped it)
+      ['paxSeatBays', 'bays with seats (from the front)', 0, 12, 1, { when: P => +P.paxCount > 0 }],   // CAR-3: absent = all
+      // DC3-USER (the user, 1 Dec: "Ideally I would need an empty bay as the first one"): the first passenger bay seatless
+      // (a galley, the door's bay) - the seated bays start behind it; absent = 0, every bay as before
+      ['paxBay1Empty', 'first bay empty (galley / door)', 0, 1, 1, ['seats', 'empty'], { when: P => +P.paxCount > 1, absent: 0 }],
       ['paxOcc1',   'bay 1 seated',    0, 48, 1,
        { when: P => +P.crewOn && +P.paxCount >= 1 }],
       ['paxOcc2',   'bay 2 seated',    0, 48, 1,
