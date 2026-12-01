@@ -83,7 +83,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // G1230 (MEM-BUDGET): the build budget of the player's preset (gfx_settings.js BUDGETS) - what this build makes and
   // holds; null (a gate's stub, no GFX): everything at full
   const BUD = (typeof window !== 'undefined' && window.GFX && typeof window.GFX.budget === 'function') ? window.GFX.budget() : null;
-  const BUILT = { done: false, q: [] };
+  const BUILT = { done: false, q: [], errs: [] };   // errs (WS-152): what a held callback threw - the warn alone hid the cover block's rockSync for two weeks
   // ROCK-STUDY R1: the rock's terrain bias, in a worker from here (the 'island ground' step waits for it): null = made on the
   // main thread there (no Worker), or not at all (?rocks=0, no island, no hydrology)
   const rockBiasJob = rockBiasStart(world, BUD);
@@ -408,6 +408,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // the island's rock as geometry round the eye (rock_ring.js; set with the cover ring)
   let rockLayer = null;   // MOUNTAIN-VEG 17 Nov: the rocks' own ring (cover_ring.js layer 'rocks': the bigger rocks further out)
   // the cover ring keeps the rocks under the rocks' ring's split while that ring runs (0: all of them, as before), and wears its skin switch
+  // (WS-152, 1 Dec: this line was lost in train L40F's merge of grass-cards-2b, c6fd6134d, 17 Nov - from then the cover ring's boot block
+  // threw 'rockSync is not defined' at its call and skipped what follows it: the stand cards, the cliffs, the rock map, the menu's re-apply)
+  const rockSync = () => { if (!coverRing) return; const on = !!(rockLayer && rockLayer.get().on); coverRing.set({ rockSplit: on ? rockLayer.get().rockSplit : 0, rockSkin: rockLayer ? rockLayer.get().rockSkin : 1 }); };
   let coverRing = null, grassField = null, lawnField = null, fillPoolAt = null, standCards = null;   // grassField: the grass's own ring (G2563)   // standCards: the far forest as stand cards (stand_cards.js)   // fillPoolAt: the puddle test the walker shares with the ring (set with it)               // G454.13 the cover ring (set in the tree block once the payload is in)
   let fillApi = null;                 // S3: the ring's prewarm / ringReady / ringStat (set in the fill block)
   let treeSettleOf = null;            // S3: () => the payload's settle promise (set in the tree block)
@@ -9323,11 +9326,12 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // G680: the callbacks held while the build was in slices (only a sliced build holds any: a synchronous one runs no
   // .then before it returns), each in a task of its own after the last slice - the cover ring's make, a rock job
   BUILT.done = true;
-  if (BUILT.q.length) { const q = BUILT.q.splice(0); const next = () => { const f = q.shift(); if (!f) return; let r = null; try { r = f(); } catch (e) { console.warn('world: after the build', e); }
+  if (BUILT.q.length) { const q = BUILT.q.splice(0); const next = () => { const f = q.shift(); if (!f) return; let r = null; try { r = f(); } catch (e) { console.warn('world: after the build', e); BUILT.errs.push(String((e && e.message) || e).slice(0, 200)); }
       const on = () => { if (q.length) setTimeout(next, 0); };
       if (r && typeof r.then === 'function') { const clear = () => { BUILT.wait = null; }; BUILT.wait = r.then(clear, clear); BUILT.wait.then(on); } else on(); };   // (PERF-WORLDBUILD, 24 Nov: a callback that hands back a promise is waited for - the trees' early upload before the replant)
     setTimeout(next, 0); }
   return { worldUpdate, vis: VIS, sunw: SUNW,   // (G1080: the SHADOW-EYES A/B's handle)
+    afterBuildErrs: () => BUILT.errs.slice(),   // WS-152: the held callbacks' throws (GATE COVERBOOT: none)
     // F1: the TRUE visibility - what the eye can see through the mist we actually drew, as
     // against `day.visibilityKm`, which is what the day was AUTHORED with. The climate chantier
     // asked for this so the WEATHER panel and the pilot's briefing can quote the real one.
