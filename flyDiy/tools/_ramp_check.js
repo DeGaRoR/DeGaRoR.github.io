@@ -74,6 +74,17 @@ if (rowOk) {
     check(used.every(k => k === 'slab' || k === 'planks' || k === 'steel'), (mat ? 'timber' : 'concrete') + ': only the slab' + (mat ? ', the planks' : '') + ' and the steel bollards draw', used.join(', '));
     if (!mat) check(st.tris <= 400 && used.length <= 2, 'concrete: two draws, a few hundred triangles at most', used.length + ' draws, ' + st.tris + ' tris');
   }
+  // (fix-2) THE RAMP'S CONCRETE IS NO BRIGHTER THAN THE ISLAND'S: the 'concrete' set's mean (tex_means.js) x RAMP_LOOK.gain, and
+  // the flat stand-in, against the aprons' concrete - the pavement's concreteA mean x its grade gain, desaturated by its grade -
+  // in luma, within 15 %
+  { const TM = fs.readFileSync(path.join(T, '..', 'src', 'viewer', 'tex_means.js'), 'utf8'), PV = fs.readFileSync(path.join(T, '..', 'src', 'viewer', 'pavement.js'), 'utf8');
+    const mean = k => { const m = new RegExp('"media/tex/' + k + '_diff_[^"]*":\\s*\\[([\\d.]+),\\s*([\\d.]+),\\s*([\\d.]+)\\]').exec(TM); return m ? [+m[1], +m[2], +m[3]] : null; };
+    const luma = c => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    const gA = /concreteA: \[([\d.]+), ([\d.]+)/.exec(PV), aM = mean('ground/concreteA'), hM = mean('house/concrete');
+    const apron = aM && gA ? luma(aM) * +gA[1] : NaN, L = MG.RAMP_LOOK || {}, ramp = hM && L.gain ? luma(hM) * L.gain : NaN;
+    const fl = L.flat != null ? luma([(L.flat >> 16) & 255, (L.flat >> 8) & 255, L.flat & 255]) : NaN, old = luma([0xa2, 0x9f, 0x96]);
+    check(Math.abs(ramp / apron - 1) <= 0.15 && Math.abs(fl / apron - 1) <= 0.15, 'the ramp\'s concrete (the house kit\'s scanned set) is as bright as the island\'s aprons, within 15 %',
+          'luma: aprons ' + f2(apron, 0) + ', ramp ' + f2(ramp, 0) + ', its flat stand-in ' + f2(fl, 0) + ' (the old flat ' + f2(old, 0) + ')'); }
   const M = MG.MAT;
   check(M.slab.userData && M.slab.userData.hitGround === true && M.planks.userData && M.planks.userData.hitGround === true && !(M.body.userData && M.body.userData.hitGround),
         'the deck\'s materials are the world\'s ground (hitGround) - and the pontoons\' are not');
@@ -216,6 +227,28 @@ if (item && sh) {
   const PSO = C.PREMISES_GEN.slipOf, cases = [{}, { rampW: 20, padL: 30, padH: 2.5, grade: 6, toeD: 2, kerbs: 0 }, { rampW: 7, padL: 5, padH: 0.4, grade: 18, toeD: 0.5 }];
   const same = !!PSO && cases.every(k => { const a = PSO(Object.assign({}, entry.P, k)), b = MG.slipOf(Object.assign({}, entry.P, k)); return ['x0', 'xb', 'x1', 'hw', 'deckHw', 'yP', 'yT', 'pad'].every(f => Math.abs(a[f] - b[f]) < 1e-12); });
   check(same, '(b) the core\'s slipway profile and the kit\'s are twins (the preset and two wild ones)');
+  // (c) NOTHING GROWS ON THE DECK (the final stills, 1 Dec: tufts through the concrete): the cover's query kills on every point of
+  // the deck and its kerbs, in both laws (the pavement half the tree fill asks, and the cover ring's own)
+  const Ov = W.premises.overlay; let grow = 0, nC = 0;
+  for (let u = S.x0 + 0.25; u <= S.x1 - 0.25; u += 1) for (let v = -S.hw + 0.25; v <= S.hw - 0.25; v += 1) {
+    const w = item.toWorld(u, v), a = Ov.coverAt(w[0], w[1], 1), b = Ov.coverAt(w[0], w[1]); nC++;
+    if (!(a && a.kill >= 1) || !(b && b.kill >= 1)) grow++; }
+  // (d) NO PLOT ON THE RAMP (the final stills, 1 Dec: a town plot's picket fence and its yard across the ramp): the stills' own
+  //  spot - on the Cedar Harbour dock's line at (-3409.5, -9071), where the island's town zones sow plots round it (two of them
+  //  reached over the deck before) - composed WITH the island's own record: no plot's polygon meets the deck and its apron
+  { const fx = JSON.parse(fs.readFileSync(path.join(T, 'fixtures', 'island_jolene.json'), 'utf8')), R0 = C.PREMISES_GEN.unwrap(fx).rec;
+    const dock = R0.layers.sites.find(st => st.name === 'Cedar Harbour dock');
+    const yw = dock ? dock.at.yaw + Math.PI + ((dock.items[0] && dock.items[0].yaw) || 0) : 0, d = [Math.cos(yw), -Math.sin(yw)], ctr = [-3409.5, -9071];
+    const Rr = JSON.parse(JSON.stringify(R0));
+    Rr.layers.sites.push({ id: 's_ramp_d', name: 'ramp on the town shore', at: { x: ctr[0], z: ctr[1], yaw: Math.atan2(-d[1], d[0]) - Math.PI }, yard: null, fences: [], items: [{ id: 'rd', key: KEY, x: 0, z: 0, yaw: 0 }] });
+    let Od = null; try { Od = C.PREMISES_GEN.compose(Rr, W.premises.base, { catalogue: CAT, globals: GENS }); } catch (e) { Od = null; }
+    const pd = +S.pad || 0, lat = [-d[1], d[0]], at = (u, v) => [ctr[0] + d[0] * u + lat[0] * v, ctr[1] + d[1] * u + lat[1] * v];
+    const keep = [[S.x0 - pd, -S.hw - pd], [S.x1 + pd, -S.hw - pd], [S.x1 + pd, S.hw + pd], [S.x0 - pd, S.hw + pd]].map(q => at(q[0], q[1]));
+    const near = Od ? Od.records.plots.filter(p => p.poly && p.poly.some(q => Math.hypot(q[0] - ctr[0], q[1] - ctr[1]) < 80)) : [];
+    const onIt = Od ? Od.records.plots.filter(p => p.poly && C.PREMISES_GEN.polysOverlap(p.poly, keep)) : null;
+    check(!!dock && !!Od && near.length > 0 && onIt.length === 0, '(d) with the island\'s own record round it (the stills\' spot, town plots beside it), no plot stands on the deck or its apron',
+          Od ? near.length + ' plots within 80 m, ' + onIt.length + ' on it' + (onIt.length ? ': ' + onIt.slice(0, 3).map(p => p.id).join(', ') : '') : 'no composition'); }
+  check(grow === 0, '(c) nothing grows on the deck: the cover is killed on every point of it (both of the query\'s laws)', nC + ' points, ' + grow + ' where it may grow');
 }
 
 // ---- the amphibian: THE CESSNA FLOATS CARD (the validated 'floats' build, bugReports/cessnaFloatsWOrks.json) with the
