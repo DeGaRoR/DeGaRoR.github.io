@@ -63,7 +63,9 @@ const PAGE_RIG = `window.LT = (() => {
   const luma = (px, w, h, L) => { for (let i = 0, n = w * h; i < n; i++) { const o = i * 4; L[i] = 0.2126 * px[o] + 0.7152 * px[o + 1] + 0.0722 * px[o + 2]; } return L; };
   function alpha() { const rt = CLOUDS.rt && CLOUDS.rt(); if (!rt || !CLOUDS.active) return null; const w = rt.width, h = rt.height, b = new Uint16Array(w * h * 4); R.readRenderTargetPixels(rt, 0, 0, w, h, b);
     const a = new Float32Array(w * h); for (let i = 0; i < w * h; i++) a[i] = THREE.DataUtils.fromHalfFloat(b[i * 4 + 3]); return { w, h, a }; }
+  window.LT_RENDERS = 0;
   AA.render = function (scene, cam) {
+    window.LT_RENDERS++;
     if (job && job.before) job.before();
     const r = orig.apply(this, arguments);
     if (job) { const c = R.domElement, w = c.width, h = c.height;
@@ -247,6 +249,17 @@ const PAGE_RIG = `window.LT = (() => {
   await sleep(1500);
   try { await ev("Promise.race([(window.BOOT && BOOT.whenReady) ? BOOT.whenReady().then(() => 'ready') : new Promise(r => setTimeout(() => r('no BOOT'), 18500)), new Promise(r => setTimeout(() => r('timeout'), 150000))])"); } catch (e) { await sleep(18500); }
   let flying = false;
+  if (flag('ghost')) {
+    // THE ROLL-OUT, ONE PRESS AT A TIME (GARAGE-VIEW 1 Dec, page_rig fly(): the world round the stand streams in under the
+    // roll-out's cover - BOOT.state back to 'loading' for 70 s+ - and every Go under it returns at app.js's BOOT-LOOP-GUARD;
+    // WS-149's first two box runs drew no frame at all). Press, wait for the cover to go and the garage to be left (6 min).
+    const up = "!!(window.FLIGHT_PROBE && window.BOOT && BOOT.state === 'gone' && !document.body.classList.contains('garage'))";
+    for (let a = 0; a < 3 && !flying; a++) {
+      await ev("(()=>{const b=document.getElementById('bGo'); if (b && b.offsetParent) b.click(); return 1;})()");
+      for (let i = 0; i < 180 && !flying; i++) { await sleep(2000); flying = await ev(up); if (i % 15 === 0) log('roll-out ' + a + ': ' + await ev("JSON.stringify({ st: window.BOOT && BOOT.state, cur: window.BOOT && BOOT.current, garage: document.body.classList.contains('garage') })")); }
+    }
+    log('world up: ' + flying);
+  } else
   for (let a = 0; a < 8 && !flying; a++) { await ev("(()=>{const b=document.getElementById('bGo'); if (b) b.click();})()"); await sleep(6000); flying = await ev("/TAXI|TAKEOFF|ROLL|DOWNWIND|FINAL|DEPART/.test(document.body.innerText) && !!window.FLIGHT_PROBE"); }
   for (let i = 0; i < 150; i++) { const bs = await ev("window.BOOT ? BOOT.state : 'none'"); if (bs === 'gone' || bs === 'none') break; await sleep(1000); }
   await sleep(3000);
@@ -318,6 +331,12 @@ const PAGE_RIG = `window.LT = (() => {
     const VARS = [['asis', { rp: 0 }], ['fix', { rp: 1 }], ['nomist', { rp: 0, mist: 0 }], ['nohist', { rp: 0, hist: 0 }], ['fix_nohist', { rp: 1, hist: 0 }]];
     const MIST_ON = '{ pool: 0.7, wisp: 0.7, oro: 0 }', MIST_OFF = '{ pool: 0, wisp: 0, oro: 0 }';
     R.ghost = {};
+    // the frames drawn through the hook in 3 s, and the page's state: no frame = no measure (stop here, not 20 minutes later)
+    const drawn = async () => { const n0 = await ev('window.LT_RENDERS'); await sleep(3000); return (await ev('window.LT_RENDERS')) - n0; };
+    let nR = await drawn(); log('renders in 3 s: ' + nR + ' ' + await ev("JSON.stringify({ st: window.BOOT && BOOT.state, garage: document.body.classList.contains('garage'), hidden: document.hidden, vis: document.visibilityState, pause: (document.getElementById('bPause') || {}).textContent })"));
+    if (!nR) { await ev("(()=>{const b=document.getElementById('bPause'); if (b) b.click(); return 1;})()"); nR = await drawn(); log('after the pause button: renders in 3 s: ' + nR); }
+    R.ghostRenders = nR;
+    if (!nR) { log('ghost: NO FRAMES DRAWN - stopped'); CASES.length = 0; }
     for (const cs of CASES) {
       let p;
       if (cs === 'dusk') {
