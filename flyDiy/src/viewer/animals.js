@@ -750,8 +750,10 @@ function place(THREE, key, o) {
     const g = new THREE.Group();
     g.position.set(-piv[0], -piv[1], -piv[2]);
     if (typeof propMesh === 'function') g.add(propMesh(THREE, l.key));
+    g.userData.farKey = l.key;                       // (FRAMECOST 4: the far levels instanced - farGather)
     root.addLevel(g, farDist(a, li, l.dist));        // THE LADDER, FAR OUT (ANIMALS-MOTION)
   });
+  if (FAR.on && root.isLOD && lv.length) FAR.lods.add(root);
   const H = { key, a, obj: root, inst: null, player: null, L0, pivot: piv,
               loomList: null, loomMats: null, core: null, pending: null, ready: false };
   // A PLAY ASKED FOR BEFORE THE BYTES LAND IS REMEMBERED, not dropped: the
@@ -771,6 +773,7 @@ function place(THREE, key, o) {
   H.dispose = () => {
     if (H.loomMats) for (const m of H.loomMats) m.dispose();
     H.loomMats = H.loomList = null;
+    FAR.lods.delete(root);
     if (root.parent) root.parent.remove(root);
   };
   // THE LOOM: `depth` is how far the animal's pivot is UNDER the surface, in
@@ -817,6 +820,70 @@ function place(THREE, key, o) {
 }
 const NO_MOVE = [0, 0, 0];
 
+// ---- THE FAR LEVELS, INSTANCED (FRAMECOST 4, PERF-LEAD 1 Dec) ---------------
+// The census's 'prop' family (+74 draws on the Cub's stand, 15-17 Nov) is the herds' FAR LEVELS: every animal past its
+// level 0 drew its baked cut (prop:doe_l2, prop:elk_l2 ...) as its own meshes, one draw a material - 19 does x 3 and
+// 18 elk x 4 round the stand. The animals walk, so props.js's instancer (static only) cannot take them. Here: ONE
+// InstancedMesh a (cut, mesh of the cut), in the animals' scene; the animals' own far meshes are hidden (their LOD still
+// switches its levels as before). BEFORE EACH RENDER of that scene (scene.onBeforeRender: after three's matrixWorld
+// update, before its projection) each animal's LOD is updated for the render's camera - the same call three makes in its
+// projection, the same answer - and every animal showing a cut writes one instance (the cut group's world matrix x the
+// mesh's place in it): the projection then uploads matrices of THIS frame (no lag, no pop at a level's switch).
+// The picture: the same cuts, materials, places and switches. ?animinst=0: every animal its own meshes, as before.
+const FAR = { on: !(typeof location !== 'undefined' && /[?&]animinst=0(&|$)/.test(location.search || '')),
+              lods: new Set(), buckets: new Map(), scene: null, T: null, M: null, stats: { animals: 0, instances: 0, draws: 0 } };
+function farTpl(T, g) {
+  if (g.userData.farTpl) return g.userData.farTpl;
+  const ms = []; let pending = false;
+  g.traverse(o => { if (o.userData && o.userData.propPending) pending = true; if (o.isMesh && !o.isInstancedMesh) ms.push(o); });
+  if (pending || !ms.length) return null;
+  const inv = new T.Matrix4().copy(g.matrixWorld).invert();
+  const tpl = ms.map(m => { m.updateMatrixWorld(true); const t = { geo: m.geometry, mat: m.material, cast: m.castShadow, recv: m.receiveShadow,
+    local: new T.Matrix4().multiplyMatrices(inv, m.matrixWorld) }; m.visible = false; return t; });
+  return (g.userData.farTpl = tpl);
+}
+function farBucket(T, key, j, t, need) {
+  const id = key + '#' + j; let B = FAR.buckets.get(id);
+  if (B && B.cap >= need) return B;
+  const cap = Math.max(16, need * 2), im = new T.InstancedMesh(t.geo, t.mat, cap);
+  im.name = 'animalFar:' + key; im.castShadow = t.cast; im.receiveShadow = t.recv;
+  im.frustumCulled = false; im.matrixAutoUpdate = false; im.count = 0;
+  if (B) { im.instanceMatrix.array.set(B.im.instanceMatrix.array.subarray(0, B.cap * 16)); if (B.im.parent) B.im.parent.remove(B.im); B.im.dispose(); }
+  FAR.scene.add(im);
+  B = { im, cap, n: B ? B.n : 0 }; FAR.buckets.set(id, B); return B;   // (grown mid-gather: the instances written so far kept)
+}
+function farGather(camera) {
+  const T = FAR.T; if (!T || !camera) return;
+  const M = FAR.M || (FAR.M = new T.Matrix4());
+  for (const B of FAR.buckets.values()) B.n = 0;
+  let animals = 0;
+  for (const root of FAR.lods) {
+    if (!root.parent) continue;
+    let vis = root.visible; for (let p = root.parent; vis && p; p = p.parent) if (!p.visible) vis = false;
+    if (!vis) continue;
+    if (root.autoUpdate) root.update(camera);
+    const lv = root.levels; let g = null;
+    for (let i = 1; i < lv.length; i++) if (lv[i].object.visible) { g = lv[i].object; break; }
+    if (!g || !g.userData.farKey) continue;
+    const tpl = farTpl(T, g); if (!tpl) continue;
+    animals++;
+    for (let j = 0; j < tpl.length; j++) {
+      const t = tpl[j], prev = FAR.buckets.get(g.userData.farKey + '#' + j), B = farBucket(T, g.userData.farKey, j, t, (prev ? prev.n : 0) + 1);
+      M.multiplyMatrices(g.matrixWorld, t.local); B.im.setMatrixAt(B.n++, M);
+    }
+  }
+  let inst = 0, draws = 0;
+  for (const B of FAR.buckets.values()) { B.im.count = B.n; B.im.visible = B.n > 0; if (B.n) { B.im.instanceMatrix.needsUpdate = true; inst += B.n; draws++; } }
+  FAR.stats.animals = animals; FAR.stats.instances = inst; FAR.stats.draws = draws;
+}
+// the animals' scene: its renders gather the far levels (idempotent; a second scene takes over)
+function farAttach(THREE, scene) {
+  if (!FAR.on || !scene || FAR.scene === scene) return;
+  FAR.T = THREE; FAR.scene = scene;
+  const prev = scene.onBeforeRender;
+  scene.onBeforeRender = function (renderer, sc, camera) { if (prev) prev.apply(this, arguments); try { farGather(camera); } catch (e) {} };
+}
+
 A.reg = reg;
 A.list = list;
 A.warm = warm;
@@ -831,6 +898,8 @@ A.MOTION = MOTION;                     // ANIMALS-MOTION: the fade and pace rule
 A.GAIT = GAIT;
 A.headChain = headChain;
 A.farDist = farDist;
+A.farAttach = farAttach;               // FRAMECOST 4: the far levels instanced (the host hands its scene)
+A.FAR = FAR;
 A.seaCore = seaCore;                   // SWIMMERS: the trunk's inscribed capsule (the water's column over the body)
 if (typeof window !== 'undefined') window.ANIMALS = A;
 if (typeof module !== 'undefined' && module.exports) module.exports = A;
