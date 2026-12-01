@@ -4509,7 +4509,15 @@ function makePilot(sim, def, world, opts) {
           // (...and for those, AT TAXI SPEED: lineTaxiTW over a low T/W is no taxi power - the Chinook held 0.59 and ran to
           // 7 m/s still turning, where the Student's lag looped it; and a fixed setting does not move a ski in powder (GATE
           // SKIS' Carbon Cub stood 25 s). The throttle governs the ground speed to lineHoldV, from the old setting up)
-          if (lineHold && hiTW) capT = Math.min(capT, Math.max(0.2, (A.lineTaxiTW ?? 0.15) / STATIC_TW));
+          // (G2829's high-thrust hold keeps its fixed setting - but A HOLD THAT CANNOT MOVE THE AEROPLANE CANNOT LINE IT UP: the
+          // ski Carbon Cub, 17 deg off in powder at 0.35, stood at 0.09 m/s for 25 s, the tail ski unable to turn it unmoving
+          // (GATE SKIS, 1 Dec). Stuck under lineStuckV, the setting rises at lineStuckK a second until it moves; on a hard
+          // field the aeroplane passes lineStuckV in a fraction of a second and the setting is G2829's)
+          if (lineHold && hiTW) {
+            if (lineThr === null) lineThr = Math.max(0.2, (A.lineTaxiTW ?? 0.15) / STATIC_TW);
+            if (Vg < (A.lineStuckV ?? 0.5)) lineThr = Math.min(GP.cap, lineThr + (A.lineStuckK ?? 0.1) * dt);
+            capT = Math.min(capT, lineThr);
+          }
           else if (lineHold) {
             if (lineThr === null) lineThr = Math.min(GP.cap, Math.max(0.2, (A.lineTaxiTW ?? 0.15) / Math.max(0.05, STATIC_TW)));
             lineThr = clamp(lineThr + (A.lineHoldK ?? 0.3) * ((A.lineHoldV ?? 2.5) - Vg) * dt, 0.1, GP.cap);
