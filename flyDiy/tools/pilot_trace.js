@@ -183,6 +183,7 @@ function runTrace(o) {
   const Vs = G.Vs, VApprOf = () => ap.VAppr * styleK;
   const glider = S.role === 'glider';
   const maxS = o.maxS || (glider ? 640 : (from !== to ? 900 : 560));
+  let holdT0 = null;   // WS-112: --hold's clock
   const rows = [], phases = [];
   let last = null, tEnd = maxS, nan = false;
   // the collectors
@@ -221,7 +222,10 @@ function runTrace(o) {
     else if (-R.d * dv > ACT_H) { R.r++; R.d = -R.d; R.x = v; }
   };
   for (let s = 0; s < maxS * 60; s++) {
-    ap.update(1 / 60); sim.step(1 / 60);
+    ap.update(1 / 60);
+    // WS-112: --roll-thr-cap x - the engine gives no more than x on the landing roll (the forced case: a hill the power cannot climb)
+    if (o.rollThrCap != null && (ap.phase === 'ROLLOUT' || ap.phase === 'STOPPED')) sim.ctl.thr = Math.min(sim.ctl.thr, o.rollThrCap);
+    sim.step(1 / 60);
     const t = s / 60, d = ap.dbg, c = sim.ctl, v = sim.cgVel(), ph = ap.phase, onG = sim.wheelsOnGround();
     if (o.probe && (ph !== last || o.probeEvery)) o.probe(ap, sim, t);
     const cd = (ap.status && ap.status.conds) || [];
@@ -315,9 +319,10 @@ function runTrace(o) {
                  c.thr.toFixed(2), c.de.toFixed(3), c.dr.toFixed(3), (c.flap || 0).toFixed(2),
                  g('off track') ?? '', g('above slope') ?? '', g('to the turn') ?? g('to the aim') ?? '', onG,
                  ap._m ? ap._m.x.toFixed(0) : '', ap._m ? ap._m.z.toFixed(0) : '',
-                 d.tecs ? d.tecs.hdotC.toFixed(2) : '', d.tecs ? d.tecs.Vc.toFixed(1) : '', d.tecs ? d.tecs.wK.toFixed(2) : '', d.tecs ? d.tecs.thC.toFixed(3) : ''].join(','));
+                 d.tecs ? d.tecs.hdotC.toFixed(2) : d.fl ? d.fl.vsC.toFixed(2) : '', d.tecs ? d.tecs.Vc.toFixed(1) : d.fl ? d.fl.sinkF.toFixed(2) : '', d.tecs ? d.tecs.wK.toFixed(2) : d.fl ? d.fl.cap.toFixed(3) : '', d.tecs ? d.tecs.thC.toFixed(3) : d.fl ? d.fl.thC.toFixed(3) : ''].join(','));
     if (sim.stats().bad) { nan = true; tEnd = t; break; }
-    if (ph === 'STOPPED' && ap.t > 5) { tEnd = t; break; }
+    // WS-112: --hold S keeps the aeroplane S seconds past the stop (a parked aeroplane on a grade must stay parked)
+    if (ph === 'STOPPED' && ap.t > 5) { if (holdT0 == null) holdT0 = t; if (t - holdT0 >= (o.hold || 0)) { tEnd = t; break; } }
   }
   if (leg) legs.push(leg);
   if (arr && arr.fin) { arr.end = 'end'; arr.finalT = r1(tEnd - arr.fin.t0); arrivals.push(arr); }
@@ -332,6 +337,7 @@ function runTrace(o) {
     phases: phases.map(p => p.ph + '@' + p.t),
     goArounds: ap.gaN || 0,
     verdicts: rep.verdicts.map(x => x.t + 's ' + x.code + ': ' + x.note),
+    slopeRoll: rep.slopeRoll || null,   // WS-112: the roll up an uphill strip - { end: top | parked-back | parked-stuck | parked-loop | parked-taxi | timeout, short: m }
     takeoff: lo ? Object.assign({}, lo, { lifts: PX.lifts, qMax: r1(PX.qMax) }) : null, climb: { hTurn, vsMean: climbVs.length ? r2(mean(climbVs)) : null },
     // rollRev: the roll LIMIT CYCLE on the leg as bank-rate REVERSALS per minute
     // with more than 2 deg of swing between them — a clean fillet (roll in,
@@ -393,6 +399,8 @@ function parseArgs(argv) {
     else if (a === '--floats') o.floats = true;
     else if (a === '--seed') o.seed = +nx();      // G2085: the person's hand on another day (43 opts.seed)     // G2085: the build on floats
     else if (a === '--max') o.maxS = +nx();
+    else if (a === '--hold') o.hold = +nx();
+    else if (a === '--roll-thr-cap') o.rollThrCap = +nx();   // WS-112: the throttle capped on the landing roll      // WS-112: seconds simulated past the stop
     else if (a === '--slope') o.slope = +nx();
     else if (a === '--surface') o.surface = +nx();   // P1.B: the destination's surface class overridden (7 = sand, 3 = forest floor: the soft-field technique)
     else if (a === '--circuit') { const q = nx().split(','); o.circuit = { hand: q[0] || null, height: q[1] ? +q[1] : null, join: q[2] || null }; }   // P1.E: the destination's declared circuit (hand,height,join)
