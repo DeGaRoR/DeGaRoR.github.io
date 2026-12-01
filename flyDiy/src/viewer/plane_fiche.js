@@ -493,10 +493,20 @@
       hold(true); held = true;
       await frames(1); tk = nowMs();
       S.add(lights);
+      const mine = new Set(); root.traverse(o => mine.add(o));   // (the aeroplane's own drawables: the room's go out below)
+      const roomOut = !/[?&]ficheroom=1(&|$)/.test((typeof location !== 'undefined' && location.search) || '');
       if (metal) { try { S.environment = studioEnvOf(T, R).texture; if (envI0 != null) S.environmentIntensity = 1; tm.metalStudio = 1; } catch (e) { tm.metalStudioErr = String(e && e.message || e).slice(0, 120); } }
       S.traverse(m => {
         if (!m.visible) return;
         if (/^studio:pool$/.test(m.name || '') || m.name === 'edCanopyLoops' || m.name === 'edWellGhost' || (m.userData && m.userData.edHi)) { m.visible = false; hid.push(m); }   // (edWellGhost: every view, not only the cutaway - the Petrel's yellow wells, 13 Nov)
+        // THE ROOM OUT FOR THE SHOOT (PERF-LEAD 1 Dec, the user's garage "hangs for a minute": the flight log of 07:45, a
+        // save then 38.6 s held - 109 links waited for, the shed's 35, the props' 25, the door view's 14, the sky's - every one
+        // keyed numDir 1 -> 3, the studio's key and rim joining the room's own key). The warm compiles the aeroplane alone
+        // (compileScreen(root, S)); the room's meshes were drawn too - a wall's sphere crosses the frustum, its pixels
+        // clipped - each on a program made for the studio's light count INSIDE the render. Every drawable outside the
+        // aeroplane is out for the shoot, as plane_thumb.js takes the room out: the pictures are mattes on black and white
+        // (nothing of the room is in them), the room's LIGHTS stay (they light the plane, at st.room)
+        else if (roomOut && (m.isMesh || m.isPoints || m.isLine || m.isSprite) && !mine.has(m)) { m.visible = false; hid.push(m); }   // (?ficheroom=1: as it was, the A/B)
       });
       R.shadowMap.autoUpdate = false;
       root.rotation.x = 0;   // the air's attitude
