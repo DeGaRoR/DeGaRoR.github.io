@@ -452,6 +452,10 @@
      -1340.24,
      -17626.21
     ]
+   ],
+   "papi": [
+    false,
+    true
    ]
   },
   "w5": {
@@ -459,7 +463,13 @@
    "micro": {
     "chaos": 0.4,
     "seed": 5
-   }
+   },
+   "approach": 1,
+   "departure": 1,
+   "papi": [
+    false,
+    true
+   ]
   },
   "w6": {
    "name": "Old Community Runway",
@@ -710,7 +720,13 @@
    "micro": {
     "chaos": 0.4,
     "seed": 2
-   }
+   },
+   "approach": 0,
+   "departure": 0,
+   "papi": [
+    true,
+    false
+   ]
   },
   "nv_strip": {
    "micro": {
@@ -755,7 +771,7 @@
      3.52
     ]
    ],
-   "band": 0,
+   "band": 11,
    "falloff": 12,
    "taxiOut": [
     [
@@ -6773,5 +6789,6 @@
  },
  "renamesWhy": "(30) was made on master's island, before (23) / (24) shipped: its new ids collide with theirs - the save's id -> the shipped one; GATE SCENERYED 15 renames the save's entries (and its roads' junction tokens) before it compares",
  "fieldPatchesWhyMerge30": "SCENERY-SHIP-30 (the (30) save made on master's island): (24)'s own edits of base entries the save does not carry - r1 joined to r50 at node 94 (j12, AFB (23)) and the Bayside hydro where the user moved it (AFB (23)) - ride here; and the new unpaved strips' bumps (the user 1 Dec: 'give them all various bumpiness, the larger and longer ones being the least bumpy, the shorter, narrower ones being less bumpy' - read with A0 as MORE bumpy, the contrast): chaos 0.25 + 0.45 x (1 - (0.6 x length score (log, 150 -> 850 m) + 0.4 x width score (5 -> 24 m))), lumps 6 x chaos cm and swell 30 x chaos cm on grass, 4 / 40 on sand, seeds from the shipped ids; w19 High Lake a lake lane: none. w11 strip 20 235.2x24 grass chaos 0.45 lumps 2.7 swell 13.5 seed 439; w12 The Ridge 323.8x15 grass chaos 0.49 lumps 2.9 swell 14.7 seed 440; w13 Bear Hilltop 344.2x24 grasswx chaos 0.39 lumps 2.3 swell 11.7 seed 441; w15 Plateau Wild Strip 830.8x24 grass chaos 0.25 lumps 1.5 swell 7.5 seed 443; w16 Top of the World Strip 176.4x5 grass chaos 0.67 lumps 4.0 swell 20.1 seed 444; w17 Barely A Strip 216.6x5 grasswx chaos 0.64 lumps 3.8 swell 19.2 seed 445; w18 Sand Bar 150.8x5 sandwx chaos 0.70 lumps 2.8 swell 28.0 seed 446",
- "fieldPatchesWhyCleanup": "SCENERY-CLEANUP (the user 1 Dec: \"just move the things from the Bear Hilltop\" - \"move them slightly, somewhere where it makes sense\"; and \"give them names\"): the props that stood on a taxi route moved a few metres off it, their keys and looks kept - o94 -> (3404.09, -6271.10); o95 -> (3400.47, -6267.50); o96 -> (3405.16, -6275.55); o97 -> (3399.05, -6270.73); o98 -> (3400.26, -6271.01); o99 -> (3398.77, -6269.59); o100 -> (3402.09, -6273.63); o101 -> (3400.48, -6273.19); o102 -> (3373.49, -6297.22); o162 -> (-582.31, -17207.51); o163 -> (-581.32, -17200.68); o164 -> (-581.41, -17195.29); o165 -> (-587.63, -17217.86); o166 -> (-585.88, -17197.94); o167 -> (-587.76, -17199.48); o168 -> (-584.59, -17199.01); o153 -> (-3978.11, -23642.12); o155 -> (-3984.11, -23613.14) ; tw_s_summit/glider back to where it stood before the user turned its site 0.1745 rad (its world place and heading kept: local (-14.62, 108.22, 1.0472) -> (-33.19, 104.04, 0.8727)) - a fieldPatch carries the site item list (GATE TAXICLEAR 6 / 11a, STAGES 3); w11 strip 20 named Cabin Lake Meadow (by Cabin Lake, A0's default) and w14 strip 23 Forest Air Club (the user's own name: the second large runway, for planes that cannot use rough strips) - GAME_NAMES too. Applied after the ship: a re-ship must apply it again | SCENERY-CLEANUP-2 (the user 1 Dec, via A0: \"defaults yes\"): Skyline Altiport tw_ski's new taxi-out (the user's AFB (30)) has its third point 4.5 m east and 1.5 m north, (334.2, -7868.29) -> (338.7, -7866.79) (2 m east alone kept 7.47 m, 3 m east + 1 m north 8.34 m: the station's nearest corner is south-west of the bend), so both ways out keep their half-span + 3 m off the tram station the user turned 10 deg (6.6-6.9 m before; TAXICLEAR 6, STAGES 3); the patch carries the (30) taxi-out whole (it carried the pre-(30) one, which a re-ship would have laid back)"
+ "fieldPatchesWhyCleanup": "SCENERY-CLEANUP (the user 1 Dec: \"just move the things from the Bear Hilltop\" - \"move them slightly, somewhere where it makes sense\"; and \"give them names\"): the props that stood on a taxi route moved a few metres off it, their keys and looks kept - o94 -> (3404.09, -6271.10); o95 -> (3400.47, -6267.50); o96 -> (3405.16, -6275.55); o97 -> (3399.05, -6270.73); o98 -> (3400.26, -6271.01); o99 -> (3398.77, -6269.59); o100 -> (3402.09, -6273.63); o101 -> (3400.48, -6273.19); o102 -> (3373.49, -6297.22); o162 -> (-582.31, -17207.51); o163 -> (-581.32, -17200.68); o164 -> (-581.41, -17195.29); o165 -> (-587.63, -17217.86); o166 -> (-585.88, -17197.94); o167 -> (-587.76, -17199.48); o168 -> (-584.59, -17199.01); o153 -> (-3978.11, -23642.12); o155 -> (-3984.11, -23613.14) ; tw_s_summit/glider back to where it stood before the user turned its site 0.1745 rad (its world place and heading kept: local (-14.62, 108.22, 1.0472) -> (-33.19, 104.04, 0.8727)) - a fieldPatch carries the site item list (GATE TAXICLEAR 6 / 11a, STAGES 3); w11 strip 20 named Cabin Lake Meadow (by Cabin Lake, A0's default) and w14 strip 23 Forest Air Club (the user's own name: the second large runway, for planes that cannot use rough strips) - GAME_NAMES too. Applied after the ship: a re-ship must apply it again | SCENERY-CLEANUP-2 (the user 1 Dec, via A0: \"defaults yes\"): Skyline Altiport tw_ski's new taxi-out (the user's AFB (30)) has its third point 4.5 m east and 1.5 m north, (334.2, -7868.29) -> (338.7, -7866.79) (2 m east alone kept 7.47 m, 3 m east + 1 m north 8.34 m: the station's nearest corner is south-west of the bend), so both ways out keep their half-span + 3 m off the tram station the user turned 10 deg (6.6-6.9 m before; TAXICLEAR 6, STAGES 3); the patch carries the (30) taxi-out whole (it carried the pre-(30) one, which a re-ship would have laid back)",
+ "fieldPatchesWhyClosures": "SCENERY-CLEANUP-3 (the user 1 Dec ~16:55, via A0: \"airstrips with big trees should just be closed on that approach instead, I forgot to do it\"; the ends from the runway kit's survey, D:/Dev/flydiy-notes/evidence/ws138/steep_ends.json): each strip made ONE-WAY through the record's own `approach` (the end landed over - the pilot's landHdg, the kit's landed end), `departure` (the end left over: away from the trees) and `papi` (no glideslope lights over the closed end) - w5 Cannery Runway: end 0 closed (a tree wall 25 m out, 22 deg): approach 1, departure 1, papi [false, true]; w2 Jolene AFB 02/20: end 1 closed (trees 16 m tall 200 m out, 4.8 deg): approach 0, departure 0, papi [true, false] - in the part's W2_PATCH (tools/jolene_parts/afb0220.py, spliced); w4 Mountainside Strip: end 0 already closed (an altiport landed over end 1, approach 1; left downhill over end 0, kept - A0 1 Dec): papi [false, true]. Left as they are: w4 end 1 (a 4 m object), w2 end 0 (a ridge 5 km out), w5 end 1. And tw_ski's band 11 (the user's AFB (30)) where the patch still carried 0 - a re-ship laid the old band back. Applied after the ship: a re-ship must apply it again"
 }

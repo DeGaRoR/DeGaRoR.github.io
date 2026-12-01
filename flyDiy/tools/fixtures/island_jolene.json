@@ -16552,7 +16552,7 @@
     ],
     "papi": [
      true,
-     true
+     false
     ],
     "falloff": 8,
     "site": null,
@@ -16571,7 +16571,7 @@
       0.3
      ]
     ],
-    "approach": null,
+    "approach": 0,
     "clear": {
      "side": 4,
      "beyond": 5,
@@ -16581,7 +16581,8 @@
     "micro": {
      "chaos": 0.4,
      "seed": 2
-    }
+    },
+    "departure": 0
    },
    {
     "id": "xw_rough",
@@ -17530,7 +17531,7 @@
      0
     ],
     "papi": [
-     true,
+     false,
      true
     ],
     "falloff": null,
@@ -17540,7 +17541,7 @@
     "taxiOut": null,
     "taxiOut1": null,
     "profile": null,
-    "approach": null,
+    "approach": 1,
     "hangar": null,
     "plots": null,
     "circuit": null,
@@ -17561,7 +17562,8 @@
     "micro": {
      "chaos": 0.4,
      "seed": 5
-    }
+    },
+    "departure": 1
    },
    {
     "id": "w6",
@@ -17688,7 +17690,7 @@
      0
     ],
     "papi": [
-     true,
+     false,
      true
     ],
     "falloff": 75,
