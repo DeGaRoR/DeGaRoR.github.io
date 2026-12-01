@@ -638,7 +638,13 @@ function build(P0, lod, F) {
   };
   // the bags this build carries (the shell's own beside the polish) and the materials for them
   const MATX = Object.assign({}, F ? F.MAT : MAT, ext ? ext.mats : {});
-  if (F && ext && P.ownShell) { Object.assign(F.MAT, ext.mats); stats.shellShaded = finishShell(ext.mats, F.SHADE_U, P); }   // G3531
+  // WS-143 (the user 30 Nov: "all hangars placed as props show as outer shells only"): THE SHELL'S MATERIALS JOIN THE FINISH
+  // FOR EVERY HANGAR - the page places a bag with F.MAT[k] (render_premises placeBuilt) and nothing else, and the shell's
+  // walls, roof and doors stand ONLY in the h_* bags (the restated ones are emptied above). G3531 had made the join a
+  // player's shed's alone (P.ownShell): every scenery or placed hangar drew its polish and nothing of its shell (GATE
+  // HANGAR 9). A scenery hangar joins the library's shared materials; a player's shed its clones, finished at its height.
+  if (F && ext) Object.assign(F.MAT, ext.mats);
+  if (F && ext && P.ownShell) stats.shellShaded = finishShell(ext.mats, F.SHADE_U, P);   // G3531
   if (F && P.footAO > 0) stats.footDark = footDirt(MATX, F.SHADE_U, P, g(0, 0));   // G3542 (after the shell's own dirt)
   stats.pad = pad ? { tris: pad.idx.length / 3, rect: pad.rect, set: pad.set } : null;
   return { bags, stats, P, V: { L: 2 * HW, w: 2 * HD, wallT: t, floorY: fy }, R: null, MAT: MATX, BAGS: OUT, pad };

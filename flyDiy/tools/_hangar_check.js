@@ -685,10 +685,54 @@ function runB(mutSrcH) {
   }
 }
 
+// BLOCK C (vm, the REAL three and the real hangar.js): rule 9 (WS-143, the user 30 Nov: "all hangars placed as props show
+// as outer shells only") - A PLACED HANGAR DRAWS ITS SHELL. Every HANGAR_GEN preset built as the page builds a site item
+// (premises_build genItem: makeFinish, applyFinish, build at lod 0 with that finish, hangar.js in reach) and placed as the
+// page places it (render_premises placeBuilt: a bag stands only with F.MAT[k]): the shell is hangar.js's (source), every
+// bag the build carries with triangles has the material it is drawn with, and the shell's walls and roof stand.
+function runC(mutGen) {
+  let THREE = null;
+  try { THREE = require(path.join(ROOT, 'vendor', 'three.min.js')); } catch (e) { ok(false, 'rule 9: the real three loads (' + e.message + ')'); return; }
+  const c2d = mkTHREE([])._canvas2d;
+  const doc = { createElement: tag => tag === 'canvas' ? { width: 0, height: 0, getContext: () => c2d(), toDataURL: () => 'data:,', addEventListener() {} } : { style: {} } };
+  const srcH = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'site_ground.js'), 'utf8') + '\n' + fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'hangar.js'), 'utf8');
+  const quiet = { log() {}, warn() {}, info() {}, error() {} };
+  let api = null;
+  try {
+    api = new Function('THREE', 'document', 'window', 'console', 'hangarLayout', 'MATLIB', '"use strict";\n' + srcH + '\nreturn { genHangarBuild, genHangarSupported };')(
+      THREE, doc, {}, quiet, CORE.hangarLayout, require(path.join(ROOT, 'src', 'viewer', 'matlib.js')));
+  } catch (e) { ok(false, 'rule 9: hangar.js evaluates on the real three (' + e.message + ')'); return; }
+  const win = {};
+  const ctx = { window: win, THREE, document: doc, genHangarBuild: api.genHangarBuild, console: quiet, Math, JSON, Float32Array, Uint16Array, Uint32Array, Object, Array, Set, Map, Number, String, isFinite, parseInt, parseFloat };
+  ctx.globalThis = ctx;
+  vm.createContext(ctx);
+  try {
+    for (const f of ['_house_kit.js', '_house_gen.js', '../src/viewer/sign_tex.js', '_hangar_gen.js']) {
+      let s = fs.readFileSync(path.join(__dirname, f), 'utf8');
+      if (f === '_hangar_gen.js' && mutGen) s = mutGen(s);
+      vm.runInContext(s, ctx, { filename: f });
+    }
+  } catch (e) { ok(false, 'rule 9: the hangar generator loads (' + e.message + ')'); return; }
+  const HN = win.HANGAR_GEN;
+  if (!ok(!!HN && Object.keys(HN.PRESETS || {}).length >= 3, 'rule 9: HANGAR_GEN and its presets')) return;
+  for (const name of Object.keys(HN.PRESETS)) {
+    const P = Object.assign({}, HN.DEF, HN.PRESETS[name]);
+    let F = null, b = null;
+    try { F = HN.makeFinish(); HN.applyFinish(P, F); b = HN.build(P, 0, F); } catch (e) { ok(false, 'rule 9: hangar ' + name + ' builds as a site item (' + e.message + ')'); continue; }
+    const keys = b.BAGS || HN.BAGS, drawn = [], lost = [];
+    for (const k of keys) { const bg = b.bags[k]; if (!bg || !(bg.tris > 0)) continue; (F.MAT[k] ? drawn : lost).push(k + ' ' + bg.tris); }
+    const shellTris = re => keys.filter(k => /^h_/.test(k) && re.test(k) && F.MAT[k] && b.bags[k] && b.bags[k].tris > 0).reduce((s, k) => s + b.bags[k].tris, 0);
+    ok(b.stats.source === 'hangar.js', 'rule 9: hangar ' + name + ': the shell is hangar.js\'s (source ' + b.stats.source + ')');
+    ok(!lost.length, 'rule 9: hangar ' + name + ': every bag it carries is drawn - no material in the finish for: ' + lost.join(', ') + ' (drawn: ' + drawn.length + ' bags)');
+    ok(shellTris(/wall|sheet|clad|side/) > 0 && shellTris(/roof/) > 0, 'rule 9: hangar ' + name + ': its walls and roof stand (walls ' + shellTris(/wall|sheet|clad|side/) + ', roof ' + shellTris(/roof/) + ' triangles; h_ bags ' + keys.filter(k => /^h_/.test(k)).join(' ') + ')');
+  }
+}
+
 function run(mut) {
   fails = []; checks = 0;
   runA();
   runB(mut && mut.srcH);
+  runC(mut && mut.gen);
   return { checks, fails };
 }
 
@@ -748,6 +792,9 @@ const BREAKS = [
   ['a wall drawn with a negative box',
    { srcH: s => s.replace('const DOOR_W = (D0.door > 0) ? Math.min(D0.door, 2 * HW - 1) : FRAME === \'steel\' ? 0.8 * (2 * HW - 2) - 0.34 : Math.max(6, 2 * HW - 5)',
                           'const DOOR_W = (2 * HW - 55)') }],
+  // rule 9 (WS-143): the shell's materials back to a player's shed's alone - the placed hangars draw their polish only
+  ['a placed hangar draws its polish only',
+   { gen: s => s.replace('if (F && ext) Object.assign(F.MAT, ext.mats);', 'if (F && ext && P.ownShell) Object.assign(F.MAT, ext.mats);') }],
 ];
 let bad = 0;
 for (const [name, mut] of BREAKS) {

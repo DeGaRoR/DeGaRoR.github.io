@@ -1508,6 +1508,9 @@ function make(THREE, scene, world, rec0, opts) {
   // geometry before that is given back, and handed to the part again. RC.flush (a full rebuild, the pavement's A/B, the
   // game out of the editor) starts over; ?pavcache=0 (window.FLYDIY_PAVCACHE = false) builds every road as before.
   const RC = { map: new Map(), flush: true, box: null, on: !(typeof location !== 'undefined' && /[?&]pavcache=0(&|$)/.test(location.search || '')) };
+  // (WS-144, the user 1 Dec: "the papi/vasi lights do not disappear when unselected") every overlay here is handed its
+  // aerodrome (`aero`): pattern_vis reads the record's PAPI / VASI / none off it - without it, a PAPI at both ends whatever
+  // the runway inspector said (GATE PAPIOFF)
   // (G2961 RUNWAY-ED-PERF) THE STRIPS' PATTERN VIS KEPT: while editing in the game every rebuild drew every strip's taxi pattern
   // again (sitePattern + buildPatternVis, each strip); a strip's is kept when its key (the strip + its aerodrome) is the same and
   // the rebuild's ground box missed it (PVC_PAD: the pattern's reach); a whole rebuild, the editor closed, ?pvcache=0 start over
@@ -1946,7 +1949,7 @@ function make(THREE, scene, world, rec0, opts) {
           { const c = PVC.map.get(r.id); if (c && keepPV.has(c.grp)) return; }   // (G2961) kept
           try {
             const pat = SITE.sitePattern(A, r.site || null);
-            const pv = window.PATTERN_VIS.buildPatternVis(THREE, pat, (x, z) => heightAt(x, z), { patternPath: SITE.patternPath, siteRunway: SITE.siteRunway });
+            const pv = window.PATTERN_VIS.buildPatternVis(THREE, pat, (x, z) => heightAt(x, z), { patternPath: SITE.patternPath, siteRunway: SITE.siteRunway, aero: A });
             const grp = pv.group || pv; if (pv.setLayers) pv.setLayers({ graph: true, slope: true, targets: true }); grp.name = 'pattern:' + r.id; G.runways.add(grp);
             if (usePV) { const bb = PG.polyBBox(PG.runwayBox(Object.assign({}, PG.RUNWAY_DEF, r), 0)); PVC.map.set(r.id, { key: pvKey(r, A), grp, bb: { x0: bb.x0 - PVC_PAD, z0: bb.z0 - PVC_PAD, x1: bb.x1 + PVC_PAD, z1: bb.z1 + PVC_PAD } }); }   // (G2961)
           } catch (e) { console.warn('premises pattern', r.id, e && e.message); }
@@ -1964,7 +1967,7 @@ function make(THREE, scene, world, rec0, opts) {
         const pm = new THREE.Mesh(geo, mat); pm.renderOrder = 2; pm.receiveShadow = true; pm.name = 'runway:' + r.id; pm.userData.premId = r.id; pm.userData.pavMat = true;
         G.runways.add(pm);
         if (SITE.sitePattern && window.PATTERN_VIS) {
-          try { const pat = SITE.sitePattern(A, r.site || null); const pv = window.PATTERN_VIS.buildPatternVis(THREE, pat, (x, z) => heightAt(x, z), { patternPath: SITE.patternPath, siteRunway: SITE.siteRunway }); const grp = pv.group || pv; if (pv.setLayers) pv.setLayers({ graph: true, slope: true, targets: true }); grp.name = 'pattern:' + r.id; G.runways.add(grp); } catch (e) { console.warn('premises pattern', r.id, e && e.message); }
+          try { const pat = SITE.sitePattern(A, r.site || null); const pv = window.PATTERN_VIS.buildPatternVis(THREE, pat, (x, z) => heightAt(x, z), { patternPath: SITE.patternPath, siteRunway: SITE.siteRunway, aero: A }); const grp = pv.group || pv; if (pv.setLayers) pv.setLayers({ graph: true, slope: true, targets: true }); grp.name = 'pattern:' + r.id; G.runways.add(grp); } catch (e) { console.warn('premises pattern', r.id, e && e.message); }
         }
         return;
       }
@@ -2013,7 +2016,7 @@ function make(THREE, scene, world, rec0, opts) {
       if (SITE.sitePattern && window.PATTERN_VIS) {
         try {
           const pat = SITE.sitePattern(A, r.site || null);
-          const pv = window.PATTERN_VIS.buildPatternVis(THREE, pat, (x, z) => heightAt(x, z), { patternPath: SITE.patternPath, siteRunway: SITE.siteRunway });
+          const pv = window.PATTERN_VIS.buildPatternVis(THREE, pat, (x, z) => heightAt(x, z), { patternPath: SITE.patternPath, siteRunway: SITE.siteRunway, aero: A });
           const grp = pv.group || pv;
           if (pv.setLayers) pv.setLayers({ graph: true, slope: true, targets: true });
           grp.name = 'pattern:' + r.id;
@@ -3858,7 +3861,7 @@ function make(THREE, scene, world, rec0, opts) {
           const S = PG.runwaySite(r, F) || {}, C = R0.site || {};
           if (C.parked) S.parked = C.parked;
           if (S.stand) S.stand.elev = C.stand && C.stand.x === S.stand.x && C.stand.z === S.stand.z ? C.stand.elev : +heightAt(S.stand.x, S.stand.z).toFixed(2);
-          const pv = window.PATTERN_VIS.buildPatternVis(THREE, SITE.sitePattern(A, S), (x, z) => heightAt(x, z), { patternPath: SITE.patternPath, siteRunway: SITE.siteRunway });
+          const pv = window.PATTERN_VIS.buildPatternVis(THREE, SITE.sitePattern(A, S), (x, z) => heightAt(x, z), { patternPath: SITE.patternPath, siteRunway: SITE.siteRunway, aero: A });
           const grp = pv.group || pv; if (pv.setLayers) pv.setLayers({ graph: true, slope: true, targets: true }); grp.name = 'pattern:' + id;
           if (old) { G.runways.remove(old); old.traverse(m => { if (m.geometry && !m.userData.sharedGeo) m.geometry.dispose(); }); }
           G.runways.add(grp);
@@ -4400,7 +4403,7 @@ function make(THREE, scene, world, rec0, opts) {
     return { grp, tris: Math.round(tris), house: pk, extra };
   }
   function buildSiteFences(st, R) {
-    R = R || BLD.genFences(st.fences, (PG.fnv(String(st.id)) % 1000) * 7 + 3);
+    R = R || BLD.genFences(PG.siteFencesOf(st), (PG.fnv(String(st.id)) % 1000) * 7 + 3);   // (WS-146: none when the site says so)
     const fg = placeFence(R.fence);
     return { grp: fg || new THREE.Group(), tris: 0, house: st, extra: [] };
   }
@@ -4476,11 +4479,11 @@ function make(THREE, scene, world, rec0, opts) {
   function syncHouses() {
     const want = new Map();
     for (const p of O.records.plots) if (p.kind !== 'park' && p.kind !== 'airfield') want.set(p.id, p);
-    for (const it of O.records.items) want.set(it.id, Object.assign({ seed: itemSeed(it), isItem: true, rec: it }, { id: it.id }));
+    for (const it of O.records.items) want.set(it.id, Object.assign({ seed: itemSeed(it), isItem: true, rec: it }, { id: it.id }, it.noFence ? { noFence: true } : {}));   // (WS-146: a lot fence switched rebuilds the item)
     for (const pk of O.records.parks || []) want.set(pk.id, { id: pk.id, seed: parkSeed(pk), isPark: true, rec: pk });
     for (const ob of O.records.objects || []) want.set('ob:' + ob.id, { id: 'ob:' + ob.id, seed: objectSeed(ob), isObject: true, rec: ob });
     // a site's own fences (G393.3): the theme's segments in premises coordinates, the village's fence
-    for (const st of rec.layers.sites || []) if (st.fences && st.fences.length) want.set('sf:' + st.id, { id: 'sf:' + st.id, seed: PG.fnv(JSON.stringify(st.fences)), isFence: true, rec: st });
+    for (const st of rec.layers.sites || []) if (PG.siteFencesOf(st).length) want.set('sf:' + st.id, { id: 'sf:' + st.id, seed: PG.fnv(JSON.stringify(PG.siteFencesOf(st))), isFence: true, rec: st });   // (WS-146)
     const VGe = window.VILLAGE_GEN;
     // (G842: an entry in a cell a ground edit marked dirty is taken down too - its seed is its own, the ground under it is not)
     // (G3007: a plot whose fence was switched - its seed the same - is taken down and built again too)
@@ -4967,7 +4970,8 @@ function make(THREE, scene, world, rec0, opts) {
   function groundChain(t, F) {
     const g = groundPiece(t.key); if (!g || !g.bb || typeof TREE_HITS === 'undefined') return [];
     const w = F.toWorld(t.x, t.z), s = t.size || 1;
-    return TREE_HITS.lying(g.bb, s, g.sticks, w[0], w[1], t.y - 0.05 - (t.sink || 0) * s, (t.yaw || 0) + F.yaw);   // (29_obstacles.js: the one law)
+    // (29_obstacles.js: the one law; WS-142: a leaning piece's chain topped by what its lean lifts - lyingTilt, lying's to the bit unleant)
+    return (TREE_HITS.lyingTilt || TREE_HITS.lying)(g.bb, s, g.sticks, w[0], w[1], t.y - 0.05 - (t.sink || 0) * s, (t.yaw || 0) + F.yaw, t.tilt);
   }
   function groundHits(t, F, a) { for (const q of groundChain(t, F)) a.push(q[0], q[1], q[2], q[3], q[4]); }
   if (typeof window !== 'undefined') window.PREMISES_GROUND_CHAIN = (t, F) => groundChain(t, F || O.frame);   // (GATE AFB0220 / the probes)
@@ -4999,14 +5003,9 @@ function make(THREE, scene, world, rec0, opts) {
   function treeCells(trees) {
     let tris = 0;
     const F = O.frame;
-    const CELL = 64, cells = new Map(), mtx = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), pos = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
-    for (const t of trees) {
-      if (!t.key || t.key === 'stub|tree') continue;
-      const w = F.toWorld(t.x, t.z), ck = Math.floor(w[0] / CELL) + ',' + Math.floor(w[1] / CELL);
-      let c = cells.get(ck); if (!c) cells.set(ck, c = { x: (Math.floor(w[0] / CELL) + 0.5) * CELL, z: (Math.floor(w[1] / CELL) + 0.5) * CELL, keys: new Map() });
-      let l = c.keys.get(t.key); if (!l) c.keys.set(t.key, l = []);
-      l.push([w[0], t.y - 0.05 - (t.sink || 0) * t.size, w[1], t.yaw + F.yaw, t.size]);
-    }
+    // (WS-142: the grouping is PG.treeCellsOf - one list per (cell, key), so N rocks of one kind in a cell are ONE InstancedMesh a
+    //  rung part; a placed rock's lean [rx, rz] turns its instance after its yaw)
+    const CELL = 64, cells = PG.treeCellsOf(trees, F, CELL), mtx = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), pos = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), qt = new THREE.Quaternion(), eu = new THREE.Euler();
     const rungs = new Map();
     const rungOf = (key, r) => { const k = key + '#' + r; if (!rungs.has(k)) { let B = null; try { B = treeBuild(THREE, key, r, 'rungs'); } catch (e) {} rungs.set(k, B); } return rungs.get(k); };
     for (const c of cells.values()) {
@@ -5022,7 +5021,7 @@ function make(THREE, scene, world, rec0, opts) {
           if (r === 0) tris += B.tris * list.length;
           for (const p of B.parts) {
             const m = new THREE.InstancedMesh(p.geo, p.mat, list.length);
-            list.forEach((e, i) => { pos.set(e[0] - c.x, e[1], e[2] - c.z); q.setFromAxisAngle(up, e[3]); sc.setScalar(e[4]); m.setMatrixAt(i, mtx.compose(pos, q, sc)); });
+            list.forEach((e, i) => { pos.set(e[0] - c.x, e[1], e[2] - c.z); q.setFromAxisAngle(up, e[3]); if (e[5]) q.multiply(qt.setFromEuler(eu.set(e[5][0], 0, e[5][1]))); sc.setScalar(e[4]); m.setMatrixAt(i, mtx.compose(pos, q, sc)); });
             m.instanceMatrix.needsUpdate = true; m.computeBoundingSphere();
             m.castShadow = r < 2; m.receiveShadow = true; m.userData.sharedGeo = true;   // the far rung (132-900 m) casts none (G557)
             if (p.cutout) m.customDepthMaterial = treeDepth(p.mat);

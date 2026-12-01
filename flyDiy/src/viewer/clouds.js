@@ -405,6 +405,28 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
     float dzW1(float dz) { return uDZ.x > 0.5 ? uDZ.y * uDZ.z / (dz * (uDZ.z - uDZ.y) + uDZ.y) + 1.0 : exp2(dz * uLogFar); }   // 1 + the view-axis distance
     bool dzSky(float dz) { return uDZ.x > 0.5 ? dz <= 0.0 : dz >= 0.99999; }
     float wDz(float w) { return uDZ.x > 0.5 ? uDZ.y * (uDZ.z - w) / (max(w, uDZ.y) * (uDZ.z - uDZ.y)) : log2(1.0 + w) / uLogFar; }`;
+  // WS-149 THE DEPTH WHERE THIS RAY WAS LAST FRAME (the user, 1 Dec, dusk: "the outline of the trees seem to lag behind the
+  // sky"). The march and the composite read the PREVIOUS frame's depth (they run before the scene / inside it). Where the
+  // march stops at that depth - every texel while the forest mist is live (no G650 march-through), or an eye inside a
+  // deck - a turning eye cut the clouds out in the trees' LAST pose: a strip of bare sky trailing every crown, and the
+  // composite's depth-aware upsample, weighing by the same stale depth, kept it. The depth is read where this ray met that
+  // frame: the direction first (exact for a turn), then the point at that depth (the eye's move, the parallax). Two reads
+  // and two products a texel. uRP.x 0 (a mirror, a capture, the first frame, ?cldrp=0): the plain read as it was.
+  // A RAY THAT WAS OFF THE SCREEN last frame (the strip a turn brings in at the leading edge: ~250 px a frame at 5K on a
+  // 3 deg turn) has no depth to read: it is SKY (rpDepth), as G650 marches what it cannot trust - the clouds marched whole,
+  // the key the far plane, the composite's depth test against THIS frame's scene hiding them behind a crown. (The first cut
+  // read the plain stale depth there: the box's 05:13 run, a block of cut-out cloud at the leading edge, 1.7 px.)
+  const RP_GLSL = `
+    uniform vec4 uRP; uniform mat4 uPrevD;   // x: on; yzw: this eye less the depth frame's | that frame's view-projection, relative to its eye
+    vec2 rpUv(vec3 p, float w) { vec4 c = uPrevD * vec4(p, w); if (c.w <= 1e-6) return vec2(-1.0); vec2 u = c.xy / c.w * 0.5 + 0.5; return (u.x >= 0.0 && u.x <= 1.0 && u.y >= 0.0 && u.y <= 1.0) ? u : vec2(-1.0); }
+    float rpDepth(vec3 d, vec3 dv, vec2 uv) {
+      if (uRP.x < 0.5) return texture(uDepth, uv).r;
+      float zSky = uDZ.x > 0.5 ? 0.0 : 1.0;
+      vec2 u = rpUv(d, 0.0); if (u.x < 0.0) return zSky;
+      float z = texture(uDepth, u).r;
+      vec2 u2 = rpUv(d * (dzSky(z) ? 1e5 : (dzW1(z) - 1.0) / max(1e-4, -dv.z)) + uRP.yzw, 1.0);
+      return u2.x < 0.0 ? z : texture(uDepth, u2).r;
+    }`;
   const marchFrag = () => `precision highp float; precision highp sampler3D; precision highp sampler2DArray;
     ${GLSL3_OUT}
     layout(location = 1) out highp vec4 outK;
@@ -414,6 +436,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
     uniform vec2 uMT;   // the history on (1 / 0), the texel's angle (rad)
     uniform vec2 uMJ;   // the ray's sub-texel offset this frame (uv); the depth and the key stay on the texel's centre, so the ridge's edge does not wobble
     ${DZ_GLSL}
+    ${RP_GLSL}
     ${MARCH_GLSL()}
     void main() {
       gPix = uMT.y; gFullJ = uMT.x;
@@ -422,8 +445,8 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
       vec3 d = normalize(mat3(uCamMat) * dv), o = uCamPos;
       vec3 dr = d;
       if (uMT.x > 0.5) { vec4 vj = uInvProj * vec4(ndc + uMJ * 2.0, 1.0, 1.0); dr = normalize(mat3(uCamMat) * normalize(vj.xyz / vj.w)); }
-      // the scene's depth (logarithmic: w = (far + 1)^depth - 1, the clip w = the view depth)
-      float dz = texture(uDepth, vUv).r;
+      // the scene's depth (logarithmic: w = (far + 1)^depth - 1, the clip w = the view depth), where this ray was last frame (WS-149)
+      float dz = rpDepth(d, dv, vUv);
       float tScene = dzSky(dz) ? 1e9 : (dzW1(dz) - 1.0) / max(1e-4, -dv.z);
       // G650 THE STALE DEPTH NEARER THAN THE CLOUDS IS SKY: this depth is the PREVIOUS frame's (the march runs before the
       // scene), and while the camera orbits a near silhouette (the aeroplane 15 m away) stood a frame behind - the march
@@ -573,8 +596,9 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   // (gl_FragDepth from the march's key, in the renderer's logarithmic convention): the skin's samples
   // reject it, the sky's take it, the resolve blends - the edge is anti-aliased like any other. One draw
   // in the pass, no second resolve (the 7 ms of G425 was a draw into the target AFTER its resolve).
-  const COMP_FRAG = () => `varying vec2 vUv; uniform sampler2D uCloudTex, uKeyTex, uDepth; uniform vec2 uTexel; uniform float uUp, uLogFar, uDepthK, uPM; uniform mat4 uInvProj;
+  const COMP_FRAG = () => `varying vec2 vUv; uniform sampler2D uCloudTex, uKeyTex, uDepth; uniform vec2 uTexel; uniform float uUp, uLogFar, uDepthK, uPM; uniform mat4 uInvProj, uCamMat;
     ${DZ_GLSL}
+    ${RP_GLSL}
     float dist(float dz) { return dzW1(dz); }
     void main() {
       // the cloud's depth: the key (the transmittance-weighted mean distance along this pixel's ray) as the
@@ -588,7 +612,9 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
         // the 3x3 march texels round the pixel, each weighted by a tent on its distance x the nearness
         // of the depth it saw to this pixel's: the jitter's grain averages out, the ridge keeps its edge
         vec2 q = vUv / uTexel - 0.5, b = (floor(q) + 0.5) * uTexel, f = fract(q);
-        float dm = dist(texture2D(uDepth, vUv).r);
+        // (WS-149: the pixel's depth where its ray was last frame - the march's keys are, so the two agree on where a crown is)
+        vec2 ndcP = vUv * 2.0 - 1.0; vec4 vP = uInvProj * vec4(ndcP, 1.0, 1.0); vec3 dvP = normalize(vP.xyz / vP.w);
+        float dm = dist(rpDepth(normalize(mat3(uCamMat) * dvP), dvP, vUv));
         vec4 acc = vec4(0.0); float wsum = 0.0; vec4 lin = vec4(0.0); float lsum = 0.0;
         for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
           vec2 o = vec2(float(i), float(j));
@@ -729,9 +755,9 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
     const uni = Object.assign({}, U);
     if (typeof ATMO !== 'undefined' && ATMO.apUniforms) { uni.uApAtlas = ATMO.apUniforms.uApAtlas; uni.uAtmoAP = ATMO.apUniforms.uAtmoAP; uni.uMist = ATMO.apUniforms.uMist; if (ATMO.apUniforms.uApK) uni.uApK = ATMO.apUniforms.uApK; }
     else { uni.uAtmoAP = { value: new Float32Array(4) }; uni.uApK = { value: new Float32Array([1, 0]) }; }
-    uni.uMT = uMT; uni.uMJ = uMJ;
+    uni.uMT = uMT; uni.uMJ = uMJ; uni.uRP = uRP; uni.uPrevD = uPrevD;
     marchMat = new THREE.ShaderMaterial({ userData: { progOwner: 'sky / clouds / march' }, uniforms: uni, vertexShader: QUAD_VERT, fragmentShader: marchFrag(), glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, toneMapped: false, transparent: false });
-    compMat = new THREE.ShaderMaterial({ userData: { progOwner: 'sky / clouds / composite' }, uniforms: { uCloudTex: U.uCloudTex, uKeyTex: U.uKeyTex, uDepth: U.uDepth, uTexel: U.uTexel, uUp: U.uUp, uLogFar: U.uLogFar, uDZ: U.uDZ, uDepthK: U.uDepthK, uPM: U.uPM, uInvProj: U.uInvProj }, vertexShader: QUAD_VERT, fragmentShader: COMP_FRAG(), depthTest: true, depthWrite: false, transparent: true, toneMapped: true, blending: THREE.NormalBlending });
+    compMat = new THREE.ShaderMaterial({ userData: { progOwner: 'sky / clouds / composite' }, uniforms: { uCloudTex: U.uCloudTex, uKeyTex: U.uKeyTex, uDepth: U.uDepth, uTexel: U.uTexel, uUp: U.uUp, uLogFar: U.uLogFar, uDZ: U.uDZ, uDepthK: U.uDepthK, uPM: U.uPM, uInvProj: U.uInvProj, uCamMat: U.uCamMat, uRP: uRP, uPrevD: uPrevD }, vertexShader: QUAD_VERT, fragmentShader: COMP_FRAG(), depthTest: true, depthWrite: false, transparent: true, toneMapped: true, blending: THREE.NormalBlending });
     compMesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), compMat); compMesh.frustumCulled = false; compMesh.renderOrder = 1e6; compMesh.visible = false; compMesh.name = 'cloudComposite';
     shadowMat = new THREE.ShaderMaterial({ userData: { progOwner: 'sky / clouds / shadow map' }, uniforms: Object.assign({}, U), vertexShader: QUAD_VERT, fragmentShader: shadowFrag(), glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, toneMapped: false });
     shadowRT = (typeof ATMO !== 'undefined' && ATMO.G && ATMO.G.rtAP) ? ATMO.G.rtAP : null;   // the tile lives in the atlas (the flag stays off without it)
@@ -757,6 +783,12 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
     timer.pending = keep.length > 8 ? keep.slice(-8) : keep;
   }
   const uMT = { value: (typeof THREE !== 'undefined' && THREE.Vector2) ? new THREE.Vector2() : null }, uMJ = { value: (typeof THREE !== 'undefined' && THREE.Vector2) ? new THREE.Vector2() : null };
+  // WS-149 (RP_GLSL): the main eye's last frame - its view-projection relative to its eye, the eye, the target it drew - for
+  // the depth's read. rpN 0 (the first frame, a pause of the pass, a new target size): the plain read. ?cldrp=0: off, for an A/B
+  const uRP = { value: (typeof THREE !== 'undefined' && THREE.Vector4) ? new THREE.Vector4() : null }, uPrevD = { value: (typeof THREE !== 'undefined' && THREE.Matrix4) ? new THREE.Matrix4() : null };
+  // (S.depthRP: live, a rig's A/B in one page)
+  let rpN = 0, rpW = 0, rpH = 0; const rpEye = [0, 0, 0];
+  S.depthRP = 1; try { if (new URLSearchParams(location.search).get('cldrp') === '0') S.depthRP = 0; } catch (e) {}
   // THE HISTORY: two half-res targets ping-ponged, the previous frame's matrix (relative to its eye: world coordinates in a float lose the sub-texel), eye, drift and unit.
   let histMat = null, hN = 0, hI = 0, hW = 0, hH = 0, hFrame = 0, hScale = 1; const hRT = [null, null], hEye = [0, 0, 0], hDrift = [0, 0], hDriftM = [0, 0];
   // WS-056 (histResolve): ?fmrep=0 the mist reprojected by deck 0's drift as before; ?fmtw=<0..1> the current frame's weight on a mist
@@ -868,7 +900,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   // update(day, camera, world): every frame from the world's dayApply - the layer, the map, the light, the drift
   const _T = [0, 0, 0], _E = [0, 0, 0], _Em = [0, 0, 0], _Eg = [0, 0, 0], _Tv = [0, 0, 0], _Ev = [0, 0, 0], _Egv = [0, 0, 0], _w4 = [0, 0, 0, 0];
   const _cc = (typeof THREE !== 'undefined' && THREE.Color) ? new THREE.Color() : null;
-  const _hm = (typeof THREE !== 'undefined' && THREE.Matrix4) ? new THREE.Matrix4() : null;
+  const _hm = (typeof THREE !== 'undefined' && THREE.Matrix4) ? new THREE.Matrix4() : null, _rpM = _hm ? new THREE.Matrix4() : null;
   const _vp = (typeof THREE !== 'undefined' && THREE.Vector4) ? new THREE.Vector4() : null, _sc = _vp ? new THREE.Vector4() : null;
   let sunEl = 0, layKey = '', sunKey = 0, keyDir = [0, 1, 0];   // sunEl: the KEY's elevation (G2600: the moon's when it is the key)
   const drifts = [[0, 0], [0, 0], [0, 0]], winds = [[3, 1], [3, 1], [3, 1]];
@@ -1148,7 +1180,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   // main: the player's view (the only one with a history: the water's mirror and the hangar's captures march for other eyes through this same function)
   function draw(r, camera, target, main) {
     if (compMesh) compMesh.visible = false;
-    if (!active() || !target || !target.depthTexture) { if (main) hN = 0; return; }
+    if (!active() || !target || !target.depthTexture) { if (main) rpN = 0; if (main) hN = 0; return; }
     const t0 = (typeof performance !== 'undefined') ? performance.now() : 0;
     if (!bakeStep()) return;
     frame++;
@@ -1169,6 +1201,15 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
     U.uInvProj.value.copy(camera.projectionMatrixInverse);
     U.uCamMat.value.copy(camera.matrixWorld);
     U.uCamPos.value.setFromMatrixPosition(camera.matrixWorld);
+    // WS-149: the depth the march and this frame's composite read is the main eye's last frame: its matrix and eye, then this
+    // frame's kept for the next (the composite draws after this, inside the scene pass, so the swap happens here)
+    if (main) {
+      const e = U.uCamPos.value, rpOk = !!S.depthRP && rpN > 0 && rpW === target.width && rpH === target.height;
+      if (rpOk) uPrevD.value.copy(_rpM);
+      uRP.value.set(rpOk ? 1 : 0, e.x - rpEye[0], e.y - rpEye[1], e.z - rpEye[2]);
+      _rpM.copy(camera.matrixWorld); _rpM.setPosition(0, 0, 0); _rpM.invert(); _rpM.premultiply(camera.projectionMatrix);
+      rpEye[0] = e.x; rpEye[1] = e.y; rpEye[2] = e.z; rpW = target.width; rpH = target.height; rpN++;
+    } else uRP.value.x = 0;
     const hist = !!main && !!S.temporal;
     if (hist) hFrame++;
     U.uRes.value.set(w, h); U.uFrame.value = (S.shimmer || hist) ? ((hist ? hFrame : frame) % 64) : 0;

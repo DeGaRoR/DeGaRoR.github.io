@@ -297,7 +297,7 @@ function makeBuilder(C) {
     const O = C.O, rec = C.rec; SOWN.clear(); CSIG.clear(); ZW.clear();
     for (const p of O.records.plots) SOWN.set('house:' + p.id, sownJSON(p));
     for (const it of O.records.items) SOWN.set('item:' + it.id, sownJSON(it));
-    for (const st of rec.layers.sites || []) if (st.fences && st.fences.length) SOWN.set('fence:sf:' + st.id, JSON.stringify(st.fences));
+    for (const st of rec.layers.sites || []) if (PG.siteFencesOf(st).length) SOWN.set('fence:sf:' + st.id, JSON.stringify(PG.siteFencesOf(st)));   // (WS-146)
   }
   const h64 = t => { let a = 0x811c9dc5, b = 0x6c62272e; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = Math.imul(a ^ c, 0x01000193); b = Math.imul(b ^ c, 0x5bd1e995); b ^= b >>> 15; } return (a >>> 0).toString(16).padStart(8, '0') + (b >>> 0).toString(16).padStart(8, '0'); };
   function groundSig(pts, margin) {
@@ -475,7 +475,8 @@ function makeBuilder(C) {
         const tg = [c, -sn], n = [-sn, -c];                                                                 // along the frontage; away from the road (-z)
         const roadPts = [W2(-L / 2 - mx - 30, zF + 6), W2(L / 2 + mx + 30, zF + 6)];
         plot = { id: 'site:' + it.id, side: 'land', poly, depth: zF - zB, n, tg, w: L + 2 * mx, front: W2(0, zF), cat, road: null, seed: it.seed | 0, synthetic: true };
-        if (it.P.plotGround === false) plot.noGround = true;   // (v1.35: the key only when said - the cook keeps the plot's plan)
+        if (it.P.plotGround === false) plot.noGround = true;
+        if (it.noFence) plot.noFence = true;   // (WS-146: the site's 'fences: none' or the item's lot fence off - finishPlot keeps none)   // (v1.35: the key only when said - the cook keeps the plot's plan)
         const house = { x: it.x, z: it.z, yaw: it.yaw, P, gen: it.gen, preset: it.P.preset, cat, toWorld: W2, ground: it.ground, built };
         const Vv = Object.assign({}, g.VILLAGE_GEN.VDEF, { seed: rec.seed });
         Tv = { h: (lx, lz) => O.localH(lx, lz), waterY: C.waterY(), size: C.size() };
@@ -500,13 +501,13 @@ function makeBuilder(C) {
     const O = C.O, rec = C.rec;
     if (j.kind === 'house') { const p = O.records.plots.find(q => q.id === j.id); return p && p.seed === j.seed ? p : null; }
     if (j.kind === 'item') { const it = O.records.items.find(q => q.id === j.id); return it && itemSeed(it) === j.seed ? it : null; }
-    if (j.kind === 'fence') { const st = (rec.layers.sites || []).find(q => 'sf:' + q.id === j.id); return st && st.fences && PG.fnv(JSON.stringify(st.fences)) === j.seed ? st : null; }
+    if (j.kind === 'fence') { const st = (rec.layers.sites || []).find(q => 'sf:' + q.id === j.id); return st && PG.siteFencesOf(st).length && PG.fnv(JSON.stringify(PG.siteFencesOf(st))) === j.seed ? st : null; }
     return null;
   }
   function gen(j, x) {
     if (j.kind === 'house') return genHouse(x);
     if (j.kind === 'item') return genItem(x);
-    if (j.kind === 'fence') return genFences(x.fences, (PG.fnv(String(x.id)) % 1000) * 7 + 3);
+    if (j.kind === 'fence') return genFences(PG.siteFencesOf(x), (PG.fnv(String(x.id)) % 1000) * 7 + 3);
     return null;
   }
 

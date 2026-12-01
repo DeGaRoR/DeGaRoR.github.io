@@ -1501,6 +1501,31 @@ if (plots.length) {
 check(/standPadRows\(insp, e, id, ed\);/.test(UI_SRC) && /rows\.select\(p, 'pad under the stand', \[\['auto'/.test(UI_SRC) && /x\.stand\.pad = 'off'/.test(UI_SRC), '43 the stand\'s inspector has its pad row: automatic / never / always at a size');
 check(/if \(layer === 'runways' && JSON\.stringify\(a\.stand\) !== JSON\.stringify\(b\.stand\) && standMovesGround\(a, b\)\) return undefined;/.test(UI_SRC)
   && /if \(s && s\.standPad\) return true;/.test(UI_SRC) && /return !\(g <= D\.grade\);/.test(UI_SRC), '43 a stand edit that makes, moves or drops a pad re-samples the ground; any other stays groundless (G1400)');
+// 44 NO STRIP LIMIT BLOCKS (WS-145, the user 1 Dec: "restrictions on length, slope, width are useless and should never be
+//    blocking"): the runway tool's two clicks 80 m apart draw the strip; set to 4 m wide and 25 % of slope the record keeps
+//    every number as given, the checks WARN (short, narrow, steep) and refuse nothing; saved and loaded back, the same numbers;
+//    an end dragged and the inspector's rows hold no floor (the thumbs from 10 m and 1 m, typed values kept)
+{
+  ed.select(null); ed.cmd('tool', { name: 'runway' });
+  const n0 = ed.record().layers.runways.length;
+  ed.cmd('point', { x: 7000, z: 7400 }); ed.cmd('point', { x: 7080, z: 7400 });
+  const L44 = ed.record().layers.runways, w44 = L44.length === n0 + 1 ? L44[L44.length - 1] : null;
+  check(!!w44 && Math.abs(w44.len - 80) < 1e-6, '44 the runway tool draws an 80 m strip (no 150 m floor)', w44 ? w44.len + ' m' : 'refused: ' + L44.length + ' strips');
+  if (w44) {
+    ed.cmd('set', { id: w44.id, patch: { wid: 4, slope: 0.25, profile: null } });
+    const w = ed.record().layers.runways.find(r => r.id === w44.id);
+    check(w.len === 80 && w.wid === 4 && w.slope === 0.25, '44 set to 4 m wide and 25 %: the record keeps 80 m x 4 m at 25 % exactly', JSON.stringify([w.len, w.wid, w.slope]));
+    const iss = PG.issues(ed.record()).filter(t => t.indexOf(w44.id + ':') >= 0), wrn = PG.warnings(ed.record()).filter(t => t.indexOf(w44.id + ':') >= 0);
+    check(iss.length === 0 && wrn.some(t => /80 m long/.test(t)) && wrn.some(t => /4\.0 m wide/.test(t)) && wrn.some(t => /25\.0 %/.test(t)), '44 the checks warn (short, narrow, steep) and refuse nothing', 'issues ' + JSON.stringify(iss) + ' warnings ' + wrn.length);
+    const back = PG.unwrap(PG.envelope('ws145', ed.record(), null, null)).rec.layers.runways.find(r => r.id === w44.id);
+    check(back && back.len === 80 && back.wid === 4 && back.slope === 0.25, '44 saved and loaded back: 80 m x 4 m at 25 %');
+    let O44 = null; try { O44 = PG.compose(ed.record(), synth, { raster: false }); } catch (e) { O44 = null; }
+    check(!!O44 && O44.runways.some(r => r.id === w44.id && r.len === 80 && r.wid === 4), '44 it composes - a strip of the world at the given size');
+  }
+  check(/if \(len >= 1\) \{ e\.c = \[/.test(UI_SRC) && !/len >= 150/.test(UI_SRC) && /rows\.slider\(insp, 'length \(m\)', 10, 3000/.test(UI_SRC) && /rows\.slider\(insp, 'width \(m\)', 1, 300/.test(UI_SRC),
+    '44 an end dragged keeps any length; the length and width rows have no floor (the thumbs from 10 m and 1 m)');
+  ed.cmd('tool', { name: 'select' });
+}
 // 5 NAMES
 check(/rows\.section\(insp, 'THE SCENERY'\)/.test(UI_SRC) && !/rows\.section\(insp, 'THE PREMISES'\)/.test(UI_SRC), '5 the editor names its record the scenery');
 const APP = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'app.js'), 'utf8');
