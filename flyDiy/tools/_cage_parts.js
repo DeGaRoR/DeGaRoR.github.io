@@ -698,6 +698,9 @@ const CAGE_PARTS = [
       ['placement', ['wgDx', 'wgDy', 'wgParaH']],
       // G2820: the STOL wing's leading-edge and spanwise devices
       ['STOL devices', ['wgSlat', 'wgSlatSpan', 'wgVG', 'wgFence', 'wgCuff', 'wgCuffSpan']],
+      // (A0 1 Dec, the user: "we need a wing sub section saying root fillet" - it sat in the lift struts' options, so a
+      //  cantilever wing - the Cherokee, the Spitfire - never showed it where one looks for it)
+      ['root fillet', ['wgFillet']],
     ] },
 
   { key: 'struts', name: 'Lift struts', parent: 'wings', layer: 'wing',
@@ -712,7 +715,7 @@ const CAGE_PARTS = [
              at: 'the foot, on the fuselage side' },
     groups: [
       ['foot', ['wgStruts', 'wgStrutZ', 'wgStrutX', 'pilSnap', 'wgStrutPil']],
-      ['options', ['wgStrutSec', 'wgJury', 'wgStrutAxle', 'wgFillet']],   // STRUT-OPTIONS (+ STRUT-AXLE 24 Nov: the foot on the main axle)
+      ['options', ['wgStrutSec', 'wgJury', 'wgStrutAxle']],   // STRUT-OPTIONS (+ STRUT-AXLE 24 Nov: the foot on the main axle; the fillet moved to the wing, 1 Dec)
     ] },
 
   // THE WING RADIATORS (27 Oct): a ducted radiator under each wing, or one and an oil cooler - their own layer
