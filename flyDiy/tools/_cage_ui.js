@@ -3133,7 +3133,7 @@ const frameVal = path => {
 const mkRow = (parent, k, label, lo, hi, st, val, oninput, names, opts) => {
   opts = opts || {};
   const d = document.createElement('div'); d.className = 'r';
-  const meta = { k, lo, hi, st, names, opts, row: d };
+  const meta = { k, lo, hi, st, names, opts, row: d, label };   // (WS-047: the label says a half-width, read by the readout)
   ROWMETA.push(meta);
   const kSpan = document.createElement('span');
   kSpan.className = 'k'; kSpan.textContent = label;
@@ -3248,7 +3248,7 @@ const mkRow = (parent, k, label, lo, hi, st, val, oninput, names, opts) => {
     if (opts.dim === 'len' || opts.dim === 'm') {
       const mu = document.createElement('span');
       mu.style.cssText = 'flex:none;color:#4a525c;font-size:10px;' +
-        'width:52px;overflow:hidden;text-align:right';
+        'width:' + (G.CAGE_HALF_ROW && G.CAGE_HALF_ROW.test(label || '') ? 78 : 52) + 'px;overflow:hidden;text-align:right';   // (WS-047: "≈ 0.52 m wide")
       d.appendChild(mu);
       meta.mu = mu;
     }
@@ -4265,9 +4265,9 @@ function applyRowVis() {
     if (meta.mu) {
       // a follow row reads the value the generator derived (T2.1)
       const pv = P[meta.k] == null && meta.opts.follow ? frameVal(meta.opts.follow) : P[meta.k];
-      meta.mu.textContent = pv == null ? '' :
-        '≈ ' + (pv * (meta.opts.dim === 'm' ? 1 : FS)).toFixed(2) +
-        ' m';
+      // WS-047: CAGE2.cageLenReadout - a half-width row reads out the whole width, both sides ("≈ 0.52 m wide")
+      meta.mu.textContent = G.cageLenReadout ? G.cageLenReadout(pv, meta.opts.dim, meta.label, FS)
+        : pv == null ? '' : '≈ ' + (pv * (meta.opts.dim === 'm' ? 1 : FS)).toFixed(2) + ' m';
     }
   }
   // ...AND THEN THE PANEL THAT OWNS THE ROWS (G77). In the game the rows do

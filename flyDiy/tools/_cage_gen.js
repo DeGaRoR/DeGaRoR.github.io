@@ -1804,7 +1804,7 @@ function buildCage2(S, step) {
   const OPN = S.open || null;
   const opLv = OPN && OPN.cut === 'band' ? 'band' : 'ceil';
   const opHi = k => k === 'roof' || (opLv === 'band' && (k === 'ceil' || k === 'bandG'));
-  const openRim = [], openFore = [];
+  const openRim = [], openFore = [], openForePil = [];   // (WS-008: the pilot's opening's own fore arc, the dash's base)
   const R = cageResolve(S);
   const MIR = !!(S.config && S.config.mirror);
   // HULL-B1: the boat hull's stations, and the bow's rings as a boat (they lie forward of any step)
@@ -2445,6 +2445,7 @@ function buildCage2(S, step) {
             tagE(run[k], run[k + 1], 3);
             openRim.push([run[k], run[k + 1]]);
             if (fore) openFore.push([run[k], run[k + 1]]);
+            if (fore && openOf[i] === (OPN.pilotAt || 'cp')) openForePil.push([run[k], run[k + 1]]);
           }
         }
       }
@@ -2480,7 +2481,7 @@ function buildCage2(S, step) {
     orientCage({ V, F });
     emitRodFree();
     const outA = E ? { V, F, E, A } : { V, F, A };
-    if (openRim.length) { outA.openRim = openRim; outA.openFore = openFore; outA.seamKeys = ['openRim', 'openFore']; }
+    if (openRim.length) { outA.openRim = openRim; outA.openFore = openFore; outA.openForePil = openForePil; outA.seamKeys = ['openRim', 'openFore', 'openForePil']; }
     if (HULL) outA.hull = hullRecord();        // HULL-B2: the round body's rings ARE its bow
     return outA;
   }
@@ -3097,8 +3098,8 @@ function buildCage2(S, step) {
   if (seamA.length) out.seamA = seamA;
   if (dashRimA.length) out.dashRimA = dashRimA;
   if (seamSA.length) out.seamSA = seamSA;
-  if (openRim.length) { out.openRim = openRim; out.openFore = openFore;    // G3511
-                        out.seamKeys = ['openRim', 'openFore']; }
+  if (openRim.length) { out.openRim = openRim; out.openFore = openFore; out.openForePil = openForePil;    // G3511 (+ WS-008)
+                        out.seamKeys = ['openRim', 'openFore', 'openForePil']; }
   if (HULL) out.hull = hullRecord();          // HULL-B2 (see hullRecord)
   // half-only emission (the S2.5 aft-spec recursion): hand the caller
   // what the reflection needs — the aperture cap range, the pilCabB
@@ -7648,6 +7649,18 @@ function cageInterior(m, S) {
         if (!link.has(b)) link.set(b, []);
         link.get(a).push(b); link.get(b).push(a);
       }
+    } else if (m.openForePil && m.openForePil.length) {
+      // WS-008 (the user: "no dashboard on cut-fuselage configs" - the Tiger Moth): an OPEN pilot pit (cpOpen, G3511) has no
+      // windshield/waistband edge (its little screen stands free on the decking) and no recorded dashRim, so the panel was
+      // silently skipped on every open-pit card (the Tiger Moth, the Stearman, the Camel, the roadster). The base is the
+      // FORE coaming arc of the opening the pilot sits in (S.open.pilotAt: the cockpit's, or bay 1's for a rear-seat pilot,
+      // the Tiger Moth's), rail to rail through the crown - where the panel stands in an open cockpit;
+      // a closed cabin or a pod never records it, so every other build takes the branches it always did
+      for (const [a, b] of m.openForePil) {
+        if (!link.has(a)) link.set(a, []);
+        if (!link.has(b)) link.set(b, []);
+        link.get(a).push(b); link.get(b).push(a);
+      }
     } else {
       const owners = new Map();                  // edgeKey -> Set(materials)
       for (const f of F) {
@@ -10351,6 +10364,11 @@ function cageSpec(P) {
   // section closed: the resolver and the emitter take the path they always did
   S.open = cageAnyOpen(P) ? {
     pilot: Math.round(+P.cpOpen || 0) > 0 ? 1 : 0,
+    // WS-008: the opening the PILOT sits in (the dash stands ahead of it): the cockpit's, or - a rear-seat pilot (the crew's
+    // crewPilotRear rule, the throttle's ring above: tandem, a bay behind, no mirror) - bay 1's, the cage bay (count - 1)
+    pilotAt: (() => { const bays = Math.max(0, Math.round(+P.paxCount || 0));
+      return (Math.round(+P.pilotRear || 0) > 0 && bays >= 1 && Math.round(+P.seatLayout || 0) !== 1 && !+P.mirror)
+        ? 'pax' + (bays - 1) : 'cp'; })(),
     pax: [1, 2, 3, 4].map(n => Math.round(+P['paxOpen' + n] || 0) > 0 ? 1 : 0),
     cut: Math.round(+P.openCut || 0) ? 'band' : 'ceil',
     fore: Math.max(0, +P.openFore || 0), aft: Math.max(0, +P.openAft || 0),
@@ -12110,6 +12128,18 @@ function cageFirewallZ(zOf) {
   return null;
 }
 
+// WS-047 (the user: "the Mini-Max says 35 cm" - a pilot fits): A SLIDER'S METRES READOUT. A length row (len) is in cage
+// units and reads out x CAGE_UNIT x planeScale; a row that is a HALF-WIDTH (its label says so: the reference section's
+// "half width", every frame's "... half-width") holds ONE SIDE, centreline to wall - the Mini-Max's 0.35 is 0.26 m a
+// side, and its cabin is 0.52 m wide. Such a row now reads out the WHOLE width, both sides, and says so ("wide"); every
+// other row reads as before. One function: the editor's row (_cage_ui.js) and the phone's bar (it shows that text)
+const CAGE_HALF_ROW = /half[ -]width/i;
+function cageLenReadout(v, dim, label, FS) {
+  if (v == null || !isFinite(+v)) return '';
+  const m = +v * (dim === 'm' ? 1 : (FS || 1));
+  return CAGE_HALF_ROW.test(label || '') ? '≈ ' + (2 * m).toFixed(2) + ' m wide' : '≈ ' + m.toFixed(2) + ' m';
+}
+
 if (typeof module !== 'undefined')
   module.exports = { CAGE_DEFAULT, CAGE_PARAMS, CAGE_MAT, CAGE_AFT_SUB, cageJointSweep,
                      CAGE_OPEN_ROWS, CAGE_ZERO_ABSENT, CAGE_DEFAULT_ABSENT, cageAnyOpen, cageOpenings,
@@ -12122,7 +12152,7 @@ if (typeof module !== 'undefined')
                      cageCanopy, cageShoulder, cageBodyZones, cageNoseDeck, cageFrameZones, cageZoneAt, CAGE_ZONE_RINGS,
                      cageDefaults, cageFromSpec, cageToSpec, cageSheet, cageDoorEdges, cageAftEngineFace,
                      CAGE_GLASS_MATS, cageGlazedM2, cageQuadRect, cageQuadWindow, CAGE_QUAD_KEYS, CAGE_WIN_ROWS, CAGE_WIN_ABSENT, cageWinRow,
-                     CAGE_VIEW_KEYS, CAGE_LVI_BASE, cageLvIndex };
+                     CAGE_VIEW_KEYS, CAGE_LVI_BASE, cageLvIndex, CAGE_HALF_ROW, cageLenReadout };
 if (typeof window !== 'undefined')
   window.CAGE2 = { CAGE_DEFAULT, CAGE_PARAMS, CAGE_MAT, CAGE_AFT_SUB,
                      CAGE_OPEN_ROWS, CAGE_ZERO_ABSENT, CAGE_DEFAULT_ABSENT, cageAnyOpen, cageOpenings,
@@ -12135,4 +12165,4 @@ if (typeof window !== 'undefined')
                    cageCanopy, cageShoulder, cageBodyZones, cageNoseDeck, cageFrameZones, cageZoneAt, CAGE_ZONE_RINGS,
                    cageDefaults, cageFromSpec, cageToSpec, cageSheet, cageDoorEdges, cageAftEngineFace,
                    CAGE_GLASS_MATS, cageGlazedM2, cageQuadRect, cageQuadWindow, CAGE_QUAD_KEYS, CAGE_WIN_ROWS, CAGE_WIN_ABSENT, cageWinRow,
-                   CAGE_VIEW_KEYS, CAGE_LVI_BASE, cageLvIndex };
+                   CAGE_VIEW_KEYS, CAGE_LVI_BASE, cageLvIndex, CAGE_HALF_ROW, cageLenReadout };

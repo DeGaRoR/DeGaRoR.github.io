@@ -1048,6 +1048,16 @@ function placeAll(ctx, inv) {
     const prov = crewPending && bay.on === 'body' && (!v.dims || v.along == null || v.lv == null)
       ? { keep: { dims: v.dims, capacity: v.capacity, lv: v.lv, along: v.along, rot: v.rot }, had: 'shaped' in v, shaped: v.shaped, wb: wroteBack }
       : null;
+    // WS-058 (the user: "a taller cabin fuel tank adds fuel but the drawn tank doesn't change"): THE OGIVE IS A STRUT POD'S
+    // FORM - set by the strut branch below and drawn only there (the lathe). A tank laid out in any other bay kept it (a
+    // pod moved into the cabin, the user's STOL card's cabin tank): drawn there as the box VESSEL_MESH makes of
+    // W x W x L, billed as a spindle of W x H x L at 0.55 - the height row added litres and drew nothing. Off the strut it
+    // is the box it WAS drawn as - its height the pod's width (what the player saw: the STOL card's 0.74 x 0.28 x 0.28, 47 L,
+    // where it billed 54 for a 0.58 height never drawn) - and from then on its three rows are the player's and its litres
+    // that box's (every saved build in git: no body ogive)
+    if (v.form === 'ogive' && bay.on !== 'strut') {
+      v.form = 'box'; if (v.dims && v.dims.W > 0) v.dims = { L: v.dims.L, W: v.dims.W, H: v.dims.W }; wroteBack = true;
+    }
     // THE PLAYER'S BOX SETS THE CAPACITY. A vessel with its own dims has its
     // litres derived from them (installed volume, less the shell's rounding,
     // back through the same ullage factor genVesselResolve applies), so the

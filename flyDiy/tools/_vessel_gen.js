@@ -114,6 +114,8 @@ function vesselDims(vesselKey, installedL, dims, form) {
 function installedFromDims(vesselKey, dims, form) {
   const sh = SHAPES[vesselKey] || SHAPES.alu;
   if (!dims || !(dims.L > 0 && dims.W > 0 && dims.H > 0)) return 0;
+  // WS-058: an ogive is drawn ROUND, its diameter the W (vesselDims: H = W) - its litres are that pod's, whatever H says
+  if (form === 'ogive') return dims.L * dims.W * dims.W * formFill(sh, form, dims) * 1000;
   return dims.L * dims.W * dims.H * formFill(sh, form, dims) * 1000;
 }
 
