@@ -59,13 +59,13 @@ const CONTRACT_FIELDS = {
   // (AFB-0220, 13 Nov: 02/20 divided - the bumpy lane east of the old concrete band; contracts may land there - STOL work)
   xw_rough: { id: 'xw_rough', name: GAME_NAMES.fields.xw_rough,  x: 634,   z: -167,   len: 1000, surf: 'gravel', lit: true },   // (WS-114, the user 29 Nov: "plain bumpy gravel" - firm mud until then)
   // (SCENERY-SHIP-23, the user's Jolene AFB (23) save, 30 Nov: the evening's six strips - fields of the island, in NO provider's
-  //  `fields` yet, so no job flies there: their story is the story session's, asked later; w11 / w14 show the record's own names)
+  //  `fields` yet, so no job flies there: their story is the story session's, asked later; w11 / w14 named by the user 1 Dec, SCENERY-CLEANUP)
   w9:       { id: 'w9',       name: GAME_NAMES.fields.w9,        x: 4518,  z: -20341, len: 527,  surf: 'concrete', lit: true, glide: 'papi' },
   w10:      { id: 'w10',      name: GAME_NAMES.fields.w10,       x: 6585,  z: -18675, len: 2150, surf: 'water', lit: false },
-  w11:      { id: 'w11',      name: fieldName('w11', 'strip 20'), x: 194,   z: -15933, len: 235,  surf: 'grass', lit: true, glide: 'papi' },
+  w11:      { id: 'w11',      name: GAME_NAMES.fields.w11,       x: 194,   z: -15933, len: 235,  surf: 'grass', lit: true, glide: 'papi' },
   w12:      { id: 'w12',      name: GAME_NAMES.fields.w12,       x: -3868, z: -15815, len: 324,  surf: 'grass', lit: true, glide: 'papi' },
   w13:      { id: 'w13',      name: GAME_NAMES.fields.w13,       x: 3276,  z: -6175,  len: 344,  surf: 'grass', lit: true },
-  w14:      { id: 'w14',      name: fieldName('w14', 'strip 23'), x: -4923, z: -13413, len: 1629, surf: 'asphalt', lit: true, glide: 'papi' },
+  w14:      { id: 'w14',      name: GAME_NAMES.fields.w14,       x: -4923, z: -13413, len: 1629, surf: 'asphalt', lit: true, glide: 'papi' },
   // (the user's Jolene AFB (24) save, 30 Nov, cumulative with (23): + w15 - in no provider's fields either)
   w15:      { id: 'w15',      name: GAME_NAMES.fields.w15,       x: 740,   z: -8994,  len: 831,  surf: 'grass', lit: true, glide: 'papi' },
   // (the user's Jolene AFB (30) save, 1 Dec, merged on (24): + w16-w19 - in no provider's fields either)
