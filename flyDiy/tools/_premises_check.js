@@ -1648,7 +1648,8 @@ if (SELFTEST) {
     //  on a road the user's own save gives one)
     //  (JOLENE-FOLD: and the user's AFB (19) save - r31 given one, r46 drawn with one)
     //  (SCENERY-SHIP-23: and the user's AFB (23) save - r48, r49, r50 drawn with one; its AFB (24) export - r51-r54 too)
-    const bedU = new Set(['scenery_user_jolene_rev28.json', 'scenery_user_jolene_afb19.json', 'scenery_user_jolene_afb23.json', 'scenery_user_jolene_afb24.json'].flatMap(f => PG.unwrap(fs.readFileSync(path.join(TOOLS, 'fixtures', f), 'utf8')).rec.layers.roads.filter(r => r.bed).map(r => r.id)));
+    const MREN = JSON.parse(fs.readFileSync(path.join(TOOLS, 'fixtures', 'scenery_ship_afb19.json'), 'utf8')).renames || {};
+    const bedU = new Set(['scenery_user_jolene_rev28.json', 'scenery_user_jolene_afb19.json', 'scenery_user_jolene_afb23.json', 'scenery_user_jolene_afb24.json', 'scenery_user_jolene_afb30.json'].flatMap(f => PG.unwrap(fs.readFileSync(path.join(TOOLS, 'fixtures', f), 'utf8')).rec.layers.roads.filter(r => r.bed).map(r => (f === 'scenery_user_jolene_afb30.json' && MREN[r.id]) || r.id)));   // (AFB (30), merged on (24): its ids as shipped - the manifest's renames)
     check(J.layers.roads.every(r => !r.bed || bedU.has(r.id)), '21c a shipped road carries a bed only where the user gave it one (' + [...bedU].join(', ') + ')', J.layers.roads.filter(r => r.bed && !bedU.has(r.id)).map(r => r.id).join(' '));
   }
   // 21d METLAKATLA ONE GRID (G2954): its streets one component of shared-waypoint junctions; its connection points named;
