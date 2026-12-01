@@ -343,10 +343,16 @@ for (const seed of [0, 1, 6, 12, 42]) {
   check(WI.obstacles.count > 300, '11 every land strip\'s solid things are in the world', WI.obstacles.count + ' obstacles, ' + put.trunks + ' trunks');
   const fmt = q => (isFinite(q.d) ? q.d.toFixed(2) + ' m (' + q.what + ')' : 'nothing near');
   // a: the census of the plans (a job per build)
+  // THROUGH STRIPS (SCENERY-CLEANUP-2, the user 1 Dec, on New Community Runway w7 - 5 m wide since their AFB (30), its worksite
+  //  drawn beside it: "that narrow zone is for going through, not turning around, that's done in the bush"): no turn-around is
+  //  planned ON such a strip, so 11a does not ask one there. By name, for that strip alone - every other strip keeps its poses
+  const THROUGH = { w7: 'no turn-around on w7 (a through strip): the user, 1 Dec' };
+  if (BASE) check(Object.keys(THROUGH).join() === 'w7' && REC.layers.runways.some(q => q.id === 'w7' && q.wid <= 6), '11a the one through strip is the user\'s 5 m w7 (no other strip loses its turn-arounds)', Object.keys(THROUGH).join() + ', w7 ' + ((REC.layers.runways.find(q => q.id === 'w7') || {}).wid) + ' m');
   for (const B of LB) {
     if (!SHD.take()) continue;
     let n = 0, worst = null;
     for (const a of land) {
+      if (THROUGH[a.id]) { console.log('  11a ' + a.id + ' ' + B.name + ': not planned - ' + THROUGH[a.id]); continue; }
       const b = land.find(q => q.id !== a.id), ux = Math.cos(a.hdg), uz = Math.sin(a.hdg);
       for (const sg of [1, -1]) for (const dEnd of [15, 25, 33, 45, 60, 90, 150]) {
         if (dEnd > a.len - 20) continue;

@@ -159,7 +159,7 @@ function objectKeys(kind, rec) {
     const PR = typeof PROP_REG !== 'undefined' ? PROP_REG : ((typeof window !== 'undefined' && window.PROP_REG) || null);   // a script-scope const of flight_core.js
     if (!PR || !PR.props) return [];
     const groups = new Map((PR.groups || []).map(g => [g[0], g[1]]));
-    return (PR.order || Object.keys(PR.props)).filter(k => PR.props[k] && !PR.props[k].lodOf).map(k => [k, (groups.get(PR.props[k].group) || PR.props[k].group || '') + ' · ' + (PR.props[k].label || k)]);
+    return (PR.order || Object.keys(PR.props)).filter(k => PR.props[k] && !PR.props[k].lodOf && !PR.props[k].withdrawn).map(k => [k, (groups.get(PR.props[k].group) || PR.props[k].group || '') + ' · ' + (PR.props[k].label || k)]);
   }
   const BG = (typeof window !== 'undefined' && window.BIG_GEN) || null;
   if (!BG || !BG.signKeys) return [];
@@ -2222,7 +2222,7 @@ function mount(host, ctx) {
       }
       for (const k of PR.order || Object.keys(PR.props)) {
         const p = PR.props[k];
-        if (!p || p.lodOf || p.part === true || inAsm.has(k) || PART_GROUPS[p.group]) continue;
+        if (!p || p.lodOf || p.part === true || p.withdrawn || inAsm.has(k) || PART_GROUPS[p.group]) continue;   // (SCENERY-CLEANUP-2: + a prop the registry WITHDRAWS - the user's 1 Dec, the scans that look bad)
         out.push({ k, kind: 'prop', key: k, group: p.group, label: p.label || k, thumb: k, dim: p.dim, nt: p.nt });
       }
     }
