@@ -12385,6 +12385,8 @@
      "clumpM": 40,
      "debris": 15,
      "rockMap": 1,
+     "rockMapK": 8,
+     "farBushK": 24,
      "clumpUp": [
       600,
       760,

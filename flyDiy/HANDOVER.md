@@ -320936,3 +320936,35 @@ callbacks' runner only warned ('world: after the build'), so no gate saw it for 
   since 17 Nov - and one switch away. The rest of the restored block stays (fillPoolAt, the rock map's line, the cliffs' api,
   GFX.reapply, the rocks' split). GATE COVERBOOT 2 checks the cards stay off. With the cards off, FRAMECOST per frame = master's
   except -231k tris at the stand (no big rock drawn twice).
+
+## WS-139 - THE MOUNTAIN'S ROCKS ON THE MID-RANGE GROUND: THE FAR ROCK MAP AWAKE AGAIN (1 Dec 2026; MOUNTAIN-VEG; claude/ready/ws139-rockmap-2 on WS-152-2 bf9935524, master 1106fe6c4)
+The user (30 Nov, via A0): "The 3d rocks splattered by the mountain climate need to impact the medium range texture, just like coastal
+rocks do. I had asked this already. Can we do it, ensuring that performance does not suffer, loading and fps?"
+- THE ROCK MAP HAD BEEN DORMANT SINCE PERF-CODEX 6963a7236 (21 Nov): it went behind ROCK-STUDY's ?rocks=1 with R1, and the coast's far
+  rocks, the mountain's and the far bushes went with it. The user's standing rule is "perf week, never sacrifice features": this is a
+  feature coming back, done cheaply. (It also needed WS-152: the cover ring's boot block threw before the map's line from 17 Nov.)
+- What it is (rock_map.js, G493): each rock / shaped-bush subject drawn top-down into an atlas once; instanced sprites into a 2048 px /
+  2 km map round the eye, re-centred every 350 m; the island's ground programs read it where the meshes thin (uRockMap, the cover
+  ring's fade law). The ground programs already compiled its read: no new ground program, no new sampler.
+- Cheap: rockPlan holds the biomes' knobs (BIO.hold; 7.7 -> 2.1 ms a cell); each rock has its own seed stream, so a mix's rockMapK
+  draws an EXACT subset (every K-th rock, sqrt(K) wider; subalpine 8); farBushK 24 thins the far bushes; the atlas 1024 px; the visit
+  order goes past the meshes' half reach first. The ring's rocks reshuffle once (same rules, same density).
+- The bars, by value (node; evidence D:/Dev/flydiy-notes/evidence/ws139):
+  - CPU: the 2 km square round mt_strip, mean 0.91 ms a live cell (bar 1.5; it was 7.7), 1635 live cells, spread at 1.5 ms a frame.
+  - instances at mt_strip: 65 296 (bar 80 000; it was 531 000).
+  - per frame (FRAMECOST, on WS-152): no counter moves (Cub); the Cessna's taxi draws -22. The map renders only when it plans.
+  - load: +5 program links at the garage settle (21 -> 26), +40 draws (the atlas bake), +0.9 MB buffers. GATE PROGRAMS green.
+  - GPU memory: the map 2048 px RGBA8 with mips 22.4 MB + the atlas 1024 px with mips and depth 9.6 MB = 32 MB desktop; the lean
+    ground (phone) 1024 px map = 15 MB; plain ground none.
+- GATE ROCKMAP (tools/_rockmap_check.js, core, node page): 1 awake at its sizes; 2 the same rocks as the ring (stray 0, sqrt(K), about
+  1/K kept); 3 the coast unchanged (shingle / shore K 1, plans equal the ring's); 4 nothing on a strip; 5 the cost; 6 the map paints.
+  On WS-152 alone: FAIL rows 1, 2, 5, 6.
+- Battery: ROCKMAP, COVER, PROGRAMS, LIGHT, PAVEMENT, RWYTREES, COVERBOOT green; TREES (reach) and ASSETS (tools/_cowl_gen.js
+  materials) red on master 0fde9d243 with the same lines; FRAMECOST 45 reds as master.
+- Owed: the stills (A0's slot): mid-distance mt_strip / tw_ski slopes before/after, the near seam at 150-350 m, the coast before/after;
+  the headed bench (restore + WS-139).
+- THE BENCH (1 Dec 16:50-17:10, headed 5120x1440, RTX 3080, Cessna T-RUEX B12 cold, the stand cards off as WS-152-2 ships them;
+  evidence D:/Dev/flydiy-notes/evidence/bench1201): master 1106fe6c4 x4 boot 44.8-54.6 s, world ready 81.4-98.9 s, the first seconds of
+  flight GPU 42.2-44.2 ms; WS-152 x2: boot 44.6 / 46.9 s, world 81.3 / 84.6 s, GPU 44.9 / 48.5 ms; WS-152 + WS-139 (the rock map on):
+  boot 47.5 s, world 85.0 s, GPU 42.7 ms, programs 502 (+2), calls 1884, tris 30.35 M (-0.37 M). The garage's frames equal on all (33.4 ms
+  median, cpu ~13, gpu ~13). The rock map's cost is not seen in a frame. Stills: evidence/bench1201/rocks (S_*.jpg), sent to the user.
