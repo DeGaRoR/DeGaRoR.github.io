@@ -267,6 +267,9 @@ const PAGE_RIG = `window.LT = (() => {
     }
     log('flying: ' + flying);
     if (!flying) throw new Error('not flying (page_rig COVER / SIMT): no measure');
+    // a screen that holds the frame (the fourth box run: 'new plane' open over the flight - FLYDIY_UI_HOLD, no aa.render at all):
+    // closed as page_rig does, its own UI_HOLDS and ESCAPE
+    for (let k = 0; k < 4; k++) { const h = JSON.parse(await ev('JSON.stringify(' + PR.UI_HOLDS + ')')); if (!h.length) break; log('a UI hold is open: ' + h.join(', ') + ' - Escape'); await ev(PR.ESCAPE); await sleep(1500); }
   } else
   for (let a = 0; a < 8 && !flying; a++) { await ev("(()=>{const b=document.getElementById('bGo'); if (b) b.click();})()"); await sleep(6000); flying = await ev("/TAXI|TAKEOFF|ROLL|DOWNWIND|FINAL|DEPART/.test(document.body.innerText) && !!window.FLIGHT_PROBE"); }
   for (let i = 0; i < 150; i++) { const bs = await ev("window.BOOT ? BOOT.state : 'none'"); if (bs === 'gone' || bs === 'none') break; await sleep(1000); }
