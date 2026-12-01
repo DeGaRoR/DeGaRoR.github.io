@@ -865,7 +865,10 @@ function mount(host, ctx) {
       if (T.pts.length < 2) { strip.status('click the other end'); return; }
       const a = T.pts[0], b = T.pts[1];
       const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-      if (len < 150) { strip.status('refused: a strip is at least 150 m (' + len.toFixed(0) + ')'); return; }
+      // (WS-145, the user 1 Dec: "restrictions on length, slope, width are useless and should never be blocking") only two clicks
+      //  on one spot are refused (no strip to draw); a short one is drawn and WARNED about (the checks panel)
+      if (!(len >= 1)) { strip.status('click the other end away from the first'); return; }
+      if (len < PG.STRIP_WARN_LEN) strip.status('a short strip: ' + len.toFixed(0) + ' m (under ' + PG.STRIP_WARN_LEN + ' m warns, it ships)');
       const e = Object.assign({ id: PG.newId(rec, 'runways') }, JSON.parse(JSON.stringify(PG.RUNWAY_DEF)), { name: 'strip ' + (rec.layers.runways.length + 1), c: [+((a[0] + b[0]) / 2).toFixed(2), +((a[1] + b[1]) / 2).toFixed(2)], hdg: +Math.atan2(b[1] - a[1], b[0] - a[0]).toFixed(4), len: +len.toFixed(1), wid: 24 });
       // (BUMPINESS, the user 16 Nov: "dirt runways come with a default 2 as base bumpiness" - two dots of the strip table, chaos 0.4):
       // a new strip (grass, unpaved) is born bumpy; its own seed from its id (a paved strip: drop its micro from the record)
@@ -1099,7 +1102,7 @@ function mount(host, ctx) {
         const fixed = drag.runway === 'e0' ? E.end1 : E.end0, mv = [L[0], L[1]];
         const a = drag.runway === 'e0' ? mv : fixed, b = drag.runway === 'e0' ? fixed : mv;
         const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-        if (len >= 150) { e.c = [+((a[0] + b[0]) / 2).toFixed(2), +((a[1] + b[1]) / 2).toFixed(2)]; e.hdg = +Math.atan2(b[1] - a[1], b[0] - a[0]).toFixed(4); e.len = +len.toFixed(1); }
+        if (len >= 1) { e.c = [+((a[0] + b[0]) / 2).toFixed(2), +((a[1] + b[1]) / 2).toFixed(2)]; e.hdg = +Math.atan2(b[1] - a[1], b[0] - a[0]).toFixed(4); e.len = +len.toFixed(1); }
       }
     }
     else if (drag.round) {
@@ -1664,8 +1667,10 @@ function mount(host, ctx) {
       const nm = $('input', { type: 'text', value: e.name || '' }); nm.className = 'pr-name'; nm.onchange = () => ed(x => { x.name = nm.value; }, 'name of ' + id); insp.appendChild(nm);
       numRow(insp, 'centre x (m)', () => e.c[0], v => ed(x => { x.c = [+v.toFixed(2), x.c[1]]; }, 'centre of ' + id, 'cx'), metres);
       numRow(insp, 'centre z (m)', () => e.c[1], v => ed(x => { x.c = [x.c[0], +v.toFixed(2)]; }, 'centre of ' + id, 'cz'), metres);
-      rows.slider(insp, 'length (m)', 150, 3000, 5, () => e.len, v => ed(x => { x.len = v; }, 'length of ' + id, 'len'), v => v.toFixed(0) + ' m');
-      rows.slider(insp, 'width (m)', PG.STRIP_MIN_WID, 300, 1, () => e.wid,   // (G3019 (2): a water lane is 200 m wide; SKYLINE-RESORT: from the strip's least width, 6 m)
+      rows.slider(insp, 'length (m)', 10, 3000, 5, () => e.len,   // (WS-145: the thumb from 10 m; typed, any length over 0 is kept - under 150 m warns)
+        v => ed(x => { x.len = v; }, 'length of ' + id, 'len'), v => v.toFixed(0) + ' m');
+      rows.slider(insp, 'width (m)', 1, 300, 0.5, () => e.wid,   // (WS-145: from 1 m; typed, any width over 0 kept - under 6 m warns)
+          // (G3019 (2): a water lane is 200 m wide; SKYLINE-RESORT: from the strip's least width, 6 m)
         v => ed(x => { x.wid = v; }, 'width of ' + id, 'wid'), v => v.toFixed(0) + ' m');
       rows.slider(insp, 'heading (°)', -180, 180, 1, () => e.hdg * 180 / Math.PI, v => ed(x => { x.hdg = v * Math.PI / 180; }, 'heading of ' + id, 'hdg'), v => v.toFixed(0) + '°');
       // THE SURFACE (v9; ONE SURFACE, 18 Oct): what the strip is drawn as IS what the wheels feel - the look sets both
