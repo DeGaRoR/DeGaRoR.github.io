@@ -1140,7 +1140,7 @@
   // neutral field with nothing in it, which is what you want when the question
   // is about the SHAPE and the room is in the way. Both are garage-only; the
   // world is a third thing and belongs to flying.
-  const craft = new THREE.Group();
+  const craft = new THREE.Group(); craft.name = 'craft';   // (FRAMECOST 3, PERF-LEAD 1 Dec: the census's families read the aeroplane's ~250 parts as 'craft', not the unattributed 'Mesh')
   scene.add(craft);
   // Renderer settings the world owns, kept so a room can borrow and return them.
   //

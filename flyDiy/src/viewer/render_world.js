@@ -8529,17 +8529,17 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     const flagGeo = new THREE.PlaneGeometry(2.4, 1.4);
     const ringGeo = new THREE.ConeGeometry(0.55, 1.7, 6);
     const ringMat = worldLambert({ color: C(0xe4622e) });
-    for (const m of world.meadows) {
+    for (const m of world.meadows) {   // (FRAMECOST 3, PERF-LEAD 1 Dec: the markers named - the census's 'Mesh' family read them unattributed)
       const b = new THREE.Mesh(beaconGeo, worldLambert({ color: C(0xe9e2d3) }));
-      b.position.set(m.x, m.h + 3.5, m.z); b.castShadow = true; b.receiveShadow = true; scene.add(b);
+      b.name = 'meadow:beacon'; b.position.set(m.x, m.h + 3.5, m.z); b.castShadow = true; b.receiveShadow = true; scene.add(b);
       const fl = new THREE.Mesh(flagGeo, worldLambert({
         color: C(0xe4622e), side: THREE.DoubleSide }));
-      fl.position.set(m.x + 1.2, m.h + 6.2, m.z); scene.add(fl);
+      fl.name = 'meadow:flag'; fl.position.set(m.x + 1.2, m.h + 6.2, m.z); scene.add(fl);
       for (let a = 0; a < 8; a++) {
         const px = m.x + Math.cos(a / 8 * 6.283) * m.r * 0.55;
         const pz = m.z + Math.sin(a / 8 * 6.283) * m.r * 0.55;
         const p = new THREE.Mesh(ringGeo, ringMat);
-        p.position.set(px, world.terrainH(px, pz) + 0.85, pz);
+        p.name = 'meadow:ring'; p.position.set(px, world.terrainH(px, pz) + 0.85, pz);
         p.castShadow = true; p.receiveShadow = true; scene.add(p);
       }
     }
