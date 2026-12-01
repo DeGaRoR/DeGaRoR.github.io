@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 50e8479648f76657
+// body-sha256: 1d88149eb31c253e
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -5872,6 +5872,17 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
                     farHeader: ISL.farHeader, farRoot: ISL.farRoot,
                     places: (ISL.premCook && ISL.premCook.places) || null } : null,   // G841: the premises cook's places (the tallies render_premises dresses on)
     terrainH, waterH, terrainHBuild, terrainHExact, waterHBuild, buildReads, surface, SURFACE, groundMaxRect,
+    // WS-140 (snow on the buildings): is the ground at a point snow - a snow surface the record laid (SNOW-MUD's
+    // packed / powder / wet, the wheels' ground), or the island's own ground drawn white: its TERRAIN TYPE 9 'snow'
+    // (island_prep's ttype byte, the code the splat paints and 28c_biomes names - what the user sees on Mount Ardent's
+    // summit; the wheels read it as scree or rock) or the cover class SNOW. 1 or 0; the buildings read it round their foot.
+    snowAt: (x, z) => {
+      const s = surface(x, z);
+      if (s === SURFACE.SNOW_PACKED || s === SURFACE.SNOW_POWDER || s === SURFACE.SNOW_WET) return 1;
+      if (!ISL) return 0;
+      if (ISL.ttype && ISL.cellAt) { const k = ISL.cellAt(x, z); if (k >= 0 && ISL.ttype[k] === 9) return 1; }
+      return (ISL.effClass && ISL.WC && ISL.WC.SNOW !== undefined && ISL.effClass(x, z) === ISL.WC.SNOW) ? 1 : 0;
+    },
     terrainMemo: () => ({ ...terrainMemoStats, legacy: !!terrainHashLegacy, wearBase: !!terrainWearMemo, slots: TH_N }),
     stoneH: (x, z) => (PM && PM.stonesAt ? PM.stonesAt(x, z) : 0),   // (DIRT-STRIP: what of terrainH is a stone's body)
     // ROCK-STUDY (17 Nov, the user: "a runway there with terraforming ... should follow the terraforming rules"): how much of the
