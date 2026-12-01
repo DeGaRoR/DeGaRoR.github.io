@@ -1173,7 +1173,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   // main: the player's view (the only one with a history: the water's mirror and the hangar's captures march for other eyes through this same function)
   function draw(r, camera, target, main) {
     if (compMesh) compMesh.visible = false;
-    if (!active() || !target || !target.depthTexture) { if (main) { hN = 0; rpN = 0; } return; }
+    if (!active() || !target || !target.depthTexture) { if (main) rpN = 0; if (main) hN = 0; return; }
     const t0 = (typeof performance !== 'undefined') ? performance.now() : 0;
     if (!bakeStep()) return;
     frame++;
