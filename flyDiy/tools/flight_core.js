@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 5180f7ad01c039b1
+// body-sha256: 5b23bc8292c6a97b
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -57178,7 +57178,15 @@ function genAidCorners(def) {
   let me = 0, mxe = 0;
   for (const k in L) { const e = L[k]; if (!e || e.payload || !(e.mass > 0)) continue; if (e.mx == null) return null; me += e.mass; mxe += e.mx; }
   if (!(me > 0)) return null;
-  const cab = L.cabin || { mass: 0, mx: 0 }, fu = L.fuel || { mass: 0, mx: 0 }, cg0 = L.cargo || { mass: 0, mx: 0 };
+  const cab = L.cabin || { mass: 0, mx: 0 }, fu = L.fuel || { mass: 0, mx: 0 };
+  let cg0 = L.cargo || { mass: 0, mx: 0 };
+  // SPIT-FIX-2 (the user, 1 Dec, the Spitfire's water tanks "simulating the guns" and the kit behind the cockpit): THE
+  // REST OF THE PAYLOAD RIDES AS DRAWN. 61_gen_frame bills the water ballast ('water') and the belly pod's freight
+  // ('podLoad') as payload sections, and the corners below rebuilt only the seats, the fuel and the cargo - so 760 kg
+  // of the user's water left every corner: aid.range read the CG at -0.58 m and a 12 % margin while the aeroplane that
+  // flies (the nodes, pitch.sm) sat at -0.26 m and -5 %. genShakedown's envelope rebuilds the spec with its water and
+  // freight aboard (only the seats and the fuel move); so do these corners now, the drawn fill and load in every one.
+  for (const k of ['water', 'podLoad']) { const e = L[k]; if (e && e.mass > 0 && e.mx != null) { cg0 = { mass: cg0.mass + e.mass, mx: cg0.mx + e.mx }; } }
   const occ = Array.isArray(S.cabin.occupied) ? S.cabin.occupied.filter(Boolean).length : Math.max(1, S.occupants | 0);
   const pk = occ > 0 && cab.mass > 0 ? cab.mass / occ : GEN_AIDS.personKg;
   const seatsX = Array.isArray(S.cabin.seatsX) && S.cabin.seatsX.length ? S.cabin.seatsX.slice()
