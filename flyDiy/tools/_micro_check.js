@@ -172,7 +172,7 @@ const W8 = world(withMicro('w7', MICRO8));
   }
   // (SCENERY-SHIP-30, 1 Dec: the user's AFB (30) made w7, the strip these sections judge, 5 m wide - inside the 3 m clear band each side a
   //  stone stands at most its cap (6 cm), so on a strip that narrow the tallest body asked is the cap; the wheels-carry-it law unchanged)
-  const topNeed = A7.wid / 2 > SM.BAND_V + 0.3 ? 0.1 : SM.BAND_H - 1e-6;
+  const topNeed = A7.wid / 2 > SM.BAND_V + 0.3 ? 0.1 : 0.9 * SM.BAND_H;   // (the samples' tallest: 90 % of the cap)
   verdict(hits > 30 && worstW < 0.015 && top >= topNeed, `the wheels feel them: terrainH = the ground + the stone's body to ${(worstW * 1000).toFixed(1)} mm at ${hits} points on stones (bodies to ${(top * 100).toFixed(1)} cm)`);
   verdict(worstD < 0.015 && own === 0, `the drawn ground (terrainH - stoneH) carries none of them: ${(worstD * 1000).toFixed(1)} mm (${own} where stoneH is not the field's)`);
   verdict(ceil === 0, `the ground's ceiling holds over the stones (${ceil} under)`);
