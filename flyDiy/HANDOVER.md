@@ -320259,3 +320259,23 @@ Re-cooked (premises, city; map / town kit unchanged; spots unchanged), rebuilt.
 GATES (jobs=1, one lane, CPU, on 9ff8ef3f9): SCENERYED (310 checks), PREMCOOK, UISMOKE green; TAXICLEAR 6 all green (tw_ski too), 11a
 green; STAGES 3 green at every stage. STILL RED, named: TAXICLEAR 11b / 11c (the altiport's calibrations and the C172's roll-on - older,
 + the turned summit), STAGES 1 / 2 (w7 5 m < 6 m: base L40R; master's WS-145 makes it a warning).
+
+## SCENERY-CLEANUP-3 - THE TREE-BLOCKED APPROACHES CLOSED (A0 agent, 1 Dec 2026; branch scenery-cleanup-3 on f9b6ddaff, not pushed)
+The user (1 Dec ~16:55, via A0): "airstrips with big trees should just be closed on that approach instead, I forgot to do it". The ends
+from the runway kit's survey (D:/Dev/flydiy-notes/evidence/ws138/steep_ends.json). No new field: the record's own one-way fields -
+`approach` (the end landed over: the pilot's landHdg and its -500 one-way rule, the kit's landed end), `departure` (the end left over,
+G527.3: without it a one-way strip is left the way it is landed - over the trees) and `papi` per end:
+  - w5 Cannery Runway, end 0 closed (a tree wall 25 m out, 22 deg): approach 1, departure 1, papi [false, true];
+  - w2 Jolene AFB 02/20, end 1 closed (trees 16 m tall 200 m out, 4.8 deg): approach 0, departure 0, papi [true, false] - in the part's
+    W2_PATCH (tools/jolene_parts/afb0220.py), re-spliced (fieldPatches.w2 is the splice's; AFB0220 green);
+  - w4 Mountainside Strip, end 0: already closed (an altiport landed over end 1); its downhill take-off over end 0 kept (A0): papi
+    [false, true] only.
+  - left as they are: w4 end 1 (a 4 m object), w2 end 0 (a ridge 5 km out), w5 end 1.
+  - fieldPatches.tw_ski.band 0 -> 11 (the user's AFB (30) band: a re-ship laid 0 back). Every change a manifest fieldPatch
+    (fieldPatchesWhyClosures).
+The readers: the pilot (43_pilot dirAt: landHdg / takeoffHdg, one-way -500), the renderer's PAPI (papi[k]); the contracts collapse
+`papi` to one glide value per field (still 'papi' with one end lit) and model no landing direction. Re-cooked (premises, city; map /
+town kit / spot counts unchanged), rebuilt.
+GATES (jobs=1, CPU, on 94f51aa29): SCENERYED, PREMCOOK, UISMOKE, AFB0220 green; ROUTE's fly:dest / fly:dest-air (the Cub HOME -> w2)
+ok. RED, the same rows as on -2 / (30): ROUTE fly:jodel (hands) and fly:metal (WP1 climb, hands) - the HOME routes; CONTRACTS 6 (c172
+certificate, minedock / resort stage 0, the mine street); STAGES 1 / 2 (w7 5 m); TAXICLEAR 11b / 11c (the altiport's).
