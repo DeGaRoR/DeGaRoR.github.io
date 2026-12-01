@@ -31,16 +31,19 @@
 var ROCK_MAP = (() => {
   function make(THREE, ctx) {
     const { renderer, world, cover, camera, gU } = ctx;
-    const S = { on: true, half: 1000, px: 2048, recentre: 350, cell: 32, budgetMs: 3, slot: 256, bushOpacity: 0.45, off: (typeof location !== 'undefined' && /[?&]rockmap=0/.test(location.search)) };
+    // WS-139 (30 Nov): woken again (dormant behind ?rocks=1 since PERF-CODEX 6963a7236, 21 Nov) and made cheap - the plan's budget 3 -> 1.5 ms
+    // a frame and the cells beyond the meshes first (under them the map is hidden); the atlas 2048 -> 1024 px (128 px slots: a 1 m a
+    // texel map never reads finer); ctx.px the map's own size (the GRAPHICS row's lean ground: 1024, 2 m a texel)
+    const S = { on: true, half: 1000, px: ctx.px || 2048, atlasPx: 1024, recentre: 350, cell: 32, budgetMs: 1.5, slot: 128, bushOpacity: 0.45, off: (typeof location !== 'undefined' && /[?&]rockmap=0/.test(location.search)) };
     const STAT = { planned: 0, rocks: 0, renders: 0, sprites: 0, lastPlanMs: 0 };
     const plans = new Map();          // 'cx,cz' -> records | null
     let cx0 = NaN, cz0 = NaN, dirty = false, ready = false, complete = false;
 
     // ---- the sprites: each subject's top view in a slot ----------------------------------
-    const ATLAS = new THREE.WebGLRenderTarget(S.px, S.px, { depthBuffer: true, stencilBuffer: false });
+    const ATLAS = new THREE.WebGLRenderTarget(S.atlasPx, S.atlasPx, { depthBuffer: true, stencilBuffer: false });
     ATLAS.texture.colorSpace = THREE.NoColorSpace; ATLAS.texture.minFilter = THREE.LinearMipmapLinearFilter; ATLAS.texture.generateMipmaps = true;
     const slots = new Map();          // proto key -> { u0, v0, du, dv, r0 }
-    const perRow = S.px / S.slot;
+    const perRow = S.atlasPx / S.slot;
     function bakeSprites() {
       const protos = cover.rockProtos();
       const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 200);
@@ -83,7 +86,7 @@ var ROCK_MAP = (() => {
         const i = k % perRow, j = Math.floor(k / perRow), x = i * S.slot, y = j * S.slot;
         renderer.setViewport(x, y, S.slot, S.slot); renderer.setScissor(x, y, S.slot, S.slot); renderer.setScissorTest(true);
         renderer.render(sc, cam);
-        slots.set(p.key, { u0: x / S.px, v0: y / S.px, du: S.slot / S.px, dv: S.slot / S.px, r0, proto: p, c });
+        slots.set(p.key, { u0: x / S.atlasPx, v0: y / S.atlasPx, du: S.slot / S.atlasPx, dv: S.slot / S.atlasPx, r0, proto: p, c });
         k++;
       }
       for (const m of kinds.values()) m.dispose();
@@ -170,7 +173,10 @@ var ROCK_MAP = (() => {
           if (recs && recs.length) dirty = true;
           return true;
         };
-        outer: for (let r = 0; r <= n; r++) {
+        // the rings beyond the meshes' half reach first, then the ones under them (WS-139: the map shows where the meshes thin)
+        const cs0 = cover.get ? cover.get() : {}, rIn = Math.min(n, Math.floor((cs0.reach || 220) / 2 / C)), order = [];
+        for (let r = rIn; r <= n; r++) order.push(r); for (let r = 0; r < rIn; r++) order.push(r);
+        outer: for (const r of order) {
           if (!r) { if (!visit(0, 0)) break; continue; }
           // the ring's edge only, in the order the square walk met it (row by row)
           for (let dz = -r; dz <= r; dz++) {
@@ -195,8 +201,9 @@ var ROCK_MAP = (() => {
       set: o => { Object.assign(S, o || {}); complete = false; if (o && o.bushOpacity !== undefined) { mapMatBush.opacity = +S.bushOpacity; dirty = true; } return api.get(); },
       // B9 (G1020): the map's programs, to compile before its first render (the one loading): its sprites are
       // instanced, with and without an instance colour - two programs that linked on the first flight frames
-      warm: () => { const g = new THREE.Scene(), a = new THREE.InstancedMesh(quad, mapMat, 1), b = new THREE.InstancedMesh(quad, mapMat, 1);
-        b.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(3), 3); a.frustumCulled = b.frustumCulled = false; g.add(a); g.add(b); return { scene: g, target: MAP }; },
+      warm: () => { const g = new THREE.Scene(), a = new THREE.InstancedMesh(quad, mapMat, 1), b = new THREE.InstancedMesh(quad, mapMat, 1), c = new THREE.InstancedMesh(quad, mapMatBush, 1);
+        b.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(3), 3); c.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(3), 3);   // (WS-139: the bushes' sprites too)
+        a.frustumCulled = b.frustumCulled = c.frustumCulled = false; g.add(a); g.add(b); g.add(c); return { scene: g, target: MAP }; },
                   replan: () => { plans.clear(); dirty = true; complete = false; }, atlas: () => ATLAS.texture, map: () => MAP.texture, rt: () => MAP, atlasRT: () => ATLAS,
                   // the instrument: the map's coverage over a box in WORLD metres (the rigs read it; trace before hypothesis)
                   probe: (x0, z0, side) => { const n = Math.max(1, Math.round(side)); const buf = new Uint8Array(n * n * 4);
