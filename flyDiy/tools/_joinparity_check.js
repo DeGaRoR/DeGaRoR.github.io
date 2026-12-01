@@ -199,6 +199,8 @@ const DOORS = {
     '_dmg_crash_ui_check',
     // (master train 42's: the hidden-pose check boots the page with the file as its autosave - the page's own chain)
     '_posehidden_check',
+    // WS-124: GATE LINKFLEX boots the page under node (_page_node.js) with the T-RUEX as its autosave (flydiy.wip)
+    '_linkflex_check',
     // (G2799, the census of 20 Oct: the tour flown in the real page from the WIP slot, the storage screen's shelf, the
     // garage's clock bake under _page_node with the file as its autosave - the page's own chain each time)
     'tour_real', 'storage_shot', '_clockbake_check',
