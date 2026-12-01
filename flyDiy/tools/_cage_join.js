@@ -726,7 +726,7 @@ function cageJoinSpec(P, M, T) {
   // ONE-CESSNA (18 Nov, GATE PILLAR IDENTITY): only a pick RETURNED TO AUTO clears. A pick still set whose drawing did
   // not run this time (the pillar snap off: the pick is read through it) keeps the station its build states - the
   // flown spec is the build's own with the snap on or off (the 172 states its A post's strutFoot 0.6851 in its file)
-  const pilPicked = Math.round(+P.wgStrutPil || 0) > 0;
+  const pilPicked = Math.round(+P.wgStrutPil || 0) > 0 && Math.round(+P.wgStrutPil || 0) < 4;   // (WS-129: 4 is the main gear, no pillar)
   if (spec.bracing) {
     if (typeof M.strutAt === 'number' && isFinite(M.strutAt)) spec.bracing.strutAt = M.strutAt;
     else if (!pilPicked) {
@@ -743,7 +743,9 @@ function cageJoinSpec(P, M, T) {
     }
     // STRUT-AXLE (24 Nov, the Minimax 1100R): the lift struts' feet on the main axles - stated when the row is on (lift
     // struts, the mains' cross axle), cleared the same way when it is off
-    if (+P.wgStrutAxle && !Math.round(+P.wgBrace || 0) && +P.s1On && Math.round(+P.s1Leg) === 1 && +P.s1_linkAxle) spec.bracing.strutAxle = 1;
+    // (WS-129: the wing layer's one rule - the strut pillar's 'on the main gear', or the old row a build was saved with)
+    const SAX = typeof window !== 'undefined' && window.CAGE_STRUT_AXLE_OF;
+    if (SAX ? SAX(P) : (+P.wgStrutAxle && !Math.round(+P.wgBrace || 0) && +P.s1On && Math.round(+P.s1Leg) === 1 && +P.s1_linkAxle)) spec.bracing.strutAxle = 1;
     else {
       let had = false;
       try { const G = typeof window !== 'undefined' && window.GARAGE_SPEC && window.GARAGE_SPEC.get(); had = !!(G && G.bracing && G.bracing.strutAxle); } catch (e) {}

@@ -223,7 +223,19 @@ const tipShapeNote = key => P => {
 const cageStrutOpts = P => ({
   ...(Math.round(+P.wgStrutSec || 0) === 1 ? { section: 'tube' } : {}),
   ...(Math.round(+P.wgJury || 0) > 0 ? { jury: [null, 'wing', 'cabin'][Math.round(+P.wgJury)] } : {}),
+  ...(strutAxleOf(P) ? { strutAxle: 1 } : {}),   // WS-129: the drawn struts stand where the flown ones do
 });
+// STRUT-AXLE / WS-129: THE ONE RULE for "the lift struts' feet on the main axles" - the strut pillar's fifth stop (or the
+// old 'strut foot' row a build was saved with), on lift struts, with the mains' cross axle (the centre rod: the gear is
+// then a fixed truss with the wing). The join flies it, this layer's preview frame draws it, the page pre-builds the
+// gear for it (the drawn foot stands on the axle the gear layer draws)
+function strutAxleOf(P) {
+  if (!P || !+P.wingOn || Math.round(+P.wgBrace || 0) || +P.w2On) return false;
+  if (!(+P.s1On && Math.round(+P.s1Leg) === 1 && +P.s1_linkAxle)) return false;
+  const pick = Math.round(+P.wgStrutPil || 0);
+  return pick === 4 || (pick === 0 && !!+P.wgStrutAxle);   // (the old row: while the pillar is on auto; a picked pillar wins)
+}
+if (typeof window !== 'undefined') window.CAGE_STRUT_AXLE_OF = strutAxleOf;
 const tipShapeOf = P => (+P.wgTipBow > 0 || +P.wgTipDroop > 0 || +P.wgTipFull > 1)
   ? { tipShape: { bow: +P.wgTipBow > 0 ? +P.wgTipBow : null, droop: +P.wgTipDroop > 0 ? +P.wgTipDroop : null,
                   full: +P.wgTipFull > 1 ? +P.wgTipFull : null } } : {};
@@ -362,7 +374,10 @@ const WING_ITEMS = [
     // PILLAR-ANCHORS: the anchors on the pillars (the strut's foot, the float struts, the step, the handle)
     ['pilSnap', 'anchors', 0, 1, 1, ['as placed', 'on the pillars']],
     // P4 (the user, 3 Nov): the lift strut's pillar, picked - the frame follows (bracing.strutAt)
-    ['wgStrutPil', 'strut pillar', 0, 3, 1, ['auto (the frame\'s)', 'A post', 'B pillar', 'C pillar'],
+    // WS-129 (the user, 30 Nov, the Mini-Max: "this should be another pillar anchor option, not a separate option"):
+    // the fifth stop stands the strut's foot on the MAIN GEAR's axle, outboard of the wheel (STRUT-AXLE, strutAxleOf);
+    // offered with the mains' cross axle, else it reads as auto
+    ['wgStrutPil', 'strut pillar', 0, 4, 1, ['auto (the frame\'s)', 'A post', 'B pillar', 'C pillar', 'on the main gear (outboard of the wheel)'],
      { when: P => +P.wingOn && !Math.round(P.wgBrace) && Math.round(+P.pilSnap) === 1 }],
     // STRUT-OPTIONS (2026-11-10, the user: "we have by default these profile struts. I would like an option so that
     // these are simply tubes ... from the middle of the truss, you got another half one going back towards the
@@ -378,6 +393,8 @@ const WING_ITEMS = [
     // outboard of the wheel (a mid-wing Mini-MAX's extended axle - flyminimax.com, its brake kit: "use extended axles when
     // the landing gear has a strut on the outside of the gear"). Offered with the mains' cross axle (the centre rod): the
     // gear is then a fixed truss with the wing. Absent at 0: the fuselage ring, as every build before it
+    // (WS-129: the choice moved to the strut pillar's fifth stop; this row is HIDDEN in the parts table - carried for the
+    // builds saved with it, which keep their feet on the axles while the pillar is on auto)
     ['wgStrutAxle', 'strut foot', 0, 1, 1, ['on the fuselage', 'on the main axle (outboard of the wheel)'],
      { when: P => +P.wingOn && !Math.round(P.wgBrace) && +P.s1On && Math.round(+P.s1Leg) === 1 && +P.s1_linkAxle, absent: 0 }],
     // FUSELAGE-DRAG builds 10 and 12 (2026-11-22, the user: "size the junction rows to the aeroplane"; "we need something
@@ -1769,6 +1786,17 @@ const wingPost = ctx => {
   // needs the BUILT cabin, not the generator's default one (see below).
   const AF = GG && GG.cageAirframe ? GG.cageAirframe(mesh, FS) : null;
   const gspec = wingGSpec(P);
+  // WS-129: the struts on the main axles need the preview frame's gear to be the build's (plain wheels, its height):
+  // the frame then roots each strut on an axle node (61_gen_frame STRUT_AXLE), and the drawn foot stands on the axle the
+  // gear layer drew (axleMount below; the page builds the gear first for it)
+  if (strutAxleOf(P)) {
+    let G0 = null;
+    try { G0 = window.GARAGE_SPEC && window.GARAGE_SPEC.get && window.GARAGE_SPEC.get(); } catch (e) {}
+    const g0 = (G0 && G0.gear) || {};
+    gspec.gear = Object.assign({}, gspec.gear, {
+      type: g0.type === 'tricycle' ? 'tricycle' : 'taildragger',
+      ...(Number.isFinite(+g0.y) && g0.y != null ? { y: +g0.y } : {}) });
+  }
   // THE STRUT LANDS ON THE BUILT CABIN (G59.2, user: "the wing struts do
   // not land where they should... the reference for hook points should be
   // the internal structure"). The comment above is the bug: with only the
@@ -2923,9 +2951,15 @@ const wingPost = ctx => {
         // STRUT-AXLE (24 Nov): a strut rooted on a MAIN AXLE node (61_gen_frame, bracing.strutAxle) stands its lug pair
         // on the axle's outer end - outboard of the wheel, the extended axle - not on the fuselage's skin or a tube
         const onAxle = /^AXLE[LR]$/.test((N2[root] && N2[root].tag) || '');
+        // (WS-129: on the axle the gear layer DREW - its contact of this side, this build's: the page builds the gear
+        // first when the axle foot is on; the preview frame's own axle node only where no gear was drawn)
         const axleMount = () => {
-          const c = nodeCageBody(rp), out = c[0] >= 0 ? 1 : -1;
-          const wR = +(def.spec.gear && def.spec.gear.wheelR) || 0.16;
+          const c0 = nodeCageBody(rp), out = c0[0] >= 0 ? 1 : -1;
+          const GR = window.CAGE_GEAR;
+          const mains = GR && Array.isArray(GR.contacts) ? GR.contacts.filter(q => q && q.p && Math.sign(q.p[0]) === out && Math.abs(q.p[0]) > 0.05) : [];
+          const dr = mains.length ? mains.reduce((a, q) => Math.abs(q.p[0]) > Math.abs(a.p[0]) ? q : a) : null;
+          const c = dr ? dr.p : c0;
+          const wR = dr && dr.R > 0 ? dr.R : (+(def.spec.gear && def.spec.gear.wheelR) || 0.16);
           return { p: [c[0] + out * (0.45 * wR + 0.06), c[1], c[2]], n: [0, 1, 0], fore: [0, 0, 1], side: [out, 0, 0], r: 0.015, d: 0 };
         };
         const mount = onAxle ? axleMount() : solid ? null
