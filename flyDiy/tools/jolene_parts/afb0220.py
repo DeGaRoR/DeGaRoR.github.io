@@ -223,12 +223,13 @@ AREAS.append(area('west_wood', band_poly(90, 1640, lambda u: 58.0 + wob(u / 320,
 # ---- 5. THE CRASH PLAYGROUND, NE to SW (the west side) --------------------------------------------------------------
 # (a) THE BONEYARD (u ~190): the stripped F-104G (the scenery kit's photoscan) dragged off the strip nose-first into the
 #     scrub by whoever stripped it, its tyres heaped, the drums it was drained into
-OBJ += [prop('boneyard_jet', 'starfighter', 196, 31, 0.95),
-        prop('boneyard_tyre1', 'tyre', 177.5, 21.0, 0.0), prop('boneyard_tyre2', 'tyre', 177.5, 21.0, 0.6, dy=0.21),
+#     SCENERY-CLEANUP (the user 1 Dec: "You can also remove the F104"): the jet (boneyard_jet, starfighter at u 196 / v 31)
+#     is gone - the scanned asset looks bad; its tyres and drums stay, the boneyard's heap
+OBJ += [prop('boneyard_tyre1', 'tyre', 177.5, 21.0, 0.0), prop('boneyard_tyre2', 'tyre', 177.5, 21.0, 0.6, dy=0.21),
         prop('boneyard_tyre3', 'tyre', 177.6, 21.1, 1.4, dy=0.42),
         prop('boneyard_drum1', 'drum_steel', 208.0, 22.5, 0.2), prop('boneyard_drum2', 'drum_steel', 208.7, 23.2, 1.1)]
-# (b) THE PLOUGH (u ~375): the field's snow loader, its blade still down, left where it died among the heaved slabs
-OBJ += [prop('plough', 'loader_wreck', 374, 39, 1.35)]
+# (b) THE PLOUGH (u ~375): SCENERY-CLEANUP (the user 1 Dec: "the plough you can definitely remove"): the field's snow
+#     loader (plough, loader_wreck at u 374 / v 39) is gone - the scanned asset looks bad
 # (c) THE FUEL DUMP (u ~560): the bowser is a cabover flatbed by its drums (no bowser asset: the flatbed + the drums it
 #     carried), a rusted bin, pallets rotting under them
 OBJ += [prop('fuel_flatbed', 'auto_flatbed_cabover', 548, 31, 0.25)]
