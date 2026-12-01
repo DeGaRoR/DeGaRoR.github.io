@@ -552,6 +552,9 @@ function splitRings() {
 function alpRing(height, off) {
   const B = boot(), { THREE, ctx } = B;
   ctx.location = { search: off ? '?alprocks=0' : '?alprocks=1' };   // (MOUNTAIN-VEG 23 Nov: the lab's default is OFF unless ?alprocks=1 - the 'on' runs ask for it, as a player of the lab would)
+  // (L40U, A0 1 Dec: green-6 moved 29_obstacles' box footprint onto CORE_MATH (the deterministic trig), defined in 00_registry -
+  //  the harness loaded 29_obstacles alone and threw 'CORE_MATH is not defined'; the registry first, as the page loads them)
+  B.load(path.join('src', 'core', '00_registry.js'));
   B.load(path.join('src', 'viewer', 'trees.js')); B.load(path.join('src', 'core', '29_obstacles.js'));
   const t = new THREE.Texture(); t.image = { width: 4, height: 4 };
   const cols = [{ name: 'rocks', kind: 'rock', place: {} }];
