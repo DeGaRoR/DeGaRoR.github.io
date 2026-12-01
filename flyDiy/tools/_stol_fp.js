@@ -90,6 +90,7 @@ function preStol(spec, neutral) {
   const J = JSON.parse(JSON.stringify(spec));
   for (const w of J.wings || []) if (w && w.stol === null) delete w.stol;
   for (const w of J.wings || []) if (w && w.tipShape === null) delete w.tipShape;   // (HULL-B26: stated null at the kind's own, as stol)
+  if (J.tail) for (const k of ['ctl', 'stabUp', 'stabDn']) if (J.tail[k] === null) delete J.tail[k];   // (STABILATOR: the join states them null when off, as stol)
   if (J.cage && Object.keys(STOL_ROW_DEFAULTS).every(r => J.cage[r] === STOL_ROW_DEFAULTS[r])) for (const r in STOL_ROW_DEFAULTS) delete J.cage[r];
   if (J.cage) for (const r in HULL_ROW_OFF) if (J.cage[r] === HULL_ROW_OFF[r]) delete J.cage[r];
   // the core's neutral rows (GEN_CAGE_ROW_NEUTRAL: the engine dials, s1Stiff, GEN_BRAKES' brkHold the load door writes at 0)
