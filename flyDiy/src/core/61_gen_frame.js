@@ -4683,7 +4683,11 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     // AP and the page read off noseFrame -> tailMid, and the AP chased it (the sensed yaw rate 16 deg/s against the
     // cabin's 4). `attAft`, the box's last ring (at boxRear), turns the body frame instead (30_solver genAttFrame: the
     // frame's rest direction kept, so every reading at rest is tailMid's). The key only on a rod boom
-    ...(S.fuse && S.fuse.boom === 'rod' ? (() => { const iB = ST.findIndex(q => Math.abs(q.x - boxRear) < 1e-6);
+    // WS-134 (L40S's GATE TOW, the Archaeopteryx's circuit: the weak link at 22 m where it broke at 95): NOT ON A HUNG POD
+    // (fuse.hang - the Archaeopteryx, the Lazair). There the airframe is the wing and its rod; the "box" is the pod swung
+    // under the mast, and the tow line on its CG release turned it: the hands read the pod's pitch, held full nose-down
+    // on the elevator and the glider went to 75 deg. A hung pod keeps noseFrame -> tailMid, every bit as before WS-068
+    ...(S.fuse && S.fuse.boom === 'rod' && !S.fuse.hang ? (() => { const iB = ST.findIndex(q => Math.abs(q.x - boxRear) < 1e-6);
       return iB > 0 ? { attAft: [F[iB].BL, F[iB].BR, F[iB].TL, F[iB].TR] } : {}; })() : {}),
     fusDrag: [F[iCabR].BL, F[iCabR].BR, F[iCabR].TL, F[iCabR].TR],
     fusDragAft: [F[F.length-2].BL, F[F.length-2].BR, F[F.length-2].TL, F[F.length-2].TR],
