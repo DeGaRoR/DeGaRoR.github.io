@@ -515,7 +515,16 @@ function cageResolve(S) {
   function pilPaxADh() { return TAP ? dimF(cabD, 'pax') : BMATCH ? dimF(aftDB, 'pax') : dimF(aftDA, 'boom'); }
   const tailDF = dimF(tailD, 'tail');
   if (!MIR && !ROD) {
-  add(fullRing('tailCap', zCap, tailDF), { mat: CAGE_MAT.plain });
+  // DC3-USER (1 Dec): the cone's END loop (the cap) on its own section when tailEndOn - the front's ceil / floor carried
+  // in proportion between its keel and roof; off, the front's (tailDF) as before
+  const tailEndDF = (() => {
+    const E = S.tail.end;
+    if (!E) return tailDF;
+    const k0 = S.tail.keelY, h0 = (S.tail.roofY - S.tail.keelY) || 1, h1 = E.roofY - E.keelY;
+    const at = y => E.keelY + (y - k0) / h0 * h1;
+    return dimF({ Ww: E.halfW, Wr: E.halfW, roofY: E.roofY, ceilY: at(S.tail.ceilY), floorY: at(S.tail.floorY), keelY: E.keelY }, 'tail');
+  })();
+  add(fullRing('tailCap', zCap, tailEndDF), { mat: CAGE_MAT.plain });
   // the tail pillar band is tailMid -> tailPost: with the unified pillar
   // width set, tailMid sits pillarW forward of the post (template midT
   // placement otherwise — fit identity path)
@@ -10176,7 +10185,7 @@ function cageSpec(P) {
     for (const [row, pre] of CAGE_WIN_ROWS) {
       if (!(Math.round(+P[pre + 'N'] || 0) > 0)) continue;
       const Pw = cageWinRow(P, pre);
-      const n = Math.max(0, Math.min(4, Math.round(+Pw[pre + 'N'] || 0)));
+      const n = Math.max(0, Math.min(24, Math.round(+Pw[pre + 'N'] || 0)));   // (DC3-USER 1 Dec: the rows' 24, not 4)
       const r = Math.max(0, +Pw[pre + 'R'] || 0);
       const rr = [1, 2, 3, 4].map(k => {
         const v = Pw[pre + 'R' + k];
@@ -10420,6 +10429,10 @@ function cageSpec(P) {
 
   S.tail.len = P.tailLen;
   S.tail.halfW = P.tailHalfW;
+  // DC3-USER (1 Dec): the cone's end loop on its own rows (tailEndOn); null = the end follows the front (every build before)
+  S.tail.end = +P.tailEndOn ? { halfW: +(P.tailEndHalfW != null ? P.tailEndHalfW : P.tailHalfW),
+                                roofY: +(P.tailEndRoofY != null ? P.tailEndRoofY : P.tailRoofY),
+                                keelY: +(P.tailEndKeelY != null ? P.tailEndKeelY : P.tailKeelY) } : null;
   S.tail.roofY = P.tailRoofY;
   S.tail.keelY = P.tailKeelY;
   S.tail.ceilY = ap(fr(T.tail.ceilY, T.tail.keelY, T.tail.roofY),
