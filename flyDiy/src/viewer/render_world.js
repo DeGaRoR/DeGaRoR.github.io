@@ -3638,22 +3638,35 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       const buoyDull = c => { const g = 0.3 * c.r + 0.5 * c.g + 0.2 * c.b; c.r += (g - c.r) * 0.5; c.g += (g - c.g) * 0.5; c.b += (g - c.b) * 0.5; return c; };
       const mat = hex => matOf[hex] || (matOf[hex] = new THREE.MeshStandardMaterial({ userData: { progOwner: 'water / buoys / body' }, color: buoyDull(C(hex)), map: buoyMap, emissive: C(hex), emissiveIntensity: 0, roughness: 0.78 }));  // pre-ok: 0 here; seaUpdate drives it x P
       const matP = hex => { const m = mat(hex); if (!buoyMats.includes(m)) buoyMats.push(m); return m; };
-      const put = (x, z, hex, r) => { const m = new THREE.Mesh(geoB, matP(hex)); if (r) m.scale.setScalar(r); m.position.set(x, 0, z); m.castShadow = false; scene.add(m); buoys.push(m); };
+      // FRAMECOST 3 (PERF-LEAD 1 Dec, the census's untagged 'Mesh' draws: 210 buoys, ONE MESH AND ONE DRAW EACH, every one moved
+      // a frame to ride the wave): ONE InstancedMesh A LANE AND A COLOUR (named 'buoys:<lane>:<hex>' - the census reads it), so
+      // a lane's buoys are one draw (three at most a lane), culled by the lane's own sphere (a lane off screen draws nothing).
+      // The same sphere, materials, scale and places; the wave ride writes an instance's matrix only when its height moved.
+      // buoys: [{ im, i, x, z, s, y }]
+      const put = (lane, x, z, hex, r) => { (lane[hex] = lane[hex] || []).push([x, z, r || 1]); };
+      const stand = (a, lane) => { for (const hex of Object.keys(lane)) { const L = lane[hex], im = new THREE.InstancedMesh(geoB, matP(+hex), L.length);
+        im.name = 'buoys:' + (a.id || a.name || 'lane') + ':' + (+hex).toString(16); im.castShadow = false;
+        L.forEach(([x, z, sc], i) => { BM.makeScale(sc, sc, sc).setPosition(x, 0.15, z); im.setMatrixAt(i, BM); buoys.push({ im, i, x, z, s: sc, y: 0.15 }); });
+        im.instanceMatrix.needsUpdate = true; im.computeBoundingSphere(); if (im.boundingSphere) im.boundingSphere.radius += 4;   // (+4 m: the wave's ride)
+        scene.add(im); } };
+      const BM = new THREE.Matrix4();
       for (const a of (world.aerodromes || [])) {
         if (a.kind !== 'water') continue;
+        const lane = {};
         const ca = Math.cos(a.hdg), sa = Math.sin(a.hdg);        // along the lane: (ca, sa) in x,z
         const along = (s, w) => [a.x + s * ca - w * sa, a.z + s * sa + w * ca];
         const half = a.len / 2, hw = a.wid / 2;
-        for (let s = -half; s <= half + 1e-6; s += 100) for (const w of [-hw, hw]) { const [x, z] = along(s, w); put(x, z, 0xff6a00); }
-        for (const s of [-half, half]) for (const w of [-hw * 0.5, 0, hw * 0.5]) { const [x, z] = along(s, w); put(x, z, 0xf4f2ea, 1.6); }
-        if (a.tdz) for (const w of [-hw, -hw * 0.5, hw * 0.5, hw]) { const dx = a.tdz[0] - a.x, dz = a.tdz[1] - a.z; const st = dx * ca + dz * sa; const [tx, tz] = along(st, w); put(tx, tz, 0x35c46a, 1.6); }
+        for (let s = -half; s <= half + 1e-6; s += 100) for (const w of [-hw, hw]) { const [x, z] = along(s, w); put(lane, x, z, 0xff6a00); }
+        for (const s of [-half, half]) for (const w of [-hw * 0.5, 0, hw * 0.5]) { const [x, z] = along(s, w); put(lane, x, z, 0xf4f2ea, 1.6); }
+        if (a.tdz) for (const w of [-hw, -hw * 0.5, hw * 0.5, hw]) { const dx = a.tdz[0] - a.x, dz = a.tdz[1] - a.z; const st = dx * ca + dz * sa; const [tx, tz] = along(st, w); put(lane, tx, tz, 0x35c46a, 1.6); }
+        stand(a, lane);
       }
     }
     // THE CLOCK IS THE SOLVER'S (G460, ruling ap honoured): app.js hands sim.t
     // to WATER.setTime every step; the free-running 1/60 accumulator that drew
     // the hull a frame away from the wave that pushed it is gone. Without the
     // shader (the stub) the old accumulator stands in.
-    let seaT = 0;
+    let seaT = 0; const buoyM = new THREE.Matrix4();
     const seaTime = () => WSH ? WSH.time() : seaT;
     function seaUpdate(cx, cz, dt) {
       const S = world.sea;
@@ -3669,7 +3682,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         for (const m of buoyMats) m.emissiveIntensity = kB * litB;   // pre-ok: kB carries P
       }
       // the buoys ride the wave (and mark the level on a calm day)
-      for (const b of buoys) { if (Math.abs(b.position.x - cx) > 900 || Math.abs(b.position.z - cz) > 900) continue; b.position.y = (S && S.A > 0 ? world.waterH(b.position.x, b.position.z, t) : 0) + 0.15; }
+      for (const b of buoys) { if (Math.abs(b.x - cx) > 900 || Math.abs(b.z - cz) > 900) continue;
+        const y = (S && S.A > 0 ? world.waterH(b.x, b.z, t) : 0) + 0.15; if (y === b.y) continue;   // (a calm sea: written once)
+        b.y = y; buoyM.makeScale(b.s, b.s, b.s).setPosition(b.x, y, b.z); b.im.setMatrixAt(b.i, buoyM); b.im.instanceMatrix.needsUpdate = true; }
       // THE NEAR SEA IS AT THE TRUE LEVEL, WAVES OR NOT (G396.2; the user:
       // "it's important that we get the water line right"). With the shader
       // the far plane is at the level too, so the patch is shown only when it
