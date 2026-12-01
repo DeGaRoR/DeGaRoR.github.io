@@ -250,15 +250,23 @@ const PAGE_RIG = `window.LT = (() => {
   try { await ev("Promise.race([(window.BOOT && BOOT.whenReady) ? BOOT.whenReady().then(() => 'ready') : new Promise(r => setTimeout(() => r('no BOOT'), 18500)), new Promise(r => setTimeout(() => r('timeout'), 150000))])"); } catch (e) { await sleep(18500); }
   let flying = false;
   if (flag('ghost')) {
-    // THE ROLL-OUT, ONE PRESS AT A TIME (GARAGE-VIEW 1 Dec, page_rig fly(): the world round the stand streams in under the
-    // roll-out's cover - BOOT.state back to 'loading' for 70 s+ - and every Go under it returns at app.js's BOOT-LOOP-GUARD;
-    // WS-149's first two box runs drew no frame at all). Press, wait for the cover to go and the garage to be left (6 min).
-    const up = "!!(window.FLIGHT_PROBE && window.BOOT && BOOT.state === 'gone' && !document.body.classList.contains('garage'))";
-    for (let a = 0; a < 3 && !flying; a++) {
-      await ev("(()=>{const b=document.getElementById('bGo'); if (b && b.offsetParent) b.click(); return 1;})()");
-      for (let i = 0; i < 180 && !flying; i++) { await sleep(2000); flying = await ev(up); if (i % 15 === 0) log('roll-out ' + a + ': ' + await ev("JSON.stringify({ st: window.BOOT && BOOT.state, cur: window.BOOT && BOOT.current, garage: document.body.classList.contains('garage') })")); }
+    // THE ROLL-OUT AS page_rig.fly() DOES IT (PAGE-RIG-FLY, master 47d370524 - its COVER, SIMT and flyStep, not a copy): the
+    // cover is waited for, never pressed through (the world round the stand streams in under the roll-out's cover and every
+    // Go under it returns at app.js's BOOT-LOOP-GUARD); flying = the sim's clock rising. WS-149's first box runs drew no frame.
+    const PR = require('./page_rig.js');
+    let presses = 0, coverT = 0;
+    for (;;) {
+      const c = JSON.parse(await ev('JSON.stringify(' + PR.COVER + ')'));
+      let fl = false;
+      if (!c.up) { const ta = await ev(PR.SIMT); await sleep(1500); const tb = await ev(PR.SIMT); fl = ta >= 0 && tb > ta; }
+      const step = PR.flyStep(c, fl, presses, 4);
+      if (step === 'done') { flying = true; break; }
+      if (step === 'stop') break;
+      if (step === 'wait') { if (coverT >= 360000) { log('the cover stayed up: ' + JSON.stringify(c)); break; } if (coverT % 30000 === 0) log('the cover is up (' + coverT / 1000 + ' s): ' + JSON.stringify(c)); await sleep(2000); coverT += 2000; continue; }
+      await ev("(() => { const b = document.getElementById('bGo'); if (b) b.click(); return !!b; })()"); presses++; log('Go pressed (' + presses + ')'); await sleep(3000);
     }
-    log('world up: ' + flying);
+    log('flying: ' + flying);
+    if (!flying) throw new Error('not flying (page_rig COVER / SIMT): no measure');
   } else
   for (let a = 0; a < 8 && !flying; a++) { await ev("(()=>{const b=document.getElementById('bGo'); if (b) b.click();})()"); await sleep(6000); flying = await ev("/TAXI|TAKEOFF|ROLL|DOWNWIND|FINAL|DEPART/.test(document.body.innerText) && !!window.FLIGHT_PROBE"); }
   for (let i = 0; i < 150; i++) { const bs = await ev("window.BOOT ? BOOT.state : 'none'"); if (bs === 'gone' || bs === 'none') break; await sleep(1000); }
@@ -336,7 +344,7 @@ const PAGE_RIG = `window.LT = (() => {
     let nR = await drawn(); log('renders in 3 s: ' + nR + ' ' + await ev("JSON.stringify({ st: window.BOOT && BOOT.state, garage: document.body.classList.contains('garage'), hidden: document.hidden, vis: document.visibilityState, pause: (document.getElementById('bPause') || {}).textContent })"));
     if (!nR) { await ev("(()=>{const b=document.getElementById('bPause'); if (b) b.click(); return 1;})()"); nR = await drawn(); log('after the pause button: renders in 3 s: ' + nR); }
     R.ghostRenders = nR;
-    if (!nR) { log('ghost: NO FRAMES DRAWN - stopped'); CASES.length = 0; }
+    if (!nR) { try { R.ghostWhy = await J(require('./page_rig.js').WHY); } catch (e) { R.ghostWhy = 'WHY failed: ' + e.message; } log('ghost: NO FRAMES DRAWN - stopped; page_rig WHY: ' + JSON.stringify(R.ghostWhy).slice(0, 600)); CASES.length = 0; }
     for (const cs of CASES) {
       let p;
       if (cs === 'dusk') {
