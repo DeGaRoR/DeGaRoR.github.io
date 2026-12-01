@@ -242,8 +242,11 @@ const PREM_STORE = {
   // (SCENERY-SHIP-23, the user's Jolene AFB (23) save 30 Nov: + its six strips as the fleet's cook stands them - w10 Cove Sea's lane
   //  and w12 The Ridge's 15 m have no room: 0; the AFB (24) export's w15 as cooked)
   // (SCENERY-SHIP-30, 1 Dec: the user's AFB (30) made nv_strip 6 m and w6 14 m wide - the cook stands nv_strip 3, w6 3)
-  spots: { w2: 12, HOME: 12, w3: 12, SEA: 12, mk_sea: 12, nv_strip: 3, mn_strip: 0, tw_ski: 0, w5: 7, w6: 3, w7: 12, w8: 12, w4: 0, w1: 3, cb_sea: 12, mt_strip: 0,
-           w9: 12, w10: 0, w11: 9, w12: 0, w13: 9, w14: 12, w15: 9, w16: 1, w17: 0, w18: 12, w19: 0 },
+  // MASTER-GREEN (22 Nov): the pack ahead of this table again since L40f - w4 12
+  // (AFB-0220-B2's cook), tw_ski 2 (SKYLINE-RESORT's parking area), xw_rough 0 (AFB-0220's 02R/20L, a lane: no row)
+  //  (train L40U: w4 12 and xw_rough 0 as the pack cooks them, the rest as SCENERY-SHIP-23/30)
+  spots: { w2: 12, HOME: 12, w3: 12, SEA: 12, mk_sea: 12, nv_strip: 3, mn_strip: 0, tw_ski: 0, w5: 7, w6: 3, w7: 12, w8: 12, w4: 12, w1: 3, cb_sea: 12, mt_strip: 0,
+           w9: 12, w10: 0, w11: 9, w12: 0, w13: 9, w14: 12, w15: 9, w16: 1, w17: 0, w18: 12, w19: 0, xw_rough: 0 },
   kinds: ['floor', 'inside', 'outside', 'long', 'away'],
 };
 // THE OUTSIDE WEAR (GQ7): visible chalking and streaks after ~10 flown hours
