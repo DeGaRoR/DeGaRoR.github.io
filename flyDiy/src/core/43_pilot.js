@@ -928,7 +928,7 @@ function makePilot(sim, def, world, opts) {
   // back to the air's numbers. (SV.IthMax / SV.IthMaxT / SV.IthGain)
   // G381: the flare's own inner-loop gains (P up, rate damping down) — the
   // cruise loop moved 1 deg in 3 s at idle, which is no flare at all (SV.pitchK / SV.pitchDK)
-  let lineHold = false, lineOkT = 0;   // G2829: the ROLL's line-up hold (a high-thrust taildragger)
+  let lineHold = false, lineOkT = 0, lineThr = null;   // G2829: the ROLL's line-up hold (a high-thrust taildragger)
   let thRest = null, thrRoll = 0, taxiXT = 0, taxiSRem = 0, tailUpNow = false;
   // G630: AN ANGLE'S RATE IS THE RATE OF A WRAPPED DIFFERENCE. The heading
   // errors live in (-pi, pi]; differenced raw, an error that crosses +-pi
@@ -4495,18 +4495,27 @@ function makePilot(sim, def, world, opts) {
           // (armed from a near-stop only, under lineArmV: the Student Chinook's lagged rudder let the nose swing 34 deg at
           // 10 m/s, the hold re-armed there and cut the power - and with it the wash the rudder needed: it broke out.
           // The high-thrust ones above lineupTW keep G2829's arming anywhere under VTailUp)
+          // (and only a tail wheel that STEERS - the Scott steerable or a lockable: the motor gliders' monowheel on its skid,
+          // a fixed wheel, cannot make a taxi-speed turn - the Archaeopteryx and the LS4 stood and rejected (GATE ARCHETYPES))
           const hiTW = STATIC_TW > (A.lineupTW ?? 0.30);
+          const twSteers = def.refs && def.refs.tw >= 0 && (def.params.twSteer || 0) > 0 && (def.params.twMode || 1) <= 2;
           if (!trike && !sim.hydro && V < (A.VTailUp ?? 0)) {
-            if (!lineHold && Math.abs(e) > 0.26 && (hiTW || Vg < (A.lineArmV ?? 3))) { lineHold = true; lineOkT = 0; }
+            if (!lineHold && Math.abs(e) > 0.26 && (hiTW || (twSteers && Vg < (A.lineArmV ?? 3)))) { lineHold = true; lineOkT = 0; lineThr = null; }
             if (lineHold) {
               lineOkT = Math.abs(e) < 0.09 ? lineOkT + dt : 0;
               if (lineOkT > 1) lineHold = false;
             }
           } else lineHold = false;
-          if (lineHold) { capT = Math.min(capT, Math.max(0.2, (A.lineTaxiTW ?? 0.15) / STATIC_TW)); phaseT = 0; }
-          // (...and for those, at TAXI SPEED: lineTaxiTW over a low T/W is no taxi power - the Chinook held 0.59 and ran to
-          // 7 m/s still turning, where the Student's lag looped it. Over lineHoldV the hold closes to near idle)
-          if (lineHold && !hiTW && Vg > (A.lineHoldV ?? 3)) capT = Math.min(capT, 0.1);
+          // (...and for those, AT TAXI SPEED: lineTaxiTW over a low T/W is no taxi power - the Chinook held 0.59 and ran to
+          // 7 m/s still turning, where the Student's lag looped it; and a fixed setting does not move a ski in powder (GATE
+          // SKIS' Carbon Cub stood 25 s). The throttle governs the ground speed to lineHoldV, from the old setting up)
+          if (lineHold && hiTW) capT = Math.min(capT, Math.max(0.2, (A.lineTaxiTW ?? 0.15) / STATIC_TW));
+          else if (lineHold) {
+            if (lineThr === null) lineThr = Math.min(GP.cap, Math.max(0.2, (A.lineTaxiTW ?? 0.15) / Math.max(0.05, STATIC_TW)));
+            lineThr = clamp(lineThr + (A.lineHoldK ?? 0.3) * ((A.lineHoldV ?? 2.5) - Vg) * dt, 0.1, GP.cap);
+            capT = Math.min(capT, lineThr);
+          }
+          if (lineHold) phaseT = 0;
           thrRoll = capR < 1
             ? Math.min(capT, Math.max(thrRoll, capR) + (1 - capR) / (A.thrRampS ?? 2) * dt)
             : capT;
