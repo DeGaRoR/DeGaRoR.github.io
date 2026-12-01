@@ -101,7 +101,7 @@ const HOUSE_TARR = (() => {
 
   // THE EDITS, pure text (GATE TARR runs them on r186's own ShaderLib): `sh` after the house generator's hook
   const PLAIN_U = ['uDirtTop', 'uDirtY0', 'uDirtH', 'uDirtK', 'uSat', 'uCon', 'uAOd', 'uNoiseK', 'uNoiseS', 'uDirtCol', 'uDirtOwn', 'uPaintCol',
-                   'uPaintMode', 'uDirtGain', 'uAgeDesat', 'uAgeDark', 'uWander', 'uUvK', 'uCloudK', 'uCloudMode'];
+                   'uPaintMode', 'uDirtGain', 'uAgeDesat', 'uAgeDark', 'uWander', 'uUvK', 'uCloudK', 'uCloudMode', 'uSnowK'];
   const GLASS_U = ['uGlassWave', 'uGlassRough', 'uGlassFres', 'uLitK', 'uGlassEnvK'];
   const SAG_DECL = 'uniform float uSag, uSagL, uSagY0, uSagY1;';
   const SAG_ZERO = 'const float uSag = 0.0, uSagL = 1.0, uSagY0 = 0.0, uSagY1 = 1.0;';
@@ -132,6 +132,7 @@ void tLoad() {
   uPaintMode = d.w; uPaintCol = e.rgb; uDirtGain = e.a; uDirtOwn = g.rgb; uAgeDesat = g.a;
   uAgeDark = h.x; uDirtTop = h.y; uDirtH = h.z; uDirtK = h.w; uSat = k.x; uCon = k.y; uAOd = k.z; uNoiseK = k.w;
   uNoiseS = l.x; uCloudK = l.y; uCloudMode = l.z; uDirtCol = vec3(0.0); uDirtY0 = 0.0; uWander = l.w; uUvK = 1.0;
+  uSnowK = 0.0;   // WS-140: a snowy building never rides the arrays (classifyMat): the town's snow is none
   // wanderUV's own offset (the scale is in the transform already)
   tUvT.y += uWander * (hNoise(vec3(vHouseP.x * 0.45, vHouseP.z * 0.45, vHouseP.y * 0.2 + 1.7)) * 2.0 - 1.0)
           + uWander * 0.35 * (hNoise(vec3(vHouseP.x * 2.1, vHouseP.z * 2.1, 3.3)) * 2.0 - 1.0);
@@ -225,6 +226,9 @@ mat3 tFrame(vec3 eye_pos, vec3 surf_norm, vec2 uv) {
         return { kind: 'glass', side, dith, key: 'glass:' + side + ':' + dith };
       }
       if (!ud.houseShaded || !ud.houseU || !ud.paint || !ud.dirt) return null;
+      // WS-140: a building with snow on top keeps its own draw (the slot table has no room for uSnowK; the town's
+      // program reads it as 0) - a handful of houses on the snow, never a town
+      if (ud.houseU.uSnowK && ud.houseU.uSnowK.value > 0) return null;
       if (hook !== (ud.clouded ? ud.hookCloud : ud.hookHouse)) return null;
       const ts = [m.map, m.normalMap, m.roughnessMap].filter(Boolean);
       for (const t of ts) if (t.channel || (!flatOf(t) && (!ready(imgOf(t)) || t.isDataTexture || t.isCompressedTexture))) return null;
