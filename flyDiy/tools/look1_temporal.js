@@ -176,7 +176,11 @@ const PAGE_RIG = `window.LT = (() => {
     for (let i = 1; i <= o.n; i++) poses.push(Object.assign({}, P0, { yaw: P0.yaw + i * dYaw }));
     const PN = poses[poses.length - 1]; for (let i = 0; i < o.hold; i++) poses.push(Object.assign({}, PN));
     const iM = o.warm + o.n - 1, iS = poses.length - 1; let M = null, Sx = null, W = 0, H = 0;
-    const r = await walk(poses, (i, px, w, h) => { W = w; H = h; if (i === iM) M = px.slice(); else if (i === iS) Sx = px.slice(); });
+    // the read-back only on the two frames kept (a 5K read every frame stalled the walk past its 110 s: the first box run).
+    // walk's step sees i = (this render's count) - 2
+    let cnt = 0;
+    const r = await walk(poses, (i, px, w, h) => { W = w; H = h; if (i === iM) M = px.slice(); else if (i === iS) Sx = px.slice(); },
+      { noRead: true, before() { cnt++; this.noRead = !(cnt - 2 === iM || cnt - 2 === iS); } });
     if (!M || !Sx) return Object.assign(r, { err: 'no frames' });
     const Lm = luma(M, W, H, new Float32Array(W * H)), Ls = luma(Sx, W, H, new Float32Array(W * H));
     // THE MASKS off the still frame S: the sky's reference = the median luma of the picture's top tenth (readPixels rows run
@@ -340,6 +344,7 @@ const PAGE_RIG = `window.LT = (() => {
         for (const [sp, dd] of [['fast', fast], ['slow', 1]]) {
           const pose = { x: p.x, y: p.y, z: p.z, yaw: p.yaw - (12 * dd * DEG) / 2, pitch: p.pitch };
           const g = await J(`LT.ghost(${JSON.stringify(pose)}, ${dd * DEG})`);
+          if (!g.jpgM) { log(`ghost ${cs} ${vn} ${sp}: NO FRAMES ${JSON.stringify(g).slice(0, 300)}`); C.rows[vn + '_' + sp] = g; continue; }
           if (sp === 'fast' && (vn === 'asis' || vn === 'fix')) { wr(`ghost_${cs}_${vn}_moving.jpg`, g.jpgM); wr(`ghost_${cs}_${vn}_still.jpg`, g.jpgS); wr(`ghost_${cs}_${vn}_diff.png`, g.heat); }
           delete g.jpgM; delete g.jpgS; delete g.heat; C.rows[vn + '_' + sp] = g;
           log(`ghost ${cs} ${vn} ${sp} (${dd} deg/frame): ${g.ghostPx} px (near ${g.nearOver} % over vs control ${g.controlOver} %, silhouette ${g.silPx} px, miss ${(+g.yawMiss).toExponential(1)})`);
