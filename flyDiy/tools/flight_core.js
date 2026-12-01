@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 4ef0b813656dfe4c
+// body-sha256: 768679d236b05650
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -28052,7 +28052,23 @@ function pathLook(path, i, Vg) {
   const dLook = Vg * Vg / (2 * 0.5) + 6;
   let kapMax = 0, k = i;
   while (k < P.length && P[k].s - s0 <= dLook) { kapMax = Math.max(kapMax, Math.abs(P[k].kap)); k++; }
-  return { hdgL: P[j].hdg, kapL: P[j].kap, kapMax };
+  return { hdgL: P[j].hdg, kapL: P[j].kap, kapMax, jL: j };
+}
+
+// WS-135: the path's curvature averaged over a window of +-h metres centred on sample j (pathLook's look point) - a
+// bend's start and end ramp across 2h, centred where kapL steps, so a feed-forward read off it eases in and out with
+// no step and no lag (a rod boom's taxi, 43_pilot)
+function pathKapMean(path, j, h) {
+  const P = path.pts;
+  if (!P.length) return 0;
+  j = Math.min(Math.max(0, j), P.length - 1);
+  const s0 = P[j].s;
+  let a = j, b = j;
+  while (a > 0 && s0 - P[a - 1].s <= h) a--;
+  while (b < P.length - 1 && P[b + 1].s - s0 <= h) b++;
+  let sum = 0;
+  for (let k = a; k <= b; k++) sum += P[k].kap;
+  return sum / (b - a + 1);
 }
 
 // the taxi speed this stretch allows: the cap, the bend ahead (1 m/s^2 of
@@ -28077,7 +28093,7 @@ function groundRmin(def, drMax) {
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { patternPath, pathLocate, pathLook, pathSpeed, groundRmin,
+  module.exports = { patternPath, pathLocate, pathLook, pathKapMean, pathSpeed, groundRmin,
                      GP_DS };
 }
 // ============================================================
@@ -29662,6 +29678,8 @@ function makePilot(sim, def, world, opts) {
   // and the nose not up, the pull goes on to the stick's full travel (ROLL, below); rotStuckT the time it has been so
   let rotPull = false, rotStuckT = 0;
   let humpBack = true, humpThPk = null, humpEase = 0;   // G3444: the back stick through the hump (ROLL, on the water), the nose's peak, the ease to neutral
+  // WS-135: a tailwheel rod boom on a box (61_gen_frame's attAft rule: not a hung pod) eases its taxi curvature feed-forward (TAXI)
+  const rodBoom = !trike && !!(def.spec && def.spec.fuselage && def.spec.fuselage.boom === 'rod' && !def.spec.fuselage.hang);
   const SV = makeServos(sim, def, { pilot: 'pilot', now: () => ap.t, trike, rotateTD, TW, features: {
     trimCalm: true, groundP1D: true, xwBank: true, water: true, porpoise: true,
     // G396.2 / G970: on the step the stick comes all the way back, through LIFTOFF
@@ -33297,7 +33315,18 @@ function makePilot(sim, def, world, opts) {
           const hF = SV.taxiHeading(hT);
           ap.targetDir = [CORE_MATH.cos(hF), 0, CORE_MATH.sin(hF)];
           { const pe = ap.path.pts[ap.path.pts.length - 1]; if (pe) { pubN = 'HOLD'; pubX = pe.x; pubZ = pe.z; } }
-          const drFF = -Math.atan(TW.Lwb * K.kapL) / Math.max(0.05, TW.steer);
+          // WS-135 (L40S's GATE TAKEOFF, ul1 from the stand in 2 m/s across: the stab rolled 2.504 deg against the mains,
+          // bound 2.5): A ROD BOOM'S PEDALS EASE OUT OF A BEND. kapL is ONE sample's curvature a look-ahead away, so the
+          // feed-forward STEPS as the look point leaves a bend (as hdgL did before G630's filter): at 20.2 s the pedals went
+          // 0.84 -> 0.36 at 1.8/s with the heading error flat at -0.087, the tail's side push twisted the tube and the stab
+          // rolled 2.50 (held on 0.85 it sits at 0.7). On a tailwheel rod boom (61_gen_frame's attAft rule: not a hung pod;
+          // a nosewheel and every other airframe the bytes they were) the curvature is the mean over +-taxiKapWin m round the look point
+          // (39_ground_path pathKapMean): the step becomes a ramp CENTRED on it - no lag. Measured on ul1 (-z / calm / +z,
+          // max stab roll; the taxi line 2.18 / 2.20 / 2.22 m and 0 pivots throughout): master 2.50 / 2.43 / 2.45 deg;
+          // +-1.5 m 2.42 / 2.32 / 2.35; +-2.5 m 2.27 / 2.00 / 1.95; +-4 m 2.11 / 1.79 / 1.55. A cap on the pedals' rate
+          // instead (or on the feed-forward's, or a longer taxiRudTau) LAGS the heading loop: the S-turn off the stand
+          // overshot to 0.72 rad and the ultralight pivoted on the spot once or twice (the taxi 40 -> 43-48 s)
+          const drFF = -Math.atan(TW.Lwb * (rodBoom ? pathKapMean(ap.path, K.jL, A.taxiKapWin ?? 4) : K.kapL)) / Math.max(0.05, TW.steer);
           const drMaxG = 0.85 - 0.40 * clamp((Vg - 6) / 4, 0, 1);
           // a long straight (a backtrack) is taxied faster; the bend ahead
           // and the stop still govern through pathSpeed
