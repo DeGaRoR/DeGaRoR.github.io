@@ -8,6 +8,11 @@
 //           wheel only and the collar stayed - G446.2 - and there was no row for the whole yoke); the row unset is the
 //           yoke where it always was; and the guard: a centre stick's `stick up` moves its floor fitting (the pivot)
 //           with the grip. Node: the game's own load chain (tools/_load_build.js) on the metal Cessna and the Cub.
+//   WS-129  (the user, the Mini-Max: "I don't succeed getting the minimax to show its struts to the wheels. And this should
+//           be another pillar anchor option, not a separate option") the strut pillar's 'on the main gear': the Mini-Max
+//           (its test copy) draws its four lift struts and each foot stands on its side's DRAWN main axle, outboard of the
+//           wheel; the old 'strut foot' row (now hidden) draws the same; without either nothing moves. On the master the
+//           wing layer's preview frame never had the axle foot: no strut was drawn.
 //   WS-147  (the user: "when editing the controls, the interior view disables automatically, very annoying. These
 //           views should not enable or disable auto, always manual and stay there") A VIEW CHANGES ONLY BY ITS OWN
 //           CONTROL: in the real garage (tools/plane_shot.js's page, SwiftShader - no GPU), with every view toggle ON
@@ -67,6 +72,64 @@ return JSON.stringify(out);
     ok(Math.abs((s1.stick[1] - s0.stick[1]) - 0.05) <= 0.002,
       'WS-148 guard: a centre stick\'s `stick up` moves its floor fitting with the grip (the whole stick)',
       'pivot ' + f3(s1.stick[1] - s0.stick[1]) + ' m for 0.05');
+  delete process.env.FLYDIY_JOIN_PROBE;
+}
+
+// ---- WS-129: the lift struts' feet on the main gear (node) ------------------------------------------------------------
+if (!ONLY || ONLY === 'node') {
+  console.log('WS-129 the Mini-Max\'s struts to the wheels');
+  const LB = require(path.join(T, '_load_build.js'));
+  const PROBE = String.raw`
+var W = window.CAGE_WING || {}, GR = window.CAGE_GEAR || {}, d = W.def || {};
+var axles = (GR.contacts || []).filter(function (q) { return q && q.p && Math.abs(q.p[0]) > 0.05; }).map(function (q) { return [q.p[0], q.p[1], q.p[2], q.R]; });
+var G = window.GARAGE_SPEC && window.GARAGE_SPEC.get ? window.GARAGE_SPEC.get() : null;
+return JSON.stringify({ struts: (W.struts || []).map(function (s) { return [s.pin, s.tip]; }), axles: axles,
+  bracing: d.parts ? d.parts.bracing : null, strutAxle: !!(G && G.bracing && G.bracing.strutAxle) });
+`;
+  const PF = path.join(T, '.joincache', 'garagebugs_ws129_probe.js');
+  fs.mkdirSync(path.dirname(PF), { recursive: true }); fs.writeFileSync(PF, PROBE);
+  process.env.FLYDIY_JOIN_PROBE = PF;
+  const MM = 'tools/fixtures/test_copies/minimax_derived_2026-11-24.json';
+  const at = rows => {
+    const r = LB.loadBuild(MM, { patch: j => { const s = j.spec || j; s.cage = Object.assign({}, s.cage, rows || {}); return j; } });
+    try { return JSON.parse(r.probe); } catch (e) { console.log('  (probe: ' + String(r.probe).slice(0, 300) + ')'); return {}; }
+  };
+  // the foot of a drawn strut: its end nearer the ground
+  const foot = s => s && s[0] && s[1] ? (s[0][1] < s[1][1] ? s[0] : s[1]) : null;
+  const feetOnAxles = R => {
+    const ax = R.axles || [], st = R.struts || [];
+    if (!st.length || !ax.length) return { ok: false, worst: null };
+    // OUTBOARD of the wheel's centre by the extended axle's reach (0.45 R + 0.06 m, _cage_wing axleMount) within 3 cm, and
+    // on the axle within 10 cm up and fore / aft (the strut's pin stands its lug's length up the strut from the axle:
+    // measured 5.5 cm up, 5.8 aft on the Mini-Max)
+    let worst = 0, good = true, axes = '';
+    for (const s of st) {
+      const f = foot(s); if (!f) return { ok: false, worst: null };
+      const a = ax.filter(q => Math.sign(q[0]) === Math.sign(f[0])).sort((p, q) => Math.abs(q[0]) - Math.abs(p[0]))[0];
+      if (!a) return { ok: false, worst: null };
+      const out = (Math.abs(f[0]) - Math.abs(a[0])) - (0.45 * (a[3] || 0.16) + 0.06);
+      const e = Math.max(Math.abs(out) / 0.03, Math.abs(f[1] - a[1]) / 0.10, Math.abs(f[2] - a[2]) / 0.10);   // (1 = at a limit)
+      if (e >= worst) axes = 'out ' + f3(out) + ', up ' + f3(f[1] - a[1]) + ', fore ' + f3(f[2] - a[2]);
+      worst = Math.max(worst, e);
+      if (e > 1) good = false;
+    }
+    return { ok: good, worst, axes };
+  };
+  const plain = at({ wgBrace: 0 });
+  const pick = at({ wgBrace: 0, pilSnap: 1, wgStrutPil: 4 });
+  const legacy = at({ wgBrace: 0, wgStrutAxle: 1 });
+  const nAx = (pick.axles || []).length;
+  ok((pick.struts || []).length === 4 && pick.bracing === 'strut' && pick.strutAxle,
+    'WS-129: the strut pillar\'s \'on the main gear\' draws the Mini-Max\'s struts (2 a side) and the frame is braced by them',
+    (pick.struts || []).length + ' drawn, frame ' + pick.bracing + ', spec strutAxle ' + !!pick.strutAxle + ' (the master: none drawn - the wing\'s preview frame never had the axle foot)');
+  const fp = feetOnAxles(pick);
+  ok(fp.ok, 'WS-129: ...each foot on its side\'s drawn main axle (outboard of the wheel)', 'the worst foot at ' + f3(fp.worst) + ' of a limit (' + fp.axes + ' m), ' + nAx + ' axles drawn');
+  const fl = feetOnAxles(legacy);
+  ok((legacy.struts || []).length === 4 && fl.ok, 'WS-129: a build saved with the old \'strut foot\' row draws the same',
+    (legacy.struts || []).length + ' drawn, the worst foot at ' + f3(fl.worst) + ' of a limit');
+  ok((plain.struts || []).length === 0 && plain.bracing === 'cantilever box' && !plain.strutAxle,
+    'WS-129: without the pick, nothing moves (a mid wing\'s fuselage struts stay under GEN_RULES.strutMinOffset - WS-128, parked)',
+    (plain.struts || []).length + ' drawn, frame ' + plain.bracing);
   delete process.env.FLYDIY_JOIN_PROBE;
 }
 

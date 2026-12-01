@@ -2770,7 +2770,10 @@ function* buildSteps() {
   // the final rows, so this build met the final sit. A deformed tick moves no gear: the gear is built once on this
   // sheet and the stand placed by it (the draw) before the frame is measured - the sit this build then meets is the
   // final rows', as it was.
-  if (DEFORMED && CH && CH.only && PAGE.post) {
+  // WS-129: the lift struts on the main axles - the wing layer stands each foot on the axle the gear layer DREW, so the
+  // gear is built first on this sheet (else the wing read the last build's axles: one build behind a gear row)
+  const AXLE_PRE = !DEFORMED && !!(window.CAGE_STRUT_AXLE_OF && window.CAGE_STRUT_AXLE_OF(P));
+  if ((DEFORMED || AXLE_PRE) && CH && CH.only && PAGE.post) {
     const pre = CH.only(['gear', 'float']);   // the floats stand a floatplane (CAGE_GEAR.gy)
     if (pre) try {
       CH.run({ scene, spec, mesh: built.sheet, P, stat: { textContent: '' }, defer: false }, P, pre);
