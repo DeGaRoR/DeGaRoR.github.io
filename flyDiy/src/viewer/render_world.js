@@ -383,7 +383,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     if (rwyAid.y > 0.5) {   // WS-138: an approach aid's lens (PAPI / APAPI / VASI): WHITE above its setting, RED below - the EYE's angle
       float rwEl = atan(rwE.y, max(length(rwE.xz), 1e-3));
       float rwK = smoothstep(rwyAid.x - ${RWY_AID_BAND.toFixed(5)}, rwyAid.x + ${RWY_AID_BAND.toFixed(5)}, rwEl);
-      vColor.rgb = mix(vec3(dot(vColor.rgb, vec3(0.2126, 0.7152, 0.0722)) * ${(0.15 / 0.2126).toFixed(5)}, 0.0, 0.0), vColor.rgb, rwK);   // (.rgb: three r186's vColor is a vec4 here - a vec3 swizzle either way)
+      vColor.rgb = mix(vec3(dot(vColor.rgb, vec3(0.2126, 0.7152, 0.0722)) * ${(0.15 / 0.2126).toFixed(5)}, 0.0, 0.0), vColor.rgb, rwK);   // (.rgb: three r186's colour varying is a vec4 here - a vec3 swizzle either way)
     }
     vec2 rwA = normalize((modelMatrix * vec4(rwyAx.x, 0.0, rwyAx.y, 0.0)).xz);
     float rwC = dot(rwE.xz, rwA) / max(length(rwE.xz), 1e-3);
