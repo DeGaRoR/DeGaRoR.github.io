@@ -22291,6 +22291,24 @@
       }
      }
     ]
+   },
+   {
+    "id": "ws131_ramp",
+    "name": "Seaplane ramp",
+    "at": {
+     "x": -2739.2,
+     "z": -2748.5,
+     "yaw": -0.4922
+    },
+    "items": [
+     {
+      "id": "ws131_ramp_1",
+      "key": "marine/seaplane ramp",
+      "x": 0,
+      "z": 0,
+      "yaw": 0
+     }
+    ]
    }
   ],
   "links": [

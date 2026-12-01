@@ -644,14 +644,19 @@ function makeModifier0(m, y0) {
     const loc = (x, z) => { const dx = x - c[0], dz = z - c[1]; return [dx * cy - dz * sy, dx * sy + dz * cy]; };
     const inR = (x, z) => { const q = loc(x, z); return q[0] >= x0 + 1e-6 && q[0] <= x1 - 1e-6 && Math.abs(q[1]) <= hw - 1e-6; };
     const covers = (ax, az, bx, bz) => inR(ax, az) && inR(bx, az) && inR(ax, bz) && inR(bx, bz);
+    // (fix-3: feather 1 - the cooked raster's lattice is a quarter of the finest feather touching a tile: 0.25 m over the ramp, so
+    //  the platform/slope crease and the apron's edge are bilinear within PREMRASTER's tolerance - at 2 m it missed by 78 mm)
     // the ceiling: the profile never rises along u (k1 <= 0 for a ramp into the water; a positive k1 is read at x1), so
     // its highest over a rectangle is at a corner - the blend lies between it and the ground under it
     const bound = (ax, az, bx, bz) => { let t = -Infinity; for (const q of [[ax, az], [bx, az], [ax, bz], [bx, bz]]) { const u = loc(q[0], q[1])[0]; t = Math.max(t, target(Math.max(x0 - f, Math.min(x1 + f, u)))); } return { t: Math.max(t, k1 > 0 ? target(x1 + f) : -Infinity), add: 0 }; };
-    return { id: m.id, kind: 'slip', bbox, bound, covers, feather: Math.min(f, 2), apply: (x, z, h) => {
+    return { id: m.id, kind: 'slip', bbox, bound, covers, feather: 1, apply: (x, z, h) => {
       if (x < bbox.x0 || x > bbox.x1 || z < bbox.z0 || z > bbox.z1) return h;
       const dx = x - c[0], dz = z - c[1];
       const u = dx * cy - dz * sy, v = dx * sy + dz * cy;
-      const k = Math.max(0, x0 - u, u - x1, Math.abs(v) - hw) / f;
+      // (fix-3) the distance to the rect - ROUND at its corners: the square law's max() made a ridge along each corner's
+      // diagonal, a crease in the bank the cooked raster's bilinear missed by 78 mm (GATE PREMCOOK)
+      const du = Math.max(0, x0 - u, u - x1), dv = Math.max(0, Math.abs(v) - hw);
+      const k = (du > 0 && dv > 0 ? Math.sqrt(du * du + dv * dv) : du + dv) / f;
       if (k >= 1) return h;
       const T = target(u);
       if (k <= 0) return T;

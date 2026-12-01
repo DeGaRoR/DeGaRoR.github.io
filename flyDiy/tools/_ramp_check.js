@@ -92,38 +92,27 @@ if (rowOk) {
   check(/userData\.hitGround === true/.test(RP) && /userData\.hitGround === true\) return;/.test(PB), 'both obstacle rasters (shapeOf, packedShape) skip the world\'s ground');
 }
 
-// ---- the world: JOLENE (the user's island), the ramp on a shore by one of its harbour items ---------------------------
+// ---- the world: JOLENE (the user's island), the ramp the island's record ships ----------------------------------------
 // THE ISLAND, not the analytic world: the ramp is placed on the island, and the analytic world's BASE water (what a site
 // item reads while the premises compose: hydrology's reaches) does not hold its sea - every marine item there reads no
-// water. The island is composed with this gate's one-ramp record only (no fixture), the catalogue the generators'.
-// THE PLACE: the harbour items of the island's own record (tools/fixtures/island_jolene.json - a pier, a float, a wharf
-// stands with its +x out to the water), each a line from the water back to the land; the first whose shore is a beach
-// the default ramp fits (the platform's back 0.3-6 m over the sea, the toe's ground 0.5 m under it, both sides alike)
+// water. THE PLACE (fix-3, the user 1 Dec: "you've placed it somewhere so busy that planes always hit something ... Try one
+// in an area with room around too"): the ONE ramp the island's record ships (tools/fixtures/island_jolene.json site
+// ws131_ramp: a clear shore at (-2739, -2749), a road 58 m behind it and 41 m from its foot, nothing of the record within 40 m - row 2c). The
+// taxi runs compose THAT site alone on the island (this gate's one-ramp record), the catalogue the generators'.
 const IN = require(path.join(T, 'island_node.js'));
 let W = null, at = null, dir = null, ctr = null;
 try { W = IN.islandWorld('jolene', { catalogue: CAT }); } catch (e) { W = null; }
 check(!!W, 'the island (jolene) loads');
 const uOf = (x, z) => (x - ctr[0]) * dir[0] + (z - ctr[1]) * dir[1];   // the item's u (along, + to the water) of a world point
+const FX = JSON.parse(fs.readFileSync(path.join(T, 'fixtures', 'island_jolene.json'), 'utf8'));
 if (rowOk && W) {
-  const fx = JSON.parse(fs.readFileSync(path.join(T, 'fixtures', 'island_jolene.json'), 'utf8'));
-  const sites = ((fx.premises || fx).layers.sites || []).filter(st => (st.items || []).some(it => /^marine\/(trestle|landing|seaplane float|wharf|boat)/.test(it.key)));
-  const B = W.terrainH, uWater = S.xb + S.yP / (S.yP - S.yT) * (S.x1 - S.xb);
-  for (const st of sites) {
-    const yw = (st.at.yaw || 0) + Math.PI + ((st.items[0] && st.items[0].yaw) || 0), d = [Math.cos(yw), -Math.sin(yw)];
-    let s0 = null;   // the shore along -d from the item: the last point under the water before the land
-    for (let k = 0; k < 600; k++) { const x = st.at.x - d[0] * k * 0.5, z = st.at.z - d[1] * k * 0.5; if (B(x, z) > 0) { s0 = k * 0.5; break; } }
-    if (s0 === null) continue;
-    const shore = [st.at.x - d[0] * s0, st.at.z - d[1] * s0], c = [shore[0] + d[0] * (3 - uWater), shore[1] + d[1] * (3 - uWater)];
-    const P = (u, v) => [c[0] + d[0] * u - d[1] * v, c[1] + d[1] * u + d[0] * v];
-    const hb = [-S.hw, 0, S.hw].map(v => B(...P(S.x0, v))), ht = [-S.hw, 0, S.hw].map(v => B(...P(S.x1, v)));
-    if (hb.every(h => h > 0.3 && h < 6) && ht.every(h => h < -0.5)) { at = st; dir = d; ctr = c; break; }
-  }
-  check(!!at, 'a beach for the ramp by one of the island\'s harbour items', at ? at.name + ', the ramp heading ' + f2(Math.atan2(dir[1], dir[0]) * 180 / Math.PI, 1) + ' deg at ' + ctr.map(v => v.toFixed(1)).join(', ') : sites.length + ' tried');
+  at = ((FX.premises || FX).layers.sites || []).find(st => st.id === 'ws131_ramp' && (st.items || []).some(it => it.key === KEY));
+  check(!!at, 'the island\'s record ships one seaplane ramp (site ws131_ramp)', at ? at.at.x + ', ' + at.at.z : 'none');
   if (at) {
-    // the site: its yaw so the item's +x runs along dir (siteFrame / placeSite: world yaw = at.yaw + pi + item yaw)
-    const yawW = Math.atan2(-dir[1], dir[0]);
+    const yw = (at.at.yaw || 0) + Math.PI + ((at.items[0] && at.items[0].yaw) || 0);
+    dir = [Math.cos(yw), -Math.sin(yw)]; ctr = [at.at.x, at.at.z];
     const rec = { what: 'flydiy-premises', name: 'ws131 ramp', premises: { v: 2, seed: 1, frame: { kind: 'free', extent: null, anchors: { '*': { x: 0, z: 0, yaw: 0 } } },
-      layers: { sites: [{ id: 's_ramp', name: 'seaplane ramp', at: { x: +ctr[0].toFixed(3), z: +ctr[1].toFixed(3), yaw: +(yawW - Math.PI).toFixed(6) }, yard: null, fences: [], items: [{ id: 'r1', key: KEY, x: 0, z: 0, yaw: 0 }] }] } } };
+      layers: { sites: [{ id: 's_ramp', name: 'seaplane ramp', at: { x: at.at.x, z: at.at.z, yaw: at.at.yaw }, yard: null, fences: [], items: [{ id: 'r1', key: KEY, x: 0, z: 0, yaw: 0 }] }] } } };
     W.premises.set(JSON.stringify(rec));
   } else W = null;
 }
@@ -189,6 +178,20 @@ if (item && sh) {
     worstC = Math.min(worstC, H - Hm); if (H < Hm - 1e-9) under++;
   }
   check(under === 0, 'the solver\'s ceiling over the ramp is never under its ground (300 rectangles)', 'least margin ' + f2(worstC, 4) + ' m');
+}
+
+// ---- 2c THE SHIPPED RAMP HAS ROOM (fix-3) -------------------------------------------------------------------------------
+if (item && sh && at) {
+  const R0 = C.PREMISES_GEN.unwrap(JSON.stringify(FX)).rec;
+  let Of = null; try { Of = C.PREMISES_GEN.compose(R0, W.premises.base, { catalogue: CAT, globals: GENS }); } catch (e) { Of = null; }
+  const pts = [], P = (u, v) => item.toWorld(u, v), deck = []; for (const u of [S.x0, (S.x0 + S.x1) / 2, S.x1]) for (const v of [-S.hw, 0, S.hw]) deck.push(P(u, v));
+  if (Of) { for (const it of Of.records.items) if (!/^ws131_ramp/.test(it.site)) for (const q of (it.foot || [[it.x, it.z]])) pts.push(q);
+    for (const p2 of Of.records.plots) for (const q of (p2.poly || [])) pts.push(q);
+    for (const st of R0.layers.sites) if (st.id !== 'ws131_ramp') { if (st.at) pts.push([st.at.x, st.at.z]); for (const f of (st.fences || [])) pts.push(f.a, f.b); }
+    for (const ob of Of.records.objects || []) pts.push([ob.x, ob.z]); }
+  const dMin = pts.length ? Math.min(...deck.map(q => Math.min(...pts.map(r => Math.hypot(r[0] - q[0], r[1] - q[1]))))) : NaN, road = Of ? Of.roadNear(...P(S.x0 - 10, 0)) : NaN;
+  check(!!Of && dMin >= 40 && road <= 60 && (Of.records.issues || []).every(t => t.indexOf('ws131') < 0), '2c the island\'s ramp has room: nothing of the record within 40 m of its deck (the town on), a road within 60 m, no issue',
+        'nearest ' + f2(dMin, 0) + ' m, road ' + f2(road, 0) + ' m');
 }
 
 // ---- 2b THE DRAWN GROUND AND THE FIRST WORLD (WS-131 (a) and (b), 1 Dec, the stills of 30 Nov) ---------------------------
