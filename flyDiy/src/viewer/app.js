@@ -10692,6 +10692,31 @@
     if (flightOver || inGarage) return;
     flightOver = true;
     flEnd = outcome;
+    // WS-160b (the user 2 Dec: the catalogue's Super Petrel, "sim diverged" in the first second - and the exported log held
+    // no trace of it: no 'flight' event, no outcome): THE RECORDER IS TOLD OF EVERY ENDING'S FLIGHT. Its 'flight' event
+    // came from the frame's hook only once it saw this pilot RUNNING (frAp); an ending in the flight's first frames set
+    // running = false before that frame, so the flight was never announced. Raised here when the hook has not, and a
+    // divergence writes what diverged: the build, the solver's fault (30_solver VG.fault: why, node, v, t) and the first
+    // non-finite field of the page's sim (under the physics worker, the mirrored state) with its node's tag
+    try {
+      const FRc = window.FLIGHT_REC;
+      if (FRc && FRc.event && ap && ap !== frAp) {
+        frAp = ap;
+        let d = null; try { d = FR_HOOKS && FR_HOOKS.flight ? FR_HOOKS.flight() : null; } catch (e) { d = { err: String((e && e.message) || e).slice(0, 200) }; }
+        if (d && typeof d === 'object') d.announcedAt = outcome;
+        FRc.event('flight', null, d);
+      }
+      if (FRc && FRc.event && outcome === 'sim-diverged') {
+        const first = (arr, name) => { if (!arr) return null; for (let i = 0; i < arr.length; i++) if (!Number.isFinite(arr[i])) {
+          const ni = (i / 3) | 0, nd = def && def.nodes && def.nodes[ni]; return { field: name, i, node: ni, axis: i % 3, tag: nd ? nd.tag || null : null }; } return null; };
+        let fault = null; try { fault = sim && typeof sim.fault === 'function' ? sim.fault() : null; } catch (e) {}
+        const meta = (genSpec && genSpec.meta) || {};
+        FRc.event('diverged', null, { t: sim ? +sim.t : null, name: meta.name || (def && def.params && def.params.name) || null, reg: meta.reg || null, key: curKey || null,
+          fault: fault ? Object.assign({}, fault, { tag: def && def.nodes && def.nodes[fault.node] ? def.nodes[fault.node].tag || null : null }) : null,
+          firstNaN: (sim && (first(sim.p, 'p') || first(sim.v, 'v'))) || null, simw: !!(SIMW && SIMW.live && SIMW.live()),
+          from: typeof fromId === 'string' ? fromId : null, spawn: typeof spawnId === 'string' ? spawnId : null });
+      }
+    } catch (e) {}
     if (!ap.report) ap.report = { verdicts: [], outcome, landing: null };
     else if (!ap.report.outcome) ap.report.outcome = outcome;
     running = false;
@@ -23026,8 +23051,11 @@
   // the loop's own state read where it lives, nothing allocated. null under ?rec=0 and where the module is absent.
   // G3322 (FLIGHTREC-DETAIL): the pilot the recorder last saw begin a flight (a new one = the 'flight' event)
   let frAp = null;
+  // WS-160b: the hooks handed to the recorder, kept - endFlight raises the 'flight' event itself for an ending the frame's
+  // hook never saw running (a divergence in the flight's first frames)
+  let FR_HOOKS = null;
   const FR_R2D = 180 / Math.PI;
-  const FR = (window.FLIGHT_REC && window.FLIGHT_REC.attach) ? window.FLIGHT_REC.attach(renderer, {
+  const FR = (window.FLIGHT_REC && window.FLIGHT_REC.attach) ? window.FLIGHT_REC.attach(renderer, FR_HOOKS = {
     frame(R, cg) {
       R.garage = inGarage; R.running = running; R.held = holdRender; R.manual = manual;
       R.cam = cam.mode; R.phase = ap ? ap.phase : '';
