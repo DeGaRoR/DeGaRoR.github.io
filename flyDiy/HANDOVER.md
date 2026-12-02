@@ -320743,3 +320743,31 @@ drawn (-1.26), and the user's "30 cm back" is then right.
 - CHANGE (src/viewer/input.js): THE STICK FEEL out = (1 - e) x + e x^3 on pitch / roll / yaw in write() (every hand source writes through it: app.js 10498, 23148), e = opts.feel (0.5) on pitch and roll, 0.6 feel on yaw; full travel kept; once per source (a pad axis owning the action with its own binding expo - the HOTAS preset - is curved there only). NO surface rate limit. The key's centre ramp 2.5 -> 1.5 /s; a stored profile at the old 2.5 takes 1.5, a player's own rate and feel kept. Controls panel (input_panel.js, flying): 'stick feel' 0 (linear, as before) .. 1. No separate phone flight stick exists: whatever the phone flies with writes through write().
 - GATE INPUT 167/167: 4 rows re-pinned with the reason, 9 WS-163 rows; NEGATIVE-verified (the new test file on master's input.js: 7 rows red, 160/167).
 - NOT DONE HERE: WS-162 (the takeover trim seeded from the AP's instantaneous elevator: seed()) is the Pilot's.
+
+## WS-158 TAIL-SKIN (AIRCRAFT-LOOKS, 2 Dec, ready claude/ready/ws158-tail-skin)
+The user (1 Dec ~23:15, via A0): "The DC-3 and the PA-28 don't show any normals on the fin and stabs; that doesn't seem normal".
+- MEASURED: the before stills (DC-3 card, the user's PA-28 test copy, C172R) and an in-page probe of the tail, wing and body
+  materials: the three tails' uniforms were identical, and the same grammar as their wings. What a tail lacked was the WING'S
+  MEMBER: a tail states its rib pitch in metres (ribM, G97) and aeroGrammarU zeroed the member print (uG4.x) with the index,
+  so the metric rib carried only the grammar's tape - 0.08 mm on alloy against the 1.1 mm print of every wing rib.
+- FIX (src/viewer/aeroskin.js): the print stays on; aeroStructure puts the wing's member on a tail's METRIC rib (class 2/3
+  with a rib pitch: dSt = df) with the wing's rivets and LE cut; no index rail (the spars stay off: a fract of the coarse
+  rail wanders), no index sag (the metric sag keeps the fabric's), no tape on top (the wing has none). Every tail moves:
+  the metal ones gain their ribs (DC-3, PA-28, PC-6, C172R), the fabric ones trade the 0.9 mm tape for the 1.1 mm print
+  (the Cub's tail reads the same in the stills).
+- GATE TAILSKIN (new, core, tools/_tailskin_check.js): the 31 bundled cards and the DC-3, every tail skin's grammar request
+  (recorded on the headless materials now: tools/_scene_headless.js sec.grm / sec.ribM) through the real aeroGrammarU has
+  the wing's print, width and rivet gain and its rib pitch; the shader routes it to the metric rib. Selftests: the old
+  grammar on the DC-3 and the old shader go red.
+- GATES (46 that read the skin shader or the headless scene, two chunks): 40 PASS; BENCH, CLIP, FIN, JOINPARITY, POD,
+  TAILWHEEL, WINGSTRUCT red with the same checks and numbers on master 23936eedb (base run in D:/Dev/wt-livery).
+- OPEN: spars on the tail (needs an exact chord coordinate on the coarse field: a fifth aStruct component, or a finer tail).
+
+## WS-157 DC-3 DOTS (AIRCRAFT-LOOKS, 2 Dec) - OPEN, waiting on the user
+"Lots of little lights poking through the DC-3." Not reproduced on master 23936eedb with the card:
+- headless 1 cm top-down z-buffer of all 702 meshes (level 2, the game's; lamps hung off the sheet as the page does): no
+  lamp, seat or fitting above the roof skin;
+- plane_shot --takeoff (the flown model, every lamp on) from above-behind: a clean roof.
+The user's dots (zoomed): warm white, ~4 cm, three rows along the cabin at ~0.5 m - the pax/flood lens colour (NIGHT-BRIGHT
+sets those lenses' emissive amber) seen through the skin. A0 asked the user (morning file): their own saved DC-3 or the card,
+the graphics preset and renderer (WebGPU / reversed-Z / log depth), day or night and the cabin lights by hand.

@@ -4052,17 +4052,25 @@ vec3 aeroStructure(vec2 m, inout float rgh) {
   float dSt = 1e3, dLv = 1e3;
   float df = aeroNear(m.x, uG0.x);      // to the nearest metric frame
   float ds = aeroNear(m.y, uG0.y);      // to the nearest metric stringer
+  // THE TAIL WEARS THE WING'S MEMBERS, ON ITS OWN METRIC RIBS (WS-158, the user 1 Dec: "The DC-3 and the PA-28 don't
+  // show any normals on the fin and stabs"). A tail (class 2 the fin, 3 the stab) states its rib pitch in metres
+  // (uG0.x, ribM - its field is too coarse for the index, G97), and that pitch carried only the grammar's TAPE: on
+  // alloy 0.08 mm, a fourteenth of the 1.1 mm member print every wing rib wears - the metal tails drew flat beside
+  // their wings. So a tail's rib IS the wing's member: the same print, the same rivets on it, the same LE cut,
+  // at the metric distance; no index rail (the spars stay off: a fract of the coarse rail wanders), no index sag
+  // (the metric sag below keeps the fabric's), and no tape on top (the wing has none: the print is the member).
+  float aeroTailRib = (uG5.w > 1.5 && uG0.x > 0.0) ? 1.0 : 0.0;
   if (uG4.x > 0.0) {
     float mSt = clamp(fwidth(m.x) / max(fwidth(vSurf.z), 1e-5), 0.02, 4.0);
     float mLv = clamp(fwidth(m.y) / max(fwidth(vSurf.w), 1e-5), 0.02, 4.0);
-    dSt = (fract(vSurf.z + 0.5) - 0.5) * mSt;         // metres to the ring
-    dLv = (fract(vSurf.w + 0.5) - 0.5) * mLv;         // metres to the rail
+    dSt = (aeroTailRib > 0.5) ? df : (fract(vSurf.z + 0.5) - 0.5) * mSt;   // metres to the ring
+    dLv = (aeroTailRib > 0.5) ? 1e3 : (fract(vSurf.w + 0.5) - 0.5) * mLv;  // metres to the rail
     float w2 = max(uG4.y * uG4.y, 1e-8);
     dH.x += leK * uG4.x * (-2.0 * dSt / w2) * exp(-dSt * dSt / w2);
     dH.y += leK * uG4.x * (-2.0 * dLv / w2) * exp(-dLv * dLv / w2);
     // and the SAG between ribs, which on a fabric wing is the whole look:
     // the covering is pulled between them and the tape rides the ridge
-    if (uG1.z > 0.0) {
+    if (uG1.z > 0.0 && aeroTailRib < 0.5) {
       // amplitude is frac x the BAY (mSt metres); the chain rule then divides
       // by that same bay, because t is fract(station) and not metres. The
       // first cut multiplied by mSt again at the end, which cancelled the
@@ -4128,7 +4136,7 @@ vec3 aeroStructure(vec2 m, inout float rgh) {
   // every rib and former, and it is the single feature that makes a covered
   // airframe read as covered. On ply and alloy the same term is the member
   // itself printing faintly through the skin.
-  if (uG1.y > 0.0 && uG1.x > 0.0) {
+  if (uG1.y > 0.0 && uG1.x > 0.0 && aeroTailRib < 0.5) {
     float w2 = uG1.x * uG1.x;
     dH.x += uG1.y * (-2.0 * df / w2) * exp(-df * df / w2);
     dH.y += uG1.y * (-2.0 * ds / w2) * exp(-ds * ds / w2);
@@ -5344,10 +5352,9 @@ function aeroGrammarU(THREE, U, o) {
     // sL directly and is exact whatever the mesh does. The chordwise term
     // stays OFF: what prints through a fabric tail is the RIB TAPES, and one
     // spar does not telegraph as an evenly spaced pitch.
-    if (o.ribM > 0) {
-      U.uG0.value.x = o.ribM;
-      U.uG4.value.x = 0;
-    }
+    // (WS-158: ...AND THE MEMBER PRINT STAYS ON. It was zeroed with the index, and the metric rib then carried only
+    // the tape - flat metal tails; the shader puts uG4's print and rivets on the metric rib of a class 2/3 surface)
+    if (o.ribM > 0) U.uG0.value.x = o.ribM;
   }
   return U;
 }
