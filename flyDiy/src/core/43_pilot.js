@@ -2508,10 +2508,10 @@ function makePilot(sim, def, world, opts) {
     // THE SENSING (39b_servos.js): the attitude and rate filters, the bumpless
     // target, the wrapped rates, the slow roll / climb / acceleration filters
     SV.sense(dt, e, eA, tgtH, thRaw, phRaw, beta, V, Vg, vcg[1], onG);
-    // WS-151: THE SLOW HUNT IS WOUND DOWN ONLY EN ROUTE (39b S.huntOK): the climb, the route, the cruise and the hold - where the
-    // hands were judged hunting (GATE ROUTE). On a final the yaw-rate terms are the touchdown's line (the Chinook Student, wound
-    // down there, touched 109 m past 02/20's aim against 64); there the factor only comes back
-    SV.huntOK = ap.phase === 'CLIMB' || ap.phase === 'ENROUTE' || ap.phase === 'ROUTE' || ap.phase === 'LOITER' || ap.phase === 'INBOUND';
+    // WS-151: THE SLOW HUNT IS WOUND DOWN ONLY ON THE DRAWN ROUTE AND ITS HOLD (39b S.huntOK) - where the hands were judged hunting
+    // (GATE ROUTE). Not in a circuit's climb / enroute / final: there the yaw-rate terms set the downwind and the touchdown's line
+    // (wound down from the climb on, the Chinook Student touched 107-109 m past 02/20's aim against 80); off the route they come back
+    SV.huntOK = ap.phase === 'ROUTE' || ap.phase === 'LOITER';
     const th = SV.th, ph = SV.ph, q = SV.q, p = SV.p, eR = SV.eR, accF = SV.accF, vsSlow = SV.vsSlow;
     const waterPull = (thTgt) => (A.deWater ?? 0.70) * clamp((thTgt - (th + q * WATER_LEAD)) / WATER_BAND, 0, 1);
 
