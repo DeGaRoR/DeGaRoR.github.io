@@ -320682,3 +320682,8 @@ gearbox ... When I move the wheels only ... the CG updates bizarrely sometimes, 
 - The Merlin's heads (out of scope, noted): preset 'Rolls-Royce Merlin 66' (vee 60, 12 x 137 x 152 mm, liquid, geared);
   the heads are dressed by the generic per-bore rocker covers (rockerW 0.95 b, rockerH 0.66 b, finR 1.34 b) - the real
   Merlin's bank wears one slim continuous cam cover, so the drawn tops read bulkier.
+## QOL BATCH (2 Dec 2026; EDITOR-WINS; readies editor-wins-14 / -15 / -16, stacked on master 23936eedb)
+- -14 (8b6ad7d8f): li_baySide 3 'none (no bay)'; the outline width (regLineW / tNLineW via aeroskin AERO_LINE_K); the livery rows in reading order + the drop shadow its own block ('shd'); no cabin darkening for an open pit or in the cut-away view (open-pit builds' look moves); the cowl panel geometry first, 'frames' as the fuselage; the nose ring's top / bottom roundness (noseTopRound / noseBotRound, new maths, absent = to the bit).
+- -15 (f2a9ea95a): New Plane starts from the user's tuned tourer, narrowed to n23: the flat cowl as the preset variant 'flat~tour' (_cage_cowl COWL_VARIANTS, cowlPreset '<type>~<variant>'); generic: finDorsal 0, li_flood 1, hgFinish 0, no pilot door under a bubble. The cowl taper is the cowl fit's (kept out).
+- -16: the end plate as the wing's profile (wgPlate* rows, wings[0].tipPlate; 63_gen_wing; the wing's own skin; drag still the flat plate's).
+- Not done: the other panels' geometry-first review (the cowl only). Master's own reds seen: LIVERYSET (throws), STOL (the 4 s bit-identity rows), WINGSTRUCT (build.js's list).
