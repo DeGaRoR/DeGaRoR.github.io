@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 5b23bc8292c6a97b
+// body-sha256: 4cbb888aa078eab2
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -41928,8 +41928,16 @@ function genSpecMerge(base, over) {
     } else if (genIsPlain(over[k])) out[k] = genSpecMerge(base && base[k], over[k]);
     else out[k] = over[k];
   }
+  // WS-159 (the user's DC-3, 1 Dec: "even when I select steerable" the tail wheel stayed locked): THE GEAR ROWS THE JOIN
+  // WRITES ONLY WHEN CHOSEN (the gear page's tail contact, twMode, with the DC-3's old twSwivel; the brakes' hold) are
+  // OFF when a whole gear comes home without them - the per-key merge above kept the saved 'lock' for ever. A whole gear
+  // is the join's (it states gear.type, tools/_cage_join.js spec.gear = { type }); a patch of other rows is not touched.
+  // The join's export, and so every certificate's body hash, is unchanged: absent is still how it says 'steerable'
+  if (genIsPlain(over.gear) && over.gear.type != null && genIsPlain(out.gear))
+    for (const g of GEN_JOIN_GEAR_WHEN_CHOSEN) if (!(g in over.gear)) delete out.gear[g];
   return out;
 }
+const GEN_JOIN_GEAR_WHEN_CHOSEN = ['twMode', 'twSwivel', 'brakes'];
 
 // ---- helpers ------------------------------------------------------------
 function genClone(o) {
@@ -61603,7 +61611,27 @@ function playerSandboxHangars(doc) {
                     dims: Object.assign({}, SHELLS[shell].dims, (P.dims && P.dims[shell]) || {}), price: 0, since: 0, sandbox: true };
     if (P.closedTrack && shell === P.shells[0]) d.sheds[id].dims.stage = restoreTrack(d, P);   // (the sandbox: the track's last)
   }
+  // WS-156 (the user 1 Dec: "If I load the DC-3 from the club hangar, it updates to the large hangar, but also updates the
+  // OUTSIDE mesh rather than transferring me"): G3507's old move re-shelled HOME itself as the works for a wide build, so the
+  // world stood a second large hangar on the club's plot, beside HOME.2. The sandbox's HOME is the club: a works HOME beside
+  // the sandbox's own works (HOME.2) is that re-shell, and the club comes back (its dims the club's; its dress kept)
+  const H = d.sheds.HOME, H2 = d.sheds['HOME.2'];
+  if (H && typeof H === 'object' && H.shell === 'works' && H2 && H2.sandbox && H2.shell === 'works') {
+    if (d === doc) d = pbClone(doc);
+    d.sheds.HOME.shell = 'club'; delete d.sheds.HOME.dims; delete d.sheds.HOME.layout;
+  }
   return d;
+}
+// WS-156: A BUILD THE ROOM'S DOOR CANNOT TAKE GOES TO A HANGAR OF YOURS THAT TAKES IT, and the player with it - no building
+// is re-shelled for it (G3507's setShell('works') was). -> that hangar's id (the room's own aerodrome first, then by id), or
+// null: the room's door takes it, or no held, unlocked hangar's does
+function playerWideHangar(doc, foot) {
+  const S = (doc && doc.sheds) || {}, here = doc && doc.here, h = here && S[here];
+  if (!h || typeof h !== 'object' || !foot || !hangarDoorWhy(h, foot)) return null;
+  const near = id => (S[id].base === h.base ? 0 : 1);
+  const ids = Object.keys(S).filter(id => id !== here && S[id] && typeof S[id] === 'object' && !S[id].locked && !hangarDoorWhy(S[id], foot));
+  ids.sort((a, b) => near(a) - near(b) || (a < b ? -1 : a > b ? 1 : 0));
+  return ids.length ? ids[0] : null;
 }
 function playerRelease(doc, hangarId) {
   const shed = doc.sheds[hangarId];
