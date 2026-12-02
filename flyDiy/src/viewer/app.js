@@ -18282,6 +18282,15 @@
   function* syncBuildSteps() {
     const x = tripExport();
     if (!x) return (window.CAGE_UI && window.CAGE_JOIN && window.GARAGE_SPEC) ? ['export failed'] : null;
+    // TANK-LOOP (PERF-LEAD 2 Dec, the user's DC-3 on the phone: "at some point ... the plane recomputes CONSTANTLY"): THE
+    // SAME BUILD AGAIN IS NO SYNC. The bench's quiet re-check runs its checks one by one and each synced: the snapshot and
+    // GARAGE_SPEC.update - the aeroplane put back on the stand (apply: setAircraft, enterGarage), the editor rebuilt
+    // (CAGE_ON_BUILD: BENCH_DIRTY and a commit) - for the build the check before had just synced. One drag after a bench
+    // run made 7 builds, 4 whole-spec updates and 4 commits with no hand on anything (SwiftShader); on the phone each turn
+    // was a 4.5 s commit and a 1.3 s build, one after another for minutes. A build whose export key (and the crew's job,
+    // the snapshot's) is the one this page last applied is standing already: the roll-out skips it the same way (above)
+    if (!x.failed && x.key != null && tripKeys.spec === x.key && tripKeys.snapshot === snapKey(x.key) && !window.FLYDIY_SYNC_ALWAYS)
+      return (window.CAGE_JOIN.errors && window.CAGE_JOIN.errors()) || [];
     yield* syncSnapshotSteps(x);
     return syncApply(x);
   }
@@ -18363,13 +18372,16 @@
     // aeroplane quietly becomes two whole ones overlapping, at the exact
     // moment you are dragging a slider to compare them.
     applyBuildClip();
-    if (typeof window.BENCH_DIRTY === 'function') window.BENCH_DIRTY();
+    // TANK-LOOP (PERF-LEAD 2 Dec): a build that only changes the VIEW (CAGE_UI.viewOnly: the stickers, a capture's view, see
+    // inside) moved nothing of the design - no bench pass, no autosave
+    const viewOnlyB = !!(window.CAGE_UI && window.CAGE_UI.viewOnlyNow);
+    if (!viewOnlyB && typeof window.BENCH_DIRTY === 'function') window.BENCH_DIRTY();
     // THE AUTOSAVE FOLLOWS THE EDITOR (2026-09-03). The shelf's `spec` is a
     // cache of these parameters and nothing refreshed it between roll-outs,
     // so a reload lost every slider moved since. Debounced inside the shelf —
     // a commit runs the whole join, so it rides the pause after a drag rather
     // than every pixel of one.
-    if (window.GARAGE_SPEC && window.GARAGE_SPEC.touch)
+    if (!viewOnlyB && window.GARAGE_SPEC && window.GARAGE_SPEC.touch)
       window.GARAGE_SPEC.touch();
   };
   // THE EDITOR OPENS ON THE BUILD YOU LOADED (G63). It never did: the boot

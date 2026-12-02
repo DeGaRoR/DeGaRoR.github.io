@@ -2371,7 +2371,17 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
   // aeroplane — explode zeroed, section colours forced on, the alphas back to
   // 1 — with nothing on screen to say why their settings had moved.
   let viewWas = null;
+  // (TANK-LOOP: the capture's builds change the view, not the design - CAGE_UI.viewOnly keeps the bench and the autosave out)
+  const viewBuild = () => (window.CAGE_UI.viewOnly ? window.CAGE_UI.viewOnly(() => window.CAGE_UI.build()) : window.CAGE_UI.build());
+  // WS-147 (PERF-LEAD 2 Dec, the user: "the cutaway view re-triggers a full plane calculation that re-initialises the skin
+  // view without re-initialising the button"): A CAPTURE ALREADY HOLDING THE VIEW KEEPS IT. snapshotSteps neutralises
+  // (the builder's rows into viewWas) and then snapshotAt neutralises again: the second call read the rows already
+  // neutral into viewWas, found nothing bent and cleared it - and the restore had nothing to put back. Every sliced
+  // snapshot (the bench's checks, the roll-out: app.js syncSnapshotSteps) left `see inside`, explode and the other view
+  // rows at their neutral while their boxes kept the builder's ticks (SwiftShader, the DC-3: the box on, VIEW.xray 0,
+  // the faded meshes 40 -> 8). The outer capture's memory stands until its own restore
   const viewNeutral = () => {
+    if (viewWas) return false;
     viewWas = VIEW_STATE.map(r => r.get());
     let bent = false;
     VIEW_STATE.forEach((r, i) => {
@@ -2379,7 +2389,7 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
       r.set(r.to); bent = true;
     });
     if (!bent) { viewWas = null; return false; }
-    window.CAGE_UI.build();
+    viewBuild();
     return true;
   };
   // G3715 (COWL-RES): the capture's eye-sheet hold is let go FIRST, so the build below raises no eye sheet for a
@@ -2390,7 +2400,7 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
     if (!viewWas) return;
     const was = viewWas; viewWas = null;    // once, even if this throws
     VIEW_STATE.forEach((r, i) => { if (was[i] !== null) r.set(was[i]); });
-    window.CAGE_UI.build();
+    viewBuild();
   };
   // G680: THE VIEW HELD FOR A BATCH (parked.js's captures). The same rows set to the capture's values, WITHOUT a
   // build: the caller's next applySpec builds in them, every snapshot inside finds nothing bent (no build of its

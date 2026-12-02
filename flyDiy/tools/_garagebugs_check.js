@@ -15,6 +15,14 @@
 //           builder takes - the Controls selected in the tree and a row edited, the Engine selected, the livery
 //           (finish) tab and back, a rebuild - leave every toggle as it was set. On the master the engine's livery
 //           view ghosted the cowl by itself (G113.4; now the builder's `ghost cowl` box).
+//   TANK-LOOP (the user 1 Dec on the phone, the DC-3 with water tanks: "at some point, after manipulating something ... the
+//           plane recomputes CONSTANTLY ... the cutaway view re-triggers a full plane calculation that re-initialises the
+//           skin view without re-initialising the button") NO REBUILD WITHOUT A HAND, AND THE SKIN AS ITS BOX SAYS: in the
+//           real garage (SwiftShader) on the metal Cessna WITH A WATER TANK, the bench run, `see inside` ticked, one body
+//           row dragged (bottom roundness, the user's): the quiet re-check that follows syncs the build ONCE (on the master
+//           every check synced it again - 4 whole-spec updates, 5 commits, 6 bench passes after one drag), the window after
+//           it is still (no build, update or commit), and `see inside` stays what its box says, drawn (on the master the
+//           sliced snapshot's view restore was lost: the box ticked, VIEW.xray 0, the skin back)
 //
 //   node tools/_garagebugs_check.js [--only=node|page] [--verbose]
 'use strict';
@@ -138,6 +146,59 @@ if (!ONLY || ONLY === 'page') {
       }
     }
   }
+  try { fs.rmSync(tmp, { recursive: true, force: true }); } catch (e) {}
+}
+
+// ---- TANK-LOOP: no rebuild without a hand, the skin as its box says, water tanks present (page) ----------------------
+if (!ONLY || ONLY === 'page') {
+  console.log('TANK-LOOP no rebuild without a hand, the skin as its box says (the real garage, SwiftShader, a water tank)');
+  const PROBE = String.raw`(async () => {
+  const W = ms => new Promise(r => setTimeout(r, ms));
+  const G = window.GARAGE_SPEC, FR = window.FLIGHT_REC, U = window.CAGE_UI, out = {};
+  if (!G || !U) return out;
+  const C = { builds: 0, updates: 0, commits: 0, bench: 0 };
+  const ob = window.CAGE_ON_BUILD; window.CAGE_ON_BUILD = function () { C.builds++; return ob && ob.apply(this, arguments); };
+  const ou = G.update; G.update = function () { C.updates++; return ou.apply(this, arguments); };
+  if (FR && FR.time) { const ot = FR.time; FR.time = function (name) { if (name === 'garage commit') C.commits++; if (name === 'bench dirty') C.bench++; return ot.apply(this, arguments); }; }
+  const zero = () => { C.builds = 0; C.updates = 0; C.commits = 0; C.bench = 0; return Object.assign({}, C); };
+  const drawn = () => { let f = 0; const R = window.CAGE_UI_SCENE; if (R) R.traverse(o => { if (o.isMesh && o.visible && o.material && !Array.isArray(o.material) && o.material.transparent && o.material.opacity < 0.99) f++; }); return f; };
+  const view = () => { const x = document.getElementById('xray'); return { box: x ? x.checked : null, xray: +((window.CAGE_VIEW || {}).xray) || 0, faded: drawn() }; };
+  await W(12000);
+  out.water = (G.get().water || {}).vessels ? G.get().water.vessels.length : 0;
+  const btn = [...document.querySelectorAll('button')].find(e => /run the tests/i.test(e.textContent || ''));
+  if (btn) btn.click(); out.bench = !!btn;
+  await W(60000);
+  const x = document.getElementById('xray'); if (x && !x.checked) { x.checked = true; x.dispatchEvent(new Event('change')); }
+  await W(8000);
+  out.before = view();
+  zero();
+  U.P.botRound = Math.min(1, (+U.P.botRound || 0) + 0.1); U.build();
+  await W(40000);
+  out.cascade = Object.assign({}, C); out.after = view();
+  zero(); await W(20000); out.still = Object.assign({}, C);
+  return out;
+})()`;
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'garagebugs_tank_'));
+  const pf = path.join(tmp, 'probe.js'); fs.writeFileSync(pf, PROBE);
+  // the metal Cessna with a 200 L water tank in the cabin (the fixture, a copy: the repo's card is not touched)
+  const card = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds/cessna172r_2026-11-08.json'), 'utf8')), spec = card.spec || card;
+  spec.water = { vessels: [{ bay: 'cabin', capacity: 200, fill: 1, along: null, lv: null, rot: 0, form: 'box', dims: null, finish: null, hue: null, tint: null }] };
+  const bf = path.join(tmp, 'cessna_water.json'); fs.writeFileSync(bf, JSON.stringify(card));
+  const r = spawnSync(process.execPath, [path.join(T, 'plane_shot.js'), '--build', bf, '--out', tmp, '--views', 's',
+    '--probe', pf, '--probe-secs', '400'], { cwd: ROOT, encoding: 'utf8', timeout: 900000, maxBuffer: 64 << 20 });
+  const lines = String(r.stdout || '') + String(r.stderr || '');
+  const m = lines.match(/PROBE \S+ (\{.*\})\s*$/m);
+  let P = null; try { P = m ? JSON.parse(m[1]) : null; } catch (e) { P = null; }
+  if (ok(P && P.cascade && P.still && P.water >= 1 && P.bench, 'TANK-LOOP: the garage booted with a water tank, the bench ran, the probe ran',
+    P ? 'water tanks ' + P.water : (lines.split('\n').filter(l => /FAIL|PROBE|rror/.test(l)).slice(-4).join(' | ') || 'exit ' + r.status))) {
+    const c = P.cascade, s = P.still;
+    ok(c.updates <= 1 && c.commits <= 1, 'TANK-LOOP: after one drag the build is synced once and saved once',
+      'whole-spec updates ' + c.updates + ', commits ' + c.commits + ', bench passes ' + c.bench + ', builds ' + c.builds + ' (the master: 4, 5, 6, 8 on the user\'s DC-3)');
+    ok(!s.builds && !s.updates && !s.commits, 'TANK-LOOP: then nothing rebuilds without a hand (20 s)', 'builds ' + s.builds + ', updates ' + s.updates + ', commits ' + s.commits);
+    ok(P.before.box && P.before.xray === 1 && P.before.faded > 0, 'TANK-LOOP: see inside ticked, the skin faded', JSON.stringify(P.before));
+    ok(P.after.box === true && P.after.xray === 1 && P.after.faded >= P.before.faded, 'TANK-LOOP: ...and after the drag and its re-check the skin is still as the box says',
+      JSON.stringify(P.after) + ' (the master: the box ticked, xray 0, the faded meshes 40 -> 8)');
+  } else if (VERB) console.log(lines.slice(-3000));
   try { fs.rmSync(tmp, { recursive: true, force: true }); } catch (e) {}
 }
 

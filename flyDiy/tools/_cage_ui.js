@@ -2354,6 +2354,8 @@ function drainLate() {
 // layers published in), a chain that threw or never recorded, `?garage=old`, CAGE_UI.releaseFast = false.
 // GATE INSTANT drags and releases each row, then builds the same rows the long way: SAME.
 // the P keys the build reads outside the layers (grep `P.` in this file) and the view's switches the mesh is made by
+let VIEW_ONLY = 0;
+function viewOnly(fn) { VIEW_ONLY++; try { return fn(); } finally { VIEW_ONLY--; } }
 const PRE_KEYS = ['planeScale', 'hgFinish', 'explodeD', 'intOn', 'intDash', 'skinOn', 'noseDeck', 'glazeOn', 'glazeMat', 'whProfile',
   'skylight', 'mirror', 'memRise', 'memPitch', 'memFast', 'memDia', 'intCons', 'doorPax', 'doorOn'];
 const preKey = () => {
@@ -3623,7 +3625,7 @@ fillPresetSel();
     det.appendChild(dx);
     dx.querySelector('input').onchange = e => {
       VIEW.xray = e.target.checked ? 1 : 0;
-      build();
+      viewOnly(build);   // (TANK-LOOP: a view, not a design: no bench pass, no commit)
     };
   }
   const d = document.createElement('div'); d.className = 'r';
@@ -6725,7 +6727,12 @@ window.CAGE_UI = { P, build, buildCg, releaseFlush, repaint, draw, applyPreset, 
   // G208: the certification stickers ride the decal list through aeroskin's
   // AERO_EXTRA_DECALS hook; when a certificate is awarded or withdrawn the
   // bench asks for the list to be rebuilt, which is this call
-  redecal: () => { try { applyDecals(); draw(); } catch (e) {} } };
+  redecal: () => viewOnly(() => { try { applyDecals(); draw(); } catch (e) {} }),
+  // TANK-LOOP (PERF-LEAD 2 Dec): A BUILD THAT CHANGES HOW THE AEROPLANE IS SHOWN, NOT WHAT IT IS (the stickers' decal pass,
+  // the capture's view neutralised and put back, see inside): the page's CAGE_ON_BUILD reads `viewOnly` and leaves the
+  // bench and the autosave alone - the design did not move, and on the phone each of those was a bench pass and a 4.5 s
+  // commit with no hand on anything
+  viewOnly, get viewOnlyNow() { return VIEW_ONLY > 0; } };
 // THE ROWS EXIST NOW, and the game's editor can take them. It runs BEFORE the
 // first build(): the panel it builds is what the build's own applyRowVis pass
 // then decides the visibility of, and doing it the other way round would show
