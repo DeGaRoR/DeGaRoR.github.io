@@ -1287,6 +1287,10 @@ const GATES = [
   // order-free), the fleet lift refuses nothing, moving is flying, every
   // refusal leaves the document as it came; 16 doctored rules. ~2 s
   { id: 'GAMEPREM', file: '_gameprem_check.js', tier: 'core' },
+  // WS-156 (the user 1 Dec: the DC-3 loaded in the club "updates the OUTSIDE mesh rather than transferring me"): a build the
+  // room's door cannot take goes to a hangar of yours that takes it (the sandbox's HOME.2), the player with it - no building
+  // re-shelled; a sandbox HOME left re-shelled as the works comes back the club; the page's sandboxWideRoom scanned. ~1 s
+  { id: 'WS156', file: '_ws156_check.js', tier: 'core' },
   // HANGAR-STORAGE (G2690, futureDesigns/game/HANGAR-STORAGE-2026-10-10.md): every building's slots from its shell (club
   // 2 / works 4 / field 0 inside; the apron to the cooked spots, max 6), the ONE move (floor / inside / outside / long,
   // free; a full target refused with its reason), the PLAYER_V 3 migration both ways (nothing lost), long-term never
