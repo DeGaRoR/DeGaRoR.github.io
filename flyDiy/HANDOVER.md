@@ -320206,6 +320206,53 @@ The user's answers to wave D's questions (via A0, 29 Nov):
   planes are born with both null (`_new_plane.js` compose). GATE NEWPLANE: the boom-root ring meets the cabin within
   20 mm, top and bottom. Saved builds carry numbers and do not move.
 
+## READY ws068-mount (FLAGSHIP, Sun 29 Nov 2026; on master L40P e58dfaa99) - claude/ready/ws068-mount, for L40R. WS-068 stays OPEN (partial fix: the engine)
+- THE USER (29 Nov): the Chinook's "severe shaking ... the engine shakes fore aft"; their chinook_modified_5 moved the engine block 33 cm fwd / 35 cm down to stand over the cabin's last ring, and the plain pusher mount (61_gen_frame) ties the ENG pair to ONE ring: all four bearers within 5 deg of vertical, a mechanism along the thrust line.
+- FIX (61_gen_frame, pusher branch): when the nearest ring's bearers lean under ~17 deg fore-aft, the pair is also tied to the neighbour ring's TOP corners (4 steel bearers, billed as bearers). A mount that already leans is its bytes. (All four corners of the second ring were tried first: +4.95 kg aft, REALBAND's min static margin 0.83 -> 0.24; the lower two carried little.)
+- NEW ROW aid.mount (64c, safe tier): the engine's bearers' stiffness share along the thrust line (sum k (d.x)^2 / sum k), FAIL under GEN_AIDS.mountShare 3 %. Fleet: stock Chinook 25.8 %, push-pull fixture 4.7 % (the lowest), Twin_busher_4b 6.3 %, Archaeopteryx 53 %, Stearman 74 %, Cessna 64 %, Cubs 85 %; the user's one-ring mount 0.8 % FAILS. Wing nacelles' up-down 0.2-2.5 % is reported, not judged. GATE AIDS: MOUNT section (row, one-ring fails, flown 3 mm under full thrust vs 168, 0 mm left after a kick vs 52).
+- AIRBORNE, a real page (headed, RTX 3080; shake_rig2: Expert AP circuit then a hand pass), the user's chinook_modified_5, the engine's fore-aft offset from the cabin, full range (p1-p99):
+    master e58dfaa99: stopped 101 mm (0) | taxi 541 (303) | in the air 536 (381), the median 25 cm FORWARD of its rest - the prop disc into the cabin's aft (the user's screenshot, crosswind 283 m)
+    this branch:      stopped 4 (4)      | taxi 13 (4)    | in the air 17 (15), the median at rest
+  The user, watching both live: "The engine does not move in taxi, it's good."
+- STILL OPEN (WS-068, next): the fin rocks sideways against the cabin (in the air 300 mm range, master 366), the wings and tail sway, the tail pole snapped in the hand pass's turn on both runs, the tail wheel stands 1-2 cm high; the strut tanks (their own ready). Design vs generator: being measured on the stock card.
+- GATES, master vs this by check name: SAME except
+    REALBAND: chinookm empty +1.85 kg (cgMAC, sm inside the band) - RE-PINNED with --write --reason (the bearers' steel; history row 2026-11-29); no other plane moved.
+    ENGCONFIG: red on master, the same two rows red here; only their fingerprints move (chinook_2026-09-21_corrected, build_v8_pusher_2026-09-11 gain the 4 bearers). Not re-pinned (a re-pin would clear master's red).
+    TAILWHEEL K5 (the Chinook as a Lazair, the AP circuit's roll-out): 8.1 -> 179.9 deg. A KNIFE-EDGE ON MASTER TOO, A0's ruling (a): carried red, not re-pinned, the roll-out's robustness goes to WS-065b. The same circuit under +-2 cm tip-wheel span / +-1 deg cant (roll-out deg):
+        master: 13.3, 11.7, 179.4 (stCant -24), 23.5, 8.1 (as is) - 2 of 5 over 20
+        branch:  3.9, 11.2, 12.6, 179.4 (stCant -26), 179.9 (as is) - 2 of 5 over 20
+      the tip wheels swing 10-18 deg at touchdown and the AP loses it.
+    PLANELISTS: the Lazair fixtures (master's, LAZAIR-TWIN).
+- BIT-IDENTITY: 13 cards gain bearers, all Chinook-type pushers - committed: builds/chinook_2026-09-21_corrected.json, builds/candidates/build_v8_pusher_2026-09-11.json, tools/fixtures/test_copies/build_v10_birdman_2026-09-18.json, build_v10_engcfg_pushpull_2026-10-22.json; the rest are the user's private test copies. Every other card's beams are master's.
+
+## READY ws109-final (PILOT, Mon 30 Nov - Tue 1 Dec 2026; on master edde7ef2b) - claude/ready/ws109-final
+WS-109 (the approach) + WS-112 (the altiports' landing roll), the user's register 29-30 Nov via A0. One file of flight code: src/core/43_pilot.js.
+- THE APPROACH: the last turn's bank capped and the final stabilised (every fleet circuit rolls out 30 s or more from the aim); the
+  sink may grow to recover a high path (vsDnHi, highRegain: no throttle added in the last turn when already high); go-arounds rare.
+- THE CHINOOK onto 02/20 (stock card, w2): a power flare (the throttle eased, not cut, through the flare). Expert: down first time,
+  47 m past the aim, touchdown sink 0.75-0.96 m/s over the runs (the user: "well under 1 m/s"). The Student's take-off is rejected
+  by the branch physics ("not accelerating") - its landing is not judged, said in the gate.
+- THE ALTIPORTS (the user: "land faster, and push the throttle directly when touching down ... You can't let the plane slowdown"):
+  an uphill energy plan (upE) ONLY on a hill full power cannot start the aeroplane up from rest (its steepest 10 m vs static T/W):
+  the approach faster (Vbase up to 1.4x), the flare a level-off over the ground ahead, power on at the first wheel down, the roll
+  held up the grade on the throttle (slopeRollV 3 m/s) to the top. If it cannot climb (backward, stuck 2 s, or the nose swung
+  20 deg off the roll - the ground-loop guard), it PARKS ON THE BRAKES (STOPPED on a grade over 2 % = full brakes, never 0.25).
+  The taxi on to the level part (G630.1) now reports how it ended (slopeRoll parked-taxi / top / timeout).
+  Mountainside (w4, 33 %): Expert to the top (2 m short), Student parked (ground loop guard, 82 m short, back 1 m).
+  Skyline (tw_ski): Expert to the top on power (108 m, 2 m short, sink 0.44); Student landed long (193 m in, sink 2.44), stopped
+  on 3.7 %, the taxi parked it on the brakes 10 m short of the level part, back 0 m (the user: "student could fail that").
+  Ardent (mt_strip) is SNOW - NOT FLYABLE ON WHEELS, whatever the pilot: a wheeled Jodel noses over at 14.5-19 m/s (0.65-1.1 g of
+  deceleration; master's slow arrival pitched to -49 deg in 1.2 s on idle). It is the skis' strip: GATE SKISARDENT.
+- GATE WS109 (tools/_ws109_check.js, in run_gates, sharded; each row flown as ONE job so a shard judges a whole row) + --selftest
+  (the flights before the fix, edde7ef2b, go red on rows 1, 3, 4). Rows: 1 the Chinook, 2 stabilised finals, 3 no go-arounds,
+  4 Mountainside + Skyline (Expert to the top; Student top or parked; back <= 3 m; no capsize), 5 the roll forced to 0.12 of
+  throttle parks, never rolls back. tools/final_probe.js = one cell per process; pilot_trace gains --hold, --roll-thr-cap,
+  the flare columns and slopeRoll (its default run unchanged).
+- GATES: ALTIPORT, SLOPE, WS109 flown on the branch: SLOPE PASS, WS109 PASS, ALTIPORT = master's own lines only. The battery's
+  other reds are ALL master's own by check name (the trains' L40R/L40S logs): STOL, TAXICLEAR 11c, TAILWHEEL I, ROUGHWHEEL,
+  ALTIPORT 2b/3/4/5b, TOW archaeopteryx, SKISARDENT (its fixture deleted in a052552dd), PILOTMATRIX Cub cells (the baseline is
+  stale on master: the base core flies them identically).
+- LOGS: D:/Dev/pilot_runs/ws109 (jobN = the gates, jobO = the Skyline probe, jobP = WS109's Skyline shard after the report fix).
 ## L40R (A0, Sun 29 Nov 2026, evening) - perf-lead-13/14/15, the Chinook take-off freeze (WS-092), the Lazair thrust (WS-065), the phone loop (WS-051/052/086/091/096), editor wave D (22 entries + WS-041 + WS-011), radio Jolene live (WS-104)
 - Merged on 9a3445ea9 (L40Q): perf-lead-13 (holds -11/-12: GARAGEFIRST race, WS-056 fog drift, the standing load row), ws092-068-chinook, ws065-lazair-thrust, mobile-loop-3b (holds -1/-2/-3), editor-wins-5 (holds 1-4), radio-live-1, perf-lead-14, then LATE perf-lead-15 (farslots OFF by default again - the user saw the far ground see-through; the index-buffer type fix and farslots ON come in L40S). Conflicts: aeroskin's export list (both kept), HANDOVER (union), built files (rebuilt).
 - WS-068 ws068-mount TAKEN OUT (reverted on the train): pilot_trace's raw-spec take-off of the stock Chinook off HOME refused (0.02-0.23 m/s^2) with it. FLAGSHIP: not drag or thrust (same 2.0-2.2 m/s^2 at full power, flat); the AP's take-off-roll directional loop (rudder +-0.5 at ~1 Hz, the tail wheel's breakout) is a knife edge on master too (base escapes at 6 s) and the mount's +1.85 kg aft tips it. The game's own host lifts off at 15 s on both. The mount + FLAGSHIP's axes fix go together in L40S; the roll loop goes to A0's gear & taxi package (WS-110 / WS-065b / K5).
@@ -321128,6 +321175,39 @@ the graphics preset and renderer (WebGPU / reversed-Z / log depth), day or night
   the other pilot_trace callers are. No flight changes.
 
 
+## READY claude/ready/gear-taxi-a-1 (PILOT, 2 Dec 2026) - GEAR-TAXI a1 a2 a4 a7, the autopilot side (base 94796d2f6)
+Only src/core/43_pilot.js and 39b_servos.js (the pilot's). Plan: D:/Dev/flydiy-notes/GEAR-TAXI-NOTES-2026-11-29.md.
+- a1 THE LINE-UP AT TAXI SPEED: a steerable tail wheel (twSteer > 0, twMode <= 2) more than 0.26 rad off the line under
+  lineArmV (3 m/s) is held to a walking speed (lineHoldV 2.5, a throttle governor) until lined up, then the power; the
+  high-thrust ones (static T/W > lineupTW) keep G2829's hold, which now RISES while the aeroplane is stuck (lineStuckV 0.5,
+  lineStuckK 0.1/s: GATE SKIS' Carbon Cub stood in powder at 0.35).
+- a2 THE CASTORING BRAKE UNSATURATED: G3800's differential brake on a castoring tail wheel is now full at brakeCastE (60
+  deg), damped by the yaw rate (brakeCastTd 0.8 s), faded out by half VTailUp (was +-0.8 bang-bang: the Chinook swung
+  -84 -> +43 -> -25 deg, breaking out at each swing). THE FORK CAUGHT: near the line (brakeCatchE) the rudder sets the
+  steering arm on the castoring fork so the pawl drops in - only where the arm can meet it (|fork| < twSteer drMax + E) and
+  only on a taxi's power (<= 0.5: GATE TOUR 6's Cub chased the fork in a full-power roll and looped).
+- a4 THE PIVOT GUARD: G3077's toe brake past the rudder's stop is not used on a taildragger's tail-down roll under
+  brakeDVTail x VTailUp while in a TURN (|e| > brakeCatchE): it made a braked pivot of the Chinook's 84-deg line-up; a
+  lined-up roll keeps it (GATE TOUR 6: the Cub's roll needs its 0.19).
+- a7 A LIGHT LOCKABLE TAXIES LOCKED: a lockable wheel on an aeroplane under twLockHeavyM (3000 kg) taxies locked (steered)
+  and unlocks only for a pivot (BX) or a held full rudder; the heavy ones (the DC-3) unlock to taxi as before.
+- Measured (gear_trace, Jolene HOME, 25 s): Chinook (builds/chinook_2026-09-21_corrected) Expert and Student off HOME:
+  master REJECTS the take-off (0.17 m/s2, 727 m); here lift-off 22.9 / 22.2 s (2 tail-wheel breakouts each). Jodel 16.8 s
+  (master 17.2), Cub 17.0 (16.1). STOL Chinook taxi: locked throughout, 0 breakouts, lift-off 64.5 s. GATE SKIS' Carbon
+  Cub in powder lifts off at 9.65 s as on master. TOUR 6 (the user's Cub off East Point): PASS (lands at Jumbo Mine).
+- Gates on 2aad61564 vs master by check name (L40S chunks + a master base run, FAIL rows normalised): TAILWHEEL, TAKEOFF,
+  TAXICLEAR, LINEUP, STOL, SKIS, DMGTYRE, PILOT, PILOTCANFLY, PILOTACT, SOFTGROUND, ROUTE, DESTTO, TOUR (shards 0, 2, 3),
+  TOW, ALTIPORT, SLOPE, ROUGHWHEEL, PILOTMATRIX, PILOTS, ARCHETYPES - NO row red here that is not red on master (the
+  reds named: TAILWHEEL's metal Cessna / Jodel taxi-turn / Cub crosswind rows, TAXICLEAR I + K5, STOL's stale cards,
+  TAKEOFF 11c, DMGTYRE, ALTIPORT, ROUGHWHEEL C, DESTTO career:cub@w3, ARCHETYPES Chinook/Caravan/Archaeopteryx/LS4,
+  ROUTE fly:metal, TOW's archaeopteryx + tow.js page). TOUR shard 1 (the C172 tw_ski > w2 leg's 1800 s timeout) is
+  master's own: master's run of that shard hit the 3600 s spawn limit with no verdict; no trike path is touched here.
+- NOT here (owed, A0's order): a dedicated gate row for the Chinook off HOME (with PLAN 3's one ground-turn law, which
+  will gate pedal / castor / brake / differential power together); PLAN 2 (the trike nose wheel's castor past the
+  pedal stop, 30_solver) is its own ready. pilot_trace starts at nv_strip (Cub) and w2 (Chinook) are placement faults
+  of the tool (TOUR flies its own way) - the ws109 note's w2 Student numbers came off such a start.
+
+
 ## READY claude/ready/ws109-final-gate-verdict (PILOT, 2 Dec 2026) - GATE WS109's verdict line (base the ws109-final ready 6779e4487)
 - tools/_ws109_check.js printed `GATE WS109 [shard i/4]: PASS`; run_gates.js accepts only `^GATE WS109: PASS$` (G2520), so a
   sharded WS109 read FAIL in run_gates even with every row green (seen on ws109-final-2, 2 Dec: all four shards PASS, the
@@ -321220,3 +321300,23 @@ The user 2 Dec, ready 3 of 3, in its revised shape ("stick feel is useless, all 
 - SWITCH SYNC (A0 2 Dec: "a real sim syncs to the physical position"): input.syncSwitches fires every switch binding's end as the switch stands, the OFF ends first then the ON ends (a 3-position flap switch at DN: MID then DOWN). app.js asks at a flight's start and a takeover (syncSwitchesLater); the frame loop runs it once the flight is live (syncSwitchesDue) - the flaps only on the ground and stopped (< 1 m/s: never mid-roll-out), the lights and the master anywhere. The edges' own first-sight rule stays (plugging a stick in fires nothing).
 - GATE INPUT 211/211 (the old rows re-pinned with the reason in place: the takeover, the HOTAS preset, the key ramp and the ownership read on the hand / with a linear roll curve; the WS-163 rows become HOTAS-3's: defaults, every source through the curve once, a binding's expo moved once, linear / invert / deadzone / saturation, the clamps, reset, a lever bit-exact and shaped, a button's ramp, the feel's and the ramp's migrations kept once; the switch sync - waits for its due call, fires as it stands, OFF ends first, once, no flaps in the air; the panel's chip, editor and reset; no stick-feel slider). NEGATIVE: on master's input.js the file throws at its first curve call (no curve API) - FAIL with no PASS line. UISMOKE + UISMOKE-PHONE PASS. The editor checked in a real browser (index.html): the S-curve, the live dot at the key's 0.35 -> 0.196, the controls, yaw 'smooth 0.30'.
 - NOT EXERCISED IN A FLIGHT HERE: the switch sync's call sites (a flight's start, a takeover) - the model's side is gated.
+
+## READY claude/ready/ws109-final-2 (PILOT, 2 Dec 2026) - WS-109's Student rows after ws076 (A0's order; L40U shipped them KNOWN)
+Branch = the ws109-final ready + origin/master + claude/ready/gear-taxi-a-1 + claude/ready/ws109-final-gate-verdict, merged
+(gear-taxi and this ride L40V together). The bisect (L40U, 1 Dec): the Jodel Student rows went red at 66fc5e254 (L40T,
+ws076-tailwheel-model); the Chinook Student's landing was exposed from ed20a638e (L40R's ws068-mount revert: its take-off,
+rejected on the ready, now flies).
+- THE JODEL STUDENT at w4 (capsized: the nose swung off the 31 % roll, parked sideways, rolled over) and at Skyline (null: a
+  softer, later touch rolled 7 m past the end): on gear-taxi-a-1's tail-wheel handling both PARK on the brakes (w4 84 m short,
+  Skyline 35 m short, no roll-back past 1 m, no capsize) - the gate's row 4 ("reaches the top or parks on the brakes"). No
+  code of this branch's own for it: that is why gear-taxi-a-1 is merged here.
+- THE CHINOOK STUDENT onto 02/20 (1 GA at 69 m: slipped down from 8 m high at the slope's -4.3 m/s, it met the slope still
+  sinking 3.0 against 2.54 and decisionK 0.5 gave it one second): 43_pilot's stabilised gate no longer judges the SINK for
+  regainArrestS (6 s) after the high regain while it is coming off (and under sinkMax); the height off the slope is judged
+  as before. And on a high thrust line the flare's hold-off asks 0.1 m/s less (flareSinkHT 0.25: nothing floats it, the ask
+  is the touch plus the hand's lag). Student: 0 GA, 64 m past the aim, sink 0.97 m/s (was 1 GA, 83 m, 1.1); Expert 50 m, 0.90.
+- Gates (fix vs the same tree without the two pilot commits, FAIL rows by name): WS109, ALTIPORT, SLOPE, PILOT, PILOTACT,
+  PILOTMATRIX, ROUTE, DESTTO, ARCHETYPES, TOW - the only difference: the 3 chinook:w2:student rows red on the base, green
+  here. GATE WS109 in run_gates: PASS (with the verdict-line fix). The rest are master's own (ALTIPORT, DESTTO career,
+  ROUTE fly:metal, ARCHETYPES Chinook/Caravan/Archaeopteryx/LS4, TOW archaeopteryx + timeout, PILOTMATRIX).
+- Honest margin: the Student's 0.97 m/s is under the 1.0 row by 0.03.
