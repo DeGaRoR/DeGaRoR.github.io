@@ -321126,3 +321126,9 @@ the graphics preset and renderer (WebGPU / reversed-Z / log depth), day or night
   never reads one - each cell is a pilot_trace.js process on that file, and pilot_trace loads it through _load_build.js.
   Declared on the gate's viaPilotTrace door (the gate checks the declared tool calls pilot_trace), as pilot_matrix and
   the other pilot_trace callers are. No flight changes.
+
+
+## READY claude/ready/ws109-final-gate-verdict (PILOT, 2 Dec 2026) - GATE WS109's verdict line (base the ws109-final ready 6779e4487)
+- tools/_ws109_check.js printed `GATE WS109 [shard i/4]: PASS`; run_gates.js accepts only `^GATE WS109: PASS$` (G2520), so a
+  sharded WS109 read FAIL in run_gates even with every row green (seen on ws109-final-2, 2 Dec: all four shards PASS, the
+  table FAIL). The shard tag now prints on its own line, as GATE TOUR's. No row changed.
