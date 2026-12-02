@@ -123,6 +123,9 @@ if (argv.includes('--selftest')) {
   }
   const F = judge(R);
   try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) {}
-  console.log('GATE WS109' + SHD.tag + ': ' + (F.length ? 'FAIL (' + F.length + ')' : 'PASS'));
+  // (the verdict line is run_gates.js's contract, `^GATE <ID>: PASS$`: a shard's tag inside it never matched - every sharded
+  // run read FAIL whatever its rows, L40U 2 Dec; the tag on its own line, as GATE TOUR's)
+  if (SHD.tag) console.log('  (' + SHD.tag.trim() + ')');
+  console.log('GATE WS109: ' + (F.length ? 'FAIL (' + F.length + ')' : 'PASS'));
   process.exit(F.length ? 1 : 0);
 }

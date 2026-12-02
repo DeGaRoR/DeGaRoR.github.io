@@ -320161,3 +320161,9 @@ WS-109 (the approach) + WS-112 (the altiports' landing roll), the user's registe
   ALTIPORT 2b/3/4/5b, TOW archaeopteryx, SKISARDENT (its fixture deleted in a052552dd), PILOTMATRIX Cub cells (the baseline is
   stale on master: the base core flies them identically).
 - LOGS: D:/Dev/pilot_runs/ws109 (jobN = the gates, jobO = the Skyline probe, jobP = WS109's Skyline shard after the report fix).
+
+
+## READY claude/ready/ws109-final-gate-verdict (PILOT, 2 Dec 2026) - GATE WS109's verdict line (base the ws109-final ready 6779e4487)
+- tools/_ws109_check.js printed `GATE WS109 [shard i/4]: PASS`; run_gates.js accepts only `^GATE WS109: PASS$` (G2520), so a
+  sharded WS109 read FAIL in run_gates even with every row green (seen on ws109-final-2, 2 Dec: all four shards PASS, the
+  table FAIL). The shard tag now prints on its own line, as GATE TOUR's. No row changed.
