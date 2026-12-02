@@ -137,3 +137,9 @@
   .ctlRow { grid-template-columns:1fr; }
   .ctlRow .bar { grid-column:1; }
 }
+/* HOTAS-3: the curve chip and the curve editor (the graph, the live dot, its controls) */
+#ctlPanel .chips button.curveChip { padding:2px 7px; font:500 10px/1.4 'IBM Plex Mono', monospace; color:var(--ed-dim); }
+#ctlPanel .chips button.curveChip.on { color:#e8a25a; border-color:rgba(232,162,90,.6); }
+#ctlPanel .tune.curve { display:flex; flex-wrap:wrap; gap:10px; align-items:flex-start; }
+#ctlPanel canvas.curveG { width:168px; height:112px; background:rgba(0,0,0,.25); border-radius:3px; flex:0 0 auto; }
+#ctlPanel .curveK { display:flex; flex-direction:column; gap:4px; min-width:180px; flex:1 1 180px; }

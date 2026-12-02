@@ -254,8 +254,44 @@
   // 0.13-0.27 s) - the hand wrote the stick straight onto the surface at full authority, no curve. NO surface rate limit
   // (a lag is what a pilot-induced oscillation feeds on). A pad axis with its own binding expo (the HOTAS preset) is
   // curved there and not again here
-  const OPTS = { brakeSteer: false, feel: 0.5 };
-  const FEEL_YAW = 0.6;
+  const OPTS = { brakeSteer: false };
+  // HOTAS-3 (the user 2 Dec: "stick feel is useless, all controls go through a curve" - "every control comes with a
+  // default curve: smooth for controls, linear for lights"): EVERY ACTION HAS ITS OWN CURVE - { dead, expo, sat, inv }:
+  // the dead band about the centre (an axis) or the idle end (a lever, a button's ramp), the expo (1 - e) x + e x^3 (WS-163's
+  // shape: the gain round neutral 1 - e, full travel kept), the saturation (the most it gives: sat x full), the invert.
+  // EVERY SOURCE bound to the action goes through it once (a pad or HOTAS axis, the keys' ramp, a held button's ramp).
+  // The defaults: pitch and roll smooth (0.5, WS-163's), yaw 0.3 (WS-163's shipped 0.6 x 0.5 - the rudder the player has
+  // today), the head's look smooth (0.5); the rest linear (the throttle and the levers, the brakes, the trims, the
+  // dimmers). The profile stores only what the player changed (profile.curves[id]); 'reset to default' drops it.
+  // The old 'stick feel' (WS-163's opts.feel) maps once onto pitch / roll / yaw and is dropped; a binding's own expo
+  // (the HOTAS preset's, before HOTAS-3) moves once into its action's curve - never a second curve
+  const CURVE_ZERO = { dead: 0, expo: 0, sat: 1, inv: false };
+  const CURVE_DEF = { pitch: { expo: 0.5 }, roll: { expo: 0.5 }, yaw: { expo: 0.3 }, headYaw: { expo: 0.5 }, headPitch: { expo: 0.5 } };
+  const curveDefault = id => Object.assign({}, CURVE_ZERO, CURVE_DEF[id] || {});
+  const curveClean = (c, id) => {
+    const d = curveDefault(id), o = c && typeof c === 'object' ? c : {};
+    return { dead: clamp(fin(o.dead, d.dead), 0, 0.5), expo: clamp(fin(o.expo, d.expo), 0, 1),
+             sat: clamp(fin(o.sat, d.sat), 0.1, 1), inv: o.inv == null ? d.inv : !!o.inv };
+  };
+  const curveSame = (a, b) => a.dead === b.dead && a.expo === b.expo && a.sat === b.sat && !!a.inv === !!b.inv;
+  // the curve on a value in the action's own range (lo..hi): a centred action (lo < 0) about 0, a lever from its lo
+  function curveRun(C, a, x) {
+    if (!C.dead && !C.expo && C.sat === 1 && !C.inv) return x;              // linear: the value as it was, to the bit
+    if (a.lo < 0) {
+      let v = clamp(x / (a.hi || 1), -1, 1), m = Math.abs(v);
+      m = m <= C.dead ? 0 : (m - C.dead) / (1 - C.dead);
+      m = ((1 - C.expo) * m + C.expo * m * m * m) * C.sat;
+      v = Math.sign(v) * m;
+      if (C.inv) v = -v;
+      return v * (a.hi || 1);
+    }
+    const span = (a.hi - a.lo) || 1;
+    let u = clamp((x - a.lo) / span, 0, 1);
+    u = u <= C.dead ? 0 : (u - C.dead) / (1 - C.dead);
+    u = ((1 - C.expo) * u + C.expo * u * u * u) * C.sat;
+    if (C.inv) u = 1 - u;
+    return a.lo + u * span;
+  }
   const REPEAT_DELAY = 0.4;
   const ACTIVE_FOR = 5;             // seconds an input keeps the stand's sweep off
 
@@ -267,7 +303,7 @@
         ? Object.assign({ dev: 'keyboard', type: 'keys' }, a.keys)
         : { dev: 'keyboard', type: 'key', code: a.keys.key }];
     }
-    return { v: VERSION, bindings: b, rates: Object.assign({}, RATES), opts: Object.assign({}, OPTS) };
+    return { v: VERSION, bindings: b, rates: Object.assign({}, RATES), opts: Object.assign({}, OPTS), curves: {} };
   };
   const DEFAULTS = defaults();
 
@@ -407,7 +443,20 @@
       for (const k in RATES) out.rates[k] = (k in RATES_OLD && raw.rates[k] === RATES_OLD[k]) ? RATES[k] : clamp(fin(raw.rates[k], RATES[k]), 0.05, 50);
     if (raw.opts && typeof raw.opts === 'object')
       for (const k in OPTS) if (typeof raw.opts[k] === typeof OPTS[k]) out.opts[k] = raw.opts[k];
-    out.opts.feel = clamp(fin(out.opts.feel, OPTS.feel), 0, 1);
+    // HOTAS-3: the player's curves, cleaned; then the migrations (each once: what they move is gone after)
+    if (raw.curves && typeof raw.curves === 'object')
+      for (const id in raw.curves) if (BY_ID[id]) { const c = curveClean(raw.curves[id], id); if (!curveSame(c, curveDefault(id))) out.curves[id] = c; }
+    // WS-163's stick feel -> pitch / roll at feel, yaw at 0.6 feel (unless the player has a curve there already)
+    const fe = raw.opts && typeof raw.opts.feel === 'number' ? clamp(raw.opts.feel, 0, 1) : null;
+    if (fe !== null) for (const [id, e] of [['pitch', fe], ['roll', fe], ['yaw', 0.6 * fe]]) if (!out.curves[id]) {
+      const c = Object.assign(curveDefault(id), { expo: +e.toFixed(3) });
+      if (!curveSame(c, curveDefault(id))) out.curves[id] = c;
+    }
+    // a binding's own expo (the HOTAS preset's before HOTAS-3) -> its action's curve, the binding's set to 0
+    for (const id in out.bindings) for (const b of out.bindings[id]) if (b.type === 'axis' && b.expo > 0) {
+      if (!out.curves[id]) { const c = Object.assign(curveDefault(id), { expo: b.expo }); if (!curveSame(c, curveDefault(id))) out.curves[id] = c; }
+      b.expo = 0;
+    }
     return out;
   }
 
@@ -636,6 +685,8 @@
       save();
     }
     function setBinding(id, b) {
+      // HOTAS-3: a binding handed in with its own expo (an old export, a script) gives it to the ACTION's curve, once
+      if (b && b.type === 'axis' && fin(b.expo, 0) > 0 && BY_ID[id]) { setCurve(id, { expo: clamp(fin(b.expo, 0), 0, 1) }); b = Object.assign({}, b, { expo: 0 }); }
       const n = normalise({ bindings: { [id]: [b] } }).bindings[id];
       if (!n || !n.length) return false;
       const list = profile.bindings[id] || (profile.bindings[id] = []);
@@ -646,12 +697,13 @@
       return true;
     }
     function setProfile(p) { profile = normalise(p); save(); }
+    // HOTAS-3: the preset is values of the pitch and roll CURVES (0.6 / 0.4), the bound axes at full authority - never a
+    // second curve on the binding
     function hotasPreset() {
       let count = 0;
-      for (const [id, expo] of [['pitch', 0.6], ['roll', 0.4]])
-        for (const b of profile.bindings[id] || []) if (b.type === 'axis') {
-          b.expo = expo; b.gain = 1; count++;
-        }
+      for (const id of ['pitch', 'roll'])
+        for (const b of profile.bindings[id] || []) if (b.type === 'axis') { b.expo = 0; b.gain = 1; count++; }
+      if (count) for (const [id, e] of [['pitch', 0.6], ['roll', 0.4]]) profile.curves[id] = Object.assign(curveOf(id), { expo: e });
       save();
       return count;
     }
@@ -662,6 +714,40 @@
         const r = rawAxis(b.dev, b.index);
         if (r !== null) s.last[b.dev] = mapBinding({ ...b, expo: 0, gain: 1 }, r, BY_ID[id]);
       }
+    }
+    // HOTAS-3: an action's curve (the player's, else its default), set, reset
+    function curveOf(id) { return profile && profile.curves && profile.curves[id] ? Object.assign({}, profile.curves[id]) : curveDefault(id); }
+    function setCurve(id, c) {
+      if (!BY_ID[id]) return false;
+      const n = curveClean(Object.assign(curveOf(id), c || {}), id);
+      if (!profile.curves) profile.curves = {};
+      if (curveSame(n, curveDefault(id))) delete profile.curves[id]; else profile.curves[id] = n;
+      save(); return true;
+    }
+    function resetCurve(id) { if (profile.curves) delete profile.curves[id]; save(); return true; }
+    // HOTAS-3 (A0 2 Dec: "a real sim syncs to the physical position"): A MAINTAINED SWITCH TAKES THE AEROPLANE TO WHERE IT
+    // STANDS - once, at the flight's start or a takeover: every switch binding fires its end as the switch is now. The
+    // OFF ends first, then the ON ends (a 3-position flap switch held DN: UP's release says MID, DN's press says DOWN -
+    // DOWN wins). o.ground false (in the air, or rolling out): the flaps are not moved; the lights and the master are
+    let syncWant = false;
+    function syncSwitches(o) {
+      const ground = !(o && o.ground === false), offs = [], ons = [];
+      for (const a of ACTIONS) {
+        if (a.kind !== 'step') continue;
+        for (const b of profile.bindings[a.id] || []) {
+          if (!b.sw || (b.type !== 'button' && b.type !== 'hat')) continue;
+          let on = null;
+          if (b.type === 'button') { const r = rawBtn(b.dev, b.index); on = r === null ? null : r; }
+          else { const r = rawAxis(b.dev, b.index); on = r === null ? null : Math.abs(r - b.at) < 0.1; }
+          if (on === null) continue;                                                // the device is not here
+          const to = on ? (a.sw && a.sw.on) || a.id : (a.sw && a.sw.off) || null;   // (a toggle without ends: ON only)
+          if (!to || (!ground && /^flapSet/.test(to))) continue;
+          (on ? ons : offs).push(to);
+          const S0 = S[a.id]; if (S0) (S0.sw || (S0.sw = {}))[b.dev + '|' + b.type + '|' + b.index + '|' + (b.at == null ? '' : b.at)] = on;
+        }
+      }
+      for (const id of offs.concat(ons)) fireQ.push(id);
+      return offs.length + ons.length;
     }
     function resetDefaults() { profile = defaults(); save(); }
     const exportJSON = () => JSON.stringify(profile, null, 1);
@@ -779,7 +865,7 @@
               const rate = want === 0 ? R.release : R.centre;
               s.kb += clamp(want - s.kb, -rate * dt, rate * dt);
             } else if (a.shape === 'latch') {
-              if (kbTouch && s.owner !== 'keyboard') s.kb = s.out;   // step from where it is
+              if (kbTouch && s.owner !== 'keyboard') s.kb = fin(s.raw, s.out);   // step from where it is (HOTAS-3: the hand's, uncurved)
               if (mx) s.kb = a.hi; else if (mn) s.kb = a.lo;
               else if (pos !== neg) s.kb = clamp(s.kb + (pos ? 1 : -1) * R.latch * (a.hi - a.lo) * dt, a.lo, a.hi);
             }
@@ -794,6 +880,7 @@
           else if (padOwn !== null) s.out = padOwn;
           else if (kbBind) s.out = s.kb;      // a released key centres; a lever holds
           s.out = clamp(fin(s.out, a.lo), a.lo, a.hi);
+          s.raw = s.out; s.out = curveRun(curveOf(a.id), a, s.out);   // HOTAS-3: the action's curve, every source once
           s.live = padMoved || (padOwn !== null && s.owner !== 'keyboard');
         } else {
           // button / step: any digital source pressed; an axis on a button
@@ -826,7 +913,8 @@
             // (G2480: the ramp is each button's own - the toe brakes ramp apart from the pair)
             const ramp = a.ramp || { on: 4, off: 6 };
             s.ramp = digital ? Math.min(1, s.ramp + ramp.on * dt) : Math.max(0, s.ramp - ramp.off * dt);
-            const out = Math.max(s.ramp, analog);
+            const out0 = Math.max(s.ramp, analog), out = curveRun(curveOf(a.id), { lo: 0, hi: 1 }, out0);   // HOTAS-3
+            s.raw = out0;
             if (digital || analog > 0.05) touchedAt = t;
             if (a.ctl && (digital || analog > 0.05)) flownAt = t;   // G3325: the brakes are flying it too
             s.out = out;
@@ -891,23 +979,11 @@
     }
 
     // ---- write: the one door into the aeroplane -----------------------------
-    // WS-163: THE STICK FEEL on the hand's value (above, OPTS.feel) - once per source: a pad axis that owns the action
-    // and carries its own binding expo was curved in mapBinding
-    function feelOf(id, x) {
-      const s = S[id], f = clamp(fin(profile.opts && profile.opts.feel, OPTS.feel), 0, 1);
-      const e = id === 'yaw' ? FEEL_YAW * f : f;
-      if (!(e > 0)) return x;
-      if (s.owner && s.owner !== 'keyboard') {
-        const b = (profile.bindings[id] || []).find(q => q.dev === s.owner && q.type === 'axis');
-        if (b && fin(b.expo, 0) > 0) return x;
-      }
-      return (1 - e) * x + e * x * x * x;
-    }
     function write(ctl) {
       if (!ctl) return;
-      ctl.de = clamp(feelOf('pitch', fin(S.pitch.out, 0)) + trim, -1, 1);
-      ctl.da = clamp(feelOf('roll', fin(S.roll.out, 0)) + trimA, -1, 1);
-      ctl.dr = clamp((feelOf('yaw', fin(S.yaw.out, 0)) + trimR) * BY_ID.yaw.scale, -1, 1);
+      ctl.de = clamp(fin(S.pitch.out, 0) + trim, -1, 1);          // (HOTAS-3: the action's curve is on the value)
+      ctl.da = clamp(fin(S.roll.out, 0) + trimA, -1, 1);
+      ctl.dr = clamp((fin(S.yaw.out, 0) + trimR) * BY_ID.yaw.scale, -1, 1);
       ctl.thr = clamp(fin(S.throttle.out, 0), 0, 1);
       // G2480: THE BRAKES, PER MAIN. The pair's brake on both (with the brake-steer option the pedal takes the
       // outside main off: full right pedal leaves the right main alone), each toe brake on its own main, the parking
@@ -983,8 +1059,17 @@
       // HOTAS-2: an action's value (a held button's ramp, an axis' out) - no allocation, read every frame by the head;
       // liveAx: an axis's value while a device owns it (it moved, or it holds it), else null (the dimmers' axes)
       val: id => (S[id] ? fin(S[id].out, 0) : 0),
+      // HOTAS-3: the curves (the editor's), the uncurved hand (the editor's live dot), the switches' sync
+      curve: id => curveOf(id), curveDefault: id => curveDefault(id), setCurve, resetCurve,
+      curveRun: (id, x) => (BY_ID[id] ? curveRun(curveOf(id), BY_ID[id].kind === 'axis' ? BY_ID[id] : { lo: 0, hi: 1 }, x) : x),
+      rawVal: id => (S[id] ? fin(S[id].raw, fin(S[id].out, 0)) : 0),
+      syncSwitches,
+      // (the app asks at a flight's start and a takeover; the frame loop runs it once the flight is live - its fired ends
+      // reach the cockpit only then)
+      syncSwitchesLater: () => { syncWant = true; },
+      syncSwitchesDue: o => { if (!syncWant) return 0; syncWant = false; return syncSwitches(o); },
       liveAx: id => (S[id] && S[id].live ? fin(S[id].out, 0) : null),
-      setOpt: (k, v) => { if (!(k in OPTS) || typeof v !== typeof OPTS[k]) return false; profile.opts[k] = k === 'feel' ? clamp(fin(v, OPTS.feel), 0, 1) : v; save(); return true; },
+      setOpt: (k, v) => { if (!(k in OPTS) || typeof v !== typeof OPTS[k]) return false; profile.opts[k] = v; save(); return true; },
       parkFrom: f => { parkFn = typeof f === 'function' ? f : null; },
       // G364: the cockpit's own hand on a lever (the throttle dragged in the
       // 3D cockpit): the axis takes the value and the mouse owns it until a
