@@ -88,10 +88,16 @@ const TOL = { rel: 0.01, abs: 2 };
 //   - perf-lead-24 (L40U 2 Dec): the herds' far levels instanced - bufferSubData +10 calls / +18 KB a frame, the scene hook;
 //   - ws138-kit-5 (L40U): two runway glow Points on the shared rwyGlowBefore (onBeforeRender +2);
 //   - the winch (WS-126), the buoys (perf-lead-22), the herds' draws: FIXED - their falls are in it.
+//   - ACCEPTED 2 DEC 2026 (PERF-LEAD, A0 "yes to (a)"; perf-lead-29): the L40T uniform rise, TIED BY VALUE to perf-lead-20 - the
+//     user's approved cut (30 Nov, "Yes, make the ready"): its one-state scuff (scuffopt: cub gl.uniform4fv +138 stand / taxi,
+//     cessna +78 stand - fewer programs, the same uniforms uploaded per draw) and its one clear-coat class (ccall: cub
+//     gl.uniform2f +14 stand / taxi, cessna gl.uniform4f +14 stand, gl.uniform2f +17 taxi). The bisect's censuses
+//     (fc-bisect-1201: pl20_on_master_cub, pl20_off_scuffopt / _ccall) put each rise on its option to the count. The 7 rows
+//     left namedRed and their baselines are the counts measured on L40U.
 // THE STEADY VIEWS: the views count once the cover rings' grows have ended (ringsIdle reads `growing`), the grow's cost in its
 // own row (grow.texSubImage2D). NAMED AND OPEN, held RED (the baseline's namedRed - re-applied by --update until they close):
-// WS-154 the new sites' unfrozen statics (three.updateMatrixWorld / updateMatrix, +20 %); the L40T rises still to tie
-// (gl.uniform4fv / uniform2f / uniform4f, the roll-out click's links: likely perf-lead-20).
+// WS-154 the new sites' unfrozen statics (three.updateMatrixWorld / updateMatrix, +20 %); the roll-out click's links (the
+// prop library's cube variants, perf-lead-20's propmaps: perf-lead-28 prelinks them in the roll-out's compile step).
 const ALLOW = [
   // G4180 (GRASS-CARDS, the user 16 Nov: "all mown grass needs to be addressed through grass cards"; variant B on by default, page
   // NfFjULHhqZg4itbvcgQBAS): the lawn ring's cells ask the ground's height at their squares - measured lawn ON vs OFF on one tree
@@ -1429,6 +1435,8 @@ async function main() {
       if (keep.length) newBase.namedRed = Object.assign({}, base.namedRed, { rows: keep });
       console.log('  named reds held: ' + keep.length + ' of ' + base.namedRed.rows.length + ' (the rest closed)');
     }
+    // (base.accepted - the rises taken in with the user's words and a date, perf-lead-29: carried, never re-written)
+    if (base && Array.isArray(base.accepted)) newBase.accepted = base.accepted;
     fs.mkdirSync(path.dirname(BASE_FILE), { recursive: true });
     fs.writeFileSync(BASE_FILE, JSON.stringify(newBase, null, 1) + '\n');
     console.log('  baseline rewritten -> ' + path.relative(ROOT, BASE_FILE) + (base ? ' (' + reds + ' rises, ' + downs + ' falls taken in)' : ' (the first)'));
