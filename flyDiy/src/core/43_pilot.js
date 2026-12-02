@@ -980,6 +980,22 @@ function makePilot(sim, def, world, opts) {
   // that aeroplane now: unlocked to taxi (a free castor, steered by the brakes - 39b groundSteer), locked for the runway
   const SWIV = !!(def && def.params && def.params.twMode === 2) && !trike;
   const TWLK = SWIV;
+  // WS-151 (the user's DC-3, 1 Dec: "The DC-3 taxies like crap. The autopilot overcorrects ... misses the line by metres,
+  // overcorrects again"): THE CASTORING TAXI'S BRAKE IS SCALED BY HOW SLOWLY THE AEROPLANE TURNS. Steered on the toe brakes
+  // (below, TAXI), the yaw answers as the yaw inertia over the brakes' moment: (m kz^2) / (m g mu track/2), so the time is
+  // kz^2 / track (the brakes' grip goes with the weight). The fixed gains (brakeCastK 1, brakeCastD 3) were sized where that
+  // is at most the Cub's 2.25 m; the DC-3's is 4.54 (kz 5.06 m on a 5.64 m track): the heading swung +-25-55 deg at a 13 s
+  // period, the brake slamming +-0.8, and the taxi never got to the runway in 200 s. YAW_R = (kz^2 / track) / 2.25, never under 1
+  // (the Cub, the Chinook, the Jodel fly 1: their taxi to the bit); the gain / YAW_R, the rate term x YAW_R^1.6 (measured on the
+  // DC-3: K 0.5 / D 9 held it within 5 deg on the straights)
+  const YAW_R = (() => { try {
+    const N = def.nodes, M = (def.refs && def.refs.mains) || [];
+    if (!N || M.length < 2) return 1;
+    let m = 0, cx = 0, cz = 0; for (const q of N) { m += q.m; cx += q.m * q.p[0]; cz += q.m * q.p[2]; }
+    cx /= m; cz /= m; let I = 0; for (const q of N) I += q.m * ((q.p[0] - cx) ** 2 + (q.p[2] - cz) ** 2);
+    const zs = M.map(i => N[i].p[2]), tr = Math.max(...zs) - Math.min(...zs);
+    return tr > 0.3 ? Math.max(1, (I / m / tr) / (A.yawRRef ?? 2.25)) : 1;
+  } catch (e) { return 1; } })();
   let piv = null, pivSaid = false, pivN = 0;
   // G3480 (DC-3 TAXI): the time the wheels have not held the route's turn, the turns on the spot it took, said once
   let bsT = 0, bsN = 0, bsSaid = false;
@@ -3026,7 +3042,7 @@ function makePilot(sim, def, world, opts) {
             // (GEAR-TAXI a7: and a LIGHT lockable's locked wheel too - the pin in, the corners are the brakes')
             if (tws && (tws[0] === 1 || tws[1] === 1 || (TWLK && (tws[0] === 2 || tws[1] === 2) && (sim.totalM || 0) <= (A.twLockHeavyM ?? 3000))) && !BX.on)
               c.brakeD = Math.max(-SERVO_GAINS.brakeCastMax, Math.min(SERVO_GAINS.brakeCastMax,
-                SERVO_GAINS.brakeCastK * (SEL.dr - SERVO_GAINS.brakeCastD * SV.eR) / 0.85)); }
+                SERVO_GAINS.brakeCastK / YAW_R * (SEL.dr - SERVO_GAINS.brakeCastD * YAW_R ** 1.6 * SV.eR) / 0.85)); }   // (WS-151: YAW_R above)
           break;
         case 'NONE': c.dr = 0; c.da = 0; break;
         default: break;
