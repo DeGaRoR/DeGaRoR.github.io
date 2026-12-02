@@ -321141,3 +321141,49 @@ the graphics preset and renderer (WebGPU / reversed-Z / log depth), day or night
 - RED, NAMED, BY DESIGN (WS-122 ws122-wing-flex-1: the metal card's strut feet carried through; the USER accepted 2 Dec, "defaults sound ok"): DMGPOD metal gear-up 5 m/s x2 (the pod now torn off at its fittings), DMGFABRIC metal x4, DMGTYRE metal monotone x2, DMGSCAR metal x2, DMGCERT metal 6.49 g strut fitting, TREECRASH metal, ENGCONFIG cessna172r. The references' re-capture is owed to WS-122's owner.
 - RED, NAMED, HARNESS: HOUSEWORKER G844 x3 - NOT the ramp: on base 4e8eae190 the local page in node has all four parked aeroplanes (ob:o1, af_park2, o2, o3) still pending at 120 s; the ramp's +1 entry shifted the timing so local landed o3 and the worker did not (differ ob:o3). The parked capture in node never lands: owner premises / HOUSEWORKER. DMGLOOK jodel trunk-0 "c": a wall-clock row (3.21 ms loaded, 2.51 ms at jobs 1, limit 2 ms).
 - FRAMECOST: bufferSubData 3 -> 13 calls, bytes 768 -> 19072, cub taxi bindBuffer 2 -> 13 (perf-lead-24, by design per PERF-LEAD); onBeforeRender 1 -> 4 (perf-lead-24's scene hook + ws138-kit-5's runway glow Points); draws.main fell 220-250 per row. PERF-LEAD's re-baseline (perf-lead-25-rebase: steady views, a GROW row, the ALLOW rows) follows this train.
+
+## WS-141 - A SNOW STRIP IS THE GROUND'S OWN SNOW, GROOMED (A0 agent, 30 Nov 2026; claude/ws141-snow-runway off origin/master 2b6aaae43, not pushed)
+The user, 30 Nov ~21:25, on Ardent Altiport (mt_strip, look 'powder'): "the snow material for the runway is rubbish, it absolutely
+does not blend" - a flat olive-grey rectangle with hard edges on the bright summit snow. WHY (arithmetic, then the gate): the pavement's
+snow class (SNOW-MUD) recolours fine gravel to ~0.70 white, but snow sat in the SOFT surface type with gravel / dirt / sand / mud, and
+the island's saved runway look is the dirt strips' (sfBright 0.34, sfTint 0.2 at hue 0.23, an olive side): 0.70 x 0.34 x the tint =
+linear [0.25 0.28 0.21], opaque, the ground sunk under it. The wheels' snow spray (surfaceColor) took the same olive; a bumpy snow
+strip also painted grass on its ridge.
+NOW (src/viewer/pavement.js; render_world.js pavSnow; world_rail.js names):
+- snow is its own surface type `sn` (LOOK_GROUPS; ten look keys, neutral by default), so no dirt look reaches it, nor its spray.
+- `snMatch` (1): a snow STRIP or PLATFORM (a material polygon: mt_m_platform, mt_m_helipad) shows the ground's own snow under it, the
+  way a grass strip shows the ground (G2570): opaqueDepth Infinity (the patch not sunk, the splat drawn under it), uMacro.w the match.
+  The mesh draws only a groomed WASH (`snPackA` 0.45: the class's packed snow, a shade greyer, smoother normal, a soft sheen) torn over
+  `snEdge` 3 m (a 13 m wander, 2.4 m and 0.6 m breakup: no rectangle), the passes pressed in (the soft path's lanes / ruts / tread),
+  wind DRIFTS (`snDrift` 1, `snDriftW` 2.5 m: lobes off the sides, the windward side's twice the lee's, a lip catching the light), the
+  paint at 15 %, no puddles and no ridge grass. One texel more in the row (uSnow), no new program.
+- THE COVER IS THE GROUND'S: the snow layer's own law (render_world snowA: GROUND.snow +- 60 m, shed off 25-40 deg) per pixel, the
+  snowline in the snow row (uSnow.w; PAVEMENT.setSnowline(THREE, h) re-applies the snow rows - render_world pavSnow on the world
+  look's snowline and the snow layer, 1e6 with it off). Under it the strip is the bare ground with its passes in earth. The FELT
+  surface is the record's, unchanged (A0's call). No new uniform (GATE PAVEMENT's six held), no new program.
+- COST: GATE PROGRAMS green; GATE FRAMECOST's 139 counters equal to master's by value (559 / 595 programs; its red is master's own -
+  the same 60 red lines on master's sources, A/B in one tree), CONTACT and TERRAINMATCH the same (master's own); GROUNDQUERY red on
+  master (27_premises' anchor gone, not this). Load unchanged (no asset). The pavement program's source grows by the snow block:
+  the table text 89 823 -> 93 615 characters (+4.2 %, +39 lines of the map chunk) - its link time (the boot's heaviest) to be read
+  in the GPU stills slot. GATES (rebased on 0a8b2a973): PAVEMENT, STRIPINC, PREMISES, PROGRAMS, WORLDRENDER, UISMOKE, BUILT,
+  COMMITHYGIENE PASS; earlier on 2b6aaae43 also STRIPWORKER, PAVEXACT, MICRO, DUST, SNOWMUDFX, MUDLADDER, GFXLOOK, STRIPSURF PASS.
+- OWED: the stills from the user's angle (the slope below the strip's low east end, looking west up it to the station), before/after.
+- GATE PAVEMENT: three rows (red on master): snow its own type and white under the island's look; a snow strip reads the ground's snow
+  (matched, not sunk, its row, the law in GLSL.map, the shared snowline); its edge blends (snowWashTwin, the wash's CPU twin: at most
+  snPackA, no step at the edge, 10-90 % over >= 1.5 m, its line wandering >= 0.4 m). And one row that NO OTHER SURFACE MOVED: every
+  other class as a strip, a road and a polygon under the island's look - its row less uSnow, sink depth, side and dust colour - equal to
+  master's (tools/_pave_rows.js; golden tools/fixtures/pave_rows_master.json, captured off 2b6aaae43). LOOK_KEYS 40 -> 55.
+
+## SOFT-LIFT - EACH SOFT CLASS ITS OWN LIFT: GRAVEL BACK TO ITS 0.34 LOOK, DIRT AND SAND KEEP THE 0.76 (A0 agent, 2 Dec 2026; claude/soft-lift off master 23936eedb + WS-141, not pushed)
+The user, 1 Dec ~23:35: "Gravel was great as it was, as well as grass, but dirt and sand needed a colour lift. Can we apply it this
+way ... The gravel looks wrong now, for example the Old Community Runway [w6]". WHY: the scenery 30 export moved the soft surface
+type's ONE brightness (Jolene's pavement.sfBright 0.34 -> 0.76) - gravel, dirt, sand and mud share it; grass is its own type (grBright,
+not in the record) and never moved (L40U's golden 0.34 vs 0.76: only the gravel / dirt / sand / mud rows differ).
+NOW: pavement.js lookOf - a factor per soft class on sfBright, `sfGravelK` / `sfDirtK` / `sfSandK` / `sfMudK` (default 1: every record
+without them draws byte for byte as it did); KNOBS rows in the soft section (the world look's RUNWAY, the editor's PAVEMENT section);
+live through look(). No new material, program or uniform (the row's uWet.yzw). Jolene's record: sfGravelK = 0.34 / 0.76 - gravel draws
+exactly its old look (to 1e-9), dirt, sand and mud keep the 0.76 (mud is the dirt's wet rung). premises_packs.json re-recorded (the
+record's hash only: every cell and tally byte for byte).
+GATE PAVEMENT: the lift row (gravel = the 0.34 look, dirt / sand / mud = the 0.76, grass unmoved, the defaults 1), LOOK_KEYS 55 -> 59,
+the golden re-captured (only gravel's three rows moved). Gates: PAVEMENT, STRIPSURF, PAVEXACT, MUDLADDER, SCENERYED, UISMOKE PASS;
+PREMCOOK green after the re-record; PAVEMENT's coverAt timing check (32 vs 28 ms) was red once under load and green on its re-run.
