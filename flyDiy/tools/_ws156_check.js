@@ -14,7 +14,7 @@
 //                HOME stays byte-identical
 //   3 THE PAGE   app.js sandboxWideRoom (source-scanned): no setShell; playerWideHangar -> playerGoTo -> the floor
 //                follows (storeFloorFollows) -> roomFollow; no other caller of setShell('works') in app.js
-//   node tools/_ws156_check.js              -> "GATE WS156: PASS|FAIL"
+//   node tools/_ws156_check.js              -> "GATE WS156: PASS|FAIL" (a line of its own, run_gates' format)
 //   node tools/_ws156_check.js --selftest   -> each rule doctored in turn must turn a check red
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
@@ -106,5 +106,6 @@ if (process.argv.includes('--selftest')) {
 }
 const r = run(load());
 for (const f of r.fails) console.log('  FAIL ' + f);
-console.log('GATE WS156: ' + (r.fails.length ? 'FAIL (' + r.fails.length + ' of ' + r.checks + ')' : 'PASS (' + r.checks + ' checks)'));
+console.log('WS156: ' + (r.checks - r.fails.length) + ' of ' + r.checks + ' checks hold');
+console.log('GATE WS156: ' + (r.fails.length ? 'FAIL' : 'PASS'));   // (run_gates reads the bare line)
 process.exit(r.fails.length ? 1 : 0);
