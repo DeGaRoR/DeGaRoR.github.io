@@ -946,7 +946,7 @@ function makePilot(sim, def, world, opts) {
   // (sampled once a departure, VPROFILE.topAt); the enroute plan's reactive guard engaged / its count
   let toAccelDone = false, toHoldH = null, depC = null, vpReact = false, toLowT = 0, flcI = 0, flcTh = null, flcVt = null, flcOn = false, flcSet = false, flcSetT = 0, flcRelax = 0;
   let slopeCaptured = false, finalT0 = 0, committed = false, cardAcc = null;
-  let stabT = 0, stabVf = null, stabSf = 0, stabIn = false, stabAbP = null, stabLowT = 0;   // (SLOPE-POWER: the height off the slope a step ago, the time low and not closing)   // G2460: the stabilised approach's dwell, its filters, past the gate
+  let stabT = 0, stabVf = null, stabSf = 0, stabIn = false, stabAbP = null, stabLowT = 0, stabRegT = 1e9, stabSfP = null;   // (SLOPE-POWER: the height off the slope a step ago, the time low and not closing)   // G2460: the stabilised approach's dwell, its filters, past the gate
   let stabPk = 0, stabWhy = null;                              // G2460: this final's longest dwell and its reason (the tolerated, named)
   let starvedSaid = false, glideTo = null, glideHdg = 0;      // G435: the forced landing
   let gcirc = null, glideKind = null, unpowT = 0, powerT = 0;   // TOW-LAUNCH: the glider's circuit (GLIDE); the unpowered watch
@@ -5350,7 +5350,7 @@ function makePilot(sim, def, world, opts) {
           if (!N || N.name === 'FINAL') {
             ap.trackHold = true; ap.dirX = 1;
             slopeCaptured = false; finalT0 = ap.t; SV.thrC = A.thrAppr; deF = SV.aDe;
-            stabT = 0; stabVf = null; stabIn = false; stabPk = 0; stabWhy = null; stabAbP = null; stabLowT = 0;   // G2460: a new final is judged afresh
+            stabT = 0; stabVf = null; stabIn = false; stabPk = 0; stabWhy = null; stabAbP = null; stabLowT = 0; stabRegT = 1e9; stabSfP = null;   // G2460: a new final is judged afresh
             finalLevel = null;                    // G381: latched on entry
             go('FINAL');
           } else go(N.name);
@@ -5695,11 +5695,18 @@ function makePilot(sim, def, world, opts) {
             // accepted up to the gate's hard 1,000 fpm (sinkMax), over highRegainH (30 m) of the ground; under it the gate's own
             // limits. The Chinook Student, 35 m high on 02/20's final, slipped it down at 3.2 m/s and went round at 76 m for it
             const highRegain = above > 0 && aglG > (A.highRegainH ?? 30) && abDot < -0.1 && stabSf <= S.sinkMax;
+            // WS-109 (ws109-final-2, the Chinook Student onto 02/20, 2 Dec): ...AND THE SINK THAT RECAPTURED IT IS TAKEN OFF, NOT
+            // GONE ROUND FOR. Slipped down from 8 m high at the slope's -4.3, the Student (decisionK 0.5: one second) reached the
+            // slope still sinking 3.0 m/s against 2.54 and went round at 69 m. For regainArrestS (6 s) after the regain the sink
+            // is not judged while it is coming off (and under sinkMax); the height off the slope is judged as before
+            const sfDot = stabSfP == null ? 0 : (stabSf - stabSfP) / Math.max(dt, 1e-3); stabSfP = stabSf;
+            stabRegT = highRegain ? 0 : stabRegT + dt;
+            const regArrest = !highRegain && stabRegT < (A.regainArrestS ?? 6) && sfDot < 0 && stabSf <= S.sinkMax;
             let why = null;
             for (const k in lim) {
               const r = have[k] / lim[k];
               if (r > R.worst[k]) R.worst[k] = Math.round(r * 100) / 100;
-              if (r > 1 && !why && !(k === 'dev' && (rcHigh || lowRegain || highRegain)) && !(k === 'sink' && highRegain)) why = k === 'vLo' ? 'slow ' + stabVf.toFixed(1) + ' m/s for ' + (iasF + tVAdapt).toFixed(1)
+              if (r > 1 && !why && !(k === 'dev' && (rcHigh || lowRegain || highRegain)) && !(k === 'sink' && (highRegain || regArrest))) why = k === 'vLo' ? 'slow ' + stabVf.toFixed(1) + ' m/s for ' + (iasF + tVAdapt).toFixed(1)
                 : k === 'vHi' ? 'fast ' + stabVf.toFixed(1) + ' m/s for ' + (iasF + tVAdapt).toFixed(1)
                 : k === 'dev' ? (above > 0 ? 'high ' : 'low ') + Math.abs(above).toFixed(0) + ' m on the slope'
                 : k === 'sink' ? 'sinking ' + stabSf.toFixed(1) + ' m/s'
