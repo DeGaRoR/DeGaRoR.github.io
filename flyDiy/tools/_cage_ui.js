@@ -5985,6 +5985,32 @@ function buildDecPanel() {
     }
   };
   decApplyRanges();
+
+  // QOL 2 / WS-050 / WS-093 (2 Dec, the user via A0: "projection type at the TOP; the drop shadow in its own group,
+  // separate from the registration and the other params (position -> size -> detail)"): THE ROWS IN READING ORDER, set
+  // after the panel is built (the rows' own wiring - the locks, the syncs, the greys - is untouched; only their place
+  // moves). Every block: what it is (its first row), then where it is projected ('goes on', 'projected as'); the
+  // registration then its position (station, height on side, turn), then its size (height, width, the lock), then the
+  // detail as before; the drop shadow's three rows are their own block ('shd': the FINISH view's own heading).
+  {
+    const labOf = e => { const k = e && e.querySelector && e.querySelector(':scope > span.k'); return k ? k.textContent : null; };
+    const after = (at, labs, pool) => {
+      for (const l of labs) { const e = pool.find(x => labOf(x) === l); if (e && e !== at) { at.after(e); at = e; } }
+      return at;
+    };
+    // the registration: its rows sit on the panel's body, tagged 'reg'
+    const reg = [...body.children].filter(e => e.dataset && e.dataset.dec === 'reg');
+    const head = reg.find(e => labOf(e) === 'registration');
+    if (head) after(head, ['goes on', 'projected as', 'station', 'height on side', 'turn', 'height', 'width', 'lock ratio'], reg);
+    const shd = ['drop shadow', 'shadow right', 'shadow down'].map(l => reg.find(e => labOf(e) === l)).filter(Boolean);
+    const wingTop = reg.find(e => labOf(e) === 'on the wing top');
+    for (const e of shd) { e.dataset.dec = 'shd'; if (wingTop) wingTop.before(e); }
+    // every layer's own group (the lettering, the kit's layers, the stickers): its projection after its first row
+    for (const det of body.querySelectorAll('details')) {
+      const rows = [...det.children].filter(e => e.classList && e.classList.contains('r'));
+      if (rows.length > 2) after(rows[0], ['goes on', 'projected as'], rows);
+    }
+  }
 }
 
 function buildMatPanel() {
