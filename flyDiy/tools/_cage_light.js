@@ -186,8 +186,10 @@ const items = [
     ['li_plane', 'tip lights on which wing', 0, 1, 1, ['first', 'second'],
      { when: P => +P.lightOn && !!+P.w2On }],
     // CESSNA-REFIT (16 Nov): the bay in both wings or in one (absent 0: both, as every build before it)
-    ['li_baySide', 'cut in', 0, 2, 1, ['both wings', 'one: the port (left) wing', 'one: the starboard (right) wing']],
-    ['li_bayFrac', 'station (semispan)', 0.10, 0.80, 0.01],
+    // (QOL 2 Dec, the user: "a quick option for no wing bay light": the fourth stop - no bay at all, the wing's skin whole
+    // and no landing lamp (G304: no bay, no lamp); absent 0 = both, as before)
+    ['li_baySide', 'cut in', 0, 3, 1, ['both wings', 'one: the port (left) wing', 'one: the starboard (right) wing', 'none (no bay)']],
+    ['li_bayFrac', 'station (semispan)', 0.10, 0.80, 0.01, { when: P => Math.round(+P.li_baySide || 0) !== 3 }],
     // THE RANGE HAS TO REACH THE NEXT ROW. The cut snaps to the loft's own
     // spanwise rows, which on this wing are 0.735 m apart — so a slider that
     // stopped at 0.45 could never widen the bay past one cell, and moving it
@@ -196,10 +198,10 @@ const items = [
     // wing spec's `cuts`), so the width is the width asked for, down to a
     // lamp's own size, instead of one loft strip
     ['li_bayHalf', 'half-width', 0.04, 2.0, 0.01,
-     { dim: 'm' }],
-    ['li_bayChord', 'cut aft to (chord)', 0.04, 0.14, 0.005],
-    ['li_bayDepth', 'lamp setback', 0.03, 0.28, 0.005, { dim: 'm' }],
-    ['li_lampSize', 'lamp size', 0.4, 1.8, 0.05],
+     { dim: 'm', when: P => Math.round(+P.li_baySide || 0) !== 3 }],
+    ['li_bayChord', 'cut aft to (chord)', 0.04, 0.14, 0.005, { when: P => Math.round(+P.li_baySide || 0) !== 3 }],
+    ['li_bayDepth', 'lamp setback', 0.03, 0.28, 0.005, { dim: 'm', when: P => Math.round(+P.li_baySide || 0) !== 3 }],
+    ['li_lampSize', 'lamp size', 0.4, 1.8, 0.05, { when: P => Math.round(+P.li_baySide || 0) !== 3 }],
   ], { when: P => +P.lightOn }],
   // EVERY FAIRING, not one row per lamp: the same economy GEN_ACCESS applies
   // to its own fittings. Three knobs across all of them, not fifteen.

@@ -2134,7 +2134,7 @@ const wingPost = ctx => {
     if (bayRows && vs && bayRows.has(Math.round(az * 1e4)) &&
         uOf(vs) < BAY.chord) {
       const sdB = toBody(cen)[2] >= 0 ? 'lampR' : 'lampL', one = Math.round(+P.li_baySide || 0);
-      if (!(one === 1 && sdB === 'lampL') && !(one === 2 && sdB === 'lampR')) return sdB;
+      if (one !== 3 && !(one === 1 && sdB === 'lampL') && !(one === 2 && sdB === 'lampR')) return sdB;   // (3: no bay - QOL 2 Dec)
     }
     if (az <= zRoot + 1e-3) return 'centre';
     if (tipOn && az >= tipZ - 1e-3) return 'tip';

@@ -153,7 +153,7 @@ function cageSkinMatrix(sm, vi, out) {
 }
 
 function cageWingCuts(P) {
-  if (!P || !+P.lightOn) return null;
+  if (!P || !+P.lightOn || Math.round(+P.li_baySide || 0) === 3) return null;   // (QOL 2 Dec: no bay, no loft cut)
   const B = (typeof window !== 'undefined' && window.CAGE_BAY_FROM_P)
     ? window.CAGE_BAY_FROM_P(P)
     : { frac: P.li_bayFrac != null ? +P.li_bayFrac : 0.24,
