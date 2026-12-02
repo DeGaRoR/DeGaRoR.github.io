@@ -321012,3 +321012,110 @@ gearbox ... When I move the wheels only ... the CG updates bizarrely sometimes, 
 - ul1, max stab roll -z / calm / +z (probe = the gate's departure): master 2.50 / 2.43 / 2.45 deg; +-1.5 m 2.42 / 2.32 / 2.35; +-2.5 m 2.27 / 2.00 / 1.95; +-4 m 2.11 / 1.79 / 1.55. Taxi line 2.18 / 2.20 / 2.22 m and the stand-to-stop ~40 s as master, 0 pivots.
 - REJECTED (measured): a cap on the pedals' rate (fixed, or K / Vg), on the feed-forward's rate, or a longer taxiRudTau - each LAGS the heading loop: the S-turn off the stand overshot to 0.72 rad and the ultralight pivoted on the spot 1-2 times (taxi 40 -> 43-48 s); the fixed caps also took the taxi line past 2.5 m or the roll past 2.5 deg.
 - GATES: TAKEOFF - the stab row passes in every wind; red only on the Cub's turn-around at East Point (5.8 m past an end), red on master the same. REACH SCAN (an instrumented copy counting calls of the new code, run under each gate): chunk 1-2 = TAKEOFF FLIGHTQ SKIS FLOATS FLOATSCLASSIC HULL PETRELTRIM MOUNT ENGCONFIG ACCEPT STORY BENCH PILOTACT TAXICLEAR TAILWHEEL ROUTE SITE STOL RADIALDIV: only TAKEOFF reaches it - the rest are unchanged by construction. Chunk 3 (DESTTO DMGDRIVE UNIFY PILOTMATRIX APSMOOTH MUDFLY SNOWFLY SEAPLANE DMGFLOATTO DMGHULL DMGPLOUGH) was stopped at A0's request (the user on the box): APSMOOTH (rufus HOME -> w3) reaches it; the others NOT SCANNED - read them by check name on the train's battery.
+
+## SPIT-FIX-2 — THE LOADING CORNERS CARRY THE WATER (A0 helper, 2026-12-01)
+The user's Spitfire card b: water tanks for the kit behind the cockpit (cabin, 360 L at 2.0 m aft of the firewall) and
+"simulating the guns" (wingRoot, 400 L). Its plaque had two CGs: pitch.sm -0.26 m (margin -5 %, mass 2 941 kg) and
+aid.range "-0.58 .. -0.58 m, margin 12 %". The second was wrong: genAidCorners (64c) rebuilds the corners from the
+ledger's non-payload rows plus the seats, the fuel and the cargo, and 61_gen_frame bills the water ('water') and the
+pod's freight ('podLoad') as payload sections - so 760 kg of water left every corner (its drawnOf correction reads the
+whole ledger, so it never put them back). The nodes (pitch.sm, the sim, the inertia, the flown mass) always carried
+the water: only the range row missed it. Now the water and the pod's freight ride every corner as drawn, as
+genShakedown's envelope (four rebuilds of the spec with them aboard) always had them. GATE SPITFIX BALLAST: a stock
+build with 180 kg of water - billed as payload, in the flown mass, every corner within 3 % of the envelope's, the drawn
+corner's mass the flown mass, the range bracketing the flown CG.
+The card itself: the 360 kg behind the cockpit is the margin's whole story (a Mk IX carries ~90 kg there: the radio,
+the battery, the oxygen, the IFF); the plaque's own remedy is "~306 kg forward 2 m (0.21 m of CG)". Its stance row
+(9.8 deg, "the mains 0.06 m forward") was read with the old mains floor (-0.50): since HOTFIX 15 the mains fly where
+drawn (-1.26), and the user's "30 cm back" is then right.
+
+## READY wing-bare-1 (FLAGSHIP, Wed 2 Dec 2026; on master 23936eedb) - claude/ready/wing-bare-1
+- The user 1 Dec (the Lazair: "2 plates meaning nothing, and struts meaning nothing either"; then "park the mount. Just remove the visuals for now"). The spar anchor is PARKED with its design: flydiy-notes/PARKED-WING-SPAR-ANCHOR-2026-12-01.md.
+- CHANGE (tools/_cage_eng.js, the unit loop): a nacelle on the wing itself (u.kind 'nacelle', not face.over, not face.podSized) draws its engine without the bench mount: fwOn 0, mount 0, mountX 0 - no firewall plate, no mount tubes, no braces, and so nothing on the plate's plane (G32's fwPlane: battery, ECU, services). The unit stays at its station.
+- KEPT: a pod that houses the engine (its plate is the nacelle's firewall, PROPER-COWLS), an over-wing pylon, a stub pylon off the body, every nose engine.
+- DRAWING ONLY: the flown frame hangs the engine on the spars as before (61_gen_frame's wing branch: spar fans + foot); the billed mass is the rows', not the mesh's. No row, no migration.
+- GATES (master 23936eedb vs this, one lane): ENGMESH PASS / PASS, ENGDRAWN PASS / PASS, ENGCONFIG FAIL / FAIL with the same failing checks (master's own).
+- STILL (plane_shot, SwiftShader, the Lazair test copy, front): flydiy-notes/evidence/wing-bare-2026-12-02/lazair_front_before_after.png - the black plate behind each engine gone. (The q and f views flag the wing cut at the phone frame's edges - the Lazair's 12 m span at 960 px, the same on master.)
+
+
+## READY claude/ready/ws159-hand-1 (PILOT, 2 Dec 2026) - WS-159 + WS-162, the hand on the DC-3 (base origin/master 23936eedb)
+- WS-159 (the user, 1 Dec: "When moving the rudder manually on the DC-3, the tail wheel doesn't move, even when I select
+  steerable"): THE GARAGE'S MERGE KEPT THE SAVED 'lock'. The gear page's tail contact (cage s2Steer) and brakes' hold reach
+  the spec through _cage_join as a key ONLY WHEN CHOSEN (steerable / no brakes = no key); genSpecMerge keeps any key an
+  update leaves out, so the DC-3's saved gear.twMode 'lock' (+ its old twSwivel true, which the clamp turns into 'lock')
+  rode on through every 'steerable'. Measured through the game's load chain (_load_build): s2Steer 1 flew params.twMode 2;
+  now absent (law 1, steerable). FIX in 60_gen_spec.js genSpecMerge: a WHOLE gear from the join (it states gear.type)
+  without twMode / twSwivel / brakes turns them off (GEN_JOIN_GEAR_WHEN_CHOSEN); a patch of other rows is untouched. The
+  join's export is unchanged, so no certificate's body hash moves (a first try that STATED nulls in the join moved the
+  shipped Rufus's door hash cc88a9ce -> bdde8d8d in GATE BENCH: withdrawn).
+  GATE SPECFIX: two round-trip rows (the Cub's s2Steer 2 and brkHold 2, ON -> OFF -> commit = never-on): RED on master
+  (gear.twMode undefined -> "lock", gear.brakes undefined -> "disc"), green here.
+  Gates (one lane, fix vs master 23936eedb, FAIL rows diffed by name): SPECFIX, BENCH, TAILWHEEL, JOINPARITY, POD, STOL,
+  CERTGATES, DMGTYRE, SKIS, MONOWHEEL - no row red here that is not red on master (STOL / TAILWHEEL / SKIS / DMGTYRE /
+  JOINPARITY / BENCH / POD fail on master with the same rows).
+  NOT changed (the same class, unverified): gear.retract is also joined 'only when chosen' - turning a retract OFF may keep
+  the old block through the merge the same way. Worth a SPECFIX row by its owner (RETRACT-1).
+  (b)/(c) BY DESIGN, reported: a LOCKABLE tail wheel (the DC-3's card as saved) starts with the lock IN (30_solver twLine
+  law 2: rigid straight) and the rudder does not turn it; OUT (the 'tailwheel lock' key, Slash) it castors free under the
+  side force and steers nothing - the crew steers on the toe brakes (the hand's left/right brake keys) and the engines
+  (the per-engine levers). With 'steerable' now flying, the pedals steer it as the Cub's.
+- WS-162 (the user, 2 Dec: "The initial trim is +60 up by default when taking the manual controls"): input.js seed() took
+  the elevator trim from the aeroplane's ctl.de on EVERY takeover - on the ground that is the autopilot's held-back taxi
+  stick (taxiDe 0.30), 0.30 of the 0.5 travel = +60 % nose up. Now the hand taken on the ground (app.js passes o.air false)
+  starts at neutral; in the air the stick carries over as before (bumpless); a reset's or a tow release's seed (no
+  options) unchanged. Note for WS-059: every flight starts on the autopilot, so the takeover's seed already overwrote
+  G208's advised certificate trim on master. GATE PANEL: three rows (ground neutral, air bumpless, reset unchanged); the
+  ground row RED on master's input.js.
+## READY ws163-feel-1 (FLAGSHIP, Wed 2 Dec 2026; on master 060ba0a1d) - claude/ready/ws163-feel-1
+- The user 2 Dec ~01:20: "very reactive around the neutral point, for ALL planes, with very little damping, so it's overcorrection after overcorrection".
+- PART 1, MEASURED FIRST - NO PHYSICS GAP (tools/dmgdamp_evidence.js, stick fixed at trim, 1.6 Vs, master 23936eedb; the design check's prediction / flown): Cub dutch zeta 0.238 / 0.244, roll tau 0.096 / 0.095 s; metal Cessna 0.196 / 0.181, 0.128 / 0.125 s; DC-3 0.111 / 0.178, 0.165 / 0.179 s; a 0.2 rad/s pitch-rate kick halves in 0.18 / 0.13 / 0.27 s. DMG-DAMP (G1885) took the dutch roll from 0.36 / 0.26 / 0.33 (the old rigid damper) to today's, which are the physics' own and in the real GA range: no damper put back.
+- PART 2, THE CAUSE: the hand wrote the stick straight onto the surface at full authority (input.js write: de = stick + trim), no curve (pad expo 0 by default), a key at full travel in 0.4 s.
+- CHANGE (src/viewer/input.js): THE STICK FEEL out = (1 - e) x + e x^3 on pitch / roll / yaw in write() (every hand source writes through it: app.js 10498, 23148), e = opts.feel (0.5) on pitch and roll, 0.6 feel on yaw; full travel kept; once per source (a pad axis owning the action with its own binding expo - the HOTAS preset - is curved there only). NO surface rate limit. The key's centre ramp 2.5 -> 1.5 /s; a stored profile at the old 2.5 takes 1.5, a player's own rate and feel kept. Controls panel (input_panel.js, flying): 'stick feel' 0 (linear, as before) .. 1. No separate phone flight stick exists: whatever the phone flies with writes through write().
+- GATE INPUT 167/167: 4 rows re-pinned with the reason, 9 WS-163 rows; NEGATIVE-verified (the new test file on master's input.js: 7 rows red, 160/167).
+- NOT DONE HERE: WS-162 (the takeover trim seeded from the AP's instantaneous elevator: seed()) is the Pilot's.
+
+## WS-158 TAIL-SKIN (AIRCRAFT-LOOKS, 2 Dec, ready claude/ready/ws158-tail-skin)
+The user (1 Dec ~23:15, via A0): "The DC-3 and the PA-28 don't show any normals on the fin and stabs; that doesn't seem normal".
+- MEASURED: the before stills (DC-3 card, the user's PA-28 test copy, C172R) and an in-page probe of the tail, wing and body
+  materials: the three tails' uniforms were identical, and the same grammar as their wings. What a tail lacked was the WING'S
+  MEMBER: a tail states its rib pitch in metres (ribM, G97) and aeroGrammarU zeroed the member print (uG4.x) with the index,
+  so the metric rib carried only the grammar's tape - 0.08 mm on alloy against the 1.1 mm print of every wing rib.
+- FIX (src/viewer/aeroskin.js): the print stays on; aeroStructure puts the wing's member on a tail's METRIC rib (class 2/3
+  with a rib pitch: dSt = df) with the wing's rivets and LE cut; no index rail (the spars stay off: a fract of the coarse
+  rail wanders), no index sag (the metric sag keeps the fabric's), no tape on top (the wing has none). Every tail moves:
+  the metal ones gain their ribs (DC-3, PA-28, PC-6, C172R), the fabric ones trade the 0.9 mm tape for the 1.1 mm print
+  (the Cub's tail reads the same in the stills).
+- GATE TAILSKIN (new, core, tools/_tailskin_check.js): the 31 bundled cards and the DC-3, every tail skin's grammar request
+  (recorded on the headless materials now: tools/_scene_headless.js sec.grm / sec.ribM) through the real aeroGrammarU has
+  the wing's print, width and rivet gain and its rib pitch; the shader routes it to the metric rib. Selftests: the old
+  grammar on the DC-3 and the old shader go red.
+- GATES (46 that read the skin shader or the headless scene, two chunks): 40 PASS; BENCH, CLIP, FIN, JOINPARITY, POD,
+  TAILWHEEL, WINGSTRUCT red with the same checks and numbers on master 23936eedb (base run in D:/Dev/wt-livery).
+- OPEN: spars on the tail (needs an exact chord coordinate on the coarse field: a fifth aStruct component, or a finer tail).
+
+## WS-157 DC-3 DOTS (AIRCRAFT-LOOKS, 2 Dec) - OPEN, waiting on the user
+"Lots of little lights poking through the DC-3." Not reproduced on master 23936eedb with the card:
+- headless 1 cm top-down z-buffer of all 702 meshes (level 2, the game's; lamps hung off the sheet as the page does): no
+  lamp, seat or fitting above the roof skin;
+- plane_shot --takeoff (the flown model, every lamp on) from above-behind: a clean roof.
+The user's dots (zoomed): warm white, ~4 cm, three rows along the cabin at ~0.5 m - the pax/flood lens colour (NIGHT-BRIGHT
+sets those lenses' emissive amber) seen through the skin. A0 asked the user (morning file): their own saved DC-3 or the card,
+the graphics preset and renderer (WebGPU / reversed-Z / log depth), day or night and the cabin lights by hand.
+## QOL BATCH (2 Dec 2026; EDITOR-WINS; readies editor-wins-14 / -15 / -16, stacked on master 23936eedb)
+- -14 (8b6ad7d8f): li_baySide 3 'none (no bay)'; the outline width (regLineW / tNLineW via aeroskin AERO_LINE_K); the livery rows in reading order + the drop shadow its own block ('shd'); no cabin darkening for an open pit or in the cut-away view (open-pit builds' look moves); the cowl panel geometry first, 'frames' as the fuselage; the nose ring's top / bottom roundness (noseTopRound / noseBotRound, new maths, absent = to the bit).
+- -15 (f2a9ea95a): New Plane starts from the user's tuned tourer, narrowed to n23: the flat cowl as the preset variant 'flat~tour' (_cage_cowl COWL_VARIANTS, cowlPreset '<type>~<variant>'); generic: finDorsal 0, li_flood 1, hgFinish 0, no pilot door under a bubble. The cowl taper is the cowl fit's (kept out).
+- -16: the end plate as the wing's profile (wgPlate* rows, wings[0].tipPlate; 63_gen_wing; the wing's own skin; drag still the flat plate's).
+- Not done: the other panels' geometry-first review (the cowl only). Master's own reds seen: LIVERYSET (throws), STOL (the 4 s bit-identity rows), WINGSTRUCT (build.js's list).
+- WS-160 / WS-161 (SEAPLANES 2 Dec, A0; the user: "the stock Petrel makes the sim diverge straight out of the hangar, even though I reduced the spinner diameter because it was in collision. Instant NaN" / "from a seaplane base the chase camera stays in its original spot"): (a) THE COLLISION was the PROPELLER, not the spinner - the stock V4.2's lowest blade tip 3.2 cm into the hull's top under the disc (the join's "prop: through the body (1 points)", the garage's red prop), so a smaller spinner could not clear it. engPylonH 0.08 -> 0.15 (engines[0].y +0.07, .pylon 0.15: the only three leaves the re-join moves) leaves 3.8 cm; real_check --quick unchanged but the light-load static margin, -0.15 % (MIN 0.36 -> 0.20, TYP 1.46 -> 1.31 % - both already under PETRELTRIM (e)'s floors 0.50 / 1.55 on master 23936eedb: the Petrel's empty mass 483 -> 464 kg since L40K, cause not traced here). GATE PETRELTRIM rows (f) PROP (the garage's check on the card baked headless, the tip >= 2 cm over the body) and (g) FINITE (300 steps from rest at HOME and SEA); its wall 60 -> 90 s (the bake). (b) THE NaN and THE CAMERA were NOT reproduced: node (stock + spinner dia 0.12-0.05 + cw_spinR 0.08, raw and re-joined, HOME / SEA / a stand, 300 steps) and the page, headed (plain Go water / trailer; the start chooser at SEA and mk_sea; 12 s + a 60 m jump: finite, the camera 13 m off the CG and the CG centred in frame). The two are likely one: app.js cgFinite holds the world and the camera at the last finite pose when the sim diverges. Parked for the user's next repro: the pause menu's Export my log (the spec as flown, tools/log_replay.js).
+## STABILATOR - THE ALL-MOVING TAILPLANE AS A TAIL OPTION (1 Dec 2026; REAL-FIGURES; branch claude/stabilator off master 64d9b4c6e)
+- The user (1 Dec, after the PA-28 check): "a quick study for adding stabilators? The Jodel D112 also uses such a device, that we don't model well. This would be another option as a stab type", then "Build it here".
+- THE FINDING: the solver's elevator never changed the tail's camber - it turned the whole tail's angle of attack by elevTau x de (30_solver, the 'stab' strip). So the elevator was already a rotating tail at a calibrated effectiveness (0.50 per unit of linkage at a 40 % chord - the fleet's number, not tau x travel), and a stabilator is the same law at tau 1 over its own travel.
+- SPEC: tail.ctl 'stabilator', tail.stabUp / stabDn (degrees at full stick; GEN_STABILATOR 14 / 4, ranges 3-30 / 1-20; the normaliser deletes anything else). ABSENT = the elevator, to the bit (GATE STABILATOR A: the Cub's def the same JSON with ctl absent / null / 'elevator' / junk).
+- PHYSICS (genStabilatorOf): K = 0.50 / (tau(0.40) x 28 deg); elevTau = K x up, elevTauDn = K x down - the solver reads elevTauDn for de < 0 and only when it is there. Matched travel (20.9 deg each way) flies the 40 % elevator exactly (C: 0.35 % in the probe's moment, the hardware's CG shift). The pilot's linkage caps (39b deMin / deMax) are unchanged.
+- MASS: the pivot tube, bearings and mass balance, 1.2 kg + 0.9 kg per m2 of tailplane on the stab's root front nodes - an ESTIMATE (no weighed part in reach): fit it when a type sheet says.
+- GARAGE: tail > cut > 'all-moving tailplane (stabilator)' (stAllMove) with 'stabilator travel up / down' (stabUp / stabDn); stab / elevator, slot width and elevator chord hide while it is on. CAGE_DEFAULT_ABSENT stAllMove 0, stabUp 14, stabDn 4; GEN_CAGE_ROW_NEUTRAL stAllMove 0.
+- DRAWING: the stab is drawn uncut and both panels are the moving surfaces (edSurf_elevR/L, the stab's livery section); no elevator hinge hardware (_cage_hinge skips it); the join (cageSurfHinge allMove) and the headless poser pivot each panel at its QUARTER CHORD (the vertex band there, hingeFrom 'quarter') and turn it through the up travel (k). The down travel is the physics', not drawn apart. The join states tail.ctl and the travel when on, nulls when off (the merge takes a stale one off).
+- quickshot --de u: the elevator or the stabilator drawn at u of its travel (the poser's hinge) - the proof pictures are the PA-28's tail at full up, as a stabilator and as stab + elevator.
+- GATE STABILATOR (tools/_stabilator_check.js, core, ~1.5 min): A absent bit-exact, B the normaliser, C matched travel = the elevator, D the down travel apart (a 16 / 4: 3.97 x), E the hardware, F the join's statement, G the drawing (on: quarter chord, 27 %, 16 deg, no fixed skin, no hinge hardware; off: the declared hinge, 28 deg).
+- NOT MODELLED: stick forces (the game has none), so the anti-servo tab and a stabilator's light, sensitive feel are not there; the stick-free stability a stabilator loses neither. NOT APPLIED to any plane: the Jodel D112 and the PA-28 need their travel from their type sheets (the TCDS control-surface movements) - the Jodel is a validated build (JOINPARITY / STOL / REALBAND move when it switches): a deliberate, re-baselined change, the user's call.
+- WS-161 (SEAPLANES 2 Dec, the user: "the Cub on floats starting from Greywater, straight from the garage ... the camera stayed in place from the start, just like it does on the phone when starting taxiing ... fix once for all"): NOT the camera - the physics worker's MIRROR. Every init makes the worker a new host whose epoch restarts (every flight's snapshots say epoch 1), so when sim_link began a flight again before an earlier init's ready returned (the float start begins 3), that older ready reached the NEWEST flight: its view passed placeCheck, attach() bound sim.t / cgPos / cgVel / wheelsOnGround / stats to it, and the flight's own ready then replaced flight.view. mirror() fed sim.p (the drawn pose) from the new view, every page reader of the sim read the old one frozen at step 0: the camera, the streaming centre, the instruments, the mission / stop checks, audio, the log held the start while the drawn Cub flew (headed run 10:06: t 0 for 30 s, the Cub on the horizon). FIX: each init carries a token (sim_link flight.tok), sim_host initHost echoes it in ready (r.tok), onReady takes only its own flight's (st.staleReady counts the refused). Headed proof 10:44 on the fix: the float Cub at SEA refused 2 stale readies, sim.t and cgPos run with the drawn Cub, the chase 9.4 m behind; the land Cub refused 0 (no crossing - why land always worked). NEW GATE SIMWORKER-FLOAT (full, wall 900): the start as flown + the race FORCED in node (the first ready held until the menu's Restart began a second flight, released in order) - PASS on the fix (1 refused, t 10.00, gap 0.00 m), RED on master f8ab3c65e (t 0.00, gap 51.94 m). A drawn-CG camera was tried and reverted (it hid the frozen sim from every other reader).

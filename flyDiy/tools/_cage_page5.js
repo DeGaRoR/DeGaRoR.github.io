@@ -582,9 +582,15 @@ window.CAGE_PAGE = {
       ['noseCrown', 'deck crown',      0.00, 1.00, 0.005],
       // (12 Nov, FIT-PROCEDURE: "the bottom roundness of the nose") the nose ring's bottom corners, chamfered (0) to square
       // (1) - a square cowl seals onto a square face; the top corners are the deck crease's ('deck crease', crSillNose)
+      // QOL 1 (the user, 2 Dec): the nose ring's own roundness, the fuselage's 'rings' scale and names (0 the box, 1
+      // round); the squareness and the crease below still shape its corners (absent 0: every nose as before)
+      ['noseTopRound', 'top roundness',    0.00, 1.00, 0.01, { absent: 0 }],
+      ['noseBotRound', 'bottom roundness', 0.00, 1.00, 0.01, { absent: 0 }],
       ['noseKeelSq', 'bottom squareness',  0.00, 1.00, 0.01, { absent: 0 }],
-      ['wsBaseLift','windscreen base lift', 0.00, 0.80, 0.005],
+      // (QOL 1, the user 2 Dec: the nose's section shape grouped - its bottom and its deck corners side by side, the
+      // windscreen's base after them)
       ['crSillNose','deck crease',     -1, 3, 0.05],
+      ['wsBaseLift','windscreen base lift', 0.00, 0.80, 0.005],
       // THE TIP (user 2026-08-19: "the aero nose remains quite pointy").
       // The rows that decide it, inline (G28: less nesting): how far the
       // last ring collapses, how the taper curves into it, and whether

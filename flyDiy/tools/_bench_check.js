@@ -203,7 +203,7 @@ console.log('THE WORD');
     };
     // G3780 CERT-RULE (the user 26 Oct "R1-R6 yes"): A GAME UPDATE IS NOT A CHANGE TO THE AEROPLANE - the major
     // fingerprint (f3) carries no version (R3 re-checks instead); the old f2 still folds them in (M1 recognises it)
-    ok(withV(1) === withV(2) && withV(1) === f0, 'another PHYSICS_V is the same f3 fingerprint (R3: an update re-checks, never withdraws)');
+    ok(withV(1) === withV(2) && withV(1) === f0, 'another PHYSICS_V is the same f3 fingerprint (R3: an update never withdraws - the row is held and said older, USER 2 Dec: on demand only)');
     const f2V = pv => { const m = { exports: {} }; vm.runInNewContext(rd('src/viewer/bench.js'), Object.assign({ module: m, exports: m.exports, console, Math, JSON,
         parseFloat, isFinite, Number, String, Array, Object, Uint8ClampedArray, Infinity, setTimeout, clearTimeout, setInterval, clearInterval,
         performance, Date, Symbol, GEN_SPEC_V: 8, PHYSICS_V: pv }, RULE)); return m.exports.benchFingerprintF2(spec); };
@@ -215,9 +215,11 @@ console.log('THE WORD');
   const src = rd('src/viewer/bench.js');
   ok(/results\[id\]\.fp !== M\.fp/.test(src) && /unsupersede\(M\.fp\)/.test(src), 'the dirty hook compares the major fingerprint, and an undone change restores (G3780 R4)');
   ok(!/if \(results\[id\] && !results\[id\]\.stale && !results\[id\]\.fp\) results\[id\]\.fp = fp/.test(src) &&
-     /certified before fingerprints/.test(src) && /benchF2Set\(L\.spec, L\.D\)/.test(src) && /setTimeout\(recheckUpdate/.test(src)
-     && /r\.suspended = \{/.test(src) && /r\.fps = BENCH_FP_SCHEME/.test(src),
-     'the restore: held on the same aeroplane, re-checked under another version (R3: suspended if it fails), an f2 of this body re-stamped (M1), an unstamped one withdrawn (M2)');
+     /certified before fingerprints/.test(src) && /benchF2Set\(L\.spec, L\.D\)/.test(src)
+     && /older: \{ sv: r\.sv == null/.test(src) && !/setTimeout\(recheckUpdate/.test(src) && /r\.fps = BENCH_FP_SCHEME/.test(src),
+     // (RE-PINNED 2 Dec - USER 2 Dec: on demand only, "Compute only on demand, show when outdated": R3 re-ran the bench check
+     //  silently under another game version and suspended on a fail; the row is now held and SAID - `older` - the press confirms it)
+     'the restore: held on the same aeroplane, held and said under another version (older: the press confirms it - USER 2 Dec: on demand only), an f2 of this body re-stamped (M1), an unstamped one withdrawn (M2)');
   ok(/stale: true/.test(src) && /withdrawn/.test(src), 'a withdrawn certificate is kept, struck through');
   ok(/r\.when = today\(\)/.test(src), 'every settled result is dated');
   ok(/trim: \(trimUse && f/.test(src), 'BENCH_STATE carries the advised trim only from a live, accepted flight');
@@ -624,14 +626,16 @@ function benchSession(store, join, opts) {
     ok(/inGarage: \(\) => !!inGarage/.test(APP), 'app.js hands the bench whether the page is in the garage');
   }
   // G3780 (A0 T-P1 21:31: the roll-out screen's worst task 1.0 -> 2.8 s with cert-rule): THE BENCH WORKS ONLY ON A
-  // GARAGE AT REST. Under the roll-out's screen (FLYDIY_HOLDS rollHold) a rebuild's fingerprint waits, and once it is
-  // taken R4's quiet re-run does not start while a screen is held; the restore's re-check and the run queue ask too
+  // GARAGE AT REST. Under the roll-out's screen (FLYDIY_HOLDS rollHold) a rebuild's fingerprint waits; the run queue asks too.
+  // (RE-PINNED 2 Dec - USER 2 Dec: on demand only: R4's quiet re-run and R3's silent re-check are gone - a major change
+  //  leaves its rows OUTDATED, the change named, and NOTHING runs until the player presses the bench check)
   {
     const spec0 = JSON.parse(rd('tools/fixtures/test_copies/_bench_fixture_build.json')).spec;
     const H = { inGarage: true, holdRender: false, rollHold: false, craftAway: 0 };
     const BENCH_SRC = rd('src/viewer/bench.js');
     const store = { pq: null }, join = { up: true, spec: JSON.parse(JSON.stringify(spec0)) };
-    const S = benchSession(store, join, { api: { inGarage: () => true } });
+    const SY = { n: 0 };   // every bench pass syncs the build first (runOne): the passes, counted
+    const S = benchSession(store, join, { api: { inGarage: () => true, sync: () => { SY.n++; return []; } } });
     S.window.FLYDIY_HOLDS = () => H;
     const fp = S.window.BENCH_FP();
     const row = () => ({ verdict: 'held', ok: true, fp, fps: 'f3', sv: 0, pv: 0, when: '2026-10-20' });
@@ -646,18 +650,28 @@ function benchSession(store, join, opts) {
     const hHeld = held();
     H.rollHold = false;                                                         // the screen gone, the garage at rest
     let hRest = -1; for (let i = 0; i < 12 && hRest !== 0; i++) { try { S.flushN(1); } catch (e) {} hRest = held(); }
-    H.rollHold = true;                                                          // ...and a roll-out again before R4's re-run
     try { S.flushN(40); } catch (e) {}
     const running = ids.filter(id => R()[id] && R()[id].running).length, stale = ids.filter(id => R()[id] && R()[id].stale).length;
     ok(hHeld === 3 && left > 0 && hRest === 0 && running === 0 && stale === 3,
        'under the roll-out screen a rebuild is fingerprinted only once the screen goes (' + hHeld + ' held while held, ' + hRest +
-       ' at rest), and R4\'s re-run does not start under a screen (' + running + ' running, ' + stale + ' superseded)');
-    ok(/const idle = \(\) => \{[\s\S]{0,260}FLYDIY_HOLDS[\s\S]{0,200}!H\.holdRender && !H\.rollHold && !H\.craftAway/.test(BENCH_SRC)
-       && /function recheckUpdate\(\) \{\s*if \(live \|\| flown \|\| busy \|\| dirtyT \|\| !idle\(\)\)/.test(BENCH_SRC)
-       && /if \(!idle\(\)\) \{ if \(auto\) scheduleRecheck\(\); return; \}/.test(BENCH_SRC),
-       "the restore's re-check and the run queue wait for a garage at rest too (bench.js idle)");
-    ok(/const cur = r\.fp === F2now;/.test(BENCH_SRC) && /if \(!cur\) recheck = true;/.test(BENCH_SRC),
-       'an f2 stamp of THIS game version restores as it is - no re-check (only an older version re-checks)');
+       ' at rest), and nothing runs after it (' + running + ' running, ' + stale + ' superseded)');
+    // ON DEMAND ONLY (USER 2 Dec: "I don't think the certification should auto compute ... Compute only on demand, show when
+    // outdated"): after the major edit, the garage idle far past the old re-check's 1.2 s - 0 bench passes, every row
+    // OUTDATED with the change named; the player's press is the only thing that runs it
+    const SY0 = SY.n; let idleLeft = -1; try { idleLeft = S.flushN(200); } catch (e) {}
+    const stale2 = ids.filter(id => R()[id] && R()[id].stale).length, why = (R().shake && R().shake.why) || '';
+    ok(SY.n === SY0 && stale2 === 3 && !ids.some(id => R()[id] && R()[id].running) && why.length > 0 && idleLeft === 0,   // (the session has no core change-namer: the R4 rows above name it)
+       'a major edit then the garage idle: 0 bench passes and every row outdated, the change named - USER 2 Dec: on demand only (' +
+       (SY.n - SY0) + ' passes, ' + stale2 + ' outdated: "' + why + '", timers left ' + idleLeft + ')');
+    ok(BENCH_SRC.includes("'</s><i>outdated — ' + (r.why || 'the aeroplane changed') + ' — run the bench check</i>'")
+       && BENCH_SRC.includes('measured under an older version — run the bench check to confirm'),
+       'the outdated row says so and asks for the press; an older version\'s row says so too (USER 2 Dec: on demand only)');
+    ok(!/scheduleRecheck|recheckUpdate|recheckT/.test(BENCH_SRC)
+       && /const idle = \(\) => \{[\s\S]{0,260}FLYDIY_HOLDS[\s\S]{0,200}!H\.holdRender && !H\.rollHold && !H\.craftAway/.test(BENCH_SRC)
+       && /if \(!idle\(\)\) return;/.test(BENCH_SRC),
+       'no re-run left in the bench (no scheduleRecheck, no recheckUpdate - USER 2 Dec: on demand only); the run queue still waits for a garage at rest');
+    ok(/const cur = r\.fp === F2now;/.test(BENCH_SRC) && /cur \? \{\} : \{ older: \{ sv: null, pv: null \} \}/.test(BENCH_SRC),
+       'an f2 stamp of THIS game version restores as it is; an older version\'s is held and marked older (USER 2 Dec: on demand only)');
   }
   // G3780 CERT-POD: IN THE GARAGE, the pod fitted, resized and removed supersedes nothing (the bolt-on is outside the
   // certificate); and the session is not vacuous - a tank change on the same stand does supersede

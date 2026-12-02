@@ -13,6 +13,8 @@
 //   WHEELS  the mains' floor is the FIREWALL-REACH too (was 0.50 m ahead): the flown axle is the drawn one, so the garage's
 //           CG marker (drawn through the wheels' calibration) no longer slides with a wheel row past the floor; the CG
 //           moves by the moving mass' share
+//   BALLAST (SPIT-FIX-2) the loading corners (aid.range) carry the water ballast and the pod's freight as drawn: the
+//           flown mass, genShakedown's envelope and the corners agree on a build with water tanks
 //   node tools/_spitfix_check.js   -> "GATE SPITFIX: PASS|FAIL"
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -91,6 +93,31 @@ console.log('WHEELS');
   const mAx = ax(dA).reduce((a, n) => a + n.m, 0), want = -mAx * 0.43 / m(dA), got = cx(dB) - cx(dA);
   ok(isFinite(got) && got < 0 && Math.abs(got) < 0.05 && Math.abs(got) > 0.3 * Math.abs(want) && Math.abs(got) < 3 * Math.abs(want),
      'the wheels 0.43 m forward move the CG ' + (got * 1000).toFixed(1) + ' mm (the axles\' ' + mAx.toFixed(1) + ' kg x 0.43 m / ' + m(dA).toFixed(0) + ' kg = ' + (want * 1000).toFixed(1) + ' mm; the legs and braces lengthen with them) - centimetres, not a metre');
+}
+
+console.log('BALLAST');
+{
+  // SPIT-FIX-2: the loading corners (aid.range) carry the water ballast as drawn - they used to rebuild only the seats,
+  // the fuel and the cargo, and the user's 760 kg of water left them (aid.range -0.58 m, 12 %; the flying aeroplane
+  // -0.26 m, -5 %). Held against the nodes (what flies) and genShakedown's envelope (four rebuilds with the water aboard).
+  const s = clone(C.GEN_DEFAULT);
+  s.water = { vessels: [{ bay: 'cabin', capacity: 120, fill: 1, along: 1.6, lv: 0.4 }, { bay: 'wingRoot', capacity: 60, fill: 1 }] };
+  const d = C.buildGen(s), sh = C.genShakedown(d), A = C.genDesignAids(d, sh, {});
+  const L = d.parts.ledger, wk = L.water ? L.water.mass : 0;
+  ok(wk > 170 && wk < 190 && L.water.payload, 'the water is billed as payload, capacity x fill (' + wk.toFixed(1) + ' kg)');
+  const m = d.nodes.reduce((a, n) => a + n.m, 0), cx = d.nodes.reduce((a, n) => a + n.m * n.p[0], 0) / m;
+  const d0 = C.buildGen(clone(C.GEN_DEFAULT)), m0 = d0.nodes.reduce((a, n) => a + n.m, 0);
+  ok(m - m0 > wk, 'the flown mass carries it (' + m0.toFixed(0) + ' -> ' + m.toFixed(0) + ' kg: the water and its tanks)');
+  const R = A.range, E = sh.envelope, cBar = sh.cBar;
+  ok(!!(R && E && E.corners && R.corners && R.corners.length === E.corners.length), 'the aids\' corners and the shakedown\'s envelope both answer');
+  if (R && E && E.corners) {
+    const worst = Math.max(...E.corners.map((e, i) => Math.abs(e.cgX - R.corners[i].cgX) / cBar));
+    ok(worst < 0.03, 'every corner within ' + (worst * 100).toFixed(1) + ' % of the chord of the envelope\'s (' + E.corners.map((e, i) => e.label + ' ' + f3(e.cgX) + '/' + f3(R.corners[i].cgX)).join(', ') + ')');
+    const occ = Array.isArray(d.spec.cabin.occupied) ? d.spec.cabin.occupied.filter(Boolean).length : 1;
+    const dr = R.corners.find(c => c.occupants === occ && c.fuel === 1) || R.corners[0];
+    ok(Math.abs(dr.mass - m) < 0.03 * m, 'the drawn loading\'s corner (' + dr.label + ') weighs what flies (' + dr.mass.toFixed(0) + ' / ' + m.toFixed(0) + ' kg)');
+    ok(R.aftX > cx - 0.05 && R.fwdX < cx + 0.05, 'the range brackets the flown CG ' + f3(cx) + ' (' + f3(R.fwdX) + ' .. ' + f3(R.aftX) + ')');
+  }
 }
 
 console.log('  ' + (checks - fails) + ' of ' + checks + ' checks');

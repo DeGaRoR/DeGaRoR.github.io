@@ -175,6 +175,7 @@ console.log('1. OFF IS THE BITS (' + Object.keys(CARDS).length + ' cards against
       const stated = !!J.wings && J.wings[0].stol === null;          // the first plane carries the rows
       for (const w of J.wings || []) if (w && w.stol === null) delete w.stol;
       for (const w of J.wings || []) if (w && w.tipShape === null) delete w.tipShape;   // (HULL-B26: the tip's own shape, stated null at the kind's own - A3, as stol)
+      if (J.tail) for (const k of ['ctl', 'stabUp', 'stabDn']) if (J.tail[k] === null) delete J.tail[k];   // (STABILATOR: the join states them null when off, as stol)
       // the cage carries the eight new rows AT THEIR DEFAULTS (the wing layer's PAGE.defaults) and nothing else moves;
       // the certificate's fingerprint (bench.js, against the page's cage defaults) drops them: no certificate withdrawn
       const rowsAt = STOL_ROW_DEFAULTS, J2 = clone(J);

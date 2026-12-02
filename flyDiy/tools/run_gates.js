@@ -267,6 +267,10 @@ const GATES = [
   // the release at the top, the glide; the pilot's key; a weak link that breaks; the line's cost a frame; ~1 min
   { id: 'TOW', file: '_tow_check.js', tier: 'core', wall: 900 },
   { id: 'TRAILER', file: '_trailer_check.js', tier: 'core', wall: 140 },
+  // STABILATOR (1 Dec, the user: "another option as a stab type" - the PA-28's and the Jodel D112's all-moving tailplane):
+  // absent = the elevator to the bit; a stabilator on the elevator's footing (its travel x K, matched = the default
+  // elevator), its down travel apart, its hardware billed, the join's statement, the drawn panel about its quarter chord
+  { id: 'STABILATOR', file: '_stabilator_check.js', tier: 'core', wall: 150 },
   // WINCH (2026-11-13): THE GLIDER WINCH LAUNCH - the motorglider (motor off) on 1000 m of cable to a fixed drum at the far
   // end of Jolene AFB 13/31 (src/vehicle/winch.js: tow.js's line with the far end fixed and its rest length reeled in, the
   // drum's engine and driver, the CG hook): lift-off, the climb at the speed the driver holds, the back-release at the
@@ -702,6 +706,7 @@ const GATES = [
   // AEROSKIN (G67): the declared finish + role tables against the cage's own
   // section list, and the r186 spellings the shader stands on (W0.5a)
   { id: 'SKINMAT', file: 'test_skinmat.js', tier: 'core' },
+  { id: 'TAILSKIN', file: '_tailskin_check.js', tier: 'core', wall: 90 },
   // LIVERYREACH (G1320): the base-colour pick reaches every section of the
   // stock Cub, Jodel and Cessna that wore the old base, the rudder included
   { id: 'LIVERYREACH', file: '_livery_reach_check.js', tier: 'core' },
@@ -739,7 +744,7 @@ const GATES = [
   // and the comment strip the source-scan gates share is a lexer. Seconds.
   { id: 'EDBUGS', file: '_edbugs_check.js', tier: 'core' },
   { id: 'GARAGEBUGS', file: '_garagebugs_check.js', argv: ['--only=node'], tier: 'core', wall: 60 },   // WS-148 (1 Dec): the yoke's height row moves the collar and the wheel together; unset = today; a centre stick's `stick up` moves its floor fitting
-  { id: 'GARAGEBUGS-PAGE', file: '_garagebugs_check.js', argv: ['--only=page'], tier: 'core', wall: 420 },   // WS-147 (1 Dec): in the real garage (plane_shot's page, SwiftShader) no view toggle moves on select / edit / livery tab / rebuild, all on and all off (~2-4 min)
+  { id: 'GARAGEBUGS-PAGE', file: '_garagebugs_check.js', argv: ['--only=page'], tier: 'core', wall: 720 },   // (TANK-LOOP 2 Dec: + its own garage, ~4 min)   // WS-147 (1 Dec): in the real garage (plane_shot's page, SwiftShader) no view toggle moves on select / edit / livery tab / rebuild, all on and all off (~2-4 min)
   { id: 'REFLOCK', file: '_reflock_check.js', argv: ['--selftest'], tier: 'core', wall: 3 },   // REF-LOCK (the user 21 Nov): a locked row shows no slider
   // THE FITTINGS (G81-G85): GEN_ACCESS resolved against the built skin, and
   // the geometry that lands there. Every fitting on its own skin, one per
@@ -973,6 +978,13 @@ const GATES = [
   // the pause holds to the bit, the CG where it was asked, every read bit-identical across the two paths. Four page runs
   // ONE AT A TIME (~3.6-4 GB each)
   { id: 'SIMWORKER-PLACE', file: '_simworker_place_check.js', tier: 'full', timeout: 3 * 3600_000, weight: 2, wall: 900 },
+  // WS-161 (SEAPLANES 2 Dec, the user: the float Cub from Greywater Dock, "the camera stayed in place from the start, just
+  // like it does on the phone when starting taxiing"): a superseded init's `ready` reached the newest worker flight and the
+  // page's sim read the dead view (t 0, the start's CG) while the drawn aeroplane flew. The float build through the start
+  // chooser at SEA, simw=1, page in node: the start as flown, then THE RACE FORCED (the first init's ready held until a
+  // second flight began, both released in order). sim.t runs, cgPos = the drawn nodes' CG (0.5 m), the stale ready
+  // refused. RED on master f8ab3c65e by construction (t 0.00, gap 51.94 m). Two page runs ONE AT A TIME (~3.6 GB each)
+  { id: 'SIMWORKER-FLOAT', file: '_simworker_float_check.js', tier: 'full', timeout: 3600_000, weight: 2, wall: 900 },
   // THE UNDERCARRIAGE (G67.3), and it closes the one gap G67.2 declared: the
   // three leg families as three different drawings — the check GATE GEN lost
   // when the old skin's leg drawer went — plus the wheel turning on its own,
@@ -1264,7 +1276,7 @@ const GATES = [
   // catalogue fitted and drawn WYSIWYG, the style through the join (core, ~1 min); the DC-3 on EDO 78-28000s and the
   // PA-18 in the classic style stand, float at gross, taxi and lift off (full, ~6 min)
   { id: 'FLOATSCLASSIC', file: '_floatsclassic_check.js', tier: 'core', wall: 60 },
-  { id: 'PETRELTRIM', file: '_petrel_trim_check.js', tier: 'core', wall: 60 },   // SEAPLANES: the Super Petrel LS (V4.2) on the water - rest, run, level, away
+  { id: 'PETRELTRIM', file: '_petrel_trim_check.js', tier: 'core', wall: 90 },   // SEAPLANES: the Super Petrel LS (V4.2) on the water - rest, run, level, away
   // LOOKS-ROUND2 (the user 4 Nov): a float keeps its paint and takes no letters: the table, the shader, the join, the three doors. ~1 s
   { id: 'FLOATLETTERS', file: '_float_letters_check.js', tier: 'core', wall: 2 },
   // AIRCRAFT-BOARD (the user 4 Nov: the fiche, awarded on passed certification): plane_fiche.js's views, award, matte, clone, target. ~1 s
@@ -1299,6 +1311,10 @@ const GATES = [
   // order-free), the fleet lift refuses nothing, moving is flying, every
   // refusal leaves the document as it came; 16 doctored rules. ~2 s
   { id: 'GAMEPREM', file: '_gameprem_check.js', tier: 'core' },
+  // WS-156 (the user 1 Dec: the DC-3 loaded in the club "updates the OUTSIDE mesh rather than transferring me"): a build the
+  // room's door cannot take goes to a hangar of yours that takes it (the sandbox's HOME.2), the player with it - no building
+  // re-shelled; a sandbox HOME left re-shelled as the works comes back the club; the page's sandboxWideRoom scanned. ~1 s
+  { id: 'WS156', file: '_ws156_check.js', tier: 'core' },
   // HANGAR-STORAGE (G2690, futureDesigns/game/HANGAR-STORAGE-2026-10-10.md): every building's slots from its shell (club
   // 2 / works 4 / field 0 inside; the apron to the cooked spots, max 6), the ONE move (floor / inside / outside / long,
   // free; a full target refused with its reason), the PLAYER_V 3 migration both ways (nothing lost), long-term never

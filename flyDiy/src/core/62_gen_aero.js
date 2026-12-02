@@ -2120,7 +2120,10 @@ function genParams(S, fr, strips) {
   // fleet's own calibrated numbers at the default chord fractions, so a stock
   // aeroplane reproduces them exactly and theory only supplies the trend.
   const CT = S.controls;
-  const elevTau = genTauAt(CT.elevator.chord, 0.40, 0.50);
+  // STABILATOR (1 Dec): an all-moving tailplane's effectiveness is its travel's on the elevator's footing (60_gen_spec
+  // genStabilatorOf); its down travel rides beside it (the solver reads elevTauDn only when it is there)
+  const STB = genStabilatorOf(S);
+  const elevTau = STB ? STB.tauUp : genTauAt(CT.elevator.chord, 0.40, 0.50);
   const rudTau  = genTauAt(CT.rudder.chord,   0.42, 0.55);
   const ailTau  = genTauAt(CT.aileron.chord,  0.22, 0.35);
   // High lift. dCl scales off the reference chord the table is quoted at; the
@@ -2226,6 +2229,7 @@ function genParams(S, fr, strips) {
     // GATE GEN's G9 and every reader of the flat name keep working)
     polarWings,
     elevTau, rudTau, ailTau, downwash: 0.40,
+    ...(STB ? { elevTauDn: STB.tauDn } : {}),
     // G185.5: a biplane flies the vortex model's downwash on its tail (its
     // planes' mutual field always); a monoplane keeps the calibrated 0.40 and
     // only MEASURES what the kernel says (gen.dEpsDa) — the flip is the next

@@ -1048,8 +1048,40 @@ function cageResolve(S) {
              yC: n.keel.yC != null ? n.keel.yC : n.keel.y,
              zC: n.keel.zC != null ? n.keel.zC : n.keel.z },
   });
-  const noseTwin = { name: 'noseTwin', kind: 'nose', lv: noseLv(S.nose.twin) };
-  const noseRing = { name: 'noseRing', kind: 'nose', lv: noseLv(S.nose.ring) };
+  // QOL 1 (the user, 2 Dec: "the nose section should also use roundness TOP and BOTTOM ... so they can be matched more
+  // easily to the fuselage section"): THE NOSE RING'S OWN ROUNDNESS, the fuselage's scale (0 the box as built, 1 round).
+  // The bottom is roundTop's own bottom arcs (the floor onto angCeil, the keel corner onto angRoof, its centre column
+  // onto the crown at 90 deg, comp faded by sin) from the deck line down to the keel, the bottom's width the wider of
+  // the floor and keel points; the top has no roof level on the nose ring, so its roundness lifts the deck's centre
+  // column toward a half circle on the deck's half-width. ABSENT / 0: not even read - every nose as before, to the bit
+  const noseRound = lv => {
+    const rT = Math.max(0, Math.min(1, +(S.nose.topRound || 0))), rB = Math.max(0, Math.min(1, +(S.nose.botRound || 0)));
+    if (!(rT > 0 || rB > 0)) return lv;
+    const yW = lv.waist.y, comp = TOP.comp || 1;
+    const arc = (ww, half, deg) => { const th = deg * Math.PI / 180, k = 1 + (comp - 1) * Math.sin(th);
+      return { x: ww * Math.cos(th) * k, y: yW + half * Math.sin(th) * k }; };
+    const mixP = (l, p, r, useYC) => {
+      l.x += (p.x - l.x) * r;
+      if (useYC) { if (l.yC == null) { l.yC = l.y; l.zC = l.z; } l.yC += (p.y - l.yC) * r; }
+      else l.y += (p.y - l.y) * r;
+    };
+    if (rB > 0) {
+      const wk = Math.max(lv.keel.x, lv.floor.x), botH = lv.keel.y - yW;
+      if (botH < -1e-6) {
+        mixP(lv.keel, arc(wk, botH, 90), rB, true);
+        mixP(lv.keel, arc(wk, botH, TOP.angRoof || 76), rB);
+        mixP(lv.floor, arc(wk, botH, TOP.angCeil || 52), rB);
+      }
+    }
+    if (rT > 0) {
+      const yTop = yW + lv.waist.x * comp;
+      const yC0 = lv.waist.yC != null ? lv.waist.yC : yW;
+      lv.waist.yC = yC0 + (Math.max(yC0, yTop) - yC0) * rT;
+    }
+    return lv;
+  };
+  const noseTwin = { name: 'noseTwin', kind: 'nose', lv: noseRound(noseLv(S.nose.twin)) };
+  const noseRing = { name: 'noseRing', kind: 'nose', lv: noseRound(noseLv(S.nose.ring)) };
 
   // ---- BUBBLE CREST (config.crest) ---------------------------------------
   // A smooth longitudinal crest over the pilot+pax cabin: roof/ceil of
@@ -10000,6 +10032,7 @@ const CAGE_DEFAULT_ABSENT = { rodOn: 1, spinOn: 1,   // (CAR-1: the rod's tube a
   canClear: 0, certCat: 0, dashHood: 0, wgBrake: 0, wgBrakeAt: 0.30, wgBrakeLen: 0.16, wgBrakeH: 0.20, towHook: 0, instPod: 0, s1Ul: 0, finRudBelow: 0, ctlRuns: 0, rodMat: 0, rodWallMm: 1.2, pilSnap: 1, doorStop: 75, wgStrutPil: 0, wgTipBow: 0, wgTipDroop: 0, wgTipFull: 1,
   wgTipSkid: 0, wgTipSkidH: 0.10,   // (TIP-SKID: the wingtip skid, off; its depth)
   wgFillet: 0,   // (WING-FILLET: the wing root's fillet radius, none - every build before it)
+  stAllMove: 0, stabUp: 14, stabDn: 4,   // (STABILATOR, 1 Dec: the stab + elevator every build had; the travel when on)
   vtWheels: 0, vtD: 0.20, vtWide: 0, vtFork: 0.03, vtCastor: 0, vtBar: 0, vtBarAt: 0.5,   // (LAZAIR: the V hung down's tip wheels, off; their size, tyre, fork, castoring)
   wgBrake: 0, wgBrakeAt: 0.30, wgBrakeLen: 0.16, wgBrakeH: 0.20,   // (AIRBRAKES: none; a Standard Class's box when on)
   s2Nose: 0,                         // (MONOWHEEL: the third unit's leaf spring at the tail, as ever)
@@ -10573,6 +10606,9 @@ function cageSpec(P) {
   S.nose.twin = mkN(nt, nz - (P.pillarW > 0
     ? P.pillarW * P.pfW : P.pfW * (nr.deck.z - nt.deck.z)));
   S.nose.droop = P.noseDroop;
+  // QOL 1 (2 Dec): the nose ring's top / bottom roundness (noseRound in the ring builder); absent: not set
+  if (+P.noseTopRound > 0) S.nose.topRound = +P.noseTopRound;
+  if (+P.noseBotRound > 0) S.nose.botRound = +P.noseBotRound;
   // (the G18 RING EDITOR's offset block stood here — ringWinTop/Bot,
   // ringCabTop/Bot/W, ringWinW, ringScrBot/W, ringNoseTop/Bot — retired by
   // THE FRAME CHANTIER; the frame table is its successor, and

@@ -571,6 +571,8 @@ function cowlPresetFor(ch) {
   let k = { flat: 'flat', inline: 'inline', vee: 'vee', radial: 'radial', electric: 'electric', turbine: 'turbine' }[t] || 'flat';
   if (t === 'vee' && ch.wing === 'low' && ch.planform === 'elliptic') k = 'faired';
   if (ch.engArch === 'pusher') k += '@pusher';
+  // QOL 7 (2 Dec): the n23 tourer's flat cowl as the user tuned it (a variant of the flat preset, _cage_cowl.js)
+  else if (k === 'flat' && ch.class === 'n23') k += '~tour';
   return k;
 }
 // the propeller per engine type (the user: "drop the amount of blades on prop, that's not key")
@@ -667,6 +669,17 @@ function compose(chIn) {
   Object.assign(cage, { taperW: null, aftKeelY: null, aftRoofY: null, pillarFollow: 1, ringScrBot: null });
   // the stance (STANCE, measured)
   Object.assign(cage, stanceFor(ch));
+  // QOL 7 (the user, 2 Dec: "This was a generated plane, and we can do better ... these params are better starting
+  // points, simpler"; their tuned low-wing trike tourer against what this recipe generated, A0's approved list): A NEW
+  // AEROPLANE STARTS SIMPLE - no dorsal fillet, the wing's flood lamp on, the hinges as the fuselage; a nose engine's
+  // nose section at width and height 1, flat on top, square under, no windscreen base lift, its cap one loop with no
+  // ease and no bulge; no pilot door under a bubble canopy (the flat cowl's own: _cage_cowl.js's flat preset; its taper
+  // is the cowl fit's - the engine inside - not a default). A new plane only: no saved build and no archetype card moves
+  Object.assign(cage, { finDorsal: 0, li_flood: 1, hgFinish: 0 });
+  if (ch.engArch === 'nose' && ch.class === 'n23')   // (the class the user tuned: the LSA's nose wheel load stays in its band)
+    Object.assign(cage, { noseW: 1, noseH: 1, noseCrown: 0.005, noseKeelSq: 1, wsBaseLift: 0,
+                          cowlBulge: 1, cowlEase: 0, cowlLoops: 1, ringCowl2W: 0 });
+  if (sel.canopy === 'bubble') cage.doorOn = 0;
   // the colour on the body as the global paint pick writes it (every exterior section), the wing and tail with it
   const tint = { ...D().BODY_PAINT(ch.colour), wingSkin: { tint: ch.colour }, finSkin: { tint: ch.colour },
                  stabSkin: { tint: ch.colour } };

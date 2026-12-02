@@ -1925,7 +1925,7 @@ function aeroAtlasRepaint() {
   for (const p of Object.keys(AERO_PAGE_LAST)) {
     const L = AERO_PAGE_LAST[p];
     try {
-      if (L.kind === 'text') { delete AERO_TEXT_SIG[p]; aeroDecalText.apply(null, L.args); }
+      if (L.kind === 'text') { delete AERO_TEXT_SIG[p]; AERO_LINE_K = L.lk || 1; try { aeroDecalText.apply(null, L.args); } finally { AERO_LINE_K = 1; } }   // (WS-054: its own width)
       else if (L.kind === 'kit') { delete AERO_KIT_SIG[p]; aeroKitDraw.apply(null, L.args); }
     } catch (e) {}
   }
@@ -1934,18 +1934,23 @@ function aeroAtlasRepaint() {
   if (AERO_ATLAS) AERO_ATLAS.needsUpdate = true;
 }
 
+// WS-054: the outline's width factor for the next aeroDecalText (the registration's regLineW, a text piece's tNLineW)
+let AERO_LINE_K = 1;
 function aeroDecalText(THREE, page, text, colHex, outHex, font) {
   const t = aeroAtlas(THREE), S = AERO_ATLAS_PX, N = AERO_ATLAS_N;
   const P = S / N, px = (page % N) * P, py = Math.floor(page / N) * P;
   // LIVERY-TEXT: the face as drawn (its load state in the key: the stand-in's page is drawn again when the face arrives)
   const F = aeroTxtFont(font);
-  const sig = [text, colHex, outHex, F.key, P].join('|');
+  // WS-054 (2 Dec): THE OUTLINE'S WIDTH, x the keyline's own 14 px a page (AERO_LINE_K, set by the caller round the
+  // call: 1 = as every build before; in the page's key only when it is not 1, so a 1 draws the old page from its cache)
+  const LK = AERO_LINE_K > 0 ? +AERO_LINE_K : 1;
+  const sig = [text, colHex, outHex, F.key, P].join('|') + (LK !== 1 ? '|lw' + LK : '');
   if (AERO_TEXT_SIG[page] === sig && AERO_TEXT_ASPECT[page]) {
     AERO_TEXT_FIT = AERO_TEXT_ASPECT[page].fit;
     return AERO_TEXT_ASPECT[page].aspect;
   }
   AERO_TEXT_SIG[page] = sig;
-  AERO_PAGE_LAST[page] = { kind: 'text', args: [THREE, page, text, colHex, outHex, font] };
+  AERO_PAGE_LAST[page] = { kind: 'text', args: [THREE, page, text, colHex, outHex, font], lk: LK };
   const g = AERO_ATLAS_CV.getContext('2d');
   g.save();
   g.clearRect(px, py, P, P);
@@ -1979,11 +1984,11 @@ function aeroDecalText(THREE, page, text, colHex, outHex, font) {
   // stroke 2R wide in the outline's colour (the ink's when there is none)
   // puts that colour under the whole ramp, where the old dilation walked.
   g.lineJoin = 'round';
-  g.lineWidth = (2 * R + 14 * (P / AERO_PAGE_REF)) / sc;
+  g.lineWidth = (2 * R + 14 * LK * (P / AERO_PAGE_REF)) / sc;
   g.strokeStyle = hex(outHex != null ? outHex : colHex);
   g.strokeText(text || '', 0, 0);
   if (outHex != null) {
-    g.lineWidth = 14 * (P / AERO_PAGE_REF) / sc;
+    g.lineWidth = 14 * LK * (P / AERO_PAGE_REF) / sc;
     g.strokeStyle = hex(outHex);
     g.strokeText(text || '', 0, 0);
   }
@@ -2006,7 +2011,7 @@ function aeroDecalText(THREE, page, text, colHex, outHex, font) {
     if (F.sl) m.transform(1, 0, -F.sl, 1, 0, 0);
     m.fillStyle = '#fff'; m.strokeStyle = '#fff'; m.lineJoin = 'round';
     if (outHex != null) {
-      m.lineWidth = 14 * (P / AERO_PAGE_REF) / sc;
+      m.lineWidth = 14 * LK * (P / AERO_PAGE_REF) / sc;
       m.strokeText(text || '', 0, 0);
     }
     m.fillText(text || '', 0, 0);
@@ -2319,7 +2324,7 @@ const AERO_DEC_DEF = {
   // controls - a face of AERO_TXT_FACES (null: the old row regFont, drawn exactly as before), bold, italic, the slant,
   // an outline (null: none - a new key: LIVERY-5 retired the old keyline, whose rows stay unread) and the side it is on
   // (0 both, 1 the left (port), 2 the right (starboard))
-  regFace: null, regB: 1, regI: 0, regSl: 0, regLine: null, regSide: 0,
+  regFace: null, regB: 1, regI: 0, regSl: 0, regLine: null, regSide: 0, regLineW: null,   // (WS-054: the outline's width x; null = 1, as before)
   // CARBON-CUB-LIVERY (the user 16 Nov: "that option for the drop shadow effect they use as an outline"): THE DROP
   // SHADOW - the registration drawn a second time on its own page (AERO_REG_SHADOW_PAGE) in the shadow's colour, a
   // whole glyph each, set down and to the reader's right by fractions of the letters' height and laid UNDER them. Off
@@ -3419,12 +3424,14 @@ function aeroDecalsFor(THREE, D, opts) {
   const rf = AERO_DEC_FONT_FACE[Math.max(0, Math.min(3, Math.round(+D.regFont || 0)))];
   const regFontArg = (D.regFace || +D.regSl || +D.regI || rf.swap)
     ? { face: D.regFace || rf.face, b: D.regFace ? +D.regB : rf.b, i: +D.regI || 0, sl: +D.regSl || 0 } : D.regFont;
+  AERO_LINE_K = D.regLine != null && +D.regLineW > 0 ? +D.regLineW : 1;   // WS-054: the outline's width
   const aspect = aeroDecalText(THREE, 0, opts.reg || D.reg || 'F-PGAR',
                    D.regCol != null ? D.regCol : trim,
                    // LIVERY-5: NO KEYLINE by default (G214's outline, defaulted on, is gone - the user: "it looks bad in
                    // every circumstance"); LIVERY-TEXT offers one again, off (regLine; the old regOut rows stay unread)
                    D.regLine != null ? D.regLine : null,
                    regFontArg) || 3.2;
+  AERO_LINE_K = 1;
   const regFit = AERO_TEXT_FIT;   // (read now: the pieces' pages below set AERO_TEXT_FIT again)
   // LOCKED means the width is DERIVED, and it has to be derived here rather
   // than read off the spec: `regW` is only meaningful when the lock is off, and
@@ -3453,9 +3460,11 @@ function aeroDecalsFor(THREE, D, opts) {
     const q = 't' + i, txt = aeroTxtClean(D[q + 'Txt']);
     if (!+D[q + 'On'] || !txt.trim()) continue;
     const page = AERO_TXT_PAGES[i - 1];
+    AERO_LINE_K = D[q + 'Line'] != null && +D[q + 'LineW'] > 0 ? +D[q + 'LineW'] : 1;   // WS-054
     const asp = aeroDecalText(THREE, page, txt, D[q + 'Col'] != null ? D[q + 'Col'] : trim,
                               D[q + 'Line'] != null ? D[q + 'Line'] : null,
                               { face: D[q + 'Face'], b: +D[q + 'B'] || 0, i: +D[q + 'I'] || 0, sl: +D[q + 'Sl'] || 0 }) || 3;
+    AERO_LINE_K = 1;
     const tf = (AERO_TEXT_ASPECT[page] && AERO_TEXT_ASPECT[page].fit) || AERO_TEXT_FIT;
     const h = Math.max(0.02, +D[q + 'H'] || AERO_TXT_LDEF.H);
     list.push({ page, sL: +D[q + 'L'] || 0, sC: +D[q + 'C'] || 0, w: h * asp / Math.max(0.05, tf.w), h: h / Math.max(0.05, tf.h),
@@ -4046,17 +4055,25 @@ vec3 aeroStructure(vec2 m, inout float rgh) {
   float dSt = 1e3, dLv = 1e3;
   float df = aeroNear(m.x, uG0.x);      // to the nearest metric frame
   float ds = aeroNear(m.y, uG0.y);      // to the nearest metric stringer
+  // THE TAIL WEARS THE WING'S MEMBERS, ON ITS OWN METRIC RIBS (WS-158, the user 1 Dec: "The DC-3 and the PA-28 don't
+  // show any normals on the fin and stabs"). A tail (class 2 the fin, 3 the stab) states its rib pitch in metres
+  // (uG0.x, ribM - its field is too coarse for the index, G97), and that pitch carried only the grammar's TAPE: on
+  // alloy 0.08 mm, a fourteenth of the 1.1 mm member print every wing rib wears - the metal tails drew flat beside
+  // their wings. So a tail's rib IS the wing's member: the same print, the same rivets on it, the same LE cut,
+  // at the metric distance; no index rail (the spars stay off: a fract of the coarse rail wanders), no index sag
+  // (the metric sag below keeps the fabric's), and no tape on top (the wing has none: the print is the member).
+  float aeroTailRib = (uG5.w > 1.5 && uG0.x > 0.0) ? 1.0 : 0.0;
   if (uG4.x > 0.0) {
     float mSt = clamp(fwidth(m.x) / max(fwidth(vSurf.z), 1e-5), 0.02, 4.0);
     float mLv = clamp(fwidth(m.y) / max(fwidth(vSurf.w), 1e-5), 0.02, 4.0);
-    dSt = (fract(vSurf.z + 0.5) - 0.5) * mSt;         // metres to the ring
-    dLv = (fract(vSurf.w + 0.5) - 0.5) * mLv;         // metres to the rail
+    dSt = (aeroTailRib > 0.5) ? df : (fract(vSurf.z + 0.5) - 0.5) * mSt;   // metres to the ring
+    dLv = (aeroTailRib > 0.5) ? 1e3 : (fract(vSurf.w + 0.5) - 0.5) * mLv;  // metres to the rail
     float w2 = max(uG4.y * uG4.y, 1e-8);
     dH.x += leK * uG4.x * (-2.0 * dSt / w2) * exp(-dSt * dSt / w2);
     dH.y += leK * uG4.x * (-2.0 * dLv / w2) * exp(-dLv * dLv / w2);
     // and the SAG between ribs, which on a fabric wing is the whole look:
     // the covering is pulled between them and the tape rides the ridge
-    if (uG1.z > 0.0) {
+    if (uG1.z > 0.0 && aeroTailRib < 0.5) {
       // amplitude is frac x the BAY (mSt metres); the chain rule then divides
       // by that same bay, because t is fract(station) and not metres. The
       // first cut multiplied by mSt again at the end, which cancelled the
@@ -4122,7 +4139,7 @@ vec3 aeroStructure(vec2 m, inout float rgh) {
   // every rib and former, and it is the single feature that makes a covered
   // airframe read as covered. On ply and alloy the same term is the member
   // itself printing faintly through the skin.
-  if (uG1.y > 0.0 && uG1.x > 0.0) {
+  if (uG1.y > 0.0 && uG1.x > 0.0 && aeroTailRib < 0.5) {
     float w2 = uG1.x * uG1.x;
     dH.x += uG1.y * (-2.0 * df / w2) * exp(-df * df / w2);
     dH.y += uG1.y * (-2.0 * ds / w2) * exp(-ds * ds / w2);
@@ -4797,7 +4814,11 @@ function aeroSetFootwell(THREE, fw) {
 // `spec` a build ({ cage, fuselage }) or a bare cage P; absent covering = skinned, as every build before
 function aeroCabinCoverage(hasGlass, spec) {
   const c = spec && (spec.cage || spec);
-  const open = (c && c.skinOn != null && !+c.skinOn) || !!(spec && spec.fuselage && spec.fuselage.covering === 'open');
+  // (QOL 5 / WS-040, 2 Dec, the user via A0: "must NOT apply to open structures without skin ... only to enclosed skinned
+  // and glazed cabins": an OPEN PIT - the pilot's (cpOpen, G3511) or a passenger bay's, open at the top - is not
+  // enclosed either: 0, as the open frame)
+  const pitOpen = !!(c && (+c.cpOpen || +c.paxOpen1 || +c.paxOpen2 || +c.paxOpen3 || +c.paxOpen4));
+  const open = pitOpen || (c && c.skinOn != null && !+c.skinOn) || !!(spec && spec.fuselage && spec.fuselage.covering === 'open');
   return open ? 0 : hasGlass ? 1 : 0.4;
 }
 function aeroSetCabin(THREE, o) {
@@ -5334,10 +5355,9 @@ function aeroGrammarU(THREE, U, o) {
     // sL directly and is exact whatever the mesh does. The chordwise term
     // stays OFF: what prints through a fabric tail is the RIB TAPES, and one
     // spar does not telegraph as an evenly spaced pitch.
-    if (o.ribM > 0) {
-      U.uG0.value.x = o.ribM;
-      U.uG4.value.x = 0;
-    }
+    // (WS-158: ...AND THE MEMBER PRINT STAYS ON. It was zeroed with the index, and the metric rib then carried only
+    // the tape - flat metal tails; the shader puts uG4's print and rivets on the metric rib of a class 2/3 surface)
+    if (o.ribM > 0) U.uG0.value.x = o.ribM;
   }
   return U;
 }

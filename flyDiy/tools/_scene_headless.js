@@ -114,7 +114,8 @@ function wholeContext(ctx, g) {
       if (o.tintLin != null) m.color.setHex(o.tintLin, THREE.LinearSRGBColorSpace);
       else m.color.setHex(o.tint != null ? o.tint : row ? row.base : kind === 'glass' ? 0x6f8fa8 : 0xb0b0b0);
       m.userData.sec = { name: o.name || null, fin, glass: kind === 'glass' ? 1 : 0, cls: +o.wing || 0, surf: o.surf ? 1 : 0,
-                         fieldM: o.fieldM != null ? o.fieldM : 1, decOk: o.decals != null ? +o.decals : 1, metal: +o.metalK || 0 };
+                         fieldM: o.fieldM != null ? o.fieldM : 1, decOk: o.decals != null ? +o.decals : 1, metal: +o.metalK || 0,
+                         grm: o.struct ? (o.grm || null) : null, ribM: +o.ribM || 0 };   // (WS-158: the grammar request, GATE TAILSKIN)
       return m;
     };
     A0.aeroMaterial = (THREE_, o) => lite(o || {}, 'mat');
@@ -134,7 +135,8 @@ function wholeContext(ctx, g) {
     if (!pt) return null;
     const m = new g.THREE.MeshLambertMaterial({ color: pt.hex, side: g.THREE.DoubleSide, transparent: gg && gg.opacity != null && gg.opacity < 1, opacity: gg && gg.opacity != null ? gg.opacity : 1 });
     m.userData.sec = { name, fin: pt.fin, metal: pt.metal, cls: (gg && +gg.wing) || 0, surf: gg && gg.surf ? 1 : 0, fieldM: gg && gg.fieldM != null ? gg.fieldM : 1,
-                       decOk: A.aeroDecOk ? A.aeroDecOk(name) : 1 };
+                       decOk: A.aeroDecOk ? A.aeroDecOk(name) : 1,
+                       grm: gg && gg.struct ? (gg.cons || consOf(g.__wholeP)) : null, ribM: (gg && +gg.ribM) || 0 };   // (WS-158: GATE TAILSKIN)
     return m;
   };
 }
