@@ -10753,7 +10753,7 @@
     prefSet('flydiy.flManual', on ? '1' : '0');
     // G2480: in the air the pilot's rudder and aileron become the hand's trims (the elevator always did); on the
     // ground they start centred. Hand -> pilot: what only the hand writes leaves with it (sim_host handOff, the same)
-    if (on) { INP.seed(sim.ctl, { air: sim.wheelsOnGround() === 0, takeover: by === 'takeover' }); stillT = 0; }
+    if (on) { INP.seed(sim.ctl, { air: sim.wheelsOnGround() === 0, takeover: by === 'takeover' }); stillT = 0; if (INP.syncSwitchesLater) INP.syncSwitchesLater(); }   // HOTAS-3: the switches where they stand
     else {
       sim.ctl.brakeD = 0; sim.ctl.wr = null;
       ap.reEngage({ phase: resyncPhase() });
@@ -18058,6 +18058,7 @@
     // Only a rig boots in the hand (rollout_perf's afloat / latency legs)
     manual = !!INP && prefGet('flydiy.flManualRig', '0') === '1';
     if (INP) INP.seed(sim.ctl);
+    if (INP && INP.syncSwitchesLater) INP.syncSwitchesLater();   // HOTAS-3: a maintained switch takes the new flight to where it stands
     // G208: THE ADVISED TRIM. The bench's certificate can carry the trim the
     // test pilot held on the cruise leg, and the builder can accept it as the
     // roll-out default; the hand then starts from it instead of from the
@@ -23193,6 +23194,12 @@
       if (inpEv.fired.indexOf('viewNext') >= 0) flCamNext();
       // G442.3: the dash's bindable steps go to the cockpit, as a click would
       if (CK && CK.dashAction) for (const id of inpEv.fired) CK.dashAction(id);
+    }
+    // HOTAS-3 (A0 2 Dec: "a real sim syncs to the physical position"): the switches' one sync, once the flight is live - the
+    // flaps only on the ground and stopped (never mid-roll-out), the lights and the master anywhere
+    if (INP && INP.syncSwitchesDue && !inGarage && FL.ready) {
+      const vg = sim.cgVel ? sim.cgVel() : null, still = !vg || Math.hypot(vg[0], vg[2]) < 1;
+      INP.syncSwitchesDue({ ground: sim.wheelsOnGround() > 0 && still });
     }
     // HOTAS-2: the dimmers on an axis, continuous while the axis owns them (three reads, no allocation)
     if (inpEv && !inGarage && FL.ready && CK && CK.dimAxis && INP && INP.liveAx) {

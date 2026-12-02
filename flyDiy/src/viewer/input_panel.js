@@ -25,6 +25,7 @@
 (() => {
   let inp = null, host = null, built = false, rafOn = false, rafId = 0, opts = {};
   let tuneFor = null;             // { id, dev } whose tuning row is open
+  let curveFor = null;            // HOTAS-3: the action id whose curve editor is open
   const $ = id => document.getElementById(id);
   const el = (tag, cls, txt) => {
     const e = document.createElement(tag);
@@ -79,7 +80,7 @@
       else note('that is not a profile');
     };
     const preset = el('button', 'act', 'HOTAS precise'); preset.type = 'button';
-    preset.title = 'Pitch expo 0.6, roll expo 0.4; full authority. Keeps bindings, calibration and deadzones.';
+    preset.title = 'The pitch and roll curves to expo 0.6 / 0.4; the bound axes at full authority. Keeps bindings, calibration and deadzones.';
     preset.onclick = () => {
       const count = inp ? inp.hotasPreset() : 0;
       renderRows();
@@ -165,17 +166,6 @@
   };
   function optRow(g) {
     if (typeof inp.opt !== 'function') return null;
-    // WS-163: THE STICK FEEL (input.js OPTS.feel): 0 linear (the stick straight onto the surface) .. 1 the softest round
-    // neutral; full travel is full travel at every setting
-    if (g === 'flying') {
-      const w = el('label', 'opt'), r = el('input', null), v = el('span', null);
-      r.type = 'range'; r.min = '0'; r.max = '1'; r.step = '0.05'; r.value = String(inp.opt('feel') ?? 0.5);
-      const say = () => { v.textContent = 'stick feel ' + (+r.value).toFixed(2) + ' - softer round the centre, full travel kept (0 = linear)'; };
-      r.oninput = () => { inp.setOpt('feel', +r.value); say(); };
-      r.onchange = () => r.blur();
-      say(); w.appendChild(r); w.appendChild(v);
-      return w;
-    }
     if (g !== 'gearBrakes') return null;
     const w = el('label', 'opt'); const c = el('input', null); c.type = 'checkbox'; c.checked = !!inp.opt('brakeSteer');
     c.onchange = () => { inp.setOpt('brakeSteer', c.checked); c.blur(); };
@@ -302,6 +292,14 @@
     });
     add.classList.add('add');
     chips.appendChild(add);
+    // HOTAS-3: THE ACTION'S CURVE - every source bound to it goes through it (the chip says which: linear / smooth e)
+    if (inp.curve && (a.kind === 'axis' || a.kind === 'button')) {
+      const C = inp.curve(a.id), lin = !C.dead && !C.expo && C.sat === 1 && !C.inv;
+      const cv = el('button', 'curveChip' + (curveFor === a.id ? ' on' : ''), lin ? 'curve · linear' : 'curve · ' + (C.expo ? 'smooth ' + C.expo.toFixed(2) : 'shaped'));
+      cv.type = 'button'; cv.title = 'the curve every source of this control goes through - deadzone, expo, saturation, invert';
+      cv.onclick = () => { curveFor = curveFor === a.id ? null : a.id; renderRows(); };
+      chips.appendChild(cv);
+    }
     r.appendChild(chips);
     const bar = el('div', 'bar'); const fill = el('i', null); bar.appendChild(fill);
     if (a.kind === 'axis' && a.lo < 0) bar.classList.add('centred');
@@ -312,7 +310,61 @@
       const b = list.find(x => x.dev === tuneFor.dev);
       if (b && b.type === 'axis') r.appendChild(tuneRow(a, b));
     }
+    if (curveFor === a.id && inp.curve) r.appendChild(curveRow(a));
     return r;
+  }
+  // HOTAS-3: THE CURVE EDITOR (the classic sim one): the curve drawn, the hand's live input a dot on it; deadzone, expo,
+  // saturation, invert; 'reset to default'. A centred control draws -1..1 both ways, a lever / a button 0..1
+  const CW = 168, CH = 112;
+  function curveRow(a) {
+    const C = inp.curve(a.id), D = inp.curveDefault(a.id);
+    const t = el('div', 'tune curve'); t.dataset.a = a.id;
+    const cv = el('canvas', 'curveG'); cv.width = CW; cv.height = CH; cv.dataset.a = a.id;
+    t.appendChild(cv);
+    const box = el('div', 'curveK');
+    const set = patch => { inp.setCurve(a.id, patch); renderRows(); };
+    const rng = (label, lo, hi, step, key, fmt) => {
+      const w = el('label', null); w.appendChild(el('span', null, label));
+      const i = el('input', null); i.type = 'range'; i.min = lo; i.max = hi; i.step = step; i.value = C[key];
+      const v = el('b', null, fmt(C[key]));
+      i.oninput = () => { v.textContent = fmt(+i.value); const o = {}; o[key] = +i.value; inp.setCurve(a.id, o); drawCurve(cv, a); };
+      i.onchange = () => { i.blur(); renderRows(); };
+      w.appendChild(i); w.appendChild(v); return w;
+    };
+    box.appendChild(rng('deadzone', 0, 0.5, 0.01, 'dead', v => (v * 100).toFixed(0) + ' %'));
+    box.appendChild(rng('expo', 0, 1, 0.05, 'expo', v => v.toFixed(2) + (v ? ' smooth' : ' linear')));
+    box.appendChild(rng('saturation', 0.1, 1, 0.05, 'sat', v => (v * 100).toFixed(0) + ' %'));
+    const w = el('label', null); const c = el('input', null); c.type = 'checkbox'; c.checked = !!C.inv;
+    c.onchange = () => set({ inv: c.checked }); w.appendChild(c); w.appendChild(el('span', null, 'invert')); box.appendChild(w);
+    const rs = el('button', 'act', 'reset to default'); rs.type = 'button';
+    rs.title = 'back to this control\'s own default: ' + (D.expo ? 'smooth ' + D.expo.toFixed(2) : 'linear');
+    rs.onclick = () => { inp.resetCurve(a.id); renderRows(); };
+    box.appendChild(rs);
+    t.appendChild(box);
+    drawCurve(cv, a);
+    return t;
+  }
+  function drawCurve(cv, a) {
+    const g = cv && cv.getContext ? cv.getContext('2d') : null;
+    if (!g) return;
+    const centred = a.kind === 'axis' && a.lo < 0, W = cv.width, H = cv.height, m = 6;
+    const X = x => m + (centred ? (x + 1) / 2 : x) * (W - 2 * m), Y = y => H - m - (centred ? (y + 1) / 2 : y) * (H - 2 * m);
+    g.clearRect(0, 0, W, H);
+    g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 1;
+    g.strokeRect(m + 0.5, m + 0.5, W - 2 * m - 1, H - 2 * m - 1);
+    if (centred) { g.beginPath(); g.moveTo(X(0), m); g.lineTo(X(0), H - m); g.moveTo(m, Y(0)); g.lineTo(W - m, Y(0)); g.stroke(); }
+    g.setLineDash([3, 3]); g.beginPath(); g.moveTo(X(centred ? -1 : 0), Y(centred ? -1 : 0)); g.lineTo(X(1), Y(1)); g.stroke(); g.setLineDash([]);
+    const lo = centred ? -1 : 0, span = (a.hi - a.lo) || 1, toU = v => (centred ? v / (a.hi || 1) : (v - a.lo) / span);
+    g.strokeStyle = '#e8a25a'; g.lineWidth = 2; g.beginPath();
+    for (let k = 0; k <= 64; k++) {
+      const x = lo + (1 - lo) * k / 64, v = centred ? x * (a.hi || 1) : a.lo + x * span;
+      const y = toU(inp.curveRun(a.id, a.kind === 'axis' ? v : x));
+      if (k) g.lineTo(X(x), Y(y)); else g.moveTo(X(x), Y(y));
+    }
+    g.stroke();
+    // the hand's live input: a dot on the curve
+    const rv = inp.rawVal(a.id), x = toU(a.kind === 'axis' ? rv : rv), y = toU(inp.val(a.id));
+    g.fillStyle = '#fff'; g.beginPath(); g.arc(X(Math.max(lo, Math.min(1, x))), Y(Math.max(lo, Math.min(1, y))), 3.5, 0, 2 * Math.PI); g.fill();
   }
   function tuneRow(a, b) {
     const t = el('div', 'tune');
@@ -338,7 +390,7 @@
     };
     t.appendChild(sw('invert', () => b.invert, v => set({ invert: v })));
     t.appendChild(rng('deadzone', 0, 0.3, 0.01, () => b.dead, v => set({ dead: v }), v => (v * 100).toFixed(0) + ' %'));
-    t.appendChild(rng('expo', 0, 1, 0.05, () => b.expo, v => set({ expo: v }), v => v.toFixed(2)));
+    // (HOTAS-3: no expo here - the curve is the action's, one for every source: the 'curve' chip)
     // G209: SENSITIVITY — full stick = this much of the control's travel. A
     // lever has no use for it (its travel IS the reading), so a latch skips it.
     if (!lever)
@@ -374,6 +426,7 @@
       }
     }
     for (const g in LIVE) { const lv = host.querySelector('.live[data-g="' + g + '"]'); if (lv) lv.textContent = LIVE[g](st); }
+    if (curveFor) { const cv = host.querySelector('canvas.curveG'), a = inp.ACTIONS.find(x => x.id === curveFor); if (cv && a) drawCurve(cv, a); }   // HOTAS-3
     for (const dev in st.raw) {
       const m = host.querySelector('.dev[data-dev="' + dev.replace(/"/g, '\\"') + '"] .meter');
       if (!m) continue;

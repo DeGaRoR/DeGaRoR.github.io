@@ -85,7 +85,7 @@ ck('head axes exist for the tracker that is not wired yet (six, pass-through)',
     J.setBinding('throttle',{dev:dv,type:'axis',index:2,dead:0});
     J.update(1/60,[box]); box.axes[0]=0.2; J.update(1/60,[box]);
     J.seed({de:0.1,thr:0.8},{air:true,takeover:true});
-    ck('pitch takeover keeps initiating stick and seeds stale throttle from AP',near(J.axis('pitch'),0.2) && near(J.axis('throttle'),0.8));
+    ck('pitch takeover keeps initiating stick and seeds stale throttle from AP',near(J.rawVal ? J.rawVal('pitch') : J.axis('pitch'),0.2) && near(J.axis('throttle'),0.8));   // (HOTAS-3: the hand's travel, before the pitch curve)
   }
   box.axes = [0, 0, 0]; const I = make(); I.update(1/60, [box]);
   for (let i=0;i<120;i++) { box.axes[0] = i%2 ? 0.005 : -0.005; I.update(1/60,[box]); }
@@ -111,9 +111,10 @@ ck('head axes exist for the tracker that is not wired yet (six, pass-through)',
   I.setBinding('roll',{dev:dv,type:'axis',index:2,dead:0.07,invert:true,gain:0.5});
   const before=I.bound('roll').find(b=>b.type==='axis'); ck('preset applies both bound axes',I.hotasPreset()===2);
   const pb=I.bound('pitch').find(b=>b.type==='axis'), rb=I.bound('roll').find(b=>b.type==='axis');
-  ck('preset preserves calibration and restores full authority',pb.expo===0.6 && rb.expo===0.4 && rb.gain===1 && rb.dead===before.dead && rb.invert===before.invert && rb.index===before.index && near(Math.abs(API.mapBinding(rb,1,byId.roll)),1));
+  // HOTAS-3: the preset is the pitch and roll CURVES (0.6 / 0.4), the bindings at full authority with no expo of their own
+  ck('preset preserves calibration and restores full authority (HOTAS-3: the curves 0.6 / 0.4, no binding expo)',I.curve('pitch').expo===0.6 && I.curve('roll').expo===0.4 && !pb.expo && !rb.expo && rb.gain===1 && rb.dead===before.dead && rb.invert===before.invert && rb.index===before.index && near(Math.abs(API.mapBinding(rb,1,byId.roll)),1));
   const J=API.make({}); J.importJSON(I.exportJSON());
-  ck('preset survives profile roundtrip',J.bound('pitch').find(b=>b.type==='axis').expo===0.6 && J.bound('roll').find(b=>b.type==='axis').expo===0.4);
+  ck('preset survives profile roundtrip',J.curve('pitch').expo===0.6 && J.curve('roll').expo===0.4);
 }
 
 // Execute the viewer's actual linkage selection with the real visual filter.
@@ -149,7 +150,7 @@ ck('head axes exist for the tracker that is not wired yet (six, pass-through)',
   window.INPUT_PANEL.open(I);
   ck('fine trim is visible in the controls panel',nodes.some(e=>e.textContent && e.textContent.includes('elevator +0.002')));
   const preset=nodes.find(e=>e.textContent==='HOTAS precise'); preset.onclick();
-  ck('HOTAS panel button updates the bound profile',I.bound('pitch').find(b=>b.type==='axis').expo===0.6);
+  ck('HOTAS panel button updates the bound profile (HOTAS-3: the pitch curve)',I.curve('pitch').expo===0.6);
   window.INPUT_PANEL.close();
 }
 
@@ -213,6 +214,16 @@ ck('head axes exist for the tracker that is not wired yet (six, pass-through)',
   const listed = new Set(rowsOf());
   const lost = J.ACTIONS.filter(a => !a.lab && !listed.has(a.id)).map(a => a.id);
   ck('HOTAS-1: every action is listed in a group' + (lost.length ? ' (lost: ' + lost.join(' ') + ')' : ''), lost.length === 0);
+  // HOTAS-3: the curve chip on an axis row, its editor (the graph, the controls), reset to default
+  const pr = body.querySelector('.ctlRow[data-a="pitch"]'), cc = pr && pr.querySelector('button.curveChip');
+  ck('HOTAS-3: an axis row carries its curve chip (pitch: smooth 0.50)', !!cc && /smooth 0\.50/.test(cc.textContent));
+  click(cc);
+  const ed = body.querySelector('.ctlRow[data-a="pitch"] .tune.curve');
+  ck('HOTAS-3: ...the chip opens the curve editor (a graph, deadzone / expo / saturation, invert, reset)',
+     !!ed && !!ed.querySelector('canvas.curveG') && ed.querySelectorAll('input').length === 4 && ed.querySelectorAll('button').length === 1);
+  J.setCurve('pitch', { expo: 0.9 }); click(ed && ed.querySelector('button'));
+  ck('HOTAS-3: ...its reset puts the default back (0.5)', J.curve('pitch').expo === 0.5);
+  ck('HOTAS-3: the stick-feel slider is gone from the panel', !body.querySelectorAll('input').some(i => i.type === 'range' && i.parentNode && /stick feel/.test(JSON.stringify(i.parentNode.children.map(c => c.textContent || '')))));
   window.INPUT_PANEL.close();
 }
 
@@ -280,6 +291,31 @@ ck('head axes exist for the tracker that is not wired yet (six, pass-through)',
   ck('HOTAS-2: the new actions carry no default keys (the keyboard keeps its own for the same jobs)',
      ['lightLandOn', 'lightLandOff', 'masterOn', 'flapSetUp', 'flapSetMid', 'flapSetDown', 'dimInstrAx', 'headLookL', 'cabFwd', 'cabDown']
        .every(id => { const a = I.ACTIONS.find(x => x.id === id); return a && !a.keys && (I.bound(id) || []).every(b => b.dev !== 'keyboard'); }));
+  // HOTAS-3: THE SWITCHES' ONE SYNC (A0 2 Dec: "a real sim syncs to the physical position") - at a flight's start or a
+  // takeover every switch binding fires its end as the switch stands: the nav light switch ON, the flap switch at DN
+  {
+    const Y = mk(), pd = { id: pad.id, axes: [0, 0, 0, 0], buttons: Array.from({ length: 32 }, () => ({ pressed: false })) }, sy = () => [pd], yk = API.deviceKeys([pd])[0];
+    runN(Y, 2, sy());
+    Y.setBinding('lightNav', { dev: yk, type: 'button', index: 4, sw: 1 });
+    Y.setBinding('flapSetUp', { dev: yk, type: 'button', index: 7, sw: 1 });
+    Y.setBinding('flapSetDown', { dev: yk, type: 'button', index: 8, sw: 1 });
+    pd.buttons[4].pressed = true; pd.buttons[8].pressed = true;
+    const g0 = []; for (let i = 0; i < 5; i++) g0.push(...Y.update(1 / 60, sy()).fired);
+    ck('HOTAS-3: a switch already ON when first seen fires nothing by itself (the sync does it)', g0.length === 0 && Y.state().flapI === 0);
+    Y.syncSwitchesLater();
+    ck('HOTAS-3: the sync waits for the flight (nothing until its due call)', Y.update(1 / 60, sy()).fired.length === 0);
+    ck('HOTAS-3: ...at its due call it fires each switch where it stands', Y.syncSwitchesDue({ ground: true }) === 3);
+    const g1 = Y.update(1 / 60, sy()).fired;
+    ck('HOTAS-3: ...the nav switch ON -> nav lights ON; the flap switch at DN -> DOWN (OFF ends first: MID, then DOWN)',
+       g1.includes('lightNavOn') && g1.indexOf('flapSetMid') < g1.indexOf('flapSetDown') && Y.state().flapI === Y.state().notches.length - 1);
+    ck('HOTAS-3: ...once (a second due call does nothing)', Y.syncSwitchesDue({ ground: true }) === 0);
+    const Z = mk(); runN(Z, 2, sy());
+    Z.setBinding('lightNav', { dev: yk, type: 'button', index: 4, sw: 1 });
+    Z.setBinding('flapSetDown', { dev: yk, type: 'button', index: 8, sw: 1 });
+    runN(Z, 2, sy()); Z.syncSwitchesLater(); Z.syncSwitchesDue({ ground: false });
+    const g2 = Z.update(1 / 60, sy()).fired;
+    ck('HOTAS-3: ...in the air or rolling out the flaps are not moved by the sync; the lights are', g2.includes('lightNavOn') && !g2.some(x => /^flapSet/.test(x)) && Z.state().flapI === 0);
+  }
   const R = API.make({}); R.importJSON(I.exportJSON());
   ck('HOTAS-2: the switch flag survives the profile round trip', R.bound('lightLand').some(b => b.sw === 1) && R.bound('flapSetDown').some(b => b.sw === 1));
 }
@@ -306,7 +342,7 @@ const out = I => { const c = { eng: null }; I.write(c); return c; };
   I.press('ArrowRight', true); run(I, 12);
   // WS-163: the key's ramp 2.5 -> 1.5 /s (0.2 s in = 0.3 of the travel), read on the action itself - the surface wears the
   // stick feel on top of it (the rows below)
-  const mid = I.state().actions.roll.value;
+  const mid = I.rawVal('roll');   // (HOTAS-3: the hand's travel - the action's value wears the roll curve)
   ck('a centring axis RAMPS (0.2 s in ≈ 0.3 at 1.5 /s, not a step - WS-163)', mid > 0.2 && mid < 0.4);
   I.press('ArrowRight', false); run(I, 60);
   ck('ArrowRight is roll RIGHT (da>0)', mid > 0);
@@ -458,7 +494,7 @@ const out = I => { const c = { eng: null }; I.write(c); return c; };
   // ownership: the stick owns roll; the keyboard takes it while a key is held
   // (the roll binding's deadzone is zeroed first, so the numbers read straight; WS-163: and the stick feel off - this
   // block is ownership, the curve has its own rows below)
-  I.setOpt('feel', 0);
+  I.setCurve('roll', { expo: 0 });   // (HOTAS-3: the roll curve linear - ownership's numbers read straight)
   I.setBinding('roll', Object.assign({}, I.bound('roll').find(b => b.dev === keys[0]), { dead: 0 }));
   stick.axes[0] = 0.6; run(I, 3, snap());
   ck('a stick axis is read absolutely', near(out(I).da, 0.6, 1e-6));
@@ -467,36 +503,60 @@ const out = I => { const c = { eng: null }; I.write(c); return c; };
   I.press('ArrowLeft', false); run(I, 60, snap());
   stick.axes[0] = 0.3; run(I, 2, snap());
   ck('...and a stick that moves takes it back', near(out(I).da, 0.3, 1e-6));
-  // WS-163 (the user 2 Dec: "very reactive around the neutral point ... overcorrection after overcorrection"): THE STICK
-  // FEEL, out = (1 - e) x + e x^3 on the hand's pitch / roll / yaw, e = feel (0.5 by default), yaw 0.6 feel; once per source
+  // HOTAS-3 (the user 2 Dec: "stick feel is useless, all controls go through a curve" - "every control comes with a default
+  // curve: smooth for controls, linear for lights"): EVERY ACTION'S OWN CURVE, every source through it once
   {
     const F = (e, x) => (1 - e) * x + e * x * x * x;
-    ck('WS-163: the stick feel defaults to 0.5', near(fresh().opt('feel'), 0.5, 1e-12));
-    I.setOpt('feel', 0.5);
+    const f0 = fresh();
+    ck('HOTAS-3: the default curves - pitch / roll smooth 0.5, yaw 0.3 (WS-163\'s shipped), the head look 0.5; the throttle, brakes, trims and dimmers linear',
+       f0.curve('pitch').expo === 0.5 && f0.curve('roll').expo === 0.5 && near(f0.curve('yaw').expo, 0.3, 1e-12) && f0.curve('headYaw').expo === 0.5 &&
+       ['throttle', 'brake', 'trimPitch', 'dimInstrAx', 'flapLever', 'eng1'].every(id => { const c = f0.curve(id); return !c.dead && !c.expo && c.sat === 1 && !c.inv; }));
+    ck('HOTAS-3: the stick feel option is gone', f0.opt('feel') === undefined);
+    I.resetCurve('roll');
     stick.axes[0] = 0.3; run(I, 2, snap());
-    ck('WS-163: the feel softens a stick round neutral (0.3 -> 0.1635)', near(out(I).da, F(0.5, 0.3), 1e-6) && out(I).da < 0.2);
+    ck('HOTAS-3: a pad axis goes through its action\'s curve (roll 0.3 -> 0.1635)', near(out(I).da, F(0.5, 0.3), 1e-6) && out(I).da < 0.2);
     stick.axes[0] = 1; run(I, 2, snap());
-    ck('WS-163: ...and keeps full travel (1 -> 1)', near(out(I).da, 1, 1e-6));
+    ck('HOTAS-3: ...full travel kept (1 -> 1)', near(out(I).da, 1, 1e-6));
     stick.axes[0] = 0;
     I.press('ArrowRight', true); run(I, 12);
-    const kv = I.state().actions.roll.value;
-    ck('WS-163: a key is curved the same way (the action ' + kv.toFixed(3) + ' -> the surface)', near(out(I).da, F(0.5, kv), 1e-6) && out(I).da < kv);
+    const kv = I.rawVal('roll');
+    ck('HOTAS-3: a key goes through the same curve (the hand ' + kv.toFixed(3) + ' -> the surface)', near(out(I).da, F(0.5, kv), 1e-6) && out(I).da < kv);
     I.press('ArrowRight', false); run(I, 60);
     const rb = I.bound('roll').find(b => b.dev === keys[0]);
     I.setBinding('roll', Object.assign({}, rb, { expo: 0.4 }));
     stick.axes[0] = 0.31; run(I, 2, snap()); stick.axes[0] = 0.3; run(I, 2, snap());
-    const once = API.mapBinding(Object.assign({}, rb, { expo: 0.4 }), 0.3, { lo: -1, hi: 1, shape: 'centre' });
-    ck('WS-163: a pad axis with its own binding expo is curved ONCE (there, not again)', near(out(I).da, once, 1e-6));
-    I.setBinding('roll', Object.assign({}, rb, { expo: 0 }));
-    I.setOpt('feel', 0); stick.axes[0] = 0.3; run(I, 2, snap());
-    ck('WS-163: feel 0 is linear (as before WS-163)', near(out(I).da, 0.3, 1e-6));
-    ck('WS-163: the feel is clamped to 0..1', I.setOpt('feel', 7) && near(I.opt('feel'), 1, 1e-12) && I.setOpt('feel', 0));
+    ck('HOTAS-3: a binding handed in with its own expo gives it to the action\'s curve, ONCE (0.4, the binding 0)',
+       near(I.curve('roll').expo, 0.4, 1e-12) && !I.bound('roll').find(b => b.dev === keys[0]).expo && near(out(I).da, F(0.4, 0.3), 1e-6));
+    I.setCurve('roll', { expo: 0 }); stick.axes[0] = 0.3; run(I, 2, snap());
+    ck('HOTAS-3: a linear curve reads straight (expo 0: 0.3 -> 0.3)', near(out(I).da, 0.3, 1e-6));
+    I.setCurve('roll', { inv: true }); run(I, 2, snap());
+    ck('HOTAS-3: ...the invert flips it (0.3 -> -0.3)', near(out(I).da, -0.3, 1e-6));
+    I.setCurve('roll', { inv: false, dead: 0.4 }); run(I, 2, snap());
+    ck('HOTAS-3: ...a deadzone swallows the centre (0.3 inside 0.4 -> 0)', out(I).da === 0);
+    I.setCurve('roll', { dead: 0, sat: 0.5 }); stick.axes[0] = 1; run(I, 2, snap());
+    ck('HOTAS-3: ...a saturation caps the travel (full stick -> 0.5)', near(out(I).da, 0.5, 1e-6));
+    ck('HOTAS-3: a curve is clamped (expo 7 -> 1, dead 0.9 -> 0.5, sat 0 -> 0.1)',
+       I.setCurve('roll', { expo: 7, dead: 0.9, sat: 0 }) && I.curve('roll').expo === 1 && I.curve('roll').dead === 0.5 && near(I.curve('roll').sat, 0.1, 1e-12));
+    I.resetCurve('roll');
+    ck('HOTAS-3: reset to default (roll smooth 0.5), and the profile stores nothing for it', I.curve('roll').expo === 0.5 && !(JSON.parse(I.exportJSON()).curves || {}).roll);
+    stick.axes[0] = 0; run(I, 2, snap());
+    // a lever and a button's ramp: linear by default (to the bit), and through their curve when shaped
+    const L = fresh(); L.press('PageUp', true); for (let i = 0; i < 30; i++) L.update(1 / 60); L.press('PageUp', false);
+    const thr0 = L.axis('throttle'), raw0 = L.rawVal('throttle');
+    ck('HOTAS-3: a lever is linear by default - the value is the hand\'s, to the bit', thr0 === raw0 && thr0 > 0);
+    L.setCurve('throttle', { expo: 1 }); L.update(1 / 60);
+    ck('HOTAS-3: ...shaped, a lever goes through its curve from its idle end (u -> u^3)', near(L.axis('throttle'), raw0 * raw0 * raw0, 1e-9));
+    const B = fresh(); B.setCurve('brake', { sat: 0.5 }); B.press('KeyB', true); for (let i = 0; i < 60; i++) B.update(1 / 60);
+    const bk = { eng: null }; B.write(bk);
+    ck('HOTAS-3: a button\'s ramp goes through its curve too (the brakes at saturation 0.5: full -> 0.5)', near(bk.brake, 0.5, 1e-9));
+    // the migrations: the old stick feel onto pitch / roll / yaw once, the old key ramp
     const P1 = API.make({}); P1.importJSON(JSON.stringify({ v: 1, bindings: {}, rates: { centre: 2.5, release: 6, latch: 0.5 }, opts: { brakeSteer: false } }));
     const P2 = API.make({}); P2.importJSON(JSON.stringify({ v: 1, bindings: {}, rates: { centre: 3, release: 6, latch: 0.5 }, opts: { brakeSteer: false, feel: 0.2 } }));
     const r1 = JSON.parse(P1.exportJSON()), r2 = JSON.parse(P2.exportJSON());
-    ck('WS-163: a stored profile at the OLD key ramp (2.5) takes the new 1.5, with the default feel', r1.rates.centre === 1.5 && r1.opts.feel === 0.5);
-    ck('WS-163: ...a player own ramp and feel are kept (3, 0.2)', r2.rates.centre === 3 && r2.opts.feel === 0.2);
-    stick.axes[0] = 0; run(I, 2, snap());
+    ck('HOTAS-3: a stored profile at the OLD key ramp (2.5) takes the new 1.5; no curves stored, no feel', r1.rates.centre === 1.5 && !('feel' in r1.opts) && !Object.keys(r1.curves || {}).length);
+    ck('HOTAS-3: ...a player\'s own ramp kept (3), the old feel 0.2 now the pitch / roll / yaw curves (0.2 / 0.2 / 0.12), dropped from the options',
+       r2.rates.centre === 3 && !('feel' in r2.opts) && r2.curves.pitch.expo === 0.2 && r2.curves.roll.expo === 0.2 && near(r2.curves.yaw.expo, 0.12, 1e-9));
+    ck('HOTAS-3: ...once: saved again and reloaded it stays where the player left it', (() => { const P3 = API.make({}); P3.importJSON(P2.exportJSON()); const r3 = JSON.parse(P3.exportJSON()); return r3.curves.pitch.expo === 0.2 && near(r3.curves.yaw.expo, 0.12, 1e-9); })());
   }
   // levers: eng2 bound to a stick slider → writes ctl.eng[1] only
   I.setBinding('eng2', { dev: keys[0], type: 'axis', index: 3, lo: 1, hi: -1 });
