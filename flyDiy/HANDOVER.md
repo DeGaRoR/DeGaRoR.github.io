@@ -320823,3 +320823,36 @@ the graphics preset and renderer (WebGPU / reversed-Z / log depth), day or night
 - -15 (f2a9ea95a): New Plane starts from the user's tuned tourer, narrowed to n23: the flat cowl as the preset variant 'flat~tour' (_cage_cowl COWL_VARIANTS, cowlPreset '<type>~<variant>'); generic: finDorsal 0, li_flood 1, hgFinish 0, no pilot door under a bubble. The cowl taper is the cowl fit's (kept out).
 - -16: the end plate as the wing's profile (wgPlate* rows, wings[0].tipPlate; 63_gen_wing; the wing's own skin; drag still the flat plate's).
 - Not done: the other panels' geometry-first review (the cowl only). Master's own reds seen: LIVERYSET (throws), STOL (the 4 s bit-identity rows), WINGSTRUCT (build.js's list).
+
+
+## READY claude/ready/gear-taxi-a-1 (PILOT, 2 Dec 2026) - GEAR-TAXI a1 a2 a4 a7, the autopilot side (base 94796d2f6)
+Only src/core/43_pilot.js and 39b_servos.js (the pilot's). Plan: D:/Dev/flydiy-notes/GEAR-TAXI-NOTES-2026-11-29.md.
+- a1 THE LINE-UP AT TAXI SPEED: a steerable tail wheel (twSteer > 0, twMode <= 2) more than 0.26 rad off the line under
+  lineArmV (3 m/s) is held to a walking speed (lineHoldV 2.5, a throttle governor) until lined up, then the power; the
+  high-thrust ones (static T/W > lineupTW) keep G2829's hold, which now RISES while the aeroplane is stuck (lineStuckV 0.5,
+  lineStuckK 0.1/s: GATE SKIS' Carbon Cub stood in powder at 0.35).
+- a2 THE CASTORING BRAKE UNSATURATED: G3800's differential brake on a castoring tail wheel is now full at brakeCastE (60
+  deg), damped by the yaw rate (brakeCastTd 0.8 s), faded out by half VTailUp (was +-0.8 bang-bang: the Chinook swung
+  -84 -> +43 -> -25 deg, breaking out at each swing). THE FORK CAUGHT: near the line (brakeCatchE) the rudder sets the
+  steering arm on the castoring fork so the pawl drops in - only where the arm can meet it (|fork| < twSteer drMax + E) and
+  only on a taxi's power (<= 0.5: GATE TOUR 6's Cub chased the fork in a full-power roll and looped).
+- a4 THE PIVOT GUARD: G3077's toe brake past the rudder's stop is not used on a taildragger's tail-down roll under
+  brakeDVTail x VTailUp while in a TURN (|e| > brakeCatchE): it made a braked pivot of the Chinook's 84-deg line-up; a
+  lined-up roll keeps it (GATE TOUR 6: the Cub's roll needs its 0.19).
+- a7 A LIGHT LOCKABLE TAXIES LOCKED: a lockable wheel on an aeroplane under twLockHeavyM (3000 kg) taxies locked (steered)
+  and unlocks only for a pivot (BX) or a held full rudder; the heavy ones (the DC-3) unlock to taxi as before.
+- Measured (gear_trace, Jolene HOME, 25 s): Chinook (builds/chinook_2026-09-21_corrected) Expert and Student off HOME:
+  master REJECTS the take-off (0.17 m/s2, 727 m); here lift-off 22.9 / 22.2 s (2 tail-wheel breakouts each). Jodel 16.8 s
+  (master 17.2), Cub 17.0 (16.1). STOL Chinook taxi: locked throughout, 0 breakouts, lift-off 64.5 s. GATE SKIS' Carbon
+  Cub in powder lifts off at 9.65 s as on master. TOUR 6 (the user's Cub off East Point): PASS (lands at Jumbo Mine).
+- Gates on 2aad61564 vs master by check name (L40S chunks + a master base run, FAIL rows normalised): TAILWHEEL, TAKEOFF,
+  TAXICLEAR, LINEUP, STOL, SKIS, DMGTYRE, PILOT, PILOTCANFLY, PILOTACT, SOFTGROUND, ROUTE, DESTTO, TOUR (shards 0, 2, 3),
+  TOW, ALTIPORT, SLOPE, ROUGHWHEEL, PILOTMATRIX, PILOTS, ARCHETYPES - NO row red here that is not red on master (the
+  reds named: TAILWHEEL's metal Cessna / Jodel taxi-turn / Cub crosswind rows, TAXICLEAR I + K5, STOL's stale cards,
+  TAKEOFF 11c, DMGTYRE, ALTIPORT, ROUGHWHEEL C, DESTTO career:cub@w3, ARCHETYPES Chinook/Caravan/Archaeopteryx/LS4,
+  ROUTE fly:metal, TOW's archaeopteryx + tow.js page). TOUR shard 1 (the C172 tw_ski > w2 leg's 1800 s timeout) is
+  master's own: master's run of that shard hit the 3600 s spawn limit with no verdict; no trike path is touched here.
+- NOT here (owed, A0's order): a dedicated gate row for the Chinook off HOME (with PLAN 3's one ground-turn law, which
+  will gate pedal / castor / brake / differential power together); PLAN 2 (the trike nose wheel's castor past the
+  pedal stop, 30_solver) is its own ready. pilot_trace starts at nv_strip (Cub) and w2 (Chinook) are placement faults
+  of the tool (TOUR flies its own way) - the ws109 note's w2 Student numbers came off such a start.

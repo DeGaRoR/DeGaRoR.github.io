@@ -928,7 +928,7 @@ function makePilot(sim, def, world, opts) {
   // back to the air's numbers. (SV.IthMax / SV.IthMaxT / SV.IthGain)
   // G381: the flare's own inner-loop gains (P up, rate damping down) — the
   // cruise loop moved 1 deg in 3 s at idle, which is no flare at all (SV.pitchK / SV.pitchDK)
-  let lineHold = false, lineOkT = 0;   // G2829: the ROLL's line-up hold (a high-thrust taildragger)
+  let lineHold = false, lineOkT = 0, lineThr = null;   // G2829: the ROLL's line-up hold (a high-thrust taildragger)
   let thRest = null, thrRoll = 0, taxiXT = 0, taxiSRem = 0, tailUpNow = false;
   // G630: AN ANGLE'S RATE IS THE RATE OF A WRAPPED DIFFERENCE. The heading
   // errors live in (-pi, pi]; differenced raw, an error that crosses +-pi
@@ -3021,7 +3021,8 @@ function makePilot(sim, def, world, opts) {
           // the heading kinematically"), and a castoring taildragger's heading is a dynamic, unstable one (its CG behind
           // the mains): undamped, the DC-3 circled on its own stand. Not one line runs while the wheel steers
           { const tws = sim.out && sim.out.twState;
-            if (tws && (tws[0] === 1 || tws[1] === 1) && !BX.on)
+            // (GEAR-TAXI a7: and a LIGHT lockable's locked wheel too - the pin in, the corners are the brakes')
+            if (tws && (tws[0] === 1 || tws[1] === 1 || (TWLK && (tws[0] === 2 || tws[1] === 2) && (sim.totalM || 0) <= (A.twLockHeavyM ?? 3000))) && !BX.on)
               c.brakeD = Math.max(-SERVO_GAINS.brakeCastMax, Math.min(SERVO_GAINS.brakeCastMax,
                 SERVO_GAINS.brakeCastK * (SEL.dr - SERVO_GAINS.brakeCastD * SV.eR) / 0.85)); }
           break;
@@ -3735,8 +3736,25 @@ function makePilot(sim, def, world, opts) {
     // G3800 (TAILWHEELS): THE TAILWHEEL LOCK (a lockable wheel's; FAA-H-8083-3 and the DC-3's own checklist: unlocked to
     // taxi, locked for the take-off and the landing). In for the runway and the air, out on the taxiways, the stand and
     // the line-up's turn; the pin drops in once the castoring wheel trails straight (30_solver twLine)
-    if (TWLK) c.twLock = (ap.phase === 'DEPART' || ap.phase === 'TAXI' || ap.phase === 'LINEUP' || ap.phase === 'STOP'
-                          || ap.phase === 'HOLD' || ap.phase === 'STOPPED') ? 0 : 1;
+    // GEAR-TAXI a7: ...ON A LIGHT AEROPLANE, LOCKED TO TAXI TOO. The STOL Chinook (350 kg, lockable) taxied unlocked from
+    // its first metre: a free castor on a light tail, the brakes its only steer at walking speed - it pivoted in place,
+    // the fork at +-77..90 deg, castoring 231 s of 243 (FLAGSHIP's node proof, 29 Nov). Unlocked only for the corners,
+    // it never locked again (the fork of a pivoting tail never trails within the pin's 7 deg): under twLockHeavyM the pin
+    // stays in for the whole taxi and comes out only for a pivot (BX), back in once the follower's rudder has stayed
+    // under twRelockDr for 1 s; the corners are the toe brakes' (the TAXI law below). The DC-3 class keeps its crews'
+    // checklist (unlocked on the taxiways)
+    if (TWLK) {
+      const taxiPh = ap.phase === 'DEPART' || ap.phase === 'TAXI' || ap.phase === 'LINEUP' || ap.phase === 'STOP'
+                     || ap.phase === 'HOLD' || ap.phase === 'STOPPED';
+      if (!taxiPh) { c.twLock = 1; ap.twUnl = false; ap.twOkT = 0; }
+      else if ((sim.totalM || 0) > (A.twLockHeavyM ?? 3000)) c.twLock = 0;
+      else {
+        const dem = Math.abs((AF.sel && AF.sel.dr) || 0);
+        if (BX.on) { ap.twUnl = true; ap.twOkT = 0; }
+        else if (ap.twUnl) { ap.twOkT = dem < (A.twRelockDr ?? 0.2) ? (ap.twOkT || 0) + dt : 0; if (ap.twOkT > 1) ap.twUnl = false; }
+        c.twLock = ap.twUnl ? 0 : 1;
+      }
+    }
     // G1938 (PILOT-ONE, the user: "No autopilot manages to turn sharp for a 180 degrees. Most planes should allow
     // for almost static turn, which is required for small landing strips ... turning at the end of a 1 way strip").
     // THE PIVOT: what a taildragger pilot does where the wheels cannot steer the turn - stopped, full rudder toward
@@ -4537,14 +4555,41 @@ function makePilot(sim, def, world, opts) {
           // 15 s (13.9 before G3800). On a short field the brakes hold through the ramp (shortTO below), so it costs no run
           const capR = (!trike && !sim.hydro && STATIC_TW > (A.lineupTW ?? 0.30) && V < (A.VTailUp ?? 0)) ? Math.min(GP.cap, 0.3) : GP.cap;
           if (rollS0 === null) { lineHold = false; lineOkT = 0; thrRoll = Math.min(thrRoll, capR); }
-          if (!trike && !sim.hydro && STATIC_TW > (A.lineupTW ?? 0.30) && V < (A.VTailUp ?? 0)) {
-            if (!lineHold && Math.abs(e) > 0.26) { lineHold = true; lineOkT = 0; }
+          // GEAR-TAXI a1: ...EVERY TAILDRAGGER ON WHEELS, NOT ONLY OVER T/W 0.30. The Chinook (under it) began its roll at
+          // Jolene's HOME 84 deg off the line and made the turn at FULL power: a braked pivot, the tailwheel broke out at
+          // 1.4 s and the castoring swings (-84 -> +43 -> -25 deg) rejected the Student's take-off (A0-GEAR's trace, 29 Nov)
+          // (armed from a near-stop only, under lineArmV: the Student Chinook's lagged rudder let the nose swing 34 deg at
+          // 10 m/s, the hold re-armed there and cut the power - and with it the wash the rudder needed: it broke out.
+          // The high-thrust ones above lineupTW keep G2829's arming anywhere under VTailUp)
+          // (and only a tail wheel that STEERS - the Scott steerable or a lockable: the motor gliders' monowheel on its skid,
+          // a fixed wheel, cannot make a taxi-speed turn - the Archaeopteryx and the LS4 stood and rejected (GATE ARCHETYPES))
+          const hiTW = STATIC_TW > (A.lineupTW ?? 0.30);
+          const twSteers = def.refs && def.refs.tw >= 0 && (def.params.twSteer || 0) > 0 && (def.params.twMode || 1) <= 2;
+          if (!trike && !sim.hydro && V < (A.VTailUp ?? 0)) {
+            if (!lineHold && Math.abs(e) > 0.26 && (hiTW || (twSteers && Vg < (A.lineArmV ?? 3)))) { lineHold = true; lineOkT = 0; lineThr = null; }
             if (lineHold) {
               lineOkT = Math.abs(e) < 0.09 ? lineOkT + dt : 0;
               if (lineOkT > 1) lineHold = false;
             }
           } else lineHold = false;
-          if (lineHold) { capT = Math.min(capT, Math.max(0.2, (A.lineTaxiTW ?? 0.15) / STATIC_TW)); phaseT = 0; }
+          // (...and for those, AT TAXI SPEED: lineTaxiTW over a low T/W is no taxi power - the Chinook held 0.59 and ran to
+          // 7 m/s still turning, where the Student's lag looped it; and a fixed setting does not move a ski in powder (GATE
+          // SKIS' Carbon Cub stood 25 s). The throttle governs the ground speed to lineHoldV, from the old setting up)
+          // (G2829's high-thrust hold keeps its fixed setting - but A HOLD THAT CANNOT MOVE THE AEROPLANE CANNOT LINE IT UP: the
+          // ski Carbon Cub, 17 deg off in powder at 0.35, stood at 0.09 m/s for 25 s, the tail ski unable to turn it unmoving
+          // (GATE SKIS, 1 Dec). Stuck under lineStuckV, the setting rises at lineStuckK a second until it moves; on a hard
+          // field the aeroplane passes lineStuckV in a fraction of a second and the setting is G2829's)
+          if (lineHold && hiTW) {
+            if (lineThr === null) lineThr = Math.max(0.2, (A.lineTaxiTW ?? 0.15) / STATIC_TW);
+            if (Vg < (A.lineStuckV ?? 0.5)) lineThr = Math.min(GP.cap, lineThr + (A.lineStuckK ?? 0.1) * dt);
+            capT = Math.min(capT, lineThr);
+          }
+          else if (lineHold) {
+            if (lineThr === null) lineThr = Math.min(GP.cap, Math.max(0.2, (A.lineTaxiTW ?? 0.15) / Math.max(0.05, STATIC_TW)));
+            lineThr = clamp(lineThr + (A.lineHoldK ?? 0.3) * ((A.lineHoldV ?? 2.5) - Vg) * dt, 0.1, GP.cap);
+            capT = Math.min(capT, lineThr);
+          }
+          if (lineHold) phaseT = 0;
           thrRoll = capR < 1
             ? Math.min(capT, Math.max(thrRoll, capR) + (1 - capR) / (A.thrRampS ?? 2) * dt)
             : capT;
