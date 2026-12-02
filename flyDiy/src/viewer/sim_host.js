@@ -977,6 +977,7 @@ function simHostBody(CORE, SH, port) {
     allocs = 0;
     const r = H.ready();
     r.initMs = performance.now() - t0; r.boot = bootInfo; r.keptSim = H.keptSim;
+    r.tok = m.tok;   // WS-161: the init this ready answers (sim_link onReady takes only its flight's own)
     post(r);
     publish(0, 0);
   }

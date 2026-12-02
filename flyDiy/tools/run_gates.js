@@ -975,6 +975,13 @@ const GATES = [
   // the pause holds to the bit, the CG where it was asked, every read bit-identical across the two paths. Four page runs
   // ONE AT A TIME (~3.6-4 GB each)
   { id: 'SIMWORKER-PLACE', file: '_simworker_place_check.js', tier: 'full', timeout: 3 * 3600_000, weight: 2, wall: 900 },
+  // WS-161 (SEAPLANES 2 Dec, the user: the float Cub from Greywater Dock, "the camera stayed in place from the start, just
+  // like it does on the phone when starting taxiing"): a superseded init's `ready` reached the newest worker flight and the
+  // page's sim read the dead view (t 0, the start's CG) while the drawn aeroplane flew. The float build through the start
+  // chooser at SEA, simw=1, page in node: the start as flown, then THE RACE FORCED (the first init's ready held until a
+  // second flight began, both released in order). sim.t runs, cgPos = the drawn nodes' CG (0.5 m), the stale ready
+  // refused. RED on master f8ab3c65e by construction (t 0.00, gap 51.94 m). Two page runs ONE AT A TIME (~3.6 GB each)
+  { id: 'SIMWORKER-FLOAT', file: '_simworker_float_check.js', tier: 'full', timeout: 3600_000, weight: 2, wall: 900 },
   // THE UNDERCARRIAGE (G67.3), and it closes the one gap G67.2 declared: the
   // three leg families as three different drawings — the check GATE GEN lost
   // when the old skin's leg drawer went — plus the wheel turning on its own,
