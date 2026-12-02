@@ -320682,3 +320682,31 @@ gearbox ... When I move the wheels only ... the CG updates bizarrely sometimes, 
 - The Merlin's heads (out of scope, noted): preset 'Rolls-Royce Merlin 66' (vee 60, 12 x 137 x 152 mm, liquid, geared);
   the heads are dressed by the generic per-bore rocker covers (rockerW 0.95 b, rockerH 0.66 b, finR 1.34 b) - the real
   Merlin's bank wears one slim continuous cam cover, so the drawn tops read bulkier.
+
+## WS-158 TAIL-SKIN (AIRCRAFT-LOOKS, 2 Dec, ready claude/ready/ws158-tail-skin)
+The user (1 Dec ~23:15, via A0): "The DC-3 and the PA-28 don't show any normals on the fin and stabs; that doesn't seem normal".
+- MEASURED: the before stills (DC-3 card, the user's PA-28 test copy, C172R) and an in-page probe of the tail, wing and body
+  materials: the three tails' uniforms were identical, and the same grammar as their wings. What a tail lacked was the WING'S
+  MEMBER: a tail states its rib pitch in metres (ribM, G97) and aeroGrammarU zeroed the member print (uG4.x) with the index,
+  so the metric rib carried only the grammar's tape - 0.08 mm on alloy against the 1.1 mm print of every wing rib.
+- FIX (src/viewer/aeroskin.js): the print stays on; aeroStructure puts the wing's member on a tail's METRIC rib (class 2/3
+  with a rib pitch: dSt = df) with the wing's rivets and LE cut; no index rail (the spars stay off: a fract of the coarse
+  rail wanders), no index sag (the metric sag keeps the fabric's), no tape on top (the wing has none). Every tail moves:
+  the metal ones gain their ribs (DC-3, PA-28, PC-6, C172R), the fabric ones trade the 0.9 mm tape for the 1.1 mm print
+  (the Cub's tail reads the same in the stills).
+- GATE TAILSKIN (new, core, tools/_tailskin_check.js): the 31 bundled cards and the DC-3, every tail skin's grammar request
+  (recorded on the headless materials now: tools/_scene_headless.js sec.grm / sec.ribM) through the real aeroGrammarU has
+  the wing's print, width and rivet gain and its rib pitch; the shader routes it to the metric rib. Selftests: the old
+  grammar on the DC-3 and the old shader go red.
+- GATES (46 that read the skin shader or the headless scene, two chunks): 40 PASS; BENCH, CLIP, FIN, JOINPARITY, POD,
+  TAILWHEEL, WINGSTRUCT red with the same checks and numbers on master 23936eedb (base run in D:/Dev/wt-livery).
+- OPEN: spars on the tail (needs an exact chord coordinate on the coarse field: a fifth aStruct component, or a finer tail).
+
+## WS-157 DC-3 DOTS (AIRCRAFT-LOOKS, 2 Dec) - OPEN, waiting on the user
+"Lots of little lights poking through the DC-3." Not reproduced on master 23936eedb with the card:
+- headless 1 cm top-down z-buffer of all 702 meshes (level 2, the game's; lamps hung off the sheet as the page does): no
+  lamp, seat or fitting above the roof skin;
+- plane_shot --takeoff (the flown model, every lamp on) from above-behind: a clean roof.
+The user's dots (zoomed): warm white, ~4 cm, three rows along the cabin at ~0.5 m - the pax/flood lens colour (NIGHT-BRIGHT
+sets those lenses' emissive amber) seen through the skin. A0 asked the user (morning file): their own saved DC-3 or the card,
+the graphics preset and renderer (WebGPU / reversed-Z / log depth), day or night and the cabin lights by hand.
