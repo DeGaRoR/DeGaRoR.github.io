@@ -137,6 +137,11 @@ const SERVO_GAINS = {
   // yawOscAmp or more between two reversals at most yawOscHalf s apart scores one; at yawOscN the yaw-rate terms step down by
   // oscStep (oscKMin at least); yawOscQuiet s with no score gives them back at yawOscBack /s
   yawOscAmp: 0.015, yawOscHalf: 0.15, yawOscWin: 1.0, yawOscN: 6, yawOscQuiet: 10, yawOscBack: 0.05,
+  // WS-151 (the user 1 Dec: "the expert should really catch itself doing that ... a global 'stop hunting'"): THE SLOW HUNT, on
+  // the scale the hands are judged at (PILOTACT / GATE ROUTE: a reversal is a swing of huntAmp, 0.03, turned back). Its rate
+  // (reversals a minute, a huntWin s memory) over huntMax winds the yaw-rate terms down at huntDown /s (huntKMin at least);
+  // under huntBack it gives them back at huntUp /s. A rudder that does not hunt is never touched (yawHuntK stays exactly 1)
+  huntAmp: 0.03, huntWin: 30, huntMax: 10, huntBack: 6, huntDown: 0.1, huntUp: 0.005, huntKMin: 0.25,
 };
 
 // ONE TABLE PER PILOT (A0, 2026-10-04: the Deform Coordinator's DMG-DAMP fixes the
@@ -188,12 +193,12 @@ function makeServos(sim, def, opts) {
     beta: 0, V: 0, Vg: 0, vy: 0, onG: 0, accF: 0, vsSlow: 0, out: null,
     // the servos' memory a phase may set
     thCA: 0, phCA: 0, vsF: 0, thcI: 0.06, Ith: 0, It: 0, thrC: 0.6,
-    IthMax: G.IthMax0, IthMaxT: G.IthMax0, IthGain: null, pitchK: 1, pitchDK: 1, deFloor: 0, oscK: 1, oscScore: 0, yawOscK: 1, yawOscScore: 0,
+    IthMax: G.IthMax0, IthMaxT: G.IthMax0, IthGain: null, pitchK: 1, pitchDK: 1, deFloor: 0, oscK: 1, oscScore: 0, yawOscK: 1, yawOscScore: 0, yawHuntK: 1, yawHuntR: 0,
     eTrim: 0, phBias: 0, drTrim: 0, betaIK: 1, gI: 0, gIT: -1e9, bdOn: false, aDe: 0, aDa: 0, aDr: 0, tailUp: false, thrCap: 1,
     dcI: 0, dcT: -1, taxiI: 0, taxiLastT: -1e9, taxiHdgF: null, taxiHdgT: -1e9,
   };
   let init = false, thF = 0, phF = 0, thP = 0, phP = 0, eP = 0, eAP = 0;
-  let yawPrev = null, yawDir = 0, yawExt = 0, yawT = -1e9, yawScoreT = -1e9;   // RUDDER-CHATTER: the rudder's, the same way
+  let yawPrev = null, yawDir = 0, yawExt = 0, yawT = -1e9, yawScoreT = -1e9, huntX = null, huntD = 0;   // (WS-151: the slow hunt's last extreme, its direction)   // RUDDER-CHATTER: the rudder's, the same way
   let oscPrev = null, oscDir = 0, oscExt = 0, oscT = -1e9;   // G1949: the elevator's last value, its direction, its last extremum and when
   let tgtHP = null, tgtMovedT = -1e9, vPrev = null, pend = false;
   let holdActive = false, holdWas = false;
@@ -358,7 +363,7 @@ function makeServos(sim, def, opts) {
     // No pilot's foot moves at 15 Hz. The swings are counted as the elevator's
     // (G1949); scored, the two yaw-rate terms step down; the beta term, the trim and the aileron's share are not touched.
     // An aeroplane whose rudder does not chatter never scores and flies the old rudder to the bit (yawOscK stays exactly 1)
-    const kY = S.yawOscK;
+    const kY = S.yawOscK * S.yawHuntK;   // (WS-151: x the slow hunt's)
     c.dr = clamp(S.drTrim - g('betaK') * S.beta - kY * g('yawDampK') * (S.eAR - S.eARslow) - kY * g('yawRateK') * (S.eR - S.eRslow)
                  - g('ariK') * c.da, -G.drAirMax, G.drAirMax);
     if (S.onG === 0) {
@@ -374,7 +379,16 @@ function makeServos(sim, def, opts) {
       S.yawOscScore -= S.yawOscScore * S.dt / G.yawOscWin;
       if (S.yawOscScore >= G.yawOscN) { S.yawOscK = Math.max(G.oscKMin, S.yawOscK * G.oscStep); S.yawOscScore = 0; yawScoreT = S.t; }
       else if (S.yawOscK < 1 && S.t - yawScoreT > G.yawOscQuiet) S.yawOscK = Math.min(1, S.yawOscK + G.yawOscBack * S.dt);
-    } else { yawPrev = null; yawDir = 0; S.yawOscScore = 0; }
+      // WS-151: the slow hunt (huntAmp hysteresis, as the judges count it)
+      if (huntX === null) huntX = c.dr;
+      else { const dv = c.dr - huntX;
+        if (huntD === 0) { if (Math.abs(dv) > G.huntAmp) { huntD = Math.sign(dv); huntX = c.dr; } }
+        else if (huntD * dv > 0) huntX = c.dr;
+        else if (-huntD * dv > G.huntAmp) { S.yawHuntR += 60 / G.huntWin; huntD = -huntD; huntX = c.dr; } }
+      S.yawHuntR -= S.yawHuntR * S.dt / G.huntWin;
+      if (S.yawHuntR > G.huntMax) S.yawHuntK = Math.max(G.huntKMin, S.yawHuntK - G.huntDown * S.dt);
+      else if (S.yawHuntR < G.huntBack && S.yawHuntK < 1) S.yawHuntK = Math.min(1, S.yawHuntK + G.huntUp * S.dt);
+    } else { yawPrev = null; yawDir = 0; S.yawOscScore = 0; huntX = null; huntD = 0; }
   };
   // course over ground: the standing course trim (a slipping aeroplane needs a
   // standing bank), integrated only while the error is small. The classic
