@@ -216,6 +216,74 @@ ck('head axes exist for the tracker that is not wired yet (six, pass-through)',
   window.INPUT_PANEL.close();
 }
 
+// HOTAS-2 (the user 2 Dec, a Thrustmaster Warthog): maintained switches, the 3-position flap switch, the dimmers on an
+// axis, the head's look and the cabin's lean on buttons
+{
+  const mk = () => { const X = API.make({}); X.aircraft({ flaps: { to: 0.5, ldg: 1, rate: 0.5 }, nEngines: 1 }); return X; };
+  const runN = (X, n, sn) => { for (let i = 0; i < n; i++) X.update(1 / 60, sn); };
+  const I = mk();
+  const LV = id => (typeof I.liveAx === 'function' ? I.liveAx(id) : undefined), VL = id => (typeof I.val === 'function' ? I.val(id) : undefined);
+  I.aircraft({ flaps: { to: 0.25, ldg: 1, rate: 0.5 }, nEngines: 1 });
+  const pad = { id: 'Warthog Throttle (Vendor: 044f Product: 0404)', axes: [0, 0, 0, 0], buttons: Array.from({ length: 32 }, () => ({ pressed: false })) };
+  const snap = () => [pad];
+  runN(I, 2, snap());
+  const dk = API.deviceKeys(snap())[0];
+  const fired = [];
+  const step = n => { for (let i = 0; i < n; i++) { const e = I.update(1 / 60, snap()); fired.push(...e.fired); } };
+  // a maintained switch on the landing light
+  I.setBinding('lightLand', { dev: dk, type: 'button', index: 5, sw: 1 });
+  ck('HOTAS-2: a button binding on a step keeps its switch flag', I.bound('lightLand').some(b => b.dev === dk && b.sw === 1));
+  ck('HOTAS-2: ...never on an axis action (a switch is a step\'s)', (() => { I.setBinding('pitch', { dev: dk, type: 'button', index: 9, sw: 1 }); const b = I.bound('pitch').find(x => x.dev === dk); I.unbind('pitch', dk); return !b || !b.sw; })());
+  step(2); fired.length = 0;
+  pad.buttons[5].pressed = true; step(120);
+  ck('HOTAS-2: a switch turned ON fires the light\'s ON once, and nothing while it is held 2 s (no repeat)',
+     fired.filter(x => x === 'lightLandOn').length === 1 && !fired.includes('lightLand') && !fired.includes('lightLandOff'));
+  fired.length = 0; pad.buttons[5].pressed = false; step(5);
+  ck('HOTAS-2: ...turned OFF fires the light\'s OFF once', fired.length === 1 && fired[0] === 'lightLandOff');
+  // a toggle already ON when the stick is first seen fires nothing
+  const J = mk(); const pad2 = { id: pad.id, axes: [0, 0, 0, 0], buttons: Array.from({ length: 32 }, (_, i) => ({ pressed: i === 5 })) };
+  runN(J, 1, [pad2]); J.setBinding('lightLand', { dev: API.deviceKeys([pad2])[0], type: 'button', index: 5, sw: 1 });
+  const f2 = []; for (let i = 0; i < 30; i++) f2.push(...J.update(1 / 60, [pad2]).fired);
+  ck('HOTAS-2: a switch already ON at first sight fires nothing (it is only recorded)', f2.length === 0);
+  // a push button for ON and another for OFF (no switch flag): one step per press
+  I.setBinding('lightNavOn', { dev: dk, type: 'button', index: 6 });
+  fired.length = 0; pad.buttons[6].pressed = true; step(3); pad.buttons[6].pressed = false; step(3);
+  ck('HOTAS-2: a push button on a set step (nav lights ON) fires once per press', fired.filter(x => x === 'lightNavOn').length === 1);
+  // the 3-position flap switch: UP and DN held, MID neither
+  I.setBinding('flapSetUp', { dev: dk, type: 'button', index: 7, sw: 1 });
+  I.setBinding('flapSetDown', { dev: dk, type: 'button', index: 8, sw: 1 });
+  step(2);
+  pad.buttons[8].pressed = true; step(3);
+  ck('HOTAS-2: the flap switch DN held -> the last notch (full)', I.state().flapI === 2);
+  pad.buttons[8].pressed = false; step(3);
+  ck('HOTAS-2: ...neither held -> MID, the take-off notch (0.25)', I.state().flapI === 1 && near(I.state().notches[1], 0.25, 1e-9));
+  pad.buttons[7].pressed = true; step(3);
+  ck('HOTAS-2: ...UP held -> up (notch 0)', I.state().flapI === 0);
+  pad.buttons[7].pressed = false; step(3);
+  ck('HOTAS-2: ...and released -> MID again', I.state().flapI === 1);
+  const K = mk(); K.aircraft({ flaps: { to: 0, ldg: 0.6, rate: 0.5 }, nEngines: 1 }); K.fire('flapSetMid'); runN(K, 2);
+  ck('HOTAS-2: MID on an aeroplane with no take-off notch is its first stage', K.state().flapI === 1 && near(K.state().notches[1], 0.6, 1e-9));
+  // a dimmer on an axis: none until the axis owns it, then its value, continuous
+  ck('HOTAS-2: an unbound dimmer axis says nothing (the cockpit keeps its own)', LV('dimInstrAx') === null);
+  I.setBinding('dimInstrAx', { dev: dk, type: 'axis', index: 3, lo: -1, hi: 1, dead: 0 });
+  step(3);
+  ck('HOTAS-2: a bound dimmer axis follows the knob where it stands (an absolute knob: centred -> half)', near(LV('dimInstrAx'), 0.5, 1e-6));
+  pad.axes[3] = 0.5; step(3);
+  ck('HOTAS-2: ...and continuously as it turns (axis +0.5 -> 0.75 of the span)', near(LV('dimInstrAx'), 0.75, 1e-6));
+  // the head's look and the cabin's lean on buttons: held, the value ramps to 1; released, back to 0
+  I.setBinding('headLookL', { dev: dk, type: 'button', index: 10 });
+  I.setBinding('cabFwd', { dev: dk, type: 'button', index: 11 });
+  pad.buttons[10].pressed = true; pad.buttons[11].pressed = true; step(30);
+  ck('HOTAS-2: a held button looks left and leans forward (val 1)', near(VL('headLookL'), 1, 1e-9) && near(VL('cabFwd'), 1, 1e-9));
+  pad.buttons[10].pressed = false; pad.buttons[11].pressed = false; step(30);
+  ck('HOTAS-2: ...released, both back to 0', VL('headLookL') === 0 && VL('cabFwd') === 0);
+  ck('HOTAS-2: the new actions carry no default keys (the keyboard keeps its own for the same jobs)',
+     ['lightLandOn', 'lightLandOff', 'masterOn', 'flapSetUp', 'flapSetMid', 'flapSetDown', 'dimInstrAx', 'headLookL', 'cabFwd', 'cabDown']
+       .every(id => { const a = I.ACTIONS.find(x => x.id === id); return a && !a.keys && (I.bound(id) || []).every(b => b.dev !== 'keyboard'); }));
+  const R = API.make({}); R.importJSON(I.exportJSON());
+  ck('HOTAS-2: the switch flag survives the profile round trip', R.bound('lightLand').some(b => b.sw === 1) && R.bound('flapSetDown').some(b => b.sw === 1));
+}
+
 // ---- a hostile instance ----------------------------------------------------
 let made = null, threw = null;
 try { made = API.make({ win: { addEventListener() {} }, nav: {} }); made.update(1 / 60); } catch (e) { threw = e.message; }

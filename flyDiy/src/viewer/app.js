@@ -21264,6 +21264,8 @@
   // and more (the cabin's length, its width, standing up) - a framing, not a flight's head
   const HEAD_BOX_PHOTO = { fwd: 1.4, aft: 1.6, up: 0.7, dn: 0.45, side: 0.9 };
   const HEAD_SPEED = 0.45;                                    // m/s, a head leaning
+  const HEAD_LOOK_RATE = 1.6;                                 // rad/s, a head turning on a hat (HOTAS-2)
+  const DIM_AXES = ['dimInstrAx', 'dimFloodAx', 'dimPedalAx'];   // HOTAS-2: the dimmers' axes (input.js)
   const HEADCAM_KEYS = new Set(['KeyZ', 'KeyW', 'KeyS', 'KeyQ', 'KeyD', 'KeyR', 'KeyF']);
   // in flight in the cockpit view, or in the shed's interior preset
   const headCamOn = () => FL.ready && ((!inGarage && cam.mode === 'cockpit' && !!flEyeLoc) ||
@@ -21300,6 +21302,19 @@
     if (K.has('KeyQ')) o.addScaledVector(headCam.r, -v);
     if (K.has('KeyR')) o.y += v;
     if (K.has('KeyF')) o.y -= v;
+    // HOTAS-2: THE SAME LEAN AND A LOOK off a HOTAS's buttons or hat (input.js cabFwd.. / headLookL..: held, the ramped
+    // value); +yaw looks left, +pitch up (the mouse's own convention below), clamped as the mouse is
+    const HI = (typeof window !== 'undefined' && window.FLYDIY_INPUT) || null;
+    if (HI && HI.val) {
+      const iv = HI.val;
+      const fb = iv('cabFwd') - iv('cabBack'), lr = iv('cabRight') - iv('cabLeft'), ud = iv('cabUp') - iv('cabDown');
+      if (fb) o.addScaledVector(headCam.f, v * fb);
+      if (lr) o.addScaledVector(headCam.r, v * lr);
+      if (ud) o.y += v * ud;
+      const ly = iv('headLookL') - iv('headLookR'), lp = iv('headLookU') - iv('headLookD');
+      if (ly) headCam.yaw = Math.max(-2.7, Math.min(2.7, headCam.yaw + HEAD_LOOK_RATE * dt * ly));
+      if (lp) headCam.pitch = Math.max(-1.45, Math.min(1.45, headCam.pitch + HEAD_LOOK_RATE * dt * lp));
+    }
     // the box: along the pilot's own axes (forward is -x on every build
     // the join has made, but it is measured, not assumed)
     const along = o.dot(headCam.f), across = o.dot(headCam.r);
@@ -23178,6 +23193,10 @@
       if (inpEv.fired.indexOf('viewNext') >= 0) flCamNext();
       // G442.3: the dash's bindable steps go to the cockpit, as a click would
       if (CK && CK.dashAction) for (const id of inpEv.fired) CK.dashAction(id);
+    }
+    // HOTAS-2: the dimmers on an axis, continuous while the axis owns them (three reads, no allocation)
+    if (inpEv && !inGarage && FL.ready && CK && CK.dimAxis && INP && INP.liveAx) {
+      for (const id of DIM_AXES) { const v = INP.liveAx(id); if (v !== null) CK.dimAxis(id, v); }
     }
     if (inGarage) {
       // The opening draws the world while the career remains in the garage. Its atmosphere and exposure belong
