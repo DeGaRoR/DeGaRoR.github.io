@@ -4550,7 +4550,10 @@ const GEN_MIGRATE_CAGE_DEFAULTS = { boomLen: 3.983966, taperLen: 0.6 };
 //      step 6  (2026-11-22) a governed propeller flies the actuator disc itself (genPropGovern, 30_solver csThrust):
 //              every build whose engine is `cs` - the turbines, and the Twin Wasp's Hydromatic (the registry row now
 //              says so) - climbs and cruises on etaBlade x the disc's ideal efficiency, and stands on fm 0.65
-const PHYSICS_V = 10;
+//      11 (2026-12-03, WATER-SKIM, L40W; A0: "bump it ... since this changes how a flight ends on water") a tyre in the
+//              water planes on its immersed arc (32_hydro hydroTyreForce) instead of ploughing as a bluff plate: every
+//              wheeled build's ditching and touch, and the float amphibians' wheels-down water runs
+const PHYSICS_V = 11;
 
 // { fromVersion: spec => spec } — each entry lifts a spec one version. May
 // mutate and return its argument. Runs BEFORE normalisation, on the raw shape
