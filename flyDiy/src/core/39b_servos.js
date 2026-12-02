@@ -386,8 +386,8 @@ function makeServos(sim, def, opts) {
         else if (huntD * dv > 0) huntX = c.dr;
         else if (-huntD * dv > G.huntAmp) { S.yawHuntR += 60 / G.huntWin; huntD = -huntD; huntX = c.dr; } }
       S.yawHuntR -= S.yawHuntR * S.dt / G.huntWin;
-      if (S.yawHuntR > G.huntMax) S.yawHuntK = Math.max(G.huntKMin, S.yawHuntK - G.huntDown * S.dt);
-      else if (S.yawHuntR < G.huntBack && S.yawHuntK < 1) S.yawHuntK = Math.min(1, S.yawHuntK + G.huntUp * S.dt);
+      if (S.yawHuntR > G.huntMax && S.huntOK) S.yawHuntK = Math.max(G.huntKMin, S.yawHuntK - G.huntDown * S.dt);   // (S.huntOK: 43_pilot's en-route phases)
+      else if ((S.yawHuntR < G.huntBack || !S.huntOK) && S.yawHuntK < 1) S.yawHuntK = Math.min(1, S.yawHuntK + (S.huntOK ? G.huntUp : 10 * G.huntUp) * S.dt);   // (off the route: back at 0.05 /s)
     } else { yawPrev = null; yawDir = 0; S.yawOscScore = 0; huntX = null; huntD = 0; }
   };
   // course over ground: the standing course trim (a slipping aeroplane needs a
