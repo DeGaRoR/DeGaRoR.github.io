@@ -93,5 +93,6 @@ console.log('WHEELS');
      'the wheels 0.43 m forward move the CG ' + (got * 1000).toFixed(1) + ' mm (the axles\' ' + mAx.toFixed(1) + ' kg x 0.43 m / ' + m(dA).toFixed(0) + ' kg = ' + (want * 1000).toFixed(1) + ' mm; the legs and braces lengthen with them) - centimetres, not a metre');
 }
 
-console.log('GATE SPITFIX: ' + (fails ? 'FAIL' : 'PASS') + ' (' + (checks - fails) + '/' + checks + ')');
+console.log('  ' + (checks - fails) + ' of ' + checks + ' checks');
+console.log('GATE SPITFIX: ' + (fails ? 'FAIL (' + fails + ' of ' + checks + ')' : 'PASS'));   // (run_gates reads ^GATE SPITFIX: PASS$ exactly)
 process.exit(fails ? 1 : 0);

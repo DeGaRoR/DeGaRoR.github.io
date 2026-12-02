@@ -510,7 +510,7 @@ async function shoot(o) {
         if (C.S.dialogs.length > d0) break;
         let got = {}; try { got = JSON.parse(await C.ev(probe, 60000)) || {}; } catch (e) {}
         // WS-073 (the sailPlane, a v8 export, never pictured: "99 of 111 cage rows equal"): a row the game has RETIRED
-        // (absent from the loaded cage altogether: ringCabW, the dummy's dum* rows) is not a row the load changed - it is
+        // (absent from the loaded cage altogether: ringCabW, the retired figure's dum* rows) is not a row the load changed - it is
         // left out of the share, once the page holds at least 80 % of the file's rows (a page still loading holds none)
         const live = all.filter(k => k in got);
         keys = live.length >= 0.8 * all.length ? live : all; retired = all.length - keys.length;

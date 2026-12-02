@@ -10013,6 +10013,10 @@ const CAGE_DEFAULT_ABSENT = { rodOn: 1, spinOn: 1,   // (CAR-1: the rod's tube a
   // rows, all absent at default", but keelLevel, deckLevel and deckFall were WRITTEN at 0 into every build the load door
   // joined, and the four keys moved again for every aeroplane. Absent at 0; the 172's card sets them and keeps them)
   cw_keelLevel: 0, cw_deckLevel: 0, cw_deckFall: 0,
+  // (L40U 2 Dec, the same leak a third time: SPIT-FIX a5c2be6ed's prop shaft offset row engShaftDy was WRITTEN at 0 into every
+  // build the load door joined - GATE SKIS 7 witnesses' defs, GATE STOL's keys MOVED on cub / jodel / floats / rufus. Absent at 0;
+  // the join reads an absent row as 0, a Spitfire's card keeps its own)
+  engShaftDy: 0,
   s1Sink: 0, s2Sink: 0,              // (MONOWHEEL: no wheel sunk into the body)
   s1Ul: 0,                           // (WEIGHT STUDY L6: no ultralight monowheel)
   towHook: 0,                        // (no tow hook)
