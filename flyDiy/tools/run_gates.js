@@ -267,6 +267,10 @@ const GATES = [
   // the release at the top, the glide; the pilot's key; a weak link that breaks; the line's cost a frame; ~1 min
   { id: 'TOW', file: '_tow_check.js', tier: 'core', wall: 900 },
   { id: 'TRAILER', file: '_trailer_check.js', tier: 'core', wall: 140 },
+  // STABILATOR (1 Dec, the user: "another option as a stab type" - the PA-28's and the Jodel D112's all-moving tailplane):
+  // absent = the elevator to the bit; a stabilator on the elevator's footing (its travel x K, matched = the default
+  // elevator), its down travel apart, its hardware billed, the join's statement, the drawn panel about its quarter chord
+  { id: 'STABILATOR', file: '_stabilator_check.js', tier: 'core', wall: 150 },
   // WINCH (2026-11-13): THE GLIDER WINCH LAUNCH - the motorglider (motor off) on 1000 m of cable to a fixed drum at the far
   // end of Jolene AFB 13/31 (src/vehicle/winch.js: tow.js's line with the far end fixed and its rest length reeled in, the
   // drum's engine and driver, the CG hook): lift-off, the climb at the speed the driver holds, the back-release at the

@@ -369,7 +369,8 @@ function surfaceList(scene, P, FS, mesh) {
   // line has to go through the same `finToStab` the layer drew with — lay,
   // side and cant — or a canted V-tail's hardware sits in the fin's plane.
   const SB = window.CAGE_STAB;
-  if (SB && SB.measure && SB.measure.hinge && SB.measure.hinge.line && SB.lay && FIN) {
+  // (STABILATOR, 1 Dec: an all-moving tailplane has no hinge line to hang hardware on - it turns about its pivot tube)
+  if (SB && !SB.allMove && SB.measure && SB.measure.hinge && SB.measure.hinge.line && SB.lay && FIN) {
     const L = hornCut(SB, SB.measure.hinge.line, P.stCutGap), F2 = SB.measure.FS || FS;
     const thick = (P.stThick || 0.05) * F2;
     for (const side of [1, -1]) {

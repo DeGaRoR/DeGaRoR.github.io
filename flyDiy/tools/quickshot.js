@@ -57,6 +57,7 @@
 //     --half                     = --cut side (the old cutaway; its default views stay side,top)
 //     --w 1400                   picture width, px
 //     --marks fittings|corners|reg   rings on the placed fittings / a quad window's corners / the registration's box
+//     --de -1..1                 the elevator / stabilator at that share of its travel (+ nose up; STABILATOR)
 //     --gear 0..1                a retractable gear's position (RETRACT G1: 1 down, 0 up) - the editor's own preview row
 //                                (gearPos): the gear layer folds each unit by its chain, as the flown aeroplane does; the
 //                                build must retract (--over '{"gearRetract":1}' on a low-wing tricycle; the fold:
@@ -124,6 +125,30 @@ const S = PARTS ? SH.sceneBuild(spec, Object.assign({ over, garage: spec }, LEVE
 if (process.env.QS_VESSELS) { try { const E = SH.context().ctx.CAGE_ENERGY; const R = (E && E.results ? E.results() : null) || []; for (const r of R) console.log('QSV', JSON.stringify({ ok: r.ok, why: r.why, c: r.c, e: r.e, along: r.along, lv: r.lv, sL: r.sL, bay: r.v && r.v.bay, fits: r.fitsSkin, oSkin: r.outsideSkin, oBay: r.outsideBay, clear: r.clear }, (k, v) => typeof v === 'number' ? +v.toFixed(3) : v)); const B = E.bays ? E.bays() : null; if (B) for (const k in B) { const b = B[k]; if (b && (k === 'nose' || k === 'aftCabin' || k === 'cabin')) console.log('QSB', k, JSON.stringify(b, (kk, v) => typeof v === 'number' ? +v.toFixed(3) : (Array.isArray(v) && v.length > 8 ? '[' + v.length + ']' : v)).slice(0, 400)); } } catch (e) { console.log('QSV err', e.message); } }
 if (S.errors.length) console.log('layer errors: ' + S.errors.length + ' ' + S.errors[0].split('\n')[0]);
 const THREE = SH.context().THREE; if (process.env.QS_VESSELS) SH.context().QS_SEED_ENERGY = true;
+// --de u (STABILATOR, 1 Dec): the elevator - or the all-moving tailplane - drawn at u of its travel (-1..1, + nose up),
+// about the hinge and through the travel the flown model bakes (_pose_headless: the join's cageSurfHinge, GATE CLIP's)
+if (opt('de', null) != null) {
+  const PH = require('./_pose_headless.js'), u = Math.max(-1, Math.min(1, +opt('de', 0)));
+  const H = PH.poses(S, PH.collect(S, THREE)).hinges;
+  S.scene.updateMatrixWorld(true);
+  const v = new THREE.Vector3();
+  S.scene.traverse(o => {
+    if (!o.isMesh || !o.geometry || !o.geometry.attributes.position) return;
+    let a = o, surf = null;
+    while (a) { const m = /^edSurf_(elev[RL])/.exec(a.name || ''); if (m) { surf = m[1]; break; } a = a.parent; }
+    const h = surf && H[surf]; if (!h) return;
+    const ang = h.sgn * h.k * u, W = o.matrixWorld, Wi = new THREE.Matrix4().copy(W).invert();
+    const g = o.geometry = o.geometry.clone(), pa = g.attributes.position, na = g.attributes.normal;
+    for (let i = 0; i < pa.count; i++) {
+      v.fromBufferAttribute(pa, i).applyMatrix4(W);
+      const p = PH.rotAbout([v.x, v.y, v.z], h.pivot, h.axis, ang);
+      v.set(p[0], p[1], p[2]).applyMatrix4(Wi); pa.setXYZ(i, v.x, v.y, v.z);
+      if (na) { v.fromBufferAttribute(na, i).transformDirection(W); const n = PH.rotAbout([v.x, v.y, v.z], [0, 0, 0], h.axis, ang);
+                v.set(n[0], n[1], n[2]).transformDirection(Wi); na.setXYZ(i, v.x, v.y, v.z); }
+    }
+    pa.needsUpdate = true; if (na) na.needsUpdate = true;
+  });
+}
 const A = !PARTS && S.W.AEROSKIN;
 
 // ---- the triangles, world metres, with a colour --------------------------------------------------------------
