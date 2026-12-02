@@ -654,9 +654,13 @@
     // keyboard's pedals centre). On the ground they start centred - a taxi's steering is not a trim - so nothing
     // the autopilot held on the ground stays on the player's pedals; the parking of the toe brakes and the water
     // rudders' handle start where the hand has nothing on them (no brake, THE RULE)
+    // WS-162 (the user, 2 Dec: "The initial trim is +60 up by default when taking the manual controls"): ...AND THE ELEVATOR
+    // TOO. Taken on the ground (the hand's toggle says o.air false) the autopilot's held-back taxi stick (taxiDe 0.30, 0.35
+    // stopped) became the hand's trim - 0.30 of the 0.5 travel, +60 % nose up on the HUD. On the ground the trim starts
+    // neutral; in the air it carries the stick as it always did (bumpless); a reset or a tow's release (no o) as before
     function seed(ctl, o) {
       const c = ctl || {};
-      trim = clamp(fin(c.de, 0), -TRIM_MAX, TRIM_MAX);
+      trim = o && o.air === false ? 0 : clamp(fin(c.de, 0), -TRIM_MAX, TRIM_MAX);
       const air = !!(o && o.air);
       trimR = air ? clamp(-fin(c.dr, 0), -TRIM_R_MAX, TRIM_R_MAX) : 0;   // (dr > 0 is nose LEFT: the pilot's right is -dr)
       trimA = air ? clamp(fin(c.da, 0), -TRIM_A_MAX, TRIM_A_MAX) : 0;

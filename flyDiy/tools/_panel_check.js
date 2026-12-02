@@ -824,6 +824,18 @@ function run() {
       check(dash.length === 14 && dash.every(a => a.kind === 'step' && a.keys && a.keys.key), 'input.js: fourteen dash steps, each with a default key', dash.length);
       const used = new Set(['KeyZ', 'KeyW', 'KeyS', 'KeyQ', 'KeyD', 'KeyR', 'KeyF', 'KeyG', 'KeyB', 'KeyA', 'KeyC']);
       check(dash.every(a => !used.has(a.keys.key)), 'input.js: no dash key collides with the head or the flying set');
+      // WS-162 (the user, 2 Dec: "+60 up by default when taking the manual controls"): the hand taken ON THE GROUND starts
+      // with the elevator trim neutral, not the autopilot's held-back taxi stick; in the air it carries the stick
+      // (bumpless); a reset's seed (no options) as before
+      if (INP.make) {
+        const I = INP.make({ win: {} });
+        I.seed({ de: 0.30 }, { air: false, takeover: false });
+        check(I.trim() === 0, 'input.js: the hand taken on the ground starts at neutral trim (the autopilot held 0.30 of stick)', I.trim());
+        I.seed({ de: 0.12 }, { air: true, takeover: false });
+        check(near(I.trim(), 0.12), 'input.js: ...in the air the stick carries over as the trim (bumpless)', I.trim());
+        I.seed({ de: 0.2 });
+        check(near(I.trim(), 0.2), 'input.js: ...and a reset's seed is unchanged', I.trim());
+      }
     }
     // the cockpit view hides the pilot and gives it back
     CK.cockpitView(true, model); check(!body.visible, 'cockpit view: the pilot\'s body is hidden');
