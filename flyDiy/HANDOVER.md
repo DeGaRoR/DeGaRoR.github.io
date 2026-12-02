@@ -321327,3 +321327,15 @@ rejected on the ready, now flies).
   builds/cessna172r_2026-11-08.json (_load_build VALIDATED.metal); stol_expert / stol_student read
   tools/fixtures/stol_cub_showcase.json - now builds/candidates/stol_cub_showcase.json (moved there, edited since).
 - NOT in this: the page legs' rig stall ("the sim stopped advancing (30 s wall at t 0.0)"), a separate ready.
+
+## READY claude/ready/pilotpage-rig-1 (PILOT, 2 Dec 2026) - GATE PILOTPAGE's page legs: the roll-out press (base origin/master)
+- "the sim stopped advancing (30 s wall at t 0.0)" on every page leg, and cabin_expert's "no report read": NOT the physics
+  worker's mirror. Measured headless on master c2e18c7ce (a plain export, CPU, the Cub HOME > w3): with ?simw=0 too the sim held
+  at t 0; the page was still in the GARAGE (body mode-ws, the editor's rows). tour_real.js (and rollout_perf.js, the same line)
+  pressed #bGo if visible or a visible button reading 'roll out' - since START-CHOOSER (13 Nov) the garage's verb #edRoll reads
+  'Fly' in the sandbox and #bGo is hidden there: nothing was pressed (0 found). Both rigs now press #edRoll first when it shows
+  (it calls #bGo's handler), then the old rule. Headless after the fix: the roll-out screen, the start on HOME's stand, sim t
+  advancing (the Cub taxiing at 4.3 m/s at t 17).
+- The worker mirror's attach() (sim_link: its overrides read the view captured at attach) was NOT changed: no view swap was
+  found on this path; SEAPLANES-LAND's WS-161 token rule untouched.
+- With claude/ready/pilotpage-legs-1 (the stale cards) this is the gate's whole repair; the headed GPU run confirms it.

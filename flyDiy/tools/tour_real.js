@@ -246,7 +246,9 @@ const STATE = `JSON.stringify((() => {
   // default expert); read back through FLYDIY_PERSONA
   if (opt('persona', null)) log('  persona: ' + await ev("(()=>{if(window.FLYDIY_RAIL&&FLYDIY_RAIL.dev)FLYDIY_RAIL.dev(true);const s=document.getElementById('selPersona');if(!s)return 'no #selPersona';s.value=" + JSON.stringify(opt('persona')) + ";s.dispatchEvent(new Event('change',{bubbles:true}));return window.FLYDIY_PERSONA?JSON.stringify(FLYDIY_PERSONA.get().profile):s.value;})()"));
   // ROLL OUT: one press (rollout_perf G1117)
-  await ev("(()=>{const g=document.getElementById('bGo');const l=[...document.querySelectorAll('button')].filter(b=>/roll out/i.test(b.textContent)&&b.offsetParent);const b=g&&g.offsetParent&&/roll out/i.test(g.textContent)?g:l[0];if(b)b.click();return l.length;})()");
+  // PILOTPAGE (2 Dec): THE GARAGE'S VERB FIRST - #edRoll (START-CHOOSER, 13 Nov: it reads 'Fly' in the sandbox, #bGo hidden in the
+  // garage): the press found no 'roll out' and the page stayed in the shed, sim.t 0 ('the sim stopped advancing')
+  await ev("(()=>{const g=document.getElementById('bGo');const l=[...document.querySelectorAll('button')].filter(b=>/roll out/i.test(b.textContent)&&b.offsetParent);const v=document.getElementById('edRoll');const b=v&&v.offsetParent?v:g&&g.offsetParent&&/roll out/i.test(g.textContent)?g:l[0];if(b)b.click();return l.length;})()");
   const tRoll = Date.now();
   let bs = '';
   for (let i = 0; i < 600; i++) {
