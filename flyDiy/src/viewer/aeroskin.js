@@ -4803,7 +4803,11 @@ function aeroSetFootwell(THREE, fw) {
 // `spec` a build ({ cage, fuselage }) or a bare cage P; absent covering = skinned, as every build before
 function aeroCabinCoverage(hasGlass, spec) {
   const c = spec && (spec.cage || spec);
-  const open = (c && c.skinOn != null && !+c.skinOn) || !!(spec && spec.fuselage && spec.fuselage.covering === 'open');
+  // (QOL 5 / WS-040, 2 Dec, the user via A0: "must NOT apply to open structures without skin ... only to enclosed skinned
+  // and glazed cabins": an OPEN PIT - the pilot's (cpOpen, G3511) or a passenger bay's, open at the top - is not
+  // enclosed either: 0, as the open frame)
+  const pitOpen = !!(c && (+c.cpOpen || +c.paxOpen1 || +c.paxOpen2 || +c.paxOpen3 || +c.paxOpen4));
+  const open = pitOpen || (c && c.skinOn != null && !+c.skinOn) || !!(spec && spec.fuselage && spec.fuselage.covering === 'open');
   return open ? 0 : hasGlass ? 1 : 0.4;
 }
 function aeroSetCabin(THREE, o) {

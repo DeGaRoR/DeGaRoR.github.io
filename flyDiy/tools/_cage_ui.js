@@ -1546,6 +1546,7 @@ function updateDims(box, FS) {
 // and the page's post chain (the layers): ~0.5 + ~0.45 s for a larger aeroplane, which as one task was the longest
 // of parked.js's captures under the roll-out screen (applySpecSteps). build() runs it to the end - every slider,
 // every door, exactly as before.
+let cabinCover = () => {};   // QOL 5 / WS-040: the cabin's darkening set for this build and this view (set in the build)
 function build() {
   // PERF-SLIDERS: a plain build may have changed the build itself (the rows' timed previews are forgotten); a drag tick
   // over the budget keeps the value only (HELD), or builds the row's own layers (LITE: BUDGET.lite)
@@ -2805,9 +2806,15 @@ function* buildSteps() {
     // THE CABIN'S DARKNESS FOLLOWS THE GLAZING (G206.1): a glazed cabin
     // keeps the lab's whole darkness, an open one (no pane drawn) keeps
     // less — there is still a combing and a floor over it
-    if (A0 && A0.aeroSetCabin)
-      A0.aeroSetCabin(THREE, { coverage: A0.aeroCabinCoverage ? A0.aeroCabinCoverage(Object.keys(GLASS_EXT).length > 0, P)
+    // (QOL 5 / WS-040: and the CUT-AWAY view opens it - its inside is looked at from outside: 0 while the cut is on; the
+    // flown model never has the cut. cabinCover() is called again by the cutaway's own switch)
+    cabinCover = () => {
+      if (!(A0 && A0.aeroSetCabin)) return;
+      const cutOn = !!($('cutaway') && $('cutaway').checked);
+      A0.aeroSetCabin(THREE, { coverage: cutOn ? 0 : A0.aeroCabinCoverage ? A0.aeroCabinCoverage(Object.keys(GLASS_EXT).length > 0, P)
                                                              : Object.keys(GLASS_EXT).length ? 1 : 0.4 });   // WS-039
+    };
+    cabinCover();
   } catch (e) {}
   try { buildMatPanel(); decRange(); decApplyRanges(); applyDecals(); }
   catch (e) { console.error('CAGE_UI: the finish panels did not build —', e); }
@@ -3631,6 +3638,7 @@ fillPresetSel();
       ? [new THREE.Plane(new THREE.Vector3(1, 0, 0), 0)] : [];
     else if (window.CAGE_WINGSTRUCT) window.CAGE_WINGSTRUCT.cut(e.target.checked);
     if (window.CAGE_WINGSTRUCT) window.CAGE_WINGSTRUCT.sync();
+    try { cabinCover(); } catch (e2) {}   // (QOL 5 / WS-040: the cut opens the cabin)
     draw();
   };
   const dl = document.createElement('div'); dl.className = 'r';
