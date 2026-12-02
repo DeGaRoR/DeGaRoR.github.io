@@ -691,6 +691,7 @@ const CAGE_PARTS = [
       ['planform', ['wgSpan', 'wgChord', 'wgChordTip', 'wgTip',
                     'wgCrankAt', 'wgCrankChord', 'wgCrankX', 'wgTipX', 'wgPlan', 'wgPlanAxis', 'wgTipBow', 'wgTipDroop', 'wgTipFull',
                     'wgTipSkid', 'wgTipSkidH', 'wgBrake', 'wgBrakeAt', 'wgBrakeLen', 'wgBrakeH']],
+      ['end plate', ['wgPlateProf', 'wgPlateK', 'wgPlateH', 'wgPlateTop', 'wgPlateBot', 'wgPlateFore', 'wgPlateAft']],   // QOL 6 / WS-082
       // wgPos -> `design`
       ['rigging', ['wgDihedral', 'wgDihedralOut', 'wgIncidence',
                    'wgWashout']],

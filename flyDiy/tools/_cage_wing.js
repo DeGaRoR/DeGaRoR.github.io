@@ -229,6 +229,15 @@ const tipShapeOf = P => (+P.wgTipBow > 0 || +P.wgTipDroop > 0 || +P.wgTipFull > 
                   full: +P.wgTipFull > 1 ? +P.wgTipFull : null } } : {};
 // (TIP-SKID: the same key the join flies - _cage_join.js cageJoinSpec; absent when off)
 const tipSkidOf = P => +P.wgTipSkid ? { tipSkid: +P.wgTipSkidH > 0 ? +P.wgTipSkidH : 0.10 } : {};
+// QOL 6 / WS-082 (the user, 2 Dec: the end plates "look really bad ... almost a bug"): THE END PLATE AS THE WING'S OWN
+// PROFILE - the tip's aerofoil, oversized, flattened top / bottom, its overhang fore and aft and its height on rows; the
+// key `tipPlate` on the first plane only when the endplate tip is fitted and the profile is picked (absent: the flat plate)
+const tipIsPlate = P => +P.wingOn && !+P.wgPlan && TIP_KEYS[Math.round(+P.wgTip)] === 'endplate';
+const tipPlateOf = P => tipIsPlate(P) && Math.round(+P.wgPlateProf || 0) === 1
+  ? { tipPlate: { k: +P.wgPlateK > 0 ? +P.wgPlateK : 1.15, top: +P.wgPlateTop || 0, bot: +P.wgPlateBot || 0,
+                  fore: P.wgPlateFore != null ? +P.wgPlateFore : 0.05, aft: P.wgPlateAft != null ? +P.wgPlateAft : 0.05,
+                  h: +P.wgPlateH > 0 ? +P.wgPlateH : 1 } } : {};
+if (typeof window !== 'undefined') window.CAGE_TIP_PLATE_OF = tipPlateOf;
 // (AIRBRAKES, GEN_RULES.airbrake: the same key the join flies - _cage_join.js cageJoinSpec; absent when off)
 const airbrakeOf = P => +P.wgBrake ? { airbrake: { z0: P.wgBrakeAt != null ? +P.wgBrakeAt : 0.30,
   z1: (P.wgBrakeAt != null ? +P.wgBrakeAt : 0.30) + (P.wgBrakeLen != null ? +P.wgBrakeLen : 0.16),
@@ -264,6 +273,14 @@ const WING_ITEMS = [
   ['wgTipFull',  'tip fullness (x the aerofoil)', 1, 2.6, 0.05, { when: tipBowed }],
   // TIP-SKID (the user, 11 Nov: "do the skid under any tip type"): a hoop of tube under the tip joint, ON ANY TIP - the
   // wing that goes down at rest on a single main wheel slides on it (the tail skid's law) instead of scraping
+  // QOL 6 / WS-082: the endplate's shape - the flat plate (absent, as before) or the wing's own profile, and its rows
+  ['wgPlateProf', 'end plate', 0, 1, 1, ['flat plate', 'the wing’s profile'], { when: tipIsPlate, absent: 0 }],
+  ['wgPlateK',    'end plate oversize', 1.0, 1.5, 0.01, { when: P => tipIsPlate(P) && +P.wgPlateProf, absent: 1.15 }],
+  ['wgPlateH',    'end plate height ×', 0.6, 4.0, 0.01, { when: P => tipIsPlate(P) && +P.wgPlateProf, absent: 1 }],
+  ['wgPlateTop',  'end plate top flattened', 0, 1, 0.01, { when: P => tipIsPlate(P) && +P.wgPlateProf, absent: 0 }],
+  ['wgPlateBot',  'end plate bottom flattened', 0, 1, 0.01, { when: P => tipIsPlate(P) && +P.wgPlateProf, absent: 0 }],
+  ['wgPlateFore', 'end plate overhang fore (chords)', 0, 0.5, 0.01, { when: P => tipIsPlate(P) && +P.wgPlateProf, absent: 0.05 }],
+  ['wgPlateAft',  'end plate overhang aft (chords)', 0, 0.5, 0.01, { when: P => tipIsPlate(P) && +P.wgPlateProf, absent: 0.05 }],
   ['wgTipSkid',  'wingtip skid', 0, 1, 1, ['none', 'skid'], { when: P => +P.wingOn }],
   ['wgTipSkidH', 'skid depth under the skin', 0.02, 0.30, 0.005, { when: P => +P.wingOn && +P.wgTipSkid, dim: 'm' }],
   // AIRBRAKES (the user, 15 Nov, the LS4: "We can model airbrakes, along with their dashboard control"): a sailplane's
@@ -443,6 +460,7 @@ const WING_ITEMS = [
 const W2_DROP = new Set(['wingOn', 'wgPos', 'wgBrace', 'wgStruts', 'wgStrutZ', 'wgStrutX', 'pilSnap', 'wgStrutPil', 'wgStrutSec', 'wgJury', 'wgStrutAxle', 'wgFillet',   // T2.3: the strut count is the fuselage fan's
                          'wgDx', 'wgDy', 'wgParaH',
                          'wgTipBow', 'wgTipDroop', 'wgTipFull', 'wgTipSkid', 'wgTipSkidH',
+                         'wgPlateProf', 'wgPlateK', 'wgPlateH', 'wgPlateTop', 'wgPlateBot', 'wgPlateFore', 'wgPlateAft',   // (QOL 6: the first plane's)
                          'wgBrake', 'wgBrakeAt', 'wgBrakeLen', 'wgBrakeH',   // (AIRBRAKES: the first plane's) TIP-SKID too; HULL-B26: the tip's own shape is the first plane's (cageJoinPlane2 writes none)
                          // G2820: the STOL devices are the first plane's in the
                          // editor (the spec and the physics take them per plane)
@@ -1042,6 +1060,7 @@ function wingGSpec(P) {
       tip: TIP_KEYS[Math.round(P.wgTip)] || 'rounded',
       ...tipShapeOf(P),
       ...tipSkidOf(P),
+      ...tipPlateOf(P),   // QOL 6: the profile end plate, drawn as the join flies it
       ...airbrakeOf(P),
       ...(+P.wgTipTE > 0 ? { tipTE: Math.min(1, +P.wgTipTE) } : {}),   // TIP-TE (proto 17 Nov): see _cage_join
       crankAt: P.wgCrankAt > 0 ? P.wgCrankAt : 0,
