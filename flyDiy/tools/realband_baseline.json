@@ -185,6 +185,14 @@
    "moved": [
     "dc3r"
    ]
+  },
+  {
+   "date": "2026-12-02",
+   "reason": "WS-058 (editor-wins-11): the Camel's nose tank billed as the box it draws, 98 -> 100 L (EDITOR-WINS 2 Dec)",
+   "core": "8d8ac7c823a73f1d",
+   "moved": [
+    "camelm"
+   ]
   }
  ],
  "planes": {
@@ -192,7 +200,7 @@
    "stamp": {
     "file": "builds/candidates/electric_trainer.json",
     "blob": "926f174a3cd611173d26d470eaff946bb79e1aa8",
-    "core": "39ad8c4e75b936a7"
+    "core": "8d8ac7c823a73f1d"
    },
    "facts": {
     "empty": 419.626,
@@ -250,7 +258,7 @@
    "stamp": {
     "file": "builds/candidates/pc6_drafting_2026-11-11.json",
     "blob": "c5557d3fd061e36cbeefb6bc86421f18ec7a71f1",
-    "core": "39ad8c4e75b936a7"
+    "core": "8d8ac7c823a73f1d"
    },
    "facts": {
     "empty": 1178.39,
@@ -308,7 +316,7 @@
    "stamp": {
     "file": "builds/cub_2026-09-20_corrected.json",
     "blob": "fd15d050554aa5a5010789fdd503f5568b483664",
-    "core": "39ad8c4e75b936a7"
+    "core": "8d8ac7c823a73f1d"
    },
    "facts": {
     "empty": 354.899,
@@ -366,7 +374,7 @@
    "stamp": {
     "file": "builds/candidates/jodel_geo.json",
     "blob": "78513f734eb58ab6f71ef4d06e0850be9ce6d29e",
-    "core": "39ad8c4e75b936a7"
+    "core": "8d8ac7c823a73f1d"
    },
    "facts": {
     "empty": 331.02,
@@ -424,7 +432,7 @@
    "stamp": {
     "file": "builds/candidates/pc6_floats_2026-11-13.json",
     "blob": "8a3952d24f1ba9bf58f978a01c0b4f206af88534",
-    "core": "39ad8c4e75b936a7"
+    "core": "8d8ac7c823a73f1d"
    },
    "facts": {
     "empty": 1587.37,
@@ -482,7 +490,7 @@
    "stamp": {
     "file": "builds/candidates/ruckus_std_2026-11-09.json",
     "blob": "05cbd817a08f0d162aab12de4b9dea5b67c2ce3c",
-    "core": "39ad8c4e75b936a7"
+    "core": "8d8ac7c823a73f1d"
    },
    "facts": {
     "empty": 156.118,
@@ -540,7 +548,7 @@
    "stamp": {
     "file": "builds/pa18_floats_2026-10-23.json",
     "blob": "c11111188845b3d5c418b39a2a531229ec4fd182",
-    "core": "39ad8c4e75b936a7"
+    "core": "8d8ac7c823a73f1d"
    },
    "facts": {
     "empty": 565.363,
@@ -598,7 +606,7 @@
    "stamp": {
     "file": "builds/candidates/ruckus_2026-11-09.json",
     "blob": "5626d2ca8db1b0f8d490d4d1f7ca7c8e328c8e29",
-    "core": "39ad8c4e75b936a7"
+    "core": "8d8ac7c823a73f1d"
    },
    "facts": {
     "empty": 201.862,
@@ -656,7 +664,7 @@
    "stamp": {
     "file": "builds/chinook_2026-09-21_corrected.json",
     "blob": "6fa663a1dad26e96c558601edc157bd55b8e2f23",
-    "core": "39ad8c4e75b936a7"
+    "core": "8d8ac7c823a73f1d"
    },
    "facts": {
     "empty": 186.078,
@@ -714,7 +722,7 @@
    "stamp": {
     "file": "builds/candidates/dc3_2026-10.json",
     "blob": "004b9f5b1558ff254586ac09cb98601f8471126b",
-    "core": "39ad8c4e75b936a7"
+    "core": "8d8ac7c823a73f1d"
    },
    "facts": {
     "empty": 7418.53,
@@ -772,7 +780,7 @@
    "stamp": {
     "file": "builds/candidates/tigermoth_2026-10.json",
     "blob": "95b53b8ab97bbf4228a7f0733a78b6803afb0e74",
-    "core": "39ad8c4e75b936a7"
+    "core": "8d8ac7c823a73f1d"
    },
    "facts": {
     "empty": 524.888,
@@ -830,7 +838,7 @@
    "stamp": {
     "file": "builds/candidates/stearman_2026-10.json",
     "blob": "4a5a438591a6fc76c36ec5a1b89fbd6a350885fb",
-    "core": "39ad8c4e75b936a7"
+    "core": "8d8ac7c823a73f1d"
    },
    "facts": {
     "empty": 881.988,
@@ -888,11 +896,11 @@
    "stamp": {
     "file": "builds/candidates/camel_2026-10.json",
     "blob": "f4919ced304edf686d9fd85c1e6f55691d5b5e6a",
-    "core": "39ad8c4e75b936a7"
+    "core": "8d8ac7c823a73f1d"
    },
    "facts": {
-    "empty": 556.739,
-    "fuelKg": 70.56
+    "empty": 557.178,
+    "fuelKg": 72
    },
    "dims": {
     "S": 22.0833,
@@ -901,44 +909,44 @@
     "cRoot": 1.37,
     "cTip": 1.37,
     "hSpan": 2.45854,
-    "height": 2.73578,
+    "height": 2.7358,
     "length": 5.73,
     "span": 8.56,
     "track": 1.05
    },
    "cases": {
     "min": {
-     "mass": 644.379,
-     "Vs": 64.4923,
-     "V75": 161.674,
-     "Vmax": 182.283,
-     "roc": 5.3052,
-     "LD": 8.70986,
+     "mass": 645.178,
+     "Vs": 64.5303,
+     "V75": 161.662,
+     "Vmax": 182.276,
+     "roc": 5.29576,
+     "LD": 8.70991,
      "TOgrass": 88,
-     "cgMAC": 28.1425,
-     "sm": 2.08654
+     "cgMAC": 28.1931,
+     "sm": 2.03722
     },
     "typ": {
-     "mass": 672.019,
-     "Vs": 65.8609,
-     "V75": 161.022,
-     "Vmax": 181.887,
-     "roc": 4.98452,
-     "LD": 8.70986,
+     "mass": 673.178,
+     "Vs": 65.9157,
+     "V75": 160.996,
+     "Vmax": 181.876,
+     "roc": 4.97147,
+     "LD": 8.70991,
      "TOgrass": 97,
-     "cgMAC": 27.9436,
-     "sm": 2.40664
+     "cgMAC": 28.0081,
+     "sm": 2.34403
     },
     "mtow": {
-     "mass": 674.379,
-     "Vs": 65.9764,
-     "V75": 160.961,
-     "Vmax": 181.855,
-     "roc": 4.95786,
-     "LD": 8.70986,
+     "mass": 675.178,
+     "Vs": 66.0136,
+     "V75": 160.945,
+     "Vmax": 181.848,
+     "roc": 4.94891,
+     "LD": 8.70991,
      "TOgrass": 98,
-     "cgMAC": 30.2226,
-     "sm": 0.266886
+     "cgMAC": 30.2685,
+     "sm": 0.22225
     }
    }
   },
@@ -946,7 +954,7 @@
    "stamp": {
     "file": "builds/archaeopteryx_2026-11-10.json",
     "blob": "64c69e16ca8904955952ebc86062bc92640e13e4",
-    "core": "39ad8c4e75b936a7"
+    "core": "8d8ac7c823a73f1d"
    },
    "facts": {
     "empty": 81.1626,
@@ -959,7 +967,7 @@
     "cRoot": 1.19,
     "cTip": 0.56,
     "hSpan": 2.65325,
-    "height": 3.67521,
+    "height": 3.70461,
     "length": 6.02,
     "span": 13.5,
     "track": null
@@ -1004,7 +1012,7 @@
    "stamp": {
     "file": "builds/candidates/ls4_2026-11.json",
     "blob": "8bda7c769a6dfc21c50700d1daef0ad09560f333",
-    "core": "39ad8c4e75b936a7"
+    "core": "8d8ac7c823a73f1d"
    },
    "facts": {
     "empty": 231.706,
@@ -1061,11 +1069,11 @@
   "petrel42": {
    "stamp": {
     "file": "builds/candidates/superpetrel_V4_2.json",
-    "blob": "653a566174419a6e40fc9ef4f2945fc9922b27d7",
-    "core": "39ad8c4e75b936a7"
+    "blob": "2a67fdc295a4a6e97b3f318a2d5db8140a1713d2",
+    "core": "8d8ac7c823a73f1d"
    },
    "facts": {
-    "empty": 376.925,
+    "empty": 376.956,
     "fuelKg": 68.4
    },
    "dims": {
@@ -1075,44 +1083,44 @@
     "cRoot": 1,
     "cTip": 1,
     "hSpan": 2.70448,
-    "height": 3.09129,
-    "length": 5.92347,
+    "height": 3.09122,
+    "length": 5.92371,
     "span": 8.86,
     "track": 1.72
    },
    "cases": {
     "min": {
-     "mass": 464.025,
-     "Vs": 66.0458,
-     "V75": 185.842,
-     "Vmax": 207.052,
-     "roc": 6.43719,
-     "LD": 10.7052,
+     "mass": 464.056,
+     "Vs": 66.0504,
+     "V75": 185.838,
+     "Vmax": 207.048,
+     "roc": 6.43665,
+     "LD": 10.7056,
      "TOgrass": 97,
-     "cgMAC": 38.1418,
-     "sm": 0.362037
+     "cgMAC": 38.1533,
+     "sm": 0.204252
     },
     "typ": {
-     "mass": 491.125,
-     "Vs": 67.947,
-     "V75": 185.163,
-     "Vmax": 206.67,
-     "roc": 5.97072,
-     "LD": 10.7052,
+     "mass": 491.156,
+     "Vs": 67.9516,
+     "V75": 185.158,
+     "Vmax": 206.666,
+     "roc": 5.97025,
+     "LD": 10.7056,
      "TOgrass": 104,
-     "cgMAC": 37.2494,
-     "sm": 1.45987
+     "cgMAC": 37.2604,
+     "sm": 1.3106
     },
     "mtow": {
      "mass": 649,
-     "Vs": 78.1082,
-     "V75": 180.104,
-     "Vmax": 203.908,
-     "roc": 3.94709,
-     "LD": 10.7052,
+     "Vs": 78.1111,
+     "V75": 180.102,
+     "Vmax": 203.907,
+     "roc": 3.94716,
+     "LD": 10.7056,
      "TOgrass": 147,
-     "cgMAC": 27.7929,
-     "sm": 12.3357
+     "cgMAC": 27.8023,
+     "sm": 12.2234
     }
    }
   },
@@ -1120,7 +1128,7 @@
    "stamp": {
     "file": "builds/candidates/carbon_cub_ss.json",
     "blob": "f442f51c6a5864d8e27edd13c7e675410f83d19b",
-    "core": "39ad8c4e75b936a7"
+    "core": "8d8ac7c823a73f1d"
    },
    "facts": {
     "empty": 406.563,
@@ -1178,7 +1186,7 @@
    "stamp": {
     "file": "builds/cessna172r_2026-11-08.json",
     "blob": "26bc920efd5362447e0bba062afc84c01798429d",
-    "core": "39ad8c4e75b936a7"
+    "core": "8d8ac7c823a73f1d"
    },
    "facts": {
     "empty": 716.973,
@@ -1191,7 +1199,7 @@
     "cRoot": 1.63,
     "cTip": 1.12,
     "hSpan": 3.38922,
-    "height": 2.9718,
+    "height": 2.97626,
     "length": 8.04,
     "span": 11.02,
     "track": 2.184
