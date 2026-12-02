@@ -543,11 +543,8 @@ function cageJoinSpec(P, M, T) {
     // 4 the skid. A tricycle's nose wheel stays the rudder's (62_gen_aero reads the key on a taildragger only)
     { const sv = Math.round(+P.s2Steer || 0);
       const mode = sv === 2 ? 'lock' : sv === 3 ? 'fixed' : sv === 4 ? 'skid' : null;
-      // WS-159 (the user's DC-3, 1 Dec: "even when I select steerable" the tail wheel stayed locked): THE ROW IS STATED,
-      // NEVER LEFT OUT - genSpecMerge keeps a key the join does not write, so a deleted twMode let the saved 'lock' (and the
-      // DC-3's old twSwivel true, which the clamp turns back into 'lock') ride on. null is written and the clamp drops it
-      spec.gear.twMode = mode || null;
-      spec.gear.twSwivel = null; }
+      if (mode) spec.gear.twMode = mode; else delete spec.gear.twMode;
+      delete spec.gear.twSwivel; }
     // RETRACT-1 (RETRACT-STUDY §3.1): THE RETRACTABLE GEAR reaches the physics - a low-wing tricycle's in the garage
     // (the gear layer's GEAR_RETRACTABLE; clampSpec drops it on any type but a tricycle); written only when chosen, so a
     // fixed build's spec is what it was, to the bit
@@ -622,7 +619,7 @@ function cageJoinSpec(P, M, T) {
     // THE BRAKES' HOLD (GEN_BRAKES, the user 9 Nov): the key only when chosen - absent flies as it always did (G3800's
     // twMode rule), so no saved build moves and no certificate is withdrawn
     { const bk = [null, 'drum', 'disc', 'double', 'sailplane'][Math.round(+P.brkHold || 0)];
-      spec.gear.brakes = bk || null; }   // (WS-159: stated - back to none must reach a build that had brakes)
+      if (bk) spec.gear.brakes = bk; else delete spec.gear.brakes; }
     // G132: THE DRAWN LEG IS THE SUSPENSION. GEN_SUSPENSION (spring rate,
     // damping, price) read spec.gear.suspension while the mains' shock rows
     // drew coil-over/bungee/oleo from s1_shockKind with nothing between

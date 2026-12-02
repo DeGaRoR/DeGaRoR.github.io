@@ -5526,8 +5526,16 @@ function genSpecMerge(base, over) {
     } else if (genIsPlain(over[k])) out[k] = genSpecMerge(base && base[k], over[k]);
     else out[k] = over[k];
   }
+  // WS-159 (the user's DC-3, 1 Dec: "even when I select steerable" the tail wheel stayed locked): THE GEAR ROWS THE JOIN
+  // WRITES ONLY WHEN CHOSEN (the gear page's tail contact, twMode, with the DC-3's old twSwivel; the brakes' hold) are
+  // OFF when a whole gear comes home without them - the per-key merge above kept the saved 'lock' for ever. A whole gear
+  // is the join's (it states gear.type, tools/_cage_join.js spec.gear = { type }); a patch of other rows is not touched.
+  // The join's export, and so every certificate's body hash, is unchanged: absent is still how it says 'steerable'
+  if (genIsPlain(over.gear) && over.gear.type != null && genIsPlain(out.gear))
+    for (const g of GEN_JOIN_GEAR_WHEN_CHOSEN) if (!(g in over.gear)) delete out.gear[g];
   return out;
 }
+const GEN_JOIN_GEAR_WHEN_CHOSEN = ['twMode', 'twSwivel', 'brakes'];
 
 // ---- helpers ------------------------------------------------------------
 function genClone(o) {
@@ -6863,7 +6871,7 @@ function clampSpec(spec) {
   S.gear.twFairTail = genClamp(S.gear.twFairTail == null ? 1 : S.gear.twFairTail,
                                0.70, 1.60);
   if (!GEN_FAIR_MATS[S.gear.fairMat]) S.gear.fairMat = 'glass';
-  if (!GEN_BRAKES[S.gear.brakes]) delete S.gear.brakes;   // (the brakes: absent is as it was; WS-159: the join's stated null goes too)
+  if (S.gear.brakes != null && !GEN_BRAKES[S.gear.brakes]) delete S.gear.brakes;   // (the brakes: absent is as it was)
   // SKIS (13 Nov, 29c_ski.js): THE SKI GEAR - the key only when chosen (absent: no key, the build as it was, to the bit).
   // On the wheels' legs only (a taildragger or a tricycle, not folding, not on floats); a ski wears no spat (the wheel-
   // ski's tyre runs through the slot, a plain ski has no wheel): the drag and the mass price the gear bare. Lengths in
