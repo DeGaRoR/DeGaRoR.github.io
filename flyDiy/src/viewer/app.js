@@ -16960,7 +16960,12 @@
     const gs = garageScene(); if (!gs) return;
     const envReady = gs === hangarScene ? pmremWarmBake().then(() => { shedEnvKey(); }) : Promise.resolve();
     const inS = f => craftInShed(gs, f);
+    // PERF-LEAD 2 Dec (perf-lead-28): ...AND THE PROBE'S CUBE AS THE SHOT RE-BAKES IT (the door opens: bakeHangarEnv under
+    // probeCompileDress, the craft's lights padded in). The prop library's materials (perf-lead-20's texture array and baked
+    // records) linked their cube variants on the Go click - 4 programs, the census's rollout:click links 3 -> 7
+    const cube = gs === hangarScene && typeof ensureEnvRT === 'function' ? ensureEnvRT() : null;
     return shaderProgress(envReady.then(() => compileSliced(gs, aa && aa.target ? aa.target() : null, null, false, inS))
+      .then(() => cube ? compileSliced(gs, cube, null, false, f => inS(() => probeCompileDress(f))) : null)
       .then(() => compileDepthVariants(gs, true, inS))
       .catch(e => console.warn('craft shed compile:', e && e.message)), 'garage', 60000);
   }
