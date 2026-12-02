@@ -37,7 +37,7 @@
     {
       "id": "metal_expert",
       "kind": "judge",
-      "build": "bugReports/cessnaMetal (1).json",
+      "build": "builds/cessna172r_2026-11-08.json",
       "order": "HOME,w2",
       "persona": "expert",
       "known": "go-around: the user accepted t66's two w2 go-arounds (19 Oct)"
@@ -63,7 +63,7 @@
     {
       "id": "stol_expert",
       "kind": "info",
-      "build": "tools/fixtures/stol_cub_showcase.json",
+      "build": "builds/candidates/stol_cub_showcase.json",
       "order": "HOME,mn_strip",
       "persona": "expert",
       "note": "STOL-PILOT (27 Oct): the showcase STOL Cub, the STOL law (a STOL sheet, the expert qualified) - to the mine strip node cannot take off for (HANDOVER STOL-PILOT); read the frame time at the roll's start (the review's fix 1: no stolGain probe there)"
@@ -71,7 +71,7 @@
     {
       "id": "stol_student",
       "kind": "info",
-      "build": "tools/fixtures/stol_cub_showcase.json",
+      "build": "builds/candidates/stol_cub_showcase.json",
       "order": "HOME,mn_strip",
       "persona": "student",
       "note": "STOL-PILOT: the student is not STOL-qualified - the showcase flown as any Cub"
