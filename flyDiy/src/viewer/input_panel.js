@@ -287,6 +287,15 @@
       }, () => { inp.unbind(a.id, b.dev); if (tuneFor && tuneFor.dev === b.dev) tuneFor = null; renderRows(); });
       c.classList.add('pad');
       chips.appendChild(c);
+      // HOTAS-2: A BUTTON OR A HAT ON A STEP CAN BE A SWITCH - a maintained toggle (the Warthog's) holds its button down
+      // while ON: a switch fires the step's ON end on the press and its OFF end on the release, never on the hold
+      if (a.kind === 'step' && (b.type === 'button' || b.type === 'hat')) {
+        const sw = el('button', 'swm' + (b.sw ? ' on' : ''), b.sw ? 'switch ✓' : 'push'); sw.type = 'button';
+        sw.title = b.sw ? 'a maintained switch: ON while held, OFF on release - press for a push button'
+                        : 'a push button: one step per press - press for a maintained switch (ON while held, OFF on release)';
+        sw.onclick = () => { inp.setBinding(a.id, Object.assign({}, b, { sw: b.sw ? 0 : 1 })); renderRows(); };
+        chips.appendChild(sw);
+      }
     }
     const add = chip('+ controller', 'listen for a controller', () => {
       inp.listen(a.id, { want: 'gamepad' }, () => renderRows()); renderRows();

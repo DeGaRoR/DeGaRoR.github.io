@@ -166,20 +166,20 @@
     // the same writes a click on the panel makes, so the hand on the key and
     // the hand on the dash are one hand. Keys off the head's (Z W S Q D R F)
     // and the flying set's.
-    { id: 'lightTaxi', kind: 'step', ctl: null, label: 'taxi light', group: 'dash', hint: 'toggle', keys: { key: 'KeyT' } },
-    { id: 'lightLand', kind: 'step', ctl: null, label: 'landing light', group: 'dash', hint: 'toggle', keys: { key: 'KeyL' } },
-    { id: 'lightNav', kind: 'step', ctl: null, label: 'nav lights', group: 'dash', hint: 'toggle', keys: { key: 'KeyN' } },
-    { id: 'lightBeacon', kind: 'step', ctl: null, label: 'beacon', group: 'dash', hint: 'toggle', keys: { key: 'KeyK' } },
+    { id: 'lightTaxi', kind: 'step', ctl: null, label: 'taxi light', group: 'dash', hint: 'toggle', keys: { key: 'KeyT' }, sw: { on: 'lightTaxiOn', off: 'lightTaxiOff' } },
+    { id: 'lightLand', kind: 'step', ctl: null, label: 'landing light', group: 'dash', hint: 'toggle', keys: { key: 'KeyL' }, sw: { on: 'lightLandOn', off: 'lightLandOff' } },
+    { id: 'lightNav', kind: 'step', ctl: null, label: 'nav lights', group: 'dash', hint: 'toggle', keys: { key: 'KeyN' }, sw: { on: 'lightNavOn', off: 'lightNavOff' } },
+    { id: 'lightBeacon', kind: 'step', ctl: null, label: 'beacon', group: 'dash', hint: 'toggle', keys: { key: 'KeyK' }, sw: { on: 'lightBeaconOn', off: 'lightBeaconOff' } },
     { id: 'dimInstr', kind: 'step', ctl: null, label: 'instrument lights', group: 'dash', hint: 'a quarter up, round to off', keys: { key: 'KeyI' } },
     { id: 'dimFlood', kind: 'step', ctl: null, label: 'cabin flood', group: 'dash', hint: 'a quarter up, round to off', keys: { key: 'KeyO' } },
-    { id: 'master', kind: 'step', ctl: null, label: 'master switch', group: 'dash', hint: 'toggle', keys: { key: 'KeyM' } },
+    { id: 'master', kind: 'step', ctl: null, label: 'master switch', group: 'dash', hint: 'toggle', keys: { key: 'KeyM' }, sw: { on: 'masterOn', off: 'masterOff' } },
     { id: 'keyNext', kind: 'step', ctl: null, label: 'ignition key · turn', group: 'dash', hint: 'OFF · L · R · BOTH · START', keys: { key: 'KeyJ' } },
     { id: 'keyPrev', kind: 'step', ctl: null, label: 'ignition key · back', group: 'dash', hint: '', keys: { key: 'KeyH' } },
     { id: 'park', kind: 'step', ctl: null, label: 'parking brake', group: 'dash', hint: 'toggle', keys: { key: 'KeyP' } },
     { id: 'fuelSel', kind: 'step', ctl: null, label: 'fuel selector', group: 'dash', hint: 'OFF · R · L · BOTH round', keys: { key: 'KeyU' } },
     // G2480: the rest of the panel the cockpit already models (31_elec's bus, cockpit.js's switches)
-    { id: 'alt', kind: 'step', ctl: null, label: 'alternator', group: 'dash', hint: 'toggle (the bus charges with it)', keys: { key: 'KeyE' } },
-    { id: 'avionics', kind: 'step', ctl: null, label: 'avionics master', group: 'dash', hint: 'toggle (the radios\u2019 loads)', keys: { key: 'KeyX' } },
+    { id: 'alt', kind: 'step', ctl: null, label: 'alternator', group: 'dash', hint: 'toggle (the bus charges with it)', keys: { key: 'KeyE' }, sw: { on: 'altOn', off: 'altOff' } },
+    { id: 'avionics', kind: 'step', ctl: null, label: 'avionics master', group: 'dash', hint: 'toggle (the radios\u2019 loads)', keys: { key: 'KeyX' }, sw: { on: 'avionicsOn', off: 'avionicsOff' } },
     { id: 'dimPedal', kind: 'step', ctl: null, label: 'pedal light', group: 'dash', hint: 'a quarter up, round to off', keys: { key: 'KeyY' } },
     { id: 'eng1', kind: 'axis', ctl: 'eng', idx: 0, lo: 0, hi: 1, scale: 1, shape: 'latch',
       label: 'lever · engine 1', hint: 'inert unless bound', group: 'engines', keys: null },
@@ -204,6 +204,31 @@
       label: 'head · y', hint: '', group: 'head', keys: null },
     { id: 'headZ', kind: 'axis', ctl: null, lo: -1, hi: 1, scale: 1, shape: 'pass',
       label: 'head · z', hint: '', group: 'head', keys: null },
+    // HOTAS-2 (the user 2 Dec, a Thrustmaster Warthog: "an important piece"). No default keys on any of these: they are
+    // for a HOTAS's buttons, toggles, hats and axes (the keyboard keeps its own keys for the same jobs).
+    // SET, NOT TOGGLE: a push button for ON and another for OFF (a toggle's ON / OFF ends: `sw` on the base action)
+    ...[['lightTaxi', 'taxi light'], ['lightLand', 'landing light'], ['lightNav', 'nav lights'], ['lightBeacon', 'beacon']].flatMap(([id, l]) => [
+      { id: id + 'On', kind: 'step', ctl: null, label: l + ' ON', group: 'dash', pg: 'lights', hint: 'sets it on (a push button)', keys: null },
+      { id: id + 'Off', kind: 'step', ctl: null, label: l + ' OFF', group: 'dash', pg: 'lights', hint: 'sets it off (a push button)', keys: null }]),
+    ...[['master', 'master switch'], ['alt', 'alternator'], ['avionics', 'avionics master']].flatMap(([id, l]) => [
+      { id: id + 'On', kind: 'step', ctl: null, label: l + ' ON', group: 'dash', pg: 'engine', hint: 'sets it on (a push button)', keys: null },
+      { id: id + 'Off', kind: 'step', ctl: null, label: l + ' OFF', group: 'dash', pg: 'engine', hint: 'sets it off (a push button)', keys: null }]),
+    // FLAPS STRAIGHT TO A DETENT - the Warthog's 3-position flap switch (UP / MVR / DN: UP and DN are buttons held, MVR is
+    // neither): bind UP and DOWN as SWITCHES, their release goes to MID (`sw.off`). MID is the aeroplane's take-off /
+    // approach notch, or its first stage when it has none
+    { id: 'flapSetUp', kind: 'step', ctl: null, label: 'flaps to UP', group: 'flying', pg: 'flapsTrim', hint: 'as a switch: held UP, released MID', keys: null, sw: { off: 'flapSetMid' } },
+    { id: 'flapSetMid', kind: 'step', ctl: null, label: 'flaps to MID', group: 'flying', pg: 'flapsTrim', hint: 'the take-off / approach notch (else the first stage)', keys: null },
+    { id: 'flapSetDown', kind: 'step', ctl: null, label: 'flaps to DOWN', group: 'flying', pg: 'flapsTrim', hint: 'as a switch: held DOWN, released MID', keys: null, sw: { off: 'flapSetMid' } },
+    // THE DIMMERS ON AN AXIS: continuous, 0 (off) .. 1 (full), while the axis owns them (a key step still turns them)
+    { id: 'dimInstrAx', kind: 'axis', ctl: null, lo: 0, hi: 1, scale: 1, shape: 'pass', label: 'instrument lights · dimmer', hint: 'an axis: off .. full', group: 'dash', pg: 'lights', keys: null },
+    { id: 'dimFloodAx', kind: 'axis', ctl: null, lo: 0, hi: 1, scale: 1, shape: 'pass', label: 'cabin flood · dimmer', hint: 'an axis: off .. full', group: 'dash', pg: 'lights', keys: null },
+    { id: 'dimPedalAx', kind: 'axis', ctl: null, lo: 0, hi: 1, scale: 1, shape: 'pass', label: 'pedal light · dimmer', hint: 'an axis: off .. full', group: 'dash', pg: 'lights', keys: null },
+    // THE HEAD'S LOOK on buttons or a hat (the tracker's axes are headYaw / headPitch above); the CABIN MOVE (the keys'
+    // W S Q D R F) on buttons or a hat - held, the head turns / leans at its own rate (app.js headCam)
+    ...[['headLookL', 'look left'], ['headLookR', 'look right'], ['headLookU', 'look up'], ['headLookD', 'look down']].map(([id, l]) =>
+      ({ id, kind: 'button', ctl: null, label: 'head · ' + l, hint: 'held: the head turns', group: 'head', keys: null, ramp: { on: 8, off: 12 } })),
+    ...[['cabFwd', 'forward'], ['cabBack', 'back'], ['cabLeft', 'left'], ['cabRight', 'right'], ['cabUp', 'up'], ['cabDown', 'down']].map(([id, l]) =>
+      ({ id, kind: 'button', ctl: null, label: 'lean ' + l, hint: 'held: the head moves in the cabin (W S Q D R F)', group: 'cabin', keys: null, ramp: { on: 8, off: 12 } })),
   ];
   const BY_ID = {};
   for (const a of ACTIONS) BY_ID[a.id] = a;
@@ -349,10 +374,10 @@
                     lo: clamp(fin(b.lo, -1), -1, 1), hi: clamp(fin(b.hi, 1), -1, 1) });
         } else if (b.type === 'button') {
           if (act.kind === 'axis' || !Number.isInteger(b.index) || b.index < 0) continue;
-          ok.push({ dev: b.dev, type: 'button', index: b.index });
+          ok.push(Object.assign({ dev: b.dev, type: 'button', index: b.index }, b.sw && act.kind === 'step' ? { sw: 1 } : {}));
         } else if (b.type === 'hat') {
           if (act.kind === 'axis' || !Number.isInteger(b.index) || b.index < 0) continue;
-          ok.push({ dev: b.dev, type: 'hat', index: b.index, at: clamp(fin(b.at, 1), -1, 1) });
+          ok.push(Object.assign({ dev: b.dev, type: 'hat', index: b.index, at: clamp(fin(b.at, 1), -1, 1) }, b.sw && act.kind === 'step' ? { sw: 1 } : {}));
         }
       }
       // one binding per device per action: the last one written wins
@@ -443,7 +468,7 @@
     for (const a of ACTIONS) S[a.id] = { kb: 0, out: a.kind === 'axis' ? (a.shape === 'latch' ? a.lo : 0) : 0,
                                           owner: null, last: {}, fired: false, edge: {}, ramp: 0, moved: false };
     let trim = 0, trimR = 0, trimA = 0;     // G2480: the rudder's and the aileron's (+ = right)
-    let notches = [0], flapI = 0, flapOut = 0, flapRate = 0.15;
+    let notches = [0], flapI = 0, flapOut = 0, flapRate = 0.15, flapMidI = 0;   // (HOTAS-2: flapMidI the MID detent)
     let nEng = 1;
     let wr = null;                          // G2480: the water rudders - null THE RULE (32_hydro), 0 up, 1 down
     let twLock = 1;                         // G3800: the tailwheel lock - 1 in (straight), 0 out (castoring)
@@ -656,7 +681,10 @@
         const set = [0, clamp(fin(FS.to, 0), 0, 1), clamp(fin(FS.ldg, 1), 0, 1), 1];
         notches = Array.from(new Set(set.map(x => +x.toFixed(3)))).sort((p, q) => p - q);
         flapRate = fin(FS.rate, 0.15) || 0.15;
-      } else notches = [0];
+        // HOTAS-2: the MID detent - the take-off / approach notch, or the first stage on an aeroplane without one
+        const to = +clamp(fin(FS.to, 0), 0, 1).toFixed(3), iT = to > 0 ? notches.indexOf(to) : -1;
+        flapMidI = iT > 0 ? iT : Math.min(1, notches.length - 1);
+      } else { notches = [0]; flapMidI = 0; }
       flapI = 0; flapOut = 0;
       nEng = Math.max(1, fin(a && a.nEngines, 1) | 0);
     }
@@ -780,6 +808,18 @@
               const r = rawAxis(b.dev, b.index);
               if (r !== null) { const v = mapBinding(b, r, { lo: 0, hi: 1, shape: 'latch' }); analog = Math.max(analog, v); }
             }
+            // HOTAS-2: A MAINTAINED SWITCH (the Warthog's toggles hold a button down while ON): edges only - ON on the
+            // way down, OFF on the way up, nothing while it is held (no repeat, no toggle on every repeat event). Its
+            // first sight only records it: a toggle already ON when the stick is plugged in fires nothing
+            if (b.sw && a.kind === 'step' && (b.type === 'button' || b.type === 'hat')) {
+              const k = b.dev + '|' + b.type + '|' + b.index + '|' + (b.at == null ? '' : b.at), was = s.sw ? s.sw[k] : undefined;
+              (s.sw || (s.sw = {}))[k] = on;
+              if (was !== undefined && on !== was) {
+                const to = on ? (a.sw && a.sw.on) || a.id : (a.sw && a.sw.off) || a.id;
+                fireQ.push(to); touchedAt = t;
+              }
+              continue;
+            }
             if (on) digital = true;
           }
           if (a.kind === 'button') {
@@ -828,6 +868,9 @@
         else if (id === 'brkIn') abH = Math.max(0, Math.round((abH - 0.2) * 100) / 100);    // AIRBRAKES: a fifth in
         else if (id === 'flapDown') flapI = Math.min(notches.length - 1, flapI + 1);
         else if (id === 'flapUp') flapI = Math.max(0, flapI - 1);
+        else if (id === 'flapSetUp') flapI = 0;                                       // HOTAS-2: straight to a detent
+        else if (id === 'flapSetDown') flapI = notches.length - 1;
+        else if (id === 'flapSetMid') flapI = flapMidI;
       }
       // An owned trim wheel tracks every sample; a step releases it until deliberate movement. A flap lever
       // that moved picks the nearest notch (the steps walk on from it)
@@ -937,6 +980,10 @@
       dump: () => dumpH,                     // WATER TANKS: the dump valve (1 open)
       airbrake: () => abH,                   // AIRBRAKES: the blue handle (0 in .. 1 out)
       opt: k => profile.opts ? profile.opts[k] : undefined,
+      // HOTAS-2: an action's value (a held button's ramp, an axis' out) - no allocation, read every frame by the head;
+      // liveAx: an axis's value while a device owns it (it moved, or it holds it), else null (the dimmers' axes)
+      val: id => (S[id] ? fin(S[id].out, 0) : 0),
+      liveAx: id => (S[id] && S[id].live ? fin(S[id].out, 0) : null),
       setOpt: (k, v) => { if (!(k in OPTS) || typeof v !== typeof OPTS[k]) return false; profile.opts[k] = k === 'feel' ? clamp(fin(v, OPTS.feel), 0, 1) : v; save(); return true; },
       parkFrom: f => { parkFn = typeof f === 'function' ? f : null; },
       // G364: the cockpit's own hand on a lever (the throttle dragged in the
