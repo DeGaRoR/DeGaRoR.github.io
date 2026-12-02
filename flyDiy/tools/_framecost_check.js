@@ -59,6 +59,9 @@ const fs = require('fs'), path = require('path');
 const { spawn } = require('child_process');
 const ROOT = path.join(__dirname, '..');
 const BASE_FILE = path.join(__dirname, 'perf', 'framecost_baseline.json');
+// a held row's own words (the baseline's namedRed): 'NAMED RED <owner>: <why> - '
+const namedRed = (build, key) => { try { const B = JSON.parse(fs.readFileSync(BASE_FILE, 'utf8')); const r = B.namedRed && (B.namedRed.rows || []).find(x => x.build === build && x.key === key);
+  return r ? 'NAMED RED ' + r.ws + ': ' + r.why + ' - ' : ''; } catch (e) { return ''; } };
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
 const flag = k => argv.includes('--' + k);
@@ -75,6 +78,20 @@ const TOL = { rel: 0.01, abs: 2 };
 // e.g. { key: 'stand/draws.shadow', build: '*', upTo: 760, why: 'the craft-only cascade: the aeroplane drawn into its own map', g: 'G1100' }
 //      { key: 'boot/rollout:compile/', build: '*', why: 'the contact-shadow pass links its programs under the screen', g: 'G1101' }
 // An entry admits a rise until the next --update takes it into the baseline; then it is dead and should go.
+// THE RE-BASELINE OF 2 DEC 2026 (PERF-LEAD, A0-approved; the master red since ~7 Nov tied step by step - the bisect,
+// D:/Dev/flydiy-notes/evidence/fc-bisect-1201, MASTER-RED-LEDGER.md). Taken on master 6db7c7313 (L40U). ACCEPTED into it,
+// each with its reason and date:
+//   - the restored old hangar and its field (restore-steps, L40a 13 Nov): premises +32, rail +20, roads +15, cabin +9 draws;
+//   - the user's bumpiness ribbons (afb-0220-b3-2, L40F 17 Nov): +1.16 M stand triangles (TERRAINMATCH named them, A0 accepted);
+//   - scenery-ship-24/30 (L40T 1 Dec): the new sites' triangles (+1.6 M), the town step's samples, the world build's;
+//   - perf-lead-20 (L40T): the programs cut moved links into garage:compile (the boot's total 578 -> 537);
+//   - perf-lead-24 (L40U 2 Dec): the herds' far levels instanced - bufferSubData +10 calls / +18 KB a frame, the scene hook;
+//   - ws138-kit-5 (L40U): two runway glow Points on the shared rwyGlowBefore (onBeforeRender +2);
+//   - the winch (WS-126), the buoys (perf-lead-22), the herds' draws: FIXED - their falls are in it.
+// THE STEADY VIEWS: the views count once the cover rings' grows have ended (ringsIdle reads `growing`), the grow's cost in its
+// own row (grow.texSubImage2D). NAMED AND OPEN, held RED (the baseline's namedRed - re-applied by --update until they close):
+// WS-154 the new sites' unfrozen statics (three.updateMatrixWorld / updateMatrix, +20 %); the L40T rises still to tie
+// (gl.uniform4fv / uniform2f / uniform4f, the roll-out click's links: likely perf-lead-20).
 const ALLOW = [
   // G4180 (GRASS-CARDS, the user 16 Nov: "all mown grass needs to be addressed through grass cards"; variant B on by default, page
   // NfFjULHhqZg4itbvcgQBAS): the lawn ring's cells ask the ground's height at their squares - measured lawn ON vs OFF on one tree
@@ -533,7 +550,11 @@ function ringsIdle(fill) {
   for (const key of ['cover', 'grass']) {
     const ring = fill && typeof fill[key] === 'function' ? fill[key]() : null;
     const s = ring && ring.stat ? ring.stat() : null;
-    if (s && (s.queued > 0 || s.dirty > 0 || s.building || s.tierUp > 0)) return false;
+    // (+ growing, PERF-LEAD 1 Dec, A0's approval: THE STEADY VIEWS WAIT FOR THE GROWS. A cell built near the aeroplane grows
+    //  for S.grow (0.8 s), its batches' matrices re-uploaded whole every frame (cover_ring growTick); the views counted inside
+    //  that window (6 + 12 frames after the placement): the stand's texSubImage2D 1.81 MB a frame against 0.13 MB once the
+    //  grows end. The window's cost is not dropped: it is its own row, grow.texSubImage2D, below)
+    if (s && (s.queued > 0 || s.dirty > 0 || s.building || s.tierUp > 0 || s.growing > 0)) return false;
   }
   return true;
 }
@@ -619,10 +640,15 @@ async function census(build) {
     settled[tag] = { frames: n, unsettled: true }; process.stderr.write('SETTLE ' + tag + ' still moving after ' + n + ' frames\n');
   };
   let viewTag = 'stand';
-  const measure = async (warm, frames) => { rows = null; FP.camSettle(); await settle(viewTag); await P.frames(warm === undefined ? WARM : warm);
+  // THE GROW ROW (PERF-LEAD 1 Dec, A0: "a transient that gets worse stays visible"): grow.texSubImage2D = the texture bytes
+  // uploaded between the view's placement and its rings at rest (the warm frames and the settle) - the near cells' grow
+  // after a placement, the 0.8 s every near cell built while taxiing pays. A ratcheted row like the others
+  const texUp = () => (P.rec.bytes && P.rec.bytes.texSubImage2D) || 0;
+  const measure = async (warm, frames) => { rows = null; FP.camSettle(); await settle(viewTag); const tex0 = texUp(); await P.frames(warm === undefined ? WARM : warm);
     const more = await settleUploads(n => P.frames(n), ringIdle, () => P.rec.bytes.bufferData || 0);
     if (more) console.error('  (framecost: ' + more + ' more warm frame' + (more > 1 ? 's' : '') + ' for both cover rings to go idle)');
-    rows = []; await P.frames(frames || FRAMES); const r = median(rows); rows = null; for (const k of Object.keys(r)) if (/^house\.ms/.test(k)) delete r[k]; return r; };
+    const grow = texUp() - tex0;
+    rows = []; await P.frames(frames || FRAMES); const r = median(rows); rows = null; for (const k of Object.keys(r)) if (/^house\.ms/.test(k)) delete r[k]; r['grow.texSubImage2D'] = grow; return r; };
   const views = {};
   C.phase = () => P.rec.phase;
   if (SHADOW_PASSES) shadowPassHooks(W, C);
@@ -1239,7 +1265,8 @@ function compare(base, now, prefix, build, noAllow) {
     const slack = Math.max(TOL.abs, Math.abs(b) * TOL.rel);
     let state = 'ok';
     if (!(base && k in base) && NEW_KEYS.test(k)) state = 'new';
-    else if (n > b + slack) { const a = !noAllow && allowed(prefix + k, build, n, b); state = a ? 'ALLOW' : 'RED'; }
+    // (a NAMED RED - the baseline's namedRed, PERF-LEAD 2 Dec - is not admitted by an older ALLOW: its open rise stays red)
+    else if (n > b + slack) { const a = !noAllow && !namedRed(build, prefix + k) && allowed(prefix + k, build, n, b); state = a ? 'ALLOW' : 'RED'; }
     else if (n < b - slack) state = 'down';
     out.push({ key: prefix + k, base: b, now: n, state });
   }
@@ -1377,17 +1404,31 @@ async function main() {
       const shown = rows.filter(x => VIEW_ROWS.includes(x.key.slice(v.length + 1)) || x.state !== 'ok');
       printTable(shown, build + ' · ' + v + (r.views[v].pose ? ' (' + r.views[v].pose.join(', ') + ')' : '') + ' · per frame: counter, baseline, now');
       for (const x of rows) { if (x.state === 'RED') reds++; if (x.state === 'down') downs++; if (x.state === 'ALLOW') allows++; }
-      if (B && !UPDATE) for (const x of rows.filter(y => y.state === 'RED')) ok(false, build + ' ' + x.key + ' rose ' + x.base + ' -> ' + x.now + ' (tolerance ' + (TOL.rel * 100) + ' % / ' + TOL.abs + '; admit with an ALLOW entry: reason + G-number)');
+      if (B && !UPDATE) for (const x of rows.filter(y => y.state === 'RED')) ok(false, namedRed(build, x.key) + build + ' ' + x.key + ' rose ' + x.base + ' -> ' + x.now + ' (tolerance ' + (TOL.rel * 100) + ' % / ' + TOL.abs + '; admit with an ALLOW entry: reason + G-number)');
     }
     const brow = compare(B && B.boot, nb.boot, 'boot/', build);
     const bshown = brow.filter(x => x.state !== 'ok' || /\/(gl\.calls|links)$/.test(x.key));
     printTable(bshown, build + ' · boot steps: counter, baseline, now');
     for (const x of brow) { if (x.state === 'RED') reds++; if (x.state === 'down') downs++; if (x.state === 'ALLOW') allows++; }
-    if (B && !UPDATE) for (const x of brow.filter(y => y.state === 'RED')) ok(false, build + ' ' + x.key + ' rose ' + x.base + ' -> ' + x.now);
+    if (B && !UPDATE) for (const x of brow.filter(y => y.state === 'RED')) ok(false, namedRed(build, x.key) + build + ' ' + x.key + ' rose ' + x.base + ' -> ' + x.now);
   }
   if (flag('json')) { fs.writeFileSync(opt('json'), JSON.stringify(CEN, null, 1)); console.log('  census -> ' + opt('json')); }
   if (flag('update') && fails) console.log('  baseline NOT rewritten: ' + fails + ' checks failed above (a census that did not run whole is no baseline)');
   else if (flag('update')) {
+    // THE NAMED REDS SURVIVE AN UPDATE (PERF-LEAD 2 Dec, the re-baseline): a row held at its count before a named, open rise
+    // (base.namedRed - WS-154's unfrozen statics, the rises still to tie) keeps its held value unless the new count fell
+    // under it (the rise closed) - an --update never absorbs an open red
+    if (base && base.namedRed && Array.isArray(base.namedRed.rows)) {
+      const keep = [];
+      for (const r of base.namedRed.rows) {
+        const nb = newBase.builds[r.build]; if (!nb) continue;
+        const boot = r.key.startsWith('boot/'), k = boot ? r.key.slice(5) : r.key.slice(r.key.indexOf('/') + 1), v = boot ? null : r.key.split('/')[0];
+        const tbl = boot ? nb.boot : nb.views[v]; if (!tbl || tbl[k] == null) continue;
+        if (tbl[k] > r.baseline * (1 + TOL.rel) + TOL.abs) { keep.push(Object.assign({}, r, { now: tbl[k] })); tbl[k] = r.baseline; }
+      }
+      if (keep.length) newBase.namedRed = Object.assign({}, base.namedRed, { rows: keep });
+      console.log('  named reds held: ' + keep.length + ' of ' + base.namedRed.rows.length + ' (the rest closed)');
+    }
     fs.mkdirSync(path.dirname(BASE_FILE), { recursive: true });
     fs.writeFileSync(BASE_FILE, JSON.stringify(newBase, null, 1) + '\n');
     console.log('  baseline rewritten -> ' + path.relative(ROOT, BASE_FILE) + (base ? ' (' + reds + ' rises, ' + downs + ' falls taken in)' : ' (the first)'));
