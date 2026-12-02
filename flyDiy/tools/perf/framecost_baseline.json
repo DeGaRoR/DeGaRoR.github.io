@@ -18,9 +18,9 @@
      "gl.bindVertexArray": 1079,
      "gl.uniform1i": 2,
      "gl.texSubImage2D": 71,
-     "gl.uniform4fv": 2130,
+     "gl.uniform4fv": 2268,
      "gl.uniform4f": 193,
-     "gl.uniform2f": 116,
+     "gl.uniform2f": 130,
      "gl.generateMipmap": 1,
      "gl.uniform1iv": 6,
      "gl.blitFramebuffer": 1,
@@ -58,9 +58,9 @@
      "gl.bindVertexArray": 1161,
      "gl.uniform1i": 4,
      "gl.texSubImage2D": 87,
-     "gl.uniform4fv": 2248,
+     "gl.uniform4fv": 2386,
      "gl.uniform4f": 194,
-     "gl.uniform2f": 173,
+     "gl.uniform2f": 187,
      "gl.generateMipmap": 1,
      "gl.uniform1iv": 6,
      "gl.blitFramebuffer": 1,
@@ -280,8 +280,8 @@
      "gl.bindVertexArray": 1087,
      "gl.uniform1i": 2,
      "gl.texSubImage2D": 72,
-     "gl.uniform4fv": 2336,
-     "gl.uniform4f": 194,
+     "gl.uniform4fv": 2414,
+     "gl.uniform4f": 208,
      "gl.uniform2f": 140,
      "gl.generateMipmap": 1,
      "gl.uniform1iv": 6,
@@ -321,7 +321,7 @@
      "gl.texSubImage2D": 88,
      "gl.uniform4fv": 2528,
      "gl.uniform4f": 209,
-     "gl.uniform2f": 180,
+     "gl.uniform2f": 197,
      "gl.generateMipmap": 1,
      "gl.uniform1iv": 6,
      "gl.blitFramebuffer": 1,
@@ -600,69 +600,6 @@
    },
    {
     "build": "cub",
-    "key": "stand/gl.uniform4fv",
-    "baseline": 2130,
-    "now": 2268,
-    "rise": 138,
-    "ws": "PERF-LEAD to tie",
-    "why": "L40T, not scenery (master + scenery-30 alone leaves it at master): likely perf-lead-20 (its material maps / crash cut) - to TIE, then FIX or ACCEPT"
-   },
-   {
-    "build": "cub",
-    "key": "taxi/gl.uniform4fv",
-    "baseline": 2248,
-    "now": 2386,
-    "rise": 138,
-    "ws": "PERF-LEAD to tie",
-    "why": "L40T, not scenery (master + scenery-30 alone leaves it at master): likely perf-lead-20 (its material maps / crash cut) - to TIE, then FIX or ACCEPT"
-   },
-   {
-    "build": "cub",
-    "key": "stand/gl.uniform2f",
-    "baseline": 116,
-    "now": 130,
-    "rise": 14,
-    "ws": "PERF-LEAD to tie",
-    "why": "L40T, not scenery (master + scenery-30 alone leaves it at master): likely perf-lead-20 (its material maps / crash cut) - to TIE, then FIX or ACCEPT"
-   },
-   {
-    "build": "cub",
-    "key": "taxi/gl.uniform2f",
-    "baseline": 173,
-    "now": 187,
-    "rise": 14,
-    "ws": "PERF-LEAD to tie",
-    "why": "L40T, not scenery (master + scenery-30 alone leaves it at master): likely perf-lead-20 (its material maps / crash cut) - to TIE, then FIX or ACCEPT"
-   },
-   {
-    "build": "cessna",
-    "key": "stand/gl.uniform4fv",
-    "baseline": 2336,
-    "now": 2414,
-    "rise": 78,
-    "ws": "PERF-LEAD to tie",
-    "why": "L40T, not scenery (master + scenery-30 alone leaves it at master): likely perf-lead-20 (its material maps / crash cut) - to TIE, then FIX or ACCEPT"
-   },
-   {
-    "build": "cessna",
-    "key": "stand/gl.uniform4f",
-    "baseline": 194,
-    "now": 208,
-    "rise": 14,
-    "ws": "PERF-LEAD to tie",
-    "why": "L40T, not scenery (master + scenery-30 alone leaves it at master): likely perf-lead-20 (its material maps / crash cut) - to TIE, then FIX or ACCEPT"
-   },
-   {
-    "build": "cessna",
-    "key": "taxi/gl.uniform2f",
-    "baseline": 180,
-    "now": 197,
-    "rise": 17,
-    "ws": "PERF-LEAD to tie",
-    "why": "L40T, not scenery (master + scenery-30 alone leaves it at master): likely perf-lead-20 (its material maps / crash cut) - to TIE, then FIX or ACCEPT"
-   },
-   {
-    "build": "cub",
     "key": "boot/rollout:click/links",
     "baseline": 3,
     "now": 7,
@@ -671,5 +608,64 @@
     "why": "4 programs linked at Go (L40T, not scenery): L40T, not scenery (master + scenery-30 alone leaves it at master): likely perf-lead-20 (its material maps / crash cut) - to TIE, then FIX or ACCEPT"
    }
   ]
- }
+ },
+ "accepted": [
+  {
+   "date": "2026-12-02",
+   "by": "PERF-LEAD, A0 yes to (a)",
+   "user": "30 Nov, perf-lead-20: \"Yes, make the ready\"",
+   "why": "perf-lead-20 one-state scuff (scuffopt: uniform4fv) + one clear-coat class (ccall: uniform2f / uniform4f): fewer programs, the per-draw uniform uploads rise; tied by value (fc-bisect-1201)",
+   "rows": [
+    {
+     "build": "cub",
+     "key": "stand/gl.uniform4fv",
+     "was": 2130,
+     "now": 2268,
+     "rise": 138
+    },
+    {
+     "build": "cub",
+     "key": "taxi/gl.uniform4fv",
+     "was": 2248,
+     "now": 2386,
+     "rise": 138
+    },
+    {
+     "build": "cub",
+     "key": "stand/gl.uniform2f",
+     "was": 116,
+     "now": 130,
+     "rise": 14
+    },
+    {
+     "build": "cub",
+     "key": "taxi/gl.uniform2f",
+     "was": 173,
+     "now": 187,
+     "rise": 14
+    },
+    {
+     "build": "cessna",
+     "key": "stand/gl.uniform4fv",
+     "was": 2336,
+     "now": 2414,
+     "rise": 78
+    },
+    {
+     "build": "cessna",
+     "key": "stand/gl.uniform4f",
+     "was": 194,
+     "now": 208,
+     "rise": 14
+    },
+    {
+     "build": "cessna",
+     "key": "taxi/gl.uniform2f",
+     "was": 180,
+     "now": 197,
+     "rise": 17
+    }
+   ]
+  }
+ ]
 }
