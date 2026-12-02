@@ -834,7 +834,7 @@ function run() {
         I.seed({ de: 0.12 }, { air: true, takeover: false });
         check(near(I.trim(), 0.12), 'input.js: ...in the air the stick carries over as the trim (bumpless)', I.trim());
         I.seed({ de: 0.2 });
-        check(near(I.trim(), 0.2), 'input.js: ...and a reset's seed is unchanged', I.trim());
+        check(near(I.trim(), 0.2), 'input.js: ...and the seed of a reset is unchanged', I.trim());
       }
     }
     // the cockpit view hides the pilot and gives it back
