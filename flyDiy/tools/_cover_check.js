@@ -703,8 +703,8 @@ function exclRing() {
   ok(shaped.length >= 4 && !off.length, '16c the baked manifest the game reads (trees_pack.js) and the pack agree on the shaped pictures and their cuts', shaped.length + ' species' + (off.length ? '; ' + off.join('; ') : '')); }
 // 16d WS-127 VOLUME NORMALS (the user 30 Nov: the red and yellow bushes "shade really odd and flat"): a shaped card's normal was its
 // own plane bent half way up - the bush one flat tone. With vol 1 (CARD_DEF.vol, or place.vol) each vertex's normal leans out of the
-// bush's dome: its sideways part follows the vertex's own side of the bush (the rim faces out, the top the sky); vol 0 (the default)
-// is today's normal - no lean out of the bush at all. Free: geometry normals, no texture, no new program
+// bush's dome: its sideways part follows the vertex's own side of the bush (the rim faces out, the top the sky); vol 0 is the card's
+// own normal - no lean out of the bush at all. vol 1 is the default since the user's pick (1 Dec, the bush sheet's column TL1). Free: geometry normals, no texture, no new program
 { let res = null;
   try {
     const Bt = boot(), { THREE, ctx } = Bt;
@@ -724,17 +724,18 @@ function exclRing() {
         for (let i = 0; i < P.count; i++) { for (const [p, n] of [[P.getX(i), N.getX(i)], [P.getZ(i), N.getZ(i)]]) { sxy += p * n; sxx += p * p; syy += n * n; } upLo = Math.min(upLo, N.getY(i)); }
         const k = m.material.map.image === undefined ? 'x' : String(out.__n = (out.__n || 0) + 1); out[k + ':' + P.count] = { corr: sxy / Math.sqrt(Math.max(1e-9, sxx * syy)), upLo }; });
       delete out.__n; return Object.values(out); };
-    const v0 = read(), d0 = CR.cardDef(); CR.cardDef({ vol: 1 }); const v1 = read(); CR.cardDef({ vol: 0 }); const v0b = read();
+    // (the user 1 Dec, the bush sheet: column TL1 - vol 1 is the default; vol 0 is the card's own normal, bent up)
+    const v1 = read(), d0 = CR.cardDef(); CR.cardDef({ vol: 0 }); const v0 = read(); CR.cardDef({ vol: 1 }); const v1b = read();
     // 16e: the shaped material's own compile hook on a stand-in shader (its three hooks chained: the fade's, the flowers' colour, the shape's)
     let mat = null; CR.root.traverse(m => { if (!mat && m.isInstancedMesh && m.material.map) mat = m.material; });
     const sh = { vertexShader: '#include <begin_vertex>\n#include <beginnormal_vertex>\n#include <project_vertex>\n', fragmentShader: '#include <map_fragment>\n#include <normal_fragment_maps>\n#include <lights_fragment_end>\n#include <dithering_fragment>\n', uniforms: {} };
     try { mat.onBeforeCompile(sh, {}); } catch (e) { sh.err = e.message; }
-    res = { v0, v1, v0b, d0, sh, look: CR.cardLook ? CR.cardLook() : null, LEAF: ctx.TREE_LEAF };
+    res = { v0, v1, v1b, d0, sh, look: CR.cardLook ? CR.cardLook() : null, LEAF: ctx.TREE_LEAF };
   } catch (e) { ok(false, '16d the volume normals plant', (e && e.message || String(e)).slice(0, 200)); }
   if (res) { const lo = L => Math.min(...L.map(o => o.corr)), hi = L => Math.max(...L.map(o => Math.abs(o.corr))), up = L => Math.min(...L.map(o => o.upLo));
-    ok(res.d0.vol === 0 && res.v0.length >= 2 && res.v1.length >= 2 && hi(res.v0) < 0.35 && lo(res.v1) > 0.6 && up(res.v0) > 0.6 && JSON.stringify(res.v0b) === JSON.stringify(res.v0),
-      '16d WS-127 volume normals: vol 1 leans every shaped bush\'s normals out of its dome (side with side), vol 0 (the default) is today\'s - and back to it exactly',
-      'vol 0: |corr| at most ' + hi(res.v0).toFixed(2) + ', up at least ' + up(res.v0).toFixed(2) + '; vol 1: corr at least ' + lo(res.v1).toFixed(2) + '; back to 0 the same ' + (JSON.stringify(res.v0b) === JSON.stringify(res.v0))); }
+    ok(res.d0.vol === 1 && res.v0.length >= 2 && res.v1.length >= 2 && hi(res.v0) < 0.35 && lo(res.v1) > 0.6 && up(res.v0) > 0.6 && JSON.stringify(res.v1b) === JSON.stringify(res.v1),
+      '16d WS-127 volume normals: vol 1 (THE DEFAULT, the user 1 Dec) leans every shaped bush\'s normals out of its dome (side with side), vol 0 is the card\'s own - and back to the default exactly',
+      'default vol ' + res.d0.vol + '; vol 1: corr at least ' + lo(res.v1).toFixed(2) + '; vol 0: |corr| at most ' + hi(res.v0).toFixed(2) + ', up at least ' + up(res.v0).toFixed(2) + '; back to 1 the same ' + (JSON.stringify(res.v1b) === JSON.stringify(res.v1))); }
   if (res) { const F = res.sh.fragmentShader || '', U = res.sh.uniforms || {}, L = res.LEAF || {};
     const leafIn = !!L.terms && F.indexOf(L.terms) >= 0 && U.uWrap === (L.uniforms || {}).uWrap && U.uSSS === (L.uniforms || {}).uSSS && !!U.uLeaf;
     const specOff = /reflectedLight\.directSpecular \*= uCardSpec; reflectedLight\.indirectSpecular \*= uCardSpec;/.test(F) && U.uCardSpec && U.uCardSpec.value === 0;

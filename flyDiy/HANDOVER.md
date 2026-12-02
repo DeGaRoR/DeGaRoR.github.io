@@ -321187,3 +321187,11 @@ record's hash only: every cell and tally byte for byte).
 GATE PAVEMENT: the lift row (gravel = the 0.34 look, dirt / sand / mud = the 0.76, grass unmoved, the defaults 1), LOOK_KEYS 55 -> 59,
 the golden re-captured (only gravel's three rows moved). Gates: PAVEMENT, STRIPSURF, PAVEXACT, MUDLADDER, SCENERYED, UISMOKE PASS;
 PREMCOOK green after the re-record; PAVEMENT's coverAt timing check (32 vs 28 ms) was red once under load and green on its re-run.
+
+## WS-127 VOL 1 - THE SHAPED BUSHES' VOLUME NORMALS ON BY DEFAULT (1 Dec 2026; MOUNTAIN-VEG; claude/ready/ws127-vol1 on ws117-strip-outline d69714343)
+The user picked column TL1 from the bush sheet (1 Dec; the red / yellow bushes at Skyline, low sun and noon, M = master, T = whole
+textures with the old light, TL = + the old bushes' light without specular, TL1 = + volume normals, TLD = a darker foot; stills
+D:/Dev/flydiy-notes/evidence/bench1201/bush/S_*.jpg). cover_ring.js CARD_DEF.vol 0 -> 1: each shaped card vertex's normal leans out of
+the bush's own dome (the old crown's law), so crossed cards no longer read as flat slabs. Geometry normals only: no texture, no new
+program, no per-frame cost. A species' place.vol still overrides; cardDef({ vol: 0 }) is the old normal, live. GATE COVER 16d reads vol 1
+as the default. The root darkening (rootOf, the LOW row) is unchanged.
