@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 5180f7ad01c039b1
+// body-sha256: f931c1505086771e
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -42177,6 +42177,15 @@ function clampWing(w, S, k) {
     const h = +w.tipSkid;
     if (k === 0 && Number.isFinite(h) && h > 0) w.tipSkid = genClamp(h, GEN_TIP_SKID.h[0], GEN_TIP_SKID.h[1]); else delete w.tipSkid;
   }
+  // QOL 6 / WS-082: THE PROFILE END PLATE (63_gen_wing) - the first plane's only, its numbers held to their rows' ranges;
+  // anything else (null, not an object) is deleted: absent = the flat plate, the bytes it was
+  if ('tipPlate' in w) {
+    const T = w.tipPlate, n = (v, lo, hi, d) => Number.isFinite(+v) ? genClamp(+v, lo, hi) : d;
+    if (k === 0 && T && typeof T === 'object')
+      w.tipPlate = { k: n(T.k, 1, 1.5, 1.15), top: n(T.top, 0, 1, 0), bot: n(T.bot, 0, 1, 0),
+                     fore: n(T.fore, 0, 0.5, 0.05), aft: n(T.aft, 0, 0.5, 0.05), h: n(T.h, 0.6, 4, 1) };
+    else delete w.tipPlate;
+  }
   // AIRBRAKES (GEN_RULES.airbrake): the first plane's only - its span's two fractions (at least 4 % of the semispan
   // apart) and its plate's height; anything else, or another plane's, the key gone
   if ('airbrake' in w) {
@@ -54786,15 +54795,38 @@ function genWingInto(def, out) {
       // THE ENDPLATE: a flat plate at the tip, `plate` tip chords tall
       // (55 % above / 45 % below the chord line) and long (from 5 % ahead of
       // the nose), its front corners rounded; both faces and a rim
+      let plateV0 = -1;   // (QOL 6: where a profile plate's vertices start - it wears the wing's own skin, not the STOL devices')
       if (TIP.plate) {
-        const F = fr3(zStraight), [hP, lP] = TIP.plate, x0 = -0.05, x1 = x0 + lP;
+        const F = fr3(zStraight), [hP, lP] = TIP.plate;
+        let ring = [], cx, cy;
+        if (W.tipPlate) {
+          // QOL 6 / WS-082 (the user, 2 Dec: "it takes the wing's own profile at the tip, OVERSIZED ... can be FLATTENED top
+          // and/or bottom ... size editable through sliders (overhang fore / aft, height)"): THE OUTLINE IS THE TIP'S
+          // AEROFOIL - cos-spaced along the chord, its upper and lower lines pulled toward their own extremes by the
+          // flattening, scaled about the section's middle by the oversize (and the height in y), stretched fore and aft by
+          // the overhangs; the same two faces and rim as the flat plate
+          const TP = W.tipPlate, n = 18, xs = [];
+          for (let i = 0; i <= n; i++) xs.push(0.5 * (1 - CORE_MATH.cos(Math.PI * i / n)));
+          const up = xs.map(x => E.up(x)[1]), lo = xs.map(x => E.lo(x)[1]);
+          const uMax = Math.max(...up), lMin = Math.min(...lo), c0 = 0.5 * (uMax + lMin);
+          const ky = TP.k * TP.h, xMid = 0.5;
+          const mapX = x => { const xk = xMid + (x - xMid) * TP.k, a0 = xMid - 0.5 * TP.k, a1 = xMid + 0.5 * TP.k;
+            return (a0 - TP.fore) + (xk - a0) / Math.max(1e-6, a1 - a0) * ((a1 + TP.aft) - (a0 - TP.fore)); };
+          const mapY = y => c0 + (y - c0) * ky;
+          for (let i = n; i >= 0; i--) ring.push([mapX(xs[i]), mapY(up[i] + (uMax - up[i]) * TP.top)]);
+          for (let i = 1; i < n; i++) ring.push([mapX(xs[i]), mapY(lo[i] + (lMin - lo[i]) * TP.bot)]);
+          cx = mapX(0.4); cy = mapY(c0);
+          plateV0 = skin.pos.length / 3;
+        } else {
+        const x0 = -0.05, x1 = x0 + lP;
         const yTop = 0.55 * hP, yBot = -0.45 * hP, R = 0.18;
-        const ring = [];
         const arc = (cx, cy, a0, a1) => { for (let i = 0; i <= 5; i++) { const a = a0 + (a1 - a0) * i / 5; ring.push([cx + R * CORE_MATH.cos(a), cy + R * CORE_MATH.sin(a)]); } };
         ring.push([x1, yBot]); ring.push([x1, yTop]);
         arc(x0 + R, yTop - R, Math.PI / 2, Math.PI);
         arc(x0 + R, yBot + R, Math.PI, 1.5 * Math.PI);
-        const cx = 0.5 * (x0 + x1), cy = 0.5 * (yTop + yBot), T2 = 0.004;
+        cx = 0.5 * (x0 + x1); cy = 0.5 * (yTop + yBot);
+        }
+        const T2 = 0.004;
         const face = dz => {
           const cI = skin.v(B(genV3.add(F.at(cx, cy), [0, 0, side * dz])), 0.5, genUVPanel(1), F.infl(cx));
           const ids = ring.map(([x, y]) => skin.v(B(genV3.add(F.at(x, y), [0, 0, side * dz])), Math.max(0, Math.min(1, x)), genUVPanel(1), F.infl(x)));
@@ -54808,7 +54840,9 @@ function genWingInto(def, out) {
           if (flip) skin.quad(oF.ids[i], oF.ids[j], iF.ids[j], iF.ids[i]); else skin.quad(oF.ids[i], iF.ids[i], iF.ids[j], oF.ids[j]);
         }
       }
-      if (out.stolV && skin.pos.length / 3 > stolV0) out.stolV.push([stolV0, skin.pos.length / 3]);
+      // (QOL 6: a profile plate's vertices stay out of the STOL devices' section - the wing's own riveted skin)
+      const stolV1 = plateV0 >= 0 ? plateV0 : skin.pos.length / 3;
+      if (out.stolV && stolV1 > stolV0) out.stolV.push([stolV0, stolV1]);
     }
   }
   // ---- centre section: the wing carries through above the cabin ----------
