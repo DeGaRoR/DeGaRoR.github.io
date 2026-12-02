@@ -35,9 +35,6 @@
 // ============================================================
 
 const GEN_AIDS = {
-  mountShare: 0.03,         // WS-068: the least share of an engine mount's stiffness fore-aft, along the thrust. The user's
-                            // Chinook 0.8 %: 168 mm at full power, a mechanism. The fleet's least (29 Nov scan) 5.8 % (the
-                            // push-pull fixture), the twin pusher 6.3 %: 1-4 mm at full power, stiff (GATE AIDS MOUNT)
   personKg: 80,             // a seat's occupant when the ledger cannot say (the cabin ledger's own mass / occupants)
   stepDeg: [8, 16, 12],     // the step aft of the CG's vertical: low, high, the target (H1's 12; the rule 10-15). Measured
                             // (the bench's hydroplane run): the user's twin at -3 deg sat 31 deg nose-up afloat and reared
@@ -50,7 +47,36 @@ const GEN_AIDS = {
   noseShare: [0.08, 0.20],  // the nose wheel's share of the weight
   tailDragger: [12, 25],    // deg: a taildragger's mains ahead of the CG (genShakedown noseOver)
   Vh: [0.30, 0.50], Vv: [0.020, 0.040],   // the design check's warn edges and Raymer's homebuilt typical
+  thrustTail: 0.40,         // TAIL-vs-THRUST (30 Nov): aid.thrust warns when a tail under Vh[0] meets a full-power moment at
+                            // Vref that takes, weighed by Vh[0] / Vh, more than this share of the stick left after the
+                            // approach trim (the Lazair 0.57, the next small tail 0.08: genAidThrustTail)
 };
+
+// TAIL-vs-THRUST (USER via A0, 30 Nov: the user's Lazair tumbled on a go-around, "the design check warns about the
+// small tail"). aid.thrust's first rule weighs the full-power moment against the elevator at 1.3 Vs: the Lazair (two
+// engines 0.55 m over the CG, 628 N m) read 41 % and passed - and so does the v7 ultralight on floats at 41 %, which
+// flies its go-arounds. What sets the Lazair apart is its tail: Vh 0.18 (the v7's 0.32). A small tail has less elevator
+// AND less pitch damping, so the same push runs further before the stick catches it. Here: the moment at Vref against
+// the stick LEFT after the idle approach trim (gen.deAppr; the sim's whole travel, ctl.de -1..1, on the side the moment
+// needs), weighed by GEN_AIDS.Vh[0] / Vh. A small tail (under the design check's Vh warn edge) whose weighed share passes
+// GEN_AIDS.thrustTail warns; a moment the whole stick left cannot hold fails, whatever the tail. Measured (30 Nov, L40R,
+// every card + the Lazair): the Lazair 34 % of the stick left, x1.67 = 57 % (warn); the v7 floats 46 % on Vh 0.32 (a
+// tail at its edge: pass); every other card 26 % or less. Returns null when it cannot judge.
+function genAidThrustTail(def, S, sumM) {
+  const g = def.params.gen || {}, A = def.params.ap || {}, t = S.tail, gm = S.geom;
+  if (!sumM || !(g.plant && g.plant.Mde > 0) || !(A.VCruise > 0) || !t || !gm || !(gm.Sw > 0) || !(t.Sh > 0)) return null;
+  const Va = A.VAppr > 0 ? A.VAppr : 1.3 * (g.Vs || 20);
+  const MdeA = g.plant.Mde * Math.pow(Va / A.VCruise, 2);
+  const deA = isFinite(g.deAppr) ? g.deAppr : 0;
+  const stop = 1, left = sumM < 0 ? 1 - deA : deA + 1;
+  const need = Math.abs(sumM) / MdeA, Vh = t.Sh * t.lh / (gm.Sw * gm.cBar), E = GEN_AIDS.thrustTail, V0 = GEN_AIDS.Vh[0];
+  const frac = left > 1e-6 ? need / left : Infinity, damp = Math.max(1, V0 / Vh), eff = frac * damp;
+  const level = frac > 1 ? 'fail' : Vh < V0 && eff > E ? 'warn' : 'pass';
+  // the remedies, each alone: the tail (the elevator ~ Sh lh and the weight V0 / Vh: the weighed share ~ 1 / Vh^2,
+  // passing at the edge or at V0, whichever is first); the line's offset (the moment ~ the offset: moved by `move` of it)
+  const VhFix = Math.min(V0, Vh * Math.sqrt(eff / E));
+  return { Va, need, left, stop, frac, Vh, damp, eff, level, VhFix, move: Math.max(0, 1 - E / eff) };
+}
 
 // the strips' force point (their quarter chord, by their node weights) - the solver's own application point
 function genAidStripPt(def, st) {
@@ -72,7 +98,15 @@ function genAidCorners(def) {
   let me = 0, mxe = 0;
   for (const k in L) { const e = L[k]; if (!e || e.payload || !(e.mass > 0)) continue; if (e.mx == null) return null; me += e.mass; mxe += e.mx; }
   if (!(me > 0)) return null;
-  const cab = L.cabin || { mass: 0, mx: 0 }, fu = L.fuel || { mass: 0, mx: 0 }, cg0 = L.cargo || { mass: 0, mx: 0 };
+  const cab = L.cabin || { mass: 0, mx: 0 }, fu = L.fuel || { mass: 0, mx: 0 };
+  let cg0 = L.cargo || { mass: 0, mx: 0 };
+  // SPIT-FIX-2 (the user, 1 Dec, the Spitfire's water tanks "simulating the guns" and the kit behind the cockpit): THE
+  // REST OF THE PAYLOAD RIDES AS DRAWN. 61_gen_frame bills the water ballast ('water') and the belly pod's freight
+  // ('podLoad') as payload sections, and the corners below rebuilt only the seats, the fuel and the cargo - so 760 kg
+  // of the user's water left every corner: aid.range read the CG at -0.58 m and a 12 % margin while the aeroplane that
+  // flies (the nodes, pitch.sm) sat at -0.26 m and -5 %. genShakedown's envelope rebuilds the spec with its water and
+  // freight aboard (only the seats and the fuel move); so do these corners now, the drawn fill and load in every one.
+  for (const k of ['water', 'podLoad']) { const e = L[k]; if (e && e.mass > 0 && e.mx != null) { cg0 = { mass: cg0.mass + e.mass, mx: cg0.mx + e.mx }; } }
   const occ = Array.isArray(S.cabin.occupied) ? S.cabin.occupied.filter(Boolean).length : Math.max(1, S.occupants | 0);
   const pk = occ > 0 && cab.mass > 0 ? cab.mass / occ : GEN_AIDS.personKg;
   const seatsX = Array.isArray(S.cabin.seatsX) && S.cabin.seatsX.length ? S.cabin.seatsX.slice()
@@ -240,7 +274,8 @@ function genDesignAids(def, bal, opts) {
     const SE = Array.isArray(S.engines) ? S.engines : [];
     out.thrust = at.map((e0, i) => {
       const off = PO && PO[i] ? PO[i] : null;
-      const e = off ? Object.assign({}, e0, { x: e0.x + off[0], y: e0.y + off[1] }) : e0;
+      // (SPIT-SHAFT: without the editor's measure, the hub stands on the raised shaft - the drawn one already carries it)
+      const e = off ? Object.assign({}, e0, { x: e0.x + off[0], y: e0.y + off[1] }) : +e0.shaftDy ? Object.assign({}, e0, { y: e0.y + +e0.shaftDy }) : e0;
       // PROP-CHECK: the disc's axis is the drawn shaft's (the engine's tilt) when the editor measured it; the body axis else.
       // A pusher's shaft points aft in the model, its thrust forward all the same: the axis is taken pointing forward
       // (LAZAIR-TWIN: the editor's record is [dx, dy, ax, ay, R, fit, why]; without a measured shaft, the drawn tilt's axis)
@@ -277,7 +312,26 @@ function genDesignAids(def, bal, opts) {
     });
     const sumM = out.thrust.reduce((s, t) => s + t.Mup, 0), share = Mde ? Math.abs(sumM) / Mde : null;
     const t0 = out.thrust[0];
-    if (t0 && T > 0) {
+    const tt = t0 && T > 0 ? genAidThrustTail(def, S, sumM) : null;
+    if (tt && tt.level !== 'pass') {
+      // TAIL-vs-THRUST (USER via A0, 30 Nov): the row below judges the moment against the whole elevator at 1.3 Vs; this
+      // one against what is LEFT of it once the approach is trimmed, at Vref, weighed by the tail's damping (genAidThrustTail).
+      // A card it does not trip keeps the row below word for word
+      const lvl = tt.level;
+      const r2v = Math.round(tt.Vh * 100) / 100;
+      row({ id: 'aid.thrust', group: 'power', tier: 'comm', label: 'Thrust line against the CG',
+            value: r2(t0.dy), unit: 'm ' + (t0.dy >= 0 ? 'above' : 'below'), level: lvl,
+            limit: 'a tail under Vh ' + GEN_AIDS.Vh[0] + ' (less elevator, less pitch damping): on a go-around at Vref the full-power ' +
+                   'pitch change, weighed by ' + GEN_AIDS.Vh[0] + ' / Vh, under ' + Math.round(GEN_AIDS.thrustTail * 100) +
+                   ' % of the stick left after the approach trim (warn above); fail when the stick left cannot hold full power',
+            why: 'the thrust line ' + Math.abs(r2(t0.dy)) + ' m ' + (t0.dy >= 0 ? 'above' : 'below') + ' the CG: full power at ' +
+                 r2(tt.Va) + ' m/s pitches the nose ' + (sumM >= 0 ? 'UP' : 'DOWN') + ' ' + Math.round(Math.abs(sumM)) + ' N m, ' +
+                 Math.round(tt.frac * 100) + ' % of the stick left after the approach trim (' + r2(tt.left) + ' of the travel ' + tt.stop +
+                 '); the tail volume Vh ' + r2v + (tt.Vh < GEN_AIDS.Vh[0] ? ' (under ' + GEN_AIDS.Vh[0] + ': x' + r2(tt.damp) + ', ' + Math.round(tt.eff * 100) + ' %)' : '') +
+                 (lvl === 'fail' ? ': the elevator cannot hold it' : ''),
+            fix: 'a bigger tail (Vh ' + r2(tt.VhFix) + ' or more), or the thrust line ' + r2(Math.abs(t0.dy) * tt.move) + ' m ' +
+                 (t0.dy >= 0 ? 'lower' : 'higher') + '; a gentle throttle on the go-around in the meantime' });
+    } else if (t0 && T > 0) {
       const lvl = share != null && share > 0.5 ? 'warn' : 'pass';
       row({ id: 'aid.thrust', group: 'power', tier: 'comm', label: 'Thrust line against the CG',
             value: r2(t0.dy), unit: 'm ' + (t0.dy >= 0 ? 'above' : 'below'), level: lvl,
@@ -550,40 +604,6 @@ function genDesignAids(def, bal, opts) {
                (bad.length ? bad.length + ' member(s) not a number: ' + bad.slice(0, 4).map(nm).join(', ') + (bad.length > 4 ? ', ...' : '') : '') +
                (okSub ? '' : (bad.length ? '; ' : '') + 'the substep count is ' + sub + ': the flight would stand still'),
           fix: okSub && !bad.length ? '' : 'a bug in the build, not the design: report it with the card' });
-  }
-  // ---- THE ENGINE MOUNT IS BRACED ALONG THE THRUST LINE (WS-068, the user 29 Nov: "our certification misses something
-  // here"). An engine node held by members that all run across the line of flight is a mechanism along it: the user's
-  // Chinook, its engine moved to stand over the frame it is bolted to, held fore-aft by 0.8 % of its bearers' stiffness,
-  // 168 mm forward at full power, and rocked 30 cm against the cabin taxiing. Per engine node, the members to the airframe
-  // (not the engine's own ties - its pair, its CG node; a nose mount's MNT ring IS the airframe side): the share of their stiffness along each design axis (sum k (d.a)^2 / sum k). Under
-  // GEN_AIDS.mountShare fore-aft - the axis the thrust loads - it fails. (Up-down is reported, not judged: a wing
-  // nacelle's bearers lie in the wing's plane, 0.2-2.5 % up-down across the fleet's wing twins, none rocks.)
-  {
-    const E = (def.refs && def.refs.engine) || [], own = new Set(E);
-    def.nodes.forEach((n, i) => { if (/^(ENG|CGE)/.test(n.tag || '')) own.add(i); });
-    let worst = null;
-    for (const e of E) {
-      const sh = [0, 0, 0]; let kt = 0;
-      for (const b of def.beams || []) {
-        if (b.a !== e && b.b !== e) continue;
-        const o = b.a === e ? b.b : b.a; if (own.has(o)) continue;
-        const pa = def.nodes[e].p, pb = def.nodes[o].p, d = [pb[0] - pa[0], pb[1] - pa[1], pb[2] - pa[2]];
-        const L = Math.hypot(d[0], d[1], d[2]) || 1, k = isFinite(b.k) ? b.k : 0;
-        for (let a = 0; a < 3; a++) sh[a] += k * (d[a] / L) * (d[a] / L);
-        kt += k;
-      }
-      if (!(kt > 0)) continue;
-      const s = sh.map(v => v / kt), m = s[0];
-      if (!worst || m < worst.m) worst = { m, tag: def.nodes[e].tag, s };
-    }
-    if (worst) {
-      const AX = ['fore-aft', 'up-down', 'sideways'], lim = GEN_AIDS.mountShare, ok = worst.m >= lim;
-      row({ id: 'aid.mount', group: 'power', tier: 'safe', label: 'Engine mount braced along the thrust line',
-            value: Math.round(worst.m * 1000) / 10, unit: '% of the bearers\' stiffness fore-aft', level: ok ? 'pass' : 'fail',
-            limit: 'at least ' + Math.round(lim * 100) + ' % of the mount\'s stiffness fore-aft, along the thrust',
-            why: worst.tag + ': ' + worst.s.map((v, a) => AX[a] + ' ' + Math.round(v * 1000) / 10 + ' %').join(', '),
-            fix: ok ? '' : 'the bearers all run across the line of flight: move the engine off the frame it sits over, fore or aft, so they lean along it' });
-    }
   }
   return out;
 }

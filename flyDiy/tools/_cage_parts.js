@@ -319,8 +319,8 @@ const CAGE_PARTS = [
       // (the nose frame has no waist: its width is the deck's half-width)
       ['nose frame', ['frNoseTopY', 'frNoseTopW', 'frNoseBotY', 'noseLen', 'noseDeck']],
       ['nose frame, detail', ['frNoseBotW', 'frNoseBotZ'], EXPERT],
-      ['shape', ['noseW', 'noseH', 'noseDroop', 'noseCrown', 'noseKeelSq',
-                 'wsBaseLift', 'crSillNose']],
+      ['shape', ['noseW', 'noseH', 'noseDroop', 'noseCrown', 'noseTopRound', 'noseBotRound', 'noseKeelSq',
+                 'crSillNose', 'wsBaseLift']],   // (QOL 1, 2 Dec: the roundness, then the corners, then the windscreen's base)
       ['tip', ['noseTip', 'noseTipV', 'crNoseCap', 'crFrontCap']],
       // WHAT THE FRONT IS (2026-09-11, the user: the aero-nose choice
       // "should be associated to the nose section"). `noseFinish` was reached
@@ -515,7 +515,7 @@ const CAGE_PARTS = [
     place: { count: 'paxCount', type: 'doorPax', len: 'paxLen',
              at: 'aft of the cabin' },
     groups: [
-      ['bays', ['paxCount', 'paxLen', 'paxLen2', 'paxLen3', 'paxLen4', 'paxLen5', 'paxLen6', 'paxSeatBays', 'paxAbreast']],       // T2.3 (132)
+      ['bays', ['paxCount', 'paxLen', 'paxLen2', 'paxLen3', 'paxLen4', 'paxLen5', 'paxLen6', 'paxSeatBays', 'paxBay1Empty', 'paxAbreast']],       // T2.3 (132)
       // G3573 (DC3-2): the rows of seats in each bay, their pitch, the aisle and the seat's width
       ['seat layout', ['paxRows', 'paxPitch', 'paxAisle', 'paxSeatW']],
       // G180: who sits in each bay is the BAY's own row — click a bay, seat
@@ -549,7 +549,7 @@ const CAGE_PARTS = [
              at: 'aft of the last bay; on a rod, the boom’s first stretch' },
     groups: [
       // (taperW = the boom FRAME's widths since T2.1)
-      ['tightening', ['taperOn', 'boomMatch', 'taperLen', 'taperPanels', 'hullTailCut', 'tailDrawn']],   // (PETREL-LS: the float's tail cut, on a hull; REAL-CANON: the drawn tail, its row beside boomMatch)
+      ['tightening', ['taperOn', 'boomMatch', 'taperLen', 'taperPanels', 'taperRootTopY', 'taperRootBotY', 'hullTailCut', 'tailDrawn']],   // (PETREL-LS: the float's tail cut, on a hull; REAL-CANON: the drawn tail, its row beside boomMatch)
     ] },
 
   // G267 (the user: "the tail cone options appear under boom, while it has
@@ -604,6 +604,7 @@ const CAGE_PARTS = [
       // G1321 (the user: "map these sections to their respective parts in
       // the editor's tree"): the frame this part shapes, moved from Fuselage
       ['tail frame', ['tailRoofY', 'tailHalfW', 'tailKeelY']],
+      ['cone end', ['tailEndOn', 'tailEndRoofY', 'tailEndKeelY', 'tailEndHalfW']],   // DC3-USER (1 Dec): the cone's end loop on its own
       ['tail frame, detail', ['frTailWaistY', 'frTailTopW', 'frTailBotW',
                               'frTailTopZ', 'frTailWaistZ', 'frTailBotZ'], EXPERT],
       // the pod's aero tail where the pod ends at the bulkhead (a rod boom,
@@ -690,6 +691,7 @@ const CAGE_PARTS = [
       ['planform', ['wgSpan', 'wgChord', 'wgChordTip', 'wgTip',
                     'wgCrankAt', 'wgCrankChord', 'wgCrankX', 'wgTipX', 'wgPlan', 'wgPlanAxis', 'wgTipBow', 'wgTipDroop', 'wgTipFull',
                     'wgTipSkid', 'wgTipSkidH', 'wgBrake', 'wgBrakeAt', 'wgBrakeLen', 'wgBrakeH']],
+      ['end plate', ['wgPlateProf', 'wgPlateK', 'wgPlateH', 'wgPlateTop', 'wgPlateBot', 'wgPlateFore', 'wgPlateAft']],   // QOL 6 / WS-082
       // wgPos -> `design`
       ['rigging', ['wgDihedral', 'wgDihedralOut', 'wgIncidence',
                    'wgWashout']],
@@ -698,6 +700,9 @@ const CAGE_PARTS = [
       ['placement', ['wgDx', 'wgDy', 'wgParaH']],
       // G2820: the STOL wing's leading-edge and spanwise devices
       ['STOL devices', ['wgSlat', 'wgSlatSpan', 'wgVG', 'wgFence', 'wgCuff', 'wgCuffSpan']],
+      // (A0 1 Dec, the user: "we need a wing sub section saying root fillet" - it sat in the lift struts' options, so a
+      //  cantilever wing - the Cherokee, the Spitfire - never showed it where one looks for it)
+      ['root fillet', ['wgFillet']],
     ] },
 
   { key: 'struts', name: 'Lift struts', parent: 'wings', layer: 'wing',
@@ -712,7 +717,7 @@ const CAGE_PARTS = [
              at: 'the foot, on the fuselage side' },
     groups: [
       ['foot', ['wgStruts', 'wgStrutZ', 'wgStrutX', 'pilSnap', 'wgStrutPil']],
-      ['options', ['wgStrutSec', 'wgJury', 'wgStrutAxle']],   // STRUT-OPTIONS (+ STRUT-AXLE 24 Nov: the foot on the main axle)
+      ['options', ['wgStrutSec', 'wgJury', 'wgStrutAxle']],   // STRUT-OPTIONS (+ STRUT-AXLE 24 Nov: the foot on the main axle; the fillet moved to the wing, 1 Dec)
     ] },
 
   // THE WING RADIATORS (27 Oct): a ducted radiator under each wing, or one and an oil cooler - their own layer
@@ -941,7 +946,7 @@ const CAGE_PARTS = [
       // (G2760: what the trunk leaves here is the thrust line and the mount's
       // own dials — no second 'fitted' heading under the trunk's)
       ['thrust line & mounting', ['engOn', 'spinOn', 'engMount', 'engAim', 'engNacAt', 'engNacAt2', 'engNacOver', 'engNacLift', 'engRotate', 'engPylonH', 'engFinAt', 'engFinFwd', 'engPylonAt', 'engPylonAft', 'engPylonFwd', 'engPylonForm', 'engPylonFair',
-                  'engBlockZ', 'engBlockY', 'engTilt', 'engPower', 'engPreset', 'engY']],   // G477: the thrust line's tilt
+                  'engBlockZ', 'engBlockY', 'engTilt', 'engShaftDy', 'engPower', 'engPreset', 'engY']],   // G477: the thrust line's tilt; SPIT-SHAFT: the prop shaft's offset
       // THE STAND FIRST (2026-09-03, the user: "the stand is very important for
       // engine placement"): the mount's stand-off is the engine's fore / aft seat
       // and rides in the trunk; the rest of the mount follows it here, before any
@@ -1012,22 +1017,23 @@ const CAGE_PARTS = [
     // inlets. The cowl PRESETS (one per engine type) head the column as
     // tiles (_cage_design.js `cowlPreset`).
     groups: [
+      // QOL 1 / WS-024 / WS-023 (2 Dec, the user via A0: GEOMETRY FIRST - placement, then the global size, then the frames,
+      // then the detail and the accessories; the fuselage's own words where they mean the same: its 'frames'): the cowl's
+      // groups in that order, the 'section at ...' groups named as the fuselage names its sections. The rows are as before
       // `cowlLoops/Ease/Bulge` -> `nose`: they loft the CAGE's nose cap, not this layer
       ['fitted', ['cowlOn', 'fitNose', 'cowlGap']],
-      ['section at the firewall', ['cw_waist', 'cw_deckH', 'cw_keelH',
+      ['length & size', ['cw_cowlLen', 'cw_aftW', 'cw_aftH', 'cw_taperW',
+                  'cw_taperH', 'cw_lidRise']],
+      ['firewall frame', ['cw_waist', 'cw_deckH', 'cw_keelH',
                                    'cw_sqAftTop', 'cw_sqAftBot',
                                    'cw_wAftTop', 'cw_wAftBot', 'cw_waistF']],   // CABIN-CRAFT: the width by level; PROPER-COWLS: the front's waist
-      ['side gills', ['cw_gillOn', 'cw_gillN', 'cw_gillZ', 'cw_gillY', 'cw_gillL', 'cw_gillUp', 'cw_gillH', 'cw_gillSlant', 'cw_gillLip', 'cw_gillT']],   // PROPER-COWLS
-      ['grille & radiator cap', ['cw_grilleOn', 'cw_grilleN', 'cw_grilleBar', 'cw_grilleSet', 'cw_grilleHBar', 'cw_grilleRows', 'cw_grilleNum', 'cw_grilleNumH', 'cw_capOn', 'cw_capR', 'cw_capBack',
-                                 'cw_lampOn', 'cw_lampR', 'cw_lampGap', 'cw_lampY', 'cw_lampBack', 'cw_lampIn', 'cw_blinkOn', 'cw_blinkY']],   // CAR-1
-      ['air and exhaust exit', ['cw_exitGap', 'cw_exitHold', 'cw_exitLen', 'cw_exCut', 'cw_exRampH', 'cw_exCutSpan', 'cw_exCutLen', 'cw_exCutAz']],   // PROPER-COWLS
+      ['barrel end frame', ['cw_sqFrontTop', 'cw_sqFrontBot']],
       ['nose bowl', ['cw_lidLen', 'cw_lidShoulder', 'cw_lidRound',
                      'cw_faceRise', 'cw_faceRing', 'cw_deckSweep', 'cw_keelSweep', 'cw_keelShoulder', 'cw_keelRound', 'cw_keelLevel', 'cw_deckLevel', 'cw_deckFall', 'cw_deckShoulder', 'cw_deckRound',   // (KEEL/DECK-LEVEL, DECK-FALL: the 172's lines, 16 Nov)
                      'cw_waistSweep', 'cw_lidMode', 'cw_lidR', 'cw_lidGap', 'cw_lidRW', 'cw_lidRTop', 'cw_lidRBot']],
-      ['barrel', ['cw_cowlLen', 'cw_aftW', 'cw_aftH', 'cw_taperW',
-                  'cw_taperH', 'cw_lidRise']],
-      ['section at the barrel end', ['cw_sqFrontTop', 'cw_sqFrontBot']],
-      ['section at the nose ring', ['cw_lidSqTop', 'cw_lidSqBot']],
+      ['nose ring frame', ['cw_lidSqTop', 'cw_lidSqBot']],
+      // the bench's nacelle termination, back (2026-09-04)
+      ['nacelle', ['cw_aftMode', 'cw_podFit', 'cw_tailLen', 'cw_tailDrop', 'cw_tailHold']],
       ['cheeks & cut-out', ['cw_lobeN', 'cw_lobeAmp', 'cw_lobeT',
                             'cw_lobeAz', 'cw_lobeSig', 'cw_lobeTSig', 'cw_lobeT2', 'cw_lobeCount', 'cw_lobeStream', 'cw_lobeNose', 'cw_lobeTail',
                             'cw_cylOn', 'cw_cylAz', 'cw_cylOff', 'cw_cylR', 'cw_cylZ0', 'cw_cylZ1', 'cw_cylNose', 'cw_cylTail', 'cw_cylRin', 'cw_cylOffIn', 'cw_cylBlend', 'cw_cylOgive', 'cw_cylProfile', 'cw_cylFront', 'cw_cylInlet', 'cw_cylVert', 'cw_cylSq', 'cw_cylLipT', 'cw_cylDuctLen', 'cw_cylDuctEnd', 'cw_cylDuctBack',
@@ -1042,17 +1048,20 @@ const CAGE_PARTS = [
                       'cw_scoopH', 'cw_scoopSq', 'cw_scoopDrop',
                       'cw_scoopRake', 'cw_scoopAp', 'cw_scoopLipH',
                       'cw_scoopLipDepth', 'cw_scoopDuct']],
+      ['air and exhaust exit', ['cw_exitGap', 'cw_exitHold', 'cw_exitLen', 'cw_exCut', 'cw_exRampH', 'cw_exCutSpan', 'cw_exCutLen', 'cw_exCutAz']],   // PROPER-COWLS
+      ['side gills', ['cw_gillOn', 'cw_gillN', 'cw_gillZ', 'cw_gillY', 'cw_gillL', 'cw_gillUp', 'cw_gillH', 'cw_gillSlant', 'cw_gillLip', 'cw_gillT']],   // PROPER-COWLS
+      ['grille & radiator cap', ['cw_grilleOn', 'cw_grilleN', 'cw_grilleBar', 'cw_grilleSet', 'cw_grilleHBar', 'cw_grilleRows', 'cw_grilleNum', 'cw_grilleNumH', 'cw_capOn', 'cw_capR', 'cw_capBack',
+                                 'cw_lampOn', 'cw_lampR', 'cw_lampGap', 'cw_lampY', 'cw_lampBack', 'cw_lampIn', 'cw_blinkOn', 'cw_blinkY']],   // CAR-1
+      // G3914: the pusher nacelle's air inlet (in the tail cone's tip)
+      ['nacelle inlet', ['cw_inletOn', 'cw_inletW', 'cw_inletH', 'cw_inletLip', 'cw_inletBand', 'cw_inletDuct', 'cw_inletY']],
       ['panel joint', ['cw_seamOn', 'cw_seamType', 'cw_seamPos',
                        'cw_seamWidth', 'cw_seamDepth']],
       ['split line', ['cw_partOn', 'cw_partY', 'cw_partW', 'cw_partArc']],
       ['fasteners', ['cw_fastOn', 'cw_fastPitch', 'cw_fastD']],
       ['oil door', ['cw_oilOn', 'cw_oilZ', 'cw_oilW', 'cw_oilL', 'cw_oilSq']],
-      // the bench's nacelle termination, back (2026-09-04)
-      ['nacelle', ['cw_aftMode', 'cw_podFit', 'cw_tailLen', 'cw_tailDrop', 'cw_tailHold']],
-      // G3914: the pusher nacelle's air inlet (in the tail cone's tip)
-      ['nacelle inlet', ['cw_inletOn', 'cw_inletW', 'cw_inletH', 'cw_inletLip', 'cw_inletBand', 'cw_inletDuct', 'cw_inletY']],
       ['firewall lip', ['cw_fwLipOn', 'cw_fwLipR', 'cw_fwLipRise',
                         'cw_fwLipIn'], EXPERT],
+
     ] },
 
   // the propeller's GEOMETRY is the engine layer's (_cage_eng.js names the
@@ -1271,7 +1280,7 @@ const CAGE_PARTS = [
     when: P => +P.crewOn,
     sections: ['cabFloor'],                 // G2795: the floor's boards (its rows are here)
     groups: [
-      ['pitch & roll', ['ctlRuns', 'ctlStick', 'stickX', 'stickY', 'stickZ', 'yokeGap', 'stickLen', 'stickCrank', 'steerD', 'steerRake', 'steerReach']],
+      ['pitch & roll', ['ctlRuns', 'ctlStick', 'stickX', 'stickY', 'stickZ', 'yokeGap', 'yokeH', 'stickLen', 'stickCrank', 'steerD', 'steerRake', 'steerReach']],
       ['throttle', ['ctlThr', 'thrX', 'thrY', 'thrZ', 'thrLen']],
       ['rudder', ['ctlPed', 'pedalZ', 'pedalH', 'pedalSpread', 'pedalAngle']],
       ['console', ['consoleOn']],

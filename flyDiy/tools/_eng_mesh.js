@@ -250,6 +250,12 @@ const EM = (() => {
     const stepsOf = l => Math.max(1, Math.min(64, Math.round(l / EDGE)));
     const S = { cyl: P.sideCyl, shaft: P.sideShaft, acc: P.sideAcc,
                 pipe: P.sidePipe, detail: P.sideDetail };
+    // SPIT-SHAFT (the user, 1 Dec, the Merlin: "the [propeller] is not straight from the engine shaft here, probably a
+    // gearbox"): THE PROP SHAFT'S OFFSET over the crank axis (m, + up; the cage's engShaftDy, absent = 0 = the bytes before).
+    // The reduction case, the shaft and its flange stand on the raised shaft (SO); the crank's nose keeps the case's base
+    // ring and a web joins the two. The layer draws the cone and the blades on the same line.
+    const SDY = isFinite(+(spec && spec.shaftDy)) ? Math.max(-0.4, Math.min(0.4, +spec.shaftDy || 0)) : 0;
+    const SO = [0, SDY, 0];
     // corner-arc sampling for the rounded-rect parts (rocker covers, head
     // fin plates): rides the cyl side group when set, else the quality
     // dial — their corners are too small for the edge target to resolve,
@@ -2160,7 +2166,7 @@ const EM = (() => {
       // the compact reduction bell (G24.13) — the radial's nose cone and
       // the two-strokes' end-boxes keep their approved look
       part('gearbox');
-      lathe([0, 0, 0], Z, { u: X, w: Y }, [
+      lathe(SO, Z, { u: X, w: Y }, [
         { t: zNose - 0.035 * cR, r: 0.74 * cR },
         { t: zNose * 0.66, r: 0.68 * cR },
         { t: zNose * 0.40, r: 0.50 * cR },
@@ -2168,17 +2174,17 @@ const EM = (() => {
         { t: -0.12 * R.P.flangeLen - 0.05 * cR, r: 0.38 * cR },
       ], ENGM_MAT.case, true, true, S.shaft);
       part('gearRib', 'fins', 2);
-      lathe([0, 0, 0], Z, { u: X, w: Y }, [
+      lathe(SO, Z, { u: X, w: Y }, [
         { t: zNose * 0.80, r: 0.74 * cR }, { t: zNose * 0.74, r: 0.74 * cR },
       ], ENGM_MAT.case, true, true, S.shaft);
-      lathe([0, 0, 0], Z, { u: X, w: Y }, [
+      lathe(SO, Z, { u: X, w: Y }, [
         { t: zNose * 0.55, r: 0.62 * cR }, { t: zNose * 0.49, r: 0.62 * cR },
       ], ENGM_MAT.case, true, true, S.shaft);
       if (P.screws)
         for (let k = 0; k < 6; k++) {
           part('gearBolt', 'solid', 2);
           const a = (k + 0.5) / 6 * 2 * Math.PI;
-          bolt([0.56 * cR * Math.cos(a), 0.56 * cR * Math.sin(a),
+          bolt([0.56 * cR * Math.cos(a), SDY + 0.56 * cR * Math.sin(a),
                 zNose * 0.53], Z, 0.022 * cR, ENGM_MAT.flange);
         }
     } else if (P.geared) {
@@ -2194,7 +2200,7 @@ const EM = (() => {
       const t2 = zNose + 0.16 * (gz1 - zNose);   // cone start (after the step)
       const t3 = gz1 - 0.10 * cR;                // cone end at the boss
       part('gearbox');
-      lathe([0, 0, 0], Z, { u: X, w: Y }, [
+      lathe(SO, Z, { u: X, w: Y }, [
         { t: zNose - 0.035 * cR, r: 0.80 * cR },
         { t: zNose + 0.10 * (gz1 - zNose), r: 0.80 * cR },
         { t: t2, r: 0.68 * cR },
@@ -2205,7 +2211,7 @@ const EM = (() => {
       for (const f of [0.38, 0.68]) {
         const tR = t2 + f * (t3 - t2);
         const rr = (0.68 + f * (0.30 - 0.68)) * cR + 0.05 * cR;
-        lathe([0, 0, 0], Z, { u: X, w: Y }, [
+        lathe(SO, Z, { u: X, w: Y }, [
           { t: tR - 0.035 * cR, r: rr }, { t: tR + 0.035 * cR, r: rr },
         ], ENGM_MAT.case, true, true, S.shaft);
       }
@@ -2213,10 +2219,22 @@ const EM = (() => {
         for (let k = 0; k < 8; k++) {
           part('gearBolt', 'solid', 2);
           const a = (k + 0.5) / 8 * 2 * Math.PI;
-          bolt([0.73 * cR * Math.cos(a), 0.73 * cR * Math.sin(a),
+          bolt([0.73 * cR * Math.cos(a), SDY + 0.73 * cR * Math.sin(a),
                 zNose + 0.13 * (gz1 - zNose)], Z, 0.022 * cR,
                ENGM_MAT.flange);
         }
+    }
+    if (Math.abs(SDY) > 1e-4) {
+      // SPIT-SHAFT: the reduction case's lower half on the crank's nose, and the web up (or down) to the raised shaft
+      const zW = P.geared ? -0.12 * R.P.flangeLen - 0.05 * cR : 0.5 * zNose;
+      part('gearbox');
+      lathe([0, 0, 0], Z, { u: X, w: Y }, [
+        { t: zNose - 0.035 * cR, r: 0.80 * cR }, { t: zNose + 0.35 * (zW - zNose), r: 0.80 * cR },
+        { t: zNose + 0.60 * (zW - zNose), r: 0.50 * cR },
+      ], ENGM_MAT.case, true, true, S.shaft);
+      prism([0, 0.5 * SDY, 0], Z, X, Y,
+            roundRect(1.10 * cR, Math.abs(SDY) + 0.60 * cR, 0.25 * cR),
+            zNose - 0.035 * cR, zNose + 0.55 * (zW - zNose), ENGM_MAT.case, true, true, 0.02 * cR);
     }
     part('flange');
     // NOSE BOSS -> EXPOSED SHAFT -> PROP-MOUNTING DISC (G25.3, user
@@ -2234,7 +2252,7 @@ const EM = (() => {
     const zTimF = zNose + 0.055 * cR;
     const bossEnd = Math.max(0.62 * zNose, zTimF + 0.02 * cR);
     const discBk = Math.max(0.52 * zNose, -0.08 * b, bossEnd + 0.01 * cR);
-    lathe([0, 0, 0], Z, { u: X, w: Y }, [
+    lathe(SO, Z, { u: X, w: Y }, [
       { t: zNose - 0.045 * cR, r: 0.26 * b }, { t: bossEnd, r: 0.26 * b },
       { t: bossEnd, r: 0.16 * b },
       { t: discBk, r: 0.16 * b },
@@ -2248,7 +2266,7 @@ const EM = (() => {
       for (let k = 0; k < nb; k++) {
         part('flangeBolt', 'solid', 2);
         const a = k / nb * 2 * Math.PI;
-        bolt([rc * Math.cos(a), rc * Math.sin(a), 0], Z, rb, ENGM_MAT.flange);
+        bolt([rc * Math.cos(a), SDY + rc * Math.sin(a), 0], Z, rb, ENGM_MAT.flange);
       }
     }
     // ---- timing cover: the raised disc a real case wears on its nose ------

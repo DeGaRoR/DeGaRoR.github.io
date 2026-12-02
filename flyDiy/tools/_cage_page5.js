@@ -62,7 +62,7 @@ const winRowMore = (n) => {
   const rad = (k, lab) => [pre + k, 'radius · ' + lab, -0.01, 0.45, 0.005,
     Object.assign({ when: P => on(P) && +P[pre + 'Shape'] !== 1, dim: 'len', link: { sentinel: -1, from: pre + 'R', test: v => v == null || v < 0 } }, ab(k))];
   return ['row ' + n, [
-    [pre + 'N', 'windows', 0, 4, 1, Object.assign({
+    [pre + 'N', 'windows', 0, 24, 1, Object.assign({   // (DC3-USER: no fixed 4)
       note: P => { const R = (window.CAGE_UI && window.CAGE_UI.windowsRefused) || [];
                    const own = R.filter(w => w.row === n && /^quad:/.test(w.refused || ''));
                    if (own.length) return own.map(w => 'window ' + (w.i + 1) + ': ' + w.refused.slice(6)).join('; ');
@@ -393,6 +393,13 @@ window.CAGE_PAGE = {
          { when: P => !+P.boomStyle && !(+P.topRound >= 1), dim: 'len', follow: 'tail.topW' }],
         ['tailHalfW',    'waist half-width', 0.02, 0.40, 0.002,
          { when: P => !+P.boomStyle, dim: 'len' }],
+        // DC3-USER (the user, 1 Dec: the tail cone "was only a pillar originally, just aft the boom. Therefore it did not
+        // have the ability to independently control its fore and aft edge loops"): THE CONE'S END on its own - its top,
+        // bottom and half-width (the cap's loop); off (absent) = the end follows the front, as every build before
+        ['tailEndOn',    'cone end on its own', 0, 1, 1, ['follows the front', 'its own'], { when: P => !+P.boomStyle, absent: 0 }],
+        ['tailEndRoofY', 'end top height',   -0.60, 1.20, 0.005, { when: P => !+P.boomStyle && +P.tailEndOn, dim: 'len' }],
+        ['tailEndKeelY', 'end bottom height', -1.00, 0.60, 0.005, { when: P => !+P.boomStyle && +P.tailEndOn, dim: 'len' }],
+        ['tailEndHalfW', 'end half-width',   0.01, 0.40, 0.002, { when: P => !+P.boomStyle && +P.tailEndOn, dim: 'len' }],
         ['frTailBotW',   'bottom half-width', 0.00, 1.20, 0.005,
          { when: P => !+P.boomStyle, dim: 'len', follow: 'tail.botW' }],
         ['frTailTopZ',   'top fore/aft',    -0.60, 0.60, 0.005,
@@ -575,9 +582,15 @@ window.CAGE_PAGE = {
       ['noseCrown', 'deck crown',      0.00, 1.00, 0.005],
       // (12 Nov, FIT-PROCEDURE: "the bottom roundness of the nose") the nose ring's bottom corners, chamfered (0) to square
       // (1) - a square cowl seals onto a square face; the top corners are the deck crease's ('deck crease', crSillNose)
+      // QOL 1 (the user, 2 Dec): the nose ring's own roundness, the fuselage's 'rings' scale and names (0 the box, 1
+      // round); the squareness and the crease below still shape its corners (absent 0: every nose as before)
+      ['noseTopRound', 'top roundness',    0.00, 1.00, 0.01, { absent: 0 }],
+      ['noseBotRound', 'bottom roundness', 0.00, 1.00, 0.01, { absent: 0 }],
       ['noseKeelSq', 'bottom squareness',  0.00, 1.00, 0.01, { absent: 0 }],
-      ['wsBaseLift','windscreen base lift', 0.00, 0.80, 0.005],
+      // (QOL 1, the user 2 Dec: the nose's section shape grouped - its bottom and its deck corners side by side, the
+      // windscreen's base after them)
       ['crSillNose','deck crease',     -1, 3, 0.05],
+      ['wsBaseLift','windscreen base lift', 0.00, 0.80, 0.005],
       // THE TIP (user 2026-08-19: "the aero nose remains quite pointy").
       // The rows that decide it, inline (G28: less nesting): how far the
       // last ring collapses, how the taper curves into it, and whether
@@ -971,6 +984,9 @@ window.CAGE_PAGE = {
         // G446.2: the wheel's stand-off from the dash face (the hub's face to the plate)
         ['yokeGap',   'yoke off the dash', 0.02, 0.80, 0.005,
          { when: P => +P.crewOn && +P.ctlStick === 1 }],
+        // WS-148: the whole yoke up or down the panel (collar, column, wheel); ABSENT = 0, the yoke where it always was
+        ['yokeH',     'yoke height',   -0.40, 0.40, 0.005,
+         { when: P => +P.crewOn && +P.ctlStick === 1, absent: 0, dim: 'len' }],
         // a double bend: the grip this much nearer the seat than the base
         ['stickCrank', 'stick crank',   0, 0.20, 0.005,
          { when: P => +P.crewOn && +P.ctlStick === 0 }],
@@ -1119,7 +1135,7 @@ window.CAGE_PAGE = {
     // =====================================================================
     ['4b · drawn windows', [
       ['row 1', [
-        ['paxWinN',     'windows',         0, 4, 1,
+        ['paxWinN',     'windows',         0, 24, 1,   // (DC3-USER 1 Dec: no fixed 4 - the DC-3 has 7; an overlap is refused, never cut)
          { note: P => { const R = (window.CAGE_UI && window.CAGE_UI.windowsRefused) || [];
                         const own = R.filter(w => w.row === 1 && /^quad:/.test(w.refused || ''));
                         if (own.length) return own.map(w => 'window ' + (w.i + 1) + ': ' + w.refused.slice(6)).join('; ');
@@ -1271,7 +1287,11 @@ window.CAGE_PAGE = {
       ['paxOpen4',  'bay 4 open at the top', 0, 1, 1, ['closed', 'open'], { when: P => +P.paxCount >= 4 }],
       // (G3573: a COUNT, 0-48 - rows x the row's seats - filled from the bay's first row (by its aft ring) forward, each row from the aisle out; the old
       // dropdown's 0-3 are the same numbers)
-      ['paxSeatBays', 'bays with seats (from the front)', 0, 4, 1, { when: P => +P.paxCount > 0 }],   // CAR-3: absent = all
+      // (DC3-USER 1 Dec: to 12, the bays' own cap - the user's DC-3 seats 7 of 8; 4 stopped it)
+      ['paxSeatBays', 'bays with seats (from the front)', 0, 12, 1, { when: P => +P.paxCount > 0 }],   // CAR-3: absent = all
+      // DC3-USER (the user, 1 Dec: "Ideally I would need an empty bay as the first one"): the first passenger bay seatless
+      // (a galley, the door's bay) - the seated bays start behind it; absent = 0, every bay as before
+      ['paxBay1Empty', 'first bay empty (galley / door)', 0, 1, 1, ['seats', 'empty'], { when: P => +P.paxCount > 1, absent: 0 }],
       ['paxOcc1',   'bay 1 seated',    0, 48, 1,
        { when: P => +P.crewOn && +P.paxCount >= 1 }],
       ['paxOcc2',   'bay 2 seated',    0, 48, 1,
@@ -1382,6 +1402,17 @@ window.CAGE_PAGE = {
        { when: P => +P.taperOn, dim: 'len' }],
       ['taperPanels','taper panels',   0, 1, 1,
        { when: P => +P.taperOn && +P.boomStyle === 1 }],
+      // WS-103 (the user 29 Nov, the Chinook: "the top height of this section comes under the engine, allowing for
+      // cleaner placement"): the rod truss's CABIN-SIDE heights - FOLLOW (absent: the bulkhead's ceiling / floor
+      // corners, _cage_gen.js cageInterior's truss); a set height slides the truss's root down (up) the bulkhead wall
+      ['taperRootTopY', 'truss top height (cabin side)', -1.40, 1.40, 0.005,
+       { when: P => +P.taperOn && +P.boomStyle === 1 && !+P.hullOn, dim: 'len',
+         follow: () => window.CAGE_UI && window.CAGE_UI.taperRoot ? window.CAGE_UI.taperRoot.topY : null,
+         followTitle: "follows the bulkhead's ceiling corners; untick to bring the truss's top down the wall" }],
+      ['taperRootBotY', 'truss bottom height (cabin side)', -1.40, 1.40, 0.005,
+       { when: P => +P.taperOn && +P.boomStyle === 1 && !+P.hullOn, dim: 'len',
+         follow: () => window.CAGE_UI && window.CAGE_UI.taperRoot ? window.CAGE_UI.taperRoot.botY : null,
+         followTitle: "follows the bulkhead's floor corners; untick to bring the truss's bottom up the wall" }],
       // THE AERO AFT (2026-09-04, TWIN-BOOM spec §1.2, cut 1): the pod's tail
       // when nothing sits on the bulkhead — off by a pusher (its cowl does
       // the job). Length, droop, and the tip from a rounded dome to a teardrop.

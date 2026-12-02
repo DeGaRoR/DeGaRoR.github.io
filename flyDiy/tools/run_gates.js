@@ -123,6 +123,7 @@ const GATES = [
   { id: 'ATMO', file: '_atmo_check.js', tier: 'core' },
   { id: 'FMIST', file: '_fmist_check.js', tier: 'core' },   // FOREST-MIST (2026-11-10): off is identical, the map, the weather's law, the row
   { id: 'CLOUD', file: '_cloud_check.js', tier: 'core' },
+  { id: 'CLOUDGHOST', file: '_cloudghost_check.js', tier: 'core' },   // WS-149 (1 Dec): the clouds' depth read where the ray was last frame; the box's fast-turn record <= 1 px
   { id: 'FARSLOTS', file: '_farslots_check.js', tier: 'core' },   // PERF-LEAD 29 Nov: the far terrain's slot rows draw exactly their cut (the transparent mountains of L40N)
   { id: 'RAIN', file: '_rain_check.js', tier: 'core' },   // RAIN step 1 (LOOK-1, 16 Nov): the rain field - the weather map's A channel, rainAt, a dry day dry
   { id: 'GE', file: 'test_ground_effect.js', tier: 'core' },
@@ -320,6 +321,11 @@ const GATES = [
   // MOBILE-LOOP 3 (WS-086 + WS-096): the phone's one-page trip (?phtrip=1) - the garage page on the test field, two Tests
   // and two ways back in the page, nothing reloaded; the default (reload) trip unchanged
   { id: 'PHONETRIP', file: '_phonetrip_check.js', tier: 'core', wall: 900 },
+  // MOBILE-LOOP 6 (the user via A0, 30 Nov): the garage at full resolution on the desktop too - every preset's scale the flight's only
+  { id: 'GARAGERES', file: '_garageres_check.js', tier: 'full', wall: 600 },
+  // WS-097 (MOBILE-LOOP 4, 29 Nov, the user: landscape is the phone's way): the manifest asks for landscape; the portrait hint lets
+  // taps through but its x, goes on a turn, an x keeps it away; the lock only installed / fullscreen, a refusal silent
+  { id: 'PHONELAND', file: '_phoneland_check.js', tier: 'core', wall: 30 },
   // G3790-G3794 (PHONE-TESTFLIGHT): THE TEST FIELD - makeWorld's opts.flat (the ground 0, HOME alone, no water, town or
   // tree; small), the page's switches (the loader's pill, the boot, the worker, the phone's flight variant), and the Cub,
   // the Jodel and the Cessna each flying the pilot's circuit on it and arriving (the Cub's also on the analytic world: the
@@ -583,6 +589,7 @@ const GATES = [
   // G584: the programs - the real three on a fake GL: the depth warm-up is the shadow pass's own set, two
   // boots key and link the same sources, a bake links each program once, the off-scene passes are listed
   { id: 'PROGRAMS', file: '_program_check.js', tier: 'core' },
+  { id: 'CUTFOLD', file: '_cutfold_check.js', tier: 'core' },   // the crash's cut folded into the base program (its copy links nothing), ON by default (perf-lead-20); ?cutfold=0 = the old copy, byte for byte
   // G585: the cover ring's rocks and debris as batches - the same instances, reach and thresholds, a draw per batch
   { id: 'COVER', file: '_cover_check.js', tier: 'core' },   // G585 the batches; G2561 the count truncation (the picture to the pixel); G2563 the grass field (tufts, lengths, colour, tiers)
   { id: 'WORLDRAIL', file: '_world_rail_check.js', tier: 'core' },   // WORLD-RAIL-VEG: the world editor's vegetation rows move their settings, the look keeps them
@@ -608,6 +615,7 @@ const GATES = [
   // And NEAR FIRST (?nearfirst=1): the held strips stand coarse at the load, land one a task, each byte-equal to the inline
   // build, the end state one refined mesh a strip, unmerged. Two page processes one after the other
   { id: 'STRIPWORKER', file: '_stripworker_check.js', tier: 'core', wall: 480 },
+  { id: 'STRIPINC', file: '_stripinc_check.js', tier: 'core', wall: 300 },   // WS-132: after a scenery edit, the strips stood again one by one = a full repaint, strip by strip; unmerged at load
   // PERF-WORLDBUILD (22 Nov 2026): the premises' patch sampled from the house worker's answers (?patchw=1) is the page's own,
   // byte for byte, every chunk read from the worker; the other families untouched. Two page processes one after the other
   { id: 'PATCHWORKER', file: '_patchworker_check.js', tier: 'core', wall: 300 },
@@ -662,6 +670,7 @@ const GATES = [
   { id: 'TERRAINMATCH', file: '_terrainmatch_check.js', tier: 'core', wall: 240 },   // TERRAIN-MATCH G2115-G2119: the drawn ground the solver's at every stand / strip / lane / over-run (the 1 m tier under the aeroplane), the wheels on it, no budget's triangles grown
   { id: 'SHADOWSKY', file: '_shadowsky_check.js', tier: 'core' },   // A2-SHADOW-SKY G650-G655: the PCF bias under the reversed buffer + a still kernel, the craft's shadow at any height, the mirror's clip, cloud sync, the cover pass, the pause
   { id: 'LOOKS', file: '_looks_check.js', tier: 'core' },   // B4a-LOOKS G750-G754: the patch's border (tuck + ring sink), the drawn lakes (filled / coastal), the sea's cut + grid + mouths, the texture libraries after a failed map, the cover ring's water
+  { id: 'PAPIOFF', file: '_papioff_check.js', tier: 'core' },   // WS-144 (the user 1 Dec: "the papi/vasi lights do not disappear when unselected"): none at an end = nothing drawn, no unit in any pool, day and night, the next frame; back when switched on; every overlay builder hands pattern_vis the aerodrome
   { id: 'RWYLIGHTS', file: '_rwylights_check.js', tier: 'core' },   // POLISH-1 G1066: no elevated runway light on another strip or a pavement (Jolene, the procedural world); G1415: the WWII-style fitting (elevated + flush in one geometry), the glow layer's law, one fixture + one glow draw a strip
   { id: 'LAKEBED', file: '_lakebed_check.js', tier: 'core' },   // LAKE-HOLES G1335-G1339: no lake edge has a gap - the ground is not cut under a lake (no lake discard, one far material), the bed carved under every drawn lake's water, continuous across every line, the physics' water over it
   // the external asset store (2026-09-01): referenced == present both ways,
@@ -693,6 +702,7 @@ const GATES = [
   // AEROSKIN (G67): the declared finish + role tables against the cage's own
   // section list, and the r186 spellings the shader stands on (W0.5a)
   { id: 'SKINMAT', file: 'test_skinmat.js', tier: 'core' },
+  { id: 'TAILSKIN', file: '_tailskin_check.js', tier: 'core', wall: 90 },
   // LIVERYREACH (G1320): the base-colour pick reaches every section of the
   // stock Cub, Jodel and Cessna that wore the old base, the rudder included
   { id: 'LIVERYREACH', file: '_livery_reach_check.js', tier: 'core' },
@@ -700,6 +710,7 @@ const GATES = [
   // back) — B's finish, every section's material and the marking block equal
   // a clean load of B; the pool key covers every dial
   { id: 'LIVERY', file: '_livery_check.js', tier: 'core' },
+  { id: 'LIVERYFRAME', file: '_livery_frame_check.js', tier: 'core' },   // WS-105: the garage's and the flown livery frame are one (the Chinook, the Carbon Cub, the Petrel)
   // LIVERY-MANAGER (the user 13 Nov): a plane's saved liveries - the cert key blind to them and seeing the paint job, a swap
   // never moving the airframe or its masses, the library's operations, the envelope latent. ~10 s
   { id: 'LIVERYSET', file: '_liveryset_check.js', argv: ['--selftest'], tier: 'core', wall: 30 },
@@ -727,6 +738,8 @@ const GATES = [
   // tundra is a torus, every tail cone has its zone (the mirrored pod's too), the Mosquito's whole-cabin shoulder,
   // and the comment strip the source-scan gates share is a lexer. Seconds.
   { id: 'EDBUGS', file: '_edbugs_check.js', tier: 'core' },
+  { id: 'GARAGEBUGS', file: '_garagebugs_check.js', argv: ['--only=node'], tier: 'core', wall: 60 },   // WS-148 (1 Dec): the yoke's height row moves the collar and the wheel together; unset = today; a centre stick's `stick up` moves its floor fitting
+  { id: 'GARAGEBUGS-PAGE', file: '_garagebugs_check.js', argv: ['--only=page'], tier: 'core', wall: 720 },   // (TANK-LOOP 2 Dec: + its own garage, ~4 min)   // WS-147 (1 Dec): in the real garage (plane_shot's page, SwiftShader) no view toggle moves on select / edit / livery tab / rebuild, all on and all off (~2-4 min)
   { id: 'REFLOCK', file: '_reflock_check.js', argv: ['--selftest'], tier: 'core', wall: 3 },   // REF-LOCK (the user 21 Nov): a locked row shows no slider
   // THE FITTINGS (G81-G85): GEN_ACCESS resolved against the built skin, and
   // the geometry that lands there. Every fitting on its own skin, one per
@@ -820,6 +833,7 @@ const GATES = [
   { id: 'CAGEFIT', file: '_cage_fit.js', tier: 'core' },      // the cage vs its 3 reference OBJs
   { id: 'FRAMES', file: '_frames_check.js', tier: 'core' },   // T2.1: the frames — corpus identity, locality, follow, migration, profile
   { id: 'KNIFE', file: '_knife_check.js', tier: 'core' },     // T2.2: the drawn windows — corpus identity, watertight, shapes, rows, refusal, glazing
+  { id: 'INTERIORCUT', file: '_interiorcut_check.js', tier: 'core', wall: 30 },   // WS-084/125 (EDITOR-WINS 8, 30 Nov): the cabin's lining meets every drawn window on its true outline (rays through the skin round the panes find the lining behind; list:50, list:61, list:8) and no headliner slab hangs under the glass (~18 s; --selftest)
   { id: 'DRAFTING', file: 'drafting/dt_check.js', tier: 'core', wall: 6 },   // FIT-PROCEDURE: the drafting table's own checks and the PC-6 fitted to its reference (4 s)
   { id: 'QSPARITY', file: '_qsparity_check.js', tier: 'core', weight: 3, wall: 40 },   // QUICKSHOT-ONE 15 Nov: the table and quickshot measure the same PC-6 (frame, every key measurement, the score), --sheet writes the projection; the garage's level 2 and the load door's moves said (~15 s, three quickshot children)
   { id: 'QSCUT', file: '_qscut_check.js', tier: 'core', weight: 1, wall: 20 },   // 16 Nov, the user: "cut views with the pilot and the controls shown": quickshot --cut side on the Cub draws the pilot, seats, controls, panel and the sheet's dash whole, the rest clipped with a section line (~13 s, one quickshot child)
@@ -1004,6 +1018,10 @@ const GATES = [
   // live classes inside the wing clamps, archetypes resolvable. ~8 s (every
   // card's tail is drawn headless).
   { id: 'DESIGN', file: '_design_check.js', tier: 'core' },
+  // SPIT-FIX (the user 1 Dec, the Spitfire): the wing's FIREWALL-REACH (-2.5 m), the prop shaft's offset over the crank
+  // (engShaftDy -> engines[0].shaftDy: the flange pair, the thrust and the hub on it, the engine's mass on the crank) and
+  // the mains' axle offset's CG (WHEELS)
+  { id: 'SPITFIX', file: '_spitfix_check.js', tier: 'core', wall: 60 },
   // THE NEW-AEROPLANE GENERATOR (NEW-PLANE, 3 Nov): the small recurring gate the user asked for ("a test once,
   // then small recurring tests") - the rule units, the chooser's flow over a DOM stub (nothing built before
   // Generate, always reaches the editor), three fixed joined builds (one per gear kind) + the saved failure
@@ -1087,7 +1105,14 @@ const GATES = [
   // the baked raster agrees with the live composition (WORLD-V2 6.3), and no
   // catalogue key is a literal in the editor (the contract held).
   { id: 'PREMISES', file: '_premises_check.js', tier: 'core' },
-  { id: 'PARKING', file: '_parking_check.js', tier: 'core' },   // PARKING-AREA (13 Nov): an area the parked fleet fills (25_airfield fleetSpots)
+  { id: 'PARKING', file: '_parking_check.js', tier: 'core' },
+  // WS-146 (the user 1 Dec): A SITE'S FENCES OFF - its runs and its items' lot fences, through the page's own placement code
+  // (the cook's harness): as built, none, one lot alone, back; the save; the editor's rows
+  { id: 'FENCES', file: '_fences_check.js', tier: 'core', wall: 120 },
+  // WS-142 (the user 30 Nov): PLACEABLE ROCKS - the tree pack's rocks as AFB-0220's ground pieces from the editor's rock tool:
+  // sink and lean through compose, the save round-trip, the seeded scatter, one instance list a kind a cell, the hit chain
+  // (its lean's lift) and the stock aeroplane stopped by a placed boulder
+  { id: 'ROCKS', file: '_rocks_check.js', tier: 'core', wall: 120 },   // PARKING-AREA (13 Nov): an area the parked fleet fills (25_airfield fleetSpots)
   // G2890 (SCENERY-ED-1): the scenery editor's HAND, headless - premises_ui.js under a DOM stub on the real core: a polygon's
   // corner added on its edge / picked / removed / subdivided / undone, the round pad, the smooth road's handles, the plot pick (~1 s)
   { id: 'SCENERYED', file: '_scenery_ed_check.js', tier: 'core' },
@@ -1264,6 +1289,10 @@ const GATES = [
   // order-free), the fleet lift refuses nothing, moving is flying, every
   // refusal leaves the document as it came; 16 doctored rules. ~2 s
   { id: 'GAMEPREM', file: '_gameprem_check.js', tier: 'core' },
+  // WS-156 (the user 1 Dec: the DC-3 loaded in the club "updates the OUTSIDE mesh rather than transferring me"): a build the
+  // room's door cannot take goes to a hangar of yours that takes it (the sandbox's HOME.2), the player with it - no building
+  // re-shelled; a sandbox HOME left re-shelled as the works comes back the club; the page's sandboxWideRoom scanned. ~1 s
+  { id: 'WS156', file: '_ws156_check.js', tier: 'core' },
   // HANGAR-STORAGE (G2690, futureDesigns/game/HANGAR-STORAGE-2026-10-10.md): every building's slots from its shell (club
   // 2 / works 4 / field 0 inside; the apron to the cooked spots, max 6), the ONE move (floor / inside / outside / long,
   // free; a full target refused with its reason), the PLAYER_V 3 migration both ways (nothing lost), long-term never

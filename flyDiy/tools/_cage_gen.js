@@ -515,7 +515,16 @@ function cageResolve(S) {
   function pilPaxADh() { return TAP ? dimF(cabD, 'pax') : BMATCH ? dimF(aftDB, 'pax') : dimF(aftDA, 'boom'); }
   const tailDF = dimF(tailD, 'tail');
   if (!MIR && !ROD) {
-  add(fullRing('tailCap', zCap, tailDF), { mat: CAGE_MAT.plain });
+  // DC3-USER (1 Dec): the cone's END loop (the cap) on its own section when tailEndOn - the front's ceil / floor carried
+  // in proportion between its keel and roof; off, the front's (tailDF) as before
+  const tailEndDF = (() => {
+    const E = S.tail.end;
+    if (!E) return tailDF;
+    const k0 = S.tail.keelY, h0 = (S.tail.roofY - S.tail.keelY) || 1, h1 = E.roofY - E.keelY;
+    const at = y => E.keelY + (y - k0) / h0 * h1;
+    return dimF({ Ww: E.halfW, Wr: E.halfW, roofY: E.roofY, ceilY: at(S.tail.ceilY), floorY: at(S.tail.floorY), keelY: E.keelY }, 'tail');
+  })();
+  add(fullRing('tailCap', zCap, tailEndDF), { mat: CAGE_MAT.plain });
   // the tail pillar band is tailMid -> tailPost: with the unified pillar
   // width set, tailMid sits pillarW forward of the post (template midT
   // placement otherwise — fit identity path)
@@ -1039,8 +1048,40 @@ function cageResolve(S) {
              yC: n.keel.yC != null ? n.keel.yC : n.keel.y,
              zC: n.keel.zC != null ? n.keel.zC : n.keel.z },
   });
-  const noseTwin = { name: 'noseTwin', kind: 'nose', lv: noseLv(S.nose.twin) };
-  const noseRing = { name: 'noseRing', kind: 'nose', lv: noseLv(S.nose.ring) };
+  // QOL 1 (the user, 2 Dec: "the nose section should also use roundness TOP and BOTTOM ... so they can be matched more
+  // easily to the fuselage section"): THE NOSE RING'S OWN ROUNDNESS, the fuselage's scale (0 the box as built, 1 round).
+  // The bottom is roundTop's own bottom arcs (the floor onto angCeil, the keel corner onto angRoof, its centre column
+  // onto the crown at 90 deg, comp faded by sin) from the deck line down to the keel, the bottom's width the wider of
+  // the floor and keel points; the top has no roof level on the nose ring, so its roundness lifts the deck's centre
+  // column toward a half circle on the deck's half-width. ABSENT / 0: not even read - every nose as before, to the bit
+  const noseRound = lv => {
+    const rT = Math.max(0, Math.min(1, +(S.nose.topRound || 0))), rB = Math.max(0, Math.min(1, +(S.nose.botRound || 0)));
+    if (!(rT > 0 || rB > 0)) return lv;
+    const yW = lv.waist.y, comp = TOP.comp || 1;
+    const arc = (ww, half, deg) => { const th = deg * Math.PI / 180, k = 1 + (comp - 1) * Math.sin(th);
+      return { x: ww * Math.cos(th) * k, y: yW + half * Math.sin(th) * k }; };
+    const mixP = (l, p, r, useYC) => {
+      l.x += (p.x - l.x) * r;
+      if (useYC) { if (l.yC == null) { l.yC = l.y; l.zC = l.z; } l.yC += (p.y - l.yC) * r; }
+      else l.y += (p.y - l.y) * r;
+    };
+    if (rB > 0) {
+      const wk = Math.max(lv.keel.x, lv.floor.x), botH = lv.keel.y - yW;
+      if (botH < -1e-6) {
+        mixP(lv.keel, arc(wk, botH, 90), rB, true);
+        mixP(lv.keel, arc(wk, botH, TOP.angRoof || 76), rB);
+        mixP(lv.floor, arc(wk, botH, TOP.angCeil || 52), rB);
+      }
+    }
+    if (rT > 0) {
+      const yTop = yW + lv.waist.x * comp;
+      const yC0 = lv.waist.yC != null ? lv.waist.yC : yW;
+      lv.waist.yC = yC0 + (Math.max(yC0, yTop) - yC0) * rT;
+    }
+    return lv;
+  };
+  const noseTwin = { name: 'noseTwin', kind: 'nose', lv: noseRound(noseLv(S.nose.twin)) };
+  const noseRing = { name: 'noseRing', kind: 'nose', lv: noseRound(noseLv(S.nose.ring)) };
 
   // ---- BUBBLE CREST (config.crest) ---------------------------------------
   // A smooth longitudinal crest over the pilot+pax cabin: roof/ceil of
@@ -4655,6 +4696,20 @@ function cageInterior(m, S) {
                             cz += V[vi][2] / f.v.length; }
     return [cy, cz];
   };
+  // WS-084 (EDITOR-WINS 8): ONE RULE for what a lining may copy - any polygon (the knife leaves triangles and n-gons
+  // round every drawn window, and a lining that skips them stops in steps short of the opening) - and its normal:
+  // a quad's from its diagonals, exactly as every lining pass computed it (bit-identical), an n-gon's by Newell
+  const lineable = f => !!(f && f.v && f.v.length >= 3);
+  const polyN = p => {
+    if (p.length === 4) {
+      const u = [p[2][0]-p[0][0], p[2][1]-p[0][1], p[2][2]-p[0][2]], w = [p[3][0]-p[1][0], p[3][1]-p[1][1], p[3][2]-p[1][2]];
+      return [u[1]*w[2]-u[2]*w[1], u[2]*w[0]-u[0]*w[2], u[0]*w[1]-u[1]*w[0]];
+    }
+    const n = [0, 0, 0];
+    for (let k = 0; k < p.length; k++) { const q = p[k], r = p[(k + 1) % p.length];
+      n[0] += (q[1] - r[1]) * (q[2] + r[2]); n[1] += (q[2] - r[2]) * (q[0] + r[0]); n[2] += (q[0] - r[0]) * (q[1] + r[1]); }
+    return n;
+  };
   // panels are SINGLE sheets with their own vertices: materials render
   // double-sided, and a doubled sheet would put 4 faces on every interior
   // edge. Interior components may therefore carry open boundary edges —
@@ -5564,7 +5619,12 @@ function cageInterior(m, S) {
     // the posts; the structure (posts, beams, webs) stays as built.
     const selPan = [], selPil = [], selPanM = [];
     F.forEach((f, i) => {
-      if (f.v.length !== 4 || f.cutPart || f.paneEdge || (f.m === 'joint' || f.m === 'doorSeal') || f.capFace
+      // WS-084 (EDITOR-WINS 8, the user 30 Nov, the Cessna's back windows: "the coarse cut of the interior by the drawn
+      // windows remains ... Let's fix that once for good"): every SHEET lining takes the knife's triangles and n-gons
+      // (LINER-NGON gave them to the composite shell only, 17 Nov - the Virus got clean, the metal, wood and cloth
+      // linings still stopped at the last whole quad round a drawn window: a stepped hole with the skin's bare back in
+      // it). linerBack copies any polygon; the wooden posts (liner, a solid) stay on quads, as the composite's doublers
+      if (!lineable(f) || f.cutPart || f.paneEdge || (f.m === 'joint' || f.m === 'doorSeal') || f.capFace
           || f.m === 'boomTube')            // the rod lines nothing
         return;
       const [cy, cz] = cenOf(f);
@@ -5573,7 +5633,7 @@ function cageInterior(m, S) {
       if (PM.has(f.m)) {
         // wood gets thick posts; metal pillar frames are slim punched
         // webs built in the bands loop — the toele runs behind them
-        if (c === 'wood') { selPil.push(i); selPan.push(i); }
+        if (c === 'wood') { if (f.v.length === 4) selPil.push(i); selPan.push(i); }
         else selPanM.push(i);
         return;
       }
@@ -5596,7 +5656,7 @@ function cageInterior(m, S) {
     // keeps its seal and its view). Rides the exploded part.
     const selDoor = [], selDoorM = [];
     F.forEach((f, i) => {
-      if (!f.doorKey || f.v.length !== 4 || GLM.has(f.m)) return;
+      if (!f.doorKey || !lineable(f) || GLM.has(f.m)) return;   // (WS-084: a pane drawn on a door: its knife polygons too)
       const [cy, cz] = cenOf(f);
       const c = consAt(cy, cz);
       if (c === 'wood') selDoor.push(i);
@@ -7295,7 +7355,7 @@ function cageInterior(m, S) {
       const covered = new Set([...selPan, ...selPil, ...selDoor]);
       const selC = [];
       F.forEach((f, i) => {
-        if (f.v.length !== 4 || (f.m === 'joint' || f.m === 'doorSeal') || f.paneEdge || f.capFace) return;
+        if (!lineable(f) || (f.m === 'joint' || f.m === 'doorSeal') || f.paneEdge || f.capFace) return;   // (WS-084)
         if (GLM.has(f.m) || f.m === 'boomTube') return;
         const [cy, cz] = cenOf(f);
         const c = consAt(cy, cz);
@@ -7456,6 +7516,43 @@ function cageInterior(m, S) {
             w: fb(md && jn(md.wM), cl && -cl.waist.x, cl && cl.waist.y),
             b: fb(md && jn(md.M), cl && -cl.floor.x, cl && cl.floor.y) };
       const NS = { 1: sideN(1), '-1': sideN(-1) };
+      // WS-103 (EDITOR-WINS 6, the user 29 Nov: "the ability to edit the top/bottom heights of the taper section on the
+      // cabin side ... when it's a rod boom and the taper becomes this supporting structure. We can see on the Chinook,
+      // that the top height of this section comes under the engine"): the truss's CABIN-SIDE top and bottom heights
+      // (S.taper.rootTop / rootBot, cage units; absent = the bulkhead's own ceiling / floor corners, every build as it
+      // was). A set height slides that side's node ALONG THE BULKHEAD WALL (its x read off the aft ring's section at
+      // that height, the node's own inset kept), between the waist node and the corner; a cross tube joins the two
+      // nodes on the bulkhead so tube meets tube. The top tubes and the TAPER-SHELL cover are built on the same nodes
+      // and follow. The derived heights are published (m.taperRoot) for the rows' follow tick.
+      {
+        const yAvg = q => { const a = NS[1][q], b = NS['-1'][q]; return a && b ? (a[1] + b[1]) / 2 : a ? a[1] : b ? b[1] : null; };
+        m.taperRoot = { topY: yAvg('t'), botY: yAvg('b') };
+        const rT = S.taper.rootTop, rB = S.taper.rootBot;
+        if ((rT != null || rB != null) && cl) {
+          const prof = ['roof', 'ceil', 'band', 'waist', 'floor', 'keel'].map(k => cl[k]).filter(Boolean)
+            .map(p => [Math.abs(p.x), p.y]).sort((a, b) => b[1] - a[1]);
+          const wallX = y => {
+            if (y >= prof[0][1]) return prof[0][0];
+            for (let i = 0; i + 1 < prof.length; i++) {
+              const a = prof[i], b = prof[i + 1];
+              if (y <= a[1] && y >= b[1]) return a[1] - b[1] > 1e-9 ? b[0] + (a[0] - b[0]) * (y - b[1]) / (a[1] - b[1]) : a[0];
+            }
+            return prof[prof.length - 1][0];
+          };
+          const slide = (n, y, sx) => [sx * Math.max(0.01, wallX(y) - (wallX(n[1]) - Math.abs(n[0]))), y, n[2]];
+          const moved = { t: false, b: false };
+          for (const sx of [1, -1]) {
+            const N = NS[sx], yw = N.w ? N.w[1] : cl.waist.y;
+            const yT = rT != null && N.t ? Math.max(yw + 0.03, Math.min(N.t[1], rT)) : null;
+            const yB = rB != null && N.b ? Math.min(yw - 0.03, Math.max(N.b[1], rB)) : null;
+            if (yT != null && N.t[1] - yT > 1e-3) { N.t = slide(N.t, yT, sx); moved.t = true; }
+            if (yB != null && yB - N.b[1] > 1e-3) { N.b = slide(N.b, yB, sx); moved.b = true; }
+          }
+          // (a height at or past its corner moves nothing and adds nothing)
+          if (moved.t && NS[1].t && NS['-1'].t) mem(NS[1].t, NS['-1'].t, 0.030);
+          if (moved.b && NS[1].b && NS['-1'].b) mem(NS[1].b, NS['-1'].b, 0.030);
+        }
+      }
       for (const sx of [1, -1]) {
         const N = NS[sx];
         if (N.t) mem(N.t, cp(0.785, sx), 0.042);
@@ -8276,16 +8373,17 @@ function cageInterior(m, S) {
     // deep, starting on the shell's inner face (the composite's skin liner, skinT), in the headliner's material - the
     // roof's hoops and the pillars' heads inside it, its edge a padded step down to the wall trim. Absent / 0 = the
     // recoloured skin liner, as before
+    let ceilY = null;                                   // WS-125: the ceiling's lowest height (an aeroplane's padded roof)
     if (I.hdl && I.hdlD > 0) {
-      const GLH = new Set(['windshield', 'pilotWindow', 'pasengerWindow', 'drawnPane', 'skyWindows', 'joint', 'doorSeal']);
+      const GLH =new Set(['windshield', 'pilotWindow', 'pasengerWindow', 'drawnPane', 'skyWindows', 'joint', 'doorSeal']);
       const t0 = I.pillars ? (I.skinT > 0 ? I.skinT : (I.shellT || 0.035) * 0.35) : 0;
       const sel = [], hoop = [];
       F.forEach((f, i) => {
-        if (f.v.length !== 4 || GLH.has(f.m) || f.paneEdge || f.capFace || f.doorKey) return;
+        if (!lineable(f) || GLH.has(f.m) || f.paneEdge || f.capFace || f.doorKey) return;   // (WS-084: any polygon)
         const p = f.v.map(k => V[k]);
-        const u = [p[2][0]-p[0][0], p[2][1]-p[0][1], p[2][2]-p[0][2]], w = [p[3][0]-p[1][0], p[3][1]-p[1][1], p[3][2]-p[1][2]];
-        const nx = u[1]*w[2]-u[2]*w[1], ny = u[2]*w[0]-u[0]*w[2], nz = u[0]*w[1]-u[1]*w[0];
-        const cz = (p[0][2] + p[1][2] + p[2][2] + p[3][2]) / 4, cy = (p[0][1] + p[1][1] + p[2][1] + p[3][1]) / 4;
+        const [nx, ny, nz] = polyN(p);
+        const cz = p.length === 4 ? (p[0][2] + p[1][2] + p[2][2] + p[3][2]) / 4 : p.reduce((a, q) => a + q[2], 0) / p.length;
+        const cy = p.length === 4 ? (p[0][1] + p[1][1] + p[2][1] + p[3][1]) / 4 : p.reduce((a, q) => a + q[1], 0) / p.length;
         // the skin's outward normal points UP on the roof: the cabin sees it from below
         if (cz < zA || cz >= zNose0 || cy < S.bandY) return;
         if (ny / (Math.hypot(nx, ny, nz) || 1) >= 0.8) sel.push(i);
@@ -8302,7 +8400,19 @@ function cageInterior(m, S) {
       // of its crown
       // (VAN-TOW-2, 23 Nov: these three fixes are the van's - a car's thin shell, t0 0 - and kept to cars: on master's C172 they
       //  moved GATE KNIFE's pinned sheet; an aeroplane's liner is as master draws it)
+      // WS-125 (EDITOR-WINS 8, the user 30 Nov, the Cessna: "there is a black bar at the bottom of the back windows"):
+      // the same ledge on an aeroplane - the cabin side's shoulder under every side and back window (list:50: |x| 0.7,
+      // y 0.43-0.54 under glass whose sill is at 0.44-0.49) passed as ceiling and its padded slab hung under the sill.
+      // An aeroplane's roof dips to its windscreen (list:50's padded roof runs down to y 0.81 at the windscreen's
+      // corners), so not the van's 30 cm: the ceiling is above HALF the cabin's side, between the sill line (bandY)
+      // and the crown. A ledge dropped here keeps its skin's lining, in the wall trim's colour (below)
       const CAR = !!I.car;
+      const ceilMin = CAR ? null : (S.bandY + crown) / 2;
+      ceilY = ceilMin;
+      if (!CAR) for (let j = sel.length - 1; j >= 0; j--) {
+        const cy = F[sel[j]].v.reduce((a, k) => a + V[k][1], 0) / F[sel[j]].v.length;
+        if (cy < ceilMin) sel.splice(j, 1);
+      }
       if (CAR) for (let j = sel.length - 1; j >= 0; j--) {
         const cy = F[sel[j]].v.reduce((a, k) => a + V[k][1], 0) / F[sel[j]].v.length;
         if (cy < crown - 0.3 / (S.FS || 1)) sel.splice(j, 1);
@@ -8312,7 +8422,7 @@ function cageInterior(m, S) {
         if (cy > crown - 0.12) { sel.push(i); continue; }
         // (13 Nov, the user: "there are protruding things at the back"): the rear corner's pillar faces (within 15 cm
         // of the cabin's aft end) fold round the door frame; inset 5 cm they came out through the skin - left bare
-        const czF = F[i].v.reduce((a, k) => a + V[k][2], 0) / 4;
+        const czF = F[i].v.reduce((a, k) => a + V[k][2], 0) / F[i].v.length;   // (WS-084: an n-gon hoop face too)
         if (CAR && czF < zA + 0.15 / (S.FS || 1)) continue;
         pil.push(i);
       }
@@ -8333,16 +8443,17 @@ function cageInterior(m, S) {
       }
     }
     for (const f of add) {
-      if (!f.lin || !LINM.has(f.m) || f.v.length !== 4) continue;
+      if (!f.lin || !LINM.has(f.m) || !lineable(f)) continue;        // (WS-084: the knife's polygons take their colour)
       const p = f.v.map(i => V[i]);
-      const u = [p[2][0]-p[0][0], p[2][1]-p[0][1], p[2][2]-p[0][2]];
-      const w = [p[3][0]-p[1][0], p[3][1]-p[1][1], p[3][2]-p[1][2]];
-      const nx = u[1]*w[2]-u[2]*w[1], ny = u[2]*w[0]-u[0]*w[2], nz = u[0]*w[1]-u[1]*w[0];
+      const [nx, ny, nz] = polyN(p);
       // (LINER-BACK: a back face keeps the skin's winding - its normal is the skin's outward one; the cabin sees -n)
       const ly = (f.back ? -ny : ny) / (Math.hypot(nx, ny, nz) || 1);
-      const cy = (p[0][1] + p[1][1] + p[2][1] + p[3][1]) / 4, cz = (p[0][2] + p[1][2] + p[2][2] + p[3][2]) / 4;
+      const cy = p.length === 4 ? (p[0][1] + p[1][1] + p[2][1] + p[3][1]) / 4 : p.reduce((a, q) => a + q[1], 0) / p.length;
+      const cz = p.length === 4 ? (p[0][2] + p[1][2] + p[2][2] + p[3][2]) / 4 : p.reduce((a, q) => a + q[2], 0) / p.length;
       if (cz < zA || cz >= zNose0) continue;
-      if (I.hdl && ly <= -0.8) f.m = 'headliner';
+      // (WS-125: a shoulder under the glass is wall, not ceiling - the slab's own rule above)
+      if (I.hdl && ly <= -0.8 && ceilY != null && cy < ceilY) { if (I.wall) f.m = 'cabWall'; }
+      else if (I.hdl && ly <= -0.8) f.m = 'headliner';
       else if (I.wall && cy >= S.bandY && ly < 0.5) f.m = 'cabWall';
     }
   }
@@ -9907,6 +10018,7 @@ const CAGE_HULL_ROWS = ['hullBeta', 'hullBetaBow', 'hullBetaA', 'hullStepZ', 'hu
 const CAGE_DEFAULT_ABSENT = { rodOn: 1, spinOn: 1,   // (CAR-1: the rod's tube and the spinner's cone, drawn - absent at 1, as every build before them)
   canClear: 0, certCat: 0, dashHood: 0, wgBrake: 0, wgBrakeAt: 0.30, wgBrakeLen: 0.16, wgBrakeH: 0.20, towHook: 0, instPod: 0, s1Ul: 0, finRudBelow: 0, ctlRuns: 0, rodMat: 0, rodWallMm: 1.2, pilSnap: 1, doorStop: 75, wgStrutPil: 0, wgTipBow: 0, wgTipDroop: 0, wgTipFull: 1,
   wgTipSkid: 0, wgTipSkidH: 0.10,   // (TIP-SKID: the wingtip skid, off; its depth)
+  wgFillet: 0,   // (WING-FILLET: the wing root's fillet radius, none - every build before it)
   vtWheels: 0, vtD: 0.20, vtWide: 0, vtFork: 0.03, vtCastor: 0, vtBar: 0, vtBarAt: 0.5,   // (LAZAIR: the V hung down's tip wheels, off; their size, tyre, fork, castoring)
   wgBrake: 0, wgBrakeAt: 0.30, wgBrakeLen: 0.16, wgBrakeH: 0.20,   // (AIRBRAKES: none; a Standard Class's box when on)
   s2Nose: 0,                         // (MONOWHEEL: the third unit's leaf spring at the tail, as ever)
@@ -10105,7 +10217,7 @@ function cageSpec(P) {
     for (const [row, pre] of CAGE_WIN_ROWS) {
       if (!(Math.round(+P[pre + 'N'] || 0) > 0)) continue;
       const Pw = cageWinRow(P, pre);
-      const n = Math.max(0, Math.min(4, Math.round(+Pw[pre + 'N'] || 0)));
+      const n = Math.max(0, Math.min(24, Math.round(+Pw[pre + 'N'] || 0)));   // (DC3-USER 1 Dec: the rows' 24, not 4)
       const r = Math.max(0, +Pw[pre + 'R'] || 0);
       const rr = [1, 2, 3, 4].map(k => {
         const v = Pw[pre + 'R' + k];
@@ -10309,7 +10421,10 @@ function cageSpec(P) {
   S.taper = P.taperOn
     ? { len: Math.max(0.08, P.taperLen || 0.6),
         w: 1,                                        // T2.1: the boom frame's width rows replace taperW
-        panels: P.taperPanels ? 1 : 0 }
+        panels: P.taperPanels ? 1 : 0,
+        // WS-103: the rod truss's cabin-side heights (absent: the bulkhead's corners, cageInterior's truss)
+        ...(P.taperRootTopY != null && isFinite(+P.taperRootTopY) ? { rootTop: +P.taperRootTopY } : {}),
+        ...(P.taperRootBotY != null && isFinite(+P.taperRootBotY) ? { rootBot: +P.taperRootBotY } : {}) }
     : 0;
   // boomStyle 2 (twin booms) is the ROD's table — the pod ends at the
   // bulkhead — with no tube of its own: the wing layer draws the two booms
@@ -10346,6 +10461,10 @@ function cageSpec(P) {
 
   S.tail.len = P.tailLen;
   S.tail.halfW = P.tailHalfW;
+  // DC3-USER (1 Dec): the cone's end loop on its own rows (tailEndOn); null = the end follows the front (every build before)
+  S.tail.end = +P.tailEndOn ? { halfW: +(P.tailEndHalfW != null ? P.tailEndHalfW : P.tailHalfW),
+                                roofY: +(P.tailEndRoofY != null ? P.tailEndRoofY : P.tailRoofY),
+                                keelY: +(P.tailEndKeelY != null ? P.tailEndKeelY : P.tailKeelY) } : null;
   S.tail.roofY = P.tailRoofY;
   S.tail.keelY = P.tailKeelY;
   S.tail.ceilY = ap(fr(T.tail.ceilY, T.tail.keelY, T.tail.roofY),
@@ -10454,6 +10573,9 @@ function cageSpec(P) {
   S.nose.twin = mkN(nt, nz - (P.pillarW > 0
     ? P.pillarW * P.pfW : P.pfW * (nr.deck.z - nt.deck.z)));
   S.nose.droop = P.noseDroop;
+  // QOL 1 (2 Dec): the nose ring's top / bottom roundness (noseRound in the ring builder); absent: not set
+  if (+P.noseTopRound > 0) S.nose.topRound = +P.noseTopRound;
+  if (+P.noseBotRound > 0) S.nose.botRound = +P.noseBotRound;
   // (the G18 RING EDITOR's offset block stood here — ringWinTop/Bot,
   // ringCabTop/Bot/W, ringWinW, ringScrBot/W, ringNoseTop/Bot — retired by
   // THE FRAME CHANTIER; the frame table is its successor, and

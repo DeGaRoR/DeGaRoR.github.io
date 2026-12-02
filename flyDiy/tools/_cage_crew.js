@@ -406,7 +406,12 @@ function buildStickCenter(g0, A, P, sx, seat) {
 const YOKE_FRONT = 0.052;
 function buildYoke(g0, A, P, sx) {
   const g = ctlShift(g0, P, 'stickX', 'stickY', 'stickZ');
-  const yY = A.waistY - 0.04;
+  // WS-148 (the user, 1 Dec: "yoke position cannot be adjusted in height, the stick height setting lets the base in
+  // its original position, move only the handle"): THE YOKE'S HEIGHT. `stick up` moves the wheel off the column's line
+  // and the collar stays (G446.2, below); `yokeH` (the row 'yoke height', ABSENT = 0, today's yoke) slides the WHOLE
+  // yoke up or down the panel - the collar on the plate at its new height (the plate's depth there, depthAt), the
+  // column, the wheel and the grips with it, and the footprint kept out of the panel's layout follows
+  const yY = A.waistY - 0.04 + (+P.yokeH || 0);
   // the column: a steel tube through a plated collar on the panel's face,
   // three screws round the collar (session 4e). G442.2 (the playtest: "the
   // yoke renders into the panel"): the collar sits at the PLATE'S OWN DEPTH
@@ -435,7 +440,8 @@ function buildYoke(g0, A, P, sx) {
       const col = K.Bag();
       K.revolve(col, [sx, yY, zCol], [0, 0, -1], [[0.034, 0], [0.034, 0.004], [0.022, 0.006], [0.022, 0.026], [0.018, 0.028], [0.0135, 0.028]], 32, false);
       for (let i = 0; i < 3; i++) { const a = i * 2 * Math.PI / 3 + 0.5; K.bolt(col, [sx + Math.cos(a) * 0.028, yY + Math.sin(a) * 0.028, zCol - 0.004], [0, 0, -1], 0.0025, 0.002); }
-      col.mesh(g0, M.plated);
+      const cm = col.mesh(g0, M.plated);
+      if (cm) cm.userData.yokeCollar = 1;   // (WS-148: GATE GARAGEBUGS finds the collar by it - a tag, no name: an edCtl_ name would make it a moving part)
     }
   }
   if (Array.isArray(A.keepOut)) A.keepOut.push({ x0: sx - 0.048, x1: sx + 0.048, y0: yY - 0.048, y1: yY + 0.048, what: 'yoke' });
@@ -3198,7 +3204,11 @@ function seatPlaces(A, P) {
     if (!r) continue;                          // a mirrored pod has no bays
     // CAR-3 (the user, 12 Nov: "the seats and then the well, the trunk"): only the first paxSeatBays bays from the front
     // carry seats - the rest is load space (a rear bay's reclined backs stood through the van's flat back wall); absent = all
-    if (P.paxSeatBays != null && n > Math.max(0, Math.round(+P.paxSeatBays))) continue;
+    // DC3-USER (1 Dec): the first bay empty (a galley, the door's bay) - never the pilot's own row; the seated bays
+    // then start behind it
+    const skip1 = +P.paxBay1Empty && !rear ? 1 : 0;
+    if (skip1 && n === 1) continue;
+    if (P.paxSeatBays != null && n > skip1 + Math.max(0, Math.round(+P.paxSeatBays))) continue;
     const zBack = r.lv.waist.z * A.k + 0.05 + (P.paxSeatZ || 0);
     const halfW = (r.lv.waist.x != null ? r.lv.waist.x * A.k : A.halfW);
     const want = Math.max(0, Math.round(+P['paxOcc' + n] || 0));

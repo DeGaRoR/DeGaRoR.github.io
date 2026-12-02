@@ -235,7 +235,7 @@ function genStrips(S, fr) {
   const NONE_CT = { aileron: { span: 0, chord: 0.22 }, flap: { type: 'none', span: 0.5, chord: 0.2 } };
   const flapRef = genFlapRef(S);
   // the thrustline, for the second plane's share of the wash (see below)
-  const yProp = S.engY != null ? S.engY : 0;
+  const yProp = (S.engY != null ? S.engY : 0) + (S.engAt && S.engAt[0] && +S.engAt[0].shaftDy || 0);   // SPIT-SHAFT: the shaft's line
   for (let k = 0; k < PLANES.length; k++) {
   const PL = PLANES[k], wk = S.wings[k] || S.wing;
   const semi = k === 0 ? S.geom.semi : (PL.semi != null ? PL.semi : 0.5 * wk.span);
@@ -978,7 +978,7 @@ function genFusCdA(S, fr, o) {
   let junct = 0;
   for (const w of (S.wings || [])) {
     const k = w.position === 'low' && !strut ? D.junct.lowBare : strut ? D.junct.strutHigh : 1;
-    junct += 2 * D.junct.wing * k;
+    junct += 2 * D.junct.wing * k * genFilletLeft(S, w);   // (WING-FILLET: 60_gen_spec GEN_FILLET; x 1 with none)
   }
   junct += 3 * D.junct.tail;
   const nEng = Math.max(1, (S.engines && S.engines.length) || 1);
@@ -2215,7 +2215,9 @@ function genParams(S, fr, strips) {
         cd: GEN_RULES.airbrake.cdPlate * S.wings[0].airbrake.h } } : {}),
     // (WILGA-GEAR: a trailing-link leg's struts are no members - each stands in here at its stiffest, bottomed on its
     // stops, so the step is one the integrator carries; its orifice is semi-implicit and asks no step - 62c gearOleoF)
-    // (PC6-OLEO: the telescopic tail strut likewise - its stop and its bearing as two members on the wheel and the foot)
+    // (PC6-OLEO: the telescopic tail strut likewise - its stop and its bearing as two members on the wheel and the foot;
+    // WS-076: the bearing flies as a hold now (30_solver teleHold) - its member KEPT in the rule, the PC-6's substeps as
+    // they were: dropping it is a perf question for its own A/B)
     ...genSubsteps(fr.nodes, (fr.parts && fr.parts.lever ? fr.beams.concat(fr.parts.lever.sides.map(q => ({ a: q.u, b: q.h, k: q.O.kS + q.O.kFull, c: 0, L: q.O.Lx }))) : fr.beams)
                     .concat(fr.parts && fr.parts.twOleo && fr.parts.twOleo.O ? [{ a: fr.parts.twOleo.tw, b: fr.parts.twOleo.ob, k: fr.parts.twOleo.O.kS + fr.parts.twOleo.O.kFull, c: 0, L: fr.parts.twOleo.hd },
                                                                               { a: fr.parts.twOleo.tw, b: fr.parts.twOleo.ob, k: fr.parts.twOleo.kLat, c: fr.parts.twOleo.cLat, L: fr.parts.twOleo.hd }] : []), fr.clusters),   // substeps (+ substepsTrue where the flight box is softened, G610; a float's rigid hull out of its network, G790)

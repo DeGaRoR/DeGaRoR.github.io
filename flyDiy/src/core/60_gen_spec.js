@@ -3684,7 +3684,27 @@ function genEngPropD0(S, e0, PP0) {
 //  monowheel - GATE STOL's join-to-master parity on the saved builds read them as a moved spec)
 // (PHYSICS-AUDIT step 2, 2026-11-21: the tailplane's bracing, stBrace 0 = by its skin, and the flying wires' section,
 //  bpWireSec 0 = round cable)
-const GEN_CAGE_ROW_NEUTRAL = { stBrace: 0, bpWireSec: 0, eng_bmepK: 1, eng_massK: 1, eng_gearRatio: 1, eng_rpmMax: 0, eng_cs: 0, s1Stiff: 1,
+// WING-FILLET (29 Nov 2026; the user: "land this as an option", for the DC-3 - FUSELAGE-DRAG builds 10-12b, 22-23 Nov):
+// THE WING ROOT'S FILLET, one row (the cage's wgFillet: its radius at the trailing edge, in root chords; 0 = none, ABSENT -
+// every build before it, to the bit). The wing layer DRAWS it (tools/_cage_wing.js wfDraw: a ball of that radius rolled
+// along the root between the body and the wing as they stand, the lines eased, a conic blend, a tapering tail) and the
+// core bills it by the same number:
+//   left / full   the drag: a full fillet (radius `full` root chords and more; Hoerner's optimum 0.06-0.08 c, the
+//                 DC-3's 0.08) leaves `left` of the root junction's interference drag (Hoerner, Fluid-Dynamic Drag ch. 8:
+//                 a fillet takes most of it away); a smaller one in proportion; a parasol's plane meets no body
+//   areaK         its skin, per side: areaK x R x c (R the trailing-edge radius, c the root chord) - the quarter-circle
+//                 section (pi/2 r) over the chord at the drawing's mean radius (0.25 at the leading edge to 1 at the
+//                 trailing edge: 0.73) and a short tail past it (INFERRED, 0.85 of pi/2)
+//   kgPerM2 / pricePerM2  a formed aluminium fairing on its formers and attach strips (INFERRED: 0.8 mm skin 2.2 kg/m2,
+//                 the formers ~0.8), its own ledger line ('fillet', 61_gen_frame), the first plane's roots
+const GEN_FILLET = { left: 0.3, full: 0.08, areaK: 0.85 * Math.PI / 2, kgPerM2: 3.0, pricePerM2: 400 };
+// the junction's share a plane keeps (1 with no fillet - exactly: x 1 leaves every build's drag to the bit)
+function genFilletLeft(S, w) {
+  const r = S && S.cage ? Math.max(0, +S.cage.wgFillet || 0) : 0;
+  if (!(r > 0) || (w && w.position === 'parasol')) return 1;
+  return 1 - (1 - GEN_FILLET.left) * Math.min(1, r / GEN_FILLET.full);
+}
+const GEN_CAGE_ROW_NEUTRAL = { stBrace: 0, bpWireSec: 0, wgFillet: 0, eng_bmepK: 1, eng_massK: 1, eng_gearRatio: 1, eng_rpmMax: 0, eng_cs: 0, s1Stiff: 1,
                                finRudBelow: 0, bpCabPyAt: 0.4, bpCabPyLen: 0.55, wgTipSkid: 0, wgTipSkidH: 0.1,
                                ctlRuns: 0, rodMat: 0, rodWallMm: 1.2, s1Ul: 0, aeroAftOver: 0, instPod: 0, towHook: 0, canClear: 0,
                                brkHold: 0, wgStrutSec: 0, wgJury: 0, certCat: 0, wgBrake: 0, dashHood: 0, rodOn: 1, spinOn: 1,
@@ -5506,8 +5526,16 @@ function genSpecMerge(base, over) {
     } else if (genIsPlain(over[k])) out[k] = genSpecMerge(base && base[k], over[k]);
     else out[k] = over[k];
   }
+  // WS-159 (the user's DC-3, 1 Dec: "even when I select steerable" the tail wheel stayed locked): THE GEAR ROWS THE JOIN
+  // WRITES ONLY WHEN CHOSEN (the gear page's tail contact, twMode, with the DC-3's old twSwivel; the brakes' hold) are
+  // OFF when a whole gear comes home without them - the per-key merge above kept the saved 'lock' for ever. A whole gear
+  // is the join's (it states gear.type, tools/_cage_join.js spec.gear = { type }); a patch of other rows is not touched.
+  // The join's export, and so every certificate's body hash, is unchanged: absent is still how it says 'steerable'
+  if (genIsPlain(over.gear) && over.gear.type != null && genIsPlain(out.gear))
+    for (const g of GEN_JOIN_GEAR_WHEN_CHOSEN) if (!(g in over.gear)) delete out.gear[g];
   return out;
 }
+const GEN_JOIN_GEAR_WHEN_CHOSEN = ['twMode', 'twSwivel', 'brakes'];
 
 // ---- helpers ------------------------------------------------------------
 function genClone(o) {
@@ -5622,19 +5650,26 @@ function genPlanePair(pos0, pos1) {
 // ~40 m class - the span to 40 m, the chord and the crank chord to 6 m, the leading edge to 12 m aft (a DC-4's 35.8 m
 // x 5.8 m, a C-130's 40.4 m x 4.9 m); its tail, cabin, tail arm, gear and fuel with it. Past 18 m only, as before:
 // the DC-3 sits inside the old big box, so nothing it flies moves; the small box is unchanged.
+// SPIT-FORE (the user, 1 Dec, the Spitfire: "I need to get the wing further fore, but a limit does not let me, remove it.
+// Atm it tips over because the engine is so heavy"): the leading edge to 2.5 m AHEAD of the firewall (was 1.2) - a long-
+// nosed fighter's wing (the Spitfire's root LE sits under its long Merlin bay, its mains on the front spar, ahead of the
+// CG) - and the wing's fore / aft nudge (placeDx) with it. The one bound kept is this NAMED envelope floor, the
+// FIREWALL-REACH: a root drawn further forward than 2.5 m ahead of the firewall stands in the engine bay of every
+// nose-engine build the garage makes (a 1.5-2.3 m cowl and the disc ahead of it) - the prop's clearance row (aid.prop)
+// then says so. Only a wing the old floor clamped moves.
 const GEN_WING_ENVELOPE = {
   chord: [0.80, 3.00], span: [6.5, 18.0], spanPerChord: [4.0, 20.0],
-  taper: [0.45, 1.0], xLE: [-1.20, 3.00],
+  taper: [0.45, 1.0], xLE: [-2.50, 3.00],   // SPIT-FORE: the FIREWALL-REACH floor (-1.20 until 1 Dec)
   // THE SLENDER WING'S TAPER (the LS4, 13 Nov; re-pinned for L40c's WINGROWS 15 Nov): a sailplane's outer panel runs
   // to 0.40 of its root (0.36 m on 0.90) where the 0.45 floor held it at 0.405 - so a wing whose span is at least
   // `spanPerChord` root chords (the LS4's 16.7; every validated card's under 10) tapers to `taper`; every other wing
   // keeps the 0.45 floor, its rows to the bit (genTaperLo)
   slender: { spanPerChord: 14, taper: 0.35 },
-  placeDx: [-1.2, 1.8], placeDy: [-1.0, 1.5],
+  placeDx: [-2.5, 1.8], placeDy: [-1.0, 1.5],
   // G3579 (DC3-2, the reference model's fit): a big wing's taper to 0.25 (the DC-3's outer panel, 4.63 -> 1.4 m) and its
   // crank chord to the big chord (its constant-chord centre section, 4.63 m) - past 18 m only: every validated build's
   // wing is inside the small box, which is unchanged
-  big: { chord: [0.80, 6.00], span: [6.5, 40.0], xLE: [-1.20, 12.0], taper: [0.25, 1.0], crankChord: [0.55, 6.00] },
+  big: { chord: [0.80, 6.00], span: [6.5, 40.0], xLE: [-2.50, 12.0], taper: [0.25, 1.0], crankChord: [0.55, 6.00] },
   second: { chord: 0.40, span: 2.0, spanPerChord: 2.0 },
 };
 // is a wing of this span a big aeroplane's? / the envelope it is clamped by / is this spec a big aeroplane?
@@ -5747,6 +5782,15 @@ function clampWing(w, S, k) {
   if ('tipSkid' in w) {
     const h = +w.tipSkid;
     if (k === 0 && Number.isFinite(h) && h > 0) w.tipSkid = genClamp(h, GEN_TIP_SKID.h[0], GEN_TIP_SKID.h[1]); else delete w.tipSkid;
+  }
+  // QOL 6 / WS-082: THE PROFILE END PLATE (63_gen_wing) - the first plane's only, its numbers held to their rows' ranges;
+  // anything else (null, not an object) is deleted: absent = the flat plate, the bytes it was
+  if ('tipPlate' in w) {
+    const T = w.tipPlate, n = (v, lo, hi, d) => Number.isFinite(+v) ? genClamp(+v, lo, hi) : d;
+    if (k === 0 && T && typeof T === 'object')
+      w.tipPlate = { k: n(T.k, 1, 1.5, 1.15), top: n(T.top, 0, 1, 0), bot: n(T.bot, 0, 1, 0),
+                     fore: n(T.fore, 0, 0.5, 0.05), aft: n(T.aft, 0, 0.5, 0.05), h: n(T.h, 0.6, 4, 1) };
+    else delete w.tipPlate;
   }
   // AIRBRAKES (GEN_RULES.airbrake): the first plane's only - its span's two fractions (at least 4 % of the semispan
   // apart) and its plate's height; anything else, or another plane's, the key gone
@@ -6291,6 +6335,11 @@ function clampSpec(spec) {
     // CG. The solver turns each engine's thrust by it (62_gen_aero
     // engTilt); the cage's `engTilt` dial draws the unit at the angle.
     e.tilt = genClamp(+e.tilt || 0, -15, 15);
+    // SPIT-SHAFT (the user, 1 Dec, the Spitfire's Merlin): THE PROP SHAFT'S OFFSET over the crank axis, metres, + up (a
+    // reduction gearbox's): the first entry's, on a nose mount, -0.4..0.4; absent (0) on every other entry and build
+    if (e === S.engines[0] && (e.mount || 'nose') === 'nose' && isFinite(+e.shaftDy) && Math.abs(+e.shaftDy) > 1e-6)
+      e.shaftDy = genClamp(+e.shaftDy, -0.4, 0.4);
+    else delete e.shaftDy;
     if (typeof POWERPLANTS !== 'undefined' && !POWERPLANTS[e.type])
       e.type = 'a65_sensenich74';
     if (!['nose', 'pusher', 'wingTop', 'wing', 'fin'].includes(e.mount)) e.mount = 'nose';   // (HULL-B22: 'fin')
@@ -7070,7 +7119,15 @@ function clampSpec(spec) {
   // the CG/rake placement rule — deliberately: the wheels go where the built
   // aeroplane's wheels are, and the shakedown's noseOver row posts the
   // consequence. The height (gear.y) stays the prop-clearance rule's.
-  S.gear.x = genClampN(S.gear.x, -0.50, bigG ? 8.00 : 3.00);
+  // SPIT-FORE (the user, 1 Dec, the Spitfire: "When I move the wheels only ... the CG updates bizarrely ... jumping a
+  // meter forward", "it tips over because the engine is so heavy"): THE MAINS' FLOOR WAS 0.50 m AHEAD OF THE FIREWALL.
+  // The user's mains drawn 1.02 m ahead (the Merlin's CG at -0.71) flew at -0.50, 0.21 m BEHIND the CG - the nose-over
+  // the plaque named, and no wheel row could move the flown wheels past it. The garage draws the physics' CG through the
+  // wheels' calibration (the join: "off[0] = zFw - cg0[0]"), so every drawn wheel past the floor slid the drawn CG by its
+  // own step: s1AxZ 0.43 alone moved the marker 0.43 m, the leg 0.43 more, about the "meter". Now the FIREWALL-REACH
+  // (GEN_WING_ENVELOPE.xLE[0], 2.5 m ahead, the wing's own floor - the mains ride the wing): an axle ahead of every
+  // frame hangs its forward leg on the nose engine's mount (61_gen_frame aheadOfAll), as it always could.
+  S.gear.x = genClampN(S.gear.x, GEN_WING_ENVELOPE.xLE[0], bigG ? 8.00 : 3.00);
   // Camber, degrees, tops-outboard positive. Real aeroplanes run a few degrees
   // either way; the range is wide enough to be a look and not wide enough for
   // the wheel to lie on its side.
@@ -7686,6 +7743,8 @@ function resolveSpec(spec) {
              y: e.y != null ? e.y : d.y,
              z: m === 'wing' ? Math.abs(e.z != null ? e.z : d.z) : 0,
              pylon,
+             // SPIT-SHAFT: the prop shaft over the crank (y is the crank's): the disc, the thrust and the blades at y + shaftDy
+             ...(m === 'nose' && i === 0 && +e.shaftDy ? { shaftDy: +e.shaftDy } : {}),
              // HULL-B14: the over-the-wing pylon's FORM - 'blade' a single wing-section post on the centreline; absent the
              // V legs to both roots (the frame braces each as it is)
              ...(e.pylonForm === 'blade' && m === 'wingTop' ? { pylonForm: 'blade' } : {}),

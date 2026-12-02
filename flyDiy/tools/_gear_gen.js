@@ -1846,7 +1846,10 @@ function legLink(bags, AF, P, st, sgn) {
               [[0.021, 0], [0.027, 0.003], [0.027, 0.009], [0.021, 0.012]], 14, true);
     const axisX = [sgn, 0, 0];
     axleStub(bags, axleIn, axisX, hubIn);
-    return { axle, axis: axisX, root: FF.p, travel: nrm(crs(pax, sub(axle, pivot))) };
+    // WS-111: every member from its own fixed end (see the leg's last return)
+    const mem = feet.map(([p, Fr]) => [Fr.p, axleIn, 0, 1]);
+    if (P.linkAxleX && vee) { const mid = lerp3(pF, pR, 0.5); mem.push([[-mid[0], mid[1], mid[2]], axleIn, 0, 1]); }
+    return { axle, axis: axisX, root: FF.p, members: mem, travel: nrm(crs(pax, sub(axle, pivot))) };
   }
   // THE SHOCK: from a second fitting up on the body down to the arm.
   // THE CUB'S CROSSED SHOCK STRUTS (user ask). On a J-3 the two shock
@@ -1998,7 +2001,16 @@ function legLink(bags, AF, P, st, sgn) {
     legShroud(bags.fair, resample([top, foot], 8), fairStopY(st, axY),
               Math.max(0.15, cT * 0.9), Math.max(0.055, tT * 0.9));
   }
-  return { axle, axis, root: FF.p, travel: nrm(crs(pax, sub(axle, pivot))) };
+  // WS-111 (the user, 29 Nov, the STOL Chinook landing: "the aft mount of the suspension moves on the skin ... these 2
+  // should hold together well"): THE LEG'S MEMBERS, EACH FROM ITS OWN FIXED END. The flown leg stretches every vertex by
+  // its projection along ONE line, root (FF) -> axle; a vee's aft fitting FR sits 0.88 m aft of FF and took 55 % of the
+  // axle's travel, the shock's body fitting a share too - both slid on the skin at the touch. Each member is [fixed end,
+  // moving end, weight there, weight here]: a tube 0 -> 1 from its fitting, the shock 0 at its body pin -> its foot's
+  // share of the axle's travel (the foot rides the leg at shockAt). app.js weighs each vertex by its NEAREST member
+  const tOn = (q, a, b) => { const e = sub(b, a), L2 = dot(e, e) || 1; return clamp(dot(sub(q, a), e) / L2, 0, 1); };
+  const members = feet.map(([p, Fr]) => [Fr.p, axleIn, 0, 1]);
+  members.push([top, foot, 0, tOn(foot, (vee ? feet[0][1] : FF).p, axleIn)]);
+  return { axle, axis, root: FF.p, members, travel: nrm(crs(pax, sub(axle, pivot))) };
 }
 
 // (c) TELESCOPIC OLEO — a sliding piston in a cylinder, held in torsion

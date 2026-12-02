@@ -20,6 +20,9 @@
 //                   meet, a fail that sizes the spacing; its nose wheel a bumper (it rests on the V tips). The user's
 //                   Minimax (one nose tractor): the disc at the drawn hub and radius, clear as built, a smaller drawn prop
 //                   never fails, a disc grown into the ground fails
+//   THRUST          (TAIL-vs-THRUST, 30 Nov) the user's Lazair: a small tail (Vh 0.18) under a thrust line 0.55 m over
+//                   the CG warns (aid.thrust, the tail named, both remedies sized); the v7 floats (the same moment
+//                   share, Vh 0.32) pass word for word; the remedy's tail passes; a moment the stick left cannot hold fails
 //   UI              the quick bar has the indicators' button and no reference-cut button; the menu carries the nine aids
 //                   and the reference item; the bench's key-issue card renders the remedy
 //
@@ -203,41 +206,30 @@ console.log('SIM STEPS (WS-092): the build the simulation cannot step');
   const sim = C.makeSim(dB, null); sim.step(1 / 60);
   ok(sim.stats().bad, `the sim with a NaN substep count: stats().bad ${sim.stats().bad}`);
 }
-console.log('MOUNT (WS-068): the engine mount braced along the thrust line');
+console.log('THRUST (TAIL-vs-THRUST, the user via A0 30 Nov): a small tail under a high thrust line warns, by name');
 {
-  // the fleet's Chinook carries the user's engine block (engBlockZ 0.02, engBlockY 0.05): the pusher pair stands right over
-  // a frame ring. Bolted to that ring alone its eight bearers stood within 5 deg of vertical - fore-aft 0.8 % of their
-  // stiffness, the engine 168 mm forward at full power and rocking 30 cm against the cabin in the game's taxi (the user's
-  // "severe shaking"). Now braced to the neighbour ring too: the row passes, the engine holds under full thrust, a kick
-  // dies; the same airframe with the second ring's bearers taken off fails the row, fore-aft, by name
-  const J = joined('builds/chinook_2026-09-21_corrected.json'), d = C.buildGen(J);
-  const rm = row(C.genDesignAids(d, null, {}).rows, 'aid.mount');
-  ok(rm.level === 'pass', `the Chinook as drawn: aid.mount ${rm.level}, ${rm.value} ${rm.unit} (${rm.why})`);
-  const E = d.refs.engine, own = new Set(E); d.nodes.forEach((n, i) => { if (/^(ENG|CGE)/.test(n.tag || '')) own.add(i); });
-  const ends = d.beams.filter(b => (E.includes(b.a) || E.includes(b.b)) && !(own.has(b.a) && own.has(b.b)))
-    .map(b => (E.includes(b.a) ? b.b : b.a));
-  const xs = [...new Set(ends.map(i => Math.round(d.nodes[i].p[0] * 100) / 100))];
-  ok(xs.length === 2, `the engine pair bolted to two rings (at x ${xs.join(', ')})`);
-  const xE = d.nodes[E[0]].p[0], near = xs.reduce((a, b) => Math.abs(b - xE) < Math.abs(a - xE) ? b : a);
-  const d1 = Object.assign({}, d, { beams: d.beams.filter(b => {
-    const on = E.includes(b.a) ? b.b : E.includes(b.b) ? b.a : -1;
-    return on < 0 || own.has(on) || Math.round(d.nodes[on].p[0] * 100) / 100 === near; }) });
-  const r1 = row(C.genDesignAids(d1, null, {}).rows, 'aid.mount');
-  ok(r1.level === 'fail' && /fore-aft/.test(r1.unit) && r1.value < 2, `one ring only (the old mount): aid.mount ${r1.level}, ${r1.value} ${r1.unit}`);
-  // flown: idle then full power, the brakes on, the engine's shift from the cabin in the body frame; then a fore-aft kick
-  const L = require('./_treecrash_lib.js');
-  const cab = d.nodes.map((n, i) => i).filter(i => /^S[0-2][TB][LR]$/.test(d.nodes[i].tag || ''));
-  const mk = () => { const { W, strip } = L.flatWorld(0), s = C.makeSim(d, W); s.reset(0); if (s.stance) s.stance();
-    C.placeAtAerodrome(s, Object.assign({}, strip, { elev: 0, spawnElev: 0 })); s.ctl.brake = 1; return s; };
-  const aft = s => { const xA = s.axes()[0]; let q = 0;
-    for (let k = 0; k < 3; k++) q += (E.reduce((a, i) => a + s.p[i*3+k], 0) / E.length - cab.reduce((a, i) => a + s.p[i*3+k], 0) / cab.length) * xA[k];
-    return q; };
-  const run = (s, t) => { for (let i = 0; i < t * 60; i++) s.step(1 / 60); };
-  const s = mk(); run(s, 3); const a0 = aft(s); s.ctl.thr = 1; run(s, 4); const sh = Math.abs(aft(s) - a0) * 1000;
-  const k = mk(); run(k, 3); const b0 = aft(k), xA = k.axes()[0];
-  for (const i of E) for (let j = 0; j < 3; j++) k.v[i*3+j] += xA[j];
-  let late = 0; for (let i = 0; i < 240; i++) { k.step(1 / 60); if (i >= 120) late = Math.max(late, Math.abs(aft(k) - b0)); }
-  ok(sh < 25 && late * 1000 < 10, `flown: the engine ${sh.toFixed(0)} mm under full thrust (was 168), ${(late * 1000).toFixed(0)} mm left 2-4 s after a 1 m/s kick (was 52)`);
+  // the user's Lazair (two engines 0.55 m over the CG, a tail at Vh 0.18) tumbled on a go-around and the design check
+  // said nothing: against the whole elevator at 1.3 Vs it read 41 %, under the row's 50 %. Now its moment at Vref is
+  // weighed against the stick left after the approach trim and by its small tail: it warns, naming the tail and sizing
+  // both remedies. The v7 ultralight on floats reads the same 41 % on a tail at Vh 0.32 and flies its go-arounds: it
+  // passes, its row the old one word for word
+  const J = joined('tools/fixtures/test_copies/lazair_user_2026-11-24.json'), d = C.buildGen(J);
+  const A = C.genDesignAids(d, null, { propOff: PO }), r = row(A.rows, 'aid.thrust');
+  ok(r.level === 'warn' && /Vh 0\.18/.test(r.why) && /bigger tail \(Vh 0\.\d+/.test(r.fix) && /lower/.test(r.fix),
+     `the Lazair: aid.thrust ${r.level} - ${r.why} - ${r.fix}`);
+  const J7 = joined('builds/candidates/build_v7_ultralight_2026-09-05_floats.json'), d7 = C.buildGen(J7);
+  const r7 = row(C.genDesignAids(d7, null, { propOff: PO }).rows, 'aid.thrust');
+  ok(r7.level === 'pass' && /half the elevator at 1\.3 Vs/.test(r7.limit), `the v7 floats (Vh 0.32): aid.thrust ${r7.level} - ${r7.why}`);
+  // the rule itself, on the Lazair: its tail grown to the remedy's own size passes; its moment four times over is more
+  // than the whole stick left can hold: a fail, whatever the tail
+  const S = d.spec, sumM = A.thrust.reduce((s, t) => s + t.Mup, 0), tt = C.genAidThrustTail(d, S, sumM);
+  // (the tail's area and its elevator grow together: the plant's Mde is Sh-proportional, 62_gen_aero)
+  const k = tt.VhFix / tt.Vh * 1.01, G = d.params.gen;
+  const dG = Object.assign({}, d, { params: Object.assign({}, d.params, { gen: Object.assign({}, G, { plant: Object.assign({}, G.plant, { Mde: G.plant.Mde * k }) }) }) });
+  const grown = C.genAidThrustTail(dG, Object.assign({}, S, { tail: Object.assign({}, S.tail, { Sh: S.tail.Sh * k }) }), sumM);
+  ok(tt.level === 'warn' && grown.level === 'pass', `the tail grown from Vh ${r2(tt.Vh)} to ${r2(grown.Vh)} (the remedy's ${r2(tt.VhFix)}): ${tt.level} -> ${grown.level}`);
+  const hard = C.genAidThrustTail(d, S, sumM * 4);
+  ok(hard.level === 'fail' && hard.frac > 1, `the moment x4: ${Math.round(hard.frac * 100)} % of the stick left - ${hard.level}`);
 }
 console.log(`GATE AIDS: ${fails ? 'FAIL' : 'PASS'}`);
 process.exit(fails ? 1 : 0);

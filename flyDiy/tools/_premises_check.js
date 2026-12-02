@@ -49,7 +49,8 @@
 //      class answers inside its width, no forest tree stands within 30 m of
 //      its box, its aerodrome record is in W.aerodromes' shape (siteRunway
 //      derives it, sitePaintStrip paints it) and sitePattern's pattern for it
-//      has no issue; a strip under 150 m is refused, one over 5 % WARNS and ships (18 Oct: no filtering).
+//      has no issue; a strip under 150 m WARNS and ships (WS-145, the user 1 Dec: "restrictions on length, slope, width are
+//      useless and should never be blocking"), one with no length is refused; one over 5 % WARNS and ships (18 Oct: no filtering).
 //  11  EXCLUDE: an exclude polygon answers true inside, false outside; a
 //      forest zone plants no tree in an exclude, a clear zone or a plot, and
 //      a hand-placed tree is planted where it was put.
@@ -360,8 +361,11 @@ for (const fx of fixtures) {
       }
     });
     if (rec.layers.runways.length) {
-      const bad = JSON.parse(JSON.stringify(rec)); bad.layers.runways[0].len = 120;
-      check(PG.issues(bad).length > 0, '10 a strip under 150 m is refused');
+      // (WS-145, the user 1 Dec: the old floors never block - a short strip ships with a warning; only no length is refused)
+      const shortS = JSON.parse(JSON.stringify(rec)); shortS.layers.runways[0].len = 120;
+      check(PG.issues(shortS).length === 0 && PG.warnings(shortS).some(i => /120 m long, under 150 m/.test(i)), '10 a strip under 150 m warns and ships (no issue)', PG.issues(shortS)[0]);
+      const none = JSON.parse(JSON.stringify(rec)); none.layers.runways[0].len = 0;
+      check(PG.issues(none).some(i => /needs a length/.test(i)), '10 a strip with no length is refused');
       const steep = JSON.parse(JSON.stringify(rec)); steep.layers.runways[0].slope = 0.08; delete steep.layers.runways[0].profile;   // a profile outranks the slope (v8)
       check(PG.issues(steep).length === 0 && PG.warnings(steep).some(i => /over 5 %/.test(i)), '10 a strip over 5 % warns and ships (no issue)', PG.issues(steep)[0]);
     }
@@ -1647,7 +1651,9 @@ if (SELFTEST) {
     // (G3014: the user's rev 27 roads r37 / r38 came with a bed (rev 28: r39-r45 too) - the editor's default for a new road since G2952; a bed stands only
     //  on a road the user's own save gives one)
     //  (JOLENE-FOLD: and the user's AFB (19) save - r31 given one, r46 drawn with one)
-    const bedU = new Set(['scenery_user_jolene_rev28.json', 'scenery_user_jolene_afb19.json'].flatMap(f => PG.unwrap(fs.readFileSync(path.join(TOOLS, 'fixtures', f), 'utf8')).rec.layers.roads.filter(r => r.bed).map(r => r.id)));
+    //  (SCENERY-SHIP-23: and the user's AFB (23) save - r48, r49, r50 drawn with one; its AFB (24) export - r51-r54 too)
+    const MREN = JSON.parse(fs.readFileSync(path.join(TOOLS, 'fixtures', 'scenery_ship_afb19.json'), 'utf8')).renames || {};
+    const bedU = new Set(['scenery_user_jolene_rev28.json', 'scenery_user_jolene_afb19.json', 'scenery_user_jolene_afb23.json', 'scenery_user_jolene_afb24.json', 'scenery_user_jolene_afb30.json'].flatMap(f => PG.unwrap(fs.readFileSync(path.join(TOOLS, 'fixtures', f), 'utf8')).rec.layers.roads.filter(r => r.bed).map(r => (f === 'scenery_user_jolene_afb30.json' && MREN[r.id]) || r.id)));   // (AFB (30), merged on (24): its ids as shipped - the manifest's renames)
     check(J.layers.roads.every(r => !r.bed || bedU.has(r.id)), '21c a shipped road carries a bed only where the user gave it one (' + [...bedU].join(', ') + ')', J.layers.roads.filter(r => r.bed && !bedU.has(r.id)).map(r => r.id).join(' '));
   }
   // 21d METLAKATLA ONE GRID (G2954): its streets one component of shared-waypoint junctions; its connection points named;

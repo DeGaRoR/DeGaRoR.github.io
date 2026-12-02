@@ -41,6 +41,11 @@ function genQuadArea(P, a, b, c, d) {
 function genOleoUsable(TO) {
   return !!TO && +TO.S >= 0.02 && +TO.sSt > 0 && +TO.sSt < +TO.S;
 }
+// WS-076: an oleo drawn too short to stroke (S under 2 cm: the crosshead's stop over the tyre leaves none) flies as a
+// RIGID strut on the drawn line - its drop and its cylinder real numbers, the stroke not
+function genOleoRigid(TO) {
+  return !!TO && !genOleoUsable(TO) && +TO.hd > 0 && isFinite(+TO.hd) && (TO.Lc == null || isFinite(+TO.Lc));
+}
 function genLattice(S, gearX, track, kScale, gross, gauge) {
   const M = GEN_MATERIALS[S.material];
   const GG = gauge || null;
@@ -1072,7 +1077,10 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
   // G2361 (DMG-MOUNTRIG): the nose mount's ring, when it has one ([TL, TR, BL, BR]; the nose leg is braced to its lower pair)
   let MRING = null;
   if (noseEng) {
-    [EL, ER] = NM(S.engX, S.engY, 0.55 * cab.halfW, 'ENG');
+    // SPIT-SHAFT (the user, 1 Dec): THE FLANGE PAIR IS THE PROP SHAFT'S - the thrust nodes and the blades' mass on the
+    // shaft a reduction gearbox raises over the crank (engAt[0].shaftDy, absent = 0 = these bytes); the engine's own mass
+    // (the CG node below, on S.engY) stays on the crank
+    [EL, ER] = NM(S.engX, S.engY + (+EAT[0].shaftDy || 0), 0.55 * cab.halfW, 'ENG');
     // G2361-G2364 (DMG-MOUNTRIG): THE NOSE ENGINE ON A REAL MOUNT. Since G445.1 `engX` is the DRAWN FLANGE (and node flies it
     // since JOIN-PARITY, G1985): on the metal Cessna 1.16 m ahead of the firewall, its 199 kg CG node 0.83. The rig below
     // it (the bearers from the flange pair and the CG node to the firewall's corners, 1.1-1.5 m of 4130 at the class's
@@ -2157,34 +2165,10 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
         if (LAYF) engCowl.push([PL, PR]);
       } else if (e.mount === 'pusher') {
         const [PL, PR] = NM(e.x, e.y, 0.55 * cab.halfW, 'ENG');
-        const i0 = iRing(e.x), rg = F[i0];
+        const rg = F[iRing(e.x)];
         BM(PL, PR);
         BM(PL, rg.TL); BM(PL, rg.BL); BM(PL, rg.BR); BM(PL, rg.TR);
         BM(PR, rg.TR); BM(PR, rg.BR); BM(PR, rg.BL); BM(PR, rg.TL);
-        // WS-068 (the user 29 Nov, the Chinook "severe shaking ... the engine shakes fore aft"): A MOUNT IS TRIANGULATED
-        // FORE AND AFT. The four bearers run to ONE ring, the nearest; with the engine moved to stand right over it (the
-        // user's chinook_modified_5: the block 33 cm fwd, 35 cm down) all four stood within 5 deg of vertical - fore-aft
-        // they hold by 0.8 % of their stiffness, a mechanism: the engine 168 mm forward at full power (the original 11),
-        // and the game's taxi turns rocked it 30 cm against the cabin, the fin and the tail with it. A real bed is braced
-        // to a second frame: when the nearest ring's bearers lean under ~17 deg fore-aft (share < 0.3), the pair is also
-        // tied to the neighbour ring, the nearer of the two, by its TOP corners only (two bearers a side, billed as bearers:
-        // the bed sits on the top longerons as a real one does). Measured on the stock Chinook: all four corners of the
-        // second ring held 25.9 % fore-aft for 8 bearers and 4.95 kg aft - the empty CG 0.7 % MAC aft and the Chinook-as-
-        // Lazair fixture ground-looping its roll-out (GATE TAILWHEEL K5); the two lower ones ran 1.2-1.3 m half across the
-        // line of flight and carried little of it. A mount that already leans is the bytes it was.
-        {
-          const pE = P[PL], lean = [rg.TL, rg.BL, rg.BR, rg.TR].map(q => {
-            const d = [P[q][0] - pE[0], P[q][1] - pE[1], P[q][2] - pE[2]];
-            return Math.abs(d[0]) / (Math.hypot(d[0], d[1], d[2]) || 1);
-          });
-          if (Math.max(...lean) < 0.3 && ST.length > 1) {
-            const nb = i0 === 0 ? 1 : i0 === ST.length - 1 ? i0 - 1
-              : (Math.abs(ST[i0 - 1].x - e.x) <= Math.abs(ST[i0 + 1].x - e.x) ? i0 - 1 : i0 + 1);
-            const r2 = F[nb];
-            BM(PL, r2.TL); BM(PL, r2.TR);
-            BM(PR, r2.TR); BM(PR, r2.TL);
-          }
-        }
         hangEngine(e, [PL, PR], [rg.TL, rg.TR, rg.BL, rg.BR], 0,
                    engDryM, S.prop.mass);
         engNodes.push(PL, PR); engIdx.push(iE, iE);
@@ -3490,7 +3474,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
       twId[sd] = W_;
     }
     TW = twId[-1]; TW2 = twId[1];
-  } else if (S.gear.twOleo && genOleoUsable(S.gear.twOleo) && !SKID && S.gear.twX != null && S.gear.twY != null) {
+  } else if (S.gear.twOleo && (genOleoUsable(S.gear.twOleo) || genOleoRigid(S.gear.twOleo)) && !SKID && S.gear.twX != null && S.gear.twY != null) {
     // PC6-OLEO (15 Nov, the user: "we really need to build the actual [suspension] piece to it. That's essential, that's
     // its reason to be"): THE PC-6's TAILWHEEL, A TELESCOPIC OLEO. The cylinder (TOA its top, TOB its foot: on the
     // strut's line through the wheel's RELAXED place - the drawing is the strut fully extended, in flight) clamped to
@@ -3500,7 +3484,11 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     // orifice (62c gearOleoDesignTele, designed on the final masses below), across it the piston's bearing. The member
     // TW-TOB is the piston drawn (no force: kMul ~0 - the stroke is the solver's; it keeps the wheel in the airframe's
     // part). twX / twY: the relaxed axle; the static stroke settles it onto the drawn three-point attitude's ground
-    const TO = S.gear.twOleo;
+    // WS-076: a strut drawn with NO stroke (the Chinook STOL's: its drop too short for the crosshead over the tyre - S 0)
+    // is a RIGID strut on the same line: the piston a steel member (the gear class's), no oleo; the solver holds the wheel
+    // on the line (30_solver teleHold) - not the sprung leaf the WS-092 fix fell back to, which let the drawn slider wander
+    // off its cylinder
+    const TO = S.gear.twOleo, rigidTO = !genOleoUsable(TO);
     twX = S.gear.twX; twY = S.gear.twY;
     TW = N(twX, twY, 0, 'TW', twRN);
     const rk = (TO.rake || 0) * D, u = [-CORE_MATH.sin(rk), CORE_MATH.cos(rk), 0];   // up the strut (x aft: it leans forward)
@@ -3518,7 +3506,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     for (const q of [TPB, TPT, last.BL, last.BR]) B(OB, q, 'gear', false, 'inner', undefined, KC);
     for (const q of [TPT, TPB, last.TL, last.TR]) B(OA, q, 'gear', false, 'inner', undefined, KC);
     B(OA, OB, 'gear', false, 'leg', undefined, KC);                      // the cylinder
-    B(TW, OB, 'gear', false, 'leg', undefined, { kMul: 1e-9 });          // the piston (its force: the telescope pass)
+    B(TW, OB, 'gear', false, 'leg', undefined, rigidTO ? KC : { kMul: 1e-9 });   // the piston (its force: the telescope pass; rigid: steel)
     let SH = -1;
     if (TO.stab) {
       // the node ahead and low (the drawing's: twice the V's reach ahead, 0.62 of the static drop down), its tubes to the
@@ -3533,7 +3521,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     pt(TW, twKgK * R.wheelTwKg(S.gear.twR) + mFairTw + (TO.kgSlider || 0));   // the wheel, its fork, piston and V
     pt(OB, 0.6 * (TO.kgCyl || 0)); pt(OA, 0.4 * (TO.kgCyl || 0));
     if (SH >= 0) pt(SH, TO.kgStab || 0);
-    TWOLEO = { tw: TW, oa: OA, ob: OB, sh: SH, hd, S: TO.S, sSt: TO.sSt, dPiston: TO.dPiston,
+    TWOLEO = { tw: TW, oa: OA, ob: OB, sh: SH, hd, S: TO.S, sSt: TO.sSt, dPiston: TO.dPiston, ...(rigidTO ? { rigid: 1 } : {}),
                // PC6-BILL: the parts as billed (the drawing's, and the wheel's row here), for the fiche and the gates
                bill: (Array.isArray(TO.bill) ? TO.bill.slice() : []).concat([{ part: 'wheel and tyre', at: 'slider',
                  kg: Math.round(twKgK * R.wheelTwKg(S.gear.twR) * 1000) / 1000, usd: 500 }]) };
@@ -4063,6 +4051,22 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
         for (let q = 1; q < W.F.length; q++) if (Math.abs(Math.abs(P[W.F[q]][2]) - zm) < Math.abs(Math.abs(P[W.F[j]][2]) - zm)) j = q;
         pt(W.F[j], 0.4 * kgSide); pt(W.R[Math.min(j, W.R.length - 1)], 0.6 * kgSide);
         spend(R.airbrake.pricePerM * lenM);
+      }
+    }
+  }
+
+  // ---- 5e. THE WING ROOT'S FILLET (WING-FILLET, 60_gen_spec GEN_FILLET): its skin, a side each ----------------------
+  // areaK x R x c a side (R the trailing-edge radius, the cage's wgFillet in root chords), on the root's spar pair -
+  // 30 % on the front, 70 % on the rear (the fillet is widest aft); its own ledger line; nothing without one (no section
+  // opened: the ledger's bytes). The first plane's roots (a biplane's upper plane meets the cabane, not the body)
+  {
+    const rF = S.cage ? Math.max(0, +S.cage.wgFillet || 0) : 0, w0 = S.wings && S.wings[0];
+    if (rF > 0 && w0 && w0.position !== 'parasol' && wf.L && wf.R && +w0.chord > 0) {
+      sec('fillet');
+      const c = +w0.chord, A = GEN_FILLET.areaK * rF * c * c, kgSide = GEN_FILLET.kgPerM2 * A;
+      for (const W of [wf.L, wf.R]) {
+        pt(W.F[0], 0.3 * kgSide); pt(W.R[0], 0.7 * kgSide);
+        spend(GEN_FILLET.pricePerM2 * A);
       }
     }
   }
@@ -4789,7 +4793,8 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
   // piston; the bearing across the axis at 15 x the strut's static stiffness (~7 mm of give under a side load of the
   // static's order - as stiff as the bottom stop, which sets the substep: 60 x cost 40 % more substeps), damped at a
   // third of critical on the wheel's mass
-  if (TWOLEO) {
+  if (TWOLEO && TWOLEO.rigid) parts.twOleo = TWOLEO;   // (WS-076: a rigid strut - no oleo to design)
+  else if (TWOLEO) {
     let Mx = 0, Mt = 0;
     for (const nd of nodes) { Mx += nd.m * nd.p[0]; Mt += nd.m; }
     const xc = Mx / Math.max(1e-9, Mt), xm = 0.5 * (P[GAL][0] + P[GAR][0]), xt = P[TWOLEO.tw][0];

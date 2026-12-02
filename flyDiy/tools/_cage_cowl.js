@@ -1314,11 +1314,26 @@ const inRange = (k, v) => {
   const r = ROW_RANGE[k];
   return r ? Math.max(r[0], Math.min(r[1], v)) : v;
 };
-function cowlPreset(P, face, stat, key) {
+// QOL 7 (the user, 2 Dec, their tuned generated tourer: "these params are better starting points, simpler"): A PRESET'S
+// VARIANT, '<type>~<variant>' - the type's own preset (its engine fit, its reference) with the variant's rows over it.
+// 'flat~tour' is the n23 tourer's flat cowl as the user tuned it (a round bowl, the deck and keel at the body's own
+// heights, the waistline lower, gentler sweeps, squarer aft and rounder fore, no cylinder bulges); New Plane asks for
+// it for a nose flat engine in the n23 class only (the LSA's flat stays the plain preset: its nose wheel load)
+const COWL_VARIANTS = {
+  'flat~tour': { cw_lidRise: 0, cw_lidShoulder: 0.01, cw_lidRound: 0.99, cw_faceRise: 0,
+                 cw_deckSweep: 0.25, cw_keelSweep: 0.25, cw_waistSweep: 0,
+                 cw_deckH: 1, cw_keelH: 1, cw_waist: 0.31,
+                 cw_sqAftTop: 0.57, cw_sqAftBot: 0.8, cw_sqFrontTop: 0.5, cw_sqFrontBot: 0.5,
+                 cw_lobeN: 0 },
+};
+function cowlPreset(P, face, stat, keyIn) {
+  const [key, variant] = String(keyIn).split('~');
   const arch = key.split('@')[0];
   const pr = COWL_PRESETS[arch];
   if (!pr) return { birth: false, styled: false };
-  const base = pr.arch ? COWL_BY_ARCH[arch] : pr.shape;
+  const base0 = pr.arch ? COWL_BY_ARCH[arch] : pr.shape;
+  const VAR = variant ? COWL_VARIANTS[arch + '~' + variant] : null;
+  const base = VAR ? Object.assign({}, base0, VAR) : base0;
   let vals = Object.assign({}, base);
   // the fitted engine's size, when there is an engine to measure
   let env = null;

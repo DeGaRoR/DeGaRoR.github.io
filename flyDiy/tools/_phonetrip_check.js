@@ -15,11 +15,16 @@
 //      under the roll-out's screen, and it is built after; with parallel compile it builds behind, as on the desktop.
 //   2. ?profile=phone (trip 'reload', the default until the S20 times the switch): the garage alone (FLYDIY_WORLD 'none'),
 //      Test stores the intent and reloads, as since G3791 - unchanged.
+//   THE GARAGE NEVER DROPS (the user via A0, 30 Nov 01:30: "don't downgrade the garage resolution in any case" - the phone's
+//   render scale, the laptop preset's 0.5, is the flight's only): on both pages the garage is drawn at its pixel ratio of today
+//   (min(devicePixelRatio, 1.75)) and a draw scale of 1 (FLYDIY_AA.report().drawScale) - after the world is built behind it,
+//   after a graphics row is changed in it (GFX.set scale 0.5), after each way back - while the flight draws at the GFX scale.
 // Usage: node --max-old-space-size=8192 tools/_phonetrip_check.js     (several minutes; exit 1 on a failure)
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
-const FILE = 'builds/cub_2026-09-20_corrected.json';
+// (JOIN-PARITY, L40R: the Cub named through the load door, tools/_load_build.js - the page then loads it as its autosave, its own chain)
+const FILE = require('./_load_build.js').VALIDATED.cub.build;
 let bad = 0;
 const ok = (c, s) => { console.log((c ? 'PASS ' : 'FAIL ') + s); if (!c) bad++; };
 async function load(query) {
@@ -34,6 +39,18 @@ async function load(query) {
   return { P, W, R };
 }
 const inShed = W => !!(W.document.body && W.document.body.classList && W.document.body.classList.contains('mode-ws'));
+// the garage's resolution: the canvas's pixel ratio (today's: min(dpr, 1.75), app.js) and the resolve's draw scale (1)
+async function garageRes(P, W, what) {
+  await P.until(() => false, 600);   // (a few frames: the draw scale is set as a frame is drawn)
+  const R = W.FLYDIY_RENDERER, A = W.FLYDIY_AA && W.FLYDIY_AA.report ? W.FLYDIY_AA.report() : null;
+  const pr = R && R.getPixelRatio ? R.getPixelRatio() : NaN, want = Math.min(W.devicePixelRatio || 1, 1.75);
+  ok(inShed(W) && Math.abs(pr - want) < 1e-6 && !!A && A.drawScale === 1, 'the garage keeps its resolution ' + what + ' (pixel ratio ' + pr + ' of ' + want + ', draw scale ' + (A && A.drawScale) + ', the GFX scale ' + (W.GFX && W.GFX.get().scale) + ', buffer ' + (A && A.buf) + ')');
+}
+async function flightRes(P, W, what) {
+  await P.until(() => false, 600);
+  const A = W.FLYDIY_AA && W.FLYDIY_AA.report ? W.FLYDIY_AA.report() : null, g = W.GFX && W.GFX.get().scale;
+  ok(!inShed(W) && !!A && A.drawScale === g && g === 0.5, 'the flight draws at the phone\'s render scale ' + what + ' (draw scale ' + (A && A.drawScale) + ', the GFX scale ' + g + ', buffer ' + (A && A.buf) + ')');
+}
 const trips = W => W.FLYDIY_TRIPS || [];
 async function trip(P, W, kind, press) {
   const n0 = trips(W).length, t0 = Date.now();
@@ -56,21 +73,29 @@ async function trip(P, W, kind, press) {
   const ask = () => W.PHONE_FLY_UX.ask();
   const back = () => W.document.getElementById('bHangar2').click();
   const simT = () => { try { const s = W.FLIGHT_PROBE && W.FLIGHT_PROBE.sim && W.FLIGHT_PROBE.sim(); return s ? +s.t || 0 : NaN; } catch (e) { return NaN; } };
+  await garageRes(P, W, 'at the first garage');
   for (const n of [1, 2]) {
     const o = await trip(P, W, 'rollout', ask);
     ok(o.done && !inShed(W), 'Test ' + n + ' rolls out IN THE PAGE (trip ' + o.ms + ' ms, wall ' + o.wall + ' ms; steps ' + o.ran.join(',') + ')');
     if (n === 1) ok(!!G && G.done && !G.running, 'after the first Test the world is built (garage first ran ' + (G && G.ms) + ' ms' + (G && G.held ? ', under the roll-out\'s screen' : '') + ')');
+    await flightRes(P, W, 'on Test ' + n);
     const s0 = simT(); await P.until(() => false, 4000); const s1 = simT();
     ok(s1 > s0, 'the aeroplane flies on the test field (sim t ' + s0 + ' -> ' + s1 + ')');
     const i = await trip(P, W, 'rollin', back);
     ok(i.done && inShed(W), 'the way back ' + n + ' rolls in to the garage (trip ' + i.ms + ' ms, wall ' + i.wall + ' ms)');
+    await garageRes(P, W, 'after the way back ' + n + ' (the world built behind it)');
   }
+  W.GFX.set('scale', 0.5);
+  await garageRes(P, W, 'after a graphics row changed in it (GFX.set scale 0.5)');
   let intent = null; try { intent = W.sessionStorage.getItem('flydiy.phone.fly'); } catch (e) {}
   ok(R.reload === 0 && R.replace === 0 && !intent, 'nothing reloaded the page (reload ' + R.reload + ', replace ' + R.replace + ', a stored intent ' + !!intent + ')');
   try { P.close(); } catch (e) {}
   // 2. the reload trip, unchanged
   ({ P, W, R } = await load('profile=phone&fleet=0'));
   ok(W.PROFILE.is('trip', 'reload') && W.FLYDIY_WORLD === 'none', 'the default trip: the garage alone (FLYDIY_WORLD ' + W.FLYDIY_WORLD + ')');
+  await garageRes(P, W, 'on the reload trip\'s garage page');
+  W.GFX.set('scale', 0.5);
+  await garageRes(P, W, 'on the reload trip\'s garage page after a graphics row changed in it');
   W.PHONE_FLY_UX.ask();
   await P.until(() => R.reload > 0, 20000);
   let intent2 = null; try { intent2 = W.sessionStorage.getItem('flydiy.phone.fly'); } catch (e) {}

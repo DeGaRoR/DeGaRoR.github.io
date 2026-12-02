@@ -105,6 +105,13 @@ const PAGE = `(() => {
         if (G.p.length < 3) { c.getWorldPosition(V3); let rad = 0; if (c.geometry) { if (!c.geometry.boundingSphere) c.geometry.computeBoundingSphere(); rad = c.geometry.boundingSphere ? c.geometry.boundingSphere.radius : 0; } G.p.push([+V3.x.toFixed(0), +V3.y.toFixed(0), +V3.z.toFixed(0), +rad.toFixed(0), c.isInstancedMesh ? c.count : 0]); } } }
       return r; };
       return scene ? row(scene, 0) : null; },
+    // the car prints (G3543 / WS-107) drawn near (x, z): each print mesh's count, whether it shows, and its instances within r
+    prints: (x, z, r) => { const out = [], M = new THREE.Matrix4(), P = new THREE.Vector3(); if (!scene) return out;
+      scene.traverse(o => { if (!o.isInstancedMesh || !/^premises:carprints/.test(o.name || '')) return; let vis = true; for (let p = o; p; p = p.parent) if (!p.visible) vis = false;
+        o.updateWorldMatrix(true, false); const near = [];
+        for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M); M.premultiply(o.matrixWorld); P.setFromMatrixPosition(M); if (Math.hypot(P.x - x, P.z - z) < r) near.push([+P.x.toFixed(1), +P.y.toFixed(2), +P.z.toFixed(1)]); }
+        out.push({ name: o.name, count: o.count, vis, near: near.length, at: near.slice(0, 10) }); });
+      return out; },
     // the world boxes of what stands at given places (buildings, vehicles): the scene's objects whose own origin is within r
     boxes: (list, r) => { const B = new THREE.Box3(), P = new THREE.Vector3(), out = []; if (!scene) return out;
       const cand = []; scene.traverse(o => { if (o.name && /^(item:|prop:|parkedAt:|shed:|houses:near)/.test(o.name)) cand.push(o); });
@@ -236,13 +243,15 @@ const PAGE = `(() => {
           await rig.frames(90); await rig.settleLoad(); await rig.frames(60);
           if (TAG === 'gview') { const st = await JJ('(() => { const h = GARAGE_ENV._debug().hangar; return JSON.stringify(h.gviewState ? h.gviewState() : null); })()'); (META.steps.gvstate = META.steps.gvstate || {})[shell + '_' + tm] = st; log('gview state ' + shell + ' ' + tm + ': ' + JSON.stringify(st).slice(0, 520));
             const ps = await JJ(STATE_JS); (META.steps.pstate = META.steps.pstate || {})['garage_' + shell + '_' + tm] = ps; log('page state garage ' + shell + ' ' + tm + ': ' + JSON.stringify(ps)); }
-          const V = [['door_out', -HD - 0.3, 1.7, 0, 0], ['door_left', -HD - 0.3, 1.7, 0, -45], ['door_right', -HD - 0.3, 1.7, 0, 45], ['door_high', -HD - 0.3, 4.0, 0, 0], ['inside', HD * 0.55, 2.2, -HWd * 0.25, null], ['back', -HD * 0.55, 1.8, 0, 180], ['back_high', HD - 2.5, (I.dims.EAVE || 6) - 1.3, 0, 180]];   // (back_high: 2.5 m from the window, past the lamps)
+          const V = [['door_out', -HD - 0.3, 1.7, 0, 0], ['door_left', -HD - 0.3, 1.7, 0, -45], ['door_right', -HD - 0.3, 1.7, 0, 45], ['door_high', -HD - 0.3, 4.0, 0, 0], ['inside', HD * 0.55, 2.2, -HWd * 0.25, null], ['back', -HD * 0.55, 1.8, 0, 180], ['back_high', HD - 2.5, (I.dims.EAVE || 6) - 1.3, 0, 180],
+            // (WS-055, the user: "the sand is covering the back half of the large hangar, when inside it": the back half's floor from the door, 3.5 m up, and from a corner)
+            ['back_floor', -HD + 2, 3.5, 0, 0], ['back_floor_c', -HD + 2, 3.5, -HWd + 2, 0]];   // (back_high: 2.5 m from the window, past the lamps)
           for (let vk = 0; vk < VARS.length; vk++) { const VT = TAG + (vk ? 'v' + vk : '');
             if (TAG === 'gview' && VARS.length > 1) { await rig.ev('Object.assign(GARAGE_VIEW.S, ' + JSON.stringify(Object.assign({}, S0G, VARS[vk] || {})) + ')'); await rig.frames(90); log('variant ' + vk + ': ' + JSON.stringify(VARS[vk])); }
             else if (vk) break;
           for (const [vn, lx, ey, lz, az] of (vk ? V.filter(q => VARV.includes(q[0])) : V)) {
             // (back: the eye looks at the back wall's high window from the floor; back_high: level through it, the eye at its height)
-            const a = az === null ? -Math.atan2(HWd * 0.25, HD * 1.55) : az * Math.PI / 180, t = vn === 'back' ? [HD, (I.dims.EAVE || 6) - 1.3, 0] : vn === 'back_high' ? [HD + 50, ey - 1.0, 0] : [lx - Math.cos(a) * 50, ey - 1.0, lz - Math.sin(a) * 50];
+            const a = az === null ? -Math.atan2(HWd * 0.25, HD * 1.55) : az * Math.PI / 180, t = vn === 'back' ? [HD, (I.dims.EAVE || 6) - 1.3, 0] : vn === 'back_high' ? [HD + 50, ey - 1.0, 0] : vn === 'back_floor' ? [HD * 0.5, 0, 0] : vn === 'back_floor_c' ? [HD * 0.5, 0, HWd * 0.3] : [lx - Math.cos(a) * 50, ey - 1.0, lz - Math.sin(a) * 50];
             await rig.ev('FLYDIY_ROOM_EYE(' + JSON.stringify([lx, ey, lz]) + ', ' + JSON.stringify(t) + ')'); await rig.frames(16);
             await gshot(VT + '_' + tm + '_' + shell + '_' + vn, { kind: 'garage', tag: VT, time: tm, shell, view: vn, eyeRoom: [lx, ey, lz], az: az === null ? +(a * 180 / Math.PI).toFixed(1) : az });
           }
@@ -259,7 +268,17 @@ const PAGE = `(() => {
     }
     // a run that asked for the garage's pictures only ends here (no flight)
     if (!DO.some(k => k !== 'garage')) { META.done = true; META.seconds = Math.round((Date.now() - t0) / 1000); save(); log('done (the garage only): ' + META.grabs.length + ' grabs, ' + (META.blank || 0) + ' blank, ' + META.seconds + ' s'); await rig.close(); process.exit(0); }
-    await rig.fly(); await rig.pause();
+    // THE ROLL-OUT'S COVER (WS-107's 00:27 slot, 30 Nov): the boot's cover now lifts at ~50 s and the world round the stand (the
+    // impostor bake among it) streams in under the ROLL-OUT's cover instead - still up 70 s later, so rig.fly's 8 Go presses all
+    // returned at app.js's BOOT-LOOP-GUARD and nothing flew (29 Nov the same work sat inside a 246 s boot). One press, then the
+    // cover is waited for (up to 6 min, BOOT.state 'gone'), then the usual presses. (page-rig-fly, 1 Dec: rig.fly waits for the
+    // cover itself now; this stays as the belt to its braces)
+    if (!rig.flying) { await rig.fly({ tries: 1, need: false });
+      if (!rig.flying) { const tc = Date.now(); let bs = '';
+        while (Date.now() - tc < 360000) { bs = await rig.ev("window.BOOT ? BOOT.state : 'none'"); if (bs === 'gone' || bs === 'none') break; await new Promise(r => setTimeout(r, 2000)); }
+        log('the roll-out cover: ' + bs + ' after ' + Math.round((Date.now() - tc) / 1000) + ' s'); } }
+    if (!rig.flying) await rig.fly();
+    await rig.pause();
     // the player's aeroplane off the stand: on the ground 30 m BEHIND the large hangar, paused - out of every door view and off the
     // apron (slot 1, 22 Nov: with it placed 400 m up and hidden the page stopped answering; nothing is hidden or lifted now)
     { const SL = S[S.length - 1], q = toWorld(SL, SL.HD + 30, 0); await rig.place(q[0], q[1], 1.2, 30); }   // (the LAST shed of the site: one shed is its own last)
@@ -379,6 +398,37 @@ const PAGE = `(() => {
     }
 
     if (DO.includes('ground') && !groundDone) await ground(await setTime(TIMES.includes('noon') ? 'noon' : 'now'));
+
+    // ---- AERIAL (WS-107, the user 29 Nov: "past the ring where shadows are drawn, there's nothing"): the vehicles in front of the sheds
+    // from the air, 12 deg down, from 250 / 600 / 1000 m out of the doors (and 600 m 60 deg aside), the AIRCRAFT PLACED AT THE EYE - the
+    // sun map (+-540 m) follows the aircraft, so past 540 m the cars are outside it, as in flight. A narrow lens (20 / 10 deg) so a car
+    // is pixels. One run per URL flag (--q 'gview=0&vehprints=0' and without) is the A/B of the cars' prints. Run it on its own:
+    // it moves the aircraft (--do aerial).
+    if (DO.includes('aerial')) {
+      const VK = /^(auto_|car_|truck_|machine_|tractor_)/, V = (M.objects || []).filter(o => VK.test(o.key || '') && Math.hypot(o.x - M.mid.x, o.z - M.mid.z) < 300);
+      if (!V.length) log('aerial: no vehicle within 300 m of the sheds');
+      else {
+        const tx = V.reduce((a, o) => a + o.x, 0) / V.length, tz = V.reduce((a, o) => a + o.z, 0) / V.length, ty = await JJ(`FLIGHT_PROBE.world().terrainH(${tx}, ${tz})`);
+        const d0 = [S[0].doorDir.x, S[0].doorDir.z], P = Math.PI / 180; let n = 0;
+        META.steps.aerial = { target: [+tx.toFixed(1), +ty.toFixed(1), +tz.toFixed(1)], vehicles: V.map(o => o.key), views: [] };
+        // (a600t: 35 deg down, the prints seen from above as a pilot overhead sees them - from 12 deg the body hides most of each)
+        for (const [vn, dist, az, fov, pd] of [['a250', 250, 0, 20, 12], ['a600', 600, 0, 10, 12], ['a600t', 600, 0, 10, 35], ['a1000', 1000, 0, 10, 12], ['a600s', 600, 60, 10, 12]]) {
+          const pit = pd * P, a = az * P, dx = d0[0] * Math.cos(a) - d0[1] * Math.sin(a), dz = d0[0] * Math.sin(a) + d0[1] * Math.cos(a);
+          const ex = tx + dx * dist, ez = tz + dz * dist, ey = ty + dist * Math.tan(pit), gy = await JJ(`FLIGHT_PROBE.world().terrainH(${ex}, ${ez})`);
+          // the aircraft 50 m BEHIND the eye (away from the cars), at its height: the sun map still centres within 50 m of the eye, and
+          // the eye is out of the cabin (30 Nov: placed AT the eye, grab's craft hide left the seat in front of every lens)
+          const px = ex + dx * 50, pz = ez + dz * 50, gp = await JJ(`FLIGHT_PROBE.world().terrainH(${px}, ${pz})`);
+          await rig.place(px, pz, Math.max(20, ey - gp));
+          { await rig.frames(40); const pr = await JJ(`JSON.stringify(GV.prints(${tx}, ${tz}, 300))`); log('aerial ' + vn + ' prints: ' + JSON.stringify(pr)); (META.steps.aerialPrints = META.steps.aerialPrints || {})[vn] = pr; }
+          for (const tm of TIMES) { await setTime(tm);
+            await rig.ev('GV.over = { fov: ' + fov + ' }');
+            await eyeAt(ex, ey, ez, yawOf(-dx, -dz), -pit, 40);
+            await grab('aerial_' + tm + '_' + vn, { kind: 'aerial', time: tm, view: vn, dist, az, fov, eye: [ex, ey, ez], target: [tx, ty, tz], q: opt('q', 'gview=0') }); n++;
+            await rig.ev('GV.over = null'); }
+          META.steps.aerial.views.push({ vn, dist, az, fov, pitch: pd, craftAt: rig.plane && rig.plane.target }); save(); log('aerial ' + vn + ': ' + dist + ' m'); }
+        log('aerial: ' + n + ' grabs, ' + V.length + ' vehicles round ' + META.steps.aerial.target);
+      }
+    }
 
     // ---- what stands near: its real triangles, and its picture from each door's direction ----------------------------------------
     // (the buildings and vehicles are the game's own generators and array materials: no exporter of their materials would stay true.

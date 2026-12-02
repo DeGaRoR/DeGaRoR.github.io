@@ -1071,10 +1071,14 @@ function buildViewer(core) {
   // pictures when the roll-out screen opens). An <img src> under display:none
   // is still fetched: all nine pictures used to race the boot's own bytes.
   const esc = t => String(t || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  // LOADING-SHOTS-2 (29 Nov): the pictures are whole 32:9 frames; the page cuts them per screen (object-fit: cover)
+  // around the row's focus `fx` (the aeroplane's x in %), so a narrow screen keeps the aeroplane, not the empty sky
   const figures = shots.map((r, i) => {
     const set = r.set === 'world' ? 'rollout' : 'garage';
     const img = i === 0 ? `src="${r.src}" fetchpriority="high"` : `data-src="${r.src}"`;
-    return `<figure class="bs" data-set="${set}"${r.txt ? ` data-txt="${esc(r.txt)}"` : ''}><img ${img} alt="" decoding="async"><figcaption>${esc(r.cap)}</figcaption></figure>`;
+    const fx = Number.isFinite(r.fx) ? Math.max(0, Math.min(100, r.fx)) : null;
+    const pos = fx === null ? '' : ` style="object-position:${fx}% 50%;transform-origin:${fx}% 55%"`;
+    return `<figure class="bs" data-set="${set}"${fx === null ? '' : ` data-fx="${fx}"`}${r.txt ? ` data-txt="${esc(r.txt)}"` : ''}><img ${img}${pos} alt="" decoding="async"><figcaption>${esc(r.cap)}</figcaption></figure>`;
   }).join('\n');
   let bodyHtml = fillGameName(read(path.join(VIEW_DIR, V.body)), V.body);
   bodyHtml = fill(bodyHtml, 'SHOTS', figures);

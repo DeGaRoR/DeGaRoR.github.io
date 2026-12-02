@@ -302,6 +302,7 @@ const XRAY_A = 0.12;
 // their own: a cowl at 0.15 over a fuselage at 0.12 is two x-rays, and the
 // eye reads the difference as the cowl still being there.
 VIEW.xrayA = XRAY_A;
+const COWL_GHOST = 0.15;   // WS-147: the ghost cowl's dial, "transparent, or almost" (G113.4's value; the builder's toggle now)
 // (G1985: the one list, _cage_gen.js's - cageGlazedM2 measures the same set)
 const GLASSM = G.CAGE_GLASS_MATS;
 const INTSKIN = new Set(['plywood', 'cloth', 'composite', 'toele', 'headliner', 'cabWall']);   // + CABIN-INTERIOR's split
@@ -1545,6 +1546,7 @@ function updateDims(box, FS) {
 // and the page's post chain (the layers): ~0.5 + ~0.45 s for a larger aeroplane, which as one task was the longest
 // of parked.js's captures under the roll-out screen (applySpecSteps). build() runs it to the end - every slider,
 // every door, exactly as before.
+let cabinCover = () => {};   // QOL 5 / WS-040: the cabin's darkening set for this build and this view (set in the build)
 function build() {
   // PERF-SLIDERS: a plain build may have changed the build itself (the rows' timed previews are forgotten); a drag tick
   // over the budget keeps the value only (HELD), or builds the row's own layers (LITE: BUDGET.lite)
@@ -2352,6 +2354,8 @@ function drainLate() {
 // layers published in), a chain that threw or never recorded, `?garage=old`, CAGE_UI.releaseFast = false.
 // GATE INSTANT drags and releases each row, then builds the same rows the long way: SAME.
 // the P keys the build reads outside the layers (grep `P.` in this file) and the view's switches the mesh is made by
+let VIEW_ONLY = 0;
+function viewOnly(fn) { VIEW_ONLY++; try { return fn(); } finally { VIEW_ONLY--; } }
 const PRE_KEYS = ['planeScale', 'hgFinish', 'explodeD', 'intOn', 'intDash', 'skinOn', 'noseDeck', 'glazeOn', 'glazeMat', 'whProfile',
   'skylight', 'mirror', 'memRise', 'memPitch', 'memFast', 'memDia', 'intCons', 'doorPax', 'doorOn'];
 const preKey = () => {
@@ -2690,6 +2694,8 @@ function* buildSteps() {
   // frame's station range (cage units) for the row-hover highlight
   meshObj.userData.frameZones = G.cageFrameZones ? G.cageFrameZones(spec) : null;
   if (window.CAGE_UI) window.CAGE_UI.frames = spec.frames || null;
+  // WS-103: the rod truss's derived cabin-side heights (cageInterior), the follow readout of its two rows
+  if (window.CAGE_UI) window.CAGE_UI.taperRoot = (s && s.taperRoot) || null;
   // T2.2: the windows the spec REFUSED (overlaps), for the rows' notes
   if (window.CAGE_UI) window.CAGE_UI.windowsRefused = (spec.windows || []).filter(w => w.refused);
   // T2.2: THE GLAZED AREA, measured on the sheet the skin is drawn from —
@@ -2802,9 +2808,15 @@ function* buildSteps() {
     // THE CABIN'S DARKNESS FOLLOWS THE GLAZING (G206.1): a glazed cabin
     // keeps the lab's whole darkness, an open one (no pane drawn) keeps
     // less — there is still a combing and a floor over it
-    if (A0 && A0.aeroSetCabin)
-      A0.aeroSetCabin(THREE, { coverage: A0.aeroCabinCoverage ? A0.aeroCabinCoverage(Object.keys(GLASS_EXT).length > 0, P)
+    // (QOL 5 / WS-040: and the CUT-AWAY view opens it - its inside is looked at from outside: 0 while the cut is on; the
+    // flown model never has the cut. cabinCover() is called again by the cutaway's own switch)
+    cabinCover = () => {
+      if (!(A0 && A0.aeroSetCabin)) return;
+      const cutOn = !!($('cutaway') && $('cutaway').checked);
+      A0.aeroSetCabin(THREE, { coverage: cutOn ? 0 : A0.aeroCabinCoverage ? A0.aeroCabinCoverage(Object.keys(GLASS_EXT).length > 0, P)
                                                              : Object.keys(GLASS_EXT).length ? 1 : 0.4 });   // WS-039
+    };
+    cabinCover();
   } catch (e) {}
   try { buildMatPanel(); decRange(); decApplyRanges(); applyDecals(); }
   catch (e) { console.error('CAGE_UI: the finish panels did not build —', e); }
@@ -3569,12 +3581,38 @@ fillPresetSel();
       dd.querySelector('.v').textContent = (+e.target.value).toFixed(2);
       build();
     };
+    return dd;
   };
   mkA('glass α', 'glassA');
   mkA('fuselage α', 'bodyA');
   mkA('int skin α', 'skinA');
   mkA('structure α', 'structA');
-  mkA('cowl α', 'cowlA');          // see the engine through the shell (G29)
+  const cowlRow = mkA('cowl α', 'cowlA');          // see the engine through the shell (G29)
+  // GHOST COWL (WS-147, the user 1 Dec: "These views should not enable or disable auto, always manual and stay
+  // there"): the engine's ghost (G113.4) was switched on BY SELECTING the engine in the livery view; it is the
+  // builder's own toggle now, off by default, and nothing but this box turns it on or off. On: the cowl dial to
+  // COWL_GHOST ("transparent, or almost"), unless the builder already sees further through it; off: the dial back to
+  // what it was, unless the builder moved it meanwhile (then it is theirs). The dial's slider moves with it.
+  {
+    const dg = document.createElement('div'); dg.className = 'r';
+    dg.title = 'See the engine through an almost transparent cowl - stays as set until you untick it';
+    dg.innerHTML = `<span class="k">ghost cowl</span>
+      <label style="flex:none"><input type="checkbox" id="cowlGhost"${VIEW.cowlGhost ? ' checked' : ''}></label>`;
+    det.appendChild(dg);
+    dg.querySelector('input').onchange = e => {
+      VIEW.cowlGhost = e.target.checked ? 1 : 0;
+      if (VIEW.cowlGhost) {
+        if (VIEW.cowlA > COWL_GHOST) { VIEW.cowlGhostWas = VIEW.cowlA; VIEW.cowlA = COWL_GHOST; }
+      } else {
+        if (VIEW.cowlA === COWL_GHOST && VIEW.cowlGhostWas != null) VIEW.cowlA = VIEW.cowlGhostWas;
+        VIEW.cowlGhostWas = null;
+      }
+      const ci = cowlRow.querySelector('input'), cv = cowlRow.querySelector('.v');
+      if (ci) ci.value = VIEW.cowlA;
+      if (cv) cv.textContent = (+VIEW.cowlA).toFixed(2);
+      build();
+    };
+  }
   // SEE INSIDE — the five dials in one gesture, plus the click-through the
   // dials never had. It is a CHECKBOX and not a sixth slider on purpose: the
   // dials are for looking, this is for working on what is underneath.
@@ -3587,7 +3625,7 @@ fillPresetSel();
     det.appendChild(dx);
     dx.querySelector('input').onchange = e => {
       VIEW.xray = e.target.checked ? 1 : 0;
-      build();
+      viewOnly(build);   // (TANK-LOOP: a view, not a design: no bench pass, no commit)
     };
   }
   const d = document.createElement('div'); d.className = 'r';
@@ -3602,6 +3640,7 @@ fillPresetSel();
       ? [new THREE.Plane(new THREE.Vector3(1, 0, 0), 0)] : [];
     else if (window.CAGE_WINGSTRUCT) window.CAGE_WINGSTRUCT.cut(e.target.checked);
     if (window.CAGE_WINGSTRUCT) window.CAGE_WINGSTRUCT.sync();
+    try { cabinCover(); } catch (e2) {}   // (QOL 5 / WS-040: the cut opens the cabin)
     draw();
   };
   const dl = document.createElement('div'); dl.className = 'r';
@@ -4454,7 +4493,7 @@ const DEC = (typeof window !== 'undefined' && window.AEROSKIN
   regFont: 0,             // an index into AEROSKIN.AERO_DEC_FONTS
   // LIVERY-TEXT (9 Nov): the registration takes a text piece's controls - a face (null: the old row above), bold,
   // italic, slant, an outline (null: none) and the side (0 both, 1 left, 2 right); aeroskin AERO_DEC_DEF's own
-  regFace: null, regB: 1, regI: 0, regSl: 0, regLine: null, regSide: 0,
+  regFace: null, regB: 1, regI: 0, regSl: 0, regLine: null, regSide: 0, regLineW: null,
   // CARBON-CUB-LIVERY (16 Nov): the registration's drop shadow (aeroskin AERO_DEC_DEF's regShd*): on, its colour (null:
   // near-black), its offset to the reader's right and down, in fractions of the letters' height
   regShd: 0, regShdCol: null, regShdX: 0.06, regShdY: 0.08,
@@ -5399,9 +5438,19 @@ function buildDecPanel() {
       wellRecent(w);
       const lk = () => { const v = DEC[q + 'Line']; c.checked = v != null; w.disabled = v == null; w.style.opacity = v == null ? '.35' : '';
         w.value = '#' + ((v != null ? v : 0xffffff) >>> 0).toString(16).padStart(6, '0'); };
-      c.onchange = () => { DEC[q + 'Line'] = c.checked ? parseInt(w.value.slice(1), 16) : null; lk(); decSavePrefs(); applyDecals(); draw(); };
+      c.onchange = () => { DEC[q + 'Line'] = c.checked ? parseInt(w.value.slice(1), 16) : null; lk(); if (SYNC[q + 'LineW']) SYNC[q + 'LineW'](); decSavePrefs(); applyDecals(); draw(); };
       w.oninput = () => { if (DEC[q + 'Line'] == null) return; DEC[q + 'Line'] = parseInt(w.value.slice(1), 16); decSavePrefs(); applyDecals(); draw(); };
       r.appendChild(c); r.appendChild(w); SYNC[q + 'Line'] = lk; DEC_RELOAD.push(lk); lk();
+    }
+    // WS-054 (2 Dec, the user): THE OUTLINE'S WIDTH - x the keyline's own width (1 = as before; unset is 1)
+    {
+      const r = row('outline width', 'the width of the keyline, x its usual - with the outline on', parent);
+      const i = document.createElement('input'); i.type = 'range'; i.min = '0.25'; i.max = '4'; i.step = '0.05';
+      const v = document.createElement('span'); v.className = 'v';
+      const lk = () => { const on = DEC[q + 'Line'] != null, k = +DEC[q + 'LineW'] > 0 ? +DEC[q + 'LineW'] : 1;
+        i.value = String(k); v.textContent = k.toFixed(2); i.disabled = !on; r.style.opacity = on ? '' : '.45'; };
+      i.oninput = () => { const k = +i.value; DEC[q + 'LineW'] = Math.abs(k - 1) < 1e-9 ? null : k; v.textContent = k.toFixed(2); decSavePrefs(); applyDecals(); draw(); };
+      r.appendChild(i); r.appendChild(v); SYNC[q + 'LineW'] = lk; DEC_RELOAD.push(lk); TXT_LOOK.push(lk); lk();
     }
     pick('sides', q + 'Side', ['both, each reading right', 'the left side only', 'the right side only'],
          'a marking is on both flanks, reading the right way on each - or on one side only', null, parent);
@@ -5946,6 +5995,32 @@ function buildDecPanel() {
     }
   };
   decApplyRanges();
+
+  // QOL 2 / WS-050 / WS-093 (2 Dec, the user via A0: "projection type at the TOP; the drop shadow in its own group,
+  // separate from the registration and the other params (position -> size -> detail)"): THE ROWS IN READING ORDER, set
+  // after the panel is built (the rows' own wiring - the locks, the syncs, the greys - is untouched; only their place
+  // moves). Every block: what it is (its first row), then where it is projected ('goes on', 'projected as'); the
+  // registration then its position (station, height on side, turn), then its size (height, width, the lock), then the
+  // detail as before; the drop shadow's three rows are their own block ('shd': the FINISH view's own heading).
+  {
+    const labOf = e => { const k = e && e.querySelector && e.querySelector(':scope > span.k'); return k ? k.textContent : null; };
+    const after = (at, labs, pool) => {
+      for (const l of labs) { const e = pool.find(x => labOf(x) === l); if (e && e !== at) { at.after(e); at = e; } }
+      return at;
+    };
+    // the registration: its rows sit on the panel's body, tagged 'reg'
+    const reg = [...body.children].filter(e => e.dataset && e.dataset.dec === 'reg');
+    const head = reg.find(e => labOf(e) === 'registration');
+    if (head) after(head, ['goes on', 'projected as', 'station', 'height on side', 'turn', 'height', 'width', 'lock ratio'], reg);
+    const shd = ['drop shadow', 'shadow right', 'shadow down'].map(l => reg.find(e => labOf(e) === l)).filter(Boolean);
+    const wingTop = reg.find(e => labOf(e) === 'on the wing top');
+    for (const e of shd) { e.dataset.dec = 'shd'; if (wingTop) wingTop.before(e); }
+    // every layer's own group (the lettering, the kit's layers, the stickers): its projection after its first row
+    for (const det of body.querySelectorAll('details')) {
+      const rows = [...det.children].filter(e => e.classList && e.classList.contains('r'));
+      if (rows.length > 2) after(rows[0], ['goes on', 'projected as'], rows);
+    }
+  }
 }
 
 function buildMatPanel() {
@@ -6652,7 +6727,12 @@ window.CAGE_UI = { P, build, buildCg, releaseFlush, repaint, draw, applyPreset, 
   // G208: the certification stickers ride the decal list through aeroskin's
   // AERO_EXTRA_DECALS hook; when a certificate is awarded or withdrawn the
   // bench asks for the list to be rebuilt, which is this call
-  redecal: () => { try { applyDecals(); draw(); } catch (e) {} } };
+  redecal: () => viewOnly(() => { try { applyDecals(); draw(); } catch (e) {} }),
+  // TANK-LOOP (PERF-LEAD 2 Dec): A BUILD THAT CHANGES HOW THE AEROPLANE IS SHOWN, NOT WHAT IT IS (the stickers' decal pass,
+  // the capture's view neutralised and put back, see inside): the page's CAGE_ON_BUILD reads `viewOnly` and leaves the
+  // bench and the autosave alone - the design did not move, and on the phone each of those was a bench pass and a 4.5 s
+  // commit with no hand on anything
+  viewOnly, get viewOnlyNow() { return VIEW_ONLY > 0; } };
 // THE ROWS EXIST NOW, and the game's editor can take them. It runs BEFORE the
 // first build(): the panel it builds is what the build's own applyRowVis pass
 // then decides the visibility of, and doing it the other way round would show

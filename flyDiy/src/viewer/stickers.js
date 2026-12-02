@@ -512,7 +512,25 @@ function stickerDilate(g, x, y, w, h, rounds) {
 
 // the bench calls this when a certificate is awarded or withdrawn: the strip
 // is rebuilt on the next decal pass, which the editor is asked for now
+// TANK-LOOP (PERF-LEAD 2 Dec, the user's DC-3 on the phone: "the plane recomputes CONSTANTLY"): ONLY A STRIP THAT CHANGED
+// IS DRAWN AGAIN. The bench calls this on every result it settles or supersedes - a quiet re-check settles each of its
+// checks - and redecal is the editor's decal pass AND its draw: CAGE_ON_BUILD each time (BENCH_DIRTY, a garage commit).
+// One drag after a bench run: 6 of the 9 builds that followed with no hand were these, the stickers the same before and
+// after. What the vinyls say - each certificate's id and date in the strip's order, the master's date and the
+// registration - is the refresh's key; the same key: nothing to draw
+let refreshKey = null;
+function stickerKeyNow() {
+  try {
+    const st = (typeof window !== 'undefined' && typeof window.BENCH_STATE === 'function') ? window.BENCH_STATE() : null;
+    const by = {}; for (const c of (st && st.certs) || []) if (c && c.id) by[c.id] = c;
+    return STICKER_ORDER.map(id => by[id] ? (id + '@' + (by[id].when || '')) : '-').join('|') +
+      '#' + (st && st.passed ? stickerMasterDate(st) + '|' + stickerReg() : '-');
+  } catch (e) { return null; }
+}
 function stickerRefresh() {
+  const k = stickerKeyNow();
+  if (k != null && k === refreshKey) return;
+  refreshKey = k;
   stickerSig = null; masterSig = null;
   try {
     if (typeof window !== 'undefined' && window.CAGE_UI && window.CAGE_UI.redecal)

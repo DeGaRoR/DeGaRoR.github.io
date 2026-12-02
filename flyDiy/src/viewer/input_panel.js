@@ -140,7 +140,19 @@
                            ' · water rudders ' + (st.wr === 0 ? 'UP' : st.wr === 1 ? 'DOWN' : 'AUTO'); },
   };
   function optRow(g) {
-    if (g !== 'ground' || typeof inp.opt !== 'function') return null;
+    if (typeof inp.opt !== 'function') return null;
+    // WS-163: THE STICK FEEL (input.js OPTS.feel): 0 linear (the stick straight onto the surface) .. 1 the softest round
+    // neutral; full travel is full travel at every setting
+    if (g === 'flying') {
+      const w = el('label', 'opt'), r = el('input', null), v = el('span', null);
+      r.type = 'range'; r.min = '0'; r.max = '1'; r.step = '0.05'; r.value = String(inp.opt('feel') ?? 0.5);
+      const say = () => { v.textContent = 'stick feel ' + (+r.value).toFixed(2) + ' - softer round the centre, full travel kept (0 = linear)'; };
+      r.oninput = () => { inp.setOpt('feel', +r.value); say(); };
+      r.onchange = () => r.blur();
+      say(); w.appendChild(r); w.appendChild(v);
+      return w;
+    }
+    if (g !== 'ground') return null;
     const w = el('label', 'opt'); const c = el('input', null); c.type = 'checkbox'; c.checked = !!inp.opt('brakeSteer');
     c.onchange = () => { inp.setOpt('brakeSteer', c.checked); c.blur(); };
     w.appendChild(c);

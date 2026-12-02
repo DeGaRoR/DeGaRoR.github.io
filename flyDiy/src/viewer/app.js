@@ -142,7 +142,7 @@
         // G2917 (the user's island-long road): a road's or an area's edit re-samples the ground under the box it MOVED (the
         // editor's changeBox, premises frame) - an island road's own box was the island; a strip's grade reaches its whole
         // shoulder, and a load or a reset the extent, as before
-        onRebuilt: (layer, ground, bb) => { const o = world.premises.overlay; if (layer === 'objects') return;   /* (G3008: a placed object changes no strip - every strip was taken down and stood again on each object's edit) */ if (ground === false) { if (window.WORLD && window.WORLD.repaintStrips) window.WORLD.repaintStrips(null); return; } if (o && window.WORLD && window.WORLD.refreshGround) { const F = o.frame, e = (bb && layer && isFinite(bb.x0) && isFinite(bb.x1)) ? bb : o.extent, c = [F.toWorld(e.x0, e.z0), F.toWorld(e.x1, e.z0), F.toWorld(e.x1, e.z1), F.toWorld(e.x0, e.z1)]; const wb = { x0: Math.min(...c.map(q => q[0])), z0: Math.min(...c.map(q => q[1])), x1: Math.max(...c.map(q => q[0])), z1: Math.max(...c.map(q => q[1])) }; window.WORLD.refreshGround(wb); if (window.WORLD.repaintStrips) window.WORLD.repaintStrips(wb); } if (window.TREE_FILL && window.TREE_FILL.vegChanged) window.TREE_FILL.vegChanged(); },   // G1385: the cover polygons' vegetation
+        onRebuilt: (layer, ground, bb) => { const o = world.premises.overlay; if (layer === 'objects') return;   /* (G3008: a placed object changes no strip - every strip was taken down and stood again on each object's edit) */ if (ground === false) { if (window.WORLD && window.WORLD.repaintStrips) window.WORLD.repaintStrips(null); return; } if (o && window.WORLD && window.WORLD.refreshGround) { const F = o.frame, e = (bb && layer && isFinite(bb.x0) && isFinite(bb.x1)) ? bb : o.extent, c = [F.toWorld(e.x0, e.z0), F.toWorld(e.x1, e.z0), F.toWorld(e.x1, e.z1), F.toWorld(e.x0, e.z1)]; const wb = { x0: Math.min(...c.map(q => q[0])), z0: Math.min(...c.map(q => q[1])), x1: Math.max(...c.map(q => q[0])), z1: Math.max(...c.map(q => q[1])) }; window.WORLD.refreshGround(wb); if (window.WORLD.repaintStrips) window.WORLD.repaintStrips(wb); if (window.TREE_FILL && window.TREE_FILL.replantBox) window.TREE_FILL.replantBox(wb); }   /* WS-117: the plants over the moved ground replant on it */ if (window.TREE_FILL && window.TREE_FILL.vegChanged) window.TREE_FILL.vegChanged(); },   // G1385: the cover polygons' vegetation
       });
       PREM.open = true;
       $('bPause').textContent = 'Resume'; $('bPause').classList.add('on');
@@ -1296,10 +1296,16 @@
   // includes them. Light counts key every lit program. Dress each compile task
   // exactly like the cube draw, then restore before yielding to another task.
   const probePadPool = { point: [], spot: [] };
+  // THE AIRCRAFT'S LIGHT STAND-INS (craftLightsGuess, syncLightLayout): one group, held here so the cube's dress (below, it can
+  // run at boot) can set it aside - the cube excludes the subjects and their lights, so it must not see their stand-ins either
+  const LSI = { by: new Map(), m: null, n: 0, sig: null };
   function probeLightPadding(subjects) {
     const enabled = typeof window !== 'undefined' && (window.FLYDIY_PROBE_PAD === true ||
       (window.FLYDIY_PROBE_PAD !== false && /[?&]probepad=1(&|$)/.test(location.search)));
-    if (!enabled || craftInProbe || !hangarScene) return () => {};
+    const sg0 = hangarScene && LSI.by.get(hangarScene), aside = !!(sg0 && sg0.parent === hangarScene);
+    if (aside) hangarScene.remove(sg0);
+    const back = () => { if (aside && !sg0.parent) hangarScene.add(sg0); };
+    if (!enabled || craftInProbe || !hangarScene) return back;
     const count = { point: 0, spot: 0 }, seen = new Set();
     for (const subject of subjects) {
       if (!subject || !subject.traverseVisible) continue;
@@ -1321,20 +1327,47 @@
       }
       hangarScene.add(light); added.push(light);
     }
-    return () => { for (const light of added) hangarScene.remove(light); };
+    return () => { for (const light of added) hangarScene.remove(light); back(); };
+  }
+  // THE CUBE WITH ONE PLAIN MATERIAL (29 Nov, the user: "ok, do the cube with one plain material"; ?cubeplain=0 the old way): the
+  // room's reflection cube drew every lit material of the shed again for its own target - 89 programs of a 502-program cold load
+  // (the census, 15:08). While the cube compiles and draws, each lit mesh wears a Lambert stand-in with its colour, its map, its
+  // emissive and its side (made once per material, its values copied at every swap: the ground bounce scales the colours first),
+  // so the cube links a handful of Lambert programs. What the paint and the glass reflect loses the shed's normal and roughness
+  // detail at 256 px; the lamps, the colours and the room's light stay
+  const CUBE_PLAIN = !/[?&]cubeplain=0(?:&|$)/.test(typeof location !== 'undefined' ? location.search : '');
+  const cubeProxy = new WeakMap();
+  function cubePlainOf(m) {
+    if (!m || !(m.isMeshStandardMaterial || m.isMeshPhysicalMaterial || m.isMeshPhongMaterial || m.isMeshLambertMaterial) || m.isShaderMaterial) return m;
+    let p = cubeProxy.get(m);
+    if (!p) { p = (typeof MATLIB !== 'undefined' ? MATLIB : require('./matlib.js')).make(THREE, 'lambert', {}, 'garage / env cube / plain stand-in'); cubeProxy.set(m, p); }  // pre-ok: copies its own material's colour and emissive (already x P), below
+    p.color.copy(m.color); p.map = m.map || null; if (m.emissive) p.emissive.copy(m.emissive); else p.emissive.setRGB(0, 0, 0); p.emissiveMap = m.emissiveMap || null;
+    p.emissiveIntensity = m.emissiveIntensity != null ? m.emissiveIntensity : 1; p.alphaMap = m.alphaMap || null; p.alphaTest = m.alphaTest || 0;   // pre-ok: its own material's intensity (that material carries P)
+    p.side = m.side; p.transparent = m.transparent; p.opacity = m.opacity; p.depthWrite = m.depthWrite; p.vertexColors = m.vertexColors; p.visible = m.visible;
+    return p;
+  }
+  function cubePlainSwap(S) {
+    if (!CUBE_PLAIN || !S) return () => {};
+    const back = [];
+    S.traverseVisible(o => { if (!o.isMesh || !o.material) return; const m = o.material;
+      const p = Array.isArray(m) ? m.map(cubePlainOf) : cubePlainOf(m);
+      if (p !== m) { back.push([o, m]); o.material = p; } });
+    return () => { for (let i = back.length - 1; i >= 0; i--) back[i][0].material = back[i][1]; };
   }
   function probeCompileDress(fn) {
     const subjects = [craft, edSit, refSit, bpSit], was = subjects.map(o => o && o.visible);
     const shafts = hangar && hangar.shafts, shWas = shafts && shafts.visible;
     const mask = camera.layers.mask;
-    let unpad = () => {};
+    let unpad = () => {}, unplain = () => {};
     try {
       camera.layers.mask = 1;   // a CubeCamera's default layer; no UI or shadow helper layers
       if (shafts) shafts.visible = false;
       unpad = probeLightPadding(subjects);
       if (!craftInProbe) subjects.forEach(o => { if (o) o.visible = false; });
+      unplain = cubePlainSwap(hangarScene);
       return fn();
     } finally {
+      unplain();
       unpad();
       camera.layers.mask = mask;
       if (shafts) shafts.visible = shWas;
@@ -1503,13 +1536,14 @@
         gWas.push([m, m.color.clone()]);
         m.color.multiplyScalar(gb);
       }
+      const unplain = cubePlainSwap(hangarScene);   // (after the ground bounce scaled the colours: the stand-ins copy them)
       try { if (part === 'face') {
         // G2662: ONE FACE - the CubeCamera's own update (its targets, its faces' order, the mip rule on the last), the other
         // five renders skipped; the subjects hidden and the ground scaled around this face exactly as around all six
         const rr = renderer.render, want = cam.children[o.face];
         renderer.render = function (sc, c) { if (c === want) return rr.apply(this, arguments); };
         try { cam.update(renderer, hangarScene); } finally { renderer.render = rr; }
-      } else cam.update(renderer, hangarScene); } finally { unpad(); }
+      } else cam.update(renderer, hangarScene); } finally { unplain(); unpad(); }
       for (const [m, c0] of gWas) m.color.copy(c0);
       hangar.shafts.visible = shWas;
       subjects.forEach((o, i) => { if (o) o.visible = subWas[i]; });
@@ -4144,7 +4178,24 @@
             // elongates and shrinks between two fixed attachments. The
             // first cut weighted by distance-from-axle over the unit's
             // own extent, which let the fuselage end drift.
-            if (pt.root) {
+            // WS-111 (the user, 29 Nov: a vee leg's aft fitting and its shock's body pin "move on the skin when landing"):
+            // A LINK LEG'S MEMBERS, EACH FROM ITS OWN FIXED END (_gear_gen legLink). A vertex takes the NEAREST member's
+            // weight at its projection along it: a tube's fitting stays put (0) and its axle end rides the node (1), the
+            // shock's body pin stays and its foot moves with the leg it is lashed to. Absent: the one line below, as before
+            if (Array.isArray(pt.legMembers) && pt.legMembers.length) {
+              const M = pt.legMembers;
+              for (let i = 0; i < pa.count; i++) {
+                const x = base[i * 3], y = base[i * 3 + 1], z = base[i * 3 + 2];
+                let best = Infinity, wi = 0;
+                for (const [p0, p1, w0, w1] of M) {
+                  const ex = p1[0] - p0[0], ey = p1[1] - p0[1], ez = p1[2] - p0[2], L2 = Math.max(1e-6, ex * ex + ey * ey + ez * ez);
+                  const t = Math.max(0, Math.min(1, ((x - p0[0]) * ex + (y - p0[1]) * ey + (z - p0[2]) * ez) / L2));
+                  const d2 = (x - p0[0] - t * ex) ** 2 + (y - p0[1] - t * ey) ** 2 + (z - p0[2] - t * ez) ** 2;
+                  if (d2 < best) { best = d2; wi = w0 + (w1 - w0) * t; }
+                }
+                W[i] = wi;
+              }
+            } else if (pt.root) {
               const ax0 = pt.root, ax1 = pt.pivot;
               const ex = ax1[0] - ax0[0], ey = ax1[1] - ax0[1],
                     ez = ax1[2] - ax0[2];
@@ -4802,10 +4853,12 @@
       }
       SCUFF.W.classAudit = { checkedMaterials: seen.size, specialized: seen.size - unsafe.size, generalFallback: unsafe.size };
     }
+    if (CUTFOLD) brkCutFold(grp);   // CUTFOLD (?cutfold=1): the kept live meshes folded too, before they park
     // G1121: the kept live meshes (the cabin's; the hybrid's exterior) out of the graph until they are drawn
     for (const F of [fold, foldIn, foldEye]) if (F && F.park) F.park();
     wreckBuild.folds = [fold, foldIn, foldEye].filter(F => F && F.live);   // (DMG-D4b: the hybrid's folds - GATE DMGUPLOAD reads their members' visibility)
     const people = buildPeople(data, grp, ctlMoves);   // live crew
+    if (CUTFOLD) brkCutFold(grp);   // CUTFOLD (?cutfold=1): the crash's cut folded into every material's own program, before its first compile (the crew too)
     // G357: THE CAPTURE'S MAP, AND ITS INVERSE. The snapshot stores every
     // vertex through B⁻¹ (G337) so the oblique pose lands it exactly; a part
     // that turns must turn in the TRUE frame, so its rotation is conjugated
@@ -5019,6 +5072,7 @@
   // stick's second axis and the drawn castor stood on the runway 3.7 m
   // from its node (the user: "my tail wheel went flying meters away").
   const vCtl = new THREE.Vector3(), vCtl2 = new THREE.Vector3();
+  const LIV_CM = new THREE.Matrix4(), LIV_R = new THREE.Matrix4();   // WS-105: the livery frame's cage -> model map, its root (poseModel)
   const mBasis = new THREE.Matrix4(), vX = new THREE.Vector3(),
         vY = new THREE.Vector3(), vZ = new THREE.Vector3(),
         vSpin = new THREE.Vector3();          // G59.1 prop shaft axis
@@ -5075,6 +5129,26 @@
     model.grp.matrix.premultiply(SINK_M.fromArray(groundSinkMatrix(SINK_V, cg[0], cg[1], cg[2], SINK_A)));
   }
   let PC6Q = null;                           // PC6-OLEO: the mechanism rig's scratch quaternions and vectors
+  // WS-076 (the user, 29 Nov: "none of the assembly moves any right left or fore aft, only up down in the direction of
+  // the oleo"): THE PC-6 TAILWHEEL'S TRAVEL is the wheel node's displacement ALONG the strut's axis only - the solver
+  // holds the wheel on that line (30_solver teleHold), so what is left across it is the airframe's own flex, which the
+  // drawn cylinder (on the airframe) does not show either: slider, bands and collar stay coaxial. Any other castor rides
+  // the node's whole travel (a leaf's give). d: the node's local displacement from rest (overwritten)
+  function twTravel(model, axis, d) {
+    if (!model.pc6Rigs || !axis) return d;
+    const t = d[0] * axis[0] + d[1] * axis[1] + d[2] * axis[2];
+    d[0] = t * axis[0]; d[1] = t * axis[1]; d[2] = t * axis[2];
+    return d;
+  }
+  // WS-076: THE FORK'S ANGLE AS THE SOLVER FLIES IT, in every state (30_solver twLine: out.twAng - the spring-given fork
+  // steering, the castor's own angle castoring, the lock settling and holding) - the drawing no longer switches between
+  // the arm (twSteer x dr) and the castor's track when the state flips (a 30+ deg jump at the breakout). No flight (the
+  // garage): the arm's. def.params IS the solver's P_ (one object), so twSteer here is the flown one
+  function twDrawnAng(tws, dr) {
+    const so = typeof sim !== 'undefined' && sim && sim.out;
+    if (so && so.twAng && so.twState) return so.twAng[0];
+    return tws * (dr || 0);
+  }
   // ROW 8 / 13 / 14 (PERF-LEAD 23 Nov: after the Cub's nose-down impact the frames ran at 5 a second for 13 s, the
   // recorder's 'scene' slot +115-142 ms each): THE BREAK PATH'S OWN CLOCK - the four damage calls of poseModel and two
   // steps inside brkCage, summed and their worst kept; a ring of the last 900 frames that did damage work (t, gen,
@@ -5159,13 +5233,32 @@
     // payload cage -> model as x aft, y up, z left), so this is a change of
     // ROOT and nothing else — which is why the flight branch is untouched.
     if (window.AEROSKIN && window.AEROSKIN.aeroSetCraft) {
-      const mnt = (showCage && window.CAGE_JOIN && window.CAGE_JOIN.mount)
+      // WS-105: THE MOUNT ONLY WHILE THE CAGE IS WHAT IS DRAWN. craftInShed (the take-off portraits, the heroes) hides the
+      // cage (edSit) and shows the flown model with showCage still set - the flown model's livery was then read in the
+      // cage mount's frame, off by however far the take-off pose stood from it (the 29 Nov stills: the Chinook's black
+      // band larger under the glazing in every --takeoff shot, master and fix alike)
+      let cageHid = false; try { cageHid = !!(edSit && edSit.visible === false); } catch (e) {}   // (edSit is declared below: a boot-time pose must not throw)
+      const mnt = (showCage && !cageHid && window.CAGE_JOIN && window.CAGE_JOIN.mount)
         ? window.CAGE_JOIN.mount() : null;
       if (mnt) {
         mnt.updateWorldMatrix(true, false);
         // the cage's own axes: x lateral, z forward, y up (`aft` flips along)
         window.AEROSKIN.aeroSetCraft(THREE, mnt.matrixWorld,
           { lateral: 'x', along: 'z', up: 'y', aft: true });
+      } else if (model.data && Array.isArray(model.data.cageM) && model.data.cageM.length === 16) {
+        // WS-105 (the user 29 Nov: "there is still a discrepancy in the livery coordinates for the chinook; there is a
+        // bigger black section below the glazing in the world than in the editor. Ensure the rotation is well taken into
+        // account"): THE CAGE VISUAL'S VERTICES ARE NOT ROTATED CAGE AXES. The bake maps mount-local -> (-z, y, x) and
+        // then through the G54.2 / G337 basis (the body axis and the structure's up: a turn by the axis's inclination and
+        // the shear between the two - 3.7 deg on the default build, more on the Chinook), so model.grp-local read as plain
+        // rotated cage axes tilted every side / plan box against the editor's: the Chinook's black band (m5, side) sat
+        // lower aft and higher fore. The root here is model.grp times the bake's own cage -> model map (data.cageM), so
+        // vCraftPos is the MOUNT-LOCAL point - the editor's frame, axes and origin - for every box decal, the grunge,
+        // the holes and the marks that read uCraftInv.
+        model.grp.updateWorldMatrix(true, false);
+        LIV_CM.set(...model.data.cageM);
+        LIV_R.copy(model.grp.matrixWorld).multiply(LIV_CM);
+        window.AEROSKIN.aeroSetCraft(THREE, LIV_R, { lateral: 'x', along: 'z', up: 'y', aft: true });
       } else {
         model.grp.updateWorldMatrix(true, false);
         window.AEROSKIN.aeroSetCraft(THREE, model.grp.matrixWorld,
@@ -5748,9 +5841,10 @@
         const qx = r.pin[0] - c.pivot[0], qy = r.pin[1] - c.pivot[1], qz = r.pin[2] - c.pivot[2];
         // G357: the ear swings about the swivel in the true frame (conjRot)
         const Q9 = conjRot(c.axis || [0, -1, 0], a, M9b);
-        px = (Q9[0] * qx + Q9[1] * qy + Q9[2] * qz) - qx + L[0] - r0[0];
-        py = (Q9[3] * qx + Q9[4] * qy + Q9[5] * qz) - qy + L[1] - r0[1];
-        pz = (Q9[6] * qx + Q9[7] * qy + Q9[8] * qz) - qz + L[2] - r0[2];
+        const dT = twTravel(model, c.axis, [L[0] - r0[0], L[1] - r0[1], L[2] - r0[2]]);   // (WS-076: the ear rides the slider)
+        px = (Q9[0] * qx + Q9[1] * qy + Q9[2] * qz) - qx + dT[0];
+        py = (Q9[3] * qx + Q9[4] * qy + Q9[5] * qz) - qy + dT[1];
+        pz = (Q9[6] * qx + Q9[7] * qy + Q9[8] * qz) - qz + dT[2];
       }
       for (let i = 0; i < W.length; i++) {
         const u = 1 - W[i];
@@ -5798,10 +5892,8 @@
       if (c.obj.position && c.obj.position.set && c.obj.quaternion) {
         const L = nodeLocal(c.idx);
         if (!c.rest0) c.rest0 = L;          // fallback only — see nodeRest
-        c.obj.position.set(
-          c.pivot[0] + L[0] - c.rest0[0],
-          c.pivot[1] + L[1] - c.rest0[1],
-          c.pivot[2] + L[2] - c.rest0[2]);
+        const dT = twTravel(model, c.axis, [L[0] - c.rest0[0], L[1] - c.rest0[1], L[2] - c.rest0[2]]);   // (WS-076)
+        c.obj.position.set(c.pivot[0] + dT[0], c.pivot[1] + dT[1], c.pivot[2] + dT[2]);
         if (c.axis && c.obj.quaternion.setFromAxisAngle) {
           vY.set(c.axis[0], c.axis[1], c.axis[2]);
           // THE DRAWN CASTOR STEERS THE WAY THE SOLVER'S WHEEL ROLLS
@@ -5819,8 +5911,7 @@
           const up = c.axis[1] < 0 ? -1 : 1;
           // G3800 (TAILWHEELS): the fork as the solver has it (30_solver twLine: out.twState / twAng) - the rudder's
           // while it steers, its own track while it castors, straight when locked or fixed (a skid has no fork)
-          const so = typeof sim !== 'undefined' && sim && sim.out, tst = so && so.twState ? so.twState[0] : 0;
-          const sA = tst === 1 && so.twAng ? so.twAng[0] : (tst === 2 || tst === 3) ? 0 : tws * (link.dr || 0);
+          const sA = twDrawnAng(tws, link.dr);               // (WS-076: the solver's fork in every state)
           c.obj.quaternion.setFromAxisAngle(vY, -sA * up);
         }
         poseRigid(c.obj);                             // G357: in the true frame
@@ -5832,13 +5923,12 @@
     // drawing's own table (castorUnit, the scissor solved over the stroke) at the stroke the wheel node reads: its travel
     // up the strut's axis from the drawn, relaxed place. Every pin stays a pin at every stroke and every steering angle
     if (model.pc6Rigs) {
-      const so = typeof sim !== 'undefined' && sim && sim.out, tst = so && so.twState ? so.twState[0] : 0;
       const tws = (def && def.params && typeof def.params.twSteer === 'number') ? def.params.twSteer : 0.5;
-      const sA = tst === 1 && so.twAng ? so.twAng[0] : (tst === 2 || tst === 3) ? 0 : tws * (link.dr || 0);
+      const sA = twDrawnAng(tws, link.dr);                   // (WS-076: the slider's angle, the collar's and the V's: one)
       const Q = PC6Q || (PC6Q = { y: new THREE.Quaternion(), r: new THREE.Quaternion(), a: new THREE.Vector3(), b: new THREE.Vector3(), o: new THREE.Vector3() });
       for (const r of model.pc6Rigs) {
         if (!r.obj.position || !r.obj.quaternion) continue;
-        const L = nodeLocal(r.idx), d = [L[0] - r.rest0[0], L[1] - r.rest0[1], L[2] - r.rest0[2]];
+        const L = nodeLocal(r.idx), d = twTravel(model, r.axis, [L[0] - r.rest0[0], L[1] - r.rest0[1], L[2] - r.rest0[2]]);   // (WS-076: along the axis)
         const up = r.axis[1] < 0 ? -1 : 1;
         const comp = Math.max(0, (d[0] * r.axis[0] + d[1] * r.axis[1] + d[2] * r.axis[2]) * up);   // the travel up the strut (its axis points down)
         const tb = r.tab, n = tb.comp.length - 1, cM = tb.comp[n] || 1e-9, f = Math.min(n, Math.max(0, comp / cM * n));
@@ -6406,10 +6496,73 @@
         '  roughnessFactor = mix(roughnessFactor, 0.95, cutE); }\n#include <lights_physical_fragment>');
     sh.fragmentShader = fs;
   }
+  // CUTFOLD (?cutfold=1, OFF by default; the user 29 Nov: "the cutout ... should be almost free in the game ideally, not
+  // quite acceptable that it multiplies every shader"). Off: the cut copy above, its program its own ('|cut4102'), one
+  // more program per skin material linked behind the garage. On: the cut is FOLDED into the base program - every mesh
+  // material of a freshly built model (buildModel, before its first compile) takes, LAST in its own chain (where the
+  // copy put it: after AEROSKIN's, the scuff's, the band's), the same cut GUARDED twice: uCutOn (0 on the base, 1 on a
+  // cut copy, set per material at its compile) and vCut.y (0 off a cut copy: no aCut attribute, the generic default).
+  // An intact pixel pays the varyings and one uniform test (a coherent branch) - no jag noise, no discard taken, no edge
+  // colour. A cut copy then keeps its source's OWN hook (brkCutMat below): the same function object, the same text, the
+  // same key - three finds the program linked. Not folded (the copy as before): a ShaderMaterial, a material keyed by a
+  // customProgramCacheKey of its own, a material made after the build (the wreck's wing structure is folded where
+  // its prelink makes it), a skinned host (its twin is a plain mesh: another program either way)
+  const CUTFOLD = !LABQ('cutfold=0');   // ON by default (perf-lead-20, the user 30 Nov: the bench's cut copies 24 -> 2); ?cutfold=0 the old copies
+  const CUT_FOLD_TAG = '|cutfold4102', CUT_FOLD = new WeakMap(), CUT_ON = [{ value: 0 }, { value: 1 }];
+  let cutFoldNull = null;
+  function brkCutInjectFold(sh) {
+    sh.vertexShader = CUT_VS + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vCut = aCut; vCutP = aCutP;');
+    let fs = 'uniform float uCutOn;\n' + CUT_FS + sh.fragmentShader.replace('void main() {', 'void main() {\n  bool cutOn4102 = uCutOn > 0.5 && vCut.y != 0.0;\n  float cutC = 0.0;\n' +
+      '  if (cutOn4102) { cutC = vCut.x + cutJag(vCutP); if (vCut.y * cutC < 0.0) discard; }');
+    if (fs.indexOf('#include <lights_physical_fragment>') >= 0)
+      fs = fs.replace('#include <lights_physical_fragment>', 'if (cutOn4102) { float cutE = 1.0 - smoothstep(0.004, 0.014, abs(cutC));\n' +
+        '  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.35 + vec3(0.02), cutE * (0.55 + 0.45 * cutN(vCutP * 140.0)));\n' +
+        '  roughnessFactor = mix(roughnessFactor, 0.95, cutE); }\n#include <lights_physical_fragment>');
+    sh.fragmentShader = fs;
+  }
+  // one folded hook per own hook (null included): materials on one hook share one function, one ATMO wrapper, one key
+  function brkCutFoldHook(own) {
+    let f = own ? CUT_FOLD.get(own) : cutFoldNull; if (f) return f;
+    f = function (sh, r) { if (own) own.call(this, sh, r); sh.uniforms.uCutOn = CUT_ON[this && this.userData && this.userData.cutOn4102 ? 1 : 0]; brkCutInjectFold(sh); };
+    f.toString = () => (own ? own.toString() : '') + CUT_FOLD_TAG;   // (the key flips with the source's, as the copy's did)
+    if (own && own.awakeTwin) f.awakeTwin = brkCutFoldHook(own.awakeTwin);   // (the scuff's awake twin, folded: the lab's background pass)
+    if (own) CUT_FOLD.set(own, f); else cutFoldNull = f;
+    return f;
+  }
+  const cutOwnHook = m => Object.prototype.hasOwnProperty.call(m, 'onBeforeCompile') ? m.onBeforeCompile : (m._atmoHook || null);
+  const cutFolded = h => !!h && h.toString().indexOf(CUT_FOLD_TAG) >= 0;   // (folded anywhere in the chain: a band or a scuff round it)
+  function brkCutFoldMat(m) {
+    if (!CUTFOLD || !m || !m.isMaterial || m.isShaderMaterial || Object.prototype.hasOwnProperty.call(m, 'customProgramCacheKey')) return false;
+    const own = cutOwnHook(m);
+    if (cutFolded(own)) return false;
+    m.onBeforeCompile = brkCutFoldHook(own);   // (no needsUpdate: a material already linked keeps its program; its copy links the folded one, as before)
+    return true;
+  }
+  function brkCutFold(root) {
+    let n = 0;
+    if (!CUTFOLD || !root) return n;
+    root.traverse(o => {
+      if (!o.isMesh || !o.material || (o.userData && o.userData.cutTwin) || o.name === 'dmglook:pool') return;
+      for (const m of (Array.isArray(o.material) ? o.material : [o.material])) if (brkCutFoldMat(m)) n++;
+    });
+    return n;
+  }
   function brkCutMat(m) {
     if (Array.isArray(m)) return m.map(brkCutMat);
     if (!m) return m;
     let c = CUT_MAT.get(m); if (c) return c;
+    if (CUTFOLD) {
+      // FOLDED: the copy (a mesh of its own may hide or fade its host's material) on its source's own hook, untouched
+      const own = cutOwnHook(m);
+      if (cutFolded(own)) {
+        const ud = m.userData; m.userData = {};
+        try { c = new m.constructor(); c.copy(m); } finally { m.userData = ud; }
+        c.userData = Object.assign({}, ud, { cutOn4102: true }); c.name = (m.name || '') + ':cut';
+        if (m.defines) c.defines = Object.assign({}, m.defines);
+        c.onBeforeCompile = own;
+        CUT_MAT.set(m, c); return c;
+      }
+    }
     // (copied as scuffMat copies: Material.copy JSON-copies userData, and a hook up the chain reads its uniforms from
     // there - a vector array turned plain objects threw in the renderer's upload every frame: the 13 Nov w6 stills
     // drew sky only once a Cub parted. And the material's OWN hook, not ATMO's accessor's wrapped one: wrapped twice)
@@ -7646,6 +7799,7 @@
     try {
       if (window.WING_STRUCT && window.FLYDIY_WINGSTRUCT !== false && model.wsRigs === undefined && def && def.parts && def.parts.wf) {
         WSG = WING_STRUCT.group(THREE, def, { map: p => [p[0], p[1], p[2]], lod: 1, name: 'wingStructPrelink' });
+        if (CUTFOLD) brkCutFold(WSG);   // (CUTFOLD: its library's materials folded before their first link - the wreck's group wears the same)
         for (const m of WSG.children) for (const mt of mats(m)) { plain(m.geometry, mt, 'crashPrelink:ws'); if (typeof brkCutMat === 'function') plain(m.geometry, brkCutMat(mt), 'crashPrelink:wscut'); }
       }
     } catch (e) { console.warn('crash prelink (wing structure):', e && e.message); }
@@ -8126,6 +8280,7 @@
   // aeroplane steers to. Its layers are the rail's `patterns` flyout; off by
   // default, so nothing on screen changes until asked.
   let patVis = null, patVisOld = null, patVisK = -1, patLegsRef = null;
+  let patWatch = null;   // WS-144: the field the overlay was built for, and its lights as built ({ id, st, papi })
   const patOnGet = () => {
     try { return patOn; } catch (e) { return { graph: false, slope: false, targets: false, map: false }; }
   };
@@ -8147,6 +8302,7 @@
     const gy = (x, z) => (world && typeof world.terrainH === 'function')
       ? world.terrainH(x, z) : (from.elev || 0);
     try {
+      patWatch = { id: from.id, st: st || null, papi: JSON.stringify(from.papi || null) };
       patVis = window.PATTERN_VIS.buildPatternVis(THREE, P, gy,
         { patternPath: (typeof patternPath === 'function') ? patternPath : null, aero: from });   // G434: the record says PAPI, VASI or none at each end
       scene.add(patVis.group);
@@ -9463,6 +9619,9 @@
         const pilot = ((model.data && model.data.people) || []).find(p => p.role === 'pilot');
         CK.bind(model, model.data || {}, sim, def.spec || genSpec,
                 { fieldElev: (fromA && fromA.elev) || 0, pilotKey: pilot && pilot.key });
+        // (lever 2, 29 Nov: the aircraft's own lights exist from here - the stand-ins leave the scene it is drawn in NOW; the
+        //  garage's frames under garage first do not pass the loop's sync, and the census showed stand-ins AND lights: 5 point, 7 spot)
+        try { LSI.m = null; syncLightLayout(garageScene()); syncLightLayout(scene); } catch (e) {}
         // G2803 (AVIONICS-GPS phase 2): the GPS on the panel, when one is fitted - its screen is the map's own
         // picture, the plan the pilot published and the field it is going to (gpsSource(): references, no copies)
         if (window.FLYDIY_GPS && CK.gpsFit)
@@ -10410,6 +10569,14 @@
     apWhyTick();   // G3560 (AP-HONEST): a go-around, a divert, an abort - said the moment the pilot says it
     // G202: the PAPI reads the aeroplane's position; the planned legs are
     // drawn the moment the pilot plans them
+    // WS-144 (the user 1 Dec: "the papi/vasi lights do not disappear when unselected"): THE FIELD'S LIGHTS AS THE RECORD SAYS
+    // NOW - an edit of "lights at end k" (none, a PAPI, a VASI) rebuilds the overlay on the next frame; a field taken away
+    // takes it (one find over the fields and two short strings a frame)
+    if (patVis && patWatch) {
+      const cur = world.aerodromes.find(a => a.id === patWatch.id);
+      if (!cur) { patternVisFor(null); patWatch = null; }
+      else if (JSON.stringify(cur.papi || null) !== patWatch.papi) patternVisFor(cur, patWatch.st);   // (its slope and legs re-taken below: patVisK, patLegsRef reset)
+    }
     if (patVis) {
       if (patVis.papiUpdate) {   // G449: the PAPI's lenses at the runway lights' level (a lamp judged at the day's exposure, dimmed back through the night's schedule)
         const cgP = sim.cgPos(), exP = (window.GFX && GFX.exposureBase && GFX.exposureBase() != null) ? GFX.exposureBase() : 0.92;
@@ -15967,20 +16134,28 @@
   }
   // G3507 (DC3-BUILD, the user 23 Oct: "use the large hangar for now ... just for now and the sandbox"): A BUILD THE
   // SANDBOX'S DOOR CANNOT TAKE - the full-size DC-3's 29 m against the club's 25 m door (71_player_bases hangarDoorWhy) -
-  // moves the sandbox's room to the WORKS shell (40 x 40 m, its 35 m door the only one that passes) through the shed
-  // sheet's own door (GARAGE_ENV.setShell: the room rebuilt, the eye re-framed, HOME's shed in the world follows). Never
-  // in a career (a shell there is a rebuild, paid - nothing game-related on the DC-3 yet), never for a build inside the
-  // old 18 m envelope (every saved build: the room is the player's, as ever), and never when no shed takes it
+  // goes to the LARGE HANGAR. WS-156 (the user 1 Dec: "it updates to the large hangar, but also updates the OUTSIDE mesh
+  // rather than transferring me"): it re-shelled HOME as the works (GARAGE_ENV.setShell), so the world stood a second
+  // large hangar on the club's plot. Today the sandbox HOLDS the large hangar (HOME.2, playerSandboxHangars): the player
+  // goes THERE (playerWideHangar -> playerGoTo, gotoGarage's own move) with the build on its floor; no building changes.
+  // Never in a career (its hangars are the story's), never for a build inside the old 18 m envelope, and never when no
+  // hangar of yours takes it
   function sandboxWideRoom() {
     try {
       if (CAREER_DEV || !def || !def.params || !def.params.gen) return;
       const span = def.params.gen.span;
-      if (!(span > 18) || typeof hangarDoorWhy !== 'function' || typeof SHELLS === 'undefined' || !SHELLS.works) return;
-      const foot = { half: span / 2 };
-      if (!hangarDoorWhy(shedHome(), foot)) return;                                   // this room's door takes it
-      if (hangarDoorWhy({ shell: 'works', dims: SHELLS.works.dims }, foot)) return;  // no shed does
-      if (window.GARAGE_ENV && window.GARAGE_ENV.setShell) window.GARAGE_ENV.setShell('works');
-    } catch (e) { console.warn('flyDiy: the wide build\'s room could not follow -', e && e.message); }
+      if (!(span > 18) || typeof playerWideHangar !== 'function' || typeof playerGoTo !== 'function') return;
+      const to = playerWideHangar(playerLoad(), { half: span / 2 });
+      if (!to) return;                                   // this room's door takes it, or no hangar of yours does
+      const r = playerGoTo(playerLoad(), to);
+      if (!r.ok) return;
+      player = r.doc; playerSave();
+      baseId = player.sheds[player.here].base;
+      const n = slotOnStand(); if (n) storeFloorFollows(n);   // the build on the large hangar's floor (a swap, as a load is)
+      try { if (window.FLYDIY_ROUTE) window.FLYDIY_ROUTE.sync(); } catch (e) {}   // (the base line follows)
+      roomFollow();                                      // in the garage: the room rebuilt, the eye re-framed
+      storeChanged();
+    } catch (e) { console.warn('flyDiy: the wide build could not go to the large hangar -', e && e.message); }
   }
   // G680: a parked aeroplane's capture in flight holds the editor between its tasks - the doors that need the
   // player's own aeroplane in it (the shed, the editor, the sync) finish it first (parked.js flush)
@@ -16882,20 +17057,55 @@
     return p + ',' + sp;
   }
   function craftLightsKeep() { const sg = craftLightSig(); if (sg) try { localStorage.setItem(CRAFT_LIGHTS, sg); } catch (e) {} }
-  let lightStandIns = null;
-  function craftLightsGuess(fn) {
-    const sg = craftLightSig();
-    if (sg && sg !== '0,0') return fn();   // (no model yet at the town step: the one loading builds it at 'spec')
-    let want = '2,1'; try { want = localStorage.getItem(CRAFT_LIGHTS) || want; } catch (e) {}
-    if (!lightStandIns || lightStandIns.userData.sig !== want) {
-      const [np, ns] = want.split(',').map(Number), g = new THREE.Group();
+  function craftLightsWant() { let want = '2,1'; try { want = localStorage.getItem(CRAFT_LIGHTS) || want; } catch (e) {} return want; }
+  // THE STAND-INS, ONE GROUP PER SCENE (lever 2): made with the aircraft's light signature (intensity 0, no shadow: no light, only
+  // the program key's counts). Their VISIBILITY IS READ LIVE (the 14:01 census: a group left in the shed while the aircraft was
+  // hidden, then paths that show it for one call - the roll-out shot, the craft step's compile - drew stand-ins AND lights, 5 point
+  // / 7 spot, 88 programs): three's own traversal asks at every render and compile, and a group shows only while the aircraft's
+  // own lights are not drawn in the scene it stands in. Without the live rule (?lightlayout=0) the group is the compile tasks' one,
+  // as before: visible, added for the task and taken out after it
+  const LIGHT_LAYOUT = !/[?&]lightlayout=0(?:&|$)/.test(typeof location !== 'undefined' ? location.search : '');
+  function craftLightsDrawnIn(S) {
+    if (!model || !model.grp) return false;
+    for (let o = model.grp; o; o = o.parent) { if (o.visible === false) return false; if (o === S) return true; }
+    return false;
+  }
+  function lightStandIns(want, S) {
+    const k = LIGHT_LAYOUT && S ? S : 'task';
+    let g = LSI.by.get(k);
+    if (!g || g.userData.sig !== want) {
+      if (g && g.parent) g.parent.remove(g);
+      const [np, ns] = want.split(',').map(Number); g = new THREE.Group();
       for (let i = 0; i < (np || 0); i++) g.add(new THREE.PointLight(0xffffff, 0, 2, 1.6));  // pre-ok: intensity 0: a compile stand-in
       for (let i = 0; i < (ns || 0); i++) { const L = new THREE.SpotLight(0xffffff, 0, 120, 0.42, 0.5, 1.2); g.add(L); g.add(L.target); }  // pre-ok: intensity 0: a compile stand-in
-      g.userData.sig = want; g.name = 'craftLightStandIns'; lightStandIns = g;
+      g.userData.sig = want; g.name = 'craftLightStandIns';
+      if (k !== 'task') Object.defineProperty(g, 'visible', { configurable: true,
+        get() { const P = this.parent, sg = LSI.sig; return !(P && sg && sg !== '0,0' && craftLightsDrawnIn(P)); },
+        set(v) {} });
+      LSI.by.set(k, g);
     }
-    if (!lightStandIns.children.length) return fn();
-    scene.add(lightStandIns);
-    try { return fn(); } finally { scene.remove(lightStandIns); }
+    return g;
+  }
+  function craftLightsGuess(fn) {
+    const sg = craftLightSig();
+    if (sg && sg !== '0,0') return fn();   // (no model yet at the town step: the one loading builds it at 'spec'; lever 2's groups hide themselves)
+    if (LIGHT_LAYOUT) { syncLightLayout(scene); return fn(); }   // (lever 2: the world's own group, live)
+    const g = lightStandIns(craftLightsWant());
+    if (!g.children.length) return fn();
+    scene.add(g);
+    try { return fn(); } finally { scene.remove(g); }
+  }
+  // ONE LIGHT LAYOUT PER SCENE IN THE FRAMES TOO (29 Nov, the user's shader lever 2: "do"): the key state of a cold load showed
+  // every lit material of the shed linked TWICE - before the aircraft was in it (1 point, 5 spots) and with its own 2 point + 1
+  // spot - and the world's the same. Each scene keeps its group (above); this puts it there and keeps its signature the model's
+  function syncLightLayout(S) {
+    if (!LIGHT_LAYOUT || !S) return;
+    // (the model's signature walks its graph: once per model, and again every 120 calls - setupLights adds the lamps' lights
+    //  after the model is made)
+    if (LSI.m !== model || ++LSI.n >= 120) { LSI.m = model; LSI.n = 0; LSI.sig = craftLightSig(); }
+    const sg = LSI.sig, has = sg && sg !== '0,0';
+    const g = lightStandIns(has ? sg : craftLightsWant(), S);
+    if (g.children.length && g.parent !== S) S.add(g);
   }
   // the shed as the roll-out shot draws it, for one synchronous call: the craft in the shed (a world compile may hold it
   // in the world scene - it goes back there), model.grp shown (its nav / landing / taxi lights: three counts only the
@@ -17509,8 +17719,10 @@
     window.FLYDIY_WORLD_BUDGET = { left: () => G.deadline - performance.now() };
     // (the user, 23 Nov 22:10: "turn them on by default" - the strips stood coarse for a moment and the settle on the near set,
     //  PERF-WORLDBUILD's two switches with a visible state: on under the live host, ?nearfirst=0 and ?settle=0 turn each off)
-    // (26 Nov, the user on L40N: the trees drawn as black stand-ins under load, "unacceptable at any level of detail": the two
-    //  world-build switches with a visible state are OFF again - ?nearfirst=1 and ?settle=near turn them on)
+    // (26 Nov, the user on L40N: the trees drawn as black stand-ins under load - the two were turned OFF. 29 Nov, the user: "Turn
+    //  them on now" - four cold loads with Go at once on a busy box (29 Nov 11:17-11:34) showed no black tree in the world; they are
+    //  ON again under the live host, ?nearfirst=0 and ?settle=0 turn each off)
+    if (!window.FLYDIY_WORLD_DEFAULTS) window.FLYDIY_WORLD_DEFAULTS = { nearfirst: true, settle: 'near' };
     let i = 0;
     const end = () => {
       G.running = false; G.done = true; G.step = null; G.ms = Math.round(performance.now() - G.t0); tripClose(t); behind(false);
@@ -18070,6 +18282,15 @@
   function* syncBuildSteps() {
     const x = tripExport();
     if (!x) return (window.CAGE_UI && window.CAGE_JOIN && window.GARAGE_SPEC) ? ['export failed'] : null;
+    // TANK-LOOP (PERF-LEAD 2 Dec, the user's DC-3 on the phone: "at some point ... the plane recomputes CONSTANTLY"): THE
+    // SAME BUILD AGAIN IS NO SYNC. The bench's quiet re-check runs its checks one by one and each synced: the snapshot and
+    // GARAGE_SPEC.update - the aeroplane put back on the stand (apply: setAircraft, enterGarage), the editor rebuilt
+    // (CAGE_ON_BUILD: BENCH_DIRTY and a commit) - for the build the check before had just synced. One drag after a bench
+    // run made 7 builds, 4 whole-spec updates and 4 commits with no hand on anything (SwiftShader); on the phone each turn
+    // was a 4.5 s commit and a 1.3 s build, one after another for minutes. A build whose export key (and the crew's job,
+    // the snapshot's) is the one this page last applied is standing already: the roll-out skips it the same way (above)
+    if (!x.failed && x.key != null && tripKeys.spec === x.key && tripKeys.snapshot === snapKey(x.key) && !window.FLYDIY_SYNC_ALWAYS)
+      return (window.CAGE_JOIN.errors && window.CAGE_JOIN.errors()) || [];
     yield* syncSnapshotSteps(x);
     return syncApply(x);
   }
@@ -18151,13 +18372,16 @@
     // aeroplane quietly becomes two whole ones overlapping, at the exact
     // moment you are dragging a slider to compare them.
     applyBuildClip();
-    if (typeof window.BENCH_DIRTY === 'function') window.BENCH_DIRTY();
+    // TANK-LOOP (PERF-LEAD 2 Dec): a build that only changes the VIEW (CAGE_UI.viewOnly: the stickers, a capture's view, see
+    // inside) moved nothing of the design - no bench pass, no autosave
+    const viewOnlyB = !!(window.CAGE_UI && window.CAGE_UI.viewOnlyNow);
+    if (!viewOnlyB && typeof window.BENCH_DIRTY === 'function') window.BENCH_DIRTY();
     // THE AUTOSAVE FOLLOWS THE EDITOR (2026-09-03). The shelf's `spec` is a
     // cache of these parameters and nothing refreshed it between roll-outs,
     // so a reload lost every slider moved since. Debounced inside the shelf —
     // a commit runs the whole join, so it rides the pause after a drag rather
     // than every pixel of one.
-    if (window.GARAGE_SPEC && window.GARAGE_SPEC.touch)
+    if (!viewOnlyB && window.GARAGE_SPEC && window.GARAGE_SPEC.touch)
       window.GARAGE_SPEC.touch();
   };
   // THE EDITOR OPENS ON THE BUILD YOU LOADED (G63). It never did: the boot
@@ -22822,6 +23046,9 @@
   // no tree models, no parked aeroplanes, no setup screen - the phone's Test is the bench's / the menu's / the plaque's)
   const PHONE_PAGE = !!(typeof window !== 'undefined' && window.PROFILE && window.PROFILE.is && window.PROFILE.is('boot', 'garage') && window.PROFILE.is('trip', 'page'));
   const GARAGE_ONLY = !PHONE_PAGE && !!(typeof window !== 'undefined' && window.PROFILE && window.PROFILE.is && window.PROFILE.is('boot', 'garage'));
+  // MOBILE-LOOP 5: the phone's garage drawn at its full resolution, the render scale the flight's only (the frame loop's setFloor).
+  // MOBILE-LOOP 6 (the user via A0, 30 Nov): every profile - the desktop's laptop / potato / retro / auto no longer lower the garage
+  const GARAGE_FULL = true;
   // G1898: ?damage=1|0 - the damage layer for this page's flights (and the worker's, through its init), ahead of
   // GEN_DAMAGE_DEFAULT; a build's own params.damage still wins
   try { const m = /[?&]damage=([01])(&|$)/.exec(location.search || ''); if (m) window.FLYDIY_DAMAGE = m[1] === '1'; } catch (e) {}
@@ -23253,6 +23480,13 @@
     if (inShed) hoTreesTick();   // HANGAR-OUTDOORS: the room's tree cards, once the world's sheets are baked   // G3630 (HANGAR-VIEW): a face a frame when a new view is wanted
     const shedSh = inShed && !studioOn && window.SHED_SHADOW ? SHED_SHADOW.pre(renderer, garageScene(), camera, hangar) : false;
     if ((!inGarage || studioOn) && window.SHED_SHADOW && SHED_SHADOW.held()) SHED_SHADOW.release();   // (G3726: no shed in the studio)
+    syncLightLayout(inGarage && !introAt ? garageScene() : scene);   // (lever 2: one light layout per scene)
+    // MOBILE-LOOP 5 + 6 (the user via A0, 30 Nov: "don't downgrade the garage resolution in any case", then: the desktop too):
+    // THE GARAGE IS DRAWN AT 1 whatever the render scale - a preset's (laptop 0.5, potato 0.67, retro 0.85), a graphics row,
+    // ?pscale, the auto scale - which is the flight's only. (The scale reached the garage whenever GFX.apply ran there: the world
+    // built behind it, a row changed in it.) The target is rebuilt only at a garage <-> flight crossing on a scale under 1, and the
+    // auto scale sits out the garage (aa_resolve.js setFloor). GATE PHONETRIP's and GATE GARAGERES's resolution rows
+    if (aa && aa.setFloor && GARAGE_FULL) aa.setFloor(inGarage && !introAt ? 1 : 0);
     if (aa) framePresented = aa.render(inGarage && !introAt ? garageScene() : scene, camera) !== 'held';
     else renderer.render(inGarage && !introAt ? garageScene() : scene, camera);
     // PERF-LEAD (23 Nov, ROWS 14 / 15): THE TIME THE SCREEN SHOWED NO NEW PICTURE. A held frame costs its 100-230 ms in the
@@ -24112,6 +24346,7 @@
     shedCompileStarted = true;   // G1999b: from here a new light set preps (GARAGE_LIGHTS_PREP)
     const done = () => { envDeferred = false; if (envDirty || !envPM) { envDirty = false; bakeHangarEnv(); } if (hangar && hangar.bakeGroundShadow) hangar.bakeGroundShadow(renderer, hangarScene); };
     if (inGarage) shedDayTick();   // C0c: the day first - the passes compile what first light draws, the bake shoots it once
+    if (inGarage) syncLightLayout(garageScene());   // (lever 2, 29 Nov: the shed compiles with the light layout its frames draw)
     if (typeof renderer.compileAsync !== 'function' || !hangar) { done(); return; }
     // A PLACEHOLDER ENVIRONMENT FIRST: a program's key says whether the scene
     // has an environment map (and its size), so a room compiled without one

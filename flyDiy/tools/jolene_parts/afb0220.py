@@ -19,7 +19,8 @@
 # THE LAYOUT (v, metres):
 #   east forest    v < -48               tree-system vegetation (areas, `cover.veg`), denser outward
 #   east scrub     -48 .. -27            young spruce / saplings / shrubs; two dirt side tracks to clearings
-#   ROUGH LANE     -26.25 .. -8.25       xw_rough, 18 m FIRM MUD, micro chaos 0.55 (u 330 .. 1330) - Pilot-vetted
+#   ROUGH LANE     -26.25 .. -8.25       xw_rough, 18 m of GRAVEL (WS-114; firm mud until 29 Nov), micro chaos 0.55
+#                                        (u 330 .. 1330) - Pilot-vetted
 #   gap            -8.25 .. -7.5         0.75 m of graded ground (two strips' boxes must not overlap: issues())
 #   CENTRAL BAND   -7.5 .. +7.5          w2 itself, 15 m of the old concrete (fieldPatch: wid 45 -> 15, falloff 60 -> 8),
 #                                        crumbled to dirt but a CLEAN CORE 3-5 m down the middle (the user's choice, 13 Nov)
@@ -222,12 +223,13 @@ AREAS.append(area('west_wood', band_poly(90, 1640, lambda u: 58.0 + wob(u / 320,
 # ---- 5. THE CRASH PLAYGROUND, NE to SW (the west side) --------------------------------------------------------------
 # (a) THE BONEYARD (u ~190): the stripped F-104G (the scenery kit's photoscan) dragged off the strip nose-first into the
 #     scrub by whoever stripped it, its tyres heaped, the drums it was drained into
-OBJ += [prop('boneyard_jet', 'starfighter', 196, 31, 0.95),
-        prop('boneyard_tyre1', 'tyre', 177.5, 21.0, 0.0), prop('boneyard_tyre2', 'tyre', 177.5, 21.0, 0.6, dy=0.21),
+#     SCENERY-CLEANUP (the user 1 Dec: "You can also remove the F104"): the jet (boneyard_jet, starfighter at u 196 / v 31)
+#     is gone - the scanned asset looks bad; its tyres and drums stay, the boneyard's heap
+OBJ += [prop('boneyard_tyre1', 'tyre', 177.5, 21.0, 0.0), prop('boneyard_tyre2', 'tyre', 177.5, 21.0, 0.6, dy=0.21),
         prop('boneyard_tyre3', 'tyre', 177.6, 21.1, 1.4, dy=0.42),
         prop('boneyard_drum1', 'drum_steel', 208.0, 22.5, 0.2), prop('boneyard_drum2', 'drum_steel', 208.7, 23.2, 1.1)]
-# (b) THE PLOUGH (u ~375): the field's snow loader, its blade still down, left where it died among the heaved slabs
-OBJ += [prop('plough', 'loader_wreck', 374, 39, 1.35)]
+# (b) THE PLOUGH (u ~375): SCENERY-CLEANUP (the user 1 Dec: "the plough you can definitely remove"): the field's snow
+#     loader (plough, loader_wreck at u 374 / v 39) is gone - the scanned asset looks bad
 # (c) THE FUEL DUMP (u ~560): the bowser is a cabover flatbed by its drums (no bowser asset: the flatbed + the drums it
 #     carried), a rusted bin, pallets rotting under them
 OBJ += [prop('fuel_flatbed', 'auto_flatbed_cabover', 548, 31, 0.25)]
@@ -286,15 +288,17 @@ LANE_C = P((LANE_U0 + LANE_U1) / 2, LANE_V)
 # after two passes), then held. Its falloff 6 m stops 2.25 m short of the band's centreline (10 m moved the band too)
 LANE_PROFILE = [[0, -1.085], [0.25, -0.936], [0.5, -0.804], [0.75, -0.699], [1, -0.615]]
 RUNWAYS = [{'id': PREFIX + 'rough', 'name': 'Jolene AFB 02R/20L', 'c': list(LANE_C), 'hdg': HDG, 'len': LANE_U1 - LANE_U0, 'wid': LANE_W,
-            'surface': 11, 'look': 'mud', 'band': 1.5, 'pav': {'wet': 0.7}, 'crossfall': 0, 'disp': [0, 0], 'papi': [False, False],
+            'surface': 6, 'look': 'gravel', 'band': 1.5, 'pav': {'wet': 0}, 'crossfall': 0, 'disp': [0, 0], 'papi': [False, False],
             'falloff': 6, 'site': None, 'pattern': None, 'profile': LANE_PROFILE, 'approach': None,
             'clear': {'side': 3, 'beyond': 10, 'taper': 0, 'bushes': True},
             # unmaintained: no windsock on its mast (the user's toppled one), no tie-down spots (the fleet's cook put them on the
             # heaved slabs) - the stage keys 27_premises stageAero reads off any runway entry
             'sock': False, 'ties': False,
             # the bumps (26b_strip_micro.js): chaos 0.55 - between w8's 0.4 (Pilot-vetted) and a rough bush strip's 0.8; class
-            # D roughness, ruts ~6.6 cm, lumps ~4.4 cm, two hazards to see and avoid, the swell's long rolls ~16 cm. FIRM MUD
-            # (SNOW-MUD's 'mud' look, surface 11 MUD_FIRM - the user 13 Nov: mud on the sides)
+            # D roughness, ruts ~6.6 cm, lumps ~4.4 cm, two hazards to see and avoid, the swell's long rolls ~16 cm. GRAVEL
+            # (WS-114, the user 29 Nov: 02R/20L "too dark/unnatural" - "plain bumpy gravel": look 'gravel', surface 6 GRAVEL, the
+            # wet sheen off - pav.wet 0 over the record's 0.45; it was SNOW-MUD's 'mud', surface 11 MUD_FIRM, wet 0.7 - the user
+            # 13 Nov: mud on the sides). The AFB (23) save keeps the mud: the ship manifest's fieldPatches.xw_rough
             'micro': {'chaos': 0.55, 'seed': 20}}]
 
 # ---- 8. w2 ITSELF (the user's entry): applied by the splice as a fieldPatch, never a part entry ---------------------

@@ -514,9 +514,12 @@ if (plots.length) {
 {
   // (G3020: the user re-drew r1 in rev 28 - its junction ids, 254 nodes - and rev 28 ships whole (row 15): r1 is rev 28's,
   //  bit for bit; the rev 26 extraction (scenery_user_r1_rev26.json) stays as history; 'strip 8' (w1) the user deleted)
-  const M28 = JSON.parse(fs.readFileSync(path.join(TOOLS, 'fixtures', 'scenery_ship_rev28.json'), 'utf8'));
+  // (RE-PINNED 30 Nov, SCENERY-SHIP-23: the user's Jolene AFB (23) save joins their new road r50 to r1 at its node 94 (junction id
+  //  j12) - r1 is AFB (23)'s now, bit for bit: the save the ship manifest names, row 15's)
+  const M28 = JSON.parse(fs.readFileSync(path.join(TOOLS, 'fixtures', 'scenery_ship_afb19.json'), 'utf8'));
   const S28 = JSON.parse(fs.readFileSync(path.join(TOOLS, 'fixtures', M28.save), 'utf8'));
-  const K = { road: (S28.premises || S28).layers.roads.find(r => r.id === 'r1'), sha256: M28.sha256, save: null };
+  // (SCENERY-SHIP-30: a save made on an older island carries r1 without (23)'s join - the manifest's fieldPatches.r1 carries it, as row 15 reads it)
+  const K = { road: Object.assign({}, (S28.premises || S28).layers.roads.find(r => r.id === 'r1'), (M28.fieldPatches || {}).r1 || {}), sha256: M28.sha256, save: null };
   const FX = JSON.parse(fs.readFileSync(path.join(TOOLS, 'fixtures', 'island_jolene.json'), 'utf8')), FL = (FX.premises || FX).layers;
   const shipped = FL.roads.find(r => r.id === 'r1');
   check(shipped && JSON.stringify(shipped) === JSON.stringify(K.road), '13 the shipped r1 is the user\'s save\'s r1 bit for bit (' + (K.road.pts || []).length + ' points, save sha256 ' + String(K.sha256).slice(0, 16) + ')');
@@ -628,6 +631,12 @@ if (plots.length) {
   const stxt = fs.readFileSync(path.join(TOOLS, 'fixtures', M.save), 'utf8');
   check(require('crypto').createHash('sha256').update(stxt).digest('hex') === M.sha256, '15 the save beside the manifest is the user\'s, byte for byte (' + M.sha256.slice(0, 16) + ')');
   const A = PG.dropPlaces(PG.unwrap(fs.readFileSync(path.join(TOOLS, 'fixtures', 'island_jolene.json'), 'utf8')).rec, ['mk_']).rec, B = PG.unwrap(stxt).rec;
+  // (SCENERY-SHIP-30, 1 Dec: a save made on an older island and MERGED on the shipped one - its new ids that the shipped record already
+  //  held were renumbered: the manifest's `renames` (save id -> shipped id) and `renamesJunction` (a road node's token) put the save's
+  //  entries under the ids they ship as, before anything is compared - every one of them still compared whole)
+  { const RN = M.renames || {}, RJ = M.renamesJunction || {}; let nR = 0;
+    for (const L of Object.keys(B.layers)) for (const e of B.layers[L] || []) { if (e && RN[e.id]) { e.id = RN[e.id]; nR++; } if (e && Array.isArray(e.nodes)) e.nodes = e.nodes.map(n => (n && RJ[n]) || n); }
+    if (Object.keys(RN).length) check(nR === Object.keys(RN).length, '15 the save\'s renumbered entries ship under their new ids (' + nR + ' of ' + Object.keys(RN).length + ' renames)'); }
   const EX = new Set(M.except), RM = new Set(M.remove);
   // (G3014) a road the user stopped at a strip: the save's road cut by the same function the ship used
   for (const [rid, wid] of Object.entries(M.trim || {})) { const r = B.layers.roads.find(q => q.id === rid), w = B.layers.runways.find(q => q.id === wid);
@@ -680,11 +689,18 @@ if (plots.length) {
   //  record's staged entries do not - sg_x_mill, sg_x_lodge): its entries against those sources, stage aside
   const fromStaged = e => !!(e.src && Object.keys(e.src).length) && Object.entries(e.src).every(([k, s]) => (A.layers[k] || []).some(q => q.id === s[0] && q.stage));
   const srcSame = e => PG.areaEntries(e).every(q => { const f = (A.layers[q.layer] || []).find(z => z.id === q.entry.id); return !!f && JSON.stringify(sk(JSON.parse(un(f)))) === JSON.stringify(sk(JSON.parse(un(q.entry)))); });
+  const RAWL = JSON.parse(fs.readFileSync(path.join(TOOLS, 'fixtures', 'island_jolene.json'), 'utf8')).layers;
+  const srcSameRaw = e => PG.areaEntries(e).every(q => { const f = (RAWL[q.layer] || []).find(z => z.id === q.entry.id); return !!f && JSON.stringify(sk(JSON.parse(un(f)))) === JSON.stringify(sk(JSON.parse(un(q.entry)))); });
   const bad = [], pending = [];
   for (const L of PG.LAYERS) {
     const a = new Map((A.layers[L] || []).map(e => [e.id, e])), b = new Map((B.layers[L] || []).map(e => [e.id, e]));
     for (const [id, e] of b) { if (EX.has(id)) { if (a.has(id)) bad.push(L + ' ' + id + ' held back, but shipped'); continue; }
-      if (!a.has(id)) { if (L === 'areas' && fromStaged(e)) { if (!srcSame(e)) bad.push(L + ' ' + id + ' differs from its staged sources'); } else bad.push(L + ' ' + id + ' not shipped'); }
+      if (!a.has(id)) { if (L === 'areas' && fromStaged(e)) { if (!srcSame(e)) bad.push(L + ' ' + id + ' differs from its staged sources'); }
+        // (SCENERY-SHIP-30: an area the user grew a NEW source on - tw_m_platform and nv_dance got wheels: their surface '~w' - ships as
+        //  its v1 entries, and the loader folds them under another of its sources' ids: each v1 entry it makes, in the shipped record's
+        //  raw layers, field for field)
+        else if (L === 'areas' && e.src && Object.keys(e.src).length && srcSameRaw(e)) continue;
+        else bad.push(L + ' ' + id + ' not shipped'); }
       else if (!same(L, a.get(id), e)) bad.push(L + ' ' + id + ' differs'); }
     for (const [id, e] of a) if (!b.has(id)) { if (RM.has(id)) bad.push(L + ' ' + id + ' removal confirmed, still shipped'); else if (!staged(e)) pending.push(id); }
   }
@@ -1119,10 +1135,11 @@ if (plots.length) {
 //    `with` - composed with it (the objects' record carries `with`), so the renderer stands every part at that pose
 // 28 THE ZONE DRAWS FROM EVERY CATEGORY (G2893): its 'draws from' pills are the theme's and every category the catalogue carries
 {
-  const PRs = { groups: [['landmark', 'landmark buildings'], ['knob', 'knobs'], ['vessel', 'drums & bins']], order: ['ant_base', 'ant_fork', 'ant_dish', 'drum', 'knob_a', 'stray', 'bear_l1'],
+  const PRs = { groups: [['landmark', 'landmark buildings'], ['knob', 'knobs'], ['vessel', 'drums & bins']], order: ['ant_base', 'ant_fork', 'ant_dish', 'drum', 'knob_a', 'stray', 'bear_l1', 'old_scan'],
     props: { ant_base: { key: 'ant_base', group: 'landmark', label: 'antenna base', asm: 'ant', nt: 10 }, ant_fork: { key: 'ant_fork', group: 'landmark', asm: 'ant', asmParent: 'base', nt: 20 },
              ant_dish: { key: 'ant_dish', group: 'landmark', asm: 'ant', asmParent: 'fork', nt: 30 }, drum: { key: 'drum', group: 'vessel', label: 'drum' }, knob_a: { key: 'knob_a', group: 'knob' },
-             stray: { key: 'stray', group: 'vessel', part: true }, bear_l1: { key: 'bear_l1', group: 'animal', lodOf: 'bear', lodDist: 40 } }, texs: {} };
+             stray: { key: 'stray', group: 'vessel', part: true }, bear_l1: { key: 'bear_l1', group: 'animal', lodOf: 'bear', lodDist: 40 },
+             old_scan: { key: 'old_scan', group: 'landmark', label: 'a withdrawn scan', withdrawn: 'looks bad' } }, texs: {} };
   win.PROP_REG = PRs;
   win.ANIMALS = { list: k => [{ key: 'bear', kind: 'land', label: 'bear', length: 2.2, nt: 9000, clips: [] }, { key: 'doe', kind: 'land', label: 'doe', length: 1.6, nt: 5000, clips: [] }].filter(a => !k || a.kind === k),
                   reg: k => ({ bear: { key: 'bear', kind: 'land', label: 'bear', length: 2.2, nt: 9000, clips: [] }, doe: { key: 'doe', kind: 'land', label: 'doe', length: 1.6, nt: 5000, clips: [] } })[k] || null };
@@ -1145,6 +1162,13 @@ if (plots.length) {
   check(objs().filter(o => o.kind === 'animal').length === 3, '26 the OBJECTS tool still writes a herd');
   check(K.indexOf('ant_fork') < 0 && K.indexOf('ant_dish') < 0 && K.indexOf('ant_base') < 0 && K.indexOf('knob_a') < 0 && K.indexOf('stray') < 0 && K.indexOf('bear_l1') < 0 && K.indexOf('drum') >= 0,
     '27 parts, flagged pieces, a kit\'s groups and the LOD cuts are no tiles; a whole model is', K.join(','));
+  // 27b SCENERY-CLEANUP-2 (the user, 1 Dec: the beach bunker, the derelict 'hotel' and the old factory scans "look really bad. We
+  //  can just delete them"): a prop the registry WITHDRAWS is no tile and no key the prop tool offers; the registry flags the three
+  //  (their packs and media stay - a record naming one still stands it)
+  { const PC = require(path.join(ROOT, 'src', 'core', '51_prop_codec.js')), UIs = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'premises_ui.js'), 'utf8');
+    check(K.indexOf('old_scan') < 0 && /!PR\.props\[k\]\.withdrawn\)/.test(UIs), '27b a withdrawn prop is no tile of the bank and no key of the prop tool', K.join(','));
+    const W = ['bunker', 'sky_rest', 'heating_plant'], reg = PC.registerPropPack({ groups: [], texs: {}, order: W.concat(['drum_x']), props: { bunker: { key: 'bunker' }, sky_rest: { key: 'sky_rest' }, heating_plant: { key: 'heating_plant' }, drum_x: { key: 'drum_x' } } });
+    check(W.every(k => !!reg.props[k].withdrawn) && !reg.props.drum_x.withdrawn && Object.keys(PC.PROP_WITHDRAWN).length === 3, '27b the registry withdraws the bunker, the sky-rest ruin and the heating plant - and nothing else', Object.keys(PC.PROP_WITHDRAWN).join(', ')); }
   const asm = bank.find(t => t.k === 'asm:ant');
   check(asm && asm.key === 'ant_base' && JSON.stringify(asm.with) === '["ant_fork","ant_dish"]', '27 the assembly is ONE tile: its head part and the others with it', JSON.stringify(asm));
   edz.setSection('assets'); edz.cmd('tool', { name: 'place' }); edz.cmd('pick', { key: 'asm:ant' }); edz.cmd('click', { x: 500, z: 500 });
@@ -1501,6 +1525,31 @@ if (plots.length) {
 check(/standPadRows\(insp, e, id, ed\);/.test(UI_SRC) && /rows\.select\(p, 'pad under the stand', \[\['auto'/.test(UI_SRC) && /x\.stand\.pad = 'off'/.test(UI_SRC), '43 the stand\'s inspector has its pad row: automatic / never / always at a size');
 check(/if \(layer === 'runways' && JSON\.stringify\(a\.stand\) !== JSON\.stringify\(b\.stand\) && standMovesGround\(a, b\)\) return undefined;/.test(UI_SRC)
   && /if \(s && s\.standPad\) return true;/.test(UI_SRC) && /return !\(g <= D\.grade\);/.test(UI_SRC), '43 a stand edit that makes, moves or drops a pad re-samples the ground; any other stays groundless (G1400)');
+// 44 NO STRIP LIMIT BLOCKS (WS-145, the user 1 Dec: "restrictions on length, slope, width are useless and should never be
+//    blocking"): the runway tool's two clicks 80 m apart draw the strip; set to 4 m wide and 25 % of slope the record keeps
+//    every number as given, the checks WARN (short, narrow, steep) and refuse nothing; saved and loaded back, the same numbers;
+//    an end dragged and the inspector's rows hold no floor (the thumbs from 10 m and 1 m, typed values kept)
+{
+  ed.select(null); ed.cmd('tool', { name: 'runway' });
+  const n0 = ed.record().layers.runways.length;
+  ed.cmd('point', { x: 7000, z: 7400 }); ed.cmd('point', { x: 7080, z: 7400 });
+  const L44 = ed.record().layers.runways, w44 = L44.length === n0 + 1 ? L44[L44.length - 1] : null;
+  check(!!w44 && Math.abs(w44.len - 80) < 1e-6, '44 the runway tool draws an 80 m strip (no 150 m floor)', w44 ? w44.len + ' m' : 'refused: ' + L44.length + ' strips');
+  if (w44) {
+    ed.cmd('set', { id: w44.id, patch: { wid: 4, slope: 0.25, profile: null } });
+    const w = ed.record().layers.runways.find(r => r.id === w44.id);
+    check(w.len === 80 && w.wid === 4 && w.slope === 0.25, '44 set to 4 m wide and 25 %: the record keeps 80 m x 4 m at 25 % exactly', JSON.stringify([w.len, w.wid, w.slope]));
+    const iss = PG.issues(ed.record()).filter(t => t.indexOf(w44.id + ':') >= 0), wrn = PG.warnings(ed.record()).filter(t => t.indexOf(w44.id + ':') >= 0);
+    check(iss.length === 0 && wrn.some(t => /80 m long/.test(t)) && wrn.some(t => /4\.0 m wide/.test(t)) && wrn.some(t => /25\.0 %/.test(t)), '44 the checks warn (short, narrow, steep) and refuse nothing', 'issues ' + JSON.stringify(iss) + ' warnings ' + wrn.length);
+    const back = PG.unwrap(PG.envelope('ws145', ed.record(), null, null)).rec.layers.runways.find(r => r.id === w44.id);
+    check(back && back.len === 80 && back.wid === 4 && back.slope === 0.25, '44 saved and loaded back: 80 m x 4 m at 25 %');
+    let O44 = null; try { O44 = PG.compose(ed.record(), synth, { raster: false }); } catch (e) { O44 = null; }
+    check(!!O44 && O44.runways.some(r => r.id === w44.id && r.len === 80 && r.wid === 4), '44 it composes - a strip of the world at the given size');
+  }
+  check(/if \(len >= 1\) \{ e\.c = \[/.test(UI_SRC) && !/len >= 150/.test(UI_SRC) && /rows\.slider\(insp, 'length \(m\)', 10, 3000/.test(UI_SRC) && /rows\.slider\(insp, 'width \(m\)', 1, 300/.test(UI_SRC),
+    '44 an end dragged keeps any length; the length and width rows have no floor (the thumbs from 10 m and 1 m)');
+  ed.cmd('tool', { name: 'select' });
+}
 // 5 NAMES
 check(/rows\.section\(insp, 'THE SCENERY'\)/.test(UI_SRC) && !/rows\.section\(insp, 'THE PREMISES'\)/.test(UI_SRC), '5 the editor names its record the scenery');
 const APP = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'app.js'), 'utf8');

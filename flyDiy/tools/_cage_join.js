@@ -153,7 +153,7 @@ function cageSkinMatrix(sm, vi, out) {
 }
 
 function cageWingCuts(P) {
-  if (!P || !+P.lightOn) return null;
+  if (!P || !+P.lightOn || Math.round(+P.li_baySide || 0) === 3) return null;   // (QOL 2 Dec: no bay, no loft cut)
   const B = (typeof window !== 'undefined' && window.CAGE_BAY_FROM_P)
     ? window.CAGE_BAY_FROM_P(P)
     : { frac: P.li_bayFrac != null ? +P.li_bayFrac : 0.24,
@@ -262,6 +262,8 @@ function cageJoinSpec(P, M, T) {
       // chord closes from the leading edge only by this share (1: the trailing edge runs straight to the tip) - absent = none
       ...(+P.wgTipTE > 0 ? { tipTE: Math.min(1, +P.wgTipTE) } : {}),
       ...(+P.wgTipSkid ? { tipSkid: +P.wgTipSkidH > 0 ? +P.wgTipSkidH : 0.10 } : {}),
+      // QOL 6 / WS-082: the profile end plate (the wing layer's tipPlateOf: absent = the flat plate)
+      ...((typeof window !== 'undefined' && window.CAGE_TIP_PLATE_OF) ? window.CAGE_TIP_PLATE_OF(P) : {}),
       // AIRBRAKES (GEN_RULES.airbrake): the boxes' span and the plate's height - absent when off
       ...(+P.wgBrake ? { airbrake: { z0: P.wgBrakeAt != null ? +P.wgBrakeAt : 0.30,
           z1: (P.wgBrakeAt != null ? +P.wgBrakeAt : 0.30) + (P.wgBrakeLen != null ? +P.wgBrakeLen : 0.16),
@@ -384,6 +386,11 @@ function cageJoinSpec(P, M, T) {
         // flange (a layout's nose is unit 0, so a single reads EU[0] as before).
         ...(mk === 'nose' && EU[i] && isFinite(EU[i].x)
           ? Object.assign({ x: EU[i].x }, isFinite(EU[i].y) ? { y: EU[i].y } : {}) : {}),
+        // SPIT-SHAFT (the user, 1 Dec): the prop shaft's offset over the crank (the reduction gearbox), the single nose
+        // mount's - absent when 0. `y` stays the crank's (the flange the layer measured); the frame hangs the blades and
+        // the thrust on y + shaftDy (60_gen_spec engShaftDy)
+        ...(mk === 'nose' && i === 0 && !LAY && Math.abs(+P.engShaftDy || 0) > 1e-6 && Math.round(+P.engMount || 0) === 0
+          ? { shaftDy: Math.max(-0.4, Math.min(0.4, +P.engShaftDy)) } : {}),
         ...(mk === 'wingTop' ? { pylon: Math.max(0.05, +P.engPylonH || 0.30) } : {}),
         // G134: THE DRAWN ENGINE IS THE PHYSICS' AUTHOR — the G132 prop rule,
         // applied to the engine itself. M.engineFacts is engResolve over the
@@ -1093,6 +1100,9 @@ const VIEW_STATE = [
   { row: 'int skin α',      ..._vView('skinA'),     to: 1 },
   { row: 'structure α',     ..._vView('structA'),   to: 1 },
   { row: 'cowl α',          ..._vView('cowlA'),     to: 1 },
+  // WS-147: the ghost cowl's toggle (the dial above takes the cowl back to 1 for the capture; the box is unticked
+  // with it and both come back after) - a ghost that stayed ticked over an opaque cowl would be a box that lies
+  { row: 'ghost cowl',      ..._vChk('cowlGhost'),  to: false },
   // SEE INSIDE is the sixth X-ray knob and the most dangerous of them: one
   // click takes the whole covering to 0.12, so an aeroplane captured with it
   // on would FLY see-through. It is neutralised here and not exempted for
@@ -2361,7 +2371,17 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
   // aeroplane — explode zeroed, section colours forced on, the alphas back to
   // 1 — with nothing on screen to say why their settings had moved.
   let viewWas = null;
+  // (TANK-LOOP: the capture's builds change the view, not the design - CAGE_UI.viewOnly keeps the bench and the autosave out)
+  const viewBuild = () => (window.CAGE_UI.viewOnly ? window.CAGE_UI.viewOnly(() => window.CAGE_UI.build()) : window.CAGE_UI.build());
+  // WS-147 (PERF-LEAD 2 Dec, the user: "the cutaway view re-triggers a full plane calculation that re-initialises the skin
+  // view without re-initialising the button"): A CAPTURE ALREADY HOLDING THE VIEW KEEPS IT. snapshotSteps neutralises
+  // (the builder's rows into viewWas) and then snapshotAt neutralises again: the second call read the rows already
+  // neutral into viewWas, found nothing bent and cleared it - and the restore had nothing to put back. Every sliced
+  // snapshot (the bench's checks, the roll-out: app.js syncSnapshotSteps) left `see inside`, explode and the other view
+  // rows at their neutral while their boxes kept the builder's ticks (SwiftShader, the DC-3: the box on, VIEW.xray 0,
+  // the faded meshes 40 -> 8). The outer capture's memory stands until its own restore
   const viewNeutral = () => {
+    if (viewWas) return false;
     viewWas = VIEW_STATE.map(r => r.get());
     let bent = false;
     VIEW_STATE.forEach((r, i) => {
@@ -2369,7 +2389,7 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
       r.set(r.to); bent = true;
     });
     if (!bent) { viewWas = null; return false; }
-    window.CAGE_UI.build();
+    viewBuild();
     return true;
   };
   // G3715 (COWL-RES): the capture's eye-sheet hold is let go FIRST, so the build below raises no eye sheet for a
@@ -2380,7 +2400,7 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
     if (!viewWas) return;
     const was = viewWas; viewWas = null;    // once, even if this throws
     VIEW_STATE.forEach((r, i) => { if (was[i] !== null) r.set(was[i]); });
-    window.CAGE_UI.build();
+    viewBuild();
   };
   // G680: THE VIEW HELD FOR A BATCH (parked.js's captures). The same rows set to the capture's values, WITHOUT a
   // build: the caller's next applySpec builds in them, every snapshot inside finds nothing bent (no build of its
@@ -2593,6 +2613,7 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
         PARTS.others.push({ src: 'edLeg' + u.kind,
           kind: 'leg' + (u.kind === 'T' ? 'T' : u.kind),
           stretch: true, axleC: u.moving || u.axle, rootC: u.root || null,
+          ...(u.members ? { legMembersC: u.members } : {}),   // WS-111 (not membersC: the struts' {pin, tip} lines)
           groups: {} });
       // RETRACT GM3: THE MECHANISM'S PARTS (a brace's links, an actuator's body and rod) - each its own rigid part,
       // pivoted on its rest base point; the flight poses it with the core's gearMechPose (the snapshot's gearMech)
@@ -3382,6 +3403,8 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
       if (pt.kind === 'lever') out2.lever = { role: pt.lever.role, axle: rotP(-pt.lever.axle[2], pt.lever.axle[1], pt.lever.axle[0]) };   // WILGA-GEAR
       if (pt.stretch && pt.rootC)          // G58.7: the fixed airframe end
         out2.root = rotP(-pt.rootC[2], pt.rootC[1], pt.rootC[0]);
+      if (pt.stretch && pt.legMembersC)    // WS-111: each member [fixed end, moving end, w there, w here], model frame
+        out2.legMembers = pt.legMembersC.map(m => [rotP(-m[0][2], m[0][1], m[0][0]), rotP(-m[1][2], m[1][1], m[1][0]), m[2], m[3]]);
       // G267.2: THE TAIL'S ANCHOR — the points whose nodes' mean travel the
       // part translates by (the two boom tails on twin booms); on a boom, the
       // anchor its TIP end takes instead of its member's own tip node

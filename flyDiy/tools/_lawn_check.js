@@ -118,14 +118,21 @@ if (A) {
     JSON.stringify({ mown: at && at.perM2, wild: aw && aw.perM2, kill: ak && ak.perM2 }));
 }
 // 3b / 3c the tall cut and a grass strip's surface
-{ const T = run({ tall: true }), U = run({ surf: true });
+{ const T = run({ tall: true }), U = run({ surf: true, lawn: { stripDens: 1 } });   // (3c: the surface's length with its cards on - WS-119's default is none, 3d)
   const hOf = R => { const hs = []; for (const m of R.lawn.root.children.flatMap(g => g.children || [])) { if (!m.isInstancedMesh || !m.count) continue; m.geometry.computeBoundingBox();
     const top = m.geometry.boundingBox.max.y, a = m.instanceMatrix.array; for (let i = 0; i < m.count; i++) hs.push(a[i * 16 + 5] * top); } return hs.reduce((s, v) => s + v, 0) / Math.max(1, hs.length); };
   if (T) { const tf = T.fp.filter(p => p[0] >= 1 && p[0] <= 19).length, inBand = T.lp.filter(p => p[0] >= 0 && p[0] <= 24).length;   // (the band itself; the pavement's 1 m ramp reads its own node)
     ok(inBand === 0 && tf > 100, '3b the tall band beside a soft strip stays the field\'s tufts (tallCards 0: 40 cm cards read as dark blocks, 17 Nov)', inBand + ' cards in the band, ' + tf + ' tufts'); }
   const T1 = run({ tall: true, lawn: { tallCards: 1 } });
   if (T1) { const S = T1.lawn.get(); ok(T1.lp.length > 1000 && Math.abs(hOf(T1) / S.tallH - 1) < 0.2 && T1.fp.filter(p => p[0] >= 1 && p[0] <= 19).length === 0, '3b2 tallCards 1: cards at tallH (' + S.tallH + ' m) and no tuft there', hOf(T1).toFixed(3)); }
-  if (U) { const S = U.lawn.get(); ok(Math.abs(hOf(U) / S.stripH - 1) < 0.15, '3c a grass strip\'s surface stands at stripH (' + S.stripH + ' m)', hOf(U).toFixed(3)); } }
+  if (U) { const S = U.lawn.get(); ok(Math.abs(hOf(U) / S.stripH - 1) < 0.15, '3c a grass strip\'s surface stands at stripH (' + S.stripH + ' m) with stripDens 1', hOf(U).toFixed(3)); }
+  // 3d WS-119 (the user 30 Nov: "the very short grass on the central part of the grass runway does not look good, you may remove it"): by
+  // default (stripDens 0, the lawn's and the field's) a grass strip's running surface carries no card and no tuft, with the lawn on or off
+  const U0 = run({ surf: true }), U0f = run({ surf: true, lawnOn: false });
+  if (U0 && U0f) { const on = p => p[0] >= 1 && p[0] <= 19, n = U0.lp.filter(on).length + U0.fp.filter(on).length + U0f.lp.filter(on).length + U0f.fp.filter(on).length;
+    ok(n === 0 && U0.lawn.get().stripDens === 0 && U0.field.get().stripDens === 0 && U && U.lp.filter(on).length > 1000,
+      '3d WS-119 a grass strip\'s running surface grows nothing by default (stripDens 0, lawn and field; the lawn on or off) - with stripDens 1 its cards as before',
+      n + ' plants on the surface by default, ' + (U ? U.lp.filter(on).length : '-') + ' cards with stripDens 1'); } }
 // 6 the tiers nest: the cell planted for a far eye is a subset of the near one
 { const near = run({ lawn: { tier: 0 } }), far = run({ lawn: { tier: 1 }, ex: 10, ez: 8 });
   if (near && far) {

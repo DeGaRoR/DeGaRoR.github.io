@@ -65,6 +65,27 @@ for (const P of PK.packs) {
       for (let i = 0; i < pos.length; i += 3) { const dx = pos[i] + J.origin[0] - s.x, dz = pos[i + 2] + J.origin[2] - s.z, lx = dx * c - dz * sn, lz = dx * sn + dz * c; if (lx < -HD - 2 && lx > -HD - 12 && Math.abs(lz) < 4) { const y = pos[i + 1] + J.origin[1] - s.y; if (best === null || Math.abs(y) < Math.abs(best)) best = y; } }
       outOf.push(s.id + ' ' + (best === null ? 'no ground' : best.toFixed(2) + ' m')); if (best === null || Math.abs(best) > 0.6) fails++; }
     console.log('  ' + (outOf.every(t => !/no ground/.test(t)) ? 'INFO ' : 'FAIL ') + '4b ' + P.id + ': the ground 2-12 m out of each door against its sill: ' + outOf.join('; ')); }
+  // 4c WS-055 (the user's register: "a sand texture shows through the large hangar"): NO GROUND THROUGH A ROOM'S FLOOR. The scene's
+  // ground and decals are the game's terrain, which is not level under a 60 x 50 m hall (HOME.2: 0.20 m over the slab). As the page
+  // stands the scene (GARAGE_VIEW.build: the room's frame, the sill's step, underFloor), every vertex of a ground or decal triangle
+  // over the room's slab (the hall, and its gallery: SHELLS[shell].galleries.lean) is under the floor (y 0)
+  { const GV = require(path.join(ROOT, 'src', 'viewer', 'garage_view.js')), SH = (worldOf(S.world, S.fixture).C || {}).SHELLS || {}, rep = []; let bad4c = 0;
+    for (const s of P.sheds) { const js = J.sheds.find(q => q.id === s.id) || {}, ss = S.sheds.find(q => q.id === s.id) || {}, gal = SH[ss.shell] && SH[ss.shell].galleries;
+      const F = { x0: -js.HD, x1: js.HD, z0: -js.HW, z1: js.HW + (gal ? +gal.lean || 0 : 0) };
+      if (!(js.HD > 0 && js.HW > 0)) { rep.push(s.id + ': no dims in scene.json'); bad4c++; continue; }
+      const c = Math.cos(s.ry), sn = Math.sin(s.ry), dx = J.origin[0] - s.x, dz = J.origin[2] - s.z, R = { c, s: sn, x: dx * c - dz * sn, y: J.origin[1] - s.y + GV.S.sill, z: dx * sn + dz * c };
+      let raw = -1e9, fit = -1e9, held = 0;
+      for (const M of J.meshes) { if (M.kind !== 'ground' && M.kind !== 'decal') continue;
+        const pos = new Float32Array(B.buffer.slice(B.byteOffset + M.pos.at, B.byteOffset + M.pos.at + M.pos.n * 4)), BY = M.idx.t === 'u32' ? 4 : 2,
+          ib = B.buffer.slice(B.byteOffset + M.idx.at, B.byteOffset + M.idx.at + M.idx.n * BY), idx = BY === 4 ? new Uint32Array(ib) : new Uint16Array(ib);
+        // the page's own fit, when the page has one (master's did not: the pack's ground as cooked)
+        const top = M.kind === 'decal' ? GV.S.sill / 2 : GV.S.sill, U = GV.underFloor ? GV.underFloor(pos, idx, R, F, top) : { pos, n: 0 }; held += U.n;
+        for (let t = 0; t + 2 < idx.length; t += 3) { const v = [idx[t], idx[t + 1], idx[t + 2]], X = v.map(k => pos[3 * k] * c - pos[3 * k + 2] * sn + R.x), Z = v.map(k => pos[3 * k] * sn + pos[3 * k + 2] * c + R.z);
+          if (Math.max(...X) < F.x0 || Math.min(...X) > F.x1 || Math.max(...Z) < F.z0 || Math.min(...Z) > F.z1) continue;
+          for (const k of v) { raw = Math.max(raw, pos[3 * k + 1] + R.y); fit = Math.max(fit, U.pos[3 * k + 1] + R.y); } } }
+      if (!(fit < 0)) bad4c++;
+      rep.push(s.id + ' (' + (2 * js.HD) + ' x ' + (F.z1 - F.z0) + ' m): cooked ' + (raw > -1e8 ? (raw >= 0 ? '+' : '') + raw.toFixed(2) : 'none') + ' m, stood ' + (fit > -1e8 ? (fit >= 0 ? '+' : '') + fit.toFixed(2) : 'none') + ' m' + (held ? ' (' + held + ' held under)' : '')); }
+    ok(!bad4c, '4c ' + P.id + ': no ground or decal over a room\'s slab rises through its floor, as the page stands the scene (WS-055)', rep.join('; ')); }
 }
 // 5 the page's seams
 { const src = f => fs.readFileSync(path.join(ROOT, f), 'utf8'), build = src('tools/build.js'), han = src('src/viewer/hangar.js'), gv = src('src/viewer/garage_view.js'), app = src('src/viewer/app.js');

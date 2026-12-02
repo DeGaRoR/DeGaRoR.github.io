@@ -546,10 +546,19 @@
   // uniform, the same programs (cache keys 'fade' / 'fade-leaf' / 'fade-rockcut'), no texture, no buffer: position.y is there.
   const U_ROOT_OFF = { value: (typeof THREE !== 'undefined' && THREE.Vector4) ? new THREE.Vector4(0, 0.4, 1, 0) : { x: 0, y: 0.4, z: 1, w: 0 } };
   const ROOT_FS = 'diffuseColor.rgb *= min(vRoot, 1.0);';
+  // WS-064 THE ROOT'S FLOOR (the user 30 Nov ~11:05: "If it's too dark, then don't darken it anymore ... it could very well be the dead
+  // grass ... or maybe a very dark green grass already. But really there's a point it shouldn't cross, and I think that should be the key.
+  // Pay attention not to implement something heavy"): after the tuft's own colour (color_fragment), the root may darken a fragment's
+  // albedo (linear luminance) DOWN TO uRootFloor and never under it; one already under it before the root is not darkened at all. Where
+  // the root is off (vRoot 1) nothing moves. One dot, one divide, one branch - no texture, no new program. VEG_ROOT.floor(v) live; 0 = before
+  const U_ROOT_FLOOR = { value: 0.05 };
+  const ROOT_FLOOR_FS = '{ float _rv = clamp(vRoot, 1e-3, 1.0); if (_rv < 1.0 && uRootFloor > 0.0) { float _rL = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)); float _rF = min(uRootFloor, _rL / _rv); if (_rL < _rF) diffuseColor.rgb *= _rF / max(_rL, 1e-5); } }';
   const fadeInject = (sh, set, mat) => {
     const F = set || FADE_GLOBAL;
     sh.uniforms.uRoot = (mat && mat.userData.uRoot) || U_ROOT_OFF;
-    { let fs = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n' + ROOT_FS);
+    sh.uniforms.uRootFloor = U_ROOT_FLOOR;
+    { let fs = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n' + ROOT_FS).replace('#include <color_fragment>', '#include <color_fragment>\n' + ROOT_FLOOR_FS);
+      fs = declOnce(fs, 'uniform float uRootFloor;');
       sh.fragmentShader = declOnce(fs, 'varying float vRoot;'); }
     sh.uniforms.uFadeNear = F.near; sh.uniforms.uFadeReach = F.reach; sh.uniforms.uFadeTaper = F.taper; sh.uniforms.uFadeAgl = F.agl;
     sh.uniforms.uFadeSize = F.size; sh.uniforms.uFadeHRef = F.href; sh.uniforms.uFadeSizeMax = F.smax;
@@ -697,6 +706,7 @@
     uniforms: { uWrap: U_WRAP, uSSS: U_SSS, uSSSP: U_SSSP, uAoBake: U_AO },
     terms: LEAF_TERMS,
     tintGlsl: TINT_GLSL,
+    rootFloor: U_ROOT_FLOOR, rootFloorFs: ROOT_FLOOR_FS,   // WS-064: the root's floor (live: TREE_LEAF.rootFloor.value; 0 = before)
     // the ring's fade (G454.13): the hook and the four dials, shared by every faded material
     fadeHook: fadeHook, upHook: upHook, hookLeaf: hookLeaf,   // hookLeaf: GATE COVER builds a leaf the way the loader does
     // what the loader holds (bytes): the decoded rungs and the coverage mip chains

@@ -62,6 +62,7 @@ var MATLIB = (() => {
     glass:  { cls: 'MeshStandardMaterial', base: { transparent: true } },
     glow:   { cls: 'MeshStandardMaterial', base: {} },
     basic:  { cls: 'MeshBasicMaterial', base: {} },
+    lambert: { cls: 'MeshLambertMaterial', base: {} },   // (perf-lead-20: the plain env cube's stand-ins, app.js cubePlainOf - GATE ASSETS MATS)
     shader: { cls: 'ShaderMaterial', base: {} },
     raw:    { cls: 'RawShaderMaterial', base: {} },   // (22 Nov: the ground cache's bake and reader, captured GLSL whole - GATE ASSETS MATS)
     depth:  { cls: 'MeshDepthMaterial', base: {} },

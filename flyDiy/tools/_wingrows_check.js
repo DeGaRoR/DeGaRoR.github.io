@@ -220,6 +220,7 @@ const STATIONS = [
   ['jodel, fore / aft at the aft end -1.5 (inside)', JODEL, { wgDx: -1.5 }],
   ['jodel, fore / aft at the forward end 1.8 (§9.2: drawn 1.16 m ahead of the flown)', JODEL, { wgDx: 1.8 }],
   ['cub, fore / aft 1.8', CUB, { wgDx: 1.8 }],
+  ['jodel, fore / aft at the new forward end 3.0 (SPIT-FIX: the window holds it at the FIREWALL-REACH)', JODEL, { wgDx: 3.0 }],
   ['cessna, fore / aft 1.8', CESSNA, { wgDx: 1.8 }],
   ['cessna, parasol 1.20 m + up 1.0 (drawn 3.72 m over the keel, flew 3.00)', CESSNA, { wgPos: 3, wgParaH: 1.2, wgDy: 1.0 }],
   ['cub, low wing down 1.0 (inside)', CUB, { wgPos: 2, wgDy: -1.0 }],
@@ -243,8 +244,9 @@ function self() {
   const E0 = W.GEN_WING_ENVELOPE;
   W.GEN_WING_ENVELOPE = Object.assign({}, E0, { xLE: [-9, 9] });
   try {
-    ok(!stationRow('jodel', JODEL, { wgDx: 1.8 }, { quiet: true }),
-       'the drawn window removed: the Jodel at fore / aft 1.8 goes red (drawn past the flown wing)');
+    // (SPIT-FIX, 1 Dec: the FIREWALL-REACH floor -2.5 m holds the Jodel's 1.8 now - the row's new forward end 3.0 is past it)
+    ok(!stationRow('jodel', JODEL, { wgDx: 3.0 }, { quiet: true }),
+       'the drawn window removed: the Jodel at fore / aft 3.0 goes red (drawn past the flown wing)');
   } finally { W.GEN_WING_ENVELOPE = E0; }
 }
 

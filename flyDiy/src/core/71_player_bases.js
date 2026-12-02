@@ -239,7 +239,12 @@ const PREM_STORE = {
   // w5-w8: the field club's and SHIP-2's contract fields, cooked since train 52 / 53 (GATE STORAGE caught the pack ahead of this table);
   // w4 strip 9 + w1 the Cabin Strip (G3097, SCENERY-ED-2's cook); mt_strip Ardent Altiport (OBSERVATORY-SITE: 0 - the flat top is the
   // stand and the helipad, no tie-down row fits, as tw_ski)
-  spots: { w2: 12, HOME: 12, w3: 12, SEA: 12, mk_sea: 12, nv_strip: 5, mn_strip: 0, tw_ski: 0, w5: 7, w6: 12, w7: 12, w8: 12, w4: 0, w1: 3, cb_sea: 12, mt_strip: 0 },
+  // (SCENERY-SHIP-23, the user's Jolene AFB (23) save 30 Nov: + its six strips as the fleet's cook stands them - w10 Cove Sea's lane
+  //  and w12 The Ridge's 15 m have no room: 0; the AFB (24) export's w15 as cooked)
+  // (SCENERY-SHIP-30, 1 Dec: the user's AFB (30) made nv_strip 6 m and w6 14 m wide - the cook stands nv_strip 3, w6 3)
+  // (SCENERY-CLEANUP, the user's 1 Dec clean-up: the summit's glider hangar back off Skyline Altiport's parking - the cook stands tw_ski 1)
+  spots: { w2: 12, HOME: 12, w3: 12, SEA: 12, mk_sea: 12, nv_strip: 3, mn_strip: 0, tw_ski: 1, w5: 7, w6: 3, w7: 12, w8: 12, w4: 0, w1: 3, cb_sea: 12, mt_strip: 0,
+           w9: 12, w10: 0, w11: 9, w12: 0, w13: 9, w14: 12, w15: 9, w16: 1, w17: 0, w18: 12, w19: 0 },
   kinds: ['floor', 'inside', 'outside', 'long', 'away'],
 };
 // THE OUTSIDE WEAR (GQ7): visible chalking and streaks after ~10 flown hours
@@ -1213,7 +1218,27 @@ function playerSandboxHangars(doc) {
                     dims: Object.assign({}, SHELLS[shell].dims, (P.dims && P.dims[shell]) || {}), price: 0, since: 0, sandbox: true };
     if (P.closedTrack && shell === P.shells[0]) d.sheds[id].dims.stage = restoreTrack(d, P);   // (the sandbox: the track's last)
   }
+  // WS-156 (the user 1 Dec: "If I load the DC-3 from the club hangar, it updates to the large hangar, but also updates the
+  // OUTSIDE mesh rather than transferring me"): G3507's old move re-shelled HOME itself as the works for a wide build, so the
+  // world stood a second large hangar on the club's plot, beside HOME.2. The sandbox's HOME is the club: a works HOME beside
+  // the sandbox's own works (HOME.2) is that re-shell, and the club comes back (its dims the club's; its dress kept)
+  const H = d.sheds.HOME, H2 = d.sheds['HOME.2'];
+  if (H && typeof H === 'object' && H.shell === 'works' && H2 && H2.sandbox && H2.shell === 'works') {
+    if (d === doc) d = pbClone(doc);
+    d.sheds.HOME.shell = 'club'; delete d.sheds.HOME.dims; delete d.sheds.HOME.layout;
+  }
   return d;
+}
+// WS-156: A BUILD THE ROOM'S DOOR CANNOT TAKE GOES TO A HANGAR OF YOURS THAT TAKES IT, and the player with it - no building
+// is re-shelled for it (G3507's setShell('works') was). -> that hangar's id (the room's own aerodrome first, then by id), or
+// null: the room's door takes it, or no held, unlocked hangar's does
+function playerWideHangar(doc, foot) {
+  const S = (doc && doc.sheds) || {}, here = doc && doc.here, h = here && S[here];
+  if (!h || typeof h !== 'object' || !foot || !hangarDoorWhy(h, foot)) return null;
+  const near = id => (S[id].base === h.base ? 0 : 1);
+  const ids = Object.keys(S).filter(id => id !== here && S[id] && typeof S[id] === 'object' && !S[id].locked && !hangarDoorWhy(S[id], foot));
+  ids.sort((a, b) => near(a) - near(b) || (a < b ? -1 : a > b ? 1 : 0));
+  return ids.length ? ids[0] : null;
 }
 function playerRelease(doc, hangarId) {
   const shed = doc.sheds[hangarId];

@@ -24,6 +24,7 @@
 //     roll, the landing), every land runway's stand and way out, against every collidable tree's cylinder (the
 //     solver's: 0.7 s + 0.12) and the WIDEST parked footprint's half-span; the climb-out and the approach over each
 //     end against a 5 % surface from the threshold - margins printed
+//   10 (WS-117, 30 Nov) no bush inside a strip's own outline (len/2 x wid/2 + 1 m) whatever its clearance (world.bushAeroBlocked)
 // FULL (--all, or run by hand; ~12 min):
 //   7 the fill, per variant, in the page harness (tools/_page_node.js, dev.html's scripts, Jolene, rolled out):
 //     nearest visible tree per side (the map's forest rule / the biome's open ground), none on paving, every one
@@ -123,7 +124,14 @@ console.log('GATE RWYTREES - the trees by the runways (' + (FULL ? 'core + full'
   //  met the drawn woods 25 m before the threshold, 19 Oct)
   // (OBSERVATORY-SITE 13 Nov: + mt_strip Ardent Altiport - 13 boxes; no fan: its approach over end 0 is the spur's nose, falling away)
   // (AFB-0220, 13 Nov: + xw_rough, 02/20's rough lane - 14 boxes with mt_strip)
-  check(by('fan').length === 6 && by('box').length === 14 && by('shoulder').join() === '',
+  // (WS-108, 29 Nov - the user: "a vegetation exclusion zone remains at the northern end of the main runway, we need to get rid
+  //  of it and allow the trees to grow freely"; asked about this count: "ok, go with 5 fans, no prob": x_fan13_0 deleted - 5 fans)
+  // (SCENERY-SHIP-23, 30 Nov - the user's Jolene AFB (23) save: + a36, the no-trees polygon they drew past The Ridge's (w12) end, read
+  //  as a fan - 6 fans; and 5 more boxes, the save's new strips and no-trees areas (14 -> 19, measured on the branch); the user's AFB (24)
+  //  export + 1 box, w15 Plateau Wild Strip's (19 -> 20))
+  // (SCENERY-SHIP-30, 1 Dec - the user's AFB (30) export merged on (24): the user deleted nv_fan_n, East Point's north fan - 5 fans; its
+  //  four strips and areas + 3 boxes - 23, measured)
+  check(by('fan').length === 5 && by('box').length === 23 && by('shoulder').join() === '',
     '1 Jolene\'s runway clearances are named', 'fans ' + by('fan').join(' ') + ' | boxes ' + by('box').length + ' | shoulders ' + by('shoulder').join(' '));
   for (const v of VARIANTS) {
     const O = worlds[v].premises.overlay, off = O.rwyClearances().filter(c => c.off), kinds = [...new Set(off.map(c => c.kind))].sort().join('+') || 'none';
@@ -322,7 +330,8 @@ if (FULL) {
   //  side 4 / taper -0.5; every other strip keeps today's box; no collidable tree stands inside any own clearance)
   // (G3020 rev 28: HOME 0 / 60, w2 4 / 5, w3 6 / 150, w4 0 / 20, w8 12 / 150 - every own clear as authored)
   // (AFB-0220, 13 Nov: + xw_rough, 02/20's rough lane, side 3 / beyond 10 - authored by AFB-0220, not the user; no tree inside it either)
-  const OWN = ['HOME', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7', 'w8', 'xw_rough'], ownNow = (env.premises || env).layers.runways.filter(q => q.clear).map(q => q.id).sort();
+  // (SCENERY-SHIP-23, the user's Jolene AFB (23) save 30 Nov: + w14 strip 23, its own clear as the user authored it - side 10 / beyond 150)
+  const OWN = ['HOME', 'w14', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7', 'w8', 'xw_rough'], ownNow = (env.premises || env).layers.runways.filter(q => q.clear).map(q => q.id).sort();
   const inOwn = OWN.map(id => { const q = land.find(z => z.id === id), a = W0.aerodromes.find(z => z.id === id); if (!q || !a || !a.treeClear) return id + ' none';
     const c = q.clear, Eq = [Math.cos(q.hdg), Math.sin(q.hdg)]; let n = 0;
     for (const Tr of W0.trees) { const dx = Tr.x - q.c[0], dz = Tr.z - q.c[1], u = Math.abs(dx * Eq[0] + dz * Eq[1]), v = Math.abs(-dx * Eq[1] + dz * Eq[0]);
@@ -338,6 +347,19 @@ if (FULL) {
   check(bW && bW.treeClear && Ww.treeAeroBlocked(r.c[0] + E[0] * (r.len / 2 + 400) - E[1] * (r.wid / 2 + 250), r.c[1] + E[1] * (r.len / 2 + 400) + E[0] * (r.wid / 2 + 250)) &&
     !Ww.treeAeroBlocked(r.c[0] - E[1] * (r.wid / 2 + 250), r.c[1] + E[0] * (r.wid / 2 + 250)), '9 the taper: 400 m past the end the clearance reaches 260 m, beside the strip 200 m');
 }
+// 10 WS-117 A STRIP'S OWN OUTLINE KEEPS THE BUSHES OUT (the user 30 Nov, a mountain strip: the red bushes stood inside the white
+// outline, on the shoulders by the track): world.bushAeroBlocked (the cover ring's tall-vegetation test) is true within len/2 along
+// and wid/2 + 1 m across every land strip whatever its clearance says, and false just outside unless another strip's outline or a
+// clearance with `bushes` speaks there - sampled per strip at the shoulder, the far end, just past the side and just past the end
+{ const inRect = (q, x, z) => { const E = [Math.cos(q.hdg), Math.sin(q.hdg)], dx = x - q.c[0], dz = z - q.c[1], u = Math.abs(dx * E[0] + dz * E[1]), v = Math.abs(-dx * E[1] + dz * E[0]);
+    const c = q.clear || {}; return (u < q.len / 2 && v < q.wid / 2 + 1) || (!!c.bushes && u < q.len / 2 + (+c.beyond || 0) && v < q.wid / 2 + (+c.side || 0) + (c.taper && u > q.len / 2 ? c.taper * (u - q.len / 2) : 0)); };
+  const want = (x, z) => land.some(q => inRect(q, x, z)), bad = []; let n = 0, nIn = 0;
+  for (const q of land) { const E = [Math.cos(q.hdg), Math.sin(q.hdg)], at = (u, v) => [q.c[0] + E[0] * u - E[1] * v, q.c[1] + E[1] * u + E[0] * v];
+    for (const [u, v, inside] of [[0, q.wid / 2 - 0.3, 1], [0, -(q.wid / 2 + 0.5), 1], [q.len / 2 - 2, 0, 1], [0, q.wid / 2 + 3, 0], [0, -(q.wid / 2 + 3), 0], [q.len / 2 + 6, 0, 0]]) {
+      const p = at(u, v), got = !!W0.bushAeroBlocked(p[0], p[1]), w = want(p[0], p[1]); n++; if (inside) nIn += got ? 1 : 0;
+      if (got !== w || (inside && !got)) bad.push(q.id + ' (' + u.toFixed(0) + ', ' + v.toFixed(1) + ') ' + got); } }
+  check(!bad.length && nIn === land.length * 3, "10 WS-117 no bush inside a strip's own outline (len/2 x wid/2 + 1 m), whatever its clearance; outside it the clearances as authored",
+    n + ' points on ' + land.length + ' strips, ' + nIn + ' inside blocked' + (bad.length ? '; wrong: ' + bad.slice(0, 5).join('; ') : '')); }
 
 // THE TABLE
 console.log('\n  metres past the paved edge, inside the runway\'s length: the MAP\'s nearest TREE cell (canopy >= 2.5 m);');

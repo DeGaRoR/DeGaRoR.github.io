@@ -270,7 +270,7 @@ for (const seed of [0, 1, 6, 12, 42]) {
   foots.default = { half: C.GP_PARKED_DEFAULT[0], fwd: C.GP_PARKED_DEFAULT[1], aft: C.GP_PARKED_DEFAULT[2] };
   const t0 = Date.now(), SC = L.spotCensus(C, WI, IX, VB, foots);
   // (G3014: the user's rev 26 shipped strips 10 and 11 (w5, w6) - ten runways; the count is the shipped record's)
-  const NRW = 17;   // (rev 27: w7, the North East strip; rev 28: w4 strip 9, w8 strip 13; G3097: w1 the Cabin Strip; CABIN-LAKE: cb_sea; OBSERVATORY-SITE: mt_strip; AFB-0220: xw_rough)
+  const NRW = 28;   // (rev 27: w7, the North East strip; rev 28: w4 strip 9, w8 strip 13; G3097: w1 the Cabin Strip; CABIN-LAKE: cb_sea; OBSERVATORY-SITE: mt_strip; AFB-0220: xw_rough; SCENERY-SHIP-23, the user's Jolene AFB (23) save 30 Nov: + w9-w14; the user's AFB (24) export: + w15; the user's AFB (30) export, merged on (24): + w16-w19)
   check(WI.aerodromes.length === NRW && SC.per.length === NRW, '10 Jolene\'s ' + NRW + ' runways', SC.per.map(p => p.id).join(' '));
   for (const p of SC.per) {
     // a field with no room stands no spot (never a bad one): every candidate it had was refused by a rule
@@ -343,10 +343,16 @@ for (const seed of [0, 1, 6, 12, 42]) {
   check(WI.obstacles.count > 300, '11 every land strip\'s solid things are in the world', WI.obstacles.count + ' obstacles, ' + put.trunks + ' trunks');
   const fmt = q => (isFinite(q.d) ? q.d.toFixed(2) + ' m (' + q.what + ')' : 'nothing near');
   // a: the census of the plans (a job per build)
+  // THROUGH STRIPS (SCENERY-CLEANUP-2, the user 1 Dec, on New Community Runway w7 - 5 m wide since their AFB (30), its worksite
+  //  drawn beside it: "that narrow zone is for going through, not turning around, that's done in the bush"): no turn-around is
+  //  planned ON such a strip, so 11a does not ask one there. By name, for that strip alone - every other strip keeps its poses
+  const THROUGH = { w7: 'no turn-around on w7 (a through strip): the user, 1 Dec' };
+  if (BASE) check(Object.keys(THROUGH).join() === 'w7' && REC.layers.runways.some(q => q.id === 'w7' && q.wid <= 6), '11a the one through strip is the user\'s 5 m w7 (no other strip loses its turn-arounds)', Object.keys(THROUGH).join() + ', w7 ' + ((REC.layers.runways.find(q => q.id === 'w7') || {}).wid) + ' m');
   for (const B of LB) {
     if (!SHD.take()) continue;
     let n = 0, worst = null;
     for (const a of land) {
+      if (THROUGH[a.id]) { console.log('  11a ' + a.id + ' ' + B.name + ': not planned - ' + THROUGH[a.id]); continue; }
       const b = land.find(q => q.id !== a.id), ux = Math.cos(a.hdg), uz = Math.sin(a.hdg);
       for (const sg of [1, -1]) for (const dEnd of [15, 25, 33, 45, 60, 90, 150]) {
         if (dEnd > a.len - 20) continue;

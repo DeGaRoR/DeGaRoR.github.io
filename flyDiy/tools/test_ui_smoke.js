@@ -220,6 +220,7 @@ function mkObj() {
                   multiply() { return this; } },
     matrix: { copy: () => {}, },
     visible: true, frustumCulled: true, matrixAutoUpdate: true,
+    userData: {}, name: '', parent: null,   // (L40T, 1 Dec: every three Object3D has these - lightStandIns tags its group's userData.sig)
     add(c) { this.children.push(c); return this; },
     remove() {}, traverse(f) { f(o); this.children.forEach(c => f(c)); },
     lookAt() {},
@@ -309,6 +310,10 @@ const THREE = {
   MeshStandardMaterial: class { constructor(o) { Object.assign(this, o); } },
   LineBasicMaterial: class {}, PointsMaterial: class {},
   HemisphereLight: class { constructor(){ Object.assign(this, mkObj()); } },
+  // (L40T, 1 Dec: perf-lead-20's lightStandIns builds intensity-0 PointLight / SpotLight stand-ins at boot - the stub
+  //  lacked both, so the smoke threw 'THREE.PointLight is not a constructor'; a SpotLight carries its .target)
+  PointLight: class { constructor(){ Object.assign(this, mkObj()); } },
+  SpotLight: class { constructor(){ Object.assign(this, mkObj()); this.target = mkObj(); } },
   // the studio's key light casts, so it carries a shadow camera the viewer
   // sizes to an aeroplane rather than to a world
   DirectionalLight: class { constructor(){ Object.assign(this, mkObj());
@@ -1740,18 +1745,26 @@ try {
     // EVERY NEEDLE IS CODE, NOT PROSE. The block's own comments name `cowl α`
     // and VIEW_STATE, so a check on those words would pass on the explanation
     // rather than the mechanism — the trap this arc fell into three times.
+    // RE-PINNED (WS-147, the user 1 Dec: "These views should not enable or disable auto, always manual and stay
+    // there"; A0: the engine's ghost becomes a manual "ghost cowl" toggle, default off): the ghost no longer fires on
+    // selecting the engine in the livery view - it is the builder's own box beside the dial; the contract it keeps:
+    // a stated value, the layer reading the dial, the rail offering the dial AND the box, the join resetting both for
+    // flight, the dial's slider moved with the value, and a builder who moved the dial keeps it. And the automatic
+    // trigger is GONE (a needle that must NOT be found).
     for (const [what, needle] of [
       ['the ghost has a stated value', 'const COWL_GHOST = 0.15;'],
-      ['it fires only on the engine, only in the livery view',
-        "view === 'finish' && sel === 'engine'"],
+      ['it is the builder\'s own toggle', 'id="cowlGhost"'],
       ['the cowl layer reads the dial', 'window.CAGE_VIEW.cowlA != null'],
-      ['the rail still offers the dial', "'structure α', 'cowl α'] }"],
-      ['the join resets it for flight', "_vView('cowlA')"],
-      ['the slider is moved with the value', "showAlpha('cowl α', V.cowlA);"],
+      ['the rail offers the dial and the toggle', "'structure α', 'cowl α', 'ghost cowl'] }"],
+      ['the join resets the dial for flight', "_vView('cowlA')"],
+      ['the join unticks the toggle for flight', "_vChk('cowlGhost')"],
+      ['the slider is moved with the value', 'if (ci) ci.value = VIEW.cowlA;'],
       ['a builder who moves it keeps it',
-        'if (V.cowlA === COWL_GHOST) V.cowlA = cowlWas;'],
+        'if (VIEW.cowlA === COWL_GHOST && VIEW.cowlGhostWas != null) VIEW.cowlA = VIEW.cowlGhostWas;'],
     ]) if (html.indexOf(needle) < 0)
       throw new Error(`the cowl ghost is half-wired: ${what} — not found`);
+    if (html.indexOf("view === 'finish' && sel === 'engine'") >= 0)
+      throw new Error('the cowl ghost fires by itself again (WS-147: a view changes only by its own control)');
     console.log(`the seam holds: ${flight.length} flight ids, ` +
       `${workshop.length} workshop ids, ${retired.length} retired`);
   }

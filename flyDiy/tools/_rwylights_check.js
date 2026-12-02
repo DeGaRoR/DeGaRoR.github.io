@@ -77,7 +77,11 @@ function places(name, W) {
     // (DECLARED, MASTER-GREEN 10 Nov: the shipped scenery - scenery-ship-g3010 214e8b6cb, 12 Oct - lays gravel aprons and roads across Jolene's
     //  w4 (poly a30~d, road r45) and w5 (poly a12~d, a10~d, road r25): the law flushes or leaves out the lights that would stand on them, as it
     //  should; those two strips keep what they stood with that scenery, AS MEASURED (w4 16 of 22, w5 15 of 24). Fewer is red; the rest keep 80 %)
-    const KEEP = { 'jolene w4': 16, 'jolene w5': 15 }, keepMin = KEEP[name + ' ' + a.id] != null ? KEEP[name + ' ' + a.id] : 0.8 * was;
+    // (SCENERY-SHIP-23, 30 Nov: the user's Jolene AFB (23) save lays its asphalt road r50 along w14 strip 23's edge (and r49 at its end):
+    //  the law leaves out the 23 lights that would stand on them (r50 22, r49 1) and flushes 1 - w14 keeps 45 of 68, AS MEASURED; its AFB (24)
+    //  export puts the terminal's asphalt apron a37 beside the strip and re-joins r50 by it: 37 of 68 stood, 8 flush, AS MEASURED on 03656e62a)
+    // (SCENERY-SHIP-30: the user's AFB (30) Sand Bar w18, 151 x 5 m of sand - 14 of its 20 stood, all flush, AS MEASURED)
+    const KEEP = { 'jolene w4': 16, 'jolene w5': 15, 'jolene w14': 37, 'jolene w18': 14 }, keepMin = KEEP[name + ' ' + a.id] != null ? KEEP[name + ' ' + a.id] : 0.8 * was;
     check(pts.length >= keepMin, name + ' ' + a.id + ': the strip keeps its lights (' + pts.length + ' of ' + was + ', ' + L.inset.length + ' flush' + (KEEP[name + ' ' + a.id] != null ? '; declared ' + keepMin + ', the shipped scenery' : '') + ')', pts.length + ' of ' + was);
     if (VERBOSE) console.log('         ' + name + ' ' + a.id + ': ' + (pts.length - L.inset.length) + ' elevated, ' + L.inset.length + ' flush' + (L.inset.length ? ' (' + per[a.id].insetWhys.join('; ') + ')' : '') +
       ', ' + L.cut.length + ' left out' + (L.cut.length ? ' (' + per[a.id].whys.join('; ') + ')' : ''));
@@ -114,7 +118,9 @@ if (check(!!J, 'Jolene composes in node (island_node + its premises fixture)')) 
   }
   check(seen > 0, 'jolene: the 13/31 x 02/20 crossing is seen - the old placement stood ' + seen + ' light(s) elevated on the other strip', seen);
   // A GRASS POLYGON IS NOT A PAVEMENT: nv_strip lies on its grass meadow polygon and keeps every light, elevated
-  if (R.per.nv_strip) check(R.per.nv_strip.cut === 0 && R.per.nv_strip.inset === 0, 'jolene: nv_strip (on the grass nv_meadow polygon) keeps all its lights elevated', JSON.stringify(R.per.nv_strip));
+  // (SCENERY-SHIP-30, 1 Dec: the user's AFB (30) lays its gravel road r56 (their r48) across East Point's strip - the lights on it flush or
+  //  left out by the road, as the law says; every OTHER light of the strip elevated)
+  if (R.per.nv_strip) { const P = R.per.nv_strip, byRoad = w => w.every(x => /^road r56 /.test(x)); check((P.cut === 0 || byRoad(P.whys)) && (P.inset === 0 || byRoad(P.insetWhys)) && P.kept - P.inset >= 12, 'jolene: nv_strip (on the grass nv_meadow polygon) keeps its lights elevated but where the user\'s road r56 crosses it', JSON.stringify(P)); }
 }
 {
   const W = C.makeWorld();

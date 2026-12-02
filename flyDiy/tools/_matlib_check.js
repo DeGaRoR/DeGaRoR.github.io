@@ -312,8 +312,10 @@ async function bc7(bytes) {
     return { mipmaps, width: k.getWidth(), height: k.getHeight(), format: 36492, type: 1009 };   // RGBA_BPTC_Format, UnsignedByteType
   } finally { k.close(); k.delete(); }
 }
-async function arraySide(arr, perturb) {
-  const E = env({ share: true, exts: ['EXT_texture_compression_bptc'], query: arr ? '' : '?matarr=0' }); const { THREE, ctx } = E;
+// The records side is AS4a-EARLY's records as they were (?propmaps=0 too: perf-lead-20's one map set, ON by default since
+// 30 Nov, gives the records neutral maps and so fewer programs - that side is measured on its own, the info line of check 6).
+async function arraySide(arr, perturb, q) {
+  const E = env({ share: true, exts: ['EXT_texture_compression_bptc'], query: q != null ? q : arr ? '' : '?matarr=0&propmaps=0' }); const { THREE, ctx } = E;
   const loads = [], tx = new Map();
   ctx.KTX2 = { off: () => null, load: url => { let p = tx.get(url); if (!p) { tx.set(url, p = bc7(fs.readFileSync(path.join(ROOT, url)))); loads.push(p); } return p; } };
   E.load('src/viewer/ktx2_twins.js');
@@ -461,6 +463,8 @@ function editCheck() {
   ok(!X.row, '6 every row is its record: colour, roughness, metalness, normal scale, ao; each map a layer of the draw\'s own page holding the map\'s twin, or its constant', X.row || X.arrParts + ' rows checked (' + X.flats + ' flat maps, ' + X.nulls + ' none)');
   ok(!X.upload && X.layers > 0, '6 every page\'s every layer and level went to the GPU as its transcode, byte for byte', X.upload || X.pages + ' pages, ' + X.layers + ' layers');
   ok(XB.draws.length < XA.draws.length && XB.mats < XA.mats && XB.links <= XA.links, '6 fewer draws and materials, no more programs', 'draws ' + XA.draws.length + ' -> ' + XB.draws.length + ', materials ' + XA.mats + ' -> ' + XB.mats + ', programs linked ' + XA.links + ' -> ' + XB.links + '; ' + XS.rows + ' rows, ' + XS.mats + ' shapes, ' + XS.pages + ' pages');
+  const XR = await arraySide(false, null, '?matarr=0');   // the records WITH the one map set (the default's records)
+  console.log('  6 (info) the records with the one map set (?matarr=0 alone): draws ' + XR.draws.length + ', materials ' + XR.mats + ', programs linked ' + XR.links + ' (the array shapes: ' + XB.draws.length + ', ' + XB.mats + ', ' + XB.links + ')' + (XR.links < XB.links ? ' - a lead: the array shapes do not take the one map set yet' : ''));
   const EM = editCheck();
   ok(!EM.length, '6 the shape\'s edit finds every chunk it replaces in r186\'s standard shaders', EM.join(', '));
   // SELF-TEST: one row's roughness nudged by 1/256, and one row's layer pointed at its neighbour

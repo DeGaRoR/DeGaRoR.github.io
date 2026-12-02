@@ -1070,11 +1070,13 @@ function editorInit(api) {
       // `data-dec` tag every row carries
       const dec = CU.DECBODY;
       if (dec) {
-        const by = { reg: [], txt: [], kit: [], vny: [], body: [], wing: [], stk: [], spiral: [], other: [] };
+        const by = { reg: [], shd: [], txt: [], kit: [], vny: [], body: [], wing: [], stk: [], spiral: [], other: [] };
         for (const el of Array.from(dec.children))
           (by[(el.dataset && el.dataset.dec) || 'other'] || by.other).push(el);
         emitEls(p0, 'registration', by.reg.concat(by.other),
                 'the legal marking');
+        // QOL 2 / WS-050 (2 Dec): the registration's drop shadow, its own group (its rows tagged 'shd' by _cage_ui)
+        if (by.shd.length) emitEls(p0, 'drop shadow', by.shd, 'a copy of the letters under them, set down and to the right');
         // LIVERY-TEXT (9 Nov): the six text pieces - a name, a slogan - under their own heading
         if (by.txt.length) emitEls(p0, 'lettering', by.txt, 'up to six lines of text — a name, a slogan');
         emitEls(p0, 'livery', by.kit, 'the marking kit — three layers');
@@ -1552,7 +1554,6 @@ function editorInit(api) {
     wrap.classList.toggle('pcol-off', partsAway());
     layoutRight();
     render();
-    syncCowlGhost();
   }
 
   // =========================================================================
@@ -1928,7 +1929,6 @@ function editorInit(api) {
       if (rm) rm.textContent = rdef.meta || '';
       treeSig = '';
       render();
-      syncCowlGhost();
       return;
     }
     const p = PT.partByKey[key];
@@ -1940,68 +1940,17 @@ function editorInit(api) {
       : (p.layer ? p.layer + ' layer' : '');
     treeSig = '';                          // the selection mark moved
     render();
-    syncCowlGhost();
   }
 
 
   // =========================================================================
-  // THE COWL GETS OUT OF THE WAY
+  // THE COWL GETS OUT OF THE WAY - WHEN THE BUILDER SAYS SO (WS-147)
   // =========================================================================
-  // The user: "when editing the livery of the engine, the cowl should
-  // automatically be set to transparent, or almost."
-  //
-  // G113.4 gave the engine three paintable sections and left the obvious
-  // complaint standing in its own handover: the paint is invisible under a
-  // closed cowl, and a control that is correct and unseeable disappoints like
-  // one that does nothing. This is the answer, and it is a VIEW change and
-  // nothing else — the same `cowl α` dial G29 built for exactly this ("see the
-  // engine through the shell"), DRIVEN rather than duplicated. Nothing here
-  // touches the spec, and the join already resets the row to 1 for flight
-  // (VIEW_STATE, `{ row: 'cowl α', to: 1 }`), so a ghosted cowl cannot fly.
-  const COWL_GHOST = 0.15;            // "transparent, or almost"
-  let cowlWas = null;                 // the builder's own value, while borrowed
-  let ghosting = false;               // declared BEFORE its reader, not after
-
-  function syncCowlGhost() {
-    if (!CU || !window.CAGE_VIEW || ghosting) return;
-    const V = window.CAGE_VIEW;
-    // ONLY WHERE THE PAINT IS. The livery view is where a finish is picked;
-    // in the structure view the cowl is context you are working against.
-    const want = view === 'finish' && sel === 'engine' && !!+CU.P.cowlOn;
-    if (want === (cowlWas !== null)) return;      // already in the right state
-    const before = V.cowlA;
-    if (want) {
-      // ALREADY SEEING THROUGH IT? LEAVE IT ALONE. Taking a dial the builder
-      // has already set further than we would is not help, and restoring it
-      // afterwards would be worse.
-      if (!(V.cowlA > COWL_GHOST)) return;
-      cowlWas = V.cowlA;
-      V.cowlA = COWL_GHOST;
-    } else {
-      // IF THE BUILDER MOVED IT WHILE WE HELD IT, IT IS THEIRS NOW. Restoring
-      // over a deliberate drag would be the borrow refusing to give the dial
-      // back — so only the value we ourselves wrote is taken away again.
-      if (V.cowlA === COWL_GHOST) V.cowlA = cowlWas;
-      cowlWas = null;
-    }
-    if (V.cowlA === before) return;               // nothing to redraw
-    showAlpha('cowl α', V.cowlA);
-    ghosting = true;
-    try { CU.build(); } finally { ghosting = false; }
-  }
-
-  // THE SLIDER MUST NOT LIE. `cowl α` is a row the builder can see and drag,
-  // and moving the value underneath it without moving the control is how a
-  // panel starts disagreeing with the thing it controls. `_cage_ui`'s own
-  // handler writes both halves on input; a programmatic change has to as well.
-  function showAlpha(label, v) {
-    const row = labelIndex().get(label);
-    if (!row) return;
-    const i = row.querySelector('input[type=range]');
-    const t = row.querySelector('span.v');
-    if (i) i.value = v;
-    if (t) t.textContent = (+v).toFixed(2);
-  }
+  // G113.4 ghosted the cowl BY ITSELF on the engine's livery view (the user then: "when editing the livery of the
+  // engine, the cowl should automatically be set to transparent, or almost"). The user, 1 Dec (WS-147): "These views
+  // should not enable or disable auto, always manual and stay there". The ghost is now the builder's own toggle,
+  // `ghost cowl` beside the `cowl α` dial (tools/_cage_ui.js, COWL_GHOST), off by default; selecting a part or
+  // changing tab moves no view. The join still resets the dial and the toggle for flight (VIEW_STATE).
 
   // =========================================================================
   // RESET, EXPERT, COLLAPSE
@@ -2106,7 +2055,7 @@ function editorInit(api) {
       rows: ['selection', 'clicking', 'smoothing', 'see inside',
              'control cage', 'wireframe', 'section colours', 'curvature heat',
              'surface field', 'template step', 'canopy loops',
-             'glass α', 'fuselage α', 'int skin α', 'structure α', 'cowl α'] },
+             'glass α', 'fuselage α', 'int skin α', 'structure α', 'cowl α', 'ghost cowl'] },
     // 'the light in the shed' is now the light EVERYWHERE: the shed's lamps,
     // the sky outside the door and what it does to the ground, one flyout —
     // because the question a player actually asks — why does it look like that

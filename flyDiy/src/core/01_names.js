@@ -53,7 +53,23 @@ var GAME_NAMES = {
     w1:       'Cabin Strip',
     cb_sea:   'Cabin Lake',                   // (CABIN-LAKE 26 Oct: the seaplane lane in front of the Cabin Strip, by the user's piers)
     mt_strip: 'Ardent Altiport',              // (OBSERVATORY-SITE 13 Nov: the observatory's strip on Mount Ardent's north-east spur, landed uphill)
-    xw_rough: 'Jolene AFB 02R/20L',           // (AFB-0220, 13 Nov: 02/20's bumpy firm-mud lane, right of the old concrete band landing 02 - STOL practice; the map's place is Jolene AFB's)
+    xw_rough: 'Jolene AFB 02R/20L',           // (AFB-0220, 13 Nov: 02/20's bumpy lane, right of the old concrete band landing 02 - STOL practice; the map's place is Jolene AFB's; gravel since WS-114, 29 Nov)
+    // (SCENERY-SHIP-23, the user's Jolene AFB (23) save, 30 Nov: the strips they named; w11 'strip 20' and w14 'strip 23' carry the
+    //  editor's numbers and stay off this table - the record's own name shows, so the user's own naming in the editor reaches the game;
+    //  SCENERY-CLEANUP 1 Dec: the user named them - below)
+    w9:       'Cove Land',                    // 527 m of concrete by the cove
+    w10:      'Cove Sea',                     // the cove's 2.15 km seaplane lane
+    // (SCENERY-CLEANUP, the user 1 Dec: "give them names" - the two strips that carried the editor's numbers)
+    w11:      'Cabin Lake Meadow',            // 235 m of grass in the woods, 2.5 km west of Cabin Lake and the Cabin Strip (was strip 20)
+    w14:      'Forest Air Club',              // the user's own name: 1 629 m of asphalt, the island's second big runway (was strip 23)
+    w12:      'The Ridge',                    // 324 m of grass on a ridge
+    w13:      'Bear Hilltop',                 // 344 m of grass on a hilltop (grasswx: the weather's), a camp beside it
+    w15:      'Plateau Wild Strip',           // (the user's Jolene AFB (24) save, 30 Nov) 831 m of grass up a plateau
+    // (the user's Jolene AFB (30) save, 1 Dec, merged on (24): its four strips, renumbered from its w9-w12)
+    w16:      'Top of the World Strip',       // 176 x 5 m of grass, an altiport
+    w17:      'Barely A Strip',               // 217 x 5 m of grass (weather)
+    w18:      'Sand Bar',                     // 151 x 5 m of sand (weather)
+    w19:      'High Lake',                    // a 1 036 m floats lane on a lake
   },
 };
 

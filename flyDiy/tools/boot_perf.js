@@ -147,7 +147,11 @@ const stillness = (A, B) => { if (!A || !B || A.w !== B.w || A.h !== B.h) return
   { const f = opt('init-file', null); if (f) { await cmd('Page.addScriptToEvaluateOnNewDocument', { source: fs.readFileSync(f, 'utf8') }); console.log('  init ' + f); } }
   // a same-origin page first, so the profiler survives the navigation (a
   // cross-origin hop would swap the renderer process)
-  await cmd('Page.addScriptToEvaluateOnNewDocument', { source: require('./_stock_pin.js').pinScript() });   // G770: the OLD stock (GEN_DEFAULT), pinned - a fresh first boot is the Cub
+  // --seed-build <build.json> (29 Nov, the bench: the user's "realistic planes, like the Cessna T-RUEX"): THAT build in the
+  // working slot in place of the stock pin (which writes flydiy.wip unconditionally and so would overwrite any seed)
+  { const SB = opt('seed-build', null);
+    if (SB) { await cmd('Page.addScriptToEvaluateOnNewDocument', { source: 'try{localStorage.setItem("flydiy.wip",' + JSON.stringify(fs.readFileSync(SB, 'utf8')) + ')}catch(e){console.error("seed build:",e)}' }); console.log('  seed-build ' + SB); }
+    else await cmd('Page.addScriptToEvaluateOnNewDocument', { source: require('./_stock_pin.js').pinScript() }); }   // G770: the OLD stock (GEN_DEFAULT), pinned - a fresh first boot is the Cub
   await cmd('Page.navigate', { url: ORIGIN + '/__boot_perf_warm__' }); await sleep(800);
   if (HEADED) try { const v = JSON.parse(await ev('JSON.stringify([innerWidth, innerHeight])')); if (v[0] > 0 && v[1] > 0) VP = v; } catch (e) {}
   await cmd('Profiler.enable'); await cmd('Profiler.setSamplingInterval', { interval: 500 });
@@ -163,6 +167,10 @@ const stillness = (A, B) => { if (!A || !B || A.w !== B.w || A.h !== B.h) return
       // ...and the full frame as a JPEG, for the eye (the PNG quarter is for the score)
       const j = await cmd('Page.captureScreenshot', { format: 'jpeg', quality: 85 });
       fs.writeFileSync(path.join(SHOTDIR, `boot_${TAG}_${name}.jpg`), Buffer.from(j.result.data, 'base64'));
+      // --snap-eval-file <js> (29 Nov, the black stand-ins): one expression read in the page at every still, saved beside it
+      const SE = opt('snap-eval-file', null);
+      if (SE) { let out; try { out = await ev(fs.readFileSync(SE, 'utf8')); } catch (e) { out = 'ERR ' + (e && e.message); }
+        fs.writeFileSync(path.join(SHOTDIR, `boot_${TAG}_${name}.state.json`), typeof out === 'string' ? out : JSON.stringify(out)); }
     }
     return readPNG(buf);
   };
@@ -202,6 +210,7 @@ const stillness = (A, B) => { if (!A || !B || A.w !== B.w || A.h !== B.h) return
       if (f) { try { const v = await ev(fs.readFileSync(f, 'utf8')); preOut = typeof v === 'string' ? v : JSON.stringify(v); } catch (e) { preOut = 'failed: ' + e.message; } await sleep(1500); } }
     let progs0 = null; try { progs0 = await ev("WORLD.renderer.info.programs.length"); } catch (e) {}
     const t0r = Date.now(), RSECS = +opt('rollout-secs', 90);
+    const SNAPS = [...new Set([0.3, 3, 8].concat(String(opt('rollout-snaps', '')).split(',').map(Number).filter(v => v > 0)))].sort((a, b) => a - b);
     // the button is #bGo today ("Fly the circuit"); the 'roll out' text is the September page's. Pressed again every
     // 2 s until the roll-out's screen shows or the page flies (RIG-PROCEDURE: "click #bGo until flying").
     const GO = "(()=>{const b=document.getElementById('bGo');if(b){b.click();return 1;}let n=0;[...document.querySelectorAll('button')].filter(b=>/roll out/i.test(b.textContent)).forEach(x=>{x.click();n++;});return n;})()";
@@ -212,7 +221,8 @@ const stillness = (A, B) => { if (!A || !B || A.w !== B.w || A.h !== B.h) return
     // 8.5 s saw no flight in three rows of the evening's window; a longer watch ends as soon as the flight is seen
     // (and the 8.5 s of stills are in).
     const WATCH = Math.max(8.5, +opt('rollout-watch', 8.5)) * 1000;
-    while (Date.now() - t0r < RSECS * 1000 && !(goneWall && (Date.now() - goneWall > WATCH || (flyWall && Date.now() - goneWall > 8500)))) {
+    const SNAP_END = Math.max(8500, SNAPS[SNAPS.length - 1] * 1000 + 500);   // (the watch lasts until the last still asked for is in)
+    while (Date.now() - t0r < RSECS * 1000 && !(goneWall && (Date.now() - goneWall > Math.max(WATCH, SNAP_END) || (flyWall && Date.now() - goneWall > SNAP_END)))) {
       await sleep(250);
       try { const f = JSON.parse(await ev("(()=>{const c=document.body.classList;return JSON.stringify({fly:c.contains('mode-fly')&&!c.contains('mode-ws')&&!c.contains('rollShot'),set:window.BOOT&&BOOT.set,state:window.BOOT&&BOOT.state});})()"));
         if (f.set === 'rollout' && f.state !== 'gone') seen = true;
@@ -222,7 +232,8 @@ const stillness = (A, B) => { if (!A || !B || A.w !== B.w || A.h !== B.h) return
       let s = null; try { s = JSON.parse(await ev(`(() => { const B = window.BOOT; const st = (window.TREE_FILL && TREE_FILL.ringStat) ? TREE_FILL.ringStat() : null;
         return JSON.stringify({ state: B.state, set: B.set, phase: B.current && B.current.id, ring: st, flying: /TAXI|DOWNWIND|FINAL|STOPPED/.test(document.body.innerText) }); })()`)); } catch (e) { continue; }
       if (s.set === 'rollout' && s.state === 'gone' && !goneWall) { goneWall = Date.now(); rollout = { screenMs: goneWall - t0r, ring: s.ring }; }
-      if (goneWall) for (const k of [0.3, 3, 8]) if (!rt.has(k) && Date.now() - goneWall >= k * 1000) rt.set(k, await snap('rollout_plus' + k + 's'));
+      // --rollout-snaps 0.3,3,8,15,25 (29 Nov, the black stand-ins): more stills after the screen lifts (0.3, 3 and 8 are always taken)
+      if (goneWall) for (const k of SNAPS) if (!rt.has(k) && Date.now() - goneWall >= k * 1000) rt.set(k, await snap('rollout_plus' + k + 's'));
       if (flag('shots') && !goneWall && s.phase && !rt.has('ph:' + s.phase)) { rt.set('ph:' + s.phase, 1); await snap('rollout_' + s.phase); }
     }
     if (!rollout) rollout = { screenMs: null, note: 'the roll-out screen never lifted in ' + RSECS + ' s' };

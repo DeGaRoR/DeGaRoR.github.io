@@ -351,6 +351,7 @@
     // module eval — a dead viewer is a worse bug than a rough edge.
     const S = {
       tier: 'off', w: 1, h: 1, rt: null, mat: null, mats: {}, u: null, dither: 1, scale: 1,   // scale: the render scale (0.5-1, PERF 2026-09-23), times the tier's ss
+      floor: 0,   // the scale's floor (MOBILE-LOOP 5, 30 Nov: the phone's garage draws at 1 whatever the scale - app.js setFloor); drawn: max(scale, floor)
       fsScene: null, fsCam: null, ss: 1, samples: 0, able: false, maxSamples: 0,
       // CLOUDS C1: a pass that draws OVER the scene into this target before the resolve (the cloud
       // march composites there, reading the scene's depth) - it asks for the target even at tier
@@ -380,10 +381,11 @@
       if (S.rt) { S.rt.dispose(); S.rt = null; }
     }
 
+    const drawScale = () => Math.max(S.scale, S.floor);   // the scale the frame is drawn at (the floor over the render scale)
     function buildRT() {
       disposeRT();
-      if (!S.able || (S.tier === 'off' && !S.needRT && !S.rz && S.scale >= 0.999)) return;
-      const R = S.ss * S.scale;   // the target over the canvas: the tier's supersample times the render scale
+      if (!S.able || (S.tier === 'off' && !S.needRT && !S.rz && drawScale() >= 0.999)) return;
+      const R = S.ss * drawScale();   // the target over the canvas: the tier's supersample times the drawn scale
       const SW = Math.max(1, Math.round(S.w * R));
       const SH = Math.max(1, Math.round(S.h * R));
       S.rt = new THREE.WebGLRenderTarget(SW, SH, {
@@ -486,10 +488,20 @@
     }
 
     // setScale(k): the render scale, 0.5..1 - the scene drawn at k x the canvas and enlarged by the resolve
-    function setScale(k) { k = Math.max(0.5, Math.min(1, +k || 1)); if (Math.abs(k - S.scale) < 1e-3) return S.scale; S.scale = k; buildRT();
+    // (the floor over it: a scale change under the floor keeps the drawn frame, its target not rebuilt)
+    function setScale(k) { k = Math.max(0.5, Math.min(1, +k || 1)); if (Math.abs(k - S.scale) < 1e-3) return S.scale; const d0 = drawScale(); S.scale = k; if (Math.abs(drawScale() - d0) >= 1e-3) buildRT();
       // (PERF-TRACE 9: the render scale in the flight log when it CHANGES - the automatic scale's steps were never seen in a flight)
       try { if (typeof FLIGHT_REC !== 'undefined' && FLIGHT_REC.event) FLIGHT_REC.event('aascale', null, { scale: k, auto: AUTO.on ? 1 : 0, w: S.rt ? S.rt.width : null, h: S.rt ? S.rt.height : null, targetMs: Math.round(AUTO.T * 10) / 10 }); } catch (e) {}   // (targetMs: the frame time the automatic scale aims at - the frame cap's, app.js tellScale)
       return S.scale; }
+    // setFloor(f): the drawn scale's floor (0 = none, 1 = the canvas's own resolution whatever the render scale) - MOBILE-LOOP 5
+    // (the user, 30 Nov: "don't downgrade the garage resolution in any case"): app.js holds the phone's garage at 1, the flight at 0.
+    // The target is rebuilt only when the drawn scale changes (a garage <-> flight crossing on a scale under 1)
+    // (MOBILE-LOOP 6, the user via A0 30 Nov: every profile, every preset.) THE AUTO SCALE SITS OUT A FLOORED FRAME: its steps would
+    // change nothing drawn there (an "unpaid" step taken back, its hold doubled for nothing) - at a crossing its readings start over
+    // and the GPU timings still in flight from the other side are dropped
+    function setFloor(f) { f = Math.max(0, Math.min(1, +f || 0)); if (Math.abs(f - S.floor) < 1e-3) return S.floor; const d0 = drawScale(); S.floor = f;
+      AUTO.fr = []; AUTO.gpu = []; AUTO.last = 0; AUTO.probe = AUTO.up = null; AUTO.skipQ = AUTO.q.length;
+      if (Math.abs(drawScale() - d0) >= 1e-3) buildRT(); return S.floor; }
     // THE AUTO SCALE (PERF 2026-09-23, G528): the render scale held to the frame budget - a new player's machine is not
     // known, and a big screen or a small GPU is exactly what the scale buys back. Every 30 frames the median frame is
     // read: over 1.08 x the budget (60 fps) the scale steps DOWN one of the menu's own steps (1 / .85 / .75 / .67 / .5,
@@ -520,7 +532,8 @@
       const gl = renderer.getContext(), ext = AUTO.ext;
       while (ext && AUTO.q.length && gl.getQueryParameter(AUTO.q[0], gl.QUERY_RESULT_AVAILABLE)) {
         const q = AUTO.q.shift();
-        if (!gl.getParameter(ext.GPU_DISJOINT_EXT)) AUTO.gpu.push(gl.getQueryParameter(q, gl.QUERY_RESULT) / 1e6);
+        if (AUTO.skipQ > 0) AUTO.skipQ--;   // (a timing from before a floor crossing)
+        else if (!gl.getParameter(ext.GPU_DISJOINT_EXT)) AUTO.gpu.push(gl.getQueryParameter(q, gl.QUERY_RESULT) / 1e6);
         gl.deleteQuery(q);
       }
       if (AUTO.fr.length < 30) return;
@@ -543,7 +556,8 @@
       // TONE MAPPING AND EXPOSURE ARE NOT TOUCHED. The materials do both, into
       // an encoded target, exactly as they do onto the canvas — so the hangar's
       // moods reach the frame without this pass knowing they exist.
-      if (AUTO.on) autoTick();
+      const autoLive = AUTO.on && S.floor < 1e-3;   // (a floored frame - the garage: the auto scale sits out, setFloor)
+      if (autoLive) autoTick();
       const prevTarget = renderer.getRenderTarget ? renderer.getRenderTarget() : null;
       // THE PRE HOOK (A6): the clouds march BEFORE the scene, off the previous frame's resolved depth
       // (their integration's end - a frame stale at a ridge, invisible), and composite INSIDE the pass
@@ -562,7 +576,7 @@
       renderer.setRenderTarget(S.rt);
       // the auto scale's GPU reading: the scene pass alone (the clouds' and the post passes' own timers are outside it)
       let aq = null;
-      if (AUTO.on && AUTO.ext && AUTO.q.length < 6 && (typeof FLIGHT_REC === 'undefined' || !FLIGHT_REC.gpuMay || FLIGHT_REC.gpuMay())) {   // (PERF-1 P1: the recorder's arbitration)
+      if (autoLive && AUTO.ext && AUTO.q.length < 6 && (typeof FLIGHT_REC === 'undefined' || !FLIGHT_REC.gpuMay || FLIGHT_REC.gpuMay())) {   // (PERF-1 P1: the recorder's arbitration)
         const gl = renderer.getContext(); aq = gl.createQuery(); gl.beginQuery(AUTO.ext.TIME_ELAPSED_EXT, aq); }
       renderer.render(scene, camera);
       if (aq) { renderer.getContext().endQuery(AUTO.ext.TIME_ELAPSED_EXT); AUTO.q.push(aq); }
@@ -618,7 +632,7 @@
     }
 
     return {
-      render, setSize, setTier, setScale, scale: () => S.scale, dispose,
+      render, setSize, setTier, setScale, scale: () => S.scale, setFloor, floor: () => S.floor, drawScale, dispose,
       autoScale, autoState: () => ({ on: AUTO.on, scale: S.scale, step: AUTO.i, probing: !!(AUTO.probe || AUTO.up), holdDownS: Math.max(0, (AUTO.holdDown - performance.now()) / 1000) | 0, stats: Object.assign({}, AUTO.stats) }),
       // G586: THE BUDGET IS THE FRAME CAP'S (app.js FLYDIY_PACE): 1000/60 ms at 60, 1000/30 at 30 - held at 30 the
       // scale does not blur a picture trying for a 60 the cap will never show, and may raise it back
@@ -640,7 +654,7 @@
       tier: () => S.tier,
       able: () => S.able,
       report: () => ({
-        tier: S.tier, able: S.able, ss: S.ss, scale: S.scale, auto: AUTO.on, dither: S.dither,
+        tier: S.tier, able: S.able, ss: S.ss, scale: S.scale, floor: S.floor, drawScale: drawScale(), auto: AUTO.on, dither: S.dither,
         samples: S.rt ? S.rt.samples : 0, maxSamples: S.maxSamples, depth: S.rz ? 'reversed float' : 'log 24',
         buf: S.rt ? (S.rt.width + 'x' + S.rt.height) : (S.w + 'x' + S.h),
       }),

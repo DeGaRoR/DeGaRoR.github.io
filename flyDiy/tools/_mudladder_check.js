@@ -59,15 +59,25 @@ const JTXT = fs.readFileSync(path.join(__dirname, 'fixtures', 'island_jolene.jso
 const W = IN.islandWorld('jolene', { premises: JTXT });
 const A = id => W.aerodromes.find(a => a.id === id);
 {
-  const w6 = A('w6'), w8 = A('w8'), w7 = A('w7');
-  yes(w6 && w6.look === 'dirtwx' && w8 && w8.look === 'dirtwx', 'the Old Community Runway and the Hiking Strip (the showcase) are dirt (weather)', w6 && w6.look + ', ' + (w8 && w8.look));
-  yes(w7 && w7.look === 'dirt', 'the New Community Runway (the story\'s) is untouched', w7 && w7.look);
-  const others = W.aerodromes.filter(a => a.premises && a.id !== 'w6' && a.id !== 'w8');
+  // (RE-PINNED 1 Dec, SCENERY-SHIP-30 - the user's Jolene AFB (30) export, merged on (24): the user made w6 Old Community Runway GRAVEL and w7
+  //  New Community Runway DIRT (WEATHER), 5 m wide, in the editor - the dirt ladder's pair is w7 + w8 now; w6 is a fixed strip)
+  const w6 = A('w7'), w8 = A('w8'), w7 = A('w6');
+  yes(w6 && w6.look === 'dirtwx' && w8 && w8.look === 'dirtwx', 'the New Community Runway and the Hiking Strip (the showcase) are dirt (weather)', w6 && w6.look + ', ' + (w8 && w8.look));
+  yes(w7 && w7.look === 'gravel', 'the Old Community Runway is gravel (the user\'s AFB (30))', w7 && w7.look);
+  // (SCENERY-SHIP-23, 30 Nov: the user's Jolene AFB (23) save gives its new w13 Bear Hilltop the GRASS (weather) look - grasswx,
+  //  surface 21: it follows the weather too, on its own rungs; SCENERY-SHIP-30: every strip of a weather look is held to its rungs - grass
+  //  dry 0 / wet 13, sand dry 7 / wet 14 (nv_strip, w13, w17 grass; w18 sand) - every OTHER strip fixed)
+  const RUNG = { grasswx: [0, 13], sandwx: [7, 14] };
+  const WXA = W.aerodromes.filter(a => a.premises && C.PREMISES_GEN.RUNWAY_LOOKS[a.look] && C.PREMISES_GEN.RUNWAY_LOOKS[a.look].wx && a.id !== w6.id && a.id !== w8.id);
+  const WX = new Set(['w7', 'w8', ...WXA.map(a => a.id)]);
+  const others = W.aerodromes.filter(a => a.premises && !WX.has(a.id));
   const fixedNow = () => others.map(a => W.surface(a.x, a.z)).join();
-  const f0 = fixedNow(), seen = {};
-  for (const lv of ['dry', 'firm', 'soft', null]) { W.setGround(lv); seen[lv] = [W.surface(w6.x, w6.z), W.surface(w8.x, w8.z), fixedNow() === f0]; }
+  const f0 = fixedNow(), seen = {}, gw = {};
+  for (const lv of ['dry', 'firm', 'soft', null]) { W.setGround(lv); seen[lv] = [W.surface(w6.x, w6.z), W.surface(w8.x, w8.z), fixedNow() === f0]; gw[lv] = WXA.map(a => W.surface(a.x, a.z)); }
   yes(seen.dry.join() === '6,6,true' && seen.firm.join() === '11,11,true' && seen.soft.join() === '12,12,true', 'world.setGround holds both on dirt / firm mud / soft mud; every other strip as it was',
     ['dry', 'firm', 'soft'].map(k => k + ' ' + seen[k][0] + '/' + seen[k][1]).join(', '));
+  const rungOk = WXA.every((a, i) => { const R = RUNG[a.look]; return !!R && gw.dry[i] === R[0] && [gw.firm[i], gw.soft[i]].every(c => R.includes(c)); });
+  yes(WXA.length >= 1 && rungOk, 'the grass and sand (weather) strips stay on their rungs: ' + WXA.map((a, i) => a.id + ' ' + a.look + ' ' + gw.dry[i] + '/' + gw.firm[i] + '/' + gw.soft[i]).join(', '));
   yes(seen.null[0] === 6 && W.groundForce === null, 'let go: the weather\'s (the sandbox day: dry)');
   // THE SEASON: the first storm day of the plan (rain >= 0.9) at 17:00, then the next days at 15:00 until the dirt is back
   const blocks = C.WEATHER_PLAN.BLOCKS, jdnOf = s => C.SOLAR.jdn(+s.slice(0, 4), +s.slice(5, 7), +s.slice(8, 10));
@@ -80,7 +90,7 @@ const A = id => W.aerodromes.find(a => a.id === id);
     const s0 = at(storm.j, 17), walk = [];
     let back = null;
     for (let k = 1; k <= 6; k++) { const r = at(storm.j + k, 15); walk.push('+' + k + 'd ' + r[0] + ' (' + r[1].toFixed(2) + ')'); if (back === null && r[0] === 6) back = k; }
-    yes(s0[0] === 12, 'the storm day (' + dateOf(storm.j) + ') at 17:00: the Old Community Runway is soft mud', 'surface ' + s0[0] + ', the dirt\'s water ' + s0[1].toFixed(2));
+    yes(s0[0] === 12, 'the storm day (' + dateOf(storm.j) + ') at 17:00: the New Community Runway is soft mud', 'surface ' + s0[0] + ', the dirt\'s water ' + s0[1].toFixed(2));
     yes(back !== null && back <= 5, 'the days after walk it back to dirt (within five)', walk.join(', '));
     console.log('       the walk: storm 17:00 ' + s0[0] + ' (' + s0[1].toFixed(2) + '), ' + walk.join(', '));
     W.setDay({ plan: null });
@@ -219,16 +229,17 @@ console.log('G. the world editor (A0 for the user, 16 Nov: every new world setti
   yes(/s === world\.SURFACE\.GRASS_WET/.test(rw2), 'a wet grass strip keeps its tufts (the cover\'s landBy takes GRASS_WET)');
   // the editor's save keeps the ladder (A0, 16 Nov: "If a save in the editor drops or rewrites the ladder on w6/w8, their edits
   // break the ladder"): the record through envelope / unwrap, composed, and saved again - w6 and w8 still dirt (weather), w8's bumps
-  const pick = r => ['w6', 'w8'].map(id => { const w = r.layers.runways.find(q => q.id === id); return w.look + '/' + w.surface + (w.micro ? '/' + w.micro.chaos : ''); }).join(' ');
+  const pick = r => ['w7', 'w8'].map(id => { const w = r.layers.runways.find(q => q.id === id); return w.look + '/' + w.surface + (w.micro ? '/' + w.micro.chaos : ''); }).join(' ');
   const e1 = PG.envelope('jolene', PG.unwrap(JTXT).rec), r2 = W.premises && W.premises.rec, e2 = r2 ? PG.envelope('jolene', r2) : null;
   const p1 = pick(PG.unwrap(e1).rec), p2 = e2 ? pick(PG.unwrap(e2).rec) : '-';
   // (BUMPINESS, the user 16 Nov - re-pinned by DIRT-STRIP integrating AFB-0220-B3: the user's red marks put w6 at chaos 0.8 and w8 at 0.6;
   //  the ladder itself is unchanged - look dirtwx, surface 20 on both, kept through save / compose / save)
-  yes(p1 === 'dirtwx/20/0.8 dirtwx/20/0.6' && p2 === p1, 'the editor\'s save keeps the ladder on w6 and w8 (saved, composed, saved again)', p1 + ' | ' + p2);
+  // (SCENERY-SHIP-30: the ladder on w7 + w8 - w7's bumps the user's red marks' 0.4)
+  yes(p1 === 'dirtwx/20/0.4 dirtwx/20/0.6' && p2 === p1, 'the editor\'s save keeps the ladder on w7 and w8 (saved, composed, saved again)', p1 + ' | ' + p2);
   // the shipped scenery's manifest names the change (SCENERYED 15: the save is the user's, byte for byte; the ladder a field patch after the ship)
   const MF = JSON.parse(src('tools/fixtures/scenery_ship_afb19.json'));
-  yes(['w6', 'w8'].every(id => MF.fieldPatches[id] && MF.fieldPatches[id].look === 'dirtwx' && MF.fieldPatches[id].surface === 20) && /SNOW-MUD LADDER/.test(MF.fieldPatchesWhyLadder || ''),
-    'the scenery ship\'s manifest carries the ladder as a field patch on w6 and w8, with its why');
+  yes(['w7', 'w8'].every(id => MF.fieldPatches[id] && MF.fieldPatches[id].look === 'dirtwx' && MF.fieldPatches[id].surface === 20) && /SNOW-MUD LADDER/.test(MF.fieldPatchesWhyLadder || '') && /SCENERY-SHIP-30/.test(MF.fieldPatchesWhyLadder || ''),
+    'the scenery ship\'s manifest carries the ladder as a field patch on w7 and w8, with its why (moved from w6 with the user\'s AFB (30))');
 }
 
 console.log('  (' + ((Date.now() - t0) / 1000).toFixed(0) + ' s, ' + checks + ' checks)');

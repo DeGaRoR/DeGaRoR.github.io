@@ -103,7 +103,7 @@ const defaults = { engOn: 1, engPreset: 0, engPower: 0,
                    // move together); and which way a wing engine faces —
                    // 0 the mount's own (over the wing pushes, a pair pulls),
                    // 1 puller, 2 pusher
-                   engBlockZ: 0, engBlockY: 0, engAim: 0, engTilt: 0,
+                   engBlockZ: 0, engBlockY: 0, engAim: 0, engTilt: 0, engShaftDy: 0,
                    // THE HAND OF A PAIR (G194): 0 same hand, 1 counter-rotating
                    // tops inward (the Seneca arrangement: down-going blades
                    // inboard, no critical engine), 2 tops outward. The solver
@@ -735,6 +735,14 @@ const ENG_ITEMS = [
   // mount, the join writes engines[].tilt, the solver turns the force
   ['engTilt',   'thrust line tilt (downthrust +)', -15, 15, 0.5,
    { when: P => +P.engOn, dim: 'deg' }],
+  // SPIT-SHAFT (the user, 1 Dec, the Spitfire: "The [propeller] is not straight from the engine shaft here, probably a
+  // gearbox. We have no option to offset the shaft up/down, so I had to invert the engine"): THE PROP SHAFT'S OFFSET from
+  // the crank axis, metres, + up (a Merlin's reduction gear raises it ~0.15 m; a Gipsy's, a Rotax 912's lower it). The
+  // propeller, the cone and the THRUST LINE move together (the join's engines[0].shaftDy: the frame's flange pair - the
+  // thrust nodes, the blades' mass - on the shaft, the engine's own mass on the crank), the reduction case and the flange
+  // drawn on it. 0 = absent = the build before. The single nose mount's (a pod's or a pair's units keep their crank line)
+  ['engShaftDy', 'prop shaft up / down (gearbox)', -0.4, 0.4, 0.005,
+   { when: P => +P.engOn && Math.round(+P.engMount || 0) === 0, dim: 'm' }],
   ...BENCH_SUBS,
   ['propOn',    'propeller',     0, 1, 1, { when: P => +P.engOn }],
   ['spinOn',    'nose cone',     0, 1, 1, { when: P => +P.engOn }],   // CAR-1
@@ -1248,6 +1256,14 @@ const propMat = (sec) => {
 // THE NACELLE'S FIREWALL (PROPER-COWLS, the user, 9 Nov): a pod that houses its engine (its face `podSized`) ends at
 // a bulkhead of its own section - the pod's skin at the face (the cowl's z = 0), set 6 mm inside it, in the engine's
 // frame (the flange sits at the face's centre + the cowl's axis + engY: ug.position below). null = the plain plate.
+// SPIT-SHAFT: the prop shaft's offset over the crank, metres (+ up), as the layer draws it and the join writes it - the
+// single nose mount's only, held to the row's range; 0 everywhere else
+function engShaftDyOf(P) {
+  if (!P || !+P.engOn || Math.round(+P.engMount || 0) !== 0) return 0;
+  const v = +P.engShaftDy;
+  return isFinite(v) && Math.abs(v) > 1e-6 ? Math.max(-0.4, Math.min(0.4, v)) : 0;
+}
+if (typeof window !== 'undefined') window.CAGE_ENG_SHAFT_DY = engShaftDyOf;
 function podOutline(f, P0) {
   const CW1 = window.COWL_GEN;
   if (!f || !f.podSized || !CW1 || !CW1.surfPoint) return null;
@@ -1545,6 +1561,10 @@ function engPlace(ctx, prev) {
   { const o = podOutline(face, P); if (o) spec.fwShape = o; }
   spec.fwW = Math.max(0.2, Math.min(2.2, 2 * face.halfW));
   spec.fwH = Math.max(0.2, Math.min(2.2, 2 * face.halfH));
+  // SPIT-SHAFT: the prop shaft over the crank (the nose mount's reduction gearbox): the mesh draws its case and flange
+  // on it, the cone and the blades ride it below (a mesh-only key, never the resolve: CAGE_ENG_FACTS does not read it)
+  const SDY = engShaftDyOf(P);
+  if (SDY) spec.shaftDy = SDY;
   let M;
   try { M = EM.engMeshBuild(spec); }
   catch (e) {
@@ -1654,6 +1674,9 @@ function engPlace(ctx, prev) {
   })();
   const propInfo = P.propOn ? CW.propGeometry() : null;
   const ex = Math.max(0, P.explodeD || 0) * FS;
+  // WING-BARE: a nacelle on the wing itself (not a pod housing the engine, not a pylon) - drawn without the bench mount
+  const wingBare = u => !!(u && u.kind === 'nacelle' && u.face && !u.face.over && !u.face.podSized);
+  let MBare = null;
   units.forEach((u, k) => {
     const f = u.face, sfx = k ? '#' + k : '';
     const ug = new THREE.Group();
@@ -1668,7 +1691,17 @@ function engPlace(ctx, prev) {
     // a unit whose face is synthetic when the first unit's is not draws
     // its own mount plate, sized to its face
     let MU = M;
-    if (!!f.synthetic !== !!face.synthetic || !!f.podSized !== !!face.podSized) {
+    if (wingBare(u)) {
+      // WING-BARE (the user 1 Dec, the Lazair: "2 plates meaning nothing, and struts meaning nothing either" - "park the
+      // mount. Just remove the visuals for now"): an engine bolted on the wing itself draws NO bench mount - no plate, no
+      // mount tubes, no braces, and so nothing on the plate's plane (battery, ECU, services: G32's fwPlane). DRAWING
+      // ONLY: the flown frame hangs it on the spars as before (61_gen_frame's wing branch: the spar fans and the foot)
+      // and the billed mass is the rows', not the mesh's. A pod that houses the engine (its plate is the nacelle's
+      // firewall, PROPER-COWLS), an over-wing pylon and a stub pylon off the body keep theirs; nose engines untouched.
+      // The spar anchor itself is PARKED (flydiy-notes/PARKED-WING-SPAR-ANCHOR-2026-12-01.md)
+      if (!MBare) { try { MBare = EM.engMeshBuild(Object.assign({}, spec, { fwOn: 0, mount: 0, mountX: 0, fwShape: undefined })); } catch (e) { MBare = M; } }
+      MU = MBare;
+    } else if (!!f.synthetic !== !!face.synthetic || !!f.podSized !== !!face.podSized) {
       try { MU = EM.engMeshBuild(Object.assign({}, spec, { fwOn: f.synthetic ? 1 : 0, fwShape: podOutline(f, P) || undefined,
         fwW: Math.max(0.2, Math.min(2.2, 2 * f.halfW)), fwH: Math.max(0.2, Math.min(2.2, 2 * f.halfH)) })); }
       catch (e) { MU = M; }
@@ -1677,7 +1710,7 @@ function engPlace(ctx, prev) {
     ug.add(engMesh);
     const ng = new THREE.Group();
     if (P.spinOn == null || +P.spinOn) ng.add(new THREE.Mesh(spinGeo, propMat('spinner')));   // CAR-1: the cone may be off
-    ng.position.set(0, 0, nOff);             // cone base -> flange + dial
+    ng.position.set(0, k ? 0 : SDY, nOff);   // cone base -> flange + dial (SPIT-SHAFT: on the raised shaft)
     // G55: NAMED for the join's snapshot (G47.2's prescription) — the parts
     // that turn with the propeller carry their identity at the source
     ng.name = 'edSpinner' + sfx;
@@ -1687,7 +1720,7 @@ function engPlace(ctx, prev) {
       pg = new THREE.Group();
       pg.name = 'edProp' + sfx;
       // the blade plane rides the cone exactly as the tool placed it
-      pg.position.set(0, 0, nOff + CW.P.spinLen *
+      pg.position.set(0, k ? 0 : SDY, nOff + CW.P.spinLen *
         Math.max(0.02, Math.min(0.95, CW.P.bladeStation)));
       const pm = propMat();
       for (let b0 = 0; b0 < Math.round(CW.P.bladeN); b0++) {
