@@ -1546,6 +1546,7 @@ function updateDims(box, FS) {
 // and the page's post chain (the layers): ~0.5 + ~0.45 s for a larger aeroplane, which as one task was the longest
 // of parked.js's captures under the roll-out screen (applySpecSteps). build() runs it to the end - every slider,
 // every door, exactly as before.
+let cabinCover = () => {};   // QOL 5 / WS-040: the cabin's darkening set for this build and this view (set in the build)
 function build() {
   // PERF-SLIDERS: a plain build may have changed the build itself (the rows' timed previews are forgotten); a drag tick
   // over the budget keeps the value only (HELD), or builds the row's own layers (LITE: BUDGET.lite)
@@ -2805,9 +2806,15 @@ function* buildSteps() {
     // THE CABIN'S DARKNESS FOLLOWS THE GLAZING (G206.1): a glazed cabin
     // keeps the lab's whole darkness, an open one (no pane drawn) keeps
     // less — there is still a combing and a floor over it
-    if (A0 && A0.aeroSetCabin)
-      A0.aeroSetCabin(THREE, { coverage: A0.aeroCabinCoverage ? A0.aeroCabinCoverage(Object.keys(GLASS_EXT).length > 0, P)
+    // (QOL 5 / WS-040: and the CUT-AWAY view opens it - its inside is looked at from outside: 0 while the cut is on; the
+    // flown model never has the cut. cabinCover() is called again by the cutaway's own switch)
+    cabinCover = () => {
+      if (!(A0 && A0.aeroSetCabin)) return;
+      const cutOn = !!($('cutaway') && $('cutaway').checked);
+      A0.aeroSetCabin(THREE, { coverage: cutOn ? 0 : A0.aeroCabinCoverage ? A0.aeroCabinCoverage(Object.keys(GLASS_EXT).length > 0, P)
                                                              : Object.keys(GLASS_EXT).length ? 1 : 0.4 });   // WS-039
+    };
+    cabinCover();
   } catch (e) {}
   try { buildMatPanel(); decRange(); decApplyRanges(); applyDecals(); }
   catch (e) { console.error('CAGE_UI: the finish panels did not build —', e); }
@@ -3631,6 +3638,7 @@ fillPresetSel();
       ? [new THREE.Plane(new THREE.Vector3(1, 0, 0), 0)] : [];
     else if (window.CAGE_WINGSTRUCT) window.CAGE_WINGSTRUCT.cut(e.target.checked);
     if (window.CAGE_WINGSTRUCT) window.CAGE_WINGSTRUCT.sync();
+    try { cabinCover(); } catch (e2) {}   // (QOL 5 / WS-040: the cut opens the cabin)
     draw();
   };
   const dl = document.createElement('div'); dl.className = 'r';
@@ -4483,7 +4491,7 @@ const DEC = (typeof window !== 'undefined' && window.AEROSKIN
   regFont: 0,             // an index into AEROSKIN.AERO_DEC_FONTS
   // LIVERY-TEXT (9 Nov): the registration takes a text piece's controls - a face (null: the old row above), bold,
   // italic, slant, an outline (null: none) and the side (0 both, 1 left, 2 right); aeroskin AERO_DEC_DEF's own
-  regFace: null, regB: 1, regI: 0, regSl: 0, regLine: null, regSide: 0,
+  regFace: null, regB: 1, regI: 0, regSl: 0, regLine: null, regSide: 0, regLineW: null,
   // CARBON-CUB-LIVERY (16 Nov): the registration's drop shadow (aeroskin AERO_DEC_DEF's regShd*): on, its colour (null:
   // near-black), its offset to the reader's right and down, in fractions of the letters' height
   regShd: 0, regShdCol: null, regShdX: 0.06, regShdY: 0.08,
@@ -5428,9 +5436,19 @@ function buildDecPanel() {
       wellRecent(w);
       const lk = () => { const v = DEC[q + 'Line']; c.checked = v != null; w.disabled = v == null; w.style.opacity = v == null ? '.35' : '';
         w.value = '#' + ((v != null ? v : 0xffffff) >>> 0).toString(16).padStart(6, '0'); };
-      c.onchange = () => { DEC[q + 'Line'] = c.checked ? parseInt(w.value.slice(1), 16) : null; lk(); decSavePrefs(); applyDecals(); draw(); };
+      c.onchange = () => { DEC[q + 'Line'] = c.checked ? parseInt(w.value.slice(1), 16) : null; lk(); if (SYNC[q + 'LineW']) SYNC[q + 'LineW'](); decSavePrefs(); applyDecals(); draw(); };
       w.oninput = () => { if (DEC[q + 'Line'] == null) return; DEC[q + 'Line'] = parseInt(w.value.slice(1), 16); decSavePrefs(); applyDecals(); draw(); };
       r.appendChild(c); r.appendChild(w); SYNC[q + 'Line'] = lk; DEC_RELOAD.push(lk); lk();
+    }
+    // WS-054 (2 Dec, the user): THE OUTLINE'S WIDTH - x the keyline's own width (1 = as before; unset is 1)
+    {
+      const r = row('outline width', 'the width of the keyline, x its usual - with the outline on', parent);
+      const i = document.createElement('input'); i.type = 'range'; i.min = '0.25'; i.max = '4'; i.step = '0.05';
+      const v = document.createElement('span'); v.className = 'v';
+      const lk = () => { const on = DEC[q + 'Line'] != null, k = +DEC[q + 'LineW'] > 0 ? +DEC[q + 'LineW'] : 1;
+        i.value = String(k); v.textContent = k.toFixed(2); i.disabled = !on; r.style.opacity = on ? '' : '.45'; };
+      i.oninput = () => { const k = +i.value; DEC[q + 'LineW'] = Math.abs(k - 1) < 1e-9 ? null : k; v.textContent = k.toFixed(2); decSavePrefs(); applyDecals(); draw(); };
+      r.appendChild(i); r.appendChild(v); SYNC[q + 'LineW'] = lk; DEC_RELOAD.push(lk); TXT_LOOK.push(lk); lk();
     }
     pick('sides', q + 'Side', ['both, each reading right', 'the left side only', 'the right side only'],
          'a marking is on both flanks, reading the right way on each - or on one side only', null, parent);
@@ -5975,6 +5993,32 @@ function buildDecPanel() {
     }
   };
   decApplyRanges();
+
+  // QOL 2 / WS-050 / WS-093 (2 Dec, the user via A0: "projection type at the TOP; the drop shadow in its own group,
+  // separate from the registration and the other params (position -> size -> detail)"): THE ROWS IN READING ORDER, set
+  // after the panel is built (the rows' own wiring - the locks, the syncs, the greys - is untouched; only their place
+  // moves). Every block: what it is (its first row), then where it is projected ('goes on', 'projected as'); the
+  // registration then its position (station, height on side, turn), then its size (height, width, the lock), then the
+  // detail as before; the drop shadow's three rows are their own block ('shd': the FINISH view's own heading).
+  {
+    const labOf = e => { const k = e && e.querySelector && e.querySelector(':scope > span.k'); return k ? k.textContent : null; };
+    const after = (at, labs, pool) => {
+      for (const l of labs) { const e = pool.find(x => labOf(x) === l); if (e && e !== at) { at.after(e); at = e; } }
+      return at;
+    };
+    // the registration: its rows sit on the panel's body, tagged 'reg'
+    const reg = [...body.children].filter(e => e.dataset && e.dataset.dec === 'reg');
+    const head = reg.find(e => labOf(e) === 'registration');
+    if (head) after(head, ['goes on', 'projected as', 'station', 'height on side', 'turn', 'height', 'width', 'lock ratio'], reg);
+    const shd = ['drop shadow', 'shadow right', 'shadow down'].map(l => reg.find(e => labOf(e) === l)).filter(Boolean);
+    const wingTop = reg.find(e => labOf(e) === 'on the wing top');
+    for (const e of shd) { e.dataset.dec = 'shd'; if (wingTop) wingTop.before(e); }
+    // every layer's own group (the lettering, the kit's layers, the stickers): its projection after its first row
+    for (const det of body.querySelectorAll('details')) {
+      const rows = [...det.children].filter(e => e.classList && e.classList.contains('r'));
+      if (rows.length > 2) after(rows[0], ['goes on', 'projected as'], rows);
+    }
+  }
 }
 
 function buildMatPanel() {
