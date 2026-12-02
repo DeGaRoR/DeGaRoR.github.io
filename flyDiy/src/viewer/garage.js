@@ -1025,6 +1025,9 @@ function garageInit(api) {
     };
     return { go, done };
   };
+  // (LOAD-WAIT 2: the same card for the doors outside this file that load through GARAGE_SPEC.set - app.js's sandbox
+  // picker; GARAGE_SPEC.set itself stays synchronous)
+  if (typeof window !== 'undefined') window.GARAGE_LOAD_WAIT = waitOn;
   function loadSpec(s, name, pq, lg, im, lv, rf) {
     spec = whole(s);
     slotName = name || '';
