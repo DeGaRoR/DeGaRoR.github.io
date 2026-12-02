@@ -320682,3 +320682,11 @@ gearbox ... When I move the wheels only ... the CG updates bizarrely sometimes, 
 - The Merlin's heads (out of scope, noted): preset 'Rolls-Royce Merlin 66' (vee 60, 12 x 137 x 152 mm, liquid, geared);
   the heads are dressed by the generic per-bore rocker covers (rockerW 0.95 b, rockerH 0.66 b, finR 1.34 b) - the real
   Merlin's bank wears one slim continuous cam cover, so the drawn tops read bulkier.
+
+## READY wing-bare-1 (FLAGSHIP, Wed 2 Dec 2026; on master 23936eedb) - claude/ready/wing-bare-1
+- The user 1 Dec (the Lazair: "2 plates meaning nothing, and struts meaning nothing either"; then "park the mount. Just remove the visuals for now"). The spar anchor is PARKED with its design: flydiy-notes/PARKED-WING-SPAR-ANCHOR-2026-12-01.md.
+- CHANGE (tools/_cage_eng.js, the unit loop): a nacelle on the wing itself (u.kind 'nacelle', not face.over, not face.podSized) draws its engine without the bench mount: fwOn 0, mount 0, mountX 0 - no firewall plate, no mount tubes, no braces, and so nothing on the plate's plane (G32's fwPlane: battery, ECU, services). The unit stays at its station.
+- KEPT: a pod that houses the engine (its plate is the nacelle's firewall, PROPER-COWLS), an over-wing pylon, a stub pylon off the body, every nose engine.
+- DRAWING ONLY: the flown frame hangs the engine on the spars as before (61_gen_frame's wing branch: spar fans + foot); the billed mass is the rows', not the mesh's. No row, no migration.
+- GATES (master 23936eedb vs this, one lane): ENGMESH PASS / PASS, ENGDRAWN PASS / PASS, ENGCONFIG FAIL / FAIL with the same failing checks (master's own).
+- STILL (plane_shot, SwiftShader, the Lazair test copy, front): flydiy-notes/evidence/wing-bare-2026-12-02/lazair_front_before_after.png - the black plate behind each engine gone. (The q and f views flag the wing cut at the phone frame's edges - the Lazair's 12 m span at 960 px, the same on master.)
