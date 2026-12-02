@@ -24,6 +24,15 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # the excluded folders are never fetched (the full checkout took 13.5 min of a 16.5 min run, 2 Dec)
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/flyDiy/reports/
+            !/flyDiy/screenshots/
+            !/flyDiy/bugReports/
+            !/flyDiy/tools/perf/
       - name: Drop the folders no page serves
         run: |
           rm -rf .git .github .claude
