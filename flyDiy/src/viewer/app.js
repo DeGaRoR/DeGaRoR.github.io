@@ -10638,6 +10638,23 @@
   // G1868: the crash watched (its sim time at the solver's 'over', then at the debris' rest); the card waits for it
   let crashWatch = null;
   const WATCH_REST = 6, WATCH_HOLD = 3;          // s of sim time: the debris' longest wait, then the wreck held still
+  // WATER-SKIM (the user 2 Dec: "a water crash settles too fast, the plane should be given time to sink"): A WRECK IN THE
+  // WATER IS WATCHED WHILE IT FLOODS. On the water the solver's "at rest" comes in seconds (the water damps the wreck),
+  // and the card's ending stops the sim (endFlight: running = false) - the wreck froze afloat where it stopped, and its
+  // flooding (32_hydro WB_MAT: tens of seconds for a fabric body, minutes for a sealed alloy cabin) was never seen. In the
+  // water the watch runs on until the mass centre is a metre under (the solver's own `submerged` line) and WATCH_HOLD
+  // more, or WATCH_WATER of sim time - whatever floats is seen floating, nose or tail up as its slices flood
+  const WATCH_WATER = 150;
+  // the wreck's place against the water: null on land (no water here, or the ground over it); else { dy over the
+  // surface (m), under: a metre under (30_solver G435's line) }
+  const wreckWater = () => {
+    if (!world || typeof world.waterH !== 'function' || !sim) return null;
+    const c = sim.cgPos(); if (!c || !Number.isFinite(c[1])) return null;
+    const wh = world.waterH(c[0], c[2]);
+    if (!Number.isFinite(wh) || (typeof world.terrainH === 'function' && !(wh > world.terrainH(c[0], c[2]) + 0.3))) return null;
+    const dy = c[1] - wh;
+    return dy < 4 ? { dy, under: dy < -1.0 } : null;
+  };
   const WATCH_PIECES = 12, WATCH_FALL = 40;     // DMG-FALL: s of sim time after the over, the solver's pieces' longest wait - and
                                                 // a piece's still falling from a break-up in the air (400 m: ~20 s)
   // DMG-FALL: the HUD's word for the crash - a break-up's reason is already 'broke up: ...' (30_solver.js compEvent),
@@ -23310,7 +23327,11 @@
         // too (DMG.rest: every node at rest, 30_solver.js dmgOver) - it waited for the debris bodies only, so a part
         // flung off or the halves of a break-up in the air froze where they were 3 s after the over
         const tw = sim.t - crashWatch.t, still = !D || D.rest != null || (tw > WATCH_PIECES && !D.fall) || tw > WATCH_FALL;
-        if (crashWatch.rest == null && ((settled || tw > WATCH_REST) && still)) crashWatch.rest = sim.t;
+        // WATER-SKIM: in the water the rest is the wreck's under the surface, or the water watch's end (WATCH_WATER)
+        const WW = wreckWater();
+        const waterHeld = !!(WW && !WW.under && tw < WATCH_WATER);
+        if (WW && !crashWatch.water) { crashWatch.water = true; $('phName').textContent = crashWord(D, up) + ' — IN THE WATER'; }
+        if (crashWatch.rest == null && ((settled || tw > WATCH_REST) && still) && !waterHeld) crashWatch.rest = sim.t;
         if (crashWatch.rest != null && sim.t - crashWatch.rest >= WATCH_HOLD) {
           endFlight(up ? 'broke-up' : 'crashed');
           $('phName').textContent = crashWord(D, up) + ' — RESET';

@@ -1883,10 +1883,11 @@ function makeSim(def, world) {
       const d = Math.min(2 * R, wy - (p[i3+1] - R) - (GR ? GR.lift * GH[i] : 0), GR ? GH[i] * GR.pos : 2 * R);
       if (!(d > 0)) continue;
       const wT = AW_W * R, th = 2 * Math.acos(Math.max(-1, Math.min(1, 1 - d / R))), seg = 0.5 * R * R * (th - CORE_MATH.sin(th));
-      const vx = v[i3], vy = v[i3+1], vz = v[i3+2], va = vx * ax + vy * ay + vz * az;
-      const px = vx - va * ax, py = vy - va * ay, pz = vz - va * az, Vm = Math.sqrt(vx * vx + vy * vy + vz * vz);
-      const kP = 0.5 * AW_RHO * AW_CD * wT * d * Vm, kS = 0.5 * AW_RHO * AW_CDS * seg * Vm;
-      let Fx = -kP * px - kS * va * ax, Fy = -kP * py - kS * va * ay, Fz = -kP * pz - kS * va * az;
+      const vx = v[i3], vy = v[i3+1], vz = v[i3+2], Vm = Math.sqrt(vx * vx + vy * vy + vz * vz);
+      // WATER-SKIM (2 Dec): the tyre's immersed arc planing, the wet body's own law (32_hydro hydroTyreForce; was the bluff
+      // plate Cd AW_CD on the immersed chord x the width, which made every tyre touch a nose-over)
+      const FT = hydroTyreForce(R, wT, d, vx, vy, vz, [ax, ay, az], AW_RHO);
+      let Fx = FT[0], Fy = FT[1], Fz = FT[2];
       if (Vm > 1e-6) {
         const fa = (Fx * vx + Fy * vy + Fz * vz) / Vm, cap = m[i] * Vm / dtS;
         if (fa < -cap) { const k = (-fa - cap) / Vm; Fx += k * vx; Fy += k * vy; Fz += k * vz; }

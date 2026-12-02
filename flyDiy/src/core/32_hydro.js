@@ -2442,6 +2442,42 @@ function floatAdvice(grossKg, P) {
 // floatplanes are unchanged to the bit). G1384: the solver builds and runs this only on a frame that can reach the water
 // (30_solver.js wetArmFrame) - a dry flight builds nothing, writes nothing and is master's trajectory to the bit.
 const WB_CP = 1.0, WB_CF = 0.006, WB_CD_TYRE = 1.0, WB_CD_SIDE = 1.2, WB_TYRE_W = 0.5, WB_DELTA = 0.15;
+// WATER-SKIM (the user 2 Dec: "wheel contact with the water instantly crashes the plane, therefore not enabling skimming
+// the water with the tyres. I believe it's somehow missing physics"): THE TYRE PLANES. The bluff plate above (Cd 1.0 on
+// the immersed chord x the width) scales with the CHORD, sqrt(2 R d): a Cub's 2 cm touch at 50 kt took ~5.7 kN of drag a
+// tyre, two g below the CG - every touch a nose-over. The tyre is a CYLINDER meeting the water along its immersed arc:
+// each strip of the arc at angle phi from the bottom (+ ahead) takes the floats' Newtonian pressure Cp 1/2 rho Vn^2 where
+// it advances into the water (Vn = U sin phi + W cos phi, U the speed along the rolling line, W the sink), along its
+// inward normal - the forward-lower arc lifts AND drags, the share set by the arc's angle. A shallow touch is a planing
+// skid (lift >> drag: the drag rises as the 4th power of the arc's half-angle, the lift as the 3rd); the tyre half in,
+// ~4 kN of drag a tyre at 50 kt - the dig that flips it. The disc's side term (Cd 1.2 across) and the displaced volume
+// are kept as they were. HYDRO_TYRE_N strips over the wet arc. Spray and the wheel's spin are not modelled (stated cuts)
+const HYDRO_TYRE_N = 16;
+// -> [Fx, Fy, Fz] the dynamic force (N, world) on a tyre of radius R and width wT, immersed d (m, 0..2R), moving at v
+// (world), its axle `ax` (unit); the buoyancy is the caller's (rho g x the segment x the width), as before
+function hydroTyreForce(R, wT, d, vx, vy, vz, ax, rho) {
+  const va = vx * ax[0] + vy * ax[1] + vz * ax[2];
+  // the rolling line: the axle x up, level (an axle tilted off level still rolls along this)
+  let rx = ax[2], rz = -ax[0]; const rL = Math.sqrt(rx * rx + rz * rz);
+  const out = [0, 0, 0];
+  const th =2 * Math.acos(Math.max(-1, Math.min(1, 1 - d / R))), seg = 0.5 * R * R * (th - CORE_MATH.sin(th));
+  const Vm = Math.sqrt(vx * vx + vy * vy + vz * vz), kS = 0.5 * rho * WB_CD_SIDE * seg * Vm;
+  out[0] = -kS * va * ax[0]; out[1] = -kS * va * ax[1]; out[2] = -kS * va * ax[2];
+  if (!(rL > 1e-6)) return out;
+  rx /= rL; rz /= rL;
+  const U = vx * rx + vz * rz, W = -vy, h = th / 2;   // forward along the rolling line; the sink (down +); the arc's half-angle
+  let Fr = 0, Fy = 0;
+  const dphi = 2 * h / HYDRO_TYRE_N, k = 0.5 * rho * WB_CP * wT * R * dphi;
+  for (let s = 0; s < HYDRO_TYRE_N; s++) {
+    const phi = -h + (s + 0.5) * dphi, sp = CORE_MATH.sin(phi), cp = CORE_MATH.cos(phi);
+    const un = U * sp + W * cp;                       // the strip's speed into the water along its outward normal (sin, -cos)
+    if (un <= 0) continue;
+    const pk = k * un * un;
+    Fr -= pk * sp; Fy += pk * cp;                     // along the inward normal (-sin, +cos)
+  }
+  out[0] += Fr * rx; out[1] += Fy; out[2] += Fr * rz;
+  return out;
+}
 // G1384.2-G1384.4 (the user: "it should be function of the construction material, the actual volume and the 'no skin'
 // option ... simple gradual flooding ... and wings buoyancy"): THE AIR A BUILD HOLDS, by what it is built of. Per
 // fuselage material (spec.material): `air` - the share of the covered fuselage's volume that is air when it meets the
@@ -3030,7 +3066,8 @@ function wetCompute(WB, fh, dtH) {
       GA[o + 7] += A * u[0]; GA[o + 8] += A * u[1]; GA[o + 9] += A * u[2];
       GA[o + 10] += A * pn; GA[o + 11] += Math.hypot(Fv[0], Fv[2]); }
   }
-  // THE WHEELS: a bluff plate in the wheel's plane, the disc segment across it, the displaced volume
+  // THE WHEELS: the tyre's immersed arc planing (WATER-SKIM, hydroTyreForce; was a bluff plate in the wheel's plane),
+  // the disc segment across it, the displaced volume
   for (let wI = 0; wI < WB.wheels.length; wI++) {
     const i = WB.wheels[wI], i3 = i * 3, R = WB.R[i];
     const d = Math.min(2 * R, H[i] - (p[i3 + 1] - R) - (WB.lift ? WB.lift[i] : 0));   // RETRACT-1: a retracted wheel rides up (30_solver gearStep)
@@ -3040,12 +3077,10 @@ function wetCompute(WB, fh, dtH) {
     const seg = 0.5 * R * R * (th - CORE_MATH.sin(th));             // the immersed disc segment
     const ax = WB.axle;
     const vx = v[i3], vy = v[i3 + 1], vz = v[i3 + 2];
-    const va = vx * ax[0] + vy * ax[1] + vz * ax[2];
-    const px = vx - va * ax[0], py = vy - va * ax[1], pz = vz - va * ax[2];
     const Vm = Math.sqrt(vx * vx + vy * vy + vz * vz);
-    const kP = 0.5 * rho * WB_CD_TYRE * wT * d * Vm, kS = 0.5 * rho * WB_CD_SIDE * seg * Vm;
-    const Fx = -kP * px - kS * va * ax[0], Fz = -kP * pz - kS * va * ax[2];
-    const Fy = -kP * py - kS * va * ax[1] + rho * G * seg * wT;
+    const FT = hydroTyreForce(R, wT, d, vx, vy, vz, ax, rho);
+    const Fx = FT[0], Fz = FT[2];
+    const Fy = FT[1] + rho * G * seg * wT;
     fh[i3] += Fx; fh[i3 + 1] += Fy; fh[i3 + 2] += Fz; fb[i] += rho * G * seg * wT;
     if (d < 2 * R) WB.kY[i] += rho * G * wT * 2 * Math.sqrt(d * (2 * R - d));   // G2105: the displacement's gradient (its waterline chord x the width)
     wet += seg * wT; dragX += Math.hypot(Fx, Fz);
