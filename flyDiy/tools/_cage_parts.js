@@ -319,8 +319,8 @@ const CAGE_PARTS = [
       // (the nose frame has no waist: its width is the deck's half-width)
       ['nose frame', ['frNoseTopY', 'frNoseTopW', 'frNoseBotY', 'noseLen', 'noseDeck']],
       ['nose frame, detail', ['frNoseBotW', 'frNoseBotZ'], EXPERT],
-      ['shape', ['noseW', 'noseH', 'noseDroop', 'noseCrown', 'noseKeelSq',
-                 'wsBaseLift', 'crSillNose']],
+      ['shape', ['noseW', 'noseH', 'noseDroop', 'noseCrown', 'noseTopRound', 'noseBotRound', 'noseKeelSq',
+                 'crSillNose', 'wsBaseLift']],   // (QOL 1, 2 Dec: the roundness, then the corners, then the windscreen's base)
       ['tip', ['noseTip', 'noseTipV', 'crNoseCap', 'crFrontCap']],
       // WHAT THE FRONT IS (2026-09-11, the user: the aero-nose choice
       // "should be associated to the nose section"). `noseFinish` was reached

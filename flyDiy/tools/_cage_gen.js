@@ -1048,8 +1048,40 @@ function cageResolve(S) {
              yC: n.keel.yC != null ? n.keel.yC : n.keel.y,
              zC: n.keel.zC != null ? n.keel.zC : n.keel.z },
   });
-  const noseTwin = { name: 'noseTwin', kind: 'nose', lv: noseLv(S.nose.twin) };
-  const noseRing = { name: 'noseRing', kind: 'nose', lv: noseLv(S.nose.ring) };
+  // QOL 1 (the user, 2 Dec: "the nose section should also use roundness TOP and BOTTOM ... so they can be matched more
+  // easily to the fuselage section"): THE NOSE RING'S OWN ROUNDNESS, the fuselage's scale (0 the box as built, 1 round).
+  // The bottom is roundTop's own bottom arcs (the floor onto angCeil, the keel corner onto angRoof, its centre column
+  // onto the crown at 90 deg, comp faded by sin) from the deck line down to the keel, the bottom's width the wider of
+  // the floor and keel points; the top has no roof level on the nose ring, so its roundness lifts the deck's centre
+  // column toward a half circle on the deck's half-width. ABSENT / 0: not even read - every nose as before, to the bit
+  const noseRound = lv => {
+    const rT = Math.max(0, Math.min(1, +(S.nose.topRound || 0))), rB = Math.max(0, Math.min(1, +(S.nose.botRound || 0)));
+    if (!(rT > 0 || rB > 0)) return lv;
+    const yW = lv.waist.y, comp = TOP.comp || 1;
+    const arc = (ww, half, deg) => { const th = deg * Math.PI / 180, k = 1 + (comp - 1) * Math.sin(th);
+      return { x: ww * Math.cos(th) * k, y: yW + half * Math.sin(th) * k }; };
+    const mixP = (l, p, r, useYC) => {
+      l.x += (p.x - l.x) * r;
+      if (useYC) { if (l.yC == null) { l.yC = l.y; l.zC = l.z; } l.yC += (p.y - l.yC) * r; }
+      else l.y += (p.y - l.y) * r;
+    };
+    if (rB > 0) {
+      const wk = Math.max(lv.keel.x, lv.floor.x), botH = lv.keel.y - yW;
+      if (botH < -1e-6) {
+        mixP(lv.keel, arc(wk, botH, 90), rB, true);
+        mixP(lv.keel, arc(wk, botH, TOP.angRoof || 76), rB);
+        mixP(lv.floor, arc(wk, botH, TOP.angCeil || 52), rB);
+      }
+    }
+    if (rT > 0) {
+      const yTop = yW + lv.waist.x * comp;
+      const yC0 = lv.waist.yC != null ? lv.waist.yC : yW;
+      lv.waist.yC = yC0 + (Math.max(yC0, yTop) - yC0) * rT;
+    }
+    return lv;
+  };
+  const noseTwin = { name: 'noseTwin', kind: 'nose', lv: noseRound(noseLv(S.nose.twin)) };
+  const noseRing = { name: 'noseRing', kind: 'nose', lv: noseRound(noseLv(S.nose.ring)) };
 
   // ---- BUBBLE CREST (config.crest) ---------------------------------------
   // A smooth longitudinal crest over the pilot+pax cabin: roof/ceil of
@@ -10541,6 +10573,9 @@ function cageSpec(P) {
   S.nose.twin = mkN(nt, nz - (P.pillarW > 0
     ? P.pillarW * P.pfW : P.pfW * (nr.deck.z - nt.deck.z)));
   S.nose.droop = P.noseDroop;
+  // QOL 1 (2 Dec): the nose ring's top / bottom roundness (noseRound in the ring builder); absent: not set
+  if (+P.noseTopRound > 0) S.nose.topRound = +P.noseTopRound;
+  if (+P.noseBotRound > 0) S.nose.botRound = +P.noseBotRound;
   // (the G18 RING EDITOR's offset block stood here — ringWinTop/Bot,
   // ringCabTop/Bot/W, ringWinW, ringScrBot/W, ringNoseTop/Bot — retired by
   // THE FRAME CHANTIER; the frame table is its successor, and
