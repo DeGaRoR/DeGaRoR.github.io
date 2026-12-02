@@ -320714,3 +320714,17 @@ NOW (src/viewer/pavement.js; render_world.js pavSnow; world_rail.js names):
   snPackA, no step at the edge, 10-90 % over >= 1.5 m, its line wandering >= 0.4 m). And one row that NO OTHER SURFACE MOVED: every
   other class as a strip, a road and a polygon under the island's look - its row less uSnow, sink depth, side and dust colour - equal to
   master's (tools/_pave_rows.js; golden tools/fixtures/pave_rows_master.json, captured off 2b6aaae43). LOOK_KEYS 40 -> 55.
+
+## SOFT-LIFT - EACH SOFT CLASS ITS OWN LIFT: GRAVEL BACK TO ITS 0.34 LOOK, DIRT AND SAND KEEP THE 0.76 (A0 agent, 2 Dec 2026; claude/soft-lift off master 23936eedb + WS-141, not pushed)
+The user, 1 Dec ~23:35: "Gravel was great as it was, as well as grass, but dirt and sand needed a colour lift. Can we apply it this
+way ... The gravel looks wrong now, for example the Old Community Runway [w6]". WHY: the scenery 30 export moved the soft surface
+type's ONE brightness (Jolene's pavement.sfBright 0.34 -> 0.76) - gravel, dirt, sand and mud share it; grass is its own type (grBright,
+not in the record) and never moved (L40U's golden 0.34 vs 0.76: only the gravel / dirt / sand / mud rows differ).
+NOW: pavement.js lookOf - a factor per soft class on sfBright, `sfGravelK` / `sfDirtK` / `sfSandK` / `sfMudK` (default 1: every record
+without them draws byte for byte as it did); KNOBS rows in the soft section (the world look's RUNWAY, the editor's PAVEMENT section);
+live through look(). No new material, program or uniform (the row's uWet.yzw). Jolene's record: sfGravelK = 0.34 / 0.76 - gravel draws
+exactly its old look (to 1e-9), dirt, sand and mud keep the 0.76 (mud is the dirt's wet rung). premises_packs.json re-recorded (the
+record's hash only: every cell and tally byte for byte).
+GATE PAVEMENT: the lift row (gravel = the 0.34 look, dirt / sand / mud = the 0.76, grass unmoved, the defaults 1), LOOK_KEYS 55 -> 59,
+the golden re-captured (only gravel's three rows moved). Gates: PAVEMENT, STRIPSURF, PAVEXACT, MUDLADDER, SCENERYED, UISMOKE PASS;
+PREMCOOK green after the re-record; PAVEMENT's coverAt timing check (32 vs 28 ms) was red once under load and green on its re-run.
