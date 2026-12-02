@@ -129,13 +129,37 @@
   }
 
   // ---- rows ---------------------------------------------------------------
-  const GROUPS = [['flying', 'Flying'], ['ground', 'Brakes · on the ground and the water'], ['trim', 'Trim'],
-                  ['flight', 'The flight'], ['dash', 'The dash'], ['engines', 'Engines'], ['head', 'Head (a tracker as a gamepad)']];
+  // HOTAS-1 (the user 2 Dec, a Warthog throttle: "an important piece"): THE PANEL'S GROUPS, collapsible, their open /
+  // closed state kept (localStorage flydiy.ctlGroups). The panel's own grouping - the model's a.group is untouched (its
+  // readers stay as they were); an action the map does not name falls back to its model group's panel group
+  const GROUPS = [['flying', 'Flying'], ['engine', 'Engine & electrics'], ['gearBrakes', 'Gear & brakes · on the ground and the water'],
+                  ['flapsTrim', 'Flaps & trim'], ['lights', 'Lights'], ['viewHead', 'View & head (a tracker as a gamepad)'],
+                  ['cabin', 'Cabin'], ['apSim', 'Autopilot & sim']];
+  const PG_OF = {
+    throttle: 'engine', eng1: 'engine', eng2: 'engine', eng3: 'engine', eng4: 'engine', master: 'engine', alt: 'engine',
+    avionics: 'engine', keyNext: 'engine', keyPrev: 'engine', fuelSel: 'engine',
+    gear: 'gearBrakes', ski: 'gearBrakes', park: 'gearBrakes',
+    flapDown: 'flapsTrim', flapUp: 'flapsTrim', flapLever: 'flapsTrim',
+    lightTaxi: 'lights', lightLand: 'lights', lightNav: 'lights', lightBeacon: 'lights', dimInstr: 'lights', dimFlood: 'lights', dimPedal: 'lights',
+    viewNext: 'viewHead', apToggle: 'apSim',
+  };
+  const PG_BY_MODEL = { flying: 'flying', ground: 'gearBrakes', trim: 'flapsTrim', flight: 'apSim', dash: 'engine', engines: 'engine', head: 'viewHead', cabin: 'cabin' };
+  const panelGroup = a => PG_OF[a.id] || a.pg || PG_BY_MODEL[a.group] || 'apSim';
+  // the open groups: the flying controls open by default, the rest folded (a long sheet on a phone)
+  const G_KEY = 'flydiy.ctlGroups';
+  let gOpen = null;
+  const gState = () => {
+    if (gOpen) return gOpen;
+    gOpen = { flying: true };
+    try { const r = JSON.parse(window.localStorage.getItem(G_KEY) || 'null'); if (r && typeof r === 'object') gOpen = r; } catch (e) {}
+    return gOpen;
+  };
+  const gSet = (g, on) => { gState()[g] = !!on; try { window.localStorage.setItem(G_KEY, JSON.stringify(gOpen)); } catch (e) {} };
   // G2480: what a group's header says live (the trims the hand holds, the brake on each main) and its options
   const fmt = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(3);
   const LIVE = {
-    trim: st => 'elevator ' + fmt(st.trim || 0) + ' · rudder ' + fmt(st.trimR || 0) + ' · aileron ' + fmt(st.trimA || 0) + '  (+ nose up / right)',
-    ground: st => { const A = st.actions, sym = A.brake ? A.brake.value : 0, L = A.brakeL ? A.brakeL.value : 0, R = A.brakeR ? A.brakeR.value : 0;
+    flapsTrim: st => 'elevator ' + fmt(st.trim || 0) + ' · rudder ' + fmt(st.trimR || 0) + ' · aileron ' + fmt(st.trimA || 0) + '  (+ nose up / right)',
+    gearBrakes: st => { const A = st.actions, sym = A.brake ? A.brake.value : 0, L = A.brakeL ? A.brakeL.value : 0, R = A.brakeR ? A.brakeR.value : 0;
                     return 'pair ' + sym.toFixed(2) + ' · left toe ' + L.toFixed(2) + ' · right toe ' + R.toFixed(2) +
                            ' · water rudders ' + (st.wr === 0 ? 'UP' : st.wr === 1 ? 'DOWN' : 'AUTO'); },
   };
@@ -152,7 +176,7 @@
       say(); w.appendChild(r); w.appendChild(v);
       return w;
     }
-    if (g !== 'ground') return null;
+    if (g !== 'gearBrakes') return null;
     const w = el('label', 'opt'); const c = el('input', null); c.type = 'checkbox'; c.checked = !!inp.opt('brakeSteer');
     c.onchange = () => { inp.setOpt('brakeSteer', c.checked); c.blur(); };
     w.appendChild(c);
@@ -171,17 +195,41 @@
   function renderRows() {
     const body = $('ctlBody');
     if (!body || !inp) return;
+    // HOTAS-1 (the user 2 Dec: "clicking a control to bind it jumps the sheet back to the top"): every redraw empties the
+    // body and builds it again - the scroll went to 0 and the focused button died with it. Both are kept: the scroll
+    // offset, and the focus by its row (data-a) and its place among that row's buttons
+    const sc = body.scrollTop, fe = document.activeElement;
+    let fA = null, fI = -1;
+    if (fe && body.contains(fe)) {
+      const rw = fe.closest && fe.closest('.ctlRow');
+      if (rw) { fA = rw.dataset.a; fI = Array.prototype.indexOf.call(rw.querySelectorAll('button, input, select'), fe); }
+    }
     while (body.firstChild) body.removeChild(body.firstChild);
-    const L = inp.state().listening;
+    const L = inp.state().listening, open = gState();
     for (const [g, title] of GROUPS) {
       // GEAR-LEVER: the gear handle is listed off the lab too whenever the aeroplane flown has a gear that retracts
       // (app.js hudGear publishes it: out.gear is a number) - a fixed build keeps the old list
-      const acts = inp.ACTIONS.filter(a => a.group === g && (!a.lab || labOn() || (a.id === 'gear' && window.FLYDIY_GEAR_RETRACTS === true)));
+      const acts = inp.ACTIONS.filter(a => panelGroup(a) === g && (!a.lab || labOn() || (a.id === 'gear' && window.FLYDIY_GEAR_RETRACTS === true)));
       if (!acts.length) continue;
-      body.appendChild(el('h3', null, title));
+      // a group listening for a binding is always open (the row the player pressed stays in sight)
+      const on = !!open[g] || !!(L && acts.some(a => a.id === L.id));
+      const h = el('h3', 'grp' + (on ? ' open' : '')); h.dataset.g = g;
+      const hb = el('button', null, (on ? '▾ ' : '▸ ') + title + '  (' + acts.length + ')'); hb.type = 'button';
+      if (hb.setAttribute) hb.setAttribute('aria-expanded', on ? 'true' : 'false');
+      hb.onclick = () => { gSet(g, !on); renderRows(); const nb = body.querySelector('h3[data-g="' + g + '"] button'); if (nb) nb.focus(); };
+      h.appendChild(hb); body.appendChild(h);
+      // the group's live line (the trims held, the brake on each main) shows folded too
       if (LIVE[g]) { const lv = el('div', 'live'); lv.dataset.g = g; lv.textContent = LIVE[g](inp.state()); body.appendChild(lv); }
+      if (!on) continue;
       const o = optRow(g); if (o) body.appendChild(o);
       for (const a of acts) body.appendChild(row(a, L));
+    }
+    body.scrollTop = sc;
+    if (fA != null) {
+      const rw = body.querySelector('.ctlRow[data-a="' + fA + '"]');
+      const els = rw ? rw.querySelectorAll('button, input, select') : [];
+      const t = els[Math.min(Math.max(0, fI), els.length - 1)];
+      if (t && typeof t.focus === 'function') { try { t.focus({ preventScroll: true }); } catch (e) { t.focus(); } }
     }
   }
   function chip(txt, title, onPick, onX) {
