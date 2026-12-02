@@ -321220,3 +321220,16 @@ The user 2 Dec, ready 3 of 3, in its revised shape ("stick feel is useless, all 
 - SWITCH SYNC (A0 2 Dec: "a real sim syncs to the physical position"): input.syncSwitches fires every switch binding's end as the switch stands, the OFF ends first then the ON ends (a 3-position flap switch at DN: MID then DOWN). app.js asks at a flight's start and a takeover (syncSwitchesLater); the frame loop runs it once the flight is live (syncSwitchesDue) - the flaps only on the ground and stopped (< 1 m/s: never mid-roll-out), the lights and the master anywhere. The edges' own first-sight rule stays (plugging a stick in fires nothing).
 - GATE INPUT 211/211 (the old rows re-pinned with the reason in place: the takeover, the HOTAS preset, the key ramp and the ownership read on the hand / with a linear roll curve; the WS-163 rows become HOTAS-3's: defaults, every source through the curve once, a binding's expo moved once, linear / invert / deadzone / saturation, the clamps, reset, a lever bit-exact and shaped, a button's ramp, the feel's and the ramp's migrations kept once; the switch sync - waits for its due call, fires as it stands, OFF ends first, once, no flaps in the air; the panel's chip, editor and reset; no stick-feel slider). NEGATIVE: on master's input.js the file throws at its first curve call (no curve API) - FAIL with no PASS line. UISMOKE + UISMOKE-PHONE PASS. The editor checked in a real browser (index.html): the S-curve, the live dot at the key's 0.35 -> 0.196, the controls, yaw 'smooth 0.30'.
 - NOT EXERCISED IN A FLIGHT HERE: the switch sync's call sites (a flight's start, a takeover) - the model's side is gated.
+
+
+## READY claude/ready/pilotpage-rig-1 (PILOT, 2 Dec 2026) - GATE PILOTPAGE's page legs: the roll-out press (base origin/master)
+- "the sim stopped advancing (30 s wall at t 0.0)" on every page leg, and cabin_expert's "no report read": NOT the physics
+  worker's mirror. Measured headless on master c2e18c7ce (a plain export, CPU, the Cub HOME > w3): with ?simw=0 too the sim held
+  at t 0; the page was still in the GARAGE (body mode-ws, the editor's rows). tour_real.js (and rollout_perf.js, the same line)
+  pressed #bGo if visible or a visible button reading 'roll out' - since START-CHOOSER (13 Nov) the garage's verb #edRoll reads
+  'Fly' in the sandbox and #bGo is hidden there: nothing was pressed (0 found). Both rigs now press #edRoll first when it shows
+  (it calls #bGo's handler), then the old rule. Headless after the fix: the roll-out screen, the start on HOME's stand, sim t
+  advancing (the Cub taxiing at 4.3 m/s at t 17).
+- The worker mirror's attach() (sim_link: its overrides read the view captured at attach) was NOT changed: no view swap was
+  found on this path; SEAPLANES-LAND's WS-161 token rule untouched.
+- With claude/ready/pilotpage-legs-1 (the stale cards) this is the gate's whole repair; the headed GPU run confirms it.
