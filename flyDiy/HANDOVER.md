@@ -320682,3 +320682,33 @@ gearbox ... When I move the wheels only ... the CG updates bizarrely sometimes, 
 - The Merlin's heads (out of scope, noted): preset 'Rolls-Royce Merlin 66' (vee 60, 12 x 137 x 152 mm, liquid, geared);
   the heads are dressed by the generic per-bore rocker covers (rockerW 0.95 b, rockerH 0.66 b, finR 1.34 b) - the real
   Merlin's bank wears one slim continuous cam cover, so the drawn tops read bulkier.
+
+
+## READY claude/ready/ws159-hand-1 (PILOT, 2 Dec 2026) - WS-159 + WS-162, the hand on the DC-3 (base origin/master 23936eedb)
+- WS-159 (the user, 1 Dec: "When moving the rudder manually on the DC-3, the tail wheel doesn't move, even when I select
+  steerable"): THE GARAGE'S MERGE KEPT THE SAVED 'lock'. The gear page's tail contact (cage s2Steer) and brakes' hold reach
+  the spec through _cage_join as a key ONLY WHEN CHOSEN (steerable / no brakes = no key); genSpecMerge keeps any key an
+  update leaves out, so the DC-3's saved gear.twMode 'lock' (+ its old twSwivel true, which the clamp turns into 'lock')
+  rode on through every 'steerable'. Measured through the game's load chain (_load_build): s2Steer 1 flew params.twMode 2;
+  now absent (law 1, steerable). FIX in 60_gen_spec.js genSpecMerge: a WHOLE gear from the join (it states gear.type)
+  without twMode / twSwivel / brakes turns them off (GEN_JOIN_GEAR_WHEN_CHOSEN); a patch of other rows is untouched. The
+  join's export is unchanged, so no certificate's body hash moves (a first try that STATED nulls in the join moved the
+  shipped Rufus's door hash cc88a9ce -> bdde8d8d in GATE BENCH: withdrawn).
+  GATE SPECFIX: two round-trip rows (the Cub's s2Steer 2 and brkHold 2, ON -> OFF -> commit = never-on): RED on master
+  (gear.twMode undefined -> "lock", gear.brakes undefined -> "disc"), green here.
+  Gates (one lane, fix vs master 23936eedb, FAIL rows diffed by name): SPECFIX, BENCH, TAILWHEEL, JOINPARITY, POD, STOL,
+  CERTGATES, DMGTYRE, SKIS, MONOWHEEL - no row red here that is not red on master (STOL / TAILWHEEL / SKIS / DMGTYRE /
+  JOINPARITY / BENCH / POD fail on master with the same rows).
+  NOT changed (the same class, unverified): gear.retract is also joined 'only when chosen' - turning a retract OFF may keep
+  the old block through the merge the same way. Worth a SPECFIX row by its owner (RETRACT-1).
+  (b)/(c) BY DESIGN, reported: a LOCKABLE tail wheel (the DC-3's card as saved) starts with the lock IN (30_solver twLine
+  law 2: rigid straight) and the rudder does not turn it; OUT (the 'tailwheel lock' key, Slash) it castors free under the
+  side force and steers nothing - the crew steers on the toe brakes (the hand's left/right brake keys) and the engines
+  (the per-engine levers). With 'steerable' now flying, the pedals steer it as the Cub's.
+- WS-162 (the user, 2 Dec: "The initial trim is +60 up by default when taking the manual controls"): input.js seed() took
+  the elevator trim from the aeroplane's ctl.de on EVERY takeover - on the ground that is the autopilot's held-back taxi
+  stick (taxiDe 0.30), 0.30 of the 0.5 travel = +60 % nose up. Now the hand taken on the ground (app.js passes o.air false)
+  starts at neutral; in the air the stick carries over as before (bumpless); a reset's or a tow release's seed (no
+  options) unchanged. Note for WS-059: every flight starts on the autopilot, so the takeover's seed already overwrote
+  G208's advised certificate trim on master. GATE PANEL: three rows (ground neutral, air bumpless, reset unchanged); the
+  ground row RED on master's input.js.
