@@ -153,6 +153,69 @@ ck('head axes exist for the tracker that is not wired yet (six, pass-through)',
   window.INPUT_PANEL.close();
 }
 
+// HOTAS-1 (the user 2 Dec, a Warthog: "clicking a control to bind it jumps the sheet back to the top"; "grouping:
+// collapsible groups ... keep the open/closed state"): the real panel on a small DOM that parents, matches the panel's
+// own selectors, focuses, and - as a browser does - loses its scroll when its body is emptied
+{
+  const all = [];
+  let active = null;
+  const parse = sel => { const m = sel.trim().match(/^([a-z0-9]*)((?:\.[\w-]+)*)((?:\[[\w-]+="[^"]*"\])*)$/i);
+    return m ? { tag: m[1], cls: (m[2].match(/\.[\w-]+/g) || []).map(x => x.slice(1)),
+                 at: (m[3].match(/\[[\w-]+="[^"]*"\]/g) || []).map(x => { const q = x.match(/\[([\w-]+)="([^"]*)"\]/); return [q[1], q[2]]; }) } : null; };
+  const one = (e, p) => !!p && (!p.tag || (e.tagName || '').toLowerCase() === p.tag.toLowerCase()) &&
+    p.cls.every(c => (' ' + (e.className || '') + ' ').indexOf(' ' + c + ' ') >= 0) &&
+    p.at.every(([k, v]) => k.indexOf('data-') === 0 ? e.dataset[k.slice(5).replace(/-(\w)/g, (_, c) => c.toUpperCase())] === v : e[k] === v);
+  const desc = e => { const out = []; const walk = x => { for (const c of x.children) { out.push(c); walk(c); } }; walk(e); return out; };
+  const matches = (e, sel, root) => sel.split(',').some(alt => {
+    const parts = alt.trim().split(/\s+/).map(parse); if (!one(e, parts[parts.length - 1])) return false;
+    let x = e.parentNode, k = parts.length - 2;
+    while (k >= 0 && x && x !== root) { if (one(x, parts[k])) k--; x = x.parentNode; }
+    return k < 0; });
+  const element = tag => { const e = { tagName: (tag || 'div').toUpperCase(), children: [], dataset: {}, style: { setProperty() {} }, className: '', scrollTop: 0, parentNode: null,
+    classList: { add(c) { e.className += ' ' + c; }, toggle() {}, remove() {} }, setAttribute(k, v) { e['_' + k] = v; },
+    appendChild(c) { c.parentNode = this; this.children.push(c); return c; },
+    removeChild(c) { this.children.splice(this.children.indexOf(c), 1); c.parentNode = null; if (!this.children.length) this.scrollTop = 0; },
+    get firstChild() { return this.children[0]; },
+    contains(c) { for (let x = c; x; x = x.parentNode) if (x === this) return true; return false; },
+    querySelectorAll(sel) { return desc(this).filter(d => matches(d, sel, this)); },
+    querySelector(sel) { return this.querySelectorAll(sel)[0] || null; },
+    closest(sel) { for (let x = this; x; x = x.parentNode) if (matches(x, sel, null)) return x; return null; },
+    focus() { active = this; } }; all.push(e); return e; };
+  const host = element(); host.id = 'ctlPanel';
+  const store = {};
+  const document = { createElement: element, getElementById: id => all.find(e => e.id === id), get activeElement() { return active; } };
+  const window = { addEventListener() {}, localStorage: { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); } } };
+  new Function('window','document','requestAnimationFrame','cancelAnimationFrame',R('src/viewer/input_panel.js'))(window,document,()=>1,()=>{});
+  const I = API.make({});
+  window.INPUT_PANEL.open(I);
+  const body = all.find(e => e.id === 'ctlBody');
+  const rowsOf = () => body.querySelectorAll('.ctlRow').map(r => r.dataset.a);
+  ck('HOTAS-1: the flying controls are open by default, the other groups folded (their headers shown)',
+     rowsOf().includes('pitch') && !rowsOf().includes('throttle') && body.querySelectorAll('h3.grp').length >= 6);
+  const hdr = g => body.querySelector('h3[data-g="' + g + '"] button');
+  const click = x => { if (x && typeof x.onclick === 'function') x.onclick(); };
+  click(hdr('engine'));
+  ck('HOTAS-1: a folded group opens on its header (the throttle listed)', rowsOf().includes('throttle'));
+  ck('HOTAS-1: ...and its open / closed state is kept (flydiy.ctlGroups)', JSON.parse(store['flydiy.ctlGroups'] || '{}').engine === true);
+  window.INPUT_PANEL.close();
+  const J = API.make({}); window.INPUT_PANEL.open(J);
+  ck('HOTAS-1: ...across a close and a re-open', rowsOf().includes('throttle'));
+  // the scroll and the focus across a bind: scrolled down, the throttle row's key chip pressed (a listen: the rows redrawn)
+  body.scrollTop = 420;
+  const tr = body.querySelector('.ctlRow[data-a="throttle"]'), btn = tr && tr.querySelectorAll('button')[0];
+  if (btn) { btn.focus(); click(btn); }
+  ck('HOTAS-1: pressing a chip to bind keeps the sheet where it was (scroll 420)', body.scrollTop === 420);
+  const nowRow = active && active.closest && active.closest('.ctlRow');
+  ck('HOTAS-1: ...and the focus on the same row', !!nowRow && nowRow.dataset.a === 'throttle' && nowRow !== tr);
+  J.cancelListen();
+  // every action the model has is in one of the panel's groups (open them all: none is lost to the regrouping)
+  for (const h of body.querySelectorAll('h3.grp')) if (!(h.className.indexOf('open') >= 0)) click(h.children[0]);
+  const listed = new Set(rowsOf());
+  const lost = J.ACTIONS.filter(a => !a.lab && !listed.has(a.id)).map(a => a.id);
+  ck('HOTAS-1: every action is listed in a group' + (lost.length ? ' (lost: ' + lost.join(' ') + ')' : ''), lost.length === 0);
+  window.INPUT_PANEL.close();
+}
+
 // ---- a hostile instance ----------------------------------------------------
 let made = null, threw = null;
 try { made = API.make({ win: { addEventListener() {} }, nav: {} }); made.update(1 / 60); } catch (e) { threw = e.message; }

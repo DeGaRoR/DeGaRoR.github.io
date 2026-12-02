@@ -76,6 +76,12 @@
 #ctlBody h3 { margin:14px 0 6px; font:600 9.5px/1 'IBM Plex Sans'; letter-spacing:.2em;
   text-transform:uppercase; color:var(--ed-faint); }
 #ctlBody h3:first-child { margin-top:8px; }
+/* HOTAS-1: a group's header is its fold - the whole line a button (a thumb's target on the phone) */
+#ctlBody h3.grp { margin:10px 0 4px; }
+#ctlPanel #ctlBody h3.grp button { display:block; width:100%; min-height:30px; padding:6px 4px; text-align:left;
+  background:none; border:0; border-bottom:1px solid var(--ed-track); border-radius:0; color:inherit;
+  font:inherit; letter-spacing:inherit; text-transform:inherit; cursor:pointer; }
+#ctlPanel #ctlBody h3.grp.open button { color:var(--ed-dim); }
 /* G2480: a group's live line (the trims held, the brake on each main) and its options */
 #ctlBody .live { margin:-2px 0 6px; font:500 10.5px/1.4 'IBM Plex Mono', monospace; color:var(--ed-dim); }
 #ctlBody .opt { display:flex; align-items:flex-start; gap:8px; margin:0 0 6px; font:400 10.5px/1.4 'IBM Plex Sans';
