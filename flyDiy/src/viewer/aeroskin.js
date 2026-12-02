@@ -1925,7 +1925,7 @@ function aeroAtlasRepaint() {
   for (const p of Object.keys(AERO_PAGE_LAST)) {
     const L = AERO_PAGE_LAST[p];
     try {
-      if (L.kind === 'text') { delete AERO_TEXT_SIG[p]; aeroDecalText.apply(null, L.args); }
+      if (L.kind === 'text') { delete AERO_TEXT_SIG[p]; AERO_LINE_K = L.lk || 1; try { aeroDecalText.apply(null, L.args); } finally { AERO_LINE_K = 1; } }   // (WS-054: its own width)
       else if (L.kind === 'kit') { delete AERO_KIT_SIG[p]; aeroKitDraw.apply(null, L.args); }
     } catch (e) {}
   }
@@ -1934,18 +1934,23 @@ function aeroAtlasRepaint() {
   if (AERO_ATLAS) AERO_ATLAS.needsUpdate = true;
 }
 
+// WS-054: the outline's width factor for the next aeroDecalText (the registration's regLineW, a text piece's tNLineW)
+let AERO_LINE_K = 1;
 function aeroDecalText(THREE, page, text, colHex, outHex, font) {
   const t = aeroAtlas(THREE), S = AERO_ATLAS_PX, N = AERO_ATLAS_N;
   const P = S / N, px = (page % N) * P, py = Math.floor(page / N) * P;
   // LIVERY-TEXT: the face as drawn (its load state in the key: the stand-in's page is drawn again when the face arrives)
   const F = aeroTxtFont(font);
-  const sig = [text, colHex, outHex, F.key, P].join('|');
+  // WS-054 (2 Dec): THE OUTLINE'S WIDTH, x the keyline's own 14 px a page (AERO_LINE_K, set by the caller round the
+  // call: 1 = as every build before; in the page's key only when it is not 1, so a 1 draws the old page from its cache)
+  const LK = AERO_LINE_K > 0 ? +AERO_LINE_K : 1;
+  const sig = [text, colHex, outHex, F.key, P].join('|') + (LK !== 1 ? '|lw' + LK : '');
   if (AERO_TEXT_SIG[page] === sig && AERO_TEXT_ASPECT[page]) {
     AERO_TEXT_FIT = AERO_TEXT_ASPECT[page].fit;
     return AERO_TEXT_ASPECT[page].aspect;
   }
   AERO_TEXT_SIG[page] = sig;
-  AERO_PAGE_LAST[page] = { kind: 'text', args: [THREE, page, text, colHex, outHex, font] };
+  AERO_PAGE_LAST[page] = { kind: 'text', args: [THREE, page, text, colHex, outHex, font], lk: LK };
   const g = AERO_ATLAS_CV.getContext('2d');
   g.save();
   g.clearRect(px, py, P, P);
@@ -1979,11 +1984,11 @@ function aeroDecalText(THREE, page, text, colHex, outHex, font) {
   // stroke 2R wide in the outline's colour (the ink's when there is none)
   // puts that colour under the whole ramp, where the old dilation walked.
   g.lineJoin = 'round';
-  g.lineWidth = (2 * R + 14 * (P / AERO_PAGE_REF)) / sc;
+  g.lineWidth = (2 * R + 14 * LK * (P / AERO_PAGE_REF)) / sc;
   g.strokeStyle = hex(outHex != null ? outHex : colHex);
   g.strokeText(text || '', 0, 0);
   if (outHex != null) {
-    g.lineWidth = 14 * (P / AERO_PAGE_REF) / sc;
+    g.lineWidth = 14 * LK * (P / AERO_PAGE_REF) / sc;
     g.strokeStyle = hex(outHex);
     g.strokeText(text || '', 0, 0);
   }
@@ -2006,7 +2011,7 @@ function aeroDecalText(THREE, page, text, colHex, outHex, font) {
     if (F.sl) m.transform(1, 0, -F.sl, 1, 0, 0);
     m.fillStyle = '#fff'; m.strokeStyle = '#fff'; m.lineJoin = 'round';
     if (outHex != null) {
-      m.lineWidth = 14 * (P / AERO_PAGE_REF) / sc;
+      m.lineWidth = 14 * LK * (P / AERO_PAGE_REF) / sc;
       m.strokeText(text || '', 0, 0);
     }
     m.fillText(text || '', 0, 0);
@@ -2319,7 +2324,7 @@ const AERO_DEC_DEF = {
   // controls - a face of AERO_TXT_FACES (null: the old row regFont, drawn exactly as before), bold, italic, the slant,
   // an outline (null: none - a new key: LIVERY-5 retired the old keyline, whose rows stay unread) and the side it is on
   // (0 both, 1 the left (port), 2 the right (starboard))
-  regFace: null, regB: 1, regI: 0, regSl: 0, regLine: null, regSide: 0,
+  regFace: null, regB: 1, regI: 0, regSl: 0, regLine: null, regSide: 0, regLineW: null,   // (WS-054: the outline's width x; null = 1, as before)
   // CARBON-CUB-LIVERY (the user 16 Nov: "that option for the drop shadow effect they use as an outline"): THE DROP
   // SHADOW - the registration drawn a second time on its own page (AERO_REG_SHADOW_PAGE) in the shadow's colour, a
   // whole glyph each, set down and to the reader's right by fractions of the letters' height and laid UNDER them. Off
@@ -3416,12 +3421,14 @@ function aeroDecalsFor(THREE, D, opts) {
   const rf = AERO_DEC_FONT_FACE[Math.max(0, Math.min(3, Math.round(+D.regFont || 0)))];
   const regFontArg = (D.regFace || +D.regSl || +D.regI || rf.swap)
     ? { face: D.regFace || rf.face, b: D.regFace ? +D.regB : rf.b, i: +D.regI || 0, sl: +D.regSl || 0 } : D.regFont;
+  AERO_LINE_K = D.regLine != null && +D.regLineW > 0 ? +D.regLineW : 1;   // WS-054: the outline's width
   const aspect = aeroDecalText(THREE, 0, opts.reg || D.reg || 'F-PGAR',
                    D.regCol != null ? D.regCol : trim,
                    // LIVERY-5: NO KEYLINE by default (G214's outline, defaulted on, is gone - the user: "it looks bad in
                    // every circumstance"); LIVERY-TEXT offers one again, off (regLine; the old regOut rows stay unread)
                    D.regLine != null ? D.regLine : null,
                    regFontArg) || 3.2;
+  AERO_LINE_K = 1;
   const regFit = AERO_TEXT_FIT;   // (read now: the pieces' pages below set AERO_TEXT_FIT again)
   // LOCKED means the width is DERIVED, and it has to be derived here rather
   // than read off the spec: `regW` is only meaningful when the lock is off, and
@@ -3450,9 +3457,11 @@ function aeroDecalsFor(THREE, D, opts) {
     const q = 't' + i, txt = aeroTxtClean(D[q + 'Txt']);
     if (!+D[q + 'On'] || !txt.trim()) continue;
     const page = AERO_TXT_PAGES[i - 1];
+    AERO_LINE_K = D[q + 'Line'] != null && +D[q + 'LineW'] > 0 ? +D[q + 'LineW'] : 1;   // WS-054
     const asp = aeroDecalText(THREE, page, txt, D[q + 'Col'] != null ? D[q + 'Col'] : trim,
                               D[q + 'Line'] != null ? D[q + 'Line'] : null,
                               { face: D[q + 'Face'], b: +D[q + 'B'] || 0, i: +D[q + 'I'] || 0, sl: +D[q + 'Sl'] || 0 }) || 3;
+    AERO_LINE_K = 1;
     const tf = (AERO_TEXT_ASPECT[page] && AERO_TEXT_ASPECT[page].fit) || AERO_TEXT_FIT;
     const h = Math.max(0.02, +D[q + 'H'] || AERO_TXT_LDEF.H);
     list.push({ page, sL: +D[q + 'L'] || 0, sC: +D[q + 'C'] || 0, w: h * asp / Math.max(0.05, tf.w), h: h / Math.max(0.05, tf.h),

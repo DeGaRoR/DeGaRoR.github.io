@@ -4483,7 +4483,7 @@ const DEC = (typeof window !== 'undefined' && window.AEROSKIN
   regFont: 0,             // an index into AEROSKIN.AERO_DEC_FONTS
   // LIVERY-TEXT (9 Nov): the registration takes a text piece's controls - a face (null: the old row above), bold,
   // italic, slant, an outline (null: none) and the side (0 both, 1 left, 2 right); aeroskin AERO_DEC_DEF's own
-  regFace: null, regB: 1, regI: 0, regSl: 0, regLine: null, regSide: 0,
+  regFace: null, regB: 1, regI: 0, regSl: 0, regLine: null, regSide: 0, regLineW: null,
   // CARBON-CUB-LIVERY (16 Nov): the registration's drop shadow (aeroskin AERO_DEC_DEF's regShd*): on, its colour (null:
   // near-black), its offset to the reader's right and down, in fractions of the letters' height
   regShd: 0, regShdCol: null, regShdX: 0.06, regShdY: 0.08,
@@ -5428,9 +5428,19 @@ function buildDecPanel() {
       wellRecent(w);
       const lk = () => { const v = DEC[q + 'Line']; c.checked = v != null; w.disabled = v == null; w.style.opacity = v == null ? '.35' : '';
         w.value = '#' + ((v != null ? v : 0xffffff) >>> 0).toString(16).padStart(6, '0'); };
-      c.onchange = () => { DEC[q + 'Line'] = c.checked ? parseInt(w.value.slice(1), 16) : null; lk(); decSavePrefs(); applyDecals(); draw(); };
+      c.onchange = () => { DEC[q + 'Line'] = c.checked ? parseInt(w.value.slice(1), 16) : null; lk(); if (SYNC[q + 'LineW']) SYNC[q + 'LineW'](); decSavePrefs(); applyDecals(); draw(); };
       w.oninput = () => { if (DEC[q + 'Line'] == null) return; DEC[q + 'Line'] = parseInt(w.value.slice(1), 16); decSavePrefs(); applyDecals(); draw(); };
       r.appendChild(c); r.appendChild(w); SYNC[q + 'Line'] = lk; DEC_RELOAD.push(lk); lk();
+    }
+    // WS-054 (2 Dec, the user): THE OUTLINE'S WIDTH - x the keyline's own width (1 = as before; unset is 1)
+    {
+      const r = row('outline width', 'the width of the keyline, x its usual - with the outline on', parent);
+      const i = document.createElement('input'); i.type = 'range'; i.min = '0.25'; i.max = '4'; i.step = '0.05';
+      const v = document.createElement('span'); v.className = 'v';
+      const lk = () => { const on = DEC[q + 'Line'] != null, k = +DEC[q + 'LineW'] > 0 ? +DEC[q + 'LineW'] : 1;
+        i.value = String(k); v.textContent = k.toFixed(2); i.disabled = !on; r.style.opacity = on ? '' : '.45'; };
+      i.oninput = () => { const k = +i.value; DEC[q + 'LineW'] = Math.abs(k - 1) < 1e-9 ? null : k; v.textContent = k.toFixed(2); decSavePrefs(); applyDecals(); draw(); };
+      r.appendChild(i); r.appendChild(v); SYNC[q + 'LineW'] = lk; DEC_RELOAD.push(lk); TXT_LOOK.push(lk); lk();
     }
     pick('sides', q + 'Side', ['both, each reading right', 'the left side only', 'the right side only'],
          'a marking is on both flanks, reading the right way on each - or on one side only', null, parent);
