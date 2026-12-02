@@ -320856,3 +320856,9 @@ Only src/core/43_pilot.js and 39b_servos.js (the pilot's). Plan: D:/Dev/flydiy-n
   will gate pedal / castor / brake / differential power together); PLAN 2 (the trike nose wheel's castor past the
   pedal stop, 30_solver) is its own ready. pilot_trace starts at nv_strip (Cub) and w2 (Chinook) are placement faults
   of the tool (TOUR flies its own way) - the ws109 note's w2 Student numbers came off such a start.
+
+
+## READY claude/ready/ws109-final-gate-verdict (PILOT, 2 Dec 2026) - GATE WS109's verdict line (base the ws109-final ready 6779e4487)
+- tools/_ws109_check.js printed `GATE WS109 [shard i/4]: PASS`; run_gates.js accepts only `^GATE WS109: PASS$` (G2520), so a
+  sharded WS109 read FAIL in run_gates even with every row green (seen on ws109-final-2, 2 Dec: all four shards PASS, the
+  table FAIL). The shard tag now prints on its own line, as GATE TOUR's. No row changed.
