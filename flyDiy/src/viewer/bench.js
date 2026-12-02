@@ -1064,8 +1064,11 @@ function benchInit(api) {
     const g = (typeof certGroupsChanged === 'function') ? certGroupsChanged(a, b) : null;
     return (typeof certChangeLine === 'function') ? certChangeLine(g) : 'the aeroplane changed';
   };
-  // ...under R1 only a MAJOR change gets here (a passenger, a GPS, the crew, the cargo, a game update move nothing)
-  // and R4 re-runs the instant checks itself once the hand has let go (scheduleRecheck): the player is never asked
+  // ...under R1 only a MAJOR change gets here (a passenger, a GPS, the crew, the cargo, a game update move nothing).
+  // ON DEMAND ONLY (THE USER, 2 Dec: "I don't think the certification should auto compute, I said this before. Compute only
+  // on demand, show when outdated, I was clear on that"): the change supersedes the rows it concerns and names itself, and
+  // NOTHING re-runs - the player's press of the bench check is the only thing that runs it. (R4's quiet re-run is gone:
+  // it was also the garage's rebuild storm after every edit on the phone - TANK-LOOP, perf-lead-26)
   let dirtyT = null;
   // G3780 (STORY g3 27 Oct): OUT OF THE GARAGE NOTHING IS FINGERPRINTED. A rebuild out in the world (the story's skip
   // onto the final) reads the join's export off a closed editor (G700) - not the aeroplane's number - and superseded
@@ -1094,25 +1097,11 @@ function benchInit(api) {
       const back = unsupersede(M.fp);               // the change undone: what was measured on it stands again
       const moved = Object.keys(results).filter(id => id !== 'flight' && settled(id) && results[id].fp !== M.fp);
       if (moved.length) {
-        supersede(changeLine(results[moved[0]].groups, M.groups), moved);
-        scheduleRecheck();
+        supersede(changeLine(results[moved[0]].groups, M.groups), moved);   // (outdated, named: the press runs it - no re-run)
       } else if (back) { api.plaque(plaqueOn()); persist(); stickersChanged(); render(); changed(); }
     };
     dirtyT = setTimeout(fire, 150);
   };
-  // R4: THE INSTANT CHECKS RE-RUN THEMSELVES after a major change, once the edits stop (a slider drag is many
-  // changes); quietly - no card, no watch (the user 26 Oct: "Everything should be as fast as the bench check")
-  let recheckT = null;
-  function scheduleRecheck() {
-    if (recheckT) clearTimeout(recheckT);
-    recheckT = setTimeout(() => {
-      recheckT = null;
-      if (busy || live || flown || dirtyT || !idle()) { scheduleRecheck(); return; }   // (idle: the garage at rest)
-      if (!anyStale()) return;
-      const FR = window.FLIGHT_REC, run = () => runQuiet(null, true);
-      if (FR && FR.time) FR.time('bench recheck', run); else run();
-    }, 1200);
-  }
   // ...and the other direction: every SETTLED result mirrors the bench into
   // the store, so the envelope always says what the bench would say.
   function persist() {
@@ -1145,17 +1134,18 @@ function benchInit(api) {
     // (a save from before G3780 that was airworthy has seen its card: it is not shown again)
     masterShown = pq.masterShown != null ? !!pq.masterShown : Object.keys(results).length > 0;
     // THE RESTORE UNDER THE RULE (G3780, CERT-REVIEW R3 + §6.1). It compares the MAJOR fingerprint (f3, no version):
-    //   - f3, the same aeroplane: HELD. Measured under another game version: held, and the bench check re-runs
-    //     silently (recheckUpdate): it holds -> re-stamped with a log line; it fails -> SUSPENDED, the row and the fix;
+    //   - f3, the same aeroplane: HELD. Measured under another game version: HELD and SAID - the row reads "measured under
+    //     an older version - run the bench check to confirm" (`older`); NOTHING runs on its own (THE USER, 2 Dec: "Compute
+    //     only on demand, show when outdated") - the player's bench check re-stamps it, or fails it;
     //   - f3, a major change since: superseded, the change named, its numbers kept (undoing it restores it);
     //   - M1, f2: its hash is this same body's under SOME past (GEN_SPEC_V, PHYSICS_V) -> re-stamped f3 silently,
-    //     its day kept, and the re-check runs once (the Rufus' story file stamped on PHYSICS_V 4 loads held);
+    //     its day kept, and marked `older` like the row above (the Rufus' story file stamped on PHYSICS_V 4 loads held);
     //   - M2, no fingerprint, or an f2 of another body: withdrawn, honestly - one run of the bench check restores it;
     //   - THE TEST FLIGHT is the airframe's (R6): an awarded flight stays awarded, re-stamped.
     const SV = (typeof GEN_SPEC_V !== 'undefined') ? GEN_SPEC_V : 0, PV = (typeof PHYSICS_V !== 'undefined') ? PHYSICS_V : 0;
     let L = null; try { L = liveSpec(); } catch (e) { L = null; }
     const M = L ? benchMajor(L.spec, L.D) : null;
-    let F2 = null, F2now, recheck = false;
+    let F2 = null, F2now;
     if (M) {
       for (const id in results) {
         const r = results[id];
@@ -1165,7 +1155,7 @@ function benchInit(api) {
           continue;
         }
         if (r.fps === BENCH_FP_SCHEME && r.fp) {
-          if (r.fp === M.fp) { if (r.sv !== SV || r.pv !== PV) recheck = true; continue; }
+          if (r.fp === M.fp) { if (r.sv !== SV || r.pv !== PV) results[id] = Object.assign({}, r, { older: { sv: r.sv == null ? null : r.sv, pv: r.pv == null ? null : r.pv } }); continue; }
           if (id === 'flight') continue;
           results[id] = Object.assign({}, r, { stale: true, was: r.verdict || '', why: changeLine(r.groups, M.groups) });
           continue;
@@ -1174,11 +1164,11 @@ function benchInit(api) {
           if (!F2) F2 = benchF2Set(L.spec, L.D);
           if (F2.has(r.fp)) {
             // (G3780, A0 T-P1: an f2 of THIS game version - every shipped stamp until the next bump - is this aeroplane
-            // under this physics: re-stamped as it is, nothing to re-check; only an older version's re-checks)
+            // under this physics: re-stamped as it is; an older version's is marked `older`)
             if (F2now === undefined) { const cs = benchStripCosmetic(L.spec, L.D); F2now = cs ? benchHash(benchVersionTag(SV, PV) + benchCanon(cs)) : null; }
             const cur = r.fp === F2now;
-            results[id] = Object.assign({}, r, { fp: M.fp, groups: M.groups, fps: BENCH_FP_SCHEME, sv: cur ? SV : null, pv: cur ? PV : null, f2: r.fp });
-            if (!cur) recheck = true;
+            results[id] = Object.assign({}, r, { fp: M.fp, groups: M.groups, fps: BENCH_FP_SCHEME, sv: cur ? SV : null, pv: cur ? PV : null, f2: r.fp },
+              cur ? {} : { older: { sv: null, pv: null } });   // (an older version's stamp: held and said, never re-run on its own)
             continue;
           }
         }
@@ -1196,25 +1186,10 @@ function benchInit(api) {
     busy = false;
     stickersChanged();
     render();
-    if (recheck) setTimeout(recheckUpdate, 400);
   };
-  // R3: A GAME UPDATE RE-CHECKS SILENTLY. The bench check alone (the wing loading and the flight are the airframe's:
-  // the structure did not change, only the model); no card. Holds -> every held row re-stamped with this version and
-  // the row says so; fails -> the certificate is SUSPENDED: the row, the number and the fix, until the aeroplane changes.
-  function recheckUpdate() {
-    if (live || flown || busy || dirtyT || !idle()) { setTimeout(recheckUpdate, 800); return; }   // (idle: the garage at rest)
-    const SV = (typeof GEN_SPEC_V !== 'undefined') ? GEN_SPEC_V : 0, PV = (typeof PHYSICS_V !== 'undefined') ? PHYSICS_V : 0;
-    const stamp = () => { for (const id in results) { const r = results[id]; if (r && !r.stale && r.fps === BENCH_FP_SCHEME) { r.sv = SV; r.pv = PV; } } };
-    const t = BENCH_TESTS.filter(x => x.id === 'shake')[0];
-    const old = results.shake;
-    if (!t || !usable(t) || !old || old.stale || !old.ok) { stamp(); persist(); return; }
-    runOne(t, () => {
-      const r = results.shake;
-      if (r && r.ok) { r.recheck = { when: today(), sv: SV, pv: PV, was: old.when || null }; r.when = old.when || r.when; stamp(); }
-      else if (r) r.suspended = { when: today(), why: r.why || r.verdict || '', fix: r.fix || '' };
-      persist(); stickersChanged(); render(); changed();
-    }, { quiet: true });
-  }
+  // R3 (ON DEMAND ONLY, the user 2 Dec): a game update no longer re-checks silently - the held rows say they were measured
+  // under an older version (`older`, BENCH_RESTORE) and the player's bench check confirms them (its result is a new row: the
+  // stamp, or the failure and the fix)
   // app.js labels ROLL OUT off BENCH_STATE, so it has to be told when that
   // changed rather than polling it every frame
   const changed = () => {
@@ -1616,13 +1591,13 @@ function benchInit(api) {
   // and the altitude check"): RUN THE TESTS = every computed row, quietly, one after the other (no card but the
   // airworthiness one, once). The test flight is not in it: the first arrival awards it (R6).
   // G3780 (A0 T-P1): between two rows the garage is asked again - a roll-out started meanwhile stops the queue (the
-  // next row's sync would run under its screen); R4's own re-run (auto) comes back once the garage is at rest
-  function runQuiet(after, auto) {
+  // next row's sync would run under its screen) - the rows not reached stay as they were, for the next press
+  function runQuiet(after) {
     const queue = BENCH_TESTS.filter(t => usable(t) && t.kind !== 'flown' && t.kind !== 'live');
     const next = () => {
       const t = queue.shift();
       if (!t) { if (after) after(); return; }
-      if (!idle()) { if (auto) scheduleRecheck(); return; }
+      if (!idle()) return;
       runOne(t, next, { quiet: true });
     };
     next();
@@ -1961,7 +1936,7 @@ function benchInit(api) {
     // G3780 (CERT-REVIEW §8): ONE line about the certificate - airworthy (and when it was re-checked), the change a
     // major edit made (and that the checks are re-running), suspended after an update (the row and the fix),
     // grounded (the damage, repair it)
-    const running = Object.keys(results).some(id => results[id] && results[id].running) || !!recheckT;
+    const running = Object.keys(results).some(id => results[id] && results[id].running);
     // G3780: the cursor's spinner while a check computes (the page answers all along: nothing is frozen)
     try { document.body.classList.toggle('benchWorking', Object.keys(results).some(id => results[id] && results[id].running && id !== 'flight')); } catch (e) {}
     const sh = results.shake, rc = sh && !sh.stale && sh.recheck ? sh.recheck : null;
@@ -2006,8 +1981,9 @@ function benchInit(api) {
       if (!can) line = 'not built yet';
       else if (!r) line = 'not run';
       else if (r.running) line = r.running;
-      else if (r.stale) line = '<s>' + (r.was || '') + '</s><i>' + (r.why || 'the aeroplane changed') + (recheckT ? ' · re-checking' : '') + '</i>';
+      else if (r.stale) line = '<s>' + (r.was || '') + '</s><i>outdated — ' + (r.why || 'the aeroplane changed') + ' — run the bench check</i>';   // (ON DEMAND ONLY: the press runs it)
       else if (r.suspended) line = (r.verdict || '') + '<i>suspended after the update of ' + r.suspended.when + '</i>';
+      else if (r.older) line = (r.verdict || '') + '<i>measured under an older version — run the bench check to confirm</i>';   // (R3, on demand only)
       else line = (r.verdict || '') + (r.when ? '<i>' + (r.ok ? 'certified ' : '') + r.when + (r.recheck ? ' · re-checked ' + r.recheck.when : '') + '</i>' : '');
       // the advisor's line (G208): after the bench check, the tunnel's trim;
       // after the test flight, the trim the pilot held, and the offer to make
