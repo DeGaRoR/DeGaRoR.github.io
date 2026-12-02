@@ -876,7 +876,7 @@ const CAGE_PARTS = [
       // (the trunk lifts out stX / stY / stZ; what stays is the seat and the
       // two angles — G2760: no second 'position' heading)
       ['seat & angles', ['stInc', 'stMount', 'stX', 'stY', 'stZ', 'stCant', 'stIvDir', 'stIvGap', 'stIvReach']],
-      ['cut', ['stCut', 'stCutGap']],
+      ['cut', ['stCut', 'stCutGap', 'stAllMove', 'stabUp', 'stabDn']],
       ['thickness', ['stThick', 'stThickTE']],
       ['always solid, guard pair', ['stSolid', 'stRootGuard'], HIDDEN],
       // the fin's outline laid flat — same corners, same order, "in / out"
