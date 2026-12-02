@@ -21,6 +21,11 @@
 //                ones and no other gate reads them: STRADDLE-FIX (ls4-arch-1, REAL-FIGURES' meant mass move) took MIN
 //                1.80 -> 0.55 % and TYP 2.99 -> 1.60 % unseen. The floors are those figures (a hair under, for the bit
 //                noise); a margin target, if the user names one, raises them here
+//   (f) PROP     (WS-160, 2 Dec, the user: "I reduced the spinner diameter because it was in collision") the card baked
+//                headless as the garage draws it (_bake_joined), the join's own propeller check (CAGE_ENG.propFitCheck,
+//                the garage's red prop) clears the wing and the body, and the lowest blade tip stands >= 2 cm over the
+//                body's top under the disc. The stock V4.2 sat on a 0.08 m pylon with the tip 3.2 cm into the deck
+//                (the check's one point); engPylonH 0.15 (+7 cm) leaves 3.8 cm - its figures unchanged (real_check --quick)
 // THE TAIL = every node more than 0.3 m aft of the hull's stern (the hull record's pos + its xStern; x aft, y up).
 // It also prints the reads that name a cause: the hull step's angle aft of the CG (the seaplane rule, 10-15 deg) and
 // the thrust line's height over the CG. Master db2298a41 on superpetrel_V4_1: the step 16.2 deg aft (not tail-heavy),
@@ -135,6 +140,41 @@ if (CARD === 'builds/candidates/superpetrel_V4_2.json') {   // (the floors are t
     const cg = sh && sh.cBar ? (sh.cgX - sh.xLEmac) / sh.cBar * 100 : NaN;
     if (fl == null) continue;
     verdict(isFinite(sm) && sm >= fl, '(e) STABLE ' + lc.id.toUpperCase() + ': ' + f2(lc.mass, 1) + ' kg, CG ' + f2(cg, 1) + ' % MAC, static margin ' + f2(sm) + ' % (>= ' + f2(fl) + ')');
+  }
+}
+// ---- (g) the stock card steps finite from rest, on land (HOME) and on the water (SEA), power on after 0.5 s (WS-160:
+// "the stock Petrel makes the sim diverge straight out of the hangar ... Instant NaN" - not reproduced on the stock card,
+// node or page, 2 Dec; this row holds the stock card to it) ----
+for (const id of ['HOME', 'SEA']) {
+  const d = mkDef(), world = C.makeWorld(), a = world.aerodromes.find(x => x.id === id);
+  const sim = C.makeSim(d, world); sim.reset(0); C.placeAtAerodrome(sim, a);
+  let bad = null;
+  for (let s = 0; s < 300 && !bad; s++) {
+    if (s > 30) sim.ctl.thr = 0.6;
+    sim.step(1 / 60);
+    const p = sim.p; for (let i = 0; i < p.length; i++) if (!isFinite(p[i])) { bad = { s, node: (i / 3) | 0 }; break; }
+  }
+  verdict(!bad, '(g) FINITE ' + id + ': 300 steps from rest ' + (bad ? 'went non-finite at step ' + bad.s + ', node ' + bad.node + ' (' + d.nodes[bad.node].tag + ')' : 'all finite'));
+}
+// ---- (f) the propeller clears the structure (the garage's own check, on the card as the garage bakes it) ----
+{
+  const BJ = require('./_bake_joined.js');
+  let r = null; try { r = BJ.bakeJoined(JSON.parse(JSON.stringify(j.spec || j))); } catch (e) { verdict(false, '(f) PROP: the headless bake threw - ' + e.message); }
+  const W = r && r.W, CE = W && W.CAGE_ENG, AF = W && W.CAGE_GEAR && W.CAGE_GEAR.AF;
+  const u = CE && Array.isArray(CE.units) ? CE.units.find(x => x.prop) : null;
+  if (r && !u) verdict(false, '(f) PROP: the bake drew no propeller');
+  else if (u) {
+    if (CE.propFitCheck) CE.propFitCheck();
+    const [, hy, hz] = u.prop.hub, R = u.prop.R;
+    let gap = Infinity;   // the lowest tip over the body's top, across the blade's chord (the check's own z rows)
+    if (AF && AF.surf) for (const dz of [-0.06, 0, 0.06]) {
+      const z = hz + dz, lo = AF.surf(z, 0), hi = AF.surf(z, Math.PI); if (!lo || !hi) continue;
+      const yc = 0.5 * (lo[1] + hi[1]), top = AF.surf(z, Math.PI / 2 + Math.atan2(hy - R - yc, 0));
+      if (top && isFinite(top[1])) gap = Math.min(gap, hy - R - top[1]);
+    }
+    const ok = !!(u.propFit && u.propFit.ok);
+    verdict(ok && gap >= 0.02, '(f) PROP: the garage\'s propeller check ' + (ok ? 'clear' : JSON.stringify(u.propFit && u.propFit.why)) +
+            ', the lowest tip ' + f2(gap * 100, 1) + ' cm over the body under the disc (>= 2 cm)');
   }
 }
 console.log('GATE PETRELTRIM: ' + (fails ? 'FAIL' : 'PASS'));
