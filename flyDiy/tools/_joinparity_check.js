@@ -199,6 +199,8 @@ const DOORS = {
     '_dmg_crash_ui_check',
     // (master train 42's: the hidden-pose check boots the page with the file as its autosave - the page's own chain)
     '_posehidden_check',
+    // WS-124: GATE LINKFLEX boots the page under node (_page_node.js) with the T-RUEX as its autosave (flydiy.wip)
+    '_linkflex_check',
     // (G2799, the census of 20 Oct: the tour flown in the real page from the WIP slot, the storage screen's shelf, the
     // garage's clock bake under _page_node with the file as its autosave - the page's own chain each time)
     'tour_real', 'storage_shot', '_clockbake_check',
@@ -225,7 +227,8 @@ const DOORS = {
     'frames_shot'],
   // through a loader that is itself on the chain: pilot_trace.js specOf (a .json key; pilot_matrix.js flies its cells
   // through it), _treecrash_lib.js defOf
-  viaPilotTrace: ['_pilotact_check', '_plan_check', '_rwytrees_check', '_taxiclear_check', 'pilot_matrix',
+  // WS-109 (ws109-final, L40U tie): tools/final_probe.js spawns pilot_trace.js on each cell's build file - its door is pilot_trace's
+  viaPilotTrace: ['final_probe', '_pilotact_check', '_plan_check', '_rwytrees_check', '_taxiclear_check', 'pilot_matrix',
     // G2034 (DMG-RECAL): the bundle's - GATE DMGTYRE and its evidence spawn pilot_trace.js on the Cub's file, MILL-TAXI's
     // build list is flown through PT.specOf by _taxiclear_check / taxi_census
     '_dmgtyre_check', 'dmgtyre_evidence', '_taxiclear_lib',

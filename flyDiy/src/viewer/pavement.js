@@ -157,8 +157,11 @@ const PAVEMENT = (() => {
   // (rec.pavement: the editor's PAVEMENT section lists them); the world look's RUNWAY section lays a live overlay over
   // every pavement (look()) and exports it. The defaults draw what G1391 draws: brightness 1, no tint, wear 1, the paved
   // side at the edge zone's sideA, the soft and grass sides their ragged edge alone (alpha 0) over edgeSoft (G1395).
-  const LOOK_GROUPS = { pv: ['concrete', 'asphalt'], sf: ['gravel', 'dirt', 'sand', 'snow', 'mud'], gr: ['grass'] };   // (SNOW-MUD: snow and mud are soft)
-  const LOOK_NAMES = { pv: 'paved (concrete, asphalt)', sf: 'soft (gravel, dirt, sand, snow, mud)', gr: 'grass' };
+  // (SNOW-MUD: mud is soft. WS-141, the user 30 Nov on Ardent Altiport: "the snow material for the runway is rubbish, it absolutely
+  // does not blend" - snow sat in the soft group, so the island's dirt look (sfBright 0.34, a yellow-green sfTint) turned its 0.70
+  // white into a linear 0.25 olive: snow is its own surface type now, its look neutral by default)
+  const LOOK_GROUPS = { pv: ['concrete', 'asphalt'], sf: ['gravel', 'dirt', 'sand', 'mud'], gr: ['grass'], sn: ['snow'] };
+  const LOOK_NAMES = { pv: 'paved (concrete, asphalt)', sf: 'soft (gravel, dirt, sand, mud)', gr: 'grass', sn: 'snow' };
   // G1395: a soft / grass side's spread at -1 is the edge zone's edgeSoft (2.6 m: the old torn edge, reaching ~3 x it out);
   // the paved one's the edge zone's sideW
   // (G3018, the user 12 Oct: 'the saturation control is missing from the pavement edition') a tenth knob, SAT: the surface's
@@ -197,9 +200,22 @@ const PAVEMENT = (() => {
   // uLookG.z (the marks' strength on this strip) is GROUND-FX's hook for the aeroplane's own marks (after 4b, before 10b)
   LOOK_KEYS.push('sfMudMarks', 'sfMudBump');
   Object.assign(RECIPE, { sfMudMarks: 1, sfMudBump: 1 });
+  // A SNOW STRIP IS THE GROUND'S OWN SNOW, GROOMED (WS-141; the user 30 Nov: "it absolutely does not blend"). With `snMatch` (1, the
+  // default) a snow strip shows the island's ground under it - the ground's own snow (render_world's snow layer and the splat's
+  // snow set: the same material, not a copy of it), the ground not sunk under it - and the mesh draws only what the traffic and
+  // the wind made of it: a groomed WASH over the running surface (the class's packed snow, a shade greyer and smoother than the
+  // ground's, at `snPackA` alpha), faded over a ragged `snEdge` metres (no rectangle), the wheel and ski passes pressed into it,
+  // and wind DRIFTS (`snDrift`, reaching `snDriftW` m in from the sides, more on the windward side) where the ground's fresh snow
+  // lies back over the groomed surface. Painted marks are faint on it. THE COVER IS THE GROUND'S: the snow layer's own law (the
+  // world look's snowline +- 60 m, shed off slopes over 25-40 deg: setSnowline), per pixel - under the snowline (or with the snow
+  // layer off) the strip is the bare ground with its tracks pressed in earth. Only the drawing: the strip's felt surface is its
+  // record's. 0 = the strip's own recoloured surface, as before
+  LOOK_KEYS.push('snMatch', 'snPackA', 'snEdge', 'snDrift', 'snDriftW');
+  Object.assign(RECIPE, { snMatch: 1, snPackA: 0.45, snEdge: 3, snDrift: 1, snDriftW: 2.5 });
   // what WEAR scales, per surface type: the paved class's ageing, the soft ground's traffic
-  const LOOK_WEAR = { pv: ['crackK', 'damageK', 'patchK', 'mossK', 'stainK', 'rubberK'], sf: ['wheelBand', 'coarseK', 'rutDepth', 'treadK'], gr: ['wheelBand', 'coarseK', 'rutDepth', 'treadK'] };
-  const groupOf = cls => (cls === 'concrete' || cls === 'asphalt') ? 'pv' : (cls === 'grass' ? 'gr' : 'sf');
+  const LOOK_WEAR = { pv: ['crackK', 'damageK', 'patchK', 'mossK', 'stainK', 'rubberK'], sf: ['wheelBand', 'coarseK', 'rutDepth', 'treadK'], gr: ['wheelBand', 'coarseK', 'rutDepth', 'treadK'],
+    sn: ['wheelBand', 'coarseK', 'rutDepth', 'treadK'] };
+  const groupOf = cls => (cls === 'concrete' || cls === 'asphalt') ? 'pv' : (cls === 'grass' ? 'gr' : (cls === 'snow' ? 'sn' : 'sf'));
   let R = JSON.parse(JSON.stringify(RECIPE));
   // THE KNOBS (the port, 2026-09-22): one table for the bench's aside and the editor's PAVEMENT
   // section - [key, label, min, max, step]; a row of one string is a section heading
@@ -241,6 +257,8 @@ const PAVEMENT = (() => {
         ['sfGrassK', 'bumpy strip: grass on the middle ridge', 0, 1, 0.02], ['sfPudMirror', 'puddles: full mirror at depth (m)', 0.002, 0.1, 0.001],
         ['sfMudMarks', 'mud: tyre marks (denser, deeper, wet; 0 = as dry)', 0, 2, 0.05], ['sfMudBump', 'mud: the relief drawn sharper (0 = as dry)', 0, 2, 0.05]] : []),
       ...(g === 'gr' ? [['grTrackW', 'grass strip trail: tundra past the lanes (m)', 0, 10, 0.1], ['grTrackFade', 'grass strip trail: fade into the ground over (m)', 0.1, 10, 0.1]] : []),
+      ...(g === 'sn' ? [['snMatch', "a snow strip is the ground's own snow, groomed (1) / its own surface (0)", 0, 1, 0.05], ['snPackA', 'the groomed wash over the running surface (alpha)', 0, 1, 0.01],
+        ['snEdge', 'the wash fades into the ground over (m, ragged)', 0.5, 12, 0.1], ['snDrift', 'wind drifts at the sides (0 = none)', 0, 2, 0.05], ['snDriftW', 'the drifts reach in (m)', 0, 8, 0.1]] : []),
       [g + 'Bright', 'surface brightness', 0.3, 2, 0.02], [g + 'Hue', 'surface tint hue (0 red, .17 yellow, .33 green, .67 blue)', 0, 1, 0.01], [g + 'Tint', 'surface tint amount', 0, 1, 0.02],
       [g + 'Sat', 'surface saturation (1 = the sets as graded, 0 = grey)', 0, 2, 0.02],
       [g + 'Wear', "wear (x the class's cracks, patches, ruts...)", 0, 2, 0.05],
@@ -343,6 +361,9 @@ const PAVEMENT = (() => {
     // G2570: a MATCHED grass strip shows the ground under it, so the ground is not sunk under it (as a grass road: its pre-sink alone).
     // The patch is built with the world: a live grMatch change re-sinks at the next build (a reload), the look itself is live
     if (cls === 'grass' && lookOf('grass', r).match > 0) return Infinity;
+    // WS-141: a MATCHED snow STRIP (or platform, a material polygon) is the ground's own snow, groomed - the ground is drawn under it, not
+    // sunk (a snow road keeps its own surface)
+    if (cls === 'snow' && (kind === 'strip' || kind === 'poly') && lookOf('snow', r).match > 0) return Infinity;
     return Math.max(r.edgeChip || 0, cls === 'concrete' || cls === 'asphalt' ? 0 : 0.1) + 0.2;
   }
   // (G1542: `dPre`, when given, is the depth the pre-sink reads - a road's dead end holds its deep sink a cell back, not its 7 cm)
@@ -816,7 +837,7 @@ varying vec4 vPav; varying vec4 vPavK; varying vec3 vPavW; varying vec3 vPavT; v
 precision highp sampler2DArray;
 uniform highp sampler2DArray uPavA, uPavN;
 uniform float uPavOn, uPavDbg, uPavWet;
-uniform vec4 uMicro, uMicro2, uMicro3, uLookS, uLookG;
+uniform vec4 uMicro, uMicro2, uMicro3, uLookS, uLookG, uSnow;
 uniform vec4 uLayer, uLayer2, uTile, uTile2, uHex, uMacro, uLane, uLane2, uCrack, uPatch, uMoss, uStain, uWet, uMark, uPaint0, uPaint1, uRubber, uRubber2, uRut, uRut2, uRoad, uEdge, uEdge2, uDist, uSpec, uClass, uSoft, uSoft2;
 uniform vec4 uGrade[8], uTint[8];
 uniform vec4 uMean;
@@ -1745,7 +1766,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     // anti-aliased by the depth's own footprint (no stair-step at any distance), and a damp ring of dark, smoother soil
     // round it. Soft strips only (gravel, dirt, sand); grass with the grass step.
     float pudA = 0.0;
-    if (!road && !paved && !grassy && uMicro2.w > 0.5 && uMicro.w > 0.0 && uPavWet > 0.25) {
+    if (!road && !paved && !grassy && (cls < 5.5 || cls > 6.5) && uMicro2.w > 0.5 && uMicro.w > 0.0 && uPavWet > 0.25) {   // (WS-141: no water lies in a snow strip's bowls)
       float fill = clamp((uPavWet - 0.25) / 0.6, 0.0, 1.0) * uMicro.w;
       vec2 pw = gMicH.yz;                                                 // (the relief's pvHoles: the same water, the same ring)
       float ringK = pw.y * wPav * fill;
@@ -1887,6 +1908,45 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       float sideA = smoothstep(-0.9 * shW, 0.2 * shW, dE + 1.6 * shW * (m4 - 0.5) + 0.8 * (m2 - 0.5));
       gPavA = mix(gPavA, max(soil, min(trackA, sideA)) * gPavA, uMacro.w);
     }
+    // WS-141 A SNOW STRIP IS THE GROUND'S OWN SNOW, GROOMED (pavement.js snMatch; the user 30 Nov on Ardent Altiport: "the snow
+    // material for the runway is rubbish, it absolutely does not blend" - an olive rectangle, paint laid on the snow). The ground
+    // under a matched snow strip is not sunk and draws its own snow (the snow layer, the splat's snow set): the mesh lets it through
+    // and draws only what the traffic and the wind made of it - the groomed WASH over the running surface (the class's packed snow,
+    // a shade greyer than the ground's, smoother) faded over a ragged snEdge, the passes pressed in, the DRIFTS where the ground's
+    // fresh snow lies back over the sides (more on the windward one, lobed along the strip, a soft lip catching the light toward the
+    // middle), the paint faint. THE COVER is the ground's snow layer's own law (render_world snowA: the snowline +- 60 m, shed off
+    // 25-40 deg slopes) - under it the strip is the bare ground with its passes pressed in earth
+    if (cls > 5.5 && cls < 6.5 && (!road || isPoly) && uMacro.w > 0.0) {   // (a strip, or a snow platform: a material polygon)
+      const vec3 LWs = vec3(0.2126, 0.7152, 0.0722);
+      float slS = acos(clamp(abs(Ng.y), 0.0, 1.0));
+      float cover = smoothstep(uSnow.w - 60.0, uSnow.w + 60.0, vPavW.y) * (1.0 - smoothstep(0.436, 0.698, slS));
+      // the wash's torn edge: a 13 m wander along, a 2.4 m and a 0.6 m breakup; dE is the box's, so the ends tear the same
+      float eN = pvNoise(uvS / 0.6 + 31.0) * 0.55 + pvNoise(uvS / 2.4 + 17.0) * 0.45;
+      float eL = pvNoise(vec2(u / 13.0, seed + 71.0));
+      float eS = dE + uSnow.y * (1.1 * (eL - 0.5) + 0.6 * (eN - 0.5));
+      float washA = smoothstep(-0.25 * uSnow.y, uSnow.y, eS) * uSnow.x;
+      // the passes (the soft path's lanes, ruts and tread: their colour already the packed tracks')
+      float trkA = clamp(wheel * 1.1 + rut * 0.6 + tread * 0.3, 0.0, 1.0) * smoothstep(-0.5, 1.0, eS);
+      // the drifts: lobes off the sides (an 11 m and a 3.7 m noise along), the windward side's reach x1, the lee's x0.45
+      float wSide = step(0.0, v * (pvHash(vec2(seed, 7.0)) > 0.5 ? 1.0 : -1.0));
+      float lobe = pvNoise(vec2(u / 11.0, seed + 61.0 + 5.0 * wSide)) * 0.65 + pvNoise(vec2(u / 3.7, seed + 67.0 + 3.0 * wSide)) * 0.35;
+      float reach = uSnow.z * mix(0.45, 1.0, wSide) * smoothstep(0.3, 0.75, lobe);
+      float dIn = (isPoly ? dE : halfW - abs(v)) + 0.6 * (eN - 0.5);   // (a strip's sides; a polygon's every edge)
+      float drift = reach > 0.05 ? 1.0 - smoothstep(0.5 * reach, reach + 0.05, dIn) : 0.0;
+      float lip = drift * (1.0 - drift) * 4.0 * smoothstep(0.0, 1.0, uSnow.z);
+      float aSnow = max(max(washA, trkA * 0.85) * (1.0 - 0.9 * drift), lip * 0.5);
+      col = mix(col, col * 1.12, lip);                                         // the lip: fresh snow, the light on it
+      // under the snowline: the bare ground, its passes pressed in earth (the luminance of a dark soil, the set's grain kept)
+      vec3 earth = col * sqrt(0.05 / max(dot(col, LWs), 0.02)) * vec3(1.1, 0.93, 0.72);
+      col = mix(earth, col, cover);
+      float a = mix(trkA * 0.8, aSnow, cover);
+      a = mix(a, min(a, 0.15), paint);                                         // the paint faint on snow
+      if (dE < 0.0 && uKeepN > 0) a *= pvKeep(vPavW.xz);
+      gPavA = a * (1.0 - smoothstep(0.7 * shW, shW, -dE));
+      // groomed snow: smoother than the set's grain, a soft sheen; the lip leaning toward the middle (Bv is +v)
+      gPavN = normalize(mix(Ng, gPavN, mix(1.0, 0.45, cover)) - Bv * sign(v) * lip * 0.35 * cover);
+      gPavR = mix(gPavR, clamp(gPavR, 0.55, 0.9), cover);
+    }
     diffuseColor.rgb = col; diffuseColor.a = gPavA;
     gPavDbg = uPavDbg < 1.5 ? gPavN * 0.5 + 0.5 : uPavDbg < 2.5 ? vec3(gPavR) : uPavDbg < 3.5 ? vec3(wetK, 0.0, 0.0) : uPavDbg < 4.5 ? mk
       : uPavDbg < 5.5 ? vec3(wp, wb, wg) : uPavDbg < 6.5 ? vec3(clamp(dE / 10.0, 0.0, 1.0), clamp(-dE / shW, 0.0, 1.0), gPavA) : uPavDbg < 7.5 ? vec3(fract(laneTone * 4.0), joint, spall)
@@ -1925,7 +1985,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   // become globals, pvLoad() fills them from the row at the top of the chain, the array reads become texel reads), so
   // `?pave=old` draws exactly the pre-G925 program and the two cannot drift apart silently (GATE PAVEMENT 12).
   const PV_VEC = ['uLayer', 'uLayer2', 'uTile', 'uTile2', 'uHex', 'uMacro', 'uLane', 'uLane2', 'uCrack', 'uPatch', 'uMoss', 'uStain', 'uWet', 'uMark',
-    'uPaint0', 'uPaint1', 'uRubber', 'uRubber2', 'uRut', 'uRut2', 'uRoad', 'uEdge', 'uEdge2', 'uDist', 'uSpec', 'uClass', 'uSoft', 'uSoft2', 'uMean', 'uSide', 'uRoadEnd', 'uMicro', 'uMicro2', 'uMicro3', 'uLookS', 'uLookG'];   // (uMicro: DIRT-STRIP's puddles, a row's last)
+    'uPaint0', 'uPaint1', 'uRubber', 'uRubber2', 'uRut', 'uRut2', 'uRoad', 'uEdge', 'uEdge2', 'uDist', 'uSpec', 'uClass', 'uSoft', 'uSoft2', 'uMean', 'uSide', 'uRoadEnd', 'uMicro', 'uMicro2', 'uMicro3', 'uLookS', 'uLookG', 'uSnow'];   // (uMicro: DIRT-STRIP's puddles, a row's last)
   if (NOISE_ON) PV_VEC.push('uMicroCache');
   if (FIELD_ON) PV_VEC.push('uMicroField');
   if (WAY_ON) PV_VEC.push('uMicroWay');
@@ -1963,7 +2023,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     c = rep(c, '\nuniform vec4 ' + PV_VEC.slice(0, 28).join(', ') + ';', '');
     c = rep(c, '\nuniform vec4 uGrade[8], uTint[8];', '');
     c = rep(c, '\nuniform vec4 uMean;', '');
-    c = rep(c, '\nuniform vec4 uMicro, uMicro2, uMicro3, uLookS, uLookG;', '');   // (DIRT-STRIP) a row's texel like the rest
+    c = rep(c, '\nuniform vec4 uMicro, uMicro2, uMicro3, uLookS, uLookG, uSnow;', '');   // (DIRT-STRIP) a row's texel like the rest
     c = rep(c, '\nuniform int uMarkN, uSegN;', '\nint uMarkN, uSegN;');
     c = rep(c, `\nuniform vec4 uMarkR[${NMARK}], uMarkK[${NMARK}], uSeg[${NSEG}], uSegK[${NSEG}];`,
       '\nuniform highp sampler2D uPavT;\nint gPavRow; float gSegHW;\n#define PVT(i) texelFetch(uPavT, ivec2(i, gPavRow), 0)\n' + PV_VEC.map((n, i) => '#define ' + n + ' PVT(' + i + ')').join('\n'));
@@ -2104,9 +2164,11 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     const mul = (b, h, k) => tintRGB(h, k).map(c => Math.max(0, c * b));
     const sw = q('SideW'), sa = q('SideA');
     const qa = k => (LIVE && LIVE[k] !== undefined ? +LIVE[k] : (r[k] !== undefined ? +r[k] : RECIPE[k]));   // (DIRT-STRIP look 3's keys)
-    const dirt = [Math.max(0, qa('sfMound')), Math.max(0, qa('sfCrownLift')), Math.max(0, qa('sfGrassK')), Math.max(0.002, qa('sfPudMirror'))], trail = [Math.max(0, qa('grTrackW')), Math.max(0.1, qa('grTrackFade'))];
+    // (WS-141: no painted grass on a snow strip's ridge)
+    const dirt = [Math.max(0, qa('sfMound')), Math.max(0, qa('sfCrownLift')), g === 'sn' ? 0 : Math.max(0, qa('sfGrassK')), Math.max(0.002, qa('sfPudMirror'))], trail = [Math.max(0, qa('grTrackW')), Math.max(0.1, qa('grTrackFade'))];
     return { g, surf: mul(q('Bright'), q('Hue'), q('Tint')), side: mul(q('SideBright'), q('SideHue'), q('SideTint')), wear: Math.max(0, q('Wear')), sat: isFinite(q('Sat')) ? Math.max(0, q('Sat')) : 1,
-      match: g === 'gr' ? Math.max(0, Math.min(1, q('Match'))) : 0, mowA: g === 'gr' ? Math.max(0, Math.min(1, q('MowA'))) : 0,   // G2570
+      match: (g === 'gr' || g === 'sn') ? Math.max(0, Math.min(1, q('Match'))) : 0, mowA: g === 'gr' ? Math.max(0, Math.min(1, q('MowA'))) : 0,   // G2570 (WS-141: snow's too)
+      snow: g === 'sn' ? [Math.max(0, Math.min(1, q('PackA'))), Math.max(0.5, q('Edge')), Math.max(0, q('Drift')), Math.max(0, q('DriftW'))] : [0, 0, 0, 0],   // WS-141
       dirt, trail, mudK: [Math.max(0, qa('sfMudMarks')), Math.max(0, qa('sfMudBump'))],   // (MUD, L40f)
       sideW: sw >= 0 ? sw : (g === 'pv' ? (r.sideW || 1.2) : (r.edgeSoft || 2.6)), sideA: sa >= 0 ? sa : (r.sideA === undefined ? 0.35 : r.sideA) };
   }
@@ -2160,7 +2222,17 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       a = 1 - ss01(f0, f1, -dE);
     }
     // (a grass road's alpha is its tracks', and so is a MATCHED grass strip's (G2570): the twin keeps the width law, the flag says so)
-    return { a, surf: wPav, worn: cls === 'grass' && (!!o.road || lk.match > 0) };
+    return { a, surf: wPav, worn: (cls === 'grass' && (!!o.road || lk.match > 0)) || (cls === 'snow' && !o.road && lk.match > 0) };   // (WS-141: a matched snow strip's too - snowWashTwin)
+  }
+  // WS-141: THE SNOW WASH'S CPU TWIN - a matched snow strip's groomed wash alpha at (u, v) across its middle (the shader's eS / washA, line
+  // for line; the drifts, the passes and the cover left out): what GATE PAVEMENT measures its edge's blend with. null on any other surface
+  function snowWashTwin(o) {
+    const r = o.recipe || R, lk = lookOf(o.cls, r);
+    if (o.cls !== 'snow' || o.road || !(lk.match > 0)) return null;
+    const u = o.u, v = o.v, halfW = o.halfW, seed = Math.round((o.seed || 0) * 37) / 37, us = u + seed * 37, vs = v + seed * 91, dE = halfW - Math.abs(v);
+    const eN = tNoise(us / 0.6 + 31, vs / 0.6 + 31) * 0.55 + tNoise(us / 2.4 + 17, vs / 2.4 + 17) * 0.45, eL = tNoise(u / 13, seed + 71);
+    const eS = dE + lk.snow[1] * (1.1 * (eL - 0.5) + 0.6 * (eN - 0.5));
+    return ss01(-0.25 * lk.snow[1], lk.snow[1], eS) * lk.snow[0];
   }
   // (MUD, L40f) the settings tier's share of the mud's DRAWN detail: GFX's ground row - 'plain' (potato, laptop: the phones) 0.35,
   // 'lean' (retro) 0.65, else 1. Read as a part is applied (a build, a look change); the felt relief never reads it
@@ -2181,7 +2253,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     // the base's mean colour, graded exactly as the shader grades the base (gain, tint, saturation)
     { const c = gradedMean(cls.base, r, lib, lk.sat, recolorGrade(cls, 'base', cls.base, lib)); U.uMean.value.set(c[0], c[1], c[2], 0.85); }
     U.uHex.value.set(r.hexDepth, r.hexOn, r.hexCells, cls.hexRot * Math.PI / 180 * r.hexRotK);
-    U.uMacro.value.set(r.macroLuma, r.macroHue, r.macroRough, d.road ? 0 : lk.match);   // .w (G2570): a grass STRIP shows the ground (its match)
+    U.uMacro.value.set(r.macroLuma, r.macroHue, r.macroRough, d.road && !(d.poly && d.cls === 'snow') ? 0 : lk.match);   // (WS-141: a snow platform matches too)   // .w (G2570): a grass STRIP shows the ground (its match)
     U.uLane.value.set(cls.lanes, r.laneW, r.jointW, r.jointDepth);
     U.uLane2.value.set(r.laneTone, r.slabL, r.jointChip, r.jointDirt);
     U.uCrack.value.set(r.crackK, r.crackW, r.crackCell, r.damageK);
@@ -2213,6 +2285,9 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       if (U.uMicro3) U.uMicro3.value.set(q && q.length > 8 ? q[8] : 0, q && q.length > 9 ? q[9] : 0, q && q.length > 10 ? q[10] : 0, q && q.length > 11 ? q[11] : 0); }
     if (U.uLookS) U.uLookS.value.set(lk.dirt[0], lk.dirt[1], lk.dirt[2], lk.dirt[3]);   // DIRT-STRIP look 3's keys (the world editor's)
     if (U.uLookG) U.uLookG.value.set(lk.trail[0], lk.trail[1], 0, 0);
+    // WS-141: the groomed snow strip's wash alpha, its edge (m), its drifts' reach (m: snDrift x snDriftW) and the world's snowline (m) -
+    // 0 on every other surface (its row as before)
+    if (U.uSnow) U.uSnow.value.set(lk.snow[0], lk.snow[1], lk.snow[2] * lk.snow[3], lk.g === 'sn' ? SNOWLINE.value : 0);
     // SNOW-MUD LADDER (15 Nov; 07f GROUND_WX): a WEATHER strip's rung, set by setGroundWx - its colour darker with its water
     // and (dirt) toward the mud's own, a little film, and its worn relief's knobs (the hole depth, the ways' ruts, the lumps)
     // scaled as the world scales the ground the wheels stand on. Absent on every other pavement (as it was)
@@ -2333,6 +2408,17 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   // .wet each frame (the same value its spray passes to STRIP_MICRO.puddleAt: the water drawn is the water splashed in); 0 = dry
   const WET = { value: 0 };
   function setSoilWet(w) { WET.value = Number.isFinite(+w) ? Math.max(0, Math.min(1, +w)) : 0; }
+  // WS-141: THE SNOW COVER IS THE GROUND'S - the world look's snowline (render_world GROUND.snow, the snow layer's uGSnow), shared by
+  // every pavement like the soil's water: a matched snow strip draws snow where the ground does (its law, per pixel). 1e6 = no snow
+  // anywhere (the snow layer off); the default is the ground's own default, 890 m
+  // (in each snow pavement's row, uSnow.w: a new snowline re-applies the snow rows - the world look's slider, not a frame's work)
+  const SNOWLINE = { value: 890 };
+  function setSnowline(THREE, h) {
+    const v = Number.isFinite(+h) ? +h : 1e6; if (v === SNOWLINE.value) return 0;
+    SNOWLINE.value = v; let n = 0;
+    for (const m of MATS) if (m.userData && m.userData.pav && m.userData.pav.cls === 'snow' && m.uniforms) { applyOne(THREE, m); n++; }
+    return n;
+  }
   // ---- THE EYES TEST (B11-EYES, G1045): the user's four material swaps, one at a time, the user LOOKING ----------
   // ?pavetest=t1|t2|t2b|t3|t3u|t4 at load, or PAVTEST('t3') live (PAVTEST('t0') = as shipped). ONLY the material of
   // every pavement mesh changes (strips, taxiways, roads, aprons): geometry, position and renderOrder are untouched,
@@ -2504,7 +2590,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     for (let i = 0; i < NMARK; i++) { const r = marks.rects[i]; mR.push(new THREE.Vector4(r ? r[0] : 0, r ? r[1] : 0, r ? r[2] : 0, r ? r[3] : 0)); mK.push(new THREE.Vector4(r ? r[4] : 0, r ? r[5] : 0, r ? r[6] : 0, r ? r[7] : 0)); }
     const sg = [], sk = [];
     for (let i = 0; i < NSEG; i++) { const s = marks.segs[i]; sg.push(new THREE.Vector4(s ? s[0] : 0, s ? s[1] : 0, s ? s[2] : 0, s ? s[3] : 0)); sk.push(new THREE.Vector4(s ? s[4] : 0, s ? s[5] : 0, 0, 0)); }
-    m.uniforms = { uPavA: { value: lib.texA }, uPavN: { value: lib.texN }, uPavOn: { value: (lib.ready || lib.readyOld) ? 1 : 0 }, uPavDbg: DBG, uPavWet: WET, uMicro: v4(), uMicro2: v4(), uMicro3: v4(), uLookS: v4(), uLookG: v4(),
+    m.uniforms = { uPavA: { value: lib.texA }, uPavN: { value: lib.texN }, uPavOn: { value: (lib.ready || lib.readyOld) ? 1 : 0 }, uPavDbg: DBG, uPavWet: WET, uMicro: v4(), uMicro2: v4(), uMicro3: v4(), uLookS: v4(), uLookG: v4(), uSnow: v4(),
       uLayer: v4(), uLayer2: v4(), uTile: v4(), uTile2: v4(), uClass: v4(), uHex: v4(), uMacro: v4(), uLane: v4(), uLane2: v4(), uCrack: v4(), uPatch: v4(),
       uMoss: v4(), uStain: v4(), uWet: v4(), uMark: v4(), uPaint0: { value: new THREE.Vector4(0.62, 0.60, 0.55, 1) }, uPaint1: { value: new THREE.Vector4(0.70, 0.54, 0.14, 1) },
       uRubber: v4(), uRubber2: v4(), uRut: v4(), uRut2: v4(), uRoad: v4(), uEdge: v4(), uEdge2: v4(), uDist: v4(), uSpec: v4(), uSoft: v4(), uSoft2: v4(),
@@ -2786,7 +2872,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     stripGeometry, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS,
     // G925-G928: the table, the one material, the merge, the A/B
     // G1390-G1393: the runway look (per surface type), its live overlay, the alpha's CPU twin
-    LOOK_GROUPS, LOOK_KEYS, LOOK_WEAR, groupOf, lookOf, look, tintRGB, alphaTwin, twinNoise: { hash: tHash, noise: tNoise, fbm: tFbm },
+    LOOK_GROUPS, LOOK_KEYS, LOOK_WEAR, groupOf, lookOf, look, tintRGB, alphaTwin, snowWashTwin, twinNoise: { hash: tHash, noise: tNoise, fbm: tFbm },
     microNoiseReference: on => { noiseReference = !!on; if (TAB.mat) TAB.mat.needsUpdate = true; return noiseReference; },
     microNoiseStats: () => ({ reference: noiseReference, enabled: noiseActive(), requested: !!NOISE_ON, ...(noiseCache ? noiseCache.stats : {}) }),
     microFieldStats: () => ({ enabled: FIELD_ON && !fieldReference, reference: fieldReference, ...(fieldCache ? fieldCache.stats : {}) }),
@@ -2795,7 +2881,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     microWayReference: on => { wayReference = !!on; GLSLT = null; if (TAB.mat) TAB.mat.needsUpdate = true; },
     microStaticStats: () => ({ enabled: STATIC_ON && !staticReference, reference: staticReference, ...(staticCache ? staticCache.stats : {}) }),
     microStaticReference: on => { staticReference = !!on; GLSLT = null; if (TAB.mat) TAB.mat.needsUpdate = true; },
-    setSoilWet, WET, PV, PV_VEC, MODE, TAB, BATCH, tableGLSL, hookT, tableMat, isTable, pack, merge, mergeSteps, onRebuild, ab, census, get table() { return MODE.table; } };
+    setSoilWet, WET, setSnowline, SNOWLINE, PV, PV_VEC, MODE, TAB, BATCH, tableGLSL, hookT, tableMat, isTable, pack, merge, mergeSteps, onRebuild, ab, census, get table() { return MODE.table; } };
   return api;
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = PAVEMENT;

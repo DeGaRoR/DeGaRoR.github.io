@@ -66,10 +66,9 @@
     if (G().liveries) G().liveries(u.livs || null);
     draw();
   }
-  const swatch = e => {
-    const p = e.paint || {}, b = e.finish && e.finish.sections && e.finish.sections.body && e.finish.sections.body.tint;
-    return `<i style="background:${hex(b != null ? b : p.base)}"></i><i style="background:${hex(p.trim)}"></i><i style="background:${hex(p.base)}"></i>`;
-  };
+  // the card's three colours: the global tone and the liveries' first two tones (core liverySwatch, WS-034; GATE LIVERYSET)
+  const kitCols = () => { const K = window.AEROSKIN && window.AEROSKIN.AERO_KIT; return Array.isArray(K) ? K.map(k => (k && k.cn && k.cn.length) || 1) : null; };
+  const swatch = e => liverySwatch(e, kitCols()).map(c => `<i style="background:${hex(c)}"></i>`).join('');
   function draw() {
     if (!el) return;
     const st = core ? state() : null;

@@ -130,6 +130,7 @@ const SIM_LINK = (() => {
     let host = null, dead = null;          // the worker's handle; why there is none
     let worldSent = false;                 // the worker's world is made (kept across flights)
     let flight = null;                     // { ap, sim, def, epoch, view, ready, live, ... }
+    let initTok = 0;                       // WS-161: each init's token, echoed in its ready (onReady takes only its flight's)
     let lastSim = null;                    // G820: the page's sim the worker's last flight flew (null: it flew inline since)
     let running = false, rateSent = 1;
     let wvPend = [];                       // lockstep: [k, version after] of the stamped world commands, in send order
@@ -367,11 +368,23 @@ const SIM_LINK = (() => {
       flight.t0 = Date.now();
       flight.wv0 = st.wvSent;
       wvPend = wvPend.filter(e => e[0] < 0);   // what came before this flight applies before its step 0
+      flight.tok = m.tok = ++initTok;   // WS-161: this init's ready is the only one this flight takes (onReady)
       post(m);
       st.phase = 'init';
     }
     function onReady(m) {
       if (!flight || flight.inline) return;
+      // WS-161 (the user 2 Dec: the float Cub from Greywater Dock, "the camera stayed in place from the start, just like it
+      // does on the phone when starting taxiing"): A SUPERSEDED INIT'S READY IS NOT THIS FLIGHT'S. Every init makes the
+      // worker a new host whose epoch restarts (every flight's snapshots say epoch 1), so when begin() ran again before an
+      // earlier init's ready came back (the float start: 3 flights begun on one roll-out), that older ready reached the
+      // NEWEST flight: it made the view, its step-0 snapshot passed placeCheck and attach() bound the page's sim to it -
+      // then the flight's own ready replaced flight.view. mirror() fed the drawn pose from the new view while the overrides
+      // attach() left (t, cgPos, cgVel, wheelsOnGround, stats, ...) read the old one, frozen at step 0: sim.t 0 and the
+      // start's CG for the whole flight (the 10:06 headed run, evidence-2026-12-02/ws161-cub) - the camera, the streaming
+      // centre, the instruments and every page reader of the sim held the start while the drawn Cub flew away. The token
+      // ties a ready to its init; the old one's snapshots then find no view and are released, as a gone flight's are
+      if (m.tok !== flight.tok) { st.staleReady = (st.staleReady || 0) + 1; return; }
       st.initMs = m.initMs; if (m.boot) { st.bootFetchMs = m.boot.fetchMs != null ? m.boot.fetchMs : null; st.bootBytes = m.boot.bytes; st.cookedCells = m.boot.cooked || 0; }
       flight.ready = m; flight.epoch = m.epoch;
       // G1166b: ?starvex=0 - a starved frame draws the newest snapshot (the old jump), for an A/B

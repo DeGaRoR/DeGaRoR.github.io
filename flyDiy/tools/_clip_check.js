@@ -322,8 +322,26 @@ function runBuild(B) {
       }
     }
   }
+  // WS-124 (30 Nov, the user: "a small piece in the wing does not move with the wing"): NOTHING ON THE WING STAYS AT
+  // ITS JIG PLACE UNDER FLEX. A part drawn out on the wing (most of its vertices in the flex box, outboard of the root)
+  // that the flex pose leaves where it was is a rod hanging under a bent wing: the aileron runs were that, every flight,
+  // because the page flexed no link. The pose reads the page's rule (linkRidesWingFlex), so a wing surface the rule
+  // does not name shows here. Wheels, legs, struts (their own ends), the engine, the prop and the cockpit ride nodes
+  const detached = [];
+  const FXd = PS.flex;
+  const flexPose = PS.list.find(p => p.name === 'flex');
+  if (FXd && flexPose) for (const o of objects) {
+    if (!(o.kind === 'link' || o.kind === 'static' || o.kind === 'surf')) continue;
+    let nIn = 0;
+    for (let i = 0; i < o.nv; i++) {
+      const p = [o.base[3 * i], o.base[3 * i + 1], o.base[3 * i + 2]];
+      if (Math.abs(p[0]) >= FXd.zR + 0.2 && FXd.inBox(p)) nIn++;
+    }
+    if (nIn < 0.5 * o.nv || nIn < 4) continue;                  // a body part that only dips into the box
+    if (!flexPose.apply(o)) detached.push((o.name || o.chain.find(c => c) || '?') + ' [' + o.kind + '] ' + nIn + '/' + o.nv + ' v on the wing');
+  }
   const ms = Date.now() - t0;
-  return { S, findings, worst, ms, msBuild: tB - t0, msTrees: tT - tB, nQ, poses: PS,
+  return { S, findings, worst, ms, msBuild: tB - t0, msTrees: tT - tB, nQ, poses: PS, detached,
            nFit: fittings.length, nSkin: skins.length, orient, fuseTris: fuse.nt };
 }
 function boundsOf(pos) {
@@ -395,10 +413,11 @@ function main() {
   let base = {};
   try { base = JSON.parse(fs.readFileSync(BASE_FILE, 'utf8')); } catch (e) {}
   let total = 0, allF = [];
-  const summary = [];
+  const summary = [], detachedAll = [];
   for (const B of BUILDS) {
     const r = runBuild(B);
     total += r.ms;
+    for (const d of r.detached || []) detachedAll.push(B.name + ': ' + d);
     console.log(`  ${B.name}: ${r.nFit} fitting objects, ${r.nSkin} skins (fuselage ${r.fuseTris} t, orient ${r.orient.flipped} flipped/${r.orient.outFlips} turned), ` +
       `${r.poses.list.length} poses [${r.poses.list.map(p => p.name).join(' ')}], ${r.nQ} queries — ${r.ms} ms (build ${r.msBuild}, trees ${r.msTrees})`);
     if (REPORT) {
@@ -425,6 +444,10 @@ function main() {
   for (const s of summary) console.log(`  ${s.build}: ${s.reds} NEW red, ${s.known} known, ${s.gaps} declared, worst ${mm(s.worst)}`);
   const reds = allF.filter(f => !f.declared && !f.known);
   check(reds.length === 0, 'no NEW fitting inside a skin or another layer at rest, at full travel or under flex (' + reds.length + ' new, ' + allF.filter(f => f.known).length + ' known in the baseline)');
+  // WS-124: every part drawn on the wing rides the wing's flex (the page's membership, PH's flex pose)
+  for (const d of detachedAll) console.log('  DETACHED under flex: ' + d);
+  check(detachedAll.length === 0, 'WS-124: no part drawn on the wing stays at its jig place under the flex pose (' +
+    detachedAll.length + ' left behind)');
   const seen = new Set(allF.map(keyOf));
   const cleared = Object.keys(base).filter(k => !seen.has(k));
   if (cleared.length) console.log('  CLEARED since the baseline (' + cleared.length + '): ' + cleared.slice(0, 8).join('; ') + (cleared.length > 8 ? ' ...' : '') + ' — run --rebase to drop them');

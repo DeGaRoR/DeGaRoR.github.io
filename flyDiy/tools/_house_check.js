@@ -49,6 +49,7 @@ const TABLE = process.argv.includes('--table');
 function makeTHREE() {
   function Col(c) { this.hex = c; }
   Col.prototype.setHex = function (h) { this.hex = h; };
+  Col.prototype.setScalar = function (s) { const v = Math.max(0, Math.min(255, Math.round(s * 255))); this.hex = (v << 16) | (v << 8) | v; return this; };   // (L40U: WS-131 fix-2 lifts the ramp's concrete with setScalar - GATE LODS threw on it)
   Col.prototype.multiplyScalar = function (k) {
     const c = this.hex, f = v => Math.round(v * k);
     this.hex = (f((c >> 16) & 255) << 16) | (f((c >> 8) & 255) << 8) | f(c & 255);

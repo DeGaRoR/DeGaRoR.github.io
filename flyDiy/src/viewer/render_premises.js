@@ -3972,7 +3972,9 @@ function make(THREE, scene, world, rec0, opts) {
     };
     function addMesh(geometry, mt, matrixWorld) {
       {
-        const ghost = mt && mt.transparent && (mt.opacity < 0.5 || mt.depthWrite === false);   // smoke, skirts, glows
+        // smoke, skirts, glows; and (WS-131) a bag that IS the world's ground (userData.hitGround: a slipway's deck, cut into
+        // world.terrainH) - the wheels roll on the terrain, a 1 m column grid of a slope would be a staircase over it
+        const ghost = mt && ((mt.transparent && (mt.opacity < 0.5 || mt.depthWrite === false)) || (mt.userData && mt.userData.hitGround === true));
         if (!ghost) {
           M.multiplyMatrices(inv, matrixWorld);
           const P = geometry.attributes.position, base = pos.length / 3;
@@ -4075,6 +4077,24 @@ function make(THREE, scene, world, rec0, opts) {
     obj.quaternion.copy(q.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), ry || 0)));
   }
   // the village bench's placeBuilt, less the point lights and the lot patch
+  // WS-140 (the user: "the meteo station is too dark ... we may need to put some snow on top of this too"): THE SNOW ON
+  // A BUILDING is the ground's - world.snowAt (a snow surface the record laid, or the island's snow class), read round
+  // the item's foot: a quick look first (the centre and 8 points at 20 m: no snow there, 0, and nothing measured), then
+  // two rings at its bags' bounding radius + 4 m and x 1.6 (the ground round it, not the pad it stands on): the snowy
+  // fraction. ?bsnow=0 (or window.RENDER_PREMISES_SNOW = false before the build) turns it off.
+  const BSNOW_OFF = typeof location !== 'undefined' && /[?&]bsnow=0\b/.test(location.search || '');
+  function snowRound(grp, x, z) {
+    if (BSNOW_OFF || (typeof window !== 'undefined' && window.RENDER_PREMISES_SNOW === false) || !world || typeof world.snowAt !== 'function') return 0;
+    let q = world.snowAt(x, z);
+    for (let i = 0; i < 8; i++) q += world.snowAt(x + 20 * Math.cos(i * Math.PI / 4), z + 20 * Math.sin(i * Math.PI / 4));
+    if (!q) return 0;
+    let r = 4;
+    for (const m of grp.children) { const g = m.isMesh && m.geometry; if (!g) continue; if (!g.boundingSphere) g.computeBoundingSphere(); if (g.boundingSphere) r = Math.max(r, g.boundingSphere.center.length() + g.boundingSphere.radius); }
+    let n = 0, s = 0;
+    for (const rr of [r + 4, (r + 4) * 1.6]) for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; n++; s += world.snowAt(x + rr * Math.cos(a), z + rr * Math.sin(a)); }
+    const f = s / n;
+    return f < 0.2 ? 0 : Math.min(1, (f - 0.2) / 0.5);
+  }
   function placeBuilt(parent, house, built, F, HG) {
     const grp = new THREE.Group();
     const w = O.frame.toWorld(house.x, house.z);
@@ -4097,6 +4117,8 @@ function make(THREE, scene, world, rec0, opts) {
     parent.add(grp);
     // G581: the dirt line is drawn in the house's frame (uDirtTop) against a world height - lift it by where it stands
     if (F && F.SHADE_U && F.SHADE_U.uDirtY0) { grp.updateWorldMatrix(true, false); F.SHADE_U.uDirtY0.value = grp.matrixWorld.elements[13]; }
+    // WS-140: SNOW ON TOP - how much of the ground round its foot is snow (the house hook's uSnowK)
+    if (F && F.SHADE_U && F.SHADE_U.uSnowK) F.SHADE_U.uSnowK.value = snowRound(grp, w[0], w[1]);
     // G449: the lamps this thing published, for the pool (world positions resolved when first assigned);
     // its finish's lit panes for the day's hand (the base is the generator's lightK, set at build)
     if (st.lit && st.lit.lights) for (const L of st.lit.lights) if (isFinite(L.x) && isFinite(L.y) && isFinite(L.z)) { LAMPS.pub.push({ grp, p: [L.x, L.y, L.z], col: L.col || [1, 0.85, 0.6], k: L.k == null ? 1 : L.k, range: L.range || 10, kind: L.kind }); if (L.prop) LAMPS.glowKeys.add(L.prop); }

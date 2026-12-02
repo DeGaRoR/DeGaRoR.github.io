@@ -1422,6 +1422,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     return base + (zCrank - zRoot) * dih + (z - zCrank) * dihOut;
   };
   const wf = { L: null, R: null };
+  const sftFoot = { L: null, R: null };                  // WS-122: each side's A-post strut foot, for the carry-through
   let iStrutK = 0;
   const mkWing = (s) => {
     // The wing owns its spar roots. They USED to be two fuselage frame nodes,
@@ -1480,9 +1481,30 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
         B(nf, lb, 'fus', false, 'inner', false, { noMass: true });
         if (up != null) B(nf, up, 'fus', false, 'inner', false, { noMass: true });
         strutRoot = nf;
+        sftFoot[sd] = { nf, i1 };
       }
     }
     if (STRUT_AXLE && k === 0 && !cabane && !hangK) strutRoot = axlePre()[s > 0 ? 1 : 0];   // STRUT-AXLE: the foot on the axle
+    // WS-122 (30 Nov, the user on the T-RUEX: "the bending of its wing ... far too much ... the wingtips move like 30 cm"):
+    // A STRUT FOOT IS BRACED ACROSS THE FLOOR. The three ties above all lie in the side wall (two ALONG the longeron, one
+    // up the frame), so the strut's outboard pull - ~0.8 of its tension - had no member to go into: the rank stays full
+    // (the strut fan closes it) but the load went round the fan in self-cancelling pairs, a soft, non-linear path.
+    // Measured on the T-RUEX (static 1 g, WS-122 notes): the tip 32 cm under the jig parked, 93 cm up from there at
+    // 1 g, (2g-park)/(1g-park) 1.20. A real 172's strut fittings are tied by the carry-through under the floor: once
+    // both feet stand, a cross tube joins them and each foot takes a floor diagonal to the OTHER side's longeron at its
+    // aft ring (the cross alone still lets the pair slide sideways together: 13.7 cm, 1.19). With both: 4.8 cm, 1.90 -
+    // the C172-alike's ring-node foot reads 4.0 / 1.82. Stand-ins like the ties above (no mass). Only a foot that IS the
+    // strut's root (the axle rule above takes it away) and only where both sides have one: a card without
+    // bracing.strutFoot builds the bytes it did. GATE WINGFLEX lints every strut foot braced in three directions
+    if (sftFoot[sd] && strutRoot !== sftFoot[sd].nf) sftFoot[sd] = null;
+    const sdO = s > 0 ? 'L' : 'R';
+    if (sftFoot[sd] && sftFoot[sdO]) {
+      const fA = sftFoot[sd], fB = sftFoot[sdO];
+      B(fA.nf, fB.nf, 'fus', false, 'inner', false, { noMass: true });
+      const dA = F[fB.i1][opposeTag + sdO], dB = F[fA.i1][opposeTag + sd];
+      if (dA != null) B(fA.nf, dA, 'fus', false, 'inner', false, { noMass: true });
+      if (dB != null) B(fB.nf, dB, 'fus', false, 'inner', false, { noMass: true });
+    }
     const side = attachTag + sd, other = attachTag + (s > 0 ? 'L' : 'R');
     // rule 3, box depth through the root: front and rear spars land on
     // DIFFERENT frames wherever the geometry allows, so the biggest moment in
@@ -2964,6 +2986,9 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
   B(HF.L[0], HF.R[0], 'tail'); B(HR.L[0], HR.R[0], 'tail');   // the carry-through
   B(HB.L[0], HB.R[0], 'tail');
   cover(1.9 * 2 * zRootH * 0.5 * (chordH(0) + chordH(zRootH)), [HF.L[0], HF.R[0], HR.L[0], HR.R[0]]);
+  // STABILATOR (1 Dec): the all-moving tail's pivot tube, its bearings and its mass balance (forward of the pivot, in
+  // the cone) - GEN_STABILATOR's ESTIMATE on the stab's root front nodes, the tail section's bill
+  if (genStabilatorOf(S)) { const hw = GEN_STABILATOR.hwKg + GEN_STABILATOR.hwKgM2 * (+t.Sh || 0); pt(HF.L[0], 0.5 * hw); pt(HF.R[0], 0.5 * hw); }
   // THE FIN'S OWN MATERIAL (G116): the stab was billed above under the
   // tail section's default; the fin bills its own from here — sec('gear')
   // below resets the marker, so nothing after can inherit it by accident
@@ -4695,7 +4720,11 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     // AP and the page read off noseFrame -> tailMid, and the AP chased it (the sensed yaw rate 16 deg/s against the
     // cabin's 4). `attAft`, the box's last ring (at boxRear), turns the body frame instead (30_solver genAttFrame: the
     // frame's rest direction kept, so every reading at rest is tailMid's). The key only on a rod boom
-    ...(S.fuse && S.fuse.boom === 'rod' ? (() => { const iB = ST.findIndex(q => Math.abs(q.x - boxRear) < 1e-6);
+    // WS-134 (L40S's GATE TOW, the Archaeopteryx's circuit: the weak link at 22 m where it broke at 95): NOT ON A HUNG POD
+    // (fuse.hang - the Archaeopteryx, the Lazair). There the airframe is the wing and its rod; the "box" is the pod swung
+    // under the mast, and the tow line on its CG release turned it: the hands read the pod's pitch, held full nose-down
+    // on the elevator and the glider went to 75 deg. A hung pod keeps noseFrame -> tailMid, every bit as before WS-068
+    ...(S.fuse && S.fuse.boom === 'rod' && !S.fuse.hang ? (() => { const iB = ST.findIndex(q => Math.abs(q.x - boxRear) < 1e-6);
       return iB > 0 ? { attAft: [F[iB].BL, F[iB].BR, F[iB].TL, F[iB].TR] } : {}; })() : {}),
     fusDrag: [F[iCabR].BL, F[iCabR].BR, F[iCabR].TL, F[iCabR].TR],
     fusDragAft: [F[F.length-2].BL, F[F.length-2].BR, F[F.length-2].TL, F[F.length-2].TR],

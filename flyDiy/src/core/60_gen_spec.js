@@ -1761,6 +1761,25 @@ function genTravel(which, flapType) {
   }
   return (GEN_TRAVEL[which] || 25) * Math.PI / 180;
 }
+// THE STABILATOR (1 Dec, the user: "another option as a stab type" - the PA-28's and the Jodel D112's all-moving
+// tailplane). tail.ctl 'stabilator': the whole tailplane turns about a pivot near its quarter chord, so its
+// effectiveness is the surface's own (tau 1) over its own travel, up and down apart (stabilators are asymmetric).
+// ON THE ELEVATOR'S FOOTING: the solver's elevTau is a CALIBRATED number per unit of linkage (0.50 at a 40 % chord,
+// the fleet's), not tau x travel. A stabilator is put on the same calibration - K = 0.50 / (tau(0.40) x the
+// elevator's 28 deg) - so a stabilator turning tau(0.40) x 28 deg (~17 deg) flies exactly the default elevator, and
+// more travel is more authority. The pilot's linkage caps (39b deMin / deMax) are unchanged: a stabilator gives the
+// same share of ITS travel. up / dn: degrees at full linkage (defaults: a PA-28-like 14 up / 4 down, to be fitted
+// to the type sheets). hwKg / hwKgM2: the pivot tube, its bearings and the mass balance forward of the pivot -
+// ESTIMATE (no weighed part in reach), billed on the stab's root nodes.
+const GEN_STABILATOR = { up: 14, dn: 4, upRange: [3, 30], dnRange: [1, 20], hwKg: 1.2, hwKgM2: 0.9 };
+function genStabilatorOf(S) {
+  const t = S && S.tail;
+  if (!t || t.ctl !== 'stabilator') return null;
+  const K = 0.50 / (genFlapTau(0.40) * genTravel('elevator'));
+  const up = (+t.stabUp > 0 ? +t.stabUp : GEN_STABILATOR.up) * Math.PI / 180;
+  const dn = (+t.stabDn > 0 ? +t.stabDn : GEN_STABILATOR.dn) * Math.PI / 180;
+  return { up, dn, tauUp: K * up, tauDn: K * dn, K };
+}
 
 // ===========================================================================
 // GEN_HINGE (G237/G238) — THE HINGE ITSELF, AND WHAT MOVES IT
@@ -3431,7 +3450,7 @@ function genTipOf(w) {
 function genTipBend(L, D) {
   const N = 64, sm = t => t * t * (3 - 2 * t);
   const run = PHI => { const Z = [0], Y = [0];
-    for (let i = 0; i < N; i++) { const th = PHI * sm((i + 0.5) / N); Z.push(Z[i] + Math.cos(th) * L / N); Y.push(Y[i] - Math.sin(th) * L / N); }
+    for (let i = 0; i < N; i++) { const th = PHI * sm((i + 0.5) / N); Z.push(Z[i] + CORE_MATH.cos(th) * L / N); Y.push(Y[i] - CORE_MATH.sin(th) * L / N); }
     return { Z, Y }; };
   const pMax = GEN_TIP_SHAPE.phiMax * Math.PI / 180;
   let PHI = 0;
@@ -3483,7 +3502,7 @@ function genTipBuoyTable(cT, L, D, full, t, sparF) {
       if (!(c > 1e-3) || a < -sf * c || a > (1 - sf) * c) continue;
       const h = yt(Math.max(0, Math.min(1, a / c + sf))) * c * genTipFat(full, s, L), th = BD.th(s), Z = BD.Z(s), Y = BD.Y(s);
       for (let q = 0; q <= NV; q++) {
-        const v = -h + 2 * h * q / NV, o = Z + v * Math.sin(th), u = Y + v * Math.cos(th);
+        const v = -h + 2 * h * q / NV, o = Z + v * CORE_MATH.sin(th), u = Y + v * CORE_MATH.cos(th);
         const iu = Math.floor(u / e), io = Math.floor(o / e), row = occ.get(iu) || new Set();
         row.add(io); occ.set(iu, row);
       }
@@ -3707,7 +3726,7 @@ function genFilletLeft(S, w) {
 const GEN_CAGE_ROW_NEUTRAL = { stBrace: 0, bpWireSec: 0, wgFillet: 0, eng_bmepK: 1, eng_massK: 1, eng_gearRatio: 1, eng_rpmMax: 0, eng_cs: 0, s1Stiff: 1,
                                finRudBelow: 0, bpCabPyAt: 0.4, bpCabPyLen: 0.55, wgTipSkid: 0, wgTipSkidH: 0.1,
                                ctlRuns: 0, rodMat: 0, rodWallMm: 1.2, s1Ul: 0, aeroAftOver: 0, instPod: 0, towHook: 0, canClear: 0,
-                               brkHold: 0, wgStrutSec: 0, wgJury: 0, certCat: 0, wgBrake: 0, dashHood: 0, rodOn: 1, spinOn: 1,
+                               brkHold: 0, wgStrutSec: 0, wgJury: 0, certCat: 0, wgBrake: 0, dashHood: 0, rodOn: 1, spinOn: 1, stAllMove: 0, stabUp: 14, stabDn: 4,
                                vtWheels: 0, vtD: 0.2, vtWide: 0, vtFork: 0.03, vtCastor: 0, vtBar: 0, vtBarAt: 0.5 };   // (CAR, 12 Nov: the boom's rod and the spinner's cone, ON by default - every build as it was - absent from every key at 1; GATE STOL found them moving the six validated builds' keys at the TOW-LAUNCH x CAR merge)
                                // (LAZAIR, 24 Nov: the V hung down's tip wheels' rows, off - the vt* keys)
 // STRUT-OPTIONS (2026-11-10): THE LIFT STRUT'S OPTIONS - the figures the frame (61_gen_frame, the jury strut's members)
@@ -6442,6 +6461,13 @@ function clampSpec(spec) {
   // else, null included, is deleted: absent is the default
   if (S.bracing.wireSection !== 'streamline') delete S.bracing.wireSection;
   if (S.tail && S.tail.brace !== 'wires' && S.tail.brace !== 'none') delete S.tail.brace;
+  // STABILATOR (1 Dec): tail.ctl 'stabilator' and its travel (degrees, GEN_STABILATOR's ranges); anything else, null
+  // included, is deleted with its travel: absent is the elevator every build before had
+  if (S.tail && S.tail.ctl === 'stabilator') {
+    const G = GEN_STABILATOR;
+    S.tail.stabUp = genClamp(Number.isFinite(+S.tail.stabUp) && +S.tail.stabUp > 0 ? +S.tail.stabUp : G.up, G.upRange[0], G.upRange[1]);
+    S.tail.stabDn = genClamp(Number.isFinite(+S.tail.stabDn) && +S.tail.stabDn > 0 ? +S.tail.stabDn : G.dn, G.dnRange[0], G.dnRange[1]);
+  } else if (S.tail) { delete S.tail.ctl; delete S.tail.stabUp; delete S.tail.stabDn; }
   // THE FUEL CAPS ROSE (2026-09-05, TURBOPROP §5, the user's ruling): 140 L
   // here and 400 L per vessel / in total were a light aeroplane's numbers;
   // a Caravan carries 1 250 L. Now 2 000 L total, 1 000 L a vessel. Every

@@ -306,6 +306,11 @@ W2_PATCH = {'wid': BAND_W, 'band': 1.5, 'falloff': 8,
             # the old concrete at its worst: cracks everywhere, moss over it, patched, the paint nearly gone, damp
             'pav': {'rubberK': 0, 'laneW': 5, 'crackK': 1, 'mossK': 1, 'patchK': 0.3, 'paintAge': 1.2, 'wet': 0.6},
             # THE BUMPINESS (the user 16 Nov ~23:00, red marks on the Jolene Airstrips table: 02/20 two dots = chaos 0.4)
-            'micro': {'chaos': 0.4, 'seed': 2}}
+            'micro': {'chaos': 0.4, 'seed': 2},
+            # SCENERY-CLEANUP-3 (the user 1 Dec ~16:55: "airstrips with big trees should just be closed on that approach instead, I
+            # forgot to do it"): the approach over end 1 is closed - trees 16 m tall 200 m out, 4.8 deg (the runway kit's survey,
+            # ws138/steep_ends.json): 02/20 is ONE-WAY, landed over end 0 (its far obstacle a ridge 5 km out), left back over it,
+            # away from the trees (`departure` 0), no glideslope lights over the closed end
+            'approach': 0, 'departure': 0, 'papi': [True, False]}
 
 PART = {'runways': RUNWAYS, 'areas': AREAS, 'objects': OBJ}

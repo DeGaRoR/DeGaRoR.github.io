@@ -161,6 +161,14 @@ function makeSkinBinding(pos, nv, def, cfg) {
            w: Float32Array.from(w), side: Int8Array.from(side) };
 }
 
+// WS-124: WHICH CONTROL LINKS RIDE THE WING'S FLEX - a run whose far end is on a WING surface (an aileron, a flap, an
+// airbrake plate; a second plane's carry a trailing 2): both its ends are on the wing, so it takes the station deltas
+// the surface takes. A tail run (rudder, elevator) does not: it keeps its anchor. One rule for the page (app.js
+// linkRigs) and GATE CLIP's flex pose (tools/_pose_headless.js)
+function linkRidesWingFlex(surf) {
+  return typeof surf === 'string' && /^(ail|flap|brk)/.test(surf);
+}
+
 // Body-frame (z-left) station deltas vs rest. axes = [xAft, yUp]; zL derived.
 function sparDeltas(bind, sim, out) {
   const cg = sim.bodyOrigin(), [xA, yU] = sim.axes();   // G179: structural origin
@@ -294,5 +302,5 @@ function makeLinkage(tau) {
 }
 
 if (typeof module !== 'undefined')
-  module.exports = { decodeModel, decodeB64, defCG, makeSkinBinding, sparDeltas,
+  module.exports = { decodeModel, decodeB64, defCG, makeSkinBinding, sparDeltas, linkRidesWingFlex,
                      applySkinDeform, makeHingeBinding, applyHinges, makeLinkage };

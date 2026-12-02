@@ -717,7 +717,10 @@ const CAGE_PARTS = [
              at: 'the foot, on the fuselage side' },
     groups: [
       ['foot', ['wgStruts', 'wgStrutZ', 'wgStrutX', 'pilSnap', 'wgStrutPil']],
-      ['options', ['wgStrutSec', 'wgJury', 'wgStrutAxle']],   // STRUT-OPTIONS (+ STRUT-AXLE 24 Nov: the foot on the main axle; the fillet moved to the wing, 1 Dec)
+      ['options', ['wgStrutSec', 'wgJury']],   // STRUT-OPTIONS (the fillet moved to the wing, 1 Dec: 'root fillet' above; STRUT-AXLE 24 Nov's row now the pillar's fifth stop, WS-129)
+      // WS-129 (the user, 30 Nov: "another pillar anchor option, not a separate option"): the foot on the main axle is the
+      // strut pillar's fifth stop now; the old row is carried for the builds saved with it (_cage_wing strutAxleOf)
+      ['the old strut foot', ['wgStrutAxle'], HIDDEN],
     ] },
 
   // THE WING RADIATORS (27 Oct): a ducted radiator under each wing, or one and an oil cooler - their own layer
@@ -876,7 +879,7 @@ const CAGE_PARTS = [
       // (the trunk lifts out stX / stY / stZ; what stays is the seat and the
       // two angles — G2760: no second 'position' heading)
       ['seat & angles', ['stInc', 'stMount', 'stX', 'stY', 'stZ', 'stCant', 'stIvDir', 'stIvGap', 'stIvReach']],
-      ['cut', ['stCut', 'stCutGap']],
+      ['cut', ['stCut', 'stCutGap', 'stAllMove', 'stabUp', 'stabDn']],
       ['thickness', ['stThick', 'stThickTE']],
       ['always solid, guard pair', ['stSolid', 'stRootGuard'], HIDDEN],
       // the fin's outline laid flat — same corners, same order, "in / out"

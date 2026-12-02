@@ -8,8 +8,8 @@
   "sh": "7fc5c51e:10185"
  },
  "c172": {
-  "def": "979efe9c:175893",
-  "sh": "fdd5799d:10243"
+  "def": "b2794a26:176515",
+  "sh": "5abc0ce7:10243"
  },
  "floats": {
   "def": "c3cf46f1:181090",
@@ -20,8 +20,8 @@
   "sh": "cd3194bc:9944"
  },
  "metal": {
-  "def": "979efe9c:175893",
-  "sh": "fdd5799d:10243"
+  "def": "b2794a26:176515",
+  "sh": "5abc0ce7:10243"
  },
- "note": " RE-ANCHORED 29 Nov (A0, train L40R): WS-065 LAZAIR-THRUST - a rod boom's thrust and wash run along its drawn shaft (params.thrAxis), so the rod-boom witnesses (the v7 ultralight, the Super Petrel copy, the twin floatplane) fly new steps by design; non-rod witnesses unchanged to the bit. RE-ANCHORED 1 Dec (A0, train L40T): c172 + metal def only (e394635c -> 979efe9c) - WS-123 AIRCRAFT-LOOKS edited the cessna172r card (the pillars; the 300 flown steps unchanged, sh fdd5799d); twinf left at its old pin (its red is master's own)."
+ "note": " RE-ANCHORED 29 Nov (A0, train L40R): WS-065 LAZAIR-THRUST - a rod boom's thrust and wash run along its drawn shaft (params.thrAxis), so the rod-boom witnesses (the v7 ultralight, the Super Petrel copy, the twin floatplane) fly new steps by design; non-rod witnesses unchanged to the bit. RE-ANCHORED 1 Dec (A0, train L40T): c172 + metal def only (e394635c -> 979efe9c) - WS-123 AIRCRAFT-LOOKS edited the cessna172r card (the pillars; the 300 flown steps unchanged, sh fdd5799d); twinf left at its old pin (its red is master's own). RE-ANCHORED 30 Nov (WS-122, claude/ws122-wing-flex): the T-RUEX (builds/cessna172r_2026-11-08.json, keys c172 and metal) builds three more members - its A-post strut feet braced across the floor (a cross tube and a floor diagonal each, no mass) - def e394635c:176028 -> 7ec9ee34:176650, shakedown sheet fdd5799d -> 5abc0ce7 (same length); every other witness unchanged to the bit. RE-ANCHORED 1 Dec (A0 helper, train L40U, merge of WS-122): c172 + metal ONLY, re-measured on the merged tree (node tools/_pod_check.js --bless into a temp copy, these two keys taken) - both WS-123's pillars (L40T: def e394635c -> 979efe9c) and WS-122's braced strut feet (def e394635c -> 7ec9ee34, sheet fdd5799d -> 5abc0ce7) moved the T-RUEX card: def 979efe9c:175893 / 7ec9ee34:176650 -> b2794a26:176515, sheet 5abc0ce7 (WS-122's); twinf still at its old pin (the bless moves it too: master's own red)."
 }

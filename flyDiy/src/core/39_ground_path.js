@@ -198,7 +198,23 @@ function pathLook(path, i, Vg) {
   const dLook = Vg * Vg / (2 * 0.5) + 6;
   let kapMax = 0, k = i;
   while (k < P.length && P[k].s - s0 <= dLook) { kapMax = Math.max(kapMax, Math.abs(P[k].kap)); k++; }
-  return { hdgL: P[j].hdg, kapL: P[j].kap, kapMax };
+  return { hdgL: P[j].hdg, kapL: P[j].kap, kapMax, jL: j };
+}
+
+// WS-135: the path's curvature averaged over a window of +-h metres centred on sample j (pathLook's look point) - a
+// bend's start and end ramp across 2h, centred where kapL steps, so a feed-forward read off it eases in and out with
+// no step and no lag (a rod boom's taxi, 43_pilot)
+function pathKapMean(path, j, h) {
+  const P = path.pts;
+  if (!P.length) return 0;
+  j = Math.min(Math.max(0, j), P.length - 1);
+  const s0 = P[j].s;
+  let a = j, b = j;
+  while (a > 0 && s0 - P[a - 1].s <= h) a--;
+  while (b < P.length - 1 && P[b + 1].s - s0 <= h) b++;
+  let sum = 0;
+  for (let k = a; k <= b; k++) sum += P[k].kap;
+  return sum / (b - a + 1);
 }
 
 // the taxi speed this stretch allows: the cap, the bend ahead (1 m/s^2 of
@@ -223,6 +239,6 @@ function groundRmin(def, drMax) {
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { patternPath, pathLocate, pathLook, pathSpeed, groundRmin,
+  module.exports = { patternPath, pathLocate, pathLook, pathKapMean, pathSpeed, groundRmin,
                      GP_DS };
 }

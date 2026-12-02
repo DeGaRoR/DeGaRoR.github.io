@@ -12,21 +12,28 @@
 // above the thrust line, to starboard) and the sheet is placed by the table's own map (dt_core.js toPx / fromPx, the
 // build's `ref.views`), so the garage, table.js, quickshot --sheet and GATE DRAFTING read one registration.
 //
-// It is a DISPLAY: it never writes the spec. The one thing it writes is the drawing's nudge against the aeroplane (the
-// arrows), into the reference block - the desk's `bvX` / `bvY` when the desk holds that view, else the table's origin.
+// It is a DISPLAY: it never writes the spec. The one thing it writes is the drawing's nudge against the aeroplane, into
+// the reference block - the desk's `bvX` / `bvY` when the desk holds that view, else the table's origin.
+//
+// LITTLE UI (REF-WIZARD 4, the user 29 Nov: "there's too much UI. In my mind, it's simply the blueprint view replacing
+// the 3d view"): over the view only the three tabs (side / top / front) and, when there is nothing to draw, a line
+// saying why. The swap is the top bar's Blueprint button (and Esc); a double click or a double tap fits the view; the
+// drawing snaps onto the build by itself the first time a desk view is shown; its opacity, its nudge (fore / aft, up /
+// down) and a re-snap are slider rows in Reference plane > Blueprint (blueprint.js); the outline is one colour, the
+// selected part's brighter.
 (function () {
 'use strict';
 
 var VIEWS = [['side', 'side'], ['top', 'top'], ['front', 'front']];
-var S = { open: false, view: 'side', zoom: 0, panX: 0, panY: 0, opacity: 0.6, parts: true,
+var S = { open: false, view: 'side', zoom: 0, panX: 0, panY: 0, opacity: 0.6, hi: 0, autoSnap: {},
           tris: null, partsArr: null, rast: null, rastKey: '', img: null, imgHash: null, imgP: null,
           dirty: true, buildT: 0, rastT: 0, fitDone: {} };
 var LS = 'flydiy.bpview';
 try { var sv = JSON.parse(localStorage.getItem(LS) || '{}'); if (sv.view) S.view = sv.view;
-  if (sv.opacity != null) S.opacity = +sv.opacity; if (sv.parts != null) S.parts = !!sv.parts; } catch (e) {}
-function keep() { try { localStorage.setItem(LS, JSON.stringify({ view: S.view, opacity: S.opacity, parts: S.parts })); } catch (e) {} }
+  if (sv.opacity != null) S.opacity = +sv.opacity; } catch (e) {}
+function keep() { try { localStorage.setItem(LS, JSON.stringify({ view: S.view, opacity: S.opacity })); } catch (e) {} }
 
-var layer = null, cv = null, cx = null, bar = null, msg = null, readout = null;
+var layer = null, cv = null, cx = null, bar = null, msg = null;
 function C() { return window.DT_CORE || null; }
 function RB() { return window.REF_BLOCK || null; }
 function ref() { var R = RB(); return R ? R.get() : null; }
@@ -44,30 +51,12 @@ function build() {
   layer = E('div'); layer.id = 'bpvLayer';
   cv = E('canvas'); cv.id = 'bpvCanvas'; layer.appendChild(cv); S.screenCv = cv;
   cx = cv.getContext('2d');
+  // the three tabs, nothing else (the rest is in Reference plane > Blueprint; the way back is the top bar's button)
   bar = E('div'); bar.id = 'bpvBar';
   VIEWS.forEach(function (v) {
-    btn(bar, v[1], function () { setView(v[0]); }, 'The ' + v[1] + ' view', 'bpvTab').dataset.v = v[0];
+    btn(bar, v[1], function () { setView(v[0]); }, 'The ' + v[1] + ' view (double click on the drawing: all of it on screen)', 'bpvTab').dataset.v = v[0];
   });
-  var op = E('input'); op.type = 'range'; op.min = 0; op.max = 1; op.step = 0.05; op.value = S.opacity;
-  op.title = 'The blueprint\'s opacity'; op.className = 'bpvOp';
-  op.oninput = function () { S.opacity = +op.value; keep(); draw(); };
-  bar.appendChild(op);
-  btn(bar, 'parts', function (e) { S.parts = !S.parts; keep(); S.rastKey = ''; paintBar(); draw(); },
-    'The outline in its parts\' colours, or one line', 'bpvParts');
-  var nud = E('span', 'bpvNudge');
-  [['←', -1, 0], ['→', 1, 0], ['↑', 0, 1], ['↓', 0, -1]].forEach(function (a) {
-    btn(nud, a[0], function (e) { nudge(a[1] * (e.shiftKey ? 0.1 : 0.01), a[2] * (e.shiftKey ? 0.1 : 0.01)); },
-      'Move the drawing against the aeroplane by 1 cm (shift: 10 cm)');
-  });
-  bar.appendChild(nud);
-  btn(bar, 'snap', function () { snap(); }, 'Line the drawing up with the build: the nose, the ground (or the bottom) and ' +
-    'the centreline - then the arrows for the last centimetres');
-  btn(bar, 'fit', function () { fit(); draw(); }, 'The whole view on screen');
-  btn(bar, 'desk', function () { if (window.BLUEPRINT && window.BLUEPRINT.open) window.BLUEPRINT.open(); },
-    'The blueprint desk: load the sheet, scale it, cut the views');
-  btn(bar, '✕', function () { close(); }, 'Back to the 3D view', 'bpvClose');
   layer.appendChild(bar);
-  readout = E('div'); readout.id = 'bpvRead'; layer.appendChild(readout);
   msg = E('div'); msg.id = 'bpvMsg'; layer.appendChild(msg);
   host.insertBefore(layer, host.firstChild);
   layer.hidden = true;
@@ -88,7 +77,6 @@ function build() {
 function paintBar() {
   if (!bar) return;
   bar.querySelectorAll('.bpvTab').forEach(function (b) { b.classList.toggle('on', b.dataset.v === S.view); });
-  var p = bar.querySelector('.bpvParts'); if (p) p.classList.toggle('on', S.parts);
 }
 function size() {
   var r = layer.getBoundingClientRect(), d = window.devicePixelRatio || 1;
@@ -117,6 +105,7 @@ function inputs() {
 function took(B) {
   S.tris = B.tris; S.partsArr = B.parts; S.frame = B.frame; S.boxes = {}; S.rastKey = ''; S.dirty = false;
   if (S.snapWanted) { S.snapWanted = false; snap(); }    // a snap asked before the aeroplane was read
+  else if (S.open) autoSnap();
 }
 // the whole read at once - only for a still (the wizard's save), never on the swap
 function collect() {
@@ -151,15 +140,20 @@ function planeBox(view) {
 // the screen: view metres -> canvas pixels, pan + zoom (zoom: canvas px a metre; Y up)
 function scr(X, Y) { return [S.panX + X * S.zoom, S.panY - Y * S.zoom]; }
 function rastKey() {
-  return [S.view, cv.width, cv.height, S.zoom.toFixed(4), S.panX.toFixed(1), S.panY.toFixed(1), S.parts, S.tris ? S.tris.length : 0,
+  return [S.view, cv.width, cv.height, S.zoom.toFixed(4), S.panX.toFixed(1), S.panY.toFixed(1), S.hi, S.tris ? S.tris.length : 0,
     S.frame ? S.frame.tipZ : 0].join('|');
 }
-var COL = null;
-function colours() {
-  if (COL) return COL;
-  var Cc = C(); COL = {};
-  Cc.PARTS.forEach(function (p, i) { var h = Cc.COLOURS[p]; if (h) COL[i] = [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; });
-  return COL;
+// THE SELECTED PART, BRIGHTER: the garage's part (editor.js select) read as the table's part classes; the root, or a
+// part the table has no class for, leaves the whole outline in its one colour
+var HI_OF = { wings: ['wing', 'strut'], wingCtl: ['wing'], wingPanel2: ['wing', 'strut'], wingCtl2: ['wing'],
+  stab: ['stab'], fin: ['fin'], tail: ['fin', 'stab'], gear: ['gear', 'float'], mains: ['gear'], floats: ['float'],
+  cowl: ['cowl'], engine: ['engine', 'cowl'], fuselage: ['body', 'glass', 'pillar', 'waist'],
+  nose: ['body'], cabin: ['body', 'glass', 'pillar', 'waist'], pax: ['body', 'glass', 'waist'], boom: ['body'], tailcone: ['body'] };
+function hiMask(key) {
+  var Cc = C(), names = HI_OF[key], m = 0;
+  if (!Cc || !names) return 0;
+  names.forEach(function (n) { if (Cc.PID[n] != null) m |= 1 << Cc.PID[n]; });
+  return m;
 }
 // a raster job for the screen as it is: the triangles in slices, then the edges and the colours in bands of rows
 function startRaster() {
@@ -173,7 +167,7 @@ function startRaster() {
   var G = BUF.W === W && BUF.H === H ? BUF : (BUF = { W: W, H: H, id: new Uint8Array(W * H), zb: new Float32Array(W * H), e: new Uint8Array(W * H) });
   JOB.rast = { key: key, W: W, H: H, view: S.view, tris: S.tris, parts: S.partsArr, phase: -1, t: 0, y: 0,
     Vs: { ox: S.panX, oy: S.panY, k: S.zoom, rot: 0, flip: false }, zoom: S.zoom, panX: S.panX, panY: S.panY,
-    id: G.id, zb: G.zb, e: G.e, im: null, c: null, g: null };
+    id: G.id, zb: G.zb, e: G.e, im: null, c: null, g: null, hi: S.hi };
   pump();
 }
 var BUF = {};
@@ -200,7 +194,7 @@ function stepRaster(R, until) {
     R.im = R.g.createImageData(W, H);
   }
   if (R.phase === 1) {                                   // the edges and their colours, 16 rows a band
-    var col = colours(), one = [214, 40, 40], D = R.im.data, e = R.e, ins = Cc.PID.inside;
+    var one = [214, 40, 40], dim = [150, 70, 70], lit = [255, 190, 0], D = R.im.data, e = R.e, ins = Cc.PID.inside, hm = R.hi;
     // two pixels wide (the pixel, its right and lower neighbours): a one-pixel edge reads as a dotted line over a drawing
     var lw = Math.max(2, Math.round(1.5 * (window.devicePixelRatio || 1)));
     while (R.y < H) {
@@ -208,7 +202,7 @@ function stepRaster(R, until) {
       Cc.edges(R.id, W, H, e, R.y, y1);
       for (var i = R.y * W; i < y1 * W; i++) {
         var p = e[i]; if (!p || p === ins) continue;    // the inside is the table's check, not a line to match
-        var c3 = S.parts ? (col[p] || [0, 0, 0]) : one, x = i % W;
+        var c3 = hm ? ((hm >> p) & 1 ? lit : dim) : one, x = i % W;   // a part picked: the rest steps back
         for (var dy = 0; dy < lw; dy++) for (var dx = 0; dx < lw; dx++) {
           if (x + dx >= W) continue;
           var j = i + dx + dy * W; if (j >= e.length) continue;
@@ -342,13 +336,11 @@ function paintMsg() {
   if (cv !== S.screenCv) return;
   var r = ref(), Vv = V(), t = '';
   if (!r || !(r.views && (r.views.side || r.views.top || r.views.front)))
-    t = 'No blueprint on this aeroplane yet: load and scale one at the desk (Reference plane > Blueprint), then come back.';
+    t = 'No blueprint on this aeroplane yet: pick one, or load your own, in Reference plane > Blueprint.';
   else if (!Vv) t = 'This aeroplane\'s blueprint has no ' + S.view + ' view: cut one at the desk.';
   else if (!S.img) t = r.image && r.image.sha256 ? 'The sheet is not on this device - add the image at the desk (it is kept here, never uploaded).' : '';
   if (!S.tris) t = (t ? t + ' ' : '') + 'The outline appears with the next build.';
   msg.textContent = t; msg.hidden = !t;
-  var I = (r && r.identity) || {};
-  readout.textContent = (I.variant || I.name || '') + (Vv && Vv.from === 'desk' ? '' : Vv ? ' · the drafting table\'s registration' : '');
 }
 
 // ---- the nudge: the drawing against the aeroplane, in metres ------------------------------------------------------
@@ -376,7 +368,7 @@ function nudge(dX, dY) {
 function snap() {
   var B = window.BLUEPRINT, E = B && B.extentM ? B.extentM(S.view) : null, pb = planeBox(S.view);
   if (!pb && (JOB.read || S.dirty)) { S.snapWanted = true; if (!JOB.read) startRead(); return; }
-  if (!E || !pb) { msg.textContent = 'Nothing to snap: this view is registered on the drafting table\'s marks, or the outline is not read yet.'; msg.hidden = false; return; }
+  if (!E || !pb) { if (msg && S.open) { msg.textContent = 'Nothing to snap: this view is registered on the drafting table\'s marks, or the outline is not read yet.'; msg.hidden = false; } return; }
   var b = E.box, gy = E.ground != null ? E.ground : b[1], dX, dY;
   if (S.view === 'side') { dX = pb[0] - b[0]; dY = pb[1] - gy; }
   else if (S.view === 'top') { dX = pb[0] - b[0]; dY = (pb[1] + pb[3]) / 2 - (b[1] + b[3]) / 2; }
@@ -386,7 +378,20 @@ function snap() {
   draw();
 }
 
-// ---- pointer: drag to pan, wheel / pinch to zoom ------------------------------------------------------------------
+// THE SNAP BY ITSELF: a desk view never snapped nor nudged (no bvX / bvY at all) is snapped the first time it is shown
+// with the outline read - once a sheet and view in this page, so a drawing moved back by hand stays where it was put
+function autoSnap() {
+  var B = window.BLUEPRINT, r = ref(), st = B && B.state ? B.state() : null, dv = null;
+  if (!S.open || !r || !r.desk || !st || !st.views) return;
+  for (var i = 0; i < st.views.length; i++) if (st.views[i].kind === S.view) { dv = st.views[i]; break; }
+  if (!dv || dv.bvX != null || dv.bvY != null) return;
+  var k = (r.image && r.image.sha256 || '') + '|' + S.view;
+  if (S.autoSnap[k]) return;
+  S.autoSnap[k] = true;
+  snap();
+}
+
+// ---- pointer: drag to pan, wheel / pinch to zoom, a double click or tap to fit -----------------------------------
 function bindPointer() {
   var ptrs = new Map(), pinch = null;
   cv.addEventListener('pointerdown', function (e) {
@@ -404,7 +409,17 @@ function bindPointer() {
     }
     S.panX += (e.clientX - prev[0]) * d; S.panY += (e.clientY - prev[1]) * d; S.moved = true; draw();
   });
-  var up = function (e) { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; };
+  var tap = { t: 0, x: 0, y: 0 }, down = null;
+  cv.addEventListener('pointerdown', function (e) { down = [e.clientX, e.clientY, now()]; });
+  var up = function (e) {
+    ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null;
+    // a double tap (a touch has no dblclick): two short taps in the same place
+    if (e.type === 'pointerup' && e.pointerType === 'touch' && down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 12 && now() - down[2] < 300) {
+      if (now() - tap.t < 350 && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 30) { tap.t = 0; fit(); draw(); }
+      else tap = { t: now(), x: e.clientX, y: e.clientY };
+    }
+  };
+  cv.addEventListener('dblclick', function () { fit(); draw(); });
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   cv.addEventListener('wheel', function (e) {
     e.preventDefault();
@@ -415,7 +430,11 @@ function bindPointer() {
 }
 
 // ---- the doors ----------------------------------------------------------------------------------------------------
-function setView(v) { S.view = v; keep(); S.rastKey = ''; paintBar(); draw(); }
+function setView(v) {
+  S.view = v; keep(); S.rastKey = ''; paintBar(); draw(); autoSnap();
+  // the Blueprint section's rows are the shown view's (its nudge)
+  if (window.BLUEPRINT && window.BLUEPRINT.repaint) window.BLUEPRINT.repaint();
+}
 // THE SWAP: a layer shown or hidden, nothing built, nothing read on the way (the jobs above do that between frames);
 // the 3D view keeps drawing underneath, so the way back is as instant as the way in. The framing a view was left at is
 // kept for the next open.
@@ -430,6 +449,8 @@ function open(view) {
   if ((S.dirty || !S.tris) && !JOB.read) startRead();
   sheet();
   draw();
+  autoSnap();
+  if (window.EDITOR_SELECTED) window.BP_VIEW.hi(window.EDITOR_SELECTED());
   if (typeof window.REF_ON_CHANGE === 'function') window.REF_ON_CHANGE();
 }
 function close() {
@@ -456,7 +477,7 @@ if (RB()) RB().on(function (r, whole) {
     return;
   }
   if (whole) S.fitDone = {};
-  sheet(); draw();
+  sheet(); draw(); autoSnap();
 });
 
 // THE MAIN WHEELS' TRACK off the outline: the gear's lowest 12 cm, each side's mean span station
@@ -503,6 +524,10 @@ function snapshot(view, w, h) {
 window.BP_VIEW = {
   // REF-WIZARD 2: the wizard's handles - the snap, the build's box in a view (metres), the track, a matched still
   snap: snap, box: function (v) { return planeBox(v || S.view); },
+  // REF-WIZARD 4: the Blueprint section's rows (the sheet's opacity, the view shown) and the editor's selection
+  opacity: function (v) { if (v != null) { S.opacity = +v; keep(); draw(); } return S.opacity; },
+  view: function () { return S.view; },
+  hi: function (key) { var m = hiMask(key); if (m !== S.hi) { S.hi = m; S.rastKey = ''; draw(); } },
   track: track, snapshot: snapshot,
   open: open, close: close, after: after, sheet: function () { if (S.open) { sheet(); draw(); } },
   toggle: function (v) { if (S.open) close(); else open(v); return S.open; },

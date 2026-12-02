@@ -620,7 +620,9 @@ const MANIFEST = {
               'dust.js',   // DIRT-DUST (2026-11-09): the strip's dust - the system, its sources and its batch; app.js's syncDustFx feeds it
               'ground_deposit.js',   // GROUND-FX (15 Nov): the mud and the dust film on the aeroplane, computed from its geometry (pure; the page's grid rides it)
               'groundfx_look.js',   // GROUND-FX (16 Nov): the world editor's Ground FX knobs over DUST / AEROWX / GROUND_DEPOSIT (the rail draws them, the look keeps them)
-              'trees_pack.js', 'trees.js', 'cover_ring.js', 'ground_scar.js', 'stand_cards.js', 'rock_map.js', 'cliffs.js', 'render_world.js',
+              'trees_pack.js', 'trees.js', 'cover_ring.js', 'ground_scar.js', 'stand_cards.js', 'rock_map.js', 'cliffs.js',
+              'rwy_kit.js',   // WS-138: THE RUNWAY KIT (the sock's model and law, the merged pools) - before render_world.js, hangar.js and pattern_vis.js, which stand through it
+              'render_world.js',
               'hangar_floor.js', 'hangar_walls.js',
               'hangar_sky.js', 'props.js', 'wood_tex.js', 'skin_tex.js',
               'vessel_tex.js', 'panel_tex.js',
@@ -662,7 +664,7 @@ const MANIFEST = {
     // stands its planes in app.js's REF_MOUNT.bpGroup.
     // blueprint_library.js before it (G573.2): the prepared sheets, a plain
     // table (window.BLUEPRINT_LIBRARY) that blueprint.js reads lazily.
-              'wing_struct.js', 'vehicle_kind.js', 'ref_block.js', 'garage.js', 'plane_thumb.js', 'plane_fiche.js', 'fiche_board.js', 'fiche_mass.js', 'fiche_kit.js', 'fiche_physics.js', 'storage_ui.js', 'workshop.js', 'plaque.js', 'stickers.js', 'bench_worker.js', 'bench.js', 'accept_rec.js', 'refplane.js', 'blueprint_library.js', 'blueprint.js', 'bp_view.js',
+              'wing_struct.js', 'vehicle_kind.js', 'ref_block.js', 'garage.js', 'plane_thumb.js', 'plane_fiche.js', 'fiche_board.js', 'fiche_mass.js', 'fiche_kit.js', 'fiche_physics.js', 'storage_ui.js', 'workshop.js', 'plaque.js', 'stickers.js', 'bench_worker.js', 'bench.js', 'accept_rec.js', 'refplane.js', 'blueprint_library.js', 'blueprint.js', 'bp_view.js', 'ref_wizard.js',
               'sim_host.js', 'sim_view.js', 'sim_link.js', 'sheet_link.js',
     // plane_thumb.js (G3800, the user's VIGNETTE) after garage.js: window.PLANE_THUMB, the plane cards' side profile -
     // drawn by the page's renderer once a saved build stands still (garage.js saveAs / loadSlot), the stock / candidate

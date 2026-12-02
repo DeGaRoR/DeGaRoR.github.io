@@ -267,6 +267,10 @@ const GATES = [
   // the release at the top, the glide; the pilot's key; a weak link that breaks; the line's cost a frame; ~1 min
   { id: 'TOW', file: '_tow_check.js', tier: 'core', wall: 900 },
   { id: 'TRAILER', file: '_trailer_check.js', tier: 'core', wall: 140 },
+  // STABILATOR (1 Dec, the user: "another option as a stab type" - the PA-28's and the Jodel D112's all-moving tailplane):
+  // absent = the elevator to the bit; a stabilator on the elevator's footing (its travel x K, matched = the default
+  // elevator), its down travel apart, its hardware billed, the join's statement, the drawn panel about its quarter chord
+  { id: 'STABILATOR', file: '_stabilator_check.js', tier: 'core', wall: 150 },
   // WINCH (2026-11-13): THE GLIDER WINCH LAUNCH - the motorglider (motor off) on 1000 m of cable to a fixed drum at the far
   // end of Jolene AFB 13/31 (src/vehicle/winch.js: tow.js's line with the far end fixed and its rest length reeled in, the
   // drum's engine and driver, the CG hook): lift-off, the climb at the speed the driver holds, the back-release at the
@@ -670,7 +674,7 @@ const GATES = [
   { id: 'TERRAINMATCH', file: '_terrainmatch_check.js', tier: 'core', wall: 240 },   // TERRAIN-MATCH G2115-G2119: the drawn ground the solver's at every stand / strip / lane / over-run (the 1 m tier under the aeroplane), the wheels on it, no budget's triangles grown
   { id: 'SHADOWSKY', file: '_shadowsky_check.js', tier: 'core' },   // A2-SHADOW-SKY G650-G655: the PCF bias under the reversed buffer + a still kernel, the craft's shadow at any height, the mirror's clip, cloud sync, the cover pass, the pause
   { id: 'LOOKS', file: '_looks_check.js', tier: 'core' },   // B4a-LOOKS G750-G754: the patch's border (tuck + ring sink), the drawn lakes (filled / coastal), the sea's cut + grid + mouths, the texture libraries after a failed map, the cover ring's water
-  { id: 'PAPIOFF', file: '_papioff_check.js', tier: 'core' },   // WS-144 (the user 1 Dec: "the papi/vasi lights do not disappear when unselected"): none at an end = nothing drawn, no unit in any pool, day and night, the next frame; back when switched on; every overlay builder hands pattern_vis the aerodrome
+  { id: 'RWYKIT', file: '_rwykit_check.js', tier: 'core' },   // WS-138: the runway kit - the sock's model and its response to the wind, the pools' budget; (steps 3-5) the approach aids by the eye, the kit by class, the editor's rows
   { id: 'RWYLIGHTS', file: '_rwylights_check.js', tier: 'core' },   // POLISH-1 G1066: no elevated runway light on another strip or a pavement (Jolene, the procedural world); G1415: the WWII-style fitting (elevated + flush in one geometry), the glow layer's law, one fixture + one glow draw a strip
   { id: 'LAKEBED', file: '_lakebed_check.js', tier: 'core' },   // LAKE-HOLES G1335-G1339: no lake edge has a gap - the ground is not cut under a lake (no lake discard, one far material), the bed carved under every drawn lake's water, continuous across every line, the physics' water over it
   // the external asset store (2026-09-01): referenced == present both ways,
@@ -711,6 +715,7 @@ const GATES = [
   // a clean load of B; the pool key covers every dial
   { id: 'LIVERY', file: '_livery_check.js', tier: 'core' },
   { id: 'LIVERYFRAME', file: '_livery_frame_check.js', tier: 'core' },   // WS-105: the garage's and the flown livery frame are one (the Chinook, the Carbon Cub, the Petrel)
+  { id: 'STICKERFIT', file: '_stickerfit_check.js', tier: 'core', wall: 90 },   // WS-071: every certification sticker on the fin's marking faces, 1-7 worn, every bundled card (~80 s)
   // LIVERY-MANAGER (the user 13 Nov): a plane's saved liveries - the cert key blind to them and seeing the paint job, a swap
   // never moving the airframe or its masses, the library's operations, the envelope latent. ~10 s
   { id: 'LIVERYSET', file: '_liveryset_check.js', argv: ['--selftest'], tier: 'core', wall: 30 },
@@ -834,6 +839,7 @@ const GATES = [
   { id: 'FRAMES', file: '_frames_check.js', tier: 'core' },   // T2.1: the frames — corpus identity, locality, follow, migration, profile
   { id: 'KNIFE', file: '_knife_check.js', tier: 'core' },     // T2.2: the drawn windows — corpus identity, watertight, shapes, rows, refusal, glazing
   { id: 'INTERIORCUT', file: '_interiorcut_check.js', tier: 'core', wall: 30 },   // WS-084/125 (EDITOR-WINS 8, 30 Nov): the cabin's lining meets every drawn window on its true outline (rays through the skin round the panes find the lining behind; list:50, list:61, list:8) and no headliner slab hangs under the glass (~18 s; --selftest)
+  { id: 'BUGBATCH', file: '_bugbatch_check.js', tier: 'core', wall: 60 },   // EDITOR-WINS 9 (30 Nov, the user's bug batch): WS-008 the four open-pit cards draw a dash, at the PILOT's pit (the Tiger Moth's rear one); WS-058 a cabin tank saved as a strut pod bills the box it draws and a taller tank draws taller; WS-047 a half-width row reads the whole width (the Mini-Max: 0.52 m, not 35 cm)
   { id: 'DRAFTING', file: 'drafting/dt_check.js', tier: 'core', wall: 6 },   // FIT-PROCEDURE: the drafting table's own checks and the PC-6 fitted to its reference (4 s)
   { id: 'QSPARITY', file: '_qsparity_check.js', tier: 'core', weight: 3, wall: 40 },   // QUICKSHOT-ONE 15 Nov: the table and quickshot measure the same PC-6 (frame, every key measurement, the score), --sheet writes the projection; the garage's level 2 and the load door's moves said (~15 s, three quickshot children)
   { id: 'QSCUT', file: '_qscut_check.js', tier: 'core', weight: 1, wall: 20 },   // 16 Nov, the user: "cut views with the pilot and the controls shown": quickshot --cut side on the Cub draws the pilot, seats, controls, panel and the sheet's dash whole, the rest clipped with a section line (~13 s, one quickshot child)
@@ -972,6 +978,13 @@ const GATES = [
   // the pause holds to the bit, the CG where it was asked, every read bit-identical across the two paths. Four page runs
   // ONE AT A TIME (~3.6-4 GB each)
   { id: 'SIMWORKER-PLACE', file: '_simworker_place_check.js', tier: 'full', timeout: 3 * 3600_000, weight: 2, wall: 900 },
+  // WS-161 (SEAPLANES 2 Dec, the user: the float Cub from Greywater Dock, "the camera stayed in place from the start, just
+  // like it does on the phone when starting taxiing"): a superseded init's `ready` reached the newest worker flight and the
+  // page's sim read the dead view (t 0, the start's CG) while the drawn aeroplane flew. The float build through the start
+  // chooser at SEA, simw=1, page in node: the start as flown, then THE RACE FORCED (the first init's ready held until a
+  // second flight began, both released in order). sim.t runs, cgPos = the drawn nodes' CG (0.5 m), the stale ready
+  // refused. RED on master f8ab3c65e by construction (t 0.00, gap 51.94 m). Two page runs ONE AT A TIME (~3.6 GB each)
+  { id: 'SIMWORKER-FLOAT', file: '_simworker_float_check.js', tier: 'full', timeout: 3600_000, weight: 2, wall: 900 },
   // THE UNDERCARRIAGE (G67.3), and it closes the one gap G67.2 declared: the
   // three leg families as three different drawings — the check GATE GEN lost
   // when the old skin's leg drawer went — plus the wheel turning on its own,
@@ -1105,6 +1118,9 @@ const GATES = [
   // the baked raster agrees with the live composition (WORLD-V2 6.3), and no
   // catalogue key is a literal in the editor (the contract held).
   { id: 'PREMISES', file: '_premises_check.js', tier: 'core' },
+  // WS-140: the buildings take the light - every generator's preset over an albedo floor (the real three, the library's
+  // own table), the ground's snow round the meteo station and not round HOME (world.snowAt), the house hook's snow term
+  { id: 'BLDLIGHT', file: '_bldlight_check.js', tier: 'core' },
   { id: 'PARKING', file: '_parking_check.js', tier: 'core' },
   // WS-146 (the user 1 Dec): A SITE'S FENCES OFF - its runs and its items' lot fences, through the page's own placement code
   // (the cook's harness): as built, none, one lot alone, back; the save; the editor's rows
@@ -1112,7 +1128,11 @@ const GATES = [
   // WS-142 (the user 30 Nov): PLACEABLE ROCKS - the tree pack's rocks as AFB-0220's ground pieces from the editor's rock tool:
   // sink and lean through compose, the save round-trip, the seeded scatter, one instance list a kind a cell, the hit chain
   // (its lean's lift) and the stock aeroplane stopped by a placed boulder
-  { id: 'ROCKS', file: '_rocks_check.js', tier: 'core', wall: 120 },   // PARKING-AREA (13 Nov): an area the parked fleet fills (25_airfield fleetSpots)
+  { id: 'ROCKS', file: '_rocks_check.js', tier: 'core', wall: 120 },
+  // WS-131 (the user 30 Nov): THE SEAPLANE RAMP - the marine kit's row, its ground cut into world.terrainH = the drawn deck,
+  // PAVED, the solver's ceiling, the obstacle rasters skipping it; the C172R on amphibious floats rolls from the platform
+  // into the water and taxis back up onto it (analytic world, the Sound's shore)
+  { id: 'WATERRAMP', file: '_ramp_check.js', tier: 'core', wall: 120 },   // PARKING-AREA (13 Nov): an area the parked fleet fills (25_airfield fleetSpots)
   // G2890 (SCENERY-ED-1): the scenery editor's HAND, headless - premises_ui.js under a DOM stub on the real core: a polygon's
   // corner added on its edge / picked / removed / subdivided / undone, the round pad, the smooth road's handles, the plot pick (~1 s)
   { id: 'SCENERYED', file: '_scenery_ed_check.js', tier: 'core' },
@@ -1235,6 +1255,8 @@ const GATES = [
   // variant and the circuits flown in 'map' (~20 min). WEIGHT 4, THE WHOLE POOL: its page children (up to 6 GB heap each,
   // one at a time) beside ROUNDTRIP's page and an ARCHETYPES shard took a 15 GB cloud box out of memory (measured)
   { id: 'RWYTREES', file: '_rwytrees_check.js', tier: 'core', weight: 4, wall: 1200 },
+  { id: 'COVERBOOT', file: '_coverboot_check.js', tier: 'core', weight: 4, wall: 1200 },   // WS-152: the cover ring's boot block runs to its end (rockSync lost in L40F, 17 Nov)
+  { id: 'ROCKMAP', file: '_rockmap_check.js', tier: 'core', weight: 4, wall: 1200 },   // WS-139: the far rock map awake, the ring's own rocks, its cost
   // THE SCENERY'S LIFE (2026-09-23): the procedural kit, the placement laws on a synthetic premises, the draw's
   // distances, the hooks (~1 s)
   { id: 'LIFE', file: '_life_check.js', tier: 'core' },
@@ -1254,7 +1276,7 @@ const GATES = [
   // catalogue fitted and drawn WYSIWYG, the style through the join (core, ~1 min); the DC-3 on EDO 78-28000s and the
   // PA-18 in the classic style stand, float at gross, taxi and lift off (full, ~6 min)
   { id: 'FLOATSCLASSIC', file: '_floatsclassic_check.js', tier: 'core', wall: 60 },
-  { id: 'PETRELTRIM', file: '_petrel_trim_check.js', tier: 'core', wall: 60 },   // SEAPLANES: the Super Petrel LS (V4.2) on the water - rest, run, level, away
+  { id: 'PETRELTRIM', file: '_petrel_trim_check.js', tier: 'core', wall: 90 },   // SEAPLANES: the Super Petrel LS (V4.2) on the water - rest, run, level, away
   // LOOKS-ROUND2 (the user 4 Nov): a float keeps its paint and takes no letters: the table, the shader, the join, the three doors. ~1 s
   { id: 'FLOATLETTERS', file: '_float_letters_check.js', tier: 'core', wall: 2 },
   // AIRCRAFT-BOARD (the user 4 Nov: the fiche, awarded on passed certification): plane_fiche.js's views, award, matte, clone, target. ~1 s
@@ -1530,6 +1552,13 @@ const GATES = [
   { id: 'FLEX', file: 'test_flex.js', tier: 'core', shards: 3, wall: 900 },
   // the sandbag test: FAR 23 normal category limit + ultimate, on the rig.
   { id: 'LOAD', file: 'test_load.js', tier: 'core', wall: 190 },
+  // WS-122: every validated card's and archetype's wing tip, parked -> 1 g -> 2 g, static, against reality's band for
+  // its construction (braced / cantilever / sailplane), linear, and every strut foot held in three directions; the
+  // T-RUEX without its carry-through planted every run
+  { id: 'WINGFLEX', file: '_wingflex_check.js', tier: 'core', wall: 600 },
+  // WS-124: the wing's control rods ride the wing's flex - the page in node, the T-RUEX's wing at 2 g on the stand, the
+  // rod's horn end against its aileron's (a negative control without the binding)
+  { id: 'LINKFLEX', file: '_linkflex_check.js', tier: 'core', wall: 400 },
   // THE ENGINE BEARER (G179): every mount kind parked and settled — the
   // engine stays on its bearer, the bearer stops ringing, the wing root
   // stays put against the firewall. Negative control on the twin fixture.

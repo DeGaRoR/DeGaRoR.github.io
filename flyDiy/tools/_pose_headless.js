@@ -137,13 +137,15 @@ function surfHinges(S, objects) {
     if (!pts.length) continue;
     const line = J.cageSurfLine ? J.cageSurfLine(surf, { FIN: W.CAGE_FIN, STAB: W.CAGE_STAB, FIN_GEN: W.FIN_GEN }) : null;
     const hplane = line && J.cageSurfPlane ? J.cageSurfPlane(line, toModel) : null;
-    const h = J.cageSurfHinge ? J.cageSurfHinge(pts, surf, { cant: W.CAGE_STAB ? W.CAGE_STAB.cant : 0, hinge: hplane }) : null;
+    const allMove = !!(W.CAGE_STAB && W.CAGE_STAB.allMove);   // STABILATOR: the join's own quarter-chord pivot
+    const h = J.cageSurfHinge ? J.cageSurfHinge(pts, surf, { cant: W.CAGE_STAB ? W.CAGE_STAB.cant : 0, hinge: allMove ? null : hplane, allMove }) : null;
     if (!h) continue;
     const S2k = surf.replace(/2$/, '');
     const which = S2k.startsWith('ail') ? 'aileron' : S2k.startsWith('flap') ? 'flap'
                 : S2k.startsWith('rud') ? 'rudder' : 'elevator';
     const ft = spec && spec.controls && spec.controls.flap;
-    const k = travel ? travel(which, ft && ft.type) : 0.45;
+    let k = travel ? travel(which, ft && ft.type) : 0.45;
+    if (which === 'elevator' && allMove && W.CAGE_STAB.stabUp > 0) k = W.CAGE_STAB.stabUp * Math.PI / 180;   // STABILATOR: its travel
     const wRec = WGs.find(w => w.name === surf);
     hinges[surf] = { pivot: toCage(h.pivot), axis: V3.nrm(toCage(h.axis)), drive: h.drive, sgn: h.sgn,
                      drive2: h.drive2, sgn2: h.sgn2, k, hingeFrom: h.hingeFrom,
@@ -205,6 +207,16 @@ function flexField(S) {
   return { inBox, dyAt, zR, semi, tipY, band: [zLo, zHi], yMin };
 }
 
+// WS-124: the page's link rule, one function for both (the core's 50_model_codec; a global in the page)
+let RIDES = null;
+function linkRides(surf) {
+  if (!RIDES) RIDES = (typeof linkRidesWingFlex === 'function') ? linkRidesWingFlex
+    : (typeof window !== 'undefined' && typeof window.linkRidesWingFlex === 'function') ? window.linkRidesWingFlex
+    : NODE ? require('./flight_core.js').linkRidesWingFlex : null;
+  if (typeof RIDES !== 'function') throw new Error('_pose_headless: linkRidesWingFlex is not in this core');
+  return RIDES(surf);
+}
+
 function poses(S, objects) {
   const W = S.W || {};
   const H = surfHinges(S, objects);
@@ -219,6 +231,10 @@ function poses(S, objects) {
   if (FX) list.push({ name: 'flex', label: 'wing flex (synthetic parabola, tip ' + (FX.tipY * 1000).toFixed(0) + ' mm, box |x| >= ' + FX.zR.toFixed(2) + ')',
     apply: o => {
       if (o.kind === 'prop' || o.kind === 'eng' || o.kind === 'cockpit') return null;
+      // WS-124: a control link rides the wing's flex ONLY by the page's own rule (50_model_codec linkRidesWingFlex,
+      // app.js linkRigs) - a tail run keeps its anchor. It was every in-box link here while the page flexed none, so
+      // this pose showed the aileron rods following a wing the flown one left them under
+      if (o.kind === 'link' && !linkRides(o.surf)) return null;
       let moved = false;
       const out = new Float64Array(o.base.length);
       if (o.kind === 'strut' && o.ud.strutMembers && o.ud.strutMembers.length) {

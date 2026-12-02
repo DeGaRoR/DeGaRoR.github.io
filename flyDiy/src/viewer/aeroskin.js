@@ -2345,13 +2345,16 @@ const AERO_DEC_DEF = {
   // that's about the only part all planes share, and it's nice, flat and
   // visible"). Place 3 in STICKER_PLACES; the rear fuselage (0) was the first
   // cut and it is the one panel a pod, a rod boom or a twin boom may not have.
-  stkOn: 1, stkPlace: 3, stkL: 0, stkC: 0, stkSize: 0.12, stkRot: 0,
+  // WS-071 (the user, 30 Nov: the leftmost clipped, "too much spacing between them ... options to move them and dispose
+  // them better"): stkGap the gap between two (metres; 15 mm), stkRows 0 = the fin's fit picks one, two or three rows
+  // (stickers.js stickerFit: never past the fin's edge), 1-3 = that many
+  stkOn: 1, stkPlace: 3, stkL: 0, stkC: 0, stkSize: 0.12, stkRot: 0, stkGap: 0.015, stkRows: 0,
   // A9: THE MASTER — the AIRWORTHY roundel, worn when the whole certificate
-  // is held; its own place and size (250 mm), cosmetic like the strip's.
-  // THE REAR FUSELAGE UNDER THE REGISTRATION (place 0): the strip's own
-  // first cut, proven to take a decal (G208.2); 'the nose behind the cowl'
-  // was tried first and lay under the D.112's cowl (measured 2026-09-21).
-  mstOn: 1, mstPlace: 0, mstL: 0, mstC: 0, mstSize: 0.25, mstRot: 0,
+  // is held, cosmetic like the strip's. WS-071 (the user: "it should be the same size as the other ones ... a little
+  // colored logo inside"): 120 mm, its wings coloured, and IN THE STICKER ROW by default (place 5, stickers.js
+  // STICKER_MASTER_ROW: the row's first cell, fitted with it). Places 0-4 are the strip's (0 the rear fuselage under the
+  // registration, the A9 default at 250 mm).
+  mstOn: 1, mstPlace: 5, mstL: 0, mstC: 0, mstSize: 0.12, mstRot: 0,
   // G345.1: THE SPINNER'S SPIRAL — a marking, painted by aeroweather.js in
   // the cone's own frame; null colour = white; hand 0 / 1
   spiralOn: 0, spiralCol: null, spiralHand: 0, spiralPitch: 0.10, spiralW: 0.30,
@@ -3213,7 +3216,7 @@ const AERO_VINYL_MARKS = [
   { id: 'bull-moose', name: 'Bull moose', b: [29.7, 35, 234, 196] },
   { id: 'lighthouse', name: 'Lighthouse', b: [2, 26, 198, 244] },
   { id: 'glassy-panorama', name: 'Glassy panorama', b: [2, 14, 318, 148.8] },
-  { id: 'alaska', name: 'Alaska', b: [9, 6, 256, 161.9] },
+  { id: 'alaska', name: 'North Coast', b: [9, 6, 256, 161.9] },   // (GATE NAMES, as the 'alaska' theme: the id stays - livery_marks.js and the tools name it; the shown name is fictional)
 ];
 // A SLOT'S ROWS (`vn<i><field>` in AERO_DEC_DEF; 'stk' is the certification strip's prefix). Off by default. THE FIRST
 // PLACE (the user, 9 Nov: "in the middle of the fuselage"): the editor puts a slot it switches on at the middle of the
@@ -3504,7 +3507,7 @@ function aeroDecalsFor(THREE, D, opts) {
   // certificate. Through a window hook so this file knows no bench.
   try {
     const X = (typeof window !== 'undefined' && typeof window.AERO_EXTRA_DECALS === 'function')
-            ? window.AERO_EXTRA_DECALS(THREE, D) : null;
+            ? window.AERO_EXTRA_DECALS(THREE, D, list.slice()) : null;   // (WS-071: the markings already placed, which the stickers keep clear of)
     if (X) for (const p of X) list.push(p);
   } catch (e) {}
   // THE BUDGET (LIVERY-STICKERS, the user's cap of 15): the fixed markings and LIVERY-TEXT's pieces first (`list`, never

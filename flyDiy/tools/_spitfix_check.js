@@ -120,5 +120,6 @@ console.log('BALLAST');
   }
 }
 
-console.log('GATE SPITFIX: ' + (fails ? 'FAIL' : 'PASS') + ' (' + (checks - fails) + '/' + checks + ')');
+console.log('  ' + (checks - fails) + ' of ' + checks + ' checks');
+console.log('GATE SPITFIX: ' + (fails ? 'FAIL (' + fails + ' of ' + checks + ')' : 'PASS'));   // (run_gates reads ^GATE SPITFIX: PASS$ exactly)
 process.exit(fails ? 1 : 0);

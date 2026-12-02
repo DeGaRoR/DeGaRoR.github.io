@@ -203,6 +203,10 @@ before every battery so stale hand-edits get overwritten, loudly.
   parts list's Reference > Figures form and the shared sheet store; blueprint.js's desk writes it; bp_view.js is the
   garage's BLUEPRINT VIEW (its button on the top bar; instant both ways): the build's outline over its blueprint,
   side / top / front, live. GATE REFBLOCK, tools/bp_view_rig.js. tools/DRAFTING_TABLE.md "ONE REFERENCE".
+- `src/viewer/ref_wizard.js` (REF-WIZARD 4) - "new from ref": no controls of its own - one line at the head of the
+  properties column and, per step, what the column shows (Figures cut to the quick figures, the Blueprint section, then
+  the blueprint view with the rows cut to the step's: editor.js EDITOR_GUIDE). The view itself has only its three
+  tabs; its opacity / nudge / re-snap are Blueprint-section rows. tools/ref_wizard_rig.js. DRAFTING_TABLE.md "LITTLE UI".
 - `tools/make_probe.js` — renderer measurement instrument (hand-pumped frames,
   GL draw counters, before/after against the previous commit's viewer, and
   handles on scene/renderer/camera/WF that are otherwise sealed in app.js's
@@ -298,6 +302,32 @@ the framework stays infinitesimally rigid throughout.
 Verdict: finiteness, determinism, and `doubling >= 1.80 everywhere`. Deflection
 bounds are still NOT asserted — they would be preferences until argued about.
 See STRUCTURAL REALISM.
+GATE WINGFLEX (WS-122, core, ~8 min on a loaded box, `tools/_wingflex_check.js`) is the one that ASSERTS a bend: every validated card
+and every archetype, static (no world, no aero): parked on its wheels, then the spar stations carrying 1 M g and 2 M g of
+lift (net zero, it floats), the outermost WF/WR against the cabin's S1/S2 rings along the body's up. Bands are
+reality's by construction, written before the fleet was measured: braced (strut / wires / interplane) 1 g - park
+<= 1.0 % of the semispan, cantilever <= 2.0 %, sailplane (role glider or AR >= 16) <= 6.0 %; |park - jig| <= half the
+band; linear, (2 g - park) / (1 g - park) in [1.6, 2.3]; and every lift-strut foot held in three directions (the
+smallest eigenvalue of sum(d d^T) of its non-strut members >= 0.10). THE INSTRUMENT, as it had to be built: the
+n g states in a second sim let go in the air with every rigid-body motion taken out after each step (the free-free
+static: on its wheels the gear springs' release pitched low wings 40-65 deg and every low wing read NEGATIVE), the
+lift's front/rear shares put over the CG (moment-free), lift and extra weight along the body's up; it reads the
+flown figures (Jodel 1.38 % static / 5.1 cm flown, C172-alike 4.0 / 3.9 cm). A RATCHET like CLIP's
+(`tools/fixtures/wingflex_baseline.json`): the first fleet run found wings outside reality's band that are not
+WS-122's - the Super Petrel 1.79 % (braced), the motor glider 2.81 %, the Archaeopteryx (parks on its wingtip skid),
+the LS4 6.04 %, the DA62 2.13 %, the trimotor and four-engine 1.3 % (braced), linearity off on the Tiger Moth,
+Skymaster, twin bush, four-engine - each printed KNOWN every run, red only NEW or WORSE; the lint is never known;
+`--rebase` only on purpose. That list is debt, owned by its cards' chantiers. Its selftest, every run: the T-RUEX with the
+WS-122 carry-through taken out is red on the band, the linearity and the lint. Why it exists: the T-RUEX
+(builds/cessna172r_2026-11-08.json, the A-post strut foot `bracing.strutFoot`) bent 93 cm parked -> 1 g with GATE
+GEN's rank test green (the strut fan closes the rank) - its feet were tied in the side wall only (two ties ALONG the
+longeron, one up the frame), so the strut's outboard pull had no member to go into. 61_gen_frame now ties both feet
+by a cross tube and a floor diagonal each (the 172's carry-through): 4.8 cm, linear. Full rank is not stiffness.
+GATE LINKFLEX (WS-124, core, the page in node, `tools/_linkflex_check.js`): the wing's control rods ride the wing's
+flex. app.js posed a link by its hinge only while its aileron took the flex added, so the rod hung at its jig place
+under a bent wing (the user's "small piece that does not move with the wing"). The rule is one function,
+50_model_codec `linkRidesWingFlex` (ail / flap / brk), read by app.js's linkRigs and GATE CLIP's flex pose
+(`_pose_headless.js`); CLIP also reds any part drawn on the wing that the flex pose leaves behind (DETACHED).
 GATE LOAD (appended after FLEX, ~16 s) is the SANDBAG TEST: FAR 23 normal
 category limit (+3.8 g) and ultimate (+5.7 g), bags over the wing strips,
 fuselage bolted to the rig, deflection from the unloaded jig shape, for all four
@@ -320636,6 +320666,127 @@ The user (1 Dec ~01:15): "there are still no option for removing the fences arou
 - FRAMECOST by value (PERF-LEAD GO 1 Dec; censuses in flydiy-notes/evidence/fc-bisect-1201, the log L40T_framecost_144c60dfc.log): draws.main cub 1425/1546 -> 1295/1416, cessna 1461/1580 -> 1326/1445 (WS-126 -239, scenery 24/30 +108); cb.onBeforeRender 241 -> 2; texSubImage2D and uniform bytes down. UP and tied by a census of master + scenery-ship-30 alone: the town step's grHeight 339 -> 134 k and 238 draws, tris +1.6 M, the world build's terrainH / grHeight / +57 MB buffers (the user's content), and updateMatrixWorld +20 % a frame = WS-154 NAMED (freeze the new sites' static objects; the scenery clean-up ready). NOT scenery, to tie: stand uniform4fv +138, uniform2f +14, rollout:click links 3 -> 7 - likely perf-lead-20 (PERF-LEAD).
 - Train fixes (9c6da1a88, 144c60dfc): UISMOKE stub, the weather-surface validator, SOFTGROUND / SNAPSHOTS / POD / STOL re-pins with reasons. Re-run on the final tree: UISMOKE x3, SOFTGROUND, SNAPSHOTS, GARAGEBUGS(-PAGE), SCENERYED, MEDIA, BUILT, COMMITHYGIENE PASS; STOL / POD / CONTRACTS (4, was 6) / CONTACT / PREMISES (the user's a44 overlap + High Lake float) = master's own or named.
 
+## MASTER-GREEN green-4 - master's old reds, triaged; the orphans fixed, every re-pin with its reason (cloud session, 22-24 Nov 2026; claude/ready/green-4 on L40K 56047b34e)
+
+The triage of master's core reds (61 at train L40h) and its running table: flyDiy/reports/MASTER-GREEN.md on
+claude/master-green (gate, class REAL / PIN / FLAKY, cause, owner, fix, status, with the bisected commits). This ready
+carries every fix the table marks green, each its own commit; each re-pin names the change that moved its pin:
+- stale pins: GROUNDQUERY, ACCEPT (hudWind, hudGear, the LS4's hudBrakeWater, ctlStrip), WINGSTRUCT, TREES, SHADOWSKY,
+  LAKEBED (and its L40J shared ground program), MICRO and GAMEPREM for this branch's own fixes; ENERGYBASE (HULL-B50,
+  ELECTRIC-TRAINER), ENGINE (ENGINE-DIALS A) and SKIS (below) re-blessed; ROUGHWHEEL's self-test row C;
+- source fixes: NODUMMY (atD -> atDeg), SAVE (skiPos a view key), STORAGE (PREM_STORE.spots follow the pack), STAGES
+  (stageRestore keeps the entry's key order), ASSETS + MEDIA (design_cub's two copies, a dead thumbnail row; the cowl's
+  two materials through MATLIB with L40K's owner tags, never throwing without matlib.js), CANDIDATES (the cars reached
+  through vehicles.json, as FLAGSHIP's choice b says; jodel_geo's hidden "next" row), NAMES ("Alaska" -> "North Coast",
+  the id kept);
+- THE DEFAULT-ROW LEAKS: ELECTRIC-TRAINER's four rows (L40h) and CESSNA-REFIT's three cowl rows (L40J) had no
+  CAGE_DEFAULT_ABSENT entry, so every build the load door joins gained keys, and its certificate's fingerprint, the
+  parked bake's, the certificate store's and the procurement's keys moved. Absent at their defaults again: they stand.
+- THE CORE'S MATH: 44 stray Math.sin / cos / pow sites on CORE_MATH (tools/_core_math_sites.js: 0 stray on L40K).
+- THE SOLVER (src/core/30_solver.js): on the rough ground's tandem cam the slope's normal read the cams' mean against raw
+  terrainH (a false slope at every stone; ~4 % of the grade on a slope) and the tangent branch dropped the stone's push.
+  ROUGHWHEEL A and SLOPE (row 1: +7.3 % -> -1.4 %) green.
+- GATE SETUPS OLDER THAN A RULE: DESTTO's career Cub flies a maker's airframe, after asserting CERT-GATES' refusal of an
+  uncertified one; LOAD and FLEX assert the soft shell's designed fold (the user 12 Nov: "it should crumble").
+- SKIS on L40K: seven defs lose the seven leaked rows; the Jodel's sheet and steps moved inside L40K at the merge of
+  ls4-arch-2 (2b2a52772): node builds the Jodel at the page's 469.732 kg (JOINPARITY's side).
+- STOL's capture re-taken on this tree: the cards unchanged; the six builds' specs lose the leaked rows; every physics
+  digest of the six builds is plain L40K's to the digit (L40K's capture was LS4-ARCH's tree's).
+- L40K's OWN REDS fixed here: the LS4's parked-footprint row [7.5, 0.8, 5.1] (TAXICLEAR 1; the envelope unchanged), the
+  LS4's airbrake handle finish (SKINMAT), LIVERYSET's metal Cessna path (ONE-CESSNA moved it), STARTER reading each door's
+  own body (applySpec's build() past the old 3000 window), TOW's page row admitting the winch's launch name.
+Every other red has its owner and its cause in MASTER-GREEN.md (LOAD's glass: HULL-B50, bisected; DESIGNCHECK's shell
+calibration; FLEX's tail-arm truss; the spitfire card's tail wire snapping at rest; TERRAINMATCH's lattice over a kinked
+junction ease; DMGINST's guard one frame later; the Pilot and Deform rows).
+
+## WS-131 - THE SEAPLANE RAMP (30 Nov 2026; A0-RAMP helper; branch claude/ws131-water-ramp off L40R ce878c683)
+The user (30 Nov): "a simple asset, but well made ... a ramp for going into or out of the water for amphibious planes ... A flat part as a platform to start from, then a slope getting into the water."
+- THE ROW: MARINE_GEN kind 5 'seaplane ramp' (tools/_marine_gen.js), preset 'seaplane ramp' (cat 'airport s'): RAMP_DEF rampW 12, padL 15, padH 1.2 m over the water, grade 1 in 9, toeD 1.0 under it (slope 19.8 m, derived), rampMat concrete|timber, kerbs 0.18 m, bollards. RAMP_DEF stays OUT of DEF: every placed pier's P resolves over DEF and the island's cook keeps that P byte for byte. Placed like any harbour item (the scenery editor's sites palette); the site inspector shows an entry's `knobs` (generic: [key, label, min, max, step, choices]) as sliders into the item's P.
+- THE GROUND IS CUT, NOT AN OBJECT: the entry's ground.need 'slip' -> 27_premises siteShelves -> modifier kind 'slip' (item-frame rect; level from x0 to xb, linear to the toe at x1; the profile carried past the ends; smoothstep feather, the bank law; bound/covers for the solver's ceiling) + a PAVED surface polygon. The wheels roll on world.terrainH = the drawn deck (DECK_LIFT 2 cm over it); floats meet waterH past the toe (the island's sea is composed ground <= 0.05). The water an item reads may be named in its frame (entry.waterAt -> placeSite and siteShelves alike): the ramp reads it at its toe (at its middle a stream reach answered 0.487 on Jolene). waterAt's ring sampler hoisted to waterAtOf(world, F). A toe on dry ground / no water within 160 m is an ISSUE.
+- THE DECK IS NO OBSTACLE: its bags (slab, planks) carry userData.hitGround; render_premises shapeOf, premises_build packedShape and premises_cook shapeOfBuilt skip them (a 1 m column grid of a slope is a staircase).
+- COST: concrete 152 tris, 2 draws (slab + steel bollards); timber 384 tris, 3 draws; kit materials (no new program); the kit's tide mark (tide 0.35) darkens it under the water.
+- GATE WATERRAMP (tools/_ramp_check.js, core, ~2 min): the row; on JOLENE (the analytic world's base water holds no sea: every marine item there reads none) the ramp on a beach found along a harbour item's line from the fixture: ground = drawn deck (207 points, 2.0 cm), level/slope, PAVED, water past the toe, the ceiling; the Cessna floats card with the garage's amphibian row (cage.fltAmph 1, the load door) rolls from the platform into the water and floats off (19 s), and taxis from 15 m out up onto the platform and parks braked (21 s). RETRACT's grafted 172R-on-floats spec drowns its prop at rest on the SEA lane (hub 0.90 m, D 1.905) - not a taxiing aeroplane. FAILS on master (no row).
+- PREMCOOK: premises_build.js's edit moves the page hash -> re-cooked (jolene; the places cells byte-identical).
+
+- WS-131 FIX (1 Dec, claude/ws131-ramp-fix; the stills of 30 Nov showed two look defects): (a) THE APRON - the 'slip' modifier's rect is the deck grown by `pad` (3 m: the kit's APRON, the core's SLIP_DEF.apron) on every side, the profile the deck's own (level behind, the slope's line past the toe): the page's ground near a premises is a 2 m lattice (0.5 m round the aircraft) and a lattice triangle touching the deck has every corner within 2.83 m of it, so none chords the uncut bank over the slab (before: up to 34 cm over the platform's back edge). (b) THE FIRST WORLD - the marine kit is LAZY: world_boot's first makeWorld composed the record with no catalogue entry, so no cut, and the cover ring planted its tufts on the uncut bank (they floated over the dug ground once the renderer recomposed). 27_premises CORE_GROUND['marine/seaplane ramp'] (+ the core's slipOf, the kit's twin) answers siteShelves when the catalogue has no entry: the cut is in every composition from the first (the page's, the physics worker's, a gate's); the item itself still waits for its kit. GATE WATERRAMP 2b: the 2 m and 0.5 m lattices (both phases) never over the deck; composed with NO generator, the same cut to the mm and no item; the twins equal (the preset and two wild ones). FAILS on the merge before the fix (3: 221 points over, no cut, no twin).
+
+## EDITOR-WINS 8 - WS-084 the interior's cut round drawn windows, once for good; WS-125 the black bar under the Cessna's back windows (30 Nov)
+- THE USER (30 Nov, the T-RUEX from behind the cabin): "there is a black bar at the bottom of the back windows of the cessna, and the issue with the coarse cut of the interior by the drawn windows remains, didn't we already fix that? Let's fix that once for good". The register's WS-084: clean outside, blocky inside, "fix the interior cutting algorithm generally, not just individual presets".
+- WS-084 CAUSE: the window knife leaves triangles and n-gons round every drawn window; every lining selection in cageInterior copied QUADS ONLY (`f.v.length !== 4`): the metal toele, the wood plywood, the cloth, the door panels, the headliner / wall-trim split and its recolour. Each lining stopped at the last whole quad: a stepped hole with the skin's bare back in it. LINER-NGON (17 Nov, the Virus) had let n-gons into the COMPOSITE shell only - why the Velis type was clean and the Cessna (metal) and the Chinook (cloth) never were.
+- WS-084 FIX: ONE RULE, `lineable(f)` (any polygon with 3+ corners) and `polyN(p)` (a quad's normal from its diagonals as before, bit for bit; an n-gon's by Newell), used by every sheet lining. The wooden posts (liner, a solid) and the composite's doublers stay on quads; their n-gons get the sheet lining.
+- WS-125 CAUSE: the 13 Nov van bug on an aeroplane: the cabin side's shoulder under the glass (list:50: |x| 0.7, y 0.43-0.54, under glass whose sill is 0.44-0.49) has its outward normal up, passed as CEILING, and the padded headliner slab hung under the sill. VAN-TOW-2 had kept the van's fix (30 cm under the crown) to cars - on the 172 that rule would also cut the real padded roof, which dips to y 0.81 at the windscreen's corners.
+- WS-125 FIX: an aeroplane's ceiling is above HALF the cabin side, (bandY + crown) / 2 (list:50: 0.686); a ledge under it keeps its skin's lining, in the wall trim's colour. Cars keep the van rule bit for bit.
+- GATE INTERIORCUT (new, core, ~18 s, --selftest): rays through the skin round every drawn window (3/10/25 mm off the pane's outline, inward) must find the lining behind; and no headliner slab under the cabin's mid height. Master -> branch: list:50 2196 -> 0 of 2513 rays on bare skin (slab 0.431 -> 0.815); list:8 1445 -> 0 of 1875; list:61 0 -> 0 of 1912; the selftest (a quad-only lining) red, 2197. The shed's stock chinook has no drawn window (reported, not judged); the user's STOL card is not in git (checked by hand in the stills).
+- GATE KNIFE re-pinned (A0 30 Nov): "WS-084: the cabin linings copy the knife's triangles and n-gons round every drawn window (they stopped at the last whole quad); loops unchanged; and WS-125: an aeroplane's ceiling is above half the cabin side (the sill shoulder no longer passes as roof); cars keep the van rule bit for bit". 18 of the 22 items move, EVERY loop identical, e.g. list:50 54652/31366 -> 55142/32048 (WS-125 alone: -112/-108 on list:50 only). The record's 5 new items (list:8 and 4 test copies) were NOT added: the corpus keeps its 22.
+- SAVED BUILDS THAT MOVE: every build with drawn windows on a metal, wood or cloth section gains lining faces (drawing only); list:50's headliner loses its sill slabs.
+
+## EDITOR-WINS 9 (30 Nov): the user's bug batch, first three - WS-008, WS-047, WS-058 (ready claude/ready/editor-wins-9)
+- WS-008 CAUSE: an open pilot pit (cpOpen, G3511) has no windshield/waistband edge and no dashRim, so cageInterior's dash pass found no base and drew nothing: the Tiger Moth, the Stearman, the Camel and the roadster had no panel.
+- WS-008 FIX: the emitter records openForePil, the fore coaming arc of the opening the PILOT sits in (S.open.pilotAt: 'cp', or 'pax'+(bays-1) for a rear-seat pilot by the crew's crewPilotRear rule), carried by seamKeys through the subdivision; the dash pass takes it after wsBase and dashRim, before the windshield/waistband owners. Closed cabins never record it. crew_cut clash master -> branch: tigermoth 1560 -> 1169, camel 1124 -> 0, stearman 145 -> 145, roadster 78 -> 79; the Tiger Moth's remainder is master's own crew panel at the rear pilot's knees (z 0.90-1.01).
+- WS-047: a half-width row (label matches CAGE_HALF_ROW) reads out the WHOLE width in metres through CAGE2.cageLenReadout (the editor's row; the phone's bar shows its text). Mini-Max: "≈ 0.52 m wide" (sheet 0.53 m), was "≈ 0.26 m".
+- WS-058 CAUSE: a tank in a non-strut bay kept the strut pod's ogive form: drawn as a W x W x L box, billed as a W x H x L spindle at 0.55 - the height row changed litres only. FIX: off the strut it turns into the box it was drawn as (H = W, written back); an ogive's litres use W for H. The user's STOL card (not in git): drawn unchanged, 54 -> 47 L; raising H now draws taller (red past 0.28 m: 12 mm into a frame tube - a true verdict). No build in git moves (3 ogive vessels in 166 files, strut pods, no dims).
+- GATE BUGBATCH (new, core, ~60 s): rows per WS number; branch PASS, master FAIL on every fix row. The later batch items (WS-009, WS-013/129, WS-077, checks WS-016/017/032) add their rows here.
+## BUGS-LOOKS-1 (AIRCRAFT-LOOKS, 30 Nov) - WS-034, WS-071, WS-073 - ready claude/ready/bugs-looks-1, on ws123-pillar
+
+The user's bug batch (30 Nov, via A0: "let's get going on these 15 ones first"), three for AIRCRAFT-LOOKS.
+- WS-034 LIVERY-SWATCH: the livery card's three chips read paint.trim / paint.base, which no row edits any more. Core
+  liverySwatch (66c_livery.js): the global tone, then the first two tones of the kit layers on (each new, not the global),
+  trim / base when no layer is on. GATE LIVERYSET SWATCH (+ selftest). LIVERYSET's 'metal' fixture path follows ONE-CESSNA's
+  move (it threw ENOENT in every clean tree). Its selftest 'the key loses the paint job' is GREEN (blind) - old, unmasked.
+- WS-071 STICKER-FIT: the strip reserved six cells (0.87 m) on the fin's chord, and the fin was measured from scattered
+  vertices (the Cessna's read 6 mm). Now stickers.js rasterises what shows from the strip's side (+x, the front face wins:
+  a fin marking face against the rudder, the fuselage, hardware), packs only the stickers worn, fits one row / two / three
+  at the highest clear height, shrinks only when nothing fits, and keeps 2 cm off the letters already on the fin (the
+  Chinook's C-ICHK: aeroskin passes its placed markings to the hook). Gap 15 mm; rows stkGap / stkRows; the master 120 mm
+  with gold wings, first cell of the row by default (mstPlace 5). GATE STICKERFIT (new, core, ~80 s): 31 bundled cards,
+  1-7 worn, every roundel on a fin face seen from its side and clear of the fin's letters, from the triangles themselves;
+  selftest red. BENCH re-pinned. Stills (SwiftShader) before / after: the Chinook, the Cub, the Cessna, Rufus.
+- WS-073 OFFICIAL-MEDIA: GATE MEDIA asks every official row with a file for its thumb, hero and fiche (two selftests).
+  Eight fiches baked on the GPU (list:38/53/54/61/85, the LS4-alike, both PC-6), with physics pages; the sailPlane's first
+  thumb and hero - plane_shot no longer counts rows the game RETIRED (v8's ringCabW, dum*) as a changed load.
+- TRAP (this session): a GPU waiter armed on a tree still being edited lost its turn (the slot came 40 min early); the
+  slot's restore then rewrote the built core under a running gate (BENCH's fingerprints all null). Arm on a committed
+  tree only; never gate in the tree a slot bakes from.
+
+## WS-141 - A SNOW STRIP IS THE GROUND'S OWN SNOW, GROOMED (A0 agent, 30 Nov 2026; claude/ws141-snow-runway off origin/master 2b6aaae43, not pushed)
+The user, 30 Nov ~21:25, on Ardent Altiport (mt_strip, look 'powder'): "the snow material for the runway is rubbish, it absolutely
+does not blend" - a flat olive-grey rectangle with hard edges on the bright summit snow. WHY (arithmetic, then the gate): the pavement's
+snow class (SNOW-MUD) recolours fine gravel to ~0.70 white, but snow sat in the SOFT surface type with gravel / dirt / sand / mud, and
+the island's saved runway look is the dirt strips' (sfBright 0.34, sfTint 0.2 at hue 0.23, an olive side): 0.70 x 0.34 x the tint =
+linear [0.25 0.28 0.21], opaque, the ground sunk under it. The wheels' snow spray (surfaceColor) took the same olive; a bumpy snow
+strip also painted grass on its ridge.
+NOW (src/viewer/pavement.js; render_world.js pavSnow; world_rail.js names):
+- snow is its own surface type `sn` (LOOK_GROUPS; ten look keys, neutral by default), so no dirt look reaches it, nor its spray.
+- `snMatch` (1): a snow STRIP or PLATFORM (a material polygon: mt_m_platform, mt_m_helipad) shows the ground's own snow under it, the
+  way a grass strip shows the ground (G2570): opaqueDepth Infinity (the patch not sunk, the splat drawn under it), uMacro.w the match.
+  The mesh draws only a groomed WASH (`snPackA` 0.45: the class's packed snow, a shade greyer, smoother normal, a soft sheen) torn over
+  `snEdge` 3 m (a 13 m wander, 2.4 m and 0.6 m breakup: no rectangle), the passes pressed in (the soft path's lanes / ruts / tread),
+  wind DRIFTS (`snDrift` 1, `snDriftW` 2.5 m: lobes off the sides, the windward side's twice the lee's, a lip catching the light), the
+  paint at 15 %, no puddles and no ridge grass. One texel more in the row (uSnow), no new program.
+- THE COVER IS THE GROUND'S: the snow layer's own law (render_world snowA: GROUND.snow +- 60 m, shed off 25-40 deg) per pixel, the
+  snowline in the snow row (uSnow.w; PAVEMENT.setSnowline(THREE, h) re-applies the snow rows - render_world pavSnow on the world
+  look's snowline and the snow layer, 1e6 with it off). Under it the strip is the bare ground with its passes in earth. The FELT
+  surface is the record's, unchanged (A0's call). No new uniform (GATE PAVEMENT's six held), no new program.
+- COST: GATE PROGRAMS green; GATE FRAMECOST's 139 counters equal to master's by value (559 / 595 programs; its red is master's own -
+  the same 60 red lines on master's sources, A/B in one tree), CONTACT and TERRAINMATCH the same (master's own); GROUNDQUERY red on
+  master (27_premises' anchor gone, not this). Load unchanged (no asset). The pavement program's source grows by the snow block:
+  the table text 89 823 -> 93 615 characters (+4.2 %, +39 lines of the map chunk) - its link time (the boot's heaviest) to be read
+  in the GPU stills slot. GATES (rebased on 0a8b2a973): PAVEMENT, STRIPINC, PREMISES, PROGRAMS, WORLDRENDER, UISMOKE, BUILT,
+  COMMITHYGIENE PASS; earlier on 2b6aaae43 also STRIPWORKER, PAVEXACT, MICRO, DUST, SNOWMUDFX, MUDLADDER, GFXLOOK, STRIPSURF PASS.
+- OWED: the stills from the user's angle (the slope below the strip's low east end, looking west up it to the station), before/after.
+- GATE PAVEMENT: three rows (red on master): snow its own type and white under the island's look; a snow strip reads the ground's snow
+  (matched, not sunk, its row, the law in GLSL.map, the shared snowline); its edge blends (snowWashTwin, the wash's CPU twin: at most
+  snPackA, no step at the edge, 10-90 % over >= 1.5 m, its line wandering >= 0.4 m). And one row that NO OTHER SURFACE MOVED: every
+  other class as a strip, a road and a polygon under the island's look - its row less uSnow, sink depth, side and dust colour - equal to
+  master's (tools/_pave_rows.js; golden tools/fixtures/pave_rows_master.json, captured off 2b6aaae43). LOOK_KEYS 40 -> 55.
+
+## READY ws134-hung-pod (FLAGSHIP, Tue 1 Dec 2026; on master 64d9b4c6e) - claude/ready/ws134-hung-pod
+- L40S's GATE TOW, CIRCUIT archaeopteryx: released at 22 m since WS-068's axes (the weak link, 6 kN at 11 s), at 95 m before. CAUSE: the axes frame (refs.attAft) went on every rod boom; on a HUNG POD (fuse.hang: the Archaeopteryx, the Lazair) the "box" is the pod swung under the mast. The line on its CG release turned it; the tow hands read the pod's pitch, held de -0.70, and the glider went to 75 deg.
+- FIX (61_gen_frame refs): attAft only on a rod boom that is not hung. The hung cards fly noseFrame -> tailMid, as before WS-068.
+- PROOF: every archetype (69) and every test copy (44) built on master and on master + fix: identical but the Archaeopteryx and the Lazair (attAft dropped, their defs back to pre-axes); the floatplane and 8 test copies fail the probe's hash in BOTH trees. GLIDE PASS. TOW: CIRCUIT archaeopteryx back to its L40R line word for word (released at 95 m ... capsized); ALTIPORT, PAGE ('plate') red as on every train since L40N.
+- THE 95 m RED IS THE CARD'S: the joined Archaeopteryx's static margin -8.4 % MAC (CG aft of the neutral point; -11.6 % on 15 Nov, before the pack moved). The user's 15 Nov ruling: the wing moves only after the user sees the numbers - not touched.
+- WS-135 (ul1's taxi stab roll) is not the same cause: ul1 is no hung pod.
+
 ## SCENERY-CLEANUP - THE USER'S 1 DEC CLEAN-UP OF JOLENE (A0 agent, 1 Dec 2026; branch scenery-cleanup on claude/ready/scenery-ship-30 e7259553f, for L40U, not pushed)
 The user (1 Dec, via A0): "the plough you can definitely remove. You can also remove the F104, and we can actually remove all the
 scanned assets that we have in that category, like the beach bunker, the derelict cement structure ..., the old factory ... We can just
@@ -320673,6 +320824,90 @@ o155 rows; STAGES 3's camp / o155 / o167 / glider rows; STAGES 7 green. STILL RE
   - STAGES 1 / 2 and PREMISES 14a / 14q: w7 / w16 / w17 / w18 under 6 m (base L40R; master's WS-145 makes it a warning). PREMISES 14e
     (a float at (6151, -5556), nothing within 2.7 km moved), STORAGE (w4 12 vs 0, the older row), CONTRACTS (c172 certificate,
     minedock / resort stage 0, the mine street), NAMES (Alaska), CONTACT - as on (24) / (30).
+## READY ws068-mount (FLAGSHIP, Sun 29 Nov 2026; on master L40P e58dfaa99) - claude/ready/ws068-mount, for L40R. WS-068 stays OPEN (partial fix: the engine)
+- THE USER (29 Nov): the Chinook's "severe shaking ... the engine shakes fore aft"; their chinook_modified_5 moved the engine block 33 cm fwd / 35 cm down to stand over the cabin's last ring, and the plain pusher mount (61_gen_frame) ties the ENG pair to ONE ring: all four bearers within 5 deg of vertical, a mechanism along the thrust line.
+- FIX (61_gen_frame, pusher branch): when the nearest ring's bearers lean under ~17 deg fore-aft, the pair is also tied to the neighbour ring's TOP corners (4 steel bearers, billed as bearers). A mount that already leans is its bytes. (All four corners of the second ring were tried first: +4.95 kg aft, REALBAND's min static margin 0.83 -> 0.24; the lower two carried little.)
+- NEW ROW aid.mount (64c, safe tier): the engine's bearers' stiffness share along the thrust line (sum k (d.x)^2 / sum k), FAIL under GEN_AIDS.mountShare 3 %. Fleet: stock Chinook 25.8 %, push-pull fixture 4.7 % (the lowest), Twin_busher_4b 6.3 %, Archaeopteryx 53 %, Stearman 74 %, Cessna 64 %, Cubs 85 %; the user's one-ring mount 0.8 % FAILS. Wing nacelles' up-down 0.2-2.5 % is reported, not judged. GATE AIDS: MOUNT section (row, one-ring fails, flown 3 mm under full thrust vs 168, 0 mm left after a kick vs 52).
+- AIRBORNE, a real page (headed, RTX 3080; shake_rig2: Expert AP circuit then a hand pass), the user's chinook_modified_5, the engine's fore-aft offset from the cabin, full range (p1-p99):
+    master e58dfaa99: stopped 101 mm (0) | taxi 541 (303) | in the air 536 (381), the median 25 cm FORWARD of its rest - the prop disc into the cabin's aft (the user's screenshot, crosswind 283 m)
+    this branch:      stopped 4 (4)      | taxi 13 (4)    | in the air 17 (15), the median at rest
+  The user, watching both live: "The engine does not move in taxi, it's good."
+- STILL OPEN (WS-068, next): the fin rocks sideways against the cabin (in the air 300 mm range, master 366), the wings and tail sway, the tail pole snapped in the hand pass's turn on both runs, the tail wheel stands 1-2 cm high; the strut tanks (their own ready). Design vs generator: being measured on the stock card.
+- GATES, master vs this by check name: SAME except
+    REALBAND: chinookm empty +1.85 kg (cgMAC, sm inside the band) - RE-PINNED with --write --reason (the bearers' steel; history row 2026-11-29); no other plane moved.
+    ENGCONFIG: red on master, the same two rows red here; only their fingerprints move (chinook_2026-09-21_corrected, build_v8_pusher_2026-09-11 gain the 4 bearers). Not re-pinned (a re-pin would clear master's red).
+    TAILWHEEL K5 (the Chinook as a Lazair, the AP circuit's roll-out): 8.1 -> 179.9 deg. A KNIFE-EDGE ON MASTER TOO, A0's ruling (a): carried red, not re-pinned, the roll-out's robustness goes to WS-065b. The same circuit under +-2 cm tip-wheel span / +-1 deg cant (roll-out deg):
+        master: 13.3, 11.7, 179.4 (stCant -24), 23.5, 8.1 (as is) - 2 of 5 over 20
+        branch:  3.9, 11.2, 12.6, 179.4 (stCant -26), 179.9 (as is) - 2 of 5 over 20
+      the tip wheels swing 10-18 deg at touchdown and the AP loses it.
+    PLANELISTS: the Lazair fixtures (master's, LAZAIR-TWIN).
+- BIT-IDENTITY: 13 cards gain bearers, all Chinook-type pushers - committed: builds/chinook_2026-09-21_corrected.json, builds/candidates/build_v8_pusher_2026-09-11.json, tools/fixtures/test_copies/build_v10_birdman_2026-09-18.json, build_v10_engcfg_pushpull_2026-10-22.json; the rest are the user's private test copies. Every other card's beams are master's.
+
+## READY ws109-final (PILOT, Mon 30 Nov - Tue 1 Dec 2026; on master edde7ef2b) - claude/ready/ws109-final
+WS-109 (the approach) + WS-112 (the altiports' landing roll), the user's register 29-30 Nov via A0. One file of flight code: src/core/43_pilot.js.
+- THE APPROACH: the last turn's bank capped and the final stabilised (every fleet circuit rolls out 30 s or more from the aim); the
+  sink may grow to recover a high path (vsDnHi, highRegain: no throttle added in the last turn when already high); go-arounds rare.
+- THE CHINOOK onto 02/20 (stock card, w2): a power flare (the throttle eased, not cut, through the flare). Expert: down first time,
+  47 m past the aim, touchdown sink 0.75-0.96 m/s over the runs (the user: "well under 1 m/s"). The Student's take-off is rejected
+  by the branch physics ("not accelerating") - its landing is not judged, said in the gate.
+- THE ALTIPORTS (the user: "land faster, and push the throttle directly when touching down ... You can't let the plane slowdown"):
+  an uphill energy plan (upE) ONLY on a hill full power cannot start the aeroplane up from rest (its steepest 10 m vs static T/W):
+  the approach faster (Vbase up to 1.4x), the flare a level-off over the ground ahead, power on at the first wheel down, the roll
+  held up the grade on the throttle (slopeRollV 3 m/s) to the top. If it cannot climb (backward, stuck 2 s, or the nose swung
+  20 deg off the roll - the ground-loop guard), it PARKS ON THE BRAKES (STOPPED on a grade over 2 % = full brakes, never 0.25).
+  The taxi on to the level part (G630.1) now reports how it ended (slopeRoll parked-taxi / top / timeout).
+  Mountainside (w4, 33 %): Expert to the top (2 m short), Student parked (ground loop guard, 82 m short, back 1 m).
+  Skyline (tw_ski): Expert to the top on power (108 m, 2 m short, sink 0.44); Student landed long (193 m in, sink 2.44), stopped
+  on 3.7 %, the taxi parked it on the brakes 10 m short of the level part, back 0 m (the user: "student could fail that").
+  Ardent (mt_strip) is SNOW - NOT FLYABLE ON WHEELS, whatever the pilot: a wheeled Jodel noses over at 14.5-19 m/s (0.65-1.1 g of
+  deceleration; master's slow arrival pitched to -49 deg in 1.2 s on idle). It is the skis' strip: GATE SKISARDENT.
+- GATE WS109 (tools/_ws109_check.js, in run_gates, sharded; each row flown as ONE job so a shard judges a whole row) + --selftest
+  (the flights before the fix, edde7ef2b, go red on rows 1, 3, 4). Rows: 1 the Chinook, 2 stabilised finals, 3 no go-arounds,
+  4 Mountainside + Skyline (Expert to the top; Student top or parked; back <= 3 m; no capsize), 5 the roll forced to 0.12 of
+  throttle parks, never rolls back. tools/final_probe.js = one cell per process; pilot_trace gains --hold, --roll-thr-cap,
+  the flare columns and slopeRoll (its default run unchanged).
+- GATES: ALTIPORT, SLOPE, WS109 flown on the branch: SLOPE PASS, WS109 PASS, ALTIPORT = master's own lines only. The battery's
+  other reds are ALL master's own by check name (the trains' L40R/L40S logs): STOL, TAXICLEAR 11c, TAILWHEEL I, ROUGHWHEEL,
+  ALTIPORT 2b/3/4/5b, TOW archaeopteryx, SKISARDENT (its fixture deleted in a052552dd), PILOTMATRIX Cub cells (the baseline is
+  stale on master: the base core flies them identically).
+- LOGS: D:/Dev/pilot_runs/ws109 (jobN = the gates, jobO = the Skyline probe, jobP = WS109's Skyline shard after the report fix).
+
+## WS-138 - THE RUNWAY KIT: THE WINDSOCK, THE PAPI / APAPI / VASI, THE ACCESSORIES BY CLASS (30 Nov - 1 Dec 2026; A0-RWYKIT helper; claude/ws138-kit-1)
+The user (30 Nov): "we need a new, proper, professional and optimized, textures and weathered wind sock model, as well as
+the PAPI and VASI, and all accessories of runways". Plan, rulings and the run log: D:/Dev/flydiy-notes/WS-138-RUNWAY-KIT-PLAN.md
+(the user: "defaults fine, go on all steps"; A0: no night job moves; WS-144 folded in). Five steps, each its commit + gates.
+- src/viewer/rwy_kit.js (MANIFEST before render_world.js): THE KIT's host - the sock (SOCK2 rows: ICAO 3.6 x 0.9 m, five
+  bands, a band a 3 kt, full at 15 kt; 6 m mast, pad, hinge, swivel, lamp; ring on a yoke), its CPU shape (sockFill / sockStep
+  - a damped swing - / sockShape: droop, limp tail, ripple; sockSheet: the weathered 512 x 256 sheet), the static PIECES
+  (cone, tyre, snow pole, board, hold sign with seven-segment designators, approach barrette, beacon mast, the aids'
+  housing), the buoys' places, and THE MERGED POOL (slots written on the CPU with the transform the GPU applied, the same
+  material: no new program; writes only what moved; writer slots; sphereShown).
+- core 25_airfield: approachAidPlaces (RWY_AIDS: ICAO 5.3.5 places and settings), runwayKitOf / runwayKitClass (RWY_KIT_DEF;
+  the record's `kit` first, else the class; a record that NEVER says keeps today's - lit, its lights, its papi),
+  runwayDesignators, runwayLightPoints(opts.every).
+- render_world: socks = four pools for the island (masts / fabrics, near the sun's far map with their shadow, and the
+  rest); buoys one pool a lane and a colour; the static kit two InstancedMesh-of-one for the island on the runway fixtures'
+  own material and program; the approach aids' lenses = lobes of the runway lights' ONE glow program (rwyAid: white above the
+  lens's setting, red below, by the EYE's elevation; a second material, day and night), the approach bars' lamps and the
+  turning beacon on the lights' material. Each end's aid slope fixed (kit.papiGs, else the runway model's, >= 3 deg).
+  pattern_vis carries no PAPI any more. The repaint (incremental or full) merges the kit again at its end (WS-144: the next
+  frame).
+- the record: runway `kit` { lights, edge, sock, approach, beacon, signs: auto | on | off ..., papiGs: [deg|null x2] } and
+  `papi` values true | false | 'vasi' | 'apapi' | 'auto' (27_premises issues names a bad one); the runway inspector's rows
+  (premises_ui kitRows: edge lights, edge markers, windsock, approach bars, hold signs, beacon, the two slopes; the aids'
+  pills with APAPI and auto); a NEW strip says kit.lights 'auto', papi auto/auto; the contracts read the kit (a record that
+  never says: lit as before).
+- GATE RWYKIT (tools/_rwykit_check.js, core): SOCK, AIDS (the colour by the eye swept 1-5 deg at 0.5-5 km +-100 m; APAPI;
+  VASI; the shroud; the 1.5 px floor; one program; WS-144), CLASS, EDITOR, BUDGET, and GATE PAPIOFF's rows (retired into it).
+  tools/_rwykit_digest.js is step 1's proof against master (run it at 6b4da6cd3).
+- FRAMECOST by value, master c6c60a187 -> step 4 (medians, Cub / Cessna, stand / taxi): draws.main 1417 / 1546 / 1452 / 1580
+  -> 1290 / 1414 / 1325 / 1448 (-127..-132); shadow equal; programs +1 a view and +1 linked (the glow program by day: a PAPI
+  is a day aid); onBeforeRender +1 (the aids' layer); uploads equal; tris +0.1 %. A clock read a frame (the beacon, by day)
+  moved FRAMECOST's virtual clock and with it the streamers (+5 draws, a shadow flip): the beacon reads it by night only.
+- Owed: stills on a GPU slot (looks judged in game): the sock at calm / 8 / 15 kt, the PAPI at 2.5 / 3 / 3.6 deg from 1 km
+  and from 5 km by day and night, HOME's bars and beacon at night, cones / tyres on a test strip set to auto. The stricter
+  night rule (night jobs follow the drawn lights) waits for the user (A0). Runway paint (ICAO marks) later.
+- WS-131 FIX-2 (1 Dec, claude/ws131-ramp-fix-2 on 12798d1c4; the final stills, evidence/ws131-ramp/final/ws131_ramp_sheet.jpg): (c) NOTHING GROWS ON THE DECK - the cover's kill read the pavement index, not the surface polygons, so tufts (and scenery life's clutter, which keeps off kill > 0.97) stood on the concrete: coverAt now kills on the slip decks first, in both of its laws. (d) NO PLOT ON THE RAMP - the item's keep-out rejects a plot by its sampled frontage, so a town plot reaching over the ramp from beside it was sown, fenced and dressed (its picket fence across the ramp, its yard's crates on the deck): a plot whose polygon meets a slip's deck + apron is dropped after the sowing (SLIP_KEEP; only where a slipway stands - the cook is unchanged). (look) THE CONCRETE was a flat 0xa29f96, ~50 % brighter than the island's aprons: MARINE_GEN applyFinish dresses the slab with the house kit's scanned 'concrete' set x RAMP_LOOK.gain 1.5 (the aprons' brightness: concreteA's mean x its grade gain 1.7, luma ~104), the flat stand-in 0x6f6a62, the timber's boards the 'deckwood' set. GATE WATERRAMP: (c), (d) at the stills' own spot on the Cedar Harbour dock's line with the island's record round it, and the brightness row (within 15 % of the aprons) - green; red (3) on 12798d1c4.
 
 ## SCENERY-CLEANUP-2 - THE USER'S ANSWERS TO THE CLEAN-UP'S FOUR QUESTIONS (A0 agent, 1 Dec 2026; branch scenery-cleanup-2 on fafea5067, not pushed)
 The user (1 Dec ~14:50, via A0): "defaults yes to all 4 q, but the 4th one, accept: that narrow zone is for going through, not turning
@@ -320692,6 +320927,95 @@ Re-cooked (premises, city; map / town kit unchanged; spots unchanged), rebuilt.
 GATES (jobs=1, one lane, CPU, on 9ff8ef3f9): SCENERYED (310 checks), PREMCOOK, UISMOKE green; TAXICLEAR 6 all green (tw_ski too), 11a
 green; STAGES 3 green at every stage. STILL RED, named: TAXICLEAR 11b / 11c (the altiport's calibrations and the C172's roll-on - older,
 + the turned summit), STAGES 1 / 2 (w7 5 m < 6 m: base L40R; master's WS-145 makes it a warning).
+
+## SCENERY-CLEANUP-3 - THE TREE-BLOCKED APPROACHES CLOSED (A0 agent, 1 Dec 2026; branch scenery-cleanup-3 on f9b6ddaff, not pushed)
+The user (1 Dec ~16:55, via A0): "airstrips with big trees should just be closed on that approach instead, I forgot to do it". The ends
+from the runway kit's survey (D:/Dev/flydiy-notes/evidence/ws138/steep_ends.json). No new field: the record's own one-way fields -
+`approach` (the end landed over: the pilot's landHdg and its -500 one-way rule, the kit's landed end), `departure` (the end left over,
+G527.3: without it a one-way strip is left the way it is landed - over the trees) and `papi` per end:
+  - w5 Cannery Runway, end 0 closed (a tree wall 25 m out, 22 deg): approach 1, departure 1, papi [false, true];
+  - w2 Jolene AFB 02/20, end 1 closed (trees 16 m tall 200 m out, 4.8 deg): approach 0, departure 0, papi [true, false] - in the part's
+    W2_PATCH (tools/jolene_parts/afb0220.py), re-spliced (fieldPatches.w2 is the splice's; AFB0220 green);
+  - w4 Mountainside Strip, end 0: already closed (an altiport landed over end 1); its downhill take-off over end 0 kept (A0): papi
+    [false, true] only.
+  - left as they are: w4 end 1 (a 4 m object), w2 end 0 (a ridge 5 km out), w5 end 1.
+  - fieldPatches.tw_ski.band 0 -> 11 (the user's AFB (30) band: a re-ship laid 0 back). Every change a manifest fieldPatch
+    (fieldPatchesWhyClosures).
+The readers: the pilot (43_pilot dirAt: landHdg / takeoffHdg, one-way -500), the renderer's PAPI (papi[k]); the contracts collapse
+`papi` to one glide value per field (still 'papi' with one end lit) and model no landing direction. Re-cooked (premises, city; map /
+town kit / spot counts unchanged), rebuilt.
+GATES (jobs=1, CPU, on 94f51aa29): SCENERYED, PREMCOOK, UISMOKE, AFB0220 green; ROUTE's fly:dest / fly:dest-air (the Cub HOME -> w2)
+ok. RED, the same rows as on -2 / (30): ROUTE fly:jodel (hands) and fly:metal (WP1 climb, hands) - the HOME routes; CONTRACTS 6 (c172
+certificate, minedock / resort stage 0, the mine street); STAGES 1 / 2 (w7 5 m); TAXICLEAR 11b / 11c (the altiport's).
+## WS-129 - THE STRUT PILLAR'S 'ON THE MAIN GEAR' (1 Dec 2026; EDITOR-WINS; branch claude/ws129-strut-axle off 64d9b4c6e)
+- The user (30 Nov, the Mini-Max): the struts to the wheels never showed; "another pillar anchor option, not a separate option". CAUSE: STRUT-AXLE (24 Nov) reached the flown spec but not the wing layer's preview frame (wingGSpec never carried bracing.strutAxle); a mid wing's fuselage struts are under GEN_RULES.strutMinOffset, so the preview built a cantilever box and drew nothing.
+- FIX: one rule, _cage_wing strutAxleOf (window.CAGE_STRUT_AXLE_OF): the strut pillar's fifth stop 'on the main gear' (wgStrutPil 4), or the old 'strut foot' row (now HIDDEN in the parts table) while the pillar is on auto; lift struts + the mains' cross axle. The preview frame gets strutAxle + the build's gear type/height; the drawn foot stands on the axle the gear layer drew (CAGE_GEAR.contacts), the page pre-building the gear for it (the G1443 pre-pass). ABSENT = today; no saved build moves.
+- GATE GARAGEBUGS (node) +4 rows on the Mini-Max test copy (4 struts drawn and braced; each foot on its drawn axle; the old row the same; nothing without). Master red. WS-128 (plain struts on mid wings) parked: still under the 0.60 m rule.
+## WS-152 - THE COVER RING'S BOOT BLOCK RUNS TO ITS END AGAIN (1 Dec 2026; MOUNTAIN-VEG; claude/ready/ws152-rocksync-1 off master 0fde9d243)
+Found by WS-139 (the rock map was never made in the node page). Train L40F's merge of grass-cards-2b (c6fd6134d, 17 Nov) dropped
+render_world.js's `const rockSync = () => {...}` and kept its call. Since then the cover ring's boot block (a callback held till after
+the sliced build) threw 'rockSync is not defined' and skipped what follows the call, on every machine: fillPoolAt, THE STAND CARDS (the
+far forest past 4 km), the rock map, the cliffs' api, the rock ring (?rocks=1 only), GFX.reapply (G1460: the menu's cover row reaching
+the ring). The cover ring also never took the rocks' ring's split, so the big rocks (>= 0.6 m) were drawn by both rings. The held
+callbacks' runner only warned ('world: after the build'), so no gate saw it for two weeks.
+- Fix: the line restored as f55881a81 wrote it. The runner records what a held callback throws (BUILT.errs, WORLD.afterBuildErrs()).
+- GATE COVERBOOT (tools/_coverboot_check.js, core, node page, gamer): 1 nothing held threw; 2 the stand cards and the cliffs' api made;
+  3 GFX.reapply ran once the ring was made; 4 the cover ring's rockSplit = the rocks' ring's (0.6 m). Master 0fde9d243: FAIL on all four.
+- THE COST, by value (FRAMECOST censuses, master vs restore vs restore with ?stands=0; evidence D:/Dev/flydiy-notes/evidence/ws152):
+  - the stand cards carry ALL of it. Per frame (Cub / Cessna): main draws +81 / +82 (stand 1425 -> 1506, taxi 1546 -> 1628: +5.5 %),
+    taxi tris +320k (+1.6 %), uniform bytes +2 %, matrix uploads +6 %; no new program. Memory after the roll-out: heap +23 MB, buffers
+    +23 MB. Boot (garage:settle, their bake): draws 6167 -> 8236, canvas reads 346 -> 513 MB (getImageData 337 -> 496), grHeight
+    9.1 M -> 28.3 M calls, terrainH 8.2 M -> 10.2 M. 239 593 card instances at the start.
+  - with ?stands=0 the restore equals master on every per-frame count except tris at the stand: -231k (the rocks' split: no big rock
+    drawn twice; the cover ring 36 655 -> 36 390 instances at the start).
+  - the cliffs: OFF by default since their trial (cliffs.js, ?cliffs=1) - the restore only makes their api: 0 cost.
+  - GFX.reapply: 0 per frame (one call at boot).
+  - the stand cards' levers, if they must cost less (none touched here - the user's rule: never drop a feature): their dials in
+    stand_cards.js S (near 4000 m, far 30 km, spacing 32 m, block 4: cards merged per draw), the F8 rail, ?stands=0 for an A/B.
+- FRAMECOST stays at master's 45 reds (no new red row name; the deltas above are on rows master already has red). TREES is red on master
+  with the same line (reach: grass_plates), not this change. COVER, PROGRAMS, LIGHT, RWYTREES, COVERBOOT green.
+- Owed: the headed bench on the box (A0's slot: Cessna T-RUEX on SUZANNE, master vs restore, then restore + WS-139).
+- THE BENCH (1 Dec 15:46, headed 5120x1440, RTX 3080, Cessna T-RUEX B12, cold, evidence D:/Dev/flydiy-notes/evidence/bench1201): master
+  1106fe6c4 boot 47.0 s, world 85.1-85.7 s; + WS-152 + WS-139: boot 48.1 s, world 87.3 s, garage frames equal, the first seconds of
+  flight GPU 42-44 -> 50.7 ms (calls 1890 -> 2006, tris +0.3 M) at the same 50 ms frame. The user (1 Dec ~16:50): "That sounds like a
+  steep cost, I don't think it's worth it."
+- WS-152-2 (claude/ready/ws152-rocksync-2 on master 1106fe6c4): THE STAND CARDS STAY OFF unless ?stands=1 - as the world has drawn
+  since 17 Nov - and one switch away. The rest of the restored block stays (fillPoolAt, the rock map's line, the cliffs' api,
+  GFX.reapply, the rocks' split). GATE COVERBOOT 2 checks the cards stay off. With the cards off, FRAMECOST per frame = master's
+  except -231k tris at the stand (no big rock drawn twice).
+
+## WS-139 - THE MOUNTAIN'S ROCKS ON THE MID-RANGE GROUND: THE FAR ROCK MAP AWAKE AGAIN (1 Dec 2026; MOUNTAIN-VEG; claude/ready/ws139-rockmap-2 on WS-152-2 bf9935524, master 1106fe6c4)
+The user (30 Nov, via A0): "The 3d rocks splattered by the mountain climate need to impact the medium range texture, just like coastal
+rocks do. I had asked this already. Can we do it, ensuring that performance does not suffer, loading and fps?"
+- THE ROCK MAP HAD BEEN DORMANT SINCE PERF-CODEX 6963a7236 (21 Nov): it went behind ROCK-STUDY's ?rocks=1 with R1, and the coast's far
+  rocks, the mountain's and the far bushes went with it. The user's standing rule is "perf week, never sacrifice features": this is a
+  feature coming back, done cheaply. (It also needed WS-152: the cover ring's boot block threw before the map's line from 17 Nov.)
+- What it is (rock_map.js, G493): each rock / shaped-bush subject drawn top-down into an atlas once; instanced sprites into a 2048 px /
+  2 km map round the eye, re-centred every 350 m; the island's ground programs read it where the meshes thin (uRockMap, the cover
+  ring's fade law). The ground programs already compiled its read: no new ground program, no new sampler.
+- Cheap: rockPlan holds the biomes' knobs (BIO.hold; 7.7 -> 2.1 ms a cell); each rock has its own seed stream, so a mix's rockMapK
+  draws an EXACT subset (every K-th rock, sqrt(K) wider; subalpine 8); farBushK 24 thins the far bushes; the atlas 1024 px; the visit
+  order goes past the meshes' half reach first. The ring's rocks reshuffle once (same rules, same density).
+- The bars, by value (node; evidence D:/Dev/flydiy-notes/evidence/ws139):
+  - CPU: the 2 km square round mt_strip, mean 0.91 ms a live cell (bar 1.5; it was 7.7), 1635 live cells, spread at 1.5 ms a frame.
+  - instances at mt_strip: 65 296 (bar 80 000; it was 531 000).
+  - per frame (FRAMECOST, on WS-152): no counter moves (Cub); the Cessna's taxi draws -22. The map renders only when it plans.
+  - load: +5 program links at the garage settle (21 -> 26), +40 draws (the atlas bake), +0.9 MB buffers. GATE PROGRAMS green.
+  - GPU memory: the map 2048 px RGBA8 with mips 22.4 MB + the atlas 1024 px with mips and depth 9.6 MB = 32 MB desktop; the lean
+    ground (phone) 1024 px map = 15 MB; plain ground none.
+- GATE ROCKMAP (tools/_rockmap_check.js, core, node page): 1 awake at its sizes; 2 the same rocks as the ring (stray 0, sqrt(K), about
+  1/K kept); 3 the coast unchanged (shingle / shore K 1, plans equal the ring's); 4 nothing on a strip; 5 the cost; 6 the map paints.
+  On WS-152 alone: FAIL rows 1, 2, 5, 6.
+- Battery: ROCKMAP, COVER, PROGRAMS, LIGHT, PAVEMENT, RWYTREES, COVERBOOT green; TREES (reach) and ASSETS (tools/_cowl_gen.js
+  materials) red on master 0fde9d243 with the same lines; FRAMECOST 45 reds as master.
+- Owed: the stills (A0's slot): mid-distance mt_strip / tw_ski slopes before/after, the near seam at 150-350 m, the coast before/after;
+  the headed bench (restore + WS-139).
+- THE BENCH (1 Dec 16:50-17:10, headed 5120x1440, RTX 3080, Cessna T-RUEX B12 cold, the stand cards off as WS-152-2 ships them;
+  evidence D:/Dev/flydiy-notes/evidence/bench1201): master 1106fe6c4 x4 boot 44.8-54.6 s, world ready 81.4-98.9 s, the first seconds of
+  flight GPU 42.2-44.2 ms; WS-152 x2: boot 44.6 / 46.9 s, world 81.3 / 84.6 s, GPU 44.9 / 48.5 ms; WS-152 + WS-139 (the rock map on):
+  boot 47.5 s, world 85.0 s, GPU 42.7 ms, programs 502 (+2), calls 1884, tris 30.35 M (-0.37 M). The garage's frames equal on all (33.4 ms
+  median, cpu ~13, gpu ~13). The rock map's cost is not seen in a frame. Stills: evidence/bench1201/rocks (S_*.jpg), sent to the user.
+- WS-131 FIX-3 (1 Dec, claude/ws131-ramp-fix-3 on e1b434d92; the user on the fix-2 sheet: "placed somewhere so busy that planes always hit something ... Can I place it myself using the editor? ... use only existing materials. Try one in an area with room around too"): THE ISLAND SHIPS ONE RAMP where there is room - tools/fixtures/island_jolene.json site ws131_ramp at (-2739.2, -2748.5), heading -151.8 deg into the sea: nothing of the record (the town on) within 40 m of its deck, every point of its foot 41 m off the nearest road (58 m behind the platform), 1.3 km from the school (the scan: the scratchpad's find_clear.js over Jolene's shore, the gate's fit rule). The user places their own with the scenery editor (sites palette, 'airport s': 'seaplane ramp' + its knob rows). GATE WATERRAMP runs its taxi on THAT site; row 2c holds the room (>= 40 m, a road <= 60 m, no issue); (d) keeps its busy dock spot (the plot-drop test). THE BANK'S CORNERS ROUND (the distance to the rect, not the max of the two: the max's diagonal ridge put the cooked raster 78 mm off the analytic, GATE PREMCOOK) and the slip's feather 1 (the raster's finest lattice over the ramp). Jolene re-cooked (the ramp's cells, the places, the tallies). Materials: the kit's own (MATLIB, PROGRAMS pass; ASSETS only the known _cowl_gen row).
 ## DC3-USER - THE USER'S DC-3 CARD + FOUR ROWS (1 Dec 2026 eve; EDITOR-WINS; branch claude/dc3-user-card off ebbae216b)
 - Rows: paxSeatBays 0-4 -> 0-12; NEW paxBay1Empty (the first passenger bay seatless, never the pilot's row; absent 0); every drawn-window row's count 0-4 -> 0-24 (and _cage_gen's clamp); NEW tailEndOn + tailEndRoofY / tailEndKeelY / tailEndHalfW (the tail cone's END loop, the cap, on its own section; absent = follows the front). The user: the cone "was only a pillar ... I only want the ability to control [its fore and aft edge loops] independently" (NOT the boom: boomMid* is the boom's).
 - builds/candidates/dc3_2026-10.json = the user's card (inbox dc3_manual_user_2026-12-01, v10) WITHOUT its ref block (a private blueprint), plaque and log; our wgFillet 0.08 kept. It still states 4 windows / 4 seat bays (the old caps): the user sets 7. GATE REALBAND re-written (dc3r only; reason in the history).
@@ -320729,6 +321053,12 @@ gearbox ... When I move the wheels only ... the CG updates bizarrely sometimes, 
 - The Merlin's heads (out of scope, noted): preset 'Rolls-Royce Merlin 66' (vee 60, 12 x 137 x 152 mm, liquid, geared);
   the heads are dressed by the generic per-bore rocker covers (rockerW 0.95 b, rockerH 0.66 b, finR 1.34 b) - the real
   Merlin's bank wears one slim continuous cam cover, so the drawn tops read bulkier.
+## READY ws135-taxi-ease (FLAGSHIP, Tue 1 Dec 2026; on master 1106fe6c4) - claude/ready/ws135-taxi-ease
+- L40S's GATE TAKEOFF, stand 2 m/s cross (-z), ul1: the stab rolled 2.504 deg against the mains through the taxi (bound 2.5; 2.385 in the pre-WS-068 frame). CAUSE: the taxi rudder's curvature feed-forward read ONE path sample a look-ahead away and STEPPED as the look point left a bend: at 20.2 s the pedals went 0.84 -> 0.36 at 1.8/s with the heading error flat (-0.087), the tail's side push twisted the rod boom (held on 0.85 the stab sits at 0.7 deg). Every spike of the taxi sat on a pedal swing; not the tailwheel's castor (state 0 throughout), not the ground (flat), not the tail touching anything.
+- FIX (43_pilot TAXI follower + 39_ground_path pathKapMean): on a TAILWHEEL ROD BOOM that is not a hung pod (61_gen_frame's attAft rule), the feed-forward reads the path's mean curvature over +-taxiKapWin (4) m round the look point - the step becomes a ramp centred on it, no lag. Nosewheels, hung pods and every other airframe: the bytes they were. The bound is untouched.
+- ul1, max stab roll -z / calm / +z (probe = the gate's departure): master 2.50 / 2.43 / 2.45 deg; +-1.5 m 2.42 / 2.32 / 2.35; +-2.5 m 2.27 / 2.00 / 1.95; +-4 m 2.11 / 1.79 / 1.55. Taxi line 2.18 / 2.20 / 2.22 m and the stand-to-stop ~40 s as master, 0 pivots.
+- REJECTED (measured): a cap on the pedals' rate (fixed, or K / Vg), on the feed-forward's rate, or a longer taxiRudTau - each LAGS the heading loop: the S-turn off the stand overshot to 0.72 rad and the ultralight pivoted on the spot 1-2 times (taxi 40 -> 43-48 s); the fixed caps also took the taxi line past 2.5 m or the roll past 2.5 deg.
+- GATES: TAKEOFF - the stab row passes in every wind; red only on the Cub's turn-around at East Point (5.8 m past an end), red on master the same. REACH SCAN (an instrumented copy counting calls of the new code, run under each gate): chunk 1-2 = TAKEOFF FLIGHTQ SKIS FLOATS FLOATSCLASSIC HULL PETRELTRIM MOUNT ENGCONFIG ACCEPT STORY BENCH PILOTACT TAXICLEAR TAILWHEEL ROUTE SITE STOL RADIALDIV: only TAKEOFF reaches it - the rest are unchanged by construction. Chunk 3 (DESTTO DMGDRIVE UNIFY PILOTMATRIX APSMOOTH MUDFLY SNOWFLY SEAPLANE DMGFLOATTO DMGHULL DMGPLOUGH) was stopped at A0's request (the user on the box): APSMOOTH (rufus HOME -> w3) reaches it; the others NOT SCANNED - read them by check name on the train's battery.
 
 ## SPIT-FIX-2 — THE LOADING CORNERS CARRY THE WATER (A0 helper, 2026-12-01)
 The user's Spitfire card b: water tanks for the kit behind the cockpit (cabin, 360 L at 2.0 m aft of the firewall) and
@@ -320856,6 +321186,26 @@ Only src/core/43_pilot.js and 39b_servos.js (the pilot's). Plan: D:/Dev/flydiy-n
   will gate pedal / castor / brake / differential power together); PLAN 2 (the trike nose wheel's castor past the
   pedal stop, 30_solver) is its own ready. pilot_trace starts at nv_strip (Cub) and w2 (Chinook) are placement faults
   of the tool (TOUR flies its own way) - the ws109 note's w2 Student numbers came off such a start.
+- WS-160 / WS-161 (SEAPLANES 2 Dec, A0; the user: "the stock Petrel makes the sim diverge straight out of the hangar, even though I reduced the spinner diameter because it was in collision. Instant NaN" / "from a seaplane base the chase camera stays in its original spot"): (a) THE COLLISION was the PROPELLER, not the spinner - the stock V4.2's lowest blade tip 3.2 cm into the hull's top under the disc (the join's "prop: through the body (1 points)", the garage's red prop), so a smaller spinner could not clear it. engPylonH 0.08 -> 0.15 (engines[0].y +0.07, .pylon 0.15: the only three leaves the re-join moves) leaves 3.8 cm; real_check --quick unchanged but the light-load static margin, -0.15 % (MIN 0.36 -> 0.20, TYP 1.46 -> 1.31 % - both already under PETRELTRIM (e)'s floors 0.50 / 1.55 on master 23936eedb: the Petrel's empty mass 483 -> 464 kg since L40K, cause not traced here). GATE PETRELTRIM rows (f) PROP (the garage's check on the card baked headless, the tip >= 2 cm over the body) and (g) FINITE (300 steps from rest at HOME and SEA); its wall 60 -> 90 s (the bake). (b) THE NaN and THE CAMERA were NOT reproduced: node (stock + spinner dia 0.12-0.05 + cw_spinR 0.08, raw and re-joined, HOME / SEA / a stand, 300 steps) and the page, headed (plain Go water / trailer; the start chooser at SEA and mk_sea; 12 s + a 60 m jump: finite, the camera 13 m off the CG and the CG centred in frame). The two are likely one: app.js cgFinite holds the world and the camera at the last finite pose when the sim diverges. Parked for the user's next repro: the pause menu's Export my log (the spec as flown, tools/log_replay.js).
+## STABILATOR - THE ALL-MOVING TAILPLANE AS A TAIL OPTION (1 Dec 2026; REAL-FIGURES; branch claude/stabilator off master 64d9b4c6e)
+- The user (1 Dec, after the PA-28 check): "a quick study for adding stabilators? The Jodel D112 also uses such a device, that we don't model well. This would be another option as a stab type", then "Build it here".
+- THE FINDING: the solver's elevator never changed the tail's camber - it turned the whole tail's angle of attack by elevTau x de (30_solver, the 'stab' strip). So the elevator was already a rotating tail at a calibrated effectiveness (0.50 per unit of linkage at a 40 % chord - the fleet's number, not tau x travel), and a stabilator is the same law at tau 1 over its own travel.
+- SPEC: tail.ctl 'stabilator', tail.stabUp / stabDn (degrees at full stick; GEN_STABILATOR 14 / 4, ranges 3-30 / 1-20; the normaliser deletes anything else). ABSENT = the elevator, to the bit (GATE STABILATOR A: the Cub's def the same JSON with ctl absent / null / 'elevator' / junk).
+- PHYSICS (genStabilatorOf): K = 0.50 / (tau(0.40) x 28 deg); elevTau = K x up, elevTauDn = K x down - the solver reads elevTauDn for de < 0 and only when it is there. Matched travel (20.9 deg each way) flies the 40 % elevator exactly (C: 0.35 % in the probe's moment, the hardware's CG shift). The pilot's linkage caps (39b deMin / deMax) are unchanged.
+- MASS: the pivot tube, bearings and mass balance, 1.2 kg + 0.9 kg per m2 of tailplane on the stab's root front nodes - an ESTIMATE (no weighed part in reach): fit it when a type sheet says.
+- GARAGE: tail > cut > 'all-moving tailplane (stabilator)' (stAllMove) with 'stabilator travel up / down' (stabUp / stabDn); stab / elevator, slot width and elevator chord hide while it is on. CAGE_DEFAULT_ABSENT stAllMove 0, stabUp 14, stabDn 4; GEN_CAGE_ROW_NEUTRAL stAllMove 0.
+- DRAWING: the stab is drawn uncut and both panels are the moving surfaces (edSurf_elevR/L, the stab's livery section); no elevator hinge hardware (_cage_hinge skips it); the join (cageSurfHinge allMove) and the headless poser pivot each panel at its QUARTER CHORD (the vertex band there, hingeFrom 'quarter') and turn it through the up travel (k). The down travel is the physics', not drawn apart. The join states tail.ctl and the travel when on, nulls when off (the merge takes a stale one off).
+- quickshot --de u: the elevator or the stabilator drawn at u of its travel (the poser's hinge) - the proof pictures are the PA-28's tail at full up, as a stabilator and as stab + elevator.
+- GATE STABILATOR (tools/_stabilator_check.js, core, ~1.5 min): A absent bit-exact, B the normaliser, C matched travel = the elevator, D the down travel apart (a 16 / 4: 3.97 x), E the hardware, F the join's statement, G the drawing (on: quarter chord, 27 %, 16 deg, no fixed skin, no hinge hardware; off: the declared hinge, 28 deg).
+- NOT MODELLED: stick forces (the game has none), so the anti-servo tab and a stabilator's light, sensitive feel are not there; the stick-free stability a stabilator loses neither. NOT APPLIED to any plane: the Jodel D112 and the PA-28 need their travel from their type sheets (the TCDS control-surface movements) - the Jodel is a validated build (JOINPARITY / STOL / REALBAND move when it switches): a deliberate, re-baselined change, the user's call.
+- WS-161 (SEAPLANES 2 Dec, the user: "the Cub on floats starting from Greywater, straight from the garage ... the camera stayed in place from the start, just like it does on the phone when starting taxiing ... fix once for all"): NOT the camera - the physics worker's MIRROR. Every init makes the worker a new host whose epoch restarts (every flight's snapshots say epoch 1), so when sim_link began a flight again before an earlier init's ready returned (the float start begins 3), that older ready reached the NEWEST flight: its view passed placeCheck, attach() bound sim.t / cgPos / cgVel / wheelsOnGround / stats to it, and the flight's own ready then replaced flight.view. mirror() fed sim.p (the drawn pose) from the new view, every page reader of the sim read the old one frozen at step 0: the camera, the streaming centre, the instruments, the mission / stop checks, audio, the log held the start while the drawn Cub flew (headed run 10:06: t 0 for 30 s, the Cub on the horizon). FIX: each init carries a token (sim_link flight.tok), sim_host initHost echoes it in ready (r.tok), onReady takes only its own flight's (st.staleReady counts the refused). Headed proof 10:44 on the fix: the float Cub at SEA refused 2 stale readies, sim.t and cgPos run with the drawn Cub, the chase 9.4 m behind; the land Cub refused 0 (no crossing - why land always worked). NEW GATE SIMWORKER-FLOAT (full, wall 900): the start as flown + the race FORCED in node (the first ready held until the menu's Restart began a second flight, released in order) - PASS on the fix (1 refused, t 10.00, gap 0.00 m), RED on master f8ab3c65e (t 0.00, gap 51.94 m). A drawn-CG camera was tried and reverted (it hid the frozen sim from every other reader).
+
+
+## READY claude/ready/ws109-final-probe-load (PILOT, 2 Dec 2026) - the L40U tie on GATE JOINPARITY (base origin/master)
+- "no tool flies a validated build raw" named tools/final_probe.js (ws109-final): it names the validated build files but
+  never reads one - each cell is a pilot_trace.js process on that file, and pilot_trace loads it through _load_build.js.
+  Declared on the gate's viaPilotTrace door (the gate checks the declared tool calls pilot_trace), as pilot_matrix and
+  the other pilot_trace callers are. No flight changes.
 
 
 ## READY claude/ready/ws109-final-gate-verdict (PILOT, 2 Dec 2026) - GATE WS109's verdict line (base the ws109-final ready 6779e4487)
@@ -320883,3 +321233,11 @@ rejected on the ready, now flies).
   here. GATE WS109 in run_gates: PASS (with the verdict-line fix). The rest are master's own (ALTIPORT, DESTTO career,
   ROUTE fly:metal, ARCHETYPES Chinook/Caravan/Archaeopteryx/LS4, TOW archaeopteryx + timeout, PILOTMATRIX).
 - Honest margin: the Student's 0.97 m/s is under the 1.0 row by 0.03.
+## L40U (A0, Wed 2 Dec 2026) - green-6, WS-122 wing flex, WS-131 seaplane ramp, editor-wins-11/12, bugs-looks-1, WS-141 snow runway, WS-140b, WS-134, perf-lead-22/23/24, scenery-cleanup-1/2/3, ws109-final (+ probe-load, gate-verdict), ref-wizard-5, ws138-kit-5, ws152-2, ws139-2, ws135; master to b097c9684 (hotfixes 16-28)
+- BATTERY: the full battery on ace5eaf4b overnight (13 chunks), then the touched gates re-run on 0a80ba0a3 (master merged) and the last 4 on the final tip. Ties: D:/Dev/flydiy-notes/L40U-TIES-NOTES.md (base 1106fe6c4, not L40T's battery tip: scenery-ship-30 and hotfixes 1-11 landed after it).
+- FIXED ON THE TRAIN: SPITFIX's verdict line (run_gates reads ^GATE SPITFIX: PASS$); GAMEPREM reads PREM_STORE's tw_ski count (the cook moved it); engShaftDy 0 in CAGE_DEFAULT_ABSENT (spit-fix-1's row wrote 0 into every joined spec - SKIS 7 defs, STOL cub / jodel / metal / floats keys; MASTER'S OWN since hotfix 15, fixed by this train); the house stub THREE's setScalar (LODS ramp build 0); NODUMMY's comment in plane_shot.js; the COVER harness loads 00_registry; PAVEMENT golden re-captured (the user: "if not too big of an effort, yes"); REALBAND camelm 70.56 -> 72 kg re-written ("WS-058 (editor-wins-11): the Camel's nose tank billed as the box it draws, 98 -> 100 L", EDITOR-WINS); JOINPARITY final_probe.js declared on the viaPilotTrace door (Pilot); WS109's shard tag on its own line (Pilot).
+- RED, NAMED, MASTER'S OWN: STOL "every card to the bit master 1a223f427" + twinFloats / rufus (the same rows on master b3f6f2e50); JOINPARITY metal Cessna / twin floatplane node = page mass, the engine x, the raw-build tools (large_hangar_shot, _store_shot, _muddeposit, _qscut, _tutorlock, _unify); BENCH Rufus stamp x2; PETRELTRIM (e) STABLE MIN / TYP margin (since 23 Nov; the user's call on a target); POD c172 / metal NO BASE; PREMISES 4 known lines; CLOUDGHOST drizzle; WS109 Student rows x3 (since ws076).
+- RED, NAMED, SCENERY (master's scenery-ship-30 and scenery-cleanup, red on 1106fe6c4): GRASSSIDES 3, STORYPACK w16-w19, TERRAINMATCH 11, LINEUP w17 / w18, CONTACT grass edge, PREMRASTER micro w6, UNIFY TAIL Cessna HOME > tw_ski, TAXICLEAR 11b / 11c (the user turned the summit tram station).
+- RED, NAMED, BY DESIGN (WS-122 ws122-wing-flex-1: the metal card's strut feet carried through; the USER accepted 2 Dec, "defaults sound ok"): DMGPOD metal gear-up 5 m/s x2 (the pod now torn off at its fittings), DMGFABRIC metal x4, DMGTYRE metal monotone x2, DMGSCAR metal x2, DMGCERT metal 6.49 g strut fitting, TREECRASH metal, ENGCONFIG cessna172r. The references' re-capture is owed to WS-122's owner.
+- RED, NAMED, HARNESS: HOUSEWORKER G844 x3 - NOT the ramp: on base 4e8eae190 the local page in node has all four parked aeroplanes (ob:o1, af_park2, o2, o3) still pending at 120 s; the ramp's +1 entry shifted the timing so local landed o3 and the worker did not (differ ob:o3). The parked capture in node never lands: owner premises / HOUSEWORKER. DMGLOOK jodel trunk-0 "c": a wall-clock row (3.21 ms loaded, 2.51 ms at jobs 1, limit 2 ms).
+- FRAMECOST: bufferSubData 3 -> 13 calls, bytes 768 -> 19072, cub taxi bindBuffer 2 -> 13 (perf-lead-24, by design per PERF-LEAD); onBeforeRender 1 -> 4 (perf-lead-24's scene hook + ws138-kit-5's runway glow Points); draws.main fell 220-250 per row. PERF-LEAD's re-baseline (perf-lead-25-rebase: steady views, a GROW row, the ALLOW rows) follows this train.

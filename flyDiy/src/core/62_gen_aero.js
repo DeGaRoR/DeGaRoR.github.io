@@ -783,7 +783,7 @@ function genCoolingOne(S, o, k) {
     let Vin;
     if (ground) {
       const P = pr * kW * 1000;
-      const Ts = Math.pow(K.FM * P, 2 / 3) * Math.pow(2 * rho * Adisc, 1 / 3), vd = Math.sqrt(Ts / (2 * rho * Adisc));
+      const Ts = CORE_MATH.pow(K.FM * P, 2 / 3) * CORE_MATH.pow(2 * rho * Adisc, 1 / 3), vd = Math.sqrt(Ts / (2 * rho * Adisc));
       Vin = K.taxi.V + (op.pushes ? K.pushInflow : K.slip) * vd;
     } else {
       const V = Veas / Math.sqrt(sig), f = slip(pr * kW * 1000, V, rho);
@@ -887,7 +887,7 @@ function genCoolOilC(S, at) {
   if (C.kind === 'legacy' && !(C.radA > 0)) return null;
   const T = at.air.T(at.h || 0) - 273.15;
   const x = !C.at ? 0.5 : (C.at.pass > 0 ? Math.min(2, C.at.need / C.at.pass) : 2);
-  const oil = Math.max(T + 20, T + (K.oilRed - T) * Math.pow(x, 0.7));
+  const oil = Math.max(T + 20, T + (K.oilRed - T) * CORE_MATH.pow(x, 0.7));
   return { oilC: oil, margin: x > 0 ? 1 / x : Infinity };
 }
 
@@ -2120,7 +2120,10 @@ function genParams(S, fr, strips) {
   // fleet's own calibrated numbers at the default chord fractions, so a stock
   // aeroplane reproduces them exactly and theory only supplies the trend.
   const CT = S.controls;
-  const elevTau = genTauAt(CT.elevator.chord, 0.40, 0.50);
+  // STABILATOR (1 Dec): an all-moving tailplane's effectiveness is its travel's on the elevator's footing (60_gen_spec
+  // genStabilatorOf); its down travel rides beside it (the solver reads elevTauDn only when it is there)
+  const STB = genStabilatorOf(S);
+  const elevTau = STB ? STB.tauUp : genTauAt(CT.elevator.chord, 0.40, 0.50);
   const rudTau  = genTauAt(CT.rudder.chord,   0.42, 0.55);
   const ailTau  = genTauAt(CT.aileron.chord,  0.22, 0.35);
   // High lift. dCl scales off the reference chord the table is quoted at; the
@@ -2226,6 +2229,7 @@ function genParams(S, fr, strips) {
     // GATE GEN's G9 and every reader of the flat name keep working)
     polarWings,
     elevTau, rudTau, ailTau, downwash: 0.40,
+    ...(STB ? { elevTauDn: STB.tauDn } : {}),
     // G185.5: a biplane flies the vortex model's downwash on its tail (its
     // planes' mutual field always); a monoplane keeps the calibrated 0.40 and
     // only MEASURES what the kernel says (gen.dEpsDa) — the flip is the next

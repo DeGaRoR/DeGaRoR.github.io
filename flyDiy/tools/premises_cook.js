@@ -321,6 +321,7 @@ function shapeOfBuilt(built, F, HG, cell, OB) {
     if (!bag || !mt) return;
     const d = bag.data(); if (!d.idx.length) return;
     if (mt.transparent && (mt.opacity < 0.5 || mt.depthWrite === false)) return;       // smoke, skirts, glows, glass
+    if (mt.userData && mt.userData.hitGround === true) return;                         // (WS-131) the world's ground: a slipway's deck
     const P = Float32Array.from(d.pos), base = pos.length / 3;
     let y0 = Infinity, y1 = -Infinity;
     for (let i = 1; i < P.length; i += 3) { if (P[i] < y0) y0 = P[i]; if (P[i] > y1) y1 = P[i]; }

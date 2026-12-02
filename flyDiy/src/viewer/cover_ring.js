@@ -83,6 +83,7 @@ var COVER_RING = (() => {
   const meanOf = key => meanRaw(key).map(srgbEnc);
   const hsh = (ix, iz) => { let h = (ix * 374761393 + iz * 668265263 + 1013904223) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
   const rng = seed => { let s = seed >>> 0 || 1; return () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; }; };
+  const mix32 = h => { h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); return (h ^ (h >>> 16)) >>> 0; };   // (WS-139: a rock's own seed)
   const hashStr = str => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
   const vnoise = (x, z, cell, seed) => {
     const fx = x / cell, fz = z / cell, ix = Math.floor(fx), iz = Math.floor(fz);
@@ -328,7 +329,8 @@ var COVER_RING = (() => {
           cutFloor: 0,
           weeds: 1, weedsH: 1.8, weedsD: 1.3,   // (16 Nov, FOREST-EDGE with MOUNTAIN-VEG) the wild grass taller + denser in the weeds band outside a forest's edge (ctx.edgeD; inert without it)
           texGrass: 0 }   // (16 Nov) the density floor by the texture drawn: texGrass x SET_GRASS over the near sets' weights (0 = today)   // (16 Nov; the user: "maybe you have a cut grass setting that does not work") a MOWN node's density floor, whatever the type it is cut from (0 = today: the type's, 0.2 by a forest strip)   // (16 Nov) the density blended across class boundaries, 0..1 - off until the user's frame says (the A/B)
-      : { on: true, cell: 32, reach: 220, near: 50, taper: 0.5, aglFull: 60, farBush: 3, rockSkin: 1,   // rockSkin: the rocks wear the rock ring's boulder skin when it runs (17 Nov; 0 = their scans' pictures)   // farBush: the bushes' far tier, n cards a sprite (0 = off; 17 Nov: 6 -> 3, a finer grain - the user: "smooth out rather than looking like blotches")
+      : { on: true, cell: 32, reach: 220, near: 50, taper: 0.5, aglFull: 60, farBush: 3, farGrid: 4, rockSkin: 1,   // farGrid: the rock map's lattice for a thinned mix (m; WS-139: 4 = the ring's own, its rocks exactly; 8 cheaper, ~4 % differ)
+          // rockSkin: the rocks wear the rock ring's boulder skin when it runs (17 Nov; 0 = their scans' pictures)   // farBush: the bushes' far tier, n cards a sprite (0 = off; 17 Nov: 6 -> 3, a finer grain - the user: "smooth out rather than looking like blotches")
         aglOff: 150, density: 2, shrubs: 1, rocks: 1, budgetMs: 4, maxCells: 400, blockBudget: 2, debrisKinds: 4, castMinH: 0.35, castMinDebris: 1.0, castMinShrub: 1.0, batch: true,
           aglPre: 260, preBudgetMs: 2, lead: 4, grow: 0.8, growNear: 140, trunc: 1 };   // G670/G671: the grow, the pre-grow and the lead (update)   // density 2 (2026-09-22, the user: "the grass is really too sparse")
     // THE FIELD SHIPS OFF until its cost is cut (A0, train 43: the dials early, the field behind its editor switch - VEGETATION > the
@@ -630,7 +632,7 @@ var COVER_RING = (() => {
     // them on a 4 m lattice once and every tuft reads the nearest node - a point-by-point
     // biomeAt (four terrainH, a canopy, two noises) at 2 500 tufts a cell was 50 ms a cell
     // (the bench's cover master - tools/_trees_tuning.json `master`, sat 1.58 light 1.12 - is trees.js COVER_BASE since G1385)
-    const SG = 4;
+    const SG0 = 4, SG = SG0;
     // THE IMAGERY AT A POINT (linear rgb): the tuft's colour where no CODES row stands (code 10 'built' -
     // the pale-beige tufts on the village's ground) and where the mix has no ground of its own
     const imageryAt = (x, z) => {
@@ -651,7 +653,10 @@ var COVER_RING = (() => {
     // so the test is "a class at all", not a list to keep in step. The debris reads it because a GRASS strip's
     // `kill` never passes 0.6 (it is the world's grass, mown), and kill alone would leave a log lying across a
     // grass runway (the roads session, 2026-09-22).
-    function subGrid(x0, z0, C) {
+    // (WS-139, 30 Nov) `far`: the rock map's own read (rockPlan) - a lattice of `sg` m and no lake-shore band (no rock reads it;
+    // it was 18 % of the far plan), so a far cell costs what the rocks need and nothing else. The ring's own cells call it as before
+    function subGrid(x0, z0, C, far, sg) {
+      const SG = sg || SG0;
       const N = Math.round(C / SG) + 1, mix = new Array(N * N), code = new Int16Array(N * N), ok = new Uint8Array(N * N), col = new Float32Array(N * N * 3);
       const bush = new Uint8Array(N * N);   // G1385: inside a strip's own clearance that keeps the bushes out
       const kill = new Float32Array(N * N), boost = new Float32Array(N * N), kind = new Uint8Array(N * N), lawnH = new Float32Array(N * N), lawnD = new Float32Array(N * N), cls = new Uint8Array(N * N);
@@ -668,7 +673,7 @@ var COVER_RING = (() => {
           find: for (const rr of [6, 12]) for (let a = 0; a < 8; a++) { const c2 = ctx.codeAt(x + Math.cos(a * 0.7854) * rr, z + Math.sin(a * 0.7854) * rr, r); if (c2 >= 2) { cd = c2; break find; } }
         }
         code[k] = cd; mix[k] = BIO.mixHere ? BIO.mixHere(cd, x, z) : (cd < 0 ? null : BIO.mixAt(cd)); bush[k] = bushOff && bushOff(x, z) ? 1 : 0; ok[k] = (ctx.okAt(x, z) && !(ctx.poolAt && (cd === 3 || cd === 7) && ctx.poolAt(x, z) > 0.5)) ? 1 : 0;   // no tuft in a puddle (the shader's pools, in JS)
-        if (!FIELD && ok[k] && BIO.shoreHere && BIO.shoreHere(x, z)) { shore[k] = 1; nShore++; }
+        if (!FIELD && !far && ok[k] && BIO.shoreHere && BIO.shoreHere(x, z)) { shore[k] = 1; nShore++; }
         // the grass field on the lake's band takes the lakeshore's own type (17 Nov, the user's lush lake borders: tall, dense, green)
         if (FIELD && ok[k] && BIO.SHORE !== undefined && BIO.shoreHere && BIO.shoreHere(x, z)) { const sm = BIO.mixAt(BIO.SHORE); if (sm) mix[k] = sm; }
         let cv = null; try { cv = ctx.coverAt ? ctx.coverAt(x, z) : null; } catch (e) { cv = null; }
@@ -738,7 +743,11 @@ var COVER_RING = (() => {
     // one placement, two readers - the near cell's instances and the map's sprites agree by
     // construction. emit(p, x, y, z, s, yaw, col, tx, tz) per rock; returns the count.
     const coastAt = world.island && world.island.coastAt ? world.island.coastAt : null;
-    function placeRocks(c, row, F, G, centreMix, cx, cz, C, emit) {
+    // (WS-139, 30 Nov) A ROCK'S OWN STREAM: each candidate i draws from its own seed (the cell's xor the species', mixed with i) - before,
+    // one stream ran through the cell and a rock refused or kept moved every rock after it, so the map's cheaper lattice could not
+    // plant the ring's rocks. Now a rock is the same wherever it is read from; `K` (the rock map's rockMapK) tests only every K-th
+    // candidate - the rest never cost a test. The ring's rocks were re-drawn once by this (the same rules, the same density)
+    function placeRocks(c, row, F, G, centreMix, cx, cz, C, emit, K) {
       const place = c.place || {};
       const P = protosOf(c); if (!P.length) return 0;
       const per = ((c.kind === 'debris' ? F.debris : F.rocks) || 0) / 1000 * S.rocks * (row.proportion === undefined ? 1 : row.proportion);
@@ -747,12 +756,14 @@ var COVER_RING = (() => {
       // the alpine rocks (above): the cell's own ground on the mix's band; the rows' exposed rule fades out over it
       const up = ALP_ON && F.rockUp ? smooth(F.rockUp[0], F.rockUp[1], world.terrainH(x0 + C / 2, z0 + C / 2)) : 0;
       const perA = per * (ALP_ON ? (F.alpRockK || 1) * (1 + (F.rockUp ? F.rockUp[2] : 0) * up) : 1), exposedA = (row.exposed || 0) * (1 - 0.6 * up);
-      const Rq = rng((((hsh(cx, cz) * 4294967295) >>> 0) ^ sSeed) >>> 0);
+      const rs0 = (((hsh(cx, cz) * 4294967295) >>> 0) ^ sSeed) >>> 0;
       const blotch = F.blotch || 0, blotchM = F.blotchM || 18;
       const blotchAt = (x, z, seed) => (GF && GF.blotch) ? GF.blotch(x, z, seed) : 1 - blotch * vnoise(x, z, blotchM, seed % 1000);
       const vary = place.vary === undefined ? 0.05 : place.vary;
       const n = Math.round(perA * C * C); let made = 0;
       for (let i = 0; i < n; i++) {
+        if (K > 1 && i % K) continue;
+        const Rq = rng(mix32((rs0 + Math.imul(i + 1, 0x9E3779B1)) >>> 0));
         const x = x0 + Rq() * C, z = z0 + Rq() * C, r1 = Rq(), r2 = Rq(), r3 = Rq();
         // the bench's GF.blotch: keeps 1 - blotch .. 1 by area; a rock takes it only when its row says `cluster`
         // (THE ROCKY SHORE: a foreshore's rocks lie in beds along the tide line, not evenly)
@@ -844,28 +855,42 @@ var COVER_RING = (() => {
     }
     // THE ROCK MAP'S READ (rock_map.js): a cell's rocks as records, if its mix asks for a far tier
     // (`rockMap` on the mix's forest row), else null. The same subGrid, the same placeRocks.
-    function rockPlan(cx, cz) {
+    // WS-139 (30 Nov; the user: the mountain's 3D rocks "need to impact the medium range texture, just like coastal rocks do ...
+    // ensuring that performance does not suffer, loading and fps"): the map woke (render_world) and its plan is made cheap -
+    // (1) the biomes' knobs HELD for the pass (buildCell's own rule above: knobs() merged the whole ground recipe per call, 55 % of
+    // a mountain cell); (2) the far lattice (subGrid `far`: S.farGrid m, no lake-shore band); (3) a mix's `rockMapK` keeps every
+    // K-th rock the ring plants (the same rocks, the same places - a subset) drawn sqrt(K) wider, the same cover on the ground;
+    // `farBushK` the same for its bushes over the ring's farBush (the dense alpine mixes: 531 k sprites round mt_strip -> ~70 k)
+    // rockPlan(cx, cz, true): THE REFERENCE (GATE ROCKMAP) - the ring's own lattice, every rock, no bushes: the rocks the ring plants
+    function rockPlan(cx, cz, ref) {
+      if (BIO && BIO.hold && !BIO.held) { BIO.hold(true); try { return rockPlanHeld(cx, cz, ref); } finally { BIO.hold(false); } }
+      return rockPlanHeld(cx, cz, ref);
+    }
+    function rockPlanHeld(cx, cz, ref) {
       const C = S.cell, x0 = cx * C, z0 = cz * C;
       const cd = ctx.codeAt ? ctx.codeAt(x0 + C / 2, z0 + C / 2, hsh(Math.round((x0 + C / 2) * 3.7), Math.round((z0 + C / 2) * 5.3))) : -1;
       const centreMix = BIO.mixHere ? BIO.mixHere(cd, x0 + C / 2, z0 + C / 2) : (cd < 0 ? null : BIO.mixAt(cd));
       if (!centreMix) return null;
       const M = BIO.mixOf(centreMix), F = (M && M.forest) || {};
       if (!F.rockMap) return null;
-      const G = subGrid(x0, z0, C);
+      // (a thinned mix reads the far lattice; a mix that keeps every rock - the coast's - reads the ring's own 4 m one, so its map is
+      //  exactly the ring's rocks, as before the sleep)
+      const RK = ref ? 1 : Math.max(1, Math.round(+F.rockMapK || 1)), RS = Math.sqrt(RK);
+      const G = ref ? subGrid(x0, z0, C) : subGrid(x0, z0, C, true, RK > 1 ? S.farGrid : SG0);
       const out = [];
       for (const c of speciesOf()) { if (!rockish(c)) continue; const row = M.species && M.species[c.name]; if (!row) continue;
-        placeRocks(c, row, F, G, centreMix, cx, cz, C, (p, x, y, z, s, yaw, col) => out.push({ p, x, z, s, yaw, col })); }
+        placeRocks(c, row, F, G, centreMix, cx, cz, C, (p, x, y, z, s, yaw, col) => out.push({ p, x, z, s: s * RS, yaw, col }), RK); }
       // THE BUSHES' FAR TIER (17 Nov, the user: "Bushes should almost be visible as far as the trees"): the shaped cards of the mix
       // on the same beds the ring plants them (bedKeep), their own stream, farK as one sprite sqrt(farK) wider, their own colour
-      if (S.farBush > 0) for (const c of speciesOf()) { if (!shapedOf(c)) continue; const row = M.species && M.species[c.name]; if (!row) continue;
+      if (S.farBush > 0 && !ref) for (const c of speciesOf()) { if (!shapedOf(c)) continue; const row = M.species && M.species[c.name]; if (!row) continue;
         const place = c.place || {}, P = protosOf(c); if (!P.length) continue;
         const per = (row.density !== undefined ? row.density : (place.density || 0)) * (F.cover === undefined ? 1 : F.cover) * S.density; if (!(per > 0)) continue;
-        const K = Math.max(1, +S.farBush), patch = row.patch !== undefined ? row.patch : (place.patch || 0), share = place.patchShare || row.patchShare || 0.35;
+        const K = Math.max(1, +S.farBush, +F.farBushK || 0), patch = row.patch !== undefined ? row.patch : (place.patch || 0), share = place.patchShare || row.patchShare || 0.35;
         const bedFrac = patch ? Math.min(1, 0.25 * share) : 1, sSeed = hashStr(c.name), n = Math.round(per * C * C / K * (patch ? 1 / bedFrac : 1));
         const Rq = rng((((hsh(cx + 7, cz - 7) * 4294967295) >>> 0) ^ sSeed ^ 0x5eed) >>> 0), mu = place.mul || [1, 1, 1];
         for (let i = 0; i < n; i++) { const x = x0 + Rq() * C, z = z0 + Rq() * C, r1 = Rq(), r2 = Rq(), r3 = Rq();
           if (patch && !(bedKeep(x, z, patch, sSeed % 1000, bedFrac) >= r1)) continue;
-          const gk = G.at(x, z); if (!G.ok[gk] || G.mix[gk] !== centreMix || G.kind[gk] === 1 || G.kind[gk] === 3 || G.cut[gk] > 0.05 || G.bush[gk]) continue;
+          const gk = G.at(x, z); if (!G.ok[gk] || G.mix[gk] !== centreMix || G.kind[gk] === 1 || G.kind[gk] === 3 || G.cut[gk] > 0.05 || (bushOff ? bushOff(x, z) : G.bush[gk])) continue;   // (WS-139: the strip's outline asked at the sprite, not its node)
           out.push({ p: draw(P, r2), x, z, s: (place.size || 1) * Math.sqrt(K) * (0.85 + 0.3 * r3), yaw: r3 * 6.2831853, col: mu }); }
       }
       return out;

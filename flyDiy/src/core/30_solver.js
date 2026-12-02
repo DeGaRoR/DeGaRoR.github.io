@@ -3754,7 +3754,8 @@ function makeSim(def, world) {
         // G185.5: the vortex model's downwash is already in the local wind
         // (vi above), so the calibrated constant stands aside on a def that
         // asks for it; every other def keeps the constant, to the bit
-        al = (DWM === 'vortex' ? al : (1 - P_.downwash) * al) + P_.stabTrim - P_.elevTau * ctl.de;
+        // (STABILATOR, 1 Dec: an all-moving tail's down travel is its own - elevTauDn, there only on a stabilator)
+        al = (DWM === 'vortex' ? al : (1 - P_.downwash) * al) + P_.stabTrim - (ctl.de < 0 && P_.elevTauDn != null ? P_.elevTauDn : P_.elevTau) * ctl.de;
         P = P_.polarTail;
       } else if (st.kind === 'vtail') {
         // ruddervator: elevator SYMMETRIC (both panels the same way, vertical
@@ -3770,7 +3771,7 @@ function makeSim(def, world) {
         // OUTWARD, so the same lift asked of the port panel pushes the tail to PORT: the rudder's share is the other
         // panel's - the mix's sign is the lean's (the join's drawn ruddervators read it off the hinge axis, G3801).
         // sinV >= 0 on every V before it: the old line, to the bit
-        al = (DWM === 'vortex' ? al : (1 - P_.downwash) * al) + P_.stabTrim - P_.elevTau * ctl.de
+        al = (DWM === 'vortex' ? al : (1 - P_.downwash) * al) + P_.stabTrim - (ctl.de < 0 && P_.elevTauDn != null ? P_.elevTauDn : P_.elevTau) * ctl.de
              + P_.rudTau * ctl.dr * PAR.rudderSign * (st.sinV < 0 ? -st.side : st.side);
         P = P_.polarTail;
       } else {
@@ -4726,7 +4727,7 @@ function makeSim(def, world) {
     }
     for (let i = 0; i < n; i++) {
       const i3 = i*3;
-      let gy, tcE = 0, kE = -1;
+      let gy, tcE = 0, kE = -1, cam = false;
       if (coneLive) {
         const dx = p[i3] - gcx[i], dz = p[i3+2] - gcz[i];
         const c = p[i3+1] - rC[i] - gcy[i] - GROUND_CONE_EPS;
@@ -4739,7 +4740,7 @@ function makeSim(def, world) {
         const o = kE * 7, lf = ENVO[o+6];
         const a = (p[i3] - ENVO[o]) * ENVO[o+2] + (p[i3+2] - ENVO[o+1]) * ENVO[o+3] - ENVO[o+4];   // the axle along the profile
         const hF = envCam(kE, a + 0.5 * lf, rC[i]), hR = envCam(kE, a - 0.5 * lf, rC[i]);
-        gy = 0.5 * (hF + hR); out.envW++;
+        gy = 0.5 * (hF + hR); out.envW++; cam = true;
         tcE = (hF - hR) / lf; if (tcE > ENV_TC) tcE = ENV_TC; else if (tcE < -ENV_TC) tcE = -ENV_TC;
       }
       // SKIS: a ski node's elements meet the ground by their own law; what comes back is the tyre's share for the wheel pass
@@ -4754,12 +4755,23 @@ function makeSim(def, world) {
       if (gH && FnT === null) {   // (a ski node: its own law, master's - SKIS)
         const cdx = p[i3] - snCx[i], cdz = p[i3+2] - snCz[i];
         if (snCf[i] !== snFrame || cdx * cdx + cdz * cdz > GROUND_SLOPE_RE2) {   // the frame's first contact, or the node ran on
-          let fx = -xAft[0], fz = -xAft[2]; const fl = Math.hypot(fx, fz);   // SLOPE-FIX: the aeroplane's horizontal forward (a vertical nose: world x)
-          if (fl > 1e-6) { fx /= fl; fz /= fl; } else { fx = 1; fz = 0; }
-          const px = p[i3], pz = p[i3+2], D2 = 2 * GROUND_SLOPE_D;
-          const gF = (gH(px + fx * GROUND_SLOPE_D, pz + fz * GROUND_SLOPE_D) - gH(px - fx * GROUND_SLOPE_D, pz - fz * GROUND_SLOPE_D)) / D2;
-          const gR = (gH(px - fz * GROUND_SLOPE_D, pz + fx * GROUND_SLOPE_D) - gH(px + fz * GROUND_SLOPE_D, pz - fx * GROUND_SLOPE_D)) / D2;   // right = (-fz, fx)
-          const sgx = gF * fx - gR * fz, sgz = gF * fz + gR * fx;
+          let sgx, sgz;
+          if (cam) {
+            // (MASTER-GREEN 23 Nov, GATE ROUGHWHEEL; GREEN-5 28 Nov) ON THE ROUGH GROUND'S TANDEM CAM gy is the cams' mean over
+            // the footprint, not the ground under the node, so the difference reads terrainH there; the stone's push on a
+            // slope (the tangent branch below) is measured against this read. SLOPE-FIX's centred read on the cam made the
+            // two count the stone twice - the 0.15 m wheel STOPPED at the 20 cm stone it must cross (ROUGHWHEEL B); with
+            // this read ROUGHWHEEL, SLOPE (row 1 -1.3 %) and MICRO pass. Off the cam: SLOPE-FIX's read, unchanged
+            const g0 = gH(p[i3], p[i3+2]);
+            sgx = (gH(p[i3] + GROUND_SLOPE_D, p[i3+2]) - g0) / GROUND_SLOPE_D; sgz = (gH(p[i3], p[i3+2] + GROUND_SLOPE_D) - g0) / GROUND_SLOPE_D;
+          } else {
+            let fx = -xAft[0], fz = -xAft[2]; const fl = Math.hypot(fx, fz);   // SLOPE-FIX: the aeroplane's horizontal forward (a vertical nose: world x)
+            if (fl > 1e-6) { fx /= fl; fz /= fl; } else { fx = 1; fz = 0; }
+            const px = p[i3], pz = p[i3+2], D2 = 2 * GROUND_SLOPE_D;
+            const gF = (gH(px + fx * GROUND_SLOPE_D, pz + fz * GROUND_SLOPE_D) - gH(px - fx * GROUND_SLOPE_D, pz - fz * GROUND_SLOPE_D)) / D2;
+            const gR = (gH(px - fz * GROUND_SLOPE_D, pz + fx * GROUND_SLOPE_D) - gH(px + fz * GROUND_SLOPE_D, pz - fx * GROUND_SLOPE_D)) / D2;   // right = (-fz, fx)
+            sgx = gF * fx - gR * fz; sgz = gF * fz + gR * fx;
+          }
           if (sgx !== 0 || sgz !== 0) { sny = 1 / Math.sqrt(sgx * sgx + sgz * sgz + 1); snx = -sgx * sny; snz = -sgz * sny; }
           snCf[i] = snFrame; snCx[i] = p[i3]; snCz[i] = p[i3+2]; snCn[i3] = snx; snCn[i3+1] = sny; snCn[i3+2] = snz;
         } else { snx = snCn[i3]; sny = snCn[i3+1]; snz = snCn[i3+2]; }
@@ -4777,6 +4789,10 @@ function makeSim(def, world) {
       } else {
         f[i3] += Fn * snx; f[i3+1] += Fn * sny; f[i3+2] += Fn * snz;
         cIx += Fn * snx * dt; cIy += Fn * sny * dt; cIz += Fn * snz * dt;
+        // (MASTER-GREEN 23 Nov, GATE ROUGHWHEEL) ROUGH GROUND on a slope: the stone still pushes back - by the part of the cams'
+        // slope along u that the ground's own grade there (read off the normal) does not already give
+        if (tcE !== 0) { const ux = ENVO[kE*7+2], uz = ENVO[kE*7+3], gU = -(snx * ux + snz * uz) / sny, d = tcE - gU;
+          f[i3] -= Fn * d * ux; f[i3+2] -= Fn * d * uz; }
       }
       const isMain = def.refs.mains.includes(i), isTW = i === TW1 || (TW2 >= 0 && i === TW2);
       const twQ = isTW && i === TW2 ? 1 : 0;   // G3800: which tail contact (a twin boom's two)

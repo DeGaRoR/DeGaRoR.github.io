@@ -254,8 +254,9 @@ function runwayLightSite(x, z, a, strips, paved, clear) {
   }
   return near;
 }
-function runwayLightPoints(a, aerodromes, paved) {
-  const L = RWY_LIGHTS, strips = runwayLightStrips(aerodromes);
+// (WS-138: `opts` { every, edgeOff } - the runway kit's edge markers stand on the lights' own places at their class's pitch)
+function runwayLightPoints(a, aerodromes, paved, opts) {
+  const L = opts ? Object.assign({}, RWY_LIGHTS, opts) : RWY_LIGHTS, strips = runwayLightStrips(aerodromes);
   const ca = CORE_MATH.cos(a.hdg), sa = CORE_MATH.sin(a.hdg);
   const along = (s, w) => [a.x + s * ca - w * sa, a.z + s * sa + w * ca];   // the sea lane's frame (G396.2)
   const half = a.len / 2, hw = a.wid / 2, out = { edge: [], thr: [], inset: [], cut: [] };
@@ -268,6 +269,95 @@ function runwayLightPoints(a, aerodromes, paved) {
   const nE = Math.max(2, Math.round(a.len / L.every));
   for (let i = 0; i <= nE; i++) { const s = -half + (a.len * i) / nE; for (const w of [-(hw + L.edgeOff), hw + L.edgeOff]) put(out.edge, along(s, w)); }
   for (const s of [-half - L.thrOff, half + L.thrOff]) for (let k = 0; k < L.thrN; k++) put(out.thr, along(s, -hw + (a.wid * (k + 0.5)) / L.thrN));
+  return out;
+}
+
+
+// ---- THE RUNWAY KIT, RESOLVED (WS-138; D:/Dev/flydiy-notes/WS-138-RUNWAY-KIT-PLAN.md) ------------------------------------
+// What a strip stands beside it, by its class, each piece a switch on the record (`kit`, the world editor's rows). The
+// record's word wins; 'auto' (or a NEW strip's: the editor writes kit.lights 'auto') takes the class; a record that never
+// says (every strip stood before WS-138, the player's saved islands) keeps TODAY'S: lit, its edge lights, its record's papi.
+//   lights    'on' | 'off' | 'auto'       the edge / threshold / end lights (auto: a paved strip, or one with a PAPI or a VASI)
+//   edge      'auto' | 'lights' | 'cones' | 'tyres' | 'poles' | 'boards' | 'none'   the edge markers of an UNLIT strip (auto by
+//             class: gravel / dirt / mud cones, a bush strip (< 300 m, or a bumpy one) tyres, snow poles)
+//   sock      'auto' | 1 | 2 | 'off'      (the stage's `sock: false` still wins) auto: two on a strip >= RWY_KIT_DEF.twinMin
+//   approach  'auto' | 'on' | 'off'       the approach bars (auto: a lit paved strip >= RWY_KIT_DEF.approachMin)
+//   beacon    'auto' | 'on' | 'off'       the aerodrome beacon (auto: a lit paved strip >= RWY_KIT_DEF.beaconMin - Jolene AFB)
+//   signs     'auto' | 'on' | 'off'       the hold-position signs at the two holds (auto: a lit paved strip)
+//   papiGs    [deg | null, deg | null]    each end's approach-aid slope (null: auto - the runway model's, >= 3 deg)
+// The approach aids themselves are the record's `papi` [end 0, end 1]: true (a PAPI), 'apapi', 'vasi', false, or 'auto'
+// (a paved strip a PAPI, a gravel one >= RWY_KIT_DEF.apapiMin an APAPI, else none).
+const RWY_KIT_DEF = { twinMin: 1500, approachMin: 1200, beaconMin: 2000, apapiMin: 500, bushMax: 300, gsMin: 3.0, gsMax: 6.0 };
+function runwayKitClass(a) {
+  const S = typeof stripSurface === 'function' ? stripSurface(a) : null, key = S ? S.key : 'grass';
+  if (key === 'water') return 'water';
+  if (key === 'asphalt' || key === 'concrete' || key === 'paved') return 'paved';
+  if (key === 'snow') return 'snow';
+  if ((a.len || 0) < RWY_KIT_DEF.bushMax || key === 'mud') return 'bush';   // (a bumpy strip is not a bush strip: every new strip is born bumpy)
+  return 'gravel';
+}
+function runwayKitOf(a) {
+  const K = (a && a.kit) || {}, cls = runwayKitClass(a), said = v => v !== undefined && v !== null && v !== 'auto';
+  const grass = typeof stripSurface === 'function' && stripSurface(a).key === 'grass';   // (a grass field: markers, no APAPI)
+  // (kit-5) a CLOSED approach stands no aid: a one-way strip (the record's `approach`: 0 = landed over end 0; the aerodrome's
+  // landHdg) is landed over its one end alone - the scenery clean-up closes the tree-walled approaches that way (A0 1 Dec:
+  // w5 end 0, w4 end 0, w2 end 1)
+  const land = a.landHdg != null && Number.isFinite(+a.landHdg) ? (CORE_MATH.cos(a.landHdg - a.hdg) > 0 ? 0 : 1) : (a.approach === 0 || a.approach === 1 ? a.approach : null);
+  const papi = (Array.isArray(a.papi) ? a.papi : [true, true]).map(v => v === 'auto'
+    ? (cls === 'paved' ? true : cls === 'gravel' && !grass && a.len >= RWY_KIT_DEF.apapiMin ? 'apapi' : false) : v)
+    .map((v, e) => land != null && e !== land ? false : v);
+  const aid = papi.some(v => v);
+  const lights = K.lights === undefined ? cls !== 'water' : said(K.lights) ? K.lights === 'on' : (cls === 'paved' || (aid && cls !== 'water'));
+  const edge = cls === 'water' ? 'none' : lights ? 'lights' : said(K.edge) ? K.edge : cls === 'snow' ? 'poles' : cls === 'bush' ? 'tyres' : cls === 'paved' ? 'none' : 'cones';
+  const sockN = a.sock === false || K.sock === 'off' ? 0 : said(K.sock) ? Math.max(0, Math.min(2, +K.sock | 0)) : cls === 'water' ? 0 : (a.len >= RWY_KIT_DEF.twinMin ? 2 : 1);
+  const lp = lights && cls === 'paved';
+  const flag = (v, auto) => said(v) ? v === 'on' : auto;
+  return { cls, lights, edge, sock: sockN, papi, approach: flag(K.approach, lp && a.len >= RWY_KIT_DEF.approachMin),
+    beacon: flag(K.beacon, lp && a.len >= RWY_KIT_DEF.beaconMin), signs: flag(K.signs, lp),
+    papiGs: Array.isArray(K.papiGs) ? K.papiGs.slice(0, 2) : [null, null] };
+}
+// a runway's two designators, from its heading (x east, -z north): [end 0's, end 1's] - the number painted at an end is the
+// bearing you land on from it (map_menu.js designators, the same formula)
+function runwayDesignators(a) {
+  const ux = CORE_MATH.cos(a.hdg), uz = CORE_MATH.sin(a.hdg);
+  const num = s => { const b = (Math.atan2(-s * ux, s * uz) * 180 / Math.PI + 360) % 360; return String(Math.round(b / 10) || 36).padStart(2, '0'); };
+  return [num(-1), num(1)];
+}
+
+
+// ---- THE APPROACH AIDS' PLACES (WS-138 step 3: PAPI, APAPI, VASI on every field that has one) ----------------------------
+// ICAO Annex 14 5.3.5: on the LEFT of the landing direction, square to the runway; a PAPI's four units 9 m apart (an
+// APAPI's two 6 m), the unit NEAREST the runway 15 m from its edge (a narrow strip: never inside wid/2 + 10 m); along, the
+// distance that puts the eye on the slope 15 m over the threshold (TCH: d = 15 / tan gs), held inside the strip's first
+// third and 60 m from the threshold. The SETTINGS: a PAPI's nearest unit gs + 0.5 deg, then + 0.17, - 0.17, - 0.5 (the
+// standard 3 deg: 3 deg 30', 3 deg 10', 2 deg 50', 2 deg 30' - two red nearest the runway and two white on the slope); an
+// APAPI gs +- 0.25 deg; a VASI (two bars of two, G434's): the downwind bar at the PAPI's place set gs - 0.25 deg, the
+// upwind bar 210 m on set gs + 0.25 deg (red over white on the slope). A unit shows WHITE above its setting, RED below,
+// seen from inside +-10 deg (gone by 35) of its axis, the approach's - the colour is the EYE's angle, in the glow's shader.
+// end e (0 | 1): the threshold at that end, landed over toward the other (`papi[e]`; e = 1 serves pattern approach k = 0)
+// -> [{ x, z, y?, set (rad), ax: [x, z] (toward the approach), kind, end, unit }]
+const RWY_AIDS = { tch: 15, inner: 15, innerMin: 10, step: 9, stepA: 6, stepV: 4, vasiGap: 210, minIn: 60, spread: [0.5, 0.17], spreadA: 0.25, spreadV: 0.25 };
+function approachAidPlaces(a, e, kind, gsDeg) {
+  const A = RWY_AIDS, out = [];
+  if (!kind || kind === 'none') return out;
+  const k = kind === true ? 'papi' : kind;
+  const ca = CORE_MATH.cos(a.hdg), sa = CORE_MATH.sin(a.hdg), sg = e === 1 ? -1 : 1;   // landing direction: end 0 lands along +hdg
+  const ux = sg * ca, uz = sg * sa, lx = uz, lz = -ux;                                  // pattern_vis's left of the landing direction
+  const tx = a.x - ux * a.len / 2, tz = a.z - uz * a.len / 2;                           // the threshold landed over
+  const gs = Math.max(0.5, +gsDeg || 3) * Math.PI / 180;
+  const d = Math.max(A.minIn, Math.min(a.len / 3, A.tch / Math.tan(gs)));
+  const w0 = Math.max(a.wid / 2 + A.innerMin, a.wid / 2 + A.inner);
+  const put = (dd, w, set, unit) => out.push({ x: tx + ux * dd + lx * w, z: tz + uz * dd + lz * w, set, ax: [-ux, -uz], kind: k, end: e, unit });
+  const D = Math.PI / 180;
+  if (k === 'vasi') {
+    for (let i = 0; i < 2; i++) put(d, w0 + i * A.stepV, gs - A.spreadV * D, i);
+    for (let i = 0; i < 2; i++) put(Math.min(a.len - A.minIn, d + A.vasiGap), w0 + i * A.stepV, gs + A.spreadV * D, 2 + i);
+  } else if (k === 'apapi') {
+    put(d, w0, gs + A.spreadA * D, 0); put(d, w0 + A.stepA, gs - A.spreadA * D, 1);
+  } else {
+    const s = [A.spread[0], A.spread[1], -A.spread[1], -A.spread[0]];
+    for (let i = 0; i < 4; i++) put(d, w0 + i * A.step, gs + s[i] * D, i);
+  }
   return out;
 }
 
@@ -662,6 +752,7 @@ const GP_PARKED_FOOT = {   // [half-span, nose + prop ahead of the mount, tail b
   p38: [5.5, 0.7, 5.6], beaver: [7.3, 1.0, 5.9], pushPull: [5.5, 0.9, 6.2], trimotor: [5.5, 0.8, 6.0], fourEngine: [5.5, 0.6, 6.1],
   ls4: [7.5, 0.9, 5.1],        // L40L (A0): the LS4 archetype (LS4-ARCH, in L40K) had no row - TAXICLEAR 1; its nodes: half 7.50, nose 0.74, tail 5.01
   camel: [4.3, 0.9, 5.1],      // NEW-SHAPES-1 (the Stearman's tail to 5.5: its re-matched boom, 5.45 m)
+  ls4: [7.5, 0.8, 5.1],        // (MASTER-GREEN 23 Nov: the LS4-alike, L40K - its designBake nodes 7.50 / 0.74 / 5.01 m; inside the envelope)
 };
 const GP_PARKED_DEFAULT = [6.0, 1.6, 6.6];
 function parkedFoot(p) {

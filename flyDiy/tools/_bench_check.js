@@ -203,7 +203,7 @@ console.log('THE WORD');
     };
     // G3780 CERT-RULE (the user 26 Oct "R1-R6 yes"): A GAME UPDATE IS NOT A CHANGE TO THE AEROPLANE - the major
     // fingerprint (f3) carries no version (R3 re-checks instead); the old f2 still folds them in (M1 recognises it)
-    ok(withV(1) === withV(2) && withV(1) === f0, 'another PHYSICS_V is the same f3 fingerprint (R3: an update re-checks, never withdraws)');
+    ok(withV(1) === withV(2) && withV(1) === f0, 'another PHYSICS_V is the same f3 fingerprint (R3: an update never withdraws - the row is held and said older, USER 2 Dec: on demand only)');
     const f2V = pv => { const m = { exports: {} }; vm.runInNewContext(rd('src/viewer/bench.js'), Object.assign({ module: m, exports: m.exports, console, Math, JSON,
         parseFloat, isFinite, Number, String, Array, Object, Uint8ClampedArray, Infinity, setTimeout, clearTimeout, setInterval, clearInterval,
         performance, Date, Symbol, GEN_SPEC_V: 8, PHYSICS_V: pv }, RULE)); return m.exports.benchFingerprintF2(spec); };
@@ -215,9 +215,11 @@ console.log('THE WORD');
   const src = rd('src/viewer/bench.js');
   ok(/results\[id\]\.fp !== M\.fp/.test(src) && /unsupersede\(M\.fp\)/.test(src), 'the dirty hook compares the major fingerprint, and an undone change restores (G3780 R4)');
   ok(!/if \(results\[id\] && !results\[id\]\.stale && !results\[id\]\.fp\) results\[id\]\.fp = fp/.test(src) &&
-     /certified before fingerprints/.test(src) && /benchF2Set\(L\.spec, L\.D\)/.test(src) && /setTimeout\(recheckUpdate/.test(src)
-     && /r\.suspended = \{/.test(src) && /r\.fps = BENCH_FP_SCHEME/.test(src),
-     'the restore: held on the same aeroplane, re-checked under another version (R3: suspended if it fails), an f2 of this body re-stamped (M1), an unstamped one withdrawn (M2)');
+     /certified before fingerprints/.test(src) && /benchF2Set\(L\.spec, L\.D\)/.test(src)
+     && /older: \{ sv: r\.sv == null/.test(src) && !/setTimeout\(recheckUpdate/.test(src) && /r\.fps = BENCH_FP_SCHEME/.test(src),
+     // (RE-PINNED 2 Dec - USER 2 Dec: on demand only, "Compute only on demand, show when outdated": R3 re-ran the bench check
+     //  silently under another game version and suspended on a fail; the row is now held and SAID - `older` - the press confirms it)
+     'the restore: held on the same aeroplane, held and said under another version (older: the press confirms it - USER 2 Dec: on demand only), an f2 of this body re-stamped (M1), an unstamped one withdrawn (M2)');
   ok(/stale: true/.test(src) && /withdrawn/.test(src), 'a withdrawn certificate is kept, struck through');
   ok(/r\.when = today\(\)/.test(src), 'every settled result is dated');
   ok(/trim: \(trimUse && f/.test(src), 'BENCH_STATE carries the advised trim only from a live, accepted flight');
@@ -322,8 +324,10 @@ console.log('THE STRIP');
   threw = null;
   try { ST.stickerRoundel(g, 0.125, 0.125, 0.12, { title: ST.STICKER_MASTER.title, ring: ST.STICKER_MASTER.ring, emblem: ST.STICKER_MASTER.emblem, sub: 'F-PGAR', date: '2026-09-21' }); }
   catch (e) { threw = e; }
-  ok(!threw && ST.STICKER_MASTER.title === 'AIRWORTHY' && ST.STICKER_MASTER_PAGE === 7 && ST.STICKER_MASTER.d === 0.25,
-     'the master roundel draws: AIRWORTHY, 250 mm, on page 7' + (threw ? ': ' + threw.message : ''));
+  // (WS-071, the user 30 Nov: "the same size as the other ones ... a little colored logo inside" - was 250 mm, ink only)
+  ok(!threw && ST.STICKER_MASTER.title === 'AIRWORTHY' && ST.STICKER_MASTER_PAGE === 7 && ST.STICKER_MASTER.d === 0.12
+     && /^#[0-9a-f]{6}$/i.test(ST.STICKER_MASTER.accent || '') && ST.STICKER_MASTER.accent.toLowerCase() !== '#1f3552',
+     'the master roundel draws: AIRWORTHY, 120 mm (a cell\'s size), its wings in a colour of their own, on page 7' + (threw ? ': ' + threw.message : ''));
   ok(ST.stickerMasterDate({ certs: [{ id: 'shake', when: '2026-09-20' }, { id: 'dalt', when: '2026-09-22' }, { id: 'flight', when: '2026-09-21' }] }) === '2026-09-21',
      'the master is dated by the last GATING certificate (a rating does not date it)');
   ok(calls.includes('arc') && calls.includes('fillText') && calls.includes('rotate'), 'a roundel is a disc with lettering round it');
@@ -332,38 +336,54 @@ console.log('THE STRIP');
      && BE.BENCH_TESTS.every(t => t.sticker === false || ST.STICKER_ORDER.includes(t.id))
      && BE.BENCH_TESTS.filter(t => t.sticker === false).map(t => t.id).join() === 'pod',
      'one sticker per declared test, and every test has one (six: the crosswind\'s A9, the hydroplane\'s S1 G451.1; the belly pod\'s G2410 row, an option measured, wears none)');
-  ok(Math.abs(ST.stickerStripW() - 0.87) < 1e-9 && ST.STICKER_PLACE.d === 0.12, 'six 120 mm roundels in a 0.87 m strip');
+  // (WS-071, the user 30 Nov: "too much spacing between them": the gap 15 mm, was 30 - the strip 0.795 m, was 0.87)
+  ok(Math.abs(ST.stickerStripW() - 0.795) < 1e-9 && ST.STICKER_PLACE.d === 0.12 && ST.STICKER_PLACE.gap === 0.015, 'six 120 mm roundels 15 mm apart: a 0.795 m strip');
   // G208.2: a place plus fine tuning, like a tank's bay plus offset
   const R0 = ST.stickerResolve({}), Rf = ST.stickerResolve({ stkPlace: 3, stkL: 0.5, stkC: -0.2, stkSize: 0.08, stkRot: 0.1 });
-  ok(R0 && R0.place === 'aft' && Math.abs(R0.sL - (1.70 + 0.435)) < 1e-9 && R0.sC === -0.16 && R0.on.body === 1, 'no decal block = the rear fuselage under the registration');
+  ok(R0 && R0.place === 'aft' && Math.abs(R0.sL - (1.70 + 0.3975)) < 1e-9 && R0.sC === -0.16 && R0.on.body === 1, 'no decal block = the rear fuselage under the registration');
   ok(Rf && Rf.place === 'fin' && Rf.on.tail === 1 && Rf.mode === 'side' && Math.abs(Rf.d - 0.08) < 1e-9 && Math.abs(Rf.sL - (5.20 + 0.5 + ST.stickerStripW(0.08) / 2)) < 1e-9
      && Math.abs(Rf.sC - 1.0) < 1e-9 && Rf.rot === 0.1, 'the fin place (box side frame), fine-tuned, smaller, turned');
   const Rl = ST.stickerResolve({ stkPlace: 3 }, { finTop: 2.0, finAlong: 6.0, finBand: [5.0, 5.8], wingAlong: 1.4 });
   ok(Rl && Math.abs(Rl.sL - 5.4) < 1e-9 && Math.abs(Rl.sC - 1.65) < 1e-9, 'with a measured fin, the strip is centred on its chord 0.35 m under the top');
   const Rn = ST.stickerResolve({ stkPlace: 3 }, { finTop: 2.0, finAlong: 6.0, finBand: null, wingAlong: 1.4 });
-  ok(Rn && Math.abs(Rn.sL - (6.0 - 0.45 - 0.87 + 0.435)) < 1e-9, 'without a chord, hung short of the top\'s station');
-  // A9: the master resolves on its own keys, one roundel wide
-  const Rm = ST.stickerResolve({}, null, 'master'), Rm2 = ST.stickerResolve({ mstPlace: 3, mstL: 0.1, mstC: 0.2, mstSize: 0.3, mstRot: -0.2 }, null, 'master');
-  ok(Rm && Rm.place === 'aft' && Math.abs(Rm.d - 0.25) < 1e-9 && Math.abs(Rm.w - 0.25) < 1e-9 && Math.abs(Rm.sL - (1.70 + 0.125)) < 1e-9,
-     'no decal block = the master 250 mm, one roundel wide');
+  ok(Rn && Math.abs(Rn.sL - (6.0 - 0.45 - 0.795 + 0.3975)) < 1e-9, 'without a chord, hung short of the top\'s station');
+  // WS-071: THE FIT on a measured fin's faces (stickerFinFaces' chord): a fin 1.0-2.0 m up, its leading edge raked
+  // back 0.3 m a metre, its trailing edge at 5.9 - the chord 0.9 m at the root, 0.6 at the tip
+  const finL = { finTop: 2.0, finAlong: 5.3, finBand: [5.3, 5.9], finTop2: 2.0, finBot2: 1.0,
+                 chord: y => (y < 1.0 || y > 2.0) ? null : [5.0 + 0.3 * (y - 1.0), 5.9] };
+  const inChord = R => { const c = finL.chord(R.sC + R.h / 2), c2 = finL.chord(R.sC - R.h / 2);
+    return !!(c && c2) && R.sL - R.w / 2 >= Math.max(c[0], c2[0]) - 1e-9 && R.sL + R.w / 2 <= Math.min(c[1], c2[1]) + 1e-9; };
+  const F3 = ST.stickerResolve({ stkPlace: 3 }, finL, 'strip', 3), F6 = ST.stickerResolve({ stkPlace: 3 }, finL, 'strip', 6);
+  ok(F3 && F3.fit && F3.rows === 1 && F3.d === 0.12 && inChord(F3) && F6 && F6.fit && F6.rows === 2 && F6.cols === 3 && F6.d === 0.12 && inChord(F6),
+     `the fin's fit: three worn stickers in one row, six in two rows of three, full size, every one inside the chord (3: ${F3 && F3.rows} row(s); 6: ${F6 && F6.rows} x ${F6 && F6.cols})`);
+  const F1 = ST.stickerResolve({ stkPlace: 3, stkRows: 1 }, finL, 'strip', 6);
+  ok(F1 && F1.fit && F1.rows === 1 && F1.d < 0.12 && inChord(F1), 'one row asked of a fin too short for it: the roundels shrink to fit, never past the edge');
+  // A9: the master resolves on its own keys, one roundel wide; WS-071: in the sticker row by default, a cell's size
+  const Rm = ST.stickerResolve({}, null, 'master'), Rm0 = ST.stickerResolve({ mstPlace: 0 }, null, 'master'),
+        Rm2 = ST.stickerResolve({ mstPlace: 3, mstL: 0.1, mstC: 0.2, mstSize: 0.3, mstRot: -0.2 }, null, 'master');
+  ok(Rm && Rm.row === true && Rm.place === 'row' && ST.STICKER_MASTER_PLACES[ST.STICKER_MASTER_ROW].row === 1
+     && Rm0 && Rm0.place === 'aft' && Math.abs(Rm0.d - 0.12) < 1e-9 && Math.abs(Rm0.w - 0.12) < 1e-9 && Math.abs(Rm0.sL - (1.70 + 0.06)) < 1e-9,
+     'no decal block = the master in the sticker row; on a place of its own, 120 mm, one roundel wide');
   ok(Rm2 && Rm2.place === 'fin' && Math.abs(Rm2.d - 0.3) < 1e-9 && Math.abs(Rm2.sL - (5.20 + 0.1 + 0.15)) < 1e-9 && Math.abs(Rm2.sC - 1.4) < 1e-9 && Rm2.rot === -0.2,
      'the master on the fin, fine-tuned, bigger, turned — on its own keys');
   ok(ST.stickerResolve({ mstOn: 0 }, null, 'master') === null && ST.stickerResolve({ mstOn: 0 }) !== null, 'the master off hides the master and not the strip');
   const Rw = ST.stickerResolve({ stkPlace: 4 }, { finTop: 2.0, finAlong: 6.0, wingAlong: 1.4 });
-  ok(Rw && Rw.mode === 'plan' && Rw.on.wing === 1 && Math.abs(Rw.sL - (0.9 + 0.435)) < 1e-9 && Math.abs(Rw.sC - 1.4) < 1e-9, 'with a measured wing, the strip lies across the span on its chord station');
+  ok(Rw && Rw.mode === 'plan' && Rw.on.wing === 1 && Math.abs(Rw.sL - (0.9 + 0.3975)) < 1e-9 && Math.abs(Rw.sC - 1.4) < 1e-9, 'with a measured wing, the strip lies across the span on its chord station');
   ok(ST.stickerResolve({ stkOn: 0 }) === null, 'stickers shown off = no strip');
   ok(ST.STICKER_PLACES.length === 5 && ST.STICKER_PLACES.every(p => p.name && p.on && p.mode), 'five named places, each with surfaces and a projection');
   // stkPlace 3 = THE FIN (G242.1, the user: "stick them on the fin, that's
   // about the only part all planes share") — a rule that pinned the rear
   // fuselage went red on the change it was there to notice, which is the
   // job; it now pins the place that was chosen, so the next move is noticed too
-  ok(/stkOn: 1, stkPlace: 3, stkL: 0, stkC: 0, stkSize: 0.12, stkRot: 0,/.test(SKIN), 'the sticker keys are decal defaults, so they ride finish.decals — and the default place is the fin');
-  ok(/mstOn: 1, mstPlace: 0, mstL: 0, mstC: 0, mstSize: 0.25, mstRot: 0,/.test(SKIN) && /'mstOn'/.test(rd('tools/_cage_ui.js')) && /'mstPlace'/.test(rd('tools/_cage_ui.js')),
-     'the master keys are decal defaults too (the rear fuselage under the registration), with their panel rows');
+  ok(/stkOn: 1, stkPlace: 3, stkL: 0, stkC: 0, stkSize: 0.12, stkRot: 0, stkGap: 0\.015, stkRows: 0,/.test(SKIN)
+     && /'stkGap'/.test(rd('tools/_cage_ui.js')) && /'stkRows'/.test(rd('tools/_cage_ui.js')),
+     'the sticker keys are decal defaults, so they ride finish.decals — the default place the fin, the spacing and the rows with their panel rows (WS-071)');
+  ok(/mstOn: 1, mstPlace: 5, mstL: 0, mstC: 0, mstSize: 0\.12, mstRot: 0,/.test(SKIN) && /'mstOn'/.test(rd('tools/_cage_ui.js')) && /'mstPlace'/.test(rd('tools/_cage_ui.js')),
+     'the master keys are decal defaults too (in the sticker row, 120 mm - WS-071), with their panel rows');
   ok(/DECG\.cur = 'stk'/.test(rd('tools/_cage_ui.js')) && /stk: \[\]/.test(rd('src/viewer/editor.js')), 'the panel has a stickers block and the finish view a heading for it');
   ok(ST.STICKER_PAGE === 6, 'the strip lives on atlas page 6 (0 reg, 1-2 images, 3-5 the kit)');
   ok(/const AERO_MAXD = 15/.test(SKIN) && /#define AERO_MAXD 15/.test(SKIN), 'the shader has the strip\'s and the master\'s slots (15: LIVERY-5\'s five layers, LIVERY-TEXT\'s six pieces)');
-  ok(/window\.AERO_EXTRA_DECALS\(THREE, D\)/.test(SKIN), 'aeroDecalsFor takes the stickers through the hook, with the decal block');
+  ok(/window\.AERO_EXTRA_DECALS\(THREE, D, list\.slice\(\)\)/.test(SKIN), 'aeroDecalsFor takes the stickers through the hook, with the decal block and the markings already placed (WS-071: kept clear of)');
   ok(/'plaque\.js', 'stickers\.js', 'bench_worker\.js', 'bench\.js'/.test(BUILD) && /'bench\.css'/.test(BUILD), 'the manifest carries plaque.js, stickers.js, bench_worker.js, bench.js and bench.css');
   ok(/redecal:/.test(rd('tools/_cage_ui.js')), 'the editor can be asked to rebuild its decal list');
 }
@@ -606,14 +626,16 @@ function benchSession(store, join, opts) {
     ok(/inGarage: \(\) => !!inGarage/.test(APP), 'app.js hands the bench whether the page is in the garage');
   }
   // G3780 (A0 T-P1 21:31: the roll-out screen's worst task 1.0 -> 2.8 s with cert-rule): THE BENCH WORKS ONLY ON A
-  // GARAGE AT REST. Under the roll-out's screen (FLYDIY_HOLDS rollHold) a rebuild's fingerprint waits, and once it is
-  // taken R4's quiet re-run does not start while a screen is held; the restore's re-check and the run queue ask too
+  // GARAGE AT REST. Under the roll-out's screen (FLYDIY_HOLDS rollHold) a rebuild's fingerprint waits; the run queue asks too.
+  // (RE-PINNED 2 Dec - USER 2 Dec: on demand only: R4's quiet re-run and R3's silent re-check are gone - a major change
+  //  leaves its rows OUTDATED, the change named, and NOTHING runs until the player presses the bench check)
   {
     const spec0 = JSON.parse(rd('tools/fixtures/test_copies/_bench_fixture_build.json')).spec;
     const H = { inGarage: true, holdRender: false, rollHold: false, craftAway: 0 };
     const BENCH_SRC = rd('src/viewer/bench.js');
     const store = { pq: null }, join = { up: true, spec: JSON.parse(JSON.stringify(spec0)) };
-    const S = benchSession(store, join, { api: { inGarage: () => true } });
+    const SY = { n: 0 };   // every bench pass syncs the build first (runOne): the passes, counted
+    const S = benchSession(store, join, { api: { inGarage: () => true, sync: () => { SY.n++; return []; } } });
     S.window.FLYDIY_HOLDS = () => H;
     const fp = S.window.BENCH_FP();
     const row = () => ({ verdict: 'held', ok: true, fp, fps: 'f3', sv: 0, pv: 0, when: '2026-10-20' });
@@ -628,18 +650,28 @@ function benchSession(store, join, opts) {
     const hHeld = held();
     H.rollHold = false;                                                         // the screen gone, the garage at rest
     let hRest = -1; for (let i = 0; i < 12 && hRest !== 0; i++) { try { S.flushN(1); } catch (e) {} hRest = held(); }
-    H.rollHold = true;                                                          // ...and a roll-out again before R4's re-run
     try { S.flushN(40); } catch (e) {}
     const running = ids.filter(id => R()[id] && R()[id].running).length, stale = ids.filter(id => R()[id] && R()[id].stale).length;
     ok(hHeld === 3 && left > 0 && hRest === 0 && running === 0 && stale === 3,
        'under the roll-out screen a rebuild is fingerprinted only once the screen goes (' + hHeld + ' held while held, ' + hRest +
-       ' at rest), and R4\'s re-run does not start under a screen (' + running + ' running, ' + stale + ' superseded)');
-    ok(/const idle = \(\) => \{[\s\S]{0,260}FLYDIY_HOLDS[\s\S]{0,200}!H\.holdRender && !H\.rollHold && !H\.craftAway/.test(BENCH_SRC)
-       && /function recheckUpdate\(\) \{\s*if \(live \|\| flown \|\| busy \|\| dirtyT \|\| !idle\(\)\)/.test(BENCH_SRC)
-       && /if \(!idle\(\)\) \{ if \(auto\) scheduleRecheck\(\); return; \}/.test(BENCH_SRC),
-       "the restore's re-check and the run queue wait for a garage at rest too (bench.js idle)");
-    ok(/const cur = r\.fp === F2now;/.test(BENCH_SRC) && /if \(!cur\) recheck = true;/.test(BENCH_SRC),
-       'an f2 stamp of THIS game version restores as it is - no re-check (only an older version re-checks)');
+       ' at rest), and nothing runs after it (' + running + ' running, ' + stale + ' superseded)');
+    // ON DEMAND ONLY (USER 2 Dec: "I don't think the certification should auto compute ... Compute only on demand, show when
+    // outdated"): after the major edit, the garage idle far past the old re-check's 1.2 s - 0 bench passes, every row
+    // OUTDATED with the change named; the player's press is the only thing that runs it
+    const SY0 = SY.n; let idleLeft = -1; try { idleLeft = S.flushN(200); } catch (e) {}
+    const stale2 = ids.filter(id => R()[id] && R()[id].stale).length, why = (R().shake && R().shake.why) || '';
+    ok(SY.n === SY0 && stale2 === 3 && !ids.some(id => R()[id] && R()[id].running) && why.length > 0 && idleLeft === 0,   // (the session has no core change-namer: the R4 rows above name it)
+       'a major edit then the garage idle: 0 bench passes and every row outdated, the change named - USER 2 Dec: on demand only (' +
+       (SY.n - SY0) + ' passes, ' + stale2 + ' outdated: "' + why + '", timers left ' + idleLeft + ')');
+    ok(BENCH_SRC.includes("'</s><i>outdated — ' + (r.why || 'the aeroplane changed') + ' — run the bench check</i>'")
+       && BENCH_SRC.includes('measured under an older version — run the bench check to confirm'),
+       'the outdated row says so and asks for the press; an older version\'s row says so too (USER 2 Dec: on demand only)');
+    ok(!/scheduleRecheck|recheckUpdate|recheckT/.test(BENCH_SRC)
+       && /const idle = \(\) => \{[\s\S]{0,260}FLYDIY_HOLDS[\s\S]{0,200}!H\.holdRender && !H\.rollHold && !H\.craftAway/.test(BENCH_SRC)
+       && /if \(!idle\(\)\) return;/.test(BENCH_SRC),
+       'no re-run left in the bench (no scheduleRecheck, no recheckUpdate - USER 2 Dec: on demand only); the run queue still waits for a garage at rest');
+    ok(/const cur = r\.fp === F2now;/.test(BENCH_SRC) && /cur \? \{\} : \{ older: \{ sv: null, pv: null \} \}/.test(BENCH_SRC),
+       'an f2 stamp of THIS game version restores as it is; an older version\'s is held and marked older (USER 2 Dec: on demand only)');
   }
   // G3780 CERT-POD: IN THE GARAGE, the pod fitted, resized and removed supersedes nothing (the bolt-on is outside the
   // certificate); and the session is not vacuous - a tank change on the same stand does supersede

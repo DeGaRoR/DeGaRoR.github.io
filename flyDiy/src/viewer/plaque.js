@@ -282,6 +282,8 @@ const PLAQUE_SECTIONS = {
   'weights': 'what it weighs, empty and as loaded, and what it cost to build',
   'wing': 'the wing as an aerofoil: how much of it there is and how well it glides',
   'speeds & field': 'how slow it flies, how fast it cruises, and the field it needs at sea level',
+  // REF-WIZARD 2: only when the build carries a reference with figures (ref_block.js compare)
+  'against the reference': 'this build beside the real aeroplane it matches: only the figures its reference gives, a range counted a match anywhere inside it',
   'in thin air': 'the same take-off and climb out of a hot mountain strip, from the density-altitude test',
   'on the test flight': 'what the pilot found flying the circuit — the real flight the bench rolled out, or the one you flew',
   'in a crosswind': 'the take-off ladder from the crosswind card: the strongest wind it keeps between the lines, and the rung that failed',

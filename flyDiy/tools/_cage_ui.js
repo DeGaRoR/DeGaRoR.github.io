@@ -2773,7 +2773,10 @@ function* buildSteps() {
   // the final rows, so this build met the final sit. A deformed tick moves no gear: the gear is built once on this
   // sheet and the stand placed by it (the draw) before the frame is measured - the sit this build then meets is the
   // final rows', as it was.
-  if (DEFORMED && CH && CH.only && PAGE.post) {
+  // WS-129: the lift struts on the main axles - the wing layer stands each foot on the axle the gear layer DREW, so the
+  // gear is built first on this sheet (else the wing read the last build's axles: one build behind a gear row)
+  const AXLE_PRE = !DEFORMED && !!(window.CAGE_STRUT_AXLE_OF && window.CAGE_STRUT_AXLE_OF(P));
+  if ((DEFORMED || AXLE_PRE) && CH && CH.only && PAGE.post) {
     const pre = CH.only(['gear', 'float']);   // the floats stand a floatplane (CAGE_GEAR.gy)
     if (pre) try {
       CH.run({ scene, spec, mesh: built.sheet, P, stat: { textContent: '' }, defer: false }, P, pre);
@@ -3142,7 +3145,7 @@ const frameVal = path => {
 const mkRow = (parent, k, label, lo, hi, st, val, oninput, names, opts) => {
   opts = opts || {};
   const d = document.createElement('div'); d.className = 'r';
-  const meta = { k, lo, hi, st, names, opts, row: d };
+  const meta = { k, lo, hi, st, names, opts, row: d, label };   // (WS-047: the label says a half-width, read by the readout)
   ROWMETA.push(meta);
   const kSpan = document.createElement('span');
   kSpan.className = 'k'; kSpan.textContent = label;
@@ -3257,7 +3260,7 @@ const mkRow = (parent, k, label, lo, hi, st, val, oninput, names, opts) => {
     if (opts.dim === 'len' || opts.dim === 'm') {
       const mu = document.createElement('span');
       mu.style.cssText = 'flex:none;color:#4a525c;font-size:10px;' +
-        'width:52px;overflow:hidden;text-align:right';
+        'width:' + (G.CAGE_HALF_ROW && G.CAGE_HALF_ROW.test(label || '') ? 78 : 52) + 'px;overflow:hidden;text-align:right';   // (WS-047: "≈ 0.52 m wide")
       d.appendChild(mu);
       meta.mu = mu;
     }
@@ -4275,9 +4278,9 @@ function applyRowVis() {
     if (meta.mu) {
       // a follow row reads the value the generator derived (T2.1)
       const pv = P[meta.k] == null && meta.opts.follow ? frameVal(meta.opts.follow) : P[meta.k];
-      meta.mu.textContent = pv == null ? '' :
-        '≈ ' + (pv * (meta.opts.dim === 'm' ? 1 : FS)).toFixed(2) +
-        ' m';
+      // WS-047: CAGE2.cageLenReadout - a half-width row reads out the whole width, both sides ("≈ 0.52 m wide")
+      meta.mu.textContent = G.cageLenReadout ? G.cageLenReadout(pv, meta.opts.dim, meta.label, FS)
+        : pv == null ? '' : '≈ ' + (pv * (meta.opts.dim === 'm' ? 1 : FS)).toFixed(2) + ' m';
     }
   }
   // ...AND THEN THE PANEL THAT OWNS THE ROWS (G77). In the game the rows do
@@ -5835,7 +5838,7 @@ function buildDecPanel() {
   }
 
   // ---- THE LIVERY STICKERS (LIVERY-STICKERS, 9 Nov) ---------------------------
-  // Four slots, each its own <details> like a kit layer: a mark (the twelve Alaska marks, picked from their pictures),
+  // Four slots, each its own <details> like a kit layer: a mark (the twelve North Coast marks, picked from their pictures),
   // one colour (unset: the trim, like the registration's ink), a size, the livery layer's placement rows, the sides
   // and the mirror. aeroskin draws and places them (aeroVinylLayers); this panel only edits DEC's vn* rows.
   DECG.cur = 'vny';
@@ -5879,7 +5882,7 @@ function buildDecPanel() {
            () => { if (DEC[q + 'On']) { det.open = true; decVinylFirstPlace(q); } redo(); }, det);
       // the mark: twelve buttons, the picked one outlined
       {
-        const d = row('mark', 'the twelve Alaska marks: one colour, cut from vinyl', det);
+        const d = row('mark', 'the twelve North Coast marks: one colour, cut from vinyl', det);
         const grid = document.createElement('div');
         grid.style.cssText = 'flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:3px';
         const btns = [];
@@ -5951,14 +5954,19 @@ function buildDecPanel() {
   num('stickers up', 'stkC', -1.0, 1.0, 0.02, 'metres below (-) or above (+) the place\'s own height', 'up');
   num('sticker size', 'stkSize', 0.06, 0.30, 0.01, 'the roundel\'s diameter, metres (120 mm is a real placard)');
   num('stickers turn', 'stkRot', -0.6, 0.6, 0.01, 'radians');
+  // WS-071 (the user: "too much spacing between them ... options to move them and dispose them better"): the gap, and the
+  // rows - on the fin, auto fits the block on the faces that take the marking (one row, else two, else three)
+  num('sticker spacing', 'stkGap', 0, 0.06, 0.005, 'the gap between two roundels, metres', 'len');
+  pick('sticker rows', 'stkRows', ['auto (fit the fin)', 'one row', 'two rows', 'three rows'],
+       'how the roundels are laid out; auto keeps every one on the fin, never past its edge');
   // A9: THE MASTER — the AIRWORTHY roundel the whole certificate earns
   flag('master sticker shown', 'mstOn',
        'the AIRWORTHY roundel — worn when the bench check, the wing loading and the test flight are all held; off hides it');
-  pick('master goes on', 'mstPlace', STK.map(p => p.name),
-       'the place the master is worn — its own station and height; the two rows below fine-tune from there');
+  pick('master goes on', 'mstPlace', ((window.STICKERS && window.STICKERS.MASTER_PLACES) || STK).map(p => p.name),
+       'the place the master is worn — in the sticker row (its first roundel, the default), or a place of its own: its station and height, the two rows below fine-tune from there');
   num('master along', 'mstL', -3.0, 3.0, 0.02, 'metres fore (-) or aft (+) of the station of the place', 'len');
   num('master up', 'mstC', -1.0, 1.0, 0.02, 'metres below (-) or above (+) the height of the place', 'up');
-  num('master size', 'mstSize', 0.10, 0.60, 0.01, 'the diameter of the roundel, metres');
+  num('master size', 'mstSize', 0.06, 0.60, 0.01, 'the diameter of the roundel, metres (in the sticker row it takes the row\'s size)');
   num('master turn', 'mstRot', -0.6, 0.6, 0.01, 'radians');
   // THE SPINNER'S SPIRAL (G345.1, the user: "the nose cone option to draw
   // the little typical spiral and choose its colour"). Painted by the
