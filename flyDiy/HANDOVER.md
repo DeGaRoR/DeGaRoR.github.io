@@ -321320,3 +321320,10 @@ rejected on the ready, now flies).
   here. GATE WS109 in run_gates: PASS (with the verdict-line fix). The rest are master's own (ALTIPORT, DESTTO career,
   ROUTE fly:metal, ARCHETYPES Chinook/Caravan/Archaeopteryx/LS4, TOW archaeopteryx + timeout, PILOTMATRIX).
 - Honest margin: the Student's 0.97 m/s is under the 1.0 row by 0.03.
+
+## READY claude/ready/pilotpage-legs-1 (PILOT, 2 Dec 2026) - GATE PILOTPAGE's stale legs (base origin/master)
+- tools/pilotpage_legs.json named two cards CANON-CLEAN / ONE-CESSNA deleted (12-13 Nov): metal_expert read
+  "bugReports/cessnaMetal (1).json" (tour_real.js preScript threw ENOENT: "no leg recorded") - now the canon metal Cessna,
+  builds/cessna172r_2026-11-08.json (_load_build VALIDATED.metal); stol_expert / stol_student read
+  tools/fixtures/stol_cub_showcase.json - now builds/candidates/stol_cub_showcase.json (moved there, edited since).
+- NOT in this: the page legs' rig stall ("the sim stopped advancing (30 s wall at t 0.0)"), a separate ready.
