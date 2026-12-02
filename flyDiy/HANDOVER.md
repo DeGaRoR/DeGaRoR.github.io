@@ -320862,3 +320862,24 @@ Only src/core/43_pilot.js and 39b_servos.js (the pilot's). Plan: D:/Dev/flydiy-n
 - tools/_ws109_check.js printed `GATE WS109 [shard i/4]: PASS`; run_gates.js accepts only `^GATE WS109: PASS$` (G2520), so a
   sharded WS109 read FAIL in run_gates even with every row green (seen on ws109-final-2, 2 Dec: all four shards PASS, the
   table FAIL). The shard tag now prints on its own line, as GATE TOUR's. No row changed.
+
+
+## READY claude/ready/ws109-final-2 (PILOT, 2 Dec 2026) - WS-109's Student rows after ws076 (A0's order; L40U shipped them KNOWN)
+Branch = the ws109-final ready + origin/master + claude/ready/gear-taxi-a-1 + claude/ready/ws109-final-gate-verdict, merged
+(gear-taxi and this ride L40V together). The bisect (L40U, 1 Dec): the Jodel Student rows went red at 66fc5e254 (L40T,
+ws076-tailwheel-model); the Chinook Student's landing was exposed from ed20a638e (L40R's ws068-mount revert: its take-off,
+rejected on the ready, now flies).
+- THE JODEL STUDENT at w4 (capsized: the nose swung off the 31 % roll, parked sideways, rolled over) and at Skyline (null: a
+  softer, later touch rolled 7 m past the end): on gear-taxi-a-1's tail-wheel handling both PARK on the brakes (w4 84 m short,
+  Skyline 35 m short, no roll-back past 1 m, no capsize) - the gate's row 4 ("reaches the top or parks on the brakes"). No
+  code of this branch's own for it: that is why gear-taxi-a-1 is merged here.
+- THE CHINOOK STUDENT onto 02/20 (1 GA at 69 m: slipped down from 8 m high at the slope's -4.3 m/s, it met the slope still
+  sinking 3.0 against 2.54 and decisionK 0.5 gave it one second): 43_pilot's stabilised gate no longer judges the SINK for
+  regainArrestS (6 s) after the high regain while it is coming off (and under sinkMax); the height off the slope is judged
+  as before. And on a high thrust line the flare's hold-off asks 0.1 m/s less (flareSinkHT 0.25: nothing floats it, the ask
+  is the touch plus the hand's lag). Student: 0 GA, 64 m past the aim, sink 0.97 m/s (was 1 GA, 83 m, 1.1); Expert 50 m, 0.90.
+- Gates (fix vs the same tree without the two pilot commits, FAIL rows by name): WS109, ALTIPORT, SLOPE, PILOT, PILOTACT,
+  PILOTMATRIX, ROUTE, DESTTO, ARCHETYPES, TOW - the only difference: the 3 chinook:w2:student rows red on the base, green
+  here. GATE WS109 in run_gates: PASS (with the verdict-line fix). The rest are master's own (ALTIPORT, DESTTO career,
+  ROUTE fly:metal, ARCHETYPES Chinook/Caravan/Archaeopteryx/LS4, TOW archaeopteryx + timeout, PILOTMATRIX).
+- Honest margin: the Student's 0.97 m/s is under the 1.0 row by 0.03.
