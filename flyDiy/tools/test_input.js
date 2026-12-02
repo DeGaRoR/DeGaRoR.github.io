@@ -173,8 +173,10 @@ const out = I => { const c = { eng: null }; I.write(c); return c; };
   ck('both pitch keys → 0', Math.abs(out(I).de) < 0.02);
   I.press('ArrowDown', false); I.press('ArrowUp', false);
   I.press('ArrowRight', true); run(I, 12);
-  const mid = out(I).da;
-  ck('a centring axis RAMPS (0.2 s in ≈ 0.5, not a step)', mid > 0.3 && mid < 0.7);
+  // WS-163: the key's ramp 2.5 -> 1.5 /s (0.2 s in = 0.3 of the travel), read on the action itself - the surface wears the
+  // stick feel on top of it (the rows below)
+  const mid = I.state().actions.roll.value;
+  ck('a centring axis RAMPS (0.2 s in ≈ 0.3 at 1.5 /s, not a step - WS-163)', mid > 0.2 && mid < 0.4);
   I.press('ArrowRight', false); run(I, 60);
   ck('ArrowRight is roll RIGHT (da>0)', mid > 0);
 }
@@ -323,7 +325,9 @@ const out = I => { const c = { eng: null }; I.write(c); return c; };
   ck('...and it fired once', I.state().flapI === 1);
   thr.axes[9] = -1 / 7 * 0; thr.axes[9] = 0; run(I, 2, snap());
   // ownership: the stick owns roll; the keyboard takes it while a key is held
-  // (the roll binding's deadzone is zeroed first, so the numbers read straight)
+  // (the roll binding's deadzone is zeroed first, so the numbers read straight; WS-163: and the stick feel off - this
+  // block is ownership, the curve has its own rows below)
+  I.setOpt('feel', 0);
   I.setBinding('roll', Object.assign({}, I.bound('roll').find(b => b.dev === keys[0]), { dead: 0 }));
   stick.axes[0] = 0.6; run(I, 3, snap());
   ck('a stick axis is read absolutely', near(out(I).da, 0.6, 1e-6));
@@ -332,6 +336,37 @@ const out = I => { const c = { eng: null }; I.write(c); return c; };
   I.press('ArrowLeft', false); run(I, 60, snap());
   stick.axes[0] = 0.3; run(I, 2, snap());
   ck('...and a stick that moves takes it back', near(out(I).da, 0.3, 1e-6));
+  // WS-163 (the user 2 Dec: "very reactive around the neutral point ... overcorrection after overcorrection"): THE STICK
+  // FEEL, out = (1 - e) x + e x^3 on the hand's pitch / roll / yaw, e = feel (0.5 by default), yaw 0.6 feel; once per source
+  {
+    const F = (e, x) => (1 - e) * x + e * x * x * x;
+    ck('WS-163: the stick feel defaults to 0.5', near(fresh().opt('feel'), 0.5, 1e-12));
+    I.setOpt('feel', 0.5);
+    stick.axes[0] = 0.3; run(I, 2, snap());
+    ck('WS-163: the feel softens a stick round neutral (0.3 -> 0.1635)', near(out(I).da, F(0.5, 0.3), 1e-6) && out(I).da < 0.2);
+    stick.axes[0] = 1; run(I, 2, snap());
+    ck('WS-163: ...and keeps full travel (1 -> 1)', near(out(I).da, 1, 1e-6));
+    stick.axes[0] = 0;
+    I.press('ArrowRight', true); run(I, 12);
+    const kv = I.state().actions.roll.value;
+    ck('WS-163: a key is curved the same way (the action ' + kv.toFixed(3) + ' -> the surface)', near(out(I).da, F(0.5, kv), 1e-6) && out(I).da < kv);
+    I.press('ArrowRight', false); run(I, 60);
+    const rb = I.bound('roll').find(b => b.dev === keys[0]);
+    I.setBinding('roll', Object.assign({}, rb, { expo: 0.4 }));
+    stick.axes[0] = 0.31; run(I, 2, snap()); stick.axes[0] = 0.3; run(I, 2, snap());
+    const once = API.mapBinding(Object.assign({}, rb, { expo: 0.4 }), 0.3, { lo: -1, hi: 1, shape: 'centre' });
+    ck('WS-163: a pad axis with its own binding expo is curved ONCE (there, not again)', near(out(I).da, once, 1e-6));
+    I.setBinding('roll', Object.assign({}, rb, { expo: 0 }));
+    I.setOpt('feel', 0); stick.axes[0] = 0.3; run(I, 2, snap());
+    ck('WS-163: feel 0 is linear (as before WS-163)', near(out(I).da, 0.3, 1e-6));
+    ck('WS-163: the feel is clamped to 0..1', I.setOpt('feel', 7) && near(I.opt('feel'), 1, 1e-12) && I.setOpt('feel', 0));
+    const P1 = API.make({}); P1.importJSON(JSON.stringify({ v: 1, bindings: {}, rates: { centre: 2.5, release: 6, latch: 0.5 }, opts: { brakeSteer: false } }));
+    const P2 = API.make({}); P2.importJSON(JSON.stringify({ v: 1, bindings: {}, rates: { centre: 3, release: 6, latch: 0.5 }, opts: { brakeSteer: false, feel: 0.2 } }));
+    const r1 = JSON.parse(P1.exportJSON()), r2 = JSON.parse(P2.exportJSON());
+    ck('WS-163: a stored profile at the OLD key ramp (2.5) takes the new 1.5, with the default feel', r1.rates.centre === 1.5 && r1.opts.feel === 0.5);
+    ck('WS-163: ...a player own ramp and feel are kept (3, 0.2)', r2.rates.centre === 3 && r2.opts.feel === 0.2);
+    stick.axes[0] = 0; run(I, 2, snap());
+  }
   // levers: eng2 bound to a stick slider → writes ctl.eng[1] only
   I.setBinding('eng2', { dev: keys[0], type: 'axis', index: 3, lo: 1, hi: -1 });
   stick.axes[3] = -1; run(I, 3, snap());
@@ -457,7 +492,7 @@ const mainsOf = c => ({ L: Math.max(0, Math.min(1, c.brake + (c.brakeD || 0))), 
   ck('G2480: five rudder-trim-right presses → dr −0.05 (right pedal, the solver\'s nose-right)', near(out(I).dr, -0.05, 1e-9) && near(I.trims().r, 0.05, 1e-9));
   I.press('Comma', true); run(I, 60);
   ck('...a bias after the merge: full left pedal against it reads 0.95 of left (dr +0.95)', near(out(I).dr, 0.95, 1e-9));
-  I.press('Comma', false); I.press('Period', true); run(I, 60);
+  I.press('Comma', false); I.press('Period', true); run(I, 90);   // (WS-163: left to right at 1.5 /s is 1.33 s)
   ck('...and full right pedal with it clamps at full right (dr −1)', near(out(I).dr, -1, 1e-9));
   I.press('Period', false); run(I, 60);
   for (let i = 0; i < 100; i++) { I.press('Numpad0', true); run(I, 1); I.press('Numpad0', false); run(I, 1); }

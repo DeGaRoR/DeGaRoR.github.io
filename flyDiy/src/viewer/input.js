@@ -209,8 +209,12 @@
   for (const a of ACTIONS) BY_ID[a.id] = a;
 
   // rates, per second of real input time: a centring axis reaches full in
-  // 0.4 s and recentres in under 0.2; a lever walks its range in 2 s
-  const RATES = { centre: 2.5, release: 6, latch: 0.5 };
+  // 0.67 s and recentres in under 0.2; a lever walks its range in 2 s
+  // WS-163 (the user 2 Dec: "very reactive around the neutral point, for ALL planes ... overcorrection after
+  // overcorrection"): the key's centre ramp 2.5 -> 1.5 /s - a tap was a quarter of the surface's travel in 0.1 s. A
+  // stored profile's rate at the OLD default (2.5, never a player's own: no screen sets it) takes the new one
+  const RATES = { centre: 1.5, release: 6, latch: 0.5 };
+  const RATES_OLD = { centre: 2.5 };
   const TRIM_STEP = 0.002, TRIM_MAX = 0.5;
   // G2480: the rudder's and the aileron's, in the PILOT's sense (+ = right pedal / right stick): the Cub's climb
   // holds 0.14 of right rudder against the swirl (G2080), the Cessna floats' roll 0.18 mean
@@ -218,7 +222,15 @@
   // the options a profile carries besides its bindings. brakeSteer: THE BRAKE KEY WITH THE RUDDER HELD brakes the
   // inside main and lets the outside one off in proportion to the pedal (full right pedal + brake = the right main
   // alone) - the keyboard's differential brake most sims offer; off by default, the symmetric brake as before
-  const OPTS = { brakeSteer: false };
+  // WS-163: `feel` THE STICK FEEL - a curve on the hand's pitch, roll and yaw, out = (1 - e) x + e x^3 (full travel kept,
+  // the gain round neutral 1 - e): e = feel on pitch and roll, 0.6 feel on yaw; 0 is linear (as before WS-163). Measured
+  // first (dmgdamp_evidence, master 23936eedb): the aeroplanes' own damping matches the design check's on every axis
+  // (Cub / metal Cessna / DC-3 dutch zeta 0.24 / 0.18 / 0.18, roll tau 0.10 / 0.13 / 0.18 s, the pitch kick halved in
+  // 0.13-0.27 s) - the hand wrote the stick straight onto the surface at full authority, no curve. NO surface rate limit
+  // (a lag is what a pilot-induced oscillation feeds on). A pad axis with its own binding expo (the HOTAS preset) is
+  // curved there and not again here
+  const OPTS = { brakeSteer: false, feel: 0.5 };
+  const FEEL_YAW = 0.6;
   const REPEAT_DELAY = 0.4;
   const ACTIVE_FOR = 5;             // seconds an input keeps the stand's sweep off
 
@@ -367,9 +379,10 @@
       for (const c of codes) used[c] = 1;
     }
     if (raw.rates && typeof raw.rates === 'object')
-      for (const k in RATES) out.rates[k] = clamp(fin(raw.rates[k], RATES[k]), 0.05, 50);
+      for (const k in RATES) out.rates[k] = (k in RATES_OLD && raw.rates[k] === RATES_OLD[k]) ? RATES[k] : clamp(fin(raw.rates[k], RATES[k]), 0.05, 50);
     if (raw.opts && typeof raw.opts === 'object')
       for (const k in OPTS) if (typeof raw.opts[k] === typeof OPTS[k]) out.opts[k] = raw.opts[k];
+    out.opts.feel = clamp(fin(out.opts.feel, OPTS.feel), 0, 1);
     return out;
   }
 
@@ -831,11 +844,23 @@
     }
 
     // ---- write: the one door into the aeroplane -----------------------------
+    // WS-163: THE STICK FEEL on the hand's value (above, OPTS.feel) - once per source: a pad axis that owns the action
+    // and carries its own binding expo was curved in mapBinding
+    function feelOf(id, x) {
+      const s = S[id], f = clamp(fin(profile.opts && profile.opts.feel, OPTS.feel), 0, 1);
+      const e = id === 'yaw' ? FEEL_YAW * f : f;
+      if (!(e > 0)) return x;
+      if (s.owner && s.owner !== 'keyboard') {
+        const b = (profile.bindings[id] || []).find(q => q.dev === s.owner && q.type === 'axis');
+        if (b && fin(b.expo, 0) > 0) return x;
+      }
+      return (1 - e) * x + e * x * x * x;
+    }
     function write(ctl) {
       if (!ctl) return;
-      ctl.de = clamp(fin(S.pitch.out, 0) + trim, -1, 1);
-      ctl.da = clamp(fin(S.roll.out, 0) + trimA, -1, 1);
-      ctl.dr = clamp((fin(S.yaw.out, 0) + trimR) * BY_ID.yaw.scale, -1, 1);
+      ctl.de = clamp(feelOf('pitch', fin(S.pitch.out, 0)) + trim, -1, 1);
+      ctl.da = clamp(feelOf('roll', fin(S.roll.out, 0)) + trimA, -1, 1);
+      ctl.dr = clamp((feelOf('yaw', fin(S.yaw.out, 0)) + trimR) * BY_ID.yaw.scale, -1, 1);
       ctl.thr = clamp(fin(S.throttle.out, 0), 0, 1);
       // G2480: THE BRAKES, PER MAIN. The pair's brake on both (with the brake-steer option the pedal takes the
       // outside main off: full right pedal leaves the right main alone), each toe brake on its own main, the parking
@@ -908,7 +933,7 @@
       dump: () => dumpH,                     // WATER TANKS: the dump valve (1 open)
       airbrake: () => abH,                   // AIRBRAKES: the blue handle (0 in .. 1 out)
       opt: k => profile.opts ? profile.opts[k] : undefined,
-      setOpt: (k, v) => { if (!(k in OPTS) || typeof v !== typeof OPTS[k]) return false; profile.opts[k] = v; save(); return true; },
+      setOpt: (k, v) => { if (!(k in OPTS) || typeof v !== typeof OPTS[k]) return false; profile.opts[k] = k === 'feel' ? clamp(fin(v, OPTS.feel), 0, 1) : v; save(); return true; },
       parkFrom: f => { parkFn = typeof f === 'function' ? f : null; },
       // G364: the cockpit's own hand on a lever (the throttle dragged in the
       // 3D cockpit): the axis takes the value and the mouse owns it until a
