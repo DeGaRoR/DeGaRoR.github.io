@@ -320771,3 +320771,8 @@ The user (1 Dec ~23:15, via A0): "The DC-3 and the PA-28 don't show any normals 
 The user's dots (zoomed): warm white, ~4 cm, three rows along the cabin at ~0.5 m - the pax/flood lens colour (NIGHT-BRIGHT
 sets those lenses' emissive amber) seen through the skin. A0 asked the user (morning file): their own saved DC-3 or the card,
 the graphics preset and renderer (WebGPU / reversed-Z / log depth), day or night and the cabin lights by hand.
+## QOL BATCH (2 Dec 2026; EDITOR-WINS; readies editor-wins-14 / -15 / -16, stacked on master 23936eedb)
+- -14 (8b6ad7d8f): li_baySide 3 'none (no bay)'; the outline width (regLineW / tNLineW via aeroskin AERO_LINE_K); the livery rows in reading order + the drop shadow its own block ('shd'); no cabin darkening for an open pit or in the cut-away view (open-pit builds' look moves); the cowl panel geometry first, 'frames' as the fuselage; the nose ring's top / bottom roundness (noseTopRound / noseBotRound, new maths, absent = to the bit).
+- -15 (f2a9ea95a): New Plane starts from the user's tuned tourer, narrowed to n23: the flat cowl as the preset variant 'flat~tour' (_cage_cowl COWL_VARIANTS, cowlPreset '<type>~<variant>'); generic: finDorsal 0, li_flood 1, hgFinish 0, no pilot door under a bubble. The cowl taper is the cowl fit's (kept out).
+- -16: the end plate as the wing's profile (wgPlate* rows, wings[0].tipPlate; 63_gen_wing; the wing's own skin; drag still the flat plate's).
+- Not done: the other panels' geometry-first review (the cowl only). Master's own reds seen: LIVERYSET (throws), STOL (the 4 s bit-identity rows), WINGSTRUCT (build.js's list).
