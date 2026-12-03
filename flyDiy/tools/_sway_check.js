@@ -62,11 +62,11 @@ ok(calls === 2 && decls === 2 && /src\.indexOf\(SWAY_MARK\) >= 0 \? src/.test(T)
 const swayRegion = vsSrc + declSrc;
 ok(!/gl_InstanceID|getIndirectIndex|aRand|LEAF_SWAY_PH/.test(swayRegion) && !/LEAF_SWAY_PH/.test(T) && !/swayOnce\(vs, /.test(T),
    '1e no sway reads a DRAW\'S order (gl_InstanceID, the batch\'s indirect index, aRand): the cover ring re-sorts a rebuilt block (G2561)');
-const imp = between(RW, 'function impostorMat(', 'function tintUniformsOf') || between(RW, 'function impostorMat(', 'const tintUniformsOf');
+const impI = RW.indexOf('function impostorMat('), imp = impI < 0 ? '' : RW.slice(impI, RW.indexOf('\n    }\n', RW.indexOf('m.onBeforeCompile = sh => {', impI)));   // impostorMat to its hook's end
 ok(/'\{ vec2 _swD = treeSway\(iPos\.xz \+ modelMatrix\[3\]\.xz, wp\.y - iPos\.y\) \* fade' \+ \(rdy \? ' \/ max\(1\.0, uDiam \* 0\.08\)' : ''\) \+ '; wp\.xz \+= _swD; \}'/.test(imp) &&
    /const SWAY_GLSL = \(LEAF && LEAF\.swayGlsl\)/.test(imp) && /' \+ SWAY_GLSL \+ '/.test(imp),
    '1f the impostor card calls the same law with the same foot (the instance\'s, in the world) and height (metres above it), times its fade; the stand card alone divides by its size');
-ok(!/swayPh|uWind\.w \* 0\.010|0\.8 \+ 0\.2 \* sin/.test(imp), '1g and no law of the card\'s own is left (0.010 x card height / size, 0.8 + 0.2 sin: the LOD jump)');
+ok(imp.length > 2000 && /treeSway\(/.test(imp) && !/swayPh|uWind\.w \* 0\.010|0\.8 \+ 0\.2 \* sin/.test(imp), '1g and no law of the card\'s own is left (0.010 x card height / size, 0.8 + 0.2 sin: the LOD jump)');
 ok(/swayGlsl: SWAY_DECL/.test(T), '1h trees.js hands the law to the card (TREE_LEAF.swayGlsl)');
 
 // ---- the twin: the law in JS, float32 where the GPU rounds -------------------------------------------------------------
@@ -80,7 +80,7 @@ function swayPh(fx, fz) {
 const sway = (W, fx, fz, hW) => { const k = W[3] * 0.012 * Math.max(0, hW) * (0.6 + 0.4 * Math.sin(f32(W[2]) + swayPh(fx, fz))); return [W[0] * k, W[1] * k]; };
 
 // ---- 2a. CONTINUOUS IN TIME: across the wrap -------------------------------------------------------------------------
-const wrapM = /const SWAY_PERIOD = 2 \* Math\.PI;/.test(CL) && /pub\.cam\[2\] = \(pub\.cam\[2\] \+ Math\.hypot\(pub\.cam\[0\], pub\.cam\[1\]\) \* S\.swayK \* dt\) % SWAY_PERIOD;/.test(CL) && !/1e6/.test(between(CL, 'THE PHASE IS INTEGRATED', 'const TW'));
+const wrapM = /const SWAY_PERIOD = 2 \* Math\.PI;/.test(CL) && /pub\.cam\[2\] = \(pub\.cam\[2\] \+ Math\.hypot\(pub\.cam\[0\], pub\.cam\[1\]\) \* S\.swayK \* dt\) % SWAY_PERIOD;/.test(CL) && !/-= 1e6|> 1e6\)/.test(between(CL, 'THE PHASE IS INTEGRATED', 'const TW'));
 ok(wrapM, '2a0 the phase (climate_link.js) is integrated and wrapped at ONE period, 2 pi (it wrapped at 1e6, not a multiple)');
 const swayK = +((/swayK:\s*([\d.]+)/.exec(CL) || [])[1] || 0.6);
 // a tree 22 m tall (canopy at 20 m), a 25 m/s wind, 60 Hz; the law's own rate bounds one step's move: |w| 0.012 h 0.4 dphi
