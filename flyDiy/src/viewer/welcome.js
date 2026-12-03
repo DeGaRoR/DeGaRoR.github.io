@@ -544,8 +544,8 @@
     // beta.html (or ?beta=1, remembered) shows Sandbox and Settings only; the other rows are never added
     let BETA = false;
     // (?beta=0 leaves it: the remembered flag cleared - a browser that opened beta.html once is the game again)
-    try { if (/[?&]beta=0(&|$)/.test(location.search || '')) localStorage.removeItem('flydiy.beta');
-          else { BETA = /[?&]beta=1(&|$)/.test(location.search || '') || localStorage.getItem('flydiy.beta') === '1'; if (BETA) localStorage.setItem('flydiy.beta', '1'); } } catch (e) {}
+    // (the user 4 Dec, 'stuck in beta test mode': the address alone - ?beta=1 - makes the beta; the old remembered flag is cleared)
+    try { localStorage.removeItem('flydiy.beta'); BETA = /[?&]beta=1(&|$)/.test(location.search || ''); } catch (e) {}
     const row = (k, ico, label, sub, tag, on) => {
       if (BETA && k !== 'sandbox' && k !== 'settings') return el('button', 'wmode');
       const b = el('button', 'wmode'); b.type = 'button'; b.dataset.mode = k; b.setAttribute('role', 'menuitem');

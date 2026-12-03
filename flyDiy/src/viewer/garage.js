@@ -794,8 +794,9 @@ function garageInit(api) {
   // BETA: the flag as welcome.js reads it (beta.html: ?beta=1, remembered as flydiy.beta)
   // (?beta=0 leaves the beta: the remembered flag cleared, as welcome.js does)
   const isBeta = () => { try { const q = (window.location && window.location.search) || '';
-    if (/[?&]beta=0(&|$)/.test(q)) { localStorage.removeItem('flydiy.beta'); return false; }
-    return /[?&]beta=1(&|$)/.test(q) || localStorage.getItem('flydiy.beta') === '1'; } catch (e) { return false; } };
+    // (the user 4 Dec, 'stuck in beta test mode': the beta is the ADDRESS only now - ?beta=1 - and the old remembered flag is cleared)
+    localStorage.removeItem('flydiy.beta');
+    return /[?&]beta=1(&|$)/.test(q); } catch (e) { return false; } };
   let betaP = null;
   const betaRows = () => {
     if (!betaP) betaP = (typeof fetch === 'function' ? fetch(BETA_FILE).then(r => (r.ok ? r.json() : null)) : Promise.resolve(null))
