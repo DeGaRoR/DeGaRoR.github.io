@@ -228,6 +228,37 @@ console.log('THE PUSH-PULL (every engine on the body judged; the rear one throug
   ok(row && row.level === 'pass', 'the row: the worst engine passes (' + (row && row.value) + ')');
 }
 
+console.log('THE WING RADIATORS (ENGINE-COOLING 5: the user 3 Dec, the Spitfire - "huge already and still short")');
+{
+  const SH = require('./_scene_headless.js');
+  const raw = JSON.parse(require('fs').readFileSync(path.join(ROOT, 'tools/fixtures/test_copies/spitfire_wip_2026-10.json'), 'utf8'));
+  const sp0 = raw.spec || raw, cg = sp0.cage;
+  // the mouth as the wing layer DRAWS it: the matrix's cap behind the inlet's lip, measured off the mesh
+  const Sc = SH.sceneBuild(sp0, { garage: sp0 }), T3 = SH.context().THREE; Sc.scene.updateMatrixWorld(true);
+  let drawn = 0;
+  Sc.scene.traverse(o => { if (!o.isMesh || o.name !== 'edRadCoreR') return; const pa = o.geometry.attributes.position, ix = o.geometry.index;
+    const W = i => new T3.Vector3().fromBufferAttribute(pa, i).applyMatrix4(o.matrixWorld);
+    for (let t = 0; t < ix.count; t += 3) { const a = W(ix.getX(t)), b = W(ix.getX(t + 1)), c = W(ix.getX(t + 2)); drawn += b.clone().sub(a).cross(c.clone().sub(a)).length() / 2; } });
+  const gm = C.genRadMouth(cg.radW, cg.radH);
+  ok(drawn > 0 && Math.abs(gm / drawn - 1) < 0.05, 'genRadMouth is the drawn mouth: ' + r3(gm) + ' m2 against the mesh\'s ' + r3(drawn) + ' (radW ' + cg.radW + ' x radH ' + cg.radH + ' m)');
+  const SPW = card('tools/fixtures/test_copies/spitfire_wip_2026-10.json'), Kw = C.genCoolOpen(SPW.def.spec, 0);
+  ok(Math.abs(Kw.radA - 2 * gm) < 1e-9, 'a pair, in the wing\'s metres - no planeScale (' + r3(Kw.radA) + ' m2; the old law counted ' + r3(2 * cg.radW * cg.radH * 0.8 * cg.planeScale * cg.planeScale) + ')');
+  // the climb FAR 23.1043 cools at: the best rate of climb, the aeroplane's own thrust law and polar
+  const vyS = C.genCoolVy(SPW.def), vyC = C.genCoolVy(CUB.def);
+  ok(vyC && Math.abs(vyC / CUB.def.params.ap.VClimb - 1) < 0.1, 'a light aeroplane\'s Vy is its autopilot\'s climb (the Cub: ' + r2(vyC) + ' against ' + r2(CUB.def.params.ap.VClimb) + ' m/s)');
+  ok(vyS && vyS > 1.4 * SPW.def.params.ap.VClimb, 'the Spitfire WIP climbs for its cooling at ' + r2(vyS) + ' m/s, not the autopilot\'s ' + r2(SPW.def.params.ap.VClimb));
+  // the Merlin's own: its coolant's climbing limit and its climb rating
+  const EF = C.GEN_COOL.engines.merlin66_rotol4, Ks = C.genCooling(SPW.def.spec, { VClimb: vyS, VCruise: SPW.def.params.ap.VCruise });
+  ok(EF.Tlim === 125 && EF.climbK === 0.8 && Math.abs(Ks.hot.dT - C.GEN_COOL.path.liquid.eps * (125 - Ks.hot.oatC)) < 1e-9,
+     'the Merlin cools at its climb rating (' + EF.climbK + ' of take-off: ' + Math.round(Ks.hot.Q) + ' kW) to its coolant\'s 125 C (dT ' + r2(Ks.hot.dT) + ')');
+  const rw = rowOf(SPW.def, 'cool.climb');
+  ok(rw && rw.level === 'pass', 'the Spitfire WIP on its drawn 0.42 x 0.24 m radiators: the hot climb passes (' + (rw && rw.value) + ')');
+  const SPs = card('tools/fixtures/test_copies/spitfire_wip_2026-10.json', j => { j.spec.cage.radW = 0.2; j.spec.cage.radH = 0.12; return j; });
+  const rs = rowOf(SPs.def, 'cool.climb');
+  ok(rs && rs.level !== 'pass' && /grow the wing radiators/.test(rs.fix) && /radW x radH/.test(rs.fix),
+     'shrunk to 0.2 x 0.12 m it fails, and the remedy names the radiators in their rows: ' + (rs && rs.fix));
+}
+
 console.log('THE SCOOP (turned round)');
 {
   global.THREE = require('../vendor/three.min.js');

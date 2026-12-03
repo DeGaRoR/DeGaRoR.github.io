@@ -3999,13 +3999,17 @@ function designCoolBirth(full) {
   const turbine = R.arch === 'turbine';
   const GC = typeof GEN_COOL !== 'undefined' ? GEN_COOL
     : { cp: 1005, path: { air: { Tlim: 160, eps: 0.30 }, liquid: { Tlim: 110, eps: 0.55 }, turbine: { Tlim: 90, eps: 0.50 } },
-        ivr: 0.8, passages: 3.0, outRatio: 1.3, radMouth: 0.8 };
+        ivr: 0.8, passages: 3.0, outRatio: 1.3 };
   const TH = typeof GEN_ENG_THERMO !== 'undefined' ? GEN_ENG_THERMO
     : { four: { cool: { air: 0.45, liquid: 0.42 } }, two: { cool: { air: 0.55, liquid: 0.50 } }, turbine: { cool: { air: 0.05, liquid: 0.05 } } };
   const liquid = !!(R.P && +R.P.liquid), two = !!(R.P && +R.P.twoStroke);
   const frac = ((TH[turbine ? 'turbine' : two ? 'two' : 'four'] || TH.four).cool || {})[liquid ? 'liquid' : 'air'] || 0.45;
   const pth = GC.path[turbine ? 'turbine' : liquid ? 'liquid' : 'air'];
-  const need = frac * R.powerW / (GC.cp * pth.eps * (pth.Tlim - 38));          // kg/s at 38 C, full power
+  // (ENGINE-COOLING 5: the engine's own coolant limit and climb rating, GEN_COOL.engines by its registry type)
+  const JE = (typeof CAGE_JOIN_ENGINES !== 'undefined') ? CAGE_JOIN_ENGINES : W.CAGE_JOIN_ENGINES;
+  const eKey = JE && JE[designPresetNames()[Math.round(full.engPreset)]];
+  const EF = (GC.engines && eKey && GC.engines[eKey]) || {};
+  const need = frac * R.powerW * (EF.climbK > 0 ? EF.climbK : 1) / (GC.cp * pth.eps * ((EF.Tlim > 0 ? EF.Tlim : pth.Tlim) - 38));   // kg/s at 38 C, the climb rating
   const T = COOL_BIRTH.target * need, rhs = 1 / (T * T) - 1 / Math.pow(GC.passages * need, 2);
   const flowIn = rhs > 0 ? 1 / Math.sqrt(rhs) : T * 2;
   const areaAt = V => flowIn / (GC.ivr * COOL_BIRTH.rho * V);                   // m2 of inlet
@@ -4063,14 +4067,17 @@ function designCoolBirth(full) {
     set('cw_scoopLen', +Math.min(barrel, Math.max(g('cw_scoopLen'), COOL_BIRTH.lenK * Hn)).toFixed(3));
     if (!(g('cw_scoopHold') > 0)) set('cw_scoopHold', COOL_BIRTH.hold);
   };
-  // the wing radiators' mouths (mode 1 a pair, 2 one and an oil cooler), grown to `A` m2 in all (cage metres x planeScale)
+  // the wing radiators' mouths (mode 1 a pair, 2 one and an oil cooler), grown to `A` m2 in all - the wing's rows, in
+  // METRES (not the cage's planeScale'd units), each mouth as the wing layer draws it (62 genRadMouth)
   const radiators = A => {
-    const rm = Math.round(g('radMode')), ps = g('planeScale') > 0 ? g('planeScale') : 1, oilK = g('radOilK') || 0.55;
-    const per = rm === 1 ? 2 : 1 + oilK * oilK, w0 = Math.max(0.05, g('radW')), h0 = Math.max(0.03, g('radH'));
-    const have = per * w0 * h0 * (GC.radMouth || 0.8) * ps * ps;
-    if (have >= A) return;
-    const f = Math.sqrt(A / have);
-    set('radW', +(w0 * f).toFixed(3)); set('radH', +(h0 * f).toFixed(3));
+    const rm = Math.round(g('radMode')), oilK = g('radOilK') || 0.55;
+    const w0 = Math.max(0.05, g('radW')), h0 = Math.max(0.03, g('radH'));
+    const m = typeof genRadMouth === 'function' ? genRadMouth : (W, H) => 0.57 * W * H;
+    const tot = f => rm === 1 ? 2 * m(f * w0, f * h0) : m(f * w0, f * h0) + m(f * oilK * w0, f * oilK * h0);
+    if (tot(1) >= A) return;
+    let lo = 1, hi = 1; while (tot(hi) < A && hi < 8) hi *= 1.25;
+    for (let i = 0; i < 30; i++) { const f = 0.5 * (lo + hi); if (tot(f) < A) lo = f; else hi = f; }
+    set('radW', +(w0 * hi).toFixed(3)); set('radH', +(h0 * hi).toFixed(3));
   };
   const mK = Math.round(g('engMount')), aim = Math.round(g('engAim'));
   const Vp = Math.max(COOL_BIRTH.Vmin, Math.min(COOL_BIRTH.Vmax, COOL_BIRTH.V100 * Math.pow(R.powerW / 1e5, COOL_BIRTH.Vexp)));
