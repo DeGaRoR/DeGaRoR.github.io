@@ -162,15 +162,9 @@ ok(ia.all.length > 100 && JSON.stringify(ia.all) === JSON.stringify(ib.all) && r
   const good = s => { const a = s.indexOf('attribute float aRand;'), d = s.indexOf('#define aRand _bRand'), c = s.indexOf('_bRand = vColor.a; vColor.a = 1.0;'); return a >= 0 && d > a && c > d; };
   ok(batchedVs.length > 0 && batchedVs.every(good), '6 the batched fade takes its threshold from the colour\'s alpha, after the attribute it stands in for', batchedVs.length + ' programs');
   ok(instVs.length > 0, '6 the instanced fade programs still read aRand (the batch path is compiled out there)', instVs.length + ' programs');
-  // RESTATED 2 Dec (LOOK-1, THE USER: "the sway movement of the trees jumps"): this row pinned the leaf's phase to the DRAW'S
-  // order (the batch's indirect index, gl_InstanceID) - the defect itself, since a rebuilt block and the partition re-deal the
-  // instances. It now holds every batched AND every instanced leaf program to the one law (trees.js SWAY_DECL): the phase the
-  // tree's foot in the world, read through its own placement (the batch's matrix, the instance's), no draw index anywhere.
-  const leafB = vs.filter(s => /#define USE_BATCHING/.test(s) && /vAoV/.test(s)), leafI = vs.filter(s => /#define USE_INSTANCING\b/.test(s) && /vAoV/.test(s));
-  const oneLaw = s => /vec2 treeSway\(vec2 footW, float hW\)/.test(s) && /_swM = _swM \* batchingMatrix;/.test(s) && /_swM = _swM \* instanceMatrix;/.test(s) &&
-    /treeSway\(_swM\[3\]\.xz, _swH\)/.test(s) && !/LEAF_SWAY_PH|gl_InstanceID \* 1\.7|getIndirectIndex\(gl_DrawID\) \* 1\.7/.test(s);
-  ok(leafB.length > 0 && leafI.length > 0 && leafB.concat(leafI).every(oneLaw),
-     '6 a batched leaf and an instanced one sway by the one law, on the tree\'s foot in the world (its batch\'s / instance\'s matrix), never on a draw index', leafB.length + ' + ' + leafI.length + ' programs'); }
+  const leafB = vs.filter(s => /#define USE_BATCHING/.test(s) && /LEAF_SWAY_PH/.test(s)), leafI = vs.filter(s => /#define USE_INSTANCING\b/.test(s) && /LEAF_SWAY_PH/.test(s));
+  ok(leafB.length > 0 && leafI.length > 0 && leafB.concat(leafI).every(s => /#define LEAF_SWAY_PH \(getIndirectIndex\(gl_DrawID\) \* 1\.7\)/.test(s) && /#define LEAF_SWAY_PH \(float\(gl_InstanceID\) \* 1\.7\)/.test(s)),
+     '6 a batched leaf sways on its own instance (the draw\'s indirect index), an instanced one on gl_InstanceID as before', leafB.length + ' + ' + leafI.length + ' programs'); }
 
 // 7 THE COUNT TRUNCATION (GRASS-DENSE G2561): a block's tufts are ordered by their fade threshold and only the prefix its nearest
 // point can show is submitted - every instance left out is one the vertex shader collapses (its _fg <= 0 from where the eye is),

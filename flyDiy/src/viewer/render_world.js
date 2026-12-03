@@ -150,7 +150,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   const KIT = (typeof RWY_KIT !== 'undefined') ? RWY_KIT : null;
   const v3a = v => [v.x, v.y, v.z];   // (the headless world test's stubs carry no toArray)
   const socks = [];                   // every windsock: { key, foot: [x, y, z], ring: [x, y, z], st (its state), far, stripId }
-  const KSOCK = { n: 0, far: 0, near: 0, flips: 0, margin: 40, half: 0, wind: [0, 0, 0], t: 0, nearR: 400,   // nearR: written every frame within it (m)
+  const KSOCK = { n: 0, far: 0, near: 0, flips: 0, margin: 40, half: 0, wind: [0, 0, 0], t: 0,
     on: !(typeof window !== 'undefined' && (window.FLYDIY_KITSOCK === false || /[?&]kitsock=0(?:&|$)/.test((typeof location !== 'undefined' && location.search) || ''))) };
   let sockKit = null;                 // { mastNear, mastFar, fabNear, fabFar, fabMat, mastMat } made with the first sock
   function sockKitMake() {
@@ -5131,8 +5131,6 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       if (inst ? !IMPA.col : !atlas.tex) { if (!inst && atlas.refused) m.visible = false; return m; }   // headless: no GL, no atlas, no shader; a refused bake draws nothing
       m.customProgramCacheKey = () => 'imp:' + (inst ? 'inst' : 'one') + (rdy ? ':rdy' : '');   // three texts, three programs (three keys the cache on the hook's source)
       const LEAF = (typeof TREE_LEAF !== 'undefined' && TREE_LEAF.uniforms) ? TREE_LEAF : null;
-      // the one sway law (trees.js SWAY_DECL: uWind, treeSwayPh, treeSway); without trees.js a card does not lean
-      const SWAY_GLSL = (LEAF && LEAF.swayGlsl) || 'uniform vec4 uWind;\nvec2 treeSway(vec2 footW, float hW) { return vec2(0.0); }';
       m.onBeforeCompile = sh => {
         sh.uniforms.uCam = uCam;
         if (typeof ATMO !== 'undefined') ATMO.inject(sh);   // S4: the aerial-perspective sampler (a hook of its own loses the prototype's)
@@ -5213,7 +5211,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         sh.uniforms.uSSSP = LEAF ? LEAF.uniforms.uSSSP : { value: 3 };
         sh.vertexShader = sh.vertexShader
           .replace('#include <common>', '#include <common>\n' +
-            'uniform vec3 uCam;\nuniform float uNearB, uFarB, uFadeB, uFadeW;\nuniform vec2 uThin;\n' + SWAY_GLSL + '\nuniform vec3 uKeyD;\nvarying vec3 vFarP;\n' +
+            'uniform vec3 uCam;\nuniform float uNearB, uFarB, uFadeB, uFadeW;\nuniform vec2 uThin;\nuniform vec4 uWind;\nuniform vec3 uKeyD;\nvarying vec3 vFarP;\n' +
             'varying vec3 vImpDir;\nvarying float vImpD;\nvarying vec2 vUvI;\nflat varying float vImpL;\n' +
             (rdy ? 'uniform highp sampler2D uRdy;\nuniform vec4 uRdyG;\n' : '') +
             (inst ? 'attribute float aLayer;\nuniform highp sampler2D uImpTbl;\nflat varying vec2 vImpP;\nflat varying vec4 vImpT;\nflat varying vec2 vImpB;\nfloat uCy, uDiam;\n' : 'uniform float uCy, uDiam, uLayer;\n'))
@@ -5249,14 +5247,16 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             'float hT = fract(sin(dot(floor((iPos.xz + modelMatrix[3].xz) * 4.0), vec2(12.9898, 78.233))) * 43758.5453);',
             'fade *= clamp((keep * 1.05 - hT) * 20.0, 0.0, 1.0);',
             'vec3 off = (rgt * position.x + upv * position.y) * (uDiam * fade);',
+            // THE CARD LEANS (CLIMATE K4). A SHEAR, never a rotation - the baked
+            // view direction has to stay valid. It goes in AFTER `off` has taken
+            // its (uDiam * fade) scaling and before the sX/sY one below, which is
+            // what makes it shrink with the card as the fade closes; the collapse
+            // test stays last, so a sheared card cannot un-collapse at the near
+            // edge. The uDiam divisor is why a 47 m stand card leans about a
+            // seventh of a 6 m tree card instead of waving like wheat.
+            'float swayPh = uWind.z + hT * 6.2831;',
+            'off.xz += uWind.xy * (uWind.w * 0.010 * max(0.0, off.y + uDiam * 0.5) / max(1.0, uDiam * 0.08)) * (0.8 + 0.2 * sin(swayPh));',
             'vec3 wp = ctr + vec3(off.x * sX, off.y * sY, off.z * sX);',
-            // THE CARD LEANS (CLIMATE K4) BY THE MESH'S OWN LAW (LOOK-1, the user 2 Dec: "it should synchronize with the
-            // impostor swaying, so no jump when LOD changes"): trees.js's treeSway, with the same foot (the instance's, in the
-            // world) and the same height (the card point's metres above it), so at the LOD edge the card moves as the tree
-            // did. A SHEAR, never a rotation - the baked view direction has to stay valid; times the fade, so it closes with
-            // the card; the collapse test stays last, so a sheared card cannot un-collapse at the near edge. A STAND card
-            // alone is divided by its size (a 47 m card for a 32 m stand would otherwise wave like wheat).
-            '{ vec2 _swD = treeSway(iPos.xz + modelMatrix[3].xz, wp.y - iPos.y) * fade' + (rdy ? ' / max(1.0, uDiam * 0.08)' : '') + '; wp.xz += _swD; }',
             'vec4 mvPosition = modelViewMatrix * vec4(wp, 1.0);',
             // LOOK-1 D2: the point read against the far cascade: the card's, moved toward the key by the crown's radius, or every crown would shadow itself
             'vFarP = (modelMatrix * vec4(wp, 1.0)).xyz + uKeyD * (uDiam * 0.35 * sX);',
@@ -8894,18 +8894,13 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   const _sw = [0, 0, 0];
   function sockFrame() {
     const W = typeof world !== 'undefined' ? world : null;
-    // THE CADENCE (LOOK-1, the user 2 Dec: "no flapping movement"): a sock within KSOCK.nearR of the eye is written EVERY
-    // frame - its flap runs at 1-3 Hz, and a write every third frame (7-10 a second at 20-30 fps) stuttered it; the rest every
-    // third frame as before, past 1.5 km a tenth as often (WS-138). A paused clock writes nothing (aimSock's moved test).
-    if (!W || !W.climate) return;
-    const third = (sockN++ % 3) === 0;
+    if (!W || !W.climate || (sockN++ % 3)) return;
     const t = (typeof FLIGHT_PROBE !== 'undefined' && FLIGHT_PROBE.sim) ? FLIGHT_PROBE.sim().t : 0;
     KSOCK.t = t;
-    const cp = camera.position, slow = (sockN / 3 | 0) % 10, nr2 = KSOCK.nearR * KSOCK.nearR;
+    const cp = camera.position, slow = (sockN / 3 | 0) % 10;
     for (let i = 0; i < socks.length; i++) {
-      const s = socks[i], dx = s.foot[0] - cp.x, dz = s.foot[2] - cp.z, d2 = dx * dx + dz * dz;
-      if (d2 > nr2 && !third) continue;
-      if (d2 > 1500 * 1500 && (i % 10) !== slow) continue;   // (WS-138: a sock past 1.5 km of the eye, a tenth as often)
+      const s = socks[i];
+      if (Math.hypot(s.foot[0] - cp.x, s.foot[2] - cp.z) > 1500 && (i % 10) !== slow) continue;   // (WS-138: a sock past 1.5 km of the eye, a tenth as often)
       W.climate.sample(s.pole[0], s.pole[1] + 1.0, s.pole[2], t, _sw);
       aimSock(s, _sw[0], _sw[2]);
     }
