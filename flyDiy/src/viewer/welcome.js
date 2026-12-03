@@ -543,7 +543,9 @@
     // BETA (the user 3 Dec: 'a test version with only sandbox accessible from the menu ... keep the graphic setting option'):
     // beta.html (or ?beta=1, remembered) shows Sandbox and Settings only; the other rows are never added
     let BETA = false;
-    try { BETA = /[?&]beta=1(&|$)/.test(location.search || '') || localStorage.getItem('flydiy.beta') === '1'; if (BETA) localStorage.setItem('flydiy.beta', '1'); } catch (e) {}
+    // (?beta=0 leaves it: the remembered flag cleared - a browser that opened beta.html once is the game again)
+    try { if (/[?&]beta=0(&|$)/.test(location.search || '')) localStorage.removeItem('flydiy.beta');
+          else { BETA = /[?&]beta=1(&|$)/.test(location.search || '') || localStorage.getItem('flydiy.beta') === '1'; if (BETA) localStorage.setItem('flydiy.beta', '1'); } } catch (e) {}
     const row = (k, ico, label, sub, tag, on) => {
       if (BETA && k !== 'sandbox' && k !== 'settings') return el('button', 'wmode');
       const b = el('button', 'wmode'); b.type = 'button'; b.dataset.mode = k; b.setAttribute('role', 'menuitem');
@@ -624,6 +626,8 @@
   const API = W.WELCOME = {
     ORDER, LABEL, KEY, cleanGpu, gpuClass, isSoftware, memClass, mobileWhy, decide, isRig, probe,
     MODES, READY, decideMode, mode: null,   // G2210: mode = decideMode's answer for this load
+    // (GATE BETA's door: the mode menu itself, opened on this page as at a start - the gate reads its rows and removes it)
+    menu: () => showMenu(API.env || probe(), API.decision || {}, W.localStorage),
     // G3360 (CAREERS): the index's pure half (a store with getItem / setItem / removeItem), for the gates and the console
     careers: { KEY: CAREERS_KEY, STORY_OF, idOk: careerIdOk, read: careersRead, list: careersList, last: careersLast, row: careerRow,
                create: careersNew, pick: careersPick, rename: careersRename, remove: careersDelete },

@@ -766,6 +766,7 @@ function garageInit(api) {
   // neither pool unless the lab switch is on (_cage_gear.js RETRACT_LAB: the dev toggle, ?retract=lab)
   const labOk = p => !p.lab || (typeof window.CAGE_RETRACT_LAB === 'function' && (() => { try { return !!window.CAGE_RETRACT_LAB(); } catch (e) { return false; } })());
   const candidates = () => {
+    if (isBeta()) return Promise.resolve([]);   // (BETA: the beta's own plane list only, no candidates)
     if (!candP) {
       candP = (typeof fetch === 'function' ? fetch(CAND_DIR + 'index.json').then(r => (r.ok ? r.json() : null)) : Promise.resolve(null))
         .then(j => (j && Array.isArray(j.planes) ? j.planes.filter(p => p && !p.official && !p.hide && labOk(p) && typeof p.file === 'string' && /^[\w .()-]+\.json$/.test(p.file)) : []),   // official: true = on the Official list, not a candidate (All planes opens it)
@@ -789,6 +790,18 @@ function garageInit(api) {
   // developer's only. The All planes screen (new_plane.js) reads it. A row opens like a candidate, unnamed with no plaque and an
   // empty log; a stock row as a stock design. A lab row (the seaplane switch, SEA-OFF) shows when the lab is on.
   const LISTS_FILE = 'builds/lists/plane_lists.json';
+  const BETA_FILE = 'builds/lists/beta_planes.json';   // BETA: the user's own list of the plane list's rows (n), in order
+  // BETA: the flag as welcome.js reads it (beta.html: ?beta=1, remembered as flydiy.beta)
+  // (?beta=0 leaves the beta: the remembered flag cleared, as welcome.js does)
+  const isBeta = () => { try { const q = (window.location && window.location.search) || '';
+    if (/[?&]beta=0(&|$)/.test(q)) { localStorage.removeItem('flydiy.beta'); return false; }
+    return /[?&]beta=1(&|$)/.test(q) || localStorage.getItem('flydiy.beta') === '1'; } catch (e) { return false; } };
+  let betaP = null;
+  const betaRows = () => {
+    if (!betaP) betaP = (typeof fetch === 'function' ? fetch(BETA_FILE).then(r => (r.ok ? r.json() : null)) : Promise.resolve(null))
+      .then(j => (j && Array.isArray(j.rows) ? j.rows.map(Number).filter(Number.isFinite) : null), () => null);
+    return betaP;
+  };
   const PLAYER_CLASSES = ['reproduction', 'story', 'original', 'wip'];
   let listsP = null;
   const planeLists = () => {
@@ -798,6 +811,15 @@ function garageInit(api) {
       listsP.then(l => { if (!l.length) listsP = null; });
     }
     const dev = /dev\.html/.test((window.location && window.location.pathname) || '') || !!(window.WELCOME && window.WELCOME.mode && window.WELCOME.mode.dev);
+    // BETA (3 Dec, the user: "I'd also want to author the plane list offered by default, and we need to hide the duplicate and
+    // WIP ones for that version"): the beta offers EXACTLY builds/lists/beta_planes.json's rows, in its order (the user's
+    // pick); a file that cannot be read falls back to the player's lists
+    if (isBeta() && !dev)
+      return Promise.all([listsP, betaRows()]).then(([l, ids]) => {
+        if (!ids) return l.filter(p => p && PLAYER_CLASSES.includes(p.list) && labOk(p) && !p.rides).map(p => Object.assign({}, p, { note: '', tip: '' }));
+        const by = new Map(l.map(p => [p.n, p]));
+        return ids.map(n => by.get(n)).filter(p => p && !p.deleted).map(p => Object.assign({}, p, { note: '', tip: '' }));
+      });
     return listsP.then(l => l.filter(p => p && (dev || (PLAYER_CLASSES.includes(p.list) && labOk(p) && !p.rides))).map(p => Object.assign({}, p, { note: dev ? p.note : '', tip: dev ? p.file || '' : '' })));
   };
   // CAR (13 Nov; the user's must-land list: "a ROBUST car detection: a vehicle kind on the save/spec, not a guess from its
@@ -859,6 +881,12 @@ function garageInit(api) {
       if (got.name && lsGet(SLOT + got.name) != null) slotName = got.name;
     } catch (e) {}
   }
+  // BETA (3 Dec, the user: "on first load, what's loading in the garage? Should be the Cub"): a beta tester's FIRST load (no
+  // working build saved on this device) stands THE canon Piper Cub - the plane list's row 1 (F-BCUB), through the list's own
+  // door (openListed: the load card, the join) - not the Cub archetype the default bakes (G770, kept everywhere else). A
+  // saved working build always wins; nothing here runs outside the beta
+  if (typeof window !== 'undefined' && isBeta() && !lsGet(WIP))
+    setTimeout(() => { try { planeLists().then(l => { const cub = (l || []).find(p => p && p.n === 1); if (cub && !lsGet(WIP)) { window.GARAGE_BETA_CUB = cub.n; openListed(cub); } }); } catch (e) {} }, 0);
 
   // REBUILD, post-panel: the bridge apply plus the WIP autosave the old
   // panel's rebuild always did. Loading a build still rebuilds the
