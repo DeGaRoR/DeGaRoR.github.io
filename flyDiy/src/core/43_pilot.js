@@ -797,6 +797,7 @@ function makePilot(sim, def, world, opts) {
     const site = (siteOrTaxiOut && !Array.isArray(siteOrTaxiOut)) ? siteOrTaxiOut : null;
     ap.site = site;
     ap.atHold = (opts && opts.atHold) || null;
+    ap.windRepicked = false;   // HOLD-WINDSOCK: a new departure reads the windsock again
     ap.path = null; ap.pathI = 0; ap.stopAfterLineup = false; ap.taxiIn = false; holdN = 0; planN = 0; ap.pivSpot = null; ap.pivSpotT = null; ap.holdBack = false; ap.valleyHdg = null; ap.valleyChecked = false; ap.climbHold = null; ap.toWaitT = null; ap.flareGuard = null; ap.flareGuardN = 0;
     ap.taxiOut = Array.isArray(siteOrTaxiOut) && siteOrTaxiOut.length ? siteOrTaxiOut
                : (site && site.taxiOut) || null;
@@ -4454,6 +4455,28 @@ function makePilot(sim, def, world, opts) {
         if (phaseT >= (A.holdS ?? 2.0)) {
           const half = (ap.route.from.wid || 30) / 2;
           const onStrip = Math.abs(sCr) <= half - 1;
+          // HOLD-WINDSOCK (A0 3 Dec, GATE PILOTPAGE's Cub at HOME: the end was chosen at the stand with 0.7 m/s along it, mostly
+          // across; the day's wind turned in the 3-minute taxi and the roll went with 1.9 m/s behind): THE WINDSOCK IS READ AT THE
+          // HOLD. Once a departure, with the wind behind the planned run by more than holdRepickTail (1.5 m/s), the end is scored
+          // again as the stand scored it (dirAt: the wind now, the slope, the climb-out, each way's taxi from here); if the other
+          // end wins, it is said and the departure re-planned from here (planDeparture: the taxi there, the line-up). An altiport
+          // (left downhill), the water, and an end the score still prefers (a one-way strip, a climb-out) are left as they were
+          { const fr = ap.route.from, tD0 = ap.takeoffDir;
+            if (!ap.windRepicked && tD0 && !sim.hydro && fr.surface !== 4 && !fr.altiport) {
+              const hw0 = -((o_.windX || 0) * tD0[0] + (o_.windZ || 0) * tD0[1]);
+              if (hw0 < -(A.holdRepickTail ?? 1.5)) {
+                ap.windRepicked = true;
+                const tNew = dirAt(fr, nose[0], nose[1], 'takeoff');
+                if (tNew && tNew[0] * tD0[0] + tNew[1] * tD0[1] < 0) {
+                  say('windsock', 'the wind has turned behind the run (' + (-hw0).toFixed(1) + ' m/s) - taking the other end' + (ap.dirWhy ? ' (' + ap.dirWhy + ')' : ''));
+                  ap.toWaitT = null;
+                  const next = planDeparture(cg, nose);
+                  go(next === 'STOP' ? (Vg < 0.3 ? 'HOLD' : 'STOP') : next === 'LINEUP' ? 'LINEUP' : 'TAXI');
+                  break;
+                }
+              }
+            }
+          }
           // G2450 EAST-POINT-DEPART: THE GO / NO-GO AT THE HOLD. The sheet's take-off distance (genTORunAt: measured, to
           // 2.5 m, in calm air) put on the wind along the run as a pilot's chart puts it - the ground speed at the rotation
           // squared, ((Vr - headwind) / Vr)^2 - against the strip ahead. Not fitting WITH A TAILWIND, the aeroplane waits at the hold for the
