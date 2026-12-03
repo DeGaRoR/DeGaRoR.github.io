@@ -792,7 +792,10 @@ function garageInit(api) {
   const LISTS_FILE = 'builds/lists/plane_lists.json';
   const BETA_FILE = 'builds/lists/beta_planes.json';   // BETA: the user's own list of the plane list's rows (n), in order
   // BETA: the flag as welcome.js reads it (beta.html: ?beta=1, remembered as flydiy.beta)
-  const isBeta = () => { try { return /[?&]beta=1(&|$)/.test((window.location && window.location.search) || '') || localStorage.getItem('flydiy.beta') === '1'; } catch (e) { return false; } };
+  // (?beta=0 leaves the beta: the remembered flag cleared, as welcome.js does)
+  const isBeta = () => { try { const q = (window.location && window.location.search) || '';
+    if (/[?&]beta=0(&|$)/.test(q)) { localStorage.removeItem('flydiy.beta'); return false; }
+    return /[?&]beta=1(&|$)/.test(q) || localStorage.getItem('flydiy.beta') === '1'; } catch (e) { return false; } };
   let betaP = null;
   const betaRows = () => {
     if (!betaP) betaP = (typeof fetch === 'function' ? fetch(BETA_FILE).then(r => (r.ok ? r.json() : null)) : Promise.resolve(null))

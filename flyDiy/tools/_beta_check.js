@@ -21,12 +21,16 @@ const ok = (c, msg, extra) => { console.log((c ? '  ok   ' : '  FAIL ') + msg + 
 const PROBE = String.raw`(async () => {
   const W = ms => new Promise(r => setTimeout(r, ms));
   const out = {};
+  // (the ?beta=0 boot: the flag as beta.html left it, set before the reads, so planeLists' own read must clear it)
+  if (/[?&]beta=0/.test(location.search || '')) { try { localStorage.setItem('flydiy.beta', '1'); } catch (e) {} }
   const G = window.GARAGE_SPEC, WE = window.WELCOME;
-  try { out.beta = /[?&]beta=1(&|$)/.test(location.search || '') || localStorage.getItem('flydiy.beta') === '1'; } catch (e) { out.beta = null; }
+  try { const q = location.search || '';
+    out.beta = /[?&]beta=0(&|$)/.test(q) ? false : (/[?&]beta=1(&|$)/.test(q) || localStorage.getItem('flydiy.beta') === '1'); } catch (e) { out.beta = null; }
   try { const l = G && G.planeLists ? await G.planeLists() : null; out.list = l ? l.map(p => p.n) : null; out.lists = l ? [...new Set(l.map(p => p.list))] : null; } catch (e) { out.listErr = String(e); }
   try { const c = G && G.candidates ? await G.candidates() : null; out.cands = c ? c.length : null; } catch (e) { out.candErr = String(e); }
   try { const j = await (await fetch('/flyDiy/builds/lists/beta_planes.json', { cache: 'no-store' })).json(); out.file = j.rows; } catch (e) { out.fileErr = String(e); }
   try { const j = await (await fetch('/flyDiy/builds/lists/plane_lists.json', { cache: 'no-store' })).json(); out.deleted = j.planes.filter(p => p.deleted).map(p => p.n); } catch (e) {}
+  try { out.flagAfter = localStorage.getItem('flydiy.beta'); } catch (e) {}
   out.cub = window.GARAGE_BETA_CUB || null;
   try {
     if (WE && WE.menu) { WE.menu(); await W(400);
@@ -78,6 +82,16 @@ console.log('BETA the normal page (no flag)');
     ok(L.has('reproduction') && L.has('original') && L.has('wip'), 'BETA: the normal plane list is the player\'s classes, as before', JSON.stringify(P.lists));
     ok(P.cands > 0, 'BETA: the normal page offers the candidates', 'candidates ' + P.cands);
     ok(!P.cub, 'BETA: no Cub load outside the beta', 'opened ' + P.cub);
+  }
+}
+console.log('BETA leaving it (?beta=0, the flag remembered)');
+{
+  // the flag set as beta.html leaves it, then the page opened with ?beta=0: not the beta, the flag gone, the player's lists
+  const { P, tail } = boot('beta=0');
+  if (ok(P, 'BETA: the ?beta=0 garage booted and the probe ran', P ? '' : tail)) {
+    ok(P.beta === false && P.flagAfter === null, 'BETA: ?beta=0 is the normal game and clears the remembered flag', 'beta ' + P.beta + ', flydiy.beta ' + JSON.stringify(P.flagAfter));
+    const L = new Set(P.lists || []);
+    ok(L.has('reproduction') && L.has('original') && L.has('wip') && P.cands > 0, 'BETA: ...with the player lists and the candidates', JSON.stringify(P.lists) + ', candidates ' + P.cands);
   }
 }
 console.log('GATE BETA: ' + (fails ? 'FAIL' : 'PASS'));
