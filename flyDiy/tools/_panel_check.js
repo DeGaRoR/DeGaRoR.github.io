@@ -819,9 +819,15 @@ function run() {
       check(!CKa.dashAction('nope'), 'dash: an unknown step does nothing');
       const INP = require(path.join(__dirname, '..', 'src', 'viewer', 'input.js'));
       const A = (INP.ACTIONS || (INP.make && INP.make({ win: {} }).ACTIONS) || []);
-      const dash = A.filter(a => a.group === 'dash');
+      // HOTAS-FIX-1 (A0 3 Dec: GATE PANEL threw on HOTAS-2's key-less dash entries): the dash's KEYED steps are the
+      // fourteen, as before; its entries with no default key are exactly HOTAS-2's - the set steps (a toggle's ON / OFF
+      // ends, for a HOTAS's push buttons and switches) and the dimmers' axes - by design (a HOTAS's, the keyboard keeps its own)
+      const dashAll = A.filter(a => a.group === 'dash'), dash = dashAll.filter(a => a.keys), bare = dashAll.filter(a => !a.keys);
       // G2480 (HAND-CONTROLS, TORQUE-RETUNE-66): + the alternator (E), the avionics master (X) and the pedal light (Y) - 11 -> 14
       check(dash.length === 14 && dash.every(a => a.kind === 'step' && a.keys && a.keys.key), 'input.js: fourteen dash steps, each with a default key', dash.length);
+      const sets = new Set(dash.filter(a => a.sw && a.sw.on).flatMap(a => [a.sw.on, a.sw.off]));
+      check(bare.length > 0 && bare.every(a => (a.kind === 'step' && sets.has(a.id)) || (a.kind === 'axis' && /^dim\w+Ax$/.test(a.id))),
+            'input.js: the dash entries with no default key are only the HOTAS set steps and the dimmer axes', bare.map(a => a.id).join(' '));
       const used = new Set(['KeyZ', 'KeyW', 'KeyS', 'KeyQ', 'KeyD', 'KeyR', 'KeyF', 'KeyG', 'KeyB', 'KeyA', 'KeyC']);
       check(dash.every(a => !used.has(a.keys.key)), 'input.js: no dash key collides with the head or the flying set');
       // WS-162 (the user, 2 Dec: "+60 up by default when taking the manual controls"): the hand taken ON THE GROUND starts
