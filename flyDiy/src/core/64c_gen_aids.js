@@ -154,7 +154,9 @@ function genCoolRows(def) {
   const S = def.spec || {}, ap = (def.params && def.params.ap) || {};
   if (typeof genCooling !== 'function') return [];
   const K = GEN_COOL, r2 = v => Math.round(v * 100) / 100, r3 = v => Math.round(v * 1000) / 1000;
-  const C = genCooling(S, { VClimb: ap.VClimb, VCruise: ap.VCruise });
+  // (ENGINE-COOLING 5: the climb FAR 23.1043 cools at - the best rate of climb, genCoolVy - not the autopilot's 1.38 Vs)
+  const Vy = typeof genCoolVy === 'function' ? genCoolVy(def) : null;
+  const C = genCooling(S, { VClimb: Vy || ap.VClimb, VCruise: ap.VCruise });
   if (C.kind === 'legacy') return [];
   const lim = 'FAR 23.1043\'s climb cooling day: 38 C at sea level, full power at Vy. Fail under ' + K.pass.toFixed(2) +
               ' x the air the engine needs, warn under ' + K.warn.toFixed(2);
@@ -178,13 +180,27 @@ function genCoolRows(def) {
   const mouth = A => { const h = Math.sqrt(4 * A / (Math.PI * 1.2)); return cm(1.2 * h) + ' x ' + cm(h) + ' cm'; };
   // the sizes to draw are the PASS line's (K.warn x the need: a design drawn to exactly 1.00 runs hot)
   const need = r3(H.inPass), have = r3(C.inA), outNeed = r3(H.outPass);
+  // THE WING RADIATORS' REMEDY (ENGINE-COOLING 5), in the rows' own terms: the mouths the radiators must make up (the
+  // nose's openings kept), split as the layer draws them (a pair alike; one + its oil cooler at radOilK), and the duct's
+  // width x depth (radW x radH, the wing panel's metres) that draws each - one scale on both, genRadMouth's own shape
+  const radFix = () => {
+    const cg = S.cage || {}, rm = Math.round(+cg.radMode || 0);
+    const W0 = +cg.radW || 0, H0 = +cg.radH || 0, oK = +cg.radOilK || 0.55;
+    const per = rm === 2 ? (s => genRadMouth(s * W0, s * H0) + genRadMouth(s * oK * W0, s * oK * H0)) : (s => 2 * genRadMouth(s * W0, s * H0));
+    const want = Math.max(0, H.inPass - (C.inA - C.radA));
+    let lo = 1, hi = 1; while (per(hi) < want && hi < 8) hi *= 1.25;
+    for (let i = 0; i < 30; i++) { const m = 0.5 * (lo + hi); if (per(m) < want) lo = m; else hi = m; }
+    const one = genRadMouth(hi * W0, hi * H0), now = genRadMouth(W0, H0);
+    return 'grow the wing radiators: each main mouth about ' + r3(one) + ' m2 (now ' + r3(now) + ') - the duct about ' + r2(hi * W0) + ' m wide x ' +
+           r2(hi * H0) + ' m deep (radW x radH, now ' + r2(W0) + ' x ' + r2(H0) + '); or open their exit flaps';
+  };
   // a push-pull: the engine that answers (the worst), named
   const who = Array.isArray(C.engines) && C.engines.length > 1 ? (C.pushes ? 'the rear engine: ' : 'the nose engine: ') : '';
   // the way out: a tractor's at its firewall end (the lowered bottom, the gills); a pusher's cowl is turned round, so
   // its way out is its face, round the spinner at the propeller's end
   const wayOut = C.pushes ? 'open the cowl\'s face round the spinner (inlets: one, round the spinner - on a pusher it is the way out)'
                           : 'lower the cowl\'s bottom (exit gap) or add gills';
-  const fwd = C.parts.filter(p => p.faces === 'fwd').map(p => p.what), aftIn = C.parts.filter(p => p.faces === 'aft' && /front|scoop|inlet/.test(p.what));
+  const fwd = C.parts.filter(p => p.faces === 'fwd').map(p => p.what).concat(C.radA > 0 ? ['the wing radiators (' + r3(C.radA) + ' m2)'] : []), aftIn = C.parts.filter(p => p.faces === 'aft' && /front|scoop|inlet/.test(p.what));
   let why, fix = '';
   const air = r2(H.need) + ' kg/s of air at ' + Math.round(H.oatC) + ' C to carry ' + Math.round(H.Q) + ' kW';
   // a scoop drawn but buried in the skin: its rows say a mouth, the drawing has none (the cowl measures what is open)
@@ -207,7 +223,7 @@ function genCoolRows(def) {
       if (H.limit === 'outlet') fix = (C.inA >= need ? 'the inlet is big enough but the air cannot leave: ' : 'the air cannot leave: ') +
         'give it about ' + (isFinite(outNeed) ? outNeed : r3(need * K.outRatio)) + ' m2 of outlet (now ' + r3(C.outA) + ') - ' + wayOut +
         (C.inA < need ? '; then enlarge ' + (fwd.length ? fwd.join(' / ') : 'the inlets') + ' to about ' + need + ' m2 (now ' + have + ')' : '');
-      else if (C.radA > 0 && C.radA >= C.inA - C.radA) fix = 'grow the radiators\' mouths to about ' + need + ' m2 in all (now ' + have + '), or open their exit flaps';
+      else if (C.radA > 0 && (C.path === 'liquid' || C.radA >= C.inA - C.radA)) fix = radFix();
       else fix = 'enlarge ' + (fwd.length ? fwd.join(' / ') : 'the inlets') + ' to about ' + need + ' m2 (now ' + have + ')';
     }
   }
