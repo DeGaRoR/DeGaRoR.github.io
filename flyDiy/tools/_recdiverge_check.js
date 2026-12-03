@@ -10,7 +10,7 @@
 // fault with its node's tag, the first non-finite field).
 // THE PAGE ITSELF IN NODE (tools/_page_node.js), ?simw=0 (the page's own solver), the stock Cub rolled out; on the first
 // frame the flight runs, one node is given 1000 m/s (past the solver's 150 m/s velocity guard, 30_solver G1801), so the
-// first step faults and the page ends the flight in that same frame. Asserted (the recorder's events, caught as written):
+// first step faults and the page ends the flight in that same frame. Asserted (the recorder's own events, FLIGHT_REC.events):
 //   1 the flight ended 'sim-diverged';
 //   2 a 'flight' event for it (the build's name);
 //   3 a 'diverged' event after it carrying the fault (why, the kicked node, its tag) and the build's name.
@@ -28,8 +28,8 @@ async function child(out) {
   try {
     await P.until(() => W.BOOT && W.BOOT.state === 'gone' && W.FLIGHT_PROBE, 600000);
     const FRc = W.FLIGHT_REC;
-    R.recOn = !!(FRc && FRc.event);
-    if (FRc && FRc.event) { const e0 = FRc.event; FRc.event = (k, ms, d) => { if (/^(flight|diverged)$/.test(k)) R.rec.push({ k, d: JSON.parse(JSON.stringify(d || null)) }); return e0(k, ms, d); }; }
+    R.recOn = !!(FRc && FRc.events);
+    const n0 = FRc && FRc.events ? FRc.events(100000).length : 0;   // the events before the flight (the boot's)
     W.document.getElementById('bGo').click();
     const FP = W.FLIGHT_PROBE;
     // the first frame the flight runs: the roll-out's screen gone, the page in flight, the sim at its start
@@ -40,6 +40,8 @@ async function child(out) {
     await P.frames(3);
     R.over = FP.over(); R.outcome = FP.ap() && FP.ap().report ? FP.ap().report.outcome : null;
     R.name = (d.params && d.params.name) || null;
+    // the recorder's own events since the Go (FLIGHT_REC.events: as written, the internal 'flight' included)
+    if (FRc && FRc.events) for (const e of FRc.events(100000).slice(n0)) if (/^(flight|diverged)$/.test(e[1])) R.rec.push({ k: e[1], d: JSON.parse(JSON.stringify(e[3] || null)) });
   } catch (e) { R.fatal = String(e && e.stack || e).slice(0, 600); }
   R.errors = P.errors.filter(e => !/impostor bake/.test(e)).slice(0, 10);
   fs.writeFileSync(out, JSON.stringify(R));

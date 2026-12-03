@@ -864,6 +864,7 @@
       set chunkSink(fn) { chunkSink = fn; },
       get freezes() { return freezes; },
       val: (f, c) => ringF[(f & (N - 1)) * NC + c],
+      eventsTail: n => events.slice(-Math.max(1, n | 0 || 50)),   // WS-160b: the last n events as written (a gate's read; nothing kept)
       self: () => ({ n: selfN, usMean: selfN ? V[SELF_US] / selfN : 0, usMax: V[SELF_MAX], frameUsMean: sampN ? V[SAMP_SUM] / sampN * 1000 : 0, frameUsMax: V[SAMP_MAX] * 1000, sampled: sampN, gpuTimerUsMean: sampN ? V[SAMP_GL_SUM] / sampN * 1000 : 0 }),
       row: f => { const j = (f & (N - 1)) * NC, o = { t: ringT[f & (N - 1)] }; for (let c = 0; c < NC; c++) o[COLS[c]] = ringF[j + c]; return o; },
     };
@@ -975,7 +976,7 @@
     gpuMay: () => OFF || REC.gpuMay(),   // PERF-1 P1: may a subsystem open its GPU timer this frame? (the recorder's arbitration)
     gpuMark: REC.gpuMark,   // PERF-TRACE 9 (?recgpu=pass): a pass begins here - its GL commands get their own GPU timer segment; nothing without the switch
     gpuTimer: on => { if (on !== undefined) REC.rec.gpu.off = !on; return !!REC.rec.gpu.ext && !REC.rec.gpu.off; },   // G1995: the GPU timer on / off, live (the self-test)   // G1995: the flight handed to the player (app.js flRevealStart), screen or none
-    stats: w => REC.stats(w), header: () => REC.header(), self: REC.self,
+    stats: w => REC.stats(w), header: () => REC.header(), self: REC.self, events: n => (REC.eventsTail ? REC.eventsTail(n) : []),   // WS-160b
     get off() { return OFF; }, rec: REC,
     save: () => save(null), savePrevious: () => save('previous'), mark: note => mark(note),
     hud: on => hudSet(on), hudOn: () => pref.hud,
