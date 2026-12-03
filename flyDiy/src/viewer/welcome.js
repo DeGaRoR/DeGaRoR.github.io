@@ -624,6 +624,8 @@
   const API = W.WELCOME = {
     ORDER, LABEL, KEY, cleanGpu, gpuClass, isSoftware, memClass, mobileWhy, decide, isRig, probe,
     MODES, READY, decideMode, mode: null,   // G2210: mode = decideMode's answer for this load
+    // (GATE BETA's door: the mode menu itself, opened on this page as at a start - the gate reads its rows and removes it)
+    menu: () => showMenu(API.env || probe(), API.decision || {}, W.localStorage),
     // G3360 (CAREERS): the index's pure half (a store with getItem / setItem / removeItem), for the gates and the console
     careers: { KEY: CAREERS_KEY, STORY_OF, idOk: careerIdOk, read: careersRead, list: careersList, last: careersLast, row: careerRow,
                create: careersNew, pick: careersPick, rename: careersRename, remove: careersDelete },
