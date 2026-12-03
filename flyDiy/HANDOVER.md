@@ -321222,3 +321222,21 @@ The user 2 Dec, ready 3 of 3, in its revised shape ("stick feel is useless, all 
 - NOT EXERCISED IN A FLIGHT HERE: the switch sync's call sites (a flight's start, a takeover) - the model's side is gated.
 ## LOAD-WAIT (2 Dec 2026 eve; EDITOR-WINS; branch claude/load-wait off ec3d6db38)
 - The user: "we need a wait feedback when loading a plane". garage.js waitOn(name).go(fn): the card ('<plane> · loading…') up at the pick, the load after two frames + a task (painted first), gone in a finally / on a fetch or read error / a 60 s fail-safe; static, no idle loop. User paths: list rows, slots (fleet, hangars: api.open), stock designs, candidates (New Plane's cards), Import. GARAGE_SPEC.set and api.load stay synchronous (the tools' doors). GATE GARAGEBUGS-PAGE + 3 LOAD-WAIT rows (master red on the two 'up' rows).
+
+
+## READY claude/ready/dc3-hand-taxi-1 (PILOT, 3 Dec 2026) - the DC-3 by hand: the lockable tail wheel says how it steers (base origin/master)
+- The user (1-2 Dec, the DC-3): "When moving the rudder manually on the DC3, the tailwheel does not move ... I don't manage to
+  properly taxi". What the hand has (src/viewer/input.js): the toe brakes bound by default (; left, ' right), the tail wheel lock a
+  bindable step ('tailwheel lock', /, IN <-> OUT, the ground group), the aeroplane starting with it IN - 30_solver twLine law 2
+  pins the wheel straight and the pedals do not turn it; OUT it castors and steers nothing. Nothing on the page said which.
+- Now: app.js tells the hand the aeroplane's wheel is lockable (INP.aircraft({ twLockable: def.params.twMode === 2 })); by hand on
+  the wheels (manual, started, not the garage) twHud() puts it on the notice plate with the player's own keys: LOCKED "pinned
+  straight: the pedals do not turn it - unlock (/) to turn, lock it again for the take-off"; UNLOCKED "it castors: steer with the
+  toe brakes (; / ') and the engines; lock it (/) to roll straight". The tow's words keep the plate first; flRender keeps it up
+  (dataset.tw) as it does the tow's. The controls panel's ground line adds 'tail wheel LOCKED / UNLOCKED (castors)'.
+- GATE PANEL: four rows (the lockable wheel known to the hand, IN at the start, OUT reads OUT, none on another aeroplane; app.js
+  wires it): green on this branch, the four red on master's input.js / app.js (run standalone: PANEL itself THROWS on master
+  before them - FLAGSHIP's HOTAS dash push-buttons carry keys: null and the dash row reads a.keys.key: FLAGSHIP's to fix).
+  UISMOKE, GARAGEBUGS, BUILT PASS. Not looked at in a headed page yet (the plate is text on the existing #flNotice).
+- NOT here (FLAGSHIP's input groups): the twin's per-engine levers (eng1..eng4) have NO default keys ("inert unless bound"), so
+  differential power is not reachable from a keyboard out of the box; a binding pair per engine is the hand's half of plan 3.
