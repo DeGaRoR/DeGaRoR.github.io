@@ -321222,3 +321222,17 @@ The user 2 Dec, ready 3 of 3, in its revised shape ("stick feel is useless, all 
 - NOT EXERCISED IN A FLIGHT HERE: the switch sync's call sites (a flight's start, a takeover) - the model's side is gated.
 ## LOAD-WAIT (2 Dec 2026 eve; EDITOR-WINS; branch claude/load-wait off ec3d6db38)
 - The user: "we need a wait feedback when loading a plane". garage.js waitOn(name).go(fn): the card ('<plane> · loading…') up at the pick, the load after two frames + a task (painted first), gone in a finally / on a fetch or read error / a 60 s fail-safe; static, no idle loop. User paths: list rows, slots (fleet, hangars: api.open), stock designs, candidates (New Plane's cards), Import. GARAGE_SPEC.set and api.load stay synchronous (the tools' doors). GATE GARAGEBUGS-PAGE + 3 LOAD-WAIT rows (master red on the two 'up' rows).
+
+## THE MOUNTAIN'S ROCKS GREY (3 Dec 2026; MOUNTAIN-VEG; claude/ready/rockgrey-1 on master ec3d6db38, a hotfix)
+The user (2 Dec ~23:15): "The rocks splattered by the mountain climate are too red-yellow for this geology. Here they should be quite
+grey, including their impact on the ground texture ... more aligned with the cliff texture in tone"; then "Keep cheap for performance".
+- The cause, measured (linear mean chroma): the subalpine mix's rows tinted every rock toward the heath's chroma at its foot (cover_ring
+  placeRocks, row.tint 0.6-0.7), and 1.3 of its 2.5 rock density was three Poly Haven sandstone scans, warm in their own texture
+  (coast_rocks_05 0.61, sand_rocks_small_01 0.52, coast_land_rocks_03 0.59) - the free_rock pack is 0.13; the ground's 'cliff' photo is
+  graded to luminance only (neutral grey) in the game.
+- The fix, DATA ONLY in the subalpine mix (tools/_trees_tuning.json -> tree_prep --biomes): the grey pack untinted (tint 0) carrying the
+  scans' density (proportion 1.2 -> 2.5); the scans at proportion 0 there (they are SHARED with shingle, muskeg, conifer_scrub,
+  grassland, which keep them). The same rock count (the rock map: 55 209 -> 55 216 at mt_strip). The far rock map draws the same
+  instance colours, so the ground's mid range turns grey with them. No texture, material, program or code.
+- Gates: COVER, TREES, ROCKMAP, RWYTREES, PAVEMENT, PROGRAMS green; FRAMECOST red 10 = master ec3d6db38's 10, the same rows and values.
+  Stills (headed): D:/Dev/flydiy-notes/evidence/rockgrey/stills (S_*.jpg, master | grey), sent to the user.

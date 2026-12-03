@@ -12276,14 +12276,14 @@
       ]
      },
      "rocks": {
-      "proportion": 1.2,
+      "proportion": 2.5,
       "size": 14,
-      "tint": 0.7,
+      "tint": 0,
       "exposed": 0.85,
       "cluster": 1
      },
      "sand_rocks_small_01": {
-      "proportion": 0.6,
+      "proportion": 0,
       "size": 0.4,
       "bury": 0.3,
       "tint": 0.6,
@@ -12291,7 +12291,7 @@
       "cluster": 1
      },
      "coast_rocks_05": {
-      "proportion": 0.4,
+      "proportion": 0,
       "size": 0.6,
       "bury": 0.3,
       "tint": 0.6,
@@ -12299,7 +12299,7 @@
       "cluster": 1
      },
      "coast_land_rocks_03": {
-      "proportion": 0.3,
+      "proportion": 0,
       "size": 0.35,
       "bury": 0.35,
       "tint": 0.6,
