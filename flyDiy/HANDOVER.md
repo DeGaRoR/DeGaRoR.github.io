@@ -321220,3 +321220,17 @@ The user 2 Dec, ready 3 of 3, in its revised shape ("stick feel is useless, all 
 - SWITCH SYNC (A0 2 Dec: "a real sim syncs to the physical position"): input.syncSwitches fires every switch binding's end as the switch stands, the OFF ends first then the ON ends (a 3-position flap switch at DN: MID then DOWN). app.js asks at a flight's start and a takeover (syncSwitchesLater); the frame loop runs it once the flight is live (syncSwitchesDue) - the flaps only on the ground and stopped (< 1 m/s: never mid-roll-out), the lights and the master anywhere. The edges' own first-sight rule stays (plugging a stick in fires nothing).
 - GATE INPUT 211/211 (the old rows re-pinned with the reason in place: the takeover, the HOTAS preset, the key ramp and the ownership read on the hand / with a linear roll curve; the WS-163 rows become HOTAS-3's: defaults, every source through the curve once, a binding's expo moved once, linear / invert / deadzone / saturation, the clamps, reset, a lever bit-exact and shaped, a button's ramp, the feel's and the ramp's migrations kept once; the switch sync - waits for its due call, fires as it stands, OFF ends first, once, no flaps in the air; the panel's chip, editor and reset; no stick-feel slider). NEGATIVE: on master's input.js the file throws at its first curve call (no curve API) - FAIL with no PASS line. UISMOKE + UISMOKE-PHONE PASS. The editor checked in a real browser (index.html): the S-curve, the live dot at the key's 0.35 -> 0.196, the controls, yaw 'smooth 0.30'.
 - NOT EXERCISED IN A FLIGHT HERE: the switch sync's call sites (a flight's start, a takeover) - the model's side is gated.
+
+## THE MOUNTAIN'S ROCKS GREY (3 Dec 2026; MOUNTAIN-VEG; claude/ready/rockgrey-1 on master ec3d6db38, a hotfix)
+The user (2 Dec ~23:15): "The rocks splattered by the mountain climate are too red-yellow for this geology. Here they should be quite
+grey, including their impact on the ground texture ... more aligned with the cliff texture in tone"; then "Keep cheap for performance".
+- The cause, measured (linear mean chroma): the subalpine mix's rows tinted every rock toward the heath's chroma at its foot (cover_ring
+  placeRocks, row.tint 0.6-0.7), and 1.3 of its 2.5 rock density was three Poly Haven sandstone scans, warm in their own texture
+  (coast_rocks_05 0.61, sand_rocks_small_01 0.52, coast_land_rocks_03 0.59) - the free_rock pack is 0.13; the ground's 'cliff' photo is
+  graded to luminance only (neutral grey) in the game.
+- The fix, DATA ONLY in the subalpine mix (tools/_trees_tuning.json -> tree_prep --biomes): the grey pack untinted (tint 0) carrying the
+  scans' density (proportion 1.2 -> 2.5); the scans at proportion 0 there (they are SHARED with shingle, muskeg, conifer_scrub,
+  grassland, which keep them). The same rock count (the rock map: 55 209 -> 55 216 at mt_strip). The far rock map draws the same
+  instance colours, so the ground's mid range turns grey with them. No texture, material, program or code.
+- Gates: COVER, TREES, ROCKMAP, RWYTREES, PAVEMENT, PROGRAMS green; FRAMECOST red 10 = master ec3d6db38's 10, the same rows and values.
+  Stills (headed): D:/Dev/flydiy-notes/evidence/rockgrey/stills (S_*.jpg, master | grey), sent to the user.
