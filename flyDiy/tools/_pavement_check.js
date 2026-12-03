@@ -695,7 +695,7 @@ console.log('13. THE RUNWAY LOOK (G1390-G1394) - the declared width drawn whatev
   // (c) THE LOOK: 9 knobs x 3 surface types, every one a KNOB row with its default inside its range; a class's look
   // through lookOf; the defaults draw the plain surface (multipliers 1, the edge zone's side)
   const K = {}; for (const row of P.KNOBS) if (row.length > 1) K[row[0]] = row;
-  const okK = P.LOOK_KEYS.length === 30 + 2 + 6 + 2 + 10 + 5 &&   // + G2570's two grass-strip keys (grMatch, grMowA) + DIRT-STRIP look 3's six (16 Nov) + MUD's two (L40f)
+  const okK = P.LOOK_KEYS.length === 30 + 2 + 6 + 2 + 10 + 5 + 4 &&   // (+ SOFT-LIFT's four soft-class factors)   // + G2570's two grass-strip keys (grMatch, grMowA) + DIRT-STRIP look 3's six (16 Nov) + MUD's two (L40f)
                                                          // + WS-141's snow surface type (its ten) and its five (snMatch, snPackA, snEdge, snDrift, snDriftW)
     P.LOOK_KEYS.every(k => K[k] && P.RECIPE[k] >= K[k][2] && P.RECIPE[k] <= K[k][3]);
   verdict(okK, `the runway look: ${P.LOOK_KEYS.length} knobs (${Object.keys(P.LOOK_GROUPS).join(', ')} x 10), each a KNOBS row, its default in range`);
@@ -798,6 +798,20 @@ console.log('13. THE RUNWAY LOOK (G1390-G1394) - the declared width drawn whatev
     verdict(packA <= 0.6 && maxA <= packA + 1e-9 && atEdge / n > 0.05 && atEdge / n < 0.8 && widths / n >= 1.5 && sd >= 0.4,
       `its edge blends: the wash at most ${f(maxA, 2)} (<= snPackA ${f(packA, 2)} <= 0.6: the ground's snow shows through), at the declared edge ${f(atEdge / n, 2)} of it (no step), 10-90 % over ${f(widths / n, 2)} m (>= 1.5), its half line wandering ${f(sd, 2)} m along the strip (>= 0.4: no straight edge)`);
     P.dispose(sm); }
+  // SOFT-LIFT THE SOFT CLASSES' OWN LIFT (the user, 1 Dec ~23:35: "Gravel was great as it was, as well as grass, but dirt and sand
+  // needed a colour lift ... The gravel looks wrong now"): the island's record keeps its soft brightness at 0.76 (the dirt and sand
+  // lift of the scenery 30 export) and carries sfGravelK = 0.34 / 0.76, so a gravel strip draws EXACTLY its look under the old 0.34
+  // while dirt, sand and mud keep the 0.76; grass is its own surface type (grBright, not in the record) and does not move; a record
+  // without the factors draws byte for byte as it did (each 1)
+  { const JP = require('./fixtures/island_jolene.json').pavement || {}, near = (a, b) => a.every((c, i) => Math.abs(c - b[i]) < 1e-9);
+    const old = Object.assign({}, JP, { sfBright: 0.34 }); delete old.sfGravelK;
+    const lift = Object.assign({}, JP); delete lift.sfGravelK;
+    const sf = c => P.lookOf(c, P.resolve({ cls: c }, { pavement: JP }).recipe).surf, sfOf = (c, pv) => P.lookOf(c, P.resolve({ cls: c }, { pavement: pv }).recipe).surf;
+    const okG = near(sf('gravel'), sfOf('gravel', old)), okD = ['dirt', 'sand', 'mud'].every(c => near(sf(c), sfOf(c, lift)) && !near(sf(c), sfOf(c, old)));
+    const okR = near(sf('grass'), sfOf('grass', {})) && near(sf('grass'), sfOf('grass', old));
+    const okN = ['gravel', 'dirt', 'sand', 'mud'].every(c => near(sfOf(c, lift), P.tintRGB(JP.sfHue, JP.sfTint).map(x => x * JP.sfBright)));
+    verdict(JP.sfBright === 0.76 && okG && okD && okR && okN && ['sfGravelK', 'sfDirtK', 'sfSandK', 'sfMudK'].every(k => P.RECIPE[k] === 1 && P.LOOK_KEYS.indexOf(k) >= 0),
+      `the soft classes' own lift: under the island's record (sfBright ${JP.sfBright}, sfGravelK ${f(JP.sfGravelK, 4)}) gravel draws its old 0.34 look (${sf('gravel').map(c => f(c, 3)).join(' ')}), dirt / sand / mud the 0.76 lift (dirt ${sf('dirt').map(c => f(c, 3)).join(' ')}), grass its own (unmoved); without the factors (each 1) the soft type's brightness alone`); }
   // WS-141: NO OTHER SURFACE MOVED - every other class as a strip, a road and a polygon, under the island's runway look: its row (less
   // WS-141's own texel), its sink depth, its side's and its dust's colour equal to master's (tools/fixtures/pave_rows_master.json,
   // captured off 2b6aaae43 by tools/_pave_rows.js)

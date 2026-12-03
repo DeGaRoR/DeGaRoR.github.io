@@ -416,7 +416,8 @@ var COVER_RING = (() => {
     // height. Each card is a grid of quads bent along its height; the normals point into the upper half and lean halfway to
     // the sky (the bench's uUp 0.5), and the material keeps them on both faces (shapedMat) - a card tilted past 45 degrees
     // shows its back to the sky half the time, and three's back-face flip would draw it black from above.
-    const CARD_DEF = { bend: 0.22, lean: 0.18, tilt: 60, upright: 0.85, vol: 0 };
+    // (vol 1 the default: the user 1 Dec, the bush stills' sheet - column TL1, "volume normals")
+    const CARD_DEF = { bend: 0.22, lean: 0.18, tilt: 60, upright: 0.85, vol: 1 };
     const CARD_LOOK = { leaf: { value: 1 }, spec: { value: 0 } };   // WS-127: the shaped cards' old-bush light (leaf) and their specular (0 = none); live uniforms   // vol: WS-127's volume normals (0 = the card's own, bent up; 1 = the bush's dome)
     function cardInto(G, o) {
       const rows = o.rows || 1, base = G.pos.length / 3, ax = Math.cos(o.yaw), az = Math.sin(o.yaw), nx = -az, nz = ax, tl = o.tilt || 0;
@@ -1632,7 +1633,7 @@ var COVER_RING = (() => {
         // submits only the prefix the block's NEAREST point can show (update: mesh.count) - the ones left out are those the
         // vertex shader would have thrown off screen anyway, so the picture is the same to the pixel and the vertex work is
         // not paid for the ~70 % the fade has already collapsed. The matrices, colours, births move with their aRand (the
-        // sway's phase is the instance's own aRand, never re-derived).
+        // sway's phase is the tree's FOOT in the world since 2 Dec - trees.js SWAY_DECL - so the re-sort cannot move it).
         let bins = null;
         // (not a mesh that CASTS - the batch: false A/B's rocks and shrubs: three's depth pass has no fade, so a collapsed instance
         // still casts, and leaving it out would move a shadow; the tufts never cast)
@@ -1941,7 +1942,7 @@ var COVER_RING = (() => {
         return { cell: [cx, cz], mix: G.mix[k], code: G.code[k], ok: !!G.ok[k], kill: +G.kill[k].toFixed(3), cls: G.cls[k], kind: G.kind[k], boost: +G.boost[k].toFixed(3),
           cut: +G.cut[k].toFixed(3), green: G.green ? +G.green[k].toFixed(3) : null, col: [G.col[k * 3], G.col[k * 3 + 1], G.col[k * 3 + 2]].map(v => +v.toFixed(4)) }; },
       rockProtos: () => speciesOf().filter(c => rockish(c) || (S.farBush > 0 && shapedOf(c))).map(c => ({ c, P: protosOf(c) })),   // (+ the shaped shrub cards: the bushes' far tier, 17 Nov)   // the sprites' subjects (rocks and debris)
-      stat: () => Object.assign({}, STAT, { by: Object.assign({}, STAT.by) }),   // a copy of the tally too (a shallow copy shared it)
+      stat: () => Object.assign({}, STAT, { by: Object.assign({}, STAT.by), growing: growing.length }),   // (growing: the cells still in their grow - FRAMECOST's steady views wait for 0)   // a copy of the tally too (a shallow copy shared it)
       dispose: () => { api.replant(); for (const bm of batches.values()) { root.remove(bm); bm.dispose(); } batches.clear(); scene.remove(root); },
     };
     return api;

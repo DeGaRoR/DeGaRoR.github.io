@@ -773,8 +773,19 @@ function make(THREE) {
   // that control does - the same writes, the same lamps answering at once.
   const DASH_LIGHT = { lightTaxi: 'taxi', lightLand: 'land', lightNav: 'nav', lightBeacon: 'beacon' };
   const DASH_DIM = { dimInstr: 'instr', dimFlood: 'flood', dimPedal: 'pedal' };   // (G2480: the pedal light)
+  // HOTAS-2: THE SET STEPS - <light | master | alt | avionics>On / Off set the switch (a push button for each end, a
+  // maintained toggle's two ends: input.js `sw`); the toggles above stay the keys'
+  const DASH_SET = { master: 'master', alt: 'alt', avionics: 'avionics' };
   CK.dashAction = id => {
     let did = false;
+    const mS = /^(\w+?)(On|Off)$/.exec(id);
+    if (mS && (DASH_LIGHT[mS[1]] || DASH_SET[mS[1]])) {
+      const k = 'sw_' + (DASH_LIGHT[mS[1]] || DASH_SET[mS[1]]);
+      CK.sw[k] = mS[2] === 'On' ? 1 : 0;
+      if (DASH_LIGHT[mS[1]]) CK.handSw[k] = true;                                  // the hand's now (lightsRule)
+      CK.glow(0);
+      return true;
+    }
     if (DASH_LIGHT[id]) { const k = DASH_LIGHT[id]; CK.sw['sw_' + k] = +CK.sw['sw_' + k] > 0.5 ? 0 : 1; CK.handSw['sw_' + k] = true; did = true; }   // the hand's now (lightsRule)
     else if (DASH_DIM[id]) { const k = 'sw_' + DASH_DIM[id], v = +CK.sw[k] || 0; CK.sw[k] = v >= 1 ? 0 : Math.min(1, v + 0.25); CK.handSw[k] = true; did = true; }
     else if (id === 'master') { CK.sw.sw_master = +CK.sw.sw_master > 0.5 ? 0 : 1; did = true; }
@@ -791,6 +802,16 @@ function make(THREE) {
     else if (id === 'fuelSel') { const i = clamp(Math.round(+CK.sw.fuel || 0), 0, 3); CK.sw.fuel = (i + 1) % 4; did = true; }
     if (did) CK.glow(0);
     return did;
+  };
+  // HOTAS-2: A DIMMER ON AN AXIS - the input's dimInstrAx / dimFloodAx / dimPedalAx, 0 off .. 1 full, continuous while the
+  // axis owns it (app.js reads input.liveAx every frame); the hand's (lightsRule), like a key's step
+  const DASH_DIM_AX = { dimInstrAx: 'instr', dimFloodAx: 'flood', dimPedalAx: 'pedal' };
+  CK.dimAxis = (id, v) => {
+    const d = DASH_DIM_AX[id]; if (!d || !(v >= 0)) return false;
+    const k = 'sw_' + d, nv = Math.max(0, Math.min(1, v));
+    if (Math.abs((+CK.sw[k] || 0) - nv) < 0.004) return false;
+    CK.sw[k] = nv; CK.handSw[k] = true;
+    return true;
   };
   // GEAR-LEVER: THE SELECTOR BY HAND - the same door the gear key (Digit9) uses: the input's handle (INP.fire('gear')
   // toggles it; under the AP app.js gearKeyUnderAP turns the press into sim.ctl.gear). want: 0 up, 1 down, null the

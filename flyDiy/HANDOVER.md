@@ -321266,3 +321266,120 @@ Base: claude/ready/ws109-final-2 (with gear-taxi-a-1) + origin/master; only src/
   base, green here. WS109 PASS (the Chinook Student at 80 m of 80: no margin, as on the base). ARCHETYPES' LS4 rejected-takeoff as
   the base (the wider scorer had capsized it).
 - Owed: a DC-3 taxi row in a gate (with PLAN 3's one ground-turn law); the user's "differential power" for twins (plan 3, a6).
+
+## WS-141 - A SNOW STRIP IS THE GROUND'S OWN SNOW, GROOMED (A0 agent, 30 Nov 2026; claude/ws141-snow-runway off origin/master 2b6aaae43, not pushed)
+The user, 30 Nov ~21:25, on Ardent Altiport (mt_strip, look 'powder'): "the snow material for the runway is rubbish, it absolutely
+does not blend" - a flat olive-grey rectangle with hard edges on the bright summit snow. WHY (arithmetic, then the gate): the pavement's
+snow class (SNOW-MUD) recolours fine gravel to ~0.70 white, but snow sat in the SOFT surface type with gravel / dirt / sand / mud, and
+the island's saved runway look is the dirt strips' (sfBright 0.34, sfTint 0.2 at hue 0.23, an olive side): 0.70 x 0.34 x the tint =
+linear [0.25 0.28 0.21], opaque, the ground sunk under it. The wheels' snow spray (surfaceColor) took the same olive; a bumpy snow
+strip also painted grass on its ridge.
+NOW (src/viewer/pavement.js; render_world.js pavSnow; world_rail.js names):
+- snow is its own surface type `sn` (LOOK_GROUPS; ten look keys, neutral by default), so no dirt look reaches it, nor its spray.
+- `snMatch` (1): a snow STRIP or PLATFORM (a material polygon: mt_m_platform, mt_m_helipad) shows the ground's own snow under it, the
+  way a grass strip shows the ground (G2570): opaqueDepth Infinity (the patch not sunk, the splat drawn under it), uMacro.w the match.
+  The mesh draws only a groomed WASH (`snPackA` 0.45: the class's packed snow, a shade greyer, smoother normal, a soft sheen) torn over
+  `snEdge` 3 m (a 13 m wander, 2.4 m and 0.6 m breakup: no rectangle), the passes pressed in (the soft path's lanes / ruts / tread),
+  wind DRIFTS (`snDrift` 1, `snDriftW` 2.5 m: lobes off the sides, the windward side's twice the lee's, a lip catching the light), the
+  paint at 15 %, no puddles and no ridge grass. One texel more in the row (uSnow), no new program.
+- THE COVER IS THE GROUND'S: the snow layer's own law (render_world snowA: GROUND.snow +- 60 m, shed off 25-40 deg) per pixel, the
+  snowline in the snow row (uSnow.w; PAVEMENT.setSnowline(THREE, h) re-applies the snow rows - render_world pavSnow on the world
+  look's snowline and the snow layer, 1e6 with it off). Under it the strip is the bare ground with its passes in earth. The FELT
+  surface is the record's, unchanged (A0's call). No new uniform (GATE PAVEMENT's six held), no new program.
+- COST: GATE PROGRAMS green; GATE FRAMECOST's 139 counters equal to master's by value (559 / 595 programs; its red is master's own -
+  the same 60 red lines on master's sources, A/B in one tree), CONTACT and TERRAINMATCH the same (master's own); GROUNDQUERY red on
+  master (27_premises' anchor gone, not this). Load unchanged (no asset). The pavement program's source grows by the snow block:
+  the table text 89 823 -> 93 615 characters (+4.2 %, +39 lines of the map chunk) - its link time (the boot's heaviest) to be read
+  in the GPU stills slot. GATES (rebased on 0a8b2a973): PAVEMENT, STRIPINC, PREMISES, PROGRAMS, WORLDRENDER, UISMOKE, BUILT,
+  COMMITHYGIENE PASS; earlier on 2b6aaae43 also STRIPWORKER, PAVEXACT, MICRO, DUST, SNOWMUDFX, MUDLADDER, GFXLOOK, STRIPSURF PASS.
+- OWED: the stills from the user's angle (the slope below the strip's low east end, looking west up it to the station), before/after.
+- GATE PAVEMENT: three rows (red on master): snow its own type and white under the island's look; a snow strip reads the ground's snow
+  (matched, not sunk, its row, the law in GLSL.map, the shared snowline); its edge blends (snowWashTwin, the wash's CPU twin: at most
+  snPackA, no step at the edge, 10-90 % over >= 1.5 m, its line wandering >= 0.4 m). And one row that NO OTHER SURFACE MOVED: every
+  other class as a strip, a road and a polygon under the island's look - its row less uSnow, sink depth, side and dust colour - equal to
+  master's (tools/_pave_rows.js; golden tools/fixtures/pave_rows_master.json, captured off 2b6aaae43). LOOK_KEYS 40 -> 55.
+
+## SOFT-LIFT - EACH SOFT CLASS ITS OWN LIFT: GRAVEL BACK TO ITS 0.34 LOOK, DIRT AND SAND KEEP THE 0.76 (A0 agent, 2 Dec 2026; claude/soft-lift off master 23936eedb + WS-141, not pushed)
+The user, 1 Dec ~23:35: "Gravel was great as it was, as well as grass, but dirt and sand needed a colour lift. Can we apply it this
+way ... The gravel looks wrong now, for example the Old Community Runway [w6]". WHY: the scenery 30 export moved the soft surface
+type's ONE brightness (Jolene's pavement.sfBright 0.34 -> 0.76) - gravel, dirt, sand and mud share it; grass is its own type (grBright,
+not in the record) and never moved (L40U's golden 0.34 vs 0.76: only the gravel / dirt / sand / mud rows differ).
+NOW: pavement.js lookOf - a factor per soft class on sfBright, `sfGravelK` / `sfDirtK` / `sfSandK` / `sfMudK` (default 1: every record
+without them draws byte for byte as it did); KNOBS rows in the soft section (the world look's RUNWAY, the editor's PAVEMENT section);
+live through look(). No new material, program or uniform (the row's uWet.yzw). Jolene's record: sfGravelK = 0.34 / 0.76 - gravel draws
+exactly its old look (to 1e-9), dirt, sand and mud keep the 0.76 (mud is the dirt's wet rung). premises_packs.json re-recorded (the
+record's hash only: every cell and tally byte for byte).
+GATE PAVEMENT: the lift row (gravel = the 0.34 look, dirt / sand / mud = the 0.76, grass unmoved, the defaults 1), LOOK_KEYS 55 -> 59,
+the golden re-captured (only gravel's three rows moved). Gates: PAVEMENT, STRIPSURF, PAVEXACT, MUDLADDER, SCENERYED, UISMOKE PASS;
+PREMCOOK green after the re-record; PAVEMENT's coverAt timing check (32 vs 28 ms) was red once under load and green on its re-run.
+
+## WS-127 VOL 1 - THE SHAPED BUSHES' VOLUME NORMALS ON BY DEFAULT (1 Dec 2026; MOUNTAIN-VEG; claude/ready/ws127-vol1 on ws117-strip-outline d69714343)
+The user picked column TL1 from the bush sheet (1 Dec; the red / yellow bushes at Skyline, low sun and noon, M = master, T = whole
+textures with the old light, TL = + the old bushes' light without specular, TL1 = + volume normals, TLD = a darker foot; stills
+D:/Dev/flydiy-notes/evidence/bench1201/bush/S_*.jpg). cover_ring.js CARD_DEF.vol 0 -> 1: each shaped card vertex's normal leans out of
+the bush's own dome (the old crown's law), so crossed cards no longer read as flat slabs. Geometry normals only: no texture, no new
+program, no per-frame cost. A species' place.vol still overrides; cardDef({ vol: 0 }) is the old normal, live. GATE COVER 16d reads vol 1
+as the default. The root darkening (rootOf, the LOW row) is unchanged.
+
+## READY hotas-1 (FLAGSHIP, Wed 2 Dec 2026; on master 0d5cae5b2) - claude/ready/hotas-1
+The user 2 Dec (a Thrustmaster Warthog throttle, "an important piece"), ready 1 of 3 (2: switches / 3-position flaps / lights / head + cabin; 3: a curve per action).
+- BUG FIXED (src/viewer/input_panel.js renderRows): "clicking a control to bind it jumps the sheet back to the top" - every redraw emptied #ctlBody and built it again; the scroll offset and the focused button are kept now (the focus by its row's data-a and its place among the row's buttons).
+- GROUPS: the panel's own, collapsible: Flying / Engine & electrics / Gear & brakes / Flaps & trim / Lights / View & head / Cabin (ready 2's) / Autopilot & sim. The header line is the fold (a thumb's target), with the count; flying open by default; the open / closed state kept (localStorage flydiy.ctlGroups); a group listening for a binding stays open; a group's live line (trims, brakes) shows folded too. The model's a.group is untouched (PG_OF maps by action id, then the model group).
+- GATE INPUT 174/174: 7 HOTAS-1 rows on a small DOM that loses its scroll when emptied, as a browser does (default folds, a header opens, the state kept across a re-open, the scroll and the focus across a bind, every action listed). NEGATIVE-verified: the same file on master's panel 163/174 (the scroll, focus and fold rows red). UISMOKE and UISMOKE-PHONE PASS. In a real browser (dev.html, the panel with every group open, scrolled to 1682 px, a chip pressed): the sheet stayed at 1682, the focus on the same row.
+
+## READY hotas-2 (FLAGSHIP, Wed 2 Dec 2026; on claude/ready/hotas-1 57918a9c2) - claude/ready/hotas-2
+The user 2 Dec, a Thrustmaster Warthog throttle, ready 2 of 3. Stacked on hotas-1 (merge with or after it). No default keys on any new action (a HOTAS's buttons, toggles, hats and axes; the keyboard keeps its own keys for the same jobs).
+- MAINTAINED SWITCHES (input.js): a button or hat binding on a step can carry `sw: 1` - the Warthog's metal toggles hold a button down while ON. A switch fires on its EDGES only: the step's `sw.on` end on the press, `sw.off` on the release (the action itself when it names none - a toggle back); nothing while held, no repeat; a toggle already ON when the stick is first seen fires nothing. The panel's chip beside a step's button / hat binding flips it: 'push' <-> 'switch ✓'.
+- SET STEPS: lightTaxi / lightLand / lightNav / lightBeacon / master / alt / avionics each get <id>On and <id>Off (push buttons for each end; the toggles' `sw` ends). cockpit.js dashAction sets the switch (the lights: the hand's, lightsRule).
+- FLAPS ON THE 3-POSITION SWITCH: flapSetUp / flapSetMid / flapSetDown straight to a detent; UP and DOWN bound as switches release to MID (`sw.off`) - the Warthog's UP / MVR / DN. MID = the take-off / approach notch, else the first stage.
+- DIMMERS ON AN AXIS: dimInstrAx / dimFloodAx / dimPedalAx (0 off .. 1 full), an absolute knob followed where it stands; app.js reads input.liveAx each frame (three reads) and cockpit.js dimAxis sets the dimmer (the hand's).
+- HEAD AND CABIN: headLookL / R / U / D and cabFwd / cabBack / cabLeft / cabRight / cabUp / cabDown, buttons (a hat's positions too): app.js headCam turns at 1.6 rad/s and leans at the keys' 0.45 m/s, clamped as the mouse / the box are. The panel's Cabin group carries the lean.
+- GATE INPUT 192/192 (18 HOTAS-2 rows: the switch's edges, no repeat, first sight, push buttons, the flap switch's three positions and MID without a take-off notch, the dimmer axis, the held look / lean, no default keys, the round trip). NEGATIVE-verified: the same file on master's input.js 165/192 (16 HOTAS-2 rows red). UISMOKE + UISMOKE-PHONE PASS. The panel checked in a real browser (index.html): the switch chip, the flip, 20 new rows, the Cabin group.
+- NOT EXERCISED IN A FLIGHT HERE: the cockpit's On / Off and dimmer-axis consumers and the head camera's look / lean (both need a live cockpit view); the model's side is gated.
+
+## READY hotas-3 (FLAGSHIP, Wed 2 Dec 2026; on claude/ready/hotas-2 1c3ec513c) - claude/ready/hotas-3
+The user 2 Dec, ready 3 of 3, in its revised shape ("stick feel is useless, all controls go through a curve"; "every control comes with a default curve: smooth for controls, linear for lights") + A0's switch sync. Stacked on hotas-2.
+- EVERY ACTION'S CURVE (input.js): { dead, expo, sat, inv } per action - the dead band (about the centre, or a lever's idle end), WS-163's expo (1 - e) x + e x^3, the saturation (the most it gives), the invert. Every source bound to it goes through it ONCE, in update(): a pad / HOTAS axis, the keys' ramp, a held button's ramp; s.raw keeps the hand's uncurved travel (a key stepping a lever from a pad's position, the editor's dot). DEFAULTS: pitch / roll 0.5, yaw 0.3 (WS-163's shipped 0.6 x 0.5: the rudder as the player has it), the head look 0.5; the rest linear - a linear curve returns the value to the bit. The profile stores only the player's changes (profile.curves).
+- RETIRED: the 'stick feel' option and write()'s feelOf. MIGRATIONS (each once): a saved feel -> the pitch / roll curves at it, yaw at 0.6 of it; a binding's own expo (the HOTAS preset's before) -> its action's curve, the binding's set to 0 (normalise, and setBinding for a binding handed in). The HOTAS preset writes the pitch / roll curves (0.6 / 0.4), never a binding expo. The tuning row keeps the device's calibration (invert, deadzone, sensitivity, span); its expo slider is gone.
+- THE EDITOR (input_panel.js): a 'curve' chip on every axis and analog-button row (curve · linear / smooth e) opens the classic sim editor under it - the curve drawn (the dashed linear beside it), the hand's live input a dot on it (redrawn each frame), deadzone / expo / saturation / invert, 'reset to default'.
+- SWITCH SYNC (A0 2 Dec: "a real sim syncs to the physical position"): input.syncSwitches fires every switch binding's end as the switch stands, the OFF ends first then the ON ends (a 3-position flap switch at DN: MID then DOWN). app.js asks at a flight's start and a takeover (syncSwitchesLater); the frame loop runs it once the flight is live (syncSwitchesDue) - the flaps only on the ground and stopped (< 1 m/s: never mid-roll-out), the lights and the master anywhere. The edges' own first-sight rule stays (plugging a stick in fires nothing).
+- GATE INPUT 211/211 (the old rows re-pinned with the reason in place: the takeover, the HOTAS preset, the key ramp and the ownership read on the hand / with a linear roll curve; the WS-163 rows become HOTAS-3's: defaults, every source through the curve once, a binding's expo moved once, linear / invert / deadzone / saturation, the clamps, reset, a lever bit-exact and shaped, a button's ramp, the feel's and the ramp's migrations kept once; the switch sync - waits for its due call, fires as it stands, OFF ends first, once, no flaps in the air; the panel's chip, editor and reset; no stick-feel slider). NEGATIVE: on master's input.js the file throws at its first curve call (no curve API) - FAIL with no PASS line. UISMOKE + UISMOKE-PHONE PASS. The editor checked in a real browser (index.html): the S-curve, the live dot at the key's 0.35 -> 0.196, the controls, yaw 'smooth 0.30'.
+- NOT EXERCISED IN A FLIGHT HERE: the switch sync's call sites (a flight's start, a takeover) - the model's side is gated.
+## LOAD-WAIT (2 Dec 2026 eve; EDITOR-WINS; branch claude/load-wait off ec3d6db38)
+- The user: "we need a wait feedback when loading a plane". garage.js waitOn(name).go(fn): the card ('<plane> · loading…') up at the pick, the load after two frames + a task (painted first), gone in a finally / on a fetch or read error / a 60 s fail-safe; static, no idle loop. User paths: list rows, slots (fleet, hangars: api.open), stock designs, candidates (New Plane's cards), Import. GARAGE_SPEC.set and api.load stay synchronous (the tools' doors). GATE GARAGEBUGS-PAGE + 3 LOAD-WAIT rows (master red on the two 'up' rows).
+
+## THE MOUNTAIN'S ROCKS GREY (3 Dec 2026; MOUNTAIN-VEG; claude/ready/rockgrey-1 on master ec3d6db38, a hotfix)
+The user (2 Dec ~23:15): "The rocks splattered by the mountain climate are too red-yellow for this geology. Here they should be quite
+grey, including their impact on the ground texture ... more aligned with the cliff texture in tone"; then "Keep cheap for performance".
+- The cause, measured (linear mean chroma): the subalpine mix's rows tinted every rock toward the heath's chroma at its foot (cover_ring
+  placeRocks, row.tint 0.6-0.7), and 1.3 of its 2.5 rock density was three Poly Haven sandstone scans, warm in their own texture
+  (coast_rocks_05 0.61, sand_rocks_small_01 0.52, coast_land_rocks_03 0.59) - the free_rock pack is 0.13; the ground's 'cliff' photo is
+  graded to luminance only (neutral grey) in the game.
+- The fix, DATA ONLY in the subalpine mix (tools/_trees_tuning.json -> tree_prep --biomes): the grey pack untinted (tint 0) carrying the
+  scans' density (proportion 1.2 -> 2.5); the scans at proportion 0 there (they are SHARED with shingle, muskeg, conifer_scrub,
+  grassland, which keep them). The same rock count (the rock map: 55 209 -> 55 216 at mt_strip). The far rock map draws the same
+  instance colours, so the ground's mid range turns grey with them. No texture, material, program or code.
+- Gates: COVER, TREES, ROCKMAP, RWYTREES, PAVEMENT, PROGRAMS green; FRAMECOST red 10 = master ec3d6db38's 10, the same rows and values.
+  Stills (headed): D:/Dev/flydiy-notes/evidence/rockgrey/stills (S_*.jpg, master | grey), sent to the user.
+
+## READY claude/ready/dc3-hand-taxi-1 (PILOT, 3 Dec 2026) - the DC-3 by hand: the lockable tail wheel says how it steers (base origin/master)
+- The user (1-2 Dec, the DC-3): "When moving the rudder manually on the DC3, the tailwheel does not move ... I don't manage to
+  properly taxi". What the hand has (src/viewer/input.js): the toe brakes bound by default (; left, ' right), the tail wheel lock a
+  bindable step ('tailwheel lock', /, IN <-> OUT, the ground group), the aeroplane starting with it IN - 30_solver twLine law 2
+  pins the wheel straight and the pedals do not turn it; OUT it castors and steers nothing. Nothing on the page said which.
+- Now: app.js tells the hand the aeroplane's wheel is lockable (INP.aircraft({ twLockable: def.params.twMode === 2 })); by hand on
+  the wheels (manual, started, not the garage) twHud() puts it on the notice plate with the player's own keys: LOCKED "pinned
+  straight: the pedals do not turn it - unlock (/) to turn, lock it again for the take-off"; UNLOCKED "it castors: steer with the
+  toe brakes (; / ') and the engines; lock it (/) to roll straight". The tow's words keep the plate first; flRender keeps it up
+  (dataset.tw) as it does the tow's. The controls panel's ground line adds 'tail wheel LOCKED / UNLOCKED (castors)'.
+- GATE PANEL: four rows (the lockable wheel known to the hand, IN at the start, OUT reads OUT, none on another aeroplane; app.js
+  wires it): green on this branch, the four red on master's input.js / app.js (run standalone: PANEL itself THROWS on master
+  before them - FLAGSHIP's HOTAS dash push-buttons carry keys: null and the dash row reads a.keys.key: FLAGSHIP's to fix).
+  UISMOKE, GARAGEBUGS, BUILT PASS. Not looked at in a headed page yet (the plate is text on the existing #flNotice).
+- NOT here (FLAGSHIP's input groups): the twin's per-engine levers (eng1..eng4) have NO default keys ("inert unless bound"), so
+  differential power is not reachable from a keyboard out of the box; a binding pair per engine is the hand's half of plan 3.
+## READY hotas-fix-1 (FLAGSHIP, Thu 3 Dec 2026; on master 31527c644) - claude/ready/hotas-fix-1
+A0 3 Dec (the Pilot found it): GATE PANEL threw on master since HOTAS-2, and the engines' own levers had no keys.
+- GATE PANEL (tools/_panel_check.js): its dash row read every 'dash' action's a.keys.key - HOTAS-2's set steps (a toggle's ON / OFF ends) and dimmer axes have no default key by design (a HOTAS's). Re-pinned: the dash's KEYED steps are still exactly the fourteen, each keyed, none colliding with the head or the flying set; NEW: the dash entries without a key are exactly the HOTAS set steps and the dimmer axes (nothing else may slip in unkeyed). The viewer already guarded a.keys everywhere (input.js defaults / normalise: `if (!a.keys) continue`; the panel reads bindings, never a.keys; no key legend or help sheet reads the action table) - PANEL PASS.
+- THE ENGINES' LEVERS ON KEYS (input.js; the DC-3's hand-taxi needs differential power): engine 1 (left) 1 less / 2 more, engine 2 (right) 3 / 4, engines 3 and 4 numpad 2 / 3 and 8 / 9 - free in every layer (checked: no viewer module binds them). No chord support exists in the input model, so no modifier: keys of their own. A lever writes its engine only once a hand has touched it (the main throttle has every engine until then: a twin's engines did NOT drop to idle with the keys bound); its first key starts from the main throttle; a seed (a reset, a takeover) gives the engines back to the main throttle.
+- GATE INPUT 215/215 (4 HOTAS-FIX-1 rows: the keys, untouched engines on the main throttle, key 1 from full not idle and engine 2 untouched, the seed gives back). GATE PANEL PASS. NEGATIVE-verified: the INPUT file on master 31527c644 is 213 / 215 (the keys row and the key-from-the-main-throttle row red).

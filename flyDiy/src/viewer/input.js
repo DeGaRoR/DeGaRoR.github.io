@@ -166,29 +166,34 @@
     // the same writes a click on the panel makes, so the hand on the key and
     // the hand on the dash are one hand. Keys off the head's (Z W S Q D R F)
     // and the flying set's.
-    { id: 'lightTaxi', kind: 'step', ctl: null, label: 'taxi light', group: 'dash', hint: 'toggle', keys: { key: 'KeyT' } },
-    { id: 'lightLand', kind: 'step', ctl: null, label: 'landing light', group: 'dash', hint: 'toggle', keys: { key: 'KeyL' } },
-    { id: 'lightNav', kind: 'step', ctl: null, label: 'nav lights', group: 'dash', hint: 'toggle', keys: { key: 'KeyN' } },
-    { id: 'lightBeacon', kind: 'step', ctl: null, label: 'beacon', group: 'dash', hint: 'toggle', keys: { key: 'KeyK' } },
+    { id: 'lightTaxi', kind: 'step', ctl: null, label: 'taxi light', group: 'dash', hint: 'toggle', keys: { key: 'KeyT' }, sw: { on: 'lightTaxiOn', off: 'lightTaxiOff' } },
+    { id: 'lightLand', kind: 'step', ctl: null, label: 'landing light', group: 'dash', hint: 'toggle', keys: { key: 'KeyL' }, sw: { on: 'lightLandOn', off: 'lightLandOff' } },
+    { id: 'lightNav', kind: 'step', ctl: null, label: 'nav lights', group: 'dash', hint: 'toggle', keys: { key: 'KeyN' }, sw: { on: 'lightNavOn', off: 'lightNavOff' } },
+    { id: 'lightBeacon', kind: 'step', ctl: null, label: 'beacon', group: 'dash', hint: 'toggle', keys: { key: 'KeyK' }, sw: { on: 'lightBeaconOn', off: 'lightBeaconOff' } },
     { id: 'dimInstr', kind: 'step', ctl: null, label: 'instrument lights', group: 'dash', hint: 'a quarter up, round to off', keys: { key: 'KeyI' } },
     { id: 'dimFlood', kind: 'step', ctl: null, label: 'cabin flood', group: 'dash', hint: 'a quarter up, round to off', keys: { key: 'KeyO' } },
-    { id: 'master', kind: 'step', ctl: null, label: 'master switch', group: 'dash', hint: 'toggle', keys: { key: 'KeyM' } },
+    { id: 'master', kind: 'step', ctl: null, label: 'master switch', group: 'dash', hint: 'toggle', keys: { key: 'KeyM' }, sw: { on: 'masterOn', off: 'masterOff' } },
     { id: 'keyNext', kind: 'step', ctl: null, label: 'ignition key · turn', group: 'dash', hint: 'OFF · L · R · BOTH · START', keys: { key: 'KeyJ' } },
     { id: 'keyPrev', kind: 'step', ctl: null, label: 'ignition key · back', group: 'dash', hint: '', keys: { key: 'KeyH' } },
     { id: 'park', kind: 'step', ctl: null, label: 'parking brake', group: 'dash', hint: 'toggle', keys: { key: 'KeyP' } },
     { id: 'fuelSel', kind: 'step', ctl: null, label: 'fuel selector', group: 'dash', hint: 'OFF · R · L · BOTH round', keys: { key: 'KeyU' } },
     // G2480: the rest of the panel the cockpit already models (31_elec's bus, cockpit.js's switches)
-    { id: 'alt', kind: 'step', ctl: null, label: 'alternator', group: 'dash', hint: 'toggle (the bus charges with it)', keys: { key: 'KeyE' } },
-    { id: 'avionics', kind: 'step', ctl: null, label: 'avionics master', group: 'dash', hint: 'toggle (the radios\u2019 loads)', keys: { key: 'KeyX' } },
+    { id: 'alt', kind: 'step', ctl: null, label: 'alternator', group: 'dash', hint: 'toggle (the bus charges with it)', keys: { key: 'KeyE' }, sw: { on: 'altOn', off: 'altOff' } },
+    { id: 'avionics', kind: 'step', ctl: null, label: 'avionics master', group: 'dash', hint: 'toggle (the radios\u2019 loads)', keys: { key: 'KeyX' }, sw: { on: 'avionicsOn', off: 'avionicsOff' } },
     { id: 'dimPedal', kind: 'step', ctl: null, label: 'pedal light', group: 'dash', hint: 'a quarter up, round to off', keys: { key: 'KeyY' } },
+    // HOTAS-FIX-1 (A0 3 Dec: "differential power on a twin (the DC-3's hand-taxi) can't be reached from a keyboard"):
+    // THE ENGINES' OWN LEVERS ON KEYS - engine 1 (left) 1 less / 2 more, engine 2 (right) 3 / 4, engines 3 and 4 on the
+    // numpad 2 / 3 and 8 / 9 (free in every layer: the head's keys, the radio's brackets, the dash's letters untouched).
+    // A lever writes its engine only once a hand has touched it - the main throttle has every engine until then - and its
+    // first key starts from where the main throttle is; a reset or a takeover gives the engines back (seed)
     { id: 'eng1', kind: 'axis', ctl: 'eng', idx: 0, lo: 0, hi: 1, scale: 1, shape: 'latch',
-      label: 'lever · engine 1', hint: 'inert unless bound', group: 'engines', keys: null },
+      label: 'lever · engine 1', hint: 'its own once touched (the main throttle until then)', group: 'engines', keys: { pos: 'Digit2', neg: 'Digit1' } },
     { id: 'eng2', kind: 'axis', ctl: 'eng', idx: 1, lo: 0, hi: 1, scale: 1, shape: 'latch',
-      label: 'lever · engine 2', hint: 'inert unless bound', group: 'engines', keys: null },
+      label: 'lever · engine 2', hint: 'its own once touched (the main throttle until then)', group: 'engines', keys: { pos: 'Digit4', neg: 'Digit3' } },
     { id: 'eng3', kind: 'axis', ctl: 'eng', idx: 2, lo: 0, hi: 1, scale: 1, shape: 'latch',
-      label: 'lever · engine 3', hint: 'inert unless bound', group: 'engines', keys: null },
+      label: 'lever · engine 3', hint: 'its own once touched (the main throttle until then)', group: 'engines', keys: { pos: 'Numpad3', neg: 'Numpad2' } },
     { id: 'eng4', kind: 'axis', ctl: 'eng', idx: 3, lo: 0, hi: 1, scale: 1, shape: 'latch',
-      label: 'lever · engine 4', hint: 'inert unless bound', group: 'engines', keys: null },
+      label: 'lever · engine 4', hint: 'its own once touched (the main throttle until then)', group: 'engines', keys: { pos: 'Numpad9', neg: 'Numpad8' } },
     // the head, for the tracker that is not wired yet (item 3): six absolute
     // axes app.js will read for the cockpit camera. Bind them and they show
     // on the live bars today; nothing consumes them until the camera does.
@@ -204,6 +209,31 @@
       label: 'head · y', hint: '', group: 'head', keys: null },
     { id: 'headZ', kind: 'axis', ctl: null, lo: -1, hi: 1, scale: 1, shape: 'pass',
       label: 'head · z', hint: '', group: 'head', keys: null },
+    // HOTAS-2 (the user 2 Dec, a Thrustmaster Warthog: "an important piece"). No default keys on any of these: they are
+    // for a HOTAS's buttons, toggles, hats and axes (the keyboard keeps its own keys for the same jobs).
+    // SET, NOT TOGGLE: a push button for ON and another for OFF (a toggle's ON / OFF ends: `sw` on the base action)
+    ...[['lightTaxi', 'taxi light'], ['lightLand', 'landing light'], ['lightNav', 'nav lights'], ['lightBeacon', 'beacon']].flatMap(([id, l]) => [
+      { id: id + 'On', kind: 'step', ctl: null, label: l + ' ON', group: 'dash', pg: 'lights', hint: 'sets it on (a push button)', keys: null },
+      { id: id + 'Off', kind: 'step', ctl: null, label: l + ' OFF', group: 'dash', pg: 'lights', hint: 'sets it off (a push button)', keys: null }]),
+    ...[['master', 'master switch'], ['alt', 'alternator'], ['avionics', 'avionics master']].flatMap(([id, l]) => [
+      { id: id + 'On', kind: 'step', ctl: null, label: l + ' ON', group: 'dash', pg: 'engine', hint: 'sets it on (a push button)', keys: null },
+      { id: id + 'Off', kind: 'step', ctl: null, label: l + ' OFF', group: 'dash', pg: 'engine', hint: 'sets it off (a push button)', keys: null }]),
+    // FLAPS STRAIGHT TO A DETENT - the Warthog's 3-position flap switch (UP / MVR / DN: UP and DN are buttons held, MVR is
+    // neither): bind UP and DOWN as SWITCHES, their release goes to MID (`sw.off`). MID is the aeroplane's take-off /
+    // approach notch, or its first stage when it has none
+    { id: 'flapSetUp', kind: 'step', ctl: null, label: 'flaps to UP', group: 'flying', pg: 'flapsTrim', hint: 'as a switch: held UP, released MID', keys: null, sw: { off: 'flapSetMid' } },
+    { id: 'flapSetMid', kind: 'step', ctl: null, label: 'flaps to MID', group: 'flying', pg: 'flapsTrim', hint: 'the take-off / approach notch (else the first stage)', keys: null },
+    { id: 'flapSetDown', kind: 'step', ctl: null, label: 'flaps to DOWN', group: 'flying', pg: 'flapsTrim', hint: 'as a switch: held DOWN, released MID', keys: null, sw: { off: 'flapSetMid' } },
+    // THE DIMMERS ON AN AXIS: continuous, 0 (off) .. 1 (full), while the axis owns them (a key step still turns them)
+    { id: 'dimInstrAx', kind: 'axis', ctl: null, lo: 0, hi: 1, scale: 1, shape: 'pass', label: 'instrument lights · dimmer', hint: 'an axis: off .. full', group: 'dash', pg: 'lights', keys: null },
+    { id: 'dimFloodAx', kind: 'axis', ctl: null, lo: 0, hi: 1, scale: 1, shape: 'pass', label: 'cabin flood · dimmer', hint: 'an axis: off .. full', group: 'dash', pg: 'lights', keys: null },
+    { id: 'dimPedalAx', kind: 'axis', ctl: null, lo: 0, hi: 1, scale: 1, shape: 'pass', label: 'pedal light · dimmer', hint: 'an axis: off .. full', group: 'dash', pg: 'lights', keys: null },
+    // THE HEAD'S LOOK on buttons or a hat (the tracker's axes are headYaw / headPitch above); the CABIN MOVE (the keys'
+    // W S Q D R F) on buttons or a hat - held, the head turns / leans at its own rate (app.js headCam)
+    ...[['headLookL', 'look left'], ['headLookR', 'look right'], ['headLookU', 'look up'], ['headLookD', 'look down']].map(([id, l]) =>
+      ({ id, kind: 'button', ctl: null, label: 'head · ' + l, hint: 'held: the head turns', group: 'head', keys: null, ramp: { on: 8, off: 12 } })),
+    ...[['cabFwd', 'forward'], ['cabBack', 'back'], ['cabLeft', 'left'], ['cabRight', 'right'], ['cabUp', 'up'], ['cabDown', 'down']].map(([id, l]) =>
+      ({ id, kind: 'button', ctl: null, label: 'lean ' + l, hint: 'held: the head moves in the cabin (W S Q D R F)', group: 'cabin', keys: null, ramp: { on: 8, off: 12 } })),
   ];
   const BY_ID = {};
   for (const a of ACTIONS) BY_ID[a.id] = a;
@@ -229,8 +259,44 @@
   // 0.13-0.27 s) - the hand wrote the stick straight onto the surface at full authority, no curve. NO surface rate limit
   // (a lag is what a pilot-induced oscillation feeds on). A pad axis with its own binding expo (the HOTAS preset) is
   // curved there and not again here
-  const OPTS = { brakeSteer: false, feel: 0.5 };
-  const FEEL_YAW = 0.6;
+  const OPTS = { brakeSteer: false };
+  // HOTAS-3 (the user 2 Dec: "stick feel is useless, all controls go through a curve" - "every control comes with a
+  // default curve: smooth for controls, linear for lights"): EVERY ACTION HAS ITS OWN CURVE - { dead, expo, sat, inv }:
+  // the dead band about the centre (an axis) or the idle end (a lever, a button's ramp), the expo (1 - e) x + e x^3 (WS-163's
+  // shape: the gain round neutral 1 - e, full travel kept), the saturation (the most it gives: sat x full), the invert.
+  // EVERY SOURCE bound to the action goes through it once (a pad or HOTAS axis, the keys' ramp, a held button's ramp).
+  // The defaults: pitch and roll smooth (0.5, WS-163's), yaw 0.3 (WS-163's shipped 0.6 x 0.5 - the rudder the player has
+  // today), the head's look smooth (0.5); the rest linear (the throttle and the levers, the brakes, the trims, the
+  // dimmers). The profile stores only what the player changed (profile.curves[id]); 'reset to default' drops it.
+  // The old 'stick feel' (WS-163's opts.feel) maps once onto pitch / roll / yaw and is dropped; a binding's own expo
+  // (the HOTAS preset's, before HOTAS-3) moves once into its action's curve - never a second curve
+  const CURVE_ZERO = { dead: 0, expo: 0, sat: 1, inv: false };
+  const CURVE_DEF = { pitch: { expo: 0.5 }, roll: { expo: 0.5 }, yaw: { expo: 0.3 }, headYaw: { expo: 0.5 }, headPitch: { expo: 0.5 } };
+  const curveDefault = id => Object.assign({}, CURVE_ZERO, CURVE_DEF[id] || {});
+  const curveClean = (c, id) => {
+    const d = curveDefault(id), o = c && typeof c === 'object' ? c : {};
+    return { dead: clamp(fin(o.dead, d.dead), 0, 0.5), expo: clamp(fin(o.expo, d.expo), 0, 1),
+             sat: clamp(fin(o.sat, d.sat), 0.1, 1), inv: o.inv == null ? d.inv : !!o.inv };
+  };
+  const curveSame = (a, b) => a.dead === b.dead && a.expo === b.expo && a.sat === b.sat && !!a.inv === !!b.inv;
+  // the curve on a value in the action's own range (lo..hi): a centred action (lo < 0) about 0, a lever from its lo
+  function curveRun(C, a, x) {
+    if (!C.dead && !C.expo && C.sat === 1 && !C.inv) return x;              // linear: the value as it was, to the bit
+    if (a.lo < 0) {
+      let v = clamp(x / (a.hi || 1), -1, 1), m = Math.abs(v);
+      m = m <= C.dead ? 0 : (m - C.dead) / (1 - C.dead);
+      m = ((1 - C.expo) * m + C.expo * m * m * m) * C.sat;
+      v = Math.sign(v) * m;
+      if (C.inv) v = -v;
+      return v * (a.hi || 1);
+    }
+    const span = (a.hi - a.lo) || 1;
+    let u = clamp((x - a.lo) / span, 0, 1);
+    u = u <= C.dead ? 0 : (u - C.dead) / (1 - C.dead);
+    u = ((1 - C.expo) * u + C.expo * u * u * u) * C.sat;
+    if (C.inv) u = 1 - u;
+    return a.lo + u * span;
+  }
   const REPEAT_DELAY = 0.4;
   const ACTIVE_FOR = 5;             // seconds an input keeps the stand's sweep off
 
@@ -242,7 +308,7 @@
         ? Object.assign({ dev: 'keyboard', type: 'keys' }, a.keys)
         : { dev: 'keyboard', type: 'key', code: a.keys.key }];
     }
-    return { v: VERSION, bindings: b, rates: Object.assign({}, RATES), opts: Object.assign({}, OPTS) };
+    return { v: VERSION, bindings: b, rates: Object.assign({}, RATES), opts: Object.assign({}, OPTS), curves: {} };
   };
   const DEFAULTS = defaults();
 
@@ -349,10 +415,10 @@
                     lo: clamp(fin(b.lo, -1), -1, 1), hi: clamp(fin(b.hi, 1), -1, 1) });
         } else if (b.type === 'button') {
           if (act.kind === 'axis' || !Number.isInteger(b.index) || b.index < 0) continue;
-          ok.push({ dev: b.dev, type: 'button', index: b.index });
+          ok.push(Object.assign({ dev: b.dev, type: 'button', index: b.index }, b.sw && act.kind === 'step' ? { sw: 1 } : {}));
         } else if (b.type === 'hat') {
           if (act.kind === 'axis' || !Number.isInteger(b.index) || b.index < 0) continue;
-          ok.push({ dev: b.dev, type: 'hat', index: b.index, at: clamp(fin(b.at, 1), -1, 1) });
+          ok.push(Object.assign({ dev: b.dev, type: 'hat', index: b.index, at: clamp(fin(b.at, 1), -1, 1) }, b.sw && act.kind === 'step' ? { sw: 1 } : {}));
         }
       }
       // one binding per device per action: the last one written wins
@@ -382,7 +448,20 @@
       for (const k in RATES) out.rates[k] = (k in RATES_OLD && raw.rates[k] === RATES_OLD[k]) ? RATES[k] : clamp(fin(raw.rates[k], RATES[k]), 0.05, 50);
     if (raw.opts && typeof raw.opts === 'object')
       for (const k in OPTS) if (typeof raw.opts[k] === typeof OPTS[k]) out.opts[k] = raw.opts[k];
-    out.opts.feel = clamp(fin(out.opts.feel, OPTS.feel), 0, 1);
+    // HOTAS-3: the player's curves, cleaned; then the migrations (each once: what they move is gone after)
+    if (raw.curves && typeof raw.curves === 'object')
+      for (const id in raw.curves) if (BY_ID[id]) { const c = curveClean(raw.curves[id], id); if (!curveSame(c, curveDefault(id))) out.curves[id] = c; }
+    // WS-163's stick feel -> pitch / roll at feel, yaw at 0.6 feel (unless the player has a curve there already)
+    const fe = raw.opts && typeof raw.opts.feel === 'number' ? clamp(raw.opts.feel, 0, 1) : null;
+    if (fe !== null) for (const [id, e] of [['pitch', fe], ['roll', fe], ['yaw', 0.6 * fe]]) if (!out.curves[id]) {
+      const c = Object.assign(curveDefault(id), { expo: +e.toFixed(3) });
+      if (!curveSame(c, curveDefault(id))) out.curves[id] = c;
+    }
+    // a binding's own expo (the HOTAS preset's before HOTAS-3) -> its action's curve, the binding's set to 0
+    for (const id in out.bindings) for (const b of out.bindings[id]) if (b.type === 'axis' && b.expo > 0) {
+      if (!out.curves[id]) { const c = Object.assign(curveDefault(id), { expo: b.expo }); if (!curveSame(c, curveDefault(id))) out.curves[id] = c; }
+      b.expo = 0;
+    }
     return out;
   }
 
@@ -443,10 +522,11 @@
     for (const a of ACTIONS) S[a.id] = { kb: 0, out: a.kind === 'axis' ? (a.shape === 'latch' ? a.lo : 0) : 0,
                                           owner: null, last: {}, fired: false, edge: {}, ramp: 0, moved: false };
     let trim = 0, trimR = 0, trimA = 0;     // G2480: the rudder's and the aileron's (+ = right)
-    let notches = [0], flapI = 0, flapOut = 0, flapRate = 0.15;
+    let notches = [0], flapI = 0, flapOut = 0, flapRate = 0.15, flapMidI = 0;   // (HOTAS-2: flapMidI the MID detent)
     let nEng = 1;
     let wr = null;                          // G2480: the water rudders - null THE RULE (32_hydro), 0 up, 1 down
     let twLock = 1;                         // G3800: the tailwheel lock - 1 in (straight), 0 out (castoring)
+    let twLockable = false;                 // DC3-HAND (3 Dec): the aeroplane has a lockable tail wheel (aircraft({ twLockable }))
     let gearH = 1;                          // RETRACT-1: the gear handle - 1 down, 0 up (written only on a retract build)
     let skiH = null, skiPosFn = null;       // SKIS: the wheel-skis' selector (null: the surface's), the skis' place
     let dumpH = 0;                          // WATER TANKS: the dump valve - 1 open (written only on a build with water)
@@ -611,6 +691,8 @@
       save();
     }
     function setBinding(id, b) {
+      // HOTAS-3: a binding handed in with its own expo (an old export, a script) gives it to the ACTION's curve, once
+      if (b && b.type === 'axis' && fin(b.expo, 0) > 0 && BY_ID[id]) { setCurve(id, { expo: clamp(fin(b.expo, 0), 0, 1) }); b = Object.assign({}, b, { expo: 0 }); }
       const n = normalise({ bindings: { [id]: [b] } }).bindings[id];
       if (!n || !n.length) return false;
       const list = profile.bindings[id] || (profile.bindings[id] = []);
@@ -621,12 +703,13 @@
       return true;
     }
     function setProfile(p) { profile = normalise(p); save(); }
+    // HOTAS-3: the preset is values of the pitch and roll CURVES (0.6 / 0.4), the bound axes at full authority - never a
+    // second curve on the binding
     function hotasPreset() {
       let count = 0;
-      for (const [id, expo] of [['pitch', 0.6], ['roll', 0.4]])
-        for (const b of profile.bindings[id] || []) if (b.type === 'axis') {
-          b.expo = expo; b.gain = 1; count++;
-        }
+      for (const id of ['pitch', 'roll'])
+        for (const b of profile.bindings[id] || []) if (b.type === 'axis') { b.expo = 0; b.gain = 1; count++; }
+      if (count) for (const [id, e] of [['pitch', 0.6], ['roll', 0.4]]) profile.curves[id] = Object.assign(curveOf(id), { expo: e });
       save();
       return count;
     }
@@ -637,6 +720,40 @@
         const r = rawAxis(b.dev, b.index);
         if (r !== null) s.last[b.dev] = mapBinding({ ...b, expo: 0, gain: 1 }, r, BY_ID[id]);
       }
+    }
+    // HOTAS-3: an action's curve (the player's, else its default), set, reset
+    function curveOf(id) { return profile && profile.curves && profile.curves[id] ? Object.assign({}, profile.curves[id]) : curveDefault(id); }
+    function setCurve(id, c) {
+      if (!BY_ID[id]) return false;
+      const n = curveClean(Object.assign(curveOf(id), c || {}), id);
+      if (!profile.curves) profile.curves = {};
+      if (curveSame(n, curveDefault(id))) delete profile.curves[id]; else profile.curves[id] = n;
+      save(); return true;
+    }
+    function resetCurve(id) { if (profile.curves) delete profile.curves[id]; save(); return true; }
+    // HOTAS-3 (A0 2 Dec: "a real sim syncs to the physical position"): A MAINTAINED SWITCH TAKES THE AEROPLANE TO WHERE IT
+    // STANDS - once, at the flight's start or a takeover: every switch binding fires its end as the switch is now. The
+    // OFF ends first, then the ON ends (a 3-position flap switch held DN: UP's release says MID, DN's press says DOWN -
+    // DOWN wins). o.ground false (in the air, or rolling out): the flaps are not moved; the lights and the master are
+    let syncWant = false;
+    function syncSwitches(o) {
+      const ground = !(o && o.ground === false), offs = [], ons = [];
+      for (const a of ACTIONS) {
+        if (a.kind !== 'step') continue;
+        for (const b of profile.bindings[a.id] || []) {
+          if (!b.sw || (b.type !== 'button' && b.type !== 'hat')) continue;
+          let on = null;
+          if (b.type === 'button') { const r = rawBtn(b.dev, b.index); on = r === null ? null : r; }
+          else { const r = rawAxis(b.dev, b.index); on = r === null ? null : Math.abs(r - b.at) < 0.1; }
+          if (on === null) continue;                                                // the device is not here
+          const to = on ? (a.sw && a.sw.on) || a.id : (a.sw && a.sw.off) || null;   // (a toggle without ends: ON only)
+          if (!to || (!ground && /^flapSet/.test(to))) continue;
+          (on ? ons : offs).push(to);
+          const S0 = S[a.id]; if (S0) (S0.sw || (S0.sw = {}))[b.dev + '|' + b.type + '|' + b.index + '|' + (b.at == null ? '' : b.at)] = on;
+        }
+      }
+      for (const id of offs.concat(ons)) fireQ.push(id);
+      return offs.length + ons.length;
     }
     function resetDefaults() { profile = defaults(); save(); }
     const exportJSON = () => JSON.stringify(profile, null, 1);
@@ -656,9 +773,13 @@
         const set = [0, clamp(fin(FS.to, 0), 0, 1), clamp(fin(FS.ldg, 1), 0, 1), 1];
         notches = Array.from(new Set(set.map(x => +x.toFixed(3)))).sort((p, q) => p - q);
         flapRate = fin(FS.rate, 0.15) || 0.15;
-      } else notches = [0];
+        // HOTAS-2: the MID detent - the take-off / approach notch, or the first stage on an aeroplane without one
+        const to = +clamp(fin(FS.to, 0), 0, 1).toFixed(3), iT = to > 0 ? notches.indexOf(to) : -1;
+        flapMidI = iT > 0 ? iT : Math.min(1, notches.length - 1);
+      } else { notches = [0]; flapMidI = 0; }
       flapI = 0; flapOut = 0;
       nEng = Math.max(1, fin(a && a.nEngines, 1) | 0);
+      twLockable = !!(a && a.twLockable);
     }
 
     // ---- seed: take the aeroplane as it is (the AP→manual handoff) --------
@@ -680,6 +801,7 @@
       wr = null;
       twLock = c.twLock === 0 ? 0 : 1;        // G3800: the hand takes the lock as the aeroplane has it
       gearH = c.gear === 0 ? 0 : 1;          // RETRACT-1: the handle where the aeroplane has it (the AP's or the reset's)
+      for (const id of ['eng1', 'eng2', 'eng3', 'eng4']) if (S[id]) { S[id].owner = null; S[id].kb = 0; }   // HOTAS-FIX-1: the engines back to the main throttle
       skiH = c.ski === 0 || c.ski === 1 ? c.ski : null;   // SKIS: the selector as the aeroplane has it
       dumpH = c.dump ? 1 : 0;                // WATER TANKS: the valve as the aeroplane has it (a reset closes it)
       abH = clamp(fin(c.airbrake, 0), 0, 1); // AIRBRAKES: the handle where the aeroplane has it
@@ -751,7 +873,7 @@
               const rate = want === 0 ? R.release : R.centre;
               s.kb += clamp(want - s.kb, -rate * dt, rate * dt);
             } else if (a.shape === 'latch') {
-              if (kbTouch && s.owner !== 'keyboard') s.kb = s.out;   // step from where it is
+              if (kbTouch && s.owner !== 'keyboard') s.kb = a.ctl === 'eng' && !s.owner ? fin(S.throttle.raw, fin(S.throttle.out, 0)) : fin(s.raw, s.out);   // step from where it is (HOTAS-3: the hand's, uncurved; HOTAS-FIX-1: an engine's untouched lever from the main throttle)
               if (mx) s.kb = a.hi; else if (mn) s.kb = a.lo;
               else if (pos !== neg) s.kb = clamp(s.kb + (pos ? 1 : -1) * R.latch * (a.hi - a.lo) * dt, a.lo, a.hi);
             }
@@ -766,6 +888,7 @@
           else if (padOwn !== null) s.out = padOwn;
           else if (kbBind) s.out = s.kb;      // a released key centres; a lever holds
           s.out = clamp(fin(s.out, a.lo), a.lo, a.hi);
+          s.raw = s.out; s.out = curveRun(curveOf(a.id), a, s.out);   // HOTAS-3: the action's curve, every source once
           s.live = padMoved || (padOwn !== null && s.owner !== 'keyboard');
         } else {
           // button / step: any digital source pressed; an axis on a button
@@ -780,13 +903,26 @@
               const r = rawAxis(b.dev, b.index);
               if (r !== null) { const v = mapBinding(b, r, { lo: 0, hi: 1, shape: 'latch' }); analog = Math.max(analog, v); }
             }
+            // HOTAS-2: A MAINTAINED SWITCH (the Warthog's toggles hold a button down while ON): edges only - ON on the
+            // way down, OFF on the way up, nothing while it is held (no repeat, no toggle on every repeat event). Its
+            // first sight only records it: a toggle already ON when the stick is plugged in fires nothing
+            if (b.sw && a.kind === 'step' && (b.type === 'button' || b.type === 'hat')) {
+              const k = b.dev + '|' + b.type + '|' + b.index + '|' + (b.at == null ? '' : b.at), was = s.sw ? s.sw[k] : undefined;
+              (s.sw || (s.sw = {}))[k] = on;
+              if (was !== undefined && on !== was) {
+                const to = on ? (a.sw && a.sw.on) || a.id : (a.sw && a.sw.off) || a.id;
+                fireQ.push(to); touchedAt = t;
+              }
+              continue;
+            }
             if (on) digital = true;
           }
           if (a.kind === 'button') {
             // (G2480: the ramp is each button's own - the toe brakes ramp apart from the pair)
             const ramp = a.ramp || { on: 4, off: 6 };
             s.ramp = digital ? Math.min(1, s.ramp + ramp.on * dt) : Math.max(0, s.ramp - ramp.off * dt);
-            const out = Math.max(s.ramp, analog);
+            const out0 = Math.max(s.ramp, analog), out = curveRun(curveOf(a.id), { lo: 0, hi: 1 }, out0);   // HOTAS-3
+            s.raw = out0;
             if (digital || analog > 0.05) touchedAt = t;
             if (a.ctl && (digital || analog > 0.05)) flownAt = t;   // G3325: the brakes are flying it too
             s.out = out;
@@ -828,6 +964,9 @@
         else if (id === 'brkIn') abH = Math.max(0, Math.round((abH - 0.2) * 100) / 100);    // AIRBRAKES: a fifth in
         else if (id === 'flapDown') flapI = Math.min(notches.length - 1, flapI + 1);
         else if (id === 'flapUp') flapI = Math.max(0, flapI - 1);
+        else if (id === 'flapSetUp') flapI = 0;                                       // HOTAS-2: straight to a detent
+        else if (id === 'flapSetDown') flapI = notches.length - 1;
+        else if (id === 'flapSetMid') flapI = flapMidI;
       }
       // An owned trim wheel tracks every sample; a step releases it until deliberate movement. A flap lever
       // that moved picks the nearest notch (the steps walk on from it)
@@ -848,23 +987,11 @@
     }
 
     // ---- write: the one door into the aeroplane -----------------------------
-    // WS-163: THE STICK FEEL on the hand's value (above, OPTS.feel) - once per source: a pad axis that owns the action
-    // and carries its own binding expo was curved in mapBinding
-    function feelOf(id, x) {
-      const s = S[id], f = clamp(fin(profile.opts && profile.opts.feel, OPTS.feel), 0, 1);
-      const e = id === 'yaw' ? FEEL_YAW * f : f;
-      if (!(e > 0)) return x;
-      if (s.owner && s.owner !== 'keyboard') {
-        const b = (profile.bindings[id] || []).find(q => q.dev === s.owner && q.type === 'axis');
-        if (b && fin(b.expo, 0) > 0) return x;
-      }
-      return (1 - e) * x + e * x * x * x;
-    }
     function write(ctl) {
       if (!ctl) return;
-      ctl.de = clamp(feelOf('pitch', fin(S.pitch.out, 0)) + trim, -1, 1);
-      ctl.da = clamp(feelOf('roll', fin(S.roll.out, 0)) + trimA, -1, 1);
-      ctl.dr = clamp((feelOf('yaw', fin(S.yaw.out, 0)) + trimR) * BY_ID.yaw.scale, -1, 1);
+      ctl.de = clamp(fin(S.pitch.out, 0) + trim, -1, 1);          // (HOTAS-3: the action's curve is on the value)
+      ctl.da = clamp(fin(S.roll.out, 0) + trimA, -1, 1);
+      ctl.dr = clamp((fin(S.yaw.out, 0) + trimR) * BY_ID.yaw.scale, -1, 1);
       ctl.thr = clamp(fin(S.throttle.out, 0), 0, 1);
       // G2480: THE BRAKES, PER MAIN. The pair's brake on both (with the brake-steer option the pedal takes the
       // outside main off: full right pedal leaves the right main alone), each toe brake on its own main, the parking
@@ -891,6 +1018,7 @@
           const id = 'eng' + (i + 1);
           const list = profile.bindings[id] || [];
           if (!list.length || !ctl.eng[i]) continue;      // inert unless bound
+          if (!S[id].owner) continue;                     // HOTAS-FIX-1: ...and until a hand touches it (the main throttle has it)
           ctl.eng[i].thr = clamp(fin(S[id].out, 1), 0, 1);
         }
     }
@@ -909,7 +1037,7 @@
     const state = () => {
       const act = {};
       for (const a of ACTIONS) act[a.id] = { value: S[a.id].out, owner: S[a.id].owner, fired: S[a.id].fired };
-      return { actions: act, raw: rawNow, trim, trimR, trimA, wr, opts: Object.assign({}, profile.opts), flapI, flapOut, notches, held: Object.keys(held),
+      return { actions: act, raw: rawNow, trim, trimR, trimA, wr, twLock, twLockable, opts: Object.assign({}, profile.opts), flapI, flapOut, notches, held: Object.keys(held),
                listening: listening ? { id: listening.id, want: listening.want, slot: listening.slot } : null,
                t };
     };
@@ -937,7 +1065,20 @@
       dump: () => dumpH,                     // WATER TANKS: the dump valve (1 open)
       airbrake: () => abH,                   // AIRBRAKES: the blue handle (0 in .. 1 out)
       opt: k => profile.opts ? profile.opts[k] : undefined,
-      setOpt: (k, v) => { if (!(k in OPTS) || typeof v !== typeof OPTS[k]) return false; profile.opts[k] = k === 'feel' ? clamp(fin(v, OPTS.feel), 0, 1) : v; save(); return true; },
+      // HOTAS-2: an action's value (a held button's ramp, an axis' out) - no allocation, read every frame by the head;
+      // liveAx: an axis's value while a device owns it (it moved, or it holds it), else null (the dimmers' axes)
+      val: id => (S[id] ? fin(S[id].out, 0) : 0),
+      // HOTAS-3: the curves (the editor's), the uncurved hand (the editor's live dot), the switches' sync
+      curve: id => curveOf(id), curveDefault: id => curveDefault(id), setCurve, resetCurve,
+      curveRun: (id, x) => (BY_ID[id] ? curveRun(curveOf(id), BY_ID[id].kind === 'axis' ? BY_ID[id] : { lo: 0, hi: 1 }, x) : x),
+      rawVal: id => (S[id] ? fin(S[id].raw, fin(S[id].out, 0)) : 0),
+      syncSwitches,
+      // (the app asks at a flight's start and a takeover; the frame loop runs it once the flight is live - its fired ends
+      // reach the cockpit only then)
+      syncSwitchesLater: () => { syncWant = true; },
+      syncSwitchesDue: o => { if (!syncWant) return 0; syncWant = false; return syncSwitches(o); },
+      liveAx: id => (S[id] && S[id].live ? fin(S[id].out, 0) : null),
+      setOpt: (k, v) => { if (!(k in OPTS) || typeof v !== typeof OPTS[k]) return false; profile.opts[k] = v; save(); return true; },
       parkFrom: f => { parkFn = typeof f === 'function' ? f : null; },
       // G364: the cockpit's own hand on a lever (the throttle dragged in the
       // 3D cockpit): the axis takes the value and the mouse owns it until a

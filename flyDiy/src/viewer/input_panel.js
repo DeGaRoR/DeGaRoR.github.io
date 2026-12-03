@@ -25,6 +25,7 @@
 (() => {
   let inp = null, host = null, built = false, rafOn = false, rafId = 0, opts = {};
   let tuneFor = null;             // { id, dev } whose tuning row is open
+  let curveFor = null;            // HOTAS-3: the action id whose curve editor is open
   const $ = id => document.getElementById(id);
   const el = (tag, cls, txt) => {
     const e = document.createElement(tag);
@@ -79,7 +80,7 @@
       else note('that is not a profile');
     };
     const preset = el('button', 'act', 'HOTAS precise'); preset.type = 'button';
-    preset.title = 'Pitch expo 0.6, roll expo 0.4; full authority. Keeps bindings, calibration and deadzones.';
+    preset.title = 'The pitch and roll curves to expo 0.6 / 0.4; the bound axes at full authority. Keeps bindings, calibration and deadzones.';
     preset.onclick = () => {
       const count = inp ? inp.hotasPreset() : 0;
       renderRows();
@@ -129,30 +130,44 @@
   }
 
   // ---- rows ---------------------------------------------------------------
-  const GROUPS = [['flying', 'Flying'], ['ground', 'Brakes · on the ground and the water'], ['trim', 'Trim'],
-                  ['flight', 'The flight'], ['dash', 'The dash'], ['engines', 'Engines'], ['head', 'Head (a tracker as a gamepad)']];
+  // HOTAS-1 (the user 2 Dec, a Warthog throttle: "an important piece"): THE PANEL'S GROUPS, collapsible, their open /
+  // closed state kept (localStorage flydiy.ctlGroups). The panel's own grouping - the model's a.group is untouched (its
+  // readers stay as they were); an action the map does not name falls back to its model group's panel group
+  const GROUPS = [['flying', 'Flying'], ['engine', 'Engine & electrics'], ['gearBrakes', 'Gear & brakes · on the ground and the water'],
+                  ['flapsTrim', 'Flaps & trim'], ['lights', 'Lights'], ['viewHead', 'View & head (a tracker as a gamepad)'],
+                  ['cabin', 'Cabin'], ['apSim', 'Autopilot & sim']];
+  const PG_OF = {
+    throttle: 'engine', eng1: 'engine', eng2: 'engine', eng3: 'engine', eng4: 'engine', master: 'engine', alt: 'engine',
+    avionics: 'engine', keyNext: 'engine', keyPrev: 'engine', fuelSel: 'engine',
+    gear: 'gearBrakes', ski: 'gearBrakes', park: 'gearBrakes',
+    flapDown: 'flapsTrim', flapUp: 'flapsTrim', flapLever: 'flapsTrim',
+    lightTaxi: 'lights', lightLand: 'lights', lightNav: 'lights', lightBeacon: 'lights', dimInstr: 'lights', dimFlood: 'lights', dimPedal: 'lights',
+    viewNext: 'viewHead', apToggle: 'apSim',
+  };
+  const PG_BY_MODEL = { flying: 'flying', ground: 'gearBrakes', trim: 'flapsTrim', flight: 'apSim', dash: 'engine', engines: 'engine', head: 'viewHead', cabin: 'cabin' };
+  const panelGroup = a => PG_OF[a.id] || a.pg || PG_BY_MODEL[a.group] || 'apSim';
+  // the open groups: the flying controls open by default, the rest folded (a long sheet on a phone)
+  const G_KEY = 'flydiy.ctlGroups';
+  let gOpen = null;
+  const gState = () => {
+    if (gOpen) return gOpen;
+    gOpen = { flying: true };
+    try { const r = JSON.parse(window.localStorage.getItem(G_KEY) || 'null'); if (r && typeof r === 'object') gOpen = r; } catch (e) {}
+    return gOpen;
+  };
+  const gSet = (g, on) => { gState()[g] = !!on; try { window.localStorage.setItem(G_KEY, JSON.stringify(gOpen)); } catch (e) {} };
   // G2480: what a group's header says live (the trims the hand holds, the brake on each main) and its options
   const fmt = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(3);
   const LIVE = {
-    trim: st => 'elevator ' + fmt(st.trim || 0) + ' · rudder ' + fmt(st.trimR || 0) + ' · aileron ' + fmt(st.trimA || 0) + '  (+ nose up / right)',
-    ground: st => { const A = st.actions, sym = A.brake ? A.brake.value : 0, L = A.brakeL ? A.brakeL.value : 0, R = A.brakeR ? A.brakeR.value : 0;
+    flapsTrim: st => 'elevator ' + fmt(st.trim || 0) + ' · rudder ' + fmt(st.trimR || 0) + ' · aileron ' + fmt(st.trimA || 0) + '  (+ nose up / right)',
+    gearBrakes: st => { const A = st.actions, sym = A.brake ? A.brake.value : 0, L = A.brakeL ? A.brakeL.value : 0, R = A.brakeR ? A.brakeR.value : 0;
                     return 'pair ' + sym.toFixed(2) + ' · left toe ' + L.toFixed(2) + ' · right toe ' + R.toFixed(2) +
-                           ' · water rudders ' + (st.wr === 0 ? 'UP' : st.wr === 1 ? 'DOWN' : 'AUTO'); },
+                           ' · water rudders ' + (st.wr === 0 ? 'UP' : st.wr === 1 ? 'DOWN' : 'AUTO') +
+                           (st.twLockable ? ' · tail wheel ' + (st.twLock ? 'LOCKED' : 'UNLOCKED (castors)') : ''); },   // DC3-HAND
   };
   function optRow(g) {
     if (typeof inp.opt !== 'function') return null;
-    // WS-163: THE STICK FEEL (input.js OPTS.feel): 0 linear (the stick straight onto the surface) .. 1 the softest round
-    // neutral; full travel is full travel at every setting
-    if (g === 'flying') {
-      const w = el('label', 'opt'), r = el('input', null), v = el('span', null);
-      r.type = 'range'; r.min = '0'; r.max = '1'; r.step = '0.05'; r.value = String(inp.opt('feel') ?? 0.5);
-      const say = () => { v.textContent = 'stick feel ' + (+r.value).toFixed(2) + ' - softer round the centre, full travel kept (0 = linear)'; };
-      r.oninput = () => { inp.setOpt('feel', +r.value); say(); };
-      r.onchange = () => r.blur();
-      say(); w.appendChild(r); w.appendChild(v);
-      return w;
-    }
-    if (g !== 'ground') return null;
+    if (g !== 'gearBrakes') return null;
     const w = el('label', 'opt'); const c = el('input', null); c.type = 'checkbox'; c.checked = !!inp.opt('brakeSteer');
     c.onchange = () => { inp.setOpt('brakeSteer', c.checked); c.blur(); };
     w.appendChild(c);
@@ -171,17 +186,41 @@
   function renderRows() {
     const body = $('ctlBody');
     if (!body || !inp) return;
+    // HOTAS-1 (the user 2 Dec: "clicking a control to bind it jumps the sheet back to the top"): every redraw empties the
+    // body and builds it again - the scroll went to 0 and the focused button died with it. Both are kept: the scroll
+    // offset, and the focus by its row (data-a) and its place among that row's buttons
+    const sc = body.scrollTop, fe = document.activeElement;
+    let fA = null, fI = -1;
+    if (fe && body.contains(fe)) {
+      const rw = fe.closest && fe.closest('.ctlRow');
+      if (rw) { fA = rw.dataset.a; fI = Array.prototype.indexOf.call(rw.querySelectorAll('button, input, select'), fe); }
+    }
     while (body.firstChild) body.removeChild(body.firstChild);
-    const L = inp.state().listening;
+    const L = inp.state().listening, open = gState();
     for (const [g, title] of GROUPS) {
       // GEAR-LEVER: the gear handle is listed off the lab too whenever the aeroplane flown has a gear that retracts
       // (app.js hudGear publishes it: out.gear is a number) - a fixed build keeps the old list
-      const acts = inp.ACTIONS.filter(a => a.group === g && (!a.lab || labOn() || (a.id === 'gear' && window.FLYDIY_GEAR_RETRACTS === true)));
+      const acts = inp.ACTIONS.filter(a => panelGroup(a) === g && (!a.lab || labOn() || (a.id === 'gear' && window.FLYDIY_GEAR_RETRACTS === true)));
       if (!acts.length) continue;
-      body.appendChild(el('h3', null, title));
+      // a group listening for a binding is always open (the row the player pressed stays in sight)
+      const on = !!open[g] || !!(L && acts.some(a => a.id === L.id));
+      const h = el('h3', 'grp' + (on ? ' open' : '')); h.dataset.g = g;
+      const hb = el('button', null, (on ? '▾ ' : '▸ ') + title + '  (' + acts.length + ')'); hb.type = 'button';
+      if (hb.setAttribute) hb.setAttribute('aria-expanded', on ? 'true' : 'false');
+      hb.onclick = () => { gSet(g, !on); renderRows(); const nb = body.querySelector('h3[data-g="' + g + '"] button'); if (nb) nb.focus(); };
+      h.appendChild(hb); body.appendChild(h);
+      // the group's live line (the trims held, the brake on each main) shows folded too
       if (LIVE[g]) { const lv = el('div', 'live'); lv.dataset.g = g; lv.textContent = LIVE[g](inp.state()); body.appendChild(lv); }
+      if (!on) continue;
       const o = optRow(g); if (o) body.appendChild(o);
       for (const a of acts) body.appendChild(row(a, L));
+    }
+    body.scrollTop = sc;
+    if (fA != null) {
+      const rw = body.querySelector('.ctlRow[data-a="' + fA + '"]');
+      const els = rw ? rw.querySelectorAll('button, input, select') : [];
+      const t = els[Math.min(Math.max(0, fI), els.length - 1)];
+      if (t && typeof t.focus === 'function') { try { t.focus({ preventScroll: true }); } catch (e) { t.focus(); } }
     }
   }
   function chip(txt, title, onPick, onX) {
@@ -239,12 +278,29 @@
       }, () => { inp.unbind(a.id, b.dev); if (tuneFor && tuneFor.dev === b.dev) tuneFor = null; renderRows(); });
       c.classList.add('pad');
       chips.appendChild(c);
+      // HOTAS-2: A BUTTON OR A HAT ON A STEP CAN BE A SWITCH - a maintained toggle (the Warthog's) holds its button down
+      // while ON: a switch fires the step's ON end on the press and its OFF end on the release, never on the hold
+      if (a.kind === 'step' && (b.type === 'button' || b.type === 'hat')) {
+        const sw = el('button', 'swm' + (b.sw ? ' on' : ''), b.sw ? 'switch ✓' : 'push'); sw.type = 'button';
+        sw.title = b.sw ? 'a maintained switch: ON while held, OFF on release - press for a push button'
+                        : 'a push button: one step per press - press for a maintained switch (ON while held, OFF on release)';
+        sw.onclick = () => { inp.setBinding(a.id, Object.assign({}, b, { sw: b.sw ? 0 : 1 })); renderRows(); };
+        chips.appendChild(sw);
+      }
     }
     const add = chip('+ controller', 'listen for a controller', () => {
       inp.listen(a.id, { want: 'gamepad' }, () => renderRows()); renderRows();
     });
     add.classList.add('add');
     chips.appendChild(add);
+    // HOTAS-3: THE ACTION'S CURVE - every source bound to it goes through it (the chip says which: linear / smooth e)
+    if (inp.curve && (a.kind === 'axis' || a.kind === 'button')) {
+      const C = inp.curve(a.id), lin = !C.dead && !C.expo && C.sat === 1 && !C.inv;
+      const cv = el('button', 'curveChip' + (curveFor === a.id ? ' on' : ''), lin ? 'curve · linear' : 'curve · ' + (C.expo ? 'smooth ' + C.expo.toFixed(2) : 'shaped'));
+      cv.type = 'button'; cv.title = 'the curve every source of this control goes through - deadzone, expo, saturation, invert';
+      cv.onclick = () => { curveFor = curveFor === a.id ? null : a.id; renderRows(); };
+      chips.appendChild(cv);
+    }
     r.appendChild(chips);
     const bar = el('div', 'bar'); const fill = el('i', null); bar.appendChild(fill);
     if (a.kind === 'axis' && a.lo < 0) bar.classList.add('centred');
@@ -255,7 +311,61 @@
       const b = list.find(x => x.dev === tuneFor.dev);
       if (b && b.type === 'axis') r.appendChild(tuneRow(a, b));
     }
+    if (curveFor === a.id && inp.curve) r.appendChild(curveRow(a));
     return r;
+  }
+  // HOTAS-3: THE CURVE EDITOR (the classic sim one): the curve drawn, the hand's live input a dot on it; deadzone, expo,
+  // saturation, invert; 'reset to default'. A centred control draws -1..1 both ways, a lever / a button 0..1
+  const CW = 168, CH = 112;
+  function curveRow(a) {
+    const C = inp.curve(a.id), D = inp.curveDefault(a.id);
+    const t = el('div', 'tune curve'); t.dataset.a = a.id;
+    const cv = el('canvas', 'curveG'); cv.width = CW; cv.height = CH; cv.dataset.a = a.id;
+    t.appendChild(cv);
+    const box = el('div', 'curveK');
+    const set = patch => { inp.setCurve(a.id, patch); renderRows(); };
+    const rng = (label, lo, hi, step, key, fmt) => {
+      const w = el('label', null); w.appendChild(el('span', null, label));
+      const i = el('input', null); i.type = 'range'; i.min = lo; i.max = hi; i.step = step; i.value = C[key];
+      const v = el('b', null, fmt(C[key]));
+      i.oninput = () => { v.textContent = fmt(+i.value); const o = {}; o[key] = +i.value; inp.setCurve(a.id, o); drawCurve(cv, a); };
+      i.onchange = () => { i.blur(); renderRows(); };
+      w.appendChild(i); w.appendChild(v); return w;
+    };
+    box.appendChild(rng('deadzone', 0, 0.5, 0.01, 'dead', v => (v * 100).toFixed(0) + ' %'));
+    box.appendChild(rng('expo', 0, 1, 0.05, 'expo', v => v.toFixed(2) + (v ? ' smooth' : ' linear')));
+    box.appendChild(rng('saturation', 0.1, 1, 0.05, 'sat', v => (v * 100).toFixed(0) + ' %'));
+    const w = el('label', null); const c = el('input', null); c.type = 'checkbox'; c.checked = !!C.inv;
+    c.onchange = () => set({ inv: c.checked }); w.appendChild(c); w.appendChild(el('span', null, 'invert')); box.appendChild(w);
+    const rs = el('button', 'act', 'reset to default'); rs.type = 'button';
+    rs.title = 'back to this control\'s own default: ' + (D.expo ? 'smooth ' + D.expo.toFixed(2) : 'linear');
+    rs.onclick = () => { inp.resetCurve(a.id); renderRows(); };
+    box.appendChild(rs);
+    t.appendChild(box);
+    drawCurve(cv, a);
+    return t;
+  }
+  function drawCurve(cv, a) {
+    const g = cv && cv.getContext ? cv.getContext('2d') : null;
+    if (!g) return;
+    const centred = a.kind === 'axis' && a.lo < 0, W = cv.width, H = cv.height, m = 6;
+    const X = x => m + (centred ? (x + 1) / 2 : x) * (W - 2 * m), Y = y => H - m - (centred ? (y + 1) / 2 : y) * (H - 2 * m);
+    g.clearRect(0, 0, W, H);
+    g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 1;
+    g.strokeRect(m + 0.5, m + 0.5, W - 2 * m - 1, H - 2 * m - 1);
+    if (centred) { g.beginPath(); g.moveTo(X(0), m); g.lineTo(X(0), H - m); g.moveTo(m, Y(0)); g.lineTo(W - m, Y(0)); g.stroke(); }
+    g.setLineDash([3, 3]); g.beginPath(); g.moveTo(X(centred ? -1 : 0), Y(centred ? -1 : 0)); g.lineTo(X(1), Y(1)); g.stroke(); g.setLineDash([]);
+    const lo = centred ? -1 : 0, span = (a.hi - a.lo) || 1, toU = v => (centred ? v / (a.hi || 1) : (v - a.lo) / span);
+    g.strokeStyle = '#e8a25a'; g.lineWidth = 2; g.beginPath();
+    for (let k = 0; k <= 64; k++) {
+      const x = lo + (1 - lo) * k / 64, v = centred ? x * (a.hi || 1) : a.lo + x * span;
+      const y = toU(inp.curveRun(a.id, a.kind === 'axis' ? v : x));
+      if (k) g.lineTo(X(x), Y(y)); else g.moveTo(X(x), Y(y));
+    }
+    g.stroke();
+    // the hand's live input: a dot on the curve
+    const rv = inp.rawVal(a.id), x = toU(a.kind === 'axis' ? rv : rv), y = toU(inp.val(a.id));
+    g.fillStyle = '#fff'; g.beginPath(); g.arc(X(Math.max(lo, Math.min(1, x))), Y(Math.max(lo, Math.min(1, y))), 3.5, 0, 2 * Math.PI); g.fill();
   }
   function tuneRow(a, b) {
     const t = el('div', 'tune');
@@ -281,7 +391,7 @@
     };
     t.appendChild(sw('invert', () => b.invert, v => set({ invert: v })));
     t.appendChild(rng('deadzone', 0, 0.3, 0.01, () => b.dead, v => set({ dead: v }), v => (v * 100).toFixed(0) + ' %'));
-    t.appendChild(rng('expo', 0, 1, 0.05, () => b.expo, v => set({ expo: v }), v => v.toFixed(2)));
+    // (HOTAS-3: no expo here - the curve is the action's, one for every source: the 'curve' chip)
     // G209: SENSITIVITY — full stick = this much of the control's travel. A
     // lever has no use for it (its travel IS the reading), so a latch skips it.
     if (!lever)
@@ -317,6 +427,7 @@
       }
     }
     for (const g in LIVE) { const lv = host.querySelector('.live[data-g="' + g + '"]'); if (lv) lv.textContent = LIVE[g](st); }
+    if (curveFor) { const cv = host.querySelector('canvas.curveG'), a = inp.ACTIONS.find(x => x.id === curveFor); if (cv && a) drawCurve(cv, a); }   // HOTAS-3
     for (const dev in st.raw) {
       const m = host.querySelector('.dev[data-dev="' + dev.replace(/"/g, '\\"') + '"] .meter');
       if (!m) continue;
