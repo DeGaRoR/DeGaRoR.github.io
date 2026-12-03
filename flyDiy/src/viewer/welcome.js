@@ -540,7 +540,12 @@
     const { o, card } = open();
     card.classList.add('wmenu');
     const list = el('div', 'wmodes'); list.setAttribute('role', 'menu');
+    // BETA (the user 3 Dec: 'a test version with only sandbox accessible from the menu ... keep the graphic setting option'):
+    // beta.html (or ?beta=1, remembered) shows Sandbox and Settings only; the other rows are never added
+    let BETA = false;
+    try { BETA = /[?&]beta=1(&|$)/.test(location.search || '') || localStorage.getItem('flydiy.beta') === '1'; if (BETA) localStorage.setItem('flydiy.beta', '1'); } catch (e) {}
     const row = (k, ico, label, sub, tag, on) => {
+      if (BETA && k !== 'sandbox' && k !== 'settings') return el('button', 'wmode');
       const b = el('button', 'wmode'); b.type = 'button'; b.dataset.mode = k; b.setAttribute('role', 'menuitem');
       b.appendChild(el('span', 'wico', ico));
       const t = el('span', null, label); if (sub) t.appendChild(el('small', null, sub)); b.appendChild(t);
