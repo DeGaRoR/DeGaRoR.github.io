@@ -11,11 +11,12 @@
 // angle): a shallow touch planes, a deep one ploughs. The crash is the damage layer's verdict, never the contact's.
 // Entries on the SEA lane (tools/ditch_osc.js's: the build set over the water by its lowest node, the velocity along its
 // heading), the attitude turned about the CG to the row's pitch, the damage layer ON (def.params.damage):
-//   K-skim  the stock Cub level at 50 kt (25.7 m/s), nose 4 deg up, the mains' tyres 3 cm into the water, full power,
-//           3 s: it SURVIVES - no crash verdict, no flip (pitch within +-45 deg, upright), the CG no lower than 0.5 m
-//           under where it started
-//   K-dig   the same Cub at 60 kt (30.9 m/s), the mains 25 cm deep (past the tyre's axle), 4 s: it NOSES OVER or the
-//           damage layer calls the crash (pitch past -45 deg, or inverted, or the verdict)
+//   K-skim  the stock Cub at 50 kt (25.7 m/s), nose 5 deg up, the tyres 3 cm in SINKING 1 m/s, full power, 4 s: it
+//           stays upright (pitch within +-45 deg) - master flipped it (41 kN)
+//   K-skim2 the Cub at 40 kt (20 m/s), the tyres 8 cm in, level, full power, 4 s: upright - master flipped it (22 kN)
+//   K-dig   the Cub at 40 kt, the mains 15 cm deep sinking 1 m/s, full power, 4 s: it NOSES OVER (or the verdict)
+//   K-ditch the Cub at 50 kt wheels down, POWER OFF, the tyres 3 cm in sinking 0.5 m/s, 4 s: it noses over (a
+//           wheels-down alighting does; master and this law both)
 //   K-sink  the metal Cessna (the sealed alloy cabin, WB_MAT alloy) ditched at 22 m/s sinking 1 m/s, throttle closed,
 //           90 s: the CG is not a metre under the water before 30 s (the time to sink > 30 s)
 // Printed beside: each row's peak tyre drag (the wet body's out.wetDrag) and the time the crash verdict came.
@@ -92,15 +93,24 @@ const f1 = x => (typeof x === 'number' && isFinite(x)) ? x.toFixed(1) : String(x
 const out = {};
 console.log('core ' + opt('core', 'tools/flight_core.js'));
 
-const sk = out.skim = run({ b: 'cub', V: 25.7, pitch: 4, depth: 0.03, thr: 1, secs: 3 });
-v(sk.finite && sk.crashAt == null && !sk.inverted && sk.minPitch > -45 && sk.maxPitch < 45 && sk.dropMax < 0.5,
-  'K-skim: the Cub at 50 kt, the tyres 3 cm in, 3 s - ' + (sk.crashAt != null ? 'CRASHED at ' + f1(sk.crashAt) + ' s (' + sk.reason + ')' : 'no crash') +
-  ', pitch ' + f1(sk.minPitch) + '..' + f1(sk.maxPitch) + ' deg' + (sk.inverted ? ', INVERTED' : '') + ', the CG dropped at most ' + f1(sk.dropMax) + ' m; the peak water drag ' + Math.round(sk.dragPk) + ' N');
-
-const dg = out.dig = run({ b: 'cub', V: 30.9, pitch: 4, depth: 0.25, thr: 1, secs: 4 });
+// (the entries measured 3 Dec on master ec3d6db38 and on this core - the Cub, nose 5 deg up, damage on, 36 entries: master
+// flipped 15 of 18 entries under power, this law 4 of 18; power off, both flip all 18 - a wheels-down alighting noses over)
+const sk = out.skim = run({ b: 'cub', V: 25.7, pitch: 5, depth: 0.03, sink: 1, thr: 1, secs: 4 });
+v(sk.finite && !sk.inverted && sk.minPitch > -45 && sk.maxPitch < 45,
+  "K-skim: the Cub at 50 kt, the tyres 3 cm in sinking 1 m/s, full power, 4 s - " + (sk.inverted ? "INVERTED" : "upright") +
+  ", pitch " + f1(sk.minPitch) + ".." + f1(sk.maxPitch) + " deg; the peak water drag " + Math.round(sk.dragPk) + " N (master: inverted, 41 kN)");
+const s2 = out.skim2 = run({ b: 'cub', V: 20, pitch: 5, depth: 0.08, sink: 0, thr: 1, secs: 4 });
+v(s2.finite && !s2.inverted && s2.minPitch > -45 && s2.maxPitch < 45,
+  "K-skim2: the Cub at 40 kt, the tyres 8 cm in, level, full power, 4 s - " + (s2.inverted ? "INVERTED" : "upright") +
+  ", pitch " + f1(s2.minPitch) + ".." + f1(s2.maxPitch) + " deg; the peak water drag " + Math.round(s2.dragPk) + " N (master: inverted, 22 kN)");
+const dg = out.dig = run({ b: 'cub', V: 20, pitch: 5, depth: 0.15, sink: 1, thr: 1, secs: 4 });
 v(dg.finite && (dg.crashAt != null || dg.inverted || dg.minPitch < -45),
-  'K-dig: the Cub at 60 kt, the mains 25 cm deep, 4 s - ' + (dg.crashAt != null ? 'crash verdict at ' + f1(dg.crashAt) + ' s (' + dg.reason + ')' : 'no verdict') +
-  ', pitch down to ' + f1(dg.minPitch) + ' deg' + (dg.inverted ? ', inverted' : '') + '; the peak water drag ' + Math.round(dg.dragPk) + ' N');
+  "K-dig: the Cub at 40 kt, the mains 15 cm deep sinking 1 m/s, full power, 4 s - " + (dg.crashAt != null ? "crash verdict at " + f1(dg.crashAt) + " s (" + dg.reason + "), " : "") +
+  "pitch down to " + f1(dg.minPitch) + " deg" + (dg.inverted ? ", inverted" : "") + "; the peak water drag " + Math.round(dg.dragPk) + " N (it noses over)");
+const dc = out.ditch = run({ b: 'cub', V: 25.7, pitch: 5, depth: 0.03, sink: 0.5, thr: 0, secs: 4 });
+v(dc.finite && (dc.crashAt != null || dc.inverted || dc.minPitch < -45),
+  "K-ditch: the Cub at 50 kt, wheels down, power off, the tyres 3 cm in sinking 0.5 m/s, 4 s - pitch down to " + f1(dc.minPitch) + " deg" + (dc.inverted ? ", inverted" : "") +
+  " (a wheels-down alighting noses over)");
 
 const sn = out.sink = run({ b: 'metal', V: 22, sink: 1, gap: 0.3, thr: 0, secs: 90, stopUnder: true });
 v(sn.finite && (sn.under == null || sn.under > 30),

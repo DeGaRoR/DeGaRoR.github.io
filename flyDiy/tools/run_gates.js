@@ -1242,6 +1242,11 @@ const GATES = [
   // limit cycle as the control); the held 360 Hz force is the force; a prop that meets the water stops; the crash ending
   // closes the throttle (~60 s on 2 threads)
   { id: 'WATERDAMP', file: '_waterdamp_check.js', tier: 'core', wall: 70, weight: 3 },
+  // WATER-SKIM (SEAPLANES 3 Dec, the user: "wheel contact with the water instantly crashes the plane ... not enabling skimming
+  // the water with the tyres"): the tyre planes on its immersed arc (32_hydro hydroTyreForce). K-skim (50 kt, 3 cm in, sinking
+  // 1 m/s, power) and K-skim2 (40 kt, 8 cm, level, power) stay upright - master flipped both; K-dig (40 kt, 15 cm deep,
+  // sinking 1 m/s) and K-ditch (50 kt wheels down, power off) nose over; K-sink: the sealed alloy Cessna afloat past 30 s
+  { id: 'WATERSKIM', file: '_waterskim_check.js', tier: 'core', wall: 120 },
   { id: 'WETFX', file: '_wetfx_check.js', tier: 'core' },   // G2090 WATER-LOOK: the wet body's contacts for the spray / wake / bubbles - write-only (the base's bits), the records, the worker's path
   { id: 'WETFX-PAGE', file: '_wetfx_page_check.js', tier: 'full', weight: 2, wall: 300 },   // G2090: the page in node over a wheeled ditch - the pool hidden when dry, the splash / plough / field, warmed programs, no error
   // THE PAVEMENT (roads & runways, 2026-09-21): the one material every strip and road wears - the
