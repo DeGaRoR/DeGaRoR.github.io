@@ -521,6 +521,7 @@
     let nEng = 1;
     let wr = null;                          // G2480: the water rudders - null THE RULE (32_hydro), 0 up, 1 down
     let twLock = 1;                         // G3800: the tailwheel lock - 1 in (straight), 0 out (castoring)
+    let twLockable = false;                 // DC3-HAND (3 Dec): the aeroplane has a lockable tail wheel (aircraft({ twLockable }))
     let gearH = 1;                          // RETRACT-1: the gear handle - 1 down, 0 up (written only on a retract build)
     let skiH = null, skiPosFn = null;       // SKIS: the wheel-skis' selector (null: the surface's), the skis' place
     let dumpH = 0;                          // WATER TANKS: the dump valve - 1 open (written only on a build with water)
@@ -773,6 +774,7 @@
       } else { notches = [0]; flapMidI = 0; }
       flapI = 0; flapOut = 0;
       nEng = Math.max(1, fin(a && a.nEngines, 1) | 0);
+      twLockable = !!(a && a.twLockable);
     }
 
     // ---- seed: take the aeroplane as it is (the AP→manual handoff) --------
@@ -1028,7 +1030,7 @@
     const state = () => {
       const act = {};
       for (const a of ACTIONS) act[a.id] = { value: S[a.id].out, owner: S[a.id].owner, fired: S[a.id].fired };
-      return { actions: act, raw: rawNow, trim, trimR, trimA, wr, opts: Object.assign({}, profile.opts), flapI, flapOut, notches, held: Object.keys(held),
+      return { actions: act, raw: rawNow, trim, trimR, trimA, wr, twLock, twLockable, opts: Object.assign({}, profile.opts), flapI, flapOut, notches, held: Object.keys(held),
                listening: listening ? { id: listening.id, want: listening.want, slot: listening.slot } : null,
                t };
     };

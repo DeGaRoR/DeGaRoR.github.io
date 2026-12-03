@@ -9571,7 +9571,7 @@
     if (typeof window !== 'undefined') window.FLYDIY_SIM = sim;   // H1: the headless rig reads it
     ap = mkPilot(key);
     // G200: the flap notches and the engine count are the aeroplane's
-    if (INP) INP.aircraft({ flaps: def.params.flaps, nEngines: def.params.nEngines || 1 });
+    if (INP) INP.aircraft({ flaps: def.params.flaps, nEngines: def.params.nEngines || 1, twLockable: def.params.twMode === 2 });   // DC3-HAND: the lock's hint
     applyRoute();
     nb = sim.beams.length;
     if (lines) { craft.remove(lines); lines.geometry.dispose(); }
@@ -19078,6 +19078,7 @@
   function hud() {
     { const DM = driveOn(); if (DM) { DM.hud(); return; } }   // TOW-LAUNCH: the card says the car's numbers
     towHud();                                                  // (and the glider's tow, its words on the notice plate)
+    twHud();                                                   // DC3-HAND: the lockable tail wheel's words, by hand on the ground
     const o = sim.out, cg = sim.cgPos(), c = sim.ctl, d = flDbg();
     syncSkip();                 // G771: disabled at the hold, rolling, and for good once airborne
     // THE LABEL SAYS IAS, so the number is now an indicated one (G72). It read
@@ -21846,8 +21847,8 @@
     // colour of a button you were about to press anyway.
     const st = (typeof window.BENCH_STATE === 'function') ? window.BENCH_STATE() : null;
     const bad = !!(st && !st.passed) && curKey === 'gen';
-    $('flNotice').hidden = (!bad || flFolded) && !$('flNotice').dataset.tow;   // (TOW-LAUNCH: the tow's words keep the plate)
-    if (bad && !$('flNotice').dataset.tow) $('flNoticeV').textContent = st.any
+    $('flNotice').hidden = (!bad || flFolded) && !$('flNotice').dataset.tow && !$('flNotice').dataset.tw;   // (TOW-LAUNCH: the tow's words keep the plate; DC3-HAND: the tail wheel's too)
+    if (bad && !$('flNotice').dataset.tow && !$('flNotice').dataset.tw) $('flNoticeV').textContent = st.any
       ? 'the bench has not passed for this build'
       : 'nothing on the bench has been run for this build';
     if (shakeDeferred()) flVs = 0;                                // G1302: re-read post-idle
@@ -24601,6 +24602,22 @@
       .then(() => window.DRIVE_MODE.towStart({ THREE, scene, world, sim, hands: byAp }))
       .then(to => { TOWS.busy = false; console.info('flyDiy tow: on the line, the car to ' + to); })
       .catch(e => { TOWS.busy = false; TOWS.failed = (e && e.message) || 'failed'; console.warn('flyDiy: the tow could not start -', TOWS.failed); });
+  }
+  // DC3-HAND (the user 1-2 Dec on the DC-3: "When moving the rudder manually ... the tail wheel doesn't move ... I can't taxi
+  // properly"): A LOCKABLE TAIL WHEEL SAYS HOW IT STEERS. Locked (the start's, 30_solver twLine law 2) it is pinned straight and
+  // the pedals do not turn it; unlocked it castors and steers nothing - the crews turn on the toe brakes and the engines. By
+  // hand, on the wheels, the notice plate says which and names the player's own keys; the tow's words keep the plate first
+  function twHud() {
+    const n = $('flNotice'); if (!n || n.dataset.tow) return;
+    const st = INP && manual && started && !inGarage && def && def.params.twMode === 2 && sim.wheelsOnGround && sim.wheelsOnGround() > 0 ? INP.state() : null;
+    if (st) {
+      const key = id => { const b = (INP.bound(id) || []).find(x => x && x.type === 'keys' && x.key); return b ? INP.keyLabel(b.key) : 'unbound'; };
+      n.hidden = false; n.dataset.tw = '1';
+      $('flNoticeK').textContent = st.twLock ? 'tail wheel locked' : 'tail wheel unlocked';
+      $('flNoticeV').textContent = st.twLock
+        ? 'pinned straight: the pedals do not turn it - unlock (' + key('twLock') + ') to turn, lock it again for the take-off'
+        : 'it castors: steer with the toe brakes (' + key('brakeL') + ' / ' + key('brakeR') + ') and the engines; lock it (' + key('twLock') + ') to roll straight';
+    } else if (n.dataset.tw) { delete n.dataset.tw; $('flNoticeK').textContent = 'not certified'; n.hidden = true; flRender(); }
   }
   function towHud() {
     const T = towOn(), tr = T ? T.tow.kind === 'trailer' : trailerWanted(), wi = T ? T.tow.kind === 'winch' : START.mode === 'winch';

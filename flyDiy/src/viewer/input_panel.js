@@ -162,7 +162,8 @@
     flapsTrim: st => 'elevator ' + fmt(st.trim || 0) + ' · rudder ' + fmt(st.trimR || 0) + ' · aileron ' + fmt(st.trimA || 0) + '  (+ nose up / right)',
     gearBrakes: st => { const A = st.actions, sym = A.brake ? A.brake.value : 0, L = A.brakeL ? A.brakeL.value : 0, R = A.brakeR ? A.brakeR.value : 0;
                     return 'pair ' + sym.toFixed(2) + ' · left toe ' + L.toFixed(2) + ' · right toe ' + R.toFixed(2) +
-                           ' · water rudders ' + (st.wr === 0 ? 'UP' : st.wr === 1 ? 'DOWN' : 'AUTO'); },
+                           ' · water rudders ' + (st.wr === 0 ? 'UP' : st.wr === 1 ? 'DOWN' : 'AUTO') +
+                           (st.twLockable ? ' · tail wheel ' + (st.twLock ? 'LOCKED' : 'UNLOCKED (castors)') : ''); },   // DC3-HAND
   };
   function optRow(g) {
     if (typeof inp.opt !== 'function') return null;
