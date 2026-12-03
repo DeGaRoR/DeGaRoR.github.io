@@ -13645,10 +13645,14 @@
   function frStand(design) {
     const D = CONTRACT_DESIGNS[design];
     if (!D || !window.GARAGE_SPEC) return Promise.resolve(false);
+    // LOAD-WAIT 2 (2 Dec, the user: "we need a wait feedback when loading a plane"): the garage's card from the pick,
+    // the stand's build after it has painted (garage.js waitOn); GARAGE_SPEC.set stays synchronous
+    const LW = window.GARAGE_LOAD_WAIT ? window.GARAGE_LOAD_WAIT((D && (D.name || D.label)) || design) : null;
     const get = PROCURE_PAGE ? procureFile(design) : fetch(encodeURI(D.build)).then(r => r.json());
-    return get.then(file => {
-      window.GARAGE_SPEC.set(procureBaseSpec(design, file));
-      frStandDesign = design;
+    return get.then(file => new Promise(set => {
+      const put = () => { window.GARAGE_SPEC.set(procureBaseSpec(design, file)); frStandDesign = design; };
+      if (LW) LW.go(() => { try { put(); } finally { set(); } }); else { put(); set(); }
+    })).catch(e => { if (LW) LW.done(); throw e; }).then(() => {
       return new Promise(res => { const t0 = Date.now(); const tick = () => { const c = FREIGHT_CARDS[design]; if ((frFrame() && frSeatsMatch(c)) || Date.now() - t0 > 60000) res(true); else setTimeout(tick, 300); }; tick(); });
     });
   }
