@@ -4703,7 +4703,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         if (d[o3] !== lb || d[o3 + 1] !== lk) { d[o3] = lb; d[o3 + 1] = lk; ch = true; } }
       if (ch) IMPA.tbl.needsUpdate = true;
     };
-    function bakeImpostorAtlasNow(src, tag) {
+    function bakeImpostorAtlasNow(src, tag, intoLayer, tries) {
       const parts = Array.isArray(src) ? src : null;
       const srcGeo = parts ? parts[0].geo : src;
       const bs = srcGeo.userData.shape;     // stashed by chunkBounds, see above
@@ -4832,7 +4832,15 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // reads this sheet whatever is drawn into the shared target after it; the verdict lands a few frames later
       const shout = c => { atlas.check = c; if (c && (c.cover < 0.005 || c.mean < 8))
         console.error('impostor bake: ' + (tag ? tag.key + ' ' + tag.series : 'cone') + ' sheet ' +
-          (c.cover < 0.005 ? 'EMPTY' : 'BLACK') + ' (drawn ' + (c.cover * 100).toFixed(2) + ' %, mean byte ' + c.mean.toFixed(1) + ')'); };
+          (c.cover < 0.005 ? 'EMPTY' : 'BLACK') + ' (drawn ' + (c.cover * 100).toFixed(2) + ' %, mean byte ' + c.mean.toFixed(1) + ')' + (tries ? ' - retry ' + tries : ''));
+        // BAKE-RETRY (the user 3 Dec: 'never those polygonal trees, ever'): a first visit under load reads back an EMPTY or
+        // BLACK sheet (the GPU busy with the world's compiles and uploads) and the far trees drew as black cards for good. A bad
+        // sheet is baked AGAIN into the same layer on a later quiet moment - up to 4 tries, 2 / 4 / 8 / 16 s apart - so the
+        // cards come right as soon as the GPU has room (window.FLYDIY_BAKE_RETRY = false: the old one-shot bake)
+        if (c && (c.cover < 0.005 || c.mean < 8) && atlas.layer >= 0 && (tries || 0) < 4 && !(typeof window !== 'undefined' && window.FLYDIY_BAKE_RETRY === false)) {
+          const n = (tries || 0) + 1;
+          setTimeout(() => { try { bakeImpostorAtlasNow(src, tag, atlas.layer, n); } catch (e) { console.warn('impostor bake retry:', e && e.message); } }, 1000 * Math.pow(2, n));
+        } };
       atlas.check = null;
       if (typeof renderer.readRenderTargetPixelsAsync === 'function' && renderer.capabilities && renderer.capabilities.isWebGL2 !== false) sheetCheckAsync(rt, N).then(shout, () => {});
       else if (typeof renderer.readRenderTargetPixels === 'function') shout(sheetCheck(rt, N));   // the headless stub (GATE WORLDRENDER) has no readback
@@ -4852,7 +4860,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // THE SHEET'S LAYER (PERF 2026-09-23 - see IMPA): the two targets copied into the arrays at
       // `layer`; atlas.tex / atlas.nrm name the arrays (a truthy "this atlas is drawable" for the
       // callers that asked it of the sheet), the materials read them through IMPA.U
-      const layer = IMPA.take();
+      const layer = intoLayer >= 0 ? intoLayer : IMPA.take();
       if (layer < 0) { atlas.refused = true; return atlas; }
       if (IMPA.stub) { atlas.layer = layer; atlas.tex = atlas.nrm = new THREE.DataTexture(null, 1, 1); return atlas; }   // headless: the loop ran, there is nothing to copy
       const at0 = new THREE.Vector3(0, 0, layer);
