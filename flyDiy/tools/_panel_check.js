@@ -835,6 +835,18 @@ function run() {
         check(near(I.trim(), 0.12), 'input.js: ...in the air the stick carries over as the trim (bumpless)', I.trim());
         I.seed({ de: 0.2 });
         check(near(I.trim(), 0.2), 'input.js: ...and the seed of a reset is unchanged', I.trim());
+        // DC3-HAND (the user's DC-3, 1-2 Dec: "the tail wheel doesn't move ... I can't taxi properly"): the hand knows a lockable
+        // tail wheel and its lock, and the page says it on the notice plate (twHud, by hand on the wheels)
+        I.aircraft({ nEngines: 2, twLockable: true });
+        const s0 = I.state();
+        check(s0.twLockable === true && s0.twLock === 1, 'input.js: a lockable tail wheel is known to the hand, the lock IN at the start', JSON.stringify({ l: s0.twLockable, k: s0.twLock }));
+        I.setTwLock(0);
+        check(I.state().twLock === 0, 'input.js: ...and its lock OUT reads OUT (the plate and the controls panel say UNLOCKED)', I.state().twLock);
+        I.aircraft({ nEngines: 1 });
+        check(I.state().twLockable === false, 'input.js: ...and an aeroplane without one has none');
+        const APPJS = require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'app.js'), 'utf8');
+        check(/INP\.aircraft\(\{[^}]*twLockable: def\.params\.twMode === 2/.test(APPJS) && APPJS.includes('    twHud();'),
+              'app.js: the aeroplane tells the hand its tail wheel is lockable, and the notice plate says the lock by hand (twHud)');
       }
     }
     // the cockpit view hides the pilot and gives it back
