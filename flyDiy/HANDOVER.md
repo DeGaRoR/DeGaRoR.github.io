@@ -321253,9 +321253,6 @@ grey, including their impact on the ground texture ... more aligned with the cli
   UISMOKE, GARAGEBUGS, BUILT PASS. Not looked at in a headed page yet (the plate is text on the existing #flNotice).
 - NOT here (FLAGSHIP's input groups): the twin's per-engine levers (eng1..eng4) have NO default keys ("inert unless bound"), so
   differential power is not reachable from a keyboard out of the box; a binding pair per engine is the hand's half of plan 3.
-## LOAD-WAIT (2 Dec 2026 eve; EDITOR-WINS; branch claude/load-wait off ec3d6db38)
-- The user: "we need a wait feedback when loading a plane". garage.js waitOn(name).go(fn): the card ('<plane> · loading…') up at the pick, the load after two frames + a task (painted first), gone in a finally / on a fetch or read error / a 60 s fail-safe; static, no idle loop. User paths: list rows, slots (fleet, hangars: api.open), stock designs, candidates (New Plane's cards), Import. GARAGE_SPEC.set and api.load stay synchronous (the tools' doors). GATE GARAGEBUGS-PAGE + 3 LOAD-WAIT rows (master red on the two 'up' rows).
-
 ## READY hotas-fix-1 (FLAGSHIP, Thu 3 Dec 2026; on master 31527c644) - claude/ready/hotas-fix-1
 A0 3 Dec (the Pilot found it): GATE PANEL threw on master since HOTAS-2, and the engines' own levers had no keys.
 - GATE PANEL (tools/_panel_check.js): its dash row read every 'dash' action's a.keys.key - HOTAS-2's set steps (a toggle's ON / OFF ends) and dimmer axes have no default key by design (a HOTAS's). Re-pinned: the dash's KEYED steps are still exactly the fourteen, each keyed, none colliding with the head or the flying set; NEW: the dash entries without a key are exactly the HOTAS set steps and the dimmer axes (nothing else may slip in unkeyed). The viewer already guarded a.keys everywhere (input.js defaults / normalise: `if (!a.keys) continue`; the panel reads bindings, never a.keys; no key legend or help sheet reads the action table) - PANEL PASS.
