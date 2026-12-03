@@ -88,6 +88,10 @@ const GATES = [
   // a freeze is kept, the GPU query yields to another's, the ring and the chunks, analyze_log.js scoring two
   // scripted sessions, the recorder's own cost (time and allocation a frame) and its wiring; ~10 s
   { id: 'FLIGHTREC', file: '_flightrec_check.js', tier: 'core' },
+  // WS-160b (SEAPLANES 2 Dec): a flight that diverges in its first frame is in the log - 'flight' then 'diverged' (the build,
+  // the solver's fault and its node). The page in node, simw=0, the stock Cub kicked past the velocity guard on its first
+  // flying frame. RED on master ec3d6db38's app.js by construction (the frame hook never saw it running)
+  { id: 'RECDIVERGE', file: '_recdiverge_check.js', tier: 'full', weight: 2, wall: 400 },
   // THE SOUND (G1604, SOUND-2026-10-04 §8): audio_params.js on six validated builds (firing, BPF, tip Mach off the
   // solver's rpm), AUDIO.update's budget (no heap, < 0.3 ms), nothing before a gesture, ?audio=0 builds nothing, the
   // silence, the settings, the sources, the wiring - and every check mutated red (--selftest alone); ~3 s
