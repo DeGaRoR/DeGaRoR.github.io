@@ -173,8 +173,35 @@
       if (a && a === b) fn(); else if ((tries || 0) < 8) whenStill(fn, (tries || 0) + 1);
     }), 600); });
   }
+  // RETAKE-PICTURE (the user 3 Dec: "Petrel, Cessna, the Archaeopteryx, the Electric trainer and 2-3 others have no pictures"):
+  // the player's own shot of a baked key ('list:<n>', 'cand:', 'stock:' ...), kept in prefs as flydiy.thumb.own:<key> and read
+  // BEFORE the bake by get() and hero() - the lists show it at once ('plane-thumb' told with the key, '*' and 'hero:*')
+  const OWN = PREF + 'own:', ownCache = new Map();
+  function own(key) {
+    if (ownCache.has(key)) return ownCache.get(key);
+    const L = prefs(); let v = null;
+    try { v = L && L.getItem(OWN + key); } catch (e) {}
+    ownCache.set(key, v || null); return v || null;
+  }
   const api = {
     lastMs: null,
+    own,
+    // retake(key): the stand's plane drawn now as key's picture (a 'mine:<name>' key is the save's own drawn picture).
+    // Resolves true when it is stored, false when there is nothing to draw (the stand not showing an aeroplane)
+    retake(key) {
+      if (!key) return Promise.resolve(false);
+      return warm().then(() => new Promise(res => {
+        let c = null; try { c = draw(true); } catch (e) { c = null; }
+        if (!c) { res(false); return; }
+        setTimeout(() => {
+          let url = null; try { url = encode(c); } catch (e) { url = null; }
+          if (!url) { res(false); return; }
+          if (key.startsWith('mine:')) store(key.slice(5), standHash(), url);
+          else { ownCache.set(key, url); const L = prefs(); try { L && L.setItem(OWN + key, url); } catch (e) {} }   // quota: the session's only
+          tell(key); tell('*'); tell('hero:*'); res(true);
+        }, 0);
+      }));
+    },
     // the garage saved (or loaded) <name>, now on the stand: one draw once the page is still (a save never waits on it);
     // nothing when the stored picture's hash is this build's
     saved(name, spec) {
@@ -205,7 +232,8 @@
         const url = v && v.url || null; cache.set(key, url); return url;
       }
       // the bake's pictures ('stock:<name>', 'cand:<file stem>', 'design:<id>', 'arch:<key>'): its index fetched once, on the first ask;
-      // the cards hear 'plane-thumb' (key '*') when it lands and draw again
+      // the cards hear 'plane-thumb' (key '*') when it lands and draw again. The player's own retaken shot first
+      { const o = own(key); if (o) return o; }
       if (api.baked == null) { loadBaked(); return null; }
       const f = api.baked[key];
       return f ? BAKED + f : null;
@@ -214,6 +242,7 @@
     // the hero of a baked key ('stock:', 'cand:', 'design:', 'arch:'): a URL, or null (none, or its index not landed yet)
     hero(key) {
       if (!key || key.startsWith('mine:')) return null;
+      { const o = own(key); if (o) return o; }   // RETAKE-PICTURE: the player's shot over the baked hero (it is the newer)
       if (api.heroes == null) { loadHeroes(); return null; }
       const f = api.heroes[key];
       return f ? HEROES + f : null;

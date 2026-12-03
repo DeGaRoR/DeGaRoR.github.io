@@ -1174,6 +1174,14 @@ html.phone #scSheet.scTab-from .scTo, html.phone #scSheet.scTab-to .scFrom { dis
    not another run of list rows. */
 #edInfo #plaque { display:none; }
 
+/* RETAKE-PICTURE (3 Dec): the lists' picture of the stand's plane, shot now (body.html #pqShotRow, garage.js) */
+#edInfo #pqShotRow { display:flex; gap:10px; align-items:center; margin:14px 0 4px; }
+#edInfo #pqShot { min-height:40px; padding:0 14px; border-radius:8px; border:1px solid var(--ed-border);
+  background:rgba(0,0,0,.16); color:var(--ed-ink); font:500 12px/1 'IBM Plex Sans', sans-serif; cursor:pointer; flex:none; }
+#edInfo #pqShot:active { filter:brightness(.82); transform:scale(.98); }
+#edInfo #pqShot:disabled { opacity:.5; cursor:default; }
+#edInfo #pqShotNote { font:400 11px/1.35 'IBM Plex Sans', sans-serif; color:var(--ed-faint); }
+
 #edInfo #plaque.on { display:block; margin-top:20px;
   background:rgba(0,0,0,.16); border:1px solid var(--ed-hair);
   border-radius:9px; padding:12px 14px 13px; }

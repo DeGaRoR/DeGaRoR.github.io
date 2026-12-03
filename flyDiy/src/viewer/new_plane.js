@@ -44,7 +44,7 @@ function realTile(b, a, real, shapeDoor) {
     if (!p || !isOpen()) return;
     b.dataset.real = String(p.n); b.title = '';
     b.innerHTML = '<b>' + esc(p.name) + '</b><small>the real plane</small>';
-    if (p.thumb) { b.dataset.thumb = p.thumb; npThumb(b); }
+    { const tk = p.thumb || (p.n != null ? 'list:' + p.n : null); if (tk) { b.dataset.thumb = tk; npThumb(b); } }   // (THUMBS-KEY: the row's own baked key)
   });
 }
 
@@ -284,13 +284,16 @@ function renderStart(body) {
       }, () => {});
     } catch (e) {}
   };
-  if (g0 && g0.openCandidate) {
+  // (BETA, the user 3 Dec: "The beta version should not show the planes in progress": no pools in the beta - its planes are
+  // the Fleet's list, builds/lists/beta_planes.json; the generator stays)
+  const BETA_NP = !!(g0 && g0.isBeta && g0.isBeta());
+  if (g0 && g0.openCandidate && !BETA_NP) {
     if (g0.officialPool) poolCards(g0.officialPool, 'official', 'official');   // (the user 4 Nov: "yes, both on the chooser")
     if (g0.candidates) poolCards(g0.candidates, 'candidate official — built, not validated', 'candidate official');
   }
   // THE AUTHORED RECREATIONS: hand-made to a reference, baked as they are (one build, the same hand-over)
   const auth = d.ARCHETYPES.filter(a => g.authored(a));
-  if (auth.length) {
+  if (auth.length && !BETA_NP) {   // (BETA: no authored recreations either)
     body.insertAdjacentHTML('beforeend', '<div class="npSecH">or take an authored recreation as it was drawn</div>');
     const ga = document.createElement('div');
     ga.className = 'npGrid npSmall';
