@@ -181,14 +181,19 @@
     { id: 'alt', kind: 'step', ctl: null, label: 'alternator', group: 'dash', hint: 'toggle (the bus charges with it)', keys: { key: 'KeyE' }, sw: { on: 'altOn', off: 'altOff' } },
     { id: 'avionics', kind: 'step', ctl: null, label: 'avionics master', group: 'dash', hint: 'toggle (the radios\u2019 loads)', keys: { key: 'KeyX' }, sw: { on: 'avionicsOn', off: 'avionicsOff' } },
     { id: 'dimPedal', kind: 'step', ctl: null, label: 'pedal light', group: 'dash', hint: 'a quarter up, round to off', keys: { key: 'KeyY' } },
+    // HOTAS-FIX-1 (A0 3 Dec: "differential power on a twin (the DC-3's hand-taxi) can't be reached from a keyboard"):
+    // THE ENGINES' OWN LEVERS ON KEYS - engine 1 (left) 1 less / 2 more, engine 2 (right) 3 / 4, engines 3 and 4 on the
+    // numpad 2 / 3 and 8 / 9 (free in every layer: the head's keys, the radio's brackets, the dash's letters untouched).
+    // A lever writes its engine only once a hand has touched it - the main throttle has every engine until then - and its
+    // first key starts from where the main throttle is; a reset or a takeover gives the engines back (seed)
     { id: 'eng1', kind: 'axis', ctl: 'eng', idx: 0, lo: 0, hi: 1, scale: 1, shape: 'latch',
-      label: 'lever · engine 1', hint: 'inert unless bound', group: 'engines', keys: null },
+      label: 'lever · engine 1', hint: 'its own once touched (the main throttle until then)', group: 'engines', keys: { pos: 'Digit2', neg: 'Digit1' } },
     { id: 'eng2', kind: 'axis', ctl: 'eng', idx: 1, lo: 0, hi: 1, scale: 1, shape: 'latch',
-      label: 'lever · engine 2', hint: 'inert unless bound', group: 'engines', keys: null },
+      label: 'lever · engine 2', hint: 'its own once touched (the main throttle until then)', group: 'engines', keys: { pos: 'Digit4', neg: 'Digit3' } },
     { id: 'eng3', kind: 'axis', ctl: 'eng', idx: 2, lo: 0, hi: 1, scale: 1, shape: 'latch',
-      label: 'lever · engine 3', hint: 'inert unless bound', group: 'engines', keys: null },
+      label: 'lever · engine 3', hint: 'its own once touched (the main throttle until then)', group: 'engines', keys: { pos: 'Numpad3', neg: 'Numpad2' } },
     { id: 'eng4', kind: 'axis', ctl: 'eng', idx: 3, lo: 0, hi: 1, scale: 1, shape: 'latch',
-      label: 'lever · engine 4', hint: 'inert unless bound', group: 'engines', keys: null },
+      label: 'lever · engine 4', hint: 'its own once touched (the main throttle until then)', group: 'engines', keys: { pos: 'Numpad9', neg: 'Numpad8' } },
     // the head, for the tracker that is not wired yet (item 3): six absolute
     // axes app.js will read for the cockpit camera. Bind them and they show
     // on the live bars today; nothing consumes them until the camera does.
@@ -521,6 +526,7 @@
     let nEng = 1;
     let wr = null;                          // G2480: the water rudders - null THE RULE (32_hydro), 0 up, 1 down
     let twLock = 1;                         // G3800: the tailwheel lock - 1 in (straight), 0 out (castoring)
+    let twLockable = false;                 // DC3-HAND (3 Dec): the aeroplane has a lockable tail wheel (aircraft({ twLockable }))
     let gearH = 1;                          // RETRACT-1: the gear handle - 1 down, 0 up (written only on a retract build)
     let skiH = null, skiPosFn = null;       // SKIS: the wheel-skis' selector (null: the surface's), the skis' place
     let dumpH = 0;                          // WATER TANKS: the dump valve - 1 open (written only on a build with water)
@@ -773,6 +779,7 @@
       } else { notches = [0]; flapMidI = 0; }
       flapI = 0; flapOut = 0;
       nEng = Math.max(1, fin(a && a.nEngines, 1) | 0);
+      twLockable = !!(a && a.twLockable);
     }
 
     // ---- seed: take the aeroplane as it is (the AP→manual handoff) --------
@@ -794,6 +801,7 @@
       wr = null;
       twLock = c.twLock === 0 ? 0 : 1;        // G3800: the hand takes the lock as the aeroplane has it
       gearH = c.gear === 0 ? 0 : 1;          // RETRACT-1: the handle where the aeroplane has it (the AP's or the reset's)
+      for (const id of ['eng1', 'eng2', 'eng3', 'eng4']) if (S[id]) { S[id].owner = null; S[id].kb = 0; }   // HOTAS-FIX-1: the engines back to the main throttle
       skiH = c.ski === 0 || c.ski === 1 ? c.ski : null;   // SKIS: the selector as the aeroplane has it
       dumpH = c.dump ? 1 : 0;                // WATER TANKS: the valve as the aeroplane has it (a reset closes it)
       abH = clamp(fin(c.airbrake, 0), 0, 1); // AIRBRAKES: the handle where the aeroplane has it
@@ -865,7 +873,7 @@
               const rate = want === 0 ? R.release : R.centre;
               s.kb += clamp(want - s.kb, -rate * dt, rate * dt);
             } else if (a.shape === 'latch') {
-              if (kbTouch && s.owner !== 'keyboard') s.kb = fin(s.raw, s.out);   // step from where it is (HOTAS-3: the hand's, uncurved)
+              if (kbTouch && s.owner !== 'keyboard') s.kb = a.ctl === 'eng' && !s.owner ? fin(S.throttle.raw, fin(S.throttle.out, 0)) : fin(s.raw, s.out);   // step from where it is (HOTAS-3: the hand's, uncurved; HOTAS-FIX-1: an engine's untouched lever from the main throttle)
               if (mx) s.kb = a.hi; else if (mn) s.kb = a.lo;
               else if (pos !== neg) s.kb = clamp(s.kb + (pos ? 1 : -1) * R.latch * (a.hi - a.lo) * dt, a.lo, a.hi);
             }
@@ -1010,6 +1018,7 @@
           const id = 'eng' + (i + 1);
           const list = profile.bindings[id] || [];
           if (!list.length || !ctl.eng[i]) continue;      // inert unless bound
+          if (!S[id].owner) continue;                     // HOTAS-FIX-1: ...and until a hand touches it (the main throttle has it)
           ctl.eng[i].thr = clamp(fin(S[id].out, 1), 0, 1);
         }
     }
@@ -1028,7 +1037,7 @@
     const state = () => {
       const act = {};
       for (const a of ACTIONS) act[a.id] = { value: S[a.id].out, owner: S[a.id].owner, fired: S[a.id].fired };
-      return { actions: act, raw: rawNow, trim, trimR, trimA, wr, opts: Object.assign({}, profile.opts), flapI, flapOut, notches, held: Object.keys(held),
+      return { actions: act, raw: rawNow, trim, trimR, trimA, wr, twLock, twLockable, opts: Object.assign({}, profile.opts), flapI, flapOut, notches, held: Object.keys(held),
                listening: listening ? { id: listening.id, want: listening.want, slot: listening.slot } : null,
                t };
     };

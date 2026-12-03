@@ -185,6 +185,28 @@ if (!ONLY || ONLY === 'page') {
     out.passes.push({ on, set, steps });
   }
   await views(false);
+  // LOAD-WAIT (2 Dec, the user: "we need a wait feedback when loading a plane"): a plane picked through the garage's own
+  // file door - the card is up at the pick, still up (a frame painted since) when the build starts, gone once it stands
+  { const lw = { clicked: false };
+    let frames = 0, counting = true;
+    const tick = () => { if (!counting) return; frames++; requestAnimationFrame(tick); };
+    const U = window.CAGE_UI, orig = U && U.applySpec;
+    try {
+      const txt = await (await fetch('/flyDiy/builds/cessna172r_2026-11-08.json', { cache: 'no-store' })).text();
+      const inp = document.getElementById('gFile');
+      if (inp && orig) {
+        U.applySpec = function () { if (!lw.atBuild) lw.atBuild = { shown: !!document.getElementById('gLoadWait'), frames }; return orig.apply(this, arguments); };
+        const dt = new DataTransfer(); dt.items.add(new File([txt], 'load_wait_probe.json', { type: 'application/json' }));
+        inp.files = dt.files; frames = 0; requestAnimationFrame(tick);
+        inp.dispatchEvent(new Event('change', { bubbles: true }));
+        lw.atPick = !!document.getElementById('gLoadWait'); lw.clicked = true;
+        for (let i = 0; i < 60 && !lw.atBuild; i++) await W(250);
+        await settle(); await W(800);
+        lw.after = !!document.getElementById('gLoadWait');
+      }
+    } catch (e) { lw.err = String(e && e.message || e); }
+    finally { counting = false; if (U && orig) U.applySpec = orig; }
+    out.loadWait = lw; }
   return out;
 })()`;
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'garagebugs_'));
@@ -208,6 +230,12 @@ if (!ONLY || ONLY === 'page') {
           st.did ? (st.moved.length ? 'moved: ' + st.moved.map(k => k + ' ' + JSON.stringify(ps.set[k]) + ' -> ' + JSON.stringify(st.s[k])).join(', ') : '') : 'the step could not be taken');
       }
     }
+    // LOAD-WAIT (2 Dec): the wait card on a plane's load (the master: no card at all)
+    const lw = P.loadWait || {};
+    ok(lw.clicked && lw.atPick, 'LOAD-WAIT: the wait card is up the moment a plane is picked (a file)', lw.err || '');
+    ok(lw.atBuild && lw.atBuild.shown && lw.atBuild.frames >= 1, 'LOAD-WAIT: ...still up when the build starts, a frame painted before it',
+      JSON.stringify(lw.atBuild || null));
+    ok(lw.clicked && lw.after === false, 'LOAD-WAIT: ...and gone once the plane stands', 'after: ' + lw.after);
   }
   try { fs.rmSync(tmp, { recursive: true, force: true }); } catch (e) {}
 }

@@ -777,11 +777,11 @@ function garageInit(api) {
   // the pool's official rows, on the chooser in their own group (the user 4 Nov: "yes, both on the chooser"); the same door as a candidate
   const officialPool = () => (typeof fetch === 'function' ? fetch(CAND_DIR + 'index.json').then(r => (r.ok ? r.json() : null)) : Promise.resolve(null))
     .then(j => ((j && j.planes) || []).filter(p => p && p.official && labOk(p)).map(c => Object.assign(candRow(c), { tip: 'official' })), () => []);
-  const loadCandidate = c => fetch(CAND_DIR + encodeURIComponent(c.file))
+  const loadCandidate = c => { const w = waitOn(c.name || c.file); return fetch(CAND_DIR + encodeURIComponent(c.file))
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
     // PC6-LIVERIES: a card's own liveries (the file's { liveries, livery }, 66c_livery.js) come with it; no plaque, an empty log
-    .then(t => { const g = unwrap(t); loadSpec(g.spec, '', null, null, null, lvOf(g), g.ref); })
-    .catch(e => alert('That candidate could not be loaded: ' + c.file + ' (' + ((e && e.message) || e) + ')'));
+    .then(t => { const g = unwrap(t); w.go(() => loadSpec(g.spec, '', null, null, null, lvOf(g), g.ref)); })
+    .catch(e => { w.done(); alert('That candidate could not be loaded: ' + c.file + ' (' + ((e && e.message) || e) + ')'); }); };
   // PLANE-LISTS (the user 4 Nov, off the all-planes sheet: "so we have an exhaustive list"): builds/lists/plane_lists.json, every
   // aeroplane we have. PLANE-LIST (the user 10 Nov, the classes): REPRODUCTIONS (the types REAL-FIGURES tests against the real
   // aircraft), STORY (the story's planes and the career's fleet), ORIGINALS (the game's own designs), WIP - the player's four;
@@ -821,13 +821,15 @@ function garageInit(api) {
     // a SHAPE ROW (list:55 Spitfire, list:56 Skymaster: `shape`, no file) is built from its chooser shape (new_plane.js openShape)
     if (p.shape) { const why = window.NEW_PLANE && window.NEW_PLANE.openShape ? window.NEW_PLANE.openShape(p.shape) : 'the chooser is not loaded'; if (why) alert(p.name + ': ' + why); return; }
     if (p.stock) { loadStock(p.stock); return; }
-    if (p.gen) { loadSpec(api.defaults(), ''); return; }
+    if (p.gen) { waitOn(p.name).go(() => loadSpec(api.defaults(), '')); return; }
+    const w = waitOn(p.name);
     return fetch(p.file.split('/').map(encodeURIComponent).join('/'))
       .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
-      .then(t => { const g = unwrap(t); for (const k in p.over || {}) g.spec[k] = Object.assign({}, g.spec[k], p.over[k]); loadSpec(g.spec, '', null, null, null, lvOf(g), g.ref);
+      .then(t => { const g = unwrap(t); for (const k in p.over || {}) g.spec[k] = Object.assign({}, g.spec[k], p.over[k]);
+        w.go(() => { loadSpec(g.spec, '', null, null, null, lvOf(g), g.ref);
         // the fiche's rec.listFile / listRow (FICHE_BOARD's ctx): the row this plane was opened from, while it is the one on the stand
-        listedRow = { file: p.file, row: p.thumb || (p.n != null ? 'list:' + p.n : ''), spec }; })
-      .catch(e => alert('That aeroplane could not be loaded: ' + p.file + ' (' + ((e && e.message) || e) + ')'));
+        listedRow = { file: p.file, row: p.thumb || (p.n != null ? 'list:' + p.n : ''), spec }; }); })
+      .catch(e => { w.done(); alert('That aeroplane could not be loaded: ' + p.file + ' (' + ((e && e.message) || e) + ')'); });
   };
 
   let spec = api.defaults();
@@ -989,6 +991,43 @@ function garageInit(api) {
     try { return (typeof genNormaliseSpec === 'function') ? genNormaliseSpec(s) : s; }
     catch (e) { return s; }
   };
+  // LOAD-WAIT (2 Dec, the user: "we need a wait feedback when loading a plane"): THE CARD SAYS SO AT ONCE - the plane's
+  // name and 'loading...', in the garage's look, the moment a plane is picked (a list row, a slot, a stock design, a
+  // candidate, a file); the heavy build then waits two frames and a task so the card has PAINTED first (a phone that
+  // builds in the click's own task never shows it). Static text: nothing animates, nothing runs while idle; it goes when
+  // the load returns or throws (finally), a fetch's error takes it away, and a 60 s fail-safe removes it whatever
+  // happens. GARAGE_SPEC.set and the tools' doors stay synchronous (nothing waits there)
+  let waitEl = null, waitN = 0, waitT = null;
+  const waitHide = () => {
+    if (--waitN > 0) return;
+    waitN = 0;
+    if (waitT) { clearTimeout(waitT); waitT = null; }
+    if (waitEl) { try { waitEl.remove(); } catch (e) {} waitEl = null; }
+  };
+  const waitOn = label => {
+    waitN++;
+    if (!waitEl && typeof document !== 'undefined' && document.body) {
+      waitEl = document.createElement('div');
+      waitEl.id = 'gLoadWait'; waitEl.setAttribute('role', 'status');
+      waitEl.style.cssText = 'position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:99999;padding:12px 20px;' +
+        'border-radius:8px;background:rgba(18,20,24,.9);color:#ece5d6;border:1px solid rgba(255,255,255,.14);' +
+        'font:500 14px/1.35 system-ui,sans-serif;letter-spacing:.02em;pointer-events:none;box-shadow:0 6px 24px rgba(0,0,0,.45)';
+      document.body.appendChild(waitEl);
+    }
+    if (waitEl) waitEl.textContent = (label ? String(label) + ' · ' : '') + 'loading…';
+    if (waitT) clearTimeout(waitT);
+    waitT = setTimeout(() => { waitN = 1; waitHide(); }, 60000);
+    let used = false;
+    const done = () => { if (used) return; used = true; waitHide(); };
+    const go = fn => {
+      const raf = (typeof window !== 'undefined' && window.requestAnimationFrame) || (f => setTimeout(f, 16));
+      raf(() => raf(() => setTimeout(() => { try { fn(); } finally { done(); } }, 0)));
+    };
+    return { go, done };
+  };
+  // (LOAD-WAIT 2: the same card for the doors outside this file that load through GARAGE_SPEC.set - app.js's sandbox
+  // picker; GARAGE_SPEC.set itself stays synchronous)
+  if (typeof window !== 'undefined') window.GARAGE_LOAD_WAIT = waitOn;
   function loadSpec(s, name, pq, lg, im, lv, rf) {
     spec = whole(s);
     slotName = name || '';
@@ -1143,6 +1182,7 @@ function garageInit(api) {
   const loadSlot = n => {
     const txt = lsGet(SLOT + n);
     if (!txt) return void syncRibbon();
+    waitOn(n).go(() => {
     // WEAR-PRICE: a career airframe stands at its age NOW (its row's clock: the years and the engine hours flown since
     // it was saved - 76_ econAgingNow); a slot that is no airframe of a career loads as saved
     try { const g = unwrap(txt); let sp = g.spec;
@@ -1153,12 +1193,13 @@ function garageInit(api) {
     // G3800: a save from before the cards had pictures gets its side profile the first time it stands (nothing when the
     // stored picture is this build's)
     try { if (window.PLANE_THUMB) window.PLANE_THUMB.saved(n); } catch (e) {}
+    });
   };
   const loadStock = nm => {
     const st = stockByName(nm);
     // a stock design opens UNNAMED: it is a starting point, and the first
     // Save asks what you have made of it
-    if (st) loadSpec(JSON.parse(JSON.stringify(st.spec)), '');
+    if (st) waitOn(nm).go(() => loadSpec(JSON.parse(JSON.stringify(st.spec)), ''));   // (LOAD-WAIT)
   };
   // ---- THE FLEET (the user, 13 Nov: "load aircraft" FULL SCREEN, a tile per aeroplane with its picture, Load and Fiche,
   // ordered and filtered; the phone too) ------------------------------------------------------------------------------
@@ -1371,8 +1412,10 @@ function garageInit(api) {
   const fileIn = $('gFile');
   const readFile = f => {
     if (!f) return;
+    const w = waitOn(String(f.name || '').replace(/\.json$/i, ''));   // (LOAD-WAIT: from the pick, through the read)
     const r = new FileReader();
-    r.onload = () => {
+    r.onerror = () => w.done();
+    r.onload = () => w.go(() => {
       try {
         // an EXPORT ALL file holds many builds: it is the pool's input (tools/candidates_add.js), not one aeroplane
         let o = null; try { o = JSON.parse(String(r.result)); } catch (e) {}
@@ -1383,7 +1426,7 @@ function garageInit(api) {
                  got.plaque, got.log, got.images, lvOf(got), got.ref);
         slotsChanged({ imported: got.name || null });
       } catch (e) { alert('That file is not a ' + ((typeof GAME_NAMES !== 'undefined' && GAME_NAMES.game) || 'the game') + ' build: ' + e.message); }
-    };
+    });
     r.readAsText(f);
   };
   if (fileIn)

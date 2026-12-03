@@ -320,6 +320,24 @@ ck('head axes exist for the tracker that is not wired yet (six, pass-through)',
   ck('HOTAS-2: the switch flag survives the profile round trip', R.bound('lightLand').some(b => b.sw === 1) && R.bound('flapSetDown').some(b => b.sw === 1));
 }
 
+// HOTAS-FIX-1 (A0 3 Dec: "differential power on a twin (the DC-3's hand-taxi) can't be reached from a keyboard"): the
+// engines' own levers on keys, inert until touched, the first key from the main throttle, given back by a seed
+{
+  const T = API.make({}); T.aircraft({ flaps: { to: 0.5, ldg: 1, rate: 0.5 }, nEngines: 2 });
+  const cw = () => { const c = { eng: [{ thr: -1 }, { thr: -1 }] }; T.write(c); return c; };
+  T.press('Home', true); T.update(1 / 60); T.press('Home', false); for (let i = 0; i < 5; i++) T.update(1 / 60);   // the main throttle FULL
+  const c0 = cw();
+  const ek = ['eng1', 'eng2', 'eng3', 'eng4'].map(id => T.bound(id).find(b => b.dev === 'keyboard'));
+  ck('HOTAS-FIX-1: the engine levers have default keys (1 / 2, 3 / 4, numpad 2 / 3, 8 / 9)', ek.every(Boolean) &&
+     ek[0].pos === 'Digit2' && ek[0].neg === 'Digit1' && ek[1].pos === 'Digit4' && ek[1].neg === 'Digit3' && ek[2].pos === 'Numpad3' && ek[3].neg === 'Numpad8');
+  ck('HOTAS-FIX-1: ...untouched, a twin engines stay on the main throttle (their levers write nothing)', c0.thr === 1 && c0.eng[0].thr === -1 && c0.eng[1].thr === -1);
+  T.press('Digit1', true); for (let i = 0; i < 30; i++) T.update(1 / 60); T.press('Digit1', false); T.update(1 / 60);
+  const c1 = cw();
+  ck('HOTAS-FIX-1: ...key 1 takes engine 1 down FROM the main throttle (full, not idle), engine 2 untouched', c1.eng[0].thr > 0.6 && c1.eng[0].thr < 1 && c1.eng[1].thr === -1, c1.eng[0].thr);
+  T.seed({ thr: 1 }, { air: false });
+  ck('HOTAS-FIX-1: ...a seed (a reset, a takeover) gives the engines back to the main throttle', cw().eng[0].thr === -1);
+}
+
 // ---- a hostile instance ----------------------------------------------------
 let made = null, threw = null;
 try { made = API.make({ win: { addEventListener() {} }, nav: {} }); made.update(1 / 60); } catch (e) { threw = e.message; }
