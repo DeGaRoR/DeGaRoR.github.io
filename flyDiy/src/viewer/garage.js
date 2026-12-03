@@ -1067,6 +1067,7 @@ function garageInit(api) {
   if (typeof window !== 'undefined') window.GARAGE_LOAD_WAIT = waitOn;
   function loadSpec(s, name, pq, lg, im, lv, rf) {
     spec = whole(s);
+    listedRow = null;                // (RETAKE-PICTURE: a new plane on the stand; openListed sets its row after this)
     slotName = name || '';
     plaque = pq || null;
     log = lg || newLog();
@@ -1472,7 +1473,9 @@ function garageInit(api) {
   // RETAKE-PICTURE (the user 3 Dec: "Petrel, Cessna, the Archaeopteryx, the Electric trainer and 2-3 others have no
   // pictures"): the plaque's button shoots the stand's plane as the lists' picture - keyed by the list row it was opened
   // from ('list:<n>', its thumb key), else by its save's name ('mine:<name>'); kept on this device (plane_thumb.js retake)
-  const shotKey = () => (listedRow && listedRow.spec === spec && listedRow.row) || (slotName ? 'mine:' + slotName : null);
+  // A saved plane is the player's own ('mine:<name>' first); else the list row it was loaded from, held until the next load
+  // (listedRow is cleared by loadSpec: an autosave's commit() re-merges `spec`, so listed()'s identity test would lose it)
+  const shotKey = () => (slotName ? 'mine:' + slotName : null) || (listedRow && listedRow.row) || null;
   if ($('pqShot')) $('pqShot').addEventListener('click', () => {
     const b = $('pqShot'), note = $('pqShotNote'), was = note ? note.textContent : '';
     const say = (t, ms) => { if (!note) return; note.textContent = t; if (ms) setTimeout(() => { note.textContent = was; }, ms); };

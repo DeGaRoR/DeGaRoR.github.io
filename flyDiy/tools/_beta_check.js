@@ -65,7 +65,7 @@ const PROBE = String.raw`(async () => {
     try {
       const r1 = rows.find(p => p.n === 1);
       G.openListed(r1);
-      for (let i = 0; i < 600 && !(G.listed && G.listed()); i++) await W(100);
+      for (let i = 0; i < 600 && !(G.shotKey && G.shotKey()); i++) await W(100);
       await W(3000);
       const key = G.shotKey ? G.shotKey() : null, b = document.getElementById('pqShot');
       out.retake = { key };
