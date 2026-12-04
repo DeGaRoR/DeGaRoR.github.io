@@ -119,7 +119,10 @@
       // CHOOSER-ALIKES (FLAGSHIP): a SHAPE row (a design card, no file) the build cannot make here says why, greyed (NEW_PLANE.shapeWhy:
       // null = it builds; its Load goes through openListed -> NEW_PLANE.openShape like any row)
       let why = null; try { why = p.shape && W.NEW_PLANE && W.NEW_PLANE.shapeWhy ? W.NEW_PLANE.shapeWhy(p.shape) : null; } catch (e) { why = null; }
-      out.push({ k: 'list:' + p.n, kind: 'list', p, n: p.n, name: p.name, reg: p.reg || '', thumb: p.thumb || null, cls: p.list,
+      // (THUMBS-KEY, 3 Dec - the user: "Petrel, Cessna, the Archaeopteryx, the Electric trainer ... have no pictures; I've
+      // reported so many times there should be a bigger issue": a row with no `thumb` of its own asked for NO picture, while
+      // thumb_bake bakes it as 'list:<n>' (THUMBS-ROUND3) - the row's own key now)
+      out.push({ k: 'list:' + p.n, kind: 'list', p, n: p.n, name: p.name, reg: p.reg || '', thumb: p.thumb || (p.n != null ? 'list:' + p.n : null), cls: p.list,
         fiche: fk ? fk.key : null, baked: fk ? fk.rec : null, why: why || null });
     }
     for (const c of cands || []) {
