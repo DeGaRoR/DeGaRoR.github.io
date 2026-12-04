@@ -133,6 +133,8 @@ const ok = (cond, msg) => { checks++; if (!cond) fails.push(msg); return !!cond;
   ok(!!game && game.localHours === 17 && game.cloudType === 'cu' && game.cloudCover === 0.25,
      'USER 4 Dec: the fresh day starts at 17:00 with scattered cumulus');
   ok(!!showcase && showcase.day === game, 'the weather picker and fresh day share Showcase evening');
+  const warmed = { wind, oatC: game.oatC + 3, spec: () => game };
+  ok(box.WEATHER_UI.presetOf(warmed) === 'showcase', 'the daily temperature swing retains the Showcase evening selection');
   const breeze = ev(lit(src('weather_ui.js'), /k: 'breeze'[\s\S]*?wind: (\{[^}]*\})/));
   const PM = require(path.join(T, 'pilot_matrix.js'));
   const mw = PM.WEATHERS.breeze && PM.WEATHERS.breeze.dayWind;

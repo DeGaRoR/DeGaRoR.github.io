@@ -100,13 +100,14 @@ var WEATHER_UI = (function () {
   function presetOf(day) {
     if (!day) return null;
     const w = day.wind || null;
+    const oatC = day.spec ? day.spec().oatC : day.oatC;
     for (const p of PRESETS) {
       const d = p.day, pw = d.wind || null;
       if (!!w !== !!pw) continue;
       if (w && !(near(w.kts, pw.kts, 0.6) && near(w.dirDeg, pw.dirDeg, 3) && near(w.gust, pw.gust, 0.03)
                 && near(w.terrain, pw.terrain, 0.05) && near(w.thermals, pw.thermals, 0.05)
                 && near(w.breeze, pw.breeze, 0.05))) continue;
-      if (!near(day.oatC, d.oatC == null ? day.oatC : d.oatC, 0.6)) continue;
+      if (d.oatC != null && !near(oatC, d.oatC, 0.6)) continue;
       if ((d.storm != null || d.stormIn != null) !== !!day.stormSpec) continue;
       return p.k;
     }
