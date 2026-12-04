@@ -34,9 +34,7 @@ var DAY_CLOCK = (function () {
   let world = null, day = null, sinceSave = 0;
   const W = typeof window !== 'undefined' ? window : null;
 
-  // A v2 PREF COMES ACROSS once: its date, hour and weather kept, except the still air every v2 day was saved
-  // with by default (the old game day had no wind) - that one takes the new day's breeze. A calm picked on
-  // purpose is picked again in one click, and saved as v3 from then on.
+  // Keep the legacy breeze for v2 saves without a wind field. An explicit calm is a saved choice.
   const read = () => {
     try {
       const v3 = JSON.parse(localStorage.getItem(PREF) || 'null');
@@ -48,7 +46,7 @@ var DAY_CLOCK = (function () {
       }
       if (v3) return v3;
       const v2 = JSON.parse(localStorage.getItem(PREF_V2) || 'null');
-      if (v2 && !v2.wind) v2.wind = Object.assign({}, LEGACY_WIND);
+      if (v2 && !Object.hasOwn(v2, 'wind')) v2.wind = Object.assign({}, LEGACY_WIND);
       return v2;
     } catch (e) { return null; }
   };
