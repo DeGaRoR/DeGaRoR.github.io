@@ -93,11 +93,12 @@ console.log('GATE GFX');
   ok(Object.keys(G.PRESETS).join(',') === 'laptop,potato,retro,current,gamer,ultra' && G.DEFAULT === 'gamer',
      'six tiers, laptop .. ultra, gamer the default (' + Object.keys(G.PRESETS).join(',') + ')');
   const OLD_MEDIUM = { ground: 'far1', terrain: 1, scale: 1, drawDist: 'vis', aa: 'msaa', density: 128, bands: 'near', shadows: 'full', canopy: 'on', rails: 'on', poles: 'on', lighting: 'sunset', tone: 'cineon', exposure: 1, colour: 'managed', glare: 'on', sway: 'on', mist: 'land', clouds: 'half', bloom: 'off', look: 'off', lens: 'off', rays: 'off', ao: 'off', eye: 'off', compositing: 'linear', water: 'simple', mirror: 'off' };
+  OLD_MEDIUM.aa = 'full'; // USER 4 Dec: the new base of the ladder
   OLD_MEDIUM.mirror = 'auto';   // G2830 (WATER-STEADY, the user 13 Oct: AUTO the default on gamer and ultra - master's behaviour)
   OLD_MEDIUM.cover = 'full'; OLD_MEDIUM.scenery = 'full';   // G570's rows: gamer keeps the whole of both
   OLD_MEDIUM.bloom = 'soft';   // the default look (2026-09-23): the soft bloom from 'current' up
   OLD_MEDIUM.bands = 'mid';   // G1113 'minimum', G1114.2 'mid': gamer's trees whole to 50 m, the light rung to 120 m (TREES-NEAR, the user's call)
-  ok(G.OPTIONS.every(o => G.PRESETS.gamer[o.k] === OLD_MEDIUM[o.k]), 'gamer is the medium of before, option for option (plus the far ground lean, G513; simple water since 2026-10-03; the auto mirror since G2830, the user)');
+  ok(G.OPTIONS.every(o => G.PRESETS.gamer[o.k] === OLD_MEDIUM[o.k]), 'USER 4 Dec: gamer retains its full option pin and uses smoothest AA');
   const w2 = boot({ 'flydiy.gfx': JSON.stringify(Object.assign({ preset: 'medium' }, OLD_MEDIUM)) });
   ok(w2.GFX.get().preset === 'gamer', 'a choice saved as medium reads as gamer');
   ok(Object.keys(G.PRESETS).every(p => G.PRESET_LABEL[p]), 'every tier has its label');
@@ -120,8 +121,8 @@ console.log('GATE GFX');
   ok(w.GFX.get().preset === 'gamer', 'no pref boots on gamer (the default tier)');
   const w2 = boot({ 'flydiy.gfx': '{not json' });
   ok(w2.GFX.get().preset === 'gamer', 'a corrupt pref boots on gamer');
-  const w3 = boot({ 'flydiy.gfx': JSON.stringify({ preset: 'retro', pv: 6, aa: 'nope', density: 5 }) });   // a current pref (pv 2) with values no step has
-  ok(w3.GFX.get().aa === 'msaa' && w3.GFX.get().density === 128, 'unknown steps in the pref fall back to gamer’s');
+  const w3 = boot({ 'flydiy.gfx': JSON.stringify({ preset: 'custom', pv: 11, aa: 'nope', density: 5 }) });   // a current pref (pv 2) with values no step has
+  ok(w3.GFX.get().aa === 'full' && w3.GFX.get().density === 128, 'unknown steps in the pref fall back to gamer’s');
 }
 // 3 + 4. applying, and custom
 {
@@ -129,14 +130,14 @@ console.log('GATE GFX');
   const w = boot(store);
   const G = w.GFX;
   G.onWorld();
-  ok(w.FLYDIY_AA.tier() === 'msaa' && w.rig.shadowMap === 2048 && w.rig.farShadow === true && w.rig.floor === 0.30,
-     'gamer at boot: smooth, 2048 map, far cascade, floor on');
+  ok(w.FLYDIY_AA.tier() === 'full' && w.rig.shadowMap === 2048 && w.rig.farShadow === true && w.rig.floor === 0.30,
+     'USER 4 Dec: gamer at boot: smoothest, 2048 map, far cascade, floor on');
   const nBefore = w.log.filter(e => e[0] === 'fill').length;
   ok(nBefore === 0, 'the boot did not re-grid a fill already at gamer’s density (' + nBefore + ' re-grids)');
   G.set('preset', 'retro');
-  ok(w.FLYDIY_AA.tier() === 'off' && w.TREE_FILL.get() === 100 && w.TREE_LOD.get().join('/') === '10/30/30' &&
+  ok(w.FLYDIY_AA.tier() === 'msaa' && w.TREE_FILL.get() === 100 && w.TREE_LOD.get().join('/') === '50/120/120' &&
      w.rig.shadowMap === 2048 && w.rig.worldShadow === false && w.rig.farShadow === false && w.rig.floor === 1.0 && w.WORLD.sun.castShadow === true,
-     'retro (the low of before): off (the 4x tier is an option: G1250 kept no preset default - current had no MSAA, 4x would ADD 138 MiB), 100, impostor-first bands (10/30), shadows near (G655: the craft map alone at 1024, the sun map of the world empty), no cascade, floor off, sun still casts (no relink)');
+     'USER 4 Dec: retro uses smooth AA, 100 fill, near trees, near shadows, no cascade and floor off; the sun still casts');
   G.set('shadows', 'off');
   ok(G.get().preset === 'custom', 'one option changed under a preset makes it custom');
   ok(w.WORLD.sun.castShadow === false && w.rig.farShadow === false, 'shadows off: the sun stops casting and the cascade is off');
@@ -365,10 +366,10 @@ console.log('GATE GFX');
      'every rung site is a conditional on GFX.soft() (' + sites.map(s => s[0] + ':' + s[1]).join(', ') + ')');
 }
 
-// 10. POTATO-DEEP (G1520-G1529): THE DESKTOP PRESETS UNTOUCHED, POTATO AND THE LAPTOP RUNG UNDER IT
+// 10. POTATO-DEEP (G1520-G1529): THE DESKTOP PRESETS AND THE TWO LOWER TIERS
 {
-  // the rows and the build budgets of retro .. ultra as train 31 shipped them (the user: "desktop presets must not change at all")
-  const FROZEN = {"retro":{"ground":"lean","scale":0.85,"cover":"lean","scenery":"lean","drawDist":"vis","terrain":2,"aa":"off","density":100,"bands":"near","shadows":"near","canopy":"off","rails":"on","poles":"off","glare":"on","sway":"off","mist":"on","clouds":"off","water":"simple","mirror":"off","lighting":"sunset","tone":"cineon","exposure":1,"colour":"managed","bloom":"off","look":"off","lens":"off","rays":"off","ao":"off","eye":"off","compositing":"linear"},"current":{"ground":"far1","scale":1,"cover":"full","scenery":"full","drawDist":"vis","terrain":2,"aa":"off","density":128,"bands":"near","shadows":"full","canopy":"on","rails":"on","poles":"on","glare":"on","sway":"on","mist":"on","clouds":"half","water":"simple","mirror":"off","lighting":"sunset","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"off","ao":"off","eye":"off","compositing":"linear"},"gamer":{"ground":"far1","scale":1,"cover":"full","scenery":"full","drawDist":"vis","terrain":1,"aa":"msaa","density":128,"bands":"mid","shadows":"full","canopy":"on","rails":"on","poles":"on","glare":"on","sway":"on","mist":"land","clouds":"half","water":"simple","mirror":"auto","lighting":"sunset","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"off","ao":"off","eye":"off","compositing":"linear"},"ultra":{"ground":"full","scale":1,"cover":"full","scenery":"full","drawDist":"vis","terrain":1,"aa":"full","density":200,"bands":"mid","shadows":"ultra","canopy":"on","rails":"on","poles":"on","glare":"on","sway":"on","mist":"banks","clouds":"full","water":"full","mirror":"auto","lighting":"sunset","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"off","ao":"off","eye":"off","compositing":"linear"}};
+  // USER 4 Dec: the new base of the ladder. Preserve the desktop build budgets.
+  const FROZEN = {"retro":{"ground":"plain","scale":1,"cover":"off","scenery":"lean","drawDist":"vis","terrain":2,"aa":"msaa","density":100,"bands":"mid","shadows":"near","canopy":"off","rails":"on","poles":"off","glare":"on","sway":"off","mist":"on","clouds":"half","water":"simple","mirror":"off","lighting":"sunset","tone":"cineon","exposure":1,"colour":"managed","bloom":"off","look":"off","lens":"off","rays":"off","ao":"off","eye":"off","compositing":"linear"},"current":{"ground":"lean","scale":1,"cover":"full","scenery":"full","drawDist":"vis","terrain":2,"aa":"full","density":128,"bands":"mid","shadows":"full","canopy":"on","rails":"on","poles":"on","glare":"on","sway":"on","mist":"on","clouds":"half","water":"simple","mirror":"auto","lighting":"sunset","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"off","ao":"off","eye":"off","compositing":"linear"},"gamer":{"ground":"far1","scale":1,"cover":"full","scenery":"full","drawDist":"vis","terrain":1,"aa":"full","density":128,"bands":"mid","shadows":"full","canopy":"on","rails":"on","poles":"on","glare":"on","sway":"on","mist":"land","clouds":"half","water":"simple","mirror":"auto","lighting":"sunset","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"off","ao":"off","eye":"off","compositing":"linear"},"ultra":{"ground":"full","scale":1,"cover":"full","scenery":"full","drawDist":"vis","terrain":1,"aa":"full","density":200,"bands":"mid","shadows":"ultra","canopy":"on","rails":"on","poles":"on","glare":"on","sway":"on","mist":"banks","clouds":"full","water":"full","mirror":"auto","lighting":"sunset","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"off","ao":"off","eye":"off","compositing":"linear"}};
   // (G1529, A0's call 2026-10-05: retro's BUILD budget moved - no flown bake - after the user's i5-9300H / GTX 1660 Ti laptop loaded
   // the garage in 120.5 s on retro (the bake 38.5 s + 31.3 s at the roll-out); townBoot stays 4000 (1500 streamed houses into the
   // taxi: 217-250 ms hitches); retro's drawn ROWS are untouched, current / gamer / ultra's budgets too)
@@ -376,12 +377,20 @@ console.log('GATE GFX');
   const G = boot({}).GFX;
   ok(['retro', 'current', 'gamer', 'ultra'].every(k => JSON.stringify(G.PRESETS[k]) === JSON.stringify(FROZEN[k])), 'retro, current, gamer, ultra: every row as train 31 shipped it (gamer and ultra: the auto mirror, G2830 - the user’s call)');
   ok(['retro', 'current', 'gamer', 'ultra'].every(k => JSON.stringify(G.BUDGETS[k]) === JSON.stringify(FROZEN_B[k])), '...and their build budgets (none of the new levers; retro: G1529 no flown bake - the user’s laptop load)');
-  ok(G.PRESETS.potato.ground === 'plain' && G.PRESETS.laptop.ground === 'plain' && G.PRESETS.retro.ground === 'lean', "potato and laptop draw the plain ground; retro keeps 'lean'");
+  ok(G.PRESETS.potato.ground === 'plain' && G.PRESETS.laptop.ground === 'plain' && G.PRESETS.retro.ground === 'plain', 'USER 4 Dec: laptop, potato and retro draw plain ground');
+  for (const [tier, row] of Object.entries(G.PRESETS)) {
+    ok(row.scale === 1 && row.clouds === (tier === 'laptop' ? 'off' : tier === 'ultra' ? 'full' : 'half') &&
+       row.aa === (['laptop', 'potato', 'retro'].includes(tier) ? 'msaa' : 'full'), 'USER 4 Dec: resolution, clouds and AA on ' + tier);
+    const stored = { preset: tier, build: tier, pv: 10, clouds: 'off', scale: 0.5, town: 'nearby', fps: 60, fpsOwn: true };
+    const migrated = boot({ 'flydiy.gfx': JSON.stringify(stored) }).GFX.get();
+    ok(migrated.preset === tier && migrated.clouds === row.clouds && migrated.aa === row.aa && migrated.scale === 1 &&
+       migrated.town === 'nearby' && migrated.fps === 60, 'USER 4 Dec: migrate ' + tier + ' while preserving free choices');
+  }
   const BP = G.BUDGETS.potato, BL = G.BUDGETS.laptop;
   ok(BP.impTile === 64 && BP.aeroAtlas === 2048 && BP.flownBake === false && BP.shedLamps === false && BP.shedGlass === false && BP.msaa === undefined,
      "potato builds: impostor tile 64, aero atlas 2048, no flown bake, no lamp maps, no shed glass, the tier's own MSAA");
-  ok(BL.msaa === 0 && BL.townReach < BP.townReach && BL.forestK < BP.forestK && G.PRESETS.laptop.scale === 0.5 && G.PRESETS.laptop.terrain >= G.PRESETS.potato.terrain && G.PRESETS.potato.terrain === 6,
-     'laptop builds and draws less again: no target MSAA, the town and the forest nearer, half the resolution; both on the rough terrain (G1525)');
+  ok(BL.msaa === undefined && BL.townReach < BP.townReach && BL.forestK < BP.forestK && G.PRESETS.laptop.scale === 1 && G.PRESETS.laptop.terrain >= G.PRESETS.potato.terrain && G.PRESETS.potato.terrain === 6,
+     'USER 4 Dec: laptop keeps full render scale and tier MSAA; smaller town and forest budgets, both on rough terrain');
   // the pref's pv 8: a player ON potato (saved before this session: the lean ground) reads potato as it is now, not custom
   const old = { preset: 'potato', pv: 7, fps: 30, ground: 'lean', scale: 0.67, cover: 'off', scenery: 'low', terrain: 3 };
   const wp = boot({ 'flydiy.gfx': JSON.stringify(old) });
@@ -415,9 +424,9 @@ console.log('GATE GFX');
   // G1531: both ways LIVE, no reload (the root fix: render_world's ground hook, the same uniforms in every state - GATE SPLAT)
   ok(hp.calls.reload === 0 && hp.calls.plain[hp.calls.plain.length - 1] === false && hp.calls.glass.transmission === 0.9, '...potato -> gamer: the textured ground and the glass back LIVE (no reload, G1531)');
   { const h2 = hook('?gfx=gamer'); h2.w.GFX.set('ground', 'plain'); h2.w.GFX.set('ground', 'lean'); ok(h2.calls.reload === 0 && h2.calls.plain.slice(-2).join() === 'true,false', '...textured -> plain -> textured, live both ways'); }
-  ok(hl.calls.msaa[0] === 0 && hg.calls.msaa.length === 0 && hp.calls.msaa.length === 0, 'the MSAA cap: laptop 0; potato and gamer never set one');
+  ok(hl.calls.msaa.length === 0 && hg.calls.msaa.length === 0 && hp.calls.msaa.length === 0, 'USER 4 Dec: the budget does not cap laptop, potato or gamer MSAA');
   hl.w.GFX.set('preset', 'gamer');
-  ok(hl.calls.msaa[hl.calls.msaa.length - 1] === null, '...laptop -> gamer lifts it');
+  ok(hl.calls.msaa.length === 0 && hl.w.FLYDIY_AA.tier() === 'full', 'USER 4 Dec: laptop to gamer applies smoothest AA without a sample cap');
   // G1526 (A0, train 32: the 'town' row's default becomes 'all'): potato, laptop and the software rung never build Metlakatla
   // (the row is set live: a saved 'town' does not reload into the menu on train 31 - S has no 'town' key when the pref is read;
   // reported to A0 for G1408)
@@ -439,7 +448,7 @@ console.log('GATE GFX');
       return w.GFX; };
     const f0 = fresh(null), old = fresh(Object.assign({}, FROZEN.gamer, { preset: 'gamer', pv: 9, fps: 30, town: 'nearby' })), own = fresh(Object.assign({}, FROZEN.gamer, { preset: 'gamer', pv: 10, fps: 30, town: 'nearby' }));
     const fp = fresh(null, '?gfx=potato');
-    ok(f0.get().town === 'all' && f0.townAll() === true && old.get().town === 'all' && old.townAll() === true && old.get().pv === 10 && own.get().town === 'nearby' && own.townAll() === false && fp.townAll() === false,
+    ok(f0.get().town === 'all' && f0.townAll() === true && old.get().town === 'all' && old.townAll() === true && old.get().pv === 11 && own.get().town === 'nearby' && own.townAll() === false && fp.townAll() === false,
        `METLA-ON: a fresh player builds Metlakatla (${f0.get().town}); a 'nearby' saved at pv 9 takes 'all' (${old.get().town}), one saved at pv 10 stays off (${own.get().town}); potato still none`);
     const bj2 = fs.readFileSync(path.join(__dirname, 'build.js'), 'utf8');
     ok(/townOn = !\(gp && gp\.town === 'nearby' && gp\.pv >= 10\)/.test(bj2), "METLA-ON: the loader's raster variant reads a 'nearby' saved before pv 10 as the old default (town on)"); }

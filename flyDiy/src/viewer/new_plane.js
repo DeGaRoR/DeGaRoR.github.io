@@ -285,7 +285,7 @@ function renderStart(body) {
     } catch (e) {}
   };
   // (BETA, the user 3 Dec: "The beta version should not show the planes in progress": no pools in the beta - its planes are
-  // the Fleet's list, builds/lists/beta_planes.json; the generator stays)
+  // the Fleet's list, builds/lists/official_planes.json; the generator stays)
   const BETA_NP = !!(g0 && g0.isBeta && g0.isBeta());
   if (g0 && g0.openCandidate && !BETA_NP) {
     if (g0.officialPool) poolCards(g0.officialPool, 'official', 'official');   // (the user 4 Nov: "yes, both on the chooser")

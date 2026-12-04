@@ -20,18 +20,15 @@ var DAY_CLOCK = (function () {
   // v2 (2026-09-23): the game's own day below - a new key, so every player starts once on it
   // v3 (G700, 2026-09-26): the game's day carries a light breeze; a v2 pref comes across (below)
   const PREF = 'flydiy.day.v3', PREF_V2 = 'flydiy.day.v2';
-  // THE GAME'S DAY (2026-09-23, the user: "small, elegant summer clouds, well split, a great sky for flying ... at day
-  // with good visibility, but still maximizing the shadows and atmospheric effects ... performance optimized"):
-  // chosen on screenshots at 30-450 m, from two sides of the sun (futureDesigns/PERF-2026-09-23.md, the default look).
-  // Midsummer, 16:00 local (the sun ~46 deg in the WSW: the ground side-lit, the clouds' shadows on it), the new
-  // fair-weather cumulus (08_cloud_field 'cuh': many small cells, a shallow column) at a quarter cover on seed 1,
-  // turbidity 2.8 (~48 km: the hills keep their aerial depth). The physics' own default (07_day DAY.DEFAULT, the gates'
-  // baseline) is untouched: this is the GAME's first day, when no link and no saved day say otherwise.
-  // G700 (the Jolene playtest: "light breeze by default, so the sea is not fully calm"): the day's wind is the
-  // weather card's `light breeze` preset (weather_ui.js), 8 kt off the sea from 250 deg - the sea gets its ripples
-  // and the windsock its lift. GATE HONESTY holds the two equal (and the pilot matrix's `breeze` weather to them).
-  const GAME_WIND = { kts: 8, dirDeg: 250, gust: 0.15, refH: 10, breeze: 1 };
-  const GAME_DAY = { date: '2026-06-21', localHours: 16, rate: 1, cloudType: 'cuh', cloudCover: 0.25, cloudSeed: 1, turbidity: 2.8, wind: GAME_WIND };
+  // The legacy v2 migration keeps the original light breeze.
+  const LEGACY_WIND = { kts: 8, dirDeg: 250, gust: 0.15, refH: 10, breeze: 1 };
+  // USER 4 Dec: Showcase evening, shared by first boot and the weather picker.
+  const GAME_DAY = {
+    date: '2026-06-21', localHours: 17, rate: 1, cloudType: 'cu', cloudCover: 0.25, cloudUpper: null,
+    cloudSeed: 1, turbidity: 2.8, wind: { kts: 1, dirDeg: 131, gust: 0, refH: 10 },
+    oatC: 22, qnhPa: 101800, dewC: 8, diurnalC: 8, lapse: 'mixed', mixH: 1900,
+    inversion: { dT: 3, thick: 200 }, storm: null, plan: null,
+  };
   const RATES = [0, 1, 10, 60, 600];
   const PRESETS = ['dawn', 'morning', 'noon', 'afternoon', 'golden', 'sunset', 'dusk', 'night'];
   let world = null, day = null, sinceSave = 0;
@@ -51,7 +48,7 @@ var DAY_CLOCK = (function () {
       }
       if (v3) return v3;
       const v2 = JSON.parse(localStorage.getItem(PREF_V2) || 'null');
-      if (v2 && !v2.wind) v2.wind = Object.assign({}, GAME_WIND);
+      if (v2 && !v2.wind) v2.wind = Object.assign({}, LEGACY_WIND);
       return v2;
     } catch (e) { return null; }
   };
@@ -157,7 +154,7 @@ var DAY_CLOCK = (function () {
   }
 
   const api = {
-    RATES, PRESETS,
+    RATES, PRESETS, GAME_DAY,
     bind(w) {
       world = w; day = w && w.day;
       if (!day) return;
@@ -173,7 +170,7 @@ var DAY_CLOCK = (function () {
       if (pref) {
         const o = {};
         for (const k of ['wind', 'storm', 'diurnalC', 'oatC', 'qnhPa', 'dewC', 'lapse', 'mixH', 'inversion'])
-          if (pref[k] != null) o[k] = pref[k];
+          if (Object.hasOwn(pref, k)) o[k] = pref[k];
         if (Object.keys(o).length) w.setDay(o);
       }
       // ?cloud=0.45  or  ?cloud=0.9,st  (CLOUDS C4): the cover and the type, for a reproducible shot;

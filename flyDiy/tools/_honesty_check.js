@@ -19,7 +19,7 @@
 // WIRING  applyRoute hands standFor the world's ground and calls seatOnGround (source-scanned: the page
 //         is where the two meet).
 // GARAGE  the orphan `materials & extras` bar: the overflow counts only rows it would show.
-// DAY     "Light breeze by default, so the sea is not fully calm": the game's day (DAY_CLOCK GAME_DAY)
+// DAY     Showcase evening (USER 4 Dec): the game's day (DAY_CLOCK GAME_DAY)
 //         and the weather card's default preset agree, and it is not calm.
 'use strict';
 const fs = require('fs');
@@ -120,17 +120,33 @@ const ok = (cond, msg) => { checks++; if (!cond) fails.push(msg); return !!cond;
   const lit = (txt, re) => { const m = re.exec(txt); return m ? m[1] : null; };
   const norm = o => o ? JSON.stringify(Object.keys(o).sort().reduce((q, k) => (q[k] = o[k], q), {})) : null;
   const ev = t => { try { return t ? Function('return (' + t + ');')() : null; } catch (e) { return null; } };
-  const game = ev(lit(src('day_clock.js'), /const GAME_WIND = (\{[^}]*\});/));
+  const vm = require('vm');
+  const box = { window: { addEventListener() {} }, localStorage: { getItem() { return null; } } };
+  vm.createContext(box);
+  vm.runInContext(src('day_clock.js') + '\n' + src('weather_ui.js'), box);
+  const patches = [];
+  box.DAY_CLOCK.bind({ day: {}, setDay: p => patches.push(p) });
+  const game = patches[0], wind = game && game.wind;
+  const showcase = box.WEATHER_UI.PRESETS.find(p => p.k === 'showcase');
+  ok(!!wind && wind.kts > 0 && wind.kts * 1.852 <= 2 && wind.dirDeg === 131 && wind.gust === 0,
+     'USER 4 Dec: the fresh day has a steady wind within 2 km/h from runway heading 131°');
+  ok(!!game && game.localHours === 17 && game.cloudType === 'cu' && game.cloudCover === 0.25,
+     'USER 4 Dec: the fresh day starts at 17:00 with scattered cumulus');
+  ok(!!showcase && showcase.day === game, 'the weather picker and fresh day share Showcase evening');
   const breeze = ev(lit(src('weather_ui.js'), /k: 'breeze'[\s\S]*?wind: (\{[^}]*\})/));
-  ok(!!game && game.kts > 0, 'the game\'s day has no wind (GAME_WIND)');
-  ok(/GAME_DAY = \{[^}]*wind: GAME_WIND/.test(src('day_clock.js')), 'GAME_DAY does not carry GAME_WIND');
-  ok(norm(game) === norm(breeze), `the game's day wind ${norm(game)} is not the weather card's light breeze ${norm(breeze)}`);
   const PM = require(path.join(T, 'pilot_matrix.js'));
   const mw = PM.WEATHERS.breeze && PM.WEATHERS.breeze.dayWind;
-  ok(!!mw && game && mw[0] === game.kts && mw[1] === game.dirDeg && mw[2] === game.gust && mw[3] === game.breeze,
-     'the pilot matrix\'s `breeze` weather is not the game\'s day');
-  ok(/<option value="breeze" selected>/.test(src('body.html')), '#selCond does not open on the day\'s preset (breeze)');
-  console.log(`DAY: the game's day blows ${game && game.kts} kt from ${game && game.dirDeg} (the weather card's light breeze, the matrix's \`breeze\`)`);
+  ok(!!mw && !!breeze && mw[0] === breeze.kts && mw[1] === breeze.dirDeg && mw[2] === breeze.gust && mw[3] === breeze.breeze,
+     'the pilot matrix uses the weather card’s named light breeze');
+  ok(/<option value="showcase" selected>/.test(src('body.html')), '#selCond opens on Showcase evening');
+  const saved = { date: '2026-08-03', utc: 45000, rate: 0, wind: null, cloudCover: 0 };
+  box.localStorage.getItem = key => key === 'flydiy.day.v3' ? JSON.stringify(saved) : null;
+  patches.length = 0;
+  box.DAY_CLOCK.bind({ day: {}, setDay: p => patches.push(p) });
+  const restored = Object.assign({}, ...patches);
+  ok(restored.date === saved.date && restored.utc === saved.utc && restored.rate === 0 &&
+     restored.wind === null && restored.cloudCover === 0 && restored.localHours === undefined,
+     'Showcase evening preserves the saved clock, still air and clear sky');
 }
 
 // ---- GARAGE -----------------------------------------------------------------

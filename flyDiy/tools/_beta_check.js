@@ -11,7 +11,7 @@
 // The beta: beta.html -> index.html?beta=1, remembered as localStorage flydiy.beta (welcome.js's menu, garage.js isBeta).
 // Boots of the real garage (tools/plane_shot.js, SwiftShader, a fresh profile each; plane_shot's page is a rig, so the
 // first-load Cub is asked with ?firstcub=1):
-//   BETA (?beta=1)   the mode menu holds only Sandbox and Settings; the plane list is EXACTLY builds/lists/beta_planes.json's
+//   BETA (?beta=1)   the mode menu holds only Sandbox and Settings; the plane list is EXACTLY builds/lists/official_planes.json's
 //                    rows, in its order; every picker empty of the rest: no candidates, no official pool (New Plane's
 //                    pools); the fresh profile opened the plane list's row 1 itself (its file); every beta row's thumbnail
 //                    and hero resolve on the live paths; the plaque's Retake picture shoots the stand as the row's picture
@@ -36,11 +36,20 @@ const PROBE = String.raw`(async () => {
   if (/[?&]beta=0/.test(q0)) { try { localStorage.setItem('flydiy.beta', '1'); } catch (e) {} }
   const G = window.GARAGE_SPEC, WE = window.WELCOME, PT = window.PLANE_THUMB;
   try { out.beta = /[?&]beta=0(&|$)/.test(q0) ? false : (/[?&]beta=1(&|$)/.test(q0) || localStorage.getItem('flydiy.beta') === '1'); } catch (e) { out.beta = null; }
-  try { const l = G && G.planeLists ? await G.planeLists() : null; out.list = l ? l.map(p => p.n) : null; out.lists = l ? [...new Set(l.map(p => p.list))] : null; } catch (e) { out.listErr = String(e); }
+  try { const l = G && G.planeLists ? await G.planeLists() : null; out.list = l ? l.map(p => p.n) : null; out.lists = l ? [...new Set(l.map(p => p.list))] : null; out.extra = l ? l.filter(p => !p.official).map(p => [p.n, p.list]) : null; } catch (e) { out.listErr = String(e); }
   try { const c = G && G.candidates ? await G.candidates() : null; out.cands = c ? c.length : null; } catch (e) { out.candErr = String(e); }
   try { const c = G && G.officialPool ? await G.officialPool() : null; out.pool = c ? c.length : null; } catch (e) { out.poolErr = String(e); }
   out.isBetaFn = !!(G && typeof G.isBeta === 'function');
-  try { const j = await (await fetch('/flyDiy/builds/lists/beta_planes.json', { cache: 'no-store' })).json(); out.file = j.rows; } catch (e) { out.fileErr = String(e); }
+  if (/[?&]beta=1(&|$)/.test(q0) && window.FLEET_SCREEN) {
+    try {
+      const fleet = window.FLEET_SCREEN;
+      fleet.open({ tab: 'all' });
+      for (let i = 0; i < 100 && fleet._tiles().length < (out.list || []).length; i++) await W(100);
+      out.fleet = fleet._tiles().map(t => ({ key: t.k, cls: t.cls }));
+      fleet.close();
+    } catch (e) { out.fleetErr = String(e); }
+  }
+  try { const j = await (await fetch('/flyDiy/builds/lists/official_planes.json', { cache: 'no-store' })).json(); out.file = j.rows; } catch (e) { out.fileErr = String(e); }
   let rows = [];
   try { const j = await (await fetch('/flyDiy/builds/lists/plane_lists.json', { cache: 'no-store' })).json(); rows = j.planes;
     out.deleted = rows.filter(p => p.deleted).map(p => p.n);
@@ -111,7 +120,7 @@ const firstCub = (P, who) => ok(P.cub && P.cub.n === 1 && P.row1 && P.cub.file =
 console.log('BETA the beta rows\' pictures on disk');
 {
   const L = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds', 'lists', 'plane_lists.json'), 'utf8')).planes;
-  const B = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds', 'lists', 'beta_planes.json'), 'utf8')).rows;
+  const B = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds', 'lists', 'official_planes.json'), 'utf8')).rows;
   const TH = JSON.parse(fs.readFileSync(path.join(ROOT, 'media', 'thumbs', 'index.json'), 'utf8')).thumbs;
   const HE = JSON.parse(fs.readFileSync(path.join(ROOT, 'media', 'heroes', 'index.json'), 'utf8')).heroes;
   // a file's date: its last commit, or (changed in the tree, not committed) its mtime
@@ -140,7 +149,11 @@ console.log('BETA the beta boot (?beta=1)');
       'BETA: the mode menu holds only Sandbox and Settings (story, career, garage-only, mission editor hidden)', JSON.stringify(menu) + (P.menuErr ? ' ' + P.menuErr : ''));
     const want = (P.file || []).filter(n => !(P.deleted || []).includes(n));
     ok(Array.isArray(P.list) && JSON.stringify(P.list) === JSON.stringify(want),
-      'BETA: the plane list (Fleet, New Plane\'s real planes) is exactly beta_planes.json\'s rows, in its order', 'list ' + JSON.stringify(P.list) + ' / file ' + JSON.stringify(want));
+      'BETA: the plane list (Fleet, New Plane\'s real planes) is exactly official_planes.json\'s rows, in its order', 'list ' + JSON.stringify(P.list) + ' / file ' + JSON.stringify(want));
+    const fleet = P.fleet || [];
+    ok(fleet.map(t => t.key).join() === want.map(n => 'list:' + n).join(),
+      'BETA: the Fleet displays the authored order', P.fleetErr || fleet.map(t => t.key).join());
+    ok(fleet.some(t => t.key === 'list:111' && t.cls === 'wip'), 'BETA: Risen is displayed as work in progress');
     ok(P.cands === 0, 'BETA: the candidates picker is empty (no planes in progress)', 'candidates ' + P.cands);
     ok(P.isBetaFn && P.pool === 0, 'BETA: New Plane\'s official pool is empty and New Plane can ask the flag (its pools and authored recreations hidden)', 'pool ' + P.pool + ', isBeta ' + P.isBetaFn);
     firstCub(P, 'BETA');
@@ -161,7 +174,10 @@ console.log('BETA the normal page (no flag)');
     const menu = P.menu || [];
     ok(menu.includes('sandbox') && menu.includes('settings') && menu.length > 2, 'BETA: the normal mode menu keeps its other rows', JSON.stringify(menu));
     const L = new Set(P.lists || []);
-    ok(L.has('reproduction') && L.has('original') && L.has('wip'), 'BETA: the normal plane list is the player\'s classes, as before', JSON.stringify(P.lists));
+    ok(L.has('reproduction') && L.has('original') && L.has('wip'), 'the full list includes reproductions, originals and WIP', JSON.stringify(P.lists));
+    ok(Array.isArray(P.file) && JSON.stringify((P.list || []).slice(0, P.file.length)) === JSON.stringify(P.file) &&
+       P.extra && P.extra.length > 0 && P.extra.every(row => row[1] === 'wip'),
+       'the full list starts with the same official roster and categorizes extra rows as WIP');
     ok(P.cands > 0 && P.pool > 0, 'BETA: the normal page offers the candidates and the official pool', 'candidates ' + P.cands + ', pool ' + P.pool);
     firstCub(P, 'BETA (normal)');
   }

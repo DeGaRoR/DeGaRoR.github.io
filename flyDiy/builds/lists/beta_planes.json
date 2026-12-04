@@ -1,6 +1,0 @@
-{
- "what": "flydiy-beta-planes",
- "v": 1,
- "note": "BETA (3 Dec 2026, the user: 'I'd also want to author the plane list offered by default, and we need to hide the duplicate and WIP ones for that version'). The beta (beta.html, index.html?beta=1) offers exactly these rows of builds/lists/plane_lists.json (their n), in this order. PROPOSED: the 16 validated reproductions - the user edits the set.",
- "rows": [1, 2, 8, 9, 10, 11, 12, 25, 41, 47, 50, 53, 54, 61, 85, 97]
-}

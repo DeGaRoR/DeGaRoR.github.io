@@ -4,7 +4,7 @@
   "planes": [
     {"n":1,"list":"reproduction","name":"Piper Cub","reg":"F-BCUB","file":"builds/cub_2026-09-20_corrected.json","alike":"cub","thumb":"design:cub","note":"THE Piper Cub reproduction (the user 12 Nov, Q1: the validated Cub; the J-3-chord card, row 48, stays next until promoted)"},
     {"n":2,"list":"reproduction","name":"Jodel D112","reg":"F-PJDL","file":"builds/jodel_2026-09-20_corrected.json","alike":"jodel","thumb":"design:jodel"},
-    {"n":8,"list":"reproduction","name":"Chinook","reg":"C-ICHK","file":"builds/chinook_2026-09-21_corrected.json","alike":"chinook","thumb":"stock:chinook","note":"out of the test battery"},
+    {"n":8,"list":"original","name":"Chinook","reg":"C-ICHK","file":"builds/player/chinook_modified_2026-12-04.json","alike":"chinook","note":"The user's red Chinook modified. The previous benchmark is test copy 112."},
     {"n":9,"list":"reproduction","name":"Stearman-alike","reg":"40-1749","file":"builds/candidates/stearman_2026-10.json","alike":"stearman","thumb":"cand:stearman_2026-10.json"},
     {"n":10,"list":"reproduction","name":"Tiger Moth-alike","reg":"T7230","file":"builds/candidates/tigermoth_2026-10.json","alike":"tigermoth","thumb":"cand:tigermoth_2026-10.json"},
     {"n":11,"list":"reproduction","name":"Camel-alike","reg":"B6313","file":"builds/candidates/camel_2026-10.json","alike":"camel","thumb":"cand:camel_2026-10.json"},
@@ -95,6 +95,17 @@
     {"n":98,"list":"legacy","name":"Test copy: light metal Cessna with the STOL kit","file":"tools/fixtures/test_copies/cessna172_stol_kit.json","note":"a test copy (STORY-REVAMP, 23 Nov; moved here 24 Nov for CANON-CLEAN, A0): the retired list:40 light metal Cessna with the STOL kit and a larger elevator - a test build of the story pack's feasibility pool (tools/story_feas.js BUILDS, tools/mission_feas.js TEST_BUILDS), the user 23 Nov: \"maybe you can even build a quick one\". Never a player's plane"},
     {"n":99,"list":"legacy","name":"Test copy: Cessna 172 with the STOL kit","file":"tools/fixtures/test_copies/cessna172r_stol_kit.json","note":"a test copy (STORY-REVAMP, 23 Nov; moved here 24 Nov for CANON-CLEAN, A0): list:50's Cessna 172 with the STOL kit rows (slats, VGs, droop, tips) - a test build of the story pack's feasibility pool (tools/story_feas.js BUILDS, tools/mission_feas.js TEST_BUILDS). Never a player's plane"},
     {"n":100,"list":"legacy","name":"Test copy: the user's Lazair (Nov 24)","file":"tools/fixtures/test_copies/lazair_user_2026-11-24.json","note":"a test copy (WS-065, 29 Nov, A0-WAVEC): tools/fixtures/lazair_user_2026-11-24.json moved; GATE AIDS and GATE RADIALDIV read it"},
-    {"n":101,"list":"legacy","name":"Test copy: the user's Minimax (Nov 24)","file":"tools/fixtures/test_copies/minimax_derived_2026-11-24.json","note":"a test copy (WS-065, 29 Nov, A0-WAVEC): tools/fixtures/minimax_derived_2026-11-24.json moved; GATE AIDS reads it"}
+    {"n":101,"list":"legacy","name":"Test copy: the user's Minimax (Nov 24)","file":"tools/fixtures/test_copies/minimax_derived_2026-11-24.json","note":"a test copy (WS-065, 29 Nov, A0-WAVEC): tools/fixtures/minimax_derived_2026-11-24.json moved; GATE AIDS reads it"},
+    {"n":102,"list":"original","name":"Beaver","reg":"F-PGAR","file":"builds/player/beaver_2026-12-04.json"},
+    {"n":103,"list":"original","name":"Christen Eagle","reg":"D-EAGL","file":"builds/player/christen_eagle_2026-12-04.json"},
+    {"n":104,"list":"original","name":"Lazair","reg":"C-LAZA","file":"builds/player/lazair_2026-12-04.json"},
+    {"n":105,"list":"original","name":"Mini-Max","reg":"MINI86","file":"builds/player/minimax_2026-12-04.json"},
+    {"n":106,"list":"wip","name":"Spitfire (WIP)","reg":"RA   GE","file":"builds/player/spitfire_wip_2026-12-04.json"},
+    {"n":107,"list":"original","name":"Chinook STOL","reg":"C-IEKP","file":"builds/player/chinook_stol_2026-12-04.json"},
+    {"n":108,"list":"original","name":"Garage Touring Prototype","reg":"F-GARA","file":"builds/player/garage_touring_prototype_2026-12-04.json"},
+    {"n":109,"list":"original","name":"PA-28 Cherokee","reg":"K96NR","file":"builds/player/pa28_cherokee_2026-12-04.json"},
+    {"n":110,"list":"original","name":"Pipistrel Starter","reg":"F-PIPT","file":"builds/player/pipistrel_starter_2026-12-04.json"},
+    {"n":111,"list":"wip","name":"Risen","reg":"N86DN","file":"builds/player/risen_2026-12-04.json"},
+    {"n":112,"list":"legacy","name":"Test copy: Chinook reference","reg":"C-ICHK","file":"builds/chinook_2026-09-21_corrected.json","note":"The original Chinook benchmark for REAL-FIGURES and flight gates."}
   ]
 }

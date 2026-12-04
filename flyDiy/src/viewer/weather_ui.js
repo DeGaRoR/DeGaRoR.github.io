@@ -31,6 +31,8 @@ var WEATHER_UI = (function () {
   // A pick is a SET, not a mode: every row below stays live afterwards, and a
   // day that happens to match a preset lights its pill again.
   const PRESETS = [
+    { k: 'showcase', label: 'Showcase evening', title: '17:00 in midsummer, scattered cumulus, 1 kt along runway 13/31',
+      day: DAY_CLOCK.GAME_DAY },
     { k: 'calm', label: 'calm', title: 'Still air, a standard day',
       day: { wind: null, oatC: null, qnhPa: null, dewC: null, diurnalC: null, lapse: null, mixH: null, inversion: null, storm: null } },
     { k: 'breeze', label: 'light breeze', title: 'A steady 8 kt off the sea, the air standard',

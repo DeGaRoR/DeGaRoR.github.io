@@ -790,18 +790,18 @@ function garageInit(api) {
   // developer's only. The All planes screen (new_plane.js) reads it. A row opens like a candidate, unnamed with no plaque and an
   // empty log; a stock row as a stock design. A lab row (the seaplane switch, SEA-OFF) shows when the lab is on.
   const LISTS_FILE = 'builds/lists/plane_lists.json';
-  const BETA_FILE = 'builds/lists/beta_planes.json';   // BETA: the user's own list of the plane list's rows (n), in order
+  const OFFICIAL_FILE = 'builds/lists/official_planes.json';
   // BETA: the flag as welcome.js reads it (beta.html: ?beta=1, remembered as flydiy.beta)
   // (?beta=0 leaves the beta: the remembered flag cleared, as welcome.js does)
   const isBeta = () => { try { const q = (window.location && window.location.search) || '';
     // (the user 4 Dec, 'stuck in beta test mode': the beta is the ADDRESS only now - ?beta=1 - and the old remembered flag is cleared)
     localStorage.removeItem('flydiy.beta');
     return /[?&]beta=1(&|$)/.test(q); } catch (e) { return false; } };
-  let betaP = null;
-  const betaRows = () => {
-    if (!betaP) betaP = (typeof fetch === 'function' ? fetch(BETA_FILE).then(r => (r.ok ? r.json() : null)) : Promise.resolve(null))
+  let officialP = null;
+  const officialRows = () => {
+    if (!officialP) officialP = (typeof fetch === 'function' ? fetch(OFFICIAL_FILE).then(r => (r.ok ? r.json() : null)) : Promise.resolve(null))
       .then(j => (j && Array.isArray(j.rows) ? j.rows.map(Number).filter(Number.isFinite) : null), () => null);
-    return betaP;
+    return officialP;
   };
   const PLAYER_CLASSES = ['reproduction', 'story', 'original', 'wip'];
   let listsP = null;
@@ -812,16 +812,19 @@ function garageInit(api) {
       listsP.then(l => { if (!l.length) listsP = null; });
     }
     const dev = /dev\.html/.test((window.location && window.location.pathname) || '') || !!(window.WELCOME && window.WELCOME.mode && window.WELCOME.mode.dev);
-    // BETA (3 Dec, the user: "I'd also want to author the plane list offered by default, and we need to hide the duplicate and
-    // WIP ones for that version"): the beta offers EXACTLY builds/lists/beta_planes.json's rows, in its order (the user's
-    // pick); a file that cannot be read falls back to the player's lists
-    if (isBeta() && !dev)
-      return Promise.all([listsP, betaRows()]).then(([l, ids]) => {
-        if (!ids) return l.filter(p => p && PLAYER_CLASSES.includes(p.list) && labOk(p) && !p.rides).map(p => Object.assign({}, p, { note: '', tip: '' }));
-        const by = new Map(l.map(p => [p.n, p]));
-        return ids.map(n => by.get(n)).filter(p => p && !p.deleted).map(p => Object.assign({}, p, { note: '', tip: '' }));
-      });
-    return listsP.then(l => l.filter(p => p && (dev || (PLAYER_CLASSES.includes(p.list) && labOk(p) && !p.rides))).map(p => Object.assign({}, p, { note: dev ? p.note : '', tip: dev ? p.file || '' : '' })));
+    const visible = l => l.filter(p => p && (dev || (PLAYER_CLASSES.includes(p.list) && labOk(p) && !p.rides)));
+    const publicRow = (p, official) => Object.assign({}, p, { official, note: '', tip: '' });
+    if (dev && !isBeta()) return listsP.then(l => visible(l).map(p => Object.assign({}, p, { note: p.note, tip: p.file || '' })));
+    return Promise.all([listsP, officialRows()]).then(([l, ids]) => {
+      if (!ids) return isBeta() ? [] : visible(l).map(p => publicRow(p, false));
+      const by = new Map(l.map(p => [p.n, p]));
+      const official = ids.map(n => by.get(n)).filter(p => p && !p.deleted).map(p => publicRow(p, true));
+      if (isBeta()) return official;
+      const selected = new Set(ids);
+      const wip = visible(l).filter(p => !p.deleted && !selected.has(p.n))
+        .map(p => publicRow(Object.assign({}, p, { list: 'wip' }), false));
+      return official.concat(wip);
+    });
   };
   // CAR (13 Nov; the user's must-land list: "a ROBUST car detection: a vehicle kind on the save/spec, not a guess from its
   // shape ... cars live in builds/lists/vehicles.json ... put apart in the fleet manager"): THE VEHICLES LIST (FLAGSHIP's
