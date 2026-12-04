@@ -1,7 +1,7 @@
 {
  "what": "flydiy-thumbs",
  "v": 1,
- "baked": "2026-12-03",
+ "baked": "2026-12-04",
  "view": "profile/0.9/480x240",
  "thumbs": {
   "list:25": "list_25.webp",
@@ -70,6 +70,32 @@
   "cand:superpetrel_V4_2.json": "cand_superpetrel_V4_2.webp",
   "cand:tigermoth_2026-10.json": "cand_tigermoth_2026-10.webp",
   "cand:ugly_bi.json": "cand_ugly_bi.webp",
-  "list:38": "list_38.webp"
+  "list:38": "list_38.webp",
+  "list:102": "list_102.webp",
+  "list:103": "list_103.webp",
+  "list:104": "list_104.webp",
+  "list:105": "list_105.webp",
+  "list:106": "list_106.webp",
+  "list:107": "list_107.webp",
+  "list:108": "list_108.webp",
+  "list:109": "list_109.webp",
+  "list:10": "cand_tigermoth_2026-10.webp",
+  "list:110": "list_110.webp",
+  "list:111": "list_111.webp",
+  "list:12": "cand_dc3_2026-10.webp",
+  "list:13": "cand_stol_cub_showcase.webp",
+  "list:17": "cand_ugly_bi.webp",
+  "list:18": "cand_mosquito.webp",
+  "list:21": "cand_build_v8_pusher_2026-09-11.webp",
+  "list:22": "cand_flydiy-build_4_.webp",
+  "list:23": "cand_B-ITES.webp",
+  "list:27": "design_twinf.webp",
+  "list:2": "design_jodel.webp",
+  "list:57": "cand_pc6_drafting_2026-11-11.webp",
+  "list:58": "cand_pc6_floats_2026-11-13.webp",
+  "list:6": "cand_Twin_busher_floats_4b.webp",
+  "list:8": "list_8.webp",
+  "list:97": "cand_ls4_2026-11.webp",
+  "list:9": "cand_stearman_2026-10.webp"
  }
 }
