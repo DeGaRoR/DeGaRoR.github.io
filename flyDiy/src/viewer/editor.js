@@ -2061,7 +2061,9 @@ function editorInit(api) {
       // overlay, and the capture skips those.
       // `smoothing` (G144) is the third parked row: the resolve pass's tier.
       // Exempt in VIEW_KEEP — it is a RENDERER setting and moves no vertex.
-      rows: ['selection', 'clicking', 'smoothing', 'see inside',
+      // EDITOR-WINS 1c (the user 6 Dec: "Explode moves under Display"): the explode and the cutaway are display rows now
+      // (the rail's own `explode` item and the top bar's explode button are gone)
+      rows: ['selection', 'clicking', 'smoothing', 'see inside', 'explode', 'cutaway',
              'control cage', 'wireframe', 'section colours', 'curvature heat',
              'surface field', 'template step', 'canopy loops',
              'glass α', 'fuselage α', 'int skin α', 'structure α', 'cowl α', 'ghost cowl'] },
@@ -2085,9 +2087,6 @@ function editorInit(api) {
       // the hour, the date, the rate) and the mood follows the clock as it
       // always has (hangar.moodFor, each frame). The light rows sit under it.
       rows: ['lights', 'world lights', 'ground bounce'] },
-    { k: 'explode', label: 'explode', title: 'The build, taken apart',
-      icon: 'M9 2.4v4.2|M9 11.4v4.2|M2.4 9h4.2|M11.4 9h4.2|M7.4 7.4h3.2v3.2H7.4z',
-      rows: ['explode', 'cutaway'] },
     // G439 (A5): `measure` RETIRED (the user: "the dim box only measures the
     // fuselage, so it's pretty useless - retire this, and prefer a
     // length/wingspan on the top of the plaque where it already says 403 kg
@@ -2208,6 +2207,9 @@ function editorInit(api) {
     // a cabin section: the arch of the shell standing on its floor
     shell: 'M3.1 12.7V9.2a5.9 5.9 0 0 1 11.8 0v3.5z',
     seat: 'M7.3 11.9V8.4h1.2M7.3 11.9h3.4',
+    // EDITOR-WINS 1c: the pilot's shoulders (under a head at 9,7.3) and the closed cabin's window
+    pilot: 'M5.9 12.7v-.7a3.1 3.1 0 0 1 6.2 0v.7',
+    pane: 'M6.1 8.6a2.9 2.9 0 0 1 5.8 0',
     // G1710: the rail's own speaker (RAIL 'audio'), its waves, and the boombox: a case, two cones, the handle
     spk: 'M2.8 7h2.8l4-3.4v10.8l-4-3.4H2.8Z',
     waves: 'M12.4 6.4a3.6 3.6 0 0 1 0 5.2M14.4 4.4a6.4 6.4 0 0 1 0 9.2',
@@ -2239,34 +2241,8 @@ function editorInit(api) {
       },
       act: () => { if (window.EDIT_HISTORY) window.EDIT_HISTORY.redo(); } },
     // ---- G3724 (PHONE-GARAGE; the user, 25 Oct: "a button for cycling through the views", the top bar for every version):
-    // THE VIEWS. No `row`: the camera's framing presets are the rail's `camera` flyout's PILLS (buildCamera), not a row;
-    // this presses the same api.camera door with the next of them. The interior only with a pilot to look out of.
-    { k: 'views', state: 'the orbit camera framing (api.camera q / s / t / f / i)',
-      why: 'the framing presets the camera flyout offers as pills: they move the eye and nothing of the build, so no capture sees them',
-      view: () => {
-        const v = QVIEWS[qView] || QVIEWS[0];
-        return { on: false,
-          title: 'View: ' + v[0] + ' — click for the next (' + qViews().map(x => x[0]).join(', ') + ')',
-          icon: '<path d="M4 5.5h2.2l1-1.5h3.6l1 1.5H14a1 1 0 0 1 1 1V13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1Z"/>' +
-                '<path d="M9 11.6a2.1 2.1 0 1 0 0-4.2 2.1 2.1 0 0 0 0 4.2Z"/>' };
-      },
-      act: () => {
-        const L = qViews(), at = L.indexOf(QVIEWS[qView]);
-        const v = L[(at + 1) % L.length];
-        qView = QVIEWS.indexOf(v);
-        if (api.camera) api.camera(v[1]);
-      } },
-    // ---- G3722: THE EXPLODE (the user: "Give explode ... a button at the top. Clicking it gives the slider"): the rail's
-    // explode item (its `explode` and `cutaway` rows, borrowed) in a small card under the button; again closes it
-    { k: 'explode', row: 'explode',
-      view: () => {
-        const r = labelIndex().get('explode'), i = r && r.querySelector('input[type=range]');
-        const on = !!(i && +i.value > +i.min);
-        return { on: on || qPop === 'explode',
-          title: on ? 'Exploded — click for the slider' : 'Explode the build — click for the slider',
-          icon: '<path d="M9 2.4v4.2M9 11.4v4.2M2.4 9h4.2M11.4 9h4.2"/><path d="M7.4 7.4h3.2v3.2H7.4z"/>' };
-      },
-      act: () => qPopOpen(qPop === 'explode' ? null : 'explode') },
+    // (G3724's VIEWS button: retired by EDITOR-WINS 1c - the user 6 Dec, "DISPLAY menu: views": the display flyout's pills, EDITOR_VIEWS)
+    // (G3722's EXPLODE button: retired by EDITOR-WINS 1c - the user 6 Dec, "Explode moves under Display": the rail's display flyout)
     // ---- inside / outside -------------------------------------------------
     { k: 'inside', row: 'see inside',
       view: () => {
@@ -2278,10 +2254,12 @@ function editorInit(api) {
             : 'Exterior view — the aeroplane as it is covered',
           // OUTSIDE the shell is closed; INSIDE the same shell is dashed and
           // the seat behind it shows, which is what the switch does.
+          // EDITOR-WINS 1c (the user 6 Dec: "find a clearer icon"): INSIDE = the cabin's arch see-through (dashed) and the
+          // pilot in it, a head over shoulders; OUTSIDE = the arch closed with its window, nobody seen
           icon: on
             ? '<path d="' + QI.shell + '" stroke-dasharray="2.3 1.9"/>' +
-              '<path d="' + QI.seat + '"/>'
-            : '<path d="' + QI.shell + '"/>' };
+              '<circle cx="9" cy="7.3" r="1.55"/><path d="' + QI.pilot + '"/>'
+            : '<path d="' + QI.shell + '"/><path d="' + QI.pane + '"/>' };
       },
       act: () => {
         const c = $('xray');
@@ -2311,18 +2289,7 @@ function editorInit(api) {
     // loading or freeze, and a button should be available on the main interface. The functionality should also be
     // available for mobile"): THE BLUEPRINT VIEW, one press each way. No `row`: bp_view.js is a viewer layer over the
     // 3D view (the build's outline over its blueprint), it sets nothing of the build.
-    { k: 'bpview', state: 'BP_VIEW.isOpen (bp_view.js: a layer shown over the 3D view)',
-      why: 'a way of LOOKING at the build - its outline flat over its blueprint, side, top or front - drawn on a 2D layer ' +
-           'over the view; nothing of the build is set and no capture sees it',
-      view: () => {
-        const B = window.BP_VIEW, on = !!(B && B.isOpen());
-        return { on, off: !B,
-          title: on ? 'Blueprint view - click for the 3D view' : 'Blueprint view: the build as its outline over its blueprint (side, top, front)',
-          // a sheet with a plan view on it: the paper, the fuselage and the wing
-          icon: '<path d="M2.6 3.6h12.8v10.8H2.6z" stroke-dasharray="' + (on ? '0' : '2 1.4') + '"/>' +
-                '<path d="M9 5.4v7.2M5.2 8.4h7.6M7.4 12.2h3.2"/>' };
-      },
-      act: () => { const B = window.BP_VIEW; if (B) B.toggle(); syncQuick(); } },
+    // (the BLUEPRINT VIEW button: retired by EDITOR-WINS 1c - the display flyout's "blueprint view" switch, the same BP_VIEW.toggle)
     // ---- LIGHTS THAT CANNOT LIGHT (the user 4 Nov: "We need a warning for no electrics"): shown only while there is
     // something to say. No `row`: it reports the build (_cage_light.js lightWarnings), it sets nothing.
     { k: 'lightsWarn', state: 'CAGE_LIGHT.warnings (reads the build, keeps nothing)',
@@ -2350,54 +2317,33 @@ function editorInit(api) {
         return { on, off: !A || q0,
           title: !A ? 'This build has no sound'
             : q0 ? 'Sound is off for this page (?audio=0)'
-            : on ? 'Sound on — click to silence the game'
-            : next ? 'Sound on from the next page load — click to keep it off'
-            : 'Sound off — click to switch it on',
-          // the speaker with its waves; silenced, the same speaker struck through
-          icon: on || next ? '<path d="' + QI.spk + '"/><path d="' + QI.waves + '"/>'
-                           : '<path d="' + QI.spk + '"/><path d="M2.4 2.6l13.2 12.8"/>' };
+            : on ? 'Sound on' + (B && B.radio.playing() ? ', the radio playing' : '') + ' — click for the stations and the volumes; right-click or hold to silence the game'
+            : next ? 'Sound on from the next page load — click for the sound card; right-click or hold to keep it off'
+            : 'Sound off — click for the sound card (switch it on there); right-click or hold to switch it on',
+          // the speaker with its waves; silenced, the same speaker struck through; the radio playing, a note beside it
+          icon: (on || next ? '<path d="' + QI.spk + '"/><path d="' + QI.waves + '"/>'
+                            : '<path d="' + QI.spk + '"/><path d="M2.4 2.6l13.2 12.8"/>') +
+                (on && B && B.radio.playing() ? '<circle cx="14.6" cy="14.2" r="1.3"/><path d="M15.9 14.2V9.6l1.4.6"/>' : '') };
       },
-      act: () => {
+      // EDITOR-WINS 1c (the user 6 Dec: "sound with the radio merged in (one button: on/off, stations, volume)"): a click
+      // opens the boombox's own card under the button (G3723's radio card: the sound on/off, the stations, the volumes);
+      // a right-click or a hold is the old click, the sound on or off. With no boombox (no page) the click is that too.
+      // (window globals only: GATE BOOMBOX runs QUICK alone in a vm)
+      act: function (btn) {
+        const A = window.AUDIO, B = window.BOOMBOX;
+        if (!A) return;
+        if (B && B.isOpen) { B.close(); return; }
+        if (B && B.openAt) { if (window.EDITOR_QUICK_POP) window.EDITOR_QUICK_POP(null); if (B.openAt(btn)) return; }
+        this.alt();   // (no card: the sound on / off, the one switch below)
+      },
+      alt: () => {
         const A = window.AUDIO, B = window.BOOMBOX;
         if (!A) return;
         const on = B ? B.radio.soundOn() || B.radio.soundNext() : A.state !== 'off';
         if (B) B.radio.setSound(!on); else A.enable(!on);
+        if (B && B.isOpen && B.refresh) B.refresh();
       } },
-    // ---- the radio --------------------------------------------------------
-    // No `row` either: the station is music.js's own state (flydiy.audio.station), the sound panel's `station` select
-    // is AUDIO_MUSIC's row, not a rail row. A click: music if there was none (the sound on, music in the garage on -
-    // OFF by default, so asking for music is what turns it on), else the next station (stepStation: [ / ]'s door).
-    // A right-click or a long press: the radio off.
-    { k: 'radio', state: 'AUDIO_MUSIC.station (flydiy.audio.station)',
-      why: 'the radio\'s station: music.js\'s own state, stepped by the same stepStation the [ and ] keys call; music in ' +
-           'the garage is a sound setting, and nothing the camera or the capture sees',
-      view: () => {
-        const M = window.AUDIO_MUSIC, B = window.BOOMBOX;
-        if (!M || !B) return { on: false, off: true, title: 'This build has no radio', icon: '<path d="' + QI.box + '"/>' };
-        const on = B.radio.playing();
-        const st = M.station, name = B.radio.label(st === 'off' ? M.lastStation : st);
-        return { on, off: false,
-          title: on ? 'Radio: ' + name + ' — click for the stations and the volume; right-click or hold to switch it off'
-            : 'Radio off — click to play ' + name + ' and open the stations and the volume',
-          // the boombox; playing, its two cones are sounding (solid), off they are dashed
-          icon: '<path d="' + QI.box + '"/>' +
-                '<circle cx="5.9" cy="10.6" r="2"' + (on ? '' : ' stroke-dasharray="1.6 1.4"') + '/>' +
-                '<circle cx="12.1" cy="10.6" r="2"' + (on ? '' : ' stroke-dasharray="1.6 1.4"') + '/>' };
-      },
-      // G3723 (the user: "a single button with the radio, and pop up a little menu where we can also turn it off"): the
-      // boombox's own card (stations, volumes, off), pinned under the button - one radio card, wherever it is opened from
-      // (the act names only window globals: GATE BOOMBOX runs QUICK alone in a vm. With no music the press also plays it;
-      // no card to open - no page - it is the old next station.)
-      act: btn => {
-        const B = window.BOOMBOX;
-        if (!B) return;
-        if (B.isOpen) { B.close(); return; }
-        if (window.EDITOR_QUICK_POP) window.EDITOR_QUICK_POP(null);
-        const was = B.radio.playing();
-        if (!was) B.radio.next();
-        if (!(B.openAt && B.openAt(btn)) && was) B.radio.next();
-      },
-      alt: () => { const B = window.BOOMBOX; if (B) B.radio.off(); } },
+    // (G3723's RADIO button: merged into SOUND by EDITOR-WINS 1c - the user 6 Dec, "sound with the radio merged in (one button: on/off, stations, volume)")
     // ---- the time ---------------------------------------------------------
     // 2026-09-20: it pressed the CLOCK (the next preset on the day's own almanac). TIME-CONTROLS (A0 2 Nov, the user: "a
     // single new icon on top ... that pops up a menu, with proper time controls"): the same button - its place on the
@@ -2839,6 +2785,7 @@ function editorInit(api) {
       head.textContent = t.head || t.title;   // G760: a short head where the tooltip says more
     } else if (fly) fly.hidden = true;
     if (t.k === 'camera') buildCamera(body);
+    if (t.k === 'display') buildDisplayTop(body);   // EDITOR-WINS 1c: the views and the blueprint view, off the top bar
     if (t.k === 'controls') buildControls(body);
     if (t.k === 'graphics') buildGraphics(body);   // GFX, in its seven folds (G760)
     if (t.k === 'audio' && window.AUDIO) window.AUDIO.mount(body, Object.assign(railRows(), { refresh: () => openFly('audio') }));   // G1600
@@ -3049,6 +2996,45 @@ function editorInit(api) {
     row('a controller', 'press a button on it first');
   }
 
+  // EDITOR-WINS 1c (the user 6 Dec via A0: "DISPLAY menu: views, explode, blueprint view (moved out of the bar)"): the top
+  // bar's VIEWS and BLUEPRINT VIEW buttons became the head of the display flyout - the framing presets as pills (the one
+  // EDITOR_VIEWS door, the interior only with a pilot) and the blueprint view's own switch (BP_VIEW.toggle, the old
+  // button's door; data-q="bpview" kept for tools/bp_view_rig.js). Explode is a borrowed row below them (RAIL rows).
+  function buildDisplayTop(body) {
+    const wrap = document.createElement('div');
+    wrap.className = 'edCam edViews';
+    const cur = (QVIEWS[qView] || QVIEWS[0])[1];
+    for (const v of QVIEWS) {
+      const b = document.createElement('button');
+      b.className = 'pill' + (v[1] === cur ? ' on' : '');
+      b.textContent = v[0]; b.dataset.v = v[1];
+      if (v[1] === 'i' && !window.CAGE_CREW_EYE) { b.disabled = true; b.title = 'No pilot in this build - turn the crew layer on (Cabin fit → fitted)'; }
+      b.onclick = () => { setView(v[0]); for (const x of wrap.querySelectorAll('[data-v]')) x.classList.toggle('on', x === b); };
+      wrap.appendChild(b);
+    }
+    body.appendChild(wrap);
+    const B = window.BP_VIEW;
+    if (B) {
+      const r = document.createElement('div'); r.className = 'r';
+      r.innerHTML = '<span class="k" title="the build as its outline, flat over its blueprint (side, top, front) - a way of ' +
+        'looking; nothing of the build is set">blueprint view</span><button class="pill" data-q="bpview"></button>';
+      const b = r.querySelector('button');
+      const paint = () => { const on = !!B.isOpen(); b.textContent = on ? 'on' : 'off'; b.classList.toggle('on', on); };
+      b.onclick = () => { B.toggle(); paint(); syncQuick(); };
+      paint();
+      body.appendChild(r);
+    }
+  }
+  // the framing door by its pill's name ('3/4 front', 'side', 'plan', 'nose', 'interior'); false if there is no such view
+  // here (the interior without a pilot). Rigs (plane_shot, phone_still, GATE GARAGEBUGS) press it instead of a button.
+  function setView(label) {
+    const v = qViews().filter(x => x[0] === label)[0];
+    if (!v) return false;
+    qView = QVIEWS.indexOf(v);
+    if (api.camera) api.camera(v[1]);
+    return true;
+  }
+  window.EDITOR_VIEWS = { list: () => qViews().map(v => v[0]), at: () => (QVIEWS[qView] || QVIEWS[0])[0], set: setView };
   function buildCamera(body) {
     const wrap2 = document.createElement('div');
     wrap2.className = 'edCam';
@@ -3076,7 +3062,7 @@ function editorInit(api) {
       } else if (key === 'i') {
         b.title = 'Look out of the pilot’s eyes. Drag to look around.';
       }
-      b.onclick = () => { if (api.camera) api.camera(key); if (syncRes) syncRes(); };
+      b.onclick = () => { const q = QVIEWS.findIndex(x => x[1] === key); if (q >= 0) qView = q; if (api.camera) api.camera(key); if (syncRes) syncRes(); };
       wrap2.appendChild(b);
     }
     body.appendChild(wrap2);

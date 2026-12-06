@@ -47,7 +47,7 @@
   if (!W) return;
   const TABLE = {
     desktop: { boot: 'full', fly: 'roll', ui: 'desk', preset: null, rail: null, benchOff: null, room: 'shed', fx: 'full', scale: null },
-    phone: { boot: 'garage', fly: 'testfield', ui: 'touch', preset: 'laptop', rail: ['camera', 'display', 'explode', 'graphics'],
+    phone: { boot: 'garage', fly: 'testfield', ui: 'touch', preset: 'laptop', rail: ['camera', 'display', 'graphics'],   /* (EDITOR-WINS 1c: explode is in display) */
              benchOff: ['xwind', 'load', 'hydro'], room: 'studio', fx: 'few', scale: null, trip: 'reload' },
   };
   // WS-086 + WS-096 (MOBILE-LOOP 3, 29 Nov 2026; the user: "one loading sequence instead of two successive screens, with

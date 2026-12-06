@@ -38,7 +38,7 @@ const MEASURE = `(async (N, BASE_MS) => {
     return () => { run = false; return d; }; };
   const stat = d => { const s = d.slice(2).sort((a, b) => a - b); return { frames: s.length, max: +s[s.length - 1].toFixed(1),
     p95: +s[Math.floor(s.length * 0.95)].toFixed(1), median: +s[Math.floor(s.length / 2)].toFixed(1) }; };
-  const B = window.BP_VIEW, btn = () => document.querySelector('#edView button[data-q="bpview"]');
+  const B = window.BP_VIEW, btn = () => document.querySelector('#edView button[data-q="bpview"]') || (document.querySelector('#edRail [data-f="display"]') || { click() {} }).click() || document.querySelector('#edView button[data-q="bpview"]');   // (EDITOR-WINS 1c: the switch lives in the display flyout)
   if (!btn()) return { error: 'no top-bar button' };
   if (B.isOpen()) btn().click();
   await sleep(1500);
@@ -132,7 +132,7 @@ const MEASURE = `(async (N, BASE_MS) => {
         res[mode].selfMs = [...self.entries()].sort((x, y) => y[1] - x[1]).slice(0, 25).map(([k, v]) => k + ' ' + v.toFixed(0));
       }
       // the three views, through the top bar's button and the view tabs
-      await ev(`document.querySelector('#edView button[data-q="bpview"]').click()`);
+      await ev(`(document.querySelector('#edView button[data-q="bpview"]') || (document.querySelector('#edRail [data-f="display"]').click(), document.querySelector('#edView button[data-q="bpview"]'))).click()`);
       for (const v of ['side', 'top', 'front']) {
         await ev(`window.BP_VIEW.setView('${v}'); document.querySelectorAll('#bpvBar button').forEach(b => { if (b.textContent === 'snap') b.click(); })`);
         await sleep(1800); await shot(mode + '_bp_' + v);
