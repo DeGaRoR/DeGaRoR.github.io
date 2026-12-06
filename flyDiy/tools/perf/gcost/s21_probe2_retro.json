@@ -1,0 +1,30 @@
+{
+ "url": "http://localhost:8591/flyDiy/dev.html?gfx=retro",
+ "preset": "retro",
+ "day": "",
+ "size": [
+  1920,
+  1080
+ ],
+ "frames": 20,
+ "at": "2026-10-07T19:40:44.992Z",
+ "rows": [
+  {
+   "rep": 0,
+   "view": "stand",
+   "variant": "base",
+   "strip": [],
+   "knobs": {},
+   "how": "same (439 ms to flow)",
+   "splat": "R  lean",
+   "frameGpuMs": 9.65,
+   "fps": 91.91,
+   "draws": 1022,
+   "mtris": 9.65,
+   "groundMs": 4.5,
+   "groundN": 15,
+   "gdraws": 167
+  }
+ ],
+ "errs": []
+}

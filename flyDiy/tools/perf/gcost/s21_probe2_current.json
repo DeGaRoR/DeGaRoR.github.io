@@ -1,0 +1,30 @@
+{
+ "url": "http://localhost:8591/flyDiy/dev.html?gfx=current",
+ "preset": "current",
+ "day": "",
+ "size": [
+  1920,
+  1080
+ ],
+ "frames": 20,
+ "at": "2026-10-07T19:42:00.229Z",
+ "rows": [
+  {
+   "rep": 0,
+   "view": "stand",
+   "variant": "base",
+   "strip": [],
+   "knobs": {},
+   "how": "same (499 ms to flow)",
+   "splat": "R ",
+   "frameGpuMs": null,
+   "fps": 81.07,
+   "draws": 1019,
+   "mtris": 18.88,
+   "groundMs": 5.7,
+   "groundN": 15,
+   "gdraws": 167
+  }
+ ],
+ "errs": []
+}
