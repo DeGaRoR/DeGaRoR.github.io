@@ -22665,6 +22665,15 @@
     // loading's rig COMPUTED - to their end, unwatched; `cb` once with the verdict's input
     hydroQuick: cb => hydroQuick(cb),
     loadQuick: cb => startLoadQuick(cb),
+    // USER 6 Dec (bench-one-1): THE WING LOADING, SOLVED - the bench check's line (bench.js benchLines): the aeroplane as the
+    // quick rig builds it (buildGen of the spec), its sandbag case as static equilibria (66_gen_cert genLoadStatic), milliseconds
+    loadStatic: () => {
+      if (!genSpec) return { error: 'no aeroplane on the stand' };
+      if (typeof genLoadStatic !== 'function') return { error: 'no static solver in this build' };
+      const d = buildGen(JSON.parse(JSON.stringify(genSpec)));
+      return genLoadStatic(d, { material: (genSpec.fuselage && genSpec.fuselage.material) || undefined,
+                                wingMaterial: typeof genSurfKey === 'function' ? genSurfKey(genSpec, 'wing', 0) : undefined });
+    },
     // the export the bench needs before it measures anything — the same one
     // rolling out uses, so a test and a flight can never read different builds
     sync: () => syncBuild(),

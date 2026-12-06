@@ -311,7 +311,9 @@ function genCertBack(S, f) {
 // by 3-4 %. Modified Newton on the one factorisation: u += K0^-1 r(u), r the loads plus every member's
 // k (|x_b - x_a| - L0) along its CURRENT direction (a wire slack carries nothing: 30_solver's law), the clusters' pull
 // toward their rigid fit (linear: they barely turn) and the regularisation; to a micrometre or 40 rounds
-function genCertForces(sysOf, F) {
+// (bench-one-1: `cap` - optional, Float64Array(nb * 2): each member's tension and compression caps, the force it carries
+//  at most (perfectly plastic past it; its tangent the geometric part alone). Without it, every bit as before)
+function genCertForces(sysOf, F, cap) {
   const S = sysOf(null); if (!S) return null;
   const def = S.def, n = F.length / 3, dof = S.dof, B = def.beams, P = S.X, N = S.N;
   const u = new Float64Array(n * 3), x = new Float64Array(n * 3), r = new Float64Array(N);
@@ -328,6 +330,7 @@ function genCertForces(sysOf, F) {
       const L = Math.hypot(ex, ey, ez) || 1e-9; ex /= L; ey /= L; ez /= L;
       let Fb = k * (L - S.Lb[bi] * (1 - (b.pre || 0)));
       if (b.tens && Fb < 0) Fb = 0;
+      if (cap) { const ct = cap[bi * 2], cc = cap[bi * 2 + 1]; if (Fb > ct) Fb = ct; else if (Fb < -cc) Fb = -cc; }
       out[bi] = Fb; E[bi * 4] = ex; E[bi * 4 + 1] = ey; E[bi * 4 + 2] = ez; E[bi * 4 + 3] = L;
       const da = dof[a3], db = dof[b3];
       if (da >= 0) { r[da] += Fb * ex; r[da + 1] += Fb * ey; r[da + 2] += Fb * ez; }
@@ -373,7 +376,8 @@ function genCertForces(sysOf, F) {
       if (!(k > 0)) continue;
       if (b.tens && out[bi] <= 0) continue;
       const e = [E[bi * 4], E[bi * 4 + 1], E[bi * 4 + 2]], g = out[bi] / E[bi * 4 + 3];
-      for (let q = 0; q < 3; q++) for (let c = 0; c < 3; c++) blk[q * 3 + c] = k * e[q] * e[c] + g * ((q === c ? 1 : 0) - e[q] * e[c]);
+      const kk = (cap && (out[bi] >= cap[bi * 2] || out[bi] <= -cap[bi * 2 + 1])) ? k * 1e-4 : k;   // (at its cap: plastic)
+      for (let q = 0; q < 3; q++) for (let c = 0; c < 3; c++) blk[q * 3 + c] = kk * e[q] * e[c] + g * ((q === c ? 1 : 0) - e[q] * e[c]);
       for (const [ia, ib, sg] of [[b.a, b.a, 1], [b.b, b.b, 1], [b.a, b.b, -1], [b.b, b.a, -1]])
         for (let q = 0; q < 3; q++) { const dr = dof[ia * 3 + q]; if (dr < 0) continue;
           for (let c = 0; c < 3; c++) { const dc = dof[ib * 3 + c]; if (dc >= 0) K[dr * N + dc] += sg * blk[q * 3 + c]; } }
@@ -527,7 +531,134 @@ function genCertBenchPose(def) {
     const o = i * 3, dx = P[o] - cx, dy = P[o + 1] - cy, dz = P[o + 2] - cz, k = 2 * (a[0] * dx + a[1] * dy + a[2] * dz);
     P[o] = cx + k * a[0] - dx; P[o + 1] = cy + k * a[1] - dy; P[o + 2] = cz + k * a[2] - dz;
   }
+  // (bench-one-1: the inverted body's up axis, the rig's `rise` axis - turned 180 deg about body x, up becomes -up)
+  const up = sim.axes()[1]; P.up = [-up[0], -up[1], -up[2]];
   return P;
+}
+// THE WING LOADING, SOLVED (USER 6 Dec: "a quick calculation for the wings and the structure integrity, without
+// simulation"; PERF-LEAD bench-one-1). The bench case here - the rig's own pose, trestles, bags and true box - solved as
+// three static equilibria of the lattice's own force law (genCertForces: the factorised stiffness, then Newton on the
+// tangent, the bent geometry and the slack wires included): the wing under its own 1 g (the rig's jig datum), at the
+// limit and at the ultimate. It reports the rig's own numbers (65_gen_loadtest's state): the tip's rise along the
+// inverted body's up axis from the datum, in % of the semispan, and the worst member's peak force against the yield
+// proxy (one area a class, the wing class on the wing's material). What a static solve cannot see is the damage layer
+// letting a member go (the rig's BROKE UP); the free test to destruction keeps that (bench_worker, cfg.destroy).
+// genLoadStatic(def, { material, wingMaterial, limit, ult }) -> { ok, why, done, limitPct, ultPct, limitYield, ultYield,
+//   worstCls, worstBeam, defl, semi, verdict, static: true, ms, iters }
+function genLoadStatic(def, cfg) {
+  cfg = cfg || {};
+  const now = () => (typeof performance !== 'undefined' ? performance : Date).now(), t0 = now();
+  const LIM = cfg.limit == null ? GEN_LOAD_LIMIT : cfg.limit, ULT = cfg.ult == null ? GEN_LOAD_ULT : cfg.ult;
+  const st = genLoadStations(def, 0);
+  const res = { ok: true, why: null, done: true, static: true, limitPct: null, ultPct: null, limitYield: null, ultYield: null,
+                worstCls: null, worstBeam: -1, defl: null, semi: 1, verdict: null, ms: 0, iters: 0 };
+  if (st.length < 2) { res.ok = false; res.why = 'no WF/WR spar stations (the wing has no tagged truss on this airframe)'; return res; }
+  if (st.some(s => s.r < 0)) { res.ok = false; res.why = 'no WR node to pair with the WF stations'; return res; }
+  const root = st[0], tip = st[st.length - 1];
+  res.semi = def.nodes[tip.f].p[2];
+  const b0 = genCertBench(def, 0);
+  if (!b0) { res.ok = false; res.why = 'no wing strips to lay the bags on'; return res; }
+  const kT = b => (b.kTrue != null ? b.kTrue : b.k);
+  let S = null;
+  const sys = () => S || (S = genCertSystem(def, { kOf: kT, sub: genCertSubsTrue(def), pinned: b0.pinned, pos: b0.pos }));
+  const solve = nz => { const bc = nz === 0 ? b0 : genCertBench(def, nz), out = genCertForces(sys, bc.F); if (out) res.iters += out.iters || 0; return out; };
+  const up = b0.pos.up;
+  const riseOf = out => st.map(s => { let r = 0;
+    for (let j = 0; j < 3; j++) r += (out.U(s.f * 3 + j) - out.U(root.f * 3 + j) + b0.pos[s.f * 3 + j] - b0.pos[root.f * 3 + j]) * up[j];
+    return r; });
+  // the yield proxy, the rig's own (65_gen_loadtest yieldPct)
+  const MAT = (typeof GEN_MATERIALS !== 'undefined' && cfg.material) ? GEN_MATERIALS[cfg.material] : null;
+  const WM = cfg.wingMaterial == null ? null : (typeof cfg.wingMaterial === 'string'
+    ? ((typeof GEN_SURF_MATERIALS !== 'undefined' && GEN_SURF_MATERIALS[cfg.wingMaterial]) || null) : cfg.wingMaterial);
+  const yieldOf = out => {
+    if (!MAT || !MAT.phys) return null;
+    const peak = {};
+    def.beams.forEach((bm, bi) => { const cls = bm.cls || (bm.gear ? 'gear' : 'chassis'), F = Math.abs(out[bi]);
+      const g = peak[cls] || (peak[cls] = { F: 0, bi: -1 }); if (F > g.F) { g.F = F; g.bi = bi; } });
+    const tSec = (typeof GEN_RULES !== 'undefined' && GEN_RULES.tailSection != null) ? GEN_RULES.tailSection : 0.5;
+    let worst = null;
+    for (const cls in peak) {
+      const R = ((cls === 'wing' || cls === 'tail') && WM && WM.phys && WM.lin) ? WM : MAT;
+      const linC = R.lin[cls] != null ? R.lin[cls] : (cls === 'tail' ? tSec * R.lin.wing : null);
+      if (!linC) continue;
+      const pct = 100 * peak[cls].F / (R.phys.sigY * (linC / R.phys.rho));
+      if (!worst || pct > worst.pct) worst = { cls, pct, bi: peak[cls].bi };
+    }
+    return worst;
+  };
+  const o0 = solve(0), oL = solve(LIM), oU = solve(ULT);
+  const bad = o => !o || !(o.conv < 1e-3) || !st.every(s => isFinite(o.U(s.f * 3 + 1)));
+  if (bad(o0) || bad(oL) || bad(oU)) {
+    res.ok = false; res.verdict = 'NOT SOLVED';
+    res.why = 'the static equilibrium did not converge (a mechanism in the wing: a slack or missing member)';
+  } else {
+    const r0 = riseOf(o0), rL = riseOf(oL), rU = riseOf(oU), k = st.length - 1;
+    res.defl = rU.map((v, i) => 100 * (v - r0[i]) / res.semi);
+    res.limitPct = 100 * (rL[k] - r0[k]) / res.semi;
+    res.ultPct = res.defl[k];
+    const wL = yieldOf(oL), wU = yieldOf(oU);
+    if (wL) res.limitYield = wL.pct;
+    if (wU) { res.ultYield = wU.pct; res.worstCls = wU.cls; res.worstBeam = wU.bi; }
+    res.verdict = res.ultYield !== null && res.ultYield >= 100 ? 'HELD — over yield' : 'HELD';
+    // THE MEMBERS' OWN LIMITS (the damage layer, DMG-D1a, when it is on - as the rig's sim has it: params.damage, the page's
+    // switch, GEN_DAMAGE_DEFAULT): a damage-on sim stamps each member's break forces on its own members (30_solver dmgMember:
+    // fu in tension, fc0 in compression - the crush or the tube's Euler load, whichever is lower; a seam's, a glue line's,
+    // a laminate's scatter, all seeded on the build). A member whose force at the ULTIMATE reaches its limit is the rig's
+    // BROKE UP; the load it goes at is read off the ramp (the forces grow with the bags from the 1 g datum)
+    const dmgOn = (def.params && def.params.damage != null) ? def.params.damage === true
+      : typeof FLYDIY_DAMAGE === 'boolean' ? FLYDIY_DAMAGE : (typeof GEN_DAMAGE_DEFAULT !== 'undefined' && GEN_DAMAGE_DEFAULT === true);
+    if (dmgOn && typeof GEN_CRASH !== 'undefined') {
+      // (the limits are stamped on the SIM's own members - makeSim's copies of def.beams, the order kept). THE MEMBER LAW, as
+      // the solver's (30_solver dmgMember / the beam loop): in tension a member yields at fy0 and breaks past its plastic
+      // strain etu (a brittle one - etu 0, a fitting, a glue line - at once); in compression it crushes at fc0 (the crush or
+      // the tube's Euler load) and kinks past its plastic shortening ecu. So the ultimate is solved again with every member
+      // CAPPED at its yield / crush force (it carries that and no more: the load goes round it, as on the rig), and a member
+      // is broken only once its plastic strain passes its own travel
+      const DS = makeSim(Object.assign({}, def, { cert: null, params: Object.assign({}, def.params, { damage: true }) }), null);
+      const nb = DS.beams.length, cap = new Float64Array(nb * 2);
+      let any = false;
+      DS.beams.forEach((b, bi) => {
+        cap[bi * 2] = b.fy0 > 0 && isFinite(b.fy0) ? b.fy0 : Infinity; cap[bi * 2 + 1] = b.fc0 > 0 && isFinite(b.fc0) ? b.fc0 : Infinity;
+        if (oU[bi] > cap[bi * 2] || -oU[bi] > cap[bi * 2 + 1]) any = true;
+      });
+      let first = null;
+      if (any) {
+        // the ramp in steps (the plastic path depends on the order members reach their caps): the bags from the limit up
+        const steps = [LIM, (LIM + ULT) / 2, ULT];
+        for (const nz of steps) {
+          const bc = genCertBench(def, nz), out = genCertForces(sys, bc.F, cap);
+          // (a plastic solve that stops short of its micrometre - members chattering at their caps - is a collapse only when the
+          //  wing has really run away: its tip past the bench's cap of the semispan; otherwise it is yielding and held, as the rig)
+          if (!out) { first = { at: nz, bi: -1, cls: 'wing', how: 'collapse', seam: null }; break; }
+          if (!(out.conv < 1e-3)) { const rN = riseOf(out), tipN = 100 * (rN[rN.length - 1] - r0[r0.length - 1]) / res.semi;
+            if (!isFinite(tipN) || tipN > (cfg.tipCap || 15)) { first = { at: nz, bi: -1, cls: 'wing', how: 'collapse', seam: null }; break; } }
+          const x = i => b0.pos[i] + out.U(i);
+          DS.beams.forEach((b, bi) => {
+            if (first && first.at <= nz) return;
+            const k = kT(def.beams[bi]); if (!(k > 0)) return;
+            const L0 = S.Lb[bi] * (1 - (def.beams[bi].pre || 0));
+            const L = Math.hypot(x(b.b * 3) - x(b.a * 3), x(b.b * 3 + 1) - x(b.a * 3 + 1), x(b.b * 3 + 2) - x(b.a * 3 + 2));
+            const e = (L - L0) / L0, Fq = out[bi];
+            if (Fq >= cap[bi * 2] && e > 0) {
+              const ep = e - cap[bi * 2] / (k * L0), travel = (b.etu > 0 && b.fu > b.fy0) ? b.etu : 0;
+              if (ep > travel) first = { at: nz, bi, cls: b.cls || (b.gear ? 'gear' : 'chassis'), how: 'tension', seam: b.seam || null };
+            } else if (-Fq >= cap[bi * 2 + 1] && e < 0) {
+              const ep = -e - cap[bi * 2 + 1] / (k * L0), travel = b.ecu > 0 ? b.ecu : 0;
+              if (ep > travel) first = { at: nz, bi, cls: b.cls || (b.gear ? 'gear' : 'chassis'), how: 'compression', seam: b.seam || null };
+            }
+          });
+          if (first) break;
+        }
+      }
+      if (first) {
+        res.verdict = 'BROKE UP'; res.breakAt = first.at; res.breakFirst = first;
+        res.why = first.how === 'collapse' ? 'the wing gives way (no equilibrium) by ' + first.at.toFixed(1) + ' g'
+                : 'a ' + first.cls + ' member ' + (first.seam ? '(its ' + first.seam + ') ' : '') + (first.how === 'tension' ? 'tears' : 'kinks') + ' past its own travel by ' + first.at.toFixed(1) + ' g';
+      }
+    }
+  }
+  res.ms = now() - t0;
+  return res;
 }
 function genCertBench(def, nz) {
   const n = def.nodes.length, wingTag = {};

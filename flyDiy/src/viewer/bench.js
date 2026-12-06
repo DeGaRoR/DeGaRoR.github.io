@@ -195,17 +195,119 @@ function benchHydroVerdict(r) {
   };
 }
 
+// THE HOT DAY (G72; a line of the bench check since USER 6 Dec): the same take-off and climb, out of a hot mountain strip,
+// against the generator's own flyableCircuit bar (0.3 m/s, 1100 m). ADVISORY (G107): "works hot and high" is a capability,
+// not airworthiness - said, never withholding the certificate. Its verdict and messages are the retired row's, word for word.
+function benchDaltVerdict(d) {
+  if (!d) return { verdict: 'not measurable', ok: false };
+  const hot = d.cases.filter(c => c.id === 'hot')[0];
+  if (!hot) return { verdict: 'not measurable', ok: false };
+  const climbs = (hot.climbRate || 0) >= 0.3 && (hot.TORun || 0) <= 1100;
+  const why = [];
+  if ((hot.climbRate || 0) < 0.3) why.push('climbs ' + benchNum(hot.climbRate, 2) + ' m/s');
+  if ((hot.TORun || 0) > 1100) why.push('needs ' + benchNum(hot.TORun, 0) + ' m');
+  return {
+    verdict: climbs ? 'WORKS HOT AND HIGH' : 'SEA LEVEL ONLY — ' + why.join(', '),
+    ok: climbs,
+    note: benchNum(hot.densAlt, 0) + ' m density altitude: ' + benchNum(hot.TORun, 0) + ' m take-off, '
+        + benchNum(hot.climbRate, 2) + ' m/s climb on ' + benchNum((hot.power || 1) * 100, 0) + '% power · service ceiling '
+        + (d.serviceCeiling == null ? 'above ' + benchNum(d.ceilingCap, 0) + ' m, which is as far as this model will claim'
+                                    : benchNum(d.serviceCeiling, 0) + ' m'),
+    fix: climbs ? '' : 'thin air takes power and lift together: weight off first, then installed power; a turbocharged or '
+       + 'electric powerplant holds its output with height.',
+  };
+}
+// THE BENCH CHECK'S LINES (USER 6 Dec, bench-one-1): the rows that were their own tests, read into the one report - each
+// { id, name, verdict, ok, advisory, note, why, fix, warn }. The wing and the structure GATE the certificate (as the wing
+// loading row did); the hot day and the crosswind are said (advisory, as they were: the crosswind's number is the design
+// check's own rudder row, the one the contracts read - 72_accept xwindKt). `r` is the bench check's result, changed in place.
+function benchLines(api, r) {
+  const lines = [];
+  // THE WING AND THE STRUCTURE, SOLVED (genLoadStatic through app.js api.loadStatic): the rig's verdict rule on its numbers
+  // (a caller with no solver - a tool's stub api - gets the report without the wing's line, never a fail it did not measure)
+  const hasL = typeof api.loadStatic === 'function';
+  let L = null;
+  try { L = hasL ? api.loadStatic() : null; } catch (e) { L = { error: e.message }; }
+  const lv = !L ? { verdict: 'not measured', ok: false, note: 'no wing to load' }
+    : L.error ? { verdict: 'not measured', ok: false, note: L.error }
+    : L.verdict === 'NOT SOLVED' ? { verdict: 'NOT SOLVED', ok: false, why: L.why, fix: 'a member the wing needs is missing or slack: the wing page\'s fixation and construction' }
+    : L.ok === false ? { verdict: 'not measured', ok: false, note: L.why || 'no wing to load' }
+    : benchLoadVerdict(L);
+  if (hasL) lines.push({ id: 'load', name: 'Wing and structure', verdict: lv.verdict, ok: !!lv.ok, note: lv.note || '', why: lv.why || '', fix: lv.fix || '', warn: lv.warn || '' });
+  if (L && !L.error) r.load = { limitPct: L.limitPct, ultPct: L.ultPct, ultYield: L.ultYield, worstCls: L.worstCls, ms: L.ms, static: true };
+  // THE HOT DAY
+  let D = null;
+  try { D = typeof api.densAlt === 'function' ? api.densAlt() : null; } catch (e) { D = null; }
+  const dv = benchDaltVerdict(D);
+  lines.push({ id: 'dalt', name: 'Hot day', advisory: true, verdict: dv.verdict, ok: !!dv.ok, note: dv.note || '', fix: dv.fix || '' });
+  // THE CROSSWIND (the design check's rudder row)
+  const row = r.design && r.design.rows ? r.design.rows.filter(x => x.id === 'ctl.rudder')[0] : null;
+  const kt = row && row.value != null ? +row.value : NaN, need = benchBound('crosswind limit') * 1.944;
+  if (isFinite(kt)) lines.push({ id: 'xwind', name: 'Crosswind', advisory: true, ok: kt >= need,
+    verdict: kt >= need ? 'HOLDS ' + benchNum(kt, 0) + ' KT ACROSS' : 'WEAK IN A CROSSWIND — ' + benchNum(kt, 0) + ' kt',
+    note: 'the rudder holds ' + benchNum(kt, 0) + ' kt of crosswind (the bar: ' + benchNum(need, 0) + ' kt)',
+    fix: kt >= need ? '' : benchWhyFix('crosswind limit') });
+  r.lines = lines;
+  // the wing gates: a fail withholds the certificate, its why and fix join the report's; a warning or a fail asks the advisor
+  if (hasL && !lv.ok) {
+    if (r.ok) r.verdict = 'FLIES, BUT THE WING FAILS';
+    r.ok = false;
+    r.why = [r.why, 'the wing and the structure: ' + (lv.why || lv.verdict)].filter(Boolean).join('; ');
+    r.fix = [r.fix, lv.fix].filter(Boolean).join('; ');
+  }
+  if (hasL && lv.advise) r.advise = true;
+  if (lv.destroy && L && !L.error && L.ok !== false) r.destroy = true;
+  if (lv.warn) r.warn = [r.warn, lv.warn].filter(Boolean).join('; ');
+  return r;
+}
+// ...and on a float build, the hydroplane's line (its short run's verdict, benchHydroVerdict): it gates, as its row did
+function benchHydroLine(r, hv) {
+  (r.lines || (r.lines = [])).push({ id: 'hydro', name: 'Water take-off', verdict: hv.verdict, ok: !!hv.ok, note: hv.note || '', why: hv.why || '', fix: hv.fix || '' });
+  r.hydro = hv;   // (the fiche's water take-off reads it: plane_fiche via BENCH_STATE().results.hydro)
+  if (!hv.ok) {
+    if (r.ok) r.verdict = 'FLIES, BUT NOT OFF THE WATER';
+    r.ok = false;
+    r.why = [r.why, 'the water take-off: ' + (hv.why || hv.verdict)].filter(Boolean).join('; ');
+    r.fix = [r.fix, hv.fix].filter(Boolean).join('; ');
+  }
+  return r;
+}
+
 const BENCH_TESTS = [
   {
     id: 'shake',
     name: 'Bench check',
-    blurb: 'Trim, balance and field length, off the built airframe.',
-    kind: 'instant',
+    blurb: 'Trim, balance and field length; the wing and the structure at 3.8 g and 5.7 g; the hot day and the crosswind' +
+           ' - and on floats, the water take-off. One press, one report.',
+    // ONE BENCH CHECK (USER 6 Dec: "a single bench check, the hot day test wrapped into the main check, and a quick
+    // calculation for the wings and the structure integrity, without simulation. The messages are good and clear. We can
+    // keep the certifying flight. 2 stickers only: bench check and test flight"). The rows that were the wing loading,
+    // the density altitude, the crosswind and the hydroplane are LINES of this report (benchLines: their own verdicts and
+    // messages, as they were); the wing loading is SOLVED (66_gen_cert genLoadStatic: the bench's sandbag case as three
+    // static equilibria, milliseconds) instead of stepped; the hydroplane stays its short run, on a float build only. A
+    // float build waits for it (quick); every other build settles at once.
+    kind: 'quick',
     needs: ['shake'],
+    run(api) { const r = this.core(api); if (r && r.design !== undefined) benchLines(api, r); return r; },
+    quick(api, done) {
+      const self = this;
+      const go = () => {
+        let r;
+        try { r = self.core(api); } catch (e) { r = { verdict: 'threw: ' + e.message, ok: false }; }
+        if (!r || r.design === undefined) { done(r); return; }   // (not measurable: no lines to add)
+        try { benchLines(api, r); } catch (e) { r.lines = (r.lines || []).concat([{ id: 'lines', name: 'Report', verdict: 'threw: ' + e.message, ok: false }]); r.ok = false; }
+        const floats = typeof api.hasFloats === 'function' && !!api.hasFloats();
+        if (floats && typeof api.hydroQuick === 'function') {
+          try { api.hydroQuick(h => { benchHydroLine(r, benchHydroVerdict(h)); done(r); }); }
+          catch (e) { benchHydroLine(r, { verdict: 'not run', ok: false, note: e.message }); done(r); }
+        } else done(r);
+      };
+      if (typeof api.shakeReady === 'function') api.shakeReady(go); else go();
+    },
     // genShakedown: a cruise trim probe for the neutral point, a second sim
     // settled on a flat plane for the stance, and the mass ledger. It has
     // measured all of this since G4; what it has never had is a reason to run.
-    run(api) {
+    core(api) {
       const s = api.shake();
       if (!s) return { verdict: 'not measurable', ok: false };
       // DESIGN-AIDS D5 (the user 3 Nov): A FLOAT BUILD'S TAKE-OFF IS THE HYDROPLANE TEST'S (its own gating row: the
@@ -291,117 +393,9 @@ const BENCH_TESTS = [
       };
     },
   },
-  {
-    id: 'load',
-    name: 'Wing loading',
-    blurb: 'Sandbags to +3.8 g limit and +5.7 g ultimate, FAR 23 normal.',
-    // G3780 (the user 26 Oct: "Everything should be as fast as the bench check"): COMPUTED, NOT WATCHED - the same rig,
-    // unpaced on the bench's thread (app.js startLoadQuick), its verdict when it lands. The watched sandbag rig stays
-    // behind as a DEV tool (start / poll / stop below, api.loadTest).
-    kind: 'quick',
-    needs: ['loadQuick'],
-    quick(api, done) { api.loadQuick(st => done(st && st.error ? { verdict: 'not measured', ok: false, note: st.error } : benchLoadVerdict(st))); },
-    steps: ['on its back', 'settling', 'to +3.8 g limit', 'to +5.7 g ultimate', 'holding'],
-    // The rig is src/core/65_gen_loadtest.js — the same object GATE LOAD ticks
-    // headlessly, so the verdict on screen and the verdict in the battery are
-    // one computation. Since G64 it puts the aeroplane ON ITS BACK, which is
-    // how the test is really done and the only way the bags can push the wing
-    // the way they look like they push it.
-    //
-    // THE VERDICT RULE (A9, the user: "a lot of planes fail it and there
-    // seems to be really no option, especially when the wing geometry is a
-    // real plane's"). The row used to fail the certificate on the rig's
-    // 'HELD — over yield', a PROXY the rig itself calls coarse (65:361: one
-    // lin/rho area per class, the lift strut judged as a wing member —
-    // GATE LOAD deliberately does not gate on it). Measured over the 26
-    // archetype cards at HEAD: seven failed on the proxy alone, none broke
-    // up; fitting lift struts HALVED a jodel's deflection and RAISED its
-    // yield figure, because the strut became the worst 'wing' member. So
-    // the proxy is now a warning on the card, and the certificate fails on
-    // what the rig can actually see: a member that let go (BROKE UP; G1800: a NaN is SIM DIVERGED) or a
-    // tip past LOAD_TIP_CAP at ultimate (GATE FLEX's reality figures: real
-    // wings bend 2-4 % of the semispan at limit, 8 % at 1 g is 'folds in
-    // bending'; a sixth of the span at ultimate is not a wing that held).
-    // AND THE FIX IS MEASURED: after a failed or warned rig the ADVISOR runs
-    // the same rig on the levers the wing page has (bench_worker.js: lift
-    // struts, an aluminium or carbon wing, a metre off the span) and prints
-    // each tip as it lands. Thickness and spar stations are not offered —
-    // measured on the jodel, the first moved nothing and the second made it
-    // worse.
-    start(api) { api.loadTest(); },
-    poll(api) {
-      const st = api.loadTestState();
-      if (!st) return { verdict: 'no wing to load', ok: false, done: true };
-      const nT = Math.max(1e-6, st.nTarget || 5.7);
-      const pct = Math.max(0, Math.min(1, st.n / nT));
-      // the card's progress over the rig's own phases: settle, ramp, hold
-      const prog = st.phase === 'settle' ? 0.1 : st.phase === 'hold' ? 0.95 : 0.2 + 0.7 * pct;
-      const thread = st.thread === 'worker' ? 'off the page' : st.thread === 'page' ? 'on the page' : '';
-      const slow = (st.rate != null && isFinite(st.rate) && st.rate < 0.85) ? ' · ' + benchNum(st.rate, 1) + '× real time' : '';
-      if (!st.done) return {
-        done: false,
-        running: (st.phase === 'settle' ? 'settling on the trestles'
-          : benchNum(st.n, 2) + ' g · tip ' + benchNum(st.tipPct, 2) + ' %') + (thread ? ' · ' + thread : '') + slow,
-        progress: prog,
-        step: st.phase === 'settle' ? 1 : st.phase === 'hold' ? 4 : (st.n < 3.8 ? 2 : 3),
-        live: { g: st.n, tipPct: st.tipPct, phase: st.phase, nTarget: st.nTarget,
-                limit: st.limit, ult: st.ult, thread, rate: st.rate },
-      };
-      return benchLoadVerdict(st);
-    },
-    stop(api) { api.endLoadTest(); },
-  },
-  {
-    // THE AIR IS NOT ALWAYS THE DATUM (G72). Every other number on this bench —
-    // stall, climb, take-off run — is quoted at ISA sea level, and until this
-    // row existed that qualifier was invisible: a builder read "320 m take-off"
-    // and had no way to learn what their aeroplane does out of a mountain strip
-    // in August, which is precisely the question a bush build exists to answer.
-    //
-    // It runs the SAME two measurements the bench check runs (genClimbAt,
-    // genTORunAt), in different air. No new physics and no new threshold: the
-    // verdict is the generator's own flyableCircuit bar — 0.3 m/s of climb and
-    // 1100 m of run — asked in the air over a hot mountain strip instead of at the datum.
-    id: 'dalt',
-    name: 'Density altitude',
-    blurb: 'The same take-off and climb, out of a hot mountain strip — and where it stops climbing.',
-    kind: 'instant',
-    // ADVISORY (G107, the quality review's finding): "works hot and high" is
-    // a capability, not airworthiness — a sound sea-level trainer was reading
-    // NOT PASSED on the whole bench because it is not a bush plane. An
-    // advisory row still runs, still fills the plaque's thin-air sheet, and
-    // still shows its own verdict; it just cannot withhold the certificate.
-    // It DOES award its own sticker when it passes: a bush rating is a
-    // rating.
-    advisory: true,
-    needs: ['densAlt'],
-    run(api) {
-      const d = api.densAlt();
-      if (!d) return { verdict: 'not measurable', ok: false };
-      const hot = d.cases.filter(c => c.id === 'hot')[0];
-      if (!hot) return { verdict: 'not measurable', ok: false };
-      const climbs = (hot.climbRate || 0) >= 0.3 && (hot.TORun || 0) <= 1100;
-      const why = [];
-      if ((hot.climbRate || 0) < 0.3) why.push('climbs ' + benchNum(hot.climbRate, 2) + ' m/s');
-      if ((hot.TORun || 0) > 1100) why.push('needs ' + benchNum(hot.TORun, 0) + ' m');
-      return {
-        verdict: climbs ? 'WORKS HOT AND HIGH'
-                        : 'SEA LEVEL ONLY — ' + why.join(', '),
-        ok: climbs,
-        note: benchNum(hot.densAlt, 0) + ' m density altitude: '
-            + benchNum(hot.TORun, 0) + ' m take-off, '
-            + benchNum(hot.climbRate, 2) + ' m/s climb on '
-            + benchNum((hot.power || 1) * 100, 0) + '% power · service ceiling '
-            + (d.serviceCeiling == null
-                 ? 'above ' + benchNum(d.ceilingCap, 0) + ' m, which is as far as this model will claim'
-                 : benchNum(d.serviceCeiling, 0) + ' m'),
-        fix: climbs ? '' : 'thin air takes power and lift together: weight off first, '
-           + 'then installed power; a turbocharged or electric powerplant holds its '
-           + 'output with height.',
-        fills: 'plaque',
-      };
-    },
-  },
+  // (USER 6 Dec, bench-one-1: THE WING LOADING AND THE DENSITY ALTITUDE ROWS ARE RETIRED - lines of the one bench check:
+  // benchLines; their verdicts and messages kept as they were - the wing loading's benchLoadVerdict on the solved case, the hot
+  // day's benchDaltVerdict. Their stickers go with them: STICKER_ORDER is the two, the bench check and the test flight)
   {
     // A REAL FLIGHT (A9, the user: "the test flight is too long and not
     // cinematic enough — do the three first tests, award the global one
@@ -478,40 +472,8 @@ const BENCH_TESTS = [
   // (G3780: THE CROSSWIND LADDER IS GONE - the user 26 Oct: "No long tests that would need to re-run". Its number is
   // the design check's own rudder row, ctl.rudder, the one the contracts read (72_accept xwindKt); the crosswind
   // roundel follows it (benchInit xwindCert). 42_crosswind.js and app.js's xwind driver stay for DEV.)
-  {
-    // THE HYDROPLANE TEST (S1, G451.1; the playtest: "hydroplane test +
-    // guidance", "should the 172 lift off on stock floats?"). A row the bench
-    // shows for a FLOAT build only (`when`): a second sim on the sea lane
-    // under the test pilot's water technique, watched like the flight. The
-    // verdict says WHY — the hump against the thrust, the step's air, the
-    // trim, the floats against the weight (the advisor's reserve) — because
-    // "it will not get off the water" without a reason is the bug report
-    // this row exists to answer.
-    id: 'hydro',
-    name: 'Hydroplane',
-    blurb: 'Full power from rest on the sea: the hump, the step, the lift-off — and why.',
-    // G3780: COMPUTED, NOT WATCHED - the same run on its second sim, to its end in slices, its verdict when it lands
-    kind: 'quick',
-    when: api => typeof api.hasFloats === 'function' && api.hasFloats(),
-    steps: ['afloat', 'the plough', 'the hump', 'on the step', 'lift-off'],
-    needs: ['hydroQuick'],
-    quick(api, done) { api.hydroQuick(r => done(benchHydroVerdict(r))); },
-    start(api) { api.hydroStart(); },
-    poll(api) {
-      const r = api.hydroPoll();
-      if (!r) return { done: true, verdict: 'no run', ok: false };
-      if (r.none) return { done: true, verdict: 'NO WATER TO RUN ON', ok: false, note: 'this world has no sea lane, or the build has no floats' };
-      if (!r.done) return {
-        done: false,
-        running: r.phase + ' · ' + benchNum(r.V * 3.6, 0) + ' km/h · R/W ' + benchNum(r.R, 2) + ' · trim ' + benchNum(r.trim, 1) + '° · t=' + benchNum(r.t, 0) + ' s',
-        progress: r.frac,
-        step: ['afloat', 'the plough', 'the hump', 'on the step', 'lift-off'].indexOf(r.phase),
-        live: r,
-      };
-      return benchHydroVerdict(r);
-    },
-    stop(api) { api.hydroEnd(); },
-  },
+  // (USER 6 Dec, bench-one-1: THE HYDROPLANE ROW IS RETIRED - a line of the one bench check on a float build, its short run
+  // kept: the bench check's quick waits for api.hydroQuick, benchHydroVerdict's verdict and messages as they were)
   {
     // THE BELLY POD (G2410, BELLY-POD; FREIGHT-2026-10-07.md §4: "it needs a bench first"). A row for a build that
     // carries one (spec.pod.on), off the shakedown's own `pod` sheet (64_gen_build, 60d_gen_pod, 66_gen_cert): the
@@ -560,6 +522,8 @@ const BENCH_TESTS = [
   },
 ];
 
+// USER 6 Dec (bench-one-1): the rows retired into the bench check's lines - their results leave a restored save
+const BENCH_RETIRED = ['load', 'dalt', 'xwind', 'hydro'];
 const benchNum = (v, d) => (v == null || !isFinite(v)) ? '—' : v.toFixed(d);
 // the plaque's own thresholds and fixes (plaque.js), so a card and a row
 // can never disagree about a number
@@ -1016,8 +980,10 @@ function benchInit(api) {
     const kt = row && row.value != null ? +row.value : NaN;
     return isFinite(kt) && kt >= benchBound('crosswind limit') * 1.944 ? { id: 'xwind', when: s.when || null, kt } : null;
   };
-  const certs = () => BENCH_TESTS.filter(t => awarded(t.id))
-    .map(t => ({ id: t.id, when: results[t.id].when || null })).concat(xwindCert() ? [xwindCert()] : []);
+  // (USER 6 Dec, bench-one-1: two stickers only - the bench check and the test flight; the crosswind roundel above is retired,
+  //  a line of the bench check now - xwindCert stays for nothing but the old saves' reading)
+  const certs = () => BENCH_TESTS.filter(t => t.sticker !== false && awarded(t.id))
+    .map(t => ({ id: t.id, when: results[t.id].when || null }));
   const plaqueOn = () => BENCH_TESTS.some(t => settled(t.id) && results[t.id].fills === 'plaque');
 
   // G3780 R4: A MAJOR CHANGE SUPERSEDES, IT DOES NOT FORGET. The result keeps its numbers and its fingerprint,
@@ -1129,6 +1095,9 @@ function benchInit(api) {
     busy = true;
     results = JSON.parse(JSON.stringify(pq.results || {}));
     for (const id in results) if (results[id] && results[id].running) delete results[id];
+    // (USER 6 Dec, bench-one-1: the retired rows - wing loading, density altitude, crosswind, hydroplane - leave an old save;
+    //  its bench check and its test flight carry over as they were)
+    for (const id of BENCH_RETIRED) delete results[id];
     trimUse = pq.trimUse !== false;
     grounded = pq.grounded || null;
     // (a save from before G3780 that was airworthy has seen its card: it is not shown again)
@@ -1205,7 +1174,8 @@ function benchInit(api) {
   // it wrong and learning why is content, not error.
   window.BENCH_STATE = () => {
     const f = results.flight;
-    return { any: anyRun(), passed: passed(), results, certs: certs(),
+    const sh0 = results.shake, res = (sh0 && sh0.hydro && !results.hydro) ? Object.assign({}, results, { hydro: Object.assign({ when: sh0.when, fp: sh0.fp }, sh0.hydro, sh0.stale ? { stale: true } : {}) }) : results;
+    return { any: anyRun(), passed: passed(), results: res, certs: certs(),
              stale: anyStale(),
              // G3780: the states the HUD and the header speak (R3 suspended, R5 grounded); the change a superseded row names
              suspended: anySuspended(), grounded, change: anyStale() ? withdrawnNote : '',
@@ -1259,7 +1229,8 @@ function benchInit(api) {
     // THE MASTER'S MOMENT (A9): the last gating certificate lands, the whole
     // certificate is held — the airworthiness card follows the test's own
     // (G3780 R6: once per aeroplane; a re-check or a return never replays it)
-    const master = !wasPassed && passed() && !masterShown;
+    // (USER 6 Dec, bench-one-1: "2 stickers only" - the AIRWORTHY master roundel and its card are retired; awardMaster stays unused)
+    const master = false;
     if (master) masterShown = true, persist();
     if (quiet) { if (master) awardMaster(after); else if (after) after(); }
     else if (master) award(t, r, () => awardMaster(after));
@@ -2016,6 +1987,9 @@ function benchInit(api) {
           '" value="' + ((cardVals[t.id] || {})[cfg.k] || '') +
           '" placeholder="' + (cfg.ph || '') + '" inputmode="decimal"> ' +
           cfg.unit + '</label>').join('') + '</div>' : '') +
+        (r && r.lines && r.lines.length && !r.stale && !r.running ? r.lines.map(l => '<div class="bW"><b>' + l.name + ':</b> ' + l.verdict + (l.note ? ' · ' + l.note : '') + '</div>' +
+          (!l.ok && (l.why || l.fix) ? '<div class="' + (l.advisory ? 'bWarn' : 'bWhy') + '">' + (l.why ? l.why + (l.fix ? ' — ' : '') : '') + (l.fix || '') + '</div>' : '') +
+          (l.warn ? '<div class="bWarn">' + l.warn + '</div>' : '')).join('') : '') +
         (r && r.rungs && r.rungs.length && !r.stale ? '<div class="bRungs">' + r.rungs.map(x => '<div>' + x + '</div>').join('') + '</div>'
           : r && r.note && !r.stale ? '<div class="bW">' + r.note + '</div>' : '') +
         // DESIGN-AIDS: a bench check with issues opens on its KEY ISSUES (3-5, each sized), the full report folded under
@@ -2067,7 +2041,7 @@ function benchInit(api) {
 }
 
 if (typeof module !== 'undefined' && module.exports)
-  module.exports = { BENCH_TESTS, BENCH_COSMETIC, BENCH_LOOK, BENCH_STATE_ROWS, BENCH_FP_SCHEME, BENCH_FP_F2,
+  module.exports = { BENCH_TESTS, BENCH_RETIRED, benchLines, benchDaltVerdict, benchHydroLine, benchLoadVerdict, benchHydroVerdict, BENCH_COSMETIC, BENCH_LOOK, BENCH_STATE_ROWS, BENCH_FP_SCHEME, BENCH_FP_F2,
                      benchMajor, benchFingerprintF2, benchF2Set, benchVersionTag,
                      benchStripCosmetic, benchCanon, benchSame, benchHash, LOAD_TIP_CAP, benchLeverLine, benchDestroyLine,
                      benchFingerprint, benchFlightStep, benchTrimWords, benchNum, benchDesignHtml, benchKeyHtml, benchCommLine, benchCircuit };
