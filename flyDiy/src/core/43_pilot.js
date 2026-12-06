@@ -4420,7 +4420,14 @@ function makePilot(sim, def, world, opts) {
       }
       case 'HOLD': {
         engage('NONE', 'DE', 'SET', { de: A.taxiDe ?? 0.30, thr: 0.3 * taxiFF() });
-        c.brake = 0.5;
+        // HOLD-GRADE (WS-198 LINEUP-C, 6 Dec; the user's rule, SLOPE-FIX 22 Nov: "a parked or braked plane on a slope stays
+        // put"): half a brake does not hold on a steep hold. The user's w17 (Barely A Strip, AFB 30) lines up on 31 % of
+        // grade: at 0.5 the Cub rolled back 18 m in 8 s (|vy| 1.8 m/s), at 1.0 it moves 1 cm. So past 12 % of grade along
+        // the nose (the ground 2 m ahead and behind the CG) the hold is a full brake; every hold under it keeps its 0.5 -
+        // the flat and the altiports' tops fly as before, to the bit
+        { const nl = Math.sqrt(nose[0] * nose[0] + nose[1] * nose[1]) || 1, gx = nose[0] / nl, gz = nose[1] / nl;
+          const grH = Math.abs(groundH(cg[0] + gx * 2, cg[2] + gz * 2) - groundH(cg[0] - gx * 2, cg[2] - gz * 2)) / 4;
+          c.brake = grH > 0.12 ? 1 : 0.5; }
         const alig = -(nose[0] * F.ux + nose[1] * F.uz);
         const lined = alig > 0.9945 && Math.abs(sCr) < 2.5;
         const left = runwayLeft();

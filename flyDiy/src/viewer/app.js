@@ -23230,9 +23230,12 @@
     }
     // HOTAS-3 (A0 2 Dec: "a real sim syncs to the physical position"): the switches' one sync, once the flight is live - the
     // flaps only on the ground and stopped (never mid-roll-out), the lights and the master anywhere
+    // (WS-200, 6 Dec: GATE FRAMECOST's stand terrainH 137.5 -> 140.5 a frame was this call - wheelsOnGround() reads terrainH
+    //  once a wheel, the Cub's three, every frame, while syncSwitchesDue returns at once unless a sync is wanted. The ground
+    //  is a getter now: read only by the one sync that wants it)
     if (INP && INP.syncSwitchesDue && !inGarage && FL.ready) {
-      const vg = sim.cgVel ? sim.cgVel() : null, still = !vg || Math.hypot(vg[0], vg[2]) < 1;
-      INP.syncSwitchesDue({ ground: sim.wheelsOnGround() > 0 && still });
+      INP.syncSwitchesDue({ get ground() { const vg = sim.cgVel ? sim.cgVel() : null, still = !vg || Math.hypot(vg[0], vg[2]) < 1;
+        return sim.wheelsOnGround() > 0 && still; } });
     }
     // HOTAS-2: the dimmers on an axis, continuous while the axis owns them (three reads, no allocation)
     if (inpEv && !inGarage && FL.ready && CK && CK.dimAxis && INP && INP.liveAx) {
