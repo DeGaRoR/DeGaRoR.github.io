@@ -1,0 +1,95 @@
+{
+ "rid": "r1",
+ "zid": "z1",
+ "mine": [
+  {
+   "id": "z1:r1:0",
+   "failed": false,
+   "tris": 12596,
+   "pier": 35,
+   "boats": 15,
+   "props": 53,
+   "obst": 1,
+   "shape0": true
+  },
+  {
+   "id": "z1:r1:1",
+   "failed": false,
+   "tris": 9510,
+   "pier": 27,
+   "boats": 5,
+   "props": 47,
+   "obst": 1,
+   "shape0": true
+  },
+  {
+   "id": "z1:r1:2",
+   "failed": false,
+   "tris": 16310,
+   "pier": 23,
+   "boats": 10,
+   "props": 44,
+   "obst": 1,
+   "shape0": true
+  },
+  {
+   "id": "z1:r1:3",
+   "failed": false,
+   "tris": 15970,
+   "pier": 19,
+   "boats": 10,
+   "props": 46,
+   "obst": 1,
+   "shape0": true
+  }
+ ],
+ "w0": {
+  "built": 92,
+  "hits": 0,
+  "misses": 0,
+  "on": true,
+  "here": 3,
+  "dispatched": 95,
+  "tallies": "default",
+  "hitBase": 103,
+  "hitWalk": 127,
+  "queued": 78,
+  "houses": 137
+ },
+ "w1": {
+  "built": 138,
+  "hits": 84,
+  "misses": 0,
+  "on": true,
+  "here": 3,
+  "dispatched": 225,
+  "tallies": "default",
+  "hitBase": 127,
+  "hitWalk": 133,
+  "queued": 59,
+  "houses": 160
+ },
+ "saved": {
+  "key": "flydiy.premises.game.jolene",
+  "bytes": 93141,
+  "zone": true,
+  "road": true,
+  "town": 296
+ },
+ "after": {
+  "w": {
+   "built": 0,
+   "hits": 92,
+   "misses": 0,
+   "on": true,
+   "here": 3,
+   "dispatched": 95,
+   "tallies": "default",
+   "hitBase": 103,
+   "hitWalk": 128,
+   "queued": 82,
+   "houses": 137
+  },
+  "mine": []
+ }
+}
