@@ -2214,6 +2214,30 @@ function editorInit(api) {
     box: 'M3.2 6.6h11.6a1.4 1.4 0 0 1 1.4 1.4v5.2a1.4 1.4 0 0 1-1.4 1.4H3.2a1.4 1.4 0 0 1-1.4-1.4V8a1.4 1.4 0 0 1 1.4-1.4ZM5.4 6.6V4.3h7.2v2.3',
   };
   const QUICK = [
+    // ---- EDITOR-WINS 1a (the user 6 Dec, "Photoshop style"): UNDO / REDO, first on the bar. No `row`: the history is
+    // edit_history.js's own (window.EDIT_HISTORY, per session). A long press on undo (or its right-click) opens the
+    // history as a sheet - the phone's way to the list the desktop shows under the parts column.
+    { k: 'undo', state: 'EDIT_HISTORY (edit_history.js: the session\'s steps over CAGE_UI.P)',
+      why: 'the edit history: undo writes the last step\'s rows back to their values before it, then one build - the design moves, the view does not',
+      view: () => {
+        const H = window.EDIT_HISTORY, ok = !!(H && H.canUndo());
+        const L = ok && H.list().filter(s => s.on)[0];
+        return { off: !ok,
+          title: ok ? 'Undo: ' + L.name + ' (Ctrl+Z) - hold for the history' : 'Nothing to undo',
+          icon: '<path d="M6.6 4.6 3.6 7.6l3 3"/><path d="M3.9 7.6h6.5a3.9 3.9 0 0 1 0 7.8H8.1"/>' };
+      },
+      act: () => { if (window.EDIT_HISTORY) window.EDIT_HISTORY.undo(); },
+      alt: () => { if (window.EDIT_HISTORY && window.EDIT_HISTORY.sheet) window.EDIT_HISTORY.sheet(); } },
+    { k: 'redo', state: 'EDIT_HISTORY (edit_history.js: the session\'s steps over CAGE_UI.P)',
+      why: 'the edit history: redo puts the next undone step\'s rows back, then one build - the design moves, the view does not',
+      view: () => {
+        const H = window.EDIT_HISTORY, ok = !!(H && H.canRedo());
+        const L = ok && H.list().filter(s => !s.on).slice(-1)[0];
+        return { off: !ok,
+          title: ok ? 'Redo: ' + L.name + ' (Ctrl+Shift+Z)' : 'Nothing to redo',
+          icon: '<path d="M11.4 4.6l3 3-3 3"/><path d="M14.1 7.6H7.6a3.9 3.9 0 0 0 0 7.8h2.3"/>' };
+      },
+      act: () => { if (window.EDIT_HISTORY) window.EDIT_HISTORY.redo(); } },
     // ---- G3724 (PHONE-GARAGE; the user, 25 Oct: "a button for cycling through the views", the top bar for every version):
     // THE VIEWS. No `row`: the camera's framing presets are the rail's `camera` flyout's PILLS (buildCamera), not a row;
     // this presses the same api.camera door with the next of them. The interior only with a pilot to look out of.
@@ -2637,6 +2661,7 @@ function editorInit(api) {
     // the reference panel says when its aeroplane changes — without it the
     // button would stay greyed until something else repainted the bar
     window.REF_ON_CHANGE = syncQuick;
+    window.EDITOR_QUICK_SYNC = syncQuick;   // (EDITOR-WINS 1a: the history repaints undo / redo when its steps change)
     hookXray();
     syncQuick();
     // the warning follows the build: once a second while the bar is on screen, repainted only when its words change

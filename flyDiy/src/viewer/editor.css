@@ -2431,3 +2431,34 @@ body.edGuided #edOpts, body.edGuided #edRows .dfInline, body.edGuided #edPropHea
 #rwHint { padding:6px 10px 2px; font:400 11px/1.45 'IBM Plex Sans'; color:var(--ed-dim); }
 #rwHint[hidden] { display:none; }
 #rwHint .pill { margin:4px 6px 0 0; }
+
+/* EDITOR-WINS 1a: THE HISTORY (edit_history.js) - under the parts tree, newest first; a click jumps, the x removes only
+   that step; an undone step is dim, a conflict amber. The phone's is the same list in a bottom sheet (#edHistSheet). */
+#edHist { flex:none; max-height:34%; display:flex; flex-direction:column; border-top:1px solid var(--ed-hair); }
+#edHist[hidden] { display:none; }
+#edHistHead { display:flex; align-items:baseline; gap:8px; padding:8px 12px 4px; }
+#edHistHead b { font:600 10px/1 'IBM Plex Sans', sans-serif; letter-spacing:.2em; text-transform:uppercase; color:var(--ed-dim); }
+#edHistHead em { font:400 10px/1 'IBM Plex Sans', sans-serif; font-style:normal; color:var(--ed-faint); }
+#edHistRows, #edHistSheet .ehRows { overflow-y:auto; padding:0 0 6px; }
+.ehRow { display:flex; align-items:center; gap:6px; padding:3px 6px 3px 12px; cursor:pointer;
+  font:400 11.5px/1.35 'IBM Plex Sans', sans-serif; color:var(--ed-ink); }
+.ehRow:hover { background:rgba(255,248,236,.05); }
+.ehRow.off { color:var(--ed-faint); }
+.ehRow.off .ehName { text-decoration:line-through; text-decoration-color:rgba(255,248,236,.25); }
+.ehRow.conflict { color:var(--ed-warn); }
+.ehRow.base { color:var(--ed-faint); font-style:italic; }
+.ehRow.base.at { color:var(--ed-acc); }
+.ehName { flex:1; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.ehX { flex:none; width:20px; height:20px; padding:0; border:0; border-radius:4px; background:none; color:var(--ed-faint);
+  font:400 14px/1 sans-serif; cursor:pointer; opacity:0; }
+.ehRow:hover .ehX, html.phone .ehX { opacity:1; }
+.ehX:hover { color:var(--ed-ink); background:rgba(255,248,236,.08); }
+#edHistSheet { position:fixed; left:0; right:0; bottom:0; z-index:9000; max-height:55vh; display:flex; flex-direction:column;
+  background:var(--ed-panel); border-top:1px solid var(--ed-border); border-radius:12px 12px 0 0;
+  box-shadow:0 -8px 28px rgba(0,0,0,.45); padding-bottom:env(safe-area-inset-bottom); }
+#edHistSheet[hidden] { display:none; }
+#edHistSheet .ehHead { display:flex; align-items:center; padding:10px 8px 6px 14px; }
+#edHistSheet .ehHead b { flex:1; font:600 11px/1 'IBM Plex Sans', sans-serif; letter-spacing:.2em; text-transform:uppercase; color:var(--ed-dim); }
+#edHistSheet .ehClose { width:40px; height:40px; border:0; background:none; color:var(--ed-dim); font:400 22px/1 sans-serif; }
+#edHistSheet .ehRow { min-height:40px; font-size:13px; padding-left:14px; }
+#edHistSheet .ehX { width:40px; height:40px; font-size:18px; }
