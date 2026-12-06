@@ -1050,7 +1050,8 @@ function garageInit(api) {
     if (!waitEl && typeof document !== 'undefined' && document.body) {
       waitEl = document.createElement('div');
       waitEl.id = 'gLoadWait'; waitEl.setAttribute('role', 'status');
-      waitEl.style.cssText = 'position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:99999;padding:12px 20px;' +
+      // bottom-left like the bench's cards (GATE CARDS: the user, 8 + 12 Oct, nothing drawn in the middle of the view)
+      waitEl.style.cssText = 'position:fixed;left:calc(var(--ws-left, 0px) + 22px);bottom:22px;z-index:99999;padding:12px 20px;' +
         'border-radius:8px;background:rgba(18,20,24,.9);color:#ece5d6;border:1px solid rgba(255,255,255,.14);' +
         'font:500 14px/1.35 system-ui,sans-serif;letter-spacing:.02em;pointer-events:none;box-shadow:0 6px 24px rgba(0,0,0,.45)';
       document.body.appendChild(waitEl);
