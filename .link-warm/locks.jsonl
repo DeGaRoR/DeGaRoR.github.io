@@ -1,0 +1,23 @@
+{"event":"take","at":"2026-11-06T12:14:33.342Z","note":"UNTIMED remaining required baseline/candidate gates in bounded pool 3; ends by 14:09"}
+{"event":"drop","at":"2026-11-06T12:32:26.693Z"}
+{"event":"take","at":"2026-11-06T12:35:23.553Z","note":"UNTIMED isolated ROUNDTRIP reruns to distinguish standing worker failure from pool contention; ends by 14:30"}
+{"event":"take","at":"2026-11-06T15:33:31.496Z","note":"UNTIMED isolated ROUNDTRIP reruns to distinguish standing worker failure from pool contention; ends by 17:28"}
+{"event":"drop","at":"2026-11-06T15:48:54.705Z"}
+{"event":"take","at":"2026-11-06T15:49:03.219Z","note":"TIMED gate warm-up for master and pattern-retention fix, own fresh profiles; ends by 17:44"}
+{"event":"drop","at":"2026-11-06T16:09:05.637Z","reason":"Stopped after warmed baseline BOOT hard timeout"}
+{"event":"take","at":"2026-11-06T17:24:40.014Z","note":"TIMED finish prescribed per-code warm-up then compare actual flight stalls; ends by 19:19"}
+{"event":"drop","at":"2026-11-06T17:42:05.883Z"}
+{"event":"take","at":"2026-11-06T17:43:16.085Z","note":"TIMED finish float, metal and C172 warm-up on candidate then full alternating comparison; ends by 19:38"}
+{"event":"drop","at":"2026-11-06T17:52:36.215Z"}
+{"event":"take","at":"2026-11-06T17:52:36.565Z","note":"TIMED alternating master/fix matrix round 1, own train-warmed profiles; ends by 19:47"}
+{"event":"drop","at":"2026-11-06T18:23:12.542Z"}
+{"event":"take","at":"2026-11-06T18:23:12.901Z","note":"TIMED alternating master/fix matrix round 2, own train-warmed profiles; ends by 20:18"}
+{"event":"drop","at":"2026-11-06T18:54:30.424Z"}
+{"event":"take","at":"2026-11-06T18:54:30.773Z","note":"TIMED alternating master/fix matrix round 3, own train-warmed profiles; ends by 20:49"}
+{"event":"drop","at":"2026-11-06T19:24:30.024Z"}
+{"event":"take","at":"2026-11-06T19:24:30.373Z","note":"TIMED alternating master/fix matrix round 4, own train-warmed profiles; ends by 21:19"}
+{"event":"drop","at":"2026-11-06T19:56:07.223Z"}
+{"event":"take","at":"2026-11-06T19:58:32.002Z","note":"UNTIMED attribute garage-animation gaps without changing candidate; ends by 21:53"}
+{"event":"drop","at":"2026-11-06T20:13:07.948Z"}
+{"event":"take","at":"2026-11-06T20:14:41.012Z","note":"UNTIMED one focused garage CPU trace without Profiler.stop sampling; ends by 22:09"}
+{"event":"drop","at":"2026-11-06T20:18:41.150Z"}

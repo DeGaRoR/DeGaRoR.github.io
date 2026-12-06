@@ -1,0 +1,6 @@
+START 2026-11-06T17:27:39.242Z PID 31668
+parked_cook --check: manifest build a2c3749223fb, this tree a2c3749223fb (same); keys arch:c172, arch:chinook, arch:cub, arch:jodel
+EXIT 0 2026-11-06T17:27:39.311Z
+START 2026-11-06T17:43:16.329Z PID 26444
+parked_cook --check: manifest build a2c3749223fb, this tree a2c3749223fb (same); keys arch:c172, arch:chinook, arch:cub, arch:jodel
+EXIT 0 2026-11-06T17:43:16.397Z

@@ -1,0 +1,1 @@
+2026-11-06T17:38:02.684Z: User explicitly asked to progress and re-authorized the free GPU box after the unproven report. Remaining warm-up and full 32-row alternating comparison will complete; per-job caps and <60-minute holds preserved. Total investigation accounting cap extended to 300 minutes to avoid truncating the last few requested rows. No readiness without proof.

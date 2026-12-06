@@ -1,0 +1,1083 @@
+{
+ "meta": {
+  "q": null,
+  "date": "2026-11-06T15:49:05.185Z",
+  "commit": "a73acaf86",
+  "build": "8fdf9defac14",
+  "size": [
+   2216,
+   1023
+  ],
+  "secs": {
+   "garage": 6,
+   "taxi": 15,
+   "cockpit": 0,
+   "pass": 15,
+   "water": 25
+  },
+  "builds": [
+   "cub"
+  ],
+  "places": [
+   {
+    "id": "w2",
+    "name": "Jolene AFB 02/20",
+    "kind": "strip",
+    "x": 598.7,
+    "z": -129.7,
+    "hdg": 1.9908,
+    "len": 1757.8,
+    "elev": 27.8
+   },
+   {
+    "id": "HOME",
+    "name": "Jolene AFB 13/31",
+    "kind": "strip",
+    "x": -301,
+    "z": 221,
+    "hdg": 0.7156,
+    "len": 2325,
+    "elev": 30.6
+   },
+   {
+    "id": "w3",
+    "name": "Ridgeback Strip",
+    "kind": "strip",
+    "x": -811.3,
+    "z": -2397,
+    "hdg": 2.88,
+    "len": 542.9,
+    "elev": 19.3
+   },
+   {
+    "id": "SEA",
+    "name": "Greywater Dock",
+    "kind": "water",
+    "x": 360.5,
+    "z": -3661,
+    "hdg": -2.3737,
+    "len": 1500,
+    "elev": 0
+   },
+   {
+    "id": "mk_sea",
+    "name": "Cedar Harbour Seaplane Base",
+    "kind": "water",
+    "x": -3980,
+    "z": -9420,
+    "hdg": -0.8203,
+    "len": 1500,
+    "elev": 0
+   },
+   {
+    "id": "mn_strip",
+    "name": "Copperhead Mine Street",
+    "kind": "strip",
+    "x": 7249.7,
+    "z": -15429.4,
+    "hdg": -1.6581,
+    "len": 250,
+    "elev": 346.8
+   },
+   {
+    "id": "nv_strip",
+    "name": "East Point Clearing",
+    "kind": "strip",
+    "x": 10030,
+    "z": -11660,
+    "hdg": 1.8326,
+    "len": 150,
+    "elev": 20.4
+   },
+   {
+    "id": "tw_ski",
+    "name": "Skyline Altiport",
+    "kind": "strip",
+    "x": 257,
+    "z": -7707.5,
+    "hdg": -1.0472,
+    "len": 380,
+    "elev": 708.6
+   },
+   {
+    "id": "w5",
+    "name": "strip 10",
+    "kind": "strip",
+    "x": 3055.2,
+    "z": -2837.4,
+    "hdg": -2.8274,
+    "len": 310,
+    "elev": 15.8
+   },
+   {
+    "id": "w6",
+    "name": "strip 11",
+    "kind": "strip",
+    "x": -4171.7,
+    "z": -22110,
+    "hdg": -3.1241,
+    "len": 311.5,
+    "elev": 132.4
+   },
+   {
+    "id": "w7",
+    "name": "strip 12",
+    "kind": "strip",
+    "x": -3553.6,
+    "z": -23721.2,
+    "hdg": 2.9322,
+    "len": 1020,
+    "elev": 42.6
+   },
+   {
+    "id": "w4",
+    "name": "strip 9",
+    "kind": "strip",
+    "x": -1403.6,
+    "z": -17698.6,
+    "hdg": -2.2895,
+    "len": 216.4,
+    "elev": 562.7
+   },
+   {
+    "id": "w8",
+    "name": "strip 13",
+    "kind": "strip",
+    "x": 4361.5,
+    "z": -16250.7,
+    "hdg": 0.7901,
+    "len": 391.7,
+    "elev": 207.4
+   },
+   {
+    "id": "w1",
+    "name": "Cabin Strip",
+    "kind": "strip",
+    "x": 2645.5,
+    "z": -16039.7,
+    "hdg": 1.1525,
+    "len": 383.3,
+    "elev": 193.8
+   },
+   {
+    "id": "cb_sea",
+    "name": "Cabin Lake",
+    "kind": "water",
+    "x": 1890,
+    "z": -17803.9,
+    "hdg": 0.5672,
+    "len": 1400,
+    "elev": 103.1
+   }
+  ]
+ },
+ "loads": [
+  {
+   "build": "cub",
+   "load": "cold: navigation -> garage",
+   "sec": 136.9,
+   "state": "ready",
+   "links": {
+    "n": 588,
+    "pending": 2,
+    "sumS": 1225.3,
+    "worstS": 20,
+    "over5s": 78
+   },
+   "cache": {
+    "gpuCache": 12.4,
+    "grShader": 5
+   },
+   "cacheVerdict": "cold"
+  },
+  {
+   "build": "cub",
+   "load": "cold: garage -> world (first)",
+   "kind": "rollout",
+   "pressed": "edRoll",
+   "tripMs": 15182,
+   "wallSec": 15.3,
+   "ran": [
+    "craft",
+    "shedWarm"
+   ],
+   "anim": "played",
+   "frames": {
+    "frames": 331,
+    "p90": 33.4,
+    "p999": 150.1,
+    "over15": 0.003,
+    "over3x": 0.003,
+    "over1s": 0,
+    "dist": {
+     "buckets": [
+      [
+       "<20",
+       0
+      ],
+      [
+       "20-40",
+       329
+      ],
+      [
+       "40-60",
+       1
+      ],
+      [
+       "60-100",
+       0
+      ],
+      [
+       "100-250",
+       1
+      ],
+      [
+       "250-1000",
+       0
+      ],
+      [
+       ">1000",
+       0
+      ]
+     ],
+     "over15n": 1,
+     "over3xn": 1
+    },
+    "fps": 21.6,
+    "uneven": 0.006,
+    "p50": 33.3,
+    "p99": 33.5,
+    "worst": 150.1,
+    "over100": 1,
+    "cap30": 1,
+    "tasks200": 2,
+    "tasks1s": 2,
+    "taskWorst": 2311,
+    "onGround": 0.99,
+    "screenS": 4.1
+   },
+   "links": {
+    "n": 1,
+    "pending": 0,
+    "sumS": 2.3,
+    "worstS": 2.3,
+    "over5s": 0
+   }
+  },
+  {
+   "build": "cub",
+   "load": "cold: first flight",
+   "sec": 152.2
+  },
+  {
+   "build": "cub",
+   "load": "warm: navigation -> garage",
+   "sec": 128.2,
+   "state": "ready",
+   "links": {
+    "n": 576,
+    "pending": 2,
+    "sumS": 667.2,
+    "worstS": 44.7,
+    "over5s": 18
+   },
+   "cache": {
+    "gpuCache": 15.9,
+    "grShader": 5
+   },
+   "cacheVerdict": "MISS suspected (18 links > 5 s)"
+  },
+  {
+   "build": "cub",
+   "load": "garage -> world (first) @HOME",
+   "kind": "rollout",
+   "pressed": "edRoll",
+   "tripMs": 11092,
+   "wallSec": 11.1,
+   "ran": [],
+   "anim": "played",
+   "frames": {
+    "frames": 327,
+    "p90": 33.4,
+    "p999": 200.1,
+    "over15": 0.0061,
+    "over3x": 0.0031,
+    "over1s": 0,
+    "dist": {
+     "buckets": [
+      [
+       "<20",
+       0
+      ],
+      [
+       "20-40",
+       325
+      ],
+      [
+       "40-60",
+       0
+      ],
+      [
+       "60-100",
+       1
+      ],
+      [
+       "100-250",
+       1
+      ],
+      [
+       "250-1000",
+       0
+      ],
+      [
+       ">1000",
+       0
+      ]
+     ],
+     "over15n": 2,
+     "over3xn": 1
+    },
+    "fps": 29.5,
+    "uneven": 0.009,
+    "p50": 33.3,
+    "p99": 33.5,
+    "worst": 200.1,
+    "over100": 1,
+    "cap30": 1,
+    "tasks200": 0,
+    "tasks1s": 0,
+    "taskWorst": 177,
+    "onGround": 1,
+    "screenS": 0
+   },
+   "links": {
+    "n": 0,
+    "pending": 0,
+    "sumS": 0,
+    "worstS": 0,
+    "over5s": 0
+   },
+   "place": "HOME"
+  },
+  {
+   "build": "cub",
+   "load": "warm: first flight",
+   "sec": 139.3
+  },
+  {
+   "build": "cub",
+   "load": "world -> garage @HOME",
+   "kind": "rollin",
+   "pressed": "ok",
+   "tripMs": 4898,
+   "wallSec": 5,
+   "ran": [
+    "shed",
+    "board",
+    "frames"
+   ],
+   "anim": null,
+   "frames": {
+    "frames": 5,
+    "p90": 4685.1,
+    "p999": 4685.1,
+    "over15": 0.2,
+    "over3x": 0.2,
+    "over1s": 1,
+    "dist": {
+     "buckets": [
+      [
+       "<20",
+       0
+      ],
+      [
+       "20-40",
+       4
+      ],
+      [
+       "40-60",
+       0
+      ],
+      [
+       "60-100",
+       0
+      ],
+      [
+       "100-250",
+       0
+      ],
+      [
+       "250-1000",
+       0
+      ],
+      [
+       ">1000",
+       1
+      ]
+     ],
+     "over15n": 1,
+     "over3xn": 1
+    },
+    "fps": 1,
+    "uneven": 0.5,
+    "p50": 33.3,
+    "p99": 4685.1,
+    "worst": 4685.1,
+    "over100": 1,
+    "cap30": 1,
+    "tasks200": 1,
+    "tasks1s": 1,
+    "taskWorst": 4673,
+    "onGround": 0,
+    "screenS": 0.2
+   },
+   "links": {
+    "n": 5,
+    "pending": 0,
+    "sumS": 4.8,
+    "worstS": 4.7,
+    "over5s": 0
+   },
+   "place": "HOME"
+  },
+  {
+   "build": "cub",
+   "load": "round trip 2: garage -> world",
+   "kind": "rollout",
+   "pressed": "edRoll",
+   "tripMs": 10985,
+   "wallSec": 11.2,
+   "ran": [],
+   "anim": "played",
+   "frames": {
+    "frames": 335,
+    "p90": 33.4,
+    "p999": 49.9,
+    "over15": 0,
+    "over3x": 0,
+    "over1s": 0,
+    "dist": {
+     "buckets": [
+      [
+       "<20",
+       0
+      ],
+      [
+       "20-40",
+       334
+      ],
+      [
+       "40-60",
+       1
+      ],
+      [
+       "60-100",
+       0
+      ],
+      [
+       "100-250",
+       0
+      ],
+      [
+       "250-1000",
+       0
+      ],
+      [
+       ">1000",
+       0
+      ]
+     ],
+     "over15n": 0,
+     "over3xn": 0
+    },
+    "fps": 30,
+    "uneven": 0.003,
+    "p50": 33.3,
+    "p99": 33.5,
+    "worst": 49.9,
+    "over100": 0,
+    "cap30": 1,
+    "tasks200": 0,
+    "tasks1s": 0,
+    "taskWorst": 0,
+    "onGround": 1,
+    "screenS": 0
+   },
+   "links": {
+    "n": 0,
+    "pending": 0,
+    "sumS": 0,
+    "worstS": 0,
+    "over5s": 0
+   },
+   "place": "HOME"
+  },
+  {
+   "build": "cub",
+   "load": "round trip 2: world -> garage",
+   "kind": "rollin",
+   "pressed": "ok",
+   "tripMs": 8054,
+   "wallSec": 8.2,
+   "ran": [
+    "shed",
+    "board",
+    "frames"
+   ],
+   "anim": null,
+   "frames": null,
+   "links": {
+    "n": 1,
+    "pending": 0,
+    "sumS": 7.9,
+    "worstS": 7.9,
+    "over5s": 1
+   },
+   "place": "HOME"
+  },
+  {
+   "build": "cub",
+   "load": "garage -> world @mn_strip",
+   "kind": "rollout",
+   "pressed": "edRoll",
+   "tripMs": 15349,
+   "wallSec": 15.6,
+   "ran": [
+    "town",
+    "parking",
+    "ring",
+    "settle",
+    "images",
+    "upload",
+    "worldCompile",
+    "frames"
+   ],
+   "anim": "away",
+   "frames": {
+    "frames": 6,
+    "p90": 83.4,
+    "p999": 83.4,
+    "over15": 0.1667,
+    "over3x": 0,
+    "over1s": 0,
+    "dist": {
+     "buckets": [
+      [
+       "<20",
+       0
+      ],
+      [
+       "20-40",
+       5
+      ],
+      [
+       "40-60",
+       0
+      ],
+      [
+       "60-100",
+       1
+      ],
+      [
+       "100-250",
+       0
+      ],
+      [
+       "250-1000",
+       0
+      ],
+      [
+       ">1000",
+       0
+      ]
+     ],
+     "over15n": 1,
+     "over3xn": 0
+    },
+    "fps": 0.4,
+    "uneven": 0.4,
+    "p50": 33.4,
+    "p99": 83.4,
+    "worst": 83.4,
+    "over100": 0,
+    "cap30": 1,
+    "tasks200": 0,
+    "tasks1s": 0,
+    "taskWorst": 151,
+    "onGround": 1,
+    "screenS": 15.3
+   },
+   "links": {
+    "n": 14,
+    "pending": 0,
+    "sumS": 17.5,
+    "worstS": 3.3,
+    "over5s": 0
+   },
+   "place": "mn_strip"
+  },
+  {
+   "build": "cub",
+   "load": "world -> garage @mn_strip",
+   "kind": "rollin",
+   "pressed": "ok",
+   "tripMs": 3358,
+   "wallSec": 3.4,
+   "ran": [
+    "shed",
+    "board",
+    "frames"
+   ],
+   "anim": null,
+   "frames": null,
+   "links": {
+    "n": 1,
+    "pending": 0,
+    "sumS": 3.1,
+    "worstS": 3.1,
+    "over5s": 0
+   },
+   "place": "mn_strip"
+  },
+  {
+   "build": "floats",
+   "load": "warm: navigation -> garage",
+   "sec": 156.8,
+   "state": "ready",
+   "links": {
+    "n": 618,
+    "pending": 3,
+    "sumS": 1435,
+    "worstS": 27.2,
+    "over5s": 86
+   },
+   "cache": {
+    "gpuCache": 18.5,
+    "grShader": 5
+   },
+   "cacheVerdict": "MISS suspected (86 links > 5 s)"
+  },
+  {
+   "build": "floats",
+   "load": "garage -> world (the SEA lane)",
+   "kind": "rollout",
+   "pressed": "edRoll",
+   "tripMs": 22987,
+   "wallSec": 23.3,
+   "ran": [
+    "craft",
+    "shedWarm"
+   ],
+   "anim": "refused: no wheels to roll on (floats)",
+   "frames": null,
+   "links": {
+    "n": 1,
+    "pending": 0,
+    "sumS": 0.9,
+    "worstS": 0.9,
+    "over5s": 0
+   }
+  },
+  {
+   "build": "floats",
+   "load": "world -> garage",
+   "kind": "rollin",
+   "pressed": "ok",
+   "tripMs": 10215,
+   "wallSec": 10.4,
+   "ran": [
+    "shed",
+    "board",
+    "frames"
+   ],
+   "anim": null,
+   "frames": null,
+   "links": {
+    "n": 6,
+    "pending": 0,
+    "sumS": 16.2,
+    "worstS": 9.9,
+    "over5s": 2
+   }
+  }
+ ],
+ "scenes": [
+  {
+   "build": "cub",
+   "scene": "garage",
+   "sec": 6,
+   "t0": 196558,
+   "t1": 202567,
+   "frames": 180,
+   "p90": 33.4,
+   "p999": 33.6,
+   "over15": 0,
+   "over3x": 0,
+   "over1s": 0,
+   "dist": {
+    "buckets": [
+     [
+      "<20",
+      0
+     ],
+     [
+      "20-40",
+      180
+     ],
+     [
+      "40-60",
+      0
+     ],
+     [
+      "60-100",
+      0
+     ],
+     [
+      "100-250",
+      0
+     ],
+     [
+      "250-1000",
+      0
+     ],
+     [
+      ">1000",
+      0
+     ]
+    ],
+    "over15n": 0,
+    "over3xn": 0
+   },
+   "fps": 30,
+   "uneven": 0,
+   "p50": 33.3,
+   "p99": 33.5,
+   "worst": 33.6,
+   "over100": 0,
+   "cap30": 1,
+   "tasks200": 0,
+   "tasks1s": 0,
+   "taskWorst": 0,
+   "onGround": 0,
+   "screenS": 0,
+   "linkWaitS": 60.2,
+   "linksLeft": 2
+  },
+  {
+   "build": "cub",
+   "scene": "taxi chase @HOME",
+   "sec": 15,
+   "t0": 216423,
+   "t1": 231433,
+   "frames": 450,
+   "p90": 33.4,
+   "p999": 33.5,
+   "over15": 0,
+   "over3x": 0,
+   "over1s": 0,
+   "dist": {
+    "buckets": [
+     [
+      "<20",
+      0
+     ],
+     [
+      "20-40",
+      450
+     ],
+     [
+      "40-60",
+      0
+     ],
+     [
+      "60-100",
+      0
+     ],
+     [
+      "100-250",
+      0
+     ],
+     [
+      "250-1000",
+      0
+     ],
+     [
+      ">1000",
+      0
+     ]
+    ],
+    "over15n": 0,
+    "over3xn": 0
+   },
+   "fps": 30,
+   "uneven": 0,
+   "p50": 33.3,
+   "p99": 33.5,
+   "worst": 33.5,
+   "over100": 0,
+   "cap30": 1,
+   "tasks200": 0,
+   "tasks1s": 0,
+   "taskWorst": 0,
+   "onGround": 1,
+   "screenS": 0,
+   "place": "HOME"
+  },
+  {
+   "build": "cub",
+   "scene": "taxi chase @mn_strip",
+   "sec": 15,
+   "t0": 277027,
+   "t1": 292032,
+   "frames": 450,
+   "p90": 33.4,
+   "p999": 33.5,
+   "over15": 0,
+   "over3x": 0,
+   "over1s": 0,
+   "dist": {
+    "buckets": [
+     [
+      "<20",
+      0
+     ],
+     [
+      "20-40",
+      450
+     ],
+     [
+      "40-60",
+      0
+     ],
+     [
+      "60-100",
+      0
+     ],
+     [
+      "100-250",
+      0
+     ],
+     [
+      "250-1000",
+      0
+     ],
+     [
+      ">1000",
+      0
+     ]
+    ],
+    "over15n": 0,
+    "over3xn": 0
+   },
+   "fps": 30,
+   "uneven": 0,
+   "p50": 33.3,
+   "p99": 33.5,
+   "worst": 33.5,
+   "over100": 0,
+   "cap30": 1,
+   "tasks200": 0,
+   "tasks1s": 0,
+   "taskWorst": 0,
+   "onGround": 1,
+   "screenS": 0,
+   "place": "mn_strip"
+  },
+  {
+   "build": "floats",
+   "scene": "water taxi @SEA",
+   "sec": 25,
+   "t0": 214928,
+   "t1": 239949,
+   "frames": 676,
+   "p90": 50,
+   "p999": 300.1,
+   "over15": 0.0769,
+   "over3x": 0.0015,
+   "over1s": 0,
+   "dist": {
+    "buckets": [
+     [
+      "<20",
+      7
+     ],
+     [
+      "20-40",
+      535
+     ],
+     [
+      "40-60",
+      127
+     ],
+     [
+      "60-100",
+      6
+     ],
+     [
+      "100-250",
+      0
+     ],
+     [
+      "250-1000",
+      1
+     ],
+     [
+      ">1000",
+      0
+     ]
+    ],
+    "over15n": 52,
+    "over3xn": 1
+   },
+   "fps": 27,
+   "uneven": 0.253,
+   "p50": 33.4,
+   "p99": 66.6,
+   "worst": 300.1,
+   "over100": 1,
+   "cap30": 1,
+   "tasks200": 1,
+   "tasks1s": 0,
+   "taskWorst": 293,
+   "onGround": 0,
+   "screenS": 0
+  }
+ ],
+ "notes": [],
+ "exceptions": [],
+ "profile": {
+  "udd": "C:\\Users\\denis\\AppData\\Local\\Temp\\cx1-1106-pm",
+  "fresh": true,
+  "cache": [
+   {
+    "at": "cub cold: navigation -> garage",
+    "cache": {
+     "gpuCache": 12.4,
+     "grShader": 5
+    }
+   },
+   {
+    "at": "after the warm-up",
+    "cache": {
+     "gpuCache": 13.1,
+     "grShader": 5
+    }
+   },
+   {
+    "at": "cub warm: navigation -> garage",
+    "cache": {
+     "gpuCache": 15.9,
+     "grShader": 5
+    }
+   },
+   {
+    "at": "floats warm: navigation -> garage",
+    "cache": {
+     "gpuCache": 18.5,
+     "grShader": 5
+    }
+   }
+  ]
+ },
+ "compare": [
+  {
+   "metric": "first flight, cold (s)",
+   "build": "cub",
+   "was": 90,
+   "now": 152.2,
+   "unit": "s",
+   "vs": "a0",
+   "src": "A0 baseline (PLAYTEST-2026-09-26 s0.2, 3da1c82a)",
+   "better": false,
+   "x": 0.59
+  },
+  {
+   "metric": "first flight, warm (s)",
+   "build": "cub",
+   "was": 64,
+   "now": 139.3,
+   "unit": "s",
+   "vs": "a0",
+   "src": "A0 baseline (PLAYTEST-2026-09-26 s0.2, 3da1c82a)",
+   "better": false,
+   "x": 0.46
+  },
+  {
+   "metric": "taxi fps @HOME",
+   "build": "cub",
+   "was": 13.5,
+   "now": 30,
+   "unit": "fps",
+   "vs": "a0",
+   "src": "A0 baseline (PLAYTEST-2026-09-26 s0.2, 3da1c82a)",
+   "better": true,
+   "x": 2.22
+  },
+  {
+   "metric": "taxi fps @HOME",
+   "build": "cub",
+   "was": 31.15,
+   "now": 30,
+   "unit": "fps",
+   "vs": "t11",
+   "src": "train 11's ratchet baseline (c73886d3)",
+   "better": false,
+   "x": 0.96
+  },
+  {
+   "metric": "taxi p99 (ms)",
+   "build": "cub",
+   "was": 33.5,
+   "now": 33.5,
+   "unit": "ms",
+   "vs": "t11",
+   "src": "train 11's ratchet baseline (c73886d3)",
+   "better": false,
+   "x": 1
+  },
+  {
+   "metric": "taxi uneven",
+   "build": "cub",
+   "was": 0.11,
+   "now": 0,
+   "unit": "",
+   "vs": "t11",
+   "src": "train 11's ratchet baseline (c73886d3)",
+   "better": true,
+   "x": 110000000
+  },
+  {
+   "metric": "taxi worst frame (ms)",
+   "build": "cub",
+   "was": 634,
+   "now": 33.5,
+   "unit": "ms",
+   "vs": "a0",
+   "src": "A0 baseline (PLAYTEST-2026-09-26 s0.2, 3da1c82a)",
+   "better": true,
+   "x": 18.93
+  },
+  {
+   "metric": "worst main-thread task (ms)",
+   "build": "cub",
+   "was": 17000,
+   "now": 4673,
+   "unit": "ms",
+   "vs": "a0",
+   "src": "A0 baseline (PLAYTEST-2026-09-26 s0.2, 3da1c82a)",
+   "better": true,
+   "x": 3.64
+  },
+  {
+   "metric": "worst main-thread task (ms)",
+   "build": "cub",
+   "was": 1002,
+   "now": 4673,
+   "unit": "ms",
+   "vs": "t11",
+   "src": "train 11's ratchet baseline (c73886d3)",
+   "better": false,
+   "x": 0.21
+  }
+ ]
+}

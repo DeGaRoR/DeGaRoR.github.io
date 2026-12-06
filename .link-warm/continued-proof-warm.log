@@ -1,0 +1,7 @@
+boxlock: GPU taken by CODEX1
+
+RUN restore_master_warm
+RUN check_master_warm
+RUN warm_bench_master
+RUN warm_master_metal
+RUN warm_master_c172

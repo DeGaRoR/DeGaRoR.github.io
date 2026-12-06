@@ -1,0 +1,41 @@
+MASTER BENCHMARK  2026-11-06T15:49:05.185Z  commit a73acaf86 (build 8fdf9defac14)  2216x1023
+
+LOADS (s)
+  profile C:\Users\denis\AppData\Local\Temp\cx1-1106-pm (fresh, warmed once) · GPU cache cub cold: navigation -> garage 12.4 MB, after the warm-up 13.1 MB, cub warm: navigation -> garage 15.9 MB, floats warm: navigation -> garage 18.5 MB
+  cub     cold: navigation -> garage                   136.9  links 588 (worst 20 s, 78 > 5 s)  cache: cold
+  cub     cold: garage -> world (first)                 15.2  (wall 15.3)  screen 4.1 s  frames 21.6 fps, worst 150.1 ms, task 2311 ms  links 1 (worst 2.3 s)
+  cub     cold: first flight                           152.2
+  cub     warm: navigation -> garage                   128.2  links 576 (worst 44.7 s, 18 > 5 s)  cache: MISS suspected (18 links > 5 s)
+  cub     garage -> world (first) @HOME                 11.1  (wall 11.1)  frames 29.5 fps, worst 200.1 ms, task 177 ms  links 0 (worst 0 s)
+  cub     warm: first flight                           139.3
+  cub     world -> garage @HOME                          4.9  (wall 5)  screen 0.2 s  frames 1 fps, worst 4685.1 ms, task 4673 ms  links 5 (worst 4.7 s)
+  cub     round trip 2: garage -> world                 11.0  (wall 11.2)  frames 30 fps, worst 49.9 ms, task 0 ms  links 0 (worst 0 s)
+  cub     round trip 2: world -> garage                  8.1  (wall 8.2)  links 1 (worst 7.9 s, 1 > 5 s)
+  cub     garage -> world @mn_strip                     15.3  (wall 15.6)  screen 15.3 s  frames 0.4 fps, worst 83.4 ms, task 151 ms  links 14 (worst 3.3 s)
+  cub     world -> garage @mn_strip                      3.4  (wall 3.4)  links 1 (worst 3.1 s)
+  floats  warm: navigation -> garage                   156.8  links 618 (worst 27.2 s, 86 > 5 s)  cache: MISS suspected (86 links > 5 s)
+  floats  garage -> world (the SEA lane)                23.0  (wall 23.3)  links 1 (worst 0.9 s)
+  floats  world -> garage                               10.2  (wall 10.4)  links 6 (worst 9.9 s, 2 > 5 s)
+
+SCENES  build | scene | fps delivered | uneven | p50 / p90 / p99 / p99.9 / worst ms | >1.5x cap | >3x | >100 ms | >1 s | at 30 cap | tasks >=200 ms / >=1 s (worst)
+  cub               garage                        30    0 %  33.3 / 33.4 / 33.5 / 33.6 / 33.6     0 %      0 %   0   0  100 %   0 / 0 (0)
+  cub               taxi chase @HOME              30    0 %  33.3 / 33.4 / 33.5 / 33.5 / 33.5     0 %      0 %   0   0  100 %   0 / 0 (0)
+  cub               taxi chase @mn_strip          30    0 %  33.3 / 33.4 / 33.5 / 33.5 / 33.5     0 %      0 %   0   0  100 %   0 / 0 (0)
+  floats            water taxi @SEA               27   25 %  33.4 / 50 / 66.6 / 300.1 / 300.1   7.7 %   0.15 %   1   0  100 %   1 / 0 (293)
+
+FRAME LENGTHS  build | scene | frames per bucket: <20 | 20-40 | 40-60 | 60-100 | 100-250 | 250-1000 | >1000 ms
+  cub               garage                          0     180       0       0       0       0       0
+  cub               taxi chase @HOME                0     450       0       0       0       0       0
+  cub               taxi chase @mn_strip            0     450       0       0       0       0       0
+  floats            water taxi @SEA                 7     535     127       6       0       1       0
+
+COMPARED WITH THE START OF THE RUN
+  first flight, cold (s)        cub          90 -> 152.2    WORSE   (A0 baseline (PLAYTEST-2026-09-26 s0.2, 3da1c82a))
+  first flight, warm (s)        cub          64 -> 139.3    WORSE   (A0 baseline (PLAYTEST-2026-09-26 s0.2, 3da1c82a))
+  taxi fps @HOME                cub        13.5 -> 30       x2.22 better   (A0 baseline (PLAYTEST-2026-09-26 s0.2, 3da1c82a))
+  taxi fps @HOME                cub       31.15 -> 30       WORSE   (train 11's ratchet baseline (c73886d3))
+  taxi p99 (ms)                 cub        33.5 -> 33.5     WORSE   (train 11's ratchet baseline (c73886d3))
+  taxi uneven                   cub        0.11 -> 0        x110000000 better   (train 11's ratchet baseline (c73886d3))
+  taxi worst frame (ms)         cub         634 -> 33.5     x18.93 better   (A0 baseline (PLAYTEST-2026-09-26 s0.2, 3da1c82a))
+  worst main-thread task (ms)   cub       17000 -> 4673     x3.64 better   (A0 baseline (PLAYTEST-2026-09-26 s0.2, 3da1c82a))
+  worst main-thread task (ms)   cub        1002 -> 4673     WORSE   (train 11's ratchet baseline (c73886d3))

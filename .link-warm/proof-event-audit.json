@@ -1,0 +1,190 @@
+[
+  {
+    "file": "proof_fix_cub_cockpit_3.json",
+    "ms": 2684.4,
+    "phase": "GARAGE",
+    "label": "stand",
+    "held": 0,
+    "start": 208933.00000009537,
+    "end": 211617.40000009537,
+    "reveal": 211177.40000009537,
+    "shotEnd": 222571.90000009537,
+    "cameraAt": 226536.90000009537,
+    "screen": false,
+    "waits": [],
+    "links": [],
+    "tasks": []
+  },
+  {
+    "file": "proof_fix_metal_chase_3.json",
+    "ms": 2734.5,
+    "phase": "GARAGE",
+    "label": "stand",
+    "held": 0,
+    "start": 161993.30000007153,
+    "end": 164727.80000007153,
+    "reveal": 164695.80000007153,
+    "shotEnd": 175926.30000007153,
+    "cameraAt": 179875.40000009537,
+    "screen": false,
+    "waits": [],
+    "links": [],
+    "tasks": [
+      [
+        161997,
+        2693
+      ]
+    ]
+  },
+  {
+    "file": "proof_fix_metal_chase_4.json",
+    "ms": 5068.5,
+    "phase": "GARAGE",
+    "label": "stand",
+    "held": 0,
+    "start": 168684,
+    "end": 173752.5,
+    "reveal": 171679.5,
+    "shotEnd": 197013.29999995232,
+    "cameraAt": 200912.10000002384,
+    "screen": false,
+    "waits": [],
+    "links": [],
+    "tasks": [
+      [
+        168526,
+        60
+      ],
+      [
+        173761,
+        6021
+      ]
+    ]
+  },
+  {
+    "file": "proof_fix_metal_chase_4.json",
+    "ms": 12038.1,
+    "phase": "GARAGE",
+    "label": "stand",
+    "held": 0,
+    "start": 173752.4,
+    "end": 185790.5,
+    "reveal": 171679.5,
+    "shotEnd": 197013.29999995232,
+    "cameraAt": 200912.10000002384,
+    "screen": false,
+    "waits": [],
+    "links": [],
+    "tasks": [
+      [
+        173761,
+        6021
+      ]
+    ]
+  },
+  {
+    "file": "proof_master_metal_chase_3.json",
+    "ms": 10887.4,
+    "phase": "HOLDING",
+    "label": "taxi",
+    "held": 322,
+    "start": 215286.39999995232,
+    "end": 226173.79999995232,
+    "reveal": 205591.79999995232,
+    "shotEnd": 215464.29999995232,
+    "cameraAt": 219117.19999992847,
+    "screen": true,
+    "waits": [],
+    "links": [
+      [
+        215412.9,
+        0
+      ],
+      [
+        215413.2,
+        0
+      ],
+      [
+        215413.5,
+        0
+      ]
+    ],
+    "tasks": [
+      [
+        215318,
+        97
+      ],
+      [
+        226128,
+        51
+      ],
+      [
+        226183,
+        125
+      ]
+    ]
+  },
+  {
+    "file": "proof_master_metal_chase_4.json",
+    "ms": 5568.8,
+    "phase": "HOLDING",
+    "label": "taxi",
+    "held": 163,
+    "start": 198506.7,
+    "end": 204075.5,
+    "reveal": 190361.5,
+    "shotEnd": 198660,
+    "cameraAt": 202300.29999995232,
+    "screen": true,
+    "waits": [],
+    "links": [
+      [
+        198610.1,
+        0
+      ],
+      [
+        198610.5,
+        0
+      ],
+      [
+        198610.8,
+        0
+      ]
+    ],
+    "tasks": [
+      [
+        198528,
+        84
+      ],
+      [
+        204022,
+        52
+      ],
+      [
+        204078,
+        142
+      ]
+    ]
+  },
+  {
+    "file": "proof_master_metal_cockpit_4.json",
+    "ms": 2801.2,
+    "phase": "GARAGE",
+    "label": "stand",
+    "held": 0,
+    "start": 184744.49999992846,
+    "end": 187545.69999992847,
+    "reveal": 187513.69999992847,
+    "shotEnd": 198685.10000002384,
+    "cameraAt": 202465.89999997616,
+    "screen": false,
+    "waits": [],
+    "links": [],
+    "tasks": [
+      [
+        184754,
+        2758
+      ]
+    ]
+  }
+]

@@ -1,0 +1,280 @@
+{
+  "global": {
+    "master": {
+      "rows": 16,
+      "boot": {
+        "median": 147.72050000000002,
+        "min": 122.96,
+        "max": 166.568
+      },
+      "firstFlight": {
+        "median": 207.42740000003576,
+        "min": 153.5075,
+        "max": 229.144
+      },
+      "compile": 41.1475,
+      "infoLogWait": 81.75264999999999,
+      "rawStand": 1,
+      "rawTaxi": 2,
+      "flightGaps": 0,
+      "bootFail": 16,
+      "geometryMedian": 3175,
+      "textureMedian": 778.5
+    },
+    "fix": {
+      "rows": 16,
+      "boot": {
+        "median": 141.8795,
+        "min": 118.3,
+        "max": 160.505
+      },
+      "firstFlight": {
+        "median": 199.6210500000119,
+        "min": 173.67860000002383,
+        "max": 263.4157999999523
+      },
+      "compile": 37.8265,
+      "infoLogWait": 76.55889999999998,
+      "rawStand": 4,
+      "rawTaxi": 0,
+      "flightGaps": 0,
+      "bootFail": 15,
+      "geometryMedian": 3183,
+      "textureMedian": 778.5
+    }
+  },
+  "groups": [
+    {
+      "code": "master",
+      "aircraft": "cub",
+      "view": "chase",
+      "n": 4,
+      "boot": {
+        "median": 146.42000000000002,
+        "min": 142.88,
+        "max": 152.124
+      },
+      "firstFlight": {
+        "median": 208.44965000003577,
+        "min": 194.42010000002384,
+        "max": 222.85460000002385
+      },
+      "compile": 42.0955,
+      "standOver1s": 0,
+      "taxiOver1s": 0,
+      "taxiP99": 50,
+      "taxiWorst": 433.6,
+      "taxiLoop": 20.95,
+      "late": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "links": 574
+    },
+    {
+      "code": "fix",
+      "aircraft": "cub",
+      "view": "chase",
+      "n": 4,
+      "boot": {
+        "median": 136.99450000000002,
+        "min": 129.381,
+        "max": 143.974
+      },
+      "firstFlight": {
+        "median": 192.35459999996425,
+        "min": 173.67860000002383,
+        "max": 263.4157999999523
+      },
+      "compile": 36.306,
+      "standOver1s": 0,
+      "taxiOver1s": 0,
+      "taxiP99": 41.8,
+      "taxiWorst": 200.2,
+      "taxiLoop": 19.9,
+      "late": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "links": 578.5
+    },
+    {
+      "code": "master",
+      "aircraft": "cub",
+      "view": "cockpit",
+      "n": 4,
+      "boot": {
+        "median": 129.15699999999998,
+        "min": 122.96,
+        "max": 157.918
+      },
+      "firstFlight": {
+        "median": 181.0970000000596,
+        "min": 153.5075,
+        "max": 212.38189999997616
+      },
+      "compile": 39.128,
+      "standOver1s": 0,
+      "taxiOver1s": 0,
+      "taxiP99": 49.95,
+      "taxiWorst": 466.8,
+      "taxiLoop": 21.15,
+      "late": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "links": 574
+    },
+    {
+      "code": "fix",
+      "aircraft": "cub",
+      "view": "cockpit",
+      "n": 4,
+      "boot": {
+        "median": 144.152,
+        "min": 138.718,
+        "max": 155.661
+      },
+      "firstFlight": {
+        "median": 205.61909999996425,
+        "min": 176.4572000000477,
+        "max": 226.54040000009536
+      },
+      "compile": 31.372500000000002,
+      "standOver1s": 1,
+      "taxiOver1s": 0,
+      "taxiP99": 33.5,
+      "taxiWorst": 200.3,
+      "taxiLoop": 19.75,
+      "late": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "links": 578.5
+    },
+    {
+      "code": "master",
+      "aircraft": "metal",
+      "view": "chase",
+      "n": 4,
+      "boot": {
+        "median": 151.11849999999998,
+        "min": 138.175,
+        "max": 152.781
+      },
+      "firstFlight": {
+        "median": 205.55460000002384,
+        "min": 182.8425,
+        "max": 226.54079999995233
+      },
+      "compile": 41.467,
+      "standOver1s": 0,
+      "taxiOver1s": 2,
+      "taxiP99": 50,
+      "taxiWorst": 10887.4,
+      "taxiLoop": 21.55,
+      "late": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "links": 591
+    },
+    {
+      "code": "fix",
+      "aircraft": "metal",
+      "view": "chase",
+      "n": 4,
+      "boot": {
+        "median": 130.2045,
+        "min": 118.3,
+        "max": 143.399
+      },
+      "firstFlight": {
+        "median": 189.62820000004768,
+        "min": 179.7645,
+        "max": 200.9125
+      },
+      "compile": 38.261,
+      "standOver1s": 3,
+      "taxiOver1s": 0,
+      "taxiP99": 41.7,
+      "taxiWorst": 216.9,
+      "taxiLoop": 20.575000000000003,
+      "late": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "links": 596.5
+    },
+    {
+      "code": "master",
+      "aircraft": "metal",
+      "view": "cockpit",
+      "n": 4,
+      "boot": {
+        "median": 150.55200000000002,
+        "min": 145.456,
+        "max": 166.568
+      },
+      "firstFlight": {
+        "median": 219.97964999997615,
+        "min": 202.48469999992847,
+        "max": 229.144
+      },
+      "compile": 54.555,
+      "standOver1s": 1,
+      "taxiOver1s": 0,
+      "taxiP99": 50,
+      "taxiWorst": 416.9,
+      "taxiLoop": 22.200000000000003,
+      "late": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "links": 591
+    },
+    {
+      "code": "fix",
+      "aircraft": "metal",
+      "view": "cockpit",
+      "n": 4,
+      "boot": {
+        "median": 155.9385,
+        "min": 149.838,
+        "max": 160.505
+      },
+      "firstFlight": {
+        "median": 205.43589999997616,
+        "min": 181.66070000004768,
+        "max": 219.59729999995233
+      },
+      "compile": 50.775000000000006,
+      "standOver1s": 0,
+      "taxiOver1s": 0,
+      "taxiP99": 50,
+      "taxiWorst": 216.8,
+      "taxiLoop": 20.95,
+      "late": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "links": 588
+    }
+  ]
+}

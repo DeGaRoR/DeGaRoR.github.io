@@ -1,0 +1,386 @@
+{
+  "edGauge_ao": {
+    "count": 1,
+    "minMs": 2425.6999999284744,
+    "maxMs": 2425.6999999284744,
+    "examples": [
+      {
+        "row": 1,
+        "id": 548,
+        "t": 90141.89999997616,
+        "ms": 2425.6999999284744,
+        "len": [
+          17913,
+          21938
+        ],
+        "object": "edGauge_ao",
+        "material": "MeshBasicMaterial",
+        "boot": "loading",
+        "phase": "GARAGE",
+        "target": {
+          "name": "",
+          "w": 1256,
+          "h": 1023,
+          "color": "srgb-linear"
+        }
+      }
+    ]
+  },
+  "MeshBasicMaterial": {
+    "count": 9,
+    "minMs": 1628.1999999284744,
+    "maxMs": 10170.099999904633,
+    "examples": [
+      {
+        "row": 1,
+        "id": 583,
+        "t": 101989,
+        "ms": 10170.099999904633,
+        "len": [
+          17853,
+          21911
+        ],
+        "object": "Mesh",
+        "material": "MeshBasicMaterial",
+        "boot": "loading",
+        "phase": "GARAGE",
+        "target": {
+          "name": "",
+          "w": 1256,
+          "h": 1023,
+          "color": "srgb-linear"
+        }
+      },
+      {
+        "row": 1,
+        "id": 584,
+        "t": 112166.19999992847,
+        "ms": 7584.200000047684,
+        "len": [
+          17876,
+          21911
+        ],
+        "object": "propInst:pole_b_l2#0",
+        "material": "MeshBasicMaterial",
+        "boot": "loading",
+        "phase": "GARAGE",
+        "target": {
+          "name": "",
+          "w": 1256,
+          "h": 1023,
+          "color": "srgb-linear"
+        }
+      },
+      {
+        "row": 1,
+        "id": 585,
+        "t": 119804.39999997616,
+        "ms": 1628.1999999284744,
+        "len": [
+          17941,
+          21935
+        ],
+        "object": "cover:shrub",
+        "material": "MeshBasicMaterial",
+        "boot": "loading",
+        "phase": "GARAGE",
+        "target": {
+          "name": "",
+          "w": 1256,
+          "h": 1023,
+          "color": "srgb-linear"
+        }
+      },
+      {
+        "row": 1,
+        "id": 586,
+        "t": 121434.69999992847,
+        "ms": 9217.899999976158,
+        "len": [
+          17914,
+          21911
+        ],
+        "object": "townkit:plain",
+        "material": "MeshBasicMaterial",
+        "boot": "loading",
+        "phase": "GARAGE",
+        "target": {
+          "name": "",
+          "w": 1256,
+          "h": 1023,
+          "color": "srgb-linear"
+        }
+      },
+      {
+        "row": 3,
+        "id": 105,
+        "t": 42797,
+        "ms": 3360.7999999523163,
+        "len": [
+          17865,
+          21933
+        ],
+        "object": "Mesh",
+        "material": "MeshBasicMaterial",
+        "original": "MeshBasicMaterial",
+        "boot": "loading",
+        "phase": "GARAGE",
+        "target": {
+          "name": "",
+          "w": 2048,
+          "h": 2048,
+          "color": ""
+        }
+      },
+      {
+        "row": 4,
+        "id": 104,
+        "t": 41958,
+        "ms": 1660.8999999761581,
+        "len": [
+          17822,
+          21862
+        ],
+        "object": "Mesh",
+        "material": "MeshBasicMaterial",
+        "original": "MeshBasicMaterial",
+        "boot": "loading",
+        "phase": "GARAGE",
+        "mask": 1,
+        "target": {
+          "name": "",
+          "w": 2048,
+          "h": 2048,
+          "color": ""
+        }
+      },
+      {
+        "row": 5,
+        "id": 104,
+        "t": 45961,
+        "ms": 3312.0999999046326,
+        "len": [
+          17822,
+          21862
+        ],
+        "object": "Mesh",
+        "material": "MeshBasicMaterial",
+        "original": "MeshBasicMaterial",
+        "boot": "loading",
+        "phase": "GARAGE",
+        "mask": 1,
+        "target": {
+          "name": "",
+          "w": 2048,
+          "h": 2048,
+          "color": ""
+        }
+      },
+      {
+        "row": 7,
+        "id": 104,
+        "t": 38864.60000002384,
+        "ms": 1631.5,
+        "len": [
+          17822,
+          21862
+        ],
+        "object": "Mesh",
+        "material": "MeshBasicMaterial",
+        "original": "MeshBasicMaterial",
+        "boot": "loading",
+        "phase": "GARAGE",
+        "mask": 1,
+        "target": {
+          "name": "",
+          "w": 2048,
+          "h": 2048,
+          "color": ""
+        }
+      }
+    ]
+  },
+  "warmDrawSliced plain override": {
+    "count": 34,
+    "minMs": 1635.4000000953674,
+    "maxMs": 10786,
+    "examples": [
+      {
+        "row": 2,
+        "id": 563,
+        "t": 133809.5,
+        "ms": 9796.100000023842,
+        "len": [
+          17905,
+          21929
+        ],
+        "object": "Mesh",
+        "material": "MeshBasicMaterial",
+        "override": "MeshBasicMaterial",
+        "original": "M_Branch.007",
+        "boot": "loading",
+        "phase": "GARAGE",
+        "target": {
+          "name": "",
+          "w": 1256,
+          "h": 1023,
+          "color": "srgb-linear"
+        }
+      },
+      {
+        "row": 2,
+        "id": 564,
+        "t": 143676.39999997616,
+        "ms": 10087,
+        "len": [
+          17853,
+          21911
+        ],
+        "object": "Mesh",
+        "material": "MeshBasicMaterial",
+        "override": "MeshBasicMaterial",
+        "original": "MeshStandardMaterial",
+        "boot": "gone",
+        "phase": "GARAGE",
+        "target": {
+          "name": "",
+          "w": 1256,
+          "h": 1023,
+          "color": "srgb-linear"
+        }
+      },
+      {
+        "row": 2,
+        "id": 565,
+        "t": 153826.29999995232,
+        "ms": 10110.399999976158,
+        "len": [
+          17876,
+          21911
+        ],
+        "object": "propInst:pole_b_l2#0",
+        "material": "MeshBasicMaterial",
+        "override": "MeshBasicMaterial",
+        "original": "matlib:arr",
+        "boot": "gone",
+        "phase": "GARAGE",
+        "target": {
+          "name": "",
+          "w": 1256,
+          "h": 1023,
+          "color": "srgb-linear"
+        }
+      },
+      {
+        "row": 2,
+        "id": 566,
+        "t": 163994.19999992847,
+        "ms": 10134.400000095367,
+        "len": [
+          17941,
+          21935
+        ],
+        "object": "cover:shrub",
+        "material": "MeshBasicMaterial",
+        "override": "MeshBasicMaterial",
+        "original": "BirchBranchAtlas",
+        "boot": "gone",
+        "phase": "GARAGE",
+        "target": {
+          "name": "",
+          "w": 1256,
+          "h": 1023,
+          "color": "srgb-linear"
+        }
+      },
+      {
+        "row": 2,
+        "id": 567,
+        "t": 174134,
+        "ms": 6763.399999976158,
+        "len": [
+          17914,
+          21911
+        ],
+        "object": "townkit:plain",
+        "material": "MeshBasicMaterial",
+        "override": "MeshBasicMaterial",
+        "original": "MeshStandardMaterial",
+        "boot": "gone",
+        "phase": "GARAGE",
+        "target": {
+          "name": "",
+          "w": 1256,
+          "h": 1023,
+          "color": "srgb-linear"
+        }
+      },
+      {
+        "row": 2,
+        "id": 568,
+        "t": 180900,
+        "ms": 3363.100000023842,
+        "len": [
+          17874,
+          21911
+        ],
+        "object": "animal:bird:Object_9+Object_10",
+        "material": "MeshBasicMaterial",
+        "override": "MeshBasicMaterial",
+        "original": "matlib:arr",
+        "boot": "gone",
+        "phase": "GARAGE",
+        "target": {
+          "name": "",
+          "w": 1256,
+          "h": 1023,
+          "color": "srgb-linear"
+        }
+      },
+      {
+        "row": 3,
+        "id": 580,
+        "t": 112236.70000004768,
+        "ms": 5406.699999928474,
+        "len": [
+          17905,
+          21929
+        ],
+        "object": "Mesh",
+        "material": "MeshBasicMaterial",
+        "override": "MeshBasicMaterial",
+        "original": "M_Branch.007",
+        "boot": "loading",
+        "phase": "GARAGE",
+        "target": {
+          "name": "",
+          "w": 1256,
+          "h": 1023,
+          "color": "srgb-linear"
+        }
+      },
+      {
+        "row": 3,
+        "id": 581,
+        "t": 117712,
+        "ms": 9965.5,
+        "len": [
+          17853,
+          21911
+        ],
+        "object": "Mesh",
+        "material": "MeshBasicMaterial",
+        "override": "MeshBasicMaterial",
+        "original": "MeshStandardMaterial",
+        "boot": "gone",
+        "phase": "GARAGE",
+        "target": {
+          "name": "",
+          "w": 1256,
+          "h": 1023,
+          "color": "srgb-linear"
+        }
+      }
+    ]
+  }
+}

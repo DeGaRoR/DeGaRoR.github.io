@@ -1,0 +1,14 @@
+boxlock: GPU taken by CODEX1
+
+RUN restore_master_resume
+RUN check_master_resume
+RUN warm_master_c172
+RUN restore_fix_warm
+RUN check_fix_warm
+RUN warm_bench_fix
+boxlock: GPU released by CODEX1
+
+Error: warm_bench_fix failed 1
+    at ChildProcess.<anonymous> (C:\Users\denis\.codex\worktrees\flydiy-link-warm\DeGaRoR.github.io\.link-warm\batch.cjs:6:826)
+    at ChildProcess.emit (node:events:524:28)
+    at ChildProcess._handle.onexit (node:internal/child_process:293:12)

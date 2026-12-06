@@ -1,0 +1,287 @@
+{
+  "count": 2596254,
+  "first": 933455732005,
+  "last": 933520746295,
+  "meta": {
+    "0:0": "swapper",
+    "47608:24216": "ThreadPoolBackgroundWorker",
+    "1752:43428": "DedicatedWorker thread",
+    "1752:4000": "DedicatedWorker thread",
+    "1752:17156": "DedicatedWorker thread",
+    "1752:28284": "DedicatedWorker thread",
+    "1752:10656": "DedicatedWorker thread",
+    "1752:6592": "DedicatedWorker thread",
+    "1752:27728": "DedicatedWorker thread",
+    "47608:23092": "CacheThread_BlockFile",
+    "1752:20724": "ThreadPoolForegroundWorker",
+    "1752:47032": "ThreadPoolForegroundWorker",
+    "1752:25104": "ThreadPoolForegroundWorker",
+    "1752:32296": "ThreadPoolForegroundWorker",
+    "1752:35944": "ThreadPoolForegroundWorker",
+    "1752:26824": "ThreadPoolForegroundWorker",
+    "1752:26524": "ThreadPoolForegroundWorker",
+    "1752:14644": "ThreadPoolForegroundWorker",
+    "1752:49740": "ThreadPoolSingleThreadSharedForegroundBlocking",
+    "47608:18692": "ThreadPoolSingleThreadSharedForeground",
+    "30640:26196": "ThreadPoolForegroundWorker",
+    "30640:41636": "ThreadPoolForegroundWorker",
+    "30640:5728": "ThreadPoolForegroundWorker",
+    "47608:10192": "ThreadPoolForegroundWorker",
+    "30640:26296": "GpuWatchdog",
+    "1752:27692": "ThreadPoolForegroundWorker",
+    "47608:26748": "ThreadPoolForegroundWorker",
+    "1752:27624": "ThreadPoolForegroundWorker",
+    "1752:11412": "ThreadPoolForegroundWorker",
+    "47608:44292": "ThreadPoolForegroundWorker",
+    "47608:49796": "MemoryInfra",
+    "1752:21440": "ThreadPoolForegroundWorker",
+    "47608:42312": "Chrome_DevToolsHandlerThread",
+    "47608:41288": "ThreadPoolForegroundWorker",
+    "1752:43680": "ThreadPoolServiceThread",
+    "47608:41524": "ThreadPoolServiceThread",
+    "1752:33764": "ThreadPoolForegroundWorker",
+    "1752:21580": "PerfettoTrace",
+    "47608:38808": "PerfettoTrace",
+    "1752:45740": "ThreadPoolForegroundWorker",
+    "1752:48764": "ThreadPoolForegroundWorker",
+    "1752:47796": "ThreadPoolForegroundWorker",
+    "1752:2216": "ThreadPoolForegroundWorker",
+    "1752:47088": "ThreadPoolForegroundWorker",
+    "1752:12624": "ThreadPoolForegroundWorker",
+    "47608:29916": "CrBrowserMain",
+    "1752:34804": "Compositor",
+    "1752:37588": "CrRendererMain",
+    "30640:42916": "PerfettoTrace",
+    "1752:26904": "Chrome_ChildIOThread",
+    "1752:30556": "DedicatedWorker thread",
+    "47608:31256": "Gamepad polling thread",
+    "1752:45196": "ThreadPoolForegroundWorker",
+    "1752:31960": "ThreadPoolForegroundWorker",
+    "47608:12892": "Chrome_IOThread",
+    "47608:38408": "ThreadPoolSingleThreadCOMSTASharedForegroundBlocking",
+    "30640:43068": "Chrome_ChildIOThread",
+    "30640:37512": "CrGpuMain",
+    "30640:43936": "VizCompositorThread",
+    "30640:2688": "GpuVSyncThread",
+    "47608:24276": "ThreadPoolForegroundWorker",
+    "1752:8692": "ThreadPoolForegroundWorker",
+    "1752:43052": "ThreadPoolForegroundWorker",
+    "47608:p": "Browser",
+    "1752:p": "Renderer",
+    "30640:p": "GPU Process"
+  },
+  "aggregates": [
+    {
+      "name": "LoadTaskD3D::load",
+      "n": 3,
+      "sumMs": 26831.513,
+      "maxMs": 8944.104
+    },
+    {
+      "name": "Blink.Animate.UpdateTime",
+      "n": 905,
+      "sumMs": 10321.15,
+      "maxMs": 55.736
+    },
+    {
+      "name": "Blink.ForcedStyleAndLayout.UpdateTime",
+      "n": 1350,
+      "sumMs": 36.09,
+      "maxMs": 0.367
+    },
+    {
+      "name": "Blink.Style.UpdateTime",
+      "n": 485,
+      "sumMs": 25.8,
+      "maxMs": 0.202
+    },
+    {
+      "name": "Blink.Paint.UpdateTime",
+      "n": 905,
+      "sumMs": 23.932,
+      "maxMs": 0.206
+    },
+    {
+      "name": "Blink.Layout.UpdateTime",
+      "n": 152,
+      "sumMs": 19.511,
+      "maxMs": 0.155
+    },
+    {
+      "name": "Blink.PrePaint.UpdateTime",
+      "n": 905,
+      "sumMs": 16.064,
+      "maxMs": 0.151
+    },
+    {
+      "name": "CommandBufferProxyImpl::WaitForToken",
+      "n": 7,
+      "sumMs": 13.716,
+      "maxMs": 4.556
+    },
+    {
+      "name": "Blink.CompositingCommit.UpdateTime",
+      "n": 905,
+      "sumMs": 9.19,
+      "maxMs": 0.113
+    },
+    {
+      "name": "BlinkScheduler_PerformMicrotaskCheckpoint",
+      "n": 6981,
+      "sumMs": 8.857,
+      "maxMs": 0.027
+    },
+    {
+      "name": "Blink.CompositingInputs.UpdateTime",
+      "n": 905,
+      "sumMs": 5.46,
+      "maxMs": 0.048
+    },
+    {
+      "name": "LayerTreeHost::WaitForCommitCompletion",
+      "n": 905,
+      "sumMs": 3.06,
+      "maxMs": 0.044
+    },
+    {
+      "name": "D3DCompile",
+      "n": 1,
+      "sumMs": 2.838,
+      "maxMs": 2.838
+    },
+    {
+      "name": "Blink.IntersectionObservation.UpdateTime",
+      "n": 905,
+      "sumMs": 2.738,
+      "maxMs": 0.012
+    },
+    {
+      "name": "Blink.Accessibility.UpdateTime",
+      "n": 905,
+      "sumMs": 0.662,
+      "maxMs": 0.008
+    },
+    {
+      "name": "SyncToken::Wait",
+      "n": 1737,
+      "sumMs": 0.351,
+      "maxMs": 0.002
+    },
+    {
+      "name": "D3DImageBacking::ProduceGLTexturePassthrough",
+      "n": 6,
+      "sumMs": 0.203,
+      "maxMs": 0.047
+    },
+    {
+      "name": "Blink.UpdateViewportIntersection.UpdateTime",
+      "n": 91,
+      "sumMs": 0.083,
+      "maxMs": 0.004
+    },
+    {
+      "name": "CommandBufferStub::WaitForTokenInRange",
+      "n": 6,
+      "sumMs": 0.022,
+      "maxMs": 0.005
+    },
+    {
+      "name": "Waiting for next BeginFrame",
+      "n": 174,
+      "sumMs": 0,
+      "maxMs": 0
+    },
+    {
+      "name": "PendingTree:waiting",
+      "n": 914,
+      "sumMs": 0,
+      "maxMs": 0
+    },
+    {
+      "name": "Graphics.Pipeline.WaitForSwap",
+      "n": 427,
+      "sumMs": 0,
+      "maxMs": 0
+    },
+    {
+      "name": "WaitForPresentation",
+      "n": 427,
+      "sumMs": 0,
+      "maxMs": 0
+    }
+  ],
+  "tops": [
+    {
+      "name": "ThreadPool_RunTask",
+      "pid": 30640,
+      "tid": 26196,
+      "ts": 933469279159,
+      "ms": 8944.131,
+      "cat": "toplevel"
+    },
+    {
+      "name": "ANGLEPlatformImpl::RunWorkerTask",
+      "pid": 30640,
+      "tid": 26196,
+      "ts": 933469279171,
+      "ms": 8944.118,
+      "cat": "toplevel"
+    },
+    {
+      "name": "LoadTaskD3D::load",
+      "pid": 30640,
+      "tid": 26196,
+      "ts": 933469279173,
+      "ms": 8944.104,
+      "cat": "gpu.angle"
+    },
+    {
+      "name": "ThreadPool_RunTask",
+      "pid": 30640,
+      "tid": 41636,
+      "ts": 933469279400,
+      "ms": 8943.94,
+      "cat": "toplevel"
+    },
+    {
+      "name": "ANGLEPlatformImpl::RunWorkerTask",
+      "pid": 30640,
+      "tid": 41636,
+      "ts": 933469279410,
+      "ms": 8943.929,
+      "cat": "toplevel"
+    },
+    {
+      "name": "LoadTaskD3D::load",
+      "pid": 30640,
+      "tid": 41636,
+      "ts": 933469279411,
+      "ms": 8943.918,
+      "cat": "gpu.angle"
+    },
+    {
+      "name": "ThreadPool_RunTask",
+      "pid": 30640,
+      "tid": 5728,
+      "ts": 933469280077,
+      "ms": 8943.515,
+      "cat": "toplevel"
+    },
+    {
+      "name": "ANGLEPlatformImpl::RunWorkerTask",
+      "pid": 30640,
+      "tid": 5728,
+      "ts": 933469280089,
+      "ms": 8943.502,
+      "cat": "toplevel"
+    },
+    {
+      "name": "LoadTaskD3D::load",
+      "pid": 30640,
+      "tid": 5728,
+      "ts": 933469280091,
+      "ms": 8943.491,
+      "cat": "gpu.angle"
+    }
+  ]
+}

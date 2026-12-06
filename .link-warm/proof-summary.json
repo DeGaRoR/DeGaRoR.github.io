@@ -1,0 +1,4026 @@
+[
+  {
+    "variant": "fix",
+    "aircraft": "cub",
+    "view": "chase",
+    "run": 1,
+    "garage": 140.36,
+    "viewReadySec": 173.67860000002383,
+    "cameraConfirmedSec": 173.6762999999523,
+    "flightReadySec": 169.71089999997616,
+    "infoLogWaitSec": 54.916599999999995,
+    "compileSec": 42.378,
+    "phase": {
+      "stand": {
+        "raw": {
+          "frames": 263,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.2
+        },
+        "flight": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "screenFree": {
+          "frames": 263,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.2
+        },
+        "afterShot": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "visible": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        }
+      },
+      "taxi": {
+        "raw": {
+          "frames": 858,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 200,
+          "loop": 19.2
+        },
+        "flight": {
+          "frames": 749,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.6,
+          "loop": 18.7
+        },
+        "screenFree": {
+          "frames": 855,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 66.7,
+          "loop": 19.2
+        },
+        "afterShot": {
+          "frames": 855,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 66.7,
+          "loop": 19.2
+        },
+        "visible": {
+          "frames": 749,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.6,
+          "loop": 18.7
+        }
+      }
+    },
+    "links": 586,
+    "linksAfterReveal": 0,
+    "visibleFlightLinks": 0,
+    "programs": 574,
+    "memory": {
+      "geometries": 3119,
+      "textures": 776
+    },
+    "bootFailures": [
+      {
+        "k": "fail",
+        "t": 140259,
+        "reason": "hard timeout",
+        "missing": [],
+        "failed": []
+      }
+    ],
+    "bootAtRoll": {
+      "state": "gone",
+      "busy": false,
+      "current": null,
+      "step": 2,
+      "steps": 2
+    },
+    "cleanBoot": false,
+    "exceptions": [],
+    "valid": true,
+    "file": "proof_fix_cub_chase_1.json"
+  },
+  {
+    "variant": "master",
+    "aircraft": "cub",
+    "view": "chase",
+    "run": 1,
+    "garage": 145.454,
+    "viewReadySec": 208.20510000002383,
+    "cameraConfirmedSec": 208.17,
+    "flightReadySec": 204.15689999997616,
+    "infoLogWaitSec": 97.02929999999998,
+    "compileSec": 29.42,
+    "phase": {
+      "stand": {
+        "raw": {
+          "frames": 237,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.6
+        },
+        "flight": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "screenFree": {
+          "frames": 237,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.6
+        },
+        "afterShot": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "visible": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        }
+      },
+      "taxi": {
+        "raw": {
+          "frames": 846,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50.1,
+          "max": 316.7,
+          "loop": 21.8
+        },
+        "flight": {
+          "frames": 749,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50.1,
+          "loop": 21.2
+        },
+        "screenFree": {
+          "frames": 843,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50.1,
+          "max": 50.3,
+          "loop": 21.8
+        },
+        "afterShot": {
+          "frames": 843,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50.1,
+          "max": 50.3,
+          "loop": 21.8
+        },
+        "visible": {
+          "frames": 749,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50.1,
+          "loop": 21.2
+        }
+      }
+    },
+    "links": 591,
+    "linksAfterReveal": 3,
+    "visibleFlightLinks": 0,
+    "programs": 573,
+    "memory": {
+      "geometries": 3113,
+      "textures": 775
+    },
+    "bootFailures": [
+      {
+        "k": "fail",
+        "t": 145336,
+        "reason": "hard timeout",
+        "missing": [],
+        "failed": []
+      }
+    ],
+    "bootAtRoll": {
+      "state": "gone",
+      "busy": false,
+      "current": null,
+      "step": 24,
+      "steps": 24
+    },
+    "cleanBoot": false,
+    "exceptions": [],
+    "valid": true,
+    "file": "proof_master_cub_chase_1.json"
+  },
+  {
+    "variant": "fix",
+    "aircraft": "cub",
+    "view": "cockpit",
+    "run": 1,
+    "garage": 148.904,
+    "viewReadySec": 176.4572000000477,
+    "cameraConfirmedSec": 176.44760000002384,
+    "flightReadySec": 172.51440000009538,
+    "infoLogWaitSec": 64.64269999999999,
+    "compileSec": 36.311,
+    "phase": {
+      "stand": {
+        "raw": {
+          "frames": 266,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.7,
+          "loop": 8
+        },
+        "flight": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "screenFree": {
+          "frames": 266,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.7,
+          "loop": 8
+        },
+        "afterShot": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "visible": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        }
+      },
+      "taxi": {
+        "raw": {
+          "frames": 874,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 200.3,
+          "loop": 19.55
+        },
+        "flight": {
+          "frames": 764,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 18.9
+        },
+        "screenFree": {
+          "frames": 871,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 66.6,
+          "loop": 19.5
+        },
+        "afterShot": {
+          "frames": 871,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 66.6,
+          "loop": 19.5
+        },
+        "visible": {
+          "frames": 764,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 18.9
+        }
+      }
+    },
+    "links": 576,
+    "linksAfterReveal": 0,
+    "visibleFlightLinks": 0,
+    "programs": 570,
+    "memory": {
+      "geometries": 3091,
+      "textures": 776
+    },
+    "bootFailures": [
+      {
+        "k": "fail",
+        "t": 148826,
+        "reason": "hard timeout",
+        "missing": [],
+        "failed": []
+      }
+    ],
+    "bootAtRoll": {
+      "state": "gone",
+      "busy": false,
+      "current": null,
+      "step": 2,
+      "steps": 2
+    },
+    "cleanBoot": false,
+    "exceptions": [],
+    "valid": true,
+    "file": "proof_fix_cub_cockpit_1.json"
+  },
+  {
+    "variant": "master",
+    "aircraft": "cub",
+    "view": "cockpit",
+    "run": 1,
+    "garage": 157.918,
+    "viewReadySec": 212.38189999997616,
+    "cameraConfirmedSec": 212.3767000000477,
+    "flightReadySec": 208.413,
+    "infoLogWaitSec": 93.42100000000002,
+    "compileSec": 40.053,
+    "phase": {
+      "stand": {
+        "raw": {
+          "frames": 240,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.5
+        },
+        "flight": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "screenFree": {
+          "frames": 240,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.5
+        },
+        "afterShot": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "visible": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        }
+      },
+      "taxi": {
+        "raw": {
+          "frames": 856,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 49.9,
+          "max": 300.1,
+          "loop": 21
+        },
+        "flight": {
+          "frames": 750,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 20.4
+        },
+        "screenFree": {
+          "frames": 853,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 49.9,
+          "max": 50.1,
+          "loop": 21
+        },
+        "afterShot": {
+          "frames": 853,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 49.9,
+          "max": 50.1,
+          "loop": 21
+        },
+        "visible": {
+          "frames": 750,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 20.4
+        }
+      }
+    },
+    "links": 574,
+    "linksAfterReveal": 3,
+    "visibleFlightLinks": 0,
+    "programs": 562,
+    "memory": {
+      "geometries": 3083,
+      "textures": 776
+    },
+    "bootFailures": [
+      {
+        "k": "fail",
+        "t": 157834,
+        "reason": "hard timeout",
+        "missing": [],
+        "failed": []
+      }
+    ],
+    "bootAtRoll": {
+      "state": "gone",
+      "busy": false,
+      "current": null,
+      "step": 2,
+      "steps": 2
+    },
+    "cleanBoot": false,
+    "exceptions": [],
+    "valid": true,
+    "file": "proof_master_cub_cockpit_1.json"
+  },
+  {
+    "variant": "fix",
+    "aircraft": "metal",
+    "view": "chase",
+    "run": 1,
+    "garage": 143.399,
+    "viewReadySec": 179.7645,
+    "cameraConfirmedSec": 179.75260000002385,
+    "flightReadySec": 175.80710000002384,
+    "infoLogWaitSec": 68.919,
+    "compileSec": 38.658,
+    "phase": {
+      "stand": {
+        "raw": {
+          "frames": 315,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.8
+        },
+        "flight": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "screenFree": {
+          "frames": 315,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.8
+        },
+        "afterShot": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "visible": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        }
+      },
+      "taxi": {
+        "raw": {
+          "frames": 860,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 49.9,
+          "max": 200.1,
+          "loop": 20.6
+        },
+        "flight": {
+          "frames": 749,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 19.9
+        },
+        "screenFree": {
+          "frames": 857,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50,
+          "loop": 20.6
+        },
+        "afterShot": {
+          "frames": 857,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50,
+          "loop": 20.6
+        },
+        "visible": {
+          "frames": 749,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 19.9
+        }
+      }
+    },
+    "links": 590,
+    "linksAfterReveal": 0,
+    "visibleFlightLinks": 0,
+    "programs": 583,
+    "memory": {
+      "geometries": 3260,
+      "textures": 781
+    },
+    "bootFailures": [
+      {
+        "k": "fail",
+        "t": 143325,
+        "reason": "hard timeout",
+        "missing": [],
+        "failed": []
+      }
+    ],
+    "bootAtRoll": {
+      "state": "gone",
+      "busy": false,
+      "current": null,
+      "step": 24,
+      "steps": 24
+    },
+    "cleanBoot": false,
+    "exceptions": [],
+    "valid": true,
+    "file": "proof_fix_metal_chase_1.json"
+  },
+  {
+    "variant": "master",
+    "aircraft": "metal",
+    "view": "chase",
+    "run": 1,
+    "garage": 149.936,
+    "viewReadySec": 206.6497000000477,
+    "cameraConfirmedSec": 206.64410000002385,
+    "flightReadySec": 202.627,
+    "infoLogWaitSec": 81.71079999999999,
+    "compileSec": 37.891,
+    "phase": {
+      "stand": {
+        "raw": {
+          "frames": 243,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 9
+        },
+        "flight": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "screenFree": {
+          "frames": 243,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 9
+        },
+        "afterShot": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "visible": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        }
+      },
+      "taxi": {
+        "raw": {
+          "frames": 856,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 283.5,
+          "loop": 21.5
+        },
+        "flight": {
+          "frames": 751,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.6,
+          "loop": 21
+        },
+        "screenFree": {
+          "frames": 853,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 66.7,
+          "loop": 21.4
+        },
+        "afterShot": {
+          "frames": 853,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 66.7,
+          "loop": 21.4
+        },
+        "visible": {
+          "frames": 751,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.6,
+          "loop": 21
+        }
+      }
+    },
+    "links": 591,
+    "linksAfterReveal": 3,
+    "visibleFlightLinks": 0,
+    "programs": 579,
+    "memory": {
+      "geometries": 3254,
+      "textures": 781
+    },
+    "bootFailures": [
+      {
+        "k": "fail",
+        "t": 149841,
+        "reason": "hard timeout",
+        "missing": [],
+        "failed": []
+      }
+    ],
+    "bootAtRoll": {
+      "state": "gone",
+      "busy": false,
+      "current": null,
+      "step": 24,
+      "steps": 24
+    },
+    "cleanBoot": false,
+    "exceptions": [],
+    "valid": true,
+    "file": "proof_master_metal_chase_1.json"
+  },
+  {
+    "variant": "fix",
+    "aircraft": "metal",
+    "view": "cockpit",
+    "run": 1,
+    "garage": 159.767,
+    "viewReadySec": 211.00229999995233,
+    "cameraConfirmedSec": 211.001,
+    "flightReadySec": 207.15219999992848,
+    "infoLogWaitSec": 83.5566,
+    "compileSec": 50.514,
+    "phase": {
+      "stand": {
+        "raw": {
+          "frames": 237,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.9
+        },
+        "flight": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "screenFree": {
+          "frames": 237,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.9
+        },
+        "afterShot": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "visible": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        }
+      },
+      "taxi": {
+        "raw": {
+          "frames": 855,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 216.8,
+          "loop": 20.7
+        },
+        "flight": {
+          "frames": 750,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50.1,
+          "loop": 20.1
+        },
+        "screenFree": {
+          "frames": 852,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 50.1,
+          "loop": 20.7
+        },
+        "afterShot": {
+          "frames": 852,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 50.1,
+          "loop": 20.7
+        },
+        "visible": {
+          "frames": 750,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50.1,
+          "loop": 20.1
+        }
+      }
+    },
+    "links": 588,
+    "linksAfterReveal": 0,
+    "visibleFlightLinks": 0,
+    "programs": 582,
+    "memory": {
+      "geometries": 3247,
+      "textures": 781
+    },
+    "bootFailures": [
+      {
+        "k": "fail",
+        "t": 159670,
+        "reason": "hard timeout",
+        "missing": [],
+        "failed": []
+      }
+    ],
+    "bootAtRoll": {
+      "state": "gone",
+      "busy": false,
+      "current": null,
+      "step": 24,
+      "steps": 24
+    },
+    "cleanBoot": false,
+    "exceptions": [],
+    "valid": true,
+    "file": "proof_fix_metal_cockpit_1.json"
+  },
+  {
+    "variant": "master",
+    "aircraft": "metal",
+    "view": "cockpit",
+    "run": 1,
+    "garage": 145.456,
+    "viewReadySec": 229.144,
+    "cameraConfirmedSec": 229.14289999997615,
+    "flightReadySec": 225.07959999990464,
+    "infoLogWaitSec": 71.11269999999996,
+    "compileSec": 61.106,
+    "phase": {
+      "stand": {
+        "raw": {
+          "frames": 299,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.9
+        },
+        "flight": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "screenFree": {
+          "frames": 299,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.9
+        },
+        "afterShot": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "visible": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        }
+      },
+      "taxi": {
+        "raw": {
+          "frames": 853,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50.1,
+          "max": 316.8,
+          "loop": 22.3
+        },
+        "flight": {
+          "frames": 749,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50.1,
+          "loop": 21.8
+        },
+        "screenFree": {
+          "frames": 850,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 50.1,
+          "loop": 22.3
+        },
+        "afterShot": {
+          "frames": 850,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 50.1,
+          "loop": 22.3
+        },
+        "visible": {
+          "frames": 749,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50.1,
+          "loop": 21.8
+        }
+      }
+    },
+    "links": 591,
+    "linksAfterReveal": 3,
+    "visibleFlightLinks": 0,
+    "programs": 579,
+    "memory": {
+      "geometries": 3239,
+      "textures": 781
+    },
+    "bootFailures": [
+      {
+        "k": "fail",
+        "t": 145376,
+        "reason": "hard timeout",
+        "missing": [],
+        "failed": []
+      }
+    ],
+    "bootAtRoll": {
+      "state": "gone",
+      "busy": false,
+      "current": null,
+      "step": 24,
+      "steps": 24
+    },
+    "cleanBoot": false,
+    "exceptions": [],
+    "valid": true,
+    "file": "proof_master_metal_cockpit_1.json"
+  },
+  {
+    "variant": "fix",
+    "aircraft": "cub",
+    "view": "chase",
+    "run": 2,
+    "garage": 143.974,
+    "viewReadySec": 204.1362999999523,
+    "cameraConfirmedSec": 204.12910000002384,
+    "flightReadySec": 200.25939999997615,
+    "infoLogWaitSec": 82.74239999999998,
+    "compileSec": 35.217,
+    "phase": {
+      "stand": {
+        "raw": {
+          "frames": 263,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.2
+        },
+        "flight": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "screenFree": {
+          "frames": 263,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.2
+        },
+        "afterShot": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "visible": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        }
+      },
+      "taxi": {
+        "raw": {
+          "frames": 873,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.6,
+          "max": 200.1,
+          "loop": 19.9
+        },
+        "flight": {
+          "frames": 764,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 19.4
+        },
+        "screenFree": {
+          "frames": 870,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50.1,
+          "loop": 19.9
+        },
+        "afterShot": {
+          "frames": 870,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50.1,
+          "loop": 19.9
+        },
+        "visible": {
+          "frames": 764,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 19.4
+        }
+      }
+    },
+    "links": 576,
+    "linksAfterReveal": 0,
+    "visibleFlightLinks": 0,
+    "programs": 570,
+    "memory": {
+      "geometries": 3111,
+      "textures": 776
+    },
+    "bootFailures": [
+      {
+        "k": "fail",
+        "t": 143902,
+        "reason": "hard timeout",
+        "missing": [],
+        "failed": []
+      }
+    ],
+    "bootAtRoll": {
+      "state": "gone",
+      "busy": false,
+      "current": null,
+      "step": 2,
+      "steps": 2
+    },
+    "cleanBoot": false,
+    "exceptions": [],
+    "valid": true,
+    "file": "proof_fix_cub_chase_2.json"
+  },
+  {
+    "variant": "master",
+    "aircraft": "cub",
+    "view": "chase",
+    "run": 2,
+    "garage": 147.386,
+    "viewReadySec": 222.85460000002385,
+    "cameraConfirmedSec": 222.8517999999523,
+    "flightReadySec": 218.8672000000477,
+    "infoLogWaitSec": 97.7643,
+    "compileSec": 45.464,
+    "phase": {
+      "stand": {
+        "raw": {
+          "frames": 325,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.4
+        },
+        "flight": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "screenFree": {
+          "frames": 325,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.4
+        },
+        "afterShot": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "visible": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        }
+      },
+      "taxi": {
+        "raw": {
+          "frames": 853,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 316.8,
+          "loop": 20.9
+        },
+        "flight": {
+          "frames": 750,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50,
+          "loop": 20.4
+        },
+        "screenFree": {
+          "frames": 850,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 66.7,
+          "loop": 20.85
+        },
+        "afterShot": {
+          "frames": 850,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 66.7,
+          "loop": 20.85
+        },
+        "visible": {
+          "frames": 750,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50,
+          "loop": 20.4
+        }
+      }
+    },
+    "links": 574,
+    "linksAfterReveal": 3,
+    "visibleFlightLinks": 0,
+    "programs": 562,
+    "memory": {
+      "geometries": 3102,
+      "textures": 775
+    },
+    "bootFailures": [
+      {
+        "k": "fail",
+        "t": 147258,
+        "reason": "hard timeout",
+        "missing": [],
+        "failed": []
+      }
+    ],
+    "bootAtRoll": {
+      "state": "gone",
+      "busy": false,
+      "current": null,
+      "step": 24,
+      "steps": 24
+    },
+    "cleanBoot": false,
+    "exceptions": [],
+    "valid": true,
+    "file": "proof_master_cub_chase_2.json"
+  },
+  {
+    "variant": "fix",
+    "aircraft": "cub",
+    "view": "cockpit",
+    "run": 2,
+    "garage": 138.718,
+    "viewReadySec": 218.4467999999523,
+    "cameraConfirmedSec": 218.44610000002385,
+    "flightReadySec": 214.52879999995233,
+    "infoLogWaitSec": 87.83769999999998,
+    "compileSec": 57.121,
+    "phase": {
+      "stand": {
+        "raw": {
+          "frames": 258,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.5
+        },
+        "flight": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "screenFree": {
+          "frames": 258,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.5
+        },
+        "afterShot": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "visible": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        }
+      },
+      "taxi": {
+        "raw": {
+          "frames": 858,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 200.1,
+          "loop": 19.85
+        },
+        "flight": {
+          "frames": 752,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.6,
+          "loop": 19.2
+        },
+        "screenFree": {
+          "frames": 855,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.6,
+          "max": 50,
+          "loop": 19.8
+        },
+        "afterShot": {
+          "frames": 855,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.6,
+          "max": 50,
+          "loop": 19.8
+        },
+        "visible": {
+          "frames": 752,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.6,
+          "loop": 19.2
+        }
+      }
+    },
+    "links": 568,
+    "linksAfterReveal": 0,
+    "visibleFlightLinks": 0,
+    "programs": 562,
+    "memory": {
+      "geometries": 3091,
+      "textures": 775
+    },
+    "bootFailures": [
+      {
+        "k": "fail",
+        "t": 138650,
+        "reason": "hard timeout",
+        "missing": [],
+        "failed": []
+      }
+    ],
+    "bootAtRoll": {
+      "state": "gone",
+      "busy": false,
+      "current": null,
+      "step": 24,
+      "steps": 24
+    },
+    "cleanBoot": false,
+    "exceptions": [],
+    "valid": true,
+    "file": "proof_fix_cub_cockpit_2.json"
+  },
+  {
+    "variant": "master",
+    "aircraft": "cub",
+    "view": "cockpit",
+    "run": 2,
+    "garage": 122.96,
+    "viewReadySec": 174.18860000002385,
+    "cameraConfirmedSec": 174.16539999997616,
+    "flightReadySec": 170.065,
+    "infoLogWaitSec": 61.2746,
+    "compileSec": 22.363,
+    "phase": {
+      "stand": {
+        "raw": {
+          "frames": 236,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.7
+        },
+        "flight": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "screenFree": {
+          "frames": 236,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.7
+        },
+        "afterShot": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "visible": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        }
+      },
+      "taxi": {
+        "raw": {
+          "frames": 845,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50.1,
+          "max": 300.2,
+          "loop": 21.9
+        },
+        "flight": {
+          "frames": 748,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50,
+          "loop": 21.3
+        },
+        "screenFree": {
+          "frames": 842,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 50.2,
+          "loop": 21.9
+        },
+        "afterShot": {
+          "frames": 842,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 50.2,
+          "loop": 21.9
+        },
+        "visible": {
+          "frames": 748,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50,
+          "loop": 21.3
+        }
+      }
+    },
+    "links": 574,
+    "linksAfterReveal": 3,
+    "visibleFlightLinks": 0,
+    "programs": 562,
+    "memory": {
+      "geometries": 3086,
+      "textures": 775
+    },
+    "bootFailures": [
+      {
+        "k": "fail",
+        "t": 122883,
+        "reason": "nothing landed for 30 s",
+        "missing": [],
+        "failed": []
+      }
+    ],
+    "bootAtRoll": {
+      "state": "gone",
+      "busy": false,
+      "current": null,
+      "step": 24,
+      "steps": 24
+    },
+    "cleanBoot": false,
+    "exceptions": [],
+    "valid": true,
+    "file": "proof_master_cub_cockpit_2.json"
+  },
+  {
+    "variant": "fix",
+    "aircraft": "metal",
+    "view": "chase",
+    "run": 2,
+    "garage": 118.3,
+    "viewReadySec": 199.37260000002385,
+    "cameraConfirmedSec": 199.36179999995232,
+    "flightReadySec": 195.45539999997615,
+    "infoLogWaitSec": 75.10569999999998,
+    "compileSec": 38.258,
+    "phase": {
+      "stand": {
+        "raw": {
+          "frames": 330,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 9.1
+        },
+        "flight": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "screenFree": {
+          "frames": 330,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 9.1
+        },
+        "afterShot": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "visible": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        }
+      },
+      "taxi": {
+        "raw": {
+          "frames": 872,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 49.9,
+          "max": 216.9,
+          "loop": 20.55
+        },
+        "flight": {
+          "frames": 763,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50.1,
+          "loop": 20
+        },
+        "screenFree": {
+          "frames": 869,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 66.8,
+          "loop": 20.5
+        },
+        "afterShot": {
+          "frames": 869,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 66.8,
+          "loop": 20.5
+        },
+        "visible": {
+          "frames": 763,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50.1,
+          "loop": 20
+        }
+      }
+    },
+    "links": 594,
+    "linksAfterReveal": 0,
+    "visibleFlightLinks": 0,
+    "programs": 588,
+    "memory": {
+      "geometries": 3262,
+      "textures": 781
+    },
+    "bootFailures": [
+      {
+        "k": "fail",
+        "t": 118196,
+        "reason": "nothing landed for 30 s",
+        "missing": [],
+        "failed": []
+      }
+    ],
+    "bootAtRoll": {
+      "state": "gone",
+      "busy": false,
+      "current": null,
+      "step": 24,
+      "steps": 24
+    },
+    "cleanBoot": false,
+    "exceptions": [],
+    "valid": true,
+    "file": "proof_fix_metal_chase_2.json"
+  },
+  {
+    "variant": "master",
+    "aircraft": "metal",
+    "view": "chase",
+    "run": 2,
+    "garage": 138.175,
+    "viewReadySec": 182.8425,
+    "cameraConfirmedSec": 182.81289999997617,
+    "flightReadySec": 178.72880000007152,
+    "infoLogWaitSec": 70.00090000000002,
+    "compileSec": 41.715,
+    "phase": {
+      "stand": {
+        "raw": {
+          "frames": 237,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.8
+        },
+        "flight": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "screenFree": {
+          "frames": 237,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.8
+        },
+        "afterShot": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "visible": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        }
+      },
+      "taxi": {
+        "raw": {
+          "frames": 858,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 316.8,
+          "loop": 21.5
+        },
+        "flight": {
+          "frames": 750,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 49.9,
+          "loop": 20.9
+        },
+        "screenFree": {
+          "frames": 855,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 50.1,
+          "loop": 21.5
+        },
+        "afterShot": {
+          "frames": 855,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 50.1,
+          "loop": 21.5
+        },
+        "visible": {
+          "frames": 750,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 49.9,
+          "loop": 20.9
+        }
+      }
+    },
+    "links": 591,
+    "linksAfterReveal": 3,
+    "visibleFlightLinks": 0,
+    "programs": 579,
+    "memory": {
+      "geometries": 3249,
+      "textures": 781
+    },
+    "bootFailures": [
+      {
+        "k": "fail",
+        "t": 138081,
+        "reason": "hard timeout",
+        "missing": [],
+        "failed": []
+      }
+    ],
+    "bootAtRoll": {
+      "state": "gone",
+      "busy": false,
+      "current": null,
+      "step": 24,
+      "steps": 24
+    },
+    "cleanBoot": false,
+    "exceptions": [],
+    "valid": true,
+    "file": "proof_master_metal_chase_2.json"
+  },
+  {
+    "variant": "fix",
+    "aircraft": "metal",
+    "view": "cockpit",
+    "run": 2,
+    "garage": 152.11,
+    "viewReadySec": 219.59729999995233,
+    "cameraConfirmedSec": 219.59729999995233,
+    "flightReadySec": 215.645,
+    "infoLogWaitSec": 85.80560000000001,
+    "compileSec": 53.431,
+    "phase": {
+      "stand": {
+        "raw": {
+          "frames": 329,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.7
+        },
+        "flight": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "screenFree": {
+          "frames": 329,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.7
+        },
+        "afterShot": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "visible": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        }
+      },
+      "taxi": {
+        "raw": {
+          "frames": 875,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 49.9,
+          "max": 200.1,
+          "loop": 21.1
+        },
+        "flight": {
+          "frames": 764,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.6,
+          "loop": 20.4
+        },
+        "screenFree": {
+          "frames": 872,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50.1,
+          "loop": 21.1
+        },
+        "afterShot": {
+          "frames": 872,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50.1,
+          "loop": 21.1
+        },
+        "visible": {
+          "frames": 764,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.6,
+          "loop": 20.4
+        }
+      }
+    },
+    "links": 594,
+    "linksAfterReveal": 0,
+    "visibleFlightLinks": 0,
+    "programs": 588,
+    "memory": {
+      "geometries": 3251,
+      "textures": 781
+    },
+    "bootFailures": [
+      {
+        "k": "fail",
+        "t": 152021,
+        "reason": "hard timeout",
+        "missing": [],
+        "failed": []
+      }
+    ],
+    "bootAtRoll": {
+      "state": "gone",
+      "busy": false,
+      "current": null,
+      "step": 24,
+      "steps": 24
+    },
+    "cleanBoot": false,
+    "exceptions": [],
+    "valid": true,
+    "file": "proof_fix_metal_cockpit_2.json"
+  },
+  {
+    "variant": "master",
+    "aircraft": "metal",
+    "view": "cockpit",
+    "run": 2,
+    "garage": 148.055,
+    "viewReadySec": 215.8695,
+    "cameraConfirmedSec": 215.86690000009537,
+    "flightReadySec": 211.86270000004768,
+    "infoLogWaitSec": 72.29120000000002,
+    "compileSec": 63.954,
+    "phase": {
+      "stand": {
+        "raw": {
+          "frames": 299,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 9
+        },
+        "flight": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "screenFree": {
+          "frames": 299,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 9
+        },
+        "afterShot": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "visible": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        }
+      },
+      "taxi": {
+        "raw": {
+          "frames": 854,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 300.1,
+          "loop": 22.3
+        },
+        "flight": {
+          "frames": 751,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50,
+          "loop": 21.7
+        },
+        "screenFree": {
+          "frames": 851,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 66.7,
+          "loop": 22.3
+        },
+        "afterShot": {
+          "frames": 851,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 66.7,
+          "loop": 22.3
+        },
+        "visible": {
+          "frames": 751,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50,
+          "loop": 21.7
+        }
+      }
+    },
+    "links": 591,
+    "linksAfterReveal": 3,
+    "visibleFlightLinks": 0,
+    "programs": 579,
+    "memory": {
+      "geometries": 3239,
+      "textures": 781
+    },
+    "bootFailures": [
+      {
+        "k": "fail",
+        "t": 147964,
+        "reason": "hard timeout",
+        "missing": [],
+        "failed": []
+      }
+    ],
+    "bootAtRoll": {
+      "state": "gone",
+      "busy": false,
+      "current": null,
+      "step": 24,
+      "steps": 24
+    },
+    "cleanBoot": false,
+    "exceptions": [],
+    "valid": true,
+    "file": "proof_master_metal_cockpit_2.json"
+  },
+  {
+    "variant": "fix",
+    "aircraft": "cub",
+    "view": "chase",
+    "run": 3,
+    "garage": 129.381,
+    "viewReadySec": 180.57289999997616,
+    "cameraConfirmedSec": 180.56470000004768,
+    "flightReadySec": 176.66479999995232,
+    "infoLogWaitSec": 63.97000000000001,
+    "compileSec": 37.395,
+    "phase": {
+      "stand": {
+        "raw": {
+          "frames": 237,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.3
+        },
+        "flight": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "screenFree": {
+          "frames": 237,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.3
+        },
+        "afterShot": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "visible": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        }
+      },
+      "taxi": {
+        "raw": {
+          "frames": 860,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 200.2,
+          "loop": 19.9
+        },
+        "flight": {
+          "frames": 751,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 19.3
+        },
+        "screenFree": {
+          "frames": 857,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50.1,
+          "loop": 19.8
+        },
+        "afterShot": {
+          "frames": 857,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50.1,
+          "loop": 19.8
+        },
+        "visible": {
+          "frames": 751,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 19.3
+        }
+      }
+    },
+    "links": 576,
+    "linksAfterReveal": 0,
+    "visibleFlightLinks": 0,
+    "programs": 570,
+    "memory": {
+      "geometries": 3111,
+      "textures": 775
+    },
+    "bootFailures": [
+      {
+        "k": "fail",
+        "t": 129296,
+        "reason": "hard timeout",
+        "missing": [],
+        "failed": []
+      }
+    ],
+    "bootAtRoll": {
+      "state": "gone",
+      "busy": false,
+      "current": null,
+      "step": 24,
+      "steps": 24
+    },
+    "cleanBoot": false,
+    "exceptions": [],
+    "valid": true,
+    "file": "proof_fix_cub_chase_3.json"
+  },
+  {
+    "variant": "master",
+    "aircraft": "cub",
+    "view": "chase",
+    "run": 3,
+    "garage": 142.88,
+    "viewReadySec": 194.42010000002384,
+    "cameraConfirmedSec": 194.39010000002384,
+    "flightReadySec": 190.57470000004767,
+    "infoLogWaitSec": 85.08670000000001,
+    "compileSec": 38.727,
+    "phase": {
+      "stand": {
+        "raw": {
+          "frames": 262,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.9
+        },
+        "flight": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "screenFree": {
+          "frames": 262,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.9
+        },
+        "afterShot": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "visible": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        }
+      },
+      "taxi": {
+        "raw": {
+          "frames": 847,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 433.6,
+          "loop": 20.9
+        },
+        "flight": {
+          "frames": 749,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.6,
+          "loop": 20.3
+        },
+        "screenFree": {
+          "frames": 844,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 50.1,
+          "loop": 20.9
+        },
+        "afterShot": {
+          "frames": 844,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 50.1,
+          "loop": 20.9
+        },
+        "visible": {
+          "frames": 749,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.6,
+          "loop": 20.3
+        }
+      }
+    },
+    "links": 574,
+    "linksAfterReveal": 3,
+    "visibleFlightLinks": 0,
+    "programs": 562,
+    "memory": {
+      "geometries": 3099,
+      "textures": 776
+    },
+    "bootFailures": [
+      {
+        "k": "fail",
+        "t": 142807,
+        "reason": "hard timeout",
+        "missing": [],
+        "failed": []
+      }
+    ],
+    "bootAtRoll": {
+      "state": "gone",
+      "busy": false,
+      "current": null,
+      "step": 2,
+      "steps": 2
+    },
+    "cleanBoot": false,
+    "exceptions": [],
+    "valid": true,
+    "file": "proof_master_cub_chase_3.json"
+  },
+  {
+    "variant": "fix",
+    "aircraft": "cub",
+    "view": "cockpit",
+    "run": 3,
+    "garage": 139.4,
+    "viewReadySec": 226.54040000009536,
+    "cameraConfirmedSec": 226.53690000009536,
+    "flightReadySec": 222.57190000009535,
+    "infoLogWaitSec": 97.2283,
+    "compileSec": 26.434,
+    "phase": {
+      "stand": {
+        "raw": {
+          "frames": 325,
+          "over1s": 1,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 2684.4,
+          "loop": 8
+        },
+        "flight": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "screenFree": {
+          "frames": 325,
+          "over1s": 1,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 2684.4,
+          "loop": 8
+        },
+        "afterShot": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "visible": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        }
+      },
+      "taxi": {
+        "raw": {
+          "frames": 872,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 200.1,
+          "loop": 19.7
+        },
+        "flight": {
+          "frames": 764,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 19.3
+        },
+        "screenFree": {
+          "frames": 869,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 66.7,
+          "loop": 19.7
+        },
+        "afterShot": {
+          "frames": 869,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 66.7,
+          "loop": 19.7
+        },
+        "visible": {
+          "frames": 764,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 19.3
+        }
+      }
+    },
+    "links": 581,
+    "linksAfterReveal": 0,
+    "visibleFlightLinks": 0,
+    "programs": 574,
+    "memory": {
+      "geometries": 3091,
+      "textures": 776
+    },
+    "bootFailures": [
+      {
+        "k": "fail",
+        "t": 139225,
+        "reason": "hard timeout",
+        "missing": [],
+        "failed": []
+      }
+    ],
+    "bootAtRoll": {
+      "state": "gone",
+      "busy": false,
+      "current": null,
+      "step": 2,
+      "steps": 2
+    },
+    "cleanBoot": false,
+    "exceptions": [],
+    "valid": true,
+    "file": "proof_fix_cub_cockpit_3.json"
+  },
+  {
+    "variant": "master",
+    "aircraft": "cub",
+    "view": "cockpit",
+    "run": 3,
+    "garage": 130.515,
+    "viewReadySec": 153.5075,
+    "cameraConfirmedSec": 153.49110000002383,
+    "flightReadySec": 149.69260000002384,
+    "infoLogWaitSec": 45.6615,
+    "compileSec": 38.203,
+    "phase": {
+      "stand": {
+        "raw": {
+          "frames": 290,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.6,
+          "loop": 8.4
+        },
+        "flight": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "screenFree": {
+          "frames": 290,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.6,
+          "loop": 8.4
+        },
+        "afterShot": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "visible": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        }
+      },
+      "taxi": {
+        "raw": {
+          "frames": 845,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 49.9,
+          "max": 466.8,
+          "loop": 21.1
+        },
+        "flight": {
+          "frames": 750,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.6,
+          "loop": 20.6
+        },
+        "screenFree": {
+          "frames": 842,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 49.9,
+          "max": 50.1,
+          "loop": 21.1
+        },
+        "afterShot": {
+          "frames": 842,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 49.9,
+          "max": 50.1,
+          "loop": 21.1
+        },
+        "visible": {
+          "frames": 750,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.6,
+          "loop": 20.6
+        }
+      }
+    },
+    "links": 574,
+    "linksAfterReveal": 3,
+    "visibleFlightLinks": 0,
+    "programs": 562,
+    "memory": {
+      "geometries": 3085,
+      "textures": 776
+    },
+    "bootFailures": [
+      {
+        "k": "fail",
+        "t": 130429,
+        "reason": "hard timeout",
+        "missing": [],
+        "failed": []
+      }
+    ],
+    "bootAtRoll": {
+      "state": "gone",
+      "busy": false,
+      "current": null,
+      "step": 2,
+      "steps": 2
+    },
+    "cleanBoot": false,
+    "exceptions": [],
+    "valid": true,
+    "file": "proof_master_cub_cockpit_3.json"
+  },
+  {
+    "variant": "fix",
+    "aircraft": "metal",
+    "view": "chase",
+    "run": 3,
+    "garage": 129.038,
+    "viewReadySec": 179.88380000007152,
+    "cameraConfirmedSec": 179.87540000009537,
+    "flightReadySec": 175.92630000007154,
+    "infoLogWaitSec": 70.9732,
+    "compileSec": 32.771,
+    "phase": {
+      "stand": {
+        "raw": {
+          "frames": 329,
+          "over1s": 1,
+          "median": 33.3,
+          "p99": 50,
+          "max": 2734.5,
+          "loop": 8.7
+        },
+        "flight": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "screenFree": {
+          "frames": 329,
+          "over1s": 1,
+          "median": 33.3,
+          "p99": 50,
+          "max": 2734.5,
+          "loop": 8.7
+        },
+        "afterShot": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "visible": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        }
+      },
+      "taxi": {
+        "raw": {
+          "frames": 875,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 200.1,
+          "loop": 20.5
+        },
+        "flight": {
+          "frames": 764,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.6,
+          "loop": 19.85
+        },
+        "screenFree": {
+          "frames": 872,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50,
+          "loop": 20.5
+        },
+        "afterShot": {
+          "frames": 872,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50,
+          "loop": 20.5
+        },
+        "visible": {
+          "frames": 764,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.6,
+          "loop": 19.85
+        }
+      }
+    },
+    "links": 599,
+    "linksAfterReveal": 0,
+    "visibleFlightLinks": 0,
+    "programs": 592,
+    "memory": {
+      "geometries": 3265,
+      "textures": 782
+    },
+    "bootFailures": [
+      {
+        "k": "fail",
+        "t": 128945,
+        "reason": "hard timeout",
+        "missing": [],
+        "failed": []
+      }
+    ],
+    "bootAtRoll": {
+      "state": "gone",
+      "busy": false,
+      "current": null,
+      "step": 2,
+      "steps": 2
+    },
+    "cleanBoot": false,
+    "exceptions": [],
+    "valid": true,
+    "file": "proof_fix_metal_chase_3.json"
+  },
+  {
+    "variant": "master",
+    "aircraft": "metal",
+    "view": "chase",
+    "run": 3,
+    "garage": 152.781,
+    "viewReadySec": 226.54079999995233,
+    "cameraConfirmedSec": 219.1171999999285,
+    "flightReadySec": 215.46429999995232,
+    "infoLogWaitSec": 86.78790000000002,
+    "compileSec": 47.587,
+    "phase": {
+      "stand": {
+        "raw": {
+          "frames": 291,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.9
+        },
+        "flight": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "screenFree": {
+          "frames": 291,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.9
+        },
+        "afterShot": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "visible": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        }
+      },
+      "taxi": {
+        "raw": {
+          "frames": 530,
+          "over1s": 1,
+          "median": 33.3,
+          "p99": 50,
+          "max": 10887.4,
+          "loop": 22.05
+        },
+        "flight": {
+          "frames": 529,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.6,
+          "max": 150.1,
+          "loop": 22
+        },
+        "screenFree": {
+          "frames": 527,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.6,
+          "max": 150,
+          "loop": 22
+        },
+        "afterShot": {
+          "frames": 527,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.6,
+          "max": 150,
+          "loop": 22
+        },
+        "visible": {
+          "frames": 527,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.6,
+          "max": 150,
+          "loop": 22
+        }
+      }
+    },
+    "links": 591,
+    "linksAfterReveal": 3,
+    "visibleFlightLinks": 0,
+    "programs": 579,
+    "memory": {
+      "geometries": 3237,
+      "textures": 781
+    },
+    "bootFailures": [
+      {
+        "k": "fail",
+        "t": 152683,
+        "reason": "hard timeout",
+        "missing": [],
+        "failed": []
+      }
+    ],
+    "bootAtRoll": {
+      "state": "gone",
+      "busy": false,
+      "current": null,
+      "step": 24,
+      "steps": 24
+    },
+    "cleanBoot": false,
+    "exceptions": [],
+    "valid": true,
+    "file": "proof_master_metal_chase_3.json"
+  },
+  {
+    "variant": "fix",
+    "aircraft": "metal",
+    "view": "cockpit",
+    "run": 3,
+    "garage": 160.505,
+    "viewReadySec": 181.66070000004768,
+    "cameraConfirmedSec": 181.64389999997616,
+    "flightReadySec": 177.65860000002385,
+    "infoLogWaitSec": 67.09079999999997,
+    "compileSec": 51.036,
+    "phase": {
+      "stand": {
+        "raw": {
+          "frames": 245,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 9.1
+        },
+        "flight": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "screenFree": {
+          "frames": 245,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 9.1
+        },
+        "afterShot": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "visible": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        }
+      },
+      "taxi": {
+        "raw": {
+          "frames": 859,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 200.1,
+          "loop": 20.9
+        },
+        "flight": {
+          "frames": 750,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50,
+          "loop": 20.2
+        },
+        "screenFree": {
+          "frames": 856,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50.1,
+          "loop": 20.8
+        },
+        "afterShot": {
+          "frames": 856,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50.1,
+          "loop": 20.8
+        },
+        "visible": {
+          "frames": 750,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50,
+          "loop": 20.2
+        }
+      }
+    },
+    "links": 588,
+    "linksAfterReveal": 0,
+    "visibleFlightLinks": 0,
+    "programs": 582,
+    "memory": {
+      "geometries": 3250,
+      "textures": 782
+    },
+    "bootFailures": [],
+    "bootAtRoll": {
+      "state": "gone",
+      "busy": false,
+      "current": null,
+      "step": 2,
+      "steps": 2
+    },
+    "cleanBoot": true,
+    "exceptions": [],
+    "valid": true,
+    "file": "proof_fix_metal_cockpit_3.json"
+  },
+  {
+    "variant": "master",
+    "aircraft": "metal",
+    "view": "cockpit",
+    "run": 3,
+    "garage": 166.568,
+    "viewReadySec": 224.0897999999523,
+    "cameraConfirmedSec": 224.05860000002383,
+    "flightReadySec": 220.0795,
+    "infoLogWaitSec": 90.82469999999999,
+    "compileSec": 48.004,
+    "phase": {
+      "stand": {
+        "raw": {
+          "frames": 330,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.649999999999999
+        },
+        "flight": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "screenFree": {
+          "frames": 330,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.649999999999999
+        },
+        "afterShot": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "visible": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        }
+      },
+      "taxi": {
+        "raw": {
+          "frames": 865,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 300.1,
+          "loop": 21.8
+        },
+        "flight": {
+          "frames": 762,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50,
+          "loop": 21.2
+        },
+        "screenFree": {
+          "frames": 862,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 66.7,
+          "loop": 21.8
+        },
+        "afterShot": {
+          "frames": 862,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 66.7,
+          "loop": 21.8
+        },
+        "visible": {
+          "frames": 762,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50,
+          "loop": 21.2
+        }
+      }
+    },
+    "links": 591,
+    "linksAfterReveal": 3,
+    "visibleFlightLinks": 0,
+    "programs": 579,
+    "memory": {
+      "geometries": 3240,
+      "textures": 781
+    },
+    "bootFailures": [
+      {
+        "k": "fail",
+        "t": 166486,
+        "reason": "hard timeout",
+        "missing": [],
+        "failed": []
+      }
+    ],
+    "bootAtRoll": {
+      "state": "gone",
+      "busy": false,
+      "current": null,
+      "step": 24,
+      "steps": 24
+    },
+    "cleanBoot": false,
+    "exceptions": [],
+    "valid": true,
+    "file": "proof_master_metal_cockpit_3.json"
+  },
+  {
+    "variant": "fix",
+    "aircraft": "cub",
+    "view": "chase",
+    "run": 4,
+    "garage": 133.629,
+    "viewReadySec": 263.4157999999523,
+    "cameraConfirmedSec": 263.4067000000477,
+    "flightReadySec": 259.4582999999523,
+    "infoLogWaitSec": 134.919,
+    "compileSec": 30.911,
+    "phase": {
+      "stand": {
+        "raw": {
+          "frames": 326,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50,
+          "loop": 8
+        },
+        "flight": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "screenFree": {
+          "frames": 326,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50,
+          "loop": 8
+        },
+        "afterShot": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "visible": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        }
+      },
+      "taxi": {
+        "raw": {
+          "frames": 860,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 200.1,
+          "loop": 20
+        },
+        "flight": {
+          "frames": 750,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50,
+          "loop": 19.3
+        },
+        "screenFree": {
+          "frames": 857,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 66.7,
+          "loop": 19.9
+        },
+        "afterShot": {
+          "frames": 857,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 66.7,
+          "loop": 19.9
+        },
+        "visible": {
+          "frames": 750,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50,
+          "loop": 19.3
+        }
+      }
+    },
+    "links": 581,
+    "linksAfterReveal": 0,
+    "visibleFlightLinks": 0,
+    "programs": 574,
+    "memory": {
+      "geometries": 3108,
+      "textures": 775
+    },
+    "bootFailures": [
+      {
+        "k": "fail",
+        "t": 133536,
+        "reason": "hard timeout",
+        "missing": [],
+        "failed": []
+      }
+    ],
+    "bootAtRoll": {
+      "state": "gone",
+      "busy": false,
+      "current": null,
+      "step": 24,
+      "steps": 24
+    },
+    "cleanBoot": false,
+    "exceptions": [],
+    "valid": true,
+    "file": "proof_fix_cub_chase_4.json"
+  },
+  {
+    "variant": "master",
+    "aircraft": "cub",
+    "view": "chase",
+    "run": 4,
+    "garage": 152.124,
+    "viewReadySec": 208.6942000000477,
+    "cameraConfirmedSec": 208.6725,
+    "flightReadySec": 204.74010000002383,
+    "infoLogWaitSec": 73.26790000000001,
+    "compileSec": 47.749,
+    "phase": {
+      "stand": {
+        "raw": {
+          "frames": 237,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.4
+        },
+        "flight": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "screenFree": {
+          "frames": 237,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.4
+        },
+        "afterShot": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "visible": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        }
+      },
+      "taxi": {
+        "raw": {
+          "frames": 854,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 300,
+          "loop": 21
+        },
+        "flight": {
+          "frames": 749,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.6,
+          "loop": 20.5
+        },
+        "screenFree": {
+          "frames": 851,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 50.1,
+          "loop": 21
+        },
+        "afterShot": {
+          "frames": 851,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 50.1,
+          "loop": 21
+        },
+        "visible": {
+          "frames": 749,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.6,
+          "loop": 20.5
+        }
+      }
+    },
+    "links": 574,
+    "linksAfterReveal": 3,
+    "visibleFlightLinks": 0,
+    "programs": 562,
+    "memory": {
+      "geometries": 3099,
+      "textures": 775
+    },
+    "bootFailures": [
+      {
+        "k": "fail",
+        "t": 152040,
+        "reason": "hard timeout",
+        "missing": [],
+        "failed": []
+      }
+    ],
+    "bootAtRoll": {
+      "state": "gone",
+      "busy": false,
+      "current": null,
+      "step": 24,
+      "steps": 24
+    },
+    "cleanBoot": false,
+    "exceptions": [],
+    "valid": true,
+    "file": "proof_master_cub_chase_4.json"
+  },
+  {
+    "variant": "fix",
+    "aircraft": "cub",
+    "view": "cockpit",
+    "run": 4,
+    "garage": 155.661,
+    "viewReadySec": 192.79139999997616,
+    "cameraConfirmedSec": 192.78389999997617,
+    "flightReadySec": 188.88,
+    "infoLogWaitSec": 78.01209999999998,
+    "compileSec": 20.799,
+    "phase": {
+      "stand": {
+        "raw": {
+          "frames": 263,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.1
+        },
+        "flight": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "screenFree": {
+          "frames": 263,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.1
+        },
+        "afterShot": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "visible": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        }
+      },
+      "taxi": {
+        "raw": {
+          "frames": 860,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 200,
+          "loop": 19.8
+        },
+        "flight": {
+          "frames": 750,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 19.3
+        },
+        "screenFree": {
+          "frames": 857,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50,
+          "loop": 19.8
+        },
+        "afterShot": {
+          "frames": 857,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50,
+          "loop": 19.8
+        },
+        "visible": {
+          "frames": 750,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 19.3
+        }
+      }
+    },
+    "links": 581,
+    "linksAfterReveal": 0,
+    "visibleFlightLinks": 0,
+    "programs": 574,
+    "memory": {
+      "geometries": 3091,
+      "textures": 776
+    },
+    "bootFailures": [
+      {
+        "k": "fail",
+        "t": 155579,
+        "reason": "hard timeout",
+        "missing": [],
+        "failed": []
+      }
+    ],
+    "bootAtRoll": {
+      "state": "gone",
+      "busy": false,
+      "current": null,
+      "step": 2,
+      "steps": 2
+    },
+    "cleanBoot": false,
+    "exceptions": [],
+    "valid": true,
+    "file": "proof_fix_cub_cockpit_4.json"
+  },
+  {
+    "variant": "master",
+    "aircraft": "cub",
+    "view": "cockpit",
+    "run": 4,
+    "garage": 127.799,
+    "viewReadySec": 188.00540000009536,
+    "cameraConfirmedSec": 187.9932000000477,
+    "flightReadySec": 183.93110000002383,
+    "infoLogWaitSec": 81.7945,
+    "compileSec": 41.076,
+    "phase": {
+      "stand": {
+        "raw": {
+          "frames": 264,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.2
+        },
+        "flight": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "screenFree": {
+          "frames": 264,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 8.2
+        },
+        "afterShot": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "visible": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        }
+      },
+      "taxi": {
+        "raw": {
+          "frames": 856,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 316.8,
+          "loop": 21.2
+        },
+        "flight": {
+          "frames": 750,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.7,
+          "loop": 20.5
+        },
+        "screenFree": {
+          "frames": 853,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.7,
+          "max": 66.7,
+          "loop": 21.2
+        },
+        "afterShot": {
+          "frames": 853,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.7,
+          "max": 66.7,
+          "loop": 21.2
+        },
+        "visible": {
+          "frames": 750,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.7,
+          "loop": 20.5
+        }
+      }
+    },
+    "links": 574,
+    "linksAfterReveal": 3,
+    "visibleFlightLinks": 0,
+    "programs": 562,
+    "memory": {
+      "geometries": 3083,
+      "textures": 775
+    },
+    "bootFailures": [
+      {
+        "k": "fail",
+        "t": 127697,
+        "reason": "hard timeout",
+        "missing": [],
+        "failed": []
+      }
+    ],
+    "bootAtRoll": {
+      "state": "gone",
+      "busy": false,
+      "current": null,
+      "step": 24,
+      "steps": 24
+    },
+    "cleanBoot": false,
+    "exceptions": [],
+    "valid": true,
+    "file": "proof_master_cub_cockpit_4.json"
+  },
+  {
+    "variant": "fix",
+    "aircraft": "metal",
+    "view": "chase",
+    "run": 4,
+    "garage": 131.371,
+    "viewReadySec": 200.9125,
+    "cameraConfirmedSec": 200.91210000002386,
+    "flightReadySec": 197.01329999995232,
+    "infoLogWaitSec": 73.09909999999999,
+    "compileSec": 38.264,
+    "phase": {
+      "stand": {
+        "raw": {
+          "frames": 329,
+          "over1s": 2,
+          "median": 33.3,
+          "p99": 83.3,
+          "max": 12038.1,
+          "loop": 9.1
+        },
+        "flight": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "screenFree": {
+          "frames": 329,
+          "over1s": 2,
+          "median": 33.3,
+          "p99": 83.3,
+          "max": 12038.1,
+          "loop": 9.1
+        },
+        "afterShot": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "visible": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        }
+      },
+      "taxi": {
+        "raw": {
+          "frames": 859,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 216.7,
+          "loop": 20.7
+        },
+        "flight": {
+          "frames": 750,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 20
+        },
+        "screenFree": {
+          "frames": 856,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50.2,
+          "loop": 20.7
+        },
+        "afterShot": {
+          "frames": 856,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50.2,
+          "loop": 20.7
+        },
+        "visible": {
+          "frames": 750,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 20
+        }
+      }
+    },
+    "links": 599,
+    "linksAfterReveal": 0,
+    "visibleFlightLinks": 0,
+    "programs": 592,
+    "memory": {
+      "geometries": 3261,
+      "textures": 782
+    },
+    "bootFailures": [
+      {
+        "k": "fail",
+        "t": 131304,
+        "reason": "hard timeout",
+        "missing": [],
+        "failed": []
+      }
+    ],
+    "bootAtRoll": {
+      "state": "gone",
+      "busy": false,
+      "current": null,
+      "step": 2,
+      "steps": 2
+    },
+    "cleanBoot": false,
+    "exceptions": [],
+    "valid": true,
+    "file": "proof_fix_metal_chase_4.json"
+  },
+  {
+    "variant": "master",
+    "aircraft": "metal",
+    "view": "chase",
+    "run": 4,
+    "garage": 152.301,
+    "viewReadySec": 204.4595,
+    "cameraConfirmedSec": 202.30029999995233,
+    "flightReadySec": 198.66,
+    "infoLogWaitSec": 88.93830000000003,
+    "compileSec": 41.219,
+    "phase": {
+      "stand": {
+        "raw": {
+          "frames": 245,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 9.2
+        },
+        "flight": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "screenFree": {
+          "frames": 245,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 9.2
+        },
+        "afterShot": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "visible": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        }
+      },
+      "taxi": {
+        "raw": {
+          "frames": 689,
+          "over1s": 1,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 5568.8,
+          "loop": 21.6
+        },
+        "flight": {
+          "frames": 688,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 166.7,
+          "loop": 21.6
+        },
+        "screenFree": {
+          "frames": 686,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50,
+          "loop": 21.6
+        },
+        "afterShot": {
+          "frames": 686,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50,
+          "loop": 21.6
+        },
+        "visible": {
+          "frames": 686,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50,
+          "loop": 21.6
+        }
+      }
+    },
+    "links": 591,
+    "linksAfterReveal": 3,
+    "visibleFlightLinks": 0,
+    "programs": 579,
+    "memory": {
+      "geometries": 3238,
+      "textures": 782
+    },
+    "bootFailures": [
+      {
+        "k": "fail",
+        "t": 152203,
+        "reason": "hard timeout",
+        "missing": [],
+        "failed": []
+      }
+    ],
+    "bootAtRoll": {
+      "state": "gone",
+      "busy": false,
+      "current": null,
+      "step": 2,
+      "steps": 2
+    },
+    "cleanBoot": false,
+    "exceptions": [],
+    "valid": true,
+    "file": "proof_master_metal_chase_4.json"
+  },
+  {
+    "variant": "fix",
+    "aircraft": "metal",
+    "view": "cockpit",
+    "run": 4,
+    "garage": 149.838,
+    "viewReadySec": 199.8695,
+    "cameraConfirmedSec": 199.86860000002383,
+    "flightReadySec": 195.96120000004768,
+    "infoLogWaitSec": 89.57310000000001,
+    "compileSec": 26.262,
+    "phase": {
+      "stand": {
+        "raw": {
+          "frames": 245,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 9.3
+        },
+        "flight": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "screenFree": {
+          "frames": 245,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 9.3
+        },
+        "afterShot": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "visible": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        }
+      },
+      "taxi": {
+        "raw": {
+          "frames": 858,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 200,
+          "loop": 21
+        },
+        "flight": {
+          "frames": 750,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 20.4
+        },
+        "screenFree": {
+          "frames": 855,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 66.7,
+          "loop": 21
+        },
+        "afterShot": {
+          "frames": 855,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 66.7,
+          "loop": 21
+        },
+        "visible": {
+          "frames": 750,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 33.5,
+          "loop": 20.4
+        }
+      }
+    },
+    "links": 588,
+    "linksAfterReveal": 0,
+    "visibleFlightLinks": 0,
+    "programs": 582,
+    "memory": {
+      "geometries": 3250,
+      "textures": 782
+    },
+    "bootFailures": [
+      {
+        "k": "fail",
+        "t": 149750,
+        "reason": "hard timeout",
+        "missing": [],
+        "failed": []
+      }
+    ],
+    "bootAtRoll": {
+      "state": "gone",
+      "busy": false,
+      "current": null,
+      "step": 2,
+      "steps": 2
+    },
+    "cleanBoot": false,
+    "exceptions": [],
+    "valid": true,
+    "file": "proof_fix_metal_cockpit_4.json"
+  },
+  {
+    "variant": "master",
+    "aircraft": "metal",
+    "view": "cockpit",
+    "run": 4,
+    "garage": 153.049,
+    "viewReadySec": 202.48469999992847,
+    "cameraConfirmedSec": 202.46589999997616,
+    "flightReadySec": 198.68510000002385,
+    "infoLogWaitSec": 77.35070000000002,
+    "compileSec": 38.938,
+    "phase": {
+      "stand": {
+        "raw": {
+          "frames": 328,
+          "over1s": 1,
+          "median": 33.3,
+          "p99": 49.9,
+          "max": 2801.2,
+          "loop": 9
+        },
+        "flight": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "screenFree": {
+          "frames": 328,
+          "over1s": 1,
+          "median": 33.3,
+          "p99": 49.9,
+          "max": 2801.2,
+          "loop": 9
+        },
+        "afterShot": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        },
+        "visible": {
+          "frames": 0,
+          "over1s": 0,
+          "median": null,
+          "p99": null,
+          "max": null,
+          "loop": null
+        }
+      },
+      "taxi": {
+        "raw": {
+          "frames": 846,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 416.9,
+          "loop": 22.1
+        },
+        "flight": {
+          "frames": 750,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50,
+          "loop": 21.6
+        },
+        "screenFree": {
+          "frames": 843,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 50.1,
+          "loop": 22
+        },
+        "afterShot": {
+          "frames": 843,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 50,
+          "max": 50.1,
+          "loop": 22
+        },
+        "visible": {
+          "frames": 750,
+          "over1s": 0,
+          "median": 33.3,
+          "p99": 33.5,
+          "max": 50,
+          "loop": 21.6
+        }
+      }
+    },
+    "links": 591,
+    "linksAfterReveal": 3,
+    "visibleFlightLinks": 0,
+    "programs": 579,
+    "memory": {
+      "geometries": 3239,
+      "textures": 782
+    },
+    "bootFailures": [
+      {
+        "k": "fail",
+        "t": 152960,
+        "reason": "hard timeout",
+        "missing": [],
+        "failed": []
+      }
+    ],
+    "bootAtRoll": {
+      "state": "gone",
+      "busy": false,
+      "current": null,
+      "step": 2,
+      "steps": 2
+    },
+    "cleanBoot": false,
+    "exceptions": [],
+    "valid": true,
+    "file": "proof_master_metal_cockpit_4.json"
+  }
+]

@@ -1,0 +1,22 @@
+START 2026-11-06T11:45:02.948Z PID 44056
+parked_cook: index.html build a2c3749223fb (version.json a2c3749223fb), booted in 52.0 s on ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)
+  keys: arch:c172, arch:chinook, arch:cub, arch:jodel
+  parked: arch:c172 captured: 325420 tris, 117 buckets, in 1119 ms
+  parked: restored the player's aeroplane in 910 ms
+  parked: arch:c172 far levels baked: 10875 charts, 1.38 cm a texel, 71 % of the atlas; unwrap 199 ms, bake 1145 ms, total 3072 ms; 183954 / 22074 / 4599 tris
+  arch:c172: 13.82 MB as is, 3.61 MB gzipped; rungs 183954 / 22074 / 4599 tris; 10875 charts, 1.38 cm a texel; pitch 1.30 deg; 6.3 s
+  parked: arch:chinook captured: 221756 tris, 101 buckets, in 465 ms
+  parked: restored the player's aeroplane in 487 ms
+  parked: arch:chinook far levels baked: 9276 charts, 1.13 cm a texel, 70 % of the atlas; unwrap 143 ms, bake 990 ms, total 2326 ms; 134942 / 16193 / 3373 tris
+  arch:chinook: 12.60 MB as is, 3.08 MB gzipped; rungs 134942 / 16193 / 3373 tris; 9276 charts, 1.13 cm a texel; pitch -2.87 deg; 4.3 s
+  parked: arch:cub captured: 284614 tris, 106 buckets, in 498 ms
+  parked: restored the player's aeroplane in 410 ms
+  parked: arch:cub far levels baked: 10823 charts, 1.23 cm a texel, 71 % of the atlas; unwrap 203 ms, bake 407 ms, total 2424 ms; 184334 / 22120 / 4607 tris
+  arch:cub: 13.84 MB as is, 3.73 MB gzipped; rungs 184334 / 22120 / 4607 tris; 10823 charts, 1.23 cm a texel; pitch -7.87 deg; 4.5 s
+  parked: arch:jodel captured: 261914 tris, 110 buckets, in 707 ms
+  parked: restored the player's aeroplane in 758 ms
+  parked: arch:jodel far levels baked: 9403 charts, 1.16 cm a texel, 70 % of the atlas; unwrap 121 ms, bake 439 ms, total 2080 ms; 163284 / 19593 / 4082 tris
+  arch:jodel: 13.29 MB as is, 3.38 MB gzipped; rungs 163284 / 19593 / 4082 tris; 9403 charts, 1.16 cm a texel; pitch -9.70 deg; 4.6 s
+  wrote src\core\parked_packs.json (4 keys)
+  pruned 4: arch_c172.6c4cad6f.gz.bin, arch_chinook.b1f5b54b.gz.bin, arch_cub.28ad714a.gz.bin, arch_jodel.5aef5c22.gz.bin
+EXIT 0 2026-11-06T11:46:19.751Z

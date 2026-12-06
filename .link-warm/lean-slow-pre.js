@@ -1,0 +1,9 @@
+(() => {
+ let obj=null,mat=null,cam=null,scene=null,ren=null;const events=window.__CX_SLOW=[];
+ const context=()=>({boot:window.BOOT?.state,phase:document.getElementById('phName')?.textContent,object:obj?.name||obj?.type,material:mat?.name||mat?.type,original:obj?.material?.name||obj?.material?.type,override:scene?.overrideMaterial?.type,camera:cam?.type,target:(()=>{const r=ren?.getRenderTarget();return r?{w:r.width,h:r.height,color:r.texture?.colorSpace}:null})(),parents:(()=>{let a=[],o=obj;for(let n=0;o&&n<6;n++,o=o.parent)a.push(o.name||o.type);return a})()});
+ function hook(P,name){if(!P||typeof P[name]!=='function')return;const f=P[name];P[name]=function(){const t=performance.now();try{return f.apply(this,arguments)}finally{const dt=performance.now()-t;if(dt>50)events.push({t,dt,call:name,...context(),stack:new Error().stack})}}}
+ for(const name of ['getShaderInfoLog','getShaderParameter','getActiveUniform','getActiveAttrib','getAttribLocation','drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced','drawRangeElements','getProgramInfoLog','getProgramParameter','getUniformLocation','readPixels','texImage2D','texImage3D','texSubImage2D','bufferData','bufferSubData','finish','flush'])hook(WebGL2RenderingContext.prototype,name);
+ for(const name of ['toDataURL','toBlob'])hook(HTMLCanvasElement.prototype,name);
+ if(window.CanvasRenderingContext2D)for(const name of ['drawImage','getImageData'])hook(CanvasRenderingContext2D.prototype,name);
+ const seen=new WeakSet();setInterval(()=>{for(const R of [window.FLYDIY_RENDERER,window.WORLD?.renderer])if(R&&!seen.has(R)){seen.add(R);const f=R.renderBufferDirect;R.renderBufferDirect=function(c,s,g,m,o,gr){const po=obj,pm=mat,pc=cam,ps=scene,pr=ren;obj=o;mat=m;cam=c;scene=s;ren=R;try{return f.call(this,c,s,g,m,o,gr)}finally{obj=po;mat=pm;cam=pc;scene=ps;ren=pr}}}},50);
+})();

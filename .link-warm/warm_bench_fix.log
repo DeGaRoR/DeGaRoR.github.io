@@ -1,0 +1,27 @@
+START 2026-11-06T17:27:39.582Z PID 26124
+  == cold first load (a fresh profile)
+  cold: navigation -> garage 125.6 s · links 585 (worst 20.1 s, 32 over 5 s) · GPU cache 11.7 MB · cold
+  cold: garage -> world (first) 24.8 s (wall 24.9 s) ran [craft shedWarm]
+  == warm-up (discarded) in C:\Users\denis\AppData\Local\Temp\cx1-1106-pf
+  warm-up roll-out             11.0 s (wall 11.2 s) ran []
+  == Cub (warm)
+  warm: navigation -> garage 132 s · links 584 (worst 21.5 s, 78 over 5 s) · GPU cache 15.7 MB · MISS suspected (78 links > 5 s)
+  places: w2 HOME w3 SEA(water) mk_sea(water) mn_strip nv_strip tw_ski w5 w6 w7 w4 w8 w1 cb_sea(water)
+  garage: links settled after 60.2 s (2 still pending at the 60 s cap)
+  garage                       29.9 fps, uneven 0 %, p90 33.4, p99 33.5, p99.9 34, worst 34 ms, >1.5x cap 0 %, >100 ms 0, tasks>=200 0
+  garage -> world (first) @HOME 11.1 s (wall 11.2 s) ran []
+  taxi chase @HOME             30 fps, uneven 0 %, p90 33.4, p99 33.5, p99.9 33.6, worst 33.6 ms, >1.5x cap 0 %, >100 ms 0, tasks>=200 0
+  world -> garage @HOME        3.2 s (wall 3.3 s) ran [shed board frames]
+  round trip 2: garage -> world 11.0 s (wall 11.1 s) ran []
+  round trip 2: world -> garage 2.2 s (wall 2.3 s) ran [shed board frames]
+  garage -> world @mn_strip    15.1 s (wall 15.2 s) ran [town parking ring settle images upload worldCompile frames]
+  taxi chase @mn_strip         30 fps, uneven 0 %, p90 33.4, p99 33.5, p99.9 33.5, worst 33.5 ms, >1.5x cap 0 %, >100 ms 0, tasks>=200 0
+  world -> garage @mn_strip    10.3 s (wall 10.5 s) ran [shed board frames]
+  == Cessna floats (warm)
+  warm: navigation -> garage 159 s · links 609 (worst 31.4 s, 12 over 5 s) · GPU cache 17.5 MB · MISS suspected (12 links > 5 s)
+master_bench: SyntaxError: Unexpected token '_', "__timeout" is not valid JSON
+    at JSON.parse (<anonymous>)
+    at Object.trip (C:\Users\denis\.codex\worktrees\flydiy-link-warm\DeGaRoR.github.io\flyDiy\tools\master_bench.js:332:44)
+    at async sweep (C:\Users\denis\.codex\worktrees\flydiy-link-warm\DeGaRoR.github.io\flyDiy\tools\master_bench.js:433:5)
+    at async C:\Users\denis\.codex\worktrees\flydiy-link-warm\DeGaRoR.github.io\flyDiy\tools\master_bench.js:509:13
+EXIT 1 2026-11-06T17:42:05.799Z

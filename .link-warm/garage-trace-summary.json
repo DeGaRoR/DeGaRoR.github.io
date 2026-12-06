@@ -1,0 +1,723 @@
+{
+  "events": 798647,
+  "threads": [
+    [
+      "0:0",
+      "swapper"
+    ],
+    [
+      "18340:36236",
+      "CrRendererMain"
+    ],
+    [
+      "44220:20384",
+      "PerfettoTrace"
+    ],
+    [
+      "19408:36816",
+      "PerfettoTrace"
+    ],
+    [
+      "44220:48388",
+      "Chrome_ChildIOThread"
+    ],
+    [
+      "19408:8956",
+      "CrBrowserMain"
+    ],
+    [
+      "18340:37848",
+      "DedicatedWorker thread"
+    ],
+    [
+      "18340:40748",
+      "DedicatedWorker thread"
+    ],
+    [
+      "18340:37168",
+      "PerfettoTrace"
+    ],
+    [
+      "18340:43180",
+      "DedicatedWorker thread"
+    ],
+    [
+      "44220:40264",
+      "CrGpuMain"
+    ],
+    [
+      "18340:15760",
+      "Chrome_ChildIOThread"
+    ],
+    [
+      "44220:10848",
+      "VizCompositorThread"
+    ],
+    [
+      "18340:26644",
+      "DedicatedWorker thread"
+    ],
+    [
+      "18340:25988",
+      "DedicatedWorker thread"
+    ],
+    [
+      "19408:19600",
+      "ThreadPoolBackgroundWorker"
+    ],
+    [
+      "19408:14068",
+      "Chrome_IOThread"
+    ],
+    [
+      "18340:22544",
+      "DedicatedWorker thread"
+    ],
+    [
+      "18340:27596",
+      "DedicatedWorker thread"
+    ],
+    [
+      "18340:1852",
+      "DedicatedWorker thread"
+    ],
+    [
+      "19408:36572",
+      "Chrome_DevToolsHandlerThread"
+    ],
+    [
+      "19408:41988",
+      "Gamepad polling thread"
+    ],
+    [
+      "44220:23632",
+      "GpuVSyncThread"
+    ],
+    [
+      "18340:18192",
+      "Compositor"
+    ],
+    [
+      "19408:47780",
+      "ThreadPoolSingleThreadCOMSTASharedForegroundBlocking"
+    ],
+    [
+      "19408:14936",
+      "ThreadPoolServiceThread"
+    ],
+    [
+      "19408:44488",
+      "ThreadPoolForegroundWorker"
+    ],
+    [
+      "18340:27416",
+      "ThreadPoolForegroundWorker"
+    ],
+    [
+      "18340:48312",
+      "ThreadPoolForegroundWorker"
+    ],
+    [
+      "18340:40752",
+      "ThreadPoolForegroundWorker"
+    ],
+    [
+      "18340:34060",
+      "ThreadPoolForegroundWorker"
+    ],
+    [
+      "18340:11852",
+      "ThreadPoolForegroundWorker"
+    ],
+    [
+      "18340:36340",
+      "ThreadPoolForegroundWorker"
+    ],
+    [
+      "19408:46268",
+      "ThreadPoolForegroundWorker"
+    ],
+    [
+      "18340:30560",
+      "ThreadPoolForegroundWorker"
+    ],
+    [
+      "18340:4120",
+      "ThreadPoolForegroundWorker"
+    ],
+    [
+      "18340:28376",
+      "ThreadPoolServiceThread"
+    ],
+    [
+      "18340:41428",
+      "ThreadPoolForegroundWorker"
+    ],
+    [
+      "18340:568",
+      "ThreadPoolForegroundWorker"
+    ],
+    [
+      "18340:36652",
+      "ThreadPoolForegroundWorker"
+    ],
+    [
+      "18340:26452",
+      "ThreadPoolForegroundWorker"
+    ],
+    [
+      "18340:26536",
+      "ThreadPoolForegroundWorker"
+    ],
+    [
+      "18340:28860",
+      "ThreadPoolForegroundWorker"
+    ],
+    [
+      "18340:20116",
+      "ThreadPoolForegroundWorker"
+    ],
+    [
+      "18340:39492",
+      "ThreadPoolForegroundWorker"
+    ],
+    [
+      "18340:47436",
+      "ThreadPoolForegroundWorker"
+    ],
+    [
+      "18340:34216",
+      "ThreadPoolForegroundWorker"
+    ],
+    [
+      "18340:49032",
+      "ThreadPoolForegroundWorker"
+    ],
+    [
+      "18340:48584",
+      "ThreadPoolForegroundWorker"
+    ],
+    [
+      "18340:32844",
+      "ThreadPoolForegroundWorker"
+    ],
+    [
+      "18340:3416",
+      "ThreadPoolForegroundWorker"
+    ],
+    [
+      "18340:39348",
+      "ThreadPoolForegroundWorker"
+    ],
+    [
+      "44220:25028",
+      "ThreadPoolForegroundWorker"
+    ],
+    [
+      "19408:48372",
+      "CacheThread_BlockFile"
+    ],
+    [
+      "44220:47592",
+      "GpuWatchdog"
+    ],
+    [
+      "19408:5680",
+      "ThreadPoolForegroundWorker"
+    ],
+    [
+      "19408:2120",
+      "ThreadPoolForegroundWorker"
+    ],
+    [
+      "19408:3572",
+      "MemoryInfra"
+    ]
+  ],
+  "gaps": [],
+  "boot": [
+    {
+      "k": "fail",
+      "t": 136912,
+      "reason": "hard timeout",
+      "missing": [],
+      "failed": []
+    }
+  ],
+  "long": [
+    {
+      "name": "RunTask",
+      "ms": 721.79,
+      "ts": 964937680756,
+      "pid": 18340,
+      "tid": 36236,
+      "args": {},
+      "children": [
+        {
+          "name": "ThreadControllerImpl::RunTask",
+          "ms": 721.759,
+          "args": {
+            "src_file": "ipc/ipc_mojo_bootstrap.cc",
+            "src_func": "Accept",
+            "src_line": 1138
+          }
+        },
+        {
+          "name": "Receive mojo message",
+          "ms": 721.754,
+          "args": {
+            "chrome_mojo_event_info": {
+              "data_num_bytes": 752,
+              "ipc_hash": 3544143186,
+              "mojo_interface_tag": "blink.mojom.DevToolsSession",
+              "payload_size": 696
+            }
+          }
+        },
+        {
+          "name": "EvaluateScript",
+          "ms": 721.738,
+          "args": {}
+        },
+        {
+          "name": "CpuProfiler::StartProfiling",
+          "ms": 720.09,
+          "args": {}
+        }
+      ]
+    },
+    {
+      "name": "ThreadControllerImpl::RunTask",
+      "ms": 721.759,
+      "ts": 964937680757,
+      "pid": 18340,
+      "tid": 36236,
+      "args": {
+        "src_file": "ipc/ipc_mojo_bootstrap.cc",
+        "src_func": "Accept",
+        "src_line": 1138
+      },
+      "children": [
+        {
+          "name": "Receive mojo message",
+          "ms": 721.754,
+          "args": {
+            "chrome_mojo_event_info": {
+              "data_num_bytes": 752,
+              "ipc_hash": 3544143186,
+              "mojo_interface_tag": "blink.mojom.DevToolsSession",
+              "payload_size": 696
+            }
+          }
+        },
+        {
+          "name": "EvaluateScript",
+          "ms": 721.738,
+          "args": {}
+        },
+        {
+          "name": "CpuProfiler::StartProfiling",
+          "ms": 720.09,
+          "args": {}
+        }
+      ]
+    },
+    {
+      "name": "Receive mojo message",
+      "ms": 721.754,
+      "ts": 964937680760,
+      "pid": 18340,
+      "tid": 36236,
+      "args": {
+        "chrome_mojo_event_info": {
+          "data_num_bytes": 752,
+          "ipc_hash": 3544143186,
+          "mojo_interface_tag": "blink.mojom.DevToolsSession",
+          "payload_size": 696
+        }
+      },
+      "children": [
+        {
+          "name": "EvaluateScript",
+          "ms": 721.738,
+          "args": {}
+        },
+        {
+          "name": "CpuProfiler::StartProfiling",
+          "ms": 720.09,
+          "args": {}
+        }
+      ]
+    },
+    {
+      "name": "EvaluateScript",
+      "ms": 721.738,
+      "ts": 964937680770,
+      "pid": 18340,
+      "tid": 36236,
+      "args": {},
+      "children": [
+        {
+          "name": "CpuProfiler::StartProfiling",
+          "ms": 720.09,
+          "args": {}
+        }
+      ]
+    },
+    {
+      "name": "CpuProfiler::StartProfiling",
+      "ms": 720.09,
+      "ts": 964937681573,
+      "pid": 18340,
+      "tid": 36236,
+      "args": {},
+      "children": []
+    }
+  ],
+  "profiles": [
+    {
+      "key": "18340:19628:0x1",
+      "top": [
+        {
+          "ms": 14597.077,
+          "codeType": "other",
+          "functionName": "(idle)",
+          "scriptId": 0
+        },
+        {
+          "ms": 3459.613,
+          "codeType": "other",
+          "functionName": "(program)",
+          "scriptId": 0
+        },
+        {
+          "ms": 926.252,
+          "codeType": "JS",
+          "columnNumber": 24,
+          "functionName": "applySkinDeform",
+          "lineNumber": 30932,
+          "scriptId": 32
+        },
+        {
+          "ms": 646.199,
+          "codeType": "JS",
+          "columnNumber": 17,
+          "functionName": "roadDist",
+          "lineNumber": 9069,
+          "scriptId": 32
+        },
+        {
+          "ms": 605.167,
+          "codeType": "JS",
+          "columnNumber": 35062,
+          "functionName": "Yh",
+          "lineNumber": 11455,
+          "scriptId": 9,
+          "url": "http://localhost:8791/flyDiy/index.html"
+        },
+        {
+          "ms": 564.784,
+          "codeType": "JS",
+          "columnNumber": 35062,
+          "functionName": "Yh",
+          "lineNumber": 11455,
+          "scriptId": 9,
+          "url": "http://localhost:8791/flyDiy/index.html"
+        },
+        {
+          "ms": 517.57,
+          "codeType": "JS",
+          "columnNumber": 74742,
+          "functionName": "updateMatrixWorld",
+          "lineNumber": 7236,
+          "scriptId": 9,
+          "url": "http://localhost:8791/flyDiy/index.html"
+        },
+        {
+          "ms": 503.008,
+          "codeType": "JS",
+          "columnNumber": 20,
+          "functionName": "poseModel",
+          "lineNumber": 4182,
+          "scriptId": 304
+        },
+        {
+          "ms": 491.981,
+          "codeType": "JS",
+          "columnNumber": 18,
+          "functionName": "bedKeep",
+          "lineNumber": 115,
+          "scriptId": 217
+        },
+        {
+          "ms": 487.452,
+          "codeType": "JS",
+          "columnNumber": 41895,
+          "functionName": "og",
+          "lineNumber": 11455,
+          "scriptId": 9,
+          "url": "http://localhost:8791/flyDiy/index.html"
+        },
+        {
+          "ms": 467.06,
+          "codeType": "JS",
+          "columnNumber": 29623,
+          "functionName": "Jd.renderBufferDirect",
+          "lineNumber": 11455,
+          "scriptId": 9,
+          "url": "http://localhost:8791/flyDiy/index.html"
+        },
+        {
+          "ms": 408.371,
+          "codeType": "JS",
+          "columnNumber": 74742,
+          "functionName": "updateMatrixWorld",
+          "lineNumber": 7236,
+          "scriptId": 9,
+          "url": "http://localhost:8791/flyDiy/index.html"
+        },
+        {
+          "ms": 389.895,
+          "codeType": "JS",
+          "columnNumber": 74742,
+          "functionName": "updateMatrixWorld",
+          "lineNumber": 7236,
+          "scriptId": 9,
+          "url": "http://localhost:8791/flyDiy/index.html"
+        },
+        {
+          "ms": 384.283,
+          "codeType": "JS",
+          "columnNumber": 56,
+          "functionName": "",
+          "lineNumber": 85,
+          "scriptId": 217
+        },
+        {
+          "ms": 332.196,
+          "codeType": "JS",
+          "functionName": "bufferSubData",
+          "scriptId": 0
+        },
+        {
+          "ms": 309.862,
+          "codeType": "other",
+          "functionName": "(garbage collector)",
+          "scriptId": 0
+        },
+        {
+          "ms": 285.667,
+          "codeType": "JS",
+          "columnNumber": 74742,
+          "functionName": "updateMatrixWorld",
+          "lineNumber": 7236,
+          "scriptId": 9,
+          "url": "http://localhost:8791/flyDiy/index.html"
+        },
+        {
+          "ms": 280.725,
+          "codeType": "JS",
+          "columnNumber": 9525,
+          "functionName": "upload",
+          "lineNumber": 11353,
+          "scriptId": 9,
+          "url": "http://localhost:8791/flyDiy/index.html"
+        },
+        {
+          "ms": 278.023,
+          "codeType": "JS",
+          "columnNumber": 38343,
+          "functionName": "ef",
+          "lineNumber": 11455,
+          "scriptId": 9,
+          "url": "http://localhost:8791/flyDiy/index.html"
+        },
+        {
+          "ms": 273.394,
+          "codeType": "JS",
+          "columnNumber": 1589,
+          "functionName": "zr",
+          "lineNumber": 11353,
+          "scriptId": 9,
+          "url": "http://localhost:8791/flyDiy/index.html"
+        }
+      ]
+    },
+    {
+      "key": "18340:40212:0x2",
+      "top": [
+        {
+          "ms": 33364.616,
+          "codeType": "other",
+          "functionName": "(idle)",
+          "scriptId": 0
+        },
+        {
+          "ms": 1729.087,
+          "codeType": "JS",
+          "columnNumber": 18,
+          "functionName": "substep",
+          "lineNumber": 18552,
+          "scriptId": 18,
+          "url": "http://localhost:8791/flyDiy/tools/flight_core.js?v=b319c13a829b"
+        },
+        {
+          "ms": 1412.196,
+          "codeType": "JS",
+          "columnNumber": 19,
+          "functionName": "aeroPass",
+          "lineNumber": 17638,
+          "scriptId": 18,
+          "url": "http://localhost:8791/flyDiy/tools/flight_core.js?v=b319c13a829b"
+        },
+        {
+          "ms": 1231.47,
+          "codeType": "JS",
+          "columnNumber": 13,
+          "functionName": "hyp3",
+          "lineNumber": 331,
+          "scriptId": 18,
+          "url": "http://localhost:8791/flyDiy/tools/flight_core.js?v=b319c13a829b"
+        },
+        {
+          "ms": 504.798,
+          "codeType": "other",
+          "functionName": "(garbage collector)",
+          "scriptId": 0
+        },
+        {
+          "ms": 342.823,
+          "codeType": "JS",
+          "columnNumber": 42,
+          "functionName": "post",
+          "lineNumber": 19,
+          "scriptId": 3,
+          "url": "blob:http://localhost:8791/9dad9ad5-0976-4197-8d9c-4e7779958cf6"
+        },
+        {
+          "ms": 327.303,
+          "codeType": "JS",
+          "columnNumber": 15,
+          "functionName": "fpow",
+          "lineNumber": 181,
+          "scriptId": 18,
+          "url": "http://localhost:8791/flyDiy/tools/flight_core.js?v=b319c13a829b"
+        },
+        {
+          "ms": 255.564,
+          "codeType": "JS",
+          "columnNumber": 20,
+          "functionName": "addGust",
+          "lineNumber": 2934,
+          "scriptId": 18,
+          "url": "http://localhost:8791/flyDiy/tools/flight_core.js?v=b319c13a829b"
+        },
+        {
+          "ms": 249.17,
+          "codeType": "JS",
+          "columnNumber": 13,
+          "functionName": "hyp3",
+          "lineNumber": 331,
+          "scriptId": 18,
+          "url": "http://localhost:8791/flyDiy/tools/flight_core.js?v=b319c13a829b"
+        },
+        {
+          "ms": 225.16,
+          "codeType": "JS",
+          "columnNumber": 20,
+          "functionName": "integrate",
+          "lineNumber": 18303,
+          "scriptId": 18,
+          "url": "http://localhost:8791/flyDiy/tools/flight_core.js?v=b319c13a829b"
+        },
+        {
+          "ms": 198.369,
+          "codeType": "JS",
+          "columnNumber": 21,
+          "functionName": "simHostPlain",
+          "lineNumber": 215,
+          "scriptId": 17,
+          "url": "http://localhost:8791/flyDiy/src/viewer/sim_host.js?v=a2c3749223fb"
+        },
+        {
+          "ms": 176.242,
+          "codeType": "JS",
+          "columnNumber": 25,
+          "functionName": "applyInduction",
+          "lineNumber": 17235,
+          "scriptId": 18,
+          "url": "http://localhost:8791/flyDiy/tools/flight_core.js?v=b319c13a829b"
+        },
+        {
+          "ms": 163.167,
+          "codeType": "JS",
+          "columnNumber": 25,
+          "functionName": "measureTailEps",
+          "lineNumber": 17247,
+          "scriptId": 18,
+          "url": "http://localhost:8791/flyDiy/tools/flight_core.js?v=b319c13a829b"
+        },
+        {
+          "ms": 141.002,
+          "codeType": "other",
+          "functionName": "(program)",
+          "scriptId": 0
+        },
+        {
+          "ms": 138.014,
+          "codeType": "JS",
+          "columnNumber": 15,
+          "functionName": "fsin",
+          "lineNumber": 159,
+          "scriptId": 18,
+          "url": "http://localhost:8791/flyDiy/tools/flight_core.js?v=b319c13a829b"
+        },
+        {
+          "ms": 136.394,
+          "codeType": "JS",
+          "columnNumber": 20,
+          "functionName": "_fdWithLo",
+          "lineNumber": 35,
+          "scriptId": 18,
+          "url": "http://localhost:8791/flyDiy/tools/flight_core.js?v=b319c13a829b"
+        },
+        {
+          "ms": 120.259,
+          "codeType": "JS",
+          "columnNumber": 17,
+          "functionName": "_fdRem",
+          "lineNumber": 101,
+          "scriptId": 18,
+          "url": "http://localhost:8791/flyDiy/tools/flight_core.js?v=b319c13a829b"
+        },
+        {
+          "ms": 114.118,
+          "codeType": "JS",
+          "columnNumber": 21,
+          "functionName": "shapeMatch",
+          "lineNumber": 15136,
+          "scriptId": 18,
+          "url": "http://localhost:8791/flyDiy/tools/flight_core.js?v=b319c13a829b"
+        },
+        {
+          "ms": 112.634,
+          "codeType": "JS",
+          "columnNumber": 16,
+          "functionName": "polar",
+          "lineNumber": 17400,
+          "scriptId": 18,
+          "url": "http://localhost:8791/flyDiy/tools/flight_core.js?v=b319c13a829b"
+        },
+        {
+          "ms": 103.408,
+          "codeType": "JS",
+          "columnNumber": 18,
+          "functionName": "_fdKSin",
+          "lineNumber": 144,
+          "scriptId": 18,
+          "url": "http://localhost:8791/flyDiy/tools/flight_core.js?v=b319c13a829b"
+        }
+      ]
+    }
+  ]
+}

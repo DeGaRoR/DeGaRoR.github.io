@@ -1,0 +1,3 @@
+START 2026-11-06T19:01:45.874Z PID 50084
+parked_cook --check: manifest build 8fdf9defac14, this tree 8fdf9defac14 (same); keys arch:c172, arch:chinook, arch:cub, arch:jodel
+EXIT 0 2026-11-06T19:01:45.942Z

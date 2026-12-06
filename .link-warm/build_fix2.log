@@ -1,0 +1,27 @@
+START 2026-11-06T11:51:02.612Z PID 25208
+node:fs:2426
+    return binding.writeFileUtf8(
+                   ^
+
+Error: UNKNOWN: unknown error, open 'C:\Users\denis\.codex\worktrees\flydiy-link-warm\DeGaRoR.github.io\flyDiy\version.json'
+    at Object.writeFileSync (node:fs:2426:20)
+    at buildViewer (C:\Users\denis\.codex\worktrees\flydiy-link-warm\DeGaRoR.github.io\flyDiy\tools\build.js:1725:6)
+    at build (C:\Users\denis\.codex\worktrees\flydiy-link-warm\DeGaRoR.github.io\flyDiy\tools\build.js:1743:18)
+    at Object.<anonymous> (C:\Users\denis\.codex\worktrees\flydiy-link-warm\DeGaRoR.github.io\flyDiy\tools\build.js:1770:13)
+    at Module._compile (node:internal/modules/cjs/loader:1562:14)
+    at Object..js (node:internal/modules/cjs/loader:1699:10)
+    at Module.load (node:internal/modules/cjs/loader:1313:32)
+    at Function._load (node:internal/modules/cjs/loader:1123:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:217:24) {
+  errno: -4094,
+  code: 'UNKNOWN',
+  syscall: 'open',
+  path: 'C:\\Users\\denis\\.codex\\worktrees\\flydiy-link-warm\\DeGaRoR.github.io\\flyDiy\\version.json'
+}
+
+Node.js v22.13.1
+EXIT 1 2026-11-06T11:51:03.643Z
+START 2026-11-06T11:51:38.054Z PID 32616
+tools/flight_core.js (4158.3 KB), index.html (15792.6 KB), dev.html (120.9 KB), career_core.de5cf749.js (613.0 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 6dfa4c477122 (415 named inputs), 985 ms
+EXIT 0 2026-11-06T11:51:39.098Z

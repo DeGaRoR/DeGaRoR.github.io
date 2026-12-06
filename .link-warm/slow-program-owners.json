@@ -1,0 +1,5021 @@
+[
+  {
+    "row": 1,
+    "t": 79441.89999997616,
+    "dt": 6447.600000023842,
+    "id": 433,
+    "len": [
+      22597,
+      192353
+    ],
+    "types": [
+      "MeshPhysicalMaterial",
+      "MeshPhysicalMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "flownLive",
+      "material": "aeroskin:scuff:live:eye",
+      "materialId": "89ce42c3-9974-4b10-8ffe-5e28705321cb",
+      "scene": "Scene",
+      "sceneId": "6f34b8b3-2d22-4a7a-8ff1-567f6b6fe3eb",
+      "camera": "PerspectiveCamera",
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [
+        "aeroU",
+        "aeroD",
+        "aeroskin",
+        "aeroFinish",
+        "aeroSurf",
+        "aeroWing",
+        "aeroGrm",
+        "aeroStruct",
+        "aeroFieldM",
+        "env0",
+        "scuff",
+        "scuffRe",
+        "flownLive",
+        "flownZone"
+      ],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          3.07344711574539
+        ],
+        [
+          "DirectionalLight",
+          "",
+          9.004434592067328
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 1,
+    "t": 87344.59999990463,
+    "dt": 2641.7000000476837,
+    "id": 543,
+    "len": [
+      2043,
+      3017
+    ],
+    "types": [
+      "ShaderMaterial",
+      "ShaderMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "material": "ShaderMaterial",
+      "materialId": "8ab79472-585c-40d3-b7f0-f31d2052e559",
+      "scene": "Scene",
+      "sceneId": "936dc5ac-70f8-41bf-bd15-015e31928d1a",
+      "camera": "PerspectiveCamera",
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [
+        "aeroskin",
+        "aeroFinish",
+        "env0"
+      ],
+      "lights": []
+    },
+    "owners": []
+  },
+  {
+    "row": 1,
+    "t": 90141.89999997616,
+    "dt": 2425.6999999284744,
+    "id": 548,
+    "len": [
+      17913,
+      21938
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "edGauge_ao",
+      "material": "MeshBasicMaterial",
+      "materialId": "40b44c5d-a4eb-4e6d-ad87-520a675c3aaf",
+      "scene": "Scene",
+      "sceneId": "936dc5ac-70f8-41bf-bd15-015e31928d1a",
+      "camera": "PerspectiveCamera",
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [
+        "aeroskin",
+        "panelSet",
+        "inside"
+      ],
+      "lights": []
+    },
+    "owners": []
+  },
+  {
+    "row": 1,
+    "t": 99411.39999997616,
+    "dt": 1661.1999999284744,
+    "id": 173,
+    "len": [
+      20086,
+      96351
+    ],
+    "types": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "material": "MeshStandardMaterial",
+      "materialId": "a4720f46-4062-4f5f-8837-5005e0584884",
+      "scene": "Scene",
+      "sceneId": "6f34b8b3-2d22-4a7a-8ff1-567f6b6fe3eb",
+      "camera": "PerspectiveCamera",
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [
+        "flat"
+      ],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          3.07344711574539
+        ],
+        [
+          "DirectionalLight",
+          "",
+          9.004434592067328
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 1,
+    "t": 101989,
+    "dt": 10170.099999904633,
+    "id": 583,
+    "len": [
+      17853,
+      21911
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "material": "MeshBasicMaterial",
+      "materialId": "dd074802-48d5-4389-9054-bf7561557a51",
+      "scene": "Scene",
+      "sceneId": "6f34b8b3-2d22-4a7a-8ff1-567f6b6fe3eb",
+      "camera": "PerspectiveCamera",
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          3.069693172802184
+        ],
+        [
+          "DirectionalLight",
+          "",
+          9.004225924265354
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 1,
+    "t": 112166.19999992847,
+    "dt": 7584.200000047684,
+    "id": 584,
+    "len": [
+      17876,
+      21911
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "propInst:pole_b_l2#0",
+      "material": "MeshBasicMaterial",
+      "materialId": "dd074802-48d5-4389-9054-bf7561557a51",
+      "scene": "Scene",
+      "sceneId": "6f34b8b3-2d22-4a7a-8ff1-567f6b6fe3eb",
+      "camera": "PerspectiveCamera",
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          3.069693172802184
+        ],
+        [
+          "DirectionalLight",
+          "",
+          9.004225924265354
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 1,
+    "t": 119804.39999997616,
+    "dt": 1628.1999999284744,
+    "id": 585,
+    "len": [
+      17941,
+      21935
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "cover:shrub",
+      "material": "MeshBasicMaterial",
+      "materialId": "dd074802-48d5-4389-9054-bf7561557a51",
+      "scene": "Scene",
+      "sceneId": "6f34b8b3-2d22-4a7a-8ff1-567f6b6fe3eb",
+      "camera": "PerspectiveCamera",
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          3.069693172802184
+        ],
+        [
+          "DirectionalLight",
+          "",
+          9.004225924265354
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 1,
+    "t": 121434.69999992847,
+    "dt": 9217.899999976158,
+    "id": 586,
+    "len": [
+      17914,
+      21911
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "townkit:plain",
+      "material": "MeshBasicMaterial",
+      "materialId": "dd074802-48d5-4389-9054-bf7561557a51",
+      "scene": "Scene",
+      "sceneId": "6f34b8b3-2d22-4a7a-8ff1-567f6b6fe3eb",
+      "camera": "PerspectiveCamera",
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          3.069693172802184
+        ],
+        [
+          "DirectionalLight",
+          "",
+          9.004225924265354
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 2,
+    "t": 85707.89999997616,
+    "dt": 3340.5,
+    "id": 271,
+    "len": [
+      21315,
+      98844
+    ],
+    "types": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "char:ch20:Ch20",
+      "ancestors": [
+        "char:ch20:Ch20",
+        "Ch20",
+        "Armature",
+        "char:ch20",
+        "edCrew1",
+        "cageLayer:crew",
+        "Group"
+      ],
+      "objectData": [
+        "live"
+      ],
+      "material": "char:ch20:Ch20_body",
+      "materialId": "30ce2daf-0d85-405e-8703-86d8d9e00845",
+      "scene": "Scene",
+      "sceneId": "dfe5d3de-5181-4173-9b40-5884a26b9e65",
+      "originalMaterial": "char:ch20:Ch20_body",
+      "camera": "PerspectiveCamera",
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [
+        "charSkin",
+        "charKey",
+        "charMat",
+        "aeroU",
+        "aeroD",
+        "aeroInside",
+        "charBudget"
+      ],
+      "lights": []
+    },
+    "owners": []
+  },
+  {
+    "row": 2,
+    "t": 89105.39999997616,
+    "dt": 5759,
+    "id": 555,
+    "len": [
+      1802,
+      17264
+    ],
+    "types": [
+      "ShaderMaterial",
+      "ShaderMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "Group",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [],
+      "material": "ShaderMaterial",
+      "materialId": "785a21fd-cc13-4200-9a42-e1c6b4725ee3",
+      "scene": "Scene",
+      "sceneId": "dfe5d3de-5181-4173-9b40-5884a26b9e65",
+      "originalMaterial": "ShaderMaterial",
+      "camera": "PerspectiveCamera",
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": []
+    },
+    "owners": []
+  },
+  {
+    "row": 2,
+    "t": 94897.19999992847,
+    "dt": 8375.900000095367,
+    "id": 334,
+    "len": [
+      21324,
+      97276
+    ],
+    "types": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "prop:lamp_pendant",
+        "prop:lamp_pendant",
+        "Group",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "sharedGeo"
+      ],
+      "material": "MeshStandardMaterial",
+      "materialId": "d8eff96c-043d-4e34-a82b-48345487bd8a",
+      "scene": "Scene",
+      "sceneId": "dfe5d3de-5181-4173-9b40-5884a26b9e65",
+      "originalMaterial": "MeshStandardMaterial",
+      "camera": "PerspectiveCamera",
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [
+        "env0"
+      ],
+      "lights": []
+    },
+    "owners": []
+  },
+  {
+    "row": 2,
+    "t": 104369.29999995232,
+    "dt": 2261.3000000715256,
+    "id": 513,
+    "len": [
+      14931,
+      12648
+    ],
+    "types": [
+      "MeshDepthMaterial",
+      "MeshDepthMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "flownBakedIn",
+      "ancestors": [
+        "flownBakedIn",
+        "Group",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "flownMerge",
+        "craft"
+      ],
+      "material": "MeshDepthMaterial",
+      "materialId": "a629b6d2-1b7d-4552-a853-c84bf0805e8b",
+      "originalMaterial": "flown:baked:in",
+      "camera": "OrthographicCamera",
+      "target": {
+        "name": "",
+        "w": 2048,
+        "h": 1024,
+        "color": ""
+      },
+      "renderScene": "Scene",
+      "keys": []
+    },
+    "owners": []
+  },
+  {
+    "row": 2,
+    "t": 114167.39999997616,
+    "dt": 2460.100000023842,
+    "id": 112,
+    "len": [
+      21071,
+      98340
+    ],
+    "types": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "treeRungs",
+        "Scene"
+      ],
+      "objectData": [
+        "ser",
+        "fill"
+      ],
+      "material": "M_Branch.009",
+      "materialId": "c80edeff-8429-42a4-ae27-8ff779ffbc92",
+      "scene": "Scene",
+      "sceneId": "30ce7a74-ad62-4c42-9dcd-4caa0ec7f1ae",
+      "originalMaterial": "M_Branch.009",
+      "camera": "PerspectiveCamera",
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [
+        "uLeaf",
+        "kind",
+        "tint",
+        "uHue",
+        "uSat",
+        "uLight",
+        "uCut",
+        "uFlat",
+        "uFlatMean"
+      ],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          2.9777978209023046
+        ],
+        [
+          "DirectionalLight",
+          "",
+          9.002223671289714
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 2,
+    "t": 116650.89999997616,
+    "dt": 6672.100000023842,
+    "id": 231,
+    "len": [
+      20425,
+      97710
+    ],
+    "types": [
+      "MeshPhysicalMaterial",
+      "MeshPhysicalMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "flownBakedIn",
+      "ancestors": [
+        "flownBakedIn",
+        "Group",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "flownMerge",
+        "craft"
+      ],
+      "material": "flown:baked:in",
+      "materialId": "14345abf-f330-416e-871c-9ba89c5283b0",
+      "scene": "Scene",
+      "sceneId": "30ce7a74-ad62-4c42-9dcd-4caa0ec7f1ae",
+      "originalMaterial": "flown:baked:in",
+      "camera": "PerspectiveCamera",
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [
+        "flownBaked",
+        "aeroD"
+      ],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          2.9777978209023046
+        ],
+        [
+          "DirectionalLight",
+          "",
+          9.002223671289714
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 2,
+    "t": 123360.5,
+    "dt": 4983.899999976158,
+    "id": 239,
+    "len": [
+      19965,
+      95814
+    ],
+    "types": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "Group",
+        "Group",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "needle",
+        "craft"
+      ],
+      "material": "MeshStandardMaterial",
+      "materialId": "817230cb-ea8d-458e-8528-6682bee4b7ff",
+      "scene": "Scene",
+      "sceneId": "30ce7a74-ad62-4c42-9dcd-4caa0ec7f1ae",
+      "originalMaterial": "MeshStandardMaterial",
+      "camera": "PerspectiveCamera",
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [
+        "aeroskin",
+        "panelSet",
+        "inside"
+      ],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          2.9777978209023046
+        ],
+        [
+          "DirectionalLight",
+          "",
+          9.002223671289714
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 2,
+    "t": 130862.5,
+    "dt": 1653.6999999284744,
+    "id": 149,
+    "len": [
+      21066,
+      101667
+    ],
+    "types": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "houses:far",
+      "ancestors": [
+        "houses:far",
+        "houses:far",
+        "houses:hlod",
+        "premises:houses",
+        "premises",
+        "Scene"
+      ],
+      "objectData": [
+        "batch"
+      ],
+      "material": "MeshStandardMaterial",
+      "materialId": "b31fbeda-9186-403b-81f4-4a765afb61e1",
+      "scene": "Scene",
+      "sceneId": "30ce7a74-ad62-4c42-9dcd-4caa0ec7f1ae",
+      "originalMaterial": "MeshStandardMaterial",
+      "camera": "PerspectiveCamera",
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [
+        "tarr"
+      ],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          2.9777978209023046
+        ],
+        [
+          "DirectionalLight",
+          "",
+          9.002223671289714
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 2,
+    "t": 133809.5,
+    "dt": 9796.100000023842,
+    "id": 563,
+    "len": [
+      17905,
+      21929
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "ser",
+        "fill"
+      ],
+      "material": "MeshBasicMaterial",
+      "materialId": "fc8a4d09-9c59-4fa8-aeb8-78217442a7aa",
+      "scene": "Scene",
+      "sceneId": "30ce7a74-ad62-4c42-9dcd-4caa0ec7f1ae",
+      "override": "MeshBasicMaterial",
+      "originalMaterial": "M_Branch.007",
+      "camera": "PerspectiveCamera",
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          2.9777978209023046
+        ],
+        [
+          "DirectionalLight",
+          "",
+          9.002223671289714
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 2,
+    "t": 143676.39999997616,
+    "dt": 10087,
+    "id": 564,
+    "len": [
+      17853,
+      21911
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "gone",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "shellMerged"
+      ],
+      "material": "MeshBasicMaterial",
+      "materialId": "fc8a4d09-9c59-4fa8-aeb8-78217442a7aa",
+      "scene": "Scene",
+      "sceneId": "30ce7a74-ad62-4c42-9dcd-4caa0ec7f1ae",
+      "override": "MeshBasicMaterial",
+      "originalMaterial": "MeshStandardMaterial",
+      "camera": "PerspectiveCamera",
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          2.9777978209023046
+        ],
+        [
+          "DirectionalLight",
+          "",
+          9.002223671289714
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 2,
+    "t": 153826.29999995232,
+    "dt": 10110.399999976158,
+    "id": 565,
+    "len": [
+      17876,
+      21911
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "gone",
+      "phase": "GARAGE",
+      "object": "propInst:pole_b_l2#0",
+      "ancestors": [
+        "propInst:pole_b_l2#0",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "sharedGeo"
+      ],
+      "material": "MeshBasicMaterial",
+      "materialId": "fc8a4d09-9c59-4fa8-aeb8-78217442a7aa",
+      "scene": "Scene",
+      "sceneId": "30ce7a74-ad62-4c42-9dcd-4caa0ec7f1ae",
+      "override": "MeshBasicMaterial",
+      "originalMaterial": "matlib:arr",
+      "camera": "PerspectiveCamera",
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          2.9777978209023046
+        ],
+        [
+          "DirectionalLight",
+          "",
+          9.002223671289714
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 2,
+    "t": 163994.19999992847,
+    "dt": 10134.400000095367,
+    "id": 566,
+    "len": [
+      17941,
+      21935
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "gone",
+      "phase": "GARAGE",
+      "object": "cover:shrub",
+      "ancestors": [
+        "cover:shrub",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "geoIds",
+        "nVis",
+        "coverKind"
+      ],
+      "material": "MeshBasicMaterial",
+      "materialId": "fc8a4d09-9c59-4fa8-aeb8-78217442a7aa",
+      "scene": "Scene",
+      "sceneId": "30ce7a74-ad62-4c42-9dcd-4caa0ec7f1ae",
+      "override": "MeshBasicMaterial",
+      "originalMaterial": "BirchBranchAtlas",
+      "camera": "PerspectiveCamera",
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          2.9777978209023046
+        ],
+        [
+          "DirectionalLight",
+          "",
+          9.002223671289714
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 2,
+    "t": 174134,
+    "dt": 6763.399999976158,
+    "id": 567,
+    "len": [
+      17914,
+      21911
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "gone",
+      "phase": "GARAGE",
+      "object": "townkit:plain",
+      "ancestors": [
+        "townkit:plain",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "batch",
+        "mayCast"
+      ],
+      "material": "MeshBasicMaterial",
+      "materialId": "fc8a4d09-9c59-4fa8-aeb8-78217442a7aa",
+      "scene": "Scene",
+      "sceneId": "30ce7a74-ad62-4c42-9dcd-4caa0ec7f1ae",
+      "override": "MeshBasicMaterial",
+      "originalMaterial": "MeshStandardMaterial",
+      "camera": "PerspectiveCamera",
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          2.9777978209023046
+        ],
+        [
+          "DirectionalLight",
+          "",
+          9.002223671289714
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 2,
+    "t": 180900,
+    "dt": 3363.100000023842,
+    "id": 568,
+    "len": [
+      17874,
+      21911
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "gone",
+      "phase": "GARAGE",
+      "object": "animal:bird:Object_9+Object_10",
+      "ancestors": [
+        "animal:bird:Object_9+Object_10",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "sharedGeo"
+      ],
+      "material": "MeshBasicMaterial",
+      "materialId": "fc8a4d09-9c59-4fa8-aeb8-78217442a7aa",
+      "scene": "Scene",
+      "sceneId": "30ce7a74-ad62-4c42-9dcd-4caa0ec7f1ae",
+      "override": "MeshBasicMaterial",
+      "originalMaterial": "matlib:arr",
+      "camera": "PerspectiveCamera",
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          2.9777978209023046
+        ],
+        [
+          "DirectionalLight",
+          "",
+          9.002223671289714
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 2,
+    "t": 184310.69999992847,
+    "dt": 5785.300000071526,
+    "id": 17,
+    "len": [
+      4765,
+      5258
+    ],
+    "types": [
+      "ShaderMaterial",
+      "ShaderMaterial"
+    ],
+    "context": {
+      "boot": "gone",
+      "phase": "GARAGE",
+      "ancestors": [],
+      "objectData": [],
+      "target": "canvas",
+      "keys": null
+    },
+    "owners": []
+  },
+  {
+    "row": 3,
+    "t": 39513.5,
+    "dt": 3022.7000000476837,
+    "id": 101,
+    "len": [
+      15738,
+      13522
+    ],
+    "types": [
+      "MeshDepthMaterial",
+      "MeshDepthMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "Scene"
+      ],
+      "objectData": [
+        "src"
+      ],
+      "material": "MeshDepthMaterial",
+      "materialId": "97a04a22-3011-4a9d-8057-3947df190421",
+      "scene": "Scene",
+      "sceneId": "7ae7c704-154e-4ab5-80a6-a16e5c32decc",
+      "originalMaterial": "MeshDepthMaterial",
+      "camera": "OrthographicCamera",
+      "target": {
+        "name": "",
+        "w": 2048,
+        "h": 2048,
+        "color": ""
+      },
+      "renderScene": "Scene",
+      "keys": [
+        "cover"
+      ],
+      "lights": []
+    },
+    "owners": []
+  },
+  {
+    "row": 3,
+    "t": 42797,
+    "dt": 3360.7999999523163,
+    "id": 105,
+    "len": [
+      17865,
+      21933
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "Scene"
+      ],
+      "objectData": [],
+      "material": "MeshBasicMaterial",
+      "materialId": "ef34d897-e1ed-4984-9099-e383e81e410f",
+      "scene": "Scene",
+      "sceneId": "8701b9aa-b2a1-4d55-8f21-c46e155b14e2",
+      "originalMaterial": "MeshBasicMaterial",
+      "camera": "OrthographicCamera",
+      "target": {
+        "name": "",
+        "w": 2048,
+        "h": 2048,
+        "color": ""
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": []
+    },
+    "owners": []
+  },
+  {
+    "row": 3,
+    "t": 94173.20000004768,
+    "dt": 2474.7999999523163,
+    "id": 23,
+    "len": [
+      1802,
+      17264
+    ],
+    "types": [
+      "ShaderMaterial",
+      "ShaderMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "PerspectiveCamera",
+        "Scene"
+      ],
+      "objectData": [],
+      "material": "ShaderMaterial",
+      "materialId": "743cbc56-a7e2-4121-9c91-bb0ccc44977f",
+      "scene": "Scene",
+      "sceneId": "d169c58b-98da-4ef1-b20b-484df274fa2f",
+      "originalMaterial": "ShaderMaterial",
+      "camera": "PerspectiveCamera",
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          2.9388859603001776
+        ],
+        [
+          "DirectionalLight",
+          "",
+          9.001110975686666
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 3,
+    "t": 96683,
+    "dt": 5771.700000047684,
+    "id": 112,
+    "len": [
+      21071,
+      98340
+    ],
+    "types": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "treeRungs",
+        "Scene"
+      ],
+      "objectData": [
+        "ser",
+        "fill"
+      ],
+      "material": "M_Branch.009",
+      "materialId": "9c6c2aa1-fda8-4731-9128-eddda3828229",
+      "scene": "Scene",
+      "sceneId": "d169c58b-98da-4ef1-b20b-484df274fa2f",
+      "originalMaterial": "M_Branch.009",
+      "camera": "PerspectiveCamera",
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [
+        "uLeaf",
+        "kind",
+        "tint",
+        "uHue",
+        "uSat",
+        "uLight",
+        "uCut",
+        "uFlat",
+        "uFlatMean"
+      ],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          2.9388859603001776
+        ],
+        [
+          "DirectionalLight",
+          "",
+          9.001110975686666
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 3,
+    "t": 103328.70000004768,
+    "dt": 4122.5,
+    "id": 239,
+    "len": [
+      20184,
+      95937
+    ],
+    "types": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "Group",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "craft"
+      ],
+      "material": "MeshStandardMaterial",
+      "materialId": "21eb16f5-972e-43fb-b77c-646bcded793a",
+      "scene": "Scene",
+      "sceneId": "d169c58b-98da-4ef1-b20b-484df274fa2f",
+      "originalMaterial": "MeshStandardMaterial",
+      "camera": "PerspectiveCamera",
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [
+        "hue",
+        "aeroskin",
+        "vesSet",
+        "env0"
+      ],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          2.9388859603001776
+        ],
+        [
+          "DirectionalLight",
+          "",
+          9.001110975686666
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 3,
+    "t": 107488.70000004768,
+    "dt": 2453.399999976158,
+    "id": 224,
+    "len": [
+      20529,
+      153373
+    ],
+    "types": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "Scene"
+      ],
+      "objectData": [],
+      "material": "MeshStandardMaterial",
+      "materialId": "5e6009ee-b4ba-42bb-93e4-01fda4d155d9",
+      "scene": "Scene",
+      "sceneId": "d169c58b-98da-4ef1-b20b-484df274fa2f",
+      "originalMaterial": "MeshStandardMaterial",
+      "camera": "PerspectiveCamera",
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          2.9388859603001776
+        ],
+        [
+          "DirectionalLight",
+          "",
+          9.001110975686666
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 3,
+    "t": 112236.70000004768,
+    "dt": 5406.699999928474,
+    "id": 580,
+    "len": [
+      17905,
+      21929
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "ser",
+        "fill"
+      ],
+      "material": "MeshBasicMaterial",
+      "materialId": "4a69fda9-fdfa-4ab5-8c5b-d0a18b52836b",
+      "scene": "Scene",
+      "sceneId": "d169c58b-98da-4ef1-b20b-484df274fa2f",
+      "override": "MeshBasicMaterial",
+      "originalMaterial": "M_Branch.007",
+      "camera": "PerspectiveCamera",
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          2.9388859603001776
+        ],
+        [
+          "DirectionalLight",
+          "",
+          9.001110975686666
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 3,
+    "t": 117712,
+    "dt": 9965.5,
+    "id": 581,
+    "len": [
+      17853,
+      21911
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "gone",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "shellMerged"
+      ],
+      "material": "MeshBasicMaterial",
+      "materialId": "4a69fda9-fdfa-4ab5-8c5b-d0a18b52836b",
+      "scene": "Scene",
+      "sceneId": "d169c58b-98da-4ef1-b20b-484df274fa2f",
+      "override": "MeshBasicMaterial",
+      "originalMaterial": "MeshStandardMaterial",
+      "camera": "PerspectiveCamera",
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          2.9388859603001776
+        ],
+        [
+          "DirectionalLight",
+          "",
+          9.001110975686666
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 3,
+    "t": 127681.5,
+    "dt": 9209.899999976158,
+    "id": 582,
+    "len": [
+      17876,
+      21911
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "gone",
+      "phase": "GARAGE",
+      "object": "propInst:pole_b_l2#0",
+      "ancestors": [
+        "propInst:pole_b_l2#0",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "sharedGeo"
+      ],
+      "material": "MeshBasicMaterial",
+      "materialId": "4a69fda9-fdfa-4ab5-8c5b-d0a18b52836b",
+      "scene": "Scene",
+      "sceneId": "d169c58b-98da-4ef1-b20b-484df274fa2f",
+      "override": "MeshBasicMaterial",
+      "originalMaterial": "matlib:arr",
+      "camera": "PerspectiveCamera",
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          2.9388859603001776
+        ],
+        [
+          "DirectionalLight",
+          "",
+          9.001110975686666
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 3,
+    "t": 136964.5,
+    "dt": 7495.200000047684,
+    "id": 520,
+    "len": [
+      16320,
+      13212
+    ],
+    "types": [
+      "MeshDepthMaterial",
+      "MeshDepthMaterial"
+    ],
+    "context": {
+      "boot": "gone",
+      "phase": "GARAGE",
+      "object": "townkit:plain",
+      "ancestors": [
+        "townkit:plain",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "batch",
+        "mayCast"
+      ],
+      "material": "MeshDepthMaterial",
+      "materialId": "08dd4813-d027-4766-97f0-1dc743362457",
+      "originalMaterial": "MeshStandardMaterial",
+      "camera": "OrthographicCamera",
+      "target": {
+        "name": "",
+        "w": 4,
+        "h": 4,
+        "color": ""
+      },
+      "renderScene": "Scene",
+      "keys": []
+    },
+    "owners": []
+  },
+  {
+    "row": 3,
+    "t": 144465.79999995232,
+    "dt": 4181.100000023842,
+    "id": 583,
+    "len": [
+      17941,
+      21935
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "gone",
+      "phase": "GARAGE",
+      "object": "cover:shrub",
+      "ancestors": [
+        "cover:shrub",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "geoIds",
+        "nVis",
+        "coverKind"
+      ],
+      "material": "MeshBasicMaterial",
+      "materialId": "4a69fda9-fdfa-4ab5-8c5b-d0a18b52836b",
+      "scene": "Scene",
+      "sceneId": "d169c58b-98da-4ef1-b20b-484df274fa2f",
+      "override": "MeshBasicMaterial",
+      "originalMaterial": "BirchBranchAtlas",
+      "camera": "PerspectiveCamera",
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          2.9388859603001776
+        ],
+        [
+          "DirectionalLight",
+          "",
+          9.001110975686666
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 3,
+    "t": 148650.20000004768,
+    "dt": 1657.3999999761581,
+    "id": 584,
+    "len": [
+      17914,
+      21911
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "gone",
+      "phase": "GARAGE",
+      "object": "townkit:plain",
+      "ancestors": [
+        "townkit:plain",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "batch",
+        "mayCast"
+      ],
+      "material": "MeshBasicMaterial",
+      "materialId": "4a69fda9-fdfa-4ab5-8c5b-d0a18b52836b",
+      "scene": "Scene",
+      "sceneId": "d169c58b-98da-4ef1-b20b-484df274fa2f",
+      "override": "MeshBasicMaterial",
+      "originalMaterial": "MeshStandardMaterial",
+      "camera": "PerspectiveCamera",
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          2.9388859603001776
+        ],
+        [
+          "DirectionalLight",
+          "",
+          9.001110975686666
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 3,
+    "t": 150309.70000004768,
+    "dt": 10786,
+    "id": 585,
+    "len": [
+      17874,
+      21911
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "gone",
+      "phase": "GARAGE",
+      "object": "animal:bird:Object_9+Object_10",
+      "ancestors": [
+        "animal:bird:Object_9+Object_10",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "sharedGeo"
+      ],
+      "material": "MeshBasicMaterial",
+      "materialId": "4a69fda9-fdfa-4ab5-8c5b-d0a18b52836b",
+      "scene": "Scene",
+      "sceneId": "d169c58b-98da-4ef1-b20b-484df274fa2f",
+      "override": "MeshBasicMaterial",
+      "originalMaterial": "matlib:arr",
+      "camera": "PerspectiveCamera",
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          2.9388859603001776
+        ],
+        [
+          "DirectionalLight",
+          "",
+          9.001110975686666
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 3,
+    "t": 161113,
+    "dt": 4171.299999952316,
+    "id": 388,
+    "len": [
+      1677,
+      2606
+    ],
+    "types": [
+      "ShaderMaterial",
+      "ShaderMaterial"
+    ],
+    "context": {
+      "boot": "gone",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "postfx"
+      ],
+      "objectData": [],
+      "material": "ShaderMaterial",
+      "materialId": "0831f811-392f-4267-be16-00fa993944f1",
+      "scene": "postfx",
+      "sceneId": "132362bb-b695-4530-be21-930bb747f5f7",
+      "originalMaterial": "ShaderMaterial",
+      "camera": "OrthographicCamera",
+      "target": {
+        "name": "",
+        "w": 1,
+        "h": 1,
+        "color": ""
+      },
+      "renderScene": "postfx",
+      "keys": [],
+      "lights": []
+    },
+    "owners": []
+  },
+  {
+    "row": 4,
+    "t": 39547.89999997616,
+    "dt": 2195.3000000715256,
+    "id": 101,
+    "len": [
+      15738,
+      13522
+    ],
+    "types": [
+      "MeshDepthMaterial",
+      "MeshDepthMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "Scene"
+      ],
+      "objectData": [
+        "src"
+      ],
+      "material": "MeshDepthMaterial",
+      "materialId": "6b842c79-6bf0-4100-ba20-413d511c6e82",
+      "scene": "Scene",
+      "sceneId": "367ac769-5aa2-48a7-99e7-bd59707d5de4",
+      "originalMaterial": "MeshDepthMaterial",
+      "camera": "OrthographicCamera",
+      "cameraMask": 1,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 0,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 2048,
+        "h": 2048,
+        "color": ""
+      },
+      "renderScene": "Scene",
+      "keys": [
+        "cover"
+      ],
+      "lights": []
+    },
+    "owners": []
+  },
+  {
+    "row": 4,
+    "t": 41958,
+    "dt": 1660.8999999761581,
+    "id": 104,
+    "len": [
+      17822,
+      21862
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "Scene"
+      ],
+      "objectData": [],
+      "material": "MeshBasicMaterial",
+      "materialId": "62ab41f3-683f-4b30-961a-64ec29031bf0",
+      "scene": "Scene",
+      "sceneId": "922dd28f-a8c9-4d44-994c-6f7fb7506b66",
+      "originalMaterial": "MeshBasicMaterial",
+      "camera": "OrthographicCamera",
+      "cameraMask": 1,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 0,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 2048,
+        "h": 2048,
+        "color": ""
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": []
+    },
+    "owners": []
+  },
+  {
+    "row": 4,
+    "t": 85490.10000002384,
+    "dt": 9859.600000023842,
+    "id": 513,
+    "len": [
+      14931,
+      12648
+    ],
+    "types": [
+      "MeshDepthMaterial",
+      "MeshDepthMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "flownBakedIn",
+      "ancestors": [
+        "flownBakedIn",
+        "Group",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "flownMerge",
+        "craft"
+      ],
+      "material": "MeshDepthMaterial",
+      "materialId": "530b9e4e-ff57-45da-b3da-5e256d1d124c",
+      "originalMaterial": "flown:baked:in",
+      "camera": "OrthographicCamera",
+      "cameraMask": 40,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 1,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 2048,
+        "h": 1024,
+        "color": ""
+      },
+      "renderScene": "Scene",
+      "keys": []
+    },
+    "owners": []
+  },
+  {
+    "row": 4,
+    "t": 95383.10000002384,
+    "dt": 1661.7999999523163,
+    "id": 235,
+    "len": [
+      19999,
+      95715
+    ],
+    "types": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "Group",
+        "Group",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "craft"
+      ],
+      "material": "MeshStandardMaterial",
+      "materialId": "306f0d25-ce8b-412b-b7a7-e8cd5d00b47b",
+      "scene": "Scene",
+      "sceneId": "46a3a4fe-d8ea-40f9-9de0-cc266d30e0c1",
+      "originalMaterial": "MeshStandardMaterial",
+      "camera": "PerspectiveCamera",
+      "cameraMask": 1073741869,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 1,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [
+        "aeroskin",
+        "panelSet",
+        "inside",
+        "liBase"
+      ],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          2.7096619494633907
+        ],
+        [
+          "DirectionalLight",
+          "",
+          8.999993430258247
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 4,
+    "t": 97078.39999997616,
+    "dt": 8445.600000023842,
+    "id": 113,
+    "len": [
+      21048,
+      98047
+    ],
+    "types": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "treeRungs",
+        "Scene"
+      ],
+      "objectData": [
+        "ser",
+        "fill"
+      ],
+      "material": "M_Bark.009",
+      "materialId": "aed8e92f-bdfa-458e-ad91-8da580d2adb7",
+      "scene": "Scene",
+      "sceneId": "46a3a4fe-d8ea-40f9-9de0-cc266d30e0c1",
+      "originalMaterial": "M_Bark.009",
+      "camera": "PerspectiveCamera",
+      "cameraMask": 1073741869,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 1,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [
+        "uLeaf",
+        "kind",
+        "tint",
+        "uHue",
+        "uSat",
+        "uLight",
+        "uCut",
+        "uFlat",
+        "uFlatMean"
+      ],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          2.7096619494633907
+        ],
+        [
+          "DirectionalLight",
+          "",
+          8.999993430258247
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 4,
+    "t": 105565.70000004768,
+    "dt": 4998.799999952316,
+    "id": 234,
+    "len": [
+      19986,
+      95835
+    ],
+    "types": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "Group",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "craft"
+      ],
+      "material": "MeshStandardMaterial",
+      "materialId": "df89a5fa-e230-4802-8a81-aa17db4323a4",
+      "scene": "Scene",
+      "sceneId": "46a3a4fe-d8ea-40f9-9de0-cc266d30e0c1",
+      "originalMaterial": "MeshStandardMaterial",
+      "camera": "PerspectiveCamera",
+      "cameraMask": 1073741869,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 1,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [
+        "aeroskin",
+        "lampKey",
+        "lampCol"
+      ],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          2.7096619494633907
+        ],
+        [
+          "DirectionalLight",
+          "",
+          8.999993430258247
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 4,
+    "t": 110604.89999997616,
+    "dt": 3325.600000023842,
+    "id": 222,
+    "len": [
+      20529,
+      153373
+    ],
+    "types": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "Scene"
+      ],
+      "objectData": [],
+      "material": "MeshStandardMaterial",
+      "materialId": "c2d080c0-9f1b-4098-b62d-3c4765a5e85e",
+      "scene": "Scene",
+      "sceneId": "46a3a4fe-d8ea-40f9-9de0-cc266d30e0c1",
+      "originalMaterial": "MeshStandardMaterial",
+      "camera": "PerspectiveCamera",
+      "cameraMask": 1073741869,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 1,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          2.7096619494633907
+        ],
+        [
+          "DirectionalLight",
+          "",
+          8.999993430258247
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 4,
+    "t": 115421.5,
+    "dt": 3049.2999999523163,
+    "id": 563,
+    "len": [
+      17905,
+      21929
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "ser",
+        "fill"
+      ],
+      "material": "MeshBasicMaterial",
+      "materialId": "5d26490d-72ba-4162-9b42-c8a424ff9400",
+      "scene": "Scene",
+      "sceneId": "46a3a4fe-d8ea-40f9-9de0-cc266d30e0c1",
+      "override": "MeshBasicMaterial",
+      "originalMaterial": "M_Branch.007",
+      "camera": "PerspectiveCamera",
+      "cameraMask": 536870912,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 1,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          2.7096619494633907
+        ],
+        [
+          "DirectionalLight",
+          "",
+          8.999993430258247
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 4,
+    "t": 118518.70000004768,
+    "dt": 5008.099999904633,
+    "id": 564,
+    "len": [
+      17853,
+      21911
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "gone",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "shellMerged"
+      ],
+      "material": "MeshBasicMaterial",
+      "materialId": "5d26490d-72ba-4162-9b42-c8a424ff9400",
+      "scene": "Scene",
+      "sceneId": "46a3a4fe-d8ea-40f9-9de0-cc266d30e0c1",
+      "override": "MeshBasicMaterial",
+      "originalMaterial": "MeshStandardMaterial",
+      "camera": "PerspectiveCamera",
+      "cameraMask": 536870912,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 1,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          2.7096619494633907
+        ],
+        [
+          "DirectionalLight",
+          "",
+          8.999993430258247
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 4,
+    "t": 127749.5,
+    "dt": 1673,
+    "id": 565,
+    "len": [
+      17876,
+      21911
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "gone",
+      "phase": "GARAGE",
+      "object": "propInst:pole_b_l2#0",
+      "ancestors": [
+        "propInst:pole_b_l2#0",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "sharedGeo"
+      ],
+      "material": "MeshBasicMaterial",
+      "materialId": "5d26490d-72ba-4162-9b42-c8a424ff9400",
+      "scene": "Scene",
+      "sceneId": "46a3a4fe-d8ea-40f9-9de0-cc266d30e0c1",
+      "override": "MeshBasicMaterial",
+      "originalMaterial": "matlib:arr",
+      "camera": "PerspectiveCamera",
+      "cameraMask": 536870912,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 1,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          2.7096619494633907
+        ],
+        [
+          "DirectionalLight",
+          "",
+          8.999993430258247
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 4,
+    "t": 129495.20000004768,
+    "dt": 2458.399999976158,
+    "id": 566,
+    "len": [
+      17941,
+      21935
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "gone",
+      "phase": "GARAGE",
+      "object": "cover:shrub",
+      "ancestors": [
+        "cover:shrub",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "geoIds",
+        "nVis",
+        "coverKind"
+      ],
+      "material": "MeshBasicMaterial",
+      "materialId": "5d26490d-72ba-4162-9b42-c8a424ff9400",
+      "scene": "Scene",
+      "sceneId": "46a3a4fe-d8ea-40f9-9de0-cc266d30e0c1",
+      "override": "MeshBasicMaterial",
+      "originalMaterial": "BirchBranchAtlas",
+      "camera": "PerspectiveCamera",
+      "cameraMask": 536870912,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 1,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          2.7096619494633907
+        ],
+        [
+          "DirectionalLight",
+          "",
+          8.999993430258247
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 4,
+    "t": 131957,
+    "dt": 1669,
+    "id": 567,
+    "len": [
+      17914,
+      21911
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "gone",
+      "phase": "GARAGE",
+      "object": "townkit:plain",
+      "ancestors": [
+        "townkit:plain",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "batch",
+        "mayCast"
+      ],
+      "material": "MeshBasicMaterial",
+      "materialId": "5d26490d-72ba-4162-9b42-c8a424ff9400",
+      "scene": "Scene",
+      "sceneId": "46a3a4fe-d8ea-40f9-9de0-cc266d30e0c1",
+      "override": "MeshBasicMaterial",
+      "originalMaterial": "MeshStandardMaterial",
+      "camera": "PerspectiveCamera",
+      "cameraMask": 536870912,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 1,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          2.7096619494633907
+        ],
+        [
+          "DirectionalLight",
+          "",
+          8.999993430258247
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 4,
+    "t": 133628.89999997616,
+    "dt": 6740.200000047684,
+    "id": 568,
+    "len": [
+      17874,
+      21911
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "gone",
+      "phase": "GARAGE",
+      "object": "animal:bird:Object_9+Object_10",
+      "ancestors": [
+        "animal:bird:Object_9+Object_10",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "sharedGeo"
+      ],
+      "material": "MeshBasicMaterial",
+      "materialId": "5d26490d-72ba-4162-9b42-c8a424ff9400",
+      "scene": "Scene",
+      "sceneId": "46a3a4fe-d8ea-40f9-9de0-cc266d30e0c1",
+      "override": "MeshBasicMaterial",
+      "originalMaterial": "matlib:arr",
+      "camera": "PerspectiveCamera",
+      "cameraMask": 536870912,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 1,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          2.7096619494633907
+        ],
+        [
+          "DirectionalLight",
+          "",
+          8.999993430258247
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 4,
+    "t": 162351.39999997616,
+    "dt": 1060.8999999761581,
+    "id": 569,
+    "len": [
+      1802,
+      17264
+    ],
+    "types": [
+      "ShaderMaterial",
+      "ShaderMaterial"
+    ],
+    "context": {
+      "boot": "gone",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "Group",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [],
+      "material": "ShaderMaterial",
+      "materialId": "cbf6ce98-f42f-47d3-9182-10ed94971623",
+      "scene": "Scene",
+      "sceneId": "bd3ddfcd-6bbb-45cb-b0c5-5a1c0daf789f",
+      "originalMaterial": "ShaderMaterial",
+      "camera": "PerspectiveCamera",
+      "cameraMask": 1073741869,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 0,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": []
+    },
+    "owners": []
+  },
+  {
+    "row": 5,
+    "t": 10218.899999976158,
+    "dt": 1287.8999999761581,
+    "id": 10,
+    "len": [
+      1937,
+      8845
+    ],
+    "types": [
+      "ShaderMaterial",
+      "ShaderMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh"
+      ],
+      "objectData": [],
+      "material": "PMREMGGXConvolution",
+      "materialId": "e9fb945e-94ba-48ff-9bc8-d0abbef1b468",
+      "scene": "Mesh",
+      "sceneId": "bfffe7a9-c022-46a7-b802-80de89834796",
+      "originalMaterial": "PMREMGGXConvolution",
+      "camera": "OrthographicCamera",
+      "cameraMask": 1,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 0,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "PMREM.cubeUv",
+        "w": 768,
+        "h": 1024,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Mesh",
+      "keys": [],
+      "lights": []
+    },
+    "owners": []
+  },
+  {
+    "row": 5,
+    "t": 42339.5,
+    "dt": 3408.0999999046326,
+    "id": 101,
+    "len": [
+      15738,
+      13522
+    ],
+    "types": [
+      "MeshDepthMaterial",
+      "MeshDepthMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "Scene"
+      ],
+      "objectData": [
+        "src"
+      ],
+      "material": "MeshDepthMaterial",
+      "materialId": "1f0a9ff7-2066-4830-9085-13c9227bc8f5",
+      "scene": "Scene",
+      "sceneId": "412fbbdb-bf5f-4e3c-ad71-c73643fcc81a",
+      "originalMaterial": "MeshDepthMaterial",
+      "camera": "OrthographicCamera",
+      "cameraMask": 1,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 0,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 2048,
+        "h": 2048,
+        "color": ""
+      },
+      "renderScene": "Scene",
+      "keys": [
+        "cover"
+      ],
+      "lights": []
+    },
+    "owners": []
+  },
+  {
+    "row": 5,
+    "t": 45961,
+    "dt": 3312.0999999046326,
+    "id": 104,
+    "len": [
+      17822,
+      21862
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "Scene"
+      ],
+      "objectData": [],
+      "material": "MeshBasicMaterial",
+      "materialId": "20335727-bf09-45c8-b1f5-b7117cc9ad29",
+      "scene": "Scene",
+      "sceneId": "41cf0f10-5713-4441-999a-47955e8e3eef",
+      "originalMaterial": "MeshBasicMaterial",
+      "camera": "OrthographicCamera",
+      "cameraMask": 1,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 0,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 2048,
+        "h": 2048,
+        "color": ""
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": []
+    },
+    "owners": []
+  },
+  {
+    "row": 5,
+    "t": 87961.59999990463,
+    "dt": 2472.7000000476837,
+    "id": 23,
+    "len": [
+      1802,
+      17264
+    ],
+    "types": [
+      "ShaderMaterial",
+      "ShaderMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "PerspectiveCamera",
+        "Scene"
+      ],
+      "objectData": [],
+      "material": "ShaderMaterial",
+      "materialId": "5a7e9962-9abd-4242-9a91-3d336bd4cebd",
+      "scene": "Scene",
+      "sceneId": "78e8d3c5-b500-4461-9121-0c1f5fac74e4",
+      "originalMaterial": "ShaderMaterial",
+      "camera": "PerspectiveCamera",
+      "cameraMask": 1073741869,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 1,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          1.8445656535106776
+        ],
+        [
+          "DirectionalLight",
+          "",
+          8.996611509110814
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 5,
+    "t": 92568,
+    "dt": 9262.599999904633,
+    "id": 581,
+    "len": [
+      17853,
+      21911
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "shellMerged"
+      ],
+      "material": "MeshBasicMaterial",
+      "materialId": "55347c7c-1d5a-489a-b5f6-c7b642e8b81f",
+      "scene": "Scene",
+      "sceneId": "78e8d3c5-b500-4461-9121-0c1f5fac74e4",
+      "override": "MeshBasicMaterial",
+      "originalMaterial": "MeshStandardMaterial",
+      "camera": "PerspectiveCamera",
+      "cameraMask": 536870912,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 1,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          1.8445656535106776
+        ],
+        [
+          "DirectionalLight",
+          "",
+          8.996611509110814
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 5,
+    "t": 101881.09999990463,
+    "dt": 5847.300000071526,
+    "id": 582,
+    "len": [
+      17876,
+      21911
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "propInst:pole_b_l2#0",
+      "ancestors": [
+        "propInst:pole_b_l2#0",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "sharedGeo"
+      ],
+      "material": "MeshBasicMaterial",
+      "materialId": "55347c7c-1d5a-489a-b5f6-c7b642e8b81f",
+      "scene": "Scene",
+      "sceneId": "78e8d3c5-b500-4461-9121-0c1f5fac74e4",
+      "override": "MeshBasicMaterial",
+      "originalMaterial": "matlib:arr",
+      "camera": "PerspectiveCamera",
+      "cameraMask": 536870912,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 1,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          1.8445656535106776
+        ],
+        [
+          "DirectionalLight",
+          "",
+          8.996611509110814
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 5,
+    "t": 107773.59999990463,
+    "dt": 1635.4000000953674,
+    "id": 583,
+    "len": [
+      17941,
+      21935
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "cover:shrub",
+      "ancestors": [
+        "cover:shrub",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "geoIds",
+        "nVis",
+        "coverKind"
+      ],
+      "material": "MeshBasicMaterial",
+      "materialId": "55347c7c-1d5a-489a-b5f6-c7b642e8b81f",
+      "scene": "Scene",
+      "sceneId": "78e8d3c5-b500-4461-9121-0c1f5fac74e4",
+      "override": "MeshBasicMaterial",
+      "originalMaterial": "BirchBranchAtlas",
+      "camera": "PerspectiveCamera",
+      "cameraMask": 536870912,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 1,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          1.8445656535106776
+        ],
+        [
+          "DirectionalLight",
+          "",
+          8.996611509110814
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 5,
+    "t": 109411.19999992847,
+    "dt": 3380.100000023842,
+    "id": 584,
+    "len": [
+      17914,
+      21911
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "townkit:plain",
+      "ancestors": [
+        "townkit:plain",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "batch",
+        "mayCast"
+      ],
+      "material": "MeshBasicMaterial",
+      "materialId": "55347c7c-1d5a-489a-b5f6-c7b642e8b81f",
+      "scene": "Scene",
+      "sceneId": "78e8d3c5-b500-4461-9121-0c1f5fac74e4",
+      "override": "MeshBasicMaterial",
+      "originalMaterial": "MeshStandardMaterial",
+      "camera": "PerspectiveCamera",
+      "cameraMask": 536870912,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 1,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          1.8445656535106776
+        ],
+        [
+          "DirectionalLight",
+          "",
+          8.996611509110814
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 5,
+    "t": 112795.39999997616,
+    "dt": 4194,
+    "id": 585,
+    "len": [
+      17874,
+      21911
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "animal:bird:Object_9+Object_10",
+      "ancestors": [
+        "animal:bird:Object_9+Object_10",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "sharedGeo"
+      ],
+      "material": "MeshBasicMaterial",
+      "materialId": "55347c7c-1d5a-489a-b5f6-c7b642e8b81f",
+      "scene": "Scene",
+      "sceneId": "78e8d3c5-b500-4461-9121-0c1f5fac74e4",
+      "override": "MeshBasicMaterial",
+      "originalMaterial": "matlib:arr",
+      "camera": "PerspectiveCamera",
+      "cameraMask": 536870912,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 1,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          1.8445656535106776
+        ],
+        [
+          "DirectionalLight",
+          "",
+          8.996611509110814
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 5,
+    "t": 142666.59999990463,
+    "dt": 1073.8000000715256,
+    "id": 586,
+    "len": [
+      1802,
+      17264
+    ],
+    "types": [
+      "ShaderMaterial",
+      "ShaderMaterial"
+    ],
+    "context": {
+      "boot": "gone",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "Group",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [],
+      "material": "ShaderMaterial",
+      "materialId": "f67ea573-d3e9-4e27-93ea-2d47090db841",
+      "scene": "Scene",
+      "sceneId": "637662c0-a23b-41d7-9499-16758275c661",
+      "originalMaterial": "ShaderMaterial",
+      "camera": "PerspectiveCamera",
+      "cameraMask": 1073741869,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 0,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": []
+    },
+    "owners": []
+  },
+  {
+    "row": 6,
+    "t": 86381.5,
+    "dt": 7513.700000047684,
+    "id": 375,
+    "len": [
+      14880,
+      12616
+    ],
+    "types": [
+      "MeshDepthMaterial",
+      "MeshDepthMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "Group",
+        "cageLayer:cowl",
+        "cageLayer:cowl",
+        "Group",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [],
+      "material": "MeshDepthMaterial",
+      "materialId": "726c3563-bfcd-408f-a094-56e6a7de4937",
+      "originalMaterial": "MeshPhysicalMaterial",
+      "camera": "PerspectiveCamera",
+      "cameraMask": 1,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 0,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 1024,
+        "h": 1024,
+        "color": ""
+      },
+      "renderScene": "Scene",
+      "keys": []
+    },
+    "owners": []
+  },
+  {
+    "row": 6,
+    "t": 94611.60000002384,
+    "dt": 9982.800000071526,
+    "id": 579,
+    "len": [
+      1693,
+      2226
+    ],
+    "types": [
+      "ShaderMaterial",
+      "ShaderMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "shedShadowCopy",
+      "ancestors": [
+        "shedShadowCopy",
+        "Scene"
+      ],
+      "objectData": [
+        "noPick",
+        "shedShadowCopy"
+      ],
+      "material": "shedShadowCopy",
+      "materialId": "eeb9620a-e08a-4f18-aca9-cf5819d4398f",
+      "originalMaterial": "MeshBasicMaterial",
+      "camera": "PerspectiveCamera",
+      "cameraMask": 1,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 1,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 1024,
+        "h": 1024,
+        "color": ""
+      },
+      "renderScene": "Scene",
+      "keys": []
+    },
+    "owners": []
+  },
+  {
+    "row": 6,
+    "t": 104886.5,
+    "dt": 9757.700000047684,
+    "id": 526,
+    "len": [
+      14931,
+      12648
+    ],
+    "types": [
+      "MeshDepthMaterial",
+      "MeshDepthMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "flownBakedIn",
+      "ancestors": [
+        "flownBakedIn",
+        "Group",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "flownMerge",
+        "craft"
+      ],
+      "material": "MeshDepthMaterial",
+      "materialId": "726c3563-bfcd-408f-a094-56e6a7de4937",
+      "originalMaterial": "flown:baked:in",
+      "camera": "OrthographicCamera",
+      "cameraMask": 40,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 1,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 2048,
+        "h": 1024,
+        "color": ""
+      },
+      "renderScene": "Scene",
+      "keys": []
+    },
+    "owners": []
+  },
+  {
+    "row": 6,
+    "t": 114710.90000009537,
+    "dt": 8457.399999976158,
+    "id": 112,
+    "len": [
+      21071,
+      98340
+    ],
+    "types": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "treeRungs",
+        "Scene"
+      ],
+      "objectData": [
+        "ser",
+        "fill"
+      ],
+      "material": "M_Branch.009",
+      "materialId": "b28c86bb-b7ec-4f68-9543-07927d4ecacc",
+      "scene": "Scene",
+      "sceneId": "2d3493ae-681e-4010-865a-be6848c6e98b",
+      "originalMaterial": "M_Branch.009",
+      "camera": "PerspectiveCamera",
+      "cameraMask": 1073741869,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 1,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [
+        "uLeaf",
+        "kind",
+        "tint",
+        "uHue",
+        "uSat",
+        "uLight",
+        "uCut",
+        "uFlat",
+        "uFlatMean"
+      ],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          3.066847335951888
+        ],
+        [
+          "DirectionalLight",
+          "",
+          8.994333112120687
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": [
+      "Mesh/treeRungs/Scene"
+    ]
+  },
+  {
+    "row": 6,
+    "t": 124841.5,
+    "dt": 6703.100000023842,
+    "id": 233,
+    "len": [
+      20425,
+      97710
+    ],
+    "types": [
+      "MeshPhysicalMaterial",
+      "MeshPhysicalMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "flownBakedIn",
+      "ancestors": [
+        "flownBakedIn",
+        "Group",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "flownMerge",
+        "craft"
+      ],
+      "material": "flown:baked:in",
+      "materialId": "608ee6fe-fede-427d-8cb9-59af0f583cb2",
+      "scene": "Scene",
+      "sceneId": "2d3493ae-681e-4010-865a-be6848c6e98b",
+      "originalMaterial": "flown:baked:in",
+      "camera": "PerspectiveCamera",
+      "cameraMask": 1073741869,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 1,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [
+        "flownBaked",
+        "aeroD"
+      ],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          3.066847335951888
+        ],
+        [
+          "DirectionalLight",
+          "",
+          8.994333112120687
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": [
+      "flownBakedIn/Group/Group/Scene"
+    ]
+  },
+  {
+    "row": 6,
+    "t": 132277.60000002384,
+    "dt": 9769.600000023842,
+    "id": 580,
+    "len": [
+      17905,
+      21929
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "ser",
+        "fill"
+      ],
+      "material": "MeshBasicMaterial",
+      "materialId": "799e1ce3-c680-4e72-9cb9-267aa14035a9",
+      "scene": "Scene",
+      "sceneId": "2d3493ae-681e-4010-865a-be6848c6e98b",
+      "override": "MeshBasicMaterial",
+      "originalMaterial": "M_Branch.007",
+      "camera": "PerspectiveCamera",
+      "cameraMask": 536870912,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 1,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          3.066847335951888
+        ],
+        [
+          "DirectionalLight",
+          "",
+          8.994333112120687
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 6,
+    "t": 142091.10000002384,
+    "dt": 9268.899999976158,
+    "id": 581,
+    "len": [
+      17853,
+      21911
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "gone",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "shellMerged"
+      ],
+      "material": "MeshBasicMaterial",
+      "materialId": "799e1ce3-c680-4e72-9cb9-267aa14035a9",
+      "scene": "Scene",
+      "sceneId": "2d3493ae-681e-4010-865a-be6848c6e98b",
+      "override": "MeshBasicMaterial",
+      "originalMaterial": "MeshStandardMaterial",
+      "camera": "PerspectiveCamera",
+      "cameraMask": 536870912,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 1,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          3.066847335951888
+        ],
+        [
+          "DirectionalLight",
+          "",
+          8.994333112120687
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 6,
+    "t": 151425,
+    "dt": 5849.300000071526,
+    "id": 582,
+    "len": [
+      17876,
+      21911
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "gone",
+      "phase": "GARAGE",
+      "object": "propInst:pole_b_l2#0",
+      "ancestors": [
+        "propInst:pole_b_l2#0",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "sharedGeo"
+      ],
+      "material": "MeshBasicMaterial",
+      "materialId": "799e1ce3-c680-4e72-9cb9-267aa14035a9",
+      "scene": "Scene",
+      "sceneId": "2d3493ae-681e-4010-865a-be6848c6e98b",
+      "override": "MeshBasicMaterial",
+      "originalMaterial": "matlib:arr",
+      "camera": "PerspectiveCamera",
+      "cameraMask": 536870912,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 1,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          3.066847335951888
+        ],
+        [
+          "DirectionalLight",
+          "",
+          8.994333112120687
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 6,
+    "t": 158136,
+    "dt": 10207.800000071526,
+    "id": 583,
+    "len": [
+      17941,
+      21935
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "gone",
+      "phase": "GARAGE",
+      "object": "cover:shrub",
+      "ancestors": [
+        "cover:shrub",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "geoIds",
+        "nVis",
+        "coverKind"
+      ],
+      "material": "MeshBasicMaterial",
+      "materialId": "799e1ce3-c680-4e72-9cb9-267aa14035a9",
+      "scene": "Scene",
+      "sceneId": "2d3493ae-681e-4010-865a-be6848c6e98b",
+      "override": "MeshBasicMaterial",
+      "originalMaterial": "BirchBranchAtlas",
+      "camera": "PerspectiveCamera",
+      "cameraMask": 536870912,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 1,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          3.066847335951888
+        ],
+        [
+          "DirectionalLight",
+          "",
+          8.994333112120687
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 6,
+    "t": 168349.60000002384,
+    "dt": 4229.800000071526,
+    "id": 584,
+    "len": [
+      17914,
+      21911
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "gone",
+      "phase": "GARAGE",
+      "object": "townkit:plain",
+      "ancestors": [
+        "townkit:plain",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "batch",
+        "mayCast"
+      ],
+      "material": "MeshBasicMaterial",
+      "materialId": "799e1ce3-c680-4e72-9cb9-267aa14035a9",
+      "scene": "Scene",
+      "sceneId": "2d3493ae-681e-4010-865a-be6848c6e98b",
+      "override": "MeshBasicMaterial",
+      "originalMaterial": "MeshStandardMaterial",
+      "camera": "PerspectiveCamera",
+      "cameraMask": 536870912,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 1,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          3.066847335951888
+        ],
+        [
+          "DirectionalLight",
+          "",
+          8.994333112120687
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 7,
+    "t": 35609.300000071526,
+    "dt": 3028.899999976158,
+    "id": 101,
+    "len": [
+      15738,
+      13522
+    ],
+    "types": [
+      "MeshDepthMaterial",
+      "MeshDepthMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "Scene"
+      ],
+      "objectData": [
+        "src"
+      ],
+      "material": "MeshDepthMaterial",
+      "materialId": "7069e7cd-3d3f-46cd-9e36-cdb6ef4b9cd0",
+      "scene": "Scene",
+      "sceneId": "b3bedf1c-7937-4e19-be85-f68ef39c75ba",
+      "originalMaterial": "MeshDepthMaterial",
+      "camera": "OrthographicCamera",
+      "cameraMask": 1,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 0,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 2048,
+        "h": 2048,
+        "color": ""
+      },
+      "renderScene": "Scene",
+      "keys": [
+        "cover"
+      ],
+      "lights": []
+    },
+    "owners": []
+  },
+  {
+    "row": 7,
+    "t": 38864.60000002384,
+    "dt": 1631.5,
+    "id": 104,
+    "len": [
+      17822,
+      21862
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "Scene"
+      ],
+      "objectData": [],
+      "material": "MeshBasicMaterial",
+      "materialId": "e597d864-547d-43b2-8c9d-344216dca56d",
+      "scene": "Scene",
+      "sceneId": "1406b6cf-1612-459d-98e2-c0c7b7b8971d",
+      "originalMaterial": "MeshBasicMaterial",
+      "camera": "OrthographicCamera",
+      "cameraMask": 1,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 0,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 2048,
+        "h": 2048,
+        "color": ""
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": []
+    },
+    "owners": []
+  },
+  {
+    "row": 7,
+    "t": 40510.5,
+    "dt": 1682.8999999761581,
+    "id": 105,
+    "len": [
+      17865,
+      21933
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "Scene"
+      ],
+      "objectData": [],
+      "material": "MeshBasicMaterial",
+      "materialId": "a3110405-c5b5-4896-93d6-f34219f1f147",
+      "scene": "Scene",
+      "sceneId": "1406b6cf-1612-459d-98e2-c0c7b7b8971d",
+      "originalMaterial": "MeshBasicMaterial",
+      "camera": "OrthographicCamera",
+      "cameraMask": 1,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 0,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 2048,
+        "h": 2048,
+        "color": ""
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": []
+    },
+    "owners": []
+  },
+  {
+    "row": 7,
+    "t": 77381.70000004768,
+    "dt": 9735.799999952316,
+    "id": 562,
+    "len": [
+      1693,
+      2226
+    ],
+    "types": [
+      "ShaderMaterial",
+      "ShaderMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "shedShadowCopy",
+      "ancestors": [
+        "shedShadowCopy",
+        "Scene"
+      ],
+      "objectData": [
+        "noPick",
+        "shedShadowCopy"
+      ],
+      "material": "shedShadowCopy",
+      "materialId": "23983f81-fa19-4a25-a578-89be548b939c",
+      "originalMaterial": "MeshBasicMaterial",
+      "camera": "PerspectiveCamera",
+      "cameraMask": 1,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 1,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 1024,
+        "h": 1024,
+        "color": ""
+      },
+      "renderScene": "Scene",
+      "keys": []
+    },
+    "owners": []
+  },
+  {
+    "row": 7,
+    "t": 87431.5,
+    "dt": 9712,
+    "id": 513,
+    "len": [
+      14931,
+      12648
+    ],
+    "types": [
+      "MeshDepthMaterial",
+      "MeshDepthMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "flownBakedIn",
+      "ancestors": [
+        "flownBakedIn",
+        "Group",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "flownMerge",
+        "craft"
+      ],
+      "material": "MeshDepthMaterial",
+      "materialId": "65553f7c-08bf-4989-b3f2-8357a202d34a",
+      "originalMaterial": "flown:baked:in",
+      "camera": "OrthographicCamera",
+      "cameraMask": 40,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 1,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 2048,
+        "h": 1024,
+        "color": ""
+      },
+      "renderScene": "Scene",
+      "keys": []
+    },
+    "owners": []
+  },
+  {
+    "row": 7,
+    "t": 98035.10000002384,
+    "dt": 9180.600000023842,
+    "id": 113,
+    "len": [
+      21048,
+      98047
+    ],
+    "types": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "treeRungs",
+        "Scene"
+      ],
+      "objectData": [
+        "ser",
+        "fill"
+      ],
+      "material": "M_Bark.009",
+      "materialId": "e89bb3d0-ab92-434d-bfd7-706bde341db0",
+      "scene": "Scene",
+      "sceneId": "05622fea-a433-41eb-8d56-b9fec49ebf41",
+      "originalMaterial": "M_Bark.009",
+      "camera": "PerspectiveCamera",
+      "cameraMask": 1073741869,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 1,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [
+        "uLeaf",
+        "kind",
+        "tint",
+        "uHue",
+        "uSat",
+        "uLight",
+        "uCut",
+        "uFlat",
+        "uFlatMean"
+      ],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          3.0657157113327016
+        ],
+        [
+          "DirectionalLight",
+          "",
+          8.993186469829416
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": [
+      "Mesh/treeRungs/Scene"
+    ]
+  },
+  {
+    "row": 7,
+    "t": 107253.39999997616,
+    "dt": 6715,
+    "id": 234,
+    "len": [
+      19986,
+      95835
+    ],
+    "types": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "Group",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "craft"
+      ],
+      "material": "MeshStandardMaterial",
+      "materialId": "1e967f7b-4882-4ee5-8715-a25ab050c121",
+      "scene": "Scene",
+      "sceneId": "05622fea-a433-41eb-8d56-b9fec49ebf41",
+      "originalMaterial": "MeshStandardMaterial",
+      "camera": "PerspectiveCamera",
+      "cameraMask": 1073741869,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 1,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [
+        "aeroskin",
+        "lampKey",
+        "lampCol"
+      ],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          3.0657157113327016
+        ],
+        [
+          "DirectionalLight",
+          "",
+          8.993186469829416
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": [
+      "Mesh/Group/Group/Scene",
+      "Mesh/Group/Group/Group/Scene"
+    ]
+  },
+  {
+    "row": 7,
+    "t": 114700.5,
+    "dt": 9877.5,
+    "id": 563,
+    "len": [
+      17905,
+      21929
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "loading",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "ser",
+        "fill"
+      ],
+      "material": "MeshBasicMaterial",
+      "materialId": "354c6f8a-e024-45b8-aad0-fc128252e6e3",
+      "scene": "Scene",
+      "sceneId": "05622fea-a433-41eb-8d56-b9fec49ebf41",
+      "override": "MeshBasicMaterial",
+      "originalMaterial": "M_Branch.007",
+      "camera": "PerspectiveCamera",
+      "cameraMask": 536870912,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 1,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          3.0657157113327016
+        ],
+        [
+          "DirectionalLight",
+          "",
+          8.993186469829416
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 7,
+    "t": 124656.70000004768,
+    "dt": 7542.100000023842,
+    "id": 564,
+    "len": [
+      17853,
+      21911
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "gone",
+      "phase": "GARAGE",
+      "object": "Mesh",
+      "ancestors": [
+        "Mesh",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "shellMerged"
+      ],
+      "material": "MeshBasicMaterial",
+      "materialId": "354c6f8a-e024-45b8-aad0-fc128252e6e3",
+      "scene": "Scene",
+      "sceneId": "05622fea-a433-41eb-8d56-b9fec49ebf41",
+      "override": "MeshBasicMaterial",
+      "originalMaterial": "MeshStandardMaterial",
+      "camera": "PerspectiveCamera",
+      "cameraMask": 536870912,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 1,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          3.0657157113327016
+        ],
+        [
+          "DirectionalLight",
+          "",
+          8.993186469829416
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 7,
+    "t": 135612.10000002384,
+    "dt": 8374.200000047684,
+    "id": 565,
+    "len": [
+      17876,
+      21911
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "gone",
+      "phase": "GARAGE",
+      "object": "propInst:pole_b_l2#0",
+      "ancestors": [
+        "propInst:pole_b_l2#0",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "sharedGeo"
+      ],
+      "material": "MeshBasicMaterial",
+      "materialId": "354c6f8a-e024-45b8-aad0-fc128252e6e3",
+      "scene": "Scene",
+      "sceneId": "05622fea-a433-41eb-8d56-b9fec49ebf41",
+      "override": "MeshBasicMaterial",
+      "originalMaterial": "matlib:arr",
+      "camera": "PerspectiveCamera",
+      "cameraMask": 536870912,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 1,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          3.0657157113327016
+        ],
+        [
+          "DirectionalLight",
+          "",
+          8.993186469829416
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 7,
+    "t": 144048.20000004768,
+    "dt": 5108.899999976158,
+    "id": 566,
+    "len": [
+      17941,
+      21935
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "gone",
+      "phase": "GARAGE",
+      "object": "cover:shrub",
+      "ancestors": [
+        "cover:shrub",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "geoIds",
+        "nVis",
+        "coverKind"
+      ],
+      "material": "MeshBasicMaterial",
+      "materialId": "354c6f8a-e024-45b8-aad0-fc128252e6e3",
+      "scene": "Scene",
+      "sceneId": "05622fea-a433-41eb-8d56-b9fec49ebf41",
+      "override": "MeshBasicMaterial",
+      "originalMaterial": "BirchBranchAtlas",
+      "camera": "PerspectiveCamera",
+      "cameraMask": 536870912,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 1,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          3.0657157113327016
+        ],
+        [
+          "DirectionalLight",
+          "",
+          8.993186469829416
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 7,
+    "t": 149159.60000002384,
+    "dt": 4216.700000047684,
+    "id": 567,
+    "len": [
+      17914,
+      21911
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "gone",
+      "phase": "GARAGE",
+      "object": "townkit:plain",
+      "ancestors": [
+        "townkit:plain",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "batch",
+        "mayCast"
+      ],
+      "material": "MeshBasicMaterial",
+      "materialId": "354c6f8a-e024-45b8-aad0-fc128252e6e3",
+      "scene": "Scene",
+      "sceneId": "05622fea-a433-41eb-8d56-b9fec49ebf41",
+      "override": "MeshBasicMaterial",
+      "originalMaterial": "MeshStandardMaterial",
+      "camera": "PerspectiveCamera",
+      "cameraMask": 536870912,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 1,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          3.0657157113327016
+        ],
+        [
+          "DirectionalLight",
+          "",
+          8.993186469829416
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  },
+  {
+    "row": 7,
+    "t": 153380.80000007153,
+    "dt": 9367.599999904633,
+    "id": 568,
+    "len": [
+      17874,
+      21911
+    ],
+    "types": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial"
+    ],
+    "context": {
+      "boot": "gone",
+      "phase": "GARAGE",
+      "object": "animal:bird:Object_9+Object_10",
+      "ancestors": [
+        "animal:bird:Object_9+Object_10",
+        "Group",
+        "Scene"
+      ],
+      "objectData": [
+        "sharedGeo"
+      ],
+      "material": "MeshBasicMaterial",
+      "materialId": "354c6f8a-e024-45b8-aad0-fc128252e6e3",
+      "scene": "Scene",
+      "sceneId": "05622fea-a433-41eb-8d56-b9fec49ebf41",
+      "override": "MeshBasicMaterial",
+      "originalMaterial": "matlib:arr",
+      "camera": "PerspectiveCamera",
+      "cameraMask": 536870912,
+      "holds": {
+        "holdRender": false,
+        "rollHold": false,
+        "craftAway": 1,
+        "inGarage": true,
+        "running": true
+      },
+      "rollanim": false,
+      "target": {
+        "name": "",
+        "w": 1256,
+        "h": 1023,
+        "color": "srgb-linear"
+      },
+      "renderScene": "Scene",
+      "keys": [],
+      "lights": [
+        [
+          "HemisphereLight",
+          "",
+          3.0657157113327016
+        ],
+        [
+          "DirectionalLight",
+          "",
+          8.993186469829416
+        ],
+        [
+          "DirectionalLight",
+          "sunNear",
+          1
+        ]
+      ]
+    },
+    "owners": []
+  }
+]

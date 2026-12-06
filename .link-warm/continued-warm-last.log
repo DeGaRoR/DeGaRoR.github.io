@@ -1,0 +1,8 @@
+boxlock: GPU taken by CODEX1
+
+RUN check_fix_warm
+RUN warm_fix_water_replay
+RUN warm_fix_metal
+RUN warm_fix_c172
+boxlock: GPU released by CODEX1
+

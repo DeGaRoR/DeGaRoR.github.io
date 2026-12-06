@@ -1,0 +1,314 @@
+{
+ "meta": {
+  "q": null,
+  "date": "2026-11-06T17:43:17.745Z",
+  "commit": "7152b4d1e",
+  "build": "a2c3749223fb",
+  "size": [
+   2216,
+   1023
+  ],
+  "secs": {
+   "garage": 6,
+   "taxi": 15,
+   "cockpit": 10,
+   "pass": 15,
+   "water": 25
+  },
+  "builds": [],
+  "places": [
+   {
+    "id": "w2",
+    "name": "Jolene AFB 02/20",
+    "kind": "strip",
+    "x": 598.7,
+    "z": -129.7,
+    "hdg": 1.9908,
+    "len": 1757.8,
+    "elev": 27.8
+   },
+   {
+    "id": "HOME",
+    "name": "Jolene AFB 13/31",
+    "kind": "strip",
+    "x": -301,
+    "z": 221,
+    "hdg": 0.7156,
+    "len": 2325,
+    "elev": 30.6
+   },
+   {
+    "id": "w3",
+    "name": "Ridgeback Strip",
+    "kind": "strip",
+    "x": -811.3,
+    "z": -2397,
+    "hdg": 2.88,
+    "len": 542.9,
+    "elev": 19.3
+   },
+   {
+    "id": "SEA",
+    "name": "Greywater Dock",
+    "kind": "water",
+    "x": 360.5,
+    "z": -3661,
+    "hdg": -2.3737,
+    "len": 1500,
+    "elev": 0
+   },
+   {
+    "id": "mk_sea",
+    "name": "Cedar Harbour Seaplane Base",
+    "kind": "water",
+    "x": -3980,
+    "z": -9420,
+    "hdg": -0.8203,
+    "len": 1500,
+    "elev": 0
+   },
+   {
+    "id": "mn_strip",
+    "name": "Copperhead Mine Street",
+    "kind": "strip",
+    "x": 7249.7,
+    "z": -15429.4,
+    "hdg": -1.6581,
+    "len": 250,
+    "elev": 346.8
+   },
+   {
+    "id": "nv_strip",
+    "name": "East Point Clearing",
+    "kind": "strip",
+    "x": 10030,
+    "z": -11660,
+    "hdg": 1.8326,
+    "len": 150,
+    "elev": 20.4
+   },
+   {
+    "id": "tw_ski",
+    "name": "Skyline Altiport",
+    "kind": "strip",
+    "x": 257,
+    "z": -7707.5,
+    "hdg": -1.0472,
+    "len": 380,
+    "elev": 708.6
+   },
+   {
+    "id": "w5",
+    "name": "strip 10",
+    "kind": "strip",
+    "x": 3055.2,
+    "z": -2837.4,
+    "hdg": -2.8274,
+    "len": 310,
+    "elev": 15.8
+   },
+   {
+    "id": "w6",
+    "name": "strip 11",
+    "kind": "strip",
+    "x": -4171.7,
+    "z": -22110,
+    "hdg": -3.1241,
+    "len": 311.5,
+    "elev": 132.4
+   },
+   {
+    "id": "w7",
+    "name": "strip 12",
+    "kind": "strip",
+    "x": -3553.6,
+    "z": -23721.2,
+    "hdg": 2.9322,
+    "len": 1020,
+    "elev": 42.6
+   },
+   {
+    "id": "w4",
+    "name": "strip 9",
+    "kind": "strip",
+    "x": -1403.6,
+    "z": -17698.6,
+    "hdg": -2.2895,
+    "len": 216.4,
+    "elev": 562.7
+   },
+   {
+    "id": "w8",
+    "name": "strip 13",
+    "kind": "strip",
+    "x": 4361.5,
+    "z": -16250.7,
+    "hdg": 0.7901,
+    "len": 391.7,
+    "elev": 207.4
+   },
+   {
+    "id": "w1",
+    "name": "Cabin Strip",
+    "kind": "strip",
+    "x": 2645.5,
+    "z": -16039.7,
+    "hdg": 1.1525,
+    "len": 383.3,
+    "elev": 193.8
+   },
+   {
+    "id": "cb_sea",
+    "name": "Cabin Lake",
+    "kind": "water",
+    "x": 1890,
+    "z": -17803.9,
+    "hdg": 0.5672,
+    "len": 1400,
+    "elev": 103.1
+   }
+  ]
+ },
+ "loads": [
+  {
+   "build": "floats",
+   "load": "warm: navigation -> garage",
+   "sec": 147.1,
+   "state": "ready",
+   "links": {
+    "n": 598,
+    "pending": 3,
+    "sumS": 565.3,
+    "worstS": 20.4,
+    "over5s": 12
+   },
+   "cache": {
+    "gpuCache": 19.6,
+    "grShader": 5
+   },
+   "cacheVerdict": "MISS suspected (12 links > 5 s)"
+  },
+  {
+   "build": "floats",
+   "load": "garage -> world (the SEA lane)",
+   "kind": "rollout",
+   "pressed": "edRoll",
+   "timedOutPolls": 0,
+   "tripMs": 3210,
+   "wallSec": 3.4,
+   "ran": [
+    "craft",
+    "shedWarm"
+   ],
+   "anim": "refused: no wheels to roll on (floats)",
+   "frames": null,
+   "links": {
+    "n": 3,
+    "pending": 0,
+    "sumS": 0.3,
+    "worstS": 0.2,
+    "over5s": 0
+   }
+  },
+  {
+   "build": "floats",
+   "load": "world -> garage",
+   "kind": "rollin",
+   "pressed": "ok",
+   "timedOutPolls": 1,
+   "tripMs": 36789,
+   "wallSec": 36.9,
+   "ran": [
+    "shed",
+    "board",
+    "frames"
+   ],
+   "anim": null,
+   "frames": null,
+   "links": {
+    "n": 6,
+    "pending": 0,
+    "sumS": 117.6,
+    "worstS": 36.4,
+    "over5s": 5
+   }
+  }
+ ],
+ "scenes": [
+  {
+   "build": "floats",
+   "scene": "water taxi @SEA",
+   "sec": 25,
+   "t0": 154263,
+   "t1": 179300,
+   "frames": 722,
+   "p90": 33.4,
+   "p999": 300.2,
+   "over15": 0.0208,
+   "over3x": 0.0014,
+   "over1s": 0,
+   "dist": {
+    "buckets": [
+     [
+      "<20",
+      7
+     ],
+     [
+      "20-40",
+      668
+     ],
+     [
+      "40-60",
+      45
+     ],
+     [
+      "60-100",
+      1
+     ],
+     [
+      "100-250",
+      0
+     ],
+     [
+      "250-1000",
+      1
+     ],
+     [
+      ">1000",
+      0
+     ]
+    ],
+    "over15n": 15,
+    "over3xn": 1
+   },
+   "fps": 28.8,
+   "uneven": 0.094,
+   "p50": 33.4,
+   "p99": 50.1,
+   "worst": 300.2,
+   "over100": 1,
+   "cap30": 1,
+   "tasks200": 1,
+   "tasks1s": 0,
+   "taskWorst": 297,
+   "onGround": 0,
+   "screenS": 0
+  }
+ ],
+ "notes": [],
+ "exceptions": [],
+ "profile": {
+  "udd": "C:\\Users\\denis\\AppData\\Local\\Temp\\cx1-1106-pf",
+  "fresh": false,
+  "cache": [
+   {
+    "at": "floats warm: navigation -> garage",
+    "cache": {
+     "gpuCache": 19.6,
+     "grShader": 5
+    }
+   }
+  ]
+ },
+ "compare": []
+}

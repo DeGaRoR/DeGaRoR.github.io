@@ -1,0 +1,15 @@
+{
+  "reason": "Warmed baseline metal cockpit hit BOOT hard timeout; stopped during C172 warm-up, before candidate warm-up and before matrix.",
+  "row": "warm_master_metal.json",
+  "garage": 129.506,
+  "failures": [
+    {
+      "k": "fail",
+      "t": 129450,
+      "reason": "hard timeout",
+      "missing": [],
+      "failed": []
+    }
+  ],
+  "exceptions": []
+}
