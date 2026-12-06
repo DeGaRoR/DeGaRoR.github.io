@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 72dafa20f332e28c
+// body-sha256: aef3d48a055eb3d2
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -9855,6 +9855,14 @@ const STRIP_MICRO = (() => {
     const a = ih(ix, iy, s), b = ih(ix + 1, iy, s), c = ih(ix, iy + 1, s), d = ih(ix + 1, iy + 1, s);
     return 2 * ((a + (b - a) * fx) + ((c + (d - c) * fx) - (a + (b - a) * fx)) * fy) - 1;
   }
+  // laneLaw(halfW, rutBand): WS-113's band law (pavement.js rutLaw / the shader's pvRutLaw, line for line) - k the squeeze across,
+  // a the dilation each side, half the band's half-width; on false (rutBand absent or 0): today's lanes
+  function laneLaw(halfW, rutBand) {
+    const sig = 0.35 + 0.05 * halfW, base = FLEET_MEAN + sig;
+    if (!(+rutBand > 0)) return { on: false, k: 1, a: 0, half: base, sig };
+    const half = Math.min(+rutBand * 0.5, halfW);
+    return { on: true, k: half < base ? base / Math.max(half, 0.05) : 1, a: Math.max(half - base, 0), half, sig };
+  }
   const on = m => !!m && typeof m === 'object' && +m.chaos > 0;
   // the knobs, resolved: the record's where it says, chaos's elsewhere; clamped to the slider ranges
   function resolve(m) {
@@ -9959,7 +9967,12 @@ const STRIP_MICRO = (() => {
       }
       return [h, w];
     }
-    function lanes(v) { const a = (Math.abs(v) - FLEET_MEAN) / sig, b = v / (sig * 0.8); return Math.max(Math.exp(-a * a), 0.55 * Math.exp(-b * b)); }
+    // (WS-113) a strip's rut band (its pav.rutBand, passed on strip.rutBand) moves the FELT lanes as pavement.js draws them: the
+    // same squeeze / dilation (laneLaw); absent, the lanes as before
+    const LB = laneLaw(halfW, strip.rutBand);
+    function lanes(v) {
+      if (LB.on) { const d = Math.abs(v) * LB.k, a = Math.max(Math.abs(d - FLEET_MEAN) - LB.a, 0) / sig, b = Math.max(d - LB.a, 0) / (sig * 0.8); return Math.max(Math.exp(-a * a), 0.55 * Math.exp(-b * b)); }
+      const a = (Math.abs(v) - FLEET_MEAN) / sig, b = v / (sig * 0.8); return Math.max(Math.exp(-a * a), 0.55 * Math.exp(-b * b)); }
     // THE WAYS (RUTS FIRST). A strip is a track everybody uses. The VEHICLES' double track is always there: a half-track
     // 0.78-0.88 m (a pickup, a quad, the fuel bowser), tyres worn into flat-bottomed ruts `ruts` deep and 0.30 m across, the
     // ground they pushed out banked beside them (BERM x the depth); a CART some strips keep (cart -1: two in five) runs in
@@ -10154,7 +10167,7 @@ const STRIP_MICRO = (() => {
   // (SNOW-MUD LADDER: `wear`, a weather strip's rung's scale of its worn relief - the hole depth, the ways' ruts, the lumps; 1 = the record's)
   function glslRow(id, wear) { const k = wear > 0 ? wear : 1; for (const L of live.values()) for (const s of L) if (s.id === id) { const f = s.f; return [f.seed, f.pHole, k * f.K.holeDepth / 100, f.K.puddles * f.pudOK, f.a1, f.K.hazards, f.K.hazardSize / 100, 1 + f.K.swell / 100,
     k * f.K.ruts / 100, k * f.K.lumps / 100, (f.ways.some(W => W[7] === 1) ? 1 : 0) + (f.ways.some(W => W[7] === 2) ? 2 : 0), f.K.rocks]; } return null; }
-  return { KNOBS, on, resolve, derive, field, ih, vnoise, publish, at, puddleAt, has, rocksOf, padOf, stoneAt, STONE_H, BAND_V, BAND_H, glslRow, live, CELL, OCT, EDGE_IN, END_IN, REFINE_MIN, REFINE_MIN_V, BERM };
+  return { KNOBS, on, resolve, derive, field, laneLaw, ih, vnoise, publish, at, puddleAt, has, rocksOf, padOf, stoneAt, STONE_H, BAND_V, BAND_H, glslRow, live, CELL, OCT, EDGE_IN, END_IN, REFINE_MIN, REFINE_MIN_V, BERM };
 })();
 // 27_premises.js — THE PREMISES (G353 / G385): the record the world editor
 // writes, and everything that reads it headless. PREMISES-CONTRACT-2026-09-13.md
@@ -11689,7 +11702,7 @@ const PAVE_BAND = { concrete: 4, asphalt: 1.5, gravel: 2.5, dirt: 1.5, sand: 1, 
 // WHAT A `pav` MAY SAY (v1.16's per-entry knobs, mirrored from src/viewer/pavement.js's ENTRY_KNOBS,
 // which GATE PAVEMENT holds equal): the record is validated against these so a misspelt key is an
 // ISSUE and not a silent no-op - `pav: { mark: 'none' }` used to be read, ignored and never reported
-const PAV_KEYS = ['paintAge', 'crackK', 'rubberK', 'laneW', 'wet', 'mossK', 'patchK', 'marks'];
+const PAV_KEYS = ['paintAge', 'crackK', 'rubberK', 'laneW', 'wet', 'mossK', 'patchK', 'rutBand', 'bareSide', 'marks'];   // (WS-113: rutBand, bareSide)
 // THE PARKING STANDS (v1.21, 2026-09-23, the user: "you may also further design a parking area for
 // planes, with clear ground markings"): a material polygon may carry `stands` - a row of aircraft
 // stands painted on it, each a lead-in line with a nose-stop bar across its end, drawn in the
@@ -13331,7 +13344,7 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
     // strip today - makes nothing, so nothing anywhere moves
     if (typeof STRIP_MICRO !== 'undefined' && STRIP_MICRO.on(r.micro)) {
       let grade = 0; for (let a = 0; a <= r.len; a += 3) grade = Math.max(grade, Math.abs(pr.slopeAt(a)));
-      const MM = makeModifier({ id: r.id + ':micro', kind: 'micro', strip: { c: r.c, hdg: r.hdg, len: r.len, wid: r.wid }, micro: r.micro, grade: +grade.toFixed(4) }, F.y0);
+      const MM = makeModifier({ id: r.id + ':micro', kind: 'micro', strip: Object.assign({ c: r.c, hdg: r.hdg, len: r.len, wid: r.wid }, r.pav && +r.pav.rutBand > 0 ? { rutBand: +r.pav.rutBand } : {}), micro: r.micro, grade: +grade.toFixed(4) }, F.y0);
       // (SNOW-MUD LADDER: a weather look's code rides along - its worn relief is scaled by its rung on the composed ground, wearDelta)
       if (MM) { microMods.push(MM); const L = RUNWAY_LOOKS[r.look]; microStrips.push({ id: r.id, f: MM.field, wx: L && L.wx ? +L.surface : 0 }); }
     }
