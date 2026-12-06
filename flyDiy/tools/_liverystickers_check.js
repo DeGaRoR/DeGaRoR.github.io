@@ -237,6 +237,8 @@ function run(SRC) {
 
   // 4 OFFICIAL ---------------------------------------------------------------------------------------------------
   {
+    // the builds that wear the user's own stickers, by file: how many slots each has on (every other build: none)
+    const USER_STICKERS = { 'builds/player/chinook_stol_2026-12-04.json': 1, 'builds/player/pa28_cherokee_2026-12-04.json': 1 };
     const files = [];
     const walk = d => { for (const f of fs.readdirSync(path.join(ROOT, d))) { const p = path.join(d, f);
       if (fs.statSync(path.join(ROOT, p)).isDirectory()) { if (f !== 'lists') walk(p); } else if (f.endsWith('.json') && f !== 'index.json') files.push(p); } };
@@ -260,7 +262,15 @@ function run(SRC) {
       const st = A.aeroVinylLayers(D, (s.paint || {}).trim);
       const r = A.aeroDecalsFor(THREE, D, { reg: (s.meta || {}).reg, trim: (s.paint || {}).trim });
       const p15 = r.list.filter(d => d.page === A.AERO_VINYL_PAGE).length;
-      if (vn.length || st.length || r.dropped || p15) { off++; fails.push(f + ': ' + JSON.stringify({ vn, stickers: st.length, slots: r.list.length, dropped: r.dropped, p15 })); }
+      // THE USER'S OWN STICKERS (the user 6 Dec, "keep the stickers"): the 4 Dec roster (4f176f1f8) shipped two of the
+      // user's cards wearing a sticker the user placed (the Chinook STOL: mark 7; the PA-28: mark 3, sized and aimed).
+      // Only the cards named here may wear one, and each must wear exactly the stickers its rows turn on - every one
+      // resolved, nothing dropped by the budget, each on page 15 - and still round-trip through the editor below
+      const worn = USER_STICKERS[f.replace(/\\/g, '/')];
+      if (worn) {
+        const on = [1, 2, 3, 4].filter(i => +dec['vn' + i + 'On'] === 1).length;
+        if (on !== worn || st.length !== worn || r.dropped || p15 !== worn) { off++; fails.push(f + ' (the user\'s ' + worn + ' sticker(s)): ' + JSON.stringify({ on, stickers: st.length, slots: r.list.length, dropped: r.dropped, p15 })); }
+      } else if (vn.length || st.length || r.dropped || p15) { off++; fails.push(f + ': ' + JSON.stringify({ vn, stickers: st.length, slots: r.list.length, dropped: r.dropped, p15 })); }
       // saved through the editor: the same finish back
       ED.finishFromSpec(s.finish || null);
       const back = ED.finishToSpec();
