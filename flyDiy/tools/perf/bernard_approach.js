@@ -22,7 +22,7 @@ const log = s => console.log(new Date().toTimeString().slice(0, 8) + ' ' + s);
   try {
     await rig.fly(); log('flying; ' + JSON.stringify(rig.gpu));
     res.preset = await rig.J(`(() => { try { if (window.GFX && GFX.set) GFX.set('preset', 'gamer'); return window.GFX && GFX.get ? GFX.get().preset : null; } catch (e) { return 'err ' + e.message; } })()`);
-    await rig.frames(120);
+    await rig.frames(SMOKE ? 4 : 120);
     const rw = await rig.J('(() => { const ap = FLIGHT_PROBE.ap(), f = ap && ap.route && ap.route.from; return f ? { x: f.x, z: f.z, hdg: f.hdg, len: f.len || 800 } : null; })()');
     if (!rw) throw new Error('no runway');
     const ux = Math.cos(rw.hdg), uz = Math.sin(rw.hdg), thx = rw.x - ux * rw.len / 2, thz = rw.z - uz * rw.len / 2;
@@ -30,7 +30,7 @@ const log = s => console.log(new Date().toTimeString().slice(0, 8) + ' ' + s);
     const N = SMOKE ? 60 : 700, step = 40 / 30, x0 = thx - ux * 900, z0 = thz - uz * 900, yaw = Math.atan2(ux, -uz);
     await rig.eye(x0, 0, z0, yaw, -0.08);
     await rig.ev(`(() => { const W = FLIGHT_PROBE.world(); FLIGHT_PROBE.devFree(${x0}, W.terrainH(${x0}, ${z0}) + 60, ${z0}, ${yaw}, -0.08); })()`);
-    await rig.frames(90); await rig.settleLoad();
+    await rig.frames(SMOKE ? 4 : 90); if (!SMOKE) await rig.settleLoad();
     const r = await rig.J(`(async () => {
       const R = FLIGHT_REC.rec, W = FLIGHT_PROBE.world(), C = R.COLS, f0 = R.frame, agls = [];
       for (let i = 0; i < ${N}; i++) { const x = ${x0} + ${ux} * ${step} * i, z = ${z0} + ${uz} * ${step} * i, a = 60 - 55 * Math.min(1, i / (${N} * 0.8));
