@@ -81,7 +81,9 @@ function places(name, W) {
     //  the law leaves out the 23 lights that would stand on them (r50 22, r49 1) and flushes 1 - w14 keeps 45 of 68, AS MEASURED; its AFB (24)
     //  export puts the terminal's asphalt apron a37 beside the strip and re-joins r50 by it: 37 of 68 stood, 8 flush, AS MEASURED on 03656e62a)
     // (SCENERY-SHIP-30: the user's AFB (30) Sand Bar w18, 151 x 5 m of sand - 14 of its 20 stood, all flush, AS MEASURED)
-    const KEEP = { 'jolene w4': 16, 'jolene w5': 15, 'jolene w14': 37, 'jolene w18': 14 }, keepMin = KEEP[name + ' ' + a.id] != null ? KEEP[name + ' ' + a.id] : 0.8 * was;
+    // (REDS 6 Dec: SKYLINE-RESORT 2ccdb8007, 13 Nov, lays the foot-launch pad tw_m_launch (concrete) and its path tw_p_launch (dirt) at
+    //  tw_ski's top end: the law leaves out the 7 lights that would stand on them and flushes 3 - tw_ski keeps 17 of 24, AS MEASURED on df0d6c5e9)
+    const KEEP = { 'jolene w4': 16, 'jolene w5': 15, 'jolene w14': 37, 'jolene w18': 14, 'jolene tw_ski': 17 }, keepMin = KEEP[name + ' ' + a.id] != null ? KEEP[name + ' ' + a.id] : 0.8 * was;
     check(pts.length >= keepMin, name + ' ' + a.id + ': the strip keeps its lights (' + pts.length + ' of ' + was + ', ' + L.inset.length + ' flush' + (KEEP[name + ' ' + a.id] != null ? '; declared ' + keepMin + ', the shipped scenery' : '') + ')', pts.length + ' of ' + was);
     if (VERBOSE) console.log('         ' + name + ' ' + a.id + ': ' + (pts.length - L.inset.length) + ' elevated, ' + L.inset.length + ' flush' + (L.inset.length ? ' (' + per[a.id].insetWhys.join('; ') + ')' : '') +
       ', ' + L.cut.length + ' left out' + (L.cut.length ? ' (' + per[a.id].whys.join('; ') + ')' : ''));

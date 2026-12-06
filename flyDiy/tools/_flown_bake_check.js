@@ -271,8 +271,14 @@ check(list.length === 7 && list.filter(e => e.at).length === 2 && list.some(e =>
   const kApp = keysOf(app, 'A.aeroMaterial(THREE, {'), kPk = keysOf(parked, 'A.aeroMaterial(THREE, {'), kFb = keysOf(fb, 'return { finish:');
   check(kApp && kApp === kPk && kApp === 'finish,' + kFb.replace(/^finish,/, ''), '7 the flown factory\'s arguments: ONE list in app.js, parked.js and flown_bake.js',
     '\n    app    ' + kApp + '\n    parked ' + kPk + '\n    fb     ' + kFb);
-  const sync = app.slice(app.indexOf('function* syncBuildSteps'), app.indexOf('function* syncBuildSteps') + 2500);
-  check(/snapshotSteps\(flown\)[\s\S]*FLOWN_BAKE\.note\(window\.CAGE_VISUAL\)[\s\S]*GARAGE_SPEC\.update/.test(sync), '7 the snapshot notes the rest positions before the spec applies');
+  // re-pinned (REDS 6 Dec): perf-lead-26 (1 Dec, WS-147, landed) split syncBuildSteps into syncSnapshotSteps (snapshot +
+  // note) then syncApply (GARAGE_SPEC.update); the old 2500-char slice of syncBuildSteps no longer reached the update.
+  // Same claim, read on the split: the snapshot step runs before the apply, the note after the snapshot, the update in the apply
+  const fnAt = n => { const i = app.indexOf(n); return i < 0 ? '' : app.slice(i, i + 2500); };
+  const sync = fnAt('function* syncBuildSteps'), snapS = fnAt('function* syncSnapshotSteps'), applyS = fnAt('function syncApply(');
+  check(/yield\*\s*syncSnapshotSteps\(x\);[\s\S]*?return syncApply\(x\)/.test(sync) &&
+    /snapshotSteps\(flown\)[\s\S]*FLOWN_BAKE\.note\(window\.CAGE_VISUAL\)[\s\S]*function syncApply\(/.test(snapS) &&
+    /^function syncApply\([^)]*\)\s*\{[\s\S]*?GARAGE_SPEC\.update/.test(applyS), '7 the snapshot notes the rest positions before the spec applies');
   const bm = app.slice(app.indexOf('function buildModel('), app.indexOf('function buildModel(') + 30000);
   check(/FLOWN_BAKE\.forPayload\(data\)/.test(bm) && /setAttribute\('uv1', new THREE\.BufferAttribute\(fbUv, 2, true\)\)/.test(bm) &&
         /const matFor = name => \(FBK && FBK\.has\(grpMat\(name\)\) && !FBK\.inner\(grpMat\(name\)\)\)\s*\? \(FBK\.hybrid \? FBK\.twin\(matLive\(name\)\) : FBK\.matOf\(grpMat\(name\)\)\) : matLive\(name\);/.test(bm) &&

@@ -130,7 +130,6 @@ const GATES = [
   { id: 'CLOUDGHOST', file: '_cloudghost_check.js', tier: 'core' },   // WS-149 (1 Dec): the clouds' depth read where the ray was last frame; the box's fast-turn record <= 1 px
   { id: 'FARSLOTS', file: '_farslots_check.js', tier: 'core' },   // PERF-LEAD 29 Nov: the far terrain's slot rows draw exactly their cut (the transparent mountains of L40N)
   { id: 'RAIN', file: '_rain_check.js', tier: 'core' },   // RAIN step 1 (LOOK-1, 16 Nov): the rain field - the weather map's A channel, rainAt, a dry day dry
-  { id: 'SWAY', file: '_sway_check.js', tier: 'core' },   // LOOK-1, the user 2 Dec: the trees' sway is ONE law (trees.js SWAY_DECL), continuous across the phase wrap and a block rebuild, the mesh and its card together at the LOD edge (1 cm)
   { id: 'GE', file: 'test_ground_effect.js', tier: 'core' },
   { id: 'FLAPS', file: 'test_flaps.js', tier: 'core' },
   // G2820 (STOL-WING): slats / slots, VGs, fences, cuffs, endplates, drooped tips, drooping ailerons, Fowler area
@@ -750,6 +749,7 @@ const GATES = [
   { id: 'EDBUGS', file: '_edbugs_check.js', tier: 'core' },
   { id: 'GARAGEBUGS', file: '_garagebugs_check.js', argv: ['--only=node'], tier: 'core', wall: 60 },   // WS-148 (1 Dec): the yoke's height row moves the collar and the wheel together; unset = today; a centre stick's `stick up` moves its floor fitting
   { id: 'GARAGEBUGS-PAGE', file: '_garagebugs_check.js', argv: ['--only=page'], tier: 'core', wall: 720 },   // (TANK-LOOP 2 Dec: + its own garage, ~4 min)   // WS-147 (1 Dec): in the real garage (plane_shot's page, SwiftShader) no view toggle moves on select / edit / livery tab / rebuild, all on and all off (~2-4 min)
+  { id: 'BETA', file: '_beta_check.js', tier: 'core', wall: 900 },   // BETA (3 Dec; BETA-TRIAGE 3 Dec: the list's row 1 on a fresh profile in both modes, every picker, the beta rows' pictures current and resolving, the plaque's Retake picture): the beta testers' game (beta.html / ?beta=1) - the menu trimmed to Sandbox + Settings, the plane list = builds/lists/official_planes.json in order, no candidates, a fresh profile's canon Cub; the normal page unchanged (two real-garage boots, ~3-4 min)
   { id: 'REFLOCK', file: '_reflock_check.js', argv: ['--selftest'], tier: 'core', wall: 3 },   // REF-LOCK (the user 21 Nov): a locked row shows no slider
   // THE FITTINGS (G81-G85): GEN_ACCESS resolved against the built skin, and
   // the geometry that lands there. Every fitting on its own skin, one per

@@ -243,7 +243,13 @@ checks['waterH sea/land'] = W.waterH(0, 4000) === 0 && W.terrainH(0, 4000) < 0 &
     }
     checks['island: the village sowed its plots (harbour and residential)'] = O.records.plots.some(p => p.zone === 'z_harbour') && O.records.plots.filter(p => p.zone === 'z_village').length >= 10;
     const M = C.siteRunwayModel(WI.aerodromes.find(q => q.id === 'HOME'), WI);
-    checks['island: 13/31 approaches under 4 % both ways (the fans clear)'] = M.dir.every(d => d.reqGs < 0.04);
+    // (re-pinned REDS 6 Dec: WS-108, the user 29 Nov - "a vegetation exclusion zone remains at the northern end of the main runway,
+    //  we need to get rid of it and allow the trees to grow freely" - deleted the fan x_fan13_0 (7060e9794). The approach over the
+    //  north end (its threshold the lower z) now clears the north-end wood: 5.53 % on df0d6c5e9 (a 12 m tree on the centreline 175 m
+    //  out). The south approach keeps its 4 %; the north one is a RATCHET at what WS-108 measured - deeper is red)
+    const north = M.dir.slice().sort((a, b) => a.thr[1] - b.thr[1])[0], south = M.dir.find(d => d !== north);
+    checks['island: 13/31 south approach under 4 % (' + (100 * south.reqGs).toFixed(2) + ' %), the north over WS-108\'s trees no deeper than 5.6 % (' + (100 * north.reqGs).toFixed(2) + ' %)'] =
+      M.dir.length === 2 && south.reqGs < 0.04 && north.reqGs < 0.056;
   }
 
   // --- THE SHIPPED ASSET ITSELF (2026-09-23). GATE MEDIA already holds

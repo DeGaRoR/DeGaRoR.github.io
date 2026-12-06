@@ -39,7 +39,7 @@
   const CERT_OF = {}; for (const c of CERT) CERT_OF[c[0]] = c;
   const SORTS = {
     mine: [['flown', 'Last flown'], ['name', 'Name'], ['place', 'Where it stands'], ['state', 'Certificate'], ['price', 'Price']],
-    all: [['class', 'By class'], ['name', 'Name'], ['number', 'List number']],
+    all: [['official', 'Official order'], ['class', 'By class'], ['name', 'Name'], ['number', 'List number']],
     veh: [['name', 'Name']],
   };
   const TABS = ['mine', 'all', 'veh'];
@@ -54,7 +54,7 @@
 
   // ---- what is remembered (per device; a missing or blocked store is today's defaults) ----------------------------
   const ui = (() => {
-    const d = { tab: 'mine', view: 'tiles', mine: { sort: 'flown', q: '', off: [] }, all: { sort: 'class', q: '', off: [], fiche: false }, veh: { sort: 'name', q: '', off: [] } };
+    const d = { tab: 'mine', view: 'tiles', mine: { sort: 'flown', q: '', off: [] }, all: { sort: 'official', q: '', off: [], fiche: false }, veh: { sort: 'name', q: '', off: [] } };
     try { const j = JSON.parse(W.localStorage.getItem(PREF) || 'null'); if (j && typeof j === 'object') {
       if (j.view === 'list' || j.view === 'tiles') d.view = j.view;
       if (TABS.indexOf(j.tab) >= 0) d.tab = j.tab;
@@ -119,7 +119,10 @@
       // CHOOSER-ALIKES (FLAGSHIP): a SHAPE row (a design card, no file) the build cannot make here says why, greyed (NEW_PLANE.shapeWhy:
       // null = it builds; its Load goes through openListed -> NEW_PLANE.openShape like any row)
       let why = null; try { why = p.shape && W.NEW_PLANE && W.NEW_PLANE.shapeWhy ? W.NEW_PLANE.shapeWhy(p.shape) : null; } catch (e) { why = null; }
-      out.push({ k: 'list:' + p.n, kind: 'list', p, n: p.n, name: p.name, reg: p.reg || '', thumb: p.thumb || null, cls: p.list,
+      // (THUMBS-KEY, 3 Dec - the user: "Petrel, Cessna, the Archaeopteryx, the Electric trainer ... have no pictures; I've
+      // reported so many times there should be a bigger issue": a row with no `thumb` of its own asked for NO picture, while
+      // thumb_bake bakes it as 'list:<n>' (THUMBS-ROUND3) - the row's own key now)
+      out.push({ k: 'list:' + p.n, kind: 'list', p, n: p.n, name: p.name, reg: p.reg || '', thumb: p.thumb || (p.n != null ? 'list:' + p.n : null), cls: p.list,
         fiche: fk ? fk.key : null, baked: fk ? fk.rec : null, why: why || null });
     }
     for (const c of cands || []) {
@@ -149,8 +152,15 @@
   const clsIdx = c => { const i = CLASSES.findIndex(x => x[0] === c); return i < 0 ? 99 : i; };
   const certIdx = c => { const i = CERT.findIndex(x => x[0] === c); return i < 0 ? 99 : i; };
   const byName = (a, b) => a.name.localeCompare(b.name);
+  const betaOrder = () => tab === 'all' && !!(W.GARAGE_SPEC && W.GARAGE_SPEC.isBeta && W.GARAGE_SPEC.isBeta());
+  const sortOf = () => {
+    const sort = ui[tab].sort;
+    return tab === 'all' && sort === 'official' && !(lists || []).some(p => p.official) ? 'class' : sort;
+  };
   function sorted(ts) {
-    const s = ui[tab].sort, a = ts.slice();
+    const s = sortOf();
+    if (betaOrder() || (tab === 'all' && s === 'official')) return ts;
+    const a = ts.slice();
     if (tab === 'mine') {
       // the bought-in shelf stays last whatever the sort
       const k = t => (t.kind === 'bring' ? 2 : t.car ? 1 : 0);
@@ -177,7 +187,7 @@
     // (A0 for the user, 15 Nov: the vehicles in two layers, each hidden by its switch in vehicles.json - the garage's
     // vehicleLists door hands each row its `layer`; a row without one, read off the file directly, is validated)
     if (tab === 'veh') return t.v && t.v.layer === 'candidate' ? 'Candidates: built here, not yet validated' : 'Validated';
-    if (ui.all.sort !== 'class') return '';
+    if (betaOrder() || sortOf() !== 'class') return '';
     const c = CLASSES.find(x => x[0] === t.cls);
     return c ? (t.cls === 'cand' ? 'Candidates: built here, not yet certified' : c[1]) : '';
   }
@@ -369,6 +379,7 @@
     }
     const q = el.querySelector('.flSearch'); if (q.value !== ui[tab].q) q.value = ui[tab].q;
     const so = el.querySelector('.flSort');
+    so.hidden = betaOrder();
     so.innerHTML = SORTS[tab].filter(s => tab !== 'mine' || s[0] !== 'price' || (model && model.rows.some(r => r.sale)))
       .map(s => '<option value="' + s[0] + '"' + (ui[tab].sort === s[0] ? ' selected' : '') + '>' + esc(s[1]) + '</option>').join('');
     el.querySelector('.flView').textContent = ui.view === 'list' ? '▤ List' : '▦ Tiles';

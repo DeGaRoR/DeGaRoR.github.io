@@ -34,7 +34,7 @@ const vehs = fs.existsSync(VEH_DIR) ? fs.readdirSync(VEH_DIR).filter(f => /\.jso
 const want = k => !KEYS && (!only || only === k);
 const designs = vm.runInNewContext('(' + fs.readFileSync(path.join(ROOT, 'src', 'core', '72_contract_data.js'), 'utf8').match(/const CONTRACT_DESIGNS = (\{[\s\S]*?\n\});/)[1] + ')');
 const designIds = want('design') ? Object.keys(designs) : [];
-const builds = [];
+const builds = [], listRows = new Map();
 if (want('stock')) builds.push('stock:*');
 if (want('cand')) for (const f of cands) builds.push(path.join(ROOT, 'builds', 'candidates', f));
 const tmp = opt('keep', null) || fs.mkdtempSync(path.join(os.tmpdir(), 'thumb_bake_'));
@@ -58,6 +58,7 @@ for (const k of (KEYS || []).concat(PLUS)) {
     const f = path.join(tmp, 'list_' + row.n + '.json');
     fs.writeFileSync(f, JSON.stringify({ what: 'flydiy-build', spec: s }));
     builds.push(f);
+    listRows.set('list_' + row.n, row);
   } else if (/^arch:./.test(k)) builds.push(k);   // PLANE-RENDERS R1: a design card's plane, baked in the page (plane_shot arch:)
   else if (k.startsWith('veh:') && vehs.includes(k.slice(4))) builds.push(path.join(VEH_DIR, k.slice(4)));   // VAN-TOW: a vehicle
   else { console.log('thumb_bake: --keys takes cand:, list:, arch: and veh: keys, not ' + k); process.exit(1); }
@@ -80,7 +81,7 @@ const VEH_KEYS = (() => { try { const V = JSON.parse(fs.readFileSync(path.join(R
   return new Set((V.vehicles || V.cars || V.rows || (Array.isArray(V) ? V : [])).map(r => r && r.thumb).filter(Boolean)); } catch (e) { return new Set(); } })();
 if (!KEYS) { let old = {}; try { old = JSON.parse(fs.readFileSync(path.join(OUT, 'index.json'), 'utf8'))[FIELD] || {}; } catch (e) {}
   for (const k in old) if ((/^(arch|list|veh):/.test(k) || (VEH_KEYS.has(k) && fs.existsSync(path.join(OUT, old[k])))) && !(k in index[FIELD])) index[FIELD][k] = old[k]; }
-const jobs = [];
+const jobs = [], drawnLists = new Set();
 for (const png of fs.readdirSync(tmp).filter(f => f.endsWith(SUFFIX)).sort()) {
   const base = png.slice(0, -SUFFIX.length);
   let key = null, file = null;
@@ -88,7 +89,13 @@ for (const png of fs.readdirSync(tmp).filter(f => f.endsWith(SUFFIX)).sort()) {
   const veh = !cand && vehs.find(v => v.replace(/\.json$/i, '') === base);
   if (cand) { key = 'cand:' + cand; file = 'cand_' + base.replace(/[^\w.-]+/g, '_') + '.webp'; }
   else if (veh) { key = 'veh:' + veh; file = 'veh_' + base.replace(/[^\w.-]+/g, '_') + '.webp'; }   // (VAN-TOW)
-  else if (/^list_\d+$/.test(base)) { key = 'list:' + base.slice(5); file = base + '.webp'; }
+  else if (listRows.has(base)) {
+    const row = listRows.get(base), listKey = 'list:' + row.n;
+    key = row.thumb || listKey;
+    file = index[FIELD][key] || base + '.webp';
+    drawnLists.add(listKey);
+    if (key !== listKey && !index[FIELD][listKey]) index[FIELD][listKey] = file;
+  }
   else if (/^design_/.test(base) && designs[base.slice(7)]) { key = 'design:' + base.slice(7); file = base + '.webp'; }
   else if (/^arch_/.test(base)) {
     let k = null; try { k = JSON.parse(fs.readFileSync(path.join(tmp, base + '.json'), 'utf8')).arch; } catch (e) {}
@@ -133,7 +140,7 @@ if (p.status === 0 && r.status === 0 && !KEYS && !only && cands.every(c => index
   if (pruned.length) console.log('thumb_bake: pruned ' + pruned.join(', '));
 }
 const keys = Object.keys(index[FIELD]), gotStock = keys.filter(k => k.startsWith('stock:')).length, gotDesign = keys.filter(k => k.startsWith('design:')).length;
-const missing = (KEYS || []).concat(PLUS).filter(k => !index[FIELD][k]).concat(want('cand') ? cands.filter(c => !index[FIELD]['cand:' + c]) : []), noDesign = designIds.filter(id => !index[FIELD]['design:' + id]);
+const missing = (KEYS || []).concat(PLUS).filter(k => k.startsWith('list:') ? !drawnLists.has(k) : !index[FIELD][k]).concat(want('cand') ? cands.filter(c => !index[FIELD]['cand:' + c]) : []), noDesign = designIds.filter(id => !index[FIELD]['design:' + id]);
 console.log('thumb_bake: ' + gotStock + ' stock + ' + (keys.length - gotStock - gotDesign) + ' candidate + ' + gotDesign + ' market pictures -> ' + OUT +
   (missing.length ? ' | MISSING ' + missing.join(', ') : '') + (noDesign.length ? ' | NO MARKET PICTURE ' + noDesign.join(', ') : '') + ' | plane_shot exit ' + r.status + ', resize exit ' + p.status);
 process.exit(r.status === 0 && p.status === 0 && !missing.length && (!want('stock') || gotStock > 0) ? 0 : 1);

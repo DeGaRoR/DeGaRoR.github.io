@@ -48,7 +48,18 @@ const CLASSES = {
   "Cessna 172": ["reproduction", "builds/cessna172r_2026-11-08.json", "T-RUEX"],   // the user 16 + 18 Nov: "T-RUEX"
   "PA-18 on floats": ["reproduction", "builds/pa18_floats_2026-10-23.json", "F-AMOR"],
   "Carbon Cub SS": ["reproduction", "builds/candidates/carbon_cub_ss.json", "N340SS"],
-  "Chinook": ["reproduction", "builds/chinook_2026-09-21_corrected.json", "C-ICHK"],
+  // USER 4 Dec: the beta set includes the red Chinook and the authored cards.
+  "Chinook": ["original","builds/player/chinook_modified_2026-12-04.json","C-ICHK"],
+  "Beaver": ["original","builds/player/beaver_2026-12-04.json","F-PGAR"],
+  "Christen Eagle": ["original","builds/player/christen_eagle_2026-12-04.json","D-EAGL"],
+  "Lazair": ["original","builds/player/lazair_2026-12-04.json","C-LAZA"],
+  "Mini-Max": ["original","builds/player/minimax_2026-12-04.json","MINI86"],
+  "Spitfire (WIP)": ["wip","builds/player/spitfire_wip_2026-12-04.json","RA   GE"],
+  "Chinook STOL": ["original","builds/player/chinook_stol_2026-12-04.json","C-IEKP"],
+  "Garage Touring Prototype": ["original","builds/player/garage_touring_prototype_2026-12-04.json","F-GARA"],
+  "PA-28 Cherokee": ["original","builds/player/pa28_cherokee_2026-12-04.json","K96NR"],
+  "Pipistrel Starter": ["original","builds/player/pipistrel_starter_2026-12-04.json","F-PIPT"],
+  "Risen": ["wip","builds/player/risen_2026-12-04.json","N86DN"],
   "Super Petrel LS": ["reproduction", "builds/candidates/superpetrel_V4_2.json", "PU-PTL"],
   "Ruckus Solo 103": ["reproduction", "builds/candidates/ruckus_std_2026-11-09.json", "103"],
   "Ruckus Back-Country": ["reproduction", "builds/candidates/ruckus_2026-11-09.json", "N103RB"],
@@ -177,7 +188,9 @@ function pageRows(S) {
   // FLEET (13 Nov): the All planes tab of the full-screen Fleet; the chooser's old door forwards to it
   need('fleet', /data-tab="all">All planes</, "the Fleet's All planes tab");
   need('np', /if \(opts && opts\.all\) return !!\(window\.FLEET_SCREEN && window\.FLEET_SCREEN\.open\(\{ tab: 'all' \}\)\)/, 'the chooser\'s All planes door forwards to the Fleet');
-  need('garage', /for \(const k in p\.over \|\| \{\}\) g\.spec\[k\] = Object\.assign\(\{\}, g\.spec\[k\], p\.over\[k\]\); loadSpec\(g\.spec, '', null, null, null, lvOf\(g\), g\.ref\)/, 'a row opens unnamed, no plaque, its sections laid over, with the file\'s own liveries and reference (PC6-LIVERIES, REF-WIZARD)');
+  // RE-PINNED (LOAD-WAIT, editor-wins-17, 3 Dec): the load now runs inside the wait card's go() (the card painted first, the
+  // user's "wait feedback when loading a plane") - the same load, the same arguments; the wrapper is allowed between them
+  need('garage', /for \(const k in p\.over \|\| \{\}\) g\.spec\[k\] = Object\.assign\(\{\}, g\.spec\[k\], p\.over\[k\]\);\s*(?:w\.go\(\(\) => \{\s*)?loadSpec\(g\.spec, '', null, null, null, lvOf\(g\), g\.ref\)/, 'a row opens unnamed, no plaque, its sections laid over, with the file\'s own liveries and reference (PC6-LIVERIES, REF-WIZARD)');
   need('fleet', /g\.planeLists\(\)\.then\(l => \{ lists = l/, 'the Fleet reads the lists through the garage');
   need('fleet', /if \(t\.kind === 'list'\) \{ if \(t\.why\) return; return loadNow\(\(\) => g\.openListed\(t\.p\)\)/, 'a list tile opens through the garage (openListed), behind the spinner');
   need('fleet', /const CLASSES = \[\['reproduction', 'Reproductions'\], \['story', 'Story'\], \['original', 'Originals'\], \['wip', 'Work in progress'\],/, "the player's four classes first, in the list's order");
@@ -208,7 +221,10 @@ function stand(S, bad) {
 
 // THE FILES (CANON-CLEAN): the tracked plane files against the list. files: [path], read: path -> text (injected: the selftest)
 const TEST_COPIES = 'tools/fixtures/test_copies/';
-const HELD = { 'tools/fixtures/build_v7_ultralight_2026-09-05.json': 'the career\'s twin floatplane (CONTRACT_DESIGNS.twinf) - until the career flies list:27' };
+const HELD = {
+  'tools/fixtures/build_v7_ultralight_2026-09-05.json': "the career's twin floatplane (CONTRACT_DESIGNS.twinf) - until the career flies list:27",
+  'builds/chinook_2026-09-21_corrected.json': 'the benchmark retained by REAL-FIGURES and the flight gates after the user replaced list:8',
+};
 // a file the career reads BY NAME, the same aeroplane as a list row's (declared, not a copy): the Client Cub's base - src/core/79_story.js
 // storyClientSpec unfinishes it (TUTORIAL-CUBS, L40d); the list's row 1 flies the validated Cub in its own file
 const SAME_HELD = { 'builds/cub_2026-09-20.json': 'the Client Cub base (src/core/79_story.js, TUTORIAL-CUBS)' };

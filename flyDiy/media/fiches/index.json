@@ -2890,41 +2890,41 @@
    "listRow": "list:12",
    "data": {
     "name": "DC-3-alike",
-    "reg": "B-DAKO",
+    "reg": "NC-5604",
     "dims": {
      "span": 29,
-     "length": 19.6,
-     "height": 7.29
+     "length": 19.94,
+     "height": 6.98
     },
     "wings": 1,
     "gear": "taildragger",
     "fuelL": 3110,
     "engine": "r1830_hs23e50",
     "nEngines": 2,
-    "seats": 29,
+    "seats": 14,
     "specs": {
-     "empty": 6481.561554008035,
-     "allUp": 8920.761554008037,
-     "Vs": 30.684031948598687,
-     "VCruise": 68.4,
-     "climb": 8.029631364351559,
-     "TORun": 331,
+     "empty": 7418.526958985636,
+     "allUp": 9857.72695898563,
+     "Vs": 32.18139974297874,
+     "VCruise": 71.9,
+     "climb": 8.66264605304627,
+     "TORun": 358,
      "engine": "P&W R-1830 Twin Wasp",
-     "propD": 3.4,
+     "propD": 3,
      "propBlades": 3
     },
     "sea": false,
     "heroProp": "disc",
     "pxPerM": 31.037,
-    "heroWingY": 0.232,
+    "heroWingY": 0.226,
     "mass": {
      "rows": [
       {
        "key": "fuselage",
        "name": "Fuselage",
        "cat": "structure",
-       "kg": 1304.48,
-       "x": 6.284,
+       "kg": 1273.02,
+       "x": 6.057,
        "payload": false
       },
       {
@@ -2932,7 +2932,7 @@
        "name": "Engines",
        "cat": "engine",
        "kg": 1500,
-       "x": 1.608,
+       "x": 1.906,
        "payload": false
       },
       {
@@ -2940,63 +2940,71 @@
        "name": "Installation",
        "cat": "engine",
        "kg": 195,
-       "x": 1.608,
+       "x": 1.906,
        "payload": false
       },
       {
        "key": "prop",
        "name": "Propellers",
        "cat": "engine",
-       "kg": 110.84,
-       "x": 1.608,
+       "kg": 81.06,
+       "x": 1.906,
        "payload": false
       },
       {
        "key": "mount",
        "name": "Engine mount",
        "cat": "engine",
-       "kg": 39.71,
-       "x": 1.608,
+       "kg": 38.14,
+       "x": 1.906,
        "payload": false
       },
       {
        "key": "wings",
        "name": "Wings",
        "cat": "structure",
-       "kg": 1749.96,
-       "x": 5.586,
+       "kg": 1740.27,
+       "x": 5.603,
        "payload": false
       },
       {
        "key": "bracing",
        "name": "Struts & bracing",
        "cat": "structure",
-       "kg": 283.75,
-       "x": 5.469,
+       "kg": 251.28,
+       "x": 5.763,
        "payload": false
       },
       {
        "key": "tail",
        "name": "Tail",
        "cat": "structure",
-       "kg": 275.72,
-       "x": 16.013,
+       "kg": 308.19,
+       "x": 15.983,
        "payload": false
       },
       {
        "key": "gearMain",
        "name": "Main gear",
        "cat": "gear",
-       "kg": 210,
-       "x": 3.909,
+       "kg": 629.04,
+       "x": 3.793,
        "payload": false
       },
       {
        "key": "gearAux",
        "name": "Tail wheel",
        "cat": "gear",
-       "kg": 62.63,
-       "x": 16.068,
+       "kg": 122.2,
+       "x": 15.943,
+       "payload": false
+      },
+      {
+       "key": "fillet",
+       "name": "fillet",
+       "cat": "structure",
+       "kg": 13.74,
+       "x": 5.29,
        "payload": false
       },
       {
@@ -3004,7 +3012,7 @@
        "name": "Crew & passengers",
        "cat": "load",
        "kg": 160,
-       "x": 0.77,
+       "x": 0.71,
        "payload": true
       },
       {
@@ -3035,8 +3043,8 @@
        "key": "elec",
        "name": "Electrics",
        "cat": "systems",
-       "kg": 19.1,
-       "x": 0.716,
+       "kg": 22.95,
+       "x": 0.723,
        "payload": false
       },
       {
@@ -3051,24 +3059,24 @@
        "key": "outfit",
        "name": "Cowl, windows, controls",
        "cat": "outfit",
-       "kg": 292.71,
-       "x": 1.583,
+       "kg": 287.21,
+       "x": 1.521,
        "payload": false
       },
       {
        "key": "furnish",
        "name": "Seats & trim",
        "cat": "interior",
-       "kg": 319.7,
-       "x": 6.046,
+       "kg": 837.37,
+       "x": 4.772,
        "payload": false
       },
       {
        "key": "paint",
        "name": "Paint",
        "cat": "finish",
-       "kg": 41.72,
-       "x": 7.483,
+       "kg": 42.83,
+       "x": 7.645,
        "payload": false
       },
       {
@@ -3076,63 +3084,63 @@
        "name": "Cargo",
        "cat": "load",
        "kg": 40,
-       "x": 11.34,
+       "x": 7.635,
        "payload": true
       }
      ],
-     "M": 8920.76,
-     "cg": 4.7778,
+     "M": 9857.74,
+     "cg": 4.817,
      "steps": [
       [
        "empty",
        {
-        "m": 6481.56,
-        "x": 4.8991
+        "m": 7418.54,
+        "x": 4.957
        }
       ],
       [
        "+ crew",
        {
-        "m": 6641.56,
-        "x": 4.7996
+        "m": 7578.54,
+        "x": 4.8674
        }
       ],
       [
        "+ fuel",
        {
-        "m": 8880.76,
-        "x": 4.7483
+        "m": 9817.74,
+        "x": 4.8055
        }
       ],
       [
        "+ cargo",
        {
-        "m": 8920.76,
-        "x": 4.7778
+        "m": 9857.74,
+        "x": 4.817
        }
       ]
      ],
      "noFuel": {
-      "m": 6681.56,
-      "x": 4.8388
+      "m": 7618.54,
+      "x": 4.8819
      },
-     "mtow": 11080.8,
+     "mtow": 10496,
      "bal": {
-      "npX": 5.4479,
+      "npX": 5.3867,
       "cBar": 3.655,
-      "sm": 0.1833,
-      "cgX": 4.778
+      "sm": 0.1559,
+      "cgX": 4.8169
      },
      "bands": {
       "comfy": 0.05,
       "noseHeavy": 0.4
      },
-     "seats": 29,
+     "seats": 14,
      "occKg": 80,
      "fuelFull": 2239.2,
      "xNodes": [
       0,
-      17.584
+      17.632
      ],
      "v": 1
     }
@@ -8297,6 +8305,2826 @@
     "plan": "cand_ls4_2026-11.json/plan.webp",
     "front": "cand_ls4_2026-11.json/front.webp",
     "cutaway": "cand_ls4_2026-11.json/cutaway.webp"
+   }
+  },
+  "list:8": {
+   "name": "Chinook",
+   "file": "",
+   "listFile": "builds/player/chinook_modified_2026-12-04.json",
+   "listRow": "list:8",
+   "data": {
+    "name": "Chinook",
+    "reg": "C-ICHK",
+    "dims": {
+     "span": 10.61,
+     "length": 5.54,
+     "height": 2.63
+    },
+    "wings": 1,
+    "gear": "taildragger",
+    "fuelL": 38,
+    "engine": "rotax582_ivo",
+    "nEngines": 1,
+    "seats": 2,
+    "specs": {
+     "empty": 186.0537612125821,
+     "allUp": 383.413761212582,
+     "Vs": 17.614269919132937,
+     "VCruise": 33.3,
+     "climb": 3.229298953906328,
+     "TORun": 169,
+     "engine": "Rotax 582 + 2.62 red.",
+     "propD": 1.5,
+     "propBlades": 3,
+     "landing": "50 % flap (more will not trim)"
+    },
+    "sea": false,
+    "heroProp": "disc",
+    "pxPerM": 84.854,
+    "heroWingY": 0.263,
+    "mass": {
+     "rows": [
+      {
+       "key": "fuselage",
+       "name": "Fuselage",
+       "cat": "structure",
+       "kg": 24.21,
+       "x": 1.651,
+       "payload": false
+      },
+      {
+       "key": "engine",
+       "name": "Engine",
+       "cat": "engine",
+       "kg": 43,
+       "x": 2.467,
+       "payload": false
+      },
+      {
+       "key": "install",
+       "name": "Installation",
+       "cat": "engine",
+       "kg": 3.44,
+       "x": 2.467,
+       "payload": false
+      },
+      {
+       "key": "prop",
+       "name": "Propeller",
+       "cat": "engine",
+       "kg": 4.09,
+       "x": 2.467,
+       "payload": false
+      },
+      {
+       "key": "mount",
+       "name": "Engine mount",
+       "cat": "engine",
+       "kg": 4.19,
+       "x": 2.467,
+       "payload": false
+      },
+      {
+       "key": "wings",
+       "name": "Wings",
+       "cat": "structure",
+       "kg": 26.35,
+       "x": 1.774,
+       "payload": false
+      },
+      {
+       "key": "bracing",
+       "name": "Struts & bracing",
+       "cat": "structure",
+       "kg": 8.84,
+       "x": 1.464,
+       "payload": false
+      },
+      {
+       "key": "tail",
+       "name": "Tail",
+       "cat": "structure",
+       "kg": 13.7,
+       "x": 4.553,
+       "payload": false
+      },
+      {
+       "key": "gearMain",
+       "name": "Main gear",
+       "cat": "gear",
+       "kg": 9.33,
+       "x": 1.289,
+       "payload": false
+      },
+      {
+       "key": "gearAux",
+       "name": "Tail wheel",
+       "cat": "gear",
+       "kg": 4.61,
+       "x": 4.891,
+       "payload": false
+      },
+      {
+       "key": "cabin",
+       "name": "Crew & passengers",
+       "cat": "load",
+       "kg": 160,
+       "x": 1.407,
+       "payload": true
+      },
+      {
+       "key": "vessel",
+       "name": "Tank",
+       "cat": "engine",
+       "kg": 1.61,
+       "x": 1.288,
+       "payload": false
+      },
+      {
+       "key": "fuel",
+       "name": "Fuel",
+       "cat": "load",
+       "kg": 27.36,
+       "x": 1.288,
+       "payload": true
+      },
+      {
+       "key": "outfit",
+       "name": "Cowl, windows, controls",
+       "cat": "outfit",
+       "kg": 32.58,
+       "x": 1.533,
+       "payload": false
+      },
+      {
+       "key": "furnish",
+       "name": "Seats & trim",
+       "cat": "interior",
+       "kg": 5.5,
+       "x": 1.444,
+       "payload": false
+      },
+      {
+       "key": "paint",
+       "name": "Paint",
+       "cat": "finish",
+       "kg": 4.57,
+       "x": 2.269,
+       "payload": false
+      },
+      {
+       "key": "cargo",
+       "name": "Cargo",
+       "cat": "load",
+       "kg": 10,
+       "x": 1.899,
+       "payload": true
+      }
+     ],
+     "M": 383.38,
+     "cg": 1.777,
+     "steps": [
+      [
+       "empty",
+       {
+        "m": 186.02,
+        "x": 2.1607
+       }
+      ],
+      [
+       "+ crew",
+       {
+        "m": 346.02,
+        "x": 1.8122
+       }
+      ],
+      [
+       "+ fuel",
+       {
+        "m": 373.38,
+        "x": 1.7738
+       }
+      ],
+      [
+       "+ cargo",
+       {
+        "m": 383.38,
+        "x": 1.777
+       }
+      ]
+     ],
+     "noFuel": {
+      "m": 356.02,
+      "x": 1.8146
+     },
+     "mtow": 383.4,
+     "bal": {
+      "npX": 1.8768,
+      "cBar": 1.21,
+      "sm": 0.0828,
+      "cgX": 1.7767
+     },
+     "bands": {
+      "comfy": 0.05,
+      "noseHeavy": 0.4
+     },
+     "seats": 2,
+     "occKg": 80,
+     "fuelFull": 27.36,
+     "xNodes": [
+      0,
+      5.46
+     ],
+     "v": 1
+    }
+   },
+   "pics": {
+    "hero": "list_8/hero.webp",
+    "above": "list_8/above.webp",
+    "side": "list_8/side.webp",
+    "plan": "list_8/plan.webp",
+    "front": "list_8/front.webp",
+    "cutaway": "list_8/cutaway.webp"
+   }
+  },
+  "list:102": {
+   "name": "Beaver",
+   "file": "",
+   "listFile": "builds/player/beaver_2026-12-04.json",
+   "listRow": "list:102",
+   "data": {
+    "name": "Beaver",
+    "reg": "F-PGAR",
+    "dims": {
+     "span": 14.66,
+     "length": 9.03,
+     "height": 4.38
+    },
+    "wings": 1,
+    "gear": "taildragger",
+    "fuelL": 45,
+    "engine": "r985_hs2b20",
+    "nEngines": 1,
+    "seats": 6,
+    "specs": {
+     "empty": 1115.5375618534263,
+     "allUp": 1267.9375618534264,
+     "Vs": 23.288295084345556,
+     "VCruise": 52.7,
+     "climb": 7.242214684473478,
+     "TORun": 178,
+     "engine": "P&W R-985 Wasp Junior",
+     "propD": 1.91,
+     "propBlades": 2
+    },
+    "sea": false,
+    "heroProp": "disc",
+    "pxPerM": 61.395,
+    "heroWingY": 0.233,
+    "mass": {
+     "rows": [
+      {
+       "key": "fuselage",
+       "name": "Fuselage",
+       "cat": "structure",
+       "kg": 216.76,
+       "x": 2.663,
+       "payload": false
+      },
+      {
+       "key": "engine",
+       "name": "Engine",
+       "cat": "engine",
+       "kg": 290,
+       "x": -0.678,
+       "payload": false
+      },
+      {
+       "key": "install",
+       "name": "Installation",
+       "cat": "engine",
+       "kg": 37.7,
+       "x": -0.678,
+       "payload": false
+      },
+      {
+       "key": "prop",
+       "name": "Propeller",
+       "cat": "engine",
+       "kg": 4.99,
+       "x": -0.678,
+       "payload": false
+      },
+      {
+       "key": "mount",
+       "name": "Engine mount",
+       "cat": "engine",
+       "kg": 4.42,
+       "x": -0.678,
+       "payload": false
+      },
+      {
+       "key": "wings",
+       "name": "Wings",
+       "cat": "structure",
+       "kg": 206.86,
+       "x": 1.493,
+       "payload": false
+      },
+      {
+       "key": "bracing",
+       "name": "Struts & bracing",
+       "cat": "structure",
+       "kg": 41.73,
+       "x": 1.3,
+       "payload": false
+      },
+      {
+       "key": "tail",
+       "name": "Tail",
+       "cat": "structure",
+       "kg": 46.63,
+       "x": 6.772,
+       "payload": false
+      },
+      {
+       "key": "gearMain",
+       "name": "Main gear",
+       "cat": "gear",
+       "kg": 48,
+       "x": 0.695,
+       "payload": false
+      },
+      {
+       "key": "gearAux",
+       "name": "Tail wheel",
+       "cat": "gear",
+       "kg": 19.46,
+       "x": 7.004,
+       "payload": false
+      },
+      {
+       "key": "cabin",
+       "name": "Crew & passengers",
+       "cat": "load",
+       "kg": 80,
+       "x": 0.67,
+       "payload": true
+      },
+      {
+       "key": "vessel",
+       "name": "Tank",
+       "cat": "engine",
+       "kg": 5.04,
+       "x": -0.15,
+       "payload": false
+      },
+      {
+       "key": "fuel",
+       "name": "Fuel",
+       "cat": "load",
+       "kg": 32.4,
+       "x": -0.15,
+       "payload": true
+      },
+      {
+       "key": "panel",
+       "name": "Instruments",
+       "cat": "systems",
+       "kg": 6.4,
+       "x": 0,
+       "payload": false
+      },
+      {
+       "key": "elec",
+       "name": "Electrics",
+       "cat": "systems",
+       "kg": 20.49,
+       "x": -0.392,
+       "payload": false
+      },
+      {
+       "key": "avionics",
+       "name": "Radios",
+       "cat": "systems",
+       "kg": 3.3,
+       "x": 0,
+       "payload": false
+      },
+      {
+       "key": "outfit",
+       "name": "Cowl, windows, controls",
+       "cat": "outfit",
+       "kg": 66.5,
+       "x": 0.392,
+       "payload": false
+      },
+      {
+       "key": "furnish",
+       "name": "Seats & trim",
+       "cat": "interior",
+       "kg": 87.35,
+       "x": 1.91,
+       "payload": false
+      },
+      {
+       "key": "paint",
+       "name": "Paint",
+       "cat": "finish",
+       "kg": 9.94,
+       "x": 2.898,
+       "payload": false
+      },
+      {
+       "key": "cargo",
+       "name": "Cargo",
+       "cat": "load",
+       "kg": 40,
+       "x": 3.403,
+       "payload": true
+      }
+     ],
+     "M": 1267.97,
+     "cg": 1.2579,
+     "steps": [
+      [
+       "empty",
+       {
+        "m": 1115.57,
+        "x": 1.264
+       }
+      ],
+      [
+       "+ crew",
+       {
+        "m": 1195.57,
+        "x": 1.2243
+       }
+      ],
+      [
+       "+ fuel",
+       {
+        "m": 1227.97,
+        "x": 1.188
+       }
+      ],
+      [
+       "+ cargo",
+       {
+        "m": 1267.97,
+        "x": 1.2579
+       }
+      ]
+     ],
+     "noFuel": {
+      "m": 1235.57,
+      "x": 1.2948
+     },
+     "mtow": 1904.7,
+     "bal": {
+      "npX": 1.7368,
+      "cBar": 1.6,
+      "sm": 0.2992,
+      "cgX": 1.258
+     },
+     "bands": {
+      "comfy": 0.05,
+      "noseHeavy": 0.4
+     },
+     "seats": 6,
+     "occKg": 80,
+     "fuelFull": 32.4,
+     "xNodes": [
+      -0.828,
+      7.22
+     ],
+     "v": 1
+    }
+   },
+   "pics": {
+    "hero": "list_102/hero.webp",
+    "above": "list_102/above.webp",
+    "side": "list_102/side.webp",
+    "plan": "list_102/plan.webp",
+    "front": "list_102/front.webp",
+    "cutaway": "list_102/cutaway.webp"
+   }
+  },
+  "list:103": {
+   "name": "Christen Eagle",
+   "file": "",
+   "listFile": "builds/player/christen_eagle_2026-12-04.json",
+   "listRow": "list:103",
+   "data": {
+    "name": "Christen Eagle",
+    "reg": "D-EAGL",
+    "dims": {
+     "span": 6.5,
+     "length": 5.05,
+     "height": 2.2
+    },
+    "wings": 2,
+    "gear": "taildragger",
+    "fuelL": 90,
+    "engine": "io360_mccauley",
+    "nEngines": 1,
+    "seats": 1,
+    "specs": {
+     "empty": 575.4871001027133,
+     "allUp": 740.2871001027131,
+     "Vs": 26.769791319079086,
+     "VCruise": 47.4,
+     "climb": 5.901807375306316,
+     "TORun": 581,
+     "engine": "Lycoming IO-360-L2A",
+     "propD": 1.78,
+     "propBlades": 2
+    },
+    "sea": false,
+    "heroProp": "disc",
+    "pxPerM": 138.492,
+    "heroWingY": 0.604,
+    "mass": {
+     "rows": [
+      {
+       "key": "fuselage",
+       "name": "Fuselage",
+       "cat": "structure",
+       "kg": 43.78,
+       "x": 1.27,
+       "payload": false
+      },
+      {
+       "key": "engine",
+       "name": "Engine",
+       "cat": "engine",
+       "kg": 138,
+       "x": -1.071,
+       "payload": false
+      },
+      {
+       "key": "install",
+       "name": "Installation",
+       "cat": "engine",
+       "kg": 17.94,
+       "x": -1.071,
+       "payload": false
+      },
+      {
+       "key": "prop",
+       "name": "Propeller",
+       "cat": "engine",
+       "kg": 7.33,
+       "x": -1.071,
+       "payload": false
+      },
+      {
+       "key": "mount",
+       "name": "Engine mount",
+       "cat": "engine",
+       "kg": 5.41,
+       "x": -1.071,
+       "payload": false
+      },
+      {
+       "key": "wings",
+       "name": "Wings",
+       "cat": "structure",
+       "kg": 94.68,
+       "x": 0.265,
+       "payload": false
+      },
+      {
+       "key": "bracing",
+       "name": "Struts & bracing",
+       "cat": "structure",
+       "kg": 130.76,
+       "x": 0.24,
+       "payload": false
+      },
+      {
+       "key": "tail",
+       "name": "Tail",
+       "cat": "structure",
+       "kg": 14.51,
+       "x": 2.621,
+       "payload": false
+      },
+      {
+       "key": "gearMain",
+       "name": "Main gear",
+       "cat": "gear",
+       "kg": 26.82,
+       "x": -0.612,
+       "payload": false
+      },
+      {
+       "key": "gearAux",
+       "name": "Tail wheel",
+       "cat": "gear",
+       "kg": 6.62,
+       "x": 2.931,
+       "payload": false
+      },
+      {
+       "key": "cabin",
+       "name": "Crew & passengers",
+       "cat": "load",
+       "kg": 80,
+       "x": 0.725,
+       "payload": true
+      },
+      {
+       "key": "vessel",
+       "name": "Tank",
+       "cat": "engine",
+       "kg": 6.71,
+       "x": -0.295,
+       "payload": false
+      },
+      {
+       "key": "fuel",
+       "name": "Fuel",
+       "cat": "load",
+       "kg": 64.8,
+       "x": -0.295,
+       "payload": true
+      },
+      {
+       "key": "panel",
+       "name": "Instruments",
+       "cat": "systems",
+       "kg": 5.45,
+       "x": 0,
+       "payload": false
+      },
+      {
+       "key": "elec",
+       "name": "Electrics",
+       "cat": "systems",
+       "kg": 19.56,
+       "x": -0.618,
+       "payload": false
+      },
+      {
+       "key": "avionics",
+       "name": "Radios",
+       "cat": "systems",
+       "kg": 6.2,
+       "x": 0.388,
+       "payload": false
+      },
+      {
+       "key": "outfit",
+       "name": "Cowl, windows, controls",
+       "cat": "outfit",
+       "kg": 35.14,
+       "x": 0.22,
+       "payload": false
+      },
+      {
+       "key": "furnish",
+       "name": "Seats & trim",
+       "cat": "interior",
+       "kg": 12.79,
+       "x": 1.083,
+       "payload": false
+      },
+      {
+       "key": "paint",
+       "name": "Paint",
+       "cat": "finish",
+       "kg": 3.8,
+       "x": 0.761,
+       "payload": false
+      },
+      {
+       "key": "cargo",
+       "name": "Cargo",
+       "cat": "load",
+       "kg": 20,
+       "x": 1.212,
+       "payload": true
+      }
+     ],
+     "M": 740.3,
+     "cg": 0.0653,
+     "steps": [
+      [
+       "empty",
+       {
+        "m": 575.5,
+        "x": -0.0256
+       }
+      ],
+      [
+       "+ crew",
+       {
+        "m": 655.5,
+        "x": 0.066
+       }
+      ],
+      [
+       "+ fuel",
+       {
+        "m": 720.3,
+        "x": 0.0335
+       }
+      ],
+      [
+       "+ cargo",
+       {
+        "m": 740.3,
+        "x": 0.0653
+       }
+      ]
+     ],
+     "noFuel": {
+      "m": 675.5,
+      "x": 0.0999
+     },
+     "mtow": 740.3,
+     "bal": {
+      "npX": 0.139,
+      "cBar": 0.96,
+      "sm": 0.0767,
+      "cgX": 0.0653
+     },
+     "bands": {
+      "comfy": 0.05,
+      "noseHeavy": 0.4
+     },
+     "seats": 1,
+     "occKg": 80,
+     "fuelFull": 64.8,
+     "xNodes": [
+      -1.313,
+      3.023
+     ],
+     "v": 1
+    }
+   },
+   "pics": {
+    "hero": "list_103/hero.webp",
+    "above": "list_103/above.webp",
+    "side": "list_103/side.webp",
+    "plan": "list_103/plan.webp",
+    "front": "list_103/front.webp",
+    "cutaway": "list_103/cutaway.webp"
+   }
+  },
+  "list:104": {
+   "name": "Lazair",
+   "file": "",
+   "listFile": "builds/player/lazair_2026-12-04.json",
+   "listRow": "list:104",
+   "data": {
+    "name": "Lazair",
+    "reg": "C-LAZA",
+    "dims": {
+     "span": 11.08,
+     "length": 3.73,
+     "height": 2.54
+    },
+    "wings": 1,
+    "gear": "tricycle",
+    "fuelL": 20,
+    "engine": "rotax277_pusher",
+    "nEngines": 2,
+    "seats": 1,
+    "specs": {
+     "empty": 181.48154457953459,
+     "allUp": 275.88154457953453,
+     "Vs": 15.393247348464797,
+     "VCruise": 25.6,
+     "climb": 4.906032983031714,
+     "TORun": 91,
+     "engine": "Rotax 277 (pusher)",
+     "propD": 1.05,
+     "propBlades": 2
+    },
+    "sea": false,
+    "heroProp": "disc",
+    "pxPerM": 81.209,
+    "heroWingY": 0.232,
+    "mass": {
+     "rows": [
+      {
+       "key": "fuselage",
+       "name": "Fuselage",
+       "cat": "structure",
+       "kg": 16.54,
+       "x": 1.052,
+       "payload": false
+      },
+      {
+       "key": "engine",
+       "name": "Engines",
+       "cat": "engine",
+       "kg": 60,
+       "x": 0.36,
+       "payload": false
+      },
+      {
+       "key": "install",
+       "name": "Installation",
+       "cat": "engine",
+       "kg": 4.8,
+       "x": 0.36,
+       "payload": false
+      },
+      {
+       "key": "prop",
+       "name": "Propellers",
+       "cat": "engine",
+       "kg": 1.49,
+       "x": 0.36,
+       "payload": false
+      },
+      {
+       "key": "mount",
+       "name": "Engine mount",
+       "cat": "engine",
+       "kg": 11.05,
+       "x": 0.36,
+       "payload": false
+      },
+      {
+       "key": "wings",
+       "name": "Wings",
+       "cat": "structure",
+       "kg": 25.4,
+       "x": 0.943,
+       "payload": false
+      },
+      {
+       "key": "bracing",
+       "name": "Struts & bracing",
+       "cat": "structure",
+       "kg": 10.76,
+       "x": 0.942,
+       "payload": false
+      },
+      {
+       "key": "stol",
+       "name": "STOL kit",
+       "cat": "structure",
+       "kg": 1.2,
+       "x": 0.945,
+       "payload": false
+      },
+      {
+       "key": "tail",
+       "name": "Tail",
+       "cat": "structure",
+       "kg": 1.91,
+       "x": 5.138,
+       "payload": false
+      },
+      {
+       "key": "gearMain",
+       "name": "Main gear",
+       "cat": "gear",
+       "kg": 16.77,
+       "x": 2.363,
+       "payload": false
+      },
+      {
+       "key": "gearAux",
+       "name": "Nose gear",
+       "cat": "gear",
+       "kg": 5.76,
+       "x": 0.021,
+       "payload": false
+      },
+      {
+       "key": "cabin",
+       "name": "Crew & passengers",
+       "cat": "load",
+       "kg": 80,
+       "x": 0.768,
+       "payload": true
+      },
+      {
+       "key": "vessel",
+       "name": "Tank",
+       "cat": "engine",
+       "kg": 3.85,
+       "x": 0.868,
+       "payload": false
+      },
+      {
+       "key": "fuel",
+       "name": "Fuel",
+       "cat": "load",
+       "kg": 14.4,
+       "x": 0.868,
+       "payload": true
+      },
+      {
+       "key": "panel",
+       "name": "Instruments",
+       "cat": "systems",
+       "kg": 0.81,
+       "x": 0,
+       "payload": false
+      },
+      {
+       "key": "outfit",
+       "name": "Cowl, windows, controls",
+       "cat": "outfit",
+       "kg": 14.34,
+       "x": 0.804,
+       "payload": false
+      },
+      {
+       "key": "furnish",
+       "name": "Seats & trim",
+       "cat": "interior",
+       "kg": 3.5,
+       "x": 0.768,
+       "payload": false
+      },
+      {
+       "key": "paint",
+       "name": "Paint",
+       "cat": "finish",
+       "kg": 3.25,
+       "x": 1.422,
+       "payload": false
+      }
+     ],
+     "M": 275.83,
+     "cg": 0.8199,
+     "steps": [
+      [
+       "empty",
+       {
+        "m": 181.43,
+        "x": 0.8389
+       }
+      ],
+      [
+       "+ crew",
+       {
+        "m": 261.43,
+        "x": 0.8172
+       }
+      ],
+      [
+       "+ fuel",
+       {
+        "m": 275.83,
+        "x": 0.8199
+       }
+      ],
+      [
+       "+ cargo",
+       {
+        "m": 275.83,
+        "x": 0.8199
+       }
+      ]
+     ],
+     "noFuel": {
+      "m": 261.43,
+      "x": 0.8172
+     },
+     "mtow": 275.8,
+     "bal": {
+      "npX": 0.9798,
+      "cBar": 1.19,
+      "sm": 0.1344,
+      "cgX": 0.8198
+     },
+     "bands": {
+      "comfy": 0.05,
+      "noseHeavy": 0.4
+     },
+     "seats": 1,
+     "occKg": 80,
+     "fuelFull": 14.4,
+     "xNodes": [
+      0,
+      3.963
+     ],
+     "v": 1
+    }
+   },
+   "pics": {
+    "hero": "list_104/hero.webp",
+    "above": "list_104/above.webp",
+    "side": "list_104/side.webp",
+    "plan": "list_104/plan.webp",
+    "front": "list_104/front.webp",
+    "cutaway": "list_104/cutaway.webp"
+   }
+  },
+  "list:105": {
+   "name": "Mini-Max",
+   "file": "",
+   "listFile": "builds/player/minimax_2026-12-04.json",
+   "listRow": "list:105",
+   "data": {
+    "name": "Mini-Max",
+    "reg": "MINI86",
+    "dims": {
+     "span": 7.62,
+     "length": 4.77,
+     "height": 2.44
+    },
+    "wings": 1,
+    "gear": "taildragger",
+    "fuelL": 22,
+    "engine": "rotax582_ivo",
+    "nEngines": 1,
+    "seats": 1,
+    "specs": {
+     "empty": 188.52688843095885,
+     "allUp": 284.36688843095897,
+     "Vs": 16.620668270195797,
+     "VCruise": 33.8,
+     "climb": 6.004143489159591,
+     "TORun": 85,
+     "engine": "Rotax 582 + 2.62 red.",
+     "propD": 1.72,
+     "propBlades": 2,
+     "trimFail": "out of reach"
+    },
+    "sea": false,
+    "heroProp": "disc",
+    "pxPerM": 118.095,
+    "heroWingY": 0.343,
+    "mass": {
+     "rows": [
+      {
+       "key": "fuselage",
+       "name": "Fuselage",
+       "cat": "structure",
+       "kg": 24.52,
+       "x": 1.417,
+       "payload": false
+      },
+      {
+       "key": "engine",
+       "name": "Engine",
+       "cat": "engine",
+       "kg": 43,
+       "x": -0.352,
+       "payload": false
+      },
+      {
+       "key": "install",
+       "name": "Installation",
+       "cat": "engine",
+       "kg": 3.44,
+       "x": -0.352,
+       "payload": false
+      },
+      {
+       "key": "prop",
+       "name": "Propeller",
+       "cat": "engine",
+       "kg": 2.56,
+       "x": -0.352,
+       "payload": false
+      },
+      {
+       "key": "mount",
+       "name": "Engine mount",
+       "cat": "engine",
+       "kg": 2.61,
+       "x": -0.352,
+       "payload": false
+      },
+      {
+       "key": "wings",
+       "name": "Wings",
+       "cat": "structure",
+       "kg": 42.4,
+       "x": 0.868,
+       "payload": false
+      },
+      {
+       "key": "bracing",
+       "name": "Struts & bracing",
+       "cat": "structure",
+       "kg": 11.55,
+       "x": 0.663,
+       "payload": false
+      },
+      {
+       "key": "tail",
+       "name": "Tail",
+       "cat": "structure",
+       "kg": 10.19,
+       "x": 3.602,
+       "payload": false
+      },
+      {
+       "key": "gearMain",
+       "name": "Main gear",
+       "cat": "gear",
+       "kg": 13.18,
+       "x": 0.397,
+       "payload": false
+      },
+      {
+       "key": "gearAux",
+       "name": "Tail wheel",
+       "cat": "gear",
+       "kg": 4.17,
+       "x": 3.871,
+       "payload": false
+      },
+      {
+       "key": "cabin",
+       "name": "Crew & passengers",
+       "cat": "load",
+       "kg": 80,
+       "x": 0.808,
+       "payload": true
+      },
+      {
+       "key": "vessel",
+       "name": "Tank",
+       "cat": "engine",
+       "kg": 3.96,
+       "x": 0.117,
+       "payload": false
+      },
+      {
+       "key": "fuel",
+       "name": "Fuel",
+       "cat": "load",
+       "kg": 15.84,
+       "x": 0.117,
+       "payload": true
+      },
+      {
+       "key": "panel",
+       "name": "Instruments",
+       "cat": "systems",
+       "kg": 1.4,
+       "x": 0,
+       "payload": false
+      },
+      {
+       "key": "outfit",
+       "name": "Cowl, windows, controls",
+       "cat": "outfit",
+       "kg": 19.07,
+       "x": 0.596,
+       "payload": false
+      },
+      {
+       "key": "furnish",
+       "name": "Seats & trim",
+       "cat": "interior",
+       "kg": 3,
+       "x": 0.808,
+       "payload": false
+      },
+      {
+       "key": "paint",
+       "name": "Paint",
+       "cat": "finish",
+       "kg": 3.48,
+       "x": 1.358,
+       "payload": false
+      }
+     ],
+     "M": 284.37,
+     "cg": 0.7195,
+     "steps": [
+      [
+       "empty",
+       {
+        "m": 188.53,
+        "x": 0.7325
+       }
+      ],
+      [
+       "+ crew",
+       {
+        "m": 268.53,
+        "x": 0.755
+       }
+      ],
+      [
+       "+ fuel",
+       {
+        "m": 284.37,
+        "x": 0.7195
+       }
+      ],
+      [
+       "+ cargo",
+       {
+        "m": 284.37,
+        "x": 0.7195
+       }
+      ]
+     ],
+     "noFuel": {
+      "m": 268.53,
+      "x": 0.755
+     },
+     "mtow": 284.4,
+     "bal": {
+      "npX": 0.8968,
+      "cBar": 1.37,
+      "sm": 0.1296,
+      "cgX": 0.7193
+     },
+     "bands": {
+      "comfy": 0.05,
+      "noseHeavy": 0.4
+     },
+     "seats": 1,
+     "occKg": 80,
+     "fuelFull": 15.84,
+     "xNodes": [
+      -0.517,
+      3.973
+     ],
+     "v": 1
+    }
+   },
+   "pics": {
+    "hero": "list_105/hero.webp",
+    "above": "list_105/above.webp",
+    "side": "list_105/side.webp",
+    "plan": "list_105/plan.webp",
+    "front": "list_105/front.webp",
+    "cutaway": "list_105/cutaway.webp"
+   }
+  },
+  "list:106": {
+   "name": "Spitfire (WIP)",
+   "file": "",
+   "listFile": "builds/player/spitfire_wip_2026-12-04.json",
+   "listRow": "list:106",
+   "data": {
+    "name": "Spitfire (WIP)",
+    "reg": "RA   GE",
+    "dims": {
+     "span": 11.26,
+     "length": 9.4,
+     "height": 3.46
+    },
+    "wings": 1,
+    "gear": "taildragger",
+    "fuelL": 319,
+    "engine": "merlin66_rotol4",
+    "nEngines": 1,
+    "seats": 1,
+    "specs": {
+     "empty": 1825.3028929019388,
+     "allUp": 2486.9828929019395,
+     "Vs": 33.49124729079793,
+     "VCruise": 73.9,
+     "climb": 21.927770900240144,
+     "TORun": 167,
+     "engine": "Rolls-Royce Merlin 66",
+     "propD": 3.11,
+     "propBlades": 4
+    },
+    "sea": false,
+    "heroProp": "disc",
+    "pxPerM": 79.925,
+    "heroWingY": 0.847,
+    "mass": {
+     "rows": [
+      {
+       "key": "fuselage",
+       "name": "Fuselage",
+       "cat": "structure",
+       "kg": 150.78,
+       "x": 1.886,
+       "payload": false
+      },
+      {
+       "key": "engine",
+       "name": "Engine",
+       "cat": "engine",
+       "kg": 744,
+       "x": -1.851,
+       "payload": false
+      },
+      {
+       "key": "install",
+       "name": "Installation",
+       "cat": "engine",
+       "kg": 96.72,
+       "x": -1.851,
+       "payload": false
+      },
+      {
+       "key": "prop",
+       "name": "Propeller",
+       "cat": "engine",
+       "kg": 33.79,
+       "x": -1.851,
+       "payload": false
+      },
+      {
+       "key": "mount",
+       "name": "Engine mount",
+       "cat": "engine",
+       "kg": 9.26,
+       "x": -1.851,
+       "payload": false
+      },
+      {
+       "key": "wings",
+       "name": "Wings",
+       "cat": "structure",
+       "kg": 290.17,
+       "x": -0.063,
+       "payload": false
+      },
+      {
+       "key": "bracing",
+       "name": "Struts & bracing",
+       "cat": "structure",
+       "kg": 58.89,
+       "x": -0.039,
+       "payload": false
+      },
+      {
+       "key": "tail",
+       "name": "Tail",
+       "cat": "structure",
+       "kg": 41.73,
+       "x": 5.008,
+       "payload": false
+      },
+      {
+       "key": "gearMain",
+       "name": "Main gear",
+       "cat": "gear",
+       "kg": 136.68,
+       "x": -0.944,
+       "payload": false
+      },
+      {
+       "key": "gearAux",
+       "name": "Tail wheel",
+       "cat": "gear",
+       "kg": 13.66,
+       "x": 5.228,
+       "payload": false
+      },
+      {
+       "key": "fillet",
+       "name": "fillet",
+       "cat": "structure",
+       "kg": 5.99,
+       "x": 0.112,
+       "payload": false
+      },
+      {
+       "key": "cabin",
+       "name": "Crew & passengers",
+       "cat": "load",
+       "kg": 80,
+       "x": 0.457,
+       "payload": true
+      },
+      {
+       "key": "vessel",
+       "name": "Tank",
+       "cat": "engine",
+       "kg": 12.68,
+       "x": -0.621,
+       "payload": false
+      },
+      {
+       "key": "fuel",
+       "name": "Fuel",
+       "cat": "load",
+       "kg": 229.68,
+       "x": -0.621,
+       "payload": true
+      },
+      {
+       "key": "waterTank",
+       "name": "waterTank",
+       "cat": "structure",
+       "kg": 9.81,
+       "x": 0.318,
+       "payload": false
+      },
+      {
+       "key": "water",
+       "name": "water",
+       "cat": "load",
+       "kg": 332,
+       "x": 0.183,
+       "payload": true
+      },
+      {
+       "key": "panel",
+       "name": "Instruments",
+       "cat": "systems",
+       "kg": 4.5,
+       "x": 0,
+       "payload": false
+      },
+      {
+       "key": "elec",
+       "name": "Electrics",
+       "cat": "systems",
+       "kg": 20.27,
+       "x": -1.021,
+       "payload": false
+      },
+      {
+       "key": "avionics",
+       "name": "Radios",
+       "cat": "systems",
+       "kg": 1,
+       "x": 0,
+       "payload": false
+      },
+      {
+       "key": "outfit",
+       "name": "Cowl, windows, controls",
+       "cat": "outfit",
+       "kg": 123.67,
+       "x": -1.397,
+       "payload": false
+      },
+      {
+       "key": "furnish",
+       "name": "Seats & trim",
+       "cat": "interior",
+       "kg": 63.51,
+       "x": 1.069,
+       "payload": false
+      },
+      {
+       "key": "paint",
+       "name": "Paint",
+       "cat": "finish",
+       "kg": 8.19,
+       "x": 1.258,
+       "payload": false
+      },
+      {
+       "key": "cargo",
+       "name": "Cargo",
+       "cat": "load",
+       "kg": 20,
+       "x": 0.957,
+       "payload": true
+      }
+     ],
+     "M": 2486.98,
+     "cg": -0.5493,
+     "steps": [
+      [
+       "empty",
+       {
+        "m": 2157.3,
+        "x": -0.593
+       }
+      ],
+      [
+       "+ crew",
+       {
+        "m": 2237.3,
+        "x": -0.5555
+       }
+      ],
+      [
+       "+ fuel",
+       {
+        "m": 2466.98,
+        "x": -0.5616
+       }
+      ],
+      [
+       "+ cargo",
+       {
+        "m": 2486.98,
+        "x": -0.5493
+       }
+      ]
+     ],
+     "noFuel": {
+      "m": 2257.3,
+      "x": -0.5421
+     },
+     "mtow": 2414.5,
+     "bal": {
+      "npX": -0.3453,
+      "cBar": 2.125,
+      "sm": 0.096,
+      "cgX": -0.5494
+     },
+     "bands": {
+      "comfy": 0.05,
+      "noseHeavy": 0.4
+     },
+     "seats": 1,
+     "occKg": 80,
+     "fuelFull": 229.68,
+     "xNodes": [
+      -2.463,
+      5.543
+     ],
+     "v": 1
+    }
+   },
+   "pics": {
+    "hero": "list_106/hero.webp",
+    "above": "list_106/above.webp",
+    "side": "list_106/side.webp",
+    "plan": "list_106/plan.webp",
+    "front": "list_106/front.webp",
+    "cutaway": "list_106/cutaway.webp"
+   }
+  },
+  "list:107": {
+   "name": "Chinook STOL",
+   "file": "",
+   "listFile": "builds/player/chinook_stol_2026-12-04.json",
+   "listRow": "list:107",
+   "data": {
+    "name": "Chinook STOL",
+    "reg": "C-IEKP",
+    "dims": {
+     "span": 10.53,
+     "length": 5.56,
+     "height": 2.76
+    },
+    "wings": 1,
+    "gear": "taildragger",
+    "fuelL": 47,
+    "engine": "rotax582_ivo",
+    "nEngines": 1,
+    "seats": 2,
+    "specs": {
+     "empty": 230.06274307540667,
+     "allUp": 353.90274307540636,
+     "Vs": 13.9787418485737,
+     "VCruise": 31.1,
+     "climb": 4.1817588786758275,
+     "TORun": 73,
+     "engine": "Rotax 582 + 2.62 red.",
+     "propD": 1.5,
+     "propBlades": 3,
+     "landing": "without its flap (the flap will not trim)"
+    },
+    "sea": false,
+    "heroProp": "disc",
+    "pxPerM": 85.461,
+    "heroWingY": 0.237,
+    "mass": {
+     "rows": [
+      {
+       "key": "fuselage",
+       "name": "Fuselage",
+       "cat": "structure",
+       "kg": 25.21,
+       "x": 1.646,
+       "payload": false
+      },
+      {
+       "key": "engine",
+       "name": "Engine",
+       "cat": "engine",
+       "kg": 43,
+       "x": 2.367,
+       "payload": false
+      },
+      {
+       "key": "install",
+       "name": "Installation",
+       "cat": "engine",
+       "kg": 3.44,
+       "x": 2.367,
+       "payload": false
+      },
+      {
+       "key": "prop",
+       "name": "Propeller",
+       "cat": "engine",
+       "kg": 2.73,
+       "x": 2.367,
+       "payload": false
+      },
+      {
+       "key": "mount",
+       "name": "Engine mount",
+       "cat": "engine",
+       "kg": 4.25,
+       "x": 2.367,
+       "payload": false
+      },
+      {
+       "key": "wings",
+       "name": "Wings",
+       "cat": "structure",
+       "kg": 26.69,
+       "x": 1.805,
+       "payload": false
+      },
+      {
+       "key": "bracing",
+       "name": "Struts & bracing",
+       "cat": "structure",
+       "kg": 9.53,
+       "x": 1.483,
+       "payload": false
+      },
+      {
+       "key": "stol",
+       "name": "STOL kit",
+       "cat": "structure",
+       "kg": 14.07,
+       "x": 1.55,
+       "payload": false
+      },
+      {
+       "key": "tail",
+       "name": "Tail",
+       "cat": "structure",
+       "kg": 15.1,
+       "x": 4.508,
+       "payload": false
+      },
+      {
+       "key": "gearMain",
+       "name": "Main gear",
+       "cat": "gear",
+       "kg": 29.79,
+       "x": 1.463,
+       "payload": false
+      },
+      {
+       "key": "gearAux",
+       "name": "Tail wheel",
+       "cat": "gear",
+       "kg": 17.34,
+       "x": 5.088,
+       "payload": false
+      },
+      {
+       "key": "cabin",
+       "name": "Crew & passengers",
+       "cat": "load",
+       "kg": 80,
+       "x": 0.734,
+       "payload": true
+      },
+      {
+       "key": "vessel",
+       "name": "Tank",
+       "cat": "engine",
+       "kg": 4.1,
+       "x": 1.24,
+       "payload": false
+      },
+      {
+       "key": "fuel",
+       "name": "Fuel",
+       "cat": "load",
+       "kg": 33.84,
+       "x": 1.24,
+       "payload": true
+      },
+      {
+       "key": "outfit",
+       "name": "Cowl, windows, controls",
+       "cat": "outfit",
+       "kg": 24.67,
+       "x": 1.648,
+       "payload": false
+      },
+      {
+       "key": "furnish",
+       "name": "Seats & trim",
+       "cat": "interior",
+       "kg": 5.5,
+       "x": 1.28,
+       "payload": false
+      },
+      {
+       "key": "paint",
+       "name": "Paint",
+       "cat": "finish",
+       "kg": 4.58,
+       "x": 2.352,
+       "payload": false
+      },
+      {
+       "key": "cargo",
+       "name": "Cargo",
+       "cat": "load",
+       "kg": 10,
+       "x": 1.857,
+       "payload": true
+      }
+     ],
+     "M": 353.84,
+     "cg": 1.7939,
+     "steps": [
+      [
+       "empty",
+       {
+        "m": 230,
+        "x": 2.2413
+       }
+      ],
+      [
+       "+ crew",
+       {
+        "m": 310,
+        "x": 1.8523
+       }
+      ],
+      [
+       "+ fuel",
+       {
+        "m": 343.84,
+        "x": 1.792
+       }
+      ],
+      [
+       "+ cargo",
+       {
+        "m": 353.84,
+        "x": 1.7939
+       }
+      ]
+     ],
+     "noFuel": {
+      "m": 320,
+      "x": 1.8524
+     },
+     "mtow": 433.9,
+     "bal": {
+      "npX": 1.9441,
+      "cBar": 1.13,
+      "sm": 0.1331,
+      "cgX": 1.7936
+     },
+     "bands": {
+      "comfy": 0.05,
+      "noseHeavy": 0.4
+     },
+     "seats": 2,
+     "occKg": 80,
+     "fuelFull": 33.84,
+     "xNodes": [
+      0,
+      5.46
+     ],
+     "v": 1
+    }
+   },
+   "pics": {
+    "hero": "list_107/hero.webp",
+    "above": "list_107/above.webp",
+    "side": "list_107/side.webp",
+    "plan": "list_107/plan.webp",
+    "front": "list_107/front.webp",
+    "cutaway": "list_107/cutaway.webp"
+   }
+  },
+  "list:108": {
+   "name": "Garage Touring Prototype",
+   "file": "",
+   "listFile": "builds/player/garage_touring_prototype_2026-12-04.json",
+   "listRow": "list:108",
+   "data": {
+    "name": "Garage Touring Prototype",
+    "reg": "F-GARA",
+    "dims": {
+     "span": 11.04,
+     "length": 6.82,
+     "height": 2.93
+    },
+    "wings": 1,
+    "gear": "tricycle",
+    "fuelL": 22,
+    "engine": "io360_mccauley",
+    "nEngines": 1,
+    "seats": 4,
+    "specs": {
+     "empty": 551.570581096817,
+     "allUp": 687.4105810968168,
+     "Vs": 23.251450224989348,
+     "VCruise": 52.9,
+     "climb": 8.203734055950715,
+     "TORun": 159,
+     "engine": "Lycoming IO-360-L2A",
+     "propD": 1.91,
+     "propBlades": 2,
+     "landing": "without its flap (the flap will not trim)",
+     "trimFail": "out of reach"
+    },
+    "sea": false,
+    "heroProp": "disc",
+    "pxPerM": 81.506,
+    "heroWingY": 0.32,
+    "mass": {
+     "rows": [
+      {
+       "key": "fuselage",
+       "name": "Fuselage",
+       "cat": "structure",
+       "kg": 83.32,
+       "x": 1.621,
+       "payload": false
+      },
+      {
+       "key": "engine",
+       "name": "Engine",
+       "cat": "engine",
+       "kg": 138,
+       "x": -0.774,
+       "payload": false
+      },
+      {
+       "key": "install",
+       "name": "Installation",
+       "cat": "engine",
+       "kg": 17.94,
+       "x": -0.774,
+       "payload": false
+      },
+      {
+       "key": "prop",
+       "name": "Propeller",
+       "cat": "engine",
+       "kg": 8.74,
+       "x": -0.774,
+       "payload": false
+      },
+      {
+       "key": "mount",
+       "name": "Engine mount",
+       "cat": "engine",
+       "kg": 4.72,
+       "x": -0.774,
+       "payload": false
+      },
+      {
+       "key": "wings",
+       "name": "Wings",
+       "cat": "structure",
+       "kg": 100.03,
+       "x": 1.166,
+       "payload": false
+      },
+      {
+       "key": "bracing",
+       "name": "Struts & bracing",
+       "cat": "structure",
+       "kg": 29.16,
+       "x": 1.116,
+       "payload": false
+      },
+      {
+       "key": "tail",
+       "name": "Tail",
+       "cat": "structure",
+       "kg": 19.09,
+       "x": 5.002,
+       "payload": false
+      },
+      {
+       "key": "gearMain",
+       "name": "Main gear",
+       "cat": "gear",
+       "kg": 24.58,
+       "x": 1.22,
+       "payload": false
+      },
+      {
+       "key": "gearAux",
+       "name": "Nose gear",
+       "cat": "gear",
+       "kg": 10.81,
+       "x": -0.089,
+       "payload": false
+      },
+      {
+       "key": "cabin",
+       "name": "Crew & passengers",
+       "cat": "load",
+       "kg": 80,
+       "x": 0.588,
+       "payload": true
+      },
+      {
+       "key": "vessel",
+       "name": "Tank",
+       "cat": "engine",
+       "kg": 3.96,
+       "x": -0.267,
+       "payload": false
+      },
+      {
+       "key": "fuel",
+       "name": "Fuel",
+       "cat": "load",
+       "kg": 15.84,
+       "x": -0.267,
+       "payload": true
+      },
+      {
+       "key": "panel",
+       "name": "Instruments",
+       "cat": "systems",
+       "kg": 6.4,
+       "x": 0,
+       "payload": false
+      },
+      {
+       "key": "elec",
+       "name": "Electrics",
+       "cat": "systems",
+       "kg": 20.42,
+       "x": -0.479,
+       "payload": false
+      },
+      {
+       "key": "avionics",
+       "name": "Radios",
+       "cat": "systems",
+       "kg": 3.3,
+       "x": 0,
+       "payload": false
+      },
+      {
+       "key": "outfit",
+       "name": "Cowl, windows, controls",
+       "cat": "outfit",
+       "kg": 45.24,
+       "x": 0.498,
+       "payload": false
+      },
+      {
+       "key": "furnish",
+       "name": "Seats & trim",
+       "cat": "interior",
+       "kg": 30.48,
+       "x": 1.297,
+       "payload": false
+      },
+      {
+       "key": "paint",
+       "name": "Paint",
+       "cat": "finish",
+       "kg": 5.38,
+       "x": 1.983,
+       "payload": false
+      },
+      {
+       "key": "cargo",
+       "name": "Cargo",
+       "cat": "load",
+       "kg": 40,
+       "x": 1.738,
+       "payload": true
+      }
+     ],
+     "M": 687.41,
+     "cg": 0.6573,
+     "steps": [
+      [
+       "empty",
+       {
+        "m": 551.57,
+        "x": 0.6156
+       }
+      ],
+      [
+       "+ crew",
+       {
+        "m": 631.57,
+        "x": 0.6121
+       }
+      ],
+      [
+       "+ fuel",
+       {
+        "m": 647.41,
+        "x": 0.5906
+       }
+      ],
+      [
+       "+ cargo",
+       {
+        "m": 687.41,
+        "x": 0.6573
+       }
+      ]
+     ],
+     "noFuel": {
+      "m": 671.57,
+      "x": 0.6791
+     },
+     "mtow": 927.4,
+     "bal": {
+      "npX": 1.165,
+      "cBar": 1.319,
+      "sm": 0.3849,
+      "cgX": 0.6574
+     },
+     "bands": {
+      "comfy": 0.05,
+      "noseHeavy": 0.4
+     },
+     "seats": 4,
+     "occKg": 80,
+     "fuelFull": 15.84,
+     "xNodes": [
+      -1.008,
+      5.37
+     ],
+     "v": 1
+    }
+   },
+   "pics": {
+    "hero": "list_108/hero.webp",
+    "above": "list_108/above.webp",
+    "side": "list_108/side.webp",
+    "plan": "list_108/plan.webp",
+    "front": "list_108/front.webp",
+    "cutaway": "list_108/cutaway.webp"
+   }
+  },
+  "list:109": {
+   "name": "PA-28 Cherokee",
+   "file": "",
+   "listFile": "builds/player/pa28_cherokee_2026-12-04.json",
+   "listRow": "list:109",
+   "data": {
+    "name": "PA-28 Cherokee",
+    "reg": "K96NR",
+    "dims": {
+     "span": 8.94,
+     "length": 7.15,
+     "height": 2.89
+    },
+    "wings": 1,
+    "gear": "tricycle",
+    "fuelL": 65,
+    "engine": "io360_mccauley",
+    "nEngines": 1,
+    "seats": 4,
+    "specs": {
+     "empty": 632.2459264798058,
+     "allUp": 799.0459264798064,
+     "Vs": 24.947988234248008,
+     "VCruise": 56.8,
+     "climb": 6.888412753493747,
+     "TORun": 218,
+     "engine": "Lycoming IO-360-L2A",
+     "propD": 1.91,
+     "propBlades": 2,
+     "landing": "10 % flap (more will not trim)"
+    },
+    "sea": false,
+    "heroProp": "disc",
+    "pxPerM": 100.706,
+    "heroWingY": 0.419,
+    "mass": {
+     "rows": [
+      {
+       "key": "fuselage",
+       "name": "Fuselage",
+       "cat": "structure",
+       "kg": 94.07,
+       "x": 1.592,
+       "payload": false
+      },
+      {
+       "key": "engine",
+       "name": "Engine",
+       "cat": "engine",
+       "kg": 138,
+       "x": -1.114,
+       "payload": false
+      },
+      {
+       "key": "install",
+       "name": "Installation",
+       "cat": "engine",
+       "kg": 17.94,
+       "x": -1.114,
+       "payload": false
+      },
+      {
+       "key": "prop",
+       "name": "Propeller",
+       "cat": "engine",
+       "kg": 8.74,
+       "x": -1.114,
+       "payload": false
+      },
+      {
+       "key": "mount",
+       "name": "Engine mount",
+       "cat": "engine",
+       "kg": 5.84,
+       "x": -1.114,
+       "payload": false
+      },
+      {
+       "key": "wings",
+       "name": "Wings",
+       "cat": "structure",
+       "kg": 97.09,
+       "x": 0.756,
+       "payload": false
+      },
+      {
+       "key": "bracing",
+       "name": "Struts & bracing",
+       "cat": "structure",
+       "kg": 26.02,
+       "x": 0.727,
+       "payload": false
+      },
+      {
+       "key": "tail",
+       "name": "Tail",
+       "cat": "structure",
+       "kg": 19.78,
+       "x": 4.666,
+       "payload": false
+      },
+      {
+       "key": "gearMain",
+       "name": "Main gear",
+       "cat": "gear",
+       "kg": 40.57,
+       "x": 0.868,
+       "payload": false
+      },
+      {
+       "key": "gearAux",
+       "name": "Nose gear",
+       "cat": "gear",
+       "kg": 17.08,
+       "x": -1.021,
+       "payload": false
+      },
+      {
+       "key": "cabin",
+       "name": "Crew & passengers",
+       "cat": "load",
+       "kg": 80,
+       "x": 0.467,
+       "payload": true
+      },
+      {
+       "key": "vessel",
+       "name": "Tank",
+       "cat": "engine",
+       "kg": 5.83,
+       "x": -0.298,
+       "payload": false
+      },
+      {
+       "key": "fuel",
+       "name": "Fuel",
+       "cat": "load",
+       "kg": 46.8,
+       "x": -0.298,
+       "payload": true
+      },
+      {
+       "key": "panel",
+       "name": "Instruments",
+       "cat": "systems",
+       "kg": 6.4,
+       "x": 0,
+       "payload": false
+      },
+      {
+       "key": "elec",
+       "name": "Electrics",
+       "cat": "systems",
+       "kg": 20.73,
+       "x": -0.634,
+       "payload": false
+      },
+      {
+       "key": "avionics",
+       "name": "Radios",
+       "cat": "systems",
+       "kg": 3.3,
+       "x": 0,
+       "payload": false
+      },
+      {
+       "key": "outfit",
+       "name": "Cowl, windows, controls",
+       "cat": "outfit",
+       "kg": 40.06,
+       "x": 0.142,
+       "payload": false
+      },
+      {
+       "key": "furnish",
+       "name": "Seats & trim",
+       "cat": "interior",
+       "kg": 87.06,
+       "x": 0.973,
+       "payload": false
+      },
+      {
+       "key": "paint",
+       "name": "Paint",
+       "cat": "finish",
+       "kg": 5.24,
+       "x": 1.806,
+       "payload": false
+      },
+      {
+       "key": "cargo",
+       "name": "Cargo",
+       "cat": "load",
+       "kg": 40,
+       "x": 1.427,
+       "payload": true
+      }
+     ],
+     "M": 800.55,
+     "cg": 0.4093,
+     "steps": [
+      [
+       "empty",
+       {
+        "m": 633.75,
+        "x": 0.39
+       }
+      ],
+      [
+       "+ crew",
+       {
+        "m": 713.75,
+        "x": 0.3986
+       }
+      ],
+      [
+       "+ fuel",
+       {
+        "m": 760.55,
+        "x": 0.3558
+       }
+      ],
+      [
+       "+ cargo",
+       {
+        "m": 800.55,
+        "x": 0.4093
+       }
+      ]
+     ],
+     "noFuel": {
+      "m": 753.75,
+      "x": 0.4532
+     },
+     "mtow": 1040.6,
+     "bal": {
+      "npX": 0.7111,
+      "cBar": 1.625,
+      "sm": 0.1858,
+      "cgX": 0.4092
+     },
+     "bands": {
+      "comfy": 0.05,
+      "noseHeavy": 0.4
+     },
+     "seats": 4,
+     "occKg": 80,
+     "fuelFull": 46.8,
+     "xNodes": [
+      -1.356,
+      5.297
+     ],
+     "v": 1
+    }
+   },
+   "pics": {
+    "hero": "list_109/hero.webp",
+    "above": "list_109/above.webp",
+    "side": "list_109/side.webp",
+    "plan": "list_109/plan.webp",
+    "front": "list_109/front.webp",
+    "cutaway": "list_109/cutaway.webp"
+   }
+  },
+  "list:110": {
+   "name": "Pipistrel Starter",
+   "file": "",
+   "listFile": "builds/player/pipistrel_starter_2026-12-04.json",
+   "listRow": "list:110",
+   "data": {
+    "name": "Pipistrel Starter",
+    "reg": "F-PIPT",
+    "dims": {
+     "span": 9,
+     "length": 5.58,
+     "height": 2.66
+    },
+    "wings": 1,
+    "gear": "tricycle",
+    "fuelL": null,
+    "engine": "e811_velis",
+    "nEngines": 1,
+    "seats": 2,
+    "specs": {
+     "empty": 284.34488660374603,
+     "allUp": 379.3448866037461,
+     "Vs": 18.54879336576095,
+     "VCruise": 41.5,
+     "climb": 5.8114831256865225,
+     "TORun": 114,
+     "engine": "Pipistrel E-811 (certified)",
+     "propD": 1.62,
+     "propBlades": 2
+    },
+    "sea": false,
+    "heroProp": "disc",
+    "pxPerM": 100.009,
+    "heroWingY": 0.258,
+    "mass": {
+     "rows": [
+      {
+       "key": "fuselage",
+       "name": "Fuselage",
+       "cat": "structure",
+       "kg": 43.94,
+       "x": 1.351,
+       "payload": false
+      },
+      {
+       "key": "engine",
+       "name": "Engine",
+       "cat": "engine",
+       "kg": 53,
+       "x": -0.555,
+       "payload": false
+      },
+      {
+       "key": "install",
+       "name": "Installation",
+       "cat": "engine",
+       "kg": 3.18,
+       "x": -0.555,
+       "payload": false
+      },
+      {
+       "key": "prop",
+       "name": "Propeller",
+       "cat": "engine",
+       "kg": 2.21,
+       "x": -0.555,
+       "payload": false
+      },
+      {
+       "key": "mount",
+       "name": "Engine mount",
+       "cat": "engine",
+       "kg": 3.48,
+       "x": -0.555,
+       "payload": false
+      },
+      {
+       "key": "wings",
+       "name": "Wings",
+       "cat": "structure",
+       "kg": 64.18,
+       "x": 0.736,
+       "payload": false
+      },
+      {
+       "key": "bracing",
+       "name": "Struts & bracing",
+       "cat": "structure",
+       "kg": 16.96,
+       "x": 0.709,
+       "payload": false
+      },
+      {
+       "key": "tail",
+       "name": "Tail",
+       "cat": "structure",
+       "kg": 9.75,
+       "x": 4.36,
+       "payload": false
+      },
+      {
+       "key": "gearMain",
+       "name": "Main gear",
+       "cat": "gear",
+       "kg": 18.9,
+       "x": 1.27,
+       "payload": false
+      },
+      {
+       "key": "gearAux",
+       "name": "Nose gear",
+       "cat": "gear",
+       "kg": 7.72,
+       "x": -0.224,
+       "payload": false
+      },
+      {
+       "key": "cabin",
+       "name": "Crew & passengers",
+       "cat": "load",
+       "kg": 80,
+       "x": 0.685,
+       "payload": true
+      },
+      {
+       "key": "vessel",
+       "name": "Tank",
+       "cat": "engine",
+       "kg": 25.09,
+       "x": 1.216,
+       "payload": false
+      },
+      {
+       "key": "panel",
+       "name": "Instruments",
+       "cat": "systems",
+       "kg": 1.85,
+       "x": 0,
+       "payload": false
+      },
+      {
+       "key": "outfit",
+       "name": "Cowl, windows, controls",
+       "cat": "outfit",
+       "kg": 21.03,
+       "x": 0.815,
+       "payload": false
+      },
+      {
+       "key": "furnish",
+       "name": "Seats & trim",
+       "cat": "interior",
+       "kg": 9,
+       "x": 0.685,
+       "payload": false
+      },
+      {
+       "key": "paint",
+       "name": "Paint",
+       "cat": "finish",
+       "kg": 4.06,
+       "x": 1.45,
+       "payload": false
+      },
+      {
+       "key": "cargo",
+       "name": "Cargo",
+       "cat": "load",
+       "kg": 15,
+       "x": 1.192,
+       "payload": true
+      }
+     ],
+     "M": 379.35,
+     "cg": 0.7419,
+     "steps": [
+      [
+       "empty",
+       {
+        "m": 284.35,
+        "x": 0.7342
+       }
+      ],
+      [
+       "+ crew",
+       {
+        "m": 364.35,
+        "x": 0.7234
+       }
+      ],
+      [
+       "+ fuel",
+       {
+        "m": 364.35,
+        "x": 0.7234
+       }
+      ],
+      [
+       "+ cargo",
+       {
+        "m": 379.35,
+        "x": 0.7419
+       }
+      ]
+     ],
+     "noFuel": {
+      "m": 379.35,
+      "x": 0.7419
+     },
+     "mtow": 459.3,
+     "bal": {
+      "npX": 0.7329,
+      "cBar": 1.241,
+      "sm": -0.0072,
+      "cgX": 0.7419
+     },
+     "bands": {
+      "comfy": 0.05,
+      "noseHeavy": 0.4
+     },
+     "seats": 2,
+     "occKg": 80,
+     "fuelFull": 0,
+     "xNodes": [
+      -0.747,
+      4.567
+     ],
+     "v": 1
+    }
+   },
+   "pics": {
+    "hero": "list_110/hero.webp",
+    "above": "list_110/above.webp",
+    "side": "list_110/side.webp",
+    "plan": "list_110/plan.webp",
+    "front": "list_110/front.webp",
+    "cutaway": "list_110/cutaway.webp"
+   }
+  },
+  "list:111": {
+   "name": "Risen",
+   "file": "",
+   "listFile": "builds/player/risen_2026-12-04.json",
+   "listRow": "list:111",
+   "data": {
+    "name": "Risen",
+    "reg": "N86DN",
+    "dims": {
+     "span": 9.06,
+     "length": 7.29,
+     "height": 2.17
+    },
+    "wings": 1,
+    "gear": "tricycle",
+    "fuelL": 75,
+    "engine": "rotax912is_warp",
+    "nEngines": 1,
+    "seats": 2,
+    "specs": {
+     "empty": 296.64505188101634,
+     "allUp": 445.64505188101623,
+     "Vs": 22.97024413806799,
+     "VCruise": 52.3,
+     "climb": 6.0250969810268975,
+     "TORun": 254,
+     "engine": "Rotax 912 iS",
+     "propD": 1.24,
+     "propBlades": 2,
+     "landing": "without its flap (the flap will not trim)"
+    },
+    "sea": false,
+    "heroProp": "disc",
+    "pxPerM": 99.39,
+    "heroWingY": 0.807,
+    "mass": {
+     "rows": [
+      {
+       "key": "fuselage",
+       "name": "Fuselage",
+       "cat": "structure",
+       "kg": 33.13,
+       "x": 1.628,
+       "payload": false
+      },
+      {
+       "key": "engine",
+       "name": "Engine",
+       "cat": "engine",
+       "kg": 63.6,
+       "x": -0.589,
+       "payload": false
+      },
+      {
+       "key": "install",
+       "name": "Installation",
+       "cat": "engine",
+       "kg": 8.27,
+       "x": -0.589,
+       "payload": false
+      },
+      {
+       "key": "prop",
+       "name": "Propeller",
+       "cat": "engine",
+       "kg": 1.13,
+       "x": -0.589,
+       "payload": false
+      },
+      {
+       "key": "mount",
+       "name": "Engine mount",
+       "cat": "engine",
+       "kg": 3.78,
+       "x": -0.589,
+       "payload": false
+      },
+      {
+       "key": "wings",
+       "name": "Wings",
+       "cat": "structure",
+       "kg": 37.08,
+       "x": 1.035,
+       "payload": false
+      },
+      {
+       "key": "bracing",
+       "name": "Struts & bracing",
+       "cat": "structure",
+       "kg": 8.76,
+       "x": 0.998,
+       "payload": false
+      },
+      {
+       "key": "tail",
+       "name": "Tail",
+       "cat": "structure",
+       "kg": 4.92,
+       "x": 6.589,
+       "payload": false
+      },
+      {
+       "key": "gearMain",
+       "name": "Main gear",
+       "cat": "gear",
+       "kg": 16.95,
+       "x": 1.954,
+       "payload": false
+      },
+      {
+       "key": "gearAux",
+       "name": "Nose gear",
+       "cat": "gear",
+       "kg": 9.12,
+       "x": -0.209,
+       "payload": false
+      },
+      {
+       "key": "cabin",
+       "name": "Crew & passengers",
+       "cat": "load",
+       "kg": 80,
+       "x": 1.485,
+       "payload": true
+      },
+      {
+       "key": "vessel",
+       "name": "Tank",
+       "cat": "engine",
+       "kg": 6.19,
+       "x": 0.199,
+       "payload": false
+      },
+      {
+       "key": "fuel",
+       "name": "Fuel",
+       "cat": "load",
+       "kg": 54,
+       "x": 0.199,
+       "payload": true
+      },
+      {
+       "key": "panel",
+       "name": "Instruments",
+       "cat": "systems",
+       "kg": 3.45,
+       "x": 0,
+       "payload": false
+      },
+      {
+       "key": "elec",
+       "name": "Electrics",
+       "cat": "systems",
+       "kg": 13.96,
+       "x": -0.542,
+       "payload": false
+      },
+      {
+       "key": "avionics",
+       "name": "Radios",
+       "cat": "systems",
+       "kg": 4.5,
+       "x": 1.075,
+       "payload": false
+      },
+      {
+       "key": "outfit",
+       "name": "Cowl, windows, controls",
+       "cat": "outfit",
+       "kg": 41.6,
+       "x": 0.776,
+       "payload": false
+      },
+      {
+       "key": "furnish",
+       "name": "Seats & trim",
+       "cat": "interior",
+       "kg": 36.45,
+       "x": 1.49,
+       "payload": false
+      },
+      {
+       "key": "paint",
+       "name": "Paint",
+       "cat": "finish",
+       "kg": 3.76,
+       "x": 2.195,
+       "payload": false
+      },
+      {
+       "key": "cargo",
+       "name": "Cargo",
+       "cat": "load",
+       "kg": 15,
+       "x": 1.599,
+       "payload": true
+      }
+     ],
+     "M": 445.65,
+     "cg": 0.822,
+     "steps": [
+      [
+       "empty",
+       {
+        "m": 296.65,
+        "x": 0.7174
+       }
+      ],
+      [
+       "+ crew",
+       {
+        "m": 376.65,
+        "x": 0.8804
+       }
+      ],
+      [
+       "+ fuel",
+       {
+        "m": 430.65,
+        "x": 0.795
+       }
+      ],
+      [
+       "+ cargo",
+       {
+        "m": 445.65,
+        "x": 0.822
+       }
+      ]
+     ],
+     "noFuel": {
+      "m": 391.65,
+      "x": 0.9079
+     },
+     "mtow": 522.2,
+     "bal": {
+      "npX": 1.1163,
+      "cBar": 0.993,
+      "sm": 0.2962,
+      "cgX": 0.822
+     },
+     "bands": {
+      "comfy": 0.05,
+      "noseHeavy": 0.4
+     },
+     "seats": 2,
+     "occKg": 80,
+     "fuelFull": 54,
+     "xNodes": [
+      -0.823,
+      6.235
+     ],
+     "v": 1
+    }
+   },
+   "pics": {
+    "hero": "list_111/hero.webp",
+    "above": "list_111/above.webp",
+    "side": "list_111/side.webp",
+    "plan": "list_111/plan.webp",
+    "front": "list_111/front.webp",
+    "cutaway": "list_111/cutaway.webp"
    }
   }
  }

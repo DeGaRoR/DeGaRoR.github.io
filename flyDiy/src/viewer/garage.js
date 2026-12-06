@@ -766,6 +766,7 @@ function garageInit(api) {
   // neither pool unless the lab switch is on (_cage_gear.js RETRACT_LAB: the dev toggle, ?retract=lab)
   const labOk = p => !p.lab || (typeof window.CAGE_RETRACT_LAB === 'function' && (() => { try { return !!window.CAGE_RETRACT_LAB(); } catch (e) { return false; } })());
   const candidates = () => {
+    if (isBeta()) return Promise.resolve([]);   // (BETA: the beta's own plane list only, no candidates)
     if (!candP) {
       candP = (typeof fetch === 'function' ? fetch(CAND_DIR + 'index.json').then(r => (r.ok ? r.json() : null)) : Promise.resolve(null))
         .then(j => (j && Array.isArray(j.planes) ? j.planes.filter(p => p && !p.official && !p.hide && labOk(p) && typeof p.file === 'string' && /^[\w .()-]+\.json$/.test(p.file)) : []),   // official: true = on the Official list, not a candidate (All planes opens it)
@@ -776,7 +777,7 @@ function garageInit(api) {
   };
   // the pool's official rows, on the chooser in their own group (the user 4 Nov: "yes, both on the chooser"); the same door as a candidate
   const officialPool = () => (typeof fetch === 'function' ? fetch(CAND_DIR + 'index.json').then(r => (r.ok ? r.json() : null)) : Promise.resolve(null))
-    .then(j => ((j && j.planes) || []).filter(p => p && p.official && labOk(p)).map(c => Object.assign(candRow(c), { tip: 'official' })), () => []);
+    .then(j => (isBeta() ? [] : ((j && j.planes) || []).filter(p => p && p.official && labOk(p)).map(c => Object.assign(candRow(c), { tip: 'official' }))), () => []);   // (BETA: none)
   const loadCandidate = c => { const w = waitOn(c.name || c.file); return fetch(CAND_DIR + encodeURIComponent(c.file))
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
     // PC6-LIVERIES: a card's own liveries (the file's { liveries, livery }, 66c_livery.js) come with it; no plaque, an empty log
@@ -789,6 +790,19 @@ function garageInit(api) {
   // developer's only. The All planes screen (new_plane.js) reads it. A row opens like a candidate, unnamed with no plaque and an
   // empty log; a stock row as a stock design. A lab row (the seaplane switch, SEA-OFF) shows when the lab is on.
   const LISTS_FILE = 'builds/lists/plane_lists.json';
+  const OFFICIAL_FILE = 'builds/lists/official_planes.json';
+  // BETA: the flag as welcome.js reads it (beta.html: ?beta=1, remembered as flydiy.beta)
+  // (?beta=0 leaves the beta: the remembered flag cleared, as welcome.js does)
+  const isBeta = () => { try { const q = (window.location && window.location.search) || '';
+    // (the user 4 Dec, 'stuck in beta test mode': the beta is the ADDRESS only now - ?beta=1 - and the old remembered flag is cleared)
+    localStorage.removeItem('flydiy.beta');
+    return /[?&]beta=1(&|$)/.test(q); } catch (e) { return false; } };
+  let officialP = null;
+  const officialRows = () => {
+    if (!officialP) officialP = (typeof fetch === 'function' ? fetch(OFFICIAL_FILE).then(r => (r.ok ? r.json() : null)) : Promise.resolve(null))
+      .then(j => (j && Array.isArray(j.rows) ? j.rows.map(Number).filter(Number.isFinite) : null), () => null);
+    return officialP;
+  };
   const PLAYER_CLASSES = ['reproduction', 'story', 'original', 'wip'];
   let listsP = null;
   const planeLists = () => {
@@ -798,7 +812,19 @@ function garageInit(api) {
       listsP.then(l => { if (!l.length) listsP = null; });
     }
     const dev = /dev\.html/.test((window.location && window.location.pathname) || '') || !!(window.WELCOME && window.WELCOME.mode && window.WELCOME.mode.dev);
-    return listsP.then(l => l.filter(p => p && (dev || (PLAYER_CLASSES.includes(p.list) && labOk(p) && !p.rides))).map(p => Object.assign({}, p, { note: dev ? p.note : '', tip: dev ? p.file || '' : '' })));
+    const visible = l => l.filter(p => p && (dev || (PLAYER_CLASSES.includes(p.list) && labOk(p) && !p.rides)));
+    const publicRow = (p, official) => Object.assign({}, p, { official, note: '', tip: '' });
+    if (dev && !isBeta()) return listsP.then(l => visible(l).map(p => Object.assign({}, p, { note: p.note, tip: p.file || '' })));
+    return Promise.all([listsP, officialRows()]).then(([l, ids]) => {
+      if (!ids) return isBeta() ? [] : visible(l).map(p => publicRow(p, false));
+      const by = new Map(l.map(p => [p.n, p]));
+      const official = ids.map(n => by.get(n)).filter(p => p && !p.deleted).map(p => publicRow(p, true));
+      if (isBeta()) return official;
+      const selected = new Set(ids);
+      const wip = visible(l).filter(p => !p.deleted && !selected.has(p.n))
+        .map(p => publicRow(Object.assign({}, p, { list: 'wip' }), false));
+      return official.concat(wip);
+    });
   };
   // CAR (13 Nov; the user's must-land list: "a ROBUST car detection: a vehicle kind on the save/spec, not a guess from its
   // shape ... cars live in builds/lists/vehicles.json ... put apart in the fleet manager"): THE VEHICLES LIST (FLAGSHIP's
@@ -858,6 +884,21 @@ function garageInit(api) {
       // deleted would make Save silently resurrect it.
       if (got.name && lsGet(SLOT + got.name) != null) slotName = got.name;
     } catch (e) {}
+  }
+  // FIRST LOAD = THE PLANE LIST'S CUB (3 Dec, the user: "on first load, what's loading in the garage? Should be the Cub";
+  // then "The wrong Cub is loaded by default, we need the exact one from the plane list"): a FIRST load (no working build
+  // saved on this device) stands THE canon Piper Cub - the plane list's row 1 (F-BCUB), through the list's own door
+  // (openListed: the load card, the join), in the beta AND the game. G770's Cub archetype stays the synchronous boot default
+  // (and the core's GEN_DEFAULT the rigs' and gates'), shown until the file lands. A saved working build always wins. Not on
+  // a rig (webdriver / headless, or an ?intro=0 rig address): their own build is imported over a fresh profile - unless the
+  // address asks for it (?firstcub=1, GATE BETA's). window.GARAGE_FIRST_CUB: the row and file it opened
+  if (typeof window !== 'undefined' && !lsGet(WIP)) {
+    const q = (window.location && window.location.search) || '';
+    const nav = window.navigator || {};
+    const rig = !!(nav.webdriver || /HeadlessChrome/.test(nav.userAgent || '')) || /[?&]intro=0(&|$)/.test(q);
+    if (!rig || /[?&]firstcub=1(&|$)/.test(q))
+      setTimeout(() => { try { planeLists().then(l => { const cub = (l || []).find(p => p && p.n === 1);
+        if (cub && !lsGet(WIP)) { window.GARAGE_FIRST_CUB = { n: cub.n, file: cub.file || null }; openListed(cub); } }); } catch (e) {} }, 0);
   }
 
   // REBUILD, post-panel: the bridge apply plus the WIP autosave the old
@@ -1009,7 +1050,8 @@ function garageInit(api) {
     if (!waitEl && typeof document !== 'undefined' && document.body) {
       waitEl = document.createElement('div');
       waitEl.id = 'gLoadWait'; waitEl.setAttribute('role', 'status');
-      waitEl.style.cssText = 'position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:99999;padding:12px 20px;' +
+      // bottom-left like the bench's cards (GATE CARDS: the user, 8 + 12 Oct, nothing drawn in the middle of the view)
+      waitEl.style.cssText = 'position:fixed;left:calc(var(--ws-left, 0px) + 22px);bottom:22px;z-index:99999;padding:12px 20px;' +
         'border-radius:8px;background:rgba(18,20,24,.9);color:#ece5d6;border:1px solid rgba(255,255,255,.14);' +
         'font:500 14px/1.35 system-ui,sans-serif;letter-spacing:.02em;pointer-events:none;box-shadow:0 6px 24px rgba(0,0,0,.45)';
       document.body.appendChild(waitEl);
@@ -1030,6 +1072,7 @@ function garageInit(api) {
   if (typeof window !== 'undefined') window.GARAGE_LOAD_WAIT = waitOn;
   function loadSpec(s, name, pq, lg, im, lv, rf) {
     spec = whole(s);
+    listedRow = null;                // (RETAKE-PICTURE: a new plane on the stand; openListed sets its row after this)
     slotName = name || '';
     plaque = pq || null;
     log = lg || newLog();
@@ -1432,6 +1475,22 @@ function garageInit(api) {
   if (fileIn)
     fileIn.addEventListener('change', () => readFile(fileIn.files && fileIn.files[0]));
   // THE JSON DOORS, ON THE RIBBON beside the other four verbs
+  // RETAKE-PICTURE (the user 3 Dec: "Petrel, Cessna, the Archaeopteryx, the Electric trainer and 2-3 others have no
+  // pictures"): the plaque's button shoots the stand's plane as the lists' picture - keyed by the list row it was opened
+  // from ('list:<n>', its thumb key), else by its save's name ('mine:<name>'); kept on this device (plane_thumb.js retake)
+  // A saved plane is the player's own ('mine:<name>' first); else the list row it was loaded from, held until the next load
+  // (listedRow is cleared by loadSpec: an autosave's commit() re-merges `spec`, so listed()'s identity test would lose it)
+  const shotKey = () => (slotName ? 'mine:' + slotName : null) || (listedRow && listedRow.row) || null;
+  if ($('pqShot')) $('pqShot').addEventListener('click', () => {
+    const b = $('pqShot'), note = $('pqShotNote'), was = note ? note.textContent : '';
+    const say = (t, ms) => { if (!note) return; note.textContent = t; if (ms) setTimeout(() => { note.textContent = was; }, ms); };
+    const key = shotKey();
+    if (!key) { say('save this plane first: its picture is kept under its name', 4000); return; }
+    if (!window.PLANE_THUMB || !window.PLANE_THUMB.retake) { say('the picture drawer is not loaded', 4000); return; }
+    b.disabled = true; say('shooting...');
+    window.PLANE_THUMB.retake(key).then(okd => { b.disabled = false; say(okd ? 'picture taken - the lists show it now' : 'nothing on the stand to shoot', 4000); },
+      () => { b.disabled = false; say('the picture could not be taken', 4000); });
+  });
   if ($('gExport')) $('gExport').addEventListener('click', exportFile);
   if ($('gExportAll')) $('gExportAll').addEventListener('click', exportAllFile);
   // PHONE IMPORT (the user, 11 Nov, three tries: "nothing happens when clicking on import", Chrome on the phone, the
@@ -1690,7 +1749,7 @@ function garageInit(api) {
       touch, commit, onCommit, exportFile,
       // CANDIDATE OFFICIAL: the pool's index (a promise of its planes), one onto the stand (unnamed, no plaque), and
       // every saved build in one file - the design flow's new-aeroplane cards read the first two
-      planeLists, openListed, officialPool, listed: () => (listedRow && listedRow.spec === spec ? { file: listedRow.file, row: listedRow.row } : null),
+      planeLists, openListed, officialPool, isBeta, shotKey,   // (shotKey: RETAKE-PICTURE) (BETA: the flag, for New Plane and the Fleet) listed: () => (listedRow && listedRow.spec === spec ? { file: listedRow.file, row: listedRow.row } : null),
       // THE FLEET (fleet_screen.js): the saved builds as data and their doors
       fleet: fleetModel, fleetDo: fleetVerbs,
       // THE VEHICLES (A0 for the user, 15 Nov): builds/lists/vehicles.json in its two layers (VEHICLE_KIND.layers; each row's

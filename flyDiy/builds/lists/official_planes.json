@@ -1,0 +1,6 @@
+{
+ "what": "flydiy-official-planes",
+ "v": 1,
+ "note": "The official aircraft roster in the order chosen on 4 Dec 2026. Beta exposes these same rows.",
+ "rows": [1, 2, 8, 9, 10, 12, 25, 41, 47, 50, 53, 54, 61, 85, 97, 6, 13, 17, 18, 21, 22, 23, 27, 26, 57, 58, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111]
+}

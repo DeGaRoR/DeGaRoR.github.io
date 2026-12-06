@@ -165,7 +165,7 @@ if (BUILD) say('  (the page flew the spec as loaded - pilot_trace / tour_real_no
 const day = fl && fl.day ? fl.day : null, wind = day ? day.wind || null : null;
 const winds = (A.flight && A.flight.winds) || [];
 say('');
-say('DAY ' + (day ? (day.date || '?') + ' utc ' + (num(day.utc) ? (day.utc / 3600).toFixed(2) + ' h' : '?') + ', wind ' + (wind ? JSON.stringify(wind) : 'calm (none declared)') + (day.cloudType ? ', clouds ' + day.cloudType + ' ' + day.cloudCover : '') : 'UNKNOWN (no flight record) - the game\'s first day is 8 kt from 250, gust 0.15 (day_clock.js GAME_WIND), unless the player set another'));
+say('DAY ' + (day ? (day.date || '?') + ' utc ' + (num(day.utc) ? (day.utc / 3600).toFixed(2) + ' h' : '?') + ', wind ' + (wind ? JSON.stringify(wind) : 'calm (none declared)') + (day.cloudType ? ', clouds ' + day.cloudType + ' ' + day.cloudCover : '') : 'UNKNOWN (no flight record) - the default Showcase evening starts at 1 kt from 131 degrees, gust 0 (day_clock.js GAME_DAY)'));
 if (winds.length) say('  the day\'s wind in the log: ' + winds.map(w => (w.at / 1000).toFixed(1) + ' s ' + (w.kts != null ? (+w.kts).toFixed(1) : '?') + ' kt from ' + w.dirDeg + (w.gust ? ' gust ' + w.gust : '')).join('; '));
 if (!day) { const sk = (log.events || []).find(e => e[1] === 'sky' && e[3] && e[3].day); if (sk) say('  (the sky event saw the day\'s clouds ' + sk[3].day.cloudType + ' ' + sk[3].day.cloudCover + ' - not the game\'s first day: the player had set a day of their own)'); }
 const D = (fl && fl.damage) || null;
