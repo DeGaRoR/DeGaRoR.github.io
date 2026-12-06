@@ -1,0 +1,300 @@
+[
+ {
+  "view": "noonx_over",
+  "page": "index_before_gfxgamer",
+  "dials": null,
+  "plan": {
+   "local": "2026-09-26 12:45:00 AKDT",
+   "sunEl": 33.5,
+   "moonEl": -30.7,
+   "phase": 0.999,
+   "sea": [
+    0.09,
+    1,
+    600
+   ],
+   "az": -1.658
+  },
+  "still": {
+   "meanY": 0.33502,
+   "meanCode": 141,
+   "skyY": 0.38222,
+   "skyCode": 165.5,
+   "groundY": 0.15728,
+   "groundCode": 93
+  },
+  "light": {
+   "key": "sun",
+   "keyI": 8.869,
+   "keyY": 0.551,
+   "keyDirMoon": false,
+   "hemiI": 1.7,
+   "exposure": 0.92,
+   "moonPhase": 0.999,
+   "moonEl": -30.7,
+   "sunEl": 33.5,
+   "cover": 0,
+   "night": null,
+   "linear": true,
+   "exSched": 0.92,
+   "exBase": 0.92,
+   "eyeK": 1,
+   "ease": {
+    "on": false,
+    "init": false,
+    "ex": 0.92,
+    "tEx": 0.92,
+    "setEx": null,
+    "applies": 19,
+    "writes": 60
+   },
+   "rig": {
+    "manual": false,
+    "exposure": 0.92,
+    "env": "alps"
+   },
+   "inGarage": false,
+   "rt": {
+    "type": 1016,
+    "samples": 8,
+    "meanY": 0.3203,
+    "minG": 0.02147,
+    "distinctG": 2114,
+    "subnormalShare": 0,
+    "zeroShare": 0
+   }
+  },
+  "file": "reports/evidence/MOONLIGHT/noisefloor/noonx_over_index_before_gfxgamer.png"
+ },
+ {
+  "view": "noonx_over_b",
+  "page": "index_before_gfxgamer",
+  "dials": null,
+  "plan": {
+   "local": "2026-09-26 12:45:00 AKDT",
+   "sunEl": 33.5,
+   "moonEl": -30.7,
+   "phase": 0.999,
+   "sea": [
+    0.09,
+    1,
+    600
+   ],
+   "az": -1.658
+  },
+  "still": {
+   "meanY": 0.33502,
+   "meanCode": 141,
+   "skyY": 0.38222,
+   "skyCode": 165.5,
+   "groundY": 0.15728,
+   "groundCode": 93
+  },
+  "light": {
+   "key": "sun",
+   "keyI": 8.869,
+   "keyY": 0.551,
+   "keyDirMoon": false,
+   "hemiI": 1.7,
+   "exposure": 0.92,
+   "moonPhase": 0.999,
+   "moonEl": -30.7,
+   "sunEl": 33.5,
+   "cover": 0,
+   "night": null,
+   "linear": true,
+   "exSched": 0.92,
+   "exBase": 0.92,
+   "eyeK": 1,
+   "ease": {
+    "on": false,
+    "init": false,
+    "ex": 0.92,
+    "tEx": 0.92,
+    "setEx": null,
+    "applies": 19,
+    "writes": 60
+   },
+   "rig": {
+    "manual": false,
+    "exposure": 0.92,
+    "env": "alps"
+   },
+   "inGarage": false,
+   "rt": {
+    "type": 1016,
+    "samples": 8,
+    "meanY": 0.3203,
+    "minG": 0.02147,
+    "distinctG": 2114,
+    "subnormalShare": 0,
+    "zeroShare": 0
+   }
+  },
+  "file": "reports/evidence/MOONLIGHT/noisefloor/noonx_over_b_index_before_gfxgamer.png"
+ },
+ {
+  "view": "noonx_over",
+  "page": "index_before2_gfxgamer",
+  "dials": null,
+  "plan": {
+   "local": "2026-09-26 12:45:00 AKDT",
+   "sunEl": 33.5,
+   "moonEl": -30.7,
+   "phase": 0.999,
+   "sea": [
+    0.09,
+    1,
+    600
+   ],
+   "az": -1.658
+  },
+  "still": {
+   "meanY": 0.335,
+   "meanCode": 141,
+   "skyY": 0.38222,
+   "skyCode": 165.5,
+   "groundY": 0.15726,
+   "groundCode": 93
+  },
+  "light": {
+   "key": "sun",
+   "keyI": 8.869,
+   "keyY": 0.551,
+   "keyDirMoon": false,
+   "hemiI": 1.7,
+   "exposure": 0.92,
+   "moonPhase": 0.999,
+   "moonEl": -30.7,
+   "sunEl": 33.5,
+   "cover": 0,
+   "night": null,
+   "linear": true,
+   "exSched": 0.92,
+   "exBase": 0.92,
+   "eyeK": 1,
+   "ease": {
+    "on": false,
+    "init": false,
+    "ex": 0.92,
+    "tEx": 0.92,
+    "setEx": null,
+    "applies": 19,
+    "writes": 60
+   },
+   "rig": {
+    "manual": false,
+    "exposure": 0.92,
+    "env": "alps"
+   },
+   "inGarage": false,
+   "rt": {
+    "type": 1016,
+    "samples": 8,
+    "meanY": 0.3202,
+    "minG": 0.02147,
+    "distinctG": 2112,
+    "subnormalShare": 0,
+    "zeroShare": 0
+   }
+  },
+  "file": "reports/evidence/MOONLIGHT/noisefloor/noonx_over_index_before2_gfxgamer.png"
+ },
+ {
+  "view": "noonx_over_b",
+  "page": "index_before2_gfxgamer",
+  "dials": null,
+  "plan": {
+   "local": "2026-09-26 12:45:00 AKDT",
+   "sunEl": 33.5,
+   "moonEl": -30.7,
+   "phase": 0.999,
+   "sea": [
+    0.09,
+    1,
+    600
+   ],
+   "az": -1.658
+  },
+  "still": {
+   "meanY": 0.335,
+   "meanCode": 141,
+   "skyY": 0.38222,
+   "skyCode": 165.5,
+   "groundY": 0.15726,
+   "groundCode": 93
+  },
+  "light": {
+   "key": "sun",
+   "keyI": 8.869,
+   "keyY": 0.551,
+   "keyDirMoon": false,
+   "hemiI": 1.7,
+   "exposure": 0.92,
+   "moonPhase": 0.999,
+   "moonEl": -30.7,
+   "sunEl": 33.5,
+   "cover": 0,
+   "night": null,
+   "linear": true,
+   "exSched": 0.92,
+   "exBase": 0.92,
+   "eyeK": 1,
+   "ease": {
+    "on": false,
+    "init": false,
+    "ex": 0.92,
+    "tEx": 0.92,
+    "setEx": null,
+    "applies": 19,
+    "writes": 60
+   },
+   "rig": {
+    "manual": false,
+    "exposure": 0.92,
+    "env": "alps"
+   },
+   "inGarage": false,
+   "rt": {
+    "type": 1016,
+    "samples": 8,
+    "meanY": 0.3202,
+    "minG": 0.02147,
+    "distinctG": 2112,
+    "subnormalShare": 0,
+    "zeroShare": 0
+   }
+  },
+  "file": "reports/evidence/MOONLIGHT/noisefloor/noonx_over_b_index_before2_gfxgamer.png"
+ },
+ {
+  "view": "noonx_over",
+  "dayProof": {
+   "differing": 159954,
+   "maxDelta": 215
+  }
+ },
+ {
+  "view": "noonx_over_b",
+  "dayProof": {
+   "differing": 159953,
+   "maxDelta": 215
+  }
+ },
+ {
+  "view": "noonx_over",
+  "control": "index_before.html",
+  "d": {
+   "differing": 316,
+   "maxDelta": 19
+  }
+ },
+ {
+  "view": "noonx_over",
+  "control": "index_before2.html",
+  "d": {
+   "differing": 367,
+   "maxDelta": 43
+  }
+ }
+]
