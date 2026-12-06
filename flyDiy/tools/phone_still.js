@@ -116,14 +116,11 @@ async function run(o) {
     const frames = async n => { const f0 = await page.evaluate(() => window.__softFrames || 0); await until(n + ' frames', new Function('return (window.__softFrames || 0) >= ' + (f0 + n)), 500); };
     await frames(3);
     R.heap.garage = await heapNow();
-    // --view <name>: the top bar's views button pressed until its title names that framing (the editor camera's presets:
+    // --view <name>: the editor's views door (EDITOR_VIEWS.set - EDITOR-WINS 1c took the top bar's views button) asked for that framing (the editor camera's presets:
     // '3/4 front', 'side', 'plan', 'nose', 'interior' - the interior only with a pilot); the stills are then taken from it
     if (o.view) {
       let got = false;
-      for (let i = 0; i < 7 && !got; i++) {
-        got = await page.evaluate(v => { const b = document.querySelector('#edQuick [data-q=views]'); return !!b && (b.title || '').startsWith('View: ' + v); }, o.view);
-        if (!got) { await page.evaluate(() => { const b = document.querySelector('#edQuick [data-q=views]'); if (b) b.click(); }); await sleep(600); }
-      }
+      got = await page.evaluate(v => !!(window.EDITOR_VIEWS && window.EDITOR_VIEWS.set(v)), o.view);
       log('view', o.view + (got ? '' : ' (not reached)'));
       await frames(40);                                  // the camera's glide to the framing
     }
