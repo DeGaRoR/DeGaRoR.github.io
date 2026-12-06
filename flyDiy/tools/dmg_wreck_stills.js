@@ -150,7 +150,15 @@ async function pageStageW(o) {
   const P = FLIGHT_PROBE, world = P.world(), wait = ms => new Promise(r => setTimeout(r, ms));
   const SW = window.FLYDIY_SIMW, live = () => !!(SW && SW.state().phase === 'live' && SW.state().flight && SW.state().flight.live);
   if (o.kind !== 'trunk') return { err: 'worker: a ' + o.kind + ' case needs the aeroplane turned (only trunk cases under the worker)' };
-  window.FLYDIY_WRECK = true; window.FLYDIY_SKINBREAK = true;
+  // (DMG-DRIVE2's find: a case staged on the last case's wreck - its flight 'over' - ran 0.8 s on the same broken members:
+  // a fresh flight first - the card's own `Fly again` (fullReset) - and none staged on a sim still over)
+  if (P.over() || (P.damage() && (P.damage().crashed || P.damage().over))) {
+    if (!P.over()) P.endFlight('crashed');
+    const g = document.getElementById('bGo'); if (g) g.click();
+    for (let i = 0; i < 80 && (P.over() || (P.damage() && P.damage().crashed)); i++) await wait(250);
+    if (P.over() || (P.damage() && P.damage().crashed)) return { err: 'worker: the wreck of the last case is still flying (the reset did not take) - not staged on it' };
+  }
+  window.FLYDIY_WRECK = !window.__d4bWreckOff; window.FLYDIY_SKINBREAK = true;
   const cond = document.getElementById('selCond');
   if (cond && [...cond.options].some(x => x.value === 'calm') && cond.value !== 'calm') { cond.value = 'calm'; cond.onchange({ target: cond }); }
   // the flight running, hands on, the throttle shut, the brakes off
@@ -185,7 +193,7 @@ async function pageStageW(o) {
   while (performance.now() - t0 < 25000) {
     await new Promise(r => requestAnimationFrame(() => r())); const tn = performance.now(); ms.push(tn - tl); tl = tn;
     P.sim().ctl.thr = 0;
-    const W = window.FLYDIY_WRECK_STATS(), D = P.damage();
+    const W = (window.FLYDIY_WRECK_STATS ? window.FLYDIY_WRECK_STATS() : { bodies: [], parts: [], ms: {} }), D = P.damage();
     const settled = D && D.crashed && W.bodies.every(b => b.asleep) && P.sim().t - simT0 > 4;
     rest = settled ? rest + ms[ms.length - 1] : 0;
     if (rest > 2000) break;
@@ -196,7 +204,7 @@ async function pageStageW(o) {
   return { worker: true, crashed: !!D.crashed, over: !!D.over, reason: D.reason || null, broken: (D.broken || []).length, brokeUp: !!D.brokeUp,
            pageBr: DS && DS.br ? DS.br.length : null, simT: +(P.sim().t - simT0).toFixed(2), wall: Math.round(performance.now() - t0),
            frameMed: q.length ? +q[q.length >> 1].toFixed(1) : null, frameMax: q.length ? +q[q.length - 1].toFixed(1) : null,
-           wreck: window.FLYDIY_WRECK_STATS(), skin: window.FLYDIY_SKINBREAK_STATS() };
+           wreck: (window.FLYDIY_WRECK_STATS ? window.FLYDIY_WRECK_STATS() : { bodies: [], parts: [], ms: {} }), skin: (window.FLYDIY_SKINBREAK_STATS ? window.FLYDIY_SKINBREAK_STATS() : { ms: {} }) };
 }
 async function pageStage(o) {
   // (the DEFAULT mode is the physics worker: a page with a live worker flight is staged there)
@@ -207,7 +215,7 @@ async function pageStage(o) {
   if (!window.__d4bStep) window.__d4bStep = sim.step;
   const step = window.__d4bStep;
   sim.step = () => {};
-  window.FLYDIY_WRECK = true; window.FLYDIY_SKINBREAK = true;
+  window.FLYDIY_WRECK = !window.__d4bWreckOff; window.FLYDIY_SKINBREAK = true;
   // THE WIND OFF while staged (the solver reads world.wind every step, a gust field at sim.t: the same staging at another t
   // was another crash - 2.43 vs 3.11 kJ on the metal Cessna's taxi); back at the run's end (pageRunOn)
   if (!('__d4bWind' in window)) window.__d4bWind = world.wind;
@@ -243,7 +251,10 @@ async function pageStage(o) {
     const hl = Math.hypot(xA[0], xA[2]);
     for (let i = 0; i < n; i++) { p[i*3+1] += ground + 0.3 - y2; v[i*3] = -o.V * xA[0] / hl; v[i*3+1] = -o.sink; v[i*3+2] = -o.V * xA[2] / hl; }
   }
-  sim.ctl.thr = o.thr || 0;
+  // (DMG-DRIVE2's find: the page's own loop writes the controls every frame from the input - input.js write(): ctl.thr =
+  // S.throttle.out - so a throttle set once ran at 0.62 between the steps: hands on, as the worker path, and the controls
+  // zeroed before every step pair in pageRunOn)
+  P.setManual(true); sim.ctl.thr = o.thr || 0; sim.ctl.brake = 0;
   window.__d4bO = o;
   // (the placement held: the page draws it still for the intact census, then pageRunOn steps it)
   if (o.placeOnly) { const raf0 = () => new Promise(r => requestAnimationFrame(() => r())); for (let f = 0; f < 6; f++) await raf0(); return { placed: true }; }
@@ -256,6 +267,7 @@ async function pageRunOn(o) {
   const FRr = window.FLIGHT_REC && window.FLIGHT_REC.rec, C = FRr ? FRr.COLS : null, col = k => C ? C.indexOf(k) : -1;
   let s = 0, settled = 0, t1 = performance.now(); window.__d4bMountT = null;
   for (; s < (o.steps || 1200); s += 2) {
+    sim.ctl.thr = (window.__d4bO && window.__d4bO.thr) || 0;
     const p0 = performance.now(); step(1 / 60); step(1 / 60); const phys = performance.now() - p0;
     await raf();
     const t2 = performance.now(); ms.push(t2 - t1); t1 = t2;
@@ -267,7 +279,7 @@ async function pageRunOn(o) {
     trace.push({ t: +sim.t.toFixed(3), ms: +ms[ms.length - 1].toFixed(1), phys: +phys.toFixed(2), work: v('work'), scene: v('scene'), render: v('render'), shader: v('shader'), shadow: v('shadow'),
       brk: SB2.lastT === sim.t ? +(SB2.last || 0).toFixed(2) : 0, brkRec: SB2.lastT === sim.t ? +(SB2.lastRec || 0).toFixed(2) : 0, brkEv: SB2.lastT === sim.t ? +(SB2.lastEv || 0).toFixed(2) : 0,
       brkPose: SB2.lastT === sim.t ? +(SB2.lastPose || 0).toFixed(2) : 0, wreck: +(WM.frame || 0).toFixed(2), broken: sim.damage().broken.length });
-    const W = window.FLYDIY_WRECK_STATS(), D = sim.damage();
+    const W = (window.FLYDIY_WRECK_STATS ? window.FLYDIY_WRECK_STATS() : { bodies: [], parts: [], ms: {} }), D = sim.damage();
     // (the first engine-mount member to break and when - the coordinator: the mount first, or the strike?)
     if (window.__d4bMountT == null && D.broken.length) { const df = P.def(); for (const bi of D.broken) { const b = sim.beams[bi], ta = df.nodes[b.a].tag || '', tb = df.nodes[b.b].tag || '', ea = /^(ENG|CGE)/.test(ta), eb = /^(ENG|CGE)/.test(tb); if (ea !== eb) { window.__d4bMountT = { t: +sim.t.toFixed(3), member: ta + '-' + tb }; break; } } }
     if ((D.over || (!D.crashed && s > 400)) && W.bodies.every(b => b.asleep)) { if (++settled > 40) break; }
@@ -276,7 +288,7 @@ async function pageRunOn(o) {
   const D = sim.damage(), q = ms.slice().sort((a, b) => a - b);
   return { steps: s, crashed: D.crashed, over: !!D.over, reason: D.reason, broken: D.broken.length, brokeUp: !!D.brokeUp,
     mountFirst: window.__d4bMountT, frameMed: +q[q.length >> 1].toFixed(1), frameP95: +q[Math.floor(q.length * 0.95)].toFixed(1), frameMax: +q[q.length - 1].toFixed(1), trace: o.trace ? trace : undefined,
-    wreck: window.FLYDIY_WRECK_STATS(), skin: window.FLYDIY_SKINBREAK_STATS() };
+    wreck: (window.FLYDIY_WRECK_STATS ? window.FLYDIY_WRECK_STATS() : { bodies: [], parts: [], ms: {} }), skin: (window.FLYDIY_SKINBREAK_STATS ? window.FLYDIY_SKINBREAK_STATS() : { ms: {} }) };
 }
 // THE TEAR CENSUS (the user's review: "why are the wings lacerated like this?"): the members broken (names), the plastic
 // work, the impact's energy; and per wing side (the triangle's rest centroid z in the frame's own coordinates) the
