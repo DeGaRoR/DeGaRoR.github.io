@@ -3676,7 +3676,9 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
       for (const c of (G3 && G3.contacts) || []) {
         if (!c.p) continue;
         const R = c.R || (c.st && c.st.R) || 0.2;
-        wheels.push(Object.assign(pt(c.p), { R: +R.toFixed(4), hw: +(R * prof.hw).toFixed(4),
+        // WS-236: the third wheel's own carcass where it has one (its station's view; absent = the mains')
+        const pw = c.st && c.st.P && c.st.P.whProfile != null && GG && GG.TYRE ? (GG.TYRE[Math.round(+c.st.P.whProfile || 0)] || prof) : prof;
+        wheels.push(Object.assign(pt(c.p), { R: +R.toFixed(4), hw: +(R * pw.hw).toFixed(4),
                                             kind: (c.st && c.st.leg === 3) ? 'T' : 'M' }));
       }
       if (exhaust.length || wheels.length)

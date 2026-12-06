@@ -5034,7 +5034,8 @@ function applyWeather() {
       if (!c.p) continue;
       const p = craft(c.p);
       const R = c.R || (c.st && c.st.R) || 0.2;
-      wheels.push({ x: p[0], y: p[1], z: p[2], R, hw: R * prof.hw,
+      const pw = c.st && c.st.P && c.st.P.whProfile != null && GG && GG.TYRE ? (GG.TYRE[Math.round(+c.st.P.whProfile || 0)] || prof) : prof;   // WS-236
+      wheels.push({ x: p[0], y: p[1], z: p[2], R, hw: R * pw.hw,
                     kind: (c.st && c.st.leg === 3) ? 'T' : 'M' });
     }
   } catch (e) { console.error('weather: wheels', e); }

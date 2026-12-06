@@ -135,6 +135,26 @@ check(STATIONS.length >= 1, 'the default bench has no gear stations');
   check(S2.length === 2 && S2[0].single === false && S2[1].single === true,
         'gearStations: row 2 is the single station whatever its lateral offset');
 }
+// WS-236 (the user 6 Dec): THE THIRD WHEEL'S OWN WHEEL ROWS. Absent, row 2's view reads the mains' rows (a build that
+// never set one draws as before); set, only row 2 reads them; every twin is a row of the third wheel's section
+{
+  const base = Object.assign({}, P0, { s1On: 1, s2On: 1, whProfile: 1, whWide: 1.2, whRim: 2 });
+  const A = GP.gearStations(base);
+  check(GP.THIRD_WHEEL_KEYS.every(k => A[1].P[k] === base[k] && A[0].P[k] === base[k]),
+        'WS-236: absent twins - the third wheel reads the mains\' wheel rows');
+  const B = GP.gearStations(Object.assign({}, base, { s2_whProfile: 2, s2_whWide: 0.8, s2_whRim: 4 }));
+  check(B[1].P.whProfile === 2 && B[1].P.whWide === 0.8 && B[1].P.whRim === 4 && B[0].P.whProfile === 1 && B[0].P.whWide === 1.2 && B[0].P.whRim === 2,
+        'WS-236: set twins - only the third wheel reads them, the mains keep theirs');
+  check(GP.THIRD_WHEEL_KEYS.every(k => !('s2_' + k in P0)), 'WS-236: no twin in the defaults (absent = follows the mains)');
+  const rows = GP.THIRD_WHEEL_ROWS;
+  check(rows.length === GP.THIRD_WHEEL_KEYS.length && rows.every(r => /^s2_wh/.test(r[0]) && r[r.length - 1].follow && r[r.length - 1].when),
+        'WS-236: one twin row per key, each a "follows" row with its own when');
+  const PARTS = require(path.join(__dirname, '_cage_parts.js'));
+  const third = PARTS.partByKey('third'), wheels = PARTS.partByKey('wheels');
+  const keysOf = p => p ? [].concat(...p.groups.map(g => g[1])) : [];
+  check(third && ['s2R', 'skiT', 'gearFoldNose', 'gearShortNose'].concat(rows.map(r => r[0])).every(k => keysOf(third).includes(k)) &&
+        !keysOf(wheels).includes('s2R'), 'WS-236: the third wheel\'s section holds its diameter, its own wheel rows, its ski, its fold, its short leg', third ? '' : 'no parts table');
+}
 
 // build ONE leg of a named family at a station, with its wheel on it
 function buildLeg(legKind, opt) {

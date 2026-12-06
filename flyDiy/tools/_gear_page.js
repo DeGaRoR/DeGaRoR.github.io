@@ -280,6 +280,29 @@ const WHEEL_ROWS = [
   ['extDoorTop', 'rear doors: top edge up (m)', -0.2, 0.2, 0.005, { when: P => +P.extRelief === 4 }],
   ['extDoorOut', 'rear doors: outline outward (m)', -0.2, 0.2, 0.005, { when: P => +P.extRelief === 4 }],
 ];
+// WS-236 (the user 6 Dec: "Third wheel diameter should be in third wheel section, and maybe other parameters relative to
+// third wheel, including the type and the wheel geometry options"): THE THIRD WHEEL'S OWN WHEEL. Each shared wheel row
+// above that shapes a wheel gets a twin `s2_<key>` for row 2 (the tail or nose wheel). ABSENT = it FOLLOWS the mains'
+// row (a "follows" box, ticked), so a build that never set one is drawn and flown exactly as before; unticked it is the
+// third wheel's own. gearLegP lays them over station 2's view (absent: the mains' key reads through). The look of the
+// tyres (whTex, the tread pattern, the dirt) and the brake system (brkHold) stay one row for every wheel.
+const THIRD_WHEEL_KEYS = ['whProfile', 'whSlick', 'whBulge', 'whRibs', 'whRim', 'whRimD', 'whWide', 'whBolts', 'whCap', 'whValve', 'whBrake'];
+// what a shared row reads as when its own key is absent (the generator's own defaults, _gear_gen.js wheel())
+const WHEEL_ABSENT = { whProfile: 0, whSlick: 0, whBulge: 1, whRibs: 3, whRim: 0, whRimD: 0, whWide: 0, whBolts: 6, whCap: 1, whValve: 1, whBrake: 0 };
+const thirdOwn = (P, k) => (P && P['s2_' + k] != null ? P['s2_' + k] : P ? P[k] : null);
+const thirdNotCycle = P => Math.round(+thirdOwn(P, 'whProfile') || 0) !== 3;
+const THIRD_WHEEL_ROWS = WHEEL_ROWS.filter(r => THIRD_WHEEL_KEYS.indexOf(r[0]) >= 0).map(r => {
+  const k = r[0], names = Array.isArray(r[5]) ? r[5] : null, o0 = (names ? r[6] : r[5]) || {};
+  const when = k === 'whProfile' ? (P => +P.s2On > 0)
+    : k === 'whSlick' ? (P => +P.s2On > 0 && Math.round(+thirdOwn(P, 'whProfile') || 0) === 1)
+    : o0.when ? (P => +P.s2On > 0 && thirdNotCycle(P)) : (P => +P.s2On > 0);
+  const opts = { when, follow: () => { const P = window.CAGE_UI && window.CAGE_UI.P; const v = P ? P[k] : null; return v != null ? +v : WHEEL_ABSENT[k]; },
+                 followTitle: 'follows the main wheels’ row - untick to give the third wheel its own' };
+  const row = ['s2_' + k, r[1], r[2], r[3], r[4]];
+  if (names) row.push(names);
+  row.push(opts);
+  return row;
+});
 
 const PRESETS = {
   // stations sited on the REAL fuselage and tuned here until the CG
@@ -318,6 +341,8 @@ const gearDefaults = () => JSON.parse(JSON.stringify(DEF));
 const gearLegP = (P, i) => {
   const o = Object.create(P);
   for (const k of LEG_KEYS) o[k] = P['s' + i + '_' + k];
+  // WS-236: the third wheel's own wheel rows, where set (absent: the mains' row reads through the overlay)
+  if (i === 2) for (const k of THIRD_WHEEL_KEYS) { const v = P['s2_' + k]; if (v != null) o[k] = v; }
   return o;
 };
 
@@ -359,6 +384,6 @@ const gearStations = P => {
   return out;
 };
 
-window.GEAR_PAGE = { DEF, LEG_ROWS, LEG_KEYS, LEGS, STEERS, TW_STEERS, WHEEL_ROWS,
+window.GEAR_PAGE = { DEF, LEG_ROWS, LEG_KEYS, LEGS, STEERS, TW_STEERS, WHEEL_ROWS, THIRD_WHEEL_ROWS, THIRD_WHEEL_KEYS,
                      PRESETS, gearDefaults, gearLegP, gearStations, vDownOf, vTipOf };
 })();

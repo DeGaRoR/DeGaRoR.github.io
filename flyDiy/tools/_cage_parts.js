@@ -1182,13 +1182,12 @@ const CAGE_PARTS = [
       ['trailing link', ['s1_lvArm', 's1_lvAng', 's1_lvComp', 's1_lvTop', 's1_lvReach', 's1_lvStat', 's1_lvLegW', 's1_lvRootAng', 's1_lvBoot', 's1_lvJoint',
                          'gearLvPos']],
       // RETRACT-1: the retractable gear (a tricycle's; the mains are what it is mostly about)
-      ['retraction', ['gearRetract', 'gearRetT', 'gearRetAct', 'gearPos', 'gearRetFrac', 'gearWellCut', 'gearLegDoor', 'gearDoors', 'gearNacFit', 'gearNacPod', 'gearShort', 'gearShortNose', 'gearKneeDoor']],
+      ['retraction', ['gearRetract', 'gearRetT', 'gearRetAct', 'gearPos', 'gearRetFrac', 'gearWellCut', 'gearLegDoor', 'gearDoors', 'gearNacFit', 'gearNacPod', 'gearShort', 'gearKneeDoor']],
       // G1: the fold - the mains' preset or custom turns, the nose's
-      ['fold', ['gearFold', 'gm1Ax', 'gm1Ang', 'gm2Ax', 'gm2Ang', 'gmTwist',
-                'gearFoldNose', 'gn1Ax', 'gn1Ang', 'gn2Ax', 'gn2Ang', 'gnTwist']],
+      ['fold', ['gearFold', 'gm1Ax', 'gm1Ang', 'gm2Ax', 'gm2Ang', 'gmTwist']],   // (WS-236: the nose's fold rows are the third wheel's)
       // SKIS (13 Nov): the ski gear on these legs - the kind, the planform (the SS2300's by default), the rig, the finish
       ['skis', ['gearSki', 'skiL', 'skiW', 'skiTip', 'skiAt', 'skiInc', 'skiSkin', 'skiBeam', 'skiNotchAt', 'skiProt',
-                'skiMat', 'skiColor', 'skiHeelW', 'skiT', 'skiTL', 'skiTW', 'skiPos']],
+                'skiMat', 'skiColor', 'skiHeelW', 'skiPos']],   // (WS-236: the tail / nose ski is the third wheel's)
     ] },
 
   // THE FLOATS (H2, G389): one part, both pontoons and their struts; the
@@ -1239,6 +1238,14 @@ const CAGE_PARTS = [
                   's2_twStyle', 's2_twPostLen', 's2_twPostD', 's2_twGuard', 's2_twNode']],
       // WILGA-GEAR: the station's copy of the trailing-link rows (the leg row offers the kind on the mains only)
       ['trailing link', ['s2_lvArm', 's2_lvAng', 's2_lvComp', 's2_lvTop', 's2_lvReach', 's2_lvStat', 's2_lvLegW', 's2_lvRootAng', 's2_lvBoot', 's2_lvJoint']],
+      // WS-236 (the user 6 Dec: "Third wheel diameter should be in third wheel section, and maybe other parameters relative
+      // to third wheel, including the type and the wheel geometry options"): every row that drives only the tail / nose wheel
+      // - its diameter, its own wheel (the s2_wh* twins: absent = they follow the mains' rows), its ski, its fold, its short leg
+      ['wheel', ['s2R', 's2_whProfile', 's2_whSlick', 's2_whBulge', 's2_whRibs', 's2_whRim', 's2_whRimD', 's2_whWide',
+                 's2_whBolts', 's2_whCap', 's2_whValve', 's2_whBrake']],
+      ['ski', ['skiT', 'skiTL', 'skiTW']],
+      ['fold', ['gearFoldNose', 'gn1Ax', 'gn1Ang', 'gn2Ax', 'gn2Ang', 'gnTwist']],
+      ['retraction', ['gearShortNose']],
     ] },
 
   // 2026-09-04 (the user: "the wheel is a child of suspension"): under the mains
@@ -1249,7 +1256,7 @@ const CAGE_PARTS = [
              count: ['whRibs', 'whBolts'], at: 'every station' },
     groups: [
       // the radii, one per station — the wheel's own size, filed with the wheel
-      ['size', ['s1R', 's2R']],
+      ['size', ['s1R']],   // (WS-236: s2R, the third wheel's diameter, is in the third wheel's own section)
       ['carcass', ['whProfile', 'whSlick', 'whBulge', 'whRibs']],
       ['rim', ['whRim', 'whRimD', 'whWide', 'whBolts', 'whCap', 'whValve', 'whBrake', 'brkHold', 'whTex', 'whTexPat', 'whTexDirt']],
       ['boom wheels outboard', ['twBoomOut']],   // CAR-4
