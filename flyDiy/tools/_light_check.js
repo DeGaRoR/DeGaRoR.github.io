@@ -291,14 +291,23 @@ check(/LIGHT_RIG\.groundBounce\(\)/.test(world) &&
 // the pass that already walks the imagery for the splat's normalisation (G485).
 {
   const sky = read('sky_light.js'), splat = read('splat_ground.js'), panel = read('dev_panel.js');
-  check(/function groundHalf[(]key, hemi, dirY, alb, gb, gain[)]/.test(sky),
+  check(/function groundHalf[(]key, hemi, dirY, alb, gb, gain, keyT[)]/.test(sky),
         'sky_light no longer owns ONE groundHalf - the derivation has been copied somewhere');
+  // THE CLOUD IS ON THE BOUNCE'S KEY TERM (2026-09-22). The world does not dim its sun under cloud
+  // (the deck shadows it per pixel in the shader, no keyGain), so the bounce read the clear-sky key
+  // whole: measured at cover 1.0 stratus, sunT 0.12, the bounce went UP 6 % and stayed sun-warm.
+  check(/Math[.]max[(]0, dirY[)] [*] kT/.test(sky) && /const kT = [(]keyT == null/.test(sky),
+        'the bounce no longer scales its key term by the cloud transmittance - a thick overcast would not dim it');
+  check(/o[.]gndGain, o[.]cloudT[)]/.test(sky), 'applyDay no longer hands the cloud transmittance to groundHalf');
+  check(/const cloudTAtEye = [(][)] =>/.test(world) && /R[.]gndGain, cloudTAtEye[(][)][)]/.test(world) &&
+        /const cT = cloudTAtEye[(][)];/.test(world),
+        'the world asks for the cloud transmittance in more than one way, or the manual rig row does not ask at all');
   check((sky.match(/hemi[.]groundColor[.]setRGB[(]/g) || []).length === 1,
         'the ground term is written from more than one place in sky_light');
   check(/kc[.]r [*] kI [+] sc[.]r [*] hI/.test(sky) && /key[.]intensity [*] Math[.]max[(]0, dirY[)]/.test(sky),
         'the ground half is no longer albedo x (key x cos + sky) - the physics has been rewritten');
   check(/groundHalf, calibrate/.test(sky), 'SKY_LIGHT no longer publishes groundHalf (rigApply needs it)');
-  check(/SKY_LIGHT[.]groundHalf[(]sun, hemi, SUN[.]y, alb, gb, R[.]gndGain[)]/.test(world),
+  check(/SKY_LIGHT[.]groundHalf[(]sun, hemi, SUN[.]y, alb, gb, R[.]gndGain, cloudTAtEye[(][)][)]/.test(world),
         'the MANUAL rig path no longer derives the ground half - a row with the sun by hand would keep the hex');
   check(/if [(][!]done[)] hemi[.]groundColor[.]setHex[(]R[.]hemiGnd[)][.]multiplyScalar[(]gb[)];/.test(world) &&
         /else if [(]hemi[.]groundColor && hemi[.]groundColor[.]setHex && o[.]hemiGnd != null[)]/.test(sky),
@@ -520,6 +529,9 @@ if (process.argv.includes('--selftest')) {
     ['the ground half stops being derived', world,
       s => s.replace('gndAlb: rigCur.gndDerive === false ? null : worldAlbedo(),', 'gndAlb: null,'),
       s => !/gndAlb: rigCur[.]gndDerive === false [?] null : worldAlbedo[(][)]/.test(s)],
+    ['the cloud comes off the bounce', sky,
+      s => s.replace('Math.max(0, dirY) * kT', 'Math.max(0, dirY)'),
+      s => !/Math[.]max[(]0, dirY[)] [*] kT/.test(s)],
     ['the manual rig path keeps the hex', world,
       s => s.replace(/const done = [(]typeof SKY_LIGHT[^;]*;/, 'const done = false;'),
       s => !/SKY_LIGHT[.]groundHalf[(]sun, hemi, SUN[.]y/.test(s)],

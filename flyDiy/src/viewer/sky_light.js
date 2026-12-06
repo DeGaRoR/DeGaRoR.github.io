@@ -52,11 +52,21 @@ var SKY_LIGHT = (function () {
   // ONE implementation of the derivation documented at its call site: both the day's pass and a
   // MANUAL rig row (render_world rigApply, where the sliders place the sun by hand and applyDay
   // never runs) must get the same answer, so neither of them owns the arithmetic.
-  function groundHalf(key, hemi, dirY, alb, gb, gain) {
+  // keyT: THE CLOUD'S TRANSMITTANCE ON THE KEY, for the bounce only (2026-09-22, the climate
+  // session asked whether a thick overcast already flattens this - it did not). The WORLD does not
+  // dim its sun under cloud: the deck shadows it PER PIXEL in the shader (render_world passes no
+  // keyGain), so key.intensity is the clear-sky value at every cover, and the bounce was reading it
+  // whole. Measured at cover 1.0 stratus with the sun at 12 % transmittance: the bounce went UP 6 %
+  // (the hemisphere's boost raised the sky term) and its hue did not move at all - where the real
+  // thing goes dim, flat and grey. So the key term alone is scaled here. A caller that instead puts
+  // the cloud on key.intensity (the shed's keyGain) must NOT also pass keyT, or it pays twice; the
+  // shed never reaches this function anyway - it hands applyDay no hemisphere.
+  function groundHalf(key, hemi, dirY, alb, gb, gain, keyT) {
     if (!key || !hemi || !hemi.groundColor || !hemi.groundColor.setRGB || !alb) return false;
     if (!(alb[0] + alb[1] + alb[2] > 0)) return false;
     const gg = (gb != null ? gb : 1) * (gain != null ? gain : 1);
-    const hI = Math.max(1e-9, hemi.intensity), kI = key.intensity * Math.max(0, dirY);
+    const kT = (keyT == null || !(keyT >= 0)) ? 1 : Math.min(1, keyT);
+    const hI = Math.max(1e-9, hemi.intensity), kI = key.intensity * Math.max(0, dirY) * kT;
     const kc = key.color, sc = hemi.color;
     const c = v => Math.min(4, Math.max(0, v));       // a ground brighter than 4x the sky is snow at noon, and past that it is a bug
     hemi.groundColor.setRGB(c(alb[0] * (kc.r * kI + sc.r * hI) / hI * gg),
@@ -127,7 +137,7 @@ var SKY_LIGHT = (function () {
       // gb (LIGHT_RIG.groundBounce) is still the occlusion, and it is still a judgement: an
       // unoccluded hemisphere of lit ground is right for an aeroplane over an open field and
       // generous for a valley floor or a forest.
-      if (groundHalf(key, hemi, dir[1], o.gndAlb, o.gb, o.gndGain)) { /* derived (one implementation, below) */ }
+      if (groundHalf(key, hemi, dir[1], o.gndAlb, o.gb, o.gndGain, o.cloudT)) { /* derived (one implementation, below) */ }
       else if (hemi.groundColor && hemi.groundColor.setHex && o.hemiGnd != null) {
         // no world albedo (no imagery and no classifier - the bench's stub scenes): the row's hex
         hemi.groundColor.setHex(o.hemiGnd).multiplyScalar(o.gb != null ? o.gb : 1);

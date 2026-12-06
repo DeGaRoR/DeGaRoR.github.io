@@ -734,6 +734,10 @@ function buildWorldScene(scene, world, renderer, camera, shedDims) {
     FAR.on.value = 1;
     coverRender(eye);
   };
+  // the cloud deck's transmittance on the sun AT THE EYE - the one expression, so the day's pass and
+  // a manual rig row ask the same question (the bounce's key term is scaled by it: sky_light groundHalf)
+  const cloudTAtEye = () => ((typeof CLOUDS !== 'undefined' && CLOUDS.sunT)
+    ? CLOUDS.sunT(camera.position.x, camera.position.y, camera.position.z) : 1);
   const hemiLight = () => {
     const h = new THREE.HemisphereLight(C(RIG.skyCol), C(RIG.gndCol), RIG.hemi * LIGHT_UNIT);
     h.groundColor.multiplyScalar(gb);      // occluded, like every bounce here
@@ -4819,7 +4823,7 @@ function buildWorldScene(scene, world, renderer, camera, shedDims) {
       // sunI / hemi / exposure are GAINS on the alps anchors they were judged against
       // CLOUDS C3: under a cloud the diffuse light rises as the sun is lost (the sun itself is shadowed per
       // pixel by the splice; the hemisphere is one light, so it takes the layer's transmittance at the eye)
-      const cT = (typeof CLOUDS !== 'undefined' && CLOUDS.sunT) ? CLOUDS.sunT(camera.position.x, camera.position.y, camera.position.z) : 1;
+      const cT = cloudTAtEye();
       SKY_LIGHT.applyDay(day, { key: sun, hemi, scene, renderer, unit: LIGHT_UNIT,
         sunGain: RIG.sun / 2.8, hemiBoost: RIG.hemi / 0.274 * (typeof CLOUDS !== 'undefined' && CLOUDS.hemiUnder ? CLOUDS.hemiUnder(cT) : 1), exposureK: rigCur.exposure / 0.92,
         gndAlb: rigCur.gndDerive === false ? null : worldAlbedo(),                     // THE GROUND HALF IS DERIVED (sky_light groundHalf: albedo x what falls on it); off, or no albedo, falls back to the row's hex
@@ -4922,7 +4926,7 @@ function buildWorldScene(scene, world, renderer, camera, shedDims) {
       // then. The hex is what is left when the world has no albedo to derive from.
       const alb = R.gndDerive === false ? null : worldAlbedo();
       const done = (typeof SKY_LIGHT !== 'undefined' && SKY_LIGHT.groundHalf)
-        ? SKY_LIGHT.groundHalf(sun, hemi, SUN.y, alb, gb, R.gndGain) : false;
+        ? SKY_LIGHT.groundHalf(sun, hemi, SUN.y, alb, gb, R.gndGain, cloudTAtEye()) : false;
       if (!done) hemi.groundColor.setHex(R.hemiGnd).multiplyScalar(gb);
     }
     if (renderer) { if (typeof window !== 'undefined' && window.GFX && window.GFX.setExposure) window.GFX.setExposure(renderer, R.exposure); else renderer.toneMappingExposure = R.exposure; }
