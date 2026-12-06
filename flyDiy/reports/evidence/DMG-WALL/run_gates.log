@@ -1,0 +1,20 @@
+boxlock: CPU battery taken by DMG-WALL
+tools/dmg_wall_gates.sh: line 13: reports/evidence/DMG-WALL/gates/build_base.log: No such file or directory
+tools/dmg_wall_gates.sh: line 18: reports/evidence/DMG-WALL/gates/gate_dmgskin_base.txt: No such file or directory
+tools/dmg_wall_gates.sh: line 19: reports/evidence/DMG-WALL/gates/gate_test_ui_smoke_base.txt: No such file or directory
+tools/dmg_wall_gates.sh: line 19: reports/evidence/DMG-WALL/gates/gate_test_build_base.txt: No such file or directory
+tools/dmg_wall_gates.sh: line 19: reports/evidence/DMG-WALL/gates/gate__join_check_base.txt: No such file or directory
+sed: can't read reports/evidence/DMG-WALL/gates/gate_test_build_base.txt: No such file or directory
+sed: can't read reports/evidence/DMG-WALL/gates/gate__join_check_base.txt: No such file or directory
+gate_dmgskin: IDENTICAL to the base (numbers masked)
+gate_test_ui_smoke: DIFFERS from the base
+gate_test_build: DIFFERS from the base
+gate__join_check: DIFFERS from the base
+gate__join_check.txt: GATE JOIN: PASS
+gate_dmgskin.txt: GATE DMGSKIN: PASS
+gate_dmgskin_base.txt: GATE DMGSKIN: PASS
+gate_dmgwall.txt: GATE DMGWALL: FAIL
+gate_test_build.txt: GATE BUILD: PASS
+gate_test_ui_smoke.txt: GATE UISMOKE: PASS
+gate_test_ui_smoke_base.txt: 
+boxlock: CPU battery released by DMG-WALL

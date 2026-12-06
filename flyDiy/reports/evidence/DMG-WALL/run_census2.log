@@ -1,0 +1,22 @@
+boxlock: DMG-WALL waiting for gpu - held: CPU_BATTERY_COORD.lock GPU_BENCH.lock 
+boxlock: DMG-WALL waiting for gpu - held: CPU_BATTERY_COORD.lock GPU_BENCH.lock 
+boxlock: GPU taken by DMG-WALL
+boot ready
+rolled out: true, boot gone
+trunk-0 after {"steps":162,"crashed":true,"over":true,"reason":"broke up: the fuselage parted (S0BR off the core)","broken":120,"brokeUp":true,"frameMed":53.6,"frameMax":288,"skin":{"on":true,"recs":116,"ms":{"records":93.60000002384186,"event":78.5,"frames":1.5,"pose":46.10000002384186,"recordsT":95.799999833107,"eventT":367.39999985694885,"poseT":2404.0999997854233,"frameMax":226,"n":82,"inh":46.89999997615814,"inhT":271.299999833107},"removed":18453,"torn":7950,"tris":193038,"riding":579114},"wall":{"on":false,"inh":true,"recs":3,"tris":11112,"cut":0,"followed":4290,"bind":{"places":80355,"tube":6635,"tubeFar":2041,"cover":41261,"wall":13301,"wallFar":17,"rigid":17100,"parts":63,"bigParts":8,"keep":142920,"over8":554,"done":true}}}
+  after cam1 other 40.34 % {"outer":30.16,"liner":0.51,"struct":1.65,"fire":0.28,"sill":0.17,"cabin":0.88,"part":2.33,"back":4.37}
+  after cam2 other 17.53 % {"outer":11.02,"liner":0.2,"struct":0.73,"fire":0.19,"sill":0.2,"cabin":1.23,"part":2.65,"back":1.32}
+  after cam3 other 31.69 % {"outer":6.95,"liner":2.82,"struct":2.98,"fire":0.11,"sill":0.65,"cabin":8.07,"trim":0.11,"part":3.26,"back":6.74}
+trunk-2.5 after {"steps":384,"crashed":true,"over":true,"reason":"a wing member broke","broken":116,"brokeUp":false,"frameMed":57.8,"frameMax":128.8,"skin":{"on":true,"recs":116,"ms":{"records":93.60000002384186,"event":78.5,"frames":1.5,"pose":54.40000009536743,"recordsT":105.5,"eventT":1240.7999991178513,"poseT":15040.80000114441,"frameMax":226,"n":493,"inh":46.89999997615814,"inhT":271.9999998807907},"removed":19339,"torn":7506,"tris":193038,"riding":579114},"wall":{"on":false,"inh":true,"recs":3,"tris":11112,"cut":0,"followed":11568,"bind":{"places":80355,"tube":6635,"tubeFar":2041,"cover":41261,"wall":13301,"wallFar":17,"rigid":17100,"parts":63,"bigParts":8,"keep":142920,"over8":554,"done":true}}}
+  after cam1 other 32.34 % {"outer":17.46,"liner":0.21,"struct":0.48,"fire":0.13,"sill":0.36,"cabin":1.75,"part":11.32,"back":0.61}
+  after cam2 other 37.89 % {"outer":12.08,"liner":1.16,"struct":0.81,"fire":0.26,"sill":2.87,"cabin":7.15,"part":12.4,"back":1.16}
+  after cam3 other 38.28 % {"outer":22.9,"liner":2.69,"struct":2.08,"fire":0.16,"sill":0.46,"cabin":4.79,"trim":0.01,"part":2.47,"back":2.73}
+taxi after {"steps":198,"crashed":true,"over":true,"reason":"a fus member broke","broken":10,"brokeUp":false,"frameMed":51.8,"frameMax":101.7,"skin":{"on":true,"recs":116,"ms":{"records":93.60000002384186,"event":78.5,"frames":1.5,"pose":54.40000009536743,"recordsT":112.50000047683716,"eventT":1287.2999995946884,"poseT":24432.700001120567,"frameMax":226,"n":820,"inh":46.89999997615814,"inhT":272.4999998807907},"removed":0,"torn":0,"tris":193038,"riding":579114},"wall":{"on":false,"inh":true,"recs":3,"tris":11112,"cut":0,"followed":11568,"bind":{"places":80355,"tube":6635,"tubeFar":2041,"cover":41261,"wall":13301,"wallFar":17,"rigid":17100,"parts":63,"bigParts":8,"keep":142920,"over8":554,"done":true}}}
+  after cam1 other 35.95 % {"outer":23.09,"struct":0.01,"fire":0.01,"trim":0.38,"part":12.46,"back":0.01}
+  after cam2 other 7.38 % {"outer":6.26,"trim":0.02,"part":1.1,"back":0}
+noseover after {"steps":250,"crashed":true,"over":true,"reason":"a gear member broke","broken":70,"brokeUp":false,"frameMed":53.2,"frameMax":107.6,"skin":{"on":true,"recs":116,"ms":{"records":93.60000002384186,"event":78.5,"frames":1.5,"pose":58.800000071525574,"recordsT":119.70000040531158,"eventT":1530.6999999284744,"poseT":33206.90000164509,"frameMax":226,"n":1104,"inh":46.89999997615814,"inhT":272.799999833107},"removed":2760,"torn":1415,"tris":193038,"riding":579114},"wall":{"on":false,"inh":true,"recs":3,"tris":11112,"cut":0,"followed":11962,"bind":{"places":80355,"tube":6635,"tubeFar":2041,"cover":41261,"wall":13301,"wallFar":17,"rigid":17100,"parts":63,"bigParts":8,"keep":142920,"over8":554,"done":true}}}
+  after cam1 other 12.25 % {"outer":11.68,"liner":0.01,"fire":0.01,"trim":0,"part":0.47,"back":0.07}
+  after cam2 other 7.15 % {"outer":5.31,"liner":0.04,"struct":0.04,"fire":0.02,"cabin":0.01,"trim":0.11,"part":1.52,"back":0.1}
+  after cam3 other 22.24 % {"outer":21.23,"liner":0.02,"struct":0.01,"trim":0.02,"part":0.96}
+WALL_CENSUS done D:\Dev\dmgwall\flyDiy\reports\evidence\DMG-WALL\census2
+boxlock: GPU released by DMG-WALL
