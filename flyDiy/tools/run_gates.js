@@ -127,6 +127,8 @@ const GATES = [
   { id: 'ATMO', file: '_atmo_check.js', tier: 'core' },
   { id: 'FMIST', file: '_fmist_check.js', tier: 'core' },   // FOREST-MIST (2026-11-10): off is identical, the map, the weather's law, the row
   { id: 'CLOUD', file: '_cloud_check.js', tier: 'core' },
+  // WS-224 (World, 6 Dec): the world boots and flies at ZERO samples on software GL (SwiftShader, no GPU slot) without one page exception - the clouds' depth copy ran
+  { id: 'CLOUDSOFT', file: '_cloudsoft_check.js', tier: 'core', wall: 600 },
   { id: 'CLOUDGHOST', file: '_cloudghost_check.js', tier: 'core' },   // WS-149 (1 Dec): the clouds' depth read where the ray was last frame; the box's fast-turn record <= 1 px
   { id: 'FARSLOTS', file: '_farslots_check.js', tier: 'core' },   // PERF-LEAD 29 Nov: the far terrain's slot rows draw exactly their cut (the transparent mountains of L40N)
   { id: 'RAIN', file: '_rain_check.js', tier: 'core' },   // RAIN step 1 (LOOK-1, 16 Nov): the rain field - the weather map's A channel, rainAt, a dry day dry

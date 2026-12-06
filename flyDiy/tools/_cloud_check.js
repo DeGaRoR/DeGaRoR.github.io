@@ -337,7 +337,8 @@ console.log('9. the composite never samples the depth it draws into (G1532: \'cu
 // GL_INVALID_OPERATION on every composite draw (the box: 1282 on 15/15), no cloud on screen while the pass reports itself live.
 { const cj = src('viewer/clouds.js');
   // 9a. the rule in the source: the march and the composite take depthFor(), which hands the attachment only when multisampled
-  yes(/U\.uDepth\.value = depthFor\(r, target\);/.test(cj) && !/U\.uDepth\.value = target\.depthTexture/.test(cj), 'clouds.js: the clouds\' depth is depthFor(r, target), never the target\'s depth texture directly');
+  // (WS-224, 6 Dec: depthFor's answer is checked first - null when the copy could not run, and the clouds skip that frame)
+  yes(/const dep = depthFor\(r, target\);[^\n]*\n\s*if \(!dep\) \{ if \(main\) \{ rpN = 0; hN = 0; \} return; \}[^\n]*\n\s*U\.uDepth\.value = dep;/.test(cj) && !/U\.uDepth\.value = target\.depthTexture/.test(cj), 'clouds.js: the clouds\' depth is depthFor(r, target) (a null one skips the frame), never the target\'s depth texture directly');
   yes(/function depthFor\(r, target\) \{\s*if \(target\.samples > 0 \|\| !S\.depthCopy\) return target\.depthTexture;/.test(cj) && /r\.copyTextureToTexture\(D, dcp\.depthTexture\)/.test(cj) && /driftWrap: 1, depthCopy: 1,/.test(cj),
     'depthFor: the attachment only when multisampled (the resolve is what is read - the MSAA path unchanged); at zero samples a blitted copy (S.depthCopy 1 by default; 0 = the old read, an A/B dial)');
   // 9b. the guard's own proof: the fake GL's feedback tracker on real three - a samples-0 target sampled by the quad drawn into it counts,
@@ -360,7 +361,22 @@ console.log('9. the composite never samples the depth it draws into (G1532: \'cu
       for (let i = 0; i < 3; i++) { r.setRenderTarget(rt); r.render(scene, cam); }
       n[tag] = rec.feedbacks - f0; }
     r.setRenderTarget(null);
-    yes(n.own0 === 3 && n.own4 === 0 && n.copy0 === 0, 'the feedback tracker: own depth at 0 samples 3/3 draws, at 4 samples 0, a blitted copy 0 (' + JSON.stringify(n) + ')'); }
+    yes(n.own0 === 3 && n.own4 === 0 && n.copy0 === 0, 'the feedback tracker: own depth at 0 samples 3/3 draws, at 4 samples 0, a blitted copy 0 (' + JSON.stringify(n) + ')');
+    // 9d. WS-224 (World, 6 Dec; * World · night sea on SwiftShader at ?gfx=gamer: "Invalid value used as weak map key" EVERY frame): three's
+    // depth copy looks up the depth texture's link back to its target, set only when three attaches it. A target whose depth texture
+    // was SWAPPED or DISPOSED after its framebuffer was made has no link, and initRenderTarget is then a no-op: the copy throws. Bound
+    // once (setRenderTarget), three re-attaches it and the copy runs - the re-bind clouds.js's depthFor does when the link is missing.
+    { const c = new T.WebGLRenderTarget(64, 64, { format: T.RedFormat, depthBuffer: true, stencilBuffer: true, depthTexture: dtex() }); r.initRenderTarget(c);
+      const tryCopy = rt => { try { r.copyTextureToTexture(rt.depthTexture, c.depthTexture); return 'ok'; } catch (e) { return 'THROW ' + e.message; } };
+      const rebind = rt => { if (r.properties.get(rt.depthTexture).__renderTarget !== rt) { const pr = r.getRenderTarget(); r.setRenderTarget(rt); r.setRenderTarget(pr); } };
+      const res = {};
+      for (const [tag, spoil] of [['swapped', rt => { rt.depthTexture = dtex(); }], ['disposed', rt => { rt.depthTexture.dispose(); }]]) {
+        const rt = mk(0); r.setRenderTarget(rt); r.render(scene, cam); r.setRenderTarget(null); spoil(rt); r.initRenderTarget(rt);
+        res[tag] = tryCopy(rt); rebind(rt); res[tag + '+bind'] = tryCopy(rt); }
+      { const rt = mk(0); r.setRenderTarget(rt); r.render(scene, cam); r.setRenderTarget(null); res.healthy = tryCopy(rt); }
+      yes(/^THROW .*weak map key/.test(res.swapped) && /^THROW .*weak map key/.test(res.disposed) && res['swapped+bind'] === 'ok' && res['disposed+bind'] === 'ok' && res.healthy === 'ok',
+        '9d WS-224: a swapped / disposed depth texture makes three\'s copy throw the weak-map key error; bound once it copies; a healthy target copies (' + JSON.stringify(res) + ')');
+      r.setRenderTarget(null); } }
   // 9c. EVERY SHIPPED PRESET WITH CLOUDS DRAWS ITS CLOUDS: the page's census (FRAMECOST's, the probe tools/perf/probe_cloud_feedback.js) at
   // each preset whose clouds row is not 'off' - the layer live, the composite drawn, no feedback draw anywhere in the frames
   const gs = src('viewer/gfx_settings.js'), presets = [];

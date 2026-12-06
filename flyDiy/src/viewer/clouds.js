@@ -1173,7 +1173,26 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
     // r186's depth copy reads the target off the depth texture's properties, unset until the target is set up ("Invalid value used as weak map
     // key"), the throw took the frame before the scene pass, so the target was never set up and every frame threw: no world on screen
     r.initRenderTarget(target);
-    const q = tBegin('depthCopy'); r.copyTextureToTexture(D, dcp.depthTexture); tEnd(q);
+    // WS-224 (World, 6 Dec; found by * World · night sea on SwiftShader, gamer, the first frames after the roll-out): it STILL threw
+    // "Invalid value used as weak map key" every frame. The copy looks up the depth texture's link back to its target (`__renderTarget`),
+    // set only when three attaches that texture; a target whose depth texture was swapped or disposed after its framebuffer was made has
+    // no link, and initRenderTarget is a no-op once the framebuffer exists (proved on real three, _cloud_check row 9d). Binding the target
+    // re-attaches it (three's own check of the bound depth texture) - so when the link is missing the target is bound once here and the
+    // previous one restored. A copy that still throws skips the clouds for that frame (null) and says so once - never a throw a frame.
+    // ?clouddc=0 stays the old read.
+    const q = tBegin('depthCopy');
+    try {
+      if (r.properties.get(D).__renderTarget !== target) {
+        const pr = r.getRenderTarget(), pf = r.getActiveCubeFace(), pm = r.getActiveMipmapLevel();
+        r.setRenderTarget(target); r.setRenderTarget(pr, pf, pm); stats.depthRebind = (stats.depthRebind || 0) + 1;
+      }
+      r.copyTextureToTexture(D, dcp.depthTexture);
+    } catch (e) {
+      tEnd(q); stats.depthCopyErr = (stats.depthCopyErr || 0) + 1;
+      if (stats.depthCopyErr === 1) console.warn('clouds: the zero-sample depth copy could not run (' + (e && e.message) + '): no clouds this frame');
+      return null;
+    }
+    tEnd(q);
     return dcp.depthTexture;
   }
   // draw(renderer, camera, target, main): the aa overlay - the march at its resolution, then the composite over the target.
@@ -1197,7 +1216,9 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
         if (rtPool.size >= 3) { const k0 = rtPool.keys().next().value; rtPool.get(k0).dispose(); rtPool.delete(k0); } rtPool.set(key, rt); }
       rtW = w; rtH = h; U.uCloudTex.value = rt.textures[0]; U.uKeyTex.value = rt.textures[1]; U.uTexel.value.set(1 / w, 1 / h);
     }
-    U.uDepth.value = depthFor(r, target);   // G1532: a copy at zero samples (never the attachment the composite draws into)
+    const dep = depthFor(r, target);   // G1532: a copy at zero samples (never the attachment the composite draws into)
+    if (!dep) { if (main) { rpN = 0; hN = 0; } return; }   // WS-224: the copy could not run - no clouds this frame, never the feedback loop
+    U.uDepth.value = dep;
     U.uInvProj.value.copy(camera.projectionMatrixInverse);
     U.uCamMat.value.copy(camera.matrixWorld);
     U.uCamPos.value.setFromMatrixPosition(camera.matrixWorld);
