@@ -3590,6 +3590,11 @@ function aeroSetDecals(THREE, list) {
       d.one === true ? 1 : Math.max(0, Math.min(2, Math.round(+d.one || 0))),   // LIVERY-TEXT: 2 = the other side
       (on.stab != null ? on.stab : on.tail) ? 1 : 0);   // y: metallic (G215)  z: one side only (1 +x, 2 -x)  w: the stabiliser (class 3)
   }
+  // the slots past n back to their first value (z4): the shader breaks at uDecN and never reads them, but a parked copy
+  // clones the whole block (parked.js cloneBlock) - left as they were, they carried the PLAYER's decals into the parked
+  // aeroplane's block (GATE PARKED 11, the capture leak: mine:parkC172's atlas digest moved with the flown build)
+  for (let i = n; i < AERO_MAXD; i++)
+    for (const k of ['uDecA', 'uDecB', 'uDecC', 'uDecD', 'uDecE']) if (U[k] && U[k].value[i]) U[k].value[i].set(0, 0, 0, 0);
 }
 
 const AERO_PARS_VS = `
