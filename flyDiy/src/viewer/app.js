@@ -23545,6 +23545,15 @@
       if (!inGarage && kpA >= 3 && exA > 256 && (bA === 'current' || bA === 'gamer' || bA === 'ultra')) AURORA.on({ camera, azDeg: 0, level: Math.min(0.8, kpA / 6) });
       else if (AURORA.on_) AURORA.off();
     }
+    // WS-181 THE DRY HULL: a flying boat's hull keeps the water out of its cabin (water.js setHullMask) - the hydro's own
+    // hull record (its station table, its tetra) on the nodes this frame is drawn from; none (no hull, the garage): cleared
+    if (window.WATER && WATER.setHullMask) {
+      const flD = !inGarage && sim && sim.p && sim.hydro && sim.hydro.floats;
+      let recD = null;
+      if (flD) for (let k = 0; k < flD.length; k++) { const r = flD[k].rec; if (r && r.hull && r.P && r.P.table && r.tetra && r.tetraLocal) { recD = r; break; } }
+      if (recD) WATER.setHullMask('craft', recD.P.table, recD.tetra, recD.tetraLocal, sim.p);
+      else if (WATER.dry && WATER.dry.on) WATER.setHullMask('craft', null);
+    }
     if (window.WATER && WATER.mirrorRender && !inGarage && WF) {
       // THE MIRROR'S PLANE IS THE DRAWN SURFACE (G460.11.4), not the physics' waterH: a procedural lake can sit
       // 0.6 m over the DEM lake the renderer draws, and a plane mirror 0.6 m off stretches the reflection (the
