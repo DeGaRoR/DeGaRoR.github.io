@@ -21,7 +21,7 @@ const log = s => console.log(new Date().toTimeString().slice(0, 8) + ' ' + s);
   const res = { label: LABEL, repo: REPO, when: new Date().toISOString(), gpu: rig.gpu, bands: null };
   try {
     await rig.fly(); log('flying; ' + JSON.stringify(rig.gpu));
-    res.preset = await rig.J(`(() => { try { if (window.GFX && GFX.set) GFX.set('preset', 'gamer'); return window.GFX && GFX.get ? GFX.get().preset : null; } catch (e) { return 'err ' + e.message; } })()`);
+    res.preset = await rig.J(`(() => { try { if (window.GFX && GFX.set) GFX.set('preset', '${SMOKE ? 'potato' : 'gamer'}'); return window.GFX && GFX.get ? GFX.get().preset : null; } catch (e) { return 'err ' + e.message; } })()`);
     await rig.frames(SMOKE ? 4 : 120);
     const rw = await rig.J('(() => { const ap = FLIGHT_PROBE.ap(), f = ap && ap.route && ap.route.from; return f ? { x: f.x, z: f.z, hdg: f.hdg, len: f.len || 800 } : null; })()');
     if (!rw) throw new Error('no runway');
