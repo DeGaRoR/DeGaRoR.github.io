@@ -293,6 +293,9 @@ function pageTears() {
     const R = E.R, rg = lay.get(E.name); if (!rg || !R.dead) continue;
     const layer = new Array(R.nv).fill(''); for (const r of rg) for (let v = r[2]; v < r[3] && v < R.nv; v++) layer[v] = r[0];
     const ix = R.idx0 || R.idx, B = R.baseD, W = R.w, Kk = R.K, rest = K.rest, live = sim.p;
+    // (the torn-wing finding: a record holding wing covering - its G1864 islands' share of the removed, by name)
+    { let wn = 0; for (let t = 0; t < R.nt; t++) if (layer[ix[t * 3]] === 'wing' && E.cv[ix[t * 3]] === 2) wn++;
+      if (wn) { out.isl = out.isl || {}; out.isl[E.name] = { wingTris: wn, torn: R.torn || 0, islands: R.islN || 0 }; } }
     for (let t = 0; t < R.nt; t++) { const a = ix[t * 3]; if (layer[a] !== 'wing' || E.cv[a] !== 2) continue;
       const side = B[a * 3 + 2] >= 0 ? 'R' : 'L', d = R.dead[t];
       if (d) { out[side][d] = (out[side][d] || 0) + 1; continue; }
@@ -318,6 +321,22 @@ async function pageFlyW(o) {
   const sim = P.sim(), [xA] = sim.axes(), hl = Math.hypot(xA[0], xA[2]), fx = -xA[0] / hl, fz = -xA[2] / hl;
   const c = sim.cgPos(), g = world.terrainH(c[0], c[2]);
   let yMin = Infinity; for (let i = 1; i < sim.p.length; i += 3) yMin = Math.min(yMin, sim.p[i]);
+  // (the torn-wing finding: every 40 ms, the wing's torn covering against the inherited binding's progress - the page binds
+  // BRK_INH places a frame, an unbound place riding its one nearest node meanwhile; outboard = covering past 0.8 m off the
+  // centreline at rest, the wing and the stabiliser tips)
+  const WW = [], wTri = new Map(), t00 = performance.now(); let last = '';
+  const wTick = () => { try { const m = P.model(), K = m && m.brk; const S = window.FLYDIY_DMG_STATE ? window.FLYDIY_DMG_STATE() : null, nb = S && S.br ? S.br.length : 0;
+    if (!K || !K.inhL) { const k = 'none|' + nb; if (k !== last) { last = k; WW.push([+((performance.now() - t00) / 1000).toFixed(2), 'noinh', nb]); } return; }
+    let wing = 0, out = 0, isl = 0;
+    for (const E of K.inhL) { const R = E.R; if (!R.dead) continue; isl += R.islN || 0;
+      let L = wTri.get(E); if (!L) { const lay = ((m.data && m.data.layers) || []).filter(r => r[1] === E.name && r[0] === 'wing'), ix = R.idx0 || R.idx, B = R.baseD, a = [], b = [];
+        for (let t = 0; t < R.nt; t++) { const v = ix[t * 3]; if (E.cv[v] !== 2) continue; if (lay.some(r => v >= r[2] && v < r[3])) a.push(t); if (B && Math.abs(B[v * 3 + 2]) > 0.8) b.push(t); }
+        wTri.set(E, L = [a, b]); }
+      for (const t of L[0]) if (R.dead[t] === 2) wing++;
+      for (const t of L[1]) if (R.dead[t] === 2) out++; }
+    const done = K.inhSt && K.inhSt.done ? 1 : 0, k = done + '|' + wing + '|' + out + '|' + isl + '|' + nb;
+    if (k !== last) { last = k; WW.push([+((performance.now() - t00) / 1000).toFixed(2), done, wing, out, isl, nb, K.inhSt ? K.inhSt.places || K.inhSt.n || null : null]); } } catch (e) { WW.push(['err', String(e && e.message || e).slice(0, 80)]); } };
+  const wIv = setInterval(wTick, 40);
   await P.place({ at: [c[0], g + (o.agl || 0) + (c[1] - yMin) + 0.05, c[2]], zeroV: true, dv: [o.V * fx, 0, o.V * fz] });
   const c2 = sim.cgPos(), tx = c2[0] + fx * o.D - fz * (o.off || 0), tz = c2[2] + fz * o.D + fx * (o.off || 0), gt = world.terrainH(tx, tz), R = o.r || 0.3, H = o.top || 10;
   world.treeHits.set('fill:wallworker', [tx, tz, gt, R, gt + H]);
@@ -339,7 +358,8 @@ async function pageFlyW(o) {
     if ((V.over || V.crashed) && !overAt) overAt = performance.now();
     if (overAt && performance.now() - overAt > 4000) break;
   }
-  return Object.assign({ worker: !!sim.dmgState, flightOver: P.over(), trunkKeys: [...world.treeHits.keys()].filter(k => /wall/.test(k)), trace },
+  clearInterval(wIv); wTick();
+  return Object.assign({ wingWatch: { cols: 's, inh done, wing-layer torn, outboard torn, islands, broken, inhSt', rows: WW.slice(0, 120) }, worker: !!sim.dmgState, flightOver: P.over(), trunkKeys: [...world.treeHits.keys()].filter(k => /wall/.test(k)), trace },
            verdict(), { skin: window.FLYDIY_SKINBREAK_STATS(), wall: window.FLYDIY_SKINWALL_STATS ? window.FLYDIY_SKINWALL_STATS() : null });
 }
 // THE AEROPLANE IN EVERY SCENE (GATE DMGWALLPATH's check, on the box): the stand's editor mount in the shed, the flown
@@ -420,11 +440,14 @@ if (require.main === module) (async () => {
     const RW = { at: new Date().toISOString(), worker: true, cases: {} };
     const shootW = async file => { const tmp = file + '.png'; await get('/shot?f=' + encodeURIComponent(tmp)); const png = fs.readFileSync(tmp).toString('base64'); fs.unlinkSync(tmp);
       const jpg = await run(pageJpeg, png); fs.writeFileSync(file, Buffer.from(jpg, 'base64')); return path.basename(file); };
+    const dlW = () => { try { const t = fs.readFileSync(path.join(OUT, '..', 'DEADLINE'), 'utf8').trim().split(':').map(Number), d = new Date(); d.setHours(t[0], t[1], 0, 0); return d.getTime(); } catch (e) { return Infinity; } };
     for (const k of names) {
+      if (Date.now() > dlW()) { console.log('past the DEADLINE: ' + k + ' and the rest not run'); break; }
       const C = CASES[k], out = { label: C.label, shots: [] };
       out.fly = await run(pageFlyW, C.o);
       out.tears = await run(pageTears);
       console.log(k + ' worker ' + JSON.stringify(out.fly).slice(0, 500) + ' tears ' + JSON.stringify(out.tears));
+      if (out.fly && out.fly.wingWatch) console.log(k + ' wingWatch [' + out.fly.wingWatch.cols + '] ' + JSON.stringify(out.fly.wingWatch.rows));
       for (const [ci, c] of C.cams.entries()) { await run(pageView, c); const f = path.join(OUT, k + '_' + (ci + 1) + '_flown_default_mode.jpg');
         const cz = await run(pageCensus); if (cz && cz.clsJpg) { fs.writeFileSync(f.replace(/\.jpg$/, '_cls.jpg'), Buffer.from(cz.clsJpg, 'base64')); delete cz.clsJpg; }
         out.shots.push({ cam: c, file: await shootW(f), census: cz }); console.log('  worker cam' + (ci + 1) + ' other ' + cz.other + ' % ' + JSON.stringify(cz.otherBy)); }
