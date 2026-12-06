@@ -1,0 +1,35 @@
+{
+ "tag": "s26_after",
+ "q": "",
+ "at": "2026-10-26T01:34:31.760Z",
+ "upS": 73.9,
+ "prints": {
+  "premises:carprints:traffic": {
+   "count": 2,
+   "cap": 81,
+   "visible": true
+  },
+  "premises:carprints": {
+   "count": 0,
+   "cap": 64,
+   "visible": true
+  }
+ },
+ "eyes": [
+  {
+   "name": "road",
+   "p": [
+    30.189999999999998,
+    36.89,
+    745.3
+   ],
+   "t": [
+    12.19,
+    29.89,
+    731.3
+   ],
+   "traffic": true
+  }
+ ],
+ "errors": []
+}

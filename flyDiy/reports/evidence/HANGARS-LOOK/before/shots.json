@@ -1,0 +1,1068 @@
+{
+ "tag": "before",
+ "page": "index.html",
+ "at": "2026-10-25T07:33:14.953Z",
+ "upS": 68.3,
+ "here": "w1",
+ "roomDims": {
+  "HW": 10,
+  "HD": 11,
+  "EAVE": 4,
+  "RIDGE": 6.6
+ },
+ "probeRoom": {
+  "pieces": [
+   {
+    "under": "prop:car_covered",
+    "name": "",
+    "cast": true,
+    "recv": true,
+    "shown": true,
+    "inst": false,
+    "count": 1,
+    "mat": {
+     "type": "MeshStandardMaterial",
+     "side": 2,
+     "shadowSide": null,
+     "transparent": false,
+     "alphaTest": 0,
+     "opacity": 1,
+     "depthWrite": true
+    },
+    "layers": 9,
+    "box": [
+     -10.61,
+     0.03,
+     5.89,
+     -6.14,
+     1.44,
+     7.89
+    ],
+    "inFrustum": [
+     true,
+     true,
+     false,
+     true,
+     false,
+     true
+    ]
+   },
+   {
+    "under": "prop:car_covered_l1",
+    "name": "",
+    "cast": true,
+    "recv": true,
+    "shown": false,
+    "inst": false,
+    "count": 1,
+    "mat": {
+     "type": "MeshStandardMaterial",
+     "side": 2,
+     "shadowSide": null,
+     "transparent": false,
+     "alphaTest": 0,
+     "opacity": 1,
+     "depthWrite": true
+    },
+    "layers": 9,
+    "box": [
+     -10.61,
+     0.03,
+     5.89,
+     -6.15,
+     1.44,
+     7.89
+    ],
+    "inFrustum": [
+     true,
+     true,
+     false,
+     true,
+     false,
+     true
+    ]
+   },
+   {
+    "under": "prop:car_covered_l2",
+    "name": "",
+    "cast": true,
+    "recv": true,
+    "shown": false,
+    "inst": false,
+    "count": 1,
+    "mat": {
+     "type": "MeshStandardMaterial",
+     "side": 2,
+     "shadowSide": null,
+     "transparent": false,
+     "alphaTest": 0,
+     "opacity": 1,
+     "depthWrite": true
+    },
+    "layers": 9,
+    "box": [
+     -10.59,
+     0.06,
+     5.9,
+     -6.17,
+     1.44,
+     7.89
+    ],
+    "inFrustum": [
+     true,
+     true,
+     false,
+     true,
+     false,
+     true
+    ]
+   },
+   {
+    "under": "prop:work_trestle",
+    "name": "",
+    "cast": true,
+    "recv": true,
+    "shown": true,
+    "inst": false,
+    "count": 1,
+    "mat": {
+     "type": "MeshStandardMaterial",
+     "side": 2,
+     "shadowSide": null,
+     "transparent": false,
+     "alphaTest": 0,
+     "opacity": 1,
+     "depthWrite": true
+    },
+    "layers": 9,
+    "box": [
+     -6.05,
+     0.03,
+     6.64,
+     -5.5,
+     1.01,
+     7.52
+    ],
+    "inFrustum": [
+     true,
+     true,
+     false,
+     true,
+     false,
+     true
+    ]
+   },
+   {
+    "under": "prop:work_trestle",
+    "name": "",
+    "cast": true,
+    "recv": true,
+    "shown": true,
+    "inst": false,
+    "count": 1,
+    "mat": {
+     "type": "MeshStandardMaterial",
+     "side": 2,
+     "shadowSide": null,
+     "transparent": false,
+     "alphaTest": 0,
+     "opacity": 1,
+     "depthWrite": true
+    },
+    "layers": 9,
+    "box": [
+     -3.55,
+     0.03,
+     6.51,
+     -3,
+     0.85,
+     7.39
+    ],
+    "inFrustum": [
+     true,
+     true,
+     false,
+     true,
+     false,
+     true
+    ]
+   },
+   {
+    "under": "prop:work_trestle",
+    "name": "",
+    "cast": true,
+    "recv": true,
+    "shown": true,
+    "inst": false,
+    "count": 1,
+    "mat": {
+     "type": "MeshStandardMaterial",
+     "side": 2,
+     "shadowSide": null,
+     "transparent": false,
+     "alphaTest": 0,
+     "opacity": 1,
+     "depthWrite": true
+    },
+    "layers": 9,
+    "box": [
+     -1.06,
+     0.03,
+     6.39,
+     -0.51,
+     0.85,
+     7.27
+    ],
+    "inFrustum": [
+     true,
+     true,
+     true,
+     true,
+     false,
+     true
+    ]
+   },
+   {
+    "under": "prop:work_trestle",
+    "name": "",
+    "cast": true,
+    "recv": true,
+    "shown": true,
+    "inst": false,
+    "count": 1,
+    "mat": {
+     "type": "MeshStandardMaterial",
+     "side": 2,
+     "shadowSide": null,
+     "transparent": false,
+     "alphaTest": 0,
+     "opacity": 1,
+     "depthWrite": true
+    },
+    "layers": 9,
+    "box": [
+     1.44,
+     0.03,
+     6.26,
+     1.99,
+     1.01,
+     7.14
+    ],
+    "inFrustum": [
+     false,
+     true,
+     true,
+     true,
+     false,
+     true
+    ]
+   },
+   {
+    "under": "prop:airframe_jodel_body",
+    "name": "",
+    "cast": true,
+    "recv": true,
+    "shown": true,
+    "inst": false,
+    "count": 1,
+    "mat": {
+     "type": "MeshStandardMaterial",
+     "side": 2,
+     "shadowSide": null,
+     "transparent": false,
+     "alphaTest": 0,
+     "opacity": 1,
+     "depthWrite": true
+    },
+    "layers": 9,
+    "box": [
+     0.36,
+     0.85,
+     -7.85,
+     5.73,
+     2.54,
+     -5.7
+    ],
+    "inFrustum": [
+     false,
+     false,
+     false,
+     false,
+     true,
+     true
+    ]
+   },
+   {
+    "under": "prop:work_trestle",
+    "name": "",
+    "cast": true,
+    "recv": true,
+    "shown": true,
+    "inst": false,
+    "count": 1,
+    "mat": {
+     "type": "MeshStandardMaterial",
+     "side": 2,
+     "shadowSide": null,
+     "transparent": false,
+     "alphaTest": 0,
+     "opacity": 1,
+     "depthWrite": true
+    },
+    "layers": 9,
+    "box": [
+     4.42,
+     0.03,
+     -7.61,
+     5.1,
+     0.88,
+     -6.67
+    ],
+    "inFrustum": [
+     false,
+     true,
+     true,
+     false,
+     true,
+     true
+    ]
+   },
+   {
+    "under": "prop:work_trestle",
+    "name": "",
+    "cast": true,
+    "recv": true,
+    "shown": true,
+    "inst": false,
+    "count": 1,
+    "mat": {
+     "type": "MeshStandardMaterial",
+     "side": 2,
+     "shadowSide": null,
+     "transparent": false,
+     "alphaTest": 0,
+     "opacity": 1,
+     "depthWrite": true
+    },
+    "layers": 9,
+    "box": [
+     2.71,
+     0.03,
+     -7.25,
+     3.38,
+     0.86,
+     -6.31
+    ],
+    "inFrustum": [
+     false,
+     true,
+     true,
+     false,
+     true,
+     true
+    ]
+   },
+   {
+    "under": "prop:work_trestle",
+    "name": "",
+    "cast": true,
+    "recv": true,
+    "shown": true,
+    "inst": false,
+    "count": 1,
+    "mat": {
+     "type": "MeshStandardMaterial",
+     "side": 2,
+     "shadowSide": null,
+     "transparent": false,
+     "alphaTest": 0,
+     "opacity": 1,
+     "depthWrite": true
+    },
+    "layers": 9,
+    "box": [
+     1,
+     0.03,
+     -6.88,
+     1.67,
+     1,
+     -5.94
+    ],
+    "inFrustum": [
+     false,
+     true,
+     true,
+     false,
+     true,
+     true
+    ]
+   }
+  ],
+  "lights": [
+   {
+    "type": "SpotLight",
+    "name": "",
+    "intensity": 22.857,
+    "shown": true,
+    "map": 1024,
+    "autoUpdate": true,
+    "needsUpdate": false,
+    "pos": [
+     -6.77,
+     3.11,
+     0
+    ]
+   },
+   {
+    "type": "SpotLight",
+    "name": "",
+    "intensity": 22.857,
+    "shown": true,
+    "map": 1024,
+    "autoUpdate": true,
+    "needsUpdate": false,
+    "pos": [
+     -2.62,
+     3.11,
+     0
+    ]
+   },
+   {
+    "type": "SpotLight",
+    "name": "",
+    "intensity": 22.857,
+    "shown": true,
+    "map": 1024,
+    "autoUpdate": true,
+    "needsUpdate": false,
+    "pos": [
+     6.77,
+     3.11,
+     0
+    ]
+   },
+   {
+    "type": "SpotLight",
+    "name": "",
+    "intensity": 22.857,
+    "shown": true,
+    "map": 1024,
+    "autoUpdate": true,
+    "needsUpdate": false,
+    "pos": [
+     -2.62,
+     3.11,
+     4.22
+    ]
+   },
+   {
+    "type": "SpotLight",
+    "name": "",
+    "intensity": 22.857,
+    "shown": true,
+    "map": 1024,
+    "autoUpdate": true,
+    "needsUpdate": false,
+    "pos": [
+     -2.62,
+     3.11,
+     -4.22
+    ]
+   },
+   {
+    "type": "DirectionalLight",
+    "name": "",
+    "intensity": 0.423,
+    "shown": true,
+    "map": 2048,
+    "autoUpdate": true,
+    "needsUpdate": false,
+    "pos": [
+     21.36,
+     29.87,
+     24.26
+    ]
+   }
+  ],
+  "shadowMap": {
+   "on": true,
+   "auto": true,
+   "type": 1
+  },
+  "shedShadow": {
+   "on": true,
+   "frames": 467,
+   "bakes": 2,
+   "lightBakes": 0,
+   "why": "joined",
+   "whys": {
+    "joined": 2
+   },
+   "baked": 703,
+   "live": 8,
+   "lights": 0,
+   "off": "",
+   "ms": 1.2728955382701526,
+   "msMax": 6.299999952316284,
+   "records": 711
+  },
+  "dims": {
+   "HW": 10,
+   "HD": 11,
+   "EAVE": 4,
+   "RIDGE": 6.6
+  },
+  "shell": "field",
+  "polish": null,
+  "dirt": 0,
+  "boombox": false
+ },
+ "probeRoll": {
+  "pieces": [
+   {
+    "under": "prop:car_covered",
+    "name": "",
+    "cast": true,
+    "recv": true,
+    "shown": true,
+    "inst": false,
+    "count": 1,
+    "mat": {
+     "type": "MeshStandardMaterial",
+     "side": 2,
+     "shadowSide": null,
+     "transparent": false,
+     "alphaTest": 0,
+     "opacity": 1,
+     "depthWrite": true
+    },
+    "layers": 9,
+    "box": [
+     -10.61,
+     0.03,
+     5.89,
+     -6.14,
+     1.44,
+     7.89
+    ],
+    "inFrustum": [
+     true,
+     true,
+     false,
+     true,
+     false,
+     true
+    ]
+   },
+   {
+    "under": "prop:car_covered_l1",
+    "name": "",
+    "cast": true,
+    "recv": true,
+    "shown": false,
+    "inst": false,
+    "count": 1,
+    "mat": {
+     "type": "MeshStandardMaterial",
+     "side": 2,
+     "shadowSide": null,
+     "transparent": false,
+     "alphaTest": 0,
+     "opacity": 1,
+     "depthWrite": true
+    },
+    "layers": 9,
+    "box": [
+     -10.61,
+     0.03,
+     5.89,
+     -6.15,
+     1.44,
+     7.89
+    ],
+    "inFrustum": [
+     true,
+     true,
+     false,
+     true,
+     false,
+     true
+    ]
+   },
+   {
+    "under": "prop:car_covered_l2",
+    "name": "",
+    "cast": true,
+    "recv": true,
+    "shown": false,
+    "inst": false,
+    "count": 1,
+    "mat": {
+     "type": "MeshStandardMaterial",
+     "side": 2,
+     "shadowSide": null,
+     "transparent": false,
+     "alphaTest": 0,
+     "opacity": 1,
+     "depthWrite": true
+    },
+    "layers": 9,
+    "box": [
+     -10.59,
+     0.06,
+     5.9,
+     -6.17,
+     1.44,
+     7.89
+    ],
+    "inFrustum": [
+     true,
+     true,
+     false,
+     true,
+     false,
+     true
+    ]
+   },
+   {
+    "under": "prop:work_trestle",
+    "name": "",
+    "cast": true,
+    "recv": true,
+    "shown": true,
+    "inst": false,
+    "count": 1,
+    "mat": {
+     "type": "MeshStandardMaterial",
+     "side": 2,
+     "shadowSide": null,
+     "transparent": false,
+     "alphaTest": 0,
+     "opacity": 1,
+     "depthWrite": true
+    },
+    "layers": 9,
+    "box": [
+     -6.05,
+     0.03,
+     6.64,
+     -5.5,
+     1.01,
+     7.52
+    ],
+    "inFrustum": [
+     true,
+     true,
+     false,
+     true,
+     false,
+     true
+    ]
+   },
+   {
+    "under": "prop:work_trestle",
+    "name": "",
+    "cast": true,
+    "recv": true,
+    "shown": true,
+    "inst": false,
+    "count": 1,
+    "mat": {
+     "type": "MeshStandardMaterial",
+     "side": 2,
+     "shadowSide": null,
+     "transparent": false,
+     "alphaTest": 0,
+     "opacity": 1,
+     "depthWrite": true
+    },
+    "layers": 9,
+    "box": [
+     -3.55,
+     0.03,
+     6.51,
+     -3,
+     0.85,
+     7.39
+    ],
+    "inFrustum": [
+     true,
+     true,
+     false,
+     true,
+     false,
+     true
+    ]
+   },
+   {
+    "under": "prop:work_trestle",
+    "name": "",
+    "cast": true,
+    "recv": true,
+    "shown": true,
+    "inst": false,
+    "count": 1,
+    "mat": {
+     "type": "MeshStandardMaterial",
+     "side": 2,
+     "shadowSide": null,
+     "transparent": false,
+     "alphaTest": 0,
+     "opacity": 1,
+     "depthWrite": true
+    },
+    "layers": 9,
+    "box": [
+     -1.06,
+     0.03,
+     6.39,
+     -0.51,
+     0.85,
+     7.27
+    ],
+    "inFrustum": [
+     true,
+     true,
+     true,
+     true,
+     false,
+     true
+    ]
+   },
+   {
+    "under": "prop:work_trestle",
+    "name": "",
+    "cast": true,
+    "recv": true,
+    "shown": true,
+    "inst": false,
+    "count": 1,
+    "mat": {
+     "type": "MeshStandardMaterial",
+     "side": 2,
+     "shadowSide": null,
+     "transparent": false,
+     "alphaTest": 0,
+     "opacity": 1,
+     "depthWrite": true
+    },
+    "layers": 9,
+    "box": [
+     1.44,
+     0.03,
+     6.26,
+     1.99,
+     1.01,
+     7.14
+    ],
+    "inFrustum": [
+     false,
+     true,
+     true,
+     true,
+     false,
+     true
+    ]
+   },
+   {
+    "under": "prop:airframe_jodel_body",
+    "name": "",
+    "cast": true,
+    "recv": true,
+    "shown": true,
+    "inst": false,
+    "count": 1,
+    "mat": {
+     "type": "MeshStandardMaterial",
+     "side": 2,
+     "shadowSide": null,
+     "transparent": false,
+     "alphaTest": 0,
+     "opacity": 1,
+     "depthWrite": true
+    },
+    "layers": 9,
+    "box": [
+     0.36,
+     0.85,
+     -7.85,
+     5.73,
+     2.54,
+     -5.7
+    ],
+    "inFrustum": [
+     false,
+     false,
+     false,
+     false,
+     true,
+     true
+    ]
+   },
+   {
+    "under": "prop:work_trestle",
+    "name": "",
+    "cast": true,
+    "recv": true,
+    "shown": true,
+    "inst": false,
+    "count": 1,
+    "mat": {
+     "type": "MeshStandardMaterial",
+     "side": 2,
+     "shadowSide": null,
+     "transparent": false,
+     "alphaTest": 0,
+     "opacity": 1,
+     "depthWrite": true
+    },
+    "layers": 9,
+    "box": [
+     4.42,
+     0.03,
+     -7.61,
+     5.1,
+     0.88,
+     -6.67
+    ],
+    "inFrustum": [
+     false,
+     true,
+     true,
+     false,
+     true,
+     true
+    ]
+   },
+   {
+    "under": "prop:work_trestle",
+    "name": "",
+    "cast": true,
+    "recv": true,
+    "shown": true,
+    "inst": false,
+    "count": 1,
+    "mat": {
+     "type": "MeshStandardMaterial",
+     "side": 2,
+     "shadowSide": null,
+     "transparent": false,
+     "alphaTest": 0,
+     "opacity": 1,
+     "depthWrite": true
+    },
+    "layers": 9,
+    "box": [
+     2.71,
+     0.03,
+     -7.25,
+     3.38,
+     0.86,
+     -6.31
+    ],
+    "inFrustum": [
+     false,
+     true,
+     true,
+     false,
+     true,
+     true
+    ]
+   },
+   {
+    "under": "prop:work_trestle",
+    "name": "",
+    "cast": true,
+    "recv": true,
+    "shown": true,
+    "inst": false,
+    "count": 1,
+    "mat": {
+     "type": "MeshStandardMaterial",
+     "side": 2,
+     "shadowSide": null,
+     "transparent": false,
+     "alphaTest": 0,
+     "opacity": 1,
+     "depthWrite": true
+    },
+    "layers": 9,
+    "box": [
+     1,
+     0.03,
+     -6.88,
+     1.67,
+     1,
+     -5.94
+    ],
+    "inFrustum": [
+     false,
+     true,
+     true,
+     false,
+     true,
+     true
+    ]
+   }
+  ],
+  "lights": [
+   {
+    "type": "SpotLight",
+    "name": "",
+    "intensity": 22.857,
+    "shown": true,
+    "map": 1024,
+    "autoUpdate": true,
+    "needsUpdate": false,
+    "pos": [
+     -6.77,
+     3.11,
+     0
+    ]
+   },
+   {
+    "type": "SpotLight",
+    "name": "",
+    "intensity": 22.857,
+    "shown": true,
+    "map": 1024,
+    "autoUpdate": true,
+    "needsUpdate": false,
+    "pos": [
+     -2.62,
+     3.11,
+     0
+    ]
+   },
+   {
+    "type": "SpotLight",
+    "name": "",
+    "intensity": 22.857,
+    "shown": true,
+    "map": 1024,
+    "autoUpdate": true,
+    "needsUpdate": false,
+    "pos": [
+     6.77,
+     3.11,
+     0
+    ]
+   },
+   {
+    "type": "SpotLight",
+    "name": "",
+    "intensity": 22.857,
+    "shown": true,
+    "map": 1024,
+    "autoUpdate": true,
+    "needsUpdate": false,
+    "pos": [
+     -2.62,
+     3.11,
+     4.22
+    ]
+   },
+   {
+    "type": "SpotLight",
+    "name": "",
+    "intensity": 22.857,
+    "shown": true,
+    "map": 1024,
+    "autoUpdate": true,
+    "needsUpdate": false,
+    "pos": [
+     -2.62,
+     3.11,
+     -4.22
+    ]
+   },
+   {
+    "type": "DirectionalLight",
+    "name": "",
+    "intensity": 0.533,
+    "shown": true,
+    "map": 2048,
+    "autoUpdate": true,
+    "needsUpdate": false,
+    "pos": [
+     21.36,
+     29.87,
+     24.26
+    ]
+   }
+  ],
+  "shadowMap": {
+   "on": true,
+   "auto": true,
+   "type": 1
+  },
+  "shedShadow": {
+   "on": true,
+   "frames": 781,
+   "bakes": 8,
+   "lightBakes": 0,
+   "why": "joined",
+   "whys": {
+    "joined": 4,
+    "gone": 2,
+    "moved": 2
+   },
+   "baked": 224,
+   "live": 19,
+   "lights": 0,
+   "off": "",
+   "ms": 0.9904948908879928,
+   "msMax": 6.299999952316284,
+   "records": 243
+  },
+  "dims": {
+   "HW": 10,
+   "HD": 11,
+   "EAVE": 4,
+   "RIDGE": 6.6
+  },
+  "shell": "field",
+  "polish": null,
+  "dirt": 0,
+  "boombox": false
+ },
+ "sheds": "[\"HOME.2\",\"w1\"]",
+ "scenery": [
+  {
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "ry": 0,
+   "name": "houses:near"
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "ry": 0,
+   "name": "houses:near"
+  },
+  {
+   "x": -162.3,
+   "y": 30.8,
+   "z": 684.2,
+   "ry": 8.709,
+   "name": ""
+  },
+  {
+   "x": -192.3,
+   "y": 30.6,
+   "z": 625.6,
+   "ry": 2.443,
+   "name": ""
+  },
+  {
+   "x": -662.7,
+   "y": 19.5,
+   "z": -2359.1,
+   "ry": 3.403,
+   "name": ""
+  }
+ ],
+ "errors": []
+}
