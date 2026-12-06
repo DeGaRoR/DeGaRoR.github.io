@@ -3009,7 +3009,7 @@ function editorInit(api) {
       b.className = 'pill' + (v[1] === cur ? ' on' : '');
       b.textContent = v[0]; b.dataset.v = v[1];
       if (v[1] === 'i' && !window.CAGE_CREW_EYE) { b.disabled = true; b.title = 'No pilot in this build - turn the crew layer on (Cabin fit → fitted)'; }
-      b.onclick = () => setView(v[0]);
+      b.onclick = () => setCamView(v[0]);
       wrap.appendChild(b);
     }
     body.appendChild(wrap);
@@ -3027,7 +3027,9 @@ function editorInit(api) {
   }
   // the framing door by its pill's name ('3/4 front', 'side', 'plan', 'nose', 'interior'); false if there is no such view
   // here (the interior without a pilot). Rigs (plane_shot, phone_still, GATE GARAGEBUGS) press it instead of a button.
-  function setView(label) {
+  // (WS-239, the user 6 Dec: it was named setView too - the later declaration wins the hoisting in editorInit, so the
+  // Shape / Finish / Design / Wear tabs called THIS one and did nothing. One name, one declaration: GATE HISTORY.)
+  function setCamView(label) {
     const v = qViews().filter(x => x[0] === label)[0];
     if (!v) return false;
     qView = QVIEWS.indexOf(v);
@@ -3035,7 +3037,7 @@ function editorInit(api) {
     for (const x of document.querySelectorAll('.edViews [data-v]')) x.classList.toggle('on', x.dataset.v === v[1]);   // (the pills, wherever it was asked from)
     return true;
   }
-  window.EDITOR_VIEWS = { list: () => qViews().map(v => v[0]), at: () => (QVIEWS[qView] || QVIEWS[0])[0], set: setView };
+  window.EDITOR_VIEWS = { list: () => qViews().map(v => v[0]), at: () => (QVIEWS[qView] || QVIEWS[0])[0], set: setCamView };
   function buildCamera(body) {
     const wrap2 = document.createElement('div');
     wrap2.className = 'edCam';
