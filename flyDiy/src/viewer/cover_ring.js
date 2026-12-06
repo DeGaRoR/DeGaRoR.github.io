@@ -1651,7 +1651,7 @@ var COVER_RING = (() => {
         // submits only the prefix the block's NEAREST point can show (update: mesh.count) - the ones left out are those the
         // vertex shader would have thrown off screen anyway, so the picture is the same to the pixel and the vertex work is
         // not paid for the ~70 % the fade has already collapsed. The matrices, colours, births move with their aRand (the
-        // sway's phase is the instance's own aRand, never re-derived).
+        // sway's phase is the tree's FOOT in the world since 2 Dec - trees.js SWAY_DECL - so the re-sort cannot move it).
         let bins = null;
         // (not a mesh that CASTS - the batch: false A/B's rocks and shrubs: three's depth pass has no fade, so a collapsed instance
         // still casts, and leaving it out would move a shadow; the tufts never cast)

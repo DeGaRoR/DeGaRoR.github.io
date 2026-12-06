@@ -321646,3 +321646,6 @@ The user's OK 6 Dec via A0: left = menu, hangar switch, plane name (kept); top r
   Cessna's engine x row, "no tool flies a validated build raw") - THE SAME 4 with R5 (1) taken out (jp_noR51.log),
   and WS-260 does not touch the node chain: master's own after hotfixes 78-82 (FIN-FOLD's re-capture), master's
   run: claude/ci-results-ew29-master-jp.
+
+## WS-170 RE-LAND - THE TREE SWAY AND THE WINDSOCK AGAIN (* World, 6 Dec 2026; claude/ready/tree-sway-2 on claude/ready/ws171-hold-1)
+Hotfix 37's tree-sway (LOOK-1, c5e66d2e6; see its entry above) was reverted on master (b1d0e6c27 / 78ca97073, 3 Dec) while the beta's black far trees were chased; the user then read the black trees as a loaded first visit, not the sway. Re-landed as a git revert of b1d0e6c27 on top of WS-171 (the species held hidden till its sheet is good), rebuilt. The sway changes the vegetation programs' text: ONE recompile per program on the first visit after the update (the shader cache keys change), measured on the headed first-visit run.
