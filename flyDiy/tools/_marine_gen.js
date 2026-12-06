@@ -315,6 +315,301 @@ function lampPost(bags, lights, x, y, z, h) {
   lights.push({ x: x, y: y + h + 0.09, z: z, col: [1, 0.88, 0.66], k: 1, range: 22, kind: 'lamp' });
 }
 
+// ---- THE PRO KIT (WS-190) -------------------------------------------------
+// The user, 6 Dec: the float piers "pro level of modeling, use existing materials only, pro 3d models, shading,
+// materials and weathering". The trestle piers (kind 0) and the floats (kind 1) are built as a timber pier is: boards
+// laid ACROSS the walk with gaps and an eased top edge, each its own tone; joists under them; a pile cap on every bent,
+// the piles round and carried to the bed; X-bracing on alternate bents; a fascia over the joists' ends; a timber
+// handrail of posts, a top and a mid rail; on a float, pontoon modules with their joints, timber walers, galvanised
+// cleats and pile hoops, a gangway with a truss rail, a hinge on a concrete abutment and a transition plate. The
+// materials are the house library's scanned sets (applyFinish, PRO_LOOK); the weathering the house hook's tide line.
+// WHAT DOCKS NEVER MOVES (GATE PIERS 1): plan(), the footprint, the deck's top (deckY), the freeboard, the gangway's two
+// ends (stats.gang) and the head / root / tip are the pre-WS-190 builders' exactly. The bags are the same set, so a pier
+// is as many draws as before. lod >= 1 (the far pier) keeps the silhouette and drops the small parts (GATE PIERS 2).
+// The wharf (kind 3) keeps its own builder and its flat look: it is not a pier. P.pro = 0 asks a pier for the old look
+// (NOT a DEF key: every placed item resolves its P over DEF and the island's cook keeps P byte for byte).
+const PRO_OFF = P => P.pro === 0 || P.pro === false;
+const PRO_KINDS = [0, 1];
+// the sets each bag wears (house_tex.js) and the tint over the set's own colour (1 = as scanned)
+const PRO_LOOK = {
+  deck: { set: 'rough', tint: 0xe4ddd2, rough: 0.95 },      // silver, sun-bleached sawn boards
+  beam: { set: 'rough', tint: 0x9c907e, rough: 0.95 },      // the joists, caps, braces, rails: the same timber, in the shade's tone
+  pile: { set: 'darkwood', tint: 0xb4aa9c, rough: 0.97 },   // creosoted piles
+  steel: { set: 'galv', tint: 0xd8dcdc, rough: 0.55 },      // hot-dip galvanised fittings
+  body: { set: 'concretec', tint: 0xc4c0b8, rough: 0.9 },   // concrete pontoons
+};
+// a vertex range's occlusion times k: a board's own tone, the shade under a deck
+function aoMul(bag, v0, k) { const a = bag.raw().ao; for (let i = v0; i < a.length; i++) a[i] *= k; }
+// THE SHADE UNDER THE DECK: what lies under the boards sees little sky - the joists dark, the piles darkening up to
+// the cap, open again towards the water where the sky comes in from the side
+function aoUnder(bag, v0, deckY, depth) {
+  const r = bag.raw(), a = r.ao, p = r.pos;
+  for (let i = v0; i < a.length; i++) {
+    const d = deckY - p[i * 3 + 1];
+    if (d <= 0.04) continue;
+    const t = Math.min(1, d / depth);
+    a[i] *= 0.5 + 0.45 * t * t;
+  }
+}
+// THE BOARDS: a run of boards laid across [c0, c1], stacked from a0 to a1 along `ax` ('x' or 'z'), their tops at y.
+// Each board: its top with an eased edge on both arrises, its sides, its bottom, its ends; its own grain offset and
+// tone (the occlusion channel); its top up to 3 mm low (never high: deckY is the walking surface). lod >= 1: one slab.
+function boards(bag, ax, a0, a1, c0, c1, y, rnd, lod, o) {
+  const opt = o || {}, bw = opt.bw || 0.2, gap = opt.gap || 0.012, t = opt.t || 0.05;
+  const M = ax === 'x' ? (a, yy, c) => [a, yy, c] : (a, yy, c) => [c, yy, a];
+  const A = ax === 'x' ? [1, 0, 0] : [0, 0, 1], C = ax === 'x' ? [0, 0, 1] : [1, 0, 0];
+  const nA = mul(A, -1), nC = mul(C, -1), UP = [0, 1, 0], DN = [0, -1, 0];
+  if (lod >= 1) {
+    const v0 = bag.verts;
+    const p = [M(a0, y, c0), M(a1, y, c0), M(a1, y, c1), M(a0, y, c1)], q = p.map(v => [v[0], y - t, v[2]]);
+    face(bag, p, UP, uvFrame(p[0], C, A)); face(bag, q, DN, uvFrame(q[0], C, A));
+    face(bag, [p[0], p[1], q[1], q[0]], nC); face(bag, [p[3], p[2], q[2], q[3]], C);
+    face(bag, [p[0], p[3], q[3], q[0]], nA); face(bag, [p[1], p[2], q[2], q[1]], A);
+    aoMul(bag, v0, 0.9);
+    return;
+  }
+  const n = Math.max(1, Math.round((a1 - a0) / bw)), pitch = (a1 - a0) / n, e = Math.min(0.008, (pitch - gap) * 0.2);
+  for (let k = 0; k < n; k++) {
+    const v0 = bag.verts;
+    const xa = a0 + k * pitch + gap / 2, xb = a0 + (k + 1) * pitch - gap / 2;
+    const yt = y - rnd() * 0.003, yb = yt - t, uvo = [rnd() * 4, rnd() * 4];
+    const F = (org, U, V) => uvFrame(org, U, V, uvo);
+    // the top, the two eased arrises, the two sides, the bottom (u along the board: the grain)
+    face(bag, [M(xa + e, yt, c0), M(xb - e, yt, c0), M(xb - e, yt, c1), M(xa + e, yt, c1)], UP, F(M(xa, yt, c0), C, A));
+    const ea = nrm(add(UP, nA)), eb = nrm(add(UP, A));
+    face(bag, [M(xa, yt - e, c0), M(xa + e, yt, c0), M(xa + e, yt, c1), M(xa, yt - e, c1)], ea, F(M(xa, yt, c0), C, A));
+    face(bag, [M(xb - e, yt, c0), M(xb, yt - e, c0), M(xb, yt - e, c1), M(xb - e, yt, c1)], eb, F(M(xa, yt, c0), C, A));
+    face(bag, [M(xa, yb, c0), M(xa, yt - e, c0), M(xa, yt - e, c1), M(xa, yb, c1)], nA, F(M(xa, yb, c0), C, UP));
+    face(bag, [M(xb, yb, c0), M(xb, yt - e, c0), M(xb, yt - e, c1), M(xb, yb, c1)], A, F(M(xb, yb, c0), C, UP));
+    face(bag, [M(xa, yb, c0), M(xb, yb, c0), M(xb, yb, c1), M(xa, yb, c1)], DN, F(M(xa, yb, c0), C, A));
+    face(bag, [M(xa, yb, c0), M(xb, yb, c0), M(xb, yt, c0), M(xa, yt, c0)], nC, F(M(xa, yb, c0), A, UP));
+    face(bag, [M(xa, yb, c1), M(xb, yb, c1), M(xb, yt, c1), M(xa, yt, c1)], C, F(M(xa, yb, c1), A, UP));
+    // a board's own tone: most within a few per cent, one in eight a replaced board (fresher) or a tired one (darker)
+    const r = rnd();
+    aoMul(bag, v0, r < 0.06 ? 1.0 : r < 0.12 ? 0.74 : 0.86 + 0.12 * rnd());
+  }
+}
+// A ROUND PILE from the bed to `top`, its grain along it, smooth-shaded; a worn, slightly smaller top when it stands
+// proud of what it carries (`proud`). Leaning by `lean` (x, z per metre of height).
+function pile(bags, x, z, bed, top, r, lod, lean, proud) {
+  const segs = lod >= 1 ? 6 : 12, h = top - bed, lx = lean ? lean[0] : 0, lz = lean ? lean[1] : 0;
+  const dir = nrm([lx, 1, lz]), H = h / dir[1];
+  cyl(bags.pile, [x - lx * h, bed, z - lz * h], dir, r, H, segs, !proud, { smooth: true, uvSwap: true, uv: [x * 3.1 % 2, z * 1.7 % 2] });
+  if (proud && lod < 1) cyl(bags.pile, [x, top, z], [0, 1, 0], r * 0.92, 0.04, segs, true, { smooth: true });
+}
+// a timber stick, bevelled at lod 0 (the highlight along its arris is what makes timber read as timber)
+const stick = (bag, a, b, hw, ht, up, lod, uv) => beam(bag, a, b, hw, ht, up || [0, 1, 0], 0, lod >= 1 ? { uv } : { bevel: Math.min(0.012, hw * 0.3, ht * 0.3), uv });
+// THE TIMBER HANDRAIL: posts every ~2.2 m, a top rail and a mid rail, along a run a -> b at walking level y (yb at b,
+// a gangway's climb); lod >= 1: the top rail and every other post
+function timberRail(bag, a, b, y, h, lod, yb) {
+  const dx = b[0] - a[0], dz = b[1] - a[1], dy = (yb === undefined ? y : yb) - y, L = Math.hypot(dx, dz);
+  if (L < 0.3) return;
+  const n = Math.max(1, Math.round(L / 2.2));
+  for (let i = 0; i <= n; i++) {
+    if (lod >= 1 && i % 2 && i !== n) continue;
+    const t = i / n, x = a[0] + dx * t, z = a[1] + dz * t, yy = y + dy * t;
+    stick(bag, [x, yy, z], [x, yy + h, z], 0.045, 0.045, [1, 0, 0], lod);
+  }
+  stick(bag, [a[0], y + h + 0.035, a[1]], [b[0], y + dy + h + 0.035, b[1]], 0.035, 0.07, [0, 1, 0], lod);
+  if (lod < 1) stick(bag, [a[0], y + h * 0.5, a[1]], [b[0], y + dy + h * 0.5, b[1]], 0.022, 0.06, [0, 1, 0], lod);
+}
+// THE GALVANISED CLEAT: a base plate, two stanchions, the horn tapering to its tips
+function cleatPro(bags, x, y, z, ax) {
+  const M = ax === 'x' ? (u, yy, v) => [x + u, yy, z + v] : (u, yy, v) => [x + v, yy, z + u];
+  const s = bags.steel;
+  const b0 = M(-0.2, y, -0.07), b1 = M(0.2, y + 0.02, 0.07);
+  boxAB(s, [Math.min(b0[0], b1[0]), y, Math.min(b0[2], b1[2])], [Math.max(b0[0], b1[0]), y + 0.02, Math.max(b0[2], b1[2])], { ny: true });
+  for (const u of [-0.09, 0.09]) { const p = M(u, y + 0.02, 0); cyl(s, p, [0, 1, 0], 0.032, 0.11, 8, false, { smooth: true }); }
+  const a = M(-0.25, y + 0.15, 0), b = M(0.25, y + 0.15, 0), m0 = M(-0.09, y + 0.15, 0), m1 = M(0.09, y + 0.15, 0);
+  beam(s, m0, m1, 0.035, 0.03, [0, 1, 0], 0, { bevel: 0.01 });
+  beam(s, a, m0, 0.022, 0.022, [0, 1, 0], 0, { bevel: 0.006 });
+  beam(s, m1, b, 0.022, 0.022, [0, 1, 0], 0, { bevel: 0.006 });
+}
+
+// THE TRESTLE PIER, pro. Same deck, same reach, same head as buildTrestle; built as a pier is.
+function buildTrestlePro(bags, P, PL, g, wy, rnd, lights, lod) {
+  const y = wy + P.deck;
+  const L = P.L, w = P.w, x0 = -PL.L / 2, x1 = x0 + L;
+  const T_B = 0.05, J_D = 0.24, CAP = 0.3, yJ = y - T_B, yC = yJ - J_D, yP = yC - CAP;   // boards, joists, the cap, the piles' tops
+  const head = Math.round(P.head);
+  let hx0 = x1, hx1 = x1, hz0 = -w / 2, hz1 = w / 2;
+  if (head === 1) { hz0 = -P.headW / 2; hz1 = P.headW / 2; hx0 = x1 - P.headL; }
+  else if (head === 2) { hz0 = -w / 2; hz1 = P.headW; hx0 = x1 - P.headL; }
+  const vd = bags.deck.verts, vb = bags.beam.verts, vp = bags.pile.verts;
+  // the boards: across the walk, the main run to the head's start, the head its own field
+  boards(bags.deck, 'x', x0, head ? hx0 : x1, -w / 2, w / 2, y, rnd, lod);
+  if (head) boards(bags.deck, 'x', hx0, hx1, hz0, hz1, y, rnd, lod);
+  // the joists along the walk (one every ~0.9 m across), the fascia over their ends
+  const joists = (xa, xb, za, zb) => {
+    const nJ = Math.max(2, Math.round((zb - za) / 0.9) + 1);
+    for (let j = 0; j < nJ; j++) {
+      if (lod >= 1 && j > 0 && j < nJ - 1) continue;
+      const z = za + 0.12 + (zb - za - 0.24) * j / (nJ - 1);
+      stick(bags.beam, [xa, yJ - J_D / 2, z], [xb, yJ - J_D / 2, z], 0.05, J_D / 2, [0, 1, 0], lod, [z, 0]);
+    }
+    if (lod < 1) for (const z of [za - 0.025, zb + 0.025]) stick(bags.beam, [xa, yJ - 0.14, z], [xb, yJ - 0.14, z], 0.022, 0.13, [0, 1, 0], lod, [z * 2, 0]);
+  };
+  joists(x0, head ? hx0 : x1, -w / 2, w / 2);
+  if (head) joists(hx0, hx1, hz0, hz1);
+  // a bent: its piles to the bed (the outer ones battered), the double cap across them, X-bracing on alternate bents
+  const bent2 = (x, za, zb, nP, brace, last) => {
+    const N = Math.max(2, Math.round(nP)), zs = [];
+    for (let i = 0; i < N; i++) zs.push(za + 0.35 + (zb - za - 0.7) * (N === 1 ? 0.5 : i / (N - 1)));
+    const lowW = wy - P.tide * 0.5 + 0.3;   // the braces stop above half tide (below it they would be in the weed)
+    zs.forEach((z, i) => {
+      const t = N === 1 ? 0.5 : i / (N - 1), lean = (t - 0.5) * 2 * P.batter;
+      const bed = Math.min(g(x, z + lean * 3), yP - 0.5) - 0.6;
+      pile(bags, x, z, bed, yP, P.pileR, lod, [0, lean], false);
+    });
+    // the cap: two timbers either side of the piles' heads, through-bolted (the bolts' heads are galvanised)
+    for (const s of lod >= 1 ? [0] : [-1, 1]) {
+      const xo = x + s * (P.pileR + 0.04);
+      stick(bags.beam, [xo, yC - CAP / 2, za - 0.18], [xo, yC - CAP / 2, zb + 0.18], lod >= 1 ? P.pileR + 0.08 : 0.04, CAP / 2, [0, 1, 0], lod, [x, 0]);
+    }
+    if (lod < 1) for (const z of zs) cyl(bags.steel, [x - P.pileR - 0.09, yC - CAP / 2, z], [1, 0, 0], 0.025, 2 * P.pileR + 0.18, 6, true, {});
+    if (brace && lod < 1 && yC - CAP - lowW > 0.8) {
+      const za2 = zs[0], zb2 = zs[zs.length - 1], xf = x + P.pileR + 0.03, top = yC - CAP - 0.05;
+      stick(bags.beam, [xf, top, za2], [xf, lowW, zb2], 0.03, 0.09, [1, 0, 0], lod, [x, 1]);
+      stick(bags.beam, [xf + 0.07, lowW, za2], [xf + 0.07, top, zb2], 0.03, 0.09, [1, 0, 0], lod, [x, 2]);
+    }
+  };
+  const nB = Math.max(2, Math.round(L / P.bay));
+  for (let i = 0; i <= nB; i++) {
+    const x = x0 + Math.min(L * i / nB, L - 0.2) + (i === 0 ? 0.2 : 0);
+    if (head && x > hx0 + 0.3) continue;                 // the head's own bents carry it from there
+    bent2(x, -w / 2, w / 2, P.pilesPerBent, i % 2 === 1, i === nB);
+  }
+  if (head) {
+    const nH = Math.max(2, Math.round((hx1 - hx0) / P.bay)), nPH = Math.max(2, Math.round((hz1 - hz0) / 2.2) + 1);
+    for (let i = 0; i <= nH; i++) bent2(hx0 + 0.3 + (hx1 - hx0 - 0.6) * i / nH, hz0, hz1, nPH, i % 2 === 0, i === nH);
+    // the head's fender piles along its seaward face, standing proud of the deck, and two timber bollards
+    const nF = Math.max(2, Math.round((hz1 - hz0) / 2.5));
+    for (let i = 0; i <= nF; i++) {
+      const z = hz0 + 0.3 + (hz1 - hz0 - 0.6) * i / nF, x = hx1 - 0.16;
+      pile(bags, x, z, Math.min(g(x, z), y - 1) - 0.6, y + 0.55, 0.15, lod, null, true);
+    }
+    if (lod < 1) for (const z of [hz0 + 0.5, hz1 - 0.5]) pile(bags, hx0 + 1.2, z, y - 0.4, y + 0.5, 0.17, lod, null, true);
+  }
+  // the timber handrail: both sides of the walk, round the head but its seaward face (the boats' side)
+  if (P.rail) {
+    timberRail(bags.beam, [x0, -w / 2 + 0.05], [head ? hx0 : x1, -w / 2 + 0.05], y, P.railH, lod);
+    timberRail(bags.beam, [x0, w / 2 - 0.05], [head ? hx0 : x1, w / 2 - 0.05], y, P.railH, lod);
+    if (head) {
+      if (hz0 < -w / 2 - 0.3) timberRail(bags.beam, [hx0 + 0.05, -w / 2], [hx0 + 0.05, hz0 + 0.05], y, P.railH, lod);
+      if (hz1 > w / 2 + 0.3) timberRail(bags.beam, [hx0 + 0.05, w / 2], [hx0 + 0.05, hz1 - 0.05], y, P.railH, lod);
+      timberRail(bags.beam, [hx0, hz0 + 0.05], [hx1 - 0.6, hz0 + 0.05], y, P.railH, lod);
+      timberRail(bags.beam, [hx0, hz1 - 0.05], [hx1 - 0.6, hz1 - 0.05], y, P.railH, lod);
+    }
+  } else if (lod < 1) {   // no rail: a timber kerb along the edges
+    for (const z of [-w / 2 + 0.08, w / 2 - 0.08]) stick(bags.beam, [x0, y + 0.07, z], [head ? hx0 : x1, y + 0.07, z], 0.07, 0.07, [0, 1, 0], lod);
+  }
+  if (P.lamps) for (let x = x0 + P.lampSpc; x < hx1; x += P.lampSpc) lampPost(bags, lights, x, y, w / 2 - 0.25, 3.0);
+  // the ladder down to the water at the head: galvanised stringers and rungs
+  if (P.ladder && lod < 1) {
+    const lx = hx1 - 0.6, zf = (head ? hz1 : w / 2) + 0.14, yl = wy - P.tide - 0.4;
+    for (const dx of [-0.22, 0.22]) cyl(bags.steel, [lx + dx, yl, zf], [0, 1, 0], 0.03, y + 0.9 - yl, 8, true, { smooth: true });
+    for (let ry = wy - P.tide; ry < y - 0.1; ry += 0.3) cyl(bags.steel, [lx - 0.22, ry, zf], [1, 0, 0], 0.018, 0.44, 6, false, {});
+  }
+  aoUnder(bags.beam, vb, y, 2.5); aoUnder(bags.pile, vp, y, 5); aoUnder(bags.deck, vd, y + 0.001, 0.3);
+  return { deckY: y, head: head ? { x0: hx0, x1: hx1, z0: hz0, z1: hz1 } : null, root: [x0, y, 0], tip: [hx1, y, 0] };
+}
+
+// THE FLOAT, pro. Same deck height (the freeboard), same reach, same fingers at the same pitch, same gangway ends.
+function buildFloatPro(bags, P, PL, g, wy, rnd, lights, lod) {
+  const y = wy + P.freeboard, fl = P.floatL, fw = P.floatW, x0 = -fl / 2, x1 = fl / 2;
+  const yB = y - 0.07, yK = wy - 0.45;   // the pontoon's top (under the boards' frame) and its keel
+  const vd = bags.deck.verts, vbd = bags.body.verts, vbm = bags.beam.verts;
+  // the pontoons: modules of ~6 m, their edges chamfered, a joint between them
+  const pontoons = (xa, xb, za, zb, along) => {
+    const Lr = along === 'x' ? xb - xa : zb - za, nM = lod >= 1 ? 1 : Math.max(1, Math.round(Lr / 6)), J = lod >= 1 ? 0 : 0.03;
+    for (let m = 0; m < nM; m++) {
+      const t0 = m / nM, t1 = (m + 1) / nM;
+      const a = along === 'x' ? [xa + (xb - xa) * t0 + J, (yB + yK) / 2, (za + zb) / 2] : [(xa + xb) / 2, (yB + yK) / 2, za + (zb - za) * t0 + J];
+      const b = along === 'x' ? [xa + (xb - xa) * t1 - J, (yB + yK) / 2, (za + zb) / 2] : [(xa + xb) / 2, (yB + yK) / 2, za + (zb - za) * t1 - J];
+      const hw = (along === 'x' ? zb - za : xb - xa) / 2 - 0.03;
+      beam(bags.body, a, b, hw, (yB - yK) / 2, [0, 1, 0], 0, lod >= 1 ? {} : { bevel: 0.06, uv: [rnd() * 3, rnd() * 3] });
+    }
+  };
+  // the frame under the boards and the walers along both edges (timber), the boards across
+  const walers = (xa, xb, za, zb, along) => {
+    if (along === 'x') for (const z of [za - 0.04, zb + 0.04]) stick(bags.beam, [xa, y - 0.13, z], [xb, y - 0.13, z], 0.05, 0.09, [0, 1, 0], lod, [z, 0]);
+    else for (const x of [xa - 0.04, xb + 0.04]) stick(bags.beam, [x, y - 0.13, za], [x, y - 0.13, zb], 0.05, 0.09, [0, 1, 0], lod, [x, 0]);
+  };
+  pontoons(x0, x1, -fw / 2, fw / 2, 'x');
+  boards(bags.deck, 'x', x0, x1, -fw / 2, fw / 2, y, rnd, lod, { bw: 0.15, t: 0.045 });
+  if (P.bumper) walers(x0, x1, -fw / 2, fw / 2, 'x');
+  const n = Math.max(0, Math.round(P.fingers));
+  for (let i = 0; i < n; i++) {
+    const x = x0 + P.pitch * 0.5 + i * P.pitch;
+    if (x > x1 - 0.5) break;
+    const s = (i % 2) ? -1 : 1;                 // alternating sides, as a real harbour's
+    const z0 = s > 0 ? fw / 2 : -fw / 2 - P.fingerL, z1 = s > 0 ? fw / 2 + P.fingerL : -fw / 2;
+    const fa = x - P.fingerW / 2, fb = x + P.fingerW / 2;
+    pontoons(fa, fb, s > 0 ? z0 + 0.04 : z0, s > 0 ? z1 : z1 - 0.04, 'z');
+    boards(bags.deck, 'z', z0, z1, fa, fb, y, rnd, lod, { bw: 0.15, t: 0.045 });
+    if (P.bumper) walers(fa, fb, s > 0 ? z0 + 0.1 : z0, s > 0 ? z1 : z1 - 0.1, 'z');
+    // the knee: a galvanised gusset plate on the deck at the finger's root, both corners
+    if (lod < 1) for (const xs of [fa, fb]) {
+      const zr = s > 0 ? z0 : z1, dz = 0.9 * s, dxk = xs === fa ? -0.9 : 0.9;
+      face(bags.steel, [[xs, y + 0.006, zr], [xs + dxk, y + 0.006, zr], [xs, y + 0.006, zr + dz]], [0, 1, 0]);
+    }
+    if (P.cleats && lod < 1) {
+      const za = Math.min(z0, z1) + 1.2, zb = Math.max(z0, z1) - 1.2;
+      cleatPro(bags, fa + 0.14, y, za, 'z');
+      cleatPro(bags, fb - 0.14, y, zb, 'z');
+    }
+  }
+  // cleats along the main float's open sides (a seaplane ties up anywhere along it)
+  if (P.cleats && lod < 1) for (let x = x0 + 2; x < x1 - 1; x += 5) for (const z of [-fw / 2 + 0.14, fw / 2 - 0.14]) cleatPro(bags, x, y, z, 'x');
+  // the pile guides: a round pile to the bed, a galvanised hoop riding it, the hoop's bracket bolted to the float
+  if (P.guides) for (let i = 0; i <= 3; i++) {
+    const x = x0 + fl * i / 3, z = fw / 2 + 0.35;
+    const bed = Math.min(g(x, z), wy - 1.0) - 0.6, top = wy + P.tide + 2.2;
+    pile(bags, x, z, bed, top, 0.22, lod, null, false);
+    if (lod < 1) cyl(bags.steel, [x, top, z], [0, 1, 0], 0.24, 0.05, 12, true, {});   // the pile's cap
+    cyl(bags.steel, [x, y - 0.12, z], [0, 1, 0], 0.3, 0.3, lod >= 1 ? 6 : 14, false, { smooth: true });
+    if (lod < 1) boxAB(bags.steel, [x - 0.22, y - 0.1, fw / 2 - 0.02], [x + 0.22, y + 0.02, z - 0.28], {});
+  }
+  let gang = null;
+  if (P.gangway) {
+    // hinged at the shore on its abutment, resting on the float through a transition plate: it leans with the tide
+    const gx0 = x0 - P.gangL, gx1 = x0;
+    const sy = Math.max(wy + P.tide + 0.6, g(gx0, 0) + 0.4), ye = y + 0.18;
+    const w2 = P.gangW / 2;
+    gang = { x0: gx0, y0: sy, x1: gx1, y1: ye };
+    for (const s of [-1, 1]) stick(bags.steel, [gx0, sy, s * w2], [gx1, ye, s * w2], 0.04, 0.12, [0, 1, 0], lod);
+    const nS = Math.max(4, Math.round(P.gangL / 0.3));
+    for (let i = 0; i < nS; i++) {
+      if (lod >= 1 && i % 3) continue;
+      const t = (i + 0.5) / nS, x = gx0 + (gx1 - gx0) * t, yy = sy + (ye - sy) * t;
+      boxAB(bags.deck, [x - 0.12, yy - 0.04, -w2], [x + 0.12, yy, w2], lod >= 1 ? {} : { uv: undefined }, [rnd() * 3, rnd() * 3]);
+      if (lod < 1) boxAB(bags.steel, [x - 0.015, yy, -w2 + 0.05], [x + 0.015, yy + 0.015, w2 - 0.05], { ny: true });   // the anti-slip cleat
+    }
+    // the truss rail: posts, a top rail, a mid rail, the diagonals between the posts
+    for (const s of [-1, 1]) {
+      const zr = s * w2;
+      const nP = Math.max(2, Math.round(P.gangL / 1.6));
+      const at = t => [gx0 + (gx1 - gx0) * t, sy + 0.06 + (ye + 0.1 - sy - 0.06) * t];
+      for (let i = 0; i <= nP; i++) { if (lod >= 1 && i % 2 && i !== nP) continue; const [x, yy] = at(i / nP); cyl(bags.steel, [x, yy, zr], [0, 1, 0], 0.025, 1.0, 6, true, {}); }
+      cyl(bags.steel, [gx0, sy + 1.06, zr], nrm([gx1 - gx0, ye - sy + 0.04, 0]), 0.03, Math.hypot(gx1 - gx0, ye - sy + 0.04), lod >= 1 ? 5 : 8, true, { smooth: true });
+      if (lod < 1) {
+        cyl(bags.steel, [gx0, sy + 0.56, zr], nrm([gx1 - gx0, ye - sy + 0.04, 0]), 0.02, Math.hypot(gx1 - gx0, ye - sy + 0.04), 6, true, {});
+        for (let i = 0; i < nP; i++) { const [xa, ya] = at(i / nP), [xb, yb] = at((i + 1) / nP); beam(bags.steel, [xa, ya + 0.08, zr], [xb, yb + 0.5, zr], 0.012, 0.012, [0, 1, 0], 0, {}); }
+      }
+    }
+    if (lod < 1) {
+      // the transition plate onto the float, the hinge and its concrete abutment ashore
+      face(bags.steel, [[gx1 - 0.05, ye, -w2], [gx1 + 0.8, y + 0.012, -w2], [gx1 + 0.8, y + 0.012, w2], [gx1 - 0.05, ye, w2]], [0, 1, 0]);
+      cyl(bags.steel, [gx0, sy - 0.06, -w2 - 0.08], [0, 0, 1], 0.06, 2 * w2 + 0.16, 10, true, { smooth: true });
+      const gA = g(gx0, 0);
+      boxAB(bags.body, [gx0 - 0.9, Math.min(gA, sy - 0.5) - 0.4, -w2 - 0.35], [gx0 + 0.25, sy - 0.12, w2 + 0.35], { ny: true }, [rnd() * 2, rnd() * 2]);
+    }
+  }
+  if (P.lamps) for (let i = 0; i <= 2; i++) lampPost(bags, lights, x0 + fl * i / 2, y, fw / 2 - 0.2, 2.6);
+  aoUnder(bags.body, vbd, y, 1.0); aoUnder(bags.beam, vbm, y + 0.02, 0.6); aoUnder(bags.deck, vd, y + 0.001, 0.2);
+  return { deckY: y, x0, x1, fw, slips: n, gang };
+}
+
 // ---- the builds ---------------------------------------------------------
 function buildTrestle(bags, P, PL, g, wy, rnd, lights) {
   const y = wy + P.deck;
@@ -610,8 +905,8 @@ function build(P0, lod, F) {
   // bottom a few metres under the water, so a pile still has something to reach.
   const g = typeof P.ground === 'function' ? P.ground : ((lx, lz) => wy - 4.5);
   let out;
-  if (PL.kind === 0) out = buildTrestle(bags, P, PL, g, wy, rnd, lights);
-  else if (PL.kind === 1) out = buildFloat(bags, P, PL, g, wy, rnd, lights);
+  if (PL.kind === 0) out = PRO_OFF(P) ? buildTrestle(bags, P, PL, g, wy, rnd, lights) : buildTrestlePro(bags, P, PL, g, wy, rnd, lights, lod | 0);
+  else if (PL.kind === 1) out = PRO_OFF(P) ? buildFloat(bags, P, PL, g, wy, rnd, lights) : buildFloatPro(bags, P, PL, g, wy, rnd, lights, lod | 0);
   else if (PL.kind === 2) out = buildMound(bags, P, PL, g, wy, rnd, lights);
   else if (PL.kind === 3) out = buildWharf(bags, P, PL, g, wy, rnd, lights);
   else if (PL.kind === 5) out = buildRamp(bags, P, PL, g, wy, rnd, lights, lod);
@@ -658,6 +953,17 @@ function applyFinish(P, F) {
     else if (sets && sets.concrete && HG.dressMat) { HG.dressMat(M.slab, 'concrete', 0); M.slab.color.setScalar(RAMP_LOOK.gain); }
     else M.slab.color.setHex(RAMP_LOOK.flat);
   } else if (M.slab && M.slab.color && M.slab.color.setHex) M.slab.color.setHex(RAMP_LOOK.flat);
+  // (WS-190) THE PIERS AND FLOATS WEAR THE LIBRARY'S SCANNED SETS (PRO_LOOK): sawn timber, creosoted piles, galvanised
+  // steel, concrete pontoons - each set's maps, tinted; the flat colours stay where no set is loaded (a bench, a gate)
+  if (PRO_KINDS.indexOf(Math.round(+P.kind)) >= 0 && !PRO_OFF(P) && HG.dressMat) {
+    const sets = HG.libSets ? HG.libSets() : null;
+    for (const k in PRO_LOOK) {
+      const L = PRO_LOOK[k], m = M[k];
+      if (!m || !sets || !sets[L.set]) continue;
+      HG.dressMat(m, L.set, 0, { rough: L.rough });
+      if (m.color && m.color.setHex) m.color.setHex(L.tint);
+    }
+  }
   for (const k of ['deck', 'pile', 'beam', 'steel', 'body', 'rock', 'buoy', 'slab', 'planks']) HG.shadeHouse(M[k], SHADE_U);
   // salt and weed: the timber below the tide is darker and greener than the deck
   for (const k of ['deck', 'pile', 'beam', 'body', 'rock', 'slab', 'planks']) HG.cloudWeather(M[k], P.weather === undefined ? 0.6 : P.weather, 0);

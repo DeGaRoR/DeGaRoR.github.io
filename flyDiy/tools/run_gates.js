@@ -1137,7 +1137,11 @@ const GATES = [
   // WS-131 (the user 30 Nov): THE SEAPLANE RAMP - the marine kit's row, its ground cut into world.terrainH = the drawn deck,
   // PAVED, the solver's ceiling, the obstacle rasters skipping it; the C172R on amphibious floats rolls from the platform
   // into the water and taxis back up onto it (analytic world, the Sound's shore)
-  { id: 'WATERRAMP', file: '_ramp_check.js', tier: 'core', wall: 120 },   // PARKING-AREA (13 Nov): an area the parked fleet fills (25_airfield fleetSpots)
+  { id: 'WATERRAMP', file: '_ramp_check.js', tier: 'core', wall: 120 },
+  // WS-190 (the user 6 Dec): THE PIERS' PRO KIT - what docks never moves (plan, footprint, deck, head, gangway ends: master's
+  // numbers per preset and per Jolene placement), the same bags (draws), lod 0 capped, lod 1 no heavier than the old pier,
+  // the wharves and P.pro = 0 as they were, the library's sets on the piers only (~2 s)
+  { id: 'PIERS', file: '_piers_check.js', tier: 'core' },   // PARKING-AREA (13 Nov): an area the parked fleet fills (25_airfield fleetSpots)
   // G2890 (SCENERY-ED-1): the scenery editor's HAND, headless - premises_ui.js under a DOM stub on the real core: a polygon's
   // corner added on its edge / picked / removed / subdivided / undone, the round pad, the smooth road's handles, the plot pick (~1 s)
   { id: 'SCENERYED', file: '_scenery_ed_check.js', tier: 'core' },

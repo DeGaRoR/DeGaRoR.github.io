@@ -1,0 +1,141 @@
+#!/usr/bin/env node
+// GATE PIERS (WS-190, the user 6 Dec: the float piers "pro level of modeling, use existing materials only, pro 3d models,
+// shading, materials and weathering"; every placed pier keeps its spot and its docking role).
+// The marine kit (tools/_marine_gen.js) builds the trestle piers and the floats with its PRO KIT. This gate holds, headless:
+//   1 WHAT DOCKS NEVER MOVES  per preset and per Jolene placement with its own P: plan() (L, w, the footprint), the deck's
+//                             top (deckY, floorY), the head / root / tip, the float's x0 / x1 / width / slips are the
+//                             pre-WS-190 builders' (PINS, read off master 953b88f07 on a sloping bed, water at 0.5); the
+//                             gangway's two ends (stats.gang) are the old builder's own expression; the deck bag's top
+//                             is deckY (never above it, at most 4 mm under it: the boards' own unevenness)
+//   2 THE COST                the same bags (so the same draws a pier); lod 0 within its cap; lod 1 (the far pier) never
+//                             more than the old pier; the island's totals (lod 0 / lod 1 / before) printed
+//   3 THE REST AS IT WAS      the wharves (not piers) build as before to the triangle; P.pro = 0 gives a pier its old build
+//   4 CLEAN                   no NaN, every bag's indices in range; the finish dresses the piers' bags with the library's
+//                             sets (PRO_LOOK: rough, darkwood, galv, concretec) and leaves a wharf flat
+// On master: 1 passes (it is master's own numbers), 2 FAILS (no lod 1 lighter than lod 0), 3 FAILS (no P.pro), 4 FAILS (no PRO_LOOK).
+//   node tools/_piers_check.js
+'use strict';
+const fs = require('fs'), path = require('path'), vm = require('vm');
+const T = __dirname;
+let bad = 0;
+const check = (ok, label, note) => { console.log((ok ? '  ok   ' : '  FAIL ') + label + (note != null ? '  (' + note + ')' : '')); if (!ok) bad++; return ok; };
+const PINS = {"preset trestle pier":{"preset":"trestle pier","P":{},
+  "L":70,"w":6,"foot":[[-35,-3],[35,-3],[35,3],[-35,3]],"dock":{"deckY":3.3,"floorY":3.3,"head":[23,35,-3,3],"root":[-35,3.3,0],"tip":[35,3.3,0]},
+  "tris0":4100,"bags":["deck","pile","beam","steel","glass"]},
+  "preset trestle pier, long":{"preset":"trestle pier, long","P":{},
+  "L":130,"w":8,"foot":[[-65,-4],[65,-4],[65,4],[-65,4]],"dock":{"deckY":3.5,"floorY":3.5,"head":[49,65,-4,4],"root":[-65,3.5,0],"tip":[65,3.5,0]},
+  "tris0":6264,"bags":["deck","pile","beam","steel","glass"]},
+  "preset seaplane float":{"preset":"seaplane float","P":{},
+  "L":40,"w":27.2,"foot":[[-20,-13.6],[20,-13.6],[20,13.6],[-20,13.6]],"dock":{"deckY":0.92,"floorY":0.92,"x0":-13,"x1":13,"fw":3.2,"slips":2},
+  "tris0":3396,"bags":["deck","pile","beam","steel","body","glass"]},
+  "preset landing float":{"preset":"landing float","P":{},
+  "L":34,"w":2.6,"foot":[[-17,-1.3],[17,-1.3],[17,1.3],[-17,1.3]],"dock":{"deckY":0.92,"floorY":0.92,"x0":-10,"x1":10,"fw":2.6,"slips":0},
+  "tris0":1268,"bags":["deck","pile","beam","steel","body","glass"]},
+  "preset boat harbour floats":{"preset":"boat harbour floats","P":{},
+  "L":76,"w":22.6,"foot":[[-38,-11.3],[38,-11.3],[38,11.3],[-38,11.3]],"dock":{"deckY":0.92,"floorY":0.92,"x0":-30,"x1":30,"fw":2.6,"slips":8},
+  "tris0":8536,"bags":["deck","pile","beam","steel","body","glass"]},
+  "mk_mp_west trestle pier, long":{"preset":"trestle pier, long","P":{"L":71.7,"w":3.6,"head":1,"headL":20,"headW":13,"deck":3.4},
+  "L":71.7,"w":13,"foot":[[-35.85,-6.5],[35.85,-6.5],[35.85,6.5],[-35.85,6.5]],"dock":{"deckY":3.9,"floorY":3.9,"head":[15.85,35.85,-6.5,6.5],"root":[-35.85,3.9,0],"tip":[35.85,3.9,0]},
+  "tris0":4728,"bags":["deck","pile","beam","steel","glass"]},
+  "mk_mp_air trestle pier":{"preset":"trestle pier","P":{"L":87.4,"w":2.6,"head":0,"deck":2.6,"lampSpc":22},
+  "L":87.4,"w":2.6,"foot":[[-43.7,-1.3],[43.7,-1.3],[43.7,1.3],[-43.7,1.3]],"dock":{"deckY":3.1,"floorY":3.1,"root":[-43.7,3.1,0],"tip":[43.7,3.1,0]},
+  "tris0":3800,"bags":["deck","pile","beam","steel","glass"]},
+  "mk_mf_air seaplane float":{"preset":"seaplane float","P":{"gangway":0,"fingers":2,"fingerL":13,"floatL":26},
+  "L":26,"w":29.2,"foot":[[-13,-14.6],[13,-14.6],[13,14.6],[-13,14.6]],"dock":{"deckY":0.92,"floorY":0.92,"x0":-13,"x1":13,"fw":3.2,"slips":2},
+  "tris0":2768,"bags":["deck","pile","beam","steel","body","glass"]},
+  "mk_mf_harb_a boat harbour floats":{"preset":"boat harbour floats","P":{"floatL":110,"fingers":12,"fingerL":13,"pitch":8.5,"gangL":18},
+  "L":128,"w":28.6,"foot":[[-64,-14.3],[64,-14.3],[64,14.3],[-64,14.3]],"dock":{"deckY":0.92,"floorY":0.92,"x0":-55,"x1":55,"fw":2.6,"slips":12},
+  "tris0":14812,"bags":["deck","pile","beam","steel","body","glass"]},
+  "mk_mf_harb_b boat harbour floats":{"preset":"boat harbour floats","P":{"floatL":80,"fingers":9,"fingerL":12,"pitch":8.5,"gangway":0},
+  "L":80,"w":26.6,"foot":[[-40,-13.3],[40,-13.3],[40,13.3],[-40,13.3]],"dock":{"deckY":0.92,"floorY":0.92,"x0":-40,"x1":40,"fw":2.6,"slips":9},
+  "tris0":9856,"bags":["deck","pile","beam","steel","body","glass"]},
+  "mk_mf_small boat harbour floats":{"preset":"boat harbour floats","P":{"floatL":56,"fingers":6,"fingerL":9,"pitch":8,"gangL":12},
+  "L":68,"w":20.6,"foot":[[-34,-10.3],[34,-10.3],[34,10.3],[-34,10.3]],"dock":{"deckY":0.92,"floorY":0.92,"x0":-28,"x1":28,"fw":2.6,"slips":6},
+  "tris0":6040,"bags":["deck","pile","beam","steel","body","glass"]},
+  "mk_mp_bayside trestle pier":{"preset":"trestle pier","P":{"L":55,"w":3.2,"head":1,"headL":14,"headW":8},
+  "L":55,"w":8,"foot":[[-27.5,-4],[27.5,-4],[27.5,4],[-27.5,4]],"dock":{"deckY":3.3,"floorY":3.3,"head":[13.5,27.5,-4,4],"root":[-27.5,3.3,0],"tip":[27.5,3.3,0]},
+  "tris0":3720,"bags":["deck","pile","beam","steel","glass"]}};
+const WHARF = { 'wharf deck': 5692, 'wharf deck, small': 2960 };   // master's tris (same bed, same water)
+// lod 0 caps (the pro build's tris + ~10 %: a rise past them is a cost to name, not to wave through)
+const CAP0 = { 'trestle pier': 16000, 'trestle pier, long': 25000, 'seaplane float': 11000, 'landing float': 6400, 'boat harbour floats': 46000 };
+
+// ---- the kit, headless, with a stub THREE for the finish ------------------------------------------------------------
+function makeTHREE() {
+  function Col(c) { this.hex = c; }
+  Col.prototype.setHex = function (h) { this.hex = h; }; Col.prototype.setScalar = function () {};
+  function Mat(o) { Object.assign(this, { isMat: 1, userData: {} }, o || {}); this.color = new Col((o && o.color) || 0); this.normalScale = { set() {} }; }
+  class Vec2 { constructor(x, y) { this.x = x; this.y = y; } set(x, y) { this.x = x; this.y = y; } }
+  class Texture { constructor(img) { this.image = img; this.repeat = new Vec2(1, 1); } }
+  return { Texture, Vector2: Vec2, Color: Col, MeshStandardMaterial: Mat, MeshLambertMaterial: Mat, MeshBasicMaterial: Mat, DoubleSide: 2, FrontSide: 0, RepeatWrapping: 1000, SRGBColorSpace: 'srgb' };
+}
+const ctx = { console, Math, JSON, Float32Array, Object, Array, Set, Map, Number, String, isFinite, parseInt, parseFloat };
+ctx.window = ctx; ctx.globalThis = ctx; ctx.THREE = makeTHREE();
+// the library's sets, as stubs: each map a 1x1 flat (the shape house_tex.js hands out for a flat map)
+const SETS = {}; for (const k of ['rough', 'darkwood', 'galv', 'concretec', 'concrete', 'deckwood']) SETS[k] = { name: k, tile: 2, metal: k === 'galv' ? 0.85 : 0, diff: [128, 128, 128], nor: [128, 128, 255], rough: [200, 200, 200], paint: null };
+ctx.HOUSE_TEX_SETS = SETS; ctx.TEX_FLAT = () => ({ flat: 1 });
+vm.createContext(ctx);
+for (const f of ['_house_kit.js', '_house_gen.js', '../src/viewer/sign_tex.js', '_marine_gen.js']) vm.runInContext(fs.readFileSync(path.join(T, f), 'utf8'), ctx, { filename: f });
+const M = ctx.MARINE_GEN;
+const r3 = v => +(+v).toFixed(3);
+const g = (lx, lz) => -6 + 0.08 * lx;
+const mk = (preset, ov, extra) => Object.assign({}, M.DEF, M.PRESETS[preset], ov, { waterY: 0.5, ground: g }, extra || {});
+const deckTop = b => { const p = b.bags.deck.data().pos; let y = -Infinity; for (let i = 1; i < p.length; i += 3) y = Math.max(y, p[i]); return y; };
+
+console.log('1 WHAT DOCKS NEVER MOVES');
+for (const id in PINS) {
+  const pin = PINS[id], P = mk(pin.preset, pin.P), b = M.build(P, 0), s = b.stats, pl = M.plan(P);
+  const dock = {}; for (const k of ['deckY', 'floorY', 'x0', 'x1', 'fw', 'slips']) if (s[k] !== undefined) dock[k] = r3(s[k]);
+  if (s.head) dock.head = [s.head.x0, s.head.x1, s.head.z0, s.head.z1].map(r3); if (s.root) dock.root = s.root.map(r3); if (s.tip) dock.tip = s.tip.map(r3);
+  const same = JSON.stringify([r3(pl.L), r3(pl.w), pl.foot.map(q => q.map(r3)), dock]) === JSON.stringify([pin.L, pin.w, pin.foot, pin.dock]);
+  check(same, id + ': plan, footprint, deck and its ends as before', same ? 'deck ' + dock.deckY : JSON.stringify(dock) + ' vs ' + JSON.stringify(pin.dock));
+  const top = deckTop(b);
+  check(top <= s.deckY + 1e-6 && top >= s.deckY - 0.004, id + ': the boards\' top is the deck', r3(top) + ' vs ' + r3(s.deckY));
+  if (Math.round(P.kind) === 1 && P.gangway) {
+    // the old builder's gangway: hinged at x0 - gangL on max(water + tide + 0.6, bed + 0.4), resting on the float at deck + 0.18
+    const gx0 = -P.floatL / 2 - P.gangL, want = [gx0, Math.max(0.5 + P.tide + 0.6, g(gx0, 0) + 0.4), -P.floatL / 2, s.deckY + 0.18].map(r3);
+    const got = s.gang ? [s.gang.x0, s.gang.y0, s.gang.x1, s.gang.y1].map(r3) : null;
+    check(JSON.stringify(got) === JSON.stringify(want), id + ': the gangway\'s ends as before', JSON.stringify(got));
+  }
+}
+
+console.log('2 THE COST');
+const tot = { before: 0, lod0: 0, lod1: 0 };
+const J = JSON.parse(fs.readFileSync(path.join(T, 'fixtures/island_jolene.json'), 'utf8'));
+const placed = [];
+J.layers.sites.forEach(st => (st.items || []).forEach(it => { const n = String(it.key).replace('marine/', ''); if (CAP0[n]) placed.push([st.id, n, it.P || {}]); }));
+for (const id in PINS) {
+  const pin = PINS[id], P = mk(pin.preset, pin.P), b0 = M.build(P, 0), b1 = M.build(P, 1);
+  const bags = Object.keys(b0.stats.per).filter(k => b0.stats.per[k] > 0), bags1 = Object.keys(b1.stats.per).filter(k => b1.stats.per[k] > 0);
+  check(JSON.stringify(bags) === JSON.stringify(pin.bags) && bags1.every(k => pin.bags.includes(k)), id + ': the same bags (draws)', bags.join(' '));
+  check(b0.stats.tris <= CAP0[pin.preset], id + ': lod 0 within its cap', b0.stats.tris + ' <= ' + CAP0[pin.preset] + ', was ' + pin.tris0);
+  check(b1.stats.tris <= pin.tris0, id + ': lod 1 no heavier than the old pier', b1.stats.tris + ' <= ' + pin.tris0);
+}
+for (const [sid, n, ov] of placed) {
+  const P = mk(n, ov), was = M.build(Object.assign({}, P, { pro: 0 }), 0).stats.tris;
+  tot.before += was; tot.lod0 += M.build(P, 0).stats.tris; tot.lod1 += M.build(P, 1).stats.tris;
+}
+check(placed.length >= 20, 'the island\'s piers and floats', placed.length + ' placed: ' + tot.before + ' tris before, ' + tot.lod0 + ' near (lod 0), ' + tot.lod1 + ' far (lod 1)');
+check(tot.lod1 <= tot.before, 'the far island no heavier than before', tot.lod1 + ' <= ' + tot.before);
+
+console.log('3 THE REST AS IT WAS');
+for (const n in WHARF) { const b = M.build(mk(n, {}), 0); check(b.stats.tris === WHARF[n], n + ': the wharf\'s build unchanged', b.stats.tris + ' vs ' + WHARF[n]); }
+for (const id of ['preset trestle pier', 'preset seaplane float']) { const pin = PINS[id], b = M.build(mk(pin.preset, pin.P, { pro: 0 }), 0); check(b.stats.tris === pin.tris0, id + ': P.pro = 0 is the old build', b.stats.tris + ' vs ' + pin.tris0); }
+
+console.log('4 CLEAN');
+for (const id in PINS) {
+  const pin = PINS[id];
+  for (const lod of [0, 1]) {
+    const b = M.build(mk(pin.preset, pin.P), lod); let okI = true;
+    for (const k of M.BAGS) { const d = b.bags[k].data(), nv = d.pos.length / 3; for (const i of d.idx) if (i >= nv) { okI = false; break; } }
+    check(b.stats.nan === 0 && okI, id + ' lod ' + lod + ': no NaN, indices in range');
+  }
+}
+{
+  const F = M.makeFinish(); M.applyFinish(mk('seaplane float', {}), F);
+  const dressed = ['deck', 'beam', 'pile', 'steel', 'body'].every(k => F.MAT[k].map && F.MAT[k].roughnessMap);
+  check(dressed, 'a float wears the library\'s sets (deck, beam, pile, steel, body)');
+  const F2 = M.makeFinish(); M.applyFinish(mk('wharf deck', {}), F2);
+  check(!F2.MAT.deck.map && !F2.MAT.pile.map, 'a wharf keeps its flat look');
+}
+console.log('GATE PIERS: ' + (bad ? 'FAIL (' + bad + ')' : 'PASS'));
+process.exit(bad ? 1 : 0);
