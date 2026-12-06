@@ -1,0 +1,80 @@
+boot done in 95 s, programs 386
+programs made, by step: {"garage:garage":2,"garage:world":13,"garage:town":40,"garage:settle":22,"garage:snapshot":80,"garage:bake":6,"garage:spec":108,"garage:worldCompile":6,"garage:compile":82,"garage:firstFrame":24,"garage:frames":1,"garage:craft":2}
+later programs vs the prelink's twin (count | step | differing key fields):
+    14  garage:compile | no prelink twin
+    14  garage:firstFrame | no prelink twin
+     8  garage:compile | #36:2->1 #37:2->1 #38:1->5 #40:1->0 #43:2->1 #45:0->5
+     3  garage:worldCompile | 
+     3  garage:compile | #34:2->1 #35:2->1 #36:1->5 #38:1->0 #41:2->1 #43:0->5
+     2  garage:compile | #10:false->uv #15:false->uv #36:2->1 #37:2->1 #38:1->5 #40:1->0 #43:2->1 #45:0->5
+     2  garage:compile | #15:false->uv #36:2->1 #37:2->1 #38:1->5 #40:1->0 #43:2->1 #45:0->5
+     2  garage:compile | #36:2->1 #37:2->1 #38:1->5 #40:1->0 #43:2->1 #45:0->5 #54:8520723->8393747
+     2  garage:compile | #36:2->1 #37:2->1 #38:1->5 #40:1->0 #43:2->1 #45:0->5 #54:8520723->8389651
+     2  garage:compile | #36:2->1 #37:2->1 #38:1->5 #40:1->0 #43:2->1 #45:0->5 #54:8520723->8522771
+     2  garage:firstFrame | #36:2->1 #37:2->1 #38:1->5 #40:1->0 #43:2->1 #45:0->5 #56:atmo.inject->atmo.inject+atmo.inject
+     1  garage:worldCompile | #0:basic->depth #5:false->uv1 #29:->false #50:0->3200 #51:0->8392704 #52:8389651->8530960
+     1  garage:worldCompile | #0:sprite->depth #29:->false #50:0->3200 #51:0->8389120 #52:8389651->8533008
+     1  garage:worldCompile | #0:basic->depth #5:false->uv1 #29:->false #50:0->3200 #51:0->8392704 #52:8389651->8530992
+     1  garage:compile | #3:highp->PHYSICAL #4:srgb-linear-> #5:306->highp #6:1024->srgb-linear #7:uv->306 #8:false->1024 #12:uv->false #16:uv->false #30:->false #31:->false #32:false-> #33:0-> #34:->false #36:2-> #37:2->0 #39:0->1 #40:1->5 #43:2->0 #45:0->1 #47:0->5 #48:1->0 #50:0->1 #53:8388688->0 #54:8520723->0 #55:srgb->8388624 #56:atmo.inject+sh => {
+    ->8426515 #57: uCloudMode;' + String.f->srgb #58: '#include <map_fragment->atmo.inject
+     1  garage:compile | #3:highp->PHYSICAL #4:srgb-linear-> #5:306->highp #6:1024->srgb-linear #7:uv->306 #8:false->1024 #12:uv->false #16:uv->false #30:->false #31:->false #32:false-> #33:0-> #34:->false #36:2-> #37:2->0 #39:0->1 #40:1->5 #43:2->0 #45:0->1 #47:0->5 #48:1->0 #50:0->1 #53:8388688->0 #54:8520723->0 #55:srgb->8388624 #56:atmo.inject+sh => {
+    ->8422419 #57: uCloudMode;' + String.f->srgb #58: '#include <map_fragment->atmo.inject
+     1  garage:compile | #0:lambert->basic #34:2->1 #35:2->1 #36:1->5 #38:1->0 #41:2->1 #43:0->5
+     1  garage:compile | #34:2->1 #35:2->1 #36:1->5 #38:1->0 #41:2->1 #43:0->5 #51:0->8388608 #52:8393747->8524817
+     1  garage:compile | #36:2->1 #37:2->1 #38:1->5 #40:1->0 #43:2->1 #45:0->5 #54:8520723->8520721 #56:atmo.inject->site-macro
+     1  garage:compile | #36:2->1 #37:2->1 #38:1->5 #40:1->0 #43:2->1 #45:0->5 #54:8520723->8520721
+     1  garage:compile | #3:false->306 #4:->1024 #34:2->1 #35:2->1 #36:1->5 #38:1->0 #41:2->1 #43:0->5 #51:8388608->8388624 #52:8520723->8389649 #54:island-outer-dry->atmo.inject
+     1  garage:compile | #3:false->306 #4:->1024 #34:2->1 #35:2->1 #36:1->5 #38:1->0 #41:2->1 #43:0->5 #51:8388608->8388624 #52:8520723->8389649
+     1  garage:compile | #36:2->1 #37:2->1 #38:1->5 #40:1->0 #43:2->1 #45:0->5 #53:8388624->8389137 #54:8520723->8520721
+     1  garage:compile | #15:false->uv #36:2->1 #37:2->1 #38:1->5 #40:1->0 #43:2->1 #45:0->5 #54:8520723->8393747
+     1  garage:compile | #15:false->uv #36:2->1 #37:2->1 #38:1->5 #40:1->0 #43:2->1 #45:0->5 #54:8520723->8389651
+     1  garage:compile | #10:false->uv #15:false->uv #36:2->1 #37:2->1 #38:1->5 #40:1->0 #43:2->1 #45:0->5 #54:8520723->8393747
+     1  garage:compile | #10:false->uv #15:false->uv #36:2->1 #37:2->1 #38:1->5 #40:1->0 #43:2->1 #45:0->5 #54:8520723->8389651
+     1  garage:compile | #36:2->1 #37:2->1 #38:1->5 #40:1->0 #43:2->1 #45:0->5 #54:8520723->8522775
+     1  garage:compile | #16:uv->false #36:2->1 #37:2->1 #38:1->5 #40:1->0 #43:2->1 #45:0->5
+     1  garage:compile | #10:false->uv #14:false->uv #15:false->uv #36:2->1 #37:2->1 #38:1->5 #40:1->0 #43:2->1 #45:0->5
+     1  garage:compile | #7:uv->false #36:2->1 #37:2->1 #38:1->5 #40:1->0 #43:2->1 #45:0->5 #54:8520723->8393747
+     1  garage:compile | #7:uv->false #36:2->1 #37:2->1 #38:1->5 #40:1->0 #43:2->1 #45:0->5 #54:8520723->8389651
+     1  garage:compile | #6:false->uv #34:2->1 #35:2->1 #36:1->5 #38:1->0 #41:2->1 #43:0->5 #51:0->8388608 #52:8393747->8389649
+     1  garage:compile | #3:highp->CRAFT_NEAR_ONLY #4:srgb-linear->1 #5:306->highp #6:1024->srgb-linear #7:uv->306 #8:false->1024 #9:false->uv #12:uv->false #16:uv->false #30:->false #31:->false #32:false-> #33:0-> #34:->false #36:2-> #37:2->0 #39:0->1 #40:1->5 #43:2->0 #45:0->1 #47:0->5 #48:1->0 #50:0->1 #53:8388688->0 #54:8520723->0 #55:srgb->8389136 #56:atmo.inject+sh => {
+    ->8389651 #57: uCloudMode;' + String.f->srgb #58: '#include <map_fragment->atmo.inject
+     1  garage:compile | #3:highp->CRAFT_NEAR_ONLY #4:srgb-linear->1 #5:306->highp #6:1024->srgb-linear #7:uv->306 #8:false->1024 #9:false->uv #12:uv->false #30:->false #31:->false #32:false-> #33:0-> #34:->false #36:2-> #37:2->0 #39:0->1 #40:1->5 #43:2->0 #45:0->1 #47:0->5 #48:1->0 #50:0->1 #53:8388688->0 #54:8520723->0 #55:srgb->8388624 #56:atmo.inject+sh => {
+    ->8520723 #57: '#include <uv_vertex>\n->srgb #58:
+        '#ifdef USE_NOR->atmo.inject+function (sh #59: vUvN * 0.5).xyz * 2.0 -->
+             FACES_MAP_ #60: from normal_fragment_be->
+             '  totalEm
+     1  garage:compile | #0:physical->basic #1:STANDARD->CRAFT_NEAR_ONLY #2:->1 #5:306->false #6:1024-> #30:->0 #36:2->1 #37:2->1 #38:1->5 #40:1->0 #43:2->1 #45:0->5 #53:8388624->8388608 #54:8520723->8389651
+     1  garage:compile | #36:2->1 #37:2->1 #38:1->5 #40:1->0 #43:2->1 #45:0->5 #54:8520723->8524819
+     1  garage:compile | #0:physical->basic #1:STANDARD->CRAFT_NEAR_ONLY #2:->1 #5:306->false #6:1024-> #36:2->1 #37:2->1 #38:1->5 #40:1->0 #43:2->1 #45:0->5 #53:8388624->1024
+     1  garage:compile | #0:physical->points #1:STANDARD->CRAFT_NEAR_ONLY #2:->1 #5:306->false #6:1024-> #32:false->true #36:2->1 #37:2->1 #38:1->5 #40:1->0 #43:2->1 #45:0->5 #53:8388624->0
+     1  garage:compile | #0:physical->basic #1:STANDARD->CRAFT_NEAR_ONLY #2:->1 #5:306->false #6:1024-> #30:->0 #36:2->1 #37:2->1 #38:1->5 #40:1->0 #43:2->1 #45:0->5 #53:8388624->0 #54:8520723->8522771
+     1  garage:compile | #3:highp->CRAFT_NEAR_ONLY #4:srgb-linear->1 #5:306->highp #6:1024->srgb-linear #7:uv->306 #8:false->1024 #12:uv->false #16:uv->false #30:->false #31:->false #32:false-> #33:0-> #34:->false #36:2-> #37:2->0 #39:0->1 #40:1->5 #43:2->0 #45:0->1 #47:0->5 #48:1->0 #50:0->1 #53:8388688->0 #54:8520723->0 #55:srgb->8388624 #56:atmo.inject+sh => {
+    ->8522771 #57: uCloudMode;' + String.f->srgb #58: '#include <map_fragment->atmo.inject
+     1  garage:compile | #3:highp->CRAFT_NEAR_ONLY #4:srgb-linear->1 #5:306->highp #6:1024->srgb-linear #7:uv->306 #8:false->1024 #9:false->uv #12:uv->false #14:false->uv #16:uv->false #17:false->uv #18:false->uv #30:->false #31:->false #32:false-> #33:0-> #34:->false #36:2-> #37:2->0 #39:0->1 #40:1->5 #43:2->0 #45:0->1 #47:0->5 #48:1->0 #50:0->1 #53:8388688->0 #54:8520723->0 #55:srgb->8388688 #56:atmo.inject+sh => {
+    ->8520723 #57: uCloudMode;' + String.f->srgb #58: '#include <map_fragment->atmo.inject
+     1  garage:compile | #3:highp->CRAFT_NEAR_ONLY #4:srgb-linear->1 #5:306->highp #6:1024->srgb-linear #7:uv->306 #8:false->1024 #12:uv->false #16:uv->false #30:->false #31:->false #32:false-> #33:0-> #34:->false #36:2-> #37:2->0 #39:0->1 #40:1->5 #43:2->0 #45:0->1 #47:0->5 #48:1->0 #50:0->1 #53:8388688->0 #54:8520723->0 #55:srgb->8388624 #56:atmo.inject+sh => {
+    ->8393747 #57: uCloudMode;' + String.f->srgb #58: '#include <map_fragment->atmo.inject
+     1  garage:compile | #3:highp->CRAFT_NEAR_ONLY #4:srgb-linear->1 #5:306->highp #6:1024->srgb-linear #7:uv->306 #8:false->1024 #12:uv->false #16:uv->false #30:->false #31:->false #32:false-> #33:0-> #34:->false #36:2-> #37:2->0 #39:0->1 #40:1->5 #43:2->0 #45:0->1 #47:0->5 #48:1->0 #50:0->1 #53:8388688->0 #54:8520723->0 #55:srgb->8388624 #56:atmo.inject+sh => {
+    ->8389651 #57: uCloudMode;' + String.f->srgb #58: '#include <map_fragment->atmo.inject
+     1  garage:compile | #0:physical->basic #1:STANDARD->CRAFT_NEAR_ONLY #2:->1 #5:306->false #6:1024-> #30:->0 #36:2->1 #37:2->1 #38:1->5 #40:1->0 #43:2->1 #45:0->5 #53:8388624->8388608
+     1  garage:compile | #3:highp->CRAFT_NEAR_ONLY #4:srgb-linear->1 #5:306->highp #6:1024->srgb-linear #7:uv->306 #8:false->1024 #12:uv->false #16:uv->false #30:->false #31:->false #32:false-> #33:0-> #34:->false #36:2-> #37:2->0 #39:0->1 #40:1->5 #43:2->0 #45:0->1 #47:0->5 #48:1->0 #50:0->1 #53:8388688->0 #54:8520723->0 #55:srgb->8388624 #56:atmo.inject+sh => {
+    ->8520723 #57: uCloudMode;' + String.f->srgb #58: '#include <map_fragment->atmo.inject
+     1  garage:compile | #34:2->1 #35:2->1 #36:1->5 #38:1->0 #41:2->1 #43:0->5 #51:0->8388608
+     1  garage:compile | #3:highp->CRAFT_NEAR_ONLY #4:srgb-linear->1 #5:306->highp #6:1024->srgb-linear #7:uv->306 #8:false->1024 #9:false->uv #12:uv->false #16:uv->false #30:->false #31:->false #32:false-> #33:0-> #34:->false #36:2-> #37:2->0 #39:0->1 #40:1->5 #43:2->0 #45:0->1 #47:0->5 #48:1->0 #50:0->1 #53:8388688->0 #54:8520723->0 #55:srgb->8388624 #56:atmo.inject+sh => {
+    ->8393747 #57: uCloudMode;' + String.f->srgb #58: '#include <map_fragment->atmo.inject
+     1  garage:compile | #3:highp->CRAFT_NEAR_ONLY #4:srgb-linear->1 #5:306->highp #6:1024->srgb-linear #7:uv->306 #8:false->1024 #9:false->uv #12:uv->false #16:uv->false #30:->false #31:->false #32:false-> #33:0-> #34:->false #36:2-> #37:2->0 #39:0->1 #40:1->5 #43:2->0 #45:0->1 #47:0->5 #48:1->0 #50:0->1 #53:8388688->0 #54:8520723->0 #55:srgb->8388624 #56:atmo.inject+sh => {
+    ->8389651 #57: uCloudMode;' + String.f->srgb #58: '#include <map_fragment->atmo.inject
+     1  garage:compile | #0:sprite->depth #29:->false #34:2->1 #35:2->1 #36:1->5 #38:1->0 #41:2->1 #43:0->5 #50:0->3200 #51:0->8388608 #52:8389651->8533008
+     1  garage:compile | #0:sprite->depth #29:->false #34:2->1 #35:2->1 #36:1->5 #38:1->0 #41:2->1 #43:0->5 #50:0->3200 #51:0->8388608 #52:8389651->8530960
+     1  garage:compile | #0:sprite->depth #29:->false #34:2->1 #35:2->1 #36:1->5 #38:1->0 #41:2->1 #43:0->5 #50:0->3200 #51:0->8388608 #52:8389651->8528912
+     1  garage:compile | #0:basic->depth #29:->false #34:2->1 #35:2->1 #36:1->5 #38:1->0 #41:2->1 #43:0->5 #50:0->3200 #51:0->8388608 #52:8389651->8533008
+     1  garage:compile | #0:basic->depth #29:->false #34:2->1 #35:2->1 #36:1->5 #38:1->0 #41:2->1 #43:0->5 #50:0->3200 #51:0->8388608 #52:8389651->8530960
+     1  garage:compile | #0:sprite->depth #29:->false #34:2->1 #35:2->1 #36:1->5 #38:1->0 #41:2->1 #43:0->5 #50:0->3200 #51:0->8388608 #52:8389651->8530992
+     1  garage:compile | #0:sprite->depth #29:->false #34:2->1 #35:2->1 #36:1->5 #38:1->0 #41:2->1 #43:0->5 #50:0->3200 #51:0->8389120 #52:8389651->8530992
+     1  garage:compile | #0:basic->depth #29:->false #34:2->1 #35:2->1 #36:1->5 #38:1->0 #41:2->1 #43:0->5 #50:0->3200 #51:0->8388608 #52:8389651->8528912
+     1  garage:compile | #0:basic->depth #29:->false #34:2->1 #35:2->1 #36:1->5 #38:1->0 #41:2->1 #43:0->5 #50:0->3200 #52:8389651->8530960
+     1  garage:compile | #0:basic->depth #5:false->uv1 #29:->false #34:2->1 #35:2->1 #36:1->5 #38:1->0 #41:2->1 #43:0->5 #50:0->3200 #51:0->8392704 #52:8389651->8530960
+     1  garage:compile | #0:sprite->depth #29:->false #34:2->1 #35:2->1 #36:1->5 #38:1->0 #41:2->1 #43:0->5 #50:0->3200 #51:0->8389120 #52:8389651->8533008
+keys made twice (first step -> again in, name): {"garage:bake -> garage:bake ":2,"garage:town -> garage:worldCompile ":3}
+by step and name: {"garage:garage ":2,"garage:world ":9,"garage:world SphericalGaussianBlur":1,"garage:world PMREMGGXConvolution":1,"garage:world M_Bark.009":1,"garage:world M_Branch.009":1,"garage:town ":30,"garage:town water":2,"garage:town guardrail":1,"garage:town animal:elk:Chifre":1,"garage:town animal:elk:Head":1,"garage:town animal:elk:material":2,"garage:town animal:whale:lambert1":2,"garage:town animal:bird:Material":1,"garage:settle ":22,"garage:snapshot M_Branch.009":1,"garage:snapshot M_Bark.009":1,"garage:snapshot ":73,"garage:snapshot parked:baked":1,"garage:snapshot life:kit":1,"garage:snapshot grass1":1,"garage:snapshot BirchBranchAtlas":1,"garage:snapshot BirchBark":1,"garage:bake ":6,"garage:spec ":99,"garage:spec flown:baked:in":2,"garage:spec flown:baked":2,"garage:spec char:ch22:Ch22_body":2,"garage:spec char:ch22:Ch22_hair":2,"garage:spec CubemapToCubeUV":1,"garage:worldCompile ":6,"garage:compile ":78,"garage:compile char:ch22:Ch22_body":1,"garage:compile char:ch22:Ch22_hair":1,"garage:compile flown:baked:in":1,"garage:compile flown:baked":1,"garage:firstFrame ":24,"garage:frames ":1,"garage:craft ":2}
+trips: [{"kind":"boot","ran":["world:no key","town:first","parking:first","trees:first","ring:no key","settle:first","snapshot:first","bake:first","spec:first","images:first","upload:first","worldCompile:first","frames:first","craft:first"]}]
