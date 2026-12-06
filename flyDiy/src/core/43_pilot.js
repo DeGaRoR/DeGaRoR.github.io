@@ -4356,7 +4356,14 @@ function makePilot(sim, def, world, opts) {
               ' m off the centreline - turning on the spot onto a ' + Math.round(a * 57.3) + ' deg intercept (the tailwheel swivels)');
         }
         // (STRIP-LANE 2: a taildragger on a rough strip pivots facing away whatever the strip's width - the band is 3 m)
-        if ((!trike || trikePiv) && isFinite(RgMin) && (piv || (alig < -0.2 && Vg < 3 && (trikePiv || (!trike && stripRoughOf(ap.route.from)) || RgMin > 0.5 * (ap.route.from.wid || 30) - Math.abs(sCr))))) {
+        // HOME-LINEUP (the user, 6 Dec: at HOME's far end "it stops in place rather than doing a proper 180 ... turns roughly, then
+        // it is not aligned, and it takes 200 m to try and align"): A TAILDRAGGER'S 180 ROLLED ON THE STRIP NEEDS TWICE ITS RADIUS
+        // ACROSS, AT THE LINE-UP'S OWN RUDDER. RgMin is the radius at 0.85 of rudder; the line-up turns on 0.45 (lineupDrCap), ~1.9x
+        // wider, and a U-turn sweeps 2 R sideways: the Cub (RgMin 11.3 m) on HOME's 45 m rolled a turn that needed ~42 m against
+        // 22.5, drifted 14 m off the centreline before the room ran out, pivoted there, and spent 90 m (25 s) intercepting the
+        // line - the roll began ~200 m from the end. A taildragger that cannot roll its 180 in the room it has turns ON THE SPOT
+        // where it stands (the centreline it was delivered on)
+        if ((!trike || trikePiv) && isFinite(RgMin) && (piv || (alig < -0.2 && Vg < 3 && (trikePiv || (!trike && stripRoughOf(ap.route.from)) || (!trike ? 2 * RgMin * 0.85 / (A.lineupDrCap ?? 0.45) : RgMin) > 0.5 * (ap.route.from.wid || 30) - Math.abs(sCr))))) {
           // G1949: A TRICYCLE SETS ITS TURN UP FIRST. Its turn swings the CG ~6.5 m to the inside (above), so turned on the
           // centreline it ends at the strip's edge and walks 30 m of the strip back to the middle (East Point: then 98 m
           // ahead, too few for the hold). A pilot uses the width: eases over to the far side near the closed end (4 m
