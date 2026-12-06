@@ -321405,3 +321405,50 @@ The user, 3 Dec, after the beta's black polygonal far trees: "never those polygo
 - render_world.js IMPA.H: the merged meshes hide through the table's diameter (row 0 .y = 0: the quad collapses), the one-layer materials through ONE shared uLayer a layer (-1: the shaders' own vImpL < 0 collapse). NO shader text or program key changes (the beta's blue minute was a compile storm). The bake judges both copies (stub and real); composeCardAtlas and treeSideSheet skip a held sheet.
 - GATE IMPHOLD (tools/_imphold_check.js, core, pure node ~0.1 s): forced EMPTY and BLACK bakes hidden with the retry scheduled; the 4-try chain then hidden for good; good after a retry shown; no read-back shown; retry off hidden; 9 source rows for the wiring. test_world_render.js loads imp_hold.js beside rwy_kit.js.
 - OWED: a headed first-visit HOME run on the GPU (no black far trees, no long compile) rides WS-170's re-land.
+## ENGINE-COOLING 5 - the Spitfire's wing radiators: a units bug and three light-aeroplane assumptions (3 Dec 2026, claude/festive-faraday-w3w40x, on master 89669f703)
+
+The user, via A0: "Are we sure about the cooling sizing / calculations of the wing radiators [on the Spitfire]? They seem
+huge already and still don't provide the requirements." Measured on tools/fixtures/test_copies/spitfire_wip_2026-10.json
+(Merlin 66, 1283 kW; radMode 1, radW 0.42 x radH 0.24). Its hot climb read 0.67, failing, and the remedy asked for more
+NOSE openings. THE CAUSES, in order of size:
+
+1. **UNITS (my bug, ENGINE-COOLING 1).** genCoolOpen scaled the radiator mouths by planeScale^2 (0.555). The radiator
+   rows are the WING's, and the wing panel draws in METRES (wgSpan 11.23 is the span), not in the cage's planeScale'd
+   units. The drawn mouth was credited at 0.555 of its area.
+2. **The mouth's shape.** `radMouth` 0.8 x width x depth credited about 1.4 x the opening inside the rolled lip.
+   genRadMouth now measures the mouth as _cage_wing.js draws it (a rounded rectangle, the lip 0.81 of the width and
+   0.69 of the depth). GATE COOL checks it against the mesh's own cap, edRadCoreR: 0.058 vs 0.057 m2. Net of 1 and 2,
+   the pair counts 0.116 m2 where it counted 0.064.
+3. **The climb speed.** The rows judged at the autopilot's 1.38 Vs, a light aeroplane's Vy: 37 m/s for the WIP, where
+   its pilot's notes climb at 185 mph. genCoolVy is the speed of the most excess power on the hot day, from the
+   aeroplane's own thrust law (the solver's: governed disc, else Tstatic - kV2 V^2) and its polar (measured L/D, AR).
+   It agrees with the autopilot on light aeroplanes: Cub 22.8 vs 22.5, C172 34.8 vs 36.4, Jodel 27.6 vs 26.3. The
+   Spitfire WIP gets 59.8. The rows and the fiche use it; the drag's sizing keeps GEN_VRATIO (it is computed before L/D
+   exists).
+4. **The engine's own limits** (GEN_COOL.engines, by powerplant type; only the Merlin so far): the coolant's climbing
+   limit is 125 C (pressurised glycol; it was the light engines' 110), and the climb rating is 0.8 of the registry's
+   take-off power (FAR 23.1043 cools at maximum continuous; a light engine's take-off power IS its continuous one).
+   The heat itself was right: 0.42 x 1283 kW = 539 kW. A0's "1,000-1,200 kW" is the shaft power, not the heat.
+   - Result: the WIP passes on its drawn 0.42 x 0.24 m radiators at 1.28. A real IX's ducts (about 0.6 m wide) are
+     about 1.7 x those.
+   - The remedy, when the radiators are short, now names them in their rows: "each main mouth about X m2 (now Y) -
+     the duct about W m wide x D m deep (radW x radH)". It said "enlarge the cowl's front openings", because the nose
+     out-measured the under-credited radiators.
+   - The archetypes' birth rule (designCoolBirth) takes the same mouth, units and engine facts. The Spitfire
+     archetype's radiators: 0.77 x 0.44 under the old law (that is why they "seem huge"), 0.52 x 0.30 now.
+- **What a card with the old huge radiators reads now:** it passes with a wide margin. Its drag follows the air it needs
+  (the outlet sized for you), so it pays nothing for the oversize. The rows never shrink a drawing.
+- **The sweep against master** (every listed card and archetype, master 89669f703 vs the branch):
+  - No new fail.
+  - Improved: the Spitfire WIP test copy 0.67 fail -> 1.28 pass, list:78 fail -> warn, the STOL Cub warn -> pass.
+  - Pass -> warn: five bare or two-stroke ultralights whose best climb is slower than their autopilot's (list:54
+    Ruckus Back-Country 1.18 -> 1.08, list:20, list:72, list:73, the mw5 archetype).
+- **GATE STOL's fixture: cards.spitfire alone re-captured.** A full capture of master 89669f703 itself equals the
+  branch's capture on every other entry. MASTER'S OWN STOL IS RED at 89669f703: its committed fixture (1a223f427) predates
+  master's moves on chinook, roadster, ul1, floatplane, pusherPod, radial (fly), mw5, archaeopteryx, twinFloats and rufus.
+  The branch fails exactly those lines and no more. A full re-capture would turn it green, but it takes master's own
+  drift with it; A0's call (tools/_stol_samebits.js --capture; the branch's capture is identical to master's there).
+- **Gates, branch vs master 89669f703 side by side** (a master worktree, its own fixture):
+  - Pass on both: CAGEFIT, CERTGATES, COOL, ENGDRAWN, ENGINEDIALS, JOIN, KNIFE, PROCURE, SNAPSHOTS, STORY, UISMOKE.
+  - The same failure lines on both: BENCH, ENGCONFIG, STOL (master's reds).
+  - The --all delivery verdict was not run in this container.
