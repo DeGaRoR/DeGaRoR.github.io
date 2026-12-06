@@ -140,6 +140,7 @@ function residuals(q, N, out, at) {
   }
 }
 function encodeTile(T, PG) {
+  if (T.ex) return { b0: 0, flags: 2, u: new Int32Array(0), k: new Int32Array(0), N: 0 };   // (MAPREDS-c) an exact tile: a header, no nodes
   const N = T.N, NN = N * N, u = new Int32Array(NN), k = new Int32Array(NN);
   const QA = PG.GRQ_A, QB = PG.GRQ_B;
   for (let n = 0; n < NN; n++) {
@@ -185,7 +186,9 @@ function cellError(buf, tiles, PG, hMax) {
   const u8 = new Uint8Array(buf.buffer, buf.byteOffset, buf.length), idx = PG.rasterCellIndex(u8);
   let worst = 0, exactPad = 0, exactGround = 0;
   for (const t of tiles) {
-    const D = PG.rasterTileDecode(idx, idx.at.get(t.i * 131072 + t.j));
+    const e = idx.at.get(t.i * 131072 + t.j);
+    if (t.T.ex || (e.flags & 2)) { if (!(t.T.ex && (e.flags & 2) && e.n === 0)) worst = Infinity; continue; }   // (MAPREDS-c) an exact tile is exact both sides
+    const D = PG.rasterTileDecode(idx, e);
     for (let n = 0; n < D.A.length; n++) {
       const e = Math.abs(D.A[n] - t.T.A[n]) * hMax + Math.abs(D.B[n] - t.T.B[n]);
       if (e > worst) worst = e;

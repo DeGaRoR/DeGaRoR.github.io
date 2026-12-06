@@ -795,7 +795,8 @@ function SpatialIndex(cell) {
 // residual off the 2-D predictor (left + up - up-left), zigzagged (byte planes: the high bytes are all but empty,
 // which is what the gzip is for). Decoded: A = 1 - u 2^-24 (0 and 1 exact), B = b0 + k 2^-15 (b0 exact: the tile's
 // commonest level under A = 0, its pad), and B = 0 exactly where A = 1 when flags bit 0 says every such node had it
-// (the ground itself).
+// (the ground itself). Flags bit 1 (MAPREDS-c, 6 Dec): an EXACT tile - n 0, no nodes: the page reads the composer there (ground
+// rougher than the finest lattice holds to 1 cm, 27_premises grBake).
 const GRQ_A = 16777216, GRQ_B = 32768;
 function rasterCellIndex(u8) {
   const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
@@ -3580,7 +3581,7 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
   // `o.rasterCap` (bytes): the cap, for a proof.
   const GR_TS = 16, GR_CAP = o.rasterCap > 0 ? o.rasterCap : 48 * 1024 * 1024, GR_TOL = 0.01, GR_RELIEF = 2;
   const grOn = o.raster !== false && mods.length > 0;
-  const grTiles = new Map(), grStats = { baked: 0, empty: 0, evicted: 0, bytes: 0, bakeMs: 0, rMin: Infinity, rMax: 0, decoded: 0, decodeMs: 0 };
+  const grTiles = new Map(), grStats = { baked: 0, exact: 0, empty: 0, evicted: 0, bytes: 0, bakeMs: 0, rMin: Infinity, rMax: 0, decoded: 0, decodeMs: 0 };
   let grRmax = 0, grHead = null, grTail = null;   // the most / least recently read baked tile
   const grKey = (i, j) => i * 131072 + j;
   function grUnlink(T) {
@@ -3623,7 +3624,10 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
         for (let q = 0; q < hit.length; q++) { b0 = hit[q].apply(x, z, b0); b1 = hit[q].apply(x, z, b1); }
         B[j * N + i] = b0; A[j * N + i] = b1 - b0;
       }
-      if (n >= 64) break;
+      // (MAPREDS-c, 6 Dec: the finest lattice is TESTED too - it was taken untested, and the user's rough ground of 16 Nov
+      //  (c22b52c1c AFB-0220-B2 + BUMPINESS: w6's micro chaos 0.8, mn_strip's 0.4; the xw_a slabs, a 0.3-0.45 m raise in a
+      //  0.4 m feather) is finer than 0.25 m: the wheels read w6 12.7 cm off the drawn ground, a slab's edge 6.7 cm - GATE
+      //  PREMRASTER red since. A tile the 0.25 m lattice does not hold to GR_TOL is an EXACT tile, below)
       // (the error at a midpoint is dA h + dB: h is the tile centre's ground, give or take the tile's RELIEF of the DEM)
       // (OBSERVATORY-SITE 13 Nov: the relief MEASURED - the DEM at the tile's corners and edge midpoints about its centre, at
       //  least GR_RELIEF. A fixed 2 m held on the lowland; a 16 m tile on Mount Ardent's 20-40 % spans 4-6 m, and the lattice
@@ -3640,6 +3644,14 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
         if (Math.abs(da * hc + db) + Math.abs(da) * relief > GR_TOL) bad = true;
       }
       if (!bad) break;
+      if (n >= 64) {
+        // AN EXACT TILE (MAPREDS-c): no lattice - grHeight reads the composer's own modifiers at the point (terrainH's
+        // statements, the same bits), the cook writes it as a header with no nodes (flags bit 1). It holds no bytes; it
+        // costs what the analytic ground costs, on the few tiles of ground rougher than a quarter metre
+        if (quiet) return { x0, z0, r: GR_TS, n: 0, N: 0, A: null, B: null, ex: 1 };
+        grStats.exact++; grStats.bakeMs += grNow() - t0;
+        return grExact(ti, tj);
+      }
       n *= 2;
     }
     if (quiet) return { x0, z0, r, n, N, A, B };                      // (G835) the cook's walk: no stats, no cache
@@ -3648,6 +3660,8 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
     grStats.rMin = Math.min(grStats.rMin, r); grStats.rMax = Math.max(grStats.rMax, r); grStats['n' + n] = (grStats['n' + n] || 0) + 1;
     return { x0, z0, r, n, N, A, B, k: grKey(ti, tj), lp: null, ln: null };   // (the cache's fields: grHeight threads it)
   }
+  // (MAPREDS-c) an exact tile: the cache's fields only (no lattice, no bytes) - grHeight reads the composer at the point
+  function grExact(ti, tj) { return { x0: ti * GR_TS, z0: tj * GR_TS, r: GR_TS, n: 0, N: 0, A: null, B: null, ex: 1, k: grKey(ti, tj), lp: null, ln: null }; }
   // the composed height at a LOCAL point over the ground h under it (the raster's answer to terrainH(x, z, h))
   function grHeight(lx, lz, h) {
     const ti = Math.floor(lx / GR_TS), tj = Math.floor(lz / GR_TS), k = grKey(ti, tj);
@@ -3658,6 +3672,7 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
       if (T !== null) { grFront(T); grTrim(); }
     } else if (T !== grHead && T !== null) grFront(T);
     if (T === null) return h;
+    if (T.ex) { const cell = index.query(lx, lz); if (cell) for (let n = 0; n < cell.length; n++) h = cell[n].apply(lx, lz, h); return h; }   // (MAPREDS-c) an exact tile: terrainH's own loop
     const u = (lx - T.x0) / T.r, v = (lz - T.z0) / T.r;
     let i = Math.floor(u), j = Math.floor(v);
     if (i >= T.n) i = T.n - 1; else if (i < 0) i = 0;
@@ -3679,6 +3694,8 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
   // it is asked for, into the same capped cache as a baked one (a decode is ~0.05 ms, a bake 1-1.6); a tile a
   // loaded cell does not list is the ground itself.
   const GR_V = 1, GR_CELL = 16, GR_COOK_EPS = 1e-4;   // GR_V: bump with any change to grBake's arithmetic or its constants
+  // (MAPREDS-c, 6 Dec: the exact tiles left GR_V at 1 - a tile the finest lattice holds bakes the same bits; only the cells that
+  //  hold an exact tile change, and the cook ships with the code that reads it (GATE PREMCOOK: every cell as a fresh cook))
   let grCook = null, grModH = null;
   const grCellKey = (ci, cj) => ci * 131072 + cj;
   // G995 (A5-LOAD): A SIGNATURE HASHES NUMBERS TO 10 MICRONS, not their last bit. The cook runs in node, the page in
@@ -3772,6 +3789,7 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
     if (!C) return undefined;
     const e = C.at.get(grKey(ti, tj));
     if (!e) return null;                                                // the cell lists every tile a modifier touches
+    if (e.flags & 2) { grStats.decoded++; return grExact(ti, tj); }    // (MAPREDS-c) cooked as an exact tile: no nodes
     const t0 = grNow(), T = rasterTileDecode(C, e);
     grStats.decoded++; grStats.decodeMs += grNow() - t0; grStats.bytes += 16 * T.N * T.N;
     if (T.r > grRmax) grRmax = T.r;
@@ -4015,7 +4033,7 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
     get raster() { return grOn ? { on: true, tile: GR_TS, cap: GR_CAP, tiles: grTiles.size, ...grStats, rMaxBaked: grRmax, cookedCells: grCook ? grCook.size : 0 } : { on: false }; },
     // (G835) the cooked raster: a cell's signature, the cook's walk, the load
     rasterCellSig, rasterCellParts, rasterModParts, rasterEach, rasterLoad, rasterCell: GR_TS * GR_CELL, rasterTile: GR_TS,
-    rasterCached: () => Array.from(grTiles, ([k, T]) => { const i = Math.round(k / 131072); return [i, k - i * 131072, T ? T.n : 0]; }),   // [i, j, n (0: the ground)] - what the cache holds (a probe's)
+    rasterCached: () => Array.from(grTiles, ([k, T]) => { const i = Math.round(k / 131072); return [i, k - i * 131072, T ? (T.ex ? -1 : T.n) : 0]; }),   // [i, j, n (0: the ground, -1: an exact tile)] - what the cache holds (a probe's)
     // THE CEILING OVER A WORLD RECTANGLE (PHYSICS PERF 2026-09-24): an upper bound of terrainH(x, z, h)
     // for every point of it, given B >= h there. Each modifier blends h toward its target with a
     // weight in [0, 1] (a raise adds at most dh), whatever the order: max(B, every target) + the

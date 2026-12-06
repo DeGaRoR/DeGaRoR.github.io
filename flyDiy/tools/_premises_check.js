@@ -988,17 +988,26 @@ if (SELFTEST) {
     // beside a lake is the lake's - it read 13 m over Airport Road. The island's
     // sea level is 0 (20_world.js ~:520), so that is what "over the water" means.
     // A pier is allowed to START on the beach; what must be wet is its FAR END.
+    // (MAPREDS-c, 6 Dec: A LAKE IS WATER TOO - the sea's 0 was the only water this read, and the user's AFB 30 float s63
+    //  (705591966, at 6154,-5538) stands in 3 m of a lake (level 59.22 over its bed 56.22) and read dry: red. Inside a lake's
+    //  LINE - the island's lakeBed.levelAt, the lake that owns the carved bed there (20_world waterAt, G1335), not waterH's
+    //  touching body that read 13 m over Airport Road - the far end is wet when the lake stands 0.3 m and more over the
+    //  ground. A float or a pier whose far end is on dry land beside a lake is still red)
+    const LAKE_LV = IW.island && IW.island.lakeBed && IW.island.lakeBed.levelAt ? (x, z) => IW.island.lakeBed.levelAt(x, z) : () => -Infinity;
+    const wet = (x, z) => { const g = O.terrainAt(x, z); return g <= 0.05 || LAKE_LV(x, z) >= g + 0.3; };
     const dry = [];
     for (const r of marine) {
       if (String(r.key).indexOf('breakwater') >= 0) continue;   // a mole IS raised ground
       const L = (r.size && r.size.L) || 0;
       const far = r.toWorld(L / 2 - 2, 0);
-      if (!(O.terrainAt(far[0], far[1]) <= 0.05)) dry.push(r.key + ' @' + far.map(v => v.toFixed(0)));
+      if (!wet(far[0], far[1])) dry.push(r.key + ' @' + far.map(v => v.toFixed(0)));
     }
     // (G3014, A0 + the user's default 12 Oct: two of the user's rev 26 placements stand dry AS DRAWN - kept, and flagged for the
     //  user to move in the editor; any other dry pier, float or wharf is still red)
     // (JOLENE-FOLD 25 Oct: the user's AFB (19) seaplane float s37 likewise, its far end on the shore as drawn - A0's rule, flagged)
-    const DRY_OK = ['marine/net pens @69,-10640', 'marine/wharf deck, small @-1452,-8371', 'marine/seaplane float @2210,-17381'];
+    // (MAPREDS-c: the net pens @69,-10640 and s37's float @2210,-17381 are in lakes - 3 m of water, read wet now - and leave
+    //  the list: should either come out of its lake, it is red again. The small wharf deck stands 0.43 m over the sea, dry)
+    const DRY_OK = ['marine/wharf deck, small @-1452,-8371'];
     const dryNew = dry.filter(d => DRY_OK.indexOf(d) < 0), dryUser = dry.filter(d => DRY_OK.indexOf(d) >= 0);
     if (dryUser.length) console.log('     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): ' + dryUser.join(' | '));
     check(dryNew.length === 0, '14e a pier, a float and a wharf reaches the water', dryNew.slice(0, 5).join(', '));
