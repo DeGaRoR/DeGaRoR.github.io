@@ -20,7 +20,10 @@
 //     6 the clouds live and the zero-sample copy RAN in the frames after (CLOUDS.stats.depthCopies grew), none failed (depthCopyErr)
 //     7 NO page exception from the first load through those frames (Runtime.exceptionThrown); console errors listed, not judged
 //
-//   node tools/_cloudsoft_check.js [--cases gamer,potato,retro,aaoff] [--q <over each case's>] [--frames 90] [--cap 540] [--no-browser]
+//   node tools/_cloudsoft_check.js [--cases potato,aaoff | gamer,retro | all] [--q <over each case's>] [--frames 12] [--cap 900] [--no-browser]
+//   THE BATTERY RUNS potato + aaoff (* Perf Lead 6 Dec: aaoff is the road real players reach on a real GPU, the settings' AA 'off'): software GL takes seconds a frame, one case is ~5-8 min on a busy box (6 Dec: 455 s), four
+//   would be half an hour of all-core SwiftShader in every battery. gamer and retro by hand: --cases all (gamer at software GL
+//   may outrun page_rig's 150 s a call in fly() on a loaded box - 6 Dec, a FAIL that says so, not a pass).
 // Verdict contract: one final `GATE CLOUDSOFT: PASS|FAIL`, exit code to match.
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -46,11 +49,11 @@ const CASES = {
   retro:   { q: 'gfx=retro' },
   aaoff:   { q: 'gfx=current', seed: { 'flydiy.aa2': 'off' } },   // the player's AA 'off' (AA_TIERS.off: samples 0)
 };
-const want = String(opt('cases', 'gamer,potato,retro,aaoff')).split(',').filter(Boolean);
+const want = (c => c === 'all' ? Object.keys(CASES) : c.split(',').filter(Boolean))(String(opt('cases', 'potato,aaoff')));
 for (const k of want) if (!CASES[k]) { ok(false, 'no case "' + k + '" (cases: ' + Object.keys(CASES).join(', ') + ')'); done(); }
 (async () => {
   const P = require('./page_rig.js');
-  const N = +opt('frames', 90), cap = +opt('cap', 540);
+  const N = +opt('frames', 12), cap = +opt('cap', 900);
   for (const k of want) {
     const C = CASES[k], q = opt('q', C.q), T0 = Date.now(), tag = '[' + k + '] ';
     console.log('  ---- ' + k + ': ?' + q + (C.seed ? ' seed ' + JSON.stringify(C.seed) : ''));
@@ -71,7 +74,7 @@ for (const k of want) if (!CASES[k]) { ok(false, 'no case "' + k + '" (cases: ' 
       ok(!!tgt && !!tgt.rt && tgt.rt.samples === 0 && tgt.rt.depth, tag + '5 the scene target at zero samples with a depth texture (' + JSON.stringify(tgt) + ')');
       const st = () => rig.J("(() => { const C = window.CLOUDS; return C ? { active: !!C.active, ready: !!C.ready, copies: C.stats.depthCopies || 0, err: C.stats.depthCopyErr || 0, rebind: C.stats.depthRebind || 0, dc: C.S.depthCopy } : null; })()");
       const a = await st();
-      if (flew) await rig.frames(N);
+      if (flew) for (let i = 0; i < N; i++) await rig.frames(1);   // one frame a call: a software frame can take seconds, a call has 150 s
       const b = await st();
       ok(!!a && !!b && b.active && b.dc && b.copies > a.copies && b.err === 0,
         tag + '6 the clouds live, the zero-sample copy ran ' + (b ? b.copies - (a ? a.copies : 0) : '?') + ' times in ' + N + ' frames, failed ' + (b ? b.err : '?') + ' (before ' + JSON.stringify(a) + ', after ' + JSON.stringify(b) + ')');
