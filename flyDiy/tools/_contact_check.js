@@ -61,16 +61,27 @@ const C = require(path.join(T, 'flight_core.js'));
   const { execFileSync } = require('child_process');
   const grid = execFileSync(process.execPath, [path.join(T, 'ground_surface.js'), '--grid'], { encoding: 'utf8', maxBuffer: 1 << 24 });
   const row = k => { const m = new RegExp('^\\s+' + k.replace(/[:.]/g, '\\$&') + '\\s+n\\s+(\\d+)\\s+mean\\s+(\\S+)\\s+p5\\s+(\\S+)\\s+p95\\s+(\\S+)', 'm').exec(grid); return m ? { n: +m[1], mean: +m[2], p5: +m[3], p95: +m[4] } : null; };
+  // (MAPREDS-d, 6 Dec, A NAMED COST - USER CONTENT, as GATE TERRAINMATCH's BUMPINESS rows (A0's ruling, DIRT-STRIP): the gravel
+  //  strips are the user's bumpiest - w6 at micro chaos 0.8 (c22b52c1c AFB-0220-B2 + BUMPINESS, the user 16 Nov ~23:00) and
+  //  xw_rough at 0.55 (AFB-0220): a ribbon draped over its own bumps leaves mm between its rows and terrainH - w6's |gap| p95
+  //  61.5 mm, the class's p5 -17.0 / p95 11.8 mm on master 1e57761cf. The gravel class only; every other class keeps 10 mm)
+  const BOUND = { 'strip:gravel': { p5: -18, p95: 12.5, why: 'BUMPINESS: w6 at chaos 0.8 (c22b52c1c, user content), xw_rough 0.55' } };
   for (const k of ['road', 'apron', 'strip:concrete', 'strip:gravel', 'strip:grass']) {
-    const r = row(k);
-    ok(r && r.n > 1000 && Math.abs(r.mean) < 5 && r.p95 < 10 && r.p5 > -10, 'Jolene ' + k + ' past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)', r ? 'n ' + r.n + ', mean ' + r.mean + ', p5 ' + r.p5 + ', p95 ' + r.p95 + ' mm' : 'no row');
+    const r = row(k), Bd = BOUND[k] || { p5: -10, p95: 10 };
+    ok(r && r.n > 1000 && Math.abs(r.mean) < 5 && r.p95 < Bd.p95 && r.p5 > Bd.p5, 'Jolene ' + k + ' past liftIn: the drawn surface within ' + (Bd.why ? Bd.p5 + '..' + Bd.p95 : '10') + ' mm of terrainH (p5..p95)' + (Bd.why ? ' [ALLOW: ' + Bd.why + ']' : ''), r ? 'n ' + r.n + ', mean ' + r.mean + ', p5 ' + r.p5 + ', p95 ' + r.p95 + ' mm' : 'no row');
   }
   const sep = execFileSync(process.execPath, [path.join(T, 'ground_surface.js'), '--sep'], { encoding: 'utf8', maxBuffer: 1 << 24 });
   // master b78f8d0c's counts of pavement points within 5 mm of the drawn ground (the 0.5 m grid), +10 % and +20 slack
   // (G3020, 13 Oct: RE-TAKEN on the user's rev 28 (train 52-ab's run) - their own pavement: roads r39-r45, areas a24-a30, r1-r6
   //  and tw_r_access paved, y_pad reshaped; master's were 6 / 98 / 19 / 257 / 2862 with G1001's allowances 30 (apron edge) and
   //  90 (road band). The class's n is printed beside the count: read it as a rate when the record grows again)
-  const BASE = { 'apron edge': 663, 'apron side': 1779, 'road band': 196, 'road edge': 331, 'road side': 7528, 'concrete edge': 0, 'concrete band': 0, 'concrete side': 0, 'gravel edge': 0, 'grass edge': 0 };
+  // (MAPREDS-d, 6 Dec: RE-TAKEN ON MASTER 1e57761cf - USER CONTENT since rev 28 (13 Oct): the aprons added since and their points
+  //  within 5 mm, measured by mesh (ground_surface.js --sep, GS_DUMP): apron side - the user's AFB 30 save 705591966's a41 161, the
+  //  mine pads mn_y_stand_d / mn_y_garage_d 149 (LOT-CLEAR 5b186ab2b, MINE-GARAGE-PAD 6eb5db30f), the AFB-0220-B2 slabs xw_a_slab* 114
+  //  (c22b52c1c), CABIN STRIP's a31 37 (eb451c6ce), SKYLINE-RESORT's tw_m_park 37 (2ccdb8007): 498 against the class's +430 (1779 ->
+  //  2209); apron edge 663 -> 879 (the same aprons: xw_a_slab* 51, mn_y_* 50); grass edge 0 -> 57 (the user's AFB 30 strips
+  //  w16-w18, 705591966, 56, and nv_strip 1). The rates: apron side 2209 of 118 897, apron edge 879 of 197 389)
+  const BASE = { 'apron edge': 879, 'apron side': 2209, 'road band': 196, 'road edge': 331, 'road side': 7528, 'concrete edge': 0, 'concrete band': 0, 'concrete side': 0, 'gravel edge': 0, 'grass edge': 57 };
   const ALLOW = {};
   for (const k in BASE) {
     const m = new RegExp('^\\s+' + k + '\\s+n.*under 5 mm (\\d+)', 'm').exec(sep), n = m ? +m[1] : NaN;
@@ -189,12 +200,19 @@ if (process.argv.includes('--drawn')) {
   ok(!O.pavedNear(e0[0], e0[1], 0.5, 'HOME'), "...and its own band stones there are not refused by their own strip");
   // the crossing: 02/20's band stones that stand on 13/31 (or within 0.5 m of it) are refused
   const F = PAV.field({ len: w2.len, wid: w2.wid, hdg: w2.hdg, cx: w2.x, cz: w2.z, shoulderW: 8 });
-  let cand = 0, onOther = 0;
+  // (MAPREDS-d, 6 Dec - USER CONTENT: the user's AFB-0220-B2 (c22b52c1c, 16 Nov) laid 02/20's own twin, 02R/20L (xw_rough, 18 m wide,
+  //  beside it) and its crumbled edges (48 xw_a_crumble* polygons) along the band: 25 309 of the band's 38 764 points stand on them on
+  //  master 1e57761cf. They are 02/20's own dressing, counted apart; "few" holds for every OTHER pavement (HOME 240, m_turn_ne 198)
+  //  as before, and the twin refuses its band stones, a row of its own)
+  let cand = 0, onOther = 0, onOwn = 0, onTwin = 0;
   for (let u = -2; u < w2.len + 2; u += 1) for (const sg of [-1, 1]) for (let dv = 0.3; dv < 5.5; dv += 0.5) {
-    const w = F.frame.toWorld(u, sg * (w2.wid / 2 + dv)); cand++;
-    if (O.pavedNear(w[0], w[1], 0.5, 'w2')) onOther++;
+    const w = F.frame.toWorld(u, sg * (w2.wid / 2 + dv)), q = O.pavedNear(w[0], w[1], 0.5, 'w2'); cand++;
+    if (!q) continue;
+    if (q.id === 'xw_rough') onTwin++;
+    if (/^xw_a_crumble\d+~d$/.test(q.id) || q.id === 'xw_rough') onOwn++; else onOther++;
   }
-  ok(onOther > 20 && onOther < cand * 0.2, "02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few", onOther + ' of ' + cand);
+  ok(onOther > 20 && onOther < cand * 0.2, "02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few", onOther + ' of ' + cand + " (02/20's own twin and crumble apart: " + onOwn + ')');
+  ok(onTwin > 20, "02/20's band stones are refused on its twin 02R/20L (xw_rough)", onTwin + ' of ' + cand);
   // the shoulders: the surface layer's GRAVEL polygons (y_sh13_*) were the band's own ground, not a pavement - (G3020 rev 28) A0
   // dropped them with the user's rev 28 (never in a save; they cut HOME's trees at 40 m): none is shipped
   ok(!(O.rec.layers.surface || []).some(s => /^y_sh/.test(s.id)), "13/31's gravel shoulders are gone (rev 28): no y_sh surface shipped");

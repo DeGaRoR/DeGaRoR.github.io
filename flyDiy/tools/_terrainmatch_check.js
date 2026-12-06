@@ -40,7 +40,7 @@ const TOL = { p95: 5, worst: 30, wheel: 11 };
 // ALLOW: a site over the bound, its own bound and why (an entry admits that site only)
 const ALLOW = [
   { id: 'nv_strip stand', p95: 15, worst: 50, why: 'nv_meadow: a grass polygon at its 2 m grid - refined it is +27 k triangles at nv_strip, where potato\'s count would grow (pavement.js REFINE: grass polygons not refined)' },
-  { id: 'nv_strip overrun end', p95: 8, worst: 40, why: 'nv_meadow (as nv_strip stand)' },
+  { id: 'nv_strip overrun end', p95: 9, worst: 40, why: 'nv_meadow (as nv_strip stand); + BUMPINESS (c22b52c1c, the user 16 Nov: nv_strip at chaos 0.4 - user content): 8.5 mm on master 1e57761cf (MAPREDS-d)' },
   // (AFB-0220, 13 Nov, A RE-PIN, NOT A FIX - master's own, unmasked: terrain_match.js drew every site's jitter off ONE stream in record
   //  order, so adding Jolene's xw_rough moved tw_ski's sample; seeded per runway now, tw_ski's overrun end reads its real worst, 34.2 mm on
   //  its apron's concrete rim at (343, -7877) - master's 29.6 was the old stream's luck. Tightening it back is the apron's rim, Game's)
@@ -56,6 +56,17 @@ const ALLOW = [
   { id: 'nv_strip strip', p95: 12, why: "BUMPINESS: nv_strip at chaos 0.4 (the user 16 Nov) under nv_meadow's 2 m grass grid (as nv_strip stand)" },
   { id: 'w5 strip', p95: 6, why: "BUMPINESS: w5 at chaos 0.4 (the user 16 Nov) under the user's grass apron a11~d at its 2 m grid (as w5 overrun end)" },
   { id: 'w6 strip', worst: 105, why: "BUMPINESS: w6 at chaos 0.8 (the user 16 Nov): 100.9 mm where a road's rim crosses it at (-4248.7, -22120.2) - the road is not draped over the strip's bumps (a visible seam; listed for the roads' owner)" },
+  // (MAPREDS-d, 6 Dec - USER CONTENT, BUMPINESS's class (A0's ruling): the user's AFB 30 save (705591966, 1 Dec) brought three bumpy
+  //  strips - w16 Top of the World (chaos 0.67, lumps 4, swell 20), w17 Barely A Strip (0.64), w18 Sand Bar (0.70): their ribbons
+  //  draped over their own bumps, on master 1e57761cf p95 6.3 / 9.8 / 9.4 mm, worst 9.2 / 25.0 / 10.0)
+  { id: 'w16 strip', p95: 7, why: "BUMPINESS: w16 at chaos 0.67 (705591966, the user's AFB 30 save - user content)" },
+  { id: 'w17 strip', p95: 10.5, why: "BUMPINESS: w17 at chaos 0.64 (705591966, the user's AFB 30 save - user content)" },
+  { id: 'w18 strip', p95: 10, why: "BUMPINESS: w18 at chaos 0.70 (705591966, the user's AFB 30 save - user content)" },
+  // (MAPREDS-d, 6 Dec - USER CONTENT: the user's drawn profile (705591966) runs off the patch's tier; A0: never change the user's drawing;
+  //  the patch's reach would cost frame time (A0 + World 6 Dec; the user is asked whether w17 is meant that steep, default yes). On
+  //  master 1e57761cf: p95 76.9 mm, worst -187.0 mm on the patch; its far terrain and the patch's tuck past the strip's start are the
+  //  drawing's, not a construction fault there (faults: the old-faults row admits this site only))
+  { id: 'w17 overrun start', p95: 80, worst: 190, faults: true, why: "the user's drawn profile (705591966) runs off the patch's tier; A0: never change the user's drawing; the patch's reach would cost frame time" },
   { id: 'w5 overrun end', p95: 15, worst: 50, why: 'a11~d: the user\'s grass apron across it at its 2 m grid, as nv_meadow (pavement.js REFINE: grass polygons not refined - translucent, the patch seen through it); its gravel apron within 27 mm (2 Nov, master d1a754b94)' },
 ];
 const allow = id => ALLOW.find(a => a.id === id) || {};
@@ -72,7 +83,8 @@ for (const preset of ['gamer', 'potato']) {
     // the construction's own faults are gone from every site: no pavement's sink in a visible triangle, no patch border,
     // no far terrain, no 2 m or 5 m lattice under the aeroplane
     const bad = Object.entries(r.causes || {}).filter(([k]) => /sunk vertex|border's tuck|far terrain|fine tiles|2 m lattice/.test(k));
-    if (bad.length) ok(false, `${preset} ${r.id}: none of its points over 10 mm by the construction's old faults`, bad.map(([k, q]) => q.n + ' x ' + k).join('; '));
+    if (bad.length && !A.faults) ok(false, `${preset} ${r.id}: none of its points over 10 mm by the construction's old faults`, bad.map(([k, q]) => q.n + ' x ' + k).join('; '));
+    else if (bad.length) console.log(`  note ${preset} ${r.id}: ${bad.map(([k, q]) => q.n + ' x ' + k).join('; ')} [ALLOW: ${A.why}]`);
   }
   if (preset === 'gamer') {
     ok(R.wheels && R.wheels.length >= 12, 'the wheels: the Cub, the Jodel and the metal Cessna at every stand', (R.wheels || []).length + ' placings');
@@ -88,13 +100,17 @@ const W = GD.W, O = W.premises.overlay, PL = GD.PATCH, GT = require(path.join(RO
 const PAV = require(path.join(ROOT, 'src', 'viewer', 'pavement.js'));
 {
   let n = 0, shallow = 0, worst = Infinity, at = '';
+  // (MAPREDS-d, 6 Dec - USER CONTENT: w17's start, the user's drawn profile (705591966) - as its 'w17 overrun start' ALLOW above)
+  const OVERRUN_ALLOW = { 'w17 start': { n: 0, shallow: 0, why: "the user's drawn profile (705591966) runs off the patch's tier; A0: never change the user's drawing" } };
   const need = PL.PATCH_TUCK.ring1 + GT.S.patch.half * Math.SQRT2;
   for (const a of W.aerodromes) {
     if (!a.len || !a.wid || a.kind === 'water' || !a.premises) continue;
     const c = Math.cos(a.hdg), s = Math.sin(a.hdg);
     for (const sg of [1, -1]) for (let u = 3; u <= 100; u += 4) for (let v = -a.wid / 2; v <= a.wid / 2; v += a.wid / 4) {
       const uu = sg * (a.len / 2 + u), x = a.x + uu * c + v * s, z = a.z + uu * s - v * c, d = GD.covers(x, z) ? PL.patchDepth(x, z) : 0;
-      n++; if (d < need) shallow++; if (d < worst) { worst = d; at = a.id + (sg > 0 ? ' end' : ' start') + ' +' + u + ' m'; }
+      const tag = a.id + (sg > 0 ? ' end' : ' start');
+      if (OVERRUN_ALLOW[tag]) { OVERRUN_ALLOW[tag].n++; if (d < need) OVERRUN_ALLOW[tag].shallow++; continue; }
+      n++; if (d < need) shallow++; if (d < worst) { worst = d; at = tag + ' +' + u + ' m'; }
     }
   }
   ok(n > 300 && shallow === 0, `every over-run (3-100 m past each end, the strip's width) lies ${need.toFixed(1)} m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there`, n + ' points, the shallowest ' + worst.toFixed(1) + ' m at ' + at);
