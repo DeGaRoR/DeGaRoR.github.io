@@ -1,0 +1,9 @@
+{
+  "program": 22,
+  "sourceIds": [
+    "4b8b778:20390",
+    "1ec5cc96:201731"
+  ],
+  "production": false,
+  "purpose": "Choose what to bake by measuring source interventions. Field-read surrogates are variable texture inputs, not zeros, so downstream texture/cue branches remain live. They do not include cache generation/lookup/memory costs and do not establish image correctness or full loading savings. Humidity diagnostic fixes only cue colour/roughness modulation; fillM/puddle water remain live."
+}

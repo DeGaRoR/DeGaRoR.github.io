@@ -1,0 +1,61 @@
+{
+  "started": "2026-11-20T18:58:47.605Z",
+  "common": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&fmist=c",
+  "reportTool": "flyDiy/tools/perf/scuff_cost_report.js",
+  "protocol": "Same build, private saved Cub/full-hangar fixture, visible Chrome5120x1271, fresh profile each case, normal ready, GL checks and20s garage soak. Common accepted advanced-cliff/runtime-bake exclusions only. One reference then separate scuff-only and damage-look-only exclusions; preliminary single-run screening, no driver-cache erasure claim.",
+  "cases": [
+    {
+      "id": "control",
+      "label": "Retained quality; scuff and damage look ON",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&fmist=c&scuff=1&dmglook=1",
+      "validationScope": "startup-only",
+      "coolSeconds": 60,
+      "startC": 33,
+      "attempts": [
+        {
+          "folder": "control",
+          "started": "2026-11-20T19:02:28.272Z",
+          "finished": "2026-11-20T19:03:51.833Z",
+          "exitCode": 4,
+          "reason": "Interrupted or failed attempt; raw logs retained and excluded"
+        },
+        {
+          "folder": "control-attempt-2",
+          "started": "2026-11-20T19:12:31.356Z",
+          "finished": "2026-11-20T19:14:36.194Z",
+          "exitCode": 4,
+          "reason": "Interrupted or failed attempt; raw logs retained and excluded"
+        }
+      ],
+      "folder": "control-attempt-3",
+      "started": "2026-11-20T19:18:57.579Z",
+      "finished": "2026-11-20T19:20:16.378Z",
+      "exitCode": 4
+    },
+    {
+      "id": "scuff-off",
+      "label": "Scuff OFF; damage look ON",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&fmist=c&scuff=0&dmglook=1",
+      "validationScope": "startup-only",
+      "coolSeconds": 30,
+      "started": "2026-11-20T19:04:22.441Z",
+      "startC": 39,
+      "finished": "2026-11-20T19:07:25.057Z",
+      "exitCode": 0
+    },
+    {
+      "id": "damage-look-off",
+      "label": "Damage look OFF; scuff ON",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&fmist=c&scuff=1&dmglook=0",
+      "validationScope": "startup-only",
+      "coolSeconds": 30,
+      "started": "2026-11-20T19:07:55.904Z",
+      "startC": 41,
+      "finished": "2026-11-20T19:08:11.819Z",
+      "exitCode": 4
+    }
+  ],
+  "startMaxC": 33,
+  "coolingDeadlineMs": 300000,
+  "finished": "2026-11-20T19:20:17.228Z"
+}

@@ -1,0 +1,51 @@
+[
+  {
+    "system": "Animals",
+    "already": "Geometry/materials/decoded clips cached per species; merged skinned draw; distant animals already park or select static LODs. Head/body clip metadata already cached.",
+    "candidate": "animals.js makePlayer/P.step still calls full sampleInto even when write=false. Prototype root-travel-only sampling for static LODs while retaining clocks, fades, movement and full near poses. Compare behavior across LOD transitions before runtime benchmarking.",
+    "source": "src/viewer/animals.js:538; src/viewer/animal_run.js:790",
+    "status": "Code finding; not implemented or claimed as a loading win."
+  },
+  {
+    "system": "Sub-alpine ecosystem",
+    "already": "BIO.hold already snapshots knobs per walk. Added subAt classifies vegetation; keepAt adds four110m terrain taps for ridge thinning. This is not the complete weather model.",
+    "candidate": "Measure classification/terrain-query frequency; share exact revision-keyed height/slope/classification samples across tree, grass and cover builders. Preserve current edited terrain and wet/wear invalidation rather than substitute the raw DEM.",
+    "source": "src/viewer/render_world.js:5265; src/core/28c_biomes.js:136",
+    "status": "Candidate; whole-fixture off test and terrain/settle phase deltas first."
+  },
+  {
+    "system": "Extra forest edge",
+    "already": "Distance field is already baked lazily per tile and cached; it is not a polygon-distance search at every tree. Outward-band placement adds gradient taps, inner-biome lookup and16 canopy taps.",
+    "candidate": "Count SDF tile builds and shared-margin work; reuse identical forest-mask/canopy queries with revision invalidation. Avoid reducing the band or tree counts. Check post-boot vegetation queues as well as startup.",
+    "source": "src/core/28c_biomes.js:149; src/viewer/render_world.js:5866",
+    "status": "Candidate; existing cache must not be reimplemented as a new optimization."
+  },
+  {
+    "system": "Dust / aircraft spray",
+    "already": "Spray uses instanced batches; dust pools merge old puffs, use baked texture sheets and hide inactive drawables. Main water remains separate.",
+    "candidate": "Check empty-pool CPU scans and buffer uploads, reuse physics contact/soil data, and verify shader/material sharing across dust and spray. A dry stationary Cub does not measure an active wet landing or mud plume.",
+    "source": "src/viewer/dust.js; src/viewer/spray.js; src/viewer/app.js:8272",
+    "status": "Loading/stand screening only until active-effect scenario is measured."
+  },
+  {
+    "system": "Pocket mist",
+    "already": "Terrain/canopy/valley field is already baked into the shared atmospheric atlas. Fresh control bake441.8ms. Pocket strengths were zero in the saved dry weather although the shader was enabled.",
+    "candidate": "Isolate shared shader compile burden. Exact mathematical direction projection can replace atan+sin+cos used to recover the baked signless contour axis (using its doubled-angle projector); validate floating-point image error. CPU min/max neighborhood scans can use exact monotonic sliding windows if their measured cost warrants it.",
+    "source": "src/viewer/forest_mist.js:77 and :393; src/viewer/atmo.js:501",
+    "status": "Code-derived candidates, not measured savings. No mist shape/fidelity reduction proposed."
+  },
+  {
+    "system": "Damage / scuff / cracks",
+    "already": "Crack sheet is pre-baked and fetched once, not generated at crash. Intact-plane shader branch sleeps at uDmgOn=0, but its full shader still has to compile. Physics is separate from these appearance switches.",
+    "candidate": "Use missing/changed source identities to locate duplicated aircraft material variants and repeated preparation. Preserve damaged materials and crack visuals; validate an actual crash/cockpit case before concluding runtime cost.",
+    "source": "src/viewer/skin_scuff.js:417; src/viewer/app.js:7245",
+    "status": "Group cost first; no source shader simplification or visual removal yet."
+  },
+  {
+    "system": "Traffic / generated cars",
+    "already": "Segment spatial index, sorted following order, distance pose culling and far-road sleeping already exist. Static authored vehicle props are outside the switch.",
+    "candidate": "Profile nearby posed cars; reuse per-road direction lists and following-gap scratch storage to remove per-frame Map/filter/sort/pair allocations without changing vehicle motion. Keep exact terrain placement.",
+    "source": "src/viewer/render_premises.js:2080",
+    "status": "Lowest user priority; no new density or reach reduction proposed."
+  }
+]

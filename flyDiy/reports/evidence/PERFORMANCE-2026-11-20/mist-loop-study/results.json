@@ -1,0 +1,122 @@
+{
+  "scope": "Compiler-only wall time of complete captured real-game source pairs, one link at a time. Prepared source interventions identify compiler work; no game rendering or visual acceptance is claimed. No scene rendering, no loading-time saving or exclusive CPU attribution. Fresh visible Chrome per order, real GPU; driver cache erasure not claimed.",
+  "runs": [
+    {
+      "order": 0,
+      "rows": [
+        {
+          "name": "Fine ground / original mist loops",
+          "family": "Fine ground",
+          "ms": 9511.29999999702,
+          "ok": true,
+          "vsOk": true,
+          "fsOk": true,
+          "log": "",
+          "vsLog": "",
+          "fsLog": "",
+          "glError": 0,
+          "hlslChars": 219078
+        },
+        {
+          "name": "Fine ground / one uniform-bound mist loop",
+          "family": "Fine ground",
+          "ms": 9296.80000000447,
+          "ok": true,
+          "vsOk": true,
+          "fsOk": true,
+          "log": "(727,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n\n\n",
+          "vsLog": "",
+          "fsLog": "",
+          "glError": 0,
+          "hlslChars": 211460
+        },
+        {
+          "name": "Pavement / original mist loops",
+          "family": "Pavement",
+          "ms": 31933.20000000298,
+          "ok": true,
+          "vsOk": true,
+          "fsOk": true,
+          "log": "(941,1): warning X4000: use of potentially uninitialized variable (f_pvTile_int)\n\n\n",
+          "vsLog": "",
+          "fsLog": "",
+          "glError": 0,
+          "hlslChars": 364151
+        },
+        {
+          "name": "Pavement / one uniform-bound mist loop",
+          "family": "Pavement",
+          "ms": 29634.79999999702,
+          "ok": true,
+          "vsOk": true,
+          "fsOk": true,
+          "log": "(668,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(941,1): warning X4000: use of potentially uninitialized variable (f_pvTile_int)\n\n\n",
+          "vsLog": "",
+          "fsLog": "",
+          "glError": 0,
+          "hlslChars": 356533
+        }
+      ],
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "order": 1,
+      "rows": [
+        {
+          "name": "Pavement / one uniform-bound mist loop",
+          "family": "Pavement",
+          "ms": 31552.20000000298,
+          "ok": true,
+          "vsOk": true,
+          "fsOk": true,
+          "log": "(668,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n(941,1): warning X4000: use of potentially uninitialized variable (f_pvTile_int)\n\n\n",
+          "vsLog": "",
+          "fsLog": "",
+          "glError": 0,
+          "hlslChars": 356533
+        },
+        {
+          "name": "Pavement / original mist loops",
+          "family": "Pavement",
+          "ms": 31149.10000000149,
+          "ok": true,
+          "vsOk": true,
+          "fsOk": true,
+          "log": "(941,1): warning X4000: use of potentially uninitialized variable (f_pvTile_int)\n\n\n",
+          "vsLog": "",
+          "fsLog": "",
+          "glError": 0,
+          "hlslChars": 364151
+        },
+        {
+          "name": "Fine ground / one uniform-bound mist loop",
+          "family": "Fine ground",
+          "ms": 8299.5,
+          "ok": true,
+          "vsOk": true,
+          "fsOk": true,
+          "log": "(727,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value\n\n\n",
+          "vsLog": "",
+          "fsLog": "",
+          "glError": 0,
+          "hlslChars": 211460
+        },
+        {
+          "name": "Fine ground / original mist loops",
+          "family": "Fine ground",
+          "ms": 9009.79999999702,
+          "ok": true,
+          "vsOk": true,
+          "fsOk": true,
+          "log": "",
+          "vsLog": "",
+          "fsLog": "",
+          "glError": 0,
+          "hlslChars": 219078
+        }
+      ],
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    }
+  ],
+  "complete": true
+}

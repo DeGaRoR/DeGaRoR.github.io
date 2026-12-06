@@ -1,0 +1,40 @@
+{
+  "title": "Six-job matched mist / scuff comparison",
+  "started": "2026-11-20T21:24:58.021Z",
+  "common": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=6&cracks=1&dmglook=1&scuff=1",
+  "cases": [
+    {
+      "id": "control",
+      "label": "6 jobs: original veil / original scuff",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=6&cracks=1&dmglook=1&scuff=1&fmist=c&perfaq=1",
+      "validationScope": "startup-only",
+      "coolSeconds": 45,
+      "pageDiagnostic": "flyDiy/tools/perf/scuff_mesh_page.js",
+      "started": "2026-11-20T21:25:48.585Z",
+      "startC": 34,
+      "finished": "2026-11-20T21:28:45.846Z",
+      "exitCode": 1
+    },
+    {
+      "id": "combined",
+      "label": "6 jobs: cloud-only mist / specialized scuff + live mud",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=6&cracks=1&dmglook=1&scuff=1&fmist=a&scuffopt=1",
+      "validationScope": "startup-only",
+      "coolSeconds": 45,
+      "pageDiagnostic": "flyDiy/tools/perf/scuff_mesh_page.js"
+    },
+    {
+      "id": "mist-march",
+      "label": "6 jobs: cloud-only mist / original scuff",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=6&cracks=1&dmglook=1&scuff=1&fmist=a",
+      "validationScope": "startup-only",
+      "coolSeconds": 45,
+      "pageDiagnostic": "flyDiy/tools/perf/scuff_mesh_page.js"
+    }
+  ],
+  "startMaxC": 34,
+  "coolingDeadlineMs": 300000,
+  "reportTool": "flyDiy/tools/perf/mist_scuff_report.js",
+  "protocol": "Same source build with narrowly repaired landing-state progress guard; idle/hard/absolute thresholds unchanged. Six concurrent shader jobs in EVERY case; do not mix these times with eight-job runs as a causal delta. Same private Cub/full-hangar save, fresh visible Chrome5120x1271/DPR1, normal readiness, GL checks and20s garage soak. Approved advanced-cliff/runtime-bake exclusions only; all other prioritized systems, town and original high-detail runway mesh/cues retained. No high-memory ground/runway cache. Alternative cloud-pass mist retains density functions but changes rendering/lighting relative to original surface veil and needs visual approval. Optimized scuff retains all detail, verifies class consistency with general fallback, shares the grunge sampler and restores computed mud. Post-startup forced-mist and synthetic-damage rendering probes excluded from cold timings. No driver-cache erasure claim. Defaults remain unchanged while tested.",
+  "error": "Error: control failed; stop study, do not silently replace or accept the run"
+}

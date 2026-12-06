@@ -1,0 +1,4 @@
+{
+  "checks": 343,
+  "scope": "Exact ordered density sample positions and weights; identical mist model and weather. Compiler-only screening, dynamic-loop runtime/active mist image acceptance and whole loading remain unproven."
+}

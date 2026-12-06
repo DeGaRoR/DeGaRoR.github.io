@@ -1,0 +1,23 @@
+{
+  "baseCommit": "9349a62c1cbee17ae77741d5e62b2ab1657ef376",
+  "branch": "codex/wingsmith-performance-audit",
+  "build": "48a71176c5a6",
+  "browserRun": "pre-driver-update diagnostic; interrupted before circuit completion",
+  "visualChanges": false,
+  "postDriverBaseline": "completed: fresh profile and same-profile warm reload; two unchanged-design trips per launch",
+  "sourceLogs": [
+    "flydiy-flightlog-20261118T025214-btvn.json",
+    "flydiy-flightlog-20261118T050718-dwo4.json",
+    "flydiy-flightlog-20261118T195107-3x3o (1).json"
+  ],
+  "driver": "621.24",
+  "currentBuild": "0bbc6082b2d9",
+  "retainedChanges": [
+    "cache patch-depth neighbour rectangles; invalidate on patch rebuild",
+    "yield between aerodrome builds"
+  ],
+  "revertedExperiments": [
+    "asleep damage-hook shader key sharing: no demonstrated warm-load improvement"
+  ],
+  "acceptance": "20-second garage and 30-second first-world targets not achieved; changed-build/cockpit/crash tests outstanding"
+}

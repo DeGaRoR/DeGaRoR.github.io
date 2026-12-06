@@ -1,0 +1,118 @@
+{
+  "id": "original",
+  "query": "mode=sandbox&parkstock=1",
+  "scenario": {
+    "name": "saved-cub-home-circuit",
+    "what": "Same saved Cub: HOME circuit, chase/cockpit, dry and forced-active pocket mist. Rendered frames, native player clock.",
+    "plane": "list:50",
+    "from": "HOME",
+    "to": "HOME",
+    "day": "game",
+    "persona": "expert",
+    "steps": [
+      {
+        "name": "board",
+        "do": "board"
+      },
+      {
+        "name": "start-up",
+        "do": "start",
+        "until": {
+          "engine": true
+        },
+        "capS": 10
+      },
+      {
+        "name": "dry taxi chase",
+        "do": "camera",
+        "view": "chase",
+        "s": 12
+      },
+      {
+        "name": "dry taxi cockpit",
+        "do": "camera",
+        "view": "cockpit",
+        "s": 12
+      },
+      {
+        "name": "taxi to the hold",
+        "until": {
+          "phase": [
+            "HOLD",
+            "LINEUP",
+            "ROLL"
+          ]
+        },
+        "capS": 400
+      },
+      {
+        "name": "take-off",
+        "until": {
+          "agl": 30
+        },
+        "capS": 120
+      },
+      {
+        "name": "climb to 150 m",
+        "until": {
+          "agl": 150
+        },
+        "capS": 180
+      },
+      {
+        "name": "dry airborne chase",
+        "do": "camera",
+        "view": "chase",
+        "s": 15,
+        "mistStrength": 0
+      },
+      {
+        "name": "dry airborne cockpit",
+        "do": "camera",
+        "view": "cockpit",
+        "s": 15
+      },
+      {
+        "name": "active mist chase",
+        "do": "camera",
+        "view": "chase",
+        "s": 15,
+        "mistStrength": 0.7
+      },
+      {
+        "name": "active mist cockpit",
+        "do": "camera",
+        "view": "cockpit",
+        "s": 15
+      },
+      {
+        "name": "restore saved weather",
+        "do": "camera",
+        "view": "chase",
+        "s": 3,
+        "mistStrength": null
+      },
+      {
+        "name": "the circuit to the final",
+        "until": {
+          "phase": "FINAL"
+        },
+        "capS": 600
+      },
+      {
+        "name": "land and stop on HOME",
+        "until": {
+          "stoppedAt": "HOME"
+        },
+        "capS": 300
+      }
+    ]
+  },
+  "size": "5120x1271",
+  "headed": true,
+  "live": true,
+  "renderedFrames": true,
+  "fixture": "Private saved Cub/full hangar; values not exported",
+  "runtime": "Preserved published48a71176c5a6 /9349a62c1",
+  "note": "Original includes its original cliffs/runtime aircraft bakes. Current uses only the accepted cuts. Both preserve saved graphics/30fps cap, set noon after cold timing, and fly the same scripted route. Fresh profiles; driver cache not erased. Historical uncapped diagnostic loading/FPS is not the new player-clock reference."
+}

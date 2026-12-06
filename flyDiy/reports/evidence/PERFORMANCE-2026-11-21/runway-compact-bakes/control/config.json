@@ -1,0 +1,77 @@
+{
+  "id": "control",
+  "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8",
+  "scenario": {
+    "name": "saved-cub-runway-bake-taxi-climb",
+    "what": "Abbreviated native-player performance comparison: saved Cub, same taxi/climb, chase and cockpit; not a complete circuit.",
+    "plane": "list:50",
+    "from": "HOME",
+    "to": "HOME",
+    "day": "game",
+    "persona": "expert",
+    "steps": [
+      {
+        "name": "board",
+        "do": "board"
+      },
+      {
+        "name": "start-up",
+        "do": "start",
+        "until": {
+          "engine": true
+        },
+        "capS": 10
+      },
+      {
+        "name": "dry taxi chase",
+        "do": "camera",
+        "view": "chase",
+        "s": 12
+      },
+      {
+        "name": "dry taxi cockpit",
+        "do": "camera",
+        "view": "cockpit",
+        "s": 12
+      },
+      {
+        "name": "taxi to the hold",
+        "until": {
+          "phase": [
+            "HOLD",
+            "LINEUP",
+            "ROLL"
+          ]
+        },
+        "capS": 400
+      },
+      {
+        "name": "take-off",
+        "until": {
+          "agl": 30
+        },
+        "capS": 120
+      },
+      {
+        "name": "climb to 150 m",
+        "until": {
+          "agl": 150
+        },
+        "capS": 180
+      },
+      {
+        "name": "dry airborne chase",
+        "do": "camera",
+        "view": "chase",
+        "s": 15
+      },
+      {
+        "name": "dry airborne cockpit",
+        "do": "camera",
+        "view": "cockpit",
+        "s": 15
+      }
+    ]
+  },
+  "scope": "Native rendered-frame comparison on the same build; original scuff, approved mist B, full scenery/runway geometry. Only accepted cliff/runtime-bake cuts. Saved-night cold load, noon selected afterwards. Fresh profile, driver cache not erased. Patch GPU/images after timing are not whole-world FPS."
+}

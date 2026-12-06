@@ -1,0 +1,3465 @@
+{
+  "programs": 636,
+  "sources": 800,
+  "semanticSourcePairs": 521,
+  "duplicateLinks": 115,
+  "families": {
+    "(unnamed)": {
+      "links": 515,
+      "waitMs": 5498.8,
+      "chars": 53401642
+    },
+    "PMREMGGXConvolution": {
+      "links": 1,
+      "waitMs": 297.3,
+      "chars": 10783
+    },
+    "matlib": {
+      "links": 15,
+      "waitMs": 78.8,
+      "chars": 1929485
+    },
+    "char": {
+      "links": 8,
+      "waitMs": 77.4,
+      "chars": 1046018
+    },
+    "SphericalGaussianBlur": {
+      "links": 1,
+      "waitMs": 38.8,
+      "chars": 9117
+    },
+    "M_Branch.007": {
+      "links": 1,
+      "waitMs": 30.8,
+      "chars": 130684
+    },
+    "M_Bark.009": {
+      "links": 1,
+      "waitMs": 29.2,
+      "chars": 119031
+    },
+    "M_Branch.009": {
+      "links": 1,
+      "waitMs": 24.6,
+      "chars": 119704
+    },
+    "stick_05": {
+      "links": 1,
+      "waitMs": 16.4,
+      "chars": 128933
+    },
+    "animal": {
+      "links": 6,
+      "waitMs": 10.9,
+      "chars": 761489
+    },
+    "pavement": {
+      "links": 1,
+      "waitMs": 10.8,
+      "chars": 216270
+    },
+    "BirchBranchAtlas": {
+      "links": 1,
+      "waitMs": 9.9,
+      "chars": 131513
+    },
+    "aeroskin": {
+      "links": 41,
+      "waitMs": 8.7,
+      "chars": 9075366
+    },
+    "parked": {
+      "links": 1,
+      "waitMs": 7.1,
+      "chars": 127154
+    },
+    "shedShadowCopy": {
+      "links": 1,
+      "waitMs": 4.6,
+      "chars": 3920
+    },
+    "CubemapToCubeUV": {
+      "links": 1,
+      "waitMs": 3.3,
+      "chars": 4082
+    },
+    "flown": {
+      "links": 28,
+      "waitMs": 2.3,
+      "chars": 3863344
+    },
+    "Material": {
+      "links": 1,
+      "waitMs": 1.9,
+      "chars": 131455
+    },
+    "rocks": {
+      "links": 1,
+      "waitMs": 1.4,
+      "chars": 50701
+    },
+    "water": {
+      "links": 2,
+      "waitMs": 0,
+      "chars": 361252
+    },
+    "guardrail": {
+      "links": 1,
+      "waitMs": 0,
+      "chars": 126667
+    },
+    "premises": {
+      "links": 1,
+      "waitMs": 0,
+      "chars": 50757
+    },
+    "city": {
+      "links": 1,
+      "waitMs": 0,
+      "chars": 127904
+    },
+    "M_Bark.007": {
+      "links": 1,
+      "waitMs": 0,
+      "chars": 130011
+    },
+    "life": {
+      "links": 1,
+      "waitMs": 0,
+      "chars": 126819
+    },
+    "CommonBark": {
+      "links": 1,
+      "waitMs": 0,
+      "chars": 130832
+    },
+    "scar": {
+      "links": 1,
+      "waitMs": 0,
+      "chars": 126752
+    },
+    "dust": {
+      "links": 1,
+      "waitMs": 0,
+      "chars": 28737
+    }
+  },
+  "worstPrograms": [
+    {
+      "id": 429,
+      "shaders": [
+        "6681ce76:1656",
+        "62b013f4:3972"
+      ],
+      "waits": [
+        {
+          "t": 186835.3999999985,
+          "stage": "boot",
+          "phase": "frames",
+          "set": "garage",
+          "kind": "info",
+          "ms": 1041.800000000745
+        }
+      ],
+      "t": 152031.69999999925,
+      "stage": "boot",
+      "phase": "worldCompile",
+      "set": "garage",
+      "stack": "    at gl.linkProgram (<anonymous>:446:27)\n    at wS (http://localhost:63344/flyDiy/index.html:11680:267)\n    at Object.x [as acquireProgram] (http://localhost:63344/flyDiy/index.html:11687:12191)\n    at yl (http://localhost:63344/flyDiy/index.html:11738:39715)\n    at $d (http://localhost:63344/flyDiy/index.html:11738:31446)\n    at http://localhost:63344/flyDiy/index.html:11738:32247\n    at Se.traverse (http://localhost:63344/flyDiy/index.html:7519:74167)",
+      "ready": 152067.79999999702,
+      "name": "(unnamed)",
+      "chars": 5629,
+      "waitMs": 1041.8,
+      "lightSignature": {
+        "NUM_DIR_LIGHTS": null,
+        "NUM_POINT_LIGHTS": null,
+        "NUM_SPOT_LIGHTS": null,
+        "NUM_HEMI_LIGHTS": null
+      }
+    },
+    {
+      "id": 9,
+      "shaders": [
+        "5424f3f:1753",
+        "9b840da0:33300"
+      ],
+      "waits": [
+        {
+          "t": 14206.699999999255,
+          "stage": "boot",
+          "phase": "world",
+          "set": "garage",
+          "kind": "info",
+          "ms": 964.3000000007451
+        }
+      ],
+      "t": 13242.29999999702,
+      "stage": "boot",
+      "phase": "world",
+      "set": "garage",
+      "stack": "    at gl.linkProgram (<anonymous>:446:27)\n    at new wS (http://localhost:63344/flyDiy/index.html:11680:267)\n    at Object.x [as acquireProgram] (http://localhost:63344/flyDiy/index.html:11687:12191)\n    at yl (http://localhost:63344/flyDiy/index.html:11738:39715)\n    at og (http://localhost:63344/flyDiy/index.html:11738:43996)\n    at Jd.renderBufferDirect (http://localhost:63344/flyDiy/index.html:11738:29712)\n    at renderer.renderBufferDirect (<anonymous>:173:19)",
+      "ready": 48122.699999999255,
+      "name": "(unnamed)",
+      "chars": 35054,
+      "waitMs": 964.3,
+      "lightSignature": {
+        "NUM_DIR_LIGHTS": null,
+        "NUM_POINT_LIGHTS": null,
+        "NUM_SPOT_LIGHTS": null,
+        "NUM_HEMI_LIGHTS": null
+      }
+    },
+    {
+      "id": 11,
+      "shaders": [
+        "bda84001:1937",
+        "81b24d93:8845"
+      ],
+      "waits": [
+        {
+          "t": 14548.099999997765,
+          "stage": "boot",
+          "phase": "world",
+          "set": "garage",
+          "kind": "info",
+          "ms": 297.30000000074506
+        }
+      ],
+      "t": 14250.699999999255,
+      "stage": "boot",
+      "phase": "world",
+      "set": "garage",
+      "stack": "    at gl.linkProgram (<anonymous>:446:27)\n    at new wS (http://localhost:63344/flyDiy/index.html:11680:267)\n    at Object.x [as acquireProgram] (http://localhost:63344/flyDiy/index.html:11687:12191)\n    at yl (http://localhost:63344/flyDiy/index.html:11738:39715)\n    at og (http://localhost:63344/flyDiy/index.html:11738:43996)\n    at Jd.renderBufferDirect (http://localhost:63344/flyDiy/index.html:11738:29712)\n    at renderer.renderBufferDirect (<anonymous>:173:19)",
+      "ready": 48122.699999999255,
+      "name": "PMREMGGXConvolution",
+      "chars": 10783,
+      "waitMs": 297.3,
+      "lightSignature": {
+        "NUM_DIR_LIGHTS": null,
+        "NUM_POINT_LIGHTS": null,
+        "NUM_SPOT_LIGHTS": null,
+        "NUM_HEMI_LIGHTS": null
+      }
+    },
+    {
+      "id": 616,
+      "shaders": [
+        "b5a0365e:1802",
+        "87aa7784:35851"
+      ],
+      "waits": [
+        {
+          "t": 191525.8999999985,
+          "stage": "boot",
+          "phase": "craft",
+          "set": "garage",
+          "kind": "info",
+          "ms": 282.80000000074506
+        }
+      ],
+      "t": 190638.59999999776,
+      "stage": "boot",
+      "phase": "craft",
+      "set": "garage",
+      "stack": "    at gl.linkProgram (<anonymous>:446:27)\n    at new wS (http://localhost:63344/flyDiy/index.html:11680:267)\n    at Object.x [as acquireProgram] (http://localhost:63344/flyDiy/index.html:11687:12191)\n    at yl (http://localhost:63344/flyDiy/index.html:11738:39715)\n    at $d (http://localhost:63344/flyDiy/index.html:11738:31446)\n    at http://localhost:63344/flyDiy/index.html:11738:32247\n    at Se.traverse (http://localhost:63344/flyDiy/index.html:7519:74167)",
+      "ready": 191035.8999999985,
+      "name": "(unnamed)",
+      "chars": 37654,
+      "waitMs": 282.8,
+      "lightSignature": {
+        "NUM_DIR_LIGHTS": null,
+        "NUM_POINT_LIGHTS": null,
+        "NUM_SPOT_LIGHTS": null,
+        "NUM_HEMI_LIGHTS": null
+      }
+    },
+    {
+      "id": 619,
+      "shaders": [
+        "c32880f0:17874",
+        "f0c9d4fc:32796"
+      ],
+      "waits": [
+        {
+          "t": 191843.09999999776,
+          "stage": "boot",
+          "phase": "recheck",
+          "set": "garage",
+          "kind": "info",
+          "ms": 271.3999999985099
+        }
+      ],
+      "t": 191571.59999999776,
+      "stage": "boot",
+      "phase": "recheck",
+      "set": "garage",
+      "stack": "    at gl.linkProgram (<anonymous>:446:27)\n    at new wS (http://localhost:63344/flyDiy/index.html:11680:267)\n    at Object.x [as acquireProgram] (http://localhost:63344/flyDiy/index.html:11687:12191)\n    at yl (http://localhost:63344/flyDiy/index.html:11738:39715)\n    at og (http://localhost:63344/flyDiy/index.html:11738:43996)\n    at Jd.renderBufferDirect (http://localhost:63344/flyDiy/index.html:11738:29712)\n    at renderer.renderBufferDirect (<anonymous>:173:19)",
+      "ready": 191860.19999999925,
+      "name": "(unnamed)",
+      "chars": 50671,
+      "waitMs": 271.4,
+      "lightSignature": {
+        "NUM_DIR_LIGHTS": null,
+        "NUM_POINT_LIGHTS": null,
+        "NUM_SPOT_LIGHTS": null,
+        "NUM_HEMI_LIGHTS": null
+      }
+    },
+    {
+      "id": 610,
+      "shaders": [
+        "9e56a30:17905",
+        "a672479b:32814"
+      ],
+      "waits": [
+        {
+          "t": 188151.59999999776,
+          "stage": "boot",
+          "phase": "frames",
+          "set": "garage",
+          "kind": "info",
+          "ms": 259.0999999977648
+        }
+      ],
+      "t": 187892,
+      "stage": "boot",
+      "phase": "frames",
+      "set": "garage",
+      "stack": "    at gl.linkProgram (<anonymous>:446:27)\n    at new wS (http://localhost:63344/flyDiy/index.html:11680:267)\n    at Object.x [as acquireProgram] (http://localhost:63344/flyDiy/index.html:11687:12191)\n    at yl (http://localhost:63344/flyDiy/index.html:11738:39715)\n    at og (http://localhost:63344/flyDiy/index.html:11738:43996)\n    at Jd.renderBufferDirect (http://localhost:63344/flyDiy/index.html:11738:29712)\n    at renderer.renderBufferDirect (<anonymous>:173:19)",
+      "ready": 189684.29999999702,
+      "name": "(unnamed)",
+      "chars": 50720,
+      "waitMs": 259.1,
+      "lightSignature": {
+        "NUM_DIR_LIGHTS": null,
+        "NUM_POINT_LIGHTS": null,
+        "NUM_SPOT_LIGHTS": null,
+        "NUM_HEMI_LIGHTS": null
+      }
+    },
+    {
+      "id": 611,
+      "shaders": [
+        "c2c8c784:17853",
+        "f0c9d4fc:32796"
+      ],
+      "waits": [
+        {
+          "t": 188464,
+          "stage": "boot",
+          "phase": "frames",
+          "set": "garage",
+          "kind": "info",
+          "ms": 252.20000000298023
+        }
+      ],
+      "t": 188211.69999999925,
+      "stage": "boot",
+      "phase": "frames",
+      "set": "garage",
+      "stack": "    at gl.linkProgram (<anonymous>:446:27)\n    at new wS (http://localhost:63344/flyDiy/index.html:11680:267)\n    at Object.x [as acquireProgram] (http://localhost:63344/flyDiy/index.html:11687:12191)\n    at yl (http://localhost:63344/flyDiy/index.html:11738:39715)\n    at og (http://localhost:63344/flyDiy/index.html:11738:43996)\n    at Jd.renderBufferDirect (http://localhost:63344/flyDiy/index.html:11738:29712)\n    at renderer.renderBufferDirect (<anonymous>:173:19)",
+      "ready": 189684.29999999702,
+      "name": "(unnamed)",
+      "chars": 50650,
+      "waitMs": 252.2,
+      "lightSignature": {
+        "NUM_DIR_LIGHTS": null,
+        "NUM_POINT_LIGHTS": null,
+        "NUM_SPOT_LIGHTS": null,
+        "NUM_HEMI_LIGHTS": null
+      }
+    },
+    {
+      "id": 613,
+      "shaders": [
+        "a6ace559:17941",
+        "ae7979c:32820"
+      ],
+      "waits": [
+        {
+          "t": 189014,
+          "stage": "boot",
+          "phase": "frames",
+          "set": "garage",
+          "kind": "info",
+          "ms": 251
+        }
+      ],
+      "t": 188762.8999999985,
+      "stage": "boot",
+      "phase": "frames",
+      "set": "garage",
+      "stack": "    at gl.linkProgram (<anonymous>:446:27)\n    at new wS (http://localhost:63344/flyDiy/index.html:11680:267)\n    at Object.x [as acquireProgram] (http://localhost:63344/flyDiy/index.html:11687:12191)\n    at yl (http://localhost:63344/flyDiy/index.html:11738:39715)\n    at og (http://localhost:63344/flyDiy/index.html:11738:43996)\n    at Jd.renderBufferDirect (http://localhost:63344/flyDiy/index.html:11738:29712)\n    at renderer.renderBufferDirect (<anonymous>:173:19)",
+      "ready": 189684.29999999702,
+      "name": "(unnamed)",
+      "chars": 50762,
+      "waitMs": 251,
+      "lightSignature": {
+        "NUM_DIR_LIGHTS": null,
+        "NUM_POINT_LIGHTS": null,
+        "NUM_SPOT_LIGHTS": null,
+        "NUM_HEMI_LIGHTS": null
+      }
+    },
+    {
+      "id": 614,
+      "shaders": [
+        "22c65d0b:17914",
+        "f0c9d4fc:32796"
+      ],
+      "waits": [
+        {
+          "t": 189266.09999999776,
+          "stage": "boot",
+          "phase": "frames",
+          "set": "garage",
+          "kind": "info",
+          "ms": 248.69999999925494
+        }
+      ],
+      "t": 189017.29999999702,
+      "stage": "boot",
+      "phase": "frames",
+      "set": "garage",
+      "stack": "    at gl.linkProgram (<anonymous>:446:27)\n    at new wS (http://localhost:63344/flyDiy/index.html:11680:267)\n    at Object.x [as acquireProgram] (http://localhost:63344/flyDiy/index.html:11687:12191)\n    at yl (http://localhost:63344/flyDiy/index.html:11738:39715)\n    at og (http://localhost:63344/flyDiy/index.html:11738:43996)\n    at Jd.renderBufferDirect (http://localhost:63344/flyDiy/index.html:11738:29712)\n    at renderer.renderBufferDirect (<anonymous>:173:19)",
+      "ready": 189684.29999999702,
+      "name": "(unnamed)",
+      "chars": 50711,
+      "waitMs": 248.7,
+      "lightSignature": {
+        "NUM_DIR_LIGHTS": null,
+        "NUM_POINT_LIGHTS": null,
+        "NUM_SPOT_LIGHTS": null,
+        "NUM_HEMI_LIGHTS": null
+      }
+    },
+    {
+      "id": 612,
+      "shaders": [
+        "44752acc:17876",
+        "f0c9d4fc:32796"
+      ],
+      "waits": [
+        {
+          "t": 188712.3999999985,
+          "stage": "boot",
+          "phase": "frames",
+          "set": "garage",
+          "kind": "info",
+          "ms": 246.69999999925494
+        }
+      ],
+      "t": 188465.69999999925,
+      "stage": "boot",
+      "phase": "frames",
+      "set": "garage",
+      "stack": "    at gl.linkProgram (<anonymous>:446:27)\n    at new wS (http://localhost:63344/flyDiy/index.html:11680:267)\n    at Object.x [as acquireProgram] (http://localhost:63344/flyDiy/index.html:11687:12191)\n    at yl (http://localhost:63344/flyDiy/index.html:11738:39715)\n    at og (http://localhost:63344/flyDiy/index.html:11738:43996)\n    at Jd.renderBufferDirect (http://localhost:63344/flyDiy/index.html:11738:29712)\n    at renderer.renderBufferDirect (<anonymous>:173:19)",
+      "ready": 189684.29999999702,
+      "name": "(unnamed)",
+      "chars": 50673,
+      "waitMs": 246.7,
+      "lightSignature": {
+        "NUM_DIR_LIGHTS": null,
+        "NUM_POINT_LIGHTS": null,
+        "NUM_SPOT_LIGHTS": null,
+        "NUM_HEMI_LIGHTS": null
+      }
+    },
+    {
+      "id": 615,
+      "shaders": [
+        "3d1e240f:17874",
+        "f0c9d4fc:32796"
+      ],
+      "waits": [
+        {
+          "t": 189514.5,
+          "stage": "boot",
+          "phase": "frames",
+          "set": "garage",
+          "kind": "info",
+          "ms": 246.30000000074506
+        }
+      ],
+      "t": 189268.09999999776,
+      "stage": "boot",
+      "phase": "frames",
+      "set": "garage",
+      "stack": "    at gl.linkProgram (<anonymous>:446:27)\n    at new wS (http://localhost:63344/flyDiy/index.html:11680:267)\n    at Object.x [as acquireProgram] (http://localhost:63344/flyDiy/index.html:11687:12191)\n    at yl (http://localhost:63344/flyDiy/index.html:11738:39715)\n    at og (http://localhost:63344/flyDiy/index.html:11738:43996)\n    at Jd.renderBufferDirect (http://localhost:63344/flyDiy/index.html:11738:29712)\n    at renderer.renderBufferDirect (<anonymous>:173:19)",
+      "ready": 189684.29999999702,
+      "name": "(unnamed)",
+      "chars": 50671,
+      "waitMs": 246.3,
+      "lightSignature": {
+        "NUM_DIR_LIGHTS": null,
+        "NUM_POINT_LIGHTS": null,
+        "NUM_SPOT_LIGHTS": null,
+        "NUM_HEMI_LIGHTS": null
+      }
+    },
+    {
+      "id": 7,
+      "shaders": [
+        "5424f3f:1753",
+        "ce47763:35802"
+      ],
+      "waits": [
+        {
+          "t": 13236.29999999702,
+          "stage": "boot",
+          "phase": "world",
+          "set": "garage",
+          "kind": "info",
+          "ms": 243.29999999701977
+        }
+      ],
+      "t": 12992.79999999702,
+      "stage": "boot",
+      "phase": "world",
+      "set": "garage",
+      "stack": "    at gl.linkProgram (<anonymous>:446:27)\n    at new wS (http://localhost:63344/flyDiy/index.html:11680:267)\n    at Object.x [as acquireProgram] (http://localhost:63344/flyDiy/index.html:11687:12191)\n    at yl (http://localhost:63344/flyDiy/index.html:11738:39715)\n    at og (http://localhost:63344/flyDiy/index.html:11738:43996)\n    at Jd.renderBufferDirect (http://localhost:63344/flyDiy/index.html:11738:29712)\n    at renderer.renderBufferDirect (<anonymous>:173:19)",
+      "ready": 48122.699999999255,
+      "name": "(unnamed)",
+      "chars": 37556,
+      "waitMs": 243.3,
+      "lightSignature": {
+        "NUM_DIR_LIGHTS": null,
+        "NUM_POINT_LIGHTS": null,
+        "NUM_SPOT_LIGHTS": null,
+        "NUM_HEMI_LIGHTS": null
+      }
+    },
+    {
+      "id": 607,
+      "shaders": [
+        "c79306f3:21058",
+        "58304ef6:108018"
+      ],
+      "waits": [
+        {
+          "t": 181833.8999999985,
+          "stage": "boot",
+          "phase": "firstFrame",
+          "set": "garage",
+          "kind": "info",
+          "ms": 162.89999999850988
+        }
+      ],
+      "t": 181670.69999999925,
+      "stage": "boot",
+      "phase": "firstFrame",
+      "set": "garage",
+      "stack": "    at gl.linkProgram (<anonymous>:446:27)\n    at new wS (http://localhost:63344/flyDiy/index.html:11680:267)\n    at Object.x [as acquireProgram] (http://localhost:63344/flyDiy/index.html:11687:12191)\n    at yl (http://localhost:63344/flyDiy/index.html:11738:39715)\n    at og (http://localhost:63344/flyDiy/index.html:11738:43996)\n    at Jd.renderBufferDirect (http://localhost:63344/flyDiy/index.html:11738:29712)\n    at renderer.renderBufferDirect (<anonymous>:173:19)",
+      "ready": 185085.8999999985,
+      "name": "(unnamed)",
+      "chars": 129077,
+      "waitMs": 162.9,
+      "lightSignature": {
+        "NUM_DIR_LIGHTS": null,
+        "NUM_POINT_LIGHTS": null,
+        "NUM_SPOT_LIGHTS": null,
+        "NUM_HEMI_LIGHTS": null
+      }
+    },
+    {
+      "id": 608,
+      "shaders": [
+        "c79306f3:21058",
+        "2fc7070d:107287"
+      ],
+      "waits": [
+        {
+          "t": 182007.19999999925,
+          "stage": "boot",
+          "phase": "firstFrame",
+          "set": "garage",
+          "kind": "info",
+          "ms": 151.5
+        }
+      ],
+      "t": 181855.19999999925,
+      "stage": "boot",
+      "phase": "firstFrame",
+      "set": "garage",
+      "stack": "    at gl.linkProgram (<anonymous>:446:27)\n    at new wS (http://localhost:63344/flyDiy/index.html:11680:267)\n    at Object.x [as acquireProgram] (http://localhost:63344/flyDiy/index.html:11687:12191)\n    at yl (http://localhost:63344/flyDiy/index.html:11738:39715)\n    at og (http://localhost:63344/flyDiy/index.html:11738:43996)\n    at Jd.renderBufferDirect (http://localhost:63344/flyDiy/index.html:11738:29712)\n    at renderer.renderBufferDirect (<anonymous>:173:19)",
+      "ready": 185085.79999999702,
+      "name": "(unnamed)",
+      "chars": 128346,
+      "waitMs": 151.5,
+      "lightSignature": {
+        "NUM_DIR_LIGHTS": null,
+        "NUM_POINT_LIGHTS": null,
+        "NUM_SPOT_LIGHTS": null,
+        "NUM_HEMI_LIGHTS": null
+      }
+    },
+    {
+      "id": 620,
+      "shaders": [
+        "2895e242:14852",
+        "7738ed02:12567"
+      ],
+      "waits": [
+        {
+          "t": 217135.5,
+          "stage": "departure",
+          "phase": "shed",
+          "set": "garage",
+          "kind": "info",
+          "ms": 92.20000000298023
+        }
+      ],
+      "t": 217043.09999999776,
+      "stage": "departure",
+      "phase": "shed",
+      "set": "garage",
+      "stack": "    at gl.linkProgram (<anonymous>:446:27)\n    at new wS (http://localhost:63344/flyDiy/index.html:11680:267)\n    at Object.x [as acquireProgram] (http://localhost:63344/flyDiy/index.html:11687:12191)\n    at yl (http://localhost:63344/flyDiy/index.html:11738:39715)\n    at og (http://localhost:63344/flyDiy/index.html:11738:43996)\n    at Jd.renderBufferDirect (http://localhost:63344/flyDiy/index.html:11738:29712)\n    at renderer.renderBufferDirect (<anonymous>:173:19)",
+      "ready": 224370.09999999776,
+      "name": "(unnamed)",
+      "chars": 27420,
+      "waitMs": 92.2,
+      "lightSignature": {
+        "NUM_DIR_LIGHTS": null,
+        "NUM_POINT_LIGHTS": null,
+        "NUM_SPOT_LIGHTS": null,
+        "NUM_HEMI_LIGHTS": null
+      }
+    },
+    {
+      "id": 2,
+      "shaders": [
+        "a15ae33a:1657",
+        "e373dae0:6729"
+      ],
+      "waits": [
+        {
+          "t": 12391.79999999702,
+          "stage": "boot",
+          "phase": "world",
+          "set": "garage",
+          "kind": "info",
+          "ms": 88.39999999850988
+        }
+      ],
+      "t": 12296.89999999851,
+      "stage": "boot",
+      "phase": "world",
+      "set": "garage",
+      "stack": "    at gl.linkProgram (<anonymous>:446:27)\n    at new wS (http://localhost:63344/flyDiy/index.html:11680:267)\n    at Object.x [as acquireProgram] (http://localhost:63344/flyDiy/index.html:11687:12191)\n    at yl (http://localhost:63344/flyDiy/index.html:11738:39715)\n    at og (http://localhost:63344/flyDiy/index.html:11738:43996)\n    at Jd.renderBufferDirect (http://localhost:63344/flyDiy/index.html:11738:29712)\n    at renderer.renderBufferDirect (<anonymous>:173:19)",
+      "ready": 48122.699999999255,
+      "name": "(unnamed)",
+      "chars": 8387,
+      "waitMs": 88.4,
+      "lightSignature": {
+        "NUM_DIR_LIGHTS": null,
+        "NUM_POINT_LIGHTS": null,
+        "NUM_SPOT_LIGHTS": null,
+        "NUM_HEMI_LIGHTS": null
+      }
+    },
+    {
+      "id": 3,
+      "shaders": [
+        "a15ae33a:1657",
+        "8035185e:7835"
+      ],
+      "waits": [
+        {
+          "t": 12438,
+          "stage": "boot",
+          "phase": "world",
+          "set": "garage",
+          "kind": "info",
+          "ms": 44.20000000298023
+        }
+      ],
+      "t": 12393.699999999255,
+      "stage": "boot",
+      "phase": "world",
+      "set": "garage",
+      "stack": "    at gl.linkProgram (<anonymous>:446:27)\n    at new wS (http://localhost:63344/flyDiy/index.html:11680:267)\n    at Object.x [as acquireProgram] (http://localhost:63344/flyDiy/index.html:11687:12191)\n    at yl (http://localhost:63344/flyDiy/index.html:11738:39715)\n    at og (http://localhost:63344/flyDiy/index.html:11738:43996)\n    at Jd.renderBufferDirect (http://localhost:63344/flyDiy/index.html:11738:29712)\n    at renderer.renderBufferDirect (<anonymous>:173:19)",
+      "ready": 48122.699999999255,
+      "name": "(unnamed)",
+      "chars": 9493,
+      "waitMs": 44.2,
+      "lightSignature": {
+        "NUM_DIR_LIGHTS": null,
+        "NUM_POINT_LIGHTS": null,
+        "NUM_SPOT_LIGHTS": null,
+        "NUM_HEMI_LIGHTS": null
+      }
+    },
+    {
+      "id": 78,
+      "shaders": [
+        "462580b6:21814",
+        "21ded066:112522"
+      ],
+      "waits": [
+        {
+          "t": 187545.59999999776,
+          "stage": "boot",
+          "phase": "frames",
+          "set": "garage",
+          "kind": "info",
+          "ms": 43.399999998509884
+        }
+      ],
+      "t": 57712.099999997765,
+      "stage": "boot",
+      "phase": "settle",
+      "set": "garage",
+      "stack": "    at gl.linkProgram (<anonymous>:446:27)\n    at new wS (http://localhost:63344/flyDiy/index.html:11680:267)\n    at Object.x [as acquireProgram] (http://localhost:63344/flyDiy/index.html:11687:12191)\n    at yl (http://localhost:63344/flyDiy/index.html:11738:39715)\n    at $d (http://localhost:63344/flyDiy/index.html:11738:31446)\n    at http://localhost:63344/flyDiy/index.html:11738:32247\n    at Ta.traverse (http://localhost:63344/flyDiy/index.html:7519:74167)",
+      "ready": 59147.79999999702,
+      "name": "(unnamed)",
+      "chars": 134337,
+      "waitMs": 43.4,
+      "lightSignature": {
+        "NUM_DIR_LIGHTS": null,
+        "NUM_POINT_LIGHTS": null,
+        "NUM_SPOT_LIGHTS": null,
+        "NUM_HEMI_LIGHTS": null
+      }
+    },
+    {
+      "id": 116,
+      "shaders": [
+        "5a5619e7:21581",
+        "afaab2c3:145932"
+      ],
+      "waits": [
+        {
+          "t": 80335.09999999776,
+          "stage": "boot",
+          "phase": "bake",
+          "set": "garage",
+          "kind": "info",
+          "ms": 40.80000000074506
+        }
+      ],
+      "t": 79275.5,
+      "stage": "boot",
+      "phase": "snapshot",
+      "set": "garage",
+      "stack": "    at gl.linkProgram (<anonymous>:446:27)\n    at wS (http://localhost:63344/flyDiy/index.html:11680:267)\n    at Object.x [as acquireProgram] (http://localhost:63344/flyDiy/index.html:11687:12191)\n    at yl (http://localhost:63344/flyDiy/index.html:11738:39715)\n    at $d (http://localhost:63344/flyDiy/index.html:11738:31446)\n    at http://localhost:63344/flyDiy/index.html:11738:32247\n    at Se.traverse (http://localhost:63344/flyDiy/index.html:7519:74167)",
+      "ready": 79727.5,
+      "deleted": {
+        "t": 80694.39999999851,
+        "stage": "boot",
+        "phase": "bake",
+        "set": "garage"
+      },
+      "name": "(unnamed)",
+      "chars": 167514,
+      "waitMs": 40.8,
+      "lightSignature": {
+        "NUM_DIR_LIGHTS": null,
+        "NUM_POINT_LIGHTS": null,
+        "NUM_SPOT_LIGHTS": null,
+        "NUM_HEMI_LIGHTS": null
+      }
+    },
+    {
+      "id": 120,
+      "shaders": [
+        "f291b014:19726",
+        "9b7dfede:98120"
+      ],
+      "waits": [
+        {
+          "t": 80620.79999999702,
+          "stage": "boot",
+          "phase": "bake",
+          "set": "garage",
+          "kind": "info",
+          "ms": 39.399999998509884
+        }
+      ],
+      "t": 79995.19999999925,
+      "stage": "boot",
+      "phase": "snapshot",
+      "set": "garage",
+      "stack": "    at gl.linkProgram (<anonymous>:446:27)\n    at wS (http://localhost:63344/flyDiy/index.html:11680:267)\n    at Object.x [as acquireProgram] (http://localhost:63344/flyDiy/index.html:11687:12191)\n    at yl (http://localhost:63344/flyDiy/index.html:11738:39715)\n    at $d (http://localhost:63344/flyDiy/index.html:11738:31446)\n    at http://localhost:63344/flyDiy/index.html:11738:32247\n    at Se.traverse (http://localhost:63344/flyDiy/index.html:7519:74167)",
+      "ready": 80081.5,
+      "deleted": {
+        "t": 80695.09999999776,
+        "stage": "boot",
+        "phase": "bake",
+        "set": "garage"
+      },
+      "name": "(unnamed)",
+      "chars": 117847,
+      "waitMs": 39.4,
+      "lightSignature": {
+        "NUM_DIR_LIGHTS": null,
+        "NUM_POINT_LIGHTS": null,
+        "NUM_SPOT_LIGHTS": null,
+        "NUM_HEMI_LIGHTS": null
+      }
+    },
+    {
+      "id": 10,
+      "shaders": [
+        "f415d7:1934",
+        "7a57b03d:7182"
+      ],
+      "waits": [
+        {
+          "t": 14249.099999997765,
+          "stage": "boot",
+          "phase": "world",
+          "set": "garage",
+          "kind": "info",
+          "ms": 38.80000000074506
+        }
+      ],
+      "t": 14210,
+      "stage": "boot",
+      "phase": "world",
+      "set": "garage",
+      "stack": "    at gl.linkProgram (<anonymous>:446:27)\n    at new wS (http://localhost:63344/flyDiy/index.html:11680:267)\n    at Object.x [as acquireProgram] (http://localhost:63344/flyDiy/index.html:11687:12191)\n    at yl (http://localhost:63344/flyDiy/index.html:11738:39715)\n    at og (http://localhost:63344/flyDiy/index.html:11738:43996)\n    at Jd.renderBufferDirect (http://localhost:63344/flyDiy/index.html:11738:29712)\n    at renderer.renderBufferDirect (<anonymous>:173:19)",
+      "ready": 48122.699999999255,
+      "name": "SphericalGaussianBlur",
+      "chars": 9117,
+      "waitMs": 38.8,
+      "lightSignature": {
+        "NUM_DIR_LIGHTS": null,
+        "NUM_POINT_LIGHTS": null,
+        "NUM_SPOT_LIGHTS": null,
+        "NUM_HEMI_LIGHTS": null
+      }
+    },
+    {
+      "id": 621,
+      "shaders": [
+        "1fc94969:14912",
+        "a2b881cb:12630"
+      ],
+      "waits": [
+        {
+          "t": 217188.59999999776,
+          "stage": "departure",
+          "phase": "shed",
+          "set": "garage",
+          "kind": "info",
+          "ms": 36.099999997764826
+        }
+      ],
+      "t": 217152.3999999985,
+      "stage": "departure",
+      "phase": "shed",
+      "set": "garage",
+      "stack": "    at gl.linkProgram (<anonymous>:446:27)\n    at new wS (http://localhost:63344/flyDiy/index.html:11680:267)\n    at Object.x [as acquireProgram] (http://localhost:63344/flyDiy/index.html:11687:12191)\n    at yl (http://localhost:63344/flyDiy/index.html:11738:39715)\n    at og (http://localhost:63344/flyDiy/index.html:11738:43996)\n    at Jd.renderBufferDirect (http://localhost:63344/flyDiy/index.html:11738:29712)\n    at renderer.renderBufferDirect (<anonymous>:173:19)",
+      "ready": 224370.09999999776,
+      "name": "(unnamed)",
+      "chars": 27543,
+      "waitMs": 36.1,
+      "lightSignature": {
+        "NUM_DIR_LIGHTS": null,
+        "NUM_POINT_LIGHTS": null,
+        "NUM_SPOT_LIGHTS": null,
+        "NUM_HEMI_LIGHTS": null
+      }
+    },
+    {
+      "id": 279,
+      "shaders": [
+        "3c71affd:21315",
+        "4078718f:109751"
+      ],
+      "waits": [
+        {
+          "t": 181140,
+          "stage": "boot",
+          "phase": "firstFrame",
+          "set": "garage",
+          "kind": "info",
+          "ms": 34.100000001490116
+        }
+      ],
+      "t": 108643.19999999925,
+      "stage": "boot",
+      "phase": "worldCompile",
+      "set": "garage",
+      "stack": "    at gl.linkProgram (<anonymous>:446:27)\n    at wS (http://localhost:63344/flyDiy/index.html:11680:267)\n    at Object.x [as acquireProgram] (http://localhost:63344/flyDiy/index.html:11687:12191)\n    at yl (http://localhost:63344/flyDiy/index.html:11738:39715)\n    at $d (http://localhost:63344/flyDiy/index.html:11738:31446)\n    at http://localhost:63344/flyDiy/index.html:11738:32247\n    at ya.traverse (http://localhost:63344/flyDiy/index.html:7519:74167)",
+      "ready": 109507.5,
+      "name": "char:ch22:Ch22_hair",
+      "chars": 131067,
+      "waitMs": 34.1,
+      "lightSignature": {
+        "NUM_DIR_LIGHTS": null,
+        "NUM_POINT_LIGHTS": null,
+        "NUM_SPOT_LIGHTS": null,
+        "NUM_HEMI_LIGHTS": null
+      }
+    },
+    {
+      "id": 169,
+      "shaders": [
+        "1bf961d5:22027",
+        "df88db95:196258"
+      ],
+      "waits": [
+        {
+          "t": 187122.8999999985,
+          "stage": "boot",
+          "phase": "frames",
+          "set": "garage",
+          "kind": "info",
+          "ms": 33.80000000074506
+        }
+      ],
+      "t": 86401.79999999702,
+      "stage": "boot",
+      "phase": "upload",
+      "set": "garage",
+      "stack": "    at gl.linkProgram (<anonymous>:446:27)\n    at wS (http://localhost:63344/flyDiy/index.html:11680:267)\n    at Object.x [as acquireProgram] (http://localhost:63344/flyDiy/index.html:11687:12191)\n    at yl (http://localhost:63344/flyDiy/index.html:11738:39715)\n    at $d (http://localhost:63344/flyDiy/index.html:11738:31446)\n    at http://localhost:63344/flyDiy/index.html:11738:32247\n    at Se.traverse (http://localhost:63344/flyDiy/index.html:7519:74167)",
+      "ready": 91498.69999999925,
+      "name": "(unnamed)",
+      "chars": 218286,
+      "waitMs": 33.8,
+      "lightSignature": {
+        "NUM_DIR_LIGHTS": null,
+        "NUM_POINT_LIGHTS": null,
+        "NUM_SPOT_LIGHTS": null,
+        "NUM_HEMI_LIGHTS": null
+      }
+    },
+    {
+      "id": 21,
+      "shaders": [
+        "739cb2cf:21335",
+        "73785360:159229"
+      ],
+      "waits": [
+        {
+          "t": 187165.5,
+          "stage": "boot",
+          "phase": "frames",
+          "set": "garage",
+          "kind": "info",
+          "ms": 33.70000000298023
+        }
+      ],
+      "t": 48135.099999997765,
+      "stage": "boot",
+      "phase": "town",
+      "set": "garage",
+      "stack": "    at gl.linkProgram (<anonymous>:446:27)\n    at new wS (http://localhost:63344/flyDiy/index.html:11680:267)\n    at Object.x [as acquireProgram] (http://localhost:63344/flyDiy/index.html:11687:12191)\n    at yl (http://localhost:63344/flyDiy/index.html:11738:39715)\n    at $d (http://localhost:63344/flyDiy/index.html:11738:31446)\n    at http://localhost:63344/flyDiy/index.html:11738:32247\n    at Se.traverse (http://localhost:63344/flyDiy/index.html:7519:74167)",
+      "ready": 77793.5,
+      "name": "(unnamed)",
+      "chars": 180565,
+      "waitMs": 33.7,
+      "lightSignature": {
+        "NUM_DIR_LIGHTS": null,
+        "NUM_POINT_LIGHTS": null,
+        "NUM_SPOT_LIGHTS": null,
+        "NUM_HEMI_LIGHTS": null
+      }
+    },
+    {
+      "id": 163,
+      "shaders": [
+        "905faad1:17852",
+        "7162acf0:32814"
+      ],
+      "waits": [
+        {
+          "t": 181174.5,
+          "stage": "boot",
+          "phase": "firstFrame",
+          "set": "garage",
+          "kind": "info",
+          "ms": 33.400000002235174
+        }
+      ],
+      "t": 86055.09999999776,
+      "stage": "boot",
+      "phase": "upload",
+      "set": "garage",
+      "stack": "    at gl.linkProgram (<anonymous>:446:27)\n    at wS (http://localhost:63344/flyDiy/index.html:11680:267)\n    at Object.x [as acquireProgram] (http://localhost:63344/flyDiy/index.html:11687:12191)\n    at yl (http://localhost:63344/flyDiy/index.html:11738:39715)\n    at $d (http://localhost:63344/flyDiy/index.html:11738:31446)\n    at http://localhost:63344/flyDiy/index.html:11738:32247\n    at dn.traverse (http://localhost:63344/flyDiy/index.html:7519:74167)",
+      "ready": 86366,
+      "name": "(unnamed)",
+      "chars": 50667,
+      "waitMs": 33.4,
+      "lightSignature": {
+        "NUM_DIR_LIGHTS": null,
+        "NUM_POINT_LIGHTS": null,
+        "NUM_SPOT_LIGHTS": null,
+        "NUM_HEMI_LIGHTS": null
+      }
+    },
+    {
+      "id": 223,
+      "shaders": [
+        "b9e77258:20258",
+        "c232d4d6:108449"
+      ],
+      "waits": [
+        {
+          "t": 187026.79999999702,
+          "stage": "boot",
+          "phase": "frames",
+          "set": "garage",
+          "kind": "info",
+          "ms": 30.899999998509884
+        }
+      ],
+      "t": 88744.69999999925,
+      "stage": "boot",
+      "phase": "worldCompile",
+      "set": "garage",
+      "stack": "    at gl.linkProgram (<anonymous>:446:27)\n    at wS (http://localhost:63344/flyDiy/index.html:11680:267)\n    at Object.x [as acquireProgram] (http://localhost:63344/flyDiy/index.html:11687:12191)\n    at yl (http://localhost:63344/flyDiy/index.html:11738:39715)\n    at $d (http://localhost:63344/flyDiy/index.html:11738:31446)\n    at http://localhost:63344/flyDiy/index.html:11738:32247\n    at ya.traverse (http://localhost:63344/flyDiy/index.html:7519:74167)",
+      "ready": 93239.69999999925,
+      "name": "char:ch22:Ch22_hair",
+      "chars": 128708,
+      "waitMs": 30.9,
+      "lightSignature": {
+        "NUM_DIR_LIGHTS": null,
+        "NUM_POINT_LIGHTS": null,
+        "NUM_SPOT_LIGHTS": null,
+        "NUM_HEMI_LIGHTS": null
+      }
+    },
+    {
+      "id": 110,
+      "shaders": [
+        "a005e549:21263",
+        "97cf6893:109420"
+      ],
+      "waits": [
+        {
+          "t": 187058.69999999925,
+          "stage": "boot",
+          "phase": "frames",
+          "set": "garage",
+          "kind": "info",
+          "ms": 30.800000000745058
+        }
+      ],
+      "t": 78266.59999999776,
+      "stage": "boot",
+      "phase": "snapshot",
+      "set": "garage",
+      "stack": "    at gl.linkProgram (<anonymous>:446:27)\n    at wS (http://localhost:63344/flyDiy/index.html:11680:267)\n    at Object.x [as acquireProgram] (http://localhost:63344/flyDiy/index.html:11687:12191)\n    at yl (http://localhost:63344/flyDiy/index.html:11738:39715)\n    at $d (http://localhost:63344/flyDiy/index.html:11738:31446)\n    at http://localhost:63344/flyDiy/index.html:11738:32247\n    at Ma.traverse (http://localhost:63344/flyDiy/index.html:7519:74167)",
+      "ready": 79323.89999999851,
+      "name": "M_Branch.007",
+      "chars": 130684,
+      "waitMs": 30.8,
+      "lightSignature": {
+        "NUM_DIR_LIGHTS": null,
+        "NUM_POINT_LIGHTS": null,
+        "NUM_SPOT_LIGHTS": null,
+        "NUM_HEMI_LIGHTS": null
+      }
+    },
+    {
+      "id": 122,
+      "shaders": [
+        "5f2062c7:20055",
+        "baab8411:106929"
+      ],
+      "waits": [
+        {
+          "t": 187274.3999999985,
+          "stage": "boot",
+          "phase": "frames",
+          "set": "garage",
+          "kind": "info",
+          "ms": 29.399999998509884
+        }
+      ],
+      "t": 80090.89999999851,
+      "stage": "boot",
+      "phase": "bake",
+      "set": "garage",
+      "stack": "    at gl.linkProgram (<anonymous>:446:27)\n    at wS (http://localhost:63344/flyDiy/index.html:11680:267)\n    at Object.x [as acquireProgram] (http://localhost:63344/flyDiy/index.html:11687:12191)\n    at yl (http://localhost:63344/flyDiy/index.html:11738:39715)\n    at $d (http://localhost:63344/flyDiy/index.html:11738:31446)\n    at http://localhost:63344/flyDiy/index.html:11738:32247\n    at Se.traverse (http://localhost:63344/flyDiy/index.html:7519:74167)",
+      "ready": 80759.39999999851,
+      "name": "matlib:arr",
+      "chars": 126985,
+      "waitMs": 29.4,
+      "lightSignature": {
+        "NUM_DIR_LIGHTS": null,
+        "NUM_POINT_LIGHTS": null,
+        "NUM_SPOT_LIGHTS": null,
+        "NUM_HEMI_LIGHTS": null
+      }
+    },
+    {
+      "id": 16,
+      "shaders": [
+        "90ce6a02:19875",
+        "2c92a132:99155"
+      ],
+      "waits": [
+        {
+          "t": 47481.89999999851,
+          "stage": "boot",
+          "phase": "world",
+          "set": "garage",
+          "kind": "info",
+          "ms": 29.199999999254942
+        }
+      ],
+      "t": 47452.599999997765,
+      "stage": "boot",
+      "phase": "world",
+      "set": "garage",
+      "stack": "    at gl.linkProgram (<anonymous>:446:27)\n    at new wS (http://localhost:63344/flyDiy/index.html:11680:267)\n    at Object.x [as acquireProgram] (http://localhost:63344/flyDiy/index.html:11687:12191)\n    at yl (http://localhost:63344/flyDiy/index.html:11738:39715)\n    at og (http://localhost:63344/flyDiy/index.html:11738:43996)\n    at Jd.renderBufferDirect (http://localhost:63344/flyDiy/index.html:11738:29712)\n    at renderer.renderBufferDirect (<anonymous>:173:19)",
+      "ready": 48122.699999999255,
+      "name": "M_Bark.009",
+      "chars": 119031,
+      "waitMs": 29.2,
+      "lightSignature": {
+        "NUM_DIR_LIGHTS": null,
+        "NUM_POINT_LIGHTS": null,
+        "NUM_SPOT_LIGHTS": null,
+        "NUM_HEMI_LIGHTS": null
+      }
+    },
+    {
+      "id": 17,
+      "shaders": [
+        "273c7b26:20090",
+        "c5e3e203:99613"
+      ],
+      "waits": [
+        {
+          "t": 47510.599999997765,
+          "stage": "boot",
+          "phase": "world",
+          "set": "garage",
+          "kind": "info",
+          "ms": 24.599999997764826
+        }
+      ],
+      "t": 47485.89999999851,
+      "stage": "boot",
+      "phase": "world",
+      "set": "garage",
+      "stack": "    at gl.linkProgram (<anonymous>:446:27)\n    at new wS (http://localhost:63344/flyDiy/index.html:11680:267)\n    at Object.x [as acquireProgram] (http://localhost:63344/flyDiy/index.html:11687:12191)\n    at yl (http://localhost:63344/flyDiy/index.html:11738:39715)\n    at og (http://localhost:63344/flyDiy/index.html:11738:43996)\n    at Jd.renderBufferDirect (http://localhost:63344/flyDiy/index.html:11738:29712)\n    at renderer.renderBufferDirect (<anonymous>:173:19)",
+      "ready": 48122.699999999255,
+      "name": "M_Branch.009",
+      "chars": 119704,
+      "waitMs": 24.6,
+      "lightSignature": {
+        "NUM_DIR_LIGHTS": null,
+        "NUM_POINT_LIGHTS": null,
+        "NUM_SPOT_LIGHTS": null,
+        "NUM_HEMI_LIGHTS": null
+      }
+    },
+    {
+      "id": 582,
+      "shaders": [
+        "afc2f452:14880",
+        "63cb27b:12616"
+      ],
+      "waits": [
+        {
+          "t": 182059.19999999925,
+          "stage": "boot",
+          "phase": "firstFrame",
+          "set": "garage",
+          "kind": "info",
+          "ms": 19.400000002235174
+        }
+      ],
+      "t": 180739.79999999702,
+      "stage": "boot",
+      "phase": "compile",
+      "set": "garage",
+      "stack": "    at gl.linkProgram (<anonymous>:446:27)\n    at new wS (http://localhost:63344/flyDiy/index.html:11680:267)\n    at Object.x [as acquireProgram] (http://localhost:63344/flyDiy/index.html:11687:12191)\n    at yl (http://localhost:63344/flyDiy/index.html:11738:39715)\n    at $d (http://localhost:63344/flyDiy/index.html:11738:31446)\n    at http://localhost:63344/flyDiy/index.html:11738:32247\n    at Se.traverse (http://localhost:63344/flyDiy/index.html:7519:74167)",
+      "ready": 180741.29999999702,
+      "name": "(unnamed)",
+      "chars": 27497,
+      "waitMs": 19.4,
+      "lightSignature": {
+        "NUM_DIR_LIGHTS": null,
+        "NUM_POINT_LIGHTS": null,
+        "NUM_SPOT_LIGHTS": null,
+        "NUM_HEMI_LIGHTS": null
+      }
+    },
+    {
+      "id": 73,
+      "shaders": [
+        "f31dd1e2:15738",
+        "9ffb5518:13522"
+      ],
+      "waits": [
+        {
+          "t": 55541,
+          "stage": "boot",
+          "phase": "settle",
+          "set": "garage",
+          "kind": "info",
+          "ms": 17.5
+        }
+      ],
+      "t": 55523.199999999255,
+      "stage": "boot",
+      "phase": "settle",
+      "set": "garage",
+      "stack": "    at gl.linkProgram (<anonymous>:446:27)\n    at new wS (http://localhost:63344/flyDiy/index.html:11680:267)\n    at Object.x [as acquireProgram] (http://localhost:63344/flyDiy/index.html:11687:12191)\n    at yl (http://localhost:63344/flyDiy/index.html:11738:39715)\n    at og (http://localhost:63344/flyDiy/index.html:11738:43996)\n    at Jd.renderBufferDirect (http://localhost:63344/flyDiy/index.html:11738:29712)\n    at renderer.renderBufferDirect (<anonymous>:173:19)",
+      "ready": 55687.599999997765,
+      "name": "(unnamed)",
+      "chars": 29261,
+      "waitMs": 17.5,
+      "lightSignature": {
+        "NUM_DIR_LIGHTS": null,
+        "NUM_POINT_LIGHTS": null,
+        "NUM_SPOT_LIGHTS": null,
+        "NUM_HEMI_LIGHTS": null
+      }
+    },
+    {
+      "id": 48,
+      "shaders": [
+        "47869af1:20427",
+        "929f2cb8:108505"
+      ],
+      "waits": [
+        {
+          "t": 187694.09999999776,
+          "stage": "boot",
+          "phase": "frames",
+          "set": "garage",
+          "kind": "info",
+          "ms": 16.399999998509884
+        }
+      ],
+      "t": 53125,
+      "stage": "boot",
+      "phase": "ring",
+      "set": "garage",
+      "stack": "    at gl.linkProgram (<anonymous>:446:27)\n    at new wS (http://localhost:63344/flyDiy/index.html:11680:267)\n    at Object.x [as acquireProgram] (http://localhost:63344/flyDiy/index.html:11687:12191)\n    at yl (http://localhost:63344/flyDiy/index.html:11738:39715)\n    at $d (http://localhost:63344/flyDiy/index.html:11738:31446)\n    at http://localhost:63344/flyDiy/index.html:11738:32247\n    at Ma.traverse (http://localhost:63344/flyDiy/index.html:7519:74167)",
+      "ready": 53835.79999999702,
+      "name": "stick_05",
+      "chars": 128933,
+      "waitMs": 16.4,
+      "lightSignature": {
+        "NUM_DIR_LIGHTS": null,
+        "NUM_POINT_LIGHTS": null,
+        "NUM_SPOT_LIGHTS": null,
+        "NUM_HEMI_LIGHTS": null
+      }
+    },
+    {
+      "id": 618,
+      "shaders": [
+        "c79306f3:21058",
+        "b32a9731:109893"
+      ],
+      "waits": [
+        {
+          "t": 191859.59999999776,
+          "stage": "boot",
+          "phase": "recheck",
+          "set": "garage",
+          "kind": "info",
+          "ms": 15
+        }
+      ],
+      "t": 190642,
+      "stage": "boot",
+      "phase": "craft",
+      "set": "garage",
+      "stack": "    at gl.linkProgram (<anonymous>:446:27)\n    at new wS (http://localhost:63344/flyDiy/index.html:11680:267)\n    at Object.x [as acquireProgram] (http://localhost:63344/flyDiy/index.html:11687:12191)\n    at yl (http://localhost:63344/flyDiy/index.html:11738:39715)\n    at $d (http://localhost:63344/flyDiy/index.html:11738:31446)\n    at http://localhost:63344/flyDiy/index.html:11738:32247\n    at Ma.traverse (http://localhost:63344/flyDiy/index.html:7519:74167)",
+      "ready": 191203.29999999702,
+      "name": "(unnamed)",
+      "chars": 130952,
+      "waitMs": 15,
+      "lightSignature": {
+        "NUM_DIR_LIGHTS": null,
+        "NUM_POINT_LIGHTS": null,
+        "NUM_SPOT_LIGHTS": null,
+        "NUM_HEMI_LIGHTS": null
+      }
+    }
+  ],
+  "duplicates": [
+    {
+      "hash": "1954b766205beef6f83969923c28d970c5218b0f321fde1a8b964fe933f098ed",
+      "count": 4,
+      "waitMs": 307.9,
+      "programs": [
+        {
+          "id": 29,
+          "name": "(unnamed)",
+          "t": 48775.699999999255,
+          "stage": "boot",
+          "phase": "town",
+          "chars": 37654,
+          "waitMs": 13.5,
+          "deleted": null
+        },
+        {
+          "id": 558,
+          "name": "(unnamed)",
+          "t": 176381.59999999776,
+          "stage": "boot",
+          "phase": "compile",
+          "chars": 37654,
+          "waitMs": 11.6,
+          "deleted": null
+        },
+        {
+          "id": 594,
+          "name": "(unnamed)",
+          "t": 180942.69999999925,
+          "stage": "boot",
+          "phase": "compile",
+          "chars": 37654,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 616,
+          "name": "(unnamed)",
+          "t": 190638.59999999776,
+          "stage": "boot",
+          "phase": "craft",
+          "chars": 37654,
+          "waitMs": 282.8,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "95976a939dbbf29b9b244ce3b5a9957a73457632b13cb4214aa5b834a1de8011",
+      "count": 5,
+      "waitMs": 36.1,
+      "programs": [
+        {
+          "id": 402,
+          "name": "(unnamed)",
+          "t": 143248.69999999925,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 27543,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 522,
+          "name": "(unnamed)",
+          "t": 173091.69999999925,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 27543,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 532,
+          "name": "(unnamed)",
+          "t": 176303.8999999985,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 27543,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 584,
+          "name": "(unnamed)",
+          "t": 180740.5,
+          "stage": "boot",
+          "phase": "compile",
+          "chars": 27543,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 621,
+          "name": "(unnamed)",
+          "t": 217152.3999999985,
+          "stage": "departure",
+          "phase": "shed",
+          "chars": 27543,
+          "waitMs": 36.1,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "db6b8bffadca63c0eddb4698d7ed485096b59262652f41b303744e98bf3cba5e",
+      "count": 5,
+      "waitMs": 34.8,
+      "programs": [
+        {
+          "id": 400,
+          "name": "(unnamed)",
+          "t": 143155.79999999702,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 27497,
+          "waitMs": 14.2,
+          "deleted": null
+        },
+        {
+          "id": 520,
+          "name": "(unnamed)",
+          "t": 173090.59999999776,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 27497,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 539,
+          "name": "(unnamed)",
+          "t": 176306.19999999925,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 27497,
+          "waitMs": 1.2,
+          "deleted": null
+        },
+        {
+          "id": 582,
+          "name": "(unnamed)",
+          "t": 180739.79999999702,
+          "stage": "boot",
+          "phase": "compile",
+          "chars": 27497,
+          "waitMs": 19.4,
+          "deleted": null
+        },
+        {
+          "id": 623,
+          "name": "(unnamed)",
+          "t": 217192.8999999985,
+          "stage": "departure",
+          "phase": "shed",
+          "chars": 27497,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "b4b51bc9b07788f9a5e8545c0f77f48d7fc388bee56db4356397218e579ac369",
+      "count": 3,
+      "waitMs": 33.4,
+      "programs": [
+        {
+          "id": 163,
+          "name": "(unnamed)",
+          "t": 86055.09999999776,
+          "stage": "boot",
+          "phase": "upload",
+          "chars": 50667,
+          "waitMs": 33.4,
+          "deleted": null
+        },
+        {
+          "id": 325,
+          "name": "(unnamed)",
+          "t": 124694.89999999851,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 50667,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 494,
+          "name": "(unnamed)",
+          "t": 167180.19999999925,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 50667,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "75ef91c8e1c2716a961bca49f8211bc7636dcb518b74fb7f48ede14ccddf7b10",
+      "count": 3,
+      "waitMs": 14.8,
+      "programs": [
+        {
+          "id": 414,
+          "name": "(unnamed)",
+          "t": 147205.09999999776,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 27590,
+          "waitMs": 14.8,
+          "deleted": null
+        },
+        {
+          "id": 526,
+          "name": "(unnamed)",
+          "t": 173095.69999999925,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 27590,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 588,
+          "name": "(unnamed)",
+          "t": 180742,
+          "stage": "boot",
+          "phase": "compile",
+          "chars": 27590,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "4c722ecdeb3c0aaf989d6fe07029082fca6376b4165b8eb418582782222f6686",
+      "count": 3,
+      "waitMs": 9.5,
+      "programs": [
+        {
+          "id": 131,
+          "name": "(unnamed)",
+          "t": 81215.79999999702,
+          "stage": "boot",
+          "phase": "bake",
+          "chars": 210073,
+          "waitMs": 4.1,
+          "deleted": {
+            "t": 82539.39999999851,
+            "stage": "boot",
+            "phase": "bake",
+            "set": "garage"
+          }
+        },
+        {
+          "id": 140,
+          "name": "(unnamed)",
+          "t": 83434.29999999702,
+          "stage": "boot",
+          "phase": "bake",
+          "chars": 210073,
+          "waitMs": 3.9,
+          "deleted": {
+            "t": 84542.39999999851,
+            "stage": "boot",
+            "phase": "bake",
+            "set": "garage"
+          }
+        },
+        {
+          "id": 625,
+          "name": "(unnamed)",
+          "t": 220118.09999999776,
+          "stage": "edited-departure",
+          "phase": "bake",
+          "chars": 210073,
+          "waitMs": 1.5,
+          "deleted": {
+            "t": 220988.8999999985,
+            "stage": "edited-departure",
+            "phase": "bake",
+            "set": "rollout"
+          }
+        }
+      ]
+    },
+    {
+      "hash": "acc7e206cde1c6d41f63293d7ea5122e97f6a8a6b75e363cd622968362fe9118",
+      "count": 5,
+      "waitMs": 4.4,
+      "programs": [
+        {
+          "id": 409,
+          "name": "(unnamed)",
+          "t": 147087.09999999776,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 27568,
+          "waitMs": 4.4,
+          "deleted": null
+        },
+        {
+          "id": 525,
+          "name": "(unnamed)",
+          "t": 173095.5,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 27568,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 542,
+          "name": "(unnamed)",
+          "t": 176310.69999999925,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 27568,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 587,
+          "name": "(unnamed)",
+          "t": 180741.79999999702,
+          "stage": "boot",
+          "phase": "compile",
+          "chars": 27568,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 622,
+          "name": "(unnamed)",
+          "t": 217191.09999999776,
+          "stage": "departure",
+          "phase": "shed",
+          "chars": 27568,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "26cb57788a17abb9ebb346b4b1bbf1cd839608387d8699cc8b572faad13a7364",
+      "count": 4,
+      "waitMs": 3.7,
+      "programs": [
+        {
+          "id": 4,
+          "name": "(unnamed)",
+          "t": 12491.39999999851,
+          "stage": "boot",
+          "phase": "world",
+          "chars": 3756,
+          "waitMs": 2.2,
+          "deleted": {
+            "t": 12495,
+            "stage": "boot",
+            "phase": "world",
+            "set": "garage"
+          }
+        },
+        {
+          "id": 5,
+          "name": "(unnamed)",
+          "t": 12985.099999997765,
+          "stage": "boot",
+          "phase": "world",
+          "chars": 3756,
+          "waitMs": 0,
+          "deleted": {
+            "t": 12987.599999997765,
+            "stage": "boot",
+            "phase": "world",
+            "set": "garage"
+          }
+        },
+        {
+          "id": 6,
+          "name": "(unnamed)",
+          "t": 12987.89999999851,
+          "stage": "boot",
+          "phase": "world",
+          "chars": 3756,
+          "waitMs": 1.5,
+          "deleted": {
+            "t": 12990.099999997765,
+            "stage": "boot",
+            "phase": "world",
+            "set": "garage"
+          }
+        },
+        {
+          "id": 72,
+          "name": "(unnamed)",
+          "t": 55378.29999999702,
+          "stage": "boot",
+          "phase": "settle",
+          "chars": 3756,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "9d2ecd6a3c2e206508630054ef55663c7d9ec4ed7bd0e5232873c80531373f5c",
+      "count": 6,
+      "waitMs": 3.3,
+      "programs": [
+        {
+          "id": 103,
+          "name": "(unnamed)",
+          "t": 62185.099999997765,
+          "stage": "boot",
+          "phase": "settle",
+          "chars": 39694,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 162,
+          "name": "(unnamed)",
+          "t": 86053.59999999776,
+          "stage": "boot",
+          "phase": "upload",
+          "chars": 39694,
+          "waitMs": 0,
+          "deleted": {
+            "t": 217038.59999999776,
+            "stage": "departure",
+            "phase": "shed",
+            "set": "garage"
+          }
+        },
+        {
+          "id": 330,
+          "name": "(unnamed)",
+          "t": 125612.79999999702,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 39694,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 497,
+          "name": "(unnamed)",
+          "t": 167771,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 39694,
+          "waitMs": 0,
+          "deleted": {
+            "t": 217039.09999999776,
+            "stage": "departure",
+            "phase": "shed",
+            "set": "garage"
+          }
+        },
+        {
+          "id": 624,
+          "name": "(unnamed)",
+          "t": 217210.5,
+          "stage": "departure",
+          "phase": "shed",
+          "chars": 39694,
+          "waitMs": 3.3,
+          "deleted": null
+        },
+        {
+          "id": 633,
+          "name": "(unnamed)",
+          "t": 225476.69999999925,
+          "stage": "edited-departure",
+          "phase": "craft",
+          "chars": 39694,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "fef3550ad6685a4a55feb05ff6aa0b9ea85fc8ec0189b70b538b44730e69e505",
+      "count": 4,
+      "waitMs": 3,
+      "programs": [
+        {
+          "id": 403,
+          "name": "(unnamed)",
+          "t": 143277.8999999985,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 27547,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 523,
+          "name": "(unnamed)",
+          "t": 173093.3999999985,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 27547,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 533,
+          "name": "(unnamed)",
+          "t": 176304.29999999702,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 27547,
+          "waitMs": 3,
+          "deleted": null
+        },
+        {
+          "id": 585,
+          "name": "(unnamed)",
+          "t": 180740.8999999985,
+          "stage": "boot",
+          "phase": "compile",
+          "chars": 27547,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "70bdfd2505d89bbcada3a3442a0db27417cba54e0b5920414a99254efafaa775",
+      "count": 2,
+      "waitMs": 2.6,
+      "programs": [
+        {
+          "id": 175,
+          "name": "(unnamed)",
+          "t": 86809.09999999776,
+          "stage": "boot",
+          "phase": "upload",
+          "chars": 218328,
+          "waitMs": 2.6,
+          "deleted": null
+        },
+        {
+          "id": 217,
+          "name": "aeroskin:scuff",
+          "t": 88704.79999999702,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 218356,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "3a99472b019531ac9318c29759c6bc24367f0dce7a2aaddfb038e5cfa0352746",
+      "count": 3,
+      "waitMs": 2.3,
+      "programs": [
+        {
+          "id": 171,
+          "name": "flown:baked:in",
+          "t": 86496,
+          "stage": "boot",
+          "phase": "upload",
+          "chars": 133346,
+          "waitMs": 1.2,
+          "deleted": {
+            "t": 222867.09999999776,
+            "stage": "edited-departure",
+            "phase": "bake",
+            "set": "rollout"
+          }
+        },
+        {
+          "id": 214,
+          "name": "flown:baked:scuff",
+          "t": 88685.59999999776,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 133352,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 631,
+          "name": "flown:baked:in",
+          "t": 224377.29999999702,
+          "stage": "edited-departure",
+          "phase": "craft",
+          "chars": 133346,
+          "waitMs": 1.1,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "2fdee04f8ba17527e93926c356fa2cb2b58c9ea0f1c958cddf22bff79c22f8da",
+      "count": 3,
+      "waitMs": 1.9,
+      "programs": [
+        {
+          "id": 133,
+          "name": "(unnamed)",
+          "t": 81227.19999999925,
+          "stage": "boot",
+          "phase": "bake",
+          "chars": 209979,
+          "waitMs": 0,
+          "deleted": {
+            "t": 82539.5,
+            "stage": "boot",
+            "phase": "bake",
+            "set": "garage"
+          }
+        },
+        {
+          "id": 138,
+          "name": "(unnamed)",
+          "t": 83426.39999999851,
+          "stage": "boot",
+          "phase": "bake",
+          "chars": 209979,
+          "waitMs": 1.9,
+          "deleted": {
+            "t": 84542.29999999702,
+            "stage": "boot",
+            "phase": "bake",
+            "set": "garage"
+          }
+        },
+        {
+          "id": 627,
+          "name": "(unnamed)",
+          "t": 220126.69999999925,
+          "stage": "edited-departure",
+          "phase": "bake",
+          "chars": 209979,
+          "waitMs": 0,
+          "deleted": {
+            "t": 220989.29999999702,
+            "stage": "edited-departure",
+            "phase": "bake",
+            "set": "rollout"
+          }
+        }
+      ]
+    },
+    {
+      "hash": "e6fe1a341c49d6a7be4ad9e1b1f1dd8caf86b40e9ee1cde18722d853c21b21c2",
+      "count": 4,
+      "waitMs": 1.6,
+      "programs": [
+        {
+          "id": 531,
+          "name": "(unnamed)",
+          "t": 173099.09999999776,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 27601,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 557,
+          "name": "(unnamed)",
+          "t": 176351.3999999985,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 27601,
+          "waitMs": 1.6,
+          "deleted": null
+        },
+        {
+          "id": 593,
+          "name": "(unnamed)",
+          "t": 180744.19999999925,
+          "stage": "boot",
+          "phase": "compile",
+          "chars": 27601,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 599,
+          "name": "(unnamed)",
+          "t": 180967,
+          "stage": "boot",
+          "phase": "compile",
+          "chars": 27601,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "a2bae263a86fd564f0a9cad8bd6cb667e0f09e3e6379b32f8f4d9eb50cfa6744",
+      "count": 4,
+      "waitMs": 1.2,
+      "programs": [
+        {
+          "id": 530,
+          "name": "(unnamed)",
+          "t": 173098.29999999702,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 27565,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 540,
+          "name": "(unnamed)",
+          "t": 176308.59999999776,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 27565,
+          "waitMs": 1.2,
+          "deleted": null
+        },
+        {
+          "id": 592,
+          "name": "(unnamed)",
+          "t": 180743.5,
+          "stage": "boot",
+          "phase": "compile",
+          "chars": 27565,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 598,
+          "name": "(unnamed)",
+          "t": 180966.69999999925,
+          "stage": "boot",
+          "phase": "compile",
+          "chars": 27565,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "cfbb43cc60a4bca4cb7861f84ad94bf8c40d2fb7b49ef738e067374006035a69",
+      "count": 4,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 23,
+          "name": "(unnamed)",
+          "t": 48139.599999997765,
+          "stage": "boot",
+          "phase": "town",
+          "chars": 10024,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 134,
+          "name": "(unnamed)",
+          "t": 82100.09999999776,
+          "stage": "boot",
+          "phase": "bake",
+          "chars": 10024,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 334,
+          "name": "(unnamed)",
+          "t": 126132.19999999925,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 10024,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 432,
+          "name": "(unnamed)",
+          "t": 158569.09999999776,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 10024,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "f78c19394d7ef0e00389b1fb1ad54157fd13ddd98c5a561885ea1169735e2d7d",
+      "count": 2,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 132,
+          "name": "(unnamed)",
+          "t": 81220.29999999702,
+          "stage": "boot",
+          "phase": "bake",
+          "chars": 210073,
+          "waitMs": 0,
+          "deleted": {
+            "t": 82538.79999999702,
+            "stage": "boot",
+            "phase": "bake",
+            "set": "garage"
+          }
+        },
+        {
+          "id": 626,
+          "name": "(unnamed)",
+          "t": 220121.69999999925,
+          "stage": "edited-departure",
+          "phase": "bake",
+          "chars": 210073,
+          "waitMs": 0,
+          "deleted": {
+            "t": 220988.09999999776,
+            "stage": "edited-departure",
+            "phase": "bake",
+            "set": "rollout"
+          }
+        }
+      ]
+    },
+    {
+      "hash": "8c622240957656d4adb94ac91ddcffb5f20df3db5ca5dd15868388e66c1864bb",
+      "count": 3,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 143,
+          "name": "(unnamed)",
+          "t": 84249.19999999925,
+          "stage": "boot",
+          "phase": "bake",
+          "chars": 50650,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 342,
+          "name": "(unnamed)",
+          "t": 127053.89999999851,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 50650,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 438,
+          "name": "(unnamed)",
+          "t": 158579,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 50650,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "ed44526c03aeabaea33079083af15885f64084c832c1573b801d47638f01f489",
+      "count": 3,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 144,
+          "name": "(unnamed)",
+          "t": 84409.09999999776,
+          "stage": "boot",
+          "phase": "bake",
+          "chars": 50656,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 343,
+          "name": "(unnamed)",
+          "t": 127056.69999999925,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 50656,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 439,
+          "name": "(unnamed)",
+          "t": 158581.69999999925,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 50656,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "90fea46c0d10ae53d110a25af891fe54f78c356fcd792be29af6e11fa161befd",
+      "count": 3,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 150,
+          "name": "(unnamed)",
+          "t": 84655.89999999851,
+          "stage": "boot",
+          "phase": "bake",
+          "chars": 50765,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 349,
+          "name": "(unnamed)",
+          "t": 127247,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 50765,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 445,
+          "name": "(unnamed)",
+          "t": 158928.8999999985,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 50765,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "4175e3d5ed2d79c4220a87224a3d78ff1ee9f2d3269c2ffcf9742473374ac437",
+      "count": 3,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 164,
+          "name": "(unnamed)",
+          "t": 86059,
+          "stage": "boot",
+          "phase": "upload",
+          "chars": 50704,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 498,
+          "name": "(unnamed)",
+          "t": 167801.29999999702,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 50704,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 560,
+          "name": "(unnamed)",
+          "t": 176387.3999999985,
+          "stage": "boot",
+          "phase": "compile",
+          "chars": 50704,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "f64ca773eb94752e6d7c413d096f2a2b8d1fc995b256d967b5d5d3eacf038124",
+      "count": 3,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 165,
+          "name": "(unnamed)",
+          "t": 86059.29999999702,
+          "stage": "boot",
+          "phase": "upload",
+          "chars": 36148,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 499,
+          "name": "(unnamed)",
+          "t": 167856.3999999985,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 36148,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 561,
+          "name": "(unnamed)",
+          "t": 176387.79999999702,
+          "stage": "boot",
+          "phase": "compile",
+          "chars": 36148,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "224bc6550b044ef93470a7f19462ff4678c1e3f14a612e2480ee2020a024fc35",
+      "count": 3,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 166,
+          "name": "(unnamed)",
+          "t": 86200.79999999702,
+          "stage": "boot",
+          "phase": "upload",
+          "chars": 50725,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 500,
+          "name": "(unnamed)",
+          "t": 167884.3999999985,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 50725,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 562,
+          "name": "(unnamed)",
+          "t": 176388.29999999702,
+          "stage": "boot",
+          "phase": "compile",
+          "chars": 50725,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "2f8004e47067220f44c2dfa1f4beb42552b1a8748a6ca7b5111b1e5e5d915035",
+      "count": 4,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 168,
+          "name": "(unnamed)",
+          "t": 86398.29999999702,
+          "stage": "boot",
+          "phase": "upload",
+          "chars": 5061,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 235,
+          "name": "(unnamed)",
+          "t": 96400.89999999851,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 5061,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 306,
+          "name": "(unnamed)",
+          "t": 118441.19999999925,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 5061,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 485,
+          "name": "(unnamed)",
+          "t": 165437.5,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 5061,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "2b2cf4d68c3b3b8146005a75b11b93fa0c922c115bcb1db0785d8511f75e08a8",
+      "count": 2,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 197,
+          "name": "(unnamed)",
+          "t": 88597.59999999776,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 126636,
+          "waitMs": 0,
+          "deleted": {
+            "t": 185080.09999999776,
+            "stage": "boot",
+            "phase": "frames",
+            "set": "garage"
+          }
+        },
+        {
+          "id": 609,
+          "name": "(unnamed)",
+          "t": 185188.5,
+          "stage": "boot",
+          "phase": "frames",
+          "chars": 126636,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "159153388e05c01b4fb6d6d9e6f369b8a85ee1bc9bb9e513cfdc5a6a657fab5b",
+      "count": 3,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 220,
+          "name": "flown:baked:scuff",
+          "t": 88714.89999999851,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 133373,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 221,
+          "name": "flown:baked:in",
+          "t": 88717.59999999776,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 133367,
+          "waitMs": 0,
+          "deleted": {
+            "t": 222867.8999999985,
+            "stage": "edited-departure",
+            "phase": "bake",
+            "set": "rollout"
+          }
+        },
+        {
+          "id": 632,
+          "name": "flown:baked:in",
+          "t": 224385.79999999702,
+          "stage": "edited-departure",
+          "phase": "craft",
+          "chars": 133367,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "569741d4bfdefa7b7317fee292c6413a0343563b207cab25785c4d21c26e5edb",
+      "count": 4,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 224,
+          "name": "(unnamed)",
+          "t": 88745.79999999702,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 39690,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 280,
+          "name": "(unnamed)",
+          "t": 108898.79999999702,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 39690,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 519,
+          "name": "(unnamed)",
+          "t": 171464.09999999776,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 39690,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 581,
+          "name": "(unnamed)",
+          "t": 178763,
+          "stage": "boot",
+          "phase": "compile",
+          "chars": 39690,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "6367eed902d431681943574b2904a322a0f0242b8f7ad35362e3908991f62243",
+      "count": 2,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 227,
+          "name": "aeroskin:scuff:live:eye",
+          "t": 93270.19999999925,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 218468,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 315,
+          "name": "(unnamed)",
+          "t": 122457.79999999702,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 218422,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "2b6803afca77936ee41f99a268ff55d03380305ce4829b48867c1f4241529940",
+      "count": 2,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 228,
+          "name": "aeroskin:scuff:live:eye:band",
+          "t": 93278.69999999925,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 218640,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 321,
+          "name": "aeroskin:band",
+          "t": 123764.79999999702,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 218610,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "2d534006dd96dada221d9de73811219b31f43666833ea17e6518d285960fc8fb",
+      "count": 2,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 229,
+          "name": "aeroskin:scuff:live:eye:band",
+          "t": 93285.39999999851,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 218546,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 304,
+          "name": "aeroskin:band",
+          "t": 116912.5,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 218516,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "01d828e6183529fc8e1a1b46ef0f27adc643f3f247054a30155ae62bc5d65fea",
+      "count": 2,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 243,
+          "name": "flown:baked:in",
+          "t": 98689.19999999925,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 135705,
+          "waitMs": 0,
+          "deleted": {
+            "t": 222868.5,
+            "stage": "edited-departure",
+            "phase": "bake",
+            "set": "rollout"
+          }
+        },
+        {
+          "id": 257,
+          "name": "flown:baked:scuff",
+          "t": 102201,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 135711,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "7a31f49aa1ff503317af505fa35a7091e6d03e0ec76654f7f323b7984140f342",
+      "count": 2,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 247,
+          "name": "(unnamed)",
+          "t": 99976.39999999851,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 220687,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 270,
+          "name": "aeroskin:scuff",
+          "t": 106069,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 220715,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "266f5e403bf56eebe494b56bfee9bf9c736bcee34aa8bd339ff3ae143f5ee385",
+      "count": 3,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 248,
+          "name": "(unnamed)",
+          "t": 100351.09999999776,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 50737,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 313,
+          "name": "(unnamed)",
+          "t": 122118.69999999925,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 50737,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 486,
+          "name": "(unnamed)",
+          "t": 165473.8999999985,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 50737,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "518b12ab071c7487be23cb904eaaaa857bf8d79ef604bb7f8f1e7849ae42b999",
+      "count": 3,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 258,
+          "name": "(unnamed)",
+          "t": 102256.19999999925,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 50687,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 511,
+          "name": "(unnamed)",
+          "t": 169277.8999999985,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 50687,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 573,
+          "name": "(unnamed)",
+          "t": 177567.59999999776,
+          "stage": "boot",
+          "phase": "compile",
+          "chars": 50687,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "91d1beacde461d4741bb1344ccae61466688b50068d7643488436d51a6452856",
+      "count": 3,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 269,
+          "name": "(unnamed)",
+          "t": 105896.89999999851,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 50635,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 513,
+          "name": "(unnamed)",
+          "t": 169641.5,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 50635,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 575,
+          "name": "(unnamed)",
+          "t": 177597,
+          "stage": "boot",
+          "phase": "compile",
+          "chars": 50635,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "09e5c1d6179a9535edd9ce64b3a941871cdd04d7f455ea1ae2569114bb05997e",
+      "count": 2,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 276,
+          "name": "flown:baked:scuff",
+          "t": 107734.59999999776,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 135732,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 277,
+          "name": "flown:baked:in",
+          "t": 107736,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 135726,
+          "waitMs": 0,
+          "deleted": {
+            "t": 222869.09999999776,
+            "stage": "edited-departure",
+            "phase": "bake",
+            "set": "rollout"
+          }
+        }
+      ]
+    },
+    {
+      "hash": "455f3b9bd7d88c17ac0757a0dc7113dcb855e38c0f8f6686910cdb2460c546f4",
+      "count": 3,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 285,
+          "name": "(unnamed)",
+          "t": 109520.5,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 50738,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 379,
+          "name": "(unnamed)",
+          "t": 135095.59999999776,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 50738,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 473,
+          "name": "(unnamed)",
+          "t": 162377.09999999776,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 50738,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "789d0164579c59d66b6367ec883deadf4d24e1117f85c3abf704bfeaa90c8094",
+      "count": 3,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 286,
+          "name": "(unnamed)",
+          "t": 109521.29999999702,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 50700,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 380,
+          "name": "(unnamed)",
+          "t": 135096.3999999985,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 50700,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 474,
+          "name": "(unnamed)",
+          "t": 162377.59999999776,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 50700,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "d2dce684b54f260de7faefd02a31536690b59e0fddb46b4e8a39c48aca61f6bf",
+      "count": 3,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 290,
+          "name": "(unnamed)",
+          "t": 110458.69999999925,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 50668,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 384,
+          "name": "(unnamed)",
+          "t": 135920.29999999702,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 50668,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 478,
+          "name": "(unnamed)",
+          "t": 162694.3999999985,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 50668,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "88e3dcd9eeb31442b5e6f2bc9858bfae7b2588993713451db9e705d0b1c1348a",
+      "count": 2,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 298,
+          "name": "flown:baked:scuff:band",
+          "t": 114327.89999999851,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 133523,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 326,
+          "name": "flown:baked:in:band",
+          "t": 124706.19999999925,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 133517,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "c9ede20f49fd30ad081c5622070b07a9a65d87443393f519fb42582e02f0649d",
+      "count": 2,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 299,
+          "name": "flown:baked:scuff:band",
+          "t": 114817.79999999702,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 133544,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 327,
+          "name": "flown:baked:in:band",
+          "t": 124764.39999999851,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 133538,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "5b199f906f2b45fdbc10c909a4f6207d37d57d1f4a25fa820f3070471ebe137f",
+      "count": 3,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 320,
+          "name": "(unnamed)",
+          "t": 123590,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 50631,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 394,
+          "name": "(unnamed)",
+          "t": 140824.29999999702,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 50631,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 491,
+          "name": "(unnamed)",
+          "t": 166979.19999999925,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 50631,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "c26d837e17509caf1282e5c21d7da810642aa1505becf1db6ec954179d77a881",
+      "count": 4,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 401,
+          "name": "(unnamed)",
+          "t": 143203.8999999985,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 27493,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 521,
+          "name": "(unnamed)",
+          "t": 173091.3999999985,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 27493,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 535,
+          "name": "(unnamed)",
+          "t": 176304.69999999925,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 27493,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 583,
+          "name": "(unnamed)",
+          "t": 180740.29999999702,
+          "stage": "boot",
+          "phase": "compile",
+          "chars": 27493,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "68b6017e42740d927969496ae9845c7c7cda32fe31e7d7b4f4075a744e368fcc",
+      "count": 4,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 406,
+          "name": "(unnamed)",
+          "t": 144355.8999999985,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 27505,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 524,
+          "name": "(unnamed)",
+          "t": 173093.59999999776,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 27505,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 534,
+          "name": "(unnamed)",
+          "t": 176304.5,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 27505,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 586,
+          "name": "(unnamed)",
+          "t": 180741.09999999776,
+          "stage": "boot",
+          "phase": "compile",
+          "chars": 27505,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "db244edb86e416ce94eab7a24443dd0e4ba3c230586db735ede151388577bf0b",
+      "count": 4,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 420,
+          "name": "(unnamed)",
+          "t": 148022.09999999776,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 27455,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 527,
+          "name": "(unnamed)",
+          "t": 173096,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 27455,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 556,
+          "name": "(unnamed)",
+          "t": 176351.19999999925,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 27455,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 589,
+          "name": "(unnamed)",
+          "t": 180742.19999999925,
+          "stage": "boot",
+          "phase": "compile",
+          "chars": 27455,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "65a7a480ad29bbf2d2db1a8c0c42ae50a01e80eaee8e2554119339a9baaac3c7",
+      "count": 3,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 504,
+          "name": "flown:baked:in",
+          "t": 168043.09999999776,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 137580,
+          "waitMs": 0,
+          "deleted": {
+            "t": 222869.79999999702,
+            "stage": "edited-departure",
+            "phase": "bake",
+            "set": "rollout"
+          }
+        },
+        {
+          "id": 510,
+          "name": "flown:baked:scuff",
+          "t": 169249.5,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 137586,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 634,
+          "name": "flown:baked:in",
+          "t": 225481.8999999985,
+          "stage": "edited-departure",
+          "phase": "craft",
+          "chars": 137580,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "ed7b151bafef4f97aea29b12b74be64daafcb44fa875ac47d87d48d805a6410c",
+      "count": 2,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 506,
+          "name": "(unnamed)",
+          "t": 168187.3999999985,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 222562,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 514,
+          "name": "aeroskin:scuff",
+          "t": 169998.09999999776,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 222590,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "d2c9e6dc1442bde9d58d33a92ba964a24aa07561addf0445a7fbb0a33d0a12f8",
+      "count": 3,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 517,
+          "name": "flown:baked:scuff",
+          "t": 171059.29999999702,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 137607,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 518,
+          "name": "flown:baked:in",
+          "t": 171090.8999999985,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 137601,
+          "waitMs": 0,
+          "deleted": {
+            "t": 222870.3999999985,
+            "stage": "edited-departure",
+            "phase": "bake",
+            "set": "rollout"
+          }
+        },
+        {
+          "id": 635,
+          "name": "flown:baked:in",
+          "t": 225486,
+          "stage": "edited-departure",
+          "phase": "craft",
+          "chars": 137601,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "aef9f8e7209b076eb17adc068b398932c81f4db8cc1735fc9eeb5a8e9bbe691f",
+      "count": 4,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 528,
+          "name": "(unnamed)",
+          "t": 173096.19999999925,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 27478,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 554,
+          "name": "(unnamed)",
+          "t": 176350.69999999925,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 27478,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 590,
+          "name": "(unnamed)",
+          "t": 180742.69999999925,
+          "stage": "boot",
+          "phase": "compile",
+          "chars": 27478,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 596,
+          "name": "(unnamed)",
+          "t": 180965.8999999985,
+          "stage": "boot",
+          "phase": "compile",
+          "chars": 27478,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "1fcb8500eb5d0fd7643a547f66be418c56202610578dc68538a1b8ed09272359",
+      "count": 4,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 529,
+          "name": "(unnamed)",
+          "t": 173097.69999999925,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 27580,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 555,
+          "name": "(unnamed)",
+          "t": 176350.8999999985,
+          "stage": "boot",
+          "phase": "worldCompile",
+          "chars": 27580,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 591,
+          "name": "(unnamed)",
+          "t": 180743.09999999776,
+          "stage": "boot",
+          "phase": "compile",
+          "chars": 27580,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 597,
+          "name": "(unnamed)",
+          "t": 180966.29999999702,
+          "stage": "boot",
+          "phase": "compile",
+          "chars": 27580,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "dc9475e2304750ba4fd2552e34d76173ce1d0d50cbcf31234aece04b5427f29c",
+      "count": 3,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 559,
+          "name": "(unnamed)",
+          "t": 176384,
+          "stage": "boot",
+          "phase": "compile",
+          "chars": 35152,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 595,
+          "name": "(unnamed)",
+          "t": 180946.19999999925,
+          "stage": "boot",
+          "phase": "compile",
+          "chars": 35152,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 617,
+          "name": "(unnamed)",
+          "t": 190640.8999999985,
+          "stage": "boot",
+          "phase": "craft",
+          "chars": 35152,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "b21cb56fb1c8427570960c106989acf05a8e5951602377e0a761009e65530b5d",
+      "count": 2,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 566,
+          "name": "flown:baked:in",
+          "t": 176400.29999999702,
+          "stage": "boot",
+          "phase": "compile",
+          "chars": 134974,
+          "waitMs": 0,
+          "deleted": {
+            "t": 222871,
+            "stage": "edited-departure",
+            "phase": "bake",
+            "set": "rollout"
+          }
+        },
+        {
+          "id": 572,
+          "name": "flown:baked:scuff",
+          "t": 177566.79999999702,
+          "stage": "boot",
+          "phase": "compile",
+          "chars": 134980,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "966e32da88976201385efabbe6f3e910f5d9dda6eb2daf675caad87bd00c7435",
+      "count": 2,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 568,
+          "name": "(unnamed)",
+          "t": 176408.19999999925,
+          "stage": "boot",
+          "phase": "compile",
+          "chars": 219956,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 576,
+          "name": "aeroskin:scuff",
+          "t": 177626.09999999776,
+          "stage": "boot",
+          "phase": "compile",
+          "chars": 219984,
+          "waitMs": 0,
+          "deleted": null
+        }
+      ]
+    },
+    {
+      "hash": "89f4ba4c8d9c06e947e430f74111f44012fd2a57ae547d2f5e40ae33cb46731e",
+      "count": 2,
+      "waitMs": 0,
+      "programs": [
+        {
+          "id": 579,
+          "name": "flown:baked:scuff",
+          "t": 178425.3999999985,
+          "stage": "boot",
+          "phase": "compile",
+          "chars": 135001,
+          "waitMs": 0,
+          "deleted": null
+        },
+        {
+          "id": 580,
+          "name": "flown:baked:in",
+          "t": 178454.19999999925,
+          "stage": "boot",
+          "phase": "compile",
+          "chars": 134995,
+          "waitMs": 0,
+          "deleted": {
+            "t": 222871.3999999985,
+            "stage": "edited-departure",
+            "phase": "bake",
+            "set": "rollout"
+          }
+        }
+      ]
+    }
+  ],
+  "lightSignatures": {
+    "{'NUM_DIR_LIGHTS': None, 'NUM_POINT_LIGHTS': None, 'NUM_SPOT_LIGHTS': None, 'NUM_HEMI_LIGHTS': None}": 636
+  }
+}

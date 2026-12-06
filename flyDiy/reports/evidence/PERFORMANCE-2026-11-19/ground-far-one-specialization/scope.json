@@ -1,0 +1,6 @@
+{
+  "vertexUnchanged": true,
+  "nearDetailAndRecolourUnchanged": true,
+  "condition": "Existing far1 setting: F.y and F.z are -1, so the far sTriplet returns its first sSet unchanged.",
+  "limitation": "Captured-source compile experiment only; requires far-one graphics setting. No production/default change."
+}

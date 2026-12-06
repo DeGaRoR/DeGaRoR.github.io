@@ -1,0 +1,7 @@
+{
+  "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8",
+  "operations": [],
+  "errors": [
+    "Error: page_rig: a page call took over 150 s: Promise.resolve(({t:performance.now(),phase:window.BOOT&&BOOT.current&&BOOT.curr"
+  ]
+}

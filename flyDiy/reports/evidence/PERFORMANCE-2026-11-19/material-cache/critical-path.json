@@ -1,0 +1,625 @@
+{
+  "source": "integrated-control-2/summary.json",
+  "clock": "BOOT relative, not navigation relative",
+  "durationMs": 217185,
+  "navigationObservedReadyMs": 218045.70000000298,
+  "unassignedMs": 10161,
+  "spans": [
+    {
+      "id": "gap0",
+      "name": "Load scripts, engine and renderer",
+      "startMs": 0,
+      "durationMs": 7934,
+      "service": "Unassigned",
+      "attributes": {
+        "Explanation": "Before the first timed preparation step; includes scripts, core and renderer initialization.",
+        "Evidence": "BOOT timestamps"
+      }
+    },
+    {
+      "id": "treeBins",
+      "name": "Find vegetation assets \u2014 0.003 s",
+      "startMs": 7934,
+      "durationMs": 3,
+      "service": "Scene preparation",
+      "attributes": {
+        "Explanation": "Find the tree asset bins. This is not all vegetation preparation.",
+        "Internal step": "treeBins",
+        "Start (s)": 7.934,
+        "End (s)": 7.937,
+        "Evidence": "BOOT step start and elapsed wall time; asynchronous compilation can overlap lanes."
+      }
+    },
+    {
+      "id": "gap2",
+      "name": "Between-step scheduling / unassigned",
+      "startMs": 7937,
+      "durationMs": 27,
+      "service": "Unassigned",
+      "attributes": {
+        "Explanation": "Measured clock gap. Not assigned to a feature or shader.",
+        "Evidence": "BOOT timestamps"
+      }
+    },
+    {
+      "id": "aircraft",
+      "name": "Build the editable aircraft \u2014 0.378 s",
+      "startMs": 7964,
+      "durationMs": 378,
+      "service": "Scene preparation",
+      "attributes": {
+        "Explanation": "Construct the saved player design for the editor.",
+        "Internal step": "aircraft",
+        "Start (s)": 7.964,
+        "End (s)": 8.342,
+        "Evidence": "BOOT step start and elapsed wall time; asynchronous compilation can overlap lanes."
+      }
+    },
+    {
+      "id": "gap4",
+      "name": "Between-step scheduling / unassigned",
+      "startMs": 8342,
+      "durationMs": 12,
+      "service": "Unassigned",
+      "attributes": {
+        "Explanation": "Measured clock gap. Not assigned to a feature or shader.",
+        "Evidence": "BOOT timestamps"
+      }
+    },
+    {
+      "id": "garage",
+      "name": "Construct the hangar \u2014 0.622 s",
+      "startMs": 8354,
+      "durationMs": 622,
+      "service": "Scene preparation",
+      "attributes": {
+        "Explanation": "Create the room; its shader and first-draw preparation happen later.",
+        "Internal step": "garage",
+        "Start (s)": 8.354,
+        "End (s)": 8.976,
+        "Evidence": "BOOT step start and elapsed wall time; asynchronous compilation can overlap lanes."
+      }
+    },
+    {
+      "id": "gap6",
+      "name": "Between-step scheduling / unassigned",
+      "startMs": 8976,
+      "durationMs": 195,
+      "service": "Unassigned",
+      "attributes": {
+        "Explanation": "Measured clock gap. Not assigned to a feature or shader.",
+        "Evidence": "BOOT timestamps"
+      }
+    },
+    {
+      "id": "editor",
+      "name": "Prepare editor controls \u2014 0.100 s",
+      "startMs": 9171,
+      "durationMs": 100,
+      "service": "Scene preparation",
+      "attributes": {
+        "Explanation": "Create the design editing interface.",
+        "Internal step": "editor",
+        "Start (s)": 9.171,
+        "End (s)": 9.271,
+        "Evidence": "BOOT step start and elapsed wall time; asynchronous compilation can overlap lanes."
+      }
+    },
+    {
+      "id": "gap8",
+      "name": "Between-step scheduling / unassigned",
+      "startMs": 9271,
+      "durationMs": 49,
+      "service": "Unassigned",
+      "attributes": {
+        "Explanation": "Measured clock gap. Not assigned to a feature or shader.",
+        "Evidence": "BOOT timestamps"
+      }
+    },
+    {
+      "id": "seed",
+      "name": "Initialize the saved world \u2014 1.047 s",
+      "startMs": 9320,
+      "durationMs": 1047,
+      "service": "Scene preparation",
+      "attributes": {
+        "Explanation": "Initialize the world state used by subsequent scenery work.",
+        "Internal step": "seed",
+        "Start (s)": 9.32,
+        "End (s)": 10.367,
+        "Evidence": "BOOT step start and elapsed wall time; asynchronous compilation can overlap lanes."
+      }
+    },
+    {
+      "id": "gap10",
+      "name": "Between-step scheduling / unassigned",
+      "startMs": 10367,
+      "durationMs": 89,
+      "service": "Unassigned",
+      "attributes": {
+        "Explanation": "Measured clock gap. Not assigned to a feature or shader.",
+        "Evidence": "BOOT timestamps"
+      }
+    },
+    {
+      "id": "world",
+      "name": "Generate world geometry \u2014 36.138 s",
+      "startMs": 10456,
+      "durationMs": 36138,
+      "service": "Scene preparation",
+      "attributes": {
+        "Explanation": "Build terrain, premises, roads and aerodromes. This is elapsed generation time, not pure CPU time; some shader work starts here.",
+        "Internal step": "world",
+        "Start (s)": 10.456,
+        "End (s)": 46.594,
+        "Evidence": "BOOT step start and elapsed wall time; asynchronous compilation can overlap lanes."
+      }
+    },
+    {
+      "id": "gap12",
+      "name": "Between-step scheduling / unassigned",
+      "startMs": 46594,
+      "durationMs": 686,
+      "service": "Unassigned",
+      "attributes": {
+        "Explanation": "Measured clock gap. Not assigned to a feature or shader.",
+        "Evidence": "BOOT timestamps"
+      }
+    },
+    {
+      "id": "town",
+      "name": "Build town geometry \u2014 2.302 s",
+      "startMs": 47280,
+      "durationMs": 2302,
+      "service": "Scene preparation",
+      "attributes": {
+        "Explanation": "Assemble town content. Includes early ground/pavement program submissions; not an exclusive building cost.",
+        "Internal step": "town",
+        "Start (s)": 47.28,
+        "End (s)": 49.582,
+        "Evidence": "BOOT step start and elapsed wall time; asynchronous compilation can overlap lanes."
+      }
+    },
+    {
+      "id": "gap14",
+      "name": "Between-step scheduling / unassigned",
+      "startMs": 49582,
+      "durationMs": 8,
+      "service": "Unassigned",
+      "attributes": {
+        "Explanation": "Measured clock gap. Not assigned to a feature or shader.",
+        "Evidence": "BOOT timestamps"
+      }
+    },
+    {
+      "id": "parking",
+      "name": "Place parked aircraft \u2014 0.346 s",
+      "startMs": 49590,
+      "durationMs": 346,
+      "service": "Scene preparation",
+      "attributes": {
+        "Explanation": "Arrange parking. Fleet capture work also runs later and can overlap other phases.",
+        "Internal step": "parking",
+        "Start (s)": 49.59,
+        "End (s)": 49.936,
+        "Evidence": "BOOT step start and elapsed wall time; asynchronous compilation can overlap lanes."
+      }
+    },
+    {
+      "id": "gap16",
+      "name": "Between-step scheduling / unassigned",
+      "startMs": 49936,
+      "durationMs": 4,
+      "service": "Unassigned",
+      "attributes": {
+        "Explanation": "Measured clock gap. Not assigned to a feature or shader.",
+        "Evidence": "BOOT timestamps"
+      }
+    },
+    {
+      "id": "trees",
+      "name": "Prepare trees step \u2014 0.000 s",
+      "startMs": 49940,
+      "durationMs": 0,
+      "service": "Scene preparation",
+      "attributes": {
+        "Explanation": "Zero-duration logged step; vegetation work is distributed elsewhere.",
+        "Internal step": "trees",
+        "Start (s)": 49.94,
+        "End (s)": 49.94,
+        "Evidence": "BOOT step start and elapsed wall time; asynchronous compilation can overlap lanes."
+      }
+    },
+    {
+      "id": "gap18",
+      "name": "Between-step scheduling / unassigned",
+      "startMs": 49940,
+      "durationMs": 5,
+      "service": "Unassigned",
+      "attributes": {
+        "Explanation": "Measured clock gap. Not assigned to a feature or shader.",
+        "Evidence": "BOOT timestamps"
+      }
+    },
+    {
+      "id": "ring",
+      "name": "Populate nearby forest / terrain ring \u2014 4.910 s",
+      "startMs": 49945,
+      "durationMs": 4910,
+      "service": "Scene preparation",
+      "attributes": {
+        "Explanation": "WF.prewarm grows the nearby scenery ring in budgeted updates. Farther content already streams during flight.",
+        "Internal step": "ring",
+        "Start (s)": 49.945,
+        "End (s)": 54.855,
+        "Evidence": "BOOT step start and elapsed wall time; asynchronous compilation can overlap lanes."
+      }
+    },
+    {
+      "id": "gap20",
+      "name": "Between-step scheduling / unassigned",
+      "startMs": 54855,
+      "durationMs": 15,
+      "service": "Unassigned",
+      "attributes": {
+        "Explanation": "Measured clock gap. Not assigned to a feature or shader.",
+        "Evidence": "BOOT timestamps"
+      }
+    },
+    {
+      "id": "settle",
+      "name": "Drain nearby scenery queues \u2014 24.131 s",
+      "startMs": 54870,
+      "durationMs": 24131,
+      "service": "Scene preparation",
+      "attributes": {
+        "Explanation": "Repeated WF.worldUpdate calls build nearby premises, vegetation fill, ground cover and other streamers. Requires premises near queue empty, fill not busy and stable scene-object count across three checks, or caps of 1500 updates / 45 seconds. Then waits for PARKED.whenIdle. Each internal system needs separate timing.",
+        "Internal step": "settle",
+        "Start (s)": 54.87,
+        "End (s)": 79.001,
+        "Evidence": "BOOT step start and elapsed wall time; asynchronous compilation can overlap lanes."
+      }
+    },
+    {
+      "id": "gap22",
+      "name": "Between-step scheduling / unassigned",
+      "startMs": 79001,
+      "durationMs": 4,
+      "service": "Unassigned",
+      "attributes": {
+        "Explanation": "Measured clock gap. Not assigned to a feature or shader.",
+        "Evidence": "BOOT timestamps"
+      }
+    },
+    {
+      "id": "parked",
+      "name": "Prepare parked aircraft \u2014 5.236 s",
+      "startMs": 79005,
+      "durationMs": 5236,
+      "service": "Scene preparation",
+      "attributes": {
+        "Explanation": "Wait for parked-aircraft preparation. Other fleet work overlaps later steps.",
+        "Internal step": "parked",
+        "Start (s)": 79.005,
+        "End (s)": 84.241,
+        "Evidence": "BOOT step start and elapsed wall time; asynchronous compilation can overlap lanes."
+      }
+    },
+    {
+      "id": "gap24",
+      "name": "Between-step scheduling / unassigned",
+      "startMs": 84241,
+      "durationMs": 222,
+      "service": "Unassigned",
+      "attributes": {
+        "Explanation": "Measured clock gap. Not assigned to a feature or shader.",
+        "Evidence": "BOOT timestamps"
+      }
+    },
+    {
+      "id": "snapshot",
+      "name": "Freeze aircraft geometry for flight \u2014 4.843 s",
+      "startMs": 84463,
+      "durationMs": 4843,
+      "service": "Scene preparation",
+      "attributes": {
+        "Explanation": "CAGE_JOIN.snapshotSteps builds the visual payload for flight from the edited design. It does not take a fiche photograph; world and garage shader prelinks are also kicked off at this boundary.",
+        "Internal step": "snapshot",
+        "Start (s)": 84.463,
+        "End (s)": 89.306,
+        "Evidence": "BOOT step start and elapsed wall time; asynchronous compilation can overlap lanes."
+      }
+    },
+    {
+      "id": "gap26",
+      "name": "Between-step scheduling / unassigned",
+      "startMs": 89306,
+      "durationMs": 64,
+      "service": "Unassigned",
+      "attributes": {
+        "Explanation": "Measured clock gap. Not assigned to a feature or shader.",
+        "Evidence": "BOOT timestamps"
+      }
+    },
+    {
+      "id": "bake",
+      "name": "Bake the flown aircraft \u2014 5.662 s",
+      "startMs": 89370,
+      "durationMs": 5662,
+      "service": "Scene preparation",
+      "attributes": {
+        "Explanation": "Prepare the flight representation of the selected design; concurrent fleet work may also finish here.",
+        "Internal step": "bake",
+        "Start (s)": 89.37,
+        "End (s)": 95.032,
+        "Evidence": "BOOT step start and elapsed wall time; asynchronous compilation can overlap lanes."
+      }
+    },
+    {
+      "id": "gap28",
+      "name": "Between-step scheduling / unassigned",
+      "startMs": 95032,
+      "durationMs": 1,
+      "service": "Unassigned",
+      "attributes": {
+        "Explanation": "Measured clock gap. Not assigned to a feature or shader.",
+        "Evidence": "BOOT timestamps"
+      }
+    },
+    {
+      "id": "spec",
+      "name": "Apply aircraft flight specification \u2014 0.872 s",
+      "startMs": 95033,
+      "durationMs": 872,
+      "service": "Scene preparation",
+      "attributes": {
+        "Explanation": "GARAGE_SPEC.update applies the exported working design specification, potentially rebuilding the flown model. This is not certification or running the performance test bench.",
+        "Internal step": "spec",
+        "Start (s)": 95.033,
+        "End (s)": 95.905,
+        "Evidence": "BOOT step start and elapsed wall time; asynchronous compilation can overlap lanes."
+      }
+    },
+    {
+      "id": "gap30",
+      "name": "Between-step scheduling / unassigned",
+      "startMs": 95905,
+      "durationMs": 372,
+      "service": "Unassigned",
+      "attributes": {
+        "Explanation": "Measured clock gap. Not assigned to a feature or shader.",
+        "Evidence": "BOOT timestamps"
+      }
+    },
+    {
+      "id": "restore",
+      "name": "Restore the certificate \u2014 0.006 s",
+      "startMs": 96277,
+      "durationMs": 6,
+      "service": "Scene preparation",
+      "attributes": {
+        "Explanation": "Restore the saved aircraft test certificate via BENCH_RESTORE. This is not the world restoration step with the same internal ID.",
+        "Internal step": "restore",
+        "Start (s)": 96.277,
+        "End (s)": 96.283,
+        "Evidence": "BOOT step start and elapsed wall time; asynchronous compilation can overlap lanes."
+      }
+    },
+    {
+      "id": "gap32",
+      "name": "Between-step scheduling / unassigned",
+      "startMs": 96283,
+      "durationMs": 24,
+      "service": "Unassigned",
+      "attributes": {
+        "Explanation": "Measured clock gap. Not assigned to a feature or shader.",
+        "Evidence": "BOOT timestamps"
+      }
+    },
+    {
+      "id": "images",
+      "name": "Wait for remaining images \u2014 0.090 s",
+      "startMs": 96307,
+      "durationMs": 90,
+      "service": "Scene preparation",
+      "attributes": {
+        "Explanation": "Wait for image readiness, excluding work already paid elsewhere.",
+        "Internal step": "images",
+        "Start (s)": 96.307,
+        "End (s)": 96.397,
+        "Evidence": "BOOT step start and elapsed wall time; asynchronous compilation can overlap lanes."
+      }
+    },
+    {
+      "id": "gap34",
+      "name": "Between-step scheduling / unassigned",
+      "startMs": 96397,
+      "durationMs": 10,
+      "service": "Unassigned",
+      "attributes": {
+        "Explanation": "Measured clock gap. Not assigned to a feature or shader.",
+        "Evidence": "BOOT timestamps"
+      }
+    },
+    {
+      "id": "upload",
+      "name": "Upload world textures \u2014 2.120 s",
+      "startMs": 96407,
+      "durationMs": 2120,
+      "service": "Scene preparation",
+      "attributes": {
+        "Explanation": "Prepare textures for the graphics device; programs may be linked here too.",
+        "Internal step": "upload",
+        "Start (s)": 96.407,
+        "End (s)": 98.527,
+        "Evidence": "BOOT step start and elapsed wall time; asynchronous compilation can overlap lanes."
+      }
+    },
+    {
+      "id": "gap36",
+      "name": "Between-step scheduling / unassigned",
+      "startMs": 98527,
+      "durationMs": 18,
+      "service": "Unassigned",
+      "attributes": {
+        "Explanation": "Measured clock gap. Not assigned to a feature or shader.",
+        "Evidence": "BOOT timestamps"
+      }
+    },
+    {
+      "id": "worldCompile",
+      "name": "Wait for world shader preparation \u2014 96.844 s",
+      "startMs": 98545,
+      "durationMs": 96844,
+      "service": "Shader preparation",
+      "attributes": {
+        "Explanation": "96.844 seconds in this phase. Includes submitting and waiting for many programs; ground and pavement are major suspects. NOT 96.844 seconds attributed exclusively to one shader.",
+        "Internal step": "worldCompile",
+        "Start (s)": 98.545,
+        "End (s)": 195.389,
+        "Evidence": "BOOT step start and elapsed wall time; asynchronous compilation can overlap lanes."
+      }
+    },
+    {
+      "id": "gap38",
+      "name": "Between-step scheduling / unassigned",
+      "startMs": 195389,
+      "durationMs": 6,
+      "service": "Unassigned",
+      "attributes": {
+        "Explanation": "Measured clock gap. Not assigned to a feature or shader.",
+        "Evidence": "BOOT timestamps"
+      }
+    },
+    {
+      "id": "compile",
+      "name": "Prepare hangar shaders and reflection \u2014 10.872 s",
+      "startMs": 195395,
+      "durationMs": 10872,
+      "service": "Shader preparation",
+      "attributes": {
+        "Explanation": "Prepare reflection-capture, visible room and shadow variants, bake reflection, then finish texture preparation.",
+        "Internal step": "compile",
+        "Start (s)": 195.395,
+        "End (s)": 206.267,
+        "Evidence": "BOOT step start and elapsed wall time; asynchronous compilation can overlap lanes."
+      }
+    },
+    {
+      "id": "gap40",
+      "name": "Between-step scheduling / unassigned",
+      "startMs": 206267,
+      "durationMs": 8,
+      "service": "Unassigned",
+      "attributes": {
+        "Explanation": "Measured clock gap. Not assigned to a feature or shader.",
+        "Evidence": "BOOT timestamps"
+      }
+    },
+    {
+      "id": "firstFrame",
+      "name": "Draw garage and prepare see-through views \u2014 4.121 s",
+      "startMs": 206275,
+      "durationMs": 4121,
+      "service": "Scene preparation",
+      "attributes": {
+        "Explanation": "Start rendering under the cover and prepare aircraft see-through shader variants.",
+        "Internal step": "firstFrame",
+        "Start (s)": 206.275,
+        "End (s)": 210.396,
+        "Evidence": "BOOT step start and elapsed wall time; asynchronous compilation can overlap lanes."
+      }
+    },
+    {
+      "id": "gap42",
+      "name": "Between-step scheduling / unassigned",
+      "startMs": 210396,
+      "durationMs": 18,
+      "service": "Unassigned",
+      "attributes": {
+        "Explanation": "Measured clock gap. Not assigned to a feature or shader.",
+        "Evidence": "BOOT timestamps"
+      }
+    },
+    {
+      "id": "frames",
+      "name": "Warm world views, shadows and clouds \u2014 5.785 s",
+      "startMs": 210414,
+      "durationMs": 5785,
+      "service": "Scene preparation",
+      "attributes": {
+        "Explanation": "Catch-up compile and depth variants; upload newly discovered textures; wait for readiness; render SIX views around the stand, then warm shadows, clouds, near plants and hangar outdoor views. The earlier one-draw description was incomplete.",
+        "Internal step": "frames",
+        "Start (s)": 210.414,
+        "End (s)": 216.199,
+        "Evidence": "BOOT step start and elapsed wall time; asynchronous compilation can overlap lanes."
+      }
+    },
+    {
+      "id": "gap44",
+      "name": "Between-step scheduling / unassigned",
+      "startMs": 216199,
+      "durationMs": 10,
+      "service": "Unassigned",
+      "attributes": {
+        "Explanation": "Measured clock gap. Not assigned to a feature or shader.",
+        "Evidence": "BOOT timestamps"
+      }
+    },
+    {
+      "id": "craft",
+      "name": "Prepare aircraft in world lighting \u2014 0.298 s",
+      "startMs": 216209,
+      "durationMs": 298,
+      "service": "Scene preparation",
+      "attributes": {
+        "Explanation": "Warm the settled flown aircraft with the actual world lighting.",
+        "Internal step": "craft",
+        "Start (s)": 216.209,
+        "End (s)": 216.507,
+        "Evidence": "BOOT step start and elapsed wall time; asynchronous compilation can overlap lanes."
+      }
+    },
+    {
+      "id": "gap46",
+      "name": "Between-step scheduling / unassigned",
+      "startMs": 216507,
+      "durationMs": 323,
+      "service": "Unassigned",
+      "attributes": {
+        "Explanation": "Measured clock gap. Not assigned to a feature or shader.",
+        "Evidence": "BOOT timestamps"
+      }
+    },
+    {
+      "id": "recheck",
+      "name": "Check for aircraft rebuilds \u2014 0.298 s",
+      "startMs": 216830,
+      "durationMs": 298,
+      "service": "Scene preparation",
+      "attributes": {
+        "Explanation": "Recheck design changes that could invalidate earlier preparation.",
+        "Internal step": "recheck",
+        "Start (s)": 216.83,
+        "End (s)": 217.128,
+        "Evidence": "BOOT step start and elapsed wall time; asynchronous compilation can overlap lanes."
+      }
+    },
+    {
+      "id": "finish",
+      "name": "Final readiness and overlay removal",
+      "startMs": 217128,
+      "durationMs": 57,
+      "service": "Unassigned",
+      "attributes": {
+        "Explanation": "Final readiness aggregation and removing the loading cover."
+      }
+    }
+  ],
+  "limits": [
+    "This explains elapsed startup phases, not exclusive CPU/GPU time or a proven shader dependency graph.",
+    "Source identities for coarse/fine ground and pavement are reliable; complete named ownership and causal tail attribution are missing.",
+    "Do not overlay WebGL performance.now timestamps on the BOOT clock without recording their shared origin.",
+    "The old 620-program capture lacks the material attribution field; the newer harness has attribution code but it was not present in that old saved evidence."
+  ]
+}

@@ -1,0 +1,3649 @@
+[
+  {
+    "file": "flydiy-flightlog-20261118T025214-btvn.json",
+    "build": "71b8092b3b52",
+    "gpu": {
+      "vendor": "WebKit",
+      "renderer": "WebKit WebGL",
+      "unmaskedVendor": "Google Inc. (NVIDIA)",
+      "unmaskedRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "maxTex": 16384
+    },
+    "canvas": {
+      "w": 640,
+      "h": 900,
+      "cssW": 640,
+      "cssH": 900,
+      "pixelRatio": 1
+    },
+    "gfx": {
+      "preset": "gamer",
+      "build": "gamer",
+      "pv": 10,
+      "fps": 30,
+      "fpsOwn": false,
+      "ground": "far1",
+      "scale": 1,
+      "cover": "full",
+      "scenery": "full",
+      "drawDist": "vis",
+      "terrain": 1,
+      "aa": "msaa",
+      "density": 128,
+      "bands": "mid",
+      "shadows": "full",
+      "canopy": "on",
+      "rails": "on",
+      "poles": "on",
+      "glare": "on",
+      "sway": "on",
+      "mist": "land",
+      "clouds": "half",
+      "water": "simple",
+      "mirror": "auto",
+      "lighting": "sunset",
+      "tone": "cineon",
+      "exposure": 1,
+      "colour": "managed",
+      "bloom": "soft",
+      "look": "off",
+      "lens": "off",
+      "rays": "off",
+      "ao": "off",
+      "eye": "off",
+      "compositing": "linear",
+      "own": false,
+      "hw": null,
+      "fmist": "on",
+      "town": "all"
+    },
+    "frames": 27829,
+    "firstGarageGoneMs": 144812.1,
+    "bootT0": 217.40000000596046,
+    "bootSteps": [
+      {
+        "k": "run",
+        "t": 5350,
+        "set": "garage",
+        "steps": 24
+      },
+      {
+        "k": "step",
+        "t": 5364,
+        "id": "treeBins",
+        "ms": 1,
+        "programs": 0
+      },
+      {
+        "k": "step",
+        "t": 5389,
+        "id": "aircraft",
+        "ms": 635,
+        "programs": 0
+      },
+      {
+        "k": "step",
+        "t": 6037,
+        "id": "garage",
+        "ms": 504,
+        "programs": 2
+      },
+      {
+        "k": "step",
+        "t": 6580,
+        "id": "editor",
+        "ms": 255,
+        "programs": 2
+      },
+      {
+        "k": "step",
+        "t": 6964,
+        "id": "seed",
+        "ms": 951,
+        "programs": 2
+      },
+      {
+        "k": "step",
+        "t": 8007,
+        "id": "world",
+        "ms": 25206,
+        "programs": 13
+      },
+      {
+        "k": "step",
+        "t": 33941,
+        "id": "town",
+        "ms": 2017,
+        "programs": 33
+      },
+      {
+        "k": "step",
+        "t": 35966,
+        "id": "parking",
+        "ms": 116,
+        "programs": 34
+      },
+      {
+        "k": "step",
+        "t": 36087,
+        "id": "trees",
+        "ms": 0,
+        "programs": 34
+      },
+      {
+        "k": "step",
+        "t": 36092,
+        "id": "ring",
+        "ms": 2011,
+        "programs": 36
+      },
+      {
+        "k": "step",
+        "t": 38108,
+        "id": "settle",
+        "ms": 17534,
+        "programs": 108
+      },
+      {
+        "k": "step",
+        "t": 55646,
+        "id": "parked",
+        "ms": 3804,
+        "programs": 108
+      },
+      {
+        "k": "step",
+        "t": 59571,
+        "id": "snapshot",
+        "ms": 782,
+        "programs": 116
+      },
+      {
+        "k": "step",
+        "t": 60362,
+        "id": "bake",
+        "ms": 1059,
+        "programs": 126
+      },
+      {
+        "k": "step",
+        "t": 61423,
+        "id": "spec",
+        "ms": 492,
+        "programs": 127
+      },
+      {
+        "k": "step",
+        "t": 61925,
+        "id": "restore",
+        "ms": 4,
+        "programs": 127
+      },
+      {
+        "k": "step",
+        "t": 61937,
+        "id": "images",
+        "ms": 110,
+        "programs": 127
+      },
+      {
+        "k": "step",
+        "t": 62080,
+        "id": "upload",
+        "ms": 1652,
+        "programs": 140
+      },
+      {
+        "k": "step",
+        "t": 63736,
+        "id": "worldCompile",
+        "ms": 65227,
+        "programs": 522
+      },
+      {
+        "k": "step",
+        "t": 128968,
+        "id": "compile",
+        "ms": 5253,
+        "programs": 574
+      },
+      {
+        "k": "step",
+        "t": 134224,
+        "id": "firstFrame",
+        "ms": 3593,
+        "programs": 582
+      },
+      {
+        "k": "step",
+        "t": 137834,
+        "id": "frames",
+        "ms": 5728,
+        "programs": 594
+      },
+      {
+        "k": "step",
+        "t": 143594,
+        "id": "craft",
+        "ms": 576,
+        "programs": 598
+      },
+      {
+        "k": "step",
+        "t": 144203,
+        "id": "recheck",
+        "ms": 302,
+        "programs": 599
+      },
+      {
+        "k": "ready",
+        "t": 144554
+      },
+      {
+        "k": "gone",
+        "t": 144554
+      },
+      {
+        "k": "run",
+        "t": 153521,
+        "set": "rollout",
+        "steps": 1
+      },
+      {
+        "k": "step",
+        "t": 153524,
+        "id": "restore",
+        "ms": 3,
+        "programs": 599
+      },
+      {
+        "k": "ready",
+        "t": 153603
+      },
+      {
+        "k": "gone",
+        "t": 153603
+      },
+      {
+        "k": "run",
+        "t": 160020,
+        "set": "garage",
+        "steps": 3
+      },
+      {
+        "k": "step",
+        "t": 160057,
+        "id": "shed",
+        "ms": 24
+      },
+      {
+        "k": "step",
+        "t": 160145,
+        "id": "board",
+        "ms": 3
+      },
+      {
+        "k": "step",
+        "t": 160225,
+        "id": "frames",
+        "ms": 30
+      },
+      {
+        "k": "ready",
+        "t": 160273
+      },
+      {
+        "k": "gone",
+        "t": 160273
+      }
+    ],
+    "groups": {
+      "garage": {
+        "intervals": {
+          "n": 27186,
+          "p50": 7.2,
+          "p99": 12.9,
+          "max": 6597.2,
+          "over100": 58,
+          "over1000": 1,
+          "sum": 206284.2
+        },
+        "work": {
+          "n": 27186,
+          "p50": 6.9,
+          "p99": 9.8,
+          "max": 6564.7,
+          "over100": 1,
+          "over1000": 1,
+          "sum": 175613.7
+        },
+        "over1s_shaderDominated": 1,
+        "heapMB": {
+          "n": 27186,
+          "p50": 3088.17,
+          "p99": 5472.43,
+          "max": 5476.85,
+          "over100": 27186,
+          "over1000": 27186,
+          "sum": 104037359.3
+        }
+      },
+      "world": {
+        "intervals": {
+          "n": 255,
+          "p50": 27.2,
+          "p99": 58.6,
+          "max": 62.5,
+          "over100": 0,
+          "over1000": 0,
+          "sum": 6428.5
+        },
+        "work": {
+          "n": 255,
+          "p50": 20.4,
+          "p99": 51.1,
+          "max": 59.9,
+          "over100": 0,
+          "over1000": 0,
+          "sum": 6170.4
+        },
+        "over1s_shaderDominated": 0,
+        "heapMB": {
+          "n": 255,
+          "p50": 3327.89,
+          "p99": 3369.81,
+          "max": 3369.81,
+          "over100": 255,
+          "over1000": 255,
+          "sum": 846995.8
+        }
+      },
+      "cockpit": {
+        "intervals": null,
+        "work": null,
+        "over1s_shaderDominated": 0,
+        "heapMB": null
+      }
+    },
+    "worstWorkFrames": [
+      {
+        "t": 335876,
+        "dt": 7.7,
+        "work": 6564.7,
+        "shader": 6493.9,
+        "render": 70.5,
+        "scene": 0,
+        "world": 0.1,
+        "prem": 0,
+        "solver": 0,
+        "heap": 5442.83,
+        "flags": 131,
+        "cam": 1
+      },
+      {
+        "t": 143811.7,
+        "dt": 31.6,
+        "work": 430.7,
+        "shader": 421.9,
+        "render": 0,
+        "scene": 0,
+        "world": 0,
+        "prem": 0,
+        "solver": 0,
+        "heap": 3179.76,
+        "flags": 455,
+        "cam": 1
+      },
+      {
+        "t": 134442.1,
+        "dt": null,
+        "work": 170,
+        "shader": 106.8,
+        "render": 50.3,
+        "scene": 0.2,
+        "world": 0.1,
+        "prem": 0,
+        "solver": 0,
+        "heap": 3092.09,
+        "flags": 67,
+        "cam": 1
+      },
+      {
+        "t": 135017.6,
+        "dt": 22,
+        "work": 78.2,
+        "shader": 26.1,
+        "render": 17.7,
+        "scene": 0.2,
+        "world": 0,
+        "prem": 0,
+        "solver": 0,
+        "heap": 3092.09,
+        "flags": 195,
+        "cam": 1
+      },
+      {
+        "t": 291261.6,
+        "dt": 28.9,
+        "work": 64.4,
+        "shader": 0,
+        "render": 49.6,
+        "scene": 0.1,
+        "world": 0,
+        "prem": 0,
+        "solver": 0,
+        "heap": 3153.61,
+        "flags": 131,
+        "cam": 1
+      },
+      {
+        "t": 153821.3,
+        "dt": 45.3,
+        "work": 59.9,
+        "shader": 0,
+        "render": 14,
+        "scene": 7.9,
+        "world": 17.5,
+        "prem": 0,
+        "solver": 0,
+        "heap": 3259.39,
+        "flags": 130,
+        "cam": 1
+      },
+      {
+        "t": 143679.4,
+        "dt": 42.6,
+        "work": 58.5,
+        "shader": 28.2,
+        "render": 9.4,
+        "scene": 2.4,
+        "world": 0,
+        "prem": 0,
+        "solver": 0,
+        "heap": 3179.76,
+        "flags": 195,
+        "cam": 1
+      },
+      {
+        "t": 153873.1,
+        "dt": 51.8,
+        "work": 56.4,
+        "shader": 0,
+        "render": 10,
+        "scene": 16,
+        "world": 14.6,
+        "prem": 0,
+        "solver": 0,
+        "heap": 3259.39,
+        "flags": 130,
+        "cam": 1
+      },
+      {
+        "t": 153934.7,
+        "dt": 61.6,
+        "work": 51.1,
+        "shader": 0,
+        "render": 13,
+        "scene": 14.7,
+        "world": 5.9,
+        "prem": 0,
+        "solver": 0,
+        "heap": 3259.39,
+        "flags": 2,
+        "cam": 1
+      },
+      {
+        "t": 154036.5,
+        "dt": 39.3,
+        "work": 48,
+        "shader": 0,
+        "render": 12.9,
+        "scene": 12.3,
+        "world": 6.7,
+        "prem": 0,
+        "solver": 0,
+        "heap": 3259.39,
+        "flags": 130,
+        "cam": 1
+      },
+      {
+        "t": 153997.2,
+        "dt": 62.5,
+        "work": 47.4,
+        "shader": 0,
+        "render": 11.6,
+        "scene": 3.3,
+        "world": 5,
+        "prem": 0,
+        "solver": 0,
+        "heap": 3259.39,
+        "flags": 2,
+        "cam": 1
+      },
+      {
+        "t": 294232.1,
+        "dt": 277.8,
+        "work": 45.7,
+        "shader": 7.5,
+        "render": 25.4,
+        "scene": 0,
+        "world": 0,
+        "prem": 0,
+        "solver": 0,
+        "heap": 3153.61,
+        "flags": 163,
+        "cam": 1
+      },
+      {
+        "t": 303878.1,
+        "dt": 11.4,
+        "work": 44.7,
+        "shader": 0,
+        "render": 28.2,
+        "scene": 0.1,
+        "world": 0,
+        "prem": 0,
+        "solver": 0,
+        "heap": 4262.85,
+        "flags": 131,
+        "cam": 1
+      },
+      {
+        "t": 134781.4,
+        "dt": 18.3,
+        "work": 43.9,
+        "shader": 5.2,
+        "render": 19.9,
+        "scene": 0.1,
+        "world": 0,
+        "prem": 0,
+        "solver": 0,
+        "heap": 3092.09,
+        "flags": 195,
+        "cam": 1
+      },
+      {
+        "t": 154308.1,
+        "dt": 37.2,
+        "work": 42.2,
+        "shader": 0,
+        "render": 11.5,
+        "scene": 3.6,
+        "world": 9.9,
+        "prem": 0,
+        "solver": 0,
+        "heap": 3259.39,
+        "flags": 2,
+        "cam": 1
+      },
+      {
+        "t": 154500.3,
+        "dt": 39.1,
+        "work": 41.9,
+        "shader": 0,
+        "render": 10.7,
+        "scene": 3.2,
+        "world": 1.4,
+        "prem": 0,
+        "solver": 0,
+        "heap": 3259.39,
+        "flags": 2,
+        "cam": 1
+      },
+      {
+        "t": 312319.6,
+        "dt": 393,
+        "work": 41.6,
+        "shader": 0,
+        "render": 29.4,
+        "scene": 0,
+        "world": 0,
+        "prem": 0,
+        "solver": 0,
+        "heap": 4311.36,
+        "flags": 163,
+        "cam": 1
+      },
+      {
+        "t": 154085.5,
+        "dt": 49,
+        "work": 41.4,
+        "shader": 0,
+        "render": 15,
+        "scene": 6.8,
+        "world": 3.7,
+        "prem": 0,
+        "solver": 0,
+        "heap": 3259.39,
+        "flags": 130,
+        "cam": 1
+      },
+      {
+        "t": 153740.3,
+        "dt": 25.2,
+        "work": 41.1,
+        "shader": 0,
+        "render": 0,
+        "scene": 5.9,
+        "world": 21.2,
+        "prem": 0,
+        "solver": 0,
+        "heap": 3259.39,
+        "flags": 326,
+        "cam": 1
+      },
+      {
+        "t": 154195,
+        "dt": 58.6,
+        "work": 40.1,
+        "shader": 0,
+        "render": 12.5,
+        "scene": 3.3,
+        "world": 4.3,
+        "prem": 0,
+        "solver": 0,
+        "heap": 3259.39,
+        "flags": 2,
+        "cam": 1
+      }
+    ],
+    "linkWaitMs": {
+      "n": 147,
+      "p50": 6.9,
+      "p99": 1067,
+      "max": 1068.2,
+      "over100": 20,
+      "over1000": 3,
+      "sum": 12319.3
+    },
+    "shaderSlowMs": {
+      "n": 9,
+      "p50": 497.9,
+      "p99": 6502.5,
+      "max": 6502.5,
+      "over100": 8,
+      "over1000": 3,
+      "sum": 12216.3
+    },
+    "eventCounts": {
+      "script": 1,
+      "longtask": 312,
+      "loaf": 144,
+      "link": 634,
+      "linkwait": 147,
+      "gedit": 39,
+      "tree": 158,
+      "traffic": 1,
+      "prem": 6,
+      "phmat": 1,
+      "shaderslow": 9,
+      "boot": 9,
+      "wind": 1,
+      "freeze": 64,
+      "gc": 45,
+      "flight": 1,
+      "reveal": 1,
+      "sky": 2,
+      "say": 1,
+      "mark": 11,
+      "save": 1
+    },
+    "bench": []
+  },
+  {
+    "file": "flydiy-flightlog-20261118T050718-dwo4.json",
+    "build": "232a4d38c2d8",
+    "gpu": {
+      "vendor": "WebKit",
+      "renderer": "WebKit WebGL",
+      "unmaskedVendor": "Google Inc. (NVIDIA)",
+      "unmaskedRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "maxTex": 16384
+    },
+    "canvas": {
+      "w": 640,
+      "h": 900,
+      "cssW": 640,
+      "cssH": 900,
+      "pixelRatio": 1
+    },
+    "gfx": {
+      "preset": "gamer",
+      "build": "gamer",
+      "pv": 10,
+      "fps": 30,
+      "fpsOwn": false,
+      "ground": "far1",
+      "scale": 1,
+      "cover": "full",
+      "scenery": "full",
+      "drawDist": "vis",
+      "terrain": 1,
+      "aa": "msaa",
+      "density": 128,
+      "bands": "mid",
+      "shadows": "full",
+      "canopy": "on",
+      "rails": "on",
+      "poles": "on",
+      "glare": "on",
+      "sway": "on",
+      "mist": "land",
+      "clouds": "half",
+      "water": "simple",
+      "mirror": "auto",
+      "lighting": "sunset",
+      "tone": "cineon",
+      "exposure": 1,
+      "colour": "managed",
+      "bloom": "soft",
+      "look": "off",
+      "lens": "off",
+      "rays": "off",
+      "ao": "off",
+      "eye": "off",
+      "compositing": "linear",
+      "own": false,
+      "hw": null,
+      "fmist": "on",
+      "town": "all"
+    },
+    "frames": 28428,
+    "firstGarageGoneMs": 148445.9,
+    "bootT0": 223.19999998807907,
+    "bootSteps": [
+      {
+        "k": "run",
+        "t": 5393,
+        "set": "garage",
+        "steps": 24
+      },
+      {
+        "k": "step",
+        "t": 5402,
+        "id": "treeBins",
+        "ms": 2,
+        "programs": 0
+      },
+      {
+        "k": "step",
+        "t": 5421,
+        "id": "aircraft",
+        "ms": 614,
+        "programs": 0
+      },
+      {
+        "k": "step",
+        "t": 6039,
+        "id": "garage",
+        "ms": 523,
+        "programs": 2
+      },
+      {
+        "k": "step",
+        "t": 6595,
+        "id": "editor",
+        "ms": 177,
+        "programs": 2
+      },
+      {
+        "k": "step",
+        "t": 6915,
+        "id": "seed",
+        "ms": 1084,
+        "programs": 2
+      },
+      {
+        "k": "step",
+        "t": 8086,
+        "id": "world",
+        "ms": 25023,
+        "programs": 13
+      },
+      {
+        "k": "step",
+        "t": 33815,
+        "id": "town",
+        "ms": 1928,
+        "programs": 34
+      },
+      {
+        "k": "step",
+        "t": 35752,
+        "id": "parking",
+        "ms": 101,
+        "programs": 34
+      },
+      {
+        "k": "step",
+        "t": 35858,
+        "id": "trees",
+        "ms": 0,
+        "programs": 34
+      },
+      {
+        "k": "step",
+        "t": 35863,
+        "id": "ring",
+        "ms": 826,
+        "programs": 38
+      },
+      {
+        "k": "step",
+        "t": 36694,
+        "id": "settle",
+        "ms": 15669,
+        "programs": 108
+      },
+      {
+        "k": "step",
+        "t": 52368,
+        "id": "parked",
+        "ms": 4040,
+        "programs": 108
+      },
+      {
+        "k": "step",
+        "t": 56530,
+        "id": "snapshot",
+        "ms": 762,
+        "programs": 116
+      },
+      {
+        "k": "step",
+        "t": 57305,
+        "id": "bake",
+        "ms": 1113,
+        "programs": 126
+      },
+      {
+        "k": "step",
+        "t": 58419,
+        "id": "spec",
+        "ms": 522,
+        "programs": 127
+      },
+      {
+        "k": "step",
+        "t": 58953,
+        "id": "restore",
+        "ms": 7,
+        "programs": 128
+      },
+      {
+        "k": "step",
+        "t": 58972,
+        "id": "images",
+        "ms": 102,
+        "programs": 130
+      },
+      {
+        "k": "step",
+        "t": 59076,
+        "id": "upload",
+        "ms": 1571,
+        "programs": 139
+      },
+      {
+        "k": "step",
+        "t": 60651,
+        "id": "worldCompile",
+        "ms": 60266,
+        "programs": 445
+      },
+      {
+        "k": "step",
+        "t": 120922,
+        "id": "compile",
+        "ms": 14519,
+        "programs": 561
+      },
+      {
+        "k": "step",
+        "t": 135448,
+        "id": "firstFrame",
+        "ms": 5860,
+        "programs": 588
+      },
+      {
+        "k": "step",
+        "t": 141324,
+        "id": "frames",
+        "ms": 5704,
+        "programs": 600
+      },
+      {
+        "k": "step",
+        "t": 147060,
+        "id": "craft",
+        "ms": 498,
+        "programs": 602
+      },
+      {
+        "k": "step",
+        "t": 147568,
+        "id": "recheck",
+        "ms": 566,
+        "programs": 603
+      },
+      {
+        "k": "ready",
+        "t": 148182
+      },
+      {
+        "k": "gone",
+        "t": 148182
+      },
+      {
+        "k": "run",
+        "t": 157045,
+        "set": "rollout",
+        "steps": 1
+      },
+      {
+        "k": "step",
+        "t": 157048,
+        "id": "restore",
+        "ms": 2,
+        "programs": 603
+      },
+      {
+        "k": "ready",
+        "t": 157131
+      },
+      {
+        "k": "gone",
+        "t": 157131
+      },
+      {
+        "k": "run",
+        "t": 163637,
+        "set": "garage",
+        "steps": 3
+      },
+      {
+        "k": "step",
+        "t": 163673,
+        "id": "shed",
+        "ms": 25
+      },
+      {
+        "k": "step",
+        "t": 163747,
+        "id": "board",
+        "ms": 3
+      },
+      {
+        "k": "step",
+        "t": 163818,
+        "id": "frames",
+        "ms": 31
+      },
+      {
+        "k": "ready",
+        "t": 163866
+      },
+      {
+        "k": "gone",
+        "t": 163866
+      }
+    ],
+    "groups": {
+      "garage": {
+        "intervals": {
+          "n": 27673,
+          "p50": 7,
+          "p99": 11.5,
+          "max": 5640.4,
+          "over100": 59,
+          "over1000": 1,
+          "sum": 203978.1
+        },
+        "work": {
+          "n": 27673,
+          "p50": 6.7,
+          "p99": 9.4,
+          "max": 5607.8,
+          "over100": 1,
+          "over1000": 1,
+          "sum": 173150.8
+        },
+        "over1s_shaderDominated": 1,
+        "heapMB": {
+          "n": 27673,
+          "p50": 3146.42,
+          "p99": 5169.67,
+          "max": 5370.9,
+          "over100": 27673,
+          "over1000": 27673,
+          "sum": 103457953.5
+        }
+      },
+      "world": {
+        "intervals": {
+          "n": 259,
+          "p50": 26,
+          "p99": 52.1,
+          "max": 79.7,
+          "over100": 0,
+          "over1000": 0,
+          "sum": 6523.1
+        },
+        "work": {
+          "n": 259,
+          "p50": 21,
+          "p99": 54.4,
+          "max": 67,
+          "over100": 0,
+          "over1000": 0,
+          "sum": 6262.9
+        },
+        "over1s_shaderDominated": 0,
+        "heapMB": {
+          "n": 259,
+          "p50": 3277.93,
+          "p99": 3310.42,
+          "max": 3310.42,
+          "over100": 259,
+          "over1000": 259,
+          "sum": 845485.3
+        }
+      },
+      "cockpit": {
+        "intervals": null,
+        "work": null,
+        "over1s_shaderDominated": 0,
+        "heapMB": null
+      }
+    },
+    "worstWorkFrames": [
+      {
+        "t": 339055.3,
+        "dt": 7,
+        "work": 5607.8,
+        "shader": 5541.5,
+        "render": 66.1,
+        "scene": 0,
+        "world": 0,
+        "prem": 0,
+        "solver": 0,
+        "heap": 5132.58,
+        "flags": 131,
+        "cam": 1
+      },
+      {
+        "t": 147269.9,
+        "dt": 1.7,
+        "work": 372.4,
+        "shader": 365.6,
+        "render": 0,
+        "scene": 0,
+        "world": 0,
+        "prem": 0,
+        "solver": 0,
+        "heap": 3149.82,
+        "flags": 327,
+        "cam": 1
+      },
+      {
+        "t": 135673.5,
+        "dt": null,
+        "work": 267.3,
+        "shader": 152.1,
+        "render": 87,
+        "scene": 1.5,
+        "world": 0.3,
+        "prem": 0,
+        "solver": 0,
+        "heap": 3107.24,
+        "flags": 67,
+        "cam": 1
+      },
+      {
+        "t": 147777.1,
+        "dt": 31.7,
+        "work": 209.4,
+        "shader": 0,
+        "render": 127.2,
+        "scene": 0.1,
+        "world": 0,
+        "prem": 0,
+        "solver": 0,
+        "heap": 3149.82,
+        "flags": 67,
+        "cam": 1
+      },
+      {
+        "t": 157350.3,
+        "dt": 45.9,
+        "work": 67,
+        "shader": 0,
+        "render": 14.5,
+        "scene": 12.2,
+        "world": 18.5,
+        "prem": 0,
+        "solver": 0,
+        "heap": 3195.94,
+        "flags": 2,
+        "cam": 1
+      },
+      {
+        "t": 136569.3,
+        "dt": 31.8,
+        "work": 63.8,
+        "shader": 18,
+        "render": 18.1,
+        "scene": 0.2,
+        "world": 0,
+        "prem": 0,
+        "solver": 0,
+        "heap": 3107.24,
+        "flags": 195,
+        "cam": 1
+      },
+      {
+        "t": 157519,
+        "dt": 45.5,
+        "work": 62,
+        "shader": 0,
+        "render": 17.2,
+        "scene": 18,
+        "world": 3.9,
+        "prem": 0,
+        "solver": 0,
+        "heap": 3195.94,
+        "flags": 130,
+        "cam": 1
+      },
+      {
+        "t": 147150,
+        "dt": 26.1,
+        "work": 56.7,
+        "shader": 25.3,
+        "render": 10.4,
+        "scene": 2.5,
+        "world": 0,
+        "prem": 0,
+        "solver": 0,
+        "heap": 3149.82,
+        "flags": 195,
+        "cam": 1
+      },
+      {
+        "t": 157423.9,
+        "dt": 73.6,
+        "work": 54.4,
+        "shader": 0,
+        "render": 10,
+        "scene": 12.9,
+        "world": 14.5,
+        "prem": 0,
+        "solver": 0,
+        "heap": 3195.94,
+        "flags": 2,
+        "cam": 1
+      },
+      {
+        "t": 312187.5,
+        "dt": 15.6,
+        "work": 48.2,
+        "shader": 0,
+        "render": 44.4,
+        "scene": 0.2,
+        "world": 0,
+        "prem": 0,
+        "solver": 0,
+        "heap": 4332.19,
+        "flags": 3,
+        "cam": 1
+      },
+      {
+        "t": 135668.7,
+        "dt": -4.8,
+        "work": 45.7,
+        "shader": 16.6,
+        "render": 13.1,
+        "scene": 0.2,
+        "world": 0.1,
+        "prem": 0,
+        "solver": 0,
+        "heap": 3107.24,
+        "flags": 67,
+        "cam": 1
+      },
+      {
+        "t": 299902.9,
+        "dt": 16.2,
+        "work": 45.6,
+        "shader": 0,
+        "render": 41.9,
+        "scene": 0,
+        "world": 0,
+        "prem": 0,
+        "solver": 0,
+        "heap": 3048.58,
+        "flags": 3,
+        "cam": 1
+      },
+      {
+        "t": 157473.5,
+        "dt": 49.6,
+        "work": 45.3,
+        "shader": 0,
+        "render": 13.3,
+        "scene": 3.3,
+        "world": 11.5,
+        "prem": 0.1,
+        "solver": 0,
+        "heap": 3195.94,
+        "flags": 130,
+        "cam": 1
+      },
+      {
+        "t": 158258.8,
+        "dt": 52.1,
+        "work": 45.3,
+        "shader": 0,
+        "render": 13.8,
+        "scene": 4.1,
+        "world": 1.4,
+        "prem": 0,
+        "solver": 0,
+        "heap": 3195.94,
+        "flags": 2,
+        "cam": 1
+      },
+      {
+        "t": 306150.7,
+        "dt": 2.8,
+        "work": 45.3,
+        "shader": 0,
+        "render": 41.5,
+        "scene": 0,
+        "world": 0.1,
+        "prem": 0,
+        "solver": 0,
+        "heap": 4027.41,
+        "flags": 3,
+        "cam": 1
+      },
+      {
+        "t": 158037,
+        "dt": 44.9,
+        "work": 43.9,
+        "shader": 0,
+        "render": 10.6,
+        "scene": 3.2,
+        "world": 1.5,
+        "prem": 0,
+        "solver": 0,
+        "heap": 3195.94,
+        "flags": 130,
+        "cam": 1
+      },
+      {
+        "t": 157956.3,
+        "dt": 39.7,
+        "work": 43.7,
+        "shader": 0,
+        "render": 10.9,
+        "scene": 5.9,
+        "world": 1.8,
+        "prem": 0,
+        "solver": 0,
+        "heap": 3195.94,
+        "flags": 2,
+        "cam": 1
+      },
+      {
+        "t": 157672.3,
+        "dt": 40,
+        "work": 43.2,
+        "shader": 0,
+        "render": 12.1,
+        "scene": 3.7,
+        "world": 11.7,
+        "prem": 0.1,
+        "solver": 0,
+        "heap": 3195.94,
+        "flags": 130,
+        "cam": 1
+      },
+      {
+        "t": 157710.3,
+        "dt": 38,
+        "work": 42,
+        "shader": 0,
+        "render": 10.9,
+        "scene": 6.3,
+        "world": 4.4,
+        "prem": 0,
+        "solver": 0,
+        "heap": 3195.94,
+        "flags": 130,
+        "cam": 1
+      },
+      {
+        "t": 157269.5,
+        "dt": 24.8,
+        "work": 41.9,
+        "shader": 0,
+        "render": 0,
+        "scene": 7.3,
+        "world": 20.4,
+        "prem": 0,
+        "solver": 0,
+        "heap": 3195.94,
+        "flags": 326,
+        "cam": 1
+      }
+    ],
+    "linkWaitMs": {
+      "n": 161,
+      "p50": 6.1,
+      "p99": 944.4,
+      "max": 1066.2,
+      "over100": 20,
+      "over1000": 1,
+      "sum": 11433.5
+    },
+    "shaderSlowMs": {
+      "n": 10,
+      "p50": 503.6,
+      "p99": 5548.1,
+      "max": 5548.1,
+      "over100": 9,
+      "over1000": 3,
+      "sum": 11387.2
+    },
+    "eventCounts": {
+      "script": 1,
+      "longtask": 304,
+      "loaf": 144,
+      "link": 637,
+      "linkwait": 161,
+      "gedit": 39,
+      "tree": 158,
+      "traffic": 1,
+      "prem": 5,
+      "phmat": 1,
+      "shaderslow": 10,
+      "boot": 9,
+      "freeze": 67,
+      "wind": 1,
+      "gc": 42,
+      "flight": 1,
+      "reveal": 1,
+      "sky": 2,
+      "say": 1,
+      "mark": 11,
+      "bench": 1,
+      "save": 1
+    },
+    "bench": [
+      {
+        "scenario": null,
+        "file": null,
+        "runner": "ingame",
+        "run": {
+          "scenario": null,
+          "what": null,
+          "plane": null,
+          "build": null,
+          "from": null,
+          "to": null,
+          "persona": null,
+          "at": "2026-11-18T05:07:20.760Z"
+        },
+        "device": {
+          "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "preset": "gamer",
+          "profile": "desktop",
+          "garageOnly": false,
+          "screen": [
+            800,
+            600
+          ],
+          "canvas": [
+            640,
+            900
+          ],
+          "load": {
+            "sw": true,
+            "transferKB": 18241,
+            "type": "reload"
+          },
+          "dpr": 1,
+          "cores": 24,
+          "memGB": 32,
+          "build": "232a4d38c2d8"
+        },
+        "loads": {
+          "cold": {
+            "pass": 1,
+            "source": {
+              "sw": true,
+              "transferKB": 18241
+            },
+            "toGarage": {
+              "ms": 129330,
+              "s": 129.3,
+              "ok": false,
+              "from": "the page load",
+              "aimMs": 20000,
+              "phases": {
+                "shaders": {
+                  "ms": 61097,
+                  "steps": 2,
+                  "compiled": 583,
+                  "bar": {
+                    "total": 89
+                  }
+                },
+                "assets": {
+                  "ms": 1574,
+                  "steps": 2,
+                  "fetched": 250,
+                  "KB": 599,
+                  "bodyKB": 71799,
+                  "spanMs": 855,
+                  "cachedShare": 98
+                },
+                "world": {
+                  "ms": 34294,
+                  "steps": 5
+                },
+                "settle": {
+                  "ms": 14541,
+                  "steps": 1
+                },
+                "impostors": {
+                  "ms": 1026,
+                  "steps": 1
+                },
+                "other": {
+                  "ms": 10075,
+                  "steps": 12
+                }
+              }
+            },
+            "toWorld": {
+              "ms": 8219,
+              "s": 8.2,
+              "ok": true,
+              "flew": true,
+              "phases": {
+                "shaders": {
+                  "ms": 0,
+                  "steps": 0,
+                  "compiled": 0
+                },
+                "assets": {
+                  "ms": 0,
+                  "steps": 0,
+                  "fetched": 0,
+                  "KB": 0,
+                  "bodyKB": 0,
+                  "spanMs": 0,
+                  "cachedShare": null
+                },
+                "world": {
+                  "ms": 0,
+                  "steps": 0
+                },
+                "settle": {
+                  "ms": 0,
+                  "steps": 0
+                },
+                "impostors": {
+                  "ms": 0,
+                  "steps": 0
+                },
+                "other": {
+                  "ms": 2,
+                  "steps": 1
+                }
+              }
+            },
+            "worldToGarage": {
+              "ms": 125081,
+              "s": 125.1,
+              "ok": false,
+              "phases": {
+                "shaders": {
+                  "ms": 32,
+                  "steps": 1,
+                  "compiled": 3
+                },
+                "assets": {
+                  "ms": 0,
+                  "steps": 0,
+                  "fetched": 0,
+                  "KB": 0,
+                  "bodyKB": 0,
+                  "spanMs": 0,
+                  "cachedShare": null
+                },
+                "world": {
+                  "ms": 27,
+                  "steps": 1
+                },
+                "settle": {
+                  "ms": 0,
+                  "steps": 0
+                },
+                "impostors": {
+                  "ms": 0,
+                  "steps": 0
+                },
+                "other": {
+                  "ms": 3,
+                  "steps": 1
+                }
+              }
+            }
+          },
+          "warm": {
+            "pass": 2,
+            "source": {
+              "sw": true,
+              "transferKB": 18241
+            },
+            "toGarage": {
+              "ms": 148635,
+              "s": 148.6,
+              "ok": false,
+              "from": "the page load",
+              "aimMs": 20000,
+              "phases": {
+                "shaders": {
+                  "ms": 20223,
+                  "steps": 2,
+                  "compiled": 603,
+                  "bar": {
+                    "total": 72
+                  }
+                },
+                "assets": {
+                  "ms": 1673,
+                  "steps": 2,
+                  "fetched": 250,
+                  "KB": 599,
+                  "bodyKB": 71722,
+                  "spanMs": 826,
+                  "cachedShare": 98
+                },
+                "world": {
+                  "ms": 88144,
+                  "steps": 5
+                },
+                "settle": {
+                  "ms": 15669,
+                  "steps": 1
+                },
+                "impostors": {
+                  "ms": 1113,
+                  "steps": 1
+                },
+                "other": {
+                  "ms": 14655,
+                  "steps": 12
+                }
+              }
+            },
+            "toWorld": {
+              "ms": 8187,
+              "s": 8.2,
+              "ok": true,
+              "flew": true,
+              "phases": {
+                "shaders": {
+                  "ms": 0,
+                  "steps": 0,
+                  "compiled": 0
+                },
+                "assets": {
+                  "ms": 0,
+                  "steps": 0,
+                  "fetched": 0,
+                  "KB": 0,
+                  "bodyKB": 0,
+                  "spanMs": 0,
+                  "cachedShare": null
+                },
+                "world": {
+                  "ms": 0,
+                  "steps": 0
+                },
+                "settle": {
+                  "ms": 0,
+                  "steps": 0
+                },
+                "impostors": {
+                  "ms": 0,
+                  "steps": 0
+                },
+                "other": {
+                  "ms": 2,
+                  "steps": 1
+                }
+              }
+            },
+            "worldToGarage": {
+              "ms": 125072,
+              "s": 125.1,
+              "ok": false,
+              "phases": {
+                "shaders": {
+                  "ms": 31,
+                  "steps": 1,
+                  "compiled": 3
+                },
+                "assets": {
+                  "ms": 0,
+                  "steps": 0,
+                  "fetched": 0,
+                  "KB": 0,
+                  "bodyKB": 0,
+                  "spanMs": 0,
+                  "cachedShare": null
+                },
+                "world": {
+                  "ms": 25,
+                  "steps": 1
+                },
+                "settle": {
+                  "ms": 0,
+                  "steps": 0
+                },
+                "impostors": {
+                  "ms": 0,
+                  "steps": 0
+                },
+                "other": {
+                  "ms": 3,
+                  "steps": 1
+                }
+              }
+            }
+          },
+          "targets": {
+            "garageAimMs": 20000,
+            "maxMs": 30000
+          },
+          "note": "cold = the first launch as the browser had it cached (its source: sw / transferKB); a true cold: clear the site's cache first"
+        },
+        "boot": {
+          "garageMs": 148635,
+          "loading": {
+            "n": 17740,
+            "p50": 7.1,
+            "p99": 14.8,
+            "max": 63.8,
+            "orange35": 13,
+            "over50": 4,
+            "over100": 0,
+            "freeze250": 0,
+            "over1s": 0,
+            "even": 98.9,
+            "fps": 140.8
+          },
+          "long": {
+            "frames": [
+              [
+                5621,
+                442
+              ],
+              [
+                6257,
+                506
+              ],
+              [
+                6774,
+                511
+              ],
+              [
+                7064,
+                246
+              ],
+              [
+                7401,
+                338
+              ],
+              [
+                7506,
+                105
+              ],
+              [
+                8250,
+                744
+              ],
+              [
+                10698,
+                2448
+              ],
+              [
+                10849,
+                151
+              ],
+              [
+                11314,
+                450
+              ],
+              [
+                11737,
+                423
+              ],
+              [
+                12057,
+                320
+              ],
+              [
+                12652,
+                103
+              ],
+              [
+                13167,
+                130
+              ],
+              [
+                13980,
+                311
+              ],
+              [
+                14186,
+                196
+              ],
+              [
+                16423,
+                2165
+              ],
+              [
+                16553,
+                130
+              ],
+              [
+                16679,
+                126
+              ],
+              [
+                21745,
+                116
+              ],
+              [
+                24904,
+                101
+              ],
+              [
+                26875,
+                814
+              ],
+              [
+                27121,
+                230
+              ],
+              [
+                27288,
+                163
+              ],
+              [
+                27507,
+                131
+              ],
+              [
+                28748,
+                559
+              ],
+              [
+                29198,
+                116
+              ],
+              [
+                29486,
+                278
+              ],
+              [
+                31106,
+                245
+              ],
+              [
+                31362,
+                256
+              ],
+              [
+                31462,
+                100
+              ],
+              [
+                31585,
+                122
+              ],
+              [
+                33292,
+                672
+              ],
+              [
+                34031,
+                698
+              ],
+              [
+                34222,
+                167
+              ],
+              [
+                34426,
+                106
+              ],
+              [
+                37232,
+                315
+              ],
+              [
+                37352,
+                118
+              ],
+              [
+                37699,
+                255
+              ],
+              [
+                37814,
+                115
+              ],
+              [
+                37977,
+                164
+              ],
+              [
+                38194,
+                116
+              ],
+              [
+                38337,
+                133
+              ],
+              [
+                38937,
+                106
+              ],
+              [
+                39449,
+                371
+              ],
+              [
+                40025,
+                128
+              ],
+              [
+                56718,
+                4127
+              ],
+              [
+                57061,
+                331
+              ],
+              [
+                57286,
+                189
+              ],
+              [
+                57501,
+                215
+              ],
+              [
+                59154,
+                510
+              ],
+              [
+                59295,
+                110
+              ],
+              [
+                59400,
+                104
+              ],
+              [
+                59527,
+                128
+              ],
+              [
+                61074,
+                200
+              ],
+              [
+                124517,
+                114
+              ],
+              [
+                133123,
+                297
+              ],
+              [
+                135984,
+                316
+              ],
+              [
+                141846,
+                305
+              ],
+              [
+                144081,
+                1600
+              ],
+              [
+                144229,
+                147
+              ],
+              [
+                144408,
+                176
+              ],
+              [
+                144816,
+                322
+              ],
+              [
+                145362,
+                541
+              ],
+              [
+                146141,
+                778
+              ],
+              [
+                146401,
+                140
+              ],
+              [
+                146540,
+                124
+              ],
+              [
+                146698,
+                142
+              ],
+              [
+                146829,
+                130
+              ],
+              [
+                147006,
+                175
+              ],
+              [
+                147743,
+                473
+              ],
+              [
+                148055,
+                278
+              ],
+              [
+                148355,
+                292
+              ],
+              [
+                151838,
+                199
+              ]
+            ],
+            "tasks": [
+              {
+                "at": 228,
+                "ms": 288,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 1995,
+                "ms": 328,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 2333,
+                "ms": 898,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 3242,
+                "ms": 1935,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 5179,
+                "ms": 442,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 5763,
+                "ms": 494,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 6263,
+                "ms": 524,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 6818,
+                "ms": 177,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 7138,
+                "ms": 244,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 7518,
+                "ms": 703,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 8309,
+                "ms": 2380,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 10745,
+                "ms": 114,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 10872,
+                "ms": 445,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 11325,
+                "ms": 402,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 11741,
+                "ms": 305,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 12552,
+                "ms": 104,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 13037,
+                "ms": 140,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 13668,
+                "ms": 316,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 13990,
+                "ms": 198,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 14283,
+                "ms": 2153,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 21629,
+                "ms": 119,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 24803,
+                "ms": 107,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 26060,
+                "ms": 826,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 26898,
+                "ms": 225,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 27129,
+                "ms": 167,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 27375,
+                "ms": 138,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 27647,
+                "ms": 106,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 27758,
+                "ms": 103,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 28189,
+                "ms": 571,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 28970,
+                "ms": 107,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 29082,
+                "ms": 121,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 29208,
+                "ms": 287,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 30411,
+                "ms": 110,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 30873,
+                "ms": 238,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 31133,
+                "ms": 230,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 32619,
+                "ms": 673,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 33336,
+                "ms": 700,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 34056,
+                "ms": 164,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 35854,
+                "ms": 111,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 36917,
+                "ms": 312,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 37246,
+                "ms": 107,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 37451,
+                "ms": 260,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 38080,
+                "ms": 117,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 38204,
+                "ms": 134,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 39077,
+                "ms": 374,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 52591,
+                "ms": 4043,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 56753,
+                "ms": 297,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 57104,
+                "ms": 191,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 57325,
+                "ms": 172,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 58642,
+                "ms": 522,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 59195,
+                "ms": 102,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 59299,
+                "ms": 106,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 60745,
+                "ms": 102,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 60874,
+                "ms": 210,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 124402,
+                "ms": 122,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 132827,
+                "ms": 306,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 135671,
+                "ms": 270,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 141548,
+                "ms": 290,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 142489,
+                "ms": 1578,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 144098,
+                "ms": 120,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 144244,
+                "ms": 161,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 144505,
+                "ms": 303,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 144833,
+                "ms": 517,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 145373,
+                "ms": 771,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 146270,
+                "ms": 134,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 146425,
+                "ms": 120,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 146566,
+                "ms": 121,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 146699,
+                "ms": 120,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 146842,
+                "ms": 157,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 147371,
+                "ms": 374,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 147852,
+                "ms": 210,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 148073,
+                "ms": 284,
+                "name": "self",
+                "by": "window unknown"
+              },
+              {
+                "at": 151683,
+                "ms": 164,
+                "name": "self",
+                "by": "window unknown"
+              }
+            ]
+          }
+        },
+        "garage": {
+          "sliders": [
+            {
+              "id": "p_topRound",
+              "p50": 407.5,
+              "max": 525.6,
+              "ok": false
+            },
+            {
+              "id": "p_botRound",
+              "p50": 413.1,
+              "max": 458.6,
+              "ok": false
+            },
+            {
+              "id": "p_roofY",
+              "p50": 402.1,
+              "max": 441.5,
+              "ok": false
+            },
+            {
+              "id": "p_keelY",
+              "p50": 412,
+              "max": 533.2,
+              "ok": false
+            }
+          ],
+          "menu": [
+            {
+              "row": "map",
+              "firstFrameMs": 17,
+              "max": 28.1,
+              "over100": 0,
+              "long": [],
+              "ok": true
+            },
+            {
+              "row": "gCamera",
+              "firstFrameMs": 20,
+              "max": 41.8,
+              "over100": 0,
+              "long": [],
+              "ok": true
+            },
+            {
+              "row": "gDisplay",
+              "firstFrameMs": 20,
+              "max": 12.3,
+              "over100": 0,
+              "long": [],
+              "ok": true
+            },
+            {
+              "row": "gNight",
+              "firstFrameMs": 28,
+              "max": 24.6,
+              "over100": 0,
+              "long": [],
+              "ok": true
+            },
+            {
+              "row": "gLegend",
+              "firstFrameMs": 19,
+              "max": 12.6,
+              "over100": 0,
+              "long": [],
+              "ok": true
+            },
+            {
+              "row": "gStudio",
+              "firstFrameMs": 5653,
+              "max": 5640.4,
+              "over100": 1,
+              "long": [
+                {
+                  "at": 339101,
+                  "ms": 5609,
+                  "name": "self",
+                  "by": "window unknown"
+                }
+              ],
+              "ok": false
+            },
+            {
+              "row": "controls",
+              "firstFrameMs": 17,
+              "max": 20.8,
+              "over100": 0,
+              "long": [],
+              "ok": true
+            },
+            {
+              "row": "graphics",
+              "firstFrameMs": 11,
+              "max": 18.8,
+              "over100": 0,
+              "long": [],
+              "ok": true
+            },
+            {
+              "row": "sound",
+              "firstFrameMs": 14,
+              "max": 9.9,
+              "over100": 0,
+              "long": [],
+              "ok": true
+            }
+          ]
+        },
+        "crash": null,
+        "end": {
+          "ok": true,
+          "passed": 0,
+          "of": 0,
+          "at": "2026-11-18T05:13:14.341Z"
+        },
+        "steps": []
+      }
+    ]
+  },
+  {
+    "file": "flydiy-flightlog-20261118T195107-3x3o (1).json",
+    "build": "48a71176c5a6",
+    "gpu": {
+      "vendor": "WebKit",
+      "renderer": "WebKit WebGL",
+      "unmaskedVendor": "Google Inc. (NVIDIA)",
+      "unmaskedRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "maxTex": 16384
+    },
+    "canvas": {
+      "w": 4160,
+      "h": 1271,
+      "cssW": 4160,
+      "cssH": 1271,
+      "pixelRatio": 1
+    },
+    "gfx": {
+      "preset": "gamer",
+      "build": "gamer",
+      "pv": 10,
+      "fps": 30,
+      "fpsOwn": false,
+      "ground": "far1",
+      "scale": 1,
+      "cover": "full",
+      "scenery": "full",
+      "drawDist": "vis",
+      "terrain": 1,
+      "aa": "msaa",
+      "density": 128,
+      "bands": "mid",
+      "shadows": "full",
+      "canopy": "on",
+      "rails": "on",
+      "poles": "on",
+      "glare": "on",
+      "sway": "on",
+      "mist": "land",
+      "clouds": "half",
+      "water": "simple",
+      "mirror": "auto",
+      "lighting": "sunset",
+      "tone": "cineon",
+      "exposure": 1,
+      "colour": "managed",
+      "bloom": "soft",
+      "look": "off",
+      "lens": "off",
+      "rays": "off",
+      "ao": "off",
+      "eye": "off",
+      "compositing": "linear",
+      "own": true,
+      "hw": null,
+      "fmist": "on",
+      "lawn": "auto",
+      "town": "all",
+      "ctlstrip": "on"
+    },
+    "frames": 73960,
+    "firstGarageGoneMs": 392757,
+    "bootT0": 24974.599999999627,
+    "bootSteps": [
+      {
+        "k": "run",
+        "t": 24878,
+        "set": "garage",
+        "steps": 24
+      },
+      {
+        "k": "step",
+        "t": 24889,
+        "id": "treeBins",
+        "ms": 2,
+        "programs": 0
+      },
+      {
+        "k": "step",
+        "t": 24918,
+        "id": "aircraft",
+        "ms": 2470,
+        "programs": 0
+      },
+      {
+        "k": "step",
+        "t": 27468,
+        "id": "garage",
+        "ms": 795,
+        "programs": 2
+      },
+      {
+        "k": "step",
+        "t": 28288,
+        "id": "editor",
+        "ms": 157,
+        "programs": 2
+      },
+      {
+        "k": "step",
+        "t": 29545,
+        "id": "seed",
+        "ms": 921,
+        "programs": 2
+      },
+      {
+        "k": "step",
+        "t": 30540,
+        "id": "world",
+        "ms": 41827,
+        "programs": 13
+      },
+      {
+        "k": "step",
+        "t": 75524,
+        "id": "town",
+        "ms": 2772,
+        "programs": 30
+      },
+      {
+        "k": "step",
+        "t": 78322,
+        "id": "parking",
+        "ms": 10521,
+        "programs": 52
+      },
+      {
+        "k": "step",
+        "t": 88852,
+        "id": "trees",
+        "ms": 0,
+        "programs": 52
+      },
+      {
+        "k": "step",
+        "t": 88857,
+        "id": "ring",
+        "ms": 4921,
+        "programs": 68
+      },
+      {
+        "k": "step",
+        "t": 93784,
+        "id": "settle",
+        "ms": 24650,
+        "programs": 103
+      },
+      {
+        "k": "step",
+        "t": 118444,
+        "id": "parked",
+        "ms": 5102,
+        "programs": 103
+      },
+      {
+        "k": "step",
+        "t": 123728,
+        "id": "snapshot",
+        "ms": 1681,
+        "programs": 118
+      },
+      {
+        "k": "step",
+        "t": 125431,
+        "id": "bake",
+        "ms": 34097,
+        "programs": 146
+      },
+      {
+        "k": "step",
+        "t": 159536,
+        "id": "spec",
+        "ms": 508,
+        "programs": 148
+      },
+      {
+        "k": "step",
+        "t": 160370,
+        "id": "restore",
+        "ms": 11,
+        "programs": 148
+      },
+      {
+        "k": "step",
+        "t": 160384,
+        "id": "images",
+        "ms": 43,
+        "programs": 148
+      },
+      {
+        "k": "step",
+        "t": 160428,
+        "id": "upload",
+        "ms": 3467,
+        "programs": 156
+      },
+      {
+        "k": "step",
+        "t": 163903,
+        "id": "worldCompile",
+        "ms": 29819,
+        "programs": 270
+      },
+      {
+        "k": "step",
+        "t": 193748,
+        "id": "compile",
+        "ms": 80212,
+        "programs": 430
+      },
+      {
+        "k": "step",
+        "t": 273972,
+        "id": "firstFrame",
+        "ms": 45205,
+        "programs": 433
+      },
+      {
+        "k": "step",
+        "t": 319272,
+        "id": "frames",
+        "ms": 186921,
+        "programs": 510
+      },
+      {
+        "k": "fail",
+        "t": 350483,
+        "reason": "hard timeout",
+        "missing": [],
+        "failed": []
+      },
+      {
+        "k": "gone",
+        "t": 350483
+      },
+      {
+        "k": "step",
+        "t": 510396,
+        "id": "craft",
+        "ms": 17511,
+        "programs": 535
+      },
+      {
+        "k": "step",
+        "t": 530275,
+        "id": "recheck",
+        "ms": 288,
+        "programs": 536
+      },
+      {
+        "k": "run",
+        "t": 677469,
+        "set": "rollout",
+        "steps": 5
+      },
+      {
+        "k": "step",
+        "t": 677515,
+        "id": "snapshot",
+        "ms": 373,
+        "programs": 535
+      },
+      {
+        "k": "step",
+        "t": 677898,
+        "id": "bake",
+        "ms": 3159,
+        "programs": 529
+      },
+      {
+        "k": "step",
+        "t": 681064,
+        "id": "spec",
+        "ms": 385,
+        "programs": 529
+      },
+      {
+        "k": "step",
+        "t": 683793,
+        "id": "craft",
+        "ms": 4332,
+        "programs": 534
+      },
+      {
+        "k": "step",
+        "t": 688133,
+        "id": "shedWarm",
+        "ms": 16,
+        "programs": 534
+      },
+      {
+        "k": "ready",
+        "t": 688188
+      },
+      {
+        "k": "gone",
+        "t": 688189
+      },
+      {
+        "k": "run",
+        "t": 711401,
+        "set": "rollout",
+        "steps": 1
+      },
+      {
+        "k": "step",
+        "t": 711465,
+        "id": "restore",
+        "ms": 3,
+        "programs": 531
+      },
+      {
+        "k": "ready",
+        "t": 711593
+      },
+      {
+        "k": "gone",
+        "t": 711593
+      },
+      {
+        "k": "run",
+        "t": 790059,
+        "set": "garage",
+        "steps": 3
+      },
+      {
+        "k": "step",
+        "t": 790096,
+        "id": "shed",
+        "ms": 3770
+      },
+      {
+        "k": "step",
+        "t": 810598,
+        "id": "board",
+        "ms": 5
+      },
+      {
+        "k": "step",
+        "t": 810681,
+        "id": "frames",
+        "ms": 4206
+      },
+      {
+        "k": "ready",
+        "t": 815035
+      },
+      {
+        "k": "gone",
+        "t": 815035
+      },
+      {
+        "k": "run",
+        "t": 895900,
+        "set": "rollout",
+        "steps": 4
+      },
+      {
+        "k": "step",
+        "t": 895911,
+        "id": "bake",
+        "ms": 1831,
+        "programs": 531
+      },
+      {
+        "k": "step",
+        "t": 898060,
+        "id": "spec",
+        "ms": 367,
+        "programs": 531
+      },
+      {
+        "k": "step",
+        "t": 898444,
+        "id": "craft",
+        "ms": 447,
+        "programs": 536
+      },
+      {
+        "k": "step",
+        "t": 898898,
+        "id": "shedWarm",
+        "ms": 23,
+        "programs": 536
+      },
+      {
+        "k": "ready",
+        "t": 898961
+      },
+      {
+        "k": "gone",
+        "t": 898961
+      },
+      {
+        "k": "run",
+        "t": 1180904,
+        "set": "garage",
+        "steps": 3
+      },
+      {
+        "k": "step",
+        "t": 1180977,
+        "id": "shed",
+        "ms": 25
+      },
+      {
+        "k": "step",
+        "t": 1186766,
+        "id": "board",
+        "ms": 3
+      },
+      {
+        "k": "step",
+        "t": 1186773,
+        "id": "frames",
+        "ms": 54
+      },
+      {
+        "k": "ready",
+        "t": 1186864
+      },
+      {
+        "k": "gone",
+        "t": 1186864
+      },
+      {
+        "k": "run",
+        "t": 2128318,
+        "set": "garage",
+        "steps": 3
+      },
+      {
+        "k": "step",
+        "t": 2128404,
+        "id": "shed",
+        "ms": 96
+      },
+      {
+        "k": "step",
+        "t": 2140671,
+        "id": "board",
+        "ms": 5
+      },
+      {
+        "k": "step",
+        "t": 2140712,
+        "id": "frames",
+        "ms": 149
+      },
+      {
+        "k": "ready",
+        "t": 2141037
+      },
+      {
+        "k": "gone",
+        "t": 2141037
+      },
+      {
+        "k": "run",
+        "t": 2464725,
+        "set": "rollout",
+        "steps": 5
+      },
+      {
+        "k": "step",
+        "t": 2464741,
+        "id": "snapshot",
+        "ms": 169,
+        "programs": 644
+      },
+      {
+        "k": "step",
+        "t": 2464919,
+        "id": "bake",
+        "ms": 12319,
+        "programs": 640
+      },
+      {
+        "k": "step",
+        "t": 2477245,
+        "id": "spec",
+        "ms": 286,
+        "programs": 640
+      },
+      {
+        "k": "step",
+        "t": 2477866,
+        "id": "craft",
+        "ms": 26214,
+        "programs": 751
+      },
+      {
+        "k": "step",
+        "t": 2504093,
+        "id": "shedWarm",
+        "ms": 9577,
+        "programs": 752
+      },
+      {
+        "k": "ready",
+        "t": 2513703
+      },
+      {
+        "k": "gone",
+        "t": 2513703
+      },
+      {
+        "k": "run",
+        "t": 2535262,
+        "set": "rollout",
+        "steps": 8
+      },
+      {
+        "k": "step",
+        "t": 2535268,
+        "id": "town",
+        "ms": 21,
+        "programs": 751
+      },
+      {
+        "k": "step",
+        "t": 2535295,
+        "id": "parking",
+        "ms": 241,
+        "programs": 751
+      },
+      {
+        "k": "step",
+        "t": 2535593,
+        "id": "ring",
+        "ms": 214,
+        "programs": 751
+      },
+      {
+        "k": "step",
+        "t": 2537362,
+        "id": "settle",
+        "ms": 3066,
+        "programs": 751
+      },
+      {
+        "k": "step",
+        "t": 2540438,
+        "id": "images",
+        "ms": 25,
+        "programs": 751
+      },
+      {
+        "k": "step",
+        "t": 2540484,
+        "id": "upload",
+        "ms": 94,
+        "programs": 751
+      },
+      {
+        "k": "step",
+        "t": 2540584,
+        "id": "worldCompile",
+        "ms": 5941,
+        "programs": 764
+      },
+      {
+        "k": "step",
+        "t": 2546535,
+        "id": "frames",
+        "ms": 240,
+        "programs": 764
+      },
+      {
+        "k": "ready",
+        "t": 2546815
+      },
+      {
+        "k": "gone",
+        "t": 2546815
+      },
+      {
+        "k": "run",
+        "t": 2744447,
+        "set": "garage",
+        "steps": 3
+      },
+      {
+        "k": "step",
+        "t": 2744525,
+        "id": "shed",
+        "ms": 9
+      },
+      {
+        "k": "step",
+        "t": 2744568,
+        "id": "board",
+        "ms": 3
+      },
+      {
+        "k": "step",
+        "t": 2744609,
+        "id": "frames",
+        "ms": 64
+      },
+      {
+        "k": "ready",
+        "t": 2744699
+      },
+      {
+        "k": "gone",
+        "t": 2744699
+      },
+      {
+        "k": "run",
+        "t": 3002255,
+        "set": "garage",
+        "steps": 3
+      },
+      {
+        "k": "step",
+        "t": 3002328,
+        "id": "shed",
+        "ms": 9
+      },
+      {
+        "k": "step",
+        "t": 3016486,
+        "id": "board",
+        "ms": 3
+      },
+      {
+        "k": "step",
+        "t": 3016604,
+        "id": "frames",
+        "ms": 132
+      },
+      {
+        "k": "ready",
+        "t": 3016767
+      },
+      {
+        "k": "gone",
+        "t": 3016767
+      },
+      {
+        "k": "run",
+        "t": 5203134,
+        "set": "garage",
+        "steps": 3
+      },
+      {
+        "k": "step",
+        "t": 5203230,
+        "id": "shed",
+        "ms": 9486
+      },
+      {
+        "k": "step",
+        "t": 5220214,
+        "id": "board",
+        "ms": 4
+      },
+      {
+        "k": "step",
+        "t": 5220269,
+        "id": "frames",
+        "ms": 188
+      },
+      {
+        "k": "ready",
+        "t": 5220556
+      },
+      {
+        "k": "gone",
+        "t": 5220556
+      }
+    ],
+    "groups": {
+      "garage": {
+        "intervals": {
+          "n": 8457,
+          "p50": 33.3,
+          "p99": 83.4,
+          "max": 53536.9,
+          "over100": 77,
+          "over1000": 30,
+          "sum": 812193.3
+        },
+        "work": {
+          "n": 8457,
+          "p50": 10.4,
+          "p99": 21.6,
+          "max": 55937.4,
+          "over100": 26,
+          "over1000": 22,
+          "sum": 549529.7
+        },
+        "over1s_shaderDominated": 13,
+        "heapMB": {
+          "n": 8457,
+          "p50": 3988.66,
+          "p99": 5706.66,
+          "max": 5710.88,
+          "over100": 8457,
+          "over1000": 8457,
+          "sum": 35818228.8
+        }
+      },
+      "world": {
+        "intervals": {
+          "n": 59897,
+          "p50": 50,
+          "p99": 116.7,
+          "max": 99754.9,
+          "over100": 1422,
+          "over1000": 48,
+          "sum": 3864104.9
+        },
+        "work": {
+          "n": 59897,
+          "p50": 41,
+          "p99": 108,
+          "max": 99738.2,
+          "over100": 894,
+          "over1000": 41,
+          "sum": 3215846.7
+        },
+        "over1s_shaderDominated": 24,
+        "heapMB": {
+          "n": 59897,
+          "p50": 5407.32,
+          "p99": 6180.36,
+          "max": 6307.06,
+          "over100": 59897,
+          "over1000": 59897,
+          "sum": 319049338.4
+        }
+      },
+      "cockpit": {
+        "intervals": {
+          "n": 25949,
+          "p50": 50,
+          "p99": 100.1,
+          "max": 56004.8,
+          "over100": 286,
+          "over1000": 26,
+          "sum": 1504489.6
+        },
+        "work": {
+          "n": 25949,
+          "p50": 39.3,
+          "p99": 95.1,
+          "max": 99738.2,
+          "over100": 210,
+          "over1000": 25,
+          "sum": 1465840.9
+        },
+        "over1s_shaderDominated": 13,
+        "heapMB": {
+          "n": 25949,
+          "p50": 5636.74,
+          "p99": 6217.32,
+          "max": 6307.06,
+          "over100": 25949,
+          "over1000": 25949,
+          "sum": 145850730.6
+        }
+      }
+    },
+    "worstWorkFrames": [
+      {
+        "t": 4791814.2,
+        "dt": 116.6,
+        "work": 99738.2,
+        "shader": 99477.9,
+        "render": 173.4,
+        "scene": 43.4,
+        "world": 5,
+        "prem": 0,
+        "solver": 0,
+        "heap": 5540.4,
+        "flags": 10,
+        "cam": 3
+      },
+      {
+        "t": 4891569.1,
+        "dt": 99754.9,
+        "work": 93851.5,
+        "shader": 93593.4,
+        "render": 172.7,
+        "scene": 30.6,
+        "world": 7.5,
+        "prem": 0,
+        "solver": 0,
+        "heap": 5540.4,
+        "flags": 170,
+        "cam": 2
+      },
+      {
+        "t": 4478611.4,
+        "dt": 49.9,
+        "work": 56002.4,
+        "shader": 47430.2,
+        "render": 30.7,
+        "scene": 2.6,
+        "world": 3.7,
+        "prem": 0,
+        "solver": 0,
+        "heap": 5999.25,
+        "flags": 10,
+        "cam": 3
+      },
+      {
+        "t": 1226840.3,
+        "dt": 33.4,
+        "work": 55937.4,
+        "shader": 52676.4,
+        "render": 3224.4,
+        "scene": 31.4,
+        "world": 0,
+        "prem": 0,
+        "solver": 0,
+        "heap": 4726.75,
+        "flags": 3,
+        "cam": 1
+      },
+      {
+        "t": 2431215.3,
+        "dt": 116.9,
+        "work": 49505,
+        "shader": 49347.3,
+        "render": 144.5,
+        "scene": 0,
+        "world": 0.1,
+        "prem": 0,
+        "solver": 0,
+        "heap": 4684.69,
+        "flags": 11,
+        "cam": 1
+      },
+      {
+        "t": 3044532.6,
+        "dt": 50.1,
+        "work": 46457.7,
+        "shader": 45286.4,
+        "render": 1144.3,
+        "scene": 20.4,
+        "world": 0,
+        "prem": 0,
+        "solver": 0,
+        "heap": 5380.19,
+        "flags": 139,
+        "cam": 1
+      },
+      {
+        "t": 2200827.3,
+        "dt": 24442.6,
+        "work": 43561.7,
+        "shader": 43349.2,
+        "render": 181.9,
+        "scene": 0.2,
+        "world": 0,
+        "prem": 0,
+        "solver": 0,
+        "heap": 4715.4,
+        "flags": 43,
+        "cam": 1
+      },
+      {
+        "t": 5297023.6,
+        "dt": 33.3,
+        "work": 41648.5,
+        "shader": 35164,
+        "render": 6484.3,
+        "scene": 0,
+        "world": 0,
+        "prem": 0,
+        "solver": 0,
+        "heap": 5459.25,
+        "flags": 11,
+        "cam": 1
+      },
+      {
+        "t": 2773162.4,
+        "dt": 33.3,
+        "work": 40934.4,
+        "shader": 40831.6,
+        "render": 33.9,
+        "scene": 19.1,
+        "world": 0,
+        "prem": 0,
+        "solver": 0,
+        "heap": 5376.6,
+        "flags": 11,
+        "cam": 1
+      },
+      {
+        "t": 4541018.6,
+        "dt": 66.7,
+        "work": 34274.3,
+        "shader": 34212.2,
+        "render": 17.9,
+        "scene": 2.4,
+        "world": 12.9,
+        "prem": 0,
+        "solver": 0,
+        "heap": 5376.64,
+        "flags": 10,
+        "cam": 3
+      },
+      {
+        "t": 420465.4,
+        "dt": 133.4,
+        "work": 30988.1,
+        "shader": 30902.2,
+        "render": 57.4,
+        "scene": 5,
+        "world": 0,
+        "prem": 0,
+        "solver": 0,
+        "heap": 3636.52,
+        "flags": 131,
+        "cam": 1
+      },
+      {
+        "t": 4306412.5,
+        "dt": 50,
+        "work": 29544.7,
+        "shader": 29482.2,
+        "render": 19.8,
+        "scene": 0.6,
+        "world": 1.4,
+        "prem": 0.1,
+        "solver": 0,
+        "heap": 5918.68,
+        "flags": 10,
+        "cam": 3
+      },
+      {
+        "t": 298948.6,
+        "dt": null,
+        "work": 28358.9,
+        "shader": 26253.1,
+        "render": 2078.7,
+        "scene": 2.2,
+        "world": 0.1,
+        "prem": 0,
+        "solver": 0,
+        "heap": 3636.52,
+        "flags": 67,
+        "cam": 1
+      },
+      {
+        "t": 350388.6,
+        "dt": 5818.9,
+        "work": 25019.9,
+        "shader": 24962.9,
+        "render": 14.3,
+        "scene": 10.3,
+        "world": 0.1,
+        "prem": 0,
+        "solver": 0,
+        "heap": 3636.52,
+        "flags": 227,
+        "cam": 1
+      },
+      {
+        "t": 2247328.4,
+        "dt": 33.3,
+        "work": 21729.6,
+        "shader": 21701.4,
+        "render": 24.8,
+        "scene": 0,
+        "world": 0,
+        "prem": 0,
+        "solver": 0,
+        "heap": 4763.77,
+        "flags": 139,
+        "cam": 1
+      },
+      {
+        "t": 4710916.7,
+        "dt": 50,
+        "work": 21344.8,
+        "shader": 21286.7,
+        "render": 25.5,
+        "scene": 2.2,
+        "world": 2.6,
+        "prem": 0,
+        "solver": 0,
+        "heap": 5816.32,
+        "flags": 10,
+        "cam": 3
+      },
+      {
+        "t": 471518.2,
+        "dt": 33.3,
+        "work": 20900.3,
+        "shader": 20859.9,
+        "render": 28.1,
+        "scene": 2.7,
+        "world": 0,
+        "prem": 0,
+        "solver": 0,
+        "heap": 3636.52,
+        "flags": 131,
+        "cam": 1
+      },
+      {
+        "t": 5269980,
+        "dt": 33.4,
+        "work": 18347.7,
+        "shader": 18199.6,
+        "render": 147.4,
+        "scene": 0,
+        "world": 0,
+        "prem": 0,
+        "solver": 0,
+        "heap": 5706.66,
+        "flags": 139,
+        "cam": 1
+      },
+      {
+        "t": 1017827.1,
+        "dt": 133.3,
+        "work": 17387.2,
+        "shader": 17263.7,
+        "render": 33.5,
+        "scene": 62.9,
+        "world": 4.9,
+        "prem": 0,
+        "solver": 0,
+        "heap": 4534.23,
+        "flags": 2,
+        "cam": 1
+      },
+      {
+        "t": 815099.7,
+        "dt": 50,
+        "work": 16724.8,
+        "shader": 16689,
+        "render": 18.8,
+        "scene": 0.2,
+        "world": 0,
+        "prem": 0,
+        "solver": 0,
+        "heap": 4039.12,
+        "flags": 67,
+        "cam": 1
+      }
+    ],
+    "linkWaitMs": {
+      "n": 457,
+      "p50": 528.5,
+      "p99": 23345.1,
+      "max": 34212.2,
+      "over100": 249,
+      "over1000": 154,
+      "sum": 1095481.3
+    },
+    "shaderSlowMs": {
+      "n": 65,
+      "p50": 8335.5,
+      "p99": 99477.9,
+      "max": 99477.9,
+      "over100": 59,
+      "over1000": 52,
+      "sum": 1094636.8
+    },
+    "eventCounts": {
+      "script": 1,
+      "longtask": 22204,
+      "loaf": 1668,
+      "link": 1256,
+      "linkwait": 457,
+      "gedit": 47,
+      "phmat": 1,
+      "tree": 341,
+      "traffic": 119,
+      "prem": 69,
+      "gtask": 2,
+      "shaderslow": 65,
+      "boot": 35,
+      "freeze": 140,
+      "catch": 11,
+      "wind": 7,
+      "gc": 237,
+      "reveal": 10,
+      "sky": 20,
+      "flight": 8,
+      "say": 17,
+      "save": 2,
+      "appr": 2,
+      "err": 1
+    },
+    "bench": []
+  }
+]

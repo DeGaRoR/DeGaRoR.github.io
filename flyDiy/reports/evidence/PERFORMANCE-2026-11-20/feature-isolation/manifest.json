@@ -1,0 +1,263 @@
+{
+  "started": "2026-11-20T14:10:27.724Z",
+  "common": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8",
+  "cases": [
+    {
+      "id": "reference-open",
+      "label": "Reference, everything retained",
+      "change": "",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8",
+      "startC": 37,
+      "attempts": [
+        {
+          "folder": "reference-open",
+          "started": "2026-11-20T14:10:28.346Z",
+          "finished": "2026-11-20T14:11:43.948Z",
+          "exitCode": 4,
+          "reason": "Interrupted or failed attempt; raw logs retained and excluded"
+        },
+        {
+          "folder": "reference-open-attempt-2",
+          "started": "2026-11-20T14:13:04.922Z",
+          "finished": "2026-11-20T14:16:48.245Z",
+          "exitCode": 0,
+          "reason": "Pace8 predecessor: preserved separately; excluded from the restarted matched pace4 study"
+        },
+        {
+          "folder": "reference-open-attempt-3",
+          "started": "2026-11-20T14:24:36.716Z",
+          "finished": "2026-11-20T14:27:59.569Z",
+          "exitCode": 1,
+          "reason": "Pace4 attempt rejected: GL1281, no timing accepted"
+        }
+      ],
+      "folder": "reference-open-attempt-2",
+      "started": "2026-11-20T14:13:04.922Z",
+      "finished": "2026-11-20T14:16:48.245Z",
+      "exitCode": 0
+    },
+    {
+      "id": "animals-off",
+      "label": "Animals",
+      "change": "animals=0",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&animals=0",
+      "startC": 40,
+      "attempts": [
+        {
+          "folder": "animals-off",
+          "started": "2026-11-20T14:16:54.139Z",
+          "finished": "2026-11-20T14:20:58.732Z",
+          "exitCode": 0,
+          "reason": "Pace8 predecessor: preserved separately; excluded from the restarted matched pace4 study"
+        }
+      ],
+      "folder": "animals-off",
+      "started": "2026-11-20T14:16:54.139Z",
+      "finished": "2026-11-20T14:20:58.732Z",
+      "exitCode": 0
+    },
+    {
+      "id": "subalpine-off",
+      "label": "Sub-alpine vegetation ecosystem",
+      "change": "subalpine=0",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&subalpine=0",
+      "startC": 38,
+      "attempts": [
+        {
+          "folder": "subalpine-off",
+          "started": "2026-11-20T14:21:04.885Z",
+          "finished": "2026-11-20T14:21:58.525Z",
+          "exitCode": 4,
+          "reason": "Pace8 predecessor: preserved separately; excluded from the restarted matched pace4 study"
+        }
+      ],
+      "folder": "subalpine-off-attempt-2",
+      "started": "2026-11-20T14:30:04.840Z",
+      "finished": "2026-11-20T14:33:44.666Z",
+      "exitCode": 0
+    },
+    {
+      "id": "forestedge-off",
+      "label": "Extra forest edge",
+      "change": "forestedge=0",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&forestedge=0",
+      "folder": "forestedge-off-attempt-2",
+      "startC": 32,
+      "attempts": [
+        {
+          "folder": "forestedge-off-attempt-1",
+          "started": "2026-11-20T14:33:51.117Z",
+          "finished": "2026-11-20T14:33:55.407Z",
+          "exitCode": 4,
+          "reason": "Interrupted or failed attempt; raw logs retained and excluded"
+        }
+      ],
+      "started": "2026-11-20T14:47:07.521Z",
+      "finished": "2026-11-20T14:50:49.464Z",
+      "exitCode": 0
+    },
+    {
+      "id": "dust-spray-off",
+      "label": "Dust and aircraft spray",
+      "change": "dust=0&waterfx=0",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&dust=0&waterfx=0",
+      "folder": "dust-spray-off-attempt-3",
+      "startC": 38,
+      "attempts": [
+        {
+          "folder": "dust-spray-off-attempt-1",
+          "started": "2026-11-20T14:34:01.835Z",
+          "finished": "2026-11-20T14:34:17.831Z",
+          "exitCode": 4,
+          "reason": "Interrupted or failed attempt; raw logs retained and excluded"
+        },
+        {
+          "folder": "dust-spray-off-attempt-2",
+          "started": "2026-11-20T14:50:56.194Z",
+          "finished": "2026-11-20T14:54:08.770Z",
+          "exitCode": 4,
+          "reason": "Interrupted or failed attempt; raw logs retained and excluded"
+        }
+      ],
+      "validationScope": "startup-only",
+      "started": "2026-11-20T15:06:14.086Z",
+      "finished": "2026-11-20T15:09:20.021Z",
+      "exitCode": 0
+    },
+    {
+      "id": "reference-middle",
+      "label": "Reference, everything retained",
+      "change": "",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8",
+      "folder": "reference-middle-attempt-2",
+      "startC": 41,
+      "attempts": [
+        {
+          "folder": "reference-middle-attempt-1",
+          "started": "2026-11-20T14:34:24.258Z",
+          "finished": "2026-11-20T14:34:36.738Z",
+          "exitCode": 4,
+          "reason": "Interrupted or failed attempt; raw logs retained and excluded"
+        }
+      ],
+      "started": "2026-11-20T14:54:15.523Z",
+      "finished": "2026-11-20T14:57:57.306Z",
+      "exitCode": 0
+    },
+    {
+      "id": "pocket-mist-off",
+      "label": "Pocket mist",
+      "change": "fmist=0",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&fmist=0",
+      "folder": "pocket-mist-off-attempt-3",
+      "startC": 40,
+      "attempts": [
+        {
+          "folder": "pocket-mist-off-attempt-1",
+          "started": "2026-11-20T14:34:43.161Z",
+          "finished": "2026-11-20T14:34:55.104Z",
+          "exitCode": 4,
+          "reason": "Interrupted or failed attempt; raw logs retained and excluded"
+        },
+        {
+          "folder": "pocket-mist-off-attempt-2",
+          "started": "2026-11-20T14:58:04.298Z",
+          "finished": "2026-11-20T14:58:18.157Z",
+          "exitCode": 4,
+          "reason": "Interrupted or failed attempt; raw logs retained and excluded"
+        }
+      ],
+      "validationScope": "startup-only",
+      "started": "2026-11-20T15:09:52.479Z",
+      "finished": "2026-11-20T15:10:04.570Z",
+      "exitCode": 4
+    },
+    {
+      "id": "damage-surface-off",
+      "label": "Damage, scuff and crack appearance",
+      "change": "dmglook=0&scuff=0&cracks=0",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&dmglook=0&scuff=0&cracks=0",
+      "folder": "damage-surface-off-attempt-2",
+      "startC": 42,
+      "attempts": [
+        {
+          "folder": "damage-surface-off-attempt-1",
+          "started": "2026-11-20T14:35:01.570Z",
+          "finished": "2026-11-20T14:35:38.228Z",
+          "exitCode": 4,
+          "reason": "Interrupted or failed attempt; raw logs retained and excluded"
+        }
+      ],
+      "started": "2026-11-20T14:58:25.139Z",
+      "finished": "2026-11-20T15:01:56.567Z",
+      "exitCode": 0
+    },
+    {
+      "id": "traffic-off",
+      "label": "Generated scenery cars and road traffic",
+      "change": "cars=0",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cars=0",
+      "folder": "traffic-off-attempt-3",
+      "startC": 48,
+      "attempts": [
+        {
+          "folder": "traffic-off-attempt-1",
+          "started": "2026-11-20T14:35:49.681Z",
+          "finished": "2026-11-20T14:36:46.773Z",
+          "exitCode": 4,
+          "reason": "Interrupted or failed attempt; raw logs retained and excluded"
+        },
+        {
+          "folder": "traffic-off-attempt-2",
+          "started": "2026-11-20T15:02:03.804Z",
+          "finished": "2026-11-20T15:03:24.295Z",
+          "exitCode": 4,
+          "reason": "Interrupted or failed attempt; raw logs retained and excluded"
+        }
+      ],
+      "validationScope": "startup-only",
+      "started": "2026-11-20T15:10:37.038Z",
+      "finished": "2026-11-20T15:13:46.988Z",
+      "exitCode": 0
+    },
+    {
+      "id": "reference-close",
+      "label": "Reference, everything retained",
+      "change": "",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8",
+      "folder": "reference-close-attempt-3",
+      "startC": 40,
+      "attempts": [
+        {
+          "folder": "reference-close-attempt-1",
+          "started": "2026-11-20T14:36:53.220Z",
+          "finished": "2026-11-20T14:38:10.452Z",
+          "exitCode": 4,
+          "reason": "Interrupted or failed attempt; raw logs retained and excluded"
+        },
+        {
+          "folder": "reference-close-attempt-2",
+          "started": "2026-11-20T15:03:31.542Z",
+          "finished": "2026-11-20T15:04:29.938Z",
+          "exitCode": 4,
+          "reason": "Interrupted or failed attempt; raw logs retained and excluded"
+        }
+      ],
+      "validationScope": "startup-only",
+      "started": "2026-11-20T15:14:19.664Z",
+      "finished": "2026-11-20T15:17:27.929Z",
+      "exitCode": 0
+    }
+  ],
+  "protocol": "Visible Chrome, private saved full-hangar/Cub fixture,5120x1271/DPR1. Advanced cliffs/runtime aircraft bakes excluded in all cases. Town, runway cues and all other feature groups retained. Fresh profile per case, normal loader readiness,20s garage soak,two unchanged-design round trips,5s stand-world soaks. First world soak CPU-profiled equally in all cases. Three controls bracket the seven single-group exclusions; no additive cost or exclusive compiler attribution. No native-F11 or driver-cache erasure claim. Protocol revision after pace8 sub-alpine attempt reached89C: all individual comparisons restarted with pace4 (four concurrent shader links),85C guard,500ms sensor polling. Earlier pace8 runs and failed attempts retained but excluded from these comparisons. Absolute pace4 durations are diagnostic and must not replace the current delivered pace8 range. Four-job control produced GL1281 despite normal loader ready: rejected. Restore pace8 for the entire comparison using the already completed pace8 reference/animal runs. Future cases use85C safety stop,500ms monitoring; safety-aborted cases are excluded and remaining independent cases may proceed after cooling. Do not use the193.580s invalid pace4 result. Sensor transport revision: monitor now polls1Hz with3s response timeout and above-normal monitor-process priority to reduce HTTP pressure/starvation; missing feed still aborts and case is excluded. Test workload/query/build unchanged. Per-run thermal logs record actual thresholds. Final missing-result retries are explicitly startup-only:30s cooling interval,normal garage-ready health,GL checks,20s garage soak,screenshot,normal final snapshot and process exit. Same query/build/workload through the primary startup endpoint; no flight acceptance claimed for these rows. Prior aborted attempts remain excluded.",
+  "priority": [
+    "Animals",
+    "Sub-alpine ecosystem",
+    "Extra forest edge",
+    "Dust/spray",
+    "Pocket mist",
+    "Damage/scuff/crack",
+    "Traffic"
+  ],
+  "finished": "2026-11-20T15:17:30.841Z"
+}

@@ -1,0 +1,69 @@
+{
+  "source": "flydiy-flightlog-20261119T184215-59op.json",
+  "build": "48a71176c5a6",
+  "viewport": {
+    "w": 5120,
+    "h": 1271
+  },
+  "studioNormalReadyNavigationSeconds": 177.871299999997,
+  "studioNormalReadyBootSeconds": 174.293,
+  "bootFailures": [],
+  "loggedRolloutPanelSeconds": 0.204,
+  "loggedReturnSeconds": 1.612,
+  "manualSeconds": {
+    "menuToStudio": 176,
+    "studioOff": 82,
+    "garageSettle": 19,
+    "departure": 54,
+    "return": 2
+  },
+  "largestRecordedFrame": {
+    "t": 206877.7,
+    "work": 54483.9,
+    "shader": 54172.6,
+    "render": 221.4,
+    "scene": 0.5,
+    "flags": 163
+  },
+  "largeShaderEvents": [
+    [
+      172808.2,
+      "shaderslow",
+      7830.9,
+      "PMREM.Background first of its name | (unnamed) first of its name | SphericalGaussianBlur first of its name | PMREMGGXConvolution first of its name | (unnamed) key 55>56 fields | (unnamed) #1:4>5 | (unnamed) #0:3>6 #1:5>7 | (unnamed) #0:6>8 #1:7>9 | (unnamed) #0:8>10 #1:9>11 | (unnamed) #0:10>12 #1:11>13 #53:8519696>8523792 | (unnamed) key 56>55 fields | (unnamed) key 55>56 fields | +438 more"
+    ],
+    [
+      261375.7,
+      "shaderslow",
+      70075.3,
+      "(unnamed) key 68>55 fields | (unnamed) key 55>70 fields | (unnamed) key 70>74 fields | matlib:arr #7:306>false #8:1024> #38:2>1 | matlib:arr #56:8522771>8520723 | (unnamed) key 74>57 fields | (unnamed) key 57>189 fields | (unnamed) key 189>57 fields | (unnamed) #12:uv>false #53:8388672>8388608 | (unnamed) key 57>189 fields | (unnamed) #54:8524819>8520723 | (unnamed) #12:false>uv #16:false>uv #53:8388608>8388672 | +101 more"
+    ],
+    [
+      270860.8,
+      "shaderslow",
+      6884.7,
+      "(unnamed) key 55>57 fields | matlib:arr #56:8520723>8522775 | (unnamed) #14:false>uv | (unnamed) #10:uv>false #14:uv>false #54:8522771>8393747 | (unnamed) #54:8393747>8389651 | (unnamed) #12:uv>false #15:uv>false #16:uv>false | (unnamed) #54:8393747>8389651 | (unnamed) #7:uv>false #12:false>uv #53:8388624>8388688 | (unnamed) #54:8393747>8389651 | (unnamed) #7:false>uv #12:uv>false #15:false>uv | (unnamed) #54:8393747>8389651"
+    ],
+    [
+      278811,
+      "shaderslow",
+      7815.7,
+      "matlib:arr #39:2>1 | (unnamed) #10:false>uv #12:false>uv #14:false>uv | (unnamed) #7:uv>false #10:uv>false #14:uv>false | (unnamed) #54:8393747>8389651 | (unnamed) #7:false>uv #15:false>uv #16:false>uv | (unnamed) #54:8393747>8389651 | (unnamed) #12:uv>false #15:uv>false #16:uv>false | (unnamed) #54:8393747>8389651 | (unnamed) #12:false>uv #53:8388624>8388688 #54:8389651>8393747 | (unnamed) #54:8393747>8389651 | (unnamed) #12:uv>false #15:false>uv #16:false>uv | (unnamed) #54:8393747>8389651 | +3 more"
+    ],
+    [
+      334161.8,
+      "shaderslow",
+      49117.3,
+      "(unnamed) #5:uv>uv1 #51:8388608>8392704 #52:8533008>8530992 | char:ch20:Ch20_body #39:2>3 #40:5>6 | flown:baked:in #35:false> #40:3>1 #41:2>3 | flown:baked:scuff #35:false> #40:3>1 #41:2>3 | matlib:arr #39:1>3 #40:5>6 #56:8522775>8522771 | (unnamed) key 55>57 fields | (unnamed) key 57>189 fields | (unnamed) key 189>57 fields | (unnamed) #12:uv>false #53:8388688>8388624 | (unnamed) key 57>189 fields | (unnamed) #54:8524819>8520723 | (unnamed) key 189>57 fields | +48 more"
+    ]
+  ],
+  "cumulativeLinkEventsAt": {
+    "177.8713": 457,
+    "188": 460,
+    "261.4": 574,
+    "279": 605,
+    "334.5": 672,
+    "385.6": 678
+  },
+  "interpretation": "The manual action timestamps are not directly tagged. Shader/frame events support the long hangar switch and departure; loader-panel duration alone misses pre-panel work. Do not add overlapping frame, long-task, shader and linkwait durations."
+}

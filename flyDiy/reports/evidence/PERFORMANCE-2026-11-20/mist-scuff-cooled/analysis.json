@@ -1,0 +1,311 @@
+{
+  "updated": "2026-11-20T23:44:07.628Z",
+  "runs": [
+    {
+      "id": "combined",
+      "label": "Cloud-pass mist / full-detail specialized scuff + live mud",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&dmglook=1&scuff=1&fmist=a&scuffopt=1",
+      "validationScope": "startup-only",
+      "coolSeconds": 60,
+      "pageDiagnostic": "flyDiy/tools/perf/scuff_mesh_page.js",
+      "startC": 37,
+      "attempts": [
+        {
+          "folder": "combined",
+          "started": "2026-11-20T23:16:42.343Z",
+          "finished": "2026-11-20T23:19:50.627Z",
+          "exitCode": 4,
+          "reason": "Interrupted or failed attempt; raw logs retained and excluded"
+        }
+      ],
+      "folder": "combined-attempt-2",
+      "started": "2026-11-20T23:29:15.548Z",
+      "finished": "2026-11-20T23:33:02.385Z",
+      "exitCode": 0,
+      "valid": true,
+      "seconds": 134.00320000000298,
+      "build": "83ba2179d8e5",
+      "peakC": 89,
+      "links": 574,
+      "awake": 18,
+      "response": {
+        "samples": 1921,
+        "p50": 9.89999999999418,
+        "p99": 12.89999999999418,
+        "max": 17.29999999998836,
+        "over100": 0,
+        "over1000": 0,
+        "longTasks": []
+      },
+      "audit": {
+        "biomes": {
+          "subOn": true,
+          "edgeOn": true
+        },
+        "mistStats": {
+          "level": "none",
+          "rho": 0.00075,
+          "on": true,
+          "use": {
+            "a": true,
+            "b": false,
+            "c": false
+          },
+          "cards": 0,
+          "bakeMs": 476.2,
+          "noiseAtlas": false,
+          "noiseBakeMs": 0,
+          "k": [
+            0,
+            0,
+            0
+          ],
+          "hoursDry": 96,
+          "drift": [
+            0,
+            0
+          ],
+          "map": {
+            "N": 512,
+            "x0": -13824,
+            "z0": -29591,
+            "inv": 0.000025513458349279244,
+            "poolMean": 0.053743202458555656,
+            "wispMean": 0.046831098584152464
+          }
+        },
+        "dustAllocated": true,
+        "damageLook": true,
+        "scuff": true,
+        "pavementNoise": {
+          "reference": false,
+          "enabled": false,
+          "requested": false
+        },
+        "query": "?mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&dmglook=1&scuff=1&fmist=a&scuffopt=1",
+        "mist": {
+          "on": true,
+          "a": true,
+          "b": false,
+          "c": false
+        },
+        "town": {
+          "all": true,
+          "removed": 0,
+          "keep": [
+            "mk_sea",
+            "mk_mp_air",
+            "mk_mf_air"
+          ]
+        },
+        "premises": {
+          "animals": 64,
+          "traffic": 141,
+          "town": 1,
+          "runways": 17
+        }
+      }
+    },
+    {
+      "id": "control",
+      "label": "Original surface-veil mist and scuff",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&dmglook=1&scuff=1&fmist=c",
+      "validationScope": "startup-only",
+      "coolSeconds": 60,
+      "pageDiagnostic": "flyDiy/tools/perf/scuff_mesh_page.js",
+      "started": "2026-11-20T23:23:31.944Z",
+      "startC": 33,
+      "finished": "2026-11-20T23:27:34.426Z",
+      "exitCode": 0,
+      "valid": true,
+      "seconds": 161.8655,
+      "build": "83ba2179d8e5",
+      "peakC": 86,
+      "links": 563,
+      "awake": 6,
+      "response": {
+        "samples": 1905,
+        "p50": 9.89999999999418,
+        "p99": 13.699999999982538,
+        "max": 27.699999999982538,
+        "over100": 0,
+        "over1000": 0,
+        "longTasks": []
+      },
+      "audit": {
+        "biomes": {
+          "subOn": true,
+          "edgeOn": true
+        },
+        "mistStats": {
+          "level": "none",
+          "rho": 0.00075,
+          "on": true,
+          "use": {
+            "a": false,
+            "b": false,
+            "c": true
+          },
+          "cards": 0,
+          "bakeMs": 446.7,
+          "noiseAtlas": false,
+          "noiseBakeMs": 0,
+          "k": [
+            0,
+            0,
+            0
+          ],
+          "hoursDry": 96,
+          "drift": [
+            0,
+            0
+          ],
+          "map": {
+            "N": 512,
+            "x0": -13824,
+            "z0": -29591,
+            "inv": 0.000025513458349279244,
+            "poolMean": 0.053743202458555656,
+            "wispMean": 0.046831098584152464
+          }
+        },
+        "dustAllocated": true,
+        "damageLook": true,
+        "scuff": true,
+        "pavementNoise": {
+          "reference": false,
+          "enabled": false,
+          "requested": false
+        },
+        "query": "?mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&dmglook=1&scuff=1&fmist=c",
+        "mist": {
+          "on": true,
+          "a": false,
+          "b": false,
+          "c": true
+        },
+        "town": {
+          "all": true,
+          "removed": 0,
+          "keep": [
+            "mk_sea",
+            "mk_mp_air",
+            "mk_mf_air"
+          ]
+        },
+        "premises": {
+          "animals": 64,
+          "traffic": 141,
+          "town": 1,
+          "runways": 17
+        }
+      }
+    },
+    {
+      "id": "scuff-only",
+      "label": "Original mist / full-detail optimized scuff + live mud",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&dmglook=1&scuff=1&fmist=c&scuffopt=1",
+      "validationScope": "startup-only",
+      "coolSeconds": 60,
+      "pageDiagnostic": "flyDiy/tools/perf/scuff_mesh_page.js",
+      "startC": 38,
+      "attempts": [
+        {
+          "folder": "scuff-only",
+          "started": "2026-11-20T23:34:08.526Z",
+          "finished": "2026-11-20T23:36:33.641Z",
+          "exitCode": 4,
+          "reason": "Interrupted or failed attempt; raw logs retained and excluded"
+        }
+      ],
+      "folder": "scuff-only-attempt-2",
+      "started": "2026-11-20T23:39:01.347Z",
+      "finished": "2026-11-20T23:44:05.250Z",
+      "exitCode": 0,
+      "valid": true,
+      "seconds": 199.55980000001193,
+      "build": "83ba2179d8e5",
+      "peakC": 90,
+      "links": 574,
+      "awake": 18,
+      "response": {
+        "samples": 1802,
+        "p50": 10.200000000011642,
+        "p99": 27.20000000001164,
+        "max": 36.70000000001164,
+        "over100": 0,
+        "over1000": 0,
+        "longTasks": []
+      },
+      "audit": {
+        "biomes": {
+          "subOn": true,
+          "edgeOn": true
+        },
+        "mistStats": {
+          "level": "none",
+          "rho": 0.00075,
+          "on": true,
+          "use": {
+            "a": false,
+            "b": false,
+            "c": true
+          },
+          "cards": 0,
+          "bakeMs": 457,
+          "noiseAtlas": false,
+          "noiseBakeMs": 0,
+          "k": [
+            0,
+            0,
+            0
+          ],
+          "hoursDry": 96,
+          "drift": [
+            0,
+            0
+          ],
+          "map": {
+            "N": 512,
+            "x0": -13824,
+            "z0": -29591,
+            "inv": 0.000025513458349279244,
+            "poolMean": 0.053743202458555656,
+            "wispMean": 0.046831098584152464
+          }
+        },
+        "dustAllocated": true,
+        "damageLook": true,
+        "scuff": true,
+        "pavementNoise": {
+          "reference": false,
+          "enabled": false,
+          "requested": false
+        },
+        "query": "?mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&dmglook=1&scuff=1&fmist=c&scuffopt=1",
+        "mist": {
+          "on": true,
+          "a": false,
+          "b": false,
+          "c": true
+        },
+        "town": {
+          "all": true,
+          "removed": 0,
+          "keep": [
+            "mk_sea",
+            "mk_mp_air",
+            "mk_mf_air"
+          ]
+        },
+        "premises": {
+          "animals": 64,
+          "traffic": 141,
+          "town": 1,
+          "runways": 17
+        }
+      }
+    }
+  ],
+  "reportMarkdown": "## Cooled combined candidate and same-build reference\n\nBuild83ba2179d8e5, saved full hangar/Cub, visible Chrome5120x1271, fresh browser profile without driver-cache erasure. Normal readiness/GL checks and20s garage soak. Only accepted cliffs/runtime-player-bake exclusions. Original high-poly runway geometry/cues, all prioritized scenery and town retained. Combined candidate changes mist integration/lighting and requires review; scuff retains full detail and restores computed mud. Candidate followed by same-build original-method reference; observations not additive. Starts capped33C after60s cooldown; live monitoring stops at85C to retain margin below90C following a prior rapid90C spike. Empty image probes explicitly rejected. Latest user steering permits brief95C peaks but no sustained90C; automatic stop90C, cool starts capped38C. Post-cold mist images use fixed noon, quantized100m camera anchors and forced0.7 strengths. Scuff image probe explicitly transforms the bounding box to the same world frame as the aircraft mesh, uses a separate awake state, and rejects empty images.\n\n| Case | Garage (s) | Shorter than reference (s) | Submitted links | Awake damage links | Peak CPU (°C) |\n| --- | ---: | ---: | ---: | ---: | ---: |\n| Cloud-pass mist / full-detail specialized scuff + live mud | 134.003 | 27.862 | 574 | 18 | 89 |\n| Original surface-veil mist and scuff | 161.865 | 0.000 | 563 | 6 | 86 |\n| Original mist / full-detail optimized scuff + live mud | 199.560 | -37.694 | 574 | 18 | 90 |\n\nCases are independent observations, not additive savings. Cloud-pass mist retains the effect but changes its integration/lighting and requires active-mist image/runtime review. Scuff optimization preserves the full damage model, specializes only audited single-class materials and restores computed mud through one shared grunge sampler; no fine-detail reduction is included. Default preset remains unchanged. [Evidence](evidence/PERFORMANCE-2026-11-20/mist-scuff-cooled/analysis.json).\n\n"
+}

@@ -1,0 +1,648 @@
+{
+  "updated": "2026-11-20T18:05:24.526Z",
+  "complete": true,
+  "runs": [
+    {
+      "id": "reference-open",
+      "label": "All systems on",
+      "mist": true,
+      "damage": true,
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&fmist=c&dmglook=1&scuff=1",
+      "validationScope": "startup-only",
+      "coolSeconds": 30,
+      "started": "2026-11-20T17:45:18.990Z",
+      "startC": 31,
+      "finished": "2026-11-20T17:48:30.969Z",
+      "exitCode": 0,
+      "valid": true,
+      "issues": [],
+      "status": "Completed",
+      "seconds": 161.65430000000447,
+      "build": "780109adbe73",
+      "peakC": 79,
+      "response": {
+        "samples": 1881,
+        "p50": 9.89999999999418,
+        "p99": 16.599999999976717,
+        "max": 35.10000000000582,
+        "over100": 0,
+        "over1000": 0,
+        "longTasks": []
+      },
+      "audit": {
+        "biomes": {
+          "subOn": true,
+          "edgeOn": true
+        },
+        "mistStats": {
+          "level": "none",
+          "rho": 0.00075,
+          "on": true,
+          "use": {
+            "a": false,
+            "b": false,
+            "c": true
+          },
+          "cards": 0,
+          "bakeMs": 484.1,
+          "k": [
+            0,
+            0,
+            0
+          ],
+          "hoursDry": 96,
+          "drift": [
+            0,
+            0
+          ],
+          "map": {
+            "N": 512,
+            "x0": -13824,
+            "z0": -29591,
+            "inv": 0.000025513458349279244,
+            "poolMean": 0.053743202458555656,
+            "wispMean": 0.046831098584152464
+          }
+        },
+        "dustAllocated": true,
+        "damageLook": true,
+        "scuff": true,
+        "pavementNoise": {
+          "reference": false,
+          "enabled": false,
+          "requested": false
+        },
+        "query": "?mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&fmist=c&dmglook=1&scuff=1",
+        "mist": {
+          "on": true,
+          "a": false,
+          "b": false,
+          "c": true
+        },
+        "town": {
+          "all": true,
+          "removed": 0,
+          "keep": [
+            "mk_sea",
+            "mk_mp_air",
+            "mk_mf_air"
+          ]
+        },
+        "premises": {
+          "animals": 64,
+          "traffic": 141,
+          "town": 1,
+          "runways": 17
+        }
+      },
+      "phases": {
+        "treeBins": 0.002,
+        "aircraft": 0.846,
+        "garage": 0.63,
+        "editor": 0.096,
+        "seed": 1.04,
+        "world": 32.288,
+        "town": 2.392,
+        "parking": 0.257,
+        "trees": 0,
+        "ring": 3.779,
+        "settle": 17.265,
+        "parked": 0,
+        "snapshot": 1.064,
+        "bake": 0,
+        "spec": 0.357,
+        "restore": 0.005,
+        "images": 0.093,
+        "upload": 1.698,
+        "worldCompile": 71.955,
+        "compile": 8.576,
+        "firstFrame": 5.607,
+        "frames": 5.625,
+        "craft": 0.246,
+        "recheck": 0.021
+      },
+      "programs": 565
+    },
+    {
+      "id": "damage-scuff-off",
+      "label": "Damage/scuff off",
+      "mist": true,
+      "damage": false,
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&fmist=c&dmglook=0&scuff=0",
+      "validationScope": "startup-only",
+      "coolSeconds": 30,
+      "started": "2026-11-20T17:49:01.829Z",
+      "startC": 37,
+      "finished": "2026-11-20T17:51:59.478Z",
+      "exitCode": 0,
+      "valid": true,
+      "issues": [],
+      "status": "Completed",
+      "seconds": 147.99989999999852,
+      "build": "780109adbe73",
+      "peakC": 81,
+      "response": {
+        "samples": 1936,
+        "p50": 9.700000000011642,
+        "p99": 12.900000000023283,
+        "max": 27.800000000017462,
+        "over100": 0,
+        "over1000": 0,
+        "longTasks": []
+      },
+      "audit": {
+        "biomes": {
+          "subOn": true,
+          "edgeOn": true
+        },
+        "mistStats": {
+          "level": "none",
+          "rho": 0.00075,
+          "on": true,
+          "use": {
+            "a": false,
+            "b": false,
+            "c": true
+          },
+          "cards": 0,
+          "bakeMs": 453,
+          "k": [
+            0,
+            0,
+            0
+          ],
+          "hoursDry": 96,
+          "drift": [
+            0,
+            0
+          ],
+          "map": {
+            "N": 512,
+            "x0": -13824,
+            "z0": -29591,
+            "inv": 0.000025513458349279244,
+            "poolMean": 0.053743202458555656,
+            "wispMean": 0.046831098584152464
+          }
+        },
+        "dustAllocated": true,
+        "damageLook": false,
+        "scuff": false,
+        "pavementNoise": {
+          "reference": false,
+          "enabled": false,
+          "requested": false
+        },
+        "query": "?mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&fmist=c&dmglook=0&scuff=0",
+        "mist": {
+          "on": true,
+          "a": false,
+          "b": false,
+          "c": true
+        },
+        "town": {
+          "all": true,
+          "removed": 0,
+          "keep": [
+            "mk_sea",
+            "mk_mp_air",
+            "mk_mf_air"
+          ]
+        },
+        "premises": {
+          "animals": 64,
+          "traffic": 141,
+          "town": 1,
+          "runways": 17
+        }
+      },
+      "phases": {
+        "treeBins": 0.001,
+        "aircraft": 0.84,
+        "garage": 0.622,
+        "editor": 0.088,
+        "seed": 1.091,
+        "world": 32.017,
+        "town": 2.25,
+        "parking": 0.231,
+        "trees": 0,
+        "ring": 1.415,
+        "settle": 18.916,
+        "parked": 0,
+        "snapshot": 1.016,
+        "bake": 0,
+        "spec": 0.372,
+        "restore": 0.006,
+        "images": 0.082,
+        "upload": 1.74,
+        "worldCompile": 63.779,
+        "compile": 5.36,
+        "firstFrame": 4.611,
+        "frames": 5.603,
+        "craft": 0.221,
+        "recheck": 0.021
+      },
+      "programs": 549
+    },
+    {
+      "id": "both-off",
+      "label": "Pocket mist and damage/scuff off",
+      "mist": false,
+      "damage": false,
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&fmist=0&dmglook=0&scuff=0",
+      "validationScope": "startup-only",
+      "coolSeconds": 60,
+      "started": "2026-11-20T17:53:00.555Z",
+      "startC": 39,
+      "finished": "2026-11-20T17:55:26.108Z",
+      "exitCode": 0,
+      "valid": true,
+      "issues": [],
+      "status": "Completed",
+      "seconds": 116.10529999999702,
+      "build": "780109adbe73",
+      "peakC": 86,
+      "response": {
+        "samples": 2017,
+        "p50": 9.39999999999418,
+        "p99": 12.299999999988358,
+        "max": 14.60000000000582,
+        "over100": 0,
+        "over1000": 0,
+        "longTasks": []
+      },
+      "audit": {
+        "biomes": {
+          "subOn": true,
+          "edgeOn": true
+        },
+        "mistStats": {
+          "level": "none",
+          "rho": 0.00075,
+          "on": false,
+          "use": {
+            "a": false,
+            "b": false,
+            "c": false
+          },
+          "cards": 0,
+          "bakeMs": 0,
+          "k": [
+            0,
+            0,
+            0
+          ],
+          "hoursDry": null,
+          "drift": [
+            0,
+            0
+          ],
+          "map": null
+        },
+        "dustAllocated": true,
+        "damageLook": false,
+        "scuff": false,
+        "pavementNoise": {
+          "reference": false,
+          "enabled": false,
+          "requested": false
+        },
+        "query": "?mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&fmist=0&dmglook=0&scuff=0",
+        "mist": {
+          "on": false,
+          "a": false,
+          "b": false,
+          "c": false
+        },
+        "town": {
+          "all": true,
+          "removed": 0,
+          "keep": [
+            "mk_sea",
+            "mk_mp_air",
+            "mk_mf_air"
+          ]
+        },
+        "premises": {
+          "animals": 64,
+          "traffic": 141,
+          "town": 1,
+          "runways": 17
+        }
+      },
+      "phases": {
+        "treeBins": 0.002,
+        "aircraft": 0.849,
+        "garage": 0.613,
+        "editor": 0.088,
+        "seed": 1.101,
+        "world": 31.144,
+        "town": 2.213,
+        "parking": 0.221,
+        "trees": 0,
+        "ring": 2.499,
+        "settle": 14.93,
+        "parked": 0,
+        "snapshot": 0.98,
+        "bake": 0,
+        "spec": 0.322,
+        "restore": 0.005,
+        "images": 0.086,
+        "upload": 1.733,
+        "worldCompile": 41.209,
+        "compile": 3.115,
+        "firstFrame": 2.977,
+        "frames": 3.394,
+        "craft": 0.211,
+        "recheck": 0.021
+      },
+      "programs": 545
+    },
+    {
+      "id": "mist-off",
+      "label": "Pocket mist off",
+      "mist": false,
+      "damage": true,
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&fmist=0&dmglook=1&scuff=1",
+      "validationScope": "startup-only",
+      "coolSeconds": 60,
+      "started": "2026-11-20T17:56:27.378Z",
+      "startC": 44,
+      "finished": "2026-11-20T17:59:02.851Z",
+      "exitCode": 0,
+      "valid": true,
+      "issues": [],
+      "status": "Completed",
+      "seconds": 125.70230000000447,
+      "build": "780109adbe73",
+      "peakC": 85,
+      "response": {
+        "samples": 1953,
+        "p50": 9.700000000011642,
+        "p99": 12.30000000000291,
+        "max": 14.30000000000291,
+        "over100": 0,
+        "over1000": 0,
+        "longTasks": []
+      },
+      "audit": {
+        "biomes": {
+          "subOn": true,
+          "edgeOn": true
+        },
+        "mistStats": {
+          "level": "none",
+          "rho": 0.00075,
+          "on": false,
+          "use": {
+            "a": false,
+            "b": false,
+            "c": false
+          },
+          "cards": 0,
+          "bakeMs": 0,
+          "k": [
+            0,
+            0,
+            0
+          ],
+          "hoursDry": null,
+          "drift": [
+            0,
+            0
+          ],
+          "map": null
+        },
+        "dustAllocated": true,
+        "damageLook": true,
+        "scuff": true,
+        "pavementNoise": {
+          "reference": false,
+          "enabled": false,
+          "requested": false
+        },
+        "query": "?mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&fmist=0&dmglook=1&scuff=1",
+        "mist": {
+          "on": false,
+          "a": false,
+          "b": false,
+          "c": false
+        },
+        "town": {
+          "all": true,
+          "removed": 0,
+          "keep": [
+            "mk_sea",
+            "mk_mp_air",
+            "mk_mf_air"
+          ]
+        },
+        "premises": {
+          "animals": 64,
+          "traffic": 141,
+          "town": 1,
+          "runways": 17
+        }
+      },
+      "phases": {
+        "treeBins": 0.002,
+        "aircraft": 0.857,
+        "garage": 0.656,
+        "editor": 0.098,
+        "seed": 1.07,
+        "world": 30.903,
+        "town": 2.234,
+        "parking": 0.228,
+        "trees": 0,
+        "ring": 2.716,
+        "settle": 14.753,
+        "parked": 0,
+        "snapshot": 0.925,
+        "bake": 0,
+        "spec": 0.43,
+        "restore": 0.004,
+        "images": 0.059,
+        "upload": 1.916,
+        "worldCompile": 46.879,
+        "compile": 6.666,
+        "firstFrame": 2.919,
+        "frames": 3.42,
+        "craft": 0.272,
+        "recheck": 0.022
+      },
+      "programs": 565
+    },
+    {
+      "id": "reference-close",
+      "label": "All systems on",
+      "mist": true,
+      "damage": true,
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&fmist=c&dmglook=1&scuff=1",
+      "validationScope": "startup-only",
+      "coolSeconds": 30,
+      "started": "2026-11-20T17:59:34.326Z",
+      "startC": 39,
+      "finished": "2026-11-20T18:05:21.483Z",
+      "exitCode": 0,
+      "valid": true,
+      "issues": [],
+      "status": "Completed",
+      "seconds": 160.09970000000297,
+      "build": "780109adbe73",
+      "peakC": 84,
+      "response": {
+        "samples": 1967,
+        "p50": 9.60000000000582,
+        "p99": 13.10000000000582,
+        "max": 17,
+        "over100": 0,
+        "over1000": 0,
+        "longTasks": []
+      },
+      "audit": {
+        "biomes": {
+          "subOn": true,
+          "edgeOn": true
+        },
+        "mistStats": {
+          "level": "none",
+          "rho": 0.00075,
+          "on": true,
+          "use": {
+            "a": false,
+            "b": false,
+            "c": true
+          },
+          "cards": 0,
+          "bakeMs": 441.3,
+          "k": [
+            0,
+            0,
+            0
+          ],
+          "hoursDry": 96,
+          "drift": [
+            0,
+            0
+          ],
+          "map": {
+            "N": 512,
+            "x0": -13824,
+            "z0": -29591,
+            "inv": 0.000025513458349279244,
+            "poolMean": 0.053743202458555656,
+            "wispMean": 0.046831098584152464
+          }
+        },
+        "dustAllocated": true,
+        "damageLook": true,
+        "scuff": true,
+        "pavementNoise": {
+          "reference": false,
+          "enabled": false,
+          "requested": false
+        },
+        "query": "?mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&fmist=c&dmglook=1&scuff=1",
+        "mist": {
+          "on": true,
+          "a": false,
+          "b": false,
+          "c": true
+        },
+        "town": {
+          "all": true,
+          "removed": 0,
+          "keep": [
+            "mk_sea",
+            "mk_mp_air",
+            "mk_mf_air"
+          ]
+        },
+        "premises": {
+          "animals": 64,
+          "traffic": 141,
+          "town": 1,
+          "runways": 17
+        }
+      },
+      "phases": {
+        "treeBins": 0.003,
+        "aircraft": 0.849,
+        "garage": 0.625,
+        "editor": 0.092,
+        "seed": 1.082,
+        "world": 32.23,
+        "town": 2.238,
+        "parking": 0.337,
+        "trees": 0,
+        "ring": 3.045,
+        "settle": 18.078,
+        "parked": 0,
+        "snapshot": 0.965,
+        "bake": 0,
+        "spec": 0.395,
+        "restore": 0.006,
+        "images": 0.104,
+        "upload": 1.749,
+        "worldCompile": 72.25,
+        "compile": 7.079,
+        "firstFrame": 4.628,
+        "frames": 5.504,
+        "craft": 0.248,
+        "recheck": 0.021
+      },
+      "programs": 566
+    }
+  ],
+  "conditions": [
+    {
+      "mist": true,
+      "damage": true,
+      "label": "All systems on",
+      "seconds": 160.8770000000037,
+      "count": 2,
+      "values": [
+        161.65430000000447,
+        160.09970000000297
+      ]
+    },
+    {
+      "mist": true,
+      "damage": false,
+      "label": "Damage/scuff off",
+      "seconds": 147.99989999999852,
+      "count": 1,
+      "values": [
+        147.99989999999852
+      ]
+    },
+    {
+      "mist": false,
+      "damage": true,
+      "label": "Pocket mist off",
+      "seconds": 125.70230000000447,
+      "count": 1,
+      "values": [
+        125.70230000000447
+      ]
+    },
+    {
+      "mist": false,
+      "damage": false,
+      "label": "Both off",
+      "seconds": 116.10529999999702,
+      "count": 1,
+      "values": [
+        116.10529999999702
+      ]
+    }
+  ],
+  "contrasts": {
+    "damageOffWithMist": 12.877100000005186,
+    "damageOffWithoutMist": 9.597000000007455,
+    "mistOffWithDamage": 35.174699999999234,
+    "mistOffWithoutDamage": 31.894600000001503,
+    "combinedReduction": 44.77170000000669
+  },
+  "reportMarkdown": "## Focused pocket-mist × damage/scuff comparison\n\nSame source build, visible Chrome5120x1271/DPR1, private saved Cub/full-hangar fixture, fresh profile per run. Normal ready plus20s garage soak and GL checks. Animals, sub-alpine ecosystem, extra forest edge, dust/spray, traffic, town and original runway cues retained throughout. Crack-sheet loading and damage physics retained. Only accepted advanced-cliff/player-bake exclusions common to all cases. Two all-on controls bracket the four-condition2x2 comparison; no driver-cache erasure claim. Off configurations are diagnostic only. This narrows the previous damage/scuff/cracks group: cracks are not disabled here. Damage/scuff off changes appearance preparation; crash physics remains active.\n\n| Configuration | Garage (s) | Runs |\n| --- | ---: | ---: |\n| All systems on | 160.877 | 2 |\n| Damage/scuff off | 148.000 | 1 |\n| Pocket mist off | 125.702 | 1 |\n| Both off | 116.105 | 1 |\n\nObserved conditional reductions: damage/scuff off with mist 12.877s; without mist 9.597s. Mist off with damage 35.175s; without damage 31.895s. Combined change 44.772s. Single runs per exclusion; these are screening effects, not exclusive/additive system costs.\n\n| Run | Status | Garage (s) | Startup submissions | Max garage frame gap (ms) | CPU peak (°C) |\n| --- | --- | ---: | ---: | ---: | ---: |\n| reference-open | Completed | 161.654 | 565 | 35.100 | 79.000 |\n| damage-scuff-off | Completed | 148.000 | 549 | 27.800 | 81.000 |\n| both-off | Completed | 116.105 | 545 | 14.600 | 86.000 |\n| mist-off | Completed | 125.702 | 565 | 14.300 | 85.000 |\n| reference-close | Completed | 160.100 | 566 | 17.000 | 84.000 |\n\nThese startup-only runs do not validate an impact, active plume, wet landing or cockpit transition. Normal configuration retains these systems; the off combinations are diagnostic. Evidence: evidence/PERFORMANCE-2026-11-20/damage-mist-comparison/.\n\n"
+}

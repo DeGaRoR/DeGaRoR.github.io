@@ -1,0 +1,16 @@
+{
+  "retrospective": true,
+  "stateAtCapture": "gone",
+  "chainIdleAtCapture": true,
+  "normalReady": false,
+  "failures": [
+    {
+      "k": "fail",
+      "t": 264093,
+      "reason": "hard timeout",
+      "missing": [],
+      "failed": []
+    }
+  ],
+  "ok": false
+}

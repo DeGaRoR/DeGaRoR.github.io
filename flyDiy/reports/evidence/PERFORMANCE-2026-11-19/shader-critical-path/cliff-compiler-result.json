@@ -1,0 +1,57 @@
+{
+ "runs": [
+  {
+   "issued": 82416,
+   "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "rows": [
+    {
+     "name": "fine-original",
+     "ms": 33050,
+     "ok": true,
+     "log": "",
+     "vsOk": true,
+     "fsOk": true,
+     "fsLog": "",
+     "hlslFs": 263958,
+     "hlslVs": 14381
+    },
+    {
+     "name": "fine-no-cliff-rock-DIAGNOSTIC",
+     "ms": 8676,
+     "ok": true,
+     "log": "",
+     "vsOk": true,
+     "fsOk": true,
+     "fsLog": "",
+     "hlslFs": 219078,
+     "hlslVs": 14381
+    },
+    {
+     "name": "coarse-original",
+     "ms": 31180,
+     "ok": true,
+     "log": "",
+     "vsOk": true,
+     "fsOk": true,
+     "fsLog": "",
+     "hlslFs": 264210,
+     "hlslVs": 13469
+    },
+    {
+     "name": "coarse-no-cliff-rock-DIAGNOSTIC",
+     "ms": 9507,
+     "ok": true,
+     "log": "",
+     "vsOk": true,
+     "fsOk": true,
+     "fsLog": "",
+     "hlslFs": 219426,
+     "hlslVs": 13469
+    }
+   ],
+   "file": "flyDiy/reports/evidence/PERFORMANCE-2026-11-19/shader-critical-path/cliff-compiler-sources.json",
+   "wallS": 82.5,
+   "udd": "C:\\Users\\denis\\.codex\\visualizations\\2026\\11\\18\\01a1f08e-d1fd-7e70-bb78-e44a9ddb8a5b\\cliff-compiler-profile"
+  }
+ ]
+}

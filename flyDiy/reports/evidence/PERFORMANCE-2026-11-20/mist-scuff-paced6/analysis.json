@@ -1,0 +1,116 @@
+{
+  "updated": "2026-11-20T21:28:46.716Z",
+  "runs": [
+    {
+      "id": "control",
+      "label": "6 jobs: original veil / original scuff",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=6&cracks=1&dmglook=1&scuff=1&fmist=c&perfaq=1",
+      "validationScope": "startup-only",
+      "coolSeconds": 45,
+      "pageDiagnostic": "flyDiy/tools/perf/scuff_mesh_page.js",
+      "started": "2026-11-20T21:25:48.585Z",
+      "startC": 34,
+      "finished": "2026-11-20T21:28:45.846Z",
+      "exitCode": 1,
+      "valid": false,
+      "seconds": null,
+      "build": "83ba2179d8e5",
+      "peakC": 84,
+      "links": null,
+      "awake": null,
+      "audit": {
+        "biomes": {
+          "subOn": true,
+          "edgeOn": true
+        },
+        "mistStats": {
+          "level": "none",
+          "rho": 0.00075,
+          "on": true,
+          "use": {
+            "a": false,
+            "b": false,
+            "c": true
+          },
+          "cards": 0,
+          "bakeMs": 447.2,
+          "noiseAtlas": false,
+          "noiseBakeMs": 0,
+          "k": [
+            0,
+            0,
+            0
+          ],
+          "hoursDry": 96,
+          "drift": [
+            0,
+            0
+          ],
+          "map": {
+            "N": 512,
+            "x0": -13824,
+            "z0": -29591,
+            "inv": 0.000025513458349279244,
+            "poolMean": 0.053743202458555656,
+            "wispMean": 0.046831098584152464
+          }
+        },
+        "dustAllocated": true,
+        "damageLook": true,
+        "scuff": true,
+        "pavementNoise": {
+          "reference": false,
+          "enabled": false,
+          "requested": false
+        },
+        "query": "?mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=6&cracks=1&dmglook=1&scuff=1&fmist=c&perfaq=1",
+        "mist": {
+          "on": true,
+          "a": false,
+          "b": false,
+          "c": true
+        },
+        "town": {
+          "all": true,
+          "removed": 0,
+          "keep": [
+            "mk_sea",
+            "mk_mp_air",
+            "mk_mf_air"
+          ]
+        },
+        "premises": {
+          "animals": 64,
+          "traffic": 141,
+          "town": 1,
+          "runways": 17
+        }
+      }
+    },
+    {
+      "id": "combined",
+      "label": "6 jobs: cloud-only mist / specialized scuff + live mud",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=6&cracks=1&dmglook=1&scuff=1&fmist=a&scuffopt=1",
+      "validationScope": "startup-only",
+      "coolSeconds": 45,
+      "pageDiagnostic": "flyDiy/tools/perf/scuff_mesh_page.js",
+      "valid": false,
+      "seconds": null,
+      "links": null,
+      "awake": null
+    },
+    {
+      "id": "mist-march",
+      "label": "6 jobs: cloud-only mist / original scuff",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=6&cracks=1&dmglook=1&scuff=1&fmist=a",
+      "validationScope": "startup-only",
+      "coolSeconds": 45,
+      "pageDiagnostic": "flyDiy/tools/perf/scuff_mesh_page.js",
+      "valid": false,
+      "seconds": null,
+      "links": null,
+      "awake": null
+    }
+  ],
+  "reportMarkdown": "## Six-job matched mist / scuff comparison\n\nSame source build with narrowly repaired landing-state progress guard; idle/hard/absolute thresholds unchanged. Six concurrent shader jobs in EVERY case; do not mix these times with eight-job runs as a causal delta. Same private Cub/full-hangar save, fresh visible Chrome5120x1271/DPR1, normal readiness, GL checks and20s garage soak. Approved advanced-cliff/runtime-bake exclusions only; all other prioritized systems, town and original high-detail runway mesh/cues retained. No high-memory ground/runway cache. Alternative cloud-pass mist retains density functions but changes rendering/lighting relative to original surface veil and needs visual approval. Optimized scuff retains all detail, verifies class consistency with general fallback, shares the grunge sampler and restores computed mud. Post-startup forced-mist and synthetic-damage rendering probes excluded from cold timings. No driver-cache erasure claim. Defaults remain unchanged while tested.\n\n| Case | Garage (s) | Shorter than reference (s) | Submitted links | Awake damage links | Peak CPU (°C) |\n| --- | ---: | ---: | ---: | ---: | ---: |\n| 6 jobs: original veil / original scuff — incomplete/excluded | — | — | — | — | 84 |\n| 6 jobs: cloud-only mist / specialized scuff + live mud — incomplete/excluded | — | — | — | — | — |\n| 6 jobs: cloud-only mist / original scuff — incomplete/excluded | — | — | — | — | — |\n\nCases are independent observations, not additive savings. Cloud-pass mist retains the effect but changes its integration/lighting and requires active-mist image/runtime review. Scuff optimization preserves the full damage model, specializes only audited single-class materials and restores computed mud through one shared grunge sampler; no fine-detail reduction is included. Default preset remains unchanged. [Evidence](evidence/PERFORMANCE-2026-11-20/mist-scuff-paced6/analysis.json).\n\n"
+}

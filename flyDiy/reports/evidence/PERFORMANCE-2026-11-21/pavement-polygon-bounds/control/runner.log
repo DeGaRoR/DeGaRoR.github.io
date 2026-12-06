@@ -1,0 +1,41 @@
+[13:48:20] ground-cache-load: gpu ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)
+[13:48:20] ground-cache-load: INIT script before the load: (()=>{const C=window.__GROUND_BENCH={sources:{},programs:[],longTasks:[],frames:[],blockingQueries:[],nativeIds:new Weak
+[13:48:20] ground-cache-load: SEEDED localStorage before the load: flydiy.flSec, flydiy.build.pusherLight, flydiy.career.cmvsn5l2e, flydiy.premises.slot.autosave 2026-10-24 18:40:58, flydiy.build.mosquito, flydiy.edFold, flydiy.build.Client Cub 2, flydiy.world, flydiy.premises.slot.autosave 2026-10-24 18:51:35, flydiy.edPart, flydiy.player, flydiy.flPat, flydiy.devpanel.folds, flydiy.shaders.warm:garage, flydiy.premises.slot.autosave 2026-10-24 18:45:15, flydiy.input, flydiy.ref, flydiy.wip, flydiy.audio.radioCursor, flydiy.flTrace, flydiy.thumb.mine:mosquito, flydiy.aeroLab, flydiy.build.pawnee, flydiy.audio, flydiy.build.cessnaMetal, flydiy.worldrail.ui, flydiy.premises.slot.Jolene AFB, flydiy.aa2, flydiy.edSec, flydiy.flPanels, flydiy.edHilite, flydiy.fmist, flydiy.build.cessnaFloatsWOrks, flydiy.gfx, flydiy.career.cmvmc47tk, flydiy.day.v3, flydiy.route, flydiy.build.My Cub, flydiy.craftLights, flydiy.build.Client Cub, flydiy.edParts, flydiy.audio.musicGarage, flydiy.build.My dear jodel, flydiy.boot.deck, flydiy.build.twinBoomFail, flydiy.shaders.warm:world, flydiy.garageMood, flydiy.premises.game.jolene, flydiy.day, flydiy.build.cessna, flydiy.craftInProbe, flydiy.worldlook.v1, flydiy.audio.station, flydiy.shake, flydiy.flDev, flydiy.thumb.mine:ultralight, flydiy.premises.gameview, flydiy.fleet.ui, flydiy.careers, flydiy.story.fold, flydiy.edProps, flydiy.build.ultralight, flydiy.flInst, flydiy.build.Rufus 3, flydiy.build.cessnaFloats, flydiy.build.My finished Cub, flydiy.ground.splat.v1, flydiy.aeroSections, flydiy.edView, flydiy.flManual, flydiy.garageStudio, flydiy.premises.slot.autosave 2026-10-24 18:48:57, flydiy.build.Jodel1050v1, flydiy.recentColours, flydiy.build.NewCub, flydiy.flCam, flydiy.build.Rufus, flydiy.hangarEnvSrc, flydiy.flHint, flydiy.build.birdman, flydiy.build.B-ITES, flydiy.edInfo, flydiy.fl2Ap, flydiy.build.Rufus 2, flydiy.boot.ms, flydiy.edOpts, flydiy.welcome, flydiy.audio.musicLoading, flydiy.premises.slot.autosave 2026-10-24 18:43:10, flydiy.day.v2, flydiy.story.tut.cmvsn5l2e (a failure must be retried without the seed)
+[13:48:20] ground-cache-load: load http://localhost:58501/flyDiy/index.html?mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8
+{"t":61.79999999701977}
+{"t":1067.2000000029802,"phase":"world","state":"loading","busy":false}
+{"t":3369.7999999970198,"phase":"core","state":"loading","busy":false}
+{"t":6817.4000000059605,"phase":"aircraft","state":"loading","busy":true}
+{"t":8117.0999999940395,"phase":"editor","state":"loading","busy":true}
+{"t":9309.5,"phase":"seed","state":"loading","busy":true}
+{"t":12118.29999999702,"phase":"world","state":"loading","busy":true}
+CPU 75 C; peak 75 C; guard 90 C
+CPU 60 C; peak 75 C; guard 90 C
+{"t":43126,"phase":"world","state":"loading","busy":true}
+[13:49:03] ground-cache-load: ERR impostor bake: birch|Birch2_21 snag sheet EMPTY (drawn 0.46 %, mean byte 49.6)
+[13:49:04] ground-cache-load: ERR impostor bake: pine_lampi.glb|bark04_0 snag sheet EMPTY (drawn 0.50 %, mean byte 65.4)
+CPU 69 C; peak 77 C; guard 90 C
+{"t":44155.90000000596,"phase":"town","state":"loading","busy":true}
+{"t":46234.20000000298,"phase":"ring","state":"loading","busy":true}
+{"t":49575,"phase":"settle","state":"loading","busy":true}
+CPU 62 C; peak 79 C; guard 90 C
+{"t":64494,"phase":"snapshot","state":"loading","busy":true}
+{"t":65580.40000000596,"phase":"spec","state":"loading","busy":true}
+{"t":66597.70000000298,"phase":"upload","state":"loading","busy":true}
+{"t":68755.90000000596,"phase":"worldCompile","state":"loading","busy":true}
+CPU 69 C; peak 79 C; guard 90 C
+CPU 69 C; peak 79 C; guard 90 C
+{"t":99325.20000000298,"phase":"worldCompile","state":"loading","busy":true}
+CPU 57 C; peak 79 C; guard 90 C
+{"t":109420.79999999702,"phase":"compile","state":"loading","busy":true}
+{"t":113675.40000000596,"phase":"firstFrame","state":"loading","busy":true}
+{"t":115887.79999999702,"phase":"frames","state":"loading","busy":true}
+CPU 65 C; peak 79 C; guard 90 C
+{"t":123471.09999999404,"phase":null,"state":"gone","busy":false}
+[13:50:23] ground-cache-load: boot gone after 123 s
+[13:50:23] ground-cache-load: PAGE_RIG ok
+CPU 57 C; peak 79 C; guard 90 C
+Updated PERFORMANCE-REPORT.md (333544 characters, 14 full source records).
+{"garageMs":123485,"operations":[],"errors":[]}
+CPU 52 C; peak 79 C; guard 90 C
+Thermal monitor: peak 79 C in 151 samples

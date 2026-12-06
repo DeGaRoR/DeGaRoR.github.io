@@ -1,0 +1,46 @@
+{
+ "runs": [
+  {
+   "issued": 56480,
+   "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "rows": [
+    {
+     "name": "cached-material-lighting",
+     "ms": 747,
+     "ok": true,
+     "log": "",
+     "vsOk": true,
+     "fsOk": true,
+     "fsLog": "",
+     "hlslFs": 127857,
+     "hlslVs": 13365
+    },
+    {
+     "name": "material-only-baker",
+     "ms": 21214,
+     "ok": true,
+     "log": "",
+     "vsOk": true,
+     "fsOk": true,
+     "fsLog": "",
+     "hlslFs": 154171,
+     "hlslVs": 13262
+    },
+    {
+     "name": "original-combined-ground",
+     "ms": 34518,
+     "ok": true,
+     "log": "",
+     "vsOk": true,
+     "fsOk": true,
+     "fsLog": "",
+     "hlslFs": 264210,
+     "hlslVs": 13469
+    }
+   ],
+   "file": "flyDiy/reports/evidence/PERFORMANCE-2026-11-19/material-cache/sources-reversed.json",
+   "wallS": 56.5,
+   "udd": "C:\\Users\\denis\\.codex\\worktrees\\wingsmith-performance-audit\\DeGaRoR.github.io\\wgmatcache2"
+  }
+ ]
+}

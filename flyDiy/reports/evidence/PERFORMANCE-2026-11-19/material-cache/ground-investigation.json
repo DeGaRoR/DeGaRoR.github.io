@@ -1,0 +1,120 @@
+{
+  "cpuGroups": [
+    [
+      "Terrain patch slices",
+      7.991800000041728
+    ],
+    [
+      "Aerodrome slices (all strips)",
+      7.335000000029801
+    ],
+    [
+      "Roads-labelled slices (mixed work)",
+      5.591700000062588
+    ],
+    [
+      "Paved-polygon slices",
+      1.2229999999999988
+    ]
+  ],
+  "settleScopes": [
+    [
+      "Vegetation fill",
+      7.721900000184775
+    ],
+    [
+      "Ground cover systems",
+      4.902599999919533
+    ],
+    [
+      "Premises build scope",
+      0.13999999998509885
+    ]
+  ],
+  "compilerRows": [
+    [
+      "Fine ground",
+      "Original",
+      31.786499999999997,
+      33.05,
+      30.523
+    ],
+    [
+      "Fine ground",
+      "Cliff/rock block excluded",
+      8.654499999999999,
+      8.676,
+      8.633
+    ],
+    [
+      "Coarse ground",
+      "Original",
+      32.006,
+      31.18,
+      32.832
+    ],
+    [
+      "Coarse ground",
+      "Cliff/rock block excluded",
+      9.2815,
+      9.507,
+      9.056
+    ]
+  ],
+  "generatorExecutionSeconds": 34.68790000018476,
+  "settle": {
+    "n": 1500,
+    "ms": 28670,
+    "rest": false,
+    "near": 0,
+    "fill": {
+      "live": 247,
+      "base": 186,
+      "fill": 85,
+      "queued": 60,
+      "busy": true,
+      "budgetMs": 4,
+      "trees": 472661,
+      "gens": 271
+    }
+  },
+  "profileScope": "97.281-second Chrome CPU sample, intentionally stopped after geometry/settling, not a complete boot benchmark. Existing recorder push/pop functions were wrapped to measure scopes during boot, when the recorder frame clock is normally closed. No gameplay graphics or shader logic changed.",
+  "findings": [
+    "R1 cliff/rock inclusion is associated with roughly 3.4\u20133.7\u00d7 isolated compiler time in both ground variants. Four original/diagnostic links repeated in reverse order; all links valid. No image preservation is claimed for diagnostic sources, because these were never rendered or installed in the game.",
+    "The exclusion bypasses R1 exposure/joints, micro-detail, weathering and recolouring contribution together. It does not isolate the recent cliff commit or establish a historical regression attributable to that commit.",
+    "Runway relief is a CPU geometry suspect: adaptive refinement inserts whole rows/columns, and paved polygons build grids over world-axis bounding boxes. Existing per-builder height memoization is present, so adding another identical memo is not a new proposal.",
+    "Sub-alpine changes operate in CPU vegetation classification, height/noise tests and ridge thinning. The code explicitly keeps the ground splat code unchanged. Their individual startup cost has not been measured; no claim they cause the cliff shader compiler bill.",
+    "Chrome self-samples: hyp2 ~6.351 s; distPtSeg ~2.243 s; roadDist ~2.078 s; terrainH ~2.563 s. These self-time samples are separate from generator groups and must not be added to them. hyp2 call paths concentrate under road/polygon boundary queries (pavedAt) used by terrain and vegetation.",
+    "The profile intentionally stops before full boot; do not compare its 97-second duration with usable-garage readiness. Two pre-existing sparse-impostor warnings were recorded."
+  ],
+  "actions": [
+    {
+      "priority": 1,
+      "title": "Reduce R1 cliff/rock compiler complexity while preserving the look",
+      "scope": "First measure micro-detail separately using the existing GS_TRLITE compile-only switch, then separate exposure/joint calculations from post-texture weathering. Hoist reusable position/normal-dependent factors outside material candidate loops where dependency analysis permits. Reuse existing macro maps for stable fields only after precision and image checks.",
+      "benefit": "The strongest measured compiler leverage: original fine 30.5\u201333.0 s versus diagnostic 8.6\u20138.7 s. Recoverable full-load seconds unknown; earlier caching and loop rewrites did not suffice.",
+      "acceptance": "Unchanged visual features; controlled daylight image checks, full saved-state load repeats, and no flight-frame regression."
+    },
+    {
+      "priority": 2,
+      "title": "Reduce repeated road/polygon boundary queries during construction",
+      "scope": "Use the Chrome call paths to target build-scoped spatial candidate selection and reuse of exact boundary/height results. Preserve edits/invalidation and use existing height memoization rather than duplicating it. Avoid changing the global robust distance helper used by physics.",
+      "benefit": "Sampled distance work is substantial across terrain patches, pavement and vegetation; exact startup saving not yet measured.",
+      "acceptance": "Existing terrain/premises equivalence and height/collision checks, exact point coverage, followed by real browser load."
+    },
+    {
+      "priority": 3,
+      "title": "Make runway relief refinement local and distance-aware",
+      "scope": "Measure mesh counts per strip and polygon first. Avoid extending local refinement across an entire strip or a diagonal polygon bounding box. Keep the near-aircraft relief and wheel-contact shape; any actual detail reduction requires user consent.",
+      "benefit": "Potential CPU, upload and runtime triangle reduction. Existing handover reports +1.2\u20131.4 million nearby bump triangles, not independently remeasured here.",
+      "acceptance": "No cracks or raised pavement; terrain-match and contact checks plus near/far images and a runway scripted test."
+    },
+    {
+      "priority": 4,
+      "title": "Separate vegetation completion from repeated whole-world updates",
+      "scope": "Record progress per fill/cover job, explain the 1500-update cap, cache stable biome/slope inputs with correct edit invalidation, and stop rerunning unrelated world systems to drain a specific queue. Measure sub-alpine contribution separately before proposing any density change.",
+      "benefit": "Measured fill ~7.7 s and cover ~4.9 s inside instrumented settling; these are workloads, not guaranteed savings.",
+      "acceptance": "Same distribution and density for the same state; no late freeze on first departure; no hidden queue presented as settled."
+    }
+  ]
+}

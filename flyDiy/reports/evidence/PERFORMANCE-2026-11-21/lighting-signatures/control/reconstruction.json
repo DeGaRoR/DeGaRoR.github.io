@@ -1,0 +1,8 @@
+{
+  "kind": "game localStorage replay",
+  "sourceBuild": "48a71176c5a6",
+  "keys": 91,
+  "privateFixture": true,
+  "traceGLErrors": false,
+  "limitation": "No IndexedDB, browser cache, extensions or original browser session copied. GL error tracing adds overhead; timing is diagnostic only."
+}

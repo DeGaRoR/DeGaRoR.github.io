@@ -1,0 +1,110 @@
+{
+  "ok": true,
+  "value": {
+    "build": "1f437a9e1fd9",
+    "size": 256,
+    "rect": [
+      -160,
+      480,
+      160,
+      160
+    ],
+    "cacheBytes": 1048576,
+    "space": "screen",
+    "cases": [
+      {
+        "name": "overhead",
+        "bakeAndCompileMs": 55.70000000298023,
+        "coveredPixels": 65536,
+        "validReference": true,
+        "materialCoverage": 65536,
+        "materialMean": 18.67523193359375,
+        "lighting": {
+          "hemisphereLights[0].direction": {
+            "0": 0,
+            "1": 0.9758974313735962,
+            "2": 0.21822962164878845
+          },
+          "hemisphereLights[0].skyColor": {
+            "0": 0.04431989789009094,
+            "1": 0.05317666009068489,
+            "2": 0.08862890303134918
+          },
+          "hemisphereLights[0].groundColor": {
+            "0": 0.0012559606693685055,
+            "1": 0.002149803563952446,
+            "2": 0.0013201737310737371
+          },
+          "diffuse": {
+            "0": 1,
+            "1": 1,
+            "2": 1
+          },
+          "roughness": 1,
+          "metalness": 0,
+          "ambientLightColor": {
+            "0": 2,
+            "1": 2,
+            "2": 2
+          }
+        },
+        "exposure": 1.4,
+        "glErrors": [],
+        "meanReferenceByte": 9.831100463867188,
+        "meanAbsoluteByteError": 0.003326416015625,
+        "p99ByteError": 0,
+        "maxByteError": 1,
+        "pass": true
+      },
+      {
+        "name": "oblique",
+        "bakeAndCompileMs": 0.20000000298023224,
+        "coveredPixels": 24272,
+        "validReference": true,
+        "materialCoverage": 24272,
+        "materialMean": 6.3068695068359375,
+        "lighting": {
+          "hemisphereLights[0].direction": {
+            "0": 0,
+            "1": 0.9758974313735962,
+            "2": 0.21822962164878845
+          },
+          "hemisphereLights[0].skyColor": {
+            "0": 0.04431989789009094,
+            "1": 0.05317666009068489,
+            "2": 0.08862890303134918
+          },
+          "hemisphereLights[0].groundColor": {
+            "0": 0.0012559606693685055,
+            "1": 0.002149803563952446,
+            "2": 0.0013201737310737371
+          },
+          "diffuse": {
+            "0": 1,
+            "1": 1,
+            "2": 1
+          },
+          "roughness": 1,
+          "metalness": 0,
+          "ambientLightColor": {
+            "0": 2,
+            "1": 2,
+            "2": 2
+          }
+        },
+        "exposure": 1.4,
+        "glErrors": [],
+        "meanReferenceByte": 9.08327840035157,
+        "meanAbsoluteByteError": 0.0035294440782245662,
+        "p99ByteError": 0,
+        "maxByteError": 1,
+        "pass": true
+      }
+    ],
+    "limitations": [
+      "Fixed reference lighting and recipe.",
+      "Screen cache is invalid when camera, scene or material inputs change; this is not a persistent world-tile cache.",
+      "No production integration or whole-startup saving claimed."
+    ]
+  }
+}

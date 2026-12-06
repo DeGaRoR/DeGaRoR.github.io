@@ -1,0 +1,8 @@
+{
+  "sourceProgram": 22,
+  "sourceIds": [
+    "4b8b778:20390",
+    "51e9cea8:192413"
+  ],
+  "scope": "Real complete current program; substitute only static longitudinal way noise with sampled curve data. Analytic transverse troughs, berms, hazards, holes, live weather and relief unchanged. Compiler-only; no image or loading acceptance."
+}

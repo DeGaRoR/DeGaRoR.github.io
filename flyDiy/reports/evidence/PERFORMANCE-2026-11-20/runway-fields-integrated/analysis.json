@@ -1,0 +1,79 @@
+{
+  "updated": "2026-11-20T19:21:41.619Z",
+  "runs": [
+    {
+      "id": "control",
+      "label": "Retained quality; scuff and damage look ON",
+      "validationScope": "startup-only",
+      "coolSeconds": 60,
+      "startC": 33,
+      "attempts": [
+        {
+          "folder": "control",
+          "started": "2026-11-20T19:02:28.272Z",
+          "finished": "2026-11-20T19:03:51.833Z",
+          "exitCode": 4,
+          "reason": "Interrupted or failed attempt; raw logs retained and excluded"
+        },
+        {
+          "folder": "control-attempt-2",
+          "started": "2026-11-20T19:12:31.356Z",
+          "finished": "2026-11-20T19:14:36.194Z",
+          "exitCode": 4,
+          "reason": "Interrupted or failed attempt; raw logs retained and excluded"
+        }
+      ],
+      "folder": "control-attempt-3",
+      "started": "2026-11-20T19:18:57.579Z",
+      "finished": "2026-11-20T19:20:16.378Z",
+      "exitCode": 4,
+      "valid": false,
+      "seconds": null,
+      "peakC": 80,
+      "total": null,
+      "scuff": null
+    },
+    {
+      "id": "scuff-off",
+      "label": "Scuff OFF; damage look ON",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&fmist=c&scuff=0&dmglook=1",
+      "validationScope": "startup-only",
+      "coolSeconds": 30,
+      "started": "2026-11-20T19:04:22.441Z",
+      "startC": 39,
+      "finished": "2026-11-20T19:07:25.057Z",
+      "exitCode": 0,
+      "valid": true,
+      "seconds": 152.6645,
+      "build": "0ab57604f54a",
+      "peakC": 86,
+      "response": {
+        "samples": 1957,
+        "p50": 9.700000000011642,
+        "p99": 13.099999999976717,
+        "max": 15.89999999999418,
+        "over100": 0,
+        "over1000": 0,
+        "longTasks": []
+      },
+      "total": 548,
+      "scuff": 0
+    },
+    {
+      "id": "damage-look-off",
+      "label": "Damage look OFF; scuff ON",
+      "validationScope": "startup-only",
+      "coolSeconds": 30,
+      "started": "2026-11-20T19:07:55.904Z",
+      "startC": 41,
+      "finished": "2026-11-20T19:08:11.819Z",
+      "exitCode": 4,
+      "valid": false,
+      "seconds": null,
+      "peakC": 90,
+      "total": null,
+      "scuff": null
+    }
+  ],
+  "reportMarkdown": "## Scuff versus damage-look: separate startup screening\n\nSame build, private saved Cub/full-hangar fixture, visible Chrome5120x1271, fresh profile each case, normal ready, GL checks and20s garage soak. Common accepted advanced-cliff/runtime-bake exclusions only. One reference then separate scuff-only and damage-look-only exclusions; preliminary single-run screening, no driver-cache erasure claim.\n\n| Case | Ready (s) | Shorter than control (s) | Startup links | Awake scuff links | CPU peak (°C) |\n| --- | ---: | ---: | ---: | ---: | ---: |\n| Retained quality; scuff and damage look ON — not valid/completed | — | — | — | — | 80 |\n| Scuff OFF; damage look ON | 152.665 | — | 548 | 0 | 86 |\n| Damage look OFF; scuff ON — not valid/completed | — | — | — | — | 90 |\n\nThese are single-run marginal exclusions, not additive or exclusive costs. No startup-only case proves active damage, mud, impact or cockpit quality. Crack loading, physics, town, all other effects and original detailed runway geometry/cues remain enabled; higher-level runway cache is OFF in this screening. [Raw study](evidence/PERFORMANCE-2026-11-20/runway-fields-integrated/analysis.json).\n\n"
+}

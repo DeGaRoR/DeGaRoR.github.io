@@ -1,0 +1,97 @@
+{
+  "updated": "2026-11-20T23:49:28.745Z",
+  "runs": [
+    {
+      "id": "approved",
+      "folder": ".",
+      "label": "Approved mist B / original scuff, actual default",
+      "thermalFile": "run/thermal.jsonl",
+      "exitCode": 0,
+      "finished": "2026-11-20T23:49:28.079Z",
+      "valid": true,
+      "seconds": 131.625,
+      "build": "73f492674f4c",
+      "peakC": 87,
+      "links": 566,
+      "awake": 10,
+      "response": {
+        "samples": 1937,
+        "p50": 9.799999999988358,
+        "p99": 12.799999999988358,
+        "max": 27.20000000001164,
+        "over100": 0,
+        "over1000": 0,
+        "longTasks": []
+      },
+      "audit": {
+        "biomes": {
+          "subOn": true,
+          "edgeOn": true
+        },
+        "mistStats": {
+          "level": "none",
+          "rho": 0.00075,
+          "on": true,
+          "use": {
+            "a": true,
+            "b": false,
+            "c": false
+          },
+          "cards": 0,
+          "bakeMs": 482.4,
+          "noiseAtlas": false,
+          "noiseBakeMs": 0,
+          "k": [
+            0,
+            0,
+            0
+          ],
+          "hoursDry": 96,
+          "drift": [
+            0,
+            0
+          ],
+          "map": {
+            "N": 512,
+            "x0": -13824,
+            "z0": -29591,
+            "inv": 0.000025513458349279244,
+            "poolMean": 0.053743202458555656,
+            "wispMean": 0.046831098584152464
+          }
+        },
+        "dustAllocated": true,
+        "damageLook": true,
+        "scuff": true,
+        "pavementNoise": {
+          "reference": false,
+          "enabled": false,
+          "requested": false
+        },
+        "query": "?mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&dmglook=1&scuff=1",
+        "mist": {
+          "on": true,
+          "a": true,
+          "b": false,
+          "c": false
+        },
+        "town": {
+          "all": true,
+          "removed": 0,
+          "keep": [
+            "mk_sea",
+            "mk_mp_air",
+            "mk_mf_air"
+          ]
+        },
+        "premises": {
+          "animals": 64,
+          "traffic": 141,
+          "town": 1,
+          "runways": 17
+        }
+      }
+    }
+  ],
+  "reportMarkdown": "## User-approved cloud-pass mist as the ordinary branch default\n\nBuild73f492674f4c. Same saved Cub/full hangar, Chrome5120x1271/DPR1, fresh browser profile, driver cache not erased. No fmist or scuffopt override: verify the actual default selected from saved cloud settings. Approved softer cloud-pass mist; original default scuff model, specialization/shared-grunge prototype OFF. Only previously accepted advanced-cliff/runtime-player-bake exclusions; all other scenery, town and high-detail runway geometry/cues retained. Normal readiness/GL checks,20s garage soak,two unchanged-design world/garage round trips. New default-selection integration tested in VM for cloudless fallback, off/on and cloud-method changes; explicit earlier method flags remain historical comparable observations, not a new same-build reference. Metadata-only page diagnostic follows cold timing and trips.\n\n| Case | Garage (s) | Shorter than reference (s) | Submitted links | Awake damage links | Peak CPU (°C) |\n| --- | ---: | ---: | ---: | ---: | ---: |\n| Approved mist B / original scuff, actual default | 131.625 | — | 566 | 10 | 87 |\n\nCases are independent observations, not additive savings. Cloud-pass mist retains the effect but changes its integration/lighting and requires active-mist image/runtime review. Scuff optimization preserves the full damage model, specializes only audited single-class materials and restores computed mud through one shared grunge sampler; no fine-detail reduction is included. Default preset remains unchanged. [Evidence](evidence/PERFORMANCE-2026-11-20/mist-approved-default/analysis.json).\n\n"
+}

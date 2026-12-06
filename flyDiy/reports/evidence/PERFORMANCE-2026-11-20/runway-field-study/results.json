@@ -1,0 +1,103 @@
+{
+  "scope": "Compiler-only wall time of complete captured real-game source pairs, one link at a time. Prepared source interventions identify compiler work; no game rendering or visual acceptance is claimed. No scene rendering, no loading-time saving or exclusive CPU attribution. Fresh visible Chrome per order, real GPU; driver cache erasure not claimed.",
+  "runs": [
+    {
+      "order": 0,
+      "rows": [
+        {
+          "name": "Original full runway cues",
+          "family": "Original",
+          "ms": 33017,
+          "ok": true,
+          "vsOk": true,
+          "fsOk": true,
+          "log": "(941,1): warning X4000: use of potentially uninitialized variable (f_pvTile_int)\n\n\n",
+          "vsLog": "",
+          "fsLog": "",
+          "glError": 0,
+          "hlslChars": 364151
+        },
+        {
+          "name": "Relief and curvature fields read from cache — compiler surrogate",
+          "family": "Relief fields",
+          "ms": 25470,
+          "ok": true,
+          "vsOk": true,
+          "fsOk": true,
+          "log": "(964,1): warning X4000: use of potentially uninitialized variable (f_pvTile_int)\n\n\n",
+          "vsLog": "",
+          "fsLog": "WARNING: 0:404: '[]' : Performance: dynamic indexing of vectors and matrices is emulated and can be slow.\n",
+          "glError": 0,
+          "hlslChars": 359919
+        },
+        {
+          "name": "Hole/hazard fields read from cache — compiler surrogate",
+          "family": "Hole fields",
+          "ms": 26825.40000000596,
+          "ok": true,
+          "vsOk": true,
+          "fsOk": true,
+          "log": "(942,1): warning X4000: use of potentially uninitialized variable (f_pvTile_int)\n\n\n",
+          "vsLog": "",
+          "fsLog": "",
+          "glError": 0,
+          "hlslChars": 351119
+        },
+        {
+          "name": "Track/way fields read from cache — compiler surrogate",
+          "family": "Way fields",
+          "ms": 23034.69999999553,
+          "ok": true,
+          "vsOk": true,
+          "fsOk": true,
+          "log": "(942,1): warning X4000: use of potentially uninitialized variable (f_pvTile_int)\n\n\n",
+          "vsLog": "",
+          "fsLog": "",
+          "glError": 0,
+          "hlslChars": 356889
+        },
+        {
+          "name": "All above shape fields cached — compiler surrogate",
+          "family": "All shape fields",
+          "ms": 15569.29999999702,
+          "ok": true,
+          "vsOk": true,
+          "fsOk": true,
+          "log": "(964,1): warning X4000: use of potentially uninitialized variable (f_pvTile_int)\n\n\n",
+          "vsLog": "",
+          "fsLog": "WARNING: 0:366: '[]' : Performance: dynamic indexing of vectors and matrices is emulated and can be slow.\n",
+          "glError": 0,
+          "hlslChars": 337923
+        },
+        {
+          "name": "Micro-cue material sampling precomposed — compiler surrogate",
+          "family": "Cue material sampling",
+          "ms": 28016.39999999851,
+          "ok": true,
+          "vsOk": true,
+          "fsOk": true,
+          "log": "(950,1): warning X4000: use of potentially uninitialized variable (f_pvTile_int)\n\n\n",
+          "vsLog": "",
+          "fsLog": "",
+          "glError": 0,
+          "hlslChars": 365019
+        },
+        {
+          "name": "Fixed humidity colour/roughness only; live puddles — diagnostic",
+          "family": "Humidity appearance",
+          "ms": 30286.80000000447,
+          "ok": true,
+          "vsOk": true,
+          "fsOk": true,
+          "log": "(941,1): warning X4000: use of potentially uninitialized variable (f_pvTile_int)\n\n\n",
+          "vsLog": "",
+          "fsLog": "",
+          "glError": 0,
+          "hlslChars": 363879
+        }
+      ],
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    }
+  ],
+  "complete": true
+}

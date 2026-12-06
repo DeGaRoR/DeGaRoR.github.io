@@ -1,0 +1,35 @@
+{
+ "runs": [
+  {
+   "issued": 22961,
+   "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "rows": [
+    {
+     "name": "packed-material-builder",
+     "ms": 22228,
+     "ok": true,
+     "log": "",
+     "vsOk": true,
+     "fsOk": true,
+     "fsLog": "",
+     "hlslFs": 154865,
+     "hlslVs": 13262
+    },
+    {
+     "name": "packed-material-lighting",
+     "ms": 731,
+     "ok": true,
+     "log": "",
+     "vsOk": true,
+     "fsOk": true,
+     "fsLog": "",
+     "hlslFs": 134494,
+     "hlslVs": 13441
+    }
+   ],
+   "file": "flyDiy/reports/evidence/PERFORMANCE-2026-11-19/material-cache/packed-sources.json",
+   "wallS": 23,
+   "udd": "C:\\Users\\denis\\AppData\\Local\\Temp\\wgcachepacked1"
+  }
+ ]
+}

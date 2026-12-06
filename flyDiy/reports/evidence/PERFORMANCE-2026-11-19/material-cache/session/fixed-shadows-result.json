@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "value": {
+    "build": "1f437a9e1fd9",
+    "size": 256,
+    "rect": [
+      -160,
+      480,
+      160,
+      160
+    ],
+    "cacheBytes": 1048576,
+    "space": "screen",
+    "cases": [
+      {
+        "name": "overhead",
+        "bakeAndCompileMs": 46,
+        "coveredPixels": 65536,
+        "validReference": false,
+        "materialCoverage": 65536,
+        "materialMean": 18.67523193359375,
+        "glErrors": [],
+        "meanReferenceByte": 0.00006612141927083333,
+        "meanAbsoluteByteError": 0,
+        "p99ByteError": 0,
+        "maxByteError": 0,
+        "pass": false
+      }
+    ],
+    "limitations": [
+      "Fixed reference lighting and recipe.",
+      "Screen cache is invalid when camera, scene or material inputs change; this is not a persistent world-tile cache.",
+      "No production integration or whole-startup saving claimed."
+    ]
+  }
+}

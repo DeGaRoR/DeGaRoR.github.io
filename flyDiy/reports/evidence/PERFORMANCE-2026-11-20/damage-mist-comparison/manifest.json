@@ -1,0 +1,74 @@
+{
+  "started": "2026-11-20T17:44:22.809Z",
+  "common": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1",
+  "cases": [
+    {
+      "id": "reference-open",
+      "label": "All systems on",
+      "mist": true,
+      "damage": true,
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&fmist=c&dmglook=1&scuff=1",
+      "validationScope": "startup-only",
+      "coolSeconds": 30,
+      "started": "2026-11-20T17:45:18.990Z",
+      "startC": 31,
+      "finished": "2026-11-20T17:48:30.969Z",
+      "exitCode": 0
+    },
+    {
+      "id": "damage-scuff-off",
+      "label": "Damage/scuff off",
+      "mist": true,
+      "damage": false,
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&fmist=c&dmglook=0&scuff=0",
+      "validationScope": "startup-only",
+      "coolSeconds": 30,
+      "started": "2026-11-20T17:49:01.829Z",
+      "startC": 37,
+      "finished": "2026-11-20T17:51:59.478Z",
+      "exitCode": 0
+    },
+    {
+      "id": "both-off",
+      "label": "Pocket mist and damage/scuff off",
+      "mist": false,
+      "damage": false,
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&fmist=0&dmglook=0&scuff=0",
+      "validationScope": "startup-only",
+      "coolSeconds": 60,
+      "started": "2026-11-20T17:53:00.555Z",
+      "startC": 39,
+      "finished": "2026-11-20T17:55:26.108Z",
+      "exitCode": 0
+    },
+    {
+      "id": "mist-off",
+      "label": "Pocket mist off",
+      "mist": false,
+      "damage": true,
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&fmist=0&dmglook=1&scuff=1",
+      "validationScope": "startup-only",
+      "coolSeconds": 60,
+      "started": "2026-11-20T17:56:27.378Z",
+      "startC": 44,
+      "finished": "2026-11-20T17:59:02.851Z",
+      "exitCode": 0
+    },
+    {
+      "id": "reference-close",
+      "label": "All systems on",
+      "mist": true,
+      "damage": true,
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&fmist=c&dmglook=1&scuff=1",
+      "validationScope": "startup-only",
+      "coolSeconds": 30,
+      "started": "2026-11-20T17:59:34.326Z",
+      "startC": 39,
+      "finished": "2026-11-20T18:05:21.483Z",
+      "exitCode": 0
+    }
+  ],
+  "reportTool": "flyDiy/tools/perf/damage_mist_report.js",
+  "protocol": "Same source build, visible Chrome5120x1271/DPR1, private saved Cub/full-hangar fixture, fresh profile per run. Normal ready plus20s garage soak and GL checks. Animals, sub-alpine ecosystem, extra forest edge, dust/spray, traffic, town and original runway cues retained throughout. Crack-sheet loading and damage physics retained. Only accepted advanced-cliff/player-bake exclusions common to all cases. Two all-on controls bracket the four-condition2x2 comparison; no driver-cache erasure claim. Off configurations are diagnostic only.",
+  "finished": "2026-11-20T18:05:23.176Z"
+}

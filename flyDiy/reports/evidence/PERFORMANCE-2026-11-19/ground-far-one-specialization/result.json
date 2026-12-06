@@ -1,0 +1,66 @@
+{
+ "runs": [
+  {
+   "issued": 72707,
+   "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "rows": [
+    {
+     "name": "ground-original",
+     "ms": 34356,
+     "ok": true,
+     "log": "",
+     "vsOk": true,
+     "fsOk": true,
+     "fsLog": "",
+     "hlslFs": 264210,
+     "hlslVs": 13469
+    },
+    {
+     "name": "ground-far-one-specialized",
+     "ms": 38350,
+     "ok": true,
+     "log": "",
+     "vsOk": true,
+     "fsOk": true,
+     "fsLog": "",
+     "hlslFs": 263972,
+     "hlslVs": 13469
+    }
+   ],
+   "file": "flyDiy/reports/evidence/PERFORMANCE-2026-11-19/ground-far-one-specialization/forward.json",
+   "wallS": 72.7,
+   "udd": "C:\\Users\\denis\\AppData\\Local\\Temp\\wgfar1_0"
+  },
+  {
+   "issued": 71038,
+   "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "rows": [
+    {
+     "name": "ground-far-one-specialized",
+     "ms": 40433,
+     "ok": true,
+     "log": "",
+     "vsOk": true,
+     "fsOk": true,
+     "fsLog": "",
+     "hlslFs": 263972,
+     "hlslVs": 13469
+    },
+    {
+     "name": "ground-original",
+     "ms": 30603,
+     "ok": true,
+     "log": "",
+     "vsOk": true,
+     "fsOk": true,
+     "fsLog": "",
+     "hlslFs": 264210,
+     "hlslVs": 13469
+    }
+   ],
+   "file": "flyDiy/reports/evidence/PERFORMANCE-2026-11-19/ground-far-one-specialization/reverse.json",
+   "wallS": 71.1,
+   "udd": "C:\\Users\\denis\\AppData\\Local\\Temp\\wgfar1_1"
+  }
+ ]
+}

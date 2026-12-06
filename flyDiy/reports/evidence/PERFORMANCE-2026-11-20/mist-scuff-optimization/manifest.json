@@ -1,0 +1,59 @@
+{
+  "started": "2026-11-20T20:52:56.631Z",
+  "common": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&dmglook=1&scuff=1",
+  "cases": [
+    {
+      "id": "control",
+      "label": "Original veil mist / original scuff",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&dmglook=1&scuff=1&fmist=c",
+      "validationScope": "startup-only",
+      "coolSeconds": 45,
+      "pageDiagnostic": "flyDiy/tools/perf/scuff_mesh_page.js",
+      "started": "2026-11-20T20:56:47.428Z",
+      "startC": 31,
+      "finished": "2026-11-20T21:00:22.332Z",
+      "exitCode": 0
+    },
+    {
+      "id": "scuff",
+      "label": "Original veil mist / specialized scuff + live mud",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&dmglook=1&scuff=1&fmist=c&scuffopt=1",
+      "validationScope": "startup-only",
+      "coolSeconds": 45,
+      "pageDiagnostic": "flyDiy/tools/perf/scuff_mesh_page.js",
+      "started": "2026-11-20T21:02:33.570Z",
+      "startC": 34,
+      "finished": "2026-11-20T21:05:54.954Z",
+      "exitCode": 0
+    },
+    {
+      "id": "mist-march",
+      "label": "Cloud-pass pocket mist / original scuff",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&dmglook=1&scuff=1&fmist=a",
+      "validationScope": "startup-only",
+      "coolSeconds": 45,
+      "pageDiagnostic": "flyDiy/tools/perf/scuff_mesh_page.js",
+      "started": "2026-11-20T21:08:16.491Z",
+      "startC": 34,
+      "finished": "2026-11-20T21:08:51.656Z",
+      "exitCode": 4
+    },
+    {
+      "id": "combined",
+      "label": "Cloud-pass pocket mist / specialized scuff + live mud",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&dmglook=1&scuff=1&fmist=a&scuffopt=1",
+      "validationScope": "startup-only",
+      "coolSeconds": 45,
+      "pageDiagnostic": "flyDiy/tools/perf/scuff_mesh_page.js",
+      "started": "2026-11-20T21:09:47.847Z",
+      "startC": 34,
+      "finished": "2026-11-20T21:13:06.965Z",
+      "exitCode": 0
+    }
+  ],
+  "startMaxC": 34,
+  "coolingDeadlineMs": 300000,
+  "reportTool": "flyDiy/tools/perf/mist_scuff_report.js",
+  "protocol": "Same source build and saved Cub/full-hangar fixture, fresh visible Chrome5120x1271/DPR1 per run, normal readiness, GL checks and20s garage soak. Advanced cliffs/runtime player bakes excluded as approved; original detailed runway geometry/cues, animals, sub-alpine, forest edge, dust/spray, traffic and town retained. No high-memory runway cache. Reference mist is the existing surface veil; alternative mist uses the existing cloud march, with zero-sample veil preparation compiled away. This alternative has different lighting/integration and is an experiment, not an approved appearance replacement. Scuff class specialization falls back for mixed/unverified geometry; same damage detail retained, computed mud restored. Driver cache erasure not claimed; timings nonadditive. All cases retain bounded diagnostic sessions for active-mist/scuff checks; no diagnostic program is included in cold link counts.",
+  "finished": "2026-11-20T21:13:08.346Z"
+}

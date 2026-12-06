@@ -1,0 +1,660 @@
+{
+  "updated": "2026-11-20T00:19:01.165Z",
+  "method": "Visible Chrome, fresh isolated profiles, fixed game-only saved state (Piper Cub), full hangar, viewport 5120x1271/DPR1. Ready times are poll-detected (~1 s resolution), not a verified native F11 screen. Driver cache not independently cleared. Controlled run order and all unsuccessful attempts are recorded in the living report. Post-ready rAF measures scheduling gaps; it is not input acknowledgement or GPU frame time. Cold census excludes subsequent image/GPU acceptance commands.",
+  "runs": [
+    {
+      "name": "integrated-control-1",
+      "build": "0c6725a90a31",
+      "query": "mode=sandbox&parkstock=1&groundcache=0",
+      "garageSeconds": 208.59220000000298,
+      "phaseMs": {
+        "treeBins": 3,
+        "aircraft": 362,
+        "garage": 606,
+        "editor": 117,
+        "seed": 1015,
+        "world": 35185,
+        "town": 2304,
+        "parking": 283,
+        "trees": 0,
+        "ring": 1649,
+        "settle": 26700,
+        "parked": 5064,
+        "snapshot": 4485,
+        "bake": 5944,
+        "spec": 904,
+        "restore": 7,
+        "images": 92,
+        "upload": 2080,
+        "worldCompile": 94829,
+        "compile": 5499,
+        "firstFrame": 4199,
+        "frames": 5883,
+        "craft": 288,
+        "recheck": 291
+      },
+      "phaseSubmissions": {
+        "garage": 2,
+        "world": 17,
+        "town": 18,
+        "parking": 1,
+        "ring": 4,
+        "settle": 95,
+        "snapshot": 22,
+        "bake": 34,
+        "spec": 5,
+        "images": 2,
+        "upload": 18,
+        "worldCompile": 367,
+        "compile": 48,
+        "firstFrame": 11,
+        "frames": 7,
+        "craft": 3,
+        "recheck": 1,
+        "other": 6,
+        "shed": 6
+      },
+      "inventory": {
+        "programInstances": 667,
+        "combinedGround": 2,
+        "builder": 0,
+        "reader": 0
+      },
+      "garageResponse": {
+        "samples": 1896,
+        "p50Ms": 8.799999999988358,
+        "p99Ms": 12.299999999988358,
+        "maxMs": 1707.1000000000058,
+        "over100": 3,
+        "over1000": 1,
+        "longTaskCount": 4,
+        "longTaskMaxMs": 1568,
+        "longTaskTotalMs": 1980
+      },
+      "garageProbeMaxMs": 855,
+      "operations": [
+        {
+          "name": "departure-1",
+          "ms": 7351.79999999702,
+          "response": {
+            "samples": 63,
+            "p50Ms": 45.90000000002328,
+            "p99Ms": 1640,
+            "maxMs": 1640,
+            "over100": 1,
+            "over1000": 1,
+            "longTaskCount": 19,
+            "longTaskMaxMs": 1640,
+            "longTaskTotalMs": 2617
+          }
+        },
+        {
+          "name": "return-1",
+          "ms": 890,
+          "response": null
+        },
+        {
+          "name": "departure-2",
+          "ms": 7745.20000000298,
+          "response": {
+            "samples": 89,
+            "p50Ms": 47.60000000000582,
+            "p99Ms": 50.10000000000582,
+            "maxMs": 50.10000000000582,
+            "over100": 0,
+            "over1000": 0,
+            "longTaskCount": 0,
+            "longTaskMaxMs": 0,
+            "longTaskTotalMs": 0
+          }
+        },
+        {
+          "name": "return-2",
+          "ms": 350.79999999701977,
+          "response": null
+        }
+      ],
+      "cache": null,
+      "glErrors": [
+        0,
+        0
+      ],
+      "pageErrors": [
+        "ERR impostor bake: birch|Birch2_21 snag sheet EMPTY (drawn 0.46 %, mean byte 49.6)",
+        "ERR impostor bake: pine_lampi.glb|bark04_0 snag sheet EMPTY (drawn 0.50 %, mean byte 65.4)"
+      ],
+      "images": {
+        "garage": {
+          "w": 4160,
+          "h": 1271
+        },
+        "world": {
+          "w": 5120,
+          "h": 1271
+        }
+      }
+    },
+    {
+      "name": "integrated-control-2",
+      "build": "ee694f8981b9",
+      "query": "mode=sandbox&parkstock=1&groundcache=0",
+      "garageSeconds": 218.04570000000297,
+      "phaseMs": {
+        "treeBins": 3,
+        "aircraft": 378,
+        "garage": 622,
+        "editor": 100,
+        "seed": 1047,
+        "world": 36138,
+        "town": 2302,
+        "parking": 346,
+        "trees": 0,
+        "ring": 4910,
+        "settle": 24131,
+        "parked": 5236,
+        "snapshot": 4843,
+        "bake": 5662,
+        "spec": 872,
+        "restore": 6,
+        "images": 90,
+        "upload": 2120,
+        "worldCompile": 96844,
+        "compile": 10872,
+        "firstFrame": 4121,
+        "frames": 5785,
+        "craft": 298,
+        "recheck": 298
+      },
+      "phaseSubmissions": {
+        "garage": 2,
+        "world": 17,
+        "town": 18,
+        "ring": 16,
+        "settle": 84,
+        "snapshot": 21,
+        "bake": 35,
+        "spec": 5,
+        "images": 2,
+        "upload": 8,
+        "worldCompile": 379,
+        "compile": 57,
+        "firstFrame": 11,
+        "frames": 7,
+        "craft": 4,
+        "recheck": 1,
+        "shed": 6
+      },
+      "inventory": {
+        "programInstances": 673,
+        "combinedGround": 2,
+        "builder": 0,
+        "reader": 0
+      },
+      "garageResponse": {
+        "samples": 1970,
+        "p50Ms": 9.60000000000582,
+        "p99Ms": 12.60000000000582,
+        "maxMs": 15.10000000000582,
+        "over100": 0,
+        "over1000": 0,
+        "longTaskCount": 0,
+        "longTaskMaxMs": 0,
+        "longTaskTotalMs": 0
+      },
+      "garageProbeMaxMs": 52,
+      "operations": [
+        {
+          "name": "departure-1",
+          "ms": 7999.600000008941,
+          "response": {
+            "samples": 58,
+            "p50Ms": 45,
+            "p99Ms": 1289.3999999999942,
+            "maxMs": 1289.3999999999942,
+            "over100": 1,
+            "over1000": 1,
+            "longTaskCount": 10,
+            "longTaskMaxMs": 1297,
+            "longTaskTotalMs": 1776
+          }
+        },
+        {
+          "name": "return-1",
+          "ms": 566.6000000089407,
+          "response": null
+        },
+        {
+          "name": "departure-2",
+          "ms": 7803.5999999940395,
+          "response": {
+            "samples": 90,
+            "p50Ms": 46.70000000001164,
+            "p99Ms": 52.899999999965075,
+            "maxMs": 52.899999999965075,
+            "over100": 0,
+            "over1000": 0,
+            "longTaskCount": 0,
+            "longTaskMaxMs": 0,
+            "longTaskTotalMs": 0
+          }
+        },
+        {
+          "name": "return-2",
+          "ms": 377.20000000298023,
+          "response": null
+        }
+      ],
+      "cache": null,
+      "glErrors": [
+        0,
+        0
+      ],
+      "pageErrors": [
+        "ERR impostor bake: birch|Birch2_21 snag sheet EMPTY (drawn 0.46 %, mean byte 49.6)",
+        "ERR impostor bake: pine_lampi.glb|bark04_0 snag sheet EMPTY (drawn 0.50 %, mean byte 65.4)"
+      ],
+      "images": {
+        "garage": {
+          "w": 4160,
+          "h": 1271
+        },
+        "world": {
+          "w": 5120,
+          "h": 1271
+        }
+      }
+    },
+    {
+      "name": "integrated-candidate-7",
+      "build": "ee694f8981b9",
+      "query": "mode=sandbox&parkstock=1&groundcache=2",
+      "garageSeconds": 205.69360000000893,
+      "phaseMs": {
+        "treeBins": 7,
+        "aircraft": 377,
+        "garage": 613,
+        "editor": 121,
+        "seed": 1046,
+        "world": 36195,
+        "town": 2290,
+        "parking": 326,
+        "trees": 0,
+        "ring": 5056,
+        "settle": 24377,
+        "parked": 5279,
+        "snapshot": 4608,
+        "bake": 6011,
+        "spec": 846,
+        "restore": 5,
+        "images": 90,
+        "upload": 2147,
+        "worldCompile": 65774,
+        "compile": 29382,
+        "firstFrame": 4089,
+        "frames": 5850,
+        "craft": 326,
+        "recheck": 327
+      },
+      "phaseSubmissions": {
+        "garage": 2,
+        "world": 17,
+        "town": 15,
+        "parking": 1,
+        "ring": 16,
+        "settle": 87,
+        "snapshot": 21,
+        "bake": 38,
+        "spec": 5,
+        "images": 2,
+        "upload": 11,
+        "worldCompile": 271,
+        "compile": 157,
+        "firstFrame": 11,
+        "frames": 7,
+        "craft": 1,
+        "recheck": 1,
+        "shed": 6
+      },
+      "inventory": {
+        "programInstances": 669,
+        "combinedGround": 0,
+        "builder": 2,
+        "reader": 2
+      },
+      "garageResponse": {
+        "samples": 1913,
+        "p50Ms": 9.799999999988358,
+        "p99Ms": 13.89999999999418,
+        "maxMs": 63.60000000000582,
+        "over100": 0,
+        "over1000": 0,
+        "longTaskCount": 1,
+        "longTaskMaxMs": 58,
+        "longTaskTotalMs": 58
+      },
+      "garageProbeMaxMs": 13,
+      "operations": [
+        {
+          "name": "departure-1",
+          "ms": 7960.29999999702,
+          "response": {
+            "samples": 58,
+            "p50Ms": 49,
+            "p99Ms": 1356.8999999999942,
+            "maxMs": 1356.8999999999942,
+            "over100": 1,
+            "over1000": 1,
+            "longTaskCount": 25,
+            "longTaskMaxMs": 1363,
+            "longTaskTotalMs": 2675
+          }
+        },
+        {
+          "name": "return-1",
+          "ms": 568.4000000059605,
+          "response": null
+        },
+        {
+          "name": "departure-2",
+          "ms": 7925.0999999940395,
+          "response": {
+            "samples": 82,
+            "p50Ms": 52.10000000000582,
+            "p99Ms": 70.20000000001164,
+            "maxMs": 70.20000000001164,
+            "over100": 0,
+            "over1000": 0,
+            "longTaskCount": 70,
+            "longTaskMaxMs": 54,
+            "longTaskTotalMs": 3608
+          }
+        },
+        {
+          "name": "return-2",
+          "ms": 368.29999999701977,
+          "response": null
+        }
+      ],
+      "cache": {
+        "packed": true,
+        "pairs": 2,
+        "sourceBuilds": 4,
+        "renders": 297,
+        "width": 5120,
+        "height": 1271,
+        "bytes": 104120320,
+        "failures": [],
+        "sources": [
+          {
+            "role": "lit",
+            "t": 47375.5,
+            "phase": "town",
+            "key": "island-ring|material-cache-v2:packed:lit",
+            "length": 185779
+          },
+          {
+            "role": "baker",
+            "t": 47379.40000000596,
+            "phase": "town",
+            "key": "island-ring|material-cache-v2:packed:baker",
+            "length": 169477
+          },
+          {
+            "role": "lit",
+            "t": 85491.70000000298,
+            "phase": "snapshot",
+            "key": "island-fine|material-cache-v2:packed:lit",
+            "length": 185747
+          },
+          {
+            "role": "baker",
+            "t": 85497.90000000596,
+            "phase": "snapshot",
+            "key": "island-fine|material-cache-v2:packed:baker",
+            "length": 169445
+          }
+        ],
+        "slowDraws": [
+          {
+            "t": 178936.70000000298,
+            "bakeMs": 0.10000000894069672,
+            "litMs": 242.29999999701977,
+            "width": 4160,
+            "height": 1271,
+            "phase": "compile"
+          },
+          {
+            "t": 200598,
+            "bakeMs": 21.100000008940697,
+            "litMs": 518,
+            "width": 4160,
+            "height": 1271,
+            "phase": "frames"
+          },
+          {
+            "t": 201188.90000000596,
+            "bakeMs": 0.5999999940395355,
+            "litMs": 142.6000000089407,
+            "width": 4160,
+            "height": 1271,
+            "phase": "frames"
+          }
+        ]
+      },
+      "glErrors": [
+        0,
+        0
+      ],
+      "pageErrors": [
+        "ERR impostor bake: birch|Birch2_21 snag sheet EMPTY (drawn 0.46 %, mean byte 49.6)",
+        "ERR impostor bake: pine_lampi.glb|bark04_0 snag sheet EMPTY (drawn 0.50 %, mean byte 65.4)"
+      ],
+      "images": {
+        "garage": {
+          "w": 4160,
+          "h": 1271
+        },
+        "world": {
+          "w": 5120,
+          "h": 1271
+        }
+      }
+    },
+    {
+      "name": "integrated-candidate-8-repeat",
+      "build": "ee694f8981b9",
+      "query": "mode=sandbox&parkstock=1&groundcache=2",
+      "garageSeconds": 206.65859999999404,
+      "phaseMs": {
+        "treeBins": 3,
+        "aircraft": 371,
+        "garage": 626,
+        "editor": 88,
+        "seed": 1044,
+        "world": 35593,
+        "town": 2278,
+        "parking": 329,
+        "trees": 0,
+        "ring": 5107,
+        "settle": 24181,
+        "parked": 5244,
+        "snapshot": 4699,
+        "bake": 6003,
+        "spec": 889,
+        "restore": 6,
+        "images": 95,
+        "upload": 2345,
+        "worldCompile": 64766,
+        "compile": 31931,
+        "firstFrame": 3887,
+        "frames": 5787,
+        "craft": 332,
+        "recheck": 306
+      },
+      "phaseSubmissions": {
+        "garage": 2,
+        "world": 17,
+        "town": 18,
+        "parking": 1,
+        "ring": 16,
+        "settle": 84,
+        "snapshot": 21,
+        "bake": 36,
+        "spec": 6,
+        "images": 1,
+        "upload": 16,
+        "worldCompile": 260,
+        "compile": 161,
+        "firstFrame": 17,
+        "frames": 7,
+        "craft": 1,
+        "recheck": 1,
+        "shed": 6
+      },
+      "inventory": {
+        "programInstances": 671,
+        "combinedGround": 0,
+        "builder": 2,
+        "reader": 2
+      },
+      "garageResponse": {
+        "samples": 2058,
+        "p50Ms": 9.199999999982538,
+        "p99Ms": 12.299999999988358,
+        "maxMs": 64.30000000001746,
+        "over100": 0,
+        "over1000": 0,
+        "longTaskCount": 1,
+        "longTaskMaxMs": 55,
+        "longTaskTotalMs": 55
+      },
+      "garageProbeMaxMs": 10,
+      "operations": [
+        {
+          "name": "departure-1",
+          "ms": 8089.300000011921,
+          "response": {
+            "samples": 54,
+            "p50Ms": 47,
+            "p99Ms": 1347.3999999999942,
+            "maxMs": 1347.3999999999942,
+            "over100": 1,
+            "over1000": 1,
+            "longTaskCount": 22,
+            "longTaskMaxMs": 1342,
+            "longTaskTotalMs": 2464
+          }
+        },
+        {
+          "name": "return-1",
+          "ms": 600.2000000029802,
+          "response": null
+        },
+        {
+          "name": "departure-2",
+          "ms": 7858.79999999702,
+          "response": {
+            "samples": 80,
+            "p50Ms": 52.5,
+            "p99Ms": 72.09999999997672,
+            "maxMs": 72.09999999997672,
+            "over100": 0,
+            "over1000": 0,
+            "longTaskCount": 71,
+            "longTaskMaxMs": 55,
+            "longTaskTotalMs": 3694
+          }
+        },
+        {
+          "name": "return-2",
+          "ms": 391.6000000089407,
+          "response": null
+        }
+      ],
+      "cache": {
+        "packed": true,
+        "pairs": 2,
+        "sourceBuilds": 4,
+        "renders": 294,
+        "width": 5120,
+        "height": 1271,
+        "bytes": 104120320,
+        "failures": [],
+        "sources": [
+          {
+            "role": "lit",
+            "t": 46834.29999999702,
+            "phase": "town",
+            "key": "island-ring|material-cache-v2:packed:lit",
+            "length": 185779
+          },
+          {
+            "role": "baker",
+            "t": 46836.89999999106,
+            "phase": "town",
+            "key": "island-ring|material-cache-v2:packed:baker",
+            "length": 169477
+          },
+          {
+            "role": "lit",
+            "t": 84756.09999999404,
+            "phase": "snapshot",
+            "key": "island-fine|material-cache-v2:packed:lit",
+            "length": 185747
+          },
+          {
+            "role": "baker",
+            "t": 84762.79999999702,
+            "phase": "snapshot",
+            "key": "island-fine|material-cache-v2:packed:baker",
+            "length": 169445
+          }
+        ],
+        "slowDraws": [
+          {
+            "t": 182597.29999999702,
+            "bakeMs": 0,
+            "litMs": 233.5,
+            "width": 4160,
+            "height": 1271,
+            "phase": "compile"
+          },
+          {
+            "t": 201592.5,
+            "bakeMs": 21.200000002980232,
+            "litMs": 500.8999999910593,
+            "width": 4160,
+            "height": 1271,
+            "phase": "frames"
+          },
+          {
+            "t": 202162.09999999404,
+            "bakeMs": 0.5,
+            "litMs": 144.1000000089407,
+            "width": 4160,
+            "height": 1271,
+            "phase": "frames"
+          }
+        ]
+      },
+      "glErrors": [
+        0,
+        0
+      ],
+      "pageErrors": [
+        "ERR impostor bake: birch|Birch2_21 snag sheet EMPTY (drawn 0.46 %, mean byte 49.6)",
+        "ERR impostor bake: pine_lampi.glb|bark04_0 snag sheet EMPTY (drawn 0.50 %, mean byte 65.4)"
+      ],
+      "images": {
+        "garage": {
+          "w": 4160,
+          "h": 1271
+        },
+        "world": {
+          "w": 5120,
+          "h": 1271
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Ordinary eight-job combined validation after diagnostic-only tracing",
+  "protocol": "Build83ba2179d8e5, saved Cub/full hangar, visible Chrome5120x1271. Fresh browser profile; driver shader cache not erased. Original high-detail runway geometry and cues; all prioritized scenery retained. Advanced cliffs and runtime player-derived aircraft bakes are the accepted exclusions. Cloud-pass mist changes integration/lighting and is an unapproved appearance alternative. Full-detail scuff specialization shares grunge and restores computed mud. Normal readiness, GL checks and20s garage soak precede forced-active mist and synthetic damage rendering checks. Diagnostic tracing is OFF. CPU ceiling90C with87C stop margin. One observation without a same-build matched control; no marginal saving claimed.",
+  "cases": [
+    {
+      "id": "combined",
+      "folder": ".",
+      "label": "Cloud-pass mist / full-detail specialized scuff + live mud",
+      "exitCode": 0,
+      "finished": "2026-11-20T23:12:07.137Z"
+    }
+  ]
+}

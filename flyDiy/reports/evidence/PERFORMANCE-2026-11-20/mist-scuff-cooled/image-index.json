@@ -1,0 +1,349 @@
+[
+  {
+    "id": "combined",
+    "folder": "combined-attempt-2",
+    "visualSetup": {
+      "clock": "noon",
+      "anchor": [
+        -200,
+        30.597760428672945,
+        600
+      ],
+      "query": "?mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&dmglook=1&scuff=1&fmist=a&scuffopt=1"
+    },
+    "images": [
+      {
+        "name": "mist-airfield.jpg",
+        "view": "airfield",
+        "eye": [
+          -180,
+          70.59776042867294,
+          620
+        ]
+      },
+      {
+        "name": "mist-near-canopy.jpg",
+        "view": "near-canopy",
+        "eye": [
+          200,
+          40.54660180833118,
+          1000
+        ]
+      }
+    ],
+    "scuff": [
+      {
+        "class": 1,
+        "finish": "fabric",
+        "specializedHint": 1,
+        "vertices": 16992,
+        "compileMs": {
+          "general": 2752.5,
+          "specialized": 2348.3999999910593,
+          "old-mud-off": 2240.5
+        },
+        "gpu": {},
+        "parity": {
+          "mean": 0,
+          "max": 0,
+          "channels": 26247
+        },
+        "mudChange": {
+          "mean": 0,
+          "max": 0,
+          "channels": 26247
+        },
+        "oldSuppression": {
+          "mean": 0,
+          "max": 0,
+          "channels": 26247
+        }
+      },
+      {
+        "class": 0,
+        "finish": "steelTube",
+        "specializedHint": 0,
+        "vertices": 61608,
+        "compileMs": {
+          "general": 2066.4000000059605,
+          "specialized": 1876.1000000089407,
+          "old-mud-off": 1971.9000000059605
+        },
+        "gpu": {},
+        "parity": {
+          "mean": 0,
+          "max": 0,
+          "channels": 282
+        },
+        "mudChange": {
+          "mean": 0,
+          "max": 0,
+          "channels": 282
+        },
+        "oldSuppression": {
+          "mean": 0,
+          "max": 0,
+          "channels": 282
+        }
+      },
+      {
+        "class": 2,
+        "finish": "ply",
+        "specializedHint": 2,
+        "vertices": 7920,
+        "compileMs": {
+          "general": 2197.2999999970198,
+          "specialized": 1979.1000000089407,
+          "old-mud-off": 1972.9000000059605
+        },
+        "gpu": {},
+        "parity": {
+          "mean": 0,
+          "max": 0,
+          "channels": 7227
+        },
+        "mudChange": {
+          "mean": 0,
+          "max": 0,
+          "channels": 7227
+        },
+        "oldSuppression": {
+          "mean": 0,
+          "max": 0,
+          "channels": 7227
+        }
+      }
+    ],
+    "scope": "Actual Cub raw material/geometry for each available metal/fabric/wood class, synthetic uniform damage records and constant2x2x2 deposit grid, controlled lighting. General-vs-specialized comparison includes the same restored mud. This does not validate a physical crash, pane cracks or every merged aircraft."
+  },
+  {
+    "id": "control",
+    "folder": "control",
+    "visualSetup": {
+      "clock": "noon",
+      "anchor": [
+        -200,
+        30.597760428672945,
+        600
+      ],
+      "query": "?mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&dmglook=1&scuff=1&fmist=c"
+    },
+    "images": [
+      {
+        "name": "mist-airfield.jpg",
+        "view": "airfield",
+        "eye": [
+          -180,
+          70.59776042867294,
+          620
+        ]
+      },
+      {
+        "name": "mist-near-canopy.jpg",
+        "view": "near-canopy",
+        "eye": [
+          200,
+          40.54660180833118,
+          1000
+        ]
+      }
+    ],
+    "scuffQualityError": "Error: Empty scuff image: {\"sourceDraw\":{\"range\":{\"start\":0,\"count\":null},\"indices\":16992,\"groups\":[],\"materialVisible\":true,\"colorWrite\":true,\"opacity\":1,\"side\":0},\"box\":[-2.6113662719726562,-0.5521187782287598,-0.37679070234298706,2.8354270458221436,0.7871435284614563,0.37679070234298706],\"matrix\":[-0.10458905164232794,-0.13625133236887235,0.9851379115150657,0,-0.021126402162971153,0.9807685236812804,0.19402777658801862,0,-0.9926287981757782,-0.000519238559046422,-0.10545615021533662,0,-152.3311363614494,31.5068709033558,620.0174491227131,1],\"calls\":1,\"triangles\":5664}",
+    "scuff": []
+  },
+  {
+    "id": "scuff-only",
+    "folder": "scuff-only-attempt-2",
+    "visualSetup": {
+      "clock": "noon",
+      "anchor": [
+        -200,
+        30.597760428672945,
+        600
+      ],
+      "query": "?mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&dmglook=1&scuff=1&fmist=c&scuffopt=1"
+    },
+    "images": [
+      {
+        "name": "mist-airfield.jpg",
+        "view": "airfield",
+        "eye": [
+          -180,
+          70.59776042867294,
+          620
+        ]
+      },
+      {
+        "name": "mist-near-canopy.jpg",
+        "view": "near-canopy",
+        "eye": [
+          200,
+          40.54660180833118,
+          1000
+        ]
+      },
+      {
+        "name": "scuff-fabric-original.png",
+        "finish": "fabric",
+        "method": "original"
+      },
+      {
+        "name": "scuff-fabric-optimized.png",
+        "finish": "fabric",
+        "method": "optimized"
+      },
+      {
+        "name": "scuff-fabric-general-with-mud.png",
+        "finish": "fabric",
+        "method": "general-with-mud"
+      },
+      {
+        "name": "scuff-fabric-intact.png",
+        "finish": "fabric",
+        "method": "intact"
+      },
+      {
+        "name": "scuff-steelTube-original.png",
+        "finish": "steelTube",
+        "method": "original"
+      },
+      {
+        "name": "scuff-steelTube-optimized.png",
+        "finish": "steelTube",
+        "method": "optimized"
+      },
+      {
+        "name": "scuff-steelTube-general-with-mud.png",
+        "finish": "steelTube",
+        "method": "general-with-mud"
+      },
+      {
+        "name": "scuff-steelTube-intact.png",
+        "finish": "steelTube",
+        "method": "intact"
+      },
+      {
+        "name": "scuff-ply-original.png",
+        "finish": "ply",
+        "method": "original"
+      },
+      {
+        "name": "scuff-ply-optimized.png",
+        "finish": "ply",
+        "method": "optimized"
+      },
+      {
+        "name": "scuff-ply-general-with-mud.png",
+        "finish": "ply",
+        "method": "general-with-mud"
+      },
+      {
+        "name": "scuff-ply-intact.png",
+        "finish": "ply",
+        "method": "intact"
+      }
+    ],
+    "scuff": [
+      {
+        "class": 1,
+        "finish": "fabric",
+        "specializedHint": 1,
+        "vertices": 16992,
+        "compileMs": {
+          "general": 4681.100000008941,
+          "specialized": 4590.79999999702,
+          "old-mud-off": 3973.6000000089407
+        },
+        "gpu": {},
+        "damageChange": {
+          "mean": 23.096053582981316,
+          "max": 190,
+          "channels": 26277
+        },
+        "activationVerified": true,
+        "parity": {
+          "mean": 0,
+          "max": 0,
+          "channels": 26277
+        },
+        "mudChange": {
+          "mean": 24.16474483388515,
+          "max": 219,
+          "channels": 26277
+        },
+        "oldSuppression": {
+          "mean": 24.16474483388515,
+          "max": 219,
+          "channels": 26277
+        }
+      },
+      {
+        "class": 0,
+        "finish": "steelTube",
+        "specializedHint": 0,
+        "vertices": 61608,
+        "compileMs": {
+          "general": 4183.5999999940395,
+          "specialized": 1919.3999999910593,
+          "old-mud-off": 2149.2000000029802
+        },
+        "gpu": {},
+        "damageChange": {
+          "mean": 18.396296296296295,
+          "max": 76,
+          "channels": 270
+        },
+        "activationVerified": true,
+        "parity": {
+          "mean": 0,
+          "max": 0,
+          "channels": 270
+        },
+        "mudChange": {
+          "mean": 9.537037037037036,
+          "max": 160,
+          "channels": 270
+        },
+        "oldSuppression": {
+          "mean": 9.537037037037036,
+          "max": 160,
+          "channels": 270
+        }
+      },
+      {
+        "class": 2,
+        "finish": "ply",
+        "specializedHint": 2,
+        "vertices": 7920,
+        "compileMs": {
+          "general": 2218.4000000059605,
+          "specialized": 2023.2000000029802,
+          "old-mud-off": 2119.9000000059605
+        },
+        "gpu": {},
+        "damageChange": {
+          "mean": 7.886808156471078,
+          "max": 65,
+          "channels": 7209
+        },
+        "activationVerified": true,
+        "parity": {
+          "mean": 0,
+          "max": 0,
+          "channels": 7209
+        },
+        "mudChange": {
+          "mean": 21.953391593841033,
+          "max": 126,
+          "channels": 7209
+        },
+        "oldSuppression": {
+          "mean": 21.953391593841033,
+          "max": 126,
+          "channels": 7209
+        }
+      }
+    ],
+    "scope": "Actual Cub raw material/geometry for each available metal/fabric/wood class, synthetic uniform damage records and constant2x2x2 deposit grid, controlled lighting. General-vs-specialized comparison includes the same restored mud. This does not validate a physical crash, pane cracks or every merged aircraft."
+  }
+]

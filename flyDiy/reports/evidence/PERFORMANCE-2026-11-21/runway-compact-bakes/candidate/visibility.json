@@ -1,0 +1,19 @@
+{
+  "id": 1,
+  "result": {
+    "result": {
+      "type": "object",
+      "value": {
+        "visibility": "visible",
+        "focus": false,
+        "hidden": false,
+        "size": [
+          5120,
+          1271
+        ],
+        "boot": "loading",
+        "now": 247871.90000000596
+      }
+    }
+  }
+}

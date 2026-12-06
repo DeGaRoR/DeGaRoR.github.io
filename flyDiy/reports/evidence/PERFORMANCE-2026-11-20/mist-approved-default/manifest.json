@@ -1,0 +1,14 @@
+{
+  "title": "User-approved cloud-pass mist as the ordinary branch default",
+  "protocol": "Build73f492674f4c. Same saved Cub/full hangar, Chrome5120x1271/DPR1, fresh browser profile, driver cache not erased. No fmist or scuffopt override: verify the actual default selected from saved cloud settings. Approved softer cloud-pass mist; original default scuff model, specialization/shared-grunge prototype OFF. Only previously accepted advanced-cliff/runtime-player-bake exclusions; all other scenery, town and high-detail runway geometry/cues retained. Normal readiness/GL checks,20s garage soak,two unchanged-design world/garage round trips. New default-selection integration tested in VM for cloudless fallback, off/on and cloud-method changes; explicit earlier method flags remain historical comparable observations, not a new same-build reference. Metadata-only page diagnostic follows cold timing and trips.",
+  "cases": [
+    {
+      "id": "approved",
+      "folder": ".",
+      "label": "Approved mist B / original scuff, actual default",
+      "thermalFile": "run/thermal.jsonl",
+      "exitCode": 0,
+      "finished": "2026-11-20T23:49:28.079Z"
+    }
+  ]
+}

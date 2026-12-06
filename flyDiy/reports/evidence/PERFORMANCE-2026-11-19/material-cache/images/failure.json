@@ -1,0 +1,33 @@
+{
+  "error": "Error: page: Error: material cache: shader failed to link\n    at check (<anonymous>:91:15)\n    at compile (<anonymous>:94:79)\n    at async Object.bake (<anonymous>:99:7)\n    at async <anonymous>:18:31",
+  "why": {
+    "boot": "gone",
+    "body": "fl2 fl2Ap mode-ws",
+    "holds": {
+      "holdRender": false,
+      "rollHold": false,
+      "craftAway": 0,
+      "inGarage": true,
+      "running": true
+    },
+    "visibility": "visible",
+    "rafPerS": 83,
+    "rafByName": {
+      "tick": 279,
+      "loop": 93
+    },
+    "rendererFramesPerS": 1488,
+    "aaRenderPerS": 93,
+    "simT": -1,
+    "url": "http://localhost:60188/flyDiy/index.html?mode=sandbox&parkstock=1",
+    "errors": [
+      "ERR impostor bake: birch|Birch2_21 snag sheet EMPTY (drawn 0.46 %, mean byte 49.6)",
+      "ERR impostor bake: pine_lampi.glb|bark04_0 snag sheet EMPTY (drawn 0.50 %, mean byte 65.4)"
+    ],
+    "ageS": 219
+  },
+  "pageErrors": [
+    "ERR impostor bake: birch|Birch2_21 snag sheet EMPTY (drawn 0.46 %, mean byte 49.6)",
+    "ERR impostor bake: pine_lampi.glb|bark04_0 snag sheet EMPTY (drawn 0.50 %, mean byte 65.4)"
+  ]
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "trimmed-baseline-pace8-90c",
+    "pavement": [
+      {
+        "id": 22,
+        "sourceIds": [
+          "4b8b778:20390",
+          "1ec5cc96:201731"
+        ],
+        "submitted": 45082,
+        "ready": 146088.1000000001
+      }
+    ]
+  },
+  {
+    "name": "trimmed-road-bounds-3",
+    "pavement": [
+      {
+        "id": 22,
+        "sourceIds": [
+          "4b8b778:20390",
+          "1ec5cc96:201731"
+        ],
+        "submitted": 42337.5,
+        "ready": 140040.19999999553
+      }
+    ]
+  }
+]

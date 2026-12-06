@@ -1,0 +1,57 @@
+{
+ "runs": [
+  {
+   "issued": 109932,
+   "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "rows": [
+    {
+     "name": "19:rock-loop-uniform-3",
+     "ms": 28234,
+     "ok": true,
+     "log": "",
+     "vsOk": true,
+     "fsOk": true,
+     "fsLog": "",
+     "hlslFs": 257908,
+     "hlslVs": 13469
+    },
+    {
+     "name": "19:baseline",
+     "ms": 27961,
+     "ok": true,
+     "log": "",
+     "vsOk": true,
+     "fsOk": true,
+     "fsLog": "",
+     "hlslFs": 257776,
+     "hlslVs": 13469
+    },
+    {
+     "name": "22:baseline",
+     "ms": 27219,
+     "ok": true,
+     "log": "(941,1): warning X4000: use of potentially uninitialized variable (f_pvTile_int)\n\n\n",
+     "vsOk": true,
+     "fsOk": true,
+     "fsLog": "",
+     "hlslFs": 357717,
+     "hlslVs": 12176
+    },
+    {
+     "name": "22:track-loop-uniform-16",
+     "ms": 26515,
+     "ok": true,
+     "log": "(942,1): warning X4000: use of potentially uninitialized variable (f_pvTile_int)\n\n\n",
+     "vsOk": true,
+     "fsOk": true,
+     "fsLog": "",
+     "hlslFs": 357297,
+     "hlslVs": 12176
+    }
+   ],
+   "file": "flyDiy/reports/evidence/PERFORMANCE-2026-11-19/loop-repeat/sources.json",
+   "wallS": 110,
+   "udd": "C:\\Users\\denis\\AppData\\Local\\Temp\\wingsmith-loop-repeat-1119"
+  }
+ ]
+}

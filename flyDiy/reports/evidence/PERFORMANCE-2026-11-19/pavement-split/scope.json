@@ -1,0 +1,11 @@
+{
+  "source": "flyDiy/reports/evidence/PERFORMANCE-2026-11-19/material-cache/trimmed-cache-1/programs.json.gz",
+  "program": 22,
+  "sourceIds": [
+    "4b8b778:20390",
+    "1ec5cc96:201731"
+  ],
+  "change": "Hard/soft cases change only paved to a constant. Separate no-micro case replaces only the micro-relief block condition with false.",
+  "production": false,
+  "limits": "Isolated compiler timings, not loading savings. Runtime integration would require correct material assignment and unchanged overlap/alpha draw order."
+}

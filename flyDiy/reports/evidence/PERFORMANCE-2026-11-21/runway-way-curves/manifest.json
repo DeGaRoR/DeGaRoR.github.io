@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "id": "control",
+      "label": "Original runway way curves",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8",
+      "validationScope": "startup-only",
+      "nativeClock": true,
+      "coolSeconds": 30,
+      "started": "2026-11-21T13:43:29.463Z",
+      "startC": 32,
+      "finished": "2026-11-21T13:46:00.343Z",
+      "exitCode": 0
+    },
+    {
+      "id": "candidate",
+      "label": "Baked longitudinal way curves",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&pavways=1",
+      "pageDiagnostic": "flyDiy/tools/perf/pavement_way_page.js",
+      "validationScope": "startup-only",
+      "nativeClock": true,
+      "coolSeconds": 30,
+      "started": "2026-11-21T13:46:30.996Z",
+      "startC": 39,
+      "finished": "2026-11-21T13:50:32.453Z",
+      "exitCode": 0
+    }
+  ],
+  "common": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8",
+  "build": "971cc0bd2ef9",
+  "startMaxC": 42,
+  "coolingDeadlineMs": 180000,
+  "reportTool": "flyDiy/tools/perf/pavement_way_report.js",
+  "protocol": "Native-player clock, same build971cc0bd2ef9, private saved Cub/full hangar5120x1271/DPR1/30fps/saved night. Approved mist B/original scuff, all seven systems, town and full runway geometry/cues; only accepted cliff/runtime-bake cuts. Two observations; driver cache not erased. Matched actual-material dry/wet screenshots and GPU patches after cold loading, excluded from timing. Prototype OFF by default. No full-world FPS acceptance.",
+  "finished": "2026-11-21T13:50:33.095Z"
+}

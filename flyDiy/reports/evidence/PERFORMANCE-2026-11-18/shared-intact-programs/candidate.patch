@@ -1,0 +1,70 @@
+diff --git a/flyDiy/src/viewer/skin_scuff.js b/flyDiy/src/viewer/skin_scuff.js
+index 8b252d216..3f5e88113 100644
+--- a/flyDiy/src/viewer/skin_scuff.js
++++ b/flyDiy/src/viewer/skin_scuff.js
+@@ -783,7 +783,7 @@ vec4 dmgScrPat(vec2 uv, vec2 ux, vec2 uy, float wxM, float xtr, out float gg, ou
+   // varyings). U: the shared uniform block (uniforms()). The wrapper's text names the hook it wraps, so its program key
+   // is its own (three keys a program on the hook's toString) - and every material wrapped round the same hook shares one
+   // W (waker(): the flight's own, app.js scuffFor): THE BLOCK SLEEPS UNTIL THE FIRST DAMAGE. Asleep the wrapper is the
+-  // hook it wraps and nothing more - the plain program's source under its own key ('dmg.scuff|asleep|'): an intact
++  // hook it wraps and nothing more - sharing the hook's program identity when present: an intact
+   // aeroplane draws exactly what it draws with damage off (no attribute read, no varying, no branch). Awake it splices
+   // the block. three keeps EVERY program a material was compiled to, by key (its properties' programs map), so the
+   // roll-out compiles each wrapped material both ways (app.js scuffPrelink) and waking (wakeSet: the key flips, each
+@@ -823,7 +823,13 @@ vec4 dmgScrPat(vec2 uv, vec2 ux, vec2 uy, float wxM, float xtr, out float gg, ou
+         .replace('#include <lights_physical_fragment>', (kind === 'glass' ? AERO_DMG_GLASS_FS : AERO_DMG_SURF_FS)
+                  + '#include <lights_physical_fragment>\n' + AERO_DMG_CC_FS);
+     };
+-    w.toString = W ? () => 'dmg.scuff|' + (W.on ? '' : 'asleep|') + key : () => 'dmg.scuff|' + key;
++    // Asleep, a wrapper with an underlying hook emits that hook's exact GLSL.
++    // Share its program identity instead of compiling a second intact-aircraft
++    // program. Uniform bindings remain per material; wakeSet still registers
++    // and invalidates every wrapper, and the awake key remains distinct.
++    // Keep the legacy identity for a missing hook: the renderer's default hook
++    // (including ATMO's prototype accessor) is not represented by an empty key.
++    w.toString = W ? () => !W.on && h ? h.toString() : 'dmg.scuff|' + (W.on ? '' : 'asleep|') + key : () => 'dmg.scuff|' + key;
+     w.scuffKind = kind;
+     C.set(key, w);
+     return w;
+diff --git a/flyDiy/tools/_dmg_scuff_check.js b/flyDiy/tools/_dmg_scuff_check.js
+index fd176ff24..f0c03f888 100644
+--- a/flyDiy/tools/_dmg_scuff_check.js
++++ b/flyDiy/tools/_dmg_scuff_check.js
+@@ -22,11 +22,12 @@
+ //      back the material it was given with the layer off; scuffFrame returns on its first test); flown_bake.js's band
+ //      keeps a wrapper only a damage material carries; the solver's records only behind DMG_ON.
+ // Run: node tools/_dmg_scuff_check.js [--builds cub,jodel,metal]   (one final `GATE DMGSCUFF: PASS|FAIL`)
++// --hooks-only runs shader identity, bindings, wake/reset and page wiring checks without physics scenarios.
+ 'use strict';
+ const path = require('path'), fs = require('fs');
+ const argv = process.argv.slice(2);
+ const ROOT = path.join(__dirname, '..');
+-const BUILDS = (argv[argv.indexOf('--builds') + 1] && argv.includes('--builds') ? argv[argv.indexOf('--builds') + 1] : 'cub,jodel,metal').split(',');
++const BUILDS = argv.includes('--hooks-only') ? [] : (argv[argv.indexOf('--builds') + 1] && argv.includes('--builds') ? argv[argv.indexOf('--builds') + 1] : 'cub,jodel,metal').split(',');
+ const CASE_IDS = ['intact', 'taxi-3', 'slide-L', 'noseover', 'trunk-0'];
+ 
+ if (argv[0] === '--build') {
+@@ -249,8 +250,8 @@ const yes = (ok, msg) => { checks++; if (!ok) fails++; console.log('  ' + (ok ?
+     const ref = sh0(); h(ref);
+     const mat = { v: 0, set needsUpdate(x) { if (x) this.v++; } };
+     const k0 = w.toString(), a = sh0(); w.call(mat, a);
+-    yes(a.vertexShader === ref.vertexShader && a.fragmentShader === ref.fragmentShader && a.uniforms.uDmgOn === U.uDmgOn && /asleep/.test(k0) && W.mats.has(mat),
+-        'asleep: the wrapper hands three the hook\'s own source (no attribute, no varying, no branch) under its own key (' + k0 + ')');
++    yes(a.vertexShader === ref.vertexShader && a.fragmentShader === ref.fragmentShader && a.uniforms.uDmgOn === U.uDmgOn && k0 === h.toString() && W.mats.has(mat),
++        'asleep: identical shader source shares the underlying hook\'s program key, keeping per-material bindings (' + k0 + ')');
+     W.awake = true; const f1 = SS.wakeSet(W);
+     const k1 = w.toString(), b = sh0(); w.call(mat, b);
+     yes(f1 && mat.v === 1 && k1 !== k0 && /DMG_SCUFF/.test(b.vertexShader) && /aDmg/.test(b.vertexShader) && /uDmgOn/.test(b.fragmentShader),
+@@ -258,6 +259,12 @@ const yes = (ok, msg) => { checks++; if (!ok) fails++; console.log('  ' + (ok ?
+     W.awake = false; W.pre = 1; const f2 = SS.wakeSet(W); W.pre = 0; const f3 = SS.wakeSet(W);
+     yes(!f2 && f3 && mat.v === 2 && w.toString() === k0, 'the roll-out\'s prelink holds it awake, and it sleeps again after (a reset sleeps it too)');
+     yes(SS.wrap(h, 'live', U).toString() === 'dmg.scuff|live|own.hook', 'without a waker (the bench\'s legacy) the wrapper is always awake');
++    yes(/asleep/.test(SS.wrap(null, 'live', U, SS.waker()).toString()), 'a missing hook keeps its separate identity rather than colliding with a renderer default');
++    const W2 = SS.waker(), U2 = { uDmgOn: { value: 0.5 } }, w2 = SS.wrap(h, 'live', U2, W2), other = sh0();
++    w2.call({ needsUpdate: false }, other);
++    W.awake = true; SS.wakeSet(W);
++    yes(other.uniforms.uDmgOn === U2.uDmgOn && other.uniforms.uDmgOn !== a.uniforms.uDmgOn && w2.toString() === h.toString() && w.toString() !== w2.toString(),
++        'sharing an intact program preserves independent aircraft uniforms and wake states');
+   }
+   // ---- 9. the page, static ----
+   const app = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'app.js'), 'utf8');

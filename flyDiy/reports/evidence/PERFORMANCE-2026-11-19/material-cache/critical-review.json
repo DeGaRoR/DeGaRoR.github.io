@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "title": "Unassigned time",
+      "body": "10.161 seconds includes startup before the first timed step plus between-step gaps and final readiness. The startup portion can be split using earlier phase markers; between-step gaps need task/worker attribution. Do not pretend these are zero. The displayed waterfall hides their rows but preserves their positions on the time axis."
+    },
+    {
+      "title": "World geometry \u2014 36.138 seconds",
+      "body": "The renderer builds the selected world, not a second complete procedural map alongside Jolene. However, shared analytic terrain code still runs on the island: the outer 512\u00d7512 colour bake is unconditional, even when the drawn outer texture is the island texture, because its forest mask and minimap are still used. This creates a concrete opportunity to separate required field generation from unused colour work; not yet benchmarked. The 513\u00d7513 near ground mesh is sampled and normals computed at startup. Earlier CPU profiling identified premises patching, aerodromes and road work as substantial generators. Far buildings and vegetation already stream, and terrain already has coarse/fine representations. A coarser initial view plus incremental detailed geometry is feasible but must preserve collision/height agreement, avoid cracks, and budget expensive builders; merely scheduling a multi-second task later recreates the freeze."
+    },
+    {
+      "title": "Nearby world settling \u2014 24.131 seconds",
+      "body": "worldAtRest repeatedly runs WF.worldUpdate at the stand in nominal 40 ms slices. It waits for the premises near queue to empty, the ring fill to stop being busy, and the scene object count to remain unchanged over three checks. It stops at 1500 updates or 45 seconds, then also awaits PARKED.whenIdle. A house-worker wait is raced against 250 ms. This gate includes active building, worker waits, streamer iterations and parked-aircraft work; not passive stabilization or physics settling. Existing timing does not separate those internal costs. Whole-scene object counting and a stable count are coarse completion heuristics, not a rigorous readiness contract. Prefer explicit per-streamer completion counters and record which condition prevents readiness."
+    },
+    {
+      "title": "Parked aircraft \u2014 5.236 seconds, plus overlapping fleet work",
+      "body": "Fixed prebuilt assets eliminate player-design capture and baking in principle, but still need decoding, placement, texture upload and shader preparation. captureAll has an explicit static-trio path to cookAll with no player editor batch. It is therefore reasonable to expect the player-capture part to disappear, not the entire row or a matching reduction in total startup. Existing static-trio comparison did not establish an end-to-end speedup. The current reference deliberately retains the original fleet for comparability; parkstock=1 alone is not static-trio mode."
+    },
+    {
+      "title": "Snapshot \u2014 4.843 seconds: label corrected",
+      "body": "This is NOT a fiche picture. syncSnapshotSteps calls CAGE_JOIN.snapshotSteps to create CAGE_VISUAL for the selected design and calibrates against GARAGE_SPEC.preview. The boot wrapper also schedules worldPrelinkSettled and shedPrelink here. The earlier waterfall label Capture aircraft pictures was incorrect. This trace cannot establish the cost of fiche photography; that requires instrumenting the fiche/thumbnail producers separately."
+    },
+    {
+      "title": "Flown bake \u2014 5.662 seconds",
+      "body": "FLOWN_BAKE.step produces exterior/cabin material atlases or reads its IndexedDB cache, keyed to the design and wear step. Defer review of this as requested. It is a candidate for preparation after the editor is usable, with strict task budgets and a readiness gate before flight."
+    },
+    {
+      "title": "Apply flight specification \u2014 0.872 seconds",
+      "body": "syncApply calls GARAGE_SPEC.update with the exported working design and records its preparation keys. The update merges the specification and rebuilds. This is not certification, performance-test flight simulation, or a photograph. The later boot step restore (6 ms here) restores the test certificate via BENCH_RESTORE; the previous Restore editor aircraft description was also incorrect."
+    },
+    {
+      "title": "World shader gate \u2014 96.844 seconds",
+      "body": "The gate first arms the required premises lamps, moves/dresses the aircraft and its lights into the world, and updates the world at the stand. It calls compilePass \u2192 renderer.compileAsync for the scene/actual output target, then compileDepthVariants. This entails material hooks and expanded shader source generation, cache keys and light/geometry/pass variants, graphics-driver shader compile/link, asynchronous completion polling, and shadow depth variants. Programs start earlier in town, settle and snapshot prelinks. Elsewhere compileSliced defaults to pacing at most 2\u20138 pending programs and prioritizes groundFamily/heavyLink materials; therefore submission order and queueing matter, not just each shader complexity. Roads, buildings, water and vegetation are materials inside this whole-scene process, not separate BOOT rows. Clouds also have separate later warm-up passes. A reliable subsystem chart must map those program instances to source/factory owners and readiness tails, not divide 96.844 seconds proportionally by program count."
+    },
+    {
+      "title": "World under the cover \u2014 5.785 seconds",
+      "body": "The frames gate is a catch-up preparation gate, not one draw: it compiles late scene/depth variants and parked tree rungs, uploads textures, waits for programs, renders six azimuth views around the stand, then warms shadows, clouds, nearby plants and hangar outdoor views. This intentionally pays first-use stalls before control is returned. It belongs to world readiness and need not inherently block a studio-only editor. It must not simply be deleted if the same first draws would then freeze the first flight."
+    }
+  ]
+}

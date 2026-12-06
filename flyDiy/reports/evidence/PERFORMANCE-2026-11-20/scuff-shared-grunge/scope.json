@@ -1,0 +1,4 @@
+{
+  "scope": "Captured complete real-game shader pairs. Existing tDmgG and tGrunge uniforms reference the SAME cached aeroWxGrungeTex CanvasTexture in the game. Candidate reuses tGrunge and removes GD_OFF so computed mud/rain can coexist. Link/sampler validation only; not integrated, no wet/crash rendered acceptance or loading-time saving claimed.",
+  "programs": 9
+}

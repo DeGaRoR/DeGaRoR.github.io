@@ -1,0 +1,470 @@
+[
+  {
+    "t": 158167.60000000894,
+    "state": "gone",
+    "busy": false,
+    "programs": 354,
+    "mode": "career",
+    "careerId": "cmvmc47tk",
+    "parked": {
+      "queued": 0,
+      "fleet": {
+        "queued": 0,
+        "captures": 0,
+        "bakes": 0,
+        "hits": 0,
+        "stored": 0,
+        "decodes": 0,
+        "worldRefused": 0,
+        "flightRefused": 0,
+        "evicted": 0,
+        "bakeInWorld": 0,
+        "notWanted": 0,
+        "inputWaits": 0
+      }
+    },
+    "probeRoundtripMs": 54
+  },
+  {
+    "t": 163204,
+    "state": "gone",
+    "busy": false,
+    "programs": 354,
+    "mode": "career",
+    "careerId": "cmvmc47tk",
+    "parked": {
+      "queued": 0,
+      "fleet": {
+        "queued": 0,
+        "captures": 0,
+        "bakes": 0,
+        "hits": 0,
+        "stored": 0,
+        "decodes": 0,
+        "worldRefused": 0,
+        "flightRefused": 0,
+        "evicted": 0,
+        "bakeInWorld": 0,
+        "notWanted": 0,
+        "inputWaits": 0
+      }
+    },
+    "probeRoundtripMs": 34
+  },
+  {
+    "t": 168267.40000000596,
+    "state": "gone",
+    "busy": false,
+    "programs": 354,
+    "mode": "career",
+    "careerId": "cmvmc47tk",
+    "parked": {
+      "queued": 0,
+      "fleet": {
+        "queued": 0,
+        "captures": 0,
+        "bakes": 0,
+        "hits": 0,
+        "stored": 0,
+        "decodes": 0,
+        "worldRefused": 0,
+        "flightRefused": 0,
+        "evicted": 0,
+        "bakeInWorld": 0,
+        "notWanted": 0,
+        "inputWaits": 0
+      }
+    },
+    "probeRoundtripMs": 48
+  },
+  {
+    "t": 173328,
+    "state": "gone",
+    "busy": false,
+    "programs": 354,
+    "mode": "career",
+    "careerId": "cmvmc47tk",
+    "parked": {
+      "queued": 0,
+      "fleet": {
+        "queued": 0,
+        "captures": 0,
+        "bakes": 0,
+        "hits": 0,
+        "stored": 0,
+        "decodes": 0,
+        "worldRefused": 0,
+        "flightRefused": 0,
+        "evicted": 0,
+        "bakeInWorld": 0,
+        "notWanted": 0,
+        "inputWaits": 0
+      }
+    },
+    "probeRoundtripMs": 51
+  },
+  {
+    "t": 178387.70000000298,
+    "state": "gone",
+    "busy": false,
+    "programs": 354,
+    "mode": "career",
+    "careerId": "cmvmc47tk",
+    "parked": {
+      "queued": 0,
+      "fleet": {
+        "queued": 0,
+        "captures": 0,
+        "bakes": 0,
+        "hits": 0,
+        "stored": 0,
+        "decodes": 0,
+        "worldRefused": 0,
+        "flightRefused": 0,
+        "evicted": 0,
+        "bakeInWorld": 0,
+        "notWanted": 0,
+        "inputWaits": 0
+      }
+    },
+    "probeRoundtripMs": 45
+  },
+  {
+    "t": 183409.60000000894,
+    "state": "gone",
+    "busy": false,
+    "programs": 354,
+    "mode": "career",
+    "careerId": "cmvmc47tk",
+    "parked": {
+      "queued": 0,
+      "fleet": {
+        "queued": 0,
+        "captures": 0,
+        "bakes": 0,
+        "hits": 0,
+        "stored": 0,
+        "decodes": 0,
+        "worldRefused": 0,
+        "flightRefused": 0,
+        "evicted": 0,
+        "bakeInWorld": 0,
+        "notWanted": 0,
+        "inputWaits": 0
+      }
+    },
+    "probeRoundtripMs": 13
+  },
+  {
+    "t": 188439,
+    "state": "gone",
+    "busy": false,
+    "programs": 354,
+    "mode": "career",
+    "careerId": "cmvmc47tk",
+    "parked": {
+      "queued": 0,
+      "fleet": {
+        "queued": 0,
+        "captures": 0,
+        "bakes": 0,
+        "hits": 0,
+        "stored": 0,
+        "decodes": 0,
+        "worldRefused": 0,
+        "flightRefused": 0,
+        "evicted": 0,
+        "bakeInWorld": 0,
+        "notWanted": 0,
+        "inputWaits": 0
+      }
+    },
+    "probeRoundtripMs": 17
+  },
+  {
+    "t": 193493.70000000298,
+    "state": "gone",
+    "busy": false,
+    "programs": 354,
+    "mode": "career",
+    "careerId": "cmvmc47tk",
+    "parked": {
+      "queued": 0,
+      "fleet": {
+        "queued": 0,
+        "captures": 0,
+        "bakes": 0,
+        "hits": 0,
+        "stored": 0,
+        "decodes": 0,
+        "worldRefused": 0,
+        "flightRefused": 0,
+        "evicted": 0,
+        "bakeInWorld": 0,
+        "notWanted": 0,
+        "inputWaits": 0
+      }
+    },
+    "probeRoundtripMs": 51
+  },
+  {
+    "t": 198525,
+    "state": "gone",
+    "busy": false,
+    "programs": 354,
+    "mode": "career",
+    "careerId": "cmvmc47tk",
+    "parked": {
+      "queued": 0,
+      "fleet": {
+        "queued": 0,
+        "captures": 0,
+        "bakes": 0,
+        "hits": 0,
+        "stored": 0,
+        "decodes": 0,
+        "worldRefused": 0,
+        "flightRefused": 0,
+        "evicted": 0,
+        "bakeInWorld": 0,
+        "notWanted": 0,
+        "inputWaits": 0
+      }
+    },
+    "probeRoundtripMs": 21
+  },
+  {
+    "t": 203586.30000001192,
+    "state": "gone",
+    "busy": false,
+    "programs": 354,
+    "mode": "career",
+    "careerId": "cmvmc47tk",
+    "parked": {
+      "queued": 0,
+      "fleet": {
+        "queued": 0,
+        "captures": 0,
+        "bakes": 0,
+        "hits": 0,
+        "stored": 0,
+        "decodes": 0,
+        "worldRefused": 0,
+        "flightRefused": 0,
+        "evicted": 0,
+        "bakeInWorld": 0,
+        "notWanted": 0,
+        "inputWaits": 0
+      }
+    },
+    "probeRoundtripMs": 51
+  },
+  {
+    "t": 208627.30000001192,
+    "state": "gone",
+    "busy": false,
+    "programs": 354,
+    "mode": "career",
+    "careerId": "cmvmc47tk",
+    "parked": {
+      "queued": 0,
+      "fleet": {
+        "queued": 0,
+        "captures": 0,
+        "bakes": 0,
+        "hits": 0,
+        "stored": 0,
+        "decodes": 0,
+        "worldRefused": 0,
+        "flightRefused": 0,
+        "evicted": 0,
+        "bakeInWorld": 0,
+        "notWanted": 0,
+        "inputWaits": 0
+      }
+    },
+    "probeRoundtripMs": 40
+  },
+  {
+    "t": 213688.60000000894,
+    "state": "gone",
+    "busy": false,
+    "programs": 354,
+    "mode": "career",
+    "careerId": "cmvmc47tk",
+    "parked": {
+      "queued": 0,
+      "fleet": {
+        "queued": 0,
+        "captures": 0,
+        "bakes": 0,
+        "hits": 0,
+        "stored": 0,
+        "decodes": 0,
+        "worldRefused": 0,
+        "flightRefused": 0,
+        "evicted": 0,
+        "bakeInWorld": 0,
+        "notWanted": 0,
+        "inputWaits": 0
+      }
+    },
+    "probeRoundtripMs": 54
+  },
+  {
+    "t": 218740.70000000298,
+    "state": "gone",
+    "busy": false,
+    "programs": 354,
+    "mode": "career",
+    "careerId": "cmvmc47tk",
+    "parked": {
+      "queued": 0,
+      "fleet": {
+        "queued": 0,
+        "captures": 0,
+        "bakes": 0,
+        "hits": 0,
+        "stored": 0,
+        "decodes": 0,
+        "worldRefused": 0,
+        "flightRefused": 0,
+        "evicted": 0,
+        "bakeInWorld": 0,
+        "notWanted": 0,
+        "inputWaits": 0
+      }
+    },
+    "probeRoundtripMs": 45
+  },
+  {
+    "t": 223757.30000001192,
+    "state": "gone",
+    "busy": false,
+    "programs": 354,
+    "mode": "career",
+    "careerId": "cmvmc47tk",
+    "parked": {
+      "queued": 0,
+      "fleet": {
+        "queued": 0,
+        "captures": 0,
+        "bakes": 0,
+        "hits": 0,
+        "stored": 0,
+        "decodes": 0,
+        "worldRefused": 0,
+        "flightRefused": 0,
+        "evicted": 0,
+        "bakeInWorld": 0,
+        "notWanted": 0,
+        "inputWaits": 0
+      }
+    },
+    "probeRoundtripMs": 11
+  },
+  {
+    "t": 228792.60000000894,
+    "state": "gone",
+    "busy": false,
+    "programs": 354,
+    "mode": "career",
+    "careerId": "cmvmc47tk",
+    "parked": {
+      "queued": 0,
+      "fleet": {
+        "queued": 0,
+        "captures": 0,
+        "bakes": 0,
+        "hits": 0,
+        "stored": 0,
+        "decodes": 0,
+        "worldRefused": 0,
+        "flightRefused": 0,
+        "evicted": 0,
+        "bakeInWorld": 0,
+        "notWanted": 0,
+        "inputWaits": 0
+      }
+    },
+    "probeRoundtripMs": 31
+  },
+  {
+    "t": 233825.10000000894,
+    "state": "gone",
+    "busy": false,
+    "programs": 354,
+    "mode": "career",
+    "careerId": "cmvmc47tk",
+    "parked": {
+      "queued": 0,
+      "fleet": {
+        "queued": 0,
+        "captures": 0,
+        "bakes": 0,
+        "hits": 0,
+        "stored": 0,
+        "decodes": 0,
+        "worldRefused": 0,
+        "flightRefused": 0,
+        "evicted": 0,
+        "bakeInWorld": 0,
+        "notWanted": 0,
+        "inputWaits": 0
+      }
+    },
+    "probeRoundtripMs": 18
+  },
+  {
+    "t": 238864.20000000298,
+    "state": "gone",
+    "busy": false,
+    "programs": 354,
+    "mode": "career",
+    "careerId": "cmvmc47tk",
+    "parked": {
+      "queued": 0,
+      "fleet": {
+        "queued": 0,
+        "captures": 0,
+        "bakes": 0,
+        "hits": 0,
+        "stored": 0,
+        "decodes": 0,
+        "worldRefused": 0,
+        "flightRefused": 0,
+        "evicted": 0,
+        "bakeInWorld": 0,
+        "notWanted": 0,
+        "inputWaits": 0
+      }
+    },
+    "probeRoundtripMs": 29
+  },
+  {
+    "t": 243883.5,
+    "state": "gone",
+    "busy": false,
+    "programs": 354,
+    "mode": "career",
+    "careerId": "cmvmc47tk",
+    "parked": {
+      "queued": 0,
+      "fleet": {
+        "queued": 0,
+        "captures": 0,
+        "bakes": 0,
+        "hits": 0,
+        "stored": 0,
+        "decodes": 0,
+        "worldRefused": 0,
+        "flightRefused": 0,
+        "evicted": 0,
+        "bakeInWorld": 0,
+        "notWanted": 0,
+        "inputWaits": 0
+      }
+    },
+    "probeRoundtripMs": 13
+  }
+]

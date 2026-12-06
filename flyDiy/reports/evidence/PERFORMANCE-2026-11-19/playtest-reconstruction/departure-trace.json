@@ -1,0 +1,142 @@
+[
+  {
+    "t": 196546.70000000298,
+    "simT": -1,
+    "body": "fl2 mode-fly rollShot",
+    "holds": {
+      "holdRender": false,
+      "rollHold": false,
+      "craftAway": 0,
+      "inGarage": true,
+      "running": true
+    },
+    "worker": null,
+    "perf": null
+  },
+  {
+    "t": 197556.30000000447,
+    "simT": -1,
+    "body": "fl2 mode-fly rollShot",
+    "holds": {
+      "holdRender": false,
+      "rollHold": false,
+      "craftAway": 0,
+      "inGarage": true,
+      "running": true
+    },
+    "worker": null,
+    "perf": null
+  },
+  {
+    "t": 198560.8999999985,
+    "simT": -1,
+    "body": "fl2 mode-fly rollShot",
+    "holds": {
+      "holdRender": false,
+      "rollHold": false,
+      "craftAway": 0,
+      "inGarage": true,
+      "running": true
+    },
+    "worker": null,
+    "perf": null
+  },
+  {
+    "t": 199566.6000000015,
+    "simT": -1,
+    "body": "fl2 mode-fly rollShot",
+    "holds": {
+      "holdRender": false,
+      "rollHold": false,
+      "craftAway": 0,
+      "inGarage": true,
+      "running": true
+    },
+    "worker": null,
+    "perf": null
+  },
+  {
+    "t": 200579.80000000447,
+    "simT": -1,
+    "body": "fl2 mode-fly rollShot",
+    "holds": {
+      "holdRender": false,
+      "rollHold": false,
+      "craftAway": 0,
+      "inGarage": true,
+      "running": true
+    },
+    "worker": null,
+    "perf": null
+  },
+  {
+    "t": 201587.5,
+    "simT": -1,
+    "body": "fl2 mode-fly rollShot",
+    "holds": {
+      "holdRender": false,
+      "rollHold": false,
+      "craftAway": 0,
+      "inGarage": true,
+      "running": true
+    },
+    "worker": null,
+    "perf": null
+  },
+  {
+    "t": 202591.8999999985,
+    "simT": -1,
+    "body": "fl2 mode-fly rollShot",
+    "holds": {
+      "holdRender": false,
+      "rollHold": false,
+      "craftAway": 0,
+      "inGarage": true,
+      "running": true
+    },
+    "worker": null,
+    "perf": null
+  },
+  {
+    "t": 203600.20000000298,
+    "simT": -1,
+    "body": "fl2 mode-fly rollShot",
+    "holds": {
+      "holdRender": false,
+      "rollHold": false,
+      "craftAway": 0,
+      "inGarage": true,
+      "running": true
+    },
+    "worker": null,
+    "perf": null
+  },
+  {
+    "t": 204643.8999999985,
+    "simT": 0.2166666666666712,
+    "body": "fl2 mode-fly",
+    "holds": {
+      "holdRender": false,
+      "rollHold": false,
+      "craftAway": 0,
+      "inGarage": false,
+      "running": true
+    },
+    "worker": null,
+    "perf": null
+  },
+  {
+    "t": 206673.1000000015,
+    "simT": 0.4833333333333529,
+    "body": "fl2 mode-fly",
+    "holds": {
+      "holdRender": false,
+      "rollHold": false,
+      "craftAway": 0,
+      "inGarage": false,
+      "running": true
+    },
+    "worker": null,
+    "perf": null
+  }
+]

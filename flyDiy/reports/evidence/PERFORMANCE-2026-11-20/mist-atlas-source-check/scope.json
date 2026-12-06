@@ -1,0 +1,3 @@
+{
+  "scope": "Same atmosphere atlas layout/sampler. Four GPU-baked hash corners replace repeated hashes, retaining Hermite interpolation, all six noise terms, weather, samples and density law. The chosen elong=1 recipe does not read the reused contour tile; other elong values keep the original path. Half-float atlas quantization and GPU arithmetic require active-mist image acceptance. Compiler-only screening is not whole loading."
+}

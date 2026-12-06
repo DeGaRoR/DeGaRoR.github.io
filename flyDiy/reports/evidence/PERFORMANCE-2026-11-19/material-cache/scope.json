@@ -1,0 +1,15 @@
+{
+  "originalProgram": 19,
+  "vertexPreserved": true,
+  "bakerOutputs": [
+    "linear albedo + roughness",
+    "world normal"
+  ],
+  "lightingPreserved": true,
+  "productionEnabled": false,
+  "limitations": [
+    "A cache tile is valid for its recipe, geometry, weather and distance/detail configuration.",
+    "Filtering and cache interpolation require image comparison.",
+    "Prototype captures existing compiled sources; production needs independent source generation before original compilation."
+  ]
+}

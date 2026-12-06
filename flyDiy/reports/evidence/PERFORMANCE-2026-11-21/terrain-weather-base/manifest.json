@@ -1,0 +1,47 @@
+{
+  "started": "2026-11-21T12:31:15.692Z",
+  "common": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8",
+  "cases": [
+    {
+      "id": "control",
+      "label": "Original weather-strip cache bypass",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8",
+      "validationScope": "startup-only",
+      "nativeClock": true,
+      "coolSeconds": 45,
+      "started": "2026-11-21T12:32:01.745Z",
+      "startC": 33,
+      "finished": "2026-11-21T12:34:33.648Z",
+      "exitCode": 0
+    },
+    {
+      "id": "candidate",
+      "label": "Cache static base, keep live weather",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&terrainwearmemo=1",
+      "validationScope": "startup-only",
+      "nativeClock": true,
+      "coolSeconds": 45,
+      "started": "2026-11-21T12:35:19.303Z",
+      "startC": 36,
+      "finished": "2026-11-21T12:37:54.228Z",
+      "exitCode": 0
+    },
+    {
+      "id": "control-close",
+      "label": "Repeated original cache bypass",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8",
+      "validationScope": "startup-only",
+      "nativeClock": true,
+      "coolSeconds": 45,
+      "started": "2026-11-21T12:38:39.878Z",
+      "startC": 37,
+      "finished": "2026-11-21T12:41:17.842Z",
+      "exitCode": 0
+    }
+  ],
+  "startMaxC": 38,
+  "coolingDeadlineMs": 180000,
+  "reportTool": "flyDiy/tools/perf/terrain_wear_report.js",
+  "protocol": "Same build, fresh visible Chrome profiles, native-player clock verified, private saved Cub/full hangar,5120x1271/DPR1,saved night/30fps. Approved mist B/original scuff; all seven systems,town,full high-poly runway geometry and cues retained. Only accepted cliffs/runtime-aircraft-bake cuts. Experimental shader/material caches off.20s garage soak, no departure or daytime change. Driver cache not erased. Controls bracket static-base memo candidate; compare geometry phases/cache misses as well as whole loading. Not a full-flight FPS result.",
+  "finished": "2026-11-21T12:41:18.470Z"
+}

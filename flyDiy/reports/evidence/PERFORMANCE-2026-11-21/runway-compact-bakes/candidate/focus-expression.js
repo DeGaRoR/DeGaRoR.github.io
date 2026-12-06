@@ -1,0 +1,1 @@
+(()=>{__GROUND_BENCH.passiveGL.focusCorrectionAt=performance.now();__GROUND_BENCH.passiveGL.trace=__GROUND_BENCH.glTrace;return {visibility:document.visibilityState,focus:document.hasFocus(),now:performance.now(),boot:BOOT.state};})()

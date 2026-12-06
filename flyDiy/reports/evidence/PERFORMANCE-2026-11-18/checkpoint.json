@@ -1,0 +1,116 @@
+{
+  "post-driver": [
+    {
+      "pass": 1,
+      "garageSeconds": 193.78159999999963,
+      "programs": 596,
+      "operations": [
+        {
+          "name": "garage-to-world-1",
+          "seconds": 16.890599999999626
+        },
+        {
+          "name": "world-to-garage-1",
+          "seconds": 0.7435
+        },
+        {
+          "name": "garage-to-world-2",
+          "seconds": 16.69210000000149
+        },
+        {
+          "name": "world-to-garage-2",
+          "seconds": 0.594300000000745
+        }
+      ]
+    },
+    {
+      "pass": 2,
+      "garageSeconds": 146.2987000000011,
+      "programs": 570,
+      "operations": [
+        {
+          "name": "garage-to-world-1",
+          "seconds": 16.742199999999254
+        },
+        {
+          "name": "world-to-garage-1",
+          "seconds": 0.7426000000014901
+        },
+        {
+          "name": "garage-to-world-2",
+          "seconds": 16.6945
+        },
+        {
+          "name": "world-to-garage-2",
+          "seconds": 0.560800000000745
+        }
+      ]
+    }
+  ],
+  "shared-intact-programs": [
+    {
+      "pass": 1,
+      "garageSeconds": 188.0191000000015,
+      "programs": 586,
+      "operations": [
+        {
+          "name": "garage-to-world-1",
+          "seconds": 16.833900000000373
+        },
+        {
+          "name": "world-to-garage-1",
+          "seconds": 0.7377999999988825
+        },
+        {
+          "name": "garage-to-world-2",
+          "seconds": 16.688
+        },
+        {
+          "name": "world-to-garage-2",
+          "seconds": 0.5600999999996275
+        }
+      ]
+    },
+    {
+      "pass": 2,
+      "garageSeconds": 151.76730000000074,
+      "programs": 570,
+      "operations": [
+        {
+          "name": "garage-to-world-1",
+          "seconds": 16.767099999999626
+        },
+        {
+          "name": "world-to-garage-1",
+          "seconds": 0.7350999999996275
+        },
+        {
+          "name": "garage-to-world-2",
+          "seconds": 16.688299999998883
+        },
+        {
+          "name": "world-to-garage-2",
+          "seconds": 0.5625999999996275
+        }
+      ]
+    }
+  ],
+  "world-build-profile": {
+    "generatorMs": 32720.10000002198,
+    "longestMs": 7219.800000000745,
+    "patchGroundMs": 8181.400000007823,
+    "calls": 3299
+  },
+  "patch-depth-cache": {
+    "generatorMs": 31745.10000000894,
+    "longestMs": 7185.0999999996275,
+    "patchGroundMs": 7262.7000000067055,
+    "calls": 3299
+  },
+  "strip-slices": {
+    "generatorMs": 31648.5000000149,
+    "longestMs": 2485.2000000011176,
+    "patchGroundMs": 7250.500000016764,
+    "calls": 3313
+  }
+}

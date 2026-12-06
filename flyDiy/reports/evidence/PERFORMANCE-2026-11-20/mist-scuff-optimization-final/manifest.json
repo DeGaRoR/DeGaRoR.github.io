@@ -1,0 +1,48 @@
+{
+  "title": "Final mist library separation / scuff comparison",
+  "started": "2026-11-20T21:15:30.168Z",
+  "common": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&dmglook=1&scuff=1",
+  "cases": [
+    {
+      "id": "control",
+      "label": "Reference: original veil mist / original scuff",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&dmglook=1&scuff=1&fmist=c&perfaq=1",
+      "validationScope": "startup-only",
+      "coolSeconds": 45,
+      "pageDiagnostic": "flyDiy/tools/perf/scuff_mesh_page.js",
+      "started": "2026-11-20T21:16:20.127Z",
+      "startC": 34,
+      "finished": "2026-11-20T21:16:33.052Z",
+      "exitCode": 4
+    },
+    {
+      "id": "mist-march",
+      "label": "Cloud-only density library / original scuff",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&dmglook=1&scuff=1&fmist=a",
+      "validationScope": "startup-only",
+      "coolSeconds": 45,
+      "pageDiagnostic": "flyDiy/tools/perf/scuff_mesh_page.js",
+      "started": "2026-11-20T21:17:28.737Z",
+      "startC": 34,
+      "finished": "2026-11-20T21:19:48.279Z",
+      "exitCode": 1
+    },
+    {
+      "id": "combined",
+      "label": "Cloud-only density library / specialized scuff + live mud",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&dmglook=1&scuff=1&fmist=a&scuffopt=1",
+      "validationScope": "startup-only",
+      "coolSeconds": 45,
+      "pageDiagnostic": "flyDiy/tools/perf/scuff_mesh_page.js",
+      "started": "2026-11-20T21:21:44.666Z",
+      "startC": 34,
+      "finished": "2026-11-20T21:22:58.071Z",
+      "exitCode": 4
+    }
+  ],
+  "startMaxC": 34,
+  "coolingDeadlineMs": 300000,
+  "reportTool": "flyDiy/tools/perf/mist_scuff_report.js",
+  "protocol": "Same build441e266648f5; saved Cub/full hangar; fresh visible Chrome5120x1271/DPR1 per case; normal ready, GL checks and20s garage soak. Approved advanced-cliff/runtime-bake exclusions only. Original detailed runway geometry/cues and all seven prioritized systems/town retained. No memory-heavy runway cache. Revision2 removes unused density-library text from ordinary materials in cloud-march mode; the cloud pass retains the same density functions. This changes no appearance relative to the existing cloud-march technique, but cloud-march versus original surface veil still differs in lighting/integration and is NOT an approved replacement. Scuff preserves all detail, specializes verified single-class materials and restores live computed mud. Startup precedes active-mist and damage-image probes; those diagnostic programs excluded from cold census. Reference and combined include forced-active mist stand checks. Driver cache erasure not claimed; individual/cross-build deltas are not additive.",
+  "finished": "2026-11-20T21:22:58.722Z"
+}

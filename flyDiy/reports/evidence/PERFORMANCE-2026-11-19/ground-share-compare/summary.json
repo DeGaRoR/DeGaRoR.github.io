@@ -1,0 +1,34 @@
+{
+  "samples": [
+    {
+      "label": "shared-A",
+      "shared": true,
+      "t0": 223255.19999999925,
+      "t1": 229311.30000000075,
+      "preparationMs": 5731,
+      "programs": 601
+    },
+    {
+      "label": "legacy-B",
+      "shared": false,
+      "t0": 295024.5,
+      "t1": 301069.59999999776,
+      "preparationMs": 65735,
+      "programs": 603
+    },
+    {
+      "label": "shared-A2",
+      "shared": true,
+      "t0": 307031.8999999985,
+      "t1": 313066.09999999776,
+      "preparationMs": 5792,
+      "programs": 603
+    }
+  ],
+  "errors": [
+    "ERR impostor bake: birch|Birch2_21 snag sheet EMPTY (drawn 0.46 %, mean byte 49.6)",
+    "ERR impostor bake: pine_lampi.glb|bark04_0 snag sheet EMPTY (drawn 0.50 %, mean byte 65.4)"
+  ],
+  "bootMs": 203482.69999999925,
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

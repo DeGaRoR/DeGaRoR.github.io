@@ -1,0 +1,36 @@
+{
+  "input": "flyDiy/reports/evidence/PERFORMANCE-2026-11-20/mist-approved-default/programs-cold.json.gz",
+  "scope": "Complete captured original game shader pairs. Exact damage-library/body substitutions only; all other shader text remains. Compiler/sampler check, not rendered/GPU-frame/loading savings. Window crack body unchanged; its unused surface helpers are removed.",
+  "rows": [
+    {
+      "name": "Window cracks / Original (mud workaround)",
+      "program": 236,
+      "chars": 162507
+    },
+    {
+      "name": "Window cracks / Full detail + shared mud",
+      "program": 236,
+      "chars": 162513
+    },
+    {
+      "name": "Window cracks / Simplified + shared mud",
+      "program": 236,
+      "chars": 157372
+    },
+    {
+      "name": "Surface damage / Original (mud workaround)",
+      "program": 237,
+      "chars": 214091
+    },
+    {
+      "name": "Surface damage / Full detail + shared mud",
+      "program": 237,
+      "chars": 214097
+    },
+    {
+      "name": "Surface damage / Simplified + shared mud",
+      "program": 237,
+      "chars": 198469
+    }
+  ]
+}

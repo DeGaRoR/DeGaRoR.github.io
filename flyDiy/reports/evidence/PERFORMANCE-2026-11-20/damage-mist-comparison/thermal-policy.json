@@ -1,0 +1,6 @@
+{
+  "stopC": 87,
+  "userCeilingC": 90,
+  "pollMs": 1000,
+  "sensorTimeoutMs": 3000
+}

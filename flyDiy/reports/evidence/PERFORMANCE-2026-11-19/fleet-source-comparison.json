@@ -1,0 +1,657 @@
+{
+  "meaning": "Source-pair set difference after removing only SHADER_NAME. Observed submission/completion delay is not exclusive compiler CPU time. Timing from the fair frozen-stock player-prop control and static trio.",
+  "controlPrograms": 401,
+  "staticPrograms": 352,
+  "controlLinksAbsentFromStaticSources": [
+    {
+      "id": 48,
+      "t": 54351.39999999106,
+      "ready": 55263.29999999702,
+      "lastPending": 55215.69999998808,
+      "polls": 307,
+      "phase": "ring",
+      "stage": "boot",
+      "shaders": [
+        "ea3bb8e9:21605",
+        "8353559c:187614"
+      ]
+    },
+    {
+      "id": 49,
+      "t": 54356.29999999702,
+      "ready": 54543.79999999702,
+      "lastPending": 54406.29999999702,
+      "polls": 4,
+      "phase": "ring",
+      "stage": "boot",
+      "shaders": [
+        "5a5619e7:21581",
+        "afaab2c3:145932"
+      ]
+    },
+    {
+      "id": 50,
+      "t": 54361,
+      "ready": 55089.29999999702,
+      "lastPending": 55043.79999999702,
+      "polls": 147,
+      "phase": "ring",
+      "stage": "boot",
+      "shaders": [
+        "62d2e8f6:21605",
+        "3477cb2d:187614"
+      ]
+    },
+    {
+      "id": 51,
+      "t": 54364.59999999404,
+      "ready": 55089.29999999702,
+      "lastPending": 55043.79999999702,
+      "polls": 737,
+      "phase": "ring",
+      "stage": "boot",
+      "shaders": [
+        "e61133ae:21569",
+        "404fa043:187556"
+      ]
+    },
+    {
+      "id": 52,
+      "t": 54366.69999998808,
+      "ready": 54406.29999999702,
+      "lastPending": null,
+      "polls": 1,
+      "phase": "ring",
+      "stage": "boot",
+      "shaders": [
+        "ac0c2075:19507",
+        "cfe8c61c:97997"
+      ]
+    },
+    {
+      "id": 53,
+      "t": 54371.39999999106,
+      "ready": 54543.79999999702,
+      "lastPending": 54406.29999999702,
+      "polls": 5,
+      "phase": "ring",
+      "stage": "boot",
+      "shaders": [
+        "f291b014:19726",
+        "9b7dfede:98120"
+      ]
+    },
+    {
+      "id": 101,
+      "t": 65525.09999999404,
+      "ready": 66558.69999998808,
+      "lastPending": 66480.69999998808,
+      "polls": 327,
+      "phase": "settle",
+      "stage": "boot",
+      "shaders": [
+        "ea3bb8e9:21605",
+        "8353559c:187614"
+      ]
+    },
+    {
+      "id": 102,
+      "t": 65529.5,
+      "ready": 65651,
+      "lastPending": 65574.19999998808,
+      "polls": 4,
+      "phase": "settle",
+      "stage": "boot",
+      "shaders": [
+        "5a5619e7:21581",
+        "afaab2c3:145932"
+      ]
+    },
+    {
+      "id": 103,
+      "t": 65534.59999999404,
+      "ready": 66269.69999998808,
+      "lastPending": 66193.09999999404,
+      "polls": 122,
+      "phase": "settle",
+      "stage": "boot",
+      "shaders": [
+        "62d2e8f6:21605",
+        "3477cb2d:187614"
+      ]
+    },
+    {
+      "id": 104,
+      "t": 65539.29999999702,
+      "ready": 66326.39999999106,
+      "lastPending": 66275.5,
+      "polls": 670,
+      "phase": "settle",
+      "stage": "boot",
+      "shaders": [
+        "e61133ae:21569",
+        "404fa043:187556"
+      ]
+    },
+    {
+      "id": 105,
+      "t": 65542,
+      "ready": 65651,
+      "lastPending": 65574.29999999702,
+      "polls": 4,
+      "phase": "settle",
+      "stage": "boot",
+      "shaders": [
+        "ac0c2075:19507",
+        "cfe8c61c:97997"
+      ]
+    },
+    {
+      "id": 106,
+      "t": 65546.39999999106,
+      "ready": 65651,
+      "lastPending": 65574.19999998808,
+      "polls": 5,
+      "phase": "settle",
+      "stage": "boot",
+      "shaders": [
+        "f291b014:19726",
+        "9b7dfede:98120"
+      ]
+    },
+    {
+      "id": 134,
+      "t": 75099.29999999702,
+      "ready": 75145.29999999702,
+      "lastPending": null,
+      "polls": 1,
+      "phase": "settle",
+      "stage": "boot",
+      "shaders": [
+        "ea3bb8e9:21605",
+        "8353559c:187614"
+      ]
+    },
+    {
+      "id": 135,
+      "t": 75103.89999999106,
+      "ready": 75145.29999999702,
+      "lastPending": null,
+      "polls": 1,
+      "phase": "settle",
+      "stage": "boot",
+      "shaders": [
+        "5a5619e7:21581",
+        "afaab2c3:145932"
+      ]
+    },
+    {
+      "id": 136,
+      "t": 75109.39999999106,
+      "ready": 75145.29999999702,
+      "lastPending": null,
+      "polls": 1,
+      "phase": "settle",
+      "stage": "boot",
+      "shaders": [
+        "62d2e8f6:21605",
+        "3477cb2d:187614"
+      ]
+    },
+    {
+      "id": 137,
+      "t": 75113.29999999702,
+      "ready": 75145.29999999702,
+      "lastPending": null,
+      "polls": 1,
+      "phase": "settle",
+      "stage": "boot",
+      "shaders": [
+        "e61133ae:21569",
+        "404fa043:187556"
+      ]
+    },
+    {
+      "id": 138,
+      "t": 75115.19999998808,
+      "ready": 75261,
+      "lastPending": 75145.29999999702,
+      "polls": 4,
+      "phase": "settle",
+      "stage": "boot",
+      "shaders": [
+        "ac0c2075:19507",
+        "cfe8c61c:97997"
+      ]
+    },
+    {
+      "id": 139,
+      "t": 75118.89999999106,
+      "ready": 75261,
+      "lastPending": 75145.29999999702,
+      "polls": 5,
+      "phase": "settle",
+      "stage": "boot",
+      "shaders": [
+        "f291b014:19726",
+        "9b7dfede:98120"
+      ]
+    },
+    {
+      "id": 140,
+      "t": 82949.69999998808,
+      "ready": 83004.79999999702,
+      "lastPending": null,
+      "polls": 1,
+      "phase": "settle",
+      "stage": "boot",
+      "shaders": [
+        "ea3bb8e9:21605",
+        "8353559c:187614"
+      ]
+    },
+    {
+      "id": 141,
+      "t": 82952.69999998808,
+      "ready": 83004.79999999702,
+      "lastPending": null,
+      "polls": 1,
+      "phase": "settle",
+      "stage": "boot",
+      "shaders": [
+        "5a5619e7:21581",
+        "afaab2c3:145932"
+      ]
+    },
+    {
+      "id": 142,
+      "t": 82958.39999999106,
+      "ready": 83822.29999999702,
+      "lastPending": 83775.69999998808,
+      "polls": 15,
+      "phase": "settle",
+      "stage": "boot",
+      "shaders": [
+        "6b743dc1:21569",
+        "5b33e9ce:187556"
+      ]
+    },
+    {
+      "id": 143,
+      "t": 82964,
+      "ready": 83004.79999999702,
+      "lastPending": null,
+      "polls": 1,
+      "phase": "settle",
+      "stage": "boot",
+      "shaders": [
+        "62d2e8f6:21605",
+        "3477cb2d:187614"
+      ]
+    },
+    {
+      "id": 144,
+      "t": 82969.69999998808,
+      "ready": 83004.79999999702,
+      "lastPending": null,
+      "polls": 1,
+      "phase": "settle",
+      "stage": "boot",
+      "shaders": [
+        "e61133ae:21569",
+        "404fa043:187556"
+      ]
+    },
+    {
+      "id": 145,
+      "t": 82973.09999999404,
+      "ready": 83158.39999999106,
+      "lastPending": 83004.79999999702,
+      "polls": 2,
+      "phase": "settle",
+      "stage": "boot",
+      "shaders": [
+        "ac0c2075:19507",
+        "cfe8c61c:97997"
+      ]
+    },
+    {
+      "id": 146,
+      "t": 92853.09999999404,
+      "ready": 92897.29999999702,
+      "lastPending": null,
+      "polls": 1,
+      "phase": "snapshot",
+      "stage": "boot",
+      "shaders": [
+        "ea3bb8e9:21605",
+        "8353559c:187614"
+      ]
+    },
+    {
+      "id": 147,
+      "t": 92859.09999999404,
+      "ready": 92897.29999999702,
+      "lastPending": null,
+      "polls": 1,
+      "phase": "snapshot",
+      "stage": "boot",
+      "shaders": [
+        "5a5619e7:21581",
+        "afaab2c3:145932"
+      ]
+    },
+    {
+      "id": 148,
+      "t": 92864,
+      "ready": 92897.29999999702,
+      "lastPending": null,
+      "polls": 1,
+      "phase": "snapshot",
+      "stage": "boot",
+      "shaders": [
+        "62d2e8f6:21605",
+        "3477cb2d:187614"
+      ]
+    },
+    {
+      "id": 149,
+      "t": 92867.69999998808,
+      "ready": 92909.5,
+      "lastPending": 92897.39999999106,
+      "polls": 69,
+      "phase": "snapshot",
+      "stage": "boot",
+      "shaders": [
+        "e61133ae:21569",
+        "404fa043:187556"
+      ]
+    },
+    {
+      "id": 150,
+      "t": 92869.89999999106,
+      "ready": 92909.5,
+      "lastPending": 92897.29999999702,
+      "polls": 4,
+      "phase": "snapshot",
+      "stage": "boot",
+      "shaders": [
+        "ac0c2075:19507",
+        "cfe8c61c:97997"
+      ]
+    },
+    {
+      "id": 151,
+      "t": 92875.29999999702,
+      "ready": 92909.5,
+      "lastPending": 92897.29999999702,
+      "polls": 5,
+      "phase": "snapshot",
+      "stage": "boot",
+      "shaders": [
+        "f291b014:19726",
+        "9b7dfede:98120"
+      ]
+    },
+    {
+      "id": 154,
+      "t": 94201.69999998808,
+      "ready": 94354.29999999702,
+      "lastPending": 94228.39999999106,
+      "polls": 2,
+      "phase": "snapshot",
+      "stage": "boot",
+      "shaders": [
+        "6b743dc1:21569",
+        "5b33e9ce:187556"
+      ]
+    },
+    {
+      "id": 216,
+      "t": 107094.5,
+      "ready": 109946.29999999702,
+      "lastPending": 109942.09999999404,
+      "polls": 1396,
+      "phase": "worldCompile",
+      "stage": "boot",
+      "shaders": [
+        "34a06616:20184",
+        "801cef89:112674"
+      ]
+    },
+    {
+      "id": 217,
+      "t": 107097.79999999702,
+      "ready": 110148.39999999106,
+      "lastPending": 110138.5,
+      "polls": 771,
+      "phase": "worldCompile",
+      "stage": "boot",
+      "shaders": [
+        "42421ec8:19984",
+        "615debb3:112555"
+      ]
+    },
+    {
+      "id": 218,
+      "t": 107099.59999999404,
+      "ready": 110191.5,
+      "lastPending": 110180.89999999106,
+      "polls": 973,
+      "phase": "worldCompile",
+      "stage": "boot",
+      "shaders": [
+        "5ba3ab6d:19965",
+        "10716024:112536"
+      ]
+    },
+    {
+      "id": 251,
+      "t": 123939.39999999106,
+      "ready": 128455,
+      "lastPending": 128428.5,
+      "polls": 1003,
+      "phase": "worldCompile",
+      "stage": "boot",
+      "shaders": [
+        "e8c0c4f5:22058",
+        "3dd02e7d:202163"
+      ]
+    },
+    {
+      "id": 252,
+      "t": 125554.59999999404,
+      "ready": 125960.89999999106,
+      "lastPending": 125938.89999999106,
+      "polls": 102,
+      "phase": "worldCompile",
+      "stage": "boot",
+      "shaders": [
+        "fa503ac7:22018",
+        "d1a14a1b:160450"
+      ]
+    },
+    {
+      "id": 253,
+      "t": 125777.69999998808,
+      "ready": 125804.39999999106,
+      "lastPending": 125781.69999998808,
+      "polls": 7,
+      "phase": "worldCompile",
+      "stage": "boot",
+      "shaders": [
+        "e5b2fd93:2017",
+        "49fcdb8b:2991"
+      ]
+    },
+    {
+      "id": 254,
+      "t": 125824.59999999404,
+      "ready": 129440.09999999404,
+      "lastPending": 129430.69999998808,
+      "polls": 905,
+      "phase": "worldCompile",
+      "stage": "boot",
+      "shaders": [
+        "bf5df3f8:22058",
+        "2a0bd42:202163"
+      ]
+    },
+    {
+      "id": 255,
+      "t": 125970.39999999106,
+      "ready": 129089.09999999404,
+      "lastPending": 129029.89999999106,
+      "polls": 763,
+      "phase": "worldCompile",
+      "stage": "boot",
+      "shaders": [
+        "70592740:22022",
+        "834a4db4:202105"
+      ]
+    },
+    {
+      "id": 256,
+      "t": 125986,
+      "ready": 126838.79999999702,
+      "lastPending": 126828.69999998808,
+      "polls": 217,
+      "phase": "worldCompile",
+      "stage": "boot",
+      "shaders": [
+        "e1938a83:19960",
+        "3b61be7:112546"
+      ]
+    },
+    {
+      "id": 259,
+      "t": 128703.89999999106,
+      "ready": 132190,
+      "lastPending": 132180.39999999106,
+      "polls": 831,
+      "phase": "worldCompile",
+      "stage": "boot",
+      "shaders": [
+        "7fcaccfd:22022",
+        "d676e43b:202105"
+      ]
+    },
+    {
+      "id": 313,
+      "t": 161286,
+      "ready": 161421.19999998808,
+      "lastPending": 161403.09999999404,
+      "polls": 15,
+      "phase": "worldCompile",
+      "stage": "boot",
+      "shaders": [
+        "9453d93c:19703",
+        "4c109af6:109940"
+      ]
+    },
+    {
+      "id": 314,
+      "t": 161343.59999999404,
+      "ready": 161447.69999998808,
+      "lastPending": 161428.89999999106,
+      "polls": 11,
+      "phase": "worldCompile",
+      "stage": "boot",
+      "shaders": [
+        "3767f0aa:19503",
+        "98b200c0:109821"
+      ]
+    },
+    {
+      "id": 315,
+      "t": 161345,
+      "ready": 161447.69999998808,
+      "lastPending": 161428.89999999106,
+      "polls": 11,
+      "phase": "worldCompile",
+      "stage": "boot",
+      "shaders": [
+        "68dc17d1:19484",
+        "16a64037:109802"
+      ]
+    },
+    {
+      "id": 395,
+      "t": 183961.39999999106,
+      "ready": 184813.29999999702,
+      "lastPending": 184691.79999999702,
+      "polls": 85,
+      "phase": null,
+      "stage": "boot",
+      "shaders": [
+        "ea3bb8e9:21605",
+        "8353559c:187614"
+      ]
+    },
+    {
+      "id": 396,
+      "t": 183966.29999999702,
+      "ready": 184378,
+      "lastPending": 184006.69999998808,
+      "polls": 5,
+      "phase": null,
+      "stage": "boot",
+      "shaders": [
+        "5a5619e7:21581",
+        "afaab2c3:145932"
+      ]
+    },
+    {
+      "id": 397,
+      "t": 183970.69999998808,
+      "ready": 184691.79999999702,
+      "lastPending": 184478.59999999404,
+      "polls": 34,
+      "phase": null,
+      "stage": "boot",
+      "shaders": [
+        "62d2e8f6:21605",
+        "3477cb2d:187614"
+      ]
+    },
+    {
+      "id": 398,
+      "t": 183975,
+      "ready": 184691.79999999702,
+      "lastPending": 184478.59999999404,
+      "polls": 217,
+      "phase": null,
+      "stage": "boot",
+      "shaders": [
+        "e61133ae:21569",
+        "404fa043:187556"
+      ]
+    },
+    {
+      "id": 399,
+      "t": 183976.5,
+      "ready": 184006.69999998808,
+      "lastPending": null,
+      "polls": 1,
+      "phase": null,
+      "stage": "boot",
+      "shaders": [
+        "ac0c2075:19507",
+        "cfe8c61c:97997"
+      ]
+    },
+    {
+      "id": 400,
+      "t": 183979.79999999702,
+      "ready": 184378,
+      "lastPending": 184006.69999998808,
+      "polls": 5,
+      "phase": null,
+      "stage": "boot",
+      "shaders": [
+        "92b7e635:19752",
+        "1227ae43:98146"
+      ]
+    }
+  ]
+}

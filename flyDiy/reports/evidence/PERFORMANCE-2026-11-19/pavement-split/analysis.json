@@ -1,0 +1,46 @@
+{
+  "rows": [
+    {
+      "name": "pavement-original",
+      "seconds": [
+        30.978,
+        28.783
+      ],
+      "mean": 29.8805
+    },
+    {
+      "name": "pavement-hard-only-DIAGNOSTIC",
+      "seconds": [
+        4.43,
+        4.394
+      ],
+      "mean": 4.412
+    },
+    {
+      "name": "pavement-soft-only-DIAGNOSTIC",
+      "seconds": [
+        24.246,
+        25.874
+      ],
+      "mean": 25.06
+    },
+    {
+      "name": "pavement-no-micro-relief-DIAGNOSTIC",
+      "seconds": [
+        11.752,
+        11.142
+      ],
+      "mean": 11.447
+    }
+  ],
+  "hardSoftTotals": [
+    28.676,
+    30.268
+  ],
+  "original": [
+    30.978,
+    28.783
+  ],
+  "decision": "Do not integrate hard/soft splitting for startup: its total compiler cost is not consistently lower, and it adds draw/material grouping complexity. Micro-relief exclusion is a strong repeated diagnostic lead. pavmicro=0 is opt-in only and bypasses the shader cue block; geometry, CPU contact and normal-map textures remain. Full load/visual acceptance must be assessed separately.",
+  "scope": "Compilation only, sequential programs, fresh browser profiles in both orders, shader disk cache disabled; driver cache not independently erased. All eight links passed. Captured source identifies the material, not exclusive whole-game cost."
+}

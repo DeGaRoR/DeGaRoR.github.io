@@ -1,0 +1,6 @@
+{
+  "defaultCommonMatchesEarlierCapture": true,
+  "defaultMapMatchesEarlierCapture": true,
+  "missingAnchors": [],
+  "scope": "Default pavement GLSL blocks byte-identical to earlier valid retained-quality captured program; not a successful new whole-startup control."
+}

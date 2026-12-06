@@ -1,0 +1,152 @@
+[
+  {
+    "t": 238181.20000000298,
+    "state": "gone",
+    "busy": false,
+    "programs": 607,
+    "mode": "sandbox",
+    "parked": {
+      "queued": 0,
+      "fleet": {
+        "queued": 0,
+        "captures": 0,
+        "bakes": 0,
+        "hits": 0,
+        "stored": 0,
+        "decodes": 0,
+        "worldRefused": 0,
+        "flightRefused": 0,
+        "evicted": 0,
+        "bakeInWorld": 0,
+        "notWanted": 0,
+        "inputWaits": 0
+      }
+    },
+    "probeRoundtripMs": 8
+  },
+  {
+    "t": 243192.59999999404,
+    "state": "gone",
+    "busy": false,
+    "programs": 607,
+    "mode": "sandbox",
+    "parked": {
+      "queued": 0,
+      "fleet": {
+        "queued": 0,
+        "captures": 0,
+        "bakes": 0,
+        "hits": 0,
+        "stored": 0,
+        "decodes": 0,
+        "worldRefused": 0,
+        "flightRefused": 0,
+        "evicted": 0,
+        "bakeInWorld": 0,
+        "notWanted": 0,
+        "inputWaits": 0
+      }
+    },
+    "probeRoundtripMs": 5
+  },
+  {
+    "t": 248201,
+    "state": "gone",
+    "busy": false,
+    "programs": 607,
+    "mode": "sandbox",
+    "parked": {
+      "queued": 0,
+      "fleet": {
+        "queued": 0,
+        "captures": 0,
+        "bakes": 0,
+        "hits": 0,
+        "stored": 0,
+        "decodes": 0,
+        "worldRefused": 0,
+        "flightRefused": 0,
+        "evicted": 0,
+        "bakeInWorld": 0,
+        "notWanted": 0,
+        "inputWaits": 0
+      }
+    },
+    "probeRoundtripMs": 3
+  },
+  {
+    "t": 253213.5,
+    "state": "gone",
+    "busy": false,
+    "programs": 607,
+    "mode": "sandbox",
+    "parked": {
+      "queued": 0,
+      "fleet": {
+        "queued": 0,
+        "captures": 0,
+        "bakes": 0,
+        "hits": 0,
+        "stored": 0,
+        "decodes": 0,
+        "worldRefused": 0,
+        "flightRefused": 0,
+        "evicted": 0,
+        "bakeInWorld": 0,
+        "notWanted": 0,
+        "inputWaits": 0
+      }
+    },
+    "probeRoundtripMs": 10
+  },
+  {
+    "t": 258223.09999999404,
+    "state": "gone",
+    "busy": false,
+    "programs": 607,
+    "mode": "sandbox",
+    "parked": {
+      "queued": 0,
+      "fleet": {
+        "queued": 0,
+        "captures": 0,
+        "bakes": 0,
+        "hits": 0,
+        "stored": 0,
+        "decodes": 0,
+        "worldRefused": 0,
+        "flightRefused": 0,
+        "evicted": 0,
+        "bakeInWorld": 0,
+        "notWanted": 0,
+        "inputWaits": 0
+      }
+    },
+    "probeRoundtripMs": 5
+  },
+  {
+    "t": 263241,
+    "state": "gone",
+    "busy": false,
+    "programs": 607,
+    "mode": "sandbox",
+    "parked": {
+      "queued": 0,
+      "fleet": {
+        "queued": 0,
+        "captures": 0,
+        "bakes": 0,
+        "hits": 0,
+        "stored": 0,
+        "decodes": 0,
+        "worldRefused": 0,
+        "flightRefused": 0,
+        "evicted": 0,
+        "bakeInWorld": 0,
+        "notWanted": 0,
+        "inputWaits": 0
+      }
+    },
+    "probeRoundtripMs": 10
+  }
+]

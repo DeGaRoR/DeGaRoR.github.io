@@ -1,0 +1,110 @@
+{
+ "runs": [
+  {
+   "issued": 71408,
+   "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "rows": [
+    {
+     "name": "pavement-original",
+     "ms": 30978,
+     "ok": true,
+     "log": "(941,1): warning X4000: use of potentially uninitialized variable (f_pvTile_int)\n\n\n",
+     "vsOk": true,
+     "fsOk": true,
+     "fsLog": "",
+     "hlslFs": 364151,
+     "hlslVs": 12176
+    },
+    {
+     "name": "pavement-hard-only-DIAGNOSTIC",
+     "ms": 4430,
+     "ok": true,
+     "log": "(941,1): warning X4000: use of potentially uninitialized variable (f_pvTile_int)\n\n\n",
+     "vsOk": true,
+     "fsOk": true,
+     "fsLog": "",
+     "hlslFs": 364127,
+     "hlslVs": 12176
+    },
+    {
+     "name": "pavement-soft-only-DIAGNOSTIC",
+     "ms": 24246,
+     "ok": true,
+     "log": "(941,1): warning X4000: use of potentially uninitialized variable (f_pvTile_int)\n\n\n",
+     "vsOk": true,
+     "fsOk": true,
+     "fsLog": "",
+     "hlslFs": 364129,
+     "hlslVs": 12176
+    },
+    {
+     "name": "pavement-no-micro-relief-DIAGNOSTIC",
+     "ms": 11752,
+     "ok": true,
+     "log": "(933,1): warning X4000: use of potentially uninitialized variable (f_pvTile_int)\n\n\n",
+     "vsOk": true,
+     "fsOk": true,
+     "fsLog": "",
+     "hlslFs": 297289,
+     "hlslVs": 12176
+    }
+   ],
+   "file": "flyDiy/reports/evidence/PERFORMANCE-2026-11-19/pavement-split/sources.json",
+   "wallS": 71.4,
+   "udd": "C:\\Users\\denis\\.codex\\visualizations\\2026\\11\\18\\01a1f08e-d1fd-7e70-bb78-e44a9ddb8a5b\\pavement-split-compiler_0"
+  },
+  {
+   "issued": 70196,
+   "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "rows": [
+    {
+     "name": "pavement-no-micro-relief-DIAGNOSTIC",
+     "ms": 11142,
+     "ok": true,
+     "log": "(933,1): warning X4000: use of potentially uninitialized variable (f_pvTile_int)\n\n\n",
+     "vsOk": true,
+     "fsOk": true,
+     "fsLog": "",
+     "hlslFs": 297289,
+     "hlslVs": 12176
+    },
+    {
+     "name": "pavement-soft-only-DIAGNOSTIC",
+     "ms": 25874,
+     "ok": true,
+     "log": "(941,1): warning X4000: use of potentially uninitialized variable (f_pvTile_int)\n\n\n",
+     "vsOk": true,
+     "fsOk": true,
+     "fsLog": "",
+     "hlslFs": 364129,
+     "hlslVs": 12176
+    },
+    {
+     "name": "pavement-hard-only-DIAGNOSTIC",
+     "ms": 4394,
+     "ok": true,
+     "log": "(941,1): warning X4000: use of potentially uninitialized variable (f_pvTile_int)\n\n\n",
+     "vsOk": true,
+     "fsOk": true,
+     "fsLog": "",
+     "hlslFs": 364127,
+     "hlslVs": 12176
+    },
+    {
+     "name": "pavement-original",
+     "ms": 28783,
+     "ok": true,
+     "log": "(941,1): warning X4000: use of potentially uninitialized variable (f_pvTile_int)\n\n\n",
+     "vsOk": true,
+     "fsOk": true,
+     "fsLog": "",
+     "hlslFs": 364151,
+     "hlslVs": 12176
+    }
+   ],
+   "file": "flyDiy/reports/evidence/PERFORMANCE-2026-11-19/pavement-split/sources-reverse.json",
+   "wallS": 70.2,
+   "udd": "C:\\Users\\denis\\.codex\\visualizations\\2026\\11\\18\\01a1f08e-d1fd-7e70-bb78-e44a9ddb8a5b\\pavement-split-compiler_1"
+  }
+ ]
+}

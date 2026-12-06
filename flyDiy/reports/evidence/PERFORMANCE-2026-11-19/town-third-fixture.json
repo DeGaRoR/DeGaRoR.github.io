@@ -1,0 +1,59 @@
+{
+  "scope": "Compact town fixture; other named places and seaplane base retained; peripheral town layers removed and forest zones added.",
+  "originalTownPlots": 383,
+  "targetTownPlots": 128,
+  "actualTownPlots": 129,
+  "fraction": 0.3368146214099217,
+  "retainedZones": [
+    "mk_z_core",
+    "mk_z_res_c",
+    "mk_z_res_n",
+    "mk_z_res_e"
+  ],
+  "box": {
+    "x0": -3711.1,
+    "x1": -2830.2,
+    "z0": -9101.3,
+    "z1": -8452.1
+  },
+  "before": {
+    "terrain": 9,
+    "surface": 9,
+    "material": 5,
+    "exclude": 3,
+    "roads": 62,
+    "runways": 1,
+    "zones": 24,
+    "sites": 61,
+    "links": 0,
+    "ttype": 17,
+    "objects": 42,
+    "junctions": 3,
+    "areas": 0
+  },
+  "after": {
+    "terrain": 3,
+    "surface": 3,
+    "material": 2,
+    "exclude": 2,
+    "roads": 39,
+    "runways": 1,
+    "zones": 4,
+    "sites": 32,
+    "links": 0,
+    "ttype": 2,
+    "objects": 8,
+    "junctions": 0,
+    "areas": 0
+  },
+  "originalSelectedPlotSeeds": 129,
+  "retainedOriginalIds": 129,
+  "issues": [
+    "site tw_s_summit: patrol stands on road tw_p_ridge (set it back, or put it on the road)",
+    "site s_vor_ann: i1 stands on road r12 (set it back, or put it on the road)",
+    "site s15: i1 stands on road r28 (set it back, or put it on the road)",
+    "site s23: i1 stands on road r1 (set it back, or put it on the road)",
+    "site s34: i1 stands on road r43 (set it back, or put it on the road)",
+    "site hy_s_bayside: i1 stands on road r1 (set it back, or put it on the road)"
+  ]
+}

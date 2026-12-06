@@ -1,0 +1,186 @@
+{
+  "scope": "Compiler-only wall time of complete captured real-game source pairs, one link at a time. Generated ATMO.GLSL.MIST replaced exactly with actual off-module output; other source unchanged. No scene rendering, no loading-time saving or exclusive CPU attribution. Fresh visible Chrome per order, real GPU; driver cache erasure not claimed.",
+  "runs": [
+    {
+      "order": 0,
+      "rows": [
+        {
+          "name": "Coarse ground / pocket mist on",
+          "family": "Coarse ground",
+          "mist": true,
+          "ms": 9287.39999999851,
+          "ok": true,
+          "vsOk": true,
+          "fsOk": true,
+          "log": "",
+          "vsLog": "",
+          "fsLog": "",
+          "glError": 0,
+          "hlslChars": 219426
+        },
+        {
+          "name": "Coarse ground / pocket mist off",
+          "family": "Coarse ground",
+          "mist": false,
+          "ms": 7701.60000000149,
+          "ok": true,
+          "vsOk": true,
+          "fsOk": true,
+          "log": "",
+          "vsLog": "",
+          "fsLog": "",
+          "glError": 0,
+          "hlslChars": 197840
+        },
+        {
+          "name": "Fine ground / pocket mist on",
+          "family": "Fine ground",
+          "mist": true,
+          "ms": 9731.79999999702,
+          "ok": true,
+          "vsOk": true,
+          "fsOk": true,
+          "log": "",
+          "vsLog": "",
+          "fsLog": "",
+          "glError": 0,
+          "hlslChars": 219078
+        },
+        {
+          "name": "Fine ground / pocket mist off",
+          "family": "Fine ground",
+          "mist": false,
+          "ms": 7115,
+          "ok": true,
+          "vsOk": true,
+          "fsOk": true,
+          "log": "",
+          "vsLog": "",
+          "fsLog": "",
+          "glError": 0,
+          "hlslChars": 197492
+        },
+        {
+          "name": "Pavement / pocket mist on",
+          "family": "Pavement",
+          "mist": true,
+          "ms": 29460.29999999702,
+          "ok": true,
+          "vsOk": true,
+          "fsOk": true,
+          "log": "(941,1): warning X4000: use of potentially uninitialized variable (f_pvTile_int)\n\n\n",
+          "vsLog": "",
+          "fsLog": "",
+          "glError": 0,
+          "hlslChars": 364151
+        },
+        {
+          "name": "Pavement / pocket mist off",
+          "family": "Pavement",
+          "mist": false,
+          "ms": 25444.89999999851,
+          "ok": true,
+          "vsOk": true,
+          "fsOk": true,
+          "log": "(930,1): warning X4000: use of potentially uninitialized variable (f_pvTile_int)\n\n\n",
+          "vsLog": "",
+          "fsLog": "",
+          "glError": 0,
+          "hlslChars": 342565
+        }
+      ],
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "order": 1,
+      "rows": [
+        {
+          "name": "Pavement / pocket mist off",
+          "family": "Pavement",
+          "mist": false,
+          "ms": 27766.20000000298,
+          "ok": true,
+          "vsOk": true,
+          "fsOk": true,
+          "log": "(930,1): warning X4000: use of potentially uninitialized variable (f_pvTile_int)\n\n\n",
+          "vsLog": "",
+          "fsLog": "",
+          "glError": 0,
+          "hlslChars": 342565
+        },
+        {
+          "name": "Pavement / pocket mist on",
+          "family": "Pavement",
+          "mist": true,
+          "ms": 30329,
+          "ok": true,
+          "vsOk": true,
+          "fsOk": true,
+          "log": "(941,1): warning X4000: use of potentially uninitialized variable (f_pvTile_int)\n\n\n",
+          "vsLog": "",
+          "fsLog": "",
+          "glError": 0,
+          "hlslChars": 364151
+        },
+        {
+          "name": "Fine ground / pocket mist off",
+          "family": "Fine ground",
+          "mist": false,
+          "ms": 7199.39999999851,
+          "ok": true,
+          "vsOk": true,
+          "fsOk": true,
+          "log": "",
+          "vsLog": "",
+          "fsLog": "",
+          "glError": 0,
+          "hlslChars": 197492
+        },
+        {
+          "name": "Fine ground / pocket mist on",
+          "family": "Fine ground",
+          "mist": true,
+          "ms": 8725.39999999851,
+          "ok": true,
+          "vsOk": true,
+          "fsOk": true,
+          "log": "",
+          "vsLog": "",
+          "fsLog": "",
+          "glError": 0,
+          "hlslChars": 219078
+        },
+        {
+          "name": "Coarse ground / pocket mist off",
+          "family": "Coarse ground",
+          "mist": false,
+          "ms": 7167.10000000149,
+          "ok": true,
+          "vsOk": true,
+          "fsOk": true,
+          "log": "",
+          "vsLog": "",
+          "fsLog": "",
+          "glError": 0,
+          "hlslChars": 197840
+        },
+        {
+          "name": "Coarse ground / pocket mist on",
+          "family": "Coarse ground",
+          "mist": true,
+          "ms": 8754.80000000447,
+          "ok": true,
+          "vsOk": true,
+          "fsOk": true,
+          "log": "",
+          "vsLog": "",
+          "fsLog": "",
+          "glError": 0,
+          "hlslChars": 219426
+        }
+      ],
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    }
+  ],
+  "complete": true
+}

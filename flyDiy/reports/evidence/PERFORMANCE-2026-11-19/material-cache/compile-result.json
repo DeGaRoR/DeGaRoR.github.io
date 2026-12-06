@@ -1,0 +1,46 @@
+{
+ "runs": [
+  {
+   "issued": 52339,
+   "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "rows": [
+    {
+     "name": "original-combined-ground",
+     "ms": 33329,
+     "ok": true,
+     "log": "",
+     "vsOk": true,
+     "fsOk": true,
+     "fsLog": "",
+     "hlslFs": 264210,
+     "hlslVs": 13469
+    },
+    {
+     "name": "material-only-baker",
+     "ms": 18227,
+     "ok": true,
+     "log": "",
+     "vsOk": true,
+     "fsOk": true,
+     "fsLog": "",
+     "hlslFs": 154171,
+     "hlslVs": 13262
+    },
+    {
+     "name": "cached-material-lighting",
+     "ms": 780,
+     "ok": true,
+     "log": "",
+     "vsOk": true,
+     "fsOk": true,
+     "fsLog": "",
+     "hlslFs": 127857,
+     "hlslVs": 13365
+    }
+   ],
+   "file": "flyDiy/reports/evidence/PERFORMANCE-2026-11-19/material-cache/sources.json",
+   "wallS": 52.4,
+   "udd": "C:\\Users\\denis\\AppData\\Local\\Temp\\wgmatcache"
+  }
+ ]
+}

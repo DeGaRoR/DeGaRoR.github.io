@@ -1,0 +1,126 @@
+{
+  "updated": "2026-11-20T21:22:59.003Z",
+  "runs": [
+    {
+      "id": "control",
+      "label": "Reference: original veil mist / original scuff",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&dmglook=1&scuff=1&fmist=c&perfaq=1",
+      "validationScope": "startup-only",
+      "coolSeconds": 45,
+      "pageDiagnostic": "flyDiy/tools/perf/scuff_mesh_page.js",
+      "started": "2026-11-20T21:16:20.127Z",
+      "startC": 34,
+      "finished": "2026-11-20T21:16:33.052Z",
+      "exitCode": 4,
+      "valid": false,
+      "seconds": null,
+      "peakC": 88,
+      "links": null,
+      "awake": null
+    },
+    {
+      "id": "mist-march",
+      "label": "Cloud-only density library / original scuff",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&dmglook=1&scuff=1&fmist=a",
+      "validationScope": "startup-only",
+      "coolSeconds": 45,
+      "pageDiagnostic": "flyDiy/tools/perf/scuff_mesh_page.js",
+      "started": "2026-11-20T21:17:28.737Z",
+      "startC": 34,
+      "finished": "2026-11-20T21:19:48.279Z",
+      "exitCode": 1,
+      "valid": false,
+      "seconds": null,
+      "build": "441e266648f5",
+      "peakC": 84,
+      "links": null,
+      "awake": null,
+      "audit": {
+        "biomes": {
+          "subOn": true,
+          "edgeOn": true
+        },
+        "mistStats": {
+          "level": "none",
+          "rho": 0.00075,
+          "on": true,
+          "use": {
+            "a": true,
+            "b": false,
+            "c": false
+          },
+          "cards": 0,
+          "bakeMs": 444.6,
+          "noiseAtlas": false,
+          "noiseBakeMs": 0,
+          "k": [
+            0,
+            0,
+            0
+          ],
+          "hoursDry": 96,
+          "drift": [
+            0,
+            0
+          ],
+          "map": {
+            "N": 512,
+            "x0": -13824,
+            "z0": -29591,
+            "inv": 0.000025513458349279244,
+            "poolMean": 0.053743202458555656,
+            "wispMean": 0.046831098584152464
+          }
+        },
+        "dustAllocated": true,
+        "damageLook": true,
+        "scuff": true,
+        "pavementNoise": {
+          "reference": false,
+          "enabled": false,
+          "requested": false
+        },
+        "query": "?mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&dmglook=1&scuff=1&fmist=a",
+        "mist": {
+          "on": true,
+          "a": true,
+          "b": false,
+          "c": false
+        },
+        "town": {
+          "all": true,
+          "removed": 0,
+          "keep": [
+            "mk_sea",
+            "mk_mp_air",
+            "mk_mf_air"
+          ]
+        },
+        "premises": {
+          "animals": 64,
+          "traffic": 141,
+          "town": 1,
+          "runways": 17
+        }
+      }
+    },
+    {
+      "id": "combined",
+      "label": "Cloud-only density library / specialized scuff + live mud",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&dmglook=1&scuff=1&fmist=a&scuffopt=1",
+      "validationScope": "startup-only",
+      "coolSeconds": 45,
+      "pageDiagnostic": "flyDiy/tools/perf/scuff_mesh_page.js",
+      "started": "2026-11-20T21:21:44.666Z",
+      "startC": 34,
+      "finished": "2026-11-20T21:22:58.071Z",
+      "exitCode": 4,
+      "valid": false,
+      "seconds": null,
+      "peakC": 88,
+      "links": null,
+      "awake": null
+    }
+  ],
+  "reportMarkdown": "## Final mist library separation / scuff comparison\n\nSame build441e266648f5; saved Cub/full hangar; fresh visible Chrome5120x1271/DPR1 per case; normal ready, GL checks and20s garage soak. Approved advanced-cliff/runtime-bake exclusions only. Original detailed runway geometry/cues and all seven prioritized systems/town retained. No memory-heavy runway cache. Revision2 removes unused density-library text from ordinary materials in cloud-march mode; the cloud pass retains the same density functions. This changes no appearance relative to the existing cloud-march technique, but cloud-march versus original surface veil still differs in lighting/integration and is NOT an approved replacement. Scuff preserves all detail, specializes verified single-class materials and restores live computed mud. Startup precedes active-mist and damage-image probes; those diagnostic programs excluded from cold census. Reference and combined include forced-active mist stand checks. Driver cache erasure not claimed; individual/cross-build deltas are not additive.\n\n| Case | Garage (s) | Shorter than reference (s) | Submitted links | Awake damage links | Peak CPU (°C) |\n| --- | ---: | ---: | ---: | ---: | ---: |\n| Reference: original veil mist / original scuff — incomplete/excluded | — | — | — | — | 88 |\n| Cloud-only density library / original scuff — incomplete/excluded | — | — | — | — | 84 |\n| Cloud-only density library / specialized scuff + live mud — incomplete/excluded | — | — | — | — | 88 |\n\nCases are independent observations, not additive savings. Cloud-pass mist retains the effect but changes its integration/lighting and requires active-mist image/runtime review. Scuff optimization preserves the full damage model, specializes only audited single-class materials and restores computed mud through one shared grunge sampler; no fine-detail reduction is included. Default preset remains unchanged. [Evidence](evidence/PERFORMANCE-2026-11-20/mist-scuff-optimization-final/analysis.json).\n\n"
+}

@@ -1,0 +1,55 @@
+{
+  "scope": "Controlled actual rough-runway material row on identical synthetic patch geometry, fixed lighting/camera; dry and wet. Not a full-world screenshot or physical relief geometry check.",
+  "row": 240,
+  "pk": [
+    3,
+    14.054054260253906,
+    10.5,
+    155.75
+  ],
+  "micro": [
+    48527,
+    0.23100000619888306,
+    0.136,
+    0,
+    0.012574091710301341,
+    3,
+    0.36,
+    1.24,
+    0.09600000000000002,
+    0.064,
+    2,
+    0.55
+  ],
+  "cache": {
+    "reference": false,
+    "enabled": true,
+    "requested": true,
+    "fields": 12,
+    "texels": 329495,
+    "capacityBytes": 8388608,
+    "bakeMs": 8.300000004470348,
+    "fallback": null
+  },
+  "cases": [
+    {
+      "wet": 0,
+      "coveredPixels": 262144,
+      "meanReference": 8.854214986165365,
+      "meanByteError": 0,
+      "p99ByteError": 0,
+      "maxByteError": 0,
+      "negativeControlMean": 1.1404660542805989
+    },
+    {
+      "wet": 0.8,
+      "coveredPixels": 262144,
+      "meanReference": 8.676862080891928,
+      "meanByteError": 0,
+      "p99ByteError": 0,
+      "maxByteError": 0,
+      "negativeControlMean": 1.1754595438639324
+    }
+  ],
+  "glError": 0
+}

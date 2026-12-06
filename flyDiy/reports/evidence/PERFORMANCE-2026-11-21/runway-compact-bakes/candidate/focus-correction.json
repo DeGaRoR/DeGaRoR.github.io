@@ -1,0 +1,14 @@
+{
+  "id": 1,
+  "result": {
+    "result": {
+      "type": "object",
+      "value": {
+        "visibility": "visible",
+        "focus": true,
+        "now": 299478.59999999404,
+        "boot": "gone"
+      }
+    }
+  }
+}

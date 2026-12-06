@@ -1,0 +1,1 @@
+{"checks":100940,"points":14420,"roads":97,"exact":true,"timings":{"legacy":{"ms":22.156299999999987,"contributing":4839},"bounded":{"ms":16.496700000000033,"contributing":4839}},"scope":"Actual full composed fixture, flat test terrain, default sides and pavement-only cover, tree exclusion, pavedNear and pavedAt; no sampling approximation or road geometry change."}

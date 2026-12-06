@@ -1,0 +1,33 @@
+{
+  "error": "Error: page: Error: Invalid/blank reference image\n    at <anonymous>:25:63",
+  "why": {
+    "boot": "gone",
+    "body": "fl2 fl2Ap mode-ws",
+    "holds": {
+      "holdRender": false,
+      "rollHold": false,
+      "craftAway": 0,
+      "inGarage": true,
+      "running": true
+    },
+    "visibility": "visible",
+    "rafPerS": 116,
+    "rafByName": {
+      "tick": 384,
+      "loop": 128
+    },
+    "rendererFramesPerS": 2048,
+    "aaRenderPerS": 128,
+    "simT": -1,
+    "url": "http://localhost:51921/flyDiy/index.html?mode=sandbox&parkstock=1",
+    "errors": [
+      "ERR impostor bake: birch|Birch2_21 snag sheet EMPTY (drawn 0.46 %, mean byte 49.6)",
+      "ERR impostor bake: pine_lampi.glb|bark04_0 snag sheet EMPTY (drawn 0.50 %, mean byte 65.4)"
+    ],
+    "ageS": 295
+  },
+  "pageErrors": [
+    "ERR impostor bake: birch|Birch2_21 snag sheet EMPTY (drawn 0.46 %, mean byte 49.6)",
+    "ERR impostor bake: pine_lampi.glb|bark04_0 snag sheet EMPTY (drawn 0.50 %, mean byte 65.4)"
+  ]
+}

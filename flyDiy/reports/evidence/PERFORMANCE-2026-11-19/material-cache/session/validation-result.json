@@ -1,0 +1,455 @@
+{
+  "ok": true,
+  "value": {
+    "build": "1f437a9e1fd9",
+    "size": 256,
+    "rect": [
+      -160,
+      480,
+      160,
+      160
+    ],
+    "cacheBytes": 1048576,
+    "space": "screen",
+    "cases": [
+      {
+        "name": "overhead",
+        "bakeAndCompileMs": 29.099999994039536,
+        "coveredPixels": 0,
+        "validReference": false,
+        "materialCoverage": 65536,
+        "materialMean": 18.67523193359375,
+        "glErrors": [
+          {
+            "material": "reference",
+            "error": 1282,
+            "validation": "Two textures of different types use the same sampler location.\n",
+            "samplers": [
+              {
+                "name": "directionalLightShadows[0].shadowMapSize",
+                "type": 35664,
+                "value": {
+                  "0": 2048,
+                  "1": 2048
+                }
+              },
+              {
+                "name": "directionalLightShadows[1].shadowMapSize",
+                "type": 35664,
+                "value": {
+                  "0": 1024,
+                  "1": 1024
+                }
+              },
+              {
+                "name": "mapTransform",
+                "type": 35675,
+                "value": {
+                  "0": 1,
+                  "1": 0,
+                  "2": 0,
+                  "3": 0,
+                  "4": 1,
+                  "5": 0,
+                  "6": 0,
+                  "7": 0,
+                  "8": 1
+                }
+              },
+              {
+                "name": "uGWaterMap",
+                "type": 5126,
+                "value": 1
+              },
+              {
+                "name": "uSplatOn",
+                "type": 5126,
+                "value": 1
+              },
+              {
+                "name": "envMapIntensity",
+                "type": 5126,
+                "value": 0.5
+              },
+              {
+                "name": "envMapRotation",
+                "type": 35675,
+                "value": {
+                  "0": 1,
+                  "1": 0,
+                  "2": 0,
+                  "3": 0,
+                  "4": 1,
+                  "5": 0,
+                  "6": 0,
+                  "7": 0,
+                  "8": 1
+                }
+              },
+              {
+                "name": "uRockMap",
+                "type": 35678,
+                "value": 0
+              },
+              {
+                "name": "uGTint",
+                "type": 35678,
+                "value": 1
+              },
+              {
+                "name": "uGPackA",
+                "type": 35678,
+                "value": 2
+              },
+              {
+                "name": "uGPackB",
+                "type": 35678,
+                "value": 3
+              },
+              {
+                "name": "uSplat",
+                "type": 36289,
+                "value": 4
+              },
+              {
+                "name": "uSplatN",
+                "type": 36289,
+                "value": 5
+              },
+              {
+                "name": "map",
+                "type": 35678,
+                "value": 7
+              },
+              {
+                "name": "envMap",
+                "type": 35678,
+                "value": 8
+              },
+              {
+                "name": "dfgLUT",
+                "type": 35678,
+                "value": 10
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "type": 35682,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "material": "lit",
+            "error": 1282,
+            "validation": "Two textures of different types use the same sampler location.\n",
+            "samplers": [
+              {
+                "name": "directionalLightShadows[0].shadowMapSize",
+                "type": 35664,
+                "value": {
+                  "0": 2048,
+                  "1": 2048
+                }
+              },
+              {
+                "name": "directionalLightShadows[1].shadowMapSize",
+                "type": 35664,
+                "value": {
+                  "0": 1024,
+                  "1": 1024
+                }
+              },
+              {
+                "name": "mapTransform",
+                "type": 35675,
+                "value": {
+                  "0": 1,
+                  "1": 0,
+                  "2": 0,
+                  "3": 0,
+                  "4": 1,
+                  "5": 0,
+                  "6": 0,
+                  "7": 0,
+                  "8": 1
+                }
+              },
+              {
+                "name": "envMapIntensity",
+                "type": 5126,
+                "value": 0.5
+              },
+              {
+                "name": "envMapRotation",
+                "type": 35675,
+                "value": {
+                  "0": 1,
+                  "1": 0,
+                  "2": 0,
+                  "3": 0,
+                  "4": 1,
+                  "5": 0,
+                  "6": 0,
+                  "7": 0,
+                  "8": 1
+                }
+              },
+              {
+                "name": "uMaterialCacheSize",
+                "type": 35664,
+                "value": {
+                  "0": 256,
+                  "1": 256
+                }
+              },
+              {
+                "name": "map",
+                "type": 35678,
+                "value": 0
+              },
+              {
+                "name": "envMap",
+                "type": 35678,
+                "value": 1
+              },
+              {
+                "name": "dfgLUT",
+                "type": 35678,
+                "value": 3
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "type": 35682,
+                "value": 0
+              },
+              {
+                "name": "uMaterialCacheNormal",
+                "type": 35678,
+                "value": 4
+              }
+            ]
+          },
+          {
+            "material": "reference",
+            "error": 1282,
+            "validation": "Two textures of different types use the same sampler location.\n",
+            "samplers": [
+              {
+                "name": "directionalLightShadows[0].shadowMapSize",
+                "type": 35664,
+                "value": {
+                  "0": 2048,
+                  "1": 2048
+                }
+              },
+              {
+                "name": "directionalLightShadows[1].shadowMapSize",
+                "type": 35664,
+                "value": {
+                  "0": 1024,
+                  "1": 1024
+                }
+              },
+              {
+                "name": "mapTransform",
+                "type": 35675,
+                "value": {
+                  "0": 1,
+                  "1": 0,
+                  "2": 0,
+                  "3": 0,
+                  "4": 1,
+                  "5": 0,
+                  "6": 0,
+                  "7": 0,
+                  "8": 1
+                }
+              },
+              {
+                "name": "uGWaterMap",
+                "type": 5126,
+                "value": 1
+              },
+              {
+                "name": "uSplatOn",
+                "type": 5126,
+                "value": 1
+              },
+              {
+                "name": "envMapIntensity",
+                "type": 5126,
+                "value": 0.5
+              },
+              {
+                "name": "envMapRotation",
+                "type": 35675,
+                "value": {
+                  "0": 1,
+                  "1": 0,
+                  "2": 0,
+                  "3": 0,
+                  "4": 1,
+                  "5": 0,
+                  "6": 0,
+                  "7": 0,
+                  "8": 1
+                }
+              },
+              {
+                "name": "uRockMap",
+                "type": 35678,
+                "value": 0
+              },
+              {
+                "name": "uGTint",
+                "type": 35678,
+                "value": 1
+              },
+              {
+                "name": "uGPackA",
+                "type": 35678,
+                "value": 2
+              },
+              {
+                "name": "uGPackB",
+                "type": 35678,
+                "value": 3
+              },
+              {
+                "name": "uSplat",
+                "type": 36289,
+                "value": 4
+              },
+              {
+                "name": "uSplatN",
+                "type": 36289,
+                "value": 5
+              },
+              {
+                "name": "map",
+                "type": 35678,
+                "value": 7
+              },
+              {
+                "name": "envMap",
+                "type": 35678,
+                "value": 8
+              },
+              {
+                "name": "dfgLUT",
+                "type": 35678,
+                "value": 10
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "type": 35682,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "material": "lit",
+            "error": 1282,
+            "validation": "Two textures of different types use the same sampler location.\n",
+            "samplers": [
+              {
+                "name": "directionalLightShadows[0].shadowMapSize",
+                "type": 35664,
+                "value": {
+                  "0": 2048,
+                  "1": 2048
+                }
+              },
+              {
+                "name": "directionalLightShadows[1].shadowMapSize",
+                "type": 35664,
+                "value": {
+                  "0": 1024,
+                  "1": 1024
+                }
+              },
+              {
+                "name": "mapTransform",
+                "type": 35675,
+                "value": {
+                  "0": 1,
+                  "1": 0,
+                  "2": 0,
+                  "3": 0,
+                  "4": 1,
+                  "5": 0,
+                  "6": 0,
+                  "7": 0,
+                  "8": 1
+                }
+              },
+              {
+                "name": "envMapIntensity",
+                "type": 5126,
+                "value": 0.5
+              },
+              {
+                "name": "envMapRotation",
+                "type": 35675,
+                "value": {
+                  "0": 1,
+                  "1": 0,
+                  "2": 0,
+                  "3": 0,
+                  "4": 1,
+                  "5": 0,
+                  "6": 0,
+                  "7": 0,
+                  "8": 1
+                }
+              },
+              {
+                "name": "uMaterialCacheSize",
+                "type": 35664,
+                "value": {
+                  "0": 256,
+                  "1": 256
+                }
+              },
+              {
+                "name": "map",
+                "type": 35678,
+                "value": 0
+              },
+              {
+                "name": "envMap",
+                "type": 35678,
+                "value": 1
+              },
+              {
+                "name": "dfgLUT",
+                "type": 35678,
+                "value": 3
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "type": 35682,
+                "value": 0
+              },
+              {
+                "name": "uMaterialCacheNormal",
+                "type": 35678,
+                "value": 4
+              }
+            ]
+          }
+        ],
+        "meanReferenceByte": 0,
+        "meanAbsoluteByteError": 0,
+        "p99ByteError": 0,
+        "maxByteError": 0,
+        "pass": false
+      }
+    ],
+    "limitations": [
+      "Fixed reference lighting and recipe.",
+      "Screen cache is invalid when camera, scene or material inputs change; this is not a persistent world-tile cache.",
+      "No production integration or whole-startup saving claimed."
+    ]
+  }
+}

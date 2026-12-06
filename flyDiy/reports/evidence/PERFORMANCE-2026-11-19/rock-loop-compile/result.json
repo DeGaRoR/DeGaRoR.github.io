@@ -1,0 +1,35 @@
+{
+ "runs": [
+  {
+   "issued": 57227,
+   "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "rows": [
+    {
+     "name": "19:baseline",
+     "ms": 30570,
+     "ok": true,
+     "log": "",
+     "vsOk": true,
+     "fsOk": true,
+     "fsLog": "",
+     "hlslFs": 257776,
+     "hlslVs": 13469
+    },
+    {
+     "name": "19:rock-loop-uniform-3",
+     "ms": 26655,
+     "ok": true,
+     "log": "",
+     "vsOk": true,
+     "fsOk": true,
+     "fsLog": "",
+     "hlslFs": 257908,
+     "hlslVs": 13469
+    }
+   ],
+   "file": "flyDiy/reports/evidence/PERFORMANCE-2026-11-19/rock-loop-compile/sources.json",
+   "wallS": 57.3,
+   "udd": "C:\\Users\\denis\\AppData\\Local\\Temp\\clb"
+  }
+ ]
+}

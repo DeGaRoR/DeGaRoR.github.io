@@ -1,0 +1,35 @@
+{
+ "runs": [
+  {
+   "issued": 30943,
+   "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "rows": [
+    {
+     "name": "integrated-builder-fixed-0",
+     "ms": 29094,
+     "ok": true,
+     "log": "",
+     "vsOk": true,
+     "fsOk": true,
+     "fsLog": "",
+     "hlslFs": 154171,
+     "hlslVs": 13262
+    },
+    {
+     "name": "integrated-builder-fixed-1",
+     "ms": 30942,
+     "ok": true,
+     "log": "",
+     "vsOk": true,
+     "fsOk": true,
+     "fsLog": "",
+     "hlslFs": 153919,
+     "hlslVs": 14174
+    }
+   ],
+   "file": "flyDiy/reports/evidence/PERFORMANCE-2026-11-19/material-cache/integrated-preflight-sources.json",
+   "wallS": 31,
+   "udd": "C:\\Users\\denis\\AppData\\Local\\Temp\\wgcachepreflight3"
+  }
+ ]
+}

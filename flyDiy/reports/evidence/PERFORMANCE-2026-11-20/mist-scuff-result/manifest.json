@@ -1,0 +1,24 @@
+{
+  "title": "Final combined candidate after landing-state correction",
+  "started": "2026-11-20T21:30:13.874Z",
+  "common": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&dmglook=1&scuff=1&fmist=a&scuffopt=1",
+  "cases": [
+    {
+      "id": "combined",
+      "label": "Cloud-only pocket mist / full-detail specialized scuff + live mud",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&cracks=1&dmglook=1&scuff=1&fmist=a&scuffopt=1",
+      "validationScope": "startup-only",
+      "coolSeconds": 60,
+      "pageDiagnostic": "flyDiy/tools/perf/scuff_mesh_page.js",
+      "started": "2026-11-20T22:53:34.394Z",
+      "startC": 29,
+      "finished": "2026-11-20T22:56:00.398Z",
+      "exitCode": 1
+    }
+  ],
+  "startMaxC": 34,
+  "coolingDeadlineMs": 300000,
+  "reportTool": "flyDiy/tools/perf/mist_scuff_report.js",
+  "protocol": "Final build83ba2179d8e5; default8-job shader pacing. No new reference supplied by this single-case validation: compare earlier controls with explicit cross-build limits. Same saved Cub/full hangar, visible Chrome5120x1271, fresh profile, normal-ready/GL checks and20s garage soak. Accepted cliffs/runtime-bakes exclusions only; all other scenery, original runway geometry/cues retained. Selected alternative cloud-pass mist changes integration/lighting relative to the original veil and needs visual approval; density library shared only by cloud passes. Scuff retains ALL damage detail, specializes audited material classes with fallback, and restores computed mud through shared grunge. Landing-state watchdog recognizes recent progress while confirming quiet frames; no timeout threshold extended. Forced-active mist and synthetic-damage probes after cold timing. Six-job pacing rejected after GL_INVALID_VALUE in a reference; no invalid or safety-aborted time counts as improvement.",
+  "error": "Error: combined failed; stop study, do not silently replace or accept the run"
+}

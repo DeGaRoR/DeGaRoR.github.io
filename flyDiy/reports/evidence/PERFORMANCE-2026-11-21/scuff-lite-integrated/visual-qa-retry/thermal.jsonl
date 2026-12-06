@@ -1,0 +1,3 @@
+{"utc":"2026-11-21T04:41:49.660Z","cpuMaxC":35,"sensors":[{"name":"Core Max","id":"/intelcpu/0/temperature/0","c":34},{"name":"CPU Package","id":"/intelcpu/0/temperature/18","c":35}],"source":"LHM read-only CPU Sensor/Get","stopAtC":90}
+{"utc":"2026-11-21T04:41:50.927Z","cpuMaxC":51,"sensors":[{"name":"Core Max","id":"/intelcpu/0/temperature/0","c":51},{"name":"CPU Package","id":"/intelcpu/0/temperature/18","c":51}],"source":"LHM read-only CPU Sensor/Get","stopAtC":90,"peakStopC":94}
+{"utc":"2026-11-21T04:41:51.387Z","completed":true,"peakC":51,"samples":2,"code":1,"signal":null}

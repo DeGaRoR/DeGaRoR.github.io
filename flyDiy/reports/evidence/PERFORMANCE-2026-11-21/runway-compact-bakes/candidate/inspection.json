@@ -1,0 +1,201 @@
+{
+  "id": 1,
+  "result": {
+    "result": {
+      "type": "object",
+      "value": {
+        "build": "47a1bd547eb4",
+        "now": 209422.09999999404,
+        "boot": {
+          "state": "loading",
+          "current": {
+            "id": "compile",
+            "label": "compiling the shaders",
+            "w": 14
+          },
+          "steps": [
+            {
+              "k": "step",
+              "t": 15547,
+              "id": "treeBins",
+              "ms": 5,
+              "programs": 0
+            },
+            {
+              "k": "step",
+              "t": 15555,
+              "id": "aircraft",
+              "ms": 2227,
+              "programs": 0
+            },
+            {
+              "k": "step",
+              "t": 18223,
+              "id": "garage",
+              "ms": 302,
+              "programs": 2
+            },
+            {
+              "k": "step",
+              "t": 19213,
+              "id": "editor",
+              "ms": 175,
+              "programs": 2
+            },
+            {
+              "k": "step",
+              "t": 20224,
+              "id": "seed",
+              "ms": 3917,
+              "programs": 2
+            },
+            {
+              "k": "step",
+              "t": 24226,
+              "id": "world",
+              "ms": 117755,
+              "programs": 13
+            },
+            {
+              "k": "step",
+              "t": 142748,
+              "id": "town",
+              "ms": 2705,
+              "programs": 36
+            },
+            {
+              "k": "step",
+              "t": 145469,
+              "id": "parking",
+              "ms": 342,
+              "programs": 40
+            },
+            {
+              "k": "step",
+              "t": 145816,
+              "id": "trees",
+              "ms": 0,
+              "programs": 40
+            },
+            {
+              "k": "step",
+              "t": 145822,
+              "id": "ring",
+              "ms": 2417,
+              "programs": 58
+            },
+            {
+              "k": "step",
+              "t": 148244,
+              "id": "settle",
+              "ms": 17890,
+              "programs": 116
+            },
+            {
+              "k": "step",
+              "t": 166140,
+              "id": "parked",
+              "ms": 0,
+              "programs": 116
+            },
+            {
+              "k": "step",
+              "t": 166145,
+              "id": "snapshot",
+              "ms": 1513,
+              "programs": 131
+            },
+            {
+              "k": "step",
+              "t": 167671,
+              "id": "bake",
+              "ms": 0,
+              "programs": 131
+            },
+            {
+              "k": "step",
+              "t": 167677,
+              "id": "spec",
+              "ms": 402,
+              "programs": 132
+            },
+            {
+              "k": "step",
+              "t": 168096,
+              "id": "restore",
+              "ms": 7,
+              "programs": 132
+            },
+            {
+              "k": "step",
+              "t": 168112,
+              "id": "images",
+              "ms": 117,
+              "programs": 132
+            },
+            {
+              "k": "step",
+              "t": 168251,
+              "id": "upload",
+              "ms": 2826,
+              "programs": 159
+            },
+            {
+              "k": "step",
+              "t": 171082,
+              "id": "worldCompile",
+              "ms": 35321,
+              "programs": 407
+            },
+            {
+              "k": "step",
+              "t": 206407,
+              "id": "compile"
+            }
+          ]
+        },
+        "fields": {
+          "enabled": true,
+          "reference": false,
+          "fields": 11,
+          "bakeMs": 756.7999999821186,
+          "bytes": 67108864,
+          "step": 0.25,
+          "bits": 8,
+          "approximation": "Bilinearly filtered quarter-metre unit relief/curvature fields, quantized to declared signed ranges; image acceptance required"
+        },
+        "ways": {
+          "enabled": true,
+          "reference": false,
+          "fields": 11,
+          "texels": 115428,
+          "bytes": 1048576,
+          "bakeMs": 12.500000029802322,
+          "step": 0.125,
+          "approximation": "Half-float longitudinal curve samples at 0.125m; transverse track shape stays analytic. Visual acceptance pending."
+        },
+        "static": {
+          "enabled": true,
+          "reference": false,
+          "fields": 11,
+          "bytes": 131072,
+          "bakeMs": 1.0999999642372131,
+          "texels": 4850,
+          "approximation": "Float32 static descriptors; shader keeps analytic outlines and wet response. GPU parity pending."
+        },
+        "heap": {
+          "used": 3293894228,
+          "total": 3342674292
+        },
+        "errors": [],
+        "hold": {
+          "holdRender": false,
+          "rollHold": false,
+          "craftAway": 0,
+          "inGarage": true,
+          "running": true
+        }
+      }
+    }
+  }
+}

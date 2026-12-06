@@ -1,0 +1,7 @@
+{
+  "stopC": 87,
+  "userCeilingC": 90,
+  "pollMs": 1000,
+  "reason": "User permits90C. Guard85 produced startup-only86C aborts; study uses87C headroom. Only85/87 supported; missing sensors fail closed. HTTP feed stalled twice under load: lower request pressure to1Hz with3s response timeout; still abort on missing feed. Monitor process above-normal priority; benchmark workload unchanged.",
+  "sensorTimeoutMs": 3000
+}

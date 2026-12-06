@@ -1,0 +1,11 @@
+{
+  "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8",
+  "headed": true,
+  "garage": "hangar",
+  "studioPreferenceOverridden": true,
+  "size": "5120x1271",
+  "careerId": null,
+  "drawErrorTracing": false,
+  "bootSeconds": 480,
+  "observeSeconds": 0
+}

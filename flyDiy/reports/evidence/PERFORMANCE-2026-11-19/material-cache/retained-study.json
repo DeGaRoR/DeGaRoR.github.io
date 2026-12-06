@@ -1,0 +1,1989 @@
+{
+  "updated": "2026-11-20T13:03:10.415Z",
+  "runs": [
+    {
+      "name": "trimmed-actors-1",
+      "status": "Completed",
+      "valid": true,
+      "build": "382fd6a165ad",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1",
+      "garageSeconds": 193.037,
+      "phases": {
+        "treeBins": 0.003,
+        "aircraft": 0.438,
+        "garage": 0.646,
+        "editor": 0.181,
+        "seed": 1.339,
+        "world": 36.954,
+        "town": 2.631,
+        "parking": 0.323,
+        "trees": 0,
+        "ring": 3.185,
+        "settle": 20.662,
+        "parked": 0,
+        "snapshot": 1.379,
+        "bake": 0,
+        "spec": 0.507,
+        "restore": 0.008,
+        "images": 0.093,
+        "upload": 2.278,
+        "worldCompile": 87.808,
+        "compile": 15.657,
+        "firstFrame": 2.078,
+        "frames": 6.142,
+        "craft": 0.336,
+        "recheck": 0.022
+      },
+      "trips": [
+        {
+          "name": "departure-1",
+          "seconds": 10.60829999999702,
+          "response": {
+            "samples": 74,
+            "p50": 50.5,
+            "p99": 199.80000000001746,
+            "max": 199.80000000001746,
+            "over100": 2,
+            "over1000": 0,
+            "longTasks": [
+              {
+                "t": 225905.70000000298,
+                "ms": 67
+              },
+              {
+                "t": 225975.20000000298,
+                "ms": 84
+              },
+              {
+                "t": 226060.29999999702,
+                "ms": 71
+              },
+              {
+                "t": 226133.5,
+                "ms": 65
+              },
+              {
+                "t": 226199.39999999106,
+                "ms": 86
+              },
+              {
+                "t": 226287.09999999404,
+                "ms": 79
+              },
+              {
+                "t": 226367.39999999106,
+                "ms": 69
+              },
+              {
+                "t": 226438.20000000298,
+                "ms": 57
+              },
+              {
+                "t": 226496,
+                "ms": 59
+              },
+              {
+                "t": 226601.70000000298,
+                "ms": 52
+              },
+              {
+                "t": 226797.70000000298,
+                "ms": 57
+              },
+              {
+                "t": 226902.70000000298,
+                "ms": 89
+              },
+              {
+                "t": 226993,
+                "ms": 75
+              },
+              {
+                "t": 227069,
+                "ms": 195
+              },
+              {
+                "t": 227309.5,
+                "ms": 51
+              },
+              {
+                "t": 227407.79999999702,
+                "ms": 56
+              },
+              {
+                "t": 227465.20000000298,
+                "ms": 51
+              },
+              {
+                "t": 227517.20000000298,
+                "ms": 50
+              },
+              {
+                "t": 227659.5,
+                "ms": 51
+              },
+              {
+                "t": 227806.5,
+                "ms": 59
+              },
+              {
+                "t": 227917.09999999404,
+                "ms": 53
+              },
+              {
+                "t": 227971.29999999702,
+                "ms": 51
+              },
+              {
+                "t": 228023.79999999702,
+                "ms": 66
+              },
+              {
+                "t": 228090.70000000298,
+                "ms": 53
+              },
+              {
+                "t": 228144.79999999702,
+                "ms": 58
+              },
+              {
+                "t": 228300.70000000298,
+                "ms": 52
+              },
+              {
+                "t": 228439.59999999404,
+                "ms": 52
+              },
+              {
+                "t": 228637,
+                "ms": 67
+              },
+              {
+                "t": 228946.70000000298,
+                "ms": 54
+              },
+              {
+                "t": 229139.29999999702,
+                "ms": 57
+              },
+              {
+                "t": 229239,
+                "ms": 52
+              },
+              {
+                "t": 229386,
+                "ms": 56
+              },
+              {
+                "t": 229759.39999999106,
+                "ms": 57
+              },
+              {
+                "t": 229817.70000000298,
+                "ms": 68
+              },
+              {
+                "t": 229887.09999999404,
+                "ms": 50
+              },
+              {
+                "t": 229937.79999999702,
+                "ms": 57
+              },
+              {
+                "t": 230042.09999999404,
+                "ms": 88
+              }
+            ]
+          },
+          "profiled": false
+        },
+        {
+          "name": "return-1",
+          "seconds": 0.4095999999940395,
+          "response": null,
+          "profiled": false
+        },
+        {
+          "name": "departure-2",
+          "seconds": 9.96679999999702,
+          "response": {
+            "samples": 92,
+            "p50": 44.60000000000582,
+            "p99": 62.19999999998254,
+            "max": 62.19999999998254,
+            "over100": 0,
+            "over1000": 0,
+            "longTasks": [
+              {
+                "t": 245713.79999999702,
+                "ms": 53
+              }
+            ]
+          },
+          "profiled": false
+        },
+        {
+          "name": "return-2",
+          "seconds": 0.3295,
+          "response": null,
+          "profiled": false
+        }
+      ],
+      "bakeAudit": {
+        "trim": true,
+        "flownModule": false,
+        "flownFlag": 0,
+        "parked": {
+          "staticTrio": true,
+          "fleetOn": false,
+          "queued": 0,
+          "busy": false,
+          "stats": {
+            "queued": 0,
+            "captures": 0,
+            "bakes": 0,
+            "hits": 0,
+            "stored": 0,
+            "decodes": 0,
+            "worldRefused": 0,
+            "flightRefused": 0,
+            "evicted": 0,
+            "bakeInWorld": 0,
+            "notWanted": 0,
+            "inputWaits": 0
+          },
+          "records": [
+            "arch:jodel",
+            "arch:c172",
+            "arch:cub"
+          ]
+        },
+        "rockStats": null,
+        "rockRing": false
+      },
+      "garageResponse": {
+        "samples": 1844,
+        "p50": 10.10000000000582,
+        "p99": 16.89999999999418,
+        "max": 35.5,
+        "over100": 0,
+        "over1000": 0,
+        "longTasks": []
+      },
+      "thermal": {
+        "samples": 0,
+        "peakC": null,
+        "abort": null
+      },
+      "evidence": "evidence/PERFORMANCE-2026-11-19/material-cache/trimmed-actors-1"
+    },
+    {
+      "name": "trimmed-baseline-pace2-90c",
+      "status": "Loader failure — exclude",
+      "valid": false,
+      "build": "232d06968cec",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=2",
+      "garageSeconds": null,
+      "phases": null,
+      "trips": [],
+      "bakeAudit": null,
+      "sceneryAudit": null,
+      "garageResponse": null,
+      "thermal": {
+        "samples": 272,
+        "peakC": 75,
+        "abort": null
+      },
+      "evidence": "evidence/PERFORMANCE-2026-11-19/material-cache/trimmed-baseline-pace2-90c"
+    },
+    {
+      "name": "trimmed-baseline-pace8-90c",
+      "status": "Completed",
+      "valid": true,
+      "build": "232d06968cec",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8",
+      "garageSeconds": 164.5915,
+      "phases": {
+        "treeBins": 0.002,
+        "aircraft": 0.865,
+        "garage": 0.629,
+        "editor": 0.089,
+        "seed": 1.058,
+        "world": 35.033,
+        "town": 2.336,
+        "parking": 0.351,
+        "trees": 0,
+        "ring": 4.005,
+        "settle": 18.042,
+        "parked": 0,
+        "snapshot": 1.089,
+        "bake": 0,
+        "spec": 0.375,
+        "restore": 0.007,
+        "images": 0.074,
+        "upload": 1.868,
+        "worldCompile": 72.849,
+        "compile": 6.927,
+        "firstFrame": 4.506,
+        "frames": 5.559,
+        "craft": 0.241,
+        "recheck": 0.02
+      },
+      "trips": [
+        {
+          "name": "departure-1",
+          "seconds": 9.001600000000094,
+          "response": {
+            "samples": 93,
+            "p50": 43.5,
+            "p99": 147.10000000000582,
+            "max": 147.10000000000582,
+            "over100": 1,
+            "over1000": 0,
+            "longTasks": [
+              {
+                "t": 195688.30000000028,
+                "ms": 52
+              },
+              {
+                "t": 195750,
+                "ms": 51
+              },
+              {
+                "t": 195807.5,
+                "ms": 52
+              },
+              {
+                "t": 196042.8999999999,
+                "ms": 50
+              },
+              {
+                "t": 196133.3999999999,
+                "ms": 51
+              },
+              {
+                "t": 196227.6000000001,
+                "ms": 51
+              },
+              {
+                "t": 196369.80000000028,
+                "ms": 58
+              },
+              {
+                "t": 196428.30000000028,
+                "ms": 50
+              },
+              {
+                "t": 196565.2000000002,
+                "ms": 145
+              },
+              {
+                "t": 196752.80000000028,
+                "ms": 52
+              },
+              {
+                "t": 197632,
+                "ms": 54
+              },
+              {
+                "t": 198070.30000000028,
+                "ms": 59
+              },
+              {
+                "t": 198600.3999999999,
+                "ms": 58
+              }
+            ]
+          },
+          "profiled": false
+        },
+        {
+          "name": "return-1",
+          "seconds": 0.36690000000037254,
+          "response": null,
+          "profiled": false
+        },
+        {
+          "name": "departure-2",
+          "seconds": 8.835700000000186,
+          "response": {
+            "samples": 97,
+            "p50": 42.10000000000582,
+            "p99": 45.60000000000582,
+            "max": 45.60000000000582,
+            "over100": 0,
+            "over1000": 0,
+            "longTasks": []
+          },
+          "profiled": false
+        },
+        {
+          "name": "return-2",
+          "seconds": 0.3303999999999069,
+          "response": null,
+          "profiled": false
+        }
+      ],
+      "bakeAudit": {
+        "trim": true,
+        "flownModule": false,
+        "flownFlag": 0,
+        "parked": {
+          "staticTrio": true,
+          "fleetOn": false,
+          "queued": 0,
+          "busy": false,
+          "stats": {
+            "queued": 0,
+            "captures": 0,
+            "bakes": 0,
+            "hits": 0,
+            "stored": 0,
+            "decodes": 0,
+            "worldRefused": 0,
+            "flightRefused": 0,
+            "evicted": 0,
+            "bakeInWorld": 0,
+            "notWanted": 0,
+            "inputWaits": 0
+          },
+          "records": [
+            "arch:jodel",
+            "arch:c172",
+            "arch:cub"
+          ]
+        },
+        "rockStats": null,
+        "rockRing": false,
+        "terrainMemo": {
+          "hits": 9610880,
+          "misses": 22662539,
+          "legacy": false
+        }
+      },
+      "sceneryAudit": {
+        "query": "?mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8",
+        "mist": {
+          "on": true,
+          "a": false,
+          "b": false,
+          "c": true
+        },
+        "town": {
+          "all": true,
+          "removed": 0,
+          "keep": [
+            "mk_sea",
+            "mk_mp_air",
+            "mk_mf_air"
+          ]
+        },
+        "premises": {
+          "animals": 64,
+          "traffic": 141,
+          "town": 1,
+          "runways": 17
+        }
+      },
+      "garageResponse": {
+        "samples": 1986,
+        "p50": 9.599999999976717,
+        "p99": 11.700000000011642,
+        "max": 15.10000000000582,
+        "over100": 0,
+        "over1000": 0,
+        "longTasks": []
+      },
+      "thermal": {
+        "samples": 222,
+        "peakC": 80,
+        "abort": null
+      },
+      "evidence": "evidence/PERFORMANCE-2026-11-19/material-cache/trimmed-baseline-pace8-90c"
+    },
+    {
+      "name": "trimmed-cache-1",
+      "status": "Completed",
+      "valid": true,
+      "build": "aec89037e494",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1",
+      "garageSeconds": 162.00309999999405,
+      "phases": {
+        "treeBins": 0.003,
+        "aircraft": 0.85,
+        "garage": 0.614,
+        "editor": 0.09,
+        "seed": 1.027,
+        "world": 34.972,
+        "town": 2.228,
+        "parking": 0.229,
+        "trees": 0,
+        "ring": 2.633,
+        "settle": 18.215,
+        "parked": 0,
+        "snapshot": 1.025,
+        "bake": 0,
+        "spec": 0.37,
+        "restore": 0.004,
+        "images": 0.085,
+        "upload": 1.756,
+        "worldCompile": 70.875,
+        "compile": 7.035,
+        "firstFrame": 4.595,
+        "frames": 5.665,
+        "craft": 0.241,
+        "recheck": 0.021
+      },
+      "trips": [
+        {
+          "name": "departure-1",
+          "seconds": 9.4905,
+          "response": {
+            "samples": 88,
+            "p50": 46.10000000000582,
+            "p99": 730.6000000000058,
+            "max": 730.6000000000058,
+            "over100": 2,
+            "over1000": 0,
+            "longTasks": [
+              {
+                "t": 193633.59999999404,
+                "ms": 51
+              },
+              {
+                "t": 193731.59999999404,
+                "ms": 50
+              },
+              {
+                "t": 194441.09999999404,
+                "ms": 69
+              },
+              {
+                "t": 194515.70000000298,
+                "ms": 59
+              },
+              {
+                "t": 194575.89999999106,
+                "ms": 52
+              },
+              {
+                "t": 194628.59999999404,
+                "ms": 68
+              },
+              {
+                "t": 194697.70000000298,
+                "ms": 56
+              },
+              {
+                "t": 194755.09999999404,
+                "ms": 58
+              },
+              {
+                "t": 194907.09999999404,
+                "ms": 52
+              },
+              {
+                "t": 195056.20000000298,
+                "ms": 146
+              },
+              {
+                "t": 195394.09999999404,
+                "ms": 50
+              },
+              {
+                "t": 195445.20000000298,
+                "ms": 68
+              },
+              {
+                "t": 195562.79999999702,
+                "ms": 58
+              },
+              {
+                "t": 195764.79999999702,
+                "ms": 60
+              },
+              {
+                "t": 195872.09999999404,
+                "ms": 62
+              },
+              {
+                "t": 195981.70000000298,
+                "ms": 51
+              },
+              {
+                "t": 196081.59999999404,
+                "ms": 53
+              },
+              {
+                "t": 196315.70000000298,
+                "ms": 51
+              },
+              {
+                "t": 196637.70000000298,
+                "ms": 54
+              },
+              {
+                "t": 196735.89999999106,
+                "ms": 53
+              },
+              {
+                "t": 196834.59999999404,
+                "ms": 53
+              },
+              {
+                "t": 197450.70000000298,
+                "ms": 51
+              },
+              {
+                "t": 197502.39999999106,
+                "ms": 50
+              },
+              {
+                "t": 197553.59999999404,
+                "ms": 55
+              },
+              {
+                "t": 197609.5,
+                "ms": 66
+              },
+              {
+                "t": 197768.89999999106,
+                "ms": 58
+              },
+              {
+                "t": 198028.29999999702,
+                "ms": 51
+              },
+              {
+                "t": 198579.59999999404,
+                "ms": 50
+              }
+            ]
+          },
+          "profiled": true
+        },
+        {
+          "name": "return-1",
+          "seconds": 0.4872999999970198,
+          "response": null,
+          "profiled": false
+        },
+        {
+          "name": "departure-2",
+          "seconds": 10.189699999988079,
+          "response": {
+            "samples": 96,
+            "p50": 43,
+            "p99": 47.60000000000582,
+            "max": 47.60000000000582,
+            "over100": 0,
+            "over1000": 0,
+            "longTasks": []
+          },
+          "profiled": false
+        },
+        {
+          "name": "return-2",
+          "seconds": 0.32779999999701975,
+          "response": null,
+          "profiled": false
+        }
+      ],
+      "bakeAudit": {
+        "trim": true,
+        "flownModule": false,
+        "flownFlag": 0,
+        "parked": {
+          "staticTrio": true,
+          "fleetOn": false,
+          "queued": 0,
+          "busy": false,
+          "stats": {
+            "queued": 0,
+            "captures": 0,
+            "bakes": 0,
+            "hits": 0,
+            "stored": 0,
+            "decodes": 0,
+            "worldRefused": 0,
+            "flightRefused": 0,
+            "evicted": 0,
+            "bakeInWorld": 0,
+            "notWanted": 0,
+            "inputWaits": 0
+          },
+          "records": [
+            "arch:jodel",
+            "arch:cub",
+            "arch:c172"
+          ]
+        },
+        "rockStats": null,
+        "rockRing": false,
+        "terrainMemo": {
+          "hits": 9577964,
+          "misses": 22691959,
+          "legacy": false
+        }
+      },
+      "garageResponse": {
+        "samples": 2005,
+        "p50": 9.400000000023283,
+        "p99": 12.200000000011642,
+        "max": 16.39999999999418,
+        "over100": 0,
+        "over1000": 0,
+        "longTasks": []
+      },
+      "thermal": {
+        "samples": 0,
+        "peakC": null,
+        "abort": null
+      },
+      "evidence": "evidence/PERFORMANCE-2026-11-19/material-cache/trimmed-cache-1"
+    },
+    {
+      "name": "trimmed-cache-legacy",
+      "status": "Interrupted / no completed summary — exclude",
+      "valid": false,
+      "build": null,
+      "query": null,
+      "garageSeconds": null,
+      "phases": null,
+      "trips": [],
+      "bakeAudit": null,
+      "sceneryAudit": null,
+      "garageResponse": null,
+      "thermal": {
+        "samples": 0,
+        "peakC": null,
+        "abort": null
+      },
+      "evidence": "evidence/PERFORMANCE-2026-11-19/material-cache/trimmed-cache-legacy"
+    },
+    {
+      "name": "trimmed-cache-legacy-resumed",
+      "status": "Completed",
+      "valid": true,
+      "build": "aec89037e494",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&terrainhash=legacy",
+      "garageSeconds": 164.8724,
+      "phases": {
+        "treeBins": 0.008,
+        "aircraft": 0.849,
+        "garage": 0.617,
+        "editor": 0.072,
+        "seed": 1.05,
+        "world": 35.95,
+        "town": 2.286,
+        "parking": 0.334,
+        "trees": 0,
+        "ring": 3.122,
+        "settle": 18.74,
+        "parked": 0,
+        "snapshot": 0.996,
+        "bake": 0,
+        "spec": 0.358,
+        "restore": 0.007,
+        "images": 0.102,
+        "upload": 1.795,
+        "worldCompile": 70.422,
+        "compile": 6.995,
+        "firstFrame": 4.668,
+        "frames": 5.793,
+        "craft": 0.238,
+        "recheck": 0.021
+      },
+      "trips": [],
+      "bakeAudit": {
+        "trim": true,
+        "flownModule": false,
+        "flownFlag": 0,
+        "parked": {
+          "staticTrio": true,
+          "fleetOn": false,
+          "queued": 0,
+          "busy": false,
+          "stats": {
+            "queued": 0,
+            "captures": 0,
+            "bakes": 0,
+            "hits": 0,
+            "stored": 0,
+            "decodes": 0,
+            "worldRefused": 0,
+            "flightRefused": 0,
+            "evicted": 0,
+            "bakeInWorld": 0,
+            "notWanted": 0,
+            "inputWaits": 0
+          },
+          "records": [
+            "arch:jodel",
+            "arch:cub",
+            "arch:c172"
+          ]
+        },
+        "rockStats": null,
+        "rockRing": false,
+        "terrainMemo": {
+          "hits": 4009937,
+          "misses": 25679060,
+          "legacy": true
+        }
+      },
+      "sceneryAudit": {
+        "query": "?mode=sandbox&parkstock=1&groundcache=0&perftrim=1&terrainhash=legacy",
+        "mist": {
+          "on": true,
+          "a": false,
+          "b": false,
+          "c": true
+        },
+        "town": {
+          "all": true,
+          "removed": 0,
+          "keep": [
+            "mk_sea",
+            "mk_mp_air",
+            "mk_mf_air"
+          ]
+        },
+        "premises": {
+          "animals": 64,
+          "traffic": 141,
+          "town": 1,
+          "runways": 17
+        }
+      },
+      "garageResponse": {
+        "samples": 2043,
+        "p50": 9.299999999988358,
+        "p99": 11.39999999999418,
+        "max": 14.89999999999418,
+        "over100": 0,
+        "over1000": 0,
+        "longTasks": []
+      },
+      "thermal": {
+        "samples": 100,
+        "peakC": 79,
+        "abort": null
+      },
+      "evidence": "evidence/PERFORMANCE-2026-11-19/material-cache/trimmed-cache-legacy-resumed"
+    },
+    {
+      "name": "trimmed-pavmicro-off",
+      "status": "Completed",
+      "valid": true,
+      "build": "09555f4b5f53",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&pavmicro=0",
+      "garageSeconds": 152.44720000000018,
+      "phases": {
+        "treeBins": 0.002,
+        "aircraft": 0.879,
+        "garage": 0.622,
+        "editor": 0.091,
+        "seed": 1.02,
+        "world": 35.374,
+        "town": 2.287,
+        "parking": 0.338,
+        "trees": 0,
+        "ring": 2.379,
+        "settle": 18.761,
+        "parked": 0,
+        "snapshot": 1.058,
+        "bake": 0,
+        "spec": 0.356,
+        "restore": 0.007,
+        "images": 0.092,
+        "upload": 1.814,
+        "worldCompile": 31.412,
+        "compile": 40.668,
+        "firstFrame": 0.226,
+        "frames": 5.702,
+        "craft": 0.234,
+        "recheck": 0.022
+      },
+      "trips": [
+        {
+          "name": "departure-1",
+          "seconds": 9.535200000000186,
+          "response": {
+            "samples": 90,
+            "p50": 44.89999999999418,
+            "p99": 149.79999999998836,
+            "max": 149.79999999998836,
+            "over100": 1,
+            "over1000": 0,
+            "longTasks": [
+              {
+                "t": 184589.3999999999,
+                "ms": 140
+              },
+              {
+                "t": 185127.5,
+                "ms": 52
+              },
+              {
+                "t": 185490.7000000002,
+                "ms": 52
+              },
+              {
+                "t": 185680.7000000002,
+                "ms": 57
+              },
+              {
+                "t": 185962.8999999999,
+                "ms": 57
+              },
+              {
+                "t": 186020.80000000028,
+                "ms": 55
+              },
+              {
+                "t": 186076.80000000028,
+                "ms": 57
+              },
+              {
+                "t": 186177.30000000028,
+                "ms": 66
+              },
+              {
+                "t": 186244.1000000001,
+                "ms": 54
+              },
+              {
+                "t": 186386.6000000001,
+                "ms": 54
+              },
+              {
+                "t": 186484.3999999999,
+                "ms": 57
+              },
+              {
+                "t": 186675.30000000028,
+                "ms": 51
+              },
+              {
+                "t": 187042.2000000002,
+                "ms": 50
+              },
+              {
+                "t": 187249.7000000002,
+                "ms": 61
+              },
+              {
+                "t": 187311.7000000002,
+                "ms": 52
+              }
+            ]
+          },
+          "profiled": false
+        },
+        {
+          "name": "return-1",
+          "seconds": 0.3848000000002794,
+          "response": null,
+          "profiled": false
+        },
+        {
+          "name": "departure-2",
+          "seconds": 8.867799999999814,
+          "response": {
+            "samples": 96,
+            "p50": 42.30000000001746,
+            "p99": 47.5,
+            "max": 47.5,
+            "over100": 0,
+            "over1000": 0,
+            "longTasks": []
+          },
+          "profiled": false
+        },
+        {
+          "name": "return-2",
+          "seconds": 0.3193000000002794,
+          "response": null,
+          "profiled": false
+        }
+      ],
+      "bakeAudit": {
+        "trim": true,
+        "flownModule": false,
+        "flownFlag": 0,
+        "parked": {
+          "staticTrio": true,
+          "fleetOn": false,
+          "queued": 0,
+          "busy": false,
+          "stats": {
+            "queued": 0,
+            "captures": 0,
+            "bakes": 0,
+            "hits": 0,
+            "stored": 0,
+            "decodes": 0,
+            "worldRefused": 0,
+            "flightRefused": 0,
+            "evicted": 0,
+            "bakeInWorld": 0,
+            "notWanted": 0,
+            "inputWaits": 0
+          },
+          "records": [
+            "arch:jodel",
+            "arch:c172",
+            "arch:cub"
+          ]
+        },
+        "rockStats": null,
+        "rockRing": false,
+        "terrainMemo": {
+          "hits": 9566658,
+          "misses": 22718488,
+          "legacy": false
+        }
+      },
+      "sceneryAudit": {
+        "query": "?mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&pavmicro=0",
+        "mist": {
+          "on": true,
+          "a": false,
+          "b": false,
+          "c": true
+        },
+        "town": {
+          "all": true,
+          "removed": 0,
+          "keep": [
+            "mk_sea",
+            "mk_mp_air",
+            "mk_mf_air"
+          ]
+        },
+        "premises": {
+          "animals": 64,
+          "traffic": 141,
+          "town": 1,
+          "runways": 17
+        }
+      },
+      "garageResponse": {
+        "samples": 1980,
+        "p50": 9.60000000000582,
+        "p99": 12.299999999988358,
+        "max": 30.5,
+        "over100": 0,
+        "over1000": 0,
+        "longTasks": []
+      },
+      "thermal": {
+        "samples": 212,
+        "peakC": 75,
+        "abort": null
+      },
+      "evidence": "evidence/PERFORMANCE-2026-11-19/material-cache/trimmed-pavmicro-off"
+    },
+    {
+      "name": "trimmed-pavnoise-1",
+      "status": "Completed",
+      "valid": true,
+      "build": "7a00973d674b",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&pavnoise=1",
+      "garageSeconds": 182.4555,
+      "phases": {
+        "treeBins": 0.005,
+        "aircraft": 0.848,
+        "garage": 0.637,
+        "editor": 0.091,
+        "seed": 1.076,
+        "world": 36.086,
+        "town": 2.547,
+        "parking": 0.336,
+        "trees": 0,
+        "ring": 2.804,
+        "settle": 19.878,
+        "parked": 0,
+        "snapshot": 1.374,
+        "bake": 0,
+        "spec": 0.421,
+        "restore": 0.005,
+        "images": 0.093,
+        "upload": 2.182,
+        "worldCompile": 84.195,
+        "compile": 9.052,
+        "firstFrame": 5.782,
+        "frames": 5.842,
+        "craft": 0.275,
+        "recheck": 0.021
+      },
+      "trips": [
+        {
+          "name": "departure-1",
+          "seconds": 9.53330000000447,
+          "response": {
+            "samples": 83,
+            "p50": 48,
+            "p99": 149.29999999998836,
+            "max": 149.29999999998836,
+            "over100": 1,
+            "over1000": 0,
+            "longTasks": [
+              {
+                "t": 214148.6000000015,
+                "ms": 70
+              },
+              {
+                "t": 214220.20000000298,
+                "ms": 55
+              },
+              {
+                "t": 214380.40000000596,
+                "ms": 58
+              },
+              {
+                "t": 214491.90000000596,
+                "ms": 52
+              },
+              {
+                "t": 214733.6000000015,
+                "ms": 50
+              },
+              {
+                "t": 214785,
+                "ms": 52
+              },
+              {
+                "t": 214838,
+                "ms": 51
+              },
+              {
+                "t": 214890.30000000447,
+                "ms": 54
+              },
+              {
+                "t": 215173.80000000447,
+                "ms": 149
+              },
+              {
+                "t": 215660.80000000447,
+                "ms": 50
+              },
+              {
+                "t": 216138.80000000447,
+                "ms": 54
+              },
+              {
+                "t": 216287.5,
+                "ms": 55
+              },
+              {
+                "t": 216574.20000000298,
+                "ms": 53
+              },
+              {
+                "t": 216628,
+                "ms": 52
+              },
+              {
+                "t": 216681.30000000447,
+                "ms": 51
+              },
+              {
+                "t": 216776.5,
+                "ms": 51
+              },
+              {
+                "t": 216914.80000000447,
+                "ms": 52
+              },
+              {
+                "t": 217011.20000000298,
+                "ms": 54
+              },
+              {
+                "t": 217441.20000000298,
+                "ms": 51
+              },
+              {
+                "t": 217668.5,
+                "ms": 51
+              },
+              {
+                "t": 217720.5,
+                "ms": 59
+              },
+              {
+                "t": 217780.1000000015,
+                "ms": 59
+              },
+              {
+                "t": 217840,
+                "ms": 56
+              },
+              {
+                "t": 217985,
+                "ms": 51
+              },
+              {
+                "t": 218298.1000000015,
+                "ms": 58
+              },
+              {
+                "t": 218357.5,
+                "ms": 53
+              }
+            ]
+          },
+          "profiled": false
+        },
+        {
+          "name": "return-1",
+          "seconds": 0.38109999999403954,
+          "response": null,
+          "profiled": false
+        },
+        {
+          "name": "departure-2",
+          "seconds": 9.35090000000596,
+          "response": {
+            "samples": 92,
+            "p50": 44.19999999998254,
+            "p99": 49.80000000001746,
+            "max": 49.80000000001746,
+            "over100": 0,
+            "over1000": 0,
+            "longTasks": []
+          },
+          "profiled": false
+        },
+        {
+          "name": "return-2",
+          "seconds": 0.3233999999985099,
+          "response": null,
+          "profiled": false
+        }
+      ],
+      "bakeAudit": {
+        "trim": true,
+        "flownModule": false,
+        "flownFlag": 0,
+        "parked": {
+          "staticTrio": true,
+          "fleetOn": false,
+          "queued": 0,
+          "busy": false,
+          "stats": {
+            "queued": 0,
+            "captures": 0,
+            "bakes": 0,
+            "hits": 0,
+            "stored": 0,
+            "decodes": 0,
+            "worldRefused": 0,
+            "flightRefused": 0,
+            "evicted": 0,
+            "bakeInWorld": 0,
+            "notWanted": 0,
+            "inputWaits": 0
+          },
+          "records": [
+            "arch:jodel",
+            "arch:c172",
+            "arch:cub"
+          ]
+        },
+        "rockStats": null,
+        "rockRing": false,
+        "terrainMemo": {
+          "hits": 9420587,
+          "misses": 22516261,
+          "legacy": false
+        }
+      },
+      "sceneryAudit": {
+        "pavementNoise": {
+          "reference": false,
+          "enabled": true,
+          "requested": true,
+          "fields": 12,
+          "texels": 329495,
+          "capacityBytes": 8388608,
+          "bakeMs": 8.300000004470348,
+          "fallback": null
+        },
+        "query": "?mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&pavnoise=1",
+        "mist": {
+          "on": true,
+          "a": false,
+          "b": false,
+          "c": true
+        },
+        "town": {
+          "all": true,
+          "removed": 0,
+          "keep": [
+            "mk_sea",
+            "mk_mp_air",
+            "mk_mf_air"
+          ]
+        },
+        "premises": {
+          "animals": 64,
+          "traffic": 141,
+          "town": 1,
+          "runways": 17
+        }
+      },
+      "garageResponse": {
+        "samples": 1912,
+        "p50": 9.800000000017462,
+        "p99": 14.700000000011642,
+        "max": 33.60000000000582,
+        "over100": 0,
+        "over1000": 0,
+        "longTasks": []
+      },
+      "thermal": {
+        "samples": 414,
+        "peakC": 84,
+        "abort": null
+      },
+      "evidence": "evidence/PERFORMANCE-2026-11-19/material-cache/trimmed-pavnoise-1"
+    },
+    {
+      "name": "trimmed-road-bounds-1",
+      "status": "THERMAL ABORT — exclude",
+      "valid": false,
+      "build": null,
+      "query": null,
+      "garageSeconds": null,
+      "phases": null,
+      "trips": [],
+      "bakeAudit": null,
+      "sceneryAudit": null,
+      "garageResponse": null,
+      "thermal": {
+        "samples": 156,
+        "peakC": 85,
+        "abort": "CPU reached 85 C"
+      },
+      "evidence": "evidence/PERFORMANCE-2026-11-19/material-cache/trimmed-road-bounds-1"
+    },
+    {
+      "name": "trimmed-road-bounds-2",
+      "status": "THERMAL ABORT — exclude",
+      "valid": false,
+      "build": null,
+      "query": null,
+      "garageSeconds": null,
+      "phases": null,
+      "trips": [],
+      "bakeAudit": null,
+      "sceneryAudit": null,
+      "garageResponse": null,
+      "thermal": {
+        "samples": 62,
+        "peakC": 86,
+        "abort": "CPU reached 86 C"
+      },
+      "evidence": "evidence/PERFORMANCE-2026-11-19/material-cache/trimmed-road-bounds-2"
+    },
+    {
+      "name": "trimmed-road-bounds-3",
+      "status": "Completed",
+      "valid": true,
+      "build": "780109adbe73",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8",
+      "garageSeconds": 161.3883999999985,
+      "phases": {
+        "treeBins": 0.002,
+        "aircraft": 0.872,
+        "garage": 0.616,
+        "editor": 0.104,
+        "seed": 1.117,
+        "world": 31.933,
+        "town": 2.302,
+        "parking": 0.336,
+        "trees": 0,
+        "ring": 4.355,
+        "settle": 16.513,
+        "parked": 0,
+        "snapshot": 1.155,
+        "bake": 0,
+        "spec": 0.342,
+        "restore": 0.005,
+        "images": 0.076,
+        "upload": 1.859,
+        "worldCompile": 70.724,
+        "compile": 10.347,
+        "firstFrame": 4.821,
+        "frames": 5.515,
+        "craft": 0.241,
+        "recheck": 0.022
+      },
+      "trips": [
+        {
+          "name": "departure-1",
+          "seconds": 9.46839999999851,
+          "response": {
+            "samples": 98,
+            "p50": 41.5,
+            "p99": 134,
+            "max": 134,
+            "over100": 1,
+            "over1000": 0,
+            "longTasks": [
+              {
+                "t": 193381,
+                "ms": 134
+              }
+            ]
+          },
+          "profiled": false
+        },
+        {
+          "name": "return-1",
+          "seconds": 0.3645999999940395,
+          "response": null,
+          "profiled": false
+        },
+        {
+          "name": "departure-2",
+          "seconds": 8.813199999995529,
+          "response": {
+            "samples": 96,
+            "p50": 42.89999999999418,
+            "p99": 47.60000000000582,
+            "max": 47.60000000000582,
+            "over100": 0,
+            "over1000": 0,
+            "longTasks": []
+          },
+          "profiled": false
+        },
+        {
+          "name": "return-2",
+          "seconds": 0.3216999999955297,
+          "response": null,
+          "profiled": false
+        }
+      ],
+      "bakeAudit": {
+        "trim": true,
+        "flownModule": false,
+        "flownFlag": 0,
+        "parked": {
+          "staticTrio": true,
+          "fleetOn": false,
+          "queued": 0,
+          "busy": false,
+          "stats": {
+            "queued": 0,
+            "captures": 0,
+            "bakes": 0,
+            "hits": 0,
+            "stored": 0,
+            "decodes": 0,
+            "worldRefused": 0,
+            "flightRefused": 0,
+            "evicted": 0,
+            "bakeInWorld": 0,
+            "notWanted": 0,
+            "inputWaits": 0
+          },
+          "records": [
+            "arch:jodel",
+            "arch:c172",
+            "arch:cub"
+          ]
+        },
+        "rockStats": null,
+        "rockRing": false,
+        "terrainMemo": {
+          "hits": 9602269,
+          "misses": 22672937,
+          "legacy": false
+        }
+      },
+      "sceneryAudit": {
+        "pavementNoise": {
+          "reference": false,
+          "enabled": false,
+          "requested": false
+        },
+        "query": "?mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8",
+        "mist": {
+          "on": true,
+          "a": false,
+          "b": false,
+          "c": true
+        },
+        "town": {
+          "all": true,
+          "removed": 0,
+          "keep": [
+            "mk_sea",
+            "mk_mp_air",
+            "mk_mf_air"
+          ]
+        },
+        "premises": {
+          "animals": 64,
+          "traffic": 141,
+          "town": 1,
+          "runways": 17
+        }
+      },
+      "garageResponse": {
+        "samples": 1923,
+        "p50": 9.89999999999418,
+        "p99": 13.199999999982538,
+        "max": 18,
+        "over100": 0,
+        "over1000": 0,
+        "longTasks": []
+      },
+      "thermal": {
+        "samples": 854,
+        "peakC": 84,
+        "abort": null
+      },
+      "evidence": "evidence/PERFORMANCE-2026-11-19/material-cache/trimmed-road-bounds-3"
+    },
+    {
+      "name": "trimmed-scenery-cut-1",
+      "status": "THERMAL ABORT — exclude",
+      "valid": false,
+      "build": null,
+      "query": null,
+      "garageSeconds": null,
+      "phases": null,
+      "trips": [],
+      "bakeAudit": null,
+      "sceneryAudit": null,
+      "garageResponse": null,
+      "thermal": {
+        "samples": 85,
+        "peakC": 81,
+        "abort": "CPU reached 81 C"
+      },
+      "evidence": "evidence/PERFORMANCE-2026-11-19/material-cache/trimmed-scenery-cut-1"
+    },
+    {
+      "name": "trimmed-scenery-pace2",
+      "status": "THERMAL ABORT — exclude",
+      "valid": false,
+      "build": "232d06968cec",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=2&town=none&forestedge=0&subalpine=0&fmist=0&animals=0&cars=0&dust=0&waterfx=0&dmglook=0&scuff=0&cracks=0",
+      "garageSeconds": null,
+      "phases": null,
+      "trips": [],
+      "bakeAudit": null,
+      "sceneryAudit": null,
+      "garageResponse": null,
+      "thermal": {
+        "samples": 194,
+        "peakC": 84,
+        "abort": "CPU reached 84 C"
+      },
+      "evidence": "evidence/PERFORMANCE-2026-11-19/material-cache/trimmed-scenery-pace2"
+    },
+    {
+      "name": "trimmed-scenery-pace8-90c",
+      "status": "Completed",
+      "valid": true,
+      "build": "232d06968cec",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&town=none&forestedge=0&subalpine=0&fmist=0&animals=0&cars=0&dust=0&waterfx=0&dmglook=0&scuff=0&cracks=0",
+      "garageSeconds": 121.24739999999991,
+      "phases": {
+        "treeBins": 0.002,
+        "aircraft": 0.845,
+        "garage": 0.597,
+        "editor": 0.081,
+        "seed": 1.036,
+        "world": 31.543,
+        "town": 1.585,
+        "parking": 0.641,
+        "trees": 0,
+        "ring": 1.369,
+        "settle": 12.821,
+        "parked": 0,
+        "snapshot": 0.992,
+        "bake": 0,
+        "spec": 0.406,
+        "restore": 0.005,
+        "images": 0.067,
+        "upload": 1.361,
+        "worldCompile": 51.373,
+        "compile": 3.334,
+        "firstFrame": 3.254,
+        "frames": 3.274,
+        "craft": 0.212,
+        "recheck": 0.02
+      },
+      "trips": [
+        {
+          "name": "departure-1",
+          "seconds": 8.373300000000047,
+          "response": {
+            "samples": 95,
+            "p50": 42.39999999999418,
+            "p99": 185.10000000000582,
+            "max": 185.10000000000582,
+            "over100": 1,
+            "over1000": 0,
+            "longTasks": [
+              {
+                "t": 151763,
+                "ms": 58
+              },
+              {
+                "t": 152605.3999999999,
+                "ms": 180
+              },
+              {
+                "t": 153030.1000000001,
+                "ms": 54
+              },
+              {
+                "t": 153125.80000000005,
+                "ms": 50
+              },
+              {
+                "t": 153215.3999999999,
+                "ms": 51
+              },
+              {
+                "t": 154189.69999999995,
+                "ms": 52
+              }
+            ]
+          },
+          "profiled": false
+        },
+        {
+          "name": "return-1",
+          "seconds": 0.37119999999995346,
+          "response": null,
+          "profiled": false
+        },
+        {
+          "name": "departure-2",
+          "seconds": 8.378699999999954,
+          "response": {
+            "samples": 100,
+            "p50": 41.79999999998836,
+            "p99": 46.10000000000582,
+            "max": 46.10000000000582,
+            "over100": 0,
+            "over1000": 0,
+            "longTasks": []
+          },
+          "profiled": false
+        },
+        {
+          "name": "return-2",
+          "seconds": 0.3033000000000466,
+          "response": null,
+          "profiled": false
+        }
+      ],
+      "bakeAudit": {
+        "trim": true,
+        "flownModule": false,
+        "flownFlag": 0,
+        "parked": {
+          "staticTrio": true,
+          "fleetOn": false,
+          "queued": 0,
+          "busy": false,
+          "stats": {
+            "queued": 0,
+            "captures": 0,
+            "bakes": 0,
+            "hits": 0,
+            "stored": 0,
+            "decodes": 0,
+            "worldRefused": 0,
+            "flightRefused": 0,
+            "evicted": 0,
+            "bakeInWorld": 0,
+            "notWanted": 0,
+            "inputWaits": 0
+          },
+          "records": [
+            "arch:jodel",
+            "arch:c172",
+            "arch:cub"
+          ]
+        },
+        "rockStats": null,
+        "rockRing": false,
+        "terrainMemo": {
+          "hits": 7406311,
+          "misses": 18052144,
+          "legacy": false
+        }
+      },
+      "sceneryAudit": {
+        "query": "?mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&town=none&forestedge=0&subalpine=0&fmist=0&animals=0&cars=0&dust=0&waterfx=0&dmglook=0&scuff=0&cracks=0",
+        "mist": {
+          "on": false,
+          "a": false,
+          "b": false,
+          "c": false
+        },
+        "town": {
+          "all": false,
+          "removed": 223,
+          "keep": []
+        },
+        "premises": {
+          "animals": 0,
+          "traffic": 0,
+          "runways": 16
+        }
+      },
+      "garageResponse": {
+        "samples": 1951,
+        "p50": 9.80000000000291,
+        "p99": 12.5,
+        "max": 15.19999999999709,
+        "over100": 0,
+        "over1000": 0,
+        "longTasks": []
+      },
+      "thermal": {
+        "samples": 179,
+        "peakC": 80,
+        "abort": null
+      },
+      "evidence": "evidence/PERFORMANCE-2026-11-19/material-cache/trimmed-scenery-pace8-90c"
+    },
+    {
+      "name": "trimmed-scenery-pavmicro-off",
+      "status": "Completed",
+      "valid": true,
+      "build": "09555f4b5f53",
+      "query": "mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&town=none&forestedge=0&subalpine=0&fmist=0&animals=0&cars=0&dust=0&waterfx=0&dmglook=0&scuff=0&cracks=0&pavmicro=0",
+      "garageSeconds": 95.7395,
+      "phases": {
+        "treeBins": 0.002,
+        "aircraft": 0.845,
+        "garage": 0.655,
+        "editor": 0.072,
+        "seed": 1.034,
+        "world": 31.775,
+        "town": 1.975,
+        "parking": 0.529,
+        "trees": 0,
+        "ring": 1.332,
+        "settle": 11.124,
+        "parked": 0,
+        "snapshot": 0.912,
+        "bake": 0,
+        "spec": 0.335,
+        "restore": 0.003,
+        "images": 0.058,
+        "upload": 1.306,
+        "worldCompile": 23.061,
+        "compile": 8.496,
+        "firstFrame": 1.514,
+        "frames": 3.177,
+        "craft": 0.216,
+        "recheck": 0.02
+      },
+      "trips": [
+        {
+          "name": "departure-1",
+          "seconds": 8.374399999999907,
+          "response": {
+            "samples": 98,
+            "p50": 41.60000000000582,
+            "p99": 146.1999999999971,
+            "max": 146.1999999999971,
+            "over100": 1,
+            "over1000": 0,
+            "longTasks": [
+              {
+                "t": 126155.5,
+                "ms": 62
+              },
+              {
+                "t": 126678,
+                "ms": 155
+              },
+              {
+                "t": 127584.8999999999,
+                "ms": 50
+              }
+            ]
+          },
+          "profiled": false
+        },
+        {
+          "name": "return-1",
+          "seconds": 0.38710000000009315,
+          "response": null,
+          "profiled": false
+        },
+        {
+          "name": "departure-2",
+          "seconds": 8.384700000000187,
+          "response": {
+            "samples": 98,
+            "p50": 42,
+            "p99": 47.10000000000582,
+            "max": 47.10000000000582,
+            "over100": 0,
+            "over1000": 0,
+            "longTasks": []
+          },
+          "profiled": false
+        },
+        {
+          "name": "return-2",
+          "seconds": 0.3183000000002794,
+          "response": null,
+          "profiled": false
+        }
+      ],
+      "bakeAudit": {
+        "trim": true,
+        "flownModule": false,
+        "flownFlag": 0,
+        "parked": {
+          "staticTrio": true,
+          "fleetOn": false,
+          "queued": 0,
+          "busy": false,
+          "stats": {
+            "queued": 0,
+            "captures": 0,
+            "bakes": 0,
+            "hits": 0,
+            "stored": 0,
+            "decodes": 0,
+            "worldRefused": 0,
+            "flightRefused": 0,
+            "evicted": 0,
+            "bakeInWorld": 0,
+            "notWanted": 0,
+            "inputWaits": 0
+          },
+          "records": [
+            "arch:jodel",
+            "arch:cub",
+            "arch:c172"
+          ]
+        },
+        "rockStats": null,
+        "rockRing": false,
+        "terrainMemo": {
+          "hits": 7385691,
+          "misses": 18038334,
+          "legacy": false
+        }
+      },
+      "sceneryAudit": {
+        "query": "?mode=sandbox&parkstock=1&groundcache=0&perftrim=1&pace=8&town=none&forestedge=0&subalpine=0&fmist=0&animals=0&cars=0&dust=0&waterfx=0&dmglook=0&scuff=0&cracks=0&pavmicro=0",
+        "mist": {
+          "on": false,
+          "a": false,
+          "b": false,
+          "c": false
+        },
+        "town": {
+          "all": false,
+          "removed": 223,
+          "keep": []
+        },
+        "premises": {
+          "animals": 0,
+          "traffic": 0,
+          "runways": 16
+        }
+      },
+      "garageResponse": {
+        "samples": 2033,
+        "p50": 9.30000000000291,
+        "p99": 11.89999999999418,
+        "max": 15.599999999991269,
+        "over100": 0,
+        "over1000": 0,
+        "longTasks": []
+      },
+      "thermal": {
+        "samples": 154,
+        "peakC": 79,
+        "abort": null
+      },
+      "evidence": "evidence/PERFORMANCE-2026-11-19/material-cache/trimmed-scenery-pavmicro-off"
+    }
+  ],
+  "matched": {
+    "baseline": "trimmed-baseline-pace8-90c",
+    "cut": "trimmed-scenery-pace8-90c",
+    "build": "232d06968cec",
+    "baselineSeconds": 164.5915,
+    "cutSeconds": 121.24739999999991,
+    "savingSeconds": 43.34410000000008,
+    "savingFraction": 0.2633434897913931,
+    "limits": "One matched pair, same build/pacing/fixture, fresh browser profiles. Simultaneous feature cuts; no individual feature attribution. Both passed normal readiness and two unchanged-design round trips."
+  },
+  "notes": [
+    "perftrim=1 parks the R1 cliff/rock implementation (shader feature, bias worker, macro map and procedural rock ring) and returns to the prior texture recipe. It also disables the flown-bake module before initialization and uses only prebuilt stock Cub/C172/Jodel props. Source code is retained; no removal from master or publication.",
+    "Completed cut runs record no player fleet captures, bakes, decodes, cache writes or pending queue, including after two unchanged-design round trips. FLOWN_BAKE is null; no bake step work occurs. Three stock containers still load: about 41 MiB combined on disk; decoding in the first cut run took 21–29 ms each. Prebuilt prop loading/upload/material costs remain; zero runtime bake does not mean zero aircraft cost.",
+    "Terrain memo repair: low-bit hashing used two of 16,384 slots on a 2 m grid. High-bit mixing uses 7,431 slots on the test grid while retaining exact coordinate checks and existing invalidation/weather bypasses. 140,000 actual-read-function comparisons pass bit-identically. Cache hits observed at garage: 8.60M repaired vs 4.01M legacy, with different call totals.",
+    "Do not attribute 193.037→162.003 s wholly to the memo repair. A same-build legacy hash reached164.872 s after a host crash/restart. The observed cache-pair difference is2.869 s, single pair across restart; no reliable fixed saving established. World build was34.972 vs35.950 s, settle18.215 vs18.740 s, shader gates70.875 vs70.422 s.",
+    "Ground compilation is successfully excluded from the R1 block: captured sources contain GS_NOTROND. In the first cut run coarse ground was observed ready88.317 s and fine113.439 s; pavement remained pending until165.450 s. The bottleneck moved; original isolated shader savings are not summed into startup savings.",
+    "Extra scenery diagnostic combines town=none, forestedge=0, subalpine=0, fmist=0, animals=0, cars=0, dust=0, waterfx=0, dmglook=0, scuff=0, cracks=0. It cannot attribute individual costs. It removes the mk_ town including keep exceptions; scenery cars/road traffic rather than every authored car. Crack image fetch and whole aircraft scuff hooks are distinct switches. It leaves AFB02/20 and the main water shader present.",
+    "The default-concurrency scenery diagnostic was stopped at81°C by the80°C guard and is not a speed result. The ceiling at those aborts was85°C; the user subsequently raised it to90°C. The pace2 test also aborted at84°C during the first world visit. LHM recorded a maximum84°C, below the user85°C ceiling, and later current45°C. GPU tests initially stopped. User then raised the ceiling to90°C; current guard is85°C. The resumed full baseline at pace2 hit a loading watchdog and is excluded. Normal pace8 comparisons resumed. Compare only matching pacing settings.",
+    "Recent references are visible Chrome, RTX3080, saved Piper Cub/full hangar,5120×1271/DPR1. No native F11 verification or driver-cache erasure claim. A host restart occurred between the162-second run and the resumed legacy control. No complete crash/cockpit/scripted-circuit acceptance is claimed."
+  ],
+  "terrain": [
+    {
+      "item": "Lake borders",
+      "finding": "Already stored in a signed-distance field, copied/adjusted for drawn lakes and shared with the water shader and vegetation. Sampling drawnLakeSD is bilinear lookup, not a fresh polygon-distance search.",
+      "action": "Keep the shared field. Profile/reuse the composed lake-field adjustment; avoid inventing another full-lake border bake."
+    },
+    {
+      "item": "Lake flattening / carved beds",
+      "finding": "lakeCarve can evaluate terrain composition a second time at the lakebed to preserve roads/runway fills. The regular terrain memo stores its result; collision bypasses previously destroyed much of that reuse. Build reads deliberately bypass lazy raster creation in uncooked cells.",
+      "action": "Retain exact final-height reuse first. Future persistent maps need premise, lake and ground/wear invalidation; do not simply replace current composed heights with the raw DEM."
+    },
+    {
+      "item": "Slope / biome classification",
+      "finding": "Vegetation codeAt uses finite height taps; sub-alpine ridge thinning adds four110m taps on applicable points. Raw slope maps cannot substitute for edited roads/grades without an update path.",
+      "action": "Measure a shared, revision-keyed slope/classification tile cache. Keep exact near-aircraft terrain/collision and use current edited composition."
+    },
+    {
+      "item": "Roads",
+      "finding": "Road segments already have a spatial index, bounded roadDistNear queries, and editing geometry caches. Nevertheless sampled road/polygon distances dominate several terrain/vegetation call paths. Road and apron caches are mainly editing caches, not shipped first-load geometry.",
+      "action": "Implemented finite influence bounds in five pavement/vegetation callers,100940 exact fixture comparisons, completed browser161.388 s vs164.592 s prior reference (single comparison, modest3.203 s). Original pavement source identical. Other unbounded queries retain the original path. Next target geometry/refinement or higher-level shared fields; do not add another spatial index."
+    },
+    {
+      "item": "Vegetation fill",
+      "finding": "Trimmed CPU profile: fill7.859 s, cover4.845 s, premises scope0.151 s within20.780 s settle. Fill sample subtree7.757 s, dominated by walkRows and terrain/material queries. BIO.hold already snapshots knobs per walk; do not repeat that optimization. The1500-update cap still expires with86 entries queued.",
+      "action": "Separate completion counters from repeated world updates; cache stable query results with proper invalidation. Forest-band/sub-alpine diagnostic is separate from a permanent density reduction."
+    },
+    {
+      "item": "Terrain patches / aerodromes",
+      "finding": "Exact neighbour cache and per-strip yielding are retained. New CPU profiling still finds patching~8 s and aerodromes~7.3 s. Pavement refineAxis inserts full rows/columns and polyGeometry covers world-axis polygon boxes; per-builder height memoization already exists.",
+      "action": "Localize refinement and avoid unnecessary outside-polygon work while preserving shoulders, normals and wheel-contact shape. Measure strip/patch counts before proposing fidelity reductions."
+    },
+    {
+      "item": "Water",
+      "finding": "Two identified water programs are present in the ordinary references. Early representative completion was~2.9 s, not a full water-system cost. Main water remains present even when waterfx=0 disables aircraft spray pools.",
+      "action": "Separate shader preparation from reflection captures, waves, foam/spray and runtime GPU rendering; no zero-cost claim from the short CPU sample."
+    },
+    {
+      "item": "Cars / animals / effects",
+      "finding": "Road traffic follows paths with sorted following-gap logic; far traffic already sleeps. The short flight CPU sample identifies at least~8 ms traffic and~14 ms animal-owned samples over~5.87 s, not complete costs or a GPU attribution. Crack sheets are pre-baked textures; scuff/damage hooks and dust/spray materials have separate compilation costs.",
+      "action": "Use the combined-cut result as a screening test, then isolate only the systems worth further work. AFB02/20 remains for a separate record/geometry comparison."
+    }
+  ]
+}
