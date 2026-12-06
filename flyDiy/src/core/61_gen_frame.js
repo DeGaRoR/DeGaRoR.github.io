@@ -1881,15 +1881,22 @@ function genLattice(S, gearX, track, kScale, gross) {
       // billed.
       // ...and STIFF: the gear class is the suspension's (30x softer than a
       // fuselage tube); the hull is a rigid body, x8 (still under the engine
-      // bearer's omega, so no substep is paid). THE STRUTS STAY AT THE GEAR
-      // CLASS — measured (2026-09-14, the fixture's circuit, three builds):
-      // struts at x8 or x3 and the pilot's approach goes into a lateral
-      // limit cycle (ailerons on the stops, circling at 25 m/s, 190-300 m
-      // off on short final, go-around); the hull and the spreaders at x8
-      // with the struts as they were flies the circuit as before. The
-      // struts' compliance is damping the pilot's roll loop, which is the
-      // pilot's matter (PILOT-ROADMAP), not the float's.
-      const NM = { noMass: true, kMul: 8 }, KM = { kMul: 1 };
+      // bearer's omega, so no substep is paid). THE STRUTS TOO (G411): a
+      // real float installation is rigid, and the struts had been left at
+      // the gear class because, measured on the fixture's circuit, x3 or
+      // x8 put the pilot's approach into a lateral limit cycle (ailerons on
+      // the stops, circling at 25 m/s, 190-300 m off on short final). That
+      // was never the struts' compliance damping the roll loop: the hull
+      // CLUSTER's rotation extraction (30_solver.js extractRotation) did
+      // not converge about the float's own long axis, and the projection
+      // pulled the hull back toward a stale roll every substep — an angular
+      // damper in the solver that the soft struts hid (the floats hung
+      // loose) and stiff ones carried into the airframe: the aileron
+      // doublet rolled 3 deg/s at x8 where the plant says 27. With the
+      // extraction fixed the doublet reads 27 deg/s at x1 and x8 alike and
+      // the circuit lands on the centreline at x8 (touch 0.3 m off,
+      // ailerons on the stops 0.5 s of the flight, STOPPED at 286 s).
+      const NM = { noMass: true, kMul: 8 }, KM = { kMul: 8 };
       for (let i = 0; i + 1 < 4; i++) {
         B(K[i], K[i + 1], 'gear', false, 'inner', undefined, NM); B(DL[i], DL[i + 1], 'gear', false, 'inner', undefined, NM); B(DR[i], DR[i + 1], 'gear', false, 'inner', undefined, NM);
         B(K[i], DL[i + 1], 'gear', false, 'inner', undefined, NM); B(K[i], DR[i + 1], 'gear', false, 'inner', undefined, NM);

@@ -1,0 +1,20 @@
+{
+ "PILOTMATRIX": {
+  "all": 906.7
+ },
+ "PILOT/1": {
+  "all": 370.2
+ },
+ "PILOT/2": {
+  "all": 371.1
+ },
+ "PILOT/0": {
+  "all": 411
+ },
+ "TAKEOFF": {
+  "all": 183.5
+ },
+ "SEAPLANE": {
+  "all": 826.1
+ }
+}
