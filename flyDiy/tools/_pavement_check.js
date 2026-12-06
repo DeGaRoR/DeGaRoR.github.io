@@ -21,6 +21,7 @@
 //      declared in the material, at most 8 samplers.
 //   5. THE RECIPE — every class row names sets the library bakes, tiles > 0,
 //      a paved class turns its tiles little; export -> set -> export identical.
+//  14. THE RUT BAND AND THE BARE SIDES (WS-113): no shipped strip moves; the law, the rows, the bare sides drawn, the felt ruts.
 //   6. THE CONCRETE NEVER REPEATS (G2913): a CPU twin of pvTile's hex coordinates, held to the GLSL, finds no
 //      repeat of the concrete's base under 300 m (a plain tiling, the negative control, repeats at its tile).
 //
@@ -688,8 +689,10 @@ console.log('13. THE RUNWAY LOOK (G1390-G1394) - the declared width drawn whatev
   verdict(Math.abs(grassStrip.now.drawn - dirtStrip.now.drawn) < 0.05 && grassStrip.now.opaque >= 0.9 * grassStrip.declared,
     `the grass strip draws what the dirt strip draws (${f(grassStrip.now.drawn, 2)} vs ${f(dirtStrip.now.drawn, 2)} m of ${grassStrip.declared}; its opaque core ${f(grassStrip.now.opaque, 2)} m - it was 45 % over its whole width)`);
   // (b) the twin is the shader's: the soft edge's law and the grass strip's alpha, verbatim in GLSL.map
-  const law = ['float tc = max(uEdge.x, 0.1), soft = clamp(min(uSide.y, halfW * 0.6), 0.3, 6.0);', 'wPav = max(smoothstep(-soft * 1.1, soft * 0.5, e2), smoothstep(-tc, tc, dE));',
-    'float sideA = uSide.z * (1.0 - smoothstep(0.0, uSide.y, -eEdge));', 'if (grassy && road) {', 'col *= mix(mix(vec3(uEdge2.z, uEdge2.w, uSpec.w), uWet.yzw, wPav), vec3(1.0), paint);'];
+  // (RE-PINNED 6 Dec, WS-113 - the user 29 Nov + 6 Dec "OK to all three": the soft edge reads dEb, the bare sides' edge, in the
+  //  shader AND in alphaTwin, line for line; dEb is dE unless a strip sets pav.bareSide - section 14 holds that)
+  const law = ['float tc = max(uEdge.x, 0.1), soft = clamp(min(uSide.y, halfW * 0.6), 0.3, 6.0);', 'wPav = max(smoothstep(-soft * 1.1, soft * 0.5, e2), smoothstep(-tc, tc, dEb));',
+    'float sideA = uSide.z * (1.0 - smoothstep(0.0, uSide.y, -(eEdge + dEb - dE)));', 'if (grassy && road) {', 'col *= mix(mix(vec3(uEdge2.z, uEdge2.w, uSpec.w), uWet.yzw, wPav), vec3(1.0), paint);'];
   const lost = law.filter(a => P.GLSL.map.indexOf(a) < 0);
   verdict(lost.length === 0, `the CPU twin's laws are the shader's (${law.length - lost.length} of ${law.length} lines found in GLSL.map${lost.length ? ' - LOST: ' + lost.join(' | ') : ''})`);
   // (c) THE LOOK: 9 knobs x 3 surface types, every one a KNOB row with its default inside its range; a class's look
@@ -754,7 +757,7 @@ console.log('13. THE RUNWAY LOOK (G1390-G1394) - the declared width drawn whatev
     // ground under it, the strip's torn side its cap - the same strength, the new law, read in GLSL.map)
     const law = P.GLSL.map.indexOf('if (grassy && !road && uMacro.w > 0.0) {') >= 0 && P.GLSL.map.indexOf('col = mix(col, tun, tunK);') >= 0
       && P.GLSL.map.indexOf('float trackA = 1.0 - smoothstep(0.0, uLookG.y, tReach);') >= 0
-      && P.GLSL.map.indexOf('float sideA = smoothstep(-0.9 * shW, 0.2 * shW, dE + 1.6 * shW * (m4 - 0.5) + 0.8 * (m2 - 0.5));') >= 0
+      && P.GLSL.map.indexOf('float sideA = smoothstep(-0.9 * shW, 0.2 * shW, dEb + 1.6 * shW * (m4 - 0.5) + 0.8 * (m2 - 0.5));') >= 0   // (RE-PINNED 6 Dec, WS-113: dEb, dE without bare sides)
       && P.GLSL.map.indexOf('gPavA = mix(gPavA, max(soil, min(trackA, sideA)) * gPavA, uMacro.w);') >= 0;
     verdict(P.RECIPE.grMatch === 1 && P.groundColor('grass', mr) === null && P.opaqueDepth('grass', 9, mr, 'strip') === Infinity && MU.uMacro.value.w === 1
       && Math.abs(MU.uStain.value.w - P.RECIPE.grMowA) < 1e-9 && P.RECIPE.grMowA <= 0.2 && law && P.LOOK_KEYS.indexOf('grMatch') >= 0 && P.LOOK_KEYS.indexOf('grMowA') >= 0,
@@ -777,7 +780,7 @@ console.log('13. THE RUNWAY LOOK (G1390-G1394) - the declared width drawn whatev
       `snow is its own surface type (${P.groupOf('snow')}): under the island's runway look (sfBright ${JP.sfBright}, sfTint ${JP.sfTint}) a snow strip's surface is snow's - linear ${drawn.map(c => f(c, 3)).join(' ')} (luma ${f(L(drawn), 3)} > 0.55, saturation ${f(sat, 3)} < 0.12), not the dirt look's olive`);
     const law = ['if (cls > 5.5 && cls < 6.5 && (!road || isPoly) && uMacro.w > 0.0) {',
       'float cover = smoothstep(uSnow.w - 60.0, uSnow.w + 60.0, vPavW.y) * (1.0 - smoothstep(0.436, 0.698, slS));',
-      'float eS = dE + uSnow.y * (1.1 * (eL - 0.5) + 0.6 * (eN - 0.5));', 'float washA = smoothstep(-0.25 * uSnow.y, uSnow.y, eS) * uSnow.x;',
+      'float eS = dEb + uSnow.y * (1.1 * (eL - 0.5) + 0.6 * (eN - 0.5));',   // (RE-PINNED 6 Dec, WS-113: dEb, dE without bare sides; snowWashTwin the same) 'float washA = smoothstep(-0.25 * uSnow.y, uSnow.y, eS) * uSnow.x;',
       'float aSnow = max(max(washA, trkA * 0.85) * (1.0 - 0.9 * drift), lip * 0.5);', 'a = mix(a, min(a, 0.15), paint);'];
     const lost = law.filter(a => P.GLSL.map.indexOf(a) < 0);
     const sl0 = SU.uSnow.value.w; P.setSnowline(THREE, 1234); const sl = sl0 === 890 && SU.uSnow.value.w === 1234; P.setSnowline(THREE, 890);
@@ -867,6 +870,71 @@ console.log('13. THE RUNWAY LOOK (G1390-G1394) - the declared width drawn whatev
   verdict(plain > 0.99 && plainV > 0.99, `the negative control: a plain tiling repeats at its tile (${f(plain * 100, 1)} % of the samples the same ${f(tile, 2)} m on, ${f(plainV * 100, 1)} % at ${f(tile * 3, 2)} m)`);
   verdict(worst < 0.02, `no repeat under 300 m: over ${shifts.length} lattice shifts (u, v, diagonal, every ${f(per, 2)} m) at most ${f(worst * 100, 2)} % of 600 samples land on the same fetches` + (worstAt ? ' (at ' + worstAt.map(v => f(v, 1)).join(', ') + ' m)' : ''));
   P.dispose(mat);
+}
+
+console.log('14. THE RUT BAND AND THE BARE SIDES (WS-113) - a soft strip\'s two rows; absent, every strip as it was');
+{
+  // the user 29 Nov ("strips look odd - usually 2-3 m of ruts, then a wide empty surround") and 6 Dec ("OK to all three"): two
+  // `pav` rows on a soft / grass strip - rutBand (the width the traffic wears: the passes, the lanes, the felt ruts) and bareSide
+  // (the surface past the band, each side: drawing only). (a) NO SHIPPED STRIP MOVES: no shipped premises carries either key, every
+  // Jolene runway resolves them to their defaults (0, -1) and its part's two new row slots are 0 - the shader's and the twins' WS-113
+  // branches all test them, so every pixel and every felt height is the old code's
+  const FX = path.join(__dirname, 'fixtures'), carry = [];
+  for (const fn of fs.readdirSync(FX)) if (/\.json$/.test(fn)) { const t = fs.readFileSync(path.join(FX, fn), 'utf8'); if (/"(rutBand|bareSide)"/.test(t)) carry.push(fn); }
+  const J = PG.unwrap(require('./fixtures/island_jolene.json')).rec, RW = (J.layers && J.layers.runways) || [];
+  const libs = {}; let moved = [], nSoft = 0;
+  for (const rw of RW) {
+    const L = PG.RUNWAY_LOOKS[rw.look], RS = P.resolve(rw, J, L), cls = RS.cls;
+    if (RS.recipe.rutBand !== 0 || RS.recipe.bareSide !== -1) { moved.push(rw.id + ' (recipe)'); continue; }
+    const lib = libs[cls] || (libs[cls] = P.library(THREE, P.keysFor([cls])));
+    const m = P.make(THREE, { lib, cls, recipe: RS.recipe, band: 2 }), U = m.uniforms;
+    if (U.uTile2.value.w !== 0 || U.uLayer2.value.w !== 0) moved.push(rw.id + ' (row)');
+    if (cls !== 'concrete' && cls !== 'asphalt') nSoft++;
+    P.dispose(m);
+  }
+  verdict(carry.length === 0 && moved.length === 0 && RW.length > 20 && nSoft > 5,
+    `no shipped strip moves: no fixture carries rutBand / bareSide${carry.length ? ' (CARRIED: ' + carry.join(', ') + ')' : ''}; all ${RW.length} Jolene runways (${nSoft} soft / grass) resolve to rutBand 0, bareSide -1 and draw with both row slots 0${moved.length ? ' - MOVED: ' + moved.join(', ') : ''}`);
+  // (b) THE LAW: today's at 0; the viewer's rutLaw = the felt laneLaw (26b) = the shader's pvRutLaw (read in GLSL); the twins'
+  // branches and the shader's present
+  const SM = CORE.STRIP_MICRO, cases = [[7.5, 0], [7.5, 2], [7.5, 6], [10, 12], [15, 30], [4, 40]];
+  const agree = cases.every(([h, b]) => { const A = P.rutLaw(h, b), B = SM.laneLaw(h, b); return Math.abs(A.k - B.k) < 1e-12 && Math.abs(A.a - B.a) < 1e-12 && Math.abs(A.half - B.half) < 1e-12; });
+  const z = P.rutLaw(10, 0), zs = SM.laneLaw(10, undefined);
+  const glsl = ['vec3 pvRutLaw(float halfW) {', 'return vec3(hb < base ? base / max(hb, 0.05) : 1.0, max(hb - base, 0.0), hb);',
+    'if (uTile2.w > 0.0) lim = min(lim, max(RL.z - ht - F.y, 0.0));', 'float c = (h.x - 0.5) * (halfW * (h.y < 0.7 ? 0.35 : 0.8) / RL.x + 2.0 * RL.y)',
+    'if (uTile2.w > 0.0) { float vk = vv * RL.x; l1 = max(abs(vk - mh) - RL.y, 0.0) / sig; l2 = max(abs(v) * RL.x - RL.y, 0.0) / (sig * 0.8); }',
+    'if (uLayer2.w > 0.0 && !road && !paved) dEb = min(dE, pvRutLaw(halfW).z + uLayer2.w - 1.0 - abs(v));'];
+  const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'pavement.js'), 'utf8');
+  const lostG = glsl.filter(a => src.indexOf(a) < 0);
+  verdict(agree && z.k === 1 && z.a === 0 && !zs.on && zs.a === 0 && Math.abs(z.half - (1.098 + 0.35 + 0.5)) < 1e-12 && lostG.length === 0 && P.ENTRY_KNOBS.indexOf('rutBand') >= 0 && P.ENTRY_KNOBS.indexOf('bareSide') >= 0,
+    `the band law: absent = today's (squeeze 1, dilation 0, half ${f(z.half, 3)} m on a 20 m strip); the drawn rutLaw = the felt laneLaw over ${cases.length} cases; the shader's law in pavement.js (${glsl.length - lostG.length} of ${glsl.length} lines${lostG.length ? ' - LOST: ' + lostG.join(' | ') : ''}); both keys a strip's pav`);
+  // (c) THE ROWS: a soft strip carries them (uTile2.w the band, uLayer2.w the bare side + 1); a paved one and a road never
+  const libG = P.library(THREE, P.keysFor(['gravel', 'concrete']));
+  const rg = P.resolve({ cls: 'gravel', pav: { rutBand: 8, bareSide: 1.5 } }, { pavement: {} }).recipe;
+  const mg = P.make(THREE, { lib: libG, cls: 'gravel', recipe: rg, band: 2 }), mc = P.make(THREE, { lib: libG, cls: 'concrete', recipe: rg, band: 2 }), mr = P.make(THREE, { lib: libG, cls: 'gravel', recipe: rg, band: 2, road: true });
+  verdict(mg.uniforms.uTile2.value.w === 8 && mg.uniforms.uLayer2.value.w === 2.5 && mc.uniforms.uTile2.value.w === 0 && mc.uniforms.uLayer2.value.w === 0 && mr.uniforms.uTile2.value.w === 0 && mr.uniforms.uLayer2.value.w === 0,
+    `the rows: a gravel strip with rutBand 8, bareSide 1.5 carries ${mg.uniforms.uTile2.value.w} / ${mg.uniforms.uLayer2.value.w} (uTile2.w / uLayer2.w, the bare side + 1); the same pav on concrete and on a gravel road: ${mc.uniforms.uTile2.value.w} / ${mc.uniforms.uLayer2.value.w}, ${mr.uniforms.uTile2.value.w} / ${mr.uniforms.uLayer2.value.w}`);
+  [mg, mc, mr].forEach(m => P.dispose(m));
+  // (d) THE BARE SIDES, through the alpha's CPU twin across a 20 m gravel strip: absent, the drawn width as before (the same numbers);
+  // bareSide 1.5 over an 8 m band: the surface drawn 11 m plus the same torn soft edge today's strip has past its declared width (w0 - 20), and the ground past it; never wider than the declared width
+  const width = rec => { let a = 0, n = 0; for (let i = 0; i < 60; i++) { const u = 30 + i * 13.1; for (let v = -14; v <= 14; v += 0.05) { a += P.alphaTwin({ cls: 'gravel', recipe: rec, u, v, halfW: 10, seed: 3 / 37, side: true }).a >= 0.5 ? 0.05 : 0; } n++; } return a / n; };
+  const r0 = P.resolve({ cls: 'gravel' }, { pavement: {} }).recipe, w0 = width(r0), w0b = width(Object.assign({}, r0, { rutBand: 8 })), wB = width(rg), wN = width(Object.assign({}, r0, { bareSide: 0 }));
+  verdict(Math.abs(w0 - w0b) < 1e-9 && Math.abs(wB - (11 + (w0 - 20))) < 0.6 && wB < w0 - 6 && wN < wB && wN > 2,
+    `the bare sides draw: a 20 m gravel strip ${f(w0, 2)} m drawn as today (a rut band alone moves no edge: ${f(w0b, 2)}); band 8 + bare 1.5 each side: ${f(wB, 2)} m (11 + today's tear ${f(w0 - 20, 2)}); bare 0 over today's band: ${f(wN, 2)} m`);
+  // (e) THE FELT RUTS FOLLOW (Q1): a bumpy strip's height with rutBand 10 against without - lower inside the band (the lanes spread
+  // over it), the same to the micron outside it and on the centreline's far side of nothing; no key, the very same field
+  const strip = { c: [0, 0], hdg: 0, len: 300, wid: 20 }, mic = { chaos: 0.5, rut: 10, ruts: 0, lumps: 0, holes: 0, hazards: 0, swell: 0, rocks: 0, crown: 0, seed: 4 };
+  const F0 = SM.field(strip, mic, 0), FB = SM.field(Object.assign({}, strip, { rutBand: 10 }), mic, 0), FU = SM.field(Object.assign({}, strip, { rutBand: undefined }), mic, 0);
+  let inD = 0, outD = 0, same = 0, nIn = 0;
+  for (let i = 0; i < 40; i++) { const u = 40 + i * 5.3;
+    for (const v of [3.2, -3.4, 3.8]) { inD += F0.atUV(u, v) - FB.atUV(u, v); nIn++; }
+    for (const v of [9.0, -8.8]) outD = Math.max(outD, Math.abs(F0.atUV(u, v) - FB.atUV(u, v)));
+    for (const v of [0, 1.1, 3.5, -6]) same = Math.max(same, Math.abs(F0.atUV(u, v) - FU.atUV(u, v))); }
+  verdict(inD / nIn > 0.03 && outD < 1e-6 && same === 0,
+    `the felt ruts follow the band: a 20 m bumpy strip (rut 10 cm) with rutBand 10 sits ${f(inD / nIn * 100, 1)} cm lower 3.2-3.8 m out (the lanes spread there), ${f(outD * 1e6, 2)} um apart 9 m out; no rutBand: the same field to the bit`);
+  // (f) THE EDITOR: the two rows in the runway panel, a soft strip's only
+  const ui = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'premises_ui.js'), 'utf8');
+  verdict(ui.indexOf("'ruts drawn over (m)'") >= 0 && ui.indexOf("'bare sides (m)'") >= 0 && ui.indexOf("if (layer === 'runways' && RS.cls !== 'concrete' && RS.cls !== 'asphalt' && PAVM.rutLaw) {") >= 0,
+    `the runway panel carries the two rows ("ruts drawn over (m)", "bare sides (m)") on a soft / grass strip`);
 }
 
 console.log('GATE PAVEMENT: ' + (fails ? 'FAIL' : 'PASS'));

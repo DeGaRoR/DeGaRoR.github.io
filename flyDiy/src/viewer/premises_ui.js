@@ -2572,9 +2572,22 @@ function mount(host, ctx) {
       v => v < 0 ? (road ? "none (the road's own side)" : "the look's") : v.toFixed(1) + ' m');
     rows.note(insp, 'the band is the ground drawn beside the pavement - the cleared earth beside a strip, the gravel beside a road - fading into the terrain past it');
     const RS = PAVM.resolve(e, rec, L);
+    // WS-113 (the user 29 Nov + 6 Dec): a soft or grass strip's RUT BAND (the width the traffic wears: the passes, the compacted lanes
+    // and, on a bumpy strip, the felt ruts) and its BARE SIDES (its own surface past the band, each side, before the island's ground;
+    // drawing only - the strip keeps its declared width). Absent: today's look (auto / out to the edge)
+    const BAND_ROWS = ['rutBand', 'bareSide'];
+    if (layer === 'runways' && RS.cls !== 'concrete' && RS.cls !== 'asphalt' && PAVM.rutLaw) {
+      const P = () => e.pav || {}, halfW = (+e.wid || 0) / 2, auto = PAVM.rutLaw(halfW, 0).half * 2;
+      const setPav = (k, v) => ed(x => { const o = Object.assign({}, x.pav); if (v === null) delete o[k]; else o[k] = v; x.pav = Object.keys(o).length ? o : null; }, k + ' of ' + id, 'pav:' + k);
+      rows.slider(insp, 'ruts drawn over (m)', 0, 40, 0.5, () => +P().rutBand > 0 ? +P().rutBand : 0, v => setPav('rutBand', v > 0 ? v : null),
+        v => v > 0 ? v.toFixed(1) + ' m' : 'auto (' + auto.toFixed(1) + ' m)');
+      rows.slider(insp, 'bare sides (m)', -0.5, 20, 0.5, () => P().bareSide !== undefined && P().bareSide !== null && +P().bareSide >= 0 ? +P().bareSide : -0.5,
+        v => setPav('bareSide', v >= 0 ? v : null), v => v >= 0 ? v.toFixed(1) + ' m each side' : 'to the edge');
+      rows.note(insp, 'the ruts are drawn over the band (and felt on a bumpy strip); past the band and its bare sides you see the ground - drawing only, the strip keeps its width');
+    }
     const label = { paintAge: 'paint age', crackK: 'cracks', rubberK: 'rubber (touchdown)', laneW: 'lane width (m)', wet: 'wet', mossK: 'moss', patchK: 'patches' };
     const K = {}; for (const row of PAVM.KNOBS) if (row.length > 1) K[row[0]] = row;
-    const d = $('details'); const sm = $('summary', { text: 'wear' + (e.pav && Object.keys(e.pav).some(k => PAVM.ENTRY_KNOBS.indexOf(k) >= 0) ? ' (its own)' : '') }); d.appendChild(sm); insp.appendChild(d);
+    const d = $('details'); const sm = $('summary', { text: 'wear' + (e.pav && Object.keys(e.pav).some(k => PAVM.ENTRY_KNOBS.indexOf(k) >= 0 && BAND_ROWS.indexOf(k) < 0) ? ' (its own)' : '') }); d.appendChild(sm); insp.appendChild(d);
     for (const k of PAVM.ENTRY_KNOBS) {
       if (k === 'rubberK' && layer !== 'runways') continue;
       if (k === 'laneW' && RS.cls !== 'concrete') continue;
@@ -2583,7 +2596,7 @@ function mount(host, ctx) {
       rows.slider(d, (label[k] || k) + (own ? '' : ' (the premises\')'), row[2], row[3], row[4], () => RS.recipe[k], v => ed(x => { x.pav = Object.assign({}, x.pav, { [k]: v }); }, k + ' of ' + id, 'pav:' + k), v => (+v).toFixed(2));
     }
     if (layer === 'roads') rows.pills(d, 'marks', [['auto', 'by class'], ['none', 'none'], ['edges', 'edge lines'], ['centre', 'centre line']], () => (e.pav && e.pav.marks) || 'auto', v => ed(x => { x.pav = Object.assign({}, x.pav, { marks: v === 'auto' ? undefined : v }); }, 'marks of ' + id));
-    if (e.pav) rows.button(d, "back to the premises' wear", () => ed(x => { x.pav = null; }, 'wear of ' + id));
+    if (e.pav) rows.button(d, "back to the premises' wear", () => ed(x => { const o = {}; for (const k of BAND_ROWS) if (x.pav && x.pav[k] !== undefined && x.pav[k] !== null) o[k] = x.pav[k]; x.pav = Object.keys(o).length ? o : null; }, 'wear of ' + id));   // (WS-113: the band rows stay)
     // THE RUNWAY LOOK (G1394, RUNWAY-LOOK): this pavement's SURFACE TYPE's look - the premises' (rec.pavement), so every
     // strip, road and apron of the type follows: the surface's brightness and tint, its wear, the sides' colour, width
     // and blend. The same rows as the FILE section's pavement > runway look, here where the runway is
