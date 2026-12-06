@@ -3009,7 +3009,7 @@ function editorInit(api) {
       b.className = 'pill' + (v[1] === cur ? ' on' : '');
       b.textContent = v[0]; b.dataset.v = v[1];
       if (v[1] === 'i' && !window.CAGE_CREW_EYE) { b.disabled = true; b.title = 'No pilot in this build - turn the crew layer on (Cabin fit → fitted)'; }
-      b.onclick = () => { setView(v[0]); for (const x of wrap.querySelectorAll('[data-v]')) x.classList.toggle('on', x === b); };
+      b.onclick = () => setView(v[0]);
       wrap.appendChild(b);
     }
     body.appendChild(wrap);
@@ -3032,6 +3032,7 @@ function editorInit(api) {
     if (!v) return false;
     qView = QVIEWS.indexOf(v);
     if (api.camera) api.camera(v[1]);
+    for (const x of document.querySelectorAll('.edViews [data-v]')) x.classList.toggle('on', x.dataset.v === v[1]);   // (the pills, wherever it was asked from)
     return true;
   }
   window.EDITOR_VIEWS = { list: () => qViews().map(v => v[0]), at: () => (QVIEWS[qView] || QVIEWS[0])[0], set: setView };
