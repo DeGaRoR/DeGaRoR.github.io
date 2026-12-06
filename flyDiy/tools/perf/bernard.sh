@@ -33,8 +33,11 @@ mkdir -p "$OUT"; LOG="$OUT/bernard.log"
 say() { echo "[$(date +%H:%M:%S)] $*" | tee -a "$LOG"; }
 CESSNA=builds/cessna172r_2026-11-08.json
 BL=/d/Dev/DeGaRoR.github.io/flyDiy/tools/perf/boxlock.sh; WHO=PERF-LEAD
-trap 'bash $BL drop gpu $WHO' EXIT
+TK=D:/Dev/flydiy-notes/cpu_tokens
+trap 'bash $BL drop gpu $WHO; rm -f $TK/PERF-LEAD_bern*.tok' EXIT
 bash $BL take gpu $WHO "BERNARD ($LABEL)" || { say "no GPU lock: not run"; exit 3; }
+# ALL THE CPU TOKENS for the window (a timing run: nothing starts beside it) - pid-bound, so they go with this script
+for k in 1 2 3 4; do echo "PERF-LEAD $(date +%H:%M:%S) pid=$$ BERNARD $LABEL (timing: all tokens)" > "$TK/PERF-LEAD_bern$k.tok"; done
 say "BERNARD $LABEL: $BUILT ($(cut -c1-60 "$BUILT/flyDiy/version.json")), reps $REPS, parts $PARTS"
 for i in $(seq 1 "$REPS"); do
   R="$OUT/rep$i"; mkdir -p "$R"
