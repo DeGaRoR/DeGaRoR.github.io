@@ -32,7 +32,7 @@
 //     after fly() or a place()). An anchor within ORIGIN_R m of the origin is a MISS, never an eye.
 //   - A grab of a plane-relative view checks first that the CG projects inside the frame (the game's own camera); two misses stop.
 //
-//   start({ port, size, q, seed, cap, page, boot, needGpu, repo, fallback, log, name }):
+//   start({ port, size, q, seed, cap, page, boot, needGpu, repo, fallback, log, name, soft }):   (soft: software GL, SwiftShader - a smoke outside a GPU slot)
 //     port     the static server's port (default: a free one). Chrome's debugging port is always its own free one.
 //     size     '1600x900' or [w, h]
 //     q        the query string without '?' (e.g. 'glint=0&halo=0')
@@ -201,7 +201,9 @@ async function start(o) {
     // HEADED (the user 22 Nov: GPU work in a visible window): Chrome backgrounds a covered window (no rAF: 'no frame drawn in 5 s')
     const HEADED_ARGS = ['--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--disable-background-timer-throttling', '--window-position=0,0'];
     ch = spawn(chrome, [...(o.headed ? HEADED_ARGS : ['--headless=new']), '--remote-debugging-port=' + playerPort, '--window-size=' + size[0] + ',' + size[1], '--user-data-dir=' + udd,
-      '--disable-gpu-sandbox', ...(o.live ? [] : ['--disable-frame-rate-limit', '--disable-gpu-vsync']), '--no-first-run', '--hide-scrollbars', '--no-default-browser-check', 'about:blank'], { stdio: 'ignore' });
+      '--disable-gpu-sandbox', ...(o.live ? [] : ['--disable-frame-rate-limit', '--disable-gpu-vsync']),
+      // (o.soft, PERF-LEAD 6 Dec: SOFTWARE GL - SwiftShader through ANGLE - for a smoke outside a GPU slot: headless alone still draws on the card)
+      ...(o.soft ? ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : []), '--no-first-run', '--hide-scrollbars', '--no-default-browser-check', 'about:blank'], { stdio: 'ignore' });
     let dport = playerPort; for (let i = 0; i < 80 && !dport; i++) { await sleep(250); try { dport = +fs.readFileSync(path.join(udd, 'DevToolsActivePort'), 'utf8').split('\n')[0]; } catch (e) {} }
     if (!dport) throw new Error('page_rig: Chrome never opened its debugging port');
     let tgt = null; for (let i = 0; i < 40 && !tgt; i++) { try { tgt = (await getJSON('http://127.0.0.1:' + dport + '/json')).find(t => t.type === 'page'); } catch (e) {} if (!tgt) await sleep(250); }
