@@ -59,7 +59,7 @@ const opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i
 const flag = k => argv.includes('--' + k);
 const UPDATE = argv.includes('--update');
 const FRAMES = +opt('frames', 12), WARM = +opt('warm', 6);
-const BUILDS = { cub: null, cessna: 'bugReports/cessnaMetal (1).json' };
+const BUILDS = { cub: null, cessna: 'bugReports/cessnaMetal (1).json', jodel: 'builds/jodel_2026-09-20_corrected.json' };   // (POTATO-DEEP's local repro: the Jodel)
 
 // THE TOLERANCE: the counts are exact on one tree (the clock is virtual); the slack absorbs a frame whose periodic
 // work (a probe, a cascade every other frame) lands on the other side of the window after an unrelated change
