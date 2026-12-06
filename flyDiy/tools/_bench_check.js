@@ -319,7 +319,7 @@ console.log('THE STRIP');
       ST.stickerRoundel(g, 20, 20, 18, { title: M.title, emblem: M.emblem, small: true });
     }
   } catch (e) { threw = e; }
-  ok(!threw, 'all six roundels draw on a stub context' + (threw ? ': ' + threw.message : ''));
+  ok(!threw, 'every roundel of the strip draws on a stub context (RE-PINNED 6 Dec: two - USER 6 Dec: one bench check, two stickers)' + (threw ? ': ' + threw.message : ''));
   // A9: the master draws too, with the ring, the registration and the date
   threw = null;
   try { ST.stickerRoundel(g, 0.125, 0.125, 0.12, { title: ST.STICKER_MASTER.title, ring: ST.STICKER_MASTER.ring, emblem: ST.STICKER_MASTER.emblem, sub: 'F-PGAR', date: '2026-09-21' }); }
@@ -327,26 +327,34 @@ console.log('THE STRIP');
   // (WS-071, the user 30 Nov: "the same size as the other ones ... a little colored logo inside" - was 250 mm, ink only)
   ok(!threw && ST.STICKER_MASTER.title === 'AIRWORTHY' && ST.STICKER_MASTER_PAGE === 7 && ST.STICKER_MASTER.d === 0.12
      && /^#[0-9a-f]{6}$/i.test(ST.STICKER_MASTER.accent || '') && ST.STICKER_MASTER.accent.toLowerCase() !== '#1f3552',
-     'the master roundel draws: AIRWORTHY, 120 mm (a cell\'s size), its wings in a colour of their own, on page 7' + (threw ? ': ' + threw.message : ''));
+     'the master roundel still draws (an old save\'s; RETIRED 6 Dec - USER 6 Dec: one bench check, two stickers - never worn now): AIRWORTHY, 120 mm, on page 7' + (threw ? ': ' + threw.message : ''));
+  ok(/const STICKER_MASTER_ON = false;/.test(rd('src/viewer/stickers.js')) && /const master = false;/.test(rd('src/viewer/bench.js')),
+     'USER 6 Dec: one bench check, two stickers - the AIRWORTHY master is retired: never placed on the aeroplane, its card never shown');
   ok(ST.stickerMasterDate({ certs: [{ id: 'shake', when: '2026-09-20' }, { id: 'dalt', when: '2026-09-22' }, { id: 'flight', when: '2026-09-21' }] }) === '2026-09-21',
      'the master is dated by the last GATING certificate (a rating does not date it)');
   ok(calls.includes('arc') && calls.includes('fillText') && calls.includes('rotate'), 'a roundel is a disc with lettering round it');
   // (G3780: the crosswind's roundel is the design check's rudder row now - no test of its own: benchInit xwindCert)
-  ok(ST.STICKER_ORDER.length === 6 && ST.STICKER_ORDER.every(id => id === 'xwind' || BE.BENCH_TESTS.some(t => t.id === id))
+  // (RE-PINNED 6 Dec - USER 6 Dec: one bench check, two stickers: the wing loading, the density altitude, the crosswind and the hydroplane are LINES of the bench
+  //  check; the row that pinned six stickers is retired with this reason)
+  ok(ST.STICKER_ORDER.join() === 'shake,flight' && BE.BENCH_RETIRED.join() === 'load,dalt,xwind,hydro' && !BE.BENCH_TESTS.some(t => BE.BENCH_RETIRED.includes(t.id)),
+     'USER 6 Dec: one bench check, two stickers - the strip is the bench check and the test flight; the four retired rows are no test of their own');
+  ok(ST.STICKER_ORDER.every(id => BE.BENCH_TESTS.some(t => t.id === id))
      && BE.BENCH_TESTS.every(t => t.sticker === false || ST.STICKER_ORDER.includes(t.id))
      && BE.BENCH_TESTS.filter(t => t.sticker === false).map(t => t.id).join() === 'pod',
-     'one sticker per declared test, and every test has one (six: the crosswind\'s A9, the hydroplane\'s S1 G451.1; the belly pod\'s G2410 row, an option measured, wears none)');
+     'one sticker per declared test, and every test has one (two since USER 6 Dec: one bench check, two stickers; the belly pod\'s G2410 row, an option measured, wears none)');
   // (WS-071, the user 30 Nov: "too much spacing between them": the gap 15 mm, was 30 - the strip 0.795 m, was 0.87)
-  ok(Math.abs(ST.stickerStripW() - 0.795) < 1e-9 && ST.STICKER_PLACE.d === 0.12 && ST.STICKER_PLACE.gap === 0.015, 'six 120 mm roundels 15 mm apart: a 0.795 m strip');
+  ok(Math.abs(ST.stickerStripW(null, 6) - 0.795) < 1e-9 && Math.abs(ST.stickerStripW() - 0.255) < 1e-9 && ST.STICKER_PLACE.d === 0.12 && ST.STICKER_PLACE.gap === 0.015,
+     '120 mm roundels 15 mm apart: six make a 0.795 m strip, the two worn since USER 6 Dec: one bench check, two stickers a 0.255 m one');
+  const HW = ST.stickerStripW() / 2;   // (RE-PINNED 6 Dec: the places below centre the TWO-sticker strip - USER 6 Dec: one bench check, two stickers)
   // G208.2: a place plus fine tuning, like a tank's bay plus offset
   const R0 = ST.stickerResolve({}), Rf = ST.stickerResolve({ stkPlace: 3, stkL: 0.5, stkC: -0.2, stkSize: 0.08, stkRot: 0.1 });
-  ok(R0 && R0.place === 'aft' && Math.abs(R0.sL - (1.70 + 0.3975)) < 1e-9 && R0.sC === -0.16 && R0.on.body === 1, 'no decal block = the rear fuselage under the registration');
+  ok(R0 && R0.place === 'aft' && Math.abs(R0.sL - (1.70 + HW)) < 1e-9 && R0.sC === -0.16 && R0.on.body === 1, 'no decal block = the rear fuselage under the registration');
   ok(Rf && Rf.place === 'fin' && Rf.on.tail === 1 && Rf.mode === 'side' && Math.abs(Rf.d - 0.08) < 1e-9 && Math.abs(Rf.sL - (5.20 + 0.5 + ST.stickerStripW(0.08) / 2)) < 1e-9
      && Math.abs(Rf.sC - 1.0) < 1e-9 && Rf.rot === 0.1, 'the fin place (box side frame), fine-tuned, smaller, turned');
   const Rl = ST.stickerResolve({ stkPlace: 3 }, { finTop: 2.0, finAlong: 6.0, finBand: [5.0, 5.8], wingAlong: 1.4 });
   ok(Rl && Math.abs(Rl.sL - 5.4) < 1e-9 && Math.abs(Rl.sC - 1.65) < 1e-9, 'with a measured fin, the strip is centred on its chord 0.35 m under the top');
   const Rn = ST.stickerResolve({ stkPlace: 3 }, { finTop: 2.0, finAlong: 6.0, finBand: null, wingAlong: 1.4 });
-  ok(Rn && Math.abs(Rn.sL - (6.0 - 0.45 - 0.795 + 0.3975)) < 1e-9, 'without a chord, hung short of the top\'s station');
+  ok(Rn && Math.abs(Rn.sL - (6.0 - 0.45 - 2 * HW + HW)) < 1e-9, 'without a chord, hung short of the top\'s station');
   // WS-071: THE FIT on a measured fin's faces (stickerFinFaces' chord): a fin 1.0-2.0 m up, its leading edge raked
   // back 0.3 m a metre, its trailing edge at 5.9 - the chord 0.9 m at the root, 0.6 at the tip
   const finL = { finTop: 2.0, finAlong: 5.3, finBand: [5.3, 5.9], finTop2: 2.0, finBot2: 1.0,
@@ -368,7 +376,7 @@ console.log('THE STRIP');
      'the master on the fin, fine-tuned, bigger, turned — on its own keys');
   ok(ST.stickerResolve({ mstOn: 0 }, null, 'master') === null && ST.stickerResolve({ mstOn: 0 }) !== null, 'the master off hides the master and not the strip');
   const Rw = ST.stickerResolve({ stkPlace: 4 }, { finTop: 2.0, finAlong: 6.0, wingAlong: 1.4 });
-  ok(Rw && Rw.mode === 'plan' && Rw.on.wing === 1 && Math.abs(Rw.sL - (0.9 + 0.3975)) < 1e-9 && Math.abs(Rw.sC - 1.4) < 1e-9, 'with a measured wing, the strip lies across the span on its chord station');
+  ok(Rw && Rw.mode === 'plan' && Rw.on.wing === 1 && Math.abs(Rw.sL - (0.9 + HW)) < 1e-9 && Math.abs(Rw.sC - 1.4) < 1e-9, 'with a measured wing, the strip lies across the span on its chord station');
   ok(ST.stickerResolve({ stkOn: 0 }) === null, 'stickers shown off = no strip');
   ok(ST.STICKER_PLACES.length === 5 && ST.STICKER_PLACES.every(p => p.name && p.on && p.mode), 'five named places, each with surfaces and a projection');
   // stkPlace 3 = THE FIN (G242.1, the user: "stick them on the fin, that's
@@ -431,15 +439,29 @@ console.log('THE THREAD');
   // the wing loading and the hydroplane are COMPUTED (kind 'quick': the rig unpaced on the bench's thread, the water run
   // to its end), the test flight is the first arrival's
   ok(!xw && !BE.BENCH_TESTS.some(t => t.kind === 'live'), 'no watched test left: the crosswind ladder is gone, nothing is live (G3780)');
-  ok(/const xwindCert = \(\) =>/.test(src) && /x\.id === 'ctl\.rudder'/.test(src) && /benchBound\('crosswind limit'\) \* 1\.944/.test(src),
-     "the crosswind roundel is the design check's rudder row against the plaque's bar");
-  const ld = BE.BENCH_TESTS.filter(t => t.id === 'load')[0], hy = BE.BENCH_TESTS.filter(t => t.id === 'hydro')[0];
-  ok(ld && ld.kind === 'quick' && ld.needs.join() === 'loadQuick' && hy && hy.kind === 'quick' && hy.needs.join() === 'hydroQuick',
-     'the wing loading and the hydroplane are computed (quick), not watched');
-  let ldr = null; ld.quick({ loadQuick: cb => cb({ verdict: 'HELD', limitPct: 1.2, ultPct: 3.4, ultYield: 60, done: true }) }, r => { ldr = r; });
-  ok(ldr && ldr.ok && ldr.verdict === 'HELD' && /3\.40 %/.test(ldr.note), "the quick wing loading reads the rig's last state with the watched rig's own verdict");
-  let ldb = null; ld.quick({ loadQuick: cb => cb({ verdict: 'BROKE UP', ultPct: 20, done: true }) }, r => { ldb = r; });
-  ok(ldb && !ldb.ok && /let go/.test(ldb.why), 'a member that lets go still fails the wing loading');
+  // (RE-PINNED 6 Dec - USER 6 Dec: one bench check, two stickers: the crosswind is a LINE of the bench check - the same rudder row, the same bar)
+  ok(/x\.id === 'ctl\.rudder'/.test(src) && /need = benchBound\('crosswind limit'\) \* 1\.944/.test(src) && /id: 'xwind', name: 'Crosswind', advisory: true/.test(src),
+     "the crosswind line is the design check's rudder row against the plaque's bar, said and never withholding");
+  // (RE-PINNED 6 Dec - USER 6 Dec: one bench check, two stickers: the wing loading and the hydroplane rows are retired into the bench check's LINES - the wing
+  //  SOLVED (66_gen_cert genLoadStatic, app.js api.loadStatic), the hydroplane its short run on a float build; the rows that
+  //  pinned them as their own quick tests are kept below as the same verdicts read through benchLines / benchHydroLine)
+  const sk = BE.BENCH_TESTS.filter(t => t.id === 'shake')[0];
+  ok(sk && sk.kind === 'quick' && typeof sk.quick === 'function' && typeof sk.run === 'function' && sk.name === 'Bench check',
+     'USER 6 Dec: one bench check, two stickers - the bench check is one press: quick (it waits for the hydroplane\'s run on a float build, settles at once otherwise)');
+  const base = () => ({ verdict: 'FLIES A CIRCUIT', ok: true, design: { verdict: 'pass', rows: [{ id: 'ctl.rudder', value: 20 }] } });
+  const lr = BE.benchLines({ loadStatic: () => ({ ok: true, verdict: 'HELD', limitPct: 1.2, ultPct: 3.4, ultYield: 60, done: true }), densAlt: () => null }, base());
+  const ll = lr.lines.filter(l => l.id === 'load')[0];
+  ok(lr.ok && ll && ll.ok && ll.verdict === 'HELD' && /3\.40 %/.test(ll.note) && lr.load && lr.load.static === true,
+     "the wing line reads the solved case with the rig's own verdict rule (HELD, its numbers)");
+  const lb = BE.benchLines({ loadStatic: () => ({ ok: true, verdict: 'BROKE UP', ultPct: 20, done: true }), densAlt: () => null }, base());
+  ok(!lb.ok && lb.verdict === 'FLIES, BUT THE WING FAILS' && /let go/.test(lb.why), 'a member that lets go still fails the bench check, its why said');
+  const lt = BE.benchLines({ loadStatic: () => ({ ok: true, verdict: 'HELD', ultPct: 18, done: true }), densAlt: () => null }, base());
+  ok(!lt.ok && /bent 18\.0 %/.test(lt.lines[0].verdict), 'a tip past the 15 % cap at ultimate fails it, as the wing loading did');
+  const lx = lr.lines.filter(l => l.id === 'xwind')[0], ld2 = lr.lines.filter(l => l.id === 'dalt')[0];
+  ok(lx && lx.advisory && ld2 && ld2.advisory && lr.ok, 'the crosswind and the hot day are said (advisory): they never withhold the certificate');
+  const hb = BE.benchHydroLine(base(), { verdict: 'STUCK AT THE HUMP', ok: false, why: 'the hump', fix: 'more thrust' });
+  ok(!hb.ok && hb.verdict === 'FLIES, BUT NOT OFF THE WATER' && hb.hydro && hb.lines.some(l => l.id === 'hydro'),
+     "on floats, the water take-off gates the bench check, and the fiche still finds it (results.hydro)");
   ok(/function startLoadQuick\(cb\)/.test(APP) && /kind: 'loadq'/.test(APP) && /loadQuick: cb => startLoadQuick\(cb\)/.test(APP)
      && /job\.kind === 'loadq'/.test(rd('src/viewer/bench_worker.js')) && /function hydroQuick\(cb\)/.test(APP),
      "the page runs the rig unpaced on the bench's thread (page fallback) and the water run to its end");
@@ -609,8 +631,10 @@ function benchSession(store, join, opts) {
     const S = benchSession(store, join, { api: { inGarage: () => G.on } });
     const fp = S.window.BENCH_FP();
     const row = () => ({ verdict: 'held', ok: true, fp, fps: 'f3', sv: 0, pv: 0, when: '2026-10-20' });
+    // (RE-PINNED 6 Dec - USER 6 Dec: one bench check, two stickers: the wing loading and the density altitude rows are lines of the
+    //  bench check now - an old save's load / dalt rows leave it on restore (bench.js BENCH_RETIRED); the bench check is the one held)
     S.window.BENCH_RESTORE({ results: { shake: row(), load: row(), dalt: row() } }); S.flush();
-    const held = () => { const R = S.window.BENCH_STATE().results; return ['shake', 'load', 'dalt'].filter(id => R[id] && R[id].ok && !R[id].stale).length; };
+    const held = () => { const R = S.window.BENCH_STATE().results; return ['shake'].filter(id => R[id] && R[id].ok && !R[id].stale).length; };
     const h0 = held();
     G.on = false; join.spec = JSON.parse(JSON.stringify(worldSpec));          // out in the world: the export is not the aeroplane
     S.window.BENCH_DIRTY(); S.flush();
@@ -618,11 +642,11 @@ function benchSession(store, join, opts) {
     G.on = true; join.spec = JSON.parse(JSON.stringify(spec0));               // back on the stand, the same aeroplane
     S.window.BENCH_DIRTY(); S.flush();
     const h2 = held();
-    ok(/^[0-9a-f]{8}$/.test(fp || '') && h0 === 3 && h1 === 3 && h2 === 3,
-       'a rebuild out in the world (the story\'s skip onto the final) supersedes nothing, and back in the garage the aeroplane holds (' + h0 + ', ' + h1 + ', ' + h2 + ' of 3 held)');
+    ok(/^[0-9a-f]{8}$/.test(fp || '') && h0 === 1 && h1 === 1 && h2 === 1,
+       'a rebuild out in the world (the story\'s skip onto the final) supersedes nothing, and back in the garage the aeroplane holds (' + h0 + ', ' + h1 + ', ' + h2 + ' of 1 held)');
     join.spec = JSON.parse(JSON.stringify(worldSpec));                         // the negative: that export, in the garage
     let h3 = -1; try { S.window.BENCH_DIRTY(); S.flush(); } catch (e) {} h3 = held();
-    ok(h3 === 0, 'the guard is not vacuous: the same engine and propeller rows hashed in the garage supersede all three (' + h3 + ' held)');
+    ok(h3 === 0, 'the guard is not vacuous: the same engine and propeller rows hashed in the garage supersede it (' + h3 + ' held)');
     ok(/inGarage: \(\) => !!inGarage/.test(APP), 'app.js hands the bench whether the page is in the garage');
   }
   // G3780 (A0 T-P1 21:31: the roll-out screen's worst task 1.0 -> 2.8 s with cert-rule): THE BENCH WORKS ONLY ON A
@@ -641,7 +665,9 @@ function benchSession(store, join, opts) {
     const row = () => ({ verdict: 'held', ok: true, fp, fps: 'f3', sv: 0, pv: 0, when: '2026-10-20' });
     S.window.BENCH_RESTORE({ results: { shake: row(), load: row(), dalt: row() } });
     try { S.flushN(50); } catch (e) {}
-    const R = () => S.window.BENCH_STATE().results, ids = ['shake', 'load', 'dalt'];
+    // (RE-PINNED 6 Dec - USER 6 Dec: one bench check, two stickers: the wing loading and the density altitude rows are lines of the
+    //  bench check now - an old save's load / dalt rows leave it on restore (bench.js BENCH_RETIRED); the bench check is the one held)
+    const R = () => S.window.BENCH_STATE().results, ids = ['shake'];
     const held = () => ids.filter(id => R()[id] && R()[id].ok && !R()[id].stale).length;
     H.rollHold = true;                                                          // ROLL OUT pressed: the screen is up
     join.spec = Object.assign(JSON.parse(JSON.stringify(spec0)), { energy: Object.assign({}, spec0.energy, { vessels: [{ bay: 'nose', capacity: 60, form: 'box' }] }) });
@@ -652,7 +678,7 @@ function benchSession(store, join, opts) {
     let hRest = -1; for (let i = 0; i < 12 && hRest !== 0; i++) { try { S.flushN(1); } catch (e) {} hRest = held(); }
     try { S.flushN(40); } catch (e) {}
     const running = ids.filter(id => R()[id] && R()[id].running).length, stale = ids.filter(id => R()[id] && R()[id].stale).length;
-    ok(hHeld === 3 && left > 0 && hRest === 0 && running === 0 && stale === 3,
+    ok(hHeld === 1 && left > 0 && hRest === 0 && running === 0 && stale === 1,
        'under the roll-out screen a rebuild is fingerprinted only once the screen goes (' + hHeld + ' held while held, ' + hRest +
        ' at rest), and nothing runs after it (' + running + ' running, ' + stale + ' superseded)');
     // ON DEMAND ONLY (USER 2 Dec: "I don't think the certification should auto compute ... Compute only on demand, show when
@@ -660,7 +686,7 @@ function benchSession(store, join, opts) {
     // OUTDATED with the change named; the player's press is the only thing that runs it
     const SY0 = SY.n; let idleLeft = -1; try { idleLeft = S.flushN(200); } catch (e) {}
     const stale2 = ids.filter(id => R()[id] && R()[id].stale).length, why = (R().shake && R().shake.why) || '';
-    ok(SY.n === SY0 && stale2 === 3 && !ids.some(id => R()[id] && R()[id].running) && why.length > 0 && idleLeft === 0,   // (the session has no core change-namer: the R4 rows above name it)
+    ok(SY.n === SY0 && stale2 === 1 && !ids.some(id => R()[id] && R()[id].running) && why.length > 0 && idleLeft === 0,   // (the session has no core change-namer: the R4 rows above name it)
        'a major edit then the garage idle: 0 bench passes and every row outdated, the change named - USER 2 Dec: on demand only (' +
        (SY.n - SY0) + ' passes, ' + stale2 + ' outdated: "' + why + '", timers left ' + idleLeft + ')');
     ok(BENCH_SRC.includes("'</s><i>outdated — ' + (r.why || 'the aeroplane changed') + ' — run the bench check</i>'")
@@ -682,16 +708,18 @@ function benchSession(store, join, opts) {
     const S = benchSession(store, join, { api: { inGarage: () => true } });
     const fp = S.window.BENCH_FP();
     const row = () => ({ verdict: 'held', ok: true, fp, fps: 'f3', sv: 0, pv: 0, when: '2026-10-20' });
+    // (RE-PINNED 6 Dec - USER 6 Dec: one bench check, two stickers: the wing loading and the density altitude rows are lines of the
+    //  bench check now - an old save's load / dalt rows leave it on restore (bench.js BENCH_RETIRED); the bench check is the one held)
     S.window.BENCH_RESTORE({ results: { shake: row(), load: row(), dalt: row() } }); S.flush();
-    const held = () => { const R = S.window.BENCH_STATE().results; return ['shake', 'load', 'dalt'].filter(id => R[id] && R[id].ok && !R[id].stale).length; };
+    const held = () => { const R = S.window.BENCH_STATE().results; return ['shake'].filter(id => R[id] && R[id].ok && !R[id].stale).length; };
     const hs = [];
     for (const p of [pod, Object.assign({}, pod, { len: 2.1, depth: 0.45 }), Object.assign({}, pod, { on: 0 })]) {
       join.spec = Object.assign(JSON.parse(JSON.stringify(spec0)), { pod: Object.assign({}, p) }); S.window.BENCH_DIRTY(); S.flush(); hs.push(held());
     }
     join.spec = Object.assign(JSON.parse(JSON.stringify(spec0)), { energy: Object.assign({}, spec0.energy, { vessels: [{ bay: 'nose', capacity: 60, form: 'box' }] }) });
     let hn = -1; try { S.window.BENCH_DIRTY(); S.flush(); } catch (e) {} hn = held();
-    ok(/^[0-9a-f]{8}$/.test(fp || '') && hs.every(h => h === 3) && hn === 0,
-       'in the garage the belly pod fitted, resized and removed supersedes nothing (' + hs.join(', ') + ' of 3 held); a tank change does (' + hn + ' held)');
+    ok(/^[0-9a-f]{8}$/.test(fp || '') && hs.every(h => h === 1) && hn === 0,
+       'in the garage the belly pod fitted, resized and removed supersedes nothing (' + hs.join(', ') + ' of 1 held); a tank change does (' + hn + ' held)');
   }
   // G680: the door's body is rollOutStand (rollOut decides the screen; from the shed the build's sync runs under it first)
   const rollAt = APP.indexOf('function rollOutStand(') >= 0 ? APP.indexOf('function rollOutStand(') : APP.indexOf('function rollOut(');
@@ -723,7 +751,7 @@ if (CORE) {
   for (const f of Object.keys(SHIPPED_CERTS)) {
     const W = SHIPPED_CERTS[f], J = JSON.parse(rd(f)), res = (J.plaque && J.plaque.results) || {}, sh = res.shake || {}, door = LB.gameSpecFull(J), fp = BE.benchFingerprint(door.benchLive, door.benchD);
     ok(sh.ok === true && !sh.stale && sh.design && sh.design.verdict !== 'fail', f + ': its bench check holds, the design not failed (' + sh.verdict + ')');
-    ok(['load', 'flight'].every(k => res[k] && res[k].ok === true && !res[k].stale), f + ': the wing loading and the test flight held too, so the page reads it passed (' + ['load', 'flight'].map(k => (res[k] || {}).verdict).join(', ') + ')');
+    ok(['flight'].every(k => res[k] && res[k].ok === true && !res[k].stale), f + ': the test flight held too, so the page reads it passed - RE-PINNED 6 Dec, USER 6 Dec: one bench check, two stickers (the wing loading a line of the bench check) (' + ['flight'].map(k => (res[k] || {}).verdict).join(', ') + ')');
     ok(sh.fps === 'f3' && sh.sv === CORE.GEN_SPEC_V && sh.pv === CORE.PHYSICS_V, f + ': stamped under this game (' + sh.fps + ', spec ' + sh.sv + ', physics ' + sh.pv + '; now ' + CORE.GEN_SPEC_V + ', ' + CORE.PHYSICS_V + ')');
     ok(sh.fp === W.page && (!res.flight || !res.flight.fp || res.flight.fp === (W.flight || W.page)), f + ': the plaque is the stamp recorded here (' + sh.fp + ', recorded ' + W.page + (W.flight ? '; flight awarded under ' + W.flight : '') + ')');
     ok(fp === W.door, f + ': the load door still builds the body that was stamped (' + fp + ', recorded ' + W.door + ')');

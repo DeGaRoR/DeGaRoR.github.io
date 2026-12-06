@@ -45,7 +45,7 @@
 //        [--keep-ui]              the still with the page's UI over it
 //        [--root <dir>]           the repo served (default: the one this file is in) - e.g. a throwaway archive of a branch
 //        [--fallback <dir>[;<dir>]]  _serve.js's fallback roots, in order (a tree over the main checkout's gitignored data)
-//        [--query k=v&k=v]        appended to the page's query (G3800)
+//        [--query k=v&k=v]        appended to the page's query (G3800); profile=desktop there loads the desktop (EDITOR-WINS 1c's stills)
 //        [--probe <file.js>]      an expression evaluated in the page after each build settles, printed `PROBE <build> <json>`
 //        [--probe-out] [--probe-secs <s>]  the probe's value to <out>/<build>_probe.json (R3: the fiche bake), its time (120)
 //        [--dry]                  everything up to the browser: the arguments, the files, the browser found - no launch
@@ -454,7 +454,7 @@ async function shoot(o) {
     // PHONE-EDIT-PERF (2 Nov): the phone profile draws the phone's material tier (aeroskin.js aeroLite: no weathering, no
     // large-scale field, no structure grammar) - a still of a BUILD is its full look: ?phmat=full (--phmat lite: the tier)
     // (G3800: --query k=v&k=v rides the page's own query - a brief's switches)
-    const url = 'http://localhost:' + o.servePort + '/flyDiy/' + o.page + '?profile=phone&gfx=' + (/^[a-z]+$/.test(o.gfx || '') ? o.gfx : 'laptop') + '&intro=0&idle=0&phmat=' + (o.phmat === 'lite' ? 'lite' : 'full')
+    const url = 'http://localhost:' + o.servePort + '/flyDiy/' + o.page + '?profile=' + (/(^|&)profile=desktop(&|$)/.test(opt('query') || '') ? 'desktop' : 'phone') + '&gfx=' + (/^[a-z]+$/.test(o.gfx || '') ? o.gfx : 'laptop') + '&intro=0&idle=0&phmat=' + (o.phmat === 'lite' ? 'lite' : 'full')
               + (opt('query') ? '&' + opt('query') : '');   // idle=0 (NEW-PLANE): PHONE-1a's idle hold froze the frame and the in-frame check read 0 %
     log('page', url);
     await C.cmd('Page.navigate', { url });
@@ -589,11 +589,12 @@ async function shoot(o) {
           }
           if (PRESET[v]) {
             const label = PRESET[v][0];
-            // the doors in order: the top bar's VIEWS button (PHONE-GARAGE G3724), the camera flyout's pill (the rail's,
-            // built when it was opened), else the preset's own numbers through the probe (no interior that way)
+            // the doors in order: the editor's views door (EDITOR_VIEWS, the display flyout's pills - EDITOR-WINS 1c took the
+            // top bar's VIEWS button, G3724), the camera flyout's pill (the rail's, built when it was opened), else the
+            // preset's own numbers through the probe (no interior that way)
             VR.door = await C.ev('(async () => {' +
-              ' const b = document.querySelector(".edQuickBtn[data-q=views]"), lab = ' + JSON.stringify(label) + ';' +
-              ' if (b) { for (let i = 0; i < 7; i++) { b.click(); await new Promise(r => setTimeout(r, 50)); if ((b.title || "").startsWith("View: " + lab + " ")) return "views button"; } }' +
+              ' const V = window.EDITOR_VIEWS, lab = ' + JSON.stringify(label) + ';' +
+              ' if (V && V.set(lab)) return "views door";' +
               ' const p = [...document.querySelectorAll(".edCam button.pill")].find(x => x.textContent.trim() === lab && !x.disabled); if (p) { p.click(); return "camera pill"; }' +
               ' return null; })()');
             if (!VR.door) {

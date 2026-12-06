@@ -321153,6 +321153,26 @@ the graphics preset and renderer (WebGPU / reversed-Z / log depth), day or night
 - -15 (f2a9ea95a): New Plane starts from the user's tuned tourer, narrowed to n23: the flat cowl as the preset variant 'flat~tour' (_cage_cowl COWL_VARIANTS, cowlPreset '<type>~<variant>'); generic: finDorsal 0, li_flood 1, hgFinish 0, no pilot door under a bubble. The cowl taper is the cowl fit's (kept out).
 - -16: the end plate as the wing's profile (wgPlate* rows, wings[0].tipPlate; 63_gen_wing; the wing's own skin; drag still the flat plate's).
 - Not done: the other panels' geometry-first review (the cowl only). Master's own reds seen: LIVERYSET (throws), STOL (the 4 s bit-identity rows), WINGSTRUCT (build.js's list).
+- WS-160 / WS-161 (SEAPLANES 2 Dec, A0; the user: "the stock Petrel makes the sim diverge straight out of the hangar, even though I reduced the spinner diameter because it was in collision. Instant NaN" / "from a seaplane base the chase camera stays in its original spot"): (a) THE COLLISION was the PROPELLER, not the spinner - the stock V4.2's lowest blade tip 3.2 cm into the hull's top under the disc (the join's "prop: through the body (1 points)", the garage's red prop), so a smaller spinner could not clear it. engPylonH 0.08 -> 0.15 (engines[0].y +0.07, .pylon 0.15: the only three leaves the re-join moves) leaves 3.8 cm; real_check --quick unchanged but the light-load static margin, -0.15 % (MIN 0.36 -> 0.20, TYP 1.46 -> 1.31 % - both already under PETRELTRIM (e)'s floors 0.50 / 1.55 on master 23936eedb: the Petrel's empty mass 483 -> 464 kg since L40K, cause not traced here). GATE PETRELTRIM rows (f) PROP (the garage's check on the card baked headless, the tip >= 2 cm over the body) and (g) FINITE (300 steps from rest at HOME and SEA); its wall 60 -> 90 s (the bake). (b) THE NaN and THE CAMERA were NOT reproduced: node (stock + spinner dia 0.12-0.05 + cw_spinR 0.08, raw and re-joined, HOME / SEA / a stand, 300 steps) and the page, headed (plain Go water / trailer; the start chooser at SEA and mk_sea; 12 s + a 60 m jump: finite, the camera 13 m off the CG and the CG centred in frame). The two are likely one: app.js cgFinite holds the world and the camera at the last finite pose when the sim diverges. Parked for the user's next repro: the pause menu's Export my log (the spec as flown, tools/log_replay.js).
+## STABILATOR - THE ALL-MOVING TAILPLANE AS A TAIL OPTION (1 Dec 2026; REAL-FIGURES; branch claude/stabilator off master 64d9b4c6e)
+- The user (1 Dec, after the PA-28 check): "a quick study for adding stabilators? The Jodel D112 also uses such a device, that we don't model well. This would be another option as a stab type", then "Build it here".
+- THE FINDING: the solver's elevator never changed the tail's camber - it turned the whole tail's angle of attack by elevTau x de (30_solver, the 'stab' strip). So the elevator was already a rotating tail at a calibrated effectiveness (0.50 per unit of linkage at a 40 % chord - the fleet's number, not tau x travel), and a stabilator is the same law at tau 1 over its own travel.
+- SPEC: tail.ctl 'stabilator', tail.stabUp / stabDn (degrees at full stick; GEN_STABILATOR 14 / 4, ranges 3-30 / 1-20; the normaliser deletes anything else). ABSENT = the elevator, to the bit (GATE STABILATOR A: the Cub's def the same JSON with ctl absent / null / 'elevator' / junk).
+- PHYSICS (genStabilatorOf): K = 0.50 / (tau(0.40) x 28 deg); elevTau = K x up, elevTauDn = K x down - the solver reads elevTauDn for de < 0 and only when it is there. Matched travel (20.9 deg each way) flies the 40 % elevator exactly (C: 0.35 % in the probe's moment, the hardware's CG shift). The pilot's linkage caps (39b deMin / deMax) are unchanged.
+- MASS: the pivot tube, bearings and mass balance, 1.2 kg + 0.9 kg per m2 of tailplane on the stab's root front nodes - an ESTIMATE (no weighed part in reach): fit it when a type sheet says.
+- GARAGE: tail > cut > 'all-moving tailplane (stabilator)' (stAllMove) with 'stabilator travel up / down' (stabUp / stabDn); stab / elevator, slot width and elevator chord hide while it is on. CAGE_DEFAULT_ABSENT stAllMove 0, stabUp 14, stabDn 4; GEN_CAGE_ROW_NEUTRAL stAllMove 0.
+- DRAWING: the stab is drawn uncut and both panels are the moving surfaces (edSurf_elevR/L, the stab's livery section); no elevator hinge hardware (_cage_hinge skips it); the join (cageSurfHinge allMove) and the headless poser pivot each panel at its QUARTER CHORD (the vertex band there, hingeFrom 'quarter') and turn it through the up travel (k). The down travel is the physics', not drawn apart. The join states tail.ctl and the travel when on, nulls when off (the merge takes a stale one off).
+- quickshot --de u: the elevator or the stabilator drawn at u of its travel (the poser's hinge) - the proof pictures are the PA-28's tail at full up, as a stabilator and as stab + elevator.
+- GATE STABILATOR (tools/_stabilator_check.js, core, ~1.5 min): A absent bit-exact, B the normaliser, C matched travel = the elevator, D the down travel apart (a 16 / 4: 3.97 x), E the hardware, F the join's statement, G the drawing (on: quarter chord, 27 %, 16 deg, no fixed skin, no hinge hardware; off: the declared hinge, 28 deg).
+- NOT MODELLED: stick forces (the game has none), so the anti-servo tab and a stabilator's light, sensitive feel are not there; the stick-free stability a stabilator loses neither. NOT APPLIED to any plane: the Jodel D112 and the PA-28 need their travel from their type sheets (the TCDS control-surface movements) - the Jodel is a validated build (JOINPARITY / STOL / REALBAND move when it switches): a deliberate, re-baselined change, the user's call.
+- WS-161 (SEAPLANES 2 Dec, the user: "the Cub on floats starting from Greywater, straight from the garage ... the camera stayed in place from the start, just like it does on the phone when starting taxiing ... fix once for all"): NOT the camera - the physics worker's MIRROR. Every init makes the worker a new host whose epoch restarts (every flight's snapshots say epoch 1), so when sim_link began a flight again before an earlier init's ready returned (the float start begins 3), that older ready reached the NEWEST flight: its view passed placeCheck, attach() bound sim.t / cgPos / cgVel / wheelsOnGround / stats to it, and the flight's own ready then replaced flight.view. mirror() fed sim.p (the drawn pose) from the new view, every page reader of the sim read the old one frozen at step 0: the camera, the streaming centre, the instruments, the mission / stop checks, audio, the log held the start while the drawn Cub flew (headed run 10:06: t 0 for 30 s, the Cub on the horizon). FIX: each init carries a token (sim_link flight.tok), sim_host initHost echoes it in ready (r.tok), onReady takes only its own flight's (st.staleReady counts the refused). Headed proof 10:44 on the fix: the float Cub at SEA refused 2 stale readies, sim.t and cgPos run with the drawn Cub, the chase 9.4 m behind; the land Cub refused 0 (no crossing - why land always worked). NEW GATE SIMWORKER-FLOAT (full, wall 900): the start as flown + the race FORCED in node (the first ready held until the menu's Restart began a second flight, released in order) - PASS on the fix (1 refused, t 10.00, gap 0.00 m), RED on master f8ab3c65e (t 0.00, gap 51.94 m). A drawn-CG camera was tried and reverted (it hid the frozen sim from every other reader).
+
+
+## READY claude/ready/ws109-final-probe-load (PILOT, 2 Dec 2026) - the L40U tie on GATE JOINPARITY (base origin/master)
+- "no tool flies a validated build raw" named tools/final_probe.js (ws109-final): it names the validated build files but
+  never reads one - each cell is a pilot_trace.js process on that file, and pilot_trace loads it through _load_build.js.
+  Declared on the gate's viaPilotTrace door (the gate checks the declared tool calls pilot_trace), as pilot_matrix and
+  the other pilot_trace callers are. No flight changes.
 
 
 ## READY claude/ready/gear-taxi-a-1 (PILOT, 2 Dec 2026) - GEAR-TAXI a1 a2 a4 a7, the autopilot side (base 94796d2f6)
@@ -321186,26 +321206,6 @@ Only src/core/43_pilot.js and 39b_servos.js (the pilot's). Plan: D:/Dev/flydiy-n
   will gate pedal / castor / brake / differential power together); PLAN 2 (the trike nose wheel's castor past the
   pedal stop, 30_solver) is its own ready. pilot_trace starts at nv_strip (Cub) and w2 (Chinook) are placement faults
   of the tool (TOUR flies its own way) - the ws109 note's w2 Student numbers came off such a start.
-- WS-160 / WS-161 (SEAPLANES 2 Dec, A0; the user: "the stock Petrel makes the sim diverge straight out of the hangar, even though I reduced the spinner diameter because it was in collision. Instant NaN" / "from a seaplane base the chase camera stays in its original spot"): (a) THE COLLISION was the PROPELLER, not the spinner - the stock V4.2's lowest blade tip 3.2 cm into the hull's top under the disc (the join's "prop: through the body (1 points)", the garage's red prop), so a smaller spinner could not clear it. engPylonH 0.08 -> 0.15 (engines[0].y +0.07, .pylon 0.15: the only three leaves the re-join moves) leaves 3.8 cm; real_check --quick unchanged but the light-load static margin, -0.15 % (MIN 0.36 -> 0.20, TYP 1.46 -> 1.31 % - both already under PETRELTRIM (e)'s floors 0.50 / 1.55 on master 23936eedb: the Petrel's empty mass 483 -> 464 kg since L40K, cause not traced here). GATE PETRELTRIM rows (f) PROP (the garage's check on the card baked headless, the tip >= 2 cm over the body) and (g) FINITE (300 steps from rest at HOME and SEA); its wall 60 -> 90 s (the bake). (b) THE NaN and THE CAMERA were NOT reproduced: node (stock + spinner dia 0.12-0.05 + cw_spinR 0.08, raw and re-joined, HOME / SEA / a stand, 300 steps) and the page, headed (plain Go water / trailer; the start chooser at SEA and mk_sea; 12 s + a 60 m jump: finite, the camera 13 m off the CG and the CG centred in frame). The two are likely one: app.js cgFinite holds the world and the camera at the last finite pose when the sim diverges. Parked for the user's next repro: the pause menu's Export my log (the spec as flown, tools/log_replay.js).
-## STABILATOR - THE ALL-MOVING TAILPLANE AS A TAIL OPTION (1 Dec 2026; REAL-FIGURES; branch claude/stabilator off master 64d9b4c6e)
-- The user (1 Dec, after the PA-28 check): "a quick study for adding stabilators? The Jodel D112 also uses such a device, that we don't model well. This would be another option as a stab type", then "Build it here".
-- THE FINDING: the solver's elevator never changed the tail's camber - it turned the whole tail's angle of attack by elevTau x de (30_solver, the 'stab' strip). So the elevator was already a rotating tail at a calibrated effectiveness (0.50 per unit of linkage at a 40 % chord - the fleet's number, not tau x travel), and a stabilator is the same law at tau 1 over its own travel.
-- SPEC: tail.ctl 'stabilator', tail.stabUp / stabDn (degrees at full stick; GEN_STABILATOR 14 / 4, ranges 3-30 / 1-20; the normaliser deletes anything else). ABSENT = the elevator, to the bit (GATE STABILATOR A: the Cub's def the same JSON with ctl absent / null / 'elevator' / junk).
-- PHYSICS (genStabilatorOf): K = 0.50 / (tau(0.40) x 28 deg); elevTau = K x up, elevTauDn = K x down - the solver reads elevTauDn for de < 0 and only when it is there. Matched travel (20.9 deg each way) flies the 40 % elevator exactly (C: 0.35 % in the probe's moment, the hardware's CG shift). The pilot's linkage caps (39b deMin / deMax) are unchanged.
-- MASS: the pivot tube, bearings and mass balance, 1.2 kg + 0.9 kg per m2 of tailplane on the stab's root front nodes - an ESTIMATE (no weighed part in reach): fit it when a type sheet says.
-- GARAGE: tail > cut > 'all-moving tailplane (stabilator)' (stAllMove) with 'stabilator travel up / down' (stabUp / stabDn); stab / elevator, slot width and elevator chord hide while it is on. CAGE_DEFAULT_ABSENT stAllMove 0, stabUp 14, stabDn 4; GEN_CAGE_ROW_NEUTRAL stAllMove 0.
-- DRAWING: the stab is drawn uncut and both panels are the moving surfaces (edSurf_elevR/L, the stab's livery section); no elevator hinge hardware (_cage_hinge skips it); the join (cageSurfHinge allMove) and the headless poser pivot each panel at its QUARTER CHORD (the vertex band there, hingeFrom 'quarter') and turn it through the up travel (k). The down travel is the physics', not drawn apart. The join states tail.ctl and the travel when on, nulls when off (the merge takes a stale one off).
-- quickshot --de u: the elevator or the stabilator drawn at u of its travel (the poser's hinge) - the proof pictures are the PA-28's tail at full up, as a stabilator and as stab + elevator.
-- GATE STABILATOR (tools/_stabilator_check.js, core, ~1.5 min): A absent bit-exact, B the normaliser, C matched travel = the elevator, D the down travel apart (a 16 / 4: 3.97 x), E the hardware, F the join's statement, G the drawing (on: quarter chord, 27 %, 16 deg, no fixed skin, no hinge hardware; off: the declared hinge, 28 deg).
-- NOT MODELLED: stick forces (the game has none), so the anti-servo tab and a stabilator's light, sensitive feel are not there; the stick-free stability a stabilator loses neither. NOT APPLIED to any plane: the Jodel D112 and the PA-28 need their travel from their type sheets (the TCDS control-surface movements) - the Jodel is a validated build (JOINPARITY / STOL / REALBAND move when it switches): a deliberate, re-baselined change, the user's call.
-- WS-161 (SEAPLANES 2 Dec, the user: "the Cub on floats starting from Greywater, straight from the garage ... the camera stayed in place from the start, just like it does on the phone when starting taxiing ... fix once for all"): NOT the camera - the physics worker's MIRROR. Every init makes the worker a new host whose epoch restarts (every flight's snapshots say epoch 1), so when sim_link began a flight again before an earlier init's ready returned (the float start begins 3), that older ready reached the NEWEST flight: its view passed placeCheck, attach() bound sim.t / cgPos / cgVel / wheelsOnGround / stats to it, and the flight's own ready then replaced flight.view. mirror() fed sim.p (the drawn pose) from the new view, every page reader of the sim read the old one frozen at step 0: the camera, the streaming centre, the instruments, the mission / stop checks, audio, the log held the start while the drawn Cub flew (headed run 10:06: t 0 for 30 s, the Cub on the horizon). FIX: each init carries a token (sim_link flight.tok), sim_host initHost echoes it in ready (r.tok), onReady takes only its own flight's (st.staleReady counts the refused). Headed proof 10:44 on the fix: the float Cub at SEA refused 2 stale readies, sim.t and cgPos run with the drawn Cub, the chase 9.4 m behind; the land Cub refused 0 (no crossing - why land always worked). NEW GATE SIMWORKER-FLOAT (full, wall 900): the start as flown + the race FORCED in node (the first ready held until the menu's Restart began a second flight, released in order) - PASS on the fix (1 refused, t 10.00, gap 0.00 m), RED on master f8ab3c65e (t 0.00, gap 51.94 m). A drawn-CG camera was tried and reverted (it hid the frozen sim from every other reader).
-
-
-## READY claude/ready/ws109-final-probe-load (PILOT, 2 Dec 2026) - the L40U tie on GATE JOINPARITY (base origin/master)
-- "no tool flies a validated build raw" named tools/final_probe.js (ws109-final): it names the validated build files but
-  never reads one - each cell is a pilot_trace.js process on that file, and pilot_trace loads it through _load_build.js.
-  Declared on the gate's viaPilotTrace door (the gate checks the declared tool calls pilot_trace), as pilot_matrix and
-  the other pilot_trace callers are. No flight changes.
 
 
 ## READY claude/ready/ws109-final-gate-verdict (PILOT, 2 Dec 2026) - GATE WS109's verdict line (base the ws109-final ready 6779e4487)
@@ -321213,26 +321213,6 @@ Only src/core/43_pilot.js and 39b_servos.js (the pilot's). Plan: D:/Dev/flydiy-n
   sharded WS109 read FAIL in run_gates even with every row green (seen on ws109-final-2, 2 Dec: all four shards PASS, the
   table FAIL). The shard tag now prints on its own line, as GATE TOUR's. No row changed.
 
-
-## READY claude/ready/ws109-final-2 (PILOT, 2 Dec 2026) - WS-109's Student rows after ws076 (A0's order; L40U shipped them KNOWN)
-Branch = the ws109-final ready + origin/master + claude/ready/gear-taxi-a-1 + claude/ready/ws109-final-gate-verdict, merged
-(gear-taxi and this ride L40V together). The bisect (L40U, 1 Dec): the Jodel Student rows went red at 66fc5e254 (L40T,
-ws076-tailwheel-model); the Chinook Student's landing was exposed from ed20a638e (L40R's ws068-mount revert: its take-off,
-rejected on the ready, now flies).
-- THE JODEL STUDENT at w4 (capsized: the nose swung off the 31 % roll, parked sideways, rolled over) and at Skyline (null: a
-  softer, later touch rolled 7 m past the end): on gear-taxi-a-1's tail-wheel handling both PARK on the brakes (w4 84 m short,
-  Skyline 35 m short, no roll-back past 1 m, no capsize) - the gate's row 4 ("reaches the top or parks on the brakes"). No
-  code of this branch's own for it: that is why gear-taxi-a-1 is merged here.
-- THE CHINOOK STUDENT onto 02/20 (1 GA at 69 m: slipped down from 8 m high at the slope's -4.3 m/s, it met the slope still
-  sinking 3.0 against 2.54 and decisionK 0.5 gave it one second): 43_pilot's stabilised gate no longer judges the SINK for
-  regainArrestS (6 s) after the high regain while it is coming off (and under sinkMax); the height off the slope is judged
-  as before. And on a high thrust line the flare's hold-off asks 0.1 m/s less (flareSinkHT 0.25: nothing floats it, the ask
-  is the touch plus the hand's lag). Student: 0 GA, 64 m past the aim, sink 0.97 m/s (was 1 GA, 83 m, 1.1); Expert 50 m, 0.90.
-- Gates (fix vs the same tree without the two pilot commits, FAIL rows by name): WS109, ALTIPORT, SLOPE, PILOT, PILOTACT,
-  PILOTMATRIX, ROUTE, DESTTO, ARCHETYPES, TOW - the only difference: the 3 chinook:w2:student rows red on the base, green
-  here. GATE WS109 in run_gates: PASS (with the verdict-line fix). The rest are master's own (ALTIPORT, DESTTO career,
-  ROUTE fly:metal, ARCHETYPES Chinook/Caravan/Archaeopteryx/LS4, TOW archaeopteryx + timeout, PILOTMATRIX).
-- Honest margin: the Student's 0.97 m/s is under the 1.0 row by 0.03.
 ## L40U (A0, Wed 2 Dec 2026) - green-6, WS-122 wing flex, WS-131 seaplane ramp, editor-wins-11/12, bugs-looks-1, WS-141 snow runway, WS-140b, WS-134, perf-lead-22/23/24, scenery-cleanup-1/2/3, ws109-final (+ probe-load, gate-verdict), ref-wizard-5, ws138-kit-5, ws152-2, ws139-2, ws135; master to b097c9684 (hotfixes 16-28)
 - BATTERY: the full battery on ace5eaf4b overnight (13 chunks), then the touched gates re-run on 0a80ba0a3 (master merged) and the last 4 on the final tip. Ties: D:/Dev/flydiy-notes/L40U-TIES-NOTES.md (base 1106fe6c4, not L40T's battery tip: scenery-ship-30 and hotfixes 1-11 landed after it).
 - FIXED ON THE TRAIN: SPITFIX's verdict line (run_gates reads ^GATE SPITFIX: PASS$); GAMEPREM reads PREM_STORE's tw_ski count (the cook moved it); engShaftDy 0 in CAGE_DEFAULT_ABSENT (spit-fix-1's row wrote 0 into every joined spec - SKIS 7 defs, STOL cub / jodel / metal / floats keys; MASTER'S OWN since hotfix 15, fixed by this train); the house stub THREE's setScalar (LODS ramp build 0); NODUMMY's comment in plane_shot.js; the COVER harness loads 00_registry; PAVEMENT golden re-captured (the user: "if not too big of an effort, yes"); REALBAND camelm 70.56 -> 72 kg re-written ("WS-058 (editor-wins-11): the Camel's nose tank billed as the box it draws, 98 -> 100 L", EDITOR-WINS); JOINPARITY final_probe.js declared on the viaPilotTrace door (Pilot); WS109's shard tag on its own line (Pilot).
@@ -321241,7 +321221,6 @@ rejected on the ready, now flies).
 - RED, NAMED, BY DESIGN (WS-122 ws122-wing-flex-1: the metal card's strut feet carried through; the USER accepted 2 Dec, "defaults sound ok"): DMGPOD metal gear-up 5 m/s x2 (the pod now torn off at its fittings), DMGFABRIC metal x4, DMGTYRE metal monotone x2, DMGSCAR metal x2, DMGCERT metal 6.49 g strut fitting, TREECRASH metal, ENGCONFIG cessna172r. The references' re-capture is owed to WS-122's owner.
 - RED, NAMED, HARNESS: HOUSEWORKER G844 x3 - NOT the ramp: on base 4e8eae190 the local page in node has all four parked aeroplanes (ob:o1, af_park2, o2, o3) still pending at 120 s; the ramp's +1 entry shifted the timing so local landed o3 and the worker did not (differ ob:o3). The parked capture in node never lands: owner premises / HOUSEWORKER. DMGLOOK jodel trunk-0 "c": a wall-clock row (3.21 ms loaded, 2.51 ms at jobs 1, limit 2 ms).
 - FRAMECOST: bufferSubData 3 -> 13 calls, bytes 768 -> 19072, cub taxi bindBuffer 2 -> 13 (perf-lead-24, by design per PERF-LEAD); onBeforeRender 1 -> 4 (perf-lead-24's scene hook + ws138-kit-5's runway glow Points); draws.main fell 220-250 per row. PERF-LEAD's re-baseline (perf-lead-25-rebase: steady views, a GROW row, the ALLOW rows) follows this train.
-
 
 ## READY claude/ready/ws151-hunting-1 (PILOT, 3 Dec 2026) - WS-151: the DC-3's taxi and the expert's slow rudder hunt
 Base: claude/ready/ws109-final-2 (with gear-taxi-a-1) + origin/master; only src/core/43_pilot.js and 39b_servos.js.
@@ -321266,6 +321245,7 @@ Base: claude/ready/ws109-final-2 (with gear-taxi-a-1) + origin/master; only src/
   base, green here. WS109 PASS (the Chinook Student at 80 m of 80: no margin, as on the base). ARCHETYPES' LS4 rejected-takeoff as
   the base (the wider scorer had capsized it).
 - Owed: a DC-3 taxi row in a gate (with PLAN 3's one ground-turn law); the user's "differential power" for twins (plan 3, a6).
+
 
 ## WS-141 - A SNOW STRIP IS THE GROUND'S OWN SNOW, GROOMED (A0 agent, 30 Nov 2026; claude/ws141-snow-runway off origin/master 2b6aaae43, not pushed)
 The user, 30 Nov ~21:25, on Ardent Altiport (mt_strip, look 'powder'): "the snow material for the runway is rubbish, it absolutely
@@ -321395,3 +321375,148 @@ The user 3 Dec: "The wrong Cub is loaded by default, we need the exact one from 
 - OPEN: plane_lists row 52 (Cessna 172 on floats, wip) points at builds/cessna172r_floats_2026-11-08.json, which does not exist: no picture can be baked; not a beta row.
 - Retake keys a saved plane by `mine:<name>` first, else the list row it was loaded from, held until the next loadSpec (an autosave's commit() re-merges `spec`, so listed()'s identity test loses the row within seconds of a load).
 - Gates on the branch: BETA, UISMOKE, UISMOKE-PHONE, PLANELISTS, FLEET, NEWPLANE, STARTCHOOSER, MEDIA, GFX, PLANETHUMB, GARAGEBUGS, BUILT, COMMITHYGIENE PASS. PLANEFICHE red is master's own (its selftest's 'baked record without its row' break string no longer matches fiche_board.js line 228; neither file is touched here).
+
+## READY claude/ready/ws109-final-2 (PILOT, 2 Dec 2026) - WS-109's Student rows after ws076 (A0's order; L40U shipped them KNOWN)
+Branch = the ws109-final ready + origin/master + claude/ready/gear-taxi-a-1 + claude/ready/ws109-final-gate-verdict, merged
+(gear-taxi and this ride L40V together). The bisect (L40U, 1 Dec): the Jodel Student rows went red at 66fc5e254 (L40T,
+ws076-tailwheel-model); the Chinook Student's landing was exposed from ed20a638e (L40R's ws068-mount revert: its take-off,
+rejected on the ready, now flies).
+- THE JODEL STUDENT at w4 (capsized: the nose swung off the 31 % roll, parked sideways, rolled over) and at Skyline (null: a
+  softer, later touch rolled 7 m past the end): on gear-taxi-a-1's tail-wheel handling both PARK on the brakes (w4 84 m short,
+  Skyline 35 m short, no roll-back past 1 m, no capsize) - the gate's row 4 ("reaches the top or parks on the brakes"). No
+  code of this branch's own for it: that is why gear-taxi-a-1 is merged here.
+- THE CHINOOK STUDENT onto 02/20 (1 GA at 69 m: slipped down from 8 m high at the slope's -4.3 m/s, it met the slope still
+  sinking 3.0 against 2.54 and decisionK 0.5 gave it one second): 43_pilot's stabilised gate no longer judges the SINK for
+  regainArrestS (6 s) after the high regain while it is coming off (and under sinkMax); the height off the slope is judged
+  as before. And on a high thrust line the flare's hold-off asks 0.1 m/s less (flareSinkHT 0.25: nothing floats it, the ask
+  is the touch plus the hand's lag). Student: 0 GA, 64 m past the aim, sink 0.97 m/s (was 1 GA, 83 m, 1.1); Expert 50 m, 0.90.
+- Gates (fix vs the same tree without the two pilot commits, FAIL rows by name): WS109, ALTIPORT, SLOPE, PILOT, PILOTACT,
+  PILOTMATRIX, ROUTE, DESTTO, ARCHETYPES, TOW - the only difference: the 3 chinook:w2:student rows red on the base, green
+  here. GATE WS109 in run_gates: PASS (with the verdict-line fix). The rest are master's own (ALTIPORT, DESTTO career,
+  ROUTE fly:metal, ARCHETYPES Chinook/Caravan/Archaeopteryx/LS4, TOW archaeopteryx + timeout, PILOTMATRIX).
+- Honest margin: the Student's 0.97 m/s is under the 1.0 row by 0.03.
+
+## READY claude/ready/pilotpage-legs-1 (PILOT, 2 Dec 2026) - GATE PILOTPAGE's stale legs (base origin/master)
+- tools/pilotpage_legs.json named two cards CANON-CLEAN / ONE-CESSNA deleted (12-13 Nov): metal_expert read
+  "bugReports/cessnaMetal (1).json" (tour_real.js preScript threw ENOENT: "no leg recorded") - now the canon metal Cessna,
+  builds/cessna172r_2026-11-08.json (_load_build VALIDATED.metal); stol_expert / stol_student read
+  tools/fixtures/stol_cub_showcase.json - now builds/candidates/stol_cub_showcase.json (moved there, edited since).
+- NOT in this: the page legs' rig stall ("the sim stopped advancing (30 s wall at t 0.0)"), a separate ready.
+
+## READY claude/ready/pilotpage-rig-1 (PILOT, 2 Dec 2026) - GATE PILOTPAGE's page legs: the roll-out press (base origin/master)
+- "the sim stopped advancing (30 s wall at t 0.0)" on every page leg, and cabin_expert's "no report read": NOT the physics
+  worker's mirror. Measured headless on master c2e18c7ce (a plain export, CPU, the Cub HOME > w3): with ?simw=0 too the sim held
+  at t 0; the page was still in the GARAGE (body mode-ws, the editor's rows). tour_real.js (and rollout_perf.js, the same line)
+  pressed #bGo if visible or a visible button reading 'roll out' - since START-CHOOSER (13 Nov) the garage's verb #edRoll reads
+  'Fly' in the sandbox and #bGo is hidden there: nothing was pressed (0 found). Both rigs now press #edRoll first when it shows
+  (it calls #bGo's handler), then the old rule. Headless after the fix: the roll-out screen, the start on HOME's stand, sim t
+  advancing (the Cub taxiing at 4.3 m/s at t 17).
+- The worker mirror's attach() (sim_link: its overrides read the view captured at attach) was NOT changed: no view swap was
+  found on this path; SEAPLANES-LAND's WS-161 token rule untouched.
+- With claude/ready/pilotpage-legs-1 (the stale cards) this is the gate's whole repair; the headed GPU run confirms it.
+
+
+## READY claude/ready/pilotpage-rig-2 (PILOT, 3 Dec 2026) - GATE PILOTPAGE: the floatplane's start question (on pilotpage-rig-1)
+- The headed L40V run (3 Dec 00:26-00:48, wt-t43 f6320ab06): floats_expert still "the sim stopped advancing (30 s wall at t 0.0,
+  phase ROLL)". For a floatplane (or a tow start) the garage's #edRoll opens #edLaunch, "Start from: On the water / From the
+  trailer", and the rig answered nothing. tour_real.js and rollout_perf.js now answer what the game highlights (button.pri: the
+  water unless the trailer is wanted). Headless on master's export with it: the Cessna on floats rolled out at Greywater Dock
+  ("where": water), its sim advancing (ROLL, 14.8 m/s at t 11).
+- The same run's other judge legs: cabin_expert PASS, metal_expert PASS; cub_expert FAIL (the page 508 m off node's track,
+  the touchdown 0.5 m apart: page and node departed HOME differently) - under investigation, master vs L40V.
+## WS-171 - A SPECIES' FAR CARDS HIDDEN UNTIL ITS IMPOSTOR SHEET IS GOOD (* World, 6 Dec 2026; claude/ready/ws171-hold-1 on master 6da3b781f, a hotfix)
+The user, 3 Dec, after the beta's black polygonal far trees: "never those polygonal trees, ever". A loaded first visit reads an impostor sheet back EMPTY or BLACK (CODEX-BETA-TRIAGE-2026-12-03.md); hotfix 39 (BAKE-RETRY) re-bakes it 2 / 4 / 8 / 16 s later, but the cards drew the bad sheet meanwhile, and for good once the four tries failed.
+- src/viewer/imp_hold.js (new, pure, before render_world.js in MANIFEST): IMP_HOLD.make(io) holds a layer. pending(l) on the copy; verdict(l, check, try, rebake): good shows it, EMPTY / BLACK keeps it hidden and schedules the next try (a 'tree' event in the flight log each), after the 4th it STAYS hidden; no read-back (or a failed one) shows it as before. FLYDIY_BAKE_RETRY = false: no retry, still hidden.
+- render_world.js IMPA.H: the merged meshes hide through the table's diameter (row 0 .y = 0: the quad collapses), the one-layer materials through ONE shared uLayer a layer (-1: the shaders' own vImpL < 0 collapse). NO shader text or program key changes (the beta's blue minute was a compile storm). The bake judges both copies (stub and real); composeCardAtlas and treeSideSheet skip a held sheet.
+- GATE IMPHOLD (tools/_imphold_check.js, core, pure node ~0.1 s): forced EMPTY and BLACK bakes hidden with the retry scheduled; the 4-try chain then hidden for good; good after a retry shown; no read-back shown; retry off hidden; 9 source rows for the wiring. test_world_render.js loads imp_hold.js beside rwy_kit.js.
+- OWED: a headed first-visit HOME run on the GPU (no black far trees, no long compile) rides WS-170's re-land.
+## ENGINE-COOLING 5 - the Spitfire's wing radiators: a units bug and three light-aeroplane assumptions (3 Dec 2026, claude/festive-faraday-w3w40x, on master 89669f703)
+
+The user, via A0: "Are we sure about the cooling sizing / calculations of the wing radiators [on the Spitfire]? They seem
+huge already and still don't provide the requirements." Measured on tools/fixtures/test_copies/spitfire_wip_2026-10.json
+(Merlin 66, 1283 kW; radMode 1, radW 0.42 x radH 0.24). Its hot climb read 0.67, failing, and the remedy asked for more
+NOSE openings. THE CAUSES, in order of size:
+
+1. **UNITS (my bug, ENGINE-COOLING 1).** genCoolOpen scaled the radiator mouths by planeScale^2 (0.555). The radiator
+   rows are the WING's, and the wing panel draws in METRES (wgSpan 11.23 is the span), not in the cage's planeScale'd
+   units. The drawn mouth was credited at 0.555 of its area.
+2. **The mouth's shape.** `radMouth` 0.8 x width x depth credited about 1.4 x the opening inside the rolled lip.
+   genRadMouth now measures the mouth as _cage_wing.js draws it (a rounded rectangle, the lip 0.81 of the width and
+   0.69 of the depth). GATE COOL checks it against the mesh's own cap, edRadCoreR: 0.058 vs 0.057 m2. Net of 1 and 2,
+   the pair counts 0.116 m2 where it counted 0.064.
+3. **The climb speed.** The rows judged at the autopilot's 1.38 Vs, a light aeroplane's Vy: 37 m/s for the WIP, where
+   its pilot's notes climb at 185 mph. genCoolVy is the speed of the most excess power on the hot day, from the
+   aeroplane's own thrust law (the solver's: governed disc, else Tstatic - kV2 V^2) and its polar (measured L/D, AR).
+   It agrees with the autopilot on light aeroplanes: Cub 22.8 vs 22.5, C172 34.8 vs 36.4, Jodel 27.6 vs 26.3. The
+   Spitfire WIP gets 59.8. The rows and the fiche use it; the drag's sizing keeps GEN_VRATIO (it is computed before L/D
+   exists).
+4. **The engine's own limits** (GEN_COOL.engines, by powerplant type; only the Merlin so far): the coolant's climbing
+   limit is 125 C (pressurised glycol; it was the light engines' 110), and the climb rating is 0.8 of the registry's
+   take-off power (FAR 23.1043 cools at maximum continuous; a light engine's take-off power IS its continuous one).
+   The heat itself was right: 0.42 x 1283 kW = 539 kW. A0's "1,000-1,200 kW" is the shaft power, not the heat.
+   - Result: the WIP passes on its drawn 0.42 x 0.24 m radiators at 1.28. A real IX's ducts (about 0.6 m wide) are
+     about 1.7 x those.
+   - The remedy, when the radiators are short, now names them in their rows: "each main mouth about X m2 (now Y) -
+     the duct about W m wide x D m deep (radW x radH)". It said "enlarge the cowl's front openings", because the nose
+     out-measured the under-credited radiators.
+   - The archetypes' birth rule (designCoolBirth) takes the same mouth, units and engine facts. The Spitfire
+     archetype's radiators: 0.77 x 0.44 under the old law (that is why they "seem huge"), 0.52 x 0.30 now.
+- **What a card with the old huge radiators reads now:** it passes with a wide margin. Its drag follows the air it needs
+  (the outlet sized for you), so it pays nothing for the oversize. The rows never shrink a drawing.
+- **The sweep against master** (every listed card and archetype, master 89669f703 vs the branch):
+  - No new fail.
+  - Improved: the Spitfire WIP test copy 0.67 fail -> 1.28 pass, list:78 fail -> warn, the STOL Cub warn -> pass.
+  - Pass -> warn: five bare or two-stroke ultralights whose best climb is slower than their autopilot's (list:54
+    Ruckus Back-Country 1.18 -> 1.08, list:20, list:72, list:73, the mw5 archetype).
+- **GATE STOL's fixture: cards.spitfire alone re-captured.** A full capture of master 89669f703 itself equals the
+  branch's capture on every other entry. MASTER'S OWN STOL IS RED at 89669f703: its committed fixture (1a223f427) predates
+  master's moves on chinook, roadster, ul1, floatplane, pusherPod, radial (fly), mw5, archaeopteryx, twinFloats and rufus.
+  The branch fails exactly those lines and no more. A full re-capture would turn it green, but it takes master's own
+  drift with it; A0's call (tools/_stol_samebits.js --capture; the branch's capture is identical to master's there).
+- **Gates, branch vs master 89669f703 side by side** (a master worktree, its own fixture):
+  - Pass on both: CAGEFIT, CERTGATES, COOL, ENGDRAWN, ENGINEDIALS, JOIN, KNIFE, PROCURE, SNAPSHOTS, STORY, UISMOKE.
+  - The same failure lines on both: BENCH, ENGCONFIG, STOL (master's reds).
+  - The --all delivery verdict was not run in this container.
+
+## EDITOR-WINS 1a: THE GARAGE'S EDIT HISTORY (6 Dec 2026; ready claude/ready/editor-wins-21)
+The user 6 Dec via A0: "Photoshop style"; "the garage must not lag".
+- src/viewer/edit_history.js (window.EDIT_HISTORY): a step = row diffs { k, before, after } over CAGE_UI.P, taken at the END of an edit (a slider's release, a typed value, a select / checkbox, a button, a label's double-click) by diffing P against the last snapshot. So a preset, a part reset or a mirror copy is ONE step by construction. The same single row again inside 1.2 s merges (an arrow key held). 50 steps; the oldest folds into the base. CAGE2.CAGE_VIEW_KEYS are never a step.
+- Undo / redo / a jump / a removal: the values back, then ONE build (syncSliders + build). No timer, no observer: nothing per frame or while idle; the list redraws only when the steps change.
+- Desktop: undo / redo first on the top bar (editor.js QUICK; EDITOR_QUICK_SYNC repaints them), Ctrl+Z / Ctrl+Shift+Z / Ctrl+Y (never in a text field). The History section under the parts column (#edHist): newest first, a click jumps, the x removes only that step; a row a later step moved again is a conflict, marked amber and asked (confirm), never guessed. Phone: a long press on undo (QUICK alt) opens the list as a bottom sheet (#edHistSheet; a swipe left or the x removes).
+- Per session: garage.js loadSpec calls EDIT_HISTORY.loaded(); its commit() calls EDIT_HISTORY_COMMIT (the catch-all). The base is taken at the first press after a load. parked.js publishes fleetBusy(): a fleet bake holds a FOREIGN aeroplane in the editor, so the history waits.
+- Trap: at a slider's release CAGE_UI.dragging() is still true (the settle build is owed); the history does not wait on it, the value is final at the release.
+- GATE HISTORY (tools/_history_check.js --selftest, 11 of 11 breaks caught). Real garage (plane_shot --probe, SwiftShader): a release = 1 step "top roundness 0.000 -> 0.050"; the interior view toggled twice = no step; undo = 1 build (730 ms SwiftShader); redo, Ctrl+Z, the list, the sheet; 0 builds in 3 s idle.
+- Gates: HISTORY, VIEW, AIDS, BOOMBOX, BETA, PLANELISTS, GARAGEBUGS, UISMOKE, UISMOKE-PHONE, BUILT, COMMITHYGIENE PASS. PARKED FAIL with the same 6 checks on the base 6da3b781f (7 flattens, 11 mine:parkC172 atlas): master's own.
+
+## EDITOR-WINS 1b: PRECISE CONTROLS (6 Dec 2026; ready claude/ready/editor-wins-22, on top of -21)
+- tools/_cage_ui.js mkRow: a MOUSE drag of a slider is the row's own (pointer capture): the value follows the pointer's travel (the track = the range), x0.1 while Shift is held (pressed or let go mid-drag), snapped to the step, through the same input ticks and the same release (change). A press on the track away from the thumb jumps there first. Touch keeps the native path (phone.js's knob).
+- The typed value: a click selects it (a hairline on hover); ArrowUp / ArrowDown step it one step. The phone's tap-to-type editor (phone.js edOpen) was already there and goes through the same typed path.
+- A typed value OUTSIDE the slider's range is ACCEPTED: the row is amber (.outRange), its title "outside the tested range (lo - hi)"; syncSliders marks loaded values too. HARD LIMITS (hardClamp): a row from 0 never goes negative, a row from above 0 never reaches 0 (its step), the far ends capped ten ranges out. A linked row's sentinel (a window corner's -1) is never "out".
+- The bench lists them: bench.js benchRangeHtml over CAGE_UI.outOfRange(), on the test card and the result card.
+- GATE PRECISE (tools/_precise_check.js, one real-garage boot): the canon Cub none out of range; 120 px drag 0.44, with Shift 0.045 (step 0.005); ArrowUp one step; a typed 3 on a -1.5..1.5 row stands, amber, listed, cleared when typed back; -5 on a row from 0 -> 0; 0 on a row from 0.4 -> 0.005.
+- Gates: PRECISE, HISTORY, UISMOKE, UISMOKE-PHONE, CARDS, EDBUGS, GARAGEBUGS, REFLOCK, INSTANT, INSTANTREL, BUGBATCH, SAVE, PARTS, BUILT, COMMITHYGIENE PASS. DESIGNCHECK (the carbon shell's 200 N post row) and BENCH (rufus_2026-10-18 stamped under physics 9) FAIL with the same lines on the base 6da3b781f: master's own.
+
+## READY ws068-mount-reland (* Planes, 6 Dec 2026; on master 953b88f07) - WS-068 / WS-192, the Chinook's engine mount braced fore and aft AGAIN
+
+The user, 6 Dec: "where are the versions with the stable engine that I watched and validated? The ones in game still have huge engine movement fore and aft" (and: "the support was really a vertical beam from the rod, and nothing holding it fore-aft").
+- WHY IT WAS GONE: ws068-mount (875482d01) merged in L40R (5989cbe3e) and was reverted the same day (ed20a638e) during the take-off bisect. L40S merged editor-wins-7, which sat on ws068-mount, but git saw those commits as merged already: the revert stood, and master had no mount code since 29 Nov. A fix is live when its CODE is on master, never because its merge line is.
+- THE RE-LAND: a revert of ed20a638e - 61_gen_frame (the pusher pair also tied to the neighbour ring's top corners when the nearest ring's bearers stand within ~17 deg of vertical), 64c aid.mount (FAIL under 3 % of the bearers' stiffness fore-aft), 64b its tier, GATE AIDS MOUNT beside master's THRUST section.
+- MEASURED (engine fore-aft from the cabin, brakes on; full power / the largest 2-4 s after a 1 m/s kick): master: Chinook STOL 239 / 67 mm, Chinook modified 164 / 52, the reference Chinook 164 / 52. Braced: 2 / 0, 0 / 0, 0 / 0. aid.mount 26.3 % / 25.8 % / 25.8 %. Picture (the flight frame, the garage skin is the same): D:/Dev/_tmp/planes/chinook_mount_before_after.png.
+- GATES (by check name against master 953b88f07): AIDS PASS (MOUNT incl.), COMMITHYGIENE PASS, BUILT PASS. REALBAND re-pinned --write --reason: chinookm +1.86 kg (the four bearers), every other plane its stamp only. STOL: skymaster and pushPull re-captured alone (the other pusher mounts the same rule braces); its other red lines are master's own stale fixture 1a223f427. TAKEOFF: one red row, turn-around (cub, East Point) 21.9 s / -5.7 m, identical on master.
+- THE PILOT'S CIRCUIT (tools/_stol_fp.js fpLap): the modified and the reference Chinook complete on both trees (lift-off 154 -> 157 m, landing 178 m). THE CHINOOK STOL: master completes, but only after ~6 min of rolling (the pilot goes to full power, reaches 8-10 m/s, cuts to 0.42 and rolls nearly to a stop, again and again); braced, the same cycling ends in rejected-takeoff. The cycling is the pilot's, on master too (* Pilot, WS-110 family); the mount tips a marginal roll over. Landing this ready makes the STOL's AUTOPILOT take-off reject until that is fixed: A0 / the user decide.
+
+## WS-181 - NO WATER INSIDE A FLYING BOAT (* World · water, 6 Dec 2026; the mask agreed with * Planes · seaplanes)
+A flying boat's cabin floor sits under its waterline (the Super Petrel V4.2: chine 0.13 m, gunwale 0.50 m over the step keel), so the water plane - a transparent pass, nearer the eye than the floor - drew inside the boat.
+- src/viewer/water.js THE DRY HULL: setHullMask(owner, table, T, Q, p) - the hydro's own hull record (rec.P.table, the station table the hull is flown by; rec.tetra / rec.tetraLocal) on the nodes this frame is drawn from (sim.p). World -> hull frame is the tetra's affine map (tetraCtx's), so no hand offset and nothing for planeScale to drift. The table is resampled to DRY_N 16 even stations (raw rows: the gunwale's own bd, not the flown max(b, bd)); straight lines between stations under-read a convex planform's width, never over. The fragment drops a water point (vWP, the drawn one) with keel < y < gunwale and |z| < the half-width (keel 0 -> chine b -> gunwale bd) less DRY.inset 2 cm (agreed with * Planes). 25 vec4 uniforms, no sampler; the program already discarded (the near patch, G799), so no early-z lost. No hull: one compare. An owner silent for a second is dropped (frame()). hullMaskAt is the CPU twin on the same packed numbers.
+- src/viewer/app.js feeds the flown aircraft's hull record every frame (before the mirror block), clears it in the garage or without a hull.
+- GATE DRYHULL (tools/_dryhull_check.js, core, pure node): the Super Petrel V4.2 through the frame builder; at rest and heeled 20 / pitched 10 / turned 37 deg / 12 km off: 45 of 45 cabin points dropped, 250 of 250 sea points kept (3 cm past the drawn sides, under the keel, over the gunwale, past the ends), 96.1 % of the waterline footprint at 0.25 m dropped; the off / stale / degenerate-tetra paths; the shader's uniforms and range at DRY_N, the discard, app.js's feed.
+- OWED: * Planes measures the drawn skin against the table (the display subdivides the crease cage: if the drawn wall sits inside the table's side, raise the inset); a look in game (inside the Petrel's cabin at rest and taxiing) in a GPU slot.
+## EDITOR-WINS 1c: THE TOP BAR (6 Dec 2026; ready claude/ready/editor-wins-23, on top of -22)
+The user's OK 6 Dec via A0: left = menu, hangar switch, plane name (kept); top right = undo, redo, interior (new icon), markers, sound with the radio merged in (one button: on/off, stations, volume), time, the lights warning only when it applies; DISPLAY = views, explode, blueprint view.
+- editor.js QUICK: VIEWS, BLUEPRINT VIEW, EXPLODE and RADIO retired (comments mark where). INTERIOR's icon: the shell with the pilot's head in it (QI.pilot / QI.pane; dashed shell = see-through on).
+- SOUND (QUICK 'sound'): a click opens the boombox's own card under it (BOOMBOX.openAt, G3723's radio card: the sound on/off, the stations, the volumes); a second click closes it; right-click / hold = the sound on or off (the old click; `alt` is the one switch, act falls back to it with no card to open). boombox.js: the card gains 'sound off'; its outside-press guard names [data-q="sound"]. The icon carries a note while the radio plays.
+- DISPLAY flyout (openFly 'display' -> buildDisplayTop): the framing presets as pills (interior only with a pilot) and the blueprint view's switch (BP_VIEW.toggle; data-q="bpview" kept for bp_view_rig), then the borrowed rows with explode + cutaway. The phone's rail (profile.js) loses its explode item.
+- ONE VIEWS DOOR: window.EDITOR_VIEWS { list, at, set(label) } - plane_shot, phone_still and GATE GARAGEBUGS press it (they clicked the bar's views button). plane_shot --query profile=desktop now loads the desktop (it always forced ?profile=phone). phone_still needs playwright, which this box lacks.
+- GATE BOOMBOX's BB_QUICK re-pinned (reason: the radio button is gone, its card is the sound button's): the click opens / closes the card, the hold switches both ways, no card = the switch, the playing note; the radio's own doors (next / listen) checked directly; BB_PANEL: the card's sound off rebuilds the off line. New breaks: switching instead of opening, never closing, the radio button back, no sound off.
+- Real garage (plane_shot --probe, SwiftShader): bar = undo, redo, inside, aids, sound, time; the display flyout = 5 view pills + blueprint view + explode / cutaway rows; EDITOR_VIEWS.set('plan') true, a bogus name false; the sound click opened the card (stations, off, skip, sound off, my music), a second click closed it; no page errors.
+- Gates: BOOMBOX (44 / 44 breaks), VIEW, AIDS, HISTORY, PRECISE, UISMOKE, UISMOKE-PHONE, GARAGEBUGS, GARAGEBUGS-PAGE, BUILT, COMMITHYGIENE PASS.

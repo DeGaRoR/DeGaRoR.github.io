@@ -27,7 +27,10 @@ const CEIL = { shake: 6000, dalt: 1000, load: 8000 };
 console.log('EVERY TEST IS COMPUTED');
 ok(!BE.BENCH_TESTS.some(t => t.kind === 'live'), 'no watched (live) test on the bench');
 ok(!BE.BENCH_TESTS.some(t => t.id === 'xwind'), 'the crosswind ladder is gone (its number is the design check\'s rudder row)');
-ok(BE.BENCH_TESTS.filter(t => t.kind === 'quick').map(t => t.id).sort().join() === 'hydro,load', 'the wing loading and the hydroplane are quick (computed off the page)');
+// (RE-PINNED 6 Dec - USER 6 Dec: one bench check, two stickers: the wing loading and the hydroplane are lines of the bench check - the wing solved in milliseconds,
+//  the hydroplane its short run on a float build - so the one quick row is the bench check itself)
+ok(BE.BENCH_TESTS.filter(t => t.kind === 'quick').map(t => t.id).sort().join() === 'shake' && BE.BENCH_RETIRED.join() === 'load,dalt,xwind,hydro',
+   'USER 6 Dec: one bench check, two stickers - the bench check is the one quick row (the wing solved, the hydroplane run on floats); the four retired rows are its lines');
 ok(BE.BENCH_TESTS.filter(t => t.kind === 'flown').map(t => t.id).join() === 'flight', 'the only flown row is the test flight (awarded by the first arrival)');
 
 console.log('NOTHING FREEZES THE PAGE');

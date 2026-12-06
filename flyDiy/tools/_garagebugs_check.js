@@ -163,9 +163,9 @@ if (!ONLY || ONLY === 'page') {
   const nudge = lab => { const r = rowOf(lab), i = r && r.querySelector('input[type=range]'); if (!i) return false;
     i.value = String(+i.value + 4 * (+i.step || 0.01)); i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); return true; };
   const views = async on => {
-    const b = document.querySelector('.edQuickBtn[data-q=views]');
+    const V = window.EDITOR_VIEWS;   // (EDITOR-WINS 1c: the views left the top bar for the display flyout; this is their door)
     const want = on ? 'interior' : '3/4 front';
-    if (b) for (let i = 0; i < 7 && !(b.title || '').startsWith('View: ' + want + ' '); i++) { b.click(); await W(80); }
+    if (V) V.set(want);
     for (const id of ['xray', 'cutaway', 'cowlGhost']) { const e = document.getElementById(id); if (e && !!e.checked !== on) { e.checked = on; e.dispatchEvent(new Event('change')); } }
     await settle();
   };

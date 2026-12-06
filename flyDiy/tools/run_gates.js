@@ -750,6 +750,8 @@ const GATES = [
   { id: 'GARAGEBUGS', file: '_garagebugs_check.js', argv: ['--only=node'], tier: 'core', wall: 60 },   // WS-148 (1 Dec): the yoke's height row moves the collar and the wheel together; unset = today; a centre stick's `stick up` moves its floor fitting
   { id: 'GARAGEBUGS-PAGE', file: '_garagebugs_check.js', argv: ['--only=page'], tier: 'core', wall: 720 },   // (TANK-LOOP 2 Dec: + its own garage, ~4 min)   // WS-147 (1 Dec): in the real garage (plane_shot's page, SwiftShader) no view toggle moves on select / edit / livery tab / rebuild, all on and all off (~2-4 min)
   { id: 'BETA', file: '_beta_check.js', tier: 'core', wall: 900 },   // BETA (3 Dec; BETA-TRIAGE 3 Dec: the list's row 1 on a fresh profile in both modes, every picker, the beta rows' pictures current and resolving, the plaque's Retake picture): the beta testers' game (beta.html / ?beta=1) - the menu trimmed to Sandbox + Settings, the plane list = builds/lists/official_planes.json in order, no candidates, a fresh profile's canon Cub; the normal page unchanged (two real-garage boots, ~3-4 min)
+  { id: 'HISTORY', file: '_history_check.js', argv: ['--selftest'], tier: 'core', wall: 2 },   // HISTORY (EDITOR-WINS 1a, the user 6 Dec): the garage's undo / redo / History - the 50-step cap, a group = one step, the merge, remove-middle keeps the later steps, a conflict asks, one build per undo / jump / removal, no timer; the wiring (build list, top bar, garage load / commit, Ctrl+Z)
+  { id: 'PRECISE', file: '_precise_check.js', tier: 'core', wall: 120 },   // PRECISE (EDITOR-WINS 1b, the user 6 Dec): Shift = a tenth of the drag, the arrow keys one step, a typed value past the range accepted amber + listed by the bench, the hard limits (no negative from 0, no 0 from above 0); one real-garage boot
   { id: 'REFLOCK', file: '_reflock_check.js', argv: ['--selftest'], tier: 'core', wall: 3 },   // REF-LOCK (the user 21 Nov): a locked row shows no slider
   // THE FITTINGS (G81-G85): GEN_ACCESS resolved against the built skin, and
   // the geometry that lands there. Every fitting on its own skin, one per
@@ -1201,6 +1203,7 @@ const GATES = [
   // touchdown's drag climbing over frames (~30 s)
   { id: 'HYDRODYN', file: '_hydro_check.js', tier: 'core' },
   { id: 'WATER', file: '_water_check.js', tier: 'core' },   // H6 G460: the one water material - the felt band's parity with waterH, the hook rules, the laws, the tile
+  { id: 'DRYHULL', file: '_dryhull_check.js', tier: 'core', wall: 20 },   // WS-181 (* World · water, 6 Dec): no water inside a flying boat - water.js setHullMask on the hydro's hull table + tetra, the Super Petrel V4.2 at rest and moved   // H6 G460: the one water material - the felt band's parity with waterH, the hook rules, the laws, the tile
   { id: 'DUST', file: '_dust_check.js', tier: 'core' },   // DIRT-DUST (2026-11-09): the strip's dust - the weather, the sources, the pools, the batch, the cost
   // SNOW-MUD FX (13 Nov): the snow's cloud and the mud's projection on the dust's one system - the dust's five classes
   // unchanged; powder clouds (>= 1.5 x dirt) and settles, packed snow drifts; mud and slush never cloud, throw clods and
@@ -1262,6 +1265,7 @@ const GATES = [
   { id: 'RWYTREES', file: '_rwytrees_check.js', tier: 'core', weight: 4, wall: 1200 },
   { id: 'COVERBOOT', file: '_coverboot_check.js', tier: 'core', weight: 4, wall: 1200 },   // WS-152: the cover ring's boot block runs to its end (rockSync lost in L40F, 17 Nov)
   { id: 'ROCKMAP', file: '_rockmap_check.js', tier: 'core', weight: 4, wall: 1200 },   // WS-139: the far rock map awake, the ring's own rocks, its cost
+  { id: 'IMPHOLD', file: '_imphold_check.js', tier: 'core', wall: 30 },   // WS-171: a forced EMPTY / BLACK impostor bake keeps its species' far cards hidden (never black), the retry scheduled
   // THE SCENERY'S LIFE (2026-09-23): the procedural kit, the placement laws on a synthetic premises, the draw's
   // distances, the hooks (~1 s)
   { id: 'LIFE', file: '_life_check.js', tier: 'core' },

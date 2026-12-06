@@ -2187,6 +2187,7 @@ self.onmessage = function (e) {
 
   W.PARKED = { staticTrio: STATIC_TRIO, staticKey, keys, specOf, capture, captureAll, place, build, stance, hitboxOf, records: REC, pending: PENDING,
                async: false, flush, whenIdle, queued: () => ASYNC.queue.length + (ASYNC.run ? 1 : 0),   // G680: the roll-out screen's door
+               fleetBusy: () => FLEET.busy,   // (EDITOR-WINS 1a: a fleet bake holds a foreign aeroplane in the editor - the edit history waits)
                LEVELS, CUT, WEAR, ready: false, boxes: false, cleanCapture: !W.__parkClean0 /* G2220: false re-opens the capture leak (the gate's negative control; ?parkclean=0) */, decodeImages, L0: false /* the interior rung, shelved: G571 */, quiet: false, trisOf, drawBoxes, exteriorMesh, cloneBlock, copyBlock,
                dupe, levelMeshes, farLevel, cutFar, isInterior, PART_L1,   // GATE PARKED drives these headless
                // G569, the baked far rungs: the dials, the unwrap, the assembly, the bake's own hook, and

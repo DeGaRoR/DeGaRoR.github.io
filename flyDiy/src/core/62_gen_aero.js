@@ -684,6 +684,44 @@ function genCoolBodyEngines(S) {
   const ks = (S.engAt || []).map((e, i) => e && (e.mount === 'nose' || e.mount === 'pusher') ? i : -1).filter(i => i >= 0);
   return ks.length ? ks : [0];
 }
+// ONE WING RADIATOR'S MOUTH, m2 (ENGINE-COOLING 5; the wing's rows, metres): the open area inside the inlet's rolled lip,
+// as tools/_cage_wing.js draws the duct - a rounded rectangle under the skin, its lower corners rounded (r = min(0.42 d,
+// 0.45 hw)), the inlet ring 0.82 of the duct's depth + 2 cm, the lip 0.84 of it less 5 mm deep and 0.94 x 0.86 of the
+// half-width wide. `W` the duct's width (radW), `H` its depth under the skin (radH). KEEP IT WITH THE DRAWING
+function genRadMouth(W, H) {
+  if (!(W > 0) || !(H > 0)) return 0;
+  const hw = 0.5 * W * 0.94 * 0.86, d = (0.82 * H + 0.02) * 0.84 - 0.005;
+  if (!(d > 0)) return 0;
+  const r = Math.max(0.005, Math.min(0.42 * d, 0.45 * hw));
+  return Math.max(0, 2 * hw * d - (2 - Math.PI / 2) * r * r);
+}
+// THE COOLING CLIMB'S SPEED (ENGINE-COOLING 5): FAR 23.1043 cools at the speed for the best rate of climb - not the
+// autopilot's 1.38 Vs, which is a light aeroplane's and put a Spitfire-alike's climb at 37 m/s (its pilot's notes climb
+// at 185 mph). The speed of the most excess power on the hot day, from the aeroplane's own thrust law (the solver's:
+// a governed propeller's disc, else Tstatic - kV2 V^2, at the climb rating and the hot day's density) and its own
+// parabolic polar (its measured L/D and aspect ratio). EAS, m/s; null when the sheet cannot say
+function genCoolVy(def) {
+  const g = def && def.params && def.params.gen, S = def && def.spec;
+  if (!g || !S || !(g.W > 0) || !(g.Sw > 0) || !(g.LD > 0) || !(g.AR > 0)) return null;
+  const EN = (S.engines && S.engines[0]) || {}, PP = S.pplant || POWERPLANTS[EN.type];
+  const eng = (PP && PP.engine) || {}, PR = (def.params && def.params.prop) || (PP && PP.prop) || {};
+  const nE = (def.params && def.params.nEngines) || 1, EF = (GEN_COOL.engines || {})[EN.type] || {};
+  const HOT = makeAtmos({ dISA: GEN_COOL.hot.dISA }), h = GEN_COOL.hot.h, rho = HOT.rho(h), sig = HOT.sigma(h);
+  const asp = eng.aspiration || 'na', crit = (asp === 'turbo' || asp === 'super') && eng.critAlt > 0 ? ATMOS_ISA.sigma(eng.critAlt) : 1;
+  const P = (eng.powerW || 0) * (EF.climbK || 1) * atmosPowerRatio(sig, asp, eng.flatK || 1, crit);
+  const D = PR.D || 1.8, Ad = Math.PI * D * D / 4;
+  const T = V => PR.cs && PR.cs.T0 > 0 && typeof genPropDiscT === 'function'
+    ? Math.min(PR.cs.T0 * rho / RHO, genPropDiscT(P, Ad, V, PR.cs.etaB, rho))
+    : Math.max(0, ((PR.Tstatic || 0) - (PR.kV2 || 0) * V * V) * rho / RHO);
+  const k = 1 / (Math.PI * 0.8 * g.AR), Vmd = Math.sqrt(2 * g.W / (rho * g.Sw)) * Math.sqrt(2 * k * g.LD);
+  let best = -Infinity, Vy = null;
+  for (let V = Math.max(5, 0.6 * Vmd); V <= 4 * Vmd; V += 0.25) {
+    const Dr = g.W / (2 * g.LD) * ((V / Vmd) * (V / Vmd) + (Vmd / V) * (Vmd / V));
+    const ex = (T(V) * nE - Dr) * V;
+    if (ex > best) { best = ex; Vy = V; }
+  }
+  return Vy != null && best > 0 ? Vy * Math.sqrt(sig) : null;
+}
 function genCoolOpen(S, k) {
   const K = GEN_COOL, cg = S.cage || {}, cw = S.cowl || {};
   const cowlOn = S.cage && S.cage.cowlOn != null ? !!+S.cage.cowlOn : cw.on !== false;
@@ -697,10 +735,13 @@ function genCoolOpen(S, k) {
   const nBody = Math.max(1, EA.filter(e => e && (e.mount === 'nose' || e.mount === 'pusher')).length);
   // the wing radiators (27 Oct): a ducted radiator's mouth under each wing (or one and an oil cooler) - the duct is drawn
   // with its exit flap, so its outlet is the duct's own; shared between the engines when there are several
-  const rm = Math.round(+cg.radMode || 0), ps = +cg.planeScale > 0 ? +cg.planeScale : 1;
-  const mouth = Math.max(0, +cg.radW || 0) * Math.max(0, +cg.radH || 0) * K.radMouth * ps * ps;
-  const oilK = Math.max(0, +cg.radOilK || 0.55);
-  const radA = rm === 1 ? 2 * mouth : rm === 2 ? mouth * (1 + oilK * oilK) : 0;
+  // (ENGINE-COOLING 5: the radiator rows are the WING's - the wing panel draws in metres (wgSpan is the span), not in the
+  // cage's planeScale'd units: the mouths were scaled by planeScale^2, 0.555 of their drawn area)
+  const rm = Math.round(+cg.radMode || 0);
+  // (ENGINE-COOLING 5: each mouth as the wing layer draws it, genRadMouth; the oil cooler is the same duct x radOilK)
+  const W0r = Math.max(0, +cg.radW || 0), H0r = Math.max(0, +cg.radH || 0), oilK = Math.max(0, +cg.radOilK || 0.55);
+  const mouth = genRadMouth(W0r, H0r);
+  const radA = rm === 1 ? 2 * mouth : rm === 2 ? mouth + genRadMouth(oilK * W0r, oilK * H0r) : 0;
   const parts = [];
   const C = S.cooling && typeof S.cooling === 'object' ? S.cooling : null;
   const n = v => Math.max(0, +v || 0);
@@ -767,7 +808,9 @@ function genCoolingOne(S, o, k) {
   if (op.kind === 'legacy') out.kind = 'measured';                // the radiators are measured whatever the cowl
   const duct = op.radA > 0 && op.radA >= op.inA;                  // the air goes through a radiator duct
   const r = duct ? K.r.duct : K.r.cowl;
-  const dT = Tamb => K.path[path].eps * (K.path[path].Tlim - Tamb);
+  // (ENGINE-COOLING 5: the engine's own coolant limit and climb rating, GEN_COOL.engines)
+  const EF = (K.engines || {})[EN.type] || {}, Tlim = EF.Tlim > 0 ? EF.Tlim : K.path[path].Tlim, climbK = EF.climbK > 0 ? EF.climbK : 1;
+  const dT = Tamb => K.path[path].eps * (Tlim - Tamb);
   // the inlet's speed: the true airspeed plus the slipstream's share (a nose inlet behind the roots), from the actuator
   // disc at the thrust eta x P / V; a pusher's inlets are ahead of it, but its prop SUCKS on the outlet (GEN_COOL.suck:
   // the pressure the air is driven by grows, the flow with its root); the ground keeps its own inflow law
@@ -794,7 +837,7 @@ function genCoolingOne(S, o, k) {
   const VC = oo.VClimb > 0 ? oo.VClimb : 30, VCr = oo.VCruise > 0 ? oo.VCruise : VC * 1.24;
   const HOT = makeAtmos({ dISA: K.hot.dISA });
   // THE ENGINE'S PASSAGES, an equivalent area (m2 at the free stream): `passages` x what its hot climb needs there
-  const h0 = air(HOT, K.hot.h, 1, VC, false);
+  const h0 = air(HOT, K.hot.h, climbK, VC, false);
   const Aeng = K.passages * h0.need / (h0.rho * h0.Vin);
   const inv2 = f => f > 0 && isFinite(f) ? 1 / (f * f) : (f === Infinity ? 0 : Infinity);
   const caseAt = (A, h, pFrac, Veas, ground) => {
@@ -829,7 +872,7 @@ function genCoolingOne(S, o, k) {
     out.at = caseAt(a.air, a.h || 0, Math.max(0, Math.min(1, +a.pFrac || 0)), Math.max(0, +a.Veas || 0), !!a.ground);
     if (oo.atOnly) return out;
   }
-  out.hot = caseAt(HOT, K.hot.h, 1, VC, false);
+  out.hot = caseAt(HOT, K.hot.h, climbK, VC, false);
   out.taxi = caseAt(HOT, K.hot.h, K.taxi.power, 0, true);
   out.cruise = caseAt(ATMOS_ISA, 0, K.cruisePower, VCr, false);
   out.Aeng = Aeng;
@@ -866,7 +909,7 @@ function ks1(S) { return genCoolBodyEngines(S).length <= 1; }
 function genCoolSummary(def) {
   const S = def && def.spec, ap = (def && def.params && def.params.ap) || {};
   if (!S || typeof genCooling !== 'function') return null;
-  const C = genCooling(S, { VClimb: ap.VClimb, VCruise: ap.VCruise });
+  const C = genCooling(S, { VClimb: genCoolVy(def) || ap.VClimb, VCruise: ap.VCruise });   // (the certificate's climb, genCoolVy)
   if (C.kind === 'legacy') return null;
   const r3 = v => Math.round(v * 1000) / 1000, r2 = v => Math.round(v * 100) / 100;
   // (ENGINE-COOLING 3: a bare engine's own figure - its heads in the wind)

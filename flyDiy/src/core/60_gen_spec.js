@@ -2237,8 +2237,17 @@ const GEN_COOL = {
   taxi: { V: 5, power: 0.2 },
   cruisePower: 0.75,
   meredith: 0.1,
-  radMouth: 0.8,
+  // (ENGINE-COOLING 5, 3 Dec: the wing radiators' mouths are measured as the wing layer DRAWS them - 62 genRadMouth -
+  // where `radMouth` 0.8 x width x depth credited them about 1.4 x the opening inside the rolled lip)
   pass: 1.0, warn: 1.15,
+  // THE ENGINE'S OWN FACTS the registry does not state (ENGINE-COOLING 5, the user 3 Dec on the Spitfire: "the wing
+  // radiators seem huge already and still don't provide the requirements"), by powerplant type:
+  //   Tlim    the coolant's climbing limit, C - a pressurised glycol engine runs far hotter than a light engine's
+  //           water: the Merlin's pilot's notes give 125 C for a climb (135 C for 5 min)
+  //   climbK  the climb rating as a share of the take-off power the registry quotes: FAR 23.1043 cools at the maximum
+  //           CONTINUOUS power, which a light engine's take-off power is; a boosted engine's take-off rating is a few
+  //           minutes' (the Merlin 66: +18 lb take-off, the +12 lb climb rating about 0.8 of it)
+  engines: { merlin66_rotol4: { Tlim: 125, climbK: 0.8 } },
   // the oil's red line, C (a light aero engine's 118 C / 245 F): the cockpit's needle reaches it at exactly enough air
   oilRed: 118,
 };

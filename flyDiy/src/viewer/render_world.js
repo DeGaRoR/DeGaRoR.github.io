@@ -1184,6 +1184,10 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       if (THREE.LOD) { obj = new THREE.LOD(); obj.addLevel(grp, 0); obj.addLevel(new THREE.Group(), reach + 730 * Math.max(0.3, big)); }
       obj.name = 'rocks:' + o.id; obj.position.set(cx, cy, cz);
       obj.userData.rockBatches = grp.userData.rockBatches;   // the repaint disposes them (a batch owns its buffers)
+      // WS-154 (PERF-LEAD 3 Dec, perf-lead-31; the walk probe: the new sites' rock fields rocks:w9-w15 composed their matrices
+      // every frame, +200 of the census's updateMatrix rise): a field never moves once built (a repaint builds a new one) - its
+      // matrices composed here once, its local compose off. Nothing of the rocks changes: their place, look and models are as built
+      obj.updateMatrixWorld(true); obj.traverse(o => { o.matrixAutoUpdate = false; });
       scene.add(keep(obj));
     }
   };
@@ -4536,7 +4540,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       if (!canBake || !IMPA.col || !IMPA.used) return null;
       const want = Math.max(1, Math.min(6, (o && o.max) || 4)), pick = [], seen = new Set();
       for (const a of ATLAS.values()) {
-        if (!a || !(a.layer >= 0) || a.refused || !a.tex || !a.key || a.series !== 'rungs' || seen.has(a.key)) continue;
+        if (!a || !(a.layer >= 0) || a.refused || !a.tex || !a.key || a.series !== 'rungs' || seen.has(a.key) || IMPA.H.held(a.layer)) continue;   // WS-171: no held (bad) sheet on the hangar's wall
         if (/dead|snag|stump|shrub|bush/i.test(a.key)) continue;    // the wall is living trees
         seen.add(a.key); pick.push(a); if (pick.length >= want) break;
       }
@@ -4622,6 +4626,15 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     };
     // no array textures to be had (the headless stub, GATE WORLDRENDER): the layers are counted, nothing allocated
     IMPA.stub = !(THREE.DataArrayTexture && renderer && renderer.initTexture);
+    // WS-171 (the user 3 Dec: 'never those polygonal trees, ever'): A LAYER IS HELD HIDDEN until its read-back says the sheet is
+    // good (imp_hold.js) - the merged meshes through the table's diameter (0: the quad collapses), the one-layer materials through
+    // one shared uLayer a layer (-1: the shaders' own collapse). No program changes: hold and release are uniform / table writes
+    IMPA.H = (typeof IMP_HOLD !== 'undefined' ? IMP_HOLD : window.IMP_HOLD).make({
+      apply: (l, shown, diam) => { if (!IMPA.tbl || diam === null) return; IMPA.tbl.image.data[l * 4 + 1] = shown ? diam : 0; IMPA.tbl.needsUpdate = true; },
+      later: (fn, ms) => setTimeout(fn, ms),
+      log: (kind, text) => { console.warn('impostor bake: ' + text);
+        try { if (typeof window !== 'undefined' && window.FLIGHT_REC && window.FLIGHT_REC.event) window.FLIGHT_REC.event(kind, null, text); } catch (e) {} },
+      retryOn: () => !(typeof window !== 'undefined' && window.FLYDIY_BAKE_RETRY === false) });
     IMPA.grow = need => {
       if (need <= IMPA.cap) return true;
       if (need > IMPA_MAX) { console.error('impostor layers: ' + need + ' wanted, ' + IMPA_MAX + ' the most'); return false; }
@@ -4674,7 +4687,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     IMPA.set = (layer, cy, diam, gain, cut, tintU, key) => {
       if (!IMPA.tbl || !(layer >= 0)) return;
       const d = IMPA.tbl.image.data, o = layer * 4;
-      d[o] = cy; d[o + 1] = diam; d[o + 2] = gain; d[o + 3] = cut;
+      d[o] = cy; d[o + 1] = IMPA.H.diamOf(layer, diam); d[o + 2] = gain; d[o + 3] = cut;   // WS-171: 0 while the layer is held
       IMPA.tintU[layer] = tintU || null;
       const o2 = (IMPA_MAX + layer) * 4;
       d[o2] = tintU ? tintU.uHue.value : 0; d[o2 + 1] = tintU ? tintU.uSat.value : 1; d[o2 + 2] = tintU ? tintU.uLight.value : 1;
@@ -4830,20 +4843,24 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // before it - 1.1 s of the Jolene roll-out's 1.4 s bake task (the uploads and links in flight). The async
       // readback (a pixel buffer and a fence, three r186) is queued at the same point in the command stream, so it
       // reads this sheet whatever is drawn into the shared target after it; the verdict lands a few frames later
-      const shout = c => { atlas.check = c; if (c && (c.cover < 0.005 || c.mean < 8))
+      // BAKE-RETRY (hotfix 39) + WS-171 HOLD (the user 3 Dec: 'never those polygonal trees, ever'): a first visit under load reads
+      // back an EMPTY or BLACK sheet (the GPU busy with the world's compiles and uploads). The layer is HIDDEN from its copy until
+      // the verdict says good (IMPA.H, imp_hold.js); a bad sheet stays hidden and is baked AGAIN into the same layer on a later
+      // quiet moment - up to 4 tries, 2 / 4 / 8 / 16 s apart - and after the last it stays hidden, never black
+      // (window.FLYDIY_BAKE_RETRY = false: no retry, still hidden)
+      let verdict, verdictDue = false;
+      const judge = l => IMPA.H.verdict(l, verdict, tries || 0, n => { try { bakeImpostorAtlasNow(src, tag, l, n); } catch (e) { console.warn('impostor bake retry:', e && e.message); } });
+      const shout = c => { atlas.check = c; verdict = c || null; if (c && (c.cover < 0.005 || c.mean < 8))
         console.error('impostor bake: ' + (tag ? tag.key + ' ' + tag.series : 'cone') + ' sheet ' +
           (c.cover < 0.005 ? 'EMPTY' : 'BLACK') + ' (drawn ' + (c.cover * 100).toFixed(2) + ' %, mean byte ' + c.mean.toFixed(1) + ')' + (tries ? ' - retry ' + tries : ''));
-        // BAKE-RETRY (the user 3 Dec: 'never those polygonal trees, ever'): a first visit under load reads back an EMPTY or
-        // BLACK sheet (the GPU busy with the world's compiles and uploads) and the far trees drew as black cards for good. A bad
-        // sheet is baked AGAIN into the same layer on a later quiet moment - up to 4 tries, 2 / 4 / 8 / 16 s apart - so the
-        // cards come right as soon as the GPU has room (window.FLYDIY_BAKE_RETRY = false: the old one-shot bake)
-        if (c && (c.cover < 0.005 || c.mean < 8) && atlas.layer >= 0 && (tries || 0) < 4 && !(typeof window !== 'undefined' && window.FLYDIY_BAKE_RETRY === false)) {
-          const n = (tries || 0) + 1;
-          setTimeout(() => { try { bakeImpostorAtlasNow(src, tag, atlas.layer, n); } catch (e) { console.warn('impostor bake retry:', e && e.message); } }, 1000 * Math.pow(2, n));
-        } };
+        if (atlas.layer >= 0) judge(atlas.layer); };
       atlas.check = null;
-      if (typeof renderer.readRenderTargetPixelsAsync === 'function' && renderer.capabilities && renderer.capabilities.isWebGL2 !== false) sheetCheckAsync(rt, N).then(shout, () => {});
-      else if (typeof renderer.readRenderTargetPixels === 'function') shout(sheetCheck(rt, N));   // the headless stub (GATE WORLDRENDER) has no readback
+      if (typeof renderer.readRenderTargetPixelsAsync === 'function' && renderer.capabilities && renderer.capabilities.isWebGL2 !== false) {
+        verdictDue = true;
+        sheetCheckAsync(rt, N).then(shout, e => { console.warn('impostor bake: read-back failed (' + (e && e.message) + '), the sheet shown unjudged'); shout(null); });
+      } else if (typeof renderer.readRenderTargetPixels === 'function') shout(sheetCheck(rt, N));   // the headless stub (GATE WORLDRENDER) has no readback
+      // the layer known (below): held till the verdict lands, judged now if it already has (the sync read-back), shown if none is due
+      const holdOrJudge = l => { if (verdict !== undefined) judge(l); else if (verdictDue) IMPA.H.pending(l); else IMPA.H.verdict(l, null, 0); };
       const swap = [];                       // pass 2: the tree's own normals
       for (const mm of meshes) { swap.push([mm, mm.material]); mm.material = normalMatFor(mm.material); }
       drawAll(rtNS);
@@ -4862,12 +4879,13 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // callers that asked it of the sheet), the materials read them through IMPA.U
       const layer = intoLayer >= 0 ? intoLayer : IMPA.take();
       if (layer < 0) { atlas.refused = true; return atlas; }
-      if (IMPA.stub) { atlas.layer = layer; atlas.tex = atlas.nrm = new THREE.DataTexture(null, 1, 1); return atlas; }   // headless: the loop ran, there is nothing to copy
+      if (IMPA.stub) { atlas.layer = layer; atlas.tex = atlas.nrm = new THREE.DataTexture(null, 1, 1); holdOrJudge(layer); return atlas; }   // headless: the loop ran, there is nothing to copy
       const at0 = new THREE.Vector3(0, 0, layer);
       renderer.copyTextureToTexture(rt.texture, IMPA.col, null, at0);
       renderer.copyTextureToTexture(rtN.texture, IMPA.nrm, null, at0);
       IMPA.dirtyMips = true;
       atlas.layer = layer; atlas.tex = IMPA.col; atlas.nrm = IMPA.nrm;
+      holdOrJudge(layer);   // WS-171: hidden till its read-back says good
       // readable by the inspector and the audit: the layer copied back into the shared
       // target and read (readRenderTargetPixels needs a framebuffer; the array has none)
       atlas.N = N;
@@ -4928,7 +4946,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     function composeCardAtlas(entries, tag) {
       if (!canBake || IMPA.stub || !IMPA.col || !THREE.InstancedBufferGeometry || !entries || !entries.length) return null;
       const sheets = new Map(); for (const a of ATLAS.values()) if (a.series === 'rungs' && a.key && a.layer >= 0) sheets.set(a.key, a);
-      const E = []; for (const e of entries) { const a = sheets.get(e.key); if (!a) return null; E.push({ e, a }); }   // a species' sheet not baked yet
+      const E = []; for (const e of entries) { const a = sheets.get(e.key); if (!a || IMPA.H.held(a.layer)) return null; E.push({ e, a }); }   // a species' sheet not baked yet, or held (WS-171: not good yet)
       // the card's sphere: every quad's (its centre height, its half diagonal), about the block's middle
       let y0 = Infinity, y1 = -Infinity; for (const { e, a } of E) { const cy = a.cy * e.s, h = a.diam * e.s / 2; y0 = Math.min(y0, cy - h); y1 = Math.max(y1, cy + h); }
       const cy = (y0 + y1) / 2; let R = 0;
@@ -5068,7 +5086,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         sh.uniforms.uCam = uCam; sh.uniforms.uSunDir = cover ? U_UP : { value: SUN };
         sh.uniforms.uNearB = cover ? U_NONEAR : uNear; sh.uniforms.uFadeW = uFadeW;
         sh.uniforms.uShadowR = farPass ? U_FARR : uShadowR;
-        if (!inst) { sh.uniforms.uCy = { value: atlas.cy }; sh.uniforms.uDiam = { value: atlas.diam }; sh.uniforms.uLayer = { value: atlas.layer };
+        if (!inst) { sh.uniforms.uCy = { value: atlas.cy }; sh.uniforms.uDiam = { value: atlas.diam }; sh.uniforms.uLayer = atlas.layer >= 0 ? IMPA.H.layerU(atlas.layer) : { value: atlas.layer };   // WS-171: the layer's shared uniform (-1 while held)
           sh.uniforms.uIGain = { value: gain || 6 }; sh.uniforms.uICut = { value: IMP_CUT[si || 0] }; }
         else sh.uniforms.uImpTbl = IMPA.U.tbl;
         sh.uniforms.uG = { value: IMP_G }; sh.uniforms.uTile = { value: IMP_TILE };
@@ -5151,7 +5169,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         if (!inst) {
           sh.uniforms.uCy = { value: atlas.cy };
           sh.uniforms.uDiam = { value: atlas.diam };
-          sh.uniforms.uLayer = { value: atlas.layer };
+          sh.uniforms.uLayer = atlas.layer >= 0 ? IMPA.H.layerU(atlas.layer) : { value: atlas.layer };   // WS-171: the layer's shared uniform (-1 while held)
           sh.uniforms.uIGain = { value: gain || 6 };
           sh.uniforms.uICut = { value: IMP_CUT[si || 0] };
           sh.uniforms.uHue = tintU ? tintU.uHue : { value: 0 };
