@@ -1,0 +1,469 @@
+{
+ "date": "2026-10-19T23:19:17.022Z",
+ "url": "http://localhost:8587/flyDiy/dev.html?world=jolene&gfx=gamer",
+ "build": "bugReports/cessnaFloats.json",
+ "variants": [
+  {
+   "variant": "ring",
+   "shots": {
+    "lake": {
+     "file": "lake_ring.png",
+     "eye": [
+      -577.1,
+      45.9,
+      -1333.6
+     ],
+     "at": [
+      -583.1,
+      38.9,
+      -1308.6
+     ],
+     "state": {
+      "mirror": true,
+      "mirrorW": 1,
+      "ringW": 1,
+      "landD": 50,
+      "hull": {
+       "on": true,
+       "w": 1,
+       "calls": 89,
+       "ms": 2.4
+      }
+     },
+     "probe": {
+      "N": 256,
+      "k": 2.154614673183678,
+      "old": {
+       "upMean": 3.166208594140484,
+       "upStd": 443.1772351373679,
+       "upCv": 139.97095325858504,
+       "sideMed": 0.08354161987304688
+      },
+      "march": {
+       "upMean": 3.162723749013138,
+       "upStd": 443.1772558553685,
+       "upCv": 140.12518671403177,
+       "sideMed": 0.08354161987304688
+      },
+      "bakeMs": {
+       "old": 0.3,
+       "march": 0.4,
+       "marchCpu": 0.2
+      },
+      "marching": true
+     },
+     "p1": "lake_ring_p1.png"
+    },
+    "o20_d1150": {
+     "file": "o20_d1150_ring.png",
+     "eye": [
+      -300.5,
+      25,
+      6658.2
+     ],
+     "at": [
+      -288.7,
+      20,
+      6630
+     ],
+     "state": {
+      "mirror": true,
+      "mirrorW": 0.5,
+      "ringW": 0.5,
+      "landD": 1150,
+      "hull": {
+       "on": false,
+       "w": 0,
+       "calls": 89,
+       "ms": 2.5
+      }
+     },
+     "probe": {
+      "N": 256,
+      "k": 2.154614673183678,
+      "old": {
+       "upMean": 3.2011242336651264,
+       "upStd": 443.1770082189642,
+       "upCv": 138.4441764422085,
+       "sideMed": 0.08354161987304688
+      },
+      "march": {
+       "upMean": 3.1943553161688087,
+       "upStd": 443.1770483573781,
+       "upCv": 138.7375556232449,
+       "sideMed": 0.08354161987304688
+      },
+      "bakeMs": {
+       "old": 0.3,
+       "march": 0.4,
+       "marchCpu": 0.2
+      },
+      "marching": true
+     },
+     "p1": "o20_d1150_ring_p1.png"
+    },
+    "dock": {
+     "file": "dock_ring.png",
+     "eye": [
+      337.8,
+      4,
+      -3662.6
+     ],
+     "at": [
+      360.5,
+      1,
+      -3661
+     ],
+     "state": {
+      "mirror": true,
+      "mirrorW": 1,
+      "ringW": 1,
+      "landD": 525,
+      "hull": {
+       "on": true,
+       "w": 1,
+       "calls": 89,
+       "ms": 2.6
+      }
+     }
+    }
+   },
+   "h0": 1.21,
+   "gfx": {
+    "preset": "gamer",
+    "build": "gamer",
+    "pv": 9,
+    "fps": 30,
+    "fpsOwn": false,
+    "ground": "far1",
+    "scale": 1,
+    "cover": "full",
+    "scenery": "full",
+    "drawDist": "vis",
+    "terrain": 1,
+    "aa": "msaa",
+    "density": 128,
+    "bands": "mid",
+    "shadows": "full",
+    "canopy": "on",
+    "rails": "on",
+    "poles": "on",
+    "glare": "on",
+    "sway": "on",
+    "mist": "land",
+    "clouds": "half",
+    "water": "simple",
+    "mirror": "auto",
+    "lighting": "sunset",
+    "tone": "cineon",
+    "exposure": 1,
+    "colour": "managed",
+    "bloom": "soft",
+    "look": "off",
+    "lens": "off",
+    "rays": "off",
+    "ao": "off",
+    "eye": "off",
+    "compositing": "linear",
+    "own": false,
+    "hw": null,
+    "town": "nearby"
+   },
+   "proto": {
+    "mode": "ring",
+    "hull": true,
+    "shadow": true,
+    "seaOff": false,
+    "ring": true
+   },
+   "where": {
+    "dock": {
+     "x": 360.5,
+     "z": -3660.99,
+     "n": {
+      "r": 500,
+      "dx": 0.9807852804032304,
+      "dz": -0.1950903220161282
+     },
+     "id": "SEA"
+    },
+    "off": {
+     "x": 360.5,
+     "z": -3660.99,
+     "n": {
+      "r": 500,
+      "dx": 0.9807852804032304,
+      "dz": -0.1950903220161282
+     }
+    },
+    "far": {
+     "x": -16.982995358949807,
+     "z": -3726.7226930852707,
+     "n": {
+      "r": 500,
+      "dx": 0.9807852804032304,
+      "dz": -0.1950903220161282
+     }
+    },
+    "lake": {
+     "x": -583.1158092447918,
+     "z": -1308.6311778198096,
+     "y": 37.9,
+     "n": {
+      "r": 60,
+      "dx": 0,
+      "dz": 1
+     }
+    },
+    "levels": {
+     "dock": 0,
+     "off": 0,
+     "far": 0,
+     "lake": 37.9
+    }
+   },
+   "places": "{\"open\":{\"x\":0,\"z\":8500,\"shore\":3260},\"dock\":{\"x\":360,\"z\":-3660,\"id\":\"SEA\",\"shore\":500},\"lake\":{\"x\":-583,\"z\":-1308,\"y\":37.9,\"shore\":60}}",
+   "lake": {
+    "x": -583.1158092447918,
+    "z": -1308.6311778198096,
+    "y": 37.9,
+    "n": {
+     "r": 60,
+     "dx": 0,
+     "dz": 1
+    }
+   }
+  },
+  {
+   "variant": "ref",
+   "shots": {
+    "lake": {
+     "file": "lake_ref.png",
+     "eye": [
+      -577.1,
+      45.9,
+      -1333.6
+     ],
+     "at": [
+      -583.1,
+      38.9,
+      -1308.6
+     ],
+     "state": {
+      "mirror": true,
+      "mirrorW": 1,
+      "ringW": 0,
+      "landD": null,
+      "hull": {
+       "on": false,
+       "w": 0,
+       "calls": 0,
+       "ms": 0
+      }
+     },
+     "probe": {
+      "N": 256,
+      "k": 2.1559686649394765,
+      "old": {
+       "upMean": 3.166169225456453,
+       "upStd": 443.17723548239866,
+       "upCv": 139.97269379008245,
+       "sideMed": 0.08348915405273437
+      },
+      "march": {
+       "upMean": 3.1626591905072163,
+       "upStd": 443.17725627779805,
+       "upCv": 140.128047185104,
+       "sideMed": 0.08348915405273437
+      },
+      "bakeMs": {
+       "old": 0.3,
+       "march": 0.5,
+       "marchCpu": 0.4
+      },
+      "marching": true
+     },
+     "p1": "lake_ref_p1.png"
+    },
+    "o20_d1150": {
+     "file": "o20_d1150_ref.png",
+     "eye": [
+      -300.5,
+      25,
+      6658.2
+     ],
+     "at": [
+      -288.7,
+      20,
+      6630
+     ],
+     "state": {
+      "mirror": true,
+      "mirrorW": 1,
+      "ringW": 0,
+      "landD": null,
+      "hull": {
+       "on": false,
+       "w": 0,
+       "calls": 0,
+       "ms": 0
+      }
+     },
+     "probe": {
+      "N": 256,
+      "k": 2.1559686649394765,
+      "old": {
+       "upMean": 3.2021483142955107,
+       "upStd": 443.1770016704291,
+       "upCv": 138.3998984968722,
+       "sideMed": 0.08348915405273437
+      },
+      "march": {
+       "upMean": 3.1950090607836685,
+       "upStd": 443.17704409902507,
+       "upCv": 138.70916659945968,
+       "sideMed": 0.08348915405273437
+      },
+      "bakeMs": {
+       "old": 0.3,
+       "march": 0.4,
+       "marchCpu": 0.2
+      },
+      "marching": true
+     },
+     "p1": "o20_d1150_ref_p1.png"
+    },
+    "dock": {
+     "file": "dock_ref.png",
+     "eye": [
+      337.8,
+      4,
+      -3662.6
+     ],
+     "at": [
+      360.5,
+      1,
+      -3661
+     ],
+     "state": {
+      "mirror": true,
+      "mirrorW": 1,
+      "ringW": 0,
+      "landD": null,
+      "hull": {
+       "on": false,
+       "w": 0,
+       "calls": 0,
+       "ms": 0
+      }
+     }
+    }
+   },
+   "h0": 1.23,
+   "gfx": {
+    "preset": "gamer",
+    "build": "gamer",
+    "pv": 9,
+    "fps": 30,
+    "fpsOwn": false,
+    "ground": "far1",
+    "scale": 1,
+    "cover": "full",
+    "scenery": "full",
+    "drawDist": "vis",
+    "terrain": 1,
+    "aa": "msaa",
+    "density": 128,
+    "bands": "mid",
+    "shadows": "full",
+    "canopy": "on",
+    "rails": "on",
+    "poles": "on",
+    "glare": "on",
+    "sway": "on",
+    "mist": "land",
+    "clouds": "half",
+    "water": "simple",
+    "mirror": "auto",
+    "lighting": "sunset",
+    "tone": "cineon",
+    "exposure": 1,
+    "colour": "managed",
+    "bloom": "soft",
+    "look": "off",
+    "lens": "off",
+    "rays": "off",
+    "ao": "off",
+    "eye": "off",
+    "compositing": "linear",
+    "own": false,
+    "hw": null,
+    "town": "nearby"
+   },
+   "proto": {
+    "mode": null,
+    "hull": false,
+    "shadow": false,
+    "seaOff": false,
+    "ring": false
+   },
+   "where": {
+    "dock": {
+     "x": 360.5,
+     "z": -3660.99,
+     "n": {
+      "r": 500,
+      "dx": 0.9807852804032304,
+      "dz": -0.1950903220161282
+     },
+     "id": "SEA"
+    },
+    "off": {
+     "x": 360.5,
+     "z": -3660.99,
+     "n": {
+      "r": 500,
+      "dx": 0.9807852804032304,
+      "dz": -0.1950903220161282
+     }
+    },
+    "far": {
+     "x": -16.982995358949807,
+     "z": -3726.7226930852707,
+     "n": {
+      "r": 500,
+      "dx": 0.9807852804032304,
+      "dz": -0.1950903220161282
+     }
+    },
+    "lake": {
+     "x": -583.1158092447918,
+     "z": -1308.6311778198096,
+     "y": 37.9,
+     "n": {
+      "r": 60,
+      "dx": 0,
+      "dz": 1
+     }
+    },
+    "levels": {
+     "dock": 0,
+     "off": 0,
+     "far": 0,
+     "lake": 37.9
+    }
+   },
+   "places": "{\"open\":{\"x\":0,\"z\":8500,\"shore\":3260},\"dock\":{\"x\":360,\"z\":-3660,\"id\":\"SEA\",\"shore\":500},\"lake\":{\"x\":-583,\"z\":-1308,\"y\":37.9,\"shore\":60}}",
+   "lake": {
+    "x": -583.1158092447918,
+    "z": -1308.6311778198096,
+    "y": 37.9,
+    "n": {
+     "r": 60,
+     "dx": 0,
+     "dz": 1
+    }
+   }
+  }
+ ]
+}

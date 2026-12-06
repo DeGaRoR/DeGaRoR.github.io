@@ -1,0 +1,142 @@
+{
+ "date": "2026-10-20T10:44:21.488Z",
+ "url": "http://localhost:8583/flyDiy/dev.html?world=jolene&gfx=gamer",
+ "build": "bugReports/cessnaFloats.json",
+ "variants": [
+  {
+   "variant": "ring",
+   "shots": {
+    "lake": {
+     "file": "lake_ring.png",
+     "eye": [
+      -577.1,
+      45.9,
+      -1333.6
+     ],
+     "at": [
+      -583.1,
+      38.9,
+      -1308.6
+     ],
+     "state": {
+      "mirror": false,
+      "mirrorW": 0,
+      "ringW": 0,
+      "landD": 50,
+      "hull": {
+       "on": true,
+       "w": 1,
+       "calls": 89,
+       "ms": 3.4
+      }
+     }
+    }
+   },
+   "h0": 1.21,
+   "gfx": {
+    "preset": "gamer",
+    "build": "gamer",
+    "pv": 9,
+    "fps": 30,
+    "fpsOwn": false,
+    "ground": "far1",
+    "scale": 1,
+    "cover": "full",
+    "scenery": "full",
+    "drawDist": "vis",
+    "terrain": 1,
+    "aa": "msaa",
+    "density": 128,
+    "bands": "mid",
+    "shadows": "full",
+    "canopy": "on",
+    "rails": "on",
+    "poles": "on",
+    "glare": "on",
+    "sway": "on",
+    "mist": "land",
+    "clouds": "half",
+    "water": "simple",
+    "mirror": "auto",
+    "lighting": "sunset",
+    "tone": "cineon",
+    "exposure": 1,
+    "colour": "managed",
+    "bloom": "soft",
+    "look": "off",
+    "lens": "off",
+    "rays": "off",
+    "ao": "off",
+    "eye": "off",
+    "compositing": "linear",
+    "own": false,
+    "hw": null,
+    "town": "nearby"
+   },
+   "proto": {
+    "mode": "ring",
+    "hull": true,
+    "shadow": true,
+    "seaOff": false,
+    "ring": true
+   },
+   "where": {
+    "dock": {
+     "x": 360.5,
+     "z": -3660.99,
+     "n": {
+      "r": 500,
+      "dx": 0.9807852804032304,
+      "dz": -0.1950903220161282
+     },
+     "id": "SEA"
+    },
+    "off": {
+     "x": 360.5,
+     "z": -3660.99,
+     "n": {
+      "r": 500,
+      "dx": 0.9807852804032304,
+      "dz": -0.1950903220161282
+     }
+    },
+    "far": {
+     "x": -16.982995358949807,
+     "z": -3726.7226930852707,
+     "n": {
+      "r": 500,
+      "dx": 0.9807852804032304,
+      "dz": -0.1950903220161282
+     }
+    },
+    "lake": {
+     "x": -583.1158092447918,
+     "z": -1308.6311778198096,
+     "y": 37.9,
+     "n": {
+      "r": 60,
+      "dx": 0,
+      "dz": 1
+     }
+    },
+    "levels": {
+     "dock": 0,
+     "off": 0,
+     "far": 0,
+     "lake": 37.9
+    }
+   },
+   "places": "{\"open\":{\"x\":0,\"z\":8500,\"shore\":3260},\"dock\":{\"x\":360,\"z\":-3660,\"id\":\"SEA\",\"shore\":500},\"lake\":{\"x\":-583,\"z\":-1308,\"y\":37.9,\"shore\":60}}",
+   "lake": {
+    "x": -583.1158092447918,
+    "z": -1308.6311778198096,
+    "y": 37.9,
+    "n": {
+     "r": 60,
+     "dx": 0,
+     "dz": 1
+    }
+   }
+  }
+ ]
+}

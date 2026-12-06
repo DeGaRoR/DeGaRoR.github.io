@@ -1,0 +1,109 @@
+{
+ "date": "2026-10-19T12:54:41.078Z",
+ "build": "bugReports/cessnaFloats.json",
+ "speed": 14,
+ "sides": [
+  {
+   "side": "before",
+   "url": "http://localhost:8586/flyDiy/dev.html?world=jolene&gfx=gamer",
+   "shots": {
+    "side": {
+     "file": "side_before.png",
+     "eye": [
+      776,
+      2.5,
+      -3288.2
+     ]
+    },
+    "rear": {
+     "file": "rear_before.png",
+     "eye": [
+      788.6,
+      5,
+      -3268.1
+     ]
+    },
+    "front": {
+     "file": "front_before.png",
+     "eye": [
+      754.8,
+      2,
+      -3301.6
+     ]
+    },
+    "close": {
+     "file": "close_before.png",
+     "eye": [
+      767.7,
+      1.5,
+      -3279.4
+     ]
+    }
+   },
+   "places": "{\"dock\":{\"x\":360,\"z\":-3660,\"id\":\"SEA\",\"shore\":500},\"lake\":{\"x\":-583,\"z\":-1308,\"y\":37.9,\"shore\":60}}",
+   "speed": 14,
+   "runS": 19.5,
+   "state": {
+    "c": [
+     760.8611127714854,
+     1.3936690398011455,
+     -3272.165457875175
+    ],
+    "fx": -0.7268081307008152,
+    "fz": -0.6868405500166591,
+    "lvl": 0
+   }
+  },
+  {
+   "side": "after",
+   "url": "http://localhost:8585/flyDiy/dev.html?world=jolene&gfx=gamer",
+   "shots": {
+    "side": {
+     "file": "side_after.png",
+     "eye": [
+      773.2,
+      2.5,
+      -3290.8
+     ]
+    },
+    "rear": {
+     "file": "rear_after.png",
+     "eye": [
+      785.8,
+      5,
+      -3270.8
+     ]
+    },
+    "front": {
+     "file": "front_after.png",
+     "eye": [
+      752,
+      2,
+      -3304.1
+     ]
+    },
+    "close": {
+     "file": "close_after.png",
+     "eye": [
+      765,
+      1.5,
+      -3282
+     ]
+    }
+   },
+   "places": "{\"dock\":{\"x\":360,\"z\":-3660,\"id\":\"SEA\",\"shore\":500},\"lake\":{\"x\":-583,\"z\":-1308,\"y\":37.9,\"shore\":60}}",
+   "speed": 14.1,
+   "runS": 20.1,
+   "state": {
+    "c": [
+     758.10855733374,
+     1.4245653578654023,
+     -3274.7574146862453
+    ],
+    "fx": -0.7287546156356229,
+    "fz": -0.6847749339671945,
+    "lvl": 0
+   }
+  }
+ ]
+}

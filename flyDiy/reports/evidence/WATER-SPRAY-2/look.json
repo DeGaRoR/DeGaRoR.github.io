@@ -1,0 +1,133 @@
+{
+ "date": "2026-10-23T15:34:22.444Z",
+ "build": "bugReports/cessnaFloats.json",
+ "speed": 14,
+ "sides": [
+  {
+   "side": "before",
+   "url": "http://localhost:8586/flyDiy/dev.html?world=jolene&gfx=gamer",
+   "shots": {
+    "side": {
+     "file": "side_before.png",
+     "eye": [
+      780.9,
+      2.5,
+      -3282.9
+     ]
+    },
+    "rear": {
+     "file": "rear_before.png",
+     "eye": [
+      793.4,
+      5,
+      -3262.8
+     ]
+    },
+    "front": {
+     "file": "front_before.png",
+     "eye": [
+      759.8,
+      2,
+      -3296.4
+     ]
+    },
+    "close": {
+     "file": "close_before.png",
+     "eye": [
+      772.6,
+      1.5,
+      -3274.2
+     ]
+    }
+   },
+   "places": "{\"dock\":{\"x\":360,\"z\":-3660,\"id\":\"SEA\",\"shore\":500},\"lake\":{\"x\":-583,\"z\":-1308,\"y\":37.9,\"shore\":60}}",
+   "speed": 14.1,
+   "runS": 12.9,
+   "state": {
+    "c": [
+     765.7446487563071,
+     1.409319598029242,
+     -3266.972802590933
+    ],
+    "fx": -0.7240902917016683,
+    "fz": -0.6897051902540627,
+    "lvl": 0
+   },
+   "frames": [
+    "frames_before_00.png",
+    "frames_before_01.png",
+    "frames_before_02.png",
+    "frames_before_03.png",
+    "frames_before_04.png",
+    "frames_before_05.png",
+    "frames_before_06.png",
+    "frames_before_07.png",
+    "frames_before_08.png",
+    "frames_before_09.png"
+   ]
+  },
+  {
+   "side": "after",
+   "url": "http://localhost:8585/flyDiy/dev.html?world=jolene&gfx=gamer",
+   "shots": {
+    "side": {
+     "file": "side_after.png",
+     "eye": [
+      780.2,
+      2.5,
+      -3283.6
+     ]
+    },
+    "rear": {
+     "file": "rear_after.png",
+     "eye": [
+      792.8,
+      5,
+      -3263.4
+     ]
+    },
+    "front": {
+     "file": "front_after.png",
+     "eye": [
+      759.1,
+      2,
+      -3297
+     ]
+    },
+    "close": {
+     "file": "close_after.png",
+     "eye": [
+      772,
+      1.5,
+      -3274.9
+     ]
+    }
+   },
+   "places": "{\"dock\":{\"x\":360,\"z\":-3660,\"id\":\"SEA\",\"shore\":500},\"lake\":{\"x\":-583,\"z\":-1308,\"y\":37.9,\"shore\":60}}",
+   "speed": 14.1,
+   "runS": 13.4,
+   "state": {
+    "c": [
+     765.0756737436818,
+     1.3947692808222805,
+     -3267.618362861296
+    ],
+    "fx": -0.7241722720888488,
+    "fz": -0.6896191125089808,
+    "lvl": 0
+   },
+   "frames": [
+    "frames_after_00.png",
+    "frames_after_01.png",
+    "frames_after_02.png",
+    "frames_after_03.png",
+    "frames_after_04.png",
+    "frames_after_05.png",
+    "frames_after_06.png",
+    "frames_after_07.png",
+    "frames_after_08.png",
+    "frames_after_09.png"
+   ]
+  }
+ ]
+}

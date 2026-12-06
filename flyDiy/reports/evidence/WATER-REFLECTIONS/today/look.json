@@ -1,0 +1,219 @@
+{
+ "date": "2026-10-23T09:34:32.642Z",
+ "url": "http://localhost:8584/flyDiy/dev.html?world=jolene&gfx=gamer",
+ "build": "bugReports/cessnaFloats.json",
+ "variants": [
+  {
+   "variant": "ref",
+   "shots": {
+    "h30_d500": {
+     "file": "h30_d500_ref.png",
+     "eye": [
+      329.9,
+      35,
+      -3661
+     ],
+     "at": [
+      360.5,
+      30,
+      -3661
+     ],
+     "state": {
+      "mirror": true,
+      "mirrorW": 1,
+      "hull": null
+     }
+    },
+    "lake": {
+     "file": "lake_ref.png",
+     "eye": [
+      -577.1,
+      45.9,
+      -1333.6
+     ],
+     "at": [
+      -583.1,
+      38.9,
+      -1308.6
+     ],
+     "state": {
+      "mirror": true,
+      "mirrorW": 1,
+      "hull": null
+     }
+    },
+    "h30_d300": {
+     "file": "h30_d300_ref.png",
+     "eye": [
+      329.9,
+      35,
+      -3661
+     ],
+     "at": [
+      360.5,
+      30,
+      -3661
+     ],
+     "state": {
+      "mirror": true,
+      "mirrorW": 1,
+      "hull": null
+     }
+    },
+    "h30_d40": {
+     "file": "h30_d40_ref.png",
+     "eye": [
+      329.9,
+      35,
+      -3661
+     ],
+     "at": [
+      360.5,
+      30,
+      -3661
+     ],
+     "state": {
+      "mirror": true,
+      "mirrorW": 1,
+      "hull": null
+     }
+    },
+    "i30_d200": {
+     "file": "i30_d200_ref.png",
+     "eye": [
+      1075.3,
+      59.1,
+      -3809.3
+     ],
+     "at": [
+      1047,
+      54.1,
+      -3797.6
+     ],
+     "state": {
+      "mirror": false,
+      "mirrorW": 0,
+      "hull": null
+     }
+    },
+    "o600_d3000": {
+     "file": "o600_d3000_ref.png",
+     "eye": [
+      -50.8,
+      605,
+      8275.6
+     ],
+     "at": [
+      -50.7,
+      600,
+      8245
+     ],
+     "state": {
+      "mirror": true,
+      "mirrorW": 0.738,
+      "hull": null
+     }
+    }
+   },
+   "h0": 1.22,
+   "gfx": {
+    "preset": "gamer",
+    "build": "gamer",
+    "pv": 9,
+    "fps": 30,
+    "fpsOwn": false,
+    "ground": "far1",
+    "scale": 1,
+    "cover": "full",
+    "scenery": "full",
+    "drawDist": "vis",
+    "terrain": 1,
+    "aa": "msaa",
+    "density": 128,
+    "bands": "mid",
+    "shadows": "full",
+    "canopy": "on",
+    "rails": "on",
+    "poles": "on",
+    "glare": "on",
+    "sway": "on",
+    "mist": "land",
+    "clouds": "half",
+    "water": "simple",
+    "mirror": "auto",
+    "lighting": "sunset",
+    "tone": "cineon",
+    "exposure": 1,
+    "colour": "managed",
+    "bloom": "soft",
+    "look": "off",
+    "lens": "off",
+    "rays": "off",
+    "ao": "off",
+    "eye": "off",
+    "compositing": "linear",
+    "own": false,
+    "hw": null,
+    "town": "nearby"
+   },
+   "proto": null,
+   "where": {
+    "dock": {
+     "x": 360.5,
+     "z": -3660.99,
+     "n": {
+      "r": 500,
+      "dx": 0.9807852804032304,
+      "dz": -0.1950903220161282
+     },
+     "id": "SEA"
+    },
+    "off": {
+     "x": 360.5,
+     "z": -3660.99,
+     "n": {
+      "r": 500,
+      "dx": 0.9807852804032304,
+      "dz": -0.1950903220161282
+     }
+    },
+    "far": {
+     "x": -16.982995358949807,
+     "z": -3726.7226930852707,
+     "n": {
+      "r": 500,
+      "dx": 0.9807852804032304,
+      "dz": -0.1950903220161282
+     }
+    },
+    "lake": {
+     "x": -583.1158092447918,
+     "z": -1308.6311778198096,
+     "y": 37.9,
+     "n": {
+      "r": 60,
+      "dx": 0,
+      "dz": 1
+     }
+    },
+    "levels": {
+     "dock": 0,
+     "off": 0,
+     "far": 0,
+     "lake": 37.9
+    }
+   },
+   "places": "{\"open\":{\"x\":0,\"z\":8500,\"shore\":3260},\"dock\":{\"x\":360,\"z\":-3660,\"id\":\"SEA\",\"shore\":500},\"lake\":{\"x\":-583,\"z\":-1308,\"y\":37.9,\"shore\":60}}",
+   "lake": {
+    "x": -583.1158092447918,
+    "z": -1308.6311778198096,
+    "y": 37.9,
+    "n": {
+     "r": 60,
+     "dx": 0,
+     "dz": 1
+    }
+   }
+  }
+ ]
+}
