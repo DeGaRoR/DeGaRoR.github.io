@@ -445,7 +445,7 @@ const pbClone = o => JSON.parse(JSON.stringify(o));
 const pbNo = (doc, why) => ({ ok: false, doc, why });
 // G3260 (ROUTES): the refusal every door gives an aeroplane locked on a route (78b_routes.js routeSign; routeEnd frees it)
 const pbOnRoute = (doc, name) => { const e = doc.fleet[name] || {};
-  return name + ' flies the route ' + (e.a || '?') + '-' + (e.b || '?') + ': end the route first (free, no penalty)'; };
+  return name + ' flies the route ' + placeWord(e.a) + ' – ' + placeWord(e.b) + ': end the route first (free, no penalty)'; };   // (WS-232: the names)
 // the hangars held at an aerodrome, sorted (the order a choice is made in)
 function playerHangarsAt(doc, aero) {
   const S = (doc && doc.sheds) || {};
@@ -640,7 +640,7 @@ function playerFits(doc, id, names, foots, opts) {
   if (names.length > sl.total)
     return { ok: false, why: id + ' has ' + sl.total + ' slot' + (sl.total === 1 ? '' : 's') + ' (' + names.length + ' asked)', P: null };
   const P = playerPack(doc, id, names, foots, opts);
-  if (P.unplaced.length) return { ok: false, why: 'no room in ' + id + ' (' + P.unplaced.map(u => u.name + ': ' + u.why).join('; ') + ')', P };
+  if (P.unplaced.length) return { ok: false, why: 'no room in ' + playerHangarWord(doc, id) + ' (' + P.unplaced.map(u => u.name + ': ' + u.why).join('; ') + ')', P };
   return { ok: true, why: '', P };
 }
 
@@ -757,16 +757,23 @@ function playerFootOfDef(def) {
 }
 
 // ---- THE PLACE, IN WORDS (the fleet popup's badge, the premises screen) -------
-// -> { kind, aero, hangar, text: 'in HOME' | 'out at w3' | 'away at Jumbo Mine',
-//      here: standing at the garage's base, wear }
+// WS-232 (the user 6 Dec: "none should remain unnamed"): a hangar's words - its own name, else its building's
+// ("the medium hangar") - at its field's name (placeWord, 01_names.js); the id stays the key, never the text
+function playerHangarWord(doc, h, world) {
+  const S = doc && doc.sheds && h ? doc.sheds[h] : null;
+  if (!S) return h ? placeWord(h, world) : '?';
+  const sh = typeof SHELLS === 'object' && SHELLS[S.shell];
+  return (S.name || 'the ' + ((sh && sh.name) || 'hangar').toLowerCase()) + ' at ' + placeWord(S.base, world);
+}
+// -> { kind, aero, hangar, text: 'in the medium hangar at Jolene AFB 13/31' | 'out at Fishing Village Strip' |
+//      'away at Copperhead Mine Street' | 'on route Cabin Strip – Fishing Village Strip' (WS-232: the names, never
+//      the ids it carried: 'in HOME', 'out at w3', 'on route w1-w3'), here: standing at the garage's base, wear }
 function playerPlace(doc, name, world) {
   const W = playerWhere(doc, name);
   if (W.kind === 'none') return { kind: 'none', aero: null, hangar: null, text: '', here: true, wear: 0 };
-  const L = (world && world.aerodromes) || [];
-  const a = L.find(x => x.id === W.aero);
-  const nm = W.kind === 'away' ? ((a && a.name) || W.aero) : W.aero;
-  const text = W.kind === 'in' ? 'in ' + W.hangar : W.kind === 'route' ? 'on route ' + (doc.fleet[name].a || '') + '-' + (doc.fleet[name].b || '')
-    : (W.kind === 'out' ? 'out at ' : 'away at ') + nm;
+  const text = W.kind === 'in' ? 'in ' + playerHangarWord(doc, W.hangar, world)
+    : W.kind === 'route' ? 'on route ' + placeWord(doc.fleet[name].a, world) + ' – ' + placeWord(doc.fleet[name].b, world)
+    : (W.kind === 'out' ? 'out at ' : 'away at ') + placeWord(W.aero, world);
   const hereBase = doc.sheds[doc.here] ? doc.sheds[doc.here].base : PREM_MAIN;
   return { kind: W.kind, aero: W.aero, hangar: W.hangar, text, here: W.aero === hereBase, wear: playerWearNow(doc, name),
            store: playerStoreWhere(doc, name).kind };     // G2690: floor | inside | outside | long | away
@@ -816,10 +823,10 @@ function playerFleetReconcile(doc, slotNames, opts) {
 function playerStore(doc, name, hangarId, foots, opts) {
   const e = doc.fleet[name], shed = doc.sheds[hangarId];
   if (!e) return pbNo(doc, name + ' is not in the fleet');
-  if (!shed) return pbNo(doc, 'no hangar ' + hangarId);
+  if (!shed) return pbNo(doc, 'no hangar ' + placeWord(hangarId));
   const W = playerWhere(doc, name);
   if (W.kind === 'route') return pbNo(doc, pbOnRoute(doc, name));
-  if (W.aero !== shed.base) return pbNo(doc, name + ' is at ' + W.aero + ': fly it to ' + shed.base + ' first');
+  if (W.aero !== shed.base) return pbNo(doc, name + ' is at ' + placeWord(W.aero) + ': fly it to ' + placeWord(shed.base) + ' first');
   if (e.hangar === hangarId && e.kind !== 'long') return { ok: true, doc, why: 'already inside' };   // (G2690: long-term comes back in)
   const why = hangarDoorWhy(shed, playerFootOf(doc, name, foots));
   if (why) return pbNo(doc, why);
@@ -909,10 +916,10 @@ function playerBringHome(doc, name, opts) {
   // (G2743) a SEND-TO names the one hangar; else the one it left, then the main hangar, then any other open one
   const cand = opts.to ? [opts.to] : [e.left, PREM_MAIN].concat(playerShedsOpen(doc));
   for (const id of cand) if (id && doc.sheds[id] && !doc.sheds[id].locked && !order.includes(id)) order.push(id);
-  if (opts.to && !order.length) return pbNo(doc, playerShedLocked(doc, opts.to) ? opts.to + ' is not yours yet' : 'no hangar ' + opts.to);
+  if (opts.to && !order.length) return pbNo(doc, playerShedLocked(doc, opts.to) ? playerHangarWord(doc, opts.to) + ' is not yours yet' : 'no hangar ' + placeWord(opts.to));
   // inside a hangar of yours already: it is home (a resident is never shuffled by this door)
   // (G2744) a send-to another hangar moves it even from inside one (or long-term in one); bring-home leaves it be
-  if (W.kind === 'in' && (!opts.to || W.hangar === opts.to)) return { ok: true, doc, kind: 'in', hangar: W.hangar, why: 'already inside ' + W.hangar };
+  if (W.kind === 'in' && (!opts.to || W.hangar === opts.to)) return { ok: true, doc, kind: 'in', hangar: W.hangar, why: 'already inside ' + playerHangarWord(doc, W.hangar) };
   const d = pbClone(doc);
   let at = null;
   for (const id of order) {
@@ -928,7 +935,7 @@ function playerBringHome(doc, name, opts) {
     : (SW.kind === 'outside' && SW.aero === homeAero && Number.isInteger(SW.slot)) ? 'outside' : pbOut(d, name, homeAero);
   playerLedger(d, 'recover', 0, name);
   if (!at && got === 'long') return { ok: true, doc: d, kind: 'in', store: 'long', hangar: d.fleet[name].hangar,
-    why: 'no slot or no room in ' + (order.join(' or ') || 'a hangar') + ', the apron full: kept long-term at ' + homeAero };
+    why: 'no slot or no room in ' + (order.map(h => playerHangarWord(d, h)).join(' or ') || 'a hangar') + ', the apron full: kept long-term at ' + placeWord(homeAero) };
   return { ok: true, doc: d, kind: at ? 'in' : 'out', store: got, hangar: at,
            why: at ? '' : 'no slot or no room in ' + (order.join(' or ') || 'a hangar') + ': stationed outside at ' + homeAero };
 }
@@ -955,14 +962,14 @@ function playerMove(doc, name, to, opts) {
   if (!PREM_STORE.kinds.includes(to.kind) || to.kind === 'away') return pbNo(doc, 'no such place: ' + to.kind);
   const W = playerStoreWhere(doc, name);
   if (W.kind === 'route') return pbNo(doc, pbOnRoute(doc, name));
-  if (W.kind === 'away') return pbNo(doc, name + ' is away at ' + W.aero + ': fly it to a base of yours, or bring it home');
+  if (W.kind === 'away') return pbNo(doc, name + ' is away at ' + placeWord(W.aero) + ': fly it to a base of yours, or bring it home');
   if (W.kind === 'none') return pbNo(doc, name + ' stands nowhere yet');
   const base = W.aero, ids = playerHangarsAt(doc, base);
   const hereB = doc.sheds[doc.here] && doc.sheds[doc.here].base === base ? doc.here : null;
   const H = to.hangar || (to.kind === 'floor' ? (hereB || ids[0]) : (W.hangar && doc.sheds[W.hangar] && to.kind !== 'outside' && W.kind !== 'outside' ? W.hangar : (hereB || ids[0])));
   if (to.kind !== 'outside') {
-    if (!doc.sheds[H]) return pbNo(doc, 'no hangar ' + H);
-    if (doc.sheds[H].base !== base) return pbNo(doc, name + ' stands at ' + base + ', ' + H + ' at ' + doc.sheds[H].base + ': fly it there first');
+    if (!doc.sheds[H]) return pbNo(doc, 'no hangar ' + placeWord(H));
+    if (doc.sheds[H].base !== base) return pbNo(doc, name + ' stands at ' + placeWord(base) + ', ' + playerHangarWord(doc, H) + ': fly it there first');
   }
   const has = Number.isInteger(to.slot);
   const same = to.kind === W.kind && (to.kind === 'outside' || W.hangar === H) && (!has || to.slot === W.slot);
@@ -976,12 +983,12 @@ function playerMove(doc, name, to, opts) {
   }
   if (to.kind === 'outside') {
     const M = playerBaseOutside(doc, base);
-    if (!M) return pbNo(doc, 'no apron at ' + base + ': no tie-down spot there');
+    if (!M) return pbNo(doc, 'no apron at ' + placeWord(base) + ': no tie-down spot there');
     const taken = pbTakenOut(doc, base, name);
-    if (has && (to.slot < 0 || to.slot >= M)) return pbNo(doc, 'the apron at ' + base + ' has slots 1-' + M);
-    if (has && taken.has(to.slot)) return pbNo(doc, 'apron slot ' + (to.slot + 1) + ' at ' + base + ' is taken');
+    if (has && (to.slot < 0 || to.slot >= M)) return pbNo(doc, 'the apron at ' + placeWord(base) + ' has slots 1-' + M);
+    if (has && taken.has(to.slot)) return pbNo(doc, 'apron slot ' + (to.slot + 1) + ' at ' + placeWord(base) + ' is taken');
     const k = has ? to.slot : pbFirstFree(taken, M);
-    if (k == null) return pbNo(doc, 'OUTSIDE at ' + base + ' is full (' + M + '/' + M + ')');
+    if (k == null) return pbNo(doc, 'OUTSIDE at ' + placeWord(base) + ' is full (' + M + '/' + M + ')');
     const d = pbClone(doc);
     if (d.fleet[name].hangar) d.fleet[name].left = d.fleet[name].hangar;
     pbOut(d, name, base, k);
@@ -989,12 +996,12 @@ function playerMove(doc, name, to, opts) {
   }
   if (to.kind === 'inside') {
     const N = playerStoreSlots(doc, H).inside;
-    if (!N) return pbNo(doc, H + ' has no inside slot (a ' + (doc.sheds[H].shell || 'club') + ' shed: its floor, the apron and long-term)');
+    if (!N) return pbNo(doc, playerHangarWord(doc, H) + ' has no inside slot (its floor, the apron and long-term)');
     const taken = pbTakenIn(doc, H, name);
-    if (has && (to.slot < 0 || to.slot >= N)) return pbNo(doc, H + ' has inside slots 1-' + N);
-    if (has && taken.has(to.slot)) return pbNo(doc, 'inside slot ' + (to.slot + 1) + ' of ' + H + ' is taken');
+    if (has && (to.slot < 0 || to.slot >= N)) return pbNo(doc, playerHangarWord(doc, H) + ' has inside slots 1-' + N);
+    if (has && taken.has(to.slot)) return pbNo(doc, 'inside slot ' + (to.slot + 1) + ' of ' + playerHangarWord(doc, H) + ' is taken');
     const k = has ? to.slot : pbFirstFree(taken, N);
-    if (k == null) return pbNo(doc, 'INSIDE ' + H + ' is full (' + N + '/' + N + ')');
+    if (k == null) return pbNo(doc, 'INSIDE ' + playerHangarWord(doc, H) + ' is full (' + N + '/' + N + ')');
     const door = hangarDoorWhy(doc.sheds[H], foot(name));
     if (door) return pbNo(doc, door);
     const F = playerFits(doc, H, playerResidents(doc, H).filter(n => n !== name).concat([name]), opts.foots, opts);
@@ -1104,7 +1111,8 @@ function playerStoreView(doc, hangarId) {
     if (W.kind === 'floor') { if (!floor) floor = n; else long.push(n); continue; }
     if (W.kind === 'inside' && Number.isInteger(W.slot) && W.slot < N && !ins[W.slot]) ins[W.slot] = n; else others.push(n);
   }
-  return { aero, hangar: id, shell: shed.shell || 'club', floor, inside: { N, slots: ins }, outside: { M, slots: outs }, long, others, routes };
+  // (WS-232: + words, what a screen calls this hangar: 'the medium hangar at Jolene AFB 13/31' - the ids stay keys)
+  return { aero, hangar: id, words: playerHangarWord(doc, id), shell: shed.shell || 'club', floor, inside: { N, slots: ins }, outside: { M, slots: outs }, long, others, routes };
 }
 
 // THE DRAWN RESIDENTS of a building (the garage's L2 props beside the stand, WORKS-COZY): its INSIDE slots in slot
@@ -1179,7 +1187,7 @@ function plotPlaced(aero, plot, L) {
 function playerAcquire(doc, aero, plotId, shell, tenure) {
   const O = BASE_OFFERS[aero], P = O && O.plots[plotId];
   if (!P) return pbNo(doc, 'nothing to hold at ' + aero + ' / ' + plotId);
-  if (doc.sheds[plotId]) return pbNo(doc, plotId + ' is already yours');
+  if (doc.sheds[plotId]) return pbNo(doc, playerHangarWord(doc, plotId) + ' is already yours');
   if (!P.shells.includes(shell) || !SHELLS[shell] || SHELLS[shell].status !== 'live')
     return pbNo(doc, 'a ' + shell + ' does not stand on ' + plotId);
   // G-COST (G2230): no running costs - a hangar is bought, never rented
@@ -1187,7 +1195,7 @@ function playerAcquire(doc, aero, plotId, shell, tenure) {
   // GQ4 (G2230): the main hangar and at most two side hangars
   const sides = playerSideIds(doc);
   if (plotId !== PREM_MAIN && sides.length >= PREM_SIDE_MAX)
-    return pbNo(doc, 'two side hangars are held already (' + sides.join(', ') + '): release one first');
+    return pbNo(doc, 'two side hangars are held already (' + sides.map(h => playerHangarWord(doc, h)).join(', ') + '): release one first');
   tenure = 'own';
   const price = plotPrice(aero, plotId, shell);
   const cost = price;
@@ -1245,7 +1253,7 @@ function playerWideHangar(doc, foot) {
 }
 function playerRelease(doc, hangarId) {
   const shed = doc.sheds[hangarId];
-  if (!shed) return pbNo(doc, 'no hangar ' + hangarId);
+  if (!shed) return pbNo(doc, 'no hangar ' + placeWord(hangarId));
   if (hangarId === PREM_MAIN) return pbNo(doc, 'the main hangar is the workshop: it cannot go');
   const inside = playerResidents(doc, hangarId);
   if (inside.length) return pbNo(doc, hangarId + ' is not empty: ' + inside.join(', '));
@@ -1295,7 +1303,7 @@ function pbNextShed(shed, change) {
 }
 function playerUpgrade(doc, hangarId, change, opts) {
   const shed = doc.sheds[hangarId];
-  if (!shed) return pbNo(doc, 'no hangar ' + hangarId);
+  if (!shed) return pbNo(doc, 'no hangar ' + placeWord(hangarId));
   change = change || {};
   if (change.shell && (!SHELLS[change.shell] || SHELLS[change.shell].status !== 'live')) return pbNo(doc, 'no shell ' + change.shell);
   const O = BASE_OFFERS[shed.base], P = O && O.plots[hangarId];
@@ -1332,7 +1340,7 @@ function playerSendTo(doc, name, hangarId, opts) {
   return playerBringHome(doc, name, Object.assign({}, opts || {}, { to: hangarId }));
 }
 function playerGoTo(doc, hangarId) {
-  if (!doc.sheds[hangarId]) return pbNo(doc, 'no hangar ' + hangarId);
+  if (!doc.sheds[hangarId]) return pbNo(doc, 'no hangar ' + placeWord(hangarId));
   if (doc.sheds[hangarId].locked) return pbNo(doc, hangarId + ' is not yours yet');
   const d = pbClone(doc);
   d.here = hangarId;

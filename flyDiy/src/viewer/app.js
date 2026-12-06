@@ -11381,7 +11381,8 @@
     // hangars other than the one it is in (71_ playerShedsOpen), and the free, instant move there (71_ playerSendTo)
     sendTargets: n => { if (typeof playerShedsOpen !== 'function') return [];
       const d = playerLoad(), W = playerWhere(d, n);
-      return playerShedsOpen(d).filter(id => !(W.kind === 'in' && W.hangar === id)).map(id => ({ id, base: d.sheds[id].base, main: id === 'HOME' })); },
+      return playerShedsOpen(d).filter(id => !(W.kind === 'in' && W.hangar === id)).map(id => ({ id, base: d.sheds[id].base, main: id === 'HOME',
+        words: typeof playerHangarWord === 'function' ? playerHangarWord(d, id) : null })); },   // (WS-232: the Send-to list's words)
     sendTo: (n, id) => { try { const r = playerSendTo(playerLoad(), n, id, { foots: storeFoots(n) });
       if (r.ok && r.doc !== playerLoad()) { player = r.doc; playerSave(); storeChanged(); }
       return { ok: !!r.ok, why: r.why || '' }; } catch (e) { return { ok: false, why: String((e && e.message) || e) }; } },
@@ -18739,7 +18740,10 @@
     // held (flightBases(world, doc), ruling gp1), and the line becomes a select once two hangars are held - picking one
     // moves the garage there (playerGoTo, instant: the Kerbal switch). The sandbox holds HOME alone: the same line.
     const hangarWords = (b, h, d) => (h === 'HOME' && b.id === 'HOME') ? b.hangar
-      : (d.sheds[h] && d.sheds[h].name) || ('the ' + (((typeof SHELLS === 'object' && SHELLS[d.sheds[h] && d.sheds[h].shell]) || {}).name || 'hangar').toLowerCase() + (h !== b.id ? ' (' + h + ')' : ''));
+      : (d.sheds[h] && d.sheds[h].name) || ('the ' + (((typeof SHELLS === 'object' && SHELLS[d.sheds[h] && d.sheds[h].shell]) || {}).name || 'hangar').toLowerCase() + hangarNth(b, h));
+    // WS-232 (the user 6 Dec): a second hangar at one base was told apart by its plot id ('(HOME.2)'); now by its place in
+    // the base's own list of hangars - ' (the second)', ' (the third)'; the first and a base's only hangar add nothing
+    const hangarNth = (b, h) => { const i = (b.hangars || []).indexOf(h); return i > 0 ? ' (the ' + (['second', 'third', 'fourth', 'fifth'][i - 1] || (i + 1) + 'th') + ')' : ''; };
     const baseRows = {};                 // what each host's base row is (GATE UISMOKE reads it: FLYDIY_ROUTE.baseRow)
     const routeBuild = (host, where) => {
       if (!host) return;
