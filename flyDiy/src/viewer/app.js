@@ -112,6 +112,7 @@
     } };
   if (typeof window !== 'undefined') window.PREMISES_EDITOR = PREM;
   const SHOT = { on: false };             // G255: screenshot mode (see shotSet)
+  const PHOTO = { on: false, fov: 46, ax: 0, ay: 0, prev: null };   // G1260: photo mode (see photoSet)
   const $ = id => document.getElementById(id);
 
   const canvas = $('c');
@@ -409,6 +410,7 @@
     }
     camera.position.set(x, y, z);
     camera.lookAt(target);
+    if (PHOTO.on && (PHOTO.ax || PHOTO.ay)) photoAim();   // G1260: the subject off centre
   }
 
   // ---- prefs, and the player's own document --------------------------------
@@ -9352,7 +9354,7 @@
   }
   shotBack.onclick = () => shotSet(false);
   window.addEventListener('keydown', e => {
-    if (SHOT.on && e.key === 'Escape') { shotSet(false); e.preventDefault(); e.stopImmediatePropagation(); }
+    if (SHOT.on && e.key === 'Escape') { if (PHOTO.on) photoSet(false); else shotSet(false); e.preventDefault(); e.stopImmediatePropagation(); }
   }, true);
   window.SHOT_MODE = { enter: () => shotSet(true), exit: () => shotSet(false),
                        get on() { return SHOT.on; } };
@@ -9432,8 +9434,13 @@
             .map(p => ({ label: p[1], value: p[0] })),
           o => o.value === aaP.tier(), o => aaP.setTier(o.value));
       }
+      // G1260: THE PHOTO MODE - the flight held, the interface off, the orbit or the free camera and a long lens
+      if (!flSetupOn) {
+        flRow(body, 'photo');
+        flPills(body, [{ label: 'photo mode', value: 'photo' }], () => PHOTO.on, () => photoSet(true));
+      }
       flNote(body, 'Cockpit is the pilot eye the editor already flies — one ' +
-                   'control, both screens.');
+                   'control, both screens. Photo mode (V) holds the flight for a picture; Esc gives it back.');
     },
     // G760: THE SCREEN - the interface's own options: the frame rate (G441, live while the section is open;
     // it rode GRAPHICS), the fps meter (G620, flight_recorder.js) and the render alone (G255: it rode `camera`)
@@ -10357,6 +10364,171 @@
   }, { passive: false, capture: true });
   if (typeof window !== 'undefined') window.HEAD_CAM = headCam;
   // ---- end HEADCAM ---------------------------------------------------------
+  // ---- PHOTO MODE (G1260, CELEBRATION) ---------------------------------------
+  // The user: "a photo mode like the garage would be cool". It is the garage's render alone (SHOT_MODE, G255:
+  // body.shot, both interface layers off, Esc back) with what a picture of a flight needs on top of it:
+  // - THE FLIGHT HELD: the Pause button's own pause (running off, userPaused on: the solver, the pilot and the
+  //   world's clocks stop - FLYDIY_HELD), so the water, the clouds and the prop hold for as long as the framing takes;
+  // - THE ORBIT OR THE FREE CAMERA (DEVCAM), and the cockpit where the build has an eye;
+  // - A LENS, 8..90 deg (the flight's slider stops at 28): in the orbit a lens change walks the eye out or in so the
+  //   aeroplane keeps its size in the frame - the photographer's long lens, which is what compresses the coast behind
+  //   it - and the arrows put the aeroplane off centre (the eye TURNS, it does not move: a thirds point, the horizon
+  //   where the picture wants it; 0 centres it). The wheel is the orbit's distance (out to 2 km, past the flight's 120 m).
+  // One faint bar (the camera, the lens, the way back) fades after 2.5 s without the mouse and comes back with it.
+  // V or VIEW > camera > `photo mode` enters (V steps aside if the player bound it to a control); V or Esc leaves,
+  // and leaving puts back every one of: the run or the pause, the framing, the orbit's pose, the free camera's and the
+  // head's pose, the field of view, the open flyout. While it is off, nothing below runs but the V key's test.
+  const PHOTO_FOV = [8, 90], PHOTO_DIST_MAX = 2000;
+  const photoBar = document.createElement('div');
+  photoBar.id = 'photoBar'; photoBar.hidden = true;
+  photoBar.innerHTML = '<b>photo</b><span class="pbCams">' +
+    ['orbit', 'free', 'cockpit'].map(m => '<button type="button" data-m="' + m + '">' + m + '</button>').join('') +
+    '</span><label>lens <input type="range" min="' + PHOTO_FOV[0] + '" max="' + PHOTO_FOV[1] + '" step="1"><i></i></label>' +
+    '<span class="pbHint">drag turns · wheel distance · − / = lens · arrows frame · 0 centres</span>' +
+    '<button type="button" class="pbBack" title="Bring the flight and the interface back (Esc)">↩ back · esc</button>';
+  document.body.appendChild(photoBar);
+  const pbFov = photoBar.querySelector('input'), pbFovV = photoBar.querySelector('i');
+  let photoTimer = 0;
+  function photoAvail() {
+    return FL.ready && !inGarage && !flSetupOn && !rollHold && !raBusy && !PREM.open &&
+           !(window.SCENERY && window.SCENERY.on);
+  }
+  function photoAim() {     // placeCamera's last word: turn the eye so the CG lands at (ax, ay) of the half-frame
+    const tv = Math.tan(camera.fov * Math.PI / 360), th = tv * camera.aspect;
+    camera.rotateY(Math.atan(PHOTO.ax * th));
+    camera.rotateX(-Math.atan(PHOTO.ay * tv));
+  }
+  function photoSync() {
+    pbFov.value = String(Math.round(PHOTO.fov)); pbFovV.textContent = Math.round(PHOTO.fov) + '°';
+    for (const b of photoBar.querySelectorAll('.pbCams button')) {
+      b.classList.toggle('on', b.dataset.m === cam.mode);
+      if (b.dataset.m === 'cockpit') b.hidden = !!flEyeWhy();
+    }
+  }
+  function photoFov(v) {
+    v = Math.max(PHOTO_FOV[0], Math.min(PHOTO_FOV[1], +v || PHOTO.fov));
+    if (cam.mode === 'orbit' && Math.abs(v - PHOTO.fov) > 1e-6)     // the aeroplane keeps its size: the eye steps back
+      distT = Math.max(ORBIT_MIN, Math.min(PHOTO_DIST_MAX, distT * Math.tan(PHOTO.fov * Math.PI / 360) / Math.tan(v * Math.PI / 360)));
+    PHOTO.fov = v;
+    camera.fov = v; camera.updateProjectionMatrix();
+    photoSync();
+    return v;
+  }
+  function photoCam(m) {     // a framing pick that keeps the director's cuts and the photo lens
+    if (m === 'cockpit' && flEyeWhy()) return;
+    directorPick = true;
+    try { if (cam.mode !== m) flCamMode(m); } finally { directorPick = false; }
+    camera.fov = PHOTO.fov; camera.updateProjectionMatrix();
+    photoSync();
+  }
+  function photoOrbit(a, e, d) {     // the rig's (and the wheel's) pose, the near plane following the distance in
+    if (cam.mode !== 'orbit') photoCam('orbit');
+    if (a != null) az = azT = a;
+    if (e != null) el = elT = e;
+    if (d != null) dist = distT = Math.max(0.3, Math.min(PHOTO_DIST_MAX, d));
+    flReveal = 0;
+    setNear(distT < 3 ? Math.max(0.06, distT * 0.2) : CAM_NEAR);
+  }
+  function photoWake() {
+    photoBar.classList.add('awake');
+    clearTimeout(photoTimer);
+    photoTimer = setTimeout(() => photoBar.classList.remove('awake'), 2500);
+  }
+  function photoSet(on) {
+    on = !!on;
+    if (PHOTO.on === on || (on && !photoAvail())) return PHOTO.on;
+    const bP = $('bPause');
+    if (on) {
+      PHOTO.prev = { running, userPaused, mode: cam.mode, fov: cam.fov, fly: flyOpen, near: camera.near,
+                     orbit: [az, el, dist, azT, elT, distT], reveal: flReveal,
+                     dev: [devCam.pos.x, devCam.pos.y, devCam.pos.z, devCam.yaw, devCam.pitch, devCam.speed],
+                     head: [headCam.yaw, headCam.pitch],
+                     pause: [bP.textContent, bP.classList.contains('on')] };
+      PHOTO.on = true;
+      if (running) { running = false; userPaused = true; bP.textContent = 'Run'; bP.classList.add('on'); }
+      if (INP && INP.releaseAll) INP.releaseAll();      // a key held into the mode must not stay down under it
+      shotSet(true);                                     // the interface off, the flyout closed (G255)
+      document.body.classList.add('photo');
+      shotBack.hidden = true;                            // the photo bar is the way back here
+      photoBar.hidden = false;
+      PHOTO.fov = cam.fov; PHOTO.ax = PHOTO.ay = 0;
+      if (cam.mode !== 'orbit' && cam.mode !== 'free') {
+        photoCam('orbit');
+        if (PHOTO.prev.mode !== 'cockpit') { const o = PHOTO.prev.orbit; az = azT = o[0]; el = elT = o[1]; dist = distT = o[2]; }
+      }
+      photoFov(PHOTO.fov);
+      photoWake();
+    } else {
+      const p = PHOTO.prev;
+      PHOTO.on = false; PHOTO.ax = PHOTO.ay = 0;
+      clearTimeout(photoTimer);
+      photoBar.hidden = true; photoBar.classList.remove('awake');
+      document.body.classList.remove('photo');
+      shotSet(false);
+      directorPick = true;
+      try { if (cam.mode !== p.mode) flCamMode(p.mode); } finally { directorPick = false; }
+      [az, el, dist, azT, elT, distT] = p.orbit; flReveal = p.reveal;
+      devCam.pos.x = p.dev[0]; devCam.pos.y = p.dev[1]; devCam.pos.z = p.dev[2]; devCam.yaw = p.dev[3]; devCam.pitch = p.dev[4]; devCam.speed = p.dev[5];
+      headCam.yaw = p.head[0]; headCam.pitch = p.head[1];
+      setNear(p.near);
+      cam.fov = p.fov; camera.fov = cam.fov; camera.updateProjectionMatrix();
+      running = p.running; userPaused = p.userPaused;
+      bP.textContent = p.pause[0]; bP.classList.toggle('on', p.pause[1]);
+      if (p.fly) flyOpenSet(p.fly);
+      PHOTO.prev = null;
+    }
+    return PHOTO.on;
+  }
+  // the V key, and the mode's own keys: in the capture phase, after DEVCAM's and HEADCAM's (their movement keys win
+  // under the free camera and the cockpit), and every other key stops here - the flight is held, nothing is flown
+  function photoKeyFree(e) {
+    if (e.ctrlKey || e.altKey || e.metaKey || e.repeat || e.isComposing) return false;
+    const t = e.target;
+    if (t && typeof t.closest === 'function' && t.closest('input, select, textarea, [contenteditable]')) return false;
+    if (INP && INP.listening && INP.listening()) return false;
+    try { if (INP && JSON.stringify(INP.profile().bindings).indexOf('"KeyV"') >= 0) return false; } catch (err) {}
+    return true;
+  }
+  window.addEventListener('keydown', e => {
+    if (!PHOTO.on) {
+      if (e.code === 'KeyV' && photoKeyFree(e) && photoAvail()) { photoSet(true); e.preventDefault(); e.stopImmediatePropagation(); }
+      return;
+    }
+    const k = e.code || '';
+    if (/^F\d+$/.test(k)) return;                        // the browser's own (F11 full screen, F12)
+    if (k === 'Escape' || k === 'KeyV') { if (!e.repeat) photoSet(false); }
+    else if (k === 'Minus' || k === 'NumpadSubtract') photoFov(PHOTO.fov * 1.06);
+    else if (k === 'Equal' || k === 'NumpadAdd') photoFov(PHOTO.fov / 1.06);
+    else if (k === 'ArrowLeft' || k === 'ArrowRight') PHOTO.ax = Math.max(-0.8, Math.min(0.8, PHOTO.ax + (k === 'ArrowRight' ? 0.04 : -0.04)));
+    else if (k === 'ArrowUp' || k === 'ArrowDown') PHOTO.ay = Math.max(-0.8, Math.min(0.8, PHOTO.ay + (k === 'ArrowUp' ? 0.04 : -0.04)));
+    else if (k === 'Digit0' || k === 'Numpad0') PHOTO.ax = PHOTO.ay = 0;
+    photoWake();
+    e.preventDefault(); e.stopImmediatePropagation();
+  }, true);
+  window.addEventListener('keyup', e => {
+    if (PHOTO.on && !/^F\d+$/.test(e.code || '')) e.stopImmediatePropagation();
+  }, true);
+  window.addEventListener('pointermove', () => { if (PHOTO.on) photoWake(); });
+  // the wheel: the orbit's distance past the flight's 120 m (it would clamp a long lens's 400 m back to 120), the
+  // cockpit's lens (HEADCAM's wheel writes the saved field of view); the free camera keeps its speed wheel
+  window.addEventListener('wheel', e => {
+    if (!PHOTO.on || e.target !== $('c')) return;
+    if (cam.mode === 'orbit') photoOrbit(null, null, distT * (1 + e.deltaY * 0.001));
+    else if (cam.mode === 'cockpit') photoFov(PHOTO.fov * (1 + e.deltaY * 0.0008));
+    else return;
+    photoWake();
+    e.preventDefault(); e.stopImmediatePropagation();
+  }, { passive: false, capture: true });
+  for (const b of photoBar.querySelectorAll('.pbCams button')) b.onclick = () => photoCam(b.dataset.m);
+  pbFov.oninput = () => photoFov(+pbFov.value);
+  photoBar.querySelector('.pbBack').onclick = () => photoSet(false);
+  // the rigs' handle (the CELEBRATION shots): enter / exit, the lens, the orbit's pose, the framing, the camera
+  window.PHOTO_MODE = { enter: () => photoSet(true), exit: () => photoSet(false), get on() { return PHOTO.on; },
+                        fov: v => (v == null ? PHOTO.fov : photoFov(v)), orbit: photoOrbit, cam: photoCam,
+                        aim: (x, y) => { PHOTO.ax = +x || 0; PHOTO.ay = +y || 0; return [PHOTO.ax, PHOTO.ay]; },
+                        state: () => ({ on: PHOTO.on, fov: PHOTO.fov, ax: PHOTO.ax, ay: PHOTO.ay, mode: cam.mode,
+                                        az, el, dist, running, userPaused, near: camera.near }) };
+  // ---- end PHOTO MODE --------------------------------------------------------
   let flHdg0 = 0, flYawRate = 0, flEyeLoc = null, flEyeSrc = null;
   const hyP = new THREE.Vector3(), hyV = new THREE.Vector2();   // the hybrid's point and drawing buffer (FLOWN_BAKE.nearT)
   function flCamMode(m) {
@@ -10374,8 +10546,9 @@
     flApplyFov();
   }
   function flApplyFov() {
-    if (inGarage || camera.fov === cam.fov) return;   // B8: the shed's field of view is its own (garageFov); the flight's applies in flight
-    camera.fov = cam.fov; camera.updateProjectionMatrix();
+    const f = PHOTO.on ? PHOTO.fov : cam.fov;         // G1260: the photo mode's lens is its own (never saved)
+    if (inGarage || camera.fov === f) return;   // B8: the shed's field of view is its own (garageFov); the flight's applies in flight
+    camera.fov = f; camera.updateProjectionMatrix();
   }
   // NO PILOT, NO COCKPIT — the same question the editor's `interior` preset
   // asks, of the same published object. It also needs the SNAPSHOT, because

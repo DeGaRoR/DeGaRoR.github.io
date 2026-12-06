@@ -697,6 +697,33 @@ try {
     console.log('skip to line-up: ' + Math.hypot(cg[0] - c0[0], cg[2] - c0[2]).toFixed(0) + ' m from the taxi to the hold, pilot in ' + ph + ', the button stands down');
   }
 
+  // ---- THE PHOTO MODE (G1260): the flight held, the interface off, the orbit and a long lens; leaving puts back
+  // every one of the run, the framing, the orbit's pose, the field of view and the classes
+  {
+    const W = sandbox.window, PM = W.PHOTO_MODE, P = W.FLIGHT_PROBE, B = els.__body, cam3 = P.camera();
+    if (!PM) throw new Error('PHOTO_MODE is not published (G1260)');
+    const s0 = PM.state(), o0 = JSON.stringify(P.cam()), fov0 = cam3.fov, cls0 = B.classList.toString(), pz0 = els.bPause.textContent;
+    if (s0.on) throw new Error('the photo mode is on at boot');
+    if (!PM.enter()) throw new Error('the photo mode refused to enter in flight');
+    const s1 = PM.state();
+    if (s1.running) throw new Error('the photo mode did not hold the flight');
+    if (!B.classList.contains('shot') || !B.classList.contains('photo')) throw new Error('the photo mode left the interface on (body: ' + B.classList.toString() + ')');
+    if (s1.mode !== 'orbit' && s1.mode !== 'free') throw new Error('the photo mode framed ' + s1.mode + ', not the orbit or the free camera');
+    const d1 = P.cam().distT;
+    PM.fov(s1.fov / 2);
+    if (Math.abs(cam3.fov - s1.fov / 2) > 1e-9) throw new Error('the lens did not reach the camera (' + cam3.fov + ')');
+    if (s1.mode === 'orbit' && !(P.cam().distT > d1 * 1.9)) throw new Error('the long lens did not walk the eye back (' + d1 + ' -> ' + P.cam().distT + ')');
+    PM.fov(4); if (cam3.fov !== 8) throw new Error('the lens is not held to 8..90 deg (' + cam3.fov + ')');
+    PM.aim(0.3, -0.2); PM.orbit(1.1, 0.05, 420); PM.cam('orbit');   // (the free camera's enter reads performance.now: not in this stub)
+    PM.exit();
+    const s2 = PM.state();
+    if (s2.on || B.classList.contains('photo') || B.classList.contains('shot')) throw new Error('the photo mode did not leave');
+    if (s2.running !== s0.running || s2.userPaused !== s0.userPaused) throw new Error('leaving the photo mode did not put the run back');
+    if (s2.mode !== s0.mode || JSON.stringify(P.cam()) !== o0 || cam3.fov !== fov0 || s2.near !== s0.near) throw new Error('leaving the photo mode did not put the camera back (' + s2.mode + ' ' + JSON.stringify(P.cam()) + ' fov ' + cam3.fov + ')');
+    if (B.classList.toString() !== cls0 || els.bPause.textContent !== pz0) throw new Error('leaving the photo mode did not put the interface back');
+    console.log('photo mode: held, interface off, ' + s1.mode + ', lens 8..90 with the eye walked back; left with the run, the camera and the classes as they were');
+  }
+
   // ---- THE RAILS (G760, the Jolene playtest §3): five items, folds, DEV behind a toggle, nothing lost --------
   // Walked through the rail's own census (FLYDIY_RAIL.census: the item built with every fold open, nothing saved):
   // every item builds without a section throwing, holds the sections it declares, and reaches the controls the
@@ -720,7 +747,7 @@ try {
     // what each item must reach (a row or a pill each) - one or more per old item, and the moved rows
     const WANT = {
       fly: ['from', 'to', 'taxi out', 'taxi graph', 'glide slopes', 'engine', 'lever', 'thrust', 'sync levers', 'the pilot', 'map the controls…'],
-      view: ['field of view', 'level horizon', 'lead the turn', 'free', 'small', 'show', 'large', 'north up', 'the three', 'frame rate', 'fps meter', 'screenshot'],
+      view: ['field of view', 'level horizon', 'lead the turn', 'free', 'small', 'show', 'large', 'north up', 'the three', 'frame rate', 'fps meter', 'screenshot', 'photo mode'],
       sky: ['outside air', 'density altitude', 'wind', 'gusts', 'time of day', 'world'],
       graphics: ['preset'].concat(G.OPTIONS.map(o => o.label)),
       dev: ['physics', 'enter the test mode', 'the WORLD rail', 'flight log', 'save log', 'previous session', 'the F8 panel'],

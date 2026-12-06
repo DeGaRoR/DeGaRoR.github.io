@@ -1127,6 +1127,32 @@ body.shot #c { margin-left:0 !important; width:100% !important; cursor:grab; }
 #shotBack:hover { opacity:1; }
 #shotBack[hidden] { display:none; }
 
+/* ---- PHOTO MODE (G1260) ------------------------------------------------
+   The flight's render alone, held (app.js photoSet over shotSet): the
+   overlays body.shot does not reach go too (the fps meter, the F8 panel),
+   and one faint bar is the camera, the lens and the way back - gone after
+   2.5 s without the mouse, so the picture has nothing on it. */
+body.photo #fpsMeter, body.photo #devPanel, body.photo #shotBack { visibility:hidden !important; }
+body.photo #c { cursor:grab; }
+#photoBar { position:fixed; left:50%; bottom:18px; transform:translateX(-50%); z-index:9999;
+  display:flex; align-items:center; gap:12px; padding:7px 10px 7px 14px;
+  font:500 12px/1 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif; color:#fff;
+  background:rgba(0,0,0,.32); border:1px solid rgba(255,255,255,.28); border-radius:999px;
+  backdrop-filter:blur(3px); opacity:0; transition:opacity .4s ease; white-space:nowrap; }
+#photoBar.awake, #photoBar:hover { opacity:1; transition-duration:.15s; }
+#photoBar[hidden] { display:none; }
+#photoBar b { font-weight:600; letter-spacing:.06em; text-transform:uppercase; font-size:11px; }
+#photoBar .pbCams { display:flex; gap:4px; }
+#photoBar button { font:inherit; color:#fff; background:transparent; border:1px solid rgba(255,255,255,.35);
+  border-radius:999px; padding:5px 10px; cursor:pointer; }
+#photoBar button.on { background:rgba(255,255,255,.88); color:#111; }
+#photoBar button[hidden] { display:none; }
+#photoBar label { display:flex; align-items:center; gap:6px; }
+#photoBar input { width:120px; }
+#photoBar i { font-style:normal; min-width:3ch; text-align:right; }
+#photoBar .pbHint { opacity:.7; }
+@media (max-width:760px) { #photoBar .pbHint { display:none; } }
+
 #wsUI[hidden] { display:none; }
 
 @media (prefers-reduced-motion:reduce) {
