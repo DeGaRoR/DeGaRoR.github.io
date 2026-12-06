@@ -321389,3 +321389,13 @@ rejected on the ready, now flies).
 - The worker mirror's attach() (sim_link: its overrides read the view captured at attach) was NOT changed: no view swap was
   found on this path; SEAPLANES-LAND's WS-161 token rule untouched.
 - With claude/ready/pilotpage-legs-1 (the stale cards) this is the gate's whole repair; the headed GPU run confirms it.
+
+
+## READY claude/ready/pilotpage-rig-2 (PILOT, 3 Dec 2026) - GATE PILOTPAGE: the floatplane's start question (on pilotpage-rig-1)
+- The headed L40V run (3 Dec 00:26-00:48, wt-t43 f6320ab06): floats_expert still "the sim stopped advancing (30 s wall at t 0.0,
+  phase ROLL)". For a floatplane (or a tow start) the garage's #edRoll opens #edLaunch, "Start from: On the water / From the
+  trailer", and the rig answered nothing. tour_real.js and rollout_perf.js now answer what the game highlights (button.pri: the
+  water unless the trailer is wanted). Headless on master's export with it: the Cessna on floats rolled out at Greywater Dock
+  ("where": water), its sim advancing (ROLL, 14.8 m/s at t 11).
+- The same run's other judge legs: cabin_expert PASS, metal_expert PASS; cub_expert FAIL (the page 508 m off node's track,
+  the touchdown 0.5 m apart: page and node departed HOME differently) - under investigation, master vs L40V.
