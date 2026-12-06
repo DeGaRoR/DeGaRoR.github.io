@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 8d8ac7c823a73f1d
+// body-sha256: 72dafa20f332e28c
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -28185,6 +28185,11 @@ const SERVO_GAINS = {
   // G3800 (TAILWHEELS): the toe brakes as THE steer while the tailwheel castors (groundSteer): per unit of the heading
   // law's rudder demand, and its cap
   brakeCastK: 1.0, brakeCastMax: 0.8, brakeCastD: 3.0,
+  // GEAR-TAXI a2: ...UNSATURATED: full brake (brakeCastMax) at brakeCastE rad (60 deg) of heading error, the rate term brakeCastTd s,
+  // full below brakeCastV0 m/s of ground speed, none by half VTailUp; the rudder catches the fork within brakeCatchE rad
+  brakeCastE: 1.05, brakeCastTd: 0.8, brakeCastV0: 3.0, brakeCatchE: 0.26,
+  // GEAR-TAXI a4: no toe brake past the rudder's stop on a taildragger's tail-down roll under this fraction of VTailUp
+  brakeDVTail: 0.5,
   // G1937 (PILOT-ONE, for DMG-DAMP): the water-step entry - kP x waterStepK on the water with the hull on the step
   // (tail up); 1 today (no change), DAMP's only pilot gain (0.6 once the solver's rigid-rotation damper is gone)
   waterStepK: 1,
@@ -28694,7 +28699,16 @@ function makeServos(sim, def, opts) {
     // ladder, 4 m/s from +z): the tail up at 10 m/s, the rudder on its 0.95 stop from 11 m/s, the nose swung 40 deg (ENGINE-
     // TORQUE's reaction torque; off: 15 deg) and the wheels left 34.6 deg off - past the plaque's 30; with the toe brake 18.6
     // deg, the limit 3.5 -> 4.0 m/s. Not on the water (no brakes) nor at idle (a roll-out's own law)
-    if (FT.groundP1D && !onWater && onG > 0 && (c.thr || 0) > 0.5) {
+    // GEAR-TAXI a4 (the Chinook off Jolene's HOME, A0-GEAR's trace 29 Nov): ...NOT IN A TAILDRAGGER'S SLOW TURN. The roll
+    // began 84 deg off its line, the rudder on its stop at full power: this brake (0.30) turned the turn into a BRAKED
+    // PIVOT at 0.3-1.5 m/s, the tail dragged past the pawl's 35 deg arc and the wheel broke out at 1.4 s; at 3-4.7 m/s
+    // it turned the nose at 0.48 rad/s, twice what the wheel steers, and broke it out again. Tail down under brakeDVTail
+    // of VTailUp a taildragger turns on its steerable wheel and the wash, never on a locked main (G3077's crosswind case
+    // is the tail-up roll's, unchanged). ...ONLY IN A TURN (GATE TOUR 6, 1 Dec: the user's Cub off East Point, lined up within
+    // a few degrees, full power at 0.6 m/s: the guard took the toe brake's 0.19 that held the start of the roll, the tail
+    // wheel broke out at 1.5 s and the Cub looped 30 deg at 6.3 m/s). Within brakeCatchE of the line the roll keeps G3077
+    const pivot = !trike && !tailUp && (S.Vg ?? V) < g('brakeDVTail') * g('VTailUp') && Math.abs(e) > g('brakeCatchE');
+    if (FT.groundP1D && !onWater && onG > 0 && (c.thr || 0) > 0.5 && !pivot) {
       const over = Math.abs(-kP * e - kD * S.eR - S.gI) - drMax;
       if (over > 0) { c.brakeD = clamp(Math.sign(-kP * e - kD * S.eR - S.gI) * g('brakeDK') * over, -g('brakeDMax'), g('brakeDMax')); S.bdOn = true; }
       else if (S.bdOn) { c.brakeD = 0; S.bdOn = false; }
@@ -28705,8 +28719,25 @@ function makeServos(sim, def, opts) {
     // differential brake as well as the rudder, at any power. Not one line runs while the wheel steers
     { const tws = o.twState;
       if (tws && (tws[0] === 1 || tws[1] === 1) && FT.groundP1D && !onWater && onG > 0 && !tailUp) {
-        const u = -kP * e - kD * S.eR;
-        c.brakeD = clamp(g('brakeCastK') * u, -g('brakeCastMax'), g('brakeCastMax')); S.bdOn = true;
+        // GEAR-TAXI a2: ...ON ITS OWN UNSATURATED LAW. The heading law's demand (kP 3.8 at walking speed: 7 deg saturated it)
+        // slammed +-0.8 bang-bang: the Chinook's heading overshot -84 -> +43 -> -25 deg, breaking out again at each swing,
+        // and the Student (lag) never converged - the take-off rejected (A0-GEAR's trace). Now: full brake at brakeCastE
+        // (60 deg: at 30 the castoring Student still swept +-170 deg) of error, damped by the yaw rate (brakeCastTd s), and faded out with speed (full under brakeCastV0, none
+        // by half VTailUp: by then the rudder flies the tail). And the pilot CATCHES THE FORK: near the line, the rudder
+        // sets the steering arm on the castoring fork, so the pawl drops in (30_solver twLine: |fork - arm| < E)
+        const Vg = S.Vg ?? V, v0 = g('brakeCastV0'), v1 = Math.max(v0 + 0.5, 0.5 * g('VTailUp'));
+        const fade = clamp((v1 - Vg) / (v1 - v0), 0, 1);
+        const u = -(e + g('brakeCastTd') * S.eR) / g('brakeCastE');
+        c.brakeD = clamp(g('brakeCastMax') * u, -g('brakeCastMax'), g('brakeCastMax')) * fade; S.bdOn = true;
+        const q = tws[0] === 1 ? 0 : 1, fk = o.twAng && o.twAng[q];
+        // ...ONLY A FORK THE ARM CAN MEET (GATE SKIS' Carbon Cub, 1 Dec: its tail ski castored to 1.1-1.35 rad, past the arm's
+        // 0.5 x drMax: the catch only held the rudder full over the wrong way, the nose swung out of the line, the line-up
+        // hold took the power and the Cub stood in the powder 25 s). A fork beyond twSteer * drMax + E is left alone and the
+        // rudder stays on the heading law, as before the catch. ...AND ONLY ON A TAXI'S POWER (GATE TOUR 6, 1 Dec: the user's
+        // Cub's wheel broke out 0.5 s into a full-power roll off East Point; the catch set the rudder on the swinging fork,
+        // -0.63 -> +0.28 in 0.5 s, and the Cub looped 30 deg at 5.5 m/s; on the heading law the rudder held -0.25 and the pawl
+        // dropped back in). Over half throttle the rudder flies the heading
+        if ((c.thr || 0) <= 0.5 && fade > 0 && fk != null && Math.abs(e) < g('brakeCatchE') && TW.steer > 0 && Math.abs(fk) < TW.steer * drMax + TW_SCOTT.E) c.dr = clamp(fk / TW.steer, -drMax, drMax);
       } }
     if (FT.xwBank && F) {
       // AILERON INTO THE WIND (2026-09-08, 43): a bank bias the level-wing
@@ -30056,7 +30087,7 @@ function makePilot(sim, def, world, opts) {
   // back to the air's numbers. (SV.IthMax / SV.IthMaxT / SV.IthGain)
   // G381: the flare's own inner-loop gains (P up, rate damping down) — the
   // cruise loop moved 1 deg in 3 s at idle, which is no flare at all (SV.pitchK / SV.pitchDK)
-  let lineHold = false, lineOkT = 0;   // G2829: the ROLL's line-up hold (a high-thrust taildragger)
+  let lineHold = false, lineOkT = 0, lineThr = null;   // G2829: the ROLL's line-up hold (a high-thrust taildragger)
   let thRest = null, thrRoll = 0, taxiXT = 0, taxiSRem = 0, tailUpNow = false;
   // G630: AN ANGLE'S RATE IS THE RATE OF A WRAPPED DIFFERENCE. The heading
   // errors live in (-pi, pi]; differenced raw, an error that crosses +-pi
@@ -30074,7 +30105,7 @@ function makePilot(sim, def, world, opts) {
   // (sampled once a departure, VPROFILE.topAt); the enroute plan's reactive guard engaged / its count
   let toAccelDone = false, toHoldH = null, depC = null, vpReact = false, toLowT = 0, flcI = 0, flcTh = null, flcVt = null, flcOn = false, flcSet = false, flcSetT = 0, flcRelax = 0;
   let slopeCaptured = false, finalT0 = 0, committed = false, cardAcc = null;
-  let stabT = 0, stabVf = null, stabSf = 0, stabIn = false, stabAbP = null, stabLowT = 0;   // (SLOPE-POWER: the height off the slope a step ago, the time low and not closing)   // G2460: the stabilised approach's dwell, its filters, past the gate
+  let stabT = 0, stabVf = null, stabSf = 0, stabIn = false, stabAbP = null, stabLowT = 0, stabRegT = 1e9, stabSfP = null;   // (SLOPE-POWER: the height off the slope a step ago, the time low and not closing)   // G2460: the stabilised approach's dwell, its filters, past the gate
   let stabPk = 0, stabWhy = null;                              // G2460: this final's longest dwell and its reason (the tolerated, named)
   let starvedSaid = false, glideTo = null, glideHdg = 0;      // G435: the forced landing
   let gcirc = null, glideKind = null, unpowT = 0, powerT = 0;   // TOW-LAUNCH: the glider's circuit (GLIDE); the unpowered watch
@@ -32149,7 +32180,8 @@ function makePilot(sim, def, world, opts) {
           // the heading kinematically"), and a castoring taildragger's heading is a dynamic, unstable one (its CG behind
           // the mains): undamped, the DC-3 circled on its own stand. Not one line runs while the wheel steers
           { const tws = sim.out && sim.out.twState;
-            if (tws && (tws[0] === 1 || tws[1] === 1) && !BX.on)
+            // (GEAR-TAXI a7: and a LIGHT lockable's locked wheel too - the pin in, the corners are the brakes')
+            if (tws && (tws[0] === 1 || tws[1] === 1 || (TWLK && (tws[0] === 2 || tws[1] === 2) && (sim.totalM || 0) <= (A.twLockHeavyM ?? 3000))) && !BX.on)
               c.brakeD = Math.max(-SERVO_GAINS.brakeCastMax, Math.min(SERVO_GAINS.brakeCastMax,
                 SERVO_GAINS.brakeCastK * (SEL.dr - SERVO_GAINS.brakeCastD * SV.eR) / 0.85)); }
           break;
@@ -32863,8 +32895,25 @@ function makePilot(sim, def, world, opts) {
     // G3800 (TAILWHEELS): THE TAILWHEEL LOCK (a lockable wheel's; FAA-H-8083-3 and the DC-3's own checklist: unlocked to
     // taxi, locked for the take-off and the landing). In for the runway and the air, out on the taxiways, the stand and
     // the line-up's turn; the pin drops in once the castoring wheel trails straight (30_solver twLine)
-    if (TWLK) c.twLock = (ap.phase === 'DEPART' || ap.phase === 'TAXI' || ap.phase === 'LINEUP' || ap.phase === 'STOP'
-                          || ap.phase === 'HOLD' || ap.phase === 'STOPPED') ? 0 : 1;
+    // GEAR-TAXI a7: ...ON A LIGHT AEROPLANE, LOCKED TO TAXI TOO. The STOL Chinook (350 kg, lockable) taxied unlocked from
+    // its first metre: a free castor on a light tail, the brakes its only steer at walking speed - it pivoted in place,
+    // the fork at +-77..90 deg, castoring 231 s of 243 (FLAGSHIP's node proof, 29 Nov). Unlocked only for the corners,
+    // it never locked again (the fork of a pivoting tail never trails within the pin's 7 deg): under twLockHeavyM the pin
+    // stays in for the whole taxi and comes out only for a pivot (BX), back in once the follower's rudder has stayed
+    // under twRelockDr for 1 s; the corners are the toe brakes' (the TAXI law below). The DC-3 class keeps its crews'
+    // checklist (unlocked on the taxiways)
+    if (TWLK) {
+      const taxiPh = ap.phase === 'DEPART' || ap.phase === 'TAXI' || ap.phase === 'LINEUP' || ap.phase === 'STOP'
+                     || ap.phase === 'HOLD' || ap.phase === 'STOPPED';
+      if (!taxiPh) { c.twLock = 1; ap.twUnl = false; ap.twOkT = 0; }
+      else if ((sim.totalM || 0) > (A.twLockHeavyM ?? 3000)) c.twLock = 0;
+      else {
+        const dem = Math.abs((AF.sel && AF.sel.dr) || 0);
+        if (BX.on) { ap.twUnl = true; ap.twOkT = 0; }
+        else if (ap.twUnl) { ap.twOkT = dem < (A.twRelockDr ?? 0.2) ? (ap.twOkT || 0) + dt : 0; if (ap.twOkT > 1) ap.twUnl = false; }
+        c.twLock = ap.twUnl ? 0 : 1;
+      }
+    }
     // G1938 (PILOT-ONE, the user: "No autopilot manages to turn sharp for a 180 degrees. Most planes should allow
     // for almost static turn, which is required for small landing strips ... turning at the end of a 1 way strip").
     // THE PIVOT: what a taildragger pilot does where the wheels cannot steer the turn - stopped, full rudder toward
@@ -33676,14 +33725,41 @@ function makePilot(sim, def, world, opts) {
           // 15 s (13.9 before G3800). On a short field the brakes hold through the ramp (shortTO below), so it costs no run
           const capR = (!trike && !sim.hydro && STATIC_TW > (A.lineupTW ?? 0.30) && V < (A.VTailUp ?? 0)) ? Math.min(GP.cap, 0.3) : GP.cap;
           if (rollS0 === null) { lineHold = false; lineOkT = 0; thrRoll = Math.min(thrRoll, capR); }
-          if (!trike && !sim.hydro && STATIC_TW > (A.lineupTW ?? 0.30) && V < (A.VTailUp ?? 0)) {
-            if (!lineHold && Math.abs(e) > 0.26) { lineHold = true; lineOkT = 0; }
+          // GEAR-TAXI a1: ...EVERY TAILDRAGGER ON WHEELS, NOT ONLY OVER T/W 0.30. The Chinook (under it) began its roll at
+          // Jolene's HOME 84 deg off the line and made the turn at FULL power: a braked pivot, the tailwheel broke out at
+          // 1.4 s and the castoring swings (-84 -> +43 -> -25 deg) rejected the Student's take-off (A0-GEAR's trace, 29 Nov)
+          // (armed from a near-stop only, under lineArmV: the Student Chinook's lagged rudder let the nose swing 34 deg at
+          // 10 m/s, the hold re-armed there and cut the power - and with it the wash the rudder needed: it broke out.
+          // The high-thrust ones above lineupTW keep G2829's arming anywhere under VTailUp)
+          // (and only a tail wheel that STEERS - the Scott steerable or a lockable: the motor gliders' monowheel on its skid,
+          // a fixed wheel, cannot make a taxi-speed turn - the Archaeopteryx and the LS4 stood and rejected (GATE ARCHETYPES))
+          const hiTW = STATIC_TW > (A.lineupTW ?? 0.30);
+          const twSteers = def.refs && def.refs.tw >= 0 && (def.params.twSteer || 0) > 0 && (def.params.twMode || 1) <= 2;
+          if (!trike && !sim.hydro && V < (A.VTailUp ?? 0)) {
+            if (!lineHold && Math.abs(e) > 0.26 && (hiTW || (twSteers && Vg < (A.lineArmV ?? 3)))) { lineHold = true; lineOkT = 0; lineThr = null; }
             if (lineHold) {
               lineOkT = Math.abs(e) < 0.09 ? lineOkT + dt : 0;
               if (lineOkT > 1) lineHold = false;
             }
           } else lineHold = false;
-          if (lineHold) { capT = Math.min(capT, Math.max(0.2, (A.lineTaxiTW ?? 0.15) / STATIC_TW)); phaseT = 0; }
+          // (...and for those, AT TAXI SPEED: lineTaxiTW over a low T/W is no taxi power - the Chinook held 0.59 and ran to
+          // 7 m/s still turning, where the Student's lag looped it; and a fixed setting does not move a ski in powder (GATE
+          // SKIS' Carbon Cub stood 25 s). The throttle governs the ground speed to lineHoldV, from the old setting up)
+          // (G2829's high-thrust hold keeps its fixed setting - but A HOLD THAT CANNOT MOVE THE AEROPLANE CANNOT LINE IT UP: the
+          // ski Carbon Cub, 17 deg off in powder at 0.35, stood at 0.09 m/s for 25 s, the tail ski unable to turn it unmoving
+          // (GATE SKIS, 1 Dec). Stuck under lineStuckV, the setting rises at lineStuckK a second until it moves; on a hard
+          // field the aeroplane passes lineStuckV in a fraction of a second and the setting is G2829's)
+          if (lineHold && hiTW) {
+            if (lineThr === null) lineThr = Math.max(0.2, (A.lineTaxiTW ?? 0.15) / STATIC_TW);
+            if (Vg < (A.lineStuckV ?? 0.5)) lineThr = Math.min(GP.cap, lineThr + (A.lineStuckK ?? 0.1) * dt);
+            capT = Math.min(capT, lineThr);
+          }
+          else if (lineHold) {
+            if (lineThr === null) lineThr = Math.min(GP.cap, Math.max(0.2, (A.lineTaxiTW ?? 0.15) / Math.max(0.05, STATIC_TW)));
+            lineThr = clamp(lineThr + (A.lineHoldK ?? 0.3) * ((A.lineHoldV ?? 2.5) - Vg) * dt, 0.1, GP.cap);
+            capT = Math.min(capT, lineThr);
+          }
+          if (lineHold) phaseT = 0;
           thrRoll = capR < 1
             ? Math.min(capT, Math.max(thrRoll, capR) + (1 - capR) / (A.thrRampS ?? 2) * dt)
             : capT;
@@ -34489,7 +34565,7 @@ function makePilot(sim, def, world, opts) {
           if (!N || N.name === 'FINAL') {
             ap.trackHold = true; ap.dirX = 1;
             slopeCaptured = false; finalT0 = ap.t; SV.thrC = A.thrAppr; deF = SV.aDe;
-            stabT = 0; stabVf = null; stabIn = false; stabPk = 0; stabWhy = null; stabAbP = null; stabLowT = 0;   // G2460: a new final is judged afresh
+            stabT = 0; stabVf = null; stabIn = false; stabPk = 0; stabWhy = null; stabAbP = null; stabLowT = 0; stabRegT = 1e9; stabSfP = null;   // G2460: a new final is judged afresh
             finalLevel = null;                    // G381: latched on entry
             go('FINAL');
           } else go(N.name);
@@ -34834,11 +34910,18 @@ function makePilot(sim, def, world, opts) {
             // accepted up to the gate's hard 1,000 fpm (sinkMax), over highRegainH (30 m) of the ground; under it the gate's own
             // limits. The Chinook Student, 35 m high on 02/20's final, slipped it down at 3.2 m/s and went round at 76 m for it
             const highRegain = above > 0 && aglG > (A.highRegainH ?? 30) && abDot < -0.1 && stabSf <= S.sinkMax;
+            // WS-109 (ws109-final-2, the Chinook Student onto 02/20, 2 Dec): ...AND THE SINK THAT RECAPTURED IT IS TAKEN OFF, NOT
+            // GONE ROUND FOR. Slipped down from 8 m high at the slope's -4.3, the Student (decisionK 0.5: one second) reached the
+            // slope still sinking 3.0 m/s against 2.54 and went round at 69 m. For regainArrestS (6 s) after the regain the sink
+            // is not judged while it is coming off (and under sinkMax); the height off the slope is judged as before
+            const sfDot = stabSfP == null ? 0 : (stabSf - stabSfP) / Math.max(dt, 1e-3); stabSfP = stabSf;
+            stabRegT = highRegain ? 0 : stabRegT + dt;
+            const regArrest = !highRegain && stabRegT < (A.regainArrestS ?? 6) && sfDot < 0 && stabSf <= S.sinkMax;
             let why = null;
             for (const k in lim) {
               const r = have[k] / lim[k];
               if (r > R.worst[k]) R.worst[k] = Math.round(r * 100) / 100;
-              if (r > 1 && !why && !(k === 'dev' && (rcHigh || lowRegain || highRegain)) && !(k === 'sink' && highRegain)) why = k === 'vLo' ? 'slow ' + stabVf.toFixed(1) + ' m/s for ' + (iasF + tVAdapt).toFixed(1)
+              if (r > 1 && !why && !(k === 'dev' && (rcHigh || lowRegain || highRegain)) && !(k === 'sink' && (highRegain || regArrest))) why = k === 'vLo' ? 'slow ' + stabVf.toFixed(1) + ' m/s for ' + (iasF + tVAdapt).toFixed(1)
                 : k === 'vHi' ? 'fast ' + stabVf.toFixed(1) + ' m/s for ' + (iasF + tVAdapt).toFixed(1)
                 : k === 'dev' ? (above > 0 ? 'high ' : 'low ') + Math.abs(above).toFixed(0) + ' m on the slope'
                 : k === 'sink' ? 'sinking ' + stabSf.toFixed(1) + ' m/s'
@@ -34998,7 +35081,10 @@ function makePilot(sim, def, world, opts) {
           // G970: ...AND UNDER THE FLOOR (1.15 Vs0, the power's) THE ARRIVAL IS
           // FIRM: 1.0 m/s. Held to 0.7 on power the C172-alike floated 7 s from
           // 10 m and touched at 1.04 Vs0; asked 1.0 there it arrives at 1.07-1.09
-          const sinkF = Math.max((A.flareSink ?? 0.35) + 0.35 * clamp((1.15 * vr - V) / (0.10 * vr), 0, 1),
+          // WS-109 (ws109-final-2, 2 Dec): ...AND ON A HIGH THRUST LINE THE HOLD-OFF ASKS 0.1 LESS (flareSinkHT): nothing floats it,
+          // so the ask is the touch plus the hand's lag - the Chinook touched at 0.94 (Expert) and 1.05 m/s (the Student, who flares
+          // late by design) against the user's "well under 1 m/s"
+          const sinkF = Math.max((A.flareSink ?? (highThrust ? (A.flareSinkHT ?? 0.25) : 0.35)) + 0.35 * clamp((1.15 * vr - V) / (0.10 * vr), 0, 1),
                                  !highThrust && V < (A.flareFloorK ?? 1.15) * (sheetOf() && sheetOf().Vs0 ? sheetOf().Vs0 : vr / 0.99) ? 1.0 : 0);
           // WS-109: ...BUT NOT ON A HIGH THRUST LINE. The floor is the power's (the float G970 measured was a float on the assist's
           // 0.40); a high thrust line has no assist (the cap 0, below), so nothing floats it - and the 1.0 asked of a sink flown at

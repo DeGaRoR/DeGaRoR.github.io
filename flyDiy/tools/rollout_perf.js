@@ -507,7 +507,9 @@ const pct = (a, p) => { if (!a.length) return 0; const f = a.slice().sort((x, y)
   const tRoll = Date.now(), clickAt = await ev('performance.now()');
   // G1117: ONE press - the bar's (#bGo), else the first visible 'Roll out' (#edRoll, the editor's, says it too: clicking
   // both started the roll-out and then SKIPPED its shot with the second press - every run before G1117 measured a skipped shot)
-  await ev("(()=>{const g=document.getElementById('bGo');const l=[...document.querySelectorAll('button')].filter(b=>/roll out/i.test(b.textContent)&&b.offsetParent);const b=g&&g.offsetParent&&/roll out/i.test(g.textContent)?g:l[0];if(b)b.click();return l.length;})()");
+  // PILOTPAGE (2 Dec): THE GARAGE'S VERB FIRST - #edRoll (START-CHOOSER, 13 Nov: it reads 'Fly' in the sandbox, #bGo hidden in the
+  // garage): the press found no 'roll out' and the page stayed in the shed ('no report read')
+  await ev("(()=>{const g=document.getElementById('bGo');const l=[...document.querySelectorAll('button')].filter(b=>/roll out/i.test(b.textContent)&&b.offsetParent);const v=document.getElementById('edRoll');const b=v&&v.offsetParent?v:g&&g.offsetParent&&/roll out/i.test(g.textContent)?g:l[0];if(b)b.click();return l.length;})()");
   // the roll-out screen: wait for the overlay to go (the reveal)
   let bs = '', installed = false;
   for (let i = 0; i < 400; i++) {
