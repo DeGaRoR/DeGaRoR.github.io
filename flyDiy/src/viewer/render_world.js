@@ -1184,6 +1184,10 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       if (THREE.LOD) { obj = new THREE.LOD(); obj.addLevel(grp, 0); obj.addLevel(new THREE.Group(), reach + 730 * Math.max(0.3, big)); }
       obj.name = 'rocks:' + o.id; obj.position.set(cx, cy, cz);
       obj.userData.rockBatches = grp.userData.rockBatches;   // the repaint disposes them (a batch owns its buffers)
+      // WS-154 (PERF-LEAD 3 Dec, perf-lead-31; the walk probe: the new sites' rock fields rocks:w9-w15 composed their matrices
+      // every frame, +200 of the census's updateMatrix rise): a field never moves once built (a repaint builds a new one) - its
+      // matrices composed here once, its local compose off. Nothing of the rocks changes: their place, look and models are as built
+      obj.updateMatrixWorld(true); obj.traverse(o => { o.matrixAutoUpdate = false; });
       scene.add(keep(obj));
     }
   };

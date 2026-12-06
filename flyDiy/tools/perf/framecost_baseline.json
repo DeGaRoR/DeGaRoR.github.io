@@ -35,8 +35,8 @@
      "draws.total": 1097,
      "tris.other": 34,
      "tris.main": 22692000,
-     "three.updateMatrixWorld": 13795.5,
-     "three.updateMatrix": 4538,
+     "three.updateMatrixWorld": 10269.5,
+     "three.updateMatrix": 4277,
      "cb.onBeforeRender": 4,
      "cb.onAfterRender": 2,
      "three.frustumTests": 1336,
@@ -75,8 +75,8 @@
      "draws.total": 1173,
      "tris.other": 32,
      "tris.main": 21913010,
-     "three.updateMatrixWorld": 13874,
-     "three.updateMatrix": 4552,
+     "three.updateMatrixWorld": 10349.5,
+     "three.updateMatrix": 4294,
      "cb.onBeforeRender": 4,
      "cb.onAfterRender": 2,
      "three.frustumTests": 1376,
@@ -297,8 +297,8 @@
      "draws.total": 1105,
      "tris.other": 34,
      "tris.main": 22822489,
-     "three.updateMatrixWorld": 14377,
-     "three.updateMatrix": 5915,
+     "three.updateMatrixWorld": 10851.5,
+     "three.updateMatrix": 5653,
      "cb.onBeforeRender": 4,
      "cb.onAfterRender": 2,
      "three.frustumTests": 1335,
@@ -336,8 +336,8 @@
      "draws.total": 1202,
      "tris.other": 32,
      "tris.main": 22040785,
-     "three.updateMatrixWorld": 14455,
-     "three.updateMatrix": 5928,
+     "three.updateMatrixWorld": 10930.5,
+     "three.updateMatrix": 5670,
      "cb.onBeforeRender": 4,
      "cb.onAfterRender": 2,
      "three.frustumTests": 1382,
@@ -506,7 +506,7 @@
     "rollout:click/bytes.bufferData": 147664,
     "rollout:click/bytes.uniforms": 386614648,
     "rollout:click/draws.total": 1072073,
-    "rollout:click/links": 7,
+    "rollout:click/links": 3,
     "rollout:click/three.updateMatrixWorld": 2524962,
     "rollout:click/three.frustumTests": 258783,
     "rollout:click/world.terrainH": 5811,
@@ -522,92 +522,6 @@
     "rollout:landing/world.grHeight": 131944
    }
   }
- },
- "namedRed": {
-  "note": "THE RE-BASELINE OF 2 DEC (PERF-LEAD, A0-approved): these rows are held at their count BEFORE a rise that is named and open, so the gate stays red on them until it is fixed or accepted - never absorbed by --update (re-apply them after an --update until they close)",
-  "rows": [
-   {
-    "build": "cub",
-    "key": "stand/three.updateMatrixWorld",
-    "baseline": 13795.5,
-    "now": 16538,
-    "rise": 2742.5,
-    "ws": "WS-154",
-    "why": "the new sites' static objects not frozen (scenery-ship-24/30, L40T): +20 % matrix updates a frame - FIX: freeze them (render_premises freezeStatic)"
-   },
-   {
-    "build": "cub",
-    "key": "taxi/three.updateMatrixWorld",
-    "baseline": 13874,
-    "now": 16615.5,
-    "rise": 2741.5,
-    "ws": "WS-154",
-    "why": "the new sites' static objects not frozen (scenery-ship-24/30, L40T): +20 % matrix updates a frame - FIX: freeze them (render_premises freezeStatic)"
-   },
-   {
-    "build": "cub",
-    "key": "stand/three.updateMatrix",
-    "baseline": 4538,
-    "now": 5114,
-    "rise": 576,
-    "ws": "WS-154",
-    "why": "the new sites' static objects not frozen (scenery-ship-24/30, L40T): +20 % matrix updates a frame - FIX: freeze them (render_premises freezeStatic)"
-   },
-   {
-    "build": "cub",
-    "key": "taxi/three.updateMatrix",
-    "baseline": 4552,
-    "now": 5131,
-    "rise": 579,
-    "ws": "WS-154",
-    "why": "the new sites' static objects not frozen (scenery-ship-24/30, L40T): +20 % matrix updates a frame - FIX: freeze them (render_premises freezeStatic)"
-   },
-   {
-    "build": "cessna",
-    "key": "stand/three.updateMatrixWorld",
-    "baseline": 14377,
-    "now": 17119.5,
-    "rise": 2742.5,
-    "ws": "WS-154",
-    "why": "the new sites' static objects not frozen (scenery-ship-24/30, L40T): +20 % matrix updates a frame - FIX: freeze them (render_premises freezeStatic) (the cub's measured rise: the same world objects)"
-   },
-   {
-    "build": "cessna",
-    "key": "taxi/three.updateMatrixWorld",
-    "baseline": 14455,
-    "now": 17196.5,
-    "rise": 2741.5,
-    "ws": "WS-154",
-    "why": "the new sites' static objects not frozen (scenery-ship-24/30, L40T): +20 % matrix updates a frame - FIX: freeze them (render_premises freezeStatic)"
-   },
-   {
-    "build": "cessna",
-    "key": "stand/three.updateMatrix",
-    "baseline": 5915,
-    "now": 6491,
-    "rise": 576,
-    "ws": "WS-154",
-    "why": "the new sites' static objects not frozen (scenery-ship-24/30, L40T): +20 % matrix updates a frame - FIX: freeze them (render_premises freezeStatic)"
-   },
-   {
-    "build": "cessna",
-    "key": "taxi/three.updateMatrix",
-    "baseline": 5928,
-    "now": 6507,
-    "rise": 579,
-    "ws": "WS-154",
-    "why": "the new sites' static objects not frozen (scenery-ship-24/30, L40T): +20 % matrix updates a frame - FIX: freeze them (render_premises freezeStatic)"
-   },
-   {
-    "build": "cub",
-    "key": "boot/rollout:click/links",
-    "baseline": 3,
-    "now": 7,
-    "rise": 4,
-    "ws": "PERF-LEAD to tie",
-    "why": "4 programs linked at Go (L40T, not scenery): L40T, not scenery (master + scenery-30 alone leaves it at master): likely perf-lead-20 (its material maps / crash cut) - to TIE, then FIX or ACCEPT"
-   }
-  ]
  },
  "accepted": [
   {
@@ -664,6 +578,69 @@
      "was": 180,
      "now": 197,
      "rise": 17
+    }
+   ]
+  }
+ ],
+ "fixed": [
+  {
+   "date": "2026-12-06",
+   "by": "PERF-LEAD perf-lead-31 (+ perf-lead-28 for the links)",
+   "why": "WS-154 closed by value: the far animals' rigs and the parked ones leave the matrix walk (animals.js farGather, animal_run.js park), the strip border stones are frozen (render_world.js); the roll-out click links 7 -> 3 (perf-lead-28, the prop library's cube variants prelinked)",
+   "rows": [
+    {
+     "build": "cub",
+     "key": "stand/three.updateMatrixWorld",
+     "held": 13795.5,
+     "was": 16538
+    },
+    {
+     "build": "cub",
+     "key": "taxi/three.updateMatrixWorld",
+     "held": 13874,
+     "was": 16615.5
+    },
+    {
+     "build": "cub",
+     "key": "stand/three.updateMatrix",
+     "held": 4538,
+     "was": 5114
+    },
+    {
+     "build": "cub",
+     "key": "taxi/three.updateMatrix",
+     "held": 4552,
+     "was": 5131
+    },
+    {
+     "build": "cessna",
+     "key": "stand/three.updateMatrixWorld",
+     "held": 14377,
+     "was": 17119.5
+    },
+    {
+     "build": "cessna",
+     "key": "taxi/three.updateMatrixWorld",
+     "held": 14455,
+     "was": 17196.5
+    },
+    {
+     "build": "cessna",
+     "key": "stand/three.updateMatrix",
+     "held": 5915,
+     "was": 6491
+    },
+    {
+     "build": "cessna",
+     "key": "taxi/three.updateMatrix",
+     "held": 5928,
+     "was": 6507
+    },
+    {
+     "build": "cub",
+     "key": "boot/rollout:click/links",
+     "held": 3,
+     "was": 7
     }
    ]
   }
