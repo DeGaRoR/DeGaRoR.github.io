@@ -210,6 +210,8 @@
           Sr.appendChild(slider('half width', 300, 2000, 50, () => RM.get().half, v => { RM.set({ half: v }); RM.replan(); }, v => v + ' m'));
           Sr.appendChild(slider('re-centre at', 100, 900, 25, () => RM.get().recentre, v => RM.set({ recentre: v }), v => v + ' m'));
           Sr.appendChild(button('replan', () => RM.replan()));
+          // G552: the map's second layer - a flower row's beds (its `top`) as the air sees them, at every distance
+          Sr.appendChild(slider('flower beds from above', 0, 2, 0.05, () => RM.get().beds, v => RM.set({ beds: v }), v => 'x' + v));
           Sr.appendChild(note('the cover ring plants the rocks within 220 m and thins them by its fade law; the same rocks are drawn top-down into a map over this half width (1 m a texel) and the ground reads it where the meshes have gone - one sampler, ?rockmap=0 for the A/B')); }
         Sf.appendChild(button('reset to the recipe', () => SP.reset()));
         Sf.appendChild(button('export (console)', () => { const j = SP.export(); console.log('SPLAT RECIPE ' + j); try { navigator.clipboard && navigator.clipboard.writeText(j); } catch (e) {} }));

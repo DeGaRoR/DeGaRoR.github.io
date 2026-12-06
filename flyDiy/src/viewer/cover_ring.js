@@ -437,6 +437,89 @@ var COVER_RING = (() => {
       return out;
     }
 
+    // ---- THE BEDS SEEN FROM ABOVE (G552, the rock map's second layer) ------------------
+    // A flower stands on vertical cards, and a vertical card is edge-on to a high eye: beside a
+    // fireweed bed the flowers fill ~4 % of the frame, from 30 m up ~0.03 % - the beds vanished
+    // from the air, which is where a plane game looks at them from. The user: "I prefer the
+    // ground tint". So a flower row that asks for it (`top`, on the mix row or the species: the
+    // share of the ground its blooms hide when looked down on) gives the rock map its beds as a
+    // COVERAGE on a 2 m lattice: the same bed field that plants it (bedKeep), times the chance the
+    // texel's OWN mix grows that row, the land test and a pavement's kill.
+    //   - THE CHANCE, NOT ONE DRAW: the code at a point is drawn (codeAt's r turns heath into scrub
+    //     or muskeg by canopy and slope, a point at a time), so the flowers there are thinned at that
+    //     rate; the tint takes the rate - four draws - where one draw per node painted a checker.
+    //   - THE TEXEL'S MIX, NOT THE CELL'S: a cell plants only its centre's mix, so a bed across a
+    //     cell edge is cut on a straight line; the tint follows the ground's own mix and keeps the
+    //     bed's outline (a flower then lacks at such an edge; a tint does not stop at a square).
+    // The colour is the flower's own (bedColour). Returns [{ name, top, cov: Uint8Array(BED_K x
+    // BED_K), col }], null (nothing here), or undefined (a flower's maps still loading: ask again).
+    const BED_K = 16;
+    const bedCols = new Map();
+    // THE BED'S COLOUR FROM ABOVE: the mean of the opaque texels in the UPPER HALF of the
+    // flower's own maps - what a camera over the bed sees is the tops, the blooms (the
+    // fireweed's top third measures sRGB 193,93,137 and its foot 96,105,36) - decoded to linear,
+    // the space the rock map holds and the ground mixes in. null until every map has loaded.
+    function bedColour(c) {
+      if (bedCols.has(c.name)) return bedCols.get(c.name);
+      protosOf(c);   // (the maps start loading with the prototypes)
+      const imgs = c.maps.map(u => { const t = flowerTex.get(u); return t && t.image && t.image.width ? t.image : null; });
+      if (!imgs.length || imgs.some(i => !i)) return null;
+      let R = 0, G = 0, B = 0, n = 0;
+      try {
+        const cv = bedColour.cnv || (bedColour.cnv = document.createElement('canvas')); cv.width = cv.height = 64;
+        const g = cv.getContext('2d', { willReadFrequently: true });
+        for (const img of imgs) { g.clearRect(0, 0, 64, 64); g.drawImage(img, 0, 0, 64, 64);
+          const d = g.getImageData(0, 0, 64, 32).data;   // the upper half (flipY false: the image's top is the card's top)
+          for (let i = 0; i < d.length; i += 4) { if (d[i + 3] < 128) continue; R += d[i]; G += d[i + 1]; B += d[i + 2]; n++; } }
+      } catch (e) { return null; }
+      if (!n) return null;
+      const lin = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+      const col = [lin(R / n), lin(G / n), lin(B / n)];
+      bedCols.set(c.name, col); return col;
+    }
+    // the flower rows that ask for a top view, and in which mixes (read live: F8 edits the mixes)
+    function bedRows() {
+      const out = [];
+      if (!BIO || !BIO.mixes) return out;
+      for (const c of speciesOf()) {
+        if (!c.maps || !c.maps.length) continue;
+        const place = c.place || {}, byMix = new Map(); let patch = 0, share = 0;
+        for (const name of Object.keys(BIO.mixes)) {
+          const M = BIO.mixOf(name), row = M && M.species && M.species[c.name]; if (!row) continue;
+          const top = row.top !== undefined ? row.top : (place.top || 0), pt = row.patch !== undefined ? row.patch : (place.patch || 0);
+          if (!(top > 0) || !pt) continue;
+          byMix.set(name, top); patch = pt; share = place.patchShare || row.patchShare || 0.35; }
+        if (byMix.size) out.push({ c, byMix, patch, bedFrac: Math.min(1, 0.25 * share), seed: hashStr(c.name) % 1000 });
+      }
+      return out;
+    }
+    const BED_R = [0.125, 0.375, 0.625, 0.875];   // the four draws of the code
+    function bedPlan(cx, cz) {
+      const rows = bedRows(); if (!rows.length) return null;
+      const C = S.cell, x0 = cx * C, z0 = cz * C, d = C / BED_K, out = [];
+      for (const R of rows) {
+        const cov = new Uint8Array(BED_K * BED_K); let any = 0, topMax = 0;
+        for (const t of R.byMix.values()) topMax = Math.max(topMax, t);
+        for (let j = 0; j < BED_K; j++) for (let i = 0; i < BED_K; i++) {
+          const x = x0 + (i + 0.5) * d, z = z0 + (j + 0.5) * d;
+          const k = bedKeep(x, z, R.patch, R.seed, R.bedFrac); if (k <= 0) continue;
+          if (!ctx.okAt(x, z)) continue;
+          let cv = null; try { cv = ctx.coverAt ? ctx.coverAt(x, z) : null; } catch (e) { cv = null; }
+          if (cv && (cv.kind === 'lawn' || cv.kind === 'none')) continue;
+          let top = 0;   // the mean over the draws of the texel's mix's `top` for this row
+          for (const r of BED_R) { const cd = ctx.codeAt ? ctx.codeAt(x, z, r) : -1; const m = cd < 0 ? null : BIO.mixAt(cd); if (m && R.byMix.has(m)) top += R.byMix.get(m); }
+          top /= BED_R.length; if (top <= 0) continue;
+          const kill = cv && cv.kill ? cv.kill : 0;
+          // stored as a share of the row's largest `top` (the rock map multiplies it back)
+          const v = Math.round(255 * k * (1 - kill) * top / topMax); if (v > 0) { cov[j * BED_K + i] = v; any++; }
+        }
+        if (!any) continue;
+        const col = bedColour(R.c); if (!col) return undefined;
+        out.push({ name: R.c.name, top: topMax, cov, col });
+      }
+      return out.length ? out : null;
+    }
+
     // ---- one cell -------------------------------------------------------------------
     function buildCell(cx, cz) {
       const t0 = performance.now();
@@ -665,6 +748,7 @@ var COVER_RING = (() => {
         if (S.cell !== was.cell || S.density !== was.density || S.shrubs !== was.shrubs || S.rocks !== was.rocks) api.replant(); return api.get(); },
       replant: () => { for (const k of [...cells.keys()]) dropCell(k); for (const b of [...blocks.values()]) buildBlock(b); },
       rockPlan,                                                           // the rock map's read (above)
+      bedPlan, BED_K,                                                     // its second layer: the flower beds from above (G552)
       // WHAT THE RING SEES AT A POINT (the instrument, 2026-09-22): the sub-grid node's own answers -
       // the mix, the pavement's kill and class, the land test - so a "why is there a log on the runway"
       // is one call instead of a guess

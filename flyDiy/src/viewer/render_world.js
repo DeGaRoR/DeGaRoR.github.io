@@ -1338,8 +1338,9 @@ function buildWorldScene(scene, world, renderer, camera, shedDims) {
         uLStart: { value: stackStart() },
         uFine: { value: new THREE.Vector4(0, 0, 0, 120) },   // the fine disc (TERRAIN FOLLOW-UP 2): centre, radius (0 = off), the geomorph band
         // THE ROCK MAP (rock_map.js): the rocks' top view over 2 km round the eye, read where the cover ring's meshes have faded
-        uRockMap: { value: (() => { const t = new THREE.DataTexture(new Uint8Array([0, 0, 0, 0]), 1, 1, THREE.RGBAFormat, THREE.UnsignedByteType); t.needsUpdate = true; return t; })() },
-        uRockRect: { value: new THREE.Vector4(0, 0, 1, 0) }, uRockFade: { value: new THREE.Vector4(50, 220, 0.5, 1) },
+        // (an ARRAY since G552: layer 0 the rocks, layer 1 the flower beds seen from above - one sampler for both)
+        uRockMap: { value: (() => { const t = new THREE.DataArrayTexture(new Uint8Array(8), 1, 1, 2); t.needsUpdate = true; return t; })() },
+        uRockRect: { value: new THREE.Vector4(0, 0, 1, 0) }, uRockFade: { value: new THREE.Vector4(50, 220, 0.5, 1) }, uRockBeds: { value: 1 },
       });
       GROUND.on = true;
       if (typeof WATER !== 'undefined' && WATER.setSDF) WATER.setSDF(gU.uGPackA.value, gU.uGGrid.value);   // G460: the water reads the coast and lake fields (kept until the material is made below)
@@ -1366,7 +1367,11 @@ function buildWorldScene(scene, world, renderer, camera, shedDims) {
           .replace('#include <begin_vertex>', '#include <begin_vertex>\n' + (side > 0 ? 'transformed.y = mix(aCoarse, transformed.y, fineK());\n' : '') + 'vWPi = (modelMatrix * vec4(transformed, 1.0)).xyz;');
         sh.fragmentShader = sh.fragmentShader
           .replace('#include <common>', '#include <common>\nvarying vec3 vWPi;\nuniform vec4 uFine;\n' +
-            (rock ? 'uniform sampler2D uRockMap; uniform vec4 uRockRect, uRockFade;\n' : '') +
+            (rock ? 'uniform sampler2DArray uRockMap; uniform vec4 uRockRect, uRockFade; uniform float uRockBeds;\n' +
+                    // the blooms' noise (G552): a fract hash - sin() loses its digits at the island's kilometres
+                    'float bdH(vec2 p){ vec3 q = fract(p.xyx * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }\n' +
+                    'float bdN(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);\n' +
+                    '  return mix(mix(bdH(i), bdH(i + vec2(1.0, 0.0)), f.x), mix(bdH(i + vec2(0.0, 1.0)), bdH(i + vec2(1.0, 1.0)), f.x), f.y); }\n' : '') +
             'uniform sampler2D uGTint, uGPackA, uGPackB, uGW1, uGW2; uniform vec4 uGGrid;\n' +
             'uniform float uGBlur, uGWobble, uGWaterMap, uGCell;\n' +
             // the packed fields: A = (ori, canopy, coast, lake), B = (ndvi, terrain type); the type at its texel's CENTRE (a nearest read off a linear texture)
@@ -1462,7 +1467,7 @@ function buildWorldScene(scene, world, renderer, camera, shedDims) {
             // ring's fade law (trees.js FADE_VS) at this fragment's distance says how many meshes stand here, the
             // map fills the rest; a soft edge at the map's rim; albedo, lit below like the ground's own
             (rock ? '  if (uRockRect.w > 0.5) { vec2 ru = vec2((vWPi.x - uRockRect.x) / uRockRect.z, 1.0 - (vWPi.z - uRockRect.y) / uRockRect.z);\n' +
-                    '    if (ru.x > 0.0 && ru.x < 1.0 && ru.y > 0.0 && ru.y < 1.0) { vec4 rk = texture2D(uRockMap, ru);\n' +
+                    '    if (ru.x > 0.0 && ru.x < 1.0 && ru.y > 0.0 && ru.y < 1.0) { vec4 rk = texture(uRockMap, vec3(ru, 0.0));\n' +
                     '      float rd = distance(vWPi.xz, cameraPosition.xz); float ft = clamp((rd - uRockFade.x) / max(1.0, uRockFade.y - uRockFade.x), 0.0, 1.0);\n' +
                     '      float meshK = pow(1.0 - ft, 1.0 + 2.0 * uRockFade.z) * uRockFade.w;\n' +
                     '      float redge = 1.0 - smoothstep(0.8, 1.0, max(abs(ru.x - 0.5), abs(ru.y - 0.5)) * 2.0);\n' +
@@ -1470,6 +1475,17 @@ function buildWorldScene(scene, world, renderer, camera, shedDims) {
                     // mean 26,19,12 - three blends src.rgb * src.a into the target, so mixing by alpha again darkened
                     // every rock twice and the shore read as a smudge instead of a rocky speckle): divided out here
                     '      vec3 rkc = rk.rgb / max(rk.a, 0.004);\n' +
+                    // THE FLOWER BEDS FROM ABOVE (G552, layer 1): premultiplied as the rocks, laid UNDER them, and
+                    // NOT faded by the mesh law - a flower is a vertical card, edge-on to a high eye, so the bed's top
+                    // view is the ground's at every distance (rock_map.js, cover_ring.js bedPlan)
+                    // NOT A PAINT (the first cut read as a flat pink spill): the bed is its blooms, dots of ~0.4 m (a spike's spacing) over
+                    // the ground's own grass - smoothstep of a value noise, x 2.37 so a bed keeps its mean (measured:
+                    // the smoothstep averages 0.422, 42 % of the ground is a bloom) - and the dots average to that
+                    // mean where a pixel spans several of them (fwidth), so they never crawl at distance
+                    '      vec4 bd = texture(uRockMap, vec3(ru, 1.0));\n' +
+                    '      vec2 bp = vWPi.xz * 2.4; float bw = clamp(length(fwidth(bp)) * 1.2 - 0.2, 0.0, 1.0);\n' +
+                    '      if (bd.a > 0.002) { float bl = mix(smoothstep(0.38, 0.72, bdN(bp)) * 2.37, 1.0, bw);\n' +
+                    '        t = mix(t, bd.rgb / bd.a, clamp(bd.a * uRockBeds * bl, 0.0, 1.0) * redge); }\n' +
                     '      t = mix(t, rkc, rk.a * (1.0 - meshK) * redge); } }\n' : '') +
             '  float sd = (gA.b * 255.0 - 128.0) * 4.0;\n' +
             // (G413: the paint is the BED under the surface, inside the line only - a deep rim

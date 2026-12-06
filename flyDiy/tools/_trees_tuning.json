@@ -437,7 +437,8 @@
      "proportion": 1,
      "density": 0.12,
      "patch": 9,
-     "size": 0.85
+     "size": 0.85,
+     "top": 0.35
     },
     "rocks": {
      "proportion": 0.5,

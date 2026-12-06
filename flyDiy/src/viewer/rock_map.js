@@ -27,13 +27,27 @@
 //
 // SAMPLERS: one (uRockMap) on the near ring, the fine tiles and the outer ring
 // - 13 / 15 of 16 (tools/sampler_census.js); the premises patch does not read it.
+//
+// THE SECOND LAYER - THE FLOWER BEDS FROM ABOVE (G552): the map is a two-layer ARRAY
+// target, so the beds ride the same sampler (the budget above has no unit to spare).
+//   LAYER 0  the rocks, as above, read where the meshes have faded
+//   LAYER 1  a flower row's beds as the air sees them (cover_ring.js bedPlan: the bed's
+//            coverage on a 2 m lattice by the same tests that plant it, in the flower's
+//            own colour, times the row's `top`), composited here on the CPU and drawn in
+//            with one quad; read by the ground WITHOUT the mesh fade - the flowers are
+//            vertical cards, edge-on to a high eye, so the tint is the bed's top view at
+//            every distance (the user, on fireweed invisible from 30 m: "I prefer the
+//            ground tint"). Planned with the rocks, a cell at a time, and drawn at the
+//            same re-centre: nothing per frame.
 'use strict';
 var ROCK_MAP = (() => {
   function make(THREE, ctx) {
     const { renderer, world, cover, camera, gU } = ctx;
-    const S = { on: true, half: 1000, px: 2048, recentre: 350, cell: 32, budgetMs: 3, slot: 256, off: (typeof location !== 'undefined' && /[?&]rockmap=0/.test(location.search)) };
-    const STAT = { planned: 0, rocks: 0, renders: 0, sprites: 0, lastPlanMs: 0 };
+    const S = { on: true, beds: 1, half: 1000, px: 2048, recentre: 350, cell: 32, budgetMs: 3, slot: 256, off: (typeof location !== 'undefined' && /[?&]rockmap=0/.test(location.search)) };
+    const STAT = { planned: 0, rocks: 0, beds: 0, renders: 0, sprites: 0, lastPlanMs: 0 };
     const plans = new Map();          // 'cx,cz' -> records | null
+    const beds = new Map();           // 'cx,cz' -> cover.bedPlan rows | null (layer 1)
+    const BR = 2;                     // the bed layer's lattice, m a texel (cover_ring's BED_K over a 32 m cell)
     let cx0 = NaN, cz0 = NaN, dirty = false, ready = false, complete = false;
 
     // ---- the sprites: each subject's top view in a slot ----------------------------------
@@ -76,7 +90,7 @@ var ROCK_MAP = (() => {
     }
 
     // ---- the map ---------------------------------------------------------------------------
-    const MAP = new THREE.WebGLRenderTarget(S.px, S.px, { depthBuffer: false, stencilBuffer: false });
+    const MAP = new THREE.WebGLArrayRenderTarget(S.px, S.px, 2, { depthBuffer: false, stencilBuffer: false });   // layer 0 the rocks, 1 the beds
     MAP.texture.colorSpace = THREE.NoColorSpace; MAP.texture.minFilter = THREE.LinearMipmapLinearFilter; MAP.texture.generateMipmaps = true;
     const mapScene = new THREE.Scene();
     const mapCam = new THREE.OrthographicCamera(-S.half, S.half, S.half, -S.half, 1, 4000);
@@ -108,12 +122,50 @@ var ROCK_MAP = (() => {
         mapScene.add(m); meshes.push(m);
       }
       STAT.rocks = total;
+      bedBuild();
+    }
+    // ---- layer 1: the beds, composited on the CPU at BR metres a texel over the map's rect --------
+    // row 0 of the data is the rect's SOUTH edge (flipY false: v 0; the quad's v 1 is north, as the
+    // rocks' map is read - ru.y = 1 at the north edge)
+    let BN = 0, bedBuf = null, bedTex = null, bedQuad = null, bedN = 0;
+    const bedScene = new THREE.Scene();
+    function bedBuild() {
+      const n = Math.round(2 * S.half / BR);
+      if (n !== BN) {
+        BN = n; bedBuf = new Uint8Array(n * n * 4);
+        if (bedTex) bedTex.dispose();
+        bedTex = new THREE.DataTexture(bedBuf, n, n, THREE.RGBAFormat, THREE.UnsignedByteType);
+        bedTex.colorSpace = THREE.NoColorSpace; bedTex.magFilter = bedTex.minFilter = THREE.LinearFilter; bedTex.generateMipmaps = false; bedTex.flipY = false;
+        if (bedQuad) { bedScene.remove(bedQuad); bedQuad.geometry.dispose(); bedQuad.material.dispose(); }
+        const g = new THREE.PlaneGeometry(1, 1); g.rotateX(-Math.PI / 2);
+        bedQuad = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: bedTex, blending: THREE.NoBlending, depthTest: false, depthWrite: false, toneMapped: false }));
+        bedQuad.frustumCulled = false; bedScene.add(bedQuad);
+      }
+      bedBuf.fill(0); bedN = 0;
+      const K = cover.BED_K || 16, C = S.cell, d = C / K, rx0 = cx0 - S.half, rz0 = cz0 - S.half;
+      for (const [key, rows] of beds) { if (!rows) continue;
+        const [cx, cz] = key.split(',').map(Number);
+        for (const r of rows) { bedN++;
+          const cr = r.col[0] * 255, cg = r.col[1] * 255, cb = r.col[2] * 255;
+          for (let j = 0; j < K; j++) { const tj = Math.floor((cz * C + (j + 0.5) * d - rz0) / BR); if (tj < 0 || tj >= BN) continue;
+            const row = (BN - 1 - tj) * BN;
+            for (let i = 0; i < K; i++) { const cv = r.cov[j * K + i]; if (!cv) continue;
+              const ti = Math.floor((cx * C + (i + 0.5) * d - rx0) / BR); if (ti < 0 || ti >= BN) continue;
+              // premultiplied, "over" (two rows' beds may overlap)
+              const q = (row + ti) * 4, a = Math.min(1, cv / 255 * r.top), k1 = 1 - a;
+              bedBuf[q] = cr * a + bedBuf[q] * k1; bedBuf[q + 1] = cg * a + bedBuf[q + 1] * k1; bedBuf[q + 2] = cb * a + bedBuf[q + 2] * k1;
+              bedBuf[q + 3] = 255 * a + bedBuf[q + 3] * k1; } } } }
+      bedTex.needsUpdate = true;
+      STAT.beds = bedN;
     }
     function render() {
       const old = renderer.getRenderTarget(), oldCol = renderer.getClearColor(new THREE.Color()), oldA = renderer.getClearAlpha();
       mapCam.position.set(cx0, 2000, cz0); mapCam.lookAt(cx0, 0, cz0); mapCam.updateMatrixWorld();
-      renderer.setRenderTarget(MAP); renderer.setClearColor(0x000000, 0); renderer.clear();
+      renderer.setClearColor(0x000000, 0);
+      renderer.setRenderTarget(MAP, 0); renderer.clear();
       renderer.render(mapScene, mapCam);
+      renderer.setRenderTarget(MAP, 1); renderer.clear();
+      if (bedQuad && bedN) { bedQuad.position.set(cx0, 0, cz0); bedQuad.scale.set(2 * S.half, 1, 2 * S.half); renderer.render(bedScene, mapCam); }
       renderer.setRenderTarget(old); renderer.setClearColor(oldCol, oldA);
       STAT.renders++;
       // the rect the ground reads: x0 z0 size on
@@ -132,21 +184,25 @@ var ROCK_MAP = (() => {
       const ex = camera.position.x, ez = camera.position.z;
       if (!(Math.hypot(ex - cx0, ez - cz0) <= S.recentre)) {
         cx0 = ex; cz0 = ez; dirty = true; complete = false;
-        for (const key of [...plans.keys()]) { const [cx, cz] = key.split(',').map(Number); if (Math.hypot((cx + 0.5) * S.cell - cx0, (cz + 0.5) * S.cell - cz0) > S.half + 400) plans.delete(key); }
+        for (const key of [...plans.keys()]) { const [cx, cz] = key.split(',').map(Number); if (Math.hypot((cx + 0.5) * S.cell - cx0, (cz + 0.5) * S.cell - cz0) > S.half + 400) { plans.delete(key); beds.delete(key); } }
       }
       // the cells within the rect, nearest first, a budget a frame - and NOTHING once they are all
       // planned (PERF 2026-09-23: the rings were walked as full squares filtered to their edge, ~48 000
       // keys built and looked up every frame of the flight after the last cell was planned: 1.2 ms)
       const t0 = performance.now(), C = S.cell, n = Math.ceil(S.half / C) + 1;
       const cxc = Math.floor(cx0 / C), czc = Math.floor(cz0 / C);
-      let planned = 0, cut = false;
+      let planned = 0, cut = false, pending = false;
       if (!complete) {
         const visit = (dx, dz) => {
-          const key = (cxc + dx) + ',' + (czc + dz); if (plans.has(key)) return true;
+          const key = (cxc + dx) + ',' + (czc + dz), hasR = plans.has(key), hasB = beds.has(key) || !cover.bedPlan;
+          if (hasR && hasB) return true;
           if (performance.now() - t0 > S.budgetMs) { cut = true; return false; }
-          const recs = cover.rockPlan(cxc + dx, czc + dz);
-          plans.set(key, recs && recs.length ? recs : null); planned++; STAT.planned++;
-          if (recs && recs.length) dirty = true;
+          if (!hasR) { const recs = cover.rockPlan(cxc + dx, czc + dz);
+            plans.set(key, recs && recs.length ? recs : null); if (recs && recs.length) dirty = true; }
+          // the beds (layer 1): undefined while a flower's maps are still loading - asked again next frame
+          if (!hasB) { const b = cover.bedPlan(cxc + dx, czc + dz);
+            if (b === undefined) pending = true; else { beds.set(key, b); if (b) dirty = true; } }
+          planned++; STAT.planned++;
           return true;
         };
         outer: for (let r = 0; r <= n; r++) {
@@ -157,7 +213,7 @@ var ROCK_MAP = (() => {
             else { if (!visit(-r, dz) || !visit(r, dz)) break outer; }
           }
         }
-        if (!cut) complete = true;
+        if (!cut && !pending) complete = true;
       }
       STAT.lastPlanMs = performance.now() - t0;
       if (dirty && !planned) { rebuild(); render(); dirty = false; }   // once the frame has nothing left to plan
@@ -170,12 +226,14 @@ var ROCK_MAP = (() => {
       const aglK = st.aglK === undefined ? 1 : st.aglK;
       gU.uRockFade.value.set(cs.near || 50, cs.reach || 220, cs.taper === undefined ? 0.5 : cs.taper, (cs.rocks === 0 ? 0 : aglK));
     }
-    const api = { get: () => Object.assign({}, S), stat: () => Object.assign({ plans: plans.size }, STAT), set: o => { Object.assign(S, o || {}); complete = false; return api.get(); },
-                  replan: () => { plans.clear(); dirty = true; complete = false; }, atlas: () => ATLAS.texture, map: () => MAP.texture, rt: () => MAP, atlasRT: () => ATLAS,
-                  // the instrument: the map's coverage over a box in WORLD metres (the rigs read it; trace before hypothesis)
-                  probe: (x0, z0, side) => { const n = Math.max(1, Math.round(side)); const buf = new Uint8Array(n * n * 4);
+    const api = { get: () => Object.assign({}, S), stat: () => Object.assign({ plans: plans.size, bedPlans: beds.size }, STAT), set: o => { Object.assign(S, o || {}); if (o && o.beds !== undefined) gU.uRockBeds.value = S.beds; complete = false; return api.get(); },
+                  replan: () => { plans.clear(); beds.clear(); dirty = true; complete = false; }, atlas: () => ATLAS.texture, map: () => MAP.texture, rt: () => MAP, atlasRT: () => ATLAS,
+                  // the instrument: the map's coverage over a box in WORLD metres (the rigs read it; trace before hypothesis) - layer 0 the rocks, 1 the beds
+                  probe: (x0, z0, side, layer) => { const n = Math.max(1, Math.round(side)); const buf = new Uint8Array(n * n * 4);
                     const u = Math.round((x0 - (cx0 - S.half)) / (2 * S.half) * S.px), v = Math.round((z0 - (cz0 - S.half)) / (2 * S.half) * S.px);
-                    try { renderer.readRenderTargetPixels(MAP, u, S.px - v - n, n, n, buf); } catch (e) { return { err: e.message }; }
+                    const old = renderer.getRenderTarget();
+                    try { renderer.setRenderTarget(MAP, layer || 0); renderer.readRenderTargetPixels(MAP, u, S.px - v - n, n, n, buf); } catch (e) { renderer.setRenderTarget(old); return { err: e.message }; }
+                    renderer.setRenderTarget(old);
                     let a = 0, amax = 0, lit = 0, rgb = [0, 0, 0];
                     for (let i = 0; i < n * n; i++) { const A = buf[i * 4 + 3] / 255; a += A; if (A > amax) amax = A; if (A > 0.1) { lit++; rgb[0] += buf[i * 4]; rgb[1] += buf[i * 4 + 1]; rgb[2] += buf[i * 4 + 2]; } }
                     return { n: n * n, aMean: +(a / (n * n)).toFixed(3), aMax: +amax.toFixed(3), lit, rgbLit: lit ? rgb.map(c => Math.round(c / lit)) : null }; } };
