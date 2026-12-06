@@ -1,0 +1,34 @@
+{
+  "completed": "2026-11-28",
+  "revision": "9d0b8bbeb3b2023d96400e1258c924a69fba6728",
+  "files": {
+    "src/viewer/input.js": "4df83621cfdab89faf3c56a866eea22567705869d2add392465098063bc3897f",
+    "src/viewer/input_panel.js": "c4dafeb9908532b7f66061faa3c7659f6616e39dd47e48eba6ee811c25f7cb98",
+    "src/viewer/app.js": "dd0d3b4b1f03c403690e19c314f1831de2195d21c6fb7684f3f8818033e8acd7",
+    "src/core/30_solver.js": "474ef7f88b5302df10b7d60e9a3b97629e42c4ea194e103a82396d1aecd45820",
+    "src/core/39b_servos.js": "7b7c40eb41eb45e4fdd4eb335d9ac32f323fafa7cb96e4b85dba8d85f5e20cd9",
+    "src/core/50_model_codec.js": "67be4aa6797216b9df4f1185912cf76b3d7fb86754ad9b61c959a4ac6624c9e5",
+    "src/core/60_gen_spec.js": "8db3088de993821325d16b5c6e745d66bc7f5dddfe0c65f9813cfe0ef1ffd4e5",
+    "src/core/62_gen_aero.js": "72fcde3a4f21258937060ca51a2dabed344dcf726d8721d75ce1a224e396a7da",
+    "tools/flight_core.js": "d324aaef490cfed4aa24047c105e70f76e63bc2facb5c39d913603c4e182390e",
+    "tools/manual_controls_audit.js": "f30a0249f0fc76cf55aa354b136208c90c0f44d71267521e9eebf494f227831c",
+    "tools/manual_controls_input_audit.js": "468c1b8de5e7acda1d9b209a3b6bcb5ab657fedb4652c36c4a00caea71b32543",
+    "tools/manual_controls_report.py": "617bd9891436d79e1e3b05d92d169dc47897b2b8fb2e619b624bd93affa7c88c",
+    "builds/cub_2026-09-20_corrected.json": "867f4010bb7af50a59b2bcbe8d7e6c5daeae3f80d2f7f71950a4ae9473cf04fa",
+    "builds/cessna172r_2026-11-08.json": "eabba12261a8887a1ee69a745117e7bb6d8b79fd0dead1fd74f4804b3dce65a5"
+  },
+  "evidence": {
+    "cub-run.log": "0f7700137a29efff24c273085832f575df76cf46b835eb2632e2bcfdd6899f6c",
+    "cub-static.log": "04b0364cc3fdfd7d46713e2ac3ed7f8a6e3b2ca32b6c7c6de8e0771a145ba05d",
+    "cub.json": "02f1b4f0c88b56cdde528ac7cab2aa0747805e3249c05d197bbae82bb6fe9025",
+    "input-details.json": "8e9f2b4b1cd7cd7cbd49265d03f1c81af859fdc2e47bff2046b1adf7259ff76c",
+    "input-details.log": "01d767d91558f5850e27bece49b75dc47b452c624968852db7eb49873c4d7dee",
+    "input-gate.log": "ccdfba3211eb9deeb26a517e596a678a8b59966ac07da6c35d12e78f65c0f1a6",
+    "metal-static.log": "4eed7579267fef7feedfa80300bd794ae49fbe477c4ad5661a41485d21983619",
+    "metal.json": "5591c6aeb5bd77987302ff7b5144db739ba9c6e6afe82ff547648e34411d0f57",
+    "precision-summary.png": "84d69137eccabf6f7ca34fd3299f4dcb3c7e31d7d2fe1929102a40829b0b12ee",
+    "response-charts.png": "c9010c1081ac3a1a99afc2c6cecfeedcf2ca8d4308d2bcb7cc9cc148ade34127",
+    "response-charts.svg": "7c9ccf98b6c86f119e1c0f0c6296fc238585da1383b45b94c65230a833e127d7",
+    "summary.json": "c6555fe41f5cc1a25697a54b05139f988966b3357405f038b5cfef90286963b1"
+  }
+}

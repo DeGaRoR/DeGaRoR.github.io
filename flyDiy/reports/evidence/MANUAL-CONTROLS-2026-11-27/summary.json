@@ -1,0 +1,343 @@
+{
+  "revision": "9d0b8bbeb3b2023d96400e1258c924a69fba6728",
+  "conditions": [
+    {
+      "condition": "approach",
+      "axis": "pitch",
+      "expo": 0,
+      "peakAttitudeDeg": 2.575605841635334,
+      "peakRateDegS": 4.376544124003875,
+      "atHalfSecondDeg": 1.4366525246323907
+    },
+    {
+      "condition": "approach",
+      "axis": "pitch",
+      "expo": 0.5,
+      "peakAttitudeDeg": 1.0823080263522087,
+      "peakRateDegS": 2.133614327761354,
+      "atHalfSecondDeg": 0.7160956247580698
+    },
+    {
+      "condition": "approach",
+      "axis": "pitch",
+      "expo": 0.7,
+      "peakAttitudeDeg": 0.6329533309586584,
+      "peakRateDegS": 1.2840548090316464,
+      "atHalfSecondDeg": 0.43253962237407995
+    },
+    {
+      "condition": "approach",
+      "axis": "roll",
+      "expo": 0,
+      "peakAttitudeDeg": 10.624585118204706,
+      "peakRateDegS": 6.624539969793048,
+      "atHalfSecondDeg": 2.6549141204529256
+    },
+    {
+      "condition": "approach",
+      "axis": "roll",
+      "expo": 0.5,
+      "peakAttitudeDeg": 5.14277631855125,
+      "peakRateDegS": 3.3249900571021413,
+      "atHalfSecondDeg": 1.3326477207648744
+    },
+    {
+      "condition": "approach",
+      "axis": "roll",
+      "expo": 0.7,
+      "peakAttitudeDeg": 3.001428974255286,
+      "peakRateDegS": 2.0053235328785153,
+      "atHalfSecondDeg": 0.8037430462643568
+    },
+    {
+      "condition": "cruise",
+      "axis": "pitch",
+      "expo": 0,
+      "peakAttitudeDeg": 3.2625467748685244,
+      "peakRateDegS": 6.903624353916689,
+      "atHalfSecondDeg": 2.6233539588369834
+    },
+    {
+      "condition": "cruise",
+      "axis": "pitch",
+      "expo": 0.5,
+      "peakAttitudeDeg": 1.648000544755989,
+      "peakRateDegS": 3.478198169725986,
+      "atHalfSecondDeg": 1.3194997569734623
+    },
+    {
+      "condition": "cruise",
+      "axis": "pitch",
+      "expo": 0.7,
+      "peakAttitudeDeg": 0.9936232090350536,
+      "peakRateDegS": 2.09784729788297,
+      "atHalfSecondDeg": 0.7958925203767084
+    },
+    {
+      "condition": "cruise",
+      "axis": "roll",
+      "expo": 0,
+      "peakAttitudeDeg": 8.778896847202837,
+      "peakRateDegS": 9.958040939991811,
+      "atHalfSecondDeg": 4.346461866042104
+    },
+    {
+      "condition": "cruise",
+      "axis": "roll",
+      "expo": 0.5,
+      "peakAttitudeDeg": 4.496789655903015,
+      "peakRateDegS": 4.998092398965284,
+      "atHalfSecondDeg": 2.181681262673225
+    },
+    {
+      "condition": "cruise",
+      "axis": "roll",
+      "expo": 0.7,
+      "peakAttitudeDeg": 2.722702723850714,
+      "peakRateDegS": 3.0143725837797315,
+      "atHalfSecondDeg": 1.3158017327732283
+    },
+    {
+      "condition": "fast",
+      "axis": "pitch",
+      "expo": 0,
+      "peakAttitudeDeg": 4.000527073947426,
+      "peakRateDegS": 8.627793152818741,
+      "atHalfSecondDeg": 3.40446491408288
+    },
+    {
+      "condition": "fast",
+      "axis": "pitch",
+      "expo": 0.5,
+      "peakAttitudeDeg": 2.044150324768644,
+      "peakRateDegS": 4.385805638763679,
+      "atHalfSecondDeg": 1.7250416480698765
+    },
+    {
+      "condition": "fast",
+      "axis": "pitch",
+      "expo": 0.7,
+      "peakAttitudeDeg": 1.2401067373342105,
+      "peakRateDegS": 2.6540617222672194,
+      "atHalfSecondDeg": 1.043195228318927
+    },
+    {
+      "condition": "fast",
+      "axis": "roll",
+      "expo": 0,
+      "peakAttitudeDeg": 8.258669087244101,
+      "peakRateDegS": 12.249873150211327,
+      "atHalfSecondDeg": 5.466381197776388
+    },
+    {
+      "condition": "fast",
+      "axis": "roll",
+      "expo": 0.5,
+      "peakAttitudeDeg": 4.226955240431798,
+      "peakRateDegS": 6.1483518452414385,
+      "atHalfSecondDeg": 2.743831524270975
+    },
+    {
+      "condition": "fast",
+      "axis": "roll",
+      "expo": 0.7,
+      "peakAttitudeDeg": 2.5587624122487513,
+      "peakRateDegS": 3.7080922109396828,
+      "atHalfSecondDeg": 1.654842668800226
+    }
+  ],
+  "input": {
+    "movement": [
+      {
+        "hz": 30,
+        "expo": 0,
+        "raw": 0.6,
+        "out": 0.6000000000000001,
+        "owner": "audit#0"
+      },
+      {
+        "hz": 30,
+        "expo": 0.5,
+        "raw": 0.6,
+        "out": 0.40800000000000014,
+        "owner": "audit#0"
+      },
+      {
+        "hz": 30,
+        "expo": 0.7,
+        "raw": 0.6,
+        "out": 0.33120000000000016,
+        "owner": "audit#0"
+      },
+      {
+        "hz": 60,
+        "expo": 0,
+        "raw": 0.6,
+        "out": 0,
+        "owner": null
+      },
+      {
+        "hz": 60,
+        "expo": 0.5,
+        "raw": 0.6,
+        "out": 0,
+        "owner": null
+      },
+      {
+        "hz": 60,
+        "expo": 0.7,
+        "raw": 0.6,
+        "out": 0,
+        "owner": null
+      },
+      {
+        "hz": 120,
+        "expo": 0,
+        "raw": 0.6,
+        "out": 0,
+        "owner": null
+      },
+      {
+        "hz": 120,
+        "expo": 0.5,
+        "raw": 0.6,
+        "out": 0,
+        "owner": null
+      },
+      {
+        "hz": 120,
+        "expo": 0.7,
+        "raw": 0.6,
+        "out": 0,
+        "owner": null
+      }
+    ],
+    "trim": [
+      {
+        "hz": 30,
+        "expo": 0,
+        "raw": 0.6,
+        "trim": 0.30000000000000004
+      },
+      {
+        "hz": 30,
+        "expo": 0.5,
+        "raw": 0.6,
+        "trim": 0.20400000000000007
+      },
+      {
+        "hz": 30,
+        "expo": 0.7,
+        "raw": 0.6,
+        "trim": 0.16560000000000008
+      },
+      {
+        "hz": 60,
+        "expo": 0,
+        "raw": 0.6,
+        "trim": 0
+      },
+      {
+        "hz": 60,
+        "expo": 0.5,
+        "raw": 0.6,
+        "trim": 0
+      },
+      {
+        "hz": 60,
+        "expo": 0.7,
+        "raw": 0.6,
+        "trim": 0
+      },
+      {
+        "hz": 120,
+        "expo": 0,
+        "raw": 0.6,
+        "trim": 0
+      },
+      {
+        "hz": 120,
+        "expo": 0.5,
+        "raw": 0.6,
+        "trim": 0
+      },
+      {
+        "hz": 120,
+        "expo": 0.7,
+        "raw": 0.6,
+        "trim": 0
+      }
+    ],
+    "disconnect": [
+      {
+        "action": "pitch",
+        "before": 0.6000000000000001,
+        "after": 0
+      },
+      {
+        "action": "throttle",
+        "before": 0.8,
+        "after": 0.4
+      }
+    ],
+    "linkage": [
+      {
+        "hz": 30,
+        "t50": 0.23333333333333334,
+        "t90": 0.5
+      },
+      {
+        "hz": 60,
+        "t50": 0.23333333333333334,
+        "t90": 0.55
+      },
+      {
+        "hz": 120,
+        "t50": 0.24166666666666667,
+        "t90": 0.5666666666666667
+      }
+    ],
+    "trimButtonStep": 0.02,
+    "note": "Synthetic devices; default stored profile cannot be inferred from the user hardware. Main-axis threshold governs acquisition, not continuously owned-axis resolution. Trim wheel applies only on moved frames."
+  },
+  "scope": "Audit only; production files unchanged.",
+  "trim": {
+    "trim-002": {
+      "peakPitchDeg": 6.1574317211302265,
+      "timePeakS": 5.616666666666666
+    },
+    "trim-0002": {
+      "peakPitchDeg": 0.6308214307275746,
+      "timePeakS": 5.816666666666666
+    }
+  },
+  "convergenceMaxPitchDifferenceDeg": 0.00035805342337202894,
+  "longPitchExtrema": [
+    {
+      "t": 0.7166666666666667,
+      "d": 3.2625467748685244
+    },
+    {
+      "t": 10.616666666666667,
+      "d": -1.7051375525004628
+    },
+    {
+      "t": 20.816666666666666,
+      "d": 1.1206353489645111
+    },
+    {
+      "t": 30.866666666666667,
+      "d": -0.7348482975460335
+    },
+    {
+      "t": 41.016666666666666,
+      "d": 0.49378023642886415
+    },
+    {
+      "t": 51.11666666666667,
+      "d": -0.3235167216884012
+    }
+  ],
+  "periodSeconds": 20.2,
+  "halfAmplitudeSeconds": 17.084245265978357
+}

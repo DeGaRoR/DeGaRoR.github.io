@@ -1,0 +1,32 @@
+A0 — manual controls handoff
+
+Branch: codex/wingwright-controls-audit
+Source commit: 715c6f1dc (Improve manual control precision and HOTAS takeover without physics changes)
+Base: 9d0b8bbeb3b2023d96400e1258c924a69fba6728
+Worktree: C:\Users\denis\.codex\worktrees\wingwright-controls-audit\DeGaRoR.github.io
+
+Merge the source commit into your integration branch with:
+  git cherry-pick 715c6f1dc
+
+The commit contains only src/viewer/input.js, input_panel.js, app.js and tools/test_input.js. No physics, aircraft definitions, autopilot laws, damping or inertia changed. The generated flight_core.js is byte-identical to the base.
+
+Changes:
+- Device takeover uses calibrated displacement from an anchor rather than a per-frame velocity threshold; expo does not delay takeover. Disconnect/reconnect re-arms acquisition.
+- Automatic takeover retains recently active control positions (and seeds a stale throttle from the AP) through seed(). Explicit reset/manual toggles retain their existing seeding behavior.
+- Owned trim wheels track every sample. Trim keys and cockpit adjustment take ownership until deliberate wheel movement resumes.
+- Elevator trim taps are 0.002 instead of 0.02. Repeat starts after 0.4 s; after 1 s held it accelerates to 50 fine steps/s. Limits remain unchanged. Rudder/aileron trim step sizes remain unchanged.
+- Controls > HOTAS precise applies pitch expo 0.6 and roll expo 0.4, gain 1. Existing axis bindings, inversion, endpoints and deadzones remain. This is opt-in and does not silently change stored profiles.
+- Manual visual linkage snaps to the actual command; automatic presentation keeps its filter. Trim readout shows 0.001 precision and reported trim-click counts use the new step.
+
+Integration:
+Keep your current app.js when resolving unrelated conflicts. Carry the manual linkage choice, takeover seed option and trim-click divisor. Do not copy old generated HTML over newer source. Rebuild on the merged tree with node flyDiy/tools/build.js; commit generated outputs separately per repository practice.
+
+Validation:
+New deterministic tests cover slow travel at 30/60/120 Hz, jitter, continuous wheel tracking, wheel/key/cockpit arbitration, reconnects, accelerated repeat timing, preset roundtrip/full authority, actual panel button and immediate visual linkage.
+PASS: INPUT 158/158 on the final source; UISMOKE, PACE and BUILD also pass. The full 448-job repository battery is still running; see controls-input-verified.log, controls-ui-gates.log and controls-all-gates.log in flyDiy. This is a source review handoff, not a green full-release verdict. Re-run the full battery on your merged tree before release.
+
+The earlier audit report/evidence and diagnostic scripts remain separate uncommitted artifacts in this worktree; they are not included in the source cherry-pick. Rebuilt HTML, service worker and version files are also intentionally uncommitted; rebuild from the integrated source.
+
+After integration, run node flyDiy/tools/run_gates.js --all. For a focused check use --only=INPUT,UISMOKE,PACE,BUILD. On the reference Cub, apply HOTAS precise after binding axes and test small pitch/roll corrections and trim; subjective feel still needs hardware flight testing.
+
+

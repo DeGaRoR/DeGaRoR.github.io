@@ -5,10 +5,10 @@
   "bad": false,
   "phase": "STOPPED",
   "outcome": "completed",
-  "t": 249,
+  "t": 363,
   "at": "HOME",
-  "sink": 1.4,
-  "V": 50,
+  "sink": 0.96,
+  "V": 56,
   "crashed": false,
   "reason": null,
   "phases": [
@@ -17,43 +17,43 @@
     "ROLL"
    ],
    [
-    11,
+    12,
     "LIFTOFF"
    ],
    [
-    22,
+    21,
     "CLIMB"
    ],
    [
-    39,
+    79,
     "CROSSWIND"
    ],
    [
-    57,
+    101,
     "DOWNWIND"
    ],
    [
-    124,
+    236,
     "BASE"
    ],
    [
-    145,
+    260,
     "FINAL"
    ],
    [
-    233,
+    344,
     "FLARE"
    ],
    [
-    239,
+    350,
     "ROLLOUT"
    ],
    [
-    249,
+    363,
     "STOPPED"
    ]
   ],
-  "wallMs": 38662
+  "wallMs": 67192
  },
  "cubA": {
   "name": "cubA",
@@ -61,10 +61,10 @@
   "bad": false,
   "phase": "STOPPED",
   "outcome": "completed",
-  "t": 249,
+  "t": 363,
   "at": "HOME",
-  "sink": 1.4,
-  "V": 50,
+  "sink": 0.96,
+  "V": 56,
   "crashed": false,
   "reason": null,
   "phases": [
@@ -73,99 +73,43 @@
     "ROLL"
    ],
    [
-    11,
+    12,
     "LIFTOFF"
    ],
    [
-    23,
+    21,
     "CLIMB"
    ],
    [
-    39,
+    79,
     "CROSSWIND"
    ],
    [
-    57,
+    101,
     "DOWNWIND"
    ],
    [
-    124,
+    236,
     "BASE"
    ],
    [
-    145,
+    260,
     "FINAL"
    ],
    [
-    233,
+    345,
     "FLARE"
    ],
    [
-    239,
+    350,
     "ROLLOUT"
    ],
    [
-    249,
+    363,
     "STOPPED"
    ]
   ],
-  "wallMs": 40470
- },
- "c172": {
-  "name": "c172",
-  "flat": true,
-  "bad": false,
-  "phase": "STOPPED",
-  "outcome": "completed",
-  "t": 328,
-  "at": "HOME",
-  "sink": 1.13,
-  "V": 80,
-  "crashed": false,
-  "reason": null,
-  "phases": [
-   [
-    0,
-    "ROLL"
-   ],
-   [
-    18,
-    "LIFTOFF"
-   ],
-   [
-    32,
-    "CLIMB"
-   ],
-   [
-    57,
-    "CROSSWIND"
-   ],
-   [
-    88,
-    "DOWNWIND"
-   ],
-   [
-    166,
-    "BASE"
-   ],
-   [
-    202,
-    "FINAL"
-   ],
-   [
-    302,
-    "FLARE"
-   ],
-   [
-    308,
-    "ROLLOUT"
-   ],
-   [
-    328,
-    "STOPPED"
-   ]
-  ],
-  "wallMs": 118229
+  "wallMs": 71427
  },
  "jodel": {
   "name": "jodel",
@@ -173,10 +117,10 @@
   "bad": false,
   "phase": "STOPPED",
   "outcome": "completed",
-  "t": 353,
+  "t": 389,
   "at": "HOME",
-  "sink": 1,
-  "V": 78,
+  "sink": 1.38,
+  "V": 67,
   "crashed": false,
   "reason": null,
   "phases": [
@@ -189,38 +133,94 @@
     "LIFTOFF"
    ],
    [
-    32,
+    31,
     "CLIMB"
    ],
    [
-    58,
+    101,
     "CROSSWIND"
    ],
    [
-    80,
+    125,
     "DOWNWIND"
    ],
    [
-    193,
+    269,
     "BASE"
    ],
    [
-    213,
+    295,
     "FINAL"
    ],
    [
-    327,
+    368,
     "FLARE"
    ],
    [
-    332,
+    373,
     "ROLLOUT"
    ],
    [
-    353,
+    389,
     "STOPPED"
    ]
   ],
-  "wallMs": 123788
+  "wallMs": 137987
+ },
+ "c172": {
+  "name": "c172",
+  "flat": true,
+  "bad": false,
+  "phase": "STOPPED",
+  "outcome": "completed",
+  "t": 373,
+  "at": "HOME",
+  "sink": 1.15,
+  "V": 85,
+  "crashed": false,
+  "reason": null,
+  "phases": [
+   [
+    0,
+    "ROLL"
+   ],
+   [
+    20,
+    "LIFTOFF"
+   ],
+   [
+    43,
+    "CLIMB"
+   ],
+   [
+    85,
+    "CROSSWIND"
+   ],
+   [
+    127,
+    "DOWNWIND"
+   ],
+   [
+    246,
+    "BASE"
+   ],
+   [
+    293,
+    "FINAL"
+   ],
+   [
+    348,
+    "FLARE"
+   ],
+   [
+    354,
+    "ROLLOUT"
+   ],
+   [
+    373,
+    "STOPPED"
+   ]
+  ],
+  "wallMs": 155079
  }
 }

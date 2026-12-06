@@ -18,5 +18,6 @@ work stay in `../futureDesigns/`. Files moved here on 2026-10-02 kept their name
 - [ACCURACY-SHEET-2026-09-21.html](ACCURACY-SHEET-2026-09-21.html) · [FITMENT-STUDY-2026-09-12.md](FITMENT-STUDY-2026-09-12.md) · [LEAN-PILLAR-STUDY-2026-09-01.md](LEAN-PILLAR-STUDY-2026-09-01.md)
 
 ## Audits and reviews
+- [Wingwright manual-controls audit (2026-11-28)](wingwright-manual-controls-audit-2026-11-28.html): reference Cub precision, HOTAS curves, trim, input ownership, inertia, damping and 47 response runs; reproducible instruments and evidence, no production changes.
 - [QUALITY-REVIEW-2026-08-30.md](QUALITY-REVIEW-2026-08-30.md) · [PLAYTEST-TRIAGE-2026-09-20.md](PLAYTEST-TRIAGE-2026-09-20.md)
 - [CONTROLS-AUDIT-2026-09-07.md](CONTROLS-AUDIT-2026-09-07.md) · [DESIGN-TAB-AUDIT-2026-08-31.md](DESIGN-TAB-AUDIT-2026-08-31.md) · [MATERIALS-AUDIT-2026-09-07.md](MATERIALS-AUDIT-2026-09-07.md) · [SLIDER-PHYSICS-AUDIT-2026-09-01.md](SLIDER-PHYSICS-AUDIT-2026-09-01.md) · [TAIL-PHYSICS-AUDIT-2026-09-07.md](TAIL-PHYSICS-AUDIT-2026-09-07.md)

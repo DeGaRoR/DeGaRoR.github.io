@@ -1,0 +1,154 @@
+{
+  "movement": [
+    {
+      "hz": 30,
+      "expo": 0,
+      "raw": 0.6,
+      "out": 0.6000000000000001,
+      "owner": "audit#0"
+    },
+    {
+      "hz": 30,
+      "expo": 0.5,
+      "raw": 0.6,
+      "out": 0.40800000000000014,
+      "owner": "audit#0"
+    },
+    {
+      "hz": 30,
+      "expo": 0.7,
+      "raw": 0.6,
+      "out": 0.33120000000000016,
+      "owner": "audit#0"
+    },
+    {
+      "hz": 60,
+      "expo": 0,
+      "raw": 0.6,
+      "out": 0,
+      "owner": null
+    },
+    {
+      "hz": 60,
+      "expo": 0.5,
+      "raw": 0.6,
+      "out": 0,
+      "owner": null
+    },
+    {
+      "hz": 60,
+      "expo": 0.7,
+      "raw": 0.6,
+      "out": 0,
+      "owner": null
+    },
+    {
+      "hz": 120,
+      "expo": 0,
+      "raw": 0.6,
+      "out": 0,
+      "owner": null
+    },
+    {
+      "hz": 120,
+      "expo": 0.5,
+      "raw": 0.6,
+      "out": 0,
+      "owner": null
+    },
+    {
+      "hz": 120,
+      "expo": 0.7,
+      "raw": 0.6,
+      "out": 0,
+      "owner": null
+    }
+  ],
+  "trim": [
+    {
+      "hz": 30,
+      "expo": 0,
+      "raw": 0.6,
+      "trim": 0.30000000000000004
+    },
+    {
+      "hz": 30,
+      "expo": 0.5,
+      "raw": 0.6,
+      "trim": 0.20400000000000007
+    },
+    {
+      "hz": 30,
+      "expo": 0.7,
+      "raw": 0.6,
+      "trim": 0.16560000000000008
+    },
+    {
+      "hz": 60,
+      "expo": 0,
+      "raw": 0.6,
+      "trim": 0
+    },
+    {
+      "hz": 60,
+      "expo": 0.5,
+      "raw": 0.6,
+      "trim": 0
+    },
+    {
+      "hz": 60,
+      "expo": 0.7,
+      "raw": 0.6,
+      "trim": 0
+    },
+    {
+      "hz": 120,
+      "expo": 0,
+      "raw": 0.6,
+      "trim": 0
+    },
+    {
+      "hz": 120,
+      "expo": 0.5,
+      "raw": 0.6,
+      "trim": 0
+    },
+    {
+      "hz": 120,
+      "expo": 0.7,
+      "raw": 0.6,
+      "trim": 0
+    }
+  ],
+  "disconnect": [
+    {
+      "action": "pitch",
+      "before": 0.6000000000000001,
+      "after": 0
+    },
+    {
+      "action": "throttle",
+      "before": 0.8,
+      "after": 0.4
+    }
+  ],
+  "linkage": [
+    {
+      "hz": 30,
+      "t50": 0.23333333333333334,
+      "t90": 0.5
+    },
+    {
+      "hz": 60,
+      "t50": 0.23333333333333334,
+      "t90": 0.55
+    },
+    {
+      "hz": 120,
+      "t50": 0.24166666666666667,
+      "t90": 0.5666666666666667
+    }
+  ],
+  "trimButtonStep": 0.02,
+  "note": "Synthetic devices; default stored profile cannot be inferred from the user hardware. Main-axis threshold governs acquisition, not continuously owned-axis resolution. Trim wheel applies only on moved frames."
+}
