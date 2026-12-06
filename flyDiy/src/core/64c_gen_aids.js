@@ -35,6 +35,9 @@
 // ============================================================
 
 const GEN_AIDS = {
+  mountShare: 0.03,         // WS-068: the least share of an engine mount's stiffness fore-aft, along the thrust. The user's
+                            // Chinook 0.8 %: 168 mm at full power, a mechanism. The fleet's least (29 Nov scan) 5.8 % (the
+                            // push-pull fixture), the twin pusher 6.3 %: 1-4 mm at full power, stiff (GATE AIDS MOUNT)
   personKg: 80,             // a seat's occupant when the ledger cannot say (the cabin ledger's own mass / occupants)
   stepDeg: [8, 16, 12],     // the step aft of the CG's vertical: low, high, the target (H1's 12; the rule 10-15). Measured
                             // (the bench's hydroplane run): the user's twin at -3 deg sat 31 deg nose-up afloat and reared
@@ -620,6 +623,40 @@ function genDesignAids(def, bal, opts) {
                (bad.length ? bad.length + ' member(s) not a number: ' + bad.slice(0, 4).map(nm).join(', ') + (bad.length > 4 ? ', ...' : '') : '') +
                (okSub ? '' : (bad.length ? '; ' : '') + 'the substep count is ' + sub + ': the flight would stand still'),
           fix: okSub && !bad.length ? '' : 'a bug in the build, not the design: report it with the card' });
+  }
+  // ---- THE ENGINE MOUNT IS BRACED ALONG THE THRUST LINE (WS-068, the user 29 Nov: "our certification misses something
+  // here"). An engine node held by members that all run across the line of flight is a mechanism along it: the user's
+  // Chinook, its engine moved to stand over the frame it is bolted to, held fore-aft by 0.8 % of its bearers' stiffness,
+  // 168 mm forward at full power, and rocked 30 cm against the cabin taxiing. Per engine node, the members to the airframe
+  // (not the engine's own ties - its pair, its CG node; a nose mount's MNT ring IS the airframe side): the share of their stiffness along each design axis (sum k (d.a)^2 / sum k). Under
+  // GEN_AIDS.mountShare fore-aft - the axis the thrust loads - it fails. (Up-down is reported, not judged: a wing
+  // nacelle's bearers lie in the wing's plane, 0.2-2.5 % up-down across the fleet's wing twins, none rocks.)
+  {
+    const E = (def.refs && def.refs.engine) || [], own = new Set(E);
+    def.nodes.forEach((n, i) => { if (/^(ENG|CGE)/.test(n.tag || '')) own.add(i); });
+    let worst = null;
+    for (const e of E) {
+      const sh = [0, 0, 0]; let kt = 0;
+      for (const b of def.beams || []) {
+        if (b.a !== e && b.b !== e) continue;
+        const o = b.a === e ? b.b : b.a; if (own.has(o)) continue;
+        const pa = def.nodes[e].p, pb = def.nodes[o].p, d = [pb[0] - pa[0], pb[1] - pa[1], pb[2] - pa[2]];
+        const L = Math.hypot(d[0], d[1], d[2]) || 1, k = isFinite(b.k) ? b.k : 0;
+        for (let a = 0; a < 3; a++) sh[a] += k * (d[a] / L) * (d[a] / L);
+        kt += k;
+      }
+      if (!(kt > 0)) continue;
+      const s = sh.map(v => v / kt), m = s[0];
+      if (!worst || m < worst.m) worst = { m, tag: def.nodes[e].tag, s };
+    }
+    if (worst) {
+      const AX = ['fore-aft', 'up-down', 'sideways'], lim = GEN_AIDS.mountShare, ok = worst.m >= lim;
+      row({ id: 'aid.mount', group: 'power', tier: 'safe', label: 'Engine mount braced along the thrust line',
+            value: Math.round(worst.m * 1000) / 10, unit: '% of the bearers\' stiffness fore-aft', level: ok ? 'pass' : 'fail',
+            limit: 'at least ' + Math.round(lim * 100) + ' % of the mount\'s stiffness fore-aft, along the thrust',
+            why: worst.tag + ': ' + worst.s.map((v, a) => AX[a] + ' ' + Math.round(v * 1000) / 10 + ' %').join(', '),
+            fix: ok ? '' : 'the bearers all run across the line of flight: move the engine off the frame it sits over, fore or aft, so they lean along it' });
+    }
   }
   return out;
 }
