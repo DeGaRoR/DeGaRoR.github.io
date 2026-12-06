@@ -9571,7 +9571,7 @@
     if (typeof window !== 'undefined') window.FLYDIY_SIM = sim;   // H1: the headless rig reads it
     ap = mkPilot(key);
     // G200: the flap notches and the engine count are the aeroplane's
-    if (INP) INP.aircraft({ flaps: def.params.flaps, nEngines: def.params.nEngines || 1, twLockable: def.params.twMode === 2 });   // DC3-HAND: the lock's hint
+    if (INP) INP.aircraft({ flaps: def.params.flaps, nEngines: def.params.nEngines || 1, twLockable: def.params.twMode === 2 || def.params.twMode === 5 });   // DC3-HAND: the lock's hint
     applyRoute();
     nb = sim.beams.length;
     if (lines) { craft.remove(lines); lines.geometry.dispose(); }
@@ -24641,14 +24641,16 @@
   // hand, on the wheels, the notice plate says which and names the player's own keys; the tow's words keep the plate first
   function twHud() {
     const n = $('flNotice'); if (!n || n.dataset.tow) return;
-    const st = INP && manual && started && !inGarage && def && def.params.twMode === 2 && sim.wheelsOnGround && sim.wheelsOnGround() > 0 ? INP.state() : null;
+    const st = INP && manual && started && !inGarage && def && (def.params.twMode === 2 || def.params.twMode === 5) && sim.wheelsOnGround && sim.wheelsOnGround() > 0 ? INP.state() : null;
     if (st) {
       const key = id => { const b = (INP.bound(id) || []).find(x => x && x.type === 'keys' && x.key); return b ? INP.keyLabel(b.key) : 'unbound'; };
       n.hidden = false; n.dataset.tw = '1';
       $('flNoticeK').textContent = st.twLock ? 'tail wheel locked' : 'tail wheel unlocked';
-      $('flNoticeV').textContent = st.twLock
+      const tw5 = def.params.twMode === 5;   // WS-175: the steerable + lock - locked it steers with the pedals
+      $('flNoticeV').textContent = st.twLock && tw5 ? 'locked to the pedals: it steers with the rudder - unlock (' + key('twLock') + ') to castor for a tight turn'
+        : st.twLock
         ? 'pinned straight: the pedals do not turn it - unlock (' + key('twLock') + ') to turn, lock it again for the take-off'
-        : 'it castors: steer with the toe brakes (' + key('brakeL') + ' / ' + key('brakeR') + ') and the engines; lock it (' + key('twLock') + ') to roll straight';
+        : 'it castors: steer with the toe brakes (' + key('brakeL') + ' / ' + key('brakeR') + ') and the engines; lock it (' + key('twLock') + ') to roll straight' + (tw5 ? ' (it locks where the pedals point)' : '');
     } else if (n.dataset.tw) { delete n.dataset.tw; $('flNoticeK').textContent = 'not certified'; n.hidden = true; flRender(); }
   }
   function towHud() {

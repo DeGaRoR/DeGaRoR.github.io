@@ -6882,7 +6882,7 @@ function clampSpec(spec) {
   // DC-3's only) is the lockable wheel now: a saved one loads as 'lock', and the old key goes
   if (S.gear.twSwivel === true && S.gear.twMode == null) S.gear.twMode = 'lock';
   delete S.gear.twSwivel;
-  if (!['lock', 'fixed', 'skid'].includes(S.gear.twMode)) delete S.gear.twMode;
+  if (!['lock', 'fixed', 'skid', 'steerlock'].includes(S.gear.twMode)) delete S.gear.twMode;   // (WS-175: 'steerlock' the P-51's)
   // LAZAIR (24 Nov): THE V TIPS' WHEELS (the join's gear.vTip, a single body's V hung down: tail.type 'v', vAngle < 0) -
   // mode 'tail' (the tail contact is the two tips: a taildragger's), 'extra' (two more rolling contacts, castoring or
   // fixed); R the wheel's radius, fork the hub's drop past the tyre under the tip, z the tips' lateral place, x / y an

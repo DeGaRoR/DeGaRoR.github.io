@@ -518,6 +518,11 @@ function makePilot(sim, def, world, opts) {
     for (const nd of def.nodes) M += nd.m;
     return PR && M > 0 ? PR.Tstatic * (def.params.nEngines || 1) / (M * 9.81) : 0;
   })();
+  // WS-175 (the Spitfire, static T/W 0.60): THE TAXI POWER IS THE THRUST, NOT THE LEVER. The governor's 0.85 and the turn's
+  // 0.5 are a light aeroplane's levers (the Cub 0.26 W): on the Spitfire the turn's 0.5 is 0.30 W of thrust in the wash of a
+  // rudder on its stop - each burst swung it 40-60 deg past its way. Past taxiTWref of static T/W the levers scale by
+  // taxiTWref / T/W (the same thrust); under it 1, every aeroplane the bytes it was
+  const TAXI_KTW = STATIC_TW > (A.taxiTWref ?? 0.40) ? (A.taxiTWref ?? 0.40) / STATIC_TW : 1;
   const TW = (() => {
     const N = def.nodes, R = def.refs;
     let Lwb = 4.0;
@@ -980,7 +985,10 @@ function makePilot(sim, def, world, opts) {
   // G3800 (TAILWHEELS): the LOCKABLE tailwheel (params.twMode 2, the DC-3's - G3575's full swivel, which it replaced) is
   // that aeroplane now: unlocked to taxi (a free castor, steered by the brakes - 39b groundSteer), locked for the runway
   const SWIV = !!(def && def.params && def.params.twMode === 2) && !trike;
-  const TWLK = SWIV;
+  // WS-175: the tail wheel's kind (30_solver twLine; 0 none or a trike's) - 5 the steerable wheel with a lock (the P-51's)
+  const TWK = (def && def.params && !trike && def.refs && def.refs.tw >= 0 && (def.params.twSteer || 0) > 0) ? (def.params.twMode || 1) : 0;
+  const TW5 = TWK === 5;
+  const TWLK = SWIV || TW5;
   // WS-151 (the user's DC-3, 1 Dec: "The DC-3 taxies like crap. The autopilot overcorrects ... misses the line by metres,
   // overcorrects again"): THE CASTORING TAXI'S BRAKE IS SCALED BY HOW SLOWLY THE AEROPLANE TURNS. Steered on the toe brakes
   // (below, TAXI), the yaw answers as the yaw inertia over the brakes' moment: (m kz^2) / (m g mu track/2), so the time is
@@ -2927,7 +2935,7 @@ function makePilot(sim, def, world, opts) {
     // m/s - the plough - and ENGINE-TORQUE's reaction torque heeled it 4.6 -> 17 -> 44 -> 130 deg: capsized, the propeller in the
     // water (GATE TOUR mk_sea > SEA, t 672.6; G3072 saw it at 680). Held to 0.5 it taxis at 3.5 m/s and flies the leg (lift-off
     // 174 m, the touch at SEA 0.63 m/s). The water's 0.5 is flat (the land's rolling share is not a hull's)
-    const taxiCap = () => Math.min(A.taxiThrMax ?? 0.85, GP.cap, sim.hydro ? 0.5 : Math.abs(SV.e) > 0.10 ? Math.max(0.5, taxiFF() + 0.15) : 1);
+    const taxiCap = () => Math.min(TAXI_KTW * (A.taxiThrMax ?? 0.85), GP.cap, sim.hydro ? 0.5 : Math.abs(SV.e) > 0.10 ? Math.max(TAXI_KTW * 0.5, taxiFF() + 0.15) : 1);
     // PILOT-UNIFY (TOW-LAUNCH's slope reaction, 13 Nov): BREAK-AWAY POWER. With the slope at the wheels the Cub on East Point's
     // stand (14.5-15.5 % up on forest floor, Crr 0.10: ~0.25 W to climb) sat at 0.00 m/s under the governor's 0.85 (0.22 W),
     // re-planned three times and gave up ('taxi-lost'); measured from rest, 1.0 moves it 8 m in 10 s. A pilot asked to taxi who
@@ -3770,7 +3778,7 @@ function makePilot(sim, def, world, opts) {
       const taxiPh = ap.phase === 'DEPART' || ap.phase === 'TAXI' || ap.phase === 'LINEUP' || ap.phase === 'STOP'
                      || ap.phase === 'HOLD' || ap.phase === 'STOPPED';
       if (!taxiPh) { c.twLock = 1; ap.twUnl = false; ap.twOkT = 0; }
-      else if ((sim.totalM || 0) > (A.twLockHeavyM ?? 3000)) c.twLock = 0;
+      else if (!TW5 && (sim.totalM || 0) > (A.twLockHeavyM ?? 3000)) c.twLock = 0;   // (WS-175: a steerable + lock stays linked)
       else {
         const dem = Math.abs((AF.sel && AF.sel.dr) || 0);
         if (BX.on) { ap.twUnl = true; ap.twOkT = 0; }
@@ -3778,6 +3786,21 @@ function makePilot(sim, def, world, opts) {
         c.twLock = ap.twUnl ? 0 : 1;
       }
     }
+    // WS-175 (the user, 6 Dec, the Spitfire: "the autopilot can't get out of rotating mode ... re-engaging the castor wheel
+    // is too difficult"): THE CATCH. A steerable wheel castoring when the pilot wants it steering (the Scott wheel broken
+    // out; the steerable + lock unlocked, the pin asked back in) re-engages only when its fork comes within the pawl's
+    // 7 deg of WHERE THE PEDALS POINT (30_solver twLine). The follower's rudder points them at the heading it wants, so
+    // the fork, trailing the track, never met them: the Spitfire castored for minutes. A pilot puts the feet where the
+    // wheel is, feels it drop in, and steers from there: while it castors within the pedals' reach the rudder follows
+    // the fork (the toe brakes keep the follower's demand, the TAXI law's castoring brake); once caught the follower's
+    // rudder takes it back through its own lag. Not in a pivot (BX: it castors on purpose), not a lockable unlocked
+    const twCatch = () => {
+      if (!(TWK === 1 || TW5) || onG <= 0 || BX.on || c.twLock === 0) return;
+      const tws = sim.out && sim.out.twState, twa = sim.out && sim.out.twAng, ts = def.params.twSteer;
+      if (!tws || !twa || tws[0] !== 1 || !(Math.abs(twa[0]) <= ts)) return;
+      c.dr = Math.max(-1, Math.min(1, twa[0] / ts));
+      ap.twCatchT = (ap.twCatchT || 0) + dt;
+    };
     // G1938 (PILOT-ONE, the user: "No autopilot manages to turn sharp for a 180 degrees. Most planes should allow
     // for almost static turn, which is required for small landing strips ... turning at the end of a 1 way strip").
     // THE PIVOT: what a taildragger pilot does where the wheels cannot steer the turn - stopped, full rudder toward
@@ -4627,7 +4650,7 @@ function makePilot(sim, def, world, opts) {
           // (and only a tail wheel that STEERS - the Scott steerable or a lockable: the motor gliders' monowheel on its skid,
           // a fixed wheel, cannot make a taxi-speed turn - the Archaeopteryx and the LS4 stood and rejected (GATE ARCHETYPES))
           const hiTW = STATIC_TW > (A.lineupTW ?? 0.30);
-          const twSteers = def.refs && def.refs.tw >= 0 && (def.params.twSteer || 0) > 0 && (def.params.twMode || 1) <= 2;
+          const twSteers = def.refs && def.refs.tw >= 0 && (def.params.twSteer || 0) > 0 && ((def.params.twMode || 1) <= 2 || def.params.twMode === 5);   // (WS-175: 5 steers too)
           if (!trike && !sim.hydro && V < (A.VTailUp ?? 0)) {
             if (!lineHold && Math.abs(e) > 0.26 && (hiTW || (twSteers && Vg < (A.lineArmV ?? 3)))) { lineHold = true; lineOkT = 0; lineThr = null; }
             if (lineHold) {
@@ -6409,7 +6432,7 @@ function makePilot(sim, def, world, opts) {
         if (onG > 0) go('ROLLOUT'); else go('CLIMB');
         break;
     }
-    if (!BX.on) { apply(); flapsTo(flapTgt); if (PRA) humanise(dt, onG, aglG); }   // G1943: a profile's hands (the expert's are the servos')
+    if (!BX.on) { apply(); twCatch(); flapsTo(flapTgt); if (PRA) humanise(dt, onG, aglG); }   // G1943: a profile's hands (the expert's are the servos')
     // G1880 (DMG-FLOATTO): THE PORPOISE DAMPED BY BOTH HANDS on a high thrust line's water take-off (39b S.porpoise):
     // the run and the lift-off on floats, until CLIMB; the power's ceiling and the stick's damping over what the laws
     // above set (nothing anywhere else: the base's controls to the bit)

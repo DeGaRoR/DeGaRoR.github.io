@@ -110,6 +110,7 @@ const SERVO_GAINS = {
   // and keeps G2080's 0.25 s: without it the user's twin's rod boom twisted 2.64-3.04 deg against the mains on the taxi (GATE
   // TAKEOFF's 2.5; 2.13-2.42 with it); the stock build 16.1 a minute with it
   taxiRudTau: 0.25, taxiRudTauTrike: 0,
+  taxiRudTd: 0,   // WS-175: the taxi rudder's rate term (s x the P gain, on the filtered heading rate S.eR); 0 = none (G630)
   taxiBrakeDb: 0.8, taxiBrakeK: 0.3, taxiBrakeMax: 0.6, taxiHdgForgetS: 0.5,
   // G3077 (TORQUE-RETUNE-66): a tricycle's look-ahead heading filtered 0.8 s (taxiHdgTauTrike) - the target STEPS as the
   // look-ahead passes each sample of a bend, and with the swirl's standing boot every step was a pedal reversal (with taxiCap:
@@ -708,7 +709,8 @@ function makeServos(sim, def, opts) {
   // NO rate term (at taxi speed the wheel steers the heading kinematically)
   let taxiDrF = null, taxiDrT = -1e9;
   S.taxiRudder = (ff, lim) => {
-    const u = clamp(ff ? -S.steerK(false)[0] * S.e + ff : -S.steerK(false)[0] * S.e, -lim, lim);
+    const kP = S.steerK(false)[0], Td = g('taxiRudTd') || 0;
+    const u = clamp((ff ? -kP * S.e + ff : -kP * S.e) - (Td > 0 ? kP * Td * S.eR : 0), -lim, lim);
     const tau = trike ? g('taxiRudTauTrike') : g('taxiRudTau'), t = now();
     if (!(tau > 0)) return u;
     if (taxiDrF == null || t - taxiDrT > 0.1) taxiDrF = u;
