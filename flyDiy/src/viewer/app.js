@@ -4472,7 +4472,7 @@
       // gearSwing (_cage_join.js: per unit the hinge, the axis in the true frame, the angle); each unit's parts - the
       // leg (its stretch rig still writes the suspension in its own frame), the wheel, the castor - move under ONE
       // group per unit, the identity while the gear is down (every vertex where it was), turned about the hinge as the
-      // gear comes up (poseModel: gearPose, off sim.out.gear) and hidden once stowed. No well is cut yet: the stowed
+      // gear comes up (poseModel: gearPose, off sim.out.gear) - and drawn stowed too (WS-226, below). No well is cut yet: the stowed
       // unit lies inside the skin
       if (data.gearSwing && THREE.Group) {
         const units = {};
@@ -5772,15 +5772,13 @@
     // RETRACT-1 / G1: THE GEAR FOLDS - each unit's group turned about its hinge by its CHAIN at the position out.gear
     // (the gear layer's foldPose, replayed: s = (1 - pos) x frac; the wheel's twist about the leg across all of it, then
     // the turns one after the other), each turn conjugated by the capture's map (conjRot, G357); written only when the
-    // position moved (a gear down or up costs nothing a frame); hidden once stowed - unless it retracts partly (frac < 1:
+    // position moved (a gear down or up costs nothing a frame). WS-226 (the user, 6 Dec: "retracted wheels stop drawing. They should
+    // keep drawing even when fully retracted"): ALWAYS DRAWN (no visibility is written here any more) - in its well, the doors shut on it, or a partial fold's wheel in
+    // its inset; it used to be hidden once stowed, from before the wells were cut (the old rule, for the record: unless frac < 1:
     // the wheel stays in sight in its inset)
     if (model.gearMechRig) {
       // RETRACT GM3: every part from the core's gearMechPose at the position, through the capture's map
       const gp = sim && sim.out && typeof sim.out.gear === 'number' ? sim.out.gear : 1, G = model.gearMechRig;
-      const show = U => gp > 0.02 || (U.frac != null && U.frac < 1);
-      for (const U of G.units) U.obj.visible = show(U);
-      const fr = G.units.length ? G.units[0].frac : 1;
-      for (const Q of G.parts) Q.obj.visible = gp > 0.02 || fr < 1;
       if (gp !== G.a) {
         G.a = gp;
         const T = gearMechPose(G.R, gp), Mp = G.Mp, Mi = G.Mi;
@@ -5800,7 +5798,6 @@
     else if (model.gearSwingRig) {
       const gp = sim && sim.out && typeof sim.out.gear === 'number' ? sim.out.gear : 1;
       for (const U of model.gearSwingRig) {
-        U.obj.visible = gp > 0.02 || U.frac < 1;
         if (gp === U.a) continue;
         U.a = gp;
         const s = Math.max(0, Math.min(1, 1 - gp)) * U.frac, nT = U.turns.length;
