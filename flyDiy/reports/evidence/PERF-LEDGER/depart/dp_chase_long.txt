@@ -1,0 +1,75 @@
+dp_chase_live.cpuprofile: 14.8 s, 24905 samples; busy stretches >= 80 ms: 2 (worst 228 ms)
+
+== 228 ms at 12.85 s into the profile
+  self:
+       16 ms  Yh index.html:10587
+       14 ms  toDataURL 
+       14 ms  (anon) 
+       13 ms  updateMatrixWorld index.html:6368
+        8 ms  applySkinDeform 
+        7 ms  terrainH 
+        5 ms  zr index.html:10485
+        4 ms  propInstUpdate 
+  inclusive:
+      203 ms  loop 
+       93 ms  Jd.render index.html:10587
+       93 ms  renderer.render 
+       93 ms  RD.render 
+       93 ms  render 
+       92 ms  worldUpdate 
+       92 ms  W.worldUpdate 
+       58 ms  update 
+       47 ms  renderer.renderBufferDirect 
+       46 ms  Jd.renderBufferDirect index.html:10587
+       45 ms  ef index.html:10587
+       45 ms  vl index.html:10587
+
+== 83 ms at 0.78 s into the profile
+  self:
+        8 ms  loop 
+        5 ms  Yh index.html:10587
+        5 ms  w.onmessage 
+        4 ms  updateMatrixWorld index.html:6368
+        4 ms  traverse index.html:6368
+        3 ms  poseModel 
+        3 ms  applySkinDeform 
+        3 ms  buildField 
+  inclusive:
+       73 ms  loop 
+       40 ms  render 
+       40 ms  Jd.render index.html:10587
+       40 ms  renderer.render 
+       40 ms  RD.render 
+       20 ms  ef index.html:10587
+       20 ms  vl index.html:10587
+       20 ms  jd index.html:10587
+       16 ms  renderer.renderBufferDirect 
+       15 ms  Jd.renderBufferDirect index.html:10587
+       12 ms  worldUpdate 
+       12 ms  W.worldUpdate 
+
+== all 2 stretches together (311 ms)
+  self:
+       21 ms  Yh index.html:10587
+       18 ms  updateMatrixWorld index.html:6368
+       14 ms  toDataURL 
+       14 ms  (anon) 
+       11 ms  applySkinDeform 
+        9 ms  w.onmessage 
+        8 ms  loop 
+        8 ms  terrainH 
+  inclusive:
+      276 ms  loop 
+      133 ms  Jd.render index.html:10587
+      133 ms  renderer.render 
+      133 ms  RD.render 
+      133 ms  render 
+      104 ms  worldUpdate 
+      104 ms  W.worldUpdate 
+       65 ms  update 
+       64 ms  ef index.html:10587
+       64 ms  vl index.html:10587
+       64 ms  jd index.html:10587
+       64 ms  renderer.renderBufferDirect 
+       61 ms  Jd.renderBufferDirect index.html:10587
+       46 ms  buildCell 

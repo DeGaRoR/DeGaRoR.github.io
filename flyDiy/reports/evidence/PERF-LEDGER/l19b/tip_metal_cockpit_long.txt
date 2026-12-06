@@ -1,0 +1,21 @@
+tip_metal_cockpit_live.cpuprofile: 25.7 s, 44766 samples; busy stretches >= 100 ms: 1 (worst 123 ms)
+
+== 123 ms at 0.69 s into the profile
+  self:
+       10 ms  coverAt 
+        9 ms  updateMatrixWorld index.html:6172
+        7 ms  poseModel 
+        6 ms  loop 
+        5 ms  Yh index.html:10391
+        5 ms  w.onmessage 
+  inclusive:
+      109 ms  loop 
+       52 ms  render 
+       50 ms  Jd.render index.html:10391
+       50 ms  renderer.render 
+       50 ms  RD.render 
+       34 ms  worldUpdate 
+       34 ms  W.worldUpdate 
+       30 ms  update 
+       26 ms  buildCell 
+       25 ms  buildField 

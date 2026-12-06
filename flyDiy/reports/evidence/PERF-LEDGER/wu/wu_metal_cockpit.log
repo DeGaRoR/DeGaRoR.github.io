@@ -1,0 +1,86 @@
+rollout_perf [wu_metal_cockpit] http://localhost:8872/flyDiy/index.html
+  garage ready: ready after 57.4 s
+  pinned mirror=off (was "auto")
+  ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11) · gfx {"preset":"custom","build":"gamer","pv":9,"fps":30,"fpsOwn":false,"ground":"far1","scale":1,"cover":"full","scenery":"full","drawDist":"vis","terrain":1,"aa":"msaa","density":128,"bands":"mid","shadows":"full","canopy":"on","rails":"on","poles":"on","glare":"on","sway":"on","mist":"land","clouds":"half","water":"simple","mirror":"off","lighting":"sunset","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"off","ao":"off","eye":"off","compositing":"linear","own":false,"hw":null,"town":"nearby"}
+  TOWN step 1.9 s · long tasks >= 50 ms: 5 (480 ms), over 100 ms: 1, worst 210 ms
+  SETTLE step 15.0 s · long tasks >= 50 ms: 44 (3722 ms), over 100 ms: 6, worst 485 ms
+  HOUSE WORKER {"on":true,"why":"on","ready":true,"failed":false,"results":54,"initMs":2599,"composeMs":736,"built":0,"hits":51,"misses":0,"genMs":0,"cache":true,"mb":102.7,"moved":7597,"kept":0,"tallies":3} · page: {"dispatched":54,"placed":96,"here":3}
+  roll-out screen: gone after 3.2 s
+  SHOT {"frames":331,"fps":29.6,"med":33.3,"p90":33.4,"max":183.6,"over33":24,"secs":11.42,"trip":{"anim":"played","where":null,"ms":0,"dissolveMs":0.3},"longTasks":1,"worstTask":183,"slowFrames":[[279,183.6],[312,33.2],[345,33.3],[379,33.4],[412,33.5],[445,33.2],[479,33.3],[512,33.4],[545,33.3],[579,33.4],[612,33.4],[645,33.3],[679,33.4],[712,33.3],[745,33.3],[779,33.4],[812,33.4],[846,33.4],[879,33.3],[912,33.3],[946,33.3],[979,33.5],[1012,33.3],[1046,33.3],[1079,33.4],[1112,33.3],[1146,33.4],[1179,33.3],[1212,33.4],[1246,33.3],[1279,33.5],[1312,33.1],[1346,33.4],[1379,33.4],[1412,33.3],[1446,33.3],[1479,33.4],[1513,33.4],[1546,33.3],[1579,33.4],[1613,33.3],[1646,33.3],[1679,33.4],[1713,33.4],[1746,33.3],[1779,33.4],[1813,33.3],[1846,33.4],[1879,33.4],[1913,33.3],[1946,33.3],[1979,33.3],[2013,33.4],[2046,33.4],[2079,33.3],[2113,33.4],[2146,33.2],[2179,33.3],[2213,33.5],[2246,33.3],[2279,33.3],[2313,33.4],[2346,33.3],[2380,33.4],[2413,33.5],[2446,33.2],[2480,33.3],[2513,33.4],[2546,33.3],[2580,33.3],[2613,33.4],[2646,33.3],[2680,33.4],[2713,33.4],[2746,33.3],[2780,33.4],[2813,33.4],[2846,33.3],[2880,33.3],[2913,33.3],[2946,33.4],[2980,33.4],[3013,33.4],[3046,33.2],[3080,33.4],[3113,33.3],[3147,33.4],[3180,33.4],[3213,33.4],[3247,33.2],[3280,33.4],[3313,33.4],[3347,33.2],[3380,33.5],[3413,33.4],[3447,33.2],[3480,33.4],[3513,33.2],[3547,33.4],[3580,33.4],[3613,33.4],[3647,33.3],[3680,33.3],[3713,33.4],[3747,33.3],[3780,33.5],[3813,33.2],[3847,33.4],[3880,33.3],[3914,33.4],[3947,33.4],[3980,33.3],[4014,33.3],[4047,33.4],[4080,33.3],[4114,33.3],[4147,33.3],[4180,33.4],[4214,33.5],[4247,33.3],[4280,33.3],[4314,33.4],[4347,33.3],[4380,33.3],[4414,33.5],[4447,33.2],[4480,33.4],[4514,33.3],[4547,33.4],[4581,33.4],[4614,33.3],[4647,33.3],[4681,33.4],[4714,33.4],[4747,33.2],[4781,33.5],[4814,33.4],[4847,33.2],[4881,33.4],[4914,33.4],[4947,33.3],[4981,33.3],[5014,33.4],[5047,33.3],[5081,33.3],[5114,33.4],[5147,33.3],[5181,33.4],[5214,33.3],[5247,33.4],[5281,33.5],[5314,33.2],[5347,33.3],[5381,33.4],[5414,33.3],[5448,33.4],[5481,33.4],[5514,33.3],[5548,33.3],[5581,33.3],[5614,33.4],[5648,33.4],[5681,33.3],[5714,33.3],[5748,33.4],[5781,33.4],[5814,33.3],[5848,33.4],[5881,33.3],[5914,33.3],[5948,33.4],[5981,33.4],[6014,33.3],[6048,33.3],[6081,33.4],[6114,33.3],[6148,33.3],[6181,33.4],[6214,33.3],[6248,33.5],[6281,33.2],[6315,33.4],[6348,33.3],[6381,33.4],[6415,33.4],[6448,33.3],[6481,33.3],[6515,33.4],[6548,33.4],[6581,33.3],[6615,33.3],[6648,33.4],[6681,33.4],[6715,33.2],[6748,33.4],[6781,33.4],[6815,33.3],[6848,33.3],[6882,33.5],[6915,33.3],[6948,33.3],[6982,33.4],[7015,33.2],[7048,33.4],[7082,33.4],[7115,33.4],[7148,33.4],[7182,33.3],[7215,33.3],[7248,33.3],[7282,33.4],[7315,33.3],[7348,33.4],[7382,33.3],[7415,33.5],[7448,33.2],[7482,33.4],[7515,33.3],[7548,33.4],[7582,33.3],[7615,33.4],[7649,33.4],[7682,33.3],[7715,33.3],[7748,33.3],[7782,33.4],[7815,33.4],[7849,33.3],[7882,33.3],[7915,33.4],[7949,33.3],[7982,33.4],[8015,33.5],[8049,33.2],[8082,33.3],[8115,33.4],[8149,33.2],[8182,33.4],[8215,33.4],[8249,33.3],[8282,33.5],[8315,33.2],[8349,33.3],[8382,33.5],[8415,33.3],[8449,33.3],[8482,33.3],[8515,33.3],[8549,33.5],[8582,33.3],[8616,33.4],[8649,33.2],[8682,33.5],[8716,33.4],[8749,33.2],[8782,33.4],[8816,33.3],[8849,33.4],[8882,33.4],[8916,33.3],[8949,33.3],[8982,33.4],[9016,33.4],[9049,33.3],[9082,33.4],[9116,33.2],[9149,33.3],[9182,33.4],[9216,33.4],[9249,33.3],[9282,33.4],[9316,33.4],[9349,33.2],[9383,33.5],[9416,33.3],[9449,33.4],[9483,33.3],[9516,33.3],[9549,33.4],[9583,33.3],[9616,33.3],[9649,33.4],[9683,33.4],[9716,33.5],[9749,33.2],[9783,33.3],[9816,33.4],[9849,33.3],[9883,33.3],[9916,33.5],[9950,33.4],[9983,33.2],[10016,33.4],[10049,33.3],[10083,33.3],[10116,33.4],[10150,33.4],[10183,33.3],[10216,33.4],[10249,33.2],[10283,33.3],[10316,33.4],[10350,33.4],[10383,33.4],[10416,33.3],[10450,33.4],[10483,33.3],[10516,33.4],[10550,33.3],[10583,33.3],[10616,33.4],[10650,33.4],[10683,33.3],[10716,33.3],[10750,33.3],[10783,33.4],[10816,33.3],[10850,33.4],[10883,33.3],[10916,33.4],[10950,33.4],[10983,33.3],[11017,33.4],[11050,33.3],[11083,33.3],[11117,33.5],[11150,33.4],[11183,33.2],[11217,33.3],[11250,33.4],[11283,33.3]],"tasks":[[101,183]]}
+  start: {"route":{"from":"HOME","dest":"CIRCUIT","to":"CIRCUIT","base":"HOME","spawn":null,"want":"CIRCUIT"},"hydro":false,"substeps":120,"substepsTrue":200,"hydroEvery":null,"nodes":107,"mass":889,"cg":[-116.7,31.8,673.2],"near":["HOME",488],"phase":"TAXI","manual":false,"cam":"cockpit"}
+  + 10 s {"ph":"TAXI","ap":"TAXI","wph":"","pace":{"mode":30,"cap":30,"legacy":false,"steps":2,"dt":0.03340000000000873,"stats":{"down":0,"up":0,"trialsFailed":0,"guarded":0,"cut":0,"stalls":1},"holdUpS":0,"dilation":0.9996673149614691,"stepMs":4.424464052733715,"otherMs":33.240580311994236,"droppedS":0,"workMs":0,"rateFps":0,"trials":0,"simw":true},"q":180,"t":13.150000000005685}
+  physics: the WORKER - live, placed true, 1 flights (0 inline), world made in 1177 ms, held 0 frames, world-version lag max 1 frames
+  eval: {"wu":[{"t":34116,"ms":484,"boot":"loading","stack":"at tick (<anonymous>:12077:68) | at <anonymous>:12088:7 | at new Promise (<anonymous>) | at worldAtRest (<anonymous>:12068:12) | at Object.fn (<anonymous>:12219:17) | at tripRun (<anonymous>:12310:17)"},{"t":34616,"ms":88,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":34757,"ms":176,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":35004,"ms":48,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":35060,"ms":65,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":35131,"ms":123,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":35272,"ms":364,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":35647,"ms":125,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":35778,"ms":74,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":35856,"ms":59,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":35922,"ms":49,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":36045,"ms":51,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":36102,"ms":44,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":36150,"ms":57,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":36213,"ms":60,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":36281,"ms":45,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":36332,"ms":49,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":36404,"ms":35,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":36438,"ms":27,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":36473,"ms":40,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":36518,"ms":41,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":36563,"ms":40,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":36610,"ms":40,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":36655,"ms":46,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":36705,"ms":41,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":36753,"ms":41,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":36798,"ms":146,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":36953,"ms":40,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":37004,"ms":30,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":37033,"ms":52,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":37097,"ms":38,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":37204,"ms":27,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":37259,"ms":27,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":37363,"ms":37,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":37431,"ms":25,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":37483,"ms":28,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":37535,"ms":41,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":37581,"ms":31,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":37638,"ms":41,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"},{"t":37684,"ms":37,"boot":"loading","stack":"at tick (<anonymous>:12077:68)"}],"revealAt":74770.60000002384,"now":98675.70000004768}
+  profile 5.8 s, 9002 samples · by script (ms/s): ((idle)) 410.2 · index.html 328.9 · (applySkinDeform) 26.7 · ((program)) 17.2 · (w.onmessage) 16.7 · (poseModel) 15.6 · (native) 11.0 · flown_bake.js 9.7 · (roadDist) 9.4 · (bindVertexArray) 9.0 · (bufferSubData) 8.0 · (withPlot) 6.6
+     410.25 ms/s  (idle) ((idle)):0
+      56.55 ms/s  updateMatrixWorld index.html:6377
+      43.55 ms/s  Yh index.html:10596
+      26.66 ms/s  applySkinDeform (applySkinDeform):27839
+      18.21 ms/s  x index.html:10572
+      17.22 ms/s  (program) ((program)):0
+      16.67 ms/s  w.onmessage (w.onmessage):1012
+      15.77 ms/s  zr index.html:10494
+      15.56 ms/s  poseModel (poseModel):3905
+      15.56 ms/s  og index.html:10596
+      12.56 ms/s  onBeforeRender index.html:6377
+      11.55 ms/s  Jd.renderBufferDirect index.html:10596
+      10.44 ms/s  (anon) (native):86
+       9.44 ms/s  roadDist (roadDist):8429
+       9.33 ms/s  multiplyMatrices index.html:6377
+       9.00 ms/s  bindVertexArray (bindVertexArray):0
+       8.33 ms/s  (anon) flown_bake.js:1119
+       8.00 ms/s  bufferSubData (bufferSubData):0
+       7.89 ms/s  intersectsFrustum index.html:6377
+       7.77 ms/s  a index.html:10448
+       7.56 ms/s  intersectTriangle index.html:6377
+       7.11 ms/s  upload index.html:10494
+       6.78 ms/s  ef index.html:10596
+       6.78 ms/s  setValue index.html:10494
+       6.56 ms/s  withPlot (withPlot):11819
+       6.33 ms/s  skyRadiance (skyRadiance):211
+       6.00 ms/s  d index.html:10199
+       5.88 ms/s  r index.html:10596
+       5.55 ms/s  texSubImage2D (texSubImage2D):0
+       5.55 ms/s  yl index.html:10596
+       5.32 ms/s  (garbage collector) ((garbage collector)):0
+       4.89 ms/s  vl index.html:10596
+       4.56 ms/s  a index.html:6381
+       4.56 ms/s  _ index.html:10545
+       4.01 ms/s  f index.html:10199
+       3.89 ms/s  lookup (lookup):141
+       3.89 ms/s  bindTexture (bindTexture):0
+       3.89 ms/s  bedKeep (bedKeep):116
+       3.66 ms/s  turnNormals (turnNormals):3863
+       3.10 ms/s  uniform4fv (uniform4fv):0
+       2.90 ms/s  _y index.html:10494
+       2.90 ms/s  buildField (buildField):670
+       2.90 ms/s  De index.html:10494
+       2.78 ms/s  update index.html:6377
+       2.78 ms/s  renderer.renderBufferDirect (renderer.renderBufferDirect):156
+  world step: 2543 yields in 24043 ms, the longest slice 721 ms
+  HWSTEP none · {"on":false,"why":"localhost (a rig or a dev server)","kind":null,"reading":null,"explicit":"your own mix (custom)"}
+  per 5 s after the reveal [s, fps, GPU ms, M tris]: -15/20.6/20.3/2.14 -10/26.6/8.9/1.64 -5/29/10.3/2.62 0/30/12.6/3.36 5/29/13.1/16.55 10/30/17.1/16.62 15/25.6/16/17.18 20/30/16.1/17.7 25/30/16.3/13.01 30/30/16.4/12.77
+  ---- wu_metal_cockpit · garage 57.4 s · roll-out screen 3.2 s · premises queue empty at +null s
+  stand       30 fps delivered, 100 % doubled (median 30; dt med 33.3 p90 33.4 p99 33.5 max 34) · loop JS 9.1 · solver 0 (p90 0; 0 a step) · world 0 (p90 0) · render 5.7 (p90 6.5, shadow 1.2) · prem 0/fr · 2 steps/frame · at 30-cap 100 % · 244 fr / 8.1 s
+           lengths: <20 0 % · 20-40 100 % · 40-60 0 % · 60-100 0 % · 100-250 0 % · 250-1000 0 % · >1000 0 % | p50 33.3 p90 33.4 p99 33.5 p99.9 33.5 ms | >1.5x cap 0 %, >3x 0 % | >100 ms 0, >1 s 0 (244 fr)
+  taxi      28.7 fps delivered, 100 % doubled (median 30; dt med 33.3 p90 33.4 p99 50 max 767) · loop JS 16.6 · solver 0.1 (p90 0.2; 0.06 a step) · world 1.9 (p90 11.4) · render 11.5 (p90 12.9, shadow 2.1) · prem 0/fr · 2.01 steps/frame · at 30-cap 100 % · 695 fr / 24.2 s · WORKER step 4.58 ms (p90 4.88), dilation min 0.985 · loop JS p90 25
+           lengths: <20 3 fr · 20-40 98 % · 40-60 4 fr · 60-100 2 fr · 100-250 1 fr · 250-1000 1 fr · >1000 0 % | p50 33.3 p90 33.4 p99 50 p99.9 767.1 ms | >1.5x cap 0.58 %, >3x 0.29 % | >100 ms 2, >1 s 0 (695 fr)
+  takeoff   29.9 fps delivered, 50 % doubled (median 20; dt med 50.1 p90 50.1 p99 50.1 max 50) · loop JS 54.5 · solver 3.1 (p90 3.1; 0.83 a step) · world 18.6 (p90 18.6) · render 23.7 (p90 23.7, shadow 5.3) · prem 0/fr · 2 steps/frame · at 30-cap 100 % · 2 fr / 0.1 s · WORKER step 0 ms (p90 0), dilation min 1 · loop JS p90 54.5
+           lengths: <20 50 % · 20-40 0 % · 40-60 50 % · 60-100 0 % · 100-250 0 % · 250-1000 0 % · >1000 0 % | p50 50.1 p90 50.1 p99 50.1 p99.9 50.1 ms | >1.5x cap 50 %, >3x 0 % | >100 ms 0, >1 s 0 (2 fr)
+  FRAME LENGTHS (every frame after the reveal):
+    <20 ms             4    0.43 %  .
+    20-40 ms         928      99 %  #######################################
+    40-60 ms           5    0.53 %  .
+    60-100 ms          2    0.21 %  .
+    100-250 ms         1    0.11 %  .
+    250-1000 ms        1    0.11 %  .
+    >1000 ms           0       0 %  
+    p50 33.3 · p90 33.4 · p99 33.6 · p99.9 767.1 · worst 767.1 ms
+    over 1.5x the cap's frame time 5 (0.53 %) · over 3x 2 (0.21 %) · over 100 ms 2 · over 1 s 0  (941 frames)
+  ROLLOUT over100ms: FAIL {"n":2,"worst":767,"pass":false}
+  ROLLOUT below30run: PASS {"sec":0.8,"pass":true}
+  ROLLOUT standTaxiMedianFps: FAIL {"fps":30,"pass":false}
+  ROLLOUT standTaxiDeliveredFps: FAIL {"fps":29,"doubled":0.997,"dtP90":33.4,"dtP99":33.6,"pass":false}
+  ROLLOUT longTask1s: FAIL {"n":1,"worst":1008,"pass":false}
+  long tasks > 200 ms: 26 · worst 8: 1008@3s 721@10s 716@5s 683@26s 559@4s 536@6s 502@55s 490@7s
+  -> D:/pl/tools/flyDiy/reports/evidence/PERF-LEDGER/wu/wu_metal_cockpit.json

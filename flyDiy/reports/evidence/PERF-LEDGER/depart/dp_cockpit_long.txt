@@ -1,0 +1,75 @@
+dp_cockpit_live.cpuprofile: 14.8 s, 24954 samples; busy stretches >= 80 ms: 2 (worst 120 ms)
+
+== 120 ms at 0.79 s into the profile
+  self:
+       10 ms  updateMatrixWorld index.html:6368
+        7 ms  poseModel 
+        6 ms  Yh index.html:10587
+        6 ms  loop 
+        5 ms  (program) 
+        5 ms  w.onmessage 
+        3 ms  update 
+        3 ms  Jd.renderBufferDirect index.html:10587
+  inclusive:
+      103 ms  loop 
+       60 ms  Jd.render index.html:10587
+       60 ms  renderer.render 
+       60 ms  RD.render 
+       58 ms  render 
+       28 ms  vl index.html:10587
+       28 ms  jd index.html:10587
+       28 ms  Jd.renderBufferDirect index.html:10587
+       28 ms  renderer.renderBufferDirect 
+       27 ms  ef index.html:10587
+       22 ms  W.worldUpdate 
+       22 ms  worldUpdate 
+
+== 90 ms at 3.38 s into the profile
+  self:
+        6 ms  updateMatrixWorld index.html:6368
+        4 ms  Yh index.html:10587
+        3 ms  f index.html:10190
+        3 ms  onBeforeRender index.html:6368
+        3 ms  intersectsFrustum index.html:6368
+        3 ms  x index.html:10563
+        3 ms  zr index.html:10485
+        3 ms  (anon) 
+  inclusive:
+       80 ms  loop 
+       50 ms  Jd.render index.html:10587
+       50 ms  renderer.render 
+       50 ms  RD.render 
+       49 ms  render 
+       23 ms  jd index.html:10587
+       23 ms  vl index.html:10587
+       22 ms  renderer.renderBufferDirect 
+       22 ms  ef index.html:10587
+       22 ms  worldUpdate 
+       22 ms  W.worldUpdate 
+       22 ms  Jd.renderBufferDirect index.html:10587
+
+== all 2 stretches together (210 ms)
+  self:
+       16 ms  updateMatrixWorld index.html:6368
+       10 ms  Yh index.html:10587
+        9 ms  poseModel 
+        7 ms  (program) 
+        7 ms  w.onmessage 
+        6 ms  loop 
+        6 ms  x index.html:10563
+        5 ms  (anon) 
+  inclusive:
+      184 ms  loop 
+      109 ms  Jd.render index.html:10587
+      109 ms  renderer.render 
+      109 ms  RD.render 
+      107 ms  render 
+       52 ms  jd index.html:10587
+       51 ms  vl index.html:10587
+       50 ms  renderer.renderBufferDirect 
+       49 ms  ef index.html:10587
+       49 ms  Jd.renderBufferDirect index.html:10587
+       44 ms  W.worldUpdate 
+       44 ms  worldUpdate 
+       37 ms  update 
+       34 ms  og index.html:10587

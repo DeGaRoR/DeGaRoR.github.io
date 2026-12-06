@@ -1,0 +1,21 @@
+l19a_metal_cockpit_live.cpuprofile: 25.7 s, 44983 samples; busy stretches >= 100 ms: 1 (worst 175 ms)
+
+== 175 ms at 0.67 s into the profile
+  self:
+       12 ms  Yh index.html:10358
+       11 ms  updateMatrixWorld index.html:6139
+       10 ms  roadDist 
+       10 ms  coverAt 
+        7 ms  loop 
+        6 ms  poseModel 
+  inclusive:
+      155 ms  loop 
+       76 ms  RD.render 
+       76 ms  render 
+       75 ms  renderer.render 
+       75 ms  Jd.render index.html:10358
+       53 ms  worldUpdate 
+       53 ms  W.worldUpdate 
+       47 ms  update 
+       42 ms  buildCell 
+       41 ms  buildField 

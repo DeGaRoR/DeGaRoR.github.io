@@ -76,6 +76,9 @@ const SECS = +opt('secs', 150);
 const BUILD = opt('build', null);
 const VARIANT = opt('variant', 'base');
 const GFX = opt('gfx', null);
+// --gfx-set k=v[,k=v] (G3214, A0 18 Oct: the mirror pinned in both arms of an A/B): the rows stored as a saved choice over the
+// default preset (gfx_settings: the stored rows read over the preset's; a mix reads 'custom', builds to the preset's budget, same fps)
+const GFX_SET = opt('gfx-set', null);
 const WORLDN = opt('world', null);
 const PAGE = opt('page', 'index.html');
 // --cam cockpit|chase|... (G1162): the view the flight is measured in - set through FLIGHT_PROBE.camMode once the flight
@@ -218,6 +221,8 @@ function preScript() {
     lines.push('try{localStorage.setItem("flydiy.wip",' + JSON.stringify(txt) + ')}catch(e){}');
   } else lines.push(require('./_stock_pin.js').pinScript());
   lines.push('try{localStorage.removeItem("flydiy.gfx")}catch(e){}');
+  if (GFX_SET) { const v = { pv: 9 }; for (const kv of GFX_SET.split(',')) { const i = kv.indexOf('='); if (i > 0) v[kv.slice(0, i)] = kv.slice(i + 1); }
+    lines.push('try{localStorage.setItem("flydiy.gfx",' + JSON.stringify(JSON.stringify(v)) + ')}catch(e){}'); }
   // G991: and the flight's own prefs - the route (G710, flydiy.route), the flight panel's (flydiy.fl*: manual, the start,
   // the pilot's rows) and the world: peers' sessions in the shared warm profile left a departure from another strip (the
   // "taxi" a take-off roll there) and an aeroplane that never left the stand (DEPART, 150 s) - different frames to measure
@@ -416,6 +421,9 @@ const pct = (a, p) => { if (!a.length) return 0; const f = a.slice().sort((x, y)
   // --profile: a CPU profile of the roll-out screen (the click to the reveal), saved next to the JSON and summarised
   // by self and inclusive time per function (G591: where the roll-out's long tasks go)
   const PROFILE = flag('profile');
+  // --profile-shot (REVEAL, A0 22 Oct): a CPU profile from the click through the shot's end to 3 s past it, <label>_shot.cpuprofile
+  const PROFILE_SHOT = flag('profile-shot');
+  if (PROFILE_SHOT && !PROFILE) { await cmd('Profiler.enable'); await cmd('Profiler.setSamplingInterval', { interval: 250 }); await cmd('Profiler.start'); }
   if (PROFILE) { await cmd('Profiler.enable'); await cmd('Profiler.setSamplingInterval', { interval: 1000 }); await cmd('Profiler.start'); }
   // G833 (C2a): THE LOADING'S TOWN STEP - its own time (BOOT.log), the long tasks inside it (the main thread's share),
   // and the house worker's account (src/viewer/house_worker.js: its world's init, the recompose, what it generated and
@@ -490,6 +498,8 @@ const pct = (a, p) => { if (!a.length) return 0; const f = a.slice().sort((x, y)
     if (shotStat) Object.assign(shotStat, { secs: +((shotEndAt - clickAt) / 1000).toFixed(2), trip: tr, longTasks: lt.length, worstTask: lt.reduce((m, x) => Math.max(m, x[1]), 0),
       slowFrames: tl, tasks: lt.map(x => [Math.round(x[0] - clickAt), x[1]]) });
     console.log('  SHOT ' + JSON.stringify(shotStat)); } catch (e) { console.log('  (shot: ' + (e && e.message) + ')'); }
+  if (PROFILE_SHOT && !PROFILE) { await sleep(3000); const pr = (await cmd('Profiler.stop')).result.profile; fs.mkdirSync(path.dirname(OUT), { recursive: true });
+    fs.writeFileSync(OUT.replace(/\.json$/, '_shot.cpuprofile'), JSON.stringify(pr)); console.log('  shot profile -> ' + OUT.replace(/\.json$/, '_shot.cpuprofile') + ' (shot end at ' + Math.round(shotEndAt) + ', reveal ' + Math.round(revealAt) + ')'); }
   // the flight: make sure the sim runs (the circuit button, if the roll-out left it held)
   await sleep(1500);
   const t1 = await ev('FLIGHT_PROBE.sim().t'); await sleep(1500); const t2 = await ev('FLIGHT_PROBE.sim().t');
@@ -782,7 +792,7 @@ const pct = (a, p) => { if (!a.length) return 0; const f = a.slice().sort((x, y)
   if (exc.length) console.log('  page exceptions: ' + exc.length + ' · ' + exc.slice(0, 3).join(' | '));
   const result = { date: new Date().toISOString(), label: LABEL, url: URL, cold: COLD, build: BUILD, variant: VARIANT, gfx: GFX, world: WORLDN || 'jolene', cam: (where && where.cam) || CAM || null, camAsked: CAM, hover: HOVER, latency, size: SIZE, gpu, gfx0: JSON.parse(gfx0 || 'null'), box,
     from: FROM, dest: DEST, afloat: AFLOAT, start: where,
-    tGarage, tReveal, premEmptyAt, hwstep, gpuWin, cpuThrottle: CPU_THROTTLE, gpux: GPUX, gpuxAt: GPUX_AT, garage: garageFresh, shot: shotStat, phases, dist: distAll, gates, simw, settings: settingsRuns, trips: tripRuns, town: townLine, chromeFlags: CHROME_FLAGS, worldSlices: worldSlices, progSrc, longTasks: R.lt, shots, premStream, eval: evalOut, profile: profTop, bootLog: bootLog ? JSON.parse(bootLog) : null, exceptions: exc.slice(0, 20),
+    tGarage, tReveal, premEmptyAt, hwstep, gpuWin, cpuThrottle: CPU_THROTTLE, gpux: GPUX, gpuxAt: GPUX_AT, gfxSet: GFX_SET, garage: garageFresh, shot: shotStat, phases, dist: distAll, gates, simw, settings: settingsRuns, trips: tripRuns, town: townLine, chromeFlags: CHROME_FLAGS, worldSlices: worldSlices, progSrc, longTasks: R.lt, shots, premStream, eval: evalOut, profile: profTop, bootLog: bootLog ? JSON.parse(bootLog) : null, exceptions: exc.slice(0, 20),
     frames: fr.map(r => [+((r[0] - revealAt) / 1000).toFixed(3)].concat(r.slice(1), [r.ph, +r.spd.toFixed(2)])) };
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify(result));

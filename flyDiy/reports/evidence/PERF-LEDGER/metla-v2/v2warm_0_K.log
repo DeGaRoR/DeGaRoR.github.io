@@ -1,0 +1,38 @@
+rollout_perf [v2warm_0_K] http://localhost:8882/flyDiy/index.html?town=1
+  garage ready: ready after 89.9 s
+  ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11) · gfx {"preset":"custom","build":"gamer","pv":9,"fps":30,"fpsOwn":false,"ground":"far1","scale":1,"cover":"full","scenery":"full","drawDist":"vis","terrain":1,"aa":"msaa","density":128,"bands":"mid","shadows":"full","canopy":"on","rails":"on","poles":"on","glare":"on","sway":"on","mist":"land","clouds":"half","water":"simple","mirror":"off","lighting":"sunset","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"off","ao":"off","eye":"off","compositing":"linear","own":false,"hw":null,"town":"nearby"}
+  TOWN step 2.8 s · long tasks >= 50 ms: 8 (617 ms), over 100 ms: 1, worst 145 ms
+  SETTLE step 15.8 s · long tasks >= 50 ms: 26 (2694 ms), over 100 ms: 10, worst 305 ms
+  HOUSE WORKER {"on":true,"why":"on","ready":true,"failed":false,"results":83,"initMs":5603,"composeMs":1616,"built":80,"hits":0,"misses":0,"genMs":2791,"cache":true,"mb":130.8,"moved":9629,"kept":0,"tallies":3} · page: {"dispatched":83,"placed":199,"here":3}
+  roll-out screen: gone after 3.4 s
+  SHOT {"frames":72,"fps":22.4,"med":33.3,"p90":33.4,"max":550.2,"over33":2,"secs":3.4,"trip":{"anim":"away","where":null,"ms":19},"longTasks":3,"worstTask":561,"slowFrames":[[193,33.4],[226,33.4],[260,33.4],[293,33.3],[326,33.3],[360,33.4],[393,33.3],[426,33.4],[460,33.3],[493,33.4],[526,33.2],[560,33.4],[593,33.4],[626,33.3],[660,33.4],[693,33.3],[726,33.4],[760,33.3],[1310,550.2],[1644,333.6],[1677,33.3],[1710,33.3],[1744,33.4],[1777,33.3],[1810,33.4],[1844,33.3],[1877,33.3],[1910,33.4],[1944,33.4],[1977,33.3],[2010,33.4],[2044,33.3],[2077,33.3],[2110,33.4],[2144,33.3],[2177,33.4],[2210,33.3],[2244,33.4],[2277,33.3],[2310,33.4],[2344,33.3],[2377,33.3],[2410,33.4],[2444,33.4],[2477,33.3],[2511,33.4],[2544,33.3],[2577,33.3],[2611,33.4],[2644,33.3],[2677,33.3],[2711,33.4],[2744,33.4],[2777,33.3],[2811,33.4],[2844,33.3],[2877,33.3],[2911,33.4],[2944,33.3],[2977,33.4],[3011,33.3],[3044,33.4],[3077,33.3],[3111,33.4],[3144,33.3],[3177,33.4],[3211,33.3],[3244,33.3],[3277,33.4],[3311,33.4],[3344,33.3],[3377,33.3]],"tasks":[[24,76],[760,561],[1343,303]]}
+  start: {"route":{"from":"SEA","dest":"CIRCUIT","to":"CIRCUIT","base":"HOME","spawn":"SEA","want":"CIRCUIT"},"hydro":true,"substeps":120,"substepsTrue":200,"hydroEvery":20,"nodes":134,"mass":952,"cg":[861.7,1.2,-3175.1],"near":["SEA",698],"phase":"ROLL","manual":false,"cam":"chase"}
+  physics: the WORKER - live, placed true, 1 flights (0 inline), world made in 2270 ms, held 10 frames, world-version lag max 2 frames
+  eval: "{\"frames\":330,\"ms\":{\"med\":0.6,\"p90\":0.8,\"p99\":3.3,\"max\":211.9,\"mean\":1.35},\"over2\":0.021,\"over5\":0.006,\"items\":{\"med\":77,\"max\":81},\"kb\":null,\"parts\":[[\"hlod\",0.563],[\"anim\",0.393],[\"life\",0.255],[\"traffic\",0.081],[\"freeze\",0.034],[\"detail\",0.027],[\"hit\",0.024],[\"pwr\",0.01],[\"trams\",0.008],[\"kt\",0.004],[\"settle\",0.002],[\"rise\",0.001],[\"lots\",0.001],[\"far\",0]],\"over100\":[[1.29,550,0.5],[1.62,334,0.7],[9.81,217,0.5]],\"city\":{\"want\":false,\"on\":false,\"status\":\"off\",\"err\":null,\"stubs\":0,\"plots\":0,\"bound\":0,\"objects\":0,\"loadMs\":0,\"hits\":0,\"hitMs\":0,\"hitQ\":0,\"host\":null},\"rings\":{\"houses\":{\"items\":213,\"n\":67,\"rebuilds\":11,\"visits\":2054,\"cells\":26,\"reachMax\":9523.47800040153,\"leaves\":0},\"cells\":{\"items\":25,\"n\":4,\"rebuilds\":15,\"visits\":65,\"cells\":25,\"reachMax\":1541.9507935910567,\"leaves\":0},\"lots\":{\"items\":13,\"n\":4,\"rebuilds\":3,\"visits\":12,\"cells\":13,\"reachMax\":781.76,\"leaves\":0},\"unsettled\":4,\"on\":true}}"
+  world step: 2824 yields in 31001 ms, the longest slice 2048 ms
+  HWSTEP none · {"on":false,"why":"localhost (a rig or a dev server)","kind":null,"reading":null,"explicit":"your own mix (custom)"}
+  per 5 s after the reveal [s, fps, GPU ms, M tris]: -20/5.9/16.3/1.63 -15/8.4/0/1.64 -10/24.8/4.8/1.64 -5/24.8/13.5/12.5 0/30/14.4/12.88 5/28.5/16.3/13.14
+  ---- v2warm_0_K · garage 89.9 s · roll-out screen 3.4 s · premises queue empty at +null s
+  to-displace     30 fps delivered, 100 % doubled (median 30; dt med 33.3 p90 33.4 p99 33.5 max 34) · loop JS 19 · solver 0.2 (p90 0.2; 0.08 a step) · world 6.1 (p90 6.9) · render 9.6 (p90 11, shadow 0.7) · prem 0.01/fr · 2 steps/frame · at 30-cap 100 % · 51 fr / 1.7 s · WORKER step 7.79 ms (p90 7.94), dilation min 0.997 · loop JS p90 20.6 · V 5.9 · mirror 0/fr (0 captures/s) · field 0.08/fr
+               lengths: <20 0 % · 20-40 100 % · 40-60 0 % · 60-100 0 % · 100-250 0 % · 250-1000 0 % · >1000 0 % | p50 33.3 p90 33.4 p99 33.5 p99.9 33.5 ms | >1.5x cap 0 %, >3x 0 % | >100 ms 0, >1 s 0 (51 fr)
+  to-step       29.2 fps delivered, 100 % doubled (median 30; dt med 33.3 p90 33.4 p99 33.5 max 217) · loop JS 17.4 · solver 0.1 (p90 0.2; 0.07 a step) · world 2.6 (p90 6.2) · render 11.3 (p90 13.2, shadow 1.9) · prem 0.03/fr · 2.01 steps/frame · at 30-cap 100 % · 204 fr / 7 s · WORKER step 6.72 ms (p90 7.24), dilation min 0.997 · loop JS p90 19.6 · V 11.1 · mirror 0/fr (0 captures/s) · field 0.07/fr
+               lengths: <20 0 % · 20-40 100 % · 40-60 0 % · 60-100 0 % · 100-250 1 fr · 250-1000 0 % · >1000 0 % | p50 33.3 p90 33.4 p99 33.5 p99.9 216.7 ms | >1.5x cap 0.49 %, >3x 0.49 % | >100 ms 1, >1 s 0 (204 fr)
+  FRAME LENGTHS (every frame after the reveal):
+    <20 ms             0       0 %  
+    20-40 ms         254     100 %  ########################################
+    40-60 ms           0       0 %  
+    60-100 ms          0       0 %  
+    100-250 ms         1    0.39 %  .
+    250-1000 ms        0       0 %  
+    >1000 ms           0       0 %  
+    p50 33.3 · p90 33.4 · p99 33.5 · p99.9 216.7 · worst 216.7 ms
+    over 1.5x the cap's frame time 1 (0.39 %) · over 3x 1 (0.39 %) · over 100 ms 1 · over 1 s 0  (255 frames)
+  water phases (label @ s after the reveal, the pilot phase): to-displace@0(ROLL) to-step@1.7(ROLL) to-displace@3.1(ROLL) to-step@3.1(ROLL)
+  pilot phases: ROLL@0
+  ROLLOUT over100ms: FAIL {"n":1,"worst":216,"pass":false}
+  ROLLOUT below30run: PASS {"sec":0.25,"pass":true}
+  ROLLOUT standTaxiMedianFps: FAIL {"fps":30,"pass":false}
+  ROLLOUT standTaxiDeliveredFps: FAIL {"fps":29.4,"doubled":1,"dtP90":33.4,"dtP99":33.5,"pass":false}
+  ROLLOUT longTask1s: FAIL {"n":7,"worst":2047,"pass":false}
+  long tasks > 200 ms: 48 · worst 8: 2047@15s 1717@3s 1671@82s 1544@84s 1325@5s 1268@10s 1253@6s 929@35s
+  -> D:/pl/tools/flyDiy/reports/evidence/PERF-LEDGER/metla-v2/v2warm_0_K.json

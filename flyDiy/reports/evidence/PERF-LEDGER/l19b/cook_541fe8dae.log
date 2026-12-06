@@ -1,0 +1,20 @@
+parked_cook: index.html build db06c78d1020 (version.json db06c78d1020), booted in 34.1 s on ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)
+  keys: arch:c172, arch:chinook, arch:cub, arch:jodel
+  parked: arch:c172 captured: 313806 tris, 115 buckets, in 1015 ms
+  parked: restored the player's aeroplane in 644 ms
+  parked: arch:c172 far levels baked: 11147 charts, 1.38 cm a texel, 71 % of the atlas; unwrap 184 ms, bake 895 ms, total 2623 ms; 181870 / 21823 / 4546 tris
+  arch:c172: 13.78 MB as is, 3.63 MB gzipped; rungs 181870 / 21823 / 4546 tris; 11147 charts, 1.38 cm a texel; pitch 1.30 deg; 5.5 s
+  parked: arch:chinook captured: 214590 tris, 101 buckets, in 464 ms
+  parked: restored the player's aeroplane in 425 ms
+  parked: arch:chinook far levels baked: 9754 charts, 1.1 cm a texel, 69 % of the atlas; unwrap 125 ms, bake 813 ms, total 2228 ms; 139592 / 16751 / 3489 tris
+  arch:chinook: 12.73 MB as is, 3.14 MB gzipped; rungs 139592 / 16751 / 3489 tris; 9754 charts, 1.1 cm a texel; pitch -2.87 deg; 4.3 s
+  parked: arch:cub captured: 271180 tris, 104 buckets, in 376 ms
+  parked: restored the player's aeroplane in 284 ms
+  parked: arch:cub far levels baked: 10979 charts, 1.23 cm a texel, 72 % of the atlas; unwrap 199 ms, bake 346 ms, total 2010 ms; 172410 / 20689 / 4310 tris
+  arch:cub: 13.57 MB as is, 3.72 MB gzipped; rungs 172410 / 20689 / 4310 tris; 10979 charts, 1.23 cm a texel; pitch -7.87 deg; 3.7 s
+  parked: arch:jodel captured: 244846 tris, 103 buckets, in 647 ms
+  parked: restored the player's aeroplane in 625 ms
+  parked: arch:jodel far levels baked: 9460 charts, 1.13 cm a texel, 71 % of the atlas; unwrap 114 ms, bake 465 ms, total 1818 ms; 150284 / 18034 / 3756 tris
+  arch:jodel: 12.98 MB as is, 3.38 MB gzipped; rungs 150284 / 18034 / 3756 tris; 9460 charts, 1.13 cm a texel; pitch -9.70 deg; 4.1 s
+  wrote src\core\parked_packs.json (4 keys)
+  pruned 4: arch_c172.a3da36d2.gz.bin, arch_chinook.dafe265a.gz.bin, arch_cub.570dbfe2.gz.bin, arch_jodel.2abdc325.gz.bin

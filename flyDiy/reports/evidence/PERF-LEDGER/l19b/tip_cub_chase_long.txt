@@ -1,0 +1,63 @@
+tip_cub_chase_live.cpuprofile: 25.7 s, 44900 samples; busy stretches >= 100 ms: 2 (worst 133 ms)
+
+== 133 ms at 0.66 s into the profile
+  self:
+       11 ms  coverAt 
+       10 ms  poseModel 
+        6 ms  Yh index.html:10391
+        6 ms  loop 
+        5 ms  updateMatrixWorld index.html:6172
+        5 ms  w.onmessage 
+  inclusive:
+      123 ms  loop 
+       60 ms  RD.render 
+       60 ms  render 
+       59 ms  Jd.render index.html:10391
+       59 ms  renderer.render 
+       38 ms  worldUpdate 
+       38 ms  W.worldUpdate 
+       31 ms  update 
+       30 ms  jd index.html:10391
+       29 ms  ef index.html:10391
+
+== 126 ms at 10.43 s into the profile
+  self:
+       11 ms  coverAt 
+        9 ms  poolAt 
+        7 ms  updateMatrixWorld index.html:6172
+        6 ms  Yh index.html:10391
+        5 ms  bedKeep 
+        4 ms  withPlot 
+  inclusive:
+      117 ms  loop 
+       54 ms  worldUpdate 
+       54 ms  W.worldUpdate 
+       53 ms  Jd.render index.html:10391
+       53 ms  renderer.render 
+       53 ms  RD.render 
+       52 ms  render 
+       48 ms  update 
+       41 ms  buildCell 
+       30 ms  buildField 
+
+== all 2 stretches together (259 ms)
+  self:
+       22 ms  coverAt 
+       12 ms  Yh index.html:10391
+       12 ms  updateMatrixWorld index.html:6172
+       12 ms  poseModel 
+        9 ms  poolAt 
+        8 ms  applySkinDeform 
+  inclusive:
+      240 ms  loop 
+      113 ms  RD.render 
+      112 ms  Jd.render index.html:10391
+      112 ms  renderer.render 
+      112 ms  render 
+       93 ms  worldUpdate 
+       93 ms  W.worldUpdate 
+       79 ms  update 
+       68 ms  buildCell 
+       56 ms  buildField 
+       54 ms  jd index.html:10391
+       53 ms  vl index.html:10391

@@ -1,0 +1,21 @@
+tip_metal_chase_live.cpuprofile: 25.7 s, 44382 samples; busy stretches >= 100 ms: 1 (worst 228 ms)
+
+== 228 ms at 0.68 s into the profile
+  self:
+       14 ms  coverAt 
+       12 ms  poseModel 
+       12 ms  updateMatrixWorld index.html:6172
+       11 ms  Yh index.html:10391
+        8 ms  roadDist 
+        8 ms  w.onmessage 
+  inclusive:
+      206 ms  loop 
+       89 ms  Jd.render index.html:10391
+       89 ms  renderer.render 
+       89 ms  RD.render 
+       89 ms  render 
+       87 ms  worldUpdate 
+       87 ms  W.worldUpdate 
+       76 ms  update 
+       64 ms  buildCell 
+       48 ms  buildField 
