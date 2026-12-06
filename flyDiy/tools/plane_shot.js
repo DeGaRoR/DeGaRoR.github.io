@@ -42,7 +42,7 @@
 //        [--gfx laptop]           the graphics preset (LIVERY-TEXT 9 Nov: laptop draws the decal atlas at 2048 - the phone's
 //                                 512 px pages; gamer / ultra at 4096 - a desktop's 1024)
 //        [--chrome <path>]        the browser (default: Playwright's Chromium, then Chrome, then /usr/bin/chromium*)
-//        [--keep-ui]              the still with the page's UI over it
+//        [--keep-ui]              the still with the page's UI over it, the whole window
 //        [--root <dir>]           the repo served (default: the one this file is in) - e.g. a throwaway archive of a branch
 //        [--fallback <dir>[;<dir>]]  _serve.js's fallback roots, in order (a tree over the main checkout's gitignored data)
 //        [--query k=v&k=v]        appended to the page's query (G3800); profile=desktop there loads the desktop (EDITOR-WINS 1c's stills)
@@ -697,7 +697,9 @@ async function shoot(o) {
           // THE STILL: THE GAME'S OWN SCREENSHOT MODE (G255 / G317, SHOT_MODE: the panels away, the CG and neutral-point
           // posts, the canopy's loops and the selection's highlight dark), then the 3D canvas alone, whatever is left over it hidden
           if (!o.keepUi) { await C.ev('(() => { if (window.SHOT_MODE) SHOT_MODE.enter(); return 1; })()'); await frames(3); }
-          const clip = await J('(() => { const c = document.getElementById("c"); const r = c.getBoundingClientRect(); return { x: Math.round(r.left), y: Math.round(r.top), width: Math.round(r.width), height: Math.round(r.height), scale: 1 }; })()');
+          // (--keep-ui: the whole window - a still of the UI is the page as the player sees it; EDITOR-WINS 1c/1d)
+          const clip = o.keepUi ? await J('({ x: 0, y: 0, width: innerWidth, height: innerHeight, scale: 1 })')
+            : await J('(() => { const c = document.getElementById("c"); const r = c.getBoundingClientRect(); return { x: Math.round(r.left), y: Math.round(r.top), width: Math.round(r.width), height: Math.round(r.height), scale: 1 }; })()');
           if (!o.keepUi) await C.ev('(() => { const c = document.getElementById("c"); window.__shotHid = []; for (const e of document.body.querySelectorAll("*")) { if (e === c || e.contains(c) || e.closest("svg") && e.tagName !== "svg") continue; if (getComputedStyle(e).visibility !== "hidden") { window.__shotHid.push([e, e.style.visibility]); e.style.setProperty("visibility", "hidden", "important"); } } return window.__shotHid.length; })()');
           await frames(2);
           const shotA = (await C.cmd('Page.captureScreenshot', { format: 'png', clip })).result.data;
