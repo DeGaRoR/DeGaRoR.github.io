@@ -73,6 +73,19 @@ function benchDesignHtml(d) {
       '</div>').join('') + '</div>';
 }
 
+// EDITOR-WINS 1b (the user 6 Dec): THE ROWS OUTSIDE THEIR TESTED RANGE - a typed value past a slider's end is accepted and
+// the row turns amber; the bench check lists them here, read live off the editor (CAGE_UI.outOfRange), so the verdict
+// above is read knowing the aeroplane stands where the sliders were never tested.
+function benchRangeHtml() {
+  let L = [];
+  try { const C = typeof window !== 'undefined' && window.CAGE_UI; L = (C && C.outOfRange && C.outOfRange()) || []; } catch (e) { L = []; }
+  if (!L.length) return '';
+  const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const n = v => { const a = Math.abs(+v); return a >= 100 ? (+v).toFixed(0) : a >= 10 ? (+v).toFixed(1) : (+v).toFixed(3); };
+  return '<div class="bRange"><span>outside the tested range · ' + L.length + (L.length === 1 ? ' row' : ' rows') + '</span>' +
+    L.map(r => '<div class="bRangeR"><b>' + esc(r.label || r.k) + '</b> <em>' + n(r.v) + '</em> <i>tested ' + n(r.lo) + ' – ' + n(r.hi) + '</i></div>').join('') + '</div>';
+}
+
 // DESIGN-AIDS: THE KEY ISSUES, rendered - FIRST on a failed or warned bench check (the user: "crystal clear on what
 // fails and what to do, without the need of scrolling through its full report. Only a number of key issues with
 // remedial suggestions"): what fails in plain words with its number, the remedy sized from the model, and which
@@ -1863,7 +1876,7 @@ function benchInit(api) {
       '<div class="bAv"><b>' + esc(r.verdict) + '</b>' +
       (r.note ? '<br>' + esc(r.note) : '') + '</div>' +
       // DESIGN-AIDS: the key issues FIRST, the full report one tap away (the design check's rows folded under it)
-      benchKeyHtml(r) + (benchCommLine(r) ? '<div class="bAc">' + esc(benchCommLine(r)) + '</div>' : '') +
+      benchRangeHtml() + benchKeyHtml(r) + (benchCommLine(r) ? '<div class="bAc">' + esc(benchCommLine(r)) + '</div>' : '') +
       (!r.ok && (r.why || r.fix) && !(r.key && r.key.length) ? '<div class="bAf">' +
         (r.why ? esc(r.why) + '<br>' : '') + (r.fix ? '→ ' + esc(r.fix) : '') + '</div>' : '') +
       (r.warn ? '<div class="bAw">' + esc(r.warn) + '</div>' : '') +
@@ -2019,7 +2032,7 @@ function benchInit(api) {
         (r && r.rungs && r.rungs.length && !r.stale ? '<div class="bRungs">' + r.rungs.map(x => '<div>' + x + '</div>').join('') + '</div>'
           : r && r.note && !r.stale ? '<div class="bW">' + r.note + '</div>' : '') +
         // DESIGN-AIDS: a bench check with issues opens on its KEY ISSUES (3-5, each sized), the full report folded under
-        (r && !r.stale && !r.running ? benchKeyHtml(r) : '') +
+        (r && !r.stale && !r.running ? benchRangeHtml() + benchKeyHtml(r) : '') +
         (r && !r.ok && !r.stale && !r.running && (r.why || r.fix) && !(r.key && r.key.length)
           ? '<div class="bWhy">' + (r.why ? r.why + ' — ' : '') + (r.fix || '') + '</div>' : '') +
         (r && r.warn && !r.stale && !r.running ? '<div class="bWarn">' + r.warn + '</div>' : '') +
