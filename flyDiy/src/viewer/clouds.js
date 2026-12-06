@@ -1178,13 +1178,17 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
     // set only when three attaches that texture; a target whose depth texture was swapped or disposed after its framebuffer was made has
     // no link, and initRenderTarget is a no-op once the framebuffer exists (proved on real three, _cloud_check row 9d). Binding the target
     // re-attaches it (three's own check of the bound depth texture) - so when the link is missing the target is bound once here and the
-    // previous one restored. A copy that still throws skips the clouds for that frame (null) and says so once - never a throw a frame.
-    // ?clouddc=0 stays the old read.
+    // previous one restored. The copy's own target (dcp, the destination - looked up the same way) gets the same check. A copy that
+    // still throws skips the clouds for that frame (null), counted (stats.depthCopyErr, GATE CLOUDSOFT reads it) and said once -
+    // never a throw a frame. ?clouddc=0 stays the old read.
     const q = tBegin('depthCopy');
     try {
-      if (r.properties.get(D).__renderTarget !== target) {
+      const P = r.properties;
+      if (P.get(D).__renderTarget !== target || P.get(dcp.depthTexture).__renderTarget !== dcp) {
         const pr = r.getRenderTarget(), pf = r.getActiveCubeFace(), pm = r.getActiveMipmapLevel();
-        r.setRenderTarget(target); r.setRenderTarget(pr, pf, pm); stats.depthRebind = (stats.depthRebind || 0) + 1;
+        if (P.get(D).__renderTarget !== target) r.setRenderTarget(target);
+        if (P.get(dcp.depthTexture).__renderTarget !== dcp) r.setRenderTarget(dcp);
+        r.setRenderTarget(pr, pf, pm); stats.depthRebind = (stats.depthRebind || 0) + 1;
       }
       r.copyTextureToTexture(D, dcp.depthTexture);
     } catch (e) {
@@ -1193,6 +1197,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
       return null;
     }
     tEnd(q);
+    stats.depthCopies = (stats.depthCopies || 0) + 1;
     return dcp.depthTexture;
   }
   // draw(renderer, camera, target, main): the aa overlay - the march at its resolution, then the composite over the target.

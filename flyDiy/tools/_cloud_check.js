@@ -373,9 +373,12 @@ console.log('9. the composite never samples the depth it draws into (G1532: \'cu
       for (const [tag, spoil] of [['swapped', rt => { rt.depthTexture = dtex(); }], ['disposed', rt => { rt.depthTexture.dispose(); }]]) {
         const rt = mk(0); r.setRenderTarget(rt); r.render(scene, cam); r.setRenderTarget(null); spoil(rt); r.initRenderTarget(rt);
         res[tag] = tryCopy(rt); rebind(rt); res[tag + '+bind'] = tryCopy(rt); }
-      { const rt = mk(0); r.setRenderTarget(rt); r.render(scene, cam); r.setRenderTarget(null); res.healthy = tryCopy(rt); }
-      yes(/^THROW .*weak map key/.test(res.swapped) && /^THROW .*weak map key/.test(res.disposed) && res['swapped+bind'] === 'ok' && res['disposed+bind'] === 'ok' && res.healthy === 'ok',
-        '9d WS-224: a swapped / disposed depth texture makes three\'s copy throw the weak-map key error; bound once it copies; a healthy target copies (' + JSON.stringify(res) + ')');
+      { const rt = mk(0); r.setRenderTarget(rt); r.render(scene, cam); r.setRenderTarget(null); res.healthy = tryCopy(rt);
+        // the DESTINATION is looked up the same way: the copy's own depth texture disposed, the copy throws until the copy target is bound
+        c.depthTexture.dispose(); r.initRenderTarget(c); res.destDisposed = tryCopy(rt); rebind(c); res['destDisposed+bind'] = tryCopy(rt); }
+      yes(/^THROW .*weak map key/.test(res.swapped) && /^THROW .*weak map key/.test(res.disposed) && res['swapped+bind'] === 'ok' && res['disposed+bind'] === 'ok' && res.healthy === 'ok'
+        && /^THROW .*weak map key/.test(res.destDisposed) && res['destDisposed+bind'] === 'ok',
+        '9d WS-224: a swapped / disposed depth texture (the source\'s or the copy\'s) makes three\'s copy throw the weak-map key error; bound once it copies; a healthy target copies (' + JSON.stringify(res) + ')');
       r.setRenderTarget(null); } }
   // 9c. EVERY SHIPPED PRESET WITH CLOUDS DRAWS ITS CLOUDS: the page's census (FRAMECOST's, the probe tools/perf/probe_cloud_feedback.js) at
   // each preset whose clouds row is not 'off' - the layer live, the composite drawn, no feedback draw anywhere in the frames
@@ -400,7 +403,9 @@ console.log('9. the composite never samples the depth it draws into (G1532: \'cu
 { const cs = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'clouds.js'), 'utf8'), ap = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'app.js'), 'utf8');
   const fn = (name) => { const i = cs.indexOf('function ' + name + '('); return i < 0 ? '' : cs.slice(i, cs.indexOf('\n  }\n', i)); };
   const res = fn('histResolve'), hf = cs.slice(cs.indexOf('const HIST_FRAG'), cs.indexOf('// THE DOME MARCH'));
-  yes((cs.match(/\bhN = 0;/g) || []).length === 2 && /hW = w; hH = h; hN = 0;/.test(cs) && /if \(main\) hN = 0; return;/.test(cs), 'the history is dropped only on a new size and when the clouds were not drawn: never on a camera move');
+  // (WS-224, 6 Dec: a third drop, the same rule - a zero-sample depth copy that could not run draws no clouds that frame: `if (!dep)`)
+  yes((cs.match(/\bhN = 0;/g) || []).length === 3 && /hW = w; hH = h; hN = 0;/.test(cs) && /if \(main\) hN = 0; return;/.test(cs) && /if \(!dep\) \{ if \(main\) \{ rpN = 0; hN = 0; \} return; \}/.test(cs),
+    'the history is dropped only on a new size and when the clouds were not drawn (no target, or WS-224\'s failed depth copy): never on a camera move');
   yes(/float w = k1 \/ max\(k0, 1e-3\) > 1\.15 \? max\(uTK\.y, 0\.5\) : uTK\.y;/.test(hf), 'the current frame\'s weight reads the depth step only, not the camera\'s motion');
   yes(/U\.uFrame\.value = \(S\.shimmer \|\| hist\)/.test(cs) && /const hist = !!main && !!S\.temporal;/.test(cs), 'the jitter moves per frame only when the history is on');
   yes(res.indexOf('r.render(fsScene, fsCam)') > 0 && res.indexOf('r.render(fsScene, fsCam)') < res.indexOf('uPrevVP.value.multiplyMatrices'), 'the reprojection reads the previous frame\'s matrix: it is written after the draw');
