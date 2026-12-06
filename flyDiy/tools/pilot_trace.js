@@ -315,7 +315,7 @@ function runTrace(o) {
                  c.thr.toFixed(2), c.de.toFixed(3), c.dr.toFixed(3), (c.flap || 0).toFixed(2),
                  g('off track') ?? '', g('above slope') ?? '', g('to the turn') ?? g('to the aim') ?? '', onG,
                  ap._m ? ap._m.x.toFixed(0) : '', ap._m ? ap._m.z.toFixed(0) : '',
-                 d.tecs ? d.tecs.hdotC.toFixed(2) : '', d.tecs ? d.tecs.Vc.toFixed(1) : '', d.tecs ? d.tecs.wK.toFixed(2) : '', d.tecs ? d.tecs.thC.toFixed(3) : ''].join(','));
+                 d.tecs ? d.tecs.hdotC.toFixed(2) : '', d.tecs ? d.tecs.Vc.toFixed(1) : '', d.tecs ? d.tecs.wK.toFixed(2) : '', d.tecs ? d.tecs.thC.toFixed(3) : ''].concat(process.env.PT_GEAR ? (() => { const so = sim.out || {}, wc = sim.wheelContacts ? sim.wheelContacts() : {}; const ax = sim.axes(), cv = sim.cgVel(), hd = Math.atan2(-ax[0][2], -ax[0][0]), tr = Math.hypot(cv[0], cv[2]) > 0.3 ? Math.atan2(cv[2], cv[0]) : hd; let sl = tr - hd; while (sl > Math.PI) sl -= 2*Math.PI; while (sl < -Math.PI) sl += 2*Math.PI; return [(c.brake||0).toFixed(2), (c.brakeD||0).toFixed(2), c.twLock == null ? '' : c.twLock, so.twState ? so.twState[0] : '', so.twAng ? (so.twAng[0]*57.3).toFixed(1) : '', so.twF ? so.twF[0].toFixed(2) : '', wc.tw ? 1 : 0, (sl*57.3).toFixed(1), (hd*57.3).toFixed(1)]; })() : []).join(','));
     if (sim.stats().bad) { nan = true; tEnd = t; break; }
     if (ph === 'STOPPED' && ap.t > 5) { tEnd = t; break; }
   }
@@ -371,7 +371,7 @@ function runTrace(o) {
   };
   if (o.csv) {
     const f = typeof o.csv === 'string' ? o.csv : (o.key.replace(/\.json$/i, '') + '_' + from.id + (to !== from ? '-' + to.id : '') + (o.wind ? '_w' : '') + '.csv');
-    fs.writeFileSync(f, 't,phase,agl,aglT,V,vs,pitch,bank,e,xt,s,thr,de,dr,flap,offtrack,above,rem,onG,x,z,hdotC,Vc,wK,thC' + String.fromCharCode(10) + rows.join('\n'));
+    fs.writeFileSync(f, 't,phase,agl,aglT,V,vs,pitch,bank,e,xt,s,thr,de,dr,flap,offtrack,above,rem,onG,x,z,hdotC,Vc,wK,thC' + (process.env.PT_GEAR ? ',brake,brakeD,twLock,twSt,twAng,twF,twOn,slipDeg,hdgDeg' : '') + String.fromCharCode(10) + rows.join('\n'));
     out.csv = f;
   }
   return out;
