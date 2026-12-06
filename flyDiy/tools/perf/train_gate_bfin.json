@@ -1,0 +1,1757 @@
+{
+ "meta": {
+  "date": "2026-10-11T10:59:41.570Z",
+  "commit": "b82e24b6d",
+  "build": "2729e9a3cb53",
+  "mode": "full",
+  "parts": [
+   "rollout",
+   "garage"
+  ],
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "size": "2216x1023",
+  "label": "bfin",
+  "remote": "mn_strip",
+  "m": {
+   "reps": 2,
+   "secs": 25,
+   "glReps": 3,
+   "cold": true,
+   "taxi": 15,
+   "water": 25,
+   "garage": 6
+  },
+  "minutes": 19.2,
+  "steps": [
+   {
+    "id": "warm_cub",
+    "code": 0,
+    "sec": 91,
+    "part": "warmup"
+   },
+   {
+    "id": "warm_metal",
+    "code": 0,
+    "sec": 77,
+    "part": "warmup"
+   },
+   {
+    "id": "rp_cub_chase_1",
+    "code": 0,
+    "sec": 93,
+    "part": "rollout"
+   },
+   {
+    "id": "rp_cub_cockpit_1",
+    "code": 0,
+    "sec": 92,
+    "part": "rollout"
+   },
+   {
+    "id": "rp_metal_chase_1",
+    "code": 0,
+    "sec": 92,
+    "part": "rollout"
+   },
+   {
+    "id": "rp_metal_cockpit_1",
+    "code": 0,
+    "sec": 92,
+    "part": "rollout"
+   },
+   {
+    "id": "rp_cub_chase_2",
+    "code": 0,
+    "sec": 92,
+    "part": "rollout"
+   },
+   {
+    "id": "rp_cub_cockpit_2",
+    "code": 0,
+    "sec": 92,
+    "part": "rollout"
+   },
+   {
+    "id": "rp_metal_chase_2",
+    "code": 0,
+    "sec": 93,
+    "part": "rollout"
+   },
+   {
+    "id": "rp_metal_cockpit_2",
+    "code": 0,
+    "sec": 93,
+    "part": "rollout"
+   },
+   {
+    "id": "garage_lag",
+    "code": 0,
+    "sec": 248,
+    "part": "garage"
+   }
+  ],
+  "reports": "tools/perf/tg_bfin"
+ },
+ "rows": [
+  {
+   "id": "rollout|cub chase|fps",
+   "part": "rollout",
+   "what": "cub chase fps",
+   "value": 29.4,
+   "runs": 2,
+   "rule": {
+    "up": true,
+    "rel": 0.05,
+    "abs": 1,
+    "unit": "fps",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|cub chase|p99",
+   "part": "rollout",
+   "what": "cub chase p99",
+   "value": 33.5,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.1,
+    "abs": 17,
+    "unit": "ms",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|cub chase|p99all",
+   "part": "rollout",
+   "what": "cub chase p99all",
+   "value": 33.5,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.1,
+    "abs": 17,
+    "unit": "ms",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|cub chase|over15",
+   "part": "rollout",
+   "what": "cub chase over15",
+   "value": 0.0023,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.2,
+    "abs": 0.02,
+    "unit": "",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|cub chase|taxiOver15",
+   "part": "rollout",
+   "what": "cub chase taxiOver15",
+   "value": 0.0012,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.2,
+    "abs": 0.02,
+    "unit": "",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|cub chase|uneven",
+   "part": "rollout",
+   "what": "cub chase uneven",
+   "value": 0.0048,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0,
+    "abs": 0.05,
+    "unit": "",
+    "info": true
+   }
+  },
+  {
+   "id": "rollout|cub chase|p999",
+   "part": "rollout",
+   "what": "cub chase p999",
+   "value": 50.1,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.25,
+    "abs": 10,
+    "unit": "ms",
+    "info": true
+   }
+  },
+  {
+   "id": "rollout|cub chase|over3x",
+   "part": "rollout",
+   "what": "cub chase over3x",
+   "value": 0.0009,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.25,
+    "abs": 0.002,
+    "unit": "",
+    "info": true
+   }
+  },
+  {
+   "id": "rollout|cub chase|over1s",
+   "part": "rollout",
+   "what": "cub chase over1s",
+   "value": 0,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0,
+    "abs": 0,
+    "unit": "",
+    "info": true
+   }
+  },
+  {
+   "id": "rollout|cub chase|loop",
+   "part": "rollout",
+   "what": "cub chase loop",
+   "value": 15.15,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.1,
+    "abs": 0.8,
+    "unit": "ms",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|cub chase|render",
+   "part": "rollout",
+   "what": "cub chase render",
+   "value": 11.3,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.1,
+    "abs": 0.6,
+    "unit": "ms",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|cub chase|solver",
+   "part": "rollout",
+   "what": "cub chase solver",
+   "value": 0.1,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.15,
+    "abs": 0.6,
+    "unit": "ms",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|cub chase|over100",
+   "part": "rollout",
+   "what": "cub chase over100",
+   "value": 1,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0,
+    "abs": 1,
+    "unit": "",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|cub chase|tasks1s",
+   "part": "rollout",
+   "what": "cub chase tasks1s",
+   "value": 1,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0,
+    "abs": 1,
+    "unit": "",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|cub chase|tasks200",
+   "part": "rollout",
+   "what": "cub chase tasks200",
+   "value": 23,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.25,
+    "abs": 3,
+    "unit": "",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|cub chase|taskWorst",
+   "part": "rollout",
+   "what": "cub chase taskWorst",
+   "value": 3505,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.15,
+    "abs": 150,
+    "unit": "ms",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|cub chase|slice",
+   "part": "rollout",
+   "what": "cub chase slice",
+   "value": 454,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.15,
+    "abs": 150,
+    "unit": "ms",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|cub chase|garage",
+   "part": "rollout",
+   "what": "cub chase garage",
+   "value": 44.276,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.1,
+    "abs": 3,
+    "unit": "s",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|cub chase|rollout",
+   "part": "rollout",
+   "what": "cub chase rollout",
+   "value": 3.415,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.1,
+    "abs": 1,
+    "unit": "s",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|cub chase|flight",
+   "part": "rollout",
+   "what": "cub chase flight",
+   "value": 47.691,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.08,
+    "abs": 3,
+    "unit": "s",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|cub chase|compile",
+   "part": "rollout",
+   "what": "cub chase compile",
+   "value": 3550,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.15,
+    "abs": 2000,
+    "unit": "ms",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|cub cockpit|fps",
+   "part": "rollout",
+   "what": "cub cockpit fps",
+   "value": 29.4,
+   "runs": 2,
+   "rule": {
+    "up": true,
+    "rel": 0.05,
+    "abs": 1,
+    "unit": "fps",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|cub cockpit|p99",
+   "part": "rollout",
+   "what": "cub cockpit p99",
+   "value": 33.55,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.1,
+    "abs": 17,
+    "unit": "ms",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|cub cockpit|p99all",
+   "part": "rollout",
+   "what": "cub cockpit p99all",
+   "value": 33.55,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.1,
+    "abs": 17,
+    "unit": "ms",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|cub cockpit|over15",
+   "part": "rollout",
+   "what": "cub cockpit over15",
+   "value": 0.0023,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.2,
+    "abs": 0.02,
+    "unit": "",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|cub cockpit|taxiOver15",
+   "part": "rollout",
+   "what": "cub cockpit taxiOver15",
+   "value": 0.0012,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.2,
+    "abs": 0.02,
+    "unit": "",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|cub cockpit|uneven",
+   "part": "rollout",
+   "what": "cub cockpit uneven",
+   "value": 0.0047,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0,
+    "abs": 0.05,
+    "unit": "",
+    "info": true
+   }
+  },
+  {
+   "id": "rollout|cub cockpit|p999",
+   "part": "rollout",
+   "what": "cub cockpit p999",
+   "value": 58.35,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.25,
+    "abs": 10,
+    "unit": "ms",
+    "info": true
+   }
+  },
+  {
+   "id": "rollout|cub cockpit|over3x",
+   "part": "rollout",
+   "what": "cub cockpit over3x",
+   "value": 0.0009,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.25,
+    "abs": 0.002,
+    "unit": "",
+    "info": true
+   }
+  },
+  {
+   "id": "rollout|cub cockpit|over1s",
+   "part": "rollout",
+   "what": "cub cockpit over1s",
+   "value": 0,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0,
+    "abs": 0,
+    "unit": "",
+    "info": true
+   }
+  },
+  {
+   "id": "rollout|cub cockpit|loop",
+   "part": "rollout",
+   "what": "cub cockpit loop",
+   "value": 15.1,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.1,
+    "abs": 0.8,
+    "unit": "ms",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|cub cockpit|render",
+   "part": "rollout",
+   "what": "cub cockpit render",
+   "value": 11.1,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.1,
+    "abs": 0.6,
+    "unit": "ms",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|cub cockpit|solver",
+   "part": "rollout",
+   "what": "cub cockpit solver",
+   "value": 0.1,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.15,
+    "abs": 0.6,
+    "unit": "ms",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|cub cockpit|over100",
+   "part": "rollout",
+   "what": "cub cockpit over100",
+   "value": 1,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0,
+    "abs": 1,
+    "unit": "",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|cub cockpit|tasks1s",
+   "part": "rollout",
+   "what": "cub cockpit tasks1s",
+   "value": 1,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0,
+    "abs": 1,
+    "unit": "",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|cub cockpit|tasks200",
+   "part": "rollout",
+   "what": "cub cockpit tasks200",
+   "value": 24,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.25,
+    "abs": 3,
+    "unit": "",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|cub cockpit|taskWorst",
+   "part": "rollout",
+   "what": "cub cockpit taskWorst",
+   "value": 3423,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.15,
+    "abs": 150,
+    "unit": "ms",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|cub cockpit|slice",
+   "part": "rollout",
+   "what": "cub cockpit slice",
+   "value": 466,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.15,
+    "abs": 150,
+    "unit": "ms",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|cub cockpit|garage",
+   "part": "rollout",
+   "what": "cub cockpit garage",
+   "value": 44.0575,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.1,
+    "abs": 3,
+    "unit": "s",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|cub cockpit|rollout",
+   "part": "rollout",
+   "what": "cub cockpit rollout",
+   "value": 3.411,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.1,
+    "abs": 1,
+    "unit": "s",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|cub cockpit|flight",
+   "part": "rollout",
+   "what": "cub cockpit flight",
+   "value": 47.4685,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.08,
+    "abs": 3,
+    "unit": "s",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|cub cockpit|compile",
+   "part": "rollout",
+   "what": "cub cockpit compile",
+   "value": 3499,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.15,
+    "abs": 2000,
+    "unit": "ms",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|metal chase|fps",
+   "part": "rollout",
+   "what": "metal chase fps",
+   "value": 29.45,
+   "runs": 2,
+   "rule": {
+    "up": true,
+    "rel": 0.05,
+    "abs": 1,
+    "unit": "fps",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|metal chase|p99",
+   "part": "rollout",
+   "what": "metal chase p99",
+   "value": 33.5,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.1,
+    "abs": 17,
+    "unit": "ms",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|metal chase|p99all",
+   "part": "rollout",
+   "what": "metal chase p99all",
+   "value": 33.5,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.1,
+    "abs": 17,
+    "unit": "ms",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|metal chase|over15",
+   "part": "rollout",
+   "what": "metal chase over15",
+   "value": 0.0014,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.2,
+    "abs": 0.02,
+    "unit": "",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|metal chase|taxiOver15",
+   "part": "rollout",
+   "what": "metal chase taxiOver15",
+   "value": 0.0012,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.2,
+    "abs": 0.02,
+    "unit": "",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|metal chase|uneven",
+   "part": "rollout",
+   "what": "metal chase uneven",
+   "value": 0.0036,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0,
+    "abs": 0.05,
+    "unit": "",
+    "info": true
+   }
+  },
+  {
+   "id": "rollout|metal chase|p999",
+   "part": "rollout",
+   "what": "metal chase p999",
+   "value": 58.3,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.25,
+    "abs": 10,
+    "unit": "ms",
+    "info": true
+   }
+  },
+  {
+   "id": "rollout|metal chase|over3x",
+   "part": "rollout",
+   "what": "metal chase over3x",
+   "value": 0.0009,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.25,
+    "abs": 0.002,
+    "unit": "",
+    "info": true
+   }
+  },
+  {
+   "id": "rollout|metal chase|over1s",
+   "part": "rollout",
+   "what": "metal chase over1s",
+   "value": 0,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0,
+    "abs": 0,
+    "unit": "",
+    "info": true
+   }
+  },
+  {
+   "id": "rollout|metal chase|loop",
+   "part": "rollout",
+   "what": "metal chase loop",
+   "value": 15.35,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.1,
+    "abs": 0.8,
+    "unit": "ms",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|metal chase|render",
+   "part": "rollout",
+   "what": "metal chase render",
+   "value": 11.65,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.1,
+    "abs": 0.6,
+    "unit": "ms",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|metal chase|solver",
+   "part": "rollout",
+   "what": "metal chase solver",
+   "value": 0.1,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.15,
+    "abs": 0.6,
+    "unit": "ms",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|metal chase|over100",
+   "part": "rollout",
+   "what": "metal chase over100",
+   "value": 1,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0,
+    "abs": 1,
+    "unit": "",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|metal chase|tasks1s",
+   "part": "rollout",
+   "what": "metal chase tasks1s",
+   "value": 1,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0,
+    "abs": 1,
+    "unit": "",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|metal chase|tasks200",
+   "part": "rollout",
+   "what": "metal chase tasks200",
+   "value": 24.5,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.25,
+    "abs": 3,
+    "unit": "",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|metal chase|taskWorst",
+   "part": "rollout",
+   "what": "metal chase taskWorst",
+   "value": 3308.5,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.15,
+    "abs": 150,
+    "unit": "ms",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|metal chase|slice",
+   "part": "rollout",
+   "what": "metal chase slice",
+   "value": 446.5,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.15,
+    "abs": 150,
+    "unit": "ms",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|metal chase|garage",
+   "part": "rollout",
+   "what": "metal chase garage",
+   "value": 44.312,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.1,
+    "abs": 3,
+    "unit": "s",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|metal chase|rollout",
+   "part": "rollout",
+   "what": "metal chase rollout",
+   "value": 3.4065,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.1,
+    "abs": 1,
+    "unit": "s",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|metal chase|flight",
+   "part": "rollout",
+   "what": "metal chase flight",
+   "value": 47.7185,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.08,
+    "abs": 3,
+    "unit": "s",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|metal chase|compile",
+   "part": "rollout",
+   "what": "metal chase compile",
+   "value": 3166,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.15,
+    "abs": 2000,
+    "unit": "ms",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|metal cockpit|fps",
+   "part": "rollout",
+   "what": "metal cockpit fps",
+   "value": 29.7,
+   "runs": 2,
+   "rule": {
+    "up": true,
+    "rel": 0.05,
+    "abs": 1,
+    "unit": "fps",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|metal cockpit|p99",
+   "part": "rollout",
+   "what": "metal cockpit p99",
+   "value": 33.5,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.1,
+    "abs": 17,
+    "unit": "ms",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|metal cockpit|p99all",
+   "part": "rollout",
+   "what": "metal cockpit p99all",
+   "value": 33.5,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.1,
+    "abs": 17,
+    "unit": "ms",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|metal cockpit|over15",
+   "part": "rollout",
+   "what": "metal cockpit over15",
+   "value": 0.0009,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.2,
+    "abs": 0.02,
+    "unit": "",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|metal cockpit|taxiOver15",
+   "part": "rollout",
+   "what": "metal cockpit taxiOver15",
+   "value": 0.0006,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.2,
+    "abs": 0.02,
+    "unit": "",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|metal cockpit|uneven",
+   "part": "rollout",
+   "what": "metal cockpit uneven",
+   "value": 0.0058,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0,
+    "abs": 0.05,
+    "unit": "",
+    "info": true
+   }
+  },
+  {
+   "id": "rollout|metal cockpit|p999",
+   "part": "rollout",
+   "what": "metal cockpit p999",
+   "value": 50,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.25,
+    "abs": 10,
+    "unit": "ms",
+    "info": true
+   }
+  },
+  {
+   "id": "rollout|metal cockpit|over3x",
+   "part": "rollout",
+   "what": "metal cockpit over3x",
+   "value": 0.0005,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.25,
+    "abs": 0.002,
+    "unit": "",
+    "info": true
+   }
+  },
+  {
+   "id": "rollout|metal cockpit|over1s",
+   "part": "rollout",
+   "what": "metal cockpit over1s",
+   "value": 0,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0,
+    "abs": 0,
+    "unit": "",
+    "info": true
+   }
+  },
+  {
+   "id": "rollout|metal cockpit|loop",
+   "part": "rollout",
+   "what": "metal cockpit loop",
+   "value": 15.6,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.1,
+    "abs": 0.8,
+    "unit": "ms",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|metal cockpit|render",
+   "part": "rollout",
+   "what": "metal cockpit render",
+   "value": 11.6,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.1,
+    "abs": 0.6,
+    "unit": "ms",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|metal cockpit|solver",
+   "part": "rollout",
+   "what": "metal cockpit solver",
+   "value": 0.1,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.15,
+    "abs": 0.6,
+    "unit": "ms",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|metal cockpit|over100",
+   "part": "rollout",
+   "what": "metal cockpit over100",
+   "value": 0.5,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0,
+    "abs": 1,
+    "unit": "",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|metal cockpit|tasks1s",
+   "part": "rollout",
+   "what": "metal cockpit tasks1s",
+   "value": 1,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0,
+    "abs": 1,
+    "unit": "",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|metal cockpit|tasks200",
+   "part": "rollout",
+   "what": "metal cockpit tasks200",
+   "value": 23,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.25,
+    "abs": 3,
+    "unit": "",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|metal cockpit|taskWorst",
+   "part": "rollout",
+   "what": "metal cockpit taskWorst",
+   "value": 3211.5,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.15,
+    "abs": 150,
+    "unit": "ms",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|metal cockpit|slice",
+   "part": "rollout",
+   "what": "metal cockpit slice",
+   "value": 492.5,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.15,
+    "abs": 150,
+    "unit": "ms",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|metal cockpit|garage",
+   "part": "rollout",
+   "what": "metal cockpit garage",
+   "value": 44.2685,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.1,
+    "abs": 3,
+    "unit": "s",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|metal cockpit|rollout",
+   "part": "rollout",
+   "what": "metal cockpit rollout",
+   "value": 3.4115,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.1,
+    "abs": 1,
+    "unit": "s",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|metal cockpit|flight",
+   "part": "rollout",
+   "what": "metal cockpit flight",
+   "value": 47.68,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.08,
+    "abs": 3,
+    "unit": "s",
+    "info": false
+   }
+  },
+  {
+   "id": "rollout|metal cockpit|compile",
+   "part": "rollout",
+   "what": "metal cockpit compile",
+   "value": 3126.5,
+   "runs": 2,
+   "rule": {
+    "up": false,
+    "rel": 0.15,
+    "abs": 2000,
+    "unit": "ms",
+    "info": false
+   }
+  },
+  {
+   "id": "garage|cub fuseLen|sync",
+   "part": "garage",
+   "what": "cub fuseLen sync",
+   "value": 6.5,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|cub fuseLen|busy",
+   "part": "garage",
+   "what": "cub fuseLen busy",
+   "value": 386,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|cub fuseWidth|sync",
+   "part": "garage",
+   "what": "cub fuseWidth sync",
+   "value": 6.3,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|cub fuseWidth|busy",
+   "part": "garage",
+   "what": "cub fuseWidth busy",
+   "value": 391,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|cub wingSpan|sync",
+   "part": "garage",
+   "what": "cub wingSpan sync",
+   "value": 26.8,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|cub wingSpan|busy",
+   "part": "garage",
+   "what": "cub wingSpan busy",
+   "value": 82,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|cub wingChord|sync",
+   "part": "garage",
+   "what": "cub wingChord sync",
+   "value": 26.1,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|cub wingChord|busy",
+   "part": "garage",
+   "what": "cub wingChord busy",
+   "value": 78,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|cub tailSize|sync",
+   "part": "garage",
+   "what": "cub tailSize sync",
+   "value": 3.6,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|cub tailSize|busy",
+   "part": "garage",
+   "what": "cub tailSize busy",
+   "value": 62,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|cub gearTrack|sync",
+   "part": "garage",
+   "what": "cub gearTrack sync",
+   "value": 25.9,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|cub gearTrack|busy",
+   "part": "garage",
+   "what": "cub gearTrack busy",
+   "value": 62,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|cub engine|sync",
+   "part": "garage",
+   "what": "cub engine sync",
+   "value": 195.6,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|cub engine|busy",
+   "part": "garage",
+   "what": "cub engine busy",
+   "value": 195,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|cub tankCap|sync",
+   "part": "garage",
+   "what": "cub tankCap sync",
+   "value": 20.9,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|cub tankCap|busy",
+   "part": "garage",
+   "what": "cub tankCap busy",
+   "value": 611,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|cub livery|sync",
+   "part": "garage",
+   "what": "cub livery sync",
+   "value": 5,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|cub livery|busy",
+   "part": "garage",
+   "what": "cub livery busy",
+   "value": 0,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|cub frame|sync",
+   "part": "garage",
+   "what": "cub frame sync",
+   "value": 5.1,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|cub frame|busy",
+   "part": "garage",
+   "what": "cub frame busy",
+   "value": 255,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|metal fuseLen|sync",
+   "part": "garage",
+   "what": "metal fuseLen sync",
+   "value": 10.1,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|metal fuseLen|busy",
+   "part": "garage",
+   "what": "metal fuseLen busy",
+   "value": 530,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|metal fuseWidth|sync",
+   "part": "garage",
+   "what": "metal fuseWidth sync",
+   "value": 7.5,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|metal fuseWidth|busy",
+   "part": "garage",
+   "what": "metal fuseWidth busy",
+   "value": 481,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|metal wingSpan|sync",
+   "part": "garage",
+   "what": "metal wingSpan sync",
+   "value": 27.3,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|metal wingSpan|busy",
+   "part": "garage",
+   "what": "metal wingSpan busy",
+   "value": 92,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|metal wingChord|sync",
+   "part": "garage",
+   "what": "metal wingChord sync",
+   "value": 26.4,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|metal wingChord|busy",
+   "part": "garage",
+   "what": "metal wingChord busy",
+   "value": 89,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|metal tailSize|sync",
+   "part": "garage",
+   "what": "metal tailSize sync",
+   "value": 4.2,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|metal tailSize|busy",
+   "part": "garage",
+   "what": "metal tailSize busy",
+   "value": 64,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|metal gearTrack|sync",
+   "part": "garage",
+   "what": "metal gearTrack sync",
+   "value": 22.7,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|metal gearTrack|busy",
+   "part": "garage",
+   "what": "metal gearTrack busy",
+   "value": 65,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|metal engine|sync",
+   "part": "garage",
+   "what": "metal engine sync",
+   "value": 244.7,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|metal engine|busy",
+   "part": "garage",
+   "what": "metal engine busy",
+   "value": 248,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|metal tankCap|sync",
+   "part": "garage",
+   "what": "metal tankCap sync",
+   "value": 26.2,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|metal tankCap|busy",
+   "part": "garage",
+   "what": "metal tankCap busy",
+   "value": 1093,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|metal livery|sync",
+   "part": "garage",
+   "what": "metal livery sync",
+   "value": 6.1,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|metal livery|busy",
+   "part": "garage",
+   "what": "metal livery busy",
+   "value": 0,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|metal frame|sync",
+   "part": "garage",
+   "what": "metal frame sync",
+   "value": 8.6,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|metal frame|busy",
+   "part": "garage",
+   "what": "metal frame busy",
+   "value": 427,
+   "rule": {
+    "rel": 0.25,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|cub ALL|sync",
+   "part": "garage",
+   "what": "cub every change, sync summed",
+   "value": 321.8,
+   "rule": {
+    "rel": 0.06,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|cub ALL|busy",
+   "part": "garage",
+   "what": "cub every change, busy summed",
+   "value": 2122,
+   "rule": {
+    "rel": 0.06,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|metal ALL|sync",
+   "part": "garage",
+   "what": "metal every change, sync summed",
+   "value": 383.8,
+   "rule": {
+    "rel": 0.06,
+    "abs": 60,
+    "unit": "ms"
+   }
+  },
+  {
+   "id": "garage|metal ALL|busy",
+   "part": "garage",
+   "what": "metal every change, busy summed",
+   "value": 3089,
+   "rule": {
+    "rel": 0.06,
+    "abs": 60,
+    "unit": "ms"
+   }
+  }
+ ]
+}
