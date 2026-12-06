@@ -1,0 +1,655 @@
+{
+ "date": "2026-09-21T08:34:31.525Z",
+ "url": "http://localhost:8477/flyDiy/dev.html?world=jolene",
+ "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "label": "onoff",
+ "frames": 90,
+ "rows": [
+  {
+   "place": "stand",
+   "probe": "off",
+   "tier": "msaa",
+   "where": {
+    "at": [
+     -135,
+     31,
+     654
+    ]
+   },
+   "frame": {
+    "median": 71.2,
+    "p90": 99,
+    "timed": 98.7
+   },
+   "gpuSum": 94.73,
+   "cpuWorld": 4.15,
+   "calls": 4882,
+   "tris": 14235120,
+   "gpuUtilBefore": 82,
+   "tags": {
+    "atmo:sky": {
+     "median": 0.03,
+     "p90": 0.03,
+     "calls": 1
+    },
+    "atmo:ap": {
+     "median": 0.02,
+     "p90": 0.03,
+     "calls": 1
+    },
+    "scene": {
+     "median": 94.64,
+     "p90": 175.18,
+     "calls": 1
+    },
+    "resolve": {
+     "median": 0.04,
+     "p90": 0.05,
+     "calls": 1
+    },
+    "shadow:far": {
+     "median": 0,
+     "p90": 2.3,
+     "calls": 0.3
+    },
+    "shadow:maps": {
+     "median": 10.13,
+     "p90": 19.85,
+     "calls": 5.4
+    }
+   },
+   "post": {
+    "bloomMs": 0,
+    "lookMs": 0,
+    "raysMs": 0,
+    "aoMs": 0,
+    "eyeMs": 0,
+    "eyeK": 1,
+    "eyeLum": 0,
+    "passes": 0
+   }
+  },
+  {
+   "place": "stand",
+   "probe": "bloom",
+   "tier": "msaa",
+   "where": {
+    "at": [
+     -135,
+     31,
+     654
+    ]
+   },
+   "frame": {
+    "median": 94.4,
+    "p90": 120.2,
+    "timed": 94.3
+   },
+   "gpuSum": 93.08,
+   "cpuWorld": 4.65,
+   "calls": 4887,
+   "tris": 14234504,
+   "gpuUtilBefore": 92,
+   "tags": {
+    "atmo:sky": {
+     "median": 0.03,
+     "p90": 0.03,
+     "calls": 1
+    },
+    "atmo:ap": {
+     "median": 0.02,
+     "p90": 0.42,
+     "calls": 1
+    },
+    "shadow:far": {
+     "median": 0,
+     "p90": 3.43,
+     "calls": 0.2
+    },
+    "scene": {
+     "median": 92.91,
+     "p90": 118.08,
+     "calls": 1
+    },
+    "resolve": {
+     "median": 0.04,
+     "p90": 0.24,
+     "calls": 1
+    },
+    "postfx:480x270": {
+     "median": 0.01,
+     "p90": 0.01,
+     "calls": 2
+    },
+    "postfx:240x135": {
+     "median": 0.01,
+     "p90": 0.01,
+     "calls": 2
+    },
+    "postfx:120x67": {
+     "median": 0.01,
+     "p90": 0.01,
+     "calls": 2
+    },
+    "postfx:60x33": {
+     "median": 0,
+     "p90": 0,
+     "calls": 1
+    },
+    "postfx:960x540": {
+     "median": 0.01,
+     "p90": 0.01,
+     "calls": 2
+    },
+    "canvas:postfx": {
+     "median": 0.04,
+     "p90": 0.04,
+     "calls": 1
+    },
+    "shadow:maps": {
+     "median": 21.05,
+     "p90": 31.41,
+     "calls": 15.6
+    }
+   },
+   "post": {
+    "bloomMs": 0.08902446961357932,
+    "lookMs": 0,
+    "raysMs": 0,
+    "aoMs": 0,
+    "eyeMs": 0,
+    "eyeK": 1,
+    "eyeLum": 0,
+    "passes": 1
+   }
+  },
+  {
+   "place": "stand",
+   "probe": "look",
+   "tier": "msaa",
+   "where": {
+    "at": [
+     -135,
+     31,
+     654
+    ]
+   },
+   "frame": {
+    "median": 117.3,
+    "p90": 444.1,
+    "timed": 123
+   },
+   "gpuSum": 119.88,
+   "cpuWorld": 3.51,
+   "calls": 4878,
+   "tris": 14234552,
+   "gpuUtilBefore": 100,
+   "tags": {
+    "atmo:sky": {
+     "median": 0.03,
+     "p90": 0.03,
+     "calls": 1
+    },
+    "atmo:ap": {
+     "median": 0.02,
+     "p90": 0.07,
+     "calls": 1
+    },
+    "scene": {
+     "median": 119.79,
+     "p90": 189.44,
+     "calls": 1
+    },
+    "resolve": {
+     "median": 0.04,
+     "p90": 0.05,
+     "calls": 1
+    },
+    "shadow:far": {
+     "median": 0,
+     "p90": 1.76,
+     "calls": 0.2
+    },
+    "shadow:maps": {
+     "median": 8.63,
+     "p90": 53.03,
+     "calls": 6.4
+    }
+   },
+   "post": {
+    "bloomMs": 0.08908830055269076,
+    "lookMs": 0.02204020313124678,
+    "raysMs": 0,
+    "aoMs": 0,
+    "eyeMs": 0,
+    "eyeK": 1,
+    "eyeLum": 0,
+    "passes": 1
+   }
+  },
+  {
+   "place": "stand",
+   "probe": "lens",
+   "tier": "msaa",
+   "where": {
+    "at": [
+     -135,
+     31,
+     654
+    ]
+   },
+   "frame": {
+    "median": 79.4,
+    "p90": 118.8,
+    "timed": 95.6
+   },
+   "gpuSum": 89.92,
+   "cpuWorld": 4.29,
+   "calls": 4876,
+   "tris": 14234334,
+   "gpuUtilBefore": 84,
+   "tags": {
+    "atmo:sky": {
+     "median": 0.03,
+     "p90": 0.03,
+     "calls": 1
+    },
+    "atmo:ap": {
+     "median": 0.02,
+     "p90": 0.48,
+     "calls": 1
+    },
+    "shadow:far": {
+     "median": 0,
+     "p90": 2.74,
+     "calls": 0.2
+    },
+    "scene": {
+     "median": 89.83,
+     "p90": 113.98,
+     "calls": 1
+    },
+    "resolve": {
+     "median": 0.04,
+     "p90": 0.05,
+     "calls": 1
+    },
+    "shadow:maps": {
+     "median": 20.22,
+     "p90": 29.32,
+     "calls": 6.4
+    }
+   },
+   "post": {
+    "bloomMs": 0.08908830055269076,
+    "lookMs": 0.02193087773424077,
+    "raysMs": 0,
+    "aoMs": 0,
+    "eyeMs": 0,
+    "eyeK": 1,
+    "eyeLum": 0,
+    "passes": 1
+   }
+  },
+  {
+   "place": "stand",
+   "probe": "rays",
+   "tier": "msaa",
+   "where": {
+    "at": [
+     -135,
+     31,
+     654
+    ]
+   },
+   "frame": {
+    "median": 95.7,
+    "p90": 226.4,
+    "timed": 112.9
+   },
+   "gpuSum": 101.59,
+   "cpuWorld": 4.16,
+   "calls": 4875,
+   "tris": 14234332,
+   "gpuUtilBefore": 74,
+   "tags": {
+    "atmo:sky": {
+     "median": 0.03,
+     "p90": 0.03,
+     "calls": 1
+    },
+    "atmo:ap": {
+     "median": 0.02,
+     "p90": 0.03,
+     "calls": 1
+    },
+    "scene": {
+     "median": 101.5,
+     "p90": 334.28,
+     "calls": 1
+    },
+    "resolve": {
+     "median": 0.04,
+     "p90": 0.05,
+     "calls": 1
+    },
+    "shadow:far": {
+     "median": 0,
+     "p90": 1.73,
+     "calls": 0.2
+    },
+    "shadow:maps": {
+     "median": 14.43,
+     "p90": 27.44,
+     "calls": 5.4
+    }
+   },
+   "post": {
+    "bloomMs": 0.08908830055269076,
+    "lookMs": 0.021941041749914094,
+    "raysMs": 0,
+    "aoMs": 0,
+    "eyeMs": 0,
+    "eyeK": 1,
+    "eyeLum": 0,
+    "passes": 1
+   }
+  },
+  {
+   "place": "stand",
+   "probe": "ao",
+   "tier": "msaa",
+   "where": {
+    "at": [
+     -135,
+     31,
+     654
+    ]
+   },
+   "frame": {
+    "median": 97.2,
+    "p90": 122,
+    "timed": 83.4
+   },
+   "gpuSum": 80.33,
+   "cpuWorld": 3.88,
+   "calls": 4885,
+   "tris": 14235090,
+   "gpuUtilBefore": 79,
+   "tags": {
+    "atmo:sky": {
+     "median": 0.03,
+     "p90": 0.03,
+     "calls": 1
+    },
+    "atmo:ap": {
+     "median": 0.02,
+     "p90": 0.03,
+     "calls": 1
+    },
+    "scene": {
+     "median": 80.2,
+     "p90": 102.57,
+     "calls": 1
+    },
+    "resolve": {
+     "median": 0.04,
+     "p90": 0.07,
+     "calls": 1
+    },
+    "postfx:960x540": {
+     "median": 0.03,
+     "p90": 0.58,
+     "calls": 3
+    },
+    "canvas:postfx": {
+     "median": 0.01,
+     "p90": 0.02,
+     "calls": 1
+    },
+    "shadow:far": {
+     "median": 0,
+     "p90": 2.25,
+     "calls": 0.3
+    },
+    "shadow:maps": {
+     "median": 24.97,
+     "p90": 70.52,
+     "calls": 9.5
+    }
+   },
+   "post": {
+    "bloomMs": 0.08908830055269076,
+    "lookMs": 0.021941041749914094,
+    "raysMs": 0,
+    "aoMs": 2.6080561139650267,
+    "eyeMs": 0,
+    "eyeK": 1,
+    "eyeLum": 0,
+    "passes": 1
+   }
+  },
+  {
+   "place": "stand",
+   "probe": "eye",
+   "tier": "msaa",
+   "where": {
+    "at": [
+     -135,
+     31,
+     654
+    ]
+   },
+   "frame": {
+    "median": 100.1,
+    "p90": 167.4,
+    "timed": 96.9
+   },
+   "gpuSum": 97.56,
+   "cpuWorld": 4.25,
+   "calls": 4884,
+   "tris": 14235283,
+   "gpuUtilBefore": 75,
+   "tags": {
+    "atmo:sky": {
+     "median": 0.03,
+     "p90": 0.03,
+     "calls": 1
+    },
+    "atmo:ap": {
+     "median": 0.02,
+     "p90": 0.35,
+     "calls": 1
+    },
+    "scene": {
+     "median": 97.47,
+     "p90": 123.52,
+     "calls": 1
+    },
+    "resolve": {
+     "median": 0.04,
+     "p90": 0.05,
+     "calls": 1
+    },
+    "shadow:far": {
+     "median": 0,
+     "p90": 4.14,
+     "calls": 0.3
+    },
+    "shadow:maps": {
+     "median": 20.17,
+     "p90": 33.28,
+     "calls": 5.8
+    }
+   },
+   "post": {
+    "bloomMs": 0.08908830055269076,
+    "lookMs": 0.021941041749914094,
+    "raysMs": 0,
+    "aoMs": 1.7574724050800752,
+    "eyeMs": 0.00013276113001007292,
+    "eyeK": 1.1593109910356443,
+    "eyeLum": 0.4000066237745097,
+    "passes": 1
+   }
+  },
+  {
+   "place": "stand",
+   "probe": "all",
+   "tier": "msaa",
+   "where": {
+    "at": [
+     -135,
+     31,
+     654
+    ]
+   },
+   "frame": {
+    "median": 97.8,
+    "p90": 173.6,
+    "timed": 103.2
+   },
+   "gpuSum": 96.86,
+   "cpuWorld": 4.25,
+   "calls": 4899,
+   "tris": 14235331,
+   "gpuUtilBefore": 75,
+   "tags": {
+    "atmo:sky": {
+     "median": 0.03,
+     "p90": 0.03,
+     "calls": 1
+    },
+    "atmo:ap": {
+     "median": 0.02,
+     "p90": 2.04,
+     "calls": 1
+    },
+    "scene": {
+     "median": 96.65,
+     "p90": 117.45,
+     "calls": 1
+    },
+    "resolve": {
+     "median": 0.04,
+     "p90": 0.05,
+     "calls": 1
+    },
+    "postfx:960x540": {
+     "median": 0.04,
+     "p90": 0.04,
+     "calls": 5.1
+    },
+    "canvas:postfx": {
+     "median": 0.05,
+     "p90": 0.06,
+     "calls": 3
+    },
+    "postfx:480x270": {
+     "median": 0.01,
+     "p90": 0.01,
+     "calls": 2
+    },
+    "postfx:240x135": {
+     "median": 0.01,
+     "p90": 0.01,
+     "calls": 2
+    },
+    "postfx:120x67": {
+     "median": 0.01,
+     "p90": 0.01,
+     "calls": 2
+    },
+    "postfx:60x33": {
+     "median": 0,
+     "p90": 0,
+     "calls": 1
+    },
+    "shadow:far": {
+     "median": 0,
+     "p90": 3.59,
+     "calls": 0.3
+    },
+    "shadow:maps": {
+     "median": 19.21,
+     "p90": 27.43,
+     "calls": 21.1
+    }
+   },
+   "post": {
+    "bloomMs": 0.0908515861117424,
+    "lookMs": 0.022818940782223913,
+    "raysMs": 0,
+    "aoMs": 0.5534695694685003,
+    "eyeMs": 0.0014262274137847857,
+    "eyeK": 1.1593454974477457,
+    "eyeLum": 0.4000066237745097,
+    "passes": 5
+   }
+  },
+  {
+   "place": "stand",
+   "probe": "off2",
+   "tier": "msaa",
+   "where": {
+    "at": [
+     -135,
+     31,
+     654
+    ]
+   },
+   "frame": {
+    "median": 86.8,
+    "p90": 140.3,
+    "timed": 97.8
+   },
+   "gpuSum": 85.77,
+   "cpuWorld": 10.06,
+   "calls": 4877,
+   "tris": 14234532,
+   "gpuUtilBefore": 96,
+   "tags": {
+    "atmo:sky": {
+     "median": 0.03,
+     "p90": 0.03,
+     "calls": 1
+    },
+    "atmo:ap": {
+     "median": 0.02,
+     "p90": 0.03,
+     "calls": 1
+    },
+    "shadow:far": {
+     "median": 0,
+     "p90": 2.16,
+     "calls": 0.2
+    },
+    "scene": {
+     "median": 85.68,
+     "p90": 150.22,
+     "calls": 1
+    },
+    "resolve": {
+     "median": 0.04,
+     "p90": 0.05,
+     "calls": 1
+    },
+    "shadow:maps": {
+     "median": 26.1,
+     "p90": 28.34,
+     "calls": 5.4
+    }
+   },
+   "post": {
+    "bloomMs": 0.09008926888939393,
+    "lookMs": 0.022760752625779132,
+    "raysMs": 0,
+    "aoMs": 0.5087212555748003,
+    "eyeMs": 0.0014262274137847857,
+    "eyeK": 1,
+    "eyeLum": 0.3999759865196077,
+    "passes": 5
+   }
+  }
+ ]
+}
