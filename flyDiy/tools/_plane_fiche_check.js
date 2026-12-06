@@ -389,7 +389,8 @@ async function run(S) {
     ['PAGES: an unknown id first', 'FB', FB.replace('return SLOTS.filter(i => k.includes(i)).concat(k.filter(i => !SLOTS.includes(i)));', 'return k.filter(i => !SLOTS.includes(i)).concat(SLOTS.filter(i => k.includes(i)));')],
     ['PAGES: a throwing visible() shows its button', 'FB', FB.replace('try { return !!p.visible(rec, ctx); } catch (e) { return false; }', 'try { return !!p.visible(rec, ctx); } catch (e) { return true; }')],
     ['PAGES: no fallback to Main', 'FB', FB.replace("if (!ids.includes(pageId)) pageId = ids.includes('main') ? 'main'", "if (0) pageId = ids.includes('main') ? 'main'")],
-    ['PAGES: the baked record without its row', 'FB', FB.replace("pics, listRow: key, listFile: b.listFile || '' };", 'pics };')],
+    // re-pinned (REDS 6 Dec): PHYSICS-AUDIT 1d (deb9c49a7, 24 Nov) wrapped the record in Object.assign(..., physicsAt)
+    ['PAGES: the baked record without its row', 'FB', FB.replace("pics, listRow: key, listFile: b.listFile || '' },", 'pics },')],
     ['MASS: the engine in one piece', 'M', S.M.replace('if (eng > 0 && eng + inst + prop <= e.mass + 0.5) {', 'if (0) {')],
     ['MASS: the gear in one piece', 'M', S.M.replace("if (k === 'gear' && Array.isArray(e.nodeM) && e.nodeM.length) {", 'if (0) {')],
     ['MASS: the callouts not pushed apart', 'M', S.M.replace('if (hit(Pl[i], Pl[j])) { L2[i].th -= 0.012; L2[j].th += 0.012; moved = true; }', 'if (0) moved = true;')],
