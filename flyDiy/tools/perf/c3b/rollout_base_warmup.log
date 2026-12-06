@@ -1,0 +1,27 @@
+rollout_perf: GPU 8 % after 8 s of waiting
+rollout_perf [c3b_base_warmup] http://localhost:8645/flyDiy/index.html
+  garage ready: ready after 71.5 s
+  ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11) · gfx {"preset":"gamer","pv":4,"fps":"auto","ground":"far1","scale":1,"cover":"full","scenery":"full","drawDist":"vis","terrain":1,"aa":"msaa","density":128,"bands":"near","shadows":"full","canopy":"on","rails":"on","poles":"on","glare":"on","sway":"on","mist":"land","clouds":"half","water":"full","mirror":"periodic","lighting":"sunset","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"off","ao":"off","eye":"off","compositing":"linear","town":"nearby"}
+  TOWN step 8.8 s · long tasks >= 50 ms: 79 (6181 ms), over 100 ms: 7, worst 231 ms
+  SETTLE step 13.1 s · long tasks >= 50 ms: 33 (3647 ms), over 100 ms: 12, worst 386 ms
+  HOUSE WORKER {"on":true,"why":"on","ready":true,"failed":false,"results":95,"initMs":1556,"composeMs":486,"built":92,"hits":0,"misses":0,"genMs":5516,"cache":true,"mb":220.8,"moved":12577,"kept":0,"tallies":3} · page: {"dispatched":95,"placed":137,"here":3}
+  roll-out screen: gone after 3.4 s
+  start: {"route":{"from":"HOME","dest":"CIRCUIT"},"hydro":false,"substeps":74,"substepsTrue":null,"hydroEvery":null,"nodes":93,"mass":462,"cg":[-143,31.6,696.9],"near":["HOME",501],"phase":"TAXI","manual":false}
+  + 10 s {"ph":"TAXI","ap":"TAXI","wph":"","pace":{"mode":"auto","cap":30,"legacy":false,"steps":2,"dt":0.03330000000000291,"stats":{"down":3,"up":2,"trialsFailed":2,"guarded":0},"holdUpS":7,"dilation":1.0028459670321586,"stepMs":2.405663656643833,"otherMs":33.22878319444005,"droppedS":0,"workMs":15.449999995529652,"rateFps":30.240411269593398,"trials":2,"simw":true},"q":78,"t":16.566666666680874}
+  + 20 s {"ph":"TAXI","ap":"TAXI","wph":"","pace":{"mode":"auto","cap":60,"legacy":false,"steps":1,"dt":0.01669999999999709,"stats":{"down":3,"up":3,"trialsFailed":2,"guarded":0},"holdUpS":0,"dilation":0.998621920795773,"stepMs":2.3257671951426233,"otherMs":19.33697511911197,"droppedS":0,"workMs":15.049999997019768,"rateFps":29.988004798080723,"trials":2,"simw":true},"q":78,"t":26.750000000026652}
+  + 30 s {"ph":"TAXI","ap":"TAXI","wph":"","pace":{"mode":"auto","cap":30,"legacy":false,"steps":2,"dt":0.03339999999999418,"stats":{"down":4,"up":3,"trialsFailed":3,"guarded":0},"holdUpS":11,"dilation":0.998603221906604,"stepMs":2.76766397179788,"otherMs":33.244597938255914,"droppedS":0,"workMs":15.050000004470348,"rateFps":29.991002699190375,"trials":3,"simw":true},"q":78,"t":36.43333333330189}
+  + 40 s {"ph":"TAXI","ap":"TAXI","wph":"","pace":{"mode":"auto","cap":30,"legacy":false,"steps":2,"dt":0.03330000000000291,"stats":{"down":4,"up":3,"trialsFailed":3,"guarded":0},"holdUpS":1,"dilation":1.0016727898563706,"stepMs":3.085992113103579,"otherMs":33.25775569663183,"droppedS":0,"workMs":15.099999994039536,"rateFps":29.989503673714243,"trials":3,"simw":true},"q":78,"t":46.66666666648631}
+  + 50 s {"ph":"TAXI","ap":"TAXI","wph":"","pace":{"mode":"auto","cap":30,"legacy":false,"steps":2,"dt":0.03339999999999418,"stats":{"down":5,"up":4,"trialsFailed":4,"guarded":0},"holdUpS":26,"dilation":1.002338060450875,"stepMs":2.856347157974981,"otherMs":33.247848491259425,"droppedS":0,"workMs":15.449999995529652,"rateFps":30.243459851806914,"trials":4,"simw":true},"q":78,"t":56.366666666345154}
+  physics: the WORKER - live, placed true, 1 flights (0 inline), world made in 832 ms, held 1 frames, world-version lag max 1 frames
+  world step: 362 yields in 8150 ms, the longest slice 1327 ms
+  premises slow builds: z_harbour:v_north:0 149, z_harbour:v_north:5 100, z_harbour:v_north:1 88, z_harbour:v_north:6 87, z_village:v_shore_e:15 86, z_harbour:v_north:3 82, z_village:v_shore_e:30 81, z_village:v_north:1 80, z_harbour:v_north:8 78, z_village:v_north:6 78, z_village:v_shore_e:29 76, z_harbour:v_north:2 76
+  ---- c3b_base_warmup · garage 71.5 s · roll-out screen 3.4 s · premises queue empty at +null s
+  stand     29.9 fps delivered, 100 % doubled (median 29.9; dt med 33.4 p90 33.4 p99 33.4 max 33) · loop JS 19.9 · solver 0 (p90 0; 0 a step) · world 1.4 (p90 1.4) · render 16 (p90 16, shadow 4) · prem 0/fr · 2 steps/frame · at 30-cap 0 % · 1 fr / 0 s · WORKER step 3.11 ms (p90 3.11), dilation min 0.999 · loop JS p90 19.9
+  taxi      32.9 fps delivered, 82 % doubled (median 30; dt med 33.3 p90 33.4 p99 33.5 max 50) · loop JS 15.4 · solver 0.1 (p90 0.2; 0.05 a step) · world 1.4 (p90 3.2) · render 11.8 (p90 14.5, shadow 2.6) · prem 0/fr · 1.83 steps/frame · at 30-cap 78 % · 2079 fr / 63.3 s · WORKER step 2.69 ms (p90 2.94), dilation min 0.996 · loop JS p90 18.9
+  ROLLOUT over100ms: PASS {"n":0,"worst":0,"pass":true}
+  ROLLOUT below30run: PASS {"sec":0.1,"pass":true}
+  ROLLOUT standTaxiMedianFps: FAIL {"fps":30,"pass":false}
+  ROLLOUT standTaxiDeliveredFps: FAIL {"fps":32.9,"doubled":0.825,"dtP90":33.4,"dtP99":33.5,"pass":false}
+  ROLLOUT longTask1s: FAIL {"n":1,"worst":1331,"pass":false}
+  long tasks > 200 ms: 33 · worst 8: 1331@7s 925@66s 870@69s 822@5s 777@2s 776@47s 724@38s 652@2s
+  -> D:/Dev/wt-c3b/flyDiy/tools/perf/c3b/rollout_base_warmup.json

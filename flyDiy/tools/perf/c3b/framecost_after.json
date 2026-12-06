@@ -1,0 +1,2860 @@
+{
+ "date": "2026-09-30",
+ "frames": 12,
+ "warm": 6,
+ "builds": {
+  "cub": {
+   "build": "cub",
+   "health": {
+    "premises": true,
+    "townCut": 231,
+    "raster": true,
+    "world": "jolene",
+    "depth": "reversed",
+    "gfx": {
+     "preset": "gamer",
+     "shadows": "full"
+    },
+    "thrown": []
+   },
+   "release": {
+    "n": 4,
+    "big": 4,
+    "heldAfterRollout": 0,
+    "classWeights": false,
+    "rederived": 4,
+    "heldAfterRestore": 4,
+    "heldAfterReupload": 0
+   },
+   "frames": 12,
+   "warm": 6,
+   "views": {
+    "stand": {
+     "gl.bindTexture": 1267.5,
+     "gl.bindFramebuffer": 24.5,
+     "gl.bindBuffer": 55,
+     "gl.bufferData": 31,
+     "gl.useProgram": 297,
+     "gl.uniformMatrix4fv": 2103.5,
+     "gl.uniform3f": 214.5,
+     "gl.uniform1f": 664,
+     "gl.uniformMatrix3fv": 544,
+     "gl.bindVertexArray": 1560,
+     "gl.uniform1i": 18,
+     "gl.texSubImage2D": 115.5,
+     "gl.uniform4fv": 3179,
+     "gl.uniform4f": 435,
+     "gl.uniform2f": 172,
+     "gl.uniform1iv": 6,
+     "gl.blitFramebuffer": 1,
+     "gl.uniform1fv": 24,
+     "gl.bufferSubData": 2,
+     "gl.calls": 14639.5,
+     "bytes.bufferData": 116688,
+     "bytes.texSubImage2D": 476000,
+     "bytes.bufferSubData": 544,
+     "bytes.uniforms": 539112,
+     "draws.other": 19,
+     "draws.shadow": 522.5,
+     "draws.main": 1144,
+     "draws.total": 1677.5,
+     "tris.other": 38,
+     "tris.shadow": 2518627.5,
+     "tris.main": 16645005,
+     "three.updateMatrixWorld": 9088.5,
+     "three.updateMatrix": 3896,
+     "cb.onBeforeRender": 1,
+     "cb.onAfterRender": 1,
+     "three.frustumTests": 2595,
+     "world.terrainH": 73,
+     "world.grHeight": 17,
+     "three.renders": 20,
+     "programs": 114
+    },
+    "taxi": {
+     "gl.bindTexture": 1160,
+     "gl.bindFramebuffer": 23.5,
+     "gl.bindBuffer": 20.5,
+     "gl.bufferData": 15,
+     "gl.useProgram": 241.5,
+     "gl.uniformMatrix4fv": 1919.5,
+     "gl.uniform3f": 176.5,
+     "gl.uniform1f": 572,
+     "gl.uniformMatrix3fv": 441,
+     "gl.bindVertexArray": 1207.5,
+     "gl.uniform1i": 14,
+     "gl.texSubImage2D": 160,
+     "gl.uniform4fv": 2782,
+     "gl.uniform4f": 390,
+     "gl.uniform2f": 147,
+     "gl.uniform1iv": 6,
+     "gl.blitFramebuffer": 1,
+     "gl.uniform1fv": 24,
+     "gl.bufferSubData": 2,
+     "gl.calls": 12592,
+     "bytes.bufferData": 81240,
+     "bytes.texSubImage2D": 489312,
+     "bytes.bufferSubData": 544,
+     "bytes.uniforms": 477690,
+     "draws.other": 14,
+     "draws.shadow": 232.5,
+     "draws.main": 1070.5,
+     "draws.total": 1316,
+     "tris.other": 28,
+     "tris.shadow": 2354391.5,
+     "tris.main": 12895251,
+     "three.updateMatrixWorld": 9165,
+     "three.updateMatrix": 3914,
+     "cb.onBeforeRender": 1,
+     "cb.onAfterRender": 1,
+     "three.frustumTests": 2354,
+     "world.terrainH": 78,
+     "world.grHeight": 4138,
+     "three.renders": 15,
+     "programs": 97.5,
+     "pose": [
+      263.5,
+      727.6,
+      0.716,
+      "route 0.1 m off"
+     ]
+    }
+   },
+   "craft": {
+    "stand": {
+     "meshes": 157,
+     "draws": {
+      "main": 79,
+      "shadow": 48,
+      "other": 0
+     },
+     "skinnedDraws": 10,
+     "materials": 62,
+     "programs": 15,
+     "byMaterial": [
+      [
+       "MeshStandardMaterial",
+       50
+      ],
+      [
+       "MeshPhysicalMaterial",
+       5
+      ],
+      [
+       "ShaderMaterial",
+       2
+      ],
+      [
+       "char:ch22:Ch22_body",
+       1
+      ],
+      [
+       "char:ch22:Ch22_hair",
+       1
+      ],
+      [
+       "flown:baked",
+       1
+      ],
+      [
+       "flown:baked:in",
+       1
+      ],
+      [
+       "MeshBasicMaterial",
+       1
+      ]
+     ]
+    },
+    "taxi": {
+     "meshes": 157,
+     "draws": {
+      "main": 79,
+      "shadow": 32,
+      "other": 0
+     },
+     "skinnedDraws": 10,
+     "materials": 62,
+     "programs": 15,
+     "byMaterial": [
+      [
+       "MeshStandardMaterial",
+       50
+      ],
+      [
+       "MeshPhysicalMaterial",
+       5
+      ],
+      [
+       "ShaderMaterial",
+       2
+      ],
+      [
+       "char:ch22:Ch22_body",
+       1
+      ],
+      [
+       "char:ch22:Ch22_hair",
+       1
+      ],
+      [
+       "flown:baked",
+       1
+      ],
+      [
+       "flown:baked:in",
+       1
+      ],
+      [
+       "MeshBasicMaterial",
+       1
+      ]
+     ]
+    },
+    "bake": {
+     "hit": false,
+     "t": {
+      "read": 0,
+      "thread": "page",
+      "unwrap": 0,
+      "uvs": 0,
+      "compile": 0,
+      "render": 4,
+      "renderMain": 0,
+      "dilate": 0,
+      "mips": 20
+     },
+     "S": 2048,
+     "bytes": 134217720,
+     "groups": 107,
+     "verts": 534906,
+     "tris": 178302,
+     "split": 0,
+     "charts": 12243,
+     "axis": 309,
+     "fill": 0.472,
+     "cm": 0.73,
+     "cov": 1,
+     "cc": true,
+     "sets": {
+      "ext": {
+       "hit": false,
+       "t": {
+        "read": 0,
+        "thread": "page",
+        "unwrap": 0,
+        "uvs": 0,
+        "compile": 0,
+        "render": 4,
+        "renderMain": 0,
+        "dilate": 0,
+        "mips": 20
+       },
+       "S": 2048,
+       "bytes": 67108860,
+       "groups": 107,
+       "verts": 534906,
+       "tris": 178302,
+       "split": 0,
+       "charts": 12243,
+       "axis": 309,
+       "fill": 0.472,
+       "cm": 0.73,
+       "cov": 1,
+       "cc": true
+      },
+      "in": {
+       "hit": false,
+       "t": {
+        "read": 0,
+        "thread": "page",
+        "unwrap": 0,
+        "uvs": 0,
+        "compile": 0,
+        "render": 4,
+        "renderMain": 0,
+        "dilate": 0,
+        "mips": 20
+       },
+       "S": 2048,
+       "bytes": 67108860,
+       "groups": 63,
+       "verts": 273744,
+       "tris": 91248,
+       "split": 0,
+       "charts": 4547,
+       "axis": 455,
+       "fill": 0.748,
+       "cm": 0.5,
+       "cov": 1,
+       "cc": true
+      }
+     },
+     "total": 50
+    }
+   },
+   "detail": {
+    "stand": {
+     "main": {
+      "Mesh": 285,
+      "char": 6,
+      "coverRing": 32,
+      "standCards": 100,
+      "flownBaked": 3,
+      "flownBakedIn": 4,
+      "premises": 92,
+      "poles": 39,
+      "cabin": 18,
+      "prop": 174,
+      "roads": 4,
+      "rail": 5,
+      "tram": 6,
+      "carriage": 8,
+      "animal": 30,
+      "fence": 8,
+      "lots": 21,
+      "houses": 33,
+      "propInst": 7,
+      "life": 10,
+      "parked": 145,
+      "pattern": 8,
+      "lakes": 1,
+      "propDisc": 1,
+      "pavement": 6,
+      "pave": 8,
+      "road": 14,
+      "yard": 2,
+      "contact": 1
+     },
+     "shadow": {
+      "Mesh": 61,
+      "houses": 6,
+      "poles": 2,
+      "flownBakedIn": 4,
+      "flownBaked": 4,
+      "propInst": 7,
+      "parked": 129,
+      "prop": 8,
+      "animal": 30,
+      "life": 9
+     },
+     "mats": {
+      "uuid": 446,
+      "sig": 301,
+      "byFam": {
+       "Mesh": [
+        80,
+        58
+       ],
+       "char": [
+        2,
+        2
+       ],
+       "coverRing": [
+        5,
+        5
+       ],
+       "standCards": [
+        1,
+        1
+       ],
+       "flownBaked": [
+        1,
+        1
+       ],
+       "flownBakedIn": [
+        1,
+        1
+       ],
+       "premises": [
+        42,
+        16
+       ],
+       "poles": [
+        3,
+        3
+       ],
+       "cabin": [
+        10,
+        10
+       ],
+       "prop": [
+        83,
+        83
+       ],
+       "roads": [
+        1,
+        1
+       ],
+       "rail": [
+        1,
+        1
+       ],
+       "tram": [
+        1,
+        1
+       ],
+       "carriage": [
+        4,
+        4
+       ],
+       "animal": [
+        2,
+        2
+       ],
+       "fence": [
+        2,
+        2
+       ],
+       "lots": [
+        3,
+        3
+       ],
+       "houses": [
+        21,
+        21
+       ],
+       "propInst": [
+        3,
+        3
+       ],
+       "life": [
+        10,
+        10
+       ],
+       "parked": [
+        144,
+        72
+       ],
+       "pattern": [
+        8,
+        1
+       ],
+       "lakes": [
+        1,
+        1
+       ],
+       "propDisc": [
+        1,
+        1
+       ],
+       "pavement": [
+        6,
+        5
+       ],
+       "pave": [
+        8,
+        8
+       ],
+       "road": [
+        14,
+        11
+       ],
+       "yard": [
+        1,
+        1
+       ],
+       "contact": [
+        1,
+        1
+       ]
+      },
+      "leaf": [
+       1,
+       1,
+       1
+      ]
+     },
+     "names": null
+    },
+    "taxi": {
+     "main": {
+      "Mesh": 283,
+      "char": 6,
+      "coverRing": 32,
+      "standCards": 100,
+      "flownBaked": 3,
+      "flownBakedIn": 4,
+      "premises": 83,
+      "poles": 29,
+      "cabin": 18,
+      "roads": 3,
+      "rail": 5,
+      "tram": 6,
+      "carriage": 8,
+      "prop": 158,
+      "animal": 30,
+      "lots": 20,
+      "fence": 6,
+      "houses": 10,
+      "propInst": 7,
+      "parked": 130,
+      "life": 1,
+      "pattern": 8,
+      "lakes": 1,
+      "propDisc": 1,
+      "pavement": 6,
+      "pave": 6,
+      "road": 13,
+      "yard": 2,
+      "contact": 1,
+      "cloudComposite": 1
+     },
+     "shadow": {
+      "Mesh": 70,
+      "propInst": 14,
+      "prop": 48,
+      "parked": 131,
+      "poles": 3,
+      "animal": 60,
+      "flownBakedIn": 6,
+      "flownBaked": 6
+     },
+     "mats": {
+      "uuid": 372,
+      "sig": 250,
+      "byFam": {
+       "Mesh": [
+        72,
+        50
+       ],
+       "char": [
+        2,
+        2
+       ],
+       "coverRing": [
+        5,
+        5
+       ],
+       "standCards": [
+        1,
+        1
+       ],
+       "flownBaked": [
+        1,
+        1
+       ],
+       "flownBakedIn": [
+        1,
+        1
+       ],
+       "premises": [
+        38,
+        12
+       ],
+       "poles": [
+        3,
+        3
+       ],
+       "cabin": [
+        10,
+        10
+       ],
+       "roads": [
+        1,
+        1
+       ],
+       "rail": [
+        1,
+        1
+       ],
+       "tram": [
+        1,
+        1
+       ],
+       "carriage": [
+        4,
+        4
+       ],
+       "prop": [
+        66,
+        66
+       ],
+       "animal": [
+        2,
+        2
+       ],
+       "lots": [
+        3,
+        3
+       ],
+       "fence": [
+        2,
+        2
+       ],
+       "houses": [
+        1,
+        1
+       ],
+       "propInst": [
+        3,
+        3
+       ],
+       "parked": [
+        129,
+        66
+       ],
+       "life": [
+        1,
+        1
+       ],
+       "pattern": [
+        8,
+        1
+       ],
+       "lakes": [
+        1,
+        1
+       ],
+       "propDisc": [
+        1,
+        1
+       ],
+       "pavement": [
+        6,
+        5
+       ],
+       "pave": [
+        6,
+        6
+       ],
+       "road": [
+        13,
+        11
+       ],
+       "yard": [
+        1,
+        1
+       ],
+       "contact": [
+        1,
+        1
+       ],
+       "cloudComposite": [
+        1,
+        1
+       ]
+      },
+      "leaf": [
+       1,
+       1,
+       1
+      ]
+     },
+     "names": null
+    },
+    "scene": {
+     "uuid": 1943,
+     "sig": 612,
+     "byFam": {
+      "Mesh": [
+       125,
+       97
+      ],
+      "cloudComposite": [
+       1,
+       1
+      ],
+      "lakes": [
+       1,
+       1
+      ],
+      "propInst": [
+       3,
+       3
+      ],
+      "premises": [
+       1158,
+       203
+      ],
+      "parked": [
+       358,
+       86
+      ],
+      "prop": [
+       138,
+       138
+      ],
+      "houses": [
+       27,
+       27
+      ],
+      "yard": [
+       1,
+       1
+      ],
+      "fence": [
+       2,
+       2
+      ],
+      "lots": [
+       3,
+       3
+      ],
+      "road": [
+       14,
+       11
+      ],
+      "poles": [
+       3,
+       3
+      ],
+      "rail": [
+       1,
+       1
+      ],
+      "pave": [
+       10,
+       8
+      ],
+      "roads": [
+       1,
+       1
+      ],
+      "tram": [
+       1,
+       1
+      ],
+      "carriage": [
+       4,
+       4
+      ],
+      "cabin": [
+       10,
+       10
+      ],
+      "animal": [
+       15,
+       14
+      ],
+      "life": [
+       13,
+       12
+      ],
+      "pavement": [
+       6,
+       5
+      ],
+      "rocks": [
+       7,
+       7
+      ],
+      "coverRing": [
+       5,
+       5
+      ],
+      "cover": [
+       20,
+       19
+      ],
+      "standCards": [
+       1,
+       1
+      ],
+      "contact": [
+       1,
+       1
+      ],
+      "LineSegments": [
+       1,
+       1
+      ],
+      "Points": [
+       1,
+       1
+      ],
+      "flownBakedIn": [
+       1,
+       1
+      ],
+      "craftStill": [
+       1,
+       1
+      ],
+      "flownBaked": [
+       1,
+       1
+      ],
+      "propDisc": [
+       1,
+       1
+      ],
+      "char": [
+       2,
+       2
+      ],
+      "pattern": [
+       42,
+       9
+      ]
+     },
+     "leaf": [
+      5,
+      4,
+      4
+     ]
+    }
+   },
+   "boot": {
+    "garage:scripts": {
+     "gl.bindTexture": 4,
+     "gl.texImage2D": 7,
+     "gl.texImage3D": 2,
+     "gl.calls": 39,
+     "bytes.texImage2D": 28,
+     "bytes.texImage3D": 8,
+     "draws.total": 0,
+     "world.terrainH": 3106,
+     "world.grHeight": 41714,
+     "wallMs": 3107
+    },
+    "garage:treeBins": {
+     "gl.calls": 0,
+     "draws.total": 0,
+     "wallMs": 56
+    },
+    "garage:aircraft": {
+     "gl.calls": 0,
+     "draws.total": 0,
+     "world.terrainH": 3105,
+     "world.grHeight": 588,
+     "wallMs": 1635
+    },
+    "garage:garage": {
+     "gl.bindTexture": 18,
+     "gl.texImage2D": 4,
+     "gl.bindFramebuffer": 32,
+     "gl.drawBuffers": 5,
+     "gl.bindBuffer": 458,
+     "gl.bufferData": 229,
+     "gl.useProgram": 6,
+     "gl.uniformMatrix4fv": 235,
+     "gl.uniform3f": 4,
+     "gl.uniform1f": 7,
+     "gl.uniformMatrix3fv": 36,
+     "gl.bindVertexArray": 116,
+     "gl.uniform1i": 2,
+     "gl.calls": 2080,
+     "bytes.bufferData": 1109044,
+     "bytes.uniforms": 16420,
+     "draws.other": 175,
+     "draws.total": 175,
+     "tris.other": 107592,
+     "links": 2,
+     "three.updateMatrixWorld": 3281,
+     "three.updateMatrix": 3363,
+     "three.frustumTests": 124,
+     "three.renders": 13,
+     "wallMs": 1151
+    },
+    "garage:editor": {
+     "gl.bindTexture": 6,
+     "gl.bindFramebuffer": 10,
+     "gl.bindBuffer": 840,
+     "gl.bufferData": 420,
+     "gl.useProgram": 2,
+     "gl.uniformMatrix4fv": 446,
+     "gl.uniform3f": 1,
+     "gl.uniform1f": 4,
+     "gl.uniformMatrix3fv": 171,
+     "gl.bindVertexArray": 166,
+     "gl.calls": 3541,
+     "bytes.bufferData": 35328656,
+     "bytes.uniforms": 34728,
+     "draws.other": 296,
+     "draws.total": 296,
+     "tris.other": 1675768,
+     "three.updateMatrixWorld": 2660,
+     "three.updateMatrix": 2681,
+     "three.frustumTests": 281,
+     "three.renders": 8,
+     "wallMs": 208
+    },
+    "garage:seed": {
+     "gl.calls": 0,
+     "draws.total": 0,
+     "three.updateMatrixWorld": 17655,
+     "three.updateMatrix": 22576,
+     "wallMs": 2509
+    },
+    "garage:world": {
+     "gl.bindTexture": 7997,
+     "gl.texImage2D": 8,
+     "gl.bindFramebuffer": 2063,
+     "gl.drawBuffers": 8,
+     "gl.bindBuffer": 1356,
+     "gl.bufferData": 513,
+     "gl.useProgram": 7007,
+     "gl.uniformMatrix4fv": 20880,
+     "gl.uniform3f": 10141,
+     "gl.uniform1f": 167,
+     "gl.uniformMatrix3fv": 10326,
+     "gl.bindVertexArray": 7189,
+     "gl.uniform1i": 34,
+     "gl.texSubImage2D": 114,
+     "gl.uniform4fv": 64,
+     "gl.uniform4f": 9,
+     "gl.readPixels": 104,
+     "gl.generateMipmap": 27,
+     "gl.uniform3fv": 2,
+     "gl.calls": 116531,
+     "bytes.bufferData": 227693304,
+     "bytes.texSubImage2D": 77734900,
+     "bytes.uniforms": 1835296,
+     "draws.other": 10491,
+     "draws.total": 10491,
+     "tris.other": 33197294,
+     "links": 13,
+     "house.ms0": 852,
+     "three.updateMatrixWorld": 78509,
+     "three.updateMatrix": 306758,
+     "three.frustumTests": 10473,
+     "world.terrainH": 3726458,
+     "world.grHeight": 3958184,
+     "three.renders": 6735,
+     "house.build0": 6,
+     "house.tris0": 233558,
+     "wallMs": 21831
+    },
+    "garage:town": {
+     "gl.bindTexture": 3,
+     "gl.texImage2D": 1,
+     "gl.bindFramebuffer": 8,
+     "gl.drawBuffers": 1,
+     "gl.bindBuffer": 96,
+     "gl.renderbufferStorageMultisample": 2,
+     "gl.calls": 767,
+     "draws.total": 0,
+     "links": 40,
+     "house.ms0": 2708,
+     "house.ms1": 529,
+     "three.updateMatrixWorld": 7566,
+     "three.updateMatrix": 9212,
+     "world.grHeight": 1,
+     "house.build0": 86,
+     "house.build1": 96,
+     "house.tris0": 1110634,
+     "house.tris1": 100540,
+     "wallMs": 8519
+    },
+    "garage:parking": {
+     "gl.calls": 0,
+     "draws.total": 0,
+     "three.updateMatrixWorld": 2550,
+     "three.updateMatrix": 3828,
+     "wallMs": 5549
+    },
+    "garage:trees": {
+     "gl.calls": 0,
+     "draws.total": 0,
+     "wallMs": 0
+    },
+    "garage:ring": {
+     "gl.calls": 0,
+     "draws.total": 0,
+     "three.updateMatrix": 806,
+     "world.terrainH": 695735,
+     "world.grHeight": 700817,
+     "wallMs": 1878
+    },
+    "garage:settle": {
+     "gl.bindTexture": 2292,
+     "gl.texImage2D": 3,
+     "gl.bindFramebuffer": 4042,
+     "gl.drawBuffers": 3,
+     "gl.bindBuffer": 815,
+     "gl.bufferData": 314,
+     "gl.useProgram": 3610,
+     "gl.uniformMatrix4fv": 19403,
+     "gl.uniform3f": 268,
+     "gl.uniform1f": 1494,
+     "gl.uniformMatrix3fv": 266,
+     "gl.bindVertexArray": 16483,
+     "gl.uniform1i": 12,
+     "gl.texSubImage2D": 307,
+     "gl.uniform4fv": 2293,
+     "gl.uniform4f": 2,
+     "gl.readPixels": 2,
+     "gl.generateMipmap": 58,
+     "gl.calls": 100253,
+     "bytes.bufferData": 19369728,
+     "bytes.texSubImage2D": 66187264,
+     "bytes.uniforms": 1407392,
+     "draws.other": 16483,
+     "draws.total": 16483,
+     "tris.other": 91245012,
+     "links": 22,
+     "three.updateMatrixWorld": 74287,
+     "three.updateMatrix": 85821,
+     "three.frustumTests": 1055,
+     "world.terrainH": 8879431,
+     "world.grHeight": 11073937,
+     "three.renders": 2742,
+     "wallMs": 40119
+    },
+    "garage:parked": {
+     "gl.calls": 0,
+     "draws.total": 0,
+     "three.updateMatrixWorld": 67679,
+     "three.updateMatrix": 181269,
+     "wallMs": 8440
+    },
+    "garage:snapshot": {
+     "gl.bindTexture": 2315,
+     "gl.texImage2D": 3,
+     "gl.bindFramebuffer": 18,
+     "gl.drawBuffers": 3,
+     "gl.bindBuffer": 5438,
+     "gl.bufferData": 1932,
+     "gl.useProgram": 780,
+     "gl.uniformMatrix4fv": 84,
+     "gl.uniform3f": 1438,
+     "gl.uniform1f": 4505,
+     "gl.uniformMatrix3fv": 30,
+     "gl.bindVertexArray": 1932,
+     "gl.uniform1i": 132,
+     "gl.texSubImage2D": 35,
+     "gl.uniform4fv": 25536,
+     "gl.uniform4f": 3061,
+     "gl.readPixels": 18,
+     "gl.generateMipmap": 33,
+     "gl.uniform3fv": 18,
+     "gl.uniform2f": 1738,
+     "gl.calls": 64483,
+     "bytes.bufferData": 98090736,
+     "bytes.texSubImage2D": 73138184,
+     "bytes.uniforms": 2585996,
+     "draws.other": 1932,
+     "draws.total": 1932,
+     "tris.other": 1619844,
+     "links": 18,
+     "three.updateMatrixWorld": 25240,
+     "three.updateMatrix": 134366,
+     "three.renders": 18,
+     "wallMs": 3727
+    },
+    "garage:bake": {
+     "gl.bindTexture": 851,
+     "gl.texImage2D": 2,
+     "gl.bindFramebuffer": 20,
+     "gl.drawBuffers": 2,
+     "gl.bindBuffer": 3344,
+     "gl.bufferData": 1226,
+     "gl.useProgram": 265,
+     "gl.uniformMatrix4fv": 596,
+     "gl.uniform3f": 791,
+     "gl.uniform1f": 2561,
+     "gl.uniformMatrix3fv": 6,
+     "gl.bindVertexArray": 1020,
+     "gl.uniform1i": 54,
+     "gl.texSubImage2D": 10,
+     "gl.uniform4fv": 14280,
+     "gl.uniform4f": 1755,
+     "gl.readPixels": 12,
+     "gl.generateMipmap": 10,
+     "gl.uniform3fv": 6,
+     "gl.uniform2f": 1126,
+     "gl.calls": 36150,
+     "bytes.bufferData": 145368264,
+     "bytes.texSubImage2D": 82837504,
+     "bytes.uniforms": 1482672,
+     "draws.other": 1020,
+     "draws.total": 1020,
+     "tris.other": 808650,
+     "links": 6,
+     "three.updateMatrixWorld": 1388,
+     "three.updateMatrix": 1376,
+     "three.renders": 12,
+     "wallMs": 13185
+    },
+    "garage:spec": {
+     "gl.bindTexture": 6,
+     "gl.bindFramebuffer": 10,
+     "gl.useProgram": 2,
+     "gl.uniformMatrix4fv": 445,
+     "gl.uniform3f": 1,
+     "gl.uniform1f": 4,
+     "gl.uniformMatrix3fv": 171,
+     "gl.bindVertexArray": 166,
+     "gl.calls": 1150,
+     "bytes.uniforms": 34664,
+     "draws.other": 296,
+     "draws.total": 296,
+     "tris.other": 1675768,
+     "links": 2,
+     "three.updateMatrixWorld": 7372,
+     "three.updateMatrix": 8584,
+     "three.frustumTests": 281,
+     "world.terrainH": 3105,
+     "world.grHeight": 2862,
+     "three.renders": 8,
+     "wallMs": 1816
+    },
+    "garage:restore": {
+     "gl.calls": 0,
+     "draws.total": 0,
+     "three.updateMatrixWorld": 777,
+     "three.updateMatrix": 1553,
+     "wallMs": 7
+    },
+    "garage:images": {
+     "gl.bindTexture": 4,
+     "gl.texImage2D": 1,
+     "gl.bindFramebuffer": 11,
+     "gl.drawBuffers": 1,
+     "gl.useProgram": 2,
+     "gl.bindVertexArray": 2,
+     "gl.uniform4fv": 2,
+     "gl.calls": 106,
+     "bytes.uniforms": 128,
+     "draws.other": 2,
+     "draws.total": 2,
+     "tris.other": 4,
+     "links": 4,
+     "three.updateMatrixWorld": 6,
+     "three.updateMatrix": 6,
+     "world.terrainH": 51,
+     "world.grHeight": 62,
+     "three.renders": 2,
+     "wallMs": 137
+    },
+    "garage:upload": {
+     "gl.bindTexture": 990,
+     "gl.texSubImage2D": 436,
+     "gl.generateMipmap": 415,
+     "gl.texSubImage3D": 6,
+     "gl.calls": 4930,
+     "bytes.texSubImage2D": 754620604,
+     "bytes.texSubImage3D": 150994944,
+     "draws.total": 0,
+     "wallMs": 54
+    },
+    "garage:worldCompile": {
+     "gl.bindTexture": 4,
+     "gl.bindFramebuffer": 15,
+     "gl.useProgram": 3,
+     "gl.uniformMatrix4fv": 66,
+     "gl.bindVertexArray": 48,
+     "gl.texSubImage2D": 1,
+     "gl.uniform4fv": 2,
+     "gl.calls": 1834,
+     "bytes.texSubImage2D": 4096,
+     "bytes.uniforms": 4352,
+     "draws.other": 48,
+     "draws.total": 48,
+     "tris.other": 276856,
+     "links": 145,
+     "three.updateMatrixWorld": 202,
+     "three.updateMatrix": 203,
+     "world.terrainH": 52,
+     "world.grHeight": 62,
+     "three.renders": 3,
+     "wallMs": 618
+    },
+    "garage:compile": {
+     "gl.bindTexture": 2432,
+     "gl.texImage2D": 20,
+     "gl.bindFramebuffer": 242,
+     "gl.drawBuffers": 20,
+     "gl.bindBuffer": 8187,
+     "gl.bufferData": 2353,
+     "gl.useProgram": 404,
+     "gl.uniformMatrix4fv": 26223,
+     "gl.uniform3f": 1858,
+     "gl.uniform1f": 2365,
+     "gl.uniformMatrix3fv": 5831,
+     "gl.bindVertexArray": 14058,
+     "gl.uniform1i": 337,
+     "gl.texSubImage2D": 254,
+     "gl.uniform4fv": 1999,
+     "gl.uniform4f": 114,
+     "gl.generateMipmap": 189,
+     "gl.uniform3fv": 35,
+     "gl.renderbufferStorageMultisample": 6,
+     "gl.uniform2f": 312,
+     "gl.uniform1iv": 70,
+     "gl.blitFramebuffer": 6,
+     "gl.calls": 102207,
+     "bytes.bufferData": 1499264,
+     "bytes.texSubImage2D": 390365184,
+     "bytes.uniforms": 2277416,
+     "draws.other": 2815,
+     "draws.shadow": 12810,
+     "draws.total": 15625,
+     "tris.other": 5729890,
+     "tris.shadow": 33834474,
+     "links": 83,
+     "three.updateMatrixWorld": 17138,
+     "three.updateMatrix": 17173,
+     "three.frustumTests": 34621,
+     "three.renders": 87,
+     "wallMs": 503
+    },
+    "garage:firstFrame": {
+     "gl.bindTexture": 2986,
+     "gl.texImage2D": 11,
+     "gl.bindFramebuffer": 214,
+     "gl.drawBuffers": 11,
+     "gl.bindBuffer": 12069,
+     "gl.bufferData": 2341,
+     "gl.useProgram": 668,
+     "gl.uniformMatrix4fv": 35855,
+     "gl.uniform3f": 2280,
+     "gl.uniform1f": 1729,
+     "gl.uniformMatrix3fv": 8369,
+     "gl.bindVertexArray": 20426,
+     "gl.uniform1i": 303,
+     "gl.texSubImage2D": 1,
+     "gl.uniform4fv": 5765,
+     "gl.uniform4f": 454,
+     "gl.generateMipmap": 12,
+     "gl.uniform3fv": 9,
+     "gl.renderbufferStorageMultisample": 8,
+     "gl.uniform2f": 401,
+     "gl.uniform1iv": 18,
+     "gl.blitFramebuffer": 9,
+     "gl.calls": 141975,
+     "bytes.bufferData": 10479406,
+     "bytes.texSubImage2D": 6400,
+     "bytes.uniforms": 3477632,
+     "draws.other": 4630,
+     "draws.shadow": 17890,
+     "draws.total": 22520,
+     "tris.other": 6716018,
+     "tris.shadow": 41480389,
+     "links": 24,
+     "three.updateMatrixWorld": 17474,
+     "three.updateMatrix": 18163,
+     "cb.onBeforeRender": 2,
+     "three.frustumTests": 43591,
+     "world.terrainH": 3,
+     "world.grHeight": 8,
+     "three.renders": 75,
+     "wallMs": 466
+    },
+    "garage:frames": {
+     "gl.bindTexture": 6379,
+     "gl.texImage2D": 2,
+     "gl.bindFramebuffer": 158,
+     "gl.drawBuffers": 2,
+     "gl.bindBuffer": 15410,
+     "gl.bufferData": 5854,
+     "gl.useProgram": 1291,
+     "gl.uniformMatrix4fv": 8615,
+     "gl.uniform3f": 5075,
+     "gl.uniform1f": 5022,
+     "gl.uniformMatrix3fv": 2124,
+     "gl.bindVertexArray": 7648,
+     "gl.uniform1i": 830,
+     "gl.texSubImage2D": 702,
+     "gl.uniform4fv": 14883,
+     "gl.uniform4f": 1897,
+     "gl.generateMipmap": 8,
+     "gl.uniform3fv": 85,
+     "gl.uniform2f": 975,
+     "gl.uniform1iv": 117,
+     "gl.blitFramebuffer": 6,
+     "gl.uniform1fv": 128,
+     "gl.bufferSubData": 8,
+     "gl.calls": 123839,
+     "bytes.bufferData": 392894342,
+     "bytes.texSubImage2D": 10202204,
+     "bytes.bufferSubData": 512,
+     "bytes.uniforms": 2388544,
+     "draws.other": 3993,
+     "draws.shadow": 3842,
+     "draws.total": 7835,
+     "tris.other": 108868797,
+     "tris.shadow": 20537664,
+     "links": 1,
+     "three.updateMatrixWorld": 49729,
+     "three.updateMatrix": 13235,
+     "cb.onBeforeRender": 6,
+     "cb.onAfterRender": 6,
+     "three.frustumTests": 15658,
+     "world.terrainH": 5976,
+     "world.grHeight": 5630,
+     "three.renders": 87,
+     "wallMs": 1120
+    },
+    "garage:craft": {
+     "gl.bindFramebuffer": 10,
+     "gl.calls": 935,
+     "draws.total": 0,
+     "links": 83,
+     "three.updateMatrixWorld": 776,
+     "three.updateMatrix": 782,
+     "wallMs": 278
+    },
+    "garage:recheck": {
+     "gl.calls": 0,
+     "draws.total": 0,
+     "three.updateMatrixWorld": 776,
+     "three.updateMatrix": 776,
+     "wallMs": 19
+    },
+    "garage:landing": {
+     "gl.bindTexture": 3362,
+     "gl.bindFramebuffer": 117,
+     "gl.bindBuffer": 8359,
+     "gl.useProgram": 783,
+     "gl.uniformMatrix4fv": 29871,
+     "gl.uniform3f": 1224,
+     "gl.uniform1f": 2142,
+     "gl.uniformMatrix3fv": 7621,
+     "gl.bindVertexArray": 19617,
+     "gl.uniform1i": 413,
+     "gl.texSubImage2D": 3,
+     "gl.uniform4fv": 11199,
+     "gl.uniform4f": 955,
+     "gl.generateMipmap": 6,
+     "gl.uniform2f": 769,
+     "gl.blitFramebuffer": 9,
+     "gl.calls": 128302,
+     "bytes.texSubImage2D": 19200,
+     "bytes.uniforms": 3679208,
+     "draws.other": 6372,
+     "draws.shadow": 15240,
+     "draws.total": 21612,
+     "tris.other": 7964544,
+     "tris.shadow": 22937745,
+     "three.updateMatrixWorld": 8916,
+     "three.updateMatrix": 11511,
+     "cb.onBeforeRender": 6,
+     "three.frustumTests": 27810,
+     "world.grHeight": 15,
+     "three.renders": 42,
+     "wallMs": 326
+    },
+    "rollout:click": {
+     "gl.bindTexture": 317409,
+     "gl.bindFramebuffer": 14079,
+     "gl.bindBuffer": 12146,
+     "gl.bufferData": 8,
+     "gl.useProgram": 72078,
+     "gl.uniformMatrix4fv": 2191067,
+     "gl.uniform3f": 344565,
+     "gl.uniform1f": 86475,
+     "gl.uniformMatrix3fv": 587497,
+     "gl.bindVertexArray": 1191292,
+     "gl.uniform1i": 15001,
+     "gl.texSubImage2D": 1809,
+     "gl.uniform4fv": 386451,
+     "gl.uniform4f": 13514,
+     "gl.generateMipmap": 726,
+     "gl.uniform3fv": 51,
+     "gl.uniform2f": 14852,
+     "gl.uniform1iv": 102,
+     "gl.blitFramebuffer": 1083,
+     "gl.bufferSubData": 6501,
+     "gl.calls": 7058923,
+     "bytes.bufferData": 30176,
+     "bytes.texSubImage2D": 4960256,
+     "bytes.bufferSubData": 1331309088,
+     "bytes.uniforms": 231790892,
+     "draws.other": 396051,
+     "draws.shadow": 903461,
+     "draws.total": 1299512,
+     "tris.other": 747325734,
+     "tris.shadow": 2624013267,
+     "three.updateMatrixWorld": 1054922,
+     "three.updateMatrix": 1368484,
+     "three.frustumTests": 2056978,
+     "world.terrainH": 3288,
+     "world.grHeight": 2941,
+     "three.renders": 5054,
+     "wallMs": 30326
+    }
+   },
+   "selftest": {
+    "a_onBeforeRender_x100": {
+     "red": 10,
+     "rows": [
+      "cb.onBeforeRender 1 -> 101"
+     ]
+    },
+    "b_uniformPerFrame_x1943": {
+     "red": 10,
+     "rows": [
+      "gl.uniform1f 664 -> 680",
+      "gl.uniform3f 214.5 -> 361.5",
+      "gl.uniform4fv 3179 -> 3270"
+     ]
+    },
+    "c_matrixAutoUpdate_x13376": {
+     "red": 12,
+     "rows": [
+      "three.updateMatrix 3896 -> 9970"
+     ]
+    }
+   },
+   "mem": {
+    "rollout": {
+     "heapUsed": 786.6,
+     "arrayBuffers": 2189.4,
+     "external": 2191,
+     "rss": 3434.7
+    },
+    "end": {
+     "heapUsed": 790.6,
+     "arrayBuffers": 2201.7,
+     "external": 2203.2,
+     "rss": 3435.9
+    }
+   },
+   "programsTotal": 407,
+   "wall": {
+    "garage": 117300,
+    "rollout": 30326,
+    "total": 159786
+   },
+   "errors": [
+    "impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: cedar_tree.glb|Cedar_LOD0 stand sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: cedar_tree.glb|Cedar_LOD0 snag sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: fir_tree_georgeous.glb|Fir01_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: fir_tree_georgeous.glb|Fir01_LOD0 stand sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: fir_tree_georgeous.glb|Fir01_LOD0 snag sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: larch_tree.glb|Larch_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: larch_tree.glb|Larch_LOD0 stand sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: larch_tree.glb|Larch_LOD0 snag sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: realistic_fir_trees_pack_lods_gameready.glb|Christmas tree rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: realistic_fir_trees_pack_lods_gameready.glb|Christmas tree stand sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: realistic_fir_trees_pack_lods_gameready.glb|Christmas tree snag sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: realistic_fir_trees_pack_lods_gameready.glb|Christmas tree_2 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: realistic_fir_trees_pack_lods_gameready.glb|Christmas tree_2 stand sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: realistic_fir_trees_pack_lods_gameready.glb|Christmas tree_2 snag sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: spruce_tree.glb|Spruce_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)"
+   ],
+   "errorsN": 53
+  },
+  "cessna": {
+   "build": "cessna",
+   "health": {
+    "premises": true,
+    "townCut": 231,
+    "raster": true,
+    "world": "jolene",
+    "depth": "reversed",
+    "gfx": {
+     "preset": "gamer",
+     "shadows": "full"
+    },
+    "thrown": []
+   },
+   "release": {
+    "n": 4,
+    "big": 4,
+    "heldAfterRollout": 0,
+    "classWeights": false,
+    "rederived": 4,
+    "heldAfterRestore": 4,
+    "heldAfterReupload": 0
+   },
+   "frames": 12,
+   "warm": 6,
+   "views": {
+    "stand": {
+     "gl.bindTexture": 1271.5,
+     "gl.bindFramebuffer": 24.5,
+     "gl.bindBuffer": 55,
+     "gl.bufferData": 31,
+     "gl.useProgram": 299,
+     "gl.uniformMatrix4fv": 2131.5,
+     "gl.uniform3f": 216.5,
+     "gl.uniform1f": 674,
+     "gl.uniformMatrix3fv": 550,
+     "gl.bindVertexArray": 1576.5,
+     "gl.uniform1i": 18,
+     "gl.texSubImage2D": 116.5,
+     "gl.uniform4fv": 3191,
+     "gl.uniform4f": 441,
+     "gl.uniform2f": 178,
+     "gl.uniform1iv": 6,
+     "gl.blitFramebuffer": 1,
+     "gl.uniform1fv": 24,
+     "gl.bufferSubData": 2,
+     "gl.calls": 14758.5,
+     "bytes.bufferData": 116688,
+     "bytes.texSubImage2D": 482400,
+     "bytes.bufferSubData": 544,
+     "bytes.uniforms": 542672,
+     "draws.other": 19,
+     "draws.shadow": 528,
+     "draws.main": 1155,
+     "draws.total": 1694,
+     "tris.other": 38,
+     "tris.shadow": 2626722.5,
+     "tris.main": 16741954,
+     "three.updateMatrixWorld": 9649.5,
+     "three.updateMatrix": 5257,
+     "cb.onBeforeRender": 1,
+     "cb.onAfterRender": 1,
+     "three.frustumTests": 2595,
+     "world.terrainH": 73,
+     "world.grHeight": 15,
+     "three.renders": 20,
+     "programs": 113
+    },
+    "taxi": {
+     "gl.bindTexture": 1165.5,
+     "gl.bindFramebuffer": 24,
+     "gl.bindBuffer": 26,
+     "gl.bufferData": 21.5,
+     "gl.useProgram": 244.5,
+     "gl.uniformMatrix4fv": 1948.5,
+     "gl.uniform3f": 178.5,
+     "gl.uniform1f": 568,
+     "gl.uniformMatrix3fv": 448.5,
+     "gl.bindVertexArray": 1225,
+     "gl.uniform1i": 14,
+     "gl.texSubImage2D": 161,
+     "gl.uniform4fv": 2778,
+     "gl.uniform4f": 394,
+     "gl.uniform2f": 151,
+     "gl.uniform1iv": 6,
+     "gl.blitFramebuffer": 1,
+     "gl.uniform1fv": 24,
+     "gl.bufferSubData": 2,
+     "gl.calls": 12847,
+     "bytes.bufferData": 95262,
+     "bytes.texSubImage2D": 495712,
+     "bytes.bufferSubData": 544,
+     "bytes.uniforms": 479788,
+     "draws.other": 14,
+     "draws.shadow": 240,
+     "draws.main": 1080.5,
+     "draws.total": 1333.5,
+     "tris.other": 28,
+     "tris.shadow": 2479829.5,
+     "tris.main": 13015211,
+     "three.updateMatrixWorld": 9723,
+     "three.updateMatrix": 5278.5,
+     "cb.onBeforeRender": 1,
+     "cb.onAfterRender": 1,
+     "three.frustumTests": 2348,
+     "world.terrainH": 74,
+     "world.grHeight": 47,
+     "three.renders": 15,
+     "programs": 97.5,
+     "pose": [
+      263.5,
+      727.6,
+      0.716,
+      "route 0.6 m off"
+     ]
+    }
+   },
+   "craft": {
+    "stand": {
+     "meshes": 176,
+     "draws": {
+      "main": 90,
+      "shadow": 57,
+      "other": 0
+     },
+     "skinnedDraws": 16,
+     "materials": 67,
+     "programs": 14,
+     "byMaterial": [
+      [
+       "MeshStandardMaterial",
+       55
+      ],
+      [
+       "MeshPhysicalMaterial",
+       4
+      ],
+      [
+       "char:ch42:Ch42_Hair",
+       1
+      ],
+      [
+       "char:ch42:Ch42_Body",
+       1
+      ],
+      [
+       "char:ch22:Ch22_body",
+       1
+      ],
+      [
+       "char:ch22:Ch22_hair",
+       1
+      ],
+      [
+       "flown:baked",
+       1
+      ],
+      [
+       "flown:baked:in",
+       1
+      ],
+      [
+       "MeshBasicMaterial",
+       1
+      ],
+      [
+       "ShaderMaterial",
+       1
+      ]
+     ]
+    },
+    "taxi": {
+     "meshes": 176,
+     "draws": {
+      "main": 90,
+      "shadow": 38,
+      "other": 0
+     },
+     "skinnedDraws": 16,
+     "materials": 67,
+     "programs": 14,
+     "byMaterial": [
+      [
+       "MeshStandardMaterial",
+       55
+      ],
+      [
+       "MeshPhysicalMaterial",
+       4
+      ],
+      [
+       "char:ch42:Ch42_Hair",
+       1
+      ],
+      [
+       "char:ch42:Ch42_Body",
+       1
+      ],
+      [
+       "char:ch22:Ch22_body",
+       1
+      ],
+      [
+       "char:ch22:Ch22_hair",
+       1
+      ],
+      [
+       "flown:baked",
+       1
+      ],
+      [
+       "flown:baked:in",
+       1
+      ],
+      [
+       "MeshBasicMaterial",
+       1
+      ],
+      [
+       "ShaderMaterial",
+       1
+      ]
+     ]
+    },
+    "bake": {
+     "hit": false,
+     "t": {
+      "read": 0,
+      "thread": "page",
+      "unwrap": 0,
+      "uvs": 0,
+      "compile": 0,
+      "render": 4,
+      "renderMain": 0,
+      "dilate": 0,
+      "mips": 20
+     },
+     "S": 2048,
+     "bytes": 134217720,
+     "groups": 111,
+     "verts": 596310,
+     "tris": 198770,
+     "split": 0,
+     "charts": 12807,
+     "axis": 277,
+     "fill": 0.484,
+     "cm": 0.82,
+     "cov": 1,
+     "cc": true,
+     "sets": {
+      "ext": {
+       "hit": false,
+       "t": {
+        "read": 0,
+        "thread": "page",
+        "unwrap": 0,
+        "uvs": 0,
+        "compile": 0,
+        "render": 4,
+        "renderMain": 0,
+        "dilate": 0,
+        "mips": 20
+       },
+       "S": 2048,
+       "bytes": 67108860,
+       "groups": 111,
+       "verts": 596310,
+       "tris": 198770,
+       "split": 0,
+       "charts": 12807,
+       "axis": 277,
+       "fill": 0.484,
+       "cm": 0.82,
+       "cov": 1,
+       "cc": true
+      },
+      "in": {
+       "hit": false,
+       "t": {
+        "read": 0,
+        "thread": "page",
+        "unwrap": 0,
+        "uvs": 0,
+        "compile": 0,
+        "render": 4,
+        "renderMain": 0,
+        "dilate": 0,
+        "mips": 20
+       },
+       "S": 2048,
+       "bytes": 67108860,
+       "groups": 71,
+       "verts": 400338,
+       "tris": 133446,
+       "split": 0,
+       "charts": 6885,
+       "axis": 403,
+       "fill": 0.73,
+       "cm": 0.7,
+       "cov": 1,
+       "cc": true
+      }
+     },
+     "total": 50
+    }
+   },
+   "detail": {
+    "stand": {
+     "main": {
+      "Mesh": 290,
+      "char": 12,
+      "coverRing": 32,
+      "standCards": 100,
+      "flownBaked": 3,
+      "flownBakedIn": 4,
+      "premises": 92,
+      "poles": 39,
+      "cabin": 18,
+      "prop": 174,
+      "roads": 4,
+      "rail": 5,
+      "tram": 6,
+      "carriage": 8,
+      "animal": 30,
+      "fence": 8,
+      "lots": 21,
+      "houses": 33,
+      "propInst": 7,
+      "life": 10,
+      "parked": 145,
+      "pattern": 8,
+      "lakes": 1,
+      "propDisc": 1,
+      "pavement": 6,
+      "pave": 8,
+      "road": 14,
+      "yard": 2,
+      "contact": 1
+     },
+     "shadow": {
+      "Mesh": 67,
+      "houses": 6,
+      "poles": 2,
+      "flownBakedIn": 4,
+      "flownBaked": 4,
+      "propInst": 7,
+      "parked": 127,
+      "prop": 8,
+      "animal": 30,
+      "life": 9
+     },
+     "mats": {
+      "uuid": 451,
+      "sig": 301,
+      "byFam": {
+       "Mesh": [
+        83,
+        56
+       ],
+       "char": [
+        4,
+        4
+       ],
+       "coverRing": [
+        5,
+        5
+       ],
+       "standCards": [
+        1,
+        1
+       ],
+       "flownBaked": [
+        1,
+        1
+       ],
+       "flownBakedIn": [
+        1,
+        1
+       ],
+       "premises": [
+        42,
+        16
+       ],
+       "poles": [
+        3,
+        3
+       ],
+       "cabin": [
+        10,
+        10
+       ],
+       "prop": [
+        83,
+        83
+       ],
+       "roads": [
+        1,
+        1
+       ],
+       "rail": [
+        1,
+        1
+       ],
+       "tram": [
+        1,
+        1
+       ],
+       "carriage": [
+        4,
+        4
+       ],
+       "animal": [
+        2,
+        2
+       ],
+       "fence": [
+        2,
+        2
+       ],
+       "lots": [
+        3,
+        3
+       ],
+       "houses": [
+        21,
+        21
+       ],
+       "propInst": [
+        3,
+        3
+       ],
+       "life": [
+        10,
+        10
+       ],
+       "parked": [
+        144,
+        72
+       ],
+       "pattern": [
+        8,
+        1
+       ],
+       "lakes": [
+        1,
+        1
+       ],
+       "propDisc": [
+        1,
+        1
+       ],
+       "pavement": [
+        6,
+        5
+       ],
+       "pave": [
+        8,
+        8
+       ],
+       "road": [
+        14,
+        11
+       ],
+       "yard": [
+        1,
+        1
+       ],
+       "contact": [
+        1,
+        1
+       ]
+      },
+      "leaf": [
+       1,
+       1,
+       1
+      ]
+     },
+     "names": null
+    },
+    "taxi": {
+     "main": {
+      "Mesh": 288,
+      "char": 12,
+      "coverRing": 32,
+      "standCards": 100,
+      "flownBaked": 3,
+      "flownBakedIn": 4,
+      "premises": 83,
+      "poles": 29,
+      "cabin": 18,
+      "roads": 3,
+      "rail": 5,
+      "tram": 6,
+      "carriage": 8,
+      "prop": 158,
+      "animal": 30,
+      "lots": 20,
+      "fence": 6,
+      "houses": 10,
+      "propInst": 7,
+      "parked": 129,
+      "life": 1,
+      "pattern": 8,
+      "lakes": 1,
+      "propDisc": 1,
+      "pavement": 6,
+      "pave": 6,
+      "road": 13,
+      "yard": 2,
+      "contact": 1,
+      "cloudComposite": 1
+     },
+     "shadow": {
+      "Mesh": 79,
+      "propInst": 14,
+      "prop": 48,
+      "parked": 131,
+      "poles": 3,
+      "animal": 60,
+      "flownBakedIn": 6,
+      "flownBaked": 6
+     },
+     "mats": {
+      "uuid": 376,
+      "sig": 249,
+      "byFam": {
+       "Mesh": [
+        75,
+        48
+       ],
+       "char": [
+        4,
+        4
+       ],
+       "coverRing": [
+        5,
+        5
+       ],
+       "standCards": [
+        1,
+        1
+       ],
+       "flownBaked": [
+        1,
+        1
+       ],
+       "flownBakedIn": [
+        1,
+        1
+       ],
+       "premises": [
+        38,
+        12
+       ],
+       "poles": [
+        3,
+        3
+       ],
+       "cabin": [
+        10,
+        10
+       ],
+       "roads": [
+        1,
+        1
+       ],
+       "rail": [
+        1,
+        1
+       ],
+       "tram": [
+        1,
+        1
+       ],
+       "carriage": [
+        4,
+        4
+       ],
+       "prop": [
+        66,
+        66
+       ],
+       "animal": [
+        2,
+        2
+       ],
+       "lots": [
+        3,
+        3
+       ],
+       "fence": [
+        2,
+        2
+       ],
+       "houses": [
+        1,
+        1
+       ],
+       "propInst": [
+        3,
+        3
+       ],
+       "parked": [
+        128,
+        65
+       ],
+       "life": [
+        1,
+        1
+       ],
+       "pattern": [
+        8,
+        1
+       ],
+       "lakes": [
+        1,
+        1
+       ],
+       "propDisc": [
+        1,
+        1
+       ],
+       "pavement": [
+        6,
+        5
+       ],
+       "pave": [
+        6,
+        6
+       ],
+       "road": [
+        13,
+        11
+       ],
+       "yard": [
+        1,
+        1
+       ],
+       "contact": [
+        1,
+        1
+       ],
+       "cloudComposite": [
+        1,
+        1
+       ]
+      },
+      "leaf": [
+       1,
+       1,
+       1
+      ]
+     },
+     "names": null
+    },
+    "scene": {
+     "uuid": 1951,
+     "sig": 612,
+     "byFam": {
+      "Mesh": [
+       129,
+       96
+      ],
+      "cloudComposite": [
+       1,
+       1
+      ],
+      "lakes": [
+       1,
+       1
+      ],
+      "propInst": [
+       3,
+       3
+      ],
+      "premises": [
+       1158,
+       203
+      ],
+      "parked": [
+       358,
+       86
+      ],
+      "prop": [
+       138,
+       138
+      ],
+      "houses": [
+       27,
+       27
+      ],
+      "yard": [
+       1,
+       1
+      ],
+      "fence": [
+       2,
+       2
+      ],
+      "lots": [
+       3,
+       3
+      ],
+      "road": [
+       14,
+       11
+      ],
+      "poles": [
+       3,
+       3
+      ],
+      "rail": [
+       1,
+       1
+      ],
+      "pave": [
+       10,
+       8
+      ],
+      "roads": [
+       1,
+       1
+      ],
+      "tram": [
+       1,
+       1
+      ],
+      "carriage": [
+       4,
+       4
+      ],
+      "cabin": [
+       10,
+       10
+      ],
+      "animal": [
+       15,
+       14
+      ],
+      "life": [
+       13,
+       12
+      ],
+      "pavement": [
+       6,
+       5
+      ],
+      "rocks": [
+       7,
+       7
+      ],
+      "coverRing": [
+       5,
+       5
+      ],
+      "cover": [
+       20,
+       19
+      ],
+      "standCards": [
+       1,
+       1
+      ],
+      "contact": [
+       1,
+       1
+      ],
+      "LineSegments": [
+       1,
+       1
+      ],
+      "Points": [
+       1,
+       1
+      ],
+      "flownBakedIn": [
+       1,
+       1
+      ],
+      "craftStill": [
+       1,
+       1
+      ],
+      "flownBaked": [
+       1,
+       1
+      ],
+      "propDisc": [
+       1,
+       1
+      ],
+      "char": [
+       4,
+       4
+      ],
+      "pattern": [
+       44,
+       9
+      ]
+     },
+     "leaf": [
+      5,
+      4,
+      4
+     ]
+    }
+   },
+   "boot": {
+    "garage:scripts": {
+     "gl.bindTexture": 4,
+     "gl.texImage2D": 7,
+     "gl.texImage3D": 2,
+     "gl.calls": 39,
+     "bytes.texImage2D": 28,
+     "bytes.texImage3D": 8,
+     "draws.total": 0,
+     "world.terrainH": 3106,
+     "world.grHeight": 41714,
+     "wallMs": 3086
+    },
+    "garage:treeBins": {
+     "gl.calls": 0,
+     "draws.total": 0,
+     "wallMs": 43
+    },
+    "garage:aircraft": {
+     "gl.calls": 0,
+     "draws.total": 0,
+     "world.terrainH": 3121,
+     "world.grHeight": 716,
+     "wallMs": 1975
+    },
+    "garage:garage": {
+     "gl.bindTexture": 18,
+     "gl.texImage2D": 4,
+     "gl.bindFramebuffer": 32,
+     "gl.drawBuffers": 5,
+     "gl.bindBuffer": 458,
+     "gl.bufferData": 229,
+     "gl.useProgram": 6,
+     "gl.uniformMatrix4fv": 235,
+     "gl.uniform3f": 4,
+     "gl.uniform1f": 7,
+     "gl.uniformMatrix3fv": 36,
+     "gl.bindVertexArray": 116,
+     "gl.uniform1i": 2,
+     "gl.calls": 2080,
+     "bytes.bufferData": 1109044,
+     "bytes.uniforms": 16420,
+     "draws.other": 175,
+     "draws.total": 175,
+     "tris.other": 107592,
+     "links": 2,
+     "three.updateMatrixWorld": 3281,
+     "three.updateMatrix": 3363,
+     "three.frustumTests": 124,
+     "three.renders": 13,
+     "wallMs": 1031
+    },
+    "garage:editor": {
+     "gl.bindTexture": 6,
+     "gl.bindFramebuffer": 10,
+     "gl.bindBuffer": 840,
+     "gl.bufferData": 420,
+     "gl.useProgram": 2,
+     "gl.uniformMatrix4fv": 446,
+     "gl.uniform3f": 1,
+     "gl.uniform1f": 4,
+     "gl.uniformMatrix3fv": 171,
+     "gl.bindVertexArray": 166,
+     "gl.calls": 3541,
+     "bytes.bufferData": 35328656,
+     "bytes.uniforms": 34728,
+     "draws.other": 296,
+     "draws.total": 296,
+     "tris.other": 1675768,
+     "three.updateMatrixWorld": 2660,
+     "three.updateMatrix": 2681,
+     "three.frustumTests": 281,
+     "three.renders": 8,
+     "wallMs": 200
+    },
+    "garage:seed": {
+     "gl.calls": 0,
+     "draws.total": 0,
+     "three.updateMatrixWorld": 25377,
+     "three.updateMatrix": 33747,
+     "wallMs": 2987
+    },
+    "garage:world": {
+     "gl.bindTexture": 7991,
+     "gl.texImage2D": 8,
+     "gl.bindFramebuffer": 2053,
+     "gl.drawBuffers": 8,
+     "gl.bindBuffer": 1356,
+     "gl.bufferData": 513,
+     "gl.useProgram": 7005,
+     "gl.uniformMatrix4fv": 20435,
+     "gl.uniform3f": 10140,
+     "gl.uniform1f": 163,
+     "gl.uniformMatrix3fv": 10155,
+     "gl.bindVertexArray": 7023,
+     "gl.uniform1i": 34,
+     "gl.texSubImage2D": 114,
+     "gl.uniform4fv": 64,
+     "gl.uniform4f": 9,
+     "gl.readPixels": 104,
+     "gl.generateMipmap": 27,
+     "gl.uniform3fv": 2,
+     "gl.calls": 115403,
+     "bytes.bufferData": 227693304,
+     "bytes.texSubImage2D": 77734900,
+     "bytes.uniforms": 1800632,
+     "draws.other": 10195,
+     "draws.total": 10195,
+     "tris.other": 31521526,
+     "links": 13,
+     "house.ms0": 815,
+     "three.updateMatrixWorld": 99927,
+     "three.updateMatrix": 424052,
+     "three.frustumTests": 10192,
+     "world.terrainH": 3723353,
+     "world.grHeight": 3957345,
+     "three.renders": 6727,
+     "house.build0": 6,
+     "house.tris0": 233558,
+     "wallMs": 24341
+    },
+    "garage:town": {
+     "gl.bindTexture": 3,
+     "gl.texImage2D": 1,
+     "gl.bindFramebuffer": 8,
+     "gl.drawBuffers": 1,
+     "gl.bindBuffer": 96,
+     "gl.renderbufferStorageMultisample": 2,
+     "gl.calls": 767,
+     "draws.total": 0,
+     "links": 40,
+     "house.ms0": 2675,
+     "house.ms1": 517,
+     "three.updateMatrixWorld": 7566,
+     "three.updateMatrix": 9212,
+     "world.grHeight": 1,
+     "house.build0": 86,
+     "house.build1": 96,
+     "house.tris0": 1110634,
+     "house.tris1": 100540,
+     "wallMs": 8271
+    },
+    "garage:parking": {
+     "gl.calls": 0,
+     "draws.total": 0,
+     "three.updateMatrixWorld": 4290,
+     "three.updateMatrix": 6840,
+     "wallMs": 8784
+    },
+    "garage:trees": {
+     "gl.calls": 0,
+     "draws.total": 0,
+     "wallMs": 0
+    },
+    "garage:ring": {
+     "gl.calls": 0,
+     "draws.total": 0,
+     "three.updateMatrix": 806,
+     "world.terrainH": 695735,
+     "world.grHeight": 700817,
+     "wallMs": 1919
+    },
+    "garage:settle": {
+     "gl.bindTexture": 2292,
+     "gl.texImage2D": 3,
+     "gl.bindFramebuffer": 4042,
+     "gl.drawBuffers": 3,
+     "gl.bindBuffer": 815,
+     "gl.bufferData": 314,
+     "gl.useProgram": 3610,
+     "gl.uniformMatrix4fv": 19403,
+     "gl.uniform3f": 268,
+     "gl.uniform1f": 1494,
+     "gl.uniformMatrix3fv": 266,
+     "gl.bindVertexArray": 16483,
+     "gl.uniform1i": 12,
+     "gl.texSubImage2D": 307,
+     "gl.uniform4fv": 2293,
+     "gl.uniform4f": 2,
+     "gl.readPixels": 2,
+     "gl.generateMipmap": 58,
+     "gl.calls": 100253,
+     "bytes.bufferData": 19369728,
+     "bytes.texSubImage2D": 66187264,
+     "bytes.uniforms": 1407392,
+     "draws.other": 16483,
+     "draws.total": 16483,
+     "tris.other": 91245012,
+     "links": 22,
+     "three.updateMatrixWorld": 74287,
+     "three.updateMatrix": 85821,
+     "three.frustumTests": 1055,
+     "world.terrainH": 8879431,
+     "world.grHeight": 11073937,
+     "three.renders": 2742,
+     "wallMs": 40674
+    },
+    "garage:parked": {
+     "gl.calls": 0,
+     "draws.total": 0,
+     "three.updateMatrixWorld": 81754,
+     "three.updateMatrix": 240950,
+     "wallMs": 8162
+    },
+    "garage:snapshot": {
+     "gl.bindTexture": 2315,
+     "gl.texImage2D": 3,
+     "gl.bindFramebuffer": 18,
+     "gl.drawBuffers": 3,
+     "gl.bindBuffer": 5438,
+     "gl.bufferData": 1932,
+     "gl.useProgram": 780,
+     "gl.uniformMatrix4fv": 84,
+     "gl.uniform3f": 1438,
+     "gl.uniform1f": 4505,
+     "gl.uniformMatrix3fv": 30,
+     "gl.bindVertexArray": 1932,
+     "gl.uniform1i": 132,
+     "gl.texSubImage2D": 35,
+     "gl.uniform4fv": 25536,
+     "gl.uniform4f": 3061,
+     "gl.readPixels": 18,
+     "gl.generateMipmap": 33,
+     "gl.uniform3fv": 18,
+     "gl.uniform2f": 1738,
+     "gl.calls": 64483,
+     "bytes.bufferData": 92161800,
+     "bytes.texSubImage2D": 73138184,
+     "bytes.uniforms": 2585996,
+     "draws.other": 1932,
+     "draws.total": 1932,
+     "tris.other": 1536030,
+     "links": 18,
+     "three.updateMatrixWorld": 38297,
+     "three.updateMatrix": 193183,
+     "three.renders": 18,
+     "wallMs": 3970
+    },
+    "garage:bake": {
+     "gl.bindTexture": 935,
+     "gl.texImage2D": 2,
+     "gl.bindFramebuffer": 20,
+     "gl.drawBuffers": 2,
+     "gl.bindBuffer": 3584,
+     "gl.bufferData": 1314,
+     "gl.useProgram": 360,
+     "gl.uniformMatrix4fv": 704,
+     "gl.uniform3f": 820,
+     "gl.uniform1f": 2781,
+     "gl.uniformMatrix3fv": 6,
+     "gl.bindVertexArray": 1092,
+     "gl.uniform1i": 54,
+     "gl.texSubImage2D": 11,
+     "gl.uniform4fv": 15288,
+     "gl.uniform4f": 1818,
+     "gl.readPixels": 12,
+     "gl.generateMipmap": 11,
+     "gl.uniform3fv": 6,
+     "gl.uniform2f": 1172,
+     "gl.calls": 38764,
+     "bytes.bufferData": 156429024,
+     "bytes.texSubImage2D": 83886080,
+     "bytes.uniforms": 1590108,
+     "draws.other": 1092,
+     "draws.total": 1092,
+     "tris.other": 996648,
+     "links": 6,
+     "three.updateMatrixWorld": 1826,
+     "three.updateMatrix": 2238,
+     "three.renders": 12,
+     "wallMs": 12878
+    },
+    "garage:spec": {
+     "gl.bindTexture": 6,
+     "gl.bindFramebuffer": 10,
+     "gl.useProgram": 2,
+     "gl.uniformMatrix4fv": 445,
+     "gl.uniform3f": 1,
+     "gl.uniform1f": 4,
+     "gl.uniformMatrix3fv": 171,
+     "gl.bindVertexArray": 166,
+     "gl.calls": 1153,
+     "bytes.uniforms": 34664,
+     "draws.other": 296,
+     "draws.total": 296,
+     "tris.other": 1675768,
+     "links": 2,
+     "three.updateMatrixWorld": 9597,
+     "three.updateMatrix": 11406,
+     "three.frustumTests": 281,
+     "world.terrainH": 3121,
+     "world.grHeight": 2878,
+     "three.renders": 8,
+     "wallMs": 2299
+    },
+    "garage:restore": {
+     "gl.calls": 0,
+     "draws.total": 0,
+     "three.updateMatrixWorld": 2271,
+     "three.updateMatrix": 3406,
+     "wallMs": 16
+    },
+    "garage:images": {
+     "gl.bindTexture": 4,
+     "gl.texImage2D": 1,
+     "gl.bindFramebuffer": 11,
+     "gl.drawBuffers": 1,
+     "gl.useProgram": 2,
+     "gl.bindVertexArray": 2,
+     "gl.uniform4fv": 2,
+     "gl.calls": 106,
+     "bytes.uniforms": 128,
+     "draws.other": 2,
+     "draws.total": 2,
+     "tris.other": 4,
+     "links": 4,
+     "three.updateMatrixWorld": 6,
+     "three.updateMatrix": 6,
+     "world.terrainH": 51,
+     "world.grHeight": 62,
+     "three.renders": 2,
+     "wallMs": 123
+    },
+    "garage:upload": {
+     "gl.bindTexture": 990,
+     "gl.texSubImage2D": 436,
+     "gl.generateMipmap": 415,
+     "gl.texSubImage3D": 6,
+     "gl.calls": 4930,
+     "bytes.texSubImage2D": 754620604,
+     "bytes.texSubImage3D": 150994944,
+     "draws.total": 0,
+     "wallMs": 59
+    },
+    "garage:worldCompile": {
+     "gl.bindTexture": 4,
+     "gl.bindFramebuffer": 15,
+     "gl.useProgram": 3,
+     "gl.uniformMatrix4fv": 66,
+     "gl.bindVertexArray": 48,
+     "gl.texSubImage2D": 1,
+     "gl.uniform4fv": 2,
+     "gl.calls": 1834,
+     "bytes.texSubImage2D": 4096,
+     "bytes.uniforms": 4352,
+     "draws.other": 48,
+     "draws.total": 48,
+     "tris.other": 276856,
+     "links": 145,
+     "three.updateMatrixWorld": 202,
+     "three.updateMatrix": 203,
+     "world.terrainH": 52,
+     "world.grHeight": 62,
+     "three.renders": 3,
+     "wallMs": 541
+    },
+    "garage:compile": {
+     "gl.bindTexture": 2438,
+     "gl.texImage2D": 20,
+     "gl.bindFramebuffer": 242,
+     "gl.drawBuffers": 20,
+     "gl.bindBuffer": 8187,
+     "gl.bufferData": 2353,
+     "gl.useProgram": 404,
+     "gl.uniformMatrix4fv": 26222,
+     "gl.uniform3f": 1858,
+     "gl.uniform1f": 2365,
+     "gl.uniformMatrix3fv": 5831,
+     "gl.bindVertexArray": 14058,
+     "gl.uniform1i": 337,
+     "gl.texSubImage2D": 258,
+     "gl.uniform4fv": 1999,
+     "gl.uniform4f": 114,
+     "gl.generateMipmap": 193,
+     "gl.uniform3fv": 35,
+     "gl.renderbufferStorageMultisample": 6,
+     "gl.uniform2f": 312,
+     "gl.uniform1iv": 70,
+     "gl.blitFramebuffer": 6,
+     "gl.calls": 102248,
+     "bytes.bufferData": 1499264,
+     "bytes.texSubImage2D": 440762368,
+     "bytes.uniforms": 2277352,
+     "draws.other": 2815,
+     "draws.shadow": 12810,
+     "draws.total": 15625,
+     "tris.other": 5729890,
+     "tris.shadow": 33834474,
+     "links": 83,
+     "three.updateMatrixWorld": 20484,
+     "three.updateMatrix": 20519,
+     "three.frustumTests": 34621,
+     "three.renders": 87,
+     "wallMs": 513
+    },
+    "garage:firstFrame": {
+     "gl.bindTexture": 3052,
+     "gl.texImage2D": 11,
+     "gl.bindFramebuffer": 214,
+     "gl.drawBuffers": 11,
+     "gl.bindBuffer": 16141,
+     "gl.bufferData": 3409,
+     "gl.useProgram": 707,
+     "gl.uniformMatrix4fv": 38104,
+     "gl.uniform3f": 2279,
+     "gl.uniform1f": 1773,
+     "gl.uniformMatrix3fv": 8697,
+     "gl.bindVertexArray": 21888,
+     "gl.uniform1i": 303,
+     "gl.texSubImage2D": 2,
+     "gl.uniform4fv": 5885,
+     "gl.uniform4f": 481,
+     "gl.generateMipmap": 12,
+     "gl.uniform3fv": 9,
+     "gl.renderbufferStorageMultisample": 8,
+     "gl.uniform2f": 415,
+     "gl.uniform1iv": 18,
+     "gl.blitFramebuffer": 9,
+     "gl.calls": 159173,
+     "bytes.bufferData": 15224452,
+     "bytes.texSubImage2D": 12800,
+     "bytes.uniforms": 3649732,
+     "draws.other": 5052,
+     "draws.shadow": 18786,
+     "draws.total": 23838,
+     "tris.other": 6948108,
+     "tris.shadow": 41720545,
+     "links": 24,
+     "three.updateMatrixWorld": 21105,
+     "three.updateMatrix": 22382,
+     "cb.onBeforeRender": 2,
+     "three.frustumTests": 45176,
+     "world.terrainH": 3,
+     "world.grHeight": 8,
+     "three.renders": 75,
+     "wallMs": 417
+    },
+    "garage:frames": {
+     "gl.bindTexture": 6421,
+     "gl.texImage2D": 2,
+     "gl.bindFramebuffer": 158,
+     "gl.drawBuffers": 2,
+     "gl.bindBuffer": 15535,
+     "gl.bufferData": 5879,
+     "gl.useProgram": 1297,
+     "gl.uniformMatrix4fv": 8840,
+     "gl.uniform3f": 4947,
+     "gl.uniform1f": 5042,
+     "gl.uniformMatrix3fv": 2122,
+     "gl.bindVertexArray": 7793,
+     "gl.uniform1i": 819,
+     "gl.texSubImage2D": 708,
+     "gl.uniform4fv": 15003,
+     "gl.uniform4f": 1913,
+     "gl.generateMipmap": 8,
+     "gl.uniform3fv": 84,
+     "gl.uniform2f": 1009,
+     "gl.uniform1iv": 116,
+     "gl.blitFramebuffer": 6,
+     "gl.uniform1fv": 128,
+     "gl.bufferSubData": 8,
+     "gl.calls": 124866,
+     "bytes.bufferData": 394848062,
+     "bytes.texSubImage2D": 10240604,
+     "bytes.bufferSubData": 512,
+     "bytes.uniforms": 2415080,
+     "draws.other": 4064,
+     "draws.shadow": 3917,
+     "draws.total": 7981,
+     "tris.other": 109471244,
+     "tris.shadow": 21213952,
+     "links": 1,
+     "three.updateMatrixWorld": 50455,
+     "three.updateMatrix": 13907,
+     "cb.onBeforeRender": 6,
+     "cb.onAfterRender": 6,
+     "three.frustumTests": 15658,
+     "world.terrainH": 5976,
+     "world.grHeight": 5630,
+     "three.renders": 87,
+     "wallMs": 1034
+    },
+    "garage:craft": {
+     "gl.bindFramebuffer": 10,
+     "gl.calls": 935,
+     "draws.total": 0,
+     "links": 83,
+     "three.updateMatrixWorld": 1135,
+     "three.updateMatrix": 1141,
+     "wallMs": 290
+    },
+    "garage:recheck": {
+     "gl.calls": 0,
+     "draws.total": 0,
+     "three.updateMatrixWorld": 1135,
+     "three.updateMatrix": 1135,
+     "wallMs": 10
+    },
+    "garage:landing": {
+     "gl.bindTexture": 3560,
+     "gl.bindFramebuffer": 117,
+     "gl.bindBuffer": 10442,
+     "gl.useProgram": 900,
+     "gl.uniformMatrix4fv": 36655,
+     "gl.uniform3f": 1224,
+     "gl.uniform1f": 2280,
+     "gl.uniformMatrix3fv": 10135,
+     "gl.bindVertexArray": 24003,
+     "gl.uniform1i": 413,
+     "gl.texSubImage2D": 6,
+     "gl.uniform4fv": 11559,
+     "gl.uniform4f": 1045,
+     "gl.generateMipmap": 6,
+     "gl.uniform2f": 817,
+     "gl.blitFramebuffer": 9,
+     "gl.calls": 152815,
+     "bytes.texSubImage2D": 38400,
+     "bytes.uniforms": 4253208,
+     "draws.other": 7638,
+     "draws.shadow": 17928,
+     "draws.total": 25566,
+     "tris.other": 8660814,
+     "tris.shadow": 23658213,
+     "three.updateMatrixWorld": 11718,
+     "three.updateMatrix": 16713,
+     "cb.onBeforeRender": 6,
+     "three.frustumTests": 32565,
+     "world.grHeight": 15,
+     "three.renders": 42,
+     "wallMs": 386
+    },
+    "rollout:click": {
+     "gl.bindTexture": 316649,
+     "gl.bindFramebuffer": 14079,
+     "gl.bindBuffer": 12262,
+     "gl.bufferData": 8,
+     "gl.useProgram": 72230,
+     "gl.uniformMatrix4fv": 2211917,
+     "gl.uniform3f": 337745,
+     "gl.uniform1f": 93544,
+     "gl.uniformMatrix3fv": 593873,
+     "gl.bindVertexArray": 1205679,
+     "gl.uniform1i": 14830,
+     "gl.texSubImage2D": 2170,
+     "gl.uniform4fv": 390998,
+     "gl.uniform4f": 17677,
+     "gl.generateMipmap": 726,
+     "gl.uniform3fv": 50,
+     "gl.uniform2f": 19036,
+     "gl.uniform1iv": 100,
+     "gl.blitFramebuffer": 1083,
+     "gl.bufferSubData": 6501,
+     "gl.calls": 7127441,
+     "bytes.bufferData": 30176,
+     "bytes.texSubImage2D": 7270656,
+     "bytes.bufferSubData": 1086811416,
+     "bytes.uniforms": 234521376,
+     "draws.other": 398729,
+     "draws.shadow": 914291,
+     "draws.total": 1313020,
+     "tris.other": 822161494,
+     "tris.shadow": 2765734647,
+     "three.updateMatrixWorld": 1388232,
+     "three.updateMatrix": 1990597,
+     "three.frustumTests": 2056978,
+     "world.terrainH": 3304,
+     "world.grHeight": 2948,
+     "three.renders": 5054,
+     "wallMs": 38563
+    }
+   },
+   "selftest": null,
+   "mem": {
+    "rollout": {
+     "heapUsed": 821.6,
+     "arrayBuffers": 2207.3,
+     "external": 2208.8,
+     "rss": 3489.1
+    },
+    "end": {
+     "heapUsed": 825.5,
+     "arrayBuffers": 2219.5,
+     "external": 2221,
+     "rss": 3489.7
+    }
+   },
+   "programsTotal": 407,
+   "wall": {
+    "garage": 124037,
+    "rollout": 38563,
+    "total": 172451
+   },
+   "errors": [
+    "impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: cedar_tree.glb|Cedar_LOD0 stand sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: cedar_tree.glb|Cedar_LOD0 snag sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: fir_tree_georgeous.glb|Fir01_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: fir_tree_georgeous.glb|Fir01_LOD0 stand sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: fir_tree_georgeous.glb|Fir01_LOD0 snag sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: larch_tree.glb|Larch_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: larch_tree.glb|Larch_LOD0 stand sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: larch_tree.glb|Larch_LOD0 snag sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: realistic_fir_trees_pack_lods_gameready.glb|Christmas tree rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: realistic_fir_trees_pack_lods_gameready.glb|Christmas tree stand sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: realistic_fir_trees_pack_lods_gameready.glb|Christmas tree snag sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: realistic_fir_trees_pack_lods_gameready.glb|Christmas tree_2 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: realistic_fir_trees_pack_lods_gameready.glb|Christmas tree_2 stand sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: realistic_fir_trees_pack_lods_gameready.glb|Christmas tree_2 snag sheet EMPTY (drawn 0.00 %, mean byte 0.0)",
+    "impostor bake: spruce_tree.glb|Spruce_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)"
+   ],
+   "errorsN": 53
+  }
+ }
+}

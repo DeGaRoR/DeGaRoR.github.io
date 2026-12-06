@@ -1,0 +1,18 @@
+[c3b/kit-new d3fae9d8] C3b: the look review's evidence - r_village, five cameras, unique then kit (JPEG copies, 1280 px, q82; the lossless 1920x1080 PNGs stay on disk)
+ Date: Wed Sep 30 07:17:53 2026 +0200
+ 10 files changed, 0 insertions(+), 0 deletions(-)
+ create mode 100644 flyDiy/tools/perf/c3b_evidence/r1_street_nw_kit_index_kitab1.jpg
+ create mode 100644 flyDiy/tools/perf/c3b_evidence/r1_street_nw_unique_index_kitab1.jpg
+ create mode 100644 flyDiy/tools/perf/c3b_evidence/r2_street_se_kit_index_kitab1.jpg
+ create mode 100644 flyDiy/tools/perf/c3b_evidence/r2_street_se_unique_index_kitab1.jpg
+ create mode 100644 flyDiy/tools/perf/c3b_evidence/r3_quarter_a_kit_index_kitab1.jpg
+ create mode 100644 flyDiy/tools/perf/c3b_evidence/r3_quarter_a_unique_index_kitab1.jpg
+ create mode 100644 flyDiy/tools/perf/c3b_evidence/r4_quarter_b_kit_index_kitab1.jpg
+ create mode 100644 flyDiy/tools/perf/c3b_evidence/r4_quarter_b_unique_index_kitab1.jpg
+ create mode 100644 flyDiy/tools/perf/c3b_evidence/r5_overview_kit_index_kitab1.jpg
+ create mode 100644 flyDiy/tools/perf/c3b_evidence/r5_overview_unique_index_kitab1.jpg
+Rebasing (1/5)Rebasing (2/5)Rebasing (3/5)Rebasing (4/5)Rebasing (5/5)Successfully rebased and updated refs/heads/c3b/kit-new.
+Deleted branch c3b/kit-new (was b127eb82).
+tools/flight_core.js (1917.7 KB), index.html (10053.0 KB), dev.html (71.6 KB) — syntax OK, 462 ms
+b127eb82 C3b: the look review's evidence - r_village, five cameras, unique then kit (JPEG copies, 1280 px, q82; the lossless 1920x1080 PNGs stay on disk)
+tools/flight_core.js (1917.7 KB), index.html (10052.4 KB), dev.html (71.5 KB) — syntax OK, 653 ms

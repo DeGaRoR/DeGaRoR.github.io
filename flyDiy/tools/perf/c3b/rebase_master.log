@@ -1,0 +1,5 @@
+Rebasing (1/3)Rebasing (2/3)Rebasing (3/3)Successfully rebased and updated refs/heads/c3b/kit.
+tools/flight_core.js (1900.9 KB), index.html (9733.7 KB), dev.html (70.1 KB) — syntax OK, 352 ms
+a1a6d9ba C3b WIP: the kit sows each house against its zone's water (the sower's zoneWaterY rule, G434 / C2c's G843); TOWNKIT: the user's answers
+tools/flight_core.js (1900.9 KB), index.html (9733.1 KB), dev.html (70.0 KB) — syntax OK, 336 ms
+6b90f96e train 16: merge the user's ContribuerVoler v8 (local master 28356809)

@@ -1,0 +1,234 @@
+GATE FRAMECOST
+  ok   cub: the page booted, rolled out and rendered its views  (garage 99.5 s, roll-out 26.2 s, total 136.8 s wall; 402 programs; page errors 53)
+       memory after the roll-out (MiB, reported): {"heapUsed":757.1,"arrayBuffers":2101.4,"external":2102.9,"rss":3255.9}; at the end {"heapUsed":759.9,"arrayBuffers":2113.6,"external":2115.1,"rss":3257.1}
+  ok   cub: both views measured (stand, taxi)  (taxi at 263.5 727.6 0.716 route 0.1 m off)
+  info cub stand: the aeroplane draws 79 main + 48 shadow + 0 other (10 skinned), 62 materials, 15 programs, 157 meshes
+  info cub taxi: the aeroplane draws 79 main + 32 shadow + 0 other (10 skinned), 62 materials, 15 programs, 157 meshes
+  ok   cub: the scene is the page's - Jolene, its premises composed with Metlakatla cut, the ground raster on  (world jolene, premises true, 231 mk_ entries cut, raster true, depth reversed)
+  ok   cub: graphics gamer, shadows full  ({"preset":"gamer","shadows":"full"})
+  ok   cub: the island textures keep no CPU copy after upload, the class weights are unbuilt, a lost context re-derives every one (G906)  ({"n":4,"big":4,"heldAfterRollout":0,"classWeights":false,"rederived":4,"heldAfterRestore":4,"heldAfterReupload":0})
+  ok   cub: no script, timer or frame of the page threw
+  ok   cessna: the page booted, rolled out and rendered its views  (garage 106.5 s, roll-out 30.5 s, total 146.8 s wall; 402 programs; page errors 53)
+       memory after the roll-out (MiB, reported): {"heapUsed":793.3,"arrayBuffers":2127.9,"external":2129.4,"rss":3317.7}; at the end {"heapUsed":796.5,"arrayBuffers":2140.1,"external":2141.7,"rss":3321.4}
+  ok   cessna: both views measured (stand, taxi)  (taxi at 263.5 727.6 0.716 route 0.6 m off)
+  info cessna stand: the aeroplane draws 90 main + 57 shadow + 0 other (16 skinned), 67 materials, 14 programs, 176 meshes
+  info cessna taxi: the aeroplane draws 90 main + 38 shadow + 0 other (16 skinned), 67 materials, 14 programs, 176 meshes
+  ok   cessna: the scene is the page's - Jolene, its premises composed with Metlakatla cut, the ground raster on  (world jolene, premises true, 231 mk_ entries cut, raster true, depth reversed)
+  ok   cessna: graphics gamer, shadows full  ({"preset":"gamer","shadows":"full"})
+  ok   cessna: the island textures keep no CPU copy after upload, the class weights are unbuilt, a lost context re-derives every one (G906)  ({"n":4,"big":4,"heldAfterRollout":0,"classWeights":false,"rederived":4,"heldAfterRestore":4,"heldAfterReupload":0})
+  ok   cessna: no script, timer or frame of the page threw
+  ok   SELF-TEST a_onBeforeRender_x100 turns the gate red  (10 counters: cb.onBeforeRender 1 -> 101)
+  ok   SELF-TEST b_uniformPerFrame_x1592 turns the gate red  (11 counters: bytes.uniforms 313004 -> 316736; gl.uniform1f 343 -> 354; gl.uniform3f 108.5 -> 252.5)
+  ok   SELF-TEST c_matrixAutoUpdate_x13446 turns the gate red  (12 counters: three.updateMatrix 3896 -> 9970)
+  cub · stand · per frame: counter, baseline, now
+    stand/bytes.bufferData                           116688     116688  
+    stand/bytes.bufferSubData                           544        544  
+    stand/bytes.uniforms                             313004     313004  
+    stand/cb.onAfterRender                                1          1  
+    stand/cb.onBeforeRender                               1          1  
+    stand/draws.main                                    999        999  
+    stand/draws.other                                    19         19  
+    stand/draws.shadow                                  236        236  
+    stand/draws.total                                  1246       1246  
+    stand/gl.bindTexture                               1142       1142  
+    stand/gl.bindVertexArray                         1128.5     1128.5  
+    stand/gl.bufferData                                  31         31  
+    stand/gl.bufferSubData                                2          2  
+    stand/gl.calls                                    10451      10451  
+    stand/gl.texSubImage2D                            115.5      115.5  
+    stand/gl.uniform1f                                  343        343  
+    stand/gl.uniform1fv                                  24         24  
+    stand/gl.uniform1i                                   18         18  
+    stand/gl.uniform4fv                                1123       1123  
+    stand/gl.uniformMatrix3fv                           522        522  
+    stand/gl.uniformMatrix4fv                        1880.5     1880.5  
+    stand/gl.useProgram                                 254        254  
+    stand/programs                                      110        110  
+    stand/three.frustumTests                         1759.5     1759.5  
+    stand/three.renders                                  20         20  
+    stand/three.updateMatrix                           3896       3896  
+    stand/three.updateMatrixWorld                    9088.5     9088.5  
+    stand/tris.main                                16643297   16643297  
+    stand/tris.shadow                             2672937.5  2672937.5  
+    stand/world.grHeight                                 17         17  
+    stand/world.terrainH                                 73         73  
+  cub · taxi (263.5, 727.6, 0.716, route 0.1 m off) · per frame: counter, baseline, now
+    taxi/bytes.bufferData                             81240      81240  
+    taxi/bytes.bufferSubData                            544        544  
+    taxi/bytes.uniforms                              281798     281798  
+    taxi/cb.onAfterRender                                 1          1  
+    taxi/cb.onBeforeRender                                1          1  
+    taxi/draws.main                                   938.5      938.5  
+    taxi/draws.other                                     14         14  
+    taxi/draws.shadow                                 169.5      169.5  
+    taxi/draws.total                                   1121       1121  
+    taxi/gl.bindTexture                                1026       1026  
+    taxi/gl.bindVertexArray                          1012.5     1012.5  
+    taxi/gl.bufferData                                   15         15  
+    taxi/gl.bufferSubData                                 2          2  
+    taxi/gl.calls                                      9278       9278  
+    taxi/gl.texSubImage2D                               160        160  
+    taxi/gl.uniform1f                                   279        279  
+    taxi/gl.uniform1fv                                   24         24  
+    taxi/gl.uniform1i                                    14         14  
+    taxi/gl.uniform4fv                                  972        972  
+    taxi/gl.uniformMatrix3fv                            436        436  
+    taxi/gl.uniformMatrix4fv                         1766.5     1766.5  
+    taxi/gl.useProgram                                197.5      197.5  
+    taxi/programs                                      91.5       91.5  
+    taxi/three.frustumTests                          1719.5     1719.5  
+    taxi/three.renders                                   15         15  
+    taxi/three.updateMatrix                            3914       3914  
+    taxi/three.updateMatrixWorld                       9165       9165  
+    taxi/tris.main                                 12846088   12846088  
+    taxi/tris.shadow                                2203830    2203830  
+    taxi/world.grHeight                              4140.5     4140.5  
+    taxi/world.terrainH                                  78         78  
+  cub · boot steps: counter, baseline, now
+    boot/garage:aircraft/gl.calls                         0          0  
+    boot/garage:bake/gl.calls                         36341      36341  
+    boot/garage:bake/links                                6          6  
+    boot/garage:compile/gl.calls                     102281     102281  
+    boot/garage:compile/links                            83         83  
+    boot/garage:craft/gl.calls                          935        935  
+    boot/garage:craft/links                              83         83  
+    boot/garage:editor/gl.calls                        3541       3541  
+    boot/garage:firstFrame/gl.calls                  142009     142009  
+    boot/garage:firstFrame/links                         24         24  
+    boot/garage:frames/gl.calls                       93356      93356  
+    boot/garage:frames/links                              1          1  
+    boot/garage:garage/gl.calls                        2080       2080  
+    boot/garage:garage/links                              2          2  
+    boot/garage:images/gl.calls                         106        106  
+    boot/garage:images/links                              4          4  
+    boot/garage:landing/gl.calls                     128404     128404  
+    boot/garage:parked/gl.calls                           0          0  
+    boot/garage:parking/gl.calls                          0          0  
+    boot/garage:recheck/gl.calls                          0          0  
+    boot/garage:restore/gl.calls                          0          0  
+    boot/garage:ring/gl.calls                             0          0  
+    boot/garage:scripts/gl.calls                         39         39  
+    boot/garage:seed/gl.calls                             0          0  
+    boot/garage:settle/gl.calls                      100253     100253  
+    boot/garage:settle/links                             22         22  
+    boot/garage:snapshot/gl.calls                         0          0  
+    boot/garage:spec/gl.calls                          1150       1150  
+    boot/garage:spec/links                                2          2  
+    boot/garage:town/gl.calls                           767        767  
+    boot/garage:town/links                               40         40  
+    boot/garage:treeBins/gl.calls                         0          0  
+    boot/garage:trees/gl.calls                            0          0  
+    boot/garage:upload/gl.calls                        5028       5028  
+    boot/garage:world/gl.calls                       116531     116531  
+    boot/garage:world/links                              13         13  
+    boot/garage:worldCompile/gl.calls                  1779       1779  
+    boot/garage:worldCompile/links                      140        140  
+    boot/rollout:click/gl.calls                     7062417    7062417  
+  cessna · stand · per frame: counter, baseline, now
+    stand/bytes.bufferData                           116688     116688  
+    stand/bytes.bufferSubData                           544        544  
+    stand/bytes.uniforms                             316528     316528  
+    stand/cb.onAfterRender                                1          1  
+    stand/cb.onBeforeRender                               1          1  
+    stand/draws.main                                   1010       1010  
+    stand/draws.other                                    19         19  
+    stand/draws.shadow                                243.5      243.5  
+    stand/draws.total                                1264.5     1264.5  
+    stand/gl.bindTexture                               1146       1146  
+    stand/gl.bindVertexArray                           1147       1147  
+    stand/gl.bufferData                                  31         31  
+    stand/gl.bufferSubData                                2          2  
+    stand/gl.calls                                    10573      10573  
+    stand/gl.texSubImage2D                            116.5      116.5  
+    stand/gl.uniform1f                                  353        353  
+    stand/gl.uniform1fv                                  24         24  
+    stand/gl.uniform1i                                   18         18  
+    stand/gl.uniform4fv                                1135       1135  
+    stand/gl.uniformMatrix3fv                           527        527  
+    stand/gl.uniformMatrix4fv                        1908.5     1908.5  
+    stand/gl.useProgram                                 256        256  
+    stand/programs                                      109        109  
+    stand/three.frustumTests                         1759.5     1759.5  
+    stand/three.renders                                  20         20  
+    stand/three.updateMatrix                           5257       5257  
+    stand/three.updateMatrixWorld                    9649.5     9649.5  
+    stand/tris.main                                16759298   16759298  
+    stand/tris.shadow                             2836415.5  2836415.5  
+    stand/world.grHeight                                 15         15  
+    stand/world.terrainH                                 73         73  
+  cessna · taxi (263.5, 727.6, 0.716, route 0.6 m off) · per frame: counter, baseline, now
+    taxi/bytes.bufferData                             95262      95262  
+    taxi/bytes.bufferSubData                            544        544  
+    taxi/bytes.uniforms                              285660     285660  
+    taxi/cb.onAfterRender                                 1          1  
+    taxi/cb.onBeforeRender                                1          1  
+    taxi/draws.main                                   949.5      949.5  
+    taxi/draws.other                                     14         14  
+    taxi/draws.shadow                                   177        177  
+    taxi/draws.total                                 1139.5     1139.5  
+    taxi/gl.bindTexture                              1032.5     1032.5  
+    taxi/gl.bindVertexArray                            1031       1031  
+    taxi/gl.bufferData                                 21.5       21.5  
+    taxi/gl.bufferSubData                                 2          2  
+    taxi/gl.calls                                      9572       9572  
+    taxi/gl.texSubImage2D                               161        161  
+    taxi/gl.uniform1f                                   289        289  
+    taxi/gl.uniform1fv                                   24         24  
+    taxi/gl.uniform1i                                    14         14  
+    taxi/gl.uniform4fv                                  984        984  
+    taxi/gl.uniformMatrix3fv                          443.5      443.5  
+    taxi/gl.uniformMatrix4fv                         1796.5     1796.5  
+    taxi/gl.useProgram                                200.5      200.5  
+    taxi/programs                                      91.5       91.5  
+    taxi/three.frustumTests                            1716       1716  
+    taxi/three.renders                                   15         15  
+    taxi/three.updateMatrix                          5278.5     5278.5  
+    taxi/three.updateMatrixWorld                       9723       9723  
+    taxi/tris.main                                 12968549   12968549  
+    taxi/tris.shadow                                2338794    2338794  
+    taxi/world.grHeight                                  47         47  
+    taxi/world.terrainH                                  74         74  
+  cessna · boot steps: counter, baseline, now
+    boot/garage:aircraft/gl.calls                         0          0  
+    boot/garage:bake/gl.calls                         38935      38935  
+    boot/garage:bake/links                                6          6  
+    boot/garage:compile/gl.calls                     102322     102322  
+    boot/garage:compile/links                            83         83  
+    boot/garage:craft/gl.calls                          935        935  
+    boot/garage:craft/links                              83         83  
+    boot/garage:editor/gl.calls                        3541       3541  
+    boot/garage:firstFrame/gl.calls                  159173     159173  
+    boot/garage:firstFrame/links                         24         24  
+    boot/garage:frames/gl.calls                       94305      94305  
+    boot/garage:frames/links                              1          1  
+    boot/garage:garage/gl.calls                        2080       2080  
+    boot/garage:garage/links                              2          2  
+    boot/garage:images/gl.calls                         106        106  
+    boot/garage:images/links                              4          4  
+    boot/garage:landing/gl.calls                     152815     152815  
+    boot/garage:parked/gl.calls                           0          0  
+    boot/garage:parking/gl.calls                          0          0  
+    boot/garage:recheck/gl.calls                          0          0  
+    boot/garage:restore/gl.calls                          0          0  
+    boot/garage:ring/gl.calls                             0          0  
+    boot/garage:scripts/gl.calls                         39         39  
+    boot/garage:seed/gl.calls                             0          0  
+    boot/garage:settle/gl.calls                      100253     100253  
+    boot/garage:settle/links                             22         22  
+    boot/garage:snapshot/gl.calls                         0          0  
+    boot/garage:spec/gl.calls                          1153       1153  
+    boot/garage:spec/links                                2          2  
+    boot/garage:town/gl.calls                           767        767  
+    boot/garage:town/links                               40         40  
+    boot/garage:treeBins/gl.calls                         0          0  
+    boot/garage:trees/gl.calls                            0          0  
+    boot/garage:upload/gl.calls                        5028       5028  
+    boot/garage:world/gl.calls                       115403     115403  
+    boot/garage:world/links                              13         13  
+    boot/garage:worldCompile/gl.calls                  1779       1779  
+    boot/garage:worldCompile/links                      140        140  
+    boot/rollout:click/gl.calls                     7130933    7130933  
+  census -> D:/Dev/wt-c3b/flyDiy/tools/perf/c3b/framecost_before.json
+  ok   the baseline exists (tools/perf/framecost_baseline.json; --update writes it)
+  wall 147.6 s
+GATE FRAMECOST: PASS

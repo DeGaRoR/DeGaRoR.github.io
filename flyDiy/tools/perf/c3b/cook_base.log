@@ -1,0 +1,16 @@
+parked_cook: index.html build 56b718fc8619 (version.json 56b718fc8619), booted in 32.2 s on ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)
+  keys: arch:c172, arch:cub, arch:jodel
+  parked: arch:c172 captured: 325544 tris, 114 buckets, in 1544 ms
+  parked: restored the player's aeroplane in 1165 ms
+  parked: arch:c172 far levels baked: 11158 charts, 1.41 cm a texel, 70 % of the atlas; unwrap 188 ms, bake 838 ms, total 2925 ms; 198654 / 23838 / 4966 tris
+  arch:c172: 14.16 MB as is, 3.63 MB gzipped; rungs 198654 / 23838 / 4966 tris; 11158 charts, 1.41 cm a texel; pitch 1.30 deg; 6.9 s
+  parked: arch:cub captured: 269456 tris, 109 buckets, in 525 ms
+  parked: restored the player's aeroplane in 739 ms
+  parked: arch:cub far levels baked: 10937 charts, 1.26 cm a texel, 71 % of the atlas; unwrap 146 ms, bake 667 ms, total 2449 ms; 178392 / 21406 / 4458 tris
+  arch:cub: 13.70 MB as is, 3.68 MB gzipped; rungs 178392 / 21406 / 4458 tris; 10937 charts, 1.26 cm a texel; pitch -7.87 deg; 4.8 s
+  parked: arch:jodel captured: 249952 tris, 107 buckets, in 747 ms
+  parked: restored the player's aeroplane in 1146 ms
+  parked: arch:jodel far levels baked: 9966 charts, 1.18 cm a texel, 69 % of the atlas; unwrap 185 ms, bake 482 ms, total 2090 ms; 162902 / 19547 / 4073 tris
+  arch:jodel: 13.30 MB as is, 3.40 MB gzipped; rungs 162902 / 19547 / 4073 tris; 9966 charts, 1.18 cm a texel; pitch -9.70 deg; 5.0 s
+  wrote src\core\parked_packs.json (3 keys)
+  pruned 3: arch_c172.0e0dd646.gz.bin, arch_cub.799b971f.gz.bin, arch_jodel.dbaffe87.gz.bin
