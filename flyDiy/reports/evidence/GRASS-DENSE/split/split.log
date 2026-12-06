@@ -1,0 +1,201 @@
+boxlock: GPU taken by GRASS
+tools/flight_core.js (2997.4 KB), index.html (12384.7 KB), dev.html (112.8 KB), career_core.f36739eb.js (342.1 KB) — syntax OK, build f56eb5320a9a (344 named inputs), 1038 ms
+06:00:07 tree f81bcb76a Merge remote-tracking branch 'origin/master' into claude/grass-dense-g2560
+D:\Dev\DeGaRoR.github.io\.claude\worktrees\determined-saha-ce181a\flyDiy\tools\perf\grass_cost.js:87
+    // (the CPU too, G2569: the recorder's slots - `cover` is both cover rings' update (their planting), `render` the submit, `work` the frame)
+                                                    ^^^^^
+
+SyntaxError: Unexpected identifier 'cover'
+    at wrapSafe (node:internal/modules/cjs/loader:1512:18)
+    at Module._compile (node:internal/modules/cjs/loader:1534:20)
+    at Object..js (node:internal/modules/cjs/loader:1699:10)
+    at Module.load (node:internal/modules/cjs/loader:1313:32)
+    at Function._load (node:internal/modules/cjs/loader:1123:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:217:24)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:170:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.13.1
+D:\Dev\DeGaRoR.github.io\.claude\worktrees\determined-saha-ce181a\flyDiy\tools\perf\grass_cost.js:87
+    // (the CPU too, G2569: the recorder's slots - `cover` is both cover rings' update (their planting), `render` the submit, `work` the frame)
+                                                    ^^^^^
+
+SyntaxError: Unexpected identifier 'cover'
+    at wrapSafe (node:internal/modules/cjs/loader:1512:18)
+    at Module._compile (node:internal/modules/cjs/loader:1534:20)
+    at Object..js (node:internal/modules/cjs/loader:1699:10)
+    at Module.load (node:internal/modules/cjs/loader:1313:32)
+    at Function._load (node:internal/modules/cjs/loader:1123:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:217:24)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:170:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.13.1
+D:\Dev\DeGaRoR.github.io\.claude\worktrees\determined-saha-ce181a\flyDiy\tools\perf\grass_cost.js:87
+    // (the CPU too, G2569: the recorder's slots - `cover` is both cover rings' update (their planting), `render` the submit, `work` the frame)
+                                                    ^^^^^
+
+SyntaxError: Unexpected identifier 'cover'
+    at wrapSafe (node:internal/modules/cjs/loader:1512:18)
+    at Module._compile (node:internal/modules/cjs/loader:1534:20)
+    at Object..js (node:internal/modules/cjs/loader:1699:10)
+    at Module.load (node:internal/modules/cjs/loader:1313:32)
+    at Function._load (node:internal/modules/cjs/loader:1123:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:217:24)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:170:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.13.1
+D:\Dev\DeGaRoR.github.io\.claude\worktrees\determined-saha-ce181a\flyDiy\tools\perf\grass_cost.js:87
+    // (the CPU too, G2569: the recorder's slots - `cover` is both cover rings' update (their planting), `render` the submit, `work` the frame)
+                                                    ^^^^^
+
+SyntaxError: Unexpected identifier 'cover'
+    at wrapSafe (node:internal/modules/cjs/loader:1512:18)
+    at Module._compile (node:internal/modules/cjs/loader:1534:20)
+    at Object..js (node:internal/modules/cjs/loader:1699:10)
+    at Module.load (node:internal/modules/cjs/loader:1313:32)
+    at Function._load (node:internal/modules/cjs/loader:1123:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:217:24)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:170:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.13.1
+D:\Dev\DeGaRoR.github.io\.claude\worktrees\determined-saha-ce181a\flyDiy\tools\perf\grass_cost.js:87
+    // (the CPU too, G2569: the recorder's slots - `cover` is both cover rings' update (their planting), `render` the submit, `work` the frame)
+                                                    ^^^^^
+
+SyntaxError: Unexpected identifier 'cover'
+    at wrapSafe (node:internal/modules/cjs/loader:1512:18)
+    at Module._compile (node:internal/modules/cjs/loader:1534:20)
+    at Object..js (node:internal/modules/cjs/loader:1699:10)
+    at Module.load (node:internal/modules/cjs/loader:1313:32)
+    at Function._load (node:internal/modules/cjs/loader:1123:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:217:24)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:170:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.13.1
+D:\Dev\DeGaRoR.github.io\.claude\worktrees\determined-saha-ce181a\flyDiy\tools\perf\grass_cost.js:87
+    // (the CPU too, G2569: the recorder's slots - `cover` is both cover rings' update (their planting), `render` the submit, `work` the frame)
+                                                    ^^^^^
+
+SyntaxError: Unexpected identifier 'cover'
+    at wrapSafe (node:internal/modules/cjs/loader:1512:18)
+    at Module._compile (node:internal/modules/cjs/loader:1534:20)
+    at Object..js (node:internal/modules/cjs/loader:1699:10)
+    at Module.load (node:internal/modules/cjs/loader:1313:32)
+    at Function._load (node:internal/modules/cjs/loader:1123:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:217:24)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:170:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.13.1
+D:\Dev\DeGaRoR.github.io\.claude\worktrees\determined-saha-ce181a\flyDiy\tools\perf\grass_cost.js:87
+    // (the CPU too, G2569: the recorder's slots - `cover` is both cover rings' update (their planting), `render` the submit, `work` the frame)
+                                                    ^^^^^
+
+SyntaxError: Unexpected identifier 'cover'
+    at wrapSafe (node:internal/modules/cjs/loader:1512:18)
+    at Module._compile (node:internal/modules/cjs/loader:1534:20)
+    at Object..js (node:internal/modules/cjs/loader:1699:10)
+    at Module.load (node:internal/modules/cjs/loader:1313:32)
+    at Function._load (node:internal/modules/cjs/loader:1123:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:217:24)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:170:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.13.1
+boxlock: GPU released by GRASS
+06:00:12 lock dropped
+boxlock: GPU taken by GRASS
+tools/flight_core.js (2997.4 KB), index.html (12384.7 KB), dev.html (112.8 KB), career_core.f36739eb.js (342.1 KB) — syntax OK, build f56eb5320a9a (344 named inputs), 692 ms
+06:01:08 tree 9531d1b1f grass_cost.js: no backticks inside the page's template (the 13 Oct 06:00 split died on it at load); node --check clean
+grass_cost: chrome pid 51572, server pid 62080
+grass_cost http://localhost:8595/flyDiy/dev.html?gfx=gamer&day=noon&grassfield=1  (GPU TIMED)
+  shed up 59 s · gfx gamer
+  rolled out 64 s · installed timer · ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)
+  held: Run · FLYDIY_HELD true · cover {"on":true,"cell":32,"reach":220,"near":50,"taper":0.5,"aglFull":60,"aglOff":150,"density":2,"shrubs":1,"rocks":1,"budgetMs":4,"maxCells":400,"blockBudget":2,"debrisKinds":4,"castMinH":0.35,"batch":true,"aglPre":260,"preBudgetMs":2,"lead":4,"grow":0.8,"growNear":140,"trunc":1}
+  locs: app10 app30 app60 app150 rwyside lot lot20 gstrip gstrip30 muskeg forest shore
+  80 s  stand    grass 0.003072 ms  frame   null ms  73 fps (dt p99 30.3, cover 0.10000014305114746 / p99 0.2, render 8.600000381469727 ms)  grass 6 draws 0.7 k inst 0.004 Mtris  · ring 26.4 k held, agl 2.4 village  (idle 291 ms)
+  87 s  cockpit  grass 0.006144 ms  frame   null ms  81 fps (dt p99 15.7, cover 0.10000014305114746 / p99 0.2, render 8.90000057220459 ms)  grass 10 draws 1.2 k inst 0.007 Mtris  · ring 26.9 k held, agl 1.5 village  (idle 254 ms)
+  94 s  taxi     grass 0.003072 ms  frame   null ms  81 fps (dt p99 15.1, cover 0.10000014305114746 / p99 0.2, render 9.5 ms)  grass 8 draws 0.8 k inst 0.005 Mtris  · ring 26.9 k held, agl 1.5 village  (idle 245 ms)
+-> D:\Dev\DeGaRoR.github.io\.claude\worktrees\determined-saha-ce181a\flyDiy\reports\evidence\GRASS-DENSE\split\a_sides.json
+06:02:45 a done
+grass_cost: chrome pid 61056, server pid 62132
+grass_cost http://localhost:8595/flyDiy/dev.html?gfx=gamer&day=noon&grassfield=1  (GPU TIMED)
+  shed up 42 s · gfx gamer
+  rolled out 47 s · installed timer · ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)
+  held: Run · FLYDIY_HELD true · cover {"on":true,"cell":32,"reach":220,"near":50,"taper":0.5,"aglFull":60,"aglOff":150,"density":2,"shrubs":1,"rocks":1,"budgetMs":4,"maxCells":400,"blockBudget":2,"debrisKinds":4,"castMinH":0.35,"batch":true,"aglPre":260,"preBudgetMs":2,"lead":4,"grow":0.8,"growNear":140,"trunc":1}
+  eval: {"law":"today","sideClear":1.8,"softClear":0.3,"mowBand":15,"mowBlend":4,"roadMow":2,"stripGrass":1,"hard":0}
+  locs: app10 app30 app60 app150 rwyside lot lot20 gstrip gstrip30 muskeg forest shore
+  63 s  stand    grass 0.002048 ms  frame   null ms  73 fps (dt p99 28.6, cover 0.09999990463256836 / p99 0.2, render 8.199999809265137 ms)  grass 8 draws 1.4 k inst 0.009 Mtris  · ring 26.6 k held, agl 2.4 village  (idle 616 ms)
+  70 s  cockpit  grass 0.009216 ms  frame   null ms  81 fps (dt p99 15.6, cover 0.09999990463256836 / p99 0.2, render 9 ms)  grass 12 draws 2 k inst 0.012 Mtris  · ring 27 k held, agl 1.5 village  (idle 250 ms)
+  77 s  taxi     grass 0.003072 ms  frame   null ms  81 fps (dt p99 14.8, cover 0.09999990463256836 / p99 0.2, render 9.399999618530273 ms)  grass 10 draws 1.6 k inst 0.01 Mtris  · ring 27 k held, agl 1.5 village  (idle 240 ms)
+-> D:\Dev\DeGaRoR.github.io\.claude\worktrees\determined-saha-ce181a\flyDiy\reports\evidence\GRASS-DENSE\split\b_today.json
+06:04:06 b done
+grass_cost: chrome pid 30152, server pid 63708
+grass_cost http://localhost:8595/flyDiy/dev.html?gfx=gamer&day=noon&grassfield=0  (GPU TIMED)
+  shed up 40 s · gfx gamer
+  rolled out 45 s · installed timer · ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)
+  held: Run · FLYDIY_HELD true · cover {"on":true,"cell":32,"reach":220,"near":50,"taper":0.5,"aglFull":60,"aglOff":150,"density":2,"shrubs":1,"rocks":1,"budgetMs":4,"maxCells":400,"blockBudget":2,"debrisKinds":4,"castMinH":0.35,"batch":true,"aglPre":260,"preBudgetMs":2,"lead":4,"grow":0.8,"growNear":140,"trunc":1}
+  locs: app10 app30 app60 app150 rwyside lot lot20 gstrip gstrip30 muskeg forest shore
+  61 s  stand    grass 0.44748800000000005 ms  frame   null ms  70 fps (dt p99 29.9, cover 0.09999990463256836 / p99 0.2, render 8.5 ms)  grass 27 draws 7 k inst 3.945 Mtris  · ring 69.5 k held, agl 2.4 village  (idle 284 ms)
+  68 s  cockpit  grass 0.5621760000000001 ms  frame   null ms  81 fps (dt p99 15, cover 0.09999990463256836 / p99 0.2, render 9.199999809265137 ms)  grass 31 draws 8.9 k inst 4.889 Mtris  · ring 71.3 k held, agl 1.5 village  (idle 261 ms)
+  75 s  taxi     grass 0.620544 ms  frame   null ms  80 fps (dt p99 14.7, cover 0.09999990463256836 / p99 0.2, render 9.600000381469727 ms)  grass 29 draws 7.6 k inst 4.32 Mtris  · ring 71.3 k held, agl 1.5 village  (idle 257 ms)
+-> D:\Dev\DeGaRoR.github.io\.claude\worktrees\determined-saha-ce181a\flyDiy\reports\evidence\GRASS-DENSE\split\c_off.json
+06:05:23 c done
+grass_cost: chrome pid 32088, server pid 52788
+grass_cost http://localhost:8595/flyDiy/dev.html?gfx=gamer&day=noon&grassfield=1  (stills / counts, untimed)
+  shed up 41 s · gfx gamer
+  rolled out 46 s · installed timer · ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)
+  held: Run · FLYDIY_HELD true · cover {"on":true,"cell":32,"reach":220,"near":50,"taper":0.5,"aglFull":60,"aglOff":150,"density":2,"shrubs":1,"rocks":1,"budgetMs":4,"maxCells":400,"blockBudget":2,"debrisKinds":4,"castMinH":0.35,"batch":true,"aglPre":260,"preBudgetMs":2,"lead":4,"grow":0.8,"growNear":140,"trunc":1}
+  locs: app10 app30 app60 app150 rwyside lot lot20 gstrip gstrip30 muskeg forest shore
+  62 s  stand    30 fps (dt p99 33.5, cover 0.10000014305114746 / p99 0.2, render 8.199999809265137 ms)  grass 3 draws 0.4 k inst 0.002 Mtris  · ring 26.4 k held, agl 2.4 village  (idle 322 ms)
+  69 s  cockpit  30 fps (dt p99 33.8, cover 0.10000014305114746 / p99 0.2, render 9.399999618530273 ms)  grass 5 draws 0.6 k inst 0.004 Mtris  · ring 26.9 k held, agl 1.5 village  (idle 333 ms)
+  76 s  taxi     30 fps (dt p99 33.4, cover 0.09999990463256836 / p99 0.2, render 9.899999618530273 ms)  grass 4 draws 0.4 k inst 0.002 Mtris  · ring 26.9 k held, agl 1.5 village  (idle 328 ms)
+-> D:\Dev\DeGaRoR.github.io\.claude\worktrees\determined-saha-ce181a\flyDiy\reports\evidence\GRASS-DENSE\split\a_sides_cap.json
+06:06:43 a cap done
+grass_cost: chrome pid 65984, server pid 16264
+grass_cost http://localhost:8595/flyDiy/dev.html?gfx=gamer&day=noon&grassfield=1  (stills / counts, untimed)
+  shed up 43 s · gfx gamer
+  rolled out 48 s · installed timer · ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)
+  held: Run · FLYDIY_HELD true · cover {"on":true,"cell":32,"reach":220,"near":50,"taper":0.5,"aglFull":60,"aglOff":150,"density":2,"shrubs":1,"rocks":1,"budgetMs":4,"maxCells":400,"blockBudget":2,"debrisKinds":4,"castMinH":0.35,"batch":true,"aglPre":260,"preBudgetMs":2,"lead":4,"grow":0.8,"growNear":140,"trunc":1}
+  eval: {"law":"today","sideClear":1.8,"softClear":0.3,"mowBand":15,"mowBlend":4,"roadMow":2,"stripGrass":1,"hard":0}
+  locs: app10 app30 app60 app150 rwyside lot lot20 gstrip gstrip30 muskeg forest shore
+  65 s  stand    30 fps (dt p99 33.5, cover 0.09999990463256836 / p99 0.2, render 8.399999618530273 ms)  grass 4 draws 0.7 k inst 0.004 Mtris  · ring 26.6 k held, agl 2.4 village  (idle 1952 ms)
+  72 s  cockpit  30 fps (dt p99 33.5, cover 0.10000014305114746 / p99 0.2, render 9.399999618530273 ms)  grass 6 draws 1 k inst 0.006 Mtris  · ring 27 k held, agl 1.5 village  (idle 326 ms)
+  80 s  taxi     30 fps (dt p99 33.5, cover 0.09999990463256836 / p99 0.2, render 9.899999618530273 ms)  grass 5 draws 0.8 k inst 0.005 Mtris  · ring 27 k held, agl 1.5 village  (idle 325 ms)
+-> D:\Dev\DeGaRoR.github.io\.claude\worktrees\determined-saha-ce181a\flyDiy\reports\evidence\GRASS-DENSE\split\b_today_cap.json
+06:08:07 b cap done
+grass_cost: chrome pid 66092, server pid 48404
+grass_cost http://localhost:8595/flyDiy/dev.html?gfx=gamer&day=noon&grassfield=0  (stills / counts, untimed)
+  shed up 40 s · gfx gamer
+  rolled out 46 s · installed timer · ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)
+  held: Run · FLYDIY_HELD true · cover {"on":true,"cell":32,"reach":220,"near":50,"taper":0.5,"aglFull":60,"aglOff":150,"density":2,"shrubs":1,"rocks":1,"budgetMs":4,"maxCells":400,"blockBudget":2,"debrisKinds":4,"castMinH":0.35,"batch":true,"aglPre":260,"preBudgetMs":2,"lead":4,"grow":0.8,"growNear":140,"trunc":1}
+  locs: app10 app30 app60 app150 rwyside lot lot20 gstrip gstrip30 muskeg forest shore
+  61 s  stand    30 fps (dt p99 33.5, cover 0.09999990463256836 / p99 0.2, render 8.699999809265137 ms)  grass 13.5 draws 3.5 k inst 1.972 Mtris  · ring 69.5 k held, agl 2.4 village  (idle 325 ms)
+  69 s  cockpit  30 fps (dt p99 33.5, cover 0.09999990463256836 / p99 0.2, render 9.399999618530273 ms)  grass 15.5 draws 4.4 k inst 2.445 Mtris  · ring 71.3 k held, agl 1.5 village  (idle 321 ms)
+  76 s  taxi     30 fps (dt p99 33.5, cover 0.09999990463256836 / p99 0.1, render 10 ms)  grass 14.5 draws 3.8 k inst 2.16 Mtris  · ring 71.3 k held, agl 1.5 village  (idle 330 ms)
+-> D:\Dev\DeGaRoR.github.io\.claude\worktrees\determined-saha-ce181a\flyDiy\reports\evidence\GRASS-DENSE\split\c_off_cap.json
+06:09:26 c cap done
+grass_cost: chrome pid 34704, server pid 44644
+grass_cost http://localhost:8595/flyDiy/dev.html?gfx=gamer&day=noon&grassfield=0&rwytrees=today  (stills / counts, untimed)
+  shed up 41 s · gfx gamer
+  rolled out 46 s · installed timer · ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)
+  held: Run · FLYDIY_HELD true · cover {"on":true,"cell":32,"reach":220,"near":50,"taper":0.5,"aglFull":60,"aglOff":150,"density":2,"shrubs":1,"rocks":1,"budgetMs":4,"maxCells":400,"blockBudget":2,"debrisKinds":4,"castMinH":0.35,"batch":true,"aglPre":260,"preBudgetMs":2,"lead":4,"grow":0.8,"growNear":140,"trunc":1}
+  locs: app10 app30 app60 app150 rwyside lot lot20 gstrip gstrip30 muskeg forest shore
+  61 s  stand    30 fps (dt p99 33.8, cover 0.09999990463256836 / p99 0.2, render 8.199999809265137 ms)  grass 13.5 draws 3.5 k inst 1.972 Mtris  · ring 69.5 k held, agl 2.4 village  (idle 328 ms)
+  69 s  cockpit  30 fps (dt p99 33.5, cover 0.09999990463256836 / p99 0.2, render 9.399999618530273 ms)  grass 15.5 draws 4.4 k inst 2.445 Mtris  · ring 71.3 k held, agl 1.5 village  (idle 318 ms)
+  76 s  taxi     30 fps (dt p99 33.5, cover 0.09999990463256836 / p99 0.2, render 9.899999618530273 ms)  grass 14.5 draws 3.8 k inst 2.16 Mtris  · ring 71.3 k held, agl 1.5 village  (idle 329 ms)
+-> D:\Dev\DeGaRoR.github.io\.claude\worktrees\determined-saha-ce181a\flyDiy\reports\evidence\GRASS-DENSE\split\d_off_today_cap.json
+06:10:45 d cap done
+boxlock: GPU released by GRASS
+06:10:48 lock dropped

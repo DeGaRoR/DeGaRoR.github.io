@@ -1,0 +1,875 @@
+{
+ "url": "http://localhost:8595/flyDiy/dev.html?gfx=gamer&day=noon",
+ "preset": "gamer",
+ "day": "noon",
+ "size": [
+  1920,
+  1080
+ ],
+ "frames": 90,
+ "gpu": false,
+ "at": "2026-10-08T23:48:06.909Z",
+ "locs": {
+  "home": {
+   "x": -301,
+   "z": 221,
+   "hdg": 0.7156,
+   "len": 2325,
+   "wid": 45
+  },
+  "app10": {
+   "eye": [
+    -1322.343729776619,
+    44.23903550763188,
+    -666.8674683561966
+   ],
+   "yp": [
+    2.286396326794897,
+    -0.06981317007977318
+   ]
+  },
+  "app30": {
+   "eye": [
+    -1610.3543057609265,
+    64.57599028722315,
+    -917.2388306153306
+   ],
+   "yp": [
+    2.286396326794897,
+    -0.10471975511965977
+   ]
+  },
+  "app60": {
+   "eye": [
+    -2042.3701697373876,
+    89.88449506021958,
+    -1292.7958740040317
+   ],
+   "yp": [
+    2.286396326794897,
+    -0.10471975511965977
+   ]
+  },
+  "app150": {
+   "eye": [
+    -3338.4177616667707,
+    144.45365207581156,
+    -2419.4670041701347
+   ],
+   "yp": [
+    2.286396326794897,
+    -0.10471975511965977
+   ]
+  },
+  "rwyside": {
+   "eye": [
+    -57.80861328006869,
+    31.981127940630557,
+    472.8228780814738
+   ],
+   "yp": [
+    1.9766933822524402,
+    -0.073969455890664
+   ]
+  },
+  "lot": {
+   "eye": [
+    555.920367255172,
+    13.981836724965087,
+    -2603.8878710814806
+   ],
+   "yp": [
+    0.2945243112740416,
+    -0.12761068783438254
+   ],
+   "at": [
+    558.2426446732077,
+    -2611.5433937673383
+   ]
+  },
+  "lot20": {
+   "eye": [
+    550.9855277418461,
+    31.725423708760196,
+    -2587.619885374033
+   ],
+   "yp": [
+    0.2945243112740415,
+    -0.6440142003087928
+   ],
+   "at": [
+    558.2426446732077,
+    -2611.5433937673383
+   ]
+  },
+  "gstrip": {
+   "eye": [
+    190.50028205675142,
+    687.1056214702446,
+    -7592.278458451588
+   ],
+   "yp": [
+    0.5235963267948971,
+    0.0876088781148125
+   ],
+   "id": "tw_ski"
+  },
+  "gstrip30": {
+   "eye": [
+    -9.449654402432145,
+    530.4016860241647,
+    -7245.953050973469
+   ],
+   "yp": [
+    0.5235963267948966,
+    -0.12217304763960307
+   ],
+   "id": "tw_ski"
+  },
+  "muskeg": {
+   "eye": [
+    -170.1852454804887,
+    32.567817300332145,
+    351.8147545195113
+   ],
+   "yp": [
+    2.3561944901923435,
+    -0.11718841009288866
+   ],
+   "at": [
+    -159.5786437626905,
+    362.4213562373095
+   ]
+  },
+  "forest": {
+   "eye": [
+    -228.29014785063293,
+    33.69813754771413,
+    396.53711117714454
+   ],
+   "yp": [
+    2.748893571891068,
+    -0.12169912164646632
+   ],
+   "at": [
+    -224.46331352698203,
+    405.7759065022574
+   ]
+  },
+  "shore": {
+   "eye": [
+    1648.7962408494686,
+    4.41452389697505,
+    1523.812196430967
+   ],
+   "yp": [
+    2.1598449493429777,
+    -0.15995942798791418
+   ],
+   "at": [
+    1661.2682850340068,
+    1532.145749926261
+   ]
+  }
+ },
+ "evalStand": null,
+ "rows": [
+  {
+   "view": "stand",
+   "idleMs": 333,
+   "boot": "gone",
+   "where": {
+    "orbit": [
+     1.649592653589796,
+     0.09,
+     14.700000000000001
+    ]
+   },
+   "frameGpuMs": null,
+   "fps": 30,
+   "draws": 1103,
+   "mtris": 16.85,
+   "grassMs": null,
+   "grassN": 0,
+   "gDraws": 14.5,
+   "gInstK": 2.3,
+   "gTrisM": 0.072,
+   "ring": {
+    "live": 208,
+    "instK": 27.9,
+    "shown": 17,
+    "blocks": 20,
+    "ringDraws": 54,
+    "agl": 2.4,
+    "aglK": 1,
+    "mix": "village",
+    "grass": 0,
+    "lawn": 0,
+    "field": {
+     "live": 304,
+     "heldK": 249.3,
+     "subK": 134.6,
+     "draws": 129,
+     "tierUp": 0,
+     "lastMs": 2.3,
+     "maxMs": 48.6
+    }
+   }
+  },
+  {
+   "view": "cockpit",
+   "idleMs": 333,
+   "boot": "gone",
+   "where": {
+    "mode": "cockpit"
+   },
+   "frameGpuMs": null,
+   "fps": 30,
+   "draws": 1125,
+   "mtris": 15.47,
+   "grassMs": null,
+   "grassN": 0,
+   "gDraws": 13.5,
+   "gInstK": 2.1,
+   "gTrisM": 0.053,
+   "ring": {
+    "live": 213,
+    "instK": 28.3,
+    "shown": 17,
+    "blocks": 21,
+    "ringDraws": 56,
+    "agl": 1.5,
+    "aglK": 1,
+    "mix": "village",
+    "grass": 0,
+    "lawn": 0,
+    "field": {
+     "live": 313,
+     "heldK": 253.6,
+     "subK": 113.5,
+     "draws": 132,
+     "tierUp": 0,
+     "lastMs": 6.1,
+     "maxMs": 48.6
+    }
+   }
+  },
+  {
+   "view": "taxi",
+   "idleMs": 333,
+   "boot": "gone",
+   "where": {
+    "orbit": [
+     1.649592653589796,
+     0.06,
+     7
+    ]
+   },
+   "frameGpuMs": null,
+   "fps": 30,
+   "draws": 1229,
+   "mtris": 16.73,
+   "grassMs": null,
+   "grassN": 0,
+   "gDraws": 17,
+   "gInstK": 2.8,
+   "gTrisM": 0.092,
+   "ring": {
+    "live": 213,
+    "instK": 28.3,
+    "shown": 17,
+    "blocks": 21,
+    "ringDraws": 56,
+    "agl": 1.5,
+    "aglK": 1,
+    "mix": "village",
+    "grass": 0,
+    "lawn": 0,
+    "field": {
+     "live": 313,
+     "heldK": 253.6,
+     "subK": 126.7,
+     "draws": 135,
+     "tierUp": 0,
+     "lastMs": 6.1,
+     "maxMs": 48.6
+    }
+   }
+  },
+  {
+   "view": "app10",
+   "idleMs": 6900,
+   "boot": "gone",
+   "where": {
+    "eye": [
+     -1322.343729776619,
+     44.23903550763188,
+     -666.8674683561966
+    ],
+    "yp": [
+     2.286396326794897,
+     -0.06981317007977318
+    ]
+   },
+   "frameGpuMs": null,
+   "fps": 30,
+   "draws": 660,
+   "mtris": 24.84,
+   "grassMs": null,
+   "grassN": 0,
+   "gDraws": 47.5,
+   "gInstK": 185.4,
+   "gTrisM": 7.726,
+   "ring": {
+    "live": 196,
+    "instK": 62.3,
+    "shown": 17,
+    "blocks": 19,
+    "ringDraws": 81,
+    "agl": 10,
+    "aglK": 1,
+    "mix": "conifer_young",
+    "grass": 0,
+    "lawn": 0,
+    "field": {
+     "live": 283,
+     "heldK": 1041.6,
+     "subK": 759.2,
+     "draws": 209,
+     "tierUp": 0,
+     "lastMs": 2.2,
+     "maxMs": 48.6
+    }
+   }
+  },
+  {
+   "view": "app30",
+   "idleMs": 5108,
+   "boot": "gone",
+   "where": {
+    "eye": [
+     -1610.3543057609265,
+     64.57599028722315,
+     -917.2388306153306
+    ],
+    "yp": [
+     2.286396326794897,
+     -0.10471975511965977
+    ]
+   },
+   "frameGpuMs": null,
+   "fps": 30,
+   "draws": 769,
+   "mtris": 24.61,
+   "grassMs": null,
+   "grassN": 0,
+   "gDraws": 50.5,
+   "gInstK": 115.2,
+   "gTrisM": 4.52,
+   "ring": {
+    "live": 208,
+    "instK": 84.3,
+    "shown": 17,
+    "blocks": 20,
+    "ringDraws": 86,
+    "agl": 30,
+    "aglK": 1,
+    "mix": "muskeg",
+    "grass": 0,
+    "lawn": 0,
+    "field": {
+     "live": 283,
+     "heldK": 812.5,
+     "subK": 548.7,
+     "draws": 213,
+     "tierUp": 0,
+     "lastMs": 2.4,
+     "maxMs": 48.6
+    }
+   }
+  },
+  {
+   "view": "app60",
+   "idleMs": 5796,
+   "boot": "gone",
+   "where": {
+    "eye": [
+     -2042.3701697373876,
+     89.88449506021958,
+     -1292.7958740040317
+    ],
+    "yp": [
+     2.286396326794897,
+     -0.10471975511965977
+    ]
+   },
+   "frameGpuMs": null,
+   "fps": 30,
+   "draws": 698,
+   "mtris": 14.69,
+   "grassMs": null,
+   "grassN": 0,
+   "gDraws": 35.5,
+   "gInstK": 28.5,
+   "gTrisM": 0.979,
+   "ring": {
+    "live": 193,
+    "instK": 78.9,
+    "shown": 16,
+    "blocks": 16,
+    "ringDraws": 66,
+    "agl": 60,
+    "aglK": 1,
+    "mix": "conifer_scrub",
+    "grass": 0,
+    "lawn": 0,
+    "field": {
+     "live": 280,
+     "heldK": 888.2,
+     "subK": 205.5,
+     "draws": 189,
+     "tierUp": 0,
+     "lastMs": 2,
+     "maxMs": 48.6
+    }
+   }
+  },
+  {
+   "view": "app150",
+   "idleMs": 1592,
+   "boot": "gone",
+   "where": {
+    "eye": [
+     -3338.4177616667707,
+     144.45365207581156,
+     -2419.4670041701347
+    ],
+    "yp": [
+     2.286396326794897,
+     -0.10471975511965977
+    ]
+   },
+   "frameGpuMs": null,
+   "fps": 30,
+   "draws": 456,
+   "mtris": 5.35,
+   "grassMs": null,
+   "grassN": 0,
+   "gDraws": 0,
+   "gInstK": 0,
+   "gTrisM": 0,
+   "ring": {
+    "live": 192,
+    "instK": 52.8,
+    "shown": 8,
+    "blocks": 16,
+    "ringDraws": 25,
+    "agl": 150,
+    "aglK": 0,
+    "mix": null,
+    "grass": 0,
+    "lawn": 0,
+    "field": {
+     "live": 280,
+     "heldK": 1.7,
+     "subK": 0,
+     "draws": 0,
+     "tierUp": 0,
+     "lastMs": 0.2,
+     "maxMs": 48.6
+    }
+   }
+  },
+  {
+   "view": "rwyside",
+   "idleMs": 7486,
+   "boot": "gone",
+   "where": {
+    "eye": [
+     -57.80861328006869,
+     31.981127940630557,
+     472.8228780814738
+    ],
+    "yp": [
+     1.9766933822524402,
+     -0.073969455890664
+    ]
+   },
+   "frameGpuMs": null,
+   "fps": 30,
+   "draws": 649,
+   "mtris": 9.33,
+   "grassMs": null,
+   "grassN": 0,
+   "gDraws": 23,
+   "gInstK": 11.3,
+   "gTrisM": 0.39,
+   "ring": {
+    "live": 196,
+    "instK": 25.1,
+    "shown": 19,
+    "blocks": 21,
+    "ringDraws": 60,
+    "agl": 1.8,
+    "aglK": 1,
+    "mix": "village",
+    "grass": 0,
+    "lawn": 0,
+    "field": {
+     "live": 284,
+     "heldK": 192.4,
+     "subK": 78,
+     "draws": 132,
+     "tierUp": 0,
+     "lastMs": 5.4,
+     "maxMs": 48.6
+    }
+   }
+  },
+  {
+   "view": "lot",
+   "idleMs": 7888,
+   "boot": "gone",
+   "where": {
+    "eye": [
+     555.920367255172,
+     13.981836724965087,
+     -2603.8878710814806
+    ],
+    "yp": [
+     0.2945243112740416,
+     -0.12761068783438254
+    ],
+    "at": [
+     558.2426446732077,
+     -2611.5433937673383
+    ]
+   },
+   "frameGpuMs": null,
+   "fps": 30,
+   "draws": 852,
+   "mtris": 26.4,
+   "grassMs": null,
+   "grassN": 0,
+   "gDraws": 74.5,
+   "gInstK": 192.6,
+   "gTrisM": 6.847,
+   "ring": {
+    "live": 193,
+    "instK": 222.8,
+    "shown": 19,
+    "blocks": 21,
+    "ringDraws": 163,
+    "agl": 1.7,
+    "aglK": 1,
+    "mix": "muskeg",
+    "grass": 0,
+    "lawn": 132067,
+    "field": {
+     "live": 281,
+     "heldK": 775.7,
+     "subK": 546.8,
+     "draws": 208,
+     "tierUp": 0,
+     "lastMs": 1.1,
+     "maxMs": 48.6
+    }
+   }
+  },
+  {
+   "view": "lot20",
+   "idleMs": 328,
+   "boot": "gone",
+   "where": {
+    "eye": [
+     550.9855277418461,
+     31.725423708760196,
+     -2587.619885374033
+    ],
+    "yp": [
+     0.2945243112740415,
+     -0.6440142003087928
+    ],
+    "at": [
+     558.2426446732077,
+     -2611.5433937673383
+    ]
+   },
+   "frameGpuMs": null,
+   "fps": 30,
+   "draws": 663,
+   "mtris": 24.83,
+   "grassMs": null,
+   "grassN": 0,
+   "gDraws": 69,
+   "gInstK": 185.3,
+   "gTrisM": 6.636,
+   "ring": {
+    "live": 204,
+    "instK": 229,
+    "shown": 17,
+    "blocks": 22,
+    "ringDraws": 155,
+    "agl": 20,
+    "aglK": 1,
+    "mix": "muskeg",
+    "grass": 0,
+    "lawn": 132067,
+    "field": {
+     "live": 301,
+     "heldK": 782.2,
+     "subK": 520.2,
+     "draws": 211,
+     "tierUp": 0,
+     "lastMs": 2.2,
+     "maxMs": 48.6
+    }
+   }
+  },
+  {
+   "view": "gstrip",
+   "idleMs": 7016,
+   "boot": "gone",
+   "where": {
+    "eye": [
+     190.50028205675142,
+     687.1056214702446,
+     -7592.278458451588
+    ],
+    "yp": [
+     0.5235963267948971,
+     0.0876088781148125
+    ],
+    "id": "tw_ski"
+   },
+   "frameGpuMs": null,
+   "fps": 30,
+   "draws": 583,
+   "mtris": 28.9,
+   "grassMs": null,
+   "grassN": 0,
+   "gDraws": 48.5,
+   "gInstK": 224.1,
+   "gTrisM": 9.699,
+   "ring": {
+    "live": 196,
+    "instK": 20,
+    "shown": 18,
+    "blocks": 21,
+    "ringDraws": 67,
+    "agl": 1.7,
+    "aglK": 1,
+    "mix": "grassland",
+    "grass": 0,
+    "lawn": 0,
+    "field": {
+     "live": 277,
+     "heldK": 1173.9,
+     "subK": 899.7,
+     "draws": 198,
+     "tierUp": 0,
+     "lastMs": 2.1,
+     "maxMs": 48.6
+    }
+   }
+  },
+  {
+   "view": "gstrip30",
+   "idleMs": 5642,
+   "boot": "gone",
+   "where": {
+    "eye": [
+     -9.449654402432145,
+     530.4016860241647,
+     -7245.953050973469
+    ],
+    "yp": [
+     0.5235963267948966,
+     -0.12217304763960307
+    ],
+    "id": "tw_ski"
+   },
+   "frameGpuMs": null,
+   "fps": 30,
+   "draws": 732,
+   "mtris": 28.59,
+   "grassMs": null,
+   "grassN": 0,
+   "gDraws": 53,
+   "gInstK": 202.9,
+   "gTrisM": 8.311,
+   "ring": {
+    "live": 203,
+    "instK": 61.4,
+    "shown": 17,
+    "blocks": 18,
+    "ringDraws": 89,
+    "agl": 30,
+    "aglK": 1,
+    "mix": "muskeg",
+    "grass": 0,
+    "lawn": 0,
+    "field": {
+     "live": 279,
+     "heldK": 1035.5,
+     "subK": 765.1,
+     "draws": 198,
+     "tierUp": 0,
+     "lastMs": 2.3,
+     "maxMs": 48.6
+    }
+   }
+  },
+  {
+   "view": "muskeg",
+   "idleMs": 7256,
+   "boot": "gone",
+   "where": {
+    "eye": [
+     -170.1852454804887,
+     32.567817300332145,
+     351.8147545195113
+    ],
+    "yp": [
+     2.3561944901923435,
+     -0.11718841009288866
+    ],
+    "at": [
+     -159.5786437626905,
+     362.4213562373095
+    ]
+   },
+   "frameGpuMs": null,
+   "fps": 30,
+   "draws": 576,
+   "mtris": 9.2,
+   "grassMs": null,
+   "grassN": 0,
+   "gDraws": 24.5,
+   "gInstK": 12.1,
+   "gTrisM": 0.379,
+   "ring": {
+    "live": 196,
+    "instK": 34.5,
+    "shown": 17,
+    "blocks": 19,
+    "ringDraws": 72,
+    "agl": 1.7,
+    "aglK": 1,
+    "mix": "muskeg",
+    "grass": 0,
+    "lawn": 0,
+    "field": {
+     "live": 274,
+     "heldK": 214.5,
+     "subK": 101.4,
+     "draws": 123,
+     "tierUp": 0,
+     "lastMs": 7.7,
+     "maxMs": 48.6
+    }
+   }
+  },
+  {
+   "view": "forest",
+   "idleMs": 2426,
+   "boot": "gone",
+   "where": {
+    "eye": [
+     -228.29014785063293,
+     33.69813754771413,
+     396.53711117714454
+    ],
+    "yp": [
+     2.748893571891068,
+     -0.12169912164646632
+    ],
+    "at": [
+     -224.46331352698203,
+     405.7759065022574
+    ]
+   },
+   "frameGpuMs": null,
+   "fps": 30,
+   "draws": 720,
+   "mtris": 21.37,
+   "grassMs": null,
+   "grassN": 0,
+   "gDraws": 41.9,
+   "gInstK": 150.6,
+   "gTrisM": 6.452,
+   "ring": {
+    "live": 213,
+    "instK": 36,
+    "shown": 16,
+    "blocks": 18,
+    "ringDraws": 63,
+    "agl": 1.7,
+    "aglK": 1,
+    "mix": "muskeg",
+    "grass": 0,
+    "lawn": 0,
+    "field": {
+     "live": 304,
+     "heldK": 571,
+     "subK": 445.8,
+     "draws": 150,
+     "tierUp": 0,
+     "lastMs": 3.4,
+     "maxMs": 48.6
+    }
+   }
+  },
+  {
+   "view": "shore",
+   "idleMs": 3240,
+   "boot": "gone",
+   "where": {
+    "eye": [
+     1648.7962408494686,
+     4.41452389697505,
+     1523.812196430967
+    ],
+    "yp": [
+     2.1598449493429777,
+     -0.15995942798791418
+    ],
+    "at": [
+     1661.2682850340068,
+     1532.145749926261
+    ]
+   },
+   "frameGpuMs": null,
+   "fps": 30,
+   "draws": 445,
+   "mtris": 19.76,
+   "grassMs": null,
+   "grassN": 0,
+   "gDraws": 24,
+   "gInstK": 117.6,
+   "gTrisM": 4.711,
+   "ring": {
+    "live": 190,
+    "instK": 93.5,
+    "shown": 13,
+    "blocks": 16,
+    "ringDraws": 69,
+    "agl": 1.7,
+    "aglK": 1,
+    "mix": "grassland",
+    "grass": 0,
+    "lawn": 0,
+    "field": {
+     "live": 279,
+     "heldK": 680.3,
+     "subK": 563.2,
+     "draws": 168,
+     "tierUp": 0,
+     "lastMs": 0.9,
+     "maxMs": 48.6
+    }
+   }
+  }
+ ],
+ "errs": []
+}
