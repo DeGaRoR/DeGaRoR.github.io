@@ -3142,6 +3142,29 @@ const frameVal = path => {
   const [fk, q] = path.split('.');
   return F[fk] && F[fk].val ? F[fk].val[q] : null;
 };
+// EDITOR-WINS 1b (the user 6 Dec): A TYPED VALUE OUTSIDE THE SLIDER'S RANGE IS ACCEPTED - the row turns amber, "outside the
+// tested range", and the bench check lists it (CAGE_UI.outOfRange, bench.js benchRangeHtml). HARD LIMITS only where a value is
+// impossible (the user: "negative mass, zero span"): a row whose range starts at 0 never goes below 0, one that starts above
+// 0 (a span, a chord, a mass) stays above 0 (its step); the far ends are capped ten ranges out (a typo's 1e6 would build for
+// minutes). Inside those, the typed value stands.
+function hardClamp(meta, v) {
+  const lo = +meta.lo, hi = +meta.hi, span = Math.max(1e-9, hi - lo), st = +meta.st || span / 1000;
+  const a = lo > 0 ? Math.min(lo, st) : lo === 0 ? 0 : lo - 10 * span;
+  return Math.max(a, Math.min(hi + 10 * span, v));
+}
+function markRange(meta, v) {
+  if (!meta || !meta.row) return;
+  // a LINKED row's sentinel (a window corner's -1 = the row's radius) is a state, never a value past the end
+  const L = meta.opts && meta.opts.link;
+  if (L && v != null) { const t = L.test || (x => x === L.sentinel); try { if (t(v)) v = null; } catch (e) {} }
+  const out = v != null && Number.isFinite(+v) && (+v < +meta.lo - 1e-9 || +v > +meta.hi + 1e-9);
+  if (!!meta.out === out) return;
+  meta.out = out;
+  meta.row.classList.toggle('outRange', out);
+  const t = out ? 'outside the tested range (' + meta.lo + ' – ' + meta.hi + ')' : '';
+  if (meta.vf) meta.vf.title = t;
+  meta.row.dataset.out = t;
+}
 const mkRow = (parent, k, label, lo, hi, st, val, oninput, names, opts) => {
   opts = opts || {};
   const d = document.createElement('div'); d.className = 'r';
@@ -3266,6 +3289,7 @@ const mkRow = (parent, k, label, lo, hi, st, val, oninput, names, opts) => {
     }
     rng.oninput = e => {
       vf.value = fmtV(+e.target.value);
+      markRange(meta, null);             // (EDITOR-WINS 1b: a drag is inside the range)
       // G1303: a tick under a held pointer is a DRAG tick - the detail layers wait for the pause (dragBuild)
       DRAG_TICK = DRAG_ON === rng;
       GE.key = k; geBegin();
@@ -3283,12 +3307,46 @@ const mkRow = (parent, k, label, lo, hi, st, val, oninput, names, opts) => {
     // and the budget is taken from the frames just drawn, ?dragbudget=auto)
     rng.addEventListener('pointerdown', () => { releaseFlush(); DRAG_ON = rng; if (budgetMs() > 0) budgetAuto(); else if (standWanted(rng)) standSoon(); });
     rng.addEventListener('change', () => { if (DRAG_ON === rng) DRAG_ON = null; dragSettleLater('release', k); });
-    vf.onchange = () => {                // typed values clamp to the range
+    // EDITOR-WINS 1b (the user 6 Dec: "precise controls"): SHIFT = A TENTH OF THE SPEED. A MOUSE drag of the slider is the
+    // row's own: the value moves by the pointer's travel (the track's width = the range), x0.1 while Shift is held -
+    // pressed or let go mid-drag - snapped to the row's step, through the same input ticks and the same release (change) as
+    // the native drag. A press on the track away from the thumb jumps there first, as the native slider does. Touch keeps
+    // the native path (phone.js draws its own knob over it).
+    rng.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0 || rng.disabled) return;
+      e.preventDefault();
+      const r = rng.getBoundingClientRect(), TH = 14, w = Math.max(20, r.width - TH);
+      const span = (+rng.max) - (+rng.min), mn = +rng.min, mx = +rng.max, sp = +rng.step || span / 1000;
+      let val = +rng.value, lastX = e.clientX;
+      const push = x => { const s = Math.max(mn, Math.min(mx, mn + Math.round((x - mn) / sp) * sp));
+        if (+rng.value !== s) { rng.value = s; rng.dispatchEvent(new Event('input', { bubbles: true })); } };
+      const thumbX = r.left + TH / 2 + (val - mn) / (span || 1) * w;
+      if (!e.shiftKey && Math.abs(e.clientX - thumbX) > TH) { val = mn + (e.clientX - r.left - TH / 2) / w * span; val = Math.max(mn, Math.min(mx, val)); push(val); }
+      try { rng.setPointerCapture(e.pointerId); } catch (er) {}
+      try { rng.focus({ preventScroll: true }); } catch (er) {}   // (the arrow keys step it next)
+      const mv = ev => { val += (ev.clientX - lastX) / w * span * (ev.shiftKey ? 0.1 : 1); lastX = ev.clientX;
+        val = Math.max(mn, Math.min(mx, val)); push(val); };
+      const up = () => { rng.removeEventListener('pointermove', mv); rng.removeEventListener('pointerup', up);
+        rng.removeEventListener('lostpointercapture', up); rng.dispatchEvent(new Event('change', { bubbles: true })); };
+      rng.addEventListener('pointermove', mv); rng.addEventListener('pointerup', up); rng.addEventListener('lostpointercapture', up);
+    });
+    rng.addEventListener('mousedown', e => { if (e.button === 0) e.preventDefault(); });   // (the native drag never starts beside ours)
+    vf.addEventListener('focus', () => { try { vf.select(); } catch (e) {} });   // (EDITOR-WINS 1b: a click on the value types a new one)
+    // EDITOR-WINS 1b: THE ARROW KEYS in the typed value: one step (the slider itself steps natively when it has the focus)
+    vf.addEventListener('keydown', e => {
+      if ((e.key !== 'ArrowUp' && e.key !== 'ArrowDown') || rng.disabled) return;
+      e.preventDefault();
+      const cur = parseFloat(vf.value), base = Number.isFinite(cur) ? cur : +rng.value;
+      vf.value = fmtV(base + (e.key === 'ArrowUp' ? 1 : -1) * st);
+      vf.onchange();
+    });
+    vf.onchange = () => {                // EDITOR-WINS 1b: a typed value OUTSIDE the range is accepted (amber), within the hard limits
       if (rng.disabled) { vf.value = fmtV(rng.value); return; }
-      let v = parseFloat(vf.value);
+      let v = parseFloat(String(vf.value).replace(',', '.'));
       if (!Number.isFinite(v)) { vf.value = fmtV(rng.value); return; }
-      v = Math.max(lo, Math.min(hi, v));
+      v = hardClamp(meta, v);
       rng.value = v; vf.value = fmtV(v);
+      markRange(meta, rel ? null : v);
       // PHONE-EDIT-PERF (the brief: "typed values take the same path"): a typed value is a release - one tick, no
       // preview before it - and builds as G1451's release does (what the value moved, the rest kept; the whole build
       // when the sheet moved, as a drag's release)
@@ -6551,6 +6609,7 @@ function syncSliders() {
     else {
       el.value = v;
       if (meta.vf) meta.vf.value = fmtV(+v);
+      if (k !== 'planeScale') markRange(meta, +v);   // (EDITOR-WINS 1b: a loaded or typed value outside the range: amber)
     }
     if (meta.linkEl) {
       const t = (opts.link && opts.link.test) ||
@@ -6719,6 +6778,8 @@ window.CAGE_UI = { P, build, buildCg, releaseFlush, repaint, draw, applyPreset, 
   // readout, the `when` hiding) is the same code in both places and cannot
   // drift. Everything below is a handle on state this file already keeps.
   ROWMETA, GROUPMETA, SEC, DEFAULTS, EXPERT, applyRowVis,
+  // EDITOR-WINS 1b: the rows standing outside their tested range (a typed value accepted), for the bench check's list
+  outOfRange: () => ROWMETA.filter(m => m.out && m.k in P).map(m => ({ k: m.k, label: m.label, v: P[m.k], lo: m.lo, hi: m.hi })),
   // the materials panel's own two bodies, for the same reason: the FINISH view
   // moves these rows rather than building a second set of colour pickers.
   get MATBODY() { return matPanelBody; },

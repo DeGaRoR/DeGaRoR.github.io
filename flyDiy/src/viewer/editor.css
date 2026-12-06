@@ -2462,3 +2462,11 @@ body.edGuided #edOpts, body.edGuided #edRows .dfInline, body.edGuided #edPropHea
 #edHistSheet .ehClose { width:40px; height:40px; border:0; background:none; color:var(--ed-dim); font:400 22px/1 sans-serif; }
 #edHistSheet .ehRow { min-height:40px; font-size:13px; padding-left:14px; }
 #edHistSheet .ehX { width:40px; height:40px; font-size:18px; }
+
+/* EDITOR-WINS 1b: PRECISE CONTROLS - the typed value reads as a field you can click (a hairline on hover, the accent on
+   focus); a row whose value stands outside the slider's tested range is amber (its title says so; the bench lists it) */
+#edWrap .r > input.v { cursor:text; border-bottom:1px solid transparent !important; }
+#edWrap .r > input.v:hover { border-bottom-color:var(--ed-border) !important; }
+#edWrap .r > input.v:focus { border-bottom-color:var(--ed-acc) !important; outline:none; }
+#edWrap .r.outRange > span.k, #edWrap .r.outRange > input.v { color:var(--ed-warn) !important; }
+#edWrap .r.outRange { box-shadow:inset 2px 0 0 var(--ed-warn); }
