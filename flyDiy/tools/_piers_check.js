@@ -79,7 +79,8 @@ const M = ctx.MARINE_GEN;
 const r3 = v => +(+v).toFixed(3);
 const g = (lx, lz) => -6 + 0.08 * lx;
 const mk = (preset, ov, extra) => Object.assign({}, M.DEF, M.PRESETS[preset], ov, { waterY: 0.5, ground: g }, extra || {});
-const deckTop = b => { const p = b.bags.deck.data().pos; let y = -Infinity; for (let i = 1; i < p.length; i += 3) y = Math.max(y, p[i]); return y; };
+// the walking deck only: a float's gangway treads (in the deck bag too) climb ashore from x0 and are held by stats.gang
+const deckTop = (b, xMin) => { const p = b.bags.deck.data().pos; let y = -Infinity; for (let i = 1; i < p.length; i += 3) if (!(p[i - 1] < xMin - 1e-6)) y = Math.max(y, p[i]); return y; };
 
 console.log('1 WHAT DOCKS NEVER MOVES');
 for (const id in PINS) {
@@ -88,7 +89,7 @@ for (const id in PINS) {
   if (s.head) dock.head = [s.head.x0, s.head.x1, s.head.z0, s.head.z1].map(r3); if (s.root) dock.root = s.root.map(r3); if (s.tip) dock.tip = s.tip.map(r3);
   const same = JSON.stringify([r3(pl.L), r3(pl.w), pl.foot.map(q => q.map(r3)), dock]) === JSON.stringify([pin.L, pin.w, pin.foot, pin.dock]);
   check(same, id + ': plan, footprint, deck and its ends as before', same ? 'deck ' + dock.deckY : JSON.stringify(dock) + ' vs ' + JSON.stringify(pin.dock));
-  const top = deckTop(b);
+  const top = deckTop(b, s.x0 !== undefined ? s.x0 : -Infinity);
   check(top <= s.deckY + 1e-6 && top >= s.deckY - 0.004, id + ': the boards\' top is the deck', r3(top) + ' vs ' + r3(s.deckY));
   if (Math.round(P.kind) === 1 && P.gangway) {
     // the old builder's gangway: hinged at x0 - gangL on max(water + tide + 0.6, bed + 0.4), resting on the float at deck + 0.18
