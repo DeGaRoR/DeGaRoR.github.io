@@ -6035,6 +6035,9 @@ function buildDecPanel() {
       // the mark: twelve buttons, the picked one outlined
       {
         const d = row('mark', 'the twelve North Coast marks: one colour, cut from vinyl', det);
+        // WS-253 (the user, 7 Dec): two lines of six marks in a one-line row (#edRows .r is 30 px) spilled over the rows under
+        // it - the row grows to its grid (GARAGEBUGS-PAGE: no garage row's widget leaves its row)
+        d.style.height = 'auto'; d.style.padding = '3px 0';
         const grid = document.createElement('div');
         grid.style.cssText = 'flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:3px';
         const btns = [];

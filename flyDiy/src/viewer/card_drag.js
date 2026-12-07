@@ -54,6 +54,7 @@
     ['#updNote', 'updNote', ''],    // G3910 (PHONE-1b): the update / clean-download note (update_now.js)
     ['#gImpCard', 'importCard', ''],   // HOTFIX 3 (11 Nov): the phone garage's import card (garage.js impOpen; its file control, paste box and buttons stay controls)
     ['#scSheet', 'startSheet', '.scH'],
+    ['#edHistSheet', 'histSheet', '.ehHead'],   // EDITOR-WINS: the phone's History sheet (edit_history.js, the long press on undo), by its title line (its rows swipe, its x stays a button)
     ['#bugPill', 'bugPill', ''],   // EDITOR-WINS 1d: the bug pill (bug_pill.js), the whole pill (its bug and caret are spans, not controls)   // START-CHOOSER: the sandbox's From / To sheet, by its title line (start_chooser.js; above its pill until dragged)
   ];
   const STORE = 'flydiy.cardPos', MOVE_PX = 4, SCAN_MS = 400, KEEP = 40;

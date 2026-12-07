@@ -185,6 +185,31 @@ if (!ONLY || ONLY === 'page') {
     out.passes.push({ on, set, steps });
   }
   await views(false);
+  // WS-253 (the user, 7 Dec: "the stickers are on 2 lines, but have space only for one, overflowing on the rest"): no
+  // garage row's widget leaves its row - the shape tab as it stands, then the finish tab with sticker 1 on and open
+  { const spill = where => { const bad = [];
+      for (const r of document.querySelectorAll('#edRows .r')) {
+        if (!r.offsetParent || !r.clientHeight) continue;
+        const rb = r.getBoundingClientRect();
+        for (const c of r.querySelectorAll('*')) {
+          if (c.matches('.phStep, .phKnob') || getComputedStyle(c).position === 'absolute') continue;
+          const b = c.getBoundingClientRect();
+          if (b.height && b.bottom > rb.bottom + 1) { bad.push(where + ': ' + ((r.querySelector('.k') || {}).textContent || r.dataset.k || '?').trim() +
+            ' (' + Math.round(b.height) + ' px in a ' + Math.round(rb.height) + ' px row)'); break; }
+        }
+      }
+      return bad; };
+    const sp = { rows: 0, bad: [] };
+    sp.bad.push(...spill('shape'));
+    click('#edTabFinish'); await settle();
+    const det = document.querySelector('details[data-g="sticker/1"]');
+    if (det) { det.open = true; const cb = det.querySelector('input[type=checkbox]'); if (cb && !cb.checked) cb.click(); await settle(); await W(600);
+      const d2 = document.querySelector('details[data-g="sticker/1"]'); if (d2) d2.open = true; await settle();
+      sp.mark = !!(d2 && [...d2.querySelectorAll('.r .k')].some(k => k.textContent.trim() === 'mark')); }
+    sp.bad.push(...spill('finish'));
+    sp.rows = [...document.querySelectorAll('#edRows .r')].filter(r => r.offsetParent).length;
+    click('#edTabShape'); await settle();
+    out.spill = sp; }
   // LOAD-WAIT (2 Dec, the user: "we need a wait feedback when loading a plane"): a plane picked through the garage's own
   // file door - the card is up at the pick, still up (a frame painted since) when the build starts, gone once it stands
   { const lw = { clicked: false };
@@ -238,6 +263,10 @@ if (!ONLY || ONLY === 'page') {
           st.did ? (st.moved.length ? 'moved: ' + st.moved.map(k => k + ' ' + JSON.stringify(ps.set[k]) + ' -> ' + JSON.stringify(st.s[k])).join(', ') : '') : 'the step could not be taken');
       }
     }
+    // WS-253 (7 Dec): the sticker's mark picker (two lines of six) spilled over the rows under it (the master: 'mark' 75 px in a 30 px row)
+    const sp = P.spill || {};
+    ok(sp.mark && sp.rows > 20 && sp.bad && !sp.bad.length, 'WS-253: no garage row\'s widget leaves its row (the shape tab, the finish tab with a sticker open)',
+      sp.mark ? (sp.bad || []).slice(0, 4).join('; ') + ' (rows ' + sp.rows + ')' : 'the sticker\'s mark row was not reached');
     // LOAD-WAIT (2 Dec): the wait card on a plane's load (the master: no card at all)
     const lw = P.loadWait || {};
     ok(lw.clicked && lw.atPick, 'LOAD-WAIT: the wait card is up the moment a plane is picked (a file)', lw.err || '');
