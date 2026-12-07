@@ -1,1 +1,5 @@
 === BATCH .batch_00 2026-12-07T20:57:25Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=AA,AFB0220,ANIMALS,APSMOOTH,ASSETS,AUDIO,BAY,BENCHTIME,BIPLANE,BOOMBOX,BUGBATCH,CABIN,CANDIDATES,CERTGATES,CHARS,CLIMATE,CLOCKBAKE,COMMITHYGIENE,CONTRACTS,COVER
+[run_gates] 0/20 jobs done · running APSMOOTH 30 s
+[run_gates] 0/20 jobs done · running APSMOOTH 60 s
+[run_gates] 0/20 jobs done · running APSMOOTH 90 s
+[run_gates] 0/20 jobs done · running APSMOOTH 120 s
