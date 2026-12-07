@@ -1,0 +1,9 @@
+job reds-repin-1
+ref claude/reds-6 -> f22e53e362e466ad81c86b9ae77bd650256ba59e
+start 2026-12-07T22:46:21Z
+nproc 4
+build 0
+cwd /workspace/wt-job-reds-repin-1
+cmd:
+git fetch origin claude/reds-walks; git show origin/claude/reds-walks:flyDiy/tools/reds_walk/repin_bitpins.js > ../repin_bitpins.js; node ../repin_bitpins.js flyDiy ENGCONFIG POD SKIS DMGFABRIC | tee ci/reds-repin-1/stdout.txt
+end 2026-12-07T22:50:43Z
