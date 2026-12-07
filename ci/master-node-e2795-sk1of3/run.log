@@ -75,3 +75,167 @@ GATE BOOMBOX: PASS
   (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
 GATE CLOCKBAKE: PASS
 [run_gates] 14/20 jobs done · running ASSETS 16 s, CLIMATE 9 s, COVER 1 s
+=== CLIMATE ===
+  ok   the sea can be re-applied without being redrawn, and walks after the wind
+  ok   the felt band is the draw’s, never re-decided
+GATE CLIMATE: PASS
+=== BIPLANE ===
+PERF: buildGen stock 37 ms, biplane 66 ms
+  ok   a biplane builds in under 3x the stock (floored at 20 ms)  (1.77x)
+GATE BIPLANE: PASS
+=== ANIMALS ===
+6 animals, 10 levels, 34 clips, 26,268 base triangles
+GATE ANIMALS: PASS
+=== CHARS ===
+PASS 8 ch01 stands 1.73 m (1.6-1.9)
+PASS 8 ch20 stands 1.77 m (1.6-1.9)
+GATE CHARS: PASS
+=== CABIN ===
+103 checks
+GATE CABIN: PASS
+=== COVER ===
+  ok   16e WS-127 the shaped cards light as the old bushes (the leaves' wrap and sun-through, the same TREE_LEAF dials) with NO specular, direct or the environment's (the user: "delete the specular")  (leaf terms in true, specular x uCardSpec true, look {"leaf":1,"spec":0})
+  ok   17 WS-064 THE ROOT'S FLOOR: the root darkens a tuft down to the floor (0.05 albedo) and never under; a tuft already under it (the dead grass) is not darkened; the rest untouched; floor 0 = before  (dead 0.03 at root 0.2 -> 0.0300 (floor 0: 0.0060), green 0.2 at 0.1 -> 0.0500, at 0.5 -> 0.1000, no root -> 0.2000)
+GATE COVER: PASS
+=== ASSETS ===
+  note: mats can tighten (run --baseline): src/viewer/pattern_vis.js 2/3
+  (22.3 s)
+GATE ASSETS: PASS
+=== BUGBATCH ===
+  ok   WS-047: the editor's row readout is the shared one
+  ok   WS-047: the Mini-Max reads the cabin it draws - reads ≈ 0.52 m wide, the sheet is 0.53 m across its widest waist (it read "≈ 0.26 m" before)
+GATE BUGBATCH: PASS
+=== COMMITHYGIENE ===
+note: 7 commit(s) since origin/master (merge-base e27956091)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== BENCHTIME ===
+EVERY TEST IS COMPUTED
+  ok     no watched (live) test on the bench
+  ok     the crosswind ladder is gone (its number is the design check's rudder row)
+  ok     USER 6 Dec: one bench check, two stickers - the bench check is the one quick row (the wing solved, the hydroplane run on floats); the four retired rows are its lines
+  ok     the only flown row is the test flight (awarded by the first arrival)
+NOTHING FREEZES THE PAGE
+  ok     a computed row waits for the sheet off the page (api.shakeReady) and shows no freeze card
+  ok     app.js shakeReady asks the sheet thread (the stand's lane, joined) unless the sheet is known
+  ok     the bench api carries shakeReady
+  ok     the wing loading is computed on the worker (loadq)
+  ok     the hydroplane runs in 60 ms slices, the page answering between
+  ok     the cursor spins (body.benchWorking) and so does the computing row
+AS FAST AS THE BENCH CHECK
+  ok     cub_2026-09-20_corrected: the bench check in 4029 ms (<= 6000)
+  ok     cub_2026-09-20_corrected: the density altitude in 121 ms (<= 1000)
+  ok     cub_2026-09-20_corrected: the wing loading, computed, in 1827 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+  ok     jodel_2026-09-20_corrected: the bench check in 5425 ms (<= 6000)
+  ok     jodel_2026-09-20_corrected: the density altitude in 154 ms (<= 1000)
+  ok     jodel_2026-09-20_corrected: the wing loading, computed, in 4818 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+  FAIL   cessna172r_2026-11-08: the bench check in 6493 ms (<= 6000)
+  ok     cessna172r_2026-11-08: the density altitude in 56 ms (<= 1000)
+  ok     cessna172r_2026-11-08: the wing loading, computed, in 6181 ms (480 frames; verdict HELD — over yield; <= 8000 and <= 2 bench checks)
+  ok     rufus_2026-10-18_certified: the bench check in 3340 ms (<= 6000)
+  ok     rufus_2026-10-18_certified: the density altitude in 95 ms (<= 1000)
+  ok     rufus_2026-10-18_certified: the wing loading, computed, in 2175 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+  ok     pa18_floats_2026-10-23: the bench check in 4514 ms (<= 6000)
+  ok     pa18_floats_2026-10-23: the density altitude in 19 ms (<= 1000)
+  ok     pa18_floats_2026-10-23: the wing loading, computed, in 2691 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+25 checks, 1 failed
+GATE BENCHTIME: FAIL
+(exit code 1)
+=== BAY ===
+  ok    wide bay, 4 cells: the reflector is inside the aerofoil (worst -7.6 mm, negative is clear)
+  ok    wide bay, 4 cells: and it stops short of the aft wall
+GATE BAY: PASS
+=== APSMOOTH ===
+APSMOOTH - the game's flight, the game's day; thresholds: roll <= 6 deg (tail-up to lift-off), air (expert) <= 10 deg, level h rms <= 5 m (from the capture; past the plan <= 10 m), hands <= 15 /min, touch <= 1.35 Vs
+  ok   cub expert         roll   1.0 deg (tail-up -> lift-off) | air 15 s   0.6 deg
+  ok   cub club           roll   1.0 deg (tail-up -> lift-off) | air 15 s   0.8 deg (KNOWN: the persona air weave)
+  ok   cub student        roll   0.9 deg (tail-up -> lift-off) | air 15 s   1.5 deg (KNOWN: the persona air weave)
+  FAIL cub level          HOME,w3: completed, h rms 1.32 m (peak 4.99), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.12 Vs, go-arounds 0 | before the capture 2.82 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 10)
+  ok   jodel expert       roll   0.5 deg (tail-up -> lift-off) | air 15 s   1.3 deg
+  ok   jodel club         roll   0.6 deg (tail-up -> lift-off) | air 15 s   1.7 deg (KNOWN: the persona air weave)
+  ok   jodel student      roll   0.5 deg (tail-up -> lift-off) | air 15 s   2.3 deg (KNOWN: the persona air weave)
+  FAIL jodel level        HOME,HOME: completed, h rms 50.9 m (peak 121.96), hands da/dr/de 3.14/2.35/1.18 /min, touch 1.06 Vs, go-arounds 0 | before the capture 26.53 s (worst 57.98 m; closing judged), past the plan 0.66 m (<= 10), 25.68 s never captured (judged)
+  ok   c172 expert        roll   3.6 deg (whole roll) | air 15 s   1.2 deg
+  ok   c172 club          roll   3.6 deg (whole roll) | air 15 s   1.7 deg (KNOWN: the persona air weave)
+  ok   c172 student       roll   3.7 deg (whole roll) | air 15 s   3.0 deg (KNOWN: the persona air weave)
+  FAIL c172 level         HOME,w3: completed, h rms 1.35 m (peak 4.98), hands da/dr/de 18.55/42.84/22.26 /min, touch 1.12 Vs, go-arounds 0 | before the capture 3.83 s (worst 13.06 m; closing judged), past the plan 4.53 m (<= 10)
+  ok   rufus expert       roll   0.6 deg (tail-up -> lift-off) | air 15 s   4.0 deg
+  ok   rufus club         roll   0.6 deg (tail-up -> lift-off) | air 15 s   4.8 deg (KNOWN: the persona air weave)
+  ok   rufus student      roll   0.6 deg (tail-up -> lift-off) | air 15 s   6.3 deg (KNOWN: the persona air weave)
+  FAIL rufus level        HOME,w3: NOT completed, h rms null m (peak 0), hands da/dr/de 0/0/0 /min, touch -, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 0 m (<= 10)
+  ok   mosquito expert    roll   1.0 deg (tail-up -> lift-off) | air 15 s   1.7 deg
+  ok   mosquito club      roll   1.0 deg (tail-up -> lift-off) | air 15 s   1.9 deg (KNOWN: the persona air weave)
+  ok   mosquito student   roll   1.2 deg (tail-up -> lift-off) | air 15 s   1.7 deg (KNOWN: the persona air weave)
+  FAIL mosquito level     HOME,w3: completed, h rms 25.33 m (peak 111.51), hands da/dr/de 72.47/17.05/11.08 /min, touch 1.35 Vs, go-arounds 0 | before the capture 5.63 s (worst 12.39 m; closing judged), past the plan 2.7 m (<= 10), 12.68 s never captured (judged)
+  INFO jodel HOME,w2      (w2 into the tailwind): completed, h rms 2.55 m, hands da/dr/de 6.89/30.77/1.38 /min, go-arounds 0, touch 1.06 Vs (never judged)
+  failures:
+    cub level: hands 20.54/min
+    jodel level: h rms 50.9
+    c172 level: hands 42.84/min
+    rufus level: not completed
+    mosquito level: h rms 25.33
+    mosquito level: hands 72.47/min
+GATE APSMOOTH: FAIL
+(exit code 1)
+=== AFB0220 ===
+  ok   flown off w2 onto the rough lane, the C172 lands fine (lateral -0.61 m, 280 m from the centre (phase FLARE); none crashed, 0 members broken)
+40 checks, 0 failed
+GATE AFB0220: PASS
+[run_gates] 19/20 jobs done · running CONTRACTS 24 s
+=== CONTRACTS ===
+DESIGNS x JOB CLASSES (jobs of the class each can physically do, of the sample):
+  cub   water 0 · short 3360 · altiport 1944 · group 0 · heavy 0 · bulk 0 · survey 693
+  jodel water 0 · short 1697 · altiport 1284 · group 0 · heavy 0 · bulk 0 · survey 693
+  c172  water 0 · short 0 · altiport 0 · group 94 · heavy 94 · bulk 51 · survey 210
+  c172f water 669 · short 0 · altiport 0 · group 14 · heavy 14 · bulk 15 · survey 282
+  twinf water 282 · short 0 · altiport 0 · group 0 · heavy 0 · bulk 0 · survey 282
+THE ROUTES (G2430: jobs of the sample, the share with 2+ destinations, the share starting at Jolene AFB):
+  field     1008  2+ destinations  76 %   AFB-first  14 %
+  minedock  1008  2+ destinations  66 %   AFB-first   4 %
+  resort    1008  2+ destinations  65 %   AFB-first  16 %
+  survey    1008  2+ destinations  70 %   AFB-first  35 %
+  clients   1008  2+ destinations  74 %   AFB-first  24 %
+  ALL       5040  2+ destinations  70 %   AFB-first  19 %
+  - minedock.02 stage 0 is flyable by a validated design
+  - minedock.03 stage 0 is flyable by a validated design
+  - resort.05 stage 0 is flyable by a validated design
+  - physical: the C172 takes two into the mine street
+2629 checks
+GATE CONTRACTS: FAIL (4 of 2629)
+(exit code 1)
+=== CANDIDATES ===
+  selftest a pool tile without its picture: red (ok)
+  selftest no export all button: red (ok)
+GATE CANDIDATES: PASS
+=== CERTGATES ===
+  ok   page: the flying plane is judged on the roll-out's fingerprint
+  ok   page: the fleet card draws the certificate line
+GATE CERTGATES: PASS
+
+──────── summary ────────
+AA        PASS     0.0 s
+AUDIO     PASS   212.4 s
+BOOMBOX   PASS     0.6 s
+CLOCKBAKE PASS   183.2 s
+CLIMATE   PASS    16.1 s
+BIPLANE   PASS    78.8 s
+ANIMALS   PASS     2.2 s
+CHARS     PASS     0.4 s
+CABIN     PASS     0.7 s
+COVER     PASS    21.8 s
+ASSETS    PASS    22.4 s
+BUGBATCH  PASS    44.6 s
+COMMITHYGIENE PASS     0.9 s
+BENCHTIME FAIL    58.0 s
+BAY       PASS     0.1 s
+APSMOOTH  FAIL  1408.5 s
+AFB0220   PASS   406.9 s
+CONTRACTS FAIL    28.4 s
+CANDIDATES PASS   235.4 s
+CERTGATES PASS    19.2 s
+total           2740.6 s
+wall            1866.2 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.
+=== BATCH END .batch_00 exit=0 2026-12-07T21:28:32Z
+=== BATCH .batch_01 2026-12-07T21:28:32Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=COWL,CREWSYM,DASH,DERELICT,DESIGNCHECK,DMGCERT,DMGCRASHUI,DMGFABRIC,DMGFPS,DMGHULL,DMGLOOK,DMGNOSEOVER,DMGPLOUGH,DMGSCUFF,DMGSKINGPU,DMGWALL,DRAFTING,DRIVE-TRIP,ECON,ENERGY
