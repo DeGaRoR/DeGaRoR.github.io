@@ -1,6 +1,6 @@
 
 == DESIGNCHECK.log
-DESIGNCHECK FAIL  VALIDATED - no FAIL row
+DESIGNCHECK FAIL  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
 == FLEX.log
 FLEX FAIL  FAIL  tail arm: the tube factor is live (K 1 reads 3x softer in rise or roll)
 == LOAD.log
