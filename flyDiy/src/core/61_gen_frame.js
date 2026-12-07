@@ -381,6 +381,13 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
   // G3505: the gauge's knee for strength (GEN_RULES.gaugeHoldK x the airframe material's design gross); Infinity = off
   // (WEIGHT STUDY L4: an airframe BUILT FOR a weight - the soft shell - has no knee: its sections never grow past it)
   const kneeW = R.gaugeHoldK > 0 && !(M && M.buildKg > 0) ? R.gaugeHoldK * (((GEN_MATERIALS[S.material] || {}).refGross) || 550) : Infinity;
+  // WS-237 (the user, 6 Dec: "Ensure that the number of leaves are working in physics too for the Tailwheel"): THE LEAF
+  // PACK - the tail spring's leaves (gear.twLeaves, the garage's s2_twLeaves; absent or 1: one leaf, as every build flew).
+  // A pack of n leaves is n springs in parallel (each bends round the same seat, the shorter ones riding under the main
+  // leaf): k x n, so the static deflection and the travel under a load go as 1/n. The rubbing between the leaves is a
+  // pack's own damping (a single leaf has next to none): c x n, the damping ratio up by sqrt(n). Set over the tail's
+  // branches below (not a tricycle's nose leg, not the PC-6's telescopic oleo), on the spring members only (vis 'leg')
+  let LEAF = 1;
   const B = (a, b, cls, ext, vis, mnt, opt) => {
     const L = Math.hypot(P[b][0]-P[a][0], P[b][1]-P[a][1], P[b][2]-P[a][2]);
     // A MEMBER BETWEEN TWO POINTS THAT ARE ONE POINT IS REFUSED (REVIEW
@@ -432,6 +439,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
       const short = Math.min(4, Math.max(1, R.twLeg / L));
       kG *= short; cG *= Math.sqrt(short);
     }
+    if (isG && vis === 'leg' && LEAF !== 1) { kG *= LEAF; cG *= LEAF; }   // WS-237: the leaf pack (LEAF above)
     // MB THROUGHOUT (G117, the user: "WYSIWYG is the rule"): a member is
     // stiff, damped, heavy and priced as WHAT THE SECTION IS BUILT FROM —
     // G116 coupled the mass and the money and deliberately left k/c on the
@@ -3406,6 +3414,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
 
   // The third wheel. `refs.tw` is whichever it is — the solver steers that node
   // and the sign of twSteer says which end it lives at.
+  LEAF = !trike && S.gear.twLeaves >= 2 ? Math.min(4, Math.round(S.gear.twLeaves)) : 1;   // WS-237: the tail spring's leaf pack
   if (trike) {
     // NOSEWHEEL, forward under the engine bay, at a height that leaves the
     // aeroplane essentially level (a touch nose-up, the way a real trike sits).
@@ -3524,6 +3533,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     }
     TW = twId[-1]; TW2 = twId[1];
   } else if (S.gear.twOleo && (genOleoUsable(S.gear.twOleo) || genOleoRigid(S.gear.twOleo)) && !SKID && S.gear.twX != null && S.gear.twY != null) {
+    LEAF = 1;   // (WS-237: a telescopic oleo, no leaves)
     // PC6-OLEO (15 Nov, the user: "we really need to build the actual [suspension] piece to it. That's essential, that's
     // its reason to be"): THE PC-6's TAILWHEEL, A TELESCOPIC OLEO. The cylinder (TOA its top, TOB its foot: on the
     // strut's line through the wheel's RELAXED place - the drawing is the strut fully extended, in flight) clamped to
@@ -3605,6 +3615,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     // wheel's node alone 8 kg let a PC-6's spring snap through under full rudder at the take-off's start (measured)
     if (SKR && SKR.third) pt(TPB, 0.6 * SKR.third.kg);
   }
+  LEAF = 1;   // (WS-237: the tail's branches done)
   // LAZAIR: THE V TIPS' EXTRA WHEELS (gear.vTip 'extra': a tricycle's tail-strike wheels, or a second pair beside any
   // gear) - one rolling contact under each tip (refs.xw: 30_solver rolls it as a main without brakes; castoring, it
   // takes no side force), where the gear layer drew it (vTip x / y / z), else under the frame's V tips by the fork's
