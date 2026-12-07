@@ -5,3 +5,5 @@ DESIGNCHECK FAIL  VALIDATED - no FAIL row
 LOAD FAIL  FAIL  every airframe survived the ultimate load
 == TAKEOFF.log
 TAKEOFF FAIL  FAIL turn-around (cub, East Point): never off the strip — 21.9 s, -5.7 m past an end
+== TOW.log
+TOW FAIL  FAIL CIRCUIT  archaeopteryx: released at 95 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 220 m out, glide ratio flown 1.2: ; landed on the runway, 1999 m in (1485 past the aim), 5.0 m off the centreline, sink 16.04 m/s, 326 m
