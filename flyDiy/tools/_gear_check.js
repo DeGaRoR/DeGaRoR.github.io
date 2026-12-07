@@ -162,6 +162,12 @@ check(STATIONS.length >= 1, 'the default bench has no gear stations');
 {
   const R = k => GP.WHEEL_ROWS.find(r => r[0] === k), opt = r => r && r[r.length - 1];
   const ctl = R('brkCtl'), line = R('brkLine');
+  // A0 (7 Dec: no control on master doing nothing): without the brake model (master's GEN_BRAKES, no .ctl) neither row,
+  // nor the torque note, is offered; with it (* Planes' WS-240 core) they are - the rest of the block runs with the model
+  delete win.GEN_BRAKES;
+  check(ctl && line && !GP.brakeModel() && [ctl, line].every(r => !r[r.length - 1].when({ brkHold: 2 })) && R('brkHold')[R('brkHold').length - 1].note({ brkHold: 2 }) === '',
+        'WS-240: no brake model (master today) - the control and line rows and the torque note are hidden');
+  win.GEN_BRAKES = { sailplane: { ctl: 'hand' } };
   check(ctl && line && ctl[2] === 0 && ctl[3] === 2 && line[2] === 0 && line[3] === 1 && ctl[5].length === 3 && line[5].length === 2,
         'WS-240: brkCtl (toe / heel / hand lever) and brkLine (hydraulic / cable) are gear-page rows');
   check(!('brkCtl' in P0) && !('brkLine' in P0) && opt(line).absent === 0 && typeof opt(ctl).follow === 'function' && opt(ctl).absent == null,
@@ -179,7 +185,8 @@ check(STATIONS.length >= 1, 'the default bench has no gear stations');
   check(rim.indexOf('brkCtl') === rim.indexOf('brkHold') + 1 && rim.indexOf('brkLine') === rim.indexOf('brkHold') + 2,
         'WS-240: filed beside brkHold in the wheels\' rim group', JSON.stringify(rim));
   const DSRC = fs.readFileSync(path.join(__dirname, '_cage_design.js'), 'utf8');
-  check(/key: 'brakeCtlT'[\s\S]{0,200}twin: \['brkCtl'\], when: P => \+P\.brkHold > 0/.test(DSRC) && /key: 'brakeLineT'[\s\S]{0,200}twin: \['brkLine'\], when: P => \+P\.brkHold > 0/.test(DSRC) &&
+  const tw = k => new RegExp("twin: \\['" + k + "'\\], when: P => !!\\(W\\.GEAR_PAGE && W\\.GEAR_PAGE\\.brakeModel\\(\\)\\) && \\+P\\.brkHold > 0");
+  check(/key: 'brakeCtlT'/.test(DSRC) && tw('brkCtl').test(DSRC) && /key: 'brakeLineT'/.test(DSRC) && tw('brkLine').test(DSRC) &&
         /writes: \{ cage: \{ brkCtl: i \} \}/.test(DSRC) && /writes: \{ cage: \{ brkLine: i \} \}/.test(DSRC),
         'WS-240: the design tiles brakeCtlT / brakeLineT - their own row each, shown once a brake is chosen');
 }

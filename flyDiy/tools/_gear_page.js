@@ -196,6 +196,12 @@ const BRAKE_TEXT = [null, 'about 120 N·m a wheel at the hub (estimated); cable 
   'about 250 N·m a wheel (estimated, Cleveland 30-9 class)', 'about 650 N·m a wheel (estimated, Beringer / Grove class)',
   'about 80 N·m (estimated, Tost class); pulled by the airbrake handle, both wheels together'];
 const BRAKE_CTL_OF_HOLD = [0, 1, 0, 0, 2];
+// A0 (7 Dec: "no control may sit on master doing nothing"): the two rows, their tiles and these texts show only once the
+// physics carries the brake model (* Planes' WS-240 join + core: GEN_BRAKES gives each brake its control, sailplane.ctl);
+// before that the core reads neither row, so neither is offered
+const brakeModel = () => { let B = null; try { B = typeof GEN_BRAKES !== "undefined" ? GEN_BRAKES : null; } catch (e) {}
+  if (!B && typeof window !== "undefined") B = window.GEN_BRAKES || null;
+  return !!(B && B.sailplane && B.sailplane.ctl); };
 const brakeCtlOf = P => (P.brkCtl != null ? Math.round(+P.brkCtl) : BRAKE_CTL_OF_HOLD[Math.round(+P.brkHold || 0)] || 0);
 const WHEEL_ROWS = [
   ['whProfile', 'carcass', 0, 4, 1, ['standard', 'tundra balloon', 'slim', 'bicycle (light)', 'military lug (1940s)']],
@@ -214,7 +220,7 @@ const WHEEL_ROWS = [
   ['whBrake', 'brake type', 0, 2, 1, ['disc', 'drum', 'car drum (inside the rim)'], notCycle],
   ['brkHold', 'brakes (hold, mass)', 0, 4, 1, ['as it was', 'heel drums', 'single-caliper discs', 'double-caliper discs', 'sailplane wheel drum'],
     // WS-240 (* Planes' texts, 7 Dec; A0's rule: a torque not sourced from a maker says it is estimated)
-    { note: P => { const i = Math.round(+P.brkHold || 0); return i ? BRAKE_TEXT[i] + ' - torque ratings estimated; a bigger wheel holds less per N·m of brake. ' +
+    { note: P => { const i = Math.round(+P.brkHold || 0); return i && brakeModel() ? BRAKE_TEXT[i] + ' - torque ratings estimated; a bigger wheel holds less per N·m of brake. ' +
         'A brake that asks more than the tyre’s grip locks the wheel: it slides and stops steering' : ''; } }],
   // WS-240 (the user via A0 + * Planes, 7 Dec: a pro brake model, a model per option): HOW the brakes are worked and WHAT
   // carries the force - shown once a brake is chosen (brkHold > 0), absent = toe brakes on hydraulic lines (no key, no saved
@@ -222,10 +228,10 @@ const WHEEL_ROWS = [
   // (absent, the control FOLLOWS the brakes chosen - drums are heel brakes, discs toe brakes - a display only, no key
   // written; the sailplane drum is on the airbrake handle whatever this says (GEN_BRAKES.sailplane.ctl), so no row there)
   ['brkCtl', 'brake control', 0, 2, 1, ['toe brakes (each main on its own)', 'heel brakes (each main on its own)', 'hand lever (both together, no differential)'],
-    { when: P => +P.brkHold > 0 && Math.round(+P.brkHold) !== 4, follow: () => brakeCtlOf((window.CAGE_UI && window.CAGE_UI.P) || {}),
+    { when: P => brakeModel() && +P.brkHold > 0 && Math.round(+P.brkHold) !== 4, follow: () => brakeCtlOf((window.CAGE_UI && window.CAGE_UI.P) || {}),
       followTitle: 'follows the brakes chosen (drums: heel brakes, discs: toe brakes) - untick to choose' }],
   ['brkLine', 'brake line', 0, 1, 1, ['hydraulic', 'cable / mechanical (0.7 of the torque, a dead band, slower)'],
-    { when: P => +P.brkHold > 0, absent: 0 }],
+    { when: P => brakeModel() && +P.brkHold > 0, absent: 0 }],
   // CAR-3 (WHEEL-TEX): the tyres' and rims' own PBR maps - the tread, the sidewall's lettering, the wear and the dirt
   // (absent = the plain materials); the pattern (auto: a car all-season, an aeroplane ribbed) and the dirt. Not on the
   // bicycle wheel (wheelCycle draws its own)
@@ -405,6 +411,6 @@ const gearStations = P => {
 };
 
 window.GEAR_PAGE = { DEF, LEG_ROWS, LEG_KEYS, LEGS, STEERS, TW_STEERS, WHEEL_ROWS, THIRD_WHEEL_ROWS, THIRD_WHEEL_KEYS,
-                     BRAKE_TEXT, BRAKE_CTL_OF_HOLD, brakeCtlOf,
+                     BRAKE_TEXT, BRAKE_CTL_OF_HOLD, brakeCtlOf, brakeModel,
                      PRESETS, gearDefaults, gearLegP, gearStations, vDownOf, vTipOf };
 })();
