@@ -2286,7 +2286,7 @@ const DESIGN_ROWS = [
   // brakes' hold row's twin - and the drawn brake follows (drums drawn as drums, discs as discs)
   { key: 'brakesT', label: 'Brakes', kind: 'discriminator',
     group: 'undercarriage', status: 'live', slot: true, twin: ['brkHold'],
-    help: 'how hard the brakes can hold: stronger brakes stop shorter, weigh more and cost more',
+    help: 'how hard the brakes can hold: stronger brakes stop shorter, weigh more and cost more (torque ratings estimated; a brake that asks more than the tyre’s grip locks the wheel: it slides and stops steering)',
     read: P => Math.round(P.brkHold || 0),
     options: () => [['as it was', 'locks the wheels on any surface (the old law, no mass)', 0],
                     ['Heel drums', 'about 0.2 g on a 550 kg aeroplane: the J-3, the D.112', 1],
@@ -2298,14 +2298,17 @@ const DESIGN_ROWS = [
         const R = B && k ? B[k] : null;
         // (a slot tile writes its own row only, GATE DESIGN: the drawn brake stays the gear page's whBrake row)
         void drum;
-        return { value: i, label, icon: iconBrake(i), note: R ? note + ' - ' + R.kg + ' kg, ' + R.perWheelN + ' N a wheel' : note,
+        // (WS-240: the torque in * Planes' words, estimated until sourced, from the gear page's BRAKE_TEXT)
+        const T = W.GEAR_PAGE && W.GEAR_PAGE.BRAKE_TEXT && W.GEAR_PAGE.BRAKE_TEXT[i];
+        if (T) note = T;
+        return { value: i, label, icon: iconBrake(i), note: R ? note + ' - ' + R.kg + ' kg' : note,
                  writes: { cage: { brkHold: i } } }; }) },
   // WS-240 (the user via A0 + * Planes, 7 Dec): the two rows beside the brakes' hold, their tiles shown once a brake is
   // chosen (the torque behind each is * Planes' physics; its ratings estimated until sourced)
   { key: 'brakeCtlT', label: 'Brake control', kind: 'discriminator',
-    group: 'undercarriage', status: 'live', slot: true, twin: ['brkCtl'], when: P => +P.brkHold > 0,
+    group: 'undercarriage', status: 'live', slot: true, twin: ['brkCtl'], when: P => +P.brkHold > 0 && Math.round(+P.brkHold) !== 4,
     help: 'how the brakes are worked: toe or heel brakes hold each main on its own (steering by brake), a hand lever holds both together',
-    read: P => Math.round(P.brkCtl || 0),
+    read: P => (P.brkCtl != null ? Math.round(+P.brkCtl) : [0, 1, 0, 0, 2][Math.round(+P.brkHold || 0)] || 0),   // (absent: the brakes' own control, drums heel)
     options: [['Toe brakes', 'on top of the rudder pedals: each main on its own', 0], ['Heel brakes', 'pedals under the heels: each main on its own - the J-3, the Tiger Moth', 1],
               ['Hand lever', 'one lever, both wheels together, no differential: ultralights, sailplanes', 2]]
       .map(([label, note, i]) => ({ value: i, label, icon: iconBrakeCtl(i), note, writes: { cage: { brkCtl: i } } })) },
@@ -2313,7 +2316,7 @@ const DESIGN_ROWS = [
     group: 'undercarriage', status: 'live', slot: true, twin: ['brkLine'], when: P => +P.brkHold > 0,
     help: 'what carries the force to the brake: hydraulic is firm and quick, a cable gives less at full force and comes on softer',
     read: P => Math.round(P.brkLine || 0),
-    options: [['Hydraulic', 'a master cylinder and a line: firm and quick', 0], ['Cable', 'a cable and its pulleys: less torque at full force, softer and slower', 1]]
+    options: [['Hydraulic', 'a master cylinder and a line: firm and quick', 0], ['Cable', 'a cable and its pulleys: 0.7 of the torque, a dead band, slower', 1]]
       .map(([label, note, i]) => ({ value: i, label, icon: iconBrakeLine(i), note, writes: { cage: { brkLine: i } } })) },
   { key: 'carcassT', label: 'Tyre carcass', kind: 'discriminator',
     group: 'undercarriage', status: 'live', slot: true, twin: ['whProfile'],

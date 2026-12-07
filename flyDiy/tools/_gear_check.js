@@ -164,10 +164,16 @@ check(STATIONS.length >= 1, 'the default bench has no gear stations');
   const ctl = R('brkCtl'), line = R('brkLine');
   check(ctl && line && ctl[2] === 0 && ctl[3] === 2 && line[2] === 0 && line[3] === 1 && ctl[5].length === 3 && line[5].length === 2,
         'WS-240: brkCtl (toe / heel / hand lever) and brkLine (hydraulic / cable) are gear-page rows');
-  check(!('brkCtl' in P0) && !('brkLine' in P0) && opt(ctl).absent === 0 && opt(line).absent === 0,
-        'WS-240: both ABSENT at their default (toe, hydraulic) - no key in the defaults');
-  check([ctl, line].every(r => !opt(r).when({ brkHold: 0 }) && opt(r).when({ brkHold: 2 })),
-        'WS-240: both shown only once a brake is chosen (brkHold > 0)');
+  check(!('brkCtl' in P0) && !('brkLine' in P0) && opt(line).absent === 0 && typeof opt(ctl).follow === 'function' && opt(ctl).absent == null,
+        'WS-240: both ABSENT - no key in the defaults; the line hydraulic, the control FOLLOWS the brakes chosen');
+  check([0, 1, 2, 3, 4].map(h => GP.brakeCtlOf({ brkHold: h })).join() === '0,1,0,0,2' && GP.brakeCtlOf({ brkHold: 1, brkCtl: 2 }) === 2,
+        'WS-240: the control a brake comes with - drums heel, discs toe, the sailplane drum the hand lever; a set row wins');
+  check([ctl, line].every(r => !opt(r).when({ brkHold: 0 }) && opt(r).when({ brkHold: 2 })) && !opt(ctl).when({ brkHold: 4 }) && opt(line).when({ brkHold: 4 }),
+        'WS-240: both shown only once a brake is chosen; no control row on the sailplane drum (its airbrake handle)');
+  const hn = opt(R('brkHold')).note;
+  check(typeof hn === 'function' && hn({ brkHold: 0 }) === '' && /estimated/.test(hn({ brkHold: 2 })) && /locks the wheel/.test(hn({ brkHold: 2 })) &&
+        GP.BRAKE_TEXT.slice(1).every(t => /estimated/.test(t)),
+        'WS-240: the brakes row says its torque is estimated (A0: unsourced = inferred) and that a brake past the grip locks the wheel');
   const PARTS = require(path.join(__dirname, '_cage_parts.js'));
   const rim = (PARTS.partByKey.wheels.groups.find(g => g[0] === 'rim') || [0, []])[1];
   check(rim.indexOf('brkCtl') === rim.indexOf('brkHold') + 1 && rim.indexOf('brkLine') === rim.indexOf('brkHold') + 2,
