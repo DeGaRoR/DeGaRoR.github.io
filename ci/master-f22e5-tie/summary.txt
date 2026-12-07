@@ -1,0 +1,5 @@
+BENCH FAIL  FAIL builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 9; now 10, 10)
+DESIGNCHECK FAIL  VALIDATED - no FAIL row
+FLIGHTQ FAIL  FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
+POD FAIL  FAIL c172: pod off, the whole def is the base's bytes (b2794a26:176515)
+SKIS FAIL  FAIL builds/cub_2026-09-20_corrected.json: def 67eaf6303c49, sheet 92c4c3242a44, 300 steps 4ca749961afd (base 67eaf6303c49 / 59b09f2c0aa5 / 4ca749961afd)
