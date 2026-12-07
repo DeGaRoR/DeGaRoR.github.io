@@ -1,0 +1,14 @@
+job: master-node-e2795-sk3of3
+ref: e27956091c2212da1f79941e8f102b6fca0821b2
+sha: e27956091c2212da1f79941e8f102b6fca0821b2
+start: 2026-12-07T20:58:43Z
+nproc: 4
+node: v22.23.5
+cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=AERO,ALTIPORT,APHONEST,ASSETBUDGET,ATMOS,BACKGUARD,BENCH,BIPLANE,BOOMBOX,BUGBATCH,CABIN,CANDIDATES,CERTGATES,CHARS,CLIMATE,CLOCKBAKE,COMMITHYGIENE,CONTRACTS,COVER,COWL
+split: all 456 gate ids from run_gates.js; dropped 15 that really launch a browser (see summary.txt SKIPPED-BROWSER, classifier = static scan of each gate file + the tools it requires/spawns; read-only references and comments not counted; no classifier on origin); 441 left, sorted with LC_ALL=C sort (byte order), this worker runs index i % 3 == 2 (0-based) = 147 gates, in batches of 20.
+note: FLIGHTSCRIPT, TUTORFLY, TUTORWALK, TUTORLOCK, GARAGEBUGS (--only=node), COOKWAIT, CLOUD, UILAYER, LIVERYFRAME, CITYHOST, FLIGHTREC, ASSETS mention browser tools but only read them or call their node paths: kept as node.
+note: the fetch finished after the start; origin/master has since moved to f321ce05a. This job runs e27956091 (the job id's and A0's expected SHA) so the three workers share one base. No classify_gates.js on origin/master or claude/battery/*.
+batch exit: 1
+cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=CREWSYM,DASH,DERELICT,DESIGNCHECK,DMGCERT,DMGCRASHUI,DMGFABRIC,DMGFPS,DMGHULL,DMGLOOK,DMGNOSEOVER,DMGPLOUGH,DMGSCUFF,DMGSKINGPU,DMGWALL,DRAFTING,DRIVE-TRIP,ECON,ENERGY,ENGDRAWN
+note: paused at the batch-2 boundary (21:27 UTC on) while the priority jobs mapreds-flat-g1/g2 ran; no gate was running across the pause.
+out: claude/ci-results-master-node-e2795-sk3of3 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

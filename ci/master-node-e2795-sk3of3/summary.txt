@@ -1,0 +1,170 @@
+AERO PASS
+ALTIPORT FAIL FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+    FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 950 m, over the strip's 709 m)  (FINAL at 828.8 m MSL, 1397.5 m out (120 m over the strip's highest ground; the circuit 305 m))
+    FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 759.5 m MSL (the strip 690..709 m); no flare-guard said | )
+    the metal Cessna: FAIL HOME > tw_ski          692 s | dep: turned 294.4 deg (U-turn), roll 109.8 m in, lift-off 169.2 m | final 1676.3 m / 828.6 m, clear 15.3 m (ground) | td - | fuel 20.1 L | warnings lineup-timeout at 284.9 s | FAULTS off-strip (the landing roll left tw_ski's box); ground-loop (th
+    FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":887.7,"fuel":25})
+    FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":1911,"breaks":15,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; ground-loop: the nose 31.5 deg off the landing roll on tw_ski at 36.5 m
+    FAIL 5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200)a: the flown downhill run no longer than the contract law's  (never 2.5 m up)
+    FAIL 5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200)b: the run fits the 280 m strip from its top end with 10 m to spare (the pilot lines up 18 m below the top: Pilot's)  (-)
+APHONEST PASS
+ASSETBUDGET PASS
+ATMOS PASS
+BACKGUARD PASS
+BENCH FAIL FAIL builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 9; now 10, 10)
+    FAIL builds/rufus_2026-10-18_certified.json: the load door still builds the body that was stamped (1a66f8b1, recorded cc88a9ce)
+BIPLANE PASS
+BOOMBOX PASS
+BUGBATCH PASS
+CABIN PASS
+CANDIDATES PASS
+CERTGATES PASS
+CHARS PASS
+CLIMATE PASS
+CLOCKBAKE PASS
+COMMITHYGIENE PASS
+CONTRACTS THROW (exit code 1)
+COVER PASS
+COWL PASS
+CREWSYM THROW (no result in log)
+DASH THROW (no result in log)
+DERELICT THROW (no result in log)
+DESIGNCHECK THROW (no result in log)
+DMGCERT THROW (no result in log)
+DMGCRASHUI THROW (no result in log)
+DMGFABRIC THROW (no result in log)
+DMGFPS THROW (no result in log)
+DMGHULL THROW (no result in log)
+DMGLOOK THROW (no result in log)
+DMGNOSEOVER THROW (no result in log)
+DMGPLOUGH THROW (no result in log)
+DMGSCUFF THROW (no result in log)
+DMGSKINGPU THROW (no result in log)
+DMGWALL THROW (no result in log)
+DRAFTING THROW (no result in log)
+DRIVE-TRIP THROW (no result in log)
+ECON THROW (no result in log)
+ENERGY THROW (no result in log)
+ENGDRAWN THROW (no result in log)
+ENGINEDIALS THROW (no result in log)
+ENGTORQUE THROW (no result in log)
+FENCES THROW (no result in log)
+FITMANUAL THROW (no result in log)
+FLEX THROW (no result in log)
+FLIGHTREC THROW (no result in log)
+FLOATLETTERS THROW (no result in log)
+FLOATSCLASSIC-WATER THROW (no result in log)
+FOG THROW (no result in log)
+FREIGHT THROW (no result in log)
+GARAGEFIRST THROW (no result in log)
+GE THROW (no result in log)
+GEN THROW (no result in log)
+GEOPARITY THROW (no result in log)
+GLIDE THROW (no result in log)
+GREENGRASS THROW (no result in log)
+GROUNDQUERY THROW (no result in log)
+HANGARVIEW THROW (no result in log)
+HISTORY THROW (no result in log)
+HONESTY THROW (no result in log)
+HOUSEWORKER THROW (no result in log)
+HULLWARM THROW (no result in log)
+HYDRODYN THROW (no result in log)
+IDLEPROP THROW (no result in log)
+INSTANT THROW (no result in log)
+INTROSCENE THROW (no result in log)
+JOINPARITY THROW (no result in log)
+KTX2 THROW (no result in log)
+LIFE THROW (no result in log)
+LINEUP THROW (no result in log)
+LIVERYFRAME THROW (no result in log)
+LIVERYSTICKERS THROW (no result in log)
+LOADS THROW (no result in log)
+MAPBAKE THROW (no result in log)
+MEDIA THROW (no result in log)
+MISSIONFEAS THROW (no result in log)
+MISSIONS THROW (no result in log)
+MOUNT THROW (no result in log)
+MUDFLY THROW (no result in log)
+NACLAG THROW (no result in log)
+NAVAID THROW (no result in log)
+NIGHTEXPOSURE THROW (no result in log)
+OBSTACLE THROW (no result in log)
+PACECADENCE THROW (no result in log)
+PANELGEAR THROW (no result in log)
+PARTS THROW (no result in log)
+PATCHWORKER THROW (no result in log)
+PERFBENCH THROW (no result in log)
+PHONELAND THROW (no result in log)
+PILLAR THROW (no result in log)
+PILOTCANFLY THROW (no result in log)
+PLAN THROW (no result in log)
+PLANETHUMB THROW (no result in log)
+POD THROW (no result in log)
+POSEHIDDEN THROW (no result in log)
+PREMISES THROW (no result in log)
+PROCURE THROW (no result in log)
+PROJECTS THROW (no result in log)
+PWA THROW (no result in log)
+QUADWIN THROW (no result in log)
+RAYINDEX THROW (no result in log)
+RECDIVERGE THROW (no result in log)
+REFLOCK THROW (no result in log)
+ROCKS THROW (no result in log)
+ROLLSND THROW (no result in log)
+ROUNDTRIP THROW (no result in log)
+RPM THROW (no result in log)
+RWYTREES THROW (no result in log)
+SCENEDETAIL THROW (no result in log)
+SCENERYLIGHTS THROW (no result in log)
+SETTLE THROW (no result in log)
+SHOULDER THROW (no result in log)
+SIMWORKER-EDGES THROW (no result in log)
+SIMWORKER-PLACE THROW (no result in log)
+SKIN THROW (no result in log)
+SKISARDENT THROW (no result in log)
+SNAPSHOTS THROW (no result in log)
+SOAR THROW (no result in log)
+SPECFIX THROW (no result in log)
+STAGES THROW (no result in log)
+STARTER THROW (no result in log)
+STORAGE THROW (no result in log)
+STORY THROW (no result in log)
+STRIPGROUND THROW (no result in log)
+STRIPWORKER THROW (no result in log)
+SUBSTEP THROW (no result in log)
+TAILWHEEL THROW (no result in log)
+TANKMOUNT THROW (no result in log)
+TECH THROW (no result in log)
+TOTEM THROW (no result in log)
+TOWNKIT THROW (no result in log)
+TREECRASH THROW (no result in log)
+TREES THROW (no result in log)
+TUTORWALK THROW (no result in log)
+UISMOKE-PHONE THROW (no result in log)
+UNIFY THROW (no result in log)
+VIEW THROW (no result in log)
+WATERDAMP THROW (no result in log)
+WEARPRICE THROW (no result in log)
+WEATHERPLAN THROW (no result in log)
+WETFX-PAGE THROW (no result in log)
+WINCH THROW (no result in log)
+WINGROWS THROW (no result in log)
+WINGSTRUCT THROW (no result in log)
+WORKBENCH THROW (no result in log)
+WORLDRENDER THROW (no result in log)
+WS156 THROW (no result in log)
+DMGCERTCOST SKIPPED-BROWSER (dropped before the 3-way split; all workers) _dmg_certcost_check.js: chromium.launch
+DMGGLASS SKIPPED-BROWSER (dropped before the 3-way split; all workers) _dmg_glass_check.js: playwright')).chromium; } catch (e2) { return null; } } } as
+DMGDETERMINISM SKIPPED-BROWSER (dropped before the 3-way split; all workers) _dmg_determinism_check.js: playwright'))); } catch (e2) { } } let br = null; if (c
+CARDS SKIPPED-BROWSER (dropped before the 3-way split; all workers) _cards_check.js: remote-debugging-port
+FLOATDUP SKIPPED-BROWSER (dropped before the 3-way split; all workers) _floatdup_check.js: remote-debugging-port
+SPLAT SKIPPED-BROWSER (dropped before the 3-way split; all workers) _splat_check.js: remote-debugging-port
+GARAGEBUGS-PAGE SKIPPED-BROWSER (dropped before the 3-way split; all workers) _garagebugs_check.js -> plane_shot.js: remote-debugging-port + argv --only=page
+BETA SKIPPED-BROWSER (dropped before the 3-way split; all workers) _beta_check.js -> plane_shot.js: remote-debugging-port
+PRECISE SKIPPED-BROWSER (dropped before the 3-way split; all workers) _precise_check.js -> plane_shot.js: remote-debugging-port
+GARAGETAPS SKIPPED-BROWSER (dropped before the 3-way split; all workers) _garagetaps_check.js -> plane_shot.js: remote-debugging-port
+SHEETWORKER SKIPPED-BROWSER (dropped before the 3-way split; all workers) _sheetworker_check.js -> master_bench.js: remote-debugging-port
+PILOTPAGE SKIPPED-BROWSER (dropped before the 3-way split; all workers) _pilotpage_check.js -> tour_real.js: remote-debugging-port
+SOFTGPU SKIPPED-BROWSER (dropped before the 3-way split; all workers) _softgpu_check.js -> soft_still.js: chromium.launch
+PAGERIG SKIPPED-BROWSER (dropped before the 3-way split; all workers) _pagerig_check.js: page_rig.js'
+LAZY SKIPPED-BROWSER (dropped before the 3-way split; all workers) _lazy_check.js: chromium.launch

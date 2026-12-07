@@ -1,0 +1,395 @@
+##### node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=AERO,ALTIPORT,APHONEST,ASSETBUDGET,ATMOS,BACKGUARD,BENCH,BIPLANE,BOOMBOX,BUGBATCH,CABIN,CANDIDATES,CERTGATES,CHARS,CLIMATE,CLOCKBAKE,COMMITHYGIENE,CONTRACTS,COVER,COWL
+[run_gates] 0/23 jobs done · running APHONEST 30 s, CANDIDATES 30 s
+[run_gates] 0/23 jobs done · running APHONEST 60 s, CANDIDATES 60 s
+[run_gates] 0/23 jobs done · running APHONEST 90 s, CANDIDATES 90 s
+[run_gates] 0/23 jobs done · running APHONEST 120 s, CANDIDATES 120 s
+[run_gates] 0/23 jobs done · running APHONEST 150 s, CANDIDATES 150 s
+[run_gates] 0/23 jobs done · running APHONEST 180 s, CANDIDATES 180 s
+[run_gates] 0/23 jobs done · running APHONEST 210 s, CANDIDATES 210 s
+[run_gates] 0/23 jobs done · running APHONEST 240 s, CANDIDATES 240 s
+[run_gates] 0/23 jobs done · running APHONEST 270 s, CANDIDATES 270 s
+[run_gates] 0/23 jobs done · running APHONEST 300 s, CANDIDATES 300 s
+[run_gates] 2/23 jobs done · running ALTIPORT/0 27 s, ALTIPORT/1 27 s, ALTIPORT/2 16 s
+[run_gates] 2/23 jobs done · running ALTIPORT/0 57 s, ALTIPORT/1 57 s, ALTIPORT/2 46 s
+[run_gates] 2/23 jobs done · running ALTIPORT/0 87 s, ALTIPORT/1 87 s, ALTIPORT/2 76 s
+[run_gates] 2/23 jobs done · running ALTIPORT/0 117 s, ALTIPORT/1 117 s, ALTIPORT/2 106 s
+[run_gates] 2/23 jobs done · running ALTIPORT/0 147 s, ALTIPORT/1 147 s, ALTIPORT/2 136 s
+[run_gates] 2/23 jobs done · running ALTIPORT/0 177 s, ALTIPORT/1 177 s, ALTIPORT/2 166 s
+[run_gates] 2/23 jobs done · running ALTIPORT/0 207 s, ALTIPORT/1 207 s, ALTIPORT/2 196 s
+[run_gates] 2/23 jobs done · running ALTIPORT/0 237 s, ALTIPORT/1 237 s, ALTIPORT/2 226 s
+[run_gates] 2/23 jobs done · running ALTIPORT/0 267 s, ALTIPORT/1 267 s, ALTIPORT/2 256 s
+[run_gates] 2/23 jobs done · running ALTIPORT/0 297 s, ALTIPORT/1 297 s, ALTIPORT/2 286 s
+[run_gates] 2/23 jobs done · running ALTIPORT/0 327 s, ALTIPORT/1 327 s, ALTIPORT/2 316 s
+[run_gates] 2/23 jobs done · running ALTIPORT/0 357 s, ALTIPORT/1 357 s, ALTIPORT/2 346 s
+[run_gates] 2/23 jobs done · running ALTIPORT/0 387 s, ALTIPORT/1 387 s, ALTIPORT/2 376 s
+[run_gates] 2/23 jobs done · running ALTIPORT/0 417 s, ALTIPORT/1 417 s, ALTIPORT/2 406 s
+[run_gates] 4/23 jobs done · running ALTIPORT/2 436 s, ALTIPORT/3 6 s, BIPLANE 1 s
+[run_gates] 4/23 jobs done · running ALTIPORT/2 466 s, ALTIPORT/3 36 s, BIPLANE 31 s
+[run_gates] 4/23 jobs done · running ALTIPORT/2 496 s, ALTIPORT/3 66 s, BIPLANE 61 s
+[run_gates] 4/23 jobs done · running ALTIPORT/2 526 s, ALTIPORT/3 96 s, BIPLANE 91 s
+[run_gates] 5/23 jobs done · running ALTIPORT/2 556 s, ALTIPORT/3 126 s, CLOCKBAKE 27 s
+[run_gates] 5/23 jobs done · running ALTIPORT/2 586 s, ALTIPORT/3 156 s, CLOCKBAKE 57 s
+[run_gates] 5/23 jobs done · running ALTIPORT/2 616 s, ALTIPORT/3 186 s, CLOCKBAKE 87 s
+[run_gates] 6/23 jobs done · running ALTIPORT/3 216 s, CLOCKBAKE 117 s, CERTGATES 16 s
+[run_gates] 7/23 jobs done · running ALTIPORT/3 246 s, CLOCKBAKE 147 s, BENCH 23 s
+[run_gates] 7/23 jobs done · running ALTIPORT/3 277 s, CLOCKBAKE 177 s, BENCH 53 s
+[run_gates] 7/23 jobs done · running ALTIPORT/3 307 s, CLOCKBAKE 207 s, BENCH 83 s
+=== ATMOS ===
+  ok   and clearing the weather restores the exact zero
+ISA to 0.2% over 11 km; sea level exact; hot-and-high 420 m / 35 C = DA 1133 m, sigma 0.896, piston thrust 89%, electric 96%
+GATE ATMOS: PASS
+[run_gates] 10/23 jobs done · running ALTIPORT/3 337 s, BUGBATCH 18 s, BOOMBOX 0 s
+=== BOOMBOX ===
+  ok   SELF-TEST the sources are byte-identical after 44 mutations
+  ok   SELF-TEST 44 / 44 mutations caught
+GATE BOOMBOX: PASS
+=== CLOCKBAKE ===
+  ok   WAIT noon (sliced): a whole bake left the jump frame (the old path's worst other-pass frame exceeds the fix's by >= 6 faces)  (old 1676 vs fixed 396, one face 104)
+  (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+GATE CLOCKBAKE: PASS
+=== CLIMATE ===
+  ok   the sea can be re-applied without being redrawn, and walks after the wind
+  ok   the felt band is the draw’s, never re-decided
+GATE CLIMATE: PASS
+[run_gates] 16/23 jobs done · running ALTIPORT/3 367 s, BUGBATCH 48 s, COVER 5 s
+[run_gates] 19/23 jobs done · running ALTIPORT/3 397 s, CONTRACTS 23 s, AERO 4 s
+[run_gates] 22/23 jobs done · running ALTIPORT/3 427 s
+[run_gates] 22/23 jobs done · running ALTIPORT/3 457 s
+[run_gates] 22/23 jobs done · running ALTIPORT/3 487 s
+=== ALTIPORT ===
+--- shard 0/4 (440.6 s) ---
+the user's Cub: ok   HOME > tw_ski          741 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 109.1 m | final 1397.5 m / 729.9 m, clear 10.6 m (ground) | td sink 0.41 m/s, 13.2 m/s, run 38 m, off -0.3 m | fuel 26.7 L (440 s)
+  FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+  FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 950 m, over the strip's 709 m)  (FINAL at 828.8 m MSL, 1397.5 m out (120 m over the strip's highest ground; the circuit 305 m))
+  ([shard 0/4])
+GATE ALTIPORT: FAIL (2)
+[stderr]
+SHARD 0/4: 1 of 4 heavy jobs
+(exit code 1)
+--- shard 1/4 (445.7 s) ---
+doctored: ok   HOME > tw_ski          737 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 109.1 m | final 1397.6 m / 660.5 m, clear 10.8 m (ground) | td sink 0.42 m/s, 13.3 m/s, run 38 m, off -0.3 m | fuel 26.6 L (445 s)
+  FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 759.5 m MSL (the strip 690..709 m); no flare-guard said | )
+  ([shard 1/4])
+GATE ALTIPORT: FAIL (1)
+[stderr]
+SHARD 1/4: 1 of 4 heavy jobs
+(exit code 1)
+--- shard 2/4 (630.3 s) ---
+the metal Cessna: FAIL HOME > tw_ski          692 s | dep: turned 294.4 deg (U-turn), roll 109.8 m in, lift-off 169.2 m | final 1676.3 m / 828.6 m, clear 15.3 m (ground) | td - | fuel 20.1 L | warnings lineup-timeout at 284.9 s | FAULTS off-strip (the landing roll left tw_ski's box); ground-loop (the nose 31.5 deg off the landing roll on tw_ski at 36.5 m/s); crash (the damage ended the flight: broke up: the fuselage parted (TPB off the core)); yield (1911 member(s) yielded (first: {"beam":445,"cls":"fus","t":692.1233332957206})); break (15 member(s) broke); prop-strike (the propeller struck (ground, t 689.4)); dent (the airframe dented); obstacle (a node inside an obstacle on 11 steps (max 14 nodes)) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>DEPART>TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>FLARE>ROLLOUT (630 s)
+    verdicts lineup-timeout: could not line up in 60 s — stopping to replan | replan: not lined up with a run ahead (1975 m, 6.3 m off) — planning the departure again | rotate-pull: the nose will not come up at 27.5 m/s on the stop - full back stick | strip-short: 280 m of strip for a 249 m landing run — landing short-field, no margin | slope-power: the elevator cannot hold the nose on the slope - power on to regain it | vref-raised: the elevator cannot hold 26.6 m/s at this power — flying the approach faster | slip: high on energy on the short final (+15.4 m at idle) — slipping it down | committed-unstable: unstabilised (18 m off the centreline) but committed - landing it
+  FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":887.7,"fuel":25})
+  FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":1911,"breaks":15,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; ground-loop: the nose 31.5 deg off the landing roll on tw_ski at 36.5 m/s; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1911 member(s) yielded (first: {"beam":445,"cls":"fus","t":692.1233332957206}); break: 15 member(s) broke; prop-strike: the propeller struck (ground, t 689.4); dent: the airframe dented; obstacle: a node inside an obstacle on 11 steps (max 14 nodes))
+  KNOWN 4 the metal Cessna HOME > tw_ski: tried, landed committed - off-strip: the landing roll left tw_ski's box; ground-loop: the nose 31.5 deg off the landing roll on tw_ski at 36.5 m/s; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1911 member(s) yielded (first: {"beam":445,"cls":"fus","t":692.1233332957206}); break: 15 member(s) broke; prop-strike: the propeller struck (ground, t 689.4); dent: the airframe dented; obstacle: a node inside an obstacle on 11 steps (max 14 nodes) (td {}); the final begun at 855.5 m MSL - row 2's finding (the final begun low at tw_ski) - ROLL-OUT TRACKING + the vref-raised elevator, owed
+  ([shard 2/4])
+GATE ALTIPORT: FAIL (2)
+[stderr]
+SHARD 2/4: 1 of 4 heavy jobs
+(exit code 1)
+--- shard 3/4 (509.8 s) ---
+5 the Cub + 1 passenger (resort.01) (+80 kg flown, the law at +80): brake release 6 m below the top end, 2.5 m up after 179.9 m; the law 209 m (flat 246 m): measured ratio 0.730 vs altiK 0.85
+  5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200): brake release 18 m below the top end, 2.5 m up after - m; the law 493 m (flat 580 m): measured ratio - vs altiK 0.85
+  FAIL 5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200)a: the flown downhill run no longer than the contract law's  (never 2.5 m up)
+  FAIL 5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200)b: the run fits the 280 m strip from its top end with 10 m to spare (the pilot lines up 18 m below the top: Pilot's)  (-)
+  ([shard 3/4])
+GATE ALTIPORT: FAIL (2)
+[stderr]
+SHARD 3/4: 1 of 4 heavy jobs
+(exit code 1)
+=== BIPLANE ===
+PERF: buildGen stock 26 ms, biplane 62 ms
+  ok   a biplane builds in under 3x the stock (floored at 20 ms)  (2.35x)
+GATE BIPLANE: PASS
+=== ASSETBUDGET ===
+  8 report totems: 6 props, worst L0 totem_claws 12000 tris, 0 without levels, 6 / 6 map slots without a KTX2 twin
+  8 report loads: 14 props, worst L0 load_generator 26419 tris, 0 without levels, 43 / 43 map slots without a KTX2 twin
+GATE ASSETBUDGET: PASS
+=== CHARS ===
+PASS 8 ch01 stands 1.73 m (1.6-1.9)
+PASS 8 ch20 stands 1.77 m (1.6-1.9)
+GATE CHARS: PASS
+=== CABIN ===
+103 checks
+GATE CABIN: PASS
+=== BACKGUARD ===
+  ok   with card_drag.js on the page: FLYDIY_DRAG.card(box, 'backGuard', its title line)
+  ok   no device test in the module (it asks WELCOME.RIG and html.phone - GATE GFX's rule)
+GATE BACKGUARD: PASS
+=== COVER ===
+  ok   16e WS-127 the shaped cards light as the old bushes (the leaves' wrap and sun-through, the same TREE_LEAF dials) with NO specular, direct or the environment's (the user: "delete the specular")  (leaf terms in true, specular x uCardSpec true, look {"leaf":1,"spec":0})
+  ok   17 WS-064 THE ROOT'S FLOOR: the root darkens a tuft down to the floor (0.05 albedo) and never under; a tuft already under it (the dead grass) is not darkened; the rest untouched; floor 0 = before  (dead 0.03 at root 0.2 -> 0.0300 (floor 0: 0.0060), green 0.2 at 0.1 -> 0.0500, at 0.5 -> 0.1000, no root -> 0.2000)
+GATE COVER: PASS
+=== BUGBATCH ===
+  ok   WS-047: the editor's row readout is the shared one
+  ok   WS-047: the Mini-Max reads the cabin it draws - reads ≈ 0.52 m wide, the sheet is 0.53 m across its widest waist (it read "≈ 0.26 m" before)
+GATE BUGBATCH: PASS
+=== COMMITHYGIENE ===
+note: 0 commit(s) since origin/master (merge-base e27956091)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== COWL ===
+  ok   a firewall too small for the engine is REPORTED, not drawn silently  radial cowl: the firewall is too small — 0.64 m across where this engine needs 1.75 m
+  ok   ...and the taper still stops at the row's own limit  1.15
+GATE COWL: PASS
+=== BENCH ===
+THE SHEET
+  ok   drawPlaque prints 67 literal rows
+  ok   every row has an explanation
+  ok   every section heading has its line
+  ok   the energy section's two headings are explained
+  ok   climb bound 0.5 m/s, red below it
+  ok   take-off run 500 / 1100 m
+  ok   static margin 0.05 / 0
+  ok   crosswind 4 / 2 m/s
+  ok   prop clearance 0.12 / 0.05 m
+  ok   the four loading corners left the plaque
+  ok   the bench check runs without the corners
+  ok   judge: climb
+  ok   judge: take-off run
+  ok   judge: static margin
+  ok   the band bar's marker stays on the bar and its zone is the judge's
+  ok   the marker moves monotonically with the value
+  ok   the sheet renders headings and rows
+  ok   a red row carries its fix in the hover text
+  ok   a judged row carries its band bar
+  ok   no row went unexplained
+THE WORD
+  ok   a new colour, a new finish and a new name keep the fingerprint
+  ok   a longer wing changes it
+  ok   a cage row changes it
+  ok   the hash is eight hex digits and stable
+  ok   FNV-1a reference values
+  ok   the cosmetic set is paint, finish, meta (+ ENGINE-COOLING's measured cooling)
+  ok   a tank hue, tint or finish keeps it
+  ok   the panel bezel keeps it
+  ok   the lights, who is aboard, a view toggle and a look row keep it
+  ok   a light switched on (the cabin flood, the nav lights) keeps it (G3449)
+  ok   a lamp taken out (li_floodFit) keeps it (G3780 R2: lamps fitted are minor)
+  ok   a smooth tundra tread (whSlick) keeps it (G3852: drawing only)
+  ok   whTread off its default still changes it (G3852: every file signed it)
+  ok   a cage row added at its default keeps it
+  ok   the key order keeps it
+  ok   a float printed to the last digit keeps it
+  ok   a cage row moved off its default changes it
+  ok   a row put back to its default changes it (it was moved)
+  ok   a vessel capacity changes it
+  ok   the systems fit keeps it (G3780 R2: avionics and instruments are minor)
+  ok   without defaults every row counts (a core-only caller)
+  ok   a box build switched to the arch hashes as it was certified on the box (G3451)
+  ok   an arch build through the switch hashes as before
+  ok   after the switch the dash is a look: the box picked again, or other legs, keep it
+  ok   a build born after the switch hashes as an arch build did, whatever dash it wears
+  ok   a cage from before the switch (no dashV) still hashes as it is (the box is not the arch there)
+  ok   through the switch a real cage row still changes it
+  ok   the scheme is named in the tag
+  ok   canonical JSON sorts keys at every depth
+  ok   fpNow reads the default aeroplane garage.js publishes
+  ok   another PHYSICS_V is the same f3 fingerprint (R3: an update never withdraws - the row is held and said older, USER 2 Dec: on demand only)
+  ok   the OLD f2 still folds the versions in
+  ok   M1: an f2 certificate of this body under ANY past version is recognised (and not one of another body)
+  ok   the dirty hook compares the major fingerprint, and an undone change restores (G3780 R4)
+  ok   the restore: held on the same aeroplane, held and said under another version (older: the press confirms it - USER 2 Dec: on demand only), an f2 of this body re-stamped (M1), an unstamped one withdrawn (M2)
+  ok   a withdrawn certificate is kept, struck through
+  ok   every settled result is dated
+  ok   BENCH_STATE carries the advised trim only from a live, accepted flight
+  ok   roll-out seeds the hand from the advised trim
+  ok   the pilot publishes the trim it held
+  ok   trim words in clicks of 0.02
+THE RULE
+  ok   f3: the major fingerprint and its five groups (4b6e77f7)
+  ok   keeps: a passenger aboard (T4)
+  ok   keeps: another pilot, the crew hidden (T5)
+  ok   keeps: a GPS and a radio (T6)
+  ok   keeps: the cargo and the fuel aboard
+  ok   keeps: the glazed area and the seats' stations (measured)
+  ok   keeps: the name, the registration and the paint
+  ok   keeps: the floats' station the join measures off the CG (T3) - and another float model is a change
+  ok   keeps: the belly pod fitted, resized and removed (a bolt-on, outside the certificate)
+  ok   the weight & balance line names no pod (the tanks or the seats changed)
+  ok   M1 with a pod: an f2 taken with the pod fitted, or before it was, is still this aeroplane
+  ok   M3 with a pod: the factory p1 signature, taken before or after the pod, still names this airframe
+  ok   withdraws and names it: the wing or the structure changed (structure)
+  ok   withdraws and names it: the engine or the propeller changed (engine)
+  ok   withdraws and names it: the landing gear changed (gear)
+  ok   withdraws and names it: the tail or the controls changed (tail)
+  ok   withdraws and names it: the tanks or the seats changed (wb)
+  ok   M3: procureFp is the bench's f3; a p1 signature of this spec under any version is recognised, another spec's is not
+  ok   DASH x f3: a cage saved after the dash switch hashes its certified dash on both paths (procureFp = the bench's f3; another dash keeps both)
+  ok   M4: an acceptance leg under the live f3 or one of its f2 aliases counts, another build's does not
+THE STRIP
+  ok   the phase strip knows all 24 pilot phases
+  ok   the crosswind leg is cruise, taxi and stopped map to their steps (A9: the ladder has its own card)
+  ok   every roundel of the strip draws on a stub context (RE-PINNED 6 Dec: two - USER 6 Dec: one bench check, two stickers)
+  ok   the master roundel still draws (an old save's; RETIRED 6 Dec - USER 6 Dec: one bench check, two stickers - never worn now): AIRWORTHY, 120 mm, on page 7
+  ok   USER 6 Dec: one bench check, two stickers - the AIRWORTHY master is retired: never placed on the aeroplane, its card never shown
+  ok   the master is dated by the last GATING certificate (a rating does not date it)
+  ok   a roundel is a disc with lettering round it
+  ok   USER 6 Dec: one bench check, two stickers - the strip is the bench check and the test flight; the four retired rows are no test of their own
+  ok   one sticker per declared test, and every test has one (two since USER 6 Dec: one bench check, two stickers; the belly pod's G2410 row, an option measured, wears none)
+  ok   120 mm roundels 15 mm apart: six make a 0.795 m strip, the two worn since USER 6 Dec: one bench check, two stickers a 0.255 m one
+  ok   no decal block = the rear fuselage under the registration
+  ok   the fin place (box side frame), fine-tuned, smaller, turned
+  ok   with a measured fin, the strip is centred on its chord 0.35 m under the top
+  ok   without a chord, hung short of the top's station
+  ok   the fin's fit: three worn stickers in one row, six in two rows of three, full size, every one inside the chord (3: 1 row(s); 6: 2 x 3)
+  ok   one row asked of a fin too short for it: the roundels shrink to fit, never past the edge
+  ok   no decal block = the master in the sticker row; on a place of its own, 120 mm, one roundel wide
+  ok   the master on the fin, fine-tuned, bigger, turned — on its own keys
+  ok   the master off hides the master and not the strip
+  ok   with a measured wing, the strip lies across the span on its chord station
+  ok   stickers shown off = no strip
+  ok   five named places, each with surfaces and a projection
+  ok   the sticker keys are decal defaults, so they ride finish.decals — the default place the fin, the spacing and the rows with their panel rows (WS-071)
+  ok   the master keys are decal defaults too (in the sticker row, 120 mm - WS-071), with their panel rows
+  ok   the panel has a stickers block and the finish view a heading for it
+  ok   the strip lives on atlas page 6 (0 reg, 1-2 images, 3-5 the kit)
+  ok   the shader has the strip's and the master's slots (15: LIVERY-5's five layers, LIVERY-TEXT's six pieces)
+  ok   aeroDecalsFor takes the stickers through the hook, with the decal block and the markings already placed (WS-071: kept clear of)
+  ok   the manifest carries plaque.js, stickers.js, bench_worker.js, bench.js and bench.css
+  ok   the editor can be asked to rebuild its decal list
+THE THREAD
+  ok   the worker imports this module and the core bundle, and names the rig and the ladder
+  ok   the page backend steps under a frame's budget
+  ok   the rig's thread is killed at every way out (5 sites), with terminate()
+  ok   the certificate fails on a break-up or the tip cap, never on the yield proxy
+  ok   the proxy is reported as a warning, named for what it is
+  ok   the fix line names rows that exist (fixation, construction, span), not a deeper spar
+  ok   the advisor's levers are the wing page's rows; thickness and spar stations are not offered (measured useless / worse)
+  ok   a cantilever aluminium wing is offered struts, carbon and a metre off — not aluminium again
+  ok   a wing that follows an aluminium fuselage is not offered aluminium either (genSurfKey decides)
+  ok   the advisor runs after the verdict through the bridge, line by line
+  ok   a lever line names the row and the tip it buys
+  ok   the test flight is a flown card: it hands off to the game
+  ok   an arrival on the pilot awards, with the landing run and the trim
+  ok   a refusal is a failed test with its reason
+  ok   an arrival by hand awards, and carries no trim reading
+  ok   logFlight hands every flight to the bench; the offscreen circuit is gone
+  ok   the game pilot publishes the trim it held (the advisor reads the real flight now)
+  ok   the director cuts on the phases and a framing pick ends it
+  ok   2x steps twice a frame (twice what the real time owes, G586), refuses floats, drops itself
+  ok   no watched test left: the crosswind ladder is gone, nothing is live (G3780)
+  ok   the crosswind line is the design check's rudder row against the plaque's bar, said and never withholding
+  ok   USER 6 Dec: one bench check, two stickers - the bench check is one press: quick (it waits for the hydroplane's run on a float build, settles at once otherwise)
+  ok   the wing line reads the solved case with the rig's own verdict rule (HELD, its numbers)
+  ok   a member that lets go still fails the bench check, its why said
+  ok   a tip past the 15 % cap at ultimate fails it, as the wing loading did
+  ok   the crosswind and the hot day are said (advisory): they never withhold the certificate
+  ok   on floats, the water take-off gates the bench check, and the fiche still finds it (results.hydro)
+  ok   the page runs the rig unpaced on the bench's thread (page fallback) and the water run to its end
+  ok   the probe publishes its rungs as they land (read-only)
+  ok   the plaque has the crosswind section, from the card's sheet
+  ok   the worker's run is the rig: same verdict, same tip (HELD, 1.022 %)
+THE FLIGHT
+  ok   the default garage build leaves LIFTOFF for CLIMB within 40 s of lifting off (10 s)
+  ok   it flies the whole circuit and stops: completed — ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND BASE FINAL FLARE ROLLOUT STOPPED
+  ok   with a landing run (211 m)
+THE FIRST FLIGHT
+  ok   an unarmed arrival settles the flight certificate on the roll-out's fingerprint (4b6e77f7)
+  ok   the first arrival awards the flight quietly and a second changes nothing (0, then 0 cards)
+  ok   the reload restores it valid, with its first day
+  ok   R6: even an arrival fingerprinted out in the world (pre-G700) keeps its flight across the reload - the flight is the airframe's
+  ok   Rufus ships used: its flight awarded 2009-05-16, built 2009-04-25, 5 logged flights, 4.1 h
+  ok   ...restored, its flight holds (2009-05-16) and the player's first landing awards nothing (2009-05-16, 0 cards)
+  ok   a rebuild out in the world (the story's skip onto the final) supersedes nothing, and back in the garage the aeroplane holds (1, 1, 1 of 1 held)
+  ok   the guard is not vacuous: the same engine and propeller rows hashed in the garage supersede it (0 held)
+  ok   app.js hands the bench whether the page is in the garage
+  ok   under the roll-out screen a rebuild is fingerprinted only once the screen goes (1 held while held, 0 at rest), and nothing runs after it (0 running, 1 superseded)
+  ok   a major edit then the garage idle: 0 bench passes and every row outdated, the change named - USER 2 Dec: on demand only (0 passes, 1 outdated: "the aeroplane changed", timers left 0)
+  ok   the outdated row says so and asks for the press; an older version's row says so too (USER 2 Dec: on demand only)
+  ok   no re-run left in the bench (no scheduleRecheck, no recheckUpdate - USER 2 Dec: on demand only); the run queue still waits for a garage at rest
+  ok   an f2 stamp of THIS game version restores as it is; an older version's is held and marked older (USER 2 Dec: on demand only)
+  ok   in the garage the belly pod fitted, resized and removed supersedes nothing (1, 1, 1 of 1 held); a tank change does (0 held)
+  ok   app.js rollOut fingerprints the aeroplane before it closes the editor
+  ok   builds/rufus_2026-10-18_certified.json: its bench check holds, the design not failed (FLIES A CIRCUIT)
+  ok   builds/rufus_2026-10-18_certified.json: the test flight held too, so the page reads it passed - RE-PINNED 6 Dec, USER 6 Dec: one bench check, two stickers (the wing loading a line of the bench check) (FLEW THE CIRCUIT)
+  FAIL builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 9; now 10, 10)
+  ok   builds/rufus_2026-10-18_certified.json: the plaque is the stamp recorded here (01f845e8, recorded 01f845e8; flight awarded under 58f5a348)
+  FAIL builds/rufus_2026-10-18_certified.json: the load door still builds the body that was stamped (1a66f8b1, recorded cc88a9ce)
+
+164/166 checks
+GATE BENCH: FAIL
+(exit code 1)
+=== APHONEST ===
+  C map layer {"err":null,"ring":true,"cross":false,"line":true}
+  (303 s, 6085 MB)
+GATE APHONEST: PASS
+=== CONTRACTS ===
+DESIGNS x JOB CLASSES (jobs of the class each can physically do, of the sample):
+  cub   water 0 · short 3360 · altiport 1944 · group 0 · heavy 0 · bulk 0 · survey 693
+  jodel water 0 · short 1697 · altiport 1284 · group 0 · heavy 0 · bulk 0 · survey 693
+  c172  water 0 · short 0 · altiport 0 · group 94 · heavy 94 · bulk 51 · survey 210
+  c172f water 669 · short 0 · altiport 0 · group 14 · heavy 14 · bulk 15 · survey 282
+  twinf water 282 · short 0 · altiport 0 · group 0 · heavy 0 · bulk 0 · survey 282
+THE ROUTES (G2430: jobs of the sample, the share with 2+ destinations, the share starting at Jolene AFB):
+  field     1008  2+ destinations  76 %   AFB-first  14 %
+  minedock  1008  2+ destinations  66 %   AFB-first   4 %
+  resort    1008  2+ destinations  65 %   AFB-first  16 %
+  survey    1008  2+ destinations  70 %   AFB-first  35 %
+  clients   1008  2+ destinations  74 %   AFB-first  24 %
+  ALL       5040  2+ destinations  70 %   AFB-first  19 %
+  - minedock.02 stage 0 is flyable by a validated design
+  - minedock.03 stage 0 is flyable by a validated design
+  - resort.05 stage 0 is flyable by a validated design
+  - physical: the C172 takes two into the mine street
+2629 checks
+GATE CONTRACTS: FAIL (4 of 2629)
+(exit code 1)
+=== CANDIDATES ===
+  selftest a pool tile without its picture: red (ok)
+  selftest no export all button: red (ok)
+GATE CANDIDATES: PASS
+=== CERTGATES ===
+  ok   page: the flying plane is judged on the roll-out's fingerprint
+  ok   page: the fleet card draws the certificate line
+GATE CERTGATES: PASS
+=== AERO ===
+aerodromes: 12 total | 4 town fields | 3 backcountry
+aero: 11 checks, 0 failed
+GATE AERO: PASS
+
+──────── summary ────────
+ATMOS     PASS     1.7 s
+BOOMBOX   PASS     0.9 s
+CLOCKBAKE PASS   235.0 s
+CLIMATE   PASS    20.0 s
+ALTIPORT  FAIL   630.3 s  [4 shards]
+BIPLANE   PASS    94.7 s
+ASSETBUDGET PASS     2.2 s
+CHARS     PASS     0.9 s
+CABIN     PASS     1.1 s
+BACKGUARD PASS     0.0 s
+COVER     PASS    30.9 s
+BUGBATCH  PASS    55.0 s
+COMMITHYGIENE PASS     0.8 s
+COWL      PASS     0.4 s
+BENCH     FAIL    94.3 s
+APHONEST  PASS   303.8 s
+CONTRACTS FAIL    36.3 s
+CANDIDATES PASS   314.4 s
+CERTGATES PASS    23.6 s
+AERO      PASS     4.6 s
+total           1850.9 s
+wall            1254.2 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.
+##### node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=CREWSYM,DASH,DERELICT,DESIGNCHECK,DMGCERT,DMGCRASHUI,DMGFABRIC,DMGFPS,DMGHULL,DMGLOOK,DMGNOSEOVER,DMGPLOUGH,DMGSCUFF,DMGSKINGPU,DMGWALL,DRAFTING,DRIVE-TRIP,ECON,ENERGY,ENGDRAWN
+[run_gates] 0/20 jobs done · running DMGHULL 30 s
+[run_gates] 0/20 jobs done · running DMGHULL 60 s
+[run_gates] 0/20 jobs done · running DMGHULL 90 s
+[run_gates] 0/20 jobs done · running DMGHULL 120 s
+[run_gates] 0/20 jobs done · running DMGHULL 150 s
+[run_gates] 0/20 jobs done · running DMGHULL 180 s
+[run_gates] 0/20 jobs done · running DMGHULL 210 s
+[run_gates] 0/20 jobs done · running DMGHULL 240 s
+[run_gates] 0/20 jobs done · running DMGHULL 270 s
+[run_gates] 0/20 jobs done · running DMGHULL 300 s
+[run_gates] 1/20 jobs done · running DMGWALL 18 s
+[run_gates] 1/20 jobs done · running DMGWALL 48 s
+[run_gates] 1/20 jobs done · running DMGWALL 78 s
+[run_gates] 1/20 jobs done · running DMGWALL 108 s
+[run_gates] 1/20 jobs done · running DMGWALL 138 s
+[run_gates] 1/20 jobs done · running DMGWALL 168 s
+[run_gates] 1/20 jobs done · running DMGWALL 198 s
+[run_gates] 1/20 jobs done · running DMGWALL 228 s
+[run_gates] 1/20 jobs done · running DMGWALL 258 s
+[run_gates] 1/20 jobs done · running DMGWALL 288 s
+[run_gates] 1/20 jobs done · running DMGWALL 318 s
