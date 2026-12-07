@@ -2,3 +2,5 @@
 ===== EXIT 1 2026-12-07T22:52:09Z
 ===== CMD 2/5 2026-12-07T22:52:12Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=LOAD > ../ci/fleet-reds-base/LOAD.log 2>&1
 ===== EXIT 1 2026-12-07T23:00:10Z
+===== CMD 3/5 2026-12-07T23:00:13Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TAKEOFF > ../ci/fleet-reds-base/TAKEOFF.log 2>&1
+===== EXIT 1 2026-12-07T23:08:53Z
