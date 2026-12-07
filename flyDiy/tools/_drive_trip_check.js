@@ -74,13 +74,32 @@ const tGraph = Date.now() - t0;
     ' (Cedar Harbour ' + (G.places.mk_hall ? f(G.places.mk_hall.off, 0) : '-') + ' m off the hall)');
 }
 // ---- TEE: a road's free end ON another road's pavement is a T (MAPREDS-r39, 6 Dec; A0's OK for * World, the owner) ----
-// r39 is back on the user's own line (before TOW-LAUNCH 2a's join, ecd32bd62: the join's 74 m handle ran a 51 m loop past jd49
-// and a 13 cm step on HOME's east taxiway); its end stops 10.9 m off r_taxi_e's centreline, on its 24 m. The runways' half-width
-// rule given to the roads joins it at its foot - and nothing else on Jolene: exactly ONE road-on-road T past tTol (2.5 m)
+// r39 went back on the user's own line (before TOW-LAUNCH 2a's join, ecd32bd62: the join's 74 m handle ran a 51 m loop past jd49
+// and a 13 cm step on HOME's east taxiway); its end stopped 10.9 m off r_taxi_e's centreline, on its 24 m. The runways' half-width
+// rule given to the roads joined it at its foot - and nothing else on Jolene: exactly ONE road-on-road T past tTol (2.5 m).
+// JD49 P1 (the user 7 Dec ~20:45, via A0: "P1 is fine" - a road across the taxiway done the proper way, straight across, at grade,
+// the pickup crossing and carrying on): r39 now runs on square across r_taxi_e at jd49 to a turning pad, so on the record the
+// T is gone and r39 x r_taxi_e is a DRAWN CROSSING, 3 m east of jd49 (52.08, 668.98: inside r_taxi_e's span - a crossing ON its
+// waypoint, between its two spans, would join neither, viCross being strict). The rule is still held, on the record with r39 cut back to its
+// pre-P1 end (52.02, 680.25): there it is again exactly ONE T, r39 onto r_taxi_e at 10.9 m.
 {
-  const far = I.report.joins.filter(j => j.kind === 'tee' && j.d > 2.5 && !/^rwy:/.test(j.a) && !/^rwy:/.test(j.b));
-  const one = far.length === 1 && far[0].a === 'r39' && far[0].b === 'r_taxi_e' && Math.abs(far[0].d - 10.9) < 0.2;
-  row('TEE', one, "road ends on another road's pavement, joined at the foot: " + (far.map(j => j.a + ' onto ' + j.b + ' at ' + j.d + ' m').join(', ') || 'none') + ' (exactly r39 onto r_taxi_e at 10.9 m)');
+  const farT = R => R.joins.filter(j => j.kind === 'tee' && j.d > 2.5 && !/^rwy:/.test(j.a) && !/^rwy:/.test(j.b));
+  const far = farT(I.report);
+  const xs = I.report.joins.filter(j => j.kind === 'crossing' && ((j.a === 'r39' && j.b === 'r_taxi_e') || (j.a === 'r_taxi_e' && j.b === 'r39')));
+  const atJ = xs.length === 1 && Math.hypot(xs[0].x - 52.08, xs[0].z - 668.98) < 1;
+  const rec0 = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'island_jolene.json'), 'utf8'));
+  const r39 = rec0.layers.roads.find(r => r.id === 'r39'), k = r39 ? r39.pts.findIndex(q => Math.hypot(q[0] - 59.91, q[1] - 697.93) < 0.05) : -1;
+  let one = false, far0 = [];
+  if (k > 0) {
+    r39.pts = r39.pts.slice(0, k).concat([[52.02, 680.25]]);   // (k: P1's first new point, 30 m short of r_taxi_e's centreline)
+    for (const key of ['tan', 'nodes']) if (Array.isArray(r39[key])) r39[key] = r39[key].slice(0, k).concat([null]);
+    const W0 = IN.islandWorld('jolene', { premises: JSON.stringify(rec0) }), I0c = VI.vehIslandFromWorld(W0, H);
+    far0 = farT(I0c.report);
+    one = far0.length === 1 && far0[0].a === 'r39' && far0[0].b === 'r_taxi_e' && Math.abs(far0[0].d - 10.9) < 0.2;
+  }
+  row('TEE', far.length === 0 && atJ && one, "road ends on another road's pavement, joined at the foot: on the record " + (far.map(j => j.a + ' onto ' + j.b + ' at ' + j.d + ' m').join(', ') || 'none') +
+    ', r39 x r_taxi_e a drawn crossing ' + (xs.length ? xs.map(j => '(' + f(j.x, 1) + ', ' + f(j.z, 1) + ')').join(' ') : 'MISSING') + ' (3 m east of jd49, P1); r39 cut back to its pre-P1 end: ' +
+    (k > 0 ? (far0.map(j => j.a + ' onto ' + j.b + ' at ' + j.d + ' m').join(', ') || 'none') : 'r39 has no point at its crossing') + ' (exactly r39 onto r_taxi_e at 10.9 m)');
 }
 // ---- PLAIN: the trip as the page sets it off - the car stood facing its route (vehFaceToward): no U-turn at all ----
 {
