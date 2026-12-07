@@ -1566,7 +1566,9 @@
           "metal": 0.62
         },
         "pillarWindow": {
-          "tint": 16052970
+          "tint": 16052970,
+          "metal": 0.62,
+          "rough": 2.2
         },
         "pillarCabin": {
           "tint": 12105655,

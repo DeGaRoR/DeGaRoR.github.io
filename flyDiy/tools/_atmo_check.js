@@ -313,9 +313,11 @@ console.log('9. NIGHT-SUN: the light seen');
       'at night the sea reflects the moon\'s disc once, by its direct highlight: the probe\'s lookup round the moon is held to the sky\'s, never raised (0 by day: the branch is not taken)');
   // the user's picks of 22 Nov (the stills page): the night sea's sheen at 70 % and half of that on far water, the probe's moon at the moonlight's own
   // level and colour, the aurora in the water's planar mirror - and ?nightsun=0 keeps the sea, the moon and the mirror as they were
-  yes(has(wa, 'const NIGHT_SEA = { k: 0.266, ') && has(wa, 'farK: 0.5, far: [150, 1500]') && has(wa, 'const NIGHT_SEA_MASTER = { k: 0.38, farK: 1 };')
+  // RE-PIN k 0.266 -> 0.02: the user's pick 6 Dec, WS-191, stills ws191_side_by_side.jpg ("that blue light layer on top ... much more subtle, and the
+  // reflections should do the rest"; pick D of A 0.266 / B 0.133 / C 0.066 / D 0.02)
+  yes(has(wa, 'const NIGHT_SEA = { k: 0.02, ') && has(wa, 'farK: 0.5, far: [150, 1500]') && has(wa, 'const NIGHT_SEA_MASTER = { k: 0.38, farK: 1 };')
       && has(wa, 'kN = (nsOffN ? NIGHT_SEA_MASTER.k : NIGHT_SEA.k) * tN') && has(wa, 'mix(1.0, uWNight2.x, smoothstep(uWNight2.y, uWNight2.z, distance(vWP0, cameraPosition)))'),
-      'the night sea\'s sheen is at the user\'s pick (k 0.266, far water at half), fading over 150 m to 1.5 km from the eye');
+      'the night sea\'s sheen is at the user\'s pick (k 0.02 since 6 Dec, WS-191, far water at half), fading over 150 m to 1.5 km from the eye');
   yes(has(src, "const MOON_PROBE = { k: 'own', white: 1 }") && has(src, "MOON_PROBE.k === 'own' ? moonProbeOwn(day)") && has(src, 'U.moonP.value[3] = 0;'),
       'the probe\'s moon is at the moonlight\'s own level and colour (the user\'s pick); ?nightsun=0 keeps the dome\'s own disc');
   { const au = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'aurora.js'), 'utf8');

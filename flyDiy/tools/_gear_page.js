@@ -138,7 +138,7 @@ const LEG_ROWS = {
     ['twSpringDrop', 'spring drop', -0.10, 0.70, 0.005],
     ['twSpringW', 'spring width', 0.02, 0.10, 0.002],
     ['twSpringT', 'leaf thick', 0.004, 0.020, 0.001],
-    ['twLeaves', 'leaves', 1, 4, 1],
+    ['twLeaves', 'leaves (stiffer with more)', 1, 4, 1],   // WS-237: the pack stiffens the spring (61_gen_frame LEAF)
     ['twRake', 'castor rake', 0, 50, 0.5],
     ['twTrail', 'castor trail', 0.01, 0.25, 0.002],
     ['twLegDrop', 'swivel drop', 0.03, 0.60, 0.005],
