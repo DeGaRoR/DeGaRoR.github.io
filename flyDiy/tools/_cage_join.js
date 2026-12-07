@@ -2503,6 +2503,8 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
   const snapshotAt = spec => {
     const mount = joinMount();
     if (!mount) return null;
+    // R5 (2a): a release's detail layers still waiting for their own tasks are built now - the snapshot is the whole aeroplane
+    try { const U = window.CAGE_UI; if (U && typeof U.sliceFlush === 'function') U.sliceFlush(); } catch (e) {}
     // calibration: rest-lattice main axles vs cage mains. The sim's body
     // frame is CG-RELATIVE (makeSkinBinding subtracts defCG; the pose
     // adds cg back), so the lattice axle must be taken RELATIVE TO THE

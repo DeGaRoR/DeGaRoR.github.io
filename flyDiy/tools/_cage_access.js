@@ -791,6 +791,15 @@ PAGE.post = ctx => {
     try { PSa = PSm.pillarsOf(mesh, CG2.cageResolve(ctx.spec), FS); } catch (e) { PSa = null; }
   }
   const pilMoved = [], pilTaken = [];
+  // R5 (2b): the off-the-doors searches' memo key (_fit_site.js clearSite): the sheet and the pillars' survey, once a
+  // run and a sheet; each call adds the plates already taken on its flank and its own `ok`
+  const MKS = new Map();
+  const memoOf = (m, sgn, tag) => {
+    if (!SITE.memoKey) return null;
+    if (!MKS.has(m)) MKS.set(m, SITE.memoKey(m, PSa));
+    const k = MKS.get(m); if (!k) return null;
+    try { return k + '|' + tag + '|' + JSON.stringify(pilTaken.filter(t => t.sgn === sgn)); } catch (e) { return null; }
+  };
   AUTO = {}; AUTO_BUILT = true;
   // RETRACT GM1: the wheel wells' outlines (the gear layer's cuts, cage units: u = z, v = -x) - a site inside one is moved
   const CUTS = (window.CAGE_GEAR && Array.isArray(window.CAGE_GEAR.cuts) && window.CAGE_GEAR.cuts.length) ? window.CAGE_GEAR.cuts : null;
@@ -1069,7 +1078,7 @@ PAGE.post = ctx => {
             if (q) return take(q, pl.key);
           }
         }
-        const q = SITE.clearSite && SITE.clearSite(mesh, sgn, pm[2] / K2, pm[1] / K2, hl, hh, { FS: K2, avoid, reach: 0.4 });
+        const q = SITE.clearSite && SITE.clearSite(mesh, sgn, pm[2] / K2, pm[1] / K2, hl, hh, { FS: K2, avoid, reach: 0.4, memo: memoOf(mesh, sgn, 'off') });
         if (q) return take(q, 'off');
         if (anchor || onAll) return s;
         // nowhere off the doors: then wholly ON the one it overlaps (a flush hatch on a door rides it), never across
@@ -1077,7 +1086,7 @@ PAGE.post = ctx => {
         const dk = (() => { for (const d of PSa.doors) if (d.sgn === sgn && pm[2] > d.z0 - m && pm[2] < d.z1 + m) return d.doorKey; return null; })();
         const avoidT = (z, y) => pilTaken.some(t => t.sgn === sgn && Math.abs(t.z - z) < t.hl + hl + 0.01 / K2 && Math.abs(t.y - y) < t.hh + hh + 0.01 / K2);
         const q2 = dk && SITE.clearSite(mesh, sgn, pm[2] / K2, pm[1] / K2, hl, hh,
-          { FS: K2, avoid: avoidT, reach: 0.25, ok: f => f.doorKey === dk && !f.win && !['joint', 'doorSeal', 'paneEdge'].includes(f.m) });
+          { FS: K2, avoid: avoidT, reach: 0.25, memo: memoOf(mesh, sgn, 'door:' + dk), ok: f => f.doorKey === dk && !f.win && !['joint', 'doorSeal', 'paneEdge'].includes(f.m) });
         return q2 ? take(q2, 'door') : s;
       });
     }
