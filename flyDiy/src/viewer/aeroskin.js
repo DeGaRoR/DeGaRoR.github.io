@@ -648,7 +648,9 @@ const AERO_HARD = {
   hinge: { metal: 'steelTube', fair: 'trim' },
   // ---- the undercarriage (_gear_gen.js MAT) -------------------------------
   gear: {
-    tyre: 'rubber', hub: 'castAlu', brake: 'castAlu', brakefix: 'castAlu',
+    // WS-241: the ROTOR is machined steel (the turned disc; a drum is cast in the wheel half, so it rides `hub`), the
+    // caliper, torque plate and backing plate sand cast
+    tyre: 'rubber', hub: 'castAlu', brake: 'steelTube', brakefix: 'castAlu',
     steel: 'steelTube',        // legs, blades, leaf springs
     alloy: 'bareAlu',          // machined fittings, the oleo cylinder
     chrome: 'chrome',          // the polished piston, and only that
