@@ -146,3 +146,32 @@ total           1254.2 s
 wall             657.8 s  (jobs 4)
 
 BATTERY: PASS
+##### node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=4 --only=WORLD,DRIVE-TRIP,BUILT,COMMITHYGIENE
+[run_gates] 3/4 jobs done · running DRIVE-TRIP 30 s
+[run_gates] 3/4 jobs done · running DRIVE-TRIP 60 s
+=== DRIVE-TRIP ===
+ok   CARPLACES the car's own places on HOME's network: Cedar Harbour harbour front 12.5 km (76 m off a road), the village 8.4 km (8 m off a road), Skyline Tramway valley station 13.1 km (30 m off a road), the cannery at Cannery Runway 14.2 km (47 m off a road) (4 of 4 reachable); the car's To list without the runway ends: yes; drive mode takes a given car (useCar): yes; THE GARAGE ROADSTER (car_roadster.json, its measured sheet) HOME -> the village: ARRIVED in 13.1 min, 0.24 m from the stop, 64 km/h at most, 0.00 m off the road at worst
+ok   PAGE    lazy: 5 of 5 files in MANIFEST.lazy, none in MANIFEST.core; app.js hooks 11 of 11 (loop, target, camera, hud, map, trip, picker, pause, restart, refill, ?drive=1)
+GATE DRIVE-TRIP: PASS
+=== COMMITHYGIENE ===
+note: 13 commit(s) since origin/master (merge-base f22e53e36)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== WORLD ===
+perf: 1e6 terrainH calls in 943 ms (0.94 us/call), checksum 30151143.638
+world: seed 0 | 24686 trees | 12 aerodromes | 42 checks, 0 failed
+GATE WORLD: PASS
+=== BUILT ===
+  build inputs moved since f321ce05a: 13 committed (flyDiy/src/core/60d_gen_pod.js, flyDiy/src/core/61_gen_frame.js, flyDiy/src/core/city_packs.json, flyDiy/src/core/premises_packs.json, ...)
+  a source commit: the outputs lag until the train's (built) commit (BUILT_STRICT=1 makes this red)
+GATE BUILT: PASS
+
+──────── summary ────────
+DRIVE-TRIP PASS    81.6 s
+COMMITHYGIENE PASS     1.3 s
+WORLD     PASS    18.1 s
+BUILT     PASS     3.8 s
+total            104.8 s
+wall              81.6 s  (jobs 4)
+
+BATTERY: PASS

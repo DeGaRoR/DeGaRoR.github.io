@@ -13,3 +13,6 @@ out: claude/ci-results-h72-75-a (claude/ci-results/<id> cannot be pushed: claude
 cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=4 --only=SIMWORKER,DMGPOD,DMGCERT,PREMCOOK,CITYCOOK,MAPBAKE
 note: BENCHTIME is wall-clock timing; this cloud box is 4 vCPU and the job asks --jobs=4 (all cores busy), so its ms limits may fail on box speed, not on the change.
 batch exit: 0 22:57:15
+cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=4 --only=WORLD,DRIVE-TRIP,BUILT,COMMITHYGIENE
+batch exit: 0 22:58:39
+end: 2026-12-07T22:58:39Z
