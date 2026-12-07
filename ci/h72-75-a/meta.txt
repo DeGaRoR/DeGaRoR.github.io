@@ -10,3 +10,6 @@ batched: the --only list split into batches of 6, the rest of the command unchan
 cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=4 --only=BENCHREPORT,BENCHTIME,AIDS,ACCEPT,SPECFIX,SKISEL
 batch exit: 1 22:46:15
 out: claude/ci-results-h72-75-a (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=4 --only=SIMWORKER,DMGPOD,DMGCERT,PREMCOOK,CITYCOOK,MAPBAKE
+note: BENCHTIME is wall-clock timing; this cloud box is 4 vCPU and the job asks --jobs=4 (all cores busy), so its ms limits may fail on box speed, not on the change.
+batch exit: 0 22:57:15

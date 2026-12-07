@@ -88,3 +88,61 @@ total           2116.9 s
 wall             827.6 s  (jobs 4)
 
 BATTERY: FAIL — never deliver red.
+##### node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=4 --only=SIMWORKER,DMGPOD,DMGCERT,PREMCOOK,CITYCOOK,MAPBAKE
+[run_gates] 0/6 jobs done · running DMGCERT 30 s, PREMCOOK 30 s
+[run_gates] 0/6 jobs done · running DMGCERT 60 s, PREMCOOK 60 s
+[run_gates] 0/6 jobs done · running DMGCERT 90 s, PREMCOOK 90 s
+[run_gates] 0/6 jobs done · running DMGCERT 120 s, PREMCOOK 120 s
+[run_gates] 0/6 jobs done · running DMGCERT 150 s, PREMCOOK 150 s
+[run_gates] 0/6 jobs done · running DMGCERT 180 s, PREMCOOK 180 s
+[run_gates] 0/6 jobs done · running DMGCERT 210 s, PREMCOOK 210 s
+[run_gates] 0/6 jobs done · running DMGCERT 240 s, PREMCOOK 240 s
+[run_gates] 0/6 jobs done · running DMGCERT 270 s, PREMCOOK 270 s
+[run_gates] 0/6 jobs done · running DMGCERT 300 s, PREMCOOK 300 s
+[run_gates] 0/6 jobs done · running DMGCERT 330 s, PREMCOOK 330 s
+[run_gates] 0/6 jobs done · running DMGCERT 360 s, PREMCOOK 360 s
+[run_gates] 0/6 jobs done · running DMGCERT 390 s, PREMCOOK 390 s
+[run_gates] 0/6 jobs done · running DMGCERT 420 s, PREMCOOK 420 s
+[run_gates] 0/6 jobs done · running DMGCERT 450 s, PREMCOOK 450 s
+[run_gates] 1/6 jobs done · running DMGCERT 480 s, SIMWORKER 26 s
+[run_gates] 1/6 jobs done · running DMGCERT 510 s, SIMWORKER 56 s
+[run_gates] 2/6 jobs done · running DMGCERT 540 s, MAPBAKE 0 s
+[run_gates] 2/6 jobs done · running DMGCERT 571 s, MAPBAKE 30 s
+=== MAPBAKE ===
+  ok   red: the tram's top station 2 px off
+(36.7 s)
+GATE MAPBAKE: PASS
+[run_gates] 4/6 jobs done · running DMGCERT 601 s
+=== DMGCERT ===
+  ok    WS-234: the flag is alive - 3 of the 3 bad designs that break under 0.7 x the ultimate raise it (at least one)
+  67/67 checks
+GATE DMGCERT: PASS
+=== SIMWORKER ===
+
+52 checks, 0 failed, 85.1 s
+GATE SIMWORKER: PASS
+=== PREMCOOK ===
+  ok   default: the queue built BACKWARDS on the cooked tallies gives the cooked placements (502 things, hash f965aca66095fe96 / f965aca66095fe96, 0 cells differ; 20.1 s)
+  ok   default: makeTallies.at(rank) is the running sum at every rank (502 ranks, 0 differ)
+GATE PREMCOOK: PASS
+=== CITYCOOK ===
+9. negative controls
+  ok   a plot moved, a plot dropped, an archetype id past the pack, a second draw, a lot row on a missing piece and a bay taken out are each caught; the pack as shipped is not
+GATE CITYCOOK: PASS
+[run_gates] 5/6 jobs done · running DMGPOD 25 s
+=== DMGPOD ===
+  metal Cessna, a CARGO-ONLY pod (fittings for 9 g forward alone), gear up, 1.5 m/s: torn off, freight lost - slid 34.3 m, worn 0.01 mm, members set 16 / broken 16 of 22, groups [pod:mount], peak loads 2.1 / 2.1 / 2.6 / 2.6 kN; structural: DAMAGED - belly pod torn off at its fittings - slid 34 m, worn 0.0 mm; its freight LOST with it
+  58 checks, 0 failed (52 s)
+GATE DMGPOD: PASS
+
+──────── summary ────────
+MAPBAKE   PASS    36.8 s
+DMGCERT   PASS   605.5 s
+SIMWORKER PASS    85.4 s
+PREMCOOK  PASS   454.9 s
+CITYCOOK  PASS    19.3 s
+DMGPOD    PASS    52.3 s
+total           1254.2 s
+wall             657.8 s  (jobs 4)
+
+BATTERY: PASS
