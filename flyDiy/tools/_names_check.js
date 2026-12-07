@@ -199,6 +199,8 @@ function check(F, opt) {
         Away: { hangar: null, aero: 'w14' }, Route: { kind: 'route', aero: 'w1', a: 'w1', b: 'w3' } };
       for (const n of Object.keys(d.fleet)) see('playerPlace(' + n + ')', C.playerPlace(d, n).text);
       for (const h of ['HOME', 'HOME.2', 'w3']) { see('playerHangarWord(' + h + ')', C.playerHangarWord(d, h)); const V = C.playerStoreView(d, h); if (V) see('playerStoreView(' + h + ').words', V.words); }
+      // two hangars of one kind at one field read apart ("INSIDE the medium hangar at Jolene AFB 13/31 is full" said which?)
+      shown++; if (C.playerHangarWord(d, 'HOME') === C.playerHangarWord(d, 'HOME.2')) hits.push('5 HOME and HOME.2 read the same: "' + C.playerHangarWord(d, 'HOME') + '"');
       for (const b of Object.values(C.flightBasesOf(d))) see('flightBasesOf ' + b.id + '.name', b.name);
       const B3 = C.flightBasesOf(d).w3; if (!B3 || B3.name !== C.GAME_NAMES.fields.w3) hits.push('5 the base picker names w3 "' + (B3 && B3.name) + '", the table "' + C.GAME_NAMES.fields.w3 + '"');
       // the refusals a player reads: away, on a route, a full / unknown place
