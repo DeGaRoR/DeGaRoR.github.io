@@ -321507,3 +321507,46 @@ The user's OK 6 Dec via A0: left = menu, hangar switch, plane name (kept); top r
   button (the phone's closed rail by its own 'on'), the Display side pill; no page error; no on-screen control covered.
   Breaks: the Finish tab emptied -> red on that tab; the 1c bug itself -> the boot never settles (red by timeout).
 - Lesson: before adding a door inside a big closure, grep `^  function <name>(` - a duplicate throws nothing.
+
+### EDITOR-WINS ready -27 (7 Dec): 1d, WS-239, WS-236, WS-240, R5 (1)+(2a)+(2b), WS-248, WS-253, CARDDRAG
+### EDITOR-WINS ready -27 (7 Dec): WS-236, WS-240, R5 (1)+(2a)+(2b), WS-248
+- WS-236: GATE GEAR's section check reads CAGE_PARTS.partByKey as the table it is (it threw before a single check ran).
+- WS-240 (A0 option b): two gear-page rows, brkCtl (toe / heel / hand lever) and brkLine (hydraulic / cable), ABSENT at
+  toe + hydraulic, shown with their tiles and the torque texts ONLY once the physics carries the brake model (GEN_BRAKES,
+  * Planes' WS-240 core); before that the brakes tile keeps its old words. GATE GEAR checks both sides.
+- R5 (1) (PERF-LEAD, the user: "absolute garage responsiveness"): the boot's "committing your build" snapshot no longer
+  builds the whole aeroplane out to neutral and back for the 'section colours' row (the tail cuts by section under
+  AEROSKIN; VIEW_STATE reads AEROSKIN as neutral). SwiftShader: the C172 build sync 1956 -> 965 ms, the Cub 1545 -> 501.
+- R5 (2a) THE RELEASE SLICER (_cage_ui.js): a partial release's DEFERRED detail layers (access, light, energy, hinge;
+  CAGE_CHAIN.DEFERS) leave the release's own task and run one per background task (scheduler.postTask 'background',
+  else setTimeout 0), paused while a drag is on or input is pending; the release's tail (finish, floor cut, weather,
+  draw) runs once in a last task of its own. A whole build, a new release or a snapshot (the join's snapshotAt calls
+  CAGE_UI.sliceFlush) flushes or cancels them; CAGE_UI.releaseFlush flushes the slices too (the gates' door). A mid
+  slice takes the crew floor out and puts it back uncut (a whole build's chain never sees the floor); the last slice
+  cuts it once round every sliced layer. Off: ?relslice=0 or CAGE_UI.releaseSlice = false. CAGE_UI.release.slices /
+  lastSlice count them; GATE INSTANT's row prints "sliced [..] in N task(s)". Fingerprints identical with ?relslice=0.
+- R5 (2b): FIT_SITE.flankOf's find goes through a z/y grid (0 different on 21 711 points, 66 vs 1635 ms), and
+  FIT_SITE.clearSite (the access layer's off-the-doors search) is memoised under FIT_SITE.memoKey (the sheet's stamp +
+  the pillars' survey) + the plates already taken on that flank + the call's own numbers; answers handed back as copies.
+  Off: ?sitememo=0, FIT_SITE.memoOn = false, RELEASE_FAST_OFF (GATE INSTANT's long way).
+- Numbers (SwiftShader desktop, run8, gedit ms): C172 wgSpan release 39 | access 93 | light 53 | energy 26 | hinge 45 |
+  tail 81 (was one release task of ~315); Jodel wgSpan 40 | 55 | 30 | 53 | 42 | 65.
+- KNOWN OVER 100 ms, R5c (PERF-LEAD's R0, still open; these are the before): the memo-miss access slice (rimW: C172 123,
+  Jodel 145); the release task when the crew or gear re-run (rimW: C172 454 - crew 149, gear 126; Jodel 232; Jodel paxLen
+  263); the whole deformed build (C172 paxLen 906: sheet 171, access 127, crew 124, gear 65, ~230 ms untimed - finish
+  panels, decals, wells, floor, weather: timers first in R5c).
+- WS-248 (the user): the plane-loading card is cream (#f4ecdb) with an amber edge, 17 px, the plane's name in bold and
+  three pulsing dots (opacity only; none under prefers-reduced-motion), placed in the 3D view's own bottom-left corner
+  (from #c's box, above the bug pill) - the phone's --ws-left kept the desktop's 320 px. GATE GARAGEBUGS LOAD-WAIT checks
+  size, edge, name, the three running dots, the corner and no animation left after the load.
+- WS-253 (the user, 7 Dec: "the stickers are on 2 lines, but have space only for one, overflowing on the rest"): the
+  Finish tab's sticker slots pick their mark from 12 buttons in two lines of six (75 px) inside a fixed 30 px garage row
+  (#edRows .r), the second line over "projected as" and "colour" (desktop; the phone's rows grow). The mark row now grows
+  to its grid. GATE GARAGEBUGS-PAGE: no garage row's widget reaches below its row (the Shape tab; the Finish tab with
+  sticker 1 on and open). The bench's certification stickers (WS-186) were checked too: after a passed bench check no
+  row spills.
+- GATE CARDDRAG (red on master e27956091 too): the phone's History sheet #edHistSheet is draggable by its title line
+  (card_drag.js CARDS 'histSheet'); #pqShotNote is allow-listed (the retake-picture caption in the docked info column).
+- The Cub's +5 meshes on its first release after the boot (the fuel tank, edVessel_0_* + edFuel_0, GATE INSTANT wgSpan)
+  are there with ?relslice=0 too, and the next release is 695/695: a first-release warm-up, not the slicer (PERF-LEAD
+  cleared it; R5c looks at it).
