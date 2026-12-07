@@ -1,3 +1,5 @@
 
 == DESIGNCHECK.log
 DESIGNCHECK FAIL  VALIDATED - no FAIL row
+== LOAD.log
+LOAD FAIL  FAIL  every airframe survived the ultimate load
