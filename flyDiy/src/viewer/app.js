@@ -23614,7 +23614,7 @@
     }
     if (shedSh) SHED_SHADOW.post();
     if (FR) FR.lap(FR.S.render);       // G620: the submit (the shadow passes and the shader links pushed apart)
-    if (drawGuard && !inShed) drawGuard.flush(camera);   // G1340: the held draws' programs, compiled after the frame
+    if (drawGuard && (!inShed || shedGuardOn())) drawGuard.flush(camera);   // G1340: the held draws' programs, compiled after the frame (R3: the garage's too)
     // F1: the contract comes OFF here, after the main render and the mirror capture it covers
     if (!inShed && WF && WF.vis) WF.vis.release();
     // THE SUN'S GLARE (SKY S7): additive quads over the resolved frame, gated on occlusion rays
@@ -23892,8 +23892,17 @@
   // switches only once it resolves (the user's logs: the count's change linked ~60 programs in ONE frame, 79-97 s)
   // G1340 THE DRAW GUARD (shader_warm.js PROG_WARM.guard): in the world, a draw of a material with no program yet is held
   // a frame or a few while its program links on the driver's threads, never compiled and waited for inside the frame
+  // GARAGE-STALLS R3 (PERF-LEAD 7 Dec; the user via A0: "keep absolute garage responsiveness", things may pop in, nothing may
+  // freeze): THE GUARD IN THE GARAGE TOO, once the boot's screen is gone (under it the boot's own warms pay their links). The
+  // beta tester's GTX 1060 (log sid htsl): the shed's and the aeroplane's programs linked at their first draw in the garage,
+  // 0.4-3.0 s each, 132 of them - 59 s of frozen frames. A garage draw whose program is not linked is skipped and linked on
+  // the driver's threads; the garage never holds a whole frame for it (the object pops in). ?shedguard=0: the old garage
+  // (a hoisted declaration: the frame loop above reads it, and may run before this line is reached)
+  function shedGuardOn() { if (shedGuardOn.q === undefined) shedGuardOn.q = !(typeof location !== 'undefined' && /[?&]shedguard=0(&|$)/.test(location.search || ''));
+    return shedGuardOn.q && inGarage && typeof BOOT !== 'undefined' && BOOT.state === 'gone'; }
   drawGuard = (typeof PROG_WARM !== 'undefined' && PROG_WARM.guard && typeof renderer.compileAsync === 'function' && !(typeof location !== 'undefined' && /[?&]guard=0(&|$)/.test(location.search)))
-    ? PROG_WARM.guard(THREE, renderer, { on: () => !inGarage && !holdRender && !!WF && !!(aa && aa.target && aa.target()), scenes: () => [scene], pace: () => PACE_N ? PACE_N - linkingNow() : Infinity, firstUse: LAB.firstUse }) : null;
+    ? PROG_WARM.guard(THREE, renderer, { on: () => !holdRender && (inGarage ? shedGuardOn() : (!!WF && !!(aa && aa.target && aa.target()))),
+        scenes: () => (inGarage ? [hangarScene] : [scene]), pace: () => PACE_N ? PACE_N - linkingNow() : Infinity, firstUse: LAB.firstUse }) : null;
   // (the guard holds only behind the AA target: the scene pass draws there and a held frame is not resolved - aa.hold -
   // so the canvas keeps the last whole frame; with no target the scene draws onto the canvas and nothing is held)
   { // PERF-LEAD (?holdframe=ground | all | 0; rows 14 and 15): which held draws may hold the WHOLE frame.
@@ -23912,7 +23921,7 @@
     // draws' compiles have been asked for (drawGuard.settle, shader_warm.js): a new material object whose program three
     // answers ready at once (a cache hit: a streamer's fresh material, a clone) draws next frame and does not keep this
     // one off the screen - the eight single blue frames of the journey's first 8 minutes, six with no link anywhere.
-    if (drawGuard && aa && aa.hold && HQ !== '0') aa.hold(() => { if (!drawGuard.heldNow) return false; drawGuard.settle(camera); return (HQ === 'all' ? drawGuard.waitNow : drawGuard.waitGround) > 0; });
+    if (drawGuard && aa && aa.hold && HQ !== '0') aa.hold(() => { if (!drawGuard.heldNow) return false; drawGuard.settle(camera); if (inGarage) return false; return (HQ === 'all' ? drawGuard.waitNow : drawGuard.waitGround) > 0; });   // (R3: the garage never holds a frame)
     if (typeof window !== 'undefined') window.FLYDIY_HOLDFRAME = HQ; }
   if (typeof window !== 'undefined') window.FLYDIY_GUARD = drawGuard;
   function lampsPrep(want) {
