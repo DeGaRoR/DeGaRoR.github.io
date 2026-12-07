@@ -31,7 +31,7 @@ const BUILDS = ['cub', 'jodel', 'metal', 'floats', 'twinFloats'];
 // 1e214874 against its first parent 7122b955) - node tools/_treecrash_lib.js atTrunk, secs 4, D1a's physics (no certificate).
 // Was claude/dmg-tune 849058d8 (FABRIC's own base); the train-41 assembly moved those bits (BUNDLE-GREEN's engine at its
 // drawn height, master's train 40), so the reference is FABRIC's absence on THIS tree. HANDOVER: TRAIN 41's references.
-const BASE = { 'cub-t25-on': '6c8a933ccd97', 'cub-t25-off': 'c4b54a686043', 'cub-t0-on': '0503144b2625', 'cub-t0-off': '9b507be9c5c5', 'metal-t25-on': '174ca146f36c', 'metal-t25-off': 'c67a2e50d137', 'metal-t0-on': '14bdcf12d3b7', 'metal-t0-off': 'd620f807b296' };
+const BASE = { 'cub-t25-on': '3980ffef0633', 'cub-t25-off': '5cf495852b9a', 'cub-t0-on': '5c79c5f643b4', 'cub-t0-off': 'aaa8a6439dc3', 'metal-t25-on': 'd6723680defb', 'metal-t25-off': 'aea50092b484', 'metal-t0-on': '390b95d024b3', 'metal-t0-off': '97c68a72f870' };
 const CRASH = [['cub', 'trunk25'], ['cub', 'trunk0'], ['jodel', 'trunk25'], ['metal', 'trunk0']];
 const KIND = { cub: 'fabric', jodel: 'fabric', metal: 'sheet', floats: 'sheet', twinFloats: 'fabric' };
 

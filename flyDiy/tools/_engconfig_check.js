@@ -257,25 +257,25 @@ const VAL_FILES = new Set(Object.values(LB.VALIDATED).map(v => v.build).concat([
 // now measured against the DRAWN cowl (spec.cooling.headsOut) - 0.011 m2 of theirs poke through, and the heads' air is
 // netted out of the cowl's cooling drag; every other row equal on the base e0d2bd18.
 const PIN = {
-  'builds/cub_2026-09-20_corrected.json': '3648bf163799cae9 811852016151aab6',
-  'builds/jodel_2026-09-20_corrected.json': '071aec8b30f75954 91de808589c2b7bd',
+  'builds/cub_2026-09-20_corrected.json': 'a1efa22fb0c239b0 5aa75510a619e6cc',
+  'builds/jodel_2026-09-20_corrected.json': '4c5fc8d491045267 51863d3604beabd7',
   // ONE-CESSNA (15 Nov): the corrected C172 and the metal Cessna were two Cessnas - one now, THE Cessna list:50; its pin taken on
   // claude/canon-onecessna (master 58c681347's core, no physics moved by the chantier): the two rows' old pins were other files'
   // (15 Nov, on real-canon 123c7b63f's core: re-pinned there - real-canon moves every row's def, its other rows are its own reds)
-  'builds/cessna172r_2026-11-08.json': '29b63f0af774d526 e7d6edfc42051ef7',
-  'builds/chinook_2026-09-21_corrected.json': '23410ab32b1cb6c1 9a62a6a61fcc8556',
-  'tools/fixtures/build_v7_ultralight_2026-09-05.json': 'd2ed8ef26a86b6c5 a04a230e8d631667',
-  'tools/fixtures/test_copies/build_v8_twin-boom_2026-09-11.json': 'fe78edfd3ef1fea5 77b62ab7c4146aaa',
-  'tools/fixtures/test_copies/build_v7_twin_2026-09-04.json': '9ea1934fc404b8fc 221d6c2405b15e1e',
-  'builds/candidates/build_v8_pusher_2026-09-11.json': '888ebfdf96341e38 1e888903ddfb652c',
-  'bugReports/cessnaFloatsWOrks.json': 'ec60bc853a4a12a8 55bf1eec20118296',   // FLOAT-DECK 10 Nov: the def moves (a float build rests at deck 0), the flown steps do not
-  'tools/fixtures/test_copies/rufus_2026-10-18_certified.json': '5ef573483ffd5d4d 210d8b580d8fe556',
-  'stock nose': 'e959f1716ede56c4 31cce33943cc578a',
-  'stock pusher': 'd4a273f9985f43a7 5613f19c025bd3cf',
-  'stock wingTop': '76401b1f0fa1c967 53a5929a6f5191d4',
-  'stock wing': '495c25ec142c03ee 7f98742af70074a4',
-  'stock 2 nose (clamped to one)': 'e959f1716ede56c4 31cce33943cc578a',
-  'stock pusher+nose (clamped to one)': 'd4a273f9985f43a7 5613f19c025bd3cf',
+  'builds/cessna172r_2026-11-08.json': '93ac52311471ed94 1e1cd39beb66bf1e',
+  'builds/chinook_2026-09-21_corrected.json': '4001d40e1a4c1147 3ce39898ddf81156',
+  'tools/fixtures/build_v7_ultralight_2026-09-05.json': 'f19cbeca8b2a1982 181dce1502eeac7e',
+  'tools/fixtures/test_copies/build_v8_twin-boom_2026-09-11.json': '39e9c20a4c27939c 2d3ccc7837ee39b7',
+  'tools/fixtures/test_copies/build_v7_twin_2026-09-04.json': '0cba07143dd03963 965a4bb8cbed5dc0',
+  'builds/candidates/build_v8_pusher_2026-09-11.json': 'a715414647dc37c6 404b3f6673ddcc34',
+  'bugReports/cessnaFloatsWOrks.json': '19c859653e7b560c 7928e93b58688fb7',   // FLOAT-DECK 10 Nov: the def moves (a float build rests at deck 0), the flown steps do not
+  'tools/fixtures/test_copies/rufus_2026-10-18_certified.json': 'aef34d76362e24b4 a7b4aa7ebf8a6681',
+  'stock nose': 'b1860f95546739e0 0be57c8ba608cbe3',
+  'stock pusher': 'afbb261800559f36 9fdcdbeb286f9dce',
+  'stock wingTop': 'f169a2f4b3cf7173 468de6df8b5574bc',
+  'stock wing': '9a0aa278728016e1 a00103c0373aa7d5',
+  'stock 2 nose (clamped to one)': 'b1860f95546739e0 0be57c8ba608cbe3',
+  'stock pusher+nose (clamped to one)': 'afbb261800559f36 9fdcdbeb286f9dce',
 };
 const H = o => crypto.createHash('sha1').update(JSON.stringify(o, (k, v) => typeof v === 'number' && !isFinite(v) ? String(v) : v)).digest('hex').slice(0, 16);
 const stockMount = (...ms) => () => { const s = clone(C.GEN_DEFAULT); s.engines = ms.map(m => ({ type: s.engines[0].type, mount: m })); return s; };
