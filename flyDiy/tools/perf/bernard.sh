@@ -26,6 +26,7 @@
 #         node tools/perf/bernard_read.js --compare <out dir A> <out dir B> --md <file>              (the side-by-side)
 #   e.g.  bash tools/perf/bernard.sh D:/Dev/_wt/perf-suzanne suzanne D:/Dev/flydiy-notes/evidence/bernard/<day>/suzanne
 #         bash tools/perf/bernard.sh D:/Dev/_wt/perf-master master D:/Dev/flydiy-notes/evidence/bernard/<day>/master
+#   BERN_AA=msaa bash tools/perf/bernard.sh ... 1 a  - a CONFIRM pass of (a) with the anti-aliasing row set over the preset's (label it apart)
 # Run with the cwd in this tree's flyDiy (the tools are this tree's; --repo / the rows serve the measured tree).
 BUILT=$1; LABEL=$2; OUT=$3; REPS=${4:-3}; PARTS=${5:-c,a,b3}
 [ -d "$BUILT/flyDiy" ] && [ -n "$LABEL" ] && [ -n "$OUT" ] || { sed -n 2,36p "$0"; exit 2; }
@@ -47,7 +48,7 @@ for i in $(seq 1 "$REPS"); do
   fi
   if [[ ",$PARTS," == *",a,"* ]]; then
     say "rep $i (a) the approach"
-    timeout 960 nice -n 0 node tools/perf/bernard_approach.js --repo "$BUILT" --out "$R/approach.json" --label "$LABEL" > "$R/approach.log" 2>&1
+    timeout 960 nice -n 0 node tools/perf/bernard_approach.js --repo "$BUILT" --out "$R/approach.json" --label "$LABEL" ${BERN_AA:+--aa $BERN_AA} > "$R/approach.log" 2>&1
     tail -2 "$R/approach.log" | cut -c1-240 | tee -a "$LOG"
   fi
   if [[ ",$PARTS," == *",b3,"* ]]; then

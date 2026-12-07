@@ -12,6 +12,7 @@
 const fs = require('fs'), path = require('path');
 const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
 const REPO = path.resolve(opt('repo', path.join(__dirname, '..', '..', '..'))), OUT = opt('out', 'bernard_approach.json');
+const AA = opt('aa', null);   // (--aa <off|msaa4|msaa|full>: the anti-aliasing row over the preset's - a CONFIRM pass only, labelled apart; Bernard proper leaves it unset)
 const LABEL = opt('label', path.basename(REPO)), CAP = +opt('cap', 900), SMOKE = argv.includes('--smoke');   // (--smoke: headless, software GL, 60 frames - the script proved before a slot, never a number)
 const CARD = path.join(__dirname, '..', '..', 'builds', 'cessna172r_2026-11-08.json');   // (this tree's copy: byte-identical on Suzanne)
 const log = s => console.log(new Date().toTimeString().slice(0, 8) + ' ' + s);
@@ -22,6 +23,7 @@ const log = s => console.log(new Date().toTimeString().slice(0, 8) + ' ' + s);
   try {
     await rig.fly(); log('flying; ' + JSON.stringify(rig.gpu));
     res.preset = await rig.J(`(() => { try { if (window.GFX && GFX.set) GFX.set('preset', '${SMOKE ? 'potato' : 'gamer'}'); return window.GFX && GFX.get ? GFX.get().preset : null; } catch (e) { return 'err ' + e.message; } })()`);
+    if (AA) res.aa = await rig.J(`(() => { try { GFX.set('aa', '${AA}'); return GFX.get().aa; } catch (e) { return 'err ' + e.message; } })()`);
     await rig.frames(SMOKE ? 4 : 120);
     const rw = await rig.J('(() => { const ap = FLIGHT_PROBE.ap(), f = ap && ap.route && ap.route.from; return f ? { x: f.x, z: f.z, hdg: f.hdg, len: f.len || 800 } : null; })()');
     if (!rw) throw new Error('no runway');
