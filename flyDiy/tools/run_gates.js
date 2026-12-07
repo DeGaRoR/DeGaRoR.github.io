@@ -927,6 +927,9 @@ const GATES = [
   // G3780 CERT-RULE (the user 26 Oct: "Everything should be as fast as the bench check and the altitude check"): no
   // watched test left, and the bench check, the density altitude and the computed wing loading each under a ceiling
   { id: 'BENCHTIME', file: '_benchtime_check.js', tier: 'core', wall: 120 },
+  // WS-243 (the user 7 Dec): a PRESSED bench check ends on its report card, docked at the top of the view - the fixes are
+  // exactly what withholds the certificate, each remedy the model's own words; ?shot=bench on a dev page only; ~1 s
+  { id: 'BENCHREPORT', file: '_benchreport_check.js', argv: ['--selftest'], tier: 'core', wall: 3 },
   // G3450 P1 CG-COLOURS: the garage's CG / neutral-point indicators wear one band (red / orange / green from
   // genMarginBand, 0 / 5 % / 40 %), '!' on red and orange, a tooltip with the reasons on a hover and a tap.
   { id: 'CGBAND', file: '_cgband_check.js', tier: 'core', wall: 30 },

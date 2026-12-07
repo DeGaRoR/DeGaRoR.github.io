@@ -92,7 +92,7 @@ body.mode-fly #bAward.wreck { animation:none;
    palette on the workshop's own containers — so the tokens are redeclared
    here for them (measured 2026-09-07: `--ed-plate` was '' on the body and
    the award card drew with no ground). The values are editor.css's. */
-#bFreeze, #bRun, #bAward, #pqTip {
+#bFreeze, #bRun, #bAward, #bReport, #pqTip {
   --ed-panel:#201d1a; --ed-board:#1a1815;
   --ed-plate:rgba(32,29,26,.94);
   --ed-ink:#f4efe6; --ed-dim:#c0b8ac; --ed-faint:#97907f;
@@ -289,3 +289,72 @@ html.phone .bKeyR i { display:inline; margin-left:6px; }
 .bRangeR b { font-weight:600; color:var(--ed-ink); }
 .bRangeR em { font-style:normal; color:var(--ed-warn); white-space:nowrap; }
 .bRangeR i { font-style:normal; font-size:10px; color:var(--ed-faint); white-space:nowrap; }
+
+/* ---- WS-243: THE BENCH REPORT (bench.js benchReportHtml) ------------------
+   The user, 7 Dec: "a well designed pop up ... the failures on the bench and the suggestions ... at the top, so it does
+   not hide the plane ... crisp messaging". Docked at the top of the VIEW between the columns, under the top bar
+   (bench.js places it from the canvas box: --bx-left/--bx-right/--bx-top; the column vars are only a fallback), sized to its rows (the fixes alone: ~30 % of a 1080p view; the user, 7 Dec: never truncated); the camera frames the aeroplane under it
+   (app.js GARAGE_VIEW_TOP). A player opened it by pressing the check: it stays until closed (the button, Esc, a click outside). The fixes are the hero:
+   the finding in plain words, then the remedy in green with what it buys. The phone keeps its bench sheet: no card. */
+#bReport { position:fixed; z-index:61; top:var(--bx-top, 72px);
+  left:var(--bx-left, calc(var(--ws-left, 0px) + 18px)); right:var(--bx-right, calc(var(--ws-right, 0px) + 18px));
+  max-width:940px; margin:0 auto; box-sizing:border-box;
+  max-height:calc(100vh - var(--bx-top, 72px) - 120px); overflow-y:auto;
+  background:var(--ed-plate); border:1px solid var(--ed-border); border-radius:14px;
+  box-shadow:0 18px 60px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,248,236,.05);
+  color:var(--ed-ink); font:400 12px/1.45 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  font-variant-numeric:tabular-nums; padding:14px 18px 12px;
+  animation:bxIn .32s cubic-bezier(.2,.9,.3,1); }
+#bReport[hidden] { display:none; }
+#bReport { --bx-go:#a9c39a; --bx-go-soft:rgba(169,195,154,.12); }
+@keyframes bxIn { from { opacity:0; transform:translateY(-14px); } to { opacity:1; transform:translateY(0); } }
+html.phone #bReport { display:none !important; }
+
+#bReport .bxHead { display:grid; grid-template-columns:1fr auto; align-items:start; gap:2px 14px; }
+#bReport .bxKick { font:600 9.5px/1 'IBM Plex Sans'; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--ed-faint); display:flex; align-items:center; gap:10px; }
+#bReport .bxKick b { color:var(--ed-dim); font-weight:600; }
+#bReport .bxWait { letter-spacing:.08em; text-transform:none; font-weight:400; font-size:10.5px; color:var(--ed-faint); }
+#bReport .bxWait:before { content:''; display:inline-block; width:8px; height:8px; margin-right:6px; border-radius:50%;
+  border:1.5px solid var(--ed-faint); border-top-color:transparent; animation:bSpin .9s linear infinite; vertical-align:-1px; }
+#bReport .bxTitle { grid-column:1; display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 12px; margin-top:8px; }
+#bReport .bxTitle b { font:500 24px/1.15 'IBM Plex Sans'; letter-spacing:-.005em; color:var(--ed-ink); }
+#bReport .bxTitle span { font:400 13px/1.2 'IBM Plex Sans'; color:var(--ed-faint); }
+#bReport .bxBig { font:600 24px/1 'IBM Plex Sans'; font-style:normal; color:var(--ed-bad); }
+#bReport.pass .bxBig { color:var(--bx-go); }
+#bReport .bxX { grid-column:2; grid-row:1 / 3; align-self:start; width:30px; height:30px; border-radius:8px;
+  background:transparent; border:1px solid transparent; color:var(--ed-faint); font:400 13px/1 'IBM Plex Sans'; cursor:pointer; }
+#bReport .bxX:hover { color:var(--ed-ink); border-color:var(--ed-btn-bd); background:var(--ed-btn-bg); }
+
+/* the rows: side by side when there are two or more (the view is wide and short: height is what the plane needs) */
+#bReport .bxRows { display:grid; grid-template-columns:1fr; gap:10px; margin-top:12px; }
+#bReport .bxRows:not(.n1) { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+#bReport .bxRow { display:grid; grid-template-columns:22px minmax(0, 1fr) auto; gap:0 10px; align-items:start;
+  padding:10px 10px 10px 10px; border-radius:10px; background:rgba(0,0,0,.24); border:1px solid var(--ed-hair);
+  transition:border-color .2s, background .2s; }
+#bReport .bxRow.on { border-color:rgba(169,195,154,.45); background:rgba(0,0,0,.3); }
+#bReport .bxMark { width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font:700 10px/1 'IBM Plex Sans'; font-style:normal; color:#1d1a17; background:var(--ed-bad); margin-top:1px; }
+#bReport .bxRow.note .bxMark { background:var(--ed-warn); }
+#bReport .bxFind { color:var(--ed-dim); font-size:12.5px; line-height:1.4; }
+#bReport .bxFind b { color:var(--ed-ink); font-weight:600; margin-right:2px; }
+#bReport .bxFix { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 10px; margin-top:9px;
+  padding:8px 11px; border-radius:7px; background:var(--bx-go-soft); }
+#bReport .bxFix b { color:var(--bx-go); font:600 15.5px/1.3 'IBM Plex Sans'; }
+#bReport .bxFix em { font-style:normal; color:var(--ed-ink); font-size:12.5px; white-space:nowrap; }
+#bReport .bxFix em:before { content:'⟶ '; color:var(--ed-faint); }
+#bReport .bxFix.wait b { color:var(--ed-faint); font-weight:400; font-size:12px; }
+#bReport .bxRow.note .bxFix { background:rgba(255,248,236,.05); }
+#bReport .bxRow.note .bxFix b { color:var(--ed-acc); }
+#bReport .bxAlt { margin-top:6px; color:var(--ed-faint); font-size:11.5px; line-height:1.4; }
+#bReport .bxGo { align-self:center; font:600 10px/1 'IBM Plex Sans'; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ed-acc-ink); background:var(--ed-acc); border:0; border-radius:7px; padding:8px 10px; cursor:pointer;
+  white-space:nowrap; }
+#bReport .bxGo:hover { filter:brightness(1.08); }
+#bReport .bxRow.note .bxGo { color:var(--ed-ink); background:var(--ed-btn-bg); border:1px solid var(--ed-btn-bd); }
+
+#bReport .bxFoot { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 16px;
+  margin-top:11px; padding-top:9px; border-top:1px solid var(--ed-hair); }
+#bReport .bxFoot b { font:500 14px/1.3 'IBM Plex Sans'; color:var(--ed-ink); }
+#bReport .bxFoot span { font:400 10.5px/1.3 'IBM Plex Sans'; color:var(--ed-faint); letter-spacing:.02em; }
+@media (prefers-reduced-motion:reduce) { #bReport { animation:none; } }
