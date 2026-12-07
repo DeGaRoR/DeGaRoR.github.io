@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: e9aae9e99c4a234a
+// body-sha256: 03e2fe8100696055
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -62152,7 +62152,12 @@ function playerHangarWord(doc, h, world) {
   const S = doc && doc.sheds && h ? doc.sheds[h] : null;
   if (!S) return h ? placeWord(h, world) : '?';
   const sh = typeof SHELLS === 'object' && SHELLS[S.shell];
-  return (S.name || 'the ' + ((sh && sh.name) || 'hangar').toLowerCase()) + ' at ' + placeWord(S.base, world);
+  // two hangars at one field are told apart as the base picker tells them (app.js hangarNth): by the place in the
+  // field's own list (flightBasesOf's order: HOME first, then by id) - ' (the second)'; the first and an only one add nothing
+  const L = Object.keys(doc.sheds).filter(k => doc.sheds[k] && typeof doc.sheds[k] === 'object' && doc.sheds[k].base === S.base)
+    .sort((a, b) => (a === 'HOME' ? -1 : b === 'HOME' ? 1 : (a < b ? -1 : a > b ? 1 : 0)));
+  const i = L.indexOf(h), nth = i > 0 ? ' (the ' + (['second', 'third', 'fourth', 'fifth'][i - 1] || (i + 1) + 'th') + ')' : '';
+  return (S.name || 'the ' + ((sh && sh.name) || 'hangar').toLowerCase() + nth) + ' at ' + placeWord(S.base, world);
 }
 // -> { kind, aero, hangar, text: 'in the medium hangar at Jolene AFB 13/31' | 'out at Fishing Village Strip' |
 //      'away at Copperhead Mine Street' | 'on route Cabin Strip – Fishing Village Strip' (WS-232: the names, never
