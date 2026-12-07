@@ -560,7 +560,9 @@ function makePilot(sim, def, world, opts) {
   let humpBack = true, humpThPk = null, humpEase = 0;   // G3444: the back stick through the hump (ROLL, on the water), the nose's peak, the ease to neutral
   // WS-135: a tailwheel rod boom on a box (61_gen_frame's attAft rule: not a hung pod) eases its taxi curvature feed-forward (TAXI)
   const rodBoom = !trike && !!(def.spec && def.spec.fuselage && def.spec.fuselage.boom === 'rod' && !def.spec.fuselage.hang);
-  const SV = makeServos(sim, def, { pilot: 'pilot', now: () => ap.t, trike, rotateTD, TW, features: {
+  // WS-175: the taxi rudder's rate term only where the weave is - a taildragger past taxiTWref (0.40) of static thrust
+  // over its weight (the Spitfire 0.60); on the C172 / the stock build it read 108 / 40 reversals a minute (PILOTACT, 20)
+  const SV = makeServos(sim, def, { pilot: 'pilot', now: () => ap.t, trike, rotateTD, TW, taxiTd: !trike && STATIC_TW > (A.taxiTWref ?? 0.40), features: {
     trimCalm: true, groundP1D: true, xwBank: true, water: true, porpoise: true,
     // G396.2 / G970: on the step the stick comes all the way back, through LIFTOFF
     deTop: (onG) => (sim.hydro && (onG > 0 || ap.phase === 'LIFTOFF')) ? (A.deWater ?? 0.70) : (rotPull && ap.phase === 'ROLL') ? (A.deRotateFull ?? 0.70)

@@ -111,7 +111,8 @@ const SERVO_GAINS = {
   // TAKEOFF's 2.5; 2.13-2.42 with it); the stock build 16.1 a minute with it
   taxiRudTau: 0.25, taxiRudTauTrike: 0,
   taxiRudTd: 1.2, // WS-175: the taxi rudder's rate term (s x the P gain, on the filtered heading rate S.eR); 0 = none (G630).
-                  // 1.2 s damps the Spitfire's weave (+-30-60 deg, never at the hold in 420 s -> lifts off at 256-270 s
+                  // only where 43 asks (opts.taxiTd: a taildragger past 0.40 T/W) - on every aeroplane PILOTACT read 40-112 reversals
+                  // a minute (20). 1.2 s damps the Spitfire's weave (+-30-60 deg, never at the hold in 420 s -> lifts off at 256-270 s
                   // from HOME's SW end); 0.6 was not enough; the Cub and the Jodel unchanged (lift-off 252 / 255 s)
   taxiBrakeDb: 0.8, taxiBrakeK: 0.3, taxiBrakeMax: 0.6, taxiHdgForgetS: 0.5,
   // G3077 (TORQUE-RETUNE-66): a tricycle's look-ahead heading filtered 0.8 s (taxiHdgTauTrike) - the target STEPS as the
@@ -184,6 +185,7 @@ function makeServos(sim, def, opts) {
   const FT = opts.features || {};
   const now = opts.now || (() => S.t);
   const trike = !!opts.trike, rotateTD = !!opts.rotateTD;
+  const taxiTdOn = !!opts.taxiTd;   // WS-175: the taxi rudder's rate term, for this aeroplane (43: a taildragger past 0.40 T/W)
   const TW = opts.TW || { Lwb: 4.0, steer: 0.5 };
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const db = (x, w) => x - clamp(x, -w, w);
@@ -711,7 +713,7 @@ function makeServos(sim, def, opts) {
   // NO rate term (at taxi speed the wheel steers the heading kinematically)
   let taxiDrF = null, taxiDrT = -1e9;
   S.taxiRudder = (ff, lim) => {
-    const kP = S.steerK(false)[0], Td = g('taxiRudTd') || 0;
+    const kP = S.steerK(false)[0], Td = taxiTdOn ? (g('taxiRudTd') || 0) : 0;
     const u = clamp((ff ? -kP * S.e + ff : -kP * S.e) - (Td > 0 ? kP * Td * S.eR : 0), -lim, lim);
     const tau = trike ? g('taxiRudTauTrike') : g('taxiRudTau'), t = now();
     if (!(tau > 0)) return u;
