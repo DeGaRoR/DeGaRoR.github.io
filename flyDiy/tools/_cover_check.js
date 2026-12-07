@@ -781,5 +781,25 @@ function exclRing() {
     const st = s.CR.stat(); ok(!st.pending && st.live === A.CR.stat().live, '19b nothing is left in the making and the same cells live', 'live ' + st.live + ' / ' + A.CR.stat().live);
   }
 }
+// 18. DENSITY-1 (WS-220 / WS-221, 7 Dec): ONE table per 'ground cover' rung (cover_ring.js DENSITY, gfx_settings apply reads it - no
+// inline copy), the cuts under 1, and the debris's cut planted: a third-ish of the sticks, the SAME rocks (the user: "sticks yes,
+// rocks no"), the tufts untouched (not a grass_ / flower_ row)
+{ try {
+    const D = A.ctx.COVER_RING.DENSITY, CUT = A.ctx.COVER_RING.CUT;
+    const gf = require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8');
+    ok(D && D.full && D.lean && D.off && D.full.ring && D.full.field && D.lean.ring && D.lean.field && D.off.ring.on === false && D.off.field.off === true
+       && ['debris', 'grass', 'flowers'].every(k => CUT[k] > 0 && CUT[k] < 1 && D.full.ring[k] === CUT[k] && D.lean.ring[k] === CUT[k])
+       && /COVER_RING\.DENSITY\[S\.cover\]\.ring/.test(gf) && /COVER_RING\.DENSITY\[S\.cover\]\.field/.test(gf) && !/tufts: 70 \}/.test(gf),
+       '18 density-1: one table per cover rung (full / lean / off: the ring and the field), the cuts under 1 on both rungs, gfx_settings reads it (no inline copy)',
+       'cut ' + JSON.stringify(CUT) + ', field tufts ' + D.full.field.tufts + ' / ' + D.lean.field.tufts);
+    const by = () => Object.assign({}, A.CR.stat().by), dif = (a, b, k) => (b[k] || 0) - (a[k] || 0);
+    const plant = o => { const b0 = by(); A.CR.set(o); for (let i = 0; i < 4; i++) A.CR.update(); return [b0, by()]; };
+    const [a0, a1] = plant({ debris: 1 }), [b0, b1] = plant({ debris: CUT.debris });
+    const s1 = dif(a0, a1, 'sticks'), s2 = dif(b0, b1, 'sticks'), r1 = dif(a0, a1, 'rocksA'), r2 = dif(b0, b1, 'rocksA');
+    ok(s1 > 50 && Math.abs(s2 / s1 - CUT.debris) < 0.12 && r1 > 0 && r1 === r2,
+       '18 density-1: the debris cut plants ~' + CUT.debris + ' x the sticks (the rock stream\'s own count) and the same rocks',
+       'sticks ' + s1 + ' -> ' + s2 + ' (x' + (s1 ? (s2 / s1).toFixed(2) : '?') + '), rocks ' + r1 + ' -> ' + r2);
+    A.CR.set({ debris: CUT.debris });
+  } catch (e) { ok(false, '18 density-1 runs', (e && e.message || String(e)).slice(0, 200)); } }
 console.log('GATE COVER: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
