@@ -2040,7 +2040,7 @@ const WATER = (() => {
   // WS-191 (the user, 6 Dec: "Our night sea blue is wrong ... that blue light layer on top, let's get it much more subtle, and the reflections should
   // do the rest" - their pick D of four in-game stills, ws191_side_by_side.jpg): the sheen nearly off, k 0.266 -> 0.02; the reflections do the rest
   const NIGHT_SEA_MASTER = { k: 0.38, farK: 1 };   // ?nightsun=0: the sea as it was
-  const NIGHT_SEA = { k: 0.02,col: [0.25, 0.42, 1.0], flat: 0.7, stretch: 0.06, slod: 1, rmip: 0, direct: 1, dK: 1, dJit: 1, cap: 2.2, glintFar: 1, lamps: 1, disc: 1, farK: 0.5, far: [150, 1500], shine: [7, 10.5] };   // (the user: "a tad too milky": 30 % of it rides the ripples' slopes; bluer)
+  const NIGHT_SEA = { k: 0.02, col: [0.25, 0.42, 1.0], flat: 0.7, stretch: 0.06, slod: 1, rmip: 0, direct: 1, dK: 1, dJit: 1, cap: 2.2, glintFar: 1, lamps: 1, disc: 1, farK: 0.5, far: [150, 1500], shine: [7, 10.5] };   // (the user: "a tad too milky": 30 % of it rides the ripples' slopes; bluer)
   function frame(dt) {
     if (DRY.on) dryPack();   // WS-181: a hull whose owner stopped calling is dropped after a second
     if (U && U.uWNight) {
