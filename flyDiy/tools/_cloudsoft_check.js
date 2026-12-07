@@ -47,7 +47,7 @@ const CASES = {
   gamer:   { q: 'gfx=gamer' },                                    // the soft road at the default rung (where * World · night sea saw it)
   potato:  { q: 'gfx=potato' },                                   // the soft road at the weak rungs (clouds 'half')
   retro:   { q: 'gfx=retro' },
-  aaoff:   { q: 'gfx=current', seed: { 'flydiy.aa2': 'off' } },   // the player's AA 'off' (AA_TIERS.off: samples 0)
+  aaoff:   { q: 'gfx=current', seed: { 'flydiy.aa2': 'off' }, size: '640x360' },   // the player's AA 'off' (AA_TIERS.off: samples 0); 640x360 (7 Dec: at 960x540 the top rung on software GL took > 5 s a frame, page_rig's 30-frame AA check in fly() ran past its 150 s a call - the zero-sample path does not hang on the size)
 };
 const want = (c => c === 'all' ? Object.keys(CASES) : c.split(',').filter(Boolean))(String(opt('cases', 'potato,aaoff')));
 for (const k of want) if (!CASES[k]) { ok(false, 'no case "' + k + '" (cases: ' + Object.keys(CASES).join(', ') + ')'); done(); }
@@ -59,7 +59,7 @@ for (const k of want) if (!CASES[k]) { ok(false, 'no case "' + k + '" (cases: ' 
     console.log('  ---- ' + k + ': ?' + q + (C.seed ? ' seed ' + JSON.stringify(C.seed) : ''));
     let rig = null;
     try {
-      rig = await P.start({ needGpu: false, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'], q, seed: C.seed, cap, size: '960x540', name: 'cloudsoft-' + k,
+      rig = await P.start({ needGpu: false, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'], q, seed: C.seed, cap, size: C.size || '960x540', name: 'cloudsoft-' + k,
         log: t => console.log('  .    ' + String(t).slice(0, 220)) });
     } catch (e) {
       if (/no Chrome found/.test(String(e && e.message))) { console.log('  SKIP the page: ' + e.message); done(); return; }
