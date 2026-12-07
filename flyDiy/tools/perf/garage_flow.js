@@ -53,11 +53,12 @@ const HAND = (secs, tail, row) => `(async () => {
       // the orbit: 3 px a frame, 80 frames one way then back (a pointer held down, as a hand turns the view)
       ox += 3 * dir; if (Math.abs(ox) > 240) { dir = -dir; } pe(window, 'pointermove', cx + ox, cy, 1); pe(cv, 'pointermove', cx + ox, cy, 1); H.orbit++;
       // the slider: a drag of 45 frames every few seconds, an input a frame, then its release
-      if (!drag && t > nextDrag) { const el = slider(); if (el) { H.row = el.id; drag = { el, x0: +el.value, k: 0 }; pe(el, 'pointerdown', 0, 0, 1); H.drags++; } nextDrag = t + 4000; }
+      if (!drag && t > nextDrag) { const el = slider(); if (el) { H.row = el.id; drag = { el, x0: +el.value, k: 0, sg: (H.drags % 2 ? -1 : 1) }; pe(el, 'pointerdown', 0, 0, 1); H.drags++; } nextDrag = t + 4000; }
       if (drag) { const el = drag.el, lo = +el.min, hi = +el.max, span = (hi - lo) * 0.12;
-        drag.k++; el.value = String(Math.min(hi, Math.max(lo, drag.x0 + span * Math.sin(Math.PI * drag.k / 45))));
+        drag.k++; el.value = String(Math.min(hi, Math.max(lo, drag.x0 + drag.sg * span * (0.5 * drag.k / 45 + 0.5 * Math.sin(Math.PI * drag.k / 45)))));
         el.dispatchEvent(new Event('input', { bubbles: true })); H.ticks++;
-        if (drag.k >= 45) { el.value = String(drag.x0); el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true }));
+        if (drag.k >= 45) { el.value = String(Math.min(hi, Math.max(lo, drag.x0 + drag.sg * span * 0.5)));   // (released AWAY from the start, +/- in turn: the release rebuilds the detail layers - the slices - and the value never drifts; * Garage 7 Dec)
+          el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true }));
           pe(window, 'pointerup', 0, 0, 0); H.releases++; drag = null; } }
     }
   } catch (e) { H.err = String(e && e.message || e); }
@@ -87,7 +88,7 @@ function judge(L, H, gone) {
 
 (async () => {
   const rig = await require(path.join(__dirname, '..', 'page_rig.js')).start({ size: SIZE, cap: CAP, headed: !SOFT, needGpu: !SOFT, soft: SOFT,
-    boot: Math.max(300, CAP - 120), repo: REPO, name: 'garage-flow', q: opt('q', undefined), init: SKIP > 0 ? `setTimeout(function () { try { if (window.BOOT && BOOT.state === 'loading') { var b = document.getElementById('bootSkip'); if (b) b.click(); } } catch (e) {} }, ${SKIP * 1000});` : undefined, seed: { 'flydiy.wip': fs.readFileSync(CARD, 'utf8') } });
+    boot: Math.max(300, CAP - 120), repo: REPO, name: 'garage-flow', allowBootFailure: SKIP > 0 /* a press of Skip is the boot's fail('skipped by the user'): the player's own path, a healthy start here */, q: opt('q', undefined), init: SKIP > 0 ? `setTimeout(function () { try { if (window.BOOT && BOOT.state === 'loading') { var b = document.getElementById('bootSkip'); if (b) b.click(); } } catch (e) {} }, ${SKIP * 1000});` : undefined, seed: { 'flydiy.wip': fs.readFileSync(CARD, 'utf8') } });
   const res = { label: LABEL, repo: REPO, soft: SOFT, size: SIZE, when: new Date().toISOString(), gpu: rig.gpu };
   try {
     const gone = await rig.J(`(() => { const L = (window.BOOT && BOOT.log) || []; const g = L.filter(e => e.k === 'gone' || e.k === 'ready' || e.k === 'fail'); return { now: performance.now(), log: g.map(e => [e.k, Math.round(e.t), e.reason || null]) }; })()`);
