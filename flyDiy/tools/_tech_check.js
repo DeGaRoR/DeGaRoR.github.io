@@ -176,7 +176,7 @@ function run(core, edSrc) {
   // ================= 2 THE STAGES =================
   const FILE = {};
   for (const id of Object.keys(M.CONTRACT_DESIGNS)) FILE[id] = M.procureBaseSpec(id, JSON.parse(read(M.CONTRACT_DESIGNS[id].build)));
-  const EXPECT = { cub: 1, jodel: 1, c172: 2, c172f: 2, twinf: 2 };
+  const EXPECT = { cub: 1, jodel: 1, c172: 2, c172stol: 2, c172f: 2, twinf: 2 };
   for (const id of Object.keys(EXPECT)) ok(M.techStageOfSpec(FILE[id]) === EXPECT[id], 'the validated ' + M.CONTRACT_DESIGNS[id].label + ' reads segment ' + EXPECT[id],
     M.techStageOfSpec(FILE[id]) + (M.techOver(FILE[id], EXPECT[id] - 1).length ? ' by ' + M.techOver(FILE[id], EXPECT[id] - 1).map(r => r.key).join(', ') : ''));
   const derived = {};
