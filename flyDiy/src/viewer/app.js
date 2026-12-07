@@ -24315,7 +24315,27 @@
           renderer.setRenderTarget(prevRT);
         }
         if (typeof BOOT !== 'undefined' && BOOT.phase && label) BOOT.phase('frames', label, reps.length ? i / reps.length : 1);
-        if (i < reps.length) { setTimeout(tick, 0); return; }
+        if (i < reps.length) {
+          // GARAGE-STALLS R3b (wopt.fence): A SLICE THE GPU HAS DONE. The page's clock sees only the draw's submission: ANGLE
+          // builds a program's real executable at its first draw on the GPU process's main thread, and the slices queued
+          // seconds of it there, paid by the first frame (the garage's first interactive frame, 7 Dec: one frame of ~21.9 s with
+          // ~1 s of the page's work). A fence after each slice, its status polled from a timer (getSyncParameter: no wait, no
+          // readback), and the next slice only once it is signalled; the group sized to ~30 ms of the GPU's time
+          const gl = wopt && wopt.fence && renderer.getContext ? renderer.getContext() : null;
+          const fs0 = gl && typeof gl.fenceSync === 'function' ? gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0) : null;
+          if (!fs0) { setTimeout(tick, 0); return; }
+          try { gl.flush(); } catch (e) {}
+          const tf = performance.now();
+          const poll = () => {
+            let st; try { st = gl.getSyncParameter(fs0, gl.SYNC_STATUS); } catch (e) { st = gl.SIGNALED; }
+            if (st !== gl.SIGNALED && performance.now() - tf < 20000) { setTimeout(poll, 4); return; }
+            try { gl.deleteSync(fs0); } catch (e) {}
+            const lat = performance.now() - tf; warmDrawSliced.gpuMs = (warmDrawSliced.gpuMs || 0) + lat; warmDrawSliced.gpuMax = Math.max(warmDrawSliced.gpuMax || 0, lat);
+            if (lat > 40) G = Math.max(1, Math.round(G * 30 / lat));
+            setTimeout(tick, 0);
+          };
+          setTimeout(poll, 4); return;
+        }
         scratchFree();
         if (window.FLYDIY_LOG_COMPILE) console.log('warm draw: ' + drawn + ' stand-ins of ' + reps.length + (shadowW ? ' (shadow pass, ' + shadowLs.length + ' lights)' : ''));
         res(drawn);
@@ -24499,6 +24519,17 @@
       .then(() => compileDepthVariants(hangarScene, true, probeCompileDress))
       .then(() => { done(); return pass(aa && aa.target ? aa.target() : null); })
       .then(() => compileDepthVariants(hangarScene, true)), 'garage'))   // G680: its shadow pass and the full-screen passes too
+      // GARAGE-STALLS R3b: THE ROOM'S FIRST DRAWS UNDER THE SCREEN. The compile LINKS; the first draw builds the executable on
+      // the GPU process (D3D11's draw-time variants, Vulkan's pipelines), and the garage's first interactive frame paid them all at
+      // once (7 Dec, soft: a 21.9 s frame, ~185 programs). Each (material, object kind, layout) drawn once here, a fenced slice at
+      // a time (the settings screen's warmDrawSliced, wopt.fence), the shadow pass's too. ?gwarm=0: the old boot
+      .then(() => (inGarage && !LABQ('gwarm=0')) ? Promise.resolve()
+        .then(() => { warmDrawSliced.gpuMs = 0; warmDrawSliced.gpuMax = 0; LAB.gwarm = { t0: Math.round(performance.now()) }; })
+        .then(() => warmDrawSliced(hangarScene, aa && aa.target ? aa.target() : null, null, null, null, { fence: true }))
+        .then(n => { LAB.gwarm.main = n; return warmDrawSliced(hangarScene, aa && aa.target ? aa.target() : null, null, null, null, { shadow: true, fence: true }); })
+        .then(n => { const W = LAB.gwarm; W.shadow = n; W.ms = Math.round(performance.now() - W.t0); W.gpuMs = Math.round(warmDrawSliced.gpuMs); W.gpuMax = Math.round(warmDrawSliced.gpuMax);
+          try { if (window.FLIGHT_REC && window.FLIGHT_REC.event) window.FLIGHT_REC.event('gwarm', W.ms, 'garage warm draw: ' + W.main + ' + ' + W.shadow + ' shadow, GPU ' + W.gpuMs + ' ms (max slice ' + W.gpuMax + ')'); } catch (e) {} })
+        .catch(e => console.warn('garage warm draw:', e && e.message)) : null)
       .then(() => (typeof renderer.initTexture === 'function') ? uploadSliced(hangarScene, 'compile', 'uploading the textures') : null)   // G999: not in the first frame
       .then(() => { tripKeys.shedCompile = gfxKey(); })   // B9: the graphics the shed was compiled for (the Fly press re-checks)
       .catch(e => { console.warn('boot compile:', e && e.message); done(); });
