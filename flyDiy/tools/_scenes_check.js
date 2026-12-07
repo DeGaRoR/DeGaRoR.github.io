@@ -1,0 +1,97 @@
+// _scenes_check.js - GATE SCENES (WS-258, the Steam art, the user 7 Dec: "loading at a dock, passengers boarding, cargo
+// being loaded"). The saved scenes (app.js SCENE_DOCK, ?scene=dock | apron) are coordinates written once: this gate holds
+// them to the world they were written for, reading files only (no page, no GPU, ~1 s):
+//   1. the float the dock scene moors to is the fixture's (tools/fixtures/island_jolene.json mk_mf_air): its site, its
+//      preset with the site's P - length, width, freeboard, the fingers where buildFloat lays them (tools/_marine_gen.js)
+//   2. the mooring station lies on the open flank, room for an aeroplane between the float's end and the -z finger
+//   3. the cargo stands on the deck, off the passengers' lane; every cargo and luggage key is a prop the page carries
+//   4. the place hook turns as the placement does (sim_host.js simHostPlace `turn` = placeAtAerodrome's rotation sense),
+//      and the worker's link passes it on
+//   5. the page wires it: the roll-out starts the scene before the crowd, the frame ticks it, the garage clears it
+// node tools/_scenes_check.js
+'use strict';
+const fs = require('fs'), path = require('path'), vm = require('vm');
+const FLY = path.join(__dirname, '..');
+let checks = 0, fails = 0;
+const yes = (ok, msg) => { checks++; if (!ok) fails++; console.log((ok ? '  ok   ' : '  FAIL ') + msg); };
+const read = f => fs.readFileSync(path.join(FLY, f), 'utf8');
+const app = read('src/viewer/app.js');
+
+// the scene's constants, as the page has them
+const m0 = app.indexOf('const SCENE_DOCK = '), m1 = m0 >= 0 ? app.indexOf('};', m0) : -1;
+let D = null;
+try { D = m0 >= 0 && m1 > 0 ? Function('return ' + app.slice(m0 + 'const SCENE_DOCK = '.length, m1 + 1))() : null; } catch (e) { D = null; }
+console.log('1. the float is the fixture\'s');
+yes(!!D, 'app.js declares SCENE_DOCK (' + (D ? Object.keys(D).join(', ') : 'not found') + ')');
+if (!D) { console.log(checks + ' checks, ' + fails + ' failed'); console.log('GATE SCENES: FAIL'); process.exit(1); }
+const J = JSON.parse(read('tools/fixtures/island_jolene.json'));
+const site = J.layers.sites.find(s => s.id === 'mk_mf_air');
+yes(!!site && Math.abs(site.at.x - D.site.x) < 0.01 && Math.abs(site.at.z - D.site.z) < 0.01 && Math.abs((site.at.yaw + ((site.items[0] || {}).yaw || 0)) - D.site.yaw) < 1e-4,
+  'the site: mk_mf_air at (' + (site && [site.at.x, site.at.z, site.at.yaw].join(', ')) + ') = the scene\'s (' + [D.site.x, D.site.z, D.site.yaw].join(', ') + ')');
+const ctx = { console, Math, JSON, Object, Array, Map, Set, Float32Array, Float64Array, Int32Array, Int16Array, Uint8Array, Uint16Array, isFinite, Number, String, CORE_MATH: Math };
+ctx.window = ctx; vm.createContext(ctx);
+for (const f of ['tools/_house_kit.js', 'tools/_marine_gen.js']) vm.runInContext(read(f), ctx, { filename: f });
+const M = ctx.MARINE_GEN, it = site.items[0];
+yes(it.key === 'marine/seaplane float', 'the item is a seaplane float (' + it.key + ')');
+const P = Object.assign({}, M.DEF, M.PRESETS[it.key.replace('marine/', '')], it.P || {});
+yes(P.kind === 1 && P.floatL === D.L && P.floatW === D.W && P.freeboard === D.freeboard,
+  'its float: L ' + P.floatL + ' W ' + P.floatW + ' freeboard ' + P.freeboard + ' = the scene\'s ' + D.L + ' / ' + D.W + ' / ' + D.freeboard);
+// the fingers, as buildFloat lays them
+const fg = [], x0 = -P.floatL / 2, x1 = P.floatL / 2;
+for (let i = 0; i < Math.max(0, Math.round(P.fingers)); i++) {
+  const x = x0 + P.pitch * 0.5 + i * P.pitch; if (x > x1 - 0.5) break;
+  const s = (i % 2) ? -1 : 1;
+  fg.push({ x, z0: s > 0 ? P.floatW / 2 : -P.floatW / 2 - P.fingerL, z1: s > 0 ? P.floatW / 2 + P.fingerL : -P.floatW / 2, w: P.fingerW });
+}
+const same = (a, b) => a.length === b.length && a.every((f, i) => ['x', 'z0', 'z1', 'w'].every(k => Math.abs(f[k] - b[i][k]) < 0.01));
+yes(same(fg, D.fingers), 'its fingers: ' + JSON.stringify(fg) + ' = the scene\'s');
+
+console.log('2. the mooring');
+const finM = D.fingers.filter(f => f.z1 <= -D.W / 2 + 1e-6).map(f => f.x - f.w / 2);   // the -z fingers' near edges
+const flankEnd = finM.length ? Math.min(...finM.filter(x => x > D.moorX), D.L / 2) : D.L / 2;
+yes(D.moorX - (-D.L / 2) >= 4 && flankEnd - D.moorX >= 4,
+  'the station ' + D.moorX + ' m lies on the open flank with 4 m each way at least (' + (-D.L / 2) + ' .. ' + flankEnd.toFixed(2) + ')');
+yes(D.clear >= 0.2 && D.clear <= 0.8, 'the hull stands ' + D.clear + ' m off the flank (0.2 .. 0.8: touching the fenders, not out at sea)');
+
+console.log('3. the cargo');
+const onDeck = (x, z) => Math.abs(x) <= D.L / 2 - 0.3 && Math.abs(z) <= D.W / 2 - 0.25;
+const offDeck = D.cargo.filter(([, x, z]) => !onDeck(x, z));
+yes(!offDeck.length, 'every cargo piece stands on the main float\'s deck, 0.3 m in (' + (offDeck.map(c => c[0]).join(', ') || 'all ' + D.cargo.length) + ')');
+// the passengers walk the lane from walkFrom down to the door (near the station, a few metres either way): nothing on it
+const onLane = D.cargo.filter(([, x, z]) => x > D.moorX - 3 && Math.abs(z - D.lane) < 0.6);
+yes(!onLane.length && D.walkFrom > D.moorX + 4 && onDeck(D.walkFrom, D.lane),
+  'the lane (z ' + D.lane + ', from x ' + D.walkFrom + ' down to the door) is clear and on the deck (' + (onLane.map(c => c[0]).join(', ') || 'clear') + ')');
+// every key a prop the page carries: a registry pack names it
+const packs = [];
+for (const d of ['src/props', 'src/pier', 'src/loads']) for (const f of fs.readdirSync(path.join(FLY, d))) if (/\.js$/.test(f)) packs.push(read(d + '/' + f));
+const apron = (/const ap = \[([\s\S]*?)\];/.exec(app) || [])[1] || '';
+const keys = new Set(D.cargo.map(c => c[0]).concat(D.luggage.map(c => c[0]), (apron.match(/'([a-z_0-9]+)'/g) || []).map(s => s.slice(1, -1))));
+const missing = [...keys].filter(k => !packs.some(t => t.includes('"' + k + '"') || t.includes("'" + k + "'")));
+yes(!missing.length, 'every cargo and luggage key is in a prop pack the page carries (' + (missing.join(', ') || keys.size + ' keys') + ')');
+
+console.log('4. the turn');
+const SH = read('src/viewer/sim_host.js'), a = SH.indexOf('function simHostPlace('), b = SH.indexOf('\n}\n', a);
+const place = Function(SH.slice(a, b + 2) + '\nreturn simHostPlace;')();
+const fake = () => { const p = new Float64Array([1, 0, 0, -1, 0, 0, 0, 0, 2]), v = new Float64Array([1, 0, 0, 1, 0, 0, 1, 0, 0]);
+  return { p, v, n: 3, cgPos: () => [(p[0] + p[3] + p[6]) / 3, (p[1] + p[4] + p[7]) / 3, (p[2] + p[5] + p[8]) / 3] }; };
+const s1 = fake(), c1 = s1.cgPos(), th = 0.7;
+place(s1, { turn: th });
+const c2 = s1.cgPos();
+// placeAtAerodrome's sense: x' = x c + z s, z' = -x s + z c (about the CG here)
+const rx = 1 - c1[0], rz = 0 - c1[2], ex = c1[0] + rx * Math.cos(th) + rz * Math.sin(th), ez = c1[2] - rx * Math.sin(th) + rz * Math.cos(th);
+yes(Math.hypot(c2[0] - c1[0], c2[2] - c1[2]) < 1e-9 && Math.abs(s1.p[0] - ex) < 1e-9 && Math.abs(s1.p[2] - ez) < 1e-9,
+  'simHostPlace turns about the CG in placeAtAerodrome\'s sense (the CG kept to 1e-9; node 0 at ' + s1.p[0].toFixed(4) + ', ' + s1.p[2].toFixed(4) + ')');
+yes(Math.abs(s1.v[0] - Math.cos(th)) < 1e-9 && Math.abs(s1.v[2] + Math.sin(th)) < 1e-9, 'the velocities turn with it');
+const s3 = fake(); place(s3, { at: [5, null, 5] }); const c3 = s3.cgPos();
+yes(Math.abs(c3[0] - 5) < 1e-9 && Math.abs(c3[2] - 5) < 1e-9 && Math.abs(s3.p[0] - 1 - (5 - c1[0])) < 1e-9, 'with no turn it moves as before (the CG to (5, ., 5))');
+yes(/cmd: 'place'[^\n]*turn: \+o\.turn/.test(read('src/viewer/sim_link.js')), 'the worker\'s link passes `turn` on');
+
+console.log('5. the page');
+yes(/if \(!sceneStart\(\)\) crowdStart\(\);/.test(app), 'the roll-out starts the scene, the crowd only without one');
+yes(/if \(SCN\.phase && !inGarage\) sceneTick\(fdt\);/.test(app) && /sceneCrowdDt\(fdt\)/.test(app), 'the frame ticks the scene, the walkers on its clock (&freeze)');
+yes(/function enterGarage\(\) \{[\s\S]{0,200}sceneClear\(\);/.test(app), 'the garage clears the scene\'s cargo');
+yes(/\[\?&\]scene=\(dock\|apron\)/.test(app), 'only ?scene=dock | apron wakes it (no scene: no path taken)');
+
+console.log(checks + ' checks, ' + fails + ' failed');
+console.log('GATE SCENES: ' + (fails ? 'FAIL' : 'PASS'));
+process.exit(fails ? 1 : 0);

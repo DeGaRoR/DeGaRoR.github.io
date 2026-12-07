@@ -14099,6 +14099,185 @@
   function crowdThen(fn) { if (CRW.on && (CRW.pending || (CRW.M && CRW.M.busy()))) CRW.after = fn; else fn(); }
   if (typeof window !== 'undefined') window.FLYDIY_CROWD = () => ({ on: CRW.on, pending: CRW.pending, waiting: !!CRW.after,
     seats: [...CRW.seats.keys()], stats: CRW.M ? Object.assign({}, CRW.M.stats) : null, fadeMs: CRW.fadeMs, warmMs: CRW.warmMs });
+  // ---- WS-258 (the Steam art, the user 7 Dec: "loading at a dock, passengers boarding, cargo being loaded ... We can try
+  // on land as well"): A SAVED SCENE THE USER LOADS AND RE-SHOOTS LIVE. ?scene=dock: the flight's aeroplane (a floating
+  // build: floats or a hull) MOORED along Cedar Harbour's seaplane float (mk_mf_air, beside mk_sea), engine off, its door
+  // side to the float; cargo on the float's deck (crates on a pallet, a handtruck and its man, bags, the luggage by the
+  // door); its passengers walking the deck to the door, the crowd's own board (crowd.js) on a path laid on the deck.
+  // ?scene=apron: the same at the stand on land (the crowd's own route from the hangar door; the cargo by the door).
+  // &freeze=N holds the walkers N seconds into the walk (the same moment, every load). Nothing else changes: no scene,
+  // no code path taken. THE FLOAT'S FRAME is the fixture's site row (tools/fixtures/island_jolene.json mk_mf_air, the
+  // 'seaplane float' preset with the site's P) - GATE SCENES re-reads it, so a moved float turns it red, not the picture.
+  const SCN = { kind: null, phase: 0, t0: 0, walkT: 0, freeze: null, moor: null, props: [], deck: null, waitN: 0 };
+  try {
+    const m = /[?&]scene=(dock|apron)(&|$)/.exec(window.location.search || '');
+    SCN.kind = m ? m[1] : null;
+    const f = GFN('freeze', null); SCN.freeze = f == null ? null : +f;
+  } catch (e) {}
+  // the float: its site (world x, z, yaw), its deck (local, x along it, +z the shore side with the pile guides), the open
+  // flank -z between the main float's -x end and the -z finger (x 11 +- 0.8), the deck 0.42 over the water
+  const SCENE_DOCK = { site: { x: -3351, z: -9114, yaw: -2.3213 }, L: 26, W: 3.2, freeboard: 0.42,
+    fingers: [{ x: -5, z0: 1.6, z1: 14.6, w: 1.6 }, { x: 11, z0: -14.6, z1: -1.6, w: 1.6 }],
+    moorX: -2.5,             // the aeroplane's CG abreast this station of the open flank
+    clear: 0.30,             // its hull / floats this far off the flank (the fenders' depth and a little)
+    walkFrom: 11.5,          // the passengers come down the float from its +x end (the finger's root)
+    lane: 0.35,              // ...along this line (local z) of the deck
+    // the cargo, deck-local (x along, z across: -1.6 the open flank) - stood off the walkers' lane
+    cargo: [['pallets_stack', -10.6, 0.7, 0.2], ['crate_wood_a', -9.1, 0.8, 1.4], ['crate_wood_b', -9.3, 0.9, 0.6],
+            ['bags_stack', -11.8, -0.6, 0.0], ['handtruck', -7.2, -0.9, 2.2], ['crate_wood_a', -7.6, -0.9, 0.3],
+            ['person_john', -6.6, -0.3, -1.9], ['drum_steel', -12.2, 1.1, 0.0], ['box_cardboard', -8.4, 1.2, 0.9]],
+    luggage: [['load_suitcase', 0.9, 0.0], ['load_fishbox', 1.5, 0.5], ['load_tote', 1.2, -0.6]] };   // by the door: along, across
+  const scDock = SCENE_DOCK, scC = Math.cos(scDock.site.yaw), scS = Math.sin(scDock.site.yaw);
+  // _pier_fixture.js's convention: world = (x + lx c + lz s, z - lx s + lz c); local = (dx c - dz s, dx s + dz c)
+  const scToW = (lx, lz) => [scDock.site.x + lx * scC + lz * scS, scDock.site.z - lx * scS + lz * scC];
+  const scToL = (x, z) => { const dx = x - scDock.site.x, dz = z - scDock.site.z; return [dx * scC - dz * scS, dx * scS + dz * scC]; };
+  const scWater = (x, z) => { try { const h = world && typeof world.waterH === 'function' ? world.waterH(x, z) : null; return Number.isFinite(h) ? h : 0; } catch (e) { return 0; } };
+  // the deck's height where a walker stands on it (null off it): the main float and its fingers
+  function sceneDeckY(x, z) {
+    if (SCN.kind !== 'dock') return null;
+    const [lx, lz] = scToL(x, z), D = scDock;
+    const on = (Math.abs(lx) <= D.L / 2 && Math.abs(lz) <= D.W / 2) ||
+               D.fingers.some(f => Math.abs(lx - f.x) <= f.w / 2 && lz >= f.z0 && lz <= f.z1);
+    return on ? scWater(x, z) + D.freeboard : null;
+  }
+  window.FLYDIY_SCENE_DECK = sceneDeckY;   // (the crowd's ground below; the rig's read)
+  function scenePlace(o) { return (SIMW && SIMW.place(o)) || Promise.resolve(SIM_HOST.place(sim, o)); }
+  function sceneEngineOff() { if (sim && sim.setEngine && sim.eng) for (let i = 0; i < sim.eng.length; i++) sim.setEngine(i, { key: 'off' }); if (sim && sim.ctl) sim.ctl.thr = 0; }
+  // the cabin door's foot and its outward side, the crowd's own reading (crowdRoute: -x in the crew's frame, 1.3 m out)
+  function sceneDoor() {
+    const M = model;
+    if (!M || !M.grp || !M.data || !M.data.cageM) return null;
+    M.grp.updateMatrixWorld(true);
+    const Wm = new THREE.Matrix4().multiplyMatrices(M.grp.matrixWorld, new THREE.Matrix4().set(...M.data.cageM));
+    const r = M.data.people && M.data.people[0], t = r && r.figM ? [r.figM[12], r.figM[13], r.figM[14]] : [0, 0, 0];
+    const W = (x, y, z) => new THREE.Vector3(x, y, z).applyMatrix4(Wm);
+    const c = W(0, t[1], t[2] - 0.6), d = W(-1.3, t[1], t[2] - 0.6), nz = W(0, t[1], t[2] + 0.4);
+    const ol = Math.hypot(d.x - c.x, d.z - c.z) || 1, fl = Math.hypot(nz.x - c.x, nz.z - c.z) || 1;
+    return { c: [c.x, c.z], d: [d.x, d.z], out: [(d.x - c.x) / ol, (d.z - c.z) / ol], fwd: [(nz.x - c.x) / fl, (nz.z - c.z) / fl] };
+  }
+  // the props: placed as the premises place theirs (props.js propPlace), on the deck or the ground; a key the page's
+  // registry lacks is skipped (said once)
+  function sceneProp(key, x, z, ry, y) {
+    if (typeof propPlace !== 'function' || typeof PROP_REG === 'undefined' || !PROP_REG.props[key]) { console.warn('flyDiy (scene): no prop ' + key); return; }
+    const g = propPlace(THREE, key, x, z, ry || 0, y);
+    g.name = 'scene:' + key;
+    scene.add(g); SCN.props.push(g);
+  }
+  function sceneClear() { for (const g of SCN.props) if (g.parent) g.parent.remove(g); SCN.props = []; SCN.phase = 0; SCN.moor = null; }
+  // the roll-out (crowdStart's turn): the scene takes the crowd's place
+  function sceneStart() {
+    sceneClear(); crowdStop(false);
+    if (!SCN.kind || !model || !model.grp) return false;
+    if (SCN.kind === 'dock' && !(sim && sim.hydro)) { console.warn('flyDiy (scene): ?scene=dock wants a floating build - the apron instead'); SCN.kind = 'apron'; }
+    SCN.phase = 1; SCN.waitN = 0; SCN.walkT = 0;
+    crowdPrep().catch(() => {});
+    return true;
+  }
+  // the scene's frame (after the screen lifts, the aeroplane drawn where the solver has it): 1 moor, 2 dress + walk, 3 hold
+  function sceneTick(dt) {
+    if (!SCN.phase || inGarage || rollHold) return;
+    if (SCN.phase === 1) {
+      if (!crowdPlaced()) return;
+      SCN.phase = 1.5;
+      (SCN.kind === 'dock' ? sceneMoor() : Promise.resolve()).then(() => { SCN.phase = 2; SCN.waitN = 0; },
+        e => { console.warn('flyDiy (scene): could not moor -', e && e.message); SCN.phase = 0; });
+      return;
+    }
+    if (SCN.phase === 2) {
+      // a few frames for the drawn group to follow the placement, then the door is read where it is drawn
+      if (++SCN.waitN < 12) return;
+      SCN.phase = 3;
+      sceneDress();
+      return;
+    }
+    if (SCN.phase === 3) {
+      SCN.walkT += dt;
+      // the mooring: a breath of wind or the float's fenders walk it off - put back (positions, no velocity) past 10 cm
+      if (SCN.moor && sim && (SCN.waitN = (SCN.waitN | 0) + 1) % 30 === 0) {
+        const c = sim.cgPos(), m = SCN.moor;
+        if (Math.hypot(c[0] - m.at[0], c[2] - m.at[2]) > 0.10) scenePlace({ at: [m.at[0], null, m.at[2]], zeroV: true });
+      }
+    }
+  }
+  // MOOR: engine off, turned along the float (the door side to the float), then moved abreast moorX with its hull or
+  // floats `clear` off the open flank (the drawn nodes' reach toward the float, measured after the turn)
+  function sceneMoor() {
+    const D = scDock;
+    sceneEngineOff();
+    const ax = sim.axes()[0], f0 = [-ax[0], -ax[2]], f0l = Math.hypot(f0[0], f0[1]) || 1;
+    const u = [scC, -scS];                                   // the float's +x, world
+    const n = [-scS, -scC];                                  // its open flank's outward normal (local -z), world
+    const dr = sceneDoor();
+    // which way along: the door must face the float (out = -n). A turn keeps the door's side about the nose (the sign of
+    // fwd x out), so the heading is u when u x (-n) has that sign, else -u
+    let want = u;
+    if (dr) {
+      const sDoor = dr.fwd[0] * dr.out[1] - dr.fwd[1] * dr.out[0], sU = u[0] * (-n[1]) - u[1] * (-n[0]);
+      if (sDoor * sU < 0) want = [-u[0], -u[1]];
+    }
+    const turn = -(Math.atan2(want[1], want[0]) - Math.atan2(f0[1] / f0l, f0[0] / f0l));
+    const at0 = scToW(D.moorX, -D.W / 2 - 3);
+    return scenePlace({ turn, at: [at0[0], null, at0[1]], zeroV: true }).then(() => {
+      // the reach toward the float of every node under the deck's height + 1 m (the floats, the hull, a low wing's tip)
+      const p = sim.p, N = sim.n, wY = scWater(at0[0], at0[1]);
+      let reach = -Infinity;
+      for (let i = 0; i < N; i++) { if (p[i * 3 + 1] > wY + D.freeboard + 1.0) continue;
+        const l = scToL(p[i * 3], p[i * 3 + 2]); reach = Math.max(reach, l[1]); }
+      const dz = Number.isFinite(reach) ? (-D.W / 2 - D.clear) - reach : 0;   // local z to add (toward +z: the float)
+      const at1 = scToW(D.moorX, -D.W / 2 - 3 + dz);
+      SCN.moor = { at: [at1[0], 0, at1[1]] };
+      return scenePlace({ at: [at1[0], null, at1[1]], zeroV: true });
+    });
+  }
+  // DRESS: the cargo, the luggage by the door, then the walk
+  function sceneDress() {
+    const D = scDock, dr = sceneDoor();
+    if (SCN.kind === 'dock') {
+      const yD = scWater(scDock.site.x, scDock.site.z) + D.freeboard;
+      for (const [k, lx, lz, ry] of D.cargo) { const w = scToW(lx, lz); sceneProp(k, w[0], w[1], scDock.site.yaw + ry, yD); }
+      if (dr) {
+        const dl = scToL(dr.d[0], dr.d[1]);
+        for (const [k, a, b] of D.luggage) { const w = scToW(dl[0] + a, -D.W / 2 + 0.5 + b * 0.5); sceneProp(k, w[0], w[1], scDock.site.yaw + 0.3 * b, yD); }
+        // the path: down the deck's lane from the +x end, abreast the door, then across to the flank's edge at the door;
+        // at the door they face the aeroplane (local -z, the flank's normal: crowd.js's face = atan2 of the facing)
+        const xd = Math.max(-D.L / 2 + 0.5, Math.min(D.L / 2 - 0.5, dl[0]));
+        const path = [scToW(D.walkFrom, D.lane), scToW(xd, D.lane), scToW(xd, -D.W / 2 + 0.25)];
+        sceneWalk(path, Math.atan2(-scS, -scC));
+      }
+    } else if (dr) {
+      // the apron: the cargo 3-6 m aft of the door and out, on the ground; the walk is the crowd's own route
+      const g = (x, z) => (world && typeof world.terrainH === 'function' ? world.terrainH(x, z) : 0);
+      const P = (a, b) => [dr.d[0] + dr.out[0] * a + dr.fwd[0] * b, dr.d[1] + dr.out[1] * a + dr.fwd[1] * b];
+      const yaw = Math.atan2(dr.fwd[0], dr.fwd[1]);
+      const ap = [['pallets_stack', 2.6, -4.2, 0.2], ['crate_wood_a', 2.4, -3.0, 1.1], ['handtruck', 1.6, -2.0, 2.0],
+                  ['person_john', 2.2, -1.4, -1.9], ['load_suitcase', 0.6, 0.8, 0.0], ['load_fishbox', 0.9, 1.4, 0.4]];
+      for (const [k, a, b, ry] of ap) { const w = P(a, b); sceneProp(k, w[0], w[1], yaw + ry, g(w[0], w[1])); }
+      const R = crowdRoute(3);
+      sceneWalk(R.path, R.face);
+    }
+  }
+  // THE WALK: the crowd's board, on the scene's path, with seats nobody sits in (the figures fade at the door); the
+  // ground under them is the deck where there is one. Three of the cast (crowdPax: the passenger pool, seeded 'scene')
+  function sceneWalk(path, face) {
+    crowdPrep().then(() => {
+      if (!window.CROWD || inGarage) return null;
+      if (!CRW.M) CRW.M = window.CROWD.make(THREE, {
+        scene,
+        ground: (x, z) => { const d = sceneDeckY(x, z); return d != null ? d : (world && typeof world.terrainH === 'function' ? world.terrainH(x, z) : 0); },
+        eye: () => camera.position,
+        seatFade: () => {},
+        compile: gs => Promise.all(gs.map(g => (typeof renderer.compileAsync === 'function' ? renderer.compileAsync(g, camera, scene) : null))),
+      });
+      const keys = crowdPax(3, null, 'scene') || [];
+      const seats = [0, 1, 2].map(i => ({ seat: 'scene:' + i, key: keys[i] || null }));
+      return CRW.M.board({ path, face, seats, line: {}, seed: 'scene' });
+    }).catch(e => console.warn('flyDiy (scene): the passengers could not walk -', e && e.message));
+  }
+  // the walkers' clock: held at &freeze=N seconds into the walk
+  const sceneCrowdDt = dt => (SCN.phase === 3 && SCN.freeze != null && SCN.walkT >= SCN.freeze) ? 0 : dt;
+  window.FLYDIY_SCENE = () => ({ kind: SCN.kind, phase: SCN.phase, walkT: SCN.walkT, freeze: SCN.freeze, moor: SCN.moor,
+    props: SCN.props.map(g => g.name), door: (() => { try { return sceneDoor(); } catch (e) { return null; } })(),
+    dock: { site: scDock.site, toW: (lx, lz) => scToW(lx, lz) } });
   // G2404 (SEATS-OUT) -> G2715 (CREW-SEATS): the chairs the accepted load took out are the crew layer's to leave out
   // (fsCrewWant's `out`): built off the layer, absent on the stand and from the join's snapshot, so from the flown mesh.
   // THE DRAWING'S SYNC (the 700 ms entry tick, an accept, a roll-out, a stop): build the group when the load changes,
@@ -16226,6 +16405,7 @@
   }
   function enterGarage() {
     crowdStop(false);                  // G2970: the stand's passengers seated, the start that waited on them dropped
+    sceneClear();                      // WS-258: the scene's cargo stays outside
     if (CAREER_DEV) missionLiveEnd();  // MISSIONS-LIVE: nothing tracked, nothing drawn in the shed
     parkedFlush();
     // G1490 (HYBRID-TRIPS): the flown model back AT REST on its bake - the hybrid's t is the flight's, and a model left in
@@ -16582,7 +16762,7 @@
     if (typeof placeIndicators === 'function') placeIndicators();   // AIDS-GARAGE: the shed's marks stay in the shed
     playerFlightStart();               // PREM-S2: the airframe this flight flies, measured as it rolls out
     fsFlightStart();                   // G2400 (FREIGHT-STRAP): the accepted load aboard (the masses before the reset below)
-    crowdStart();                      // G2970 (CHARACTERS): whoever is aboard walks out to the door first
+    if (!sceneStart()) crowdStart();   // G2970 (CHARACTERS): whoever is aboard walks out to the door first (WS-258: a ?scene= walks its own)
     certKick();                        // G1831: stamped now if the roll-out's request has landed (or the build was flown before)
     envAway = true;                    // C0c: the room's probe waits for the way back (bakeHangarEnv)
     if (hangar && hangar.polishHide) hangar.polishHide();   // G3534c: the next entry's passes draw no outside polish
@@ -23392,7 +23572,8 @@
       if (hangar.polishFollow) hangar.polishFollow(camera, renderer, hangarScene, aa && aa.target ? aa.target() : null);   // G3534b: the polish's outside, only from outside (W6d: compiled for the room's target)
     }
     if (FR) FR.lap(FR.S.world);        // G620: the world's update (its premises, cover ring and fill pushed apart)
-    if (CRW.M && !inGarage) crowdTick(rollHold || (typeof window !== 'undefined' && window.FLYDIY_HELD) ? 0 : fdt);   // G2970: the passengers
+    if (SCN.phase && !inGarage) sceneTick(fdt);   // WS-258: a ?scene= moors, dresses and walks
+    if (CRW.M && !inGarage) crowdTick(rollHold || (typeof window !== 'undefined' && window.FLYDIY_HELD) ? 0 : sceneCrowdDt(fdt));   // G2970: the passengers
     // G1100 (POSE-SMOOTH): FROM HERE TO THE RENDER THE SIM'S POSITIONS ARE THE DRAWN ONES - between the last two steps,
     // at the frame clock's alpha (POSE_LERP above; restored below the render). In the world only, the page's own flight
     // (the worker's view interpolates itself), and a pause holds the alpha it had

@@ -875,8 +875,19 @@ function simHostDefSig(def) {
 // (C3b, 2026-09-30: every view of a hold at the stand, the aeroplane still rolling). The same writes, made on the sim
 // that flies - the page's own inline, the worker's at once between two of its steps: every node shifted so the CG
 // stands at `at` (a null axis kept) or by `by`, the velocities zeroed (`zeroV`) and / or kicked by `dv`. -> the CG
+// WS-258 (a saved scene, the user 7 Dec): `turn` (radians) first turns the whole aeroplane about the vertical through its
+// CG - positions and velocities, the same sense as a heading's - so a scene can moor it along a float, not only move it
 function simHostPlace(sim, o) {
   const p = sim.p, v = sim.v, n = sim.n;
+  if (o.turn) {
+    const c0 = sim.cgPos(), ct = Math.cos(o.turn), sn = Math.sin(o.turn);
+    for (let i = 0; i < n; i++) {
+      const x = p[i * 3] - c0[0], z = p[i * 3 + 2] - c0[2];
+      p[i * 3] = c0[0] + x * ct + z * sn; p[i * 3 + 2] = c0[2] - x * sn + z * ct;
+      const vx = v[i * 3], vz = v[i * 3 + 2];
+      v[i * 3] = vx * ct + vz * sn; v[i * 3 + 2] = -vx * sn + vz * ct;
+    }
+  }
   let d = o.by || null;
   if (o.at) { const c = sim.cgPos(); d = [0, 1, 2].map(j => (o.at[j] == null ? 0 : o.at[j] - c[j])); }
   if (d) for (let i = 0; i < n; i++) { p[i * 3] += d[0]; p[i * 3 + 1] += d[1]; p[i * 3 + 2] += d[2]; }
