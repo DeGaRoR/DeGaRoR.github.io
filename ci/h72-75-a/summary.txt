@@ -1,0 +1,22 @@
+BENCHREPORT PASS
+BENCHTIME FAIL FAIL   cub_2026-09-20_corrected: the bench check in 9213 ms (<= 6000)
+    FAIL   jodel_2026-09-20_corrected: the bench check in 10825 ms (<= 6000)
+    FAIL   jodel_2026-09-20_corrected: the wing loading, computed, in 9161 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+    FAIL   cessna172r_2026-11-08: the bench check in 12208 ms (<= 6000)
+    FAIL   cessna172r_2026-11-08: the wing loading, computed, in 9794 ms (480 frames; verdict HELD — over yield; <= 8000 and <= 2 bench checks)
+    FAIL   rufus_2026-10-18_certified: the bench check in 6925 ms (<= 6000)
+    FAIL   pa18_floats_2026-10-23: the bench check in 7672 ms (<= 6000)
+AIDS PASS
+ACCEPT PASS
+SPECFIX PASS
+SKISEL PASS
+SIMWORKER PENDING (not run yet)
+DMGPOD PENDING (not run yet)
+DMGCERT PENDING (not run yet)
+PREMCOOK PENDING (not run yet)
+CITYCOOK PENDING (not run yet)
+MAPBAKE PENDING (not run yet)
+WORLD PENDING (not run yet)
+DRIVE-TRIP PENDING (not run yet)
+BUILT PENDING (not run yet)
+COMMITHYGIENE PENDING (not run yet)

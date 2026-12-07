@@ -1,0 +1,90 @@
+##### node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=4 --only=BENCHREPORT,BENCHTIME,AIDS,ACCEPT,SPECFIX,SKISEL
+[run_gates] 0/6 jobs done · running SKISEL 30 s, ACCEPT 30 s, BENCHTIME 30 s
+[run_gates] 0/6 jobs done · running SKISEL 60 s, ACCEPT 60 s, BENCHTIME 60 s
+[run_gates] 0/6 jobs done · running SKISEL 90 s, ACCEPT 90 s, BENCHTIME 90 s
+[run_gates] 0/6 jobs done · running SKISEL 120 s, ACCEPT 120 s, BENCHTIME 120 s
+[run_gates] 0/6 jobs done · running SKISEL 150 s, ACCEPT 150 s, BENCHTIME 150 s
+[run_gates] 1/6 jobs done · running SKISEL 180 s, ACCEPT 180 s, SPECFIX 12 s
+[run_gates] 1/6 jobs done · running SKISEL 210 s, ACCEPT 210 s, SPECFIX 42 s
+[run_gates] 1/6 jobs done · running SKISEL 240 s, ACCEPT 240 s, SPECFIX 72 s
+[run_gates] 1/6 jobs done · running SKISEL 270 s, ACCEPT 270 s, SPECFIX 102 s
+[run_gates] 1/6 jobs done · running SKISEL 300 s, ACCEPT 300 s, SPECFIX 132 s
+[run_gates] 1/6 jobs done · running SKISEL 330 s, ACCEPT 330 s, SPECFIX 162 s
+[run_gates] 2/6 jobs done · running SKISEL 360 s, ACCEPT 360 s, AIDS 4 s
+[run_gates] 2/6 jobs done · running SKISEL 390 s, ACCEPT 390 s, AIDS 34 s
+[run_gates] 2/6 jobs done · running SKISEL 420 s, ACCEPT 420 s, AIDS 64 s
+[run_gates] 2/6 jobs done · running SKISEL 450 s, ACCEPT 450 s, AIDS 94 s
+[run_gates] 4/6 jobs done · running SKISEL 480 s, ACCEPT 480 s
+[run_gates] 4/6 jobs done · running SKISEL 510 s, ACCEPT 510 s
+[run_gates] 4/6 jobs done · running SKISEL 540 s, ACCEPT 540 s
+[run_gates] 4/6 jobs done · running SKISEL 570 s, ACCEPT 570 s
+[run_gates] 4/6 jobs done · running SKISEL 601 s, ACCEPT 601 s
+[run_gates] 4/6 jobs done · running SKISEL 631 s, ACCEPT 631 s
+[run_gates] 4/6 jobs done · running SKISEL 661 s, ACCEPT 661 s
+[run_gates] 4/6 jobs done · running SKISEL 691 s, ACCEPT 691 s
+[run_gates] 4/6 jobs done · running SKISEL 721 s, ACCEPT 721 s
+[run_gates] 4/6 jobs done · running SKISEL 751 s, ACCEPT 751 s
+[run_gates] 4/6 jobs done · running SKISEL 781 s, ACCEPT 781 s
+[run_gates] 4/6 jobs done · running SKISEL 811 s, ACCEPT 811 s
+=== SKISEL ===
+GATE SKISEL: PASS
+=== SPECFIX ===
+  (joins: 167.6 s)
+
+GATE SPECFIX: PASS
+=== BENCHTIME ===
+EVERY TEST IS COMPUTED
+  ok     no watched (live) test on the bench
+  ok     the crosswind ladder is gone (its number is the design check's rudder row)
+  ok     USER 6 Dec: one bench check, two stickers - the bench check is the one quick row (the wing solved, the hydroplane run on floats); the four retired rows are its lines
+  ok     the only flown row is the test flight (awarded by the first arrival)
+NOTHING FREEZES THE PAGE
+  ok     a computed row waits for the sheet off the page (api.shakeReady) and shows no freeze card
+  ok     app.js shakeReady asks the sheet thread (the stand's lane, joined) unless the sheet is known
+  ok     the bench api carries shakeReady
+  ok     the wing loading is computed on the worker (loadq)
+  ok     the hydroplane runs in 60 ms slices, the page answering between
+  ok     the cursor spins (body.benchWorking) and so does the computing row
+AS FAST AS THE BENCH CHECK
+  FAIL   cub_2026-09-20_corrected: the bench check in 9213 ms (<= 6000)
+  ok     cub_2026-09-20_corrected: the density altitude in 273 ms (<= 1000)
+  ok     cub_2026-09-20_corrected: the wing loading, computed, in 3880 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+  FAIL   jodel_2026-09-20_corrected: the bench check in 10825 ms (<= 6000)
+  ok     jodel_2026-09-20_corrected: the density altitude in 190 ms (<= 1000)
+  FAIL   jodel_2026-09-20_corrected: the wing loading, computed, in 9161 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+  FAIL   cessna172r_2026-11-08: the bench check in 12208 ms (<= 6000)
+  ok     cessna172r_2026-11-08: the density altitude in 71 ms (<= 1000)
+  FAIL   cessna172r_2026-11-08: the wing loading, computed, in 9794 ms (480 frames; verdict HELD — over yield; <= 8000 and <= 2 bench checks)
+  FAIL   rufus_2026-10-18_certified: the bench check in 6925 ms (<= 6000)
+  ok     rufus_2026-10-18_certified: the density altitude in 282 ms (<= 1000)
+  ok     rufus_2026-10-18_certified: the wing loading, computed, in 4783 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+  FAIL   pa18_floats_2026-10-23: the bench check in 7672 ms (<= 6000)
+  ok     pa18_floats_2026-10-23: the density altitude in 41 ms (<= 1000)
+  ok     pa18_floats_2026-10-23: the wing loading, computed, in 5597 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+25 checks, 7 failed
+GATE BENCHTIME: FAIL
+(exit code 1)
+=== BENCHREPORT ===
+ok   selftest S6 goes red on its break
+ok   selftest S4 goes red on its break
+GATE BENCHREPORT: PASS
+=== AIDS ===
+  ok     one ring only (the old mount): aid.mount fail, 0.8 % of the bearers' stiffness fore-aft
+  ok     flown: the engine 0 mm under full thrust (was 168), 0 mm left 2-4 s after a 1 m/s kick (was 52)
+GATE AIDS: PASS
+=== ACCEPT ===
+  (the flights: 727 s wall on 4 processes; reports/evidence/ACCEPT/flights.json)
+  238 checks, 0 failed
+GATE ACCEPT: PASS
+
+──────── summary ────────
+SKISEL    PASS   811.7 s
+SPECFIX   PASS   188.3 s
+BENCHTIME FAIL   168.0 s
+BENCHREPORT PASS     0.2 s
+AIDS      PASS   121.1 s
+ACCEPT    PASS   827.6 s
+total           2116.9 s
+wall             827.6 s  (jobs 4)
+
+BATTERY: FAIL — never deliver red.
