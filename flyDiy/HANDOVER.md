@@ -321495,3 +321495,15 @@ The user's OK 6 Dec via A0: left = menu, hangar switch, plane name (kept); top r
 - GATE BOOMBOX's BB_QUICK re-pinned (reason: the radio button is gone, its card is the sound button's): the click opens / closes the card, the hold switches both ways, no card = the switch, the playing note; the radio's own doors (next / listen) checked directly; BB_PANEL: the card's sound off rebuilds the off line. New breaks: switching instead of opening, never closing, the radio button back, no sound off.
 - Real garage (plane_shot --probe, SwiftShader): bar = undo, redo, inside, aids, sound, time; the display flyout = 5 view pills + blueprint view + explode / cutaway rows; EDITOR_VIEWS.set('plan') true, a bogus name false; the sound click opened the card (stations, off, skip, sound off, my music), a second click closed it; no page errors.
 - Gates: BOOMBOX (44 / 44 breaks), VIEW, AIDS, HISTORY, PRECISE, UISMOKE, UISMOKE-PHONE, GARAGEBUGS, GARAGEBUGS-PAGE, BUILT, COMMITHYGIENE PASS.
+
+### WS-239 - THE DEAD GARAGE BUTTONS (hotfix 62, the user 6 Dec via A0: "the button issue is the case for all garage UI")
+- Cause: EDITOR-WINS 1c (hotfix 58) added the camera door as a second `function setView(label)` in editorInit; the later
+  declaration wins the hoisting, so the Shape / Finish / Design / Wear tabs, the story's finish lock and EDITOR_SET_VIEW
+  (design_flow, new_plane, ref_wizard) called it and did nothing. Renamed setCamView (editor-wins-24 = hotfix 62).
+- GATE HISTORY: "one name, one declaration" - no function declared twice at editorInit's level (+ its break).
+- GATE GARAGETAPS (editor-wins-25; tools/_garagetaps_check.js + tools/garage_taps_probe.js): two real-garage boots
+  (phone 915x412 with touch pointer events, desktop 1600x900); every kind of control tapped at its centre ACTS - the tabs,
+  the parts tree (desktop), a slider / select / check, undo + redo, every top-bar button, the sound card, every rail
+  button (the phone's closed rail by its own 'on'), the Display side pill; no page error; no on-screen control covered.
+  Breaks: the Finish tab emptied -> red on that tab; the 1c bug itself -> the boot never settles (red by timeout).
+- Lesson: before adding a door inside a big closure, grep `^  function <name>(` - a duplicate throws nothing.
