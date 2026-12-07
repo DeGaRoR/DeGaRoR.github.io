@@ -116,8 +116,8 @@
     // The look only: the throw, its flight and the deposit on the aeroplane are untouched. Every value an F9 row (groundfx_look.js).
     mudWet: [0.062, 0.045, 0.031],   // wet mud (linear albedo): dark chocolate
     mudDry: [0.20, 0.152, 0.104],    // dry earth: the drier lumps and the dry strip's grit
-    mudVar: 0.4,                     // brightness, lump to lump (+- half of it)
-    mudHue: 0.55,                    // hue spread: red-brown (clay) to grey-brown
+    mudVar: 0.22,                    // brightness, lump to lump (+- half of it) - subtle (the user, 7 Dec eve: "subtle color variation")
+    mudHue: 0.3,                     // hue spread: red-brown (clay) to grey-brown - a hint, not a palette
     mudGround: 0.3,                  // pulled toward the drawn ground's own colour
     glintPx: 7,                      // a wet sheen only on a wet clod wider than this many pixels (at 1080 rows); never a speck
     streakV: 7,                      // m/s: a lump streaks only past this speed (twice it: the full blur)
@@ -762,7 +762,7 @@
     // or darker, pulled toward the drawn ground's colour (cc: the class's dust colour, the ground lifted by uLift)
     vec3 earth(float seed, float dryC, vec3 cc, float pull, out float dry) {
       float h1 = fract(seed * 91.7), h2 = fract(seed * 47.3 + 0.31), h3 = fract(seed * 13.1 + 0.77);
-      dry = clamp(dryC + (h1 - 0.5) * 0.5, 0.0, 1.0);
+      dry = clamp(dryC + (h1 - 0.5) * 0.36, 0.0, 1.0);             // (wet to dry about the class's own: a near spread)
       vec3 e = mix(uMud, uMudDry, dry);
       float l = dot(e, vec3(0.2126, 0.7152, 0.0722));
       vec3 alt = h2 < 0.5 ? e * vec3(1.16, 0.93, 0.78) : mix(vec3(l), e, 0.45);
@@ -909,6 +909,8 @@
         // streaks at the tyre breaking into fewer, shorter drops toward the tip, over a thin wet sheet at the root; soft at
         // its sides and its end; matte (the lumps in it carry the light)
         float al = vUv.y, ac = vUv.x * 2.0 - 1.0;
+        float env = smoothstep(0.0, 0.07, al) * (1.0 - smoothstep(0.55, 1.0, al)) * (1.0 - smoothstep(0.5, 1.0, abs(ac))) * vTau * uFan.y * smoothstep(-0.05, 0.1, vGd);
+        if (env < 0.004) discard;                                  // (WS-246 cost: the fringe is most of the quad)
         float lc = (ac * 0.5 + 0.5) * 22.0, id = floor(lc), r1 = hsh(vec2(id, seed * 17.0 + 1.3)), r2 = hsh(vec2(id + 3.1, seed * 5.0 + 0.7));
         float fl = fract(lc) - 0.5 + (r1 - 0.5) * 0.5;
         float k = 4.0 + 5.0 * r1, ph = al * k - uTime * k * (5.0 + 2.5 * r2);
@@ -916,9 +918,9 @@
         float on = step(0.3 + 0.45 * al, hsh(vec2(id * 1.7 + 0.3, cl)));
         float dl = 0.15 + 0.5 * (1.0 - al) * (0.5 + 0.5 * r2);
         float drop = smoothstep(0.0, 0.06, fp) * (1.0 - smoothstep(dl * 0.6, dl, fp)) * on * (1.0 - smoothstep(0.08, 0.32, abs(fl)));
-        float sheet = 0.3 * (1.0 - smoothstep(0.05, 0.4, al)) * (1.0 - smoothstep(0.3, 0.9, abs(ac))) * (0.6 + 0.4 * texture2D(uNoise, vec2(vUv.x * 1.3 + seed, al * 0.4 - uTime * 2.0)).r);
-        float env = smoothstep(0.0, 0.07, al) * (1.0 - smoothstep(0.55, 1.0, al)) * (1.0 - smoothstep(0.5, 1.0, abs(ac)));
-        a = max(drop, sheet) * env * vTau * uFan.y * smoothstep(-0.05, 0.1, vGd);
+        float sheet = 0.0;
+        if (al < 0.4) sheet = 0.3 * (1.0 - smoothstep(0.05, 0.4, al)) * (1.0 - smoothstep(0.3, 0.9, abs(ac))) * (0.6 + 0.4 * texture2D(uNoise, vec2(vUv.x * 1.3 + seed, al * 0.4 - uTime * 2.0)).r);   // (the sheet only at the root: its fetch only there)
+        a = max(drop, sheet) * env;
         col = vCol * (uSunCol * (0.3 + 0.35 * max(0.0, uSunV.y + 0.3)) + uSkyCol * 0.85 + uGndCol * 0.3) / 3.14159265;
       } else if (kind > 0.5 && kind < 1.5 && uV2 > 0.5) {
         // V2 THE PUFF: a six-way lit volume, a frame of its life. The frame: the puff's seconds on a log clock (the
@@ -1036,23 +1038,34 @@
         // laid head-first along its run (a drop: its tail is the blur's side), lit by the world's sun and sky as a matte
         // earth. Under a few pixels the shape would only alias: a soft round speck, its alpha its cover (the pixel floor's).
         // The wet sheen only on a wet lump big on screen (never a far speck: the sparks); no glint at all on dry earth.
-        bool spat = kind > 4.5;
-        float fr = floor(fract(seed * 7.77) * 8.0) + (spat ? 8.0 : 0.0);
-        float spin = spat ? 0.0 : (fract(seed * 3.9) - 0.5) * 18.0 * age, cs = cos(spin), sn = sin(spin);
-        vec2 qs = vec2(cs * q.x - sn * q.y, sn * q.x + cs * q.y);
-        float mir = fract(seed * 5.3) > 0.5 ? -1.0 : 1.0; qs.y *= mir;
-        vec4 D = texture2D(uDebris, tileD(qs * 0.5 + 0.5, fr));
-        float tx = smoothstep(1.8, 4.5, vPx);
-        a = mix(smoothstep(1.0, 0.25, d2), D.a, tx) * 0.96 * vK * (1.0 - smoothstep(0.75, 1.0, age));
-        vec2 nt = (D.rg * 2.0 - 1.0) * vec2(1.0, mir);
-        vec2 nq = vec2(cs * nt.x + sn * nt.y, -sn * nt.x + cs * nt.y);   // (the tumble undone: the normal in the quad's frame)
-        vec3 N = normalize(vec3(mix(q * 0.45, nq, tx), 0.75));
-        float cav = mix(1.0, D.b, tx);
-        float ndl = dot(N, normalize(vLq));
-        float sky = clamp(0.62 + 0.38 * dot(N, normalize(vUq)), 0.0, 1.0);
-        col = vCol * (uSunCol * clamp(ndl * 0.85 + 0.15, 0.0, 1.0) * cav + uSkyCol * sky * (0.55 + 0.45 * cav) + uGndCol * 0.25) / 3.14159265;
+        // (vLq, vUq: the sun and the up turned into the quad's orthonormal frame - unit already, constant over the quad)
+        float life = 0.96 * vK * (1.0 - smoothstep(0.75, 1.0, age));
+        vec3 N; float cav = 1.0, tx = smoothstep(1.8, 4.5, vPx);
+        if (tx <= 0.0) {
+          // A SPECK (under ~2 px): a soft round dot, lit as a little sphere - no atlas, no tumble, no sheen
+          a = smoothstep(1.0, 0.25, d2) * life;
+          N = normalize(vec3(q * 0.45, 0.75));
+        } else {
+          bool spat = kind > 4.5;
+          float fr = floor(fract(seed * 7.77) * 8.0) + (spat ? 8.0 : 0.0);
+          float spin = spat ? 0.0 : (fract(seed * 3.9) - 0.5) * 18.0 * age, cs = cos(spin), sn = sin(spin);
+          vec2 qs = vec2(cs * q.x - sn * q.y, sn * q.x + cs * q.y);
+          float mir = fract(seed * 5.3) > 0.5 ? -1.0 : 1.0; qs.y *= mir;
+          vec4 D = texture2D(uDebris, tileD(qs * 0.5 + 0.5, fr));   // (mipless: a fetch in a branch is well defined)
+          a = mix(smoothstep(1.0, 0.25, d2), D.a, tx) * life;
+          if (a < 0.004) discard;
+          vec2 nt = (D.rg * 2.0 - 1.0) * vec2(1.0, mir);
+          vec2 nq = vec2(cs * nt.x + sn * nt.y, -sn * nt.x + cs * nt.y);   // (the tumble undone: the normal in the quad's frame)
+          N = normalize(vec3(mix(q * 0.45, nq, tx), 0.75));
+          cav = mix(1.0, D.b, tx);
+        }
+        float ndl = dot(N, vLq);
+        float sky = clamp(0.62 + 0.38 * dot(N, vUq), 0.0, 1.0);
+        // the earth's own subtle shading inside a lump: its cracks a little darker and warmer (damper soil), its crumbs as lit
+        vec3 ec = vCol * mix(vec3(0.84, 0.8, 0.74), vec3(1.0), cav);
+        col = ec * (uSunCol * clamp(ndl * 0.85 + 0.15, 0.0, 1.0) * cav + uSkyCol * sky * (0.55 + 0.45 * cav) + uGndCol * 0.25) / 3.14159265;
         float wet = 1.0 - vDry, sheen = smoothstep(uMudVar.w, 1.8 * uMudVar.w, vPx) * wet * wet;
-        col += uSunCol * pow(max(0.0, dot(N, normalize(normalize(vLq) + vec3(0.0, 0.0, 1.0)))), 36.0) * 0.07 * sheen * cav;
+        if (sheen > 0.0) col += uSunCol * pow(max(0.0, dot(N, normalize(vLq + vec3(0.0, 0.0, 1.0)))), 36.0) * 0.07 * sheen * cav;   // (the sheen's pow only where it shows)
       }
       a *= uOpacity;
       if (a < 0.004) discard;
@@ -1197,12 +1210,13 @@
     }
     return { data: out, N };
   }
-  // WS-246 THE DEBRIS ATLAS: the thrown lumps' shapes, made here once (no file, nothing to credit; ~2 ms). 4 x 4 frames of
+  // WS-246 THE DEBRIS ATLAS: the thrown lumps' shapes, made here once a page (no file, nothing to credit; ~5 ms warm). 4 x 4 frames of
   // 32 px: frames 0-7 CLODS - a crumbly lump of 2-4 fused, flattened, turned blobs, its surface broken by fine noise and
   // cracks; frames 8-15 SPATTER - a fat head drop toward +x and a tail of smaller drops behind it (the way a flung gob of
   // mud tears), joined by a thin neck. Per texel: r, g the surface normal's x, y (the sprite's frame, the eye along +z),
   // b the cavity (the cracks and the necks darker: self-occlusion, the one light a sprite may bake), a the cover - soft by
   // ~1 texel at the silhouette (mipless: LinearFilter, the shader draws a soft speck below ~2 px). Row 0 is v 0.
+  let DEB = null;                                                   // (baked once a page: every batch shares it)
   function debrisAtlas(o) {
     o = o || {};
     const PX = o.px || 32, C = 4, F = 16, W = C * PX, out = new Uint8Array(W * W * 4);
@@ -1231,15 +1245,20 @@
         for (let k = 0; k < 2; k++) { const a = 1.2 + r1() * 3.9, d = hr + 0.12 + 0.2 * r1(); blobs.push({ x: hx + Math.cos(a) * d, y: Math.sin(a) * d * 0.9, rx: 0.05 + 0.04 * r1(), ry: 0.05 + 0.04 * r1(), th: 0, h: 0.8 }); }   // a fleck or two flung beside it
       }
       shapes.push(blobs);
+      const tear = spat ? 0.06 : 0.26;
+      for (const B of blobs) { B.c = Math.cos(B.th); B.s = Math.sin(B.th); B.R = Math.max(B.rx, B.ry) * (1 + tear * 2) + 0.02; }   // (the box a blob's torn edge can reach)
       const zs = 1 + f * 3.7;
       for (let y = 0; y < PX; y++) for (let x = 0; x < PX; x++) {
         const px = ((x + 0.5) / PX) * 2 - 1, py = ((y + 0.5) / PX) * 2 - 1;
-        let h = 0, cv = 0;
+        let h = 0, cv = 0, tn = NaN;
         for (const B of blobs) {
-          const c = Math.cos(B.th), s = Math.sin(B.th), dx = px - B.x, dy = py - B.y, u = (c * dx + s * dy) / B.rx, v = (-s * dx + c * dy) / B.ry, q = 1 - u * u - v * v;
+          const dx = px - B.x, dy = py - B.y;
+          if (dx > B.R || dx < -B.R || dy > B.R || dy < -B.R) continue;
+          const u = (B.c * dx + B.s * dy) / B.rx, v = (-B.s * dx + B.c * dy) / B.ry, q = 1 - u * u - v * v;
           if (q > 0) { const hh = Math.sqrt(q) * B.h * Math.min(B.rx, B.ry); if (hh > h) h = hh; }
-          // the cover: the blob's edge torn by noise (a crumbly clod) or clean (a drop of wet mud)
-          const tear = spat ? 0.06 : 0.26, e = 1 - Math.sqrt(u * u + v * v) + tear * (vn3(px * 6 + zs, py * 6, zs) - 0.5) * 2;
+          // the cover: the blob's edge torn by noise (a crumbly clod) or clean (a drop of wet mud); the noise once a pixel
+          if (tn !== tn) tn = tear * (vn3(px * 6 + zs, py * 6, zs) - 0.5) * 2;
+          const e = 1 - Math.sqrt(u * u + v * v) + tn;
           if (e > cv) cv = e;
         }
         const rad = Math.hypot(px, py);
@@ -1247,6 +1266,7 @@
         const i = y * PX + x;
         cover[i] = smooth(0, 0.11, cv);
         // the surface: fine crumbs and cracks on a clod, a smooth wet skin on a drop
+        if (cover[i] <= 0 && h <= 0) { H[i] = 0; continue; }   // (bare: no surface to draw)
         H[i] = h + (spat ? 0.006 : 0.05) * (vn3(px * 9 + zs, py * 9 - zs, zs) - 0.5) + (spat ? 0 : 0.035 * (vn3(px * 19 - zs, py * 19, zs * 2) - 0.5));
         if (!spat) { const cr = Math.abs(vn3(px * 5.5 + zs * 2, py * 5.5, zs + 9) - 0.5); if (cr < 0.05) H[i] -= (0.05 - cr) * 0.6 * cover[i]; }   // the cracks
       }
@@ -1258,8 +1278,8 @@
       }
       const tc = f % C, tr = Math.floor(f / C), k = 1 / (2 / PX) * 0.9;   // (the slope's scale: height per texel, a little softened)
       for (let y = 0; y < PX; y++) for (let x = 0; x < PX; x++) {
-        const i = y * PX + x, at = (xx, yy) => H[Math.min(PX - 1, Math.max(0, yy)) * PX + Math.min(PX - 1, Math.max(0, xx))];
-        let nx = -(at(x + 1, y) - at(x - 1, y)) * 0.5 * k, ny = -(at(x, y + 1) - at(x, y - 1)) * 0.5 * k, nz = 1;
+        const i = y * PX + x, xm = x > 0 ? x - 1 : 0, xp = x < PX - 1 ? x + 1 : x, ym = y > 0 ? y - 1 : 0, yp = y < PX - 1 ? y + 1 : y;
+        let nx = -(H[y * PX + xp] - H[y * PX + xm]) * 0.5 * k, ny = -(H[yp * PX + x] - H[ym * PX + x]) * 0.5 * k, nz = 1;
         const l = Math.hypot(nx, ny, nz); nx /= l; ny /= l;
         const cav = clamp(1 + (H[i] - blur[i]) * 9, 0.35, 1);
         const edge = x === 0 || y === 0 || x === PX - 1 || y === PX - 1;
@@ -1286,7 +1306,7 @@
     const bt = billow(128), tex = new THREE.DataTexture(bt.data, bt.N, bt.N, THREE.RGBAFormat);
     tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.magFilter = THREE.LinearFilter; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.generateMipmaps = true; tex.needsUpdate = true;
     // WS-246: the debris atlas (one 128^2 texture, made here; a 4th sampler on the same program)
-    const da = debrisAtlas(), dTex = new THREE.DataTexture(da.data, da.W, da.W, THREE.RGBAFormat);
+    const da = DEB || (DEB = debrisAtlas()), dTex = new THREE.DataTexture(da.data, da.W, da.W, THREE.RGBAFormat);
     dTex.magFilter = THREE.LinearFilter; dTex.minFilter = THREE.LinearFilter; dTex.generateMipmaps = false; dTex.needsUpdate = true;
     const colV = CLASSES.map(k => new THREE.Vector3(CLS[k].col[0], CLS[k].col[1], CLS[k].col[2])), gotGround = new Uint8Array(CLASSES.length);
     // V2: the six-way atlases, shared by every batch. THE PAGE LOADS THEM SHIPPED (tools/dust_atlas_bake.js: two images
