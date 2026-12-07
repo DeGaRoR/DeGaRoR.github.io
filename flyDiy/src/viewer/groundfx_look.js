@@ -30,6 +30,7 @@
       ['dust:LOOK.lift', 'lighter than the ground', 0.5, 2, 0.01, 'x'],
       ['dust:LOOK.lumMin', 'darkest dust', 0, 0.3, 0.005],
       ['dust:LOOK.lumMax', 'palest dust', 0.1, 0.8, 0.01],
+      ['dust:LOOK.dustSat', 'browner (same brightness)', 0, 2, 0.01, 'x'],
       ['dust:LOOK.v2', 'lit volume sprites, shadow, eddies'],
       ['dust:L.linger', 'hangs for', 5, 120, 1, ' s'],
       ['dust:L.coarse', 'share that settles fast', 0, 1, 0.01],
@@ -47,6 +48,23 @@
       ['dust:L.treadCone', 'the tread’s throw: cone', 0.1, 1.2, 0.01],
       ['dust:L.projHeavy', 'heavy mud: how high it reaches', 0, 2, 0.05],
       ['dust:LOOK.splashRate', 'puddle splashes', 0, 400, 5],   // (DIRT-STRIP's, dirt-faults: shown once dust.js carries it)
+    ] },
+    // WS-246 (the user, 7 Dec: "the dirt and mud particles keep looking like sparks"): the thrown lumps' look
+    { k: 'thrown', title: 'the thrown mud and dirt', sub: 'clods, drops and grit: colour, light, blur, the tyres’ rooster tails', open: true, rows: [
+      ['dust:LOOK.mudWet', 'wet mud colour'],
+      ['dust:LOOK.mudDry', 'dry earth colour'],
+      ['dust:LOOK.mudVar', 'lighter / darker, lump to lump', 0, 1, 0.01],
+      ['dust:LOOK.mudHue', 'red-brown to grey-brown spread', 0, 1, 0.01],
+      ['dust:LOOK.mudGround', 'toward the ground’s colour', 0, 1, 0.01],
+      ['dust:LOOK.glintPx', 'wet sheen only past (pixels)', 1, 40, 0.5, ' px'],
+      ['dust:LOOK.streakV', 'blurs past the speed', 0, 40, 0.5, ' m/s'],
+      ['dust:LOOK.streakMax', 'blur at most (x the lump)', 0, 8, 0.1, 'x'],
+      ['dust:LOOK.shutter', 'blur exposure', 0, 0.05, 0.001, ' s'],
+      ['dust:LOOK.fan', 'rooster tail off each tyre'],
+      ['dust:LOOK.fanLen', 'rooster tail: length', 0.2, 3, 0.05, 'x'],
+      ['dust:LOOK.fanOpacity', 'rooster tail: density', 0, 1, 0.01],
+      ['dust:LOOK.fanRise', 'rooster tail: rise', 0, 1.2, 0.01, ' rad'],
+      ['dust:LOOK.splatDirt', 'wet dirt clods leave splats', 0, 2, 0.05, 'x'],
     ] },
     { k: 'sizes', title: 'the sizes', sub: 'drawn sizes (the throw and the mud on the aeroplane keep theirs)', open: false, rows: [
       ['dust:LOOK.gritSize', 'grit and drift', 0.25, 4, 0.05, 'x'],
