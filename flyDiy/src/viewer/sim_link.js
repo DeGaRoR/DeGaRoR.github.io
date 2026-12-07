@@ -604,6 +604,7 @@ const SIM_LINK = (() => {
         if ('gear' in F.realCtl) h.gear = null;   // RETRACT-1: the gear handle - only an aeroplane that has one (INP.write fills it)
         if ('dump' in F.realCtl) h.dump = null;   // WATER TANKS: the dump valve - only an aeroplane with water (INP.write fills it)
         if ('airbrake' in F.realCtl) h.airbrake = null;   // AIRBRAKES: the blue handle - only an aeroplane with brakes
+        if ('ski' in F.realCtl) h.ski = null;   // WS-247 (SKIS): the wheel-skis' selector - only a wheel-ski build (INP.write fills it when set; null = the surface's rule). Missing, the worker - the default - never heard the key or the dash's button
         S.INP.write(h);
         cmd({ cmd: 'hand', ctl: Object.assign({}, h, { eng: h.eng ? h.eng.map(e => (e.thr != null ? e.thr : null)) : null }) });
       }

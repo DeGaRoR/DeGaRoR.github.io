@@ -321518,3 +321518,13 @@ The user's OK 6 Dec via A0: left = menu, hangar switch, plane name (kept); top r
 - GATE LEAVES (tools/_leaves_check.js): PASS; --selftest (the leaves doing nothing) fails 4 laws.
 - Gates: LEAVES, SLOPE, DMGNOSEOVER, SPECFIX, GEAR, COMMITHYGIENE, BUILT PASS. Red and master's own (the same lines on
   master 3371939fa): TAXICLEAR (5 = 5, incl. 10 the fleet pack STALE), LINEUP, TAILWHEEL, JOINPARITY, WS109.
+### WS-247 - THE RETRACTABLE SKIS ANSWER THE SELECTOR AND THE KEY (hotfix, the user 7 Dec via A0)
+- Cause: with the physics in the worker (simw=1, the default) the hand goes through sim_link's template, which had no
+  `ski`, and sim_host's writeHand never applied one: the selector or Digit0 set the page's ctl.ski and it stopped there.
+- Fix: sim_link.js carries hand.ski (null = untouched) when the build has the control; sim_host.js writeHand writes a
+  0/1 hand.ski to ctl.ski. Inline (simw=0) was never broken.
+- GATE SKISEL (tools/_skisel_check.js): the Cub on retracting wheel-skis, booted as the game boots it, in the worker
+  and inline; Digit0 and the cockpit selector pressed DOWN then UP, out.ski read both ways (0 -> 0.98 -> 0.02); no page
+  or worker error. --selftest strips ski from the posted hand: fails 2 laws.
+- Lesson: a new ctl key that the hand sets must be in sim_link's hand template AND sim_host's writeHand, or it works
+  inline and dies in the worker. GATE SKISEL is the pattern for a control pressed through the relay.
