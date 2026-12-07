@@ -1,0 +1,8 @@
+job reds-walk-takeoff
+ref claude/reds-walks -> 488c53e29d1124bd514e3b7331acebc8535109d4
+start 2026-12-07T22:50:57Z
+nproc 4
+build 0
+cwd /workspace/wt-job-reds-walk-takeoff
+cmd:
+git fetch --unshallow origin || true; git fetch origin master; git worktree add --detach ../wt-takeoff 56047b34e; WALK_OUT=ci/reds-walk-takeoff/walk_out node flyDiy/tools/reds_walk/digest_walk.js ../wt-takeoff 56047b34e f22e53e36 takeoff -- node tools/pilot_one_turnaround.js cub
