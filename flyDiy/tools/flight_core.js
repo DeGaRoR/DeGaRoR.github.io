@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 1bac97930361cb4e
+// body-sha256: c254f93f0def595d
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -17805,6 +17805,7 @@ function makeSim(def, world) {
   const nb = beams.length;
   const DMG = { yields: 0, breaks: 0, work: 0, broken: [], firstBreak: null, firstYield: null,
                 crashed: false, reason: null, at: null, dented: false, propStrike: false, propAt: null, rest: null, restFrom: null, fall: false,
+                sinking: false, sunk: null, wreckAt: null, deep: null, deepAt: null,   // WS-174 (dmgOver)
                 gPeak: 0, setMax: 0, orphans: [], members: 0, dents: 0, primary: 0, firstPrimary: null, holed: 0, wires: 0,
                 // DMG-D1a: the groups broken (in order, G1815), the kink floors (G1813), the spruce cracks and their log
                 // [member, stage, t] (G1814), the frames armed (the census GATE DMGMEMBERS reads parked)
@@ -18730,6 +18731,7 @@ function makeSim(def, world) {
     DMG.yields = 0; DMG.breaks = 0; DMG.work = 0; DMG.broken.length = 0; DMG.firstBreak = null; DMG.firstYield = null;
     DMG.crashed = false; DMG.over = false; DMG.reason = null; DMG.at = null; DMG.dented = false; DMG.propStrike = false; DMG.propAt = null; DMG.noseAt = null;
     DMG.rest = null; DMG.restFrom = null; DMG.fall = false;
+    DMG.sinking = false; DMG.sunk = null; DMG.wreckAt = null; DMG.deep = null; DMG.deepAt = null;   // WS-174
     DMG.gPeak = 0; DMG.setMax = 0; DMG.orphans.length = 0; DMG.members = 0; DMG.dents = 0; DMG.primary = 0; DMG.firstPrimary = null; DMG.holed = 0; DMG.wires = 0; gF = 0; cIx = cIy = cIz = 0;
     for (const b of beams) b.yielded = false;
     DMG.wB.fill(0);   // G1802
@@ -19202,6 +19204,7 @@ function makeSim(def, world) {
   // Under all three a set is a DENT (DMG.dented): the aeroplane taxies on, bent. A prop strike stops its engine and is
   // not a crash on its own (a nose-over on the ground is a crash only if it breaks something).
   const CRASH_G = 9, CRASH_J = 1500;
+  const DMG_SUNK = 0.5;   // m: WS-174, the wreck's highest node this far under the surface is out of sight (wreck_debris.js SUNK)
   // G3505 (DC3-BUILD, 2026-10-23): ...AND ON A HEAVY AEROPLANE THE WORK IS IN PROPORTION. 1.5 kJ is a light aeroplane's
   // crushed nose (11 t at 0.5 m/s carries 1.4 kJ): above CRASH_J_KG of mass the threshold grows with it. Every aeroplane
   // at or under 3 t (the whole fleet): 1500, the same comparison. Set once the mass is summed (below)
@@ -19252,6 +19255,29 @@ function makeSim(def, world) {
     DMG.fall = vd > 3;
     if (v2 > 0.09) { DMG.restFrom = null; DMG.rest = null; }
     else { if (DMG.restFrom === null) DMG.restFrom = simT; if (DMG.rest === null && simT - DMG.restFrom >= 0.5) DMG.rest = simT; }
+    // WS-174 THE WRECK SINKS (the user, 6 Dec: a crashed aeroplane in the water sinks until it is out of sight): the crash
+    // over, the wet body lets its air go (32_hydro.js WB_WRECK_TAU). DMG.sinking while it goes down; DMG.sunk the time its
+    // highest node is DMG_SUNK under the surface - out of sight, the debris' own rule (wreck_debris.js SUNK): the page
+    // hides it there and its watch ends the flight. It is SINKING while it still goes down: its depth (the highest node
+    // under the surface) has made a new mark, 2 cm past the last, within four flooding times - a slow wreck sinking at a few
+    // cm/s is still sinking; one on the bed short of out of sight (a shallow lake), or held at the surface, no longer is
+    // four flooding times after its last mark: it lies there. A wreck on land, or a flight with no crash,
+    // never reaches this: the base's bits.
+    if (DMG.over && WB && world && typeof world.waterH === 'function') {
+      if (!WB.wreck) { WB.wreck = true; DMG.wreckAt = simT; DMG.deepAt = simT; }
+      if (DMG.sunk === null) {
+        let top = -Infinity, cx = 0, cz = 0;
+        for (let i = 0; i < n; i++) { if (p[i*3+1] > top) top = p[i*3+1]; cx += p[i*3] * m[i]; cz += p[i*3+2] * m[i]; }
+        const hw = world.waterH(cx / totalM, cz / totalM, simT);
+        if (hw > -1e8) {
+          const d = hw - top;
+          if (DMG.deep === null) DMG.deep = d;
+          else if (d > DMG.deep + 0.02) { DMG.deep = d; DMG.deepAt = simT; }
+          if (d > DMG_SUNK) DMG.sunk = simT;
+        }
+      }
+      DMG.sinking = DMG.sunk === null && !!WB.wet && simT - DMG.deepAt <= 4 * HYDRO.WB_WRECK_TAU;
+    }
   }
   const _treeScratch = [], _obstScratch = [], _obstRecs = [], _pen = [0, 0, 0];
   // the obstacles this frame can touch (G433): the registry's bins round the CG, kept to the shapes
@@ -25258,6 +25284,13 @@ const WB_WING = { fabric: { air: 0.5, tau: 60 }, steel: { air: 0.5, tau: 60 }, a
                   alloy: { air: 0.9, tau: 600 }, carbon: { air: 0.9, tau: 900 }, glass: { air: 0.9, tau: 900 } };
 const WB_DRAIN = 30;            // s: a slice out of the water drains (its flooding decays) on this time
 const WB_BREACH_K = 10;         // a holed slice floods this much faster
+// WS-174 THE WRECK SINKS (the user, 6 Dec: "when the plane is crashed, it's over ... It's fun to watch the plane sink"; the
+// ruling: a crashed aeroplane in the water sinks until it is out of sight). Once the solver calls the crash OVER (30_solver
+// dmgOver) it sets WB.wreck, and from then on every part of the wet body lets its air go on this one e-folding time: the
+// slices, the wing slabs and the tanks (holed, their fuel's share too - it leaks out of a broken tank). The fill still
+// rises only TOWARD the submerged share, so the wreck goes down as it floods, not at once. Before the over, and on
+// every flight that is no crash, nothing here is read: the base's bits.
+const WB_WRECK_TAU = 4;         // s
 const WB_BETA_MIN = 10 * D2R;   // the slam's floor on a face's deadrise: a flat bottom is cushioned (air, skin flex)
 const WB_WING_TC = 0.12;        // the wing slab's thickness over chord (no per-strip thickness in the def)
 // G1385 TANKS-FLOAT: THE REAL TANKS. Each fuel vessel (spec.energy.vessels, GEN_TANKS' stations) is its own buoyant
@@ -25479,7 +25512,7 @@ function wetBuild(def, p, v, m, fuel) {
            // (N s/m), the buoyancy's own share of fh (N, up: the cap leaves it alone); the body's heave frequency (rad/s,
            // the last compute's), its mass, its waterplane (m2) and A33 (kg)
            kY: new Float64Array(p.length / 3), y0: new Float64Array(p.length / 3), cY: new Float64Array(p.length / 3), fb: new Float64Array(p.length / 3), om: 0, zK: 1, M: Mt, Awp: 0, A33: 0,
-           def, torn: false, every0: every,   // G1898.9: the rest the tear reads; the hold restored at reset
+           def, torn: false, every0: every, wreck: false,   // G1898.9: the rest the tear reads; the hold restored at reset; WS-174
            gK: Uint8Array.from(gK), gN, gW, gV, G: new Float64Array(gK.length * WFX) };   // G2090: the FX groups' accumulators
 }
 // the fill toward the water outside: in over tau, out over WB_DRAIN (exact exponential steps, any interval)
@@ -25531,6 +25564,7 @@ function wetReset(WB) {
   for (const s of WB.tanks) { s.f = 0; s.br = false; s.wetS = 0; s.dead = false; }
   for (const t of WB.tris) t.dead = false;   // G1898.5
   WB.torn = false; WB.every = WB.every0;     // G1898.9
+  WB.wreck = false;                          // WS-174
   WB.tick = 0; WB.wet = 0; WB.flood = 0; WB.slamPeak = 0; WB.om = 0; WB.zK = 1; WB.Awp = 0; WB.A33 = 0;   // (G2105)
   if (WB.G) WB.G.fill(0);                    // G2090
 }
@@ -25680,7 +25714,7 @@ function wetCompute(WB, fh, dtH) {
       }
     }
     S8.wetS = wNow;
-    const tau = S8.br ? S8.tau / WB_BREACH_K : S8.tau;
+    const tau = WB.wreck ? WB_WRECK_TAU : S8.br ? S8.tau / WB_BREACH_K : S8.tau;   // WS-174
     S8.f = flood(S8.f, S8.wetS, tau, dtH);
     fl += S8.f; flN++;
     GA[sI * WFX + WFX_WS] = S8.wetS; GA[sI * WFX + WFX_F] = S8.f;   // G2090
@@ -25728,7 +25762,7 @@ function wetCompute(WB, fh, dtH) {
       }
     }
     SB.wetS = wS;
-    SB.f = flood(SB.f, wS, SB.tau, dtH);
+    SB.f = flood(SB.f, wS, WB.wreck ? WB_WRECK_TAU : SB.tau, dtH);   // WS-174
     fl += SB.f; flN++;
     GA[SB.g * WFX + WFX_WS] = wS; GA[SB.g * WFX + WFX_F] = SB.f;   // G2090
   }
@@ -25744,15 +25778,16 @@ function wetCompute(WB, fh, dtH) {
     for (let c = 0; c < n.length; c++) { y += w[c] * p[n[c] * 3 + 1]; hS += w[c] * H[n[c]]; }
     const xs = (hS - y) / T.th + 0.5, wS = smooth01(xs);
     if (!T.br && T.host >= 0 && WB.slices[T.host].pk > T.breach) T.br = true;
-    if (T.br) T.f = flood(T.f, wS, T.tau, dtH);
+    if (T.br || WB.wreck) T.f = flood(T.f, wS, WB.wreck ? WB_WRECK_TAU : T.tau, dtH);   // WS-174: a wreck's tanks are holed
     T.wetS = wS;
     if (!wS) continue;
     const vf = Math.min(T.vol, FV && FV[T.k] ? Math.max(0, FV[T.k].litres) / 1000 * T.share : T.fuel0);
-    const Fb = rho * G * (vf * wS + (T.vol - vf) * Math.max(0, wS - T.f));
+    const Fb = WB.wreck ? rho * G * T.vol * Math.max(0, wS - T.f)   // WS-174: the fuel leaks out with the air
+                        : rho * G * (vf * wS + (T.vol - vf) * Math.max(0, wS - T.f));
     for (let c = 0; c < n.length; c++) { fh[n[c] * 3 + 1] += w[c] * Fb; fb[n[c]] += w[c] * Fb; }
     buoy += Fb; wet += T.vol * wS;
     if (xs < 1) {                                           // G2105: the tank's gradient (no radiation: see WB_RAD)
-      const a = (vf + (wS > T.f ? T.vol - vf : 0)) * 6 * xs * (1 - xs) / T.th, kS = rho * G * a;
+      const a = (WB.wreck ? (wS > T.f ? T.vol : 0) : vf + (wS > T.f ? T.vol - vf : 0)) * 6 * xs * (1 - xs) / T.th, kS = rho * G * a;
       for (let c = 0; c < n.length; c++) kY[n[c]] += w[c] * kS;
       Awp += a;
     }
@@ -25894,7 +25929,7 @@ function hydroHeel(HY, p) {
 const API = { DEF, G, NU, makeFloat, sectionOf, makeBody, makeScratch, hydroForces, bodyStep, readState, levelVolume,
               stillWater, gerstner, submergedVolumeMC, expDrop, expTow, expLand, nodeSlam, stabilityReport, ENVELOPE,
               savitskyStatic, rotPitch, polyArea, hullTriangles,
-              hydroPanels, rigidCtx, tetraCtx, baryOf, hydroBuild, hydroFree, hydroHeel, hydroSolverPass, wetBuild, wetSolverPass, wetReset, wetCut, wetFx, WFX_R, WFX_HEAD, WB_MAT, WB_WING, WB_OPT, WB_RAD, floatParamsFor, FLOAT_DISP, hullParamsFromTable, tableSection, hullTipFit, hullRestTrim, propDiscs, sponsonTable, sponsonVol, tipFloatParams,
+              hydroPanels, rigidCtx, tetraCtx, baryOf, hydroBuild, hydroFree, hydroHeel, hydroSolverPass, wetBuild, wetSolverPass, wetReset, wetCut, wetFx, WB_WRECK_TAU, WFX_R, WFX_HEAD, WB_MAT, WB_WING, WB_OPT, WB_RAD, floatParamsFor, FLOAT_DISP, hullParamsFromTable, tableSection, hullTipFit, hullRestTrim, propDiscs, sponsonTable, sponsonVol, tipFloatParams,
               FLOAT_PRESETS, FLOAT_PRESET_NAMES, WIPLINE_AMPHIB, AMPHIB_GEOM, amphibOf, TYRE_OD, TYRE_W, FLOAT_METRIC, FLOAT_SPEC_KEYS, WIPLINE_AFT, presetParams, fineParams, scaleParams, secPoly, secAreaTo, keelOf, deckAt,
               EDO_STYLE, EDO_AFT, EDO_HULL, edoArc, edoArcP, EDO_PRESETS, EDO_PRESET_NAMES, deckYAt, noseRof, floatPrice, FLOAT_PRICE_RATE,
               waterRudder, WR_AREA, WR_DEPTH, WR_TRAVEL, WR_UP_V, HYDRO_EVERY, floatAdvice };
