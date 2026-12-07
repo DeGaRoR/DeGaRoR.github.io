@@ -753,6 +753,7 @@ const GATES = [
   { id: 'HISTORY', file: '_history_check.js', argv: ['--selftest'], tier: 'core', wall: 2 },   // HISTORY (EDITOR-WINS 1a, the user 6 Dec): the garage's undo / redo / History - the 50-step cap, a group = one step, the merge, remove-middle keeps the later steps, a conflict asks, one build per undo / jump / removal, no timer; the wiring (build list, top bar, garage load / commit, Ctrl+Z)
   { id: 'PRECISE', file: '_precise_check.js', tier: 'core', wall: 120 },   // PRECISE (EDITOR-WINS 1b, the user 6 Dec): Shift = a tenth of the drag, the arrow keys one step, a typed value past the range accepted amber + listed by the bench, the hard limits (no negative from 0, no 0 from above 0); one real-garage boot
   { id: 'BUGPILL', file: '_bugpill_check.js', argv: ['--selftest'], tier: 'core', wall: 2 },   // BUGPILL (EDITOR-WINS 1d, the user 6 Dec): the bug pill - zero cost until clicked, one mark a click + its note, the FPS meter, Export my log
+  { id: 'GARAGETAPS', file: '_garagetaps_check.js', tier: 'core', wall: 300 },   // GARAGETAPS (WS-239, the user 6 Dec: 'the button issue is the case for all garage UI' - 1c's second setView shadowed the tabs'): two real-garage boots (phone with touch, desktop); every kind of control tapped at its centre acts, no page error, no layer over a control
   { id: 'REFLOCK', file: '_reflock_check.js', argv: ['--selftest'], tier: 'core', wall: 3 },   // REF-LOCK (the user 21 Nov): a locked row shows no slider
   // THE FITTINGS (G81-G85): GEN_ACCESS resolved against the built skin, and
   // the geometry that lands there. Every fitting on its own skin, one per
@@ -1204,6 +1205,7 @@ const GATES = [
   // touchdown's drag climbing over frames (~30 s)
   { id: 'HYDRODYN', file: '_hydro_check.js', tier: 'core' },
   { id: 'WATER', file: '_water_check.js', tier: 'core' },   // H6 G460: the one water material - the felt band's parity with waterH, the hook rules, the laws, the tile
+  { id: 'DRYHULL', file: '_dryhull_check.js', tier: 'core', wall: 20 },   // WS-181 (* World · water, 6 Dec): no water inside a flying boat - water.js setHullMask on the hydro's hull table + tetra, the Super Petrel V4.2 at rest and moved   // H6 G460: the one water material - the felt band's parity with waterH, the hook rules, the laws, the tile
   { id: 'DUST', file: '_dust_check.js', tier: 'core' },   // DIRT-DUST (2026-11-09): the strip's dust - the weather, the sources, the pools, the batch, the cost
   // SNOW-MUD FX (13 Nov): the snow's cloud and the mud's projection on the dust's one system - the dust's five classes
   // unchanged; powder clouds (>= 1.5 x dirt) and settles, packed snow drifts; mud and slush never cloud, throw clods and
@@ -1265,6 +1267,7 @@ const GATES = [
   { id: 'RWYTREES', file: '_rwytrees_check.js', tier: 'core', weight: 4, wall: 1200 },
   { id: 'COVERBOOT', file: '_coverboot_check.js', tier: 'core', weight: 4, wall: 1200 },   // WS-152: the cover ring's boot block runs to its end (rockSync lost in L40F, 17 Nov)
   { id: 'ROCKMAP', file: '_rockmap_check.js', tier: 'core', weight: 4, wall: 1200 },   // WS-139: the far rock map awake, the ring's own rocks, its cost
+  { id: 'IMPHOLD', file: '_imphold_check.js', tier: 'core', wall: 30 },   // WS-171: a forced EMPTY / BLACK impostor bake keeps its species' far cards hidden (never black), the retry scheduled
   // THE SCENERY'S LIFE (2026-09-23): the procedural kit, the placement laws on a synthetic premises, the draw's
   // distances, the hooks (~1 s)
   { id: 'LIFE', file: '_life_check.js', tier: 'core' },

@@ -95,9 +95,10 @@ const TOL = { rel: 0.01, abs: 2 };
 //     (fc-bisect-1201: pl20_on_master_cub, pl20_off_scuffopt / _ccall) put each rise on its option to the count. The 7 rows
 //     left namedRed and their baselines are the counts measured on L40U.
 // THE STEADY VIEWS: the views count once the cover rings' grows have ended (ringsIdle reads `growing`), the grow's cost in its
-// own row (grow.texSubImage2D). NAMED AND OPEN, held RED (the baseline's namedRed - re-applied by --update until they close):
-// WS-154 the new sites' unfrozen statics (three.updateMatrixWorld / updateMatrix, +20 %); the roll-out click's links (the
-// prop library's cube variants, perf-lead-20's propmaps: perf-lead-28 prelinks them in the roll-out's compile step).
+// own row (grow.texSubImage2D). The named reds (the baseline's namedRed - held RED until they close) are ALL CLOSED (6 Dec,
+// the baseline's `fixed`): WS-154's walk (perf-lead-31: the far and parked animals' rigs out of the walk, the strip stones
+// frozen - updateMatrixWorld 16 538 -> 10 270, updateMatrix 5 114 -> 4 277 on the cub's stand) and the roll-out click's links
+// (perf-lead-28: the prop library's cube variants prelinked, 7 -> 3). A new held row goes back in namedRed the same way.
 const ALLOW = [
   // G4180 (GRASS-CARDS, the user 16 Nov: "all mown grass needs to be addressed through grass cards"; variant B on by default, page
   // NfFjULHhqZg4itbvcgQBAS): the lawn ring's cells ask the ground's height at their squares - measured lawn ON vs OFF on one tree
@@ -1437,6 +1438,7 @@ async function main() {
     }
     // (base.accepted - the rises taken in with the user's words and a date, perf-lead-29: carried, never re-written)
     if (base && Array.isArray(base.accepted)) newBase.accepted = base.accepted;
+    if (base && Array.isArray(base.fixed)) newBase.fixed = base.fixed;   // (the closed named reds, by value: perf-lead-31)
     fs.mkdirSync(path.dirname(BASE_FILE), { recursive: true });
     fs.writeFileSync(BASE_FILE, JSON.stringify(newBase, null, 1) + '\n');
     console.log('  baseline rewritten -> ' + path.relative(ROOT, BASE_FILE) + (base ? ' (' + reds + ' rises, ' + downs + ' falls taken in)' : ' (the first)'));

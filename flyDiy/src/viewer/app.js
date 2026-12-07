@@ -4472,7 +4472,7 @@
       // gearSwing (_cage_join.js: per unit the hinge, the axis in the true frame, the angle); each unit's parts - the
       // leg (its stretch rig still writes the suspension in its own frame), the wheel, the castor - move under ONE
       // group per unit, the identity while the gear is down (every vertex where it was), turned about the hinge as the
-      // gear comes up (poseModel: gearPose, off sim.out.gear) and hidden once stowed. No well is cut yet: the stowed
+      // gear comes up (poseModel: gearPose, off sim.out.gear) - and drawn stowed too (WS-226, below). No well is cut yet: the stowed
       // unit lies inside the skin
       if (data.gearSwing && THREE.Group) {
         const units = {};
@@ -5772,15 +5772,13 @@
     // RETRACT-1 / G1: THE GEAR FOLDS - each unit's group turned about its hinge by its CHAIN at the position out.gear
     // (the gear layer's foldPose, replayed: s = (1 - pos) x frac; the wheel's twist about the leg across all of it, then
     // the turns one after the other), each turn conjugated by the capture's map (conjRot, G357); written only when the
-    // position moved (a gear down or up costs nothing a frame); hidden once stowed - unless it retracts partly (frac < 1:
+    // position moved (a gear down or up costs nothing a frame). WS-226 (the user, 6 Dec: "retracted wheels stop drawing. They should
+    // keep drawing even when fully retracted"): ALWAYS DRAWN (no visibility is written here any more) - in its well, the doors shut on it, or a partial fold's wheel in
+    // its inset; it used to be hidden once stowed, from before the wells were cut (the old rule, for the record: unless frac < 1:
     // the wheel stays in sight in its inset)
     if (model.gearMechRig) {
       // RETRACT GM3: every part from the core's gearMechPose at the position, through the capture's map
       const gp = sim && sim.out && typeof sim.out.gear === 'number' ? sim.out.gear : 1, G = model.gearMechRig;
-      const show = U => gp > 0.02 || (U.frac != null && U.frac < 1);
-      for (const U of G.units) U.obj.visible = show(U);
-      const fr = G.units.length ? G.units[0].frac : 1;
-      for (const Q of G.parts) Q.obj.visible = gp > 0.02 || fr < 1;
       if (gp !== G.a) {
         G.a = gp;
         const T = gearMechPose(G.R, gp), Mp = G.Mp, Mi = G.Mi;
@@ -5800,7 +5798,6 @@
     else if (model.gearSwingRig) {
       const gp = sim && sim.out && typeof sim.out.gear === 'number' ? sim.out.gear : 1;
       for (const U of model.gearSwingRig) {
-        U.obj.visible = gp > 0.02 || U.frac < 1;
         if (gp === U.a) continue;
         U.a = gp;
         const s = Math.max(0, Math.min(1, 1 - gp)) * U.frac, nT = U.turns.length;
@@ -22665,6 +22662,15 @@
     // loading's rig COMPUTED - to their end, unwatched; `cb` once with the verdict's input
     hydroQuick: cb => hydroQuick(cb),
     loadQuick: cb => startLoadQuick(cb),
+    // USER 6 Dec (bench-one-1): THE WING LOADING, SOLVED - the bench check's line (bench.js benchLines): the aeroplane as the
+    // quick rig builds it (buildGen of the spec), its sandbag case as static equilibria (66_gen_cert genLoadStatic), milliseconds
+    loadStatic: () => {
+      if (!genSpec) return { error: 'no aeroplane on the stand' };
+      if (typeof genLoadStatic !== 'function') return { error: 'no static solver in this build' };
+      const d = buildGen(JSON.parse(JSON.stringify(genSpec)));
+      return genLoadStatic(d, { material: (genSpec.fuselage && genSpec.fuselage.material) || undefined,
+                                wingMaterial: typeof genSurfKey === 'function' ? genSurfKey(genSpec, 'wing', 0) : undefined });
+    },
     // the export the bench needs before it measures anything — the same one
     // rolling out uses, so a test and a flight can never read different builds
     sync: () => syncBuild(),
@@ -23535,6 +23541,15 @@
       const dA = DAY_CLOCK.day(), kpA = dA && dA.auroraKp || 0, exA = window.GFX && GFX.exposureBase ? GFX.exposureBase() : 1, bA = window.GFX && GFX.budget ? GFX.budget().preset : 'gamer';
       if (!inGarage && kpA >= 3 && exA > 256 && (bA === 'current' || bA === 'gamer' || bA === 'ultra')) AURORA.on({ camera, azDeg: 0, level: Math.min(0.8, kpA / 6) });
       else if (AURORA.on_) AURORA.off();
+    }
+    // WS-181 THE DRY HULL: a flying boat's hull keeps the water out of its cabin (water.js setHullMask) - the hydro's own
+    // hull record (its station table, its tetra) on the nodes this frame is drawn from; none (no hull, the garage): cleared
+    if (window.WATER && WATER.setHullMask) {
+      const flD = !inGarage && sim && sim.p && sim.hydro && sim.hydro.floats;
+      let recD = null;
+      if (flD) for (let k = 0; k < flD.length; k++) { const r = flD[k].rec; if (r && r.hull && r.P && r.P.table && r.tetra && r.tetraLocal) { recD = r; break; } }
+      if (recD) WATER.setHullMask('craft', recD.P.table, recD.tetra, recD.tetraLocal, sim.p);
+      else if (WATER.dry && WATER.dry.on) WATER.setHullMask('craft', null);
     }
     if (window.WATER && WATER.mirrorRender && !inGarage && WF) {
       // THE MIRROR'S PLANE IS THE DRAWN SURFACE (G460.11.4), not the physics' waterH: a procedural lake can sit

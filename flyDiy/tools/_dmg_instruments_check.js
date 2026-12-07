@@ -68,7 +68,9 @@ console.log('1. G1800: sim-diverged (the numbers) vs broke-up (the structure)');
   const rig = C.makeLoadTest(sim, def, { material: spec.fuselage && spec.fuselage.material, wingMaterial: C.genSurfKey ? C.genSurfKey(spec, 'wing', 0) : undefined, surface: 'wing', limit: C.GEN_LOAD_LIMIT, ult: C.GEN_LOAD_ULT });
   for (let f = 0; f < 60 * 6 && !rig.state.done; f++) { rig.step(1 / 60); if (f === 300) sim.impulse(5, 0, 1e300, 0); }
   yes(rig.state.done && rig.state.verdict === 'SIM DIVERGED', 'the Cub\'s load test with a 1e300 kick in its ramp: \'' + rig.state.verdict + '\'');
-  const B = require(path.join(ROOT, 'src', 'viewer', 'bench.js')), LT = B.BENCH_TESTS.find(t => t.id === 'load');
+  // (RE-PINNED 6 Dec - USER 6 Dec: one bench check, two stickers: the wing loading's row is a line of the bench check; its finished card was benchLoadVerdict of the
+  //  rig's state, which is what the line reads - the same verdict and words, asked directly)
+  const B = require(path.join(ROOT, 'src', 'viewer', 'bench.js')), LT = { poll: api => B.benchLoadVerdict(api.loadTestState()) };
   const card = LT.poll({ loadTestState: () => Object.assign({}, rig.state, { nTarget: 5.7 }) });
   yes(card.done && card.verdict === 'SIM DIVERGED' && !card.ok && /diverged/.test(card.why) && !/member let go/.test(card.why), 'the bench card: ' + card.verdict + ' - "' + card.why + '"');
   const card2 = LT.poll({ loadTestState: () => ({ done: true, verdict: 'BROKE UP', ultPct: 3, ultYield: 120, limitPct: 1, nTarget: 5.7, phase: 'done' }) });

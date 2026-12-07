@@ -540,3 +540,30 @@ Still failing (not official):
    and no official card overheats now.
 3. Cowl flaps (v2).
 4. A NACA flush inlet.
+
+## 13. THE SPITFIRE'S WING RADIATORS (3 Dec; the user: "Are we sure about the cooling sizing / calculations of the wing radiators? They seem huge already and still don't provide the requirements")
+
+Measured on the Spitfire WIP (Merlin 66, 1283 kW; radiators 0.42 x 0.24 m a side): the hot climb read 0.67, a fail, and
+the remedy asked for more NOSE openings. Four errors, all pointing the same way:
+
+| | before | now |
+|---|---|---|
+| the radiators' units | the mouths x planeScale^2 (0.555): the wing's metres read as the cage's units | the wing's own metres |
+| the mouth | 0.8 x width x depth | the opening inside the rolled lip, as the wing layer draws it (genRadMouth; the mesh agrees to 2 %) |
+| the pair's mouth | 0.064 m2 | 0.116 m2 |
+| the climb | the autopilot's 1.38 Vs: 37 m/s | the best rate of climb from its own thrust law and polar (genCoolVy): 60 m/s |
+| the coolant's limit | a light engine's 110 C | the Merlin's 125 C for a climb (pressurised glycol) |
+| the power | take-off (1283 kW) with no time limit | its climb rating, 0.8 of it (FAR 23.1043 cools at maximum continuous) |
+| the heat | 539 kW at take-off | 431 kW at the climb rating (0.42 of the power, as before) |
+| the hot climb | 0.67, fail | 1.28, pass |
+
+Notes:
+- **The climb speed on light aeroplanes.** genCoolVy agrees with the autopilot's climb on the light aeroplanes (Cub 22.8
+  vs 22.5 m/s, C172 34.8 vs 36.4, Jodel 27.6 vs 26.3). Where a bare ultralight's best climb is slower than its
+  autopilot's, its margin falls a little: five go from pass to warn. A warn withdraws no certificate.
+- **The archetype.** The Spitfire archetype's birth rule drew 0.77 x 0.44 m radiators under the old law; it draws
+  0.52 x 0.30 now, about a Spitfire IX's duct.
+- **Oversized radiators are free.** A card that kept the old huge radiators passes widely. The outlet is sized for you,
+  so its drag is the needed air's and the oversize costs nothing.
+- **The remedy** names the radiators in their rows: "each main mouth about X m2 (now Y) - the duct about W m wide x D m
+  deep (radW x radH)".

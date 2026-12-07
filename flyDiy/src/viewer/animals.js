@@ -742,6 +742,7 @@ function place(THREE, key, o) {
   const lv = levels(key);
   const root = (lv.length && THREE.LOD) ? new THREE.LOD() : new THREE.Group();
   root.name = 'animal:' + key;
+  if (a.sea) root.userData.sea = true;   // (WS-154: a swimmer's rig stays in the walk - farGather)
   const piv = a.pivot || [0, 0, 0];
   const L0 = new THREE.Group();
   L0.position.set(-piv[0], -piv[1], -piv[2]);
@@ -832,6 +833,8 @@ const NO_MOVE = [0, 0, 0];
 // The picture: the same cuts, materials, places and switches. ?animinst=0: every animal its own meshes, as before.
 const FAR = { on: !(typeof location !== 'undefined' && /[?&]animinst=0(&|$)/.test(location.search || '')),
               lods: new Set(), buckets: new Map(), scene: null, T: null, M: null, stats: { animals: 0, instances: 0, draws: 0 } };
+const WALK_CUT = !(typeof location !== 'undefined' && /[?&]animwalk=0(&|$)/.test(location.search || ''));   // (WS-154, farGather)
+const NO_WALK = function () {};   // (WS-154: a far-cut animal's level 0 walk, while its cut shows)
 function farTpl(T, g) {
   if (g.userData.farTpl) return g.userData.farTpl;
   const ms = []; let pending = false;
@@ -863,6 +866,20 @@ function farGather(camera) {
     if (!vis) continue;
     if (root.autoUpdate) root.update(camera);
     const lv = root.levels; let g = null;
+    // WS-154 (PERF-LEAD 3 Dec, perf-lead-31; the walk probe, master vs the master before L40T: 'premises:animals' 5 826 -> 7 588
+    // objects walked a frame, 46 % of the whole matrix walk): THE RIG LEAVES THE WALK WHILE ITS FAR CUT SHOWS. An animal in
+    // reach (animal_run's park keeps the far-out ones out already) showing a baked cut still had its level 0 - the skinned
+    // rig, dozens of bones - composed every frame for nothing. Here, the LOD's answer for THIS render's camera taken (above:
+    // after three's walk, before its projection), level 0 hidden leaves the walk; shown again, it is walked NOW, before the
+    // projection draws it (its bones posed by the step, its place this frame's): no stale frame at the switch. A sea animal
+    // keeps its walk (the water reads its bones: animal_run segCap). ?animwalk=0 = before
+    // (three r186 walks EVERY child whatever its flags - matrixWorldAutoUpdate only skips the object's own product - so the
+    //  level's walk itself is swapped for a no-op, render_premises' skipWalk way, and given back when it shows)
+    const L0 = lv[0] && lv[0].object;
+    if (L0 && WALK_CUT && !root.userData.sea && !root.userData.parked) {
+      if (L0.visible) { if (L0.updateMatrixWorld === NO_WALK) { delete L0.updateMatrixWorld; L0.updateMatrixWorld(true); } }
+      else if (L0.updateMatrixWorld !== NO_WALK) L0.updateMatrixWorld = NO_WALK;
+    }
     for (let i = 1; i < lv.length; i++) if (lv[i].object.visible) { g = lv[i].object; break; }
     if (!g || !g.userData.farKey) continue;
     const tpl = farTpl(T, g); if (!tpl) continue;

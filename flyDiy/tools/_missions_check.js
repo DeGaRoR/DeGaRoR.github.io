@@ -706,7 +706,7 @@ function bushPack() {
       Object.assign({ id: 'b.bush', legs: [
         { steps: [{ do: 'carry', from: 'HOME', place: 'w3', load: { kg: 20, pax: ['david', 'jody'] }, require: { maxMin: 30, depart: { after: 6 } }, disembark: ['david'],
                     say: { who: 'adam', text: 'ms.p3' }, onDone: { pay: 500, site: { id: 'mast', state: 'building' } } }] },
-        { order: 'choose:1', steps: [{ do: 'land', place: 'w5' }, { do: 'land', place: 'w6' }] }],
+        { order: 'choose:1', steps: [{ do: 'land', place: 'w7' }, { do: 'land', place: 'w9' }] }],   // (re-pinned REDS 6 Dec: w5 / w6 -> w7 / w9 - since ONE-CESSNA, 16 Nov, the refitted C172, the only 4-seat design, needs 537 m loaded: w5 310 m and w6 294 m left no doer and contractFlyable held the bush run out)
         onDone: { site: { id: 'mast', state: 'built' }, say: { who: 'adam', text: 'ms.p3' } } }, base),
       Object.assign({ id: 'b.site', legs: [{ steps: [{ do: 'carry', from: 'HOME', place: { site: 'mast' }, load: { kg: 30, pax: 0 } }] }] }, base),
       land('a1', 'w3'), land('a2', 'w5'), land('b1', 'w6'), land('b2', 'w7'), land('d1', 'HOME'),
@@ -759,12 +759,12 @@ function p3Rows(M, mut) {
   ok(/Adam: A bush test/.test(ln) && /mast: building has started/.test(ln) && /\+500/.test(ln), 'the card says the line, the step\'s pay, the site (' + ln.slice(0, 200) + ')');
   d = r.doc;
   const MK = N.missionMarkers(N.careerContract(d, 'b.bush'), d.career.contracts.live['b.bush']);
-  ok(MK.filter(m => m.state === 'next').map(m => m.field).join() === 'w5,w6', 'markers: the choose:1 leg - both strips next');
+  ok(MK.filter(m => m.state === 'next').map(m => m.field).join() === 'w7,w9', 'markers: the choose:1 leg - both strips next');
   const tr0 = d.career.tracks.survey;
-  r = N.careerOnStop(d, stopAt('w6'), hooks);
+  r = N.careerOnStop(d, stopAt('w9'), hooks);
   const dn = r.ok && r.events.find(e => e.k === 'done');
   ok(dn && r.doc.career.sites.mast === 'built' && r.doc.career.tracks.survey === Math.max(tr0, 3) && r.events.some(e => e.k === 'site' && e.unlock === 'survey:3'),
-     'w6 (one of the two) completes the choose leg and the mission: the mast built, its construction stage revealed (survey:3)');
+     'w9 (one of the two) completes the choose leg and the mission: the mast built, its construction stage revealed (survey:3)');
   // the site run, by its strip
   d = N.careerAccept(fresh(), 'b.site').doc;
   d = N.careerOnStop(d, stopAt('HOME', { cargoKg: 30 }), hooks).doc;

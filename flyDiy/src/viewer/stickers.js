@@ -41,7 +41,11 @@
 // crosswind card, and a sixth (S1, G451.1) for the hydroplane's.
 // ============================================================
 
-const STICKER_ORDER = ['shake', 'load', 'dalt', 'flight', 'xwind', 'hydro'];
+// USER 6 Dec ("2 stickers only: bench check and test flight"; PERF-LEAD bench-one-1): the strip is the two - the wing
+// loading, the density altitude, the crosswind and the hydroplane are lines of the one bench check now, and the AIRWORTHY
+// master (STICKER_MASTER_ON below) is retired. Their META rows stay (an old save's ids, read nowhere else).
+const STICKER_ORDER = ['shake', 'flight'];
+const STICKER_MASTER_ON = false;
 const STICKER_META = {
   shake:  { title: 'BENCH CHECK',      emblem: 'balance' },
   load:   { title: 'WING LOADING',     emblem: 'sandbags' },
@@ -595,7 +599,7 @@ function stickerStripPlacements(THREE, D, fixed) {
   // WS-071: THE CELLS ARE THE STICKERS WORN, PACKED, in the bench's order - and the master first when it rides in the row
   // (its default place: the whole certificate held, the master shown)
   const ids = STICKER_ORDER.filter(id => by[id]);
-  const Rm = st && st.passed ? stickerResolve(D, null, 'master') : null;
+  const Rm = STICKER_MASTER_ON && st && st.passed ? stickerResolve(D, null, 'master') : null;
   const masterIn = !!(Rm && Rm.row);
   const reg = masterIn ? ((D && D.reg) || stickerReg()) : '', mWhen = masterIn ? stickerMasterDate(st) : '';
   const list = (masterIn ? ['master'] : []).concat(ids);
@@ -662,7 +666,7 @@ function stickerMasterPlacement(THREE, D) {
   const A = (typeof window !== 'undefined') ? window.AEROSKIN : null;
   const st = (typeof window !== 'undefined' && typeof window.BENCH_STATE === 'function')
            ? window.BENCH_STATE() : null;
-  if (!st || !st.passed) { masterSig = null; return null; }
+  if (!STICKER_MASTER_ON || !st || !st.passed) { masterSig = null; return null; }   // (USER 6 Dec: the master retired)
   const R = stickerResolve(D, stickerLandmarks(), 'master');
   if (!R || R.row) { masterSig = null; return null; }   // (WS-071: in the row, the strip draws it)
   const reg = (D && D.reg) || stickerReg();
@@ -738,7 +742,7 @@ function stickerKeyNow() {
     const st = (typeof window !== 'undefined' && typeof window.BENCH_STATE === 'function') ? window.BENCH_STATE() : null;
     const by = {}; for (const c of (st && st.certs) || []) if (c && c.id) by[c.id] = c;
     return STICKER_ORDER.map(id => by[id] ? (id + '@' + (by[id].when || '')) : '-').join('|') +
-      '#' + (st && st.passed ? stickerMasterDate(st) + '|' + stickerReg() : '-');
+      '#' + (STICKER_MASTER_ON && st && st.passed ? stickerMasterDate(st) + '|' + stickerReg() : '-');
   } catch (e) { return null; }
 }
 function stickerRefresh() {

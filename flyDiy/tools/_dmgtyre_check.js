@@ -75,6 +75,13 @@ function settled(key, params) {
   C.placeAtAerodrome(sim, Object.assign({}, strip, { elev: 0, spawnElev: 0 }));
   sim.setAtmos(VAC, 0);
   for (let f = 0; f < 240; f++) sim.step(1 / 60);
+  // (DMG-METAL, * Deform 6 Dec: SETTLED MEANS STILL. The slip rows read F / W, which is the law's F / N only while the
+  // tyres carry the weight - the aeroplane at rest on them. After WS-122's carry-through (cb9d33414) the metal Cessna's
+  // stiffer frame was still bobbing on its gear at 4 s (max |vy| 3.9 cm/s): its tyres carried 0.46 % over W at that
+  // instant, every slip read 0.46 % high and "never above mu" (0.1 %) went red with the law exact. Settled to still,
+  // the curve is the law to 5 digits (0.80000 at 45 deg). The bounds are unchanged: the staging waits until no node moves
+  // vertically faster than 1 mm/s, at most 20 s)
+  for (let f = 240; f < 1200; f++) { let vy = 0; for (let i = 0; i < sim.n; i++) { const a = Math.abs(sim.v[i * 3 + 1]); if (a > vy) vy = a; } if (vy < 1e-3) break; sim.step(1 / 60); }
   const m = d.nodes.map(nd => nd.m);
   return { sim, m, M: m.reduce((a, b) => a + b, 0) };
 }

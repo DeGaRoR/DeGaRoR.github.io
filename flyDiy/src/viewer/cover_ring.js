@@ -656,7 +656,25 @@ var COVER_RING = (() => {
     // grass runway (the roads session, 2026-09-22).
     // (WS-139, 30 Nov) `far`: the rock map's own read (rockPlan) - a lattice of `sg` m and no lake-shore band (no rock reads it;
     // it was 18 % of the far plan), so a far cell costs what the rocks need and nothing else. The ring's own cells call it as before
+    // PERF-LEAD 3 Dec (perf-lead-30; the user's landing logs: the rings 18 ms a frame under 30 m): THE CELL'S SUB-GRID KEPT. The
+    // node-census profile of a scripted approach put subGrid at 12 % of ALL the frame's CPU - a third of the rings' - and most of it
+    // sampled the same squares again: the grass field plants a cell once per tier as the eye nears (2 109 cells planted for 157
+    // standing), each from a new sample. A square's sample is now kept SG_KEEP_MS (from its making: never older), dropped whole
+    // by a replant, a replantBox and a planting dial (api.replant) - the moments the world's answers may change. The sample is a
+    // pure read of the world, never written after it is made: the plants are the same to the instance (the low-pass HASH).
+    //   ?sgkeep=0   a new sample every time (the A/B)
+    const SG_KEEP_MS = 10000, SG_KEEP = !(typeof location !== 'undefined' && /[?&]sgkeep=0(&|$)/.test(location.search || ''));
+    const SGC = new Map(); let sgcSweep = 0; STAT.sgKept = 0; STAT.sgMade = 0;
     function subGrid(x0, z0, C, far, sg) {
+      if (!SG_KEEP) return subGridNow(x0, z0, C, far, sg);
+      const key = x0 + ',' + z0 + ',' + C + ',' + (far ? 1 : 0) + ',' + (sg || SG0), t = performance.now(), e = SGC.get(key);
+      if (e && t - e.t < SG_KEEP_MS) { STAT.sgKept++; return e.G; }
+      const G = subGridNow(x0, z0, C, far, sg); STAT.sgMade++;
+      SGC.set(key, { G, t });
+      if (t - sgcSweep > 2000) { sgcSweep = t; for (const [k, v] of SGC) if (t - v.t >= SG_KEEP_MS) SGC.delete(k); }
+      return G;
+    }
+    function subGridNow(x0, z0, C, far, sg) {
       const SG = sg || SG0;
       const N = Math.round(C / SG) + 1, mix = new Array(N * N), code = new Int16Array(N * N), ok = new Uint8Array(N * N), col = new Float32Array(N * N * 3);
       const bush = new Uint8Array(N * N);   // G1385: inside a strip's own clearance that keeps the bushes out
@@ -1908,7 +1926,7 @@ var COVER_RING = (() => {
       lakeMargin: () => (FIELD ? Math.max(0, +S.lakeMargin || 0) : 0.3),   // G2572: render_world okAt reads it (both rings), no copy a call
       field: FIELD, lawn: LAWN, alp: ALP_ON, alpStat: () => Object.assign({ cells: cells.size }, ALP),
       fieldAt: LAWN ? lawnAt : fieldAt, fieldAtReset: () => FA.clear(),   // (16 Nov) the instrument: what the field plants at a point, and why
-      replant: () => { FA.clear(); for (const k of [...cells.keys()]) dropCell(k); for (const b of [...blocks.values()]) buildBlock(b); growing.length = 0; },
+      replant: () => { FA.clear(); SGC.clear(); for (const k of [...cells.keys()]) dropCell(k); for (const b of [...blocks.values()]) buildBlock(b); growing.length = 0; },
       // WORLD-RAIL-VEG: a shaped species re-built (the world editor's alpine shrub rows moved its pack row's place - size, aspect,
       // bend, lean, tilt, upright - or its cut, tint.alpha): its prototypes dropped (geometry and material; the picture is kept),
       // the ring replanted. A shaped card is a per-block InstancedMesh (kind cover, never batched), so nothing else holds them
@@ -1921,7 +1939,7 @@ var COVER_RING = (() => {
         return Object.assign({}, CARD_DEF); },   // the shaped cards' defaults where a species' place says nothing
       // SHED-FLOOR: only the cells a box touches (a shed stood or came down: render_world floorsChanged) - dropped, so the
       // ring plants them again on its budget, nearest first, with what the land test now says
-      replantBox: (x0, z0, x1, z1) => { const C = S.cell; let n = 0;
+      replantBox: (x0, z0, x1, z1) => { const C = S.cell; let n = 0; SGC.clear();   // (perf-lead-30: the kept samples too - the box's answers moved)
         for (const [k, cell] of [...cells]) { const ax = cell.cx * C, az = cell.cz * C; if (ax <= x1 && ax + C >= x0 && az <= z1 && az + C >= z0) { dropCell(k); n++; } }
         return n; },
       rockPlan,                                                           // the rock map's read (above)

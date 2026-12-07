@@ -107,7 +107,10 @@ function sourceRows(S) {
   need('garage', /const CAND_DIR = 'builds\/candidates\/'/, 'the pool is read from builds/candidates/');
   need('garage', /fetch\(CAND_DIR \+ 'index\.json'\)/, 'the index is fetched from the repo folder');
   // PC6-LIVERIES (18 Nov): and with the card's own liveries, if it carries any (loadSpec's 6th argument)
-  need('garage', /const loadCandidate = c => fetch\(CAND_DIR \+ encodeURIComponent\(c\.file\)\)[\s\S]{0,400}?loadSpec\(g\.spec, '', null, null, null, lvOf\(g\), g\.ref\)/,
+  // RE-PINNED (REDS 6 Dec; LOAD-WAIT 76b1fd236, 2 Dec, the user's "wait feedback when loading a plane"): the candidate's load
+  // opens the wait card first (c => { const w = waitOn(..); return fetch(..) }) and runs inside its go() - the same fetch, the
+  // same loadSpec, the same arguments; the wrapper is allowed between them (as PLANELISTS' row, 316e4cfe9)
+  need('garage', /const loadCandidate = c => (?:\{ const w = waitOn\([^)]*\); return )?fetch\(CAND_DIR \+ encodeURIComponent\(c\.file\)\)[\s\S]{0,400}?(?:w\.go\(\(\) => )?loadSpec\(g\.spec, '', null, null, null, lvOf\(g\), g\.ref\)/,
     'a candidate opens unnamed, with no plaque and an empty log, wearing its own liveries and carrying its reference (loadSpec(spec, "", null, null, null, lvOf(g), g.ref): PC6-LIVERIES, REF-WIZARD)');
   // FLEET (13 Nov): the pool is the Fleet's All planes group 'Candidates: built here, not yet certified', its tiles open it
   need('fleet', /'Candidates: built here, not yet certified'/, "the Fleet's pool group (PLANE-LIST: 'built here, not yet certified')");
@@ -226,7 +229,8 @@ if (SELF) {
   // (PC6-LIVERIES: the opener passes the card's liveries now - the break plants the plaque into that call)
   red('the candidate opened with its plaque', () => sourceRows(Object.assign({}, S, { garage: S.garage.replace("loadSpec(g.spec, '', null, null, null, lvOf(g), g.ref)", 'loadSpec(g.spec, c.name, g.plaque, g.log, null, lvOf(g), g.ref)') })));
   // REF-WIZARD: a drafting card's reference rides the load (the garage dropped it before)
-  red('the candidate opened without its reference', () => sourceRows(Object.assign({}, S, { garage: S.garage.replace("loadSpec(g.spec, '', null, null, null, lvOf(g), g.ref); })", "loadSpec(g.spec, '', null, null, null, lvOf(g)); })") })));
+  // (re-pinned REDS 6 Dec: LOAD-WAIT 76b1fd236 wraps the load in w.go(() => ...), so the call now ends 'g.ref)); })' - the one site)
+  red('the candidate opened without its reference', () => sourceRows(Object.assign({}, S, { garage: S.garage.replace("w.go(() => loadSpec(g.spec, '', null, null, null, lvOf(g), g.ref)); })", "w.go(() => loadSpec(g.spec, '', null, null, null, lvOf(g))); })") })));
   red("a career's row keeps the note", () => sourceRows(Object.assign({}, S, { garage: S.garage.replace("note: dev ? c.note : ''", 'note: c.note') })));
   red('a tooltip reads the file', () => sourceRows(Object.assign({}, S, { np: S.np.replace('b.title = c.tip;', 'b.title = c.file;') })));
   red('a map row without its picture', () => sourceRows(Object.assign({}, S, { map: S.map.replace("planeIc('design:' + L.design, ", "planeIc('', ") })));
