@@ -150,11 +150,12 @@ check(STATIONS.length >= 1, 'the default bench has no gear stations');
   check(rows.length === GP.THIRD_WHEEL_KEYS.length && rows.every(r => /^s2_wh/.test(r[0]) && r[r.length - 1].follow && r[r.length - 1].when),
         'WS-236: one twin row per key, each a "follows" row with its own when');
   const PARTS = require(path.join(__dirname, '_cage_parts.js'));
-  const third = PARTS.partByKey('third'), wheels = PARTS.partByKey('wheels');
+  const third = PARTS.partByKey.third, wheels = PARTS.partByKey.wheels;
   const keysOf = p => p ? [].concat(...p.groups.map(g => g[1])) : [];
   check(third && ['s2R', 'skiT', 'gearFoldNose', 'gearShortNose'].concat(rows.map(r => r[0])).every(k => keysOf(third).includes(k)) &&
         !keysOf(wheels).includes('s2R'), 'WS-236: the third wheel\'s section holds its diameter, its own wheel rows, its ski, its fold, its short leg', third ? '' : 'no parts table');
 }
+
 
 // build ONE leg of a named family at a station, with its wheel on it
 function buildLeg(legKind, opt) {
