@@ -17,6 +17,9 @@
 //     1f7b1c86b (genOleoUsable: a strokeless tail oleo flies as the sprung leg; aid.sim), the only src/core change between
 //     the last D= core and the first D! merge
 //   L40T (30 Nov, built 6c43b5db8): radial - flown bits only - the merge named in reds-5's commit
+//   WS-231 0e58d5d67 (hotfix 65, 7 Dec): the build metal (cessna172r) - its stored spec only, the nav aerial row
+//     cage.acc_navAerial_z undefined -> 1.91; def / fly / draw / check unchanged; re-taken on master f321ce05a
+//     (/_tmp/reds/stol_build_rec.js: spec, def, fly, draw, check re-taken, the old lap kept)
 // The spec rows the capture writes differently (cage frLeanCap, boomRound(At), finVentralLand, cw_keel/deck rows at 0
 // dropped; tail.ctl / stabUp / stabDn null) are the absent keys GEN_CAGE_ROW_NEUTRAL already strips: neutral.
 //
