@@ -6,3 +6,5 @@
 ===== EXIT 1 2026-12-07T23:08:53Z
 ===== CMD 4/5 2026-12-07T23:08:56Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TOW > ../ci/fleet-reds-base/TOW.log 2>&1
 ===== EXIT 1 2026-12-07T23:38:56Z
+===== CMD 5/5 2026-12-07T23:38:59Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=FLEX > ../ci/fleet-reds-base/FLEX.log 2>&1
+===== EXIT 1 2026-12-07T23:46:05Z

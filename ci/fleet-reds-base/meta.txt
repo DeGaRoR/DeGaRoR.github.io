@@ -11,3 +11,4 @@ commands (each run from repo root via bash -c; split into batches per A0 23:16, 
   cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TAKEOFF > ../ci/fleet-reds-base/TAKEOFF.log 2>&1
   cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TOW > ../ci/fleet-reds-base/TOW.log 2>&1
   cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=FLEX > ../ci/fleet-reds-base/FLEX.log 2>&1
+end: 2026-12-07T23:46:05Z

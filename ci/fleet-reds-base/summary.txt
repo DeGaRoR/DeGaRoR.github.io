@@ -1,6 +1,8 @@
 
 == DESIGNCHECK.log
 DESIGNCHECK FAIL  VALIDATED - no FAIL row
+== FLEX.log
+FLEX FAIL  FAIL  tail arm: the tube factor is live (K 1 reads 3x softer in rise or roll)
 == LOAD.log
 LOAD FAIL  FAIL  every airframe survived the ultimate load
 == TAKEOFF.log
