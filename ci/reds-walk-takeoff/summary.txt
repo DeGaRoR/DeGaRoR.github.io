@@ -1,0 +1,11 @@
+CHANGE at cc0bf3f4c PHYSICS-AUDIT 1d: merge physics-cards-1c (the built plan and the seven cards) onto L40K's master 56047b34e
+CHANGE at 107e6a8c0 train L40N: merge origin/claude/ready/slope-fix
+CHANGE at 66fc5e254 train L40T: merge origin/claude/ready/ws076-tailwheel-model
+CHANGE at 50b258b96 Merge remote-tracking branch 'origin/claude/ready/scenery-ship-30' into HEAD
+CHANGE at 81b13f30a train L40U: merge claude/ready/green-6 (MASTER-GREEN, 9a9b78629 on 0fde9d243)
+CHANGE at 9c7c7431b L40V: merge train/L40V (ws109-final-2 + gear-taxi-a-1, pilotpage-legs-1, pilotpage-rig-1/-2) onto master 6da3b781f
+--- tail of the walk (FINAL table) ---
+FINAL f22e53e36
+cub at nv_strip (len 150, wid 6): roll at 21.9 s; before it: max |cross| 1.9 m, past an end -5.7 m, off the strip's surface 21.9 s; then LIFTOFF (airborne); 0.0 LINEUP 15.8 STOP 15.8 HOLD 17.8 LINEUP 17.9 STOP 17.9 HOLD 19.9 LINEUP 19.9 STOP 19.9 HOLD 21.9 ROLL 33.1 LIFTOFF; backtrack,pivot,committed-takeoff
+
+=== CMD exit=0 2026-12-07T23:25:25Z

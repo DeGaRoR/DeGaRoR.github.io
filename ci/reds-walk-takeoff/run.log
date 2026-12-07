@@ -49,3 +49,46 @@ takeoff: 246 first-parent commits 56047b34e..f22e53e36 | node tools/pilot_one_tu
   read 101 50b258b96
   read 114 81b13f30a
   read 110 7b654834a
+  read 112 b94882fb2
+  read 113 1106fe6c4
+  read 183 0d5d4a9c5
+  read 214 9037bee8f
+  read 198 3d8494045
+  read 206 a5f98af32
+  read 210 953b88f07
+  read 212 243051ed6
+  read 211 9c7c7431b
+CHANGE at cc0bf3f4c PHYSICS-AUDIT 1d: merge physics-cards-1c (the built plan and the seven cards) onto L40K's master 56047b34e
+    cub at nv_strip (len 150, wid 12): roll at 21.4 s; before it: max |cross| 0.9 m, past an end -5.6 m, off the strip's surface 0.0 s; then LIFTOFF (airborne); 0.0 LINEUP 15.3 STOP 15.3 HOLD 17.3 LINEUP 17.3 STOP 17.3 HOLD 19.4 LINEUP 19.4 STOP 19.4 HOLD 21.4 ROLL 32.4 LIFTOFF; backtrack,pivot,committed-takeoff
+ -> (none)
+    (none)
+ -> cub at nv_strip (len 150, wid 12): roll at 21.4 s; before it: max |cross| 0.9 m, past an end -5.6 m, off the strip's surface 0.0 s; then LIFTOFF (airborne); 0.0 LINEUP 15.3 STOP 15.3 HOLD 17.3 LINEUP 17.3 STOP 17.4 HOLD 19.4 LINEUP 19.4 STOP 19.4 HOLD 21.4 ROLL 32.4 LIFTOFF; backtrack,pivot,committed-takeoff
+CHANGE at 107e6a8c0 train L40N: merge origin/claude/ready/slope-fix
+    cub at nv_strip (len 150, wid 12): roll at 21.4 s; before it: max |cross| 0.9 m, past an end -5.6 m, off the strip's surface 0.0 s; then LIFTOFF (airborne); 0.0 LINEUP 15.3 STOP 15.3 HOLD 17.3 LINEUP 17.3 STOP 17.4 HOLD 19.4 LINEUP 19.4 STOP 19.4 HOLD 21.4 ROLL 32.4 LIFTOFF; backtrack,pivot,committed-takeoff
+ -> (none)
+    (none)
+ -> cub at nv_strip (len 150, wid 12): roll at 21.4 s; before it: max |cross| 1.5 m, past an end -5.5 m, off the strip's surface 0.0 s; then LIFTOFF (airborne); 0.0 LINEUP 15.3 STOP 15.3 HOLD 17.3 LINEUP 17.3 STOP 17.4 HOLD 19.4 LINEUP 19.4 STOP 19.4 HOLD 21.4 ROLL 32.8 LIFTOFF; backtrack,pivot,committed-takeoff
+CHANGE at 66fc5e254 train L40T: merge origin/claude/ready/ws076-tailwheel-model
+    cub at nv_strip (len 150, wid 12): roll at 21.4 s; before it: max |cross| 1.5 m, past an end -5.5 m, off the strip's surface 0.0 s; then LIFTOFF (airborne); 0.0 LINEUP 15.3 STOP 15.3 HOLD 17.3 LINEUP 17.3 STOP 17.4 HOLD 19.4 LINEUP 19.4 STOP 19.4 HOLD 21.4 ROLL 32.8 LIFTOFF; backtrack,pivot,committed-takeoff
+ -> (none)
+    (none)
+ -> cub at nv_strip (len 150, wid 12): roll at 21.4 s; before it: max |cross| 1.5 m, past an end -5.4 m, off the strip's surface 0.0 s; then LIFTOFF (airborne); 0.0 LINEUP 15.2 STOP 15.3 HOLD 17.3 LINEUP 17.3 STOP 17.3 HOLD 19.3 LINEUP 19.3 STOP 19.4 HOLD 21.4 ROLL 32.9 LIFTOFF; backtrack,pivot,committed-takeoff
+CHANGE at 50b258b96 Merge remote-tracking branch 'origin/claude/ready/scenery-ship-30' into HEAD
+    cub at nv_strip (len 150, wid 12): roll at 21.4 s; before it: max |cross| 1.5 m, past an end -5.4 m, off the strip's surface 0.0 s; then LIFTOFF (airborne); 0.0 LINEUP 15.2 STOP 15.3 HOLD 17.3 LINEUP 17.3 STOP 17.3 HOLD 19.3 LINEUP 19.3 STOP 19.4 HOLD 21.4 ROLL 32.9 LIFTOFF; backtrack,pivot,committed-takeoff
+ -> (none)
+    (none)
+ -> cub at nv_strip (len 150, wid 6): roll at 21.8 s; before it: max |cross| 1.8 m, past an end -5.8 m, off the strip's surface 21.8 s; then LIFTOFF (airborne); 0.0 LINEUP 15.6 STOP 15.6 HOLD 17.7 LINEUP 17.7 STOP 17.7 HOLD 19.7 LINEUP 19.7 STOP 19.7 HOLD 21.8 ROLL 33.1 LIFTOFF; backtrack,pivot,committed-takeoff
+CHANGE at 81b13f30a train L40U: merge claude/ready/green-6 (MASTER-GREEN, 9a9b78629 on 0fde9d243)
+    cub at nv_strip (len 150, wid 6): roll at 21.8 s; before it: max |cross| 1.8 m, past an end -5.8 m, off the strip's surface 21.8 s; then LIFTOFF (airborne); 0.0 LINEUP 15.6 STOP 15.6 HOLD 17.7 LINEUP 17.7 STOP 17.7 HOLD 19.7 LINEUP 19.7 STOP 19.7 HOLD 21.8 ROLL 33.1 LIFTOFF; backtrack,pivot,committed-takeoff
+ -> (none)
+    (none)
+ -> cub at nv_strip (len 150, wid 6): roll at 21.9 s; before it: max |cross| 1.9 m, past an end -5.7 m, off the strip's surface 21.9 s; then LIFTOFF (airborne); 0.0 LINEUP 15.8 STOP 15.8 HOLD 17.8 LINEUP 17.9 STOP 17.9 HOLD 19.9 LINEUP 19.9 STOP 19.9 HOLD 21.9 ROLL 33.4 LIFTOFF; backtrack,pivot,committed-takeoff
+CHANGE at 9c7c7431b L40V: merge train/L40V (ws109-final-2 + gear-taxi-a-1, pilotpage-legs-1, pilotpage-rig-1/-2) onto master 6da3b781f
+    cub at nv_strip (len 150, wid 6): roll at 21.9 s; before it: max |cross| 1.9 m, past an end -5.7 m, off the strip's surface 21.9 s; then LIFTOFF (airborne); 0.0 LINEUP 15.8 STOP 15.8 HOLD 17.8 LINEUP 17.9 STOP 17.9 HOLD 19.9 LINEUP 19.9 STOP 19.9 HOLD 21.9 ROLL 33.4 LIFTOFF; backtrack,pivot,committed-takeoff
+ -> (none)
+    (none)
+ -> cub at nv_strip (len 150, wid 6): roll at 21.9 s; before it: max |cross| 1.9 m, past an end -5.7 m, off the strip's surface 21.9 s; then LIFTOFF (airborne); 0.0 LINEUP 15.8 STOP 15.8 HOLD 17.8 LINEUP 17.9 STOP 17.9 HOLD 19.9 LINEUP 19.9 STOP 19.9 HOLD 21.9 ROLL 33.1 LIFTOFF; backtrack,pivot,committed-takeoff
+FINAL f22e53e36
+cub at nv_strip (len 150, wid 6): roll at 21.9 s; before it: max |cross| 1.9 m, past an end -5.7 m, off the strip's surface 21.9 s; then LIFTOFF (airborne); 0.0 LINEUP 15.8 STOP 15.8 HOLD 17.8 LINEUP 17.9 STOP 17.9 HOLD 19.9 LINEUP 19.9 STOP 19.9 HOLD 21.9 ROLL 33.1 LIFTOFF; backtrack,pivot,committed-takeoff
+
+=== CMD exit=0 2026-12-07T23:25:25Z

@@ -6,3 +6,4 @@ build 0
 cwd /workspace/wt-job-reds-walk-takeoff
 cmd:
 git fetch --unshallow origin || true; git fetch origin master; git worktree add --detach ../wt-takeoff 56047b34e; WALK_OUT=ci/reds-walk-takeoff/walk_out node flyDiy/tools/reds_walk/digest_walk.js ../wt-takeoff 56047b34e f22e53e36 takeoff -- node tools/pilot_one_turnaround.js cub
+end 2026-12-07T23:25:25Z

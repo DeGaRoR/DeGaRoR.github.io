@@ -1,0 +1,1 @@
+cub at nv_strip (len 150, wid 6): roll at 21.9 s; before it: max |cross| 1.9 m, past an end -5.7 m, off the strip's surface 21.9 s; then LIFTOFF (airborne); 0.0 LINEUP 15.8 STOP 15.8 HOLD 17.8 LINEUP 17.9 STOP 17.9 HOLD 19.9 LINEUP 19.9 STOP 19.9 HOLD 21.9 ROLL 33.1 LIFTOFF; backtrack,pivot,committed-takeoff
