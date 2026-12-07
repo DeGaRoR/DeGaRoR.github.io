@@ -606,6 +606,7 @@ const MANIFEST = {
               // layers' copy into the arrays (ground_lib.js: no canvas); before every consumer, the world pack's lot_tex.js too
               'ground_tex.js', 'ktx2.js', 'ktx2_twins.js', 'ground_lib.js',   // ktx2.js (AS3, G917): the KTX2 path GROUND_LIB and propTexture take first (the loader itself is lazy, below); ktx2_twins.js the plain maps' twins (tools/ktx2_twins.js)
               'site_ground.js',
+              'ground_v2.js',   // WS-216: the ground v2 program's stages (dormant: ?ground=v2s0), spliced by the splat's make()
               'splat_ground.js',   // the splat: the arrays, the GLSL, F8's handle
               'ground_material_cache.js', // opt-in split material/lighting integration
               'rock_ring_core.js', 'rock_ring.js',   // ROCK-STUDY: the island's rock as geometry round the eye (the worker's law, the ring)

@@ -96,7 +96,7 @@ const RATCHET = { near: 12, outer: 14, patch: 15, max: 16 };
 function loadRecipe() { delete require.cache[require.resolve('../src/core/28b_ground_fields.js')]; return require('../src/core/28b_ground_fields.js'); }
 // run splat_ground.js against a stub THREE / document / manifest and take the
 // strings make() returns: the shader text the game compiles, not a regex over the file
-function spliceOf(G, srcText, lib) {
+function spliceOf(G, srcText, lib, search, opts) {
   const V4 = class { constructor(x = 0, y = 0, z = 0, w = 0) { this.x = x; this.y = y; this.z = z; this.w = w; } set(x, y, z, w) { this.x = x; this.y = y; this.z = z; this.w = w; return this; } };
   const THREE = {
     Vector4: V4, Vector2: class { constructor(x = 0, y = 0) { this.x = x; this.y = y; } set(x, y) { this.x = x; this.y = y; return this; } },
@@ -107,10 +107,12 @@ function spliceOf(G, srcText, lib) {
   const SETS = lib.map(([key, metres]) => ({ key, metres, px: 512, mean: [0.2, 0.2, 0.2], get diff() { return img(); }, get nor() { return img(); }, get height() { return img(); } }));
   const ctx = { GROUND_FIELDS: G, SPLAT_TEX_SETS: SETS, THREE, console, Promise, Uint8Array, Math, JSON, Object, Array,
     document: { createElement: () => ({ getContext: () => ({ drawImage() {}, getImageData: () => ({ data: new Uint8Array(4) }) }) }) },
-    localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, location: { search: '' } };
+    localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, location: { search: search || '' } };
   ctx.window = ctx;
+  // WS-216: the ground v2 program's stages ride the splat's make() (build.js MANIFEST: ground_v2.js before splat_ground.js)
+  { const v2p = path.join(ROOT, 'src', 'viewer', 'ground_v2.js'); if (fs.existsSync(v2p)) vm.runInNewContext(fs.readFileSync(v2p, 'utf8'), ctx, { filename: 'ground_v2.js' }); }
   vm.runInNewContext(srcText, ctx, { filename: 'splat_ground.js' });
-  return ctx.SPLAT_GROUND.make({}, null);
+  return ctx.SPLAT_GROUND.make({}, null, opts);
 }
 
 // ---- 1. THE RECIPE'S SHAPE ----------------------------------------------------
@@ -455,6 +457,38 @@ function checkShader(G, splice, quiet) {
   return out.every(x => x[0]);
 }
 
+// ---- 3b. THE GROUND v2 PROGRAM (WS-216, ground_v2.js): the splat's shader rules on its text, its dormancy, its uniforms --
+// S0 = a 2 x 2 code kernel, a per-code plain colour table, ONE set's hex grain (3 taps), no normal array. The rules are the
+// splat's own (ANGLE / D3D): implicit texture() on the array, no local arrays (indexable temps), no loop, few fetch sites,
+// no `out` parameter, the colour decoded in the shader; and the stage is DORMANT (no URL, no strip: the splat as it was).
+function checkV2(splice, splice0, quiet) {
+  const out = []; const say = (ok, line) => { out.push([ok, line]); return ok; };
+  const tx = (splice.v2Common || '') + (splice.v2Map || '');
+  say(tx.length > 2000 && /v2Ground\(/.test(splice.v2Map || ''), 'v2: the S0 text is spliced by the splat (v2Common + v2Map, the map calls v2Ground)');
+  say(!/textureGrad\s*\(|textureLod\s*\(/.test(tx), 'v2: no textureGrad / textureLod (fxc internal error on a sampler2DArray)');
+  say(/uniform highp sampler2DArray uSplat;/.test(tx), 'v2: the colour array declared highp sampler2DArray');
+  say(!/uSplatN/.test(tx), 'v2 S0: no normal array (uSplatN neither declared nor read - one sampler fewer than lean)');
+  const nT = (tx.match(/\btexture\(uSplat,/g) || []).length;
+  say(nT >= 1 && nT <= 3, `v2: the array's fetch sites ${nT} (3 at most - the hex corners, the first the plain tile's too: fxc inlines every one)`);
+  say((tx.match(/\btexelFetch\(/g) || []).length === 1, 'v2: the code grid read at ONE texelFetch site (v2CodeAt, 1-4 calls)');
+  say(!/\b(for|while)\s*\(/.test(tx), 'v2 S0: no loop at all');
+  { const body = tx.replace(/^\s*uniform [^;]*;/gm, '');
+    say(!/\b(float|int|bool|vec[234]|ivec[234]|mat[234]|Smp)\s+\w+\s*\[/.test(body), 'v2: no local or global arrays outside the uniforms (indexable temps spill to memory on D3D)'); }
+  say(!/\(\s*[^()]*\b(out|inout)\s+\w+/.test(tx), 'v2: no out / inout parameter');
+  say(/sRGBTransferEOTF\(/.test(tx), 'v2: the colour decoded in the shader (no sRGB array upload, GL 1281)');
+  { const decl = []; for (const m of tx.matchAll(/^\s*uniform\s+(?:highp\s+|mediump\s+)?\w+\s+([^;]+);/gm)) for (const nm of m[1].split(',')) decl.push(nm.trim().replace(/\[.*$/, ''));
+    const miss = decl.filter(n => !(n in splice.uniforms));
+    say(decl.length >= 10 && !miss.length, `v2: every uniform it declares is in the ground's one uniforms object (G1531) - ${decl.length} declared${miss.length ? ', missing ' + miss.join(' ') : ''}`); }
+  { const U = splice.uniforms; const ok = U.uV2Col && U.uV2Col.value.length === 17 && U.uV2Set && U.uV2Set.value.length === 17 && U.uV2K;
+    say(!!ok, 'v2: the colour table and set rows are 17 wide (the splat NCODE: the bank rides slot 1)'); }
+  say(splice0.api.v2() === -1 && !/:v2s/.test(splice0.api.stripKey()), 'v2 DORMANT: no ?ground=, no strip - the splat as it was (stage -1, the key unchanged)');
+  say(splice.api.v2() === 0 && /:v2s0/.test(splice.api.stripKey()) && splice.api.plain() === false, 'v2: ?ground=v2s0 draws S0 (stage 0, keyed :v2s0, never the plain ground under it)');
+  { const rw = fs.readFileSync(path.join(ROOT, 'src/viewer/render_world.js'), 'utf8');
+    say(/V2T \? SP\.v2Common/.test(rw) && /V2T \? SP\.v2Map : SP\.glslMap/.test(rw) && /if \(SP && !V2T\) sh\.fragmentShader/.test(rw), 'render_world splices v2\'s text in the splat\'s place (common, map under the apron skip; no normal / roughness splice)'); }
+  if (!quiet) for (const [ok, line] of out) verdict(ok, line);
+  return out.every(x => x[0]);
+}
+
 // ---- 1c. A MINERAL SET KEEPS ITS HUE ----------------------------------------
 // (2026-09-23, the user on a shot of the Jumbo Mine: "the rock assets have been
 // fully colored green and they look real bad ... revert at least for this
@@ -673,6 +707,15 @@ async function checkGPU() {
       };
       verdict(!checkShader(g2, sp, true), 'the puddle field as it was - tiled every 133 m, 13 % open water - is caught');
     }
+    { const v0 = spliceOf(G, splatSrc, G.RECIPE.library), v1 = spliceOf(G, splatSrc, G.RECIPE.library, '?ground=v2s0', { plain: true });
+      const bv = (a, b) => { const s2 = Object.assign({}, v1); s2.v2Common = v1.v2Common.replace(a, b); return s2; };
+      verdict(checkV2(v1, v0, true), 'v2: the tree as it stands passes 3b (stage 0 under ?ground=v2s0, plain asked)');
+      verdict(!checkV2(bv('vec4 c1 = texture(uSplat,', 'vec4 c1 = textureLod(uSplat,'), v0, true), 'v2: a textureLod on the array is caught');
+      verdict(!checkV2(bv('  int gV2k0 = -1,', '  float gV2w[4];\n  int gV2k0 = -1,'), v0, true), 'v2: a local array is caught');
+      verdict(!checkV2(bv('  int v2CodeAt(', '  float v2Loop(){ float a = 0.0; for (int i = 0; i < 4; i++) a += 1.0; return a; }\n  int v2CodeAt('), v0, true), 'v2: a loop is caught');
+      verdict(!checkV2(bv('uniform highp sampler2DArray uSplat;', 'uniform highp sampler2DArray uSplat, uSplatN;'), v0, true), 'v2: the normal array back in S0 is caught');
+      verdict(!checkV2(bv('  uniform vec4 uV2K;', '  uniform vec4 uV2K, uV2Ghost;'), v0, true), 'v2: a uniform the ground\'s uniforms object lacks is caught');
+      verdict(!checkV2(v1, v1, true), 'v2: a stage drawn with no ?ground= (not dormant) is caught'); }
     verdict(checkRecipe(G, splatSrc, true) && checkManifest(G, manifest, ROOT, true) && checkShader(G, sp, true), 'the tree as it stands passes all three');
     console.log(`GATE SPLAT (selftest): ${fails ? 'FAIL' : 'PASS'}`); process.exit(fails ? 1 : 0);
   }
@@ -685,6 +728,10 @@ async function checkGPU() {
   console.log('3. THE SHADER\'S RULES (the GLSL splat_ground.js splices)');
   let sp = null; try { sp = spliceOf(G, splatSrc, G.RECIPE.library); } catch (e) { verdict(false, 'splat_ground.js runs against the stub: ' + e.message); }
   if (sp) checkShader(G, sp, false);
+  console.log('3b. THE GROUND v2 PROGRAM (ground_v2.js, WS-216: the splat\'s rules on its text, dormant)');
+  { let v0 = null, v1 = null; try { v0 = spliceOf(G, splatSrc, G.RECIPE.library); v1 = spliceOf(G, splatSrc, G.RECIPE.library, '?ground=v2s0', { plain: true }); }
+    catch (e) { verdict(false, 'v2: splat_ground.js + ground_v2.js run against the stub: ' + e.message); }
+    if (v0 && v1) checkV2(v1, v0, false); }
   if (process.argv.includes('--gpu')) { console.log('4. --gpu: the census and the fxc probe (Chrome)'); await checkGPU(); }
   else console.log('4. (--gpu not asked: the sampler census on Jolene and the fxc probe need Chrome; node tools/_splat_check.js --gpu)');
   console.log(`GATE SPLAT: ${fails ? 'FAIL' : 'PASS'}`);
