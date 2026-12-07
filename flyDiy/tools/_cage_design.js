@@ -1135,6 +1135,17 @@ function iconBrake(mode) {
   if (mode === 3) paths.push(cal(32, 29));
   return { vb: '0 0 64 40', paths };
 }
+// WS-240: HOW THE BRAKES ARE WORKED - a rudder pedal with the toe (0) or the heel (1) pressing, or a hand lever (2); and
+// WHAT CARRIES THE FORCE - a hydraulic line with its drop (0), a cable over its pulley (1)
+function iconBrakeCtl(mode) {
+  const dot = (x, y) => ({ d: 'M' + P2(x - 2.4, y) + ' a2.4 2.4 0 1 0 4.8 0 a2.4 2.4 0 1 0 -4.8 0 Z' });
+  if (mode === 2) return { vb: '0 0 64 40', paths: [{ d: 'M22 34 L42 34', w: 1 }, { d: 'M30 34 L40 9', w: 2.4 }, { d: 'M37.5 7 L44 10', w: 3.4 }, dot(30, 34)] };
+  return { vb: '0 0 64 40', paths: [{ d: 'M24 34 L44 34', w: 1 }, { d: 'M30 34 L36 8 L42 9 L36 34', w: 1.6 }, mode === 1 ? dot(33, 30) : dot(38, 12)] };
+}
+function iconBrakeLine(mode) {
+  if (mode === 1) return { vb: '0 0 64 40', paths: [{ d: 'M26 14 a6 6 0 1 0 0.1 0', w: 1.2 }, { d: 'M8 8 L26 8 M32 14 L32 34 L56 34', w: 1.2 }] };
+  return { vb: '0 0 64 40', paths: [{ d: 'M8 12 L46 12 Q52 12 52 18 L52 34', w: 3 }, { d: 'M30 20 Q26 26 30 28 Q34 26 30 20 Z', w: 1 }] };
+}
 // THE CARCASS in section, as the tyre meets the ground: a standard tyre, the
 // tundra's fat round balloon, a slim one — each round its rim
 function iconCarcass(mode) {
@@ -2289,6 +2300,21 @@ const DESIGN_ROWS = [
         void drum;
         return { value: i, label, icon: iconBrake(i), note: R ? note + ' - ' + R.kg + ' kg, ' + R.perWheelN + ' N a wheel' : note,
                  writes: { cage: { brkHold: i } } }; }) },
+  // WS-240 (the user via A0 + * Planes, 7 Dec): the two rows beside the brakes' hold, their tiles shown once a brake is
+  // chosen (the torque behind each is * Planes' physics; its ratings estimated until sourced)
+  { key: 'brakeCtlT', label: 'Brake control', kind: 'discriminator',
+    group: 'undercarriage', status: 'live', slot: true, twin: ['brkCtl'], when: P => +P.brkHold > 0,
+    help: 'how the brakes are worked: toe or heel brakes hold each main on its own (steering by brake), a hand lever holds both together',
+    read: P => Math.round(P.brkCtl || 0),
+    options: [['Toe brakes', 'on top of the rudder pedals: each main on its own', 0], ['Heel brakes', 'pedals under the heels: each main on its own - the J-3, the Tiger Moth', 1],
+              ['Hand lever', 'one lever, both wheels together, no differential: ultralights, sailplanes', 2]]
+      .map(([label, note, i]) => ({ value: i, label, icon: iconBrakeCtl(i), note, writes: { cage: { brkCtl: i } } })) },
+  { key: 'brakeLineT', label: 'Brake line', kind: 'discriminator',
+    group: 'undercarriage', status: 'live', slot: true, twin: ['brkLine'], when: P => +P.brkHold > 0,
+    help: 'what carries the force to the brake: hydraulic is firm and quick, a cable gives less at full force and comes on softer',
+    read: P => Math.round(P.brkLine || 0),
+    options: [['Hydraulic', 'a master cylinder and a line: firm and quick', 0], ['Cable', 'a cable and its pulleys: less torque at full force, softer and slower', 1]]
+      .map(([label, note, i]) => ({ value: i, label, icon: iconBrakeLine(i), note, writes: { cage: { brkLine: i } } })) },
   { key: 'carcassT', label: 'Tyre carcass', kind: 'discriminator',
     group: 'undercarriage', status: 'live', slot: true, twin: ['whProfile'],
     read: P => Math.round(P.whProfile || 0),

@@ -156,6 +156,27 @@ check(STATIONS.length >= 1, 'the default bench has no gear stations');
         !keysOf(wheels).includes('s2R'), 'WS-236: the third wheel\'s section holds its diameter, its own wheel rows, its ski, its fold, its short leg', third ? '' : 'no parts table');
 }
 
+// WS-240 (the user via A0 + * Planes, 7 Dec): THE BRAKE CONTROL AND THE BRAKE LINE beside the brakes' hold - absent at toe
+// brakes on hydraulic lines (no key in the defaults, no saved build moves), shown only once a brake is chosen, filed in
+// the wheels' rim group next to brkHold, each with its design tile (the tile writes its own row only)
+{
+  const R = k => GP.WHEEL_ROWS.find(r => r[0] === k), opt = r => r && r[r.length - 1];
+  const ctl = R('brkCtl'), line = R('brkLine');
+  check(ctl && line && ctl[2] === 0 && ctl[3] === 2 && line[2] === 0 && line[3] === 1 && ctl[5].length === 3 && line[5].length === 2,
+        'WS-240: brkCtl (toe / heel / hand lever) and brkLine (hydraulic / cable) are gear-page rows');
+  check(!('brkCtl' in P0) && !('brkLine' in P0) && opt(ctl).absent === 0 && opt(line).absent === 0,
+        'WS-240: both ABSENT at their default (toe, hydraulic) - no key in the defaults');
+  check([ctl, line].every(r => !opt(r).when({ brkHold: 0 }) && opt(r).when({ brkHold: 2 })),
+        'WS-240: both shown only once a brake is chosen (brkHold > 0)');
+  const PARTS = require(path.join(__dirname, '_cage_parts.js'));
+  const rim = (PARTS.partByKey.wheels.groups.find(g => g[0] === 'rim') || [0, []])[1];
+  check(rim.indexOf('brkCtl') === rim.indexOf('brkHold') + 1 && rim.indexOf('brkLine') === rim.indexOf('brkHold') + 2,
+        'WS-240: filed beside brkHold in the wheels\' rim group', JSON.stringify(rim));
+  const DSRC = fs.readFileSync(path.join(__dirname, '_cage_design.js'), 'utf8');
+  check(/key: 'brakeCtlT'[\s\S]{0,200}twin: \['brkCtl'\], when: P => \+P\.brkHold > 0/.test(DSRC) && /key: 'brakeLineT'[\s\S]{0,200}twin: \['brkLine'\], when: P => \+P\.brkHold > 0/.test(DSRC) &&
+        /writes: \{ cage: \{ brkCtl: i \} \}/.test(DSRC) && /writes: \{ cage: \{ brkLine: i \} \}/.test(DSRC),
+        'WS-240: the design tiles brakeCtlT / brakeLineT - their own row each, shown once a brake is chosen');
+}
 
 // build ONE leg of a named family at a station, with its wheel on it
 function buildLeg(legKind, opt) {

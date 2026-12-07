@@ -206,6 +206,13 @@ const WHEEL_ROWS = [
   ['whValve', 'valve stem', 0, 1, 1, notCycle],
   ['whBrake', 'brake type', 0, 2, 1, ['disc', 'drum', 'car drum (inside the rim)'], notCycle],
   ['brkHold', 'brakes (hold, mass)', 0, 4, 1, ['as it was', 'heel drums', 'single-caliper discs', 'double-caliper discs', 'sailplane wheel drum']],
+  // WS-240 (the user via A0 + * Planes, 7 Dec: a pro brake model, a model per option): HOW the brakes are worked and WHAT
+  // carries the force - shown once a brake is chosen (brkHold > 0), absent = toe brakes on hydraulic lines (no key, no saved
+  // build moves). The join (* Planes, WS-240) writes spec.gear.brakeCtl ('heel' | 'hand') and spec.gear.brakeLine ('cable')
+  ['brkCtl', 'brake control', 0, 2, 1, ['toe brakes (each main on its own)', 'heel brakes (each main on its own)', 'hand lever (both together, no differential)'],
+    { when: P => +P.brkHold > 0, absent: 0 }],
+  ['brkLine', 'brake line', 0, 1, 1, ['hydraulic', 'cable / mechanical (less torque at full force, softer and slower)'],
+    { when: P => +P.brkHold > 0, absent: 0 }],
   // CAR-3 (WHEEL-TEX): the tyres' and rims' own PBR maps - the tread, the sidewall's lettering, the wear and the dirt
   // (absent = the plain materials); the pattern (auto: a car all-season, an aeroplane ribbed) and the dirt. Not on the
   // bicycle wheel (wheelCycle draws its own)

@@ -1258,7 +1258,7 @@ const CAGE_PARTS = [
       // the radii, one per station — the wheel's own size, filed with the wheel
       ['size', ['s1R']],   // (WS-236: s2R, the third wheel's diameter, is in the third wheel's own section)
       ['carcass', ['whProfile', 'whSlick', 'whBulge', 'whRibs']],
-      ['rim', ['whRim', 'whRimD', 'whWide', 'whBolts', 'whCap', 'whValve', 'whBrake', 'brkHold', 'whTex', 'whTexPat', 'whTexDirt']],
+      ['rim', ['whRim', 'whRimD', 'whWide', 'whBolts', 'whCap', 'whValve', 'whBrake', 'brkHold', 'brkCtl', 'brkLine', 'whTex', 'whTexPat', 'whTexDirt']],
       ['boom wheels outboard', ['twBoomOut']],   // CAR-4
       ['V tip wheels', ['vtWheels', 'vtD', 'vtWide', 'vtFork', 'vtCastor', 'vtBar', 'vtBarAt']],   // LAZAIR: under a V hung down (LAZAIR-TWIN: its bar)
       ['fairing build', ['fairCons']],
