@@ -51,3 +51,9 @@
 [run_gates] 1/20 jobs done · running AFB0220 93 s, CANDIDATES 93 s, AUDIO 93 s
 [run_gates] 1/20 jobs done · running AFB0220 123 s, CANDIDATES 123 s, AUDIO 123 s
 [run_gates] 1/20 jobs done · running AFB0220 153 s, CANDIDATES 153 s, AUDIO 153 s
+[run_gates] 1/20 jobs done · running AFB0220 183 s, CANDIDATES 183 s, AUDIO 183 s
+[run_gates] 2/20 jobs done · running AFB0220 213 s, CANDIDATES 213 s, BIPLANE 1 s
+[run_gates] 3/20 jobs done · running AFB0220 243 s, BIPLANE 31 s, CLOCKBAKE 8 s
+[run_gates] 3/20 jobs done · running AFB0220 273 s, BIPLANE 61 s, CLOCKBAKE 38 s
+[run_gates] 4/20 jobs done · running AFB0220 303 s, CLOCKBAKE 68 s, BENCHTIME 12 s
+[run_gates] 4/20 jobs done · running AFB0220 333 s, CLOCKBAKE 98 s, BENCHTIME 42 s
