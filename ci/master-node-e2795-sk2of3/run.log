@@ -1,0 +1,598 @@
+===== BATCH batch_00 2026-12-07T20:54:03Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=ACCEPT,AIDS,ANIMOTION,ARCHETYPES,ATMO,AUDIOENG,BEACON,BIOME,BLUEPRINT,BOOTLIFT,BUILT,CAGEFIT,CARS,CGBAND,CITYHOST,CLOCK,CLOUDGHOST,CONTACT,COOL,COVERIDLE
+[run_gates] 0/23 jobs done · running BOOTLIFT 30 s, ARCHETYPES/0 30 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 60 s, ARCHETYPES/0 60 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 90 s, ARCHETYPES/0 90 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 120 s, ARCHETYPES/0 120 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 150 s, ARCHETYPES/0 150 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 180 s, ARCHETYPES/0 180 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 210 s, ARCHETYPES/0 210 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 240 s, ARCHETYPES/0 240 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 270 s, ARCHETYPES/0 270 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 300 s, ARCHETYPES/0 300 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 330 s, ARCHETYPES/0 330 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 360 s, ARCHETYPES/0 360 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 390 s, ARCHETYPES/0 390 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 420 s, ARCHETYPES/0 420 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 450 s, ARCHETYPES/0 450 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 480 s, ARCHETYPES/0 480 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 510 s, ARCHETYPES/0 510 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 541 s, ARCHETYPES/0 541 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 571 s, ARCHETYPES/0 571 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 601 s, ARCHETYPES/0 601 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 631 s, ARCHETYPES/0 631 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 661 s, ARCHETYPES/0 661 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 691 s, ARCHETYPES/0 691 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 721 s, ARCHETYPES/0 721 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 751 s, ARCHETYPES/0 751 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 781 s, ARCHETYPES/0 781 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 811 s, ARCHETYPES/0 811 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 841 s, ARCHETYPES/0 841 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 871 s, ARCHETYPES/0 871 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 901 s, ARCHETYPES/0 901 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 931 s, ARCHETYPES/0 931 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 961 s, ARCHETYPES/0 961 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 991 s, ARCHETYPES/0 991 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 1021 s, ARCHETYPES/0 1021 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 1051 s, ARCHETYPES/0 1051 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 1081 s, ARCHETYPES/0 1081 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 1111 s, ARCHETYPES/0 1111 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 1141 s, ARCHETYPES/0 1141 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 1171 s, ARCHETYPES/0 1171 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 1201 s, ARCHETYPES/0 1201 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 1231 s, ARCHETYPES/0 1231 s
+[run_gates] 0/23 jobs done · running BOOTLIFT 1261 s, ARCHETYPES/0 1261 s
+[run_gates] 1/23 jobs done · running BOOTLIFT 1291 s, ARCHETYPES/1 24 s
+[run_gates] 1/23 jobs done · running BOOTLIFT 1321 s, ARCHETYPES/1 54 s
+[run_gates] 1/23 jobs done · running BOOTLIFT 1351 s, ARCHETYPES/1 84 s
+[run_gates] 1/23 jobs done · running BOOTLIFT 1381 s, ARCHETYPES/1 114 s
+[run_gates] 1/23 jobs done · running BOOTLIFT 1411 s, ARCHETYPES/1 144 s
+[run_gates] 1/23 jobs done · running BOOTLIFT 1441 s, ARCHETYPES/1 174 s
+[run_gates] 1/23 jobs done · running BOOTLIFT 1471 s, ARCHETYPES/1 204 s
+[run_gates] 1/23 jobs done · running BOOTLIFT 1501 s, ARCHETYPES/1 234 s
+[run_gates] 1/23 jobs done · running BOOTLIFT 1531 s, ARCHETYPES/1 264 s
+[run_gates] 1/23 jobs done · running BOOTLIFT 1561 s, ARCHETYPES/1 294 s
+[run_gates] 1/23 jobs done · running BOOTLIFT 1592 s, ARCHETYPES/1 324 s
+[run_gates] 1/23 jobs done · running BOOTLIFT 1622 s, ARCHETYPES/1 354 s
+[run_gates] 1/23 jobs done · running BOOTLIFT 1652 s, ARCHETYPES/1 384 s
+[run_gates] 1/23 jobs done · running BOOTLIFT 1682 s, ARCHETYPES/1 414 s
+[run_gates] 1/23 jobs done · running BOOTLIFT 1712 s, ARCHETYPES/1 444 s
+[run_gates] 1/23 jobs done · running BOOTLIFT 1742 s, ARCHETYPES/1 474 s
+[run_gates] 2/23 jobs done · running ARCHETYPES/1 504 s, ARCHETYPES/2 4 s, ARCHETYPES/3 4 s
+[run_gates] 2/23 jobs done · running ARCHETYPES/1 534 s, ARCHETYPES/2 34 s, ARCHETYPES/3 34 s
+[run_gates] 2/23 jobs done · running ARCHETYPES/1 564 s, ARCHETYPES/2 64 s, ARCHETYPES/3 64 s
+[run_gates] 2/23 jobs done · running ARCHETYPES/1 594 s, ARCHETYPES/2 94 s, ARCHETYPES/3 94 s
+[run_gates] 2/23 jobs done · running ARCHETYPES/1 624 s, ARCHETYPES/2 124 s, ARCHETYPES/3 124 s
+[run_gates] 2/23 jobs done · running ARCHETYPES/1 655 s, ARCHETYPES/2 154 s, ARCHETYPES/3 154 s
+[run_gates] 2/23 jobs done · running ARCHETYPES/1 685 s, ARCHETYPES/2 184 s, ARCHETYPES/3 184 s
+[run_gates] 2/23 jobs done · running ARCHETYPES/1 715 s, ARCHETYPES/2 214 s, ARCHETYPES/3 214 s
+[run_gates] 2/23 jobs done · running ARCHETYPES/1 745 s, ARCHETYPES/2 244 s, ARCHETYPES/3 244 s
+[run_gates] 2/23 jobs done · running ARCHETYPES/1 775 s, ARCHETYPES/2 274 s, ARCHETYPES/3 274 s
+[run_gates] 2/23 jobs done · running ARCHETYPES/1 805 s, ARCHETYPES/2 304 s, ARCHETYPES/3 304 s
+[run_gates] 2/23 jobs done · running ARCHETYPES/1 835 s, ARCHETYPES/2 334 s, ARCHETYPES/3 334 s
+[run_gates] 2/23 jobs done · running ARCHETYPES/1 865 s, ARCHETYPES/2 364 s, ARCHETYPES/3 364 s
+[run_gates] 2/23 jobs done · running ARCHETYPES/1 895 s, ARCHETYPES/2 394 s, ARCHETYPES/3 394 s
+[run_gates] 2/23 jobs done · running ARCHETYPES/1 925 s, ARCHETYPES/2 424 s, ARCHETYPES/3 424 s
+[run_gates] 2/23 jobs done · running ARCHETYPES/1 955 s, ARCHETYPES/2 454 s, ARCHETYPES/3 454 s
+[run_gates] 2/23 jobs done · running ARCHETYPES/1 985 s, ARCHETYPES/2 484 s, ARCHETYPES/3 484 s
+[run_gates] 2/23 jobs done · running ARCHETYPES/1 1015 s, ARCHETYPES/2 514 s, ARCHETYPES/3 514 s
+[run_gates] 2/23 jobs done · running ARCHETYPES/1 1045 s, ARCHETYPES/2 544 s, ARCHETYPES/3 544 s
+[run_gates] 2/23 jobs done · running ARCHETYPES/1 1075 s, ARCHETYPES/2 574 s, ARCHETYPES/3 574 s
+[run_gates] 2/23 jobs done · running ARCHETYPES/1 1105 s, ARCHETYPES/2 604 s, ARCHETYPES/3 604 s
+[run_gates] 2/23 jobs done · running ARCHETYPES/1 1135 s, ARCHETYPES/2 634 s, ARCHETYPES/3 634 s
+[run_gates] 2/23 jobs done · running ARCHETYPES/1 1165 s, ARCHETYPES/2 664 s, ARCHETYPES/3 664 s
+[run_gates] 2/23 jobs done · running ARCHETYPES/1 1195 s, ARCHETYPES/2 694 s, ARCHETYPES/3 694 s
+[run_gates] 2/23 jobs done · running ARCHETYPES/1 1225 s, ARCHETYPES/2 724 s, ARCHETYPES/3 724 s
+[run_gates] 2/23 jobs done · running ARCHETYPES/1 1255 s, ARCHETYPES/2 754 s, ARCHETYPES/3 754 s
+[run_gates] 2/23 jobs done · running ARCHETYPES/1 1285 s, ARCHETYPES/2 785 s, ARCHETYPES/3 785 s
+[run_gates] 2/23 jobs done · running ARCHETYPES/1 1315 s, ARCHETYPES/2 815 s, ARCHETYPES/3 815 s
+[run_gates] 2/23 jobs done · running ARCHETYPES/1 1345 s, ARCHETYPES/2 845 s, ARCHETYPES/3 845 s
+[run_gates] 3/23 jobs done · running ARCHETYPES/2 875 s, ARCHETYPES/3 875 s, COOL 20 s
+[run_gates] 3/23 jobs done · running ARCHETYPES/2 905 s, ARCHETYPES/3 905 s, COOL 50 s
+[run_gates] 3/23 jobs done · running ARCHETYPES/2 935 s, ARCHETYPES/3 935 s, COOL 80 s
+[run_gates] 3/23 jobs done · running ARCHETYPES/2 965 s, ARCHETYPES/3 965 s, COOL 110 s
+[run_gates] 3/23 jobs done · running ARCHETYPES/2 995 s, ARCHETYPES/3 995 s, COOL 140 s
+[run_gates] 3/23 jobs done · running ARCHETYPES/2 1025 s, ARCHETYPES/3 1025 s, COOL 170 s
+[run_gates] 4/23 jobs done · running ARCHETYPES/2 1055 s, ARCHETYPES/3 1055 s, AUDIOENG 12 s
+[run_gates] 4/23 jobs done · running ARCHETYPES/2 1085 s, ARCHETYPES/3 1085 s, AUDIOENG 42 s
+[run_gates] 4/23 jobs done · running ARCHETYPES/2 1115 s, ARCHETYPES/3 1115 s, AUDIOENG 72 s
+[run_gates] 4/23 jobs done · running ARCHETYPES/2 1145 s, ARCHETYPES/3 1145 s, AUDIOENG 102 s
+[run_gates] 4/23 jobs done · running ARCHETYPES/2 1175 s, ARCHETYPES/3 1175 s, AUDIOENG 132 s
+[run_gates] 4/23 jobs done · running ARCHETYPES/2 1205 s, ARCHETYPES/3 1205 s, AUDIOENG 162 s
+[run_gates] 4/23 jobs done · running ARCHETYPES/2 1235 s, ARCHETYPES/3 1235 s, AUDIOENG 192 s
+[run_gates] 5/23 jobs done · running ARCHETYPES/2 1265 s, ARCHETYPES/3 1265 s, ACCEPT 16 s
+[run_gates] 5/23 jobs done · running ARCHETYPES/2 1295 s, ARCHETYPES/3 1295 s, ACCEPT 46 s
+[run_gates] 5/23 jobs done · running ARCHETYPES/2 1325 s, ARCHETYPES/3 1325 s, ACCEPT 76 s
+[run_gates] 5/23 jobs done · running ARCHETYPES/2 1355 s, ARCHETYPES/3 1355 s, ACCEPT 106 s
+[run_gates] 5/23 jobs done · running ARCHETYPES/2 1385 s, ARCHETYPES/3 1385 s, ACCEPT 136 s
+[run_gates] 5/23 jobs done · running ARCHETYPES/2 1415 s, ARCHETYPES/3 1415 s, ACCEPT 166 s
+[run_gates] 5/23 jobs done · running ARCHETYPES/2 1445 s, ARCHETYPES/3 1445 s, ACCEPT 196 s
+[run_gates] 5/23 jobs done · running ARCHETYPES/2 1475 s, ARCHETYPES/3 1475 s, ACCEPT 226 s
+[run_gates] 5/23 jobs done · running ARCHETYPES/2 1505 s, ARCHETYPES/3 1505 s, ACCEPT 256 s
+[run_gates] 5/23 jobs done · running ARCHETYPES/2 1535 s, ARCHETYPES/3 1535 s, ACCEPT 286 s
+[run_gates] 5/23 jobs done · running ARCHETYPES/2 1565 s, ARCHETYPES/3 1565 s, ACCEPT 316 s
+[run_gates] 5/23 jobs done · running ARCHETYPES/2 1595 s, ARCHETYPES/3 1595 s, ACCEPT 346 s
+[run_gates] 5/23 jobs done · running ARCHETYPES/2 1625 s, ARCHETYPES/3 1625 s, ACCEPT 376 s
+[run_gates] 5/23 jobs done · running ARCHETYPES/2 1655 s, ARCHETYPES/3 1655 s, ACCEPT 406 s
+[run_gates] 5/23 jobs done · running ARCHETYPES/2 1685 s, ARCHETYPES/3 1685 s, ACCEPT 436 s
+[run_gates] 5/23 jobs done · running ARCHETYPES/2 1715 s, ARCHETYPES/3 1715 s, ACCEPT 466 s
+[run_gates] 5/23 jobs done · running ARCHETYPES/2 1745 s, ARCHETYPES/3 1745 s, ACCEPT 497 s
+[run_gates] 5/23 jobs done · running ARCHETYPES/2 1775 s, ARCHETYPES/3 1775 s, ACCEPT 527 s
+[run_gates] 5/23 jobs done · running ARCHETYPES/2 1805 s, ARCHETYPES/3 1805 s, ACCEPT 557 s
+[run_gates] 5/23 jobs done · running ARCHETYPES/2 1835 s, ARCHETYPES/3 1835 s, ACCEPT 587 s
+[run_gates] 5/23 jobs done · running ARCHETYPES/2 1865 s, ARCHETYPES/3 1865 s, ACCEPT 617 s
+[run_gates] 6/23 jobs done · running ARCHETYPES/2 1896 s, ACCEPT 647 s, AIDS 3 s
+[run_gates] 6/23 jobs done · running ARCHETYPES/2 1926 s, ACCEPT 677 s, AIDS 33 s
+[run_gates] 6/23 jobs done · running ARCHETYPES/2 1956 s, ACCEPT 707 s, AIDS 64 s
+[run_gates] 7/23 jobs done · running ARCHETYPES/2 1986 s, ACCEPT 737 s, ANIMOTION 15 s
+=== COVERIDLE ===
+GATE COVERIDLE: PASS
+=== CLOCK ===
+780 checks
+GATE CLOCK: PASS
+=== ATMO ===
+  ok   the mist's forward peak is the key light's and goes with its disc (by day: the sun's, x 1)
+121 checks, 0 failed
+GATE ATMO: PASS
+=== CLOUDGHOST ===
+1. the source
+  ok   RP_GLSL: rpDepth, the plain read when off
+  ok   a ray off the screen last frame (the strip a turn brings in) is SKY: marched whole, hidden by this frame's depth test
+  ok   the second read: the point at that depth, moved by the eye
+  ok   the march reads its depth (tScene, the key) through rpDepth
+  ok   the composite's upsample weighs by the same depth
+  ok   RP_GLSL in the march and the composite
+  ok   the march and the composite share the uniforms
+  ok   draw(): last frame's matrix swapped in, then this frame's kept, before the march
+  ok   a mirror or a capture (not the main eye) reads the plain way
+  ok   a paused pass forgets the last frame
+  ok   only the same target size reprojects
+  ok   ?cldrp=0: as it was
+2. the measure (the box)
+  ok   the record tools/evidence/ws149_ghost.json
+  ok   dusk: measured
+  ok   dusk: the forest mist was live (the case the march stops in)
+  ok   dusk: a fast turn (3 deg a frame)
+  ok   dusk: with the fix the lag beside the silhouettes is 0.293 px (<= 1; turn 0.295 - hold 0.002)
+  ok   dusk: the fix off it was 1.588 px (turn 1.589 - hold 0.001; the defect the record cures)
+  ok   drizzle: measured
+  ok   drizzle: the forest mist was live (the case the march stops in)
+  ok   drizzle: a fast turn (3 deg a frame)
+  FAIL drizzle: with the fix the lag beside the silhouettes is 4.894 px (<= 1; turn 4.894 - hold 0)
+  ok   drizzle: the fix off it was 45.6 px (turn 45.6 - hold 0; the defect the record cures)
+GATE CLOUDGHOST: FAIL (22/23)
+(exit code 1)
+=== BOOTLIFT ===
+fly (264 s)
+  ok   fly: the screen lifted at compile (the chain still running: true)
+  ok   fly: Fly mid-chain - the roll-out landed (trip {"kind":"rollout","done":true,"ran":["craft","shedWarm","restore","frames"]})
+  ok   fly: the world drawn after the roll-out (60 renders in 60 frames)
+  ok   fly: a reveal marked (2)
+  ok   fly: no roll-out screen gave up (["hard timeout (GATE BOOTLIFT)"])
+  ok   fly: no page error ([])
+stay (267 s)
+  ok   stay: the screen lifted at compile
+  ok   stay: the shed drawn while the chain finished under it (72 renders in 60 frames)
+  ok   stay: the lifted chain ran to its end (["firstFrame","frames","craft","recheck"])
+  ok   stay: the shed still drawn after it (30)
+  ok   stay: then Fly - the roll-out landed ({"kind":"rollout","done":true,"ran":["restore"]}, the screen: rollout)
+  ok   stay: the world drawn (60)
+  ok   stay: a reveal marked with or without a roll-out screen (1)
+  ok   stay: no page error ([])
+hard (126 s)
+  FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
+  ok   hard: no page error ([])
+under (245 s)
+  ok   under: the app behind the cover is inert while it is up (#ui, #edView: [true,true])
+  ok   under: Go under the cover refused - no roll-out, the garage chain goes on (the door)
+  ok   under: then a Go past the door, before first light (["world","town","parking"])
+  ok   under: the roll-out landed (trip {"kind":"rollout","done":true,"ran":["snapshot","spec","craft","shedWarm","restore","trees","ring","settle","images","upload","worldCompile","frames"]}, first light ever: false)
+  ok   under: the world drawn after it - the loop started (60 renders in 60 frames; BOOT-LOOP-GUARD)
+  ok   under: the roll-out screen did not give up ([])
+  ok   under: no page error ([])
+diag (866 s)
+  ok   diag: ?diag=quick ran to its report, every variant measured frames (["base:300","shadows=off:300","glare=off:300","cover=off:300","mist=off:300","terrain=6:300","scenery=low:300","rails=off:300","poles=off:300","clouds=off:300","mirror=off:300","aa=off:300","bloom=off:300","scale=0.5:300","base2:300","ground=plain:300"])
+  ok   diag: the census by owner (43 owners), the GL facts, the text report (32 lines)
+  ok   diag: the graphics put back exactly as they were
+  ok   diag: no page error ([])
+GATE BOOTLIFT: FAIL (1)
+(exit code 1)
+=== CARS ===
+13 props (5 levels), 1 car(s)
+GATE CARS: PASS
+=== ANIMOTION ===
+  C the control (motion rules off): the head's worst frame 17.40 deg (bear lie:Lying_Breathing_01 -> fromLie:Trans_Lying_to_Stand at 0.85, frame 6)
+  C the body control (motion rules off): 524 bone-frames over, worst by 6.07 deg (bear browse:Stand_Eating_01 -> idle:Stand_Idle_02 at 0.2, frame 6, RigHead_021 14.21 deg vs the clips own 3.76)
+GATE ANIMOTION: PASS
+[run_gates] 18/23 jobs done · running ACCEPT 767 s, CONTACT 12 s, CITYHOST 11 s
+[run_gates] 21/23 jobs done · running ACCEPT 797 s, CONTACT 42 s
+[run_gates] 22/23 jobs done · running CONTACT 72 s
+[run_gates] 22/23 jobs done · running CONTACT 102 s
+[run_gates] 22/23 jobs done · running CONTACT 132 s
+[run_gates] 22/23 jobs done · running CONTACT 162 s
+[run_gates] 22/23 jobs done · running CONTACT 192 s
+[run_gates] 22/23 jobs done · running CONTACT 222 s
+=== CONTACT ===
+ok   SINK.liftIn is a metre or two  (1.5)
+  ok   the side and the edge keep the whole lift
+  ok   from liftIn in the lift is 0 on every class (concrete, grass, gravel)
+  ok   the ground sinks at least what the pavement lost (SINK.pre by the same law), 0..liftIn
+  ok   the deep sink still reaches S past d0 + ramp
+  ok   a strip on the patch pins a row at liftIn inside its edge
+  ok   every strip vertex from liftIn in is AT heightAt  (6.4e-8)
+  ok   off the patch (no sinkD0) a strip keeps its constant lift  (0.0700)
+  ok   Jolene road past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 340359, mean 0, p5 -3, p95 3.1 mm)
+  ok   Jolene apron past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 219159, mean 0.2, p5 -5.8, p95 8 mm)
+  ok   Jolene strip:concrete past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 103776, mean 0, p5 0, p95 0 mm)
+  FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 39212, mean -0.7, p5 -17, p95 11.8 mm)
+  ok   Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 34452, mean -0.4, p5 -9.3, p95 5.4 mm)
+  FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (879 of 197389 <= 749)
+  FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2209 of 118897 <= 1977)
+  ok   Jolene road band: pavement points within 5 mm of the ground no more than rev 28's 196 (+ slack)  (180 of 2021840 <= 236)
+  ok   Jolene road edge: pavement points within 5 mm of the ground no more than rev 28's 331 (+ slack)  (297 of 758463 <= 384)
+  ok   Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (7821 of 1137605 <= 8301)
+  ok   Jolene concrete edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (0 of 29957 <= 20)
+  ok   Jolene concrete band: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (0 of 272817 <= 20)
+  ok   Jolene concrete side: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (0 of 45007 <= 20)
+  ok   Jolene gravel edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (11 of 19793 <= 20)
+  FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (57 of 172994 <= 20)
+  ok   at rest: a blob under each wheel and one under the body  (4 for 3 wheels)
+  ok   at rest the wheels' blobs are at full strength (halo and core, G2055)  (0.80/0.90 0.80/0.90 0.80/0.90 0.24/0.00)
+  ok   each wheel's blob is straight under its node, on the ground
+  ok   20 cm up the blobs are fainter  (0.398)
+  ok   lifted past coreReach: the core is gone, the halo stays  (0.000 / 0.706)
+  ok   lifted, the halo spreads  (0.675 -> 0.703 m)
+  ok   pressed 2 cm in, the footprint lengthens  (0.179 -> 0.266 m)
+  ok   the core is as wide as the drawn tyre
+  ok   past reach: no blob
+  ok   on a floor 3 m up: the same blobs, on the floor  (4)
+  ok   past `reach` the wheels cast no blob  (1 left (the body's fades by bodyReach))
+  ok   on floats (sim.hydro) no blob
+  ok   over drawn water no wheel blob
+  ok   one InstancedMesh, transparent, no depth write, after the pavement (renderOrder 4), casting nothing
+  ok   the shader: pulled toward the eye on its ray, halo and core composed as occlusions, black (the ground multiplied)
+  ok   update writes one instance a blob  (4)
+  ok   the first blob sits on the sloped ground, on its plane  (y 0.0454, tilt 0.000 deg)
+  ok   every instance right-handed, its front face up the normal (G1002's were mirrored and culled)  (4/4 unmirrored, 4 facing up)
+  ok   its halo, core and footprint ride the instance attribute
+  ok   no blob: nothing drawn
+  ok   app.js poses the contact shadows right after poseModel in the frame
+  ok   contact negative: moving contact shadow before pose is rejected
+  ok   contact: removing optional pose timing preserves the wiring
+  ok   build.js ships contact_shadow.js before app.js
+  ok   app.js makes the world's and the shed's blob meshes at load, in their scenes
+  ok   in the shed: the cage's contacts or the flown wheels, on the floor
+  ok   the premises answer pavedNear
+  ok   13/31's centre is 13/31  (HOME)
+  ok   skipped by its own id, 13/31 does not answer for itself  (null)
+  ok   0.3 m off its edge: near within 0.5 m, not on it
+  ok   ...and its own band stones there are not refused by their own strip
+  FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+  ok   13/31's gravel shoulders are gone (rev 28): no y_sh surface shipped
+  ok   the pad (a PAVED surface polygon and its look polygon) answers
+  ok   render_world standRocks refuses a stone on or within its size + 0.5 m of another pavement
+  ok   scenery_life: litter never lies on a pavement
+  ok   scenery_life: a road's things keep off every pavement but their road, an apron's off every pavement
+  ok   scenery_life: the apron's clutter and cones stand outside it
+  ok   render_premises hands the life its pavedNear
+GROUND DRAWN: the patch's drop at w3's stand (open grass) 0 mm, its grid 2 m; FINE.step 5 m; TW_DRAW_DROP 0 mm; terrainH analytic (FLYDIY_GROUND_RASTER unset); 339 pavement meshes, 3985 patch chunks
+  ok   app.js TW_DRAW_DROP is 0 (G1543: the drawn tail gear on its node)
+  ok   render_premises.js drops the patch by patchDrop (G1541), not a flat 2 cm
+  ok   the patch at terrainH on the open grass round Jolene's aerodromes (no drop 3 m and more off a pavement)  (2383 points, 0 dropped)
+  ok   ...and 2 cm under a pavement, where its interior and side are drawn over it (none under a grass road: its own 1 cm, G2115)  (854 points, 0 not)
+  ok   inside a residential zone (z_village) the lots keep the patch 2 cm under them (G434.2)  (20.0 mm)
+  ok   mn_strip's stand is the start of mn_stand_lane  (0.00 m)
+  ok   mn_strip's stand stands on its drawn pad (mn_y_stand_d)  (paved true)
+  ok   the pad has an open edge (grass 1.5 m out)
+  ok   G1542: 1.5 m off the stand pad's open edge nothing is paved, nothing sunk, the drawn patch within 3 cm of the ground (the side tuck, no pit at the pad's edge)  (-21.2 mm)
+  ok   ...1 m inside the pad the patch takes the edge's 7 cm, not the deep sink  (5.2 cm)
+  ok   ...6 m inside, the deep sink  (0.80 m)
+  ok   HOME: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:concrete 0.7/0.0, apron:concrete 0.5/0.0, apron:concrete -1.3/0.0)
+  ok   w3: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch -1.5/2.0, patch -1.6/2.1, patch -1.2/0.1)
+  ok   mn_strip: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:gravel 0.7/0.0, apron:gravel 0.5/0.0, apron:gravel -1.3/0.0)
+  ok   nv_strip: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:grass 2.2/-1.4, apron:grass 1.6/-1.1, road -1.3/-0.0)
+  ok   tw_ski: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:grass 0.7/-0.0, apron:grass 0.5/-0.0, apron:grass -1.3/-0.0)
+  ok   w4: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:gravel 0.9/-0.2, apron:gravel 0.9/-0.3, apron:gravel -1.2/-0.2)
+  ok   w1: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:gravel 0.7/0.0, apron:gravel 0.5/-0.0, apron:gravel -1.3/0.0)
+  ok   mt_strip: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:snow 0.7/0.0, apron:snow 0.5/-0.0, apron:snow -1.3/-0.0)
+  ok   the metal Cessna (tricycle): stance turns the airframe onto its three wheels (not refused)  (-4.57 deg)
+  ok   the metal Cessna (tricycle): the stance holds - parked 2 s, the third wheel where it stood against the mains  (9.8 mm)
+  ok   the metal Cessna (tricycle): nothing but a wheel within 10 cm of the ground  (48.1 cm the lowest)
+  ok   the metal Cessna (tricycle): the lowest contact no higher than reset left it (no drop at the first step)  (0.0 mm)
+  ok   the Cub (taildragger): stance turns the airframe onto its three wheels (not refused)  (-11.41 deg)
+  ok   the Cub (taildragger): the stance holds - parked 2 s, the third wheel where it stood against the mains  (13.3 mm)
+  ok   the Cub (taildragger): nothing but a wheel within 10 cm of the ground  (28.9 cm the lowest)
+  ok   the Cub (taildragger): the lowest contact no higher than reset left it (no drop at the first step)  (-15.7 mm)
+GATE CONTACT: FAIL
+(exit code 1)
+=== CAGEFIT ===
+
+cageSpec(CAGE_PARAMS) identity: maxDev 0.000000 (step 0 v49)
+GATE CAGEFIT: PASS
+=== CGBAND ===
+  ok     the tooltip is styled per band (editor.css)
+24 checks, 0 failed
+GATE CGBAND: PASS
+=== AIDS ===
+  ok     one ring only (the old mount): aid.mount fail, 0.8 % of the bearers' stiffness fore-aft
+  ok     flown: the engine 0 mm under full thrust (was 168), 0 mm left 2-4 s after a 1 m/s kick (was 52)
+GATE AIDS: PASS
+=== COOL ===
+  ok     list:7 Rufus (bare): a normal reading
+  ok     the cockpit's needle reads it
+GATE COOL: PASS
+=== BEACON ===
+  ok    an observer directly above the beacon sees no sweep, only the dome
+  ok    rpm 0 holds the phase still (no flash)
+GATE BEACON: PASS
+=== ARCHETYPES ===
+--- shard 0/4 (1267.3 s) ---
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 0/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
+--- shard 1/4 (1355.4 s) ---
+Air Camper-alike: flies the DRAWN tail
+  ok     Air Camper-alike: clamp did not bite the declared span
+  ok     Air Camper-alike: clamp did not bite the declared chord
+  ok     Air Camper-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 37.7/50 · LD 7.5/12 · TORun 237.0/420
+  ok     Air Camper-alike: no NaN in flight
+  ok     Air Camper-alike: the circuit completes
+  ok     Air Camper-alike: full stop inside 700 s
+  aerobatic biplane: flies the DRAWN tail
+  ok     aerobatic biplane: clamp did not bite the declared span
+  ok     aerobatic biplane: clamp did not bite the declared chord
+  ok     aerobatic biplane: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 45.0/50 · LD 5.3/12 · TORun 225.0/420
+  ok     aerobatic biplane: no NaN in flight
+  ok     aerobatic biplane: the circuit completes
+  ok     aerobatic biplane: full stop inside 700 s
+  Chinook-alike: flies the DRAWN tail
+  ok     Chinook-alike: clamp did not bite the declared span
+  ok     Chinook-alike: clamp did not bite the declared chord
+  ok     Chinook-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 15.7/15 · TORun 83.0/300 · staticMargin 0.1/0.15
+  ok     Chinook-alike: no NaN in flight
+  FAIL   Chinook-alike: the circuit completes — rejected-takeoff
+  ok     Chinook-alike: full stop inside 700 s
+  Single-seat ultralight: flies the DRAWN tail
+  ok     Single-seat ultralight: clamp did not bite the declared span
+  ok     Single-seat ultralight: clamp did not bite the declared chord
+  ok     Single-seat ultralight: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 16.3/15 · TORun 135.0/300 · staticMargin 0.2/0.15
+  ok     Single-seat ultralight: no NaN in flight
+  ok     Single-seat ultralight: the circuit completes
+  ok     Single-seat ultralight: full stop inside 700 s
+  Radial tourer: flies the DRAWN tail
+  ok     Radial tourer: clamp did not bite the declared span
+  ok     Radial tourer: clamp did not bite the declared chord
+  ok     Radial tourer: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 46.0/50 · LD 10.1/12 · TORun 133.0/420
+  ok     Radial tourer: no NaN in flight
+  ok     Radial tourer: the circuit completes
+  ok     Radial tourer: full stop inside 700 s
+  ok     Radial tourer at full tanks: no NaN in flight
+  ok     Radial tourer at full tanks: the circuit completes
+  ok     Radial tourer at full tanks: full stop inside 700 s
+  Whittaker-alike: flies the DRAWN tail
+  ok     Whittaker-alike: clamp did not bite the declared span
+  ok     Whittaker-alike: clamp did not bite the declared chord
+  ok     Whittaker-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 15.5/15 · TORun 107.0/300 · staticMargin 0.1/0.15
+  ok     Whittaker-alike: no NaN in flight
+  ok     Whittaker-alike: the circuit completes
+  ok     Whittaker-alike: full stop inside 700 s
+  Twin bush hauler: flies the DRAWN tail
+  ok     Twin bush hauler: clamp did not bite the declared span
+  ok     Twin bush hauler: clamp did not bite the declared chord
+  ok     Twin bush hauler: the shakedown clears it for a circuit
+           role targets (measured/declared): payload 206.4/350 · TORun 81.0/500 · VCruise 42.9/42
+  ok     Twin bush hauler: no NaN in flight
+  ok     Twin bush hauler: the circuit completes
+  ok     Twin bush hauler: full stop inside 700 s
+  Trimotor: flies the DRAWN tail
+  ok     Trimotor: clamp did not bite the declared span
+  ok     Trimotor: clamp did not bite the declared chord
+  ok     Trimotor: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 50.8/50 · LD 7.7/12 · TORun 92.0/420
+  ok     Trimotor: no NaN in flight
+  ok     Trimotor: the circuit completes
+  ok     Trimotor: full stop inside 700 s
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 1/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (1)
+[stderr]
+SHARD 1/4: 8 of 32 heavy jobs
+(exit code 1)
+--- shard 2/4 (2003.1 s) ---
+Tiger Moth-alike: flies the DRAWN tail
+  ok     Tiger Moth-alike: clamp did not bite the declared span
+  ok     Tiger Moth-alike: clamp did not bite the declared chord
+  ok     Tiger Moth-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.6/15 · TORun 170.0/300 · staticMargin 0.1/0.15
+  ok     Tiger Moth-alike: no NaN in flight
+  ok     Tiger Moth-alike: the circuit completes
+  ok     Tiger Moth-alike: full stop inside 700 s
+  sesquiplane: flies the DRAWN tail
+  ok     sesquiplane: clamp did not bite the declared span
+  ok     sesquiplane: clamp did not bite the declared chord
+  ok     sesquiplane: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 32.7/50 · LD 7.9/12 · TORun 317.0/420
+  ok     sesquiplane: no NaN in flight
+  ok     sesquiplane: the circuit completes
+  ok     sesquiplane: full stop inside 700 s
+  Caravan-alike: flies the DRAWN tail
+  ok     Caravan-alike: clamp did not bite the declared span
+  ok     Caravan-alike: clamp did not bite the declared chord
+  ok     Caravan-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 62.0/50 · LD 11.0/12 · TORun 118.0/420
+  ok     Caravan-alike: no NaN in flight
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  Twin-582 floatplane: flies the DRAWN tail
+  ok     Twin-582 floatplane: clamp did not bite the declared span
+  ok     Twin-582 floatplane: clamp did not bite the declared chord
+  ok     Twin-582 floatplane: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.5/15 · TORun 73.0/300 · staticMargin 0.1/0.15
+  ok     Twin-582 floatplane: no NaN in flight
+  ok     Twin-582 floatplane: the circuit completes
+  ok     Twin-582 floatplane: full stop inside 700 s
+  Electric trainer: flies the DRAWN tail
+  ok     Electric trainer: clamp did not bite the declared span
+  ok     Electric trainer: clamp did not bite the declared chord
+  ok     Electric trainer: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.3/15 · TORun 77.0/300 · staticMargin 0.3/0.15
+  ok     Electric trainer: no NaN in flight
+  ok     Electric trainer: the circuit completes
+  ok     Electric trainer: full stop inside 700 s
+  Archaeopteryx-alike: flies the DRAWN tail
+  ok     Archaeopteryx-alike: clamp did not bite the declared span
+  ok     Archaeopteryx-alike: clamp did not bite the declared chord
+  ok     Archaeopteryx-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 9.1/22 · Vs 12.9/16 · wingLoad 16.6/34
+  ok     Archaeopteryx-alike: no NaN in flight
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  ok     Archaeopteryx-alike: full stop inside 900 s
+  Skymaster-alike: flies the rule tail — fin: twin-boom deck (rooted on the fuselage centreline); stab: twin-boom deck (seated on the fuselage centreline)
+  ok     Skymaster-alike: clamp did not bite the declared span
+  ok     Skymaster-alike: clamp did not bite the declared chord
+  ok     Skymaster-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 57.2/50 · LD 5.8/12 · TORun 121.0/420
+  ok     Skymaster-alike: no NaN in flight
+  ok     Skymaster-alike: the circuit completes
+  ok     Skymaster-alike: full stop inside 700 s
+  Four-engine starter: flies the DRAWN tail
+  ok     Four-engine starter: clamp did not bite the declared span
+  ok     Four-engine starter: clamp did not bite the declared chord
+  ok     Four-engine starter: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 54.4/50 · LD 7.0/12 · TORun 91.0/420
+  ok     Four-engine starter: no NaN in flight
+  ok     Four-engine starter: the circuit completes
+  ok     Four-engine starter: full stop inside 700 s
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 2/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (3)
+[stderr]
+SHARD 2/4: 8 of 32 heavy jobs
+(exit code 1)
+--- shard 3/4 (1892.0 s) ---
+Stearman-alike: flies the DRAWN tail
+  ok     Stearman-alike: clamp did not bite the declared span
+  ok     Stearman-alike: clamp did not bite the declared chord
+  ok     Stearman-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 20.4/15 · TORun 177.0/300 · staticMargin 0.1/0.15
+  ok     Stearman-alike: no NaN in flight
+  ok     Stearman-alike: the circuit completes
+  ok     Stearman-alike: full stop inside 700 s
+  Jodel-alike: flies the DRAWN tail
+  ok     Jodel-alike: clamp did not bite the declared span
+  ok     Jodel-alike: clamp did not bite the declared chord
+  ok     Jodel-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 36.0/50 · LD 7.6/12 · TORun 183.0/420
+  ok     Jodel-alike: no NaN in flight
+  ok     Jodel-alike: the circuit completes
+  ok     Jodel-alike: full stop inside 700 s
+  RV-alike: flies the DRAWN tail
+  ok     RV-alike: clamp did not bite the declared span
+  ok     RV-alike: clamp did not bite the declared chord
+  ok     RV-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 53.4/50 · LD 9.5/12 · TORun 156.0/420
+  ok     RV-alike: no NaN in flight
+  ok     RV-alike: the circuit completes
+  ok     RV-alike: full stop inside 700 s
+  Pod-and-boom pusher: flies the DRAWN tail
+  ok     Pod-and-boom pusher: clamp did not bite the declared span
+  ok     Pod-and-boom pusher: clamp did not bite the declared chord
+  ok     Pod-and-boom pusher: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.5/15 · TORun 132.0/300 · staticMargin 0.1/0.15
+  ok     Pod-and-boom pusher: no NaN in flight
+  ok     Pod-and-boom pusher: the circuit completes
+  ok     Pod-and-boom pusher: full stop inside 700 s
+  T-tail tourer: flies the DRAWN tail
+  ok     T-tail tourer: clamp did not bite the declared span
+  ok     T-tail tourer: clamp did not bite the declared chord
+  ok     T-tail tourer: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 47.9/50 · LD 7.7/12 · TORun 119.0/420
+  ok     T-tail tourer: no NaN in flight
+  ok     T-tail tourer: the circuit completes
+  ok     T-tail tourer: full stop inside 700 s
+  LS4-alike: flies the DRAWN tail
+  ok     LS4-alike: clamp did not bite the declared span
+  ok     LS4-alike: clamp did not bite the declared chord
+  ok     LS4-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 9.8/22 · Vs 24.5/16 · wingLoad 60.4/34
+  ok     LS4-alike: no NaN in flight
+  FAIL   LS4-alike: the circuit completes — rejected-takeoff
+  ok     LS4-alike: full stop inside 900 s
+  P-38-alike: flies the rule tail — fin: twin-boom deck (rooted on the fuselage centreline); stab: twin-boom deck (seated on the fuselage centreline)
+  ok     P-38-alike: clamp did not bite the declared span
+  ok     P-38-alike: clamp did not bite the declared chord
+  ok     P-38-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): climbRate 9.0/8 · wingLoad 46.0/60 · staticMargin 0.0/0.08
+  ok     P-38-alike: no NaN in flight
+  ok     P-38-alike: the circuit completes
+  ok     P-38-alike: full stop inside 700 s
+  Beaver-alike: flies the DRAWN tail
+  ok     Beaver-alike: clamp did not bite the declared span
+  ok     Beaver-alike: clamp did not bite the declared chord
+  ok     Beaver-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): TORun 134.0/180 · Vs 23.7/13 · climbGrad 0.3/0.12
+  ok     Beaver-alike: no NaN in flight
+  ok     Beaver-alike: the circuit completes
+  ok     Beaver-alike: full stop inside 700 s
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 3/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (1)
+[stderr]
+SHARD 3/4: 8 of 32 heavy jobs
+(exit code 1)
+=== BLUEPRINT ===
+  library: chinook2s 5.33 m long · 11.36 m span · 6.9 deg · NOT FOR RELEASE
+  library: 1 entry marked release: false (chinook2s) - delete the row, its image and its CREDITS line before a release
+GATE BLUEPRINT: PASS
+=== CITYHOST ===
+  E allocation, bytes a tick over 20 000 ticks: the fixture far 0.11 / near 0.08, the pack metlakatla v2 far 0.08 / near 0.08; kit ring far 0.08, ring idle 0.08
+  95 checks (15.0 s)
+GATE CITYHOST: PASS
+=== ACCEPT ===
+  (the flights: 725 s wall on 4 processes; reports/evidence/ACCEPT/flights.json)
+  238 checks, 0 failed
+GATE ACCEPT: PASS
+=== BIOME ===
+surface perf: 3.6 us/call, checksum 295245
+biome: 24686 trees | 11 checks, 0 failed
+GATE BIOME: PASS
+=== AUDIOENG ===
+  ok     §P9 SOURCE / srcalloc: red — AUDIO.update with the engine + prop sources, the twin 582 then the PT6 (rpm and thrust moving): 0 GCs over 2 x
+(205 s)
+GATE AUDIOENG: PASS
+=== BUILT ===
+  the working tree's outputs = the fresh build (7 files)
+  HEAD e27956091c's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+COVERIDLE PASS     0.0 s
+CLOCK     PASS    13.1 s
+ATMO      PASS     1.5 s
+CLOUDGHOST FAIL     0.0 s
+BOOTLIFT  FAIL  1767.9 s
+CARS      PASS     0.2 s
+ANIMOTION PASS    17.5 s
+CONTACT   FAIL   243.1 s
+CAGEFIT   PASS     0.1 s
+CGBAND    PASS     2.4 s
+AIDS      PASS    78.5 s
+COOL      PASS   187.9 s
+BEACON    PASS     0.1 s
+ARCHETYPES FAIL  2003.1 s  [4 shards]
+BLUEPRINT PASS     0.1 s
+CITYHOST  PASS    25.1 s
+ACCEPT    PASS   806.1 s
+BIOME     PASS     5.3 s
+AUDIOENG  PASS   206.2 s
+BUILT     PASS     2.5 s
+total           5360.7 s
+wall            4014.7 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-07T22:00:58Z
