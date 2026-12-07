@@ -16,13 +16,16 @@
 //     3 the woodland's cone side is refused in the browser (null, as an empty side), counted
 //     4 the only `if (!treesSettled())` hook left is the woodland's, straight after its plantWoodland() (no yield between)
 //     5 TREE_FILL.coneStat() reports real / fillSkips / woodSkips / drawn (the scene's visible meshes on the cone materials)
-//   THE PAGE (headless Chrome, SwiftShader, the served index.html; SKIP without Chrome; CPU token only, no GPU slot)
-//     THE USER'S PATH, FORCED: an init script holds window.treeMapsReady's promise until the gate lets it go, so the world is
-//     built and streams with the trees NOT settled (a cold visit whose maps come late), then the maps land.
-//     6 the GL is SwiftShader
-//     7 the hold took: the world built with the fill on no real trees (coneStat.real false) - else the path is not under test
-//     8 while the maps are held: NO cone drawn (coneStat.drawn 0 at every sample over the frames)
-//     9 the maps let go: the fill takes its real trees (coneStat.real true) within the limit, still no cone drawn
+//   THE PAGE (the battery's own headless Chrome via page_rig, the served index.html; SKIP without Chrome; CPU token, as the
+//   other page gates)
+//     THE USER'S PATH, FORCED: an init script holds window.treeMapsReady's promise IN THE PAGE until the fill section stands,
+//     samples its cones for 3 s, then lets the maps go by itself (the loader waits for the maps, and its watchdog fails after
+//     30 s of nothing landed, so the gate cannot hold them from outside); the maps so land INSIDE the build, after the fill.
+//     6 (info) the GL the rig got
+//     7 the hold took: the fill section stood with no real trees while the maps were held (coneStat.real false), released
+//       by 'the fill stood' (not the 20 s cap) - else the path is not under test
+//     8 while the maps were held: NO cone drawn (coneStat.drawn 0 at every 100 ms sample)
+//     9 the maps let go inside the build: the fill takes its real trees (coneStat.real true), still no cone drawn
 //    10 the boot and fly(): flying, and still real, no cone drawn after the frames
 //    11 no page exception from the load through the frames
 //
@@ -87,33 +90,38 @@ const timing = async (stmt, when) => {
 })();
 
 // ---- THE PAGE: the user's path, forced (the maps held until the gate lets them go)
-const INIT = "(() => { const t = setInterval(() => { const f = window.treeMapsReady; if (typeof f !== 'function' || f.__nc) return; clearInterval(t);"
-  + " const w = function () { const p = f.apply(this, arguments); return new Promise(res => { const k = setInterval(() => { if (window.__NC_GO) { clearInterval(k); res(); } }, 50); }).then(() => p); };"
-  + " w.__nc = true; window.treeMapsReady = w; window.__NC_HELD = (window.__NC_HELD || 0) + 1; }, 1); })()";
+// The loader waits for the maps (the fill's prewarm reads TREE_STATE 'pending' and the boot's watchdog fails after 30 s of
+// nothing landed), so the hold lives IN the page: hold the maps until the fill section stands (TREE_FILL), sample its cones
+// for 3 s, then let go by itself (and at 20 s whatever happens); the record waits in window.__NC_REC for the gate
+const INIT = "(() => { const R = window.__NC_REC = { held: 0, samples: 0, worst: -1, first: null, last: null, released: null }; let t0 = 0, seen = 0;"
+  + " const st = () => { const T = window.TREE_FILL; return T && T.coneStat ? T.coneStat() : null; };"
+  + " const go = why => { if (window.__NC_GO) return; R.released = why + ' at ' + Math.round(performance.now() - t0) + ' ms'; window.__NC_GO = true; };"
+  + " const tk = setInterval(() => { if (window.__NC_GO || !t0) return; const c = st(); if (c) { R.samples++; R.worst = Math.max(R.worst, c.drawn); if (!R.first) R.first = c; R.last = c; if (!seen) seen = performance.now(); }"
+  + " if (seen && performance.now() - seen > 3000) go('the fill stood 3 s'); else if (performance.now() - t0 > 20000) go('the 20 s cap'); }, 100);"
+  + " const t = setInterval(() => { const f = window.treeMapsReady; if (typeof f !== 'function' || f.__nc) return; clearInterval(t);"
+  + " const w = function () { if (!t0) t0 = performance.now(); const p = f.apply(this, arguments); return new Promise(res => { const k = setInterval(() => { if (window.__NC_GO) { clearInterval(k); res(); } }, 50); }).then(() => p); };"
+  + " w.__nc = true; window.treeMapsReady = w; R.held++; }, 1); })()";
 async function page() {
   const P = require('./page_rig.js');
   const N = +opt('frames', 8), cap = +opt('cap', 1100), q = opt('q', 'gfx=potato'), T0 = Date.now();
   let rig = null;
   try {
-    rig = await P.start({ needGpu: false, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'], q, cap, size: '960x540', name: 'nocones', init: INIT,
+    rig = await P.start({ needGpu: false, q, cap, size: '960x540', name: 'nocones', init: INIT,
       log: t => console.log('  .    ' + String(t).slice(0, 220)) });
   } catch (e) {
     if (/no Chrome found/.test(String(e && e.message))) { console.log('  SKIP the page: ' + e.message); done(); return; }
     ok(false, '6-10 the boot: ' + String(e && e.message || e).slice(0, 300)); done(); return;
   }
   try {
-    ok(/SwiftShader/i.test(rig.gpu || ''), '6 the GL is SwiftShader (' + rig.gpu + ')');
-    const cs = () => rig.J("(() => { const T = window.TREE_FILL; return T && T.coneStat ? Object.assign(T.coneStat(), { held: window.__NC_HELD || 0 }) : null; })()");
-    let s = null, waited = 0;
-    for (; waited < 60 && !(s = await cs()); waited++) await rig.frames(1);   // the fill section of the build: TREE_FILL appears
-    ok(!!s && s.held > 0 && s.real === false && s.host === true, '7 the hold took: the world built with the fill on no real trees (' + JSON.stringify(s) + ', ' + waited + ' frame calls)');
-    let worst = s ? s.drawn : -1;
-    for (let i = 0; i < N; i++) { await rig.frames(1); const t = await cs(); if (t) { worst = Math.max(worst, t.drawn); s = t; } }
-    ok(worst === 0, '8 while the maps are held: no cone drawn (the most at any sample: ' + worst + '; ' + JSON.stringify(s) + ')');
-    await rig.ev('window.__NC_GO = true');
-    let real = false, k = 0;
+    console.log('  .    gl ' + rig.gpu + ' (info: the rig runs the battery\'s own headless Chrome)');
+    const cs = () => rig.J("(() => { const T = window.TREE_FILL; return T && T.coneStat ? T.coneStat() : null; })()");
+    const R = await rig.J('window.__NC_REC || null');
+    ok(!!R && R.held > 0 && R.samples > 0 && R.first && R.first.real === false && R.first.host === true && /the fill stood/.test(R.released || ''),
+      '7 the hold took: the fill section stood with no real trees while the maps were held (' + JSON.stringify(R) + ')');
+    ok(!!R && R.samples > 0 && R.worst === 0, '8 while the maps were held: no cone drawn (the most at any of ' + (R && R.samples) + ' samples: ' + (R && R.worst) + ')');
+    let s = null, real = false, k = 0;
     for (; k < 120 && !real; k++) { await rig.frames(1); s = await cs(); real = !!(s && s.real); }
-    ok(real && s.drawn === 0, '9 the maps let go: the fill took its real trees after ' + k + ' frame calls, no cone drawn (' + JSON.stringify(s) + ')');
+    ok(real && s.drawn === 0, '9 the maps let go inside the build: the fill took its real trees (' + k + ' frame calls after the boot), no cone drawn (' + JSON.stringify(s) + ')');
     // info (A0 7 Dec): the sheets by layer - which species each layer is, and its read-back (the user's layers 33 and 57 read
     // EMPTY, drawn 0.46 % / mean byte 49.6, the same on all 5 tries)
     for (let i = 0; i < 20; i++) await rig.frames(1);   // the async read-backs land a few frames after the bakes
