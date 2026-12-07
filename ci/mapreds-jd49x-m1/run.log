@@ -1,0 +1,31 @@
+===== CMD 2026-12-07T22:01:22Z: git fetch origin claude/ready/mapreds-r39-1 && cd flyDiy && node --max-old-space-size=4096 tools/_tmp_jd49x_measure.js > ../ci/mapreds-jd49x-m1/measure.txt 2>&1; tail -30 ../ci/mapreds-jd49x-m1/measure.txt
+From https://github.com/DeGaRoR/DeGaRoR.github.io
+ * branch                claude/ready/mapreds-r39-1 -> FETCH_HEAD
+r_taxi_e 1.61,682.64 -> 157.39,640.47: per offset, before / after: the biggest 0.5 m change (cm, at s) | the biggest kink (2nd difference, cm)
+  off  -8: 2.8 cm (s 7) / 2.8 cm (s 7)   kink 2.7 / 2.7 cm (s 6)
+  off  -4: 2.8 cm (s 7) / 2.8 cm (s 7)   kink 2.7 / 2.7 cm (s 6)
+  off   0: 2.8 cm (s 7) / 2.8 cm (s 7)   kink 2.7 / 2.7 cm (s 6)
+  off   4: 2.8 cm (s 7) / 2.8 cm (s 7)   kink 2.6 / 2.6 cm (s 6)
+  off   8: 2.8 cm (s 7) / 2.8 cm (s 7)   kink 2.6 / 2.6 cm (s 6)
+  the ground moved > 1 cm at 230 samples on r_taxi_e, the most 27.5 cm
+    off -8 (39.1,664.2): 29.545 -> 29.559
+    off -8 (39.6,664.1): 29.533 -> 29.556
+    off -8 (40.1,663.9): 29.523 -> 29.557
+    off -8 (40.5,663.8): 29.517 -> 29.562
+    off -8 (41.0,663.7): 29.510 -> 29.569
+    off -8 (41.5,663.5): 29.504 -> 29.578
+    off -8 (42.0,663.4): 29.498 -> 29.588
+    off -8 (42.5,663.3): 29.491 -> 29.598
+    off -8 (43.0,663.2): 29.485 -> 29.610
+    off -8 (43.4,663.0): 29.479 -> 29.621
+    off -8 (43.9,662.9): 29.472 -> 29.633
+    off -8 (44.4,662.8): 29.466 -> 29.644
+r39 across: N0 59.91,697.93 -> jd49 52.08,668.98 -> pad 41.1,628.44 (after), at offsets -1.5 / 0 / +1.5 m
+  off -1.5: 0:29.25 6:29.33 12:29.46 18:29.59 24:29.59 30:29.59 36:29.64 42:29.75 48:29.98 54:30.32 60:30.75 66:31.27  | biggest 0.5 m change 4.3 cm (s 61), kink 4.3 cm (s 66), grade 2.8 %
+  off 0: 0:29.26 6:29.33 12:29.46 18:29.59 24:29.59 30:29.59 36:29.64 42:29.75 48:29.98 54:30.32 60:30.75 66:31.27  | biggest 0.5 m change 4.3 cm (s 61), kink 4.3 cm (s 66), grade 2.8 %
+  off 1.5: 0:29.26 6:29.33 12:29.46 18:29.59 24:29.59 30:29.59 36:29.64 42:29.75 48:29.98 54:30.32 60:30.75 66:31.27  | biggest 0.5 m change 4.3 cm (s 60.5), kink 4.3 cm (s 66), grade 2.8 %
+pad: heights inside 31.06..31.27 m, the ring 14 m out 30.42..31.29 m; surface at the pad centre 5 (before 0)
+13/31: the pad centre 83.1 m off the centreline (its edge 74.1 m), jd49 106.4 m
+vehicle joins on r39: before ["tee r39 x r_taxi_e at 10.87 m (49.2,669.8)"] | after ["crossing r_taxi_e x r39 (52.1,669.0)","crossing r39 x taxi:HOME:1 (52.1,669.0)"]; joins in all 73 -> 74
+r39 waypoint length 612 m, w 5.6, id has no taxi: the life traffic runs it (scenery_life trafficOf: > 150 m, < 13 m wide)
+===== EXIT 0 2026-12-07T22:01:37Z

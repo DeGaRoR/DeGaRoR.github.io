@@ -1,0 +1,10 @@
+job: mapreds-jd49x-m1
+ref: 65455744f
+sha: 65455744f56218194923dfcc67729a972cf3fecd
+start: 2026-12-07T22:01:22Z
+nproc: 4
+node: v22.23.5
+build: 0
+cmd (run from repo root via bash -c): git fetch origin claude/ready/mapreds-r39-1 && cd flyDiy && node --max-old-space-size=4096 tools/_tmp_jd49x_measure.js > ../ci/mapreds-jd49x-m1/measure.txt 2>&1; tail -30 ../ci/mapreds-jd49x-m1/measure.txt
+end: 2026-12-07T22:01:37Z
+exit: 0
