@@ -118,21 +118,24 @@ async function page() {
   try {
     console.log('  .    gl ' + rig.gpu + ' (info: the rig runs the battery\'s own headless Chrome)');
     const cs = () => rig.J("(() => { const T = window.TREE_FILL; return T && T.coneStat ? T.coneStat() : null; })()");
-    const R = await rig.J('window.__NC_REC || null');
+    // the world (and its wait on the maps) is built only after Go: battery 3 (8 Dec) read the record at the boot's end,
+    // before any world existed (held 1, samples 0) - so fly first, then read what the hold saw
+    let flew = true;
+    try { await rig.fly(); } catch (e) { flew = false; ok(false, '10 the boot and fly(): ' + String(e && e.message || e).slice(0, 300) + ' - ' + JSON.stringify(await rig.why()).slice(0, 600)); }
+    let R = await rig.J('window.__NC_REC || null');
+    for (let i = 0; i < 60 && R && !R.released; i++) { await rig.frames(1); R = await rig.J('window.__NC_REC || null'); }
     ok(!!R && R.held > 0 && R.samples > 0 && R.first && R.first.real === false && R.first.host === true && /the fill stood/.test(R.released || ''),
       '7 the hold took: the fill section stood with no real trees while the maps were held (' + JSON.stringify(R) + ')');
     ok(!!R && R.samples > 0 && R.worst === 0, '8 while the maps were held: no cone drawn (the most at any of ' + (R && R.samples) + ' samples: ' + (R && R.worst) + ')');
     let s = null, real = false, k = 0;
     for (; k < 120 && !real; k++) { await rig.frames(1); s = await cs(); real = !!(s && s.real); }
-    ok(real && s.drawn === 0, '9 the maps let go inside the build: the fill took its real trees (' + k + ' frame calls after the boot), no cone drawn (' + JSON.stringify(s) + ')');
+    ok(real && s.drawn === 0, '9 the maps let go inside the build: the fill took its real trees (' + k + ' frame calls after the release), no cone drawn (' + JSON.stringify(s) + ')');
     // info (A0 7 Dec): the sheets by layer - which species each layer is, and its read-back (the user's layers 33 and 57 read
     // EMPTY, drawn 0.46 % / mean byte 49.6, the same on all 5 tries)
     for (let i = 0; i < 20; i++) await rig.frames(1);   // the async read-backs land a few frames after the bakes
     const sheets = await rig.J("(() => { const W = window.WORLD; if (!W || !W.treeAtlases) return null; return W.treeAtlases().filter(a => a && a.layer >= 0).map(a => ({ l: a.layer, k: a.key || 'cone', s: a.series || '', c: a.check ? [+(a.check.cover * 100).toFixed(2), +a.check.mean.toFixed(1)] : null })).sort((x, y) => x.l - y.l); })()");
     if (sheets) { console.log('  info the sheets by layer (' + sheets.length + '): ' + sheets.map(a => a.l + ' ' + a.k + '/' + a.s + (a.c ? ' ' + a.c[0] + '%,' + a.c[1] : '')).join('; '));
       const bad = sheets.filter(a => a.c && (a.c[0] < 0.5 || a.c[1] < 8)); console.log('  info bad sheets here: ' + (bad.length ? bad.map(a => a.l + ' ' + a.k + '/' + a.s + ' ' + a.c[0] + '%,' + a.c[1]).join('; ') : 'none')); }
-    let flew = true;
-    try { await rig.fly(); } catch (e) { flew = false; ok(false, '10 the boot and fly(): ' + String(e && e.message || e).slice(0, 300) + ' - ' + JSON.stringify(await rig.why()).slice(0, 600)); }
     if (flew) {
       for (let i = 0; i < N; i++) await rig.frames(1);
       s = await cs();
