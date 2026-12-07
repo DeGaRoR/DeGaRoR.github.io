@@ -4716,16 +4716,28 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     // G3463: the hangers as the fittings' steel, the braces as the glass shell (GEN_POD.mount* / shell*: sections and
     // materials the damage layer reads, nothing else)
     const GP = GEN_POD, CR = typeof GEN_CRASH !== 'undefined' ? GEN_CRASH : null;
-    const hA = CR ? Math.max(GP.mountG * 9.81 * (podR.shellKg + podR.maxKg) * GP.mountShare / (1.15 * CR[GP.mountMat].tu),
-                             GP.bearG * 9.81 * (gross || 400) / 16 / CR[GP.mountMat].cy) : 0;
     const bA = 2 * GP.shellSkin * (2 * podR.depth + 4 * podR.hw) / 6;
-    const b0 = beams.length, KM = { noMass: true, kMul: GP.mountK, cMul: 0.1, A: hA }, KB = { noMass: true, kMul: 8, cMul: 0.1, A: bA };
+    const b0 = beams.length, KM = { noMass: true, kMul: GP.mountK, cMul: 0.1, A: 0 }, KB = { noMass: true, kMul: 8, cMul: 0.1, A: bA };
     for (const i of podN) for (const j of fit) B(i, j, 'gear', false, 'inner', undefined, KM);
     const [pfl, pfr, pal, par] = podN;
     for (const [i, j] of [[pfl, pfr], [pal, par], [pfl, pal], [pfr, par], [pfl, par], [pfr, pal]]) B(i, j, 'gear', false, 'inner', undefined, KB);
     for (let k = b0; k < beams.length; k++) beams[k].mat = k - b0 < 16 ? GP.mountMat : GP.shellMat;
     podM = { nodes: podN.slice(), fittings: fit, rings: [ringF, ringA], hangers: [], braces: [], bearKg: gross || 400 };   // (G3463: the mass the fittings bear)
     for (let k = b0; k < beams.length; k++) (k - b0 < 16 ? podM.hangers : podM.braces).push(k);
+    // WS-225: the hangers' section (60d_gen_pod GEN_POD's derivation): the larger of the full pod's 9 g forward and the
+    // gear-up landing at 23.473's limit sink on the hangers' own spring, at the ultimate (their springs are the class's:
+    // the section changes no force, so it is set after the members are made)
+    if (CR) {
+      const m = gross || 400, cy = h => { const b = beams[h], pa = P[b.a], pb = P[b.b];
+        return Math.abs(pb[1] - pa[1]) / Math.max(1e-9, Math.hypot(pb[0] - pa[0], pb[1] - pa[1], pb[2] - pa[2])); };
+      let Kv = 0; for (const h of podM.hangers) Kv += beams[h].k * cy(h) * cy(h);
+      const Fv = m * 9.81 * (1 - GP.bearLift) + GP.bearSink * Math.sqrt(Kv * m);
+      let Nmax = 0; for (const h of podM.hangers) Nmax = Math.max(Nmax, Fv * beams[h].k * cy(h) / Math.max(1e-9, Kv));
+      const hA = Math.max(GP.mountG * 9.81 * (podR.shellKg + podR.maxKg) * GP.mountShare / (1.15 * CR[GP.mountMat].tu),
+                          GP.bearUlt * Nmax / CR[GP.mountMat].cy);
+      for (const h of podM.hangers) beams[h].A = hA;
+      podM.bear = { V: GP.bearSink, Kv, Fv, Nmax, A: hA };   // (the derivation's numbers, for the gate and the bench)
+    }
     const onPod = (x, m) => {
       const w = genClamp((x - podR.xa) / Math.max(1e-6, podR.xb - podR.xa), 0, 1);
       pt(pfl, 0.5 * m * (1 - w)); pt(pfr, 0.5 * m * (1 - w)); pt(pal, 0.5 * m * w); pt(par, 0.5 * m * w);

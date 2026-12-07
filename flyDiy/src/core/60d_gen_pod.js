@@ -67,18 +67,24 @@ const GEN_POD = {
   //     cargo case; the same 9 g genCertPodMounts reports), a fitting's load over `mountShare` of the 16 (each pod
   //     node hangs from all four fittings, so two members of a fitting's four carry its quarter); fittings break
   //     brittle at 1.15 x their ultimate (30_solver dmgMember's seam rule)
-  //     - and, the larger, the shell BEARING the aeroplane against the belly between them on a belly landing: the
-  //     aeroplane's mass the frame is built at (genLattice's `gross`, parts.podFrame.bearKg) at `bearG` g over the 16 in compression (GAME, calibrated on the metal Cessna gear-up, damage on - a
-  //     gear-up landing at 0.5-1.5 m/s crushes the pod, 3 m/s tears it off at its fittings; at 20 g nothing yields, at
-  //     4 g it tears at any touch; a normal landing on the wheels never reaches it). `mountK` the hangers' stiffness
-  //     over the gear class's: x 1 (x 8 made the pod a brace of the belly - the fuselage's own flexing loaded its
-  //     fittings to 55 % of their ultimate parked; at x 1, 14 %)
+  //     - and, the larger, THE BELLY LANDING (WS-225, USER 7 Dec: "do something realistic ... get rid of the random
+  //     numbers"): the pod is the landing gear of a gear-up landing, so its fittings take FAR 23's landing case as a
+  //     gear would. The aeroplane (genLattice's `gross`, parts.podFrame.bearKg) meets the ground at 23.473(d)'s limit
+  //     descent velocity at its 10 ft/s cap (`bearSink`, the certificate's drop: GEN_CERT.dropCap), with the wing's lift
+  //     at 2/3 of the weight (`bearLift`, 23.473(e)), on the hangers' own spring - the pod and the airframe rigid, so
+  //     the stroke is the hangers' alone (the softer belly, ground and rotation only lower it: a margin, not a fit):
+  //       Kv = sum k_i cy_i^2  (cy_i = |dy| / L, a hanger's vertical direction cosine; k_i its spring, 30_solver's)
+  //       Fv = W (1 - bearLift) + V sqrt(Kv m)      the limit vertical load, the energy of the sink into that spring
+  //       N_i = Fv k_i cy_i / Kv                    a hanger's axial share (the stiffer and the steeper carry more)
+  //     the section at 23.303's ultimate (`bearUlt` 1.5): A = bearUlt max N_i / cy (4130's compressive yield). (It was
+  //     bearG = 8.25 g over the 16 as if each stood vertical - a calibration (G3463 / G3468), not a law: the hangers
+  //     lean, cy 0.1-0.6, and WS-122's stiffer frame tore the pod off at 3.0-3.05 m/s.) `mountK` the hangers'
+  //     stiffness over the gear class's: x 1 (x 8 made the pod a brace of the belly - the fuselage's own flexing loaded
+  //     its fittings to 55 % of their ultimate parked; at x 1, 14 %)
   //   the 6 BRACES are the moulded shell: E-glass (GEN_CRASH.glass), the section two skins of `shellSkin` round the
   //     section's perimeter, shared by the six
-  //   G3468: re-calibrated 10 -> 8.25 on the straight floor (its nodes ~7 mm higher than the old level floor's on the
-  //   metal Cessna, the touch softer): 8 tears the pod off at 1.5 m/s, 8.5 and up hold it at 3 m/s - a narrow band,
-  //   GATE DMGPOD's two anchors either side of it (HANDOVER G3468)
-  mountG: 9, mountK: 1, mountShare: 1 / 8, bearG: 8.25, mountMat: 'tubeFabric', shellMat: 'glass', shellSkin: 0.0015,
+  mountG: 9, mountK: 1, mountShare: 1 / 8, bearSink: 10 * 0.3048, bearLift: 2 / 3, bearUlt: 1.5,
+  mountMat: 'tubeFabric', shellMat: 'glass', shellSkin: 0.0015,
   // G3468 (BELLY-POD-2): THE MAIN GEAR'S FITTINGS ARE NOT THE POD'S (the user, 27 Oct: "yours clips on the front
   // suspension ... the default cub should stop right before the X component"). The mains are anchored on the two frame
   // rings that straddle the axle (61_gen_frame genLattice's own rule, iFwd / iAft: 0.10 m either side); where those
