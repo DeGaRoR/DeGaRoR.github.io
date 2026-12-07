@@ -6013,8 +6013,6 @@ function buildDecPanel() {
       }
       return true;
     };
-    if (!thumbFill() && typeof window !== 'undefined' && typeof window.FLYDIY_LAZY === 'function')
-      try { window.FLYDIY_LAZY('livery_marks').then(() => { thumbFill(); if (A.aeroVinylReady) A.aeroVinylReady(); draw(); }); } catch (e) {}
     for (let li = 1; li <= A.AERO_VINYL_N; li++) {
       const q = 'vn' + li;
       const det = document.createElement('details');
@@ -6092,6 +6090,11 @@ function buildDecPanel() {
            (was, now) => decReframe(was, now, { l: q + 'L', c: q + 'C' }), det);
       redo();
     }
+    // WS-253b (the user, 7 Dec: "I don't wanna see numbers, I wanna see the icons"): the pictures go in once the buttons
+    // exist - this ran before the slots were made, so with the marks' geometry already loaded it filled an empty list,
+    // never asked again, and every button said its number for good
+    if (!thumbFill() && typeof window !== 'undefined' && typeof window.FLYDIY_LAZY === 'function')
+      try { window.FLYDIY_LAZY('livery_marks').then(() => { thumbFill(); if (A.aeroVinylReady) A.aeroVinylReady(); draw(); }); } catch (e) {}
   }
 
   // THE CERTIFICATION STICKERS (G208.2, the user: "we should be able to
