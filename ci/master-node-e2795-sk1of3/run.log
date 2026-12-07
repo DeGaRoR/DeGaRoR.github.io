@@ -57,3 +57,16 @@
 [run_gates] 3/20 jobs done · running AFB0220 273 s, BIPLANE 61 s, CLOCKBAKE 38 s
 [run_gates] 4/20 jobs done · running AFB0220 303 s, CLOCKBAKE 68 s, BENCHTIME 12 s
 [run_gates] 4/20 jobs done · running AFB0220 333 s, CLOCKBAKE 98 s, BENCHTIME 42 s
+[run_gates] 5/20 jobs done · running AFB0220 363 s, CLOCKBAKE 128 s, CERTGATES 14 s
+[run_gates] 6/20 jobs done · running AFB0220 393 s, CLOCKBAKE 158 s, BUGBATCH 25 s
+=== AA ===
+34/34 checks
+GATE AA: PASS
+=== AUDIO ===
+  ok   SELF-TEST the restored sources are the ones checked green
+  ok   SELF-TEST 425 / 425 mutations caught
+GATE AUDIO: PASS
+=== BOOMBOX ===
+  ok   SELF-TEST the sources are byte-identical after 44 mutations
+  ok   SELF-TEST 44 / 44 mutations caught
+GATE BOOMBOX: PASS
