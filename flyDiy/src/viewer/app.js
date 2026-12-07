@@ -24282,9 +24282,32 @@
     const scratchFree = () => { for (const m of scratch.values()) { try { if (m.depthTexture) m.depthTexture.dispose(); m.dispose(); } catch (e) {} } scratch.clear(); };
     const GMAX = wopt && wopt.groupMax ? Math.max(1, Math.min(64, wopt.groupMax | 0)) : 64;
     let i = 0, drawn = 0, G = Math.min(8, GMAX);
+    // GARAGE-STALLS (b), the world's ceiling (PERF-LEAD 7 Dec): BEHIND THE LIVE GARAGE THE TEXTURES GO UP BEFORE THE DRAW, ONE
+    // A TASK. A stand-in's first draw uploads every texture of its material, and a slice's group did it all at once: R0 on
+    // the 3080 (7 Dec, C172R, the garage interactive) named the world build's worst tasks 'tick' 294-477 ms, each a 'gpuup'
+    // OUT of the loop of 16 textures / 291 ms and 68 textures / 205 ms. While the world builds behind the garage (gfLive)
+    // the next group's textures are uploaded first (renderer.initTexture, as shedTexWarm does for the side sheds), at least
+    // one a task and more while the slice has time, and the group draws only once they are up. ?gfup=0 = the old slices.
+    const PACE = typeof gfLive === 'function' && gfLive() && typeof renderer.initTexture === 'function' && !LABQ('gfup=0');
+    const texOf = m => { const out = [], add = v => { if (v && v.isTexture) out.push(v); };
+      for (const k in m) add(m[k]); if (m.uniforms) for (const k in m.uniforms) { const v = m.uniforms[k] && m.uniforms[k].value; if (Array.isArray(v)) v.forEach(add); else add(v); }
+      return out; };
+    const tried = new Set();   // (one try a texture: an image not loaded yet stays owed after initTexture - never a loop)
+    const upOwed = t => { if (tried.has(t) || t.isRenderTargetTexture || t.isVideoTexture || !(t.version > 0)) return false;
+      try { return renderer.properties.get(t).__version !== t.version; } catch (e) { return false; } };
+    const owed = (from, n) => { const out = [], s = new Set();
+      for (let k = from; k < Math.min(reps.length, from + n); k++) for (const t of texOf(reps[k][1])) if (!s.has(t)) { s.add(t); if (upOwed(t)) out.push(t); }
+      return out; };
     return new Promise(res => {
       const tick = () => D(() => {   // (each slice inside the dress)
         const t0 = performance.now();
+        if (PACE && i < reps.length) {
+          const ups = owed(i, Math.min(G, reps.length - i));
+          if (ups.length) { let k = 0;
+            while (k < ups.length && (k === 0 || performance.now() - t0 < gfSliceMs())) { tried.add(ups[k]); try { renderer.initTexture(ups[k]); } catch (e) {} k++; }
+            warmDrawSliced.upN = (warmDrawSliced.upN || 0) + k; warmDrawSliced.upMax = Math.max(warmDrawSliced.upMax || 0, performance.now() - t0);
+            setTimeout(tick, 0); return; }
+        }
         const prevRT = renderer.getRenderTarget(), SM = renderer.shadowMap, au = SM.autoUpdate, nu = SM.needsUpdate;
         const grp = new THREE.Group(), ov = sc.overrideMaterial;
         for (const L of lights) L.layers.enable(WARM_LAYER);
@@ -24297,6 +24320,7 @@
           // a group of stand-ins a draw (the render walks the whole scene once: the group grows while that is the cost),
           // until the slice's 30 ms are spent (a first draw is ~16 ms on the box it was cut for)
           while (i < reps.length && performance.now() - t0 < Math.min(30, gfSliceMs())) {
+            if (PACE && owed(i, Math.min(G, reps.length - i)).length) break;   // (b: the next group's uploads take the next task)
             const n = Math.min(G, reps.length - i), narrowed = new Map(), t1 = performance.now();
             for (let k = 0; k < n; k++) { const [o, m] = reps[i + k]; try { grp.add(one(o, m, narrowed)); } catch (e) {} }
             i += n;
