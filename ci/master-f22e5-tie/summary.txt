@@ -1,5 +1,10 @@
 BENCH FAIL  FAIL builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 9; now 10, 10)
+CONTACT FAIL  FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 39212, mean -0.7, p5 -17, p95 11.8 mm)
 DESIGNCHECK FAIL  VALIDATED - no FAIL row
 FLIGHTQ FAIL  FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
 POD FAIL  FAIL c172: pod off, the whole def is the base's bytes (b2794a26:176515)
+SIMWORKER-PAGE FAIL  FAIL step 2 differs: p, v, CG
 SKIS FAIL  FAIL builds/cub_2026-09-20_corrected.json: def 67eaf6303c49, sheet 92c4c3242a44, 300 steps 4ca749961afd (base 67eaf6303c49 / 59b09f2c0aa5 / 4ca749961afd)
+STAGES FAIL  FAIL 1 the record's stages obey the sandbox's law (a band through the max is open) and issues() is empty  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+TAXICLEAR FAIL  FAIL 10 the page's fleet pack (src/viewer/fleet_spots_pack.js) is this census  (STALE - re-cook: node tools/fleet_spots.js --cook)
+TERRAINMATCH FAIL  FAIL gamer HOME lane 2: |drawn - terrainH| p95 4.2 mm (<= 5), worst 78.8 (<= 30) off 47 creased / stepped points  (worst at 52.5,671.5 on road)

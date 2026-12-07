@@ -422,3 +422,483 @@ wall             393.0 s  (jobs 4)
 
 BATTERY: FAIL — never deliver red.
 ===== EXIT 1 2026-12-07T22:21:35Z
+===== CMD 2/2 2026-12-07T22:21:37Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=4 --only=SIMWORKER-PAGE,TAXICLEAR,STAGES,TERRAINMATCH,CONTACT
+[run_gates] 0/8 jobs done · running SIMWORKER-PAGE 30 s, TERRAINMATCH 30 s, TAXICLEAR/0 30 s
+[run_gates] 0/8 jobs done · running SIMWORKER-PAGE 60 s, TERRAINMATCH 60 s, TAXICLEAR/0 60 s
+[run_gates] 0/8 jobs done · running SIMWORKER-PAGE 90 s, TERRAINMATCH 90 s, TAXICLEAR/0 90 s
+[run_gates] 0/8 jobs done · running SIMWORKER-PAGE 120 s, TERRAINMATCH 120 s, TAXICLEAR/0 120 s
+[run_gates] 0/8 jobs done · running SIMWORKER-PAGE 150 s, TERRAINMATCH 150 s, TAXICLEAR/0 150 s
+[run_gates] 0/8 jobs done · running SIMWORKER-PAGE 180 s, TERRAINMATCH 180 s, TAXICLEAR/0 180 s
+[run_gates] 0/8 jobs done · running SIMWORKER-PAGE 210 s, TERRAINMATCH 210 s, TAXICLEAR/0 210 s
+[run_gates] 0/8 jobs done · running SIMWORKER-PAGE 240 s, TERRAINMATCH 240 s, TAXICLEAR/0 240 s
+[run_gates] 0/8 jobs done · running SIMWORKER-PAGE 270 s, TERRAINMATCH 270 s, TAXICLEAR/0 270 s
+[run_gates] 0/8 jobs done · running SIMWORKER-PAGE 300 s, TERRAINMATCH 300 s, TAXICLEAR/0 300 s
+[run_gates] 0/8 jobs done · running SIMWORKER-PAGE 330 s, TERRAINMATCH 330 s, TAXICLEAR/0 330 s
+[run_gates] 0/8 jobs done · running SIMWORKER-PAGE 360 s, TERRAINMATCH 360 s, TAXICLEAR/0 360 s
+[run_gates] 1/8 jobs done · running SIMWORKER-PAGE 390 s, TAXICLEAR/0 390 s, TAXICLEAR/1 20 s
+[run_gates] 1/8 jobs done · running SIMWORKER-PAGE 420 s, TAXICLEAR/0 420 s, TAXICLEAR/1 50 s
+[run_gates] 1/8 jobs done · running SIMWORKER-PAGE 450 s, TAXICLEAR/0 450 s, TAXICLEAR/1 80 s
+[run_gates] 2/8 jobs done · running SIMWORKER-PAGE 480 s, TAXICLEAR/0 480 s, TAXICLEAR/2 27 s
+[run_gates] 2/8 jobs done · running SIMWORKER-PAGE 510 s, TAXICLEAR/0 510 s, TAXICLEAR/2 57 s
+[run_gates] 2/8 jobs done · running SIMWORKER-PAGE 541 s, TAXICLEAR/0 541 s, TAXICLEAR/2 87 s
+[run_gates] 2/8 jobs done · running SIMWORKER-PAGE 571 s, TAXICLEAR/0 571 s, TAXICLEAR/2 118 s
+[run_gates] 2/8 jobs done · running SIMWORKER-PAGE 601 s, TAXICLEAR/0 601 s, TAXICLEAR/2 148 s
+[run_gates] 2/8 jobs done · running SIMWORKER-PAGE 631 s, TAXICLEAR/0 631 s, TAXICLEAR/2 178 s
+[run_gates] 2/8 jobs done · running SIMWORKER-PAGE 661 s, TAXICLEAR/0 661 s, TAXICLEAR/2 208 s
+[run_gates] 2/8 jobs done · running SIMWORKER-PAGE 691 s, TAXICLEAR/0 691 s, TAXICLEAR/2 238 s
+[run_gates] 2/8 jobs done · running SIMWORKER-PAGE 721 s, TAXICLEAR/0 721 s, TAXICLEAR/2 268 s
+[run_gates] 2/8 jobs done · running SIMWORKER-PAGE 751 s, TAXICLEAR/0 751 s, TAXICLEAR/2 298 s
+[run_gates] 2/8 jobs done · running SIMWORKER-PAGE 781 s, TAXICLEAR/0 781 s, TAXICLEAR/2 328 s
+[run_gates] 2/8 jobs done · running SIMWORKER-PAGE 811 s, TAXICLEAR/0 811 s, TAXICLEAR/2 358 s
+[run_gates] 2/8 jobs done · running SIMWORKER-PAGE 841 s, TAXICLEAR/0 841 s, TAXICLEAR/2 388 s
+[run_gates] 2/8 jobs done · running SIMWORKER-PAGE 871 s, TAXICLEAR/0 871 s, TAXICLEAR/2 418 s
+[run_gates] 2/8 jobs done · running SIMWORKER-PAGE 901 s, TAXICLEAR/0 901 s, TAXICLEAR/2 448 s
+[run_gates] 2/8 jobs done · running SIMWORKER-PAGE 931 s, TAXICLEAR/0 931 s, TAXICLEAR/2 478 s
+[run_gates] 2/8 jobs done · running SIMWORKER-PAGE 961 s, TAXICLEAR/0 961 s, TAXICLEAR/2 508 s
+[run_gates] 3/8 jobs done · running SIMWORKER-PAGE 991 s, TAXICLEAR/0 991 s, TAXICLEAR/3 1 s
+[run_gates] 3/8 jobs done · running SIMWORKER-PAGE 1021 s, TAXICLEAR/0 1021 s, TAXICLEAR/3 31 s
+[run_gates] 3/8 jobs done · running SIMWORKER-PAGE 1051 s, TAXICLEAR/0 1051 s, TAXICLEAR/3 61 s
+[run_gates] 4/8 jobs done · running SIMWORKER-PAGE 1081 s, TAXICLEAR/0 1081 s, STAGES 14 s
+[run_gates] 4/8 jobs done · running SIMWORKER-PAGE 1111 s, TAXICLEAR/0 1111 s, STAGES 44 s
+[run_gates] 4/8 jobs done · running SIMWORKER-PAGE 1141 s, TAXICLEAR/0 1141 s, STAGES 74 s
+[run_gates] 4/8 jobs done · running SIMWORKER-PAGE 1171 s, TAXICLEAR/0 1171 s, STAGES 104 s
+[run_gates] 4/8 jobs done · running SIMWORKER-PAGE 1201 s, TAXICLEAR/0 1201 s, STAGES 134 s
+[run_gates] 4/8 jobs done · running SIMWORKER-PAGE 1231 s, TAXICLEAR/0 1231 s, STAGES 164 s
+[run_gates] 5/8 jobs done · running SIMWORKER-PAGE 1261 s, TAXICLEAR/0 1261 s, CONTACT 26 s
+[run_gates] 5/8 jobs done · running SIMWORKER-PAGE 1291 s, TAXICLEAR/0 1291 s, CONTACT 56 s
+[run_gates] 5/8 jobs done · running SIMWORKER-PAGE 1321 s, TAXICLEAR/0 1321 s, CONTACT 86 s
+[run_gates] 6/8 jobs done · running TAXICLEAR/0 1351 s, CONTACT 116 s
+[run_gates] 6/8 jobs done · running TAXICLEAR/0 1381 s, CONTACT 146 s
+[run_gates] 6/8 jobs done · running TAXICLEAR/0 1411 s, CONTACT 176 s
+[run_gates] 6/8 jobs done · running TAXICLEAR/0 1441 s, CONTACT 206 s
+[run_gates] 6/8 jobs done · running TAXICLEAR/0 1471 s, CONTACT 236 s
+[run_gates] 7/8 jobs done · running TAXICLEAR/0 1501 s
+[run_gates] 7/8 jobs done · running TAXICLEAR/0 1531 s
+=== TAXICLEAR ===
+--- shard 0/4 (1541.3 s) ---
+stock build     span 10.0 m: flown, nearest wing to a parked footprint 110.43 m (o1 at (-152.2, 618.4) in TAXI)
+  Cessna 172 (F-HCSN) span 11.0 m: flown, nearest wing to a parked footprint 109.87 m (o1 at (-152.2, 618.7) in TAXI)
+  Jolene: 444 stand / parked / route rows, Jumbo Mine Street's tightest 0.32 m over its need
+  KNOWN 9 Cessna 172 (F-HCSN) from the mill: tried, rejected on the roll - will not reach Vr: 1.44 m/s^2 needs 198 m more, 158 m left
+  Cessna 172 (F-HCSN) span 11.0 m from the mill: NOT airborne at 360 s, the wing 2.67 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  the user's Cub  span 10.7 m from the mill: airborne at 50 s, the wing 2.63 m off the nearest footprint (item mn_s_mine/clinic at (7255.5, -15353.3) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  the Jodel       span 8.3 m from the mill: airborne at 96 s, the wing 4.03 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  FAIL 10 the page's fleet pack (src/viewer/fleet_spots_pack.js) is this census  (STALE - re-cook: node tools/fleet_spots.js --cook)
+  10 the fleet's spots: w2 12 (aaaaaaaaaaaa), xw_rough 0 (), HOME 12 (saaaaaaaaaaa), w3 12 (aaaaaaaaaaaa), SEA 12 (rrrrrrrrrrrr), mk_sea 12 (rrrrrrrrrrrr), mn_strip 0 (), nv_strip 3 (aaa), tw_ski 1 (p), w5 7 (rrrrrrr), w6 3 (rrr), w7 12 (aaarrrrrrrrr), w4 12 (aaaaaaaaaaaa), w8 12 (aaaaaaaarrrr), w1 3 (saa), cb_sea 12 (rrrrrrrrrrrr), mt_strip 0 (), w9 12 (aaaaaaaaaaaa), w10 0 (), w11 9 (aaaaaaaaa), w12 0 (), w13 9 (aarrrrrrr), w14 12 (rrrrrrrrrrrr), w15 9 (rrrrrrrrr), w16 1 (r), w17 0 (), w18 12 (aaaaaaaaarrr), w19 0 (); 43401 rows in 2.4 s
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 6.33 m (billboard ob:tw_g_launch), driven 2.09 m (prop tw_s_summit/pilothut#bin_metal2))
+  11c the Cessna 172 (F-HCSN) from Jumbo Mine's street 45 m from its south end: NOT airborne at 150 s, the wing 3.07 m off (item mn_s_mine/mill at (7254.6, -15384.1) in ABORT, t 83 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 0/4] in 271 s
+  12 the plots: 7 censused, 3 with a way of their own
+GATE TAXICLEAR: FAIL (2)
+[stderr]
+SHARD 0/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 1/4 (82.2 s) ---
+11a w7 the user's Cub: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the user's Cub   304 turn-around plans, the tightest 3.69 m over its need (HOME end1 -15 m the user's Cub)
+  11c the user's Cub   from the altiport apron after the slope roll-on: airborne at 50 s, the wing 4.93 m off (billboard ob:tw_g_launch at (315.4, -7807.3) in ROLL, t 38 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.6, -7868.6) in TAXI, t 5 s), crashed false)
+  11 the turn-around [shard 1/4] in 74 s
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 1/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 2/4 (536.6 s) ---
+11a w7 the Jodel: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the Jodel        304 turn-around plans, the tightest 4.89 m over its need (HOME end1 -15 m the Jodel)
+  11c the Cessna 172 (F-HCSN) declines East Point (strip-too-short: East Point Clearing has 150 m of strip for a 242 m landing run (and a 407 m take-off) - not going there) - flown to 02/20
+  FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: the altiport (280 m) too short for it from where it lines up - the take-off rejected, said, and stopped on the strip  (no rejection said | LINEUP>STOP>HOLD>ROLL>LIFTOFF, stopped -136.3 m along / -0.6 m across the strip (len 280))
+  FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: touched nothing  (0 node contacts, 0 trunk hits, crashed true)
+  11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: NOT airborne at 80 s, the wing 5.65 m off (billboard ob:tw_g_launch at (314.6, -7807.6) in ROLL, t 71 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 2/4] in 529 s
+GATE TAXICLEAR: FAIL (2)
+[stderr]
+SHARD 2/4: 2 of 10 heavy jobs
+(exit code 1)
+--- shard 3/4 (77.4 s) ---
+  11c the user's Cub   from Jumbo Mine's street 45 m from its south end: airborne at 58 s, the wing 2.06 m off (item mn_s_mine/clinic at (7255.0, -15352.9) in ROLL, t 39 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 3/4] in 68 s
+GATE TAXICLEAR: PASS
+=== CONTACT ===
+ok   SINK.liftIn is a metre or two  (1.5)
+  ok   the side and the edge keep the whole lift
+  ok   from liftIn in the lift is 0 on every class (concrete, grass, gravel)
+  ok   the ground sinks at least what the pavement lost (SINK.pre by the same law), 0..liftIn
+  ok   the deep sink still reaches S past d0 + ramp
+  ok   a strip on the patch pins a row at liftIn inside its edge
+  ok   every strip vertex from liftIn in is AT heightAt  (6.4e-8)
+  ok   off the patch (no sinkD0) a strip keeps its constant lift  (0.0700)
+  ok   Jolene road past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 340359, mean 0, p5 -3, p95 3.1 mm)
+  ok   Jolene apron past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 219159, mean 0.2, p5 -5.8, p95 8 mm)
+  ok   Jolene strip:concrete past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 103776, mean 0, p5 0, p95 0 mm)
+  FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 39212, mean -0.7, p5 -17, p95 11.8 mm)
+  ok   Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 34452, mean -0.4, p5 -9.3, p95 5.4 mm)
+  FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (879 of 197389 <= 749)
+  FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2209 of 118897 <= 1977)
+  ok   Jolene road band: pavement points within 5 mm of the ground no more than rev 28's 196 (+ slack)  (180 of 2021840 <= 236)
+  ok   Jolene road edge: pavement points within 5 mm of the ground no more than rev 28's 331 (+ slack)  (297 of 758463 <= 384)
+  ok   Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (7821 of 1137605 <= 8301)
+  ok   Jolene concrete edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (0 of 29957 <= 20)
+  ok   Jolene concrete band: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (0 of 272817 <= 20)
+  ok   Jolene concrete side: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (0 of 45007 <= 20)
+  ok   Jolene gravel edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (11 of 19793 <= 20)
+  FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (57 of 172994 <= 20)
+  ok   at rest: a blob under each wheel and one under the body  (4 for 3 wheels)
+  ok   at rest the wheels' blobs are at full strength (halo and core, G2055)  (0.80/0.90 0.80/0.90 0.80/0.90 0.24/0.00)
+  ok   each wheel's blob is straight under its node, on the ground
+  ok   20 cm up the blobs are fainter  (0.398)
+  ok   lifted past coreReach: the core is gone, the halo stays  (0.000 / 0.706)
+  ok   lifted, the halo spreads  (0.675 -> 0.703 m)
+  ok   pressed 2 cm in, the footprint lengthens  (0.179 -> 0.266 m)
+  ok   the core is as wide as the drawn tyre
+  ok   past reach: no blob
+  ok   on a floor 3 m up: the same blobs, on the floor  (4)
+  ok   past `reach` the wheels cast no blob  (1 left (the body's fades by bodyReach))
+  ok   on floats (sim.hydro) no blob
+  ok   over drawn water no wheel blob
+  ok   one InstancedMesh, transparent, no depth write, after the pavement (renderOrder 4), casting nothing
+  ok   the shader: pulled toward the eye on its ray, halo and core composed as occlusions, black (the ground multiplied)
+  ok   update writes one instance a blob  (4)
+  ok   the first blob sits on the sloped ground, on its plane  (y 0.0454, tilt 0.000 deg)
+  ok   every instance right-handed, its front face up the normal (G1002's were mirrored and culled)  (4/4 unmirrored, 4 facing up)
+  ok   its halo, core and footprint ride the instance attribute
+  ok   no blob: nothing drawn
+  ok   app.js poses the contact shadows right after poseModel in the frame
+  ok   contact negative: moving contact shadow before pose is rejected
+  ok   contact: removing optional pose timing preserves the wiring
+  ok   build.js ships contact_shadow.js before app.js
+  ok   app.js makes the world's and the shed's blob meshes at load, in their scenes
+  ok   in the shed: the cage's contacts or the flown wheels, on the floor
+  ok   the premises answer pavedNear
+  ok   13/31's centre is 13/31  (HOME)
+  ok   skipped by its own id, 13/31 does not answer for itself  (null)
+  ok   0.3 m off its edge: near within 0.5 m, not on it
+  ok   ...and its own band stones there are not refused by their own strip
+  FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+  ok   13/31's gravel shoulders are gone (rev 28): no y_sh surface shipped
+  ok   the pad (a PAVED surface polygon and its look polygon) answers
+  ok   render_world standRocks refuses a stone on or within its size + 0.5 m of another pavement
+  ok   scenery_life: litter never lies on a pavement
+  ok   scenery_life: a road's things keep off every pavement but their road, an apron's off every pavement
+  ok   scenery_life: the apron's clutter and cones stand outside it
+  ok   render_premises hands the life its pavedNear
+GROUND DRAWN: the patch's drop at w3's stand (open grass) 0 mm, its grid 2 m; FINE.step 5 m; TW_DRAW_DROP 0 mm; terrainH analytic (FLYDIY_GROUND_RASTER unset); 339 pavement meshes, 3985 patch chunks
+  ok   app.js TW_DRAW_DROP is 0 (G1543: the drawn tail gear on its node)
+  ok   render_premises.js drops the patch by patchDrop (G1541), not a flat 2 cm
+  ok   the patch at terrainH on the open grass round Jolene's aerodromes (no drop 3 m and more off a pavement)  (2383 points, 0 dropped)
+  ok   ...and 2 cm under a pavement, where its interior and side are drawn over it (none under a grass road: its own 1 cm, G2115)  (854 points, 0 not)
+  ok   inside a residential zone (z_village) the lots keep the patch 2 cm under them (G434.2)  (20.0 mm)
+  ok   mn_strip's stand is the start of mn_stand_lane  (0.00 m)
+  ok   mn_strip's stand stands on its drawn pad (mn_y_stand_d)  (paved true)
+  ok   the pad has an open edge (grass 1.5 m out)
+  ok   G1542: 1.5 m off the stand pad's open edge nothing is paved, nothing sunk, the drawn patch within 3 cm of the ground (the side tuck, no pit at the pad's edge)  (-21.2 mm)
+  ok   ...1 m inside the pad the patch takes the edge's 7 cm, not the deep sink  (5.2 cm)
+  ok   ...6 m inside, the deep sink  (0.80 m)
+  ok   HOME: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:concrete 0.7/0.0, apron:concrete 0.5/0.0, apron:concrete -1.3/0.0)
+  ok   w3: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch -1.5/2.0, patch -1.6/2.1, patch -1.2/0.1)
+  ok   mn_strip: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:gravel 0.7/0.0, apron:gravel 0.5/0.0, apron:gravel -1.3/0.0)
+  ok   nv_strip: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:grass 2.2/-1.4, apron:grass 1.6/-1.1, road -1.3/-0.0)
+  ok   tw_ski: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:grass 0.7/-0.0, apron:grass 0.5/-0.0, apron:grass -1.3/-0.0)
+  ok   w4: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:gravel 0.9/-0.2, apron:gravel 0.9/-0.3, apron:gravel -1.2/-0.2)
+  ok   w1: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:gravel 0.7/0.0, apron:gravel 0.5/-0.0, apron:gravel -1.3/0.0)
+  ok   mt_strip: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:snow 0.7/0.0, apron:snow 0.5/-0.0, apron:snow -1.3/-0.0)
+  ok   the metal Cessna (tricycle): stance turns the airframe onto its three wheels (not refused)  (-4.57 deg)
+  ok   the metal Cessna (tricycle): the stance holds - parked 2 s, the third wheel where it stood against the mains  (9.8 mm)
+  ok   the metal Cessna (tricycle): nothing but a wheel within 10 cm of the ground  (48.1 cm the lowest)
+  ok   the metal Cessna (tricycle): the lowest contact no higher than reset left it (no drop at the first step)  (0.0 mm)
+  ok   the Cub (taildragger): stance turns the airframe onto its three wheels (not refused)  (-11.41 deg)
+  ok   the Cub (taildragger): the stance holds - parked 2 s, the third wheel where it stood against the mains  (13.3 mm)
+  ok   the Cub (taildragger): nothing but a wheel within 10 cm of the ground  (28.9 cm the lowest)
+  ok   the Cub (taildragger): the lowest contact no higher than reset left it (no drop at the first step)  (-15.7 mm)
+GATE CONTACT: FAIL
+(exit code 1)
+=== TERRAINMATCH ===
+ok   gamer: the sites measured (every land strip with a record: stand, strip, lanes, both over-runs)  (86 sites)
+  ok   gamer w2 strip: |drawn - terrainH| p95 6.9 mm (<= 8), worst 55.5 (<= 60) off 1913 creased / stepped points [ALLOW: BUMPINESS: 02/20's band at chaos 0.4 (the user 16 Nov), its 1758 m ribbon draped over the bumps; worst 55.5 mm at (567.5, -45.2) on the crumble's dirt apron, which is not refined to the bumps]  (worst at 567.5,-45.2 on apron:dirt)
+  ok   gamer w2 overrun end: |drawn - terrainH| p95 0.1 mm (<= 5), worst 4.6 (<= 30) off 0 creased / stepped points  (worst at 245.8,675.3 on strip:concrete)
+  ok   gamer w2 overrun start: |drawn - terrainH| p95 2.8 mm (<= 5), worst 27.4 (<= 30) off 4 creased / stepped points  (worst at 990.2,-1020.6 on apron:concrete)
+  ok   gamer xw_rough strip: |drawn - terrainH| p95 3.4 mm (<= 5), worst 13.2 (<= 30) off 163 creased / stepped points  (worst at 595.1,-79 on strip:gravel)
+  ok   gamer xw_rough overrun end: |drawn - terrainH| p95 2.2 mm (<= 5), worst -7.4 (<= 30) off 0 creased / stepped points  (worst at 399.6,332.9 on apron:dirt)
+  ok   gamer xw_rough overrun start: |drawn - terrainH| p95 3.2 mm (<= 5), worst 34.7 (<= 40) off 5 creased / stepped points [ALLOW: BUMPINESS: w2 bumpy beside the lane (the user 16 Nov): 34.7 mm on its dirt apron at (861.6, -702.7)]  (worst at 861.6,-702.7 on apron:dirt)
+  ok   gamer HOME stand: |drawn - terrainH| p95 0.0 mm (<= 5), worst 0.0 (<= 30) off 0 creased / stepped points  (worst at -152.6,626.6 on apron:concrete)
+  ok   gamer HOME strip: |drawn - terrainH| p95 0.0 mm (<= 5), worst 7.7 (<= 30) off 0 creased / stepped points  (worst at 141.4,633.4 on road rim)
+  ok   gamer HOME overrun end: |drawn - terrainH| p95 1.3 mm (<= 5), worst 16.1 (<= 30) off 0 creased / stepped points  (worst at 645.7,1051.7 on apron:concrete)
+  ok   gamer HOME overrun start: |drawn - terrainH| p95 2.1 mm (<= 5), worst 23.3 (<= 30) off 7 creased / stepped points  (worst at -1227.3,-618.3 on apron:concrete)
+  ok   gamer HOME lane: |drawn - terrainH| p95 2.2 mm (<= 5), worst -7.0 (<= 30) off 0 creased / stepped points  (worst at -142.8,394.9 on road)
+  FAIL gamer HOME lane 2: |drawn - terrainH| p95 4.2 mm (<= 5), worst 78.8 (<= 30) off 47 creased / stepped points  (worst at 52.5,671.5 on road)
+  ok   gamer w3 stand: |drawn - terrainH| p95 0.0 mm (<= 5), worst -5.6 (<= 30) off 0 creased / stepped points  (worst at -687.6,-2387.6 on tier (patch))
+  ok   gamer w3 strip: |drawn - terrainH| p95 2.5 mm (<= 5), worst -21.9 (<= 30) off 8 creased / stepped points  (worst at -690.9,-2430.9 on road rim)
+  ok   gamer w3 overrun end: |drawn - terrainH| p95 0.4 mm (<= 5), worst 25.8 (<= 30) off 0 creased / stepped points  (worst at -1076.2,-2322.3 on apron:gravel)
+  ok   gamer w3 overrun start: |drawn - terrainH| p95 5.0 mm (<= 5), worst 19.2 (<= 45) off 40 creased / stepped points [ALLOW: r5's rim where r40's square end meets its side: G1001's side lift over a sliver pavedAt names r40's (so the site's edge filter keeps it); the 0.42 m pit under r40's cap past that end is gone (27_premises pastJoinedEnd, 2 Nov)]  (worst at -499,-2476.2 on road rim)
+  ok   gamer w3 lane: |drawn - terrainH| p95 2.5 mm (<= 5), worst 7.5 (<= 30) off 9 creased / stepped points  (worst at -694,-2427.4 on road)
+  ok   gamer mn_strip stand: |drawn - terrainH| p95 1.2 mm (<= 5), worst 28.5 (<= 30) off 0 creased / stepped points  (worst at 7271,-15323.5 on apron:gravel)
+  ok   gamer mn_strip strip: |drawn - terrainH| p95 1.8 mm (<= 5), worst -10.4 (<= 30) off 2 creased / stepped points  (worst at 7265.1,-15308.6 on road)
+  ok   gamer mn_strip overrun end: |drawn - terrainH| p95 1.7 mm (<= 5), worst 9.9 (<= 30) off 4 creased / stepped points  (worst at 7227.4,-15648.7 on tier (patch))
+  ok   gamer mn_strip overrun start: |drawn - terrainH| p95 5.9 mm (<= 8), worst -16.1 (<= 30) off 144 creased / stepped points [ALLOW: mn_main across its 18 m on the cut past the end: rows across 3 m (REFINE.roadV off: 13 k more over Jolene)]  (worst at 7267.4,-15246.1 on road)
+  ok   gamer mn_strip lane: |drawn - terrainH| p95 2.5 mm (<= 5), worst 7.1 (<= 30) off 0 creased / stepped points  (worst at 7264.5,-15337.4 on road)
+  ok   gamer nv_strip stand: |drawn - terrainH| p95 4.4 mm (<= 15), worst 18.1 (<= 50) off 13 creased / stepped points [ALLOW: nv_meadow: a grass polygon at its 2 m grid - refined it is +27 k triangles at nv_strip, where potato's count would grow (pavement.js REFINE: grass polygons not refined)]  (worst at 10073.4,-11714.3 on apron:grass)
+  ok   gamer nv_strip strip: |drawn - terrainH| p95 9.6 mm (<= 12), worst 14.5 (<= 30) off 175 creased / stepped points [ALLOW: BUMPINESS: nv_strip at chaos 0.4 (the user 16 Nov) under nv_meadow's 2 m grass grid (as nv_strip stand)]  (worst at 10018.1,-11614.1 on apron:grass)
+  FAIL gamer nv_strip overrun end: |drawn - terrainH| p95 8.5 mm (<= 8), worst -33.2 (<= 40) off 26 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 10004,-11587 on apron:grass)
+  ok   gamer nv_strip overrun start: |drawn - terrainH| p95 2.4 mm (<= 8), worst 18.2 (<= 30) off 11 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 10042.5,-11738.9 on apron:grass)
+  ok   gamer nv_strip lane: |drawn - terrainH| p95 6.3 mm (<= 10), worst -13.8 (<= 30) off 27 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 10050.1,-11725.2 on apron:grass)
+  ok   gamer tw_ski stand: |drawn - terrainH| p95 2.4 mm (<= 5), worst 22.4 (<= 30) off 0 creased / stepped points  (worst at 317.9,-7850.5 on apron:grass)
+  ok   gamer tw_ski strip: |drawn - terrainH| p95 3.6 mm (<= 5), worst -6.2 (<= 30) off 0 creased / stepped points  (worst at 315.6,-7806.8 on strip:grass)
+  ok   gamer tw_ski overrun end: |drawn - terrainH| p95 3.1 mm (<= 5), worst 9.6 (<= 40) off 19 creased / stepped points [ALLOW: its apron's concrete rim at (343, -7877): 34.2 mm, master's own (unmasked by the per-runway sample, AFB-0220)]  (worst at 365.2,-7878.2 on tier (patch))
+  ok   gamer tw_ski overrun start: |drawn - terrainH| p95 3.0 mm (<= 5), worst -9.6 (<= 30) off 11 creased / stepped points  (worst at 194.6,-7597.7 on tier (patch))
+  ok   gamer tw_ski lane: |drawn - terrainH| p95 1.3 mm (<= 5), worst 13.9 (<= 30) off 0 creased / stepped points  (worst at 312.2,-7842.8 on apron:grass)
+  ok   gamer w5 strip: |drawn - terrainH| p95 5.1 mm (<= 6), worst -15.6 (<= 30) off 135 creased / stepped points [ALLOW: BUMPINESS: w5 at chaos 0.4 (the user 16 Nov) under the user's grass apron a11~d at its 2 m grid (as w5 overrun end)]  (worst at 3182.3,-2797.9 on apron:gravel)
+  ok   gamer w5 overrun end: |drawn - terrainH| p95 12.4 mm (<= 15), worst -37.6 (<= 50) off 71 creased / stepped points [ALLOW: a11~d: the user's grass apron across it at its 2 m grid, as nv_meadow (pavement.js REFINE: grass polygons not refined - translucent, the patch seen through it); its gravel apron within 27 mm (2 Nov, master d1a754b94)]  (worst at 2834.1,-2912 on apron:grass)
+  ok   gamer w5 overrun start: |drawn - terrainH| p95 1.4 mm (<= 5), worst -9.5 (<= 30) off 3 creased / stepped points  (worst at 3247.2,-2767.5 on tier (patch))
+  ok   gamer w6 strip: |drawn - terrainH| p95 1.7 mm (<= 5), worst 9.8 (<= 105) off 4 creased / stepped points [ALLOW: BUMPINESS: w6 at chaos 0.8 (the user 16 Nov): 100.9 mm where a road's rim crosses it at (-4248.7, -22120.2) - the road is not draped over the strip's bumps (a visible seam; listed for the roads' owner)]  (worst at -4298.2,-22113.5 on strip:gravel)
+  ok   gamer w6 overrun end: |drawn - terrainH| p95 0.8 mm (<= 5), worst 9.0 (<= 30) off 0 creased / stepped points  (worst at -4329.4,-22124.7 on road)
+  ok   gamer w6 overrun start: |drawn - terrainH| p95 0.9 mm (<= 5), worst 8.7 (<= 30) off 0 creased / stepped points  (worst at -3946.2,-22098.4 on tier (patch))
+  ok   gamer w7 strip: |drawn - terrainH| p95 2.1 mm (<= 5), worst 6.4 (<= 30) off 0 creased / stepped points  (worst at -3836.1,-23660.5 on strip:dirt)
+  ok   gamer w7 overrun end: |drawn - terrainH| p95 0.8 mm (<= 5), worst -7.5 (<= 30) off 7 creased / stepped points  (worst at -4060.4,-23608.2 on tier (patch))
+  ok   gamer w7 overrun start: |drawn - terrainH| p95 0.6 mm (<= 5), worst 2.5 (<= 30) off 0 creased / stepped points  (worst at -3049.4,-23835.7 on tier (patch))
+  ok   gamer w4 stand: |drawn - terrainH| p95 0.4 mm (<= 5), worst 28.0 (<= 30) off 0 creased / stepped points  (worst at -1328.5,-17592.2 on apron:gravel)
+  ok   gamer w4 strip: |drawn - terrainH| p95 2.4 mm (<= 5), worst 8.7 (<= 30) off 0 creased / stepped points  (worst at -1470.8,-17776.2 on strip:gravel)
+  ok   gamer w4 overrun end: |drawn - terrainH| p95 1.6 mm (<= 5), worst -9.5 (<= 30) off 20 creased / stepped points  (worst at -1527.9,-17836.3 on tier (patch))
+  ok   gamer w4 overrun start: |drawn - terrainH| p95 0.3 mm (<= 5), worst 24.4 (<= 30) off 0 creased / stepped points  (worst at -1321.2,-17617.2 on apron:gravel)
+  ok   gamer w4 lane: |drawn - terrainH| p95 1.6 mm (<= 5), worst 6.7 (<= 30) off 0 creased / stepped points  (worst at -1328.1,-17616.9 on apron:gravel)
+  ok   gamer w8 strip: |drawn - terrainH| p95 4.0 mm (<= 5), worst -10.0 (<= 30) off 41 creased / stepped points  (worst at 4283.6,-16328.6 on strip:dirt)
+  ok   gamer w8 overrun end: |drawn - terrainH| p95 0.5 mm (<= 5), worst 9.8 (<= 30) off 1 creased / stepped points  (worst at 4575,-16050.8 on tier (patch))
+  ok   gamer w8 overrun start: |drawn - terrainH| p95 0.5 mm (<= 5), worst 8.5 (<= 30) off 0 creased / stepped points  (worst at 4165.8,-16446.2 on tier (patch))
+  ok   gamer w1 stand: |drawn - terrainH| p95 0.0 mm (<= 5), worst 0.0 (<= 30) off 0 creased / stepped points  (worst at 2674.5,-15896.3 on apron:gravel)
+  ok   gamer w1 strip: |drawn - terrainH| p95 3.0 mm (<= 5), worst 10.0 (<= 30) off 42 creased / stepped points  (worst at 2569.8,-16209.8 on strip:gravel)
+  ok   gamer w1 overrun end: |drawn - terrainH| p95 0.6 mm (<= 5), worst 8.7 (<= 30) off 0 creased / stepped points  (worst at 2744.2,-15782.8 on tier (patch))
+  ok   gamer w1 overrun start: |drawn - terrainH| p95 0.5 mm (<= 5), worst 7.9 (<= 30) off 1 creased / stepped points  (worst at 2548.8,-16262.6 on tier (patch))
+  ok   gamer w1 lane: |drawn - terrainH| p95 1.1 mm (<= 5), worst 10.0 (<= 30) off 1 creased / stepped points  (worst at 2687.5,-15919.4 on apron:gravel)
+  ok   gamer mt_strip stand: |drawn - terrainH| p95 3.8 mm (<= 5), worst 12.7 (<= 30) off 88 creased / stepped points  (worst at 9224.7,-5961.4 on apron:snow)
+  ok   gamer mt_strip strip: |drawn - terrainH| p95 2.7 mm (<= 5), worst -12.3 (<= 30) off 26 creased / stepped points  (worst at 9241.5,-5963.1 on apron:snow)
+  ok   gamer mt_strip overrun end: |drawn - terrainH| p95 3.1 mm (<= 5), worst 16.0 (<= 30) off 40 creased / stepped points  (worst at 9205.9,-5952.5 on apron:snow rim)
+  ok   gamer mt_strip overrun start: |drawn - terrainH| p95 1.5 mm (<= 5), worst -9.8 (<= 30) off 35 creased / stepped points  (worst at 9486.3,-5951.2 on tier (patch))
+  ok   gamer mt_strip lane: |drawn - terrainH| p95 4.1 mm (<= 5), worst -10.6 (<= 30) off 9 creased / stepped points  (worst at 9241.5,-5962.8 on apron:snow)
+  ok   gamer w9 strip: |drawn - terrainH| p95 0.0 mm (<= 5), worst 0.0 (<= 30) off 0 creased / stepped points  (worst at 4695.4,-20251.8 on strip:concrete)
+  ok   gamer w9 overrun end: |drawn - terrainH| p95 0.6 mm (<= 5), worst -7.3 (<= 30) off 2 creased / stepped points  (worst at 4242.4,-20471.1 on tier (patch))
+  ok   gamer w9 overrun start: |drawn - terrainH| p95 0.3 mm (<= 5), worst 3.1 (<= 30) off 0 creased / stepped points  (worst at 4837.7,-20203.7 on tier (patch))
+  ok   gamer w11 strip: |drawn - terrainH| p95 1.2 mm (<= 5), worst 9.2 (<= 30) off 0 creased / stepped points  (worst at 189.5,-15996.5 on strip:grass)
+  ok   gamer w11 overrun end: |drawn - terrainH| p95 1.4 mm (<= 5), worst -9.7 (<= 30) off 4 creased / stepped points  (worst at 194.7,-15801.9 on tier (patch))
+  ok   gamer w11 overrun start: |drawn - terrainH| p95 2.4 mm (<= 5), worst -9.7 (<= 30) off 28 creased / stepped points  (worst at 191.6,-16080.7 on tier (patch))
+  ok   gamer w12 strip: |drawn - terrainH| p95 1.2 mm (<= 5), worst 8.0 (<= 30) off 0 creased / stepped points  (worst at -3869.7,-15774.1 on strip:grass)
+  ok   gamer w12 overrun end: |drawn - terrainH| p95 0.5 mm (<= 5), worst -9.9 (<= 30) off 16 creased / stepped points  (worst at -3872.3,-16047.1 on tier (patch))
+  ok   gamer w12 overrun start: |drawn - terrainH| p95 1.2 mm (<= 5), worst -9.7 (<= 30) off 11 creased / stepped points  (worst at -3876,-15562.7 on tier (patch))
+  ok   gamer w13 strip: |drawn - terrainH| p95 1.5 mm (<= 5), worst 9.7 (<= 30) off 7 creased / stepped points  (worst at 3352.3,-6257.8 on strip:grass)
+  ok   gamer w13 overrun end: |drawn - terrainH| p95 1.2 mm (<= 5), worst -8.4 (<= 30) off 2 creased / stepped points  (worst at 3432,-6357.3 on tier (patch))
+  ok   gamer w13 overrun start: |drawn - terrainH| p95 1.0 mm (<= 5), worst 10.0 (<= 30) off 7 creased / stepped points  (worst at 3141.2,-6022.3 on tier (patch))
+  ok   gamer w14 strip: |drawn - terrainH| p95 1.9 mm (<= 5), worst 16.1 (<= 30) off 0 creased / stepped points  (worst at -4829.7,-13427.2 on road rim)
+  ok   gamer w14 overrun end: |drawn - terrainH| p95 0.3 mm (<= 5), worst 9.4 (<= 30) off 2 creased / stepped points  (worst at -4037.9,-13629.8 on tier (patch))
+  ok   gamer w14 overrun start: |drawn - terrainH| p95 0.7 mm (<= 5), worst -3.5 (<= 30) off 0 creased / stepped points  (worst at -5800.2,-13189.6 on tier (patch))
+  ok   gamer w15 strip: |drawn - terrainH| p95 1.6 mm (<= 5), worst -9.7 (<= 30) off 5 creased / stepped points  (worst at 353.8,-8924.3 on strip:grass)
+  ok   gamer w15 overrun end: |drawn - terrainH| p95 1.1 mm (<= 5), worst 9.3 (<= 30) off 9 creased / stepped points  (worst at 1246.4,-9074.7 on tier (patch))
+  ok   gamer w15 overrun start: |drawn - terrainH| p95 2.5 mm (<= 5), worst 9.9 (<= 30) off 58 creased / stepped points  (worst at 270.2,-8890 on tier (patch))
+  FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  ok   gamer w16 overrun end: |drawn - terrainH| p95 1.1 mm (<= 5), worst -9.7 (<= 30) off 5 creased / stepped points  (worst at -544,-17084.2 on tier (patch))
+  ok   gamer w16 overrun start: |drawn - terrainH| p95 1.3 mm (<= 5), worst 9.6 (<= 30) off 13 creased / stepped points  (worst at -685.7,-17389.3 on tier (patch))
+  FAIL gamer w17 strip: |drawn - terrainH| p95 9.8 mm (<= 5), worst 25.0 (<= 30) off 295 creased / stepped points  (worst at 10843.4,-5715.4 on apron:grass)
+  ok   gamer w17 overrun end: |drawn - terrainH| p95 3.4 mm (<= 5), worst -15.8 (<= 30) off 20 creased / stepped points  (worst at 10739.6,-5786 on apron:grass)
+  FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 117 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  ok   gamer w18 overrun end: |drawn - terrainH| p95 2.0 mm (<= 5), worst 10.0 (<= 30) off 87 creased / stepped points  (worst at 8197.1,20.6 on tier (patch))
+  ok   gamer w18 overrun start: |drawn - terrainH| p95 2.2 mm (<= 5), worst 9.9 (<= 30) off 52 creased / stepped points  (worst at 8041.2,221.3 on tier (patch))
+  ok   the wheels: the Cub, the Jodel and the metal Cessna at every stand  (24 placings)
+  ok   the drawn ground under every wheel within 11 mm of terrainH  (worst -2.0 mm, nv_strip cessna on apron:grass)
+  ok   potato: the sites measured (every land strip with a record: stand, strip, lanes, both over-runs)  (86 sites)
+  ok   potato w2 strip: |drawn - terrainH| p95 6.9 mm (<= 8), worst 55.5 (<= 60) off 1913 creased / stepped points [ALLOW: BUMPINESS: 02/20's band at chaos 0.4 (the user 16 Nov), its 1758 m ribbon draped over the bumps; worst 55.5 mm at (567.5, -45.2) on the crumble's dirt apron, which is not refined to the bumps]  (worst at 567.5,-45.2 on apron:dirt)
+  ok   potato w2 overrun end: |drawn - terrainH| p95 0.1 mm (<= 5), worst 4.6 (<= 30) off 0 creased / stepped points  (worst at 245.8,675.3 on strip:concrete)
+  ok   potato w2 overrun start: |drawn - terrainH| p95 2.8 mm (<= 5), worst 27.4 (<= 30) off 4 creased / stepped points  (worst at 990.2,-1020.6 on apron:concrete)
+  ok   potato xw_rough strip: |drawn - terrainH| p95 3.4 mm (<= 5), worst 13.2 (<= 30) off 163 creased / stepped points  (worst at 595.1,-79 on strip:gravel)
+  ok   potato xw_rough overrun end: |drawn - terrainH| p95 2.2 mm (<= 5), worst -7.4 (<= 30) off 0 creased / stepped points  (worst at 399.6,332.9 on apron:dirt)
+  ok   potato xw_rough overrun start: |drawn - terrainH| p95 3.2 mm (<= 5), worst 34.7 (<= 40) off 5 creased / stepped points [ALLOW: BUMPINESS: w2 bumpy beside the lane (the user 16 Nov): 34.7 mm on its dirt apron at (861.6, -702.7)]  (worst at 861.6,-702.7 on apron:dirt)
+  ok   potato HOME stand: |drawn - terrainH| p95 0.0 mm (<= 5), worst 0.0 (<= 30) off 0 creased / stepped points  (worst at -152.6,626.6 on apron:concrete)
+  ok   potato HOME strip: |drawn - terrainH| p95 0.0 mm (<= 5), worst 7.7 (<= 30) off 0 creased / stepped points  (worst at 141.4,633.4 on road rim)
+  ok   potato HOME overrun end: |drawn - terrainH| p95 1.3 mm (<= 5), worst 16.1 (<= 30) off 0 creased / stepped points  (worst at 645.7,1051.7 on apron:concrete)
+  ok   potato HOME overrun start: |drawn - terrainH| p95 2.1 mm (<= 5), worst 23.3 (<= 30) off 7 creased / stepped points  (worst at -1227.3,-618.3 on apron:concrete)
+  ok   potato HOME lane: |drawn - terrainH| p95 2.2 mm (<= 5), worst -7.0 (<= 30) off 0 creased / stepped points  (worst at -142.8,394.9 on road)
+  FAIL potato HOME lane 2: |drawn - terrainH| p95 4.2 mm (<= 5), worst 78.8 (<= 30) off 47 creased / stepped points  (worst at 52.5,671.5 on road)
+  ok   potato w3 stand: |drawn - terrainH| p95 0.0 mm (<= 5), worst -5.6 (<= 30) off 0 creased / stepped points  (worst at -687.6,-2387.6 on tier (patch))
+  ok   potato w3 strip: |drawn - terrainH| p95 2.5 mm (<= 5), worst -21.9 (<= 30) off 8 creased / stepped points  (worst at -690.9,-2430.9 on road rim)
+  ok   potato w3 overrun end: |drawn - terrainH| p95 0.4 mm (<= 5), worst 25.8 (<= 30) off 0 creased / stepped points  (worst at -1076.2,-2322.3 on apron:gravel)
+  ok   potato w3 overrun start: |drawn - terrainH| p95 5.0 mm (<= 5), worst 19.2 (<= 45) off 40 creased / stepped points [ALLOW: r5's rim where r40's square end meets its side: G1001's side lift over a sliver pavedAt names r40's (so the site's edge filter keeps it); the 0.42 m pit under r40's cap past that end is gone (27_premises pastJoinedEnd, 2 Nov)]  (worst at -499,-2476.2 on road rim)
+  ok   potato w3 lane: |drawn - terrainH| p95 2.5 mm (<= 5), worst 7.5 (<= 30) off 9 creased / stepped points  (worst at -694,-2427.4 on road)
+  ok   potato mn_strip stand: |drawn - terrainH| p95 1.2 mm (<= 5), worst 28.5 (<= 30) off 0 creased / stepped points  (worst at 7271,-15323.5 on apron:gravel)
+  ok   potato mn_strip strip: |drawn - terrainH| p95 1.8 mm (<= 5), worst -10.4 (<= 30) off 2 creased / stepped points  (worst at 7265.1,-15308.6 on road)
+  ok   potato mn_strip overrun end: |drawn - terrainH| p95 1.7 mm (<= 5), worst 9.9 (<= 30) off 4 creased / stepped points  (worst at 7227.4,-15648.7 on tier (patch))
+  ok   potato mn_strip overrun start: |drawn - terrainH| p95 5.9 mm (<= 8), worst -16.1 (<= 30) off 144 creased / stepped points [ALLOW: mn_main across its 18 m on the cut past the end: rows across 3 m (REFINE.roadV off: 13 k more over Jolene)]  (worst at 7267.4,-15246.1 on road)
+  ok   potato mn_strip lane: |drawn - terrainH| p95 2.5 mm (<= 5), worst 7.1 (<= 30) off 0 creased / stepped points  (worst at 7264.5,-15337.4 on road)
+  ok   potato nv_strip stand: |drawn - terrainH| p95 4.4 mm (<= 15), worst 18.1 (<= 50) off 13 creased / stepped points [ALLOW: nv_meadow: a grass polygon at its 2 m grid - refined it is +27 k triangles at nv_strip, where potato's count would grow (pavement.js REFINE: grass polygons not refined)]  (worst at 10073.4,-11714.3 on apron:grass)
+  ok   potato nv_strip strip: |drawn - terrainH| p95 9.6 mm (<= 12), worst 14.5 (<= 30) off 175 creased / stepped points [ALLOW: BUMPINESS: nv_strip at chaos 0.4 (the user 16 Nov) under nv_meadow's 2 m grass grid (as nv_strip stand)]  (worst at 10018.1,-11614.1 on apron:grass)
+  FAIL potato nv_strip overrun end: |drawn - terrainH| p95 8.5 mm (<= 8), worst -33.2 (<= 40) off 26 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 10004,-11587 on apron:grass)
+  ok   potato nv_strip overrun start: |drawn - terrainH| p95 2.4 mm (<= 8), worst 18.2 (<= 30) off 11 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 10042.5,-11738.9 on apron:grass)
+  ok   potato nv_strip lane: |drawn - terrainH| p95 6.3 mm (<= 10), worst -13.8 (<= 30) off 27 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 10050.1,-11725.2 on apron:grass)
+  ok   potato tw_ski stand: |drawn - terrainH| p95 2.4 mm (<= 5), worst 22.4 (<= 30) off 0 creased / stepped points  (worst at 317.9,-7850.5 on apron:grass)
+  ok   potato tw_ski strip: |drawn - terrainH| p95 3.6 mm (<= 5), worst -6.2 (<= 30) off 0 creased / stepped points  (worst at 315.6,-7806.8 on strip:grass)
+  ok   potato tw_ski overrun end: |drawn - terrainH| p95 3.1 mm (<= 5), worst 9.6 (<= 40) off 19 creased / stepped points [ALLOW: its apron's concrete rim at (343, -7877): 34.2 mm, master's own (unmasked by the per-runway sample, AFB-0220)]  (worst at 365.2,-7878.2 on tier (patch))
+  ok   potato tw_ski overrun start: |drawn - terrainH| p95 3.0 mm (<= 5), worst -9.6 (<= 30) off 11 creased / stepped points  (worst at 194.6,-7597.7 on tier (patch))
+  ok   potato tw_ski lane: |drawn - terrainH| p95 1.3 mm (<= 5), worst 13.9 (<= 30) off 0 creased / stepped points  (worst at 312.2,-7842.8 on apron:grass)
+  ok   potato w5 strip: |drawn - terrainH| p95 5.1 mm (<= 6), worst -15.6 (<= 30) off 135 creased / stepped points [ALLOW: BUMPINESS: w5 at chaos 0.4 (the user 16 Nov) under the user's grass apron a11~d at its 2 m grid (as w5 overrun end)]  (worst at 3182.3,-2797.9 on apron:gravel)
+  ok   potato w5 overrun end: |drawn - terrainH| p95 12.4 mm (<= 15), worst -37.6 (<= 50) off 71 creased / stepped points [ALLOW: a11~d: the user's grass apron across it at its 2 m grid, as nv_meadow (pavement.js REFINE: grass polygons not refined - translucent, the patch seen through it); its gravel apron within 27 mm (2 Nov, master d1a754b94)]  (worst at 2834.1,-2912 on apron:grass)
+  ok   potato w5 overrun start: |drawn - terrainH| p95 1.4 mm (<= 5), worst -9.5 (<= 30) off 3 creased / stepped points  (worst at 3247.2,-2767.5 on tier (patch))
+  ok   potato w6 strip: |drawn - terrainH| p95 1.7 mm (<= 5), worst 9.8 (<= 105) off 4 creased / stepped points [ALLOW: BUMPINESS: w6 at chaos 0.8 (the user 16 Nov): 100.9 mm where a road's rim crosses it at (-4248.7, -22120.2) - the road is not draped over the strip's bumps (a visible seam; listed for the roads' owner)]  (worst at -4298.2,-22113.5 on strip:gravel)
+  ok   potato w6 overrun end: |drawn - terrainH| p95 0.8 mm (<= 5), worst 9.0 (<= 30) off 0 creased / stepped points  (worst at -4329.4,-22124.7 on road)
+  ok   potato w6 overrun start: |drawn - terrainH| p95 0.9 mm (<= 5), worst 8.7 (<= 30) off 0 creased / stepped points  (worst at -3946.2,-22098.4 on tier (patch))
+  ok   potato w7 strip: |drawn - terrainH| p95 2.1 mm (<= 5), worst 6.4 (<= 30) off 0 creased / stepped points  (worst at -3836.1,-23660.5 on strip:dirt)
+  ok   potato w7 overrun end: |drawn - terrainH| p95 0.8 mm (<= 5), worst -7.5 (<= 30) off 7 creased / stepped points  (worst at -4060.4,-23608.2 on tier (patch))
+  ok   potato w7 overrun start: |drawn - terrainH| p95 0.6 mm (<= 5), worst 2.5 (<= 30) off 0 creased / stepped points  (worst at -3049.4,-23835.7 on tier (patch))
+  ok   potato w4 stand: |drawn - terrainH| p95 0.4 mm (<= 5), worst 28.0 (<= 30) off 0 creased / stepped points  (worst at -1328.5,-17592.2 on apron:gravel)
+  ok   potato w4 strip: |drawn - terrainH| p95 2.4 mm (<= 5), worst 8.7 (<= 30) off 0 creased / stepped points  (worst at -1470.8,-17776.2 on strip:gravel)
+  ok   potato w4 overrun end: |drawn - terrainH| p95 1.6 mm (<= 5), worst -9.5 (<= 30) off 20 creased / stepped points  (worst at -1527.9,-17836.3 on tier (patch))
+  ok   potato w4 overrun start: |drawn - terrainH| p95 0.3 mm (<= 5), worst 24.4 (<= 30) off 0 creased / stepped points  (worst at -1321.2,-17617.2 on apron:gravel)
+  ok   potato w4 lane: |drawn - terrainH| p95 1.6 mm (<= 5), worst 6.7 (<= 30) off 0 creased / stepped points  (worst at -1328.1,-17616.9 on apron:gravel)
+  ok   potato w8 strip: |drawn - terrainH| p95 4.0 mm (<= 5), worst -10.0 (<= 30) off 41 creased / stepped points  (worst at 4283.6,-16328.6 on strip:dirt)
+  ok   potato w8 overrun end: |drawn - terrainH| p95 0.5 mm (<= 5), worst 9.8 (<= 30) off 1 creased / stepped points  (worst at 4575,-16050.8 on tier (patch))
+  ok   potato w8 overrun start: |drawn - terrainH| p95 0.5 mm (<= 5), worst 8.5 (<= 30) off 0 creased / stepped points  (worst at 4165.8,-16446.2 on tier (patch))
+  ok   potato w1 stand: |drawn - terrainH| p95 0.0 mm (<= 5), worst 0.0 (<= 30) off 0 creased / stepped points  (worst at 2674.5,-15896.3 on apron:gravel)
+  ok   potato w1 strip: |drawn - terrainH| p95 3.0 mm (<= 5), worst 10.0 (<= 30) off 42 creased / stepped points  (worst at 2569.8,-16209.8 on strip:gravel)
+  ok   potato w1 overrun end: |drawn - terrainH| p95 0.6 mm (<= 5), worst 8.7 (<= 30) off 0 creased / stepped points  (worst at 2744.2,-15782.8 on tier (patch))
+  ok   potato w1 overrun start: |drawn - terrainH| p95 0.5 mm (<= 5), worst 7.9 (<= 30) off 1 creased / stepped points  (worst at 2548.8,-16262.6 on tier (patch))
+  ok   potato w1 lane: |drawn - terrainH| p95 1.1 mm (<= 5), worst 10.0 (<= 30) off 1 creased / stepped points  (worst at 2687.5,-15919.4 on apron:gravel)
+  ok   potato mt_strip stand: |drawn - terrainH| p95 3.8 mm (<= 5), worst 12.7 (<= 30) off 88 creased / stepped points  (worst at 9224.7,-5961.4 on apron:snow)
+  ok   potato mt_strip strip: |drawn - terrainH| p95 2.7 mm (<= 5), worst -12.3 (<= 30) off 26 creased / stepped points  (worst at 9241.5,-5963.1 on apron:snow)
+  ok   potato mt_strip overrun end: |drawn - terrainH| p95 3.1 mm (<= 5), worst 16.0 (<= 30) off 40 creased / stepped points  (worst at 9205.9,-5952.5 on apron:snow rim)
+  ok   potato mt_strip overrun start: |drawn - terrainH| p95 1.5 mm (<= 5), worst -9.8 (<= 30) off 35 creased / stepped points  (worst at 9486.3,-5951.2 on tier (patch))
+  ok   potato mt_strip lane: |drawn - terrainH| p95 4.1 mm (<= 5), worst -10.6 (<= 30) off 9 creased / stepped points  (worst at 9241.5,-5962.8 on apron:snow)
+  ok   potato w9 strip: |drawn - terrainH| p95 0.0 mm (<= 5), worst 0.0 (<= 30) off 0 creased / stepped points  (worst at 4695.4,-20251.8 on strip:concrete)
+  ok   potato w9 overrun end: |drawn - terrainH| p95 0.6 mm (<= 5), worst -7.3 (<= 30) off 2 creased / stepped points  (worst at 4242.4,-20471.1 on tier (patch))
+  ok   potato w9 overrun start: |drawn - terrainH| p95 0.3 mm (<= 5), worst 3.1 (<= 30) off 0 creased / stepped points  (worst at 4837.7,-20203.7 on tier (patch))
+  ok   potato w11 strip: |drawn - terrainH| p95 1.2 mm (<= 5), worst 9.2 (<= 30) off 0 creased / stepped points  (worst at 189.5,-15996.5 on strip:grass)
+  ok   potato w11 overrun end: |drawn - terrainH| p95 1.4 mm (<= 5), worst -9.7 (<= 30) off 4 creased / stepped points  (worst at 194.7,-15801.9 on tier (patch))
+  ok   potato w11 overrun start: |drawn - terrainH| p95 2.4 mm (<= 5), worst -9.7 (<= 30) off 28 creased / stepped points  (worst at 191.6,-16080.7 on tier (patch))
+  ok   potato w12 strip: |drawn - terrainH| p95 1.2 mm (<= 5), worst 8.0 (<= 30) off 0 creased / stepped points  (worst at -3869.7,-15774.1 on strip:grass)
+  ok   potato w12 overrun end: |drawn - terrainH| p95 0.5 mm (<= 5), worst -9.9 (<= 30) off 16 creased / stepped points  (worst at -3872.3,-16047.1 on tier (patch))
+  ok   potato w12 overrun start: |drawn - terrainH| p95 1.2 mm (<= 5), worst -9.7 (<= 30) off 11 creased / stepped points  (worst at -3876,-15562.7 on tier (patch))
+  ok   potato w13 strip: |drawn - terrainH| p95 1.5 mm (<= 5), worst 9.7 (<= 30) off 7 creased / stepped points  (worst at 3352.3,-6257.8 on strip:grass)
+  ok   potato w13 overrun end: |drawn - terrainH| p95 1.2 mm (<= 5), worst -8.4 (<= 30) off 2 creased / stepped points  (worst at 3432,-6357.3 on tier (patch))
+  ok   potato w13 overrun start: |drawn - terrainH| p95 1.0 mm (<= 5), worst 10.0 (<= 30) off 7 creased / stepped points  (worst at 3141.2,-6022.3 on tier (patch))
+  ok   potato w14 strip: |drawn - terrainH| p95 1.9 mm (<= 5), worst 16.1 (<= 30) off 0 creased / stepped points  (worst at -4829.7,-13427.2 on road rim)
+  ok   potato w14 overrun end: |drawn - terrainH| p95 0.3 mm (<= 5), worst 9.4 (<= 30) off 2 creased / stepped points  (worst at -4037.9,-13629.8 on tier (patch))
+  ok   potato w14 overrun start: |drawn - terrainH| p95 0.7 mm (<= 5), worst -3.5 (<= 30) off 0 creased / stepped points  (worst at -5800.2,-13189.6 on tier (patch))
+  ok   potato w15 strip: |drawn - terrainH| p95 1.6 mm (<= 5), worst -9.7 (<= 30) off 5 creased / stepped points  (worst at 353.8,-8924.3 on strip:grass)
+  ok   potato w15 overrun end: |drawn - terrainH| p95 1.1 mm (<= 5), worst 9.3 (<= 30) off 9 creased / stepped points  (worst at 1246.4,-9074.7 on tier (patch))
+  ok   potato w15 overrun start: |drawn - terrainH| p95 2.5 mm (<= 5), worst 9.9 (<= 30) off 58 creased / stepped points  (worst at 270.2,-8890 on tier (patch))
+  FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  ok   potato w16 overrun end: |drawn - terrainH| p95 1.1 mm (<= 5), worst -9.7 (<= 30) off 5 creased / stepped points  (worst at -544,-17084.2 on tier (patch))
+  ok   potato w16 overrun start: |drawn - terrainH| p95 1.3 mm (<= 5), worst 9.6 (<= 30) off 13 creased / stepped points  (worst at -685.7,-17389.3 on tier (patch))
+  FAIL potato w17 strip: |drawn - terrainH| p95 9.8 mm (<= 5), worst 25.0 (<= 30) off 295 creased / stepped points  (worst at 10843.4,-5715.4 on apron:grass)
+  ok   potato w17 overrun end: |drawn - terrainH| p95 3.4 mm (<= 5), worst -15.8 (<= 30) off 20 creased / stepped points  (worst at 10739.6,-5786 on apron:grass)
+  FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 117 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  ok   potato w18 overrun end: |drawn - terrainH| p95 2.0 mm (<= 5), worst 10.0 (<= 30) off 87 creased / stepped points  (worst at 8197.1,20.6 on tier (patch))
+  ok   potato w18 overrun start: |drawn - terrainH| p95 2.2 mm (<= 5), worst 9.9 (<= 30) off 52 creased / stepped points  (worst at 8041.2,221.3 on tier (patch))
+GROUND DRAWN: the patch's drop at w3's stand (open grass) 0 mm, its grid 2 m; FINE.step 5 m; TW_DRAW_DROP 0 mm; terrainH the premises raster (the page's default); 339 pavement meshes, 3985 patch chunks
+  FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (5750 points, the shallowest 0.3 m at w17 start +99 m)
+  ok   render_premises: the near level sinks from SINK0_IN = res[0] x sqrt2 further in under a refined pavement (sinkNear; the town's roads keep the line)
+  ok   ...the near level is drawn from Y1, the coarse levels from Y (G660's sink from the opaque line, unchanged)
+  ok   the deep sink is 0 at a vertex SINK0_IN inside the opaque line (only the edge's 7 cm)  (2.828 m)
+  ok   along every strip's edge (the line, 0.5-3 m out) the near level stands within the edge's 7 + 2 cm of the ground - no pocket of the deep sink (was 5-13 cm, 0.4 m at mn_strip)  (14039 points, the deepest -84.7 mm at tw_ski 0.5 m out)
+  ok   pavement.js liftOver: 1 off another pavement, 0 from liftIn inside it (its own lift law)
+  ok   pavement.js stripGeometry: a row at liftIn inside each end, the strip at the ground from it in (tw_ski's start: +52 mm 1.5 m in)  (at liftIn 0, past it 0)
+  ok   pavement.js REFINE: a strip on a crest gains rows where it curves (its triangles' centres within the tolerance past liftIn); no sinkD0 (the analytic world): its own rows  (41 -> 77 rows along, worst centre 3.86 mm)
+  ok   render_premises: an aerodrome's roads (along) and its opaque aprons refine - the town's, the harbour's and the grass ones do not
+  ok   pavement.js translucent: a grass road alone (its tracks drawn, the grass between them the patch)
+  ok   sinkAt under a grass road: 1 cm, no pre-sink  (0.01)
+  ok   ...and the grass road stands 1 cm over the ground on its middle  (0.009999999776482582)
+  ok   render_premises patchDrop: no 2 cm under a grass road (its own margin is the gap)
+  ok   the tier at w3's stand: its edge band ON the patch's near level (its own triangles) and its core ON the law  (band 2016 vertices, 0.0000 mm; core 1089, 0.000000 mm)
+  ok   ...the layer's uniform sinks its vertices more than a cell inside (their triangles within 2 cells: the band) - the core starts after the ramp  ([-680,-2380,14,3])
+  ok   ...one draw of 8192 triangles
+  ok   ...every normal of the tier finite, unit and up (11 Nov, the black bars: its +z edge row was NaN)  (0 bad of 4225)
+  ok   the tier at mn_strip's stand: its edge band ON the patch's near level (its own triangles) and its core ON the law  (band 2016 vertices, 0.0000 mm; core 1089, 0.000000 mm)
+  ok   ...the layer's uniform sinks its vertices more than a cell inside (their triangles within 2 cells: the band) - the core starts after the ramp  ([7280,-15316,14,3])
+  ok   ...one draw of 8192 triangles
+  ok   ...every normal of the tier finite, unit and up (11 Nov, the black bars: its +z edge row was NaN)  (0 bad of 4225)
+  ok   render_world: the ground hook sinks a vertex under the tier by uTier (a vertex test: no discard, early-Z kept)
+  ok   ...off for every ground program (the ring, the far terrain) but the patch's (opts.tierU) and the fine tiles' (TIER_U.fine)
+  ok   ...the tier's own materials: the same program keys as their layer's, their own uniforms (no sink), a polygon offset over the band they share
+  ok   ...worldUpdate drives it (the aeroplane's position), a live edit of the ground drops it
+  ok   build.js ships ground_tier.js before render_world.js
+  ok   potato's patchTolPx (6) has its base here (master d1a754b94)
+  FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3563812 -> 3665316 (patch 430400, pavement 3226724, tier 8192))
+  FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 3891938 (patch 412464, pavement 3471282, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4442836 (patch 1207920, pavement 3226724, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4724754 (patch 1245280, pavement 3471282, tier 8192))
+  ok   render_premises: no skirt on an edge two chunks of one block share (one LOD: one row of vertices)
+GATE TERRAINMATCH: FAIL
+[stderr]
+cage float layer: gear modules not loaded
+(exit code 1)
+=== SIMWORKER-PAGE ===
+== cub: inline vs ?simw=1, 40 s of flight from the roll-out at 2x
+  steps compared 1200 of the 1200 simw published (inline reached 2400, simw showed 2400, posted 2402)
+  page reads compared on 1200 frames (simw 1200 rows, inline 1200)
+  main-thread solver steps in flight: inline 2400, simw 0 (strays 0)
+  simw: phase live, placement true, world version sent 1202 seen 1201, wvBad 0, snapshots 1201, commands 3601, init 952 ms (boot fetch 4712 ms, 79.0 MiB), held 0 frames for it
+  phases: inline ends TAXI, simw ends TAXI; wall: inline 315 s (roll-out 47 s, flight 53 s), simw 268 s (roll-out 43 s, flight 37 s); rss 4699 / 6407 MB
+  FAIL step 2 differs: p, v, CG
+  FAIL page reads at step 2 differ: cgPos, axes, bodyOrigin
+== cessna: inline vs ?simw=1, 40 s of flight from the roll-out at 2x
+  steps compared 1200 of the 1200 simw published (inline reached 2400, simw showed 2400, posted 2402)
+  page reads compared on 1200 frames (simw 1200 rows, inline 1200)
+  main-thread solver steps in flight: inline 2400, simw 0 (strays 0)
+  simw: phase live, placement true, world version sent 1202 seen 1201, wvBad 0, snapshots 1201, commands 3601, init 919 ms (boot fetch 4817 ms, 79.0 MiB), held 0 frames for it
+  phases: inline ends TAXI, simw ends TAXI; wall: inline 381 s (roll-out 70 s, flight 94 s), simw 382 s (roll-out 77 s, flight 65 s); rss 4796 / 6397 MB
+  FAIL step 2 differs: p, v, CG
+  FAIL page reads at step 2 differ: cgPos, axes, bodyOrigin
+GATE SIMWORKER-PAGE: FAIL (4)
+(exit code 1)
+=== STAGES ===
+GATE STAGES
+  FAIL 1 the record's stages obey the sandbox's law (a band through the max is open) and issues() is empty  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [every track at 0] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [field:0] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [field:1] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [field:2] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [minedock:0] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [minedock:1] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [minedock:2] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [minedock:3] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [resort:0] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [resort:1] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [resort:2] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [survey:0] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [survey:1] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [survey:2] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [clients:0] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [clients:1] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [observatory:0] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [observatory:1] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [observatory:2] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [home:0] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [home:1] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [home:2] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [home:3] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [home:4] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [home:5] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [community:0] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [community:1] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [community:2] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [community:3] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [community:4] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [community:5] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [community:6] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [heritage:0] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [heritage:1] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [lumber:0] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [lumber:1] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  FAIL 2 [lumber:2] the staged record is valid  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+  37 stage values composed and censused (16428 rows) in 167 s
+GATE STAGES: FAIL (38)
+(exit code 1)
+
+──────── summary ────────
+TAXICLEAR FAIL  1541.3 s  [4 shards]
+CONTACT   FAIL   244.8 s
+TERRAINMATCH FAIL   370.8 s
+SIMWORKER-PAGE FAIL  1346.8 s
+STAGES    FAIL   167.8 s
+total           3671.5 s
+wall            1541.3 s  (jobs 4)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-07T22:47:18Z
