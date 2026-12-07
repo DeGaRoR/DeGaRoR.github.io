@@ -1,0 +1,14 @@
+PILOTACT FAIL GATE PILOTACT: FAIL (1) (no FAIL-prefixed rows; see run.log)
+TAKEOFF FAIL FAIL stand · 2 m/s cross (-z): the stab rolls under 2.5 deg against the mains through the taxi (G199.5, P6) — 2.70 deg
+    FAIL turn-around (cub, East Point): never off the strip — 22.0 s, -5.7 m past an end
+TAXICLEAR CUT (killed by its timeout in run_gates)
+LINEUP FAIL FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+    FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+    FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+    FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+    FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 244 s
+    FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 0.89 m, 7.90 deg
+DESTTO FAIL FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL
+FLIGHTQ FAIL FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
+ROUTE PENDING (not run yet)
+TAILWHEEL PENDING (not run yet)
