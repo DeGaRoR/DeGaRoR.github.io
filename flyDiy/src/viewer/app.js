@@ -1288,8 +1288,24 @@
   let envSlice = null;
   const ENV_BAKES = { oneShot: 0, slices: 0, jobs: 0, requests: 0 };
   if (typeof window !== 'undefined') window.FLYDIY_ENV_BAKES = () => Object.assign({ running: envSlice ? envSlice.step : -1 }, ENV_BAKES);
+  // GARAGE-STALLS R2 (PERF-LEAD 7 Dec, the user: "absolute garage responsiveness"): THE ENVIRONMENT'S KEY FROM THE FIRST DRAW.
+  // three keys a program on its env map's CubeUV HEIGHT only (CUBEUV_MAX_MIP / TEXEL_*: WebGLPrograms reads envMap.image.height),
+  // and both of this room's env maps - the room's PMREM of a ENV_CUBE cube and the sky probe's fromScene (256) - are 4*256 high.
+  // A 1 x 4*ENV_CUBE black texture with the CubeUV mapping keys every garage program exactly as the bake will, with no PMREM
+  // run: set as the room's environment the moment the room is built, the bake's texture later is a TEXTURE swap, not a
+  // recompile (the user's 1060 log: 217 repeat links, 29 s blocking, the late env among the causes). One, never disposed (4 KB).
+  const ENV_CUBE = 256;
+  let envStub = null;
+  function envKeyStub() {
+    if (!envStub && THREE.DataTexture && THREE.CubeUVReflectionMapping !== undefined) {
+      const h = 4 * Math.pow(2, Math.floor(Math.log2(ENV_CUBE)));   // (PMREMGenerator._setSize / _allocateTargets)
+      envStub = new THREE.DataTexture(new Uint8Array(4 * h), 1, h);
+      envStub.mapping = THREE.CubeUVReflectionMapping; envStub.name = 'hangar env key stub'; envStub.needsUpdate = true;
+    }
+    return envStub;
+  }
   function ensureEnvRT() {
-    if (!envRT && THREE.WebGLCubeRenderTarget) { envRT = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType }); envRT.texture.name = 'hangar env cube'; }   // (the name: PERF-TRACE's program report reads the target by it; it reaches no shader and no key)
+    if (!envRT && THREE.WebGLCubeRenderTarget) { envRT = new THREE.WebGLCubeRenderTarget(ENV_CUBE, { type: THREE.HalfFloatType }); envRT.texture.name = 'hangar env cube'; }   // (the name: PERF-TRACE's program report reads the target by it; it reaches no shader and no key)
     return envRT;
   }
   // The cube excludes the subjects (and their lights), while the visible garage
@@ -1717,6 +1733,7 @@
           kits: shed.kits, shell: shed.shell, site: roomSite, layout: shed.layout, omit: shedOmit(shed), workLamp: shed.workLamp, lampXZ: shed.lampXZ });   // G2315 (WORKS-COZY): the career main hangar's layout; G3353 the props left out
       ROOM_T.genMs = Math.round(perfNow() - tGen);
       hangarScene.add(hangar.group);
+      if (!hangarScene.environment && envSource !== 'sky' && !/[?&]envstub=0(&|$)/.test(location.search || '')) hangarScene.environment = envKeyStub();   // R2 (above envKeyStub; ?envstub=0: the old)
       hviewAttach();   // G3630 (HANGAR-VIEW): the world's view out of the door, if one of this room stands
       hangarScene.background = hangar.background;
       hangarScene.fog = hangar.fog;                     // a SENTINEL now: it only defines USE_FOG
