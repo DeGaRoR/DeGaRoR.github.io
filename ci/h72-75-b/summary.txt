@@ -1,14 +1,12 @@
-GATE TAXICLEAR: FAIL (1)
-GATE TAXICLEAR: FAIL (1)
-GATE TAXICLEAR: FAIL (2)
-GATE TAXICLEAR: PASS
-GATE FLIGHTQ: FAIL (1)
-GATE SKIS: FAIL (7)
-GATE CONTACT: FAIL
-GATE TERRAINMATCH: FAIL
-GATE DESIGNCHECK: FAIL
-GATE BENCH: FAIL
-GATE POD: FAIL
-GATE STAGES: FAIL (38)
-=== CMD 2026-12-07T22:18:58Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=4 --only=BENCH,POD,FLIGHTQ,DESIGNCHECK,SKIS,SIMWORKER-PAGE,TAXICLEAR,STAGES,TERRAINMATCH,CONTACT
+TAXICLEAR FAIL (3/4 shards: FAIL (1) FAIL (1) FAIL (2)) | FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 6.33 m (billboard ob:tw_g_launch), driven 2.09 m (prop tw_s_summit/pilothut#bin_metal2))
+FLIGHTQ FAIL (1) | FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
+SKIS FAIL (7) | FAIL builds/cub_2026-09-20_corrected.json: def 67eaf6303c49, sheet 92c4c3242a44, 300 steps 4ca749961afd (base 67eaf6303c49 / 59b09f2c0aa5 / 4ca749961afd)
+CONTACT FAIL | FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 39212, mean -0.7, p5 -17, p95 11.8 mm)
+TERRAINMATCH FAIL | FAIL gamer nv_strip overrun end: |drawn - terrainH| p95 8.5 mm (<= 8), worst -33.2 (<= 40) off 26 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 10004,-11587 on apron:grass)
+DESIGNCHECK FAIL | FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+BENCH FAIL | FAIL builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 9; now 10, 10)
+SIMWORKER-PAGE FAIL (4) | FAIL step 2 differs: p, v, CG
+POD FAIL | FAIL c172: pod off, the whole def is the base's bytes (b2794a26:176515)
+STAGES FAIL (38) | FAIL 1 the record's stages obey the sandbox's law (a band through the max is open) and issues() is empty  (terrain a44~t and tw_t_platform: two flattens at different levels overlap)
+BATTERY: FAIL — never deliver red.
 === CMD exit=1 2026-12-07T22:46:06Z
