@@ -370,7 +370,10 @@ function diff(f1, f2) {
 async function runPage(page) {
   const port = 9300 + (process.pid % 300) + PAGES.indexOf(page);
   const udd = path.join(os.tmpdir(), 'cdp_moon_' + port + '_' + Date.now());
-  const ch = spawn(CHROME, ['--headless=new', '--remote-debugging-port=' + port, '--window-size=' + SIZE[0] + ',' + SIZE[1], '--hide-scrollbars', '--no-first-run',
+  // --headed: a visible window (the user, 22 Nov: GPU runs in the browser, visible), never backgrounded when covered
+  // --soft: SwiftShader, no GPU (a CPU token: a smoke of the rig before a slot)
+  const HEADED = argv.includes('--headed') ? ['--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--disable-background-timer-throttling', '--window-position=0,0'] : argv.includes('--soft') ? ['--headless=new', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : ['--headless=new'];
+  const ch = spawn(CHROME, [...HEADED, '--remote-debugging-port=' + port, '--window-size=' + SIZE[0] + ',' + SIZE[1], '--hide-scrollbars', '--no-first-run',
     '--user-data-dir=' + udd, '--disable-gpu-sandbox', '--disable-frame-rate-limit', '--disable-gpu-vsync', 'about:blank'], { stdio: 'ignore' });
   const kill = () => { try { execSync('taskkill /PID ' + ch.pid + ' /T /F', { stdio: 'ignore' }); } catch (e) {} };
   const rows = [];
@@ -403,7 +406,15 @@ async function runPage(page) {
     }
     if (SPAWN) { await ev('(window.FLYDIY_ROUTE && FLYDIY_ROUTE.spawn ? FLYDIY_ROUTE.spawn(' + JSON.stringify(SPAWN) + ') : null)'); console.log('night_shots: roll-out from ' + SPAWN); }
     let flying = false;
-    for (let a = 0; a < 8 && !flying; a++) { await ev("(()=>{const b=document.getElementById('bGo'); if (b) b.click();})()"); await sleep(6000); flying = await ev("/TAXI|TAKEOFF|ROLL|DOWNWIND|FINAL|DEPART/.test(document.body.innerText) && !!window.FLIGHT_PROBE"); }
+    // WS-191 (6 Dec): "flying" by the page's state, not its text (HOLDING/TAXI shows in the shed under the roll-out shot), and a
+    // float build's launch dialog answered 'water' (#edLaunch held the 4 Nov rig's twin in the shed: blank stills)
+    for (let i = 0; i < 150; i++) { const bs = await ev("window.BOOT ? BOOT.state : 'none'"); if (bs === 'gone' || bs === 'none') break; await sleep(1000); }
+    const FLYING = "(()=>{const b=document.body.classList;return !!window.FLIGHT_PROBE&&(!window.BOOT||BOOT.state==='gone')&&b.contains('mode-fly')&&!b.contains('rollShot')&&!b.contains('mode-ws')&&!!FLIGHT_PROBE.sim();})()";
+    const LAUNCH = "(()=>{const el=document.getElementById('edLaunch');if(!el||el.hidden)return null;const b=el.querySelector('button[data-k=water]');if(b)b.click();return b?'water':'no water';})()";
+    for (let a = 0, tGo = -99; a < 240 && !flying; a++) { if (a - tGo >= 15) { tGo = a; await ev("(()=>{const b=document.getElementById('bGo'); if (b) b.click();})()"); }
+      await sleep(1000); const la = await ev(LAUNCH); if (la) console.log('night_shots: launch dialog -> ' + la); flying = await ev(FLYING); }
+    console.log('night_shots: flying ' + flying + ' body ' + await ev('document.body.className'));
+    if (!flying) throw new Error('never flying: no stills (the eye would be the shed)');
     if (BUILD) await ev("(()=>{const b=document.getElementById('bPause'); if (b && /pause/i.test(b.textContent)) b.click(); return 1;})()");   // a float build: held on the water before its pilot starts a take-off run
     for (let i = 0; i < 150; i++) { const bs = await ev("window.BOOT ? BOOT.state : 'none'"); if (bs === 'gone' || bs === 'none') break; await sleep(1000); }
     const KEEP = "(()=>{const l=[...document.querySelectorAll('button,a,div')].filter(b=>/keep the current build/i.test(b.textContent||'')&&b.children.length===0&&b.offsetParent);l.forEach(x=>x.click());return l.length;})()";
@@ -417,6 +428,7 @@ async function runPage(page) {
     for (const V of VIEWS) for (const [vi, VAR] of VARIANTS.entries()) {
       if (vi > 0 && (/^(noon|dusk|sunset)/.test(V.name) || !hasNight)) continue;
       if (hasNight) await ev('(LIGHT_RIG.setNight(Object.assign(LIGHT_RIG.nightDefaults(), ' + JSON.stringify(VAR || {}) + ')), window.WORLD && WORLD.relight && WORLD.relight(), 1)');
+      if (VAR && VAR.seaK != null) await ev('(window.WATER && (WATER.nightSea.k = ' + (+VAR.seaK) + '), 1)');   // WS-191: --variants '[{"seaK":0.266},{"seaK":0.133}]' = the night sea's blue sheen (water.js NIGHT_SEA.k), live, one still each
       if (opt('eval', null)) await ev('(() => { ' + opt('eval') + ' ; return 1; })()');   // --eval '<js>': a page toggle before each view (a diagnosis: GFX.set('bloom','off'))
       const vt = hasNight && !/^(noon|dusk|sunset)/.test(V.name) ? vtag(VAR) : '';
       const plan = await ev(SETUP(V));
@@ -424,13 +436,14 @@ async function runPage(page) {
       const plan2 = await ev(SETUP(V));            // again: the aeroplane and the orbit where they were asked (a fit or a probe moved nothing, but be sure)
       if (opt('after', null)) await ev('(() => { ' + opt('after') + ' ; return 1; })()');   // --after '<js>': a page change after the lights are set, before the frames (a tuning round)
       await ev(FRAMES(120)); await sleep(1500);
-      if (PHOTO && !argv.includes("--hud")) await ev("(() => { let st = document.getElementById('__nsClean'); if (!st) { st = document.createElement('style'); st.id = '__nsClean'; st.textContent = 'body * { visibility: hidden !important; }'; document.head.appendChild(st); } const cs = [...document.querySelectorAll('canvas')].sort((a, b) => b.width * b.height - a.width * a.height); if (cs[0]) cs[0].style.setProperty('visibility', 'visible', 'important'); return 1; })()");   // a picture: no HUD, no card
+      if (PHOTO && !argv.includes("--hud")) await ev("(() => { let st = document.getElementById('__nsClean'); if (!st) { st = document.createElement('style'); st.id = '__nsClean'; st.textContent = 'body * { visibility: hidden !important; }'; document.head.appendChild(st); } const cs = [...document.querySelectorAll('canvas')].sort((a, b) => b.width * b.height - a.width * a.height), gc = (window.FLYDIY_RENDERER && FLYDIY_RENDERER.domElement) || document.getElementById('c') || cs[0]; if (gc) gc.style.setProperty('visibility', 'visible', 'important'); return (gc && (gc.id || 'noid') + ' ' + gc.width + 'x' + gc.height) + ' of ' + cs.length + ' canvases, largest ' + (cs[0] && (cs[0].id || 'noid') + ' ' + cs[0].width + 'x' + cs[0].height); })()").then(r => console.log('night_shots: kept canvas ' + r));   // a picture: no HUD, no card - THE GAME'S canvas (WS-191: the largest is no longer it: blank stills)
       await sleep(300);
       const png1 = await cmd('Page.captureScreenshot', { format: 'png' });
       if (PHOTO) await ev("(() => { const st = document.getElementById('__nsClean'); if (st) st.remove(); return 1; })()");
       const file = path.join(OUT, V.name + '_' + tag + vt + '.png');
       fs.writeFileSync(file, Buffer.from(png1.result.data, 'base64'));
       const page = JSON.parse(await ev(REPORT)), st = stats(file);
+      if (PHOTO && Math.abs(st.skyCode - st.groundCode) < 1 && Math.abs(st.skyCode - st.meanCode) < 1) throw new Error('a FLAT still (code ' + st.meanCode.toFixed(0) + ' everywhere): the game is not on the picture - ' + file);   // WS-191: never hand over a blank
       const row = { view: V.name, page: tag, dials: hasNight ? VAR : null, plan: plan2 || plan, still: st, light: page, file: path.relative(path.join(__dirname, '..'), file).replace(/\\/g, '/') };
       rows.push(row);
       console.log((V.name + vt).padEnd(30) + ' ' + tag.padEnd(22) + ' meanY ' + st.meanY.toFixed(4) + ' code ' + st.meanCode.toFixed(0) + ' sky ' + st.skyCode.toFixed(0) + ' gnd ' + st.groundCode.toFixed(0)
