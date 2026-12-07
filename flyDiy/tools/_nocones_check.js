@@ -98,9 +98,12 @@ const INIT = "(() => { const R = window.__NC_REC = { held: 0, samples: 0, worst:
   + " const go = why => { if (window.__NC_GO) return; R.released = why + ' at ' + Math.round(performance.now() - t0) + ' ms'; window.__NC_GO = true; };"
   + " const tk = setInterval(() => { if (window.__NC_GO || !t0) return; const c = st(); if (c) { R.samples++; R.worst = Math.max(R.worst, c.drawn); if (!R.first) R.first = c; R.last = c; if (!seen) seen = performance.now(); }"
   + " if (seen && performance.now() - seen > 3000) go('the fill stood 3 s'); else if (performance.now() - t0 > 20000) go('the 20 s cap'); }, 100);"
-  + " const t = setInterval(() => { const f = window.treeMapsReady; if (typeof f !== 'function' || f.__nc) return; clearInterval(t);"
-  + " const w = function () { if (!t0) t0 = performance.now(); const p = f.apply(this, arguments); return new Promise(res => { const k = setInterval(() => { if (window.__NC_GO) { clearInterval(k); res(); } }, 50); }).then(() => p); };"
-  + " w.__nc = true; window.treeMapsReady = w; R.held++; }, 1); })()";
+  // the wrap goes in the instant trees.js sets window.treeMapsReady (a setter, before any page script): battery 2
+  // (7 Dec) wrapped it on a 1 ms timer and the game had already called the bare one - held 1, samples 0
+  + " let cur; Object.defineProperty(window, 'treeMapsReady', { configurable: true, get: () => cur, set: f => {"
+  + " if (typeof f !== 'function' || f.__nc) { cur = f; return; }"
+  + " const w = function () { if (!t0) t0 = performance.now(); R.calls = (R.calls || 0) + 1; const p = f.apply(this, arguments); return new Promise(res => { const k = setInterval(() => { if (window.__NC_GO) { clearInterval(k); res(); } }, 50); }).then(() => p); };"
+  + " w.__nc = true; cur = w; R.held++; } }); })()";
 async function page() {
   const P = require('./page_rig.js');
   const N = +opt('frames', 8), cap = +opt('cap', 1100), q = opt('q', 'gfx=potato'), T0 = Date.now();
