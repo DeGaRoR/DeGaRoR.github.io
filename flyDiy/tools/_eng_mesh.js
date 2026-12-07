@@ -3236,18 +3236,25 @@ const EM = (() => {
       const bW = bd ? bd[0] : 0.17, bH = bd ? bd[2] : 0.13, bD = bd ? bd[1] : 0.115;
       const zTop = bd ? bD - 0.005 : 0.11, sA = bd ? bD - 0.011 : 0.104, sB = bd ? bD + 0.003 : 0.118;
       // ...and LOW on the plate, where the frame bills it (61_gen_frame: the firewall ring's lower pair)
-      const yC = bd ? Math.min(-0.10 * P.fwH, -0.5 * P.fwH + 0.5 * bH + 0.03) : -0.10 * P.fwH;
+      const yC0 = bd ? Math.min(-0.10 * P.fwH, -0.5 * P.fwH + 0.5 * bH + 0.03) : -0.10 * P.fwH;
+      // WS-252: A BATTERY PLACED BY HAND on the firewall ring (spec.systems.battPlace, ring 0): `battAt` [x, y], the
+      // plate's own frame (m, from its centre), the cage's answer for where the frame bills it - the case centred
+      // there, kept inside the plate. Absent: [0.30 fwW, yC], byte for byte
+      const BA = Array.isArray(P.battAt) && P.battAt.length === 2 && isFinite(P.battAt[0]) && isFinite(P.battAt[1]) ? P.battAt : null;
+      const inPl = (v, half, w) => { const m = half - 0.5 * w - 0.01; return m > 0 ? Math.max(-m, Math.min(m, v)) : 0; };
+      const xC = BA ? inPl(BA[0], 0.5 * P.fwW, bW) : 0.30 * P.fwW;
+      const yC = BA ? inPl(BA[1], 0.5 * P.fwH, bH) : yC0;
       part('battBox', 'box');
-      prism([0.30 * P.fwW, yC, 0], Z, X, Y,
+      prism([xC, yC, 0], Z, X, Y,
             roundRect(bW, bH, 0.012), zFw - 0.005, zFw + zTop,
             ENGM_MAT.puck, true, true, 0.006);
       part('battStrap', 'box');
-      prism([0.30 * P.fwW, yC, 0], Z, X, Y,
+      prism([xC, yC, 0], Z, X, Y,
             roundRect(bd ? bW + 0.006 : 0.176, 0.03, 0.008), zFw + sA, zFw + sB,
             ENGM_MAT.flange, true, true);
       part('battTerm', 'solid', 2);
       for (const tx of [-1, 1])
-        lathe([0.30 * P.fwW + tx * (bd ? 0.32 * bW : 0.055), yC + (bd ? 0.35 * bH : 0.045), zFw + zTop],
+        lathe([xC + tx * (bd ? 0.32 * bW : 0.055), yC + (bd ? 0.35 * bH : 0.045), zFw + zTop],
               Z, { u: X, w: Y }, [
           { t: -0.006, r: 0.011 }, { t: 0.020, r: 0.009 },
         ], ENGM_MAT.flange, false, true, S.detail);

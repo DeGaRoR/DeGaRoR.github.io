@@ -313,6 +313,27 @@ ok(!rogue.length, 'no tool flies a validated build raw' + (rogue.length ? ': ' +
 for (const via of ['pilot_trace.js', '_treecrash_lib.js', '_tour_lib.js'])
   ok(/_load_build/.test(fs.readFileSync(path.join(T, via), 'utf8')), via + ' loads saved builds through tools/_load_build.js');
 
+// ---- 6. a battery placed by hand rides the chain (WS-252) ---------------------------------------------------------------
+// spec.systems.battPlace (the Instruments column's rows): node's load path carries it through the panel's toSpec and the
+// join's merge, and node's def is the page's own spec with the same rows set - the frame bills the battery on the ring
+// it snaps to, the same on both paths (and not where the unplaced build bills it)
+console.log('== 6. a battery placed by hand rides the load chain (WS-252) ==');
+if (PAGE && PAGE.builds.metal) {
+  const BPX = { st: 0.45, y: 0.5, x: 0.4 };
+  const env = JSON.parse(fs.readFileSync(path.join(FLY, LB.VALIDATED.metal.build), 'utf8'));
+  const sp0 = env.spec || env;
+  sp0.systems = Object.assign({}, sp0.systems, { battPlace: BPX });
+  const sN = LB.gameSpec(env);
+  const sP = clone(PAGE.builds.metal.spec);
+  sP.systems = Object.assign({}, sP.systems, { battPlace: BPX });
+  const dN = C.buildGen(clone(sN)), dP = C.buildGen(sP), d0 = C.buildGen(clone(PAGE.builds.metal.spec));
+  const d = defDiff(dN, dP), moved = !same(defDiff(dP, d0));
+  ok(same(d) && moved && JSON.stringify((sN.systems || {}).battPlace) === JSON.stringify(BPX) && !!(dN.parts.battAt),
+    'metal Cessna, battery placed by hand ' + JSON.stringify(BPX) + ': node = page: ' + fmtD(d) + ', carried ' +
+    JSON.stringify((sN.systems || {}).battPlace) + ', billed on ring ' + (dN.parts.battAt ? dN.parts.battAt.ring + ' (' + dN.parts.battAt.role + ')' : 'NONE') +
+    (moved ? '' : ' - NOT MOVED from the unplaced build'));
+}
+
 if (SHOW && PAGE) for (const k of KEYS) {
   const s = PAGE.builds[k] && PAGE.builds[k].spec;
   if (s) console.log('   ' + k + ': engines ' + JSON.stringify(s.engines.map(e => ({ mount: e.mount, x: e.x }))) + ' vessels ' +
