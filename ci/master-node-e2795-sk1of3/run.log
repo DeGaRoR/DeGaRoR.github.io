@@ -299,3 +299,41 @@ BATTERY: FAIL — never deliver red.
 [run_gates] 2/20 jobs done · running DMGCRASHUI 1057 s
 [run_gates] 2/20 jobs done · running DMGCRASHUI 1087 s
 [run_gates] 3/20 jobs done · running DMGLOOK 29 s
+[run_gates] 4/20 jobs done · running DMGPLOUGH 17 s
+[run_gates] 4/20 jobs done · running DMGPLOUGH 47 s
+[run_gates] 4/20 jobs done · running DMGPLOUGH 77 s
+[run_gates] 4/20 jobs done · running DMGPLOUGH 107 s
+[run_gates] 4/20 jobs done · running DMGPLOUGH 137 s
+[run_gates] 5/20 jobs done · running DMGFABRIC 16 s
+[run_gates] 5/20 jobs done · running DMGFABRIC 46 s
+[run_gates] 5/20 jobs done · running DMGFABRIC 76 s
+[run_gates] 6/20 jobs done · running DMGFPS 28 s
+[run_gates] 6/20 jobs done · running DMGFPS 58 s
+[run_gates] 6/20 jobs done · running DMGFPS 88 s
+[run_gates] 6/20 jobs done · running DMGFPS 118 s
+[run_gates] 7/20 jobs done · running DMGNOSEOVER 16 s, CREWSYM 16 s, DESIGNCHECK 16 s
+[run_gates] 8/20 jobs done · running DMGNOSEOVER 46 s, DESIGNCHECK 46 s, DRIVE-TRIP 23 s
+[run_gates] 11/20 jobs done · running DESIGNCHECK 76 s, DRIVE-TRIP 53 s, ECON 2 s
+=== DRIVE-TRIP ===
+ok   CARPLACES the car's own places on HOME's network: Cedar Harbour harbour front 12.6 km (76 m off a road), the village 8.5 km (8 m off a road), Skyline Tramway valley station 13.1 km (30 m off a road), the cannery at Cannery Runway 14.2 km (47 m off a road) (4 of 4 reachable); the car's To list without the runway ends: yes; drive mode takes a given car (useCar): yes; THE GARAGE ROADSTER (car_roadster.json, its measured sheet) HOME -> the village: ARRIVED in 13.2 min, 0.24 m from the stop, 64 km/h at most, 0.00 m off the road at worst
+ok   PAGE    lazy: 5 of 5 files in MANIFEST.lazy, none in MANIFEST.core; app.js hooks 11 of 11 (loop, target, camera, hud, map, trip, picker, pause, restart, refill, ?drive=1)
+GATE DRIVE-TRIP: PASS
+[run_gates] 14/20 jobs done · running DESIGNCHECK 106 s, ENERGY 10 s, DASH 10 s
+[run_gates] 14/20 jobs done · running DESIGNCHECK 136 s, ENERGY 40 s, DASH 40 s
+[run_gates] 16/20 jobs done · running DESIGNCHECK 166 s, DMGSCUFF 19 s
+[run_gates] 16/20 jobs done · running DESIGNCHECK 196 s, DMGSCUFF 49 s
+[run_gates] 17/20 jobs done · running DESIGNCHECK 226 s
+[run_gates] 17/20 jobs done · running DESIGNCHECK 256 s
+[run_gates] 18/20 jobs done · running DMGCERT 21 s
+[run_gates] 18/20 jobs done · running DMGCERT 51 s
+[run_gates] 18/20 jobs done · running DMGCERT 81 s
+[run_gates] 18/20 jobs done · running DMGCERT 111 s
+[run_gates] 18/20 jobs done · running DMGCERT 141 s
+[run_gates] 18/20 jobs done · running DMGCERT 171 s
+[run_gates] 18/20 jobs done · running DMGCERT 201 s
+[run_gates] 18/20 jobs done · running DMGCERT 231 s
+[run_gates] 18/20 jobs done · running DMGCERT 261 s
+[run_gates] 18/20 jobs done · running DMGCERT 291 s
+[run_gates] 18/20 jobs done · running DMGCERT 321 s
+[run_gates] 18/20 jobs done · running DMGCERT 351 s
+[run_gates] 18/20 jobs done · running DMGCERT 381 s
