@@ -170,9 +170,7 @@
     { k: 'rays', label: 'sun rays', steps: [
         { v: 'off', label: 'off', why: 'no shafts' },
         { v: 'on',  label: 'on', why: 'light shafts from the sun through the frame, hidden where the wing or the hills hide the sun - half resolution' } ] },
-    { k: 'ao', label: 'ambient occlusion', steps: [
-        { v: 'off', label: 'off', why: 'none' },
-        { v: 'on',  label: 'on', why: 'creases and contacts darkened from the depth (half resolution, a few ms) - drawn over the finished picture, so it darkens lit surfaces too' } ] },
+    // (the 'ao' row - a screen-space ambient occlusion - removed: WS-249 (the user 7 Dec: "remove the ambient occlusion option from the graphic options, it fails"); a saved 'ao' is no option any more and is dropped)
     { k: 'eye', label: 'auto exposure', steps: [
         { v: 'off', label: 'off', why: 'the day’s exposure schedule alone' },
         { v: 'on',  label: 'on', why: 'the exposure follows the frame’s brightness, within a stop and a half of the schedule' } ] },
@@ -297,7 +295,7 @@
   // DRAW COUNT (three's JavaScript per draw), so a lower tier sheds draws as well as pixels: the shadow pass
   // (~450-1 500 draws), the power poles (~260-400), then the render scale and the MSAA for the older GPU.
   // tone Cineon + colour managed: the user's ruling on the A/B (2026-09-13); every post pass OFF everywhere
-  const POST_OFF = { bloom: 'off', look: 'off', lens: 'off', rays: 'off', ao: 'off', eye: 'off', compositing: 'linear' };
+  const POST_OFF = { bloom: 'off', look: 'off', lens: 'off', rays: 'off', eye: 'off', compositing: 'linear' };
   // the soft bloom from 'current' up (2026-09-23: measured 0.25 ms on 5120 x 1440 - the sun and the highlights glow a little;
   // the other five post rows stay off, the user's G448 ruling that the game runs whole without them)
   const POST_BLOOM = Object.assign({}, POST_OFF, { bloom: 'soft' });
@@ -689,7 +687,7 @@
     { k: 'terrain', label: 'terrain & vegetation', sub: 'the ground, the forest, the cover', rows: ['terrain', 'ground', 'density', 'bands', 'sway', 'cover', 'lawn'] },
     { k: 'water', label: 'water', sub: 'the sea and its reflections', rows: ['water', 'mirror'] },
     { k: 'sky', label: 'sky', sub: 'the clouds, the mist, the sun', rows: ['clouds', 'mist', 'fmist', 'rain', 'glare'] },
-    { k: 'post', label: 'post-fx', sub: 'the passes over the finished frame', rows: ['bloom', 'look', 'lens', 'rays', 'ao', 'eye'] },
+    { k: 'post', label: 'post-fx', sub: 'the passes over the finished frame', rows: ['bloom', 'look', 'lens', 'rays', 'eye'] },
     { k: 'town', label: 'town', sub: 'which towns, their detail, the road furniture', rows: ['town', 'scenery', 'rails', 'poles'] },
     // CONTROLS-STRIP (the user 16 Nov): the eighth fold - what the screen shows over the flight, not the picture's
     { k: 'ui', label: 'interface', sub: 'what the screen shows over the flight', rows: ['ctlstrip'] },
@@ -966,7 +964,7 @@
     restart: () => ({ aa: 'live (reallocates the frame)', density: 'live (re-streams the forest, ~10 s)',
                       bands: 'live', shadows: 'live (recompiles the lit surfaces)', canopy: 'live', lighting: 'live', scale: 'live (reallocates the frame; auto re-sizes it at most every 2 s)',
                       glare: 'live', mist: 'live', fmist: 'on reloads the page, off is live', drawDist: 'live', terrain: 'live (the far quadrants re-cut at once: a hitch)', ground: 'live', clouds: 'live',
-                      bloom: 'live', look: 'live', lens: 'live', rays: 'live', ao: 'live', eye: 'live',
+                      bloom: 'live', look: 'live', lens: 'live', rays: 'live', eye: 'live',
                       compositing: 'live (reallocates the frame)', water: 'live', town: 'reloads the page (G590)', anything: 'no restart' }),
   };
   HW.start();   // G1995: off (no timer at all) on a rig, on localhost, under ?gfx= / ?hwstep=0
