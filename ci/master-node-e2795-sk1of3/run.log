@@ -70,3 +70,8 @@ GATE AUDIO: PASS
   ok   SELF-TEST the sources are byte-identical after 44 mutations
   ok   SELF-TEST 44 / 44 mutations caught
 GATE BOOMBOX: PASS
+=== CLOCKBAKE ===
+  ok   WAIT noon (sliced): a whole bake left the jump frame (the old path's worst other-pass frame exceeds the fix's by >= 6 faces)  (old 1676 vs fixed 396, one face 104)
+  (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+GATE CLOCKBAKE: PASS
+[run_gates] 14/20 jobs done · running ASSETS 16 s, CLIMATE 9 s, COVER 1 s
