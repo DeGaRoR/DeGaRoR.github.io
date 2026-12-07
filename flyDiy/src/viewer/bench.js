@@ -2083,23 +2083,27 @@ function benchInit(api) {
   // THE SCREENSHOT PATH (WS-243, dev only: ?shot=bench): a real build with two real fails, staged on the aeroplane on the
   // stand - the wing 0.4 m forward of where it was drawn (the margin goes) and the wing cantilever (its struts off: the
   // wing bends past the cap) - then the bench check, pressed as a player would. Read nowhere without the flag.
-  window.BENCH_SHOT = () => {
+  // ?shot=benchpass: the same press on the aeroplane as it stands (the pass card).
+  window.BENCH_SHOT = pass => {
     const C = window.CAGE_UI;
     if (!C || !C.P) return false;
     const P = C.P;
-    P.wgDx = +P.wgDx + 0.4;
-    if ('wgBrace' in P) P.wgBrace = 1;
-    try { C.syncSliders(); C.build(); } catch (e) {}
+    if (!pass) {
+      P.wgDx = +P.wgDx + 0.4;
+      if ('wgBrace' in P) P.wgBrace = 1;
+      try { C.syncSliders(); C.build(); } catch (e) {}
+    }
     setTimeout(() => { pressed = true; runOne(BENCH_TESTS[0], null, { quiet: true }); }, 1200);
     return true;
   };
   try {
     const devPage = /dev\.html$/.test(location.pathname) || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-    if (devPage && /[?&]shot=bench\b/.test(location.search)) {
+    if (devPage && /[?&]shot=bench(pass)?\b/.test(location.search)) {
+      const pass = /[?&]shot=benchpass\b/.test(location.search);
       const t0 = Date.now(), wait = () => {
         const ok = window.CAGE_UI && window.CAGE_UI.P && api.inGarage && api.inGarage() && !busyNow() &&
                    !(window.CAGE_UI.dragging && window.CAGE_UI.dragging()) && (!window.BOOT || window.BOOT.state === 'gone');
-        if (ok) setTimeout(window.BENCH_SHOT, 1500); else if (Date.now() - t0 < 600000) setTimeout(wait, 1000);
+        if (ok) setTimeout(() => window.BENCH_SHOT(pass), 1500); else if (Date.now() - t0 < 600000) setTimeout(wait, 1000);
       };
       setTimeout(wait, 1000);
     }
