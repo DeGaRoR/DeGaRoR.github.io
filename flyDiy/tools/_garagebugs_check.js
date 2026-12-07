@@ -205,7 +205,9 @@ if (!ONLY || ONLY === 'page') {
     const det = document.querySelector('details[data-g="sticker/1"]');
     if (det) { det.open = true; const cb = det.querySelector('input[type=checkbox]'); if (cb && !cb.checked) cb.click(); await settle(); await W(600);
       const d2 = document.querySelector('details[data-g="sticker/1"]'); if (d2) d2.open = true; await settle();
-      sp.mark = !!(d2 && [...d2.querySelectorAll('.r .k')].some(k => k.textContent.trim() === 'mark')); }
+      sp.mark = !!(d2 && [...d2.querySelectorAll('.r .k')].some(k => k.textContent.trim() === 'mark'));
+      // WS-253b ("I wanna see the icons"): every mark button carries its picture, none its number
+      for (let i = 0; i < 20; i++) { const bs = d2 ? [...d2.querySelectorAll('button[data-mk]')] : []; sp.marks = bs.length; sp.icons = bs.filter(b => b.querySelector('svg path')).length; if (sp.marks && sp.icons === sp.marks) break; await W(250); } }
     sp.bad.push(...spill('finish'));
     sp.rows = [...document.querySelectorAll('#edRows .r')].filter(r => r.offsetParent).length;
     click('#edTabShape'); await settle();
@@ -267,6 +269,8 @@ if (!ONLY || ONLY === 'page') {
     const sp = P.spill || {};
     ok(sp.mark && sp.rows > 20 && sp.bad && !sp.bad.length, 'WS-253: no garage row\'s widget leaves its row (the shape tab, the finish tab with a sticker open)',
       sp.mark ? (sp.bad || []).slice(0, 4).join('; ') + ' (rows ' + sp.rows + ')' : 'the sticker\'s mark row was not reached');
+    ok(sp.marks === 12 && sp.icons === 12, 'WS-253b: the sticker\'s twelve mark buttons show their pictures, not numbers',
+      'buttons ' + sp.marks + ', with a picture ' + sp.icons + ' (-27 on the desktop: numbers - the fill ran before the buttons were made)');
     // LOAD-WAIT (2 Dec): the wait card on a plane's load (the master: no card at all)
     const lw = P.loadWait || {};
     ok(lw.clicked && lw.atPick, 'LOAD-WAIT: the wait card is up the moment a plane is picked (a file)', lw.err || '');
