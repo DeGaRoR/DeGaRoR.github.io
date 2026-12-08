@@ -1,0 +1,21 @@
+PILOTACT PASS
+TAKEOFF FAIL (GATE TAKEOFF: FAIL)
+    FAIL turn-around (cub, East Point): never off the strip — 22.0 s, -5.7 m past an end
+TAXICLEAR FAIL (GATE TAXICLEAR: FAIL (2); GATE TAXICLEAR: FAIL (1); GATE TAXICLEAR: FAIL (2))
+    FAIL 10 the page's fleet pack (src/viewer/fleet_spots_pack.js) is this census  (STALE - re-cook: node tools/fleet_spots.js --cook)
+    FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 6.33 m (billboard ob:tw_g_launch), driven 2.09 m (prop tw_s_summit/pilothut#bin_metal2))
+    FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.6, -7868.6) in TAXI, t 5 s), crashed false)
+    FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: the altiport (280 m) too short for it from where it lines up - the take-off rejected, said, and stopped on the strip  (no rejection said | LINEUP>STOP>HOLD>ROLL>LIFTOFF, stopped -136.3 m along / -0.6 m across the strip
+    FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: touched nothing  (0 node contacts, 0 trunk hits, crashed true)
+LINEUP FAIL (GATE LINEUP: FAIL (6))
+    FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+    FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+    FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+    FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+    FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 244 s
+    FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 0.89 m, 7.90 deg
+DESTTO PASS
+FLIGHTQ FAIL (GATE FLIGHTQ: FAIL (1))
+    FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
+ROUTE PENDING (not run yet)
+TAILWHEEL PENDING (not run yet)
