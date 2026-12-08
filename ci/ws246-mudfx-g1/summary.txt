@@ -1,0 +1,8 @@
+DUST FAIL  FAIL the dust is its ground hue (0.225, 0.136, 0.081 off the strip 0.17, 0.111, 0.074)
+    FAIL the dust is its ground hue (0.225, 0.136, 0.081 off the strip 0.17, 0.111, 0.074)
+    FAIL p99 under 1 ms a frame (node, this machine)
+MUDCOAT PASS
+MUDDEPOSIT PASS
+SNOWMUDFX FAIL  FAIL E the cost on mud: the frame's simulation p99 under 1 ms (node), the batch within the pools - median 41 us, p99 4212 us, 630 instances
+    FAIL E the cost on mud: the frame's simulation p99 under 1 ms (node), the batch within the pools - median 41 us, p99 4212 us, 630 instances
+    FAIL E the cost on powder: the frame's simulation p99 under 1 ms (node), the batch within the pools - median 75 us, p99 4002 us, 310 instances
