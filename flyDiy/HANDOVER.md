@@ -321550,3 +321550,26 @@ The user's OK 6 Dec via A0: left = menu, hangar switch, plane name (kept); top r
 - The Cub's +5 meshes on its first release after the boot (the fuel tank, edVessel_0_* + edFuel_0, GATE INSTANT wgSpan)
   are there with ?relslice=0 too, and the next release is 695/695: a first-release warm-up, not the slicer (PERF-LEAD
   cleared it; R5c looks at it).
+
+### EDITOR-WINS ready -28 (8 Dec 03:45): -27 + WS-253b - R5 (1); the Cub INSTANT red explained
+
+- WS-253b (the user via A0, 7 Dec: "I don't wanna see numbers, I wanna see the icons"): the sticker's twelve mark
+  buttons show their pictures. The icon fill (_cage_ui.js buildDecPanel, thumbFill) ran before the four slots were
+  made: with the marks' geometry already loaded it filled an empty list and never asked again. It runs once the
+  buttons exist. GATE GARAGEBUGS-PAGE: 12 mark buttons, 12 with a picture.
+- R5 (1) OUT (revert 546cafb51 of 4a960b8d4, the snapshot's two whole builds). CORRECTION to -27's entry: the Cub's
+  +5 objects on GATE INSTANT/INSTANTREL (wgSpan 700/695) is NOT a first-release warm-up and master is NOT red there
+  (master 686/686). The bisect: 3daf2653b green, 5294a15ce (R5 (1)) red; the slicer and the clearSite memo are not in
+  it. Cause: the gate's node page kills requestAnimationFrame, and the nose tank's first shaping (_cage_energy.js
+  noseAuto) runs in rAF slices there (the page's userAgent is a browser's, not 'node'), so a build with a new
+  shaping key reads "fitting to the nose" for good and draws no tank. Master: both ways caught pending, the gate is
+  blind to the Cub's tank. R5 (1): the short way finds its shape cached and draws it, the long way stays pending.
+- WS-260 (board), for -29 with R5 (1) back: a gate that lets the shaping finish (the shaping's `tick` gets frames, each
+  way read once TANK_NOSE_PENDING() is false; the patch: D:/Dev/_tmp/editor-wins/r5b/gatefix_nose.patch) shows 9 of
+  the Cub's 13 rows differ (the whole-release rows: seatH, the deformed drags, the footwell's uFootA zTop
+  0.002 vs -0.127). Not TANK_AUTO_SYNC: that shapes inside the build and writes back mid-build, a path a browser
+  never takes (5 rows differ that way). MASTER e27956091 under that gate: the SAME 9 rows differ (686/686 objects) -
+  pre-existing, not R5 (1)'s; WS-260 starts there (master_fixedgate.log, probe3.log).
+- Gates on the box, tree 4a65541c8 (built), one --prio token: INSTANT PASS (the Cub 686/686 again), INSTANTREL PASS
+  (3 shards), GARAGEBUGS-PAGE PASS (WS-253b 12/12), UISMOKE PASS, PRECISE PASS. DERIVED/DESIGNCHECK: sent to the cloud
+  workers (-28 and master, by check name). Log: D:/Dev/_tmp/editor-wins/r5b/gates28.log.
