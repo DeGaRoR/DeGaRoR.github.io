@@ -1,0 +1,444 @@
+===== BUILD node flyDiy/tools/build.js
+tools/flight_core.js (5172.3 KB), index.html (20443.0 KB), dev.html (151.0 KB), career_core.04abe504.js (679.7 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 780120ab3f68 (487 named inputs), 3289 ms
+===== BUILD EXIT 0
+===== CMD 1/2 2026-12-08T17:03:14Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=$(($(nproc)-1)) --only=STOL,SLOPE,ROUNDTRIP,SOFTGROUND,STRIPGROUND
+[run_gates] 0/5 jobs done · running ROUNDTRIP 30 s, STOL 30 s, SOFTGROUND 30 s
+[run_gates] 0/5 jobs done · running ROUNDTRIP 60 s, STOL 60 s, SOFTGROUND 60 s
+[run_gates] 0/5 jobs done · running ROUNDTRIP 90 s, STOL 90 s, SOFTGROUND 90 s
+[run_gates] 0/5 jobs done · running ROUNDTRIP 120 s, STOL 120 s, SOFTGROUND 120 s
+[run_gates] 0/5 jobs done · running ROUNDTRIP 150 s, STOL 150 s, SOFTGROUND 150 s
+[run_gates] 1/5 jobs done · running ROUNDTRIP 180 s, STOL 180 s, SLOPE 6 s
+[run_gates] 1/5 jobs done · running ROUNDTRIP 210 s, STOL 210 s, SLOPE 36 s
+[run_gates] 1/5 jobs done · running ROUNDTRIP 240 s, STOL 240 s, SLOPE 66 s
+[run_gates] 1/5 jobs done · running ROUNDTRIP 270 s, STOL 270 s, SLOPE 96 s
+[run_gates] 3/5 jobs done · running ROUNDTRIP 300 s, STOL 300 s
+[run_gates] 3/5 jobs done · running ROUNDTRIP 330 s, STOL 330 s
+[run_gates] 3/5 jobs done · running ROUNDTRIP 360 s, STOL 360 s
+[run_gates] 3/5 jobs done · running ROUNDTRIP 390 s, STOL 390 s
+[run_gates] 3/5 jobs done · running ROUNDTRIP 420 s, STOL 420 s
+[run_gates] 3/5 jobs done · running ROUNDTRIP 450 s, STOL 450 s
+[run_gates] 3/5 jobs done · running ROUNDTRIP 480 s, STOL 480 s
+[run_gates] 3/5 jobs done · running ROUNDTRIP 510 s, STOL 510 s
+[run_gates] 3/5 jobs done · running ROUNDTRIP 540 s, STOL 540 s
+[run_gates] 3/5 jobs done · running ROUNDTRIP 571 s, STOL 571 s
+[run_gates] 3/5 jobs done · running ROUNDTRIP 601 s, STOL 601 s
+[run_gates] 3/5 jobs done · running ROUNDTRIP 631 s, STOL 631 s
+[run_gates] 3/5 jobs done · running ROUNDTRIP 661 s, STOL 661 s
+[run_gates] 3/5 jobs done · running ROUNDTRIP 691 s, STOL 691 s
+[run_gates] 3/5 jobs done · running ROUNDTRIP 721 s, STOL 721 s
+[run_gates] 3/5 jobs done · running ROUNDTRIP 751 s, STOL 751 s
+[run_gates] 3/5 jobs done · running ROUNDTRIP 781 s, STOL 781 s
+=== STOL ===
+1. OFF IS THE BITS (34 cards against fixtures/stol_baseline.json.gz)
+  FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: chinook def fly, roadster def fly, ul1 def fly, floatplane def fly, pusherPod def fly, radial fly, mw5 def fly, archaeopteryx def fly
+  ok   the fixture holds the six validated builds as the game ships them (cub jodel metal floats twinFloats rufus)
+  ok   the wing layer's PAGE.defaults are the STOL rows' "off" (wgSlat 0, wgSlatSpan 1, wgVG 0, wgFence 0, wgCuff 0, wgCuffSpan 0.4, wgDroop 0, wgFowlerGrow 0)
+  ok   the hull-types rows' "off" here is the core's (genStolCageOff drops all 12)
+  ok   the neutral engine dials here are the core's (genStolCageOff drops all 40)
+  ok   cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m)
+  ok   jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m)
+  FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 102.23 km/h, Vs0 78.64, TO 407 m)
+  ok   floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m)
+  FAIL twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def DIFFERS, 4 s DIFFERS, drawing =, design check + sheet DIFFERS (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
+  FAIL rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def DIFFERS, 4 s DIFFERS, drawing =, design check + sheet DIFFERS (pass Vref 57.64 km/h, Vs0 44.34, TO 76 m)
+  ok   a stol record of null is the absent key (strips, params, drawing; gone from the resolved spec)
+  ok   a stol record of {} is the absent key (strips, params, drawing; gone from the resolved spec)
+  ok   a stol record of every device 0 is the absent key (strips, params, drawing; gone from the resolved spec)
+  ok   the certificate fingerprint: stol null === absent (no certificate withdrawn)
+  ok   ...and a slat IS a different aeroplane
+  ok   the procurement fingerprint: the same rule
+  ok   the merge takes a device back off (the join states null, A3) and the aeroplane is the old one
+2. THE SPEC
+  ok   the tips are APPENDED (every saved wgTip index keeps its meaning): square clipped rounded elliptic hoerner winglet endplate drooped upturned
+  ok   GEN_SLATS: none, slot, auto (the cage index)
+  ok   genStolOf clamps every field and drops what it does not know: {"slat":"slot","slatSpan":1,"vg":1,"fences":2,"cuff":1,"cuffSpan":0.2,"droop":0.5,"grow":1}
+  ok   an unknown slat or a non-object is "off"
+  ok   genStolCage: a P without the rows says nothing (undefined)
+  ok   ...the default rows say null (STATED, A3)
+  ok   ...and a set of rows the record: {"slat":"auto","slatSpan":0.6,"vg":1,"fences":1,"droop":0.25,"grow":1}
+  ok   the droop row: index 0 / 1 / 2 -> droop 0 / 0.25 / 0.50 of a plain flap's travel (10.0 / 20.0 deg)
+  ok   the join: no rows -> no key; default rows -> null; a slat -> the record
+  ok   genStolLocked: nothing locked without a shop; the pack named when it is missing; ungated options never lock
+  ok   the Leading-edge tiles: greyed without the pack, live with it, live with no shop at all
+  ok   design row wgSlat: every tile has its drawing
+  ok   design row wgVG: every tile has its drawing
+  ok   design row wgFence: every tile has its drawing
+  ok   design row wgCuff: every tile has its drawing
+  ok   design row wgDroop: every tile has its drawing
+  ok   design row wgFowlerGrow: every tile has its drawing
+  ok   the wgSlat tiles are the row's twin and write it alone, every value (0 1 2)
+  ok   the wgVG tiles are the row's twin and write it alone, every value (0 1)
+  ok   the wgFence tiles are the row's twin and write it alone, every value (0 1 2)
+  ok   the wgCuff tiles are the row's twin and write it alone, every value (0 1)
+  ok   the wgDroop tiles are the row's twin and write it alone, every value (0 1 2)
+  ok   the wgFowlerGrow tiles are the row's twin and write it alone, every value (0 1)
+  ok   the Wing tips row offers Endplate and Drooped, in table order (and the lab upturned tip hidden with the switch off)
+3. THE PHYSICS (the Savannah-alike, as baked)
+       clean      CLmax 1.56 at 18.00 deg, Vs 70.1 km/h, D(2 deg) 398.7 N, D(12 deg) 978.8 N
+       slot       CLmax 2.04 at 25.75 deg, Vs 61.9 km/h, D(2 deg) 436.9 N, D(12 deg) 1014.4 N
+       auto slat  CLmax 2.15 at 27.50 deg, Vs 60.5 km/h, D(2 deg) 402.8 N, D(12 deg) 979.4 N
+       VGs        CLmax 1.72 at 20.50 deg, Vs 66.8 km/h, D(2 deg) 403.8 N, D(12 deg) 983.6 N
+       cuff       CLmax 1.58 at 18.00 deg, Vs 69.9 km/h, D(2 deg) 405.9 N, D(12 deg) 998.1 N
+       fences x2  CLmax 1.59 at 19.25 deg, Vs 69.5 km/h, D(2 deg) 407.7 N, D(12 deg) 987.3 N
+       endplate   CLmax 1.56 at 17.50 deg, Vs 70.5 km/h, D(2 deg) 413.1 N, D(12 deg) 975.1 N
+       (square)   CLmax 1.56 at 18.00 deg, Vs 70.1 km/h, D(2 deg) 398.7 N, D(12 deg) 978.8 N
+  ok   the fixed slot: Vs x0.883 (in 0.80..0.92 - the 701 / Storch class)
+  ok   ...its stall attitude moves by its dAs (7.75 deg, 8.0 declared)
+  ok   the automatic slat out-lifts the fixed slot once it is out (Vs 0.863)
+  ok   the fixed slot pays its gap drag at cruise (D x1.096 at 2 deg)
+  ok   the automatic slat pays only its seam at cruise (D x1.0102)
+  ok   ...a seam that is a tenth of the fixed slot's gap drag (4.1 N of 38.2 N)
+  ok   VGs: Vs x0.953 (the kit sheets' 3-5 mph on a Cub: 0.92..0.98)
+  ok   ...for under 2 % of cruise drag (x1.0128)
+  ok   the cuff: no worse a stall (x0.997) and its nose camber lifts below it
+  ok   fences price their area (CdA 0.0161 m2)
+  ok   the endplate: span efficiency up (eAR 16.17 vs square 14.94), its plates priced (CdA 0.0305 m2)
+  ok   ...and at climb alpha the endplate wing is the cheaper one (D(12) 975.1 vs 978.8 N)
+  ok   slot: the analytic stall moves with the measured one (analytic/measured 1.006 vs 1.022 clean)
+  ok   auto: the analytic stall moves with the measured one (analytic/measured 1.006 vs 1.022 clean)
+  ok   VGs: the analytic stall moves with the measured one (analytic/measured 1.014 vs 1.022 clean)
+  ok   the automatic slat's strips carry its gain as `sa` (deploys), not as a fixed dAs
+  ok   droop and growth do nothing flaps-up (clean CLmax and drag the same bits)
+  ok   drooped ailerons: + 0.095 CLmax flaps-down, and their drag
+  ok   Fowler growth: the same CLmax to within 8 % (2.14 vs 2.17 - the stand-in dCl was fitted to it) on a steeper lift curve, the grown chord's (0.0807 vs 0.0772 /deg)
+  ok   growth swaps the Fowler's stand-in camber for the slotted row's and grows the flapped strips only
+  ok   everything at once is capped (the stall moves 12.25 deg, cap 12.6)
+3b. TODAY'S PHYSICS (G2822): the stall angle as flown, the design check, the ladder, the damage layer
+  ok   no STOL strip: the wing's stall angle is the section's own, the same bits
+  ok   the fixed slot's wing stalls 6.92 deg later, area-weighted (8.02 on the slatted strips)
+  ok   fixed slot: CLmax +31 % (published 25..45), the stall 7.8 deg later (6..11), Vs x0.883
+  ok   automatic slat: CLmax +38 % (published 25..50), the stall 9.5 deg later (6..12), Vs x0.863
+  ok   VGs: CLmax +10 % (published 6..18), the stall 2.5 deg later (1..4), Vs x0.953
+  ok   ctl.flare: the slatted wing's stall is further from the stop (1.05 x Vs pass, clean 1 pass)
+  ok   no drooped aileron, no ctl.droop row
+       drooped 10 deg: 0.83 x the undrooped roll, warn - full aileron at 93.02 km/h, full flap: 83 % of the undrooped roll moment, pb/2V 0.226 (the cruise roll damping)
+       drooped 20 deg: 0.71 x the undrooped roll, warn - full aileron at 93.02 km/h, full flap: 71 % of the undrooped roll moment, pb/2V 0.194 (the cruise roll damping)
+  ok   drooping ailerons keep 83 % / 71 % of their roll at 10 / 20 deg (>= 60 %, less the further they droop)
+  ok   Vref 80.5 km/h on the slot (clean 90.7), 1.30 x the measured Vs0
+  ok   the touchdown attitude 15.03 deg is solved under the slatted wing's own cap (21.71)
+  ok   damage ON; the body's axial CdA is the clean one net of its cooling term (0.4694 m2) and the fences + endplates' 0.0467 m2 ride the strips (0.0467)
+  ok   an endplate alone: its plate's drag on each tip strip, no stall-angle term
+  ok   the right wing let go (18 members, 2 break groups): every right STOL strip parts with it, every left one stays on the core
+  ok   the devices' drawing (4280 vertices) hangs on wing nodes, one side each (0 astray): it comes off with its wing
+  ok   Fowler growth: the flapped lift slope x1.049 on the reference area, the grown area's c'/c x1.053 (within 10 %)
+4. THE DRAWING
+  ok   the fixed slot stands proud of the leading edge (588 vertices)
+  ok   ...over its own span: inboard edge at 2.30 m, half the 4.60 m semispan
+  ok   the VG row: 70 vanes, each a two-faced blade
+  ok   ...standing on the upper skin
+  ok   two fences a side, drawn at the strips' stations (1.74, 2.85 m)
+  ok   the endplate stands at the tip, outboard of the skin
+  ok   ...a plate 0.88 m tall, above and below the chord
+  ok   the drooped tip bends down (0.183 m below the Hoerner tip at the very end)
+  ok   drooping ailerons ride the flap lever (drive2 flap, 14.0 deg at full flap, the flap's own sense each side)
+5. THE BENCH (the makers' figures; Vs km/h, rolls m; measured / published (gap))
+   ICP Savannah S (Rotax 912, 100 hp) at 600 kg, devices {"slat":"slot"} (lands flapless - the trim solver's verdict)
+     Vs1 clean  without   77.3 ( +49 %)   with   67.7 ( +30 %)   sheet 52
+     Vs0 flaps  without   65.6 ( +46 %)   with   59.3 ( +32 %)   sheet 45
+     TO roll    without  162.0 (+170 %)   with  163.0 (+172 %)   sheet 60
+     LDG roll~  without   94.9 ( +36 %)   with   72.6 (  +4 %)   sheet 70
+     src: ICP data (perf_study REAL.savannah): Vs 52 km/h clean / 45 flaps, TO run 60 m, landing 70 m at 600 kg; the family flies a slatted wing (the classic) or a VG wing (the VG / S) - measured here with the fixed slot
+  ok   savannah Vs1: the devices move it toward the sheet (gap 49 -> 30 %) and not 15 % past it
+  ok   savannah Vs0: the devices move it toward the sheet (gap 46 -> 32 %) and not 15 % past it
+  ok   savannah LDG: the devices move it toward the sheet (gap 36 -> 4 %) and not 15 % past it
+  ok   savannah: the take-off roll is not lengthened past the devices' drag (162 -> 163 m)
+   Piper PA-18-150 Super Cub at 794 kg, devices {"vg":1} (lands flapless - the trim solver's verdict)
+     Vs1 clean  without   75.2 (  -1 %)   with   71.1 (  -6 %)   sheet 76
+     Vs0 flaps  without   66.5 (  -4 %)   with   63.4 (  -8 %)   sheet 69
+     TO roll    without  110.0 ( +80 %)   with  108.0 ( +77 %)   sheet 61
+     LDG roll~  without   89.8 ( -16 %)   with   80.3 ( -25 %)   sheet 107
+     src: POH PA-18-150: stall 47 mph flaps up / 43 mph flaps 50 deg at 1750 lb, ground roll 200 ft, landing roll 350 ft; the usual Micro VG kit
+  ok   supercub: the kit buys 4.1 km/h of clean stall (its claim: 3-8)
+  ok   supercub: the stock aeroplane is the POH's (Vs1 -1 %)
+  ok   supercub: the take-off roll is not lengthened past the devices' drag (110 -> 108 m)
+   Just Aircraft Highlander (Rotax 912 ULS) at 599 kg, devices {"vg":1,"droop":0.35}
+     Vs1 clean  without   64.9 (     -)   with   61.4 (     -)   sheet -
+     Vs0 flaps  without   56.7 ( +26 %)   with   53.2 ( +18 %)   sheet 45
+     TO roll    without  102.0 (+240 %)   with   97.0 (+223 %)   sheet 30
+     LDG roll~  without   51.0 ( +11 %)   with   44.9 (  -2 %)   sheet 46
+     src: Just Aircraft: stall 28 mph (flaps; no clean figure published), take-off 100 ft, landing 150 ft at 1320 lb; VGs and drooping ailerons stand in for its STOL kit
+  ok   highlander Vs0: the devices move it toward the sheet (gap 26 -> 18 %) and not 15 % past it
+  ok   highlander LDG: the devices move it toward the sheet (gap 11 -> 2 %) and not 15 % past it
+  ok   highlander: the take-off roll is not lengthened past the devices' drag (102 -> 97 m)
+6. THE USER'S CUB WITH A STOL KIT (tools/fixtures/test_copies/stol_cub_kit.json, flown)
+  ok   the editor's rows (wgSlat 1, wgVG 1, wgTip 7, wgDroop 1) join to the kit: {"slat":"slot","slatSpan":1,"vg":1,"droop":0.25}, tip drooped
+  ok   the game's snapshot: both ailerons ride the flap lever, 10.0 deg, each with its own side's flap sense
+     stock / kit             Vs1 km/h      Vs0 km/h      Vref km/h     TO (plaque) m   lift-off run m   landing roll m   lands
+     stock (master's lap)     57.6          51.8          67.3          158            105.5             93.0           flaps
+     STOL kit (flown here)    48.2  -16 %   42.4  -18 %   65.7   -2 %   116  -27 %     100.1   -5 %      77.0  -17 %    flaps   [completed, 387 s, 188 s wall]
+     the kit's design check: pitch.sm 0.024 (warn), ctl.elevator 0.077, ctl.flare 1.18 (warn), ctl.aileron 0.417, ctl.droop 0.99, ctl.rudder 11.6
+  ok   the kit's clean stall 16 % lower (the slot's -12..-17 % and the VGs' -6..-8 %, not simply added: 12..25 %)
+  ok   the elevator holds 55.6 km/h at the touchdown (the slatted stall 42.4; ctl.flare 1.18 warn): the ladder's Vs0 is the held 50.6, flaps down
+  ok   an approach no faster than the stock one: Vref 65.7 km/h (stock 67.3; R/STOL claims 15-25 mph slower - on this Cub the elevator decides)
+  ok   the kit's drooped ailerons keep their roll on the approach: 0.99 x, pass
+  ok   the pilot flies the kit's whole circuit: completed
+  ok   a shorter lift-off run (100.1 vs 105.5 m)
+  ok   the landing roll held to the stock one's neighbourhood (77 vs 93 m, <= +25 %: the touchdown is the elevator's, not the wing's)
+7. THE WEIGHTS AND PRICES (GEN_STOL.cost, the ledger's 'stol' row)
+  ok   no device, no row: the plain Savannah-alike's ledger has no 'stol'
+  ok   a fixed slot bills 3.68 kg and 1288 at its catalogue line (0.8 kg / 280 per metre)
+  ok   the automatic slat over the same span weighs and costs its tracks: 5.52 kg, 1932
+  ok   a VG row is grams and a kit price: 0.63 kg, 1100
+  ok   two fences a side: 1 kg, 360
+  ok   the droop's mixer and rods: 3 kg, 900
+  ok   the two tips bill their own: endplates 3 kg, drooped tips 1.2 kg
+  ok   the slat's mass on the front spar (x 0.71 m), the droop's on the rear (x 1.43 m)
+  ok   a full kit (full-span slot, VGs, droop, drooped tips): 12.2 kg, 5176 on a 61004 airframe
+8. THE SHOWCASE STOL CUB (builds/candidates/stol_cub_showcase.json)
+  ok   the editor's rows join to the showcase: rotax915_carbon, wheel radius 0.390 m, {"slat":"slot","slatSpan":1,"vg":1,"droop":0.25}, tip drooped
+  ok   the bigger tail: elevator chord 0.66 (stock 0.41), stab span 3.54 m (stock 2.84)
+  ok   the take-off run halved and more: plaque 56 m (stock 158)
+  ok   the clean stall 49.2 km/h (stock 57.6)
+  ok   the elevator holds the slatted stall in the flare on its own tank: the ladder's Vs0 42.6 km/h, the wing's 42.6, flaps down
+       on the stock's tank ({"litres":45,"tank":"nose"}) the elevator holds 43.5 km/h, the wing's 43.4
+  ok   a slower approach: Vref 56.6 km/h (stock 67.3)
+  ok   the kit is billed: 13.6 kg, 5596
+  ok   the design check: warn (ctl.flare 1.1, roll.spiral 15.61)
+9. THE STOL LAW AT THE TOUCH (the showcase: bush calm, expert in gusts, expert across 2 m/s)
+     bush   {"outcome":"completed","ga":0,"appr":{"technique":"short","gust":0,"Vref":14.2,"stol":true},"landing":{"run":28,"sink":1.32,"V":11.2,"offCentre":-0.3,"pastAim":15,"k":1,"three":true,"onStrip":true,"tdIn":25,"stopLeft":1048},"touches":1,"td":{"bank":0.2,"sink":1.32,"V":11.2}}
+     gust   {"outcome":"completed","ga":0,"appr":{"technique":"short","gust":1.2,"Vref":14.8,"stol":true},"landing":{"run":28,"sink":1.41,"V":11.8,"offCentre":1,"pastAim":20,"k":1,"three":false,"onStrip":true,"tdIn":30,"stopLeft":1042},"touches":1,"td":{"bank":-1.6,"sink":1.41,"V":11.8}}
+     xwind  {"outcome":"completed","ga":0,"appr":{"technique":"short","gust":0,"Vref":14.2,"stol":true},"landing":{"run":28,"sink":1.32,"V":11.3,"offCentre":0.2,"pastAim":16,"k":1,"three":true,"onStrip":true,"tdIn":26,"stopLeft":1047},"touches":1,"td":{"bank":-1,"sink":1.32,"V":11.3}}
+  ok   bush: the STOL law flew it and landed first time (completed)
+  ok   bush (calm): three-point, one touch, 1.32 m/s at 11.2 m/s (three true, 1 touch(es)); roll 28 m
+  ok   gust: the STOL law flew it and landed first time (completed)
+  ok   gust: the day reads 1.2 m/s of gust - over stolGustMax 0.75, the gusty branch armed
+  ok   gust: one touch (1), bank -1.6 deg at the touch (< 5), 1.41 m/s (<= 1.6) at 11.8 m/s; roll 28 m
+  ok   xwind: the STOL law flew it and landed first time (completed)
+  ok   xwind 2 m/s: one touch (1), bank -1 deg at the touch (< 5), 1.32 m/s (<= 1.6) at 11.3 m/s; roll 28 m
+     [section 9: 178 s wall]
+SELFTEST (each break must be caught)
+  ok   selftest: an empty stol key on one strip moves the def hash
+  ok   selftest: an inserted tip is caught by the append rule
+  ok   selftest: a slot with no dAs fails the Vs band
+  ok   selftest: a null stol hashed raw differs from the absent key (what bench.js strips)
+FAILED CHECKS: every card builds, flies 4 s and draws to the bit master 1a223f427 did: chinook def fly, roadster def fly, ul1 def fly, floatplane def fly, pusherPod def fly, radial fly, mw5 def fly, archaeopteryx def fly | metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 102.23 km/h, Vs0 78.64, TO 407 m) | twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def DIFFERS, 4 s DIFFERS, drawing =, design check + sheet DIFFERS (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m) | rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def DIFFERS, 4 s DIFFERS, drawing =, design check + sheet DIFFERS (pass Vref 57.64 km/h, Vs0 44.34, TO 76 m)
+(134 checks)
+GATE STOL: FAIL
+(exit code 1)
+=== SOFTGROUND ===
+(174 s)
+GATE SOFTGROUND: PASS
+=== SLOPE ===
+SLOPE: the motorglider (105 nodes) at tw_ski, grass Crr 0.05; steep station s -40 grade 9.49 %, mild station s 71 grade 3.04 %
+  ok   0 the stations: a steep one over Crr and a mild one under it - steep 9.49 %, mild 3.04 %
+  ok   1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.422 m/s2, the law 0.427 (-1.3 %), 22.8 m in 10 s
+  ok   2 pushed uphill at 4.4 m/s it slows at g (sin + Crr cos) - a -1.422 m/s2, the law -1.437 (-1.0 %)
+  ok   2 it stops and rolls back down - vAlong at 8 s -2.22 m/s
+  ok   3 parked on 3.0 % (under Crr), no brake: it stays - 1.47 cm in 2-10 s (0.23 cm in 6-10 s)
+  ok   4 parked on ~9 % with the brakes on: it holds - 0.23 cm in 2-10 s (0.07 cm in 6-10 s)
+  ok   5 parked across ~9 %, no brake: the side grip holds - 1.42 cm across the wheels in 2-10 s (rolled -1.94 cm along them, 2.40 cm in all)
+  ok   5 parked across ~9 %, no brake: it settles - 0.91 cm in 6-10 s
+8 checks, 0 failed
+GATE SLOPE: PASS
+[run_gates] 4/5 jobs done · running ROUNDTRIP 811 s
+[run_gates] 4/5 jobs done · running ROUNDTRIP 841 s
+[run_gates] 4/5 jobs done · running ROUNDTRIP 871 s
+[run_gates] 4/5 jobs done · running ROUNDTRIP 901 s
+[run_gates] 4/5 jobs done · running ROUNDTRIP 931 s
+[run_gates] 4/5 jobs done · running ROUNDTRIP 961 s
+[run_gates] 4/5 jobs done · running ROUNDTRIP 991 s
+[run_gates] 4/5 jobs done · running ROUNDTRIP 1021 s
+[run_gates] 4/5 jobs done · running ROUNDTRIP 1051 s
+[run_gates] 4/5 jobs done · running ROUNDTRIP 1081 s
+[run_gates] 4/5 jobs done · running ROUNDTRIP 1111 s
+[run_gates] 4/5 jobs done · running ROUNDTRIP 1141 s
+[run_gates] 4/5 jobs done · running ROUNDTRIP 1171 s
+[run_gates] 4/5 jobs done · running ROUNDTRIP 1201 s
+[run_gates] 4/5 jobs done · running ROUNDTRIP 1231 s
+[run_gates] 4/5 jobs done · running ROUNDTRIP 1261 s
+[run_gates] 4/5 jobs done · running ROUNDTRIP 1291 s
+=== ROUNDTRIP ===
+GATE ROUNDTRIP
+  ---- the trips, cub (the first boot)
+  ok   cub: the page booted and made its five trips
+  ok   the ONE LOADING ran the world's steps and the aeroplane's programs in its light  (ran world town parking trees ring settle snapshot spec images upload worldCompile frames craft)
+  ok   untouched, the loading screen lifted by itself (no hold, no wait)  (ready)
+  ok   G3649: the default boot runs the flight layout fl2 - no setup panel on its loading screen (the setup screen is the old layout, ?flui=old)  (FLYDIY_FL2.on true)
+  the world settled at the stand: {"n":457,"ms":1341,"rest":true,"near":0,"fill":{"live":247,"base":247,"fill":85,"queued":0,"busy":false,"budgetMs":4,"trees":602665,"gens":332},"why":"rest","rule":"all","looks":31,"naps":0,"held":{"geo":31,"fill":27,"cover":3,"grass":4,"lawn":2,"rocks":5,"hlod":9,"hit":3,"count":1},"last":{"geo":[457,1341],"fill":[217,1180],"cover":[6,161],"grass":[10,208],"lawn":[3,114],"rocks":[16,249],"hlod":[59,511],"hit":[6,161],"count":[256,1220]},"end":{"prem":0,"geo":1,"fill":0,"fillNear":0,"cover":0,"grass":0,"lawn":0,"rocks":0,"rockRing":0,"cards":0,"stripsFar":0,"hlod":0,"hit":0,"life":0}}
+  boot rows (the world's, now in the one loading):
+    world         links 17, gl.calls 178808, draws.total 14034, bytes.bufferData 594874192, world.terrainH 4736730, three.updateMatrixWorld 108265
+    town          links 58, gl.calls 2008, draws.total 238, world.terrainH 125613, three.updateMatrixWorld 8870
+    parking       three.updateMatrixWorld 3008
+    trees         nothing
+    ring          gl.calls 1005, draws.total 240, world.terrainH 948144, three.updateMatrixWorld 6646
+    settle        links 25, gl.calls 44285, draws.total 6840, bytes.bufferData 35673896, world.terrainH 8195946, three.updateMatrixWorld 36339
+    images        gl.calls 58, draws.total 2, world.terrainH 26, three.updateMatrixWorld 262
+    upload        gl.calls 4188
+    worldCompile  links 4, gl.calls 106, draws.total 2, world.terrainH 26, three.updateMatrixWorld 262
+    frames        links 7, gl.calls 137104, draws.total 9042, bytes.bufferData 687190672, bytes.bufferSubData 4890032, world.terrainH 21569, three.updateMatrixWorld 141205
+    craft         links 7, gl.calls 2679, draws.total 113, world.terrainH 21, three.updateMatrixWorld 41879
+    compile       links 63, gl.calls 38115, draws.total 6367, bytes.bufferData 1686848, three.updateMatrixWorld 16947
+    firstFrame    gl.calls 41897, draws.total 4098, bytes.bufferData 12962792, world.terrainH 3, three.updateMatrixWorld 2524
+  roll-out 1 (after the boot): ran [restore] skipped [snapshot bake spec craft shedWarm world stages town parking trees ring settle images upload worldCompile frames] anim played, 661 frames; cost gl.calls 6537772, draws.total 939426, bytes.bufferData 272723388, bytes.bufferSubData 771162096, world.terrainH 181648, three.updateMatrixWorld 1929887
+      rollout:restore       gl.calls 1274, draws.total 90, world.terrainH 175905, three.updateMatrixWorld 1844
+  ok   roll-out 1 (after the boot): done
+  back 1: ran [shed board frames] skipped [] anim null, 3 frames; cost links 16, gl.calls 67264, draws.total 12991, bytes.bufferData 6268109, bytes.bufferSubData 1920, world.terrainH 9, three.updateMatrixWorld 20249
+      garage:shed           links 1, gl.calls 4663, draws.total 493, three.updateMatrixWorld 5498
+      garage:board          gl.calls 1002, draws.total 240, three.updateMatrixWorld 6187
+      garage:frames         links 15, gl.calls 61599, draws.total 12258, bytes.bufferData 6268109, bytes.bufferSubData 1920, world.terrainH 9, three.updateMatrixWorld 8564
+  ok   back 1: done
+  roll-out 2 (a slider moved): ran [snapshot spec craft shedWarm] skipped [bake world stages restore town parking trees ring settle images upload worldCompile frames] anim played, 661 frames; cost links 19, gl.calls 6373556, draws.total 931828, bytes.bufferData 56536066, bytes.bufferSubData 771972816, world.terrainH 25791, three.updateMatrixWorld 2116846
+      the export against the build last committed: @281: 1.876,"glazing":"glass","glazingMat":"acrylic","h":1.304881818,"halfW":0.3719116556,"len":1.31356348,"noseGap":0.99029896,"occupied":[1,0],"  VS  1.876,"glazing":"glass","glazingMat":"acrylic","h":1.304881818,"halfW":0.371911666,"len":1.31356348,"noseGap":0.99029896,"occupied":[1,0],"p
+      craft re-keyed: @1: m1|w|{"build":"gamer","pv":11,"ground":"far1","scale":1,"cove  VS  m3|w|{"build":"gamer","pv":11,"ground":"far1","scale":1,"cove
+      shedWarm re-keyed: @1: m1|{"build":"gamer","pv":11,"ground":"far1","scale":1,"cover"  VS  m3|{"build":"gamer","pv":11,"ground":"far1","scale":1,"cover"
+      rollout:snapshot      gl.calls 2575, three.updateMatrixWorld 67758
+      rollout:spec          gl.calls 1009, draws.total 240, world.terrainH 2948, three.updateMatrixWorld 7048
+      rollout:craft         links 19, gl.calls 17109, draws.total 409, bytes.bufferData 56536066, world.terrainH 21, three.updateMatrixWorld 116274
+      rollout:shedWarm      gl.calls 6352863, draws.total 931179, bytes.bufferSubData 771972816, world.terrainH 22822, three.updateMatrixWorld 1923702
+  ok   roll-out 2 (a slider moved): done
+  back 2: ran [shed board frames] skipped [] anim null, 3 frames; cost links 1, gl.calls 76885, draws.total 12981, bytes.bufferData 8488920, bytes.bufferSubData 1920, world.terrainH 3, three.updateMatrixWorld 19799
+      garage:shed           gl.calls 4627, draws.total 493, three.updateMatrixWorld 5520
+      garage:board          gl.calls 1002, draws.total 240, three.updateMatrixWorld 6209
+      garage:frames         links 1, gl.calls 71256, draws.total 12248, bytes.bufferData 8488920, bytes.bufferSubData 1920, world.terrainH 3, three.updateMatrixWorld 8070
+  ok   back 2: done
+  roll-out 3 (no change): ran [] skipped [snapshot bake spec craft shedWarm world stages restore town parking trees ring settle images upload worldCompile frames] anim played, 660 frames; cost gl.calls 5552099, draws.total 649458, bytes.bufferData 255979264, bytes.bufferSubData 771546576, world.terrainH 7448, three.updateMatrixWorld 1937796
+  ok   roll-out 3 (no change): done
+  FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+  ok   roll-out 3 with no change runs NO step and links nothing  (ran none, links 0)
+  ok   a slider of the editor was moved in the shed  (noseLen 0.48 -> 0.49)
+  ok   roll-out 2 (a slider moved) runs ONLY the aircraft's steps  (ran snapshot:key spec:key craft:key shedWarm:key)
+  ok   roll-out 2 runs no world step  (none)
+  FAIL roll-out 2 uploads no world texture and samples no ground en masse  (links 19, gl.calls 6373556, draws.total 931828, bytes.bufferData 56536066, bytes.bufferSubData 771972816, world.terrainH 25791, three.updateMatrixWorld 2116846)
+  ok   the way back runs the shed's three steps only  (shed board frames)
+  ok   the way back runs the shed's three steps only  (shed board frames)
+  ok   NOTHING TICKS THE WORLD IN THE SHED - after the boot  (worldUpdate 0, premises tick 0, world updateMatrixWorld 0 over 30 frames)
+  ok   NOTHING TICKS THE WORLD IN THE SHED - the shed, the slider moved in it  (worldUpdate 0, premises tick 0, world updateMatrixWorld 0 over 40 frames)
+  ok   NOTHING TICKS THE WORLD IN THE SHED - the shed, untouched  (worldUpdate 0, premises tick 0, world updateMatrixWorld 0 over 40 frames)
+  the first 40 frames after roll-out 1: gl.calls 586347, draws.total 65872, bytes.bufferData 247476864, bytes.bufferSubData 174553064, world.terrainH 643589, three.updateMatrixWorld 463769
+  the first 40 frames after roll-out 2: gl.calls 448031, draws.total 54073, bytes.bufferData 18668148, bytes.bufferSubData 174491848, world.terrainH 8682, three.updateMatrixWorld 437187
+  the first 40 frames after roll-out 3: gl.calls 442575, draws.total 54327, bytes.bufferData 83958, bytes.bufferSubData 166524424, world.terrainH 8219, three.updateMatrixWorld 436379
+  ok   the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 0 / 0 / 0)
+  FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 247 / 19 / 0 (roll-out 2: the new aeroplane's own))
+  ok   the one loading let the world come to rest at the stand (the stream's near queue empty, the fill idle)  ({"n":457,"ms":1341,"rest":true,"near":0,"fill":{"live":247,"base":247,"fill":85,"queued":0,"busy":false,"budgetMs":4,"trees":602665,"gens":332},"why":"rest","rule":"all","looks":31,"naps":0,"held":{"geo":31,"fill":27,"cover":3,"grass":4,"lawn":2,"rocks":5,"hlod":9,"hit":3,"count":1},"last":{"geo":[457,1341],"fill":[217,1180],"cover":[6,161],"grass":[10,208],"lawn":[3,114],"rocks":[16,249],"hlod":[59,511],"hit":[6,161],"count":[256,1220]},"end":{"prem":0,"geo":1,"fill":0,"fillNear":0,"cover":0,"grass":0,"lawn":0,"rocks":0,"rockRing":0,"cards":0,"stripsFar":0,"hlod":0,"hit":0,"life":0}})
+  ok   the counters can see: in flight the world ticks  (worldUpdate 40, world updateMatrixWorld 424327 over 40 frames)
+  ok   trips: no script, timer or frame of the page threw
+  FAIL the physics worker (the default candidate) flew every flight: placed, live, the world version held  ({"flights":4,"inline":1,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":8450.306835999945,"readyWaitFrames":2})
+  ---- the trips, cessna (builds/cessna172r_2026-11-08.json)
+  ok   cessna: the page booted and made its five trips
+  ok   the ONE LOADING ran the world's steps and the aeroplane's programs in its light  (ran world town parking trees ring settle snapshot spec images upload worldCompile frames craft)
+  ok   untouched, the loading screen lifted by itself (no hold, no wait)  (ready)
+  ok   G3649: the default boot runs the flight layout fl2 - no setup panel on its loading screen (the setup screen is the old layout, ?flui=old)  (FLYDIY_FL2.on true)
+  the world settled at the stand: {"n":457,"ms":1341,"rest":true,"near":0,"fill":{"live":247,"base":247,"fill":85,"queued":0,"busy":false,"budgetMs":4,"trees":602665,"gens":332},"why":"rest","rule":"all","looks":31,"naps":0,"held":{"geo":31,"fill":27,"cover":3,"grass":4,"lawn":2,"rocks":5,"hlod":9,"hit":3,"count":1},"last":{"geo":[457,1341],"fill":[217,1180],"cover":[6,161],"grass":[10,208],"lawn":[3,114],"rocks":[16,249],"hlod":[59,511],"hit":[6,161],"count":[256,1220]},"end":{"prem":0,"geo":1,"fill":0,"fillNear":0,"cover":0,"grass":0,"lawn":0,"rocks":0,"rockRing":0,"cards":0,"stripsFar":0,"hlod":0,"hit":0,"life":0}}
+  boot rows (the world's, now in the one loading):
+    world         links 17, gl.calls 178808, draws.total 14034, bytes.bufferData 594874192, world.terrainH 4736730, three.updateMatrixWorld 130278
+    town          links 58, gl.calls 2008, draws.total 238, world.terrainH 125613, three.updateMatrixWorld 13426
+    parking       three.updateMatrixWorld 2034
+    trees         nothing
+    ring          world.terrainH 945196
+    settle        links 25, gl.calls 44284, draws.total 6840, bytes.bufferData 35673896, world.terrainH 8195946, three.updateMatrixWorld 37614
+    images        gl.calls 48, draws.total 2, world.terrainH 26, three.updateMatrixWorld 531
+    upload        gl.calls 4189
+    worldCompile  links 3, gl.calls 95, draws.total 2, world.terrainH 26, three.updateMatrixWorld 531
+    frames        links 7, gl.calls 141622, draws.total 9514, bytes.bufferData 689922928, bytes.bufferSubData 3696236, world.terrainH 20769, three.updateMatrixWorld 143359
+    craft         links 7, gl.calls 2892, draws.total 115, world.terrainH 21, three.updateMatrixWorld 44300
+    compile       links 66, gl.calls 38231, draws.total 6367, bytes.bufferData 1686848, three.updateMatrixWorld 19712
+    firstFrame    gl.calls 49060, draws.total 4726, bytes.bufferData 15607794, world.terrainH 3, three.updateMatrixWorld 2929
+  roll-out 1 (after the boot): ran [restore] skipped [snapshot bake spec craft shedWarm world stages town parking trees ring settle images upload worldCompile frames] anim played, 675 frames; cost gl.calls 7356948, draws.total 1060450, bytes.bufferData 272723388, bytes.bufferSubData 560684168, world.terrainH 181388, three.updateMatrixWorld 2536723
+      rollout:restore       gl.calls 1274, draws.total 90, world.terrainH 175577, three.updateMatrixWorld 2425
+  ok   roll-out 1 (after the boot): done
+  back 1: ran [shed board frames] skipped [] anim null, 3 frames; cost links 16, gl.calls 76159, draws.total 14888, bytes.bufferData 6268109, bytes.bufferSubData 1920, world.terrainH 9, three.updateMatrixWorld 24843
+      garage:shed           links 1, gl.calls 5125, draws.total 521, three.updateMatrixWorld 6533
+      garage:board          gl.calls 1002, draws.total 240, three.updateMatrixWorld 7477
+      garage:frames         links 15, gl.calls 70032, draws.total 14127, bytes.bufferData 6268109, bytes.bufferSubData 1920, world.terrainH 9, three.updateMatrixWorld 10833
+  ok   back 1: done
+  roll-out 2 (a slider moved): ran [snapshot spec craft shedWarm] skipped [bake world stages restore town parking trees ring settle images upload worldCompile frames] anim played, 675 frames; cost links 19, gl.calls 7105022, draws.total 1040699, bytes.bufferData 63925676, bytes.bufferSubData 561415400, world.terrainH 25280, three.updateMatrixWorld 2762739
+      the export against the build last committed: @107: nterplane":"none","interplaneAt":0.62,"jury":null,"section":null,"strutFoot":0.6851,"struts":1,"type":"strut","wireSection":null,"wires":"bo  VS  nterplane":"none","interplaneAt":0.62,"jury":null,"section":null,"strutFoot":0.6926,"struts":1,"type":"strut","wireSection":null,"wires":"bo
+      craft re-keyed: @1: m1|w|{"build":"gamer","pv":11,"ground":"far1","scale":1,"cove  VS  m2|w|{"build":"gamer","pv":11,"ground":"far1","scale":1,"cove
+      shedWarm re-keyed: @1: m1|{"build":"gamer","pv":11,"ground":"far1","scale":1,"cover"  VS  m2|{"build":"gamer","pv":11,"ground":"far1","scale":1,"cover"
+      rollout:snapshot      gl.calls 3312, three.updateMatrixWorld 89375
+      rollout:spec          gl.calls 4837, draws.total 240, world.terrainH 2968, three.updateMatrixWorld 8810
+      rollout:craft         links 19, gl.calls 18465, draws.total 442, bytes.bufferData 63925676, world.terrainH 21, three.updateMatrixWorld 130191
+      rollout:shedWarm      gl.calls 7078408, draws.total 1040017, bytes.bufferSubData 561415400, world.terrainH 22291, three.updateMatrixWorld 2531534
+  ok   roll-out 2 (a slider moved): done
+  back 2: ran [shed board frames] skipped [] anim null, 3 frames; cost links 1, gl.calls 89080, draws.total 14860, bytes.bufferData 11130706, bytes.bufferSubData 1920, world.terrainH 3, three.updateMatrixWorld 23855
+      garage:shed           gl.calls 4980, draws.total 521, three.updateMatrixWorld 6555
+      garage:board          gl.calls 1002, draws.total 240, three.updateMatrixWorld 7499
+      garage:frames         links 1, gl.calls 83098, draws.total 14099, bytes.bufferData 11130706, bytes.bufferSubData 1920, world.terrainH 3, three.updateMatrixWorld 9801
+  ok   back 2: done
+  roll-out 3 (no change): ran [] skipped [snapshot bake spec craft shedWarm world stages restore town parking trees ring settle images upload worldCompile frames] anim played, 667 frames; cost gl.calls 5920181, draws.total 694136, bytes.bufferData 255979264, bytes.bufferSubData 561055240, world.terrainH 7692, three.updateMatrixWorld 2518299
+  ok   roll-out 3 (no change): done
+  FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+  ok   roll-out 3 with no change runs NO step and links nothing  (ran none, links 0)
+  ok   a slider of the editor was moved in the shed  (noseLen 0.9 -> 0.91)
+  ok   roll-out 2 (a slider moved) runs ONLY the aircraft's steps  (ran snapshot:key spec:key craft:key shedWarm:key)
+  ok   roll-out 2 runs no world step  (none)
+  FAIL roll-out 2 uploads no world texture and samples no ground en masse  (links 19, gl.calls 7105022, draws.total 1040699, bytes.bufferData 63925676, bytes.bufferSubData 561415400, world.terrainH 25280, three.updateMatrixWorld 2762739)
+  ok   the way back runs the shed's three steps only  (shed board frames)
+  ok   the way back runs the shed's three steps only  (shed board frames)
+  ok   NOTHING TICKS THE WORLD IN THE SHED - after the boot  (worldUpdate 0, premises tick 0, world updateMatrixWorld 0 over 30 frames)
+  ok   NOTHING TICKS THE WORLD IN THE SHED - the shed, the slider moved in it  (worldUpdate 0, premises tick 0, world updateMatrixWorld 0 over 40 frames)
+  ok   NOTHING TICKS THE WORLD IN THE SHED - the shed, untouched  (worldUpdate 0, premises tick 0, world updateMatrixWorld 0 over 40 frames)
+  the first 40 frames after roll-out 1: gl.calls 605459, draws.total 67737, bytes.bufferData 247395148, bytes.bufferSubData 130651592, world.terrainH 643607, three.updateMatrixWorld 487146
+  the first 40 frames after roll-out 2: gl.calls 467092, draws.total 55936, bytes.bufferData 21280428, bytes.bufferSubData 130727752, world.terrainH 8069, three.updateMatrixWorld 460702
+  the first 40 frames after roll-out 3: gl.calls 461079, draws.total 56193, bytes.bufferData 83958, bytes.bufferSubData 124852672, world.terrainH 8127, three.updateMatrixWorld 459624
+  ok   the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 0 / 0 / 0)
+  FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 247 / 21 / 0 (roll-out 2: the new aeroplane's own))
+  ok   the one loading let the world come to rest at the stand (the stream's near queue empty, the fill idle)  ({"n":457,"ms":1341,"rest":true,"near":0,"fill":{"live":247,"base":247,"fill":85,"queued":0,"busy":false,"budgetMs":4,"trees":602665,"gens":332},"why":"rest","rule":"all","looks":31,"naps":0,"held":{"geo":31,"fill":27,"cover":3,"grass":4,"lawn":2,"rocks":5,"hlod":9,"hit":3,"count":1},"last":{"geo":[457,1341],"fill":[217,1180],"cover":[6,161],"grass":[10,208],"lawn":[3,114],"rocks":[16,249],"hlod":[59,511],"hit":[6,161],"count":[256,1220]},"end":{"prem":0,"geo":1,"fill":0,"fillNear":0,"cover":0,"grass":0,"lawn":0,"rocks":0,"rockRing":0,"cards":0,"stripsFar":0,"hlod":0,"hit":0,"life":0}})
+  ok   the counters can see: in flight the world ticks  (worldUpdate 40, world updateMatrixWorld 439864 over 40 frames)
+  ok   trips: no script, timer or frame of the page threw
+  FAIL the physics worker (the default candidate) flew every flight: placed, live, the world version held  ({"flights":4,"inline":1,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":10181.342259999947,"readyWaitFrames":2})
+  ok   setup: the page booted touched and lifted on Fly
+  ok   G3649: the setup child runs the old layout (?flui=old), where the setup screen lives  (FLYDIY_FL2.on false)
+  ok   the setup screen mounts the rail's sections  (route drawn start engines controls camera instruments map trace screen night weather gfx.perf gfx.light gfx.terrain gfx.water gfx.sky gfx.post gfx.town gfx.ui sound; 130 rows, 181 pills)
+  ok   ONE REGISTRY: every section, row and pill of the setup screen is the rail's  ({"sections":[],"rows":[],"pills":[]})
+  ok   every graphics option that does not reload is on the setup screen  (all)
+  ok   the options that reload the page are LEFT OUT of the setup screen (the rail keeps them)  (present none; missing from the rail none)
+  ok   the setup screen's sections: FLY route/start/engines/controls, VIEW, SKY & WORLD time/weather, GRAPHICS  ([{"k":"fly","secs":["route","drawn","start","engines","controls"]},{"k":"view","secs":["camera","instruments","map","trace","screen"]},{"k":"sky","secs":["night","weather"]},{"k":"graphics","secs":["graphics"]},{"k":"audio","secs":["sound"]}])
+  ok   a touch on the setup screen holds the auto-start  (before {"touched":false,"boot":"loading","fly":false,"pulse":false}, hold logged true)
+  ok   G1065 Fly pulses once the setup is touched (not before; still when the load is done and it waits)  (before {"touched":false,"boot":"loading","fly":false,"pulse":false}, after {"touched":true,"boot":"loading","fly":false,"pulse":true}, 60 frames on {"state":"waiting","fly":true,"pulse":true,"flyText":"Fly"})
+  ok   LIVE: a pick on the setup screen shows in the rail  ({"row":"anti-aliasing","picked":"off","was":"smoothest","setupNow":"off","railNow":"off","gfx":"off"})
+  ok   LIVE: a switch flipped in the rail shows on the setup screen  ({"railNow":false,"setupBefore":true,"setupNow":false})
+  ok   touched: the load finishes and the screen WAITS, Fly lit (60 frames on)  ({"state":"waiting","fly":true,"pulse":true,"flyText":"Fly"})
+  ok   a graphics row picked while it waited is compiled BEFORE the lift  (shadows full -> off; the settle ran craft restore worldCompile frames shedCompile; links 135, gl.calls 120462, draws.total 7511, bytes.bufferData 4045688, bytes.bufferSubData 4950616, world.terrainH 712, three.updateMatrixWorld 110861)
+  ok   after the lift, nothing links (30 frames)  (gl.calls 233288, draws.total 24696, bytes.bufferSubData 19200, world.terrainH 15, three.updateMatrixWorld 80298)
+  ok   the setup screen goes with the loading screen
+  ok   setup: no script, timer or frame of the page threw
+  wall 1307.9 s
+GATE ROUNDTRIP: FAIL (8)
+(exit code 1)
+=== STRIPGROUND ===
+ok  seed 0  HOME  main  hdg  180 len  1100  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Home Strip
+ok  seed 0  A0    main  hdg  113 len   900  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Morford Airfield
+ok  seed 0  A1    main  hdg   23 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Pelham Field
+ok  seed 0  A2    main  hdg  158 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Lunford Field
+ok  seed 0  A3    main  hdg    0 len   480  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Berton Field
+ok  seed 0  A4    strip hdg  158 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Tyl Strip
+ok  seed 0  A5    strip hdg   68 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Ulv Strip
+ok  seed 0  A6    strip hdg   90 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Stein Strip
+ok  seed 1  HOME  main  hdg  180 len  1100  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Home Strip
+ok  seed 1  A0    main  hdg   45 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Weswesford Field
+ok  seed 1  A1    main  hdg    0 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Pelholstad Field
+ok  seed 1  A2    main  hdg    0 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Morwick Field
+ok  seed 1  A3    main  hdg  113 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Morholford Field
+ok  seed 1  A4    main  hdg  113 len   480  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Lunby Field
+ok  seed 1  A5    strip hdg  135 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Kar Strip
+ok  seed 1  A6    strip hdg  158 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Stein Strip
+ok  seed 1  A7    strip hdg   90 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Tyl Strip
+ok  seed 2  HOME  main  hdg  180 len  1100  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Home Strip
+ok  seed 2  A0    main  hdg  113 len   480  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Holvik Field
+ok  seed 2  A1    main  hdg   45 len   480  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Wesdorf Field
+ok  seed 2  A2    main  hdg    0 len   480  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Lunby Field
+ok  seed 2  A3    strip hdg   90 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Tyl Strip
+ok  seed 2  A4    strip hdg   45 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Brekk Strip
+ok  seed 2  A5    strip hdg  113 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Stein Strip
+ok  seed 3  HOME  main  hdg  180 len  1100  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Home Strip
+ok  seed 3  A0    main  hdg    0 len   900  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Mordalfield Airfield
+ok  seed 3  A1    main  hdg  158 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Dalvik Field
+ok  seed 3  A2    main  hdg  158 len   480  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Rosstad Field
+ok  seed 3  A3    strip hdg    0 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Kar Strip
+ok  seed 3  A4    strip hdg   90 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Tyl Strip
+ok  seed 3  A5    strip hdg   23 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Vass Strip
+31 strips on seeds 0, 1, 2, 3
+GATE STRIPGROUND: PASS
+
+──────── summary ────────
+STOL      FAIL   786.6 s
+SOFTGROUND PASS   174.5 s
+SLOPE     PASS   108.3 s
+ROUNDTRIP FAIL  1307.9 s
+STRIPGROUND PASS     8.6 s
+total           2385.9 s
+wall            1307.9 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-08T17:25:02Z

@@ -1,0 +1,20 @@
+ROUNDTRIP FAIL  FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    GATE ROUNDTRIP
+    FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    FAIL roll-out 2 uploads no world texture and samples no ground en masse  (links 19, gl.calls 6373556, draws.total 931828, bytes.bufferData 56536066, bytes.bufferSubData 771972816, world.terrainH 25791, three.updateMatrixWorld 2116846)
+    FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 247 / 19 / 0 (roll-out 2: the new aeroplane's own))
+    FAIL the physics worker (the default candidate) flew every flight: placed, live, the world version held  ({"flights":4,"inline":1,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":8450.306835999945,"readyWaitFrames":2})
+    FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    FAIL roll-out 2 uploads no world texture and samples no ground en masse  (links 19, gl.calls 7105022, draws.total 1040699, bytes.bufferData 63925676, bytes.bufferSubData 561415400, world.terrainH 25280, three.updateMatrixWorld 2762739)
+    FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 247 / 21 / 0 (roll-out 2: the new aeroplane's own))
+    FAIL the physics worker (the default candidate) flew every flight: placed, live, the world version held  ({"flights":4,"inline":1,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":10181.342259999947,"readyWaitFrames":2})
+    GATE ROUNDTRIP: FAIL (8)
+SLOPE PASS
+SOFTGROUND PASS
+STOL FAIL  FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: chinook def fly, roadster def fly, ul1 def fly, floatplane def fly, pusherPod def fly, radial fly, mw5 def fly, archaeopteryx def fly
+    FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: chinook def fly, roadster def fly, ul1 def fly, floatplane def fly, pusherPod def fly, radial fly, mw5 def fly, archaeopteryx def fly
+    FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 102.23 km/h, Vs0 78.64, TO 407 m)
+    FAIL twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def DIFFERS, 4 s DIFFERS, drawing =, design check + sheet DIFFERS (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
+    FAIL rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def DIFFERS, 4 s DIFFERS, drawing =, design check + sheet DIFFERS (pass Vref 57.64 km/h, Vs0 44.34, TO 76 m)
+    GATE STOL: FAIL
+STRIPGROUND PASS
