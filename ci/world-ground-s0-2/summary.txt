@@ -1,2 +1,5 @@
-
+GROUNDLIB PASS
+LIGHT PASS
+LOOKS PASS
+SPLAT PASS
 SELFTEST _splat_check.js --selftest exit 0
