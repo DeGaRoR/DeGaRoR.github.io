@@ -127,3 +127,20 @@ GATE COVERBOOT: PASS
 [run_gates] 3/4 jobs done · running LINKFLEX 130 s
 [run_gates] 3/4 jobs done · running LINKFLEX 160 s
 [run_gates] 3/4 jobs done · running LINKFLEX 190 s
+[run_gates] 3/4 jobs done · running LINKFLEX 220 s
+[run_gates] 3/4 jobs done · running LINKFLEX 250 s
+=== LINKFLEX ===
+  PASS NEGATIVE CONTROL: without the binding the aileron rods part from the bent wing by > 1 cm  [ailR 6.4 cm flapR 0.2 cm ailL 6.3 cm flapL 0.2 cm]
+  PASS no page error
+GATE LINKFLEX: PASS
+
+──────── summary ────────
+TREE      PASS     4.6 s
+GARAGEFIRST PASS     0.2 s
+COVERBOOT PASS   200.6 s
+LINKFLEX  PASS   260.6 s
+total            466.0 s
+wall             461.2 s  (jobs 3)
+
+BATTERY: PASS
+##### step 4 exit: 0
