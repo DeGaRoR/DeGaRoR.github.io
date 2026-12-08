@@ -14118,11 +14118,14 @@
   // flank -z between the main float's -x end and the -z finger (x 11 +- 0.8), the deck 0.42 over the water
   const SCENE_DOCK = { site: { x: -3351, z: -9114, yaw: -2.3213 }, L: 26, W: 3.2, freeboard: 0.42,
     fingers: [{ x: -5, z0: 1.6, z1: 14.6, w: 1.6 }, { x: 11, z0: -14.6, z1: -1.6, w: 1.6 }],
-    moorX: -2.5,             // the aeroplane's CG abreast this station of the open flank
-    clear: 0.60,             // its hull / floats this far off the DRAWN flank: the float's collider (1 m cells on the item's
+    // THE BERTH (8 Dec, the GPU still): the -z finger's -x side, out in open water. The main float's open flank was the
+    // first berth, and the seaplane base's trestle (mk_mp_air, its deck 2.5-3.5 m up) crosses over the float there: a high
+    // wing moored alongside ran under its deck and the aeroplane capsized. A deck edge in the float's frame: o its point at
+    // s 0, u along it, n outward (to the water), `at` the station the CG stands abreast, s the edge's run; the walk comes
+    // along the main float (via, float-local points) and down the berth's lane (laneD: the lane's d, inboard < 0)
+    berth: { o: [10.2, -1.6], u: [0, -1], n: [-1, 0], at: 8, s: [0, 13], laneD: -0.8, via: [[11.5, 0.35], [11.0, -1.0]] },
+    clear: 0.60,             // its hull / floats this far off the DRAWN edge: the float's collider (1 m cells on the item's
                              // lattice) runs 0.4 m past it - at 0.30 the floats sat in it and were shoved up the side (8 Dec)
-    walkFrom: 11.5,          // the passengers come down the float from its +x end (the finger's root)
-    lane: 0.35,              // ...along this line (local z) of the deck
     // the cargo, deck-local (x along, z across: -1.6 the open flank) - stood off the walkers' lane
     cargo: [['pallets_stack', -10.6, 0.7, 0.2], ['crate_wood_a', -9.1, 0.8, 1.4], ['crate_wood_b', -9.3, 0.9, 0.6],
             ['bags_stack', -11.8, -0.6, 0.0], ['handtruck', -7.2, -0.9, 2.2], ['crate_wood_a', -7.6, -0.9, 0.3],
@@ -14132,6 +14135,13 @@
   // _pier_fixture.js's convention: world = (x + lx c + lz s, z - lx s + lz c); local = (dx c - dz s, dx s + dz c)
   const scToW = (lx, lz) => [scDock.site.x + lx * scC + lz * scS, scDock.site.z - lx * scS + lz * scC];
   const scToL = (x, z) => { const dx = x - scDock.site.x, dz = z - scDock.site.z; return [dx * scC - dz * scS, dx * scS + dz * scC]; };
+  // the berth's own frame (s along its edge, d out from it to the water): float-local, world, a direction to world, back
+  const scB = scDock.berth;
+  const scBL = (s, d) => [scB.o[0] + scB.u[0] * s + scB.n[0] * d, scB.o[1] + scB.u[1] * s + scB.n[1] * d];
+  const scBW = (s, d) => scToW(...scBL(s, d));
+  const scDirW = v => [v[0] * scC + v[1] * scS, -v[0] * scS + v[1] * scC];
+  const scToB = (x, z) => { const l = scToL(x, z), a = l[0] - scB.o[0], b = l[1] - scB.o[1]; return [a * scB.u[0] + b * scB.u[1], a * scB.n[0] + b * scB.n[1]]; };
+  window.FLYDIY_SCENE_BERTH = { W: scBW, B: scToB };   // (the rig's eyes, in the berth's frame: to the world, back)
   const scWater = (x, z) => { try { const h = world && typeof world.waterH === 'function' ? world.waterH(x, z) : null; return Number.isFinite(h) ? h : 0; } catch (e) { return 0; } };
   // the deck's height where a walker stands on it (null off it): the main float and its fingers
   function sceneDeckY(x, z) {
@@ -14204,15 +14214,15 @@
     }
     if (SCN.phase === 3) SCN.walkT += dt;
   }
-  // MOOR: engine off, turned along the float (the door side to the float), then moved abreast moorX with its hull or
-  // floats `clear` off the open flank (the drawn nodes' reach toward the float, measured after the turn)
+  // MOOR: engine off, along the berth (the door side to the deck), abreast its station with its hull or floats `clear`
+  // off the deck's edge (the placed nodes' reach toward it)
   function sceneMoor() {
-    const D = scDock;
+    const D = scDock, B = scB;
     sceneEngineOff();
-    const u = [scC, -scS];                                   // the float's +x, world
-    const n = [-scS, -scC];                                  // its open flank's outward normal (local -z), world
+    const u = scDirW(B.u);                                   // along the berth, world
+    const n = scDirW(B.n);                                   // its edge's outward normal (to the water), world
     const dr = sceneDoor();
-    // which way along: the door must face the float (out = -n). The door's side about the nose (the sign of fwd x out) is
+    // which way along: the door must face the deck (out = -n). The door's side about the nose (the sign of fwd x out) is
     // the airframe's own, so the heading is u when u x (-n) has that sign, else -u
     let want = u;
     if (dr) {
@@ -14225,7 +14235,7 @@
     // a reset sim at the water there, placed twice: once to read how far its floats reach toward the float, once 'clear'
     // off the flank by that reach
     const hdg = Math.atan2(want[1], want[0]);
-    const w0 = scToW(D.moorX, -D.W / 2 - 3), P0 = { hdg, x: w0[0], z: w0[1], y: scWater(w0[0], w0[1]) };
+    const w0 = scBW(B.at, 3), P0 = { hdg, x: w0[0], z: w0[1], y: scWater(w0[0], w0[1]) };
     // (8 Dec, draft 4) the nodes and the CG come back WITH the placement (withP): the page's mirror of a worker sim, read
     // three frames on, still stood 2.44 m off - the mooring is measured on the sim that was placed, never on its copy
     const got = r => (r && r.cg && r.p) ? r : { cg: r || sim.cgPos(), p: sim.p };
@@ -14234,11 +14244,12 @@
       // the CG against the spawn (a pose places the design origin, the CG stands off it) and the reach toward the float of
       // every node under the deck's height + 1 m (the floats, the hull, a low wing's tip)
       const G = got(r), p = G.p, N = sim.n, c = G.cg, off = [c[0] - P0.x, c[2] - P0.z];
-      let reach = -Infinity;
+      // reach: the least d (the berth's frame) of those nodes - the nearest the deck's edge any of them comes
+      let reach = Infinity;
       for (let i = 0; i < N; i++) { if (p[i * 3 + 1] > P0.y + D.freeboard + 1.0) continue;
-        const l = scToL(p[i * 3], p[i * 3 + 2]); reach = Math.max(reach, l[1]); }
-      const cl = scToL(c[0], c[2]), dz = Number.isFinite(reach) ? (-D.W / 2 - D.clear) - reach : 0;
-      const at1 = scToW(D.moorX, cl[1] + dz);
+        reach = Math.min(reach, scToB(p[i * 3], p[i * 3 + 2])[1]); }
+      const cb = scToB(c[0], c[2]), dz = Number.isFinite(reach) ? D.clear - reach : 0;
+      const at1 = scBW(B.at, cb[1] + dz);
       SCN.moor = { at: [at1[0], 0, at1[1]] };
       SCN.moorLog = { hdg, P0: [P0.x, P0.z], cg0: [c[0], c[2]], off, reach, dz, at: [at1[0], at1[1]] };
       return scenePlace({ pose: { hdg, x: at1[0] - off[0], z: at1[1] - off[1], y: P0.y } }).then(r2 => {
@@ -14254,13 +14265,13 @@
       const yD = scWater(scDock.site.x, scDock.site.z) + D.freeboard;
       for (const [k, lx, lz, ry] of D.cargo) { const w = scToW(lx, lz); sceneProp(k, w[0], w[1], scDock.site.yaw + ry, yD); }
       if (dr) {
-        const dl = scToL(dr.d[0], dr.d[1]);
-        for (const [k, a, b] of D.luggage) { const w = scToW(dl[0] + a, -D.W / 2 + 0.5 + b * 0.5); sceneProp(k, w[0], w[1], scDock.site.yaw + 0.3 * b, yD); }
-        // the path: down the deck's lane from the +x end, abreast the door, then across to the flank's edge at the door;
-        // at the door they face the aeroplane (local -z, the flank's normal: crowd.js's face = atan2 of the facing)
-        const xd = Math.max(-D.L / 2 + 0.5, Math.min(D.L / 2 - 0.5, dl[0]));
-        const path = [scToW(D.walkFrom, D.lane), scToW(xd, D.lane), scToW(xd, -D.W / 2 + 0.25)];
-        sceneWalk(path, Math.atan2(-scS, -scC));
+        const B = scB, db = scToB(dr.d[0], dr.d[1]), yB = scDock.site.yaw - Math.atan2(B.u[1], B.u[0]);
+        for (const [k, a, b] of D.luggage) { const w = scBW(db[0] + a, -(0.5 + b * 0.5)); sceneProp(k, w[0], w[1], yB + 0.3 * b, yD); }
+        // the path: along the main float from its +x end (via), down the berth's lane abreast the door, then across to the
+        // edge at the door; at the door they face the aeroplane (the edge's outward normal: crowd.js's face = atan2 of it)
+        const sd = Math.max(B.s[0] + 0.5, Math.min(B.s[1] - 0.5, db[0])), nW = scDirW(B.n);
+        const path = B.via.map(v => scToW(v[0], v[1])).concat([scBW(sd, B.laneD), scBW(sd, -0.25)]);
+        sceneWalk(path, Math.atan2(nW[0], nW[1]));
       }
     } else if (dr) {
       // the apron: the cargo 3-6 m aft of the door and out, on the ground; the walk is the crowd's own route

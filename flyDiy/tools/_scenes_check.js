@@ -3,7 +3,8 @@
 // them to the world they were written for, reading files only (no page, no GPU, ~1 s):
 //   1. the float the dock scene moors to is the fixture's (tools/fixtures/island_jolene.json mk_mf_air): its site, its
 //      preset with the site's P - length, width, freeboard, the fingers where buildFloat lays them (tools/_marine_gen.js)
-//   2. the mooring station lies on the open flank, room for an aeroplane between the float's end and the -z finger
+//   2. the berth: a deck edge (the -z finger, out of the trestle's way), the station with room along it, the hull clear of
+//      the float's collider, the aeroplane's room (a wing's height) clear of the float and the trestle
 //   3. the cargo stands on the deck, off the passengers' lane; every cargo and luggage key is a prop the page carries
 //   4. the mooring is a POSE (simHostPlace `pose`: a reset sim placed by the core's placeAtAerodrome, the worker's CORE),
 //      never a live aeroplane turned; the `turn` (kept for the rigs) in placeAtAerodrome's sense; the link passes both on
@@ -47,43 +48,72 @@ const same = (a, b) => a.length === b.length && a.every((f, i) => ['x', 'z0', 'z
 yes(same(fg, D.fingers), 'its fingers: ' + JSON.stringify(fg) + ' = the scene\'s');
 
 console.log('2. the mooring');
-const finM = D.fingers.filter(f => f.z1 <= -D.W / 2 + 1e-6).map(f => f.x - f.w / 2);   // the -z fingers' near edges
-const flankEnd = finM.length ? Math.min(...finM.filter(x => x > D.moorX), D.L / 2) : D.L / 2;
-yes(D.moorX - (-D.L / 2) >= 4 && flankEnd - D.moorX >= 4,
-  'the station ' + D.moorX + ' m lies on the open flank with 4 m each way at least (' + (-D.L / 2) + ' .. ' + flankEnd.toFixed(2) + ')');
-yes(D.clear >= 0.2 && D.clear <= 0.8, 'the hull stands ' + D.clear + ' m off the flank (0.2 .. 0.8: touching the fenders, not out at sea)');
+// the berth: a deck edge (o, u, n, its run s) in the float's frame, as app.js's scBL
+const B = D.berth || null;
+const onDeckL = (x, z) => (Math.abs(x) <= D.L / 2 && Math.abs(z) <= D.W / 2) || D.fingers.some(f => Math.abs(x - f.x) <= f.w / 2 && z >= f.z0 && z <= f.z1);
+const BL = (s, d) => [B.o[0] + B.u[0] * s + B.n[0] * d, B.o[1] + B.u[1] * s + B.n[1] * d];
+yes(!!B && Math.abs(Math.hypot(...B.u) - 1) < 1e-9 && Math.abs(Math.hypot(...B.n) - 1) < 1e-9 && Math.abs(B.u[0] * B.n[0] + B.u[1] * B.n[1]) < 1e-9,
+  'SCENE_DOCK has a berth with unit, square u and n (' + JSON.stringify(B && { o: B.o, u: B.u, n: B.n }) + ')');
+if (!B) { console.log(checks + ' checks, ' + fails + ' failed'); console.log('GATE SCENES: FAIL'); process.exit(1); }
+const edgeBad = [];
+for (let s = B.s[0] + 0.25; s <= B.s[1] - 0.25 + 1e-9; s += 0.5) { if (!onDeckL(...BL(s, -0.05)) || onDeckL(...BL(s, 0.05))) edgeBad.push(s); }
+yes(!edgeBad.length, 'the berth runs along a deck edge, deck inboard, water out, s ' + B.s.join(' .. ') + (edgeBad.length ? ' - not at s ' + edgeBad.slice(0, 6).join(' ') : ''));
+yes(B.at - B.s[0] >= 4 && B.s[1] - B.at >= 4, 'the station ' + B.at + ' m has 4 m of the edge each way at least (' + B.s.join(' .. ') + ')');
+yes(D.clear >= 0.2 && D.clear <= 0.8, 'the hull stands ' + D.clear + ' m off the edge (0.2 .. 0.8: touching the fenders, not out at sea)');
 // (8 Dec, the first draft: the floatplane broke up at its mooring) THE COLLIDER, NOT THE DRAWING: the float as the game
 // registers it (_pier_fixture.js: 1 m cells on the item's lattice) reaches past its drawn flank. The hull's side at the
 // station, 5 cm toward the float, must be free of it from the water to the deck, 6 m fore and aft of the station
 {
-  let OB = null, F = null;
+  let OB = null, F = null, T = null;
   try {
     const oc = { console, Math, JSON, Object, Array, Map, Set, Float32Array, Float64Array, Int32Array, Int16Array, Uint8Array, Uint16Array, isFinite, Number, String };
     oc.window = oc; vm.createContext(oc);
     vm.runInContext(read('src/core/29_obstacles.js') + '\nwindow.OBSTACLES = OBSTACLES;', oc, { filename: '29_obstacles.js' });
-    OB = oc.OBSTACLES; F = require('./_pier_fixture.js')(FLY, OB, 'float');
+    OB = oc.OBSTACLES; F = require('./_pier_fixture.js')(FLY, OB, 'float'); T = require('./_pier_fixture.js')(FLY, OB, 'trestle');
   } catch (e) { console.log('  (' + (e && e.message) + ')'); F = null; }
-  yes(!!F, 'the float\'s collider loads (_pier_fixture.js on src/core/29_obstacles.js)');
-  if (F) {
-    const s0 = F.site.at, c = Math.cos(D.site.yaw), sn = Math.sin(D.site.yaw), o = [0, 0, 0];
-    const inIt = (x, y, z) => !!OB.penetration(F.rec, s0.x + x * c + z * sn, y, s0.z - x * sn + z * c, o);
-    const zHull = -D.W / 2 - D.clear, hits = [];
-    for (let x = D.moorX - 6; x <= D.moorX + 6 + 1e-9; x += 0.5)
-      for (const y of [0.05, 0.2, 0.4]) if (inIt(x, y, zHull + 0.05)) hits.push(x.toFixed(1) + '/' + y);
+  yes(!!F && !!T, 'the float\'s and the trestle\'s colliders load (_pier_fixture.js on src/core/29_obstacles.js)');
+  if (F && T) {
+    const c = Math.cos(D.site.yaw), sn = Math.sin(D.site.yaw), o = [0, 0, 0];
+    // a float-local point at height y over the water, in a registered shape (both fixtures stand on water 0)
+    const inR = (R, x, y, z) => !!OB.penetration(R.rec, D.site.x + x * c + z * sn, R.rec.y0 + y, D.site.z - x * sn + z * c, o);
+    const inB = (R, s, d, y) => { const l = BL(s, d); return inR(R, l[0], y, l[1]); };
+    const hits = [];
+    for (let s = B.at - 6; s <= B.at + 6 + 1e-9; s += 0.5)
+      for (const y of [0.05, 0.2, 0.4]) if (inB(F, s, D.clear - 0.05, y)) hits.push(s.toFixed(1) + '/' + y);
     let reach = null;
-    for (let k = 0; k <= 60 && reach == null; k++) { const z = -D.W / 2 - 1.5 + k * 0.025; if (inIt(D.moorX, 0.05, z)) reach = z; }
-    yes(!hits.length, 'the hull\'s side at the station (z ' + zHull.toFixed(2) + ') is clear of the float\'s collider (it starts at z ' +
+    for (let k = 0; k <= 60 && reach == null; k++) { const d = 1.5 - k * 0.025; if (inB(F, B.at, d, 0.05)) reach = d; }
+    yes(!hits.length, 'the hull\'s side at the station (d ' + D.clear.toFixed(2) + ') is clear of the float\'s collider (it starts at d ' +
       (reach != null ? reach.toFixed(2) : 'none') + ')' + (hits.length ? ' - in it at ' + hits.slice(0, 6).join(' ') : ''));
+    // (8 Dec, the GPU still) THE AEROPLANE'S ROOM: the first berth was the main float's open flank, and the seaplane base's
+    // trestle (mk_mp_air, its deck 2.5-3.5 m up) crosses over the float there - the high wing ran under its deck and the
+    // aeroplane capsized. Abreast the station 6 m each way, from 7 m over the deck to 10 m out (a 16 m span about a CG
+    // ~2 m out), at a wing's and a tail's heights, nothing of the float or the trestle stands
+    const room = [];
+    for (let s = B.at - 6; s <= B.at + 6 + 1e-9; s += 0.5)
+      for (let d = -7; d <= 10 + 1e-9; d += 0.5)
+        for (const y of [1.5, 2.5, 3.5]) for (const [nm, R] of [['float', F], ['trestle', T]]) if (inB(R, s, d, y)) room.push(nm + ' ' + s.toFixed(1) + '/' + d.toFixed(1) + '/' + y);
+    yes(!room.length, 'the aeroplane\'s room at the berth (s ' + (B.at - 6) + ' .. ' + (B.at + 6) + ', d -7 .. 10, y 1.5 .. 3.5) is clear of the float and the trestle' +
+      (room.length ? ' - ' + room.length + ' cells, first ' + room.slice(0, 5).join(', ') : ''));
   }
 }
 console.log('3. the cargo');
 const onDeck = (x, z) => Math.abs(x) <= D.L / 2 - 0.3 && Math.abs(z) <= D.W / 2 - 0.25;
 const offDeck = D.cargo.filter(([, x, z]) => !onDeck(x, z));
 yes(!offDeck.length, 'every cargo piece stands on the main float\'s deck, 0.3 m in (' + (offDeck.map(c => c[0]).join(', ') || 'all ' + D.cargo.length) + ')');
-// the passengers walk the lane from walkFrom down to the door (near the station, a few metres either way): nothing on it
-const onLane = D.cargo.filter(([, x, z]) => x > D.moorX - 3 && Math.abs(z - D.lane) < 0.6);
-yes(!onLane.length && D.walkFrom > D.moorX + 4 && onDeck(D.walkFrom, D.lane),
-  'the lane (z ' + D.lane + ', from x ' + D.walkFrom + ' down to the door) is clear and on the deck (' + (onLane.map(c => c[0]).join(', ') || 'clear') + ')');
+// the passengers' path: the via points, then the berth's lane abreast the door (anywhere on the station's +-3 m), then the
+// edge: every leg on the deck (0.25 m samples), no cargo within 0.6 m of it
+const legs = [];
+{ const pts = B.via.concat([BL(B.at - 3, B.laneD)]); for (let i = 0; i + 1 < pts.length; i++) legs.push([pts[i], pts[i + 1]]);
+  legs.push([BL(B.at - 3, B.laneD), BL(B.at + 3, B.laneD)]); legs.push([BL(B.at, B.laneD), BL(B.at, -0.25)]); }
+const offPath = [], nearPath = new Set();
+for (const [a, b] of legs) {
+  const L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.ceil(L / 0.25));
+  for (let k = 0; k <= n; k++) { const x = a[0] + (b[0] - a[0]) * k / n, z = a[1] + (b[1] - a[1]) * k / n;
+    if (!onDeckL(x, z)) offPath.push(x.toFixed(1) + ',' + z.toFixed(1));
+    for (const cg of D.cargo) if (Math.hypot(cg[1] - x, cg[2] - z) < 0.6) nearPath.add(cg[0]); }
+}
+yes(!offPath.length && !nearPath.size, 'the passengers\' path (via ' + JSON.stringify(B.via) + ', the berth\'s lane d ' + B.laneD + ', the edge) is on the deck and clear of the cargo' +
+  (offPath.length ? ' - off the deck at ' + offPath.slice(0, 4).join(' ') : '') + (nearPath.size ? ' - by ' + [...nearPath].join(', ') : ''));
 // every key a prop the page carries: a registry pack names it
 const packs = [];
 for (const d of ['src/props', 'src/pier', 'src/loads']) for (const f of fs.readdirSync(path.join(FLY, d))) if (/\.js$/.test(f)) packs.push(read(d + '/' + f));
