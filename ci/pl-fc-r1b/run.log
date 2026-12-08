@@ -1,0 +1,3 @@
+===== CMD 1/1 2026-12-08T05:13:20Z: cp flyDiy/tools/perf/fc_census_at.sh /tmp/ && bash /tmp/fc_census_at.sh ci/pl-fc-r1b 71f6472f2
+71f6472f2 terrainH 140.5 uniform3f null BAD HOTFIX 36 (built): + hotas-fix-1 (FLAGSHIP: GATE PANEL's dash row on key-less HO
+===== EXIT 0 2026-12-08T05:17:43Z

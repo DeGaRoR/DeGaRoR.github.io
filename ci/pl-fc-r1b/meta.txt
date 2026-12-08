@@ -1,0 +1,10 @@
+job: pl-fc-r1b
+ref: 141b8c418
+sha: 141b8c418e8d06250a388dccd84641e11702ca69
+start: 2026-12-08T05:13:20Z
+nproc: 4
+node: v22.23.5
+build: 0 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  cp flyDiy/tools/perf/fc_census_at.sh /tmp/ && bash /tmp/fc_census_at.sh ci/pl-fc-r1b 71f6472f2
+end: 2026-12-08T05:17:43Z
