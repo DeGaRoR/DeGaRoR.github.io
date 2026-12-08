@@ -284,7 +284,7 @@
       const load = t.kind === 'bring' ? '<button type="button" class="flBtn flPri" data-a="buy"' + (r.price == null ? ' disabled' : '') + '>Buy in</button>'
         : r.cur ? '<button type="button" class="flBtn flPri" data-a="load" disabled>On the stand</button>'
         : t.why ? '<button type="button" class="flBtn flPri" data-a="load" disabled title="' + esc(t.why) + '">Load</button>'
-        : '<button type="button" class="flBtn flPri" data-a="load"' + (r.away ? ' title="at ' + esc(r.place && r.place.aero) + ': fly from there?"' : '') + '>' + (t.car ? 'Drive' : 'Load') + '</button>';
+        : '<button type="button" class="flBtn flPri" data-a="load"' + (r.away ? ' title="at ' + esc(r.place && (typeof placeWord === 'function' ? placeWord(r.place.aero) : r.place.aero)) + ': fly from there?"' : '')   /* (WS-232: the field's name) */ + '>' + (t.car ? 'Drive' : 'Load') + '</button>';
       h += '<div class="flActs">' + load +
         (t.kind === 'bring' ? '' : '<button type="button" class="flBtn" data-a="fiche"' + (t.fiche ? '' : ' disabled title="No fiche yet: it is drawn at its airworthiness certificate"') + '>Fiche</button>') +
         (moreRows(t).length ? '<button type="button" class="flBtn flMore" data-a="more" aria-label="More">⋯</button>' : '') + '</div>';
