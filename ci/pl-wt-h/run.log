@@ -1,0 +1,38 @@
+===== CMD 1/2 2026-12-08T11:52:23Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=BUILT,COMMITHYGIENE,GARAGEFIRST,COVERBOOT
+[run_gates] 0/4 jobs done · running COVERBOOT 30 s
+[run_gates] 0/4 jobs done · running COVERBOOT 60 s
+[run_gates] 0/4 jobs done · running COVERBOOT 90 s
+[run_gates] 0/4 jobs done · running COVERBOOT 120 s
+[run_gates] 0/4 jobs done · running COVERBOOT 150 s
+[run_gates] 0/4 jobs done · running COVERBOOT 180 s
+[run_gates] 0/4 jobs done · running COVERBOOT 210 s
+[run_gates] 0/4 jobs done · running COVERBOOT 240 s
+[run_gates] 0/4 jobs done · running COVERBOOT 270 s
+[run_gates] 0/4 jobs done · running COVERBOOT 300 s
+=== GARAGEFIRST ===
+  ok   5d no step ran twice and none was skipped by the join
+  ok   5e the picture's hold is released when the join ends
+GATE GARAGEFIRST: PASS
+=== COMMITHYGIENE ===
+note: 10 commit(s) since origin/master (merge-base b360116ba)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== COVERBOOT ===
+ok   4 no rock drawn twice: the cover ring keeps only the rocks under the rocks' ring's split  [rocks' ring on true, its split 0.6 m, the cover ring's 0.6 m]
+  at the start: cover ring 35935 inst, 201 live cells; rocks' ring 617 inst, 345 live cells; stand cards none
+GATE COVERBOOT: PASS
+=== BUILT ===
+  the working tree's outputs = the fresh build (7 files)
+  HEAD 7be4048c8a's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+GARAGEFIRST PASS     0.2 s
+COMMITHYGIENE PASS     1.1 s
+COVERBOOT PASS   306.1 s
+BUILT     PASS     4.1 s
+total            311.5 s
+wall             310.3 s  (jobs 3)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-08T11:57:34Z
