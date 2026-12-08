@@ -9,3 +9,4 @@ commands (each run from repo root via bash -c; split into batches per A0 23:16, 
   cd flyDiy && node tools/_splat_check.js --selftest; echo "SELFTEST _splat_check.js --selftest exit $?"
   cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=$(($(nproc)-1)) --only=SPLAT,GROUNDLIB,LOOKS,LIGHT
   cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=$(($(nproc)-1)) --only=WORLDRENDER,LAKEBED,BUILT,COMMITHYGIENE
+end: 2026-12-08T01:16:55Z

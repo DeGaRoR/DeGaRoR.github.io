@@ -71,3 +71,31 @@ wall              16.5 s  (jobs 3)
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-08T01:16:42Z
+===== CMD 3/3 2026-12-08T01:16:45Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=$(($(nproc)-1)) --only=WORLDRENDER,LAKEBED,BUILT,COMMITHYGIENE
+=== WORLDRENDER ===
+S4 60 m/s for 4 km: nearest unready chunk 3355 m (dense band 2500 m), near parts' worst wait 17 frames / 78 ms, parts 60, urgent false
+
+GATE WORLDRENDER: PASS
+=== LAKEBED ===
+  ok   4 the ground is continuous over the bank reach (no jump over the raw DEM own + 0.5 m on a 0.25 m walk)  (0 steps; worst +0.22 m)
+  ok   4 the bank shelves into the water (2-4 m out, under a bank a metre and a half over the water: the ground within 1.5 m of it)  (1192 of 1192)
+GATE LAKEBED: PASS
+=== COMMITHYGIENE ===
+note: 1 commit(s) since origin/master (merge-base e27956091)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== BUILT ===
+  build inputs moved since 84b2bd1b2: 4 committed (flyDiy/src/viewer/ground_v2.js, flyDiy/src/viewer/render_world.js, flyDiy/src/viewer/splat_ground.js, flyDiy/tools/build.js)
+  a source commit: the outputs lag until the train's (built) commit (BUILT_STRICT=1 makes this red)
+GATE BUILT: PASS
+
+──────── summary ────────
+WORLDRENDER PASS    10.8 s
+LAKEBED   PASS     9.7 s
+COMMITHYGIENE PASS     1.0 s
+BUILT     PASS     4.2 s
+total             25.7 s
+wall              10.8 s  (jobs 3)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-08T01:16:55Z
