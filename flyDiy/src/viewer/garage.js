@@ -1037,7 +1037,11 @@ function garageInit(api) {
   // LOAD-WAIT (2 Dec, the user: "we need a wait feedback when loading a plane"): THE CARD SAYS SO AT ONCE - the plane's
   // name and 'loading...', in the garage's look, the moment a plane is picked (a list row, a slot, a stock design, a
   // candidate, a file); the heavy build then waits two frames and a task so the card has PAINTED first (a phone that
-  // builds in the click's own task never shows it). Static text: nothing animates, nothing runs while idle; it goes when
+  // builds in the click's own task never shows it). WS-248 (the user, 7 Dec: "the message when loading a plane should be more
+  // visible and feature a small animation (the 3 dots is enough)"): 17 px, the plane's name in bold, an amber edge, and three
+  // dots that pulse in CSS keyframes (and, the user the same day: "change the background color of the message too, it's not
+  // visible on black/dark" - a light cream card, dark text, the amber edge) on OPACITY alone (will-change: the compositor's - the build holds the main thread,
+  // and a compositor animation keeps moving through it); no timer, nothing runs once the card is gone. It goes when
   // the load returns or throws (finally), a fetch's error takes it away, and a 60 s fail-safe removes it whatever
   // happens. GARAGE_SPEC.set and the tools' doors stay synchronous (nothing waits there)
   let waitEl = null, waitN = 0, waitT = null;
@@ -1053,12 +1057,40 @@ function garageInit(api) {
       waitEl = document.createElement('div');
       waitEl.id = 'gLoadWait'; waitEl.setAttribute('role', 'status');
       // bottom-left like the bench's cards (GATE CARDS: the user, 8 + 12 Oct, nothing drawn in the middle of the view)
-      waitEl.style.cssText = 'position:fixed;left:calc(var(--ws-left, 0px) + 22px);bottom:22px;z-index:99999;padding:12px 20px;' +
-        'border-radius:8px;background:rgba(18,20,24,.9);color:#ece5d6;border:1px solid rgba(255,255,255,.14);' +
-        'font:500 14px/1.35 system-ui,sans-serif;letter-spacing:.02em;pointer-events:none;box-shadow:0 6px 24px rgba(0,0,0,.45)';
+      waitEl.style.cssText = 'position:fixed;left:calc(var(--ws-left, 0px) + 22px);bottom:22px;z-index:99999;padding:14px 22px 14px 18px;' +
+        'border-radius:8px;background:#f4ecdb;color:#211d16;border:1px solid rgba(0,0,0,.28);border-left:5px solid #d98a14;' +
+        'font:500 17px/1.35 system-ui,sans-serif;letter-spacing:.02em;pointer-events:none;box-shadow:0 0 0 1px rgba(255,255,255,.35),0 6px 28px rgba(0,0,0,.55);' +
+        'max-width:calc(100vw - 44px - var(--ws-left, 0px));white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
+      if (!document.getElementById('gLoadWaitCss')) {
+        const st = document.createElement('style'); st.id = 'gLoadWaitCss';
+        st.textContent = '#gLoadWait b{font-weight:700;color:#000}#gLoadWait i{font-style:normal;display:inline-block;width:.42em;' +
+          'opacity:.2;will-change:opacity;animation:gLwDot 1.2s ease-in-out infinite}#gLoadWait i:nth-child(2){animation-delay:.2s}' +
+          '#gLoadWait i:nth-child(3){animation-delay:.4s}@keyframes gLwDot{0%,70%,100%{opacity:.2}35%{opacity:1}}' +
+          '@media (prefers-reduced-motion:reduce){#gLoadWait i{animation:none;opacity:1}}';
+        document.head.appendChild(st);
+      }
       document.body.appendChild(waitEl);
     }
-    if (waitEl) waitEl.textContent = (label ? String(label) + ' · ' : '') + 'loading…';
+    if (waitEl) {
+      waitEl.textContent = '';
+      if (label) { const b = document.createElement('b'); b.textContent = String(label); waitEl.appendChild(b); }
+      const d = document.createElement('span'); d.className = 'gLwDots';
+      for (let i = 0; i < 3; i++) { const e = document.createElement('i'); e.textContent = '.'; d.appendChild(e); }
+      const t = document.createElement('span'); t.textContent = (label ? ' · ' : '') + 'loading'; waitEl.appendChild(t); waitEl.appendChild(d);   // (appendChild alone: the node page's elements have no append)
+      // WS-248: IN THE VIEW'S OWN CORNER - the 3D view's box (#c, as the build spinner places itself), not --ws-left: the
+      // phone's workspace keeps the desktop's 320 px there while its view starts at 0, which put the card over the
+      // panel's tabs; above the bug pill when the pill sits in that corner
+      try {
+        const cv = document.getElementById('c'), r = cv && cv.getBoundingClientRect();
+        if (r && r.width > 200 && r.height > 120) {
+          let bot = innerHeight - r.bottom + 22;
+          const pl = document.getElementById('bugPill'), q = pl && pl.getBoundingClientRect();
+          if (q && q.width && q.left < r.left + 360 && q.bottom > innerHeight - bot - 60) bot = Math.max(bot, innerHeight - q.top + 10);
+          waitEl.style.left = Math.round(r.left + 22) + 'px'; waitEl.style.bottom = Math.round(bot) + 'px';
+          waitEl.style.maxWidth = Math.max(160, Math.round(r.width - 44)) + 'px';
+        }
+      } catch (e) {}
+    }
     if (waitT) clearTimeout(waitT);
     waitT = setTimeout(() => { waitN = 1; waitHide(); }, 60000);
     let used = false;
