@@ -1,0 +1,11 @@
+note: the job's command is run as 2 steps, each from the worktree root, exactly as sent (the ';' made the halves independent): step 1 = part 1 on claude/reds-15, step 2 = the bare-master negative check in ../wt-m. No --no-build was sent, so run_gates builds as it does by default; nothing built is committed. run.log holds both full run_gates logs with every GATE line.
+job: reds-phone-15
+ref: claude/reds-15
+sha: 435e524676b96439d8b397a33602297810c512cf
+start: 2026-12-08T16:28:23Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/steps.sh reds-phone-15 /tmp/claude-0/s/289104190658/scratchpad/steps_reds-phone-15.txt # cleanup: worktree add --detach ../wt-m
+cmd: cd flyDiy && node tools/run_gates.js --only=PHONEFX,PHONETRIP,COMMITHYGIENE --jobs=1
+step 1 exit: 0 16:31:35
+out: claude/ci-results-reds-phone-15 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

@@ -1,0 +1,4 @@
+## step 1/2: cd flyDiy && node tools/run_gates.js --only=PHONEFX,PHONETRIP,COMMITHYGIENE --jobs=1   [exit 0]
+  GATE PHONEFX: PASS
+  GATE PHONETRIP: PASS
+  GATE COMMITHYGIENE: PASS
