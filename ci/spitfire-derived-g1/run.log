@@ -99,3 +99,16 @@ wall               0.1 s  (jobs 2)
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-08T19:26:26Z
+===== CMD 5/9 2026-12-08T19:26:28Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=LIVERYSTICKERS
+=== LIVERYSTICKERS ===
+stol-river 0.09%; grizzly-range 0.12%; orca 0.14%; winged-prop 0.06%; midnight-valley 0.16%; northern-shield 0.23%; bear-paw 0.14%; true-north 0.09%; bull-moose 0.10%; lighthouse 0.12%; glassy-panorama 0.15%; alaska 0.08%; 67 builds held
+  153 / 153 checks
+GATE LIVERYSTICKERS: PASS
+
+──────── summary ────────
+LIVERYSTICKERS PASS     6.7 s
+total              6.7 s
+wall               6.7 s  (jobs 2)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-08T19:26:35Z
