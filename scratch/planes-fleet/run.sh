@@ -15,4 +15,5 @@ case "$1" in
         node $S/sink_trace.js "$(cd ../wreck/flyDiy/tools && pwd)" cub ;;
   d1) node $S/boom_d1_probe.js flyDiy ;;
   arch) node $S/arch_trace.js flyDiy/tools chinook 12; node $S/arch_trace.js flyDiy/tools caravan 40 ;;
+  members) node $S/arch_members.js flyDiy/tools chinook 1; node $S/arch_trace2.js flyDiy/tools chinook 1 ;;
 esac
