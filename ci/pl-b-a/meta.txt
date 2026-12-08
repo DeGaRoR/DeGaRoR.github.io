@@ -1,0 +1,9 @@
+job pl-b-a
+ref claude/perf-world-ceiling -> e44ecb847394d2733f015a1125a7b5248f385ec0
+start 2026-12-08T04:13:04Z
+nproc 4
+build 1
+cwd /workspace/wt-job-pl-b-a
+cmd:
+node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=<nproc-1> --only=BOOT,PROGRAMS,GARAGEFIRST,GARAGERES,COVERBOOT,LINKFLEX
+end 2026-12-08T04:23:21Z

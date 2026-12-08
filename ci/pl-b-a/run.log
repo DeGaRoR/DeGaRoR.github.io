@@ -1,0 +1,69 @@
+=== node flyDiy/tools/build.js
+tools/flight_core.js (5158.6 KB), index.html (20430.5 KB), dev.html (151.0 KB), career_core.04abe504.js (679.7 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build a5386c4d08f8 (487 named inputs), 2169 ms
+=== build exit=0
+=== CMD 2026-12-08T04:13:07Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=BOOT,PROGRAMS,GARAGEFIRST,GARAGERES,COVERBOOT,LINKFLEX
+[run_gates] 0/6 jobs done · running COVERBOOT 30 s
+[run_gates] 0/6 jobs done · running COVERBOOT 60 s
+[run_gates] 0/6 jobs done · running COVERBOOT 90 s
+[run_gates] 0/6 jobs done · running COVERBOOT 120 s
+[run_gates] 0/6 jobs done · running COVERBOOT 150 s
+[run_gates] 0/6 jobs done · running COVERBOOT 180 s
+[run_gates] 0/6 jobs done · running COVERBOOT 210 s
+[run_gates] 0/6 jobs done · running COVERBOOT 240 s
+[run_gates] 4/6 jobs done · running GARAGERES 23 s, LINKFLEX 23 s
+[run_gates] 4/6 jobs done · running GARAGERES 53 s, LINKFLEX 53 s
+[run_gates] 4/6 jobs done · running GARAGERES 83 s, LINKFLEX 83 s
+[run_gates] 4/6 jobs done · running GARAGERES 113 s, LINKFLEX 113 s
+[run_gates] 4/6 jobs done · running GARAGERES 143 s, LINKFLEX 143 s
+[run_gates] 4/6 jobs done · running GARAGERES 173 s, LINKFLEX 173 s
+[run_gates] 4/6 jobs done · running GARAGERES 203 s, LINKFLEX 203 s
+=== GARAGERES ===
+PASS the desktop page on the laptop preset (desktop, laptop)
+FAIL the garage keeps its resolution at boot (pixel ratio 1 of 1, draw scale 1, the GFX scale 1 on laptop, buffer 300x150)
+FAIL the garage keeps its resolution after the preset changed in it to potato (pixel ratio 1 of 1, draw scale 1, the GFX scale 1 on potato, buffer 300x150)
+FAIL the garage keeps its resolution after the preset changed in it to retro (pixel ratio 1 of 1, draw scale 1, the GFX scale 1 on retro, buffer 300x150)
+PASS Fly rolls out (the flight)
+FAIL the flight draws at the preset's scale (retro) (draw scale 1, the GFX scale 1 on retro, buffer 300x150)
+FAIL the flight draws at the preset's scale after the preset changed in flight to laptop (draw scale 1, the GFX scale 1 on laptop, buffer 300x150)
+PASS the way back (#bHangar2) reaches the garage
+FAIL the garage keeps its resolution after the way back (pixel ratio 1 of 1, draw scale 1, the GFX scale 1 on laptop, buffer 300x150)
+GATE GARAGERES: FAIL (6)
+(exit code 1)
+=== BOOT ===
+  ok: a run the watchdog lifted finishes its chain quietly (one done(), still gone, not busy)
+  ok: a lifted screen's chain finishing under a newer one neither advances it nor speaks on it
+GATE BOOT: PASS
+=== PROGRAMS ===
+  ok   10 aa_resolve.js marks its six passes
+  ok   8 the standard boots' census: none pinned - NOT PINNED YET: garage-cold, world-noon, world-night (a boot on the box, then program_report.js --pin)
+GATE PROGRAMS: PASS
+=== GARAGEFIRST ===
+  ok   5d no step ran twice and none was skipped by the join
+  ok   5e the picture's hold is released when the join ends
+GATE GARAGEFIRST: PASS
+=== COVERBOOT ===
+ok   4 no rock drawn twice: the cover ring keeps only the rocks under the rocks' ring's split  [rocks' ring on true, its split 0.6 m, the cover ring's 0.6 m]
+  at the start: cover ring 35931 inst, 201 live cells; rocks' ring 617 inst, 345 live cells; stand cards none
+GATE COVERBOOT: PASS
+[run_gates] 5/6 jobs done · running LINKFLEX 233 s
+[run_gates] 5/6 jobs done · running LINKFLEX 263 s
+[run_gates] 5/6 jobs done · running LINKFLEX 293 s
+[run_gates] 5/6 jobs done · running LINKFLEX 323 s
+[run_gates] 5/6 jobs done · running LINKFLEX 353 s
+=== LINKFLEX ===
+  PASS NEGATIVE CONTROL: without the binding the aileron rods part from the bent wing by > 1 cm  [ailR 6.4 cm flapR 0.2 cm ailL 6.3 cm flapL 0.2 cm]
+  PASS no page error
+GATE LINKFLEX: PASS
+
+──────── summary ────────
+GARAGERES FAIL   221.7 s
+BOOT      PASS     0.0 s
+PROGRAMS  PASS     6.9 s
+GARAGEFIRST PASS     0.2 s
+COVERBOOT PASS   247.4 s
+LINKFLEX  PASS   367.3 s
+total            843.5 s
+wall             614.6 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-08T04:23:21Z

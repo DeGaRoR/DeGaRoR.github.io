@@ -1,0 +1,8 @@
+GARAGERES FAIL (6) | FAIL the garage keeps its resolution at boot (pixel ratio 1 of 1, draw scale 1, the GFX scale 1 on laptop, buffer 300x150)
+BOOT PASS
+PROGRAMS PASS
+GARAGEFIRST PASS
+COVERBOOT PASS
+LINKFLEX PASS
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-08T04:23:21Z
