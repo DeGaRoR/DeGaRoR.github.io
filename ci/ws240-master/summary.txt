@@ -13,3 +13,5 @@
     FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: touched nothing  (0 node contacts, 0 trunk hits, crashed true)
   GATE TAXICLEAR: FAIL (2)
   GATE TAXICLEAR: PASS
+## step 4/17: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=ALTIPORT   [exit running]
+  NO VERDICT ALTIPORT (still running)
