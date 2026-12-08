@@ -792,10 +792,10 @@ function exclRing() {
        && /COVER_RING\.DENSITY\[S\.cover\]\.ring/.test(gf) && /COVER_RING\.DENSITY\[S\.cover\]\.field/.test(gf) && !/tufts: 70 \}/.test(gf),
        '18 density-1: one table per cover rung (full / lean / off: the ring and the field), the cuts under 1 on both rungs, gfx_settings reads it (no inline copy)',
        'cut ' + JSON.stringify(CUT) + ', field tufts ' + D.full.field.tufts + ' / ' + D.lean.field.tufts);
-    const by = () => Object.assign({}, A.CR.stat().by), dif = (a, b, k) => (b[k] || 0) - (a[k] || 0);
-    const plant = o => { const b0 = by(); A.CR.set(o); for (let i = 0; i < 4; i++) A.CR.update(); return [b0, by()]; };
-    const [a0, a1] = plant({ debris: 1 }), [b0, b1] = plant({ debris: CUT.debris });
-    const s1 = dif(a0, a1, 'sticks'), s2 = dif(b0, b1, 'sticks'), r1 = dif(a0, a1, 'rocksA'), r2 = dif(b0, b1, 'rocksA');
+    // (STAT.by is the LIVE tally - a replant drops the old cells before it plants - so the counts are read after each planting)
+    const plant = o => { A.CR.set(o); for (let i = 0; i < 4; i++) A.CR.update(); return Object.assign({}, A.CR.stat().by); };
+    const a1 = plant({ debris: 1 }), b1 = plant({ debris: CUT.debris });
+    const s1 = a1.sticks || 0, s2 = b1.sticks || 0, r1 = a1.rocksA || 0, r2 = b1.rocksA || 0;
     ok(s1 > 50 && Math.abs(s2 / s1 - CUT.debris) < 0.12 && r1 > 0 && r1 === r2,
        '18 density-1: the debris cut plants ~' + CUT.debris + ' x the sticks (the rock stream\'s own count) and the same rocks',
        'sticks ' + s1 + ' -> ' + s2 + ' (x' + (s1 ? (s2 / s1).toFixed(2) : '?') + '), rocks ' + r1 + ' -> ' + r2);
