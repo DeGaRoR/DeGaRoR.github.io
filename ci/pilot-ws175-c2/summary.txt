@@ -1,4 +1,15 @@
+DESIGNCHECK FAIL  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+    FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+    GATE DESIGNCHECK: FAIL
+DMGTYRE FAIL  FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+    FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+    FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+    FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.779, 0.80-1.10; the kinematic bicycle 11.6 m)
+    FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+    FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 51.3 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+    GATE DMGTYRE: FAIL (5)
 GLIDE PASS
+MISSIONS PASS
 SKIS FAIL  FAIL builds/cub_2026-09-20_corrected.json: def 67eaf6303c49, sheet 92c4c3242a44, 300 steps 4ca749961afd (base 67eaf6303c49 / 59b09f2c0aa5 / 4ca749961afd)
     FAIL builds/cub_2026-09-20_corrected.json: def 67eaf6303c49, sheet 92c4c3242a44, 300 steps 4ca749961afd (base 67eaf6303c49 / 59b09f2c0aa5 / 4ca749961afd)
     FAIL builds/jodel_2026-09-20_corrected.json: def 9ea24a29c4b0, sheet c9f7b25e9ea7, 300 steps d2c30578b0e1 (base 9ea24a29c4b0 / 37f36395234d / d2c30578b0e1)
@@ -8,6 +19,7 @@ SKIS FAIL  FAIL builds/cub_2026-09-20_corrected.json: def 67eaf6303c49, sheet 92
     FAIL tools/fixtures/test_copies/superpetrel_V4_1.json: def cfddbed63fbe, sheet fe6f8dbfe57b, 300 steps ade57a89db88 (base cfddbed63fbe / 6e204343f411 / ade57a89db88)
     FAIL builds/candidates/carbon_cub_ss.json: def 951fb723ce84, sheet 924834f2cdda, 300 steps fb7e5546378d (base 951fb723ce84 / fefa127c3fb7 / fb7e5546378d)
     GATE SKIS: FAIL (7)
+SKISFLY PASS
 TOUR FAIL  FAIL 5 the Cessna 172 (F-HCSN): the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})   [+ NO VERDICT on 1 shard(s): ETIMEDOUT: [spawn error] ETIMEDOUT after 36
     FAIL 5 the Cessna 172 (F-HCSN): the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
     FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: stopped at its To with no fault  (crash: the damage ended the flight: an impact of 9 g; prop-strike: the propeller struck (ground, t 914.9))
