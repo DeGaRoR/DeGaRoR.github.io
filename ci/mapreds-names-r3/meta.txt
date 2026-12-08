@@ -1,0 +1,9 @@
+job mapreds-names-r3
+ref claude/mapreds-names-wip -> 447608f6fc90e2e30db73429679e8460bd486bac
+start 2026-12-08T06:50:59Z
+nproc 4
+build 0
+cwd /workspace/wt-job-mapreds-names-r3
+cmd:
+node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --only=UISMOKE,NAMES,COMMITHYGIENE
+end 2026-12-08T06:53:03Z
