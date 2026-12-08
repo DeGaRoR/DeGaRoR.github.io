@@ -1,0 +1,8 @@
+DMGWALL FAIL  FAIL  metal nosein: the wall out past 1 mm 18.439 % <= 2 % (the base 0.54 %)
+    FAIL  metal nosein: the wall out past 1 mm 18.439 % <= 2 % (the base 0.54 %)
+    FAIL  metal nosein: past 1 cm 4300 of 864069 (<= 0.1 %)
+    GATE DMGWALL: FAIL
+HITBOX PASS
+OBSTACLE FAIL  FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+    FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+    GATE OBSTACLE: FAIL
