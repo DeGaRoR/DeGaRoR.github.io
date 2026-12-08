@@ -10,6 +10,13 @@
 //   2. the flight (#bGo, the roll-out): drawn at the preset's scale (retro 0.85); the preset changed in flight (laptop) - 0.5;
 //   3. the way back (#bHangar2): the garage at 1 again, the GFX scale still the flight's 0.5.
 // NEGATIVE-VERIFIED: with app.js's GARAGE_FULL false the garage rows fail (draw scale 0.5 / 0.67 / 0.85).
+// RE-PINNED 8 Dec (REDS, Perf Lead's report): the user's own 4f176f1f8 (4 Dec, "USER 4 Dec: full render scale") set scale 1 on
+// every preset, so no preset lowers the flight any more and these rows' 0.5 / 0.67 / 0.85 came from the presets that no longer
+// bring them. The render scale is still the player's own option (gfx_settings.js OPTIONS 'scale': 100 / 85 / 75 / 67 / 50 %),
+// so the same rows now take the scale from the player's pick (GFX.set('scale', v)) instead of a preset: the garage at 1 while
+// the pick is 0.5 / 0.67 / 0.85, the flight at the pick (0.85, then 0.5 picked in flight), the way back at 1. One row added:
+// the laptop preset itself carries the user's full scale (1) at boot. NEGATIVE-VERIFIED again (8 Dec, the box): with app.js's
+// GARAGE_FULL false the 4 garage rows fail (draw scale 0.5 / 0.67 / 0.85 / 0.5), the flight rows pass.
 // Usage: node --max-old-space-size=8192 tools/_garageres_check.js     (several minutes; exit 1 on a failure)
 'use strict';
 const V_MAX = 900000;
@@ -33,19 +40,21 @@ const rep = W => (W.FLYDIY_AA && W.FLYDIY_AA.report ? W.FLYDIY_AA.report() : nul
   const flight = async (what, want) => {
     await P.frames(5);
     const A = rep(W), g = W.GFX.get();
-    ok(!inShed(W) && !!A && A.drawScale === want && g.scale === want, 'the flight draws at the preset\'s scale ' + what + ' (draw scale ' + (A && A.drawScale) + ', the GFX scale ' + g.scale + ' on ' + g.preset + ', buffer ' + (A && A.buf) + ')');
+    ok(!inShed(W) && !!A && A.drawScale === want && g.scale === want, 'the flight draws at the picked scale ' + what + ' (draw scale ' + (A && A.drawScale) + ', the GFX scale ' + g.scale + ' on ' + g.preset + ', buffer ' + (A && A.buf) + ')');
   };
   ok(W.PROFILE && W.PROFILE.name === 'desktop' && W.GFX.get().preset === 'laptop', 'the desktop page on the laptop preset (' + (W.PROFILE && W.PROFILE.name) + ', ' + W.GFX.get().preset + ')');
-  await garage('at boot');
-  for (const p of ['potato', 'retro']) { W.GFX.set('preset', p); await garage('after the preset changed in it to ' + p); }
+  ok(W.GFX.get().scale === 1, 'the laptop preset carries the user\'s full render scale (USER 4 Dec; the GFX scale ' + W.GFX.get().scale + ')');
+  W.GFX.set('scale', 0.5);
+  await garage('at boot, the player\'s 50 % picked');
+  for (const s of [0.67, 0.85]) { W.GFX.set('scale', s); await garage('after the player picked ' + s + ' in it'); }
   // the flight
   const n0 = trips(W).length;
   W.document.getElementById('bGo').click();
   const out = await P.until(() => { const t = lastTrip(W); return trips(W).length > n0 && t.kind === 'rollout' && t.done && W.BOOT.state === 'gone'; }, V_MAX);
   ok(out && !inShed(W), 'Fly rolls out (the flight)');
-  await flight('(retro)', 0.85);
-  W.GFX.set('preset', 'laptop');
-  await flight('after the preset changed in flight to laptop', 0.5);
+  await flight('(the player\'s 0.85)', 0.85);
+  W.GFX.set('scale', 0.5);
+  await flight('after the player picked 0.5 in flight', 0.5);
   // the way back
   const b = W.document.getElementById('bHangar2'); if (b) b.click();
   const back = await P.until(() => inShed(W) && W.BOOT.state === 'gone', V_MAX);
