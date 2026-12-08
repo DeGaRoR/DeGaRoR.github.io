@@ -321507,3 +321507,13 @@ The user's OK 6 Dec via A0: left = menu, hangar switch, plane name (kept); top r
   button (the phone's closed rail by its own 'on'), the Display side pill; no page error; no on-screen control covered.
   Breaks: the Finish tab emptied -> red on that tab; the 1c bug itself -> the boot never settles (red by timeout).
 - Lesson: before adding a door inside a big closure, grep `^  function <name>(` - a duplicate throws nothing.
+
+### FIN-FOLD - THE GUARD BAND RIDES ITS ROOT (the refit C172's folded fin root; * Planes · fleet fixes, 8 Dec)
+- tools/_fin_gen.js: the BFS band carry - the fold guard's band follows the fin root it guards, so the refit C172's fin
+  root no longer folds. GATE FIN / CLIP / DESIGN PASS.
+- JOINPARITY: the fix also removes the Super Petrel's 3 fin folds (the same band), so its node chain moved 0.045 kg
+  (584.188 -> 584.143 kg; node 0 S0BL m 38.95724 -> 38.95717). That move is MEANT (this fix, an accepted change), so its
+  page row was re-captured: node tools/join_parity_page.js --only petrel --jobs 1 (the petrel row alone; the other rows
+  and their numbers untouched). JOINPARITY is back to master's own 4 FAIL (metal Cessna node = page, twin floatplane,
+  metal Cessna engine x, no tool flies raw).
+- GEOPARITY stays red by * Planes' ruling (the dorsal cut, MASTER-RED-LEDGER row 21): cessna fin mean +0.059 (master +0.056).
