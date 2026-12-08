@@ -1,0 +1,84 @@
+=== CMD 2026-12-08T07:26:21Z: node flyDiy/tools/perf/life_steps_eq.js
+PASS    (a different stand between: the items do change)
+PASS    the stand in steps FINISHED (owed 0 after 6 ticks, 1 stand)
+PASS life null: 54 items, stood whole = stood in 6 steps (a slice each)
+PASS    the stand took more than one slice (6 ticks)
+PASS    (a different stand between: the items do change)
+PASS    the stand in steps FINISHED (owed 0 after 6 ticks, 1 stand)
+PASS life {"seed":2}: 71 items, stood whole = stood in 6 steps (a slice each)
+PASS    the stand took more than one slice (6 ticks)
+PASS    (a different stand between: the items do change)
+PASS    the stand in steps FINISHED (owed 0 after 6 ticks, 1 stand)
+PASS life {"seed":7,"clutter":2}: 82 items, stood whole = stood in 6 steps (a slice each)
+PASS    the stand took more than one slice (6 ticks)
+PASS    (a different stand between: the items do change)
+PASS    the stand in steps FINISHED (owed 0 after 6 ticks, 1 stand)
+PASS life {"seed":11,"antennas":1}: 59 items, stood whole = stood in 6 steps (a slice each)
+PASS    the stand took more than one slice (6 ticks)
+PASS    the restart stood again (2 stands begun)
+PASS a stand owed again after 3 steps restarts and stands the same (9 ticks)
+PASS out of a slice the stand is whole in one tick (owed 0)
+PASS    and the same items
+ALL PASS
+=== CMD exit=0 2026-12-08T07:26:22Z
+=== CMD 2026-12-08T07:26:22Z: node flyDiy/tools/_life_check.js
+PASS the module loads headless and publishes make, DEF, CATS
+PASS 27 pieces in the kit
+PASS every piece: position + normal + colour, non-indexed (one BatchedMesh takes them all)
+PASS no NaN in any piece
+PASS every piece under its triangle budget
+PASS every standing piece has its foot on y = 0
+PASS the stand is deterministic in the seed (54 items, twice the same)
+PASS another life seed stands another life
+PASS the defaults stand clutter (11)
+PASS the defaults stand rubbish (20)
+PASS the defaults stand antennas (7)
+PASS the defaults stand small (6)
+PASS the defaults stand people (7)
+PASS every item finite
+PASS nothing stands inside a house's walls (0)
+PASS no clutter within 2.4 m of a door (0)
+PASS 2 dishes, none over a window or a door (0)
+PASS an industrial plot and a landmark: no mailbox, no house fuel tank
+PASS an industrial yard gets its works clutter (s:drum_steel s:barrel_plastic)
+PASS nothing stands on the carriageway (0)
+PASS 3 parked cars, every one beside the carriageway, none on it
+PASS 2 masts stood (a settlement and a field)
+PASS every mast 25 m off the apron
+PASS every mast out of the runway's funnel (150 m either side, 150 m past the ends)
+PASS the masts 700 m apart (300 m between a field mast and a settlement mast)
+PASS life off: nothing stands
+PASS people at 0: none of it
+PASS clutter at 0: none of it
+PASS rubbish at 0: none of it
+PASS antennas at 0: none of it
+PASS small at 0: none of it
+PASS more clutter asked, more stood (11 -> 32)
+PASS one stream a law: switching the clutter and the rubbish off moves no antenna
+PASS traffic on a road left without (0.80/km), none on a taxiway, the record's own where it gave one
+PASS life off: no traffic of its own
+PASS a zone with `life: false`: nothing stands in it (0)
+PASS a quiet zone (people only): only people in it (people)
+PASS switching the field's mast off moves no other mast
+PASS the field's mast: stood by default (1), none with the site's `antennas: 0` (0) or the runway's `life: false` (0, 0 in its box)
+PASS a road with `cars: 0, traffic: 0`: no car parked on it, no traffic
+PASS the overrides gone, the life is back
+PASS houses landing one at a time: 4 parts stood, no whole stand (0), the whole stand's items (54 vs 54)
+PASS a house taken down takes its part (54 -> 50), the rest the whole stand's without it
+PASS an eye in the street draws 25 items (2 draws)
+PASS in a handful of draws (2; the scans have no bytes here, the pieces are one or two)
+PASS nothing drawn past its last distance (25 drawn, 20 past their cut)
+PASS an eye 50 km off draws nothing (0)
+PASS a shorter draw distance draws less (25 -> 10)
+PASS dispose takes the life out of the scene
+PASS the premises renderer makes the life
+PASS its tick ticks it
+PASS each house keeps its generator's report (HOUSES[].built)
+PASS the traffic asks it for a road the record left without
+PASS a rebuild hands it the record's life block
+PASS a house landing stands its own life part (TOWN-200: LIFE.built, not a whole re-stand)
+PASS the world editor has the LIFE section: its tab, the palette drawer's dispatch to lifeRows, and its rows (on / off, draw distance, a slider a kind)
+PASS the world pack loads it before the renderer
+PASS the world ticks the premises while the life is on
+GATE LIFE: PASS
+=== CMD exit=0 2026-12-08T07:26:22Z

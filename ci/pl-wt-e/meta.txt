@@ -1,0 +1,10 @@
+job pl-wt-e
+ref 555f8d9b3 -> 555f8d9b33f4f14efc4528765940d992f5dddff4
+start 2026-12-08T07:26:21Z
+nproc 4
+build 0
+cwd /workspace/wt-job-pl-wt-e
+cmd:
+node flyDiy/tools/perf/life_steps_eq.js
+node flyDiy/tools/_life_check.js
+end 2026-12-08T07:26:22Z
