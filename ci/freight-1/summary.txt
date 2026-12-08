@@ -1,4 +1,9 @@
 COMMITHYGIENE PASS
 FREIGHT FAIL (4 of 2569) | 2569 checks (cards measured)
+FREIGHT's 4 failing checks (verbatim, the gate marks them with '-'):
+- a drum is stowed upright
+  - the C172's hold has the room for the stretcher (the seats out)
+  - a 200 kg drum (the seats out): placed, and its floor load over the limit said ()
+  - ...and goes back once the item is moved
 BATTERY: FAIL — never deliver red.
 === CMD exit=1 2026-12-08T23:19:41Z
