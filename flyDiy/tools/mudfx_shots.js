@@ -64,12 +64,13 @@ const say = s => console.log('[' + new Date().toTimeString().slice(0, 8) + '] mu
     // ---- THE SURFACE: HOME's strip in the premises record, recomposed the world editor's way
     rec.surf = await J(`(() => { const W = FLIGHT_PROBE.world(), o = {}, LOOK = ${JSON.stringify(LOOKN)}, CODE = ${CODE};
       const rec = W.premises && W.premises.rec, R = window.WORLD && WORLD.premises;
-      if (!rec || !R || !R.setRecord || !R.rebuild) { o.A = 'no premises record or renderer'; return o; }
+      // (8 Dec: the renderer WORLD.premises is lazy now - without it the game's own fallback, world.premises.set, as app.js stageCompose)
+      if (!rec || !((R && R.setRecord && R.rebuild) || (W.premises && W.premises.set))) { o.A = 'no premises record, renderer or world.premises.set'; return o; }
       const rec2 = JSON.parse(JSON.stringify(rec)), rws = (rec2.layers && rec2.layers.runways) || [], rw = rws.find(r => r.id === 'HOME');
       if (!rw) { o.A = 'no HOME runway in the premises record'; o.runways = rws.map(r => r.id); return o; }
       o.was = { look: rw.look, surface: rw.surface }; rw.look = LOOK; rw.surface = CODE;
       const t0 = performance.now();
-      try { R.setRecord(rec2); R.rebuild(null);
+      try { if (R && R.setRecord && R.rebuild) { R.setRecord(rec2); R.rebuild(null); o.via = 'renderer'; } else { W.premises.set(rec2); o.via = 'world.premises.set'; }
         const ov = W.premises.overlay;
         if (ov && WORLD.refreshGround) { const F = ov.frame, e = ov.extent, c = [F.toWorld(e.x0, e.z0), F.toWorld(e.x1, e.z0), F.toWorld(e.x1, e.z1), F.toWorld(e.x0, e.z1)];
           WORLD.refreshGround({ x0: Math.min(...c.map(q => q[0])), z0: Math.min(...c.map(q => q[1])), x1: Math.max(...c.map(q => q[0])), z1: Math.max(...c.map(q => q[1])) }); }
@@ -100,7 +101,11 @@ const say = s => console.log('[' + new Date().toTimeString().slice(0, 8) + '] mu
     rec.sun = await J("(()=>{try{const d=window.DAY_CLOCK&&DAY_CLOCK.day&&DAY_CLOCK.day();return d&&d.sun?Array.from(d.sun).map(v=>+v.toFixed(3)):null}catch(e){return null}})()").catch(() => null);
 
     // ---- the game's own "Skip to line-up"
-    rec.skip = await ev("(()=>{const b=document.getElementById('bSkip');if(!b)return 'none';if(b.hidden)return 'hidden';if(b.disabled)return 'disabled: '+b.title;b.click();return 'clicked'})()").catch(e => 'err ' + e.message);
+    // (8 Dec: syncSkip shows the button a frame or more after the roll-out - read once, it was 'hidden' and the pilot taxied
+    // five minutes; wait for it up to 30 s)
+    for (let i = 0; i < 30; i++) {
+      rec.skip = await ev("(()=>{const b=document.getElementById('bSkip');if(!b)return 'none';if(b.hidden)return 'hidden';if(b.disabled)return 'disabled: '+b.title;b.click();return 'clicked'})()").catch(e => 'err ' + e.message);
+      if (rec.skip === 'clicked' || rec.skip === 'none') break; await sleep(1000); }
     say('skip to line-up: ' + rec.skip);
     if (rec.skip === 'clicked') { await sleep(3000); for (let i = 0; i < 150; i++) { if (await ev(coverGone).catch(() => false)) break; await sleep(2000); } await rig.frames(30); }
     // the class the dust reads under the aeroplane (the throw's own query), once lined up
