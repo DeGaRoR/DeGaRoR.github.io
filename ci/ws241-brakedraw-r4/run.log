@@ -1,0 +1,19 @@
+===== BUILD node flyDiy/tools/build.js
+tools/flight_core.js (5161.6 KB), index.html (20492.9 KB), dev.html (151.0 KB), career_core.04abe504.js (679.7 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 26b02af1df9b (487 named inputs), 3434 ms
+===== BUILD EXIT 0
+===== CMD 1/6 2026-12-08T08:12:10Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=BRAKEDRAW
+[run_gates] 0/1 jobs done · running BRAKEDRAW 30 s
+[run_gates] 0/1 jobs done · running BRAKEDRAW 60 s
+[run_gates] 0/1 jobs done · running BRAKEDRAW 90 s
+=== BRAKEDRAW ===
+  ok    mutant "the line's port low on the wheel": 19 failures
+SELFTEST: 7/7 mutants red
+GATE BRAKEDRAW: PASS
+
+──────── summary ────────
+BRAKEDRAW PASS   110.4 s
+total            110.4 s
+wall             110.4 s  (jobs 2)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-08T08:14:00Z
