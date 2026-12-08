@@ -230,4 +230,10 @@ BRAKEDRAW FAIL  FAIL  disc (as drawn) on 8" (R 0.10): the torque plate on the ax
     FAIL  double discs on 26" tundra (R 0.33): the brake's record (double, its port 0.50 R off the axle, inboard)
     FAIL  sailplane drum on 26" tundra (R 0.33): nothing of the brake inside the tyre (brakeline 45.4 mm into it, -123 mm across)
     FAIL  sailplane drum on 26" tundra (R 0.33): the brake's record (sail, its port 0.50 R off the axle, inboard)
+CLIP FAIL  FAIL c172/rest: navAerial/centre [access, on body body] 22.3 mm INTO edFinSkin (allow 3.4 mm), 17% of 216 v buried, at (0.00, 0.58, -0.82)
+    FAIL c172/rest: navAerial/centre [access, on body body] 22.3 mm INTO edFinSkin (allow 3.4 mm), 17% of 216 v buried, at (0.00, 0.58, -0.82)
+    FAIL c172/+full: navAerial/centre [access, on body body] 22.3 mm INTO edFinSkin (allow 3.4 mm), 17% of 216 v buried, at (0.00, 0.58, -0.82)
+    FAIL c172/-full: navAerial/centre [access, on body body] 22.3 mm INTO edFinSkin (allow 3.4 mm), 17% of 216 v buried, at (0.00, 0.58, -0.82)
+    FAIL c172/flex: navAerial/centre [access, on body body] 22.3 mm INTO edFinSkin (allow 3.4 mm), 17% of 216 v buried, at (0.00, 0.58, -0.82) — the fitting moves, the skin does not
+    FAIL no NEW fitting inside a skin or another layer at rest, at full travel or under flex (4 new, 6 known in the baseline)
 GEAR PASS
