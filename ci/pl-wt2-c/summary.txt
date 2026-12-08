@@ -1,0 +1,4 @@
+## step 1/5: node flyDiy/tools/perf/life_steps_eq.js   [exit 0]
+  PASS out of a slice the stand is whole in one tick (owed 0)
+  PASS    and the same items
+  ALL PASS

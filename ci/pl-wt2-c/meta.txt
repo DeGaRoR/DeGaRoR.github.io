@@ -1,0 +1,12 @@
+note: replaces pl-wt2-a, which was in THIS worker's queue (6e13b79bc) and had not run yet; it takes pl-wt2-a's queue position. 66f5930fc is a (built) commit: no build run.
+note: run as 5 steps (the ';' halves independent): life_steps_eq, hull_eq, then the 13 gates in 3 batches (5/4/4), --jobs=3 (nproc 4 - 1), push after each step.
+job: pl-wt2-c
+ref: claude/perf-world-tasks-2
+sha: 66f5930fcc6ceb6b0257c7917c908c6230008a76
+start: 2026-12-08T18:17:16Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/steps.sh pl-wt2-c /tmp/claude-0/s/289104190658/scratchpad/steps_pl-wt2-c.txt
+cmd: node flyDiy/tools/perf/life_steps_eq.js
+step 1 exit: 0 18:17:16
+out: claude/ci-results-pl-wt2-c (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

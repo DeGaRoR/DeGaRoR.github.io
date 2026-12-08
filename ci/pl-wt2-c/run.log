@@ -1,0 +1,23 @@
+##### step 1/5: node flyDiy/tools/perf/life_steps_eq.js
+PASS    (a different stand between: the items do change)
+PASS    the stand in steps FINISHED (owed 0 after 6 ticks, 1 stand)
+PASS life null: 54 items, stood whole = stood in 6 steps (a slice each)
+PASS    the stand took more than one slice (6 ticks)
+PASS    (a different stand between: the items do change)
+PASS    the stand in steps FINISHED (owed 0 after 6 ticks, 1 stand)
+PASS life {"seed":2}: 71 items, stood whole = stood in 6 steps (a slice each)
+PASS    the stand took more than one slice (6 ticks)
+PASS    (a different stand between: the items do change)
+PASS    the stand in steps FINISHED (owed 0 after 6 ticks, 1 stand)
+PASS life {"seed":7,"clutter":2}: 82 items, stood whole = stood in 6 steps (a slice each)
+PASS    the stand took more than one slice (6 ticks)
+PASS    (a different stand between: the items do change)
+PASS    the stand in steps FINISHED (owed 0 after 6 ticks, 1 stand)
+PASS life {"seed":11,"antennas":1}: 59 items, stood whole = stood in 6 steps (a slice each)
+PASS    the stand took more than one slice (6 ticks)
+PASS    the restart stood again (2 stands begun)
+PASS a stand owed again after 3 steps restarts and stands the same (9 ticks)
+PASS out of a slice the stand is whole in one tick (owed 0)
+PASS    and the same items
+ALL PASS
+##### step 1 exit: 0
