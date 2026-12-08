@@ -4,9 +4,9 @@
   ALL PASS
 ## step 2/5: node flyDiy/tools/perf/hull_eq.js   [exit 0]
   PASS 452 cases, 0 mismatches (planes and order bit for bit); all cases once: old 973 ms, new 261 ms
-## step 3/5: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=LIFE,BOOTLIFT,BOOT,PROGRAMS,GAMEPREM   [exit running]
-  NO VERDICT LIFE (still running)
-  NO VERDICT BOOTLIFT (still running)
-  NO VERDICT PROGRAMS (still running)
-  NO VERDICT GAMEPREM (still running)
+## step 3/5: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=LIFE,BOOTLIFT,BOOT,PROGRAMS,GAMEPREM   [exit 0]
   GATE BOOT: PASS
+  GATE BOOTLIFT: PASS
+  GATE PROGRAMS: PASS
+  GATE LIFE: PASS
+  GATE GAMEPREM: PASS

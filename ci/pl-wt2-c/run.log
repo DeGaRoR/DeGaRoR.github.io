@@ -68,3 +68,37 @@ GATE BOOT: PASS
 [run_gates] 4/5 jobs done · running BOOTLIFT 1111 s
 [run_gates] 4/5 jobs done · running BOOTLIFT 1141 s
 [run_gates] 4/5 jobs done · running BOOTLIFT 1171 s
+[run_gates] 4/5 jobs done · running BOOTLIFT 1201 s
+[run_gates] 4/5 jobs done · running BOOTLIFT 1231 s
+[run_gates] 4/5 jobs done · running BOOTLIFT 1261 s
+[run_gates] 4/5 jobs done · running BOOTLIFT 1291 s
+[run_gates] 4/5 jobs done · running BOOTLIFT 1321 s
+[run_gates] 4/5 jobs done · running BOOTLIFT 1351 s
+[run_gates] 4/5 jobs done · running BOOTLIFT 1381 s
+=== BOOTLIFT ===
+  ok   diag: the graphics put back exactly as they were
+  ok   diag: no page error ([])
+GATE BOOTLIFT: PASS
+=== PROGRAMS ===
+  ok   10 aa_resolve.js marks its six passes
+  ok   8 the standard boots' census: none pinned - NOT PINNED YET: garage-cold, world-noon, world-night (a boot on the box, then program_report.js --pin)
+GATE PROGRAMS: PASS
+=== LIFE ===
+PASS the world pack loads it before the renderer
+PASS the world ticks the premises while the life is on
+GATE LIFE: PASS
+=== GAMEPREM ===
+686 checks
+GATE GAMEPREM: PASS
+
+──────── summary ────────
+BOOT      PASS     0.0 s
+BOOTLIFT  PASS  1393.4 s
+PROGRAMS  PASS     4.8 s
+LIFE      PASS     0.3 s
+GAMEPREM  PASS    15.0 s
+total           1413.5 s
+wall            1393.4 s  (jobs 3)
+
+BATTERY: PASS
+##### step 3 exit: 0
