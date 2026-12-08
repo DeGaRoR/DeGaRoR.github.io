@@ -1,0 +1,38 @@
+===== CMD 1/1 2026-12-08T05:56:59Z: bash scratch/planes-fleet/run.sh tail
+fc_adc53b25b.js
+  tube : rise 0.128 % roll 0.213 deg sub 80 free 67 BM 16/121 [boom:BML,boom:BMR,fin:FINR,fin:FINL]
+  truss: rise 0.616 % roll 15.712 deg sub 80 free 67 BM 16/121 [fin:FINR,fin:FINL]
+  ratio rise 4.83  roll 73.86  (gate: >= 3 in either)  twinBoomK computed
+fc_af8116aa9.js
+  tube : rise 0.128 % roll 0.213 deg sub 80 free 67 BM 16/121 [boom:BML,boom:BMR,fin:FINR,fin:FINL]
+  truss: rise 0.616 % roll 15.712 deg sub 80 free 67 BM 16/121 [fin:FINR,fin:FINL]
+  ratio rise 4.83  roll 73.86  (gate: >= 3 in either)  twinBoomK computed
+fc_c2ac56b39.js
+  tube : rise 0.053 % roll 0.086 deg sub 103 free 67 BM 16/122 [boom:BML,boom:BMR,fin:FINR,fin:FINL]
+  truss: rise 0.086 % roll 0.138 deg sub 103 free 67 BM 16/122 [fin:FINR,fin:FINL]
+  ratio rise 1.62  roll 1.59  (gate: >= 3 in either)  twinBoomK computed
+fc_e0457618d.js
+  tube : rise 0.053 % roll 0.086 deg sub 103 free 67 BM 16/122 [boom:BML,boom:BMR,fin:FINR,fin:FINL]
+  truss: rise 0.086 % roll 0.138 deg sub 103 free 67 BM 16/122 [fin:FINR,fin:FINL]
+  ratio rise 1.62  roll 1.59  (gate: >= 3 in either)  twinBoomK computed
+fc_1bcd01d3e.js
+  tube : rise 0.053 % roll 0.086 deg sub 103 free 67 BM 16/122 [boom:BML,boom:BMR,fin:FINR,fin:FINL]
+  truss: rise 0.086 % roll 0.138 deg sub 103 free 67 BM 16/122 [fin:FINR,fin:FINL]
+  ratio rise 1.62  roll 1.59  (gate: >= 3 in either)  twinBoomK computed
+fc_b25872b51.js
+  tube : rise 0.053 % roll 0.086 deg sub 103 free 67 BM 16/122 [boom:BML,boom:BMR,fin:FINR,fin:FINL]
+  truss: rise 0.086 % roll 0.138 deg sub 103 free 67 BM 16/122 [fin:FINR,fin:FINL]
+  ratio rise 1.62  roll 1.59  (gate: >= 3 in either)  twinBoomK computed
+fc_ebc4c9edd.js
+  tube : rise 0.053 % roll 0.086 deg sub 103 free 67 BM 16/122 [boom:BML,boom:BMR,fin:FINR,fin:FINL]
+  truss: rise 0.086 % roll 0.138 deg sub 103 free 67 BM 16/122 [fin:FINR,fin:FINL]
+  ratio rise 1.62  roll 1.59  (gate: >= 3 in either)  twinBoomK computed
+fc_e79a114d8.js
+  tube : rise 0.053 % roll 0.086 deg sub 103 free 67 BM 16/122 [boom:BML,boom:BMR,fin:FINR,fin:FINL]
+  truss: rise 0.086 % roll 0.138 deg sub 103 free 67 BM 16/122 [fin:FINR,fin:FINL]
+  ratio rise 1.62  roll 1.59  (gate: >= 3 in either)  twinBoomK computed
+fc_491c8afa1.js
+  tube : rise 0.053 % roll 0.086 deg sub 103 free 67 BM 16/122 [boom:BML,boom:BMR,fin:FINR,fin:FINL]
+  truss: rise 0.086 % roll 0.138 deg sub 103 free 67 BM 16/122 [fin:FINR,fin:FINL]
+  ratio rise 1.62  roll 1.59  (gate: >= 3 in either)  twinBoomK computed
+===== EXIT 0 2026-12-08T06:00:56Z

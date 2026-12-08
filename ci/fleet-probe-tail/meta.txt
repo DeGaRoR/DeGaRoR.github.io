@@ -1,0 +1,10 @@
+job: fleet-probe-tail
+ref: 1e041934c
+sha: 1e041934c37d0b55b6c5afde841e81d0b08c4196
+start: 2026-12-08T05:56:59Z
+nproc: 4
+node: v22.23.5
+build: 0 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  bash scratch/planes-fleet/run.sh tail
+end: 2026-12-08T06:00:56Z
