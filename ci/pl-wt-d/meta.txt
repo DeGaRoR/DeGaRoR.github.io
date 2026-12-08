@@ -1,0 +1,12 @@
+job pl-wt-d
+ref 9140c6da3 -> 9140c6da33bf14b21f37e3f8b7bf0c9586173c11
+start 2026-12-08T06:43:39Z
+nproc 4
+build 1
+cwd /workspace/wt-job-pl-wt-d
+cmd:
+node flyDiy/tools/perf/hull_eq.js
+node flyDiy/tools/perf/life_steps_eq.js
+node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=<nproc-1> --only=LIFE,GAMEPREM,COMMITHYGIENE
+echo "29_obstacles readers (grep -l 29_obstacles flyDiy/tools/_*_check.js at 9140c6da3): COVER HITBOX OBSTFRAME TREEHIT - all node gates; run under a 540 s cap"; timeout 540 node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=<nproc-1> --only=COVER,HITBOX,OBSTFRAME,TREEHIT; echo "obstacles batch exit=$?"
+end 2026-12-08T06:50:16Z

@@ -1,0 +1,118 @@
+=== node flyDiy/tools/build.js
+tools/flight_core.js (5163.3 KB), index.html (20502.2 KB), dev.html (151.1 KB), career_core.04abe504.js (679.7 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build cca7946bc340 (488 named inputs), 2212 ms
+=== build exit=0
+=== CMD 2026-12-08T06:43:42Z: node flyDiy/tools/perf/hull_eq.js
+PASS 452 cases, 0 mismatches (planes and order bit for bit); all cases once: old 858 ms, new 361 ms
+=== CMD exit=0 2026-12-08T06:43:46Z
+=== CMD 2026-12-08T06:43:46Z: node flyDiy/tools/perf/life_steps_eq.js
+PASS life null: 54 items, stood whole = stood in 100000 steps (a slice each)
+PASS    the stand took more than one slice (100000 ticks)
+PASS life {"seed":2}: 71 items, stood whole = stood in 100000 steps (a slice each)
+PASS    the stand took more than one slice (100000 ticks)
+PASS life {"seed":7,"clutter":2}: 82 items, stood whole = stood in 100000 steps (a slice each)
+PASS    the stand took more than one slice (100000 ticks)
+PASS life {"seed":11,"antennas":1}: 59 items, stood whole = stood in 100000 steps (a slice each)
+PASS    the stand took more than one slice (100000 ticks)
+PASS a stand owed again after 3 steps restarts and stands the same (100000 ticks)
+PASS out of a slice the stand is whole in one tick (owed 0)
+PASS    and the same items
+ALL PASS
+=== CMD exit=0 2026-12-08T06:43:47Z
+=== CMD 2026-12-08T06:43:47Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=LIFE,GAMEPREM,COMMITHYGIENE
+=== COMMITHYGIENE ===
+note: 6 commit(s) since origin/master (merge-base b360116ba)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== LIFE ===
+PASS the module loads headless and publishes make, DEF, CATS
+PASS 27 pieces in the kit
+PASS every piece: position + normal + colour, non-indexed (one BatchedMesh takes them all)
+PASS no NaN in any piece
+PASS every piece under its triangle budget
+PASS every standing piece has its foot on y = 0
+PASS the stand is deterministic in the seed (54 items, twice the same)
+PASS another life seed stands another life
+PASS the defaults stand clutter (11)
+PASS the defaults stand rubbish (20)
+PASS the defaults stand antennas (7)
+PASS the defaults stand small (6)
+PASS the defaults stand people (7)
+PASS every item finite
+PASS nothing stands inside a house's walls (0)
+PASS no clutter within 2.4 m of a door (0)
+PASS 2 dishes, none over a window or a door (0)
+PASS an industrial plot and a landmark: no mailbox, no house fuel tank
+PASS an industrial yard gets its works clutter (s:drum_steel s:barrel_plastic)
+PASS nothing stands on the carriageway (0)
+PASS 3 parked cars, every one beside the carriageway, none on it
+[stderr]
+/workspace/wt-job-pl-wt-d/flyDiy/tools/_life_check.js:148
+  const masts = L.masts();
+                  ^
+
+TypeError: L.masts is not a function
+    at Object.<anonymous> (/workspace/wt-job-pl-wt-d/flyDiy/tools/_life_check.js:148:19)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
+(exit code 1)
+=== GAMEPREM ===
+686 checks
+GATE GAMEPREM: PASS
+
+──────── summary ────────
+COMMITHYGIENE PASS     1.0 s
+LIFE      FAIL     0.2 s
+GAMEPREM  PASS    15.7 s
+total             16.9 s
+wall              15.7 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-08T06:44:03Z
+=== CMD 2026-12-08T06:44:03Z: echo "29_obstacles readers (grep -l 29_obstacles flyDiy/tools/_*_check.js at 9140c6da3): COVER HITBOX OBSTFRAME TREEHIT - all node gates; run under a 540 s cap"; timeout 540 node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=COVER,HITBOX,OBSTFRAME,TREEHIT; echo "obstacles batch exit=$?"
+29_obstacles readers (grep -l 29_obstacles flyDiy/tools/_*_check.js at 9140c6da3): COVER HITBOX OBSTFRAME TREEHIT - all node gates; run under a 540 s cap
+[run_gates] 0/4 jobs done · running HITBOX 30 s, TREEHIT 30 s, COVER 30 s
+[run_gates] 2/4 jobs done · running HITBOX 60 s, TREEHIT 60 s
+[run_gates] 2/4 jobs done · running HITBOX 90 s, TREEHIT 90 s
+[run_gates] 2/4 jobs done · running HITBOX 120 s, TREEHIT 120 s
+[run_gates] 2/4 jobs done · running HITBOX 150 s, TREEHIT 150 s
+[run_gates] 2/4 jobs done · running HITBOX 180 s, TREEHIT 180 s
+[run_gates] 2/4 jobs done · running HITBOX 210 s, TREEHIT 210 s
+[run_gates] 2/4 jobs done · running HITBOX 240 s, TREEHIT 240 s
+[run_gates] 2/4 jobs done · running HITBOX 270 s, TREEHIT 270 s
+[run_gates] 2/4 jobs done · running HITBOX 300 s, TREEHIT 300 s
+[run_gates] 2/4 jobs done · running HITBOX 330 s, TREEHIT 330 s
+[run_gates] 2/4 jobs done · running HITBOX 360 s, TREEHIT 360 s
+=== TREEHIT ===
+  ok   the page's own fill trunk: flown at it (4 m AGL, 30 m/s): 23840 beam contacts, 18.2 m/s lost passing it; with no trunk it flies on past at 32.0 m/s, nothing touched
+  29/29 checks
+GATE TREEHIT: PASS
+=== COVER ===
+  ok   16e WS-127 the shaped cards light as the old bushes (the leaves' wrap and sun-through, the same TREE_LEAF dials) with NO specular, direct or the environment's (the user: "delete the specular")  (leaf terms in true, specular x uCardSpec true, look {"leaf":1,"spec":0})
+  ok   17 WS-064 THE ROOT'S FLOOR: the root darkens a tuft down to the floor (0.05 albedo) and never under; a tuft already under it (the dead grass) is not darkened; the rest untouched; floor 0 = before  (dead 0.03 at root 0.2 -> 0.0300 (floor 0: 0.0060), green 0.2 at 0.1 -> 0.0500, at 0.5 -> 0.1000, no root -> 0.2000)
+GATE COVER: PASS
+=== HITBOX ===
+  ok   Cub d: 1 cm into arch:cub's drawn wing - contact  (8 node-steps)
+89/89 checks
+GATE HITBOX: PASS
+=== OBSTFRAME ===
+houses 132 (unmatched 0), samples 3168, agreement 100.0 % (the opposite yaw would read 96.8 %)
+GATE OBSTFRAME: PASS
+
+──────── summary ────────
+TREEHIT   PASS   373.2 s
+COVER     PASS    31.8 s
+HITBOX    PASS   364.2 s
+OBSTFRAME PASS     1.8 s
+total            771.0 s
+wall             373.2 s  (jobs 3)
+
+BATTERY: PASS
+obstacles batch exit=0
+=== CMD exit=0 2026-12-08T06:50:16Z

@@ -1,0 +1,29 @@
+=== CMD 2026-12-08T06:43:42Z: node flyDiy/tools/perf/hull_eq.js
+PASS 452 cases, 0 mismatches (planes and order bit for bit); all cases once: old 858 ms, new 361 ms
+=== CMD exit=0 2026-12-08T06:43:46Z
+=== CMD 2026-12-08T06:43:46Z: node flyDiy/tools/perf/life_steps_eq.js
+PASS life null: 54 items, stood whole = stood in 100000 steps (a slice each)
+PASS    the stand took more than one slice (100000 ticks)
+PASS life {"seed":2}: 71 items, stood whole = stood in 100000 steps (a slice each)
+PASS    the stand took more than one slice (100000 ticks)
+PASS life {"seed":7,"clutter":2}: 82 items, stood whole = stood in 100000 steps (a slice each)
+PASS    the stand took more than one slice (100000 ticks)
+PASS life {"seed":11,"antennas":1}: 59 items, stood whole = stood in 100000 steps (a slice each)
+PASS    the stand took more than one slice (100000 ticks)
+PASS a stand owed again after 3 steps restarts and stands the same (100000 ticks)
+PASS out of a slice the stand is whole in one tick (owed 0)
+PASS    and the same items
+ALL PASS
+=== CMD exit=0 2026-12-08T06:43:47Z
+=== run_gates LIFE,GAMEPREM,COMMITHYGIENE + the 29_obstacles readers COVER,HITBOX,OBSTFRAME,TREEHIT (540 s cap; exit 124 = cut)
+COMMITHYGIENE PASS
+LIFE THROW | TypeError: L.masts is not a function
+GAMEPREM PASS
+TREEHIT PASS
+COVER PASS
+HITBOX PASS
+OBSTFRAME PASS
+BATTERY: FAIL — never deliver red.
+BATTERY: PASS
+29_obstacles readers (grep -l 29_obstacles flyDiy/tools/_*_check.js at 9140c6da3): COVER HITBOX OBSTFRAME TREEHIT - all node gates; run under a 540 s cap
+obstacles batch exit=0
