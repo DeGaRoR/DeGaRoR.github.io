@@ -1,3 +1,12 @@
-## step 1/1: cd flyDiy && node tools/run_gates.js --only=DERIVED,COMMITHYGIENE --jobs=2   [exit running]
-  NO VERDICT DERIVED (still running)
-  NO VERDICT COMMITHYGIENE (still running)
+## step 1/1: cd flyDiy && node tools/run_gates.js --only=DERIVED,COMMITHYGIENE --jobs=2   [exit 1]
+  GATE DERIVED: PASS
+  GATE DERIVED: PASS
+  GATE DERIVED: PASS
+  GATE DERIVED: PASS
+  GATE DERIVED: PASS
+  GATE DERIVED: FAIL
+  GATE DERIVED: PASS
+  GATE DERIVED: PASS
+  GATE DERIVED: PASS
+  GATE DERIVED: PASS
+  GATE COMMITHYGIENE: PASS
