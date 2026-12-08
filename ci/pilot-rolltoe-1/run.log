@@ -1,0 +1,5 @@
+=== node flyDiy/tools/build.js
+tools/flight_core.js (5171.3 KB), index.html (20441.9 KB), dev.html (151.0 KB), career_core.04abe504.js (679.7 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 652fd353f139 (487 named inputs), 2268 ms
+=== build exit=0
+=== CMD 2026-12-08T08:50:15Z: git fetch -q origin claude/pilot-probes && git show FETCH_HEAD:flyDiy/tools/_pp_roll.js > flyDiy/tools/_pp_roll.js && mkdir -p ci/pilot-rolltoe-1 && cd flyDiy && (node tools/_pp_roll.js builds/cub_2026-09-20_corrected.json HOME tw_ski bush > ../ci/pilot-rolltoe-1/megan.log 2>&1; node tools/_pp_roll.js builds/cub_2026-09-20_corrected.json HOME tw_ski expert > ../ci/pilot-rolltoe-1/stig.log 2>&1; ONLY=STRIP node tools/_unify_check.js > ../ci/pilot-rolltoe-1/unify_strip.log 2>&1; node tools/_altiport_check.js --show > ../ci/pilot-rolltoe-1/altiport.log 2>&1)
+=== CMD exit=1 2026-12-08T09:58:30Z

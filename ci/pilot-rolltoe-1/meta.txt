@@ -1,0 +1,9 @@
+job pilot-rolltoe-1
+ref claude/pilot-rolltoe -> de924d7b5eb16cc36341587360b7cb701be8f07b
+start 2026-12-08T08:50:13Z
+nproc 4
+build 1
+cwd /workspace/wt-job-pilot-rolltoe-1
+cmd:
+git fetch -q origin claude/pilot-probes && git show FETCH_HEAD:flyDiy/tools/_pp_roll.js > flyDiy/tools/_pp_roll.js && mkdir -p ci/pilot-rolltoe-1 && cd flyDiy && (node tools/_pp_roll.js builds/cub_2026-09-20_corrected.json HOME tw_ski bush > ../ci/pilot-rolltoe-1/megan.log 2>&1; node tools/_pp_roll.js builds/cub_2026-09-20_corrected.json HOME tw_ski expert > ../ci/pilot-rolltoe-1/stig.log 2>&1; ONLY=STRIP node tools/_unify_check.js > ../ci/pilot-rolltoe-1/unify_strip.log 2>&1; node tools/_altiport_check.js --show > ../ci/pilot-rolltoe-1/altiport.log 2>&1)
+end 2026-12-08T09:58:30Z
