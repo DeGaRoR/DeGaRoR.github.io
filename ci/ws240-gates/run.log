@@ -840,3 +840,24 @@ total             28.6 s
 wall              28.6 s  (jobs 2)
 
 BATTERY: PASS
+=== CMD exit=0 2026-12-08T16:21:34Z
+=== CMD 2026-12-08T16:21:34Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PILOTACT ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
+[run_gates] 0/1 jobs done · running PILOTACT 30 s
+[run_gates] 0/1 jobs done · running PILOTACT 60 s
+[run_gates] 0/1 jobs done · running PILOTACT 90 s
+[run_gates] 0/1 jobs done · running PILOTACT 120 s
+[run_gates] 0/1 jobs done · running PILOTACT 150 s
+[run_gates] 0/1 jobs done · running PILOTACT 180 s
+[run_gates] 0/1 jobs done · running PILOTACT 210 s
+[run_gates] 0/1 jobs done · running PILOTACT 240 s
+=== PILOTACT ===
+  c172:HOME:calm:stand                                 taxi 0/16.8  takeoff 0/7.9  climb 0/0  legs 2.7/6.8  downwind 0.5/0.5  base 3.6/3.6  final 1.1/3.3  landing 2/2
+  ../builds/cessna172r_2026-11-08.json:HOME:calm:stand taxi 0/19.4  takeoff 1.4/2.8  climb 0/0  legs 4.3/7.1  downwind 0.5/0.5  base 1.3/3.8  final 1.1/5.5  landing 0/0
+GATE PILOTACT: PASS
+
+──────── summary ────────
+PILOTACT  PASS   263.0 s
+total            263.0 s
+wall             263.0 s  (jobs 2)
+
+BATTERY: PASS
