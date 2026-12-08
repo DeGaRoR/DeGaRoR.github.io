@@ -877,7 +877,16 @@ function simHostDefSig(def) {
 // stands at `at` (a null axis kept) or by `by`, the velocities zeroed (`zeroV`) and / or kicked by `dv`. -> the CG
 // WS-258 (a saved scene, the user 7 Dec): `turn` (radians) first turns the whole aeroplane about the vertical through its
 // CG - positions and velocities, the same sense as a heading's - so a scene can moor it along a float, not only move it
-function simHostPlace(sim, o) {
+function simHostPlace(sim, o, CORE) {
+  // WS-258: A POSE - a fresh aeroplane, the game's own start (placeAtAerodrome: heading hdg, the design origin at x, z, y
+  // over 0), never the live one turned (a whole-airframe rotation of a settled sim broke a floatplane up, 8 Dec). The
+  // worker passes its CORE; the page has the function itself
+  if (o.pose) {
+    const PA = (CORE && CORE.placeAtAerodrome) || (typeof placeAtAerodrome === 'function' ? placeAtAerodrome : null);
+    if (!PA) return null;
+    sim.reset(0); PA(sim, { hdg: +o.pose.hdg || 0, spawn: [+o.pose.x || 0, +o.pose.z || 0], elev: +o.pose.y || 0 });
+    return sim.cgPos();
+  }
   const p = sim.p, v = sim.v, n = sim.n;
   if (o.turn) {
     const c0 = sim.cgPos(), ct = Math.cos(o.turn), sn = Math.sin(o.turn);
@@ -1041,7 +1050,7 @@ function simHostBody(CORE, SH, port) {
         case 'pause': stopClock(); if (H) publish(0, 0); return;
         // G1096: a rig's placement - at once, at this step boundary (lockstep: after every step the page posted; real
         // time: between two turns), the snapshot published, then the word the page's promise waits for
-        case 'place': { const cg = H ? SH.simHostPlace(H.sim, m) : null; if (H) publish(0, 0); post({ kind: 'placed', id: m.id, cg }); return; }
+        case 'place': { const cg = H ? SH.simHostPlace(H.sim, m, CORE) : null; if (H) publish(0, 0); post({ kind: 'placed', id: m.id, cg }); return; }
         case 'rate': rate = m.x > 0 ? m.x : 1; if (running) anchor(); return;
         case 'steps': {
           // LOCKSTEP: exactly n steps now, a snapshot after each (`every`) or after the last. `dayBatch` (G815, the

@@ -5,8 +5,8 @@
 //      preset with the site's P - length, width, freeboard, the fingers where buildFloat lays them (tools/_marine_gen.js)
 //   2. the mooring station lies on the open flank, room for an aeroplane between the float's end and the -z finger
 //   3. the cargo stands on the deck, off the passengers' lane; every cargo and luggage key is a prop the page carries
-//   4. the place hook turns as the placement does (sim_host.js simHostPlace `turn` = placeAtAerodrome's rotation sense),
-//      and the worker's link passes it on
+//   4. the mooring is a POSE (simHostPlace `pose`: a reset sim placed by the core's placeAtAerodrome, the worker's CORE),
+//      never a live aeroplane turned; the `turn` (kept for the rigs) in placeAtAerodrome's sense; the link passes both on
 //   5. the page wires it: the roll-out starts the scene before the crowd, the frame ticks it, the garage clears it
 // node tools/_scenes_check.js
 'use strict';
@@ -92,7 +92,7 @@ const keys = new Set(D.cargo.map(c => c[0]).concat(D.luggage.map(c => c[0]), (ap
 const missing = [...keys].filter(k => !packs.some(t => t.includes('"' + k + '"') || t.includes("'" + k + "'")));
 yes(!missing.length, 'every cargo and luggage key is in a prop pack the page carries (' + (missing.join(', ') || keys.size + ' keys') + ')');
 
-console.log('4. the turn');
+console.log('4. the placement: a pose for the mooring (the turn kept for the rigs)');
 const SH = read('src/viewer/sim_host.js'), a = SH.indexOf('function simHostPlace('), b = SH.indexOf('\n}\n', a);
 const place = Function(SH.slice(a, b + 2) + '\nreturn simHostPlace;')();
 const fake = () => { const p = new Float64Array([1, 0, 0, -1, 0, 0, 0, 0, 2]), v = new Float64Array([1, 0, 0, 1, 0, 0, 1, 0, 0]);
@@ -108,6 +108,22 @@ yes(Math.abs(s1.v[0] - Math.cos(th)) < 1e-9 && Math.abs(s1.v[2] + Math.sin(th)) 
 const s3 = fake(); place(s3, { at: [5, null, 5] }); const c3 = s3.cgPos();
 yes(Math.abs(c3[0] - 5) < 1e-9 && Math.abs(c3[2] - 5) < 1e-9 && Math.abs(s3.p[0] - 1 - (5 - c1[0])) < 1e-9, 'with no turn it moves as before (the CG to (5, ., 5))');
 yes(/cmd: 'place'[^\n]*turn: \+o\.turn/.test(read('src/viewer/sim_link.js')), 'the worker\'s link passes `turn` on');
+// (8 Dec) THE MOORING IS A POSE, NOT A TURN: a whole-airframe rotation of a settled sim broke the floatplane up (the first
+// two drafts; headless, the Twin busher turned 2.6 rad: 560 members in 2 s). `pose` resets the sim and places it by the
+// game's own start (placeAtAerodrome: heading hdg - the nose along (cos hdg, sin hdg), read off the core 8 Dec - the
+// design origin at x, z, y up); the worker hands its CORE in, the page has the function
+{
+  const calls = [], s4 = fake(); let resets = 0;
+  s4.reset = () => { resets++; };
+  const cg4 = place(s4, { pose: { hdg: 0.4, x: 7, z: -3, y: 0.25 } }, { placeAtAerodrome: (sim, a) => calls.push(a) });
+  yes(resets === 1 && calls.length === 1 && calls[0].hdg === 0.4 && calls[0].spawn[0] === 7 && calls[0].spawn[1] === -3 && calls[0].elev === 0.25 && Array.isArray(cg4),
+    'simHostPlace { pose } resets the sim and places it by the core\'s placeAtAerodrome (hdg, spawn x z, elev y): ' + JSON.stringify(calls[0] || null));
+  yes(/case 'place': \{ const cg = H \? SH\.simHostPlace\(H\.sim, m, CORE\)/.test(SH), 'the worker hands its CORE to the placement');
+  yes(/cmd: 'place'[^\n]*pose: o\.pose \|\| null/.test(read('src/viewer/sim_link.js')), 'the worker\'s link passes `pose` on');
+  const m0 = app.indexOf('function sceneMoor()'), m1 = app.indexOf('\n  }\n', m0), moor = m0 >= 0 ? app.slice(m0, m1) : '';
+  yes(moor && /scenePlace\(\{ pose: P0 \}\)/.test(moor) && /scenePlace\(\{ pose: \{ hdg/.test(moor) && !/turn/.test(moor.replace(/\/\/[^\n]*/g, '')),
+    'the dock scene moors by pose twice (to measure the reach, then alongside) and never turns a live aeroplane');
+}
 
 console.log('5. the page');
 yes(/if \(!sceneStart\(\)\) crowdStart\(\);/.test(app), 'the roll-out starts the scene, the crowd only without one');

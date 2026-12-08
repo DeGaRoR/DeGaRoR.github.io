@@ -14204,29 +14204,35 @@
   function sceneMoor() {
     const D = scDock;
     sceneEngineOff();
-    const ax = sim.axes()[0], f0 = [-ax[0], -ax[2]], f0l = Math.hypot(f0[0], f0[1]) || 1;
     const u = [scC, -scS];                                   // the float's +x, world
     const n = [-scS, -scC];                                  // its open flank's outward normal (local -z), world
     const dr = sceneDoor();
-    // which way along: the door must face the float (out = -n). A turn keeps the door's side about the nose (the sign of
-    // fwd x out), so the heading is u when u x (-n) has that sign, else -u
+    // which way along: the door must face the float (out = -n). The door's side about the nose (the sign of fwd x out) is
+    // the airframe's own, so the heading is u when u x (-n) has that sign, else -u
     let want = u;
     if (dr) {
       const sDoor = dr.fwd[0] * dr.out[1] - dr.fwd[1] * dr.out[0], sU = u[0] * (-n[1]) - u[1] * (-n[0]);
       if (sDoor * sU < 0) want = [-u[0], -u[1]];
     }
-    const turn = -(Math.atan2(want[1], want[0]) - Math.atan2(f0[1] / f0l, f0[0] / f0l));
-    const at0 = scToW(D.moorX, -D.W / 2 - 3);
-    return scenePlace({ turn, at: [at0[0], null, at0[1]], zeroV: true }).then(() => {
-      // the reach toward the float of every node under the deck's height + 1 m (the floats, the hull, a low wing's tip)
-      const p = sim.p, N = sim.n, wY = scWater(at0[0], at0[1]);
+    // (8 Dec) A FRESH AEROPLANE AT THE MOORING'S HEADING, not the settled one turned: a whole-airframe rotation of a live,
+    // settled sim broke the floatplane up (the first two drafts; headless, the Twin busher turned 2.6 rad: 560 members
+    // broken in 2 s). The game's own start pose (placeAtAerodrome: a strip's heading, the nose along (cos hdg, sin hdg)) on
+    // a reset sim at the water there, placed twice: once to read how far its floats reach toward the float, once 'clear'
+    // off the flank by that reach
+    const hdg = Math.atan2(want[1], want[0]);
+    const w0 = scToW(D.moorX, -D.W / 2 - 3), P0 = { hdg, x: w0[0], z: w0[1], y: scWater(w0[0], w0[1]) };
+    return scenePlace({ pose: P0 }).then(() => {
+      sceneEngineOff();
+      // the CG against the spawn (a pose places the design origin, the CG stands off it) and the reach toward the float of
+      // every node under the deck's height + 1 m (the floats, the hull, a low wing's tip)
+      const p = sim.p, N = sim.n, c = sim.cgPos(), off = [c[0] - P0.x, c[2] - P0.z];
       let reach = -Infinity;
-      for (let i = 0; i < N; i++) { if (p[i * 3 + 1] > wY + D.freeboard + 1.0) continue;
+      for (let i = 0; i < N; i++) { if (p[i * 3 + 1] > P0.y + D.freeboard + 1.0) continue;
         const l = scToL(p[i * 3], p[i * 3 + 2]); reach = Math.max(reach, l[1]); }
-      const dz = Number.isFinite(reach) ? (-D.W / 2 - D.clear) - reach : 0;   // local z to add (toward +z: the float)
-      const at1 = scToW(D.moorX, -D.W / 2 - 3 + dz);
+      const cl = scToL(c[0], c[2]), dz = Number.isFinite(reach) ? (-D.W / 2 - D.clear) - reach : 0;
+      const at1 = scToW(D.moorX, cl[1] + dz);
       SCN.moor = { at: [at1[0], 0, at1[1]] };
-      return scenePlace({ at: [at1[0], null, at1[1]], zeroV: true });
+      return scenePlace({ pose: { hdg, x: at1[0] - off[0], z: at1[1] - off[1], y: P0.y } }).then(() => { sceneEngineOff(); });
     });
   }
   // DRESS: the cargo, the luggage by the door, then the walk
