@@ -3009,6 +3009,9 @@
   const SKIN_GAINS = [1, 4];
   const LINK_TAU = 0.15;   // s per pole, two poles; 0 -> raw ctl on the surfaces
   let model = null, skinMode = 0;
+  // WS-260 (-29): who last wrote the shared skin block (footwell, holes, cabin, weather sources) - 'flown' (buildModel)
+  // or 'editor' (put back by applyStand under the cage); `flown` re-writes the flown model's share
+  const BLOCK = { owner: null, flown: null };
   // transparent-pass determinism (r128): gauge covers paint before cabin glass
   const RENDER_ORDER = { covers: 1, glass: 2 };
   // THE AEROPLANE'S GLASS SORTS ABOVE THE GROUND IT FLIES OVER (the user:
@@ -3714,11 +3717,17 @@
         lamps.push({ mesh, key: mats[name].lamp || mats[name].lampCup,
                      kind: mats[name].lamp ? 'lens' : 'cup', k: mats[name].lampK || 1 });   // G468: the socket at a third
     }
+    // WS-260 (-29): THE FLOWN MODEL'S SHARE OF THE SHARED BLOCK, kept as a call. The block is one for the whole page and
+    // in each model's OWN frame; in the shed every spec commit builds this model behind the editor's cage (apply ->
+    // setAircraft), and its numbers - the Cub's footwell and weather sources ~13 cm off the editor's in z - stayed on
+    // the editor's skin until the crew layer's next build. applyStand puts back the block of whichever stands
+    // (blockFor below): this one for the mesh (the roll-out, its shot), the editor's under the cage
+    const cabinCov = (typeof AEROSKIN !== 'undefined' && AEROSKIN.aeroCabinCoverage)
+      ? AEROSKIN.aeroCabinCoverage(Object.keys(mats).some(k => mats[k] && mats[k].fin === 'glass'), curDef && curDef.spec) : null;
+    const flownBlock = () => {
     // THE CABIN'S DARKNESS FOLLOWS THE GLAZING (G206.1), as in the editor
     if (typeof AEROSKIN !== 'undefined' && AEROSKIN.aeroSetCabin)
-      AEROSKIN.aeroSetCabin(THREE, {
-        coverage: AEROSKIN.aeroCabinCoverage(Object.keys(mats).some(k => mats[k] && mats[k].fin === 'glass'),
-                                             curDef && curDef.spec) });   // WS-039: an open frame is not darkened
+      AEROSKIN.aeroSetCabin(THREE, { coverage: cabinCov });   // WS-039: an open frame is not darkened
     // ...AND THE FOOTWELL'S (G272): the box the crew layer measured, in this
     // aeroplane's own frame through the join; an aeroplane without a dash
     // (or a payload from before it) has none
@@ -3734,6 +3743,9 @@
       // pivot: the flown build's wheels and propeller are groups re-centred on
       // their axles, so a turning part's object space is its own frame
       AEROWX.aeroWxSetSources(THREE, Object.assign({ pivot: 1 }, data.weather || {}));
+    };
+    flownBlock();
+    BLOCK.flown = flownBlock; BLOCK.owner = 'flown';
     // G55 MOVING PARTS (cage visual): each wheel is its own group pivoted
     // at its AXLE and ridden on its axle NODE at pose time — suspension
     // travel is the physics showing through, not an animation. The prop
@@ -18303,6 +18315,17 @@
       if (proxy && proxy.mesh) proxy.mesh.visible = false;
       if (lines) lines.visible = false;
       if (pts) pts.visible = false;
+    }
+    // WS-260 (-29): ...AND THE SHARED SKIN BLOCK FOLLOWS IT. Each model writes the block in its own frame; a commit in the
+    // shed built the flown model behind the cage and left its footwell and weather sources on the editor's skin (the
+    // Cub: ~13 cm off in z) until the crew layer built again. The one that stands wears its own: the editor's put back
+    // (CAGE_UI.republish, G2227's door) under the cage, the flown model's for the mesh (the roll-out, its shot)
+    if (showCage && !STAND_EMPTY) {
+      if (BLOCK.owner !== 'editor' && window.CAGE_UI && typeof window.CAGE_UI.republish === 'function') {
+        try { window.CAGE_UI.republish(); BLOCK.owner = 'editor'; } catch (e) { console.error('stand: the editor\'s block', e); }
+      }
+    } else if (!showCage && BLOCK.owner === 'editor' && BLOCK.flown) {
+      try { BLOCK.flown(); BLOCK.owner = 'flown'; } catch (e) { console.error('stand: the flown block', e); }
     }
     // the instruments follow whichever aeroplane is standing
     if (typeof placeIndicators === 'function') placeIndicators();
