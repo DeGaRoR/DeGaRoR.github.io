@@ -1,0 +1,9 @@
+job mapreds-nv-1
+ref claude/mapreds-nv-wip -> 34b650848fb64c489799f7473428a52458b11f99
+start 2026-12-08T00:53:14Z
+nproc 4
+build 1
+cwd /workspace/wt-job-mapreds-nv-1
+cmd:
+cd flyDiy && node tools/build.js && node tools/premises_cook.js --island jolene && node tools/city_cook.js --island jolene && node tools/map_bake.js && node tools/fleet_spots.js --cook && git add -A src media tools/fixtures && git commit -m "MAPREDS-nv (baked): premises, city inputs, the map, the fleet's spots - recooked on a43's new edge" ; node tools/build.js && git add index.html dev.html sw.js version.json tools/flight_core.js && git commit -m "MAPREDS-nv (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js" ; cd .. && node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=<nproc-1> --only=TAKEOFF,PREMCOOK,CITYCOOK,MAPBAKE,TAXICLEAR,WORLD,PREMISES,BUILT,COMMITHYGIENE
+end 2026-12-08T01:16:55Z

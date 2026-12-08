@@ -1,0 +1,11 @@
+TAKEOFF FAIL | FAIL turn-around (cub, East Point): never off the strip — 22.1 s, -5.7 m past an end
+TAXICLEAR FAIL (3/4 shards: FAIL (1) FAIL (1) FAIL (2)) | FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 6.33 m (billboard ob:tw_g_launch), driven 2.09 m (prop tw_s_summit/pilothut#bin_metal2))
+MAPBAKE PASS
+COMMITHYGIENE PASS
+PREMISES FAIL (4) | ! 14a island_jolene has no issues — terrain a44~t and tw_t_platform: two flattens at different levels overlap
+PREMCOOK PASS
+CITYCOOK PASS
+WORLD PASS
+BUILT PASS
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-08T01:16:55Z

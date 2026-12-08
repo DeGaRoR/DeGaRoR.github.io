@@ -1,0 +1,413 @@
+=== node flyDiy/tools/build.js
+tools/flight_core.js (5161.6 KB), index.html (20455.2 KB), dev.html (151.0 KB), career_core.04abe504.js (679.7 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build acc88bafa3a5 (487 named inputs), 2279 ms
+=== build exit=0
+=== CMD 2026-12-08T00:53:16Z: cd flyDiy && node tools/build.js && node tools/premises_cook.js --island jolene && node tools/city_cook.js --island jolene && node tools/map_bake.js && node tools/fleet_spots.js --cook && git add -A src media tools/fixtures && git commit -m "MAPREDS-nv (baked): premises, city inputs, the map, the fleet's spots - recooked on a43's new edge" ; node tools/build.js && git add index.html dev.html sw.js version.json tools/flight_core.js && git commit -m "MAPREDS-nv (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js" ; cd .. && node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=TAKEOFF,PREMCOOK,CITYCOOK,MAPBAKE,TAXICLEAR,WORLD,PREMISES,BUILT,COMMITHYGIENE
+tools/flight_core.js (5161.6 KB), index.html (20455.2 KB), dev.html (151.0 KB), career_core.04abe504.js (679.7 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build acc88bafa3a5 (487 named inputs), 2252 ms
+premises_cook: island jolene
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+  default  places: 502 things in 67 cells, 1822.2 KB raw -> 279.6 KB gz, cooked in 15202 ms, hash f965aca66095fe96
+           (not cooked: 56 lot patches, 24.9 MB of mesh arrays - C2c re-makes them from the plans)
+  default  compose 6107 ms, 177 modifiers; raster 36259 tiles (56958723 nodes) in 579 cells within reach of HOME:stand
+           baked 36736 ms, 456.55 MB raw, worst |cooked - baked| 0.0331 mm at 600 m
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+  town     places: 990 things in 97 cells, 6792.3 KB raw -> 1072.1 KB gz, cooked in 89591 ms, hash 01b017bd33a7bbb3
+           (not cooked: 472 lot patches, 226.7 MB of mesh arrays - C2c re-makes them from the plans)
+  town     compose 11128 ms, 250 modifiers; raster 40288 tiles (71384416 nodes) in 604 cells within reach of HOME:stand
+           baked 42119 ms, 572.05 MB raw, worst |cooked - baked| 0.0331 mm at 600 m
+  ---
+  places default: 67 cells, 1822.2 KB raw -> 279.6 KB
+  places town: 97 cells, 6792.3 KB raw -> 1072.1 KB
+  raster: 779 cells (default 579, town 604), raw 681.10 MB -> ship 105.98 MB
+  raster fetched by a default page: 579 cells, raw 456.55 MB -> ship 73.29 MB
+  raster fetched by a town page: 604 cells, raw 572.05 MB -> ship 87.36 MB
+  manifest: src/core/premises_packs.json
+
+next: node tools/_premcook_check.js && node tools/_media_check.js
+city_cook: island jolene
+  metlakatla: 13 cells of 512 m, 383 plots (383 kit (0 assigned here), 0 unique), 440 kit rows (outbuildings: 57 the table's, 0 placed, 0 table rows not planned), 63 uniques, 42 objects, 3781 props (106 keys)
+    far: 6458 tris / 12306 verts, at most 1770 tris a cell, 1 draw a cell; 1495.0 KB raw -> 704.8 KB gz; hash da3c67a705f24d74
+    lots: 36120 rows (post 14962, bay 13448, gate 381, gatepost 762, ground 4514, old 2053); fences 41316 of 41316 m; the lot kit 27 pieces, 107.5 KB raw -> 34.9 KB gz
+  cooked in 13.3 s
+  manifest: src/core/city_packs.json
+
+next: node tools/run_gates.js --only=CITYCOOK,MEDIA --no-build
+map_bake: 2167 x 2834 px at 12 m/px, 135 colours, 699 KB, 28 runways, 9 plots, 18 hotspots, 5 places; the infra 129 roads, 16 zones, 429 houses, 182 site items, 1 link, 5 labels: 83.0 KB (22.3 KB gzipped); the painting 2167 x 2834, 915 KB; 18809 ms
+wrote media/map/jolene_map.0d8fd008.png, media/map/jolene_art.1b6f317e.jpg, media/map/jolene_proj.ef71605a.json, src/viewer/map_pack.js
+w2        12 spots aaaaaaaaaaaa  refused {"field":12,"runway":30,"solid":0,"route":0,"flat":9,"water":0,"overlap":14,"plot":0}
+    apron:22:75            (921.1, -903.8) ry -0.158  box 8.00 x 2.10 / 7.10
+    apron:22:255           (964.5, -896.8) ry 2.983  box 8.00 x 2.10 / 7.10
+    apron:34:60            (909.0, -896.8) ry 0.104  box 8.00 x 2.10 / 7.10
+    apron:34:225           (974.6, -912.4) ry -2.776  box 8.00 x 2.10 / 7.10
+    apron:34:270           (973.9, -886.4) ry 2.722  box 8.00 x 2.10 / 7.10
+    apron:34:315           (955.0, -868.5) ry 1.936  box 8.00 x 2.10 / 7.10
+    apron:46:60            (897.1, -895.5) ry 0.104  box 8.00 x 2.10 / 7.10
+    apron:46:90            (900.8, -919.0) ry -0.420  box 8.00 x 2.10 / 7.10
+    apron:46:240           (988.6, -905.0) ry -3.038  box 8.00 x 2.10 / 7.10
+    apron:46:270           (984.8, -881.5) ry 2.722  box 8.00 x 2.10 / 7.10
+    apron:46:300           (969.8, -863.0) ry 2.198  box 8.00 x 2.10 / 7.10
+    apron:58:60            (885.1, -894.3) ry 0.104  box 8.00 x 2.10 / 7.10
+xw_rough   0 spots               refused {"stage":1}
+HOME      12 spots saaaaaaaaaaa  refused {"field":1,"runway":0,"solid":37,"route":25,"flat":0,"water":0,"overlap":7,"plot":5}
+    stand:af_m_park:1      (-47.5, 733.4) ry -2.286  box 8.00 x 2.10 / 7.10
+    apron:22:15            (-139.8, 635.8) ry 2.164  box 8.00 x 2.10 / 7.10
+    apron:34:0             (-126.4, 639.9) ry 2.426  box 8.00 x 2.10 / 7.10
+    apron:34:270           (-129.8, 591.9) ry -2.286  box 8.00 x 2.10 / 7.10
+    apron:46:0             (-117.4, 647.7) ry 2.426  box 8.00 x 2.10 / 7.10
+    apron:46:45            (-148.9, 663.4) ry 1.641  box 8.00 x 2.10 / 7.10
+    apron:46:195           (-177.8, 579.4) ry -0.977  box 8.00 x 2.10 / 7.10
+    apron:46:270           (-121.9, 582.8) ry -2.286  box 8.00 x 2.10 / 7.10
+    apron:46:300           (-108.6, 602.6) ry -2.810  box 8.00 x 2.10 / 7.10
+    apron:58:0             (-108.3, 655.6) ry 2.426  box 8.00 x 2.10 / 7.10
+    apron:58:60            (-163.1, 674.5) ry 1.379  box 8.00 x 2.10 / 7.10
+    apron:58:120           (-206.9, 636.4) ry 0.332  box 8.00 x 2.10 / 7.10
+w3        12 spots aaaaaaaaaaaa  refused {"field":0,"runway":16,"solid":18,"route":7,"flat":5,"water":0,"overlap":15,"plot":0}
+    apron:22:0             (-702.3, -2375.4) ry 0.262  box 8.00 x 2.10 / 7.10
+    apron:22:150           (-665.5, -2396.7) ry -2.356  box 8.00 x 2.10 / 7.10
+    apron:22:300           (-686.8, -2359.9) ry 1.309  box 8.00 x 2.10 / 7.10
+    apron:34:0             (-713.9, -2372.3) ry 0.262  box 8.00 x 2.10 / 7.10
+    apron:34:165           (-651.6, -2398.1) ry -2.618  box 8.00 x 2.10 / 7.10
+    apron:34:210           (-648.2, -2372.3) ry 2.880  box 8.00 x 2.10 / 7.10
+    apron:34:285           (-681.1, -2347.1) ry 1.571  box 8.00 x 2.10 / 7.10
+    apron:46:0             (-725.5, -2369.2) ry 0.262  box 8.00 x 2.10 / 7.10
+    apron:46:255           (-658.1, -2341.3) ry 2.094  box 8.00 x 2.10 / 7.10
+    apron:46:285           (-681.1, -2335.1) ry 1.571  box 8.00 x 2.10 / 7.10
+    apron:46:330           (-713.6, -2348.6) ry 0.785  box 8.00 x 2.10 / 7.10
+    apron:58:0             (-737.1, -2366.1) ry 0.262  box 8.00 x 2.10 / 7.10
+SEA       12 spots rrrrrrrrrrrr  refused {"field":0,"runway":0,"solid":0,"route":0,"flat":0,"water":0,"overlap":1,"plot":0}
+    ring:L0:0              (902.3, -3197.1) ry -2.339  box 8.00 x 2.10 / 7.10
+    ring:L0:1              (889.7, -3209.2) ry -2.339  box 8.00 x 2.10 / 7.10
+    ring:L0:2              (877.1, -3221.4) ry -2.339  box 8.00 x 2.10 / 7.10
+    ring:L0:3              (864.5, -3233.5) ry -2.339  box 8.00 x 2.10 / 7.10
+    ring:L0:4              (851.9, -3245.7) ry -2.339  box 8.00 x 2.10 / 7.10
+    ring:L0:5              (839.3, -3257.8) ry -2.339  box 8.00 x 2.10 / 7.10
+    ring:L0:6              (826.7, -3270.0) ry -2.339  box 8.00 x 2.10 / 7.10
+    ring:L0:7              (814.2, -3282.2) ry -2.339  box 8.00 x 2.10 / 7.10
+    ring:L0:9              (789.0, -3306.5) ry -2.339  box 8.00 x 2.10 / 7.10
+    ring:L0:10             (776.4, -3318.6) ry -2.339  box 8.00 x 2.10 / 7.10
+    ring:L0:11             (763.8, -3330.8) ry -2.339  box 8.00 x 2.10 / 7.10
+    ring:L0:12             (751.2, -3342.9) ry -2.339  box 8.00 x 2.10 / 7.10
+mk_sea    12 spots rrrrrrrrrrrr  refused {"field":0,"runway":0,"solid":0,"route":0,"flat":0,"water":0,"overlap":6,"plot":0}
+    ring:L0:0              (-4434.4, -8870.2) ry 2.391  box 8.00 x 2.10 / 7.10
+    ring:L0:1              (-4422.5, -8883.0) ry 2.391  box 8.00 x 2.10 / 7.10
+    ring:L0:3              (-4398.6, -8908.6) ry 2.391  box 8.00 x 2.10 / 7.10
+    ring:L0:4              (-4386.7, -8921.4) ry 2.391  box 8.00 x 2.10 / 7.10
+    ring:L0:6              (-4362.8, -8947.0) ry 2.391  box 8.00 x 2.10 / 7.10
+    ring:L0:7              (-4350.9, -8959.8) ry 2.391  box 8.00 x 2.10 / 7.10
+    ring:L0:9              (-4327.0, -8985.4) ry 2.391  box 8.00 x 2.10 / 7.10
+    ring:L0:10             (-4315.1, -8998.2) ry 2.391  box 8.00 x 2.10 / 7.10
+    ring:L0:12             (-4291.2, -9023.8) ry 2.391  box 8.00 x 2.10 / 7.10
+    ring:L0:14             (-4267.3, -9049.4) ry 2.391  box 8.00 x 2.10 / 7.10
+    ring:L0:15             (-4255.4, -9062.2) ry 2.391  box 8.00 x 2.10 / 7.10
+    ring:L0:17             (-4231.5, -9087.8) ry 2.391  box 8.00 x 2.10 / 7.10
+mn_strip   0 spots               refused {"field":0,"runway":33,"solid":12,"route":0,"flat":115,"water":0,"overlap":0,"plot":0}
+nv_strip   3 spots aaa           refused {"field":0,"runway":26,"solid":1,"route":0,"flat":110,"water":0,"overlap":0,"plot":0}
+    apron:34:300           (10086.9, -11695.7) ry 2.356  box 8.00 x 2.10 / 7.10
+    apron:46:345           (10062.9, -11673.8) ry 1.571  box 8.00 x 2.10 / 7.10
+    apron:58:105           (10012.6, -11748.8) ry -0.524  box 8.00 x 2.10 / 7.10
+tw_ski     1 spots p             refused {"field":0,"runway":33,"solid":10,"route":1,"flat":125,"water":0,"overlap":0,"plot":0}
+    park:tw_m_park:0       (276.6, -7783.5) ry 1.047  box 8.00 x 2.10 / 7.10
+w5         7 spots rrrrrrr       refused {"field":30,"runway":34,"solid":14,"route":0,"flat":47,"water":43,"overlap":1,"plot":0}
+    ring:L0:0              (3172.3, -2819.4) ry -1.885  box 8.00 x 2.10 / 7.10
+    ring:R0:4              (3094.0, -2804.7) ry 1.257  box 8.00 x 2.10 / 7.10
+    ring:R0:6              (3060.7, -2815.5) ry 1.257  box 8.00 x 2.10 / 7.10
+    ring:R0:12             (2960.8, -2848.0) ry 1.257  box 8.00 x 2.10 / 7.10
+    ring:R0:13             (2944.2, -2853.4) ry 1.257  box 8.00 x 2.10 / 7.10
+    ring:R1:6              (3054.7, -2797.2) ry 1.257  box 8.00 x 2.10 / 7.10
+    ring:R1:13             (2938.2, -2835.1) ry 1.257  box 8.00 x 2.10 / 7.10
+w6         3 spots rrr           refused {"field":30,"runway":32,"solid":0,"route":0,"flat":106,"water":0,"overlap":1,"plot":0}
+    ring:L0:2              (-4105.6, -22126.5) ry -1.588  box 8.00 x 2.10 / 7.10
+    ring:L0:4              (-4140.6, -22127.1) ry -1.588  box 8.00 x 2.10 / 7.10
+    ring:R0:10             (-4246.2, -22093.7) ry 1.554  box 8.00 x 2.10 / 7.10
+w7        12 spots aaarrrrrrrrr  refused {"field":30,"runway":28,"solid":0,"route":0,"flat":67,"water":0,"overlap":6,"plot":0}
+    apron:46:270           (-3079.4, -23775.0) ry 1.780  box 8.00 x 2.10 / 7.10
+    apron:58:255           (-3062.6, -23768.3) ry 2.042  box 8.00 x 2.10 / 7.10
+    apron:58:285           (-3092.0, -23762.0) ry 1.518  box 8.00 x 2.10 / 7.10
+    ring:R0:2              (-3123.4, -23799.3) ry 1.780  box 8.00 x 2.10 / 7.10
+    ring:R0:7              (-3209.0, -23781.1) ry 1.780  box 8.00 x 2.10 / 7.10
+    ring:R0:13             (-3311.7, -23759.2) ry 1.780  box 8.00 x 2.10 / 7.10
+    ring:R0:14             (-3328.8, -23755.6) ry 1.780  box 8.00 x 2.10 / 7.10
+    ring:R0:16             (-3363.1, -23748.3) ry 1.780  box 8.00 x 2.10 / 7.10
+    ring:R0:17             (-3380.2, -23744.7) ry 1.780  box 8.00 x 2.10 / 7.10
+    ring:R0:19             (-3414.4, -23737.4) ry 1.780  box 8.00 x 2.10 / 7.10
+    ring:R0:21             (-3448.6, -23730.1) ry 1.780  box 8.00 x 2.10 / 7.10
+    ring:R0:22             (-3465.8, -23726.5) ry 1.780  box 8.00 x 2.10 / 7.10
+w4        12 spots aaaaaaaaaaaa  refused {"field":0,"runway":20,"solid":14,"route":0,"flat":52,"water":0,"overlap":12,"plot":0}
+    apron:22:60            (-1309.4, -17619.6) ry -1.899  box 8.00 x 2.10 / 7.10
+    apron:22:120           (-1294.9, -17603.0) ry -2.946  box 8.00 x 2.10 / 7.10
+    apron:22:270           (-1333.0, -17584.2) ry 0.719  box 8.00 x 2.10 / 7.10
+    apron:34:105           (-1286.0, -17613.7) ry -2.685  box 8.00 x 2.10 / 7.10
+    apron:34:150           (-1284.3, -17587.8) ry 2.813  box 8.00 x 2.10 / 7.10
+    apron:46:150           (-1273.0, -17583.9) ry 2.813  box 8.00 x 2.10 / 7.10
+    apron:46:180           (-1286.2, -17564.1) ry 2.290  box 8.00 x 2.10 / 7.10
+    apron:46:210           (-1307.6, -17553.6) ry 1.766  box 8.00 x 2.10 / 7.10
+    apron:58:165           (-1268.3, -17566.4) ry 2.551  box 8.00 x 2.10 / 7.10
+    apron:58:195           (-1290.9, -17546.7) ry 2.028  box 8.00 x 2.10 / 7.10
+    apron:70:180           (-1270.4, -17546.0) ry 2.290  box 8.00 x 2.10 / 7.10
+    apron:70:195           (-1285.6, -17535.9) ry 2.028  box 8.00 x 2.10 / 7.10
+w8        12 spots aaaaaaaarrrr  refused {"field":30,"runway":32,"solid":0,"route":0,"flat":42,"water":0,"overlap":10,"plot":0}
+    apron:22:75            (4237.2, -16346.0) ry 1.042  box 8.00 x 2.10 / 7.10
+    apron:22:255           (4259.4, -16384.0) ry -2.099  box 8.00 x 2.10 / 7.10
+    apron:34:45            (4248.1, -16331.0) ry 1.566  box 8.00 x 2.10 / 7.10
+    apron:34:240           (4257.2, -16397.8) ry -1.837  box 8.00 x 2.10 / 7.10
+    apron:46:30            (4260.0, -16320.5) ry 1.828  box 8.00 x 2.10 / 7.10
+    apron:46:60            (4236.2, -16320.6) ry 1.304  box 8.00 x 2.10 / 7.10
+    apron:58:30            (4263.0, -16308.9) ry 1.828  box 8.00 x 2.10 / 7.10
+    apron:70:30            (4266.1, -16297.3) ry 1.828  box 8.00 x 2.10 / 7.10
+    ring:R0:1              (4274.5, -16362.1) ry -2.361  box 8.00 x 2.10 / 7.10
+    ring:R0:2              (4286.8, -16349.7) ry -2.361  box 8.00 x 2.10 / 7.10
+    ring:R0:4              (4311.4, -16324.8) ry -2.361  box 8.00 x 2.10 / 7.10
+    ring:R0:5              (4323.8, -16312.4) ry -2.361  box 8.00 x 2.10 / 7.10
+w1         3 spots saa           refused {"field":0,"runway":48,"solid":12,"route":2,"flat":120,"water":0,"overlap":3,"plot":6}
+    stand:cab_store~d:1    (2677.2, -15879.8) ry -1.153  box 8.00 x 2.10 / 7.10
+    apron:22:165           (2656.2, -15925.4) ry -0.891  box 8.00 x 2.10 / 7.10
+    apron:70:15            (2680.9, -15839.1) ry 1.727  box 8.00 x 2.10 / 7.10
+cb_sea    12 spots rrrrrrrrrrrr  refused {"field":0,"runway":0,"solid":0,"route":0,"flat":0,"water":0,"overlap":6,"plot":0}
+    ring:L0:0              (1308.8, -18123.6) ry 1.004  box 8.00 x 2.10 / 7.10
+    ring:L0:2              (1338.3, -18104.8) ry 1.004  box 8.00 x 2.10 / 7.10
+    ring:L0:3              (1353.1, -18095.4) ry 1.004  box 8.00 x 2.10 / 7.10
+    ring:L0:5              (1382.6, -18076.6) ry 1.004  box 8.00 x 2.10 / 7.10
+    ring:L0:6              (1397.3, -18067.2) ry 1.004  box 8.00 x 2.10 / 7.10
+    ring:L0:8              (1426.9, -18048.4) ry 1.004  box 8.00 x 2.10 / 7.10
+    ring:L0:9              (1441.6, -18039.0) ry 1.004  box 8.00 x 2.10 / 7.10
+    ring:L0:11             (1471.1, -18020.2) ry 1.004  box 8.00 x 2.10 / 7.10
+    ring:L0:13             (1500.7, -18001.4) ry 1.004  box 8.00 x 2.10 / 7.10
+    ring:L0:14             (1515.4, -17992.0) ry 1.004  box 8.00 x 2.10 / 7.10
+    ring:L0:16             (1544.9, -17973.2) ry 1.004  box 8.00 x 2.10 / 7.10
+    ring:L0:17             (1559.7, -17963.8) ry 1.004  box 8.00 x 2.10 / 7.10
+mt_strip   0 spots               refused {"field":0,"runway":32,"solid":0,"route":0,"flat":120,"water":0,"overlap":0,"plot":0}
+w9        12 spots aaaaaaaaaaaa  refused {"field":21,"runway":30,"solid":0,"route":0,"flat":19,"water":0,"overlap":9,"plot":0}
+    apron:22:75            (4728.6, -20266.0) ry -1.744  box 8.00 x 2.10 / 7.10
+    apron:22:255           (4721.0, -20222.6) ry 1.397  box 8.00 x 2.10 / 7.10
+    apron:34:45            (4713.2, -20276.2) ry -1.221  box 8.00 x 2.10 / 7.10
+    apron:34:90            (4739.2, -20275.1) ry -2.006  box 8.00 x 2.10 / 7.10
+    apron:34:315           (4692.9, -20232.6) ry 0.350  box 8.00 x 2.10 / 7.10
+    apron:46:45            (4709.0, -20287.5) ry -1.221  box 8.00 x 2.10 / 7.10
+    apron:46:75            (4732.8, -20289.6) ry -1.744  box 8.00 x 2.10 / 7.10
+    apron:46:255           (4716.9, -20199.0) ry 1.397  box 8.00 x 2.10 / 7.10
+    apron:46:285           (4695.3, -20209.0) ry 0.874  box 8.00 x 2.10 / 7.10
+    apron:58:30            (4691.5, -20291.8) ry -0.959  box 8.00 x 2.10 / 7.10
+    apron:58:75            (4734.8, -20301.4) ry -1.744  box 8.00 x 2.10 / 7.10
+    apron:58:270           (4700.3, -20191.7) ry 1.135  box 8.00 x 2.10 / 7.10
+w10        0 spots               refused {"field":476,"runway":0,"solid":0,"route":0,"flat":0,"water":0,"overlap":0,"plot":0}
+w11        9 spots aaaaaaaaa     refused {"field":30,"runway":44,"solid":0,"route":0,"flat":69,"water":0,"overlap":8,"plot":0}
+    apron:34:60            (156.5, -15994.3) ry 0.657  box 8.00 x 2.10 / 7.10
+    apron:34:105           (149.7, -16019.4) ry -0.128  box 8.00 x 2.10 / 7.10
+    apron:34:240           (210.4, -16035.8) ry -2.485  box 8.00 x 2.10 / 7.10
+    apron:46:75            (141.0, -15997.4) ry 0.395  box 8.00 x 2.10 / 7.10
+    apron:46:105           (137.8, -16021.0) ry -0.128  box 8.00 x 2.10 / 7.10
+    apron:58:105           (125.9, -16022.5) ry -0.128  box 8.00 x 2.10 / 7.10
+    apron:58:285           (241.0, -16007.6) ry 3.013  box 8.00 x 2.10 / 7.10
+    apron:70:90            (114.1, -16005.8) ry 0.133  box 8.00 x 2.10 / 7.10
+    apron:70:105           (114.0, -16024.0) ry -0.128  box 8.00 x 2.10 / 7.10
+w12        0 spots               refused {"field":30,"runway":34,"solid":0,"route":0,"flat":116,"water":0,"overlap":0,"plot":0}
+w13        9 spots aarrrrrrr     refused {"field":30,"runway":44,"solid":0,"route":0,"flat":94,"water":0,"overlap":7,"plot":0}
+    apron:46:285           (3157.3, -6115.0) ry -1.023  box 8.00 x 2.10 / 7.10
+    apron:58:30            (3236.9, -6092.1) ry -2.856  box 8.00 x 2.10 / 7.10
+    ring:R0:9              (3275.6, -6207.5) ry -0.761  box 8.00 x 2.10 / 7.10
+    ring:R0:11             (3299.7, -6232.9) ry -0.761  box 8.00 x 2.10 / 7.10
+    ring:R0:13             (3323.9, -6258.2) ry -0.761  box 8.00 x 2.10 / 7.10
+    ring:L0:4              (3248.0, -6113.0) ry 2.380  box 8.00 x 2.10 / 7.10
+    ring:L0:11             (3332.5, -6201.7) ry 2.380  box 8.00 x 2.10 / 7.10
+    ring:L1:11             (3346.4, -6188.4) ry 2.380  box 8.00 x 2.10 / 7.10
+    ring:L1:13             (3370.5, -6213.8) ry 2.380  box 8.00 x 2.10 / 7.10
+w14       12 spots rrrrrrrrrrrr  refused {"field":30,"runway":44,"solid":0,"route":0,"flat":70,"water":0,"overlap":6,"plot":0}
+    ring:L0:0              (-5669.0, -13196.1) ry 1.825  box 8.00 x 2.10 / 7.10
+    ring:L0:1              (-5652.1, -13200.5) ry 1.825  box 8.00 x 2.10 / 7.10
+    ring:L0:3              (-5618.2, -13209.3) ry 1.825  box 8.00 x 2.10 / 7.10
+    ring:L0:16             (-5398.0, -13266.5) ry 1.825  box 8.00 x 2.10 / 7.10
+    ring:L0:17             (-5381.1, -13270.9) ry 1.825  box 8.00 x 2.10 / 7.10
+    ring:L0:19             (-5347.2, -13279.7) ry 1.825  box 8.00 x 2.10 / 7.10
+    ring:L0:25             (-5245.6, -13306.2) ry 1.825  box 8.00 x 2.10 / 7.10
+    ring:L0:33             (-5110.1, -13341.4) ry 1.825  box 8.00 x 2.10 / 7.10
+    ring:L0:35             (-5076.2, -13350.2) ry 1.825  box 8.00 x 2.10 / 7.10
+    ring:L0:37             (-5042.3, -13359.0) ry 1.825  box 8.00 x 2.10 / 7.10
+    ring:L0:39             (-5008.4, -13367.8) ry 1.825  box 8.00 x 2.10 / 7.10
+    ring:L0:41             (-4974.6, -13376.6) ry 1.825  box 8.00 x 2.10 / 7.10
+w15        9 spots rrrrrrrrr     refused {"field":30,"runway":44,"solid":1,"route":0,"flat":205,"water":6,"overlap":1,"plot":0}
+    ring:R0:6              (467.8, -8967.0) ry -1.389  box 8.00 x 2.10 / 7.10
+    ring:R0:7              (485.0, -8970.1) ry -1.389  box 8.00 x 2.10 / 7.10
+    ring:R0:10             (536.7, -8979.6) ry -1.389  box 8.00 x 2.10 / 7.10
+    ring:R0:11             (553.9, -8982.8) ry -1.389  box 8.00 x 2.10 / 7.10
+    ring:R1:6              (464.3, -8985.9) ry -1.389  box 8.00 x 2.10 / 7.10
+    ring:R1:10             (533.2, -8998.5) ry -1.389  box 8.00 x 2.10 / 7.10
+    ring:R1:14             (602.0, -9011.1) ry -1.389  box 8.00 x 2.10 / 7.10
+    ring:R1:15             (619.3, -9014.3) ry -1.389  box 8.00 x 2.10 / 7.10
+    ring:R1:29             (860.2, -9058.5) ry -1.389  box 8.00 x 2.10 / 7.10
+w16        1 spots r             refused {"field":30,"runway":28,"solid":1,"route":0,"flat":84,"water":0,"overlap":0,"plot":0}
+    ring:R1:4              (-579.6, -17234.4) ry -2.696  box 8.00 x 2.10 / 7.10
+w17        0 spots               refused {"field":30,"runway":28,"solid":0,"route":0,"flat":98,"water":0,"overlap":0,"plot":0}
+w18       12 spots aaaaaaaaarrr  refused {"field":30,"runway":28,"solid":2,"route":0,"flat":31,"water":15,"overlap":17,"plot":0}
+    apron:22:240           (8057.1, 179.5) ry -0.105  box 8.00 x 2.10 / 7.10
+    apron:22:300           (8070.0, 161.7) ry -1.152  box 8.00 x 2.10 / 7.10
+    apron:34:240           (8045.1, 178.2) ry -0.105  box 8.00 x 2.10 / 7.10
+    apron:34:285           (8057.5, 155.3) ry -0.890  box 8.00 x 2.10 / 7.10
+    apron:46:60            (8124.7, 186.6) ry 3.036  box 8.00 x 2.10 / 7.10
+    apron:46:300           (8060.2, 139.7) ry -1.152  box 8.00 x 2.10 / 7.10
+    apron:46:330           (8083.8, 136.0) ry -1.676  box 8.00 x 2.10 / 7.10
+    apron:58:315           (8069.9, 124.5) ry -1.414  box 8.00 x 2.10 / 7.10
+    apron:70:45            (8148.1, 170.8) ry -2.985  box 8.00 x 2.10 / 7.10
+    ring:L0:1              (8101.6, 172.9) ry 2.513  box 8.00 x 2.10 / 7.10
+    ring:L0:2              (8111.9, 158.7) ry 2.513  box 8.00 x 2.10 / 7.10
+    ring:L0:4              (8132.5, 130.4) ry 2.513  box 8.00 x 2.10 / 7.10
+w19        0 spots               refused {"field":220,"runway":0,"solid":0,"route":0,"flat":0,"water":0,"overlap":0,"plot":0}
+43401 census rows, 0 failing, 1.4 s
+cooked src/viewer/fleet_spots_pack.js: w2 12, xw_rough 0, HOME 12, w3 12, SEA 12, mk_sea 12, mn_strip 0, nv_strip 3, tw_ski 1, w5 7, w6 3, w7 12, w4 12, w8 12, w1 3, cb_sea 12, mt_strip 0, w9 12, w10 0, w11 9, w12 0, w13 9, w14 12, w15 9, w16 1, w17 0, w18 12, w19 0
+[detached HEAD 5bafb2ee9] MAPREDS-nv (baked): premises, city inputs, the map, the fleet's spots - recooked on a43's new edge
+ 3 files changed, 6 insertions(+), 6 deletions(-)
+tools/flight_core.js (5161.6 KB), index.html (20455.2 KB), dev.html (151.0 KB), career_core.04abe504.js (679.7 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 1219963a1e5c (487 named inputs), 2158 ms
+[detached HEAD c1e974e9f] MAPREDS-nv (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js
+ 4 files changed, 8 insertions(+), 8 deletions(-)
+[run_gates] 0/12 jobs done · running TAKEOFF 30 s, PREMCOOK 30 s, TAXICLEAR/0 30 s
+[run_gates] 0/12 jobs done · running TAKEOFF 60 s, PREMCOOK 60 s, TAXICLEAR/0 60 s
+[run_gates] 0/12 jobs done · running TAKEOFF 90 s, PREMCOOK 90 s, TAXICLEAR/0 90 s
+[run_gates] 0/12 jobs done · running TAKEOFF 120 s, PREMCOOK 120 s, TAXICLEAR/0 120 s
+[run_gates] 0/12 jobs done · running TAKEOFF 150 s, PREMCOOK 150 s, TAXICLEAR/0 150 s
+[run_gates] 0/12 jobs done · running TAKEOFF 180 s, PREMCOOK 180 s, TAXICLEAR/0 180 s
+[run_gates] 0/12 jobs done · running TAKEOFF 210 s, PREMCOOK 210 s, TAXICLEAR/0 210 s
+[run_gates] 0/12 jobs done · running TAKEOFF 240 s, PREMCOOK 240 s, TAXICLEAR/0 240 s
+[run_gates] 0/12 jobs done · running TAKEOFF 270 s, PREMCOOK 270 s, TAXICLEAR/0 270 s
+[run_gates] 0/12 jobs done · running TAKEOFF 300 s, PREMCOOK 300 s, TAXICLEAR/0 300 s
+[run_gates] 0/12 jobs done · running TAKEOFF 330 s, PREMCOOK 330 s, TAXICLEAR/0 330 s
+[run_gates] 1/12 jobs done · running TAKEOFF 360 s, TAXICLEAR/0 360 s, TAXICLEAR/1 28 s
+[run_gates] 1/12 jobs done · running TAKEOFF 390 s, TAXICLEAR/0 390 s, TAXICLEAR/1 58 s
+=== TAKEOFF ===
+crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in 24.4 s CPU, 24.2 s wall
+THE TECHNIQUE (pilot_one_trace: Vr, Vlof, the lift-offs, the pitch rate, the run)
+  cub    wheels Vs 16.0 Vr 16.2 Vlof 17.4 (1.09 Vs)  lifts 1 (first at 17.4)  touch-after 0  qMax -2.5 deg/s  run 106 m  to 15 m 306 m
+  jodel  wheels Vs 19.0 Vr 18.8 Vlof 20.7 (1.09 Vs)  lifts 1 (first at 20.7)  touch-after 0  qMax -2.7 deg/s  run 178 m  to 15 m 504 m
+  c172   wheels Vs 25.8 Vr 26.1 Vlof 28.3 (1.10 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax -4.7 deg/s  run 296 m  to 15 m 704 m
+  wip    water  Vs 24.4 Vr 24.7 Vlof 28.3 (1.16 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax 9.1 deg/s  run 355 m  to 15 m 520 m
+  ultraf water  Vs 16.1 Vr 16.3 Vlof 20.3 (1.26 Vs)  lifts 1 (first at 20.3)  touch-after 0  qMax 10.2 deg/s  run 76 m  to 15 m 173 m
+  twinf  water  Vs 18.4 Vr 18.9 Vlof 30.5 (1.66 Vs)  lifts 1 (first at 30.5)  touch-after 0  qMax 7.3 deg/s  run 238 m  to 15 m 365 m
+  c172f  water  Vs 27.4 Vr - Vlof - (0.00 Vs)  lifts 0 (first at -)  touch-after 0  qMax 1.3 deg/s  run - m  to 15 m - m  ABORT rejected-takeoff
+THE TURN-AROUND (pilot_one_turnaround: the Cub at East Point, 150 x 12 m, stopped 20 m from the closed end)
+  roll at 22.1 s; max |cross| 1.9 m, past an end -5.7 m, off the surface 22.1 s; LIFTOFF (airborne); backtrack,pivot,committed-takeoff
+  FAIL turn-around (cub, East Point): never off the strip — 22.1 s, -5.7 m past an end
+GATE TAKEOFF: FAIL
+(exit code 1)
+[run_gates] 3/12 jobs done · running TAXICLEAR/0 420 s, TAXICLEAR/2 27 s, TAXICLEAR/3 12 s
+[run_gates] 3/12 jobs done · running TAXICLEAR/0 450 s, TAXICLEAR/2 57 s, TAXICLEAR/3 42 s
+[run_gates] 4/12 jobs done · running TAXICLEAR/0 480 s, TAXICLEAR/2 87 s, MAPBAKE 25 s
+[run_gates] 6/12 jobs done · running TAXICLEAR/0 510 s, TAXICLEAR/2 117 s, PREMISES 11 s
+[run_gates] 6/12 jobs done · running TAXICLEAR/0 540 s, TAXICLEAR/2 147 s, PREMISES 41 s
+[run_gates] 7/12 jobs done · running TAXICLEAR/0 570 s, TAXICLEAR/2 177 s, WORLD 13 s
+[run_gates] 10/12 jobs done · running TAXICLEAR/0 600 s, TAXICLEAR/2 207 s
+[run_gates] 10/12 jobs done · running TAXICLEAR/0 631 s, TAXICLEAR/2 237 s
+[run_gates] 10/12 jobs done · running TAXICLEAR/0 661 s, TAXICLEAR/2 267 s
+[run_gates] 10/12 jobs done · running TAXICLEAR/0 691 s, TAXICLEAR/2 297 s
+[run_gates] 10/12 jobs done · running TAXICLEAR/0 721 s, TAXICLEAR/2 327 s
+[run_gates] 10/12 jobs done · running TAXICLEAR/0 751 s, TAXICLEAR/2 357 s
+[run_gates] 10/12 jobs done · running TAXICLEAR/0 781 s, TAXICLEAR/2 387 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 811 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 841 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 871 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 901 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 931 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 961 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 991 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 1021 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 1051 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 1081 s
+=== TAXICLEAR ===
+--- shard 0/4 (1100.1 s) ---
+stock build     span 10.0 m: flown, nearest wing to a parked footprint 110.43 m (o1 at (-152.2, 618.4) in TAXI)
+  Cessna 172 (F-HCSN) span 11.0 m: flown, nearest wing to a parked footprint 109.87 m (o1 at (-152.2, 618.7) in TAXI)
+  Jolene: 444 stand / parked / route rows, Jumbo Mine Street's tightest 0.32 m over its need
+  KNOWN 9 Cessna 172 (F-HCSN) from the mill: tried, rejected on the roll - will not reach Vr: 1.44 m/s^2 needs 198 m more, 158 m left
+  Cessna 172 (F-HCSN) span 11.0 m from the mill: NOT airborne at 360 s, the wing 2.67 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  the user's Cub  span 10.7 m from the mill: airborne at 50 s, the wing 2.63 m off the nearest footprint (item mn_s_mine/clinic at (7255.5, -15353.3) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  the Jodel       span 8.3 m from the mill: airborne at 96 s, the wing 4.03 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  10 the fleet's spots: w2 12 (aaaaaaaaaaaa), xw_rough 0 (), HOME 12 (saaaaaaaaaaa), w3 12 (aaaaaaaaaaaa), SEA 12 (rrrrrrrrrrrr), mk_sea 12 (rrrrrrrrrrrr), mn_strip 0 (), nv_strip 3 (aaa), tw_ski 1 (p), w5 7 (rrrrrrr), w6 3 (rrr), w7 12 (aaarrrrrrrrr), w4 12 (aaaaaaaaaaaa), w8 12 (aaaaaaaarrrr), w1 3 (saa), cb_sea 12 (rrrrrrrrrrrr), mt_strip 0 (), w9 12 (aaaaaaaaaaaa), w10 0 (), w11 9 (aaaaaaaaa), w12 0 (), w13 9 (aarrrrrrr), w14 12 (rrrrrrrrrrrr), w15 9 (rrrrrrrrr), w16 1 (r), w17 0 (), w18 12 (aaaaaaaaarrr), w19 0 (); 43401 rows in 1.5 s
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 6.33 m (billboard ob:tw_g_launch), driven 2.09 m (prop tw_s_summit/pilothut#bin_metal2))
+  11c the Cessna 172 (F-HCSN) from Jumbo Mine's street 45 m from its south end: NOT airborne at 150 s, the wing 3.07 m off (item mn_s_mine/mill at (7254.6, -15384.1) in ABORT, t 83 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 0/4] in 212 s
+  12 the plots: 7 censused, 3 with a way of their own
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 0/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 1/4 (60.8 s) ---
+11a w7 the user's Cub: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the user's Cub   304 turn-around plans, the tightest 3.69 m over its need (HOME end1 -15 m the user's Cub)
+  11c the user's Cub   from the altiport apron after the slope roll-on: airborne at 50 s, the wing 4.93 m off (billboard ob:tw_g_launch at (315.4, -7807.3) in ROLL, t 38 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.6, -7868.6) in TAXI, t 5 s), crashed false)
+  11 the turn-around [shard 1/4] in 54 s
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 1/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 2/4 (400.7 s) ---
+11a w7 the Jodel: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the Jodel        304 turn-around plans, the tightest 4.89 m over its need (HOME end1 -15 m the Jodel)
+  11c the Cessna 172 (F-HCSN) declines East Point (strip-too-short: East Point Clearing has 150 m of strip for a 242 m landing run (and a 407 m take-off) - not going there) - flown to 02/20
+  FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: the altiport (280 m) too short for it from where it lines up - the take-off rejected, said, and stopped on the strip  (no rejection said | LINEUP>STOP>HOLD>ROLL>LIFTOFF, stopped -136.3 m along / -0.6 m across the strip (len 280))
+  FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: touched nothing  (0 node contacts, 0 trunk hits, crashed true)
+  11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: NOT airborne at 80 s, the wing 5.65 m off (billboard ob:tw_g_launch at (314.6, -7807.6) in ROLL, t 71 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 2/4] in 394 s
+GATE TAXICLEAR: FAIL (2)
+[stderr]
+SHARD 2/4: 2 of 10 heavy jobs
+(exit code 1)
+--- shard 3/4 (47.7 s) ---
+  11c the user's Cub   from Jumbo Mine's street 45 m from its south end: airborne at 58 s, the wing 2.06 m off (item mn_s_mine/clinic at (7255.0, -15352.9) in ROLL, t 39 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 3/4] in 42 s
+GATE TAXICLEAR: PASS
+=== MAPBAKE ===
+  ok   red: the tram's top station 2 px off
+(28.8 s)
+GATE MAPBAKE: PASS
+=== COMMITHYGIENE ===
+note: 17 commit(s) since origin/master (merge-base f22e53e36)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== PREMISES ===
+5b the strips' drainage domes (G413) move the bare bake at 1 of 400 outside samples — the bake's, not the layer's
+     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): marine/net pens @69,-10640 | marine/wharf deck, small @-1452,-8371 | marine/seaplane float @2210,-17381
+  ! 14a island_jolene has no issues — terrain a44~t and tw_t_platform: two flattens at different levels overlap
+  ! 14e a pier, a float and a wharf reaches the water — marine/seaplane float @6151,-5556
+  ! 14q the record without the town has no issues — terrain a44~t and tw_t_platform: two flattens at different levels overlap
+  ! 14q ...with no issue — terrain a44~t and tw_t_platform: two flattens at different levels overlap
+GATE PREMISES: FAIL (4)
+(exit code 1)
+=== PREMCOOK ===
+  ok   default: the queue built BACKWARDS on the cooked tallies gives the cooked placements (502 things, hash f965aca66095fe96 / f965aca66095fe96, 0 cells differ; 15.2 s)
+  ok   default: makeTallies.at(rank) is the running sum at every rank (502 ranks, 0 differ)
+GATE PREMCOOK: PASS
+=== CITYCOOK ===
+9. negative controls
+  ok   a plot moved, a plot dropped, an archetype id past the pack, a second draw, a lot row on a missing piece and a bay taken out are each caught; the pack as shipped is not
+GATE CITYCOOK: PASS
+=== WORLD ===
+perf: 1e6 terrainH calls in 729 ms (0.73 us/call), checksum 30151143.638
+world: seed 0 | 24686 trees | 12 aerodromes | 42 checks, 0 failed
+GATE WORLD: PASS
+=== BUILT ===
+  the working tree's outputs = the fresh build (7 files)
+  HEAD c1e974e9f4's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+TAKEOFF   FAIL   408.1 s
+TAXICLEAR FAIL  1100.1 s  [4 shards]
+MAPBAKE   PASS    28.9 s
+COMMITHYGIENE PASS     0.9 s
+PREMISES  FAIL    58.4 s
+PREMCOOK  PASS   332.6 s
+CITYCOOK  PASS    14.5 s
+WORLD     PASS    12.9 s
+BUILT     PASS     2.2 s
+total           1958.6 s
+wall            1100.1 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-08T01:16:55Z
