@@ -4,3 +4,5 @@
 ## step 2/17: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TAKEOFF   [exit 1]
     FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
   GATE TAKEOFF: FAIL
+## step 3/17: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TAXICLEAR   [exit running]
+  NO VERDICT TAXICLEAR (still running)
