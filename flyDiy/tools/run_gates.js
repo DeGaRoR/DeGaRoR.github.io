@@ -337,6 +337,13 @@ const GATES = [
   // WS-097 (MOBILE-LOOP 4, 29 Nov, the user: landscape is the phone's way): the manifest asks for landscape; the portrait hint lets
   // taps through but its x, goes on a turn, an x keeps it away; the lock only installed / fullscreen, a refusal silent
   { id: 'PHONELAND', file: '_phoneland_check.js', tier: 'core', wall: 30 },
+  // PHONETAP (WS-239, * Garage · phone UI, 7 Dec; the user 6 Dec: "There is a feedback about the click, but no action"): the
+  // phone garage (375 x 812, touch) on the T-RUEX and the Cub, tapped with REAL touch (CDP touch events: the browser makes
+  // the click a finger makes, so a preventDefault or a capture that swallows it shows) - the sheet's tabs, the views, a
+  // Finish control that changes the aeroplane, a knob dragged in Wear and in Shape, EDITOR_SET_VIEW, the top bar; and the
+  // floating cards in portrait and landscape: the bench's in the sheet, the music line and the update pill in the view,
+  // none over the tab bar. GARAGETAPS (* Garage) is the other half: every kind of control acts, phone and desktop
+  { id: 'PHONETAP', file: '_phonetap_check.js', tier: 'core', wall: 600 },
   // G3790-G3794 (PHONE-TESTFLIGHT): THE TEST FIELD - makeWorld's opts.flat (the ground 0, HOME alone, no water, town or
   // tree; small), the page's switches (the loader's pill, the boot, the worker, the phone's flight variant), and the Cub,
   // the Jodel and the Cessna each flying the pilot's circuit on it and arriving (the Cub's also on the analytic world: the

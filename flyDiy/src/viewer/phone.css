@@ -293,6 +293,15 @@ html.phone:where(:not(.phfly)) #bRun, html.phone:where(:not(.phfly)) #bAward, ht
   max-height:calc(100vh - var(--ph-st) - var(--ph-tab) - 16px);
   max-height:calc(100dvh - var(--ph-st) - var(--ph-tab) - 16px); overflow-y:auto; }
 
+/* ---- THE MUSIC'S NOW-PLAYING LINE (music.js #musicNow) IN THE VIEW'S LOWER LEFT, NOT ON THE SHEET (* Garage · phone UI,
+   7 Dec; A0 / * Garage: --ws-left stays the desktop's 320 px on a phone while the view starts at 0, so the line's
+   calc(var(--ws-left) + 22px) put it over the sheet and its tab bar, off the screen in portrait). The view is these
+   tokens' box (#c above), so the line follows the divider and a turn of the phone while it shows; past the rail
+   (#edBotBar, up the view's left edge). !important: music.js writes its place inline. GATE PHONETAP (cards) */
+html.phone:where(:not(.phfly)) body.mode-ws #musicNow { left:72px !important;
+  bottom:calc(100vh - var(--ph-vh) + 12px) !important; bottom:calc(100dvh - var(--ph-vh) + 12px) !important;
+  max-width:calc(var(--ph-vw) - 84px) !important; }
+
 
 /* THE INSTALLED APP (G3910, PHONE-1b): no pull-to-refresh or overscroll glow fighting a drag; in a standalone window the
    tab bar stands on the gesture bar's inset (phone.js's viewport-fit=cover hands it over) */
