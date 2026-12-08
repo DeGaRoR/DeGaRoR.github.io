@@ -8,3 +8,4 @@ cmd: bash /tmp/claude-0/s/289104190658/scratchpad/steps.sh ws240-master /tmp/cla
 cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=STOL
 step 1 exit: 1 13:17:23
 out: claude/ci-results-ws240-master (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TAKEOFF
