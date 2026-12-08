@@ -1,0 +1,43 @@
+===== CMD 1/2 2026-12-07T23:46:41Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=1 --only=BOOTLIFT
+=== BOOTLIFT ===
+fly (201 s)
+  ok   fly: the screen lifted at compile (the chain still running: true)
+  ok   fly: Fly mid-chain - the roll-out landed (trip {"kind":"rollout","done":true,"ran":["craft","shedWarm","restore","frames"]})
+  ok   fly: the world drawn after the roll-out (60 renders in 60 frames)
+  ok   fly: a reveal marked (2)
+  ok   fly: no roll-out screen gave up (["hard timeout (GATE BOOTLIFT)"])
+  ok   fly: no page error ([])
+stay (200 s)
+  ok   stay: the screen lifted at compile
+  ok   stay: the shed drawn while the chain finished under it (72 renders in 60 frames)
+  ok   stay: the lifted chain ran to its end (["firstFrame","frames","craft","recheck"])
+  ok   stay: the shed still drawn after it (30)
+  ok   stay: then Fly - the roll-out landed ({"kind":"rollout","done":true,"ran":["restore"]}, the screen: rollout)
+  ok   stay: the world drawn (60)
+  ok   stay: a reveal marked with or without a roll-out screen (1)
+  ok   stay: no page error ([])
+hard (110 s)
+  FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
+  ok   hard: no page error ([])
+under (207 s)
+  ok   under: the app behind the cover is inert while it is up (#ui, #edView: [true,true])
+  ok   under: Go under the cover refused - no roll-out, the garage chain goes on (the door)
+  ok   under: then a Go past the door, before first light (["world","town","parking"])
+  ok   under: the roll-out landed (trip {"kind":"rollout","done":true,"ran":["snapshot","spec","craft","shedWarm","restore","trees","ring","settle","images","upload","worldCompile","frames"]}, first light ever: false)
+  ok   under: the world drawn after it - the loop started (60 renders in 60 frames; BOOT-LOOP-GUARD)
+  ok   under: the roll-out screen did not give up ([])
+  ok   under: no page error ([])
+diag (662 s)
+  ok   diag: ?diag=quick ran to its report, every variant measured frames (["base:300","shadows=off:300","glare=off:300","cover=off:300","mist=off:300","terrain=6:300","scenery=low:300","rails=off:300","poles=off:300","clouds=off:300","mirror=off:300","aa=off:300","bloom=off:300","scale=0.5:300","base2:300","ground=plain:300"])
+  ok   diag: the census by owner (43 owners), the GL facts, the text report (32 lines)
+  ok   diag: the graphics put back exactly as they were
+  ok   diag: no page error ([])
+GATE BOOTLIFT: FAIL (1)
+(exit code 1)
+
+──────── summary ────────
+BOOTLIFT  FAIL  1380.1 s
+total           1380.1 s
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-08T00:09:41Z
