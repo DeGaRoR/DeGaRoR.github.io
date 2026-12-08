@@ -1,0 +1,48 @@
+[run_gates] 0/7 jobs done · running COVERBOOT 30 s
+[run_gates] 0/7 jobs done · running COVERBOOT 60 s
+[run_gates] 0/7 jobs done · running COVERBOOT 90 s
+[run_gates] 0/7 jobs done · running COVERBOOT 120 s
+[run_gates] 0/7 jobs done · running COVERBOOT 150 s
+[run_gates] 0/7 jobs done · running COVERBOOT 180 s
+[run_gates] 2/7 jobs done · running WORLDRENDER 9 s, TREES 9 s
+=== WORLDRENDER ===
+S4 60 m/s for 4 km: nearest unready chunk 3352 m (dense band 2500 m), near parts' worst wait 14 frames / 72 ms, parts 60, urgent false
+
+GATE WORLDRENDER: PASS
+=== TREES ===
+  551,223 vertices · 552,017 triangles · 11.03 MB
+  reach: Metlakatla cut, 3 of 48 collections unreached (birch_autumn, grass_scan, maple); the town on, 2 (birch_autumn, grass_scan)
+GATE TREES: PASS
+=== PROGRAMS ===
+  ok   10 aa_resolve.js marks its six passes
+  ok   8 the standard boots' census: none pinned - NOT PINNED YET: garage-cold, world-noon, world-night (a boot on the box, then program_report.js --pin)
+GATE PROGRAMS: PASS
+=== COVER ===
+  ok   16e WS-127 the shaped cards light as the old bushes (the leaves' wrap and sun-through, the same TREE_LEAF dials) with NO specular, direct or the environment's (the user: "delete the specular")  (leaf terms in true, specular x uCardSpec true, look {"leaf":1,"spec":0})
+  ok   17 WS-064 THE ROOT'S FLOOR: the root darkens a tuft down to the floor (0.05 albedo) and never under; a tuft already under it (the dead grass) is not darkened; the rest untouched; floor 0 = before  (dead 0.03 at root 0.2 -> 0.0300 (floor 0: 0.0060), green 0.2 at 0.1 -> 0.0500, at 0.5 -> 0.1000, no root -> 0.2000)
+GATE COVER: PASS
+=== COMMITHYGIENE ===
+note: 0 commit(s) since origin/master (merge-base bd3ae89e4)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== COVERBOOT ===
+ok   4 no rock drawn twice: the cover ring keeps only the rocks under the rocks' ring's split  [rocks' ring on true, its split 0.6 m, the cover ring's 0.6 m]
+  at the start: cover ring 35935 inst, 201 live cells; rocks' ring 617 inst, 345 live cells; stand cards none
+GATE COVERBOOT: PASS
+=== IMPHOLD ===
+ok   8 the per-series floor: a thin snag / dead_* sheet (0.46 %, as the user read layers 33 / 57) is shown; a live series at 0.46 %, a 0 % snag, a black snag (mean < 8) and a dead_* under 0.1 % stay held  [{"snag":"shown shown","lampi":"shown shown","dead":"shown shown","live":"retry held","none":"retry held","snagEmpty":"retry held","snagBlack":"retry held","deadEmpty":"retry held"}]
+ok   7 wired in render_world.js and build.js (10 source rows)  [10 of 10]
+GATE IMPHOLD: PASS
+
+──────── summary ────────
+WORLDRENDER PASS     9.3 s
+TREES     PASS    10.2 s
+PROGRAMS  PASS     4.5 s
+COVER     PASS    23.8 s
+COMMITHYGIENE PASS     0.8 s
+COVERBOOT PASS   201.3 s
+IMPHOLD   PASS     0.0 s
+total            249.9 s
+wall             235.4 s  (jobs 2)
+
+BATTERY: PASS

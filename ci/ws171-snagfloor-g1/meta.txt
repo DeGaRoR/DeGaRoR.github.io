@@ -1,0 +1,13 @@
+job: ws171-snagfloor-g1
+ref: claude/ws171-snagfloor
+sha: bd3ae89e4bee7b4e79a4a3716ca94838b9c8dcb0
+start: 2026-12-08T16:23:54Z
+nproc: 4
+node: v22.23.5
+NOTE: ref claude/ws171-snagfloor is at bd3ae89e4, not the expected b0fa78c18; ran the live ref.
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=IMPHOLD,WORLDRENDER,TREES,COVER,COVERBOOT,PROGRAMS,COMMITHYGIENE
+exit: 0
+end: 2026-12-08T16:27:57Z
+out: claude/ci-results-ws171-snagfloor-g1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
