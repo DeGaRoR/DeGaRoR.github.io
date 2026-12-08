@@ -38,3 +38,108 @@
 [run_gates] 5/6 jobs done · running TAXICLEAR/0 1141 s
 [run_gates] 5/6 jobs done · running TAXICLEAR/0 1171 s
 [run_gates] 5/6 jobs done · running TAXICLEAR/0 1201 s
+[run_gates] 5/6 jobs done · running TAXICLEAR/0 1231 s
+[run_gates] 5/6 jobs done · running TAXICLEAR/0 1261 s
+[run_gates] 5/6 jobs done · running TAXICLEAR/0 1291 s
+[run_gates] 5/6 jobs done · running TAXICLEAR/0 1321 s
+[run_gates] 5/6 jobs done · running TAXICLEAR/0 1351 s
+[run_gates] 5/6 jobs done · running TAXICLEAR/0 1381 s
+[run_gates] 5/6 jobs done · running TAXICLEAR/0 1411 s
+[run_gates] 5/6 jobs done · running TAXICLEAR/0 1441 s
+=== TAXICLEAR ===
+--- shard 0/4 (1445.1 s) ---
+stock build     span 10.0 m: flown, nearest wing to a parked footprint 110.43 m (o1 at (-152.2, 618.4) in TAXI)
+  Cessna 172 (F-HCSN) span 11.0 m: flown, nearest wing to a parked footprint 109.87 m (o1 at (-152.2, 618.7) in TAXI)
+  Jolene: 444 stand / parked / route rows, Jumbo Mine Street's tightest 0.32 m over its need
+  KNOWN 9 Cessna 172 (F-HCSN) from the mill: tried, rejected on the roll - will not reach Vr: 1.44 m/s^2 needs 198 m more, 158 m left
+  Cessna 172 (F-HCSN) span 11.0 m from the mill: NOT airborne at 360 s, the wing 2.67 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  the user's Cub  span 10.7 m from the mill: airborne at 50 s, the wing 2.63 m off the nearest footprint (item mn_s_mine/clinic at (7255.5, -15353.3) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  the Jodel       span 8.3 m from the mill: airborne at 96 s, the wing 4.03 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  FAIL 10 the page's fleet pack (src/viewer/fleet_spots_pack.js) is this census  (STALE - re-cook: node tools/fleet_spots.js --cook)
+  10 the fleet's spots: w2 12 (aaaaaaaaaaaa), xw_rough 0 (), HOME 12 (saaaaaaaaaaa), w3 12 (aaaaaaaaaaaa), SEA 12 (rrrrrrrrrrrr), mk_sea 12 (rrrrrrrrrrrr), mn_strip 0 (), nv_strip 3 (aaa), tw_ski 1 (p), w5 7 (rrrrrrr), w6 3 (rrr), w7 12 (aaarrrrrrrrr), w4 12 (aaaaaaaaaaaa), w8 12 (aaaaaaaarrrr), w1 3 (saa), cb_sea 12 (rrrrrrrrrrrr), mt_strip 0 (), w9 12 (aaaaaaaaaaaa), w10 0 (), w11 9 (aaaaaaaaa), w12 0 (), w13 9 (aarrrrrrr), w14 12 (rrrrrrrrrrrr), w15 9 (rrrrrrrrr), w16 1 (r), w17 0 (), w18 12 (aaaaaaaaarrr), w19 0 (); 43401 rows in 1.7 s
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 6.33 m (billboard ob:tw_g_launch), driven 2.09 m (prop tw_s_summit/pilothut#bin_metal2))
+  11c the Cessna 172 (F-HCSN) from Jumbo Mine's street 45 m from its south end: NOT airborne at 150 s, the wing 3.07 m off (item mn_s_mine/mill at (7254.6, -15384.1) in ABORT, t 83 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 0/4] in 254 s
+  12 the plots: 7 censused, 3 with a way of their own
+GATE TAXICLEAR: FAIL (2)
+[stderr]
+SHARD 0/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 1/4 (84.3 s) ---
+11a w7 the user's Cub: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the user's Cub   304 turn-around plans, the tightest 3.69 m over its need (HOME end1 -15 m the user's Cub)
+  11c the user's Cub   from the altiport apron after the slope roll-on: airborne at 50 s, the wing 4.93 m off (billboard ob:tw_g_launch at (315.4, -7807.3) in ROLL, t 38 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.6, -7868.6) in TAXI, t 5 s), crashed false)
+  11 the turn-around [shard 1/4] in 76 s
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 1/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 2/4 (522.4 s) ---
+11a w7 the Jodel: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the Jodel        304 turn-around plans, the tightest 4.89 m over its need (HOME end1 -15 m the Jodel)
+  11c the Cessna 172 (F-HCSN) declines East Point (strip-too-short: East Point Clearing has 150 m of strip for a 242 m landing run (and a 407 m take-off) - not going there) - flown to 02/20
+  FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: the altiport (280 m) too short for it from where it lines up - the take-off rejected, said, and stopped on the strip  (no rejection said | LINEUP>STOP>HOLD>ROLL>LIFTOFF, stopped -136.3 m along / -0.6 m across the strip (len 280))
+  FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: touched nothing  (0 node contacts, 0 trunk hits, crashed true)
+  11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: NOT airborne at 80 s, the wing 5.65 m off (billboard ob:tw_g_launch at (314.6, -7807.6) in ROLL, t 71 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 2/4] in 514 s
+GATE TAXICLEAR: FAIL (2)
+[stderr]
+SHARD 2/4: 2 of 10 heavy jobs
+(exit code 1)
+--- shard 3/4 (63.3 s) ---
+  11c the user's Cub   from Jumbo Mine's street 45 m from its south end: airborne at 58 s, the wing 2.06 m off (item mn_s_mine/clinic at (7255.0, -15352.9) in ROLL, t 39 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 3/4] in 55 s
+GATE TAXICLEAR: PASS
+=== WINCH ===
+ok   PLACED    the page stands it: 5 of 5 hooks (render_premises GEN_PROPS / buildGenProp: built, weathered, hitAdd 'prop'; world_boot asks for its files)
+ok   PAGE      4 of 4 winch files lazy (not in MANIFEST.core); the page: 5 of 5 hooks
+GATE WINCH: PASS
+=== LIFE ===
+PASS the module loads headless and publishes make, DEF, CATS
+PASS 27 pieces in the kit
+PASS every piece: position + normal + colour, non-indexed (one BatchedMesh takes them all)
+PASS no NaN in any piece
+PASS every piece under its triangle budget
+PASS every standing piece has its foot on y = 0
+PASS the stand is deterministic in the seed (54 items, twice the same)
+PASS another life seed stands another life
+PASS the defaults stand clutter (11)
+PASS the defaults stand rubbish (20)
+PASS the defaults stand antennas (7)
+PASS the defaults stand small (6)
+PASS the defaults stand people (7)
+PASS every item finite
+PASS nothing stands inside a house's walls (0)
+PASS no clutter within 2.4 m of a door (0)
+PASS 2 dishes, none over a window or a door (0)
+PASS an industrial plot and a landmark: no mailbox, no house fuel tank
+PASS an industrial yard gets its works clutter (s:drum_steel s:barrel_plastic)
+PASS nothing stands on the carriageway (0)
+PASS 3 parked cars, every one beside the carriageway, none on it
+[stderr]
+/workspace/wt-ws193-master-b/flyDiy/tools/_life_check.js:148
+  const masts = L.masts();
+                  ^
+
+TypeError: L.masts is not a function
+    at Object.<anonymous> (/workspace/wt-ws193-master-b/flyDiy/tools/_life_check.js:148:19)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
+(exit code 1)
+
+──────── summary ────────
+TAXICLEAR FAIL  1445.1 s  [4 shards]
+WINCH     PASS   277.5 s
+LIFE      FAIL     0.2 s
+total           1722.8 s
+wall            1445.1 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
