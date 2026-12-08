@@ -1,0 +1,86 @@
+=== node flyDiy/tools/build.js
+tools/flight_core.js (5163.0 KB), index.html (20501.9 KB), dev.html (151.1 KB), career_core.04abe504.js (679.7 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 8e717b0a0d17 (488 named inputs), 2195 ms
+=== build exit=0
+=== CMD 2026-12-08T06:42:59Z: node flyDiy/tools/perf/life_steps_eq.js
+PASS life null: 54 items, stood whole = stood in 100000 steps (a slice each)
+PASS    the stand took more than one slice (100000 ticks)
+PASS life {"seed":2}: 71 items, stood whole = stood in 100000 steps (a slice each)
+PASS    the stand took more than one slice (100000 ticks)
+PASS life {"seed":7,"clutter":2}: 82 items, stood whole = stood in 100000 steps (a slice each)
+PASS    the stand took more than one slice (100000 ticks)
+PASS life {"seed":11,"antennas":1}: 59 items, stood whole = stood in 100000 steps (a slice each)
+PASS    the stand took more than one slice (100000 ticks)
+PASS a stand owed again after 3 steps restarts and stands the same (100000 ticks)
+PASS out of a slice the stand is whole in one tick (owed 0)
+PASS    and the same items
+ALL PASS
+=== CMD exit=0 2026-12-08T06:42:59Z
+=== CMD 2026-12-08T06:42:59Z: node flyDiy/tools/perf/coverage_hist_eq.js
+cases 675, mismatches 0 | rescale 1024x1024: old 89 ms, new 10 ms
+=== CMD exit=0 2026-12-08T06:43:00Z
+=== CMD 2026-12-08T06:43:00Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=LIFE,TREE,GAMEPREM,BOOT,PROGRAMS
+=== TREE ===
+tree at 25 m: travelled=25.4 m  V=2.1  strain=13%  NaN=false
+GATE TREE: PASS
+=== BOOT ===
+  ok: a run the watchdog lifted finishes its chain quietly (one done(), still gone, not busy)
+  ok: a lifted screen's chain finishing under a newer one neither advances it nor speaks on it
+GATE BOOT: PASS
+=== PROGRAMS ===
+  ok   10 aa_resolve.js marks its six passes
+  ok   8 the standard boots' census: none pinned - NOT PINNED YET: garage-cold, world-noon, world-night (a boot on the box, then program_report.js --pin)
+GATE PROGRAMS: PASS
+=== LIFE ===
+PASS the module loads headless and publishes make, DEF, CATS
+PASS 27 pieces in the kit
+PASS every piece: position + normal + colour, non-indexed (one BatchedMesh takes them all)
+PASS no NaN in any piece
+PASS every piece under its triangle budget
+PASS every standing piece has its foot on y = 0
+PASS the stand is deterministic in the seed (54 items, twice the same)
+PASS another life seed stands another life
+PASS the defaults stand clutter (11)
+PASS the defaults stand rubbish (20)
+PASS the defaults stand antennas (7)
+PASS the defaults stand small (6)
+PASS the defaults stand people (7)
+PASS every item finite
+PASS nothing stands inside a house's walls (0)
+PASS no clutter within 2.4 m of a door (0)
+PASS 2 dishes, none over a window or a door (0)
+PASS an industrial plot and a landmark: no mailbox, no house fuel tank
+PASS an industrial yard gets its works clutter (s:drum_steel s:barrel_plastic)
+PASS nothing stands on the carriageway (0)
+PASS 3 parked cars, every one beside the carriageway, none on it
+[stderr]
+/workspace/wt-job-pl-wt-a/flyDiy/tools/_life_check.js:148
+  const masts = L.masts();
+                  ^
+
+TypeError: L.masts is not a function
+    at Object.<anonymous> (/workspace/wt-job-pl-wt-a/flyDiy/tools/_life_check.js:148:19)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
+(exit code 1)
+=== GAMEPREM ===
+686 checks
+GATE GAMEPREM: PASS
+
+──────── summary ────────
+TREE      PASS     7.0 s
+BOOT      PASS     0.0 s
+PROGRAMS  PASS     5.8 s
+LIFE      FAIL     0.3 s
+GAMEPREM  PASS    16.6 s
+total             29.7 s
+wall              16.9 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-08T06:43:17Z
