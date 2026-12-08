@@ -1,0 +1,126 @@
+=== node flyDiy/tools/build.js
+tools/flight_core.js (5161.6 KB), index.html (20491.9 KB), dev.html (151.1 KB), career_core.04abe504.js (679.7 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 1f46801e10e1 (488 named inputs), 2159 ms
+=== build exit=0
+=== CMD 2026-12-08T05:54:16Z: cd flyDiy && (time node --max-old-space-size=6144 tools/_derived_check.js --planes list:1,list:2,list:12) 2>&1 | tail -40 && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DERIVED,COMMITHYGIENE
+  GATE DERIVED: 3 aeroplanes, the derived reads' own rows
+  == list:1 Piper Cub  (boot)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (222 s)
+  == list:2 Jodel D112  (ok)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (36 s)
+  == list:12 DC-3-alike  (ok)  derived reads on: s1X
+     called in one plain build: derived 2, over 12
+     the stand   objects 1167/1167  same  layers that read every row: on [], off [crew]
+     s1X        -> 0        objects 1132/1132  same  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 2        objects 1167/1167  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 1167/1167  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     wgSpan     -> 33.3     objects 1167/1167  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the wing moved under its engines), off whole (the crew moved in the drag)
+     stSpan     -> 2.1      objects 1167/1167  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     seatH      -> 1.2      objects 1167/1167  same  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (839 s)
+  3 aeroplanes looked at: 2 call neither (the same code in both modes), 1 compared on the stand (1 where the every-row layers of the two modes differ), 6 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 8
+GATE DERIVED: PASS
+
+real	18m17.489s
+user	22m21.459s
+sys	0m32.016s
+[run_gates] 1/2 jobs done · running DERIVED 30 s
+[run_gates] 1/2 jobs done · running DERIVED 60 s
+[run_gates] 1/2 jobs done · running DERIVED 90 s
+[run_gates] 1/2 jobs done · running DERIVED 120 s
+[run_gates] 1/2 jobs done · running DERIVED 150 s
+[run_gates] 1/2 jobs done · running DERIVED 180 s
+[run_gates] 1/2 jobs done · running DERIVED 210 s
+[run_gates] 1/2 jobs done · running DERIVED 240 s
+[run_gates] 1/2 jobs done · running DERIVED 270 s
+[run_gates] 1/2 jobs done · running DERIVED 300 s
+[run_gates] 1/2 jobs done · running DERIVED 330 s
+[run_gates] 1/2 jobs done · running DERIVED 360 s
+[run_gates] 1/2 jobs done · running DERIVED 390 s
+[run_gates] 1/2 jobs done · running DERIVED 420 s
+[run_gates] 1/2 jobs done · running DERIVED 450 s
+[run_gates] 1/2 jobs done · running DERIVED 480 s
+[run_gates] 1/2 jobs done · running DERIVED 510 s
+[run_gates] 1/2 jobs done · running DERIVED 541 s
+[run_gates] 1/2 jobs done · running DERIVED 571 s
+[run_gates] 1/2 jobs done · running DERIVED 601 s
+[run_gates] 1/2 jobs done · running DERIVED 631 s
+[run_gates] 1/2 jobs done · running DERIVED 661 s
+[run_gates] 1/2 jobs done · running DERIVED 691 s
+[run_gates] 1/2 jobs done · running DERIVED 721 s
+[run_gates] 1/2 jobs done · running DERIVED 751 s
+[run_gates] 1/2 jobs done · running DERIVED 781 s
+[run_gates] 1/2 jobs done · running DERIVED 811 s
+[run_gates] 1/2 jobs done · running DERIVED 841 s
+[run_gates] 1/2 jobs done · running DERIVED 871 s
+[run_gates] 1/2 jobs done · running DERIVED 901 s
+[run_gates] 1/2 jobs done · running DERIVED 931 s
+[run_gates] 1/2 jobs done · running DERIVED 961 s
+[run_gates] 1/2 jobs done · running DERIVED 991 s
+[run_gates] 1/2 jobs done · running DERIVED 1021 s
+[run_gates] 1/2 jobs done · running DERIVED 1051 s
+[run_gates] 1/2 jobs done · running DERIVED 1081 s
+[run_gates] 1/2 jobs done · running DERIVED 1111 s
+[run_gates] 1/2 jobs done · running DERIVED 1141 s
+[run_gates] 1/2 jobs done · running DERIVED 1171 s
+[run_gates] 1/2 jobs done · running DERIVED 1201 s
+[run_gates] 1/2 jobs done · running DERIVED 1231 s
+[run_gates] 1/2 jobs done · running DERIVED 1261 s
+[run_gates] 1/2 jobs done · running DERIVED 1291 s
+[run_gates] 1/2 jobs done · running DERIVED 1321 s
+[run_gates] 1/2 jobs done · running DERIVED 1351 s
+[run_gates] 1/2 jobs done · running DERIVED 1381 s
+[run_gates] 1/2 jobs done · running DERIVED 1411 s
+[run_gates] 1/2 jobs done · running DERIVED 1441 s
+[run_gates] 1/2 jobs done · running DERIVED 1471 s
+[run_gates] 1/2 jobs done · running DERIVED 1501 s
+[run_gates] 1/2 jobs done · running DERIVED 1531 s
+[run_gates] 1/2 jobs done · running DERIVED 1562 s
+[run_gates] 1/2 jobs done · running DERIVED 1592 s
+[run_gates] 1/2 jobs done · running DERIVED 1622 s
+[run_gates] 1/2 jobs done · running DERIVED 1652 s
+[run_gates] 1/2 jobs done · running DERIVED 1682 s
+[run_gates] 1/2 jobs done · running DERIVED 1712 s
+[run_gates] 1/2 jobs done · running DERIVED 1742 s
+[run_gates] 1/2 jobs done · running DERIVED 1772 s
+=== DERIVED ===
+GATE DERIVED: 41 aeroplanes, the derived reads' own rows
+  == list:1 Piper Cub  (boot)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (208 s)
+  == list:2 Jodel D112  (ok)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (36 s)
+  == list:8 Chinook  (ok)  derived reads on: none
+     called in one plain build: derived 0, over 1
+     the stand   objects 419/419  same  layers that read every row: on [access], off [crew access]
+     wgSpan     -> 24.2     objects 419/419  same  crew runs in the ticks: on 0/3, off 2/3  release: on planned, off whole (the crew moved in the drag)
+     stSpan     -> 2.1      objects 419/419  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 419/419  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     seatH      -> 1.2      objects 419/419  same  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (346 s)
+  == list:9 Stearman-alike  (ok)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (57 s)
+  == list:10 Tiger Moth-alike  (ok)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (69 s)
+  == list:11 Camel-alike  (ok)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (65 s)
+  == list:12 DC-3-alike  (ok)  derived reads on: s1X
+     called in one plain build: derived 2, over 12
+     the stand   objects 1167/1167  same  layers that read every row: on [], off [crew]
+     s1X        -> 0        objects 1132/1132  same  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 2        objects 1167/1167  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 1167/1167  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     wgSpan     -> 33.3     objects 1167/1167  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the wing moved under its engines), off whole (the crew moved in the drag)
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+=== COMMITHYGIENE ===
+note: 1 commit(s) since origin/master (merge-base 3443800fa)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+
+──────── summary ────────
+DERIVED   FAIL  1800.3 s
+COMMITHYGIENE PASS     0.8 s
+total           1801.1 s
+wall            1800.3 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-08T06:42:34Z

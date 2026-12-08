@@ -1,0 +1,9 @@
+job reds-derived-9
+ref claude/reds-9 -> b3ca968aa0682118a705d2774fb8139d254e730d
+start 2026-12-08T05:54:14Z
+nproc 4
+build 1
+cwd /workspace/wt-job-reds-derived-9
+cmd:
+cd flyDiy && (time node --max-old-space-size=6144 tools/_derived_check.js --planes list:1,list:2,list:12) 2>&1 | tail -40 && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DERIVED,COMMITHYGIENE
+end 2026-12-08T06:42:34Z
