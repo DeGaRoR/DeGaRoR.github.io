@@ -84,9 +84,16 @@ let fails = 0, checks = 0;
 const ok = (c, m) => { checks++; if (!c) fails++; console.log((c ? '  ok     ' : '  FAIL   ') + m); };
 const f3 = v => (v >= 0 ? '+' : '') + v.toFixed(3);
 
+// RETIRED 8 Dec 2026 (REDS, reds-16; the user 8 Dec 18:40 "retire the stale pins", A0: rows, not files): the CESSNA's FIN position rows. The refit C172's lowest fin strip (h 1.24 m)
+// is cut through the DORSAL - drawn LE 4.90 against flown 5.34 m (mean dx +0.056, worst +0.188): the flown Sv is the fin with the
+// dorsal apart (60_gen_spec), so the strip compares two different things. The fix is WS-238 (fly the dorsal as its own strip,
+// Later); * Planes had no objection. The Cessna's wing and stab rows and its fin AREA / AR rows stay; every other build keeps its
+// fin rows; the self-test is untouched. The row in tools/retired/README.md.
+const RETIRED_POS = { cessna: ['fin'] };
 function judge(key, r, expectRed) {
   const bad = [];
   for (const k of ['wing', 'stab', 'fin']) {
+    if (!expectRed && (RETIRED_POS[key] || []).includes(k)) { console.log('           ' + key + ' ' + k + ' position: retired 8 Dec (the dorsal strip, WS-238)'); continue; }
     const w = r.worst[k];
     if (!w) { bad.push(k + ': not measured'); continue; }
     if (Math.abs(w.mx) > (k === 'fin' ? TOL.meanXfin : TOL.meanX)) bad.push(`${k} mean dx ${f3(w.mx)}`);
