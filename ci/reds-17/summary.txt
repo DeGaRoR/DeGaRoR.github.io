@@ -1,11 +1,15 @@
 COMMITHYGIENE PASS
 DMGNOSE PASS
 DMGWIND PASS
+INSTANT NO VERDICT  no GATE line (0 of 1 shard verdicts)
+INSTANTREL PASS
 
 == per-gate times (run_gates summary rows)
 DMGWIND   PASS   666.9 s
 DMGNOSE   PASS   706.3 s
 COMMITHYGIENE PASS     0.9 s
+INSTANT   FAIL   948.1 s
+INSTANTREL PASS  1070.8 s  [3 shards]
 
 == DMGWIND: every ok / FAIL / REPORT line
   ok    the user's Cub: no mount member breaks in any wind to 5 m/s (25 of 49 runs gated, 49 met the trunk at 1.70-2.52 m/s; the mount's worst 0.19 of its limit)

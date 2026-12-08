@@ -207,3 +207,176 @@ wall            1374.1 s  (jobs 2)
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-08T21:18:57Z
+===== CMD 2/2 2026-12-08T21:19:00Z: cd flyDiy && node tools/run_gates.js --no-build --verbose --only=INSTANT,INSTANTREL --jobs=2
+[run_gates] 0/4 jobs done · running INSTANT 30 s, INSTANTREL/0 30 s
+[run_gates] 0/4 jobs done · running INSTANT 60 s, INSTANTREL/0 60 s
+[run_gates] 0/4 jobs done · running INSTANT 90 s, INSTANTREL/0 90 s
+[run_gates] 0/4 jobs done · running INSTANT 120 s, INSTANTREL/0 120 s
+[run_gates] 0/4 jobs done · running INSTANT 150 s, INSTANTREL/0 150 s
+[run_gates] 0/4 jobs done · running INSTANT 180 s, INSTANTREL/0 180 s
+[run_gates] 0/4 jobs done · running INSTANT 210 s, INSTANTREL/0 210 s
+[run_gates] 0/4 jobs done · running INSTANT 240 s, INSTANTREL/0 240 s
+[run_gates] 0/4 jobs done · running INSTANT 270 s, INSTANTREL/0 270 s
+[run_gates] 0/4 jobs done · running INSTANT 300 s, INSTANTREL/0 300 s
+[run_gates] 0/4 jobs done · running INSTANT 330 s, INSTANTREL/0 330 s
+[run_gates] 0/4 jobs done · running INSTANT 360 s, INSTANTREL/0 360 s
+[run_gates] 0/4 jobs done · running INSTANT 390 s, INSTANTREL/0 390 s
+[run_gates] 0/4 jobs done · running INSTANT 420 s, INSTANTREL/0 420 s
+[run_gates] 0/4 jobs done · running INSTANT 450 s, INSTANTREL/0 450 s
+[run_gates] 0/4 jobs done · running INSTANT 480 s, INSTANTREL/0 480 s
+[run_gates] 0/4 jobs done · running INSTANT 511 s, INSTANTREL/0 510 s
+[run_gates] 0/4 jobs done · running INSTANT 541 s, INSTANTREL/0 541 s
+[run_gates] 0/4 jobs done · running INSTANT 571 s, INSTANTREL/0 571 s
+[run_gates] 1/4 jobs done · running INSTANT 601 s, INSTANTREL/1 17 s
+[run_gates] 1/4 jobs done · running INSTANT 631 s, INSTANTREL/1 47 s
+[run_gates] 1/4 jobs done · running INSTANT 661 s, INSTANTREL/1 77 s
+[run_gates] 1/4 jobs done · running INSTANT 691 s, INSTANTREL/1 107 s
+[run_gates] 1/4 jobs done · running INSTANT 721 s, INSTANTREL/1 137 s
+[run_gates] 1/4 jobs done · running INSTANT 751 s, INSTANTREL/1 167 s
+[run_gates] 1/4 jobs done · running INSTANT 781 s, INSTANTREL/1 197 s
+[run_gates] 1/4 jobs done · running INSTANT 811 s, INSTANTREL/1 227 s
+[run_gates] 1/4 jobs done · running INSTANT 841 s, INSTANTREL/1 257 s
+[run_gates] 1/4 jobs done · running INSTANT 871 s, INSTANTREL/1 287 s
+[run_gates] 1/4 jobs done · running INSTANT 901 s, INSTANTREL/1 317 s
+[run_gates] 1/4 jobs done · running INSTANT 931 s, INSTANTREL/1 347 s
+=== INSTANT ===
+== cub  boot spec 77322bf8524af6df  chain ok, 17 layers
+  wgSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (15.5 s)
+  wgChord      previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (12.9 s)
+  stSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (12.3 s)
+  s1X          previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (19.4 s)
+  seatH        previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: whole (the crew moved in the drag)  (24.2 s)
+  paxLen       previews 4/4 (deformed 4)  objects 700/700  same  (noise 3)  release: whole (a deformed drag)  (13.1 s)
+  halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (16.7 s)
+     @0 short: Group #  # true # 0 # 0,0,1,0,0.19456,0.98089,0,0, ..@78: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93686,0,1 #  # 
+     long:  Group #  # true # 0 # 0,0,1,0,0.19456,0.98089,0,0, ..@78: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 #  # 
+     @3 short: Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1945 ..@92: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93686,0,1 #  # 
+     long:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1945 ..@92: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 #  # 
+     @4 short: Group # edSeat1 # true # 0 # 0,0,1,0,0.19456,0.980 ..@85: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93686,0,1 #  # 
+     long:  Group # edSeat1 # true # 0 # 0,0,1,0,0.19456,0.980 ..@85: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 #  # 
+     footwell, crew: short {"xHalf":0.453,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}  long {"xHalf":0.453,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}
+   writes, short:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3360:21) < PAGE.post (_cage_crew.js:3408:3) < runLayer (_cage_chain.js:134:23)
+     -2.161/0.002/-0.412  flownBlock (app.js:3735:16) < buildModel (app.js:3747:5) < setAircraft (app.js:9623:13)
+     -2.157/-0.127/-0.541  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:18326:30)
+   writes, long:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3360:21) < PAGE.post (_cage_crew.js:3408:3) < runLayer (_cage_chain.js:134:23)
+  roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (22.4 s)
+     @0 short: Group #  # true # 0 # 0,0,1,0,0.19429,0.98094,0,0, ..@79:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93608,0,1 #  # 
+     long:  Group #  # true # 0 # 0,0,1,0,0.19429,0.98094,0,0, ..@79:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93602,0,1 #  # 
+     @3 short: Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1942 ..@93:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93608,0,1 #  # 
+     long:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1942 ..@93:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93602,0,1 #  # 
+     @4 short: Group # edSeat1 # true # 0 # 0,0,1,0,0.19429,0.980 ..@86:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93608,0,1 #  # 
+     long:  Group # edSeat1 # true # 0 # 0,0,1,0,0.19429,0.980 ..@86:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93602,0,1 #  # 
+     footwell, crew: short {"xHalf":0.427,"yLip":-2.157,"zTop":-0.125,"zFloor":-0.541}  long {"xHalf":0.427,"yLip":-2.157,"zTop":-0.125,"zFloor":-0.541}
+   writes, short:
+     -2.157/-0.125/-0.541  footwellSet (_cage_crew.js:3360:21) < PAGE.post (_cage_crew.js:3408:3) < runLayer (_cage_chain.js:134:23)
+     -2.161/0.002/-0.412  flownBlock (app.js:3735:16) < buildModel (app.js:3747:5) < setAircraft (app.js:9623:13)
+     -2.157/-0.125/-0.541  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:18326:30)
+   writes, long:
+     -2.157/-0.125/-0.541  footwellSet (_cage_crew.js:3360:21) < PAGE.post (_cage_crew.js:3408:3) < runLayer (_cage_chain.js:134:23)
+  noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (17.6 s)
+     @0 short: Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.9363,0,1 #  # 
+     long:  Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 #  # 
+     @3 short: Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@92: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.9363,0,1 #  # 
+     long:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@92: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 #  # 
+     @4 short: Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@85: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.9363,0,1 #  # 
+     long:  Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@85: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 #  # 
+     footwell, crew: short {"xHalf":0.427,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}  long {"xHalf":0.427,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}
+   writes, short:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3360:21) < PAGE.post (_cage_crew.js:3408:3) < runLayer (_cage_chain.js:134:23)
+     -2.161/0.002/-0.412  flownBlock (app.js:3735:16) < buildModel (app.js:3747:5) < setAircraft (app.js:9623:13)
+     -2.157/-0.127/-0.541  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:18326:30)
+   writes, long:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3360:21) < PAGE.post (_cage_crew.js:3408:3) < runLayer (_cage_chain.js:134:23)
+  rimW         previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (15.2 s)
+  dashDepth    previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (14.2 s)
+  frCabTopW    (no visible slider)
+  dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (19.4 s)
+     @0 short: Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 #  # 
+     long:  Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93644,0,1 #  # 
+     @3 short: Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@92: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 #  # 
+     long:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@92: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93644,0,1 #  # 
+     @4 short: Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@85: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 #  # 
+     long:  Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@85: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93644,0,1 #  # 
+     footwell, crew: short {"xHalf":0.427,"yLip":-2.125,"zTop":-0.127,"zFloor":-0.544}  long {"xHalf":0.427,"yLip":-2.125,"zTop":-0.127,"zFloor":-0.544}
+   writes, short:
+     -2.125/-0.127/-0.544  footwellSet (_cage_crew.js:3360:21) < PAGE.post (_cage_crew.js:3408:3) < runLayer (_cage_chain.js:134:23)
+     -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5090:30) < releaseSteps (_cage_ui.js:2520:34) < releaseSteps.next (<anonymous>)
+     -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5090:30) < releaseSteps (_cage_ui.js:2520:34) < releaseSteps.next (<anonymous>)
+     -2.161/0.002/-0.412  flownBlock (app.js:3735:16) < buildModel (app.js:3747:5) < setAircraft (app.js:9623:13)
+     -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:18326:30)
+   writes, long:
+     -2.125/-0.127/-0.544  footwellSet (_cage_crew.js:3360:21) < PAGE.post (_cage_crew.js:3408:3) < runLayer (_cage_chain.js:134:23)
+  shoulderT    previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (15.0 s)
+  wall cub: 606 s (boot 240 s; slowest rows seatH 24 s, roofY 22 s, s1X 19 s)
+(exit code null)
+[run_gates] 2/4 jobs done · running INSTANTREL/1 377 s, INSTANTREL/2 13 s
+[run_gates] 2/4 jobs done · running INSTANTREL/1 407 s, INSTANTREL/2 43 s
+[run_gates] 2/4 jobs done · running INSTANTREL/1 437 s, INSTANTREL/2 73 s
+[run_gates] 2/4 jobs done · running INSTANTREL/1 467 s, INSTANTREL/2 103 s
+[run_gates] 2/4 jobs done · running INSTANTREL/1 497 s, INSTANTREL/2 133 s
+[run_gates] 2/4 jobs done · running INSTANTREL/1 527 s, INSTANTREL/2 163 s
+[run_gates] 2/4 jobs done · running INSTANTREL/1 557 s, INSTANTREL/2 193 s
+[run_gates] 2/4 jobs done · running INSTANTREL/1 587 s, INSTANTREL/2 223 s
+[run_gates] 2/4 jobs done · running INSTANTREL/1 617 s, INSTANTREL/2 253 s
+[run_gates] 2/4 jobs done · running INSTANTREL/1 648 s, INSTANTREL/2 283 s
+[run_gates] 2/4 jobs done · running INSTANTREL/1 678 s, INSTANTREL/2 313 s
+[run_gates] 3/4 jobs done · running INSTANTREL/1 708 s
+[run_gates] 3/4 jobs done · running INSTANTREL/1 738 s
+[run_gates] 3/4 jobs done · running INSTANTREL/1 768 s
+[run_gates] 3/4 jobs done · running INSTANTREL/1 798 s
+[run_gates] 3/4 jobs done · running INSTANTREL/1 828 s
+[run_gates] 3/4 jobs done · running INSTANTREL/1 858 s
+[run_gates] 3/4 jobs done · running INSTANTREL/1 888 s
+[run_gates] 3/4 jobs done · running INSTANTREL/1 918 s
+[run_gates] 3/4 jobs done · running INSTANTREL/1 948 s
+[run_gates] 3/4 jobs done · running INSTANTREL/1 978 s
+[run_gates] 3/4 jobs done · running INSTANTREL/1 1008 s
+[run_gates] 3/4 jobs done · running INSTANTREL/1 1038 s
+[run_gates] 3/4 jobs done · running INSTANTREL/1 1068 s
+=== INSTANTREL ===
+--- shard 0/3 (583.7 s) ---
+== dc3  boot spec 9be11eea3290a355  chain ok, 17 layers
+  wgSpan       previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the wing moved under its engines)  (30.9 s)
+  wgChord      previews 4/4 (deformed 0)  objects 1182/1182  same  (noise 3)  release: whole (the wing moved under its engines)  (29.7 s)
+  stSpan       previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (23.9 s)
+  s1X          previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the crew moved in the drag)  (38.4 s)
+  s1Z          previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the sit turned under the crew)  (41.0 s)
+  seatH        previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the crew moved in the drag)  (33.6 s)
+  wall dc3: 583 s (boot 284 s; slowest rows s1Z 41 s, s1X 38 s, seatH 34 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANTREL: PASS
+[stderr]
+SHARD 0/3: 1 of 3 heavy jobs
+--- shard 1/3 (1070.8 s) ---
+== petrel  boot spec c2b15f798b0186cf  chain ok, 17 layers
+  wgSpan       previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the wing moved under its engines)  (68.4 s)
+  wgChord      previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the wing moved under its engines)  (61.1 s)
+  stSpan       previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: partial [panel(always) cowlAft(always) ext(always); floor kept] sliced [access light hinge] in 4 task(s)  (64.4 s)
+  s1X          previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the crew moved in the drag)  (63.6 s)
+  s1Z          previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the sit turned under the crew)  (66.3 s)
+  seatH        previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the crew moved in the drag)  (64.9 s)
+  wall petrel: 1070 s (boot 356 s; slowest rows wgSpan 68 s, s1Z 66 s, seatH 65 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANTREL: PASS
+[stderr]
+SHARD 1/3: 1 of 3 heavy jobs
+--- shard 2/3 (337.2 s) ---
+== cub  boot spec 77322bf8524af6df  chain ok, 17 layers
+  s1Z          previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: whole (the sit turned under the crew)  (18.7 s)
+  seatH        previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: whole (the crew moved in the drag)  (18.8 s)
+  wall cub: 336 s (boot 278 s; slowest rows seatH 19 s, s1Z 19 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANTREL: PASS
+[stderr]
+SHARD 2/3: 1 of 3 heavy jobs
+
+──────── summary ────────
+INSTANT   FAIL   948.1 s
+INSTANTREL PASS  1070.8 s  [3 shards]
+total           2018.9 s
+wall            1654.4 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-08T21:46:35Z
