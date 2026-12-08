@@ -1,0 +1,8 @@
+job pilot-master-tour0
+ref 18489d83b -> 18489d83b6bd69c716ba799b83c36bf2f218213c
+start 2026-12-08T16:28:19Z
+nproc 4
+build 1
+cwd /workspace/wt-job-pilot-master-tour0
+cmd:
+cd flyDiy && node --max-old-space-size=4096 tools/_tour_check.js --shard=0/4 --show

@@ -1,0 +1,4 @@
+# verbatim: GATE lines and FAIL lines, in run order
+=== CMD 2026-12-08T16:28:21Z: cd flyDiy && node --max-old-space-size=4096 tools/_tour_check.js --shard=0/4 --show
+
+# parsed table (ID STATUS | first failing line)
