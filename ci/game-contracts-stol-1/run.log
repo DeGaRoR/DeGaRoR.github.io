@@ -1,0 +1,17 @@
+===== CMD 1/1 2026-12-08T02:33:56Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --only=CONTRACTS,COMMITHYGIENE
+=== COMMITHYGIENE ===
+note: 7 commit(s) since origin/master (merge-base 3371939fa)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== CONTRACTS ===
+2646 checks
+GATE CONTRACTS: PASS
+
+──────── summary ────────
+COMMITHYGIENE PASS     1.1 s
+CONTRACTS PASS     4.7 s
+total              5.8 s
+wall               4.7 s  (jobs 2)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-08T02:34:00Z
