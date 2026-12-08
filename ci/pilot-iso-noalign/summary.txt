@@ -1,2 +1,4 @@
-## step 1/1: cd flyDiy && node tools/final_probe.js --cells jodel:w4:expert,jodel:tw_ski:expert   [exit running]
-  jodel:w4:expert done 361 s: completed, 0 GA
+## step 1/1: cd flyDiy && node tools/final_probe.js --cells jodel:w4:expert,jodel:tw_ski:expert   [exit 0]
+  cell                      outcome   GA  | each approach: rollout m / s / agl, turn bank / thr (before) / s, above at rollout / gate / max, sink flown / cmd, how | touch past aim, sink
+  jodel:w4:expert           completed  0  | 960m/42.2s/118m 24deg/0.31(0.26)/12s -2/-2/0 -3.6/-3 FLARE | 43 m, -0.17 m/s | roll 106 m, end 106, back 0 m, thr<=1 {"end":"top","short":2}
+  jodel:tw_ski:expert       completed  0  | 1253m/59.8s/120m 21deg/0.55(0.62)/9.2s -6/-2/0 -2.3/-2.3 FLARE | 93 m, 0.42 m/s | roll 108 m, end 108, back 0 m, thr<=1 {"end":"top","short":2}
