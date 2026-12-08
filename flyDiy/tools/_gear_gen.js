@@ -723,7 +723,7 @@ function wheel(bags, ctr, axis, R, opt) {
       // WS-241 (the user via A0, 7 Dec: "professional 3d models for the brake systems"): drawn from the real parts -
       // Cleveland 30-9 / 30-18 class calipers on a machined rotor, a Goodyear / Matco class drum on its backing plate, the
       // sailplane's drum in its hub; see brakeDraw below
-      brk = brakeDraw(bags, { ctr, ax, R, Rh, hw, hwHub, beadH, bead, wall, L, q }, BM);
+      brk = brakeDraw(bags, { ctr, ax, R, Rh, hw, hwHub, beadH, bead, wall, L, q, lever: !!(opt && opt.lever) }, BM);
     }
   }
   if (WT) { T.uvf = null; Hb.uvf = null; }   // (WHEEL-TEX: the mappers are this wheel's alone)
@@ -820,7 +820,7 @@ function camLever(F, fix, hwb, r, h, th, Lv) {
   return add(e1, mul(inb, 0.0045));
 }
 function brakeDraw(bags, W, BM) {
-  const { ctr, ax: axis, R, Rh, hw, hwHub, beadH, bead, wall, L, q } = W;
+  const { ctr, ax: axis, R, Rh, hw, hwHub, beadH, bead, wall, L, q, lever } = W;
   const F = brakeFrame(ctr, axis), { ax, inb, up, aft, P3, radOf } = F;
   const spin = bags.brake, spinHw = bags.alloy;
   const fix = bags.brakefix || bags.brake;
@@ -844,8 +844,10 @@ function brakeDraw(bags, W, BM) {
     const hCap = hubIn - tT - 0.003 - tD, hWant = Math.max(hw * 1.16, hw + g + tp + tb + 0.002);
     const h0 = -Math.min(hWant, hCap), h1 = h0 - tD, ch = tD * 0.22;
     if (hWant > hCap) { const over0 = q(Rh * 0.06, 0.008, 0.014), hB = -h0 - g - tp - tb;
-      dR = Math.max(bead * 1.10, Math.min(dR, bead + Math.max(0, hB - beadH) - 0.004 - over0)); }
-    const dI = L ? dR * 0.36 : Math.min(Rh * 0.22, dR * 0.40);
+      dR = Math.max(bead * 1.13, Math.min(dR, bead + Math.max(0, hB - beadH) - 0.004 - over0)); }   // (1.13: the seat as the tyre is drawn, 1.10 x its own)
+    // the bore clears the torque plate's ring on the axle flange by 3 mm (a small wheel's rotor sat on the ring)
+    const rRing = rAx + clamp(0.08 * R, 0.014, 0.024);
+    const dI = Math.max(L ? dR * 0.36 : Math.min(Rh * 0.22, dR * 0.40), rRing + 0.003);
     revolve(spin, ctr, ax, [[dI, h0], [dR - ch, h0], [dR, h0 - ch], [dR, h1 + ch], [dR - ch, h1], [dI, h1], [dI, h0]], 40);
     const rDb = dI + (dR - dI) * 0.16;
     for (let k = 0; k < 6; k++)
@@ -855,7 +857,7 @@ function brakeDraw(bags, W, BM) {
     const r0 = dR - pad, r1 = dR + over, rc = (r0 + r1) / 2, rh = (r1 - r0) / 2;
     const tw = q(Rh * 0.15, 0.016, 0.030), hd = q(Rh * 0.12, 0.014, 0.026);
     const hA = h1 - g - tp, hC = hA - hd / 2;
-    const rRing = rAx + clamp(0.08 * R, 0.014, 0.024), ra = r0 - 0.0075;
+    const ra = r0 - 0.0075;
     // the torque plate: its ring on the axle flange at the leg's foot, four bolts, an arm to each caliper's ear
     revolve(fix, ctr, ax, [[rAx, hT + tT / 2], [rRing, hT + tT / 2], [rRing, hT - tT / 2], [rAx, hT - tT / 2], [rAx, hT + tT / 2]], 24);
     for (let k = 0; k < 4; k++) hexAt(hwb, P3((rAx + rRing) / 2, hT - tT / 2, TH + Math.PI / 4 + k * Math.PI / 2), inb, 0.0042, 0.0035);
@@ -947,7 +949,7 @@ function brakeDraw(bags, W, BM) {
     port = hubDrum(bags, F, { rS: Math.max(0.02, Rh * 0.22), rIn: Rh * 0.16, hb0: -hwHub * 0.50, hb1: -hwHub * 0.96, rAx: Math.max(0.010, Rh * 0.10) }, BM, hwb, hwb);   // (as the bicycle wheel's: no new draw)
   }
   if (!port) return null;
-  return { kind: BM.kind, line: BM.line, n, ...brakePigtail(lineB, F, ctr, R, port, BM.line ? 0.0032 : 0.0028) };
+  return { kind: BM.kind, line: BM.line, n, ...brakePigtail(lineB, F, ctr, R, port, BM.line ? 0.0032 : 0.0028, hw * 1.10 + 0.004, lever) };
 }
 // THE SAILPLANE'S DRUM, hidden in the hub (Tost class): a barrel round the hub's inboard end (the hub's casting: hub), a
 // small backing plate over it (brakefix), the cam lever on it (the cable's port)
@@ -962,11 +964,15 @@ function hubDrum(bags, F, D, BM, hwb, fix) {
 }
 // THE PIGTAIL: from the port inboard a little, then up to 0.78 R off the axle, where the layer's line up the leg takes
 // over (a hose on a hydraulic brake, the cable's sheath on a mechanical one)
-function brakePigtail(lineB, F, ctr, R, port, rl) {
+// (clr: the tyre's inboard face off the wheel's centre plane - the line steps inboard past it before it climbs; a
+// wide tundra tyre over a narrow hub had the sailplane drum's cable rising through the tyre)
+// (flat: a trailing arm's wheel - no climb: the layer runs the hose along the arm to its pivot; standing 0.78 R over the
+// axle, it rode the arm up into the leg's boot at full stroke)
+function brakePigtail(lineB, F, ctr, R, port, rl, clr, flat) {
   const { ax, inb, up } = F;
-  const v = sub(port, ctr), rv = sub(v, mul(ax, dot(v, ax)));
-  const want = 0.78 * R, a = dot(rv, up), k = Math.max(0.03, -a + Math.sqrt(Math.max(0, a * a - dot(rv, rv) + want * want)));
-  const p1 = add(port, mul(inb, 0.012)), p2 = add(p1, mul(up, k));
+  const v = sub(port, ctr), rv = sub(v, mul(ax, dot(v, ax))), sIn = Math.max(0.012, clr != null ? dot(v, ax) + clr : 0);
+  const want = 0.78 * R, a = dot(rv, up), k = flat ? 0.012 : Math.max(0.03, -a + Math.sqrt(Math.max(0, a * a - dot(rv, rv) + want * want)));
+  const p1 = add(port, mul(inb, sIn)), p2 = add(p1, mul(up, k));
   pipe(lineB, resample(bez(port, add(p1, mul(up, k * 0.12)), p2, 10), 7), rl);
   return { port: p2, up, inb, aft: F.aft, rl };
 }

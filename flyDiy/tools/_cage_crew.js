@@ -596,7 +596,7 @@ function buildStickSide(g0, A, P, sx, seat) {
 // The finishes are the cabin's own (4130 tube, cast alloy, plated steel,
 // bare alloy) — object-space triplanar, like every piece of hardware here.
 // The plates FLOAT no more: what sits on the floor is bolted to it.
-function buildPedals(g, A, P, sx) {
+function buildPedals(g, A, P, sx, hb) {
   const K = window.GEAR_KIT;
   const kind = Math.max(1, Math.round(+P.ctlPed || 1));      // 1 tube on a bar, 2 pierced plate
   const zP = A.zBack + P.pedalZ;
@@ -666,6 +666,8 @@ function buildPedals(g, A, P, sx) {
     for (const dz of [-0.018, 0.018]) K.bolt(pl0, [xb, yB + 0.012, zA + dz], [0, -1, 0], 0.0035, 0.010);   // hold-downs
     K.bolt(pl0, [xb, yA + rA + 0.0055, zA], [0, -1, 0], 0.003, 0.012);                                 // the pinch bolt
   }
+  // WS-241: the pilot's hand-lever brake in these bags (static, the same materials: no new draw)
+  if (hb && !hb.done) hb.done = drawHandBrake(A, P, hb.pilot, hb.sbs, { cast: cast0, frame: steel0, plated: pl0 });
   steel0.mesh(g, M.frame); cast0.mesh(g, M.cast);            // (the plated bag closes after the cables)
   // ---- EACH PEDAL: G240, a pedal swings on the axle. Both hang off one
   // bar, so pushing one sends the other back — the two take the same drive
@@ -1413,9 +1415,19 @@ function crewBrake(P) {
 // cast quadrant on the floor - between the seats on a side-by-side, else at the pilot's left by the wall - its pawl
 // sector, the lever leaning forward at rest with its grip and the release button, a horn under the pivot and its cable
 // forward along the floor to the firewall. Static, in the controls' own cast / frame / plated: no new draw
+// (WS-241 BRAKEDRAW "no new draw": drawn into the pilot's pedal bags - the same three materials, static - by buildPedals;
+// its own three bags only for a cockpit with no pedals)
 function buildHandBrake(g0, A, P, pilot, sbs) {
+  const K = window.GEAR_KIT;
+  if (!K) return null;
+  const B = { cast: K.Bag(), frame: K.Bag(), plated: K.Bag() };
+  if (!drawHandBrake(A, P, pilot, sbs, B)) return null;
+  B.cast.mesh(g0, M.cast); B.frame.mesh(g0, M.frame); B.plated.mesh(g0, M.plated);
+  return { obj: null, label: 'hand brake' };
+}
+function drawHandBrake(A, P, pilot, sbs, B) {
   const K = window.GEAR_KIT, BK = crewBrake(P);
-  if (!K || !BK || BK.ctl !== 2 || BK.kind === 'sail') return null;
+  if (!K || !BK || BK.ctl !== 2 || BK.kind === 'sail') return false;
   const X = [1, 0, 0], Y = [0, 1, 0], Z = [0, 0, 1];
   const px = pilot ? +pilot.x || 0 : 0;
   const z = (pilot && pilot.szc != null ? pilot.szc : A.zBack + 0.20) + 0.12;
@@ -1426,7 +1438,7 @@ function buildHandBrake(g0, A, P, pilot, sbs) {
     if (w > 0.05 && Math.abs(x) > w) x = sd * w;
   }
   const yF = liftOut(A, x, A.floorAt(z), z, 0.02);
-  const cast = K.Bag(), frame = K.Bag(), plated = K.Bag();
+  const { cast, frame, plated } = B;
   K.boxIn(cast, [x, yF + 0.004, z], [0.017, 0.004, 0.048], X, Y, Z);                                  // its foot
   for (const s of [-1, 1]) K.boxIn(cast, [x + s * 0.0095, yF + 0.032, z], [0.0025, 0.028, 0.032], X, Y, Z);   // the cheeks
   for (const dz of [-0.036, 0.036]) K.bolt(plated, [x, yF + 0.009, z + dz], [0, -1, 0], 0.0035, 0.010);
@@ -1450,8 +1462,7 @@ function buildHandBrake(g0, A, P, pilot, sbs) {
   for (let i = 1; i <= 4; i++) { const zz = z + 0.06 + (zE - z - 0.06) * i / 4; pts.push([x, fl0(zz), zz]); }
   K.sweep(frame, pts, () => K.secRound(0.0016, 6), true);
   K.boxIn(cast, [x, fl0(zE) + 0.002, zE], [0.010, 0.010, 0.006], X, Y, Z);                            // the fairlead
-  cast.mesh(g0, M.cast); frame.mesh(g0, M.frame); plated.mesh(g0, M.plated);
-  return { obj: null, label: 'hand brake' };
+  return true;
 }
 // THE BRAKE: a pull knob under the dash on the pilot's left — a bracket
 // hanging off the box, a bushing, the rod and a T handle; it slides aft.
@@ -3581,11 +3592,12 @@ PAGE.post = ({ scene, spec, mesh, P, stat }) => {
     if (stickMode === 1) o.stick = buildYoke(cg, A, P, seat.x);
     if (stickMode === 2) o.stick = buildStickSide(cg, A, P, seat.x, seat);
     if (stickMode === 4) o.stick = buildSteerWheel(cg, A, P, seat.x);
-    if (P.ctlPed) o.pedals = buildPedals(cg, A, P, seat.x);
+    if (P.ctlPed) o.pedals = buildPedals(cg, A, P, seat.x, seat === pilot ? hbReq : null);
     return o;
   };
   // dual controls in the COCKPIT only — a passenger bay's row has none (G180)
   // (CAR-3: a car has ONE wheel - with the steering wheel only the driver's seat gets a station, no dual controls)
+  const hbReq = { pilot, sbs, done: false };            // WS-241: the hand brake rides the pilot's pedal bags
   const stn = seats.map(s2 => (s2.pilot || (sbs && !s2.section && stickMode !== 4)) ? mkStation(s2) : null);
   const st1 = stn[seats.indexOf(pilot)];
   let stick = st1.stick, thr = null;
@@ -3670,7 +3682,7 @@ PAGE.post = ({ scene, spec, mesh, P, stat }) => {
     const abH = buildAirbrakeHandle(tg, A, P, pilot.x, pilot, !thr);
     if (!thr && abH) st1.thr = abH;
     buildBrakeKnob(tg, A, P, pilot.x);
-    buildHandBrake(tg, A, P, pilot, sbs);                   // WS-241: a hand-lever brake's lever (brkCtl 2)
+    if (!hbReq.done) buildHandBrake(tg, A, P, pilot, sbs);   // WS-241: a hand-lever brake's lever (brkCtl 2), when no pedals took it
     buildFuelSelector(tg, A, P, pilot.x, pilot);
     buildTrimWheel(tg, A, P, pilot.x, pilot);
     buildShoulderFurniture(tg, A, P, mesh, pilot);          // G375: the door levers, the jacks, the intercom

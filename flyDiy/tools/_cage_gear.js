@@ -3795,12 +3795,12 @@ PAGE.post = ctx => {
   // blade's own curve on a spring leg (legBeam's linePath, its trailing edge), the strut's line on the others (foot ->
   // root, behind the strut). The hydraulic hose or tube, or the cable's sheath; P-clips every ~22 cm. In the leg unit (it
   // stretches with the leg), in a bag the leg already draws (its rubber where it wears any, else its alloy): no new draw
-  const brakeRun = (lb, r, bk, st) => {
+  const brakeRun = (lb, r, bk, st, pathIn) => {
     const K = window.GEAR_KIT;
     if (!K || !r.root || !r.axle || !bk.inb || !bk.up) return;
     const bag = lb.dark.tris ? lb.dark : lb.alloy.tris ? lb.alloy : lb.brakefix, hwb = lb.alloy.tris ? lb.alloy : lb.brakefix;
     const aft = bk.aft || [0, 0, -1], inb = bk.inb, up = bk.up, rl = bk.rl || 0.003;
-    let path = r.linePath && r.linePath.length > 2 ? r.linePath : null;            // root -> foot
+    let path = pathIn || (r.linePath && r.linePath.length > 2 ? r.linePath : null);   // root -> foot
     if (!path) {
       const foot = K.add(r.axle, K.mul(inb, st.R * 0.40 + 0.020)), o = (+(st.P && st.P.oleoDia) || 0.05) / 2 + 0.012;
       path = K.resample([r.root, foot], 12).map(p => K.add(p, K.mul(aft, o)));
@@ -3823,6 +3823,24 @@ PAGE.post = ctx => {
       K.revolve(hwb, pts[i], t, [[rl + 0.0016, -0.004], [rl + 0.0016, 0.004]], 8, true);   // a P-clip
       K.taper(hwb, pts[i], K.add(pts[i], K.mul(aft, -(rl + 0.009))), 0.0015, 0.0015, 4);  // its tab to the leg
     }
+  };
+  // WS-241, A TRAILING ARM'S HOSE (WILGA-GEAR): the wheel's pigtail stays flat (GG.wheel lever), the hose runs from the
+  // caliper under the axle's boss, along the arm's underside, to a swivel on the pivot's axis inboard of its boss - the
+  // one point of the arm that does not move with the stroke; the line up the leg starts there. In the arm's own dark bag
+  // (its bolts): no new draw. Returns the swivel and the run's path (root -> pivot) for brakeRun
+  const leverHose = (lb, r, bk) => {
+    const K = window.GEAR_KIT, L = r.lever, A = lb.lever && lb.lever.arm;
+    if (!K || !L || !A || !bk.port) return null;
+    const ax = L.ax, dn = [0, -1, 0], rl = bk.rl || 0.003, under = 0.034 / 2 + 0.031 + rl;
+    const pOut = K.add(L.piv, K.mul(ax, L.w * 0.4)), sw = K.add(L.piv, K.mul(ax, -L.w - 0.010));
+    const a0 = K.add(K.add(L.axleIn, K.mul(ax, -0.030)), K.mul(dn, 0.044 + rl + 0.003));
+    const at = t => K.add(K.add(K.add(L.axleIn, K.mul(K.sub(pOut, L.axleIn), t)), K.mul(ax, -0.030 * (1 - t) - (L.w * 0.4 + 0.010) * t)), K.mul(dn, under * (1 - t * t)));
+    const pts = K.bez(bk.port, K.add(bk.port, K.mul(dn, 0.03)), a0, 6);
+    for (let i = 1; i <= 8; i++) pts.push(at(0.1 + 0.8 * i / 8));
+    pts.push(sw);
+    K.sweep(A.dark && A.dark.tris ? A.dark : A.alloy, pts, () => K.secRound(rl, 6), true);
+    const up = K.nrm(K.sub(r.root, sw));
+    return { port: sw, path: K.resample([r.root, sw], 12) , up };
   };
   const sunkFork = (lb, st, sgn) => {
     const K = window.GEAR_KIT, x = sgn * st.x, z = st.z + (st.axZ || 0);
@@ -3999,8 +4017,10 @@ PAGE.post = ctx => {
                 travel: r.travel };
         } else {
           const bk = skiPlain ? null : GG.wheel(wu.proxy, r.axle, r.axis, st.R,   // (SKIS: a straight ski's wheel is off)
-                   { brake: !!st.brake, inboard: sgn, P: st.P });
-          if (bk && bk.port && !st.single && !(st.sink > 0)) brakeRun(lb, r, bk, st);   // (WS-241: its line up the leg; a sunk wheel's is in its well)
+                   { brake: !!st.brake, inboard: sgn, P: st.P, lever: !!(lb.lever && r.lever) });
+          const lh = bk && bk.port && lb.lever && r.lever ? leverHose(lb, r, bk) : null;
+          if (lh) brakeRun(lb, r, Object.assign({}, bk, { port: lh.port, up: lh.up }), st, lh.path);   // (WS-241: the leg's run from the arm's swivel)
+          else if (bk && bk.port && !st.single && !(st.sink > 0)) brakeRun(lb, r, bk, st);   // (WS-241: its line up the leg; a sunk wheel's is in its well)
           if (st.fair && !skiKind) GG.spat(lb, r.axle, r.axis, st.R, fOpt);
         }
       }

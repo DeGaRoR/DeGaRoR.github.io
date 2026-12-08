@@ -222,8 +222,8 @@ function cageChecks() {
     return { r, units, crewMove, crewStatic, crewTris, errors: r.errors };
   };
   for (const [label, file, over, ctl, kind] of CARDS) {
-    const raw = JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8'));
-    const spec = raw.spec || raw;
+    // (through the load door, as the game loads the card: GATE JOINPARITY "no tool flies a validated build raw")
+    const spec = require('./_load_build.js').gameSpec(JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8')));
     if (spec.ref) delete spec.ref;
     const A = census(spec, Object.assign({}, over)), B = census(spec, Object.assign({}, over, { s1Brake: 0 }));
     check(!A.errors.length && !B.errors.length, `${label}: the layers build clean` + (A.errors.length ? ': ' + A.errors[0].split('\n')[0] : ''));
