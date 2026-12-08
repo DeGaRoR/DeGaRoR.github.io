@@ -1,0 +1,9 @@
+job piers-fc-wip2
+ref 4451e6efc -> 4451e6efca2b7cf3a38c69857c977fdc70eeee6f
+start 2026-12-08T18:20:54Z
+nproc 4
+build 0
+cwd /workspace/wt-job-piers-fc-wip2
+cmd:
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=FRAMECOST,PIERS,PREMISES,LODS,COMMITHYGIENE
+end 2026-12-08T18:27:43Z

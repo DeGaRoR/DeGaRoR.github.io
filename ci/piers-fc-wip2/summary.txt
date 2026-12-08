@@ -1,0 +1,7 @@
+FRAMECOST FAIL (11) | FAIL cub stand/grow.texSubImage2D rose 104597104 -> 106945416 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+COMMITHYGIENE PASS
+LODS PASS
+PREMISES FAIL (4) | ! 14a island_jolene has no issues — terrain a44~t and tw_t_platform: two flattens at different levels overlap
+PIERS PASS
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-08T18:27:43Z
