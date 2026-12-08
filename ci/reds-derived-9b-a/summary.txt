@@ -8,8 +8,11 @@ GATE DERIVED: PASS
 GATE DERIVED: PASS
 === CMD 2026-12-08T21:17:08Z: cd flyDiy && echo "##### shard 3/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=3/10; echo "##### shard 3 exit $?"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-derived-9b-a
 GATE DERIVED: PASS
+=== CMD 2026-12-08T21:23:14Z: cd flyDiy && echo "##### shard 4/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=4/10; echo "##### shard 4 exit $?"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-derived-9b-a
+GATE DERIVED: PASS
 
 # parsed table (ID STATUS | first failing line)
+DERIVED PASS (direct)
 DERIVED PASS (direct)
 DERIVED PASS (direct)
 DERIVED PASS (direct)
@@ -18,3 +21,4 @@ DERIVED PASS (direct)
 === CMD exit=1 2026-12-08T20:42:59Z
 === CMD exit=1 2026-12-08T20:49:36Z
 === CMD exit=1 2026-12-08T21:17:08Z
+=== CMD exit=1 2026-12-08T21:23:14Z

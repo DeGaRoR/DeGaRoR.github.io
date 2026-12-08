@@ -93,3 +93,19 @@ SHARD 2/10: 4 of 42 heavy jobs
 GATE DERIVED: PASS
 SHARD 3/10: 4 of 42 heavy jobs
 ##### shard 3 exit 0
+=== CMD exit=1 2026-12-08T21:23:14Z
+=== CMD 2026-12-08T21:23:14Z: cd flyDiy && echo "##### shard 4/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=4/10; echo "##### shard 4 exit $?"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-derived-9b-a
+##### shard 4/10
+  GATE DERIVED [shard 4/10]: 42 aeroplanes, the derived reads' own rows
+  == list:10 Tiger Moth-alike  (boot)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (219 s)
+  == list:4 Cessna 172 floats (career)  (ok)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (59 s)
+  == list:27 Ultralight twin on floats  (ok)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (50 s)
+  == list:105 Mini-Max  (ok)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (26 s)
+  4 aeroplanes looked at: 4 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+GATE DERIVED: PASS
+SHARD 4/10: 4 of 42 heavy jobs
+##### shard 4 exit 0
