@@ -8,3 +8,5 @@
   FAIL no tool flies a validated build raw: _beta_check.js, _garagetaps_check.js, _muddeposit_check.js, _precise_check.js, _qscut_check.js, _tutorlock_check.js, _unify_check.js, large_hangar_shot.js, large_hangar_store_shot.js
   FAIL metal Cessna, battery placed by hand {"st":0.45,"y":0.5,"x":0.4}: node = page: n 117/117 nb 495/495 mass 1073.113/1065.303 kg, worst 2.08e-1 - FIRST: node 0 (S0BL).m 4.989410777529564 vs 4.981733003089209, carried {"st":0.45,"y":0.5,"x":0.4}, billed on ring 3 (aft fuselage)
   GATE JOINPARITY: 5 FAIL
+## step 3/6: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=COMMITHYGIENE   [exit 0]
+  GATE COMMITHYGIENE: PASS
