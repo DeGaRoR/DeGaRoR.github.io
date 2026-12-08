@@ -206,3 +206,27 @@ wall             460.6 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 ===== EXIT 1 2026-12-08T06:08:45Z
+===== CMD 2/2 2026-12-08T06:08:49Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=LODS,MATLIB,COMMITHYGIENE
+[run_gates] 0/3 jobs done · running MATLIB 30 s, LODS 30 s
+=== MATLIB ===
+  materials by uuid -> the families' records: props 1127 -> 300, trees 317 -> 92, strip stones 19 -> 7
+  wall 52.0 s
+GATE MATLIB: PASS
+=== COMMITHYGIENE ===
+note: 3 commit(s) since origin/master (merge-base 953b88f07)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== LODS ===
+    far town | HLOD.gain = 0.2
+    city pack | farGain = 0.2
+GATE LODS: PASS
+
+──────── summary ────────
+MATLIB    PASS    52.2 s
+COMMITHYGIENE PASS     1.1 s
+LODS      PASS    53.2 s
+total            106.5 s
+wall              53.2 s  (jobs 2)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-08T06:09:43Z

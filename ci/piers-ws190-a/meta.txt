@@ -8,3 +8,4 @@ build: 0 (built output not committed)
 commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
   cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PIERS,PREMISES,HITBOX,OBSTFRAME
   cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=LODS,MATLIB,COMMITHYGIENE
+end: 2026-12-08T06:09:43Z

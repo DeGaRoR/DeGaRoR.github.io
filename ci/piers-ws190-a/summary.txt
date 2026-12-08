@@ -1,4 +1,7 @@
+COMMITHYGIENE PASS
 HITBOX PASS
+LODS PASS
+MATLIB PASS
 OBSTFRAME PASS
 PIERS FAIL  FAIL preset trestle pier: lod 0 within its cap  (17936 <= 16000, was 4100)
     FAIL preset trestle pier: lod 0 within its cap  (17936 <= 16000, was 4100)
