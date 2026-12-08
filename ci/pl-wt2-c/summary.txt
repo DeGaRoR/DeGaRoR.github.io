@@ -10,3 +10,8 @@
   GATE PROGRAMS: PASS
   GATE LIFE: PASS
   GATE GAMEPREM: PASS
+## step 4/5: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=TREE,GARAGEFIRST,COVERBOOT,LINKFLEX   [exit running]
+  NO VERDICT LINKFLEX (still running)
+  GATE TREE: PASS
+  GATE GARAGEFIRST: PASS
+  GATE COVERBOOT: PASS
