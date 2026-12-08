@@ -321602,3 +321602,32 @@ The user's OK 6 Dec via A0: left = menu, hangar switch, plane name (kept); top r
   and their numbers untouched). JOINPARITY is back to master's own 4 FAIL (metal Cessna node = page, twin floatplane,
   metal Cessna engine x, no tool flies raw).
 - GEOPARITY stays red by * Planes' ruling (the dorsal cut, MASTER-RED-LEDGER row 21): cessna fin mean +0.059 (master +0.056).
+
+### EDITOR-WINS ready -29 (8 Dec): WS-260 + R5 (1) back; on master b360116ba (hotfixes 76-82)
+
+- FOR THE USER'S NOTES (a player bug, fixed): after an edit in the shed the cabin's footwell shading and the
+  weathering sat ~13 cm off on the garage skin until the next crew build. Every spec commit builds the flown model
+  behind the editor's cage (apply -> setAircraft -> buildModel), and its share of the one shared skin block (footwell,
+  plate holes, cabin, weather sources), in the FLOWN model's frame, stayed on the editor's skin. app.js applyStand
+  (which decides cage or mesh) now puts back the block of whichever stands: the editor's (CAGE_UI.republish) under
+  the cage, the flown model's (BLOCK.flown, kept at buildModel) for the mesh - the roll-out and its shot.
+- WS-260: GATE INSTANT lets the Cub's nose tank settle (the shaping's `tick` gets frames, each way read once
+  TANK_NOSE_PENDING() is false) - stricter, not weaker: master was blind to the tank on both ways. The energy layer's
+  relayout keeps its scene slot outside the chain's run (relayout(true) from PAGE.post appends, as before).
+  Cub under the settling gate: 9 rows differing -> 4.
+- R5 (1) BACK (revert of -28's revert): the snapshot's two whole builds gone (Cub ~1 s a capture on SwiftShader).
+- KNOWN RED, A0's ruling (option 1): GATE INSTANT on the Cub's halfW, roofY, noseDroop, dashBack (311 objects, the
+  sit 0.06 mm one build behind the tank's written-back capacity) - master b360116ba has the same 4 under the same
+  gate (gates29_master.log): WS-263. Pinning the long builds' CG to the short build's changed nothing (not the
+  balance handshake).
+- NOT IN -29: R5c (the release's crew/gear re-runs, the C172 rimW 454 ms; the whole deformed build; the timers on
+  the untimed ~230 ms of a whole build) and the 126 ms drag preview (Perf Lead's -28 R0: build median 60 ms, wing
+  21-31 ms the largest layer; a second -27/-28 sample comes first) -> -30.
+- Gates on the box, tree d0897c637 (built, dirty 0), one --prio token (D:/Dev/_tmp/editor-wins/r5b/gates29.log):
+  UISMOKE, UISMOKE-PHONE, CARDDRAG, WEATHER, GARAGEBUGS, GARAGEBUGS-PAGE, PRECISE, GARAGETAPS, HANDLE, PILLAR PASS;
+  INSTANTREL PASS x3; INSTANT FAIL on exactly the Cub's halfW, roofY, noseDroop, dashBack (WS-263, A0's option 1;
+  master under the same gate: the cloud's claude/ci-results-ew29-master-settle); JOINPARITY 4 FAIL (the metal
+  Cessna's node mass 1069.480 vs the 03:08 page capture's 1061.801, the twin floats' 474.593 vs 474.525, the metal
+  Cessna's engine x row, "no tool flies a validated build raw") - THE SAME 4 with R5 (1) taken out (jp_noR51.log),
+  and WS-260 does not touch the node chain: master's own after hotfixes 78-82 (FIN-FOLD's re-capture), master's
+  run: claude/ci-results-ew29-master-jp.
