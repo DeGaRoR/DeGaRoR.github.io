@@ -10,3 +10,4 @@ commands (each run from repo root via bash -c; split into batches per A0 23:16, 
   cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=3 --only=DMGCERT,DMGCERTCOST,CERTGATES
   cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=3 --only=PLANELISTS,INTERIORCUT,STRUTOPT,LIVERYSET
   cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=3 --only=STOL
+end: 2026-12-08T06:55:38Z
