@@ -861,3 +861,16 @@ total            263.0 s
 wall             263.0 s  (jobs 2)
 
 BATTERY: PASS
+=== CMD exit=0 2026-12-08T16:26:01Z
+=== CMD 2026-12-08T16:26:01Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PILOTS ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
+=== PILOTS ===
+  the sandbox: the career doors inert without ?career=1 (careerCrewProfile undefined; the row, the logbook, the flight's end, the crew body under CAREER_DEV); the persona select PILOT-PERSONA's own
+5471 checks
+GATE PILOTS: PASS
+
+──────── summary ────────
+PILOTS    PASS     0.5 s
+total              0.5 s
+wall               0.5 s  (jobs 2)
+
+BATTERY: PASS
