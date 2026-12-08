@@ -13,7 +13,8 @@
 //     2 page_rig.js passes extra Chrome flags (start({ args })), so a software-GL boot is the shared harness, not a new one
 //   THE PAGE (headless Chrome, --use-angle=swiftshader, the served index.html; SKIP without Chrome; one boot per CASE, under a CPU token)
 //     the cases (* Perf Lead, 6 Dec - the three roads to zero samples): gamer, potato, retro (GFX.soft() at every rung with clouds;
-//     !S.able has no flag and runs the same code) and aaoff (current + the player's AA 'off', flydiy.aa2 seeded); rows 3-7 for each
+//     !S.able has no flag and runs the same code) and aaoff (potato, flying, the player's AA 'off' set live through GFX.set - see
+//     CASES for why not gfx=current + a seed); rows 3-7 for each
 //     3 the GL is SwiftShader (a real GPU would not be the path under test: GFX.soft is what forces samples 0)
 //     4 the boot and fly(): Go until FLYING and the AA rendering (page_rig's own test)
 //     5 the scene target at ZERO samples with a depth texture (FLYDIY_AA.target())
@@ -47,7 +48,13 @@ const CASES = {
   gamer:   { q: 'gfx=gamer' },                                    // the soft road at the default rung (where * World · night sea saw it)
   potato:  { q: 'gfx=potato' },                                   // the soft road at the weak rungs (clouds 'half')
   retro:   { q: 'gfx=retro' },
-  aaoff:   { q: 'gfx=current', seed: { 'flydiy.aa2': 'off' }, size: '640x360' },   // the player's AA 'off' (AA_TIERS.off: samples 0); 640x360 (7 Dec: at 960x540 the top rung on software GL took > 5 s a frame, page_rig's 30-frame AA check in fly() ran past its 150 s a call - the zero-sample path does not hang on the size)
+  // the player's AA 'off' (AA_TIERS.off: samples 0), TAKEN AS A PLAYER TAKES IT: flying, the graphics menu's row set live
+  // (GFX.set('aa', 'off') - 'live (reallocates the frame)'), at potato. Why not the old seed at gfx=current (8 Dec, A0: keep it
+  // in the battery at a cheaper tier if what it tests does not hang on the tier): (1) the seed never took - ?gfx= applies the
+  // preset's aa over flydiy.aa2 (both runs read tier 'full'), so the case never was AA off; (2) the copy it guards
+  // (clouds.js depthFor) reads only target.samples === 0, not the rung nor the clouds' mode; (3) gfx=current on software GL
+  // is > 5 s a frame, the case ran past its 900 s cap and the battery's 1200 s wall. Row 5 asserts the tier really is 'off'
+  aaoff:   { q: 'gfx=potato', live: { aa: 'off' } },
 };
 const want = (c => c === 'all' ? Object.keys(CASES) : c.split(',').filter(Boolean))(String(opt('cases', 'potato,aaoff')));
 for (const k of want) if (!CASES[k]) { ok(false, 'no case "' + k + '" (cases: ' + Object.keys(CASES).join(', ') + ')'); done(); }
@@ -70,8 +77,13 @@ for (const k of want) if (!CASES[k]) { ok(false, 'no case "' + k + '" (cases: ' 
       let flew = true;
       try { await rig.fly(); } catch (e) { flew = false; ok(false, tag + '4 the boot and fly(): ' + String(e && e.message || e).slice(0, 300) + ' - ' + JSON.stringify(await rig.why()).slice(0, 600)); }
       if (flew) ok(true, tag + '4 the boot and fly(): flying, the AA rendering');
+      if (flew && C.live) {   // the graphics menu's rows, set live as the player sets them, then a few frames for the new target
+        for (const kk in C.live) console.log('  .    ' + tag + 'GFX.set(' + kk + ', ' + C.live[kk] + '): ' + JSON.stringify(await rig.J("(() => { const S = window.GFX.set(" + JSON.stringify(kk) + ", " + JSON.stringify(C.live[kk]) + "); return S ? S[" + JSON.stringify(kk) + "] : null; })()")));
+        await rig.frames(3);
+      }
       const tgt = await rig.J("(() => { const A = window.FLYDIY_AA, t = A && A.target && A.target(); return { tier: A && A.tier ? A.tier() : null, rt: t ? { samples: t.samples, depth: !!t.depthTexture, w: t.width, h: t.height } : null }; })()");
-      ok(!!tgt && !!tgt.rt && tgt.rt.samples === 0 && tgt.rt.depth, tag + '5 the scene target at zero samples with a depth texture (' + JSON.stringify(tgt) + ')');
+      ok(!!tgt && !!tgt.rt && tgt.rt.samples === 0 && tgt.rt.depth && (!C.live || !C.live.aa || tgt.tier === C.live.aa),
+        tag + '5 the scene target at zero samples with a depth texture' + (C.live && C.live.aa ? ', the AA tier ' + C.live.aa : '') + ' (' + JSON.stringify(tgt) + ')');
       const st = () => rig.J("(() => { const C = window.CLOUDS; return C ? { active: !!C.active, ready: !!C.ready, copies: C.stats.depthCopies || 0, err: C.stats.depthCopyErr || 0, rebind: C.stats.depthRebind || 0, dc: C.S.depthCopy } : null; })()");
       const a = await st();
       if (flew) for (let i = 0; i < N; i++) await rig.frames(1);   // one frame a call: a software frame can take seconds, a call has 150 s
