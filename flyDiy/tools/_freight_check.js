@@ -455,6 +455,21 @@ function run(mut) {
     ok(!pull.ok && /box is on it/.test(pull.why) && !pullG.ok, 'refused: the crate pulled from under the box (' + pull.why + ')');
     const over = M.freightLoadMove(c172, M.freightLoadUnload(c172, sC, 'box').st, 'drum', { x: 1.1, z: 0 });
     ok(over.ok && over.row.on === 'crate', 'the drum stands on the crate (the crate is stackable)' + (over.why ? ': ' + over.why : ''));
+    // THE SLOPE ITSELF (8 Dec, A0 on the stack's move: a test change must not weaken the gate). The 172's cabin clears a
+    // drum on a crate (0.85 m) at a 45 cm width from the front seats' backs to the rear seats (x 0.8-1.4: 0.91-1.09 m
+    // measured on the refit), and its roof slopes down behind them (0.84 at x 1.6, 0.68 at 2.0) as a 172's does over its
+    // baggage shelf. Both held: a roof that drops into the cabin fails the first, a hold that stops sloping (the tailcone
+    // as tall as the cabin) the second
+    {
+      const H = c172.hold, clearAt = x => {
+        const i = Math.round((x - H.x0) / H.dx), row = H.half[i], fl = H.y0 + H.floor[i] / 100;
+        let top = -1; row.forEach((v, j) => { if (v >= 23) top = j; });
+        return H.y0 + (top + 1) * H.dy - fl;
+      };
+      const cab = [0.8, 1.0, 1.2, 1.4].map(clearAt), aft = [1.6, 1.8, 2.0].map(clearAt);
+      ok(cab.every(c => c >= 0.85 - 1e-9), 'the cabin clears a drum on a crate from the front seats to the rear (x 0.8-1.4: ' + cab.map(c => c.toFixed(2)).join(' ') + ' m >= 0.85)');
+      ok(aft[0] < cab[3] && aft[2] < aft[0] && aft[2] < 0.80, 'the roof slopes down behind the rear seats (x 1.6-2.0: ' + aft.map(c => c.toFixed(2)).join(' ') + ' m)');
+    }
     const low = M.freightLoadTarget(c172, Object.assign({}, sC, { placed: sC.placed.filter(p => p.id === 'crate').map(p => Object.assign({}, p, { at: Object.assign({}, p.at, { x0: 2.4, x1: 3.0 }) })) }), 'drum', { x: 2.7, z: 0 });
     ok(!low.ok && /roof is too low|hold closes/.test(low.why), 'refused: the drum on a crate under the tail\'s low roof (' + low.why + ')');
     // (REDS 8 Dec, A0: a refused drum (over.ok false, no row) threw here - "reading 'at'" - and hid every row after it; the row
