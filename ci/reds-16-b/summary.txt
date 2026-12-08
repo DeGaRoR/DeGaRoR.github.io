@@ -1,3 +1,4 @@
+NOTE CLOUDGHOST: the gate's own block says GATE CLOUDGHOST: PASS (12/12), exit code 0 (run.log line 21), but run_gates' summary table says CLOUDGHOST FAIL 0.0 s (line 127). Its part 2 (the box measure) is retired 8 Dec. The runner's verdict is kept below; the disagreement is the runner's.
 CLOUDGHOST FAIL
 COMMITHYGIENE PASS
 GEOPARITY PASS
