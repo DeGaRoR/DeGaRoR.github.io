@@ -652,10 +652,7 @@ PAGE.post = ctx => {
 
   const FS = (CG2 && CG2.CAGE_UNIT || 1) * (P.planeScale || 1);
   const wire = $('wire') && $('wire').checked;
-  // R5 (PERF-LEAD 7 Dec, the user: 'absolute garage responsiveness'): under AEROSKIN (#mat 'material', the default view)
-  // the tail is cut by section as well - its material is the caller's section either way (tailMat), so this only splits
-  // the faces the way the FLOWN model has them, and a capture finds the tail already neutral (no whole build out and back)
-  const bySec = !$('color') || $('color').checked || !!($('mat') && $('mat').value === 'material');
+  const bySec = !$('color') || $('color').checked;
   group = new THREE.Group();
   // NAMED for the editor (G76/G77): the part table says which layer a
   // part lives in, and G79's raycast resolves a hit to a part through
