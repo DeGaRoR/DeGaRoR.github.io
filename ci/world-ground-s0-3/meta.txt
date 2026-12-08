@@ -1,0 +1,9 @@
+job world-ground-s0-3
+ref claude/world-ground-s0 -> 62eb735407902b00fcc8a45c30756c47e14d9fa3
+start 2026-12-08T09:59:39Z
+nproc 4
+build 0
+cwd /workspace/wt-job-world-ground-s0-3
+cmd:
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=$(($(nproc)-1)) --only=BUILT,COMMITHYGIENE,SPLAT
+end 2026-12-08T09:59:45Z

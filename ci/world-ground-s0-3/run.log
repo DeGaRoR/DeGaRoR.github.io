@@ -1,0 +1,23 @@
+=== CMD 2026-12-08T09:59:39Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=$(($(nproc)-1)) --only=BUILT,COMMITHYGIENE,SPLAT
+=== SPLAT ===
+PASS render_world splices v2's text in the splat's place (common, map under the apron skip; no normal / roughness splice)
+4. (--gpu not asked: the sampler census on Jolene and the fxc probe need Chrome; node tools/_splat_check.js --gpu)
+GATE SPLAT: PASS
+=== COMMITHYGIENE ===
+note: 2 commit(s) since origin/master (merge-base e27956091)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== BUILT ===
+  the working tree's outputs = the fresh build (7 files)
+  HEAD 62eb735407's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+SPLAT     PASS     5.6 s
+COMMITHYGIENE PASS     1.0 s
+BUILT     PASS     3.0 s
+total              9.6 s
+wall               5.6 s  (jobs 3)
+
+BATTERY: PASS
+=== CMD exit=0 2026-12-08T09:59:45Z
