@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-08T21:08:01Z)
+# WORKER-3 status (2026-12-08T21:27:20Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -22,7 +22,11 @@ reds-derived-9b
 12. shell-omega-base - f3b86e723 (f3b86e723)
 13. pilot-taxi-b - claude/pilot-rolltoe (017c24a48), build
 14. reds-anchors-1 - b7189b615fe22a4072a7adc628d7175fab182557 (b7189b615)
-15. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+15. archaeo-c-b - claude/planes-archaeo-tow (956f062df), build
+16. archaeo-c-m - bab27dd1d (bab27dd1d)
+17. archaeo-d-b - claude/planes-archaeo-tow (956f062df), build
+18. archaeo-d-m - bab27dd1d (bab27dd1d)
+19. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
