@@ -1,12 +1,11 @@
-# WORKER-1 status, 2026-12-08T07:25:57Z
+# WORKER-1 status, 2026-12-08T07:28:15Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- pl-wt-e since 07:25:52Z
+- mapreds-names-r4 since 07:28:09Z
 
 ## Queue, in order
-- mapreds-names-r4  ref=ef4450cf3
 - ws193-master-c  ref=4a565ea1d
 - ws240-order  ref=claude/planes-ws240 build
 - world-ground-s0-3  ref=claude/world-ground-s0
