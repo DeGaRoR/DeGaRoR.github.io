@@ -1,0 +1,9 @@
+job deform-dmg-b
+ref f321ce05a -> f321ce05aaf7640a48b8551a59ca563b2abe78e3
+start 2026-12-08T00:14:22Z
+nproc 4
+build 1
+cwd /workspace/wt-job-deform-dmg-b
+cmd:
+node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --only=DMGCLUSTERS,DMGINST ; node flyDiy/tools/_dmg_clusters_check.js ; node flyDiy/tools/_dmg_instruments_check.js
+end 2026-12-08T00:37:57Z

@@ -1,0 +1,4 @@
+DMGCLUSTERS FAIL | FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.39 kN.m bending, -1.32 torque; limits 5.03 / 25.38 / 14.65), 16 members broken (fin:attach, 0 others), the part rigid to 0.3 mm and 2.42 m off; clusters now SHELL:22, FIN:1
+DMGINST FAIL | FAIL  every k x 5 in flight (past the integrator's limit): tripped at frame 1 as 'speed' (node 65 at 494.33 m/s off the CG), every number finite, stats().bad; it never went NaN in 600 frames - the old watchdog would have flown it on (at rest the fastest node r
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-08T00:37:57Z
