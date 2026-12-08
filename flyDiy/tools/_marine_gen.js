@@ -339,7 +339,7 @@ const PRO_LOOK = {
   pile: { set: 'darkwood', tint: 0xb4aa9c, rough: 0.97 },   // creosoted piles
   steel: { set: 'galv', tint: 0xd8dcdc, rough: 0.55 },      // hot-dip galvanised fittings
   body: { set: 'concrete', gain: 1.45, rough: 0.9 },      // precast concrete: the pontoons, the guide piles, the abutment and its steps
-  buoy: { set: 'concretec', tint: 0xe2583a, rough: 0.68, noMap: 1, noNrm: 1 },   // moulded vinyl: its own red, the set's sheen (no scan under it, no relief: a tilted normal map on a 12-round lathe lights each face its own way and the buoy reads as facets)
+  buoy: { set: null, tint: 0xe2583a, rough: 0.78 },   // moulded vinyl: NO library set (the user via A0, 8 Dec: textures no bigger than they look) - the strip buoys' shared painted sheet only (rwy_kit.js buoySheet, 256 x 128), its red dulled as theirs, their sheen
 };
 // a vertex range's occlusion times k: a board's own tone, the shade under a deck
 function aoMul(bag, v0, k) { const a = bag.raw().ao; for (let i = v0; i < a.length; i++) a[i] *= k; }
@@ -1259,13 +1259,11 @@ function applyFinish(P, F) {
       if (!m || !sets || !sets[L.set]) continue;
       HG.dressMat(m, L.set, 0, { rough: L.rough, nrm: L.nrm });
       if (m.color && L.gain && m.color.setScalar) m.color.setScalar(L.gain); else if (m.color && m.color.setHex) m.color.setHex(L.tint);   // (the concrete set is dark: the ramp lifts it 1.5x too)
-      if (L.noMap) { m.map = null; m.needsUpdate = true; }
-      if (L.noNrm) { m.normalMap = null; m.needsUpdate = true; }
     }
     // THE BUOYS WEAR THE STRIP BUOYS' PAINTED SHEET (the user 8 Dec: "the buoys marking the water strips have been very
     // nicely weathered - why wouldn't you use the same"): rwy_kit.js buoySheet, their red dulled as theirs are, their sheen
     const RK = typeof window !== 'undefined' && window.RWY_KIT, sheet = RK && RK.buoySheet && M.buoy ? RK.buoySheet(T) : null;
-    if (sheet) { M.buoy.map = sheet; if (M.buoy.color && M.buoy.color.setHex) { M.buoy.color.setHex(PRO_LOOK.buoy.tint); RK.buoyDull(M.buoy.color); } M.buoy.roughness = 0.78; M.buoy.needsUpdate = true; }
+    if (sheet) { M.buoy.map = sheet; if (M.buoy.color && M.buoy.color.setHex) { M.buoy.color.setHex(PRO_LOOK.buoy.tint); RK.buoyDull(M.buoy.color); } M.buoy.roughness = PRO_LOOK.buoy.rough; M.buoy.needsUpdate = true; }
   }
   for (const k of ['deck', 'pile', 'beam', 'steel', 'body', 'rock', 'buoy', 'slab', 'planks']) HG.shadeHouse(M[k], SHADE_U);
   // salt and weed: the timber below the tide is darker and greener than the deck
