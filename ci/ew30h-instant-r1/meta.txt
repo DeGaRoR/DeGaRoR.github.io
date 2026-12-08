@@ -1,0 +1,9 @@
+job ew30h-instant-r1
+ref 107bb40ea -> 107bb40ea3f5745eb4a763121df06cfde4acab95
+start 2026-12-08T22:47:51Z
+nproc 4
+build 0
+cwd /workspace/wt-job-ew30h-instant-r1
+cmd:
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=INSTANT
+end 2026-12-08T23:05:06Z

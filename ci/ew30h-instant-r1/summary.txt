@@ -1,0 +1,3 @@
+INSTANT FAIL (4 row(s) differ) | 4 row(s) differ
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-08T23:05:06Z
