@@ -13,6 +13,6 @@
 ## step 7/8: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=GEAR   [exit 0]
   GATE GEAR: PASS
 ## step 8/8: cd flyDiy && node --max-old-space-size=6144 tools/_derived_check.js --planes list:12,list:41   [exit running]
-    GATE DERIVED: 2 aeroplanes, the derived reads' own rows
-    == list:12 DC-3-alike  (boot)  derived reads on: s1X
-       called in one plain build: derived 2, over 12
+       seatH      -> 1.2      objects 1181/1181  same  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+       (759 s)
+    list:41 not loaded in the page (the spec on the stand did not change): a fresh boot
