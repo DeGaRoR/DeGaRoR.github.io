@@ -1,0 +1,5 @@
+  'cub trunk25: read every 1 / 2 / 6 / 30 fixed steps (60 / 30 / 10 / 2 fps) - the same ties, torn at the same instants, the same bits': '7f201aedc435 7f201aedc435 7f201aedc435 7f201aedc435',
+  'cub t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits': '186b67e9424c',
+  'cub t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits': '123385a17832',
+  'metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits': '86ed9f4eb825',
+  'metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits': '0429b00b2077',
