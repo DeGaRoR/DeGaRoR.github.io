@@ -1,0 +1,10 @@
+job: mapreds-jd49x-m2
+ref: a269f84c0
+sha: a269f84c0cbedfeba16e46ed350001f0ee00381d
+start: 2026-12-08T04:38:28Z
+nproc: 4
+node: v22.23.5
+build: 0 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  git fetch origin claude/ready/mapreds-r39-1 && cd flyDiy && node --max-old-space-size=4096 tools/_tmp_jd49x_variants.js > ../ci/mapreds-jd49x-m2/variants.txt 2>&1; tail -30 ../ci/mapreds-jd49x-m2/variants.txt
+end: 2026-12-08T04:39:18Z
