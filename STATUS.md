@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-08T19:08:38Z)
+# WORKER-3 status (2026-12-08T19:25:32Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -18,7 +18,8 @@ pilot-master-arch2
 8. deform-fin-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
 9. deform-metal-rows-r2 - 8d036cae719fde4f1cbfbe5cec8f7531494960a8 (8d036cae7), build
 10. piers-a-2 - claude/world-piers/ws190-wip (8e58fa0b9)
-11. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+11. ws246-cheap-g3 - claude/ws246-mudfx-cheap (e13b9710a), build
+12. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
