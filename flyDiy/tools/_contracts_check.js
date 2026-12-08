@@ -323,6 +323,12 @@ function run(mut) {
       const fly = A[id].stages[i].subs.filter(s => s.do !== 'deliver' && s.do !== 'accept'), who = M.contractDoers(fly);
       ok(who.includes('c172stol'), 'physical: ' + id + ' stage ' + i + ' is the STOL Cessna\'s (doers: ' + (who.join(', ') || 'none') + ')');
     }
+    // (contracts-stol-2, the user 6 Dec "reroute to the Cub"): an offer has no tech gate and the STOL Cessna is tech stage 3,
+    // so EVERY leg of these three is sized for the Cub (tech 1) - one seat, 90 kg a flight
+    for (const id of ['minedock.02', 'minedock.03', 'resort.05']) A[id].stages.forEach((st, i) => {
+      const fly = st.subs.filter(s => s.do !== 'deliver' && s.do !== 'accept'), who = M.contractDoers(fly);
+      ok(who.includes('cub') && who.includes('c172stol'), 'physical: ' + id + ' stage ' + i + ' is the Cub\'s (tech 1) and the STOL Cessna\'s (doers: ' + (who.join(', ') || 'none') + ')');
+    });
   }
   // a sample of the generator: seeds x providers x epochs x reputations
   const SEEDS = Array.from({ length: 24 }, (_, i) => 'seed' + i).concat([0, 1, 42, 'jolene']);

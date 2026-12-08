@@ -4852,9 +4852,10 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // (window.FLYDIY_BAKE_RETRY = false: no retry, still hidden)
       let verdict, verdictDue = false;
       const judge = l => IMPA.H.verdict(l, verdict, tries || 0, n => { try { bakeImpostorAtlasNow(src, tag, l, n); } catch (e) { console.warn('impostor bake retry:', e && e.message); } });
-      const shout = c => { atlas.check = c; verdict = c || null; if (c && (c.cover < 0.005 || c.mean < 8))
+      const shout = c => { if (c) c.floor = IMPA.H.floorOf(tag);   // the per-series EMPTY floor (imp_hold.js: a snag / dead_* sheet is thin)
+        atlas.check = c; verdict = c || null; if (c && IMPA.H.bad(c))
         console.error('impostor bake: ' + (tag ? tag.key + ' ' + tag.series : 'cone') + ' sheet ' +
-          (c.cover < 0.005 ? 'EMPTY' : 'BLACK') + ' (drawn ' + (c.cover * 100).toFixed(2) + ' %, mean byte ' + c.mean.toFixed(1) + ')' + (tries ? ' - retry ' + tries : ''));
+          (IMPA.H.empty(c) ? 'EMPTY' : 'BLACK') + ' (drawn ' + (c.cover * 100).toFixed(2) + ' %, mean byte ' + c.mean.toFixed(1) + ')' + (tries ? ' - retry ' + tries : ''));
         if (atlas.layer >= 0) judge(atlas.layer); };
       atlas.check = null;
       if (typeof renderer.readRenderTargetPixelsAsync === 'function' && renderer.capabilities && renderer.capabilities.isWebGL2 !== false) {
