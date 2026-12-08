@@ -17347,7 +17347,9 @@
       for (const m of (Array.isArray(o.material) ? o.material : [o.material])) {
         if (!m || m.visible === false) continue;
         const d = m.userData || {};
-        if (!d.uLawn && !d.hangarShell && !(o.userData && o.userData.coarseFill)) continue;
+        // (WS-190, A0 8 Dec: the piers' and floats' dressed materials too - their near rung is hidden until 60 m, and its
+        //  first sight linked its programs then; one representative per program and layout, as for the lawn)
+        if (!d.uLawn && !d.hangarShell && !(o.userData && o.userData.coarseFill) && !/marine kit/.test(String(d.progOwner || ''))) continue;
         const pp = renderer.properties.get(m), pr = pp && pp.currentProgram;
         const key = (pr ? pr.cacheKey : m.uuid) + '|' + kind + '|' + layout;
         const prev = reps.get(key);
