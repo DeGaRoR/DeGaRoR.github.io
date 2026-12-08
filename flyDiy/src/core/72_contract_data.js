@@ -87,7 +87,7 @@ const CONTRACT_FIELDS = {
 //   tankL      the vessel's litres (energyL); power the energy kind (fuel | electric)
 // What a design CAN DO is judged from these alone (contractCanDo, 73_): the load against the cabin, the loaded
 // take-off distance against both strips, the gear against both surfaces, the range against the leg.
-// SNAPSHOTS-OF 84493dd08b681ee7 (tools/snapshots.js: CONTRACT_DESIGNS, FREIGHT_CARDS and PROCURE eff measured off these build files)
+// SNAPSHOTS-OF e48e81015a72c8e4 (tools/snapshots.js: CONTRACT_DESIGNS, FREIGHT_CARDS and PROCURE eff measured off these build files)
 const CONTRACT_DESIGNS = {
   cub:    { id: 'cub',    label: 'Cub',             build: 'builds/cub_2026-09-20_corrected.json',
             gear: 'wheels', seats: 2, bagKg: 10, massKg: 476, emptyKg: 354, toM: 157,
@@ -98,6 +98,10 @@ const CONTRACT_DESIGNS = {
   c172:   { id: 'c172',   label: 'Cessna 172',      build: 'builds/cessna172r_2026-11-08.json',
             gear: 'wheels', seats: 4, bagKg: 40, massKg: 1006, emptyKg: 653, toM: 351,
             cruiseKmh: 195, rangeKm: 1250, spanM: 11, cost: 120195, tankL: 224.7, power: 'fuel' },
+  // (WS-233, the user 7 Dec: "Yes, add it" - their own STOL Cessna, the career's short-strip Cessna; the numbers are snapshots.js')
+  c172stol: { id: 'c172stol', label: 'Cessna STOL', build: 'builds/cessna_stol_2026-12-07.json',
+            gear: 'wheels', seats: 4, bagKg: 40, massKg: 1132, emptyKg: 780, toM: 168,
+            cruiseKmh: 172, rangeKm: 747, spanM: 11, cost: 156371, tankL: 224.7, power: 'fuel' },
   c172f:  { id: 'c172f',  label: 'Cessna floats',   build: 'bugReports/cessnaFloatsWOrks.json',
             gear: 'floats', seats: 4, bagKg: 40, massKg: 1018, emptyKg: 800, toM: 240,
             cruiseKmh: 204, rangeKm: 104, spanM: 11, cost: 202874, tankL: 26.5, power: 'fuel' },

@@ -74,6 +74,7 @@ const CLASSES = {
   "Client Cub": ["story", "builds/cub_2026-09-20.json", "N1938J"],
   // ("Cessna 172 (career)", list:40 B-CESS: retired by the user 13 Nov, "one official Cessna" - list:50; now a test copy)
   "Cessna 172 floats (career)": ["story", "bugReports/cessnaFloatsWOrks.json", "B-CESF"],
+  "Cessna STOL": ["story", "builds/cessna_stol_2026-12-07.json", "C-STOL"],   // (the user 7 Dec, WS-233: "Yes, add it" - the short-strip Cessna, CONTRACT_DESIGNS c172stol)
   "Twin busher floats 4b": ["original", "builds/candidates/Twin_busher_floats_4b.json", "F-FORE"],
   "Ultralight twin on floats": ["original", "builds/candidates/build_v7_ultralight_2026-09-05_floats.json", "F-JTWF"],
   "STOL Cub": ["original", "builds/candidates/stol_cub_showcase.json", "F-STOL"],

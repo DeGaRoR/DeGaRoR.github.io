@@ -106,6 +106,7 @@
     {"n":109,"list":"original","name":"PA-28 Cherokee","reg":"K96NR","file":"builds/player/pa28_cherokee_2026-12-04.json"},
     {"n":110,"list":"original","name":"Pipistrel Starter","reg":"F-PIPT","file":"builds/player/pipistrel_starter_2026-12-04.json"},
     {"n":111,"list":"wip","name":"Risen","reg":"N86DN","file":"builds/player/risen_2026-12-04.json"},
-    {"n":112,"list":"legacy","name":"Test copy: Chinook reference","reg":"C-ICHK","file":"builds/chinook_2026-09-21_corrected.json","note":"The original Chinook benchmark for REAL-FIGURES and flight gates."}
+    {"n":112,"list":"legacy","name":"Test copy: Chinook reference","reg":"C-ICHK","file":"builds/chinook_2026-09-21_corrected.json","note":"The original Chinook benchmark for REAL-FIGURES and flight gates."},
+    {"n":113,"list":"story","name":"Cessna STOL","reg":"C-STOL","file":"builds/cessna_stol_2026-12-07.json","thumb":"list:113","note":"the user's own STOL Cessna (WS-233, 7 Dec: \"Yes, add it\"): O-540 + Hartzell, slotted flaps, VGs, auto slats; the career's short-strip Cessna (CONTRACT_DESIGNS c172stol) beside the 172"}
   ]
 }

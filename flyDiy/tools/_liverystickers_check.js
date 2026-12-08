@@ -238,7 +238,8 @@ function run(SRC) {
   // 4 OFFICIAL ---------------------------------------------------------------------------------------------------
   {
     // the builds that wear the user's own stickers, by file: how many slots each has on (every other build: none)
-    const USER_STICKERS = { 'builds/player/chinook_stol_2026-12-04.json': 1, 'builds/player/pa28_cherokee_2026-12-04.json': 1 };
+    const USER_STICKERS = { 'builds/player/chinook_stol_2026-12-04.json': 1, 'builds/player/pa28_cherokee_2026-12-04.json': 1,
+                            'builds/cessna_stol_2026-12-07.json': 1 };   // WS-233: the user's STOL Cessna, official 7 Dec, wears its one sticker
     const files = [];
     const walk = d => { for (const f of fs.readdirSync(path.join(ROOT, d))) { const p = path.join(d, f);
       if (fs.statSync(path.join(ROOT, p)).isDirectory()) { if (f !== 'lists') walk(p); } else if (f.endsWith('.json') && f !== 'index.json') files.push(p); } };

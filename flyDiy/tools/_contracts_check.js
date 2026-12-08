@@ -257,7 +257,7 @@ function run(mut) {
     for (const n of ['massKg', 'emptyKg', 'toM', 'cruiseKmh', 'rangeKm', 'spanM', 'cost', 'tankL'])
       ok(X && Math.abs(D[n] - X[n]) <= 0.03 * Math.abs(X[n]), k + '.' + n + ' ' + D[n] + ' is the certificate\'s ' + (X && X[n] && X[n].toFixed(1)));
   }
-  ok(eq(Object.keys(DS).sort(), ['c172', 'c172f', 'cub', 'jodel', 'twinf']), 'the five validated designs (Cub, Jodel, C172, C172 floats, the twin on floats)');
+  ok(eq(Object.keys(DS).sort(), ['c172', 'c172f', 'c172stol', 'cub', 'jodel', 'twinf']), 'the six validated designs (Cub, Jodel, C172, C172 floats, the twin on floats, the STOL Cessna)');   // (WS-233: the user 7 Dec, 'Yes, add it' - their STOL Cessna a career design)
   // (G2735 ACCEPT-XWIND) A CROSSWIND CRITERION IS THE DESIGN CHECK'S RUDDER ROW (genDesignCheck ctl.rudder: no flight,
   // no bench ladder), and every build contract that asks one - authored or a follow-up - is met by a validated design
   {
