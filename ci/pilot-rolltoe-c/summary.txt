@@ -9,6 +9,12 @@ DMGTYRE FAIL  FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the
     FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 33.6 deg (<= 15), 1 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
     GATE DMGTYRE: FAIL (5)
 GLIDE PASS
+JOINPARITY FAIL  FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.613/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484924056771908 vs 8.477218907026227
+    FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.613/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484924056771908 vs 8.477218907026227
+    FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+    FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+    FAIL no tool flies a validated build raw: _beta_check.js, _garagetaps_check.js, _muddeposit_check.js, _precise_check.js, _qscut_check.js, _tutorlock_check.js, _unify_check.js, large_hangar_shot.js, large_hangar_store_shot.js
+    GATE JOINPARITY: 4 FAIL
 MISSIONS PASS
 SKIS FAIL  FAIL builds/cub_2026-09-20_corrected.json: def 67eaf6303c49, sheet 92c4c3242a44, 300 steps 4ca749961afd (base 67eaf6303c49 / 59b09f2c0aa5 / 4ca749961afd)
     FAIL builds/cub_2026-09-20_corrected.json: def 67eaf6303c49, sheet 92c4c3242a44, 300 steps 4ca749961afd (base 67eaf6303c49 / 59b09f2c0aa5 / 4ca749961afd)
@@ -19,6 +25,10 @@ SKIS FAIL  FAIL builds/cub_2026-09-20_corrected.json: def 67eaf6303c49, sheet 92
     FAIL tools/fixtures/test_copies/superpetrel_V4_1.json: def cfddbed63fbe, sheet fe6f8dbfe57b, 300 steps ade57a89db88 (base cfddbed63fbe / 6e204343f411 / ade57a89db88)
     FAIL builds/candidates/carbon_cub_ss.json: def 951fb723ce84, sheet 924834f2cdda, 300 steps fb7e5546378d (base 951fb723ce84 / fefa127c3fb7 / fb7e5546378d)
     GATE SKIS: FAIL (7)
+SKISARDENT FAIL  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 7486 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the
+    GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
+    FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 7486 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+    GATE SKISARDENT: FAIL (1)
 SKISFLY PASS
 TOUR FAIL  FAIL 5 the user's Cub: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
     FAIL 5 the user's Cub: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
