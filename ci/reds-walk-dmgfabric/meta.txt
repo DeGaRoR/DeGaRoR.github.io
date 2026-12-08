@@ -17,3 +17,5 @@ node: v22.23.5
 NOTE: ref claude/reds-walks is at d979aa664, not the expected 243cfc18a; ran the live ref.
 resume: seeded walk_out from the earlier run (62 cached reads)
 cmd: git fetch --unshallow origin || true; git fetch origin master; ABS=$(pwd)/flyDiy/tools/reds_walk; git worktree add --detach ../wt-dmgfabric df347ca21; SEED=f9f813191,cc0bf3f4c,c52beccb2,0b5b23b5a,2bea6b213 WALK_OUT=ci/reds-walk-dmgfabric/walk_out node flyDiy/tools/reds_walk/digest_walk.js ../wt-dmgfabric df347ca21 e27956091 dmgfabric -- node $ABS/dmgfabric_print.js
+exit: 0
+end: 2026-12-08T11:27:18Z
