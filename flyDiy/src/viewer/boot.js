@@ -458,15 +458,19 @@
     // in 120-137 s, every step landing: the 120 s timeout lifted the screen mid-chain (train 35: before first light, the
     // loop never started - 0 frames; train 36: the shed shown half-built at 8 fps while the chain compiled under it). A
     // step finished or a step's own count rising within the idle window is progress (B._progT): the hard timeout lifts
-    // only a chain that has stopped moving; 'nothing landed for 30 s' stays as it was, and five times the hard timeout is
+    // only a chain that has stopped moving; 'nothing landed for 30 s' stays as it was, and B.opt.last (600 s) is
     // the last resort whatever moves (a chain that never ends)
     // The final step hands off to 'landing' while three rendered quiet frames
     // are verified. Keep its recent progress valid across that handoff; otherwise
     // a healthy >120s load races the watchdog just before ready(). Idle and
     // absolute limits remain unchanged, including a landing that stops drawing.
+    // PERF-LEAD 8 Dec (GATE BOOTLIFT 'hard'): the last resort is its OWN limit (B.opt.last, 5 x the default hard = 600 s), no
+    // longer 5 x B.opt.hard - the gate's hard = 1 ms made it 5 ms, so the first watch tick after 'world' lifted a moving chain
+    // (green only while the chain after 'world' ended inside one 2 s tick). The game's limits are unchanged.
+    const last = (B.opt.last || 5 * 120000) * k;
     const moving = B._progT && t - B._progT < idle && (B.state === 'loading' || B.state === 'landing');
-    if (t - B.lastEvent >= idle || (t - B.opt.t0 >= hard && !compiling && !moving) || t - B.opt.t0 >= 5 * hard) {
-      fail(t - B.opt.t0 >= hard ? 'hard timeout' : 'nothing landed for ' + Math.round(idle / 1000) + ' s'); return; }
+    if (t - B.lastEvent >= idle || (t - B.opt.t0 >= hard && !compiling && !moving) || t - B.opt.t0 >= last) {
+      fail(t - B.opt.t0 >= last ? 'hard timeout (the last resort, ' + Math.round(last / 1000) + ' s)' : t - B.opt.t0 >= hard ? 'hard timeout' : 'nothing landed for ' + Math.round(idle / 1000) + ' s'); return; }
     B._watchArmed = t; if (hasTimer) setTimeout(watch, 2000);
   }
   function armWatch() { B.lastEvent = now(); }
