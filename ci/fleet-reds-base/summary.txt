@@ -1,11 +1,23 @@
+# verdicts per A0's rule (8 Dec): PASS/FAIL only from the gate's own GATE line; THROW / ETIMEDOUT / kill / no GATE line = NO VERDICT. Indented lines are the gate's own check lines, quoted.
 
 == DESIGNCHECK.log
 DESIGNCHECK FAIL  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+    FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+    GATE DESIGNCHECK: FAIL
 == FLEX.log
 FLEX FAIL  FAIL  tail arm: the tube factor is live (K 1 reads 3x softer in rise or roll)
+    GATE FLEX: PASS
+    GATE FLEX: PASS
+    FAIL  tail arm: the tube factor is live (K 1 reads 3x softer in rise or roll)
+    GATE FLEX: FAIL
 == LOAD.log
 LOAD FAIL  FAIL  every airframe survived the ultimate load
+    FAIL  every airframe survived the ultimate load
+    GATE LOAD: FAIL
 == TAKEOFF.log
 TAKEOFF FAIL  FAIL turn-around (cub, East Point): never off the strip — 21.9 s, -5.7 m past an end
+    FAIL turn-around (cub, East Point): never off the strip — 21.9 s, -5.7 m past an end
+    GATE TAKEOFF: FAIL
 == TOW.log
-TOW FAIL  FAIL CIRCUIT  archaeopteryx: released at 95 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 220 m out, glide ratio flown 1.2: ; landed on the runway, 1999 m in (1485 past the aim), 5.0 m off the centreline, sink 16.04 m/s, 326 m
+TOW NO VERDICT  ETIMEDOUT: [spawn error] ETIMEDOUT after 1800000 ms
+    FAIL CIRCUIT  archaeopteryx: released at 95 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 220 m out, glide ratio flown 1.2: ; landed on the runway, 1999 m in (1485 past the aim), 5.0 m off the centreline, sink 16.04 m/s, 326 m left (capsized)
