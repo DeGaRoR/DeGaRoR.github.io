@@ -126,7 +126,7 @@
     fan: true,                       // the rooster tail: a spray sheet off each throwing tyre (one quad a wheel, the same draw)
     fanLen: 1, fanOpacity: 0.5, fanRise: 0.36,   // its length (x), its densest alpha, its rise (rad above the run)
     splatDirt: 0.5,                  // a wet DIRT strip's clods leave splats too (x the mud's share); 0: only mud and slush
-    dustSat: 1.2,                    // the dry dust's colour saturation about its own luminance: a browner haze, as bright
+    dustSat: 1,                      // the dry dust's colour saturation about its own luminance (F9 only: 1 keeps it its ground's own hue, the user's 10 Nov ruling, GATE DUST 5b)
   };
   // ?dustlook=0: the 9 Nov look (the class rows, the full density, the 4x lobe) - the before/after's lever
   try { if (typeof location !== 'undefined' && /[?&]dustlook=0/.test(location.search || '')) { LOOK.dens = 1; LOOK.fwdMax = 4; LOOK.ground = false; LOOK.v2 = false; } } catch (e) {}
