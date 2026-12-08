@@ -27,3 +27,5 @@
   GATE ALTIPORT: FAIL (2)
 ## step 5/17: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=SLOPE   [exit 0]
   GATE SLOPE: PASS
+## step 6/17: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TOW   [exit running]
+  NO VERDICT TOW (still running)
