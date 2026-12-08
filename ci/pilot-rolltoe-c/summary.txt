@@ -54,3 +54,7 @@ TOUR FAIL  FAIL 5 the user's Cub: the game's flight - the game's day and the pag
     GATE TOUR: PASS
 == DIRECT _tour_check.js --shard=0/4 --show (no run_gates, no timeout): its GATE/ok/FAIL lines
 ===== EXIT 1 2026-12-08T17:03:02Z
+  FAIL 5 the user's Cub: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
+  FAIL 5 the user's Cub w2 > HOME: the roll began at the strip's hold or nearer the end  (514.1 m (the hold 110 m in))
+GATE TOUR: FAIL (2)
+(the direct run's 'ok' lines: 6 of 6 legs flown and back at HOME for the Cub; only the w2 > HOME roll-start check fails, 514.1 m against the 110 m hold. Full output in run.log, CMD 5.)
