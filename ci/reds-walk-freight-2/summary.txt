@@ -1,0 +1,15 @@
+WALK (not a gate). CHANGE / FINAL lines first, then the whole digest_walk.js stdout (from run.log); per-commit outputs in walk_out/freight/
+FINAL 2509e4d5c
+
+From https://github.com/DeGaRoR/DeGaRoR.github.io
+ * branch                master     -> FETCH_HEAD
+   f3b86e723..8d036cae7  master     -> origin/master
+Preparing worktree (detached HEAD f9f813191)
+HEAD is now at f9f813191 train L40J: merge origin/claude/ready/one-cessna-4
+freight: 102 first-parent commits f9f813191..2509e4d5c | bash /workspace/wt/flyDiy/tools/reds_walk/freight_crash.sh
+  read 0 f9f813191
+  read 101 2509e4d5c
+FINAL 2509e4d5c
+reading 'at'
+
+===== EXIT 0 2026-12-08T19:01:25Z
