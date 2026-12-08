@@ -52,7 +52,30 @@ const flankEnd = finM.length ? Math.min(...finM.filter(x => x > D.moorX), D.L / 
 yes(D.moorX - (-D.L / 2) >= 4 && flankEnd - D.moorX >= 4,
   'the station ' + D.moorX + ' m lies on the open flank with 4 m each way at least (' + (-D.L / 2) + ' .. ' + flankEnd.toFixed(2) + ')');
 yes(D.clear >= 0.2 && D.clear <= 0.8, 'the hull stands ' + D.clear + ' m off the flank (0.2 .. 0.8: touching the fenders, not out at sea)');
-
+// (8 Dec, the first draft: the floatplane broke up at its mooring) THE COLLIDER, NOT THE DRAWING: the float as the game
+// registers it (_pier_fixture.js: 1 m cells on the item's lattice) reaches past its drawn flank. The hull's side at the
+// station, 5 cm toward the float, must be free of it from the water to the deck, 6 m fore and aft of the station
+{
+  let OB = null, F = null;
+  try {
+    const oc = { console, Math, JSON, Object, Array, Map, Set, Float32Array, Float64Array, Int32Array, Int16Array, Uint8Array, Uint16Array, isFinite, Number, String };
+    oc.window = oc; vm.createContext(oc);
+    vm.runInContext(read('src/core/29_obstacles.js') + '\nwindow.OBSTACLES = OBSTACLES;', oc, { filename: '29_obstacles.js' });
+    OB = oc.OBSTACLES; F = require('./_pier_fixture.js')(FLY, OB, 'float');
+  } catch (e) { console.log('  (' + (e && e.message) + ')'); F = null; }
+  yes(!!F, 'the float\'s collider loads (_pier_fixture.js on src/core/29_obstacles.js)');
+  if (F) {
+    const s0 = F.site.at, c = Math.cos(D.site.yaw), sn = Math.sin(D.site.yaw), o = [0, 0, 0];
+    const inIt = (x, y, z) => !!OB.penetration(F.rec, s0.x + x * c + z * sn, y, s0.z - x * sn + z * c, o);
+    const zHull = -D.W / 2 - D.clear, hits = [];
+    for (let x = D.moorX - 6; x <= D.moorX + 6 + 1e-9; x += 0.5)
+      for (const y of [0.05, 0.2, 0.4]) if (inIt(x, y, zHull + 0.05)) hits.push(x.toFixed(1) + '/' + y);
+    let reach = null;
+    for (let k = 0; k <= 60 && reach == null; k++) { const z = -D.W / 2 - 1.5 + k * 0.025; if (inIt(D.moorX, 0.05, z)) reach = z; }
+    yes(!hits.length, 'the hull\'s side at the station (z ' + zHull.toFixed(2) + ') is clear of the float\'s collider (it starts at z ' +
+      (reach != null ? reach.toFixed(2) : 'none') + ')' + (hits.length ? ' - in it at ' + hits.slice(0, 6).join(' ') : ''));
+  }
+}
 console.log('3. the cargo');
 const onDeck = (x, z) => Math.abs(x) <= D.L / 2 - 0.3 && Math.abs(z) <= D.W / 2 - 0.25;
 const offDeck = D.cargo.filter(([, x, z]) => !onDeck(x, z));

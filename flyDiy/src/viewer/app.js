@@ -14119,7 +14119,8 @@
   const SCENE_DOCK = { site: { x: -3351, z: -9114, yaw: -2.3213 }, L: 26, W: 3.2, freeboard: 0.42,
     fingers: [{ x: -5, z0: 1.6, z1: 14.6, w: 1.6 }, { x: 11, z0: -14.6, z1: -1.6, w: 1.6 }],
     moorX: -2.5,             // the aeroplane's CG abreast this station of the open flank
-    clear: 0.30,             // its hull / floats this far off the flank (the fenders' depth and a little)
+    clear: 0.60,             // its hull / floats this far off the DRAWN flank: the float's collider (1 m cells on the item's
+                             // lattice) runs 0.4 m past it - at 0.30 the floats sat in it and were shoved up the side (8 Dec)
     walkFrom: 11.5,          // the passengers come down the float from its +x end (the finger's root)
     lane: 0.35,              // ...along this line (local z) of the deck
     // the cargo, deck-local (x along, z across: -1.6 the open flank) - stood off the walkers' lane
