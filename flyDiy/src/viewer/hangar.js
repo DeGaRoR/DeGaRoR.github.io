@@ -1506,7 +1506,9 @@ const SKY_ROWS = (typeof HANGAR_SKIES !== 'undefined' && HANGAR_SKIES &&
 // grade and this one are a line-for-line pair, and the light rig every row
 // quotes was MEASURED off the offline half. If the two ever drift the room is
 // lit for a sky it is not showing, so they ship together out of one file.
-const SKY_GRADE = (typeof HANGAR_SKY_GRADE !== 'undefined') ? HANGAR_SKY_GRADE : null;
+// DROPPED (hangar-hdri-drop, USER 8 Dec): the base panorama and its gain map are gone, so there is no grade to run:
+// gradeTextures() returns false and the room keeps skyMatBaked - what it already did under the physical sky (ATMO).
+const SKY_GRADE = null;
 let gradeScene = null, gradeMat = null, gradeCam = null, gradeReady = false;
 let skyDirty = false;
 

@@ -9508,49 +9508,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // the sun, not a tenth - under a Landsat albedo that is dark to begin with
   rigRows.island = Object.assign({}, rigRows.alps, { hemi: 0.55, hemiSky: 0xcfe0ff, hemiGnd: 0x3a3f30 });
   const rigCur = Object.assign({}, rigRows.sunset);
-  let alpsEnv = null, alpsState = null;
-  // the alps radiance, once: sRGB base / k * exp2(gain * gmax), the identity
-  // hangar_sky.js's grade shader uses, run on the CPU into a half-float
-  // equirect (see tools/_trees.html alpsBuild for the argument)
-  const buildAlpsEnv = done => {
-    // a bundle-scope const (hangar_sky.js, later in the bundle): reachable by
-    // name at call time, never as a window property
-    const G = (typeof HANGAR_SKY_GRADE !== 'undefined') ? HANGAR_SKY_GRADE
-            : ((typeof window !== 'undefined') && window.HANGAR_SKY_GRADE);
-    if (!G || !THREE.DataUtils || !THREE.PMREMGenerator) { alpsState = 'failed'; return; }
-    alpsState = 'loading';
-    const W = 2048, H = 1024, imgs = { base: new Image(), gain: new Image() };
-    let left = 2;
-    const go = () => {
-      if (--left) return;
-      try {
-        const c = document.createElement('canvas'); c.width = W; c.height = H;
-        const g2 = c.getContext('2d', { willReadFrequently: true });
-        g2.drawImage(imgs.base, 0, 0, W, H); const bd = g2.getImageData(0, 0, W, H).data;
-        g2.clearRect(0, 0, W, H);
-        g2.drawImage(imgs.gain, 0, 0, W, H); const gd = g2.getImageData(0, 0, W, H).data;
-        const half = THREE.DataUtils.toHalfFloat, out = new Uint16Array(W * H * 4);
-        const invK = 1 / G.k, gmax = G.gmax;
-        const s2l = v => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
-        for (let i = 0, n = W * H; i < n; i++) {
-          for (let ch = 0; ch < 3; ch++)
-            out[i * 4 + ch] = half(s2l(bd[i * 4 + ch] / 255) * invK * Math.pow(2, (gd[i * 4 + ch] / 255) * gmax));
-          out[i * 4 + 3] = half(1);
-        }
-        const t = new THREE.DataTexture(out, W, H, THREE.RGBAFormat, THREE.HalfFloatType);
-        t.mapping = THREE.EquirectangularReflectionMapping;
-        t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; t.needsUpdate = true;
-        const pm = new THREE.PMREMGenerator(renderer);
-        alpsEnv = pm.fromEquirectangular(t).texture;
-        pm.dispose(); t.dispose();
-        alpsState = 'ready';
-      } catch (e) { alpsState = 'failed'; }
-      if (done) done();
-    };
-    imgs.base.onload = go; imgs.gain.onload = go;
-    imgs.base.onerror = imgs.gain.onerror = () => { alpsState = 'failed'; };
-    imgs.base.src = G.base; imgs.gain.src = G.gain;
-  };
+  // THE ALPS ENVIRONMENT IS GONE (hangar-hdri-drop, USER 8 Dec: 'the current solution is good now'): it was the 8K hangar sky
+  // (media/tex/sky/, HANGAR_SKY_GRADE) run on the CPU into a PMREM, read only when the world had no probe; envMap stands in.
   const rigApply = () => {
     const R = rigCur, el = R.elev * Math.PI / 180, az = R.azim * Math.PI / 180;
     // the row's direction only when the rig is MANUAL (or the world has no day); otherwise the day's (dayApply)
@@ -9605,17 +9564,14 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       if (scene.fog) scene.fog.color.setHex(R.dome.haze);
     }
     if (probe) scene.environment = (interiorView && envIn) ? envIn : envMap;   // S5: the physical probe is the environment, whatever the row's `env` says (A6: the cabin's while the eye is inside)
-    else if (R.env === 'alps') {
-      if (alpsState === 'ready') scene.environment = alpsEnv;
-      else if (alpsState === null) buildAlpsEnv(() => { if (rigCur.env === 'alps' && alpsEnv) scene.environment = alpsEnv; });
-    } else scene.environment = envMap;
+    else scene.environment = envMap;   // (no probe: the software rung. A row's env 'alps' built its environment from the 8K hangar sky, dropped 8 Dec - hangar-hdri-drop)
   };
   const worldRig = {
     rows: () => Object.keys(rigRows),
     get: () => Object.assign({}, rigCur, { dome: Object.assign({}, rigCur.dome) }),
     row: name => { if (rigRows[name]) { Object.assign(rigCur, rigRows[name], { dome: Object.assign({}, rigRows[name].dome) }); rigApply(); } return worldRig.get(); },
     set: o => { for (const k in o) if (k === 'dome') Object.assign(rigCur.dome, o.dome); else if (k in rigCur) rigCur[k] = o[k]; rigApply(); return worldRig.get(); },
-    envState: () => alpsState,
+    envState: () => null,   // (the alps environment is gone with the 8K hangar sky, hangar-hdri-drop)
     // A6: the eye is in the cockpit - the cabin's probe (a neutral cap) is the environment, else the world's
     interior: on => { on = !!on; if (on === interiorView) return; interiorView = on; if (probe) scene.environment = (on && envIn) ? envIn : envMap; },
     // THE GROUND UNDER THE CRAFT: the class mix the belly sees, the albedo eased toward it, the cap the probe last baked

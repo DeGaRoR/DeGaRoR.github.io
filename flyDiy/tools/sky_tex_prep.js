@@ -19,6 +19,8 @@
 // EXTERNALIZED 2026-09-01: base.jpg and gain.png land as real files under
 // media/tex/sky/ and HANGAR_SKY_GRADE carries their URLs — the rows and the
 // GLSL stay inline (they are numbers and code, not pictures).
+// DROPPED 2026-12-08 (hangar-hdri-drop, USER): the two files and HANGAR_SKY_GRADE are no longer shipped - the
+// physical sky replaced them. This tool now writes the rows alone (and prunes media/tex/sky/).
 //
 // Run after `python tools/sky_prep.py`: node tools/sky_tex_prep.js
 // The output is committed, like the model payloads.
@@ -68,29 +70,13 @@ for (const s of manifest.skies) {
   report.push(s.key);
 }
 
-// THE ONE PICTURE (lab only): the base panorama, the per-channel gain map that
-// carries the range its JPEG clipped, and the GLSL that turns the two back into
-// radiance and grades it. All three written by `python tools/sky_prep.py --lab`.
-const baseRel = bake('base.jpg', 'jpg');
-const gainRel = bake('gain.png', 'png');
+// THE ONE PICTURE: DROPPED (hangar-hdri-drop, USER 8 Dec: "the current solution is good now"). The base panorama, its
+// gain map and HANGAR_SKY_GRADE are no longer shipped: under the physical sky nothing read them. The rows stay.
 const runtime = `
-// ---- the runtime grade: ONE panorama, every hour --------------------------
-// base.jpg is the alps display equirect. gain.png is log2(radiance /
-// display-linear) PER CHANNEL over ${manifest.gmax.toFixed(1)} stops — zero
-// everywhere the base did not clip, which is why it costs a tenth of a
-// megabyte and not eight. Together they put the float radiance back in front
-// of the shader, and every row above is then a set of uniforms, not a picture.
-// The two files live under media/tex/sky/ (hash-in-filename); gradeTextures
-// hands their URLs straight to new Image(), exactly as it did the data URIs.
-const HANGAR_SKY_GRADE = (() => {
-  ${BASE_DECL}
-  return {
-    k: ${manifest.baseExposure}, gmax: ${manifest.gmax}, peak: ${manifest.basePeak},
-    glsl: ${JSON.stringify(fs.readFileSync(path.join(SRC, '_grade.glsl'), 'utf8'))},
-    base: B + '${baseRel}',
-    gain: B + '${gainRel}',
-  };
-})();
+// ---- the graded panorama: DROPPED (hangar-hdri-drop, USER 8 Dec: "the current solution is good now") ----
+// The 8K base.jpg + gain.png under media/tex/sky/ (HANGAR_SKY_GRADE) are gone from the repo (git history keeps them).
+// Nothing loaded them under the physical sky (hangar.js gradeTextures returned early when ATMO is installed); the
+// shed sees the world's sky through its openings and the world lights by its probe. The rows above stay: their colours and levels are the moods'.
 `;
 
 const head = `// GENERATED FILE - DO NOT EDIT. Built by tools/sky_tex_prep.js
@@ -109,14 +95,13 @@ const body = `${head}
 const HANGAR_SKIES = (() => {
   const rows = [
 ${rows}  ];
-  // no row carries a picture: the shader makes every one of them from the
-  // single base panorama below
+  // no row carries a picture (the graded panorama they were made from is retired, see below)
   return rows;
 })();
 ${runtime}`;
 fs.writeFileSync(OUT, body);
-const gone = pruneMedia(SUB, [baseRel, gainRel]);
+const gone = pruneMedia(SUB, []);   // media/tex/sky/ keeps nothing
 console.log(path.relative(ROOT, OUT).split(path.sep).join('/') +
-  ` (${(body.length / 1024).toFixed(1)} KB) + 2 files in media/${SUB}/ — ` +
+  ` (${(body.length / 1024).toFixed(1)} KB), no picture — ` +
   `${report.length} hours from ONE panorama: ` + report.join(', ') +
   (gone.length ? ` · pruned ${gone.join(', ')}` : ''));

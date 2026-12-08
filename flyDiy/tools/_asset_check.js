@@ -61,9 +61,9 @@ const ALLOW = {
   dupes: {
 
   },
-  // images over 4096 px per directory: 2 files
+  // images over 4096 px per directory: 0 files (the 8K hangar sky dropped 8 Dec, hangar-hdri-drop)
   huge: {
-    "media/tex/sky": 2,
+
   },
   // JPEG normal maps per directory: 166 files
   jpgNormal: {

@@ -274,7 +274,7 @@ const skyOf = i => (i >= MOODS.length ? SKIES[SKY_KEYS[i - MOODS.length]] : null
 // hours are that same radiance through fdSkyGrade's tint / saturation / glow
 // chain, which is a shader and belongs to hangar.js; porting it to get five
 // more lights for a tree bench is not worth the duplication.
-const ALPS = (typeof HANGAR_SKY_GRADE !== 'undefined' && HANGAR_SKY_GRADE) || null;
+const ALPS = null;   // the 8K hangar sky (HANGAR_SKY_GRADE) was dropped 8 Dec (hangar-hdri-drop): the bench offers no 'alps' light
 const ALPS_ROW = (typeof HANGAR_SKIES !== 'undefined' && HANGAR_SKIES &&
                   HANGAR_SKIES.find(r => r.key === 'alps')) || null;
 let alpsState = null;                  // null | 'loading' | 'ready' | 'failed'
