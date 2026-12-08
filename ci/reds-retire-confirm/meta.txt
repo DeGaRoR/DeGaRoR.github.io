@@ -8,3 +8,5 @@ node: v22.23.5
 NOTE: ref master is at bab27dd1d, not the expected f3b86e723; ran the live ref.
 cmd: cd flyDiy && node tools/run_gates.js --only=SCENERYLIGHTS,CLOUDGHOST,STORYPACK,CONTRACTS,WATERDAMP,DMGPOD,GEOPARITY,FREIGHT,BENCH,DMGFABRIC,PREMRASTER,DMGTYRE,FLEX,ENGCONFIG,TAKEOFF,DMGSCAR,BOOTLIFT,DMGDETERMINISM,TREECRASH --jobs=2
 out: claude/ci-results-reds-retire-confirm (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+exit: 1
+end: 2026-12-08T23:57:40Z

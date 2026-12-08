@@ -974,3 +974,413 @@ GATE BENCH: FAIL
 [run_gates] 18/21 jobs done · running PREMRASTER 88 s
 [run_gates] 18/21 jobs done · running PREMRASTER 118 s
 [run_gates] 18/21 jobs done · running PREMRASTER 148 s
+[run_gates] 18/21 jobs done · running PREMRASTER 178 s
+=== PREMRASTER ===
+PASS the raster is on when asked for (groundRaster)
+PASS and off by default (the analytic ground, the same bits)
+FAIL the raster against the analytic ground, 171441 points: p50 0.000 mm, p99 2.92 mm, p99.9 23.1 mm, worst 126.8 mm (micro w6:micro)
+PASS the stand's pad reads its level (30.600 m): 0.0e+0 m at 400 points round it
+  the raster: 15894 tiles baked (0.25 m 3949, 1 m 7386, 0.5 m 1489, 0.2222222222222222 m 2608, 0.8888888888888888 m 410, 0.4444444444444444 m 52), 62159 tiles the ground itself, 50.3 MB, 13602 evicted, 1.52 ms a tile
+PASS the ceiling bounds the raster's ground: 244 rectangles, 427306 points, 0 above it
+PASS a composition takes its own cap (rasterCap 2097152 B)
+PASS the 2 MB cache answers as the 48 MB one, bit for bit: 60192 reads, 0 differ (22259 evicted, 2.07 MB held)
+PASS the cache is an LRU: the stand's tile, read between every two of a sweep's reads (6389 evictions), is made 1 time(s) - the sweep alone makes 6493 tiles, with the stand's reads 6494
+PASS the surface and exclude indexes answer as the scans on 1336025 points (0 surface, 0 exclude differ)
+  surfaceAt 133 -> 27 ms, excludeAt 317 -> 20 ms (90 k points, 4 m round the stand)
+GATE PREMRASTER: FAIL
+(exit code 1)
+[run_gates] 19/21 jobs done · running DMGPOD 26 s
+[run_gates] 20/21 jobs done · running WATERDAMP 14 s
+=== WATERDAMP ===
+1 THE DECAY (ditched at 22 m/s, sinking 1 m/s, throttle closed; 1 s windows, the line out)
+PASS the worker steps 1/60 (SIM_HOST_DT) - the page's step; the runs below are both paths'
+   the user's Cub: per second 140 311 92 150 121 50 94 31 14 9 12 9 ... mm; 10-30 s at most 12.0 mm
+PASS the user's Cub settles under 1 cm p-p from 11 s (bound 12 s: re-derived by name on train 41's honest damper, DMG-DAMP G1885 - the Cub settles in 11 s, not master's 7) and stays under to 30 s (the most after 10 s 12.0 mm)
+   the metal Cessna: per second 149 751 334 51 7 4 11 7 7 3 1 2 ... mm; 10-30 s at most 18.5 mm
+FAIL the metal Cessna settles under 1 cm p-p from 18 s (bound 12 s: re-derived by name on train 41's honest damper, DMG-DAMP G1885 - the Cub settles in 11 s, not master's 7) and stays under to 30 s (the most after 10 s 18.5 mm)
+
+2 THE CONTROL (the old law: 32_hydro.js WB_OPT all 0)
+PASS the old law's Cub never settles under 1 cm by 30 s (never; 20-30 s at least 21.5 mm every second - the limit cycle)
+
+3 THE HELD RATE (radiation off: the held compute against the force computed every substep)
+   held, the fixes            10 s windows: 1925.2 / 106.3 / 27.6 mm
+   every substep (old law)    10 s windows: 1928.6 / 95.8 / 28.1 mm
+   held, the old law          10 s windows: 1929.8 / 105.4 / 37.8 mm
+OPEN the held force is the force: the 10-20 / 20-30 s oscillation 106.3 mm / 27.6 mm held against 95.8 mm / 28.1 mm every substep (bound 2 mm) [owner WATER-LOOK: the held rate against the substep once the rocking is not damped by the old rigid damper (DMG-DAMP G1885), opened 2026-10-09]
+OPEN ...and the old law held is not (37.8 mm at 20-30 s: the cap on the buoyancy, the last compute's air share, the held pose) [owner WATER-LOOK: the held rate against the substep once the rocking is not damped by the old rigid damper (DMG-DAMP G1885), opened 2026-10-09]
+
+4 THE PROP (the Cub ditched, the throttle left at 0.6)
+   damage off: the disc wet at 0.40 s, thrust after 0 N, seized false, drowned true; damage on: wet at 0.40 s, {"eng":0,"what":"water","t":0.38333333333334724}
+PASS damage OFF: the disc meets the water at 0.40 s (bound 1 s), the engine stalls - no thrust after it, the starter cannot catch with the disc under, nothing seized, no strike
+PASS damage ON: a prop strike (water at 0.38 s), the engine seized, no thrust after it
+PASS dry on its strip the engine runs (729 N) and `out` never carries propWet
+
+5 THE FLOATS
+PASS the Cessna on floats: no wet body, 8 s on the water at a quarter throttle with the disc never wet and every engine running (749 N)
+PASS the twin on floats: no wet body, 8 s on the water at a quarter throttle with the disc never wet and every engine running (599 N)
+
+6 THE CRASH ENDING CLOSES THE THROTTLE
+PASS the worker's step: the lever at 0.6 stays 0.6 in flight, and is 0 once the crash is over (0.6 -> 0)
+PASS app.js script() (the inline path) closes the throttle on the same condition
+
+(wall 40 s)
+
+GATE WATERDAMP: FAIL (1)
+(exit code 1)
+=== DMGPOD ===
+  metal Cessna, a CARGO-ONLY pod (fittings for 9 g forward alone), gear up, 1.5 m/s: torn off, freight lost - slid 35.4 m, worn 0.01 mm, members set 16 / broken 16 of 22, groups [pod:mount], peak loads 1.9 / 2.1 / 2.7 / 2.5 kN; structural: DAMAGED - belly pod torn off at its fittings - slid 35 m, worn 0.0 mm; its freight LOST with it
+  58 checks, 0 failed (42 s)
+GATE DMGPOD: PASS
+=== CONTRACTS ===
+2656 checks
+GATE CONTRACTS: PASS
+=== STORYPACK ===
+ok   1 a pack with rules { jobs: none } validates  ()
+  ok   1 a pack with no rules validates
+  ok   1 an unknown value is refused  (rules.jobs is generated | none, got "some")
+  ok   1 an unknown rule is refused  (rules.lottery is not a rule (jobs, shady, unflyable))
+  ok   1 rules that are not an object are refused  (rules is not an object)
+  ok   1 the rules are three: jobs, shady, unflyable
+  ok   2 before any pack is in use: no rules
+  ok   2 the built-in pack in use states no rules  ()
+  ok   2 the built-in pack in use: the board of 8 steps is the tables', to the id
+  ok   2 ...and every step of it holds drawn jobs (today's board)  (20 offers at the start)
+  ok   2 ...and a drawn shady job from its second refresh on (the positive control of 3)
+  ok   2 two seeds give two boards: the drawn jobs differ (the control of 3)
+  ok   3 the gate's pack in use: 7 missions, none held, its rules live  ( [])
+  ok   3 no drawn job and no drawn shady job at any step of the walk  (9 steps)
+  ok   3 ...a walk long enough to pass the shady job's second refresh  (8 done)
+  ok   3 three seeds, one board: the walk is the same at every step
+  ok   3 ...and the same career at the end
+  ok   3 at the start: every contract at once (any order) and the project's first step  (g.a,g.b,g.rep,g.p1,g.c)
+  ok   3 below the floor the Trust's loan job still stands (a fixed errand, not a draw)  (loan:field:1)
+  ok   3 shady: true keeps the drawn shady job without the drawn jobs (the rule is its own)  (g.rep,g.p1,shady:1)
+  ok   3 shady: false alone drops only the shady job  (15 drawn)
+  ok   3 a 900 kg carry no validated design can fly is held off the board (today's rule)  (g.a,g.rep,g.p1,g.c)
+  ok   3 unflyable: offer puts it on the board (the player builds the plane)  (g.a,g.b,g.rep,g.p1,g.c)
+  ok   4 at the start both are offered
+  ok   4 done: neither is offered (one other contract since)
+  ok   4 two other contracts later the repeating one is back, the other never
+  ok   4 ...and not while it is accepted
+  ok   4 done a second time: away again
+  ok   5 a new career: the track at 0
+  ok   5 a tick before the step's mission is done moves nothing
+  ok   5 step 1 done: the track at 1, an unlock event names it  ([{"k":"site","id":"gate.site","state":1,"project":"P"},{"k":"unlock","unlock":"observatory:1","project":"P","step":"s1"},{"k":"step","project":"P","step":"s1"}])
+  ok   5 ...and its site at its state
+  ok   5 the composition's key changed; the reveal between the two is this unlock, at its strip  (clients:0,community:0,field:0,heritage:0,home:0,lumber:0,minedock:0,observatory:1,resort:0,survey:0)
+  ok   5 step 2's mission done: its works start, the track still at 1
+  ok   5 the works ready: the track at 2
+  ok   5 a track already there is not moved again (no second reveal); the project done
+  ok   5 no career = the sandbox: every track at its max (the final stage)
+  ok   5 a track that does not exist: refused  (project P step s1: track is <track>:<1..max> (76_stages), got "nowhere:1")
+  ok   5 a track past its max: refused  (project P step s3: track is <track>:<1..max> (76_stages), got "observatory:9")
+  ok   5 a track going down along the steps: refused  (project P step s2: track observatory:1 does not go up)
+  ok   6 a career with a machine shop starts at segment 1
+  ok   6 step 1 gives nothing
+  ok   6 step 2 done: it gives tech:2 - the segment open, an event names it  ([{"k":"gives","what":"tech:2","from":"P:s2"}])
+  ok   6 step 3's mission is on offer and accepted  ()
+  ok   6 the mission flown to its end: its done gives kit:metal  (["sub","stage","gives","done"])
+  ok   6 the project done: its own ability last; each kept once, in the order given  (tech:2,kit:metal,heavy)
+  ok   6 a later tick gives nothing twice
+  ok   6 a segment, a kit or a word that does not exist: refused  (project P step s2: no machine shop segment 7; project P step s2: no hangar kit nope; project P step s2: an ability is a word or <kind>:<id>, got "Not A Word")
+  ok   6 ...the same for what a mission's done gives  (g.p3: gives - no hangar kit nope)
+  ok   8 a pack with a client of its own validates  ()
+  ok   8 validating does not touch the live table
+  ok   8 in use: the client stands in the providers table with its mission, no job table  ([])
+  ok   8 its mission is on the board
+  ok   8 a mission of the client with no client of its own is its person's
+  ok   8 the map's record lists it: its name, its colour, its person  ({"id":"gateclub","name":"Gate club","short":"Club","colour":"#336699","home":"HOME","line":"A client the pack brings.","rep":0,"track":0,"client":{"id":"stig",")
+  ok   8 flown to its end: the reputation earned is the client's  ({"rep":0.5,"arc":0})
+  ok   8 another pack in use: the client left with its pack
+  ok   8 the built-in pack back: the game's five providers, nothing else
+  ok   8 a client named like a provider of the game: refused  (client field: a provider of the game already (72_contract_data.js); g.club: no provider gateclub)
+  ok   8 a client on a field that does not exist: refused  (client gateclub: field w99 is not a field)
+  ok   8 a client on a track that does not exist: refused  (client gateclub: no track nowhere)
+  ok   8 a client whose person is nobody: refused  (client gateclub: its person nobody is not in the people table)
+  ok   8 a client with no short name: refused  (client gatetwo: text key prov.gatetwo.short does not resolve; g.club: no provider gateclub)
+  ok   8 a mission of a client the pack does not declare: refused  (g.club: no provider gateclub; g.club: rep {provider, gain >= 0})
+  ok   9 the story pack validates  ()
+  ok   9 the file is as the mission editor saves it: opened and saved untouched, not a byte moves (nothing the editor does not know is lost)
+  ok   9 its rule: NO DRAWN JOB (the user 13 Nov: "no generated jobs at all")  ({"jobs":"none","shady":false,"unflyable":"offer"})
+  ok   9 in use: every mission installed, none held  ( 91/91 [])
+  ok   9 CONTRACTS IN ANY ORDER: every chapter of every campaign is any-order (no arc)
+  ok   9 ...so no provider holds an arc
+  ok   9 every mission is a contract of one chapter or a step of one project, never both, never neither  ()
+  ok   9 every project has a step; every step has a mission and a SITE that is an aerodrome of the island  (10 projects: hangar:3 heritage:2 mine:4 harbour:2 lumber:3 skyline:3 observatory:6 home:7 community:8 club:2)
+  ok   9 the tutorial's one job is a mission of the pack
+  ok   10 the walk completes EVERY mission of the pack  (99 done in 113 days)
+  ok   10 ...and every project  ()
+  ok   10 no drawn job at any step of it  (113 steps)
+  ok   10 three seeds, one career: the same board at every step, the same document at the end
+  ok   10 at the end the board holds the regular work (the missions that repeat)  (field.round,mine.tour,lumber.run,resort.guests,club.stol,club.spot,club.pylons,club.regular)
+  ok   10 ...and the delivered orders' follow-ups (the client coming back: one per order, GQ26)  (8 follow-ups)
+  ok   11 every step of every project is reached, in its order: its missions on the board only while the project stands at it  (40 steps)
+  ok   11 a project that requires another opens only once that one is done
+  ok   12 every track a project builds ends at its max: the story's end = the sandbox's final state there  (field 3/3 heritage 2/2 minedock 4/4 lumber 3/3 resort 3/3 observatory 3/3 home 6/6 community 7/7 clients 2/2)
+  note 12 tracks the story does not finish (no project builds them to the end): none - at the story's end EVERY track stands at its max
+  ok   12 every step with a world stage unlocked it exactly once  (33 unlocks)
+  ok   12 every kit the start takes out of a hangar is GIVEN by the story's end (nothing is bought, so nothing may stay lost)  (taken: metal,wood | given: kit:metal,tech:2,tech:3,kit:wood,hangar:home)
+  FAIL 13 EVERY aerodrome of the island is a place of some mission  (w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19)
+  ok   13 every scored mission (a lap, a STOL line, a course) is one the runtime runs  (5 scored, 4 of them repeat)
+  ok   14 the Aero Club: six events - a STOL landing, a spot landing, a timed lap, a regularity lap, a three-leg course, a timed gathering  (club.stol=stol:landing club.spot=stol:spot club.pylons=lap club.regular=regularity club.breakfast=flight club.tour=course)
+  ok   14 four of them repeat (one other contract between two tries); the two of the club house project are flown once
+  ok   14 the runtime runs every one; a scored event needs the commercial certificate
+  ok   14 three carry a fixed ghost (the rival's result, the same for every player)  (club.stol,club.pylons,club.tour)
+  ok   15 before the pack is adopted: the hangars as a career has them today (every kit)
+  ok   15 adopted: both hangars start without the metal shop and the wood shop (the bench stays)  (HOME: starts without metal, wood | w1: starts without metal, wood)
+  ok   15 ...so the hangar earns neither verb yet  (park,handwork,composite,avionics,paperwork,store,handling,warm,heavy)
+  ok   15 adopting again changes nothing (the very same document)
+  ok   15 the old hangar restored: the metal shop stands in both hangars, the verb earned, segment 2 open - given, not bought  (park,bench,metal,store,handling,office,comfort,curio,wip)
+  ok   15 ...in the kits' own order
+  ok   15 the new cabin built: the wood shop stands in both  (park,bench,wood,metal,store,handling,comfort,curio,wip)
+  ok   15 the ledger: the home works paid, no kit bought
+  ok   15 a career begun on the built-in pack: the mission the story pack does not hold is dropped and said; the one it holds and an accepted drawn job (kept as offered) stay  (HOME: starts without metal, wood | no longer on any board: field.03)
+  ok   15 the adopted career, its pack in use: a board
+  ok   15 ...another pack in use (its own could not load): NO board for it - never another pack's missions, never a drawn job; a career that adopted none is as before
+  ok   15 a start that takes the bare shed, names no kit or says something else: refused  (start.money is not known (sheds); start.sheds.HOME: the bare shed stays; start.sheds.HOME: no hangar kit laser)
+  ok   16 a new career: home open at its first step; the observatory locked behind the old hangar  (hangar:open heritage:open mine:open harbour:locked lumber:locked skyline:open observatory:locked home:open community:open club:open)
+  ok   16 the first step's missions done: its works run, their end said  ({"id":"strip","state":"works","missions":[{"id":"home.01","done":true},{"id":"home.02","done":true}],"works":{"days":2,"cost":1500},"ready":172900,"track":"home:1","gives":[],"site":"w1"})
+  ok   16 the works done: the next step current - its world stage, what it gives and its site on the record
+  ok   17 build.js names the pack a player's career reads, and the file is there  (story)
+  ok   17 the welcome menu's career: the loader names the story pack and fetches it beside the core  ({"id":"story","text":"{\"pack\":1}","fetched":"src/missions/story.json","core":true})
+  ok   17 the dev career (?career=1) and the map page: no pack - the gates' fixtures keep the built-in tables  ([{"id":null,"text":null,"fetched":"","core":true},{"id":null,"text":null,"fetched":"","core":true},{"id":null,"text":null,"fetched":"","core":true}])
+  ok   17 the sandbox: nothing asked for at all  ({"text":null,"fetched":"","core":false})
+  ok   17 ?pack=<id> still wins (and ?pack=draft fetches nothing: the editor's draft)  ([{"id":"demo_p1","text":"{\"pack\":1}","fetched":"src/missions/demo_p1.json","core":true},{"id":"draft","text":null,"fetched":"","core":true}])
+  ok   17 dev.html: the same rule (a player's career the story pack, the dev career none, the sandbox nothing), the boot's own value kept  ([{"id":"story","fetched":"src/missions/story.json","boot":"renderer"},{"id":null,"fetched":"","boot":"renderer"},{"fetched":"","boot":"renderer"}])
+  ok   17 app.js takes the loader's pack only outside the dev career
+  ok   17 ...keeps its text for a start with no network, and reads it back then
+  ok   17 the career adopts its pack at the load (a player's career only)
+  ok   17 the projects meet the clock at a flight's end, at the load and on a wait; a step's world stage is noted for the next composition
+  ok   18 the start menu has a "Mission editor" row that opens the editor (a light page: the game is left, not loaded)
+  ok   18 the editor has a way back to the game
+  ok   18 ...opens the story pack with one button
+  ok   18 ...and tries the pack being written in the game, on the TEST career (never a player's own)
+  ok   18 the game reads the editor's draft as the editor keeps it ({ file, pack }): before this ?pack=draft was handed a wrapper, never a pack
+  ok   18 ...and that draft, unwrapped the same way, is a pack the game puts in use  ()
+  ok   18 the editor edits the pack's rules
+  ok   18 the editor edits its clients
+  ok   18 the editor edits its projects
+  ok   18 the editor edits a project's steps
+  ok   18 the editor edits what a career starts without
+  ok   18 the editor edits a mission that comes back
+  ok   18 the editor edits what is given
+  ok   18 the story pack's title is a text key the editor can show and edit
+  ok   7 the board draws jobs in one place, behind the rule
+  ok   7 the shady job is offered in one place, behind the rule
+  ok   7 the built-in pack back in use: today's board again (the rules are the pack's, not a switch left on)
+132 checks, 1 failed
+GATE STORYPACK: FAIL
+(exit code 1)
+=== FREIGHT ===
+- a drum is stowed upright
+  - the C172's hold has the room for the stretcher (the seats out)
+  - a 200 kg drum (the seats out): placed, and its floor load over the limit said ()
+  - ...and goes back once the item is moved
+  - the drum stands on the crate (the crate is stackable): no room for drum there: the roof is too low
+  - refused: a box on the drum - NOT READ: the drum never stood on the crate (no room for drum there: the roof is too low)
+2567 checks (cards measured)
+GATE FREIGHT: FAIL (6 of 2567)
+(exit code 1)
+=== FLEX ===
+--- shard 0/3 (256.7 s) ---
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+--- shard 1/3 (202.2 s) ---
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+--- shard 2/3 (265.4 s) ---
+FLEX — deflection, torsion, softness and load margin.
+
+REALITY (handbook / static-test class figures, for comparison only):
+  strut-braced light aircraft, wing tip deflection    ~0.3-1 % of semispan at 1 g
+                                                      ~2-4 %  at 3.8 g limit load
+  glass sailplane (the bendiest certified thing)      ~4-6 %  at 1 g
+  GA wing torsional twist, root to tip, full aileron  ~1-2 deg
+  elastic strain limits: 4130 0.22 %  2024-T3 0.47 %  spruce 0.36 %  carbon 1.1 %  6061-T6 0.40 %
+
+GARAGE (generated — `lin` closes to an area, so softness and yield margin follow):
+  GEN 2024 alloy sheet   semispan 5.00 m
+    tip deflection      0.33 % of semispan at 1 g      1.19 % at 3.8 g (EXTRAP)   slope   0.31 %/g   (n measured to 1.4)
+    cruise hold         0.32 % at n=0.99   peak-to-peak 0.00 %   twist 0.03 deg
+    torsion (static)   -0.37 deg @200 N.m    -0.74 @400   doubling 2.01x  linear
+    torsion (flight)    0.04 deg root->tip under full aileron   (CONFOUNDED by any departure — read the static row)
+    fus      peak load     3.85 kN   peak strain   1.05 %   A 1.80 cm2   soft x  31 (x20..x235)   load/yield    6.2 %
+    gear     peak load     0.17 kN   peak strain   0.22 %   A 3.96 cm2   soft x 313 (x202..x1328)   load/yield    0.1 %
+    tail     peak load     0.50 kN   peak strain   0.27 %   A 0.40 cm2   soft x   7 (x2..x138)   load/yield    3.6 %
+    wing     peak load     4.93 kN   peak strain   0.10 %   A 1.98 cm2   soft x   1 (x0..x18)   load/yield    7.2 %
+    wire     peak load     0.20 kN   peak strain   0.03 %   A 0.40 cm2   soft x   4 (x4..x4)   load/yield    1.5 %
+  GEN glass + epoxy      semispan 5.00 m
+    tip deflection      0.27 % of semispan at 1 g      1.01 % at 3.8 g (EXTRAP)   slope   0.26 %/g   (n measured to 1.4)
+    cruise hold         0.26 % at n=0.98   peak-to-peak 0.00 %   twist 0.05 deg
+    torsion (static)   -0.16 deg @200 N.m    -0.31 @400   doubling 2.02x  linear
+    torsion (flight)    0.05 deg root->tip under full aileron   (CONFOUNDED by any departure — read the static row)
+    fus      peak load     3.68 kN   peak strain   0.75 %   A 2.00 cm2   soft x   6 (x3..x53)   load/yield   10.2 %
+    gear     peak load     0.25 kN   peak strain   0.14 %   A 4.37 cm2   soft x  47 (x30..x200)   load/yield    0.3 %
+    tail     peak load     0.39 kN   peak strain   0.69 %   A 0.45 cm2   soft x   3 (x1..x53)   load/yield    4.8 %
+    wing     peak load     4.74 kN   peak strain   0.11 %   A 2.26 cm2   soft x   0 (x0..x7)   load/yield   11.6 %
+    wire     peak load     0.47 kN   peak strain   0.03 %   A 0.45 cm2   soft x   1 (x1..x1)   load/yield    5.8 %
+GARAGE MATRIX — static structure across the configuration space.
+  torsion deg @200 / @400 N.m antisymmetric tip couple; doubling < 1.80x = near a mechanism.
+  bend = tip rise, % of semispan, under 2 kN DISTRIBUTED over the stations.
+  tricycle                 semi  5.00 m  p3  tors   0.21 /   0.41  bend    0.2 %  doubling 1.98x
+  low wing                 semi  5.00 m  p3  tors   0.19 /   0.38  bend    0.1 %  doubling 2.02x
+  winglet                  semi  5.00 m  p3  tors   0.25 /   0.49  bend    0.1 %  doubling 1.99x
+  crank + strut stations   semi  5.00 m  p3  tors   0.34 /   0.69  bend    0.8 %  doubling 2.00x
+  strut span 14            semi  7.00 m  p3  tors   0.64 /   1.28  bend    0.3 %  doubling 1.99x
+  cantilever span 7        semi  3.50 m  p3  tors  -0.10 /  -0.20  bend    1.2 %  the root turns with the ring: the box, not the wing — not rated
+  cantilever panels 5      semi  6.50 m  p5  tors   0.34 /   0.66  bend    2.6 %  doubling 1.94x
+  alloy cantilever         semi  6.50 m  p3  tors  -0.15 /  -0.11  bend    0.8 %  the root turns with the ring: the box, not the wing — not rated
+  glass cantilever         semi  6.50 m  p3  tors  -0.01 /  -0.01  bend    0.9 %  the root turns with the ring: the box, not the wing — not rated
+  sesquiplane              semi  4.50 m  p3  tors   0.00 /   0.00  bend    0.2 %  below the 0.05 deg floor — too stiff to rate
+  biplane 14 m             semi  7.00 m  p3  tors   0.31 /   0.63  bend    0.2 %  doubling 2.00x
+  7 of 11 configurations were stiff enough to need rating (the rest twist under 0.05 deg at 200 N.m) [shard 2/3].
+
+TAIL ARM — the stab tips under the stab's 1 g share, the rest of the aeroplane on trestles
+  stock (conventional)               sag     4 mm   rise   1.55 % of 4.01 m   roll  2.88 deg   76 substeps
+  twin boom (matrix row)             sag     1 mm   rise   0.05 % of 3.58 m   roll  0.09 deg   103 substeps
+  twin boom (the user's fixture)     sag     4 mm   rise   0.26 % of 3.49 m   roll  0.43 deg   101 substeps
+  twin boom (the fixture, drawn root) sag     4 mm   rise   0.24 % of 4.04 m   roll  0.47 deg   100 substeps
+    negative: twin boom as a truss, twinBoomK 1, no tube sag     1 mm   rise   0.09 % of 3.58 m   roll  0.14 deg   103 substeps
+
+  ok    no garage configuration is near a mechanism
+  ok    every garage configuration built and measured
+  ok    a material built to fold folds (its cantilever over 8 %)
+  ok    no garage configuration folds in bending
+  ok    tail arm: the stock tail is measured
+  ok    tail arm: the twin boom holds its tail (sag <= 40 mm, rise <= 2.5 %, roll <= 4 deg)
+  ok    tail arm: the twin boom does not buy its stiffness past 130 substeps
+  FAIL  tail arm: the tube factor is live (K 1 reads 3x softer in rise or roll)
+  ok    every airframe reached cruise and was measured
+  ok    a material built to fold does not fly the stock airframe to cruise
+  ok    every measurement is finite
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+failed: tail arm: the tube factor is live (K 1 reads 3x softer in rise or roll)
+GATE FLEX: FAIL
+[stderr]
+SHARD 2/3: 1 of 3 heavy jobs
+(exit code 1)
+=== ENGCONFIG ===
+1 IDENTITY - the saved builds and the single mounts, digested against master (1bcd01d3e + the landing notch)
+  FAIL  builds/cub_2026-09-20_corrected.json                 a1efa22fb0c239b0 5aa75510a619e6cc  (master 3648bf163799cae9 811852016151aab6)
+  FAIL  builds/jodel_2026-09-20_corrected.json               4c5fc8d491045267 51863d3604beabd7  (master 071aec8b30f75954 91de808589c2b7bd)
+  FAIL  builds/cessna172r_2026-11-08.json                    d5013838bcfc0739 a6a54d851776e208  (master 29b63f0af774d526 e7d6edfc42051ef7)
+  FAIL  builds/chinook_2026-09-21_corrected.json             4001d40e1a4c1147 3ce39898ddf81156  (master 23410ab32b1cb6c1 9a62a6a61fcc8556)
+  FAIL  tools/fixtures/build_v7_ultralight_2026-09-05.json   f19cbeca8b2a1982 181dce1502eeac7e  (master d2ed8ef26a86b6c5 a04a230e8d631667)
+  FAIL  tools/fixtures/test_copies/build_v8_twin-boom_2026-09-11.json 39e9c20a4c27939c 2d3ccc7837ee39b7  (master fe78edfd3ef1fea5 77b62ab7c4146aaa)
+  FAIL  tools/fixtures/test_copies/build_v7_twin_2026-09-04.json 0cba07143dd03963 965a4bb8cbed5dc0  (master 9ea1934fc404b8fc 221d6c2405b15e1e)
+  FAIL  builds/candidates/build_v8_pusher_2026-09-11.json    a715414647dc37c6 404b3f6673ddcc34  (master 888ebfdf96341e38 1e888903ddfb652c)
+  FAIL  bugReports/cessnaFloatsWOrks.json                    19c859653e7b560c 7928e93b58688fb7  (master ec60bc853a4a12a8 55bf1eec20118296)
+  FAIL  tools/fixtures/test_copies/rufus_2026-10-18_certified.json aef34d76362e24b4 a7b4aa7ebf8a6681  (master 5ef573483ffd5d4d 210d8b580d8fe556)
+  FAIL  stock nose                                           b1860f95546739e0 0be57c8ba608cbe3  (master e959f1716ede56c4 31cce33943cc578a)
+  FAIL  stock pusher                                         afbb261800559f36 9fdcdbeb286f9dce  (master d4a273f9985f43a7 5613f19c025bd3cf)
+  FAIL  stock wingTop                                        f169a2f4b3cf7173 468de6df8b5574bc  (master 76401b1f0fa1c967 53a5929a6f5191d4)
+  FAIL  stock wing                                           9a0aa278728016e1 a00103c0373aa7d5  (master 495c25ec142c03ee 7f98742af70074a4)
+  FAIL  stock 2 nose (clamped to one)                        b1860f95546739e0 0be57c8ba608cbe3  (master e959f1716ede56c4 31cce33943cc578a)
+  FAIL  stock pusher+nose (clamped to one)                   afbb261800559f36 9fdcdbeb286f9dce  (master d4a273f9985f43a7 5613f19c025bd3cf)
+2 CLAMP - the exact lists keep their engines; every other list clamps as before
+  ok    [nose, pusher] keeps both, one engine type, the rear hand mirrored (o200_eprops/1 o200_eprops/-1)
+  ok    [nose, wing, wing] keeps three, the pair mirrored off its port entry
+  ok    [wing x4] keeps four, the outer pair outboard (z 1.5 1.5 3 3)
+  ok    every other list: one engine, or the classic pair (a lone wing entry doubled)
+  ok    genEngLayoutOf: a layout only for the exact lists (the classic pair is not one)
+3 LATTICE / 4 SHAKEDOWN - each layout built, balanced, on paper
+  ok    skymaster: 124 nodes, 531 beams - finite true, no zero member true, mirrored true
+  ok    skymaster: nEngines 2, engineOf [0,0,1,1] - every engine on its own mount nodes
+  ok    skymaster: the extra engines weigh what they weigh (+207 kg for 1 x 138 kg dry)
+  ok    skymaster: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+  ok    skymaster: static margin 0.234, flyable circuit true (mass 790 kg, Vs 22.9 m/s)
+  ok    skymaster: the rear disc clears the booms by 0.210 m and turns 3.95 m ahead of the stab
+  ok    skymaster: the props counter-rotate (the rear engine turned round) - torque and P-factor cancel in pairs
+  ok    tri: 101 nodes, 423 beams - finite true, no zero member true, mirrored true
+  ok    tri: nEngines 3, engineOf [0,0,1,2] - every engine on its own mount nodes
+  ok    tri: the extra engines weigh what they weigh (+241 kg for 2 x 80 kg dry)
+  ok    tri: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+  ok    tri: static margin 0.206, flyable circuit true (mass 701 kg, Vs 21.6 m/s)
+  ok    quad: 100 nodes, 432 beams - finite true, no zero member true, mirrored true
+  ok    quad: nEngines 4, engineOf [0,1,2,3] - every engine on its own mount nodes
+  ok    quad: the extra engines weigh what they weigh (+368 kg for 3 x 80 kg dry)
+  ok    quad: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+  ok    quad: static margin 0.153, flyable circuit true (mass 828 kg, Vs 23.5 m/s)
+5 FLIGHT - a straight downwind, wings level; every engine, then one cut (10 s)
+  ok    skymaster level, every engine: beta 0.06 deg, roll 0.51 deg, r 0.15 deg/s, -0.7 m in 10 s at 39.5 m/s
+  ok    tri       level, every engine: beta 0.13 deg, roll 0.32 deg, r 0.08 deg/s, -0.7 m in 10 s at 37.2 m/s
+  FAIL  quad level: never wings-level on the downwind
+  ok    CONTROL twin      cut  0: beta 8.25 deg, r 9.75 deg/s, roll 9.4, hdg 5.65 deg, alt -5.0 m, rudder 0.248, thrust [-132 845] N - an asymmetric cut is seen
+  ok    skymaster cut  0: beta 0.08 deg, r 0.17 deg/s, roll 0.6, hdg 0.11 deg, alt -7.4 m, rudder 0.004, thrust [-251 1350] N - centreline: small yaw
+  ok    skymaster cut  1: beta 0.05 deg, r 0.15 deg/s, roll 0.5, hdg 0.07 deg, alt -6.7 m, rudder 0.003, thrust [1360 -249] N - centreline: small yaw
+  ok    REFERENCE single    cut  0: beta 8.62 deg, r 14.80 deg/s, roll 23.5, hdg -47.73 deg, alt -29.3 m, rudder 0.118, thrust [-100] N - a single's own power cut (its torque, P-factor and swirl go)
+  ok    tri       cut  0: beta 1.00 deg, r 1.07 deg/s, roll 0.4, hdg -0.30 deg, alt -4.3 m, rudder 0.048, thrust [-221 600 600] N - the nose engine: no thrust couple, a yaw under the single's power cut (8.62 deg)
+  ok    tri       cut  1: beta 4.39 deg, r 5.65 deg/s, roll 5.6, hdg -0.88 deg, alt -2.8 m, rudder 0.145, thrust [595 -219 595] N - a wing engine: a yaw, under the twin's
+  FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+  FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+6 CERTIFY - the certificate and the bench to the ultimate (damage on)
+  ok    skymaster certificate: 531 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (25353 ms)
+  ok    tri       certificate: 423 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (19383 ms)
+  ok    quad      certificate: 432 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (19455 ms)
+7 EDITOR - the join and the design tiles
+  ok    join: engMount 0-3 -> the lists they always were (nose | pusher | wingTop | wing,wing)
+  ok    join: engMount 4 / 5 / 6 -> push-pull / three / four (nose,pusher | nose,wing,wing | wing,wing,wing,wing)
+  ok    join: each push-pull entry carries its own drawn station (nose flange -1.1, pusher 2.9 / 0.50)
+  ok    join -> resolved: pushPull, the pusher at its drawn station, the rear hand the nose's mirror
+  ok    join: the four's pairs each tops-inward (1,-1,1,-1)
+  ok    tile Push-pull: engMount 4, twin booms at 1.24 (the disc's radius + 0.30), the nose cowl on
+  ok    tile Three: engMount 5, the nose keeps its cowl, the nacelles a tail
+  ok    tile Four: engMount 6, the outer pair outboard of the inner
+  ok    tile Single: a layout goes back to the nose
+  ok    the Engines row's Three / Four / Push-pull tiles are live
+  ok    the Engines row reads the layout back
+  ok    designBake (the birth intent) carries the push-pull (nose,pusher)
+8 PHYSICS - the propeller's moments, the wakes, the break groups
+  ok    TORQUE skymaster: reaction 473.9 / -473.9 N.m, net 0.0e+0; angular momentum 186.3 / 186.3 (hands 1,-1), net 0.0e+0 - they cancel in pairs
+  ok    TORQUE tri: every engine's reaction 201.3 N.m the same hand - the sum 604.0 N.m, 3 x a single's
+  ok    TORQUE quad: every engine's reaction 201.3 N.m the same hand - the sum 805.4 N.m, 4 x a single's
+  ok    WAKES tri: the tail in the nose's wake (15 strips), the wing in the nose's or its nacelle's
+  ok    WAKES skymaster: the stab in the centreline's series wake (12 strips), the boom fins out of it (4), no wing strip blown by the pusher
+  ok    WAKES quad: no tail wash (between the nacelles), each of the four discs blows its own wing strips
+  ok    WAKES tri in the solver: every disc 24.2 / 24.2 / 24.2 m/s; the nose off -0.1 / 24.7 / 24.7 (the mean disc would say 19.8 on the tail); a wing off 25.6 / -0.1 / 25.6
+  ok    WAKES skymaster in the solver: the series wake 49.0 m/s over one disc's 33.8; the nose off: the pusher's own 36.4
+  ok    DAMAGE skymaster: a mount break group per engine (eng, engAft), 0 engine issues, 8 other (the twin boom's own: 8)
+  ok    DAMAGE tri: a mount break group per engine (eng, engL, engR), 0 engine issues, 0 other (the twin boom's own: 0)
+  ok    DAMAGE quad: a mount break group per engine (engL, engL2, engR, engR2), 0 engine issues, 0 other (the twin boom's own: 0)
+9 FIXTURES - the example builds (tools/fixtures/build_v10_engcfg_*): loaded as the game loads them, design-checked, flown, certified
+  FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+  FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+  FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+  ok    pushpull  cut  1: beta 0.07 deg, r 0.11 deg/s, roll 0.4, hdg -0.07 deg, alt -6.5 m, rudder 0.003, thrust [1346 -254] N - flies the circuit, one engine cut
+  ok    pushpull  certificate: 552 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+  ok    trimotor  cut  0: beta 0.66 deg, r 0.79 deg/s, roll 0.4, hdg -0.09 deg, alt -5.9 m, rudder 0.034, thrust [-270 576 576] N - flies the circuit, one engine cut
+  ok    trimotor  certificate: 408 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+  ok    four      cut  2: beta 6.14 deg, r 7.16 deg/s, roll 9.5, hdg 1.61 deg, alt -3.1 m, rudder 0.225, thrust [473 473 -307 473] N - flies the circuit, one engine cut
+  ok    four      certificate: 413 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+FAILED: builds/cub_2026-09-20_corrected.json                 a1efa22fb0c239b0 5aa75510a619e6cc  (master 3648bf163799cae9 811852016151aab6); builds/jodel_2026-09-20_corrected.json               4c5fc8d491045267 51863d3604beabd7  (master 071aec8b30f75954 91de808589c2b7bd); builds/cessna172r_2026-11-08.json                    d5013838bcfc0739 a6a54d851776e208  (master 29b63f0af774d526 e7d6edfc42051ef7); builds/chinook_2026-09-21_corrected.json             4001d40e1a4c1147 3ce39898ddf81156  (master 23410ab32b1cb6c1 9a62a6a61fcc8556); tools/fixtures/build_v7_ultralight_2026-09-05.json   f19cbeca8b2a1982 181dce1502eeac7e  (master d2ed8ef26a86b6c5 a04a230e8d631667); tools/fixtures/test_copies/build_v8_twin-boom_2026-09-11.json 39e9c20a4c27939c 2d3ccc7837ee39b7  (master fe78edfd3ef1fea5 77b62ab7c4146aaa); tools/fixtures/test_copies/build_v7_twin_2026-09-04.json 0cba07143dd03963 965a4bb8cbed5dc0  (master 9ea1934fc404b8fc 221d6c2405b15e1e); builds/candidates/build_v8_pusher_2026-09-11.json    a715414647dc37c6 404b3f6673ddcc34  (master 888ebfdf96341e38 1e888903ddfb652c); bugReports/cessnaFloatsWOrks.json                    19c859653e7b560c 7928e93b58688fb7  (master ec60bc853a4a12a8 55bf1eec20118296); tools/fixtures/test_copies/rufus_2026-10-18_certified.json aef34d76362e24b4 a7b4aa7ebf8a6681  (master 5ef573483ffd5d4d 210d8b580d8fe556); stock nose                                           b1860f95546739e0 0be57c8ba608cbe3  (master e959f1716ede56c4 31cce33943cc578a); stock pusher                                         afbb261800559f36 9fdcdbeb286f9dce  (master d4a273f9985f43a7 5613f19c025bd3cf); stock wingTop                                        f169a2f4b3cf7173 468de6df8b5574bc  (master 76401b1f0fa1c967 53a5929a6f5191d4); stock wing                                           9a0aa278728016e1 a00103c0373aa7d5  (master 495c25ec142c03ee 7f98742af70074a4); stock 2 nose (clamped to one)                        b1860f95546739e0 0be57c8ba608cbe3  (master e959f1716ede56c4 31cce33943cc578a); stock pusher+nose (clamped to one)                   afbb261800559f36 9fdcdbeb286f9dce  (master d4a273f9985f43a7 5613f19c025bd3cf); quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+GATE ENGCONFIG: FAIL
+(exit code 1)
+
+──────── summary ────────
+SCENERYLIGHTS FAIL     0.0 s
+CLOUDGHOST FAIL     0.0 s
+TAKEOFF   FAIL   435.7 s
+BOOTLIFT  FAIL  1272.1 s
+TREECRASH FAIL  1527.2 s
+DMGTYRE   FAIL   173.2 s
+DMGFABRIC FAIL    79.9 s
+DMGSCAR   FAIL   797.8 s
+DMGDETERMINISM FAIL  1184.2 s
+GEOPARITY FAIL    32.0 s
+BENCH     FAIL    75.7 s
+PREMRASTER FAIL   182.4 s
+WATERDAMP FAIL    40.3 s
+DMGPOD    PASS    42.0 s
+CONTRACTS PASS     3.2 s
+STORYPACK FAIL    13.9 s
+FREIGHT   FAIL    88.7 s
+FLEX      FAIL   265.4 s  [3 shards]
+ENGCONFIG FAIL   313.3 s
+total           6527.0 s
+wall            6121.8 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
