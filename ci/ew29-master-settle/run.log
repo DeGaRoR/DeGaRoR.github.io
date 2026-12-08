@@ -148,3 +148,30 @@
   9 row(s) differ
 GATE INSTANT: FAIL (9 row(s) differ)
 (exit code 1)
+=== INSTANTREL ===
+== dc3  boot spec 9be11eea3290a355  chain ok, 17 layers
+  wgSpan       previews 4/4 (deformed 0)  objects 1167/1167  same  (noise 3)  release: whole (the wing moved under its engines)  (30.4 s)
+  wgChord      previews 4/4 (deformed 0)  objects 1168/1168  same  (noise 3)  release: whole (the wing moved under its engines)  (28.4 s)
+  stSpan       previews 4/4 (deformed 0)  objects 1167/1167  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (24.7 s)
+  s1X          previews 4/4 (deformed 0)  objects 1167/1167  same  (noise 3)  release: whole (the crew moved in the drag)  (40.2 s)
+  s1Z          previews 4/4 (deformed 0)  objects 1167/1167  same  (noise 3)  release: whole (the sit turned under the crew)  (41.6 s)
+  seatH        previews 4/4 (deformed 0)  objects 1167/1167  same  (noise 3)  release: whole (the crew moved in the drag)  (30.1 s)
+  wall dc3: 581 s (boot 279 s; slowest rows s1Z 42 s, s1X 40 s, wgSpan 30 s)
+  == petrel  boot spec c2b15f798b0186cf  chain ok, 17 layers
+  wgSpan       previews 4/4 (deformed 0)  objects 1014/1014  same  (noise 5)  release: whole (the wing moved under its engines)  (65.0 s)
+  wgChord      previews 4/4 (deformed 0)  objects 1014/1014  same  (noise 5)  release: whole (the wing moved under its engines)  (64.5 s)
+  stSpan       previews 4/4 (deformed 0)  objects 1014/1014  same  (noise 5)  release: partial [panel(always) cowlAft(always) ext(always); floor kept] sliced [access light hinge] in 4 task(s)  (58.0 s)
+  s1X          previews 4/4 (deformed 0)  objects 1014/1014  same  (noise 5)  release: whole (the crew moved in the drag)  (59.2 s)
+  s1Z          previews 4/4 (deformed 0)  objects 1014/1014  same  (noise 5)  release: whole (the sit turned under the crew)  (67.6 s)
+  seatH        previews 4/4 (deformed 0)  objects 1014/1014  same  (noise 5)  release: whole (the crew moved in the drag)  (65.5 s)
+  wall petrel: 1125 s (boot 437 s; slowest rows s1Z 68 s, seatH 66 s, wgSpan 65 s)
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+
+──────── summary ────────
+INSTANT   FAIL  1352.7 s
+INSTANTREL FAIL  1800.6 s
+total           3153.3 s
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-08T08:06:58Z
