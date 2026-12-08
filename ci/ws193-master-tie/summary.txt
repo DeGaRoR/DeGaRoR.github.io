@@ -1,4 +1,5 @@
 AFB0220 PASS
+COVER PASS
 DMGDETERMINISM FAIL  FAIL  the census: 600 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 7 STRAY on the builtin: 27_premises.js:5113 rockScatter cos, 27_premises.js:5113 rockScatter sin, 29_obstacles.js:70
     FAIL  the census: 600 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 7 STRAY on the builtin: 27_premises.js:5113 rockScatter cos, 27_premises.js:5113 rockScatter sin, 29_obstacles.js:708 lyingTilt sin, 30_solver.js:4125 castor sin, 43_pilot.js:6106 side cos, 62_gen_aero.js:2233 engine cos, 62_gen_aero.js:2233 engine sin (node tools/_core_math_sites.js --apply)
     FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
@@ -25,10 +26,15 @@ DMGWALL FAIL  FAIL  metal nosein: the wall out past 1 mm 18.439 % <= 2 % (the ba
     FAIL  metal nosein: past 1 cm 4300 of 864069 (<= 0.1 %)
 HANGAR PASS
 HITBOX PASS
+HOUSEWORKER THROW  [spawn error] ETIMEDOUT after 1800000 ms
 LIFE THROW  TypeError: L.masts is not a function
+METKIT PASS
 OBSTACLE FAIL  FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
     FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
 OBSTFRAME PASS
+PETRELTRIM FAIL  FAIL (e) STABLE MIN: 464.1 kg, CG 38.2 % MAC, static margin 0.20 % (>= 0.50)
+    FAIL (e) STABLE MIN: 464.1 kg, CG 38.2 % MAC, static margin 0.20 % (>= 0.50)
+    FAIL (e) STABLE TYP: 491.2 kg, CG 37.3 % MAC, static margin 1.31 % (>= 1.55)
 PROFILE PASS
 TAXICLEAR FAIL  FAIL 10 the page's fleet pack (src/viewer/fleet_spots_pack.js) is this census  (STALE - re-cook: node tools/fleet_spots.js --cook)
     FAIL 10 the page's fleet pack (src/viewer/fleet_spots_pack.js) is this census  (STALE - re-cook: node tools/fleet_spots.js --cook)
