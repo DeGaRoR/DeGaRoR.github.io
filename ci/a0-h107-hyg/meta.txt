@@ -1,0 +1,11 @@
+note: URGENT per A0: run alongside pl-wt2-c (a light ~1 min git-only gate), not after it.
+job: a0-h107-hyg
+ref: 98d9356629deff1c3224dee22ea9e9d5a9ac73b3
+sha: 98d9356629deff1c3224dee22ea9e9d5a9ac73b3
+start: 2026-12-08T18:34:28Z
+nproc: 4
+node: v22.23.5
+cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --only=COMMITHYGIENE
+exit: 0
+end: 2026-12-08T18:34:43Z
+out: claude/ci-results-a0-h107-hyg (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
