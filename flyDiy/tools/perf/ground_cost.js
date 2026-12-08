@@ -12,6 +12,8 @@
 //   --variants "base=;vote4=vote4;nohex=nohex;hexoff=|hexOn:0;plain=||ground:plain"
 // A program re-key is a cold compile (ANGLE/D3D: 15-60 s a ground program): --udd keeps a profile whose shader cache a
 // shake-down run filled (--warm), so the timed run pays no compile.
+// Views: stand, taxi, air300, field1-3, low, grass (orbits round the stand) and eye_field, eye_muskeg, eye_forest, eye_shore
+// (a free eye 1.8 m over the nearest open point of that class, found in the page: off the paved ways).
 // Usage: node tools/perf/ground_cost.js --out tools/perf/gcost/run1 [--preset retro] [--views stand,taxi,air300] [--day noon]
 //          [--variants "..."] [--frames 90] [--size 1920x1080] [--sport 8591] [--dport 9491] [--udd C:/gcost] [--warm] [--q ''] [--page dev.html]
 //          [--noshots] [--repeat 1]
@@ -148,7 +150,37 @@ const INSTRUMENT = `(() => {
     low: { cam: [cam0.azT + Math.PI, 0.30, 140] },   // ~40 m up, the near field and the forest's edge
     grass: { cam: [cam0.azT + Math.PI + 0.35, 0.035, 260] },   // ~9 m up, 260 m out past the apron: the grass at taxi height
   };
-  const place = async v => { await ev(pause); const c = VIEW[v].cam; await ev('FLIGHT_PROBE.camSet(' + c.join(',') + ')'); };
+  // THE EYES ON THE GROUND (the user 8 Dec: "stills on the ground OFF the paved ways"; an orbit round the stand sees the apron):
+  // eye_field / eye_muskeg / eye_forest / eye_shore - the nearest open point of that class round the stand (the core world's treeGround,
+  // SURFACE: grass 0 / 13, mud 11 / 12, forest floor 3; the shore: dry land with water within 25 m), the same class 15 m round,
+  // no pavement (coverAt kill), no water; a free eye 1.8 m over it looking down 0.22 rad along the class's longest run
+  if (VIEWS.some(v => /^eye_/.test(v))) {
+    const eyes = await ev(`(() => { const W = FLIGHT_PROBE.world(), cg = FLIGHT_PROBE.sim().cgPos(), H = (x, z) => W.terrainH(x, z);
+      const wet = (x, z) => W.waterH ? W.waterH(x, z) > H(x, z) - 0.05 : false;
+      const paved = (x, z) => { const c = W.coverAt ? W.coverAt(x, z, 1) : null; return !!(c && c.kill > 0.2); };
+      const cls = (x, z) => W.treeGround(x, z), dry = (x, z) => !wet(x, z) && !paved(x, z);
+      const K = { field: (x, z) => { const c = cls(x, z); return (c === 0 || c === 13) && dry(x, z); },
+                  muskeg: (x, z) => { const c = cls(x, z); return (c === 11 || c === 12) && dry(x, z); },
+                  forest: (x, z) => cls(x, z) === 3 && dry(x, z),
+                  shore: (x, z) => dry(x, z) && [[25, 0], [-25, 0], [0, 25], [0, -25]].some(([p, q]) => wet(x + p, z + q)) };
+      const round = (x, z, f, r) => [[r, 0], [-r, 0], [0, r], [0, -r], [r * 0.7, r * 0.7], [-r * 0.7, -r * 0.7]].every(([a, b]) => f(x + a, z + b));
+      const out = {};
+      for (let r = 40; r <= 900 && Object.keys(out).length < 4; r += 20) for (let a = 0; a < 6.283; a += 20 / r) {
+        const x = cg[0] + r * Math.cos(a), z = cg[2] + r * Math.sin(a);
+        for (const k in K) if (!out[k] && K[k](x, z) && (k === 'shore' || round(x, z, K[k], 15))) {
+          let by = 0, best = -1;   // the look: the shore toward its water, the others along their longest run
+          for (let i = 0; i < 8; i++) { const ya = i * Math.PI / 4, dx = Math.sin(ya), dz = -Math.cos(ya); let n = 0;
+            for (let d = 6; d <= 42; d += 6) n += k === 'shore' ? (wet(x + dx * d, z + dz * d) ? 1 : 0) + (d < 20 && dry(x + dx * d, z + dz * d) ? 1 : 0) : (K[k](x + dx * d, z + dz * d) ? 1 : 0);
+            if (n > best) { best = n; by = ya; } }
+          out[k] = [+x.toFixed(1), +(H(x, z) + 1.8).toFixed(2), +z.toFixed(1), +by.toFixed(3), -0.22, Math.round(r)]; } }
+      return out; })()`);
+    console.log('  eyes ' + JSON.stringify(eyes));
+    for (const k of ['field', 'muskeg', 'forest', 'shore']) if (eyes && eyes[k]) VIEW['eye_' + k] = { free: eyes[k].slice(0, 5) };
+  }
+  const place = async v => { await ev(pause); if (!VIEW[v]) throw new Error('no such view (not found round the stand?): ' + v);
+    if (VIEW[v].free) { await ev('FLIGHT_PROBE.devFree(' + VIEW[v].free.join(',') + ')'); return; }
+    await ev("(()=>{const FP=FLIGHT_PROBE; if (FP.camModeNow && FP.camModeNow()!=='orbit') FP.camMode('orbit'); return 1;})()");
+    const c = VIEW[v].cam; await ev('FLIGHT_PROBE.camSet(' + c.join(',') + ')'); };
   const apply = async V => {
     const st = JSON.stringify(V.strip.slice().sort());
     // the graphics rows: the preset's own back first, then the variant's (a settle per change, as the menu does)
@@ -163,7 +195,8 @@ const INSTRUMENT = `(() => {
   };
   const rows = [];
   for (let rep = 0; rep < REPEAT; rep++) for (const v of VIEWS) {
-    await place(v); await sleep(2500);
+    if (!VIEW[v]) { console.log('  ' + v + ': not found round the stand - skipped'); continue; }
+    await place(v); await sleep(VIEW[v].free ? 10000 : 2500);
     for (const V of VARIANTS) {
       const how = await apply(V);
       await ev(pause); await place(v); await sleep(2000); await ev('FLIGHT_PROBE.camSet(' + VIEW[v].cam.join(',') + ')');
