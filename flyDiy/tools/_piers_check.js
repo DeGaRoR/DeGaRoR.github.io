@@ -107,7 +107,10 @@ J.layers.sites.forEach(st => (st.items || []).forEach(it => { const n = String(i
 for (const id in PINS) {
   const pin = PINS[id], P = mk(pin.preset, pin.P), b0 = M.build(P, 0), b1 = M.build(P, 1);
   const bags = Object.keys(b0.stats.per).filter(k => b0.stats.per[k] > 0), bags1 = Object.keys(b1.stats.per).filter(k => b1.stats.per[k] > 0);
-  check(JSON.stringify(bags) === JSON.stringify(pin.bags) && bags1.every(k => pin.bags.includes(k)), id + ': the same bags (draws)', bags.join(' '));
+  // (the user 7 Dec: "include contact buoys") lod 0 adds ONE bag, the buoy's (the fenders and the float buoys: one draw a
+  // pier, named to Perf Lead); lod 1 drops them and is the old set
+  const want0 = M.BAGS.filter(k => pin.bags.includes(k) || k === 'buoy');
+  check(JSON.stringify(bags) === JSON.stringify(want0) && bags1.every(k => pin.bags.includes(k)), id + ': the old bags + the buoys (draws)', bags.join(' '));
   check(b0.stats.tris <= CAP0[pin.preset], id + ': lod 0 within its cap', b0.stats.tris + ' <= ' + CAP0[pin.preset] + ', was ' + pin.tris0);
   check(b1.stats.tris <= pin.tris0, id + ': lod 1 no heavier than the old pier', b1.stats.tris + ' <= ' + pin.tris0);
 }
@@ -117,6 +120,34 @@ for (const [sid, n, ov] of placed) {
 }
 check(placed.length >= 20, 'the island\'s piers and floats', placed.length + ' placed: ' + tot.before + ' tris before, ' + tot.lod0 + ' near (lod 0), ' + tot.lod1 + ' far (lod 1)');
 check(tot.lod1 <= tot.before, 'the far island no heavier than before', tot.lod1 + ' <= ' + tot.before);
+
+console.log('5 THE PIECES (the user 7 Dec: "realistic collision boxes")');
+{
+  globalThis.CORE_MATH = globalThis.CORE_MATH || { sin: Math.sin, cos: Math.cos };
+  const OB = require(path.join(T, '../src/core/29_obstacles.js')).OBSTACLES;
+  const rec = sh => ({ x: 0, z: 0, yaw: 0, c: 1, s: 0, y0: 0, shape: sh });
+  for (const id in PINS) {
+    const pin = PINS[id], P = mk(pin.preset, pin.P), b = M.build(P, 0), list = b.stats.hit || [];
+    const sh = list.length ? OB.pieces(list) : null;
+    check(!!sh && sh.pieces.length === list.length, id + ': every piece stands (a hull)', list.length + ' pieces');
+    if (!sh) continue;
+    const walk = list.filter(q => q.tag === 'deck' || q.tag === 'float'), top = Math.max(...walk.map(q => Math.max(...q.pts.map(p => p[1]))));
+    check(walk.length && Math.abs(top - b.stats.deckY) < 1e-3, id + ': the walk pieces top out at the deck', r3(top) + ' vs ' + r3(b.stats.deckY));
+    // a fender, exactly: inside at its axis, free 5 cm past its skin (the 1 m raster held a whole metre there)
+    const fd = list.filter(q => q.tag === 'fender');
+    check(fd.length >= 4, id + ': contact buoys hung', fd.length + ' fenders, ' + list.filter(q => q.tag === 'buoy').length + ' float buoys');
+    let exact = 0;
+    for (const q of fd) {
+      const cx = q.pts.reduce((a, p) => a + p[0], 0) / q.pts.length, cz = q.pts.reduce((a, p) => a + p[2], 0) / q.pts.length;
+      const r = Math.hypot(q.pts[0][0] - cx, q.pts[0][2] - cz), ym = (Math.min(...q.pts.map(p => p[1])) + Math.max(...q.pts.map(p => p[1]))) / 2;
+      const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(d => !list.some(o => o !== q && o.tag !== 'fender' && OB.sdist(OB.pieces([o]).pieces[0], cx + d[0] * (r + 0.05), ym, cz + d[1] * (r + 0.05)) <= 0));
+      if (OB.penetration(rec(sh), cx, ym, cz) && dirs.some(d => !OB.penetration(rec(sh), cx + d[0] * (r + 0.05), ym, cz + d[1] * (r + 0.05)))) exact++;
+    }
+    check(exact === fd.length, id + ': each fender hits at its axis, misses 5 cm off its skin', exact + ' / ' + fd.length);
+    // the far build and the old look publish none (they stand as the raster)
+    check(!M.build(P, 1).stats.hit && !M.build(Object.assign({}, P, { pro: 0 }), 0).stats.hit, id + ': lod 1 and P.pro = 0 keep the raster');
+  }
+}
 
 console.log('3 THE REST AS IT WAS');
 for (const n in WHARF) { const b = M.build(mk(n, {}), 0); check(b.stats.tris === WHARF[n], n + ': the wharf\'s build unchanged', b.stats.tris + ' vs ' + WHARF[n]); }

@@ -4035,10 +4035,24 @@ function make(THREE, scene, world, rec0, opts) {
     const e = grp.matrixWorld.elements;
     return { x: e[12], z: e[14], yaw: Math.atan2(e[8], e[0]), y0: e[13], shape };
   }
+  // WS-190 (the user 7 Dec: the floats' contact buoys "with realistic collision boxes"): AN ITEM THAT PUBLISHES ITS OWN
+  // PIECES - stats.hit, the convex pieces of a pro pier or float in its own frame (_marine_gen.js), cut from the numbers its
+  // meshes are - stands as OBSTACLES.pieces (the parked aeroplanes' exact shape) in place of the 1 m raster, which stood a
+  // 0.24 m fender or a 0.44 m pile as a whole 1 m column. Its frame is the raster's: the group's place and turn.
+  function piecesOf(grp) {
+    const list = grp.userData.hitPieces;
+    if (!list || !list.length || !OBSTACLES.pieces) return null;
+    const shape = OBSTACLES.pieces(list);
+    if (!shape) return null;
+    grp.updateMatrixWorld(true);
+    const e = grp.matrixWorld.elements;
+    return { x: e[12], z: e[14], yaw: Math.atan2(e[8], e[0]), y0: e[13], shape };
+  }
   function hitAdd(grp, tag, cell, then) {
     const R = OBS(); if (!R || !grp) return 0;
     if (!hitReady(grp)) { PENDING_HIT.push({ grp, tag, cell: cell || 0.5, then }); return 0; }
     let air = null;
+    if (tag === 'item' && grp.userData && grp.userData.hitPieces) try { air = piecesOf(grp); } catch (e) { console.warn('obstacle: the pieces of an item', e && e.message); }
     if (tag === 'aircraft') try { air = aircraftOf(grp); } catch (e) { console.warn('obstacle: the spec hitbox of', grp.userData && grp.userData.parkedKey, e && e.message); }
     // (G2917; the user's 274 cars on an island road: "changing the traffic amount freezes it for a while - maybe 3 minutes")
     // a group that names a SHARED shape (a traffic car: the model at the origin, untilted, unscaled) rasterises its model
@@ -4401,6 +4415,7 @@ function make(THREE, scene, world, rec0, opts) {
     // its projected size - where it had detailOf's three largest bags of lod 0 at 150 m (the school's roof was not among
     // them: the user's "houses without roof and black"; the meteo station kept three floating lids)
     if (HLOD.lod1 && o.game && (HLOD.streamLod1 || !IN_STREAM) && R.lod1) { try { grp.userData.lod1 = lod1Bags(GEN, it.P, F, R.lod1); } catch (e) { console.warn('premises item lod 1', it.id, e && e.message); } }
+    if (built.stats && built.stats.hit && built.stats.hit.length) grp.userData.hitPieces = built.stats.hit;   // WS-190: its own pieces
     hitAdd(grp, 'item', 1.0);
     if (built.bags.aoskirt && GEN.MAT && GEN.MAT.aoskirt) { const sk = built.bags.aoskirt.mesh(grp, GEN.MAT.aoskirt); if (sk) { sk.renderOrder = 5; sk.castShadow = false; sk.receiveShadow = false; } }
     // A HAND-PLACED SITE ITEM DRESSES LIKE A PLOT (G401, the user: "the ground textures of all lots"): a
