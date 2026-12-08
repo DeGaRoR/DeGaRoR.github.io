@@ -151,3 +151,33 @@ wall            1136.2 s  (jobs 3)
 
 BATTERY: FAIL — never deliver red.
 ===== EXIT 1 2026-12-08T06:42:53Z
+===== CMD 3/4 2026-12-08T06:42:55Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=3 --only=PLANELISTS,INTERIORCUT,STRUTOPT,LIVERYSET
+=== PLANELISTS ===
+  selftest files: a test copy nobody reads: red (ok)
+  selftest the floats draft shown to a player before its file lands: red (ok)
+GATE PLANELISTS: PASS
+[run_gates] 2/4 jobs done · running LIVERYSET 30 s, INTERIORCUT 30 s
+[run_gates] 3/4 jobs done · running LIVERYSET 60 s
+=== LIVERYSET ===
+  selftest remove takes the worn one: red (ok)
+  selftest the door always writes the rows: red (ok)
+GATE LIVERYSET: PASS
+=== INTERIORCUT ===
+  ok   list:8 Chinook: the lining meets the drawn windows - 2 window sides, 1875 rays through the skin round them, 0 met bare skin
+  --   stock chinook: no drawn window
+GATE INTERIORCUT: PASS
+=== STRUTOPT ===
+  ok   genStolCageOff drops the strut rows at 0
+  ok   ...and keeps them when set
+GATE STRUTOPT: PASS
+
+──────── summary ────────
+PLANELISTS PASS    12.9 s
+LIVERYSET PASS    88.5 s
+INTERIORCUT PASS    34.8 s
+STRUTOPT  PASS    11.6 s
+total            147.8 s
+wall              88.5 s  (jobs 3)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-08T06:44:24Z
