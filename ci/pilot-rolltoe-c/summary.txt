@@ -53,3 +53,4 @@ TOUR FAIL  FAIL 5 the user's Cub: the game's flight - the game's day and the pag
     GATE TOUR: FAIL (1)
     GATE TOUR: PASS
 == DIRECT _tour_check.js --shard=0/4 --show (no run_gates, no timeout): its GATE/ok/FAIL lines
+===== EXIT 1 2026-12-08T17:03:02Z
