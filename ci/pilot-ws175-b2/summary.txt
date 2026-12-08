@@ -1,0 +1,27 @@
+PILOTMATRIX FAIL (GATE PILOTMATRIX: FAIL (6 regressed))
+    REGRESSED cub:HOME:x2: verdict true -> warn
+    REGRESSED cub:HOME:x4: verdict warn -> false
+    REGRESSED cub:HOME:x4: swing 15 -> 25.1
+    REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+    REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04
+    REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2
+WS109 FAIL (GATE WS109: FAIL (1))
+    FAIL 1 chinook:w2:student:w2 touched within -30..80 m of the aim  (112 m)
+RADIALDIV FAIL (GATE RADIALDIV: FAIL (3))
+    FAIL mosquito: FLIGHT airborne inside 300 s
+    FAIL mosquito_1: FLIGHT airborne inside 300 s
+    FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
+ALTIPORT FAIL (GATE ALTIPORT: FAIL (2); GATE ALTIPORT: FAIL (1); GATE ALTIPORT: FAIL (2); GATE ALTIPORT: FAIL (2))
+    FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+    FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 950 m, over the strip's 709 m)  (FINAL at 828.8 m MSL, 1397.5 m out (120 m over the strip's highest ground; the circuit 305 m))
+    FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 759.5 m MSL (the strip 690..709 m); no flare-guard said | )
+    FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":887.7,"fuel":25})
+    FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":1911,"breaks":15,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; ground-loop: the nose 31.5 deg off the landing roll on tw_ski at 36.5 m
+    FAIL 5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200)a: the flown downhill run no longer than the contract law's  (never 2.5 m up)
+    FAIL 5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200)b: the run fits the 280 m strip from its top end with 10 m to spare (the pilot lines up 18 m below the top: Pilot's)  (-)
+UNIFY FAIL (GATE UNIFY: FAIL; GATE UNIFY: FAIL)
+    FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [short, STOL] | judged NO
+    FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [short] FAULTS off-strip (asked: short)
+ENGTORQUE PASS
+JOIN PENDING (not run yet)
+SPECFIX PENDING (not run yet)

@@ -1,0 +1,10 @@
+job: pilot-ws175-b2
+ref: claude/spitfire-taxi
+sha: 39e6c1dc19ee67d1bff4f9adf6a318d07ea5812f
+start: 2026-12-08T07:07:53Z
+nproc: 4
+node: v22.23.5
+batched: the --only list split into batches of 6, the rest of the command unchanged (A0 23:16: batches under 9 min, a push after each)
+cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=$(($(nproc)-1)) --only=PILOTMATRIX,WS109,RADIALDIV,ALTIPORT,UNIFY,ENGTORQUE
+batch exit: 1 08:10:51
+out: claude/ci-results-pilot-ws175-b2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
