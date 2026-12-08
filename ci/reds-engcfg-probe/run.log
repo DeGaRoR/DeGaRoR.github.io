@@ -1,0 +1,282 @@
+##### step 1/1: cd flyDiy && node tools/build.js && node --max-old-space-size=6144 tools/reds_walk/engcfg_probe.js
+tools/flight_core.js (5170.3 KB), index.html (20549.0 KB), dev.html (151.2 KB), career_core.c0980dd2.js (684.1 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 86bd26b2fcbd (489 named inputs), 1934 ms
+== A quad: 4 engines, mass NaN
+  DOWNWIND at 64.8 s
+  t+ 0 DOWNWIND  roll    3.72 beta  -1.96 r   0.15 V 40.5 alt 309 hdg 112.1 da -0.041 dr 0.032 thr 360/360/360/360
+  t+ 1 DOWNWIND  roll   -4.02 beta  -0.31 r  -2.17 V 40.5 alt 309 hdg 110.0 da -0.035 dr -0.004 thr 353/353/353/353
+  t+ 2 DOWNWIND  roll  -11.66 beta  -1.29 r  -1.55 V 40.5 alt 309 hdg 108.5 da -0.035 dr 0.006 thr 353/353/353/353
+  t+ 3 DOWNWIND  roll  -17.89 beta  -2.06 r  -4.31 V 40.5 alt 309 hdg 105.2 da -0.013 dr -0.006 thr 352/352/352/352
+  t+ 4 DOWNWIND  roll  -21.25 beta  -1.19 r  -6.54 V 40.6 alt 309 hdg 99.1 da 0.001 dr -0.009 thr 356/356/356/356
+  t+ 5 DOWNWIND  roll  -23.18 beta  -0.27 r  -6.73 V 40.6 alt 308 hdg 92.4 da 0.010 dr 0.017 thr 362/362/362/362
+  t+ 6 DOWNWIND  roll  -24.28 beta   0.27 r  -6.74 V 40.6 alt 308 hdg 85.6 da 0.015 dr 0.038 thr 367/367/367/367
+  t+ 7 DOWNWIND  roll  -24.90 beta   0.51 r  -6.57 V 40.6 alt 308 hdg 79.0 da 0.017 dr 0.044 thr 370/370/370/370
+  t+ 8 DOWNWIND  roll  -25.21 beta   0.49 r  -6.48 V 40.6 alt 308 hdg 72.5 da 0.018 dr 0.044 thr 371/371/371/371
+  t+ 9 DOWNWIND  roll  -25.34 beta   0.41 r  -6.52 V 40.6 alt 308 hdg 66.0 da 0.018 dr 0.042 thr 371/371/371/371
+  t+10 DOWNWIND  roll  -25.39 beta   0.37 r  -6.54 V 40.6 alt 308 hdg 59.4 da 0.019 dr 0.039 thr 372/372/372/372
+  t+11 DOWNWIND  roll  -25.41 beta   0.31 r  -6.52 V 40.6 alt 308 hdg 52.9 da 0.018 dr 0.037 thr 372/372/372/372
+  t+12 DOWNWIND  roll  -25.40 beta   0.25 r  -6.52 V 40.6 alt 308 hdg 46.4 da 0.018 dr 0.035 thr 372/372/372/372
+  t+13 DOWNWIND  roll  -25.39 beta   0.20 r  -6.53 V 40.6 alt 308 hdg 39.9 da 0.018 dr 0.033 thr 372/372/372/372
+  t+14 DOWNWIND  roll  -25.37 beta   0.16 r  -6.51 V 40.6 alt 308 hdg 33.4 da 0.018 dr 0.031 thr 372/372/372/372
+  t+15 DOWNWIND  roll  -25.35 beta   0.12 r  -6.51 V 40.6 alt 308 hdg 26.8 da 0.018 dr 0.030 thr 372/372/372/372
+  t+16 DOWNWIND  roll  -25.34 beta   0.10 r  -6.52 V 40.6 alt 308 hdg 20.3 da 0.018 dr 0.029 thr 372/372/372/372
+  t+17 DOWNWIND  roll  -25.33 beta   0.08 r  -6.51 V 40.6 alt 308 hdg 13.8 da 0.018 dr 0.027 thr 372/372/372/372
+  t+18 DOWNWIND  roll  -25.32 beta   0.06 r  -6.50 V 40.6 alt 308 hdg 7.3 da 0.018 dr 0.026 thr 372/372/372/372
+  t+19 DOWNWIND  roll  -25.31 beta   0.05 r  -6.52 V 40.6 alt 308 hdg 0.7 da 0.018 dr 0.026 thr 372/372/372/372
+  t+20 DOWNWIND  roll  -25.30 beta   0.04 r  -6.52 V 40.6 alt 308 hdg -5.8 da 0.018 dr 0.025 thr 372/372/372/372
+  t+21 DOWNWIND  roll  -25.30 beta   0.03 r  -6.51 V 40.6 alt 308 hdg -12.3 da 0.018 dr 0.025 thr 372/372/372/372
+  t+22 DOWNWIND  roll  -25.29 beta   0.02 r  -6.52 V 40.6 alt 307 hdg -18.8 da 0.018 dr 0.025 thr 372/372/372/372
+  t+23 DOWNWIND  roll  -24.74 beta   0.09 r  -6.52 V 40.6 alt 307 hdg -25.3 da 0.037 dr 0.021 thr 372/372/372/372
+  t+24 DOWNWIND  roll  -21.07 beta   0.61 r  -5.68 V 40.6 alt 308 hdg -31.5 da 0.050 dr -0.013 thr 372/372/372/372
+  t+25 DOWNWIND  roll  -15.32 beta   0.59 r  -3.75 V 40.5 alt 308 hdg -35.7 da 0.055 dr 0.001 thr 368/368/368/368
+  t+26 DOWNWIND  roll   -8.66 beta   1.18 r  -2.70 V 40.5 alt 308 hdg -38.8 da 0.058 dr -0.000 thr 365/365/365/365
+  t+27 DOWNWIND  roll   -1.58 beta   1.59 r  -0.51 V 40.5 alt 308 hdg -40.0 da 0.059 dr -0.001 thr 360/360/360/360
+  t+28 DOWNWIND  roll    5.86 beta   1.50 r   1.63 V 40.5 alt 308 hdg -39.0 da 0.057 dr -0.006 thr 356/356/356/356
+  t+29 DOWNWIND  roll   13.23 beta   1.44 r   3.40 V 40.5 alt 308 hdg -36.2 da 0.039 dr -0.012 thr 354/354/354/354
+  t+30 DOWNWIND  roll   17.68 beta   0.88 r   5.24 V 40.5 alt 308 hdg -31.4 da 0.022 dr -0.015 thr 355/355/355/355
+  t+31 DOWNWIND  roll   20.09 beta   0.13 r   5.77 V 40.5 alt 308 hdg -25.7 da 0.012 dr -0.025 thr 359/359/359/359
+  t+32 DOWNWIND  roll   21.37 beta  -0.18 r   5.68 V 40.6 alt 307 hdg -20.0 da 0.007 dr -0.034 thr 363/363/363/363
+  t+33 DOWNWIND  roll   22.02 beta  -0.30 r   5.76 V 40.6 alt 307 hdg -14.3 da 0.004 dr -0.038 thr 365/365/365/365
+  t+34 DOWNWIND  roll   22.37 beta  -0.39 r   5.80 V 40.6 alt 307 hdg -8.5 da 0.003 dr -0.039 thr 367/367/367/367
+  t+35 DOWNWIND  roll   22.55 beta  -0.41 r   5.77 V 40.6 alt 307 hdg -2.7 da 0.002 dr -0.039 thr 368/368/368/368
+  t+36 DOWNWIND  roll   22.63 beta  -0.38 r   5.75 V 40.6 alt 307 hdg 3.0 da 0.002 dr -0.038 thr 368/368/368/368
+  t+37 DOWNWIND  roll   22.66 beta  -0.34 r   5.75 V 40.6 alt 307 hdg 8.8 da 0.002 dr -0.037 thr 368/368/368/368
+  t+38 DOWNWIND  roll   22.66 beta  -0.29 r   5.74 V 40.6 alt 307 hdg 14.5 da 0.002 dr -0.035 thr 369/369/369/369
+  t+39 DOWNWIND  roll   22.65 beta  -0.24 r   5.74 V 40.6 alt 307 hdg 20.3 da 0.002 dr -0.033 thr 369/369/369/369
+  t+40 DOWNWIND  roll   22.26 beta  -0.24 r   5.73 V 40.6 alt 307 hdg 26.0 da -0.016 dr -0.029 thr 369/369/369/369
+  t+41 DOWNWIND  roll   18.82 beta  -0.87 r   5.48 V 40.5 alt 307 hdg 31.6 da -0.030 dr -0.026 thr 368/368/368/368
+  t+42 DOWNWIND  roll   13.40 beta  -1.62 r   3.87 V 40.5 alt 307 hdg 36.1 da -0.037 dr -0.031 thr 367/367/367/367
+  t+43 DOWNWIND  roll    6.88 beta  -1.89 r   1.73 V 40.5 alt 307 hdg 38.5 da -0.040 dr -0.030 thr 364/364/364/364
+  t+44 DOWNWIND  roll   -0.27 beta  -1.84 r  -0.23 V 40.5 alt 308 hdg 38.8 da -0.040 dr -0.022 thr 359/359/359/359
+  t+45 DOWNWIND  roll   -7.76 beta  -1.73 r  -2.09 V 40.5 alt 308 hdg 37.3 da -0.038 dr -0.009 thr 355/355/355/355
+  t+46 DOWNWIND  roll  -15.26 beta  -1.61 r  -4.01 V 40.5 alt 307 hdg 33.9 da -0.022 dr 0.000 thr 354/354/354/354
+  t+47 DOWNWIND  roll  -20.03 beta  -0.99 r  -5.95 V 40.5 alt 307 hdg 28.5 da -0.003 dr 0.008 thr 356/356/356/356
+  t+48 DOWNWIND  roll  -22.62 beta  -0.08 r  -6.68 V 40.5 alt 307 hdg 22.0 da 0.008 dr 0.024 thr 361/361/361/361
+  t+49 DOWNWIND  roll  -24.06 beta   0.44 r  -6.64 V 40.5 alt 307 hdg 15.3 da 0.014 dr 0.039 thr 366/366/366/366
+  t+50 DOWNWIND  roll  -24.82 beta   0.63 r  -6.59 V 40.5 alt 307 hdg 8.7 da 0.017 dr 0.044 thr 369/369/369/369
+  t+51 DOWNWIND  roll  -25.21 beta   0.68 r  -6.44 V 40.5 alt 307 hdg 2.2 da 0.018 dr 0.048 thr 331/331/331/331
+  t+52 DOWNWIND  roll  -25.33 beta   0.79 r  -6.25 V 40.3 alt 306 hdg -4.1 da 0.018 dr 0.047 thr 287/287/287/287
+  t+53 DOWNWIND  roll  -25.32 beta   0.71 r  -6.08 V 40.1 alt 305 hdg -10.3 da 0.018 dr 0.043 thr 264/264/264/264
+  t+54 DOWNWIND  roll  -25.21 beta   0.44 r  -6.12 V 40.0 alt 304 hdg -16.3 da 0.016 dr 0.037 thr 249/249/249/249
+  t+55 DOWNWIND  roll  -24.83 beta   0.29 r  -6.34 V 39.9 alt 302 hdg -22.6 da 0.032 dr 0.030 thr 241/241/241/241
+  t+56 DOWNWIND  roll  -21.56 beta   0.87 r  -6.32 V 39.9 alt 300 hdg -29.0 da 0.047 dr 0.025 thr 240/240/240/240
+  t+57 DOWNWIND  roll  -16.30 beta   1.74 r  -4.84 V 39.9 alt 297 hdg -34.4 da 0.056 dr 0.029 thr 241/241/241/241
+  t+58 DOWNWIND  roll   -9.95 beta   2.12 r  -2.62 V 39.8 alt 295 hdg -37.8 da 0.060 dr 0.029 thr 241/241/241/241
+  t+59 DOWNWIND  roll   -2.93 beta   2.08 r  -0.54 V 39.8 alt 293 hdg -38.9 da 0.060 dr 0.020 thr 238/238/238/238
+  t+60 DOWNWIND  roll    4.49 beta   1.93 r   1.37 V 39.8 alt 291 hdg -38.1 da 0.059 dr 0.006 thr 236/236/236/236
+  t+61 DOWNWIND  roll   12.02 beta   1.76 r   3.31 V 39.9 alt 289 hdg -35.4 da 0.045 dr -0.006 thr 234/234/234/234
+  t+62 DOWNWIND  roll   17.02 beta   1.11 r   5.27 V 39.9 alt 286 hdg -30.7 da 0.025 dr -0.014 thr 233/233/233/233
+== A tri: 3 engines, mass NaN
+  DOWNWIND at 65.7 s
+  t+ 0 DOWNWIND  roll  -17.10 beta   1.08 r  -7.26 V 37.1 alt 310 hdg 82.4 da 0.004 dr -0.006 thr 332/332/332
+  t+ 1 DOWNWIND  roll  -19.13 beta   0.85 r  -4.50 V 37.1 alt 309 hdg 77.4 da 0.009 dr 0.008 thr 334/334/334
+  t+ 2 DOWNWIND  roll  -19.99 beta   0.18 r  -5.03 V 37.1 alt 309 hdg 72.6 da 0.013 dr -0.012 thr 335/335/335
+  t+ 3 DOWNWIND  roll  -20.36 beta  -0.02 r  -5.55 V 37.2 alt 309 hdg 67.2 da 0.014 dr -0.020 thr 337/337/337
+  t+ 4 DOWNWIND  roll  -20.40 beta   0.01 r  -5.72 V 37.2 alt 309 hdg 61.5 da 0.018 dr -0.022 thr 339/339/339
+  t+ 5 DOWNWIND  roll  -20.23 beta   0.10 r  -5.66 V 37.2 alt 308 hdg 55.8 da 0.017 dr -0.020 thr 341/341/341
+  t+ 6 DOWNWIND  roll  -19.98 beta   0.15 r  -5.53 V 37.2 alt 308 hdg 50.2 da 0.019 dr -0.020 thr 342/342/342
+  t+ 7 DOWNWIND  roll  -19.76 beta   0.14 r  -5.40 V 37.2 alt 308 hdg 44.8 da 0.017 dr -0.020 thr 343/343/343
+  t+ 8 DOWNWIND  roll  -19.61 beta   0.10 r  -5.33 V 37.2 alt 308 hdg 39.4 da 0.018 dr -0.021 thr 343/343/343
+  t+ 9 DOWNWIND  roll  -19.54 beta   0.06 r  -5.31 V 37.2 alt 308 hdg 34.1 da 0.015 dr -0.022 thr 343/343/343
+  t+10 DOWNWIND  roll  -19.54 beta   0.02 r  -5.32 V 37.2 alt 308 hdg 28.8 da 0.017 dr -0.023 thr 343/343/343
+  t+11 DOWNWIND  roll  -19.56 beta  -0.01 r  -5.34 V 37.2 alt 308 hdg 23.5 da 0.014 dr -0.023 thr 343/343/343
+  t+12 DOWNWIND  roll  -19.60 beta  -0.02 r  -5.36 V 37.2 alt 308 hdg 18.1 da 0.017 dr -0.024 thr 343/343/343
+  t+13 DOWNWIND  roll  -18.96 beta   0.10 r  -5.37 V 37.2 alt 308 hdg 12.8 da 0.026 dr -0.026 thr 343/343/343
+  t+14 DOWNWIND  roll  -16.75 beta   0.50 r  -4.96 V 37.2 alt 308 hdg 7.6 da 0.038 dr -0.025 thr 343/343/343
+  t+15 DOWNWIND  roll  -13.21 beta   0.93 r  -3.89 V 37.2 alt 308 hdg 3.3 da 0.044 dr -0.021 thr 342/342/342
+  t+16 DOWNWIND  roll   -9.10 beta   0.82 r  -1.65 V 37.2 alt 308 hdg 0.7 da 0.043 dr -0.098 thr 341/341/341
+  t+17 DOWNWIND  roll   -4.90 beta  -1.01 r  -0.55 V 37.2 alt 308 hdg 1.0 da 0.026 dr -0.064 thr 336/336/336
+  t+18 DOWNWIND  roll   -2.37 beta  -0.04 r  -1.59 V 37.2 alt 308 hdg -0.7 da 0.022 dr -0.056 thr 334/334/334
+  t+19 DOWNWIND  roll   -0.70 beta   0.46 r  -0.47 V 37.2 alt 308 hdg -1.5 da 0.018 dr -0.038 thr 333/333/333
+  t+20 DOWNWIND  roll    0.39 beta   0.46 r   0.18 V 37.2 alt 308 hdg -1.4 da 0.014 dr -0.036 thr 332/332/332
+  t+21 DOWNWIND  roll    0.97 beta   0.29 r   0.44 V 37.2 alt 308 hdg -1.1 da 0.010 dr -0.039 thr 331/331/331
+  LEVEL 3 s at t+21.2
+== B pushpull: the saved file vs today's bake - 41 differing paths (first 40); bake errors 0
+  spec.cage.cw_apW: saved 0.296 | now 0.365
+  spec.cage.cw_apH: saved 0.108 | now 0.133
+  spec.cage.cw_scoopLen: saved 0.22 | now 0.432
+  spec.cage.cw_scoopW: saved 0.065 | now 0.248
+  spec.cage.cw_scoopH: saved 0.055 | now 0.2
+  spec.cage.cw_scoopAp: saved 0.68 | now 0.9
+  spec.cage.dumOn: saved 1 | now undefined
+  spec.cage.dumSize: saved 1 | now undefined
+  spec.cage.dumElbows: saved 0.08 | now undefined
+  spec.cage.dumKnees: saved 0 | now undefined
+  spec.cage.dumRecline: saved 0 | now undefined
+  spec.cage.dumMarkers: saved 1 | now undefined
+  spec.cage.pilotWho: saved 0 | now undefined
+  spec.cage.copWho: saved 0 | now undefined
+  spec.cage.dumFist: saved 0.5 | now undefined
+  spec.cage.dumIdle: saved 1 | now undefined
+  spec.cage.dumHandGrip: saved 0.075 | now undefined
+  spec.cage.dumHandsApart: saved 0 | now undefined
+  spec.cage.dumFistL: saved 0.5 | now undefined
+  spec.cage.dumFistR: saved 0.5 | now undefined
+  spec.cage.dumGripL: saved 0.075 | now undefined
+  spec.cage.dumGripR: saved 0.075 | now undefined
+  spec.cage.paxSize: saved 1 | now undefined
+  spec.cage.rodRootAft: saved undefined | now 0
+  spec.cage.rodSocket: saved undefined | now 0
+  spec.cage.rodSocketLen: saved undefined | now 0.12
+  spec.cage.rodSocketGap: saved undefined | now 0.012
+  spec.cage.rodSocketWall: saved undefined | now 0.33
+  spec.cage.aeroAftOver: saved undefined | now 0
+  spec.cage.finVentralShape: saved undefined | now 0
+  spec.cage.finDorsalTube: saved undefined | now 0
+  spec.cage.brkHold: saved undefined | now 0
+  spec.cage.whSlick: saved undefined | now 0
+  spec.cage.bpStrutK: saved undefined | now 1
+  spec.cage.bpCabDraw: saved undefined | now 1
+  spec.cage.bpCabPylon: saved undefined | now 0
+  spec.cage.bpPylonZ: saved undefined | now 0
+  spec.cage.bpPylonLen: saved undefined | now 0
+  spec.cage.wgPlan: saved undefined | now 0
+  spec.cage.wgPlanAxis: saved undefined | now 0.3
+  spec.cage.radMode: saved undefined | now 0
+   the game's load of the saved file vs the saved file - 41 differing paths
+  spec.cage.dumOn: saved 1 | now undefined
+  spec.cage.dumSize: saved 1 | now undefined
+  spec.cage.dumElbows: saved 0.08 | now undefined
+  spec.cage.dumKnees: saved 0 | now undefined
+  spec.cage.dumRecline: saved 0 | now undefined
+  spec.cage.dumMarkers: saved 1 | now undefined
+  spec.cage.pilotWho: saved 0 | now undefined
+  spec.cage.copWho: saved 0 | now undefined
+  spec.cage.dumFist: saved 0.5 | now undefined
+  spec.cage.dumIdle: saved 1 | now undefined
+  spec.cage.dumHandGrip: saved 0.075 | now undefined
+  spec.cage.dumHandsApart: saved 0 | now undefined
+  spec.cage.dumFistL: saved 0.5 | now undefined
+  spec.cage.dumFistR: saved 0.5 | now undefined
+  spec.cage.dumGripL: saved 0.075 | now undefined
+  spec.cage.dumGripR: saved 0.075 | now undefined
+  spec.cage.paxSize: saved 1 | now undefined
+  spec.cage.rodRootAft: saved undefined | now 0
+  spec.cage.rodSocket: saved undefined | now 0
+  spec.cage.rodSocketLen: saved undefined | now 0.12
+== B trimotor: the saved file vs today's bake - 41 differing paths (first 40); bake errors 0
+  spec.cage.cw_scoopLen: saved 0.22 | now 0.432
+  spec.cage.cw_scoopW: saved 0.065 | now 0.165
+  spec.cage.cw_scoopH: saved 0.055 | now 0.135
+  spec.cage.cw_scoopAp: saved 0.68 | now 0.9
+  spec.cage.dumOn: saved 1 | now undefined
+  spec.cage.dumSize: saved 1 | now undefined
+  spec.cage.dumElbows: saved 0.08 | now undefined
+  spec.cage.dumKnees: saved 0 | now undefined
+  spec.cage.dumRecline: saved 0 | now undefined
+  spec.cage.dumMarkers: saved 1 | now undefined
+  spec.cage.pilotWho: saved 0 | now undefined
+  spec.cage.copWho: saved 0 | now undefined
+  spec.cage.dumFist: saved 0.5 | now undefined
+  spec.cage.dumIdle: saved 1 | now undefined
+  spec.cage.dumHandGrip: saved 0.075 | now undefined
+  spec.cage.dumHandsApart: saved 0 | now undefined
+  spec.cage.dumFistL: saved 0.5 | now undefined
+  spec.cage.dumFistR: saved 0.5 | now undefined
+  spec.cage.dumGripL: saved 0.075 | now undefined
+  spec.cage.dumGripR: saved 0.075 | now undefined
+  spec.cage.paxSize: saved 1 | now undefined
+  spec.cage.rodRootAft: saved undefined | now 0
+  spec.cage.rodSocket: saved undefined | now 0
+  spec.cage.rodSocketLen: saved undefined | now 0.12
+  spec.cage.rodSocketGap: saved undefined | now 0.012
+  spec.cage.rodSocketWall: saved undefined | now 0.33
+  spec.cage.aeroAftOver: saved undefined | now 0
+  spec.cage.finVentralShape: saved undefined | now 0
+  spec.cage.finDorsalTube: saved undefined | now 0
+  spec.cage.brkHold: saved undefined | now 0
+  spec.cage.whSlick: saved undefined | now 0
+  spec.cage.bpStrutK: saved undefined | now 1
+  spec.cage.bpCabDraw: saved undefined | now 1
+  spec.cage.bpCabPylon: saved undefined | now 0
+  spec.cage.bpPylonZ: saved undefined | now 0
+  spec.cage.bpPylonLen: saved undefined | now 0
+  spec.cage.wgPlan: saved undefined | now 0
+  spec.cage.wgPlanAxis: saved undefined | now 0.3
+  spec.cage.radMode: saved undefined | now 0
+  spec.cage.radX: saved undefined | now 0.75
+  spec.cage.radAt: saved undefined | now 0.35
+   the game's load of the saved file vs the saved file - 41 differing paths
+  spec.cage.dumOn: saved 1 | now undefined
+  spec.cage.dumSize: saved 1 | now undefined
+  spec.cage.dumElbows: saved 0.08 | now undefined
+  spec.cage.dumKnees: saved 0 | now undefined
+  spec.cage.dumRecline: saved 0 | now undefined
+  spec.cage.dumMarkers: saved 1 | now undefined
+  spec.cage.pilotWho: saved 0 | now undefined
+  spec.cage.copWho: saved 0 | now undefined
+  spec.cage.dumFist: saved 0.5 | now undefined
+  spec.cage.dumIdle: saved 1 | now undefined
+  spec.cage.dumHandGrip: saved 0.075 | now undefined
+  spec.cage.dumHandsApart: saved 0 | now undefined
+  spec.cage.dumFistL: saved 0.5 | now undefined
+  spec.cage.dumFistR: saved 0.5 | now undefined
+  spec.cage.dumGripL: saved 0.075 | now undefined
+  spec.cage.dumGripR: saved 0.075 | now undefined
+  spec.cage.paxSize: saved 1 | now undefined
+  spec.cage.rodRootAft: saved undefined | now 0
+  spec.cage.rodSocket: saved undefined | now 0
+  spec.cage.rodSocketLen: saved undefined | now 0.12
+== B four: the saved file vs today's bake - 41 differing paths (first 40); bake errors 0
+  spec.cage.fitNose: saved 1 | now 2
+  spec.cage.cw_cowlLen: saved 0.455 | now 0.540673
+  spec.cage.cw_aftW: saved 0.2 | now 0.5346006505551372
+  spec.cage.cw_aftH: saved 0.12835044661262032 | now 0.3406349704887502
+  spec.cage.cw_taperW: saved 0.82 | now 0.96
+  spec.cage.cw_taperH: saved 0.78 | now 0.96
+  spec.cage.cw_lidRise: saved 0.06 | now 0
+  spec.cage.cw_lidLen: saved 0.125 | now 0.05
+  spec.cage.cw_lidShoulder: saved 0.45 | now 0.92
+  spec.cage.cw_lidRound: saved 0.53 | now 0.96
+  spec.cage.cw_faceRise: saved 0.018 | now 0
+  spec.cage.cw_keelSweep: saved 0.55 | now 0
+  spec.cage.cw_sqAftTop: saved 0.5329149083978864 | now 0.55
+  spec.cage.cw_sqAftBot: saved 0.5639850552920584 | now 0.55
+  spec.cage.cw_sqFrontTop: saved 0.54 | now 0.55
+  spec.cage.cw_sqFrontBot: saved 0.48 | now 0.55
+  spec.cage.cw_lobeN: saved 2 | now 0
+  spec.cage.cw_apW: saved 0.296 | now 0.15
+  spec.cage.cw_apH: saved 0.108 | now 0.15
+  spec.cage.cw_scoopLen: saved 0.22 | now 0.432
+  spec.cage.cw_scoopW: saved 0.065 | now 0.165
+  spec.cage.cw_scoopH: saved 0.055 | now 0.135
+  spec.cage.cw_scoopAp: saved 0.68 | now 0.9
+  spec.cage.dumOn: saved 1 | now undefined
+  spec.cage.dumSize: saved 1 | now undefined
+  spec.cage.dumElbows: saved 0.08 | now undefined
+  spec.cage.dumKnees: saved 0 | now undefined
+  spec.cage.dumRecline: saved 0 | now undefined
+  spec.cage.dumMarkers: saved 1 | now undefined
+  spec.cage.pilotWho: saved 0 | now undefined
+  spec.cage.copWho: saved 0 | now undefined
+  spec.cage.dumFist: saved 0.5 | now undefined
+  spec.cage.dumIdle: saved 1 | now undefined
+  spec.cage.dumHandGrip: saved 0.075 | now undefined
+  spec.cage.dumHandsApart: saved 0 | now undefined
+  spec.cage.dumFistL: saved 0.5 | now undefined
+  spec.cage.dumFistR: saved 0.5 | now undefined
+  spec.cage.dumGripL: saved 0.075 | now undefined
+  spec.cage.dumGripR: saved 0.075 | now undefined
+  spec.cage.paxSize: saved 1 | now undefined
+  spec.cage.rodRootAft: saved undefined | now 0
+   the game's load of the saved file vs the saved file - 41 differing paths
+  spec.cage.cw_cowlLen: saved 0.455 | now 0.540673
+  spec.cage.cw_aftW: saved 0.2 | now 0.322325
+  spec.cage.cw_aftH: saved 0.12835044661262032 | now 0.207539
+  spec.cage.cw_taperW: saved 0.82 | now 0.96
+  spec.cage.cw_taperH: saved 0.78 | now 0.96
+  spec.cage.dumOn: saved 1 | now undefined
+  spec.cage.dumSize: saved 1 | now undefined
+  spec.cage.dumElbows: saved 0.08 | now undefined
+  spec.cage.dumKnees: saved 0 | now undefined
+  spec.cage.dumRecline: saved 0 | now undefined
+  spec.cage.dumMarkers: saved 1 | now undefined
+  spec.cage.pilotWho: saved 0 | now undefined
+  spec.cage.copWho: saved 0 | now undefined
+  spec.cage.dumFist: saved 0.5 | now undefined
+  spec.cage.dumIdle: saved 1 | now undefined
+  spec.cage.dumHandGrip: saved 0.075 | now undefined
+  spec.cage.dumHandsApart: saved 0 | now undefined
+  spec.cage.dumFistL: saved 0.5 | now undefined
+  spec.cage.dumFistR: saved 0.5 | now undefined
+  spec.cage.dumGripL: saved 0.075 | now undefined
+##### step 1 exit: 0

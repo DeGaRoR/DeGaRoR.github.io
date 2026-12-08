@@ -1,0 +1,4 @@
+## step 1/1: cd flyDiy && node tools/build.js && node --max-old-space-size=6144 tools/reds_walk/engcfg_probe.js   [exit 0]
+    spec.cage.dumFistL: saved 0.5 | now undefined
+    spec.cage.dumFistR: saved 0.5 | now undefined
+    spec.cage.dumGripL: saved 0.075 | now undefined
