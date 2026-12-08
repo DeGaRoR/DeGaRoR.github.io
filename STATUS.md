@@ -1,25 +1,23 @@
-# WORKER-3 status (2026-12-08T19:25:32Z)
+# WORKER-3 status (2026-12-08T20:09:12Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
 ## Replies
 
 ## Running now
-pilot-master-arch2
+pilot-rolltoe-a
 
 ## Queue, in run order
-1. pilot-iso-noalign - claude/pilot-iso-noalign (64997c70d), build
-2. pilot-iso-notoe - claude/pilot-iso-notoe (e8ca5fff1), build
-3. pilot-rolltoe-a - claude/pilot-rolltoe (e8b1a617c), build
-4. reds-16 - claude/reds-16 (70b12c206)
-5. reds-derived-9b - claude/reds-9b (52d8b7d75)
-6. reds-retire-confirm - master (f3b86e723)
-7. deform-settle-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
-8. deform-fin-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
-9. deform-metal-rows-r2 - 8d036cae719fde4f1cbfbe5cec8f7531494960a8 (8d036cae7), build
-10. piers-a-2 - claude/world-piers/ws190-wip (8e58fa0b9)
-11. ws246-cheap-g3 - claude/ws246-mudfx-cheap (e13b9710a), build
-12. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+1. reds-engcfg-probe - claude/reds-probe-engcfg (75de32445)
+2. reds-16 - claude/reds-16 (70b12c206)
+3. reds-derived-9b - claude/reds-9b (52d8b7d75)
+4. reds-retire-confirm - master (f3b86e723)
+5. deform-settle-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
+6. deform-fin-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
+7. deform-metal-rows-r2 - 8d036cae719fde4f1cbfbe5cec8f7531494960a8 (8d036cae7), build
+8. piers-a-2 - claude/world-piers/ws190-wip (8e58fa0b9)
+9. ws246-cheap-g3 - claude/ws246-mudfx-cheap (e13b9710a), build
+10. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
@@ -62,6 +60,9 @@ pilot-master-arch2
 | a0-h107-hyg | 98d935662 | claude/ci-results-a0-h107-hyg |
 | pl-wt2-c | 66f5930fc | claude/ci-results-pl-wt2-c |
 | sl-dress-a | 9c3cedcf7 | claude/ci-results-sl-dress-a |
+| pilot-master-arch2 | f3b86e723 | claude/ci-results-pilot-master-arch2 |
+| pilot-iso-noalign | 64997c70d | claude/ci-results-pilot-iso-noalign |
+| pilot-iso-notoe | e8ca5fff1 | claude/ci-results-pilot-iso-notoe |
 | a0-h108-hyg | 8d036cae7 | claude/ci-results-a0-h108-hyg |
 | a0-h109-hyg | bab27dd1d | claude/ci-results-a0-h109-hyg |
 | master-node-e2795-sk3of3 (batches 1-2 of 8) | e27956091 | claude/ci-results-master-node-e2795-sk3of3 |
