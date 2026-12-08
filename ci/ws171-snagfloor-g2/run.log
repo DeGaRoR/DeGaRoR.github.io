@@ -27,3 +27,40 @@ wall              39.8 s  (jobs 2)
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-08T08:46:34Z
+===== CMD 2/2 2026-12-08T08:46:37Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=COVERBOOT,PROGRAMS,BUILT,COMMITHYGIENE
+[run_gates] 0/4 jobs done · running COVERBOOT 30 s
+[run_gates] 0/4 jobs done · running COVERBOOT 60 s
+[run_gates] 0/4 jobs done · running COVERBOOT 90 s
+[run_gates] 0/4 jobs done · running COVERBOOT 120 s
+[run_gates] 0/4 jobs done · running COVERBOOT 150 s
+[run_gates] 0/4 jobs done · running COVERBOOT 180 s
+[run_gates] 0/4 jobs done · running COVERBOOT 210 s
+[run_gates] 0/4 jobs done · running COVERBOOT 240 s
+[run_gates] 0/4 jobs done · running COVERBOOT 270 s
+=== PROGRAMS ===
+  ok   10 aa_resolve.js marks its six passes
+  ok   8 the standard boots' census: none pinned - NOT PINNED YET: garage-cold, world-noon, world-night (a boot on the box, then program_report.js --pin)
+GATE PROGRAMS: PASS
+=== COMMITHYGIENE ===
+note: 2 commit(s) since origin/master (merge-base c956af2e7)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== COVERBOOT ===
+ok   4 no rock drawn twice: the cover ring keeps only the rocks under the rocks' ring's split  [rocks' ring on true, its split 0.6 m, the cover ring's 0.6 m]
+  at the start: cover ring 35935 inst, 201 live cells; rocks' ring 617 inst, 345 live cells; stand cards none
+GATE COVERBOOT: PASS
+=== BUILT ===
+  the working tree's outputs = the fresh build (7 files)
+  HEAD bd3ae89e4b's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+PROGRAMS  PASS     5.2 s
+COMMITHYGIENE PASS     0.9 s
+COVERBOOT PASS   288.5 s
+BUILT     PASS     3.8 s
+total            298.4 s
+wall             293.7 s  (jobs 2)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-08T08:51:30Z
