@@ -1,5 +1,10 @@
-PREMISES FAIL GATE PREMISES: FAIL (1) (no FAIL-prefixed rows; see run.log)
+PREMISES FAIL GATE PREMISES: FAIL (1) ("!" rows:)
+    ! 14e a pier, a float and a wharf reaches the water — marine/seaplane float @6151,-5556
 STAGES PASS
-PARKED FAIL GATE PARKED: FAIL (4) (no FAIL-prefixed rows; see run.log)
+PARKED FAIL GATE PARKED: FAIL (4) ("!" rows:)
+    ! 7 o114 stands on a flatten — 1098.83,-9009.2
+    ! 7 o155 stands on a flatten — -3984.11,-23613.14
+    ! 7 o162 stands on a flatten — -582.31,-17207.51
+    ! 7 o180 stands on a flatten — 8076.28,100.34
 BUILT PASS
 COMMITHYGIENE PASS
