@@ -643,7 +643,7 @@ function makeServos(sim, def, opts) {
     // the speed) and no toe brake - the throttle closed - while both brakes ramped 0.2 -> 0.5; it slid 5 m across and off
     // the strip. FAA-H-8083-3: a swerve the rudder cannot hold is caught on the toe brake. The line is the runway's (no
     // turn to pivot through): the same past-the-stop share, the tail-up roll (a wheel landing) left to the rudder alone
-    const rollToe = !!S.rollToe && !trike && !tailUp;
+    const rollToe = false;
     if (FT.groundP1D && !onWater && onG > 0 && (((c.thr || 0) > 0.5 && !pivot) || rollToe)) {
       const over = Math.abs(-kP * e - kD * S.eR - S.gI) - drMax;
       if (over > 0) { c.brakeD = clamp(Math.sign(-kP * e - kD * S.eR - S.gI) * g('brakeDK') * over, -g('brakeDMax'), g('brakeDMax')); S.bdOn = true; }
