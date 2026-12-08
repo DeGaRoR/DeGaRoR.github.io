@@ -1,26 +1,21 @@
-# WORKER-3 status (2026-12-08T16:27:40Z)
+# WORKER-3 status (2026-12-08T16:28:27Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
 ## Replies
 
 ## Running now
-ws171-snagfloor-g1
+reds-phone-15
 
 ## Queue, in run order
-1. ws246-mudfx-g2 - claude/ws246-mudfx (19f650ed3)
-2. ws246-base-g2 - 3371939fa98e78ab848922beb3b016fb5e9c834f (3371939fa), build
+1. spitfire-derived-m1 - 18489d83b (18489d83b)
+2. ws252-green-m - 18489d83b (18489d83b)
 3. fleet-flex-tw - claude/planes-flex-tw (636546a40)
 4. piers-framecost-wip - claude/world-piers/ws190-wip (d5aa15a99)
-5. ew29-master-jp - b360116ba2b9dbb45c276f561f8b5453689f6994 (b360116ba)
-6. pl-wt2-c - claude/perf-world-tasks-2 (66f5930fc)
-7. ew30-instantrel - a4c05f54c90fc7fb4b302b8a432ccf6a79998de0 (a4c05f54c)
-8. pilot-master-arch - e27956091c2212da1f79941e8f102b6fca0821b2 (e27956091), build
-9. pilot-rolltoe-a - claude/pilot-rolltoe (e8b1a617c), build
-10. reds-phone-15 - claude/reds-15 (435e52467)
-11. spitfire-derived-m1 - 18489d83b (18489d83b)
-12. ws252-green-m - 18489d83b (18489d83b)
-13. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+5. pl-wt2-c - claude/perf-world-tasks-2 (66f5930fc)
+6. sl-dress-a - claude/scenerylights-dress-1 (9c3cedcf7)
+7. pilot-rolltoe-a - claude/pilot-rolltoe (e8b1a617c), build
+8. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
@@ -53,6 +48,7 @@ ws171-snagfloor-g1
 | pl-b-c | c45db61ac | claude/ci-results-pl-b-c |
 | pl-r2-b | b111025de | claude/ci-results-pl-r2-b |
 | ws193-master-b | 4a565ea1d | claude/ci-results-ws193-master-b |
+| ws171-snagfloor-g1 | b0fa78c18 | claude/ci-results-ws171-snagfloor-g1 |
 | master-node-e2795-sk3of3 (batches 1-2 of 8) | e27956091 | claude/ci-results-master-node-e2795-sk3of3 |
 
 Dropped on request: mapreds-flat-g1/-g2 (-> mapreds-flat-r2), mapreds-parked-r3 (-> r4), ws252-battplace (-> -r2), ws233-trio-r2, fleet-probe-d1arch, pl-wt-c (-> pl-wt-g), pilot-ws175-c2 (sent to WORKER-2 by Pilot, 06:55Z).
