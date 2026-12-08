@@ -1,0 +1,244 @@
+=== CMD 2026-12-08T07:51:19Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGDETERMINISM,HOUSEWORKER
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 30 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 60 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 90 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 120 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 150 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 180 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 210 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 240 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 270 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 300 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 330 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 360 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 390 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 420 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 450 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 480 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 510 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 541 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 571 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 601 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 631 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 661 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 691 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 721 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 751 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 781 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 811 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 841 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 871 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 901 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 931 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 961 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 991 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 1021 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 1051 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 1081 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 1111 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 1141 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 1171 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 1201 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 1231 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 1261 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 1291 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 1321 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 1351 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 1381 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 1411 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 1441 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 1471 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 1501 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 1531 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 1561 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 1592 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 1622 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 1652 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 1682 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 1712 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 1742 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 1772 s
+[run_gates] 0/2 jobs done · running DMGDETERMINISM 1802 s
+=== DMGDETERMINISM ===
+1. the core is fresh; a stale core is refused
+  ok    tools/flight_core.js is the core src/core builds (body-sha256 1bac97930361cb4e)
+  ok    a core whose header is not its sources' hash is refused (STALE CORE)
+2. the tiers (TurboFan, Maglev, --always-turbofan on every case; the interpreter, Sparkplug, --no-opt on the 30 m/s centrelines and the Jodel's flight)
+  ok    cub: the certificate under turbofan fc0bc350c872998085170970, ignition fc0bc350c872998085170970
+  ok    jodel: the certificate under turbofan 5d631ec069910e23677e5e86, ignition 5d631ec069910e23677e5e86
+  ok    metal: the certificate under turbofan 4ac9f587e785513ad7520608, ignition 4ac9f587e785513ad7520608
+  ok    cub/taxi/on: 0 broken, 0 J, one hash 01a9cb4758acf062 under 3 tier sets
+  ok    cub/noseover/on: 24 broken, 6222.4 J, one hash 89d80d17594e1788 under 3 tier sets
+  ok    cub/trunk0/on: 104 broken, 26535 J, one hash 5efbd7e4dbf72ad9 under 6 tier sets
+  ok    cub/trunk25/on: 54 broken, 13766.6 J, one hash 75e60fbc611b188b under 3 tier sets
+  ok    cub/trunk0/off: 0 broken, 0 J, one hash e00dd797df7e752e under 3 tier sets
+  ok    cub/flight/off: 0 broken, 0 J, one hash f223d3aeaf5aa2de under 3 tier sets
+  ok    jodel/taxi/on: 0 broken, 0 J, one hash 3016e9419fd969a7 under 3 tier sets
+  ok    jodel/noseover/on: 17 broken, 721.4 J, one hash d0ff4f2e71eaf0d8 under 3 tier sets
+  ok    jodel/trunk0/on: 137 broken, 12195.2 J, one hash 65b75bda27ee2c21 under 6 tier sets
+  ok    jodel/trunk25/on: 59 broken, 4518.4 J, one hash e6ffc7773017feac under 3 tier sets
+  ok    jodel/trunk0/off: 0 broken, 0 J, one hash 27e2b5ae60d69d62 under 3 tier sets
+  ok    jodel/flight/off: 0 broken, 0 J, one hash f1c77bb852ce4072 under 6 tier sets
+  ok    metal/taxi/on: 0 broken, 0 J, one hash 771d5eda4e5da63d under 3 tier sets
+  ok    metal/noseover/on: 15 broken, 3521.4 J, one hash fe490ac22ac13f44 under 3 tier sets
+  ok    metal/trunk0/on: 113 broken, 42008.5 J, one hash d0176b3a3759ca5b under 6 tier sets
+  ok    metal/trunk25/on: 37 broken, 19642.8 J, one hash a5e0cb013729918e under 3 tier sets
+  ok    metal/trunk0/off: 0 broken, 0 J, one hash 830804d040b179c7 under 3 tier sets
+  ok    metal/flight/off: 0 broken, 0 J, one hash e3fdc63ab367aae8 under 3 tier sets
+4. the page (headless Chromium) against node; the page's Math untouched
+  ok    the sources: no `Math` binding in src/core (none) nor in the built page (none); CORE_MATH declared 1 x in the page, elsewhere in src/ nowhere
+  FAIL  the census: 600 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 7 STRAY on the builtin: 27_premises.js:5113 rockScatter cos, 27_premises.js:5113 rockScatter sin, 29_obstacles.js:708 lyingTilt sin, 30_solver.js:4125 castor sin, 43_pilot.js:6106 side cos, 62_gen_aero.js:2233 engine cos, 62_gen_aero.js:2233 engine sin (node tools/_core_math_sites.js --apply)
+  ok    the parity script in node: the Jodel's centreline 65b75bda27ee2c21 = the library's 65b75bda27ee2c21
+  ok    THE PAGE'S Math UNTOUCHED after the core loads: `Math` is the page's own object (globalThis.Math too), Math.sin === the builtin true, Math.pow === the builtin true, 45 of 45 properties unchanged; CORE_MATH the core's own (frozen; its sin / pow not the builtins)
+  FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
+  FAIL  cub/noseover/on: Chromium 158.0.8127.88 3c047991db91fe28 (24 broken, 10812.8 J) - node 89d80d17594e1788 (24)
+  FAIL  cub/trunk0/on: Chromium 158.0.8127.88 b258e35b4c1e6110 (105 broken, 26867.6 J) - node 5efbd7e4dbf72ad9 (104)
+  FAIL  cub/trunk25/on: Chromium 158.0.8127.88 d2754e4c10722e16 (54 broken, 13775.6 J) - node 75e60fbc611b188b (54)
+  FAIL  cub/trunk0/off: Chromium 158.0.8127.88 2ac9efa5937c59ff (0 broken, 0.0 J) - node e00dd797df7e752e (0)
+  FAIL  cub/flight/off: Chromium 158.0.8127.88 e61cf1c42e6c975c (0 broken, 0.0 J) - node f223d3aeaf5aa2de (0)
+  FAIL  jodel/taxi/on: Chromium 158.0.8127.88 faac5b3badfd721b (0 broken, 0.0 J) - node 3016e9419fd969a7 (0)
+  FAIL  jodel/noseover/on: Chromium 158.0.8127.88 79dbb29b985922ff (17 broken, 721.6 J) - node d0ff4f2e71eaf0d8 (17)
+  FAIL  jodel/trunk0/on: Chromium 158.0.8127.88 1c77f7f078233732 (137 broken, 12196.7 J) - node 65b75bda27ee2c21 (137)
+  FAIL  jodel/trunk25/on: Chromium 158.0.8127.88 1e10a058a2dfc380 (59 broken, 4518.4 J) - node e6ffc7773017feac (59)
+  FAIL  jodel/trunk0/off: Chromium 158.0.8127.88 497b3ae25db834b9 (0 broken, 0.0 J) - node 27e2b5ae60d69d62 (0)
+  FAIL  jodel/flight/off: Chromium 158.0.8127.88 b892269e4d2e53e7 (0 broken, 0.0 J) - node f1c77bb852ce4072 (0)
+  FAIL  metal/taxi/on: Chromium 158.0.8127.88 3035ff6f753f0d6c (0 broken, 0.0 J) - node 771d5eda4e5da63d (0)
+  FAIL  metal/noseover/on: Chromium 158.0.8127.88 677ca9d2e9c7e826 (15 broken, 3498.7 J) - node fe490ac22ac13f44 (15)
+  FAIL  metal/trunk0/on: Chromium 158.0.8127.88 532c395a712ad8de (115 broken, 41590.8 J) - node d0176b3a3759ca5b (113)
+  FAIL  metal/trunk25/on: Chromium 158.0.8127.88 95727555503b57ce (37 broken, 19642.8 J) - node a5e0cb013729918e (37)
+  FAIL  metal/trunk0/off: Chromium 158.0.8127.88 97053b6bd389aeeb (0 broken, 0.0 J) - node 830804d040b179c7 (0)
+  FAIL  metal/flight/off: Chromium 158.0.8127.88 0b88cf1e3c9e5043 (0 broken, 0.0 J) - node e3fdc63ab367aae8 (0)
+  REPORT  the BUILTINS, Chromium 158.0.8127.88 against node 12.4.254.21-node.57 (200 000 arguments each): sin 3335, cos 3310, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 12807, exp 7875, log 5885, cbrt 16600, tanh 82 differ
+  FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ
+  ok    the core's fsin / fcos / fpow against node's Math.sin / cos / pow: 0 of 300000 arguments (+ the specials) differ
+  27/47 checks, 1802 s
+GATE DMGDETERMINISM: FAIL
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code 1)
+[run_gates] 1/2 jobs done · running HOUSEWORKER 29 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 59 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 89 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 119 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 149 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 179 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 209 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 239 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 269 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 299 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 329 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 359 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 389 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 420 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 450 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 480 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 510 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 540 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 570 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 600 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 630 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 660 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 690 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 720 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 750 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 780 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 810 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 840 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 870 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 900 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 930 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 960 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 990 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 1020 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 1050 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 1080 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 1110 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 1140 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 1170 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 1200 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 1230 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 1260 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 1290 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 1320 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 1350 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 1380 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 1410 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 1441 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 1471 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 1501 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 1531 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 1561 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 1591 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 1621 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 1651 s
+[run_gates] 1/2 jobs done · running HOUSEWORKER 1681 s
+=== HOUSEWORKER ===
+GATE HOUSEWORKER
+  local: 509 entries, 428 s, worker {"on":false,"why":"off (?housew=0)","ready":false,"failed":false,"results":0,"initMs":0,"composeMs":0,"dispatched":0,"placed":0,"here":0,"prefetch":"off","tallyMiss":0}, page errors 65
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  cold: 509 entries, 419 s, worker {"on":true,"why":"on","ready":true,"failed":false,"results":51,"initMs":11665,"composeMs":5990,"built":49,"hits":0,"misses":0,"genMs":5875,"cache":true,"mb":101.3,"moved":8051,"kept":0,"tallies":2,"dispatched":51,"placed":509,"here":2,"prefetch":500,"tallyMiss":0}, page errors 65
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  warm: 509 entries, 438 s, worker {"on":true,"why":"on","ready":true,"failed":false,"results":51,"initMs":11505,"composeMs":5870,"built":0,"hits":49,"misses":0,"genMs":0,"cache":true,"mb":179.7,"moved":2982,"kept":0,"tallies":2,"dispatched":51,"placed":509,"here":2,"prefetch":500,"tallyMiss":0}, page errors 65
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  partial: 509 entries, 426 s, worker {"on":true,"why":"on","ready":true,"failed":false,"results":51,"initMs":11311,"composeMs":6140,"built":16,"hits":33,"misses":0,"genMs":2556,"cache":true,"mb":154,"moved":4700,"kept":0,"tallies":2,"dispatched":51,"placed":509,"here":2,"prefetch":500,"tallyMiss":0}, page errors 65
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  ok   local: no script, timer or frame of the page threw
+  ok   cold: no script, timer or frame of the page threw
+  ok   warm: no script, timer or frame of the page threw
+  ok   partial: no script, timer or frame of the page threw
+  local: the town step's generation on the page's thread {"HOUSE_GEN.build0":32,"HOUSE_KIT.bakeAO":126,"HOUSE_GEN.build1":43,"VILLAGE_GEN.finishPlot":40,"BIG_GEN.build":4,"SHED_GEN.build":8,"HANGAR_GEN.build":4,"TOWER_GEN.build":2,"NAVAID_GEN.build":2,"VILLAGE_GEN.lotGround":32,"VILLAGE_GEN.placeHouse":29,"VILLAGE_GEN.buildFence":98}
+  ok   local: the premises built (509 entries)
+  ok   cold: every entry bit-identical to the page's own build (509 / 509)
+  FAIL cold: G844 every entry has the obstacles of the page own build (508 / 509; {"base":60,"walk":138,"tallies":"town"} vs local {"base":0,"walk":198,"tallies":"town"}; differ: ob:o3; parked aeroplanes waited 120016 / local 120008 ms, STILL PENDING [["ob:o1","ob:af_park2","ob:o2","ob:o3"],["ob:o1","ob:af_park2","ob:o2"]])
+  ok   cold: G844 the worker rasterised the bags, the page only its props (60 over the worker raster, 138 whole walks)
+  cold: garage:town 5590 ms wall here, 3 ms of it waiting on the worker (local: 13026 ms)
+  cold: garage:settle 924 ms wall here, 895 ms of it waiting on the worker (local: 965 ms)
+  cold: the page's generation calls - town step {"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}, whole boot {"HANGAR_GEN.build":3,"HOUSE_KIT.bakeAO":37,"HOUSE_GEN.build0":6,"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}
+  ok   cold: the town step makes no house generation call on the page's thread (0)
+  ok   cold: the house worker ran (on)
+  ok   cold: every array the worker sent was transferred, not copied (8051 buffers, 101.3 MB; 0 copied)
+  ok   cold: the worker generated every entry (49 built, 0 from the cache)
+  ok   warm: every entry bit-identical to the page's own build (509 / 509)
+  FAIL warm: G844 every entry has the obstacles of the page own build (508 / 509; {"base":60,"walk":138,"tallies":"town"} vs local {"base":0,"walk":198,"tallies":"town"}; differ: ob:o3; parked aeroplanes waited 120016 / local 120008 ms, STILL PENDING [["ob:o1","ob:af_park2","ob:o2","ob:o3"],["ob:o1","ob:af_park2","ob:o2"]])
+  warm: garage:town 5469 ms wall here, 2 ms of it waiting on the worker (local: 13026 ms)
+  warm: garage:settle 97 ms wall here, 66 ms of it waiting on the worker (local: 965 ms)
+  warm: the page's generation calls - town step {"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}, whole boot {"HANGAR_GEN.build":3,"HOUSE_KIT.bakeAO":37,"HOUSE_GEN.build0":6,"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}
+  ok   warm: the town step makes no house generation call on the page's thread (0)
+  ok   warm: the house worker ran (on)
+  ok   warm: every array the worker sent was transferred, not copied (2982 buffers, 179.7 MB; 0 copied)
+  ok   warm: a second visit builds nothing (0 built, 49 from the cache)
+  ok   partial: every entry bit-identical to the page's own build (509 / 509)
+  FAIL partial: G844 every entry has the obstacles of the page own build (508 / 509; {"base":60,"walk":138,"tallies":"town"} vs local {"base":0,"walk":198,"tallies":"town"}; differ: ob:o3; parked aeroplanes waited 120016 / local 120008 ms, STILL PENDING [["ob:o1","ob:af_park2","ob:o2","ob:o3"],["ob:o1","ob:af_park2","ob:o2"]])
+  partial: garage:town 7405 ms wall here, 3 ms of it waiting on the worker (local: 13026 ms)
+  partial: garage:settle 539 ms wall here, 511 ms of it waiting on the worker (local: 965 ms)
+  partial: the page's generation calls - town step {"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}, whole boot {"HANGAR_GEN.build":3,"HOUSE_KIT.bakeAO":37,"HOUSE_GEN.build0":6,"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}
+  ok   partial: the town step makes no house generation call on the page's thread (0)
+  ok   partial: the house worker ran (on)
+  ok   partial: every array the worker sent was transferred, not copied (4700 buffers, 154 MB; 0 copied)
+  ok   partial: exactly the deleted entries generated (16 built of 16 deleted, 33 from the cache)
+GATE HOUSEWORKER: FAIL (3)
+(exit code 1)
+
+──────── summary ────────
+DMGDETERMINISM FAIL  1802.6 s
+HOUSEWORKER FAIL  1710.3 s
+total           3512.9 s
+wall            3512.9 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-08T08:49:52Z
