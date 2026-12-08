@@ -1,0 +1,208 @@
+===== CMD 1/2 2026-12-08T06:01:04Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PIERS,PREMISES,HITBOX,OBSTFRAME
+[run_gates] 0/4 jobs done · running HITBOX 30 s, PREMISES 30 s
+[run_gates] 0/4 jobs done · running HITBOX 60 s, PREMISES 60 s
+[run_gates] 0/4 jobs done · running HITBOX 90 s, PREMISES 90 s
+=== PREMISES ===
+5b the strips' drainage domes (G413) move the bare bake at 1 of 400 outside samples — the bake's, not the layer's
+     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): marine/net pens @69,-10640 | marine/wharf deck, small @-1452,-8371 | marine/seaplane float @2210,-17381
+  ! 14a island_jolene has no issues — terrain a44~t and tw_t_platform: two flattens at different levels overlap
+  ! 14e a pier, a float and a wharf reaches the water — marine/seaplane float @6151,-5556
+  ! 14q the record without the town has no issues — terrain a44~t and tw_t_platform: two flattens at different levels overlap
+  ! 14q ...with no issue — terrain a44~t and tw_t_platform: two flattens at different levels overlap
+GATE PREMISES: FAIL (4)
+(exit code 1)
+[run_gates] 1/4 jobs done · running HITBOX 120 s, PIERS 16 s
+=== PIERS ===
+1 WHAT DOCKS NEVER MOVES
+  ok   preset trestle pier: plan, footprint, deck and its ends as before  (deck 3.3)
+  ok   preset trestle pier: the boards' top is the deck  (3.3 vs 3.3)
+  ok   preset trestle pier, long: plan, footprint, deck and its ends as before  (deck 3.5)
+  ok   preset trestle pier, long: the boards' top is the deck  (3.5 vs 3.5)
+  ok   preset seaplane float: plan, footprint, deck and its ends as before  (deck 0.92)
+  ok   preset seaplane float: the boards' top is the deck  (0.92 vs 0.92)
+  ok   preset seaplane float: the gangway's ends as before  ([-27,4.3,-13,1.1])
+  ok   preset landing float: plan, footprint, deck and its ends as before  (deck 0.92)
+  ok   preset landing float: the boards' top is the deck  (0.92 vs 0.92)
+  ok   preset landing float: the gangway's ends as before  ([-24,4.3,-10,1.1])
+  ok   preset boat harbour floats: plan, footprint, deck and its ends as before  (deck 0.92)
+  ok   preset boat harbour floats: the boards' top is the deck  (0.92 vs 0.92)
+  ok   preset boat harbour floats: the gangway's ends as before  ([-46,4.3,-30,1.1])
+  ok   mk_mp_west trestle pier, long: plan, footprint, deck and its ends as before  (deck 3.9)
+  ok   mk_mp_west trestle pier, long: the boards' top is the deck  (3.9 vs 3.9)
+  ok   mk_mp_air trestle pier: plan, footprint, deck and its ends as before  (deck 3.1)
+  ok   mk_mp_air trestle pier: the boards' top is the deck  (3.1 vs 3.1)
+  ok   mk_mf_air seaplane float: plan, footprint, deck and its ends as before  (deck 0.92)
+  ok   mk_mf_air seaplane float: the boards' top is the deck  (0.92 vs 0.92)
+  ok   mk_mf_harb_a boat harbour floats: plan, footprint, deck and its ends as before  (deck 0.92)
+  ok   mk_mf_harb_a boat harbour floats: the boards' top is the deck  (0.92 vs 0.92)
+  ok   mk_mf_harb_a boat harbour floats: the gangway's ends as before  ([-73,4.3,-55,1.1])
+  ok   mk_mf_harb_b boat harbour floats: plan, footprint, deck and its ends as before  (deck 0.92)
+  ok   mk_mf_harb_b boat harbour floats: the boards' top is the deck  (0.92 vs 0.92)
+  ok   mk_mf_small boat harbour floats: plan, footprint, deck and its ends as before  (deck 0.92)
+  ok   mk_mf_small boat harbour floats: the boards' top is the deck  (0.92 vs 0.92)
+  ok   mk_mf_small boat harbour floats: the gangway's ends as before  ([-40,4.3,-28,1.1])
+  ok   mk_mp_bayside trestle pier: plan, footprint, deck and its ends as before  (deck 3.3)
+  ok   mk_mp_bayside trestle pier: the boards' top is the deck  (3.3 vs 3.3)
+2 THE COST
+  ok   preset trestle pier: the old bags + the buoys (draws)  (deck pile beam steel buoy glass)
+  FAIL preset trestle pier: lod 0 within its cap  (17936 <= 16000, was 4100)
+  ok   preset trestle pier: lod 1 no heavier than the old pier  (1864 <= 4100)
+  ok   preset trestle pier, long: the old bags + the buoys (draws)  (deck pile beam steel buoy glass)
+  FAIL preset trestle pier, long: lod 0 within its cap  (27770 <= 25000, was 6264)
+  ok   preset trestle pier, long: lod 1 no heavier than the old pier  (2832 <= 6264)
+  FAIL preset seaplane float: the old bags + the buoys (draws)  (deck beam steel body buoy glass)
+  FAIL preset seaplane float: lod 0 within its cap  (23724 <= 11000, was 3396)
+  ok   preset seaplane float: lod 1 no heavier than the old pier  (1008 <= 3396)
+  FAIL preset landing float: the old bags + the buoys (draws)  (deck beam steel body buoy glass)
+  FAIL preset landing float: lod 0 within its cap  (12250 <= 6400, was 1268)
+  ok   preset landing float: lod 1 no heavier than the old pier  (912 <= 1268)
+  FAIL preset boat harbour floats: the old bags + the buoys (draws)  (deck beam steel body buoy glass)
+  FAIL preset boat harbour floats: lod 0 within its cap  (57684 <= 46000, was 8536)
+  ok   preset boat harbour floats: lod 1 no heavier than the old pier  (1320 <= 8536)
+  ok   mk_mp_west trestle pier, long: the old bags + the buoys (draws)  (deck pile beam steel buoy glass)
+  ok   mk_mp_west trestle pier, long: lod 0 within its cap  (22702 <= 25000, was 4728)
+  ok   mk_mp_west trestle pier, long: lod 1 no heavier than the old pier  (2160 <= 4728)
+  ok   mk_mp_air trestle pier: the old bags + the buoys (draws)  (deck pile beam steel buoy glass)
+  FAIL mk_mp_air trestle pier: lod 0 within its cap  (17208 <= 16000, was 3800)
+  ok   mk_mp_air trestle pier: lod 1 no heavier than the old pier  (1712 <= 3800)
+  FAIL mk_mf_air seaplane float: the old bags + the buoys (draws)  (deck beam steel body buoy glass)
+  FAIL mk_mf_air seaplane float: lod 0 within its cap  (21778 <= 11000, was 2768)
+  ok   mk_mf_air seaplane float: lod 1 no heavier than the old pier  (520 <= 2768)
+  FAIL mk_mf_harb_a boat harbour floats: the old bags + the buoys (draws)  (deck beam steel body buoy glass)
+  FAIL mk_mf_harb_a boat harbour floats: lod 0 within its cap  (104820 <= 46000, was 14812)
+  ok   mk_mf_harb_a boat harbour floats: lod 1 no heavier than the old pier  (1576 <= 14812)
+  FAIL mk_mf_harb_b boat harbour floats: the old bags + the buoys (draws)  (deck beam steel body buoy glass)
+  FAIL mk_mf_harb_b boat harbour floats: lod 0 within its cap  (75450 <= 46000, was 9856)
+  ok   mk_mf_harb_b boat harbour floats: lod 1 no heavier than the old pier  (856 <= 9856)
+  FAIL mk_mf_small boat harbour floats: the old bags + the buoys (draws)  (deck beam steel body buoy glass)
+  FAIL mk_mf_small boat harbour floats: lod 0 within its cap  (46932 <= 46000, was 6040)
+  ok   mk_mf_small boat harbour floats: lod 1 no heavier than the old pier  (1136 <= 6040)
+  ok   mk_mp_bayside trestle pier: the old bags + the buoys (draws)  (deck pile beam steel buoy glass)
+  FAIL mk_mp_bayside trestle pier: lod 0 within its cap  (17054 <= 16000, was 3720)
+  ok   mk_mp_bayside trestle pier: lod 1 no heavier than the old pier  (1676 <= 3720)
+  ok   the island's piers and floats  (21 placed: 104976 tris before, 663946 near (lod 0), 29428 far (lod 1))
+  ok   the far island no heavier than before  (29428 <= 104976)
+5 THE PIECES (the user 7 Dec: "realistic collision boxes")
+  ok   preset trestle pier: every piece stands (a hull)  (90 pieces)
+  ok   preset trestle pier: the walk pieces top out at the deck  (3.3 vs 3.3)
+  ok   preset trestle pier: contact buoys hung  (10 fenders, 2 float buoys)
+  ok   preset trestle pier: each fender hits at its axis, misses 5 cm off its skin  (10 / 10)
+  ok   preset trestle pier: lod 1 and P.pro = 0 keep the raster
+  ok   preset trestle pier, long: every piece stands (a hull)  (126 pieces)
+  ok   preset trestle pier, long: the walk pieces top out at the deck  (3.5 vs 3.5)
+  ok   preset trestle pier, long: contact buoys hung  (13 fenders, 2 float buoys)
+  ok   preset trestle pier, long: each fender hits at its axis, misses 5 cm off its skin  (13 / 13)
+  ok   preset trestle pier, long: lod 1 and P.pro = 0 keep the raster
+  ok   preset seaplane float: every piece stands (a hull)  (54 pieces)
+  ok   preset seaplane float: the walk pieces top out at the deck  (0.92 vs 0.92)
+  ok   preset seaplane float: contact buoys hung  (29 fenders, 4 float buoys)
+  ok   preset seaplane float: each fender hits at its axis, misses 5 cm off its skin  (29 / 29)
+  ok   preset seaplane float: lod 1 and P.pro = 0 keep the raster
+  ok   preset landing float: every piece stands (a hull)  (31 pieces)
+  ok   preset landing float: the walk pieces top out at the deck  (0.92 vs 0.92)
+  ok   preset landing float: contact buoys hung  (12 fenders, 2 float buoys)
+  ok   preset landing float: each fender hits at its axis, misses 5 cm off its skin  (12 / 12)
+  ok   preset landing float: lod 1 and P.pro = 0 keep the raster
+  ok   preset boat harbour floats: every piece stands (a hull)  (118 pieces)
+  ok   preset boat harbour floats: the walk pieces top out at the deck  (0.92 vs 0.92)
+  ok   preset boat harbour floats: contact buoys hung  (75 fenders, 10 float buoys)
+  ok   preset boat harbour floats: each fender hits at its axis, misses 5 cm off its skin  (75 / 75)
+  ok   preset boat harbour floats: lod 1 and P.pro = 0 keep the raster
+  ok   mk_mp_west trestle pier, long: every piece stands (a hull)  (113 pieces)
+  ok   mk_mp_west trestle pier, long: the walk pieces top out at the deck  (3.9 vs 3.9)
+  ok   mk_mp_west trestle pier, long: contact buoys hung  (19 fenders, 2 float buoys)
+  ok   mk_mp_west trestle pier, long: each fender hits at its axis, misses 5 cm off its skin  (19 / 19)
+  ok   mk_mp_west trestle pier, long: lod 1 and P.pro = 0 keep the raster
+  ok   mk_mp_air trestle pier: every piece stands (a hull)  (74 pieces)
+  ok   mk_mp_air trestle pier: the walk pieces top out at the deck  (3.1 vs 3.1)
+  ok   mk_mp_air trestle pier: contact buoys hung  (6 fenders, 2 float buoys)
+  ok   mk_mp_air trestle pier: each fender hits at its axis, misses 5 cm off its skin  (6 / 6)
+  ok   mk_mp_air trestle pier: lod 1 and P.pro = 0 keep the raster
+  ok   mk_mf_air seaplane float: every piece stands (a hull)  (50 pieces)
+  ok   mk_mf_air seaplane float: the walk pieces top out at the deck  (0.92 vs 0.92)
+  ok   mk_mf_air seaplane float: contact buoys hung  (29 fenders, 4 float buoys)
+  ok   mk_mf_air seaplane float: each fender hits at its axis, misses 5 cm off its skin  (29 / 29)
+  ok   mk_mf_air seaplane float: lod 1 and P.pro = 0 keep the raster
+  ok   mk_mf_harb_a boat harbour floats: every piece stands (a hull)  (203 pieces)
+  ok   mk_mf_harb_a boat harbour floats: the walk pieces top out at the deck  (0.92 vs 0.92)
+  ok   mk_mf_harb_a boat harbour floats: contact buoys hung  (148 fenders, 14 float buoys)
+  ok   mk_mf_harb_a boat harbour floats: each fender hits at its axis, misses 5 cm off its skin  (148 / 148)
+  ok   mk_mf_harb_a boat harbour floats: lod 1 and P.pro = 0 keep the raster
+  ok   mk_mf_harb_b boat harbour floats: every piece stands (a hull)  (152 pieces)
+  ok   mk_mf_harb_b boat harbour floats: the walk pieces top out at the deck  (0.92 vs 0.92)
+  ok   mk_mf_harb_b boat harbour floats: contact buoys hung  (110 fenders, 11 float buoys)
+  ok   mk_mf_harb_b boat harbour floats: each fender hits at its axis, misses 5 cm off its skin  (110 / 110)
+  ok   mk_mf_harb_b boat harbour floats: lod 1 and P.pro = 0 keep the raster
+  ok   mk_mf_small boat harbour floats: every piece stands (a hull)  (99 pieces)
+  ok   mk_mf_small boat harbour floats: the walk pieces top out at the deck  (0.92 vs 0.92)
+  ok   mk_mf_small boat harbour floats: contact buoys hung  (62 fenders, 8 float buoys)
+  ok   mk_mf_small boat harbour floats: each fender hits at its axis, misses 5 cm off its skin  (62 / 62)
+  ok   mk_mf_small boat harbour floats: lod 1 and P.pro = 0 keep the raster
+  ok   mk_mp_bayside trestle pier: every piece stands (a hull)  (86 pieces)
+  ok   mk_mp_bayside trestle pier: the walk pieces top out at the deck  (3.3 vs 3.3)
+  ok   mk_mp_bayside trestle pier: contact buoys hung  (13 fenders, 2 float buoys)
+  ok   mk_mp_bayside trestle pier: each fender hits at its axis, misses 5 cm off its skin  (13 / 13)
+  ok   mk_mp_bayside trestle pier: lod 1 and P.pro = 0 keep the raster
+3 THE REST AS IT WAS
+  ok   wharf deck: the wharf's build unchanged  (5692 vs 5692)
+  ok   wharf deck, small: the wharf's build unchanged  (2960 vs 2960)
+  ok   preset trestle pier: P.pro = 0 is the old build  (4100 vs 4100)
+  ok   preset seaplane float: P.pro = 0 is the old build  (3396 vs 3396)
+4 CLEAN
+  ok   preset trestle pier lod 0: no NaN, indices in range
+  ok   preset trestle pier lod 1: no NaN, indices in range
+  ok   preset trestle pier, long lod 0: no NaN, indices in range
+  ok   preset trestle pier, long lod 1: no NaN, indices in range
+  ok   preset seaplane float lod 0: no NaN, indices in range
+  ok   preset seaplane float lod 1: no NaN, indices in range
+  ok   preset landing float lod 0: no NaN, indices in range
+  ok   preset landing float lod 1: no NaN, indices in range
+  ok   preset boat harbour floats lod 0: no NaN, indices in range
+  ok   preset boat harbour floats lod 1: no NaN, indices in range
+  ok   mk_mp_west trestle pier, long lod 0: no NaN, indices in range
+  ok   mk_mp_west trestle pier, long lod 1: no NaN, indices in range
+  ok   mk_mp_air trestle pier lod 0: no NaN, indices in range
+  ok   mk_mp_air trestle pier lod 1: no NaN, indices in range
+  ok   mk_mf_air seaplane float lod 0: no NaN, indices in range
+  ok   mk_mf_air seaplane float lod 1: no NaN, indices in range
+  ok   mk_mf_harb_a boat harbour floats lod 0: no NaN, indices in range
+  ok   mk_mf_harb_a boat harbour floats lod 1: no NaN, indices in range
+  ok   mk_mf_harb_b boat harbour floats lod 0: no NaN, indices in range
+  ok   mk_mf_harb_b boat harbour floats lod 1: no NaN, indices in range
+  ok   mk_mf_small boat harbour floats lod 0: no NaN, indices in range
+  ok   mk_mf_small boat harbour floats lod 1: no NaN, indices in range
+  ok   mk_mp_bayside trestle pier lod 0: no NaN, indices in range
+  ok   mk_mp_bayside trestle pier lod 1: no NaN, indices in range
+  ok   a float wears the library's sets (deck, beam, pile, steel, body)
+  ok   a wharf keeps its flat look
+GATE PIERS: FAIL (18)
+(exit code 1)
+[run_gates] 3/4 jobs done · running HITBOX 150 s
+[run_gates] 3/4 jobs done · running HITBOX 180 s
+[run_gates] 3/4 jobs done · running HITBOX 210 s
+[run_gates] 3/4 jobs done · running HITBOX 240 s
+[run_gates] 3/4 jobs done · running HITBOX 270 s
+[run_gates] 3/4 jobs done · running HITBOX 300 s
+[run_gates] 3/4 jobs done · running HITBOX 330 s
+[run_gates] 3/4 jobs done · running HITBOX 360 s
+[run_gates] 3/4 jobs done · running HITBOX 390 s
+[run_gates] 3/4 jobs done · running HITBOX 420 s
+[run_gates] 3/4 jobs done · running HITBOX 450 s
+=== HITBOX ===
+  ok   Cub d: 1 cm into arch:cub's drawn wing - contact  (8 node-steps)
+89/89 checks
+GATE HITBOX: PASS
+=== OBSTFRAME ===
+houses 132 (unmatched 0), samples 3168, agreement 100.0 % (the opposite yaw would read 96.8 %)
+GATE OBSTFRAME: PASS
+
+──────── summary ────────
+PREMISES  FAIL   104.5 s
+PIERS     FAIL    22.8 s
+HITBOX    PASS   460.6 s
+OBSTFRAME PASS     1.8 s
+total            589.7 s
+wall             460.6 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-08T06:08:45Z
