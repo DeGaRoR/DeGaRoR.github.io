@@ -1,0 +1,9 @@
+job fleet-probe-bisect
+ref 91817a1d7 -> 91817a1d7eefdfbe2abc59c3f1c8b8325ef4b4c5
+start 2026-12-08T13:55:15Z
+nproc 4
+build 0
+cwd /workspace/wt-job-fleet-probe-bisect
+cmd:
+bash scratch/planes-fleet/run.sh bisect
+end 2026-12-08T14:01:34Z

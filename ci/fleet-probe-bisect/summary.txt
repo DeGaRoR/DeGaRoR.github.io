@@ -1,0 +1,39 @@
+== e6f28a133 12-08 06:21 hotfix 83-85 (built)
+FIRST at step 23 t 0.383 reason a fus member broke propAt null noseAt null at 0.399999999999986 hub y 1.388 broken [
+settled   thr 0.00 brake 0.00 onG 1 cg 2.02,0.71,0.01 crashed true propStrike true | eng running=false crank=0.00 seized=true drown=false
+== c628c9d99 12-07 03:03 Hotfix 65: rebuild (built)
+FIRST at step 23 t 0.383 reason a fus member broke propAt null noseAt null at 0.399999999999986 hub y 1.388 broken [
+settled   thr 0.00 brake 0.00 onG 1 cg 2.02,0.71,0.01 crashed true propStrike true | eng running=false crank=0.00 seized=true drown=false
+== 9037bee8f 12-06 17:59 hotfix batch 44-53: merge claude/ready/radio-loading-1
+FIRST at step 23 t 0.383 reason a fus member broke propAt null noseAt null at 0.399999999999986 hub y 1.388 broken [
+settled   thr 0.00 brake 0.00 onG 1 cg 2.02,0.71,0.01 crashed true propStrike true | eng running=false crank=0.00 seized=true drown=false
+== 0913813b1 12-03 16:15 BAKE-RETRY (built): index.html, dev.html, sw.js, version.json
+FIRST at step 23 t 0.383 reason a fus member broke propAt null noseAt null at 0.399999999999986 hub y 1.388 broken [
+settled   thr 0.00 brake 0.00 onG 1 cg 2.02,0.71,0.01 crashed true propStrike true | eng running=false crank=0.00 seized=true drown=false
+== 7a9cd07be 12-01 20:40 train L40U (built): index.html, dev.html, sw.js, version.json, tools
+FIRST at step 23 t 0.383 reason a fus member broke propAt null noseAt null at 0.399999999999986 hub y 1.388 broken [
+settled   thr 0.00 brake 0.00 onG 1 cg 2.02,0.71,0.01 crashed true propStrike true | eng running=false crank=0.00 seized=true drown=false
+== e1d95d616 11-30 17:13 train L40T: merge origin/claude/ready/perf-lead-20
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+Error: STALE CORE: /workspace/b_e1d95d616/flyDiy/tools/flight_core.js was built from other sources (body-sha256 96ec4d82f0acd680, its src/core now 7e996e759316a5ed) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+== f42c38308 11-29 10:43 train L40R: merge origin/claude/ready/editor-wins-5 (aeroskin export
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+Error: STALE CORE: /workspace/b_f42c38308/flyDiy/tools/flight_core.js was built from other sources (body-sha256 46bfd1fcaeaf22b2, its src/core now 77ba2f18aef264b3) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+== 0218a86d3 11-24 19:08 train L40N: merge origin/claude/ready/tank-bays-2
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+Error: STALE CORE: /workspace/b_0218a86d3/flyDiy/tools/flight_core.js was built from other sources (body-sha256 203cbc576f1d487c, its src/core now cd6c4e56239f94dc) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+== fe9a3808f 11-23 05:16 train L40K: merge origin/claude/ready/water-start
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+Error: STALE CORE: /workspace/b_fe9a3808f/flyDiy/tools/flight_core.js was built from other sources (body-sha256 599f6f6360789ebb, its src/core now 395861edc1206f21) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+== 2bb926d68 11-18 01:06 train L40g: bonus - daring autopilot + altiports, controls strip, cr
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+Error: STALE CORE: /workspace/b_2bb926d68/flyDiy/tools/flight_core.js was built from other sources (body-sha256 433705840ebf3548, its src/core now 52b8d5194656781e) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+== 7bd79d312 11-15 22:15 MOUNTAIN-VEG (built): flight_core.js, index.html, dev.html, sw.js, v
+FIRST at step 23 t 0.383 reason a fus member broke propAt null noseAt null at 0.399999999999986 hub y 1.388 broken [
+settled   thr 0.00 brake 0.00 onG 1 cg 2.01,0.71,-0.00 crashed true propStrike true | eng running=false crank=0.00 seized=true drown=false
+== 623959b04 11-13 19:03 train L40a: merge origin/claude/ready/ep-stand-pad
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+Error: STALE CORE: /workspace/b_623959b04/flyDiy/tools/flight_core.js was built from other sources (body-sha256 873de818fc0f2629, its src/core now ea1db32a82e80c12) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+== b2fdfedf6 11-09 14:05 DIRT-STRIP names: the island record carries the strip names too (GAT
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+Error: STALE CORE: /workspace/b_b2fdfedf6/flyDiy/tools/flight_core.js was built from other sources (body-sha256 d2667c923d378a8b, its src/core now 74235e0068a7334b) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
