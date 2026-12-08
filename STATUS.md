@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-08T20:20:56Z)
+# WORKER-3 status (2026-12-08T20:25:41Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -20,7 +20,8 @@ pilot-rolltoe-a
 10. world-look-2 - claude/world-cover-look (0ca5fc7bc), build
 11. tutreg-1 - claude/tutorial-reg (aba4b3a7f)
 12. ws240-stol-r1 - claude/planes-ws240 (f86390fef)
-13. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+13. a0-fabric - 3a8028fde94023005abc9219a9710963fae7dd52 (3a8028fde)
+14. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
