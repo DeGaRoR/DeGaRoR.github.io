@@ -1,0 +1,25 @@
+=== CMD 2026-12-08T06:53:27Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=1 --only=PARKED
+=== PARKED ===
+the cook: 4 keys, cooked on build 48a71176c5a6 - STALE for this build (3d3bb7864320): the page captures live until tools/parked_cook.js runs
+  11 mine:parkC172: 321434 tris under the Cub, 321434 under the metal Cessna; geometry a40eec016f23254a / a40eec016f23254a, atlas d2b0981b81811951 / d2b0981b81811951 (43 s)
+  11 arch:c172: 317502 tris under the Cub, 317502 under the metal Cessna; geometry bba0867aa9ddde6d / bba0867aa9ddde6d, atlas 0999cb77178e82e5 / 0999cb77178e82e5 (37 s)
+  11b arch:c172: 1 inside-only buckets, 6062 triangles; in the cut 0; silhouette x 10765 / 10765, y 59164 / 59164, z 23233 / 23233; doctored 6062
+  11 NEGATIVE CONTROL (the leak re-opened): mine:parkC172 385920 tris under the Cub, 375354 under the metal Cessna; geometry c4d8bebbad591dac / 4dc357a920e012b4, atlas 53f03e31a80a2bc9 / 4de23ca66626ab65
+  ! 7 o114 stands on a flatten — 1098.83,-9009.2
+  ! 7 o155 stands on a flatten — -3984.11,-23613.14
+  ! 7 o162 stands on a flatten — -582.31,-17207.51
+  ! 7 o180 stands on a flatten — 8076.28,100.34
+GATE PARKED: FAIL (4)
+[stderr]
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+(exit code 1)
+
+──────── summary ────────
+PARKED    FAIL   535.1 s
+total            535.1 s
+
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-08T07:02:22Z
