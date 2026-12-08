@@ -1061,8 +1061,28 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
         if (Mreq > Mu0) shellDmg.sigB *= Mreq / Mu0;
       }
     }
+    // THE SHELL HOLDS AT ITS OWN DRAWN STIFFNESS (8 Dec, * Planes · fleet fixes; A0 for the user: "do something clean and
+    // future proof"). The omega was G314's calibration pair (k 29182 N/m at 61.6 kg -> 300 rad/s), measured on the twin
+    // boom: on the carbon mosquito's pod-and-boom the cluster held at 42 % of the drawn shell (its post 4.2 mm alone
+    // against the drawn 1.77), and B50's softer lattice (k x0.55) took the boom past GATE DESIGNCHECK's 2x. Now the
+    // cluster carries its drawn bending SHAPE: phi, each node's deflection under a tip load in the softer way (the same
+    // station integral as Kt), the tip 1. A shape-matched cluster pulls each node by m omega^2 times its distance from
+    // the mass-weighted rigid fit (30_solver: alpha = (omega dt)^2), so its tip stiffness is omega^2 S, S = sum m e.phi,
+    // e = phi less its rigid fit; omega = sqrt(Kt / S) on the final masses (below, with the G314 clusters). Nothing is
+    // copied: a material's E or its density moves the shell with it
+    const softLat = dLat >= dVer, phiAt = x => {
+      const xe = Math.max(x0, Math.min(xT, x)), n = 24; let w = 0;
+      for (let i = 0; i < n; i++) {
+        const s = x0 + (xe - x0) * (i + 0.5) / n, ds = (xe - x0) / n, q = secAt(s);
+        const I = softLat ? Math.PI * tS * q.b * q.b * (3 * q.a + q.b) / 4 : Math.PI * tS * q.a * q.a * (3 * q.b + q.a) / 4;
+        w += (xT - s) * (xe - s) / (E * I) * ds;
+      }
+      return w * Kt;
+    };
+    const phi = cl.map(q => phiAt(P[q][0]));
     if (cl.length >= 6) clusters.push({ cls: 'shell', tag: 'SHELL', nodes: cl, rings, gj: GJs,
-                                        omega: { k: Kt, kRef: 29182, mRef: 61.6, wRef: 300 }, dmg: shellDmg,
+                                        omega: { k: Kt, kRef: 29182, mRef: 61.6, wRef: 300, phi, dir: softLat ? 2 : 1 },
+                                        dmg: shellDmg,
                                         shell: { t: tS, E, Kt, GJ: GJs, dLat, dVer } });
   }
 
@@ -4901,7 +4921,9 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     let Mc = 0;
     for (const q of C.nodes) Mc += nodes[q].m || 0;
     const o = C.omega;
-    C.omega = o.wRef * Math.sqrt((o.k / o.kRef) * (o.mRef / Math.max(1, Mc)));
+    // (8 Dec: a cluster that carries its drawn shape holds that shape at its k - genShapeHold, the shell above)
+    const S = o.phi ? genShapeHold(C.nodes.map(q => nodes[q]), o.phi, o.dir) : 0;
+    C.omega = S > 0 ? Math.sqrt(o.k / S) : o.wRef * Math.sqrt((o.k / o.kRef) * (o.mRef / Math.max(1, Mc)));
   }
   // G1815 (DMG-D1a): A PAIR'S OWN LINK (the wing carry-through, the main gear's axle bar, the floats' spreader bars) is
   // TYPE 1 in both sides' groups: either side's attachment letting go takes it (the half-wing does not hang on by the
@@ -4963,6 +4985,43 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     // G2040 (DMG-FABRIC): the covered panels (cover() above), for the solver's cover ties
     cover: coverPan };
   return { nodes, beams, refs, parts, clusters };
+}
+
+// A SHAPE-MATCHED CLUSTER'S HOLD ON A SHAPE (8 Dec, the shell's omega in genLattice): S = sum m_i e_i phi_i, phi_i the
+// shape's displacement of node i along axis `dir` (1 = y, 2 = z), e_i = phi_i less its mass-weighted rigid fit (a
+// translation and a small rotation about the cluster's mass centre: the solver's own goal, linearised). The cluster's
+// stiffness on that shape is omega^2 S per unit of phi, so omega = sqrt(K / S) holds the shape at K
+function genShapeHold(ns, phi, dir) {
+  let M = 0; const c = [0, 0, 0];
+  ns.forEach(n => { const m = n.m || 0; M += m; for (let k = 0; k < 3; k++) c[k] += m * n.p[k]; });
+  if (!(M > 0)) return 0;
+  for (let k = 0; k < 3; k++) c[k] /= M;
+  const Jof = r => [[1, 0, 0, 0, r[2], -r[1]], [0, 1, 0, -r[2], 0, r[0]], [0, 0, 1, r[1], -r[0], 0]];
+  const A = [0, 1, 2, 3, 4, 5].map(() => [0, 0, 0, 0, 0, 0, 0]);
+  ns.forEach((n, i) => {
+    const m = n.m || 0, J = Jof([n.p[0] - c[0], n.p[1] - c[1], n.p[2] - c[2]]);
+    for (let a = 0; a < 6; a++) {
+      A[a][6] += m * J[dir][a] * phi[i];
+      for (let b = 0; b < 6; b++) for (let k = 0; k < 3; k++) A[a][b] += m * J[k][a] * J[k][b];
+    }
+  });
+  for (let i = 0; i < 6; i++) {                        // Gauss, partial pivot
+    let p = i;
+    for (let j = i + 1; j < 6; j++) if (Math.abs(A[j][i]) > Math.abs(A[p][i])) p = j;
+    const t = A[i]; A[i] = A[p]; A[p] = t;
+    if (Math.abs(A[i][i]) < 1e-12) return 0;
+    for (let j = i + 1; j < 6; j++) { const f = A[j][i] / A[i][i]; for (let k = i; k < 7; k++) A[j][k] -= f * A[i][k]; }
+  }
+  const x = [0, 0, 0, 0, 0, 0];
+  for (let i = 5; i >= 0; i--) { let s = A[i][6]; for (let k = i + 1; k < 6; k++) s -= A[i][k] * x[k]; x[i] = s / A[i][i]; }
+  let S = 0;
+  ns.forEach((n, i) => {
+    const J = Jof([n.p[0] - c[0], n.p[1] - c[1], n.p[2] - c[2]]);
+    let u = 0;
+    for (let a = 0; a < 6; a++) u += J[dir][a] * x[a];
+    S += (n.m || 0) * (phi[i] - u) * phi[i];
+  });
+  return S;
 }
 
 function genLatticeCG(nodes) {
