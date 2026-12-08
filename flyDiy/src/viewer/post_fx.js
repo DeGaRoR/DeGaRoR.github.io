@@ -1,9 +1,8 @@
 // post_fx.js - THE SWITCHABLE POST PASSES (POST-FX study, 2026-09-21)
 //
-// Five effects, each a row of the GRAPHICS menu, EVERY ONE OFF BY DEFAULT in
+// Six effects, each a row of the GRAPHICS menu, EVERY ONE OFF BY DEFAULT in
 // every preset: bloom, look (a grade), lens (vignette / chromatic aberration),
-// rays (the sun's shafts), eye (auto-exposure). (The sixth, ao - a screen-space occlusion - was removed with its
-// row: WS-249 (the user 7 Dec: "remove the ambient occlusion option from the graphic options, it fails").)
+// rays (the sun's shafts), ao (a screen-space occlusion), eye (auto-exposure).
 // The user's ruling that shaped this file: "all the effects should have on/off
 // switches in the graphics menu; let's not take too much risk here, and ensure
 // we can perfectly operate as of today when turning the post fx off."
@@ -50,10 +49,10 @@
 // POST_FX.stats; tools/frame_perf.js --probes reads them per configuration.
 'use strict';
 const POST_FX = (() => {
-  const S = { bloom: 'off', look: 'off', lens: 'off', rays: 'off', eye: 'off' };
+  const S = { bloom: 'off', look: 'off', lens: 'off', rays: 'off', ao: 'off', eye: 'off' };
   const KEYS = Object.keys(S);
   let THREE = null, renderer = null, aa = null, gl = null, ready = false, installed = false;
-  const stats = { bloomMs: 0, lookMs: 0, raysMs: 0, eyeMs: 0, eyeK: 1, eyeLum: 0, passes: 0 };
+  const stats = { bloomMs: 0, lookMs: 0, raysMs: 0, aoMs: 0, eyeMs: 0, eyeK: 1, eyeLum: 0, passes: 0 };
   const T = {};      // targets, by name
   const M = {};      // materials, by name
   let fsScene = null, fsCam = null, quad = null;
@@ -189,6 +188,66 @@ const POST_FX = (() => {
   const ADD = `uniform sampler2D tSrc; uniform float uGain; uniform vec3 uTint; varying vec2 vUv;
     void main() { gl_FragColor = vec4(texture2D(tSrc, vUv).rgb * uGain * uTint, 1.0); }`;
 
+  // AO: a horizon-based occlusion at half resolution off the depth alone (GTAO-shaped: 4 slices,
+  // 2 directions, 8 steps, Jimenez et al. 2016's slice integral), normals from the depth's
+  // neighbours, a per-pixel rotation from interleaved-gradient noise, then a depth-aware
+  // 5-tap blur in x and in y, and a MULTIPLY onto the canvas masked to the far plane. Applied to
+  // the tone-mapped picture, which darkens the lit as much as the ambient - the honest AO lives
+  // in the material pass, and the study says so.
+  const AO = `${DEPTH} uniform vec2 uTexel, uProj; uniform float uRadius, uFrame; varying vec2 vUv;
+    vec3 posAt(vec2 uv) { float w = viewW(uv); return vec3((uv * 2.0 - 1.0) * uProj * w, -w); }
+    void main() {
+      float w0 = viewW(vUv);
+      if (w0 > 4000.0) { gl_FragColor = vec4(1.0); return; }
+      vec3 P = posAt(vUv);
+      vec3 px = posAt(vUv + vec2(uTexel.x, 0.0)) - P, mx = P - posAt(vUv - vec2(uTexel.x, 0.0));
+      vec3 py = posAt(vUv + vec2(0.0, uTexel.y)) - P, my = P - posAt(vUv - vec2(0.0, uTexel.y));
+      vec3 dx = abs(px.z) < abs(mx.z) ? px : mx, dy = abs(py.z) < abs(my.z) ? py : my;
+      vec3 N = normalize(cross(dx, dy)); if (N.z < 0.0) N = -N;
+      vec3 V = normalize(-P);
+      // the sample radius on screen: uRadius metres at this distance, clamped to the taps' reach
+      float rPix = clamp(uRadius / (w0 * uProj.y) * 0.5, 2.0 * uTexel.y, 0.12);
+      float ign = fract(52.9829189 * fract(0.06711056 * gl_FragCoord.x + 0.00583715 * gl_FragCoord.y + uFrame * 0.0625));
+      float vis = 0.0;
+      for (int s = 0; s < 4; s++) {
+        float phi = (float(s) + ign) * 0.7853981634;
+        vec2 dir = vec2(cos(phi), sin(phi));
+        vec3 axis = normalize(cross(vec3(dir, 0.0), V));
+        vec3 Np = N - axis * dot(N, axis); float npl = length(Np);
+        vec3 ortho = normalize(cross(V, axis));   // along the screen direction dir (axis x V points against it)
+        float gamma = atan(dot(Np, ortho), dot(Np, V));
+        float h[2]; h[0] = -1.0; h[1] = -1.0;
+        for (int side = 0; side < 2; side++) {
+          float sg = side == 0 ? 1.0 : -1.0;
+          float hmax = -1.0;
+          for (int i = 1; i <= 8; i++) {
+            float t = (float(i) - 0.5 + ign * 0.5) / 8.0;
+            vec2 uv = vUv + sg * dir * t * rPix * vec2(uTexel.x / uTexel.y, 1.0);   // isotropic in pixels
+            if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) break;
+            vec3 Sp = posAt(uv) - P; float len = length(Sp);
+            float fall = clamp(1.0 - len * len / (uRadius * uRadius), 0.0, 1.0);
+            float ch = mix(-1.0, dot(Sp, V) / max(len, 1e-4), fall);
+            hmax = max(hmax, ch);
+          }
+          h[side] = hmax;
+        }
+        float h0 = -acos(clamp(h[1], -1.0, 1.0)), h1 = acos(clamp(h[0], -1.0, 1.0));
+        h0 = gamma + max(h0 - gamma, -1.5707963); h1 = gamma + min(h1 - gamma, 1.5707963);
+        float a = 0.25 * (-cos(2.0 * h0 - gamma) + cos(gamma) + 2.0 * h0 * sin(gamma))
+                + 0.25 * (-cos(2.0 * h1 - gamma) + cos(gamma) + 2.0 * h1 * sin(gamma));
+        vis += npl * a;
+      }
+      gl_FragColor = vec4(vec3(clamp(vis * 0.25, 0.0, 1.0)), 1.0); }`;
+  const AO_BLUR = `${DEPTH} uniform sampler2D tSrc; uniform vec2 uTexel, uDir; varying vec2 vUv;
+    void main() {
+      float w0 = viewW(vUv); float acc = 0.0, tot = 0.0;
+      for (int i = -2; i <= 2; i++) {
+        vec2 uv = vUv + uDir * uTexel * float(i);
+        float w = exp(-abs(viewW(uv) - w0) / (0.02 * w0 + 0.05)) * (1.0 - 0.15 * abs(float(i)));
+        acc += texture2D(tSrc, uv).r * w; tot += w; }
+      gl_FragColor = vec4(vec3(acc / max(tot, 1e-4)), 1.0); }`;
+  const AO_APPLY = `uniform sampler2D tSrc; uniform float uPow; varying vec2 vUv;
+    void main() { float ao = texture2D(tSrc, vUv).r; gl_FragColor = vec4(vec3(pow(ao, uPow)), 1.0); }`;
 
   // EYE: the frame averaged down to 16x16 (linear taps over a 4x4 block each; the mean of the
   // display-space picture is what the eye of a viewer sees), read back asynchronously
@@ -280,6 +339,9 @@ const POST_FX = (() => {
     M.look = mat(LOOK, { tSrc: { value: null }, uTexel: { value: V2() }, uLift: { value: new THREE.Vector3() }, uGain: { value: new THREE.Vector3(1, 1, 1) }, uContrast: { value: 1 }, uSat: { value: 1 }, uVig: { value: 0 }, uCA: { value: 0 } });
     M.raysMask = mat(RAYS_MASK, { tSrc: { value: null }, tDepth: { value: null }, uLogFar: { value: 1 }, uDZ: { value: new THREE.Vector3() }, uSun: { value: V2() }, uRadius: { value: 0.55 } });
     M.raysBlur = mat(RAYS_BLUR, { tSrc: { value: null }, uSun: { value: V2() }, uDecay: { value: 0.93 }, uLen: { value: 0.9 } });
+    M.ao = mat(AO, { tDepth: { value: null }, uLogFar: { value: 1 }, uDZ: { value: new THREE.Vector3() }, uTexel: { value: V2() }, uProj: { value: V2() }, uRadius: { value: 1.2 }, uFrame: { value: 0 } });
+    M.aoBlur = mat(AO_BLUR, { tSrc: { value: null }, tDepth: { value: null }, uLogFar: { value: 1 }, uDZ: { value: new THREE.Vector3() }, uTexel: { value: V2() }, uDir: { value: V2() } });
+    M.aoApply = mat(AO_APPLY, { tSrc: { value: null }, uPow: { value: 1.0 } }, { blending: THREE.CustomBlending, blendSrc: THREE.DstColorFactor, blendDst: THREE.ZeroFactor, blendEquation: THREE.AddEquation, transparent: true });
     if (!EYE_U.value) EYE_U.value = eyeWhite();
     M.eye = mat(EYE, { tSrc: { value: null }, uTexel: { value: V2() } });
     T.eye = target(16, 16, false, true);
@@ -292,8 +354,8 @@ const POST_FX = (() => {
     M.catRead = mat(CAT_READ, { tA: { value: null }, tB: { value: null }, tC: { value: null }, uLod: { value: 6 }, uH: { value: CAT.H } });
     // PERF-TRACE (program_id.js): each pass says whose its program is (mat() gives the chain's name; here the pass's own)
     { const OWN = { thr: 'post / bloom / threshold', down: 'post / bloom / downsample', up: 'post / bloom / upsample', upOut: 'post / bloom / upsample (final)', add: 'post / bloom / add',
-        look: 'post / look / grade', raysMask: 'post / sun rays / mask', raysBlur: 'post / sun rays / blur',
-        eye: 'post / eye adaptation / mean', eyeAdapt: 'post / eye adaptation / adapt', catCopy: 'post / frame catcher / copy',
+        look: 'post / look / grade', raysMask: 'post / sun rays / mask', raysBlur: 'post / sun rays / blur', ao: 'post / ambient occlusion / estimate', aoBlur: 'post / ambient occlusion / blur',
+        aoApply: 'post / ambient occlusion / apply', eye: 'post / eye adaptation / mean', eyeAdapt: 'post / eye adaptation / adapt', catCopy: 'post / frame catcher / copy',
         catDecide: 'post / frame catcher / decide', catRead: 'post / frame catcher / read' };
       for (const k in M) if (M[k] && M[k].isMaterial) M[k].userData.progOwner = OWN[k] || ('post / fx chain / ' + k); }
     for (let k = 0; k < CAT.RING; k++) T['cat' + k] = catTarget();
@@ -311,6 +373,7 @@ const POST_FX = (() => {
     let bw = w >> 1, bh = h >> 1;
     for (let i = 0; i < 5; i++) { T['b' + i] = target(bw, bh, true); T['u' + i] = target(bw, bh, true); bw = Math.max(1, bw >> 1); bh = Math.max(1, bh >> 1); }
     T.rays0 = target(w >> 1, h >> 1, true, true); T.rays1 = target(w >> 1, h >> 1, true, true);
+    T.ao0 = target(w >> 1, h >> 1, false); T.ao1 = target(w >> 1, h >> 1, false);
   }
   function draw(m, to) {
     quad.material = m;
@@ -371,7 +434,26 @@ const POST_FX = (() => {
     draw(M.add, null);
     tEnd(h);
   }
+  let aoFrame = 0;
   function dzOf(v, camera) { return v.set(renderer && renderer.capabilities && renderer.capabilities.reversedDepthBuffer ? 1 : 0, camera.near, camera.far); }
+  function ao(rt, camera) {
+    if (!rt.depthTexture) return;
+    const h = tBegin('ao');
+    const logFar = Math.log2(camera.far + 1);
+    const tanH = Math.tan(camera.fov * Math.PI / 360);
+    const u = M.ao.uniforms;
+    u.tDepth.value = rt.depthTexture; u.uLogFar.value = logFar; dzOf(u.uDZ.value, camera); u.uTexel.value.set(1 / T.ao0.width, 1 / T.ao0.height);
+    u.uProj.value.set(tanH * camera.aspect, tanH); u.uFrame.value = (aoFrame++ % 16);
+    draw(M.ao, T.ao0);
+    const b = M.aoBlur.uniforms;
+    b.tDepth.value = rt.depthTexture; b.uLogFar.value = logFar; dzOf(b.uDZ.value, camera); b.uTexel.value.set(1 / T.ao0.width, 1 / T.ao0.height);
+    b.tSrc.value = T.ao0.texture; b.uDir.value.set(1, 0); draw(M.aoBlur, T.ao1);
+    b.tSrc.value = T.ao1.texture; b.uDir.value.set(0, 1); draw(M.aoBlur, T.ao0);
+    renderer.autoClear = false;
+    M.aoApply.uniforms.tSrc.value = T.ao0.texture; M.aoApply.uniforms.uPow.value = 1.0;
+    draw(M.aoApply, null);
+    tEnd(h);
+  }
   // THE EYE: a 16x16 mean and the loop on the display mean, in stops (its CPU history below: G1354 / G1356 / G1357 - since EYE-GPU it's all on the GPU)
   // G1354 THE MEASUREMENT KNOWS ITS EXPOSURE (LIGHT-SMOOTH). The mean comes back a few frames late (async), and the loop
   // used to add the error it implies to the eye AS IT IS NOW: every frame the read was in flight (a GPU busy linking, a
@@ -623,6 +705,7 @@ const POST_FX = (() => {
     const prevTarget = renderer.getRenderTarget(), ac = renderer.autoClear;
     stats.passes = 0;
     if (S.look !== 'off' || S.lens !== 'off') { look(rt); stats.passes++; }
+    if (S.ao !== 'off') { ao(rt, camera); stats.passes++; }
     if (S.rays !== 'off') { rays(rt, camera); stats.passes++; }
     if (S.bloom !== 'off') { bloom(rt); stats.passes++; }
     if (S.eye !== 'off' && linear) { eye(rt); stats.passes++; } else if (eyeInit) eyeOff();   // (EYE-GPU)
@@ -639,6 +722,7 @@ const POST_FX = (() => {
     if (!active() || !hooked) return out;
     build();
     if (S.look !== 'off' || S.lens !== 'off') add(M.look, true);
+    if (S.ao !== 'off') { add(M.ao); add(M.aoBlur); add(M.aoApply, true); }
     if (S.rays !== 'off') { add(M.raysMask); add(M.raysBlur); add(M.add, true); }
     if (S.bloom !== 'off') { add(M.thr); add(M.down); add(M.up); add(M.upOut, true); }
     if (S.eye !== 'off' && linear) { add(M.eye); add(M.eyeAdapt); }   // (EYE-GPU: the adaptation's 1x1 pass)

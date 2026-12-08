@@ -22,13 +22,6 @@
 //      their section - a copy, certified like any build: the bench breaks it before its ultimate (BROKE UP: G458 made real)
 //   6. D1a's OPEN QUESTIONS under the certificate (REPORT lines): which member breaks first on the Jodel; the drawn lift
 //      struts' compression limits; the twin's float nose-in
-// THE BREAKING LOAD IS A ROUGH INDICATOR (WS-234, the user 6 Dec via A0: "the goal is really to flag wings a lot too weak. This
-// option should not be blocking in normal circumstances, especially if it is subject to errors ... the physics are the ones
-// telling us when things will break, we just need a rough indication"). The gate's purpose changed by the user's call: the
-// rows that held the breaking load to a band (2's hold-to-the-ultimate and break-at-1.1 x the ultimate, 3's band and its
-// first-member row) are REPORT lines now. What blocks is THE FLAG: a wing whose first break to destruction comes under
-// FLAG_K x the ultimate (0.7 x 5.70 = 3.99 g: under the limit load itself) is a wing a lot too weak; the page's bench thread
-// must raise the same flag; and the flag must fire on the bad designs of 5 that break that low (it is not a dead row).
 // Run: node tools/_dmg_cert_check.js   (one final `GATE DMGCERT: PASS|FAIL`; the builds in parallel children)
 'use strict';
 const path = require('path');
@@ -175,11 +168,6 @@ let checks = 0, fails = 0;
 const yes = (ok, msg) => { checks++; if (!ok) fails++; console.log('  ' + (ok ? 'ok  ' : 'FAIL') + '  ' + msg); };
 const rep = msg => console.log('  REPORT  ' + msg);
 const f2 = x => (x == null ? '-' : (+x).toFixed(2));
-// WS-234: a wing is FLAGGED (a lot too weak) when its first break comes under FLAG_K x the ultimate; anything above is information
-const FLAG_K = 0.7;
-const firstBreak = R => { const v = [R && R.breakAt, R && R.brokeAt].filter(x => x != null && Number.isFinite(x)); return v.length ? Math.min(...v) : null; };
-const flagged = (g, ult) => g != null && g < FLAG_K * ult;
-let badFlagged = 0, badLow = 0;
 (async () => {
   const { spawn } = require('child_process');
   const keys = Object.keys(L.BUILDS), t0 = Date.now();
@@ -213,35 +201,24 @@ let badFlagged = 0, badLow = 0;
     yes(r.lim10.set === 0 && r.lim10.breaks === 0 && /HELD/.test(r.lim10.verdict), 'to the limit x 1.0 (' + f2(lim) + ' g): ' + r.lim10.verdict + ', no set');
     if (r.ductileWing) yes(r.lim12.set > 0 && r.lim12.breaks === 0, 'to the limit x 1.2 (' + f2(1.2 * lim) + ' g): ' + r.lim12.set + ' members set (the largest ' + (100 * r.lim12.setMax).toFixed(2) + ' %), nothing broken - the first set is just past the limit');
     else { yes(r.lim12.breaks === 0, 'to the limit x 1.2 (' + f2(1.2 * lim) + ' g): ' + r.lim12.set + ' set, nothing broken'); rep('a brittle wing (spruce, its joints fittings): no member of it can take a set - past its limit it holds until it breaks'); }
-    rep('to the ultimate (' + f2(ult) + ' g): ' + r.ult.verdict + ', ' + r.ult.set + ' set, ' + (r.ult.breaks ? r.ult.breaks + ' broken' : 'nothing broken') + ' (WS-234: information)');
+    yes(r.ult.breaks === 0 && /HELD/.test(r.ult.verdict), 'to the ultimate (' + f2(ult) + ' g): ' + r.ult.verdict + ', ' + r.ult.set + ' set, nothing broken');
     // (train 41: 'it breaks at 1.1 x the ultimate' is asked where the airframe goes there - the destruction run, held to the
     // certificate's own band below, says where it goes; where that is past 1.1 x the ultimate, it must HOLD at 1.1)
-    // (WS-234, the user 6 Dec: information, never a block)
-    if (govd && r.destroy.brokeAt != null && r.destroy.brokeAt > 1.1 * ult) rep( 'to the ultimate x 1.1 (' + f2(1.1 * ult) + ' g): it holds - its first member (' + fst.tags + ', certified by ' + fst.gov + ') is stamped to ' + f2(fst.pred) + ' g and broke to destruction at ' + f2(r.destroy.brokeAt) + ' g (' + r.ult11.breaks + ' broken)');
-    else rep('to the ultimate x 1.1 (' + f2(1.1 * ult) + ' g): ' + r.ult11.breaks + ' members broken, the first group ' + (r.ult11.groups[0] || 'none') + ', the first member a ' + (r.ult11.fb ? (r.ult11.fb.seam || 'plain ' + r.ult11.fb.cls + ' member') + ' (' + r.ult11.fb.tags + ', ' + r.ult11.fb.how + ')' : '-'));
+    if (govd && r.destroy.brokeAt != null && r.destroy.brokeAt > 1.1 * ult) yes(r.ult11.breaks === 0, 'to the ultimate x 1.1 (' + f2(1.1 * ult) + ' g): it holds - its first member (' + fst.tags + ', certified by ' + fst.gov + ') is stamped to ' + f2(fst.pred) + ' g and broke to destruction at ' + f2(r.destroy.brokeAt) + ' g (' + r.ult11.breaks + ' broken)');
+    else yes(r.ult11.breaks > 0 && r.ult11.groups.length > 0 && r.ult11.fb && r.ult11.fb.seam, 'to the ultimate x 1.1 (' + f2(1.1 * ult) + ' g): it breaks (' + r.ult11.breaks + ' members), the first group ' + (r.ult11.groups[0] || 'none') + ', the first member a ' + (r.ult11.fb ? (r.ult11.fb.seam || 'plain ' + r.ult11.fb.cls + ' member') + ' (' + r.ult11.fb.tags + ', ' + r.ult11.fb.how + ')' : '-'));
     console.log('3. to destruction');
     const d = r.destroy;
-    const inBand = d.brokeAt != null && d.brokeAt >= 1.5 * lim && d.brokeAt <= bandHi;
-    rep((inBand ? 'in the band: ' : 'OFF the band (information, WS-234): ') + 'BROKE AT ' + f2(d.brokeAt) + ' g (' + d.brokeKey + ', ' + d.brokeSeam + ') - within [' + f2(1.5 * lim) + ', ' + f2(bandTop) + '] g' + (govd ? ' (its first member by its own certificate: ' + fst.tags + ', certified by ' + fst.gov + ', stamped to break at ' + f2(fst.pred) + ' g on the bench, x ' + REDIST + ' redistribution, capped by the group whole ' + f2(bd.cap) + ' g; the bench case ' + f2(bench0) + ')' : '') + ' (+2.5 % for the ramp\'s lag); first set ' + f2(d.yieldAt) + ' g');
-    rep('the first member broken: ' + (d.fb ? (d.fb.seam || 'a plain member') + ' (' + d.fb.cls + ' ' + d.fb.tags + ', ' + d.fb.mat + ', ' + d.fb.how + ')' : '-') + '' + (d.fb && (d.fb.seam || !d.fb.ductile) ? ' - a joint' : ' - NOT a joint (information, WS-234)'));
-    // WS-234 THE FLAG: the one breaking-load verdict - a wing a lot too weak (its first break under FLAG_K x the ultimate)
-    const g0 = firstBreak(d), flag = flagged(g0, ult);
-    yes(!flag, 'the breaking load, a rough indicator (the user 6 Dec, WS-234): first break ' + (g0 == null ? 'none to ' + f2(3 * ult) + ' g' : 'at ' + f2(g0) + ' g') + ' - ' + (flag ? 'FLAGGED, under ' : 'not flagged (the flag is under ') + FLAG_K + ' x the ultimate, ' + f2(FLAG_K * ult) + ' g' + (flag ? ': a wing a lot too weak' : ')'));
-    const wg = r.worker.brokeAt != null ? r.worker.brokeAt : null, ng = d.brokeAt != null ? d.brokeAt : null;
-    yes(flagged(wg, ult) === flagged(ng, ult) && (wg === ng || (wg != null && ng != null && Math.abs(wg - ng) < 1e-9)), 'the page\'s bench thread (bench_worker.js benchLoadRun, the roll-out\'s certificate handed in) reads the same: the card reads "' + r.worker.line + '"');
+    yes(d.brokeAt != null && d.brokeAt >= 1.5 * lim && d.brokeAt <= bandHi, 'BROKE AT ' + f2(d.brokeAt) + ' g (' + d.brokeKey + ', ' + d.brokeSeam + ') - within [' + f2(1.5 * lim) + ', ' + f2(bandTop) + '] g' + (govd ? ' (its first member by its own certificate: ' + fst.tags + ', certified by ' + fst.gov + ', stamped to break at ' + f2(fst.pred) + ' g on the bench, x ' + REDIST + ' redistribution, capped by the group whole ' + f2(bd.cap) + ' g; the bench case ' + f2(bench0) + ')' : '') + ' (+2.5 % for the ramp\'s lag); first set ' + f2(d.yieldAt) + ' g');
+    yes(d.fb && (d.fb.seam || !d.fb.ductile), 'the first member broken: ' + (d.fb ? (d.fb.seam || 'a plain member') + ' (' + d.fb.cls + ' ' + d.fb.tags + ', ' + d.fb.mat + ', ' + d.fb.how + ')' : '-') + ' - a joint, never the middle of a ductile member');
+    yes(r.worker.brokeAt != null && Math.abs(r.worker.brokeAt - d.brokeAt) < 1e-9 && r.worker.brokeKey === d.brokeKey, 'the page\'s bench thread (bench_worker.js benchLoadRun, the roll-out\'s certificate handed in) breaks it the same: the card reads "' + r.worker.line + '"');
     console.log('4. the flight');
     yes(r.pull.finite && r.pull.naMax >= lim && r.pull.peak.max < 1, 'the flown pull to the limit (the wing\'s load ' + f2(r.pull.naMax) + ' W, the CG reading ' + f2(r.pull.nzMax) + ' g): nothing yields; the worst member ' + f2(r.pull.peak.max) + ' of its certified limit');
     yes(r.parked.yields === 0 && r.parked.breaks === 0 && r.parked.armed === 0 && r.cruise.yields === 0 && r.cruise.armed === 0, 'parked 10 s ' + (r.parked.water ? 'on the water' : 'on its wheels') + ' and 10 s in the air (1.6 Vs, 0.75 throttle): nothing yields, no frame armed once settled' + (r.parked.armed0 ? ' (' + r.parked.armed0 + ' armed while it settled)' : '') + ' - the quiet path stays quiet on the certificate\'s limits');
     console.log('5. a bad design');
     yes(r.bad.breaks > 0 && /BROKE UP/.test(r.bad.verdict), 'the ' + r.bad.what + ' (' + r.bad.n + ' members) built at half the section their certificate asks (x ' + f2(r.badCut) + ' and less), certified as built: the bench ' + r.bad.verdict + ' (first broken at ' + f2(r.bad.breakAt) + ' g, under its ' + f2(ult) + ' g ultimate)');
-    { const gb = firstBreak(r.bad); if (gb != null && gb < FLAG_K * ult) { badLow++; if (flagged(gb, ult)) badFlagged++; }
-      rep('the bad design\'s first break ' + f2(gb) + ' g: ' + (flagged(gb, ult) ? 'FLAGGED (a wing a lot too weak)' : 'not flagged (above ' + f2(FLAG_K * ult) + ' g)')); }
     if (r.struts.length) rep('the drawn lift struts in compression: ' + r.struts.map(s => 'member ' + s.i + ' certified ' + (s.Fc / 1000).toFixed(1) + ' kN (' + s.by + ') -> crushes at ' + (s.fc0 / 1000).toFixed(1) + ' kN (physics ' + (s.physFc / 1000).toFixed(1) + ')').join('; '));
     if (k === 'jodel') rep('the Jodel\'s first member broken on the bench to destruction: ' + (d.fb ? (d.fb.seam || 'a plain member') + ' ' + d.fb.tags + ' (' + d.fb.mat + ', ' + d.fb.how + ')' : '-') + '; its first group ' + d.brokeKey);
   }
-  // the flag is not a dead row: the bad designs of 5 (struts or root at a third of their section and less) that break under
-  // FLAG_K x the ultimate must raise it (measured 6 Dec: the Cub 2.94, the Cessna 2.42, the Cessna on floats 2.92 g)
-  yes(badLow > 0 && badFlagged === badLow, 'WS-234: the flag is alive - ' + badFlagged + ' of the ' + badLow + ' bad designs that break under ' + FLAG_K + ' x the ultimate raise it (at least one)');
   console.log('  ' + (checks - fails) + '/' + checks + ' checks');
   console.log('GATE DMGCERT: ' + (fails ? 'FAIL' : 'PASS'));
   process.exit(fails ? 1 : 0);

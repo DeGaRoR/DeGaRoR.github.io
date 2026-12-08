@@ -10,8 +10,6 @@
 //   --strip w7,w8,tw_ski (one boot, the Cub moved from strip to strip), --micro w7:0.7,w8:0.4:0:13 (id:chaos[:puddles[:seed]]),
 //   --fc 1 (each view again in DIRT-STRIP's false colour, PAVEMENT.debug(12)), --wet2 0.9 (each view again on wet soil),
 //   --deadline <s> (stop shooting after that many seconds, keep what is shot); files <strip>_<view>[_fc|_wet].png
-//   --headed (a visible window: the user's rule for GPU runs, 22 Nov)
-//   --pav w8:8:1.5 (WS-113: the strip's rut band and bare sides, this profile only)
 //        [--views along,quarter,top,close,back] [--hour golden] [--size 1600x900] [--port 8547] [--js "<page statements>"]
 //
 // The views (the strip's own frame: u along from end 0, n across; the orbit is __eyeOrbit(az, el, dist), the
@@ -45,14 +43,8 @@ const SETTLE = +opt('settle', 1500);
 // --micro id:chaos[:puddles] - that strip made bumpy (26b_strip_micro) in THIS browser profile only: the shipped record with
 // `micro` on the strip, seeded as the working copy the boot reads (world_boot's rig door, flydiy.premises.bootWip)
 const MICRO = opt('micro', null), WETV = opt('wet', null);
-// --pav id:rutBand:bareSide (WS-113) - that strip's rut band (m, 0 = auto) and bare sides (m each side, -1 = to the edge), the same
-// working-copy door as --micro
-const PAV = opt('pav', null);
-const MICRO_REC = (MICRO || PAV) ? (() => { const J = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'island_jolene.json'), 'utf8'));
-  for (const one of (PAV ? PAV.split(',') : [])) { const [id, rb, bs] = one.split(':');
-    const r = J.layers.runways.find(q => q.id === id); if (!r) throw new Error('no strip ' + id); r.pav = Object.assign({}, r.pav);
-    if (+rb > 0) r.pav.rutBand = +rb; if (bs !== undefined && +bs >= 0) r.pav.bareSide = +bs; }
-  for (const one of (MICRO ? MICRO.split(',') : [])) { const [id, ch, pu, sd] = one.split(':');
+const MICRO_REC = MICRO ? (() => { const J = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'island_jolene.json'), 'utf8'));
+  for (const one of MICRO.split(',')) { const [id, ch, pu, sd] = one.split(':');
     const r = J.layers.runways.find(q => q.id === id); if (!r) throw new Error('no strip ' + id); r.micro = { chaos: +ch, seed: sd ? +sd : 2 }; if (pu && +pu) r.micro.puddles = +pu; }
   return JSON.stringify(J); })() : null;   // ms the sim runs after the place (the tail settles), then paused again
 const strip = id => { const W = require(path.join(__dirname, 'island_node.js')).islandWorld('jolene', { premises: fs.readFileSync(path.join(__dirname, 'fixtures', 'island_jolene.json'), 'utf8') }); return W.aerodromes.find(a => a.id === id); };
@@ -122,7 +114,7 @@ const FRAMES = n => `new Promise(r => { let k = 0; const f = () => { if (++k >= 
 async function runPage(page) {
   const port = 9660 + (process.pid % 200) + PAGES.indexOf(page);
   const udd = path.join(os.tmpdir(), 'cdp_ds_' + port + '_' + Date.now());
-  const ch = spawn(CHROME, [...(argv.includes('--headed') ? [] : ['--headless=new']), '--remote-debugging-port=' + port, '--window-size=' + SIZE[0] + ',' + SIZE[1], '--hide-scrollbars', '--no-first-run',
+  const ch = spawn(CHROME, ['--headless=new', '--remote-debugging-port=' + port, '--window-size=' + SIZE[0] + ',' + SIZE[1], '--hide-scrollbars', '--no-first-run',
     '--user-data-dir=' + udd, '--disable-gpu-sandbox', '--disable-frame-rate-limit', '--disable-gpu-vsync', 'about:blank'], { stdio: 'ignore' });
   const kill = () => { try { if (process.platform === 'win32') execSync('taskkill /PID ' + ch.pid + ' /T /F', { stdio: 'ignore' }); else ch.kill(); } catch (e) {} };
   const out = [];

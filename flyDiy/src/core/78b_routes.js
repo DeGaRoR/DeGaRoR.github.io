@@ -83,7 +83,7 @@ function routeOffer(doc, a, b, plane, o) {
   if (!a || !b || a === b) return rtNo(doc, 'a route joins two different aerodromes');
   const F = o.fields || CONTRACT_FIELDS;
   const km = contractKm(a, b, F);
-  if (!isFinite(km)) return rtNo(doc, 'no route between ' + a + ' and ' + b + ' (an aerodrome unknown)');
+  if (!isFinite(km)) return rtNo(doc, 'no route between ' + placeWord(a) + ' and ' + placeWord(b) + ' (an aerodrome unknown)');   // (WS-232: the names)
   if (o.gear) {
     const wet = id => !!(F[id] && F[id].surf === 'water');
     for (const id of [a, b]) {
@@ -113,7 +113,7 @@ function routeSign(doc, offer, plane, pilot, o) {
   if (routeOfPilot(doc, pilot)) return rtNo(doc, (typeof pilotsName === 'function' ? pilotsName(pilot) : pilot) + ' flies a route already');
   const W = playerStoreWhere(doc, plane);
   if (W.kind === 'none') return rtNo(doc, plane + ' stands nowhere yet');
-  if (W.aero !== offer.a && W.aero !== offer.b) return rtNo(doc, plane + ' is at ' + W.aero + ': it starts the route from ' + offer.a + ' or ' + offer.b);
+  if (W.aero !== offer.a && W.aero !== offer.b) return rtNo(doc, plane + ' is at ' + placeWord(W.aero) + ': it starts the route from ' + placeWord(offer.a) + ' or ' + placeWord(offer.b));   // (WS-232)
   const now = routeNow(doc, o.now), d = rtClone(doc), c = d.career;
   if (!Array.isArray(c.routes)) c.routes = [];
   c.routeN = (typeof c.routeN === 'number' && isFinite(c.routeN) ? c.routeN : c.routes.length) + 1;

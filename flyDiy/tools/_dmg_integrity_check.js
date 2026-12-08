@@ -72,17 +72,11 @@ if (argv[0] === '--build') {
   // ---- 2. the refs-core ----
   const refs = [...new Set([].concat(def.refs.noseFrame, def.refs.tailMid, def.refs.upLo, def.refs.upHi))];
   out.refs = { n: refs.length, onBody: refs.every(i => PRT[i] === 'body'), tags: refs.map(i => def.nodes[i].tag) };
-  // a fuselage cut across: every live BODY member crossing the plane halfway between ring j and ring j + 1 (j the middle
-  // ring), the frame's own and whatever else of the body spans it. (7 Dec 2026, * Deform: the cut keyed on the rings' TAGS
-  // (S<n>BL ...) and skipped every untagged body node - the Super Petrel's cabane pylon base CPB sits on ring 3 and, since
-  // PYLON-FOOT (13 Nov), is tied fore and aft to rings 2 and 4 inside the fairing, so S2TL - CPB - S4TL held the two
-  // halves and the row read "no break-up". A cut across is a plane, not a list of tags: no member of the body bridges it)
+  // a fuselage cut across: every live member with an end on ring <= j and one behind it (or the tail post), j the middle ring
   { const ring = i => { const m = /^S(\d+)[BT][LR]$/.exec(def.nodes[i].tag || ''); return m ? +m[1] : /^TP/.test(def.nodes[i].tag || '') ? 99 : -1; };
     const nR = Math.max(...def.nodes.map((_, i) => ring(i)).filter(x => x < 99)), j = Math.floor(nR / 2);
-    const ST = def.parts.ST, xc = 0.5 * (ST[j].x + ST[j + 1].x);
     sim.reset(0); let cut = 0;
-    for (let bi = 0; bi < nb0; bi++) { const b = B[bi]; if (PRT[b.a] !== 'body' || PRT[b.b] !== 'body') continue;
-      if ((def.nodes[b.a].p[0] < xc) !== (def.nodes[b.b].p[0] < xc)) { sim.damageBreak(bi); cut++; } }
+    for (let bi = 0; bi < nb0; bi++) { const b = B[bi], ra = ring(b.a), rb = ring(b.b); if (ra < 0 || rb < 0) continue; if ((ra <= j) !== (rb <= j)) { sim.damageBreak(bi); cut++; } }
     const D = sim.damage();
     out.cut = { ring: j, cut, brokeUp: D.brokeUp, crashed: D.crashed, over: D.over, reason: D.reason, span: I.spanning(sim).length };
   }

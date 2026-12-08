@@ -125,13 +125,6 @@ const PAVEMENT = (() => {
     // A SOFT STRIP'S TYRE MARKS (DIRT-STRIP, 2026-11-09): the passes of the validated fleet (the shader's PV_FLEET), how many
     // are fresh, the lanes they compacted, the ends' run-up scour. tyrePasses 0 = the old strip (G925's pairs)
     tyrePasses: 12, tyreFresh: 3, tyreLanes: 0.85, tyreEnds: 0.7,
-    // THE RUT BAND AND THE BARE SIDES (WS-113; the user 29 Nov: "strips look odd - usually 2-3 m of ruts, then a wide empty
-    // surround", and 6 Dec "OK to all three"): a soft or grass STRIP's own two rows (its `pav`, the runway panel). rutBand the full
-    // width (m) the traffic wears - the passes' lines, the compacted lanes and (a bumpy strip) the felt ruts all follow it
-    // (rutLaw); 0 = today's law (~2 m + a twentieth of the width). bareSide the strip's own surface past the band, each side (m),
-    // before it tears off into the island's ground - DRAWING ONLY: the strip keeps its declared width for the wheels, the
-    // autopilot, the trees and the grass; -1 = out to the declared edge (today's). Absent: every strip draws as it did
-    rutBand: 0, bareSide: -1,
     roadLane: 3.5, wheelPolish: 0.5,
     // THE BAND MEETS THE ISLAND (2026-09-23, the user on an aerial of Jolene: "there is a huge
     // difference in light and color between the runway sides and the surrounding terrain ... the
@@ -288,17 +281,7 @@ const PAVEMENT = (() => {
   ];
   // THE PER-ENTRY KNOBS: the handful a strip or a road may own (contract v1.16 `pav`); the rest is the
   // material's character, the premises' (rec.pavement) or the module's
-  const ENTRY_KNOBS = ['paintAge', 'crackK', 'rubberK', 'laneW', 'wet', 'mossK', 'patchK', 'rutBand', 'bareSide'];   // (WS-113: the last two a soft strip's)
-  // rutLaw(halfW, rutBand): WS-113's band law, the shader's pvRutLaw and 26b's laneLaw line for line - k the squeeze across (a band
-  // narrower than today's), a the dilation (each side: the lanes' peaks spread into a plateau that wide), half the band's half-width
-  // drawn (the bare sides start there). rutBand 0 / absent: k 1, a 0, half today's (the fleet's mean half-track + the lanes' spread)
-  const PV_FLEET_MEAN_JS = 1.098;
-  function rutLaw(halfW, rutBand) {
-    const sig = 0.35 + 0.05 * halfW, base = PV_FLEET_MEAN_JS + sig;
-    if (!(+rutBand > 0)) return { k: 1, a: 0, half: base, sig };
-    const half = Math.min(+rutBand * 0.5, halfW);
-    return { k: half < base ? base / Math.max(half, 0.05) : 1, a: Math.max(half - base, 0), half, sig };
-  }
+  const ENTRY_KNOBS = ['paintAge', 'crackK', 'rubberK', 'laneW', 'wet', 'mossK', 'patchK'];
   // THE PRESETS: a runway look is a class + one of these (the bench's judged exports)
   const PRESETS = {
     fresh: { crackK: 0.12, damageK: 0.3, paintAge: 0.3, chalk: 0.3, mossK: 0.15, patchK: 0.02, laneW: 7.5, stainK: 0.25 },
@@ -1064,13 +1047,6 @@ const vec3 PV_FLEET0 = vec3(0.89, 0.10, 0.0);
 const vec3 PV_FLEET1 = vec3(0.98, 0.09, 0.0);
 const vec3 PV_FLEET2 = vec3(1.27, 0.085, 1.0);
 const float PV_FLEET_MEAN = 1.098;
-// WS-113 THE RUT BAND (rutLaw's twin): x the squeeze across, y the dilation each side, z the band's half-width drawn
-vec3 pvRutLaw(float halfW) {
-  float sig = 0.35 + 0.05 * halfW, base = PV_FLEET_MEAN + sig;
-  if (uTile2.w <= 0.0) return vec3(1.0, 0.0, base);
-  float hb = min(uTile2.w * 0.5, halfW);
-  return vec3(hb < base ? base / max(hb, 0.05) : 1.0, max(hb - base, 0.0), hb);
-}
 const float PV_MICRO_NRM = 1.5;   // (DIRT-STRIP) a bumpy strip's slope drawn per pixel, x this, on top of the rows' own
 // ONE TYRE'S TRACK across x (from its centre), half-width w: the rut's own law at a tyre's size - a flat-bottomed trough
 // and the ground it pushed up beside it; returns (coverage, slope across) as pvRuts2 does for each of its pair
@@ -1253,10 +1229,6 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     gPlain = smoothstep(uDist.y * 0.8, uDist.y * 1.1, dist);
     bool sideFade = uSide.x > 0.5;
     bool paved = cls < 1.5, concrete = cls < 0.5, grassy = cls > 4.5 && cls < 5.5, road = uClass.w > 0.5, isPoly = uClass.w > 1.5;
-    // WS-113 THE BARE SIDES: a soft or grass strip's drawn edge pulled in to the rut band + uLayer2.w - 1 each side (drawing only;
-    // dEb is the edge the torn side, the grass trail's side and the snow wash read). uLayer2.w 0: dEb is dE, as before
-    float dEb = dE;
-    if (uLayer2.w > 0.0 && !road && !paved) dEb = min(dE, pvRutLaw(halfW).z + uLayer2.w - 1.0 - abs(v));
     // THE FOOTPRINT RULE: a thin feature (a joint, a crack, a paint edge) is anti-aliased by fwidth,
     // and once the pixel's footprint exceeds the feature's width its coverage must SHRINK to the
     // width's share of the footprint - or a 6 cm joint paints a half-dark band as wide as the pixel
@@ -1413,7 +1385,6 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
         // pixel's footprint hands over to them (PV_THIN). uRubber2.w: the run-up's prop-blast scour at each end.
         float L = 2.0 * halfL, sd = seed * 37.0;
         float imp = uSoft.w * detail * PV_THIN(0.16) * (grassy ? 0.0 : ((cls > 2.5 && cls < 4.5) || cls > 5.5 ? 1.0 : 0.35));   // (no lugs pressed in turf: DIRT-STRIP 10 Nov)
-        vec3 RL = pvRutLaw(halfW);   // (WS-113: (1, 0, today's) unless the strip sets its rut band)
         // (16 passes at most, as 4 x 4: the loop rule's small constants - no texture read inside, uRoad.x the count)
         for (int ka = 0; ka < 4; ka++) for (int kb = 0; kb < 4; kb++) {
           float fk = float(ka * 4 + kb);
@@ -1422,9 +1393,8 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
           vec4 h2 = vec4(pvHash(vec2(fk + 0.83, sd + 5.0)), pvHash(vec2(fk + 0.29, sd + 6.0)), pvHash(vec2(fk + 0.71, sd + 7.0)), pvHash(vec2(fk + 0.47, sd + 8.0)));
           vec3 F = h2.z < 0.3 ? PV_FLEET0 : (h2.z < 0.5 ? PV_FLEET1 : PV_FLEET2);   // half taildraggers, half the Cessna
           float ht = F.x, lim = max(halfW - ht - F.y - 0.5, 0.0);
-          if (uTile2.w > 0.0) lim = min(lim, max(RL.z - ht - F.y, 0.0));   // (WS-113: every pass inside the band till it turns off)
-          // the line: where the pilot held it (most near the centreline), and its wander; WS-113: squeezed / spread with the band
-          float c = (h.x - 0.5) * (halfW * (h.y < 0.7 ? 0.35 : 0.8) / RL.x + 2.0 * RL.y)
+          // the line: where the pilot held it (most near the centreline), and its wander
+          float c = (h.x - 0.5) * halfW * (h.y < 0.7 ? 0.35 : 0.8)
                   + 0.9 * (pvNoise(vec2(u / 61.0 + fk * 7.3, sd + fk)) - 0.5) + 0.35 * (pvNoise(vec2(u / 17.0 + fk * 3.1, sd + fk + 0.5)) - 0.5)
                   + 0.06 * (pvNoise(vec2(u / 4.0 + fk * 1.7, sd + fk + 0.25)) - 0.5);
           c = clamp(c, -lim, lim);
@@ -1463,8 +1433,6 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
         float sig = 0.35 + 0.05 * halfW, mh = PV_FLEET_MEAN;
         float vv = abs(v) + (pvNoise(vec2(u / 11.0, seed + 4.0)) - 0.5) * 0.4;
         float l1 = (vv - mh) / sig, l2 = v / (sig * 0.8);
-        // (WS-113) the band: squeezed across by RL.x, each lane's peak dilated RL.y m into a plateau (rutLaw, 26b laneLaw)
-        if (uTile2.w > 0.0) { float vk = vv * RL.x; l1 = max(abs(vk - mh) - RL.y, 0.0) / sig; l2 = max(abs(v) * RL.x - RL.y, 0.0) / (sig * 0.8); }
         float ln = max(exp(-l1 * l1), 0.55 * exp(-l2 * l2));
         wheel = ln * uSoft.z * uRoad.w * (0.75 + 0.25 * pvNoise(uvS / 3.0)) * (0.85 + 0.3 * pvNoise(uvS / vec2(4.0, 0.7) + 5.0));
         // THE RUN-UP'S SCOUR at each end: behind where the aeroplane ran up, facing down the strip, the blast blew the
@@ -1765,8 +1733,8 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       // crumbs) over the side's spread s (sfSideW / grSideW; -1 = edgeSoft, 2.6 m, at most 0.6 x halfW as before) - and
       // the declared width is FILLED under it: opaque from edgeChip in (a paved edge's chipping), never eaten deeper.
       float tc = max(uEdge.x, 0.1), soft = clamp(min(uSide.y, halfW * 0.6), 0.3, 6.0);
-      float e2 = dEb + soft * (0.9 * (pvNoise(vec2(u / 15.0, seed + 19.0)) - 0.5) * 2.0 + 0.7 * (pvFbm(uvS / 4.0 + 23.0) - 0.5) * 2.0 + 0.35 * (pvNoise(uvS / 1.0) - 0.5) * 2.0);
-      wPav = max(smoothstep(-soft * 1.1, soft * 0.5, e2), smoothstep(-tc, tc, dEb));   // (WS-113: dEb - the bare sides' edge, dE without them)
+      float e2 = dE + soft * (0.9 * (pvNoise(vec2(u / 15.0, seed + 19.0)) - 0.5) * 2.0 + 0.7 * (pvFbm(uvS / 4.0 + 23.0) - 0.5) * 2.0 + 0.35 * (pvNoise(uvS / 1.0) - 0.5) * 2.0);
+      wPav = max(smoothstep(-soft * 1.1, soft * 0.5, e2), smoothstep(-tc, tc, dE));
     }
     float bandW = uEdge.y;
     float bn = pvFbm(uvS / 2.5 + 31.0);
@@ -1864,7 +1832,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       // THE SIDE (G660): the surface's own colour going to alpha past the (chipped) edge; a soft edge is
       // already a torn fade and keeps it
       // G1392: every class's side starts at its surface type's alpha (the soft and grass default 0: the torn edge alone)
-      float sideA = uSide.z * (1.0 - smoothstep(0.0, uSide.y, -(eEdge + dEb - dE)));   // (WS-113: from the bare sides' edge; dEb - dE 0 without them)
+      float sideA = uSide.z * (1.0 - smoothstep(0.0, uSide.y, -eEdge));
       gPavA = max(wPav, sideA * clamp(vPavSh, 0.0, 1.0));
     }
     if (dE < 0.0 && uKeepN > 0) gPavA *= pvKeep(vPavW.xz);
@@ -1946,10 +1914,9 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       // stands opaque only round the worn lanes (their half-track + 0.7 m) and fades over ~2 m into the island's ground under it,
       // its edge ragged (a 7.5 m and a 1.2 m noise) and wider where the lanes run together; past that the island's own ground (its
       // grass field) up to the trail. The strip's torn side still caps it (a short strip's ends). Was: opaque over the whole width
-      vec3 RLg = pvRutLaw(halfW);   // (WS-113: the trail is the band's)
-      float tReach = (uTile2.w > 0.0 ? abs(v) * RLg.x - RLg.y : abs(v)) - (PV_FLEET_MEAN + uLookG.x) + 1.6 * (m4 - 0.5) + 0.7 * (m2 - 0.5) - 0.8 * merge;   // (grTrackW)
+      float tReach = abs(v) - (PV_FLEET_MEAN + uLookG.x) + 1.6 * (m4 - 0.5) + 0.7 * (m2 - 0.5) - 0.8 * merge;   // (grTrackW)
       float trackA = 1.0 - smoothstep(0.0, uLookG.y, tReach);   // (grTrackFade)
-      float sideA = smoothstep(-0.9 * shW, 0.2 * shW, dEb + 1.6 * shW * (m4 - 0.5) + 0.8 * (m2 - 0.5));   // (WS-113: dEb, the bare sides' edge)
+      float sideA = smoothstep(-0.9 * shW, 0.2 * shW, dE + 1.6 * shW * (m4 - 0.5) + 0.8 * (m2 - 0.5));
       gPavA = mix(gPavA, max(soil, min(trackA, sideA)) * gPavA, uMacro.w);
     }
     // WS-141 A SNOW STRIP IS THE GROUND'S OWN SNOW, GROOMED (pavement.js snMatch; the user 30 Nov on Ardent Altiport: "the snow
@@ -1967,7 +1934,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       // the wash's torn edge: a 13 m wander along, a 2.4 m and a 0.6 m breakup; dE is the box's, so the ends tear the same
       float eN = pvNoise(uvS / 0.6 + 31.0) * 0.55 + pvNoise(uvS / 2.4 + 17.0) * 0.45;
       float eL = pvNoise(vec2(u / 13.0, seed + 71.0));
-      float eS = dEb + uSnow.y * (1.1 * (eL - 0.5) + 0.6 * (eN - 0.5));   // (WS-113: dEb)
+      float eS = dE + uSnow.y * (1.1 * (eL - 0.5) + 0.6 * (eN - 0.5));
       float washA = smoothstep(-0.25 * uSnow.y, uSnow.y, eS) * uSnow.x;
       // the passes (the soft path's lanes, ruts and tread: their colour already the packed tracks')
       float trkA = clamp(wheel * 1.1 + rut * 0.6 + tread * 0.3, 0.0, 1.0) * smoothstep(-0.5, 1.0, eS);
@@ -2252,17 +2219,15 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     const r = o.recipe || R, cls = o.cls, paved = cls === 'concrete' || cls === 'asphalt', lk = lookOf(cls, r), u = o.u, v = o.v, halfW = o.halfW;
     const seed = Math.round((o.seed || 0) * 37) / 37, us = u + seed * 37, vs = v + seed * 91, dE = halfW - Math.abs(v);
     const eEdge = dE + r.edgeChip * (tNoise(u / 1.5, seed + 9) - 0.5) * 2;
-    // (WS-113) the bare sides: a soft / grass strip's drawn edge at the rut band + bareSide (the shader's dEb)
-    const dEb = !paved && !o.road && +r.bareSide >= 0 ? Math.min(dE, rutLaw(halfW, r.rutBand).half + +r.bareSide - Math.abs(v)) : dE;
     let wPav;
     if (paved) wPav = ss01(-0.05, 0.05, eEdge);
     else {
       const tc = Math.max(r.edgeChip, 0.1), soft = Math.max(0.3, Math.min(6, Math.min(lk.sideW, halfW * 0.6)));
-      const e2 = dEb + soft * (0.9 * (tNoise(u / 15, seed + 19) - 0.5) * 2 + 0.7 * (tFbm(us / 4 + 23, vs / 4 + 23) - 0.5) * 2 + 0.35 * (tNoise(us, vs) - 0.5) * 2);
-      wPav = Math.max(ss01(-soft * 1.1, soft * 0.5, e2), ss01(-tc, tc, dEb));
+      const e2 = dE + soft * (0.9 * (tNoise(u / 15, seed + 19) - 0.5) * 2 + 0.7 * (tFbm(us / 4 + 23, vs / 4 + 23) - 0.5) * 2 + 0.35 * (tNoise(us, vs) - 0.5) * 2);
+      wPav = Math.max(ss01(-soft * 1.1, soft * 0.5, e2), ss01(-tc, tc, dE));
     }
     let a;
-    if (o.side && (r.sideFade === undefined ? 1 : r.sideFade) > 0.5) a = Math.max(wPav, lk.sideA * (1 - ss01(0, lk.sideW, -(eEdge + dEb - dE))));
+    if (o.side && (r.sideFade === undefined ? 1 : r.sideFade) > 0.5) a = Math.max(wPav, lk.sideA * (1 - ss01(0, lk.sideW, -eEdge)));
     else {
       const shW = o.shW !== undefined ? o.shW : shoulderFor(o.band, r), bandW = o.band;
       const f1 = shW, f0 = Math.max(0, Math.min(Math.min(bandW + 0.3, shW - Math.max(r.fadeW, 0.6)), shW - 0.3));
@@ -2278,8 +2243,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     if (o.cls !== 'snow' || o.road || !(lk.match > 0)) return null;
     const u = o.u, v = o.v, halfW = o.halfW, seed = Math.round((o.seed || 0) * 37) / 37, us = u + seed * 37, vs = v + seed * 91, dE = halfW - Math.abs(v);
     const eN = tNoise(us / 0.6 + 31, vs / 0.6 + 31) * 0.55 + tNoise(us / 2.4 + 17, vs / 2.4 + 17) * 0.45, eL = tNoise(u / 13, seed + 71);
-    const dEb = +r.bareSide >= 0 ? Math.min(dE, rutLaw(halfW, r.rutBand).half + +r.bareSide - Math.abs(v)) : dE;   // (WS-113: the bare sides)
-    const eS = dEb + lk.snow[1] * (1.1 * (eL - 0.5) + 0.6 * (eN - 0.5));
+    const eS = dE + lk.snow[1] * (1.1 * (eL - 0.5) + 0.6 * (eN - 0.5));
     return ss01(-0.25 * lk.snow[1], lk.snow[1], eS) * lk.snow[0];
   }
   // (MUD, L40f) the settings tier's share of the mud's DRAWN detail: GFX's ground row - 'plain' (potato, laptop: the phones) 0.35,
@@ -2292,12 +2256,9 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     const keyOf = s => (s === 'shoulder' && d.road && cls.roadShoulder) ? cls.roadShoulder : cls[s];
     const lay = s => (lib.layerOf[keyOf(s)] !== undefined ? lib.layerOf[keyOf(s)] : 0), met = s => lib.metres[keyOf(s)] || 2;
     U.uLayer.value.set(lay('base'), lay('damage'), lay('shoulder'), lay('grass'));
-    // .w of uLayer2 / uTile2 (WS-113, free until now): a soft or grass strip's bare sides (+ 1: 0 = out to the edge) and rut band
-    // (m, 0 = today's law); 0 on every other pavement, so its row is as it was
-    const bandStrip = !d.road && !d.poly && d.cls !== 'concrete' && d.cls !== 'asphalt';
-    U.uLayer2.value.set(lay('tracks'), lay('moss'), lay('macro'), bandStrip && +r.bareSide >= 0 ? +r.bareSide + 1 : 0);
+    U.uLayer2.value.set(lay('tracks'), lay('moss'), lay('macro'), 0);
     U.uTile.value.set(met('base'), met('damage'), met('shoulder'), met('grass'));
-    U.uTile2.value.set(met('tracks'), met('moss'), met('macro'), bandStrip && +r.rutBand > 0 ? +r.rutBand : 0);
+    U.uTile2.value.set(met('tracks'), met('moss'), met('macro'), 0);
     const SURF = { base: 1, damage: 1, tracks: 1, moss: 1, macro: 1 };   // (G3018: the surface's sets - the side and the grass keep their own)
     SLOTS.forEach((s, i) => { const g = recolorGrade(cls, s, keyOf(s), lib) || (r.grade && r.grade[keyOf(s)]) || [1, 1]; U.uGrade.value[i].set(g[0], SURF[s] && lk.sat !== 1 ? g[1] * lk.sat : g[1], 0, 0); const t = g.length >= 5 ? g.slice(2, 5) : [1, 1, 1]; U.uTint.value[i].set(t[0], t[1], t[2], 0); });
     U.uClass.value.set(CLASSES.indexOf(d.cls), cls.lanes, cls.rut, d.poly ? 2 : (d.road ? 1 : 0));
@@ -2923,7 +2884,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     stripGeometry, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS,
     // G925-G928: the table, the one material, the merge, the A/B
     // G1390-G1393: the runway look (per surface type), its live overlay, the alpha's CPU twin
-    LOOK_GROUPS, LOOK_KEYS, LOOK_WEAR, groupOf, lookOf, look, tintRGB, alphaTwin, snowWashTwin, rutLaw, twinNoise: { hash: tHash, noise: tNoise, fbm: tFbm },
+    LOOK_GROUPS, LOOK_KEYS, LOOK_WEAR, groupOf, lookOf, look, tintRGB, alphaTwin, snowWashTwin, twinNoise: { hash: tHash, noise: tNoise, fbm: tFbm },
     microNoiseReference: on => { noiseReference = !!on; if (TAB.mat) TAB.mat.needsUpdate = true; return noiseReference; },
     microNoiseStats: () => ({ reference: noiseReference, enabled: noiseActive(), requested: !!NOISE_ON, ...(noiseCache ? noiseCache.stats : {}) }),
     microFieldStats: () => ({ enabled: FIELD_ON && !fieldReference, reference: fieldReference, ...(fieldCache ? fieldCache.stats : {}) }),

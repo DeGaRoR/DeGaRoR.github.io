@@ -66,14 +66,6 @@ const STRIP_MICRO = (() => {
     const a = ih(ix, iy, s), b = ih(ix + 1, iy, s), c = ih(ix, iy + 1, s), d = ih(ix + 1, iy + 1, s);
     return 2 * ((a + (b - a) * fx) + ((c + (d - c) * fx) - (a + (b - a) * fx)) * fy) - 1;
   }
-  // laneLaw(halfW, rutBand): WS-113's band law (pavement.js rutLaw / the shader's pvRutLaw, line for line) - k the squeeze across,
-  // a the dilation each side, half the band's half-width; on false (rutBand absent or 0): today's lanes
-  function laneLaw(halfW, rutBand) {
-    const sig = 0.35 + 0.05 * halfW, base = FLEET_MEAN + sig;
-    if (!(+rutBand > 0)) return { on: false, k: 1, a: 0, half: base, sig };
-    const half = Math.min(+rutBand * 0.5, halfW);
-    return { on: true, k: half < base ? base / Math.max(half, 0.05) : 1, a: Math.max(half - base, 0), half, sig };
-  }
   const on = m => !!m && typeof m === 'object' && +m.chaos > 0;
   // the knobs, resolved: the record's where it says, chaos's elsewhere; clamped to the slider ranges
   function resolve(m) {
@@ -178,12 +170,7 @@ const STRIP_MICRO = (() => {
       }
       return [h, w];
     }
-    // (WS-113) a strip's rut band (its pav.rutBand, passed on strip.rutBand) moves the FELT lanes as pavement.js draws them: the
-    // same squeeze / dilation (laneLaw); absent, the lanes as before
-    const LB = laneLaw(halfW, strip.rutBand);
-    function lanes(v) {
-      if (LB.on) { const d = Math.abs(v) * LB.k, a = Math.max(Math.abs(d - FLEET_MEAN) - LB.a, 0) / sig, b = Math.max(d - LB.a, 0) / (sig * 0.8); return Math.max(Math.exp(-a * a), 0.55 * Math.exp(-b * b)); }
-      const a = (Math.abs(v) - FLEET_MEAN) / sig, b = v / (sig * 0.8); return Math.max(Math.exp(-a * a), 0.55 * Math.exp(-b * b)); }
+    function lanes(v) { const a = (Math.abs(v) - FLEET_MEAN) / sig, b = v / (sig * 0.8); return Math.max(Math.exp(-a * a), 0.55 * Math.exp(-b * b)); }
     // THE WAYS (RUTS FIRST). A strip is a track everybody uses. The VEHICLES' double track is always there: a half-track
     // 0.78-0.88 m (a pickup, a quad, the fuel bowser), tyres worn into flat-bottomed ruts `ruts` deep and 0.30 m across, the
     // ground they pushed out banked beside them (BERM x the depth); a CART some strips keep (cart -1: two in five) runs in
@@ -378,5 +365,5 @@ const STRIP_MICRO = (() => {
   // (SNOW-MUD LADDER: `wear`, a weather strip's rung's scale of its worn relief - the hole depth, the ways' ruts, the lumps; 1 = the record's)
   function glslRow(id, wear) { const k = wear > 0 ? wear : 1; for (const L of live.values()) for (const s of L) if (s.id === id) { const f = s.f; return [f.seed, f.pHole, k * f.K.holeDepth / 100, f.K.puddles * f.pudOK, f.a1, f.K.hazards, f.K.hazardSize / 100, 1 + f.K.swell / 100,
     k * f.K.ruts / 100, k * f.K.lumps / 100, (f.ways.some(W => W[7] === 1) ? 1 : 0) + (f.ways.some(W => W[7] === 2) ? 2 : 0), f.K.rocks]; } return null; }
-  return { KNOBS, on, resolve, derive, field, laneLaw, ih, vnoise, publish, at, puddleAt, has, rocksOf, padOf, stoneAt, STONE_H, BAND_V, BAND_H, glslRow, live, CELL, OCT, EDGE_IN, END_IN, REFINE_MIN, REFINE_MIN_V, BERM };
+  return { KNOBS, on, resolve, derive, field, ih, vnoise, publish, at, puddleAt, has, rocksOf, padOf, stoneAt, STONE_H, BAND_V, BAND_H, glslRow, live, CELL, OCT, EDGE_IN, END_IN, REFINE_MIN, REFINE_MIN_V, BERM };
 })();

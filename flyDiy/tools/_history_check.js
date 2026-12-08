@@ -107,11 +107,6 @@ function run(src, wire) {
   ok(/window\.EDITOR_QUICK_SYNC = syncQuick/.test(wire.editor), 'THE WIRING: the bar repaints when the steps change (EDITOR_QUICK_SYNC)');
   ok(/EDIT_HISTORY\.loaded\(\)/.test(wire.garage) && /EDIT_HISTORY_COMMIT\(\)/.test(wire.garage), 'THE WIRING: garage.js - a load starts a fresh history, its commit is the catch-all');
   ok(/tag === 'TEXTAREA'/.test(src) && /tag === 'INPUT' && !\/\^\(range\|checkbox\|radio\|button\)\$\/i/.test(src), 'THE WIRING: Ctrl+Z is never taken from a text field');
-  // ONE NAME, ONE DECLARATION (WS-239, the user 6 Dec: Finish / Wear did nothing - 1c's camera setView(label) shared the name
-  // of the tabs' setView(v) in editorInit, and the later declaration wins the hoisting)
-  { const seen = {}, dup = []; for (const m of wire.editor.matchAll(/^  function ([A-Za-z0-9_$]+)\(/gm)) { if (seen[m[1]]) dup.push(m[1]); seen[m[1]] = 1; }
-    ok(!dup.length && /\$\('edTabFinish'\); if \(t2\) t2\.onclick = \(\) => setView\('finish'\)/.test(wire.editor),
-      'ONE NAME, ONE DECLARATION: no function declared twice in editorInit (the later one wins the hoisting) - the Finish tab reaches the tabs\' setView', dup.join(', ')); }
   return { fails, oks };
 }
 
@@ -141,7 +136,6 @@ if (SELF) {
   }
   const WB = [
     ['the build list without it', w => Object.assign({}, w, { build: w.build.replace("'edit_history.js',", "'edit_hist0ry.js',") })],
-    ['the camera door named setView again', w => Object.assign({}, w, { editor: w.editor.replace('function setCamView(', 'function setView(') })],
     ['no load reset', w => Object.assign({}, w, { garage: w.garage.replace('window.EDIT_HISTORY.loaded()', 'window.EDIT_HISTORY.size()') })],
   ];
   for (const [nm, f] of WB) { const w2 = f(WIRE); if (JSON.stringify(w2) === JSON.stringify(WIRE)) { console.log('  selftest ' + nm + ': the break did not apply'); bad++; continue; }

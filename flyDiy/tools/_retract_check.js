@@ -44,10 +44,6 @@
 //      the upper skin; as born, the centre section carved out of the mains' belly well
 //  17. THE DOORS (G6): exact - a leg door on each unit and well doors; up, every door flush on its skin; a well door
 //      opens down in transit; box - two doors split or one, no leg door; doors off - none; every door a kinematics part
-//  18. STOWED, STILL DRAWN (WS-226, the user 6 Dec: "retracted wheels stop drawing. They should keep drawing even when
-//      fully retracted"): app.js poseModel's gear rigs (gearMechRig, gearSwingRig) write no visibility off the gear's
-//      position - the units and the mechanism's parts stay drawn up, in their wells; the row bites on the old hide line
-//      (node tools/_retract_check.js --drawn: this row alone)
 //   9. THE HORN (audio_params + airframe_model, node): the gear warning is 1 with the gear up and the throttle back,
 //      0 with the gear down, 0 on the ground, 0 with no gear (a fixed build); the stall voice sounds it intermittently
 // Run: node tools/_retract_check.js   (one final `GATE RETRACT: PASS|FAIL`)
@@ -57,20 +53,6 @@ const C = require('./flight_core.js'), LB = require('./_load_build.js');
 let bad = 0;
 const check = (ok, label, note) => { console.log((ok ? '  ok   ' : '  FAIL ') + label + (note != null ? '  (' + note + ')' : '')); if (!ok) bad++; return ok; };
 const raw = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'builds', 'cessna172r_2026-11-08.json'), 'utf8'));
-// ---- 18. stowed, still drawn (WS-226) - first, as it costs nothing ---------------------------------------------------
-console.log('18 STOWED, STILL DRAWN');
-{
-  const APP = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'app.js'), 'utf8');
-  // the gear rigs' block in poseModel: from the GM3 rig to the swing rig's loop end (the fold's arithmetic)
-  const blk = src => { const a = src.indexOf('if (model.gearMechRig) {'), b = src.indexOf('const s = Math.max(0, Math.min(1, 1 - gp)) * U.frac', a);
-    return a > 0 && b > a ? src.slice(a, b) : null; };
-  const hides = src => { const t = blk(src); return t == null ? null : /\.visible\s*=/.test(t); };
-  const old = APP.replace('if (gp === U.a) continue;', 'U.obj.visible = gp > 0.02 || U.frac < 1;\n        if (gp === U.a) continue;');
-  check(hides(APP) === false && hides(old) === true,
-        'a retracted gear keeps drawing: no visibility written off the gear\'s position (the units, the mechanism\'s parts)',
-        hides(APP) == null ? 'ANCHOR GONE: the gear rigs\' block not found in app.js' : 'the old hide line goes red: ' + hides(old));
-  if (process.argv.includes('--drawn')) { console.log(bad ? 'GATE RETRACT: FAIL (' + bad + ')' : 'GATE RETRACT: PASS (--drawn: row 18 alone)'); process.exit(bad ? 1 : 0); }
-}
 const specOf = (retract, bare) => { const s = LB.gameSpec(JSON.parse(JSON.stringify(raw))); if (retract) s.gear.retract = retract;
   if (bare) { s.gear.fairing = s.gear.twFairing = 'none'; s.gear.legFair = s.gear.twLegFair = 'none'; } return s; };
 const defOf = (retract, bare) => { const s = specOf(retract, bare); const d = C.buildGen(C.genMigrateSpec ? C.genMigrateSpec(s) : s); d.params = Object.assign({}, d.params, { damage: true }); return d; };

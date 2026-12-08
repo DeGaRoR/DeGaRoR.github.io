@@ -298,10 +298,7 @@ function stickerAvoid(fixed) {
     // paint, a sweep or a band the length of the aeroplane, and a sticker sits on paint)
     if (!p || p.mode !== 'side' || !p.on || !(p.on.tail || p.on.stab) || !(p.sdf === 1 || p.sdf === true || p.sdf === 2)) continue;
     if (p.page === STICKER_PAGE || p.page === STICKER_MASTER_PAGE) continue;
-    // (THE INK, not the page - STICKERFIT 7 Dec: a registration's page is its glyph box over the share the glyphs fill, so
-    // the Christen Eagle's 0.54 x 0.11 m letters read as a 0.77 m square over the whole fin and no cell was ever clear)
-    const iw = p.ink ? p.ink[0] : p.w, ih = p.ink ? p.ink[1] : p.h;
-    const c = Math.abs(Math.cos(p.rot || 0)), s = Math.abs(Math.sin(p.rot || 0)), hw = (iw || 0) / 2, hh = (ih || 0) / 2;
+    const c = Math.abs(Math.cos(p.rot || 0)), s = Math.abs(Math.sin(p.rot || 0)), hw = (p.w || 0) / 2, hh = (p.h || 0) / 2;
     const ex = hw * c + hh * s, ey = hw * s + hh * c;
     if (ex > 0 && ey > 0) out.push([(p.sL || 0) - ex, (p.sL || 0) + ex, (p.sC || 0) - ey, (p.sC || 0) + ey]);
   }
@@ -377,11 +374,8 @@ function stickerResolve(D, L, kind, n, avoid) {
   const K = STICKER_KEYS[kind || 'strip'] || STICKER_KEYS.strip, master = K === STICKER_KEYS.master;
   if (D[K.on] != null && !D[K.on]) return null;
   const pi = Math.max(0, Math.min(K.places.length - 1, Math.round(D[K.place] != null && isFinite(+D[K.place]) ? +D[K.place] : (master ? STICKER_MASTER_ROW : 0))));
-  let p = K.places[pi];
+  const p = K.places[pi];
   if (p.row) return { row: true, place: p.id };
-  // NO FIN TO HOLD IT (STICKERFIT 7 Dec: the Lazair's V hung down, the Risen's V - a measured scene with no fin faces): the
-  // fin's strip goes on the rear fuselage, under the registration, never hung in the air off a fin that is not there
-  if (p.land === 'fin' && L && L.finFaces === 0) p = K.places.find(q => q.id === 'aft') || p;
   let d = Math.max(0.03, Math.min(K.max, +D[K.size] || K.d));
   const cells = master ? 1 : Math.max(1, n || STICKER_ORDER.length);
   let gap = master ? 0 : Math.max(0, Math.min(0.1, D[K.gap] != null && isFinite(+D[K.gap]) ? +D[K.gap] : d * STICKER_PLACE.gap / STICKER_PLACE.d));
