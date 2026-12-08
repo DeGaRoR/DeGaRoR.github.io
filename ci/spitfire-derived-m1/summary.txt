@@ -6,3 +6,5 @@
   GATE LIVERY: PASS
 ## step 4/8: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=LIVERYREACH   [exit 0]
   GATE LIVERYREACH: PASS
+## step 5/8: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=LIVERYSTICKERS   [exit 0]
+  GATE LIVERYSTICKERS: PASS
