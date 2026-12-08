@@ -10,6 +10,8 @@
 //
 // Usage: node tools/perf/gpu_trace_probe.js --repo <built tree> --out <dir> [--soft] [--secs 70] [--skip 30] [--q k=v&..]
 //          [--card builds/cessna172r_2026-11-08.json] [--cats a,b,..]
+//          [--ring [--bufkb 400000]] [--endAfter s]   a ring buffer (the last bufkb KB) ended s after the boot is gone, no hand:
+//          the garage's first frame (it ends ~0.1 s after 'gone'); use --skip 0 to match garage_flow
 // Writes <out>/trace.json (raw, the Chrome trace format: chrome://tracing or ui.perfetto.dev reads it) and <out>/summary.json;
 // prints the 25 longest slices on the GPU process's threads. Exit 0 = ran.
 'use strict';
@@ -17,6 +19,7 @@ const fs = require('fs'), path = require('path');
 const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 && argv[i + 1] !== undefined ? argv[i + 1] : d; };
 const REPO = path.resolve(opt('repo', path.join(__dirname, '..', '..', '..'))), OUT = path.resolve(opt('out', 'gpu_trace'));
 const SOFT = argv.includes('--soft'), SECS = +opt('secs', 70), SKIP = +opt('skip', 30);
+const RING = argv.includes('--ring'), BUFKB = +opt('bufkb', 400000), END_AFTER = +opt('endAfter', 0);
 const CARD = path.resolve(path.join(__dirname, '..', '..'), opt('card', 'builds/cessna172r_2026-11-08.json'));
 // (not disabled-by-default-gpu.decoder: a slice per GL command, hundreds of MB in a minute)
 const CATS = opt('cats', 'gpu,gpu.angle,gpu.service,disabled-by-default-gpu.service,disabled-by-default-gpu.angle,toplevel,viz').split(',');
@@ -57,7 +60,11 @@ const HAND = secs => `(async () => {
   const rig = await require(path.join(__dirname, '..', 'page_rig.js')).start({ size: SOFT ? '960x540' : '1920x1080', cap: SECS + 420, headed: !SOFT, needGpu: !SOFT, soft: SOFT,
     boot: 300, repo: REPO, name: 'gpu-trace', q: opt('q', undefined),
     onNavigate: async r => { r.onEvent = onEvent;
-      const st = await r.cmd('Tracing.start', { transferMode: 'ReportEvents', traceConfig: { recordMode: 'recordAsMuchAsPossible', includedCategories: CATS, excludedCategories: ['*'] } });
+      // --ring (8 Dec): the buffer filled in the page's first 7 s (1.25 GB, 3080): a ring keeps the LAST --bufkb instead, and
+      // --endAfter s ends the trace that long after the boot's 'gone' (the garage's first frame ends ~0.1 s after it) - no hand
+      const tc = RING ? { recordMode: 'recordContinuously', traceBufferSizeInKb: BUFKB, includedCategories: CATS, excludedCategories: ['*'] }
+        : { recordMode: 'recordAsMuchAsPossible', includedCategories: CATS, excludedCategories: ['*'] };
+      const st = await r.cmd('Tracing.start', { transferMode: 'ReportEvents', traceConfig: tc });
       if (st && st.error) throw new Error('Tracing.start: ' + JSON.stringify(st.error));
       log('trace on at the navigation'); },
     init: SKIP > 0 ? `setTimeout(function () { try { if (window.BOOT && BOOT.state === 'loading') { var b = document.getElementById('bootSkip'); if (b) b.click(); } } catch (e) {} }, ${SKIP * 1000});` : undefined,
@@ -65,8 +72,9 @@ const HAND = secs => `(async () => {
   if (!rig) { fs.writeSync(fd, ']}'); fs.closeSync(fd); process.exit(2); }
   res.gpu = rig.gpu;
   try {
-    const left = Math.max(10, SECS - (await rig.ev('performance.now()')) / 1000);
-    res.hand = await rig.ev(HAND(left), (left + 120) * 1000);
+    if (END_AFTER > 0) { await new Promise(r => setTimeout(r, END_AFTER * 1000)); res.hand = 'none (--endAfter ' + END_AFTER + ')'; }
+    else { const left = Math.max(10, SECS - (await rig.ev('performance.now()')) / 1000);
+      res.hand = await rig.ev(HAND(left), (left + 120) * 1000); }
     res.boot = await rig.J(`(() => { const L = (window.BOOT && BOOT.log) || []; return L.filter(e => e.k === 'gone' || e.k === 'ready' || e.k === 'fail').map(e => [e.k, Math.round(e.t)]); })()`);
     res.timeOrigin = await rig.ev('performance.timeOrigin');
     await rig.cmd('Tracing.end');
