@@ -125,6 +125,21 @@ if (argv[0] === '--build') {
           any: Number.isFinite(o.any) ? +o.any.toFixed(4) : null, anySec: o.anySec, free: Number.isFinite(o.free) ? +o.free.toFixed(4) : null, v: +o.v.toFixed(3), core: o.ids.includes(core) });
         row.bodies = W.bodies.map(B => bodyAt(B, env));
         series.push(row);
+        // DIAG (work branch only, never landed): the small detached pieces' nodes and covering at the last frame
+        if (process.env.DMGSETTLE_DIAG && f === SECS * 60 - 1) {
+          const out = [];
+          for (const [q, o] of pcs) { if (o.ids.includes(core) || o.ids.length > 8) continue;
+            out.push('[' + k + ' ' + c.id + '] piece q=' + q + ' n=' + o.ids.length + ' M=' + o.M.toFixed(1));
+            for (const i of o.ids) out.push('  node ' + i + ' ' + (def.nodes[i].tag || '-') + ' p=' + [0, 1, 2].map(j => sim.p[i * 3 + j].toFixed(3)).join(',') +
+              ' rest=' + def.nodes[i].p.map(x => (+x).toFixed(3)).join(',') + ' r=' + sim.r[i].toFixed(3) + ' so=' + so(i).toFixed(3) + ' yGround=' + (sim.p[i * 3 + 1] - (sim.r[i] - so(i)) - ELEV).toFixed(3));
+            recs.forEach((R, gi) => { const g = P.groups[gi], ix = R.idx0 || R.idx; let lo = Infinity, hi = -Infinity, at = null, nv = 0;
+              for (let t = 0; t < R.nt; t++) { if (R.dead && R.dead[t]) continue;
+                for (let e = 0; e < 3; e++) { const v = ix[t * 3 + e]; if ((R.vp ? R.vp[v] : 0) !== q || g.cv[v] !== SB.INH.cover) continue; nv++;
+                  const y = R.w[v * 3 + 1] - ELEV; if (y < lo) { lo = y; at = [R.w[v * 3], R.w[v * 3 + 1], R.w[v * 3 + 2]].map(x => x.toFixed(3)).join(','); } hi = Math.max(hi, y); } }
+              if (nv) out.push('  cover ' + (g.sec || g.key) + ': ' + nv + ' vertex-uses, y ' + lo.toFixed(3) + '..' + hi.toFixed(3) + ', lowest at ' + at); });
+          }
+          fs.appendFileSync(process.env.DMGSETTLE_DIAG, out.join('\n') + '\n');
+        }
       }
     };
     const r = L.atTrunk(k, Object.assign({}, c.o, { secs: SECS, onFrame }));
