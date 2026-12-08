@@ -49,3 +49,105 @@ wall             845.2 s  (jobs 3)
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-08T06:23:54Z
+===== CMD 2/4 2026-12-08T06:23:57Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=3 --only=DMGCERT,DMGCERTCOST,CERTGATES
+[run_gates] 1/3 jobs done · running DMGCERTCOST 30 s
+[run_gates] 1/3 jobs done · running DMGCERTCOST 60 s
+[run_gates] 1/3 jobs done · running DMGCERTCOST 90 s
+[run_gates] 1/3 jobs done · running DMGCERTCOST 120 s
+[run_gates] 1/3 jobs done · running DMGCERTCOST 150 s
+[run_gates] 1/3 jobs done · running DMGCERTCOST 180 s
+[run_gates] 1/3 jobs done · running DMGCERTCOST 210 s
+[run_gates] 1/3 jobs done · running DMGCERTCOST 240 s
+[run_gates] 1/3 jobs done · running DMGCERTCOST 270 s
+[run_gates] 1/3 jobs done · running DMGCERTCOST 300 s
+[run_gates] 1/3 jobs done · running DMGCERTCOST 330 s
+[run_gates] 1/3 jobs done · running DMGCERTCOST 360 s
+[run_gates] 1/3 jobs done · running DMGCERTCOST 390 s
+[run_gates] 2/3 jobs done · running DMGCERT 5 s
+[run_gates] 2/3 jobs done · running DMGCERT 35 s
+[run_gates] 2/3 jobs done · running DMGCERT 65 s
+[run_gates] 2/3 jobs done · running DMGCERT 95 s
+[run_gates] 2/3 jobs done · running DMGCERT 125 s
+[run_gates] 2/3 jobs done · running DMGCERT 155 s
+[run_gates] 2/3 jobs done · running DMGCERT 185 s
+[run_gates] 2/3 jobs done · running DMGCERT 215 s
+[run_gates] 2/3 jobs done · running DMGCERT 245 s
+[run_gates] 2/3 jobs done · running DMGCERT 275 s
+[run_gates] 2/3 jobs done · running DMGCERT 305 s
+[run_gates] 2/3 jobs done · running DMGCERT 335 s
+[run_gates] 2/3 jobs done · running DMGCERT 365 s
+[run_gates] 2/3 jobs done · running DMGCERT 396 s
+[run_gates] 2/3 jobs done · running DMGCERT 426 s
+[run_gates] 2/3 jobs done · running DMGCERT 456 s
+[run_gates] 2/3 jobs done · running DMGCERT 486 s
+[run_gates] 2/3 jobs done · running DMGCERT 516 s
+[run_gates] 2/3 jobs done · running DMGCERT 546 s
+[run_gates] 2/3 jobs done · running DMGCERT 576 s
+[run_gates] 2/3 jobs done · running DMGCERT 606 s
+[run_gates] 2/3 jobs done · running DMGCERT 636 s
+[run_gates] 2/3 jobs done · running DMGCERT 666 s
+[run_gates] 2/3 jobs done · running DMGCERT 696 s
+=== DMGCERT ===
+  ok    WS-234: the flag is alive - 3 of the 3 bad designs that break under 0.7 x the ultimate raise it (at least one)
+  67/67 checks
+GATE DMGCERT: PASS
+=== DMGCERTCOST ===
+GATE DMGCERTCOST (G1890-G1892): the certificate's cost, its envelope against the uncut one, the store
+Cub:
+  ok   1. 1807 frames stepped (budget 1809; the uncut certificate 2779)
+  ok   1. 14.2 s in node (ceiling 18 s; the uncut 16.5 s; the target ~5 s: 9.2 s over) - static 1.5, settle 1.6, drop 0.6, dropLevel 0.3, dropOne 0.3, drop473 0.3, taxiRough 6.7, ground 0.3, flown 0.9, flownElev 0.8, flownRud 0.4, flownElevF 0.7
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+Jodel:
+  ok   1. 1797 frames stepped (budget 1797; the uncut certificate 2769)
+  ok   1. 24.6 s in node (ceiling 32 s; the uncut 31.4 s; the target ~5 s: 19.6 s over) - static 1.9, settle 2.4, drop 1.2, dropLevel 0.7, dropOne 0.8, drop473 0.6, taxiRough 11.5, ground 0.3, flown 1.1, flownElev 1.4, flownRud 0.9, flownElevF 1.7
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+metal Cessna:
+  ok   1. 1787 frames stepped (budget 1831; the uncut certificate 2759)
+  ok   1. 26.3 s in node (ceiling 30 s; the uncut 37.0 s; the target ~5 s: 21.3 s over) - static 1.7, settle 2.9, drop 1.1, dropNoseUp 1.1, dropOne 0.9, drop473 0.9, taxiRough 12.4, ground 0.3, flown 1.2, flownElev 1.7, flownRud 0.8, flownElevF 1.4
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+Cessna floats:
+  ok   1. 1762 frames stepped (budget 1797; the uncut certificate 3022)
+  FAIL 1. 42.6 s in node (ceiling 42 s; the uncut 65.6 s; the target ~5 s: 37.6 s over) - static 1.4, settle 6.2, drop 2.5, bow 2.3, dropStep 3.4, dropOne 3.2, dropDriftR 2.1, dropDriftL 2.4, drop473 2.8, wWeave 7.5, ground 0.5, flown 2.1, flownElev 2.6, flownRud 1.3, flownElevF 2.5
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+twin floatplane:
+  ok   1. 1782 frames stepped (budget 1791; the uncut certificate 3042)
+  ok   1. 26.0 s in node (ceiling 48 s; the uncut 38.1 s; the target ~5 s: 21.0 s over) - static 2.8, settle 4.3, drop 2.1, bow 0.9, dropStep 1.4, dropOne 1.3, dropDriftR 1.6, dropDriftL 1.7, drop473 1.6, wWeave 4.2, ground 0.3, flown 0.9, flownElev 1.1, flownRud 0.7, flownElevF 1.0
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+Super Petrel:
+  ok   1. 1788 frames stepped (budget 1790; the uncut certificate 3048)
+  FAIL 1. 78.5 s in node (ceiling 70 s; the uncut 116.6 s; the target ~5 s: 73.5 s over) - static 9.4, settle 7.8, drop 5.0, bow 2.8, dropStep 3.7, dropOne 5.1, dropDriftR 4.2, dropDriftL 3.8, drop473 4.3, wWeave 12.4, ground 5.1, flown 4.0, flownElev 4.5, flownRud 2.6, flownElevF 3.8
+  ok   2. the envelope against the uncut (computed): equal to the bit
+3. the store (node, an in-memory IndexedDB):
+  ok   a miss reads null
+  ok   kept
+  ok   the second page load stamps from the store in 3.3 ms (< 50), the envelope to the bit
+  ok   a flipped value refused (checksum)
+  ok   another version refused
+  ok   another physics refused
+  ok   another member count refused
+  ok   a NaN refused
+  ok   another key refused
+  ok   the good record passes
+  ok   a corrupt record reads null and is deleted
+3. the store (headless Chromium, the bench worker):
+  ok   page 1: a miss, the worker computed it in 11.3 s and the page kept it
+  ok   the worker's certificate is node's (the same key; worst relative difference 2.2e-8, < 1e-6: the two V8s' last bits)
+  ok   page 2: read from the store and stamped in 7.3 ms (< 50), the same envelope
+  ok   a corrupted record is refused and deleted
+  ok   a stale record (another GEN_CERT_V) is refused and deleted
+GATE DMGCERTCOST: FAIL
+(exit code 1)
+=== CERTGATES ===
+  ok   page: the flying plane is judged on the roll-out's fingerprint
+  ok   page: the fleet card draws the certificate line
+GATE CERTGATES: PASS
+
+──────── summary ────────
+DMGCERT   PASS   720.9 s
+DMGCERTCOST FAIL   415.2 s
+CERTGATES PASS    27.0 s
+total           1163.1 s
+wall            1136.2 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-08T06:42:53Z

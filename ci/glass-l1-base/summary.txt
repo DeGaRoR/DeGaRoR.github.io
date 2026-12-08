@@ -1,3 +1,10 @@
+CERTGATES PASS
+DMGCERT PASS
+DMGCERTCOST FAIL  FAIL 1. 42.6 s in node (ceiling 42 s; the uncut 65.6 s; the target ~5 s: 37.6 s over) - static 1.4, settle 6.2, drop 2.5, bow 2.3, dropStep 3.4, dropOne 3.2, dropDriftR 2.1, dropDriftL 2.4, drop473 2.8, wWeave 7.5, ground 0.5, flown 2.1, flownElev 2.6, flownRu
+    GATE DMGCERTCOST (G1890-G1892): the certificate's cost, its envelope against the uncut one, the store
+    FAIL 1. 42.6 s in node (ceiling 42 s; the uncut 65.6 s; the target ~5 s: 37.6 s over) - static 1.4, settle 6.2, drop 2.5, bow 2.3, dropStep 3.4, dropOne 3.2, dropDriftR 2.1, dropDriftL 2.4, drop473 2.8, wWeave 7.5, ground 0.5, flown 2.1, flownElev 2.6, flownRud 1.3, flownElevF 2.5
+    FAIL 1. 78.5 s in node (ceiling 70 s; the uncut 116.6 s; the target ~5 s: 73.5 s over) - static 9.4, settle 7.8, drop 5.0, bow 2.8, dropStep 3.7, dropOne 5.1, dropDriftR 4.2, dropDriftL 3.8, drop473 4.3, wWeave 12.4, ground 5.1, flown 4.0, flownElev 4.5, flownRud 2.6, flownElevF 3.8
+    GATE DMGCERTCOST: FAIL
 DMGCOMPOSITE PASS
 DMGGLASS PASS
 LIGHTWING PASS
