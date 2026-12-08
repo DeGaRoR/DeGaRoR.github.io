@@ -1,0 +1,9 @@
+job: reds-walk-pod
+ref: claude/reds-walks
+sha: 23acba20eb9e8d740338301629b7488abf4c448d
+start: 2026-12-08T03:25:31Z
+nproc: 4
+node: v22.23.5
+NOTE: ref claude/reds-walks is at 23acba20e, not the expected 243cfc18a; ran the live ref.
+cmd: git fetch --unshallow origin || true; git fetch origin master; ABS=$(pwd)/flyDiy/tools/reds_walk; git worktree add --detach ../wt-pod 0b5b23b5a; SEED=4f6ce350c,34caa3c22,2bea6b213,00251b5d2 WALK_OUT=ci/reds-walk-pod/walk_out node flyDiy/tools/reds_walk/digest_walk.js ../wt-pod 0b5b23b5a e27956091 pod -- node $ABS/pod_print.js
+out: claude/ci-results-reds-walk-pod (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
