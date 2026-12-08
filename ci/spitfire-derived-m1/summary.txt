@@ -8,5 +8,5 @@
   GATE LIVERYREACH: PASS
 ## step 5/8: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=LIVERYSTICKERS   [exit 0]
   GATE LIVERYSTICKERS: PASS
-## step 6/8: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=MONOWHEEL   [exit running]
-  NO VERDICT MONOWHEEL (still running)
+## step 6/8: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=MONOWHEEL   [exit 0]
+  GATE MONOWHEEL: PASS

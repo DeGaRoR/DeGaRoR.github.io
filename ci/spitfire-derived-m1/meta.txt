@@ -18,3 +18,4 @@ step 4 exit: 0 16:54:59
 cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=LIVERYSTICKERS
 step 5 exit: 0 16:55:06
 cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=MONOWHEEL
+step 6 exit: 0 17:01:49

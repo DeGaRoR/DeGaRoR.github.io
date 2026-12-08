@@ -99,3 +99,27 @@ BATTERY: PASS
 ##### step 5 exit: 0
 ##### step 6/8: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=MONOWHEEL
 [run_gates] 0/1 jobs done · running MONOWHEEL 30 s
+[run_gates] 0/1 jobs done · running MONOWHEEL 60 s
+[run_gates] 0/1 jobs done · running MONOWHEEL 90 s
+[run_gates] 0/1 jobs done · running MONOWHEEL 120 s
+[run_gates] 0/1 jobs done · running MONOWHEEL 150 s
+[run_gates] 0/1 jobs done · running MONOWHEEL 180 s
+[run_gates] 0/1 jobs done · running MONOWHEEL 210 s
+[run_gates] 0/1 jobs done · running MONOWHEEL 240 s
+[run_gates] 0/1 jobs done · running MONOWHEEL 270 s
+[run_gates] 0/1 jobs done · running MONOWHEEL 300 s
+[run_gates] 0/1 jobs done · running MONOWHEEL 330 s
+[run_gates] 0/1 jobs done · running MONOWHEEL 360 s
+[run_gates] 0/1 jobs done · running MONOWHEEL 390 s
+=== MONOWHEEL ===
+  ok   F leaving the single wheel for a pair brings the pair's half track back (0 -> 0.86), a pair keeps its own
+(400 s)
+GATE MONOWHEEL: PASS
+
+──────── summary ────────
+MONOWHEEL PASS   401.2 s
+total            401.2 s
+wall             401.2 s  (jobs 2)
+
+BATTERY: PASS
+##### step 6 exit: 0
