@@ -1,0 +1,14 @@
+=== CMD 2026-12-08T19:11:23Z: bash scratch/planes-fleet/run.sh cmp
+== archetype (designBake): mass 324.1 kg  fus.material aluTube  boom undefined rod undefined rodWall undefined  cage rodD 0.12 planeScale 0.745 engMount 1
+   rod record: mat aluTube r 44.7 mm  EI 23199  root ring [10,11,9,8]  Mu(aluTube) ~3653 N.m
+   engine nodes [46,47] hub y 1.849 -> -0.002  first break: step 23 a fus member broke {"beam":62,"cls":"fus","t":0.39975124378108556,"seam":null,"grp":-1,"how":"root-bend"}
+== builds/chinook_2026-09-21_corrected.json: mass 385.3 kg  fus.material aluTube  boom undefined rod undefined rodWall undefined  cage rodD 0.15 planeScale 0.745 engMount 1
+   rod record: mat aluTube r 55.9 mm  EI 45311  root ring [10,11,9,8]  Mu(aluTube) ~5708 N.m
+   engine nodes [50,51] hub y 1.391 -> 1.138  first break: none
+== builds/player/chinook_modified_2026-12-04.json: mass 385.3 kg  fus.material aluTube  boom undefined rod undefined rodWall undefined  cage rodD 0.15 planeScale 0.745 engMount 1
+   rod record: mat aluTube r 55.9 mm  EI 45311  root ring [10,11,9,8]  Mu(aluTube) ~5708 N.m
+   engine nodes [50,51] hub y 1.391 -> 1.138  first break: none
+== builds/player/chinook_stol_2026-12-04.json: mass 355.5 kg  fus.material aluTube  boom undefined rod undefined rodWall undefined  cage rodD 0.15 planeScale 0.745 engMount 1
+   rod record: mat aluTube r 55.9 mm  EI 45311  root ring [10,11,9,8]  Mu(aluTube) ~5708 N.m
+   engine nodes [50,51] hub y 1.824 -> 1.367  first break: none
+=== CMD exit=0 2026-12-08T19:12:03Z

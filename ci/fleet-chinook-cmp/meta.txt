@@ -1,0 +1,9 @@
+job fleet-chinook-cmp
+ref dec8f5c254e3b04828b76ea5ac235eb04723609f -> dec8f5c254e3b04828b76ea5ac235eb04723609f
+start 2026-12-08T19:11:23Z
+nproc 4
+build 0
+cwd /workspace/wt-job-fleet-chinook-cmp
+cmd:
+bash scratch/planes-fleet/run.sh cmp
+end 2026-12-08T19:12:03Z
