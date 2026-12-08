@@ -121,7 +121,7 @@ yes(/cmd: 'place'[^\n]*turn: \+o\.turn/.test(read('src/viewer/sim_link.js')), 't
   yes(/case 'place': \{ const cg = H \? SH\.simHostPlace\(H\.sim, m, CORE\)/.test(SH), 'the worker hands its CORE to the placement');
   yes(/cmd: 'place'[^\n]*pose: o\.pose \|\| null/.test(read('src/viewer/sim_link.js')), 'the worker\'s link passes `pose` on');
   const m0 = app.indexOf('function sceneMoor()'), m1 = app.indexOf('\n  }\n', m0), moor = m0 >= 0 ? app.slice(m0, m1) : '';
-  yes(moor && /scenePlace\(\{ pose: P0 \}\)/.test(moor) && /scenePlace\(\{ pose: \{ hdg/.test(moor) && !/turn/.test(moor.replace(/\/\/[^\n]*/g, '')),
+  yes(moor && /scenePlace\(\{ pose: P0 \}\)/.test(moor) && /scenePlace\(\{ pose: \{ hdg/.test(moor) && !/\bturn\b/.test(moor.replace(/\/\/[^\n]*/g, '')),
     'the dock scene moors by pose twice (to measure the reach, then alongside) and never turns a live aeroplane');
 }
 
