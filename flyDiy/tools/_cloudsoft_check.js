@@ -77,13 +77,19 @@ for (const k of want) if (!CASES[k]) { ok(false, 'no case "' + k + '" (cases: ' 
       let flew = true;
       try { await rig.fly(); } catch (e) { flew = false; ok(false, tag + '4 the boot and fly(): ' + String(e && e.message || e).slice(0, 300) + ' - ' + JSON.stringify(await rig.why()).slice(0, 600)); }
       if (flew) ok(true, tag + '4 the boot and fly(): flying, the AA rendering');
+      const TGT = "(() => { const A = window.FLYDIY_AA, t = A && A.target && A.target(); return { tier: A && A.tier ? A.tier() : null, mark: window.__CS_MARK || 0, rt: t ? { samples: t.samples, depth: !!t.depthTexture, w: t.width, h: t.height } : null }; })()";
+      let pre = null;
       if (flew && C.live) {   // the graphics menu's rows, set live as the player sets them, then a few frames for the new target
+        // (* Perf Lead 8 Dec) the tier read BEFORE the set must differ from after (else the switch was never exercised), and a
+        // mark on the page must survive the set (a row that reloads the page would otherwise pass on a fresh boot, unseen)
+        await rig.J('(window.__CS_MARK = 1)'); pre = await rig.J(TGT);
         for (const kk in C.live) console.log('  .    ' + tag + 'GFX.set(' + kk + ', ' + C.live[kk] + '): ' + JSON.stringify(await rig.J("(() => { const S = window.GFX.set(" + JSON.stringify(kk) + ", " + JSON.stringify(C.live[kk]) + "); return S ? S[" + JSON.stringify(kk) + "] : null; })()")));
         await rig.frames(3);
       }
-      const tgt = await rig.J("(() => { const A = window.FLYDIY_AA, t = A && A.target && A.target(); return { tier: A && A.tier ? A.tier() : null, rt: t ? { samples: t.samples, depth: !!t.depthTexture, w: t.width, h: t.height } : null }; })()");
-      ok(!!tgt && !!tgt.rt && tgt.rt.samples === 0 && tgt.rt.depth && (!C.live || !C.live.aa || tgt.tier === C.live.aa),
-        tag + '5 the scene target at zero samples with a depth texture' + (C.live && C.live.aa ? ', the AA tier ' + C.live.aa : '') + ' (' + JSON.stringify(tgt) + ')');
+      const tgt = await rig.J(TGT);
+      const sw = !C.live || !C.live.aa || (!!pre && pre.tier !== C.live.aa && tgt.tier === C.live.aa && tgt.mark === 1);
+      ok(!!tgt && !!tgt.rt && tgt.rt.samples === 0 && tgt.rt.depth && sw,
+        tag + '5 the scene target at zero samples with a depth texture' + (C.live && C.live.aa ? ', the AA tier switched ' + (pre && pre.tier) + ' -> ' + C.live.aa + ' live, the page not reloaded' : '') + ' (before ' + JSON.stringify(pre) + ', after ' + JSON.stringify(tgt) + ')');
       const st = () => rig.J("(() => { const C = window.CLOUDS; return C ? { active: !!C.active, ready: !!C.ready, copies: C.stats.depthCopies || 0, err: C.stats.depthCopyErr || 0, rebind: C.stats.depthRebind || 0, dc: C.S.depthCopy } : null; })()");
       const a = await st();
       if (flew) for (let i = 0; i < N; i++) await rig.frames(1);   // one frame a call: a software frame can take seconds, a call has 150 s
