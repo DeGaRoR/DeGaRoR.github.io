@@ -1,3 +1,6 @@
+RESULT: master 58785f053 THROWS TOO - the same AssertionError at _scenerylights_check.js:2:336, exit 1, on both refs. NO VERDICT on either.
+WORKER'S READING (from the source, not a gate output): line 2 asserts a>0&&b>a, where a = src/viewer/app.js.indexOf('  function worldViewWarmDraw() {'). On master app.js:17328 reads '  function worldViewWarmDraw(dress) {', so a = -1. git log -S names 0b53562c4 ('lab: garage first ...') as the last commit to add/remove the exact text '  function worldViewWarmDraw() {'.
+
 SCENERYLIGHTS direct runs (node _scenerylights_check.js, cwd flyDiy/tools as run_gates runs it). FULL output of both:
 ===== CMD 1/2 2026-12-08T12:06:42Z: echo '### origin/master 58785f053'; cd flyDiy/tools && node _scenerylights_check.js; echo "### exit $?"
 ### origin/master 58785f053
