@@ -1,0 +1,5 @@
+=== node flyDiy/tools/build.js
+tools/flight_core.js (5170.4 KB), index.html (20441.0 KB), dev.html (151.0 KB), career_core.04abe504.js (679.7 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build d80d4eb7f370 (487 named inputs), 2201 ms
+=== build exit=0
+=== CMD 2026-12-08T07:34:17Z: mkdir -p ci/pilot-probes-2 && cd flyDiy && (node tools/_pp_roll.js tools/fixtures/test_copies/pc6_skis.json HOME mt_strip expert 8 > ../ci/pilot-probes-2/pc6_packed.log 2>&1; node tools/_pp_roll.js builds/cub_2026-09-20_corrected.json HOME tw_ski bush > ../ci/pilot-probes-2/megan.log 2>&1; node tools/_pp_roll.js builds/cub_2026-09-20_corrected.json HOME tw_ski club > ../ci/pilot-probes-2/brian.log 2>&1)
+=== CMD exit=0 2026-12-08T07:50:23Z

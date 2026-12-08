@@ -1,0 +1,9 @@
+job pilot-probes-2
+ref 66594bb10 -> 66594bb1098610dbce731297e8db718cae8f732a
+start 2026-12-08T07:34:15Z
+nproc 4
+build 1
+cwd /workspace/wt-job-pilot-probes-2
+cmd:
+mkdir -p ci/pilot-probes-2 && cd flyDiy && (node tools/_pp_roll.js tools/fixtures/test_copies/pc6_skis.json HOME mt_strip expert 8 > ../ci/pilot-probes-2/pc6_packed.log 2>&1; node tools/_pp_roll.js builds/cub_2026-09-20_corrected.json HOME tw_ski bush > ../ci/pilot-probes-2/megan.log 2>&1; node tools/_pp_roll.js builds/cub_2026-09-20_corrected.json HOME tw_ski club > ../ci/pilot-probes-2/brian.log 2>&1)
+end 2026-12-08T07:50:23Z

@@ -1,0 +1,48 @@
+== pc6_packed.log (tail)
+T 545.0 ROLLOUT s 212.0 c 5.65 err 6.5 hag 3.0 V 5.7 ias - thr 0.00 T -4 dr 0.61 br 0.48 brD 0.00 de 0.35 tw [0,0] twA 17 ski 1 st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling out","conds":[{"what":"grou
+T 545.1 ROLLOUT s 212.5 c 5.79 err 7.2 hag 2.9 V 5.6 ias - thr 0.00 T -4 dr 0.62 br 0.50 brD 0.00 de 0.35 tw [0,0] twA 18 ski 1 st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling out","conds":[{"what":"grou
+T 545.2 ROLLOUT s 213.1 c 5.94 err 7.8 hag 2.7 V 5.6 ias - thr 0.00 T -4 dr 0.63 br 0.53 brD 0.00 de 0.35 tw [0,0] twA 18 ski 1 st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling out","conds":[{"what":"grou
+T 545.3 ROLLOUT s 213.6 c 6.09 err 7.6 hag 2.8 V 5.5 ias - thr 0.00 T -4 dr 0.59 br 0.55 brD 0.00 de 0.35 tw [0,0] twA 17 ski 1 st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling out","conds":[{"what":"grou
+T 545.4 ROLLOUT s 214.1 c 6.24 err 7.7 hag 2.9 V 5.4 ias - thr 0.00 T -4 dr 0.60 br 0.58 brD 0.00 de 0.35 tw [0,0] twA 17 ski 1 st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling out","conds":[{"what":"grou
+T 545.5 ROLLOUT s 214.7 c 6.39 err 8.2 hag 2.9 V 5.4 ias - thr 0.00 T -4 dr 0.61 br 0.60 brD 0.00 de 0.35 tw [0,0] twA 18 ski 1 st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling out","conds":[{"what":"grou
+T 545.6 ROLLOUT s 215.2 c 6.55 err 8.4 hag 2.8 V 5.4 ias - thr 0.00 T -5 dr 0.63 br 0.62 brD 0.00 de 0.35 tw [0,0] twA 18 ski 1 st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling out","conds":[{"what":"grou
+T 545.7 ROLLOUT s 215.7 c 6.72 err 8.4 hag 2.8 V 5.2 ias - thr 0.00 T -3 dr 0.59 br 0.65 brD 0.00 de 0.35 tw [0,0] twA 17 ski 1 st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling out","conds":[{"what":"grou
+T 545.8 ROLLOUT s 216.2 c 6.87 err 8.3 hag 3.0 V 5.2 ias - thr 0.00 T -3 dr 0.59 br 0.51 brD 0.00 de 0.35 tw [0,0] twA 17 ski 1 st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling out","conds":[{"what":"grou
+T 545.9 ROLLOUT s 216.7 c 7.03 err 8.7 hag 3.1 V 5.1 ias - thr 0.00 T -3 dr 0.59 br 0.53 brD 0.00 de 0.35 tw [0,0] twA 17 ski 1 st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling out","conds":[{"what":"grou
+T 546.0 ROLLOUT s 217.1 c 7.20 err 8.1 hag 3.1 V 5.1 ias - thr 0.00 T -4 dr 0.60 br 0.56 brD 0.00 de 0.35 tw [0,0] twA 17 ski 1 st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling out","conds":[{"what":"grou
+T 546.1 ROLLOUT s 217.6 c 7.36 err 8.7 hag 3.1 V 5.1 ias - thr 0.00 T -4 dr 0.62 br 0.58 brD 0.00 de 0.35 tw [0,0] twA 18 ski 1 st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling out","conds":[{"what":"grou
+T 546.2 ROLLOUT s 218.1 c 7.53 err 8.8 hag 2.9 V 5.1 ias - thr 0.00 T -5 dr 0.63 br 0.61 brD 0.00 de 0.35 tw [0,0] twA 18 ski 1 st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling out","conds":[{"what":"grou
+T 546.3 ROLLOUT s 218.6 c 7.70 err 8.1 hag 2.8 V 4.9 ias - thr 0.00 T -3 dr 0.73 br 0.41 brD 0.00 de 0.35 tw [0,0] twA 21 ski 1 st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling out","conds":[{"what":"grou
+OVER 546.4 broke up: the fuselage parted (TPB off the core)
+== megan.log (tail)
+T 448.3 ROLLOUT s -39.4 c 4.25 err 13.9 hag 1.1 V 5.1 ias - thr 1.00 T 1096 dr 0.65 br 0.00 brD 0.00 de 0.30 tw [0,0] twA 25 ski - st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling up to the top of the strip"
+T 448.4 ROLLOUT s -38.9 c 4.43 err 11.3 hag 1.1 V 5.1 ias - thr 1.00 T 1096 dr 0.65 br 0.00 brD 0.00 de 0.30 tw [0,0] twA 25 ski - st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling up to the top of the strip"
+T 448.5 ROLLOUT s -38.5 c 4.60 err 8.8 hag 1.1 V 5.2 ias - thr 1.00 T 1096 dr 0.65 br 0.00 brD 0.00 de 0.30 tw [0,0] twA 25 ski - st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling up to the top of the strip"
+T 448.6 ROLLOUT s -38.0 c 4.75 err 6.4 hag 1.1 V 5.2 ias - thr 1.00 T 1096 dr 0.65 br 0.00 brD 0.00 de 0.30 tw [0,0] twA 26 ski - st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling up to the top of the strip"
+T 448.7 ROLLOUT s -37.5 c 4.87 err 3.6 hag 1.1 V 5.2 ias - thr 1.00 T 1096 dr 0.60 br 0.00 brD 0.00 de 0.30 tw [0,0] twA 25 ski - st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling up to the top of the strip"
+T 448.8 ROLLOUT s -36.9 c 4.98 err 0.9 hag 1.1 V 5.2 ias - thr 1.00 T 1096 dr 0.47 br 0.00 brD 0.00 de 0.30 tw [0,0] twA 22 ski - st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling up to the top of the strip"
+T 448.9 ROLLOUT s -36.4 c 5.05 err -2.4 hag 1.1 V 5.3 ias - thr 1.00 T 1096 dr 0.33 br 0.00 brD 0.00 de 0.30 tw [0,0] twA 18 ski - st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling up to the top of the strip"
+T 449.0 ROLLOUT s -35.9 c 5.10 err -5.6 hag 1.1 V 5.3 ias - thr 1.00 T 1096 dr 0.19 br 0.00 brD 0.00 de 0.30 tw [0,0] twA 14 ski - st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling up to the top of the strip"
+T 449.1 ROLLOUT s -35.4 c 5.12 err -8.8 hag 1.1 V 5.3 ias - thr 1.00 T 1096 dr 0.05 br 0.00 brD 0.00 de 0.30 tw [0,0] twA 10 ski - st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling up to the top of the strip"
+T 449.2 ROLLOUT s -34.9 c 5.10 err -12.5 hag 1.1 V 5.2 ias - thr 1.00 T 1096 dr -0.09 br 0.00 brD 0.00 de 0.30 tw [0,0] twA 5 ski - st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling up to the top of the strip"
+T 449.3 ROLLOUT s -34.3 c 5.04 err -15.6 hag 1.1 V 5.2 ias - thr 1.00 T 1096 dr -0.23 br 0.00 brD -0.06 de 0.30 tw [0,0] twA 2 ski - st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling up to the top of the strip"
+T 449.4 ROLLOUT s -33.8 c 4.95 err -18.6 hag 1.1 V 5.1 ias - thr 1.00 T 1096 dr -0.37 br 0.00 brD -0.27 de 0.30 tw [0,0] twA -4 ski - st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling up to the top of the strip"
+SAY 449.5 slope-parked the nose swung off the roll - stopped on the brakes 118 m short of the top
+PH 449.5 ROLLOUT -> STOPPED
+STOPPED at s -33.4 c 4.84
+== brian.log (tail)
+T 446.0 ROLLOUT s -50.1 c -0.09 err 21.0 hag 1.2 V 8.0 ias - thr 0.00 T -5 dr 0.75 br 0.30 brD 0.00 de 0.35 tw [0,0] twA 21 ski - st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling out","conds":[{"what":"grou
+T 446.1 ROLLOUT s -49.4 c 0.19 err 21.9 hag 1.2 V 7.7 ias - thr 0.00 T -5 dr 0.74 br 0.32 brD 0.00 de 0.35 tw [0,0] twA 20 ski - st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling out","conds":[{"what":"grou
+T 446.2 ROLLOUT s -48.7 c 0.47 err 22.4 hag 1.1 V 7.4 ias - thr 0.00 T -5 dr 0.73 br 0.35 brD 0.00 de 0.35 tw [0,0] twA 18 ski - st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling out","conds":[{"what":"grou
+T 446.3 ROLLOUT s -48.0 c 0.74 err 23.1 hag 1.2 V 7.1 ias - thr 0.00 T -4 dr 0.72 br 0.37 brD 0.00 de 0.35 tw [0,0] twA 20 ski - st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling out","conds":[{"what":"grou
+T 446.4 ROLLOUT s -47.4 c 1.01 err 23.9 hag 1.1 V 6.8 ias - thr 0.00 T -4 dr 0.71 br 0.40 brD 0.00 de 0.35 tw [0,0] twA 20 ski - st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling out","conds":[{"what":"grou
+T 446.5 ROLLOUT s -46.8 c 1.28 err 23.6 hag 1.1 V 6.5 ias - thr 0.00 T -4 dr 0.70 br 0.42 brD 0.00 de 0.35 tw [0,0] twA 15 ski - st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling out","conds":[{"what":"grou
+T 446.6 ROLLOUT s -46.2 c 1.54 err 23.7 hag 1.1 V 6.2 ias - thr 0.00 T -3 dr 0.69 br 0.44 brD 0.00 de 0.35 tw [0,0] twA 20 ski - st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling out","conds":[{"what":"grou
+T 446.7 ROLLOUT s -45.6 c 1.79 err 24.3 hag 1.1 V 5.9 ias - thr 0.00 T -3 dr 0.68 br 0.47 brD 0.00 de 0.35 tw [0,0] twA 19 ski - st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling out","conds":[{"what":"grou
+T 446.8 ROLLOUT s -45.1 c 2.03 err 23.2 hag 1.1 V 5.5 ias - thr 0.00 T -3 dr 0.67 br 0.49 brD 0.00 de 0.35 tw [0,0] twA 16 ski - st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling out","conds":[{"what":"grou
+T 446.9 ROLLOUT s -44.6 c 2.26 err 22.5 hag 1.1 V 5.2 ias - thr 0.00 T -2 dr 0.65 br 0.52 brD 0.00 de 0.35 tw [0,0] twA 17 ski - st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling out","conds":[{"what":"grou
+SAY 447.0 slope rolling up a 12.7 % grade - power on to the top, 130 m
+SAY 447.0 slope-parked the nose swung off the roll - stopped on the brakes 130 m short of the top
+PH 447.0 ROLLOUT -> STOPPED
+T 447.0 STOPPED s -44.2 c 2.47 err 22.5 hag 1.1 V 4.8 ias - thr 0.00 T -2 dr 0.64 br 1.00 brD 0.00 de 0.35 tw [0,0] twA 18 ski - st {"phase":"ROLLOUT","label":"ROLLOUT","goal":"rolling out","conds":[{"what":"grou
+STOPPED at s -44.2 c 2.47
