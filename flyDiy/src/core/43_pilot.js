@@ -561,8 +561,11 @@ function makePilot(sim, def, world, opts) {
   // WS-135: a tailwheel rod boom on a box (61_gen_frame's attAft rule: not a hung pod) eases its taxi curvature feed-forward (TAXI)
   const rodBoom = !trike && !!(def.spec && def.spec.fuselage && def.spec.fuselage.boom === 'rod' && !def.spec.fuselage.hang);
   // WS-175: the taxi rudder's rate term only where the weave is - a taildragger past taxiTWref (0.40) of static thrust
-  // over its weight (the Spitfire 0.60); on the C172 / the stock build it read 108 / 40 reversals a minute (PILOTACT, 20)
-  const SV = makeServos(sim, def, { pilot: 'pilot', now: () => ap.t, trike, rotateTD, TW, taxiTd: !trike && STATIC_TW > (A.taxiTWref ?? 0.40), features: {
+  // over its weight (the Spitfire 0.60); on the C172 / the stock build it read 108 / 40 reversals a minute (PILOTACT, 20).
+  // Not on a rod boom (the ultralight ul1, 0.58): its rudder's rate twists the boom - the stab rolled 2.70 deg against
+  // the mains in TAKEOFF's 2 m/s cross (P6, 2.5; WS-135 eased its taxi feed-forward for the same twist)
+  const TAXI_HI = !trike && STATIC_TW > (A.taxiTWref ?? 0.40) && !rodBoom;
+  const SV = makeServos(sim, def, { pilot: 'pilot', now: () => ap.t, trike, rotateTD, TW, taxiTd: TAXI_HI, features: {
     trimCalm: true, groundP1D: true, xwBank: true, water: true, porpoise: true,
     // G396.2 / G970: on the step the stick comes all the way back, through LIFTOFF
     deTop: (onG) => (sim.hydro && (onG > 0 || ap.phase === 'LIFTOFF')) ? (A.deWater ?? 0.70) : (rotPull && ap.phase === 'ROLL') ? (A.deRotateFull ?? 0.70)
@@ -844,6 +847,7 @@ function makePilot(sim, def, world, opts) {
   //   'same'    the To it already has; 'none' nothing to go to
   ap.nextTo = null;
   let replanReq = false, replanning = false;
+  const TW_CATCH_PH = new Set(['DEPART', 'TAXI', 'LINEUP', 'STOP', 'HOLD']);   // WS-175: where the catch works (twCatch)
   const DEST_KEPT = ['DEPART', 'TAXI', 'LINEUP', 'STOP', 'HOLD', 'ROLL', 'ABORT', 'LIFTOFF', 'PUTDOWN', 'CLIMB', 'GOAROUND', 'BOX'];
   const DEST_REPLAN = ['CROSSWIND', 'DOWNWIND', 'BASE', 'ENROUTE', 'INBOUND', 'FINAL', 'ROUTE', 'LOITER'];   // G2120: off the drawn route too
   ap.setDest = (to) => {
@@ -3797,7 +3801,12 @@ function makePilot(sim, def, world, opts) {
     // the fork (the toe brakes keep the follower's demand, the TAXI law's castoring brake); once caught the follower's
     // rudder takes it back through its own lag. Not in a pivot (BX: it castors on purpose), not a lockable unlocked
     const twCatch = () => {
-      if (!(TWK === 1 || TW5) || onG <= 0 || BX.on || c.twLock === 0) return;
+      // (the Scott wheel's catch only where the weave is, TAXI_HI: a light taildragger's wheel re-engages by itself, and
+      //  a rudder held to its wobbling fork chattered - the stock build 34 taxi rudder reversals a minute, PILOTACT 20)
+      if (!((TWK === 1 && TAXI_HI) || TW5) || onG <= 0 || BX.on || c.twLock === 0) return;
+      // (only taxiing - the take-off and landing rolls keep the rudder the follower's: there the rudder is the yaw's
+      //  lever, the wheel's 7 deg of play a detail, and a rudder held to a castoring fork swung the Cub's roll-out)
+      if (!TW_CATCH_PH.has(ap.phase) || Vg > (A.twCatchV ?? 6)) return;
       const tws = sim.out && sim.out.twState, twa = sim.out && sim.out.twAng, ts = def.params.twSteer;
       if (!tws || !twa || tws[0] !== 1 || !(Math.abs(twa[0]) <= ts)) return;
       c.dr = Math.max(-1, Math.min(1, twa[0] / ts));
