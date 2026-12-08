@@ -5125,7 +5125,7 @@ function rockScatter(base, n, r, keys, opt) {
   for (let i = 0; i < N; i++) {
     const a = rnd() * Math.PI * 2, d = R * Math.sqrt(rnd()), k = keys && keys.length ? keys[Math.floor(rnd() * keys.length)] : base.key;
     const sz = +((+base.size || 1) * (0.6 + 0.7 * rnd())).toFixed(3), yaw = +(rnd() * Math.PI * 2).toFixed(4);
-    const e = { kind: 'tree', key: k, x: +(base.x + Math.cos(a) * d).toFixed(2), z: +(base.z + Math.sin(a) * d).toFixed(2), size: sz, yaw };
+    const e = { kind: 'tree', key: k, x: +(base.x + CORE_MATH.cos(a) * d).toFixed(2), z: +(base.z + CORE_MATH.sin(a) * d).toFixed(2), size: sz, yaw };
     if (+base.sink > 0) e.sink = +base.sink;
     if (lean) e.tilt = [+((rnd() - 0.5) * 0.3).toFixed(4), +((rnd() - 0.5) * 0.3).toFixed(4)];
     out.push(e);
