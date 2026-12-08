@@ -1,3 +1,10 @@
 ## step 1/6: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=BATTPLACE   [exit 1]
     FAIL  C172 on the plate (ring 0) {"st":0,"y":0.45,"x":0.3}: the drawn battBox's centre is within 2 cm of the billed one - across the section 0.0 cm, fore/aft 37.2 cm (half its depth 3.9 cm); drawn [-0.372, 0.502, 0.136], billed [0.000, 0.502, 0.136]
   GATE BATTPLACE: FAIL (1: C172 on the plate (ring 0) {"st":0,"y":0.45,"x":0.3}: the drawn battBox's centre is within 2 cm of the billed one)
+## step 2/6: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=JOINPARITY   [exit 1]
+  FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.613/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484924056771908 vs 8.477218907026227  [chain computed]
+  FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+  FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+  FAIL no tool flies a validated build raw: _beta_check.js, _garagetaps_check.js, _muddeposit_check.js, _precise_check.js, _qscut_check.js, _tutorlock_check.js, _unify_check.js, large_hangar_shot.js, large_hangar_store_shot.js
+  FAIL metal Cessna, battery placed by hand {"st":0.45,"y":0.5,"x":0.4}: node = page: n 117/117 nb 495/495 mass 1073.113/1065.303 kg, worst 2.08e-1 - FIRST: node 0 (S0BL).m 4.989410777529564 vs 4.981733003089209, carried {"st":0.45,"y":0.5,"x":0.4}, billed on ring 3 (aft fuselage)
+  GATE JOINPARITY: 5 FAIL
