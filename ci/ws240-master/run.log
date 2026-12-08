@@ -657,3 +657,15 @@ wall               2.0 s  (jobs 2)
 
 BATTERY: PASS
 ##### step 9 exit: 0
+##### step 10/17: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=GROUNDBOX
+=== GROUNDBOX ===
+11 checks (a large box: 7128 moved, 7472 normals of 66049)
+GATE GROUNDBOX: PASS
+
+──────── summary ────────
+GROUNDBOX PASS     0.2 s
+total              0.2 s
+wall               0.2 s  (jobs 2)
+
+BATTERY: PASS
+##### step 10 exit: 0
