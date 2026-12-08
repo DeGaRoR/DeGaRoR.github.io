@@ -56,6 +56,10 @@ GATE GROUNDLIB: PASS
 GATE GROUNDBOX: PASS
 === CMD 2026-12-08T16:06:20Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=GROUNDQUERY ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
 GATE GROUNDQUERY: PASS
+=== CMD 2026-12-08T16:06:28Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PILOT ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
+GATE PILOT: PASS
+GATE PILOT: PASS
+GATE PILOT: PASS
 
 # parsed table (ID STATUS | first failing line)
 BRAKES PASS
@@ -72,6 +76,7 @@ REALBAND FAIL | FAIL dc3r moved, the core changed (3fce445188586285 -> 97dda72e2
 GROUNDLIB PASS
 GROUNDBOX PASS
 GROUNDQUERY PASS
+PILOT PASS
 BATTERY: PASS
 === CMD exit=0 2026-12-08T14:09:04Z
 BATTERY: PASS
@@ -98,4 +103,6 @@ BATTERY: PASS
 === CMD exit=0 2026-12-08T16:06:16Z
 BATTERY: PASS
 === CMD exit=0 2026-12-08T16:06:20Z
+BATTERY: PASS
+=== CMD exit=0 2026-12-08T16:06:28Z
 BATTERY: PASS
