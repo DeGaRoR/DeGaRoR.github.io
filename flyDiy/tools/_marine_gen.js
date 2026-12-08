@@ -442,12 +442,9 @@ function fender(bags, x, z, o, yTop, h, r, rnd, yd) {
   lathe(B, cx, cz, yc, prof, 8, { u0: rnd() * 2 });
   lathe(B, cx, cz, yc + R * 0.97, [[0, 0.34 * R], [0.06, 0.24 * R]], 6, { capTop: true });   // the eye tube
   wearRound(B, v0, cx, cz, yc - R, yc + R, rnd, { rub: [-o[0], -o[1]], kLo: 0.5, weed: 0.35 });
-  // the line: a loop through the eye, up and over the deck's edge, flat on the boards to where it is made fast
-  const deck = yd === undefined ? yTop + 0.02 : yd, ex = x - o[0] * 0.03, ez = z - o[1] * 0.03, er = 0.03, ty = yc + R * 0.97 + 0.05;
-  for (let i = 0; i < 3; i++) {
-    const a0 = Math.PI * (0.1 + 0.8 * i / 3), a1 = Math.PI * (0.1 + 0.8 * (i + 1) / 3);
-    beam(bags.beam, [cx - o[1] * er * Math.cos(a0), ty + er * Math.sin(a0), cz + o[0] * er * Math.cos(a0)], [cx - o[1] * er * Math.cos(a1), ty + er * Math.sin(a1), cz + o[0] * er * Math.cos(a1)], 0.01, 0.01, [o[0], 0, o[1]], 0, {});
-  }
+  // the line: out of the eye, up and over the deck's edge, flat on the boards to where it is made fast (no loop drawn:
+  // Perf Lead 8 Dec - the thin parts go first, a loop is not seen past a few metres)
+  const deck = yd === undefined ? yTop + 0.02 : yd, ex = x - o[0] * 0.03, ez = z - o[1] * 0.03, er = 0, ty = yc + R * 0.97 + 0.06;
   beam(bags.beam, [cx, ty + er, cz], [ex, deck + 0.012, ez], 0.01, 0.01, [0, 1, 0], 0, {});
   beam(bags.beam, [ex, deck + 0.012, ez], [ex - o[0] * 0.22, deck + 0.01, ez - o[1] * 0.22], 0.01, 0.008, [0, 1, 0], 0, {});
   hitRod('fender', [cx, yc - R, cz], [cx, ty + er, cz], R);
@@ -465,12 +462,12 @@ function floatBuoy(bags, x, z, wy, r, rnd, tie) {
   lathe(B, x, z, yc + r * 0.97, [[0, 0.2 * r], [0.06, 0.17 * r]], 6, { capTop: true });   // the moulded boss on top
   wearRound(B, v0, x, z, yc - r, yc + r, rnd, { kLo: 0.45, weed: 0.42 });
   // the galvanised eye (an upright ring) and the shackle the line takes
-  const ty = yc + r * 0.97 + 0.06, er = 0.045, n = 6;
+  const ty = yc + r * 0.97 + 0.06, er = 0.045, n = 4;
   for (let i = 0; i < n; i++) {
     const a0 = Math.PI * i / n * 2, a1 = Math.PI * (i + 1) / n * 2;
     beam(bags.steel, [x + er * Math.cos(a0), ty + er + er * Math.sin(a0), z], [x + er * Math.cos(a1), ty + er + er * Math.sin(a1), z], 0.009, 0.009, [0, 0, 1], 0, {});
   }
-  if (tie) rope(bags.beam, [x, ty + er * 2, z], tie, 0.12, 4);
+  if (tie) rope(bags.beam, [x, ty + er * 2, z], tie, 0.12, 3);
   hitRod('buoy', [x, yc - r, z], [x, ty + er * 2, z], r);
 }
 // A LINE that hangs: a -> b in n pieces, sagging `sag` at its middle

@@ -106,7 +106,7 @@ console.log('2 THE COST');
 const tot = { before: 0, lod0: 0, lod1: 0 };
 const J = JSON.parse(fs.readFileSync(path.join(T, 'fixtures/island_jolene.json'), 'utf8'));
 const placed = [];
-J.layers.sites.forEach(st => (st.items || []).forEach(it => { const n = String(it.key).replace('marine/', ''); if (CAP0[n]) placed.push([st.id, n, it.P || {}]); }));
+J.layers.sites.forEach(st => (st.items || []).forEach(it => { const n = String(it.key).replace('marine/', ''); if (CAP0[n]) { const a = st.at || { x: 0, z: 0, yaw: 0 }, c = Math.cos(a.yaw || 0), sn = Math.sin(a.yaw || 0); placed.push([st.id, n, it.P || {}, a.x + (it.x || 0) * c + (it.z || 0) * sn, a.z - (it.x || 0) * sn + (it.z || 0) * c]); } }));
 for (const id in PINS) {
   const pin = PINS[id], P = mk(pin.preset, pin.P), b0 = M.build(P, 0), b1 = M.build(P, 1);
   const bags = Object.keys(b0.stats.per).filter(k => b0.stats.per[k] > 0), bags1 = Object.keys(b1.stats.per).filter(k => b1.stats.per[k] > 0);
@@ -120,10 +120,20 @@ for (const id in PINS) {
   check(b0.stats.tris <= CAP0[pin.preset], id + ': lod 0 within its cap', b0.stats.tris + ' <= ' + CAP0[pin.preset] + ', was ' + pin.tris0);
   check(b1.stats.tris <= pin.tris0, id + ': lod 1 no heavier than the old pier', b1.stats.tris + ' <= ' + pin.tris0);
 }
-for (const [sid, n, ov] of placed) {
-  const P = mk(n, ov), was = M.build(Object.assign({}, P, { pro: 0 }), 0).stats.tris;
-  tot.before += was; tot.lod0 += M.build(P, 0).stats.tris; tot.lod1 += M.build(P, 1).stats.tris;
+const near0 = [];
+for (const [sid, n, ov, wx, wz] of placed) {
+  const P = mk(n, ov), was = M.build(Object.assign({}, P, { pro: 0 }), 0).stats.tris, t0 = M.build(P, 0).stats.tris;
+  tot.before += was; tot.lod0 += t0; tot.lod1 += M.build(P, 1).stats.tris;
+  near0.push({ sid, n, x: wx, z: wz, t0 });
 }
+// FROM A REAL EYE (Perf Lead 8 Dec: '461k all at lod 0 never happens - what matters is how many are at lod 0 at once').
+// An item leaves lod 0 where its radius stands HLOD.swapPx (48) pixels tall, clamped to LOD_E = [60, 600] m
+// (render_premises.js); every pier and float is big enough to sit on the 600 m clamp. So: the lod-0 tris of every
+// pier and float within 600 m of each one's centre, summed - the busiest stand on the island; under ~150k.
+const EDGE0 = 600, SPOT0 = 150000;
+let worst = { t: 0, at: '' };
+for (const a of near0) { let t = 0; const who = []; for (const b of near0) if (Math.hypot(a.x - b.x, a.z - b.z) <= EDGE0) { t += b.t0; who.push(b.sid); } if (t > worst.t) worst = { t, at: a.sid + ' (' + a.n + '): ' + who.join(' ') }; }
+check(worst.t <= SPOT0, 'the busiest stand: the lod-0 piers and floats within ' + EDGE0 + ' m under ' + SPOT0, worst.t + ' at ' + worst.at);
 check(placed.length >= 20, 'the island\'s piers and floats', placed.length + ' placed: ' + tot.before + ' tris before, ' + tot.lod0 + ' near (lod 0), ' + tot.lod1 + ' far (lod 1)');
 check(tot.lod1 <= tot.before, 'the far island no heavier than before', tot.lod1 + ' <= ' + tot.before);
 
