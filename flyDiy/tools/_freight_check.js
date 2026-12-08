@@ -450,8 +450,12 @@ function run(mut) {
     ok(over.ok && over.row.on === 'crate', 'the drum stands on the crate (the crate is stackable)' + (over.why ? ': ' + over.why : ''));
     const low = M.freightLoadTarget(c172, Object.assign({}, sC, { placed: sC.placed.filter(p => p.id === 'crate').map(p => Object.assign({}, p, { at: Object.assign({}, p.at, { x0: 2.4, x1: 3.0 }) })) }), 'drum', { x: 2.7, z: 0 });
     ok(!low.ok && /roof is too low|hold closes/.test(low.why), 'refused: the drum on a crate under the tail\'s low roof (' + low.why + ')');
-    const onDrum = M.freightLoadTarget(c172, over.st, 'box', { x: over.row.at.x0 + 0.2, z: (over.row.at.z0 + over.row.at.z1) / 2 });
-    ok(!onDrum.ok && /nothing goes on the drum/.test(onDrum.why), 'refused: a box on the drum (' + onDrum.why + ')');
+    // (REDS 8 Dec, A0: a refused drum (over.ok false, no row) threw here - "reading 'at'" - and hid every row after it; the row
+    //  below now FAILS on its own when the drum never stood, and the gate reads on. Nothing is passed that was not.)
+    if (over.ok && over.row) {
+      const onDrum = M.freightLoadTarget(c172, over.st, 'box', { x: over.row.at.x0 + 0.2, z: (over.row.at.z0 + over.row.at.z1) / 2 });
+      ok(!onDrum.ok && /nothing goes on the drum/.test(onDrum.why), 'refused: a box on the drum (' + onDrum.why + ')');
+    } else ok(false, 'refused: a box on the drum - NOT READ: the drum never stood on the crate (' + (over.why || 'no row') + ')');
     const bigOn = M.freightItem({ id: 'tub', kind: 'box', kg: 10, dims: [0.9, 0.3, 0.6] });
     const sO = Object.assign({}, sC, { items: sC.items.concat([bigOn]), placed: sC.placed.filter(p => p.id === 'crate') });
     const rO = M.freightLoadTarget(c172, sO, 'tub', { x: 1.3, z: 0 });

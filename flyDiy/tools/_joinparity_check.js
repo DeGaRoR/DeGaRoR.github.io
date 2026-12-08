@@ -204,6 +204,9 @@ const DOORS = {
     // (G2799, the census of 20 Oct: the tour flown in the real page from the WIP slot, the storage screen's shelf, the
     // garage's clock bake under _page_node with the file as its autosave - the page's own chain each time)
     'tour_real', 'storage_shot', '_clockbake_check',
+    // (WS-247, 7 Dec: GATE SKISEL boots the page under node (_page_node.js) with the Cub's file, its skis row set, as the
+    // autosave (flydiy.wip) - the page's own load chain, in the worker and inline)
+    '_skisel_check',
     // (PLANE-RENDERS 10 Nov: LISTS-SHOT pictures every plane list; its three validated files are seeded into the real page's
     // storage shelf (localStorage flydiy.build.<name>), as storage_shot's - the page's own load chain; never flown)
     'lists_shot',

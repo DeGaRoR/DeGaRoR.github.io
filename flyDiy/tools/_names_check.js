@@ -178,9 +178,54 @@ function check(F, opt) {
   }
   // the record's own names for the fields the table names agree with it (an editor and the world say the same)
   for (const id of Object.keys(C.GAME_NAMES.fields)) { const r0 = (rec.layers.runways || []).find(q => q.id === id); if (r0 && r0.name !== C.GAME_NAMES.fields[id]) hits.push('the island record names ' + id + ' "' + r0.name + '", the table "' + C.GAME_NAMES.fields[id] + '"'); }
+  // 5: WS-232 (the user 6 Dec: "none should remain unnamed"; A0 + * World): THE SCREENS SAY NAMES, NEVER IDS. The text
+  // builders the user reads a field or a hangar in, evaluated over a save that holds an aeroplane in each kind of place
+  // (in a hangar, a second hangar, tied down, away, on a route) and refused in each way: no field id (w3, HOME, mn_strip
+  // ...) and no hangar plot id (HOME.2) in what they print. The page's own builders, read in their source: each goes
+  // through placeWord / the hangar's words, none prints the ids it holds
+  let shown = 0;
+  {
+    const ids = (rec.layers.runways || []).map(r => r.id).filter(Boolean).sort((a, b) => b.length - a.length);
+    const idRe = new RegExp('(^|[^\\w.])(' + ids.map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(\\.\\d+)?(?![\\w])');
+    const see = (where, s) => { shown++; const m = idRe.exec(String(s)); if (m) hits.push('5 ' + where + ' prints the id "' + m[2] + (m[3] || '') + '": "' + s + '"'); };
+    if (typeof C.placeWord !== 'function' || typeof C.playerHangarWord !== 'function') hits.push('5 placeWord / playerHangarWord are not exported by tools/flight_core.js');
+    else {
+      for (const id of ids) see('placeWord(' + id + ')', C.placeWord(id));
+      const d = C.playerDefault();
+      d.sheds.HOME = Object.assign({}, d.sheds.HOME || {}, { base: 'HOME', shell: (d.sheds.HOME && d.sheds.HOME.shell) || 'works', locked: false });
+      d.sheds['HOME.2'] = Object.assign({}, d.sheds.HOME, { shell: 'club', name: undefined });
+      d.sheds.w3 = Object.assign({}, d.sheds.HOME, { base: 'w3', shell: 'club', name: undefined });
+      d.fleet = { In: { hangar: 'HOME', aero: 'HOME' }, In2: { hangar: 'HOME.2', aero: 'HOME' }, Out: { hangar: null, aero: 'w3', kind: 'outside', slot: 0 },
+        Away: { hangar: null, aero: 'w14' }, Route: { kind: 'route', aero: 'w1', a: 'w1', b: 'w3' } };
+      for (const n of Object.keys(d.fleet)) see('playerPlace(' + n + ')', C.playerPlace(d, n).text);
+      for (const h of ['HOME', 'HOME.2', 'w3']) { see('playerHangarWord(' + h + ')', C.playerHangarWord(d, h)); const V = C.playerStoreView(d, h); if (V) see('playerStoreView(' + h + ').words', V.words); }
+      // two hangars of one kind at one field read apart ("INSIDE the medium hangar at Jolene AFB 13/31 is full" said which?)
+      shown++; if (C.playerHangarWord(d, 'HOME') === C.playerHangarWord(d, 'HOME.2')) hits.push('5 HOME and HOME.2 read the same: "' + C.playerHangarWord(d, 'HOME') + '"');
+      for (const b of Object.values(C.flightBasesOf(d))) see('flightBasesOf ' + b.id + '.name', b.name);
+      const B3 = C.flightBasesOf(d).w3; if (!B3 || B3.name !== C.GAME_NAMES.fields.w3) hits.push('5 the base picker names w3 "' + (B3 && B3.name) + '", the table "' + C.GAME_NAMES.fields.w3 + '"');
+      // the refusals a player reads: away, on a route, a full / unknown place
+      const why = r => (r && r.why) || '';
+      see('playerMove(Away) refusal', why(C.playerMove(d, 'Away', { kind: 'outside' })));
+      see('playerMove(Route) refusal', why(C.playerMove(d, 'Route', { kind: 'outside' })));
+      see('playerMove(In -> HOME.2 at w3) refusal', why(C.playerMove(d, 'Out', { kind: 'inside', hangar: 'HOME.2' })));
+    }
+    // the page's builders (DOM text), in their source: the ids they held are no longer what they print
+    const src = f => F[f] != null ? F[f] : (fs.existsSync(path.join(ROOT, f)) ? fs.readFileSync(path.join(ROOT, f), 'utf8') : '');
+    const SRC5 = [
+      ['src/viewer/garage.js', /\(f\.from \|\| '\?'\) \+ ' → '/, /const leg = pw\(f\.from\)/, 'the logbook row prints its ids ("HOME → w14")'],
+      ['src/viewer/storage_ui.js', /' · ' \+ V\.hangar \+ \(V\.aero/, /V\.words/, 'the storage header prints its ids ("HOME.2 at HOME")'],
+      ['src/viewer/storage_ui.js', /'the hangar'\) \+ ' at ' \+ t\.base\); o\.value/, /t\.words \|\|/, 'the send-to list prints the base id ("the hangar at w3")'],
+      ['src/viewer/map_menu.js', /'in the ' \+ w\.hangar \+ ' hangar'/, /w\.hw \|\|/, 'the map\'s fleet line prints the hangar id ("in the HOME hangar")'],
+      ['src/viewer/fleet_screen.js', /esc\(r\.place && r\.place\.aero\)/, /placeWord\(r\.place\.aero\)/, 'the Load button\'s title prints the field id ("at w3")'],
+      ['src/viewer/app.js', /\(h !== b\.id \? ' \(' \+ h \+ '\)'/, /hangarNth\(b, h\)/, 'the base picker prints a hangar\'s plot id ("(HOME.2)")'],
+      ['src/viewer/start_chooser.js', /r \? r\.label \|\| r\.start :/, /liveLabel\(r\.start, r\.label\)/, 'the start pill prints a stored label or the start id ("field:w3")'],
+      ['src/vehicle/vehicle_drive.js', /r\.name \|\| r\.road \|\| r\.id/, /'the junction'/, 'the drive line prints road ids ("the junction (r39 / rwy:w3)")'],
+    ];
+    for (const [f, bad, good, what] of SRC5) { const t = src(f); shown++; if (!t) hits.push('5 ' + f + ' is missing'); else if (bad.test(t) || !good.test(t)) hits.push('5 ' + f + ': ' + what); }
+  }
   // a hold that matches nothing is stale: take it off the list
   HOLDS.forEach((H, k) => { if (!held[k]) hits.push('a stale hold (nothing shows "' + H.text + '" any more): remove it from HOLDS'); });
-  return { hits, held, tables, saved, files: Object.keys(F).length };
+  return { hits, held, tables, saved, shown, files: Object.keys(F).length };
 }
 
 // ---- RUN: the check, then (--selftest) the doctored inputs; ONE verdict line ------------------------------------------
@@ -204,6 +249,8 @@ if (SELF) {
     ['the map pack says the old dock', () => check(sub('src/viewer/map_pack.js', '"name":"Greywater Dock"', '"name":"Annette Dock"'))],
     ['the override undone (a saved record shows its old name)', () => check(F0, { runwayAerodrome: (r, Fr, e, fl, h) => Object.assign(C.PREMISES_GEN.runwayAerodrome(r, Fr, e, fl, h), { name: r.name }) })],
     ['a stale hold (the sign fixed, the hold left)', () => check(sub('src/viewer/sign_tex.js', 'Tongass Marine Supply', 'Harbour Marine Supply'))],
+    ['5 the logbook prints its ids again (WS-232)', () => check(sub('src/viewer/garage.js', 'const leg = pw(f.from)', "const leg = (f.from || '?')"))],
+    ['5 the storage header prints its ids again (WS-232)', () => check(sub('src/viewer/storage_ui.js', "' · ' + (V.words || V.hangar)", "' · ' + V.hangar + (V.aero !== V.hangar ? ' at ' + V.aero : '')"))],
   ];
   const GREEN = [['a real name in a COMMENT (never shown)', () => check(sub('src/core/01_names.js', '// the name a field shows:', '// (Metlakatla) the name a field shows:'))]];
   for (const [what, fn] of CASES) { let r; try { r = fn(); } catch (e) { r = { hits: [] }; console.log('  (threw: ' + e.message + ')'); } const red = r.hits.length > 0; if (!red) bad++; console.log('  ' + (red ? 'caught ' : 'MISSED ') + what + (red ? ' (' + r.hits[0].slice(0, 150) + ')' : '')); }

@@ -1,27 +1,57 @@
 {
  "cub": {
   "def": "7d2ac616:144517",
-  "sh": "c8320aa1:10201"
+  "sh": "c8320aa1:10201",
+  "bytes": {
+   "cert": "3b2a08e:379128",
+   "sim": "5949104c",
+   "nodes": 97
+  }
  },
  "jodel": {
   "def": "80501d88:171286",
-  "sh": "7fc5c51e:10185"
+  "sh": "7fc5c51e:10185",
+  "bytes": {
+   "cert": "68b04546:472538",
+   "sim": "183a4463",
+   "nodes": 115
+  }
  },
  "c172": {
-  "def": "b2794a26:176515",
-  "sh": "5abc0ce7:10243"
+  "def": "754c169f:176538",
+  "sh": "2afa096:10242",
+  "bytes": {
+   "cert": "fb735c7:477546",
+   "sim": "75044baa",
+   "nodes": 117
+  }
  },
  "floats": {
   "def": "c3cf46f1:181090",
-  "sh": "eacab22e:9943"
+  "sh": "eacab22e:9943",
+  "bytes": {
+   "cert": "5f6f293c:501839",
+   "sim": "42e43c3",
+   "nodes": 130
+  }
  },
  "twinf": {
-  "def": "d9e7d1ac:160679",
-  "sh": "cd3194bc:9944"
+  "def": "5dbc2296:160698",
+  "sh": "3359bf8b:9926",
+  "bytes": {
+   "cert": "1fe32d76:473239",
+   "sim": "75894bbb",
+   "nodes": 127
+  }
  },
  "metal": {
-  "def": "b2794a26:176515",
-  "sh": "5abc0ce7:10243"
+  "def": "754c169f:176538",
+  "sh": "2afa096:10242",
+  "bytes": {
+   "cert": "fb735c7:477546",
+   "sim": "75044baa",
+   "nodes": 117
+  }
  },
- "note": " RE-ANCHORED 29 Nov (A0, train L40R): WS-065 LAZAIR-THRUST - a rod boom's thrust and wash run along its drawn shaft (params.thrAxis), so the rod-boom witnesses (the v7 ultralight, the Super Petrel copy, the twin floatplane) fly new steps by design; non-rod witnesses unchanged to the bit. RE-ANCHORED 1 Dec (A0, train L40T): c172 + metal def only (e394635c -> 979efe9c) - WS-123 AIRCRAFT-LOOKS edited the cessna172r card (the pillars; the 300 flown steps unchanged, sh fdd5799d); twinf left at its old pin (its red is master's own). RE-ANCHORED 30 Nov (WS-122, claude/ws122-wing-flex): the T-RUEX (builds/cessna172r_2026-11-08.json, keys c172 and metal) builds three more members - its A-post strut feet braced across the floor (a cross tube and a floor diagonal each, no mass) - def e394635c:176028 -> 7ec9ee34:176650, shakedown sheet fdd5799d -> 5abc0ce7 (same length); every other witness unchanged to the bit. RE-ANCHORED 1 Dec (A0 helper, train L40U, merge of WS-122): c172 + metal ONLY, re-measured on the merged tree (node tools/_pod_check.js --bless into a temp copy, these two keys taken) - both WS-123's pillars (L40T: def e394635c -> 979efe9c) and WS-122's braced strut feet (def e394635c -> 7ec9ee34, sheet fdd5799d -> 5abc0ce7) moved the T-RUEX card: def 979efe9c:175893 / 7ec9ee34:176650 -> b2794a26:176515, sheet 5abc0ce7 (WS-122's); twinf still at its old pin (the bless moves it too: master's own red)."
+ "note": " RE-ANCHORED 29 Nov (A0, train L40R): WS-065 LAZAIR-THRUST - a rod boom's thrust and wash run along its drawn shaft (params.thrAxis), so the rod-boom witnesses (the v7 ultralight, the Super Petrel copy, the twin floatplane) fly new steps by design; non-rod witnesses unchanged to the bit. RE-ANCHORED 1 Dec (A0, train L40T): c172 + metal def only (e394635c -> 979efe9c) - WS-123 AIRCRAFT-LOOKS edited the cessna172r card (the pillars; the 300 flown steps unchanged, sh fdd5799d); twinf left at its old pin (its red is master's own). RE-ANCHORED 30 Nov (WS-122, claude/ws122-wing-flex): the T-RUEX (builds/cessna172r_2026-11-08.json, keys c172 and metal) builds three more members - its A-post strut feet braced across the floor (a cross tube and a floor diagonal each, no mass) - def e394635c:176028 -> 7ec9ee34:176650, shakedown sheet fdd5799d -> 5abc0ce7 (same length); every other witness unchanged to the bit. RE-ANCHORED 1 Dec (A0 helper, train L40U, merge of WS-122): c172 + metal ONLY, re-measured on the merged tree (node tools/_pod_check.js --bless into a temp copy, these two keys taken) - both WS-123's pillars (L40T: def e394635c -> 979efe9c) and WS-122's braced strut feet (def e394635c -> 7ec9ee34, sheet fdd5799d -> 5abc0ce7) moved the T-RUEX card: def 979efe9c:175893 / 7ec9ee34:176650 -> b2794a26:176515, sheet 5abc0ce7 (WS-122's); twinf still at its old pin (the bless moves it too: master's own red). RE-ANCHORED 8 Dec (REDS, claude/ready/reds-6 on master f22e53e36; first-parent walks 2509e4d5c..e27956091, every step accepted): twinf def+sheet at train L40S ws068-axes 7e6a239eb (the twin floatplane is a rod boom: its frame off the cabin box; WS-068 re-pinned SKIS, not POD); c172 + metal SHEET at hotfix 46 spitfire-radiators 2bea6b213 and DEF at hotfix 65 WS-231 aerial 3298499ef; cub / jodel / floats unchanged. The bytes rows (NO BASE since the L40U re-anchor) blessed on the same tree (--bless-bytes)."
 }

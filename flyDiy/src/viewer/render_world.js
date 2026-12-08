@@ -2686,7 +2686,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       const groundPlain = () => !!(SPL && SPL.api.plain());
       let groundPlainNow = groundPlain();
       // GROUND-COST G2075: the measuring strips (splat_ground api.strip) key the programs apart too ('' = none, production)
-      const groundStrip = () => (SPL && SPL.api.stripKey ? SPL.api.stripKey() : '') + (SPL && SPL.api.lean && SPL.api.lean() && !SPL.api.plain() ? ':lean' : '');   // (+ G2075's lean program)
+      const groundStrip = () => (SPL && SPL.api.stripKey ? SPL.api.stripKey() : '') + (SPL && SPL.api.lean && SPL.api.lean() && !SPL.api.plain() && !(SPL.api.v2 && SPL.api.v2() >= 0) ? ':lean' : '');   // (+ G2075's lean program; WS-216's v2 keys ':v2s<N>' in stripKey)
       let groundStripNow = groundStrip();
       groundSync = () => { const f = groundFull(), p = groundPlain(), st = groundStrip(); if (f === groundFullNow && p === groundPlainNow && st === groundStripNow) return; groundFullNow = f; groundPlainNow = p; groundStripNow = st; for (const m of GROUND_FAMILY) m.needsUpdate = true; };
       groundFullNow = groundFull();
@@ -2697,6 +2697,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         const sharedDisc = GROUND_DISC_SHARED && side !== 0, fineVertex = side > 0 || sharedDisc;
         // G1521: the splat in this program, or not (the plain ground: none of its text, its arrays or its uniforms)
         const SP = SPL && !SPL.api.plain() ? SPL : null;
+        // WS-216 (ground_v2.js): the GROUND v2 stage's text in the splat's place - its own helpers and call, no normal / roughness splice
+        const V2T = !!(SP && SP.api.v2 && SP.api.v2() >= 0);
         if (typeof ATMO !== 'undefined') ATMO.inject(sh);   // S4: the aerial-perspective sampler (a hook of its own loses the prototype's)
         // G1531: THE SAME UNIFORMS IN EVERY STATE - the splat's even when this program is plain (a program ignores what it does not
         // declare). three r186 reuses a material's CACHED program (lean again after plain) WITHOUT this hook, keeping the uniforms
@@ -2774,7 +2776,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             'vec3 gClassCol(float c){ if (abs(c-10.0)<0.5) return vec3(0.06,0.20,0.06); if (abs(c-20.0)<0.5) return vec3(0.28,0.31,0.10);\n' +
             '  if (abs(c-30.0)<0.5) return vec3(0.36,0.41,0.12); if (abs(c-50.0)<0.5) return vec3(0.35,0.20,0.20); if (abs(c-60.0)<0.5) return vec3(0.28,0.25,0.22);\n' +
             '  if (abs(c-80.0)<0.5) return vec3(0.02,0.06,0.20); if (abs(c-90.0)<0.5) return vec3(0.16,0.28,0.16); if (abs(c-100.0)<0.5) return vec3(0.38,0.36,0.15); return vec3(0.2); }' : '') +
-            (SP ? (full ? SP.glslCommonFull : SP.glslCommon) : ''))
+            (SP ? (V2T ? SP.v2Common : full ? SP.glslCommonFull : SP.glslCommon) : ''))
           .replace('#include <map_fragment>', '#include <map_fragment>\n' +
             // the fine disc's edge: one of the two surfaces per pixel, decided before any of the ground's cost
             (sharedDisc ? 'if (uGroundDiscSide < 0.0) { if (uFine.z > 0.0 && distance(vWPi.xz, uFine.xy) < uFine.z && vRM.w < 1.5) discard; } else if (distance(vWPi.xz, uFine.xy) > uFine.z) discard;\n'
@@ -2826,7 +2828,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             // GROUND-COST G2075: NOT UNDER THE APRON - where the premises patch is sunk under a pavement's opaque interior (aPav 1 on
             // the whole triangle, render_premises) the pavement drawn over it covers it whole: the splat is not computed (the stand's
             // ground was half apron - its splat shaded and painted over)
-            (SP ? '  if (!gDeep && vPav < 0.999) {\n' + SP.glslMap + '  }\n' : '') +
+            (SP ? '  if (!gDeep && vPav < 0.999) {\n' + (V2T ? SP.v2Map : SP.glslMap) + '  }\n' : '') +
             // THE PLAIN GROUND'S GRAIN (G1521, POTATO-DEEP): no texture at all - two octaves of the hook's own value noise
             // over the stack's colour, each faded out where its cell is under ~2 pixels (the footprint, so it never fizzes):
             // the near ground reads as ground, not as the satellite's 30 m smear, for a handful of ALU and no sampler
@@ -2885,7 +2887,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             '  else if (uGMode == 7) { float hh = clamp(vWPi.y / uGHMax, 0.0, 1.0); t = mix(mix(vec3(0.02,0.15,0.03), vec3(0.45,0.40,0.18), min(1.0, hh*1.6)), vec3(0.9), max(0.0, hh-0.6)*2.5); }\n' +
             '  else if (uGMode == 8) t = mix(vec3(0.05), vec3(0.9), snowA);\n' : '') +
             '  diffuseColor.rgb = t; }');
-        if (SP) sh.fragmentShader = sh.fragmentShader
+        if (SP && !V2T) sh.fragmentShader = sh.fragmentShader
           .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>' + SP.glslNormal)
           // the sets' roughness (a Standard ring only: a Lambert has no roughnessmap_fragment and the line is a no-op)
           .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>' + SP.glslRough);
@@ -4850,9 +4852,10 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // (window.FLYDIY_BAKE_RETRY = false: no retry, still hidden)
       let verdict, verdictDue = false;
       const judge = l => IMPA.H.verdict(l, verdict, tries || 0, n => { try { bakeImpostorAtlasNow(src, tag, l, n); } catch (e) { console.warn('impostor bake retry:', e && e.message); } });
-      const shout = c => { atlas.check = c; verdict = c || null; if (c && (c.cover < 0.005 || c.mean < 8))
+      const shout = c => { if (c) c.floor = IMPA.H.floorOf(tag);   // the per-series EMPTY floor (imp_hold.js: a snag / dead_* sheet is thin)
+        atlas.check = c; verdict = c || null; if (c && IMPA.H.bad(c))
         console.error('impostor bake: ' + (tag ? tag.key + ' ' + tag.series : 'cone') + ' sheet ' +
-          (c.cover < 0.005 ? 'EMPTY' : 'BLACK') + ' (drawn ' + (c.cover * 100).toFixed(2) + ' %, mean byte ' + c.mean.toFixed(1) + ')' + (tries ? ' - retry ' + tries : ''));
+          (IMPA.H.empty(c) ? 'EMPTY' : 'BLACK') + ' (drawn ' + (c.cover * 100).toFixed(2) + ' %, mean byte ' + c.mean.toFixed(1) + ')' + (tries ? ' - retry ' + tries : ''));
         if (atlas.layer >= 0) judge(atlas.layer); };
       atlas.check = null;
       if (typeof renderer.readRenderTargetPixelsAsync === 'function' && renderer.capabilities && renderer.capabilities.isWebGL2 !== false) {
@@ -6028,6 +6031,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       const d = 4, sl = Math.hypot(world.terrainH(x + d, z) - world.terrainH(x - d, z), world.terrainH(x, z + d) - world.terrainH(x, z - d)) / (2 * d);
       return Math.atan(sl) * 180 / Math.PI < (K.shoreSlope !== undefined ? K.shoreSlope : (K.bankLo !== undefined ? K.bankLo : 22));
     };
+    // WS-171 (7 Dec): the woodland's cone sides refused in the browser (TREE_FILL.coneStat), and a 'tree' event for the flight log
+    let woodConeSkips = 0;
+    const treeRecEvent = text => { try { if (typeof window !== 'undefined' && window.FLIGHT_REC && window.FLIGHT_REC.event) window.FLIGHT_REC.event('tree', null, text); } catch (e) {} };
     function plantWoodland() {
       // Undo the previous plant. The InstancedMeshes and the impostor atlas are
       // OURS and go; the geometry and materials of a real tree are NOT — they
@@ -6166,6 +6172,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           mi.position.set(ox, 0, oz); if (mi.updateMatrix) { mi.matrixAutoUpdate = false; mi.updateMatrix(); }
           if (IMPM().far) farRegister(mi, IMPM().far); mi.userData.ser = 0; return mi; };
         if (!P) {                                            // the cone
+          // WS-171 (7 Dec): no cones in the game - in the browser the woodland waits for its trees (the replant on the
+          // settle), as an empty side does; the cone and blob are the node gates' payload-less world only
+          if (HOSTB) { woodConeSkips++; return null; }
           const m = mk(fallbackGeo, canopyMat, n, true);
           m.customDepthMaterial = TSL_ON ? null : treeDepth;
           return { n, meshes: [m], imps: [mkImp()], lay: [layerOf(impM[0])], rec: null, ser: null };
@@ -6615,6 +6624,10 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         }
       };
       function walk(cx, cz, recs, g0, g1, part) {
+        // WS-171 (7 Dec): NO CONES IN THE GAME. The user: "never those polygonal trees, ever". In the browser a fill without
+        // its real trees walks nothing - the chunk stands empty and the settle's evictAll regrows it with the trees; the cone
+        // and blob stay for the node gates' payload-less world only (HOSTB false there)
+        if (HOSTB && !SHAPE.real) { STAT.coneSkips = (STAT.coneSkips || 0) + 1; return; }
         if (!world.buildReads) return walkRows(cx, cz, recs, g0, g1, part);
         world.buildReads(1);
         try { return walkRows(cx, cz, recs, g0, g1, part); } finally { world.buildReads(-1); }
@@ -7004,8 +7017,11 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         for (const [k, c2] of chunks) { dropPart(c2.base); dropPart(c2.fill); chunks.delete(k); }
         queue.length = 0;
       };
-      if (!treesSettled())
-        treeSettle().then(() => afterBuild(() => { if (setShapes()) evictAll(); })).catch(() => {});
+      // WS-171 REOPENED (World, 7 Dec 2026 - the user's black polygonal trees on build 9956cc041338, sid 20261206T222538-htsl):
+      // the hook is ALWAYS registered, and replants only while the fill still holds the cones. It was behind `if
+      // (!treesSettled())`, read one build yield ('fill ring') after setShapes() - a settle landing inside that yield (their
+      // maps at 240.7 s, the cone bake at 240.6 s) found the fill on cones AND skipped the hook: cones for the whole session.
+      treeSettle().then(() => afterBuild(() => { if (!SHAPE.real && setShapes()) { evictAll(); treeRecEvent('the fill takes its real trees (' + (STAT.coneSkips || 0) + ' cone walks skipped)'); } })).catch(() => {});
       FILL.budgetMs = 4;
       // THE TREE STATE (S3): the roll-out screen asks whether the payload is in
       // before it grows the ring, or it would grow cones and evict them
@@ -7159,6 +7175,15 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       };
       if (typeof window !== 'undefined')
         window.TREE_FILL = { get: () => FILL.ng,
+          // WS-171 (7 Dec): the cones' state - the fill on its real trees, the walks and woodland sides refused for want of them
+          // drawn: the scene's visible meshes on the cones' materials (the woodland's and the fill's analytic canopies), ancestors visible
+          coneStat: () => {
+            let drawn = 0;
+            const vis = o => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
+            scene.traverse(o => { if (!o.isMesh) return; const M = Array.isArray(o.material) ? o.material : [o.material];
+              if (M.some(m => m && m.userData && String(m.userData.progOwner || '').indexOf('forest / near trees / canopies (analytic') === 0) && vis(o)) drawn++; });
+            return { real: SHAPE.real, host: HOSTB, fillSkips: STAT.coneSkips || 0, woodSkips: woodConeSkips, drawn };
+          },
           // TOWN-1: the town's trees (world [{ key, x, y, z, yaw, size, sink }]; [] when the town goes), walked into their
           // chunks' base parts (townInto); the chunks whose list changed go stale (G2931: drawn until the new walk lands)
           town: list => {
