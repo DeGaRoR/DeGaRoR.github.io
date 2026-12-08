@@ -1,0 +1,5 @@
+=== node flyDiy/tools/build.js
+tools/flight_core.js (5170.4 KB), index.html (20441.0 KB), dev.html (151.0 KB), career_core.04abe504.js (679.7 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build d80d4eb7f370 (487 named inputs), 3579 ms
+=== build exit=0
+=== CMD 2026-12-08T07:02:52Z: cd flyDiy && (node tools/_pp_megan.js "" bush > ../ci/pilot-probes-1/megan.log 2>&1; node tools/_pp_megan.js "" club > ../ci/pilot-probes-1/brian.log 2>&1; node tools/_pp_packed_trace.js 8 > ../ci/pilot-probes-1/packed.log 2>&1)
+=== CMD exit=0 2026-12-08T07:24:26Z

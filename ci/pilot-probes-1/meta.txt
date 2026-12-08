@@ -1,0 +1,9 @@
+job pilot-probes-1
+ref claude/pilot-probes -> 9882c63f87211877939fabae833bf96d9f130617
+start 2026-12-08T07:02:48Z
+nproc 4
+build 1
+cwd /workspace/wt-job-pilot-probes-1
+cmd:
+cd flyDiy && (node tools/_pp_megan.js "" bush > ../ci/pilot-probes-1/megan.log 2>&1; node tools/_pp_megan.js "" club > ../ci/pilot-probes-1/brian.log 2>&1; node tools/_pp_packed_trace.js 8 > ../ci/pilot-probes-1/packed.log 2>&1)
+end 2026-12-08T07:24:26Z

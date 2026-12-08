@@ -1,0 +1,26 @@
+== megan.log (tail)
+LEG {"from":"HOME","to":"tw_ski","phases":["HOLD","ROLL","LIFTOFF","CLIMB","INBOUND","FINAL","FLARE","ROLLOUT","STOPPED"],"verdicts":["slope: rolling up a 10.7 % grade - power on to the top, 125 m","slope-parked: the nose swung off the roll - stopped on the brakes 118 m short of the top"],"t":449.5,"ok":false,"faults":[{"k":"off-strip","note":"the landing roll left tw_ski's box","t":447.7}],"warnings":[],"outcome":"completed","dep":{"turned":0,"uturn":false,"latMax":0,"rollS":109.1,"rollFromEnd":109.1,"toDist":103,"taxiT":2},"arr":{"final":{"d":1421.8,"h":740.9},"apprClear":{"c":11,"d":41.7,"what":"ground"},"td":{"s":-74.3,"c":-0.3},"landing":{"run":34,"sink":0.36,"V":13.4,"offCentre":-0.3,"pastAim":49,"k":1,"three":true,"onStrip":true,"tdIn":65,"stopLeft":181},"stopS":-33.4},"landedOn":"tw_ski","fuel":{"litres":43.1,"burnt":1.9},"damage":{"yields":0,"breaks":0,"dented":false,"crashed":false,"gPeak":1.5,"propAt":null},"groundLoop":0,"offStrip":91,"nan":false,"declined":null,"heldOff":null,"track":null,"trackI":[0,225]}
+APPR {"technique":"short","Vref":17.3,"Vbase":17.3,"gust":0,"aimIn":17,"flap":0.7,"len":280,"surface":0,"runNeed":111,"gs":0.11,"reqGs":0.105,"gsWhy":"obstacle","obst":{"d":25,"h":2.6}}
+PHASES [{"t":0,"phase":"DEPART"},{"t":0,"phase":"HOLD"},{"t":2,"phase":"ROLL"},{"t":12.8,"phase":"LIFTOFF"},{"t":22.4,"phase":"CLIMB"},{"t":84.7,"phase":"INBOUND"},{"t":360.1,"phase":"FINAL"},{"t":438.7,"phase":"FLARE"},{"t":444.4,"phase":"ROLLOUT"},{"t":449.5,"phase":"STOPPED"}]
+VERDICTS [{"t":448,"code":"slope","note":"rolling up a 10.7 % grade - power on to the top, 125 m"},{"t":449.5,"code":"slope-parked","note":"the nose swung off the roll - stopped on the brakes 118 m short of the top"}]
+== brian.log (tail)
+LEG {"from":"HOME","to":"tw_ski","phases":["HOLD","ROLL","LIFTOFF","CLIMB","INBOUND","FINAL","FLARE","ROLLOUT","STOPPED"],"verdicts":["slope: rolling up a 12.7 % grade - power on to the top, 130 m","slope-parked: the nose swung off the roll - stopped on the brakes 130 m short of the top"],"t":447.02,"ok":true,"faults":[],"warnings":[],"outcome":"completed","dep":{"turned":0,"uturn":false,"latMax":0,"rollS":109.1,"rollFromEnd":109.1,"toDist":103.3,"taxiT":2},"arr":{"final":{"d":1403,"h":732.2},"apprClear":{"c":10.5,"d":40.3,"what":"ground"},"td":{"s":-78.7,"c":-0.2},"landing":{"run":35,"sink":0.17,"V":13.5,"offCentre":-0.2,"pastAim":44,"k":1,"three":true,"onStrip":true,"tdIn":61,"stopLeft":184},"stopS":-44.2},"landedOn":"tw_ski","fuel":{"litres":43.1,"burnt":1.9},"damage":{"yields":0,"breaks":0,"dented":false,"crashed":false,"gPeak":1.4,"propAt":null},"groundLoop":0,"offStrip":0,"nan":false,"declined":null,"heldOff":null,"track":null,"trackI":[0,224]}
+APPR {"technique":"short","Vref":17.3,"Vbase":17.3,"gust":0,"aimIn":17,"flap":0.7,"len":280,"surface":0,"runNeed":111,"gs":0.11,"reqGs":0.105,"gsWhy":"obstacle","obst":{"d":25,"h":2.6}}
+PHASES [{"t":0,"phase":"DEPART"},{"t":0,"phase":"HOLD"},{"t":2,"phase":"ROLL"},{"t":12.9,"phase":"LIFTOFF"},{"t":22.4,"phase":"CLIMB"},{"t":84.7,"phase":"INBOUND"},{"t":360.4,"phase":"FINAL"},{"t":438.1,"phase":"FLARE"},{"t":443.4,"phase":"ROLLOUT"},{"t":447,"phase":"STOPPED"}]
+VERDICTS [{"t":447,"code":"slope","note":"rolling up a 12.7 % grade - power on to the top, 130 m"},{"t":447,"code":"slope-parked","note":"the nose swung off the roll - stopped on the brakes 130 m short of the top"}]
+== packed.log (tail)
+T 805.5 ROLLOUT s 224.3 c 9.8 h 3.8 V 3.7 vy -2.23 thr NaN de 0.35 ski 1
+T 805.6 ROLLOUT s 224.5 c 9.9 h 4.1 V 3.3 vy 0.84 thr NaN de 0.35 ski 1
+T 805.7 ROLLOUT s 224.8 c 10.2 h 4.5 V 3.4 vy -0.12 thr NaN de 0.35 ski 1
+T 805.8 ROLLOUT s 225.0 c 10.4 h 4.8 V 3.3 vy -1.08 thr NaN de 0.35 ski 1
+T 805.9 ROLLOUT s 225.2 c 10.7 h 5.0 V 3.3 vy -2.04 thr NaN de 0.35 ski 1
+T 806.0 ROLLOUT s 225.4 c 10.9 h 5.1 V 3.2 vy -2.99 thr NaN de 0.35 ski 1
+T 806.1 ROLLOUT s 225.7 c 11.1 h 5.1 V 3.3 vy -3.63 thr NaN de 0.35 ski 1
+T 806.2 ROLLOUT s 225.9 c 11.4 h 5.1 V 3.6 vy -3.48 thr NaN de 0.35 ski 1
+T 806.3 ROLLOUT s 226.1 c 11.7 h 5.1 V 3.6 vy -4.06 thr NaN de 0.35 ski 1
+T 806.4 ROLLOUT s 226.3 c 12.0 h 5.1 V 3.8 vy -4.39 thr NaN de 0.35 ski 1
+T 806.5 ROLLOUT s 226.5 c 12.3 h 5.1 V 3.7 vy -5.11 thr NaN de 0.35 ski 1
+T 806.6 ROLLOUT s 226.7 c 12.6 h 4.9 V 3.7 vy -5.91 thr NaN de 0.35 ski 1
+T 806.7 ROLLOUT s 226.9 c 12.9 h 4.8 V 3.6 vy -6.59 thr NaN de 0.35 ski 1
+T 806.8 ROLLOUT s 227.1 c 13.2 h 4.6 V 3.5 vy -7.26 thr NaN de 0.35 ski 1
+OVER 806.8 a fus member broke
