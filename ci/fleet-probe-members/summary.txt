@@ -1,0 +1,41 @@
+engine [{"type":"rotax582_ivo","mount":"pusher","place":{"dx":0,"dy":0},"x":2.0613078703703716,"y":1.403995377763946,"z":0,"sense":1}]
+prop {"D":1.73,"blades":3,"material":"wood","pitch":"standard","chord":0.1,"root":0.16,"spinner":{"shape":"ogive","len":2.2,"dia":0.17}} | mount undefined | refs {"mains":[92,93],"tw":94}
+beam 60 {"a":4,"b":9,"k":387074.70919025206,"c":67.73807410829411,"gear":false,"cls":"fus","ext":false,"L":0.8735961595611557,"sec":"fuselage","A":0.00015555555555555556,"mat":"aluTube","grp":-1} | S1BL 1.10,-0.02,-0.28 -> S2BR 1.77,-0.02,0.28
+beam 61 {"a":5,"b":8,"k":387074.70919025206,"c":67.73807410829411,"gear":false,"cls":"fus","ext":false,"L":0.8735961595611557,"sec":"fuselage","A":0.00015555555555555556,"mat":"aluTube","grp":-1} | S1BR 1.10,-0.02,0.28 -> S2BL 1.77,-0.02,-0.28
+beam 62 {"a":8,"b":12,"k":387074.70919025206,"c":67.73807410829411,"gear":false,"cls":"fus","ext":false,"L":0.6998692684270468,"sec":"fuselage","A":0.00015555555555555556,"mat":"aluTube","grp":-1} | S2BL 1.77,-0.02,-0.28 -> S3BL 2.46,0.10,-0.23
+beam 63 {"a":9,"b":13,"k":387074.70919025206,"c":67.73807410829411,"gear":false,"cls":"fus","ext":false,"L":0.6998692684270468,"sec":"fuselage","A":0.00015555555555555556,"mat":"aluTube","grp":-1} | S2BR 1.77,-0.02,0.28 -> S3BR 2.46,0.10,0.23
+beam 64 {"a":10,"b":14,"k":387074.70919025206,"c":67.73807410829411,"gear":false,"cls":"fus","ext":false,"L":0.7064366906609602,"sec":"fuselage","A":0.00015555555555555556,"mat":"aluTube","grp":-1} | S2TL 1.77,1.14,-0.28 -> S3TL 2.46,0.99,-0.23
+beam 65 {"a":11,"b":15,"k":387074.70919025206,"c":67.73807410829411,"gear":false,"cls":"fus","ext":false,"L":0.7064366906609602,"sec":"fuselage","A":0.00015555555555555556,"mat":"aluTube","grp":-1} | S2TR 1.77,1.14,0.28 -> S3TR 2.46,0.99,0.23
+beam 66 {"a":10,"b":12,"k":387074.70919025206,"c":67.73807410829411,"gear":false,"cls":"fus","ext":false,"L":1.2524560424200275,"sec":"fuselage","A":0.00015555555555555556,"mat":"aluTube","grp":-1} | S2TL 1.77,1.14,-0.28 -> S3BL 2.46,0.10,-0.23
+beam 67 {"a":11,"b":13,"k":387074.70919025206,"c":67.73807410829411,"gear":false,"cls":"fus","ext":false,"L":1.2524560424200275,"sec":"fuselage","A":0.00015555555555555556,"mat":"aluTube","grp":-1} | S2TR 1.77,1.14,0.28 -> S3BR 2.46,0.10,0.23
+beam 68 {"a":10,"b":15,"k":387074.70919025206,"c":67.73807410829411,"gear":false,"cls":"fus","ext":false,"L":0.866633023783429,"sec":"fuselage","A":0.00015555555555555556,"mat":"aluTube","grp":-1} | S2TL 1.77,1.14,-0.28 -> S3TR 2.46,0.99,0.23
+beam 69 {"a":11,"b":14,"k":387074.70919025206,"c":67.73807410829411,"gear":false,"cls":"fus","ext":false,"L":0.866633023783429,"sec":"fuselage","A":0.00015555555555555556,"mat":"aluTube","grp":-1} | S2TR 1.77,1.14,0.28 -> S3TL 2.46,0.99,-0.23
+beam 70 {"a":8,"b":13,"k":387074.70919025206,"c":67.73807410829411,"gear":false,"cls":"fus","ext":false,"L":0.8612879848741707,"sec":"fuselage","A":0.00015555555555555556,"mat":"aluTube","grp":-1} | S2BL 1.77,-0.02,-0.28 -> S3BR 2.46,0.10,0.23
+beam 71 {"a":9,"b":12,"k":387074.70919025206,"c":67.73807410829411,"gear":false,"cls":"fus","ext":false,"L":0.8612879848741707,"sec":"fuselage","A":0.00015555555555555556,"mat":"aluTube","grp":-1} | S2BR 1.77,-0.02,0.28 -> S3BL 2.46,0.10,-0.23
+beam 72 {"a":12,"b":16,"k":387074.70919025206,"c":67.73807410829411,"gear":false,"cls":"fus","ext":false,"L":0.6998692684270468,"sec":"fuselage","A":0.00015555555555555556,"mat":"aluTube","grp":-1} | S3BL 2.46,0.10,-0.23 -> S4BL 3.15,0.21,-0.17
+beam 73 {"a":13,"b":17,"k":387074.70919025206,"c":67.73807410829411,"gear":false,"cls":"fus","ext":false,"L":0.6998692684270468,"sec":"fuselage","A":0.00015555555555555556,"mat":"aluTube","grp":-1} | S3BR 2.46,0.10,0.23 -> S4BR 3.15,0.21,0.17
+/workspace/wt-job-fleet-probe-members/scratch/planes-fleet/arch_members.js:29
+console.log("fuse", JSON.stringify(spec.fuse).slice(0, 400));
+                                             ^
+
+TypeError: Cannot read properties of undefined (reading 'slice')
+    at Object.<anonymous> (/workspace/wt-job-fleet-probe-members/scratch/planes-fleet/arch_members.js:29:46)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
+engine [{"type":"rotax582_ivo","mount":"pusher","place":{"dx":0,"dy":0},"x":2.0613078703703716,"y":1.403995377763946,"z":0,"sense":1}]
+prop {"D":1.73,"blades":3,"material":"wood","pitch":"standard","chord":0.1,"root":0.16,"spinner":{"shape":"ogive","len":2.2,"dia":0.17}} | mount undefined | refs {"mains":[92,93],"tw":94}
+engine nodes [46,47] hub y at rest 1.848 prop R 0.865 ground under hub ?
+FIRST at step 23 t 0.383 reason a fus member broke propAt null noseAt null at 0.399999999999986 hub y 1.388 broken [
+  62, 63, 64, 65, 66,
+  67, 68, 69, 70, 71
+] firstBreak {"beam":62,"cls":"fus","t":0.39974747474746075,"seam":null,"grp":-1,"how":"root-bend"}
+settled   thr 0.00 brake 0.00 onG 1 cg 2.02,0.71,0.01 crashed true propStrike true | eng running=false crank=0.00 seized=true drown=false
+t 0.0 ROLL       moved 0.00 m  thr 0.00 brake 0.00 onG 1 cg 2.02,0.71,0.01 crashed true propStrike true | eng running=false crank=0.00 seized=true drown=false
+t 0.5 ROLL       moved 0.01 m  thr 0.48 brake 0.00 onG 1 cg 2.02,0.70,0.01 crashed true propStrike true | eng running=false crank=0.00 seized=true drown=false

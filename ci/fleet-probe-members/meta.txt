@@ -1,0 +1,9 @@
+job fleet-probe-members
+ref 02fd9121b -> 02fd9121bdb5528a12d279b90406a21273d3fac3
+start 2026-12-08T07:50:45Z
+nproc 4
+build 0
+cwd /workspace/wt-job-fleet-probe-members
+cmd:
+bash scratch/planes-fleet/run.sh members
+end 2026-12-08T07:50:54Z
