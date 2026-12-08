@@ -1,1 +1,2 @@
+DMGSETTLE FAIL (direct)  | FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
 === CMD exit=0 2026-12-08T10:10:07Z
