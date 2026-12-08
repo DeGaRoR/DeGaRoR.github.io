@@ -4762,7 +4762,15 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         if (d[o3] !== lb || d[o3 + 1] !== lk) { d[o3] = lb; d[o3 + 1] = lk; ch = true; } }
       if (ch) IMPA.tbl.needsUpdate = true;
     };
+    // THE BAKE IN THE FLIGHT LOG (Perf Lead / A0 8 Dec: a good bake left no trace, so a first visit could not tell its bake
+    // time or how many sheets were judged): a 'tree' event on EVERY verdict, good ones included (layer, species, series, the
+    // verdict, cover, mean, the bake's ms and the read-back's ms, the try), and one 'impostor atlas settled' event each time the
+    // verdicts in flight drain to none (the layers, the sheets judged, the bake ms summed, retries, held, given up)
+    const BAKE_EV = { inFlight: 0, judged: 0, bakeMs: 0, seq: 0 };
+    const bakeEvent = text => { try { if (typeof window !== 'undefined' && window.FLIGHT_REC && window.FLIGHT_REC.event) window.FLIGHT_REC.event('tree', null, text); } catch (e) {} };
+    const bakeNow = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
     function bakeImpostorAtlasNow(src, tag, intoLayer, tries) {
+      const tBake0 = bakeNow();
       const parts = Array.isArray(src) ? src : null;
       const srcGeo = parts ? parts[0].geo : src;
       const bs = srcGeo.userData.shape;     // stashed by chunkBounds, see above
@@ -4900,10 +4908,24 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         atlas.check = c; verdict = c || null; if (c && IMPA.H.bad(c))
         console.error('impostor bake: ' + (tag ? tag.key + ' ' + tag.series : 'cone') + ' sheet ' +
           (IMPA.H.empty(c) ? 'EMPTY' : 'BLACK') + ' (drawn ' + (c.cover * 100).toFixed(2) + ' %, mean byte ' + c.mean.toFixed(1) + ')' + (tries ? ' - retry ' + tries : ''));
-        if (atlas.layer >= 0) judge(atlas.layer); };
+        if (atlas.layer >= 0) judge(atlas.layer);
+        if (verdictDue) logVerdict(c); };
+      let tRead0 = 0;
+      const logVerdict = c => {
+        const v = !c ? 'UNJUDGED' : IMPA.H.bad(c) ? (IMPA.H.empty(c) ? 'EMPTY' : 'BLACK') : 'GOOD';
+        BAKE_EV.judged++;
+        bakeEvent('impostor sheet L' + atlas.layer + ' ' + (tag ? tag.key + ' ' + tag.series : 'cone') + ' ' + v +
+          (c ? ' cover ' + (c.cover * 100).toFixed(3) + ' % mean ' + c.mean.toFixed(1) : '') +
+          ' bake ' + (atlas.bakeMs != null ? atlas.bakeMs.toFixed(1) : '?') + ' ms read ' + (bakeNow() - tRead0).toFixed(1) + ' ms try ' + (tries || 0));
+        if (--BAKE_EV.inFlight <= 0) {
+          BAKE_EV.inFlight = 0; const st = IMPA.H.stat();
+          bakeEvent('impostor atlas settled #' + (++BAKE_EV.seq) + ': ' + IMPA.used + ' layers, ' + BAKE_EV.judged + ' sheets judged, bake ' +
+            BAKE_EV.bakeMs.toFixed(0) + ' ms in all, ' + st.retries + ' retries, ' + st.held + ' held, ' + st.gaveUp + ' given up');
+        }
+      };
       atlas.check = null;
       if (typeof renderer.readRenderTargetPixelsAsync === 'function' && renderer.capabilities && renderer.capabilities.isWebGL2 !== false) {
-        verdictDue = true;
+        verdictDue = true; BAKE_EV.inFlight++; tRead0 = bakeNow();
         sheetCheckAsync(rt, N).then(shout, e => { console.warn('impostor bake: read-back failed (' + (e && e.message) + '), the sheet shown unjudged'); shout(null); });
       } else if (typeof renderer.readRenderTargetPixels === 'function') shout(sheetCheck(rt, N));   // the headless stub (GATE WORLDRENDER) has no readback
       // the layer known (below): held till the verdict lands, judged now if it already has (the sync read-back), shown if none is due
@@ -4932,6 +4954,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       renderer.copyTextureToTexture(rtN.texture, IMPA.nrm, null, at0);
       IMPA.dirtyMips = true;
       atlas.layer = layer; atlas.tex = IMPA.col; atlas.nrm = IMPA.nrm;
+      atlas.bakeMs = bakeNow() - tBake0; BAKE_EV.bakeMs += atlas.bakeMs;   // the flight log's bake time (the verdict's event)
       holdOrJudge(layer);   // WS-171: hidden till its read-back says good
       // readable by the inspector and the audit: the layer copied back into the shared
       // target and read (readRenderTargetPixels needs a framebuffer; the array has none)
