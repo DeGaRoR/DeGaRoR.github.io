@@ -1,0 +1,12 @@
+WORLDRENDER PASS
+DMGSCAR FAIL (3 of 111) | FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+COVER FAIL (1) | FAIL 18 density-1: the debris cut plants ~0.35 x the sticks (the rock stream's own count) and the same rocks  (sticks 6960 -> -7488 (x-1.08), rocks -984 -> 0)
+GREENGRASS PASS
+LAWN PASS
+FADES PASS
+LIGHT PASS
+COMMITHYGIENE PASS
+ROCKMAP PASS
+BUILT PASS
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-08T01:40:10Z

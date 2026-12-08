@@ -1,0 +1,9 @@
+job world-density-1-1
+ref claude/world-density-1 -> 910cc6c90303e55a5e6b3f20390dde54f1cbe23d
+start 2026-12-08T01:23:46Z
+nproc 4
+build 1
+cwd /workspace/wt-job-world-density-1-1
+cmd:
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=$(($(nproc)-1)) --only=COVER,DMGSCAR,GREENGRASS,LAWN,ROCKMAP,FADES,LIGHT,WORLDRENDER,BUILT,COMMITHYGIENE
+end 2026-12-08T01:40:10Z
