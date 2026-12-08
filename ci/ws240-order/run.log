@@ -1,0 +1,22 @@
+=== node flyDiy/tools/build.js
+tools/flight_core.js (5173.2 KB), index.html (20506.2 KB), dev.html (151.1 KB), career_core.0a69007d.js (683.0 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build b39941232cf5 (488 named inputs), 2237 ms
+=== build exit=0
+=== CMD 2026-12-08T09:58:59Z: cd flyDiy && node tools/_brakes_order_probe.js tools
+node:internal/modules/cjs/loader:1433
+  throw err;
+  ^
+
+Error: Cannot find module '/workspace/wt-job-ws240-order/flyDiy/tools/_brakes_order_probe.js'
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    at Function._load (node:internal/modules/cjs/loader:1216:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v22.23.5
+=== CMD exit=1 2026-12-08T09:58:59Z

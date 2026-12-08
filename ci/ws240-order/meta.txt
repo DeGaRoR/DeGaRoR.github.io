@@ -1,0 +1,9 @@
+job ws240-order
+ref claude/planes-ws240 -> 85f87ebe32a74772f4e006443e4ded182fa26692
+start 2026-12-08T09:58:56Z
+nproc 4
+build 1
+cwd /workspace/wt-job-ws240-order
+cmd:
+cd flyDiy && node tools/_brakes_order_probe.js tools
+end 2026-12-08T09:58:59Z
