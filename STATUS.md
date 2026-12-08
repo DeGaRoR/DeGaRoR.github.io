@@ -1,19 +1,21 @@
-# WORKER-1 status, 2026-12-08T20:48:54Z
+# WORKER-1 status, 2026-12-08T21:08:57Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - reds-derived-9b-a since 20:20:02Z
 - last progress: 
-- gate lines so far: 1
+- gate lines so far: 2
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
+- pilot-taxi-a  ref=017c24a48 build
 - ew30h-instant  ref=107bb40ea
 - ws246-cheap-g1  ref=7a30439b36f8a9394e269fe47e44da356abfe760 build
 - piers-base3  ref=98d935662
 - freight-1  ref=claude/planes-freight
 - cover-split-1  ref=8a24e2675 build
+- freezec-g1  ref=eb960e795
 - then the baseline master-node-e2795-sk1of3: 109 gates left, in 8-gate batches, a push after each
 
 ## Pushed (claude/ci-results-<id>)
