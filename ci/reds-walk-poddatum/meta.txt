@@ -1,0 +1,9 @@
+job reds-walk-poddatum
+ref claude/reds-walks -> 23acba20eb9e8d740338301629b7488abf4c448d
+start 2026-12-08T03:44:17Z
+nproc 4
+build 0
+cwd /workspace/wt-job-reds-walk-poddatum
+cmd:
+git fetch --unshallow origin || true; git fetch origin master; git worktree add --detach ../wt-poddatum 6976b6cf0; WALK_OUT=ci/reds-walk-poddatum/walk_out node flyDiy/tools/reds_walk/digest_walk.js ../wt-poddatum 6976b6cf0 cc4a9ef69 poddatum -- bash $(pwd)/flyDiy/tools/reds_walk/pod_datum.sh
+end 2026-12-08T04:07:39Z

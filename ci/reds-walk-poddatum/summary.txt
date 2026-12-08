@@ -1,0 +1,6 @@
+CHANGE at f9f813191 train L40J: merge origin/claude/ready/one-cessna-4
+--- tail of the walk (FINAL table) ---
+FINAL cc4a9ef69
+  FAIL c172: its datums are the join's
+
+=== CMD exit=0 2026-12-08T04:07:39Z
