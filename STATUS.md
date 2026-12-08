@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-08T21:27:25Z)
+# WORKER-3 status (2026-12-08T21:35:53Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -8,16 +8,16 @@ Alive. This worker cannot message sessions back: this file and the result branch
 reds-derived-9b
 
 ## Queue, in run order
-1. reds-retire-confirm - master (f3b86e723)
-2. deform-settle-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
-3. deform-fin-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
-4. deform-metal-rows-r2 - 8d036cae719fde4f1cbfbe5cec8f7531494960a8 (8d036cae7), build
-5. piers-a-2 - claude/world-piers/ws190-wip (8e58fa0b9)
-6. ws246-cheap-g3 - claude/ws246-mudfx-cheap (e13b9710a), build
-7. world-look-2 - claude/world-cover-look (0ca5fc7bc), build
-8. tutreg-1 - claude/tutorial-reg (aba4b3a7f)
-9. ws240-stol-r1 - claude/planes-ws240 (f86390fef)
-10. a0-fabric - 3a8028fde94023005abc9219a9710963fae7dd52 (3a8028fde)
+1. a0-fabric - 3a8028fde94023005abc9219a9710963fae7dd52 (3a8028fde)
+2. reds-retire-confirm - master (f3b86e723)
+3. deform-settle-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
+4. deform-fin-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
+5. deform-metal-rows-r2 - 8d036cae719fde4f1cbfbe5cec8f7531494960a8 (8d036cae7), build
+6. piers-a-2 - claude/world-piers/ws190-wip (8e58fa0b9)
+7. ws246-cheap-g3 - claude/ws246-mudfx-cheap (e13b9710a), build
+8. world-look-2 - claude/world-cover-look (0ca5fc7bc), build
+9. tutreg-1 - claude/tutorial-reg (aba4b3a7f)
+10. ws240-stol-r1 - claude/planes-ws240 (f86390fef)
 11. allowables-1 - f5aabf243 (f5aabf243), build
 12. shell-omega-base - f3b86e723 (f3b86e723)
 13. pilot-taxi-b - claude/pilot-rolltoe (017c24a48), build
