@@ -132,11 +132,11 @@ if (argv[0] === '--build') {
             out.push('[' + k + ' ' + c.id + '] piece q=' + q + ' n=' + o.ids.length + ' M=' + o.M.toFixed(1));
             for (const i of o.ids) out.push('  node ' + i + ' ' + (def.nodes[i].tag || '-') + ' p=' + [0, 1, 2].map(j => sim.p[i * 3 + j].toFixed(3)).join(',') +
               ' rest=' + def.nodes[i].p.map(x => (+x).toFixed(3)).join(',') + ' r=' + sim.r[i].toFixed(3) + ' so=' + so(i).toFixed(3) + ' yGround=' + (sim.p[i * 3 + 1] - (sim.r[i] - so(i)) - ELEV).toFixed(3));
-            recs.forEach((R, gi) => { const g = P.groups[gi], ix = R.idx0 || R.idx; let lo = Infinity, hi = -Infinity, at = null, nv = 0;
+            recs.forEach((R, gi) => { const g = P.groups[gi], ix = R.idx0 || R.idx; let lo = Infinity, hi = -Infinity, at = null, nv = 0, vLo = -1, loU = Infinity, atU = null;
               for (let t = 0; t < R.nt; t++) { if (R.dead && R.dead[t]) continue;
                 for (let e = 0; e < 3; e++) { const v = ix[t * 3 + e]; if ((R.vp ? R.vp[v] : 0) !== q || g.cv[v] !== SB.INH.cover) continue; nv++;
-                  const y = R.w[v * 3 + 1] - ELEV; if (y < lo) { lo = y; at = [R.w[v * 3], R.w[v * 3 + 1], R.w[v * 3 + 2]].map(x => x.toFixed(3)).join(','); } hi = Math.max(hi, y); } }
-              if (nv) out.push('  cover ' + (g.sec || g.key) + ': ' + nv + ' vertex-uses, y ' + lo.toFixed(3) + '..' + hi.toFixed(3) + ', lowest at ' + at); });
+                  const y = R.w[v * 3 + 1] - ELEV; if (y < lo) { lo = y; vLo = v; at = [R.w[v * 3], R.w[v * 3 + 1], R.w[v * 3 + 2]].map(x => x.toFixed(3)).join(','); } hi = Math.max(hi, y); const sg = R.sag ? R.sag[v] : 0; if (y + sg < loU) { loU = y + sg; atU = v; } } }
+              if (nv) out.push('  cover ' + (g.sec || g.key) + ': ' + nv + ' vertex-uses, y ' + lo.toFixed(3) + '..' + hi.toFixed(3) + ', lowest at ' + at + ' v=' + vLo + ' sag=' + (R.sag ? R.sag[vLo].toFixed(3) : 0) + ' layer=' + (g.layer ? g.layer[vLo] : '') + ' restV=' + [0,1,2].map(j => (+g.bD[vLo * 3 + j]).toFixed(3)).join(',') + ' | lowest UNDRAPED y=' + loU.toFixed(3) + ' (v=' + atU + ', sag ' + (R.sag ? R.sag[atU].toFixed(3) : 0) + ')'); });
           }
           fs.appendFileSync(process.env.DMGSETTLE_DIAG, out.join('\n') + '\n');
         }
