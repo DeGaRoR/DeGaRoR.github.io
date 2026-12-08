@@ -1,0 +1,9 @@
+job pilot-rolltoe-b
+ref e8b1a617c -> e8b1a617c2e4eb1a97e1e1fb5e43acaeb7384c7b
+start 2026-12-08T11:57:01Z
+nproc 4
+build 1
+cwd /workspace/wt-job-pilot-rolltoe-b
+cmd:
+node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=$(($(nproc)-1)) --only=PILOTMATRIX,WS109,RADIALDIV,ALTIPORT,UNIFY,ENGTORQUE,JOIN,SPECFIX
+end 2026-12-08T13:15:34Z
