@@ -18,3 +18,22 @@ pod: 128 first-parent commits 0b5b23b5a..e27956091 | node /workspace/wt-reds-wal
   read 117 7a29bcc50
   read 122 9123cdadf
   read 124 c628c9d99
+  read 123 3298499ef
+CHANGE at 2bea6b213 hotfix batch 44-53: merge claude/ready/spitfire-radiators-1
+    'c172': 'b2794a26:176515 5abc0ce7:10243',
+ -> 'c172': 'b2794a26:176515 2afa096:10242',
+    'metal': 'b2794a26:176515 5abc0ce7:10243',
+ -> 'metal': 'b2794a26:176515 2afa096:10242',
+CHANGE at 3298499ef Hotfix 65: aerial-across-1 (WS-231, C172 nav aerial off the dorsal + across row)
+    'c172': 'b2794a26:176515 2afa096:10242',
+ -> 'c172': '754c169f:176538 2afa096:10242',
+    'metal': 'b2794a26:176515 2afa096:10242',
+ -> 'metal': '754c169f:176538 2afa096:10242',
+FINAL e27956091
+  'c172': '754c169f:176538 2afa096:10242',
+  'cub': '7d2ac616:144517 c8320aa1:10201',
+  'floats': 'c3cf46f1:181090 eacab22e:9943',
+  'jodel': '80501d88:171286 7fc5c51e:10185',
+  'metal': '754c169f:176538 2afa096:10242',
+  'twinf': '5dbc2296:160698 3359bf8b:9926',
+
