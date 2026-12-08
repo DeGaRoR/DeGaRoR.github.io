@@ -228,7 +228,9 @@ async function start(o) {
       return d.result.value;
     };
     rig.J = async expr => { const s = await rig.ev('Promise.resolve(' + expr + ').then(v => JSON.stringify(v === undefined ? null : v))'); return s == null ? null : JSON.parse(s); };
-    rig.frames = n => rig.ev(FRAMES(n || 1));
+    // n frames in calls of at most 5 (WS-224, 8 Dec): on software GL at the top rung a frame takes > 5 s, and fly()'s
+    // 30-frame settle in ONE call ran past ev's 150 s on a cool box - the same frames waited, each call well inside the guard
+    rig.frames = async n => { let k = n || 1, v = 1; while (k > 0) { const c = Math.min(k, 5); v = await rig.ev(FRAMES(c)); k -= c; } return v; };
     rig.cmd = cmd;   // CONTROLS-STRIP (16 Nov): the raw CDP call, for a rig that must resize the viewport (Emulation) or read the DOM layer
     rig.why = async () => { try { const w = JSON.parse(await rig.ev(WHY, 10000)); w.errors = rig.errors.slice(-10); w.ageS = Math.round((Date.now() - t0) / 1000); return w; } catch (e) { return { whyFailed: String(e.message || e), errors: rig.errors.slice(-10) }; } };
 
