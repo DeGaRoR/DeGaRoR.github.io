@@ -1,0 +1,5 @@
+REFERENCE: r39 cut back to 30 m north of r_taxi_e (the taxiway graded alone); pavement |off| <= 13 m
+V4 junction jd49, pad 42     pavement moved > 1 cm at 1066 of 8748, the most 11.1 cm at [50.1,656,-13]
+     worst by offset across the taxiway (m: cm) -13:11.1 -12:-5.5 -11:-5.5 -10:-5.5 -9:-5.5 -8:-5.5 -7:-5.5 -6:-5.5 -5:-5.5 -4:-5.5 -3:-5.5 -2:-5.5 -1:-5.5 0:-5.5 1:-5.5 2:-5.5 3:-5.5 4:-5.5 5:-5.5 6:-5.5 7:-5.5 8:-5.5 9:-5.5 10:-5.5 11:-4.7 12:5.0 13:6.5
+     r39 line, m from the centreline : cm vs before  -30:+2 -27:+5 -24:+12 -21:+19 -18:+14 -15:+9 -12:+2 -9:+0 -6:+0 -3:+0 0:+0 3:+0 6:+0 9:+0 12:+0 15:+22 18:+34 21:+29 24:+20 27:+15 30:+15 33:+24 36:+39 39:+30 42:+21
+     1 joins on r39 [crossing:r39xtaxi:HOME:1], all 73, graph 26982 vertices
