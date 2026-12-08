@@ -1009,6 +1009,12 @@ const GATES = [
   // the tyre reading as a circle, and the leg mirroring vertex for vertex.
   // Runs headless on a THREE stub, which is the only reason it never existed.
   { id: 'GEAR', file: '_gear_check.js', tier: 'core' },
+  // WS-241 (the user via A0, 7 Dec: "professional 3d models for the brake systems"): THE BRAKES AS DRAWN - per option
+  // (disc, double, drum, the sailplane's hub drum; hydraulic or cable) its parts on the wheel (rotor, calipers astride it,
+  // the torque plate; the drum, its backing plate, cam lever or wheel cylinder), the triangle budget, nothing fixed on a
+  // spinning bag; in the cage no new draw call, the line up the leg, the cockpit's control (toe, heel, hand, the handle);
+  // and its mutants (broken copies of _gear_gen.js) each red
+  { id: 'BRAKEDRAW', file: '_brake_draw_check.js', tier: 'core', wall: 600 },
   // RETRACT-1 (futureDesigns/RETRACT-STUDY-2026-11.md §3.1): THE RETRACTABLE GEAR - the spec, the bill, the squat switch,
   // the expert's circuit (up in the climb, down for the circuit), the drag, the gear-up landing, the power and the
   // emergency, the forgetful person, the horn; on the metal Cessna fixture, with retract and without

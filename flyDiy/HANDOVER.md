@@ -321646,3 +321646,20 @@ The user's OK 6 Dec via A0: left = menu, hangar switch, plane name (kept); top r
   Cessna's engine x row, "no tool flies a validated build raw") - THE SAME 4 with R5 (1) taken out (jp_noR51.log),
   and WS-260 does not touch the node chain: master's own after hotfixes 78-82 (FIN-FOLD's re-capture), master's
   run: claude/ci-results-ew29-master-jp.
+
+### WS-241 - THE BRAKES DRAWN AS PARTS (the user: the brake models matter)
+- What a card's gear.brakes says is now drawn at the wheel (_gear_gen.js, _cage_gear.js): the disc (a turned rotor on
+  the hub, a caliper reaching both faces, its torque plate on the axle flange), the double (two pucks a wheel, the rotor
+  clamped to 1.16 x the bead so it clears the 8" rim's seat), the drum and the heel drums (a backing plate, its anchor
+  arm), the sailplane drum. The line runs up the leg to the fuselage (a pigtail at the port; a lever leg's hose in the
+  arm's dark bag, under the axle boss, to a swivel). In the cockpit (_cage_crew.js): toe pedals, heel pedals or the
+  hand lever, by brakeCtl; the hand brake is drawn with the pilot's pedals (no second station copy).
+- GATE BRAKEDRAW (tools/_brake_draw_check.js, new): every kind on 8" and the bush wheels - the parts on the leg's side,
+  the rotor true on the axle and inside the rim's seat, the caliper on both faces, the line's pigtail at its port. It
+  reads the game's own spec (_load_build.js gameSpec), so JOINPARITY's census does not list it.
+- Gates (cloud, 5a368ab1f): BRAKEDRAW, CLIP, GEAR, RETRACT, WILGAGEAR PASS; JOINPARITY = master's 4 (metal Cessna and
+  twin float node = page, the metal Cessna's engine nodes, the raw-tool census); BUILT + COMMITHYGIENE PASS on the box.
+- Stills (SwiftShader, plane_shot at:<the left wheel>): the MiniMax's drum and the Ruckus's disc. The Ruckus's
+  balloon tyre hides the caliper from outside; a C172 with spats shows nothing (no gear.brakes on that card).
+- Lesson: plane_shot close:<az>/<el>/<dist> aims at the aeroplane's middle; a wheel needs at:<x>/<y>/<z>/... in the
+  layers' frame (the edWheelL box centre, measured with _scene_headless sceneBuild).
