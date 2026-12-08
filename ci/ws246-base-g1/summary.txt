@@ -1,0 +1,14 @@
+SOILWET PASS
+SOFTGROUND PASS
+PHONEFX FAIL (1) | FAIL the render scale is the preset's (1) while profile.js scale is null
+SKIS FAIL (7) | FAIL builds/cub_2026-09-20_corrected.json: def 67eaf6303c49, sheet 92c4c3242a44, 300 steps 4ca749961afd (base 67eaf6303c49 / 59b09f2c0aa5 / 4ca749961afd)
+FRAMECOST FAIL (2) | FAIL cub stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+MEDIA PASS
+WEATHER PASS
+DUST PASS
+SNOWMUDFX PASS
+MUDCOAT PASS
+MUDDEPOSIT PASS
+GFXLOOK PASS
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-08T01:23:31Z
