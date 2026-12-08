@@ -123,6 +123,7 @@ yes(/cmd: 'place'[^\n]*turn: \+o\.turn/.test(read('src/viewer/sim_link.js')), 't
   const m0 = app.indexOf('function sceneMoor()'), m1 = app.indexOf('\n  }\n', m0), moor = m0 >= 0 ? app.slice(m0, m1) : '';
   yes(moor && /scenePlace\(\{ pose: P0 \}\)/.test(moor) && /scenePlace\(\{ pose: \{ hdg/.test(moor) && !/\bturn\b/.test(moor.replace(/\/\/[^\n]*/g, '')),
     'the dock scene moors by pose twice (to measure the reach, then alongside) and never turns a live aeroplane');
+  yes(/scenePlace\(\{ pose: P0 \}\)\.then\(\(\) => sceneFrames\(\d+\)\)/.test(moor), 'the reach is read a few drawn frames after the first pose (the page takes a worker\'s placed snapshot on a frame, draft 3)');
 }
 
 console.log('5. the page');
