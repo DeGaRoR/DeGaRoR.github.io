@@ -1,0 +1,46 @@
+===== BUILD node flyDiy/tools/build.js
+tools/flight_core.js (5158.6 KB), index.html (20446.3 KB), dev.html (151.1 KB), career_core.04abe504.js (679.7 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build c1a28024d00b (488 named inputs), 3885 ms
+===== BUILD EXIT 0
+===== CMD 1/3 2026-12-08T01:15:59Z: cd flyDiy && node tools/_splat_check.js --selftest; echo "SELFTEST _splat_check.js --selftest exit $?"
+  --selftest: breaking each rule in turn
+PASS a code naming a set outside the library is caught
+PASS a zero scale under a named set is caught
+PASS a far slot naming no set is caught
+PASS a split pair out of order is caught
+PASS the parallax turned on is caught
+PASS the rock's far fade out of order is caught (R1)
+PASS a grade gain that is not a hex is caught
+PASS a library past NLIB is caught
+PASS R1's sets naming a set outside the library are caught
+PASS a missing code row is caught
+PASS a manifest out of the library's order is caught
+PASS a manifest naming a file the store lacks is caught
+PASS a manifest metres off the library is caught
+   real muskeg on Jolene with the slope gate: 2.71 km2, 1.49 % water, 7 ponds/km2, median 336 m2, largest 12992 m2
+PASS a textureGrad on the array is caught
+   real muskeg on Jolene with the slope gate: 2.71 km2, 1.49 % water, 7 ponds/km2, median 336 m2, largest 12992 m2
+PASS a constant-bound candidate loop is caught
+   real muskeg on Jolene with the slope gate: 2.71 km2, 1.49 % water, 7 ponds/km2, median 336 m2, largest 12992 m2
+PASS a loop in the sample chain (and a 4th sSet call site) is caught
+   real muskeg on Jolene with the slope gate: 2.71 km2, 1.49 % water, 7 ponds/km2, median 336 m2, largest 12992 m2
+PASS a local array back in the lean program's vote is caught (G2075)
+   real muskeg on Jolene with the slope gate: 2.71 km2, 1.49 % water, 7 ponds/km2, median 336 m2, largest 12992 m2
+PASS an array without highp is caught
+   real muskeg on Jolene with the slope gate: 2.71 km2, 1.49 % water, 7 ponds/km2, median 336 m2, largest 12992 m2
+PASS an `out` parameter on the chain is caught
+   real muskeg on Jolene with the slope gate: 2.71 km2, 1.49 % water, 7 ponds/km2, median 336 m2, largest 12992 m2
+PASS the colour left undecoded is caught
+   real muskeg on Jolene with the slope gate: 2.71 km2, 9.24 % water, 626 ponds/km2, median 48 m2, largest 1104 m2
+PASS the puddle field as it was - tiled every 133 m, 13 % open water - is caught
+PASS v2: the tree as it stands passes 3b (stage 0 under ?ground=v2s0, plain asked)
+PASS v2: a textureLod on the array is caught
+PASS v2: a local array is caught
+PASS v2: a loop is caught
+PASS v2: the normal array back in S0 is caught
+PASS v2: a uniform the ground's uniforms object lacks is caught
+PASS v2: a stage drawn with no ?ground= (not dormant) is caught
+   real muskeg on Jolene with the slope gate: 2.71 km2, 1.49 % water, 7 ponds/km2, median 336 m2, largest 12992 m2
+PASS the tree as it stands passes all three
+GATE SPLAT (selftest): PASS
+SELFTEST _splat_check.js --selftest exit 0
+===== EXIT 0 2026-12-08T01:16:23Z

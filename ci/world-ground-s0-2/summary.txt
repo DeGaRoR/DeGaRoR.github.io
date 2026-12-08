@@ -1,0 +1,2 @@
+
+SELFTEST _splat_check.js --selftest exit 0
