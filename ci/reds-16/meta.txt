@@ -1,0 +1,12 @@
+note: run exactly as sent (it builds by run_gates' default; nothing committed). run.log is raw: every FAIL / ok line.
+job: reds-16
+ref: claude/reds-16
+sha: 917e9ac919caf0e5a025c4973169d951021e4e61
+start: 2026-12-08T20:54:26Z
+nproc: 4
+node: v22.23.5
+NOTE: ref claude/reds-16 is at 917e9ac91, not the expected 70b12c206; ran the live ref.
+cmd: cd flyDiy && node tools/run_gates.js --only=CLOUDGHOST,GEOPARITY,STORYPACK,ENGCONFIG,COMMITHYGIENE --jobs=2
+exit: 1
+end: 2026-12-08T20:59:11Z
+out: claude/ci-results-reds-16 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
