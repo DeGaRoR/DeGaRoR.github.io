@@ -1,0 +1,9 @@
+job pl-fc-r1a
+ref claude/perf-lead-fcbisect -> 141b8c418e8d06250a388dccd84641e11702ca69
+start 2026-12-08T04:08:05Z
+nproc 4
+build 0
+cwd /workspace/wt-job-pl-fc-r1a
+cmd:
+cp flyDiy/tools/perf/fc_census_at.sh /tmp/ && bash /tmp/fc_census_at.sh ci/pl-fc-r1a ec3d6db38
+end 2026-12-08T04:12:36Z
