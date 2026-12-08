@@ -237,6 +237,11 @@ CLIP FAIL  FAIL c172/rest: navAerial/centre [access, on body body] 22.3 mm INTO 
     FAIL c172/flex: navAerial/centre [access, on body body] 22.3 mm INTO edFinSkin (allow 3.4 mm), 17% of 216 v buried, at (0.00, 0.58, -0.82) — the fitting moves, the skin does not
     FAIL no NEW fitting inside a skin or another layer at rest, at full travel or under flex (4 new, 6 known in the baseline)
 GEAR PASS
+JOINPARITY FAIL  FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.613/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484924056771908 vs 8.477218907026227
+    FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.613/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484924056771908 vs 8.477218907026227
+    FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+    FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+    FAIL no tool flies a validated build raw: _beta_check.js, _brake_draw_check.js, _garagetaps_check.js, _muddeposit_check.js, _precise_check.js, _qscut_check.js, _tutorlock_check.js, _unify_check.js, large_hangar_shot.js, large_hangar_store_shot.js
 RETRACT PASS
 WILGAGEAR FAIL  FAIL  the Cub, tapered: through the whole stroke (13 poses a side, 156156 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 0.1 mm (the arm at 1.00 of the stroke)
     FAIL  the Cub, tapered: through the whole stroke (13 poses a side, 156156 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 0.1 mm (the arm at 1.00 of the stroke)
