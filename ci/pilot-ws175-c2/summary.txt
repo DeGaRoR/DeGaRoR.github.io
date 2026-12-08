@@ -1,3 +1,13 @@
+ARCHETYPES FAIL  FAIL   Chinook-alike: the circuit completes — rejected-takeoff
+    GATE ARCHETYPES: PASS
+    FAIL   Chinook-alike: the circuit completes — rejected-takeoff
+    GATE ARCHETYPES: FAIL (1)
+    FAIL   Caravan-alike: the circuit completes — null
+    FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+    FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+    GATE ARCHETYPES: FAIL (3)
+    FAIL   LS4-alike: the circuit completes — rejected-takeoff
+    GATE ARCHETYPES: FAIL (1)
 DESIGNCHECK FAIL  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
     FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
     GATE DESIGNCHECK: FAIL
