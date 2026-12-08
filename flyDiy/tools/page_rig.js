@@ -43,6 +43,8 @@
 //     page     'index.html' (default) or 'dev.html': the load door, never raw build files
 //     boot     seconds allowed for BOOT.state 'gone' (default 420)
 //     needGpu  true (default): refuse SwiftShader / a software GPU before the boot is spent
+//     soft     true (WS-258, 8 Dec): FORCE SwiftShader (ANGLE's software GPU) - a draft on a CPU token, never the real GPU
+//              outside a booked slot (needGpu false alone lets Chrome take the real GPU: it drew on the RTX at 00:33)
 //     init     page JS run before every load, after the wipe (a career on a rig: q 'mode=career' + the init RIG-PROCEDURE 2 names)
 //     onNavigate async diagnostic callback receiving rig before the boot wait; throw to stop a phase-only probe cleanly
 //
@@ -200,7 +202,9 @@ async function start(o) {
     const playerPort = o.live ? await freePort() : 0;
     // HEADED (the user 22 Nov: GPU work in a visible window): Chrome backgrounds a covered window (no rAF: 'no frame drawn in 5 s')
     const HEADED_ARGS = ['--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--disable-background-timer-throttling', '--window-position=0,0'];
-    ch = spawn(chrome, [...(o.headed ? HEADED_ARGS : ['--headless=new']), '--remote-debugging-port=' + playerPort, '--window-size=' + size[0] + ',' + size[1], '--user-data-dir=' + udd,
+    // WS-258: o.soft forces the software GPU (a CPU-token draft); it implies needGpu false
+    const SOFT_ARGS = o.soft ? ['--use-angle=swiftshader', '--use-gl=angle', '--enable-unsafe-swiftshader'] : [];
+    ch = spawn(chrome, [...(o.headed ? HEADED_ARGS : ['--headless=new']), ...SOFT_ARGS, '--remote-debugging-port=' + playerPort, '--window-size=' + size[0] + ',' + size[1], '--user-data-dir=' + udd,
       '--disable-gpu-sandbox', ...(o.live ? [] : ['--disable-frame-rate-limit', '--disable-gpu-vsync']), '--no-first-run', '--hide-scrollbars', '--no-default-browser-check', 'about:blank'], { stdio: 'ignore' });
     let dport = playerPort; for (let i = 0; i < 80 && !dport; i++) { await sleep(250); try { dport = +fs.readFileSync(path.join(udd, 'DevToolsActivePort'), 'utf8').split('\n')[0]; } catch (e) {} }
     if (!dport) throw new Error('page_rig: Chrome never opened its debugging port');
@@ -224,7 +228,9 @@ async function start(o) {
       return d.result.value;
     };
     rig.J = async expr => { const s = await rig.ev('Promise.resolve(' + expr + ').then(v => JSON.stringify(v === undefined ? null : v))'); return s == null ? null : JSON.parse(s); };
-    rig.frames = n => rig.ev(FRAMES(n || 1));
+    // n frames in calls of at most 5 (WS-224, 8 Dec): on software GL at the top rung a frame takes > 5 s, and fly()'s
+    // 30-frame settle in ONE call ran past ev's 150 s on a cool box - the same frames waited, each call well inside the guard
+    rig.frames = async n => { let k = n || 1, v = 1; while (k > 0) { const c = Math.min(k, 5); v = await rig.ev(FRAMES(c)); k -= c; } return v; };
     rig.cmd = cmd;   // CONTROLS-STRIP (16 Nov): the raw CDP call, for a rig that must resize the viewport (Emulation) or read the DOM layer
     rig.why = async () => { try { const w = JSON.parse(await rig.ev(WHY, 10000)); w.errors = rig.errors.slice(-10); w.ageS = Math.round((Date.now() - t0) / 1000); return w; } catch (e) { return { whyFailed: String(e.message || e), errors: rig.errors.slice(-10) }; } };
 
@@ -232,7 +238,7 @@ async function start(o) {
     // the real-GPU check on about:blank, before a boot is spent on SwiftShader
     rig.gpu = await rig.ev("(() => { const g = document.createElement('canvas').getContext('webgl2'); if (!g) return null; const d = g.getExtension('WEBGL_debug_renderer_info'); return d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : g.getParameter(g.RENDERER); })()");
     log('gpu ' + rig.gpu);
-    if (o.needGpu !== false && !REAL_GPU(rig.gpu)) throw new Error('page_rig: not on a real GPU: ' + rig.gpu);
+    if (o.needGpu !== false && !o.soft && !REAL_GPU(rig.gpu)) throw new Error('page_rig: not on a real GPU: ' + rig.gpu);
     await cmd('Page.addScriptToEvaluateOnNewDocument', { source: wipeScript(o.seed) });
     if (o.init) { await cmd('Page.addScriptToEvaluateOnNewDocument', { source: String(o.init) }); log('INIT script before the load: ' + String(o.init).slice(0, 120)); }
     if (o.seed) log('SEEDED localStorage before the load: ' + Object.keys(o.seed).join(', ') + ' (a failure must be retried without the seed)');
@@ -267,7 +273,7 @@ async function start(o) {
     }
     const g2 = await rig.ev("(() => { const g = window.FLYDIY_RENDERER && FLYDIY_RENDERER.getContext(), d = g && g.getExtension('WEBGL_debug_renderer_info'); return d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : null; })()");
     if (g2 && g2 !== rig.gpu) { log('the game renderer reports ' + g2); rig.gpu = g2; }
-    if (o.needGpu !== false && g2 && !REAL_GPU(g2)) throw new Error('page_rig: the game renderer is not on a real GPU: ' + g2);
+    if (o.needGpu !== false && !o.soft && g2 && !REAL_GPU(g2)) throw new Error('page_rig: the game renderer is not on a real GPU: ' + g2);
     log(await rig.ev(PAGE_HOOK));
   } catch (e) { clearTimeout(capT); kill(); process.removeListener('exit', onExit); process.removeListener('SIGINT', onInt); process.removeListener('SIGTERM', onInt); throw e; }
 
