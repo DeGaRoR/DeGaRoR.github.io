@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 95a05a6ae29ee145
+// body-sha256: d87ee6b7ec9f1d51
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -28255,6 +28255,8 @@ const SERVO_GAINS = {
   // the crosswind decrab
   decrabAgl: 3.5, decrabK: 2.2, decrabD: 0.6, decrabI: 1.0, decrabIMax: 0.2, decrabMax: 0.35,
   decrabBank: 0.12, xwArm: 0.5,
+  // WS-175 FLARE-ALIGN's grade limit (alignArmed below): no calm-air alignment onto an altiport steeper than this at the aim
+  alignGradeMax: 0.15,
   // G1937: THE STEP-ATTITUDE HOLD (servoStepHold): de = stepDe0 + stepK (stepTrim - trim) - stepD trim-rate, trim in
   // deg, from stepV (m/s) on the step - DAMP's GATE FLOATS script law, owned here as a technique the gates call
   stepDe0: 0.2, stepK: 0.04, stepD: 0.01, stepTrim: 6, stepV: 9,
@@ -28582,8 +28584,13 @@ function makeServos(sim, def, opts) {
   // 0.75 of rudder (the linked tail wheel 21 deg at 12.7 m/s) and the nose swung through to +24 deg: 4.8 m across a 6 m
   // strip. FAA-H-8083-3 (as recalled): the longitudinal axis aligned with the runway at touchdown, held with the rudder, the
   // drift with the aileron - the decrab's own law. Below decrabAgl, a taildragger flies it in calm air too; a tricycle and
-  // the water keep the crosswind arming bit for bit
-  S.alignArmed = (agl) => !trike && agl < g('decrabAgl');
+  // the water keep the crosswind arming bit for bit.
+  // ...NOT ONTO A STEEP ALTIPORT (GATE WS109 row 4, 8 Dec: the Expert Jodel onto Mountainside, 22-33 % at the aim). There the
+  // round-out is a pull-up onto the hill at full power (30 deg of pitch), and the flare's `agl` (over the aim's altitude) is
+  // under decrabAgl for only the ~2 s around the touch: the lateral flipped LOC -> DECRAB -> LOC in the pull-up, the Jodel
+  // touched 7 deg off, bounced, swung to 36 deg and parked 79 m short of the top (alignment off: the top, 2 m short, as
+  // master). Over alignGradeMax (0.15) at the aim the flare keeps master's law; Skyline's ~8-10 % (Megan) keeps the alignment
+  S.alignArmed = (agl, grade) => !trike && agl < g('decrabAgl') && !((grade || 0) > g('alignGradeMax'));
 
   // ---- throttle -----------------------------------------------------------------
   S.speedThrottle = (Vtgt) => {
@@ -35199,7 +35206,7 @@ function makePilot(sim, def, world, opts) {
           goAround('flown off the flare: ' + Math.round(aglG) + ' m up with ' + Math.round(left) + ' m of strip left'); break; }
         // B4: armed on the STRIP-FRAME crosswind (|windZ| + |windX| armed it on
         // a headwind straight down the strip too) — 39b_servos.js decrabArmed
-        const decrab = SV.decrabArmed(agl, F) || (!sim.hydro && SV.alignArmed(agl));   // WS-175 FLARE-ALIGN (39b alignArmed)
+        const decrab = SV.decrabArmed(agl, F) || (!sim.hydro && SV.alignArmed(agl, altG));   // WS-175 FLARE-ALIGN (39b alignArmed; altG: not onto a steep altiport)
         // G2385 (DMG-RECAL2; ported 2 Nov): ON THE WATER THE DRIFT IS KILLED BEFORE THE TOUCH - the upwind wing low (the
         // sideslip), FAA-H-8083-23's crosswind landing (as recalled): a float that meets the water sliding sideways trips the
         // aeroplane onto its downwind float. The decrab's bank is a track law; the Cessna on floats met the water drifting
