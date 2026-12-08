@@ -1,7 +1,9 @@
-PILOTACT FAIL GATE PILOTACT: FAIL (1) (no FAIL-prefixed rows; see run.log)
-TAKEOFF FAIL FAIL stand · 2 m/s cross (-z): the stab rolls under 2.5 deg against the mains through the taxi (G199.5, P6) — 2.70 deg
+PILOTACT FAIL (GATE PILOTACT: FAIL (1))
+    TOO BUSY stock:HOME:calm:stand: taxi rudder 34.2 reversals/min > 20
+TAKEOFF FAIL (GATE TAKEOFF: FAIL)
+    FAIL stand · 2 m/s cross (-z): the stab rolls under 2.5 deg against the mains through the taxi (G199.5, P6) — 2.70 deg
     FAIL turn-around (cub, East Point): never off the strip — 22.0 s, -5.7 m past an end
-TAXICLEAR CUT (a run killed by its run_gates timeout; 10 FAIL rows in what did run)
+TAXICLEAR NO VERDICT (ETIMEDOUT/killed: [spawn error] ETIMEDOUT after 1800000 ms); 3 GATE line(s): GATE TAXICLEAR: FAIL (2), GATE TAXICLEAR: FAIL (2), GATE TAXICLEAR: FAIL (1)
     FAIL 9 the user's Cub taxied from the mill and took off  (t 360 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL)
     FAIL 9 the user's Cub touched nothing  (167 node contacts (item@7238,-15362 in ROLL), 0 trunk hits, crashed false)
     FAIL 9 the user's Cub wing kept 1.5 m off every footprint  (-0.01 m, item mn_s_mine/bunk at (7243.1, -15368.1) in ROLL, t 34 s)
@@ -12,13 +14,18 @@ TAXICLEAR CUT (a run killed by its run_gates timeout; 10 FAIL rows in what did r
     FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: the altiport (280 m) too short for it from where it lines up - the take-off rejected, said, and stopped on the strip  (no rejection said | LINEUP>STOP>HOLD>ROLL>LIFTOFF, stopped -136.3 m along / -0.6 m across the strip
     FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: touched nothing  (0 node contacts, 0 trunk hits, crashed true)
     FAIL 11c the user's Cub from Jumbo Mine's street 45 m from its south end: touched nothing  (0 node contacts, 0 trunk hits, crashed true)
-LINEUP FAIL FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+LINEUP FAIL (GATE LINEUP: FAIL (6))
+    FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
     FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
     FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
     FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
     FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 244 s
     FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 0.89 m, 7.90 deg
-DESTTO FAIL FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL
-FLIGHTQ FAIL FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
-ROUTE FAIL FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
-TAILWHEEL FAIL FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
+DESTTO FAIL (GATE DESTTO: FAIL)
+    FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL
+FLIGHTQ FAIL (GATE FLIGHTQ: FAIL (1))
+    FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
+ROUTE FAIL (GATE ROUTE: FAIL)
+    FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+TAILWHEEL FAIL (GATE TAILWHEEL: FAIL (1))
+    FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
