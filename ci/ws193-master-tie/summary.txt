@@ -26,7 +26,7 @@ DMGWALL FAIL  FAIL  metal nosein: the wall out past 1 mm 18.439 % <= 2 % (the ba
     FAIL  metal nosein: past 1 cm 4300 of 864069 (<= 0.1 %)
 HANGAR PASS
 HITBOX PASS
-HOUSEWORKER THROW  [spawn error] ETIMEDOUT after 1800000 ms
+HOUSEWORKER CUT(run_gates timeout)  [spawn error] ETIMEDOUT after 1800000 ms
 LIFE THROW  TypeError: L.masts is not a function
 METKIT PASS
 OBSTACLE FAIL  FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
