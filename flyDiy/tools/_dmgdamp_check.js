@@ -22,6 +22,10 @@
 //   - the last window <= 0.5 x the damper-off run's (DEFDAMP still does the work, the beams' own dampers alone do less);
 //   - every window within 10 % of the old damper's (the deformation is damped as before: a pluck carries no rotation
 //     worth the name, so the old and the new damper see the same deformation).
+// THE ENGINES ARE OFF (8 Dec 2026, * Deform; REDS sweep): G2080 ENGINE-TORQUE gave the running propeller its reaction
+// torque and gyroscopic couple (H = I_p Omega forward, the airframe pays H x omega) - with the reset's idling engines every
+// spin drifted (pitch 8-21 %, yaw 0.2-0.6 %, roll 0.3-2.8 % in 10 s: the gyro's order, H along roll), the airframe's L
+// traded with the rotor's. This gate measures the deformation damper, so the airframe spins with its key off.
 //   node tools/_dmgdamp_check.js [--show]       -> "GATE DMGDAMP: PASS|FAIL"
 'use strict';
 const path = require('path');
@@ -40,6 +44,10 @@ function vacSim(key, mode) {
   if (mode === 'off') d.params.defDamp = 0;
   const sim = C.makeSim(d, null); sim.reset(0);
   sim.setAtmos(VAC, 0);
+  // the engines OFF (the key): since G2080 ENGINE-TORQUE (12 Oct; on master with a69f31fda) a running prop is a rotor
+  // whose reaction torque and gyroscopic couple trade angular momentum with the airframe - real physics, but not the
+  // node set's own: the vacuum premise (no torque about the CG) holds only with the prop stopped
+  for (let i = 0; i < (sim.eng || []).length; i++) sim.setEngine(i, { key: 'off' });
   for (let i = 0; i < sim.n; i++) sim.p[i*3+1] += 3000;
   return { sim, m: d.nodes.map(nd => nd.m), def: d };
 }
