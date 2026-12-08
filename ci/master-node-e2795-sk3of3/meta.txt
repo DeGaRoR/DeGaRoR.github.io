@@ -14,3 +14,4 @@ note: paused at the batch-2 boundary (21:27 UTC on) while the priority jobs mapr
 out: claude/ci-results-master-node-e2795-sk3of3 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
 note for A0 (23:16): the run was not cut. It runs detached (nohup), not under the tool timeout; the 'THROW (no result in log)' rows were gates not yet reached (the summary now says PENDING). Partials were pushed every 30 min (21:30, 22:00 UTC = 22:30, 23:00 CET). Batch 2 (CREWSYM..ENGDRAWN) was let finish; then the lane jobs run first, in batches of 6 with a push after each, and the baseline resumes after them, 6 gates a batch.
 batch exit: (batch 2 ended 22:31:28); baseline set aside for the lane jobs (A0 23:16), the rest resumes in batches of 6
+note: summary.txt rewritten 05:05:31 under A0's verdict rule.
