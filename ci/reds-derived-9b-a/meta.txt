@@ -11,3 +11,4 @@ cd flyDiy && echo "##### shard 1/10"; timeout 2400 node --max-old-space-size=614
 cd flyDiy && echo "##### shard 2/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=2/10; echo "##### shard 2 exit $?"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-derived-9b-a
 cd flyDiy && echo "##### shard 3/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=3/10; echo "##### shard 3 exit $?"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-derived-9b-a
 cd flyDiy && echo "##### shard 4/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=4/10; echo "##### shard 4 exit $?"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-derived-9b-a
+end 2026-12-08T21:29:10Z

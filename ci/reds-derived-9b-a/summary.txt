@@ -1,24 +1,36 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-08T20:20:19Z: cd flyDiy && node tools/build.js
-=== CMD 2026-12-08T20:20:21Z: cd flyDiy && echo "##### shard 0/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=0/10; echo "##### shard 0 exit $?"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-derived-9b-a
-GATE DERIVED: PASS
-=== CMD 2026-12-08T20:42:59Z: cd flyDiy && echo "##### shard 1/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=1/10; echo "##### shard 1 exit $?"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-derived-9b-a
-GATE DERIVED: PASS
-=== CMD 2026-12-08T20:49:36Z: cd flyDiy && echo "##### shard 2/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=2/10; echo "##### shard 2 exit $?"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-derived-9b-a
-GATE DERIVED: PASS
-=== CMD 2026-12-08T21:17:08Z: cd flyDiy && echo "##### shard 3/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=3/10; echo "##### shard 3 exit $?"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-derived-9b-a
-GATE DERIVED: PASS
-=== CMD 2026-12-08T21:23:14Z: cd flyDiy && echo "##### shard 4/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=4/10; echo "##### shard 4 exit $?"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-derived-9b-a
-GATE DERIVED: PASS
-
-# parsed table (ID STATUS | first failing line)
-DERIVED PASS (direct)
-DERIVED PASS (direct)
-DERIVED PASS (direct)
-DERIVED PASS (direct)
-DERIVED PASS (direct)
 === CMD exit=0 2026-12-08T20:20:21Z
+=== CMD 2026-12-08T20:20:21Z: cd flyDiy && echo "##### shard 0/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=0/10; echo "##### shard 0 exit $?"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-derived-9b-a
+##### shard 0/10
+  GATE DERIVED [shard 0/10]: 42 aeroplanes, the derived reads' own rows
+GATE DERIVED: PASS
+SHARD 0/10: 5 of 42 heavy jobs
+##### shard 0 exit 0
 === CMD exit=1 2026-12-08T20:42:59Z
+=== CMD 2026-12-08T20:42:59Z: cd flyDiy && echo "##### shard 1/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=1/10; echo "##### shard 1 exit $?"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-derived-9b-a
+##### shard 1/10
+  GATE DERIVED [shard 1/10]: 42 aeroplanes, the derived reads' own rows
+GATE DERIVED: PASS
+SHARD 1/10: 5 of 42 heavy jobs
+##### shard 1 exit 0
 === CMD exit=1 2026-12-08T20:49:36Z
+=== CMD 2026-12-08T20:49:36Z: cd flyDiy && echo "##### shard 2/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=2/10; echo "##### shard 2 exit $?"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-derived-9b-a
+##### shard 2/10
+  GATE DERIVED [shard 2/10]: 42 aeroplanes, the derived reads' own rows
+GATE DERIVED: PASS
+SHARD 2/10: 4 of 42 heavy jobs
+##### shard 2 exit 0
 === CMD exit=1 2026-12-08T21:17:08Z
+=== CMD 2026-12-08T21:17:08Z: cd flyDiy && echo "##### shard 3/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=3/10; echo "##### shard 3 exit $?"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-derived-9b-a
+##### shard 3/10
+  GATE DERIVED [shard 3/10]: 42 aeroplanes, the derived reads' own rows
+GATE DERIVED: PASS
+SHARD 3/10: 4 of 42 heavy jobs
+##### shard 3 exit 0
 === CMD exit=1 2026-12-08T21:23:14Z
+=== CMD 2026-12-08T21:23:14Z: cd flyDiy && echo "##### shard 4/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=4/10; echo "##### shard 4 exit $?"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-derived-9b-a
+##### shard 4/10
+  GATE DERIVED [shard 4/10]: 42 aeroplanes, the derived reads' own rows
+GATE DERIVED: PASS
+SHARD 4/10: 4 of 42 heavy jobs
+##### shard 4 exit 0
+=== CMD exit=1 2026-12-08T21:29:10Z
