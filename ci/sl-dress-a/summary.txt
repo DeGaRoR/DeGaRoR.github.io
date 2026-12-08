@@ -1,3 +1,6 @@
 ## step 1/2: cd flyDiy/tools && node _scenerylights_check.js; echo "### exit $?"   [exit 0]
   GATE SCENERYLIGHTS: PASS
   ### exit 0
+## step 2/2: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=SCENERYLIGHTS,COMMITHYGIENE   [exit 0]
+  GATE SCENERYLIGHTS: PASS
+  GATE COMMITHYGIENE: PASS

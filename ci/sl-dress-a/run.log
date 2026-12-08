@@ -2,3 +2,19 @@
 GATE SCENERYLIGHTS: PASS
 ### exit 0
 ##### step 1 exit: 0
+##### step 2/2: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=SCENERYLIGHTS,COMMITHYGIENE
+=== SCENERYLIGHTS ===
+GATE SCENERYLIGHTS: PASS
+=== COMMITHYGIENE ===
+note: 1 commit(s) since origin/master (merge-base 18489d83b)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+
+──────── summary ────────
+SCENERYLIGHTS PASS     0.0 s
+COMMITHYGIENE PASS     0.7 s
+total              0.7 s
+wall               0.7 s  (jobs 3)
+
+BATTERY: PASS
+##### step 2 exit: 0
