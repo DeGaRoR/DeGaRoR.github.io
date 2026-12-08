@@ -1,0 +1,4 @@
+TAXICLEAR NO VERDICT (no GATE line in log: still running)
+WINCH NO VERDICT (no GATE line in log: still running)
+DMGDETERMINISM NO VERDICT (no GATE line in log: still running)
+HOUSEWORKER NO VERDICT (no GATE line in log: still running)
