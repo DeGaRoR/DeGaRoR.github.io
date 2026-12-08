@@ -1,0 +1,29 @@
+===== CMD 1/2 2026-12-08T08:45:54Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=IMPHOLD,WORLDRENDER,TREES,COVER
+=== WORLDRENDER ===
+S4 60 m/s for 4 km: nearest unready chunk 3349 m (dense band 2500 m), near parts' worst wait 18 frames / 79 ms, parts 60, urgent false
+
+GATE WORLDRENDER: PASS
+=== TREES ===
+  551,223 vertices · 552,017 triangles · 11.03 MB
+  reach: Metlakatla cut, 3 of 48 collections unreached (birch_autumn, grass_scan, maple); the town on, 2 (birch_autumn, grass_scan)
+GATE TREES: PASS
+[run_gates] 3/4 jobs done · running COVER 20 s
+=== COVER ===
+  ok   16e WS-127 the shaped cards light as the old bushes (the leaves' wrap and sun-through, the same TREE_LEAF dials) with NO specular, direct or the environment's (the user: "delete the specular")  (leaf terms in true, specular x uCardSpec true, look {"leaf":1,"spec":0})
+  ok   17 WS-064 THE ROOT'S FLOOR: the root darkens a tuft down to the floor (0.05 albedo) and never under; a tuft already under it (the dead grass) is not darkened; the rest untouched; floor 0 = before  (dead 0.03 at root 0.2 -> 0.0300 (floor 0: 0.0060), green 0.2 at 0.1 -> 0.0500, at 0.5 -> 0.1000, no root -> 0.2000)
+GATE COVER: PASS
+=== IMPHOLD ===
+ok   8 the per-series floor: a thin snag / dead_* sheet (0.46 %, as the user read layers 33 / 57) is shown; a live series at 0.46 %, a 0 % snag, a black snag (mean < 8) and a dead_* under 0.1 % stay held  [{"snag":"shown shown","lampi":"shown shown","dead":"shown shown","live":"retry held","none":"retry held","snagEmpty":"retry held","snagBlack":"retry held","deadEmpty":"retry held"}]
+ok   7 wired in render_world.js and build.js (10 source rows)  [10 of 10]
+GATE IMPHOLD: PASS
+
+──────── summary ────────
+WORLDRENDER PASS     9.5 s
+TREES     PASS    11.1 s
+COVER     PASS    30.2 s
+IMPHOLD   PASS     0.0 s
+total             50.8 s
+wall              39.8 s  (jobs 2)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-08T08:46:34Z
