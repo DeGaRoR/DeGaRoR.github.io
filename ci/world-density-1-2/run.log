@@ -219,3 +219,46 @@ GATE DMGSCAR: FAIL (3 of 111)
   ok   18 density-1: one table per cover rung (full / lean / off: the ring and the field), the cuts under 1 on both rungs, gfx_settings reads it (no inline copy)  (cut {"debris":0.35,"grass":0.7,"flowers":0.5}, field tufts 49 / 29)
   ok   18 density-1: the debris cut plants ~0.35 x the sticks (the rock stream's own count) and the same rocks  (sticks 11712 -> 4224 (x0.36), rocks 7872 -> 7872)
 GATE COVER: PASS
+=== GREENGRASS ===
+  ok   11 a TALL cut stands at tallH (0.4 m), a lawn at the shortest grass (minH 0.3 m, the user: "no grass should be smaller than 30 cm")  (lawn h 0.3, tall h 0.4)
+  ok   11b minH 0: the lawn back at cutH (0.08 m)  (h 0.08)
+GATE GREENGRASS: PASS
+=== LAWN ===
+  ok   10b the rungs: D 300 / 10 cm / 20 m, B 150 / 8 cm / 40 m, the phone nearer than D, off  ({"D":{"off":false,"dens":300,"cutH":0.1,"reach":20,"near":6,"cell":4,"block":8,"lean":1},"B":{"off":false,"dens":150,"cutH":0.08,"reach":40,"near":10,"cell":8,"block":4,"lean":1},"phone":{"off":false,"dens":300,"cutH":0.1,"reach":12,"near":4,"cell":4,"block":8,"lean":1}})
+  ok   10c the row is free with 'auto' its default (the desktop presets as train 31 shipped them)
+GATE LAWN: PASS
+=== FADES ===
+  ok   5 the stream raises what it builds (inline and from the house worker)
+  ok   5 the prewarm (under the roll-out screen) does not (either way)
+GATE FADES: PASS
+=== LIGHT ===
+sources: shed 7 [key lamps desk stove panels env sky], world 6 [sun hemi env sky runway lamps]; ground bounce 1
+GATE LIGHT: PASS
+=== COMMITHYGIENE ===
+note: 2 commit(s) since origin/master (merge-base e27956091)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== ROCKMAP ===
+ok   5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1632 live cells, mean 1.00 ms (max 4.0), total 1627 ms, instances 63957]
+ok   6 THE MAP PAINTS at mt_strip: cells planned, rocks in the map, rendered  [planned 6707, rocks 5, renders 3, sprites 45, last plan 1.52 ms]
+GATE ROCKMAP: PASS
+=== BUILT ===
+  build inputs moved since 84b2bd1b2: 2 committed (flyDiy/src/viewer/cover_ring.js, flyDiy/src/viewer/gfx_settings.js)
+  a source commit: the outputs lag until the train's (built) commit (BUILT_STRICT=1 makes this red)
+GATE BUILT: PASS
+
+──────── summary ────────
+WORLDRENDER PASS     8.2 s
+DMGSCAR   FAIL   964.6 s
+COVER     PASS    21.6 s
+GREENGRASS PASS    27.9 s
+LAWN      PASS    23.3 s
+FADES     PASS     0.6 s
+LIGHT     PASS     7.7 s
+COMMITHYGIENE PASS     0.7 s
+ROCKMAP   PASS   216.5 s
+BUILT     PASS     3.1 s
+total           1274.2 s
+wall            1212.6 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.

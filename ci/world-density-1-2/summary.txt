@@ -3,11 +3,11 @@ DMGSCAR FAIL (GATE DMGSCAR: FAIL (3 of 111))
     FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
     FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
     FAIL  2H 30 m/s into a trunk, 2.5 m out: the wreck as it lies (6 piece(s), 22.2 m2 of hull) inside the grass's cull (155.8 m2, its 6 hull(s) with it) - 2285 points, 2 out: -102.41,-18.47; -115.28,-20.30
-GREENGRASS NO VERDICT (no GATE line in log: still running)
-LAWN NO VERDICT (no GATE line in log: still running)
-ROCKMAP NO VERDICT (no GATE line in log: still running)
-FADES NO VERDICT (no GATE line in log: still running)
-LIGHT NO VERDICT (no GATE line in log: still running)
+GREENGRASS PASS
+LAWN PASS
+ROCKMAP PASS
+FADES PASS
+LIGHT PASS
 WORLDRENDER PASS
-BUILT NO VERDICT (no GATE line in log: still running)
-COMMITHYGIENE NO VERDICT (no GATE line in log: still running)
+BUILT PASS
+COMMITHYGIENE PASS
