@@ -52,5 +52,8 @@ if (R) {
     yes(C.asis != null && C.asis > C.fix, cs + ': the fix off it was ' + C.asis + ' px (turn ' + C.asisTurn + ' - hold ' + C.asisHold + '; the defect the record cures)');
   }
 }
-console.log('GATE CLOUDGHOST: ' + (fails ? 'FAIL' : 'PASS') + ' (' + (checks - fails) + '/' + checks + ')');
+// (REDS 8 Dec: the count on its own line - run_gates reads `^GATE CLOUDGHOST: PASS$` whole, and the count after it
+// scored every run FAIL since the gate was born)
+console.log((checks - fails) + '/' + checks + ' checks hold');
+console.log('GATE CLOUDGHOST: ' + (fails ? 'FAIL' : 'PASS'));
 process.exit(fails ? 1 : 0);
