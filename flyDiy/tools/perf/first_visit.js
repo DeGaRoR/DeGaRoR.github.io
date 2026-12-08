@@ -87,7 +87,14 @@ fs.mkdirSync(OUT, { recursive: true });
     const byPhase = m => P.filter(p => p.t <= m).length;
     res.programs = { total: P.length, toGarage: byPhase(res.marks.garage), toFly1: byPhase(res.marks.fly1_flying || 0), toFly2: byPhase(res.marks.fly2_flying || 0),
       blockedMs: Math.round(P.reduce((a, p) => a + (p.waitMs || 0), 0)), churn: rep.reduce((a, [k, v]) => a + v - 1, 0), churnTop: rep.slice(0, 15).map(([k, v]) => v + 'x ' + k.slice(0, 70)) };
-    res.trees = ev('tree').map(e => [Math.round(e[0]), String(e[2] == null ? '' : e[2]).slice(0, 160)]);
+    res.trees = ev('tree').map(e => [Math.round(e[0]), String(e[3] == null ? (e[2] == null ? '' : e[2]) : e[3]).slice(0, 160)]);   // (8 Dec: the text is the event's 4th field)
+    // World b60e3d6c7 (claude/freezec): 'impostor sheet L.. GOOD|EMPTY|BLACK|UNJUDGED ... bake <ms> ms read <ms> ms try <n>' a verdict,
+    // 'impostor atlas settled #n: ...' each time the verdicts drain - the bake's time and its verdicts on a first visit
+    const sheets = res.trees.filter(t => /^impostor sheet /.test(t[1])), num = (s, re) => { const m = s.match(re); return m ? +m[1] : null; };
+    res.impostor = { sheets: sheets.length, bad: sheets.filter(t => / (EMPTY|BLACK) /.test(t[1])).length, unjudged: sheets.filter(t => / UNJUDGED /.test(t[1])).length,
+      bakeMs: Math.round(sheets.reduce((a, t) => a + (num(t[1], / bake ([0-9.]+) ms/) || 0), 0)), readMsMax: Math.round(Math.max(0, ...sheets.map(t => num(t[1], / read ([0-9.]+) ms/) || 0))),
+      firstAt: sheets.length ? sheets[0][0] : null, lastAt: sheets.length ? sheets[sheets.length - 1][0] : null,
+      settled: res.trees.filter(t => /^impostor atlas settled/.test(t[1])).map(t => t[0] + ' ' + t[1]) };
     const coneFail = ['fly1', 'fly2'].some(k => res.census[k] && res.census[k].cones && res.census[k].cones.drawn > 0);
     const held = res.trees.filter(t => /hidden|gave up|EMPTY|BLACK/i.test(t[1])).length;
     res.verdict = { cones: coneFail ? 'FAIL' : 'PASS', heldOrBadSheets: held, big: res.big.length, errors: res.errors.length };
@@ -95,7 +102,7 @@ fs.mkdirSync(OUT, { recursive: true });
     log('VERDICT ' + LABEL + ': garage ' + s('garage') + ', fly1 flying ' + s('fly1_flying') + ' (Go->fly ' + ((res.marks.fly1_goToFlyMs || 0) / 1000).toFixed(1) + ' s), shed ' + s('shed') +
       ', fly2 flying ' + s('fly2_flying') + ' (Go->fly ' + ((res.marks.fly2_goToFlyMs || 0) / 1000).toFixed(1) + ' s); big frames ' + res.big.length + ' ' + JSON.stringify(res.big.slice(0, 12)) +
       '; shaderslow ' + JSON.stringify(res.shaderslow) + ' freeze ' + JSON.stringify(res.freeze) + '; programs ' + JSON.stringify({ total: res.programs.total, churn: res.programs.churn, blockedMs: res.programs.blockedMs }) +
-      '; cones ' + res.verdict.cones + ' ' + JSON.stringify([res.census.fly1 && res.census.fly1.cones, res.census.fly2 && res.census.fly2.cones]) + '; tree events ' + res.trees.length + ' (held/bad ' + held + ')' + (res.errors.length ? '; ERRORS ' + JSON.stringify(res.errors) : ''));
+      '; cones ' + res.verdict.cones + ' ' + JSON.stringify([res.census.fly1 && res.census.fly1.cones, res.census.fly2 && res.census.fly2.cones]) + '; tree events ' + res.trees.length + ' (held/bad ' + held + '); impostor ' + JSON.stringify({ sheets: res.impostor.sheets, bad: res.impostor.bad, bakeMs: res.impostor.bakeMs, readMsMax: res.impostor.readMsMax, settled: res.impostor.settled.length }) + (res.errors.length ? '; ERRORS ' + JSON.stringify(res.errors) : ''));
   } catch (e) { res.errors.push('run: ' + (e && e.stack || e)); log('ERROR ' + (e && e.message)); }
   fs.writeFileSync(path.join(OUT, 'first_visit.json'), JSON.stringify(res, null, 1));
   await rig.close();
