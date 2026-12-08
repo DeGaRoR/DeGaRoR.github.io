@@ -1,3 +1,5 @@
+RESULT: 2509e4d5c ALREADY CRASHES ("reading 'at'"), and so does e6f28a133: the start is too late. The ends are equal, so the walk read only those two and found no change point inside 2509e4d5c..e6f28a133 (198 first-parent commits).
+
 WALK (not a gate): digest_walk.js stdout from run.log; the per-commit outputs are in walk_out/freight/
 From https://github.com/DeGaRoR/DeGaRoR.github.io
  * branch                master     -> FETCH_HEAD
