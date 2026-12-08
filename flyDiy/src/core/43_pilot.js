@@ -3770,6 +3770,7 @@ function makePilot(sim, def, world, opts) {
     const legsRun = ap.legs;                    // G2120: ...and the legs (the step that ends a drawn route plans the arrival's)
     if (ap.phase !== 'FINAL') { slipK = 0; p3Closed = false; p3FlapOut = false; dragFlap = false; dragSaid = false; }   // G1936: the slip is the short final's only
     if (!BX.on && c.brakeD) c.brakeD = 0;    // G1938: the differential brake is the pivot's only
+    SV.rollToe = ap.phase === 'ROLLOUT';     // WS-175 ROLL-TOE: the landing roll's toe brake (39b groundSteer)
     // G3800 (TAILWHEELS): THE TAILWHEEL LOCK (a lockable wheel's; FAA-H-8083-3 and the DC-3's own checklist: unlocked to
     // taxi, locked for the take-off and the landing). In for the runway and the air, out on the taxiways, the stand and
     // the line-up's turn; the pin drops in once the castoring wheel trails straight (30_solver twLine)

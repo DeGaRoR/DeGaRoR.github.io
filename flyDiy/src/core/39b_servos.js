@@ -628,7 +628,14 @@ function makeServos(sim, def, opts) {
     // a few degrees, full power at 0.6 m/s: the guard took the toe brake's 0.19 that held the start of the roll, the tail
     // wheel broke out at 1.5 s and the Cub looped 30 deg at 6.3 m/s). Within brakeCatchE of the line the roll keeps G3077
     const pivot = !trike && !tailUp && (S.Vg ?? V) < g('brakeDVTail') * g('VTailUp') && Math.abs(e) > g('brakeCatchE');
-    if (FT.groundP1D && !onWater && onG > 0 && (c.thr || 0) > 0.5 && !pivot) {
+    // WS-175 ROLL-TOE (UNIFY STRIP, 8 Dec: the user's Cub, the bush pilot, onto Skyline's 6 m strip): ...AND ON A TAILDRAGGER'S
+    // LANDING ROLL, TAIL DOWN, AT ANY POWER (S.rollToe: 43 sets it in ROLLOUT). Touched 5.8 deg off the line at 13.8 m/s,
+    // the rudder went -0.75 and back, the nose swung through to +24 deg with the rudder on its stop (0.82, shrinking with
+    // the speed) and no toe brake - the throttle closed - while both brakes ramped 0.2 -> 0.5; it slid 5 m across and off
+    // the strip. FAA-H-8083-3: a swerve the rudder cannot hold is caught on the toe brake. The line is the runway's (no
+    // turn to pivot through): the same past-the-stop share, the tail-up roll (a wheel landing) left to the rudder alone
+    const rollToe = !!S.rollToe && !trike && !tailUp;
+    if (FT.groundP1D && !onWater && onG > 0 && (((c.thr || 0) > 0.5 && !pivot) || rollToe)) {
       const over = Math.abs(-kP * e - kD * S.eR - S.gI) - drMax;
       if (over > 0) { c.brakeD = clamp(Math.sign(-kP * e - kD * S.eR - S.gI) * g('brakeDK') * over, -g('brakeDMax'), g('brakeDMax')); S.bdOn = true; }
       else if (S.bdOn) { c.brakeD = 0; S.bdOn = false; }
