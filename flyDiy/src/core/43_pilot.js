@@ -5973,7 +5973,7 @@ function makePilot(sim, def, world, opts) {
           goAround('flown off the flare: ' + Math.round(aglG) + ' m up with ' + Math.round(left) + ' m of strip left'); break; }
         // B4: armed on the STRIP-FRAME crosswind (|windZ| + |windX| armed it on
         // a headwind straight down the strip too) — 39b_servos.js decrabArmed
-        const decrab = SV.decrabArmed(agl, F);
+        const decrab = SV.decrabArmed(agl, F) || (!sim.hydro && SV.alignArmed(agl));   // WS-175 FLARE-ALIGN (39b alignArmed)
         // G2385 (DMG-RECAL2; ported 2 Nov): ON THE WATER THE DRIFT IS KILLED BEFORE THE TOUCH - the upwind wing low (the
         // sideslip), FAA-H-8083-23's crosswind landing (as recalled): a float that meets the water sliding sideways trips the
         // aeroplane onto its downwind float. The decrab's bank is a track law; the Cessna on floats met the water drifting

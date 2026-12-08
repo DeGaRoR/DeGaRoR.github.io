@@ -443,6 +443,15 @@ function makeServos(sim, def, opts) {
   // B4: armed on the STRIP-FRAME cross component
   S.crossWind = (F) => servoCrossWind(S.out || sim.out, F);
   S.decrabArmed = (agl, F) => agl < g('decrabAgl') && Math.abs(S.crossWind(F)) > G.xwArm;
+  // WS-175 FLARE-ALIGN (UNIFY STRIP, 8 Dec: Megan's Cub into tw_ski, 1 kt): A TAILDRAGGER TOUCHES DOWN WITH ITS NOSE ON THE
+  // RUNWAY'S AXIS, WIND OR NO WIND. The upslope flare is flown on power (0.33 -> 0.74, 780 N at 14 m/s): its torque and
+  // slipstream put 6.9 deg of sideslip on, the nose 5.9 deg off the axis with the track still straight, and the air law's
+  // beta loop answered with 0.09 of rudder. Touched down slipping, the wheels took the slip out at once, the runway law kicked
+  // 0.75 of rudder (the linked tail wheel 21 deg at 12.7 m/s) and the nose swung through to +24 deg: 4.8 m across a 6 m
+  // strip. FAA-H-8083-3 (as recalled): the longitudinal axis aligned with the runway at touchdown, held with the rudder, the
+  // drift with the aileron - the decrab's own law. Below decrabAgl, a taildragger flies it in calm air too; a tricycle and
+  // the water keep the crosswind arming bit for bit
+  S.alignArmed = (agl) => !trike && agl < g('decrabAgl');
 
   // ---- throttle -----------------------------------------------------------------
   S.speedThrottle = (Vtgt) => {
