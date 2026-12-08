@@ -46,6 +46,10 @@ GATE SLOPE: PASS
   FAIL tools/fixtures/test_copies/superpetrel_V4_1.json: def 0d6b6bcd054c, sheet 6682c697af89, 300 steps 513022955c4e (base cfddbed63fbe / 6e204343f411 / ade57a89db88)
   FAIL builds/candidates/carbon_cub_ss.json: def 951fb723ce84, sheet 924834f2cdda, 300 steps fb7e5546378d (base 951fb723ce84 / fefa127c3fb7 / fb7e5546378d)
 GATE SKIS: FAIL (7)
+=== CMD 2026-12-08T16:00:43Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=REALBAND ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
+  FAIL dc3r moved, the core changed (3fce445188586285 -> 97dda72e2eff6e54): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+  FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+GATE REALBAND: FAIL
 
 # parsed table (ID STATUS | first failing line)
 BRAKES PASS
@@ -58,6 +62,7 @@ ALTIPORT FAIL (4/4 shards: FAIL (2) FAIL (1) FAIL (2) FAIL (2)) | FAIL 2 the use
 SLOPE PASS
 TOW CUT | [spawn error] ETIMEDOUT after 1800000 ms
 SKIS FAIL (7) | FAIL builds/cub_2026-09-20_corrected.json: def 67eaf6303c49, sheet 92c4c3242a44, 300 steps 4ca749961afd (base 67eaf6303c49 / 59b09f2c0aa5 / 4ca749961afd)
+REALBAND FAIL | FAIL dc3r moved, the core changed (3fce445188586285 -> 97dda72e2eff6e54): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
 BATTERY: PASS
 === CMD exit=0 2026-12-08T14:09:04Z
 BATTERY: PASS
@@ -76,4 +81,6 @@ BATTERY: PASS
 === CMD exit=0 2026-12-08T15:26:32Z
 BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-08T15:56:38Z
+BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-08T16:00:43Z
 BATTERY: FAIL — never deliver red.
