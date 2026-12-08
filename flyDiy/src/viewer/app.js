@@ -948,7 +948,10 @@
   let shedTexSliced = false;
   function shedTexWarm() {
     if (!WF || !renderer || typeof renderer.initTexture !== 'function') return 0;
-    const seen = new Set(); let n = 0; const later = shedTexSliced ? [] : null, hid = [];
+    // GARAGE-STALLS (b), 8 Dec: ...and behind a LIVE garage (gfLive) whoever calls - the 'restore' step's warm came after
+    // worldBuilt put the flag back, so its 68 textures went up in one task (236 ms on the 3080, the garage on screen)
+    const sliced = shedTexSliced || (typeof gfLive === 'function' && gfLive());
+    const seen = new Set(); let n = 0; const later = sliced ? [] : null, hid = [];
     const warm = t => { if (t && t.isTexture && !seen.has(t)) { seen.add(t); if (later) { later.push(t); return; } try { renderer.initTexture(t); n++; } catch (e) {} } };
     try {
       scene.traverse(o => {
