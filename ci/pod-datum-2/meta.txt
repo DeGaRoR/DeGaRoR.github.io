@@ -1,0 +1,10 @@
+job pod-datum-2
+ref claude/planes-pod-datum-2 -> e78ee38ba36f1460d491234aa66c4ff0c9b70152
+start 2026-12-08T05:43:50Z
+nproc 4
+build 1
+cwd /workspace/wt-job-pod-datum-2
+cmd:
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=3 --only=POD,CAGEFIT
+cd flyDiy && node tools/_pod_check.js > ../ci/pod-datum-2/pod_full.txt 2>&1
+end 2026-12-08T05:50:13Z
