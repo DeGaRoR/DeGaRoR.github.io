@@ -1,0 +1,24 @@
+t 0.00 --- cg.y 1.53 deep - deepAt - rest - keys yields,breaks,work,broken,firstBreak,firstYield,crashed,reason,at,dented,propStrike,propAt,rest,restFrom,fall,sinking,sunk,wreckAt,deep,deepAt,gPeak,setMax,orphans,members,dents,primary,firstPrimary,holed,wires,groups,floors,tether,tetherT,cracks,rag,armedN,brokeUp,stripsSplit,stripsDropped,scar,wB,how,occ,sW,sD,sN,sG,scN,scW,tieN,tieT,tieBorn,tieFirstT,cl,firstCl,drive,over
+t 1.30 OS- cg.y 0.47 deep -3.941 deepAt 1.30 rest - keys 
+t 3.32 OS- cg.y -0.02 deep -2.899 deepAt 1.85 rest - keys 
+t 5.32 OS- cg.y -0.26 deep -2.899 deepAt 1.85 rest - keys 
+t 7.32 OS- cg.y -0.42 deep -2.899 deepAt 1.85 rest - keys 
+t 9.32 OS- cg.y -0.53 deep -2.899 deepAt 1.85 rest - keys 
+t 11.32 OS- cg.y -0.59 deep -2.899 deepAt 1.85 rest 10.93 keys 
+t 13.32 OS- cg.y -0.73 deep -2.899 deepAt 1.85 rest - keys 
+t 15.32 OS- cg.y -0.80 deep -2.899 deepAt 1.85 rest - keys 
+t 17.32 OS- cg.y -0.84 deep -2.899 deepAt 1.85 rest 16.88 keys 
+t 17.87 O-- cg.y -0.85 deep -2.899 deepAt 1.85 rest 16.88 keys 
+t 19.87 O-- cg.y -0.90 deep -2.899 deepAt 1.85 rest 16.88 keys 
+t 21.87 O-- cg.y -1.16 deep -2.899 deepAt 1.85 rest - keys 
+t 23.87 O-- cg.y -1.80 deep -2.899 deepAt 1.85 rest - keys 
+t 24.47 OS- cg.y -1.88 deep -2.876 deepAt 24.47 rest - keys 
+t 26.47 OS- cg.y -2.40 deep -2.437 deepAt 26.42 rest - keys 
+t 28.47 OS- cg.y -3.16 deep -1.672 deepAt 28.43 rest - keys 
+t 30.47 OS- cg.y -4.87 deep 0.062 deepAt 30.47 rest - keys 
+t 30.77 O-X cg.y -5.34 deep 0.528 deepAt 30.77 rest - keys 
+t 32.77 O-X cg.y -10.32 deep 0.528 deepAt 30.77 rest - keys 
+t 34.77 O-X cg.y -17.02 deep 0.528 deepAt 30.77 rest - keys 
+t 36.77 O-X cg.y -19.36 deep 0.528 deepAt 30.77 rest - keys 
+t 38.77 O-X cg.y -19.37 deep 0.528 deepAt 30.77 rest - keys 
+finite true crashed true over 1.3

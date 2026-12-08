@@ -1,0 +1,10 @@
+job: fleet-probe-sink
+ref: claude/scratch-planes-fleet-probes
+sha: 1e041934c37d0b55b6c5afde841e81d0b08c4196
+start: 2026-12-08T05:31:11Z
+nproc: 4
+node: v22.23.5
+cmd: bash scratch/planes-fleet/run.sh sink; rc=$?; git worktree remove --force ../wreck 2>/dev/null; exit $rc
+exit: 0
+end: 2026-12-08T05:31:41Z
+out: claude/ci-results-fleet-probe-sink (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
