@@ -257,3 +257,23 @@ BATTERY: FAIL — never deliver red.
 [run_gates] 0/4 jobs done · running TAXICLEAR/0 60 s, TAXICLEAR/1 60 s
 [run_gates] 1/4 jobs done · running TAXICLEAR/0 90 s, TAXICLEAR/2 15 s
 [run_gates] 1/4 jobs done · running TAXICLEAR/0 120 s, TAXICLEAR/2 45 s
+[run_gates] 1/4 jobs done · running TAXICLEAR/0 150 s, TAXICLEAR/2 75 s
+[run_gates] 1/4 jobs done · running TAXICLEAR/0 180 s, TAXICLEAR/2 105 s
+[run_gates] 1/4 jobs done · running TAXICLEAR/0 210 s, TAXICLEAR/2 135 s
+[run_gates] 1/4 jobs done · running TAXICLEAR/0 240 s, TAXICLEAR/2 165 s
+[run_gates] 1/4 jobs done · running TAXICLEAR/0 270 s, TAXICLEAR/2 195 s
+[run_gates] 1/4 jobs done · running TAXICLEAR/0 300 s, TAXICLEAR/2 225 s
+[run_gates] 1/4 jobs done · running TAXICLEAR/0 330 s, TAXICLEAR/2 255 s
+[run_gates] 1/4 jobs done · running TAXICLEAR/0 360 s, TAXICLEAR/2 285 s
+[run_gates] 1/4 jobs done · running TAXICLEAR/0 390 s, TAXICLEAR/2 315 s
+[run_gates] 1/4 jobs done · running TAXICLEAR/0 420 s, TAXICLEAR/2 345 s
+[run_gates] 1/4 jobs done · running TAXICLEAR/0 450 s, TAXICLEAR/2 375 s
+[run_gates] 1/4 jobs done · running TAXICLEAR/0 480 s, TAXICLEAR/2 405 s
+[run_gates] 1/4 jobs done · running TAXICLEAR/0 510 s, TAXICLEAR/2 435 s
+[run_gates] 1/4 jobs done · running TAXICLEAR/0 541 s, TAXICLEAR/2 465 s
+[run_gates] 2/4 jobs done · running TAXICLEAR/0 571 s, TAXICLEAR/3 3 s
+[run_gates] 2/4 jobs done · running TAXICLEAR/0 601 s, TAXICLEAR/3 33 s
+[run_gates] 3/4 jobs done · running TAXICLEAR/0 631 s
+[run_gates] 3/4 jobs done · running TAXICLEAR/0 661 s
+[run_gates] 3/4 jobs done · running TAXICLEAR/0 691 s
+[run_gates] 3/4 jobs done · running TAXICLEAR/0 721 s
