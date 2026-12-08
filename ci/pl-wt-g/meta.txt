@@ -1,0 +1,13 @@
+job: pl-wt-g
+ref: claude/perf-world-tasks
+sha: b7d49606f2fa626aa177e91260a6f68605706381
+start: 2026-12-08T08:12:46Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+batched: the --only list split into batches of 6, the rest of the command unchanged (A0 23:16: batches under 9 min, a push after each)
+cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=BOOTLIFT,BOOT,LIFE
+batch exit: 0 08:38:27
+end: 2026-12-08T08:38:27Z
+out: claude/ci-results-pl-wt-g (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

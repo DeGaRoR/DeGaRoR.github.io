@@ -1,0 +1,73 @@
+##### node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=BOOTLIFT,BOOT,LIFE
+=== BOOT ===
+  ok: a run the watchdog lifted finishes its chain quietly (one done(), still gone, not busy)
+  ok: a lifted screen's chain finishing under a newer one neither advances it nor speaks on it
+GATE BOOT: PASS
+[run_gates] 2/3 jobs done · running BOOTLIFT 30 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 60 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 90 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 120 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 150 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 180 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 210 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 240 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 270 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 300 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 330 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 360 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 390 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 420 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 450 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 480 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 511 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 541 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 571 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 601 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 631 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 661 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 691 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 721 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 751 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 781 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 811 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 841 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 871 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 901 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 931 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 961 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 991 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 1021 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 1051 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 1081 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 1111 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 1141 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 1171 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 1201 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 1231 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 1261 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 1291 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 1321 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 1351 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 1381 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 1411 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 1441 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 1471 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 1501 s
+[run_gates] 2/3 jobs done · running BOOTLIFT 1531 s
+=== BOOTLIFT ===
+  ok   diag: the graphics put back exactly as they were
+  ok   diag: no page error ([])
+GATE BOOTLIFT: PASS
+=== LIFE ===
+PASS the world pack loads it before the renderer
+PASS the world ticks the premises while the life is on
+GATE LIFE: PASS
+
+──────── summary ────────
+BOOT      PASS     0.0 s
+BOOTLIFT  PASS  1538.5 s
+LIFE      PASS     0.2 s
+total           1538.7 s
+wall            1538.5 s  (jobs 3)
+
+BATTERY: PASS
