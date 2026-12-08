@@ -49,3 +49,31 @@ remote:
 GATE DERIVED: PASS
 SHARD 1/10: 5 of 42 heavy jobs
 ##### shard 1 exit 0
+=== CMD exit=1 2026-12-08T20:49:36Z
+=== CMD 2026-12-08T20:49:36Z: cd flyDiy && echo "##### shard 2/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=2/10; echo "##### shard 2 exit $?"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-derived-9b-a
+##### shard 2/10
+  GATE DERIVED [shard 2/10]: 42 aeroplanes, the derived reads' own rows
+  == list:8 Chinook  (boot)  derived reads on: none
+     called in one plain build: derived 0, over 1
+     the stand   objects 431/431  same  layers that read every row: on [access], off [crew access]
+     wgSpan     -> 24.2     objects 431/431  same  crew runs in the ticks: on 0/3, off 2/3  release: on planned, off whole (the crew moved in the drag)
+     stSpan     -> 2.1      objects 431/431  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 431/431  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     seatH      -> 1.2      objects 431/431  same  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (385 s)
+  == list:50 Cessna 172  (ok)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (44 s)
+  == list:22 twinBoomFail  (ok)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (70 s)
+  == list:103 Christen Eagle  (ok)  derived reads on: none
+     called in one plain build: derived 0, over 1
+     the stand   objects 651/651  same  layers that read every row: on [], off [wing]
+     wgSpan     -> 19.2     objects 651/651  same  crew runs in the ticks: on 0/3, off 0/3  release: on planned, off planned
+     stSpan     -> 2.1      objects 651/651  same  crew runs in the ticks: on 0/3, off 0/3  release: on planned, off planned
+     s1X        -> 3.2      objects 651/651  same  crew runs in the ticks: on 0/3, off 0/3  release: on planned, off planned
+     seatH      -> 1.2      objects 651/651  same  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (1150 s)
+  4 aeroplanes looked at: 2 call neither (the same code in both modes), 2 compared on the stand (2 where the every-row layers of the two modes differ), 8 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+GATE DERIVED: PASS
+SHARD 2/10: 4 of 42 heavy jobs
+##### shard 2 exit 0
