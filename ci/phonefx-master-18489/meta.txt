@@ -1,0 +1,9 @@
+job phonefx-master-18489
+ref 18489d83b -> 18489d83b6bd69c716ba799b83c36bf2f218213c
+start 2026-12-08T19:08:42Z
+nproc 4
+build 1
+cwd /workspace/wt-job-phonefx-master-18489
+cmd:
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=PHONEFX
+end 2026-12-08T19:10:57Z
