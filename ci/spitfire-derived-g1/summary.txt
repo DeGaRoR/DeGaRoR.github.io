@@ -7,3 +7,4 @@ MONOWHEEL PASS
 RETRACT PASS
 SKINMAT PASS
 == DIRECT _derived_check.js --planes list:12,list:41 (the core pair): its GATE/ok/FAIL lines
+===== EXIT 0 2026-12-08T20:38:31Z
