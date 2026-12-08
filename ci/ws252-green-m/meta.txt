@@ -12,3 +12,4 @@ out: claude/ci-results-ws252-green-m (claude/ci-results/<id> cannot be pushed: c
 cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=POD
 step 2 exit: 0 17:44:19
 cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=ENGCONFIG
+step 3 exit: 1 17:49:59
