@@ -146,3 +146,31 @@ wall              66.1 s  (jobs 3)
 
 BATTERY: PASS
 ##### step 4 exit: 0
+##### step 5/5: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=3 --only=STOL
+[run_gates] 0/1 jobs done · running STOL 30 s
+[run_gates] 0/1 jobs done · running STOL 60 s
+[run_gates] 0/1 jobs done · running STOL 90 s
+[run_gates] 0/1 jobs done · running STOL 120 s
+[run_gates] 0/1 jobs done · running STOL 150 s
+[run_gates] 0/1 jobs done · running STOL 180 s
+[run_gates] 0/1 jobs done · running STOL 210 s
+[run_gates] 0/1 jobs done · running STOL 240 s
+[run_gates] 0/1 jobs done · running STOL 270 s
+[run_gates] 0/1 jobs done · running STOL 300 s
+[run_gates] 0/1 jobs done · running STOL 330 s
+[run_gates] 0/1 jobs done · running STOL 360 s
+[run_gates] 0/1 jobs done · running STOL 390 s
+[run_gates] 0/1 jobs done · running STOL 420 s
+[run_gates] 0/1 jobs done · running STOL 450 s
+=== STOL ===
+  ok   selftest: a null stol hashed raw differs from the absent key (what bench.js strips)
+(134 checks)
+GATE STOL: PASS
+
+──────── summary ────────
+STOL      PASS   473.4 s
+total            473.4 s
+wall             473.4 s  (jobs 3)
+
+BATTERY: PASS
+##### step 5 exit: 0
