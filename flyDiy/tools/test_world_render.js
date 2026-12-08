@@ -219,6 +219,7 @@ const fs = require('fs');
 const vsrc = f => fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', f), 'utf8');
 global.MATLIB = require(path.join(__dirname, '..', 'src', 'viewer', 'matlib.js'));   // the runway lights' materials are made through it (train 28)
 global.RWY_KIT = require(path.join(__dirname, '..', 'src', 'viewer', 'rwy_kit.js'));   // WS-138: the runway kit the world stands its socks and buoys through (the page loads it ahead)
+global.IMP_HOLD = require(path.join(__dirname, '..', 'src', 'viewer', 'imp_hold.js'));   // WS-171: the impostor layers' hold (the page loads it ahead)
 const src = [vsrc('site_ground.js'), vsrc('render_world.js')].join(String.fromCharCode(10));
 const scene = new Obj3(); scene.fog = null;
 const camera = new Obj3(); camera.far = 6000;

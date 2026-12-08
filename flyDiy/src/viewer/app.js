@@ -22665,6 +22665,15 @@
     // loading's rig COMPUTED - to their end, unwatched; `cb` once with the verdict's input
     hydroQuick: cb => hydroQuick(cb),
     loadQuick: cb => startLoadQuick(cb),
+    // USER 6 Dec (bench-one-1): THE WING LOADING, SOLVED - the bench check's line (bench.js benchLines): the aeroplane as the
+    // quick rig builds it (buildGen of the spec), its sandbag case as static equilibria (66_gen_cert genLoadStatic), milliseconds
+    loadStatic: () => {
+      if (!genSpec) return { error: 'no aeroplane on the stand' };
+      if (typeof genLoadStatic !== 'function') return { error: 'no static solver in this build' };
+      const d = buildGen(JSON.parse(JSON.stringify(genSpec)));
+      return genLoadStatic(d, { material: (genSpec.fuselage && genSpec.fuselage.material) || undefined,
+                                wingMaterial: typeof genSurfKey === 'function' ? genSurfKey(genSpec, 'wing', 0) : undefined });
+    },
     // the export the bench needs before it measures anything — the same one
     // rolling out uses, so a test and a flight can never read different builds
     sync: () => syncBuild(),
@@ -23535,6 +23544,15 @@
       const dA = DAY_CLOCK.day(), kpA = dA && dA.auroraKp || 0, exA = window.GFX && GFX.exposureBase ? GFX.exposureBase() : 1, bA = window.GFX && GFX.budget ? GFX.budget().preset : 'gamer';
       if (!inGarage && kpA >= 3 && exA > 256 && (bA === 'current' || bA === 'gamer' || bA === 'ultra')) AURORA.on({ camera, azDeg: 0, level: Math.min(0.8, kpA / 6) });
       else if (AURORA.on_) AURORA.off();
+    }
+    // WS-181 THE DRY HULL: a flying boat's hull keeps the water out of its cabin (water.js setHullMask) - the hydro's own
+    // hull record (its station table, its tetra) on the nodes this frame is drawn from; none (no hull, the garage): cleared
+    if (window.WATER && WATER.setHullMask) {
+      const flD = !inGarage && sim && sim.p && sim.hydro && sim.hydro.floats;
+      let recD = null;
+      if (flD) for (let k = 0; k < flD.length; k++) { const r = flD[k].rec; if (r && r.hull && r.P && r.P.table && r.tetra && r.tetraLocal) { recD = r; break; } }
+      if (recD) WATER.setHullMask('craft', recD.P.table, recD.tetra, recD.tetraLocal, sim.p);
+      else if (WATER.dry && WATER.dry.on) WATER.setHullMask('craft', null);
     }
     if (window.WATER && WATER.mirrorRender && !inGarage && WF) {
       // THE MIRROR'S PLANE IS THE DRAWN SURFACE (G460.11.4), not the physics' waterH: a procedural lake can sit

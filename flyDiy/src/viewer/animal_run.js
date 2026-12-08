@@ -782,10 +782,17 @@ AR.make = function (THREE, ctx) {
   // A HIDDEN ANIMAL LEAVES THE MATRIX WALK (PERF 2026-09-23): three composes every object with matrixAutoUpdate
   // every frame, shown or not, and a rigged skin is dozens of bones - 4 000 objects of the premises' 20 000, most of
   // them out of reach. Out of reach the whole rig stops composing; back in reach it composes again (its step poses it).
+  // WS-154 (PERF-LEAD 3 Dec, perf-lead-31): ...AND LEAVES THE WALK ITSELF. three r186 walks every child whatever its flags (the
+  // flags only skip the compose), so a parked rig - the far land animals stand DRAWN and frozen (below) - was still walked, every
+  // bone, every frame: 'premises:animals' 7 588 objects of the walk's 16 500 (the walk probe). The parked root's own walk is a
+  // no-op (render_premises' skipWalk way); unparked, three's is given back. Its matrices were composed when it was posed.
+  //   ?animwalk=0   the flags alone (before)
+  const PARK_WALK = !(typeof location !== 'undefined' && /[?&]animwalk=0(&|$)/.test(location.search || '')), NO_WALK = function () {};
   const park = (obj, on) => {
     if (!obj || obj.userData.parked === !on) return;
     obj.userData.parked = !on;
     obj.traverse(o => { o.matrixAutoUpdate = on; o.matrixWorldAutoUpdate = on; });
+    if (PARK_WALK) { if (on) { if (obj.updateMatrixWorld === NO_WALK) delete obj.updateMatrixWorld; } else obj.updateMatrixWorld = NO_WALK; }
   };
   function tick(dt) {
     // FRAMECOST 4 (PERF-LEAD 1 Dec): the herds' far levels instanced (animals.js farGather) ride the renders of the SCENE

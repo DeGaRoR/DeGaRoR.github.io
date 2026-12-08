@@ -975,6 +975,8 @@ function garageInit(api) {
       spec = merge(spec, JSON.parse(JSON.stringify(J.export())));
       writeWip();
       ok = true;
+      // EDITOR-WINS 1a: the autosave after any edit, wherever it came from - the history's catch-all diff (one, later)
+      try { if (typeof window !== 'undefined' && window.EDIT_HISTORY_COMMIT) window.EDIT_HISTORY_COMMIT(); } catch (e) {}
     } catch (e) { ok = false; }
     finally { committing = false; }
     if (ok) for (const fn of onCommitFns) { try { fn(); } catch (e) {} }
@@ -1121,6 +1123,8 @@ function garageInit(api) {
       // outlives the build it was loaded with.
       if (E.decalImagesFrom) { try { E.decalImagesFrom(wipImages || {}); } catch (e) {} }
     }
+    // EDITOR-WINS 1a: a new aeroplane on the stand starts a fresh edit history (its base: the first press after this)
+    try { if (typeof window !== 'undefined' && window.EDIT_HISTORY) window.EDIT_HISTORY.loaded(); } catch (e) {}
     syncRibbon();
     // THE CERTIFICATE COMES BACK WITH THE BUILD (G107.3). Everything above —
     // applySpec, the join, the sync — fires the bench's dirty hook, which is

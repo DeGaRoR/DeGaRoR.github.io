@@ -128,7 +128,10 @@ verdict(to.pitchMax <= boomDeg, '(c) LEVEL: the highest pitch on the water ' + f
 verdict(to.kt30 != null && to.lift != null, '(d) AWAY: 30 kt at ' + f2(to.kt30, 1) + ' s, lift-off at ' + f2(to.lift, 1) + ' s (inside 90 s)');
 // ---- (e) the static margin at real_check's loads (its own cases, the same loaded def and shakedown as its band) ----
 if (CARD === 'builds/candidates/superpetrel_V4_2.json') {   // (the floors are the landed V4.2's; another card skips the row)
-  const SM_FLOOR = { min: 0.50, typ: 1.55, mtow: 11.50 };   // % - today's 0.55 / 1.60 / 11.57 (23 Nov, b8511c47b), a hair under
+  // % - RE-PINNED 7 Dec (WS-196, A0 6 Dec): "user 6 Dec: flew well, keep as-is" - the Petrel as it flew for the user, a
+  // hair under its 0.20 / 1.31 / 12.22 (master 4a565ea1d, no geometry change). Was 0.50 / 1.55 / 11.50 (23 Nov, b8511c47b's
+  // 0.55 / 1.60 / 11.57). Re-measure if the Petrel's fuel or tanks move (WS-228)
+  const SM_FLOOR = { min: 0.15, typ: 1.25, mtow: 12.15 };
   const RC = require('./real_check.js');
   const P = RC.PLANES.petrel42, R = RC.REFS[P.ref];
   const d0 = mkDef(), F = RC.loadFacts(d0);

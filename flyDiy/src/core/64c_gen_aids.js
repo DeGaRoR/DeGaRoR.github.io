@@ -35,6 +35,9 @@
 // ============================================================
 
 const GEN_AIDS = {
+  mountShare: 0.03,         // WS-068: the least share of an engine mount's stiffness fore-aft, along the thrust. The user's
+                            // Chinook 0.8 %: 168 mm at full power, a mechanism. The fleet's least (29 Nov scan) 5.8 % (the
+                            // push-pull fixture), the twin pusher 6.3 %: 1-4 mm at full power, stiff (GATE AIDS MOUNT)
   personKg: 80,             // a seat's occupant when the ledger cannot say (the cabin ledger's own mass / occupants)
   stepDeg: [8, 16, 12],     // the step aft of the CG's vertical: low, high, the target (H1's 12; the rule 10-15). Measured
                             // (the bench's hydroplane run): the user's twin at -3 deg sat 31 deg nose-up afloat and reared
@@ -154,7 +157,9 @@ function genCoolRows(def) {
   const S = def.spec || {}, ap = (def.params && def.params.ap) || {};
   if (typeof genCooling !== 'function') return [];
   const K = GEN_COOL, r2 = v => Math.round(v * 100) / 100, r3 = v => Math.round(v * 1000) / 1000;
-  const C = genCooling(S, { VClimb: ap.VClimb, VCruise: ap.VCruise });
+  // (ENGINE-COOLING 5: the climb FAR 23.1043 cools at - the best rate of climb, genCoolVy - not the autopilot's 1.38 Vs)
+  const Vy = typeof genCoolVy === 'function' ? genCoolVy(def) : null;
+  const C = genCooling(S, { VClimb: Vy || ap.VClimb, VCruise: ap.VCruise });
   if (C.kind === 'legacy') return [];
   const lim = 'FAR 23.1043\'s climb cooling day: 38 C at sea level, full power at Vy. Fail under ' + K.pass.toFixed(2) +
               ' x the air the engine needs, warn under ' + K.warn.toFixed(2);
@@ -178,13 +183,27 @@ function genCoolRows(def) {
   const mouth = A => { const h = Math.sqrt(4 * A / (Math.PI * 1.2)); return cm(1.2 * h) + ' x ' + cm(h) + ' cm'; };
   // the sizes to draw are the PASS line's (K.warn x the need: a design drawn to exactly 1.00 runs hot)
   const need = r3(H.inPass), have = r3(C.inA), outNeed = r3(H.outPass);
+  // THE WING RADIATORS' REMEDY (ENGINE-COOLING 5), in the rows' own terms: the mouths the radiators must make up (the
+  // nose's openings kept), split as the layer draws them (a pair alike; one + its oil cooler at radOilK), and the duct's
+  // width x depth (radW x radH, the wing panel's metres) that draws each - one scale on both, genRadMouth's own shape
+  const radFix = () => {
+    const cg = S.cage || {}, rm = Math.round(+cg.radMode || 0);
+    const W0 = +cg.radW || 0, H0 = +cg.radH || 0, oK = +cg.radOilK || 0.55;
+    const per = rm === 2 ? (s => genRadMouth(s * W0, s * H0) + genRadMouth(s * oK * W0, s * oK * H0)) : (s => 2 * genRadMouth(s * W0, s * H0));
+    const want = Math.max(0, H.inPass - (C.inA - C.radA));
+    let lo = 1, hi = 1; while (per(hi) < want && hi < 8) hi *= 1.25;
+    for (let i = 0; i < 30; i++) { const m = 0.5 * (lo + hi); if (per(m) < want) lo = m; else hi = m; }
+    const one = genRadMouth(hi * W0, hi * H0), now = genRadMouth(W0, H0);
+    return 'grow the wing radiators: each main mouth about ' + r3(one) + ' m2 (now ' + r3(now) + ') - the duct about ' + r2(hi * W0) + ' m wide x ' +
+           r2(hi * H0) + ' m deep (radW x radH, now ' + r2(W0) + ' x ' + r2(H0) + '); or open their exit flaps';
+  };
   // a push-pull: the engine that answers (the worst), named
   const who = Array.isArray(C.engines) && C.engines.length > 1 ? (C.pushes ? 'the rear engine: ' : 'the nose engine: ') : '';
   // the way out: a tractor's at its firewall end (the lowered bottom, the gills); a pusher's cowl is turned round, so
   // its way out is its face, round the spinner at the propeller's end
   const wayOut = C.pushes ? 'open the cowl\'s face round the spinner (inlets: one, round the spinner - on a pusher it is the way out)'
                           : 'lower the cowl\'s bottom (exit gap) or add gills';
-  const fwd = C.parts.filter(p => p.faces === 'fwd').map(p => p.what), aftIn = C.parts.filter(p => p.faces === 'aft' && /front|scoop|inlet/.test(p.what));
+  const fwd = C.parts.filter(p => p.faces === 'fwd').map(p => p.what).concat(C.radA > 0 ? ['the wing radiators (' + r3(C.radA) + ' m2)'] : []), aftIn = C.parts.filter(p => p.faces === 'aft' && /front|scoop|inlet/.test(p.what));
   let why, fix = '';
   const air = r2(H.need) + ' kg/s of air at ' + Math.round(H.oatC) + ' C to carry ' + Math.round(H.Q) + ' kW';
   // a scoop drawn but buried in the skin: its rows say a mouth, the drawing has none (the cowl measures what is open)
@@ -207,7 +226,7 @@ function genCoolRows(def) {
       if (H.limit === 'outlet') fix = (C.inA >= need ? 'the inlet is big enough but the air cannot leave: ' : 'the air cannot leave: ') +
         'give it about ' + (isFinite(outNeed) ? outNeed : r3(need * K.outRatio)) + ' m2 of outlet (now ' + r3(C.outA) + ') - ' + wayOut +
         (C.inA < need ? '; then enlarge ' + (fwd.length ? fwd.join(' / ') : 'the inlets') + ' to about ' + need + ' m2 (now ' + have + ')' : '');
-      else if (C.radA > 0 && C.radA >= C.inA - C.radA) fix = 'grow the radiators\' mouths to about ' + need + ' m2 in all (now ' + have + '), or open their exit flaps';
+      else if (C.radA > 0 && (C.path === 'liquid' || C.radA >= C.inA - C.radA)) fix = radFix();
       else fix = 'enlarge ' + (fwd.length ? fwd.join(' / ') : 'the inlets') + ' to about ' + need + ' m2 (now ' + have + ')';
     }
   }
@@ -604,6 +623,40 @@ function genDesignAids(def, bal, opts) {
                (bad.length ? bad.length + ' member(s) not a number: ' + bad.slice(0, 4).map(nm).join(', ') + (bad.length > 4 ? ', ...' : '') : '') +
                (okSub ? '' : (bad.length ? '; ' : '') + 'the substep count is ' + sub + ': the flight would stand still'),
           fix: okSub && !bad.length ? '' : 'a bug in the build, not the design: report it with the card' });
+  }
+  // ---- THE ENGINE MOUNT IS BRACED ALONG THE THRUST LINE (WS-068, the user 29 Nov: "our certification misses something
+  // here"). An engine node held by members that all run across the line of flight is a mechanism along it: the user's
+  // Chinook, its engine moved to stand over the frame it is bolted to, held fore-aft by 0.8 % of its bearers' stiffness,
+  // 168 mm forward at full power, and rocked 30 cm against the cabin taxiing. Per engine node, the members to the airframe
+  // (not the engine's own ties - its pair, its CG node; a nose mount's MNT ring IS the airframe side): the share of their stiffness along each design axis (sum k (d.a)^2 / sum k). Under
+  // GEN_AIDS.mountShare fore-aft - the axis the thrust loads - it fails. (Up-down is reported, not judged: a wing
+  // nacelle's bearers lie in the wing's plane, 0.2-2.5 % up-down across the fleet's wing twins, none rocks.)
+  {
+    const E = (def.refs && def.refs.engine) || [], own = new Set(E);
+    def.nodes.forEach((n, i) => { if (/^(ENG|CGE)/.test(n.tag || '')) own.add(i); });
+    let worst = null;
+    for (const e of E) {
+      const sh = [0, 0, 0]; let kt = 0;
+      for (const b of def.beams || []) {
+        if (b.a !== e && b.b !== e) continue;
+        const o = b.a === e ? b.b : b.a; if (own.has(o)) continue;
+        const pa = def.nodes[e].p, pb = def.nodes[o].p, d = [pb[0] - pa[0], pb[1] - pa[1], pb[2] - pa[2]];
+        const L = Math.hypot(d[0], d[1], d[2]) || 1, k = isFinite(b.k) ? b.k : 0;
+        for (let a = 0; a < 3; a++) sh[a] += k * (d[a] / L) * (d[a] / L);
+        kt += k;
+      }
+      if (!(kt > 0)) continue;
+      const s = sh.map(v => v / kt), m = s[0];
+      if (!worst || m < worst.m) worst = { m, tag: def.nodes[e].tag, s };
+    }
+    if (worst) {
+      const AX = ['fore-aft', 'up-down', 'sideways'], lim = GEN_AIDS.mountShare, ok = worst.m >= lim;
+      row({ id: 'aid.mount', group: 'power', tier: 'safe', label: 'Engine mount braced along the thrust line',
+            value: Math.round(worst.m * 1000) / 10, unit: '% of the bearers\' stiffness fore-aft', level: ok ? 'pass' : 'fail',
+            limit: 'at least ' + Math.round(lim * 100) + ' % of the mount\'s stiffness fore-aft, along the thrust',
+            why: worst.tag + ': ' + worst.s.map((v, a) => AX[a] + ' ' + Math.round(v * 1000) / 10 + ' %').join(', '),
+            fix: ok ? '' : 'the bearers all run across the line of flight: move the engine off the frame it sits over, fore or aft, so they lean along it' });
+    }
   }
   return out;
 }
