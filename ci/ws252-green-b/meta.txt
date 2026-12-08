@@ -13,3 +13,4 @@ commands (each run from repo root via bash -c; split into batches per A0 23:16, 
   cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=COMMITHYGIENE
   cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=CONTRACTS
   cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=BENCH
+end: 2026-12-08T20:55:45Z
