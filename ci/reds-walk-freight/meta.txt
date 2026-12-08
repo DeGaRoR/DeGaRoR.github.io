@@ -1,0 +1,10 @@
+job: reds-walk-freight
+ref: ca5518993
+sha: ca55189935bba87d1359997a3872932ba3a6898f
+start: 2026-12-08T11:45:33Z
+nproc: 4
+node: v22.23.5
+build: 0 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  git fetch origin master; git worktree add --detach ../wt-freight 2509e4d5c; WALK_OUT=ci/reds-walk-freight/walk_out node flyDiy/tools/reds_walk/digest_walk.js ../wt-freight 2509e4d5c e6f28a133 freight -- bash $(pwd)/flyDiy/tools/reds_walk/freight_crash.sh
+end: 2026-12-08T11:51:13Z
