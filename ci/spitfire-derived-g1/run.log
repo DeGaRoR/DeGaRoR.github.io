@@ -73,3 +73,16 @@ wall            1431.0 s  (jobs 2)
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-08T19:25:46Z
+===== CMD 3/9 2026-12-08T19:25:49Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=LIVERY
+[run_gates] 0/1 jobs done · running LIVERY 30 s
+=== LIVERY ===
+292 checks: A -> B and back, the boot, the pool key (11 dials both ways), the source, the struts on every build
+GATE LIVERY: PASS
+
+──────── summary ────────
+LIVERY    PASS    34.6 s
+total             34.6 s
+wall              34.6 s  (jobs 2)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-08T19:26:24Z
