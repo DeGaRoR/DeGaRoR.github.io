@@ -750,13 +750,14 @@ function make(THREE, host) {
     for (const r of runways) if (PG.inPoly(PG.runwayBox(r, 150), lx, lz)) return false;
     return true;
   }
-  function mastLife(seedM, zones, runways, plots, sites) {
+  function* mastLife(seedM, zones, runways, plots, sites) {   // (a step a site and a zone: GARAGE-STALLS (c), the stand in steps)
     const S = streams(seedM);   // one stream a field and a settlement: switching one off moves no other mast
     let rnd;
     if (cfg.antennas <= 0) return;
     const F = host.frame();
     const nearPlot = (x, z) => plots.some(p => p.front && Math.hypot(p.front[0] - x, p.front[1] - z) < 45);
     for (const [si, st] of sites.entries()) {
+      yield;
       rnd = S('site:' + (st.id != null ? st.id : si));
       const se = entryOf('sites', st.id), rw = st.runway != null ? entryOf('runways', st.runway) : null, here = mergeLife(mergeLife(cfg, rw ? rw.life : undefined), se ? se.life : undefined);
       if (!here.on || !(here.antennas > 0)) { rnd(); continue; }
@@ -768,6 +769,7 @@ function make(THREE, host) {
       }
     }
     for (const zn of zones) {
+      yield;
       rnd = S('zone:' + zn.id);
       const zl = mergeLife(cfg, zn.life);
       if (!/residential|commercial|harbour|industrial/.test(zn.kind) || !zl.on || rnd() > Math.min(1, 0.9 * zl.antennas)) continue;
@@ -793,7 +795,14 @@ function make(THREE, host) {
   // houses in the same order give the same items (GATE LIFE).
   let BASE = { list: [], occ: [] }, PARTS = new Map(), PEND = [], SEED = 0, ADD = false, ADDED = false;
   const LIFE_SLICE_MS = 4;   // a frame's share of the houses' parts (a house over it finishes; the next waits a frame)
-  function place() {
+  // GARAGE-STALLS (c): THE STAND IN STEPS inside a loading settle slice (app.js worldAtRest's FLYDIY_SLICE) - a road, the
+  // aprons, the parked aeroplanes, a mast site or zone, a house: one step each, in the same order over the same state, so
+  // the items are the same (GATE LIFE). The stand was ~330 ms in one task behind the live garage (8 Dec profile: roadLife
+  // 217, the masts' offRoad 130, the cabins' plan 150 over the run). A slice goes on with the stand while it has time (the
+  // first step of a call always runs); flight has no slice and stands whole, as before. A stand owed again restarts it.
+  let STAND = null, standMs = 0;
+  function place() { STAND = null; const g = placeSteps(); while (!g.next().done) {} }
+  function* placeSteps() {
     const t0 = performance.now();
     stats.stands++;
     LIST = []; OCCG = new Map(); CARS.length = 0; CARS_REV++; MASTS.length = 0; PARTS = new Map(); PEND.length = 0; ADD = false; ADDED = false; CUR_OCC = null;
@@ -824,15 +833,18 @@ function make(THREE, host) {
     for (const it of ((host.items && host.items()) || [])) { const f = it && it.foot && it.foot.length > 2 ? PG.polyCentroid(it.foot) : it && isFinite(it.x) ? [it.x, it.z] : null; if (f) BUILT.push(F.toWorld(f[0], f[1])); }
     for (const ob of objs) BUILT.push([ob.x, ob.z]);
     const sites = [];
-    for (const rd of ROADS) { const re = entryOf('roads', rd.id); try { withLife([re && re.life], () => roadLife(rd, PG.hash32(seed, PG.fnv('r:' + rd.id)), zones, plots)); } catch (e) { console.warn('life: road', rd.id, e && e.message); } }
+    for (const rd of ROADS) { yield; const re = entryOf('roads', rd.id); try { withLife([re && re.life], () => roadLife(rd, PG.hash32(seed, PG.fnv('r:' + rd.id)), zones, plots)); } catch (e) { console.warn('life: road', rd.id, e && e.message); } }
+    yield;
     for (const [i, ap] of (host.aprons() || []).entries()) { try { apronLife(ap, PG.mulberry32(PG.hash32(seed, PG.fnv('a:' + i))), craft); } catch (e) { console.warn('life: apron', e && e.message); } }
+    yield;
     for (const [i, c] of craft.entries()) craftLife(c, PG.mulberry32(PG.hash32(seed, PG.fnv('c:' + i))));
     for (const s of (host.sites() || [])) sites.push(s);
-    try { mastLife(PG.hash32(seed, 0x6d617374), zones, runways, plots, sites); } catch (e) { console.warn('life: masts', e && e.message); }
+    try { yield* mastLife(PG.hash32(seed, 0x6d617374), zones, runways, plots, sites); } catch (e) { console.warn('life: masts', e && e.message); }
     BASE = { list: LIST, occ: CUR_OCC }; LIST = []; CUR_OCC = null;
     // THE HOUSES, a part each
     const houses = host.houses();
-    if (houses) for (const [id, h] of houses) standHouse(id, h);
+    if (houses) for (const [id, h] of houses) { yield; standHouse(id, h); }
+    yield;
     packAll();
     addObstacles();
     stats.placeMs = performance.now() - t0;
@@ -1058,16 +1070,28 @@ function make(THREE, host) {
   }
 
   // ---- the clock ------------------------------------------------------------------------------------------------
+  function standDone() { beaconSync(); if (host.onTraffic) host.onTraffic(); }
+  // the stand's steps while the slice has time (one at least); a slice gone: on at the next call (or whole, out of one)
+  function standStep(SL) {
+    const g = STAND, t0 = performance.now();
+    let done = false;
+    try { do { done = g.next().done; } while (!done && STAND === g && !(SL ? performance.now() >= SL.until : false)); }
+    catch (e) { console.warn('life: stand', e); done = true; }
+    standMs += performance.now() - t0;
+    if (STAND !== g) return;
+    if (!SL && !done) { try { while (!g.next().done) {} } catch (e) { console.warn('life: stand', e); } done = true; }
+    if (done) { STAND = null; stats.placeMs = standMs; standDone(); }
+  }
   function tick() {
     frame++;
     // (G1075: not in a loading settle slice already spent - app.js worldAtRest's FLYDIY_SLICE; the stand waits a call)
     const SL = typeof window !== 'undefined' && window.FLYDIY_SLICE;
     if (owed && performance.now() >= owedAt && !(host.queued && host.queued() > 0) && !(SL && performance.now() >= SL.until)) {
       owed = false;
-      try { place(); } catch (e) { console.warn('life: stand', e); }
-      beaconSync();
-      if (host.onTraffic) host.onTraffic();
-    } else if (!owed && (ADD || PEND.length || ADDED)) { try { standAdded(SL); } catch (e) { console.warn('life: stand a house', e); } }   // (TOWN-200: a part a house)
+      if (SL) { STAND = placeSteps(); standMs = 0; standStep(SL); }   // (GARAGE-STALLS (c): a settle slice - the stand in steps)
+      else { STAND = null; try { place(); } catch (e) { console.warn('life: stand', e); } standDone(); }
+    } else if (STAND) { if (!(SL && performance.now() >= SL.until)) standStep(SL); }
+    else if (!owed && (ADD || PEND.length || ADDED)) { try { standAdded(SL); } catch (e) { console.warn('life: stand a house', e); } }   // (TOWN-200: a part a house)
     const eye = host.eye && host.eye();
     if (!eye) return;
     if (beacon) { const on = host.lampsOn ? host.lampsOn() : 0; beacon.material.emissiveIntensity = cfg.on && cfg.antennas > 0 ? (0.6 + 7 * on) * (typeof LIGHT_RIG !== 'undefined' && LIGHT_RIG.P ? LIGHT_RIG.P() : 1) : 0;   /* G2620: x P */ beacon.visible = cfg.on && cfg.antennas > 0; }
@@ -1116,8 +1140,8 @@ function make(THREE, host) {
     return out;
   }
   // the stand NOW (the gate, a script): what tick does once the build queue is empty
-  function standNow() { owed = false; place(); beaconSync(); return stats.items; }
-  return { root, stats, set, dirty, built, tick, standNow, owedN: () => (owed ? 1 : 0) + PEND.length + (ADD || ADDED ? 1 : 0), draw: e => draw(e), trafficOf, dispose, items,   // (owedN, PERF-WORLDBUILD: the stand and the parts still owed - the settle gate's ledger) get cfg() { return Object.assign({}, cfg); }, masts: () => MASTS.slice(),
+  function standNow() { owed = false; place(); beaconSync(); return stats.items; }   // (place drops a stand in steps)
+  return { root, stats, set, dirty, built, tick, standNow, owedN: () => (owed ? 1 : 0) + (STAND ? 1 : 0) + PEND.length + (ADD || ADDED ? 1 : 0), draw: e => draw(e), trafficOf, dispose, items,   // (owedN, PERF-WORLDBUILD: the stand and the parts still owed - the settle gate's ledger) get cfg() { return Object.assign({}, cfg); }, masts: () => MASTS.slice(),
     // G3543 (VEHICLE PRINTS): the parked cars (world x, z, yaw, L, W), their revision, and how far they are drawn (the cars' cut
     // times the record's dist and the tier) - render_premises lays a soft dark rectangle under each within that reach
     cars: () => CARS, carsRev: () => CARS_REV, carReach: () => CUT.cars * reach(), kinds: () => KINDS.map(k => ({ id: k.id, cat: k.cat, levels: k.levels.map(l => (l.prop || l.proc) + '<' + l.to) })), redraw: () => { dirtyDraw = true; } };

@@ -17461,7 +17461,9 @@
       WF.worldUpdate([a[0], a[1] + 1.5, a[2]]);
       const PR = WF.premises;
       // (the life stands only once the premises' stream is empty - in flight; standNow is its own door for that)
-      if (life && PR && PR.life && typeof PR.life.standNow === 'function') PR.life.standNow();
+      // GARAGE-STALLS (c): only when a stand is OWED (owedN: a full stand, a house's part, a stand in steps) - the settle's
+      // ticks stood it already; a second full stand here was ~190 ms in one task behind the live garage (8 Dec profile)
+      if (life && PR && PR.life && typeof PR.life.standNow === 'function' && !(PR.life.owedN && PR.life.owedN() === 0)) PR.life.standNow();
       if (life && PR && typeof PR.tick === 'function') for (let i = 0; i < 3; i++) PR.tick(0.1);
       if (life && typeof CONTACT_SHADOW !== 'undefined' && CONTACT_SHADOW.S && CONTACT_SHADOW.S.on && !contactMesh && CONTACT_SHADOW.make) {
         contactMesh = CONTACT_SHADOW.make(THREE); scene.add(contactMesh); }
