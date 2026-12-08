@@ -56,8 +56,11 @@ const PINS = {"preset trestle pier":{"preset":"trestle pier","P":{},
   "L":55,"w":8,"foot":[[-27.5,-4],[27.5,-4],[27.5,4],[-27.5,4]],"dock":{"deckY":3.3,"floorY":3.3,"head":[13.5,27.5,-4,4],"root":[-27.5,3.3,0],"tip":[27.5,3.3,0]},
   "tris0":3720,"bags":["deck","pile","beam","steel","glass"]}};
 const WHARF = { 'wharf deck': 5692, 'wharf deck, small': 2960 };   // master's tris (same bed, same water)
-// lod 0 caps (the pro build's tris + ~10 %: a rise past them is a cost to name, not to wave through)
-const CAP0 = { 'trestle pier': 16000, 'trestle pier, long': 25000, 'seaplane float': 11000, 'landing float': 6400, 'boat harbour floats': 46000 };
+// lod 0 caps (the pro build's tris + ~5-10 %: a rise past them is a cost to name, not to wave through). 8 Dec, NAMED: the
+// user's 7 Dec contact buoys, fenders and concrete guide piles (round buoy fenders, float buoys on their lines) - the
+// placed harb_a 62116, the seaplane float 15734, the island 461476 near / 29428 far (104976 before WS-190); the caps
+// were 16000 / 25000 / 11000 / 6400 / 46000, and a boat harbour's cap is its biggest PLACED float's (harb_a), not the preset's
+const CAP0 = { 'trestle pier': 17000, 'trestle pier, long': 27000, 'seaplane float': 16500, 'landing float': 9700, 'boat harbour floats': 65000 };
 
 // ---- the kit, headless, with a stub THREE for the finish ------------------------------------------------------------
 function makeTHREE() {
@@ -109,8 +112,11 @@ for (const id in PINS) {
   const bags = Object.keys(b0.stats.per).filter(k => b0.stats.per[k] > 0), bags1 = Object.keys(b1.stats.per).filter(k => b1.stats.per[k] > 0);
   // (the user 7 Dec: "include contact buoys") lod 0 adds ONE bag, the buoy's (the fenders and the float buoys: one draw a
   // pier, named to Perf Lead); lod 1 drops them and is the old set
-  const want0 = M.BAGS.filter(k => pin.bags.includes(k) || k === 'buoy');
-  check(JSON.stringify(bags) === JSON.stringify(want0) && bags1.every(k => pin.bags.includes(k)), id + ': the old bags + the buoys (draws)', bags.join(' '));
+  // (8 Dec: a float's guide piles are precast concrete now, in the body bag - its creosoted pile bag goes EMPTY: one draw
+  //  FEWER. So: no bag beyond the old ones and the buoy's, and the buoy's there; a bag dropped is named, and is a saving)
+  const want0 = M.BAGS.filter(k => pin.bags.includes(k) || k === 'buoy'), gone = want0.filter(k => !bags.includes(k) && k !== 'buoy');
+  check(bags.every(k => want0.includes(k)) && bags.includes('buoy') && bags1.every(k => pin.bags.includes(k)), id + ': the old bags + the buoys, nothing else (draws)',
+        bags.join(' ') + (gone.length ? ' (dropped: ' + gone.join(' ') + ')' : ''));
   check(b0.stats.tris <= CAP0[pin.preset], id + ': lod 0 within its cap', b0.stats.tris + ' <= ' + CAP0[pin.preset] + ', was ' + pin.tris0);
   check(b1.stats.tris <= pin.tris0, id + ': lod 1 no heavier than the old pier', b1.stats.tris + ' <= ' + pin.tris0);
 }

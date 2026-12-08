@@ -433,22 +433,22 @@ function wearRound(bag, v0, cx, cz, yLo, yHi, rnd, o) {
 // [ox, oz]; yTop: where its eye is; h: the drop it may fill; yd the deck. r is kept for the callers' spacing.
 function fender(bags, x, z, o, yTop, h, r, rnd, yd) {
   const R = clamp(h * 0.35, 0.15, 0.22), cx = x + o[0] * R, cz = z + o[1] * R, B = bags.buoy, v0 = B.verts;
-  const yc = yTop - 0.05 - R, prof = [], NR = 8;
+  const yc = yTop - 0.05 - R, prof = [], NR = 6;   // (the cost: 8 round, 6 up - the band and the shading carry the round)
   for (let j = 0; j <= NR; j++) {
     const ph = -Math.PI / 2 + Math.PI * j / NR;
     if (j === NR / 2) { prof.push([-0.08 * R, Math.cos(-0.1) * R], [-0.07 * R, 1.04 * R], [0.07 * R, 1.04 * R], [0.08 * R, Math.cos(0.1) * R]); continue; }
     prof.push([R * Math.sin(ph), R * Math.cos(ph)]);
   }
-  lathe(B, cx, cz, yc, prof, 12, { u0: rnd() * 2 });
-  lathe(B, cx, cz, yc + R * 0.97, [[0, 0.34 * R], [0.05, 0.3 * R], [0.07, 0.2 * R]], 8, { capTop: true });   // the eye tube
+  lathe(B, cx, cz, yc, prof, 8, { u0: rnd() * 2 });
+  lathe(B, cx, cz, yc + R * 0.97, [[0, 0.34 * R], [0.06, 0.24 * R]], 6, { capTop: true });   // the eye tube
   wearRound(B, v0, cx, cz, yc - R, yc + R, rnd, { rub: [-o[0], -o[1]], kLo: 0.5, weed: 0.35 });
   // the line: a loop through the eye, up and over the deck's edge, flat on the boards to where it is made fast
   const deck = yd === undefined ? yTop + 0.02 : yd, ex = x - o[0] * 0.03, ez = z - o[1] * 0.03, er = 0.03, ty = yc + R * 0.97 + 0.05;
-  for (let i = 0; i < 5; i++) {
-    const a0 = Math.PI * (0.1 + 0.8 * i / 5), a1 = Math.PI * (0.1 + 0.8 * (i + 1) / 5);
+  for (let i = 0; i < 3; i++) {
+    const a0 = Math.PI * (0.1 + 0.8 * i / 3), a1 = Math.PI * (0.1 + 0.8 * (i + 1) / 3);
     beam(bags.beam, [cx - o[1] * er * Math.cos(a0), ty + er * Math.sin(a0), cz + o[0] * er * Math.cos(a0)], [cx - o[1] * er * Math.cos(a1), ty + er * Math.sin(a1), cz + o[0] * er * Math.cos(a1)], 0.01, 0.01, [o[0], 0, o[1]], 0, {});
   }
-  rope(bags.beam, [cx, ty + er, cz], [ex, deck + 0.012, ez], 0.01, 2);
+  beam(bags.beam, [cx, ty + er, cz], [ex, deck + 0.012, ez], 0.01, 0.01, [0, 1, 0], 0, {});
   beam(bags.beam, [ex, deck + 0.012, ez], [ex - o[0] * 0.22, deck + 0.01, ez - o[1] * 0.22], 0.01, 0.008, [0, 1, 0], 0, {});
   hitRod('fender', [cx, yc - R, cz], [cx, ty + er, cz], R);
 }
@@ -755,9 +755,10 @@ function buildFloatPro(bags, P, PL, g, wy, rnd, lights, lod) {
     fingers.push({ x, fa, fb, z0, z1, s });
     if (lod < 1) {
       const tip = s > 0 ? z1 : z0, root = s > 0 ? z0 : z1, wb = P.bumper ? 0.09 : 0;
-      // the contact buoys along both its sides, hung from the walers, and a float buoy riding off its tip
+      // a contact buoy each side near its tip, where a bow comes in (a berth's boat brings its own along the length),
+      // and a float buoy riding off its tip
       if (P.fenderBuoys !== 0) {
-        for (let k = 1.6; k < P.fingerL - 0.4; k += 3.2) { const zz = root + s * k; fender(bags, fa - wb, zz, [-1, 0], y - 0.02, Math.min(0.6, P.freeboard + 0.12), 0.095, rnd); fender(bags, fb + wb, zz, [1, 0], y - 0.02, Math.min(0.6, P.freeboard + 0.12), 0.095, rnd); }
+        { const zz = root + s * Math.max(1.2, P.fingerL - 1.4); fender(bags, fa - wb, zz, [-1, 0], y - 0.02, Math.min(0.6, P.freeboard + 0.12), 0.095, rnd); fender(bags, fb + wb, zz, [1, 0], y - 0.02, Math.min(0.6, P.freeboard + 0.12), 0.095, rnd); }
         floatBuoy(bags, fb + 0.45, tip + s * 0.35, wy, 0.24, rnd, [fb - 0.1, y + 0.02, tip - s * 0.15]);
       }
       marker(bags, fb - 0.12, y, tip - s * 0.12);    // its tip's marker light
@@ -773,7 +774,7 @@ function buildFloatPro(bags, P, PL, g, wy, rnd, lights, lod) {
   // THE CONTACT BUOYS along the main float's open sides: every ~3.5 m, clear of a finger's root and of a guide pile
   if (P.fenderBuoys !== 0 && lod < 1) {
     const wb = P.bumper ? 0.09 : 0, fh = Math.min(0.6, P.freeboard + 0.12);
-    for (const sd of [-1, 1]) for (let x = x0 + 1.2; x <= x1 - 1.2 + 1e-6; x += 3.5) {
+    for (const sd of [-1, 1]) for (let x = x0 + 1.2; x <= x1 - 1.2 + 1e-6; x += 5) {
       if (fingers.some(q => q.s === sd && x > q.fa - 0.7 && x < q.fb + 0.7)) continue;
       if (sd > 0 && P.guides && [0, 1, 2, 3].some(i => Math.abs(x - (x0 + fl * i / 3)) < 0.9)) continue;
       fender(bags, x, sd * (fw / 2 + wb), [0, sd], y - 0.02, fh, 0.1, rnd);
