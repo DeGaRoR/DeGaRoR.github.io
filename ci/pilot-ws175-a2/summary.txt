@@ -17,5 +17,7 @@ LINEUP FAIL (GATE LINEUP: FAIL (6))
 DESTTO PASS
 FLIGHTQ FAIL (GATE FLIGHTQ: FAIL (1))
     FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
-ROUTE PENDING (not run yet)
-TAILWHEEL PENDING (not run yet)
+ROUTE FAIL (GATE ROUTE: FAIL)
+    FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+TAILWHEEL FAIL (GATE TAILWHEEL: FAIL (1))
+    FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)

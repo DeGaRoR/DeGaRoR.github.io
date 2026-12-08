@@ -10,3 +10,6 @@ batched: the --only list split into batches of 6, the rest of the command unchan
 cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=$(($(nproc)-1)) --only=PILOTACT,TAKEOFF,TAXICLEAR,LINEUP,DESTTO,FLIGHTQ
 batch exit: 1 09:27:01
 out: claude/ci-results-pilot-ws175-a2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=$(($(nproc)-1)) --only=ROUTE,TAILWHEEL
+batch exit: 1 09:48:18
+end: 2026-12-08T09:48:18Z
