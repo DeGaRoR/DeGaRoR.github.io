@@ -1,0 +1,6 @@
+QUESTION (ws240-order)
+The job's ref claude/planes-ws240 resolved at run time to 85f87ebe3, where flyDiy/tools/_brakes_order_probe.js no longer exists:
+a950bbf3d "WS-240: GATE BRAKES' order, lock and fade laws ... the probes out" removed it (it was added in 91878022c, WS-240 WIP).
+Result: MODULE_NOT_FOUND, nothing ran (see run.log).
+The laws it probed now live in GATE BRAKES, which the queued job ws240-gates runs on 85f87ebe3.
+If the probe output is still wanted, send the job again with ref=91878022c (or the commit you want) and I will run it.
