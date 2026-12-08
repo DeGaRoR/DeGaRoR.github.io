@@ -15,3 +15,4 @@ commands (each run from repo root via bash -c; split into batches per A0 23:16, 
   cd flyDiy && node --max-old-space-size=2048 tools/pilot_trace.js builds/cessna_stol_2026-12-07.json --profile student --day-wind 8,250 2>&1 | tee /tmp/pt.out; echo "TRACE --profile student --day-wind 8,250 => $(tail -1 /tmp/pt.out)"
   cd flyDiy && node --max-old-space-size=2048 tools/pilot_trace.js builds/cessna_stol_2026-12-07.json --profile student --to mn_strip 2>&1 | tee /tmp/pt.out; echo "TRACE --profile student --to mn_strip => $(tail -1 /tmp/pt.out)"
   cd flyDiy && node --max-old-space-size=2048 tools/pilot_trace.js builds/cessna_stol_2026-12-07.json --profile student --from mn_strip --to HOME 2>&1 | tee /tmp/pt.out; echo "TRACE --profile student --from mn_strip --to HOME => $(tail -1 /tmp/pt.out)"
+end: 2026-12-08T02:33:53Z

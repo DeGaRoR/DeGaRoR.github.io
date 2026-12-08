@@ -342,3 +342,7 @@ TRACE --profile student --day-wind 8,250 => {"key":"builds/cessna_stol_2026-12-0
 {"key":"builds/cessna_stol_2026-12-07.json","error":"unknown aerodrome mn_strip"}
 TRACE --profile student --to mn_strip => {"key":"builds/cessna_stol_2026-12-07.json","error":"unknown aerodrome mn_strip"}
 ===== EXIT 0 2026-12-08T02:33:49Z
+===== CMD 9/9 2026-12-08T02:33:51Z: cd flyDiy && node --max-old-space-size=2048 tools/pilot_trace.js builds/cessna_stol_2026-12-07.json --profile student --from mn_strip --to HOME 2>&1 | tee /tmp/pt.out; echo "TRACE --profile student --from mn_strip --to HOME => $(tail -1 /tmp/pt.out)"
+{"key":"builds/cessna_stol_2026-12-07.json","error":"unknown aerodrome mn_strip"}
+TRACE --profile student --from mn_strip --to HOME => {"key":"builds/cessna_stol_2026-12-07.json","error":"unknown aerodrome mn_strip"}
+===== EXIT 0 2026-12-08T02:33:53Z
