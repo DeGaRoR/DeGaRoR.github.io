@@ -17,4 +17,5 @@ case "$1" in
   arch) node $S/arch_trace.js flyDiy/tools chinook 12; node $S/arch_trace.js flyDiy/tools caravan 40 ;;
   members) node $S/arch_members.js flyDiy/tools chinook 1; node $S/arch_trace2.js flyDiy/tools chinook 1 ;;
   bisect) bash $S/arch_bisect.sh e6f28a133 c628c9d99 9037bee8f 0913813b1 7a9cd07be e1d95d616 f42c38308 0218a86d3 fe9a3808f 2bb926d68 7bd79d312 623959b04 b2fdfedf6 ;;
+  eyelamp) node $S/eye_lamp_run.js flyDiy ;;
 esac
