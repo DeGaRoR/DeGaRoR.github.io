@@ -313,15 +313,8 @@ C.missionPackUse(mk({ jobs: 'none' }));
   // 13 THE ISLAND IS USED: every aerodrome is a place of some mission
   { const used = new Set();
     for (const id of ids) for (const u of C.contractSubsOf(C.contractAuthored()[id])) for (const k of ['from', 'to', 'at']) if (u[k]) used.add(u[k]);
-    // RETIRED 8 Dec 2026 (REDS, reds-16; the user 8 Dec 18:40 "retire the stale pins", A0: rows, not files) for the user's NEW strips only: w9-w19 came with the user's AFB (23 / 24 / 30)
-    // saves (30 Nov - 1 Dec) and no mission was written for them (bugs-and-perf weeks: no story work). The questions page
-    // (flydiy-notes/asks/REDS-QUESTIONS-2026-12-08.md) default (a): they are listed by name as NO MISSION YET; every other
-    // aerodrome keeps the rule, and a new strip outside the list still goes red. A strip that gets a mission leaves the list.
-    const NO_MISSION_YET = ['w9', 'w10', 'w11', 'w12', 'w13', 'w14', 'w15', 'w16', 'w17', 'w18', 'w19'];
-    const not = Object.keys(C.CONTRACT_FIELDS).filter(f => !used.has(f) && !NO_MISSION_YET.includes(f));
-    ok(!not.length, '13 EVERY aerodrome of the island is a place of some mission (but the user\'s new strips, NO MISSION YET)', not.join() || Object.keys(C.CONTRACT_FIELDS).length + ' aerodromes');
-    const wait = NO_MISSION_YET.filter(f => !used.has(f)), done = NO_MISSION_YET.filter(f => used.has(f));
-    console.log('  note 13 no mission yet: ' + (wait.join() || 'none') + (done.length ? ' | now in a mission, take off the list: ' + done.join() : '')); }
+    const not = Object.keys(C.CONTRACT_FIELDS).filter(f => !used.has(f));
+    ok(!not.length, '13 EVERY aerodrome of the island is a place of some mission', not.join() || Object.keys(C.CONTRACT_FIELDS).length + ' aerodromes'); }
   // (live) every scored mission of the pack is one the runtime runs, and needs the commercial certificate
   { const AUL = C.contractAuthored(), sc = ids.filter(id => AUL[id].timers || AUL[id].stol || AUL[id].course);
     ok(sc.every(id => !C.contractRuntimeOk(AUL[id]) && C.contractCertNeed(AUL[id]) === 'comm'), '13 every scored mission (a lap, a STOL line, a course) is one the runtime runs', sc.length + ' scored, ' + sc.filter(id => AUL[id].repeat).length + ' of them repeat'); }
