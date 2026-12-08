@@ -1707,8 +1707,7 @@
           "tint": 9460227
         },
         "pillarWindow": {
-          "tint": 13158083,
-          "cc": 0.95
+          "tint": 13158083
         },
         "taper": {
           "tint": 9460227
@@ -1892,8 +1891,7 @@
             "tint": 9460227
           },
           "pillarWindow": {
-            "tint": 16287753,
-            "cc": 0.95
+            "tint": 16287753
           },
           "taper": {
             "tint": 9460227
@@ -2009,7 +2007,8 @@
             "rough": 0.9
           },
           "pillarTail": {
-            "tint": 16777215
+            "tint": 16777215,
+            "rough": 0.9
           },
           "pillarTaper": {
             "tint": 9460227
@@ -2192,8 +2191,7 @@
             "tint": 9460227
           },
           "pillarWindow": {
-            "tint": 13158083,
-            "cc": 0.95
+            "tint": 13158083
           },
           "taper": {
             "tint": 9460227

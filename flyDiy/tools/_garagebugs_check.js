@@ -185,6 +185,33 @@ if (!ONLY || ONLY === 'page') {
     out.passes.push({ on, set, steps });
   }
   await views(false);
+  // WS-253 (the user, 7 Dec: "the stickers are on 2 lines, but have space only for one, overflowing on the rest"): no
+  // garage row's widget leaves its row - the shape tab as it stands, then the finish tab with sticker 1 on and open
+  { const spill = where => { const bad = [];
+      for (const r of document.querySelectorAll('#edRows .r')) {
+        if (!r.offsetParent || !r.clientHeight) continue;
+        const rb = r.getBoundingClientRect();
+        for (const c of r.querySelectorAll('*')) {
+          if (c.matches('.phStep, .phKnob') || getComputedStyle(c).position === 'absolute') continue;
+          const b = c.getBoundingClientRect();
+          if (b.height && b.bottom > rb.bottom + 1) { bad.push(where + ': ' + ((r.querySelector('.k') || {}).textContent || r.dataset.k || '?').trim() +
+            ' (' + Math.round(b.height) + ' px in a ' + Math.round(rb.height) + ' px row)'); break; }
+        }
+      }
+      return bad; };
+    const sp = { rows: 0, bad: [] };
+    sp.bad.push(...spill('shape'));
+    click('#edTabFinish'); await settle();
+    const det = document.querySelector('details[data-g="sticker/1"]');
+    if (det) { det.open = true; const cb = det.querySelector('input[type=checkbox]'); if (cb && !cb.checked) cb.click(); await settle(); await W(600);
+      const d2 = document.querySelector('details[data-g="sticker/1"]'); if (d2) d2.open = true; await settle();
+      sp.mark = !!(d2 && [...d2.querySelectorAll('.r .k')].some(k => k.textContent.trim() === 'mark'));
+      // WS-253b ("I wanna see the icons"): every mark button carries its picture, none its number
+      for (let i = 0; i < 20; i++) { const bs = d2 ? [...d2.querySelectorAll('button[data-mk]')] : []; sp.marks = bs.length; sp.icons = bs.filter(b => b.querySelector('svg path')).length; if (sp.marks && sp.icons === sp.marks) break; await W(250); } }
+    sp.bad.push(...spill('finish'));
+    sp.rows = [...document.querySelectorAll('#edRows .r')].filter(r => r.offsetParent).length;
+    click('#edTabShape'); await settle();
+    out.spill = sp; }
   // LOAD-WAIT (2 Dec, the user: "we need a wait feedback when loading a plane"): a plane picked through the garage's own
   // file door - the card is up at the pick, still up (a frame painted since) when the build starts, gone once it stands
   { const lw = { clicked: false };
@@ -195,7 +222,14 @@ if (!ONLY || ONLY === 'page') {
       const txt = await (await fetch('/flyDiy/builds/cessna172r_2026-11-08.json', { cache: 'no-store' })).text();
       const inp = document.getElementById('gFile');
       if (inp && orig) {
-        U.applySpec = function () { if (!lw.atBuild) lw.atBuild = { shown: !!document.getElementById('gLoadWait'), frames }; return orig.apply(this, arguments); };
+        // (WS-248: the card's look as the build starts - the name, the three dots, their animation on opacity alone)
+        const look = () => { const e = document.getElementById('gLoadWait'); if (!e) return null;
+          const dots = [...e.querySelectorAll('i')], cs = getComputedStyle(e);
+          const an = dots.map(d => (d.getAnimations ? d.getAnimations() : []).map(a => a.playState + ':' + Object.keys((a.effect && a.effect.getKeyframes && a.effect.getKeyframes()[0]) || {}).filter(k => !['offset', 'easing', 'composite', 'computedOffset'].includes(k)).join('+')).join(','));
+          const r = e.getBoundingClientRect();
+          return { name: (e.querySelector('b') || {}).textContent || '', dots: dots.length, an, px: parseFloat(cs.fontSize), edge: cs.borderLeftWidth,
+                   box: [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)], vw: innerWidth, vh: innerHeight }; };
+        U.applySpec = function () { if (!lw.atBuild) lw.atBuild = { shown: !!document.getElementById('gLoadWait'), frames, look: look() }; return orig.apply(this, arguments); };
         const dt = new DataTransfer(); dt.items.add(new File([txt], 'load_wait_probe.json', { type: 'application/json' }));
         inp.files = dt.files; frames = 0; requestAnimationFrame(tick);
         inp.dispatchEvent(new Event('change', { bubbles: true }));
@@ -203,6 +237,7 @@ if (!ONLY || ONLY === 'page') {
         for (let i = 0; i < 60 && !lw.atBuild; i++) await W(250);
         await settle(); await W(800);
         lw.after = !!document.getElementById('gLoadWait');
+        lw.anLeft = document.getAnimations ? document.getAnimations().filter(a => a.animationName === 'gLwDot').length : 0;
       }
     } catch (e) { lw.err = String(e && e.message || e); }
     finally { counting = false; if (U && orig) U.applySpec = orig; }
@@ -230,12 +265,24 @@ if (!ONLY || ONLY === 'page') {
           st.did ? (st.moved.length ? 'moved: ' + st.moved.map(k => k + ' ' + JSON.stringify(ps.set[k]) + ' -> ' + JSON.stringify(st.s[k])).join(', ') : '') : 'the step could not be taken');
       }
     }
+    // WS-253 (7 Dec): the sticker's mark picker (two lines of six) spilled over the rows under it (the master: 'mark' 75 px in a 30 px row)
+    const sp = P.spill || {};
+    ok(sp.mark && sp.rows > 20 && sp.bad && !sp.bad.length, 'WS-253: no garage row\'s widget leaves its row (the shape tab, the finish tab with a sticker open)',
+      sp.mark ? (sp.bad || []).slice(0, 4).join('; ') + ' (rows ' + sp.rows + ')' : 'the sticker\'s mark row was not reached');
+    ok(sp.marks === 12 && sp.icons === 12, 'WS-253b: the sticker\'s twelve mark buttons show their pictures, not numbers',
+      'buttons ' + sp.marks + ', with a picture ' + sp.icons + ' (-27 on the desktop: numbers - the fill ran before the buttons were made)');
     // LOAD-WAIT (2 Dec): the wait card on a plane's load (the master: no card at all)
     const lw = P.loadWait || {};
     ok(lw.clicked && lw.atPick, 'LOAD-WAIT: the wait card is up the moment a plane is picked (a file)', lw.err || '');
     ok(lw.atBuild && lw.atBuild.shown && lw.atBuild.frames >= 1, 'LOAD-WAIT: ...still up when the build starts, a frame painted before it',
       JSON.stringify(lw.atBuild || null));
     ok(lw.clicked && lw.after === false, 'LOAD-WAIT: ...and gone once the plane stands', 'after: ' + lw.after);
+    // WS-248 (the user, 7 Dec: "more visible and feature a small animation (the 3 dots is enough)")
+    const lk = (lw.atBuild && lw.atBuild.look) || {};
+    ok(lk.px >= 17 && lk.edge === '5px' && lk.name === 'load_wait_probe', 'WS-248: the card is 17 px, amber-edged, with the plane’s name', JSON.stringify(lk).slice(0, 220));
+    ok(lk.dots === 3 && (lk.an || []).length === 3 && lk.an.every(a => a === 'running:opacity'), 'WS-248: ...three dots, each pulsing on opacity alone (a compositor animation)', JSON.stringify(lk.an || null));
+    ok(lk.box && lk.box[0] < lk.vw / 2 && lk.box[1] > lk.vh / 2, 'WS-248: ...in the bottom-left corner, off the middle of the view (GATE CARDS)', JSON.stringify(lk.box || null));
+    ok(lw.anLeft === 0, 'WS-248: ...and no dot animation left once the card is gone', 'left ' + lw.anLeft);
   }
   try { fs.rmSync(tmp, { recursive: true, force: true }); } catch (e) {}
 }

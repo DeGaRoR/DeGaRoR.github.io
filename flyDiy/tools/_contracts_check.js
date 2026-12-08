@@ -257,7 +257,7 @@ function run(mut) {
     for (const n of ['massKg', 'emptyKg', 'toM', 'cruiseKmh', 'rangeKm', 'spanM', 'cost', 'tankL'])
       ok(X && Math.abs(D[n] - X[n]) <= 0.03 * Math.abs(X[n]), k + '.' + n + ' ' + D[n] + ' is the certificate\'s ' + (X && X[n] && X[n].toFixed(1)));
   }
-  ok(eq(Object.keys(DS).sort(), ['c172', 'c172f', 'cub', 'jodel', 'twinf']), 'the five validated designs (Cub, Jodel, C172, C172 floats, the twin on floats)');
+  ok(eq(Object.keys(DS).sort(), ['c172', 'c172f', 'c172stol', 'cub', 'jodel', 'twinf']), 'the six validated designs (Cub, Jodel, C172, C172 floats, the twin on floats, the STOL Cessna)');   // (WS-233: the user 7 Dec, 'Yes, add it' - their STOL Cessna a career design)
   // (G2735 ACCEPT-XWIND) A CROSSWIND CRITERION IS THE DESIGN CHECK'S RUDDER ROW (genDesignCheck ctl.rudder: no flight,
   // no bench ladder), and every build contract that asks one - authored or a follow-up - is met by a validated design
   {
@@ -301,7 +301,12 @@ function run(mut) {
       ['cub', carry('HOME', 'w3', 0, 2), false, 'the Cub has one seat beside the pilot'],
       ['cub', carry('HOME', 'mn_strip', 0, 1), true, 'the Cub gets one passenger out of the mine street'],
       ['jodel', carry('HOME', 'mn_strip', 0, 1), false, 'the Jodel does not, with one aboard (the take-off run)'],
-      ['c172', carry('HOME', 'mn_strip', 0, 2), true, 'the C172 takes two into the mine street'],
+      // (WS-233, re-pinned 7 Dec: the real C172 card needs 417 m with 40 kg aboard, so not into the 250 m mine street with
+      //  two; the short-strip legs - the mine's and the resort's - are the STOL Cessna's, the user's card made official 7 Dec)
+      ['c172', carry('HOME', 'mn_strip', 0, 2), false, 'the C172 does not take two into the mine street (the take-off run)'],
+      ['c172stol', carry('HOME', 'mn_strip', 0, 2), true, 'the STOL Cessna takes two into the mine street'],
+      ['c172stol', carry('HOME', 'mn_strip', 120, 0), true, 'the STOL Cessna takes the pump (120 kg) up to the mine'],
+      ['c172stol', carry('HOME', 'tw_ski', 0, 2), true, 'the STOL Cessna takes two guests up to the altiport'],
       ['c172', carry('HOME', 'mn_strip', 0, 3), false, 'not three (the take-off run)'],
       ['cub', carry('HOME', 'w3', 50, 0, 'canoe'), false, 'a bulk load needs a cleared four-seat cabin'],
       ['c172', carry('HOME', 'w3', 50, 0, 'canoe'), true, 'the C172 takes the canoe'],
@@ -313,6 +318,11 @@ function run(mut) {
     ];
     for (const [k, subs, want, label] of CASES) ok(M.contractCanDo(DS[k], subs).ok === want, 'physical: ' + label);
     ok(!M.contractDoers([{ do: 'land', to: 'nv_strip' }]).length, 'physical: East Point is a build contract\'s, not a job\'s');
+    // (WS-233) the short-strip arc legs the C172 lost are the STOL Cessna's: two engineers in, the pump up, the VIP weekend
+    for (const [id, i] of [['minedock.02', 0], ['minedock.03', 0], ['resort.05', 0]]) {
+      const fly = A[id].stages[i].subs.filter(s => s.do !== 'deliver' && s.do !== 'accept'), who = M.contractDoers(fly);
+      ok(who.includes('c172stol'), 'physical: ' + id + ' stage ' + i + ' is the STOL Cessna\'s (doers: ' + (who.join(', ') || 'none') + ')');
+    }
   }
   // a sample of the generator: seeds x providers x epochs x reputations
   const SEEDS = Array.from({ length: 24 }, (_, i) => 'seed' + i).concat([0, 1, 42, 'jolene']);
