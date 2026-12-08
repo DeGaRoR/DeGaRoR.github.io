@@ -1,0 +1,11 @@
+note: 9c3cedcf7 tools only, no build. 2 steps: the check (with its '### exit' line), then the gates (--jobs=3 = nproc 4 - 1).
+job: sl-dress-a
+ref: claude/scenerylights-dress-1
+sha: 9c3cedcf710df936fb2b2b07808607cfdc83f503
+start: 2026-12-08T18:48:57Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/steps.sh sl-dress-a /tmp/claude-0/s/289104190658/scratchpad/steps_sl-dress-a.txt
+cmd: cd flyDiy/tools && node _scenerylights_check.js; echo "### exit $?"
+step 1 exit: 0 18:48:57
+out: claude/ci-results-sl-dress-a (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

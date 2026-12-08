@@ -1,0 +1,4 @@
+##### step 1/2: cd flyDiy/tools && node _scenerylights_check.js; echo "### exit $?"
+GATE SCENERYLIGHTS: PASS
+### exit 0
+##### step 1 exit: 0
