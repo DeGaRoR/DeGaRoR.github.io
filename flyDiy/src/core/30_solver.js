@@ -4122,7 +4122,7 @@ function makeSim(def, world) {
         if (fwd && V > TW_SCOTT.vSlide) b = Math.min(b, S.Mf / Math.max(1e-6, cN * S.N * S.trail));
         const g = S.ang[q], e = g < a - b ? a - b - g : g > a + b ? a + b - g : 0;
         if (e !== 0) {
-          const r = V * dt / S.trail * Math.sin(Math.min(Math.abs(e), Math.PI / 2));
+          const r = V * dt / S.trail * CORE_MATH.sin(Math.min(Math.abs(e), Math.PI / 2));
           S.ang[q] = Math.abs(e) <= r ? g + e : g + (e > 0 ? r : -r);
         }
       }
