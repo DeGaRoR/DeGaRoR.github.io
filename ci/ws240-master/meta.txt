@@ -1,0 +1,10 @@
+job: ws240-master
+ref: 58785f0537d8fe886d4c30d72bf21ae9a1afa2cc
+sha: 58785f0537d8fe886d4c30d72bf21ae9a1afa2cc
+start: 2026-12-08T13:08:08Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/steps.sh ws240-master /tmp/claude-0/s/289104190658/scratchpad/steps_ws240-master.txt
+cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=STOL
+step 1 exit: 1 13:17:23
+out: claude/ci-results-ws240-master (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
