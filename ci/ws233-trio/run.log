@@ -290,3 +290,7 @@ TRACE --profile expert --day-wind 8,250 => {"key":"builds/cessna_stol_2026-12-07
 {"key":"builds/cessna_stol_2026-12-07.json","error":"unknown aerodrome mn_strip"}
 TRACE --profile expert --to mn_strip => {"key":"builds/cessna_stol_2026-12-07.json","error":"unknown aerodrome mn_strip"}
 ===== EXIT 0 2026-12-08T02:23:59Z
+===== CMD 5/9 2026-12-08T02:24:01Z: cd flyDiy && node --max-old-space-size=2048 tools/pilot_trace.js builds/cessna_stol_2026-12-07.json --profile expert --from mn_strip --to HOME 2>&1 | tee /tmp/pt.out; echo "TRACE --profile expert --from mn_strip --to HOME => $(tail -1 /tmp/pt.out)"
+{"key":"builds/cessna_stol_2026-12-07.json","error":"unknown aerodrome mn_strip"}
+TRACE --profile expert --from mn_strip --to HOME => {"key":"builds/cessna_stol_2026-12-07.json","error":"unknown aerodrome mn_strip"}
+===== EXIT 0 2026-12-08T02:24:02Z
