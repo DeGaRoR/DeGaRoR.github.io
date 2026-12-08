@@ -2,3 +2,9 @@
   GATE PHONEFX: PASS
   GATE PHONETRIP: PASS
   GATE COMMITHYGIENE: PASS
+## step 2/2: git fetch origin master && git worktree add --detach ../wt-m origin/master && cd ../wt-m/flyDiy && node tools/run_gates.js --only=PHONEFX,PHONETRIP --jobs=1   [exit 1]
+  FAIL the render scale is the preset's (1) while profile.js scale is null
+  GATE PHONEFX: FAIL (1)
+  FAIL the flight draws at the phone's render scale on Test 1 (draw scale 1, the GFX scale 1, buffer 300x150)
+  FAIL the flight draws at the phone's render scale on Test 2 (draw scale 1, the GFX scale 1, buffer 300x150)
+  GATE PHONETRIP: FAIL (2)
