@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-08T23:19:53Z
+# WORKER-1 status, 2026-12-08T23:29:17Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - cover-split-1 since 23:19:48Z
+- last progress: [run_gates] 0/6 jobs done · running DMGSCAR 270 s
+- gate lines so far: 7
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -12,6 +14,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - archaeo-a-m  ref=bab27dd1d8d56f10aa4ae5a2cdb02b99c43a57d5
 - tutreg-1b  ref=aba4b3a7f55a31a4d2fdfc1a3565efd966dcc899
 - reds-engcfg-probe2  ref=370f872be
+- freight-base  ref=f3b86e723
 - chinook-preset-1  ref=bb769870b build
 - chinook-preset-base  ref=f3b86e723
 - then the baseline master-node-e2795-sk1of3: 109 gates left, in 8-gate batches, a push after each
