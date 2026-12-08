@@ -244,7 +244,8 @@ const C = house(1234, 5, 80, 0.2, P => { P.sag = 0.12; P.dirtH = 1.7; });
     check(L.filter(m => m.userData.box).map(m => m.name).every(k => /^(siding|roof)/.test(k)) && L.some(m => m.userData.box), '5c ... the walls and the roof make the box');
     check(tris > 0 && tris < 0.25 * b0.stats.tris, '5d ... a fraction of lod 0\'s triangles', tris + ' vs ' + b0.stats.tris); }
   // 5e the band, transpiled: three rungs, one draws each pixel at every distance
-  const fns = 'const fract = x => x - Math.floor(x), dot = (a, b) => a[0] * b[0] + a[1] * b[1], length = v => Math.hypot(v[0], v[1], v[2]), max = Math.max, abs = Math.abs, clamp = (x, a, b) => Math.min(b, Math.max(a, x));';
+  // (WS-190: + floor - the radius attribute packs the true extent over the edge radius, R + 1024 * ceil(extent))
+  const fns = 'const fract = x => x - Math.floor(x), floor = Math.floor, dot = (a, b) => a[0] * b[0] + a[1] * b[1], length = v => Math.hypot(v[0], v[1], v[2]), max = Math.max, abs = Math.abs, clamp = (x, a, b) => Math.min(b, Math.max(a, x));';
   // (G1395: + the house's radius vLodR and the projection's uLodS / uLodSB; 0 = fixed metres, G801's band exactly)
   const toJs0 = g => new Function('FC', 'vViewPosition', 'uLodA', 'uLodB', 'uLodW', 'uLodOn', 'vLodR', 'uLodS', 'uLodSB', fns + '\n' + g.replace(/\bfloat\s+/g, 'let ').replace(/vec2\(([^)]*)\)/g, '[$1]').replace(/gl_FragCoord\.xy/g, 'FC').replace(/discard;/g, 'return false;') + '\nreturn true;');
   const toJs = g => { const f = toJs0(g); return (FC, v, A, B, Wd, on, r, S, SB) => f(FC, v, A, B, Wd, on, r === undefined ? 8 : r, S || 0, SB || 0); };

@@ -336,7 +336,7 @@ const LOD_NEAR_R = 3.5;   // WS-190 (A): the radius a pro pier's lod-0 edge come
 const PRO_LOOK = {
   deck: { set: 'rough', tint: 0xe4ddd2, rough: 0.95 },      // silver, sun-bleached sawn boards
   beam: { set: 'rough', tint: 0x9c907e, rough: 0.95 },      // the joists, caps, braces, rails: the same timber, in the shade's tone
-  pile: { set: 'darkwood', tint: 0xb4aa9c, rough: 0.97 },   // creosoted piles
+  pile: { set: 'darkwood', tint: 0xece6dc, rough: 0.97 },   // creosoted piles: dark at the water by the occlusion ramp, the scan's own brown above it (2.3 % of the light, GATE BLDLIGHT's 2 % floor)
   steel: { set: 'galv', tint: 0xd8dcdc, rough: 0.55 },      // hot-dip galvanised fittings
   body: { set: 'concrete', gain: 1.45, rough: 0.9 },      // precast concrete: the pontoons, the guide piles, the abutment and its steps
   buoy: { set: null, tint: 0xe2583a, rough: 0.78 },   // moulded vinyl: NO library set (the user via A0, 8 Dec: textures no bigger than they look) - the strip buoys' shared painted sheet only (rwy_kit.js buoySheet, 256 x 128), its red dulled as theirs, their sheen
@@ -556,15 +556,18 @@ function boards(bag, ax, a0, a1, c0, c1, y, rnd, lod, o) {
     const ea = nrm(add(UP, nA)), eb = nrm(add(UP, A));
     face(bag, [M(xa, yt - e, c0), M(xa + e, yt, c0), M(xa + e, yt, c1), M(xa, yt - e, c1)], ea, F(M(xa, yt, c0), C, A));
     face(bag, [M(xb - e, yt, c0), M(xb, yt - e, c0), M(xb, yt - e, c1), M(xb - e, yt, c1)], eb, F(M(xa, yt, c0), C, A));
-    face(bag, [M(xa, yb, c0), M(xa, yt - e, c0), M(xa, yt - e, c1), M(xa, yb, c1)], nA, F(M(xa, yb, c0), C, UP));
-    face(bag, [M(xb, yb, c0), M(xb, yt - e, c0), M(xb, yt - e, c1), M(xb, yb, c1)], A, F(M(xb, yb, c0), C, UP));
-    face(bag, [M(xa, yb, c0), M(xb, yb, c0), M(xb, yb, c1), M(xa, yb, c1)], DN, F(M(xa, yb, c0), C, A));
+    // (WS-190 cost: a side shows only at the field's two edges - between boards it faces its neighbour across a 12 mm
+    //  gap - and no board's own bottom is ever seen: the field's one underside below covers them; 16 -> 10 a board)
+    if (k === 0) face(bag, [M(xa, yb, c0), M(xa, yt - e, c0), M(xa, yt - e, c1), M(xa, yb, c1)], nA, F(M(xa, yb, c0), C, UP));
+    if (k === n - 1) face(bag, [M(xb, yb, c0), M(xb, yt - e, c0), M(xb, yt - e, c1), M(xb, yb, c1)], A, F(M(xb, yb, c0), C, UP));
     face(bag, [M(xa, yb, c0), M(xb, yb, c0), M(xb, yt, c0), M(xa, yt, c0)], nC, F(M(xa, yb, c0), A, UP));
     face(bag, [M(xa, yb, c1), M(xb, yb, c1), M(xb, yt, c1), M(xa, yt, c1)], C, F(M(xa, yb, c1), A, UP));
     // a board's own tone: most within a few per cent, one in eight a replaced board (fresher) or a tired one (darker)
     const r = rnd();
     aoMul(bag, v0, r < 0.06 ? 1.0 : r < 0.12 ? 0.74 : 0.86 + 0.12 * rnd());
   }
+  { const v0 = bag.verts, yu = y - t - 0.004, q = [M(a0, yu, c0), M(a1, yu, c0), M(a1, yu, c1), M(a0, yu, c1)];
+    face(bag, q, DN, uvFrame(q[0], C, A)); aoMul(bag, v0, 0.8); }   // the field's underside, under every board
 }
 // A ROUND PILE from the bed to `top`, its grain along it, smooth-shaded; a worn, slightly smaller top when it stands
 // proud of what it carries (`proud`). Leaning by `lean` (x, z per metre of height).
