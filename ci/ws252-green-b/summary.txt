@@ -6,3 +6,4 @@ JOINPARITY FAIL  FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 10
     FAIL no tool flies a validated build raw: _beta_check.js, _garagetaps_check.js, _muddeposit_check.js, _precise_check.js, _qscut_check.js, _tutorlock_check.js, _unify_check.js, large_hangar_shot.js, large_hangar_store_shot.js
     FAIL metal Cessna, battery placed by hand {"st":0.45,"y":0.5,"x":0.4}: node and page move the same way: 1574 field(s) moved, worst 1.46e-2 at member 196.k, mass +3.5001 / +3.5018 kg - FIRST: node 0 (S0BL).m moved -3.495513107924922 (node) vs -3.495485903937018 (page), carried {"st":0.45,"y":0.5,"x":0.4}, billed on ring 3 (aft fuselage) / page 3 (aft fuselage)
     GATE JOINPARITY: 5 FAIL
+POD PASS
