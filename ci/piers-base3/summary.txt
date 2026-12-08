@@ -1,0 +1,9 @@
+MAPBAKE PASS
+FRAMECOST FAIL (13) | FAIL cub stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+PREMISES PASS
+BLDLIGHT PASS
+PREMCOOK PASS
+TARR PASS
+OBSTACLE FAIL | FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-08T23:17:21Z
