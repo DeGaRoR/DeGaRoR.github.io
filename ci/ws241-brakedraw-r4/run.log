@@ -92,3 +92,17 @@ wall             177.6 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 ===== EXIT 1 2026-12-08T08:21:59Z
+===== CMD 4/6 2026-12-08T08:22:01Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=CLIP
+[run_gates] 0/1 jobs done · running CLIP 30 s
+=== CLIP ===
+  wall 32448 ms over 6 builds
+  2/2 checks
+GATE CLIP: PASS
+
+──────── summary ────────
+CLIP      PASS    33.9 s
+total             33.9 s
+wall              33.9 s  (jobs 2)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-08T08:22:35Z
