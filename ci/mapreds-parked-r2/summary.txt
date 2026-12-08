@@ -1,0 +1,5 @@
+COMMITHYGIENE PASS
+PARKED FAIL (2) | (exit code 1)
+BUILT PASS
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-08T00:52:56Z

@@ -1,0 +1,9 @@
+job mapreds-parked-r2
+ref claude/mapreds-parked-wip -> e7cfc9b661dab049b4dde367bb00268602b385ef
+start 2026-12-08T00:45:33Z
+nproc 4
+build 1
+cwd /workspace/wt-job-mapreds-parked-r2
+cmd:
+cd flyDiy && node tools/build.js && git add index.html dev.html sw.js version.json tools/flight_core.js && git commit -m "PARKED-SEAT (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js" && cd .. && node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=<nproc-1> --only=PARKED,BUILT,COMMITHYGIENE
+end 2026-12-08T00:52:56Z

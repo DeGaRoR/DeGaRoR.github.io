@@ -1,0 +1,57 @@
+=== node flyDiy/tools/build.js
+tools/flight_core.js (5157.4 KB), index.html (20425.2 KB), dev.html (151.0 KB), career_core.04abe504.js (679.7 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 659de984e437 (487 named inputs), 3156 ms
+=== build exit=0
+=== CMD 2026-12-08T00:45:36Z: cd flyDiy && node tools/build.js && git add index.html dev.html sw.js version.json tools/flight_core.js && git commit -m "PARKED-SEAT (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js" && cd .. && node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=PARKED,BUILT,COMMITHYGIENE
+tools/flight_core.js (5157.4 KB), index.html (20425.2 KB), dev.html (151.0 KB), career_core.04abe504.js (679.7 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 659de984e437 (487 named inputs), 2470 ms
+[detached HEAD 8a0409689] PARKED-SEAT (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js
+ 4 files changed, 12 insertions(+), 12 deletions(-)
+=== COMMITHYGIENE ===
+note: 2 commit(s) since origin/master (merge-base 905e1dcca)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+[run_gates] 2/3 jobs done · running PARKED 30 s
+[run_gates] 2/3 jobs done · running PARKED 60 s
+[run_gates] 2/3 jobs done · running PARKED 90 s
+[run_gates] 2/3 jobs done · running PARKED 120 s
+[run_gates] 2/3 jobs done · running PARKED 150 s
+[run_gates] 2/3 jobs done · running PARKED 180 s
+[run_gates] 2/3 jobs done · running PARKED 210 s
+[run_gates] 2/3 jobs done · running PARKED 240 s
+[run_gates] 2/3 jobs done · running PARKED 270 s
+[run_gates] 2/3 jobs done · running PARKED 300 s
+[run_gates] 2/3 jobs done · running PARKED 330 s
+[run_gates] 2/3 jobs done · running PARKED 360 s
+[run_gates] 2/3 jobs done · running PARKED 390 s
+[run_gates] 2/3 jobs done · running PARKED 420 s
+=== PARKED ===
+the cook: 4 keys, cooked on build 48a71176c5a6 - STALE for this build (659de984e437): the page captures live until tools/parked_cook.js runs
+  11 mine:parkC172: 321434 tris under the Cub, 321434 under the metal Cessna; geometry a40eec016f23254a / a40eec016f23254a, atlas d2b0981b81811951 / d2b0981b81811951 (36 s)
+  11 arch:c172: 317502 tris under the Cub, 317502 under the metal Cessna; geometry bba0867aa9ddde6d / bba0867aa9ddde6d, atlas 0999cb77178e82e5 / 0999cb77178e82e5 (33 s)
+  11b arch:c172: 1 inside-only buckets, 6062 triangles; in the cut 0; silhouette x 10765 / 10765, y 59164 / 59164, z 23233 / 23233; doctored 6062
+  11 NEGATIVE CONTROL (the leak re-opened): mine:parkC172 385920 tris under the Cub, 375354 under the metal Cessna; geometry c4d8bebbad591dac / b3f4791636e2921b, atlas 53f03e31a80a2bc9 / 4de23ca66626ab65
+  ! 7 the fixture has no issues — terrain a44~t and tw_t_platform: two flattens at different levels overlap
+  ! 13 ...each at its spot: x, z, the yaw, on the ground (the water where it is higher)
+GATE PARKED: FAIL (2)
+[stderr]
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+(exit code 1)
+=== BUILT ===
+  the working tree's outputs = the fresh build (7 files)
+  HEAD 8a0409689d's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+COMMITHYGIENE PASS     0.8 s
+PARKED    FAIL   435.7 s
+BUILT     PASS     2.9 s
+total            439.4 s
+wall             435.7 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-08T00:52:56Z
