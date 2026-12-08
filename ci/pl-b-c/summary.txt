@@ -1,0 +1,6 @@
+BOOTLIFT FAIL (GATE BOOTLIFT: FAIL (1))
+    [hard] ok   fly: no roll-out screen gave up (["hard timeout (GATE BOOTLIFT)"])
+    [hard] hard (112 s)
+    [hard] FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
+    [hard] ok   hard: no page error ([])
+    FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
