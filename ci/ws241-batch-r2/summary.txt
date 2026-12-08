@@ -237,6 +237,7 @@ CLIP FAIL  FAIL c172/rest: navAerial/centre [access, on body body] 22.3 mm INTO 
     FAIL c172/flex: navAerial/centre [access, on body body] 22.3 mm INTO edFinSkin (allow 3.4 mm), 17% of 216 v buried, at (0.00, 0.58, -0.82) — the fitting moves, the skin does not
     FAIL no NEW fitting inside a skin or another layer at rest, at full travel or under flex (4 new, 6 known in the baseline)
 GEAR PASS
+RETRACT PASS
 WILGAGEAR FAIL  FAIL  the Cub, tapered: through the whole stroke (13 poses a side, 156156 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 0.1 mm (the arm at 1.00 of the stroke)
     FAIL  the Cub, tapered: through the whole stroke (13 poses a side, 156156 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 0.1 mm (the arm at 1.00 of the stroke)
     FAIL  the Wilga-class host, tapered: through the whole stroke (13 poses a side, 167596 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 0.4 mm (the arm at 0.92 of the stroke)
