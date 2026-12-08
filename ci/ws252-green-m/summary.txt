@@ -6,3 +6,5 @@
   GATE JOINPARITY: 4 FAIL
 ## step 2/5: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=POD   [exit 0]
   GATE POD: PASS
+## step 3/5: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=ENGCONFIG   [exit running]
+  NO VERDICT ENGCONFIG (still running)
