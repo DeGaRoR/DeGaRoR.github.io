@@ -1,0 +1,9 @@
+job pilot-master-c
+ref e27956091 -> e27956091c2212da1f79941e8f102b6fca0821b2
+start 2026-12-08T10:51:52Z
+nproc 4
+build 1
+cwd /workspace/wt-job-pilot-master-c
+cmd:
+node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=$(($(nproc)-1)) --only=TOUR,DMGTYRE
+end 2026-12-08T11:56:37Z

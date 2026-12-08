@@ -1,0 +1,300 @@
+=== node flyDiy/tools/build.js
+tools/flight_core.js (5158.6 KB), index.html (20428.1 KB), dev.html (151.0 KB), career_core.04abe504.js (679.7 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build fe0fa8296451 (487 named inputs), 2046 ms
+=== build exit=0
+=== CMD 2026-12-08T10:51:55Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=$(($(nproc)-1)) --only=TOUR,DMGTYRE
+[run_gates] 0/5 jobs done · running DMGTYRE 30 s
+[run_gates] 0/5 jobs done · running DMGTYRE 60 s
+[run_gates] 0/5 jobs done · running DMGTYRE 90 s
+[run_gates] 0/5 jobs done · running DMGTYRE 120 s
+[run_gates] 0/5 jobs done · running DMGTYRE 150 s
+[run_gates] 0/5 jobs done · running DMGTYRE 180 s
+[run_gates] 0/5 jobs done · running DMGTYRE 210 s
+[run_gates] 0/5 jobs done · running DMGTYRE 240 s
+[run_gates] 0/5 jobs done · running DMGTYRE 270 s
+[run_gates] 1/5 jobs done · running TOUR/0 18 s, TOUR/1 18 s, TOUR/2 18 s
+[run_gates] 1/5 jobs done · running TOUR/0 48 s, TOUR/1 48 s, TOUR/2 48 s
+[run_gates] 1/5 jobs done · running TOUR/0 78 s, TOUR/1 78 s, TOUR/2 78 s
+[run_gates] 1/5 jobs done · running TOUR/0 108 s, TOUR/1 108 s, TOUR/2 108 s
+[run_gates] 1/5 jobs done · running TOUR/0 138 s, TOUR/1 138 s, TOUR/2 138 s
+[run_gates] 1/5 jobs done · running TOUR/0 168 s, TOUR/1 168 s, TOUR/2 168 s
+[run_gates] 1/5 jobs done · running TOUR/0 198 s, TOUR/1 198 s, TOUR/2 198 s
+[run_gates] 1/5 jobs done · running TOUR/0 228 s, TOUR/1 228 s, TOUR/2 228 s
+[run_gates] 1/5 jobs done · running TOUR/0 258 s, TOUR/1 258 s, TOUR/2 258 s
+[run_gates] 1/5 jobs done · running TOUR/0 288 s, TOUR/1 288 s, TOUR/2 288 s
+[run_gates] 1/5 jobs done · running TOUR/0 319 s, TOUR/1 319 s, TOUR/2 319 s
+[run_gates] 1/5 jobs done · running TOUR/0 349 s, TOUR/1 349 s, TOUR/2 349 s
+[run_gates] 1/5 jobs done · running TOUR/0 379 s, TOUR/1 379 s, TOUR/2 379 s
+[run_gates] 1/5 jobs done · running TOUR/0 409 s, TOUR/1 409 s, TOUR/2 409 s
+[run_gates] 1/5 jobs done · running TOUR/0 439 s, TOUR/1 439 s, TOUR/2 439 s
+[run_gates] 1/5 jobs done · running TOUR/0 469 s, TOUR/1 469 s, TOUR/2 469 s
+[run_gates] 1/5 jobs done · running TOUR/0 499 s, TOUR/1 499 s, TOUR/2 499 s
+[run_gates] 1/5 jobs done · running TOUR/0 529 s, TOUR/1 529 s, TOUR/2 529 s
+[run_gates] 1/5 jobs done · running TOUR/0 559 s, TOUR/1 559 s, TOUR/2 559 s
+[run_gates] 1/5 jobs done · running TOUR/0 589 s, TOUR/1 589 s, TOUR/2 589 s
+[run_gates] 1/5 jobs done · running TOUR/0 619 s, TOUR/1 619 s, TOUR/2 619 s
+[run_gates] 1/5 jobs done · running TOUR/0 649 s, TOUR/1 649 s, TOUR/2 649 s
+[run_gates] 1/5 jobs done · running TOUR/0 679 s, TOUR/1 679 s, TOUR/2 679 s
+[run_gates] 1/5 jobs done · running TOUR/0 709 s, TOUR/1 709 s, TOUR/2 709 s
+[run_gates] 1/5 jobs done · running TOUR/0 739 s, TOUR/1 739 s, TOUR/2 739 s
+[run_gates] 1/5 jobs done · running TOUR/0 769 s, TOUR/1 769 s, TOUR/2 769 s
+[run_gates] 1/5 jobs done · running TOUR/0 799 s, TOUR/1 799 s, TOUR/2 799 s
+[run_gates] 1/5 jobs done · running TOUR/0 829 s, TOUR/1 829 s, TOUR/2 829 s
+[run_gates] 1/5 jobs done · running TOUR/0 859 s, TOUR/1 859 s, TOUR/2 859 s
+[run_gates] 1/5 jobs done · running TOUR/0 889 s, TOUR/1 889 s, TOUR/2 889 s
+[run_gates] 1/5 jobs done · running TOUR/0 919 s, TOUR/1 919 s, TOUR/2 919 s
+[run_gates] 1/5 jobs done · running TOUR/0 949 s, TOUR/1 949 s, TOUR/2 949 s
+[run_gates] 1/5 jobs done · running TOUR/0 979 s, TOUR/1 979 s, TOUR/2 979 s
+[run_gates] 1/5 jobs done · running TOUR/0 1009 s, TOUR/1 1009 s, TOUR/2 1009 s
+[run_gates] 1/5 jobs done · running TOUR/0 1039 s, TOUR/1 1039 s, TOUR/2 1039 s
+[run_gates] 1/5 jobs done · running TOUR/0 1069 s, TOUR/1 1069 s, TOUR/2 1069 s
+[run_gates] 1/5 jobs done · running TOUR/0 1099 s, TOUR/1 1099 s, TOUR/2 1099 s
+[run_gates] 1/5 jobs done · running TOUR/0 1129 s, TOUR/1 1129 s, TOUR/2 1129 s
+[run_gates] 1/5 jobs done · running TOUR/0 1159 s, TOUR/1 1159 s, TOUR/2 1159 s
+[run_gates] 2/5 jobs done · running TOUR/0 1189 s, TOUR/1 1189 s, TOUR/3 12 s
+[run_gates] 2/5 jobs done · running TOUR/0 1219 s, TOUR/1 1219 s, TOUR/3 42 s
+[run_gates] 2/5 jobs done · running TOUR/0 1249 s, TOUR/1 1249 s, TOUR/3 72 s
+[run_gates] 2/5 jobs done · running TOUR/0 1279 s, TOUR/1 1279 s, TOUR/3 102 s
+[run_gates] 2/5 jobs done · running TOUR/0 1309 s, TOUR/1 1309 s, TOUR/3 132 s
+[run_gates] 2/5 jobs done · running TOUR/0 1339 s, TOUR/1 1339 s, TOUR/3 162 s
+[run_gates] 2/5 jobs done · running TOUR/0 1369 s, TOUR/1 1369 s, TOUR/3 192 s
+[run_gates] 2/5 jobs done · running TOUR/0 1400 s, TOUR/1 1400 s, TOUR/3 222 s
+[run_gates] 2/5 jobs done · running TOUR/0 1430 s, TOUR/1 1430 s, TOUR/3 252 s
+[run_gates] 2/5 jobs done · running TOUR/0 1460 s, TOUR/1 1460 s, TOUR/3 282 s
+[run_gates] 2/5 jobs done · running TOUR/0 1490 s, TOUR/1 1490 s, TOUR/3 312 s
+[run_gates] 2/5 jobs done · running TOUR/0 1520 s, TOUR/1 1520 s, TOUR/3 342 s
+[run_gates] 2/5 jobs done · running TOUR/0 1550 s, TOUR/1 1550 s, TOUR/3 372 s
+[run_gates] 2/5 jobs done · running TOUR/0 1580 s, TOUR/1 1580 s, TOUR/3 402 s
+[run_gates] 2/5 jobs done · running TOUR/0 1610 s, TOUR/1 1610 s, TOUR/3 432 s
+[run_gates] 2/5 jobs done · running TOUR/0 1640 s, TOUR/1 1640 s, TOUR/3 462 s
+[run_gates] 2/5 jobs done · running TOUR/0 1670 s, TOUR/1 1670 s, TOUR/3 492 s
+[run_gates] 2/5 jobs done · running TOUR/0 1700 s, TOUR/1 1700 s, TOUR/3 523 s
+[run_gates] 2/5 jobs done · running TOUR/0 1730 s, TOUR/1 1730 s, TOUR/3 553 s
+[run_gates] 3/5 jobs done · running TOUR/0 1760 s, TOUR/3 583 s
+[run_gates] 3/5 jobs done · running TOUR/0 1790 s, TOUR/3 613 s
+[run_gates] 3/5 jobs done · running TOUR/0 1820 s, TOUR/3 643 s
+[run_gates] 3/5 jobs done · running TOUR/0 1850 s, TOUR/3 673 s
+[run_gates] 3/5 jobs done · running TOUR/0 1880 s, TOUR/3 703 s
+[run_gates] 3/5 jobs done · running TOUR/0 1910 s, TOUR/3 733 s
+[run_gates] 3/5 jobs done · running TOUR/0 1940 s, TOUR/3 763 s
+[run_gates] 3/5 jobs done · running TOUR/0 1970 s, TOUR/3 793 s
+[run_gates] 3/5 jobs done · running TOUR/0 2000 s, TOUR/3 823 s
+[run_gates] 4/5 jobs done · running TOUR/0 2030 s
+[run_gates] 4/5 jobs done · running TOUR/0 2060 s
+[run_gates] 4/5 jobs done · running TOUR/0 2090 s
+[run_gates] 4/5 jobs done · running TOUR/0 2120 s
+[run_gates] 4/5 jobs done · running TOUR/0 2150 s
+[run_gates] 4/5 jobs done · running TOUR/0 2180 s
+[run_gates] 4/5 jobs done · running TOUR/0 2210 s
+[run_gates] 4/5 jobs done · running TOUR/0 2240 s
+[run_gates] 4/5 jobs done · running TOUR/0 2270 s
+[run_gates] 4/5 jobs done · running TOUR/0 2300 s
+[run_gates] 4/5 jobs done · running TOUR/0 2330 s
+[run_gates] 4/5 jobs done · running TOUR/0 2360 s
+[run_gates] 4/5 jobs done · running TOUR/0 2390 s
+[run_gates] 4/5 jobs done · running TOUR/0 2420 s
+[run_gates] 4/5 jobs done · running TOUR/0 2451 s
+[run_gates] 4/5 jobs done · running TOUR/0 2481 s
+[run_gates] 4/5 jobs done · running TOUR/0 2511 s
+[run_gates] 4/5 jobs done · running TOUR/0 2541 s
+[run_gates] 4/5 jobs done · running TOUR/0 2571 s
+[run_gates] 4/5 jobs done · running TOUR/0 2601 s
+[run_gates] 4/5 jobs done · running TOUR/0 2631 s
+[run_gates] 4/5 jobs done · running TOUR/0 2661 s
+[run_gates] 4/5 jobs done · running TOUR/0 2691 s
+[run_gates] 4/5 jobs done · running TOUR/0 2721 s
+[run_gates] 4/5 jobs done · running TOUR/0 2751 s
+[run_gates] 4/5 jobs done · running TOUR/0 2781 s
+[run_gates] 4/5 jobs done · running TOUR/0 2811 s
+[run_gates] 4/5 jobs done · running TOUR/0 2841 s
+[run_gates] 4/5 jobs done · running TOUR/0 2871 s
+[run_gates] 4/5 jobs done · running TOUR/0 2901 s
+[run_gates] 4/5 jobs done · running TOUR/0 2931 s
+[run_gates] 4/5 jobs done · running TOUR/0 2961 s
+[run_gates] 4/5 jobs done · running TOUR/0 2991 s
+[run_gates] 4/5 jobs done · running TOUR/0 3021 s
+[run_gates] 4/5 jobs done · running TOUR/0 3051 s
+[run_gates] 4/5 jobs done · running TOUR/0 3081 s
+[run_gates] 4/5 jobs done · running TOUR/0 3111 s
+[run_gates] 4/5 jobs done · running TOUR/0 3141 s
+[run_gates] 4/5 jobs done · running TOUR/0 3171 s
+[run_gates] 4/5 jobs done · running TOUR/0 3201 s
+[run_gates] 4/5 jobs done · running TOUR/0 3231 s
+[run_gates] 4/5 jobs done · running TOUR/0 3261 s
+[run_gates] 4/5 jobs done · running TOUR/0 3291 s
+[run_gates] 4/5 jobs done · running TOUR/0 3321 s
+[run_gates] 4/5 jobs done · running TOUR/0 3351 s
+[run_gates] 4/5 jobs done · running TOUR/0 3381 s
+[run_gates] 4/5 jobs done · running TOUR/0 3411 s
+[run_gates] 4/5 jobs done · running TOUR/0 3441 s
+[run_gates] 4/5 jobs done · running TOUR/0 3471 s
+[run_gates] 4/5 jobs done · running TOUR/0 3502 s
+[run_gates] 4/5 jobs done · running TOUR/0 3532 s
+[run_gates] 4/5 jobs done · running TOUR/0 3562 s
+[run_gates] 4/5 jobs done · running TOUR/0 3592 s
+=== TOUR ===
+--- shard 0/4 (3600.1 s) ---
+INFO the strips' block (1-4): ISLAND-TOUR's src and fixture are not on this tree (no C.turnPadNodes, no tp_y_* / mn_y_apron surface) - computed and printed, not judged
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w2 approach k1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+14.5 m, tree tree3619 64.7 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w2 approach k1: the 5.7 % final clears everything by 10 m  (3.9 m (tree tree3619 64.7 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w2 climb-out T0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+14.5 m, tree tree3619 64.7 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w2 climb-out T0: the 5.7 % final clears everything by 10 m  (3.9 m (tree tree3619 64.7 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 xw_rough approach k0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+20.3 m, forest 25 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 xw_rough approach k0: the 5.7 % final clears everything by 10 m  (-7.9 m (forest 25 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 xw_rough approach k1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+5.2 m, forest 125 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 xw_rough climb-out T0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+5.2 m, forest 125 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 xw_rough climb-out T1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+20.3 m, forest 25 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 xw_rough climb-out T1: the 5.7 % final clears everything by 10 m  (-7.9 m (forest 25 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 HOME approach k0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+4.8 m, forest 125 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 HOME approach k1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+5.2 m, forest 100 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 HOME climb-out T0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+5.2 m, forest 100 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 HOME climb-out T1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+4.8 m, forest 125 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w3 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+15 m, forest 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w3 climb-out T1: the 5.7 % final clears everything by 10 m  (3.3 m (forest 75 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 mn_strip approach k0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+8.5 m, forest 0 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 mn_strip approach k0: the 5.7 % final clears everything by 10 m  (2.5 m (forest 0 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 mn_strip climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+147.9 m, ground 1475 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 mn_strip climb-out T0: the 5.7 % final clears everything by 10 m  (-143.3 m (ground 1500 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 mn_strip climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+8.5 m, forest 0 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 mn_strip climb-out T1: the 5.7 % final clears everything by 10 m  (2.5 m (forest 0 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 nv_strip approach k0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+18.8 m, forest 25 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 nv_strip approach k0: the 5.7 % final clears everything by 10 m  (-6.4 m (forest 25 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 nv_strip climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+18.8 m, forest 25 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 nv_strip climb-out T1: the 5.7 % final clears everything by 10 m  (-6.4 m (forest 25 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w5 approach k0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+12.9 m, forest 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w5 approach k0: the 5.7 % final clears everything by 10 m  (4.2 m (forest 0 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w5 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+12.9 m, forest 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w5 climb-out T1: the 5.7 % final clears everything by 10 m  (4.2 m (forest 0 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w6 approach k0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+53 m, forest 450 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w6 approach k0: the 5.7 % final clears everything by 10 m  (-38.4 m (forest 450 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w6 approach k1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+5.1 m, forest 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w6 climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+5.1 m, forest 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w6 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+53 m, forest 450 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w6 climb-out T1: the 5.7 % final clears everything by 10 m  (-38.4 m (forest 450 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w7 approach k0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+6.3 m, ground 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w7 approach k1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+6.9 m, tree 212.5 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w7 climb-out T0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+6.3 m, forest 225 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w7 climb-out T1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+6.3 m, ground 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w4 approach k0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+6.5 m, forest 0 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w4 approach k0: the 5.7 % final clears everything by 10 m  (4.5 m (forest 0 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w4 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+6.5 m, forest 0 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w4 climb-out T1: the 5.7 % final clears everything by 10 m  (4.5 m (forest 0 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w8 approach k0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+171.9 m, forest 925 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w8 approach k0: the 5.7 % final clears everything by 10 m  (-161.8 m (forest 925 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w8 approach k1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+13.1 m, forest 100 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w8 approach k1: the 5.7 % final clears everything by 10 m  (-0.2 m (forest 1400 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w8 climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+13.1 m, forest 100 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w8 climb-out T0: the 5.7 % final clears everything by 10 m  (-0.2 m (forest 1400 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w8 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+171.9 m, forest 925 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w8 climb-out T1: the 5.7 % final clears everything by 10 m  (-161.8 m (forest 925 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w1 approach k1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+66.9 m, forest 625 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w1 approach k1: the 5.7 % final clears everything by 10 m  (-53.9 m (forest 625 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w1 climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+66.9 m, forest 625 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w1 climb-out T0: the 5.7 % final clears everything by 10 m  (-53.9 m (forest 625 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w9 approach k0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+7.5 m, forest 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w9 approach k1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+3.8 m, forest 150 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w9 climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+3.8 m, forest 150 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w9 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+7.5 m, forest 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w11 approach k0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+386.9 m, ground 1225 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w11 approach k0: the 5.7 % final clears everything by 10 m  (-379.8 m (ground 1225 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w11 approach k1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+380.1 m, forest 1250 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w11 approach k1: the 5.7 % final clears everything by 10 m  (-373.1 m (forest 1250 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w11 climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+380.1 m, forest 1250 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w11 climb-out T0: the 5.7 % final clears everything by 10 m  (-373.1 m (forest 1250 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w11 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+386.9 m, ground 1225 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w11 climb-out T1: the 5.7 % final clears everything by 10 m  (-379.8 m (ground 1225 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w12 approach k1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+5.9 m, forest 0 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w12 approach k1: the 5.7 % final clears everything by 10 m  (5.1 m (forest 0 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w12 climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+5.9 m, forest 0 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w12 climb-out T0: the 5.7 % final clears everything by 10 m  (5.1 m (forest 0 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w12 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+13.9 m, forest 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w12 climb-out T1: the 5.7 % final clears everything by 10 m  (2.7 m (forest 50 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w13 approach k1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+18.5 m, ground 300 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w13 approach k1: the 5.7 % final clears everything by 10 m  (-2.5 m (ground 325 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w13 climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+18.5 m, ground 300 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w13 climb-out T0: the 5.7 % final clears everything by 10 m  (-2.5 m (ground 325 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w13 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+16 m, ground 200 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w13 climb-out T1: the 5.7 % final clears everything by 10 m  (1 m (ground 200 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w14 approach k0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+459.5 m, forest 2950 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w14 approach k0: the 5.7 % final clears everything by 10 m  (-420.8 m (forest 2950 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w14 approach k1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+20.7 m, forest 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w14 approach k1: the 5.7 % final clears everything by 10 m  (-2.8 m (forest 50 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w14 climb-out T0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+20.7 m, forest 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w14 climb-out T0: the 5.7 % final clears everything by 10 m  (-2.8 m (forest 50 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w14 climb-out T1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+459.5 m, forest 2950 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w14 climb-out T1: the 5.7 % final clears everything by 10 m  (-420.8 m (forest 2950 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w15 approach k0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+259.4 m, ground 1775 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w15 approach k0: the 5.7 % final clears everything by 10 m  (-229 m (ground 1775 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w15 approach k1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+16.3 m, ground 775 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w15 approach k1: the 5.7 % final clears everything by 10 m  (7.1 m (ground 775 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w15 climb-out T0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+16.3 m, ground 775 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w15 climb-out T0: the 5.7 % final clears everything by 10 m  (7.1 m (ground 775 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w15 climb-out T1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+259.4 m, ground 1775 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w15 climb-out T1: the 5.7 % final clears everything by 10 m  (-229 m (ground 1775 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w17 approach k0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+509.3 m, ground 1025 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w17 approach k0: the 5.7 % final clears everything by 10 m  (-500.3 m (ground 1025 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w17 approach k1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+126.4 m, ground 600 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w17 approach k1: the 5.7 % final clears everything by 10 m  (-113.2 m (ground 600 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w17 climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+126.4 m, ground 600 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w17 climb-out T0: the 5.7 % final clears everything by 10 m  (-113.2 m (ground 600 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w17 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+509.3 m, ground 1025 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w17 climb-out T1: the 5.7 % final clears everything by 10 m  (-500.3 m (ground 1025 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w18 approach k0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+27.5 m, forest 500 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w18 approach k0: the 5.7 % final clears everything by 10 m  (-13.3 m (forest 500 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w18 approach k1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+16.9 m, forest 250 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w18 approach k1: the 5.7 % final clears everything by 10 m  (-0.7 m (forest 325 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w18 climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+16.9 m, forest 250 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w18 climb-out T0: the 5.7 % final clears everything by 10 m  (-0.7 m (forest 325 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w18 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+27.5 m, forest 500 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w18 climb-out T1: the 5.7 % final clears everything by 10 m  (-13.3 m (forest 500 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 2 calibration: Jumbo Mine left south has the ridge through its climb-out  (+8.5 m 0 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 3a no water on a land strip, a turn pad or the mine's apron  (776 wet samples, first w2 (335.7, 440.7))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 3 the turn pads exist on this tree (25_airfield turnPadNodes, ISLAND-TOUR G1965)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 3 the pads: Tamgas Hill, the altiport and East Point, both ends  (0 pads)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 4 the mine's apron: a gravel apron surface with the gravel look  (missing)
+  INFO the strips' block: 151 lines computed, 117 would fail - ISLAND-TOUR's to hold once it lands
+[spawn error] ETIMEDOUT after 3600000 ms
+(exit code null)
+--- shard 1/4 (1753.6 s) ---
+the Cessna 172 (F-HCSN): HOME > w3 > tw_ski > w2 > HOME - NOT DONE, 2 legs, fuel left 206.8 L (1745 s)
+  FAIL 5 the Cessna 172 (F-HCSN): the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
+  FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: stopped at its To with no fault  (crash: the damage ended the flight: an impact of 9 g; prop-strike: the propeller struck (ground, t 914.9))
+  FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: landed on its To (the landing judged on null)
+  FAIL 5 the Cessna 172 (F-HCSN): the tour is complete, back at HOME  (2 of 4 legs)
+  ([shard 1/4])
+GATE TOUR: FAIL (4)
+[stderr]
+SHARD 1/4: 1 of 4 heavy jobs
+(exit code 1)
+--- shard 2/4 (1177.3 s) ---
+the float Cessna: SEA > mk_sea > SEA - DONE, 2 legs, fuel left 14.7 L (1151 s)
+  FAIL 5 the float Cessna: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":null})
+  KNOWN 5 the float Cessna SEA > mk_sea: JOIN-PARITY's load-door float Cessna (G1970.4) - vref-raised: the elevator cannot hold 31.7 m/s at this power — flying the approach faster; the touch 36.6 m/s, sink 0.39 m/s, run 370 m; ; no break, no crash (951.3 kg)
+  ([shard 2/4])
+GATE TOUR: FAIL (1)
+[stderr]
+SHARD 2/4: 1 of 4 heavy jobs
+(exit code 1)
+--- shard 3/4 (833.3 s) ---
+the user's Cub: HOME > nv_strip > mn_strip (826 s)
+  ([shard 3/4])
+GATE TOUR: PASS
+[stderr]
+SHARD 3/4: 1 of 4 heavy jobs
+(shard partition disagrees: none 1/4 1/4 1/4 — a heavy job was dropped or flown twice)
+=== DMGTYRE ===
+FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.779, 0.80-1.10; the kinematic bicycle 11.6 m)
+FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 51.3 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+GATE DMGTYRE: FAIL (5)
+(exit code 1)
+
+──────── summary ────────
+TOUR      FAIL  3600.1 s  [4 shards]
+DMGTYRE   FAIL   282.1 s
+total           3882.2 s
+wall            3882.2 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-08T11:56:37Z

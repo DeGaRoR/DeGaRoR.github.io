@@ -1,0 +1,4 @@
+TOUR CUT (2/3 shards: FAIL (4) FAIL (1)) | FAIL 5 the Cessna 172 (F-HCSN): the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}}) || [spawn error] ETIMEDOUT after 3600000 ms
+DMGTYRE FAIL (5) | FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-08T11:56:37Z
