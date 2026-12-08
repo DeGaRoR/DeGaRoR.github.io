@@ -9,3 +9,4 @@ commands (each run from repo root via bash -c; split into batches per A0 23:16, 
   node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=$(($(nproc)-1)) --only=DUST,SNOWMUDFX,MUDCOAT,MUDDEPOSIT
   node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=$(($(nproc)-1)) --only=PHONEFX,GFXLOOK,SOFTGROUND,SKIS
   node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=$(($(nproc)-1)) --only=SOILWET,WEATHER,MEDIA,FRAMECOST
+end: 2026-12-08T01:15:52Z

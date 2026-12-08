@@ -1,7 +1,11 @@
 DUST FAIL  FAIL the dust is its ground hue (0.225, 0.136, 0.081 off the strip 0.17, 0.111, 0.074)
     FAIL the dust is its ground hue (0.225, 0.136, 0.081 off the strip 0.17, 0.111, 0.074)
     FAIL p99 under 1 ms a frame (node, this machine)
+FRAMECOST FAIL  FAIL cub stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL cub stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL cessna stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
 GFXLOOK PASS
+MEDIA PASS
 MUDCOAT PASS
 MUDDEPOSIT PASS
 PHONEFX FAIL  FAIL the render scale is the preset's (1) while profile.js scale is null
@@ -18,3 +22,5 @@ SNOWMUDFX FAIL  FAIL E the cost on mud: the frame's simulation p99 under 1 ms (n
     FAIL E the cost on mud: the frame's simulation p99 under 1 ms (node), the batch within the pools - median 41 us, p99 4212 us, 630 instances
     FAIL E the cost on powder: the frame's simulation p99 under 1 ms (node), the batch within the pools - median 75 us, p99 4002 us, 310 instances
 SOFTGROUND PASS
+SOILWET PASS
+WEATHER PASS
