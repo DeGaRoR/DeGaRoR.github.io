@@ -230,3 +230,4 @@ BRAKEDRAW FAIL  FAIL  disc (as drawn) on 8" (R 0.10): the torque plate on the ax
     FAIL  double discs on 26" tundra (R 0.33): the brake's record (double, its port 0.50 R off the axle, inboard)
     FAIL  sailplane drum on 26" tundra (R 0.33): nothing of the brake inside the tyre (brakeline 45.4 mm into it, -123 mm across)
     FAIL  sailplane drum on 26" tundra (R 0.33): the brake's record (sail, its port 0.50 R off the axle, inboard)
+GEAR PASS
