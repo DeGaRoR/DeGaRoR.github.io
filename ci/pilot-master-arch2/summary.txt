@@ -1,0 +1,6 @@
+ARCHETYPES FAIL (GATE ARCHETYPES: FAIL (1); GATE ARCHETYPES: FAIL (3); GATE ARCHETYPES: FAIL (1))
+    FAIL   Chinook-alike: the circuit completes — rejected-takeoff
+    FAIL   Caravan-alike: the circuit completes — null
+    FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+    FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+    FAIL   LS4-alike: the circuit completes — in-the-water
