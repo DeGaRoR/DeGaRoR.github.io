@@ -1,0 +1,9 @@
+job reds-twski-ab
+ref claude/reds-walks -> 23acba20eb9e8d740338301629b7488abf4c448d
+start 2026-12-08T03:05:43Z
+nproc 4
+build 1
+cwd /workspace/wt-job-reds-twski-ab
+cmd:
+bash flyDiy/tools/reds_walk/twski_ab.sh | tee ci/reds-twski-ab/stdout.txt
+end 2026-12-08T03:43:53Z

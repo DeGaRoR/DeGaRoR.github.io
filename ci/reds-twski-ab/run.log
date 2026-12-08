@@ -1,0 +1,18 @@
+=== node flyDiy/tools/build.js
+tools/flight_core.js (5158.6 KB), index.html (20428.1 KB), dev.html (151.0 KB), career_core.04abe504.js (679.7 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build fe0fa8296451 (487 named inputs), 2702 ms
+=== build exit=0
+=== CMD 2026-12-08T03:05:45Z: bash flyDiy/tools/reds_walk/twski_ab.sh | tee ci/reds-twski-ab/stdout.txt
+== A the record as it is
+ok   STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [short] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+ok   STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [short] (asked: short)
+FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [short] FAULTS off-strip (asked: short)
+ok   STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [short] (asked: short)
+GATE UNIFY: FAIL
+patched tw_m_platform~w surface 6 -> 0
+== B tw_m_platform~w as grass
+ok   STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [short] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+ok   STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [short] (asked: short)
+FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [short] FAULTS off-strip (asked: short)
+ok   STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [short] (asked: short)
+GATE UNIFY: FAIL
+=== CMD exit=0 2026-12-08T03:43:53Z
