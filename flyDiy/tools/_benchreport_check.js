@@ -16,7 +16,7 @@
 //   S  THE PAGE (bench.js / app.js / bench.css source):
 //      S1 the card opens from settle() only when the player pressed (the row's button, run the tests) - runQuiet, BENCH_RUN
 //         and the rigs never set `pressed`
-//      S2 the screenshot path (?shot=bench) is read on a dev page only (dev.html, localhost)
+//      S2 the screenshot path (?shot=bench) is read on a dev page only (dev.html; no host test: GATE GFX counts one as a device test)
 //      S3 the card is docked at the TOP of the view between the columns (left/right on --bx-left/--bx-right, top under
 //         the bar), sized to its rows (never truncated inside: the user, 7 Dec), never centred; the phone has none
 //      S6 a click outside closes it (the user, 7 Dec); a drag does not, nor a click inside
@@ -79,7 +79,7 @@ function checks(Bm, S) {
   ok(/if \(t\.id === 'shake' && pressed\) \{ pressed = false; showReport\(r\); \}/.test(settle) && !/pressed/.test(quietQ) && runB && !/pressed/.test(runB) &&
      (S.bench.match(/showReport\(/g) || []).length === 2 && sets === 3,
      'S1 the card opens from settle() only after a press (the row button, run the tests, the dev shot); runQuiet and BENCH_RUN never set it', 'pressed sets ' + sets);
-  ok(/const devPage = [^\n]*dev\\\.html[^\n]*localhost/.test(S.bench) && /if \(devPage && \/\[\?&\]shot=bench/.test(S.bench), 'S2 ?shot=bench is read on a dev page only');
+  ok(/const devPage = [^\n]*dev\\\.html/.test(S.bench) && !/location\.host/.test(S.bench) && /if \(devPage && \/\[\?&\]shot=bench/.test(S.bench), 'S2 ?shot=bench is read on a dev page only');
   const rule = (S.css.match(/#bReport \{ position:fixed;[^}]*\}/) || [''])[0];
   ok(rule && /top:var\(--bx-top/.test(rule) && /left:var\(--bx-left/.test(rule) && /right:var\(--bx-right/.test(rule) &&
      /max-height:calc\(100vh - var\(--bx-top/.test(rule) && !/translate\(-50%|top:\s*(4|5)\d%|bottom:/.test(rule) && /html\.phone #bReport \{ display:none/.test(S.css),
@@ -108,6 +108,7 @@ if (SELF) {
     ['M5', { ...B, benchReportHtml: M => B.benchReportHtml(M).replace('Rudder &lt;b>', 'Rudder <b>') }, SRC],
     ['S1', B, { ...SRC, bench: SRC.bench.replace("function runQuiet(after) {", "function runQuiet(after) {\n    pressed = true;") }],
     ['S2', B, { ...SRC, bench: SRC.bench.replace('if (devPage && /[?&]shot=bench', 'if (/[?&]shot=bench') }],
+    ['S2', B, { ...SRC, bench: SRC.bench.replace('const devPage = /dev\\.html$/.test(location.pathname);', "const devPage = /dev\\.html$/.test(location.pathname) || location.hostname === 'localhost';") }],
     ['S3', B, { ...SRC, css: SRC.css.replace('top:var(--bx-top, 72px);', 'top:50%; transform:translate(-50%,-50%);') }],
     ['S5', B, { ...SRC, bench: SRC.bench.replace("const cv = document.getElementById('c'), c =", "const cv = document.getElementById('edView'), c =") }],
     ['S6', B, { ...SRC, bench: SRC.bench.replace("|| repEl.contains(e.target)) return;", ") return;") }],

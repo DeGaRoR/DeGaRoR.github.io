@@ -2097,7 +2097,7 @@ function benchInit(api) {
     return true;
   };
   try {
-    const devPage = /dev\.html$/.test(location.pathname) || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+    const devPage = /dev\.html$/.test(location.pathname);   // dev.html only: a host test is a device test (GATE GFX)
     if (devPage && /[?&]shot=bench(pass)?\b/.test(location.search)) {
       const pass = /[?&]shot=benchpass\b/.test(location.search);
       const t0 = Date.now(), wait = () => {
