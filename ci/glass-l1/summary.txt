@@ -4,7 +4,7 @@
   GATE LIGHTWING: PASS
   GATE DMGCOMPOSITE: PASS
   GATE DMGGLASS: PASS
-## step 3/5: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=3 --only=DMGCERT,DMGCERTCOST,CERTGATES   [exit running]
-  NO VERDICT DMGCERT (still running)
-  NO VERDICT DMGCERTCOST (still running)
-  NO VERDICT CERTGATES (still running)
+## step 3/5: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=3 --only=DMGCERT,DMGCERTCOST,CERTGATES   [exit 0]
+  GATE DMGCERT: PASS
+  GATE DMGCERTCOST: PASS
+  GATE CERTGATES: PASS

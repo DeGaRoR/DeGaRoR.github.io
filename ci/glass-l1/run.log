@@ -94,3 +94,25 @@ BATTERY: PASS
 [run_gates] 2/3 jobs done · running DMGCERT 434 s
 [run_gates] 2/3 jobs done · running DMGCERT 464 s
 [run_gates] 2/3 jobs done · running DMGCERT 494 s
+=== DMGCERT ===
+  ok    WS-234: the flag is alive - 3 of the 3 bad designs that break under 0.7 x the ultimate raise it (at least one)
+  67/67 checks
+GATE DMGCERT: PASS
+=== DMGCERTCOST ===
+  ok   a corrupted record is refused and deleted
+  ok   a stale record (another GEN_CERT_V) is refused and deleted
+GATE DMGCERTCOST: PASS
+=== CERTGATES ===
+  ok   page: the flying plane is judged on the roll-out's fingerprint
+  ok   page: the fleet card draws the certificate line
+GATE CERTGATES: PASS
+
+──────── summary ────────
+DMGCERT   PASS   502.0 s
+DMGCERTCOST PASS   287.0 s
+CERTGATES PASS    18.0 s
+total            807.0 s
+wall             789.0 s  (jobs 3)
+
+BATTERY: PASS
+##### step 3 exit: 0
