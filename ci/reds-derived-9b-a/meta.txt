@@ -1,0 +1,13 @@
+job reds-derived-9b-a
+ref 52d8b7d75572ead1107f10bb0853a1674245f07d -> 52d8b7d75572ead1107f10bb0853a1674245f07d
+start 2026-12-08T20:20:19Z
+nproc 4
+build 0
+cwd /workspace/wt-job-reds-derived-9b-a
+cmd:
+cd flyDiy && node tools/build.js
+cd flyDiy && echo "##### shard 0/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=0/10; echo "##### shard 0 exit $?"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-derived-9b-a
+cd flyDiy && echo "##### shard 1/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=1/10; echo "##### shard 1 exit $?"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-derived-9b-a
+cd flyDiy && echo "##### shard 2/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=2/10; echo "##### shard 2 exit $?"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-derived-9b-a
+cd flyDiy && echo "##### shard 3/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=3/10; echo "##### shard 3 exit $?"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-derived-9b-a
+cd flyDiy && echo "##### shard 4/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=4/10; echo "##### shard 4 exit $?"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-derived-9b-a

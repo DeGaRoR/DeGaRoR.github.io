@@ -1,0 +1,8 @@
+# verbatim: GATE lines and FAIL lines, in run order
+=== CMD 2026-12-08T20:20:19Z: cd flyDiy && node tools/build.js
+=== CMD 2026-12-08T20:20:21Z: cd flyDiy && echo "##### shard 0/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=0/10; echo "##### shard 0 exit $?"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-derived-9b-a
+GATE DERIVED: PASS
+
+# parsed table (ID STATUS | first failing line)
+DERIVED PASS (direct)
+=== CMD exit=0 2026-12-08T20:20:21Z

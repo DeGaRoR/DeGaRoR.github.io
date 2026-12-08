@@ -1,0 +1,29 @@
+=== CMD 2026-12-08T20:20:19Z: cd flyDiy && node tools/build.js
+tools/flight_core.js (5170.3 KB), index.html (20527.8 KB), dev.html (151.2 KB), career_core.c0980dd2.js (684.1 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build cad083d98980 (489 named inputs), 2054 ms
+=== CMD exit=0 2026-12-08T20:20:21Z
+=== CMD 2026-12-08T20:20:21Z: cd flyDiy && echo "##### shard 0/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=0/10; echo "##### shard 0 exit $?"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-derived-9b-a
+##### shard 0/10
+  GATE DERIVED [shard 0/10]: 42 aeroplanes, the derived reads' own rows
+  == list:1 Piper Cub  (boot)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (188 s)
+  == list:54 Ruckus Back-Country  (ok)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (20 s)
+  == list:18 mosquito  (ok)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (62 s)
+  == list:97 LS4-alike  (ok)  derived reads on: s1X
+     called in one plain build: derived 2, over 0
+     the stand   objects 553/553  same  layers that read every row: on [gear], off [gear]
+     s1X        -> 2        objects 578/578  same  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 578/578  same  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (534 s)
+  == list:111 Risen  (ok)  derived reads on: s1X
+     called in one plain build: derived 2, over 0
+     the stand   objects 753/753  same  layers that read every row: on [], off []
+     s1X        -> 0        objects 725/725  same  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 2        objects 747/747  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 747/747  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (550 s)
+  5 aeroplanes looked at: 3 call neither (the same code in both modes), 2 compared on the stand (0 where the every-row layers of the two modes differ), 5 walks compared (2 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 12
+GATE DERIVED: PASS
+SHARD 0/10: 5 of 42 heavy jobs
+##### shard 0 exit 0
