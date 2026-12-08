@@ -191,13 +191,29 @@ console.log('6. WS-193: a seaplane at a float pier');
     const lx0 = dx0 * r.c - dz0 * r.s, lz0 = dx0 * r.s + dz0 * r.c;
     const solid = (i, j, y) => { if (i < 0 || j < 0 || i >= S.nx || j >= S.nz) return false; const k = j * S.nx + i; return S.hi[k] >= S.lo[k] && S.lo[k] <= y && S.hi[k] >= y; };
     let best = null;
-    for (let j = 0; j < S.nz; j++) for (let i = 0; i < S.nx; i++) {
+    if (!S.pieces) for (let j = 0; j < S.nz; j++) for (let i = 0; i < S.nx; i++) {
       const k = j * S.nx + i; if (!(S.hi[k] >= S.lo[k] && S.lo[k] < 0 && S.hi[k] > 0.5)) continue;
       const cx = S.ox + (i + 0.5) * S.cell, cz = S.oz + (j + 0.5) * S.cell, d = Math.hypot(cx - lx0, cz - lz0);
       for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (!solid(i + di, j + dj, 0.5) && (!best || d < best.d)) best = { d, cx, cz, di, dj };
     }
     let o = null, o0 = null;
-    if (best) {
+    // (WS-190: a pro trestle registers its own convex pieces, as the game does - render_premises piecesOf. The same
+    //  probe on them: the pile piece through the waterline nearest the fixture's point, its centre at y 0.5 between its
+    //  two end rings (a battered pile leans), a node 5 cm inside its skin on the side away from the walk's centre line)
+    if (S.pieces && T.hit) for (const h of T.hit) {
+      if (h.tag !== 'pile' || h.pts.length !== 16) continue;
+      const m = k => [0, 1, 2].map(a => h.pts.slice(k, k + 8).reduce((t, p) => t + p[a], 0) / 8), A = m(0), B = m(8);
+      if (!(Math.min(A[1], B[1]) < 0 && Math.max(A[1], B[1]) > 0.5)) continue;
+      const t = (0.5 - A[1]) / (B[1] - A[1]), cx = A[0] + (B[0] - A[0]) * t, cz = A[2] + (B[2] - A[2]) * t;
+      const rr = Math.hypot(h.pts[0][0] - A[0], h.pts[0][2] - A[2]) * Math.cos(Math.PI / 8), d = Math.hypot(cx - lx0, cz - lz0);
+      if (!best || d < best.d) best = { d, cx, cz, rr };
+    }
+    if (best && S.pieces) {
+      const lx = best.cx, lz = best.cz + (best.cz < 0 ? -1 : 1) * (best.rr - 0.05);
+      const x = r.x + lx * r.c + lz * r.s, z = r.z - lx * r.s + lz * r.c;
+      o = OB.penetration(r, x, 0.5, z, [0, 0, 0], 0.5); o0 = OB.penetration(r, x, 0.5, z, [0, 0, 0]);
+    }
+    if (best && !S.pieces) {
       const lx = best.cx + best.di * (S.cell / 2 - 0.05), lz = best.cz + best.dj * (S.cell / 2 - 0.05);
       const x = r.x + lx * r.c + lz * r.s, z = r.z - lx * r.s + lz * r.c;
       o = OB.penetration(r, x, 0.5, z, [0, 0, 0], 0.5); o0 = OB.penetration(r, x, 0.5, z, [0, 0, 0]);

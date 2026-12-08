@@ -6,6 +6,7 @@
 //   F.site      the site row from tools/fixtures/island_jolene.json (mk_mf_air: the Cedar Harbour seaplane base's float)
 //   F.flank(y)  a world point 5 cm inside the main float's open flank (the side away from the guide piles), at height y
 //   F.out       the outward horizontal unit normal of that flank (world), the push a bump should have
+//   F.shape     OBSTACLES.pieces(stats.hit) for a pro build (shape.pieces), else the 1 m raster; F.toW(lx, lz) local -> world
 // How the game builds it (render_premises.js buildItem -> hitAdd(grp, 'item', 1.0) -> shapeOf): MARINE_GEN.build at lod 0,
 // every bag but glass, a bag flatter than 0.15 m skipped (shapeOf's "a flat thing is the ground's"), OBSTACLES.rasterise at
 // 1.0 m, the group at the site's (x, z), yaw = the site's yaw (+ the item's own 0). Water at 0 here; the game's is the
@@ -32,7 +33,9 @@ module.exports = (FLY, OBS, which) => {
     if (y1 - y0 < 0.15) continue;
     const base = pos.length / 3; for (const v of d.pos) pos.push(v); for (const i of d.idx) idx.push(base + i);
   }
-  const shape = O.rasterise(pos, idx, 1.0);
+  // (WS-190: a pro pier or float publishes its own convex pieces, stats.hit - the game registers THOSE (render_premises
+  //  piecesOf -> OBSTACLES.pieces) in place of the 1 m raster; the raster only for a build without them, P.pro = 0)
+  const hit = b.stats.hit, shape = hit && hit.length && O.pieces ? O.pieces(hit) : O.rasterise(pos, idx, 1.0);
   const yaw = site.at.yaw + (it.yaw || 0), c = Math.cos(yaw), s = Math.sin(yaw);
   // the registry's convention (29_obstacles penetration): local = (dx c - dz s, dx s + dz c); world = (lx c + lz s, -lx s + lz c)
   const rec = { shape, x: site.at.x, z: site.at.z, y0: 0, c, s, tag: 'item' };
@@ -44,5 +47,5 @@ module.exports = (FLY, OBS, which) => {
   if (which === 'trestle') { const x0 = -M.plan(P).L / 2, nB = Math.max(2, Math.round(P.L / P.bay)), i = Math.round(nB / 2); fl = [x0 + P.L * i / nB, -P.w / 2 + 0.35]; }   // the pile's centre: at 1 m cells its skin can fall in the next row, its column is the centre's
   const flank = y => { const w = toW(fl[0], fl[1]); return [w[0], y, w[1]]; };
   const o = toW(0, -1), w0 = toW(0, 0), out = [o[0] - w0[0], o[1] - w0[1]];
-  return { rec, site, P, shape, flank, out, deckY: b.stats.deckY, keelY: -0.45 };
+  return { rec, site, P, shape, hit: shape.pieces ? hit : null, flank, out, toW, deckY: b.stats.deckY, keelY: -0.45 };
 };
