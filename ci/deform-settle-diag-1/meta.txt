@@ -1,0 +1,9 @@
+job deform-settle-diag-1
+ref claude/deform-settle-diag -> 063a23fdb74be25d0f512fa1cb2b2a7f6c344b6b
+start 2026-12-08T10:07:56Z
+nproc 4
+build 1
+cwd /workspace/wt-job-deform-settle-diag-1
+cmd:
+cd flyDiy && DMGSETTLE_DIAG=$(pwd)/settle_diag.txt node tools/_dmg_settle_check.js ; echo ===DIAG=== ; cat settle_diag.txt
+end 2026-12-08T10:10:07Z
