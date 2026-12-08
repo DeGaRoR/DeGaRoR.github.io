@@ -24,3 +24,27 @@ ALL PASS
 ##### step 2/5: node flyDiy/tools/perf/hull_eq.js
 PASS 452 cases, 0 mismatches (planes and order bit for bit); all cases once: old 973 ms, new 261 ms
 ##### step 2 exit: 0
+##### step 3/5: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=LIFE,BOOTLIFT,BOOT,PROGRAMS,GAMEPREM
+=== BOOT ===
+  ok: a run the watchdog lifted finishes its chain quietly (one done(), still gone, not busy)
+  ok: a lifted screen's chain finishing under a newer one neither advances it nor speaks on it
+GATE BOOT: PASS
+[run_gates] 4/5 jobs done · running BOOTLIFT 30 s
+[run_gates] 4/5 jobs done · running BOOTLIFT 60 s
+[run_gates] 4/5 jobs done · running BOOTLIFT 90 s
+[run_gates] 4/5 jobs done · running BOOTLIFT 120 s
+[run_gates] 4/5 jobs done · running BOOTLIFT 150 s
+[run_gates] 4/5 jobs done · running BOOTLIFT 180 s
+[run_gates] 4/5 jobs done · running BOOTLIFT 210 s
+[run_gates] 4/5 jobs done · running BOOTLIFT 240 s
+[run_gates] 4/5 jobs done · running BOOTLIFT 270 s
+[run_gates] 4/5 jobs done · running BOOTLIFT 300 s
+[run_gates] 4/5 jobs done · running BOOTLIFT 330 s
+[run_gates] 4/5 jobs done · running BOOTLIFT 360 s
+[run_gates] 4/5 jobs done · running BOOTLIFT 390 s
+[run_gates] 4/5 jobs done · running BOOTLIFT 420 s
+[run_gates] 4/5 jobs done · running BOOTLIFT 450 s
+[run_gates] 4/5 jobs done · running BOOTLIFT 480 s
+[run_gates] 4/5 jobs done · running BOOTLIFT 510 s
+[run_gates] 4/5 jobs done · running BOOTLIFT 541 s
+[run_gates] 4/5 jobs done · running BOOTLIFT 571 s
