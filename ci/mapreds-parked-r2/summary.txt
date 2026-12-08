@@ -1,5 +1,5 @@
 COMMITHYGIENE PASS
-PARKED FAIL (2) | (exit code 1)
+PARKED FAIL (2) | ! 7 the fixture has no issues — terrain a44~t and tw_t_platform: two flattens at different levels overlap
 BUILT PASS
 BATTERY: FAIL — never deliver red.
 === CMD exit=1 2026-12-08T00:52:56Z
