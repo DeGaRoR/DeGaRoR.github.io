@@ -14,3 +14,5 @@ cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build -
 step 2 exit: 0 05:48:57
 cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=3 --only=DMGCERT,DMGCERTCOST,CERTGATES
 step 3 exit: 0 06:02:08
+cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=3 --only=PLANELISTS,INTERIORCUT,STRUTOPT,LIVERYSET
+step 4 exit: 0 06:03:20
