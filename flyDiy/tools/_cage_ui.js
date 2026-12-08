@@ -3002,14 +3002,17 @@ function* buildSteps() {
     // R5c: a release gone whole runs every layer but the detail ones (wholeSlice, above); they are stale till their slice
     let wplan = null;
     if (wholeSlice && !defer && CH && CH.run && CH.layers.length) {
-      const names = CH.layers.filter(l => CH.DEFERS.has(l.name)).map(l => l.name);
+      // (NOT the tanks, energy: sliced after a whole build, the DC-3-alike's wing tank dressed 10 % off the plan's release -
+      // GATE DERIVED stSpan, 44 objects, edVessel_0R_dress_* - so it runs in the whole build's chain, as before)
+      const WD = n => CH.DEFERS.has(n) && n !== 'energy';
+      const names = CH.layers.filter(l => WD(l.name)).map(l => l.name);
       if (names.length) {
-        wplan = { run: CH.layers.map(l => !CH.DEFERS.has(l.name)), why: CH.layers.map(l => CH.DEFERS.has(l.name) ? '' : 'whole') };
+        wplan = { run: CH.layers.map(l => !WD(l.name)), why: CH.layers.map(l => WD(l.name) ? '' : 'whole') };
         WHOLE_SLICED = names;
       }
     }
     if (CH && CH.run) CH.run(ctx, P, wplan); else PAGE.post(ctx);
-    if (wplan) for (const l of CH.layers) if (CH.DEFERS.has(l.name)) l.stale = true;
+    if (wplan) for (const l of CH.layers) if (WHOLE_SLICED && WHOLE_SLICED.includes(l.name)) l.stale = true;
     BUDGET.owed.clear();                 // (PERF-SLIDERS: every layer ran, or is stale for its slice)
   }
   catch (e) { console.error('page post hook:', e); }
