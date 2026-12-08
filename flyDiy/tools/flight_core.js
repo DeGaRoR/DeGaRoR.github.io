@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: a552d353c1895651
+// body-sha256: 56bd443a1430434e
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -19285,9 +19285,7 @@ function makeSim(def, world) {
     else { if (DMG.restFrom === null) DMG.restFrom = simT; if (DMG.rest === null && simT - DMG.restFrom >= 0.5) DMG.rest = simT; }
   }
   const _treeScratch = [], _obstScratch = [], _obstRecs = [], _pen = [0, 0, 0];
-  // WS-193: the way each node was last pushed out of an obstacle (0 free, 1 up, 2 down, 3 sideways) and the contact's
-  // Coulomb friction (wood, rubber fenders and painted walls against a skin: 0.3)
-  const OBST_MU = 0.3;
+  // WS-193: the way each node was last pushed out of an obstacle (0 free, 1 up, 2 down, 3 sideways)
   let _obWay = new Uint8Array(0), _obLive = false;
   // the obstacles this frame can touch (G433): the registry's bins round the CG, kept to the shapes
   // whose reach covers the aeroplane's own (a node is never 15 m from the CG) - read once a FRAME,
@@ -22302,8 +22300,8 @@ function makeSim(def, world) {
     // way it was last pushed (_obWay: 0 free, 1 up - riding a top, 2 down, 3 sideways); a node riding a top asks as one
     // from above (+Infinity), one pushed down as one from below, any other with its height on the previous substep
     // (p - v dt, the integrator's own step back): it goes up only if it came from above (29_obstacles penetration).
-    // And THE CONTACT HAS FRICTION: Coulomb, OBST_MU of the normal force against the velocity along the face, never
-    // more than stops that velocity in this substep - a hull against a float's side scrapes, it does not skate
+    // (No contact friction: a Coulomb 0.3 here was tried and cut, 8 Dec - the float rows pass without it, and GATE
+    // OBSTACLE's wall row rebounded harder with it, 6.8 against master's 5.5 m/s: the way out alone is the fix)
     out.obst = 0;
     if (_obstRecs.length) {
       if (_obWay.length < n) _obWay = new Uint8Array(n);
@@ -22319,12 +22317,6 @@ function makeSim(def, world) {
           const fk = KTn[i] * L - (vn < 0 ? CTn[i] * vn : 0);
           f[i3] += fk*nx; f[i3+1] += fk*ny; f[i3+2] += fk*nz;
           cIx += fk * nx * dt; cIy += fk * ny * dt; cIz += fk * nz * dt;
-          const tx = v[i3] - vn*nx, ty = v[i3+1] - vn*ny, tz = v[i3+2] - vn*nz, vt = hyp3(tx, ty, tz);
-          if (vt > 1e-6 && fk > 0) {
-            const ft = Math.min(OBST_MU * fk, m[i] * vt / dt) / vt;
-            f[i3] -= ft*tx; f[i3+1] -= ft*ty; f[i3+2] -= ft*tz;
-            cIx -= ft * tx * dt; cIy -= ft * ty * dt; cIz -= ft * tz * dt;
-          }
           if (ny > 0.5) way = 1; else if (ny < -0.5) { if (way !== 1) way = 2; } else if (!way) way = 3;
           out.obst++;
         }
