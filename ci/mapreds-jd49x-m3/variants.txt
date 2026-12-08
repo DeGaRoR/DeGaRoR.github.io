@@ -1,0 +1,10 @@
+REFERENCE: r39 cut back to 30 m north of r_taxi_e (the taxiway graded alone); pavement |off| <= 13 m
+V4 junction jd49, pad 42     pavement moved > 1 cm at 1066 of 8748, the most 11.1 cm at [50.1,656,-13]
+     r39 line, m from the centreline : cm vs before  -30:+2 -27:+5 -24:+12 -21:+19 -18:+14 -15:+9 -12:+2 -9:+0 -6:+0 -3:+0 0:+0 3:+0 6:+0 9:+0 12:+0 15:+22 18:+34 21:+29 24:+20 27:+15 30:+15 33:+24 36:+39 39:+30 42:+21
+     1 joins on r39 [crossing:r39xtaxi:HOME:1], all 73, graph 26982 vertices
+V5 junction jd49, pad 30     pavement moved > 1 cm at 1075 of 8748, the most 11.7 cm at [50.1,656,-13]
+     r39 line, m from the centreline : cm vs before  -30:+2 -27:+5 -24:+12 -21:+19 -18:+14 -15:+9 -12:+2 -9:+0 -6:+0 -3:+0 0:+0 3:+0 6:+0 9:+0 12:+6 15:+11 18:+25 21:+34 24:+44 27:+34 30:+15
+     1 joins on r39 [crossing:r39xtaxi:HOME:1], all 73, graph 26982 vertices
+V1 drawn, east 3, pad 42     pavement moved > 1 cm at 1264 of 8748, the most 38.8 cm at [52.1,655.5,-13]
+     r39 line, m from the centreline : cm vs before  -30:+0 -27:+4 -24:+13 -21:+22 -18:+19 -15:+14 -12:+17 -9:+17 -6:+17 -3:+17 0:+17 3:+19 6:+22 9:+28 12:+33 15:+41 18:+38 21:+34 24:+23 27:+21 30:+23 33:+31 36:+41 39:+27
+     2 joins on r39 [crossing:r_taxi_exr39 crossing:r39xtaxi:HOME:1], all 74, graph 26983 vertices

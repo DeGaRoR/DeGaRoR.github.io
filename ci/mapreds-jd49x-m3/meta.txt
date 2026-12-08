@@ -1,0 +1,10 @@
+job: mapreds-jd49x-m3
+ref: ff43c5f41
+sha: ff43c5f410f26129bec3dea08dde0017dd5e7245
+start: 2026-12-08T08:10:37Z
+nproc: 4
+node: v22.23.5
+build: 1 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  cd flyDiy && node tools/_tmp_jd49x_variants3.js
+end: 2026-12-08T08:11:14Z
