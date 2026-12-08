@@ -1,0 +1,88 @@
+[run_gates] 0/1 jobs done · running PREMCOOK 30 s
+[run_gates] 0/1 jobs done · running PREMCOOK 60 s
+[run_gates] 0/1 jobs done · running PREMCOOK 90 s
+[run_gates] 0/1 jobs done · running PREMCOOK 120 s
+[run_gates] 0/1 jobs done · running PREMCOOK 150 s
+[run_gates] 0/1 jobs done · running PREMCOOK 180 s
+[run_gates] 0/1 jobs done · running PREMCOOK 210 s
+[run_gates] 0/1 jobs done · running PREMCOOK 240 s
+[run_gates] 0/1 jobs done · running PREMCOOK 270 s
+[run_gates] 0/1 jobs done · running PREMCOOK 300 s
+[run_gates] 0/1 jobs done · running PREMCOOK 330 s
+[run_gates] 0/1 jobs done · running PREMCOOK 360 s
+[run_gates] 0/1 jobs done · running PREMCOOK 390 s
+[run_gates] 0/1 jobs done · running PREMCOOK 420 s
+[run_gates] 0/1 jobs done · running PREMCOOK 450 s
+=== PREMCOOK ===
+GATE PREMCOOK
+1. the manifest
+  ok   src/core/premises_packs.json names jolene (tools/premises_cook.js --island jolene)
+  ok   its fixture tools/fixtures/island_jolene.json is on disk
+  ok   both variants cooked (default, town)
+  ok   G841: every variant ships its tallies (default 502, town 990 entries)
+  ok   945 cell files named, all on disk
+     raster 779 cells 101.12 MB; places default 67 cells 273.1 KB, town 97 cells 1047.0 KB (total 104870 KB)
+2. the cook is fresh
+     re-cooked in memory in 300.3 s
+  ok   the page's placement code (lifted from render_premises.js) is the one cooked (b2696a3bae87a7ad / b2696a3bae87a7ad)
+  ok   default: the record is the one cooked (6a08ddb6941fe0b4 / 6a08ddb6941fe0b4)
+  ok   default: the placements hash as cooked - 502 things, f965aca66095fe96 / f965aca66095fe96
+  ok   default: every place cell as cooked, byte for byte (67 cells, 0 differ)
+  ok   default: the tallies as cooked, byte for byte (502 entries, 1f40b5f10c791fdb)
+  ok   town: the record is the one cooked (11b7c624b8aeb447 / 11b7c624b8aeb447)
+  ok   town: the placements hash as cooked - 990 things, 01b017bd33a7bbb3 / 01b017bd33a7bbb3
+  ok   town: every place cell as cooked, byte for byte (97 cells, 0 differ)
+  ok   town: the tallies as cooked, byte for byte (990 entries, eb908bb775935265)
+  ok   every raster cell as cooked: its signature and its bytes (779 cells, 0 differ)
+3. the raster, loaded
+     compose + load: 3202 ms with the cook, 3730 ms without (the difference: the cells' signatures and indexes)
+  ok   default: every cooked cell of the variant taken (579 taken, 113 refused; 579 cooked, 113 of the other variant's to refuse)
+  ok   under the cooked cells the ground is the lazy raster's: worst 0.0355 mm on 694800 points
+     inside a bumpy strip: worst 67.8 mm at (3002.3, -2863.0) (<= 120 mm: the bumpiness's named cost)
+  ok   ...and the analytic ground's within PREMRASTER's tolerances: p99 1.02 mm, p99.9 3.7 mm, worst 25.1 mm at (7255.7, -15071.2))
+  ok   nothing baked under the cook, only decoded (35920 tiles decoded in 1640 ms, 0.046 ms a tile; 0 baked)
+     the lazy raster on the same points: 35920 tiles baked in 52713 ms (1.468 ms a tile)
+  ok   the stand's pad reads its level under the cook (30.600 m): 0.0e+0 m at 400 points
+  ok   the ceiling bounds the cooked ground: 44 rectangles, 50146 points, 0 above it
+4. a stale cook is detected
+  ok   a flatten under a cooked cell (t_pad)
+  ok   the edited cells are refused, the rest load (572 taken, 120 refused)
+  ok   the refused cells read the lazy bake of the edited record, exactly (2000 points on the edited pad, 0 differ)
+  ok   a fixture edit (the record's seed) changes the places' hash
+  ok   a generator edit (HOUSE_GEN.randomHouse, +1 cm) changes the places' hash
+  ok   a page edit (buildHouse's seed, premises_build.js genHouse) changes the places' hash
+  ok   ...and the unedited cook gives it back, twice (977f90f09e1bcf46)
+5. the flag
+  ok   off by default: no option, no environment - the analytic ground (the same bits as before)
+  ok   the page's island loader reads ?raster / flydiy.raster and fetches the raster cells only under the flag (ON unless 0 since 2026-09-27); the places' tallies whatever it says (G841)
+6. the cook's tallies (G841)
+  ok   default: the tallies read back (502 entries)
+  ok   default: the queue built BACKWARDS on the cooked tallies gives the cooked placements (502 things, hash f965aca66095fe96 / f965aca66095fe96, 0 cells differ; 21.1 s)
+  ok   default: makeTallies.at(rank) is the running sum at every rank (502 ranks, 0 differ)
+GATE PREMCOOK: PASS
+[stderr]
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+
+──────── summary ────────
+PREMCOOK  PASS   459.5 s
+total            459.5 s
+wall             459.5 s  (jobs 2)
+
+BATTERY: PASS

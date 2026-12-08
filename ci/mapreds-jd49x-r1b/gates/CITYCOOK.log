@@ -1,0 +1,50 @@
+=== CITYCOOK ===
+GATE CITYCOOK
+1. the manifest
+  ok   src/core/city_packs.json names jolene/metlakatla, v 2 (tools/city_cook.js --island jolene)
+  ok   the grid (512 m, world) and the LOD distances are the format's (far 1000 m, the dial)
+  ok   13 cell files and the lot kit named, all on disk
+  ok   every MEANS map is a shipped file (31 maps)
+2. determinism
+     cooked twice: 17.1 s (with the compose) + 0.3 s
+  ok   two cooks, the same 13 cells and lot kit byte for byte (hash da3c67a705f24d74 / da3c67a705f24d74)
+3. the pack is fresh
+  ok   the hash as committed (da3c67a705f24d74 / da3c67a705f24d74)
+  ok   every cell as committed, byte for byte (13 cells, 0 differ)
+  ok   the lot kit as committed, byte for byte (27 pieces, 107452 B)
+  ok   the manifest entry as committed (inputs fixture 4e4f9c96, record 11b7c624, places 01b017bd, kitPack 2e8c3968, kitTable 6a8464fb, cook a1c6aed7, means 6623a4a6, lotKit 078a44c2)
+4. coverage
+  ok   the town record has its plots (383 in the mk_ zones, less the town-OFF record)
+  ok   every plot of the record in exactly one cell (383 plots; 0 missing or twice, 0 not the record's)
+  ok   each plot in the cell of its anchor (0 elsewhere)
+  ok   every plot a row of the kit TABLE (383 of 383; 0 assigned by the cook - re-sow: node tools/town_kit.js --table)
+  ok   every town item (63, the uniques) and object (42, props) in exactly one cell
+  ok   nothing of the town-OFF record in the pack (502 default things; 0 leaked)
+5. the draw
+  ok   per cell: walls + roofs in order, ONE draw (13 far draws over 13 cells), the owners' ranges tiling each bucket; the shell within 14 tris a kit row / 10 a box; indices in range; at most 1770 far tris a cell
+6. the ids
+  ok   440 kit rows through townkit.js decodeInstances (WORLD, pack 2e8c3968b3e6): archetypes < 33, houses / outbuildings on their kind, finishes of the roof kind, the plots naming their rows; 3781 props, keys and owners in range; 36120 lot rows on the 27 pieces of the lot kit
+  ok   every cell's far vertices decode inside its box
+7. the lots
+  ok   13448 bays, each between two posts (0 not)
+  ok   416 owners' fences cover their plans' fenced edges, clipped to the land (41323 of 41316 m; 0 short, 0 over)
+  ok   every fence row on its plan's own edge, 5 cm (0 off)
+  ok   every lot row's corners on the composed ground, 2 cm (worst 0.88 cm, 0 off)
+  ok   no ground piece past 8 m (0), none a lawn: half a plot or more (0) - the terrain is the lot
+     36120 lot rows: post 14962, bay 13448, gate 381, gatepost 762, ground 4514, old 2053
+8. TOWN_OFF intact
+  ok   PREMISES_GEN.TOWN_OFF is the default variant's (drop ["mk_"], keep ["mk_sea","mk_mp_air","mk_mf_air"])
+  ok   the default places re-hash to their manifest hash from their own 67 files (f965aca66095fe96)
+  ok   none of the kept seaplane base (mk_sea, mk_mp_air, mk_mf_air) is in the pack
+  ok   the cooks left premises_packs.json, townkit_pack.json and city_packs.json byte-identical
+  ok   the cook writes neither premises_packs.json nor townkit_pack.json (its writes: media/city, city_packs.json)
+9. negative controls
+  ok   a plot moved, a plot dropped, an archetype id past the pack, a second draw, a lot row on a missing piece and a bay taken out are each caught; the pack as shipped is not
+GATE CITYCOOK: PASS
+
+──────── summary ────────
+CITYCOOK  PASS    18.5 s
+total             18.5 s
+wall              18.5 s  (jobs 2)
+
+BATTERY: PASS

@@ -1,0 +1,15 @@
+[run_gates] 0/1 jobs done · running STAGES 30 s
+[run_gates] 0/1 jobs done · running STAGES 60 s
+[run_gates] 0/1 jobs done · running STAGES 90 s
+[run_gates] 0/1 jobs done · running STAGES 120 s
+=== STAGES ===
+GATE STAGES
+  37 stage values composed and censused (16428 rows) in 146 s
+GATE STAGES: PASS
+
+──────── summary ────────
+STAGES    PASS   145.9 s
+total            145.9 s
+wall             145.9 s  (jobs 2)
+
+BATTERY: PASS

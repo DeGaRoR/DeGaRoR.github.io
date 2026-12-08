@@ -1,0 +1,32 @@
+amended: no (built) commit, no push to claude/mapreds-jd49x-wip; the gates ran on the uncommitted cooked+built tree of 7772eafce
+changed files (copies under ci/mapreds-jd49x-r1b/tree/): 17, list in changed.txt
+=== STEP exit=0: node tools/build.js
+=== STEP exit=0: node tools/premises_cook.js --island jolene
+=== STEP exit=0: node tools/city_cook.js --island jolene
+=== STEP exit=0: node tools/map_bake.js
+=== STEP exit=0: node tools/fleet_spots.js --cook
+=== STEP exit=0: node tools/build.js
+BUILT PASS
+CITYCOOK PASS
+COMMITHYGIENE PASS
+CONTACT FAIL | FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 39212, mean -0.7, p5 -17, p95 11.8 mm)
+DRIVE-TRIP PASS
+MAPBAKE PASS
+PREMCOOK PASS
+PREMISES PASS
+STAGES PASS
+TAXICLEAR FAIL (3/4 shards: FAIL (1) FAIL (1) FAIL (2)) | FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 6.33 m (billboard ob:tw_g_launch), driven 2.09 m (prop tw_s_summit/pilothut#b
+TERRAINMATCH FAIL | FAIL gamer nv_strip overrun end: |drawn - terrainH| p95 8.5 mm (<= 8), worst -33.2 (<= 40) off 26 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 10004,-11587 on apron:grass)
+WORLD PASS
+BATTERY: PASS
+BATTERY: PASS
+BATTERY: PASS
+BATTERY: FAIL — never deliver red.
+BATTERY: PASS
+BATTERY: PASS
+BATTERY: PASS
+BATTERY: PASS
+BATTERY: PASS
+BATTERY: FAIL — never deliver red.
+BATTERY: FAIL — never deliver red.
+BATTERY: PASS

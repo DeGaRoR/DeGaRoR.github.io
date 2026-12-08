@@ -1,0 +1,9 @@
+job mapreds-jd49x-r1b
+ref 7772eafce51369850392f113b6ef1af8f4c6d964 -> 7772eafce51369850392f113b6ef1af8f4c6d964
+start 2026-12-08T19:12:31Z
+nproc 4
+build 0
+cwd /workspace/wt-job-mapreds-jd49x-r1b
+cmd:
+bash /tmp/claude-0/s/347597138356/scratchpad/q/60_mapreds-jd49x-r1b.sh
+end 2026-12-08T20:10:42Z

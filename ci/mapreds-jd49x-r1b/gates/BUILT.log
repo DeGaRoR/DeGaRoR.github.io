@@ -1,0 +1,15 @@
+=== BUILT ===
+fresh build 6eea6d203dfc (489 named inputs) in /tmp/flydiy-built-1JF3dj
+  the working tree's outputs = the fresh build (7 files)
+  HEAD 7772eafce5's committed index.html, dev.html, sw.js, tools/flight_core.js, version.json differ from the fresh build
+  the outputs were last committed in 58785f053 "hotfix 86-91 (built)"
+  build inputs moved since 58785f053: 2 committed, 4 uncommitted (flyDiy/src/core/27_premises.js, flyDiy/tools/fixtures/island_jolene.json, flyDiy/src/core/city_packs.json, flyDiy/src/core/premises_packs.json, ...)
+  a source commit: the outputs lag until the train's (built) commit (BUILT_STRICT=1 makes this red)
+GATE BUILT: PASS
+
+──────── summary ────────
+BUILT     PASS     2.4 s
+total              2.4 s
+wall               2.4 s  (jobs 2)
+
+BATTERY: PASS

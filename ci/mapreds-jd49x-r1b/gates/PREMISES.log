@@ -1,0 +1,14 @@
+[run_gates] 0/1 jobs done · running PREMISES 30 s
+[run_gates] 0/1 jobs done · running PREMISES 60 s
+=== PREMISES ===
+5b the strips' drainage domes (G413) move the bare bake at 1 of 400 outside samples — the bake's, not the layer's
+     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): marine/wharf deck, small @-1452,-8371
+  584 checks on 6 fixture(s), the flight world loaded
+GATE PREMISES: PASS
+
+──────── summary ────────
+PREMISES  PASS    76.5 s
+total             76.5 s
+wall              76.5 s  (jobs 2)
+
+BATTERY: PASS

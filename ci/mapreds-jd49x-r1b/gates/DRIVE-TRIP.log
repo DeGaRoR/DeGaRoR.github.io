@@ -1,0 +1,21 @@
+[run_gates] 0/1 jobs done · running DRIVE-TRIP 30 s
+[run_gates] 0/1 jobs done · running DRIVE-TRIP 60 s
+[run_gates] 0/1 jobs done · running DRIVE-TRIP 90 s
+=== DRIVE-TRIP ===
+ok   GRAPH   premises 347 nodes / 413 spans -> 26983 vertices / 27092 edges in 424 ms; HOME and Cedar Harbour on one network by the record's own junctions (r3 x mk_sa01: jd10, the vehicle's joins off: one network); still joined vehicle-side: 73 (drawn crossings / T's the record leaves); 291 spans rebuilt off their waypoints (the premises graph's straight-street bug); the largest network 94.21 km (98 roads), next 13.21 km, 5.32 km; 416 turning places (junctions, road ends); destinations w2, xw_rough, HOME, w3, mk_sea, w5, w14, mk_hall, car:harbour, car:village, car:tramway, car:cannery (Cedar Harbour 15 m off the hall)
+ok   TEE     road ends on another road's pavement, joined at the foot: on the record none, r39 x r_taxi_e joined at jd49 (both pass through it) (P1); r39 cut back to its pre-P1 end: r39 onto r_taxi_e at 10.87 m (exactly r39 onto r_taxi_e at 10.9 m)
+ok   PLAIN   HOME -> Cedar Harbour set off facing the route: setDest replan, ARRIVED in 17.9 min, 0 U-turns (a U-turn is for a new To behind - the TRIP row), 0.63 m from the stop
+ok   TRIP    HOME -> Cedar Harbour: ARRIVED in 18.6 min, 12.11 km, 71 km/h at most, 0.63 m from the stop; setDest replan / uturn / uturn; U-turns: nose-in at the junction, nose-in at the junction (tracked within 5 cm); 13 windows; cross-track 2.03 m max on the streets (the town's 90 deg corners; < 2.5), 1.48 m on the airfield's taxiways (the body on the pavement rules there), 0.243 m rms; the body's corners off the road 0.50 m at most (4 corner-samples past 0.3 m, the worst at -2819, -8533 DRIVE); the body into the ground 4 mm at most (the sheet's box on a junction's crease)
+ok   PERF    a 60 Hz frame: the physics 0.311 ms (4 substeps), the driver 0.004 ms (66904 frames); setDest 72 ms / 231 ms / 61 ms (a route + a U-turn planned)
+ok   RUNWAY  Jolene AFB 13/31 -> Jolene AFB 13/31 · runway 31: replan, ARRIVED 69 s, 0.04 m off, 0 U-turns, x-track 1.48 m; Jolene AFB 13/31 · runway 31 -> Jolene AFB 13/31 · runway 13: replan, ARRIVED 123 s, 0.04 m off, 0 U-turns, x-track 0.01 m; Jolene AFB 13/31 · runway 13 -> Jolene AFB 02/20 · runway 02: replan, ARRIVED 109 s, 0.15 m off, 0 U-turns, x-track 0.80 m; Jolene AFB 13/31 -> Fishing Village Strip · runway 26: replan, ARRIVED 601 s, 0.06 m off, 0 U-turns, x-track 3.67 m; Fishing Village Strip · runway 26 -> Jolene AFB 13/31: replan, ARRIVED 602 s, 0.63 m off, 0 U-turns, x-track 3.53 m; 73 km/h at most, body corners off hard ground on the airfield legs: 0 samples. Runway ends as places: 10 (Jolene AFB 02/20 · runway 20, Jolene AFB 02/20 · runway 02, Jolene AFB 13/31 · runway 13, Jolene AFB 13/31 · runway 31 ...); stands linked: HOME -> r_taxi_ne 55 m, w3 -> r_strip_taxi 8 m, mn_strip -> mn_stand_lane 0 m, nv_strip -> nv_path_strip 5.5 m, tw_ski -> tw_p_launch 21.6 m, w4 -> r45 240.8 m, w1 -> r46 56.8 m. Fishing Village's approach r40: open (an even ramp onto the strip); the steep stretches closed island-wide: 11 roads
+ok   TOWNOFF the town not built (laptop / potato budget, software rendering; 220 entries dropped): the car's places HOME - Cedar Harbour unreachable, the To picker lists it greyed ("not built at this graphics budget"); the town is on by default
+ok   CARPLACES the car's own places on HOME's network: Cedar Harbour harbour front 12.5 km (76 m off a road), the village 8.4 km (8 m off a road), Skyline Tramway valley station 13.1 km (30 m off a road), the cannery at Cannery Runway 14.2 km (47 m off a road) (4 of 4 reachable); the car's To list without the runway ends: yes; drive mode takes a given car (useCar): yes; THE GARAGE ROADSTER (car_roadster.json, its measured sheet) HOME -> the village: ARRIVED in 13.2 min, 0.24 m from the stop, 64 km/h at most, 0.00 m off the road at worst
+ok   PAGE    lazy: 5 of 5 files in MANIFEST.lazy, none in MANIFEST.core; app.js hooks 11 of 11 (loop, target, camera, hud, map, trip, picker, pause, restart, refill, ?drive=1)
+GATE DRIVE-TRIP: PASS
+
+──────── summary ────────
+DRIVE-TRIP PASS   102.6 s
+total            102.6 s
+wall             102.6 s  (jobs 2)
+
+BATTERY: PASS
