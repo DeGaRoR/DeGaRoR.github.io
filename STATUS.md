@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-08T17:08:26Z
+# WORKER-1 status, 2026-12-08T17:28:28Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -14,6 +14,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - phonefx-master-18489  ref=18489d83b build
 - fleet-arch-ab  ref=eac121fff0f6c0ec38e0606cefae8d2c8cf1f86e
 - mapreds-jd49x-r1b  ref=7772eafce51369850392f113b6ef1af8f4c6d964
+- reds-derived-9b-a  ref=52d8b7d75572ead1107f10bb0853a1674245f07d
 - then the baseline master-node-e2795-sk1of3: 109 gates left, in 8-gate batches, a push after each
 
 ## Pushed (claude/ci-results-<id>)
