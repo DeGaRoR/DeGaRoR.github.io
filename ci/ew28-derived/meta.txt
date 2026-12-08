@@ -1,0 +1,9 @@
+job ew28-derived
+ref claude/ci/editor-wins-28 -> 4a65541c826feffdcf93697c69bc0c6d8a683e9c
+start 2026-12-08T02:18:47Z
+nproc 4
+build 0
+cwd /workspace/wt-job-ew28-derived
+cmd:
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DERIVED,DESIGNCHECK
+end 2026-12-08T02:48:48Z
