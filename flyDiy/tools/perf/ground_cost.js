@@ -205,7 +205,16 @@ const INSTRUMENT = `(() => {
       const sst = await ev("(()=>{const sp=WORLD.ground.splat(); return sp ? (sp.ready() ? 'R' : 'r') + (sp.plain() ? 'P' : '') + (sp.on() ? '' : 'off') + ' ' + (sp.strip ? sp.strip().join('+') : '(before G2075)') + (sp.lean && sp.lean() ? ' lean' : '') : 'none';})()");
       // the cover ring's planting so far (cover_ring STAT: cells built, their mean / worst plant ms, the live instance tally)
       const cov = await ev("(()=>{const c=window.TREE_FILL&&TREE_FILL.cover&&TREE_FILL.cover(), s=c&&c.stat&&c.stat(); if(!s) return null; let n=0; for (const k in s.by) n+=s.by[k]; const g=TREE_FILL.grass&&TREE_FILL.grass(), gs=g&&g.stat&&g.stat(); let gn=0; if (gs&&gs.by) for (const k in gs.by) gn+=gs.by[k]; return { cells: s.built, plantMs: s.built ? Math.round((s.sumMs||0)/s.built*100)/100 : null, plantMaxMs: Math.round((s.maxMs||0)*100)/100, live: s.live, inst: n, by: s.by, rockMap: (()=>{ const m=window.WORLD&&WORLD.ground&&WORLD.ground.rockMap&&WORLD.ground.rockMap(), t=m&&m.stat&&m.stat(); return t ? { sprites: t.sprites, rocks: t.rocks, planned: t.planned } : null; })(), fieldInst: gn, fieldCells: gs ? gs.built : null, fieldPlantMs: gs && gs.built ? Math.round((gs.sumMs||0)/gs.built*100)/100 : null };})()");
-      const row = Object.assign({ rep, view: v, variant: V.name, strip: V.strip, knobs: V.knobs, how, splat: sst, cover: cov }, fr, gr);
+      // THE DRAW CENSUS (the vegetation-integration study, 8 Dec): one frame's draws (shadow passes in) by the scene's top-level
+      // owner and the cover ring's kind - what each system costs in draws (--census)
+      const census = flag('census') ? await ev(`(async () => { const R = FLIGHT_PROBE.renderer(), rbd = R.renderBufferDirect, n = {};
+        const top = o => { let p = o; while (p.parent && p.parent.type !== 'Scene') p = p.parent; return (p.name || p.type) + (o.userData && o.userData.coverKind ? ':' + o.userData.coverKind : ''); };
+        R.renderBufferDirect = function (c, sc, g, m, o) { const k = o ? top(o) : '?'; n[k] = (n[k] || 0) + 1; return rbd.apply(this, arguments); };
+        let fr = 0, go = true; const tick = () => { if (!go) return; fr++; requestAnimationFrame(tick); }; requestAnimationFrame(tick);
+        await new Promise(r => setTimeout(r, 1000)); go = false; R.renderBufferDirect = rbd;   // a second's draws over its frames: the mean frame
+        const out = { frames: fr }; for (const [k, v] of Object.entries(n).sort((x, y) => y[1] - x[1])) out[k] = Math.round(v / Math.max(fr, 1));
+        return out; })()`) : null;
+      const row = Object.assign({ rep, view: v, variant: V.name, strip: V.strip, knobs: V.knobs, how, splat: sst, cover: cov, census }, fr, gr);
       for (const k of ['frameGpuMs', 'fps', 'groundMs', 'mtris']) if (row[k] != null) row[k] = Math.round(row[k] * 100) / 100;
       rows.push(row);
       console.log('  ' + el() + '  ' + v.padEnd(7) + V.name.padEnd(16) + 'ground ' + String(row.groundMs).padStart(6) + ' ms  frame ' + String(row.frameGpuMs).padStart(6) + ' ms  ' +
