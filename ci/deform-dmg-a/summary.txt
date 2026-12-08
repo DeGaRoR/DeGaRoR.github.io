@@ -1,0 +1,4 @@
+DMGGEAR FAIL | FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+DMGDAMP FAIL (15) | FAIL Cub roll: |L - L0| / L0 over 10 s = 3.21e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0067)
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-08T00:14:08Z
