@@ -1,0 +1,11 @@
+HYDRODYN PASS
+WATERDAMP FAIL (1) | FAIL the metal Cessna settles under 1 cm p-p from 18 s (bound 12 s: re-derived by name on train 41's honest damper, DMG-DAMP G1885 - the Cub settles in 11 s, not master's 7) and stays under to 30 s (the most after 10 s 18.5 mm)
+WETFX PASS
+HYDRO PASS
+TREECRASH CUT | [spawn error] ETIMEDOUT after 1800000 ms
+DMGINST FAIL | FAIL  every k x 5 in flight (past the integrator's limit): tripped at frame 1 as 'speed' (node 65 at 494.33 m/s off the CG), every number finite, stats().bad; it never went NaN in 600 frames - the old watchdog would have flown it on (at res
+JOINPARITY FAIL | FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-08T13:19:54Z
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-08T13:54:53Z
