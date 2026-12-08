@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-08T21:49:04Z
+# WORKER-1 status, 2026-12-08T22:09:07Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pilot-taxi-a since 21:29:16Z
-- last progress: [run_gates] 4/12 jobs done · running WS109/0 516 s, WS109/1 482 s, WS109/2 140 s
+- last progress: [run_gates] 10/12 jobs done · running ALTIPORT/2 386 s, ALTIPORT/3 185 s
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
