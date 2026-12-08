@@ -1,5 +1,6 @@
 ## step 1/17: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=STOL   [exit 1]
     FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 102.23 km/h, Vs0 78.64,
   GATE STOL: FAIL
-## step 2/17: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TAKEOFF   [exit running]
-  NO VERDICT TAKEOFF (still running)
+## step 2/17: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TAKEOFF   [exit 1]
+    FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+  GATE TAKEOFF: FAIL
