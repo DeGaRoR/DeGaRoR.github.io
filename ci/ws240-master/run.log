@@ -725,3 +725,16 @@ wall             655.3 s  (jobs 2)
 
 BATTERY: PASS
 ##### step 12 exit: 0
+##### step 13/17: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PILOTCANFLY
+=== PILOTCANFLY ===
+  roster:megan / c172w             -         -  land 216         -         -         -         -         -         -  land 216         -         -         -         -  land 216         -  land 216
+  (15.6 s)
+GATE PILOTCANFLY: PASS
+
+──────── summary ────────
+PILOTCANFLY PASS    21.6 s
+total             21.6 s
+wall              21.6 s  (jobs 2)
+
+BATTERY: PASS
+##### step 13 exit: 0
