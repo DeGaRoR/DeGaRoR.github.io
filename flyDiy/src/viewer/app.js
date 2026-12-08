@@ -19073,8 +19073,10 @@
     txt('trimT', E.trimT, tp === 0 ? 'TRIM 0' : 'TRIM ' + (tr > 0 ? 'up ' : 'dn ') + tp);
     put('rud', E.rud, 'translateX(' + (cl(-c.dr, -1, 1) * 28).toFixed(1) + 'px)');
     const bk = cl(c.brake, 0, 1), bd = cl(c.brakeD, -1, 1);
-    put('toeL', E.toeL, 'scaleX(' + cl(bk - bd, 0, 1).toFixed(2) + ')');
-    put('toeR', E.toeR, 'scaleX(' + cl(bk + bd, 0, 1).toFixed(2) + ')');
+    // (WS-240, A0 7 Dec: the bars showed the sides swapped - input.js writes brakeD = (L - R) / 2 and the solver brakes the
+    // LEFT main (+z) with brake + brakeD, so the left bar is bk + bd)
+    put('toeL', E.toeL, 'scaleX(' + cl(bk + bd, 0, 1).toFixed(2) + ')');
+    put('toeR', E.toeR, 'scaleX(' + cl(bk - bd, 0, 1).toFixed(2) + ')');
     const th = cl(c.thr, 0, 1);
     put('thr', E.thr, 'scaleY(' + th.toFixed(3) + ')');
     txt('thrT', E.thrT, Math.round(th * 100) + ' %');

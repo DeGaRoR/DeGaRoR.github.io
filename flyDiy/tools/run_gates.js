@@ -216,6 +216,7 @@ const GATES = [
   // engine off: it rolls downhill at g (sin - Crr cos), pushed uphill it slows at g (sin + Crr cos) and rolls back,
   // parked under Crr (3 %) it holds, braked on 9 % it holds, across 9 % its side grip holds (~1 min)
   { id: 'SLOPE', file: '_slope_check.js', tier: 'core', wall: 60 },
+  { id: 'BRAKES', file: '_brakes_check.js', tier: 'core', weight: 1, wall: 300 },   // WS-240: the brake a torque on a spinning wheel, one model a kind
   // G3800 TAILWHEELS: the tail contact's four laws (the steerable Scott kind's pivot and re-lock, a brake-free 180 deg,
   // no breakout on the autopilot's runway; the lockable DC-3 locked straight and pivoting unlocked; the skid's stop; the
   // fixed wheel), a twin boom's wheel a boom, the inverted V on its tip wheels flying HOME's circuit, its controls'

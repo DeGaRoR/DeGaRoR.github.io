@@ -3278,17 +3278,45 @@ const GEN_PRICES = {
 //   double  two calipers / a double-puck heavy-duty disc (Beringer, Grove class: the bush builds), past it
 const GEN_BRAKES = {
   drum:   { name: 'heel drum brakes',            perWheelN: 600,  kg: 2.4, price: 400,
-            note: 'cable or heel-operated drums in 6 in wheels: the J-3 and D.112 era' },
+            note: 'cable or heel-operated drums in 6 in wheels: the J-3 and D.112 era',
+            ctl: 'heel', torqueNm: 120, torqueSrc: 'INFERRED: the 600 N hold at a 0.20 m wheel (the J-3 8.00-4 class); no maker rating sourced' },
   disc:   { name: 'single-caliper discs',        perWheelN: 1400, kg: 3.6, price: 1300,
-            note: 'Cleveland 30-9 class, one caliper a wheel' },
+            note: 'Cleveland 30-9 class, one caliper a wheel',
+            ctl: 'toe', torqueNm: 250, torqueSrc: 'INFERRED: the 1400 N hold at a 0.18 m wheel (5.00-5); Cleveland 30-9 rating not yet sourced' },
   double: { name: 'double-caliper heavy discs',  perWheelN: 2600, kg: 5.4, price: 3200,
-            note: 'Beringer / Grove class, two pucks a wheel: the bush builds' },
+            note: 'Beringer / Grove class, two pucks a wheel: the bush builds',
+            ctl: 'toe', torqueNm: 650, torqueSrc: 'INFERRED: the 2600 N hold at a 0.25 m wheel (the 8.50-6 bush class); Beringer / Grove ratings not yet sourced' },
   // (the LS4-alike, 15 Nov, the user: "what about our wheel ... Is this billed accurately?"): A SAILPLANE'S WHEEL DRUM - one
   // small drum in a 5 in glider wheel (Tost class), pulled by the airbrake handle's end of travel or a lever on the stick;
   // INFERRED ~1 kg with its cable, a gentle hold (a glider stops on its skid and its wingtip as much as on its brake)
   sailplane: { name: 'sailplane wheel drum', perWheelN: 450, kg: 1.0, price: 300,
-               note: 'one small drum in the main wheel (Tost class), on the airbrake handle\'s end of travel' },
+               note: 'one small drum in the main wheel (Tost class), on the airbrake handle\'s end of travel',
+               torqueNm: 80, torqueSrc: 'INFERRED: the 450 N hold at a 0.18 m glider wheel (Tost 5 in); no maker rating sourced',
+               ctl: 'hand' },   // (a sailplane's drum is pulled by a handle: both wheels' worth, no differential)
 };
+// WS-240 (the user, 7 Dec: "the brakes have to be modelled again with pro quality, and different models for the different
+// options"): THE BRAKE AS A TORQUE ON A SPINNING WHEEL (30_solver brakeWheel), from the chosen option only - a build with
+// no gear.brakes brakes as it always did, to the bit. torqueNm the most a wheel's brake holds at the hub at full
+// command (N*m; the hold at the tyre is torqueNm / R: a bigger wheel brakes less per torque, as it does); every value
+// carries its source or is flagged INFERRED (A0 7 Dec), and the garage says so. THE ACTUATION (gear.brakeCtl, gear.brakeLine,
+// the garage's brkCtl / brkLine): toe (absent) or heel pedals brake each main on its own (brakeD, the differential); a hand
+// lever both together; a hydraulic line (absent) is linear and quick (tau 0.05 s); a cable / mechanical one reaches 0.7 of
+// the torque at full force, slower (0.15 s), with a 0.08 dead band. THE HEAT: the brake's work warms a lumped mass (half
+// the pair's kg a wheel plus 0.3 of the wheel's own, steel 460 J/kg K); past a 250 K rise the torque fades, to 0.6 at
+// 450 K (organic linings; INFERRED); it cools at (2 + 0.6 V) W/K
+const GEN_BRAKE_ACT = { tauHyd: 0.05, tauCable: 0.15, cableK: 0.7, cableDead: 0.08,
+                        heatC: 460, fadeAt: 250, fadeHot: 450, fadeMin: 0.6, coolK0: 2, coolKV: 0.6,
+                        Ik: 0.6, sPeak: 0.12, slideHi: 0.75, slideLo: 0.6, slideMuAt: 0.4 };
+// the solver's brake (params.brake), or null: the option's torque, its actuation, the wheel's spin inertia and its heat mass
+function genBrakeParams(S) {
+  const B = genBrakeOf(S); if (!B || !(B.torqueNm > 0)) return null;
+  const A = GEN_BRAKE_ACT, g = S.gear || {}, R = Math.max(0.05, +g.wheelR || 0.2);
+  const prof = Math.round(+((S.cage && S.cage.whProfile) || 0));   // (BUSH-WHEELS: the carcass's own mass law; 3 the bicycle wheel)
+  const mW = prof === 3 && GEN_RULES.wheelCycleKg ? GEN_RULES.wheelCycleKg(R) : GEN_RULES.wheelKg(R, prof);
+  const hand = (g.brakeCtl || B.ctl) === 'hand', cable = g.brakeLine === 'cable';
+  return { T: B.torqueNm, Iw: A.Ik * mW * R * R, hand, tau: cable ? A.tauCable : A.tauHyd, k: cable ? A.cableK : 1,
+           dead: cable ? A.cableDead : 0, mTh: 0.5 * B.kg + 0.3 * mW };
+}
 // the build's brake row, or null (absent / unknown: the surface's friction, as it always was)
 function genBrakeOf(S) { const k = S && S.gear && S.gear.brakes; return (k && GEN_BRAKES[k]) || null; }
 
@@ -6916,6 +6944,10 @@ function clampSpec(spec) {
                                0.70, 1.60);
   if (!GEN_FAIR_MATS[S.gear.fairMat]) S.gear.fairMat = 'glass';
   if (S.gear.brakes != null && !GEN_BRAKES[S.gear.brakes]) delete S.gear.brakes;   // (the brakes: absent is as it was)
+  // WS-240: the brake's control and line - 'heel' / 'hand' and 'cable', absent the toe pedals on a hydraulic line; only with
+  // a brake chosen (no brakes: no keys)
+  if (!S.gear.brakes || !['heel', 'hand'].includes(S.gear.brakeCtl)) delete S.gear.brakeCtl;
+  if (!S.gear.brakes || S.gear.brakeLine !== 'cable') delete S.gear.brakeLine;
   // SKIS (13 Nov, 29c_ski.js): THE SKI GEAR - the key only when chosen (absent: no key, the build as it was, to the bit).
   // On the wheels' legs only (a taildragger or a tricycle, not folding, not on floats); a ski wears no spat (the wheel-
   // ski's tyre runs through the slot, a plain ski has no wheel): the drag and the mass price the gear bare. Lengths in

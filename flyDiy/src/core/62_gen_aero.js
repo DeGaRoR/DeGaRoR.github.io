@@ -2306,6 +2306,8 @@ function genParams(S, fr, strips) {
     twSteer: S.gear.type === 'tricycle' || AFw ? -0.35 : 0.5,   // (AMPH-FLOATS: the bows' nose wheels steer as a tricycle's)
     // THE BRAKES' HOLD (GEN_BRAKES): the most a main's brake holds, N - the key only when the build has brakes chosen
     ...(genBrakeOf(S) ? { brakeN: genBrakeOf(S).perWheelN } : {}),
+    // WS-240: THE BRAKE AS A TORQUE (30_solver brakeWheel): the option's torque, actuation, the wheel's spin and heat mass
+    ...(genBrakeParams(S) ? { brake: genBrakeParams(S) } : {}),
     // G3800 (TAILWHEELS): a taildragger's tail contact, 30_solver twLine's law: 2 lockable, 3 fixed, 4 skid - the key
     // only when chosen (absent: 1, the steerable Scott-type wheel, every taildragger's default)
     ...(S.gear.type !== 'tricycle' && S.gear.twMode ? { twMode: { lock: 2, fixed: 3, skid: 4 }[S.gear.twMode] } : {}),

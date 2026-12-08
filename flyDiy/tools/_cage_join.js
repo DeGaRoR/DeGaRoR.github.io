@@ -621,7 +621,12 @@ function cageJoinSpec(P, M, T) {
     // THE BRAKES' HOLD (GEN_BRAKES, the user 9 Nov): the key only when chosen - absent flies as it always did (G3800's
     // twMode rule), so no saved build moves and no certificate is withdrawn
     { const bk = [null, 'drum', 'disc', 'double', 'sailplane'][Math.round(+P.brkHold || 0)];
-      if (bk) spec.gear.brakes = bk; else delete spec.gear.brakes; }
+      if (bk) spec.gear.brakes = bk; else delete spec.gear.brakes;
+      // WS-240: the brake's control (toe / heel / hand lever) and line (hydraulic / cable) - * Garage's rows brkCtl / brkLine;
+      // the key only when chosen (toe and hydraulic: no key), and only with a brake
+      const bc = [null, 'heel', 'hand'][Math.round(+P.brkCtl || 0)], bl = [null, 'cable'][Math.round(+P.brkLine || 0)];
+      if (bk && bc) spec.gear.brakeCtl = bc; else delete spec.gear.brakeCtl;
+      if (bk && bl) spec.gear.brakeLine = bl; else delete spec.gear.brakeLine; }
     // G132: THE DRAWN LEG IS THE SUSPENSION. GEN_SUSPENSION (spring rate,
     // damping, price) read spec.gear.suspension while the mains' shock rows
     // drew coil-over/bungee/oleo from s1_shockKind with nothing between
