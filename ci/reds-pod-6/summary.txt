@@ -1,0 +1,2 @@
+  FAIL c172: its datums are the join's (zFw 2.4554, yD -0.4879)
+GATE POD: FAIL

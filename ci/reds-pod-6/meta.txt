@@ -1,0 +1,10 @@
+job: reds-pod-6
+ref: 5768b1c68
+sha: 5768b1c686d4a67b7b5ed89f5ed325d959b3b161
+start: 2026-12-08T05:23:41Z
+nproc: 4
+node: v22.23.5
+build: 0 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  node flyDiy/tools/_pod_check.js
+end: 2026-12-08T05:26:42Z
