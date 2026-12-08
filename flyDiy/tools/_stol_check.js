@@ -22,6 +22,11 @@
 //     (/_tmp/reds/stol_build_rec.js: spec, def, fly, draw, check re-taken, the old lap kept)
 // The spec rows the capture writes differently (cage frLeanCap, boomRound(At), finVentralLand, cw_keel/deck rows at 0
 // dropped; tail.ctl / stabUp / stabDn null) are the absent keys GEN_CAGE_ROW_NEUTRAL already strips: neutral.
+// RE-PINNED 8 Dec (WS-240, the brakes' physics): ONE value, cards.ls4.def ec69e52cdf855fbd -> 5066a13ba59a4766. The ls4
+// is the only fixture card with gear.brakes, and buildGen now writes def.params.brake (60_gen_spec.js genBrakeParams: the drum's 80 N.m, the wheel's
+// inertia, the hand lever) for a card with brakes. Proved before the write (/_tmp/planes/ws240/ls4_retake.js): the def
+// built today WITHOUT params.brake hashes to the recorded ec69e52cdf855fbd, its 4 s flight (34857bf83b6ed3ca) and its
+// drawing (d547b1937ed7c083) are the recorded ones, and no other card's def moves. Every other card and build untouched.
 //
 // The user (2026-10-10): "it's a bush flying game, and there were plans for
 // STOL wing features back in the day ... Could we resurrect that?" — slats
