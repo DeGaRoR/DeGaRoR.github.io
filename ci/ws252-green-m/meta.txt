@@ -15,3 +15,7 @@ cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build -
 step 3 exit: 1 17:49:59
 cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=CONTRACTS
 step 4 exit: 0 17:50:47
+cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=BENCH
+step 5 exit: 1 17:52:08
+exit: 1
+end: 2026-12-08T17:52:13Z
