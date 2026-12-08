@@ -31,3 +31,39 @@ BATTERY: PASS
 [run_gates] 0/3 jobs done · running DMGCOMPOSITE 120 s
 [run_gates] 0/3 jobs done · running DMGCOMPOSITE 150 s
 [run_gates] 0/3 jobs done · running DMGCOMPOSITE 180 s
+[run_gates] 0/3 jobs done · running DMGCOMPOSITE 210 s
+[run_gates] 0/3 jobs done · running DMGCOMPOSITE 240 s
+[run_gates] 0/3 jobs done · running DMGCOMPOSITE 270 s
+[run_gates] 1/3 jobs done · running DMGGLASS 28 s
+[run_gates] 1/3 jobs done · running DMGGLASS 58 s
+[run_gates] 1/3 jobs done · running DMGGLASS 88 s
+[run_gates] 2/3 jobs done · running LIGHTWING 13 s
+[run_gates] 2/3 jobs done · running LIGHTWING 43 s
+[run_gates] 2/3 jobs done · running LIGHTWING 74 s
+[run_gates] 2/3 jobs done · running LIGHTWING 104 s
+[run_gates] 2/3 jobs done · running LIGHTWING 134 s
+[run_gates] 2/3 jobs done · running LIGHTWING 164 s
+[run_gates] 2/3 jobs done · running LIGHTWING 194 s
+[run_gates] 2/3 jobs done · running LIGHTWING 224 s
+=== LIGHTWING ===
+F. THE EXPLOIT (negative control)
+  ok   F without its build weight the D-tube wing on the C172 (48.98 kg) holds 11.27 g unbroken, past the 3.8 g limit (it ended SIM DIVERGED): the build weight is what shuts the exploit
+GATE LIGHTWING: PASS
+=== DMGCOMPOSITE ===
+  REPORT  trunk25: 149 broken, 0.7 kJ of member work, steel set 4, CRASHED (a wing member broke), back 0.00 m
+13/13 checks, 272 s
+GATE DMGCOMPOSITE: PASS
+=== DMGGLASS ===
+         reported: noseover 0 (1 events, 13.2 s); drop6 0 (9 events, 8.8 s); stump 0 (25 events, 10.1 s)
+DMGGLASS wall: 105 s
+GATE DMGGLASS: PASS
+
+──────── summary ────────
+LIGHTWING PASS   227.0 s
+DMGCOMPOSITE PASS   272.2 s
+DMGGLASS  PASS   104.7 s
+total            603.9 s
+wall             603.9 s  (jobs 3)
+
+BATTERY: PASS
+##### step 2 exit: 0
