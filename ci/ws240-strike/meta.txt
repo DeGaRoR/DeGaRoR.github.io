@@ -1,0 +1,14 @@
+job ws240-strike
+ref claude/planes-ws240 -> c9a2c6b635e511bee3a607576b89363e3f6c88eb
+start 2026-12-08T02:49:23Z
+nproc 4
+build 1
+cwd /workspace/wt-job-ws240-strike
+cmd:
+cd flyDiy && node tools/_brakes_strike_probe.js tools
+git add -f ci/ws240-strike && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m "CI ws240-strike: partial after batch 1" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && git push -q origin HEAD:refs/heads/claude/ci-results-ws240-strike
+cd flyDiy && node tools/_brakes_check.js
+git add -f ci/ws240-strike && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m "CI ws240-strike: partial after batch 2" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && git push -q origin HEAD:refs/heads/claude/ci-results-ws240-strike
+cd flyDiy && node tools/_brakes_check.js --selftest
+git add -f ci/ws240-strike && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m "CI ws240-strike: partial after batch 3" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && git push -q origin HEAD:refs/heads/claude/ci-results-ws240-strike
+cd flyDiy && node tools/_brakes_check.js --selftest=nan

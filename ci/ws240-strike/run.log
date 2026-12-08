@@ -1,0 +1,16 @@
+=== node flyDiy/tools/build.js
+tools/flight_core.js (5165.5 KB), index.html (20438.2 KB), dev.html (151.0 KB), career_core.04abe504.js (679.7 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 94f0004e8b09 (487 named inputs), 2357 ms
+=== build exit=0
+=== CMD 2026-12-08T02:49:25Z: cd flyDiy && node tools/_brakes_strike_probe.js tools
+none free de0                      dist 369.3 m 49.3 s  pitch0 7.2 min -9.0 max 7.6  strike t 0.93 s @19.1 m/s {"eng":0,"what":"ground","t":2.9500000000001334}
+none free de+1                     dist 276.2 m 42.3 s  pitch0 7.2 min -0.4 max 13.0  strike none  
+none brake de0                     dist 32.3 m 4.0 s  pitch0 7.2 min -88.1 max 7.2  strike t 0.78 s @18.3 m/s {"eng":0,"what":"ground","t":2.80000000000005}
+none brake de+1                    dist 70.1 m 7.1 s  pitch0 7.2 min -88.9 max 10.5  strike t 3.67 s @11.0 m/s {"eng":0,"what":"ground","t":5.683333333331622}
+drum brake de0                     dist 43.3 m 3.5 s  pitch0 7.2 min -42.6 max 7.2  strike t 0.80 s @18.5 m/s {"eng":0,"what":"ground","t":2.816666666666726}
+drum brake de+1                    dist 93.7 m 8.6 s  pitch0 7.2 min 3.7 max 10.5  strike none  
+disc brake de+1                    dist 77.7 m 6.2 s  pitch0 7.2 min -59.0 max 10.5  strike t 4.97 s @6.9 m/s {"eng":0,"what":"ground","t":6.983333333329747}
+double brake de+1                  dist 82.2 m 6.8 s  pitch0 7.2 min 1.7 max 10.5  strike none  
+double WET brake de+1              dist 118.0 m 11.3 s  pitch0 7.2 min 1.9 max 11.6  strike none  
+disc 25 brake de+1                 dist 81.6 m 7.8 s  pitch0 7.2 min -50.7 max 33.0  strike t 4.95 s @9.5 m/s {"eng":0,"what":"ground","t":6.966666666663104}
+=== CMD exit=0 2026-12-08T02:50:21Z
+=== CMD 2026-12-08T02:50:21Z: git add -f ci/ws240-strike && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m "CI ws240-strike: partial after batch 1" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && git push -q origin HEAD:refs/heads/claude/ci-results-ws240-strike
