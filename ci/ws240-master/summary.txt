@@ -33,3 +33,5 @@
   FAIL CIRCUIT  archaeopteryx: released at 95 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 220 m out, glide ratio flown 1.2: ; landed on the runway, 1999 m in (1485 past the aim), 5.0 m off the centreline, sink 16.04 m/s, 326 m left (capsized)
   [spawn error] ETIMEDOUT after 1800000 ms
   (exit code null)
+## step 7/17: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=SKIS   [exit running]
+  NO VERDICT SKIS (still running)
