@@ -14,3 +14,53 @@ double WET brake de+1              dist 118.0 m 11.3 s  pitch0 7.2 min 1.9 max 1
 disc 25 brake de+1                 dist 81.6 m 7.8 s  pitch0 7.2 min -50.7 max 33.0  strike t 4.95 s @9.5 m/s {"eng":0,"what":"ground","t":6.966666666663104}
 === CMD exit=0 2026-12-08T02:50:21Z
 === CMD 2026-12-08T02:50:21Z: git add -f ci/ws240-strike && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m "CI ws240-strike: partial after batch 1" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && git push -q origin HEAD:refs/heads/claude/ci-results-ws240-strike
+remote: 
+remote: Create a pull request for 'claude/ci-results-ws240-strike' on GitHub by visiting:        
+remote:      https://github.com/DeGaRoR/DeGaRoR.github.io/pull/new/claude/ci-results-ws240-strike        
+remote: 
+=== CMD exit=0 2026-12-08T02:50:24Z
+=== CMD 2026-12-08T02:50:24Z: cd flyDiy && node tools/_brakes_check.js
+  ok   1 no brakes chosen: no params.brake (the old line) - undefined
+  ok   1 drum: the hub torque is GEN_BRAKES' 120 N m - T 120 Iw 0.129
+  ok   1 drum: its torque carries its source line (INFERRED said so) - INFERRED: the 600 N hold at a 0.20 m whe
+  ok   1 disc: the hub torque is GEN_BRAKES' 250 N m - T 250 Iw 0.129
+  ok   1 disc: its torque carries its source line (INFERRED said so) - INFERRED: the 1400 N hold at a 0.18 m wh
+  ok   1 double: the hub torque is GEN_BRAKES' 650 N m - T 650 Iw 0.129
+  ok   1 double: its torque carries its source line (INFERRED said so) - INFERRED: the 2600 N hold at a 0.25 m wh
+  ok   1 sailplane: the hub torque is GEN_BRAKES' 80 N m - T 80 Iw 0.022
+  ok   1 sailplane: its torque carries its source line (INFERRED said so) - INFERRED: the 450 N hold at a 0.18 m gli
+  ok   1 a cable line: 0.7 of the torque, a dead band, slower - {"k":0.7,"dead":0.08,"tau":0.15}
+  ok   1 the sailplane drum is a hand lever
+  ok   1 every brake carries its default control (drum heel, discs toe, sailplane hand)
+  ok   1 a set control row wins over the brake's default
+       cub none   paved 32.3 m/4.0 s STRIKE
+       cub none   wet 41.1 m/3.4 s STRIKE
+       cub drum   paved 43.3 m/3.5 s LOCK 11 K STRIKE
+       cub drum   wet 49.8 m/4.0 s LOCK 0 K STRIKE
+       cub disc   paved 34.8 m/2.9 s LOCK 7 K STRIKE
+       cub disc   wet 49.9 m/4.1 s LOCK 0 K STRIKE
+       cub double paved 34.0 m/2.9 s LOCK 0 K STRIKE
+       cub double wet 50.1 m/4.1 s LOCK 0 K STRIKE
+       cub rolling free  paved 369.3 m/49.3 s STRIKE
+  ok   2 no NaN in any stop
+  FAIL 2 pavement: none > drum > disc - 32.3 > 43.3 > 34.8
+  ok   2 every brake stops shorter than rolling free - 369.3 m free
+  ok   2 pavement stops shorter than wet grass, every brake
+  FAIL 3 drums on pavement ask less than the grip: no lock - paved 43.3 m/3.5 s LOCK 11 K STRIKE
+  ok   3 double discs on wet grass ask more than the grip: the wheels lock - wet 50.1 m/4.1 s LOCK 0 K STRIKE
+  ok   4 locked, the side slip stays (no cornering): side speed after 0.5 s - locked 1.84 vs rolling 0.79 m/s
+  ok   5 toe brakes, full differential: it yaws - 24.2 deg vs 0.0 deg even
+  ok   5 the hand lever ignores the differential - 0.0 deg vs 0.0 deg even
+  ok   5 a cable under its dead band holds nothing - 16.48 m vs 16.48 m free
+       cub disc 3 stops  #1 56.4 m/3.7 s LOCK 12 K STRIKE | #2 19.3 m/2.0 s LOCK 15 K STRIKE | #3 18.5 m/1.9 s LOCK 17 K STRIKE
+  FAIL 6 three stops back to back: hotter, and the third is longer (the fade) - 56.4 -> 18.5 m, 12 -> 17 K
+  ok   7 unbraked, the rim speed is the ground's within 1 % - 18.91 vs 18.87 m/s
+  ok   8 jodel_geo.json: full brake from 20 m/s, every surface: no NaN, stopped - paved 51.3 m/4.3 s LOCK 19 K STRIKE | grass 48.3 m/4.1 s LOCK 14 K STRIKE | gravel 90.5 m/8.5 s LOCK 0 K | snow 118.1 m/11.0 s LOCK 0 K | wet 124.3 m/11.6 s LOCK 0 K
+  ok   8 ls4_2026-11.json: full brake from 20 m/s, every surface: no NaN, stopped - paved 156.6 m/15.4 s LOCK 196 K STRIKE | grass 134.3 m/13.0 s LOCK 170 K STRIKE | gravel 138.1 m/13.4 s LOCK 172 K STRIKE | snow 78.6 m/7.5 s LOCK 101 K STRIKE | wet 136.7 m/12.4 s LOCK 23 K STRIKE
+  ok   8 ruckus_2026-11-09.json: full brake from 20 m/s, every surface: no NaN, stopped - paved 57.0 m/5.5 s LOCK 1 K | grass 66.1 m/6.3 s LOCK 0 K | gravel 85.6 m/8.4 s LOCK 0 K | snow 99.6 m/10.1 s LOCK 0 K | wet 100.9 m/10.3 s LOCK 0 K
+  ok   8 ruckus_std_2026-11-09.json: full brake from 20 m/s, every surface: no NaN, stopped - paved 69.6 m/6.4 s LOCK 0 K | grass 74.6 m/6.9 s LOCK 0 K | gravel 90.1 m/8.8 s LOCK 0 K | snow 101.2 m/10.3 s LOCK 0 K | wet 102.2 m/10.4 s LOCK 0 K
+  ok   8 chinook_stol_2026-12-04.json: full brake from 20 m/s, every surface: no NaN, stopped - paved 36.2 m/3.1 s LOCK 0 K | grass 38.5 m/3.3 s LOCK 0 K | gravel 48.4 m/4.0 s LOCK 0 K | snow 112.3 m/11.0 s LOCK 0 K | wet 115.0 m/11.2 s LOCK 0 K
+  ok   8 minimax_2026-12-04.json: full brake from 20 m/s, every surface: no NaN, stopped - paved 33.7 m/3.0 s LOCK 5 K STRIKE | grass 37.0 m/3.3 s LOCK 1 K STRIKE | gravel 86.2 m/8.3 s LOCK 0 K | snow 94.9 m/8.9 s LOCK 0 K | wet 111.6 m/10.8 s LOCK 0 K
+GATE BRAKES: FAIL (3)
+=== CMD exit=1 2026-12-08T02:56:30Z
+=== CMD 2026-12-08T02:56:30Z: git add -f ci/ws240-strike && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m "CI ws240-strike: partial after batch 2" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && git push -q origin HEAD:refs/heads/claude/ci-results-ws240-strike
