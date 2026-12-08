@@ -8,3 +8,4 @@ build: 0 (built output not committed)
 commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
   echo '### origin/master 58785f053'; cd flyDiy/tools && node _scenerylights_check.js; echo "### exit $?"
   echo '### claude/perf-world-tasks 7be4048c8 (a side worktree /workspace/wt-pl)'; { [ -d /workspace/wt-pl ] && git -C /workspace/wt-pl checkout -q -f 7be4048c8; } || git worktree add -q -f --detach /workspace/wt-pl 7be4048c8; cd /workspace/wt-pl/flyDiy/tools && git log -1 --format='at %h %s' | cut -c1-90 && node _scenerylights_check.js; echo "### exit $?"
+end: 2026-12-08T12:07:13Z
