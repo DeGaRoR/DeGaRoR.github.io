@@ -1,0 +1,7 @@
+TAXICLEAR FAIL (3/4 shards: FAIL (2) FAIL (1) FAIL (2)) | FAIL 10 the page's fleet pack (src/viewer/fleet_spots_pack.js) is this census  (STALE - re-cook: node tools/fleet_spots.js --cook)
+WINCH PASS
+DMGDETERMINISM CUT (no result in log)
+HOUSEWORKER FAIL (3) | FAIL cold: G844 every entry has the obstacles of the page own build (508 / 509; {"base":60,"walk":138,"tallies":"town"} vs local {"base":0,"walk":198,"tallies":"town"}; differ: ob:o3; parked aeroplanes waited 120016 / local 120008 ms, STILL PENDING [["ob:o1","
+LIFE CUT (no result in log)
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-08T05:34:46Z

@@ -1,0 +1,9 @@
+job ws193-pier-1-c
+ref 476c6cdec -> 476c6cdecbec44fe24ea766d8d2df023dab147c1
+start 2026-12-08T04:24:14Z
+nproc 4
+build 0
+cwd /workspace/wt-job-ws193-pier-1-c
+cmd:
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TAXICLEAR,WINCH,LIFE,DMGDETERMINISM,HOUSEWORKER
+end 2026-12-08T05:34:46Z
