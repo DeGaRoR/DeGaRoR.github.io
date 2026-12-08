@@ -3,6 +3,11 @@
 # Settings > Pages > Source to "GitHub Actions".
 # EXCLUDED (checked 2 Dec against index.html, dev.html, sw.js and src/: no served file loads them; bugReports appears
 # only in a code comment): flyDiy/reports (test evidence), flyDiy/screenshots, flyDiy/bugReports, flyDiy/tools/perf.
+# TIER 1 (8 Dec 2026, flydiy-notes/PAGES-SIZE-STUDY-2026-12-08.md; ~1.31 GB raw): files no shipped html/js/json/css/
+# svg/txt/xml names (checked on all 5,493 text files of master f3b86e723): ecurieDeLegende/NOSYNC (originals),
+# ContribuerVoler/versionsOld, processor/oldVersions, XBC/archive, every .blend/.blend1/.psd/.xcf/.odt/.docx/.zip
+# (sources and office files), Recycle2's two *upscayl* PNGs, flyDiy/assets/jodel_structure/*.obj (raw models).
+# Exclusions only: git keeps every file; take a line out to serve it again.
 name: pages
 on:
   push:
@@ -18,8 +23,8 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    # checkout ~1.5 min + upload ~1.5 min + up to three 10-min deploy tries
-    timeout-minutes: 45
+    # checkout ~1.5 min + upload ~1.5 min + up to three 25-min deploy tries + a 1-min pause
+    timeout-minutes: 90
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url || steps.deployment_retry2.outputs.page_url }}
@@ -34,10 +39,26 @@ jobs:
             !/flyDiy/screenshots/
             !/flyDiy/bugReports/
             !/flyDiy/tools/perf/
+            !/ecurieDeLegende/NOSYNC/
+            !/ContribuerVoler/versionsOld/
+            !/processor/oldVersions/
+            !/XBC/archive/
+            !*.blend
+            !*.blend1
+            !*.psd
+            !*.xcf
+            !*.odt
+            !*.docx
+            !*.zip
+            !/Recycle2/*upscayl*
+            !/flyDiy/assets/jodel_structure/*.obj
       - name: Drop the folders no page serves
         run: |
           rm -rf .git .github .claude
           rm -rf flyDiy/reports flyDiy/screenshots flyDiy/bugReports flyDiy/tools/perf
+          rm -rf ecurieDeLegende/NOSYNC ContribuerVoler/versionsOld processor/oldVersions XBC/archive
+          find . -type f \( -iname '*.blend' -o -iname '*.blend1' -o -iname '*.psd' -o -iname '*.xcf' -o -iname '*.odt' -o -iname '*.docx' -o -iname '*.zip' \) -delete
+          rm -f Recycle2/*upscayl* flyDiy/assets/jodel_structure/*.obj
           du -sh .
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
@@ -58,16 +79,30 @@ jobs:
             echo "::error title=Pages artifact too big::$size bytes is over the $PAGES_MAX_BYTES-byte guard. Not deploying; the live site is unchanged."
             exit 1
           fi
-      # DEPLOY WITH RETRY (8 Dec 2026): at this size deploy-pages sometimes hangs until its 10-min timeout
-      # (runs #8, #17, #36, #38 of 38; a good deploy takes ~2 min). The same uploaded artifact is deployed again,
-      # up to two more times, so one flaky deploy no longer leaves the site behind master.
+      # DEPLOY WITH RETRY (8 Dec 2026): two failure modes seen at this size (runs #8, #17, #36, #38 of 38; a good
+      # deploy takes 2-4 min):
+      #  1. #36: "No artifacts named github-pages were found" after 3 min - the just-uploaded artifact not yet
+      #     visible to deploy-pages. Covered by the 60 s pause before the first retry.
+      #  2. #38: "Timeout reached, aborting!" - deploy-pages' own 10-min wait ran out while Pages still processed
+      #     2.47 GB. Each try now waits up to 25 min (deploy-pages' documented `timeout` input, in ms).
+      # The same uploaded artifact is deployed again up to two more times, so one flaky deploy no longer leaves
+      # the site behind master.
       - id: deployment
         continue-on-error: true
         uses: actions/deploy-pages@v4
+        with:
+          timeout: 1500000
+      - name: Pause before the retry (lets a just-uploaded artifact become visible)
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 60
       - id: deployment_retry
         if: steps.deployment.outcome == 'failure'
         continue-on-error: true
         uses: actions/deploy-pages@v4
+        with:
+          timeout: 1500000
       - id: deployment_retry2
         if: steps.deployment.outcome == 'failure' && steps.deployment_retry.outcome == 'failure'
         uses: actions/deploy-pages@v4
+        with:
+          timeout: 1500000
