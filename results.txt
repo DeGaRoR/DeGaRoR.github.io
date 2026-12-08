@@ -1,0 +1,40 @@
+=== CHARS ===
+PASS 8 ch01 stands 1.73 m (1.6-1.9)
+PASS 8 ch20 stands 1.77 m (1.6-1.9)
+GATE CHARS: PASS
+=== COMMITHYGIENE ===
+note: 2 commit(s) since origin/master (merge-base f321ce05a)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+[run_gates] 5/6 jobs done · running SIMWORKER 30 s
+[run_gates] 5/6 jobs done · running SIMWORKER 60 s
+[run_gates] 5/6 jobs done · running SIMWORKER 90 s
+=== SIMWORKER ===
+
+52 checks, 0 failed, 90.8 s
+GATE SIMWORKER: PASS
+=== PAGERIG ===
+  ok   4j a frame never drawn: a MISS after 5 s, not a hang
+  (the page half runs by hand in a GPU slot: --gpu)
+GATE PAGERIG: PASS
+=== SCENES ===
+  ok   only ?scene=dock | apron wakes it (no scene: no path taken)
+18 checks, 0 failed
+GATE SCENES: PASS
+=== BUILT ===
+  the working tree's outputs = the fresh build (7 files)
+  HEAD cf07973430's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+CHARS     PASS     0.6 s
+COMMITHYGIENE PASS     0.9 s
+SIMWORKER PASS    91.1 s
+PAGERIG   PASS     5.1 s
+SCENES    PASS     0.0 s
+BUILT     PASS     2.8 s
+total            100.5 s
+wall              91.1 s  (jobs 2)
+
+BATTERY: PASS
+[exit 0] ref claude/planes-ws258-dock cf0797343

@@ -1,0 +1,29 @@
+=== CHARS ===
+PASS 8 ch01 stands 1.73 m (1.6-1.9)
+PASS 8 ch20 stands 1.77 m (1.6-1.9)
+GATE CHARS: PASS
+=== COMMITHYGIENE ===
+note: 0 commit(s) since origin/master (merge-base f321ce05a)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+[run_gates] 3/4 jobs done · running SIMWORKER 30 s
+[run_gates] 3/4 jobs done · running SIMWORKER 60 s
+=== SIMWORKER ===
+
+52 checks, 0 failed, 85.5 s
+GATE SIMWORKER: PASS
+=== PAGERIG ===
+  ok   4j a frame never drawn: a MISS after 5 s, not a hang
+  (the page half runs by hand in a GPU slot: --gpu)
+GATE PAGERIG: PASS
+
+──────── summary ────────
+CHARS     PASS     0.4 s
+COMMITHYGIENE PASS     0.7 s
+SIMWORKER PASS    85.8 s
+PAGERIG   PASS     5.1 s
+total             92.0 s
+wall              85.8 s  (jobs 2)
+
+BATTERY: PASS
+[exit 0] ref origin/master f321ce05a
