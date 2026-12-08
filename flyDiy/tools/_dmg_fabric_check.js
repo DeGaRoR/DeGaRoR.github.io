@@ -41,7 +41,12 @@ const BUILDS = ['cub', 'jodel', 'metal', 'floats', 'twinFloats'];
 // drawing) - so section 5 still guards that the ties change nothing when off; only its reference moved.
 // Was: cub-t25 on/off 6c8a933ccd97/c4b54a686043, cub-t0 0503144b2625/9b507be9c5c5, metal-t25 174ca146f36c/c67a2e50d137,
 // metal-t0 14bdcf12d3b7/d620f807b296.
-const BASE = { 'cub-t25-on': '3980ffef0633', 'cub-t25-off': '5cf495852b9a', 'cub-t0-on': '5c79c5f643b4', 'cub-t0-off': 'aaa8a6439dc3', 'metal-t25-on': 'd6723680defb', 'metal-t25-off': 'aea50092b484', 'metal-t0-on': '390b95d024b3', 'metal-t0-off': '97c68a72f870' };
+// RE-PINNED AGAIN, the METAL's 4 only (8 Dec 2026, * Deform; Assist's batch 99-110, built 1fd9dfb24): dmg-determinism-1
+// (hotfix 104) put the castoring wheel's swivel rate (30_solver, WS-076: V dt / trail . sin e) on CORE_MATH.sin - the
+// last bits of a sine, by design (GATE DMGDETERMINISM). The 172 runs it: set 4 m up at 30 m/s it meets the GROUND on its
+// nose leg before the trunk (GATE DMGWRECK's trunk-0, 8 Dec); the Cub meets the trunk in the air and its rows stand.
+// Was: metal-t25 on/off d6723680defb/aea50092b484, metal-t0 390b95d024b3/97c68a72f870.
+const BASE = { 'cub-t25-on': '3980ffef0633', 'cub-t25-off': '5cf495852b9a', 'cub-t0-on': '5c79c5f643b4', 'cub-t0-off': 'aaa8a6439dc3', 'metal-t25-on': 'afc6683be9f2', 'metal-t25-off': '57c94f341794', 'metal-t0-on': '5a88b36e2779', 'metal-t0-off': '16863cc26460' };
 const CRASH = [['cub', 'trunk25'], ['cub', 'trunk0'], ['jodel', 'trunk25'], ['metal', 'trunk0']];
 const KIND = { cub: 'fabric', jodel: 'fabric', metal: 'sheet', floats: 'sheet', twinFloats: 'fabric' };
 
