@@ -112,3 +112,38 @@ wall               6.7 s  (jobs 2)
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-08T19:26:35Z
+===== CMD 6/9 2026-12-08T19:26:37Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=MONOWHEEL
+[run_gates] 0/1 jobs done · running MONOWHEEL 30 s
+[run_gates] 0/1 jobs done · running MONOWHEEL 60 s
+[run_gates] 0/1 jobs done · running MONOWHEEL 90 s
+[run_gates] 0/1 jobs done · running MONOWHEEL 120 s
+[run_gates] 0/1 jobs done · running MONOWHEEL 150 s
+[run_gates] 0/1 jobs done · running MONOWHEEL 180 s
+[run_gates] 0/1 jobs done · running MONOWHEEL 210 s
+[run_gates] 0/1 jobs done · running MONOWHEEL 240 s
+[run_gates] 0/1 jobs done · running MONOWHEEL 270 s
+[run_gates] 0/1 jobs done · running MONOWHEEL 300 s
+[run_gates] 0/1 jobs done · running MONOWHEEL 330 s
+[run_gates] 0/1 jobs done · running MONOWHEEL 360 s
+[run_gates] 0/1 jobs done · running MONOWHEEL 390 s
+[run_gates] 0/1 jobs done · running MONOWHEEL 420 s
+[run_gates] 0/1 jobs done · running MONOWHEEL 450 s
+[run_gates] 0/1 jobs done · running MONOWHEEL 480 s
+[run_gates] 0/1 jobs done · running MONOWHEEL 510 s
+[run_gates] 0/1 jobs done · running MONOWHEEL 541 s
+[run_gates] 0/1 jobs done · running MONOWHEEL 571 s
+[run_gates] 0/1 jobs done · running MONOWHEEL 601 s
+[run_gates] 0/1 jobs done · running MONOWHEEL 631 s
+[run_gates] 0/1 jobs done · running MONOWHEEL 661 s
+=== MONOWHEEL ===
+  ok   F leaving the single wheel for a pair brings the pair's half track back (0 -> 0.86), a pair keeps its own
+(676 s)
+GATE MONOWHEEL: PASS
+
+──────── summary ────────
+MONOWHEEL PASS   677.7 s
+total            677.7 s
+wall             677.7 s  (jobs 2)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-08T19:37:55Z
