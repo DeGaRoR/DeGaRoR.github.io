@@ -14184,20 +14184,19 @@
       return;
     }
     if (SCN.phase === 2) {
-      // a few frames for the drawn group to follow the placement, then the door is read where it is drawn
-      if (++SCN.waitN < 12) return;
+      // a few frames for the drawn group to follow the placement, then the door is read where it is drawn. The mooring is
+      // held HERE only (put back, positions, no velocity, past 10 cm), before anyone walks: a put-back once the aeroplane
+      // rests against the float teleported it into the contact it was resting on (the 8 Dec draft: the floatplane broke up)
+      if (++SCN.waitN === 6 && SCN.moor && sim) {
+        const c = sim.cgPos(), m = SCN.moor;
+        if (Math.hypot(c[0] - m.at[0], c[2] - m.at[2]) > 0.10) scenePlace({ at: [m.at[0], null, m.at[2]], zeroV: true });
+      }
+      if (SCN.waitN < 12) return;
       SCN.phase = 3;
       sceneDress();
       return;
     }
-    if (SCN.phase === 3) {
-      SCN.walkT += dt;
-      // the mooring: a breath of wind or the float's fenders walk it off - put back (positions, no velocity) past 10 cm
-      if (SCN.moor && sim && (SCN.waitN = (SCN.waitN | 0) + 1) % 30 === 0) {
-        const c = sim.cgPos(), m = SCN.moor;
-        if (Math.hypot(c[0] - m.at[0], c[2] - m.at[2]) > 0.10) scenePlace({ at: [m.at[0], null, m.at[2]], zeroV: true });
-      }
-    }
+    if (SCN.phase === 3) SCN.walkT += dt;
   }
   // MOOR: engine off, turned along the float (the door side to the float), then moved abreast moorX with its hull or
   // floats `clear` off the open flank (the drawn nodes' reach toward the float, measured after the turn)
@@ -14275,7 +14274,10 @@
   }
   // the walkers' clock: held at &freeze=N seconds into the walk
   const sceneCrowdDt = dt => (SCN.phase === 3 && SCN.freeze != null && SCN.walkT >= SCN.freeze) ? 0 : dt;
+  // (the rig's read: `drift` is the CG's horizontal distance from the mooring now, `up` the aeroplane's up axis - upright 1)
   window.FLYDIY_SCENE = () => ({ kind: SCN.kind, phase: SCN.phase, walkT: SCN.walkT, freeze: SCN.freeze, moor: SCN.moor,
+    drift: (() => { try { const c = sim.cgPos(), m = SCN.moor; return m ? Math.hypot(c[0] - m.at[0], c[2] - m.at[2]) : null; } catch (e) { return null; } })(),
+    up: (() => { try { return sim.axes()[1][1]; } catch (e) { return null; } })(),
     props: SCN.props.map(g => g.name), door: (() => { try { return sceneDoor(); } catch (e) { return null; } })(),
     dock: { site: scDock.site, toW: (lx, lz) => scToW(lx, lz) } });
   // G2404 (SEATS-OUT) -> G2715 (CREW-SEATS): the chairs the accepted load took out are the crew layer's to leave out
