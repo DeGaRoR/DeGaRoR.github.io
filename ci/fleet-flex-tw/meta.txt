@@ -1,0 +1,10 @@
+job: fleet-flex-tw
+ref: claude/planes-flex-tw
+sha: 636546a40fa1c93babfededac814da113a9e8b38
+start: 2026-12-08T17:52:32Z
+nproc: 4
+node: v22.23.5
+cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=FLEX,COMMITHYGIENE
+exit: 0
+end: 2026-12-08T17:59:48Z
+out: claude/ci-results-fleet-flex-tw (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

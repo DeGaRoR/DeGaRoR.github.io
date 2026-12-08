@@ -1,0 +1,39 @@
+[run_gates] 0/4 jobs done · running FLEX/0 30 s, FLEX/1 30 s
+[run_gates] 0/4 jobs done · running FLEX/0 60 s, FLEX/1 60 s
+[run_gates] 0/4 jobs done · running FLEX/0 90 s, FLEX/1 90 s
+[run_gates] 0/4 jobs done · running FLEX/0 120 s, FLEX/1 120 s
+[run_gates] 0/4 jobs done · running FLEX/0 150 s, FLEX/1 150 s
+[run_gates] 0/4 jobs done · running FLEX/0 180 s, FLEX/1 180 s
+[run_gates] 1/4 jobs done · running FLEX/0 210 s, FLEX/2 24 s
+[run_gates] 1/4 jobs done · running FLEX/0 240 s, FLEX/2 54 s
+=== COMMITHYGIENE ===
+note: 1 commit(s) since origin/master (merge-base b360116ba)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+[run_gates] 3/4 jobs done · running FLEX/2 84 s
+[run_gates] 3/4 jobs done · running FLEX/2 114 s
+[run_gates] 3/4 jobs done · running FLEX/2 144 s
+[run_gates] 3/4 jobs done · running FLEX/2 174 s
+[run_gates] 3/4 jobs done · running FLEX/2 204 s
+[run_gates] 3/4 jobs done · running FLEX/2 234 s
+=== FLEX ===
+--- shard 0/3 (255.2 s) ---
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+--- shard 1/3 (186.2 s) ---
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+--- shard 2/3 (241.3 s) ---
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+
+──────── summary ────────
+COMMITHYGIENE PASS     0.6 s
+FLEX      PASS   255.2 s  [3 shards]
+total            255.8 s
+wall             427.5 s  (jobs 2)
+
+BATTERY: PASS
