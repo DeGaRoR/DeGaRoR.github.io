@@ -655,6 +655,9 @@ function islandGround() {
   const IN = require(path.join(TOOLS, 'island_node.js'));
   return (IGROUND = IN.islandWorld('jolene', { premises: fs.readFileSync(path.join(TOOLS, 'fixtures', 'island_jolene.json'), 'utf8') }));
 }
+// (row 7) a Cub's nominal feet in its seat frame (the mains +-0.9 m, the tailwheel 4.9 m aft) and the ground a plane parks on
+const CUB_FEET = [[0.3, 0.9], [0.3, -0.9], [-4.6, 0]];
+const seatParks = S => !!S && Number.isFinite(S.a) && Number.isFinite(S.b) && Math.abs(S.a) <= 0.12 && Math.abs(S.b) <= 0.12;
 {
   const fx = path.join(TOOLS, 'fixtures', 'island_jolene.json');
   if (check(fs.existsSync(fx), '7 island_jolene.json exists')) {
@@ -676,10 +679,17 @@ function islandGround() {
       // not hold - the user's rule "a parked or braked plane on a slope stays put"). The island's composed ground, as the page
       if (flats.some(t => PG.inPoly(t.poly, ob.x, ob.z))) { check(true, '7 ' + ob.id + ' stands on a flatten'); continue; }
       const IW = islandGround();
-      const S = PK.seatOf([[0.3, 0.9], [0.3, -0.9], [-4.6, 0]], ob.x, ob.z, +ob.yaw || 0, IW.terrainH);
-      check(!!S && Math.abs(S.a) <= 0.12 && Math.abs(S.b) <= 0.12, '7 ' + ob.id + ' off a flatten seats on its wheels on ground of 12 % at most (along / across)',
+      const S = PK.seatOf(CUB_FEET, ob.x, ob.z, +ob.yaw || 0, IW.terrainH);
+      check(seatParks(S), '7 ' + ob.id + ' off a flatten seats on its wheels on ground of 12 % at most (along / across)',
         ob.x + ',' + ob.z + ': ' + (S ? (S.a * 100).toFixed(1) + ' % / ' + (S.b * 100).toFixed(1) + ' %' : 'no seat'));
     }
+    // NEGATIVE CONTROL (A0 8 Dec: the rule moved from "on a flatten" to "seated, 12 % at most" - it must still refuse): the
+    // same seat and the same test on planted ground - 13 % along the nose, 13 % across it, and ground with no height - each
+    // FAILS; 11 % both ways passes. (Row 13's own control: a seated plane floating 5 cm over its seat, or turned 1 deg off it.)
+    { const at = g => PK.seatOf(CUB_FEET, 0, 0, 0, g), sA = at((x, z) => 0.13 * x), sB = at((x, z) => 0.13 * z), sN = at(() => NaN), sOk = at((x, z) => 0.11 * x + 0.11 * z);
+      const pc = s => s ? (s.a * 100).toFixed(1) + ' / ' + (s.b * 100).toFixed(1) + ' %' : 'no seat';
+      check(!seatParks(sA) && !seatParks(sB) && !seatParks(sN) && seatParks(sOk), '7 NEGATIVE CONTROL: ground of 13 % along or across, or with no height, fails the seat test; 11 % both ways passes',
+        '13 % along ' + pc(sA) + ', 13 % across ' + pc(sB) + ', no height ' + pc(sN) + ', 11 % ' + pc(sOk)); }
     check(PG.issues(PG.normalise(rec)).length === 0, '7 the fixture has no issues', PG.issues(PG.normalise(rec))[0]);
   }
 }
@@ -862,14 +872,24 @@ async function fleetStood() {
   //  feet, or on a level seat, as before: the ground's / the water's height and the yaw alone)
   const seatQ = (yaw, Sd) => new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), yaw).multiply(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(-Sd.a, 1, -Sd.b).normalize()));
   let seated = 0;
-  const ok = P1.stand.every((p, i) => { const h = S.holders[i]; const wl = world.waterH(p.x, p.z), gnd = world.terrainH(p.x, p.z), wet = Number.isFinite(wl) && wl > gnd, y = wet ? wl : gnd;
+  const standOk = (p, h) => { const wl = world.waterH(p.x, p.z), gnd = world.terrainH(p.x, p.z), wet = Number.isFinite(wl) && wl > gnd, y = wet ? wl : gnd;
     const Sd = h.userData.seat, tilted = !wet && Sd && !(Math.abs(Sd.a) < 1e-4 && Math.abs(Sd.b) < 1e-4 && Math.abs(Sd.h0 - y) < 1e-4);
     const at = h.userData.fleetSlot === p.slot && h.userData.parkedKey === 'mine:' + p.slot && near(h.position.x, p.x, 1e-9) && near(h.position.z, p.z, 1e-9);
     if (!tilted) return at && near(h.position.y, y, 1e-9) && near(h.rotation.y, p.ry, 1e-9);
     seated++; const q = seatQ(p.ry, Sd);
     return at && near(h.position.y, Sd.h0, 1e-9) && Math.abs(Math.abs(q.dot(h.quaternion)) - 1) < 1e-9 && Sd.feet.every(f => { const c = Math.cos(p.ry), sn = Math.sin(p.ry), gx = p.x + f[0] * c + f[1] * sn, gz = p.z - f[0] * sn + f[1] * c;
-      return near(f[2], world.terrainH(gx, gz), 1e-9) && near(Sd.h0 + Sd.a * f[0] + Sd.b * f[1], f[2], 1e-6); }); });
+      return near(f[2], world.terrainH(gx, gz), 1e-9) && near(Sd.h0 + Sd.a * f[0] + Sd.b * f[1], f[2], 1e-6); }); };
+  const ok = P1.stand.every((p, i) => standOk(p, S.holders[i]));
   check(ok, '13 ...each at its spot: x, z, the yaw, on the ground (the water where it is higher) - seated on its wheels where the ground tilts', seated + ' of ' + P1.stand.length + ' seated');
+  // NEGATIVE CONTROL (A0 8 Dec): the same test refuses a plane that is NOT on its seat - one stood holder (a seated one when
+  // there is one) lifted 5 cm (floating), then turned 1 deg about its own up, each FAILS; put back, it passes
+  { const i = Math.max(0, P1.stand.findIndex((p, k) => { const Sd = S.holders[k].userData.seat; return Sd && (Math.abs(Sd.a) > 1e-4 || Math.abs(Sd.b) > 1e-4); }));
+    const p = P1.stand[i], h = S.holders[i], y0 = h.position.y, q0 = h.quaternion.clone(), wasSeated = !!(h.userData.seat && (Math.abs(h.userData.seat.a) > 1e-4 || Math.abs(h.userData.seat.b) > 1e-4));
+    h.position.y = y0 + 0.05; const fl = standOk(p, h); h.position.y = y0;
+    h.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI / 180)); h.rotation.setFromQuaternion(h.quaternion); const tu = standOk(p, h);
+    h.quaternion.copy(q0); h.rotation.setFromQuaternion(q0); const back = standOk(p, h);
+    check(!fl && !tu && back, '13 NEGATIVE CONTROL: a stood plane 5 cm over its seat (floating) fails, turned 1 deg off it fails, put back passes',
+      p.slot + (wasSeated ? ' (seated on a tilt)' : ' (level)') + ': floating ' + (fl ? 'PASSED' : 'fails') + ', turned ' + (tu ? 'PASSED' : 'fails') + ', back ' + (back ? 'passes' : 'FAILS')); }
   { let auto = 0, n = 0; g.traverse(o => { n++; if (o.matrixAutoUpdate) auto++; });
     check(auto === 0 && n > 7 && S.holders.every(h => { const e = h.matrixWorld.elements; return near(e[12], h.position.x, 1e-6) && near(e[14], h.position.z, 1e-6); }),
       '13 ...STATIC: every object of the fleet group frozen (matrixAutoUpdate off), its world matrices made (the holders at their spots)', auto + ' of ' + n + ' still auto'); }
