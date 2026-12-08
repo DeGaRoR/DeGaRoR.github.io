@@ -1,0 +1,7 @@
+FIN FAIL (GATE FIN: FAIL)
+    FAIL §10: cessna fin sheet folds over itself (5 faces, 0.0186 cage units^2)
+DMGPOD FAIL (GATE DMGPOD: FAIL)
+    FAIL gear up at 5 m/s: CRUSHED, its hangers folded and held by their tethers (16 kinked), the group holding, its freight at risk
+    FAIL gear up at 5 m/s: the record's words are the pod's, never "the landing gear broke" (belly pod torn off at its fittings - slid 3 m, worn 0.0 mm; its freight LOST with it)
+CONTRACTS FAIL (GATE CONTRACTS: FAIL (4 of 2629))
+    (no FAIL-prefixed rows; see run.log)

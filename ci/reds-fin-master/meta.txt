@@ -1,0 +1,12 @@
+note: ref=master resolved at start (sha: below). Run exactly as sent (it builds by run_gates' default; nothing committed). Put next in line (a ~1 min job), ahead of reds-derived-9b as asked.
+job: reds-fin-master
+ref: master
+sha: e27956091c2212da1f79941e8f102b6fca0821b2
+start: 2026-12-08T18:00:07Z
+nproc: 4
+node: v22.23.5
+NOTE: ref master is at e27956091, not the expected f3b86e723; ran the live ref.
+cmd: cd flyDiy && node tools/run_gates.js --only=FIN,DMGPOD,CONTRACTS --jobs=1
+exit: 1
+end: 2026-12-08T18:01:52Z
+out: claude/ci-results-reds-fin-master (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
