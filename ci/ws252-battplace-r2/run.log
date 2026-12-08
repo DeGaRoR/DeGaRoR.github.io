@@ -1,0 +1,113 @@
+##### step 1/6: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=BATTPLACE
+=== BATTPLACE ===
+== 1. absent is master, to the bit ==
+  ok    the reference core: this core with the feature taken out
+  ok    Cub: the resolved spec's JSON is the reference's
+  ok    Cub: every node's mass and place, and the CG, to the bit - 97 nodes, 477.7982 kg, CG x 0.667106
+  ok    Cub: a cleared row (null, a non-number) or a cleared key leaves no battPlace, the spec the unplaced one
+  ok    Cub: the rows clamped (st 0.85, y 0, x 1), nothing else kept - {"st":0.85,"y":0,"x":1}
+  ok    C172: the resolved spec's JSON is the reference's
+  ok    C172: every node's mass and place, and the CG, to the bit - 111 nodes, 995.6211 kg, CG x 0.682560
+  ok    C172: a cleared row (null, a non-number) or a cleared key leaves no battPlace, the spec the unplaced one
+  ok    C172: the rows clamped (st 0.85, y 0, x 1), nothing else kept - {"st":0.85,"y":0,"x":1}
+== 2. each row moves the billing as designed (the same airframe) ==
+  ok    Cub: a battery and a harness are billed
+  ok    Cub: the core's rings are the frame's (7 rings) - 0.000 0.990 2.304 2.981 3.658 4.336 5.013 | frame 0.000 0.990 2.304 2.981 3.658 4.336 5.013
+  ok    Cub: every ring station to the bit
+  ok    Cub ring 0, on the floor, centred: placed, the same lattice - ring 0 (engine bay)
+  ok    Cub ring 0, on the floor, centred: the ring is never the last (the tailpost's) - ring 0 of 7
+  ok    Cub ring 0, on the floor, centred: the starter cable follows the battery to the engine - harness 3.035 -> 3.035 kg (+0.000, want 0.000)
+  ok    Cub ring 0, on the floor, centred: the masses move only where billed (the ring's four nodes by y and x) - worst 0.00e+0 kg
+  ok    Cub ring 0, on the floor, centred: the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6671 -> 0.6671 m (0.0 mm, want 0.0), m_b 7 kg at 0.000 m, M 477.80 kg
+  ok    Cub ring 0, on the floor, centred: the frame's record (parts.battAt) is the core's billed centre - [0.000, 0.000, 0.000]
+  ok    Cub ring 0, at the deck, right: placed, the same lattice - ring 0 (engine bay)
+  ok    Cub ring 0, at the deck, right: the ring is never the last (the tailpost's) - ring 0 of 7
+  ok    Cub ring 0, at the deck, right: the starter cable follows the battery to the engine - harness 3.035 -> 3.035 kg (+0.000, want 0.000)
+  ok    Cub ring 0, at the deck, right: the masses move only where billed (the ring's four nodes by y and x) - worst 0.00e+0 kg
+  ok    Cub ring 0, at the deck, right: the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6671 -> 0.6671 m (0.0 mm, want 0.0), m_b 7 kg at 0.000 m, M 477.80 kg
+  ok    Cub ring 0, at the deck, right: the frame's record (parts.battAt) is the core's billed centre - [0.000, 0.924, 0.342]
+  ok    Cub mid fuselage, half up, left: placed, the same lattice - ring 2 (behind the seats)
+  ok    Cub mid fuselage, half up, left: the ring is never the last (the tailpost's) - ring 2 of 7
+  ok    Cub mid fuselage, half up, left: the starter cable follows the battery to the engine - harness 3.035 -> 5.475 kg (+2.440, want 2.439)
+  ok    Cub mid fuselage, half up, left: the masses move only where billed (the ring's four nodes by y and x) - worst 1.33e-15 kg at S2BL
+  ok    Cub mid fuselage, half up, left: the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6671 -> 0.6973 m (30.2 mm, want 30.2), m_b 7 kg at 2.304 m, M 480.24 kg
+  ok    Cub mid fuselage, half up, left: the frame's record (parts.battAt) is the core's billed centre - [2.304, 0.635, -0.225]
+  ok    Cub the last allowed station (0.85): placed, the same lattice - ring 5 (aft fuselage)
+  ok    Cub the last allowed station (0.85): the ring is never the last (the tailpost's) - ring 5 of 7
+  ok    Cub the last allowed station (0.85): the starter cable follows the battery to the engine - harness 3.035 -> 7.618 kg (+4.583, want 4.583)
+  ok    Cub the last allowed station (0.85): the masses move only where billed (the ring's four nodes by y and x) - worst 8.88e-16 kg at S0TL
+  ok    Cub the last allowed station (0.85): the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6671 -> 0.7237 m (56.6 mm, want 56.6), m_b 7 kg at 4.336 m, M 482.38 kg
+  ok    Cub the last allowed station (0.85): the frame's record (parts.battAt) is the core's billed centre - [4.336, 0.475, 0.000]
+  ok    Cub the last allowed station, high, right: placed, the same lattice - ring 5 (aft fuselage)
+  ok    Cub the last allowed station, high, right: the ring is never the last (the tailpost's) - ring 5 of 7
+  ok    Cub the last allowed station, high, right: the starter cable follows the battery to the engine - harness 3.035 -> 7.618 kg (+4.583, want 4.583)
+  ok    Cub the last allowed station, high, right: the masses move only where billed (the ring's four nodes by y and x) - worst 8.88e-16 kg at S0TL
+  ok    Cub the last allowed station, high, right: the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6671 -> 0.7237 m (56.6 mm, want 56.6), m_b 7 kg at 4.336 m, M 482.38 kg
+  ok    Cub the last allowed station, high, right: the frame's record (parts.battAt) is the core's billed centre - [4.336, 0.891, 0.048]
+  ok    Cub: the unplaced build carries no battAt record
+  ok    C172: a battery and a harness are billed
+  ok    C172: the core's rings are the frame's (7 rings) - 0.000 0.954 1.848 2.824 3.800 4.775 5.751 | frame 0.000 0.954 1.848 2.824 3.800 4.775 5.751
+  ok    C172: every ring station to the bit
+  ok    C172 ring 0, on the floor, centred: placed, the same lattice - ring 0 (engine bay)
+  ok    C172 ring 0, on the floor, centred: the ring is never the last (the tailpost's) - ring 0 of 7
+  ok    C172 ring 0, on the floor, centred: the starter cable follows the battery to the engine - harness 3.869 -> 3.869 kg (+0.000, want 0.000)
+  ok    C172 ring 0, on the floor, centred: the masses move only where billed (the ring's four nodes by y and x) - worst 0.00e+0 kg
+  ok    C172 ring 0, on the floor, centred: the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6826 -> 0.6826 m (0.0 mm, want 0.0), m_b 7 kg at 0.000 m, M 995.62 kg
+  ok    C172 ring 0, on the floor, centred: the frame's record (parts.battAt) is the core's billed centre - [0.000, 0.000, 0.000]
+  ok    C172 ring 0, at the deck, right: placed, the same lattice - ring 0 (engine bay)
+  ok    C172 ring 0, at the deck, right: the ring is never the last (the tailpost's) - ring 0 of 7
+  ok    C172 ring 0, at the deck, right: the starter cable follows the battery to the engine - harness 3.869 -> 3.869 kg (+0.000, want 0.000)
+  ok    C172 ring 0, at the deck, right: the masses move only where billed (the ring's four nodes by y and x) - worst 1.78e-15 kg at S0TR
+  ok    C172 ring 0, at the deck, right: the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6826 -> 0.6826 m (0.0 mm, want 0.0), m_b 7 kg at 0.000 m, M 995.62 kg
+  ok    C172 ring 0, at the deck, right: the frame's record (parts.battAt) is the core's billed centre - [0.000, 1.115, 0.453]
+  ok    C172 mid fuselage, half up, left: placed, the same lattice - ring 3 (aft fuselage)
+  ok    C172 mid fuselage, half up, left: the ring is never the last (the tailpost's) - ring 3 of 7
+  ok    C172 mid fuselage, half up, left: the starter cable follows the battery to the engine - harness 3.869 -> 6.858 kg (+2.989, want 2.988)
+  ok    C172 mid fuselage, half up, left: the masses move only where billed (the ring's four nodes by y and x) - worst 6.66e-16 kg at S0TL
+  ok    C172 mid fuselage, half up, left: the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6826 -> 0.7003 m (17.7 mm, want 17.7), m_b 7 kg at 2.824 m, M 998.61 kg
+  ok    C172 mid fuselage, half up, left: the frame's record (parts.battAt) is the core's billed centre - [2.824, 0.518, -0.234]
+  ok    C172 the last allowed station (0.85): placed, the same lattice - ring 5 (aft fuselage)
+  ok    C172 the last allowed station (0.85): the ring is never the last (the tailpost's) - ring 5 of 7
+  ok    C172 the last allowed station (0.85): the starter cable follows the battery to the engine - harness 3.869 -> 8.917 kg (+5.048, want 5.048)
+  ok    C172 the last allowed station (0.85): the masses move only where billed (the ring's four nodes by y and x) - worst 2.66e-15 kg at S0TR
+  ok    C172 the last allowed station (0.85): the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6826 -> 0.7125 m (30.0 mm, want 30.0), m_b 7 kg at 4.775 m, M 1000.67 kg
+  ok    C172 the last allowed station (0.85): the frame's record (parts.battAt) is the core's billed centre - [4.775, 0.269, 0.000]
+  ok    C172 the last allowed station, high, right: placed, the same lattice - ring 5 (aft fuselage)
+  ok    C172 the last allowed station, high, right: the ring is never the last (the tailpost's) - ring 5 of 7
+  ok    C172 the last allowed station, high, right: the starter cable follows the battery to the engine - harness 3.869 -> 8.917 kg (+5.048, want 5.048)
+  ok    C172 the last allowed station, high, right: the masses move only where billed (the ring's four nodes by y and x) - worst 2.66e-15 kg at S0TR
+  ok    C172 the last allowed station, high, right: the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6826 -> 0.7125 m (30.0 mm, want 30.0), m_b 7 kg at 4.775 m, M 1000.67 kg
+  ok    C172 the last allowed station, high, right: the frame's record (parts.battAt) is the core's billed centre - [4.775, 0.751, 0.076]
+  ok    C172: the unplaced build carries no battAt record
+  REPORT Cub ring 0, on the floor, centred: ring 0 (engine bay, x 0.000 m) CG x 0.6671 -> 0.6671 (0.0 mm); starter feed 1.09 -> 1.09 m, starter cable 1.151 -> 1.151 kg installed; harness 3.035 -> 3.035 kg
+  REPORT Cub ring 0, at the deck, right: ring 0 (engine bay, x 0.000 m) CG x 0.6671 -> 0.6671 (0.0 mm); starter feed 1.09 -> 1.09 m, starter cable 1.151 -> 1.151 kg installed; harness 3.035 -> 3.035 kg
+  REPORT Cub mid fuselage, half up, left: ring 2 (behind the seats, x 2.304 m) CG x 0.6671 -> 0.6973 (30.2 mm); starter feed 1.09 -> 3.40 m, starter cable 1.151 -> 3.590 kg installed; harness 3.035 -> 5.475 kg
+  REPORT Cub the last allowed station (0.85): ring 5 (aft fuselage, x 4.336 m) CG x 0.6671 -> 0.7237 (56.6 mm); starter feed 1.09 -> 5.43 m, starter cable 1.151 -> 5.734 kg installed; harness 3.035 -> 7.618 kg
+  REPORT Cub the last allowed station, high, right: ring 5 (aft fuselage, x 4.336 m) CG x 0.6671 -> 0.7237 (56.6 mm); starter feed 1.09 -> 5.43 m, starter cable 1.151 -> 5.734 kg installed; harness 3.035 -> 7.618 kg
+  REPORT C172 ring 0, on the floor, centred: ring 0 (engine bay, x 0.000 m) CG x 0.6826 -> 0.6826 (0.0 mm); starter feed 1.30 -> 1.30 m, starter cable 1.373 -> 1.373 kg installed; harness 3.869 -> 3.869 kg
+  REPORT C172 ring 0, at the deck, right: ring 0 (engine bay, x 0.000 m) CG x 0.6826 -> 0.6826 (0.0 mm); starter feed 1.30 -> 1.30 m, starter cable 1.373 -> 1.373 kg installed; harness 3.869 -> 3.869 kg
+  REPORT C172 mid fuselage, half up, left: ring 3 (aft fuselage, x 2.824 m) CG x 0.6826 -> 0.7003 (17.7 mm); starter feed 1.30 -> 4.13 m, starter cable 1.373 -> 4.361 kg installed; harness 3.869 -> 6.858 kg
+  REPORT C172 the last allowed station (0.85): ring 5 (aft fuselage, x 4.775 m) CG x 0.6826 -> 0.7125 (30.0 mm); starter feed 1.30 -> 6.08 m, starter cable 1.373 -> 6.420 kg installed; harness 3.869 -> 8.917 kg
+  REPORT C172 the last allowed station, high, right: ring 5 (aft fuselage, x 4.775 m) CG x 0.6826 -> 0.7125 (30.0 mm); starter feed 1.30 -> 6.08 m, starter cable 1.373 -> 6.420 kg installed; harness 3.869 -> 8.917 kg
+== 3-4. the drawn box is where it is billed, inside its ring (the headless cage, the join re-run) ==
+  ok    C172 on the plate (ring 0) {"st":0,"y":0.45,"x":0.3}: billed and drawn, the record read
+  ok    C172 on the plate (ring 0) {"st":0,"y":0.45,"x":0.3}: drawn on the billed ring (plate, ring 0) - 0 aft case(s) in the scene
+  FAIL  C172 on the plate (ring 0) {"st":0,"y":0.45,"x":0.3}: the drawn battBox's centre is within 2 cm of the billed one - across the section 0.0 cm, fore/aft 37.2 cm (half its depth 3.9 cm); drawn [-0.372, 0.502, 0.136], billed [0.000, 0.502, 0.136]
+  ok    C172 on an aft ring {"st":0.45,"y":0.3,"x":-0.4}: billed and drawn, the record read
+  ok    C172 on an aft ring {"st":0.45,"y":0.3,"x":-0.4}: drawn on the billed ring (ring, ring 3) - 1 aft case(s) in the scene
+  ok    C172 on an aft ring {"st":0.45,"y":0.3,"x":-0.4}: the drawn battBox's centre is within 2 cm of the billed one - across the section 0.0 cm, fore/aft 0.0 cm (half its depth 4.0 cm); drawn [2.824, 0.339, -0.156], billed [2.824, 0.339, -0.156]
+  ok    C172 on an aft ring {"st":0.45,"y":0.3,"x":-0.4}: the box stays inside its ring's section - y 0.255..0.423 in 0.071..0.965, z -0.245..-0.067 in +-0.390
+  ok    Cub on an aft ring {"st":0.4,"y":0.5,"x":0.4}: billed and drawn, the record read
+  ok    Cub on an aft ring {"st":0.4,"y":0.5,"x":0.4}: drawn on the billed ring (ring, ring 2) - 1 aft case(s) in the scene
+  ok    Cub on an aft ring {"st":0.4,"y":0.5,"x":0.4}: the drawn battBox's centre is within 2 cm of the billed one - across the section 0.0 cm, fore/aft 0.0 cm (half its depth 4.0 cm); drawn [2.304, 0.635, 0.150], billed [2.304, 0.635, 0.150]
+  ok    Cub on an aft ring {"st":0.4,"y":0.5,"x":0.4}: the box stays inside its ring's section - y 0.551..0.719 in 0.185..1.085, z 0.061..0.239 in +-0.375
+GATE BATTPLACE: FAIL (1: C172 on the plate (ring 0) {"st":0,"y":0.45,"x":0.3}: the drawn battBox's centre is within 2 cm of the billed one)
+(exit code 1)
+
+──────── summary ────────
+BATTPLACE FAIL    21.8 s
+total             21.8 s
+wall              21.8 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+##### step 1 exit: 1
