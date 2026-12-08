@@ -1081,7 +1081,8 @@ try {
     let rows = byName();
     const badge = r => (r && r.place ? r.place.text : null);
     if (!rows.Cub || !rows.Jodel || !rows.Twin) throw new Error('the Fleet did not list the three saved aeroplanes: ' + Object.keys(rows).join(','));
-    if (badge(rows.Cub) !== 'in HOME' || badge(rows.Jodel) !== 'out at ' + other.id || !/^away at /.test(badge(rows.Twin) || ''))
+    // (WS-232: the Fleet's badges are PL.place's words above - the names, never 'in HOME' / 'out at <id>')
+    if (badge(rows.Cub) !== 'in the medium hangar at ' + nmOf('HOME') || badge(rows.Jodel) !== 'out at ' + other.name || !/^away at /.test(badge(rows.Twin) || ''))
       throw new Error(`the Fleet's place badges: ${badge(rows.Cub)} / ${badge(rows.Jodel)} / ${badge(rows.Twin)}`);
     if (rows.Cub.away || !rows.Jodel.away || !rows.Twin.away)
       throw new Error(`the Fleet greys the wrong rows: Cub ${rows.Cub.away}, Jodel ${rows.Jodel.away}, Twin ${rows.Twin.away}`);
@@ -1102,7 +1103,7 @@ try {
     if (PL.rollFrom() !== 'HOME') throw new Error('back in the sandbox, the roll-out is not HOME: ' + PL.rollFrom());
     if (R.baseRow('garage').kind !== 'line') throw new Error('back to one hangar, the base row is not a line again');
     console.log(`PREM-S2: the sandbox's base line "${rowR.labels[0]}"; two hangars -> a select (${rowG.options.join(', ')}), picking moves the garage; ` +
-      `the Fleet: ${badge(rows.Cub)} / out at ${other.id} (greyed) / away -> brought home (${pt2.text}); "fly from there" moved the garage to ${other.id}`);
+      `the Fleet: ${badge(rows.Cub)} / out at ${other.name} (greyed) / away -> brought home (${pt2.text}); "fly from there" moved the garage to ${other.id}`);
   }
   storageChecks();   // G2690 HANGAR-STORAGE
   // PRICE-CAL: THE FLEET CARD'S SELL (garage.js renderFleet): a career's airframe carries Sell at its used-market price
