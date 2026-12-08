@@ -523,3 +523,99 @@ wall             745.6 s  (jobs 3)
 
 BATTERY: FAIL — never deliver red.
 ===== EXIT 1 2026-12-08T10:21:58Z
+===== CMD 3/4 2026-12-08T10:22:01Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=$(($(nproc)-1)) --only=SKISARDENT,JOINPARITY
+[run_gates] 0/2 jobs done · running SKISARDENT 30 s, JOINPARITY 30 s
+[run_gates] 0/2 jobs done · running SKISARDENT 60 s, JOINPARITY 60 s
+[run_gates] 0/2 jobs done · running SKISARDENT 90 s, JOINPARITY 90 s
+[run_gates] 0/2 jobs done · running SKISARDENT 120 s, JOINPARITY 120 s
+[run_gates] 0/2 jobs done · running SKISARDENT 150 s, JOINPARITY 150 s
+[run_gates] 0/2 jobs done · running SKISARDENT 180 s, JOINPARITY 180 s
+[run_gates] 1/2 jobs done · running SKISARDENT 210 s
+[run_gates] 1/2 jobs done · running SKISARDENT 240 s
+[run_gates] 1/2 jobs done · running SKISARDENT 270 s
+[run_gates] 1/2 jobs done · running SKISARDENT 300 s
+[run_gates] 1/2 jobs done · running SKISARDENT 330 s
+[run_gates] 1/2 jobs done · running SKISARDENT 360 s
+[run_gates] 1/2 jobs done · running SKISARDENT 390 s
+[run_gates] 1/2 jobs done · running SKISARDENT 420 s
+[run_gates] 1/2 jobs done · running SKISARDENT 450 s
+[run_gates] 1/2 jobs done · running SKISARDENT 480 s
+[run_gates] 1/2 jobs done · running SKISARDENT 510 s
+[run_gates] 1/2 jobs done · running SKISARDENT 540 s
+[run_gates] 1/2 jobs done · running SKISARDENT 571 s
+[run_gates] 1/2 jobs done · running SKISARDENT 601 s
+[run_gates] 1/2 jobs done · running SKISARDENT 631 s
+[run_gates] 1/2 jobs done · running SKISARDENT 661 s
+[run_gates] 1/2 jobs done · running SKISARDENT 691 s
+[run_gates] 1/2 jobs done · running SKISARDENT 721 s
+[run_gates] 1/2 jobs done · running SKISARDENT 751 s
+[run_gates] 1/2 jobs done · running SKISARDENT 781 s
+[run_gates] 1/2 jobs done · running SKISARDENT 811 s
+[run_gates] 1/2 jobs done · running SKISARDENT 841 s
+[run_gates] 1/2 jobs done · running SKISARDENT 871 s
+[run_gates] 1/2 jobs done · running SKISARDENT 901 s
+[run_gates] 1/2 jobs done · running SKISARDENT 931 s
+[run_gates] 1/2 jobs done · running SKISARDENT 961 s
+[run_gates] 1/2 jobs done · running SKISARDENT 991 s
+=== SKISARDENT ===
+the stand faces the take-off within 0.0 deg: the take-offs FROM THE STAND (taxi, the turn onto the strip, the roll)
+GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
+  {"case":"skis_powder","leg":"land","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"STOPPED","t":800.9,"maxSkiSinkCm":19.3,"maxSoftZcm":19.3,"skiPos":[1,1],"landing":{"run":90,"sink":-1.32,"V":22,"offCentre":0,"pastAim":14,"k":1,"three":true,"onStrip":true,"tdIn":27,"stopLeft":93},"stopLeft":35,"wallS":987}
+  {"case":"skis_powder","leg":"to","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":49.6,"maxSkiSinkCm":18.8,"maxSoftZcm":18.8,"skiPos":[0.98],"roll":62,"vLiftoff":25.2,"tRoll":21.1,"holdSlide":0.1,"to15m":252,"stripLeftAtLiftoff":119,"wallS":189}
+  {"case":"skis_packed","leg":"land","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":{"t":800.92,"ph":"ROLLOUT","V":7.08,"tail":{"s":193.9,"off":3.2,"clr":0.4,"ground":1053.6},"cg":{"s":200.4,"off":3.9},"reason":null},"damage":{"yields":7210,"breaks":20,"over":true,"reason":"a fus member broke"},"phase":"ROLLOUT","t":806.8,"maxSkiSinkCm":0.9,"maxSoftZcm":0.9,"skiPos":[1],"landing":null,"stopLeft":null,"wallS":985}
+  {"case":"skis_packed","leg":"to","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":46.5,"maxSkiSinkCm":0.6,"maxSoftZcm":0.6,"skiPos":[0.98],"roll":76,"vLiftoff":28.2,"tRoll":22.1,"holdSlide":0.5,"to15m":245,"stripLeftAtLiftoff":105,"wallS":180}
+  ok   POWDER, LANDING uphill: the skis down at the touchdown (1,1), 27 m in at 22 m/s, run 90 m, stopped with 35 m left, no damage
+  ok   ...the skis in powder: a 19.3 cm rut (the fresh top's decimetres, not the layer's bottom)
+  ok   POWDER, TAKE-OFF downhill: off in 62 m (119 m of the strip left), 15 m over the lift-off point at 252 m, no damage
+  ok   PACKED, TAKE-OFF: off in 76 m (105 m left), no damage
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 7210 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+GATE SKISARDENT: FAIL (1)
+(exit code 1)
+=== JOINPARITY ===
+== 1. node's load path against the page's own spec (tools/fixtures/join_parity_page.json) ==
+PASS the page capture holds every validated build (cub, jodel, metal, floats, twinFloats, petrel)
+     (the load chain's files changed since the capture of 2026-11-22T03:04:10.072Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+PASS Cub              node = page: n 97/97 nb 404/404 mass 477.299/477.299 kg, worst 0.00e+0
+PASS Jodel            node = page: n 115/115 nb 502/502 mass 469.732/469.732 kg, worst 2.22e-16
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.613/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484924056771908 vs 8.477218907026227
+PASS Cessna floats    the float station (the page's CG handshake, declared): x 1.22720 / page 1.22720, y -1.09042 / page -1.09042 (within 5 mm)
+PASS Cessna floats    node = page: n 134/134 nb 543/543 mass 951.334/951.334 kg, worst 1.88e-16
+PASS twin floatplane  the float station (the page's CG handshake, declared): x 1.21968 / page 1.21939, y -0.45508 / page -0.45884 (within 5 mm)
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+PASS Super Petrel     node = page: n 184/184 nb 845/845 mass 584.188/584.188 kg, worst 1.83e-15
+== 2. the file as written is NOT the game's aeroplane (the pre-G1985 loaders) ==
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+PASS Cub: the nose tank's nodes as written 0.924 m over the firewall's foot, in the game 0.924; 476.14 kg as written (box), 477.30 in the game (deck, the tank 45 L)
+== 3. the chain is a pure function of its inputs ==
+PASS metal Cessna: two fresh computations and the cache agree to the byte
+PASS Cub: two fresh computations and the cache agree to the byte
+== 4. the game's spec saved and opened again (question 4) ==
+PASS Cub              save -> open: n 97/97 nb 404/404 mass 477.299/477.299 kg, worst 0.00e+0, engines[0].x -0.8920 carried
+PASS Jodel            save -> open: n 115/115 nb 502/502 mass 469.732/469.732 kg, worst 0.00e+0, engines[0].x -0.9855 carried
+PASS metal Cessna     save -> open: n 117/117 nb 495/495 mass 1069.613/1069.613 kg, worst 0.00e+0, engines[0].x -0.6035 carried
+PASS Cessna floats    save -> open: n 134/134 nb 543/543 mass 951.334/951.334 kg, worst 0.00e+0, engines[0].x -1.1619 carried
+PASS twin floatplane  save -> open: n 123/123 nb 500/500 mass 474.573/474.573 kg, worst 0.00e+0
+PASS Super Petrel     save -> open: n 184/184 nb 845/845 mass 584.188/584.188 kg, worst 0.00e+0
+== 5. every loader of a validated build goes through tools/_load_build.js ==
+PASS the legacy list only shrinks: 19 of at most 19, every one still raw (owner Deform)
+PASS the incoming list only shrinks: 5 of at most 5
+  OPEN pod_still.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN pod_trials.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _pod_check.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _pod_fly.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _radialdiv_check.js reads a validated build raw [owner RADIAL-DIVERGE, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+FAIL no tool flies a validated build raw: _beta_check.js, _garagetaps_check.js, _muddeposit_check.js, _precise_check.js, _qscut_check.js, _tutorlock_check.js, _unify_check.js, large_hangar_shot.js, large_hangar_store_shot.js
+PASS pilot_trace.js loads saved builds through tools/_load_build.js
+PASS _treecrash_lib.js loads saved builds through tools/_load_build.js
+PASS _tour_lib.js loads saved builds through tools/_load_build.js
+GATE JOINPARITY: 4 FAIL
+(exit code 1)
+
+──────── summary ────────
+SKISARDENT FAIL  1013.2 s
+JOINPARITY FAIL   196.0 s
+total           1209.2 s
+wall            1013.2 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-08T10:38:54Z
