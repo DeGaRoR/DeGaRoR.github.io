@@ -12,6 +12,15 @@ GATE STOL: FAIL
 === CMD 2026-12-08T14:22:07Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TAKEOFF ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
   FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
 GATE TAKEOFF: FAIL
+=== CMD 2026-12-08T14:33:19Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TAXICLEAR ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 6.33 m (billboard ob:tw_g_launch), driven 2.09 m (prop tw_s_summit/pilothut#bin_metal2))
+[spawn error] ETIMEDOUT after 1800000 ms
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.6, -7868.6) in TAXI, t 5 s), crashed false)
+GATE TAXICLEAR: FAIL (1)
+  FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: the altiport (280 m) too short for it from where it lines up - the take-off rejected, said, and stopped on the strip  (no rejection said | LINEUP>STOP>HOLD>ROLL>LIFTOFF, stopped -135.8 m along / -0.6 m across the strip (len 280))
+  FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: touched nothing  (0 node contacts, 0 trunk hits, crashed true)
+GATE TAXICLEAR: FAIL (2)
+GATE TAXICLEAR: PASS
 
 # parsed table (ID STATUS | first failing line)
 BRAKES PASS
@@ -19,6 +28,7 @@ BUILT PASS
 COMMITHYGIENE PASS
 STOL FAIL | FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: ls4 def
 TAKEOFF FAIL | FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+TAXICLEAR CUT (2/3 shards: FAIL (1) FAIL (2)) | FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 6.33 m (billboard ob:tw_g_launch), driven 2.09 m (prop tw_s_summit/pilothut#b || [spawn error] ETIMEDOUT after 1800000 ms
 BATTERY: PASS
 === CMD exit=0 2026-12-08T14:09:04Z
 BATTERY: PASS
@@ -27,4 +37,6 @@ BATTERY: PASS
 === CMD exit=0 2026-12-08T14:09:12Z
 BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-08T14:22:07Z
+BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-08T14:33:19Z
 BATTERY: FAIL — never deliver red.
