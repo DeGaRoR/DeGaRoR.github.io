@@ -1,0 +1,11 @@
+job: world-density-1-2
+ref: claude/world-density-1
+sha: 1b3c7537a491026add7b2bf7e85a76a29bf1f3a3
+start: 2026-12-08T12:35:13Z
+nproc: 4
+node: v22.23.5
+NOTE: ref claude/world-density-1 is at 1b3c7537a, not the expected 910cc6c90; ran the live ref.
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=$(($(nproc)-1)) --only=COVER,DMGSCAR,GREENGRASS,LAWN,ROCKMAP,FADES,LIGHT,WORLDRENDER,BUILT,COMMITHYGIENE
+out: claude/ci-results-world-density-1-2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
