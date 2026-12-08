@@ -1,0 +1,10 @@
+job: piers-fc-base2
+ref: 58785f053
+sha: 58785f0537d8fe886d4c30d72bf21ae9a1afa2cc
+start: 2026-12-08T11:38:18Z
+nproc: 4
+node: v22.23.5
+build: 0 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=FRAMECOST,LODS
+end: 2026-12-08T11:45:27Z
