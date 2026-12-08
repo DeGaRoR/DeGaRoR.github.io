@@ -64,3 +64,5 @@
   GATE PILOTS: PASS
 ## step 16/17: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=SIMWORKER   [exit 0]
   GATE SIMWORKER: PASS
+## step 17/17: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=GEAR   [exit 0]
+  GATE GEAR: PASS

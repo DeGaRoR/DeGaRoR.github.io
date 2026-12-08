@@ -38,3 +38,7 @@ cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build -
 step 15 exit: 0 14:58:04
 cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=SIMWORKER
 step 16 exit: 0 14:59:32
+cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=GEAR
+step 17 exit: 0 14:59:36
+exit: 1
+end: 2026-12-08T14:59:37Z
