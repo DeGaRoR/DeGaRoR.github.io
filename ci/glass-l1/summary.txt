@@ -1,2 +1,6 @@
 ## step 1/5: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=3 --only=LOAD   [exit 0]
   GATE LOAD: PASS
+## step 2/5: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=3 --only=DMGCOMPOSITE,DMGGLASS,LIGHTWING   [exit running]
+  NO VERDICT DMGCOMPOSITE (still running)
+  NO VERDICT DMGGLASS (still running)
+  NO VERDICT LIGHTWING (still running)
