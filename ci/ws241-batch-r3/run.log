@@ -572,3 +572,4 @@ wall             113.6 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 ===== EXIT 1 2026-12-08T08:08:59Z
+===== STOPPED 2026-12-08T08:10Z: WILGAGEAR was killed ~1 min in (no verdict); the sender asked for the rest on 5a368ab1f -> claude/ci-results-ws241-brakedraw-r4

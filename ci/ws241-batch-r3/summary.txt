@@ -191,3 +191,4 @@ BRAKEDRAW FAIL  FAIL  double discs on 8" (R 0.10): the rotor - a turned annulus 
     FAIL  double discs on 26" tundra (R 0.33): the brake's record (double, its port 0.50 R off the axle, inboard)
     FAIL  sailplane drum on 26" tundra (R 0.33): the brake's record (sail, its port 0.50 R off the axle, inboard)
     GATE BRAKEDRAW: FAIL (2)
+STOPPED after BRAKEDRAW: WILGAGEAR JOINPARITY CLIP GEAR RETRACT not run here; per the sender they run on 5a368ab1f, see claude/ci-results-ws241-brakedraw-r4
