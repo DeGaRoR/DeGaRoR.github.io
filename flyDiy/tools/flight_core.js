@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 03f77d1af61a9ee3
+// body-sha256: 97dda72e2eff6e54
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -20330,6 +20330,7 @@ function makeSim(def, world) {
 
   function reset(drop = 0) {
     PFO.netF = 0; PFO.mErr = 0;
+    if (BW) { BW.fill(0); BCm.fill(0); BH.fill(0); }   // WS-240: the wheels still, the brakes off and cold
     if (TWL) twReset();                              // G3800: the tail contact steered (or pinned) again, centred
     if (WB) HYDRO.wetReset(WB);                     // G1384.3: a fresh aeroplane is dry and whole
     dmgReset();                    // G1470: every member whole, every set undone (before G610's k restore below)
@@ -21278,6 +21279,9 @@ function makeSim(def, world) {
   // deepest sinkage, m) and out.softF (the compaction drag summed, N) exist only on a frame that met a soft layer
   const SOFT_MIN = 8;
   const SKW = new Float64Array(n), SKDIA = new Float64Array(n), SKA = new Float64Array(n);
+  // WS-240: THE BRAKED WHEELS (params.brake - a build with brakes chosen; null on every other, which brakes as it always
+  // did): per node the wheel's spin (rad/s), the brake's command after its line (0..1), its heat (K over the air)
+  const BRK = P_.brake || null, BW = BRK ? new Float64Array(n) : null, BCm = BRK ? new Float64Array(n) : null, BH = BRK ? new Float64Array(n) : null;
   const softMainCls = TYRE_.cls || (TYRE_.main === TYRE_CN.tundra ? 'tundra' : TYRE_.main === TYRE_CN.slim ? 'slim' : 'standard');
   let softLive = false;
   // SNOW-MUD FINISH: PER WHEEL - out.softW [main 0, main 1, tail 1, tail 2]: each wheel's sinkage this frame (m), the drawn
@@ -22134,7 +22138,43 @@ function makeSim(def, world) {
         const bkI = !isMain ? 0 : ctl.brakeD ? Math.max(0, Math.min(1, ctl.brake + (def.nodes[i].p[2] > 1e-6 ? 1 : def.nodes[i].p[2] < -1e-6 ? -1 : 0) * ctl.brakeD)) : ctl.brake;   // (MONOWHEEL: a centreline wheel has no side)
         // THE BRAKES' HOLD (GEN_BRAKES): a main's braking friction is the surface's or what its brake can hold at this load,
         // the lesser; no `brakeN` (every build without brakes chosen) is the surface's, the old line exactly
-        let muR = su[0] + (isMain ? bkI * (P_.brakeN ? Math.min(su[1], P_.brakeN / Math.max(Fn, 1)) : su[1]) : 0);
+        let muR, kB = 0, latK = 1, bLock = 0;
+        if (BRK && isMain) {
+          // WS-240: THE BRAKE IS A TORQUE ON A SPINNING WHEEL. The command through its line (a hand lever both wheels, no
+          // differential; a cable's dead band, its 0.7 and its lag), faded by the heat; the tyre's grip from its slip
+          // s = (u - w R) / u, linear to the surface's peak mu at s 0.12, falling to the slide past it; the wheel's spin
+          // I dw/dt = F R - T, solved IMPLICITLY in the linear grip (a light wheel is a stiff spring), so the hub torque
+          // reaches the ground as F = T / R until it asks more than the peak - then the wheel slows, locks and slides
+          const BA = GEN_BRAKE_ACT, Rw = def.nodes[i].r > 0.02 ? def.nodes[i].r : 0.2;
+          const c0 = BRK.hand ? ctl.brake : bkI, cmd = BRK.dead ? Math.max(0, (c0 - BRK.dead) / (1 - BRK.dead)) : c0;
+          BCm[i] += (cmd * BRK.k - BCm[i]) * Math.min(1, dt / BRK.tau);
+          const ht = BH[i], fade = ht <= BA.fadeAt ? 1 : Math.max(BA.fadeMin, 1 - (1 - BA.fadeMin) * (ht - BA.fadeAt) / (BA.fadeHot - BA.fadeAt));
+          const Tb = BRK.T * BCm[i] * fade, u = Math.abs(vr_);
+          if (u < 0.5) {
+            // the creep regime (and the parked hold): the old law, the brake's hold at the tyre its torque over the radius;
+            // the wheel rolls with the ground
+            muR = su[0] + Math.min(su[1], Tb / (Rw * Math.max(Fn, 1)));
+            BW[i] = u / Rw;
+          } else {
+            muR = su[0];
+            const muP = su[1], muS = muP * (muP >= BA.slideMuAt ? BA.slideHi : BA.slideLo), I = BRK.Iw;
+            const Cs = muP * Fn / (BA.sPeak * u);
+            let w = (BW[i] + dt / I * (Cs * u * Rw - Tb)) / (1 + dt * Cs * Rw * Rw / I), Fx;
+            if (w > 0 && (u - w * Rw) / u <= BA.sPeak) Fx = Cs * (u - w * Rw);
+            else {
+              // past the peak: the grip falls toward the slide as the wheel slows (explicit, bounded)
+              const sp = Math.max(BA.sPeak, Math.min(1, (u - Math.max(0, BW[i]) * Rw) / u));
+              Fx = Fn * (muP - (muP - muS) * (sp - BA.sPeak) / (1 - BA.sPeak));
+              w = BW[i] + dt / I * (Fx * Rw - Tb);
+            }
+            if (w * Rw > u) w = u / Rw;
+            if (w <= 0) { w = 0; bLock = muS * Fn; }        // LOCKED: the tyre slides, along its whole velocity (below)
+            BW[i] = w;
+            BH[i] += (Tb * w - (BA.coolK0 + BA.coolKV * u) * BH[i]) * dt / (BRK.mTh * BA.heatC);   // the brake's work, its cooling
+            if (bLock) { kB = bLock / Math.max(hyp2(vr_, vl), 0.2); latK = 0; }
+            else { kB = Math.max(0, Fx) / u; const gN = muP * Fn, q = gN > 1e-6 ? Math.min(1, Math.abs(Fx) / gN) : 0; latK = Math.sqrt(1 - q * q); }   // THE FRICTION ELLIPSE (a wheel bounced clear, Fn 0: no grip to share - 0/0 was NaN)
+          }
+        } else muR = su[0] + (isMain ? bkI * (P_.brakeN ? Math.min(su[1], P_.brakeN / Math.max(Fn, 1)) : su[1]) : 0);
         // SNOW-MUD: A SOFT LAYER (GROUND_SOFT, the codes past the hard ones) - the tyre sinks by its load over its footprint
         // and pays the trench it compacts (groundSinkWheel: Bekker's rigid wheel, the tyre flattening at its own pressure,
         // never deeper than the layer), added to the rolling coefficient as F / N. On every hard surface: this compare only
@@ -22168,7 +22208,7 @@ function makeSim(def, world) {
         // paved takeoff under a metre (it passes 0.5 m/s in the first
         // second); HOME remains bit-identical (muR == CRR there).
         const muRe = Math.abs(vr_) < 0.5 ? Math.max(muR, CRR) : muR;
-        const kR = Math.min(muRe * Fn / Math.max(Math.abs(vr_), 0.2), m[i]/dt);
+        const kR = Math.min(muRe * Fn / Math.max(Math.abs(vr_), 0.2) + kB, m[i]/dt);   // (WS-240: kB the braked tyre's, 0 without)
         // G1844 (DMG-TYRE): THE SIDE FORCE OF A ROLLING TYRE IS ITS SLIP ANGLE'S. It was Coulomb regularised at
         // 0.02 m/s at every speed: at 14 m/s a slip of 0.08 deg already took the full mu N, so every tyre was a
         // bang-bang switch - no cornering stiffness, no yaw damping proportional to the yaw rate, and the steered
@@ -22182,7 +22222,8 @@ function makeSim(def, world) {
         // fork's only, TWL.k: flown in series with the tyre (1/C_eff = 1/C_alpha + trail/k), a give of 0.06 rad at full grip
         // tightened the Jodel's taxi turn at 0.2 of rudder from 31.8 to 25.1 m (GATE DMGTYRE: x0.62 of the old law) and the
         // arc's breakout does not need it)
-        const kL = XWK[i] === 2 ? 0 : Math.min(su[2] * Fn / Math.max(Math.abs(vl), 0.02, Math.abs(vr_) * su[2] * (isTW ? iCnT : iCnM)), m[i]/dt);   // (LAZAIR: a castoring extra wheel takes no side force)
+        let kL = XWK[i] === 2 ? 0 : Math.min(su[2] * latK * Fn / Math.max(Math.abs(vl), 0.02, Math.abs(vr_) * su[2] * (isTW ? iCnT : iCnM)), m[i]/dt);   // (LAZAIR: a castoring extra wheel takes no side force)
+        if (bLock) kL = Math.min(bLock / Math.max(hyp2(vr_, vl), 0.2), m[i]/dt);   // (WS-240: a locked wheel slides along its velocity: no cornering)
         if (flat) {
         if (isTW && TWL) TWL.F[twQ] = kL * vl;                          // the side force (the fork's springs read it next substep)
         f[i3]   -= kR*vr_*hx + kL*vl*lx;
@@ -22609,7 +22650,8 @@ function makeSim(def, world) {
   // setNodeMass would have been invisible to every external reader (the
   // autopilot's taxi feedforward, the shakedown's weights). Same number as
   // ever for anything that never changes mass; nothing writes it.
-  const sim = { p, v, m, r, f, beams, n, ctl, out, get totalM() { return totalM; },   // f: the node forces of the last pass, readable (G461's NP decomposition)
+  const sim = { p, v, m, r, f, beams, n, ctl, out, get totalM() { return totalM; },
+    brakeState: () => BRK ? { w: BW, cmd: BCm, heat: BH } : null,   // WS-240: the braked wheels' spin, command, heat   // f: the node forces of the last pass, readable (G461's NP decomposition)
            // THE CLOCK, READABLE (G460, ruling ap): the wave the floats are pushed by is
            // waterH(x, z, simT) - the renderer draws the same wave at the same t
            get t() { return simT; },
@@ -40315,17 +40357,45 @@ const GEN_PRICES = {
 //   double  two calipers / a double-puck heavy-duty disc (Beringer, Grove class: the bush builds), past it
 const GEN_BRAKES = {
   drum:   { name: 'heel drum brakes',            perWheelN: 600,  kg: 2.4, price: 400,
-            note: 'cable or heel-operated drums in 6 in wheels: the J-3 and D.112 era' },
+            note: 'cable or heel-operated drums in 6 in wheels: the J-3 and D.112 era',
+            ctl: 'heel', torqueNm: 120, torqueSrc: 'INFERRED: the 600 N hold at a 0.20 m wheel (the J-3 8.00-4 class); no maker rating sourced' },
   disc:   { name: 'single-caliper discs',        perWheelN: 1400, kg: 3.6, price: 1300,
-            note: 'Cleveland 30-9 class, one caliper a wheel' },
+            note: 'Cleveland 30-9 class, one caliper a wheel',
+            ctl: 'toe', torqueNm: 250, torqueSrc: 'INFERRED: the 1400 N hold at a 0.18 m wheel (5.00-5); Cleveland 30-9 rating not yet sourced' },
   double: { name: 'double-caliper heavy discs',  perWheelN: 2600, kg: 5.4, price: 3200,
-            note: 'Beringer / Grove class, two pucks a wheel: the bush builds' },
+            note: 'Beringer / Grove class, two pucks a wheel: the bush builds',
+            ctl: 'toe', torqueNm: 650, torqueSrc: 'INFERRED: the 2600 N hold at a 0.25 m wheel (the 8.50-6 bush class); Beringer / Grove ratings not yet sourced' },
   // (the LS4-alike, 15 Nov, the user: "what about our wheel ... Is this billed accurately?"): A SAILPLANE'S WHEEL DRUM - one
   // small drum in a 5 in glider wheel (Tost class), pulled by the airbrake handle's end of travel or a lever on the stick;
   // INFERRED ~1 kg with its cable, a gentle hold (a glider stops on its skid and its wingtip as much as on its brake)
   sailplane: { name: 'sailplane wheel drum', perWheelN: 450, kg: 1.0, price: 300,
-               note: 'one small drum in the main wheel (Tost class), on the airbrake handle\'s end of travel' },
+               note: 'one small drum in the main wheel (Tost class), on the airbrake handle\'s end of travel',
+               torqueNm: 80, torqueSrc: 'INFERRED: the 450 N hold at a 0.18 m glider wheel (Tost 5 in); no maker rating sourced',
+               ctl: 'hand' },   // (a sailplane's drum is pulled by a handle: both wheels' worth, no differential)
 };
+// WS-240 (the user, 7 Dec: "the brakes have to be modelled again with pro quality, and different models for the different
+// options"): THE BRAKE AS A TORQUE ON A SPINNING WHEEL (30_solver brakeWheel), from the chosen option only - a build with
+// no gear.brakes brakes as it always did, to the bit. torqueNm the most a wheel's brake holds at the hub at full
+// command (N*m; the hold at the tyre is torqueNm / R: a bigger wheel brakes less per torque, as it does); every value
+// carries its source or is flagged INFERRED (A0 7 Dec), and the garage says so. THE ACTUATION (gear.brakeCtl, gear.brakeLine,
+// the garage's brkCtl / brkLine): toe (absent) or heel pedals brake each main on its own (brakeD, the differential); a hand
+// lever both together; a hydraulic line (absent) is linear and quick (tau 0.05 s); a cable / mechanical one reaches 0.7 of
+// the torque at full force, slower (0.15 s), with a 0.08 dead band. THE HEAT: the brake's work warms a lumped mass (half
+// the pair's kg a wheel plus 0.3 of the wheel's own, steel 460 J/kg K); past a 250 K rise the torque fades, to 0.6 at
+// 450 K (organic linings; INFERRED); it cools at (2 + 0.6 V) W/K
+const GEN_BRAKE_ACT = { tauHyd: 0.05, tauCable: 0.15, cableK: 0.7, cableDead: 0.08,
+                        heatC: 460, fadeAt: 250, fadeHot: 450, fadeMin: 0.6, coolK0: 2, coolKV: 0.6,
+                        Ik: 0.6, sPeak: 0.12, slideHi: 0.75, slideLo: 0.6, slideMuAt: 0.4 };
+// the solver's brake (params.brake), or null: the option's torque, its actuation, the wheel's spin inertia and its heat mass
+function genBrakeParams(S) {
+  const B = genBrakeOf(S); if (!B || !(B.torqueNm > 0)) return null;
+  const A = GEN_BRAKE_ACT, g = S.gear || {}, R = Math.max(0.05, +g.wheelR || 0.2);
+  const prof = Math.round(+((S.cage && S.cage.whProfile) || 0));   // (BUSH-WHEELS: the carcass's own mass law; 3 the bicycle wheel)
+  const mW = prof === 3 && GEN_RULES.wheelCycleKg ? GEN_RULES.wheelCycleKg(R) : GEN_RULES.wheelKg(R, prof);
+  const hand = (g.brakeCtl || B.ctl) === 'hand', cable = g.brakeLine === 'cable';
+  return { T: B.torqueNm, Iw: A.Ik * mW * R * R, hand, tau: cable ? A.tauCable : A.tauHyd, k: cable ? A.cableK : 1,
+           dead: cable ? A.cableDead : 0, mTh: 0.5 * B.kg + 0.3 * mW };
+}
 // the build's brake row, or null (absent / unknown: the surface's friction, as it always was)
 function genBrakeOf(S) { const k = S && S.gear && S.gear.brakes; return (k && GEN_BRAKES[k]) || null; }
 
@@ -43956,6 +44026,10 @@ function clampSpec(spec) {
                                0.70, 1.60);
   if (!GEN_FAIR_MATS[S.gear.fairMat]) S.gear.fairMat = 'glass';
   if (S.gear.brakes != null && !GEN_BRAKES[S.gear.brakes]) delete S.gear.brakes;   // (the brakes: absent is as it was)
+  // WS-240: the brake's control and line - 'heel' / 'hand' and 'cable', absent the toe pedals on a hydraulic line; only with
+  // a brake chosen (no brakes: no keys)
+  if (!S.gear.brakes || !['heel', 'hand'].includes(S.gear.brakeCtl)) delete S.gear.brakeCtl;
+  if (!S.gear.brakes || S.gear.brakeLine !== 'cable') delete S.gear.brakeLine;
   // SKIS (13 Nov, 29c_ski.js): THE SKI GEAR - the key only when chosen (absent: no key, the build as it was, to the bit).
   // On the wheels' legs only (a taildragger or a tricycle, not folding, not on floats); a ski wears no spat (the wheel-
   // ski's tyre runs through the slot, a plain ski has no wheel): the drag and the mass price the gear bare. Lengths in
@@ -53884,6 +53958,8 @@ function genParams(S, fr, strips) {
     twSteer: S.gear.type === 'tricycle' || AFw ? -0.35 : 0.5,   // (AMPH-FLOATS: the bows' nose wheels steer as a tricycle's)
     // THE BRAKES' HOLD (GEN_BRAKES): the most a main's brake holds, N - the key only when the build has brakes chosen
     ...(genBrakeOf(S) ? { brakeN: genBrakeOf(S).perWheelN } : {}),
+    // WS-240: THE BRAKE AS A TORQUE (30_solver brakeWheel): the option's torque, actuation, the wheel's spin and heat mass
+    ...(genBrakeParams(S) ? { brake: genBrakeParams(S) } : {}),
     // G3800 (TAILWHEELS): a taildragger's tail contact, 30_solver twLine's law: 2 lockable, 3 fixed, 4 skid - the key
     // only when chosen (absent: 1, the steerable Scott-type wheel, every taildragger's default)
     ...(S.gear.type !== 'tricycle' && S.gear.twMode ? { twMode: { lock: 2, fixed: 3, skid: 4 }[S.gear.twMode] } : {}),
