@@ -12782,7 +12782,7 @@
   // phase; the allowed control is lit (a style written per step, so a panel that redraws keeps its light). A `free` step
   // locks nothing (the taxi). No lock under the opening, nor on the phone (its own panels; the band still steps). The
   // tutor's place is kept per career in this browser (a reload resumes the step it stood on).
-  let stTut = null, stTutSnap = null, stTutDoneBeat = null, stTutLockV = null, stTutCssEl = null;
+  let stTut = null, stTutSnap = null, stTutDoneBeat = null, stTutLockV = null, stTutCssEl = null, stTutSeen = null;
   var STORY_TUTOR_OFF = typeof location !== 'undefined' && /[?&]tutor=0(&|$)/.test(location.search || '');
   const stTutKey = () => 'flydiy.story.tut.' + (typeof CAREER_ID !== 'undefined' ? CAREER_ID : 'main');
   const stTutCard = n => '#hsStore .hsCard[data-name="' + String(n || '').replace(/["\\]/g, '\\$&') + '"]';
@@ -12892,6 +12892,25 @@
     if (document.body.classList.contains('stTutFree') !== !!(on && L.free)) document.body.classList.toggle('stTutFree', !!(on && L.free));
     if (!stTutCssEl && css) { stTutCssEl = document.createElement('style'); stTutCssEl.id = 'stTutCss'; (document.head || document.body).appendChild(stTutCssEl); }
     if (stTutCssEl && stTutCssEl.textContent !== css) stTutCssEl.textContent = css;
+    // WS-255 (8 Dec): THE LIT CONTROL IN SIGHT - once per step, each scrolling list that holds a lit control is scrolled to
+    // its first one. T0's registration box sits under the livery blocks of the rows list, off-screen at 1600x900: a new
+    // player was told to type into a box they could not see. Once only, so the player's own scrolling is never undone.
+    if (!on || !lit) { stTutSeen = null; return; }
+    if (stTutSeen === lit) return;
+    try {
+      const done = new Set(); let any = false;
+      for (const e of document.querySelectorAll(lit)) {
+        const r = e.getBoundingClientRect(); if (!(r.width > 0 && r.height > 0)) continue;
+        any = true;
+        let sc = e.parentElement;
+        while (sc && sc !== document.body) { const cs = getComputedStyle(sc); if (/(auto|scroll)/.test(cs.overflowY) && sc.scrollHeight > sc.clientHeight) break; sc = sc.parentElement; }
+        if (!sc || sc === document.body || done.has(sc)) continue;
+        done.add(sc);
+        const b = sc.getBoundingClientRect();
+        if (r.top < b.top || r.bottom > b.bottom) e.scrollIntoView({ block: 'center', inline: 'nearest' });
+      }
+      if (any) stTutSeen = lit;     // (none drawn yet - the rows come once the plane's top is picked: tried again next pass)
+    } catch (e) {}
   }
   // THE GUARD (the window, capture phase): an event outside the step's control is held
   function storyTutorGuard(ev) {
