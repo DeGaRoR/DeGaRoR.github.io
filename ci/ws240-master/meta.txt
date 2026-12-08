@@ -22,3 +22,5 @@ cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build -
 step 7 exit: 1 14:38:59
 cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=REALBAND
 step 8 exit: 1 14:43:02
+cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=GROUNDLIB
+step 9 exit: 0 14:43:07

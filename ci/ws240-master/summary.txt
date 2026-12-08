@@ -46,3 +46,5 @@
     FAIL dc3r moved, the core changed (3fce445188586285 -> 562a71aa3f714c0d): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
     FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
   GATE REALBAND: FAIL
+## step 9/17: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=GROUNDLIB   [exit 0]
+  GATE GROUNDLIB: PASS
