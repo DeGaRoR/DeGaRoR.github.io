@@ -14,3 +14,28 @@ fly (259 s)
   ok   fly: no page error ([])
 GATE BOOTLIFT: PASS
 ===== EXIT 0 2026-12-08T05:34:28Z
+===== CMD 2/2 2026-12-08T05:34:31Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=BOOT,UISMOKE
+[run_gates] 1/2 jobs done · running UISMOKE 30 s
+[run_gates] 1/2 jobs done · running UISMOKE 60 s
+[run_gates] 1/2 jobs done · running UISMOKE 90 s
+[run_gates] 1/2 jobs done · running UISMOKE 120 s
+[run_gates] 1/2 jobs done · running UISMOKE 150 s
+[run_gates] 1/2 jobs done · running UISMOKE 180 s
+[run_gates] 1/2 jobs done · running UISMOKE 210 s
+=== UISMOKE ===
+G1090 the top bar holds one size over 47 texts (29 phase labels): desktop 540 x 143, desktop small 448 x 76, phone screen x 132, phone small screen x 76; the pilot's area 35 px, two lines clamped + the plan line
+ran app block: raf x1997, handlers wired: _ce1000 _ce1004 _ce1005 _ce1009 _ce1010 _ce1012 _ce1019 _ce102 _ce1020 _ce1024 _ce1025 _ce1026 _ce1030 _ce1031 _ce1035 _ce1036 _ce1038 _ce1045 _ce1046 _ce1049 _ce105 _ce1055 _ce1060 _ce1064 _ce1068 _ce1072 _ce1076 _ce108 _ce1080 _ce1084 _ce1088 _ce1092 _ce1096 _ce1100 _ce1104 _ce1108 _ce111 _ce1111 _ce1119 _ce1122 _ce1133 _ce114 _ce1141 _ce1142 _ce1145 _ce1154 _ce1165 _ce1173 _ce1176 _ce1182 _ce1186 _ce1192 _ce1196 _ce1200 _ce1204 _ce1208 _ce1216 _ce1222 _ce1225 _ce1232 _ce1233 _ce1238 _ce124 _ce1241 _ce1246 _ce1247 _ce1249 _ce1250 _ce1253 _ce1257 _ce1261 _ce1265 _ce1271 _ce1278 _ce1282 _ce1286 _ce1290 _ce1294 _ce1298 _ce1302 _ce1306 _ce1310 _ce1314 _ce1318 _ce1324 _ce1328 _ce1332 _ce1335 _ce1341 _ce1344 _ce1345 _ce1346 _ce1349 _ce1359 _ce1360 _ce1364 _ce1367 _ce1378 _ce1386 _ce1389 _ce1395 _ce1399 _ce1405 _ce1409 _ce1413 _ce1417 _ce1421 _ce1429 _ce143 _ce1435 _ce1438 _ce1445 _ce1446 _ce1450 _ce1451 _ce1452 _ce1453 _ce1454 _ce1455 _ce1475 _ce1480 _ce1481 _ce1482 _ce1483 _ce1484 _ce1487 _ce1491 _ce1495 _ce1499 _ce1503 _ce1507 _ce1511 _ce1515 _ce1519 _ce1523 _ce1528 _ce1529 _ce1530 _ce1533 _ce1537 _ce1541 _ce1545 _ce1552 _ce1555 _ce1560 _ce1561 _ce1563 _ce1564 _ce1565 _ce1568 _ce1572 _ce1576 _ce1580 _ce1586 _ce159 _ce1593 _ce1597 _ce1601 _ce1605 _ce1609 _ce1613 _ce1617 _ce1621 _ce1625 _ce1629 _ce1633 _ce1639 _ce164 _ce1643 _ce1647 _ce1650 _ce1656 _ce1659 _ce1660 _ce1661 _ce1664 _ce1674 _ce1675 _ce1679 _ce1682 _ce1690 _ce1695 _ce1696 _ce1697 _ce1698 _ce1699 _ce1700 _ce1701 _ce1702 _ce1704 _ce1707 _ce1709 _ce1713 _ce1714 _ce1715 _ce1716 _ce1717 _ce1722 _ce1724 _ce1728 _ce1734 _ce1738 _ce1743 _ce1744 _ce1746 _ce1747 _ce1750 _ce1754 _ce1758 _ce1762 _ce1766 _ce1770 _ce1774 _ce1778 _ce1789 _ce1793 _ce1797 _ce180 _ce1801 _ce1809 _ce1815 _ce1818 _ce1822 _ce1830 _ce1835 _ce1836 _ce1837 _ce1838 _ce1839 _ce1840 _ce1841 _ce1842 _ce1844 _ce1847 _ce1849 _ce185 _ce1853 _ce1854 _ce1855 _ce1856 _ce1857 _ce1862 _ce1864 _ce1886 _ce1892 _ce1896 _ce1904 _ce1907 _ce1918 _ce1922 _ce1926 _ce1934 _ce1937 _ce1948 _ce1952 _ce1956 _ce1964 _ce1967 _ce1971 _ce1982 _ce1986 _ce1990 _ce1998 _ce2001 _ce2005 _ce201 _ce2016 _ce2024 _ce2025 _ce2028 _ce2037 _ce2045 _ce2048 _ce2052 _ce206 _ce2063 _ce2067 _ce2071 _ce2079 _ce2082 _ce2093 _ce2097 _ce222 _ce227 _ce243 _ce248 _ce264 _ce269 _ce288 _ce307 _ce326 _ce34 _ce345 _ce364 _ce383 _ce39 _ce402 _ce421 _ce444 _ce463 _ce486 _ce497 _ce505 _ce508 _ce514 _ce518 _ce524 _ce528 _ce532 _ce536 _ce540 _ce548 _ce55 _ce554 _ce557 _ce564 _ce565 _ce570 _ce573 _ce578 _ce579 _ce581 _ce582 _ce585 _ce589 _ce593 _ce597 _ce60 _ce603 _ce610 _ce614 _ce618 _ce622 _ce626 _ce630 _ce634 _ce638 _ce642 _ce646 _ce650 _ce656 _ce660 _ce664 _ce667 _ce673 _ce676 _ce677 _ce678 _ce681 _ce691 _ce692 _ce696 _ce699 _ce707 _ce712 _ce713 _ce714 _ce715 _ce716 _ce717 _ce718 _ce719 _ce721 _ce724 _ce726 _ce730 _ce731 _ce732 _ce733 _ce734 _ce739 _ce74 _ce741 _ce75 _ce76 _ce763 _ce769 _ce77 _ce777 _ce778 _ce78 _ce781 _ce788 _ce789 _ce79 _ce790 _ce791 _ce792 _ce793 _ce798 _ce799 _ce80 _ce800 _ce801 _ce805 _ce806 _ce807 _ce808 _ce809 _ce81 _ce810 _ce814 _ce815 _ce816 _ce817 _ce821 _ce822 _ce825 _ce832 _ce833 _ce834 _ce835 _ce839 _ce84 _ce840 _ce844 _ce845 _ce849 _ce850 _ce851 _ce852 _ce853 _ce854 _ce858 _ce859 _ce860 _ce861 _ce862 _ce863 _ce867 _ce868 _ce87 _ce872 _ce873 _ce875 _ce882 _ce883 _ce884 _ce885 _ce889 _ce890 _ce891 _ce892 _ce896 _ce897 _ce898 _ce899 _ce90 _ce903 _ce904 _ce905 _ce906 _ce910 _ce911 _ce915 _ce916 _ce917 _ce921 _ce922 _ce923 _ce924 _ce925 _ce927 _ce93 _ce934 _ce935 _ce939 _ce940 _ce941 _ce943 _ce950 _ce951 _ce952 _ce956 _ce957 _ce958 _ce959 _ce96 _ce963 _ce964 _ce968 _ce969 _ce970 _ce971 _ce975 _ce976 _ce978 _ce985 _ce986 _ce987 _ce99 _ce991 _ce992 _ce993 _ce994 _ce998 _ce999 bAP bBring bEdit bGo bHangar2 bLog bMood bPause bReset bSkin bSkip bWhy edClose flLine mm pfdFold selAc selCond selDest selPersona selPilot tabBench tabDesign
+GATE UISMOKE: PASS
+=== BOOT ===
+  ok: a run the watchdog lifted finishes its chain quietly (one done(), still gone, not busy)
+  ok: a lifted screen's chain finishing under a newer one neither advances it nor speaks on it
+GATE BOOT: PASS
+
+──────── summary ────────
+UISMOKE   PASS   217.9 s
+BOOT      PASS     0.0 s
+total            217.9 s
+wall             217.9 s  (jobs 3)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-08T05:38:09Z

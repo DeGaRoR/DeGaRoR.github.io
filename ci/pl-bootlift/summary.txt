@@ -1,4 +1,5 @@
-
+BOOT PASS
+UISMOKE PASS
 == _bootlift_check.js --only hard,fly (ok/FAIL lines)
   ok   hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails [], 4 virtual s)
   ok   hard: no page error ([])
