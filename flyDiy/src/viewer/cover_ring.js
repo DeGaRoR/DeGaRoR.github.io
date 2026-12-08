@@ -215,6 +215,8 @@ var COVER_RING = (() => {
   // The field's tufts are its own grass: full 70 -> 49, lean 42 -> 29 (x 0.7). A proposal judged on stills (Tue 11:00 GPU window)
   // and measured against * Perf Lead's WS-215 rows (Tue 14:00); the numbers move here, and nowhere else.
   const CUT = { debris: 0.35, grass: 0.7, flowers: 0.5 };
+  // ?covercut=0: the 6 Dec planting (every cut 1, the field's 70 / 42 tufts) - the 'before' of the user's stills page (8 Dec)
+  try { if (/[?&]covercut=0(?:&|$)/.test(location.search)) { CUT.debris = 1; CUT.grass = 1; CUT.flowers = 1; } } catch (e) {}
   const DENSITY = {
     full: { ring: Object.assign({ on: true, reach: 220, density: 2, castMinH: 0.35, castMinDebris: 1.0, castMinShrub: 1.0 }, CUT),
             field: { off: false, near: 15, reach: 90, aglFull: 27, aglOff: 90, aglPre: 150, tufts: Math.round(70 * CUT.grass) } },
@@ -1600,7 +1602,7 @@ var COVER_RING = (() => {
       }
       if (cell.dead) return cell;   // (dropped while it was being made: dropCell took what it had)
       markBlock(cx, cz);   // (cover-split-1: a block rebuilt while the cell was in the making shows the rest now)
-      STAT.built++; STAT.lastMs = performance.now() - t0; STAT.maxMs = Math.max(STAT.maxMs, STAT.lastMs); STAT.building = null;
+      STAT.built++; STAT.lastMs = performance.now() - t0; STAT.maxMs = Math.max(STAT.maxMs, STAT.lastMs); STAT.sumMs = (STAT.sumMs || 0) + STAT.lastMs; STAT.building = null;   // (sumMs: the mean plant time, ground_cost rows)
       if (ROCKS && STAT.lastMs > ALP.worstMs) ALP.worstMs = STAT.lastMs;
       return cell;
     }

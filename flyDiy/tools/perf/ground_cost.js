@@ -170,11 +170,14 @@ const INSTRUMENT = `(() => {
       const fr = await ev('__GC.frame(2000)');
       const gr = await ev('__GC.ground(' + FRAMES + ')');
       const sst = await ev("(()=>{const sp=WORLD.ground.splat(); return sp ? (sp.ready() ? 'R' : 'r') + (sp.plain() ? 'P' : '') + (sp.on() ? '' : 'off') + ' ' + (sp.strip ? sp.strip().join('+') : '(before G2075)') + (sp.lean && sp.lean() ? ' lean' : '') : 'none';})()");
-      const row = Object.assign({ rep, view: v, variant: V.name, strip: V.strip, knobs: V.knobs, how, splat: sst }, fr, gr);
+      // the cover ring's planting so far (cover_ring STAT: cells built, their mean / worst plant ms, the live instance tally)
+      const cov = await ev("(()=>{const c=window.TREE_FILL&&TREE_FILL.cover&&TREE_FILL.cover(), s=c&&c.stat&&c.stat(); if(!s) return null; let n=0; for (const k in s.by) n+=s.by[k]; const g=TREE_FILL.grass&&TREE_FILL.grass(), gs=g&&g.stat&&g.stat(); let gn=0; if (gs&&gs.by) for (const k in gs.by) gn+=gs.by[k]; return { cells: s.built, plantMs: s.built ? Math.round((s.sumMs||0)/s.built*100)/100 : null, plantMaxMs: Math.round((s.maxMs||0)*100)/100, live: s.live, inst: n, fieldInst: gn, fieldCells: gs ? gs.built : null, fieldPlantMs: gs && gs.built ? Math.round((gs.sumMs||0)/gs.built*100)/100 : null };})()");
+      const row = Object.assign({ rep, view: v, variant: V.name, strip: V.strip, knobs: V.knobs, how, splat: sst, cover: cov }, fr, gr);
       for (const k of ['frameGpuMs', 'fps', 'groundMs', 'mtris']) if (row[k] != null) row[k] = Math.round(row[k] * 100) / 100;
       rows.push(row);
       console.log('  ' + el() + '  ' + v.padEnd(7) + V.name.padEnd(16) + 'ground ' + String(row.groundMs).padStart(6) + ' ms  frame ' + String(row.frameGpuMs).padStart(6) + ' ms  ' +
-        (row.fps ? row.fps.toFixed(0) : '-') + ' fps  ' + row.gdraws + ' gdraws  [' + sst + ']  ' + how);
+        (row.fps ? row.fps.toFixed(0) : '-') + ' fps  ' + row.gdraws + ' gdraws  [' + sst + ']  ' + how +
+        (cov ? '  cover ' + cov.inst + ' inst, ' + cov.cells + ' cells, plant ' + cov.plantMs + ' ms (worst ' + cov.plantMaxMs + '), field ' + cov.fieldInst + ' tufts, plant ' + cov.fieldPlantMs + ' ms' : ''));
       // the variant's ground programs as the driver got them (cold_links_bench.js --progs format), once per variant
       if (rep === 0 && v === VIEWS[0] && flag('progs')) { const src = await ev(`(()=>{ const R = FLIGHT_PROBE.renderer(), gl = R.getContext(), out = [], seen = new Set();
           WORLD.scene.traverse(o => { const m = o.material; if (!m || !m.groundFamily) return; const pr = R.properties.get(m), cp = pr && pr.currentProgram; if (!cp || seen.has(cp)) return; seen.add(cp);
