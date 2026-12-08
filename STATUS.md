@@ -1,11 +1,11 @@
-# WORKER-1 status, 2026-12-08T23:29:17Z
+# WORKER-1 status, 2026-12-08T23:49:19Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - cover-split-1 since 23:19:48Z
-- last progress: [run_gates] 0/6 jobs done · running DMGSCAR 270 s
-- gate lines so far: 7
+- last progress: [run_gates] 5/6 jobs done · running ROUNDTRIP 421 s
+- gate lines so far: 10
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
