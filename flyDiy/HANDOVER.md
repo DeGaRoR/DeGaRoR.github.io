@@ -321602,6 +321602,21 @@ The user's OK 6 Dec via A0: left = menu, hangar switch, plane name (kept); top r
   and their numbers untouched). JOINPARITY is back to master's own 4 FAIL (metal Cessna node = page, twin floatplane,
   metal Cessna engine x, no tool flies raw).
 - GEOPARITY stays red by * Planes' ruling (the dorsal cut, MASTER-RED-LEDGER row 21): cessna fin mean +0.059 (master +0.056).
+### WS-233 - THE USER'S STOL CESSNA JOINS THE ROSTER (the user 7 Dec: "Yes, add it")
+- The card: builds/cessna_stol_2026-12-07.json (the user's json, its ref block out: never commit a card with one), the
+  story list row (list:113), CONTRACT_DESIGNS c172stol, tech stage 3 (as measured), its pictures and physics page baked,
+  its one user sticker registered in GATE LIVERYSTICKERS.
+- EVERY CARD GATE (71, --jobs=2): 44 PASS, 27 FAIL. The card's own three were fixed, none re-pinned: MEDIA (the pictures
+  baked), LIVERYSTICKERS (the sticker registered), CONTRACTS (the exact career design list is six). The other 24 are
+  master's own, the same failing lines on master; DERIVED dies at 1800 s on both.
+- The trio: BENCH and CONTRACTS on a cloud worker (master's rufus stamp and master's "C172 takes two into the mine
+  street" only), BENCHTIME on the box (PASS: timing gates never go to the cloud). pilot_trace --world jolene, Expert and
+  Student: HOME -> mine street 699.8 / 679.4 s, mine street -> HOME 653.5 / 694.0 s, a HOME circuit 368.1 s, all
+  completed, no go-around; 4 HOME circuits on the default world, calm and the 8 kt day, all completed.
+- The card clears two of master's contract reds: minedock.02 / .03 at stage 0 have an aeroplane (1-2 pax out of the
+  250 m street; a third needs 271 m).
+- Lesson: pilot_trace's default world is procedural (C.makeWorld()): a game strip (mn_strip ...) needs --world jolene,
+  on the box as on a worker.
 
 ### EDITOR-WINS ready -29 (8 Dec): WS-260 + R5 (1) back; on master b360116ba (hotfixes 76-82)
 

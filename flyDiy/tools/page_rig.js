@@ -45,6 +45,8 @@
 //     needGpu  true (default): refuse SwiftShader / a software GPU before the boot is spent
 //     soft     true (WS-258, 8 Dec): FORCE SwiftShader (ANGLE's software GPU) - a draft on a CPU token, never the real GPU
 //              outside a booked slot (needGpu false alone lets Chrome take the real GPU: it drew on the RTX at 00:33)
+//     args     extra Chrome flags (WS-224: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] with needGpu false = a
+//              software-GL boot that takes no GPU slot - GATE CLOUDSOFT)
 //     init     page JS run before every load, after the wipe (a career on a rig: q 'mode=career' + the init RIG-PROCEDURE 2 names)
 //     onNavigate async diagnostic callback receiving rig before the boot wait; throw to stop a phase-only probe cleanly
 //
@@ -205,7 +207,7 @@ async function start(o) {
     // WS-258: o.soft forces the software GPU (a CPU-token draft); it implies needGpu false
     const SOFT_ARGS = o.soft ? ['--use-angle=swiftshader', '--use-gl=angle', '--enable-unsafe-swiftshader'] : [];
     ch = spawn(chrome, [...(o.headed ? HEADED_ARGS : ['--headless=new']), ...SOFT_ARGS, '--remote-debugging-port=' + playerPort, '--window-size=' + size[0] + ',' + size[1], '--user-data-dir=' + udd,
-      '--disable-gpu-sandbox', ...(o.live ? [] : ['--disable-frame-rate-limit', '--disable-gpu-vsync']), '--no-first-run', '--hide-scrollbars', '--no-default-browser-check', 'about:blank'], { stdio: 'ignore' });
+      '--disable-gpu-sandbox', ...(o.live ? [] : ['--disable-frame-rate-limit', '--disable-gpu-vsync']), '--no-first-run', '--hide-scrollbars', '--no-default-browser-check', ...(o.args || []), 'about:blank'], { stdio: 'ignore' });
     let dport = playerPort; for (let i = 0; i < 80 && !dport; i++) { await sleep(250); try { dport = +fs.readFileSync(path.join(udd, 'DevToolsActivePort'), 'utf8').split('\n')[0]; } catch (e) {} }
     if (!dport) throw new Error('page_rig: Chrome never opened its debugging port');
     let tgt = null; for (let i = 0; i < 40 && !tgt; i++) { try { tgt = (await getJSON('http://127.0.0.1:' + dport + '/json')).find(t => t.type === 'page'); } catch (e) {} if (!tgt) await sleep(250); }

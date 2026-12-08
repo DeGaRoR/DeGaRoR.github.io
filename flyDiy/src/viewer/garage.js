@@ -1208,9 +1208,12 @@ function garageInit(api) {
       meta.textContent = (built ? 'built ' + built + ' · ' : '') +
         fl.length + ' flight' + (fl.length === 1 ? '' : 's') +
         (hoursOf(fl) >= 0.005 ? ' · ' + hoursOf(fl).toFixed(2) + ' h' : '');
+      // WS-232 (the user 6 Dec: "none should remain unnamed"): the row keeps its ids (the log's format), the line shows
+      // the fields' names (placeWord, 01_names.js): "Jolene AFB 13/31 → Forest Air Club", not "HOME → w14"
+      const pw = id => (typeof placeWord === 'function' ? placeWord(id) : (id || '?'));
       const row = f => {
-        const leg = (f.from || '?') + ' → ' +
-                    (f.to === 'CIRCUIT' ? 'circuit' : (f.to || '?'));
+        const leg = pw(f.from) + ' → ' +
+                    (f.to === 'CIRCUIT' ? 'circuit' : pw(f.to));
         const what = f.outcome
           ? String(f.outcome).replace(/-/g, ' ')
           : 'sink ' + f.sink + ' m/s · ' + f.V + ' km/h';

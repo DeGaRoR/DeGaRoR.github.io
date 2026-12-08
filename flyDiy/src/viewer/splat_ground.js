@@ -1254,9 +1254,17 @@ const SPLAT_GROUND = (() => {
     // GROUND-COST G2075: THE STRIPS - parts of the ground's program cut at COMPILE time (#define GS_<NAME>), a measuring tool
     // (tools/perf/ground_cost.js): ?gstrip=vote4,nohex,... at the load or api.strip([...]) live (the programs re-key: a cold
     // compile each). Empty by default: no define, the key unchanged - the production programs are the same text.
-    const GS_OK = /^(flat|nohex|notri|nocoast|norecol|nosrgb|nonrm|nograde|nopools|nobank|noibl|nostack|hexfar|cand4|nrmcut|notrond|trlite|trdbg)$/;   // (notrond / trlite: R1's text out / its lite text - the box's bisect)
+    const GS_OK = /^(flat|nohex|notri|nocoast|norecol|nosrgb|nonrm|nograde|nopools|nobank|noibl|nostack|hexfar|cand4|nrmcut|notrond|trlite|trdbg|v2s0)$/;   // (notrond / trlite: R1's text out / its lite text - the box's bisect)
     let strips = [];
     try { const m = /[?&]gstrip=([^&]*)/.exec(location.search); if (m) strips = decodeURIComponent(m[1]).split(',').filter(x => GS_OK.test(x)); } catch (e) {}
+    // WS-216 GROUND v2 (ground_v2.js): the stage drawn in place of the splat's text - ?ground=v2s<N> at the load, or the strip
+    // 'v2s<N>' live (the measuring rig's form, tools/perf/ground_cost.js --variants "base=;v2s0=v2s0"); -1 = the splat as it was.
+    // DORMANT: on no GRAPHICS step until * Perf Lead measures it and the user sees it (WORLD.md WS-216). It needs the arrays
+    // (the grain) whatever the 'ground' row says: plain() reads false under it
+    const V2 = typeof GROUND_V2 !== 'undefined' ? GROUND_V2 : null;
+    let v2Url = -1; try { if (V2) v2Url = V2.stageOf(location.search); } catch (e) {}
+    const v2Stage = () => { if (!V2) return -1; const s = strips.find(x => /^v2s\d+$/.test(x)); const n = s ? +s.slice(3) : v2Url; return V2.STAGES.includes(n) ? n : -1; };
+    let v2Fill = null;   // the colour table's fill (after gradedMean, below; push() calls it once it exists)
     const grow = () => {
       const want = new Set(LIB.concat(building || []));
       const need = reachKeys(); if (need) for (const k of need) want.add(k);
@@ -1301,6 +1309,7 @@ const SPLAT_GROUND = (() => {
       uTrJ: { value: new THREE.Vector4(1, 0.7, 0.6, 0.5) }, uTrG: { value: new THREE.Vector4(1, 0.97, 0.6, 1) }, uTrF: { value: new THREE.Vector4(60, 180, 450, 0.2) }, uTrM: { value: new THREE.Vector4(0.65, 0.6, 0, 0.74) }, uTrW: { value: new THREE.Vector4(1, 1, 1, 0) }, uTrX: { value: new THREE.Vector4(1, 0.6, 0, 0) },
       uTrMT: { value: null }, uTrMR: { value: [V4(), V4(), V4(), V4()] }, uTrMX: { value: V4() },   // the macro texture (rock_ring.js fills it)
     };
+    if (V2) Object.assign(U, V2.uniforms());   // WS-216: v2's table and knobs - in every state, like every uniform here (G1531)
     let ready = false;
     const push = () => {
       const K = R.knobs;
@@ -1409,6 +1418,7 @@ const SPLAT_GROUND = (() => {
         U.uTrG.value.set(kv('rockGreen', 1), kv('rockGreenRough', 0.97), kv('rockGreenSat', 1), kv('rockRough', 1));
         U.uTrF.value.set(kv('rockMicroFrom', 60), kv('rockMicroTo', 180), kv('rockJointFar', 900), kv('rockWet', 0.75));
         U.uTrM.value.set(kv('rockMicroK', 0.65), kv('rockMicroN', 0.6), kv('rockNdvi', 0), kv('rockNdviMid', 0.74)); }
+      if (v2Fill) v2Fill();
     };
     push();
     // ---- THE GROUND'S COLOUR AS DRAWN, ON THE CPU (GRASS-DENSE G2562; GRASS-STUDY §4.5.1, agreed with GROUND-LOOK G2610) ------
@@ -1440,6 +1450,7 @@ const SPLAT_GROUND = (() => {
       if (g.hue) c = G.hueTurn(c, g.hue * Math.PI / 180);
       gradeCache.set(k, c); return c;
     };
+    if (V2) { v2Fill = () => V2.fill(U, R, LIB, gradedMean, SPLAT_TEX_SETS, BANK, BANK_SLOT); v2Fill(); }
     const imageryAt = (x, z) => {   // the island's albedo, linear, bilinear between its cells' centres
       const M = isla && isla.grid && isla.grid.meta, A = isla && isla.albedo; if (!M || !A) return null;
       const fx = (x - M.x0) / M.cell - 0.5, fz = (z - M.z0) / M.cell - 0.5, i = Math.floor(fx), j = Math.floor(fz), tx = fx - i, tz = fz - j;
@@ -1468,7 +1479,7 @@ const SPLAT_GROUND = (() => {
     }
     const ensure = () => { if (asked) return; asked = true;
       buildArrays(setsFor(new Set(LIB)), U, R, (a, n) => { if (a && !building) { U.uSplat.value = a; U.uSplatN.value = n; } else if (a) { a.dispose(); n.dispose(); return; } ready = true; push(); }); };
-    if (!plain) ensure();   // G1521: a plain ground fetches no set (potato: ~22 MB of KTX2 arrays never downloaded, transcoded or held)
+    if (!plain || v2Stage() >= 0) ensure();   // G1521: a plain ground fetches no set (potato: ~22 MB of KTX2 arrays never downloaded, transcoded or held)
     const api = {
       on: () => !!R.on,
       ready: () => ready,
@@ -1509,11 +1520,12 @@ const SPLAT_GROUND = (() => {
       // G1521 (POTATO-DEEP): THE PLAIN GROUND - the GRAPHICS 'ground' row's cheapest step. plain() reads it; plain(v) sets it,
       // asks for the arrays the first time the sets are wanted, and re-keys the host's programs (onInspect: groundSync)
       // GROUND-COST G2075: the strips (above) - strip() reads them, strip([..]) sets them and re-keys the host's programs
-      strip: v => { if (v === undefined) return strips.slice(); strips = [].concat(v).filter(x => GS_OK.test(x)).sort(); if (api.onInspect) api.onInspect(); return strips.slice(); },
+      strip: v => { if (v === undefined) return strips.slice(); strips = [].concat(v).filter(x => GS_OK.test(x)).sort(); if (v2Stage() >= 0) ensure(); if (api.onInspect) api.onInspect(); return strips.slice(); },
+      v2: () => v2Stage(),   // WS-216: the ground v2 stage drawn (-1: the splat) - the host splices v2Common / v2Map and keys ':v2s<N>'
       lean: () => lean,   // G2075: the lean program (one set a type compiled in) - the host keys ':lean' and defines SPLAT_ONE
-      stripKey: () => (strips.length ? ':gs-' + strips.join('-') : '') + (R.knobs.rocks ? '' : ':norock'),
+      stripKey: () => (strips.length ? ':gs-' + strips.join('-') : '') + (R.knobs.rocks ? '' : ':norock') + (v2Stage() >= 0 ? ':v2s' + v2Stage() : ''),
       stripDefs: () => strips.map(x => '#define GS_' + x.toUpperCase() + ' 1\n').join('') + (R.knobs.rocks || strips.includes('notrond') ? '' : '#define GS_NOTROND 1\n'),
-      plain: v => { if (v === undefined) return plain; v = !!v; if (v === plain) return plain; plain = v; if (!plain) ensure(); if (api.onInspect) api.onInspect(); return plain; },
+      plain: v => { if (v === undefined) return plain && v2Stage() < 0; v = !!v; if (v === plain) return plain; plain = v; if (!plain) ensure(); if (api.onInspect) api.onInspect(); return plain; },
       onInspect: null,                        // the host's re-key (render_world groundSync)
       // the set's images (the rail's previews): diff / nor / height / rough, lazily-made Images
       images: k => SPLAT_TEX_SETS.find(x => x.key === k) || null,
@@ -1527,7 +1539,8 @@ const SPLAT_GROUND = (() => {
       export: () => JSON.stringify({ codes: R.codes, knobs: R.knobs, grade: R.grade }),
       state: () => JSON.parse(JSON.stringify({ codes: R.codes, knobs: R.knobs, grade: R.grade, on: R.on })),
     };
-    return { uniforms: U, glslCommon: glslCommon(false), glslCommonFull: glslCommon(true), glslMap: glslMap(), glslNormal: glslNormal(), glslRough: glslRough(), api };
+    return { uniforms: U, glslCommon: glslCommon(false), glslCommonFull: glslCommon(true), glslMap: glslMap(), glslNormal: glslNormal(), glslRough: glslRough(), api,
+      v2Common: V2 ? V2.glslCommon(0) : '', v2Map: V2 ? V2.glslMap(0) : '' };   // WS-216 (S0 the only stage yet)
   }
   return { make, oneCode, oneCodeSteps };
 })();
