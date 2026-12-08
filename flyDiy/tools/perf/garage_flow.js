@@ -17,7 +17,7 @@
 // THE CONTRACT (the definition of done): no frame over 100 ms in the window, the median under the cap, firstDrawLinks 0.
 //
 // Usage: node tools/perf/garage_flow.js --repo <built tree> --out <dir> [--soft] [--size 960x540] [--q k=v&..] [--label x]
-//          [--cap 2400] [--secs 900] [--tail 10] [--row p_wgSpan] [--card builds/cessna172r_2026-11-08.json] [--skip S]
+//          [--cap 2400] [--secs 900] [--tail 10] [--row p_wgSpan] [--card builds/cessna172r_2026-11-08.json] [--skip S] [--profile S]
 //   --skip S the boot's own Skip button pressed S s after the load (a player's path; the beta tester's watchdog lift, 45.8 s, is the
 //            same lift): the chain then finishes UNDER the garage on screen, the case the contract must hold
 //   --soft   software GL (SwiftShader, headless): no GPU slot, a CPU token. Its compiles run in the GPU process on the CPU,
@@ -31,6 +31,7 @@ const REPO = path.resolve(opt('repo', path.join(__dirname, '..', '..', '..'))), 
 const SOFT = argv.includes('--soft'), SIZE = opt('size', SOFT ? '960x540' : '1920x1080'), LABEL = opt('label', path.basename(REPO));
 const SKIP = +opt('skip', 0), CAP = +opt('cap', 2400), SECS = +opt('secs', 900), TAIL = +opt('tail', 10), ROW = opt('row', 'p_wgSpan');
 const CARD = path.resolve(path.join(__dirname, '..', '..'), opt('card', 'builds/cessna172r_2026-11-08.json'));
+const PROF = +opt('profile', 0);   // page seconds: V8's sampling profiler from then to the hand's end (0 = none)
 const log = s => console.log(new Date().toTimeString().slice(0, 8) + ' ' + s);
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -94,7 +95,20 @@ function judge(L, H, gone) {
     const gone = await rig.J(`(() => { const L = (window.BOOT && BOOT.log) || []; const g = L.filter(e => e.k === 'gone' || e.k === 'ready' || e.k === 'fail'); return { now: performance.now(), log: g.map(e => [e.k, Math.round(e.t), e.reason || null]) }; })()`);
     res.boot = gone; const goneT = (gone.log.find(e => e[0] === 'gone') || [null, gone.now])[1];
     res.interactiveMs = goneT; log('screen gone at ' + (goneT / 1000).toFixed(1) + ' s ' + JSON.stringify(gone.log));
+    // --profile <s> (PERF-LEAD 8 Dec): V8's sampling profiler from page second s to the hand's end (1 ms samples, ~1-3 % CPU),
+    // <out>/profile.cpuprofile (DevTools reads it) + profile_at.json (the page's performance.now() when it started: the
+    // samples' clock is another base) - names the functions inside the world build's long tasks behind the garage
+    let profOn = null;
+    if (PROF > 0) { const now0 = await rig.ev('performance.now()');
+      profOn = new Promise(r => setTimeout(r, Math.max(0, PROF * 1000 - now0))).then(async () => {
+        await rig.cmd('Profiler.enable'); await rig.cmd('Profiler.setSamplingInterval', { interval: 1000 });
+        await rig.cmd('Profiler.start'); const at = await rig.ev('performance.now()'); log('profiler on at ' + (at / 1000).toFixed(1) + ' s'); return at; })
+        .catch(e => { log('profiler: ' + (e && e.message)); return null; }); }
     const H = JSON.parse(await rig.ev(HAND(SECS, TAIL, ROW), (SECS + TAIL + 120) * 1000));
+    if (profOn) { const at = await profOn;
+      if (at != null) { try { const p = await rig.cmd('Profiler.stop'); const prof = p && (p.profile || (p.result && p.result.profile));
+        if (prof) { fs.writeFileSync(path.join(OUT, 'profile.cpuprofile'), JSON.stringify(prof)); fs.writeFileSync(path.join(OUT, 'profile_at.json'), JSON.stringify({ pageMs: at, startTime: prof.startTime })); res.profile = { pageMs: Math.round(at), samples: (prof.samples || []).length }; }
+        else res.profile = { error: 'no profile in ' + JSON.stringify(p).slice(0, 200) }; } catch (e) { res.profile = { error: String(e && e.message) }; } } }
     res.hand = H; res.bgDoneMs = H.bgDoneAt != null ? Math.round(H.bgDoneAt) : null;
     log('hand: ' + JSON.stringify(H));
     const n = await rig.ev("window.__GFLOG = FLIGHT_REC.rec.logParts().join(''); __GFLOG.length");
