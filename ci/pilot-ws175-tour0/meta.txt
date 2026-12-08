@@ -1,0 +1,10 @@
+job: pilot-ws175-tour0
+ref: 39e6c1dc1
+sha: 39e6c1dc19ee67d1bff4f9adf6a318d07ea5812f
+start: 2026-12-08T12:07:27Z
+nproc: 4
+node: v22.23.5
+build: 1 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  cd flyDiy && node --max-old-space-size=4096 tools/_tour_check.js --shard=0/4 --show
+end: 2026-12-08T14:02:29Z
