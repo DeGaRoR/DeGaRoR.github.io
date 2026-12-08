@@ -70,7 +70,15 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
     await P.until(() => W.BOOT && W.BOOT.state === 'gone', 600000);
     await P.until(() => !!W.CAGE_UI, 60000);
     await P.until(() => false, 6000);
-    W.requestAnimationFrame = () => 0;
+    // -28 (8 Dec): WITH NO FRAMES, NOTHING SLICED EVER FINISHES - the nose tank's first shaping (_cage_energy.js noseAuto)
+    // runs in rAF slices on a page (this node page's userAgent is a browser's, not 'node'), so a build whose shaping key
+    // was new read "fitting to the nose" for good and drew no tank: master's Cub was caught that way on BOTH ways (686/686,
+    // blind to its tank), and once R5 spared the snapshot its two whole builds the short way found its shape cached and
+    // drew it while the long way's stayed pending (700/695). The shaping's own slices (its `tick`, while a shaping is on
+    // its way) get their frames, as in a browser, and each way is read once its tank has settled (noseSettled).
+    // (Not TANK_AUTO_SYNC: that shapes inside the build and writes back mid-build - a path a browser never takes)
+    W.requestAnimationFrame = fn => (fn && fn.name === 'tick' && W.TANK_NOSE_PENDING && W.TANK_NOSE_PENDING() ? W.setTimeout(fn, 16) : 0);
+    const noseSettled = () => P.until(() => !(W.TANK_NOSE_PENDING && W.TANK_NOSE_PENDING()), 60000);
     const hash = () => { try { return crypto.createHash('sha1').update(JSON.stringify(W.CAGE_JOIN.export())).digest('hex').slice(0, 16); } catch (e) { return 'ERR ' + e.message; } };
     log('== ' + bk + '  boot spec ' + hash() + '  chain ' + (W.CAGE_CHAIN ? (W.CAGE_CHAIN.ok ? 'ok' : 'NOT OK: ' + W.CAGE_CHAIN.why) + ', ' + W.CAGE_CHAIN.layers.length + ' layers' : 'absent'));
     // FLOAT-CG (GPS-STALL, 3 Nov): a floatplane's station after the load - GATE JOINPARITY's float row (gear.floats x/y),
@@ -142,6 +150,7 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
       const relTxt = !U.release ? '' : relN ? '  release: partial [' + ((U.release.last && U.release.last.why) || '') + '; floor ' + ((U.release.last && U.release.last.floor) || '') + ']' + (U.release.last && U.release.last.sliced && relN ? ' sliced [' + U.release.last.sliced + '] in ' + ((U.release.slices || 0) - sl0) + ' task(s)' : '')
         : relW ? '  release: whole (' + ((U.release.last && U.release.last.whole) || '') + ')' : '  release: none';
       await P.until(() => false, SETTLE);
+      await noseSettled();
       const previews = U.preview ? U.preview.n - pv0 : 0, deforms = U.preview ? U.preview.deform - df0 : 0;
       const hA = hash(), A = JSON.parse(run(FP));
       const fwA = FW.splice(0), crA = crewFw();
@@ -151,10 +160,12 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
         try { U.build(); } finally { U.sheetKeep = true; W.RELEASE_FAST_OFF = false; cgPin = null; } };
       long();
       if (SETTLE > 1500) await P.until(() => false, SETTLE);
+      await noseSettled();
       const hB = hash(), B = JSON.parse(run(FP));
       const fwB = FW.slice(), crB = crewFw();
       long();
       if (SETTLE > 1500) await P.until(() => false, SETTLE);
+      await noseSettled();
       const C = JSON.parse(run(FP));
       const diffs = []; let noise = 0;
       for (let i = 0; i < Math.max(A.out.length, B.out.length); i++) {
