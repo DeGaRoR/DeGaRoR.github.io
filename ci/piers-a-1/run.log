@@ -103,3 +103,645 @@ GATE MAPBAKE: FAIL
 [run_gates] 13/14 jobs done · running FRAMECOST 34 s
 [run_gates] 13/14 jobs done · running FRAMECOST 64 s
 [run_gates] 13/14 jobs done · running FRAMECOST 94 s
+[run_gates] 13/14 jobs done · running FRAMECOST 124 s
+[run_gates] 13/14 jobs done · running FRAMECOST 154 s
+[run_gates] 13/14 jobs done · running FRAMECOST 184 s
+[run_gates] 13/14 jobs done · running FRAMECOST 214 s
+[run_gates] 13/14 jobs done · running FRAMECOST 244 s
+=== FRAMECOST ===
+GATE FRAMECOST
+  ok   S3 source: a side hangar is HOME's build - merged by material, its coarse rung and LOD (shedNodeAt), ~ the club shed's draws each
+  ok   S3 source: at most two side sheds, never HOME's twice
+  ok   S3 source: a shed is built again only when its place, dims, shell or dress change (nothing per frame)
+  ok   S3 source: nothing of it runs in the frame loop
+  ok   S3 source: no resident is drawn by the world's sheds (shut doors: premResidentsDrawn is FLEET-PROPS' to call)
+  ok   cub: the page booted, rolled out and rendered its views  (garage 161.2 s, roll-out 39.8 s, total 231.8 s wall; 535 programs; page errors 232)
+       memory after the roll-out (MiB, reported): {"heapUsed":858.8,"arrayBuffers":2698.2,"external":2765.3,"rss":4081}; at the end {"heapUsed":860.9,"arrayBuffers":2711.5,"external":2778.5,"rss":4127.5}
+       reads (reported): garage 1464 fetches 215.3 MiB, 262 images 55.4 MiB, canvas drawImage 517 / getImageData 458 (489.2 MiB); roll-out 0 fetches 0.0 MiB, 1 images 0.4 MiB, canvas drawImage 1 / getImageData 0 (0.0 MiB)
+       KTX2 (reported): ground packs 3 KTX2 (92 planes transcoded, 0 lent, 21.9 MiB) / 0 raw; fallbacks 0; target format 36492, 888 worker messages
+       crew (reported, AS6): 1 character(s) (ch20), 1 materials (1 on the budget set), 2 textures (2 KTX2, 0 images, 0 pending): 2.7 MiB on the GPU (ch20 2.7)
+  ok   cub: both views measured (stand, taxi)  (taxi at 263.5 727.6 0.716 route 4.3 m off)
+  info cub stand: the aeroplane draws 253 main + 0 shadow + 0 other (1 skinned), 147 materials, 15 programs, 279 meshes
+  info cub taxi: the aeroplane draws 253 main + 0 shadow + 0 other (1 skinned), 147 materials, 15 programs, 279 meshes
+  ok   cub: the scene is the page's - Jolene, its premises composed with Metlakatla cut, the ground raster on  (world jolene, premises true, 220 mk_ entries cut, raster true, depth reversed)
+  ok   cub: graphics gamer, shadows full  ({"preset":"gamer","shadows":"full"})
+  ok   cub: the island textures keep no CPU copy after upload, the class weights are unbuilt, a lost context re-derives every one (G906)  ({"n":4,"big":4,"heldAfterRollout":0,"classWeights":false,"rederived":4,"heldAfterRestore":4,"heldAfterReupload":0})
+  ok   cub: no script, timer or frame of the page threw
+  ok   cub: no draw samples a texture attached to the framebuffer it draws into (a feedback loop: GL_INVALID_OPERATION, nothing drawn - G1532)  (0 feedback draws, first [])
+  ok   cessna: the page booted, rolled out and rendered its views  (garage 184.4 s, roll-out 63.5 s, total 267.7 s wall; 562 programs; page errors 232)
+       memory after the roll-out (MiB, reported): {"heapUsed":924.6,"arrayBuffers":2704.3,"external":2771.3,"rss":4156.3}; at the end {"heapUsed":926.7,"arrayBuffers":2717.8,"external":2784.9,"rss":4377.1}
+       reads (reported): garage 1469 fetches 219.9 MiB, 259 images 55.3 MiB, canvas drawImage 528 / getImageData 462 (505.2 MiB); roll-out 0 fetches 0.0 MiB, 1 images 0.4 MiB, canvas drawImage 1 / getImageData 0 (0.0 MiB)
+       KTX2 (reported): ground packs 3 KTX2 (92 planes transcoded, 0 lent, 21.9 MiB) / 0 raw; fallbacks 0; target format 36492, 896 worker messages
+       crew (reported, AS6): 2 character(s) (ch20, ch22), 3 materials (3 on the budget set), 6 textures (6 KTX2, 0 images, 0 pending): 8.0 MiB on the GPU (ch20 2.7, ch22 5.3)
+  ok   cessna: both views measured (stand, taxi)  (taxi at 263.5 727.6 0.716 route 4 m off)
+  info cessna stand: the aeroplane draws 281 main + 0 shadow + 0 other (7 skinned), 157 materials, 18 programs, 312 meshes
+  info cessna taxi: the aeroplane draws 281 main + 0 shadow + 0 other (7 skinned), 157 materials, 18 programs, 312 meshes
+  ok   cessna: the scene is the page's - Jolene, its premises composed with Metlakatla cut, the ground raster on  (world jolene, premises true, 220 mk_ entries cut, raster true, depth reversed)
+  ok   cessna: graphics gamer, shadows full  ({"preset":"gamer","shadows":"full"})
+  ok   cessna: the island textures keep no CPU copy after upload, the class weights are unbuilt, a lost context re-derives every one (G906)  ({"n":4,"big":4,"heldAfterRollout":0,"classWeights":false,"rederived":4,"heldAfterRestore":4,"heldAfterReupload":0})
+  ok   cessna: no script, timer or frame of the page threw
+  ok   cessna: no draw samples a texture attached to the framebuffer it draws into (a feedback loop: GL_INVALID_OPERATION, nothing drawn - G1532)  (0 feedback draws, first [])
+  ok   SELF-TEST a_onBeforeRender_x100 turns the gate red  (1 counters: cb.onBeforeRender 4 -> 104)
+  ok   SELF-TEST b_uniformPerFrame_x1079 turns the gate red  (4 counters: gl.uniform1f 496.5 -> 512; gl.uniform3f 236 -> 268; gl.uniform4fv 2268 -> 2348)
+  ok   SELF-TEST c_matrixAutoUpdate_x13680 turns the gate red  (5 counters: three.updateMatrix 5113 -> 12067)
+  cub · stand · per frame: counter, baseline, now
+    stand/bytes.bufferSubData                         19072      19072  
+    stand/bytes.uniforms                             414928     414106  
+    stand/cb.onAfterRender                                2          2  
+    stand/cb.onBeforeRender                               4          4  
+    stand/draws.main                                   1034       1034  
+    stand/draws.other                                    17         17  
+    stand/draws.total                                  1097       1074  down
+    stand/gl.bindTexture                                745        744  
+    stand/gl.bindVertexArray                           1079       1056  down
+    stand/gl.bufferSubData                               13         13  
+    stand/gl.calls                                   9033.5       9058  
+    stand/gl.texSubImage2D                               71         71  
+    stand/gl.uniform1f                                  498      496.5  
+    stand/gl.uniform1fv                                  24         24  
+    stand/gl.uniform1i                                    2          2  
+    stand/gl.uniform3f                                  128        236  ALLOW
+    stand/gl.uniform4fv                                2268       2268  
+    stand/gl.uniformMatrix3fv                           140        140  
+    stand/gl.uniformMatrix4fv                          1222       1189  down
+    stand/gl.useProgram                                 169      168.5  
+    stand/grow.texSubImage2D                      104597104  106945416  RED
+    stand/programs                                       96       95.5  
+    stand/three.frustumTests                           1336       1336  
+    stand/three.renders                                  18         18  
+    stand/three.updateMatrix                           4538       5113  RED
+    stand/three.updateMatrixWorld                   13795.5    16538.5  RED
+    stand/tris.main                                22692000   22692000  
+    stand/world.grHeight                                  2          0  
+    stand/world.terrainH                              137.5      140.5  RED
+  FAIL cub stand/grow.texSubImage2D rose 104597104 -> 106945416 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL NAMED RED WS-154: the new sites' static objects not frozen (scenery-ship-24/30, L40T): +20 % matrix updates a frame - FIX: freeze them (render_premises freezeStatic) - cub stand/three.updateMatrix rose 4538 -> 5113 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL NAMED RED WS-154: the new sites' static objects not frozen (scenery-ship-24/30, L40T): +20 % matrix updates a frame - FIX: freeze them (render_premises freezeStatic) - cub stand/three.updateMatrixWorld rose 13795.5 -> 16538.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  cub · taxi (263.5, 727.6, 0.716, route 4.3 m off) · per frame: counter, baseline, now
+    taxi/bytes.bufferSubData                          19072      19072  
+    taxi/bytes.uniforms                              451352     451352  
+    taxi/cb.onAfterRender                                 2          2  
+    taxi/cb.onBeforeRender                                4          4  
+    taxi/draws.main                                    1135       1135  
+    taxi/draws.other                                     16         16  
+    taxi/draws.total                                   1173       1173  
+    taxi/gl.bindTexture                                 925        925  
+    taxi/gl.bindVertexArray                            1161       1161  
+    taxi/gl.bufferSubData                                13         13  
+    taxi/gl.calls                                     10255      10262  
+    taxi/gl.texSubImage2D                                87         87  
+    taxi/gl.uniform1f                                   637        637  
+    taxi/gl.uniform1fv                                   24         24  
+    taxi/gl.uniform1i                                     4          4  
+    taxi/gl.uniform4fv                                 2386       2386  
+    taxi/gl.uniformMatrix3fv                            325        325  
+    taxi/gl.uniformMatrix4fv                           1377       1377  
+    taxi/gl.useProgram                                168.5      168.5  
+    taxi/programs                                      80.5       80.5  
+    taxi/three.frustumTests                            1376       1376  
+    taxi/three.renders                                   17         17  
+    taxi/three.updateMatrix                            4552       5130  RED
+    taxi/three.updateMatrixWorld                      13874    16616.5  RED
+    taxi/tris.main                                 21913010   21913010  
+    taxi/world.terrainH                               141.5      144.5  ALLOW
+  FAIL NAMED RED WS-154: the new sites' static objects not frozen (scenery-ship-24/30, L40T): +20 % matrix updates a frame - FIX: freeze them (render_premises freezeStatic) - cub taxi/three.updateMatrix rose 4552 -> 5130 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL NAMED RED WS-154: the new sites' static objects not frozen (scenery-ship-24/30, L40T): +20 % matrix updates a frame - FIX: freeze them (render_premises freezeStatic) - cub taxi/three.updateMatrixWorld rose 13874 -> 16616.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  cub · boot steps: counter, baseline, now
+    boot/garage:aircraft/gl.calls                         0          0  
+    boot/garage:bake/gl.calls                          1716       1724  
+    boot/garage:bake/links                              109        109  
+    boot/garage:compile/gl.calls                      38428      38190  
+    boot/garage:compile/links                            85         63  down
+    boot/garage:craft/gl.calls                         2603       2679  ALLOW
+    boot/garage:craft/links                               2          7  ALLOW
+    boot/garage:craft/world.terrainH                     15         21  ALLOW
+    boot/garage:editor/gl.calls                        2483       2483  
+    boot/garage:firstFrame/gl.calls                   41889      41897  
+    boot/garage:firstFrame/world.grHeight                 5          0  down
+    boot/garage:frames/gl.calls                      136307     136221  
+    boot/garage:frames/links                              7          7  
+    boot/garage:garage/gl.calls                        2080       2080  
+    boot/garage:garage/links                              2          2  
+    boot/garage:images/gl.calls                          54         58  ALLOW
+    boot/garage:landing/gl.calls                      61478      61378  
+    boot/garage:landing/links                             1          1  
+    boot/garage:landing/world.grHeight                    5          1  down
+    boot/garage:parked/gl.calls                           0          0  
+    boot/garage:parking/gl.calls                          0          0  
+    boot/garage:recheck/gl.calls                       6548       6562  
+    boot/garage:restore/gl.calls                          0          0  
+    boot/garage:ring/gl.calls                          1005       1005  
+    boot/garage:scripts/gl.calls                         39         39  
+    boot/garage:scripts/world.grHeight                41574       2710  down
+    boot/garage:seed/gl.calls                             0          0  
+    boot/garage:settle/bytes.bufferData            18896680   35673896  ALLOW
+    boot/garage:settle/bytes.uniforms                555916     644752  ALLOW
+    boot/garage:settle/draws.total                     6385       7013  ALLOW
+    boot/garage:settle/gl.calls                       40211      45302  ALLOW
+    boot/garage:settle/links                             25         26  
+    boot/garage:settle/three.frustumTests               268        780  ALLOW
+    boot/garage:settle/three.updateMatrixWorld        35814      37834  ALLOW
+    boot/garage:snapshot/gl.calls                       992       1007  ALLOW
+    boot/garage:snapshot/links                           86         87  
+    boot/garage:spec/gl.calls                         20602      20883  ALLOW
+    boot/garage:spec/links                              141        163  ALLOW
+    boot/garage:town/gl.calls                          1982       1990  
+    boot/garage:town/links                               58         58  
+    boot/garage:treeBins/gl.calls                         0          0  
+    boot/garage:trees/gl.calls                            0          0  
+    boot/garage:upload/gl.calls                        3744       3744  
+    boot/garage:world/gl.calls                       169866     169866  
+    boot/garage:world/links                              17         17  
+    boot/garage:worldCompile/bytes.uniforms            4224       4096  down
+    boot/garage:worldCompile/gl.calls                   279        281  
+    boot/garage:worldCompile/links                        4          4  
+    boot/rollout:click/bytes.bufferData              147664  486686928  ALLOW
+    boot/rollout:click/bytes.uniforms             346359820  350370544  ALLOW
+    boot/rollout:click/draws.total                   950164     973948  ALLOW
+    boot/rollout:click/gl.calls                     6502669    6752114  ALLOW
+    boot/rollout:click/links                              3          3  
+    boot/rollout:click/three.frustumTests            253333     276885  ALLOW
+    boot/rollout:click/three.updateMatrixWorld      1916297    1970241  ALLOW
+    boot/rollout:landing/gl.calls                      1162       1167  
+    boot/rollout:restore/gl.calls                       116        116  
+  cessna · stand · per frame: counter, baseline, now
+    stand/bytes.bufferSubData                         19072      19072  
+    stand/bytes.uniforms                             439396     440694  
+    stand/cb.onAfterRender                                2          2  
+    stand/cb.onBeforeRender                               4          4  
+    stand/draws.main                                   1065       1065  
+    stand/draws.other                                    17         17  
+    stand/draws.total                                  1105       1105  
+    stand/gl.bindTexture                                770        770  
+    stand/gl.bindVertexArray                           1087       1087  
+    stand/gl.bufferSubData                               13         13  
+    stand/gl.calls                                     9449     9590.5  ALLOW
+    stand/gl.texSubImage2D                               72         72  
+    stand/gl.uniform1f                                  538        538  
+    stand/gl.uniform1fv                                  24         24  
+    stand/gl.uniform1i                                    2          2  
+    stand/gl.uniform3f                                  133        361  ALLOW
+    stand/gl.uniform4fv                                2414       2414  
+    stand/gl.uniformMatrix3fv                           164        164  
+    stand/gl.uniformMatrix4fv                          1254       1253  
+    stand/gl.useProgram                               176.5      176.5  
+    stand/programs                                     99.5       99.5  
+    stand/three.frustumTests                           1335       1335  
+    stand/three.renders                                  18         18  
+    stand/three.updateMatrix                           5915       6491  RED
+    stand/three.updateMatrixWorld                     14377    17120.5  RED
+    stand/tris.main                                22822489   22822489  
+    stand/world.grHeight                                  0          6  ALLOW
+    stand/world.terrainH                              137.5      140.5  RED
+  FAIL NAMED RED WS-154: the new sites' static objects not frozen (scenery-ship-24/30, L40T): +20 % matrix updates a frame - FIX: freeze them (render_premises freezeStatic) - cessna stand/three.updateMatrix rose 5915 -> 6491 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL NAMED RED WS-154: the new sites' static objects not frozen (scenery-ship-24/30, L40T): +20 % matrix updates a frame - FIX: freeze them (render_premises freezeStatic) (the cub's measured rise: the same world objects) - cessna stand/three.updateMatrixWorld rose 14377 -> 17120.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  cessna · taxi (263.5, 727.6, 0.716, route 4 m off) · per frame: counter, baseline, now
+    taxi/bytes.bufferSubData                          19072      19072  
+    taxi/bytes.uniforms                              475910     477078  
+    taxi/cb.onAfterRender                                 2          2  
+    taxi/cb.onBeforeRender                                4          4  
+    taxi/draws.main                                    1164       1164  
+    taxi/draws.other                                     16         16  
+    taxi/draws.total                                   1202       1202  
+    taxi/gl.bindTexture                                 942        942  
+    taxi/gl.bindVertexArray                            1190       1190  
+    taxi/gl.bufferSubData                                13         13  
+    taxi/gl.calls                                   10661.5      10772  ALLOW
+    taxi/gl.texSubImage2D                                88         88  
+    taxi/gl.uniform1f                                   671        671  
+    taxi/gl.uniform1fv                                   24         24  
+    taxi/gl.uniform1i                                     4          4  
+    taxi/gl.uniform4fv                                 2528       2528  
+    taxi/gl.uniformMatrix3fv                            352        352  
+    taxi/gl.uniformMatrix4fv                           1441       1441  
+    taxi/gl.useProgram                                175.5      175.5  
+    taxi/programs                                      84.5       84.5  
+    taxi/three.frustumTests                            1382       1382  
+    taxi/three.renders                                   17         17  
+    taxi/three.updateMatrix                            5928       6508  RED
+    taxi/three.updateMatrixWorld                      14455    17197.5  RED
+    taxi/tris.main                                 22040785   22040785  
+    taxi/world.terrainH                               141.5      144.5  ALLOW
+  FAIL NAMED RED WS-154: the new sites' static objects not frozen (scenery-ship-24/30, L40T): +20 % matrix updates a frame - FIX: freeze them (render_premises freezeStatic) - cessna taxi/three.updateMatrix rose 5928 -> 6508 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL NAMED RED WS-154: the new sites' static objects not frozen (scenery-ship-24/30, L40T): +20 % matrix updates a frame - FIX: freeze them (render_premises freezeStatic) - cessna taxi/three.updateMatrixWorld rose 14455 -> 17197.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  cessna · boot steps: counter, baseline, now
+    boot/garage:aircraft/gl.calls                         0          0  
+    boot/garage:bake/gl.calls                          1793       1801  
+    boot/garage:bake/links                              116        116  
+    boot/garage:compile/gl.calls                      38588      38306  
+    boot/garage:compile/links                            92         66  down
+    boot/garage:craft/gl.calls                         2816       2892  ALLOW
+    boot/garage:craft/links                               2          7  ALLOW
+    boot/garage:craft/three.updateMatrixWorld         66034      67088  ALLOW
+    boot/garage:craft/world.terrainH                     15         21  ALLOW
+    boot/garage:editor/gl.calls                        2483       2483  
+    boot/garage:firstFrame/gl.calls                   49052      49060  
+    boot/garage:firstFrame/world.grHeight                 5          0  down
+    boot/garage:frames/gl.calls                      140836     140740  
+    boot/garage:frames/links                              7          7  
+    boot/garage:garage/gl.calls                        2080       2080  
+    boot/garage:garage/links                              2          2  
+    boot/garage:images/gl.calls                          44         48  ALLOW
+    boot/garage:landing/gl.calls                      69641      69541  
+    boot/garage:landing/world.grHeight                    5          1  down
+    boot/garage:parked/gl.calls                           0          0  
+    boot/garage:parking/gl.calls                          0          0  
+    boot/garage:parking/three.updateMatrixWorld        2034       1695  down
+    boot/garage:recheck/gl.calls                       6838       6852  
+    boot/garage:restore/gl.calls                          0          0  
+    boot/garage:ring/gl.calls                             0          0  
+    boot/garage:scripts/gl.calls                         39         39  
+    boot/garage:scripts/world.grHeight                41574       2710  down
+    boot/garage:seed/gl.calls                             0          0  
+    boot/garage:settle/bytes.bufferData            18896680   35673896  ALLOW
+    boot/garage:settle/bytes.uniforms                555916     644752  ALLOW
+    boot/garage:settle/draws.total                     6385       7013  ALLOW
+    boot/garage:settle/gl.calls                       40211      45302  ALLOW
+    boot/garage:settle/links                             25         26  
+    boot/garage:settle/three.frustumTests               268        780  ALLOW
+    boot/garage:settle/three.updateMatrixWorld        37089      39109  ALLOW
+    boot/garage:snapshot/gl.calls                       981        996  ALLOW
+    boot/garage:snapshot/links                           85         86  
+    boot/garage:spec/gl.calls                         22822      23147  ALLOW
+    boot/garage:spec/links                              156        182  ALLOW
+    boot/garage:town/gl.calls                          1982       1990  
+    boot/garage:town/links                               58         58  
+    boot/garage:treeBins/gl.calls                         0          0  
+    boot/garage:trees/gl.calls                            0          0  
+    boot/garage:upload/gl.calls                        3745       3745  
+    boot/garage:world/gl.calls                       169866     169866  
+    boot/garage:world/links                              17         17  
+    boot/garage:worldCompile/bytes.uniforms            4224       4096  down
+    boot/garage:worldCompile/gl.calls                   268        270  
+    boot/garage:worldCompile/links                        3          3  
+    boot/rollout:click/bytes.bufferData              147664  486686928  ALLOW
+    boot/rollout:click/bytes.uniforms             386614648  390625036  ALLOW
+    boot/rollout:click/draws.total                  1072073    1095857  ALLOW
+    boot/rollout:click/gl.calls                     7325132    7574605  ALLOW
+    boot/rollout:click/links                              7          3  down
+    boot/rollout:click/three.frustumTests            258783     282335  ALLOW
+    boot/rollout:click/three.updateMatrixWorld      2524962    2578906  ALLOW
+    boot/rollout:landing/gl.calls                      1162       1167  
+    boot/rollout:restore/gl.calls                       116        116  
+  ok   the baseline exists (tools/perf/framecost_baseline.json; --update writes it)
+  ratchet down: 15 counters fell below the baseline - run `node tools/_framecost_check.js --update` to keep the gain
+  ALLOWED: 46 rises admitted by the ALLOW list
+  wall 268.1 s
+  HINT: stand/taxi draws.shadow/main, uniforms up after an app.js / viewer edit? run `node tools/parked_cook.js --check` first - a STALE cook captures the parked aeroplanes live (re-cook with parked_cook.js; the train re-cooks on its final build)
+GATE FRAMECOST: FAIL (11)
+(exit code 1)
+=== STRIPINC ===
+  a road point near a strip (r_taxi_e): the material map kept, the same as a full paint
+  a road point near a strip (r_taxi_e): incremental yes, 3 of 23 strips stood in 11909 ms; the full repaint 20344 ms; 23 of 23 strips the same
+GATE STRIPINC: PASS
+=== UILAYER ===
+UILAYER: 39 ok, 0 failed
+GATE UILAYER: PASS
+=== RWYKIT ===
+GATE RWYKIT - the runway kit (WS-138)
+  51 ok, 0 failed
+GATE RWYKIT: PASS
+=== COMMITHYGIENE ===
+note: 7 commit(s) since origin/master (merge-base 953b88f07)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== HOUSE ===
+signs: 11 on posts, 204 stands / spots; the nearest s_club/clubhouse 19.1 m from HOME apron:46:195
+GATE HOUSE: PASS
+=== LODS ===
+    far town | HLOD.gain = 0.2
+    city pack | farGain = 0.2
+GATE LODS: PASS
+=== PREMISES ===
+5b the strips' drainage domes (G413) move the bare bake at 1 of 400 outside samples — the bake's, not the layer's
+     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): marine/net pens @69,-10640 | marine/wharf deck, small @-1452,-8371 | marine/seaplane float @2210,-17381
+  ! 14a island_jolene has no issues — terrain a44~t and tw_t_platform: two flattens at different levels overlap
+  ! 14e a pier, a float and a wharf reaches the water — marine/seaplane float @6151,-5556
+  ! 14q the record without the town has no issues — terrain a44~t and tw_t_platform: two flattens at different levels overlap
+  ! 14q ...with no issue — terrain a44~t and tw_t_platform: two flattens at different levels overlap
+GATE PREMISES: FAIL (4)
+(exit code 1)
+=== BLDLIGHT ===
+WARN 1 (WS-150, 1 Dec 2026, the user to rule: QUESTIONS-FOR-USER-2026-12-01 q10): 24 bags under 2 % - HOUSE_GEN|shore cabin|deck 0.57 %; HOUSE_GEN|modern dark|metal 0.58 %; HOUSE_GEN|lighthouse|metal 0.58 %; HOUSE_GEN|lighthouse octagon|metal 0.58 %; HOUSE_GEN|school|metal 0.58 %; HOUSE_GEN|police|metal 0.58 %; HOUSE_GEN|bear tours|deck 0.57 %; HOUSE_GEN|vet clinic|metal 0.59 %; HOUSE_GEN|garage|deck 0.57 %; HOUSE_GEN|woodshed|deck 0.57 %; HOUSE_GEN|saltbox farmhouse|deck 0.57 %; HOUSE_GEN|gambrel barn|siding 0.86 %; HOUSE_GEN|gambrel barn|deck 0.57 %; HOUSE_GEN|gambrel barn|siding2 0.86 %; HOUSE_GEN|gambrel barn|siding3 0.86 %; HOUSE_GEN|control tower|metal 0.58 %; HOUSE_GEN|flight service|metal 0.58 %; HOUSE_GEN|tram top station|deck 0.57 %; HOUSE_GEN|tram base station|deck 0.57 %; HOUSE_GEN|log cabin|deck 0.57 %; SHED_GEN|wood shed|siding 0.57 %; SHED_GEN|tool shed|siding 0.57 %; SHED_GEN|trapper cabin|siding 0.57 %; SHED_GEN|lean-to|siding 0.57 %
+  1: 1747 bags estimated; the darkest 0.57 % (HOUSE_GEN shore cabin deck)
+  2: meteo 96 % snow
+  2: HOME 0 % snow
+  - 1 MARINE_GEN "trestle pier": no bag under 2 % of the light: pile 1.2 %
+  - 1 MARINE_GEN "trestle pier, long": no bag under 2 % of the light: pile 1.2 %
+  - 1 MARINE_GEN "landing float": no bag under 2 % of the light: pile 1.2 %
+  - 1 MARINE_GEN "seaplane float": no bag under 2 % of the light: pile 1.2 %
+  - 1 MARINE_GEN "boat harbour floats": no bag under 2 % of the light: pile 1.2 %
+130 checks
+GATE BLDLIGHT: FAIL (5)
+(exit code 1)
+=== PIERS ===
+1 WHAT DOCKS NEVER MOVES
+  ok   preset trestle pier: plan, footprint, deck and its ends as before  (deck 3.3)
+  ok   preset trestle pier: the boards' top is the deck  (3.3 vs 3.3)
+  ok   preset trestle pier, long: plan, footprint, deck and its ends as before  (deck 3.5)
+  ok   preset trestle pier, long: the boards' top is the deck  (3.5 vs 3.5)
+  ok   preset seaplane float: plan, footprint, deck and its ends as before  (deck 0.92)
+  ok   preset seaplane float: the boards' top is the deck  (0.92 vs 0.92)
+  ok   preset seaplane float: the gangway's ends as before  ([-27,4.3,-13,1.1])
+  ok   preset landing float: plan, footprint, deck and its ends as before  (deck 0.92)
+  ok   preset landing float: the boards' top is the deck  (0.92 vs 0.92)
+  ok   preset landing float: the gangway's ends as before  ([-24,4.3,-10,1.1])
+  ok   preset boat harbour floats: plan, footprint, deck and its ends as before  (deck 0.92)
+  ok   preset boat harbour floats: the boards' top is the deck  (0.92 vs 0.92)
+  ok   preset boat harbour floats: the gangway's ends as before  ([-46,4.3,-30,1.1])
+  ok   mk_mp_west trestle pier, long: plan, footprint, deck and its ends as before  (deck 3.9)
+  ok   mk_mp_west trestle pier, long: the boards' top is the deck  (3.9 vs 3.9)
+  ok   mk_mp_air trestle pier: plan, footprint, deck and its ends as before  (deck 3.1)
+  ok   mk_mp_air trestle pier: the boards' top is the deck  (3.1 vs 3.1)
+  ok   mk_mf_air seaplane float: plan, footprint, deck and its ends as before  (deck 0.92)
+  ok   mk_mf_air seaplane float: the boards' top is the deck  (0.92 vs 0.92)
+  ok   mk_mf_harb_a boat harbour floats: plan, footprint, deck and its ends as before  (deck 0.92)
+  ok   mk_mf_harb_a boat harbour floats: the boards' top is the deck  (0.92 vs 0.92)
+  ok   mk_mf_harb_a boat harbour floats: the gangway's ends as before  ([-73,4.3,-55,1.1])
+  ok   mk_mf_harb_b boat harbour floats: plan, footprint, deck and its ends as before  (deck 0.92)
+  ok   mk_mf_harb_b boat harbour floats: the boards' top is the deck  (0.92 vs 0.92)
+  ok   mk_mf_small boat harbour floats: plan, footprint, deck and its ends as before  (deck 0.92)
+  ok   mk_mf_small boat harbour floats: the boards' top is the deck  (0.92 vs 0.92)
+  ok   mk_mf_small boat harbour floats: the gangway's ends as before  ([-40,4.3,-28,1.1])
+  ok   mk_mp_bayside trestle pier: plan, footprint, deck and its ends as before  (deck 3.3)
+  ok   mk_mp_bayside trestle pier: the boards' top is the deck  (3.3 vs 3.3)
+2 THE COST
+  ok   preset trestle pier: the old bags + the buoys, nothing else (draws)  (deck pile beam steel buoy glass)
+  ok   preset trestle pier: lod 0 within its cap  (15844 <= 17000, was 4100)
+  ok   preset trestle pier: lod 1 no heavier than the old pier  (1864 <= 4100)
+  ok   preset trestle pier, long: the old bags + the buoys, nothing else (draws)  (deck pile beam steel buoy glass)
+  ok   preset trestle pier, long: lod 0 within its cap  (25072 <= 27000, was 6264)
+  ok   preset trestle pier, long: lod 1 no heavier than the old pier  (2832 <= 6264)
+  ok   preset seaplane float: the old bags + the buoys, nothing else (draws)  (deck beam steel body buoy glass (dropped: pile))
+  ok   preset seaplane float: lod 0 within its cap  (15142 <= 16500, was 3396)
+  ok   preset seaplane float: lod 1 no heavier than the old pier  (1008 <= 3396)
+  ok   preset landing float: the old bags + the buoys, nothing else (draws)  (deck beam steel body buoy glass (dropped: pile))
+  ok   preset landing float: lod 0 within its cap  (8894 <= 9700, was 1268)
+  ok   preset landing float: lod 1 no heavier than the old pier  (912 <= 1268)
+  ok   preset boat harbour floats: the old bags + the buoys, nothing else (draws)  (deck beam steel body buoy glass (dropped: pile))
+  ok   preset boat harbour floats: lod 0 within its cap  (35466 <= 65000, was 8536)
+  ok   preset boat harbour floats: lod 1 no heavier than the old pier  (1320 <= 8536)
+  ok   mk_mp_west trestle pier, long: the old bags + the buoys, nothing else (draws)  (deck pile beam steel buoy glass)
+  ok   mk_mp_west trestle pier, long: lod 0 within its cap  (18792 <= 27000, was 4728)
+  ok   mk_mp_west trestle pier, long: lod 1 no heavier than the old pier  (2160 <= 4728)
+  ok   mk_mp_air trestle pier: the old bags + the buoys, nothing else (draws)  (deck pile beam steel buoy glass)
+  ok   mk_mp_air trestle pier: lod 0 within its cap  (15924 <= 17000, was 3800)
+  ok   mk_mp_air trestle pier: lod 1 no heavier than the old pier  (1712 <= 3800)
+  ok   mk_mf_air seaplane float: the old bags + the buoys, nothing else (draws)  (deck beam steel body buoy glass (dropped: pile))
+  ok   mk_mf_air seaplane float: lod 0 within its cap  (13196 <= 16500, was 2768)
+  ok   mk_mf_air seaplane float: lod 1 no heavier than the old pier  (520 <= 2768)
+  ok   mk_mf_harb_a boat harbour floats: the old bags + the buoys, nothing else (draws)  (deck beam steel body buoy glass (dropped: pile))
+  ok   mk_mf_harb_a boat harbour floats: lod 0 within its cap  (59628 <= 65000, was 14812)
+  ok   mk_mf_harb_a boat harbour floats: lod 1 no heavier than the old pier  (1576 <= 14812)
+  ok   mk_mf_harb_b boat harbour floats: the old bags + the buoys, nothing else (draws)  (deck beam steel body buoy glass (dropped: pile))
+  ok   mk_mf_harb_b boat harbour floats: lod 0 within its cap  (41654 <= 65000, was 9856)
+  ok   mk_mf_harb_b boat harbour floats: lod 1 no heavier than the old pier  (856 <= 9856)
+  ok   mk_mf_small boat harbour floats: the old bags + the buoys, nothing else (draws)  (deck beam steel body buoy glass (dropped: pile))
+  ok   mk_mf_small boat harbour floats: lod 0 within its cap  (28788 <= 65000, was 6040)
+  ok   mk_mf_small boat harbour floats: lod 1 no heavier than the old pier  (1136 <= 6040)
+  ok   mk_mp_bayside trestle pier: the old bags + the buoys, nothing else (draws)  (deck pile beam steel buoy glass)
+  ok   mk_mp_bayside trestle pier: lod 0 within its cap  (14356 <= 17000, was 3720)
+  ok   mk_mp_bayside trestle pier: lod 1 no heavier than the old pier  (1676 <= 3720)
+  FAIL every dock stand at or under master (the piers within 600 m: lod 0 inside their edge, lod 1 past it, vs the old builds)  (mk_mp_air 32416 > 17336; mk_mf_air 32416 > 17336; mk_mf_harb_a 103442 > 29396; mk_mf_harb_b 103442 > 29396; mk_mf_small 31020 > 12608; mk_mp_bayside 83374 > 24556; s6 15844 > 4100; s13 83374 > 24556; s15 36548 > 24556; s17 83374 > 24556; s18 97354 > 24556; s23 33966 > 7532; s28 33966 > 7532; s29 15142 > 3396; s37 15142 > 3396; s48 35466 > 8536; s49 24036 > 4664; s55 24036 > 4664; s60 15142 > 3396; s63 15142 > 3396)
+  ok   every pro pier and float carries its near edge (lodR: 124 m at the game view)  (all 21)
+  ok   the island's piers and floats  (21 placed: 104976 tris before, 445216 near (lod 0), 29428 far (lod 1))
+  ok   the far island no heavier than before  (29428 <= 104976)
+5 THE PIECES (the user 7 Dec: "realistic collision boxes")
+  ok   preset trestle pier: every piece stands (a hull)  (90 pieces)
+  ok   preset trestle pier: the walk pieces top out at the deck  (3.3 vs 3.3)
+  ok   preset trestle pier: contact buoys hung  (10 fenders, 2 float buoys)
+  ok   preset trestle pier: each fender hits at its axis, misses 5 cm off its skin  (10 / 10)
+  ok   preset trestle pier: lod 1 and P.pro = 0 keep the raster
+  ok   preset trestle pier, long: every piece stands (a hull)  (126 pieces)
+  ok   preset trestle pier, long: the walk pieces top out at the deck  (3.5 vs 3.5)
+  ok   preset trestle pier, long: contact buoys hung  (13 fenders, 2 float buoys)
+  ok   preset trestle pier, long: each fender hits at its axis, misses 5 cm off its skin  (13 / 13)
+  ok   preset trestle pier, long: lod 1 and P.pro = 0 keep the raster
+  ok   preset seaplane float: every piece stands (a hull)  (39 pieces)
+  ok   preset seaplane float: the walk pieces top out at the deck  (0.92 vs 0.92)
+  ok   preset seaplane float: contact buoys hung  (14 fenders, 4 float buoys)
+  ok   preset seaplane float: each fender hits at its axis, misses 5 cm off its skin  (14 / 14)
+  ok   preset seaplane float: lod 1 and P.pro = 0 keep the raster
+  ok   preset landing float: every piece stands (a hull)  (26 pieces)
+  ok   preset landing float: the walk pieces top out at the deck  (0.92 vs 0.92)
+  ok   preset landing float: contact buoys hung  (7 fenders, 2 float buoys)
+  ok   preset landing float: each fender hits at its axis, misses 5 cm off its skin  (7 / 7)
+  ok   preset landing float: lod 1 and P.pro = 0 keep the raster
+  ok   preset boat harbour floats: every piece stands (a hull)  (79 pieces)
+  ok   preset boat harbour floats: the walk pieces top out at the deck  (0.92 vs 0.92)
+  ok   preset boat harbour floats: contact buoys hung  (36 fenders, 10 float buoys)
+  ok   preset boat harbour floats: each fender hits at its axis, misses 5 cm off its skin  (36 / 36)
+  ok   preset boat harbour floats: lod 1 and P.pro = 0 keep the raster
+  ok   mk_mp_west trestle pier, long: every piece stands (a hull)  (113 pieces)
+  ok   mk_mp_west trestle pier, long: the walk pieces top out at the deck  (3.9 vs 3.9)
+  ok   mk_mp_west trestle pier, long: contact buoys hung  (19 fenders, 2 float buoys)
+  ok   mk_mp_west trestle pier, long: each fender hits at its axis, misses 5 cm off its skin  (19 / 19)
+  ok   mk_mp_west trestle pier, long: lod 1 and P.pro = 0 keep the raster
+  ok   mk_mp_air trestle pier: every piece stands (a hull)  (74 pieces)
+  ok   mk_mp_air trestle pier: the walk pieces top out at the deck  (3.1 vs 3.1)
+  ok   mk_mp_air trestle pier: contact buoys hung  (6 fenders, 2 float buoys)
+  ok   mk_mp_air trestle pier: each fender hits at its axis, misses 5 cm off its skin  (6 / 6)
+  ok   mk_mp_air trestle pier: lod 1 and P.pro = 0 keep the raster
+  ok   mk_mf_air seaplane float: every piece stands (a hull)  (35 pieces)
+  ok   mk_mf_air seaplane float: the walk pieces top out at the deck  (0.92 vs 0.92)
+  ok   mk_mf_air seaplane float: contact buoys hung  (14 fenders, 4 float buoys)
+  ok   mk_mf_air seaplane float: each fender hits at its axis, misses 5 cm off its skin  (14 / 14)
+  ok   mk_mf_air seaplane float: lod 1 and P.pro = 0 keep the raster
+  ok   mk_mf_harb_a boat harbour floats: every piece stands (a hull)  (117 pieces)
+  ok   mk_mf_harb_a boat harbour floats: the walk pieces top out at the deck  (0.92 vs 0.92)
+  ok   mk_mf_harb_a boat harbour floats: contact buoys hung  (62 fenders, 14 float buoys)
+  ok   mk_mf_harb_a boat harbour floats: each fender hits at its axis, misses 5 cm off its skin  (62 / 62)
+  ok   mk_mf_harb_a boat harbour floats: lod 1 and P.pro = 0 keep the raster
+  ok   mk_mf_harb_b boat harbour floats: every piece stands (a hull)  (87 pieces)
+  ok   mk_mf_harb_b boat harbour floats: the walk pieces top out at the deck  (0.92 vs 0.92)
+  ok   mk_mf_harb_b boat harbour floats: contact buoys hung  (45 fenders, 11 float buoys)
+  ok   mk_mf_harb_b boat harbour floats: each fender hits at its axis, misses 5 cm off its skin  (45 / 45)
+  ok   mk_mf_harb_b boat harbour floats: lod 1 and P.pro = 0 keep the raster
+  ok   mk_mf_small boat harbour floats: every piece stands (a hull)  (68 pieces)
+  ok   mk_mf_small boat harbour floats: the walk pieces top out at the deck  (0.92 vs 0.92)
+  ok   mk_mf_small boat harbour floats: contact buoys hung  (31 fenders, 8 float buoys)
+  ok   mk_mf_small boat harbour floats: each fender hits at its axis, misses 5 cm off its skin  (31 / 31)
+  ok   mk_mf_small boat harbour floats: lod 1 and P.pro = 0 keep the raster
+  ok   mk_mp_bayside trestle pier: every piece stands (a hull)  (86 pieces)
+  ok   mk_mp_bayside trestle pier: the walk pieces top out at the deck  (3.3 vs 3.3)
+  ok   mk_mp_bayside trestle pier: contact buoys hung  (13 fenders, 2 float buoys)
+  ok   mk_mp_bayside trestle pier: each fender hits at its axis, misses 5 cm off its skin  (13 / 13)
+  ok   mk_mp_bayside trestle pier: lod 1 and P.pro = 0 keep the raster
+3 THE REST AS IT WAS
+  ok   wharf deck: the wharf's build unchanged  (5692 vs 5692)
+  ok   wharf deck, small: the wharf's build unchanged  (2960 vs 2960)
+  ok   preset trestle pier: P.pro = 0 is the old build  (4100 vs 4100)
+  ok   preset seaplane float: P.pro = 0 is the old build  (3396 vs 3396)
+4 CLEAN
+  ok   preset trestle pier lod 0: no NaN, indices in range
+  ok   preset trestle pier lod 1: no NaN, indices in range
+  ok   preset trestle pier, long lod 0: no NaN, indices in range
+  ok   preset trestle pier, long lod 1: no NaN, indices in range
+  ok   preset seaplane float lod 0: no NaN, indices in range
+  ok   preset seaplane float lod 1: no NaN, indices in range
+  ok   preset landing float lod 0: no NaN, indices in range
+  ok   preset landing float lod 1: no NaN, indices in range
+  ok   preset boat harbour floats lod 0: no NaN, indices in range
+  ok   preset boat harbour floats lod 1: no NaN, indices in range
+  ok   mk_mp_west trestle pier, long lod 0: no NaN, indices in range
+  ok   mk_mp_west trestle pier, long lod 1: no NaN, indices in range
+  ok   mk_mp_air trestle pier lod 0: no NaN, indices in range
+  ok   mk_mp_air trestle pier lod 1: no NaN, indices in range
+  ok   mk_mf_air seaplane float lod 0: no NaN, indices in range
+  ok   mk_mf_air seaplane float lod 1: no NaN, indices in range
+  ok   mk_mf_harb_a boat harbour floats lod 0: no NaN, indices in range
+  ok   mk_mf_harb_a boat harbour floats lod 1: no NaN, indices in range
+  ok   mk_mf_harb_b boat harbour floats lod 0: no NaN, indices in range
+  ok   mk_mf_harb_b boat harbour floats lod 1: no NaN, indices in range
+  ok   mk_mf_small boat harbour floats lod 0: no NaN, indices in range
+  ok   mk_mf_small boat harbour floats lod 1: no NaN, indices in range
+  ok   mk_mp_bayside trestle pier lod 0: no NaN, indices in range
+  ok   mk_mp_bayside trestle pier lod 1: no NaN, indices in range
+  ok   a float wears the library's sets (deck, beam, pile, steel, body)
+  ok   a wharf keeps its flat look
+GATE PIERS: FAIL (1)
+(exit code 1)
+=== PREMCOOK ===
+GATE PREMCOOK
+1. the manifest
+  ok   src/core/premises_packs.json names jolene (tools/premises_cook.js --island jolene)
+  ok   its fixture tools/fixtures/island_jolene.json is on disk
+  ok   both variants cooked (default, town)
+  ok   G841: every variant ships its tallies (default 502, town 990 entries)
+  ok   945 cell files named, all on disk
+     raster 779 cells 101.11 MB; places default 67 cells 273.1 KB, town 97 cells 1047.0 KB (total 104856 KB)
+2. the cook is fresh
+     re-cooked in memory in 270.1 s
+  FAIL the page's placement code (lifted from render_premises.js) is the one cooked (58cfcffdd1ed0fca / b2696a3bae87a7ad)
+  ok   default: the record is the one cooked (77238365b03f41af / 77238365b03f41af)
+  FAIL default: the placements hash as cooked - 502 things, 367096b3170c181f / f965aca66095fe96
+  FAIL default: every place cell as cooked, byte for byte (67 cells, 11 differ)
+  ok   default: the tallies as cooked, byte for byte (502 entries, 1f40b5f10c791fdb)
+  ok   town: the record is the one cooked (323d9391b1a1d331 / 323d9391b1a1d331)
+  FAIL town: the placements hash as cooked - 990 things, 9efe658fba00c5d3 / 01b017bd33a7bbb3
+  FAIL town: every place cell as cooked, byte for byte (97 cells, 14 differ)
+  ok   town: the tallies as cooked, byte for byte (990 entries, eb908bb775935265)
+  ok   every raster cell as cooked: its signature and its bytes (779 cells, 0 differ)
+3. the raster, loaded
+     compose + load: 2785 ms with the cook, 2775 ms without (the difference: the cells' signatures and indexes)
+  ok   default: every cooked cell of the variant taken (579 taken, 113 refused; 579 cooked, 113 of the other variant's to refuse)
+  ok   under the cooked cells the ground is the lazy raster's: worst 0.0355 mm on 694800 points
+     inside a bumpy strip: worst 67.8 mm at (3002.3, -2863.0) (<= 120 mm: the bumpiness's named cost)
+  ok   ...and the analytic ground's within PREMRASTER's tolerances: p99 1.02 mm, p99.9 3.7 mm, worst 25.1 mm at (7255.7, -15071.2))
+  ok   nothing baked under the cook, only decoded (35918 tiles decoded in 1397 ms, 0.039 ms a tile; 0 baked)
+     the lazy raster on the same points: 35918 tiles baked in 44294 ms (1.233 ms a tile)
+  ok   the stand's pad reads its level under the cook (30.600 m): 0.0e+0 m at 400 points
+  ok   the ceiling bounds the cooked ground: 44 rectangles, 50146 points, 0 above it
+4. a stale cook is detected
+  ok   a flatten under a cooked cell (t_pad)
+  ok   the edited cells are refused, the rest load (572 taken, 120 refused)
+  ok   the refused cells read the lazy bake of the edited record, exactly (2000 points on the edited pad, 0 differ)
+  ok   a fixture edit (the record's seed) changes the places' hash
+  ok   a generator edit (HOUSE_GEN.randomHouse, +1 cm) changes the places' hash
+  ok   a page edit (buildHouse's seed, premises_build.js genHouse) changes the places' hash
+  ok   ...and the unedited cook gives it back, twice (977f90f09e1bcf46)
+5. the flag
+  ok   off by default: no option, no environment - the analytic ground (the same bits as before)
+  ok   the page's island loader reads ?raster / flydiy.raster and fetches the raster cells only under the flag (ON unless 0 since 2026-09-27); the places' tallies whatever it says (G841)
+6. the cook's tallies (G841)
+  ok   default: the tallies read back (502 entries)
+  FAIL default: the queue built BACKWARDS on the cooked tallies gives the cooked placements (502 things, hash 367096b3170c181f / f965aca66095fe96, 11 cells differ; 17.9 s)
+  ok   default: makeTallies.at(rank) is the running sum at every rank (502 ranks, 0 differ)
+GATE PREMCOOK: FAIL
+[stderr]
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+(exit code 1)
+=== TARR ===
+
+[stderr]
+<anonymous_script>:7
+  let _lq = abs(vLodR), _lE = floor(_lq / 1024.0), _lr = _lq - 1024.0 * _lE; _lE = _lE > 0.5 ? _lE : _lr; let _la = uLodS > 0.0 ? clamp(_lr * uLodS, 60.0, 600.0) : uLodA, _lw = max(uLodS > 0.0 ? _la * uLodW / max(uLodA, 1.0) : uLodW, 1e-3), _lb = uLodSB > 0.0 ? max(_lr * uLodSB, _la + _lw) : uLodB;
+                              ^
+
+ReferenceError: floor is not defined
+    at eval (eval at toJs0 (/workspace/wt-piers-a-1/flyDiy/tools/_tarr_check.js:249:22), <anonymous>:7:31)
+    at /workspace/wt-piers-a-1/flyDiy/tools/_tarr_check.js:250:85
+    at Object.<anonymous> (/workspace/wt-piers-a-1/flyDiy/tools/_tarr_check.js:256:73)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
+(exit code 1)
+=== OBSTACLE ===
+1. the shape
+  ok   a 4.5 x 1.8 x 1.5 box at 0.5 m is 4 x 10 occupied cells, top 1.5 (40, 1.5)
+  ok   a point near the roof goes UP 0.25
+  ok   a point deep in a grounded box goes UP, never into the ground (1.05)
+  ok   a point by the side wall goes SIDEWAYS, outward, in the world frame (0.76,0.00,-0.24)
+  ok   a point by the nose goes out through the nose
+  ok   outside, above and below are free
+  ok   under a deck on posts the air is free
+  ok   just under its underside a point goes DOWN (-0.10)
+2. the registry
+  ok   two added, maxTop the taller
+  ok   near() answers by bin
+  ok   move re-bins and turns
+  ok   remove drops the bins and re-reads maxTop
+  ok   a thing astride a bin edge is in both bins
+3. the discrepancy against the baked meshes
+  ok   101 baked props rasterised from their own geometry
+  ok   every vertex of every mesh lies inside its shape (worst miss 0.0000 m)
+  ok   no shape reaches more than a cell (0.5 m) outside its mesh's box (worst 0.000 m) - the 1 m rule holds by construction
+  ok   no prop off the rule
+4. the solver stops at a wall
+  ok   both runs finite and rolling (8.8 m/s at the most)
+  ok   with no wall the aeroplane rolls through the place (86.2 m)
+  ok   against the wall the solver reports nodes in contact (2 at the most)
+  ok   the nose never passes the far face of the wall (70.2 m of 78)
+  ok   the CG stays this side of the wall (62.5 m of 70)
+  FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+5. the world
+  ok   the analytic world registers its 132 settlement buildings (132)
+  ok   a settlement building answers near() at its own place
+25 checks, 1 failed
+GATE OBSTACLE: FAIL
+(exit code 1)
+
+──────── summary ────────
+MAPBAKE   FAIL    29.5 s
+FRAMECOST FAIL   268.1 s
+STRIPINC  PASS   311.5 s
+UILAYER   PASS     1.4 s
+RWYKIT    PASS    12.5 s
+COMMITHYGIENE PASS     1.0 s
+HOUSE     PASS    28.8 s
+LODS      PASS    41.7 s
+PREMISES  FAIL    70.4 s
+BLDLIGHT  FAIL     5.9 s
+PIERS     FAIL     8.7 s
+PREMCOOK  FAIL   405.9 s
+TARR      FAIL     0.6 s
+OBSTACLE  FAIL    11.4 s
+total           1197.4 s
+wall             744.5 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
