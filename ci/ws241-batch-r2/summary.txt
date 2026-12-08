@@ -236,6 +236,7 @@ CLIP FAIL  FAIL c172/rest: navAerial/centre [access, on body body] 22.3 mm INTO 
     FAIL c172/-full: navAerial/centre [access, on body body] 22.3 mm INTO edFinSkin (allow 3.4 mm), 17% of 216 v buried, at (0.00, 0.58, -0.82)
     FAIL c172/flex: navAerial/centre [access, on body body] 22.3 mm INTO edFinSkin (allow 3.4 mm), 17% of 216 v buried, at (0.00, 0.58, -0.82) — the fitting moves, the skin does not
     FAIL no NEW fitting inside a skin or another layer at rest, at full travel or under flex (4 new, 6 known in the baseline)
+COMMITHYGIENE PASS
 GEAR PASS
 JOINPARITY FAIL  FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.613/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484924056771908 vs 8.477218907026227
     FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.613/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484924056771908 vs 8.477218907026227

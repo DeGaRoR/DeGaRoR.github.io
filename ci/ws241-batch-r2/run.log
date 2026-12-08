@@ -865,3 +865,16 @@ wall             161.9 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 ===== EXIT 1 2026-12-08T01:48:07Z
+===== CMD 7/7 2026-12-08T01:48:10Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=COMMITHYGIENE
+=== COMMITHYGIENE ===
+note: 1 commit(s) since origin/master (merge-base 9123cdadf)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+
+──────── summary ────────
+COMMITHYGIENE PASS     1.2 s
+total              1.2 s
+wall               1.2 s  (jobs 2)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-08T01:48:11Z
