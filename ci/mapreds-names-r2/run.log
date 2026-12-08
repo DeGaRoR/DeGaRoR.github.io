@@ -71,3 +71,34 @@ wall             117.0 s  (jobs 3)
 
 BATTERY: FAIL — never deliver red.
 ===== EXIT 1 2026-12-08T04:41:19Z
+===== CMD 2/2 2026-12-08T04:41:23Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=ROUTES,DRIVE-TRIP,BUILT,COMMITHYGIENE
+[run_gates] 3/4 jobs done · running DRIVE-TRIP 30 s
+[run_gates] 3/4 jobs done · running DRIVE-TRIP 60 s
+[run_gates] 3/4 jobs done · running DRIVE-TRIP 90 s
+=== DRIVE-TRIP ===
+ok   CARPLACES the car's own places on HOME's network: Cedar Harbour harbour front 12.6 km (76 m off a road), the village 8.5 km (8 m off a road), Skyline Tramway valley station 13.1 km (30 m off a road), the cannery at Cannery Runway 14.2 km (47 m off a road) (4 of 4 reachable); the car's To list without the runway ends: yes; drive mode takes a given car (useCar): yes; THE GARAGE ROADSTER (car_roadster.json, its measured sheet) HOME -> the village: ARRIVED in 13.2 min, 0.24 m from the stop, 64 km/h at most, 0.00 m off the road at worst
+ok   PAGE    lazy: 5 of 5 files in MANIFEST.lazy, none in MANIFEST.core; app.js hooks 11 of 11 (loop, target, camera, hud, map, trip, picker, pause, restart, refill, ?drive=1)
+GATE DRIVE-TRIP: PASS
+=== COMMITHYGIENE ===
+note: 4 commit(s) since origin/master (merge-base 905e1dcca)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== ROUTES ===
+  ok   the arrival card carries the end's line (a well-deserved rest), no route  [The island is open: every contractor’s work is on the map. A well-deserved rest. The Cub went back to its owner’s family; new planes come from the market, or from your own bench.]
+all route rows hold
+GATE ROUTES: PASS
+=== BUILT ===
+  the working tree's outputs = the fresh build (7 files)
+  HEAD 0627ec94d9's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+DRIVE-TRIP PASS    90.5 s
+COMMITHYGIENE PASS     1.2 s
+ROUTES    PASS     0.7 s
+BUILT     PASS     3.9 s
+total             96.3 s
+wall              90.5 s  (jobs 3)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-08T04:42:53Z
