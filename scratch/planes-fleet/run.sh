@@ -1,6 +1,6 @@
 #!/bin/bash
 # The fleet-reds cause probes (* Planes · fleet fixes, 8 Dec). Run from the repo root; prints to stdout.
-#   bash scratch/planes-fleet/run.sh boom|tail|load|sink
+#   bash scratch/planes-fleet/run.sh boom|tail|load|sink|d1|arch
 # A scratch branch: never merged.
 S=scratch/planes-fleet
 git fetch -q --unshallow 2>/dev/null || true
@@ -13,4 +13,6 @@ case "$1" in
         UNDO_B50=1 node $S/load_probe.js $(for s in $L; do echo fc/fc_$s.js; done) ;;
   sink) git fetch -q origin claude/planes-wreck-sinks && rm -rf ../wreck && git worktree add -f -q ../wreck FETCH_HEAD &&
         node $S/sink_trace.js "$(cd ../wreck/flyDiy/tools && pwd)" cub ;;
+  d1) node $S/boom_d1_probe.js flyDiy ;;
+  arch) node $S/arch_trace.js flyDiy/tools chinook 12; node $S/arch_trace.js flyDiy/tools caravan 40 ;;
 esac
