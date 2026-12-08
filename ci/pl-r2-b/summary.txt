@@ -1,7 +1,4 @@
-## step 1/2: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=FRAMECOST,GARAGERES,COVERBOOT,LINKFLEX   [exit running]
-  NO VERDICT FRAMECOST (still running)
-  NO VERDICT COVERBOOT (still running)
-  NO VERDICT LINKFLEX (still running)
+## step 1/2: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=FRAMECOST,GARAGERES,COVERBOOT,LINKFLEX   [exit 1]
   FAIL the garage keeps its resolution at boot (pixel ratio 1 of 1, draw scale 1, the GFX scale 1 on laptop, buffer 300x150)
   FAIL the garage keeps its resolution after the preset changed in it to potato (pixel ratio 1 of 1, draw scale 1, the GFX scale 1 on potato, buffer 300x150)
   FAIL the garage keeps its resolution after the preset changed in it to retro (pixel ratio 1 of 1, draw scale 1, the GFX scale 1 on retro, buffer 300x150)
@@ -9,3 +6,8 @@
   FAIL the flight draws at the preset's scale after the preset changed in flight to laptop (draw scale 1, the GFX scale 1 on laptop, buffer 300x150)
   FAIL the garage keeps its resolution after the way back (pixel ratio 1 of 1, draw scale 1, the GFX scale 1 on laptop, buffer 300x150)
   GATE GARAGERES: FAIL (6)
+    FAIL cub stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL cessna stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  GATE FRAMECOST: FAIL (2)
+  GATE COVERBOOT: PASS
+  GATE LINKFLEX: PASS
