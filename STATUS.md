@@ -1,27 +1,28 @@
-# WORKER-3 status (2026-12-08T20:25:41Z)
+# WORKER-3 status (2026-12-08T20:51:37Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
 ## Replies
 
 ## Running now
-pilot-rolltoe-a
+reds-engcfg-probe
 
 ## Queue, in run order
-1. reds-engcfg-probe - claude/reds-probe-engcfg (75de32445)
-2. reds-16 - claude/reds-16 (70b12c206)
-3. reds-derived-9b - claude/reds-9b (52d8b7d75)
-4. reds-retire-confirm - master (f3b86e723)
-5. deform-settle-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
-6. deform-fin-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
-7. deform-metal-rows-r2 - 8d036cae719fde4f1cbfbe5cec8f7531494960a8 (8d036cae7), build
-8. piers-a-2 - claude/world-piers/ws190-wip (8e58fa0b9)
-9. ws246-cheap-g3 - claude/ws246-mudfx-cheap (e13b9710a), build
-10. world-look-2 - claude/world-cover-look (0ca5fc7bc), build
-11. tutreg-1 - claude/tutorial-reg (aba4b3a7f)
-12. ws240-stol-r1 - claude/planes-ws240 (f86390fef)
-13. a0-fabric - 3a8028fde94023005abc9219a9710963fae7dd52 (3a8028fde)
-14. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+1. reds-16 - claude/reds-16 (70b12c206)
+2. reds-derived-9b - claude/reds-9b (52d8b7d75)
+3. reds-retire-confirm - master (f3b86e723)
+4. deform-settle-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
+5. deform-fin-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
+6. deform-metal-rows-r2 - 8d036cae719fde4f1cbfbe5cec8f7531494960a8 (8d036cae7), build
+7. piers-a-2 - claude/world-piers/ws190-wip (8e58fa0b9)
+8. ws246-cheap-g3 - claude/ws246-mudfx-cheap (e13b9710a), build
+9. world-look-2 - claude/world-cover-look (0ca5fc7bc), build
+10. tutreg-1 - claude/tutorial-reg (aba4b3a7f)
+11. ws240-stol-r1 - claude/planes-ws240 (f86390fef)
+12. a0-fabric - 3a8028fde94023005abc9219a9710963fae7dd52 (3a8028fde)
+13. allowables-1 - f5aabf243 (f5aabf243), build
+14. shell-omega-base - f3b86e723 (f3b86e723)
+15. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
@@ -67,6 +68,7 @@ pilot-rolltoe-a
 | pilot-master-arch2 | f3b86e723 | claude/ci-results-pilot-master-arch2 |
 | pilot-iso-noalign | 64997c70d | claude/ci-results-pilot-iso-noalign |
 | pilot-iso-notoe | e8ca5fff1 | claude/ci-results-pilot-iso-notoe |
+| pilot-rolltoe-a | e8b1a617c | claude/ci-results-pilot-rolltoe-a |
 | a0-h108-hyg | 8d036cae7 | claude/ci-results-a0-h108-hyg |
 | a0-h109-hyg | bab27dd1d | claude/ci-results-a0-h109-hyg |
 | master-node-e2795-sk3of3 (batches 1-2 of 8) | e27956091 | claude/ci-results-master-node-e2795-sk3of3 |
