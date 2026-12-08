@@ -1,4 +1,29 @@
 BATTPLACE PASS
+ENGCONFIG FAIL  FAIL  builds/cub_2026-09-20_corrected.json                 a1efa22fb0c239b0 5aa75510a619e6cc  (master 3648bf163799cae9 811852016151aab6)
+    FAIL  builds/cub_2026-09-20_corrected.json                 a1efa22fb0c239b0 5aa75510a619e6cc  (master 3648bf163799cae9 811852016151aab6)
+    FAIL  builds/jodel_2026-09-20_corrected.json               4c5fc8d491045267 51863d3604beabd7  (master 071aec8b30f75954 91de808589c2b7bd)
+    FAIL  builds/cessna172r_2026-11-08.json                    d5013838bcfc0739 a6a54d851776e208  (master 29b63f0af774d526 e7d6edfc42051ef7)
+    FAIL  builds/chinook_2026-09-21_corrected.json             4001d40e1a4c1147 3ce39898ddf81156  (master 23410ab32b1cb6c1 9a62a6a61fcc8556)
+    FAIL  tools/fixtures/build_v7_ultralight_2026-09-05.json   f19cbeca8b2a1982 181dce1502eeac7e  (master d2ed8ef26a86b6c5 a04a230e8d631667)
+    FAIL  tools/fixtures/test_copies/build_v8_twin-boom_2026-09-11.json 39e9c20a4c27939c 2d3ccc7837ee39b7  (master fe78edfd3ef1fea5 77b62ab7c4146aaa)
+    FAIL  tools/fixtures/test_copies/build_v7_twin_2026-09-04.json 0cba07143dd03963 965a4bb8cbed5dc0  (master 9ea1934fc404b8fc 221d6c2405b15e1e)
+    FAIL  builds/candidates/build_v8_pusher_2026-09-11.json    a715414647dc37c6 404b3f6673ddcc34  (master 888ebfdf96341e38 1e888903ddfb652c)
+    FAIL  bugReports/cessnaFloatsWOrks.json                    19c859653e7b560c 7928e93b58688fb7  (master ec60bc853a4a12a8 55bf1eec20118296)
+    FAIL  tools/fixtures/test_copies/rufus_2026-10-18_certified.json aef34d76362e24b4 a7b4aa7ebf8a6681  (master 5ef573483ffd5d4d 210d8b580d8fe556)
+    FAIL  stock nose                                           b1860f95546739e0 0be57c8ba608cbe3  (master e959f1716ede56c4 31cce33943cc578a)
+    FAIL  stock pusher                                         afbb261800559f36 9fdcdbeb286f9dce  (master d4a273f9985f43a7 5613f19c025bd3cf)
+    FAIL  stock wingTop                                        f169a2f4b3cf7173 468de6df8b5574bc  (master 76401b1f0fa1c967 53a5929a6f5191d4)
+    FAIL  stock wing                                           9a0aa278728016e1 a00103c0373aa7d5  (master 495c25ec142c03ee 7f98742af70074a4)
+    FAIL  stock 2 nose (clamped to one)                        b1860f95546739e0 0be57c8ba608cbe3  (master e959f1716ede56c4 31cce33943cc578a)
+    FAIL  stock pusher+nose (clamped to one)                   afbb261800559f36 9fdcdbeb286f9dce  (master d4a273f9985f43a7 5613f19c025bd3cf)
+    FAIL  quad level: never wings-level on the downwind
+    FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+    FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+    FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+    FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+    FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+    FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+    GATE ENGCONFIG: FAIL
 JOINPARITY FAIL  FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227  [chain computed]
     FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227  [chain computed]
     FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
