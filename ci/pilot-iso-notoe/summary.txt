@@ -1,0 +1,2 @@
+## step 1/1: cd flyDiy && node tools/final_probe.js --cells jodel:w4:expert,jodel:tw_ski:expert   [exit running]
+  jodel:w4:expert done 363 s: completed, 0 GA
