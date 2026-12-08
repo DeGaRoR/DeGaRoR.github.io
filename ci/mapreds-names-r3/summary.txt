@@ -1,4 +1,4 @@
-UISMOKE FAIL
+UISMOKE FAIL | Error: the Fleet's place badges: in the medium hangar at Home Strip / out at Morford Airfield / away at nowhere
 COMMITHYGIENE PASS
 NAMES PASS
 BATTERY: FAIL — never deliver red.
