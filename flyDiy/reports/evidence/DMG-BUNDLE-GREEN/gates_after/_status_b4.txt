@@ -1,3 +1,0 @@
-LOAD exit 0 285 s
-TREECRASH exit 0 686 s
-ALLDONE
