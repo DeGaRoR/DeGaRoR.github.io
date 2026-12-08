@@ -3383,9 +3383,13 @@ const ARCHETYPES = [
                     // at the level of the bottom of the pilot window"): twin carbon tubes at the sill, nose to mast
                     hangKeels: 2,
                     hangOn: 1, hangAt: 0.86, hangLen: 0.18,
+                    // THE WING 20 cm AFT (8 Dec, the user via A0, asks/TOW-archaeopteryx-margin.md option A: wgDx 0.50 -> 0.30): the
+                    // CG sat behind the neutral point (static margin -8.4 %), so GATE TOW's glider circuit was never flown round;
+                    // at 0.30 the margin is +4.7 % (CG 1.324, MAC LE 0.825), no weight added. The wing sits 20 cm off the drawing
+                    // (LE 1.28 at the root); the mast rides the root chord (hangAt), so it follows the wing.
                     // the wing: LE 1.08 / TE 2.30 behind the nose at the root, chord 1.19 -> 1.09 at the crank -> 0.56
                     wgSpan: 13.0, wgChord: 1.19, wgCrankAt: 0.48, wgCrankChord: 1.09, wgCrankX: 0.08,
-                    wgChordTip: 0.56, wgTipX: 0.52, wgDihedral: 1, wgDihedralOut: 1, wgDx: 0.5,
+                    wgChordTip: 0.56, wgTipX: 0.52, wgDihedral: 1, wgDihedralOut: 1, wgDx: 0.3,
                     // THE CABIN IS THE CHINOOK'S (the user, 10 Nov: "take the setting of the Birdman Chinook for the
                     // cabin only ... the architecture, and in particular the very low waistline ... a pax out; you
                     // are not allowed to modify how it looks, you are just allowed to scale it"): the shape rows of
