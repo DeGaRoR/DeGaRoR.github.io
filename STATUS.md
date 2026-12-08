@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-08T18:28:36Z
+# WORKER-1 status, 2026-12-08T18:48:38Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pl-wt2-b since 18:27:51Z
-- last progress: 
+- last progress: [run_gates] 6/7 jobs done · running BOOTLIFT 1201 s
 - gate lines so far: 2
 - STATUS.md is refreshed at every job start and end
 
@@ -19,6 +19,9 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - deform-settle-diag-2  ref=8865ee2d6 build
 - deform-dmgdamp-1  ref=98ffb79a9 build
 - deform-dmginst-1  ref=b263908cd build
+- deform-dmgwreck-1  ref=c1b7964fa build
+- ws246-cheap-g1  ref=7a30439b36f8a9394e269fe47e44da356abfe760 build
+- deform-fin-diag-1  ref=0dcc793fd build
 - then the baseline master-node-e2795-sk1of3: 109 gates left, in 8-gate batches, a push after each
 
 ## Pushed (claude/ci-results-<id>)
