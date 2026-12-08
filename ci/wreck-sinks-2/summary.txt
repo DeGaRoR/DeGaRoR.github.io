@@ -1,0 +1,11 @@
+HYDRODYN PASS
+WATERDAMP PASS
+WETFX PASS
+HYDRO PASS
+TREECRASH CUT | [spawn error] ETIMEDOUT after 1800000 ms
+DMGINST FAIL | FAIL  every k x 5 in flight (past the integrator's limit): tripped at frame 1 as 'speed' (node 65 at 494.33 m/s off the CG), every number finite, stats().bad; it never went NaN in 600 frames - the old watchdog would have flown it on (at res
+JOINPARITY FAIL | FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+BATTERY: PASS
+=== CMD exit=0 2026-12-08T10:16:43Z
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-08T10:51:32Z

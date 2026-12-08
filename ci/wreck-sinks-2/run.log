@@ -1,0 +1,237 @@
+=== node flyDiy/tools/build.js
+tools/flight_core.js (5166.5 KB), index.html (20501.5 KB), dev.html (151.1 KB), career_core.04abe504.js (679.7 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 5c1b4f1a4dd3 (488 named inputs), 2350 ms
+=== build exit=0
+=== CMD 2026-12-08T10:10:33Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=3 --only=WATERDAMP,HYDRODYN,WETFX,HYDRO
+[run_gates] 0/4 jobs done · running WATERDAMP 30 s
+[run_gates] 0/4 jobs done · running WATERDAMP 60 s
+[run_gates] 0/4 jobs done · running WATERDAMP 90 s
+[run_gates] 0/4 jobs done · running WATERDAMP 120 s
+[run_gates] 0/4 jobs done · running WATERDAMP 150 s
+[run_gates] 0/4 jobs done · running WATERDAMP 180 s
+[run_gates] 0/4 jobs done · running WATERDAMP 210 s
+[run_gates] 2/4 jobs done · running HYDRODYN 21 s, WETFX 21 s
+[run_gates] 3/4 jobs done · running HYDRODYN 51 s
+[run_gates] 3/4 jobs done · running HYDRODYN 81 s
+[run_gates] 3/4 jobs done · running HYDRODYN 111 s
+[run_gates] 3/4 jobs done · running HYDRODYN 141 s
+=== HYDRODYN ===
+PASS an aft-cabin tank (hull slice 2) in a 5 m/s pancake: its slice slammed to 551 kPa (the tank's breach 400) - holed 2 of 2, flooding 22 %, 22 %
+
+GATE HYDRODYN: PASS
+=== WATERDAMP ===
+(wall 219 s)
+
+GATE WATERDAMP: PASS
+=== WETFX ===
+  ok   sim_link.js hands the worker's records as sim.wetFx and restores the inline one at detach (source)
+
+GATE WETFX: PASS
+=== HYDRO ===
+A0 sweep riverCells: 4824 >= 2924 >= 1953
+hydro: 528 reaches | 175.8 km | 365 lakes (28168 cells) | bake 609 ms | 14 checks, 0 failed
+GATE HYDRO: PASS
+
+──────── summary ────────
+HYDRODYN  PASS   150.0 s
+WATERDAMP PASS   219.3 s
+WETFX     PASS    36.0 s
+HYDRO     PASS     5.5 s
+total            410.8 s
+wall             369.2 s  (jobs 3)
+
+BATTERY: PASS
+=== CMD exit=0 2026-12-08T10:16:43Z
+=== CMD 2026-12-08T10:16:43Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=3 --only=DMGINST,TREECRASH,JOINPARITY
+[run_gates] 0/3 jobs done · running TREECRASH 30 s
+[run_gates] 0/3 jobs done · running TREECRASH 60 s
+[run_gates] 0/3 jobs done · running TREECRASH 90 s
+[run_gates] 0/3 jobs done · running TREECRASH 120 s
+[run_gates] 0/3 jobs done · running TREECRASH 150 s
+[run_gates] 0/3 jobs done · running TREECRASH 180 s
+[run_gates] 0/3 jobs done · running TREECRASH 210 s
+[run_gates] 0/3 jobs done · running TREECRASH 240 s
+[run_gates] 0/3 jobs done · running TREECRASH 270 s
+[run_gates] 0/3 jobs done · running TREECRASH 300 s
+[run_gates] 0/3 jobs done · running TREECRASH 330 s
+[run_gates] 0/3 jobs done · running TREECRASH 360 s
+[run_gates] 0/3 jobs done · running TREECRASH 390 s
+[run_gates] 0/3 jobs done · running TREECRASH 420 s
+[run_gates] 0/3 jobs done · running TREECRASH 450 s
+[run_gates] 0/3 jobs done · running TREECRASH 480 s
+[run_gates] 0/3 jobs done · running TREECRASH 510 s
+[run_gates] 0/3 jobs done · running TREECRASH 541 s
+[run_gates] 0/3 jobs done · running TREECRASH 571 s
+[run_gates] 0/3 jobs done · running TREECRASH 601 s
+[run_gates] 0/3 jobs done · running TREECRASH 631 s
+[run_gates] 0/3 jobs done · running TREECRASH 661 s
+[run_gates] 0/3 jobs done · running TREECRASH 691 s
+[run_gates] 0/3 jobs done · running TREECRASH 721 s
+[run_gates] 0/3 jobs done · running TREECRASH 751 s
+[run_gates] 0/3 jobs done · running TREECRASH 781 s
+[run_gates] 0/3 jobs done · running TREECRASH 811 s
+[run_gates] 0/3 jobs done · running TREECRASH 841 s
+[run_gates] 0/3 jobs done · running TREECRASH 871 s
+[run_gates] 0/3 jobs done · running TREECRASH 901 s
+[run_gates] 0/3 jobs done · running TREECRASH 931 s
+[run_gates] 0/3 jobs done · running TREECRASH 961 s
+[run_gates] 0/3 jobs done · running TREECRASH 991 s
+[run_gates] 0/3 jobs done · running TREECRASH 1021 s
+[run_gates] 0/3 jobs done · running TREECRASH 1051 s
+[run_gates] 0/3 jobs done · running TREECRASH 1081 s
+[run_gates] 0/3 jobs done · running TREECRASH 1111 s
+[run_gates] 0/3 jobs done · running TREECRASH 1141 s
+[run_gates] 0/3 jobs done · running TREECRASH 1171 s
+[run_gates] 0/3 jobs done · running TREECRASH 1201 s
+[run_gates] 0/3 jobs done · running TREECRASH 1231 s
+[run_gates] 0/3 jobs done · running TREECRASH 1261 s
+[run_gates] 0/3 jobs done · running TREECRASH 1291 s
+[run_gates] 0/3 jobs done · running TREECRASH 1321 s
+[run_gates] 0/3 jobs done · running TREECRASH 1351 s
+[run_gates] 0/3 jobs done · running TREECRASH 1381 s
+[run_gates] 0/3 jobs done · running TREECRASH 1411 s
+[run_gates] 0/3 jobs done · running TREECRASH 1441 s
+[run_gates] 0/3 jobs done · running TREECRASH 1471 s
+[run_gates] 0/3 jobs done · running TREECRASH 1501 s
+[run_gates] 0/3 jobs done · running TREECRASH 1531 s
+[run_gates] 0/3 jobs done · running TREECRASH 1561 s
+[run_gates] 0/3 jobs done · running TREECRASH 1592 s
+[run_gates] 0/3 jobs done · running TREECRASH 1622 s
+[run_gates] 0/3 jobs done · running TREECRASH 1652 s
+[run_gates] 0/3 jobs done · running TREECRASH 1682 s
+[run_gates] 0/3 jobs done · running TREECRASH 1712 s
+[run_gates] 0/3 jobs done · running TREECRASH 1742 s
+[run_gates] 0/3 jobs done · running TREECRASH 1772 s
+=== TREECRASH ===
+
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+[run_gates] 1/3 jobs done · running DMGINST 2 s, JOINPARITY 2 s
+[run_gates] 1/3 jobs done · running DMGINST 32 s, JOINPARITY 32 s
+[run_gates] 1/3 jobs done · running DMGINST 62 s, JOINPARITY 62 s
+[run_gates] 1/3 jobs done · running DMGINST 92 s, JOINPARITY 92 s
+[run_gates] 2/3 jobs done · running DMGINST 122 s
+[run_gates] 2/3 jobs done · running DMGINST 152 s
+[run_gates] 2/3 jobs done · running DMGINST 182 s
+[run_gates] 2/3 jobs done · running DMGINST 212 s
+[run_gates] 2/3 jobs done · running DMGINST 242 s
+[run_gates] 2/3 jobs done · running DMGINST 272 s
+=== DMGINST ===
+1. G1800: sim-diverged (the numbers) vs broke-up (the structure)
+  ok    the page's watchdog ends a NaN / guarded flight 'sim-diverged' (the message "SIM DIVERGED — RESET" stays); 'broke-up' only when the structure's refs part (DMG.brokeUp)
+  ok    the load test's NaN verdict is 'SIM DIVERGED' (65_gen_loadtest.js); 'BROKE UP' only on the damage layer's breaks (1)
+  ok    the crosswind probe's NaN ending is 'sim-diverged' (42_crosswind.js)
+  ok    no code writes 'broke-up' but the structure's ending (DMG.brokeUp): none of the 11 readers / writers
+  ok    the Cub's load test with a 1e300 kick in its ramp: 'SIM DIVERGED'
+  ok    the bench card: SIM DIVERGED - "the simulation diverged before the ultimate load (a numerical fault, not a member)"
+  ok    a BROKE UP (the structure, D1b / D2) still reads as a member that let go: "a member let go before the ultimate load"
+2. G1801: the velocity guard (150 m/s off the CG)
+  FAIL  every k x 5 in flight (past the integrator's limit): tripped at frame 1 as 'speed' (node 65 at 494.33 m/s off the CG), every number finite, stats().bad; it never went NaN in 600 frames - the old watchdog would have flown it on (at rest the fastest node read 0.16 m/s)
+  ok    reset() clears it
+  ok    damage OFF, every k x 5: no speed fault, the guard not run (G1898.10: the layer off runs the master path)
+  ok    a 1e300 kick (GATE SIMWORKER-EDGES' divergence): tripped the first frame ('nan')
+  ok    the whole aeroplane at 194.81 m/s (200 m/s true at 20 km): not tripped - the fastest node 4.21 m/s off the CG
+  FAIL  the worker host's diverged() (its snapshot's F_DIVERGED, the page's sw.diverged): false, then true on the blown lattice with p still finite
+        Cub: a flown 3.8 g pull: the fastest node 10.00 m/s off the CG
+        Cub: a 10 ft/s drop: the fastest node 2.99 m/s off the CG
+        Jodel: a flown 3.8 g pull: the fastest node 12.67 m/s off the CG
+        Jodel: a 10 ft/s drop: the fastest node 3.36 m/s off the CG
+        metal Cessna: a flown 3.8 g pull: the fastest node 20.95 m/s off the CG
+        metal Cessna: a 10 ft/s drop: the fastest node 3.00 m/s off the CG
+        Cessna floats: a flown 3.8 g pull: the fastest node 8.50 m/s off the CG
+        Cessna floats: a 10 ft/s drop: the fastest node 2.47 m/s off the CG
+        twin floatplane: a flown 3.8 g pull: the fastest node 9.82 m/s off the CG
+        twin floatplane: a 10 ft/s drop: the fastest node 2.00 m/s off the CG
+        Super Petrel: a flown 3.8 g pull: the fastest node 8.14 m/s off the CG
+        Super Petrel: a 10 ft/s drop: the fastest node 2.36 m/s off the CG
+        the Cub: a circuit with the pilot: the fastest node 1.79 m/s off the CG
+        the Cub: 30 m/s into a trunk (crash): the fastest node 25.86 m/s off the CG
+        the metal Cessna: 30 m/s into a trunk (crash): the fastest node 37.92 m/s off the CG
+        the Cub: 30 m/s, the wing 2.5 m out (crash): the fastest node 23.73 m/s off the CG
+        the Cub: SEVERE 180 km/h, 10 m/s, 60 deg into the water: the fastest node 77.22 m/s off the CG
+        the twin: SEVERE 150 km/h, 10 m/s, 60 deg float nose-in: the fastest node 36.88 m/s off the CG
+  ok    the census: 18 runs, never tripped; the worst 77.22 m/s (the Cub: SEVERE 180 km/h, 10 m/s, 60 deg into the water), under 3/4 of the guard
+3. G1802: the plastic work per beam
+  ok    DMG.wB: a Float64Array, one per beam (404), on sim.damage()
+  ok    the Cub at 30 m/s into a trunk: the beams' work sums to the total (60520.489 J against 60520.489 J)
+  ok    95 beams carry work, every one of them yielded or bent; none negative
+        by section: fuselage 29.0 kJ, wings 16.8 kJ, engines 8.0 kJ, gear 3.7 kJ, vessel 3.0 kJ
+  ok    the metal Cessna's: 71854.624 J against 71854.624 J
+  ok    reset() after a crash zeroes every beam's work
+4. G1803: every beam carries its ledger section
+  ok    Cub: 404 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, fus > engines 23, wing > wings 52, wing > bracing 12, tail > tail 180, wire > tail 4, gear > gear 15, fus > vessel 9
+  ok    Jodel: 502 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, fus > engines 23, wing > wings 68, wing > bracing 118, tail > tail 156, wire > tail 4, gear > gear 15, fus > vessel 9
+  ok    metal Cessna: 495 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, fus > engines 23, wing > wings 62, fus > wings 9, wing > bracing 74, tail > tail 199, wire > tail 4, gear > gear 15
+  ok    Cessna floats: 543 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, fus > engines 23, wing > wings 62, wing > bracing 74, tail > tail 156, wire > tail 4, gear > gear 106, fus > vessel 9
+  ok    twin floatplane: 500 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, wing > wings 52, wing > bracing 12, fus > engines 28, tail > tail 180, wire > tail 4, gear > gear 106, fus > vessel 9
+  ok    Super Petrel: 845 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, wing > wings 118, cabane > wings 35, wing > bracing 218, interplane > bracing 6, fus > engines 15, tail > tail 189, wire > tail 4, gear > gear 151
+5. G1804: the damage view's colours (src/viewer/dmg_overlay.js)
+  ok    calm: |F| / limit up to 0.25 draws the frame's neutral [0.34,0.49,0.69]
+  ok    stress: ramps to amber [1,0.78,0.12] at the limit, held past it; between the ends in between
+  ok    set: from 0.01 % (orange stretched, cyan crushed), full at 3 %; under it no set
+  ok    the precedence: broken > set > stress > calm
+  ok    the Cub's 30 m/s crash drawn: {"calm":305,"stress":0,"set":19,"broken":80} - every broken member red, every set member orange / cyan
+  ok    a member stretched to its yield reads 1.000000, crushed to its crush load 1.000000
+  ok    the layer off (params.damage false): all 3289 members of the five builds calm
+  ok    under the probe (sim.damagePeak()) the ratio is the member's peak, tension or compression
+  ok    app.js: the view is off unless ?dmgview=1 or the overlays pill; off, sync() is the strain colouring; dmg_overlay.js is in the page (build.js) before app.js
+        the legend:
+          calm   |F| / limit <= 0.25    rgb 0.340 0.490 0.690  #577db0
+          stress |F| / limit = 0.625    rgb 0.670 0.635 0.405  #aba267
+          stress |F| / limit >= 1       rgb 1.000 0.780 0.120  #ffc71f
+          set    stretched 0.01 %       rgb 0.737 0.556 0.419  #bc8e6b
+          set    stretched >= 3 %       rgb 1.000 0.600 0.240  #ff993d
+          set    crushed 0.01 %         rgb 0.322 0.706 0.822  #52b4d2
+          set    crushed >= 3 %         rgb 0.310 0.850 0.910  #4fd9e8
+          broken k = 0                  rgb 0.890 0.180 0.170  #e32e2b
+  32/34 checks
+GATE DMGINST: FAIL
+(exit code 1)
+=== JOINPARITY ===
+== 1. node's load path against the page's own spec (tools/fixtures/join_parity_page.json) ==
+PASS the page capture holds every validated build (cub, jodel, metal, floats, twinFloats, petrel)
+     (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+PASS Cub              node = page: n 97/97 nb 404/404 mass 477.299/477.299 kg, worst 0.00e+0
+PASS Jodel            node = page: n 115/115 nb 502/502 mass 469.732/469.732 kg, worst 2.22e-16
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+PASS Cessna floats    the float station (the page's CG handshake, declared): x 1.22720 / page 1.22720, y -1.09042 / page -1.09042 (within 5 mm)
+PASS Cessna floats    node = page: n 134/134 nb 543/543 mass 951.334/951.334 kg, worst 1.88e-16
+PASS twin floatplane  the float station (the page's CG handshake, declared): x 1.21968 / page 1.21939, y -0.45508 / page -0.45884 (within 5 mm)
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+PASS Super Petrel     node = page: n 184/184 nb 845/845 mass 584.143/584.143 kg, worst 9.16e-16
+== 2. the file as written is NOT the game's aeroplane (the pre-G1985 loaders) ==
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+PASS Cub: the nose tank's nodes as written 0.924 m over the firewall's foot, in the game 0.924; 476.14 kg as written (box), 477.30 in the game (deck, the tank 45 L)
+== 3. the chain is a pure function of its inputs ==
+PASS metal Cessna: two fresh computations and the cache agree to the byte
+PASS Cub: two fresh computations and the cache agree to the byte
+== 4. the game's spec saved and opened again (question 4) ==
+PASS Cub              save -> open: n 97/97 nb 404/404 mass 477.299/477.299 kg, worst 0.00e+0, engines[0].x -0.8920 carried
+PASS Jodel            save -> open: n 115/115 nb 502/502 mass 469.732/469.732 kg, worst 0.00e+0, engines[0].x -0.9855 carried
+PASS metal Cessna     save -> open: n 117/117 nb 495/495 mass 1069.480/1069.480 kg, worst 0.00e+0, engines[0].x -0.6035 carried
+PASS Cessna floats    save -> open: n 134/134 nb 543/543 mass 951.334/951.334 kg, worst 0.00e+0, engines[0].x -1.1619 carried
+PASS twin floatplane  save -> open: n 123/123 nb 500/500 mass 474.573/474.573 kg, worst 0.00e+0
+PASS Super Petrel     save -> open: n 184/184 nb 845/845 mass 584.143/584.143 kg, worst 0.00e+0
+== 5. every loader of a validated build goes through tools/_load_build.js ==
+PASS the legacy list only shrinks: 19 of at most 19, every one still raw (owner Deform)
+PASS the incoming list only shrinks: 5 of at most 5
+  OPEN pod_still.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN pod_trials.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _pod_check.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _pod_fly.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _radialdiv_check.js reads a validated build raw [owner RADIAL-DIVERGE, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+FAIL no tool flies a validated build raw: _beta_check.js, _garagetaps_check.js, _muddeposit_check.js, _precise_check.js, _qscut_check.js, _skisel_check.js, _tutorlock_check.js, _unify_check.js, large_hangar_shot.js, large_hangar_store_shot.js
+PASS pilot_trace.js loads saved builds through tools/_load_build.js
+PASS _treecrash_lib.js loads saved builds through tools/_load_build.js
+PASS _tour_lib.js loads saved builds through tools/_load_build.js
+GATE JOINPARITY: 4 FAIL
+(exit code 1)
+
+──────── summary ────────
+TREECRASH FAIL  1800.0 s
+DMGINST   FAIL   289.1 s
+JOINPARITY FAIL   112.7 s
+total           2201.8 s
+wall            2089.1 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-08T10:51:32Z
