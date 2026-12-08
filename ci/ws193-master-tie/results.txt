@@ -234,3 +234,82 @@ wall             986.4 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 ===== EXIT 1 2026-12-08T02:50:30Z
+===== CMD 2/4 2026-12-08T02:50:34Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TREEHIT,AFB0220,HANGAR,LIFE
+[run_gates] 0/4 jobs done · running AFB0220 30 s, TREEHIT 30 s
+[run_gates] 0/4 jobs done · running AFB0220 60 s, TREEHIT 60 s
+[run_gates] 0/4 jobs done · running AFB0220 90 s, TREEHIT 90 s
+[run_gates] 0/4 jobs done · running AFB0220 120 s, TREEHIT 120 s
+[run_gates] 0/4 jobs done · running AFB0220 150 s, TREEHIT 150 s
+[run_gates] 0/4 jobs done · running AFB0220 180 s, TREEHIT 180 s
+[run_gates] 0/4 jobs done · running AFB0220 210 s, TREEHIT 210 s
+[run_gates] 0/4 jobs done · running AFB0220 240 s, TREEHIT 240 s
+[run_gates] 0/4 jobs done · running AFB0220 270 s, TREEHIT 270 s
+[run_gates] 0/4 jobs done · running AFB0220 300 s, TREEHIT 300 s
+[run_gates] 0/4 jobs done · running AFB0220 330 s, TREEHIT 330 s
+[run_gates] 0/4 jobs done · running AFB0220 360 s, TREEHIT 360 s
+[run_gates] 0/4 jobs done · running AFB0220 390 s, TREEHIT 390 s
+=== TREEHIT ===
+  ok   the page's own fill trunk: flown at it (4 m AGL, 30 m/s): 23840 beam contacts, 18.2 m/s lost passing it; with no trunk it flies on past at 32.0 m/s, nothing touched
+  29/29 checks
+GATE TREEHIT: PASS
+[run_gates] 3/4 jobs done · running AFB0220 420 s
+[run_gates] 3/4 jobs done · running AFB0220 450 s
+[run_gates] 3/4 jobs done · running AFB0220 480 s
+[run_gates] 3/4 jobs done · running AFB0220 510 s
+=== AFB0220 ===
+  ok   flown off w2 onto the rough lane, the C172 lands fine (lateral -0.61 m, 280 m from the centre (phase FLARE); none crashed, 0 members broken)
+40 checks, 0 failed
+GATE AFB0220: PASS
+=== LIFE ===
+PASS the module loads headless and publishes make, DEF, CATS
+PASS 27 pieces in the kit
+PASS every piece: position + normal + colour, non-indexed (one BatchedMesh takes them all)
+PASS no NaN in any piece
+PASS every piece under its triangle budget
+PASS every standing piece has its foot on y = 0
+PASS the stand is deterministic in the seed (54 items, twice the same)
+PASS another life seed stands another life
+PASS the defaults stand clutter (11)
+PASS the defaults stand rubbish (20)
+PASS the defaults stand antennas (7)
+PASS the defaults stand small (6)
+PASS the defaults stand people (7)
+PASS every item finite
+PASS nothing stands inside a house's walls (0)
+PASS no clutter within 2.4 m of a door (0)
+PASS 2 dishes, none over a window or a door (0)
+PASS an industrial plot and a landmark: no mailbox, no house fuel tank
+PASS an industrial yard gets its works clutter (s:drum_steel s:barrel_plastic)
+PASS nothing stands on the carriageway (0)
+PASS 3 parked cars, every one beside the carriageway, none on it
+[stderr]
+/workspace/wt/flyDiy/tools/_life_check.js:148
+  const masts = L.masts();
+                  ^
+
+TypeError: L.masts is not a function
+    at Object.<anonymous> (/workspace/wt/flyDiy/tools/_life_check.js:148:19)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
+(exit code 1)
+=== HANGAR ===
+1492 checks
+GATE HANGAR: PASS
+
+──────── summary ────────
+TREEHIT   PASS   402.2 s
+AFB0220   PASS   526.3 s
+LIFE      FAIL     0.2 s
+HANGAR    PASS     1.6 s
+total            930.3 s
+wall             526.3 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-08T02:59:20Z
