@@ -67,15 +67,25 @@
     st.pill.hidden = !avail();
     if (st.pill.hidden) return;
     const k = kindNow(), r = remembered(k);
-    const from = r ? r.label || r.start : 'where it stands';
+    const from = r ? liveLabel(r.start, r.label) : 'where it stands';
     const to = k === 'car' ? (r && r.to && r.to !== SURPRISE ? r.toLabel || r.to : 'Surprise me') : toLabelPlane();
     st.pill.innerHTML = '<small>' + esc(warnWords ? warnWords : 'From → to') + '</small><span>' + esc(from) + ' → ' + esc(to) + '</span>';
     st.pill.title = 'Choose where to start and where to go';
   }
+  // WS-232 (the user 6 Dec: 'none should remain unnamed'): the pill reads the field's name NOW (placeWord over the live
+  // world), never the label stored when the pick was made (a rename since kept the old name) nor the bare id ('field:w3');
+  // a start that is no field (a trailer, a place) keeps its stored label. The stored pick itself is untouched (no migration)
+  function liveLabel(start, stored) {
+    const m = /^(?:field|water):(.+)$/.exec(String(start || '')), id = m ? m[1] : start;
+    let wd = null; try { wd = W.FLIGHT_PROBE && W.FLIGHT_PROBE.world ? W.FLIGHT_PROBE.world() : null; } catch (e) { wd = null; }
+    const isAero = !!m || !!(wd && (wd.aerodromes || []).some(a => a.id === id));
+    if (isAero && typeof placeWord === 'function') return placeWord(id, wd);
+    return stored || start;
+  }
   function toLabelPlane() {
     const t = planeTo();
     if (t === CIRCUIT) return 'circuit';
-    try { const a = (W.FLIGHT_PROBE && W.FLIGHT_PROBE.world && W.FLIGHT_PROBE.world().aerodromes || []).find(x => x.id === t); return a ? a.name || t : t; } catch (e) { return t; }
+    try { const wd = W.FLIGHT_PROBE && W.FLIGHT_PROBE.world ? W.FLIGHT_PROBE.world() : null; return typeof placeWord === 'function' ? placeWord(t, wd) : t; } catch (e) { return t; }   // (WS-232: the name, never the id)
   }
 
   // ---- the one click (editor.js asks before today's roll-out): true = handled here ------------------------------------

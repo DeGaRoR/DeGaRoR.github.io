@@ -570,6 +570,17 @@ function buildFin2(S) {
     // to itself; the hinge layer stops its stations here.
     out.hornPt = mid(IX.midH1, IX.midH2);
   }
+  // THE BAND RIDES ITS ROOT (FIN-FOLD, * Planes 6 Dec; GATE FIN §10). finProjectRoot lays the lower root strand exactly on
+  // the deck after subdivision, but the guard band's interior rows (subdivision's offspring between the root and its
+  // guard strand) stay where subdivision put them, on the UNPROJECTED root. Where the deck runs well above the straight
+  // line between two control columns (the refit 172: level at 0.72 to 0.25 m before the tailpost, then 55 mm down to it;
+  // the root lifted up to 41 mm), the root crossed those rows and the band turned inside out: a fold on the double-sided
+  // skin, the flicker the user reported on the Jodel (6 Oct). The guard's offspring go out as a chain like the root's,
+  // so finProjectRoot can carry the band with its root.
+  if (guard) {
+    out.finRootHi = chainOf((dorsal ? ['hiA', 'hiB'] : []).concat(['hiC', 'hiH1', 'hiH2', 'hiTE']));
+    out.seamKeys.push('finRootHi');
+  }
   out.clamped = CL;
   return out;
 }
@@ -581,20 +592,63 @@ function buildFin2(S) {
 // keel extension on, an interior fold that subsurf legitimately eases toward
 // the keel row — so it keeps the shape subdivision gave it. Returns the
 // largest correction, which is the measured size of the artifact this cures.
+// THE BAND RIDES ITS ROOT (FIN-FOLD): each interior vertex of the guard band (a doubleLoopH face's, on neither strand)
+// has a root vertex BELOW it and a guard vertex ABOVE it - the nearest of each over the band's own edges (the band is
+// a quad strip: that is its column). When one ends up under its root vertex's projected height, the band is inside
+// out, and the whole band is carried with its root: each interior vertex moves by its root vertex's lift times (1 - t),
+// t its place up its column from the unprojected root (0) to the guard (1). A sheet where no band vertex is under its
+// root keeps every bit.
 function finProjectRoot(m, topAt, zMin) {
   if (!m.finRootLo || !topAt) return { n: 0, max: 0 };
   if (zMin === undefined) zMin = -Infinity;
   const ids = new Set();
   for (const [a, b] of m.finRootLo) { ids.add(a); ids.add(b); }
   let max = 0, n = 0;
+  const loLine = [];                                   // [z, y before, y after] along the root
   for (const i of ids) {
-    const v = m.V[i];
-    if (v[2] < zMin) continue;
-    const y = topAt(v[2]);
-    max = Math.max(max, Math.abs(v[1] - y));
-    v[1] = y; n++;
+    const v = m.V[i], y0 = v[1];
+    if (v[2] >= zMin) {
+      const y = topAt(v[2]);
+      max = Math.max(max, Math.abs(v[1] - y));
+      v[1] = y; n++;
+    }
+    loLine.push([v[2], y0, v[1], i]);
   }
-  return { n, max };
+  const out = { n, max };
+  if (!m.finRootHi || !(max > 0)) return out;
+  const hid = new Set();
+  for (const [a, b] of m.finRootHi) { hid.add(a); hid.add(b); }
+  const band = new Set();
+  for (const f of m.F) if (f.m === 'doubleLoopH')
+    for (const i of f.v) if (!ids.has(i) && !hid.has(i)) band.add(i);
+  if (!band.size) return out;
+  // the band's own edges; each vertex's nearest root vertex and nearest guard vertex over them (multi-source BFS)
+  const adj = new Map();
+  const link = (a, b) => { if (!adj.has(a)) adj.set(a, []); if (!adj.has(b)) adj.set(b, []); adj.get(a).push(b); adj.get(b).push(a); };
+  for (const f of m.F) if (f.m === 'doubleLoopH')
+    for (let k = 0; k < f.v.length; k++) link(f.v[k], f.v[(k + 1) % f.v.length]);
+  const nearest = src => {
+    const by = new Map(), q = [];
+    for (const i of src) if (adj.has(i)) { by.set(i, i); q.push(i); }
+    for (let h = 0; h < q.length; h++) for (const j of adj.get(q[h])) if (!by.has(j)) { by.set(j, by.get(q[h])); q.push(j); }
+    return by;
+  };
+  const loOf = nearest(ids), hiOf = nearest(hid);
+  const y0Of = new Map(loLine.map(p => [p[3], p[1]]));
+  let under = 0;
+  for (const i of band) { const l = loOf.get(i); if (l !== undefined && m.V[i][1] < m.V[l][1]) under++; }
+  if (!under) return out;
+  let carried = 0, lift = 0;
+  for (const i of band) {
+    const l = loOf.get(i), g = hiOf.get(i);
+    if (l === undefined || g === undefined) continue;
+    const v = m.V[i], y0 = y0Of.get(l), d = m.V[l][1] - y0, h = m.V[g][1];
+    if (!(d !== 0) || !(h - y0 > 1e-9)) continue;
+    const t = Math.max(0, Math.min(1, (v[1] - y0) / (h - y0)));
+    v[1] += d * (1 - t); carried++; lift = Math.max(lift, Math.abs(d * (1 - t)));
+  }
+  out.bandUnder = under; out.bandCarried = carried; out.bandLift = lift;
+  return out;
 }
 
 // ---- THE CUT (fin / rudder), ALONG THE MESH --------------------------------

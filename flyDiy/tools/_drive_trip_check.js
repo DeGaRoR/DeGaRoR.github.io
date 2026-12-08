@@ -73,6 +73,15 @@ const tGraph = Date.now() - t0;
     R.comps.slice(1, 3).map(c => c.km + ' km').join(', ') + '; ' + Object.keys(G.turns).length + ' turning places (junctions, road ends); destinations ' + pl.join(', ') +
     ' (Cedar Harbour ' + (G.places.mk_hall ? f(G.places.mk_hall.off, 0) : '-') + ' m off the hall)');
 }
+// ---- TEE: a road's free end ON another road's pavement is a T (MAPREDS-r39, 6 Dec; A0's OK for * World, the owner) ----
+// r39 is back on the user's own line (before TOW-LAUNCH 2a's join, ecd32bd62: the join's 74 m handle ran a 51 m loop past jd49
+// and a 13 cm step on HOME's east taxiway); its end stops 10.9 m off r_taxi_e's centreline, on its 24 m. The runways' half-width
+// rule given to the roads joins it at its foot - and nothing else on Jolene: exactly ONE road-on-road T past tTol (2.5 m)
+{
+  const far = I.report.joins.filter(j => j.kind === 'tee' && j.d > 2.5 && !/^rwy:/.test(j.a) && !/^rwy:/.test(j.b));
+  const one = far.length === 1 && far[0].a === 'r39' && far[0].b === 'r_taxi_e' && Math.abs(far[0].d - 10.9) < 0.2;
+  row('TEE', one, "road ends on another road's pavement, joined at the foot: " + (far.map(j => j.a + ' onto ' + j.b + ' at ' + j.d + ' m').join(', ') || 'none') + ' (exactly r39 onto r_taxi_e at 10.9 m)');
+}
 // ---- PLAIN: the trip as the page sets it off - the car stood facing its route (vehFaceToward): no U-turn at all ----
 {
   const car0 = V.makeVehicle(V.vehicleDef(SHEET), W), P = G.places.HOME;

@@ -1637,6 +1637,8 @@ const GROUP = ['9 · undercarriage', [
   // the wheel dressing — shared rows (G33: this group never made the
   // cage port; G3852: the tundra's own 'tundra tread' row, lugs or smooth)
   ['wheel', GP.WHEEL_ROWS.map(r => r.slice()), { when: P => +P.gearOn * (1 - (+P.gearFloats || 0)) > 0 }],
+  // WS-236 (the user 6 Dec): the third wheel's own wheel - each row follows the mains' until unticked (_gear_page.js)
+  ['third wheel', GP.THIRD_WHEEL_ROWS.map(r => r.slice()), { when: P => +P.gearOn * (1 - (+P.gearFloats || 0)) * (+P.s2On || 0) > 0 }],
   ['balance + prop', [
     ['cgZ',   'CG station z', -2, 4, 0.01, { dim: 'm' }],
     ['cgY',   'CG height y',  -1, 1, 0.01, { dim: 'm' }],

@@ -321495,3 +321495,154 @@ The user's OK 6 Dec via A0: left = menu, hangar switch, plane name (kept); top r
 - GATE BOOMBOX's BB_QUICK re-pinned (reason: the radio button is gone, its card is the sound button's): the click opens / closes the card, the hold switches both ways, no card = the switch, the playing note; the radio's own doors (next / listen) checked directly; BB_PANEL: the card's sound off rebuilds the off line. New breaks: switching instead of opening, never closing, the radio button back, no sound off.
 - Real garage (plane_shot --probe, SwiftShader): bar = undo, redo, inside, aids, sound, time; the display flyout = 5 view pills + blueprint view + explode / cutaway rows; EDITOR_VIEWS.set('plan') true, a bogus name false; the sound click opened the card (stations, off, skip, sound off, my music), a second click closed it; no page errors.
 - Gates: BOOMBOX (44 / 44 breaks), VIEW, AIDS, HISTORY, PRECISE, UISMOKE, UISMOKE-PHONE, GARAGEBUGS, GARAGEBUGS-PAGE, BUILT, COMMITHYGIENE PASS.
+
+### WS-239 - THE DEAD GARAGE BUTTONS (hotfix 62, the user 6 Dec via A0: "the button issue is the case for all garage UI")
+- Cause: EDITOR-WINS 1c (hotfix 58) added the camera door as a second `function setView(label)` in editorInit; the later
+  declaration wins the hoisting, so the Shape / Finish / Design / Wear tabs, the story's finish lock and EDITOR_SET_VIEW
+  (design_flow, new_plane, ref_wizard) called it and did nothing. Renamed setCamView (editor-wins-24 = hotfix 62).
+- GATE HISTORY: "one name, one declaration" - no function declared twice at editorInit's level (+ its break).
+- GATE GARAGETAPS (editor-wins-25; tools/_garagetaps_check.js + tools/garage_taps_probe.js): two real-garage boots
+  (phone 915x412 with touch pointer events, desktop 1600x900); every kind of control tapped at its centre ACTS - the tabs,
+  the parts tree (desktop), a slider / select / check, undo + redo, every top-bar button, the sound card, every rail
+  button (the phone's closed rail by its own 'on'), the Display side pill; no page error; no on-screen control covered.
+  Breaks: the Finish tab emptied -> red on that tab; the 1c bug itself -> the boot never settles (red by timeout).
+- Lesson: before adding a door inside a big closure, grep `^  function <name>(` - a duplicate throws nothing.
+
+### WS-237 - THE TAIL SPRING'S LEAVES ARE PHYSICS (A0 6 Dec, Beta-1: the garage's "leaves" row was drawn only)
+- _cage_join writes gear.twLeaves 2-4 on a leaf-spring taildragger (s2On, s2Leg 3, no PC-6 oleo); absent or 1 = one
+  leaf, as every build flew. 60_gen_spec keeps it only there; 61_gen_frame gives the tail spring member (vis 'leg') k and
+  c times the leaves. The damper stays under the integrator's cap (62_ atCap): the substeps never rise.
+- Measured: the Cub parked squeezes its tail spring 5.00 / 3.65 / 2.87 / 2.37 mm with 1-4 leaves.
+- Cards that move: beaver_2026-12-04, spitfire_wip_2026-12-04 (3 leaves), the DC-3 candidate dc3_2026-10 (4). Every
+  other build: no key, one leaf, to the bit.
+- GATE LEAVES (tools/_leaves_check.js): PASS; --selftest (the leaves doing nothing) fails 4 laws.
+- Gates: LEAVES, SLOPE, DMGNOSEOVER, SPECFIX, GEAR, COMMITHYGIENE, BUILT PASS. Red and master's own (the same lines on
+  master 3371939fa): TAXICLEAR (5 = 5, incl. 10 the fleet pack STALE), LINEUP, TAILWHEEL, JOINPARITY, WS109.
+### WS-247 - THE RETRACTABLE SKIS ANSWER THE SELECTOR AND THE KEY (hotfix, the user 7 Dec via A0)
+- Cause: with the physics in the worker (simw=1, the default) the hand goes through sim_link's template, which had no
+  `ski`, and sim_host's writeHand never applied one: the selector or Digit0 set the page's ctl.ski and it stopped there.
+- Fix: sim_link.js carries hand.ski (null = untouched) when the build has the control; sim_host.js writeHand writes a
+  0/1 hand.ski to ctl.ski. Inline (simw=0) was never broken.
+- GATE SKISEL (tools/_skisel_check.js): the Cub on retracting wheel-skis, booted as the game boots it, in the worker
+  and inline; Digit0 and the cockpit selector pressed DOWN then UP, out.ski read both ways (0 -> 0.98 -> 0.02); no page
+  or worker error. --selftest strips ski from the posted hand: fails 2 laws.
+- Lesson: a new ctl key that the hand sets must be in sim_link's hand template AND sim_host's writeHand, or it works
+  inline and dies in the worker. GATE SKISEL is the pattern for a control pressed through the relay.
+### EDITOR-WINS ready -27 (7 Dec): 1d, WS-239, WS-236, WS-240, R5 (1)+(2a)+(2b), WS-248, WS-253, CARDDRAG
+### EDITOR-WINS ready -27 (7 Dec): WS-236, WS-240, R5 (1)+(2a)+(2b), WS-248
+- WS-236: GATE GEAR's section check reads CAGE_PARTS.partByKey as the table it is (it threw before a single check ran).
+- WS-240 (A0 option b): two gear-page rows, brkCtl (toe / heel / hand lever) and brkLine (hydraulic / cable), ABSENT at
+  toe + hydraulic, shown with their tiles and the torque texts ONLY once the physics carries the brake model (GEN_BRAKES,
+  * Planes' WS-240 core); before that the brakes tile keeps its old words. GATE GEAR checks both sides.
+- R5 (1) (PERF-LEAD, the user: "absolute garage responsiveness"): the boot's "committing your build" snapshot no longer
+  builds the whole aeroplane out to neutral and back for the 'section colours' row (the tail cuts by section under
+  AEROSKIN; VIEW_STATE reads AEROSKIN as neutral). SwiftShader: the C172 build sync 1956 -> 965 ms, the Cub 1545 -> 501.
+- R5 (2a) THE RELEASE SLICER (_cage_ui.js): a partial release's DEFERRED detail layers (access, light, energy, hinge;
+  CAGE_CHAIN.DEFERS) leave the release's own task and run one per background task (scheduler.postTask 'background',
+  else setTimeout 0), paused while a drag is on or input is pending; the release's tail (finish, floor cut, weather,
+  draw) runs once in a last task of its own. A whole build, a new release or a snapshot (the join's snapshotAt calls
+  CAGE_UI.sliceFlush) flushes or cancels them; CAGE_UI.releaseFlush flushes the slices too (the gates' door). A mid
+  slice takes the crew floor out and puts it back uncut (a whole build's chain never sees the floor); the last slice
+  cuts it once round every sliced layer. Off: ?relslice=0 or CAGE_UI.releaseSlice = false. CAGE_UI.release.slices /
+  lastSlice count them; GATE INSTANT's row prints "sliced [..] in N task(s)". Fingerprints identical with ?relslice=0.
+- R5 (2b): FIT_SITE.flankOf's find goes through a z/y grid (0 different on 21 711 points, 66 vs 1635 ms), and
+  FIT_SITE.clearSite (the access layer's off-the-doors search) is memoised under FIT_SITE.memoKey (the sheet's stamp +
+  the pillars' survey) + the plates already taken on that flank + the call's own numbers; answers handed back as copies.
+  Off: ?sitememo=0, FIT_SITE.memoOn = false, RELEASE_FAST_OFF (GATE INSTANT's long way).
+- Numbers (SwiftShader desktop, run8, gedit ms): C172 wgSpan release 39 | access 93 | light 53 | energy 26 | hinge 45 |
+  tail 81 (was one release task of ~315); Jodel wgSpan 40 | 55 | 30 | 53 | 42 | 65.
+- KNOWN OVER 100 ms, R5c (PERF-LEAD's R0, still open; these are the before): the memo-miss access slice (rimW: C172 123,
+  Jodel 145); the release task when the crew or gear re-run (rimW: C172 454 - crew 149, gear 126; Jodel 232; Jodel paxLen
+  263); the whole deformed build (C172 paxLen 906: sheet 171, access 127, crew 124, gear 65, ~230 ms untimed - finish
+  panels, decals, wells, floor, weather: timers first in R5c).
+- WS-248 (the user): the plane-loading card is cream (#f4ecdb) with an amber edge, 17 px, the plane's name in bold and
+  three pulsing dots (opacity only; none under prefers-reduced-motion), placed in the 3D view's own bottom-left corner
+  (from #c's box, above the bug pill) - the phone's --ws-left kept the desktop's 320 px. GATE GARAGEBUGS LOAD-WAIT checks
+  size, edge, name, the three running dots, the corner and no animation left after the load.
+- WS-253 (the user, 7 Dec: "the stickers are on 2 lines, but have space only for one, overflowing on the rest"): the
+  Finish tab's sticker slots pick their mark from 12 buttons in two lines of six (75 px) inside a fixed 30 px garage row
+  (#edRows .r), the second line over "projected as" and "colour" (desktop; the phone's rows grow). The mark row now grows
+  to its grid. GATE GARAGEBUGS-PAGE: no garage row's widget reaches below its row (the Shape tab; the Finish tab with
+  sticker 1 on and open). The bench's certification stickers (WS-186) were checked too: after a passed bench check no
+  row spills.
+- GATE CARDDRAG (red on master e27956091 too): the phone's History sheet #edHistSheet is draggable by its title line
+  (card_drag.js CARDS 'histSheet'); #pqShotNote is allow-listed (the retake-picture caption in the docked info column).
+- The Cub's +5 meshes on its first release after the boot (the fuel tank, edVessel_0_* + edFuel_0, GATE INSTANT wgSpan)
+  are there with ?relslice=0 too, and the next release is 695/695: a first-release warm-up, not the slicer (PERF-LEAD
+  cleared it; R5c looks at it).
+
+### EDITOR-WINS ready -28 (8 Dec 03:45): -27 + WS-253b - R5 (1); the Cub INSTANT red explained
+
+- WS-253b (the user via A0, 7 Dec: "I don't wanna see numbers, I wanna see the icons"): the sticker's twelve mark
+  buttons show their pictures. The icon fill (_cage_ui.js buildDecPanel, thumbFill) ran before the four slots were
+  made: with the marks' geometry already loaded it filled an empty list and never asked again. It runs once the
+  buttons exist. GATE GARAGEBUGS-PAGE: 12 mark buttons, 12 with a picture.
+- R5 (1) OUT (revert 546cafb51 of 4a960b8d4, the snapshot's two whole builds). CORRECTION to -27's entry: the Cub's
+  +5 objects on GATE INSTANT/INSTANTREL (wgSpan 700/695) is NOT a first-release warm-up and master is NOT red there
+  (master 686/686). The bisect: 3daf2653b green, 5294a15ce (R5 (1)) red; the slicer and the clearSite memo are not in
+  it. Cause: the gate's node page kills requestAnimationFrame, and the nose tank's first shaping (_cage_energy.js
+  noseAuto) runs in rAF slices there (the page's userAgent is a browser's, not 'node'), so a build with a new
+  shaping key reads "fitting to the nose" for good and draws no tank. Master: both ways caught pending, the gate is
+  blind to the Cub's tank. R5 (1): the short way finds its shape cached and draws it, the long way stays pending.
+- WS-260 (board), for -29 with R5 (1) back: a gate that lets the shaping finish (the shaping's `tick` gets frames, each
+  way read once TANK_NOSE_PENDING() is false; the patch: D:/Dev/_tmp/editor-wins/r5b/gatefix_nose.patch) shows 9 of
+  the Cub's 13 rows differ (the whole-release rows: seatH, the deformed drags, the footwell's uFootA zTop
+  0.002 vs -0.127). Not TANK_AUTO_SYNC: that shapes inside the build and writes back mid-build, a path a browser
+  never takes (5 rows differ that way). MASTER e27956091 under that gate: the SAME 9 rows differ (686/686 objects) -
+  pre-existing, not R5 (1)'s; WS-260 starts there (master_fixedgate.log, probe3.log).
+- Gates on the box, tree 4a65541c8 (built), one --prio token: INSTANT PASS (the Cub 686/686 again), INSTANTREL PASS
+  (3 shards), GARAGEBUGS-PAGE PASS (WS-253b 12/12), UISMOKE PASS, PRECISE PASS. DERIVED/DESIGNCHECK: sent to the cloud
+  workers (-28 and master, by check name). Log: D:/Dev/_tmp/editor-wins/r5b/gates28.log.
+### FIN-FOLD - THE GUARD BAND RIDES ITS ROOT (the refit C172's folded fin root; * Planes · fleet fixes, 8 Dec)
+- tools/_fin_gen.js: the BFS band carry - the fold guard's band follows the fin root it guards, so the refit C172's fin
+  root no longer folds. GATE FIN / CLIP / DESIGN PASS.
+- JOINPARITY: the fix also removes the Super Petrel's 3 fin folds (the same band), so its node chain moved 0.045 kg
+  (584.188 -> 584.143 kg; node 0 S0BL m 38.95724 -> 38.95717). That move is MEANT (this fix, an accepted change), so its
+  page row was re-captured: node tools/join_parity_page.js --only petrel --jobs 1 (the petrel row alone; the other rows
+  and their numbers untouched). JOINPARITY is back to master's own 4 FAIL (metal Cessna node = page, twin floatplane,
+  metal Cessna engine x, no tool flies raw).
+- GEOPARITY stays red by * Planes' ruling (the dorsal cut, MASTER-RED-LEDGER row 21): cessna fin mean +0.059 (master +0.056).
+### WS-233 - THE USER'S STOL CESSNA JOINS THE ROSTER (the user 7 Dec: "Yes, add it")
+- The card: builds/cessna_stol_2026-12-07.json (the user's json, its ref block out: never commit a card with one), the
+  story list row (list:113), CONTRACT_DESIGNS c172stol, tech stage 3 (as measured), its pictures and physics page baked,
+  its one user sticker registered in GATE LIVERYSTICKERS.
+- EVERY CARD GATE (71, --jobs=2): 44 PASS, 27 FAIL. The card's own three were fixed, none re-pinned: MEDIA (the pictures
+  baked), LIVERYSTICKERS (the sticker registered), CONTRACTS (the exact career design list is six). The other 24 are
+  master's own, the same failing lines on master; DERIVED dies at 1800 s on both.
+- The trio: BENCH and CONTRACTS on a cloud worker (master's rufus stamp and master's "C172 takes two into the mine
+  street" only), BENCHTIME on the box (PASS: timing gates never go to the cloud). pilot_trace --world jolene, Expert and
+  Student: HOME -> mine street 699.8 / 679.4 s, mine street -> HOME 653.5 / 694.0 s, a HOME circuit 368.1 s, all
+  completed, no go-around; 4 HOME circuits on the default world, calm and the 8 kt day, all completed.
+- The card clears two of master's contract reds: minedock.02 / .03 at stage 0 have an aeroplane (1-2 pax out of the
+  250 m street; a third needs 271 m).
+- Lesson: pilot_trace's default world is procedural (C.makeWorld()): a game strip (mn_strip ...) needs --world jolene,
+  on the box as on a worker.
+
+### EDITOR-WINS ready -29 (8 Dec): WS-260 + R5 (1) back; on master b360116ba (hotfixes 76-82)
+
+- FOR THE USER'S NOTES (a player bug, fixed): after an edit in the shed the cabin's footwell shading and the
+  weathering sat ~13 cm off on the garage skin until the next crew build. Every spec commit builds the flown model
+  behind the editor's cage (apply -> setAircraft -> buildModel), and its share of the one shared skin block (footwell,
+  plate holes, cabin, weather sources), in the FLOWN model's frame, stayed on the editor's skin. app.js applyStand
+  (which decides cage or mesh) now puts back the block of whichever stands: the editor's (CAGE_UI.republish) under
+  the cage, the flown model's (BLOCK.flown, kept at buildModel) for the mesh - the roll-out and its shot.
+- WS-260: GATE INSTANT lets the Cub's nose tank settle (the shaping's `tick` gets frames, each way read once
+  TANK_NOSE_PENDING() is false) - stricter, not weaker: master was blind to the tank on both ways. The energy layer's
+  relayout keeps its scene slot outside the chain's run (relayout(true) from PAGE.post appends, as before).
+  Cub under the settling gate: 9 rows differing -> 4.
+- R5 (1) BACK (revert of -28's revert): the snapshot's two whole builds gone (Cub ~1 s a capture on SwiftShader).
+- KNOWN RED, A0's ruling (option 1): GATE INSTANT on the Cub's halfW, roofY, noseDroop, dashBack (311 objects, the
+  sit 0.06 mm one build behind the tank's written-back capacity) - master b360116ba has the same 4 under the same
+  gate (gates29_master.log): WS-263. Pinning the long builds' CG to the short build's changed nothing (not the
+  balance handshake).
+- NOT IN -29: R5c (the release's crew/gear re-runs, the C172 rimW 454 ms; the whole deformed build; the timers on
+  the untimed ~230 ms of a whole build) and the 126 ms drag preview (Perf Lead's -28 R0: build median 60 ms, wing
+  21-31 ms the largest layer; a second -27/-28 sample comes first) -> -30.
+- Gates on the box, tree d0897c637 (built, dirty 0), one --prio token (D:/Dev/_tmp/editor-wins/r5b/gates29.log):
+  UISMOKE, UISMOKE-PHONE, CARDDRAG, WEATHER, GARAGEBUGS, GARAGEBUGS-PAGE, PRECISE, GARAGETAPS, HANDLE, PILLAR PASS;
+  INSTANTREL PASS x3; INSTANT FAIL on exactly the Cub's halfW, roofY, noseDroop, dashBack (WS-263, A0's option 1;
+  master under the same gate: the cloud's claude/ci-results-ew29-master-settle); JOINPARITY 4 FAIL (the metal
+  Cessna's node mass 1069.480 vs the 03:08 page capture's 1061.801, the twin floats' 474.593 vs 474.525, the metal
+  Cessna's engine x row, "no tool flies a validated build raw") - THE SAME 4 with R5 (1) taken out (jp_noR51.log),
+  and WS-260 does not touch the node chain: master's own after hotfixes 78-82 (FIN-FOLD's re-capture), master's
+  run: claude/ci-results-ew29-master-jp.

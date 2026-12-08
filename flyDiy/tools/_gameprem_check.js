@@ -91,7 +91,7 @@ const NAMES = ['PLAYER_V', 'PLAYER_MIGRATORS', 'playerMigrate', 'playerDefault',
   'shellPrice', 'plotPrice', 'playerOffers', 'playerAcquire', 'playerRelease', 'playerUpgradeCost', 'playerUpgrade',
   'playerGoTo', 'playerClock', 'playerLabourFactor',
   'PREM_MAIN', 'PREM_SIDE_MAX', 'PREM_SLOTS', 'PREM_WEAR', 'playerLedger', 'playerIsMain', 'playerSideIds', 'playerSlots',
-  'playerFits', 'playerWearNow', 'playerWearReset', 'playerWearMacro', 'playerWearSpec', 'playerFootOfDef', 'playerPlace',
+  'playerFits', 'playerWearNow', 'playerWearReset', 'playerWearMacro', 'playerWearSpec', 'playerFootOfDef', 'playerPlace', 'playerHangarWord',
   'playerBringHome', 'playerRollFrom', 'FLIGHT_BASES', 'flightBasesOf', 'flightBases', 'flightBase',
   'PREM_WORLD', 'playerWorldSheds', 'playerClosedSheds', 'premResidentsDrawn', 'playerRollHangar', 'playerPlotSite',
   'PREM_STORE', 'playerStoreSlots', 'playerBaseOutside', 'playerStoreWhere', 'playerStoreSettle', 'playerMove', 'playerFloorSync',
@@ -600,9 +600,13 @@ function run(mut) {
     const pl = clone(sc); pl.fleet.A = { hangar: null, aero: 'mn_strip' }; pl.fleet.H = { hangar: 'HOME', aero: 'HOME' };
     pl.fleet.J3 = { hangar: null, aero: 'HOME', kind: 'outside', slot: 0 };
     const Wd = { aerodromes: [{ id: 'mn_strip', name: 'Jumbo Mine' }] };
-    ok(R.playerPlace(pl, 'J1', Wd).text === 'in tw_ski' && R.playerPlace(pl, 'J3', Wd).text === 'out at HOME'
+    // WS-232 (the user 6 Dec: "none should remain unnamed"; A0 + * World): the badge says the places' NAMES - it said
+    // 'in tw_ski', 'out at HOME' (the ids). A handed world's own name wins ('Jumbo Mine', this test's), else the table's
+    const pJ1 = R.playerPlace(pl, 'J1', Wd).text;
+    ok(pJ1 === 'in ' + R.playerHangarWord(pl, 'tw_ski', Wd) && / at Skyline Altiport$/.test(pJ1) && !/tw_ski/.test(pJ1)
+       && R.playerPlace(pl, 'J3', Wd).text === 'out at Jolene AFB 13/31'
        && R.playerPlace(pl, 'A', Wd).text === 'away at Jumbo Mine' && R.playerPlace(pl, 'H', Wd).here && !R.playerPlace(pl, 'J1', Wd).here,
-       'the place badge: in / out at / away at, and whether it stands at the garage\'s base');
+       'the place badge: in / out at / away at, by name, and whether it stands at the garage\'s base', pJ1);
     ok(R.playerRollFrom(pl, 'A') === 'mn_strip' && R.playerRollFrom(pl, 'J1') === 'tw_ski' && R.playerRollFrom(pl, null) === 'HOME' && R.playerRollFrom(pl, 'ghost') === 'HOME',
        'the roll-out starts where the aeroplane stands (an unsaved build: the garage\'s base)');
     // gp1: the bases derived from the hangars held
@@ -610,7 +614,7 @@ function run(mut) {
     ok(eq(Object.keys(B0), ['HOME']) && B0.HOME.name === R.FLIGHT_BASES.HOME.name && B0.HOME.hangar === R.FLIGHT_BASES.HOME.hangar && eq(B0.HOME.hangars, ['HOME']),
        'gp1: the sandbox\'s bases are HOME alone, in today\'s words');
     const B2 = R.flightBasesOf(c);
-    ok(eq(Object.keys(B2), ['HOME', 'w3']) && eq(B2.HOME.hangars, ['HOME', 'HOME.2']) && B2.w3.name.startsWith(CORE.GAME_NAMES.hill),   // (G3240 NAMES: the table's)
+    ok(eq(Object.keys(B2), ['HOME', 'w3']) && eq(B2.HOME.hangars, ['HOME', 'HOME.2']) && B2.w3.name === CORE.GAME_NAMES.fields.w3,   // (G3240 NAMES: the table's; WS-232, the user 6 Dec: the FIELD's name - it was the plot words' 'Ridgeback', the hill)
        'gp1: holding Tamgas Hill makes it a base; HOME\'s two hangars are one base (' + J(Object.keys(B2)) + ')');
     const JW = { aerodromes: (JOLENE.layers.runways || []).map(r => ({ id: r.id, kind: r.kind || 'strip' })) };
     ok(R.flightBases(JW, c).map(x => x.id).join() === 'HOME,w3' && R.flightBases(JW).length === 1 && R.flightBase(JW, 'w3', c).aero === 'w3',

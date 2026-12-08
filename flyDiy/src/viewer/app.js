@@ -3009,6 +3009,9 @@
   const SKIN_GAINS = [1, 4];
   const LINK_TAU = 0.15;   // s per pole, two poles; 0 -> raw ctl on the surfaces
   let model = null, skinMode = 0;
+  // WS-260 (-29): who last wrote the shared skin block (footwell, holes, cabin, weather sources) - 'flown' (buildModel)
+  // or 'editor' (put back by applyStand under the cage); `flown` re-writes the flown model's share
+  const BLOCK = { owner: null, flown: null };
   // transparent-pass determinism (r128): gauge covers paint before cabin glass
   const RENDER_ORDER = { covers: 1, glass: 2 };
   // THE AEROPLANE'S GLASS SORTS ABOVE THE GROUND IT FLIES OVER (the user:
@@ -3714,11 +3717,17 @@
         lamps.push({ mesh, key: mats[name].lamp || mats[name].lampCup,
                      kind: mats[name].lamp ? 'lens' : 'cup', k: mats[name].lampK || 1 });   // G468: the socket at a third
     }
+    // WS-260 (-29): THE FLOWN MODEL'S SHARE OF THE SHARED BLOCK, kept as a call. The block is one for the whole page and
+    // in each model's OWN frame; in the shed every spec commit builds this model behind the editor's cage (apply ->
+    // setAircraft), and its numbers - the Cub's footwell and weather sources ~13 cm off the editor's in z - stayed on
+    // the editor's skin until the crew layer's next build. applyStand puts back the block of whichever stands
+    // (blockFor below): this one for the mesh (the roll-out, its shot), the editor's under the cage
+    const cabinCov = (typeof AEROSKIN !== 'undefined' && AEROSKIN.aeroCabinCoverage)
+      ? AEROSKIN.aeroCabinCoverage(Object.keys(mats).some(k => mats[k] && mats[k].fin === 'glass'), curDef && curDef.spec) : null;
+    const flownBlock = () => {
     // THE CABIN'S DARKNESS FOLLOWS THE GLAZING (G206.1), as in the editor
     if (typeof AEROSKIN !== 'undefined' && AEROSKIN.aeroSetCabin)
-      AEROSKIN.aeroSetCabin(THREE, {
-        coverage: AEROSKIN.aeroCabinCoverage(Object.keys(mats).some(k => mats[k] && mats[k].fin === 'glass'),
-                                             curDef && curDef.spec) });   // WS-039: an open frame is not darkened
+      AEROSKIN.aeroSetCabin(THREE, { coverage: cabinCov });   // WS-039: an open frame is not darkened
     // ...AND THE FOOTWELL'S (G272): the box the crew layer measured, in this
     // aeroplane's own frame through the join; an aeroplane without a dash
     // (or a payload from before it) has none
@@ -3734,6 +3743,9 @@
       // pivot: the flown build's wheels and propeller are groups re-centred on
       // their axles, so a turning part's object space is its own frame
       AEROWX.aeroWxSetSources(THREE, Object.assign({ pivot: 1 }, data.weather || {}));
+    };
+    flownBlock();
+    BLOCK.flown = flownBlock; BLOCK.owner = 'flown';
     // G55 MOVING PARTS (cage visual): each wheel is its own group pivoted
     // at its AXLE and ridden on its axle NODE at pose time — suspension
     // travel is the physics showing through, not an animation. The prop
@@ -4472,7 +4484,7 @@
       // gearSwing (_cage_join.js: per unit the hinge, the axis in the true frame, the angle); each unit's parts - the
       // leg (its stretch rig still writes the suspension in its own frame), the wheel, the castor - move under ONE
       // group per unit, the identity while the gear is down (every vertex where it was), turned about the hinge as the
-      // gear comes up (poseModel: gearPose, off sim.out.gear) and hidden once stowed. No well is cut yet: the stowed
+      // gear comes up (poseModel: gearPose, off sim.out.gear) - and drawn stowed too (WS-226, below). No well is cut yet: the stowed
       // unit lies inside the skin
       if (data.gearSwing && THREE.Group) {
         const units = {};
@@ -5772,15 +5784,13 @@
     // RETRACT-1 / G1: THE GEAR FOLDS - each unit's group turned about its hinge by its CHAIN at the position out.gear
     // (the gear layer's foldPose, replayed: s = (1 - pos) x frac; the wheel's twist about the leg across all of it, then
     // the turns one after the other), each turn conjugated by the capture's map (conjRot, G357); written only when the
-    // position moved (a gear down or up costs nothing a frame); hidden once stowed - unless it retracts partly (frac < 1:
+    // position moved (a gear down or up costs nothing a frame). WS-226 (the user, 6 Dec: "retracted wheels stop drawing. They should
+    // keep drawing even when fully retracted"): ALWAYS DRAWN (no visibility is written here any more) - in its well, the doors shut on it, or a partial fold's wheel in
+    // its inset; it used to be hidden once stowed, from before the wells were cut (the old rule, for the record: unless frac < 1:
     // the wheel stays in sight in its inset)
     if (model.gearMechRig) {
       // RETRACT GM3: every part from the core's gearMechPose at the position, through the capture's map
       const gp = sim && sim.out && typeof sim.out.gear === 'number' ? sim.out.gear : 1, G = model.gearMechRig;
-      const show = U => gp > 0.02 || (U.frac != null && U.frac < 1);
-      for (const U of G.units) U.obj.visible = show(U);
-      const fr = G.units.length ? G.units[0].frac : 1;
-      for (const Q of G.parts) Q.obj.visible = gp > 0.02 || fr < 1;
       if (gp !== G.a) {
         G.a = gp;
         const T = gearMechPose(G.R, gp), Mp = G.Mp, Mi = G.Mi;
@@ -5800,7 +5810,6 @@
     else if (model.gearSwingRig) {
       const gp = sim && sim.out && typeof sim.out.gear === 'number' ? sim.out.gear : 1;
       for (const U of model.gearSwingRig) {
-        U.obj.visible = gp > 0.02 || U.frac < 1;
         if (gp === U.a) continue;
         U.a = gp;
         const s = Math.max(0, Math.min(1, 1 - gp)) * U.frac, nT = U.turns.length;
@@ -9279,7 +9288,7 @@
       DUST.sources(sys, st, F.env, dt);
       DUST.step(sys, dt, F.env);
     }
-    const alive = sys.P.live + sys.G.live;
+    const alive = sys.P.live + sys.G.live + (sys.S ? sys.S.live : 0);   // (WS-246: the landed splats lie on after the throw: still drawn)
     if (!alive) { if (F.draw.mesh.visible) F.draw.mesh.visible = false; F.ms = performance.now() - t0; return; }
     // lit by the world's own sun and sky (the key's direction, as the spray), the sunlit ground's bounce from below
     const L = F.light;
@@ -11381,7 +11390,8 @@
     // hangars other than the one it is in (71_ playerShedsOpen), and the free, instant move there (71_ playerSendTo)
     sendTargets: n => { if (typeof playerShedsOpen !== 'function') return [];
       const d = playerLoad(), W = playerWhere(d, n);
-      return playerShedsOpen(d).filter(id => !(W.kind === 'in' && W.hangar === id)).map(id => ({ id, base: d.sheds[id].base, main: id === 'HOME' })); },
+      return playerShedsOpen(d).filter(id => !(W.kind === 'in' && W.hangar === id)).map(id => ({ id, base: d.sheds[id].base, main: id === 'HOME',
+        words: typeof playerHangarWord === 'function' ? playerHangarWord(d, id) : null })); },   // (WS-232: the Send-to list's words)
     sendTo: (n, id) => { try { const r = playerSendTo(playerLoad(), n, id, { foots: storeFoots(n) });
       if (r.ok && r.doc !== playerLoad()) { player = r.doc; playerSave(); storeChanged(); }
       return { ok: !!r.ok, why: r.why || '' }; } catch (e) { return { ok: false, why: String((e && e.message) || e) }; } },
@@ -18307,6 +18317,17 @@
       if (lines) lines.visible = false;
       if (pts) pts.visible = false;
     }
+    // WS-260 (-29): ...AND THE SHARED SKIN BLOCK FOLLOWS IT. Each model writes the block in its own frame; a commit in the
+    // shed built the flown model behind the cage and left its footwell and weather sources on the editor's skin (the
+    // Cub: ~13 cm off in z) until the crew layer built again. The one that stands wears its own: the editor's put back
+    // (CAGE_UI.republish, G2227's door) under the cage, the flown model's for the mesh (the roll-out, its shot)
+    if (showCage && !STAND_EMPTY) {
+      if (BLOCK.owner !== 'editor' && window.CAGE_UI && typeof window.CAGE_UI.republish === 'function') {
+        try { window.CAGE_UI.republish(); BLOCK.owner = 'editor'; } catch (e) { console.error('stand: the editor\'s block', e); }
+      }
+    } else if (!showCage && BLOCK.owner === 'editor' && BLOCK.flown) {
+      try { BLOCK.flown(); BLOCK.owner = 'flown'; } catch (e) { console.error('stand: the flown block', e); }
+    }
     // the instruments follow whichever aeroplane is standing
     if (typeof placeIndicators === 'function') placeIndicators();
   }
@@ -18739,7 +18760,10 @@
     // held (flightBases(world, doc), ruling gp1), and the line becomes a select once two hangars are held - picking one
     // moves the garage there (playerGoTo, instant: the Kerbal switch). The sandbox holds HOME alone: the same line.
     const hangarWords = (b, h, d) => (h === 'HOME' && b.id === 'HOME') ? b.hangar
-      : (d.sheds[h] && d.sheds[h].name) || ('the ' + (((typeof SHELLS === 'object' && SHELLS[d.sheds[h] && d.sheds[h].shell]) || {}).name || 'hangar').toLowerCase() + (h !== b.id ? ' (' + h + ')' : ''));
+      : (d.sheds[h] && d.sheds[h].name) || ('the ' + (((typeof SHELLS === 'object' && SHELLS[d.sheds[h] && d.sheds[h].shell]) || {}).name || 'hangar').toLowerCase() + hangarNth(b, h));
+    // WS-232 (the user 6 Dec): a second hangar at one base was told apart by its plot id ('(HOME.2)'); now by its place in
+    // the base's own list of hangars - ' (the second)', ' (the third)'; the first and a base's only hangar add nothing
+    const hangarNth = (b, h) => { const i = (b.hangars || []).indexOf(h); return i > 0 ? ' (the ' + (['second', 'third', 'fourth', 'fifth'][i - 1] || (i + 1) + 'th') + ')' : ''; };
     const baseRows = {};                 // what each host's base row is (GATE UISMOKE reads it: FLYDIY_ROUTE.baseRow)
     const routeBuild = (host, where) => {
       if (!host) return;
@@ -22743,6 +22767,26 @@
   // `window.innerWidth`, which is what makes that true; and a ResizeObserver
   // drives it, so the render follows the panel's 160 ms fold instead of
   // snapping at the end of it.
+  // WS-243: THE BENCH REPORT DOCKS AT THE TOP OF THE VIEW (bench.js), and the aeroplane is framed in the room left under
+  // it: a VIEW OFFSET (the projection's window - nothing rebuilt, no buffer resized) that shrinks the whole view into the
+  // free band and centres it there, so what was in frame stays in frame. Eased over a few frames, only while the card
+  // opens or closes; 0 clears it (snap: at once, the roll-out). Nothing runs while it stands still.
+  let vtGoal = 0, vtNow = 0, vtRaf = 0;
+  function viewTopApply() {
+    const w = canvas.clientWidth || window.innerWidth, h = canvas.clientHeight || window.innerHeight;
+    const t = Math.max(0, Math.min(vtNow, h * 0.45));
+    if (t < 0.5) { if (camera.view && camera.view.enabled) camera.clearViewOffset(); }
+    else { const s = h / (h - t); camera.setViewOffset(w, h, (w - w * s) / 2, h / 2 - s * (t + (h - t) / 2), w * s, h * s); }
+    if (window.FLYDIY_IDLE) window.FLYDIY_IDLE.wake();
+  }
+  window.GARAGE_VIEW_TOP = (px, snap) => {
+    vtGoal = Math.max(0, +px || 0);
+    if (snap) { if (vtRaf) cancelAnimationFrame(vtRaf); vtRaf = 0; vtNow = vtGoal; viewTopApply(); return; }
+    if (vtRaf) return;
+    const step = () => { vtNow += (vtGoal - vtNow) * 0.22; if (Math.abs(vtGoal - vtNow) < 0.5) vtNow = vtGoal;
+                         viewTopApply(); vtRaf = vtNow !== vtGoal ? requestAnimationFrame(step) : 0; };
+    vtRaf = requestAnimationFrame(step);
+  };
   function resize() {
     if (window.FLYDIY_IDLE) window.FLYDIY_IDLE.wake();   // PHONE-EDIT-PERF: (the phone's divider resizes the canvas, no window resize)
     const w = canvas.clientWidth || window.innerWidth;
@@ -22750,6 +22794,7 @@
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    if (vtNow > 0) viewTopApply();   // WS-243: the report's framing follows the canvas
     // THE PASS SIZES OFF THE DRAWING BUFFER, not off `w`/`h`. On a screen with
     // devicePixelRatio above 1 those two are different numbers, and a target
     // built from the CSS pair would quietly render the whole game at less than

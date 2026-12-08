@@ -1040,8 +1040,13 @@ try {
     rowG.sel.onchange({ target: { value: 'HOME' } });
     if (PL.doc().here !== 'HOME') throw new Error('the base select did not come back to HOME');
     // the place badge, as the page computes it
+    // (WS-232, the user 6 Dec: "none should remain unnamed" - the badge names the hangar and the field, never the ids it
+    //  printed before, 'in HOME' / 'out at <id>': the same rows, held to the words now; HOME's shed the sandbox's club = medium)
     const pc = PL.place('Cub'), pj = PL.place('Jodel'), pt = PL.place('Twin');
-    if (pc.text !== 'in HOME' || !pc.here || pj.text !== 'out at ' + other.id || pj.here || !/^away at /.test(pt.text) || pt.here)
+    const nmOf = id => (W.aerodromes.find(a => a.id === id) || {}).name;
+    if (!nmOf('HOME') || !other.name || other.name === other.id)
+      throw new Error(`the place badge: the sandbox's fields have no names to show (HOME ${nmOf('HOME')}, ${other.id} ${other.name})`);
+    if (pc.text !== 'in the medium hangar at ' + nmOf('HOME') || !pc.here || pj.text !== 'out at ' + other.name || pj.here || !/^away at /.test(pt.text) || pt.here)
       throw new Error(`the place badge: ${pc.text} / ${pj.text} / ${pt.text}`);
     // THE POPUP, garage.js from its own source, its doors this page's
     const kids = [];
@@ -1076,7 +1081,8 @@ try {
     let rows = byName();
     const badge = r => (r && r.place ? r.place.text : null);
     if (!rows.Cub || !rows.Jodel || !rows.Twin) throw new Error('the Fleet did not list the three saved aeroplanes: ' + Object.keys(rows).join(','));
-    if (badge(rows.Cub) !== 'in HOME' || badge(rows.Jodel) !== 'out at ' + other.id || !/^away at /.test(badge(rows.Twin) || ''))
+    // (WS-232: the Fleet's badges are PL.place's words above - the names, never 'in HOME' / 'out at <id>')
+    if (badge(rows.Cub) !== 'in the medium hangar at ' + nmOf('HOME') || badge(rows.Jodel) !== 'out at ' + other.name || !/^away at /.test(badge(rows.Twin) || ''))
       throw new Error(`the Fleet's place badges: ${badge(rows.Cub)} / ${badge(rows.Jodel)} / ${badge(rows.Twin)}`);
     if (rows.Cub.away || !rows.Jodel.away || !rows.Twin.away)
       throw new Error(`the Fleet greys the wrong rows: Cub ${rows.Cub.away}, Jodel ${rows.Jodel.away}, Twin ${rows.Twin.away}`);
@@ -1097,7 +1103,7 @@ try {
     if (PL.rollFrom() !== 'HOME') throw new Error('back in the sandbox, the roll-out is not HOME: ' + PL.rollFrom());
     if (R.baseRow('garage').kind !== 'line') throw new Error('back to one hangar, the base row is not a line again');
     console.log(`PREM-S2: the sandbox's base line "${rowR.labels[0]}"; two hangars -> a select (${rowG.options.join(', ')}), picking moves the garage; ` +
-      `the Fleet: ${badge(rows.Cub)} / out at ${other.id} (greyed) / away -> brought home (${pt2.text}); "fly from there" moved the garage to ${other.id}`);
+      `the Fleet: ${badge(rows.Cub)} / out at ${other.name} (greyed) / away -> brought home (${pt2.text}); "fly from there" moved the garage to ${other.id}`);
   }
   storageChecks();   // G2690 HANGAR-STORAGE
   // PRICE-CAL: THE FLEET CARD'S SELL (garage.js renderFleet): a career's airframe carries Sell at its used-market price

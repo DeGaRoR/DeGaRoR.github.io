@@ -39,6 +39,7 @@ const ALLOW = {
   premPanel: 'the scenery editor\'s docked column - an editor\'s side, not a card over the game',
   flNotice: 'a line inside the flight plate (#flPlate, the brief): it moves with the plate',
   pqNote: 'a line inside the garage\'s plaque (#plaque, a docked column)',
+  pqShotNote: 'a line inside the garage\'s info column (#edInfo, docked): the retake-picture button\'s caption',
   edLockNote: 'a line inside the garage editor\'s panel',
   stNoBenchNote: 'a line inside the garage\'s bench panel',
   ecNote: 'a span inside the garage\'s wallet line',

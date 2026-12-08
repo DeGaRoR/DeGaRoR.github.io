@@ -87,7 +87,7 @@ const CONTRACT_FIELDS = {
 //   tankL      the vessel's litres (energyL); power the energy kind (fuel | electric)
 // What a design CAN DO is judged from these alone (contractCanDo, 73_): the load against the cabin, the loaded
 // take-off distance against both strips, the gear against both surfaces, the range against the leg.
-// SNAPSHOTS-OF 84493dd08b681ee7 (tools/snapshots.js: CONTRACT_DESIGNS, FREIGHT_CARDS and PROCURE eff measured off these build files)
+// SNAPSHOTS-OF e48e81015a72c8e4 (tools/snapshots.js: CONTRACT_DESIGNS, FREIGHT_CARDS and PROCURE eff measured off these build files)
 const CONTRACT_DESIGNS = {
   cub:    { id: 'cub',    label: 'Cub',             build: 'builds/cub_2026-09-20_corrected.json',
             gear: 'wheels', seats: 2, bagKg: 10, massKg: 476, emptyKg: 354, toM: 157,
@@ -98,6 +98,10 @@ const CONTRACT_DESIGNS = {
   c172:   { id: 'c172',   label: 'Cessna 172',      build: 'builds/cessna172r_2026-11-08.json',
             gear: 'wheels', seats: 4, bagKg: 40, massKg: 1006, emptyKg: 653, toM: 351,
             cruiseKmh: 195, rangeKm: 1250, spanM: 11, cost: 120195, tankL: 224.7, power: 'fuel' },
+  // (WS-233, the user 7 Dec: "Yes, add it" - their own STOL Cessna, the career's short-strip Cessna; the numbers are snapshots.js')
+  c172stol: { id: 'c172stol', label: 'Cessna STOL', build: 'builds/cessna_stol_2026-12-07.json',
+            gear: 'wheels', seats: 4, bagKg: 40, massKg: 1132, emptyKg: 780, toM: 168,
+            cruiseKmh: 172, rangeKm: 747, spanM: 11, cost: 156371, tankL: 224.7, power: 'fuel' },
   c172f:  { id: 'c172f',  label: 'Cessna floats',   build: 'bugReports/cessnaFloatsWOrks.json',
             gear: 'floats', seats: 4, bagKg: 40, massKg: 1018, emptyKg: 800, toM: 240,
             cruiseKmh: 204, rangeKm: 104, spanM: 11, cost: 202874, tankL: 26.5, power: 'fuel' },
@@ -243,11 +247,19 @@ const CONTRACT_PROVIDERS = {
            stages: [{ subs: [{ do: 'survey', from: 'HOME', at: 'mn_strip' }] }, { subs: [{ do: 'land', to: 'HOME' }] }],
            pay: { base: 2200 }, rep: { provider: 'minedock', gain: 0.5 } }),
       C_({ id: 'minedock.02', provider: 'minedock', kind: 'contract', title: 'ct.minedock.02.title', brief: 'ct.minedock.02.brief',
-           stages: [{ subs: [{ do: 'carry', from: 'HOME', to: 'mn_strip', load: { kg: 0, pax: 2 } }] }],
+           // (CONTRACTS-MINE, the user 6 Dec: reroute to the Cub. The real C172 needs 417 m with 40 kg aboard (contractCanDo);
+           //  the mine street is 250 m, the altiport 280 m. The STOL Cessna (c172stol, WS-233, the user 7 Dec) flies them but is
+           //  TECH STAGE 3, and an offer has no tech gate (a `needs: { tech }` rule is parked, after beta, the user's call) - so
+           //  the legs are sized for the Cub (tech 1): one seat and 90 kg a flight, one flight a stage; the STOL Cessna does
+           //  every leg too)
+           stages: [{ subs: [{ do: 'carry', from: 'HOME', to: 'mn_strip', load: { kg: 0, pax: 1 } }] },
+                    { subs: [{ do: 'carry', from: 'HOME', to: 'mn_strip', load: { kg: 0, pax: 1 } }] }],
            pay: { base: 3500 }, rep: { provider: 'minedock', gain: 0.75 }, unlock: { stage: 'minedock:1' },
            needs: { after: ['minedock.01'] } }),
       C_({ id: 'minedock.03', provider: 'minedock', kind: 'contract', title: 'ct.minedock.03.title', brief: 'ct.minedock.03.brief',
-           stages: [{ subs: [{ do: 'carry', from: 'HOME', to: 'mn_strip', load: { kg: 120, pax: 0 } }] },
+           // (CONTRACTS-MINE: the pump goes up in two loads of 60 kg - the Cub's; see minedock.02)
+           stages: [{ subs: [{ do: 'carry', from: 'HOME', to: 'mn_strip', load: { kg: 60, pax: 0 } }] },
+                    { subs: [{ do: 'carry', from: 'HOME', to: 'mn_strip', load: { kg: 60, pax: 0 } }] },
                     { subs: [{ do: 'carry', from: 'mn_strip', to: 'w3', load: { kg: 40, pax: 0 } }] }],
            pay: { base: 5200 }, rep: { provider: 'minedock', gain: 0.75 }, needs: { after: ['minedock.02'] } }),
       C_({ id: 'minedock.04', provider: 'minedock', kind: 'build', title: 'ct.minedock.04.title', brief: 'ct.minedock.04.brief',
@@ -327,8 +339,10 @@ const CONTRACT_PROVIDERS = {
            rep: { provider: 'resort', gain: 1 }, unlock: { stage: 'resort:2' },
            needs: { rep: 1, after: ['resort.03'] }, followUp: { prefer: ['enduranceMin', 'seats'] } }),
       C_({ id: 'resort.05', provider: 'resort', kind: 'contract', title: 'ct.resort.05.title', brief: 'ct.resort.05.brief',
-           stages: [{ subs: [{ do: 'carry', from: 'HOME', to: 'tw_ski', load: { kg: 0, pax: 2 } },
-                             { do: 'carry', from: 'w3', to: 'tw_ski', load: { kg: 40, pax: 0 } }] }],
+           // (CONTRACTS-MINE: one guest a flight - the Cub's; see minedock.02)
+           stages: [{ subs: [{ do: 'carry', from: 'HOME', to: 'tw_ski', load: { kg: 0, pax: 1 } },
+                             { do: 'carry', from: 'w3', to: 'tw_ski', load: { kg: 40, pax: 0 } }] },
+                    { subs: [{ do: 'carry', from: 'HOME', to: 'tw_ski', load: { kg: 0, pax: 1 } }] }],
            pay: { base: 5800 }, rep: { provider: 'resort', gain: 1 }, unlock: { stage: 'resort:3' },
            needs: { rep: 2, after: ['resort.04'] } }),
     ],
