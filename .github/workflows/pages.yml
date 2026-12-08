@@ -18,10 +18,11 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # checkout ~1.5 min + upload ~1.5 min + up to three 10-min deploy tries
+    timeout-minutes: 45
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url || steps.deployment_retry2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,5 +43,31 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      # SIZE GUARD (8 Dec 2026, the user via A0): the site deploys at its size of 2 Dec - 8 Dec (artifact 2.469e9
+      # bytes, ~2.30 GiB) and must not creep up. GitHub's documented limits: a published site "may be no larger than
+      # 1 GB" and a deployment times out after 10 minutes; bigger artifacts deploy, but are more prone to that
+      # timeout, and Pages will not even try past ~10 GB. Over 2.5 GiB of tar the run stops here, before the deploy,
+      # so the live site stays as it was and the run is red: shrink the site or raise PAGES_MAX_BYTES on purpose.
+      - name: Size guard (the artifact must not grow past 2.5 GiB)
+        env:
+          PAGES_MAX_BYTES: '2684354560'
+        run: |
+          size=$(stat -c %s "$RUNNER_TEMP/artifact.tar")
+          echo "Pages artifact tar: $size bytes (limit $PAGES_MAX_BYTES)" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$size" -gt "$PAGES_MAX_BYTES" ]; then
+            echo "::error title=Pages artifact too big::$size bytes is over the $PAGES_MAX_BYTES-byte guard. Not deploying; the live site is unchanged."
+            exit 1
+          fi
+      # DEPLOY WITH RETRY (8 Dec 2026): at this size deploy-pages sometimes hangs until its 10-min timeout
+      # (runs #8, #17, #36, #38 of 38; a good deploy takes ~2 min). The same uploaded artifact is deployed again,
+      # up to two more times, so one flaky deploy no longer leaves the site behind master.
       - id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - id: deployment_retry2
+        if: steps.deployment.outcome == 'failure' && steps.deployment_retry.outcome == 'failure'
         uses: actions/deploy-pages@v4
