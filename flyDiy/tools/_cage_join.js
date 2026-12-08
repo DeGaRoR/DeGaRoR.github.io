@@ -547,6 +547,11 @@ function cageJoinSpec(P, M, T) {
       const mode = sv === 2 ? 'lock' : sv === 3 ? 'fixed' : sv === 4 ? 'skid' : null;
       if (mode) spec.gear.twMode = mode; else delete spec.gear.twMode;
       delete spec.gear.twSwivel; }
+    // WS-237 (the user, 6 Dec: "the number of leaves ... working in physics too for the Tailwheel"): THE LEAF PACK - the
+    // third wheel's leaf count reaches the frame (gear.twLeaves: k and c x n on the tail spring) when it is the tailwheel
+    // spring (s2Leg 3, not the PC-6 oleo strut: twOleo) and more than one leaf; one leaf, no key - as every build flew
+    { const n = Math.round(+P.s2_twLeaves || 1);
+      if (+P.s2On && Math.round(+P.s2Leg) === 3 && !spec.gear.twOleo && n >= 2) spec.gear.twLeaves = Math.min(4, n); else delete spec.gear.twLeaves; }
     // RETRACT-1 (RETRACT-STUDY §3.1): THE RETRACTABLE GEAR reaches the physics - a low-wing tricycle's in the garage
     // (the gear layer's GEAR_RETRACTABLE; clampSpec drops it on any type but a tricycle); written only when chosen, so a
     // fixed build's spec is what it was, to the bit

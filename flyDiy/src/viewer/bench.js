@@ -104,6 +104,114 @@ function benchKeyHtml(r) {
       (k.what ? '<div>' + esc(k.what) + '</div>' : '') +
       (k.remedy ? '<div class="bKeyFix">→ ' + esc(k.remedy) + '</div>' : '') + '</div>').join('') + '</div>';
 }
+// WS-243 (the user 7 Dec: "a well designed pop up ... showing the failures on the bench and the suggestions ... crisp
+// messaging", "at the top, so it does not hide the plane"; A0: the card a PRESSED bench check ends on had gone quiet with
+// G3780). THE BENCH REPORT: the result read off the bench check's own result `r` - no verdict, no threshold, no number of
+// its own. The fixes are what withholds the certificate (a safe-to-fly key issue that is not `proposed`, a gating line
+// that failed: the wing and the structure, the water take-off); the notes are the rest of the key issues. Each item: the
+// finding in plain words, the remedy as the hero (the first sized option; the stabiliser's first when the model sized
+// one), the predicted result where the remedy states it ("- to a margin of 5 %"), the other options, and the editor part
+// that holds the lever (the "Show me" button). Pure: GATE BENCHREPORT reads it.
+const BENCH_REPORT_FOOT = ['Found on the bench, not in the air.', 'The bench caught it. Here is the fix.', 'Every fix measured on your aeroplane, not guessed.'];
+const BENCH_REPORT_PARTS = [
+  [/stabili[sz]er|elevator|tailplane/i, 'stab'], [/\bfin\b|rudder/i, 'fin'], [/lift strut|strut/i, 'struts'],
+  [/propeller/i, 'prop'], [/engine|power(plant)?\b|thrust/i, 'engine'], [/tank|fuel/i, 'energy'], [/float|step/i, 'floats'],
+  [/tail ?wheel|third wheel|nose (wheel|leg)/i, 'third'], [/gear|wheel|mains?\b|tyre/i, 'mains'],
+  [/kg forward|ballast|\bCG\b|loading|seat/i, 'balance'], [/door|egress/i, 'access'], [/wing|span|construction|fixation/i, 'wings'],
+];
+const BENCH_REPORT_GROUPS = { pitch: 'stab', balance: 'balance', power: 'engine', ground: 'mains', water: 'floats', access: 'access',
+                              structure: 'wings', wb: 'energy', ctl: 'fin' };
+function benchReportPart(text, id) {
+  for (const [re, k] of BENCH_REPORT_PARTS) if (re.test(String(text || ''))) return k;
+  const g = String(id || '').split('.')[0];
+  return BENCH_REPORT_GROUPS[g] || BENCH_REPORT_GROUPS[String(id || '').replace(/^aid\./, '')] || null;
+}
+// a remedy's words -> { hero, result, alts }: " - to a margin of 5 %" is the predicted result; ", or " and "; " the options
+function benchReportRemedy(s) {
+  let t = String(s || '').trim().replace(/\.$/, '');
+  if (!t) return { hero: '', result: '', alts: [] };
+  let result = '';
+  const m = t.match(/\s+-\s+(to (?:a |an )?[^;]+)$/i);
+  if (m) { result = m[1].replace(/^to (?:a |an )?/i, '').replace(/^margin of /i, 'margin '); t = t.slice(0, m.index); }
+  // a margin the remedy reaches is named by the garage's own band (64b genMarginBand: 'stable' at 5 % and over)
+  const mg = /^margin (-?[\d.]+) %$/.exec(result);
+  if (mg && typeof genMarginBand === 'function') { const bd = genMarginBand(+mg[1] / 100); if (bd && bd.title) result = bd.title + ', ' + result; }
+  const opts = t.split(/,\s+or\s+|;\s+/).map(x => x.trim()).filter(Boolean);
+  // (the stabiliser first when the model sized it: the one a player reads at a glance)
+  let i = opts.findIndex(o => /stabili[sz]er/i.test(o) && !/cannot/i.test(o));
+  if (i < 0) i = opts.findIndex(o => !/cannot/i.test(o));
+  if (i < 0) i = 0;
+  const cap = x => x.charAt(0).toUpperCase() + x.slice(1);
+  return { hero: cap(opts[i] || t), result, alts: opts.filter((o, j) => j !== i) };
+}
+// the finding, crisp: the issue's words to their first clause (the rest is the full report's, one tap away)
+const benchReportFind = s => String(s || '').split(/\s+[-—]\s+|;\s+/)[0].trim();
+// the advisor's measured lever (benchLeverLine: "lift struts (fixation): tip 4.1 % · 61 % of yield") -> its parts
+function benchReportLever(x) {
+  const m = /^(.*?)\s*\(([^)]*)\):\s*tip ([\d.]+) %/.exec(String(x || ''));
+  if (!m) return null;
+  return { label: m[1], row: m[2], tip: +m[3], held: +m[3] <= LOAD_TIP_CAP && !/BROKE|DIVERGED/.test(x) };
+}
+function benchReportModel(r, reg) {
+  if (!r || r.running || r.stale) return null;
+  const rejects = k => k.tier === 'safe' && k.level === 'fail' && !k.proposed;
+  const fixes = [], notes = [];
+  for (const k of r.key || []) {
+    const R = benchReportRemedy(k.remedy);
+    const item = { id: k.id, title: k.title || '', find: benchReportFind(k.what), full: k.what || '',
+                   hero: R.hero, result: R.result, alts: R.alts, part: benchReportPart(R.hero, k.id) || benchReportPart(k.title, k.id) };
+    (rejects(k) ? fixes : notes).push(item);
+  }
+  // a GATING line that failed (the wing and the structure, the water take-off) - its why, its fix, and the advisor's
+  // measured levers as the options (the first lever that held - its tip within LOAD_TIP_CAP - is the hero)
+  for (const l of r.lines || []) {
+    if (l.ok || l.advisory) continue;
+    const A = (l.id === 'load' && r.advice && r.advice.lines ? r.advice.lines : []).map(benchReportLever).filter(v => v && v.held);
+    const cap = x => x.charAt(0).toUpperCase() + x.slice(1);
+    const R = A.length ? { hero: cap(A[0].label), result: 'held, the tip bends ' + A[0].tip.toFixed(1) + ' %', alts: A.slice(1).map(v => v.label) }
+                       : benchReportRemedy(l.fix);
+    fixes.push({ id: 'line.' + l.id, title: l.name, find: benchReportFind(l.why || l.verdict), full: [l.why, l.note].filter(Boolean).join(' · '),
+                 hero: R.hero, result: R.result, alts: R.alts.slice(0, 3),
+                 part: l.id === 'hydro' ? 'floats' : l.id === 'load' ? 'wings' : null,   // (fixation, construction, span: the wing's rows)
+                 pending: l.id === 'load' && !!(r.advice && !r.advice.done) });
+  }
+  if (!r.ok && !fixes.length) {
+    const R = benchReportRemedy(r.fix);
+    fixes.push({ id: 'verdict', title: String(r.verdict || 'not passed').toLowerCase().replace(/^./, c => c.toUpperCase()),
+                 find: benchReportFind(r.why || r.note), full: r.why || r.note || '', hero: R.hero, result: R.result, alts: R.alts, part: benchReportPart(R.hero) });
+  }
+  const n = fixes.length;
+  return {
+    reg: reg || '', ok: !!r.ok && !n, fixes, notes,
+    head: n ? n + (n === 1 ? ' fix' : ' fixes') + ' before first flight' : 'Ready for first flight',
+    sub: n ? (notes.length ? 'then ' + notes.length + ' note' + (notes.length > 1 ? 's' : '') + ' worth a look' : '')
+           : notes.length ? notes.length + ' note' + (notes.length > 1 ? 's' : '') + ' worth a look' : 'every check passed',
+    pending: !!r.keyPending || fixes.some(f => f.pending),
+    when: r.when || '',
+  };
+}
+function benchReportHtml(M, foot) {
+  if (!M) return '';
+  const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const item = (f, kind) => '<div class="bxRow ' + kind + '"' + (f.full ? ' title="' + esc(f.full) + '"' : '') + '>' +
+    '<i class="bxMark">' + (kind === 'fix' ? '✕' : '!') + '</i>' +
+    '<div class="bxBody"><div class="bxFind"><b>' + esc(f.title) + '</b>' + (f.find ? ' <span>' + esc(f.find) + '</span>' : '') + '</div>' +
+    (f.hero ? '<div class="bxFix"><b>' + esc(f.hero) + '</b>' + (f.result ? '<em>' + esc(f.result) + '</em>' : '') + '</div>'
+            : f.pending ? '<div class="bxFix wait"><b>measuring what would help…</b></div>' : '') +
+    (f.alts && f.alts.length ? '<div class="bxAlt">or ' + f.alts.map(esc).join(' · or ') + '</div>' : '') + '</div>' +
+    (f.part ? '<button class="bxGo" data-part="' + esc(f.part) + '">Show me</button>' : '') + '</div>';
+  // the fixes alone when there are any (the card is the plane's headroom: the notes are counted in the head and wait in
+  // the bench panel); on a pass, the notes worth a look
+  const rows = M.fixes.length ? M.fixes.slice(0, 4).map(f => item(f, 'fix')) : M.notes.slice(0, 4).map(f => item(f, 'note'));
+  return '<div class="bxHead"><div class="bxKick">bench check' + (M.reg ? ' · <b>' + esc(M.reg) + '</b>' : '') +
+      (M.pending ? '<span class="bxWait">sizing the fixes…</span>' : '') + '</div>' +
+    '<div class="bxTitle"><i class="bxBig">' + (M.ok ? '✓' : M.fixes.length) + '</i><b>' + esc(M.ok ? M.head : M.head.replace(/^\d+\s+/, '')) + '</b>' +
+      (M.sub ? '<span>' + esc(M.sub) + '</span>' : '') + '</div>' +
+    '<button class="bxX" title="close (Esc)">✕</button></div>' +
+    (rows.length ? '<div class="bxRows n' + Math.min(rows.length, 4) + '">' + rows.join('') + '</div>' : '') +
+    '<div class="bxFoot"><b>' + esc(foot || (M.ok ? 'Checked on the bench before it ever leaves the ground.' : BENCH_REPORT_FOOT[0])) + '</b>' +
+      '<span>' + (M.fixes.length ? 'every fix measured on this aeroplane' : 'the full report is in the bench panel') + '</span></div>';
+}
 // DESIGN-AIDS D5: "flies a circuit" - a climb of 0.3 m/s and a take-off within 1100 m (genShakedown's flyableCircuit);
 // on FLOATS the take-off is the hydroplane test's (its own gating row), so only the climb is asked here. Pure.
 function benchCircuit(s, floats) {
@@ -919,6 +1027,7 @@ function benchInit(api) {
                            // BENCH_DIRTY: the card is the ASK, not a result
   let trimUse = true;      // the advisor's trim accepted as the roll-out default
   let withdrawnNote = ''; // the header's line after a withdrawal
+  let pressed = false, rep = null, repEl = null;   // WS-243: the report card (a press asked for it; what it reads; its box)
 
   // G2100 (MOBILE-GARAGE 1): THE PROFILE'S TESTS OFF (profile.js 'bench': the phone garage has no world - no test flight,
   // no crosswind, no water - and the live sandbag rig waits for the phone's heat to be measured); the desktop's is null
@@ -1245,6 +1354,9 @@ function benchInit(api) {
     // (USER 6 Dec, bench-one-1: "2 stickers only" - the AIRWORTHY master roundel and its card are retired; awardMaster stays unused)
     const master = false;
     if (master) masterShown = true, persist();
+    // WS-243: a bench check the PLAYER pressed ends on its report card (pass or fail); a re-check, a rig's run, anything
+    // automatic stays quiet (the user: no automatic bench or cert, ever)
+    if (t.id === 'shake' && pressed) { pressed = false; showReport(r); }
     if (quiet) { if (master) awardMaster(after); else if (after) after(); }
     else if (master) award(t, r, () => awardMaster(after));
     else award(t, r, after);
@@ -1303,6 +1415,7 @@ function benchInit(api) {
         persist();
         render();
         awardAdvice(r);
+        reportAgain(r);
       });
     } catch (e) { r.advice = { lines: [], done: true, n: 0 }; }
   }
@@ -1326,7 +1439,7 @@ function benchInit(api) {
             r.key = head.concat(k2, doors.filter(d => !k2.some(k => k.id === d.id))).slice(0, 5);
           } catch (e) {}
         }
-        persist(); render(); awardKey(r);
+        persist(); render(); awardKey(r); reportAgain(r);
       });
     } catch (e) { r.keyPending = false; }
   }
@@ -1497,7 +1610,7 @@ function benchInit(api) {
   // And an arrival of an aeroplane whose flight certificate already stands (settled, awarded, the same
   // fingerprint) changes nothing: the certificate keeps its first day and its card is not shown again.
   let outFp = null;
-  window.BENCH_ROLLOUT = () => { outFp = fpNow(); };
+  window.BENCH_ROLLOUT = () => { outFp = fpNow(); closeReport(true); };
   // G3791 (PHONE-TESTFLIGHT): ONE ROW RUN FROM OUTSIDE - the phone menu's Test flight line runs the bench's own row (its
   // card, its arming, its running line); false when the row is not offered here or the bench is busy
   // PHONE-TESTFLIGHT-UX (24 Nov): ...AND WHY, for the page to say it (app.js phoneFlyAsk): BENCH_RUN.why after a false is
@@ -1888,6 +2001,114 @@ function benchInit(api) {
     if ((!r.advice || r.advice.done) && (!r.destroy || r.destroy.done) && !awardT) awardT = setTimeout(awardCur.done, r.ok ? 7000 : 12000);
   }
 
+  // ---- WS-243: THE BENCH REPORT CARD ------------------------------------
+  // Docked at the TOP of the view between the columns (the user 7 Dec: "at the top, so it does not hide the plane"), at
+  // most ~30 % of its height; the camera frames the aeroplane in the room left under it (app.js GARAGE_VIEW_TOP: a view
+  // offset, nothing rebuilt). Built on the first report, never at boot; it stays until closed (the button, Esc), until
+  // the result it reads moves on (an edit, another aeroplane), or the roll-out. The phone keeps its own layout: its
+  // bench sheet is the report there, so no card.
+  const repFoot = () => { try { const n = +new URLSearchParams(location.search).get('benchfoot'); return BENCH_REPORT_FOOT[n - 1] || null; } catch (e) { return null; } };
+  const isPhone = () => { try { return document.documentElement.classList.contains('phone'); } catch (e) { return false; } };
+  const regNow = () => { try { const sp = window.GARAGE_SPEC && window.GARAGE_SPEC.get(); return (sp && sp.meta && (sp.meta.reg || sp.meta.name)) || ''; } catch (e) { return ''; } };
+  function reportEl() {
+    if (repEl) return repEl;
+    try {
+      repEl = document.createElement('div'); repEl.id = 'bReport'; repEl.hidden = true;
+      repEl.setAttribute('role', 'dialog'); repEl.setAttribute('aria-label', 'bench check report');
+      document.body.appendChild(repEl);
+      window.addEventListener('keydown', e => { if (e.key === 'Escape' && rep) closeReport(); });
+      // a click outside closes it (the user, 7 Dec); a drag (the orbit, a slider) is not a click
+      let down = null;
+      document.addEventListener('pointerdown', e => { down = rep ? [e.clientX, e.clientY] : null; }, true);
+      document.addEventListener('click', e => {
+        if (!rep || !repEl || repEl.hidden || repEl.contains(e.target)) return;
+        if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+        closeReport();
+      }, true);
+    } catch (e) { repEl = null; }
+    return repEl;
+  }
+  function reportTop() {
+    if (typeof window.GARAGE_VIEW_TOP !== 'function') return;
+    let px = 0;
+    try { if (rep && repEl && !repEl.hidden) { const b = repEl.getBoundingClientRect(); px = b.bottom + 10; } } catch (e) { px = 0; }
+    window.GARAGE_VIEW_TOP(px);
+  }
+  // Placed from the CANVAS's box, not from --ws-left/--ws-right: on the phone --ws-left stays 320 px while the view
+  // starts at 0 (A0, 7 Dec; the build spinner and the loading card do the same). Under the view's top bar wherever it
+  // ends. A ResizeObserver on the canvas (made with the card, never at boot) follows a folded column or a resize.
+  let repRO = null;
+  function placeReport() {
+    const el = repEl;
+    if (!el || !rep) return;
+    try {
+      const cv = document.getElementById('c'), c = cv && cv.getClientRects().length ? cv.getBoundingClientRect() : null;
+      const W0 = window.innerWidth || 1280;
+      if (c && c.width > 200) { el.style.setProperty('--bx-left', Math.round(c.left + 18) + 'px'); el.style.setProperty('--bx-right', Math.round(Math.max(0, W0 - c.right) + 18) + 'px'); }
+      const tb = document.getElementById('edTopBar'), b = tb && tb.getClientRects().length ? tb.getBoundingClientRect() : null;
+      el.style.setProperty('--bx-top', (b && b.bottom > 0 && b.bottom < 200 ? Math.round(b.bottom + 12) : Math.round((c ? c.top : 0) + 72)) + 'px');
+      if (!repRO && cv && typeof ResizeObserver === 'function') { repRO = new ResizeObserver(() => { if (rep) { placeReport(); reportTop(); } }); repRO.observe(cv); }
+    } catch (e) {}
+  }
+  function paintReport() {
+    const el = repEl;
+    if (!rep || !el) return;
+    const M = benchReportModel(rep.r, rep.reg);
+    if (!M) { closeReport(); return; }
+    el.className = M.ok ? 'pass' : 'fail';
+    placeReport();
+    el.innerHTML = benchReportHtml(M, repFoot());
+    const x = el.querySelector('.bxX'); if (x) x.onclick = closeReport;
+    el.querySelectorAll('.bxGo[data-part]').forEach(b => {
+      b.onclick = () => { try { if (window.EDITOR_SELECT) window.EDITOR_SELECT(b.dataset.part); } catch (e) {}
+        el.querySelectorAll('.bxRow.on').forEach(q => q.classList.remove('on')); const row = b.closest('.bxRow'); if (row) row.classList.add('on'); };
+    });
+    reportTop();
+  }
+  function showReport(r) {
+    if (isPhone() || !r) return;
+    const el = reportEl();
+    if (!el) return;
+    rep = { r, reg: regNow() };
+    el.hidden = false;
+    paintReport();
+  }
+  function reportAgain(r) { if (rep && rep.r === r) paintReport(); }
+  function closeReport(snap) {
+    if (!rep) return;
+    rep = null;
+    if (repEl) repEl.hidden = true;
+    if (typeof window.GARAGE_VIEW_TOP === 'function') window.GARAGE_VIEW_TOP(0, snap === true);
+  }
+  // THE SCREENSHOT PATH (WS-243, dev only: ?shot=bench): a real build with two real fails, staged on the aeroplane on the
+  // stand - the wing 0.4 m forward of where it was drawn (the margin goes) and the wing cantilever (its struts off: the
+  // wing bends past the cap) - then the bench check, pressed as a player would. Read nowhere without the flag.
+  // ?shot=benchpass: the same press on the aeroplane as it stands (the pass card).
+  window.BENCH_SHOT = pass => {
+    const C = window.CAGE_UI;
+    if (!C || !C.P) return false;
+    const P = C.P;
+    if (!pass) {
+      P.wgDx = +P.wgDx + 0.4;
+      if ('wgBrace' in P) P.wgBrace = 1;
+      try { C.syncSliders(); C.build(); } catch (e) {}
+    }
+    setTimeout(() => { pressed = true; runOne(BENCH_TESTS[0], null, { quiet: true }); }, 1200);
+    return true;
+  };
+  try {
+    const devPage = /dev\.html$/.test(location.pathname);   // dev.html only: a host test is a device test (GATE GFX)
+    if (devPage && /[?&]shot=bench(pass)?\b/.test(location.search)) {
+      const pass = /[?&]shot=benchpass\b/.test(location.search);
+      const t0 = Date.now(), wait = () => {
+        const ok = window.CAGE_UI && window.CAGE_UI.P && api.inGarage && api.inGarage() && !busyNow() &&
+                   !(window.CAGE_UI.dragging && window.CAGE_UI.dragging()) && (!window.BOOT || window.BOOT.state === 'gone');
+        if (ok) setTimeout(() => window.BENCH_SHOT(pass), 1500); else if (Date.now() - t0 < 600000) setTimeout(wait, 1000);
+      };
+      setTimeout(wait, 1000);
+    }
+  } catch (e) {}
+
   // ---- the panel ---------------------------------------------------------
   function sealCanvas(id, on, size) {
     const M = window.STICKERS && window.STICKERS.META && window.STICKERS.META[id];
@@ -2030,13 +2251,16 @@ function benchInit(api) {
     const podB = $('bPodFit');
     if (podB) { podB.disabled = busyNow(); podB.onclick = () => { api.podToggle(!api.hasPod()); }; }
     const all = $('bRunAll');
-    if (all) { all.disabled = busyNow(); all.onclick = runAll; }
+    if (all) { all.disabled = busyNow(); all.onclick = () => { pressed = true; runAll(); }; }
+    // WS-243: the report card reads one result - when that result moves on (an edit made it stale, a new run, another
+    // aeroplane), the card goes
+    if (rep && (results.shake !== rep.r || rep.r.stale)) closeReport();
     changed();
     rows.querySelectorAll('button[data-t]').forEach(b => {
       b.disabled = busyNow();
       b.onclick = () => {
         const t = BENCH_TESTS.filter(x => x.id === b.dataset.t)[0];
-        if (t) runOne(t, null, { quiet: true });
+        if (t) { pressed = t.id === 'shake'; runOne(t, null, { quiet: true }); }
       };
     });
     rows.querySelectorAll('input[data-card]').forEach(inp => {
@@ -2057,4 +2281,5 @@ if (typeof module !== 'undefined' && module.exports)
   module.exports = { BENCH_TESTS, BENCH_RETIRED, benchLines, benchDaltVerdict, benchHydroLine, benchLoadVerdict, benchHydroVerdict, BENCH_COSMETIC, BENCH_LOOK, BENCH_STATE_ROWS, BENCH_FP_SCHEME, BENCH_FP_F2,
                      benchMajor, benchFingerprintF2, benchF2Set, benchVersionTag,
                      benchStripCosmetic, benchCanon, benchSame, benchHash, LOAD_TIP_CAP, benchLeverLine, benchDestroyLine,
-                     benchFingerprint, benchFlightStep, benchTrimWords, benchNum, benchDesignHtml, benchKeyHtml, benchCommLine, benchCircuit };
+                     benchFingerprint, benchFlightStep, benchTrimWords, benchNum, benchDesignHtml, benchKeyHtml, benchCommLine, benchCircuit,
+                     benchReportModel, benchReportHtml, benchReportRemedy, benchReportPart, BENCH_REPORT_FOOT };

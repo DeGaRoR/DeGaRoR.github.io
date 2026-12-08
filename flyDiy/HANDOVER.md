@@ -321508,6 +321508,26 @@ The user's OK 6 Dec via A0: left = menu, hangar switch, plane name (kept); top r
   Breaks: the Finish tab emptied -> red on that tab; the 1c bug itself -> the boot never settles (red by timeout).
 - Lesson: before adding a door inside a big closure, grep `^  function <name>(` - a duplicate throws nothing.
 
+### WS-237 - THE TAIL SPRING'S LEAVES ARE PHYSICS (A0 6 Dec, Beta-1: the garage's "leaves" row was drawn only)
+- _cage_join writes gear.twLeaves 2-4 on a leaf-spring taildragger (s2On, s2Leg 3, no PC-6 oleo); absent or 1 = one
+  leaf, as every build flew. 60_gen_spec keeps it only there; 61_gen_frame gives the tail spring member (vis 'leg') k and
+  c times the leaves. The damper stays under the integrator's cap (62_ atCap): the substeps never rise.
+- Measured: the Cub parked squeezes its tail spring 5.00 / 3.65 / 2.87 / 2.37 mm with 1-4 leaves.
+- Cards that move: beaver_2026-12-04, spitfire_wip_2026-12-04 (3 leaves), the DC-3 candidate dc3_2026-10 (4). Every
+  other build: no key, one leaf, to the bit.
+- GATE LEAVES (tools/_leaves_check.js): PASS; --selftest (the leaves doing nothing) fails 4 laws.
+- Gates: LEAVES, SLOPE, DMGNOSEOVER, SPECFIX, GEAR, COMMITHYGIENE, BUILT PASS. Red and master's own (the same lines on
+  master 3371939fa): TAXICLEAR (5 = 5, incl. 10 the fleet pack STALE), LINEUP, TAILWHEEL, JOINPARITY, WS109.
+### WS-247 - THE RETRACTABLE SKIS ANSWER THE SELECTOR AND THE KEY (hotfix, the user 7 Dec via A0)
+- Cause: with the physics in the worker (simw=1, the default) the hand goes through sim_link's template, which had no
+  `ski`, and sim_host's writeHand never applied one: the selector or Digit0 set the page's ctl.ski and it stopped there.
+- Fix: sim_link.js carries hand.ski (null = untouched) when the build has the control; sim_host.js writeHand writes a
+  0/1 hand.ski to ctl.ski. Inline (simw=0) was never broken.
+- GATE SKISEL (tools/_skisel_check.js): the Cub on retracting wheel-skis, booted as the game boots it, in the worker
+  and inline; Digit0 and the cockpit selector pressed DOWN then UP, out.ski read both ways (0 -> 0.98 -> 0.02); no page
+  or worker error. --selftest strips ski from the posted hand: fails 2 laws.
+- Lesson: a new ctl key that the hand sets must be in sim_link's hand template AND sim_host's writeHand, or it works
+  inline and dies in the worker. GATE SKISEL is the pattern for a control pressed through the relay.
 ### EDITOR-WINS ready -27 (7 Dec): 1d, WS-239, WS-236, WS-240, R5 (1)+(2a)+(2b), WS-248, WS-253, CARDDRAG
 ### EDITOR-WINS ready -27 (7 Dec): WS-236, WS-240, R5 (1)+(2a)+(2b), WS-248
 - WS-236: GATE GEAR's section check reads CAGE_PARTS.partByKey as the table it is (it threw before a single check ran).
@@ -321573,3 +321593,12 @@ The user's OK 6 Dec via A0: left = menu, hangar switch, plane name (kept); top r
 - Gates on the box, tree 4a65541c8 (built), one --prio token: INSTANT PASS (the Cub 686/686 again), INSTANTREL PASS
   (3 shards), GARAGEBUGS-PAGE PASS (WS-253b 12/12), UISMOKE PASS, PRECISE PASS. DERIVED/DESIGNCHECK: sent to the cloud
   workers (-28 and master, by check name). Log: D:/Dev/_tmp/editor-wins/r5b/gates28.log.
+### FIN-FOLD - THE GUARD BAND RIDES ITS ROOT (the refit C172's folded fin root; * Planes · fleet fixes, 8 Dec)
+- tools/_fin_gen.js: the BFS band carry - the fold guard's band follows the fin root it guards, so the refit C172's fin
+  root no longer folds. GATE FIN / CLIP / DESIGN PASS.
+- JOINPARITY: the fix also removes the Super Petrel's 3 fin folds (the same band), so its node chain moved 0.045 kg
+  (584.188 -> 584.143 kg; node 0 S0BL m 38.95724 -> 38.95717). That move is MEANT (this fix, an accepted change), so its
+  page row was re-captured: node tools/join_parity_page.js --only petrel --jobs 1 (the petrel row alone; the other rows
+  and their numbers untouched). JOINPARITY is back to master's own 4 FAIL (metal Cessna node = page, twin floatplane,
+  metal Cessna engine x, no tool flies raw).
+- GEOPARITY stays red by * Planes' ruling (the dorsal cut, MASTER-RED-LEDGER row 21): cessna fin mean +0.059 (master +0.056).

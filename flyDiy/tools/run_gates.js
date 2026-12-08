@@ -221,6 +221,7 @@ const GATES = [
   // fixed wheel), a twin boom's wheel a boom, the inverted V on its tip wheels flying HOME's circuit, its controls'
   // signs and volumes, the old saves' migration (~10 min, four probes at a time)
   { id: 'TAILWHEEL', file: '_tailwheel_check.js', tier: 'core', weight: 4, wall: 900 },
+  { id: 'LEAVES', file: '_leaves_check.js', tier: 'core', weight: 1, wall: 120 },   // WS-237: the tail spring's leaf pack is physics
   // MONOWHEEL (the Archaeopteryx study's stage 1): the single wheel on the centreline (gear.mono: the spec's flag, one axle
   // node, one wheel billed, the cert's ground loads on it), the wingtip skid under any tip (its shoe's node and the drawn
   // hoop on one contact), the nose skid; the motor glider on one wheel and a tail skid parks on one wingtip skid, rolls to
@@ -442,6 +443,9 @@ const GATES = [
   { id: 'SKIS', file: '_skis_check.js', tier: 'core', wall: 240 },
   { id: 'SKISFLY', file: '_skis_check.js', argv: ['--fly'], tier: 'full', wall: 900 },
   { id: 'SKISARDENT', file: '_skis_ardent.js', argv: ['--gate'], tier: 'full', wall: 1500 },   // SKIS-PC6: the PC-6 on its wheel-skis at the Ardent altiport (needs OBSERVATORY-SITE's mt_strip)
+  // WS-247 (the user 7 Dec): THE WHEEL-SKIS MOVE WHEN ASKED - a garage-built wheel-ski Cub in the page, the key (Digit0) and
+  // the cockpit's selector each put the skis down and up, under the physics worker (the default) and inline
+  { id: 'SKISEL', file: '_skisel_check.js', tier: 'full', timeout: 3600_000, weight: 2, wall: 900 },
   // G1890-G1892 (DMG-CERTCOST): the certificate's cost - its frames (exact) and its node time per build against a budget,
   // the target (~5 s) and what is left printed; its envelope against the UNCUT certificate (the stored reference while it
   // is still this physics' answer, else computed again) to the bit; the store (IndexedDB) - a record's checks, the round
@@ -927,6 +931,9 @@ const GATES = [
   // G3780 CERT-RULE (the user 26 Oct: "Everything should be as fast as the bench check and the altitude check"): no
   // watched test left, and the bench check, the density altitude and the computed wing loading each under a ceiling
   { id: 'BENCHTIME', file: '_benchtime_check.js', tier: 'core', wall: 120 },
+  // WS-243 (the user 7 Dec): a PRESSED bench check ends on its report card, docked at the top of the view - the fixes are
+  // exactly what withholds the certificate, each remedy the model's own words; ?shot=bench on a dev page only; ~1 s
+  { id: 'BENCHREPORT', file: '_benchreport_check.js', argv: ['--selftest'], tier: 'core', wall: 3 },
   // G3450 P1 CG-COLOURS: the garage's CG / neutral-point indicators wear one band (red / orange / green from
   // genMarginBand, 0 / 5 % / 40 %), '!' on red and orange, a tooltip with the reasons on a hover and a tap.
   { id: 'CGBAND', file: '_cgband_check.js', tier: 'core', wall: 30 },
@@ -1268,6 +1275,7 @@ const GATES = [
   { id: 'COVERBOOT', file: '_coverboot_check.js', tier: 'core', weight: 4, wall: 1200 },   // WS-152: the cover ring's boot block runs to its end (rockSync lost in L40F, 17 Nov)
   { id: 'ROCKMAP', file: '_rockmap_check.js', tier: 'core', weight: 4, wall: 1200 },   // WS-139: the far rock map awake, the ring's own rocks, its cost
   { id: 'IMPHOLD', file: '_imphold_check.js', tier: 'core', wall: 30 },   // WS-171: a forced EMPTY / BLACK impostor bake keeps its species' far cards hidden (never black), the retry scheduled
+  { id: 'NOCONES', file: '_nocones_check.js', tier: 'core', wall: 1200 },   // WS-171 reopened (7 Dec): the game never draws the cone trees - the fill's settle hook always registered (before / inside / after the build's fill yield), a SwiftShader boot with the tree maps held: no cone drawn, the real trees take over
   // THE SCENERY'S LIFE (2026-09-23): the procedural kit, the placement laws on a synthetic premises, the draw's
   // distances, the hooks (~1 s)
   { id: 'LIFE', file: '_life_check.js', tier: 'core' },
