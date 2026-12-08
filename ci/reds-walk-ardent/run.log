@@ -5,3 +5,6 @@ Updating files:   0% (151/20292)Updating files:   1% (203/20292)Updating files
 HEAD is now at f64361295 MOUNTAIN-VEG: merge L40e master (2157a2f98) into world-rail-veg for L40f
 ardent: 387 first-parent commits f64361295..e6f28a133 | bash /workspace/wt-reds-walk-ardent/flyDiy/tools/reds_walk/skis_packed_land.sh
   read 0 f64361295
+  read 386 e6f28a133
+END CHECK: f64361295 = STOPPED yield<3 | e6f28a133 = ERR  
+END CHECK: ERR at an end - the walk is stopped here (REDS: push that and stop)

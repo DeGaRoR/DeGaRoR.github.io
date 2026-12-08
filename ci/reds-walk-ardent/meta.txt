@@ -12,3 +12,5 @@ start: 2026-12-08T10:22:03Z
 nproc: 4
 node: v22.23.5
 cmd: bash /tmp/claude-0/s/289104190658/scratchpad/ardent.sh
+exit: 143
+end: 2026-12-08T10:46:38Z
