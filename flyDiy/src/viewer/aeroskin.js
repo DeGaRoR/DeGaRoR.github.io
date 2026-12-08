@@ -3469,7 +3469,8 @@ function aeroDecalsFor(THREE, D, opts) {
     AERO_LINE_K = 1;
     const tf = (AERO_TEXT_ASPECT[page] && AERO_TEXT_ASPECT[page].fit) || AERO_TEXT_FIT;
     const h = Math.max(0.02, +D[q + 'H'] || AERO_TXT_LDEF.H);
-    list.push({ page, sL: +D[q + 'L'] || 0, sC: +D[q + 'C'] || 0, w: h * asp / Math.max(0.05, tf.w), h: h / Math.max(0.05, tf.h),
+    // (ink: the letters' own box - the page is the glyph box over the share the glyphs fill; STICKERFIT's clearance, WS-071)
+    list.push({ page, sL: +D[q + 'L'] || 0, sC: +D[q + 'C'] || 0, w: h * asp / Math.max(0.05, tf.w), h: h / Math.max(0.05, tf.h), ink: [h * asp, h],
                 rot: +D[q + 'Rot'] || 0, rough: -0.06, sdf: 1, metal: +D[q + 'Metal'] || 0,
                 on: onOf(D[q + 'Tgt']), mode: modeOf(D[q + 'Mode']), one: Math.max(0, Math.min(2, Math.round(+D[q + 'Side'] || 0))) });
   }
@@ -3488,10 +3489,10 @@ function aeroDecalsFor(THREE, D, opts) {
     const dx = (+D.regShdX || 0) * D.regH, dy = (+D.regShdY || 0) * D.regH;
     for (const one of (regOne ? [regOne] : [1, 2]))
       list.push({ page: AERO_REG_SHADOW_PAGE, sL: D.regL + (one === 1 ? dx : -dx) * AERO_REG_SHADOW_AFT, sC: D.regC - dy,
-                  w: pw, h: ph, rot: D.regRot, rough: -0.06, sdf: 1, metal: +D.regMetal || 0,
+                  w: pw, h: ph, ink: [w, D.regH], rot: D.regRot, rough: -0.06, sdf: 1, metal: +D.regMetal || 0,
                   on: onOf(D.regTarget), mode: modeOf(D.regMode), one });
   }
-  list.push({ page: 0, sL: D.regL, sC: D.regC, w: pw, h: ph,
+  list.push({ page: 0, sL: D.regL, sC: D.regC, w: pw, h: ph, ink: [w, D.regH],   // (ink: the letters' box, w x regH; the page is larger)
                   rot: D.regRot, rough: -0.06, sdf: 1, metal: +D.regMetal || 0,
                   on: onOf(D.regTarget), mode: modeOf(D.regMode), one: Math.max(0, Math.min(2, Math.round(+D.regSide || 0))) });
   if (D.wregOn) {

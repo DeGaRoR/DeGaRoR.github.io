@@ -321507,3 +321507,24 @@ The user's OK 6 Dec via A0: left = menu, hangar switch, plane name (kept); top r
   button (the phone's closed rail by its own 'on'), the Display side pill; no page error; no on-screen control covered.
   Breaks: the Finish tab emptied -> red on that tab; the 1c bug itself -> the boot never settles (red by timeout).
 - Lesson: before adding a door inside a big closure, grep `^  function <name>(` - a duplicate throws nothing.
+
+### WS-237 - THE TAIL SPRING'S LEAVES ARE PHYSICS (A0 6 Dec, Beta-1: the garage's "leaves" row was drawn only)
+- _cage_join writes gear.twLeaves 2-4 on a leaf-spring taildragger (s2On, s2Leg 3, no PC-6 oleo); absent or 1 = one
+  leaf, as every build flew. 60_gen_spec keeps it only there; 61_gen_frame gives the tail spring member (vis 'leg') k and
+  c times the leaves. The damper stays under the integrator's cap (62_ atCap): the substeps never rise.
+- Measured: the Cub parked squeezes its tail spring 5.00 / 3.65 / 2.87 / 2.37 mm with 1-4 leaves.
+- Cards that move: beaver_2026-12-04, spitfire_wip_2026-12-04 (3 leaves), the DC-3 candidate dc3_2026-10 (4). Every
+  other build: no key, one leaf, to the bit.
+- GATE LEAVES (tools/_leaves_check.js): PASS; --selftest (the leaves doing nothing) fails 4 laws.
+- Gates: LEAVES, SLOPE, DMGNOSEOVER, SPECFIX, GEAR, COMMITHYGIENE, BUILT PASS. Red and master's own (the same lines on
+  master 3371939fa): TAXICLEAR (5 = 5, incl. 10 the fleet pack STALE), LINEUP, TAILWHEEL, JOINPARITY, WS109.
+### WS-247 - THE RETRACTABLE SKIS ANSWER THE SELECTOR AND THE KEY (hotfix, the user 7 Dec via A0)
+- Cause: with the physics in the worker (simw=1, the default) the hand goes through sim_link's template, which had no
+  `ski`, and sim_host's writeHand never applied one: the selector or Digit0 set the page's ctl.ski and it stopped there.
+- Fix: sim_link.js carries hand.ski (null = untouched) when the build has the control; sim_host.js writeHand writes a
+  0/1 hand.ski to ctl.ski. Inline (simw=0) was never broken.
+- GATE SKISEL (tools/_skisel_check.js): the Cub on retracting wheel-skis, booted as the game boots it, in the worker
+  and inline; Digit0 and the cockpit selector pressed DOWN then UP, out.ski read both ways (0 -> 0.98 -> 0.02); no page
+  or worker error. --selftest strips ski from the posted hand: fails 2 laws.
+- Lesson: a new ctl key that the hand sets must be in sim_link's hand template AND sim_host's writeHand, or it works
+  inline and dies in the worker. GATE SKISEL is the pattern for a control pressed through the relay.

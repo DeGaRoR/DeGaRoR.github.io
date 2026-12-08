@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: da683bb7f8a38523
+// body-sha256: 087251dfd2dc3707
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -43914,6 +43914,9 @@ function clampSpec(spec) {
   if (S.gear.twSwivel === true && S.gear.twMode == null) S.gear.twMode = 'lock';
   delete S.gear.twSwivel;
   if (!['lock', 'fixed', 'skid'].includes(S.gear.twMode)) delete S.gear.twMode;
+  // WS-237: THE TAIL SPRING'S LEAF PACK (61_gen_frame LEAF) - 2 to 4 leaves; 1 (or no key) is the single leaf every build
+  // flew, so no key: a saved build without it flies as it did; a taildragger's leaf spring only (a tricycle's nose leg, floats, the PC-6 oleo strut: no key)
+  if (S.gear.twLeaves != null) { const n = Math.round(+S.gear.twLeaves); if (n >= 2 && S.gear.type === 'taildragger' && !S.gear.twOleo) S.gear.twLeaves = Math.min(4, n); else delete S.gear.twLeaves; }
   // LAZAIR (24 Nov): THE V TIPS' WHEELS (the join's gear.vTip, a single body's V hung down: tail.type 'v', vAngle < 0) -
   // mode 'tail' (the tail contact is the two tips: a taildragger's), 'extra' (two more rolling contacts, castoring or
   // fixed); R the wheel's radius, fork the hub's drop past the tyre under the tip, z the tips' lateral place, x / y an
@@ -45941,18 +45944,24 @@ const GEN_POD = {
   //     cargo case; the same 9 g genCertPodMounts reports), a fitting's load over `mountShare` of the 16 (each pod
   //     node hangs from all four fittings, so two members of a fitting's four carry its quarter); fittings break
   //     brittle at 1.15 x their ultimate (30_solver dmgMember's seam rule)
-  //     - and, the larger, the shell BEARING the aeroplane against the belly between them on a belly landing: the
-  //     aeroplane's mass the frame is built at (genLattice's `gross`, parts.podFrame.bearKg) at `bearG` g over the 16 in compression (GAME, calibrated on the metal Cessna gear-up, damage on - a
-  //     gear-up landing at 0.5-1.5 m/s crushes the pod, 3 m/s tears it off at its fittings; at 20 g nothing yields, at
-  //     4 g it tears at any touch; a normal landing on the wheels never reaches it). `mountK` the hangers' stiffness
-  //     over the gear class's: x 1 (x 8 made the pod a brace of the belly - the fuselage's own flexing loaded its
-  //     fittings to 55 % of their ultimate parked; at x 1, 14 %)
+  //     - and, the larger, THE BELLY LANDING (WS-225, USER 7 Dec: "do something realistic ... get rid of the random
+  //     numbers"): the pod is the landing gear of a gear-up landing, so its fittings take FAR 23's landing case as a
+  //     gear would. The aeroplane (genLattice's `gross`, parts.podFrame.bearKg) meets the ground at 23.473(d)'s limit
+  //     descent velocity at its 10 ft/s cap (`bearSink`, the certificate's drop: GEN_CERT.dropCap), with the wing's lift
+  //     at 2/3 of the weight (`bearLift`, 23.473(e)), on the hangers' own spring - the pod and the airframe rigid, so
+  //     the stroke is the hangers' alone (the softer belly, ground and rotation only lower it: a margin, not a fit):
+  //       Kv = sum k_i cy_i^2  (cy_i = |dy| / L, a hanger's vertical direction cosine; k_i its spring, 30_solver's)
+  //       Fv = W (1 - bearLift) + V sqrt(Kv m)      the limit vertical load, the energy of the sink into that spring
+  //       N_i = Fv k_i cy_i / Kv                    a hanger's axial share (the stiffer and the steeper carry more)
+  //     the section at 23.303's ultimate (`bearUlt` 1.5): A = bearUlt max N_i / cy (4130's compressive yield). (It was
+  //     bearG = 8.25 g over the 16 as if each stood vertical - a calibration (G3463 / G3468), not a law: the hangers
+  //     lean, cy 0.1-0.6, and WS-122's stiffer frame tore the pod off at 3.0-3.05 m/s.) `mountK` the hangers'
+  //     stiffness over the gear class's: x 1 (x 8 made the pod a brace of the belly - the fuselage's own flexing loaded
+  //     its fittings to 55 % of their ultimate parked; at x 1, 14 %)
   //   the 6 BRACES are the moulded shell: E-glass (GEN_CRASH.glass), the section two skins of `shellSkin` round the
   //     section's perimeter, shared by the six
-  //   G3468: re-calibrated 10 -> 8.25 on the straight floor (its nodes ~7 mm higher than the old level floor's on the
-  //   metal Cessna, the touch softer): 8 tears the pod off at 1.5 m/s, 8.5 and up hold it at 3 m/s - a narrow band,
-  //   GATE DMGPOD's two anchors either side of it (HANDOVER G3468)
-  mountG: 9, mountK: 1, mountShare: 1 / 8, bearG: 8.25, mountMat: 'tubeFabric', shellMat: 'glass', shellSkin: 0.0015,
+  mountG: 9, mountK: 1, mountShare: 1 / 8, bearSink: 10 * 0.3048, bearLift: 2 / 3, bearUlt: 1.5,
+  mountMat: 'tubeFabric', shellMat: 'glass', shellSkin: 0.0015,
   // G3468 (BELLY-POD-2): THE MAIN GEAR'S FITTINGS ARE NOT THE POD'S (the user, 27 Oct: "yours clips on the front
   // suspension ... the default cub should stop right before the X component"). The mains are anchored on the two frame
   // rings that straddle the axle (61_gen_frame genLattice's own rule, iFwd / iAft: 0.10 m either side); where those
@@ -46799,6 +46808,13 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
   // G3505: the gauge's knee for strength (GEN_RULES.gaugeHoldK x the airframe material's design gross); Infinity = off
   // (WEIGHT STUDY L4: an airframe BUILT FOR a weight - the soft shell - has no knee: its sections never grow past it)
   const kneeW = R.gaugeHoldK > 0 && !(M && M.buildKg > 0) ? R.gaugeHoldK * (((GEN_MATERIALS[S.material] || {}).refGross) || 550) : Infinity;
+  // WS-237 (the user, 6 Dec: "Ensure that the number of leaves are working in physics too for the Tailwheel"): THE LEAF
+  // PACK - the tail spring's leaves (gear.twLeaves, the garage's s2_twLeaves; absent or 1: one leaf, as every build flew).
+  // A pack of n leaves is n springs in parallel (each bends round the same seat, the shorter ones riding under the main
+  // leaf): k x n, so the static deflection and the travel under a load go as 1/n. The rubbing between the leaves is a
+  // pack's own damping (a single leaf has next to none): c x n, the damping ratio up by sqrt(n). Set over the tail's
+  // branches below (not a tricycle's nose leg, not the PC-6's telescopic oleo), on the spring members only (vis 'leg')
+  let LEAF = 1;
   const B = (a, b, cls, ext, vis, mnt, opt) => {
     const L = Math.hypot(P[b][0]-P[a][0], P[b][1]-P[a][1], P[b][2]-P[a][2]);
     // A MEMBER BETWEEN TWO POINTS THAT ARE ONE POINT IS REFUSED (REVIEW
@@ -46850,6 +46866,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
       const short = Math.min(4, Math.max(1, R.twLeg / L));
       kG *= short; cG *= Math.sqrt(short);
     }
+    if (isG && vis === 'leg' && LEAF !== 1) { kG *= LEAF; cG *= LEAF; }   // WS-237: the leaf pack (LEAF above)
     // MB THROUGHOUT (G117, the user: "WYSIWYG is the rule"): a member is
     // stiff, damped, heavy and priced as WHAT THE SECTION IS BUILT FROM —
     // G116 coupled the mass and the money and deliberately left k/c on the
@@ -49824,6 +49841,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
 
   // The third wheel. `refs.tw` is whichever it is — the solver steers that node
   // and the sign of twSteer says which end it lives at.
+  LEAF = !trike && S.gear.twLeaves >= 2 ? Math.min(4, Math.round(S.gear.twLeaves)) : 1;   // WS-237: the tail spring's leaf pack
   if (trike) {
     // NOSEWHEEL, forward under the engine bay, at a height that leaves the
     // aeroplane essentially level (a touch nose-up, the way a real trike sits).
@@ -49942,6 +49960,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     }
     TW = twId[-1]; TW2 = twId[1];
   } else if (S.gear.twOleo && (genOleoUsable(S.gear.twOleo) || genOleoRigid(S.gear.twOleo)) && !SKID && S.gear.twX != null && S.gear.twY != null) {
+    LEAF = 1;   // (WS-237: a telescopic oleo, no leaves)
     // PC6-OLEO (15 Nov, the user: "we really need to build the actual [suspension] piece to it. That's essential, that's
     // its reason to be"): THE PC-6's TAILWHEEL, A TELESCOPIC OLEO. The cylinder (TOA its top, TOB its foot: on the
     // strut's line through the wheel's RELAXED place - the drawing is the strut fully extended, in flight) clamped to
@@ -50023,6 +50042,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     // wheel's node alone 8 kg let a PC-6's spring snap through under full rudder at the take-off's start (measured)
     if (SKR && SKR.third) pt(TPB, 0.6 * SKR.third.kg);
   }
+  LEAF = 1;   // (WS-237: the tail's branches done)
   // LAZAIR: THE V TIPS' EXTRA WHEELS (gear.vTip 'extra': a tricycle's tail-strike wheels, or a second pair beside any
   // gear) - one rolling contact under each tip (refs.xw: 30_solver rolls it as a main without brakes; castoring, it
   // takes no side force), where the gear layer drew it (vTip x / y / z), else under the frame's V tips by the fork's
@@ -51134,16 +51154,28 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     // G3463: the hangers as the fittings' steel, the braces as the glass shell (GEN_POD.mount* / shell*: sections and
     // materials the damage layer reads, nothing else)
     const GP = GEN_POD, CR = typeof GEN_CRASH !== 'undefined' ? GEN_CRASH : null;
-    const hA = CR ? Math.max(GP.mountG * 9.81 * (podR.shellKg + podR.maxKg) * GP.mountShare / (1.15 * CR[GP.mountMat].tu),
-                             GP.bearG * 9.81 * (gross || 400) / 16 / CR[GP.mountMat].cy) : 0;
     const bA = 2 * GP.shellSkin * (2 * podR.depth + 4 * podR.hw) / 6;
-    const b0 = beams.length, KM = { noMass: true, kMul: GP.mountK, cMul: 0.1, A: hA }, KB = { noMass: true, kMul: 8, cMul: 0.1, A: bA };
+    const b0 = beams.length, KM = { noMass: true, kMul: GP.mountK, cMul: 0.1, A: 0 }, KB = { noMass: true, kMul: 8, cMul: 0.1, A: bA };
     for (const i of podN) for (const j of fit) B(i, j, 'gear', false, 'inner', undefined, KM);
     const [pfl, pfr, pal, par] = podN;
     for (const [i, j] of [[pfl, pfr], [pal, par], [pfl, pal], [pfr, par], [pfl, par], [pfr, pal]]) B(i, j, 'gear', false, 'inner', undefined, KB);
     for (let k = b0; k < beams.length; k++) beams[k].mat = k - b0 < 16 ? GP.mountMat : GP.shellMat;
     podM = { nodes: podN.slice(), fittings: fit, rings: [ringF, ringA], hangers: [], braces: [], bearKg: gross || 400 };   // (G3463: the mass the fittings bear)
     for (let k = b0; k < beams.length; k++) (k - b0 < 16 ? podM.hangers : podM.braces).push(k);
+    // WS-225: the hangers' section (60d_gen_pod GEN_POD's derivation): the larger of the full pod's 9 g forward and the
+    // gear-up landing at 23.473's limit sink on the hangers' own spring, at the ultimate (their springs are the class's:
+    // the section changes no force, so it is set after the members are made)
+    if (CR) {
+      const m = gross || 400, cy = h => { const b = beams[h], pa = P[b.a], pb = P[b.b];
+        return Math.abs(pb[1] - pa[1]) / Math.max(1e-9, Math.hypot(pb[0] - pa[0], pb[1] - pa[1], pb[2] - pa[2])); };
+      let Kv = 0; for (const h of podM.hangers) Kv += beams[h].k * cy(h) * cy(h);
+      const Fv = m * 9.81 * (1 - GP.bearLift) + GP.bearSink * Math.sqrt(Kv * m);
+      let Nmax = 0; for (const h of podM.hangers) Nmax = Math.max(Nmax, Fv * beams[h].k * cy(h) / Math.max(1e-9, Kv));
+      const hA = Math.max(GP.mountG * 9.81 * (podR.shellKg + podR.maxKg) * GP.mountShare / (1.15 * CR[GP.mountMat].tu),
+                          GP.bearUlt * Nmax / CR[GP.mountMat].cy);
+      for (const h of podM.hangers) beams[h].A = hA;
+      podM.bear = { V: GP.bearSink, Kv, Fv, Nmax, A: hA };   // (the derivation's numbers, for the gate and the bench)
+    }
     const onPod = (x, m) => {
       const w = genClamp((x - podR.xa) / Math.max(1e-6, podR.xb - podR.xa), 0, 1);
       pt(pfl, 0.5 * m * (1 - w)); pt(pfr, 0.5 * m * (1 - w)); pt(pal, 0.5 * m * w); pt(par, 0.5 * m * w);

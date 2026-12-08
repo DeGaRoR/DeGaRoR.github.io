@@ -21,6 +21,11 @@
 //     placed by hand, and then it is
 //   5 THE ROWS: the 'placement' group is in the normal panel (not expert), each fitting has its two rows, and a
 //     row's follow value is the auto site's (what unticking writes)
+//   6 ACROSS THE SPINE (WS-231, the user 6 Dec on the C172's nav aerial: "add a garage control for moving it
+//     manually"): on the corrected C172 (builds/cessna172r_2026-11-08.json) the crown's nav aerial asked 0.10 m to
+//     starboard stands on the skin, 0.10 m off the centreline (+-2 mm), at its auto station (+-2 mm); -0.10 mirrors it
+//     to port; 0.60 (past the section) clamps on the skin at the half-width; 0 is the auto site to the bit; every
+//     fitting has the row and it follows 0 (the centreline)
 'use strict';
 const path = require('path');
 const fs = require('fs');
@@ -39,13 +44,14 @@ const ASK = {
   acc_step_z: 1.30, acc_step_h: 6,
 };
 const BREAK = {};               // --selftest: which row to break
+const C172 = path.join(__dirname, '..', 'builds', 'cessna172r_2026-11-08.json');
 
 const fail = [];
 let n = 0;
 const check = (ok, what, info) => { n++; if (!ok) fail.push(what + (info != null ? ' (' + info + ')' : '')); console.log((ok ? '  ok   ' : '  FAIL ') + what + (info != null ? '  [' + info + ']' : '')); return ok; };
 
-function build(over) {
-  const raw = JSON.parse(fs.readFileSync(CUB, 'utf8'));
+function build(over, file) {
+  const raw = JSON.parse(fs.readFileSync(file || CUB, 'utf8'));
   const spec = raw.spec || raw;
   const S = SH.sceneBuild(spec, { over, garage: spec });
   return S;
@@ -121,12 +127,12 @@ function run() {
 
   // 1 AUTO IS UNTOUCHED
   const nulls = {};
-  for (const k of Object.keys(A.auto || {})) { nulls['acc_' + k + '_z'] = null; nulls['acc_' + k + '_h'] = null; }
+  for (const k of Object.keys(A.auto || {})) { nulls['acc_' + k + '_z'] = null; nulls['acc_' + k + '_h'] = null; nulls['acc_' + k + '_x'] = null; }
   const reset = build(nulls);
   check(placedOf(reset) === placedOf(base), '1 reset to auto (every hand row null) places every fitting exactly as no row does',
     (A.placed || []).length + ' placed');
   const saved = base.W.CAGE2.cageToSpec(base.P) || {};
-  const handKeys = Object.keys(saved).filter(k => /^acc_.*_(z|h)$/.test(k));
+  const handKeys = Object.keys(saved).filter(k => /^acc_.*_(z|h|x)$/.test(k));
   check(handKeys.length === 0, '1 the save of a build nobody placed by hand carries no hand row (old files byte-identical)', handKeys.join(','));
   check(!(A.placed || []).some(q => q.key === 'step') && !(A.rows || []).some(r => r.key === 'step'),
     '4 the Cub\'s step (the table does not fit one: sill under 0.62 m) is not drawn while nobody placed it');
@@ -187,13 +193,46 @@ function run() {
   const auto = (A.auto || {}).doorHandle || {};
   check(fv != null && Math.abs(fv - auto.z) < 1e-9, '5 a row follows its auto site (what unticking writes)',
     'follow ' + fv + ' auto ' + auto.z);
+  const missX = keys.filter(k => !rows.some(r => r[0] === 'acc_' + k + '_x'));
+  check(!missX.length, '6 every fitting (but the cowl\'s oil door) has its across row', missX.join(','));
+
+  // 6 ACROSS THE SPINE (WS-231)
+  const c0 = build({}, C172), cA = c0.W.CAGE_ACCESS;
+  for (const e of c0.errors) console.log('  (layer C172) ' + e);
+  const au = (cA.auto || {}).navAerial || {};
+  check(au.kind === 'spine' && au.x === 0, '6 the C172\'s nav aerial is a centreline fitting, its auto across 0', JSON.stringify(au));
+  const navOf = S => (S.W.CAGE_ACCESS.placed || []).filter(q => q.key === 'navAerial');
+  const n0 = navOf(c0);
+  check(n0.length === 1, '6 the C172 draws one nav aerial', n0.length + ' sites');
+  const zero = build({ acc_navAerial_x: 0 }, C172);
+  check(placedOf(zero) === placedOf(c0), '6 across 0 places every fitting exactly as no row does');
+  const TRc = tris(c0);
+  for (const xAsk of [0.10, -0.10]) {
+    const S = build({ acc_navAerial_x: xAsk }, C172), q = navOf(S)[0];
+    check(!!q, '6 asked ' + xAsk + ' m across, the nav aerial is placed');
+    if (!q) continue;
+    const sk = onSheet(TRc, q.p), want = xAsk + (BREAK.x || 0);
+    check(sk && sk.d < 0.001, '6 asked ' + xAsk + ' m across, it stands on the skin', sk ? (sk.d * 1000).toFixed(2) + ' mm' : 'no sheet');
+    check(Math.abs(q.p[0] - want) < 0.002, '6 asked ' + xAsk + ' m across, it stands there', 'got ' + q.p[0].toFixed(4) + ' m');
+    const sA = sk ? sk.A[0] * S.FS : NaN;
+    const zWant = c0.P && c0.P.acc_navAerial_z != null && c0.P.acc_navAerial_z !== '' ? +c0.P.acc_navAerial_z : au.z;   // the card's own hand station, else auto
+    check(Math.abs(sA - zWant) < 0.002, '6 asked ' + xAsk + ' m across, it keeps its station', 'station ' + zWant + ', got ' + sA.toFixed(4));
+  }
+  { const S = build({ acc_navAerial_x: 0.60 }, C172), q = navOf(S)[0], sk = q && onSheet(TRc, q.p);
+    // the half-width: the body's section cut exactly at the aerial's own station (every edge across that plane)
+    let half = 0; const zq = q ? q.p[2] : 0;
+    for (const T of TRc) for (let e = 0; e < 3; e++) { const a = T.P[e], b = T.P[(e + 1) % 3];
+      if ((a[2] - zq) * (b[2] - zq) > 0 || a[2] === b[2]) continue;
+      const t = (zq - a[2]) / (b[2] - a[2]); half = Math.max(half, a[0] + t * (b[0] - a[0])); }
+    check(!!q && sk && sk.d < 0.001 && q.p[0] > 0 && q.p[0] <= half + 0.002, '6 asked 0.60 m across (past the section), it clamps on the skin within the half-width',
+      q ? 'x ' + q.p[0].toFixed(3) + ' m, half-width ' + half.toFixed(3) + ', off skin ' + (sk ? (sk.d * 1000).toFixed(2) : '-') + ' mm' : 'not placed'); }
   console.log('  (' + ((Date.now() - T0) / 1000).toFixed(1) + ' s; the Cub\'s auto sites: ' +
     ['fuelCap', 'doorHandle', 'step'].map(k => k + ' ' + JSON.stringify((A.auto || {})[k])).join(', ') + ')');
 }
 
 if (SELFTEST) {
   // each judged row broken at its source; each must go red
-  const cases = [['lands fore/aft', { z: 0.05 }], ['lands height', { h: 8 }], ['no snap', { snap: 3 }]];
+  const cases = [['lands fore/aft', { z: 0.05 }], ['lands height', { h: 8 }], ['no snap', { snap: 3 }], ['lands across', { x: 0.03 }]];
   let ok = true;
   for (const [name, br] of cases) {
     Object.keys(BREAK).forEach(k => delete BREAK[k]); Object.assign(BREAK, br);
