@@ -30,3 +30,32 @@ BATTERY: PASS
 [run_gates] 0/1 jobs done · running RETRACT 510 s
 [run_gates] 0/1 jobs done · running RETRACT 541 s
 [run_gates] 0/1 jobs done · running RETRACT 571 s
+[run_gates] 0/1 jobs done · running RETRACT 601 s
+[run_gates] 0/1 jobs done · running RETRACT 631 s
+[run_gates] 0/1 jobs done · running RETRACT 661 s
+[run_gates] 0/1 jobs done · running RETRACT 691 s
+[run_gates] 0/1 jobs done · running RETRACT 721 s
+[run_gates] 0/1 jobs done · running RETRACT 751 s
+[run_gates] 0/1 jobs done · running RETRACT 781 s
+[run_gates] 0/1 jobs done · running RETRACT 811 s
+[run_gates] 0/1 jobs done · running RETRACT 841 s
+[run_gates] 0/1 jobs done · running RETRACT 871 s
+[run_gates] 0/1 jobs done · running RETRACT 901 s
+[run_gates] 0/1 jobs done · running RETRACT 931 s
+[run_gates] 0/1 jobs done · running RETRACT 961 s
+[run_gates] 0/1 jobs done · running RETRACT 991 s
+[run_gates] 0/1 jobs done · running RETRACT 1021 s
+[run_gates] 0/1 jobs done · running RETRACT 1051 s
+[run_gates] 0/1 jobs done · running RETRACT 1081 s
+=== RETRACT ===
+  ok   the skin over a cell (skinTopAt) is the section's own top line (400 angles: within 2 mm)  (480 cells, worst 0.68 mm)
+  ok   a well held under its wheel names how far (the gearWellCut row's note)  (well clamped: wheel 20 cm proud)
+GATE RETRACT: PASS
+
+──────── summary ────────
+RETRACT   PASS  1098.0 s
+total           1098.0 s
+wall            1098.0 s  (jobs 2)
+
+BATTERY: PASS
+##### step 2 exit: 0

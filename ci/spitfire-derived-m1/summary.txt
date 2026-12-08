@@ -1,4 +1,4 @@
 ## step 1/8: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=SKINMAT   [exit 0]
   GATE SKINMAT: PASS
-## step 2/8: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=RETRACT   [exit running]
-  NO VERDICT RETRACT (still running)
+## step 2/8: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=RETRACT   [exit 0]
+  GATE RETRACT: PASS
