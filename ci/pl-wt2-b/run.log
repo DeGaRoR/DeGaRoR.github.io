@@ -1,0 +1,125 @@
+=== CMD 2026-12-08T18:28:06Z: node flyDiy/tools/perf/life_steps_eq.js; node flyDiy/tools/perf/hull_eq.js
+PASS    (a different stand between: the items do change)
+PASS    the stand in steps FINISHED (owed 0 after 6 ticks, 1 stand)
+PASS life null: 54 items, stood whole = stood in 6 steps (a slice each)
+PASS    the stand took more than one slice (6 ticks)
+PASS    (a different stand between: the items do change)
+PASS    the stand in steps FINISHED (owed 0 after 6 ticks, 1 stand)
+PASS life {"seed":2}: 71 items, stood whole = stood in 6 steps (a slice each)
+PASS    the stand took more than one slice (6 ticks)
+PASS    (a different stand between: the items do change)
+PASS    the stand in steps FINISHED (owed 0 after 6 ticks, 1 stand)
+PASS life {"seed":7,"clutter":2}: 82 items, stood whole = stood in 6 steps (a slice each)
+PASS    the stand took more than one slice (6 ticks)
+PASS    (a different stand between: the items do change)
+PASS    the stand in steps FINISHED (owed 0 after 6 ticks, 1 stand)
+PASS life {"seed":11,"antennas":1}: 59 items, stood whole = stood in 6 steps (a slice each)
+PASS    the stand took more than one slice (6 ticks)
+PASS    the restart stood again (2 stands begun)
+PASS a stand owed again after 3 steps restarts and stands the same (9 ticks)
+PASS out of a slice the stand is whole in one tick (owed 0)
+PASS    and the same items
+ALL PASS
+PASS 452 cases, 0 mismatches (planes and order bit for bit); all cases once: old 965 ms, new 361 ms
+=== CMD exit=0 2026-12-08T18:28:12Z
+=== CMD 2026-12-08T18:28:12Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=LIFE,BOOTLIFT,BOOT,PROGRAMS,GAMEPREM,TREE,GARAGEFIRST ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh pl-wt2-b
+=== TREE ===
+tree at 25 m: travelled=25.4 m  V=2.1  strain=13%  NaN=false
+GATE TREE: PASS
+=== BOOT ===
+  ok: a run the watchdog lifted finishes its chain quietly (one done(), still gone, not busy)
+  ok: a lifted screen's chain finishing under a newer one neither advances it nor speaks on it
+GATE BOOT: PASS
+[run_gates] 5/7 jobs done · running BOOTLIFT 30 s, GAMEPREM 16 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 60 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 90 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 120 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 150 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 180 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 210 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 240 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 270 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 300 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 330 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 360 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 390 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 420 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 450 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 480 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 510 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 541 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 571 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 601 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 631 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 661 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 691 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 721 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 751 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 781 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 811 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 841 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 871 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 901 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 931 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 961 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 991 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 1021 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 1051 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 1081 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 1111 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 1141 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 1171 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 1201 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 1231 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 1261 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 1291 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 1321 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 1351 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 1381 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 1411 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 1441 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 1471 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 1501 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 1531 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 1562 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 1592 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 1622 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 1652 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 1682 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 1712 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 1742 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 1772 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 1802 s
+[run_gates] 6/7 jobs done · running BOOTLIFT 1832 s
+=== BOOTLIFT ===
+  ok   diag: the graphics put back exactly as they were
+  ok   diag: no page error ([])
+GATE BOOTLIFT: PASS
+=== PROGRAMS ===
+  ok   10 aa_resolve.js marks its six passes
+  ok   8 the standard boots' census: none pinned - NOT PINNED YET: garage-cold, world-noon, world-night (a boot on the box, then program_report.js --pin)
+GATE PROGRAMS: PASS
+=== GARAGEFIRST ===
+  ok   5d no step ran twice and none was skipped by the join
+  ok   5e the picture's hold is released when the join ends
+GATE GARAGEFIRST: PASS
+=== LIFE ===
+PASS the world pack loads it before the renderer
+PASS the world ticks the premises while the life is on
+GATE LIFE: PASS
+=== GAMEPREM ===
+686 checks
+GATE GAMEPREM: PASS
+
+──────── summary ────────
+TREE      PASS     7.3 s
+BOOT      PASS     0.0 s
+BOOTLIFT  PASS  1834.3 s
+PROGRAMS  PASS     5.8 s
+GARAGEFIRST PASS     0.2 s
+LIFE      PASS     0.3 s
+GAMEPREM  PASS    20.2 s
+total           1868.1 s
+wall            1834.3 s  (jobs 3)
+
+BATTERY: PASS

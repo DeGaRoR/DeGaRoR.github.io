@@ -1,0 +1,21 @@
+# verbatim: GATE lines and FAIL lines, in run order
+=== CMD 2026-12-08T18:28:06Z: node flyDiy/tools/perf/life_steps_eq.js; node flyDiy/tools/perf/hull_eq.js
+=== CMD 2026-12-08T18:28:12Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=LIFE,BOOTLIFT,BOOT,PROGRAMS,GAMEPREM,TREE,GARAGEFIRST ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh pl-wt2-b
+GATE TREE: PASS
+GATE BOOT: PASS
+GATE BOOTLIFT: PASS
+GATE PROGRAMS: PASS
+GATE GARAGEFIRST: PASS
+GATE LIFE: PASS
+GATE GAMEPREM: PASS
+
+# parsed table (ID STATUS | first failing line)
+TREE PASS
+BOOT PASS
+BOOTLIFT PASS
+PROGRAMS PASS
+GARAGEFIRST PASS
+LIFE PASS
+GAMEPREM PASS
+=== CMD exit=0 2026-12-08T18:28:12Z
+BATTERY: PASS
