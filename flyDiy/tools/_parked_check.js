@@ -190,6 +190,64 @@ const record = (key, vis) => ({ key, spec: {}, vis, block: { uDecN: { value: 0 }
   check(st3.pitch === 0 && near(st3.lift, 0.9, 1e-6), '2 no wheels: level on the lowest vertex (the blade tip)', JSON.stringify(st3));
 }
 
+// ---- 2b the seat (MAPREDS-PARKED, the user 6 Dec via A0: "they seat on their own wheels, with pitch and roll taken from
+// the ground under them") ---------------------------------------------------------------------------------------------
+// the feet are the tyre bottoms the stance puts on y = 0, in the holder's frame (the build's own chain of groups); build()
+// seats a holder that carries a ground: on a tilted plane and on a twisted (non-planar) ground every tyre bottom lands on
+// the ground within 1 cm, at any yaw; on level ground the holder is untouched (to the bit); a holder with no ground and an
+// aeroplane with no wheels stand level as before; a cooked record's fallback feet (the mains' pivots + the gear box's far
+// end) give the same seat within half a degree
+{
+  const bottoms = (vis, st) => vis.parts.filter(p => /^(mainsL|mainsR|tw)$/.test(p.kind)).map(p => {
+    const inner = new THREE.Group(); inner.rotation.z = st.pitch; inner.position.y = st.lift;
+    const flip = new THREE.Group(); flip.rotation.y = Math.PI; flip.add(inner); flip.updateMatrixWorld(true);
+    const v = new THREE.Vector3(p.pivot[0], p.pivot[1], p.pivot[2]).applyMatrix4(inner.matrixWorld);
+    return { kind: p.kind, u: v.x, y: v.y - p.R, v: v.z };   // the tyre's bottom: the axle less R, straight down in the stance
+  });
+  const grounds = {
+    tilted:  (x, z) => 12 + 0.12 * (x - 40) - 0.07 * (z + 15),
+    twisted: (x, z) => 3 + 0.05 * (x - 40) + 0.02 * (z + 15) + 0.004 * (x - 40) * (z + 15) + 0.03 * Math.sin(x * 0.9),
+    level:   () => 7.25,
+  };
+  for (const kind of ['tail', 'trike']) {
+    const vis = synthVis(kind), st = PK.stance(vis), B = bottoms(vis, st), rec = record('seat-' + kind, vis);   // one record: its far cut runs once
+    check(Array.isArray(st.feet) && st.feet.length === 3, '2b ' + kind + ': the stance carries three feet', JSON.stringify(st.feet));
+    if (!st.feet) continue;
+    const foot = { mainsL: st.feet[0], mainsR: st.feet[1], tw: st.feet[2] };
+    check(B.every(b => near(foot[b.kind][0], b.u, 1e-3) && near(foot[b.kind][1], b.v, 1e-3) && near(b.y, 0, 1e-6)),
+      '2b ' + kind + ': the feet are the tyre bottoms in the holder\'s frame', JSON.stringify(B));
+    for (const [gname, ground] of Object.entries(grounds)) for (const yaw of [0, 0.7, -2.4]) {
+      const x = 40 + yaw * 3, z = -15 + yaw, grp = new THREE.Group();
+      grp.position.set(x, ground(x, z), z); grp.rotation.y = yaw; grp.userData.yaw = yaw; grp.userData.ground = ground;
+      const q0 = grp.quaternion.toArray().join(','), y0 = grp.position.y;
+      PK.build(THREE, rec, grp);
+      grp.updateMatrixWorld(true);
+      let worst = 0;
+      for (const b of B) { const w = new THREE.Vector3(b.u, 0, b.v).applyMatrix4(grp.matrixWorld); worst = Math.max(worst, Math.abs(w.y - ground(w.x, w.z))); }
+      check(worst < 0.01, '2b ' + kind + ' on the ' + gname + ' ground, yaw ' + yaw + ': every tyre bottom on the ground', (worst * 100).toFixed(2) + ' cm');
+      if (gname === 'level') check(grp.quaternion.toArray().join(',') === q0 && grp.position.y === y0, '2b ' + kind + ', yaw ' + yaw + ': level ground leaves the holder as placed, to the bit');
+      if (gname === 'tilted' && yaw === 0.7) {
+        const S = grp.userData.seat;
+        check(!!S && Math.abs(S.pitch) > 0.02 && Math.abs(S.roll) > 0.02, '2b ' + kind + ': the tilted ground gives a pitch and a roll', S ? (S.pitch * 57.3).toFixed(2) + ' / ' + (S.roll * 57.3).toFixed(2) + ' deg' : 'none');
+        // the cooked fallback: the mains' pivots (the header's shapeVis) + the gear box's far end
+        const hb = PK.hitboxOf(record('k', vis), st);
+        const ck = { shapeVis: { parts: vis.parts.filter(p => p.kind === 'mainsL' || p.kind === 'mainsR').map(p => ({ kind: p.kind, pivot: p.pivot.slice() })) }, hitbox: hb };
+        const st0 = { pitch: st.pitch, lift: st.lift };
+        const F = PK.seatOf(PK.feetOf(ck, st0), x, z, yaw, ground);
+        check(!!F && !!S && Math.abs(F.pitch - S.pitch) < 0.5 / 57.3 && Math.abs(F.roll - S.roll) < 0.5 / 57.3, '2b ' + kind + ': a cooked record\'s fallback feet seat within half a degree',
+          F && S ? ((F.pitch - S.pitch) * 57.3).toFixed(3) + ' / ' + ((F.roll - S.roll) * 57.3).toFixed(3) + ' deg' : 'none');
+      }
+    }
+  }
+  // no ground: level at y as placed; no wheels: no feet, level
+  const g1 = new THREE.Group(); g1.position.set(1, 2, 3); g1.rotation.y = 0.4; g1.userData.yaw = 0.4;
+  const q1 = g1.quaternion.toArray().join(',');
+  PK.build(THREE, record('seat-none', synthVis('tail')), g1);
+  check(g1.quaternion.toArray().join(',') === q1 && g1.position.y === 2, '2b a holder with no ground stands level as placed');
+  const v3 = synthVis('tail'); v3.parts = v3.parts.filter(p => !/^(mainsL|mainsR|tw)$/.test(p.kind));
+  check(!PK.stance(v3).feet && PK.seatOf(PK.feetOf(record('k', v3), PK.stance(v3)), 0, 0, 0, grounds.tilted) === null, '2b no wheels: no feet, no seat (level, as before)');
+}
+
 // ---- 3 the hitbox ------------------------------------------------------------------------
 {
   const vis = synthVis('tail');
@@ -587,6 +645,19 @@ async function cookRungs() {
 }
 
 // ---- 7 the fixture ------------------------------------------------------------------------------
+// the island's composed ground in node (island_node.js: the page's loader's files), made once and only if an aeroplane
+// stands off a flatten (MAPREDS-PARKED)
+let IGROUND = null;
+function islandGround() {
+  if (IGROUND) return IGROUND;
+  const C = require(path.join(TOOLS, 'flight_core.js'));
+  for (const k of Object.keys(C)) if (!(k in global)) global[k] = C[k];
+  const IN = require(path.join(TOOLS, 'island_node.js'));
+  return (IGROUND = IN.islandWorld('jolene', { premises: fs.readFileSync(path.join(TOOLS, 'fixtures', 'island_jolene.json'), 'utf8') }));
+}
+// (row 7) a Cub's nominal feet in its seat frame (the mains +-0.9 m, the tailwheel 4.9 m aft) and the ground a plane parks on
+const CUB_FEET = [[0.3, 0.9], [0.3, -0.9], [-4.6, 0]];
+const seatParks = S => !!S && Number.isFinite(S.a) && Number.isFinite(S.b) && Math.abs(S.a) <= 0.12 && Math.abs(S.b) <= 0.12;
 {
   const fx = path.join(TOOLS, 'fixtures', 'island_jolene.json');
   if (check(fs.existsSync(fx), '7 island_jolene.json exists')) {
@@ -601,8 +672,24 @@ async function cookRungs() {
       check(!!ob.key && /^(arch|stock|mine):/.test(ob.key), '7 ' + ob.id + ' names a build', ob.key);
       const m = /^arch:(\w+)$/.exec(ob.key || '');
       if (m) check(new RegExp("\\{ key: '" + m[1] + "', kind:").test(design), '7 ' + ob.id + ': archetype ' + m[1] + ' is declared');
-      check(flats.some(t => PG.inPoly(t.poly, ob.x, ob.z)), '7 ' + ob.id + ' stands on a flatten', ob.x + ',' + ob.z);
+      // MAPREDS-PARKED (the user 6 Dec via A0, the parked planes' option (a)): a parked aeroplane SEATS ON ITS OWN WHEELS
+      // (parked.js seatGrp, 2b), so the ground under it need not be a flatten - on one it stands level as before. Off one, the
+      // ground under its feet (a Cub's, nominal: the mains +-0.9 m, the tailwheel 4.9 m aft) must be ground an aeroplane
+      // parks on: no steeper than 12 % along its nose or across it (HOLD-GRADE's line, 43_pilot: past it half a brake does
+      // not hold - the user's rule "a parked or braked plane on a slope stays put"). The island's composed ground, as the page
+      if (flats.some(t => PG.inPoly(t.poly, ob.x, ob.z))) { check(true, '7 ' + ob.id + ' stands on a flatten'); continue; }
+      const IW = islandGround();
+      const S = PK.seatOf(CUB_FEET, ob.x, ob.z, +ob.yaw || 0, IW.terrainH);
+      check(seatParks(S), '7 ' + ob.id + ' off a flatten seats on its wheels on ground of 12 % at most (along / across)',
+        ob.x + ',' + ob.z + ': ' + (S ? (S.a * 100).toFixed(1) + ' % / ' + (S.b * 100).toFixed(1) + ' %' : 'no seat'));
     }
+    // NEGATIVE CONTROL (A0 8 Dec: the rule moved from "on a flatten" to "seated, 12 % at most" - it must still refuse): the
+    // same seat and the same test on planted ground - 13 % along the nose, 13 % across it, and ground with no height - each
+    // FAILS; 11 % both ways passes. (Row 13's own control: a seated plane floating 5 cm over its seat, or turned 1 deg off it.)
+    { const at = g => PK.seatOf(CUB_FEET, 0, 0, 0, g), sA = at((x, z) => 0.13 * x), sB = at((x, z) => 0.13 * z), sN = at(() => NaN), sOk = at((x, z) => 0.11 * x + 0.11 * z);
+      const pc = s => s ? (s.a * 100).toFixed(1) + ' / ' + (s.b * 100).toFixed(1) + ' %' : 'no seat';
+      check(!seatParks(sA) && !seatParks(sB) && !seatParks(sN) && seatParks(sOk), '7 NEGATIVE CONTROL: ground of 13 % along or across, or with no height, fails the seat test; 11 % both ways passes',
+        '13 % along ' + pc(sA) + ', 13 % across ' + pc(sB) + ', no height ' + pc(sN) + ', 11 % ' + pc(sOk)); }
     check(PG.issues(PG.normalise(rec)).length === 0, '7 the fixture has no issues', PG.issues(PG.normalise(rec))[0]);
   }
 }
@@ -779,9 +866,30 @@ async function fleetStood() {
   const S = FS.state, g = S.grp;
   check(!!g && g.parent === scene && S.holders.length === 7 && S.holders.every(h => h.children.length === 1 && h.children[0].isLOD),
     '13 the flag on: every stood row a filled holder (decoded) in one group in the scene', S.holders.length + ' holders, ' + S.holders.filter(h => h.children.length).length + ' filled');
-  const ok = P1.stand.every((p, i) => { const h = S.holders[i]; const y = Math.max(world.terrainH(p.x, p.z), Number.isFinite(world.waterH(p.x, p.z)) ? world.waterH(p.x, p.z) : -1e9);
-    return h.userData.fleetSlot === p.slot && h.userData.parkedKey === 'mine:' + p.slot && near(h.position.x, p.x, 1e-9) && near(h.position.z, p.z, 1e-9) && near(h.position.y, y, 1e-9) && near(h.rotation.y, p.ry, 1e-9); });
-  check(ok, '13 ...each at its spot: x, z, the yaw, on the ground (the water where it is higher)');
+  // (MAPREDS-PARKED, the user 6 Dec: "they seat on their own wheels, with pitch and roll taken from the ground" - on land a
+  //  holder whose bake gives three feet stands on its SEAT (parked.js seatGrp: the plane through the ground under its feet):
+  //  its height the seat's h0, its turn the yaw then the up tilted to the seat's normal, EXACTLY, and each foot ON the world's ground under it; on the water, or with no
+  //  feet, or on a level seat, as before: the ground's / the water's height and the yaw alone)
+  const seatQ = (yaw, Sd) => new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), yaw).multiply(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(-Sd.a, 1, -Sd.b).normalize()));
+  let seated = 0;
+  const standOk = (p, h) => { const wl = world.waterH(p.x, p.z), gnd = world.terrainH(p.x, p.z), wet = Number.isFinite(wl) && wl > gnd, y = wet ? wl : gnd;
+    const Sd = h.userData.seat, tilted = !wet && Sd && !(Math.abs(Sd.a) < 1e-4 && Math.abs(Sd.b) < 1e-4 && Math.abs(Sd.h0 - y) < 1e-4);
+    const at = h.userData.fleetSlot === p.slot && h.userData.parkedKey === 'mine:' + p.slot && near(h.position.x, p.x, 1e-9) && near(h.position.z, p.z, 1e-9);
+    if (!tilted) return at && near(h.position.y, y, 1e-9) && near(h.rotation.y, p.ry, 1e-9);
+    seated++; const q = seatQ(p.ry, Sd);
+    return at && near(h.position.y, Sd.h0, 1e-9) && Math.abs(Math.abs(q.dot(h.quaternion)) - 1) < 1e-9 && Sd.feet.every(f => { const c = Math.cos(p.ry), sn = Math.sin(p.ry), gx = p.x + f[0] * c + f[1] * sn, gz = p.z - f[0] * sn + f[1] * c;
+      return near(f[2], world.terrainH(gx, gz), 1e-9) && near(Sd.h0 + Sd.a * f[0] + Sd.b * f[1], f[2], 1e-6); }); };
+  const ok = P1.stand.every((p, i) => standOk(p, S.holders[i]));
+  check(ok, '13 ...each at its spot: x, z, the yaw, on the ground (the water where it is higher) - seated on its wheels where the ground tilts', seated + ' of ' + P1.stand.length + ' seated');
+  // NEGATIVE CONTROL (A0 8 Dec): the same test refuses a plane that is NOT on its seat - one stood holder (a seated one when
+  // there is one) lifted 5 cm (floating), then turned 1 deg about its own up, each FAILS; put back, it passes
+  { const i = Math.max(0, P1.stand.findIndex((p, k) => { const Sd = S.holders[k].userData.seat; return Sd && (Math.abs(Sd.a) > 1e-4 || Math.abs(Sd.b) > 1e-4); }));
+    const p = P1.stand[i], h = S.holders[i], y0 = h.position.y, q0 = h.quaternion.clone(), wasSeated = !!(h.userData.seat && (Math.abs(h.userData.seat.a) > 1e-4 || Math.abs(h.userData.seat.b) > 1e-4));
+    h.position.y = y0 + 0.05; const fl = standOk(p, h); h.position.y = y0;
+    h.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI / 180)); h.rotation.setFromQuaternion(h.quaternion); const tu = standOk(p, h);
+    h.quaternion.copy(q0); h.rotation.setFromQuaternion(q0); const back = standOk(p, h);
+    check(!fl && !tu && back, '13 NEGATIVE CONTROL: a stood plane 5 cm over its seat (floating) fails, turned 1 deg off it fails, put back passes',
+      p.slot + (wasSeated ? ' (seated on a tilt)' : ' (level)') + ': floating ' + (fl ? 'PASSED' : 'fails') + ', turned ' + (tu ? 'PASSED' : 'fails') + ', back ' + (back ? 'passes' : 'FAILS')); }
   { let auto = 0, n = 0; g.traverse(o => { n++; if (o.matrixAutoUpdate) auto++; });
     check(auto === 0 && n > 7 && S.holders.every(h => { const e = h.matrixWorld.elements; return near(e[12], h.position.x, 1e-6) && near(e[14], h.position.z, 1e-6); }),
       '13 ...STATIC: every object of the fleet group frozen (matrixAutoUpdate off), its world matrices made (the holders at their spots)', auto + ' of ' + n + ' still auto'); }

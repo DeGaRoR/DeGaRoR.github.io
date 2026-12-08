@@ -4333,7 +4333,9 @@ function make(THREE, scene, world, rec0, opts) {
       const PK = window.PARKED;
       if (!PK || !PK.place) return null;
       if (window.GFX && window.GFX.budget && window.GFX.budget().parked === false) return null;   // G1230: a budget without parked aeroplanes builds none
-      const g = PK.place(THREE, ob.key, w[0], obY, w[1], yaw);
+      // MAPREDS-PARKED (the user 6 Dec): on the ground (no `y` of its own) it seats on its own wheels - the pitch and the
+      // roll the composed ground under its three feet gives, the entry's `dy` kept; a `y` (a deck, a roof) stands level
+      const g = PK.place(THREE, ob.key, w[0], obY, w[1], yaw, typeof ob.y === 'number' ? null : { ground: (x, z) => O.terrainAt(x, z) + (+ob.dy || 0) });
       G.houses.add(g);
       // the holder fills when the capture lands: registered then (step() looks for it)
       hitAdd(g, 'aircraft', 0.5);
