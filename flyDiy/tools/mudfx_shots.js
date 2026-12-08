@@ -171,7 +171,7 @@ const say = s => console.log('[' + new Date().toTimeString().slice(0, 8) + '] mu
         m.onAfterRender = function () { const r = a0.apply(this, arguments); R.gpuMark('scene pass'); return r; };
         return 'ok'; })()`).catch(e => 'threw: ' + String(e.message || e));
       say('the dust pass hook: ' + rec.hook); save();
-      if (rec.hook !== 'ok') throw new Error('the dust pass hook: ' + rec.hook);
+      if (rec.hook !== 'ok' && !(/(^|&)dust=0(&|$)/.test(q) && rec.hook === 'no dust draw')) throw new Error('the dust pass hook: ' + rec.hook);   // (?dust=0: the floor run, no dust to hook)
       let last = null, marked = false, lift = 0;
       const tEnd = Date.now() + Math.max(60, CAP - (Date.now() - T0) / 1000 - 40) * 1000;
       while (Date.now() < tEnd) {
