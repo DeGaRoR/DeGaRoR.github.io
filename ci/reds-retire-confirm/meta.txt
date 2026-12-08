@@ -1,0 +1,10 @@
+note: ref=master, resolved when the job starts (the sha: line below is the master SHA run). Run exactly as sent: no --no-build was sent, so run_gates builds by its default; nothing built is committed. Not run in parallel with reds-derived-9b: 4 vCPU, and BOOTLIFT/BENCH/FRAMECOST-type timings would be skewed by a second --jobs=2 run.
+job: reds-retire-confirm
+ref: master
+sha: bab27dd1d8d56f10aa4ae5a2cdb02b99c43a57d5
+start: 2026-12-08T22:15:30Z
+nproc: 4
+node: v22.23.5
+NOTE: ref master is at bab27dd1d, not the expected f3b86e723; ran the live ref.
+cmd: cd flyDiy && node tools/run_gates.js --only=SCENERYLIGHTS,CLOUDGHOST,STORYPACK,CONTRACTS,WATERDAMP,DMGPOD,GEOPARITY,FREIGHT,BENCH,DMGFABRIC,PREMRASTER,DMGTYRE,FLEX,ENGCONFIG,TAKEOFF,DMGSCAR,BOOTLIFT,DMGDETERMINISM,TREECRASH --jobs=2
+out: claude/ci-results-reds-retire-confirm (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
