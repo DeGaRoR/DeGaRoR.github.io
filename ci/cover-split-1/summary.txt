@@ -1,20 +1,16 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-08T23:20:08Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=$(($(nproc)-1)) --only=COVER,FADES,GREENGRASS,LAWN,ROCKMAP,ROCKS ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh cover-split-1
-GATE COVER
-  FAIL 19 A CELL BUILT OVER FRAMES IS THE SAME CELL: on a 0.05 ms budget the cover plants the very instances of the whole build (instanced 27264/30672, batched 27264/27264)  (329 cells over 1574 updates)
-  FAIL 19b nothing is left in the making and the same cells live  (live 192 / 216)
-GATE COVER: FAIL (2)
-GATE GREENGRASS: PASS
-GATE LAWN: PASS
-GATE FADES: PASS
-GATE ROCKS: PASS
-GATE ROCKMAP: PASS
-
-# parsed table (ID STATUS | first failing line)
 COVER FAIL (2) | FAIL 19 A CELL BUILT OVER FRAMES IS THE SAME CELL: on a 0.05 ms budget the cover plants the very instances of the whole build (instanced 27264/30672, batched 27264/27264)  (329 cells over 1574 updates)
 GREENGRASS PASS
 LAWN PASS
 FADES PASS
 ROCKS PASS
 ROCKMAP PASS
+WORLDRENDER PASS
+DMGSCAR FAIL (2 of 111) | FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+ROUNDTRIP FAIL (8) | FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+STAND PASS
+MEDIA PASS
+PAVEMENT PASS
 BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-08T23:24:46Z
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-08T23:57:05Z
