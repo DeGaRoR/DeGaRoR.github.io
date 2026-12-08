@@ -67,3 +67,10 @@ wall             603.9 s  (jobs 3)
 
 BATTERY: PASS
 ##### step 2 exit: 0
+##### step 3/5: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=3 --only=DMGCERT,DMGCERTCOST,CERTGATES
+[run_gates] 1/3 jobs done · running DMGCERTCOST 30 s
+[run_gates] 1/3 jobs done · running DMGCERTCOST 60 s
+[run_gates] 1/3 jobs done · running DMGCERTCOST 90 s
+[run_gates] 1/3 jobs done · running DMGCERTCOST 120 s
+[run_gates] 1/3 jobs done · running DMGCERTCOST 150 s
+[run_gates] 1/3 jobs done · running DMGCERTCOST 180 s

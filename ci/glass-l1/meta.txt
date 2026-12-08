@@ -12,3 +12,4 @@ step 1 exit: 0 05:38:51
 out: claude/ci-results-glass-l1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
 cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=3 --only=DMGCOMPOSITE,DMGGLASS,LIGHTWING
 step 2 exit: 0 05:48:57
+cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=3 --only=DMGCERT,DMGCERTCOST,CERTGATES
