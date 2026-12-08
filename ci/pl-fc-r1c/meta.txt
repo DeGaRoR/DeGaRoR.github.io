@@ -1,0 +1,10 @@
+job: pl-fc-r1c
+ref: claude/perf-lead-fcbisect
+sha: 141b8c418e8d06250a388dccd84641e11702ca69
+start: 2026-12-08T15:08:53Z
+nproc: 4
+node: v22.23.5
+cmd: cp flyDiy/tools/perf/fc_census_at.sh /tmp/ && bash /tmp/fc_census_at.sh ci/pl-fc-r1c 2702312f3
+exit: 0
+end: 2026-12-08T15:12:53Z
+out: claude/ci-results-pl-fc-r1c (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
