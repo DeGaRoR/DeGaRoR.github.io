@@ -1,2 +1,11 @@
 note: 2 steps as sent (the ';' made them independent): step 1 the batch tip 3a8028fde, no build; step 2 the proof tip 102b20f1b in ../wt-fp, built by run_gates (nothing committed).
 out: claude/ci-results-a0-fabric (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+job: a0-fabric
+ref: 3a8028fde94023005abc9219a9710963fae7dd52
+sha: 3a8028fde94023005abc9219a9710963fae7dd52
+start: 2026-12-08T22:11:05Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/steps.sh a0-fabric /tmp/claude-0/s/289104190658/scratchpad/steps_a0-fabric.txt # cleanup: worktree add --detach ../wt-fp
+cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGFABRIC,BUILT,COMMITHYGIENE
+step 1 exit: 0 22:12:55
