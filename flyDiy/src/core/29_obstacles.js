@@ -149,7 +149,9 @@ const OBSTACLES = (() => {
       nx /= L; ny /= L; nz /= L;
       const d = nx * a[0] + ny * a[1] + nz * a[2];
       let mn = Infinity, mx = -Infinity;
-      for (const p of pts) { const s = nx * p[0] + ny * p[1] + nz * p[2] - d; if (s < mn) mn = s; if (s > mx) mx = s; }
+      // (GARAGE-STALLS (c), 8 Dec: points on both sides past eps - no face, whatever the rest: the scan stops there. The same
+      // planes in the same order (tools/perf/hull_eq.js); the parked aeroplanes' shapes were ~320 ms in one task)
+      for (const p of pts) { const s = nx * p[0] + ny * p[1] + nz * p[2] - d; if (s < mn) mn = s; if (s > mx) mx = s; if (mx > eps && mn < -eps) break; }
       if (mx - mn < eps) continue;
       let q = null;
       if (mx <= eps) q = [nx, ny, nz, d]; else if (mn >= -eps) q = [-nx, -ny, -nz, -d];

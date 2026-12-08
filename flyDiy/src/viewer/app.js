@@ -948,7 +948,10 @@
   let shedTexSliced = false;
   function shedTexWarm() {
     if (!WF || !renderer || typeof renderer.initTexture !== 'function') return 0;
-    const seen = new Set(); let n = 0; const later = shedTexSliced ? [] : null, hid = [];
+    // GARAGE-STALLS (b), 8 Dec: ...and behind a LIVE garage (gfLive) whoever calls - the 'restore' step's warm came after
+    // worldBuilt put the flag back, so its 68 textures went up in one task (236 ms on the 3080, the garage on screen)
+    const sliced = shedTexSliced || (typeof gfLive === 'function' && gfLive());
+    const seen = new Set(); let n = 0; const later = sliced ? [] : null, hid = [];
     const warm = t => { if (t && t.isTexture && !seen.has(t)) { seen.add(t); if (later) { later.push(t); return; } try { renderer.initTexture(t); n++; } catch (e) {} } };
     try {
       scene.traverse(o => {
@@ -968,6 +971,9 @@
     else for (const o of hid) o.visible = true;
     return n;
   }
+  // GARAGE-STALLS (c), 8 Dec: the world's side sheds ONE A TASK behind a LIVE garage (gfLive) - render_world.js setPlayerSheds
+  // asks this host hook; each shed's textures warmed as it stands (worldBuilt's all-at-once build: 447 ms, the garage on screen)
+  if (typeof window !== 'undefined') window.FLYDIY_SHED_SLICE = { on: () => gfLive(), each: () => shedTexWarm() };
   function worldBuilt(wf) {
     WF = wf;
     // G2310 (PREM-S3): the side hangars held stand at their plots from the world's first frame (none in the sandbox)
@@ -17455,7 +17461,9 @@
       WF.worldUpdate([a[0], a[1] + 1.5, a[2]]);
       const PR = WF.premises;
       // (the life stands only once the premises' stream is empty - in flight; standNow is its own door for that)
-      if (life && PR && PR.life && typeof PR.life.standNow === 'function') PR.life.standNow();
+      // GARAGE-STALLS (c): only when a stand is OWED (owedN: a full stand, a house's part, a stand in steps) - the settle's
+      // ticks stood it already; a second full stand here was ~190 ms in one task behind the live garage (8 Dec profile)
+      if (life && PR && PR.life && typeof PR.life.standNow === 'function' && !(PR.life.owedN && PR.life.owedN() === 0)) PR.life.standNow();
       if (life && PR && typeof PR.tick === 'function') for (let i = 0; i < 3; i++) PR.tick(0.1);
       if (life && typeof CONTACT_SHADOW !== 'undefined' && CONTACT_SHADOW.S && CONTACT_SHADOW.S.on && !contactMesh && CONTACT_SHADOW.make) {
         contactMesh = CONTACT_SHADOW.make(THREE); scene.add(contactMesh); }
@@ -22740,6 +22748,26 @@
   // `window.innerWidth`, which is what makes that true; and a ResizeObserver
   // drives it, so the render follows the panel's 160 ms fold instead of
   // snapping at the end of it.
+  // WS-243: THE BENCH REPORT DOCKS AT THE TOP OF THE VIEW (bench.js), and the aeroplane is framed in the room left under
+  // it: a VIEW OFFSET (the projection's window - nothing rebuilt, no buffer resized) that shrinks the whole view into the
+  // free band and centres it there, so what was in frame stays in frame. Eased over a few frames, only while the card
+  // opens or closes; 0 clears it (snap: at once, the roll-out). Nothing runs while it stands still.
+  let vtGoal = 0, vtNow = 0, vtRaf = 0;
+  function viewTopApply() {
+    const w = canvas.clientWidth || window.innerWidth, h = canvas.clientHeight || window.innerHeight;
+    const t = Math.max(0, Math.min(vtNow, h * 0.45));
+    if (t < 0.5) { if (camera.view && camera.view.enabled) camera.clearViewOffset(); }
+    else { const s = h / (h - t); camera.setViewOffset(w, h, (w - w * s) / 2, h / 2 - s * (t + (h - t) / 2), w * s, h * s); }
+    if (window.FLYDIY_IDLE) window.FLYDIY_IDLE.wake();
+  }
+  window.GARAGE_VIEW_TOP = (px, snap) => {
+    vtGoal = Math.max(0, +px || 0);
+    if (snap) { if (vtRaf) cancelAnimationFrame(vtRaf); vtRaf = 0; vtNow = vtGoal; viewTopApply(); return; }
+    if (vtRaf) return;
+    const step = () => { vtNow += (vtGoal - vtNow) * 0.22; if (Math.abs(vtGoal - vtNow) < 0.5) vtNow = vtGoal;
+                         viewTopApply(); vtRaf = vtNow !== vtGoal ? requestAnimationFrame(step) : 0; };
+    vtRaf = requestAnimationFrame(step);
+  };
   function resize() {
     if (window.FLYDIY_IDLE) window.FLYDIY_IDLE.wake();   // PHONE-EDIT-PERF: (the phone's divider resizes the canvas, no window resize)
     const w = canvas.clientWidth || window.innerWidth;
@@ -22747,6 +22775,7 @@
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    if (vtNow > 0) viewTopApply();   // WS-243: the report's framing follows the canvas
     // THE PASS SIZES OFF THE DRAWING BUFFER, not off `w`/`h`. On a screen with
     // devicePixelRatio above 1 those two are different numbers, and a target
     // built from the CSS pair would quietly render the whole game at less than
@@ -24257,9 +24286,32 @@
     const scratchFree = () => { for (const m of scratch.values()) { try { if (m.depthTexture) m.depthTexture.dispose(); m.dispose(); } catch (e) {} } scratch.clear(); };
     const GMAX = wopt && wopt.groupMax ? Math.max(1, Math.min(64, wopt.groupMax | 0)) : 64;
     let i = 0, drawn = 0, G = Math.min(8, GMAX);
+    // GARAGE-STALLS (b), the world's ceiling (PERF-LEAD 7 Dec): BEHIND THE LIVE GARAGE THE TEXTURES GO UP BEFORE THE DRAW, ONE
+    // A TASK. A stand-in's first draw uploads every texture of its material, and a slice's group did it all at once: R0 on
+    // the 3080 (7 Dec, C172R, the garage interactive) named the world build's worst tasks 'tick' 294-477 ms, each a 'gpuup'
+    // OUT of the loop of 16 textures / 291 ms and 68 textures / 205 ms. While the world builds behind the garage (gfLive)
+    // the next group's textures are uploaded first (renderer.initTexture, as shedTexWarm does for the side sheds), at least
+    // one a task and more while the slice has time, and the group draws only once they are up. ?gfup=0 = the old slices.
+    const PACE = typeof gfLive === 'function' && gfLive() && typeof renderer.initTexture === 'function' && !LABQ('gfup=0');
+    const texOf = m => { const out = [], add = v => { if (v && v.isTexture) out.push(v); };
+      for (const k in m) add(m[k]); if (m.uniforms) for (const k in m.uniforms) { const v = m.uniforms[k] && m.uniforms[k].value; if (Array.isArray(v)) v.forEach(add); else add(v); }
+      return out; };
+    const tried = new Set();   // (one try a texture: an image not loaded yet stays owed after initTexture - never a loop)
+    const upOwed = t => { if (tried.has(t) || t.isRenderTargetTexture || t.isVideoTexture || !(t.version > 0)) return false;
+      try { return renderer.properties.get(t).__version !== t.version; } catch (e) { return false; } };
+    const owed = (from, n) => { const out = [], s = new Set();
+      for (let k = from; k < Math.min(reps.length, from + n); k++) for (const t of texOf(reps[k][1])) if (!s.has(t)) { s.add(t); if (upOwed(t)) out.push(t); }
+      return out; };
     return new Promise(res => {
       const tick = () => D(() => {   // (each slice inside the dress)
         const t0 = performance.now();
+        if (PACE && i < reps.length) {
+          const ups = owed(i, Math.min(G, reps.length - i));
+          if (ups.length) { let k = 0;
+            while (k < ups.length && (k === 0 || performance.now() - t0 < gfSliceMs())) { tried.add(ups[k]); try { renderer.initTexture(ups[k]); } catch (e) {} k++; }
+            warmDrawSliced.upN = (warmDrawSliced.upN || 0) + k; warmDrawSliced.upMax = Math.max(warmDrawSliced.upMax || 0, performance.now() - t0);
+            setTimeout(tick, 0); return; }
+        }
         const prevRT = renderer.getRenderTarget(), SM = renderer.shadowMap, au = SM.autoUpdate, nu = SM.needsUpdate;
         const grp = new THREE.Group(), ov = sc.overrideMaterial;
         for (const L of lights) L.layers.enable(WARM_LAYER);
@@ -24272,6 +24324,7 @@
           // a group of stand-ins a draw (the render walks the whole scene once: the group grows while that is the cost),
           // until the slice's 30 ms are spent (a first draw is ~16 ms on the box it was cut for)
           while (i < reps.length && performance.now() - t0 < Math.min(30, gfSliceMs())) {
+            if (PACE && owed(i, Math.min(G, reps.length - i)).length) break;   // (b: the next group's uploads take the next task)
             const n = Math.min(G, reps.length - i), narrowed = new Map(), t1 = performance.now();
             for (let k = 0; k < n; k++) { const [o, m] = reps[i + k]; try { grp.add(one(o, m, narrowed)); } catch (e) {} }
             i += n;

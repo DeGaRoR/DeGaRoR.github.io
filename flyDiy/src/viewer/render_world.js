@@ -6028,6 +6028,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       const d = 4, sl = Math.hypot(world.terrainH(x + d, z) - world.terrainH(x - d, z), world.terrainH(x, z + d) - world.terrainH(x, z - d)) / (2 * d);
       return Math.atan(sl) * 180 / Math.PI < (K.shoreSlope !== undefined ? K.shoreSlope : (K.bankLo !== undefined ? K.bankLo : 22));
     };
+    // WS-171 (7 Dec): the woodland's cone sides refused in the browser (TREE_FILL.coneStat), and a 'tree' event for the flight log
+    let woodConeSkips = 0;
+    const treeRecEvent = text => { try { if (typeof window !== 'undefined' && window.FLIGHT_REC && window.FLIGHT_REC.event) window.FLIGHT_REC.event('tree', null, text); } catch (e) {} };
     function plantWoodland() {
       // Undo the previous plant. The InstancedMeshes and the impostor atlas are
       // OURS and go; the geometry and materials of a real tree are NOT — they
@@ -6166,6 +6169,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           mi.position.set(ox, 0, oz); if (mi.updateMatrix) { mi.matrixAutoUpdate = false; mi.updateMatrix(); }
           if (IMPM().far) farRegister(mi, IMPM().far); mi.userData.ser = 0; return mi; };
         if (!P) {                                            // the cone
+          // WS-171 (7 Dec): no cones in the game - in the browser the woodland waits for its trees (the replant on the
+          // settle), as an empty side does; the cone and blob are the node gates' payload-less world only
+          if (HOSTB) { woodConeSkips++; return null; }
           const m = mk(fallbackGeo, canopyMat, n, true);
           m.customDepthMaterial = TSL_ON ? null : treeDepth;
           return { n, meshes: [m], imps: [mkImp()], lay: [layerOf(impM[0])], rec: null, ser: null };
@@ -6615,6 +6621,10 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         }
       };
       function walk(cx, cz, recs, g0, g1, part) {
+        // WS-171 (7 Dec): NO CONES IN THE GAME. The user: "never those polygonal trees, ever". In the browser a fill without
+        // its real trees walks nothing - the chunk stands empty and the settle's evictAll regrows it with the trees; the cone
+        // and blob stay for the node gates' payload-less world only (HOSTB false there)
+        if (HOSTB && !SHAPE.real) { STAT.coneSkips = (STAT.coneSkips || 0) + 1; return; }
         if (!world.buildReads) return walkRows(cx, cz, recs, g0, g1, part);
         world.buildReads(1);
         try { return walkRows(cx, cz, recs, g0, g1, part); } finally { world.buildReads(-1); }
@@ -7004,8 +7014,11 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         for (const [k, c2] of chunks) { dropPart(c2.base); dropPart(c2.fill); chunks.delete(k); }
         queue.length = 0;
       };
-      if (!treesSettled())
-        treeSettle().then(() => afterBuild(() => { if (setShapes()) evictAll(); })).catch(() => {});
+      // WS-171 REOPENED (World, 7 Dec 2026 - the user's black polygonal trees on build 9956cc041338, sid 20261206T222538-htsl):
+      // the hook is ALWAYS registered, and replants only while the fill still holds the cones. It was behind `if
+      // (!treesSettled())`, read one build yield ('fill ring') after setShapes() - a settle landing inside that yield (their
+      // maps at 240.7 s, the cone bake at 240.6 s) found the fill on cones AND skipped the hook: cones for the whole session.
+      treeSettle().then(() => afterBuild(() => { if (!SHAPE.real && setShapes()) { evictAll(); treeRecEvent('the fill takes its real trees (' + (STAT.coneSkips || 0) + ' cone walks skipped)'); } })).catch(() => {});
       FILL.budgetMs = 4;
       // THE TREE STATE (S3): the roll-out screen asks whether the payload is in
       // before it grows the ring, or it would grow cones and evict them
@@ -7159,6 +7172,15 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       };
       if (typeof window !== 'undefined')
         window.TREE_FILL = { get: () => FILL.ng,
+          // WS-171 (7 Dec): the cones' state - the fill on its real trees, the walks and woodland sides refused for want of them
+          // drawn: the scene's visible meshes on the cones' materials (the woodland's and the fill's analytic canopies), ancestors visible
+          coneStat: () => {
+            let drawn = 0;
+            const vis = o => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
+            scene.traverse(o => { if (!o.isMesh) return; const M = Array.isArray(o.material) ? o.material : [o.material];
+              if (M.some(m => m && m.userData && String(m.userData.progOwner || '').indexOf('forest / near trees / canopies (analytic') === 0) && vis(o)) drawn++; });
+            return { real: SHAPE.real, host: HOSTB, fillSkips: STAT.coneSkips || 0, woodSkips: woodConeSkips, drawn };
+          },
           // TOWN-1: the town's trees (world [{ key, x, y, z, yaw, size, sink }]; [] when the town goes), walked into their
           // chunks' base parts (townInto); the chunks whose list changed go stale (G2931: drawn until the new walk lands)
           town: list => {
@@ -8130,8 +8152,16 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // its key (place, dims, shell, dress) changes; one no longer listed comes down. Residents are never drawn here: the
     // exterior's doors are shut (premResidentsDrawn: an open door AND the camera within 60 m - FLEET-PROPS' to draw).
     const sideSheds = new Map();   // id -> { key, node }
+    // GARAGE-STALLS (c), 8 Dec: a host's window.FLYDIY_SHED_SLICE.on() (app.js: a LIVE garage) - ONE SHED A TASK. Each shed is a whole
+    // genHangarBuild (its hull, window rows, door frames): two or three in one task were 447 ms with the garage on screen
+    // (the 3080's profile, worldBuilt > setPlayerSheds). The drops stay synchronous; each build waits for its own task,
+    // the hook's each() after it (the app's texture warm). A newer call supersedes the queued builds (shedGen): its own diff
+    // builds what is still missing. No hook, or off: as before, all at once.
+    let shedGen = 0;
     function setPlayerSheds(list) {
       if (!(typeof genHangarBuild === 'function' && typeof genHangarSupported === 'function' && genHangarSupported(THREE))) return 0;
+      const H = typeof window !== 'undefined' ? window.FLYDIY_SHED_SLICE : null, gen = ++shedGen;
+      let sliced = false; try { sliced = !!(H && H.on && H.on()) && typeof setTimeout === 'function'; } catch (e) {}
       const want = new Map();
       // (CLOSED-SHED, the user 28 Oct: a plot not held but flagged stands its offer's shed, shut - `closed` entries, outside
       // the two held: GQ4 counts what the player holds, not what the street shows)
@@ -8139,16 +8169,27 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       for (const q of (list || []).filter(q => q && !q.closed).slice(0, 2)) if (ok(q)) want.set(q.id, q);
       for (const q of (list || []).filter(q => q && q.closed)) if (ok(q) && !want.has(q.id)) want.set(q.id, q);
       for (const [id, e] of sideSheds) if (!want.has(id)) { dropShed(e.node); sideSheds.delete(id); }
+      const jobs = [];
       for (const [id, q] of want) {
         const key = JSON.stringify([q.x, q.z, q.ry, q.y, q.dims, q.dress || null]);
         const had = sideSheds.get(id);
         if (had && had.key === key) continue;
-        if (had) dropShed(had.node);
+        if (had) { dropShed(had.node); sideSheds.delete(id); }
         // (CABIN-PAD, the cabin's grey roof, 21 Oct: a held side shed without parts drew the builder's plain material - the
         // dress was laid only when the player had parts. A held shed always wears its shell's skin (HOME's stays undressed)
-        const node = shedNodeAt({ x: +q.x, z: +q.z, ry: +q.ry || 0, y: q.y }, q.dims, q.dress || {});
-        node.name = 'shed:' + id; node.userData.premPlot = id;
-        sideSheds.set(id, { key, node });
+        const build = () => {
+          const node = shedNodeAt({ x: +q.x, z: +q.z, ry: +q.ry || 0, y: q.y }, q.dims, q.dress || {});
+          node.name = 'shed:' + id; node.userData.premPlot = id;
+          sideSheds.set(id, { key, node });
+        };
+        if (sliced) jobs.push(build); else build();
+      }
+      if (jobs.length) {
+        const next = () => { if (gen !== shedGen || !jobs.length) return;
+          try { jobs.shift()(); } catch (e) { console.warn('side shed:', e && e.message); }
+          try { if (H.each) H.each(); } catch (e) {}
+          if (jobs.length) setTimeout(next, 0); };
+        setTimeout(next, 0);
       }
       return sideSheds.size;
     }
