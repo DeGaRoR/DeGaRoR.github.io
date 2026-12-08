@@ -1,0 +1,27 @@
+job ws240-gates
+ref claude/planes-ws240 -> 85f87ebe32a74772f4e006443e4ded182fa26692
+start 2026-12-08T14:01:59Z
+nproc 4
+build 0
+cwd /workspace/wt-job-ws240-gates
+cmd:
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=BRAKES ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=BUILT ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=COMMITHYGIENE ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=STOL ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TAKEOFF ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TAXICLEAR ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=ALTIPORT ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=SLOPE ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TOW ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=SKIS ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=REALBAND ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=GROUNDLIB ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=GROUNDBOX ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=GROUNDQUERY ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PILOT ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PILOTCANFLY ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PILOTACT ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PILOTS ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=SIMWORKER ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=GEAR ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
