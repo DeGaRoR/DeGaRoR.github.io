@@ -123,3 +123,73 @@ total           1868.1 s
 wall            1834.3 s  (jobs 3)
 
 BATTERY: PASS
+remote: 
+remote: Create a pull request for 'claude/ci-results-pl-wt2-b' on GitHub by visiting:        
+remote:      https://github.com/DeGaRoR/DeGaRoR.github.io/pull/new/claude/ci-results-pl-wt2-b        
+remote: 
+=== CMD exit=1 2026-12-08T18:58:50Z
+=== CMD 2026-12-08T18:58:50Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=COVERBOOT,LINKFLEX,HULLWARM,WORLDRENDER,BUILT,COMMITHYGIENE
+[run_gates] 0/6 jobs done · running COVERBOOT 30 s
+[run_gates] 0/6 jobs done · running COVERBOOT 60 s
+[run_gates] 0/6 jobs done · running COVERBOOT 90 s
+[run_gates] 0/6 jobs done · running COVERBOOT 120 s
+[run_gates] 0/6 jobs done · running COVERBOOT 150 s
+[run_gates] 0/6 jobs done · running COVERBOOT 180 s
+[run_gates] 0/6 jobs done · running COVERBOOT 210 s
+[run_gates] 0/6 jobs done · running COVERBOOT 240 s
+=== HULLWARM ===
+GATE HULLWARM: PASS
+=== WORLDRENDER ===
+premises door: make > rebuild > drainNear > patchBounds (0, 0, 3000) | warnings 0
+minimap box: -12000,-12000 size 24000 | world bounds -12000,-12000 size 24000
+tree meshes: 182 chunks | trunks 1600 cones 10575 blobs 34284
+cull check: 91318 instances, worst offset 1433 m, sphere radius 1495 m, escaped 0
+env: pmrem x1 {"objs":2,"sigma":0.035,"near":1,"far":100} disposed=true | bake render() x512, viewports x512
+LOD @origin: 3D 8/121 chunks on (furthest 1448 m) | impostor 57/61 on (furthest 5971 m)
+settled: 58 fill impostor meshes, stand-ins 0, stale 0, rdy@home 1
+S1 the whole ring stale: fewest fill impostor meshes in a frame 58 (was 58), 216 frames to rebuild, swaps 104 of 104 parts
+S3 the eye 6 km from the aircraft: its cell ready after 6 frames
+S3 the aircraft's own cell with the eye 6 km away: 1
+S4 60 m/s for 4 km: nearest unready chunk 3357 m (dense band 2500 m), near parts' worst wait 10 frames / 40 ms, parts 60, urgent false
+impostor instances 45020 != canopy instances 44859 — a tier is missing trees
+GATE WORLDRENDER: FAIL
+(exit code 1)
+=== COMMITHYGIENE ===
+note: 10 commit(s) since origin/master (merge-base 58785f053)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== COVERBOOT ===
+ok   4 no rock drawn twice: the cover ring keeps only the rocks under the rocks' ring's split  [rocks' ring on true, its split 0.6 m, the cover ring's 0.6 m]
+  at the start: cover ring 35935 inst, 201 live cells; rocks' ring 617 inst, 345 live cells; stand cards none
+GATE COVERBOOT: PASS
+[run_gates] 5/6 jobs done · running LINKFLEX 27 s
+[run_gates] 5/6 jobs done · running LINKFLEX 57 s
+[run_gates] 5/6 jobs done · running LINKFLEX 87 s
+[run_gates] 5/6 jobs done · running LINKFLEX 117 s
+[run_gates] 5/6 jobs done · running LINKFLEX 148 s
+[run_gates] 5/6 jobs done · running LINKFLEX 178 s
+[run_gates] 5/6 jobs done · running LINKFLEX 208 s
+[run_gates] 5/6 jobs done · running LINKFLEX 238 s
+[run_gates] 5/6 jobs done · running LINKFLEX 268 s
+[run_gates] 5/6 jobs done · running LINKFLEX 298 s
+=== LINKFLEX ===
+  PASS NEGATIVE CONTROL: without the binding the aileron rods part from the bent wing by > 1 cm  [ailR 6.4 cm flapR 0.2 cm ailL 6.3 cm flapL 0.2 cm]
+  PASS no page error
+GATE LINKFLEX: PASS
+=== BUILT ===
+  the working tree's outputs = the fresh build (7 files)
+  HEAD fd4a6d469f's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+HULLWARM  PASS     0.1 s
+WORLDRENDER FAIL     9.5 s
+COMMITHYGIENE PASS     1.6 s
+COVERBOOT PASS   242.9 s
+LINKFLEX  PASS   326.3 s
+BUILT     PASS     2.7 s
+total            583.1 s
+wall             569.2 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-08T19:08:19Z
