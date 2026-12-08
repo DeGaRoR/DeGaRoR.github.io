@@ -1,0 +1,4 @@
+INSTANT FAIL
+INSTANTREL PASS
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-08T22:35:37Z
