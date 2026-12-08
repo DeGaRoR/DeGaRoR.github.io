@@ -50,6 +50,8 @@ GATE SKIS: FAIL (7)
   FAIL dc3r moved, the core changed (3fce445188586285 -> 97dda72e2eff6e54): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
   FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
 GATE REALBAND: FAIL
+=== CMD 2026-12-08T16:06:07Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=GROUNDLIB ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
+GATE GROUNDLIB: PASS
 
 # parsed table (ID STATUS | first failing line)
 BRAKES PASS
@@ -63,6 +65,7 @@ SLOPE PASS
 TOW CUT | [spawn error] ETIMEDOUT after 1800000 ms
 SKIS FAIL (7) | FAIL builds/cub_2026-09-20_corrected.json: def 67eaf6303c49, sheet 92c4c3242a44, 300 steps 4ca749961afd (base 67eaf6303c49 / 59b09f2c0aa5 / 4ca749961afd)
 REALBAND FAIL | FAIL dc3r moved, the core changed (3fce445188586285 -> 97dda72e2eff6e54): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+GROUNDLIB PASS
 BATTERY: PASS
 === CMD exit=0 2026-12-08T14:09:04Z
 BATTERY: PASS
@@ -84,3 +87,5 @@ BATTERY: FAIL — never deliver red.
 BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-08T16:00:43Z
 BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-08T16:06:07Z
+BATTERY: PASS
