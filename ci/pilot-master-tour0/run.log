@@ -162,3 +162,42 @@ tools/flight_core.js (5170.3 KB), index.html (20527.8 KB), dev.html (151.2 KB), 
   ok   tw_ski > mn_strip      721 s | dep: turned 173 deg (U-turn), roll 6.6 m in, lift-off 112.3 m | final 1224.5 m / 416.3 m, clear 6.2 m (ground) | td sink 1.44 m/s, 14.9 m/s, run 70 m, off -0.2 m | fuel 39 L
   ok   mn_strip > nv_strip    548 s | dep: turned 173 deg (U-turn), roll 6.1 m in, lift-off 129 m | final 1176.8 m / 109.8 m, clear 8.9 m (ground) | td sink 0.56 m/s, 15.7 m/s, run 77 m, off 0.1 m | fuel 37.6 L
   ok   nv_strip > w2          632 s | dep: turned 173.4 deg (U-turn), roll 6.4 m in, lift-off 103.5 m | final 743.6 m / 154 m, clear 58.9 m (ground) | td sink 0.94 m/s, 16.2 m/s, run 116 m, off -0.1 m | fuel 35.5 L
+  FAIL w2 > HOME             2800 s | dep: turned 3 deg, roll -, lift-off - | final -, clear - | td - | fuel 24 L | warnings gave-up at 649.4 s | FAULTS timeout (the leg took over 2800 s) | phases LINEUP
+  the user's Cub: HOME > w3 > tw_ski > mn_strip > nv_strip > w2 > HOME - NOT DONE, 6 legs, fuel left 24 L (6695 s)
+  ok   5 the user's Cub: the damage is ON
+  FAIL 5 the user's Cub: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
+  ok   5 the user's Cub: the load door's aeroplane flies  (477.3 kg (the game spec's 477.3), 45 L at the start (the file says 45 L))
+  ok   5 the user's Cub HOME > w3: stopped at its To with no fault  (DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  ok   5 the user's Cub HOME > w3: landed on its To (the landing judged on w3)
+  ok   5 the user's Cub HOME > w3: the final's lowest node 3 m over the ground and the forest  (18.1 m (ground, 41.8 m out))
+  ok   5 the user's Cub HOME > w3: fuel left  (43.3 L)
+  ok   5 the user's Cub w3 > tw_ski: stopped at its To with no fault  (CLIMB>INBOUND>FINAL>FLARE>ROLLOUT>STOPPED)
+  ok   5 the user's Cub w3 > tw_ski: landed on its To (the landing judged on tw_ski)
+  ok   5 the user's Cub w3 > tw_ski: the final's lowest node 3 m over the ground and the forest  (10.8 m (ground, 41.3 m out))
+  ok   5 the user's Cub w3 > tw_ski: fuel left  (41.1 L)
+  ok   5 the user's Cub tw_ski > mn_strip: stopped at its To with no fault  (DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  ok   5 the user's Cub tw_ski > mn_strip: landed on its To (the landing judged on mn_strip)
+  ok   5 the user's Cub tw_ski > mn_strip: turned round on the ground before the roll (a one-way strip)  (173 deg)
+  ok   5 the user's Cub tw_ski > mn_strip: the roll began at the strip's hold or nearer the end  (6.6 m (the hold 70 m in))
+  ok   5 the user's Cub tw_ski > mn_strip: the final's lowest node 3 m over the ground and the forest  (6.2 m (ground, 40.1 m out))
+  ok   5 the user's Cub tw_ski > mn_strip: fuel left  (39 L)
+  ok   5 the user's Cub mn_strip > nv_strip: stopped at its To with no fault  (DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  ok   5 the user's Cub mn_strip > nv_strip: landed on its To (the landing judged on nv_strip)
+  ok   5 the user's Cub mn_strip > nv_strip: the final's lowest node 3 m over the ground and the forest  (8.9 m (ground, 41.6 m out))
+  ok   5 the user's Cub mn_strip > nv_strip: fuel left  (37.6 L)
+  ok   5 the user's Cub nv_strip > w2: stopped at its To with no fault  (CLIMB>INBOUND>FINAL>FLARE>ROLLOUT>STOPPED)
+  ok   5 the user's Cub nv_strip > w2: landed on its To (the landing judged on w2)
+  ok   5 the user's Cub nv_strip > w2: turned round on the ground before the roll (a one-way strip)  (173.4 deg)
+  ok   5 the user's Cub nv_strip > w2: the roll began at the strip's hold or nearer the end  (6.4 m (the hold 38 m in))
+  ok   5 the user's Cub nv_strip > w2: the final's lowest node 3 m over the ground and the forest  (58.9 m (ground, 40.7 m out))
+  ok   5 the user's Cub nv_strip > w2: fuel left  (35.5 L)
+  FAIL 5 the user's Cub w2 > HOME: stopped at its To with no fault  (timeout: the leg took over 2800 s)
+  FAIL 5 the user's Cub w2 > HOME: landed on its To (the landing judged on null)
+  FAIL 5 the user's Cub w2 > HOME: turned round on the ground before the roll (a one-way strip)  (3 deg)
+  FAIL 5 the user's Cub w2 > HOME: the roll began at the strip's hold or nearer the end  (null m (the hold 110 m in))
+  ok   5 the user's Cub w2 > HOME: fuel left  (24 L)
+  FAIL 5 the user's Cub: the tour is complete, back at HOME  (6 of 6 legs)
+  ([shard 0/4])
+GATE TOUR: FAIL (6)
+SHARD 0/4: 1 of 4 heavy jobs
+=== CMD exit=1 2026-12-08T18:20:33Z

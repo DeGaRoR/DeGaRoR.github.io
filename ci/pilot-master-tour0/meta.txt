@@ -6,3 +6,4 @@ build 1
 cwd /workspace/wt-job-pilot-master-tour0
 cmd:
 cd flyDiy && node --max-old-space-size=4096 tools/_tour_check.js --shard=0/4 --show
+end 2026-12-08T18:20:33Z

@@ -1,4 +1,2 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-08T16:28:21Z: cd flyDiy && node --max-old-space-size=4096 tools/_tour_check.js --shard=0/4 --show
-
-# parsed table (ID STATUS | first failing line)
+TOUR FAIL (direct) (6) | FAIL w2 > HOME             2800 s | dep: turned 3 deg, roll -, lift-off - | final -, clear - | td - | fuel 24 L | warnings gave-up at 649.4 s | FAULTS timeout (the leg took over 2800 s) | phases LINEUP
+=== CMD exit=1 2026-12-08T18:20:33Z
