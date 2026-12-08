@@ -26,7 +26,7 @@ const C = require(path.join(T, 'flight_core.js'));
 const IN = require(path.join(T, 'island_node.js'));
 const TR = require(path.join(T, '_tour_lib.js'));
 const PC6 = path.join(ROOT, 'builds', 'candidates', 'pc6_drafting_2026-11-11.json');
-const PC6_SKIS = path.join(T, 'fixtures', 'skis', 'pc6_skis.json');
+const PC6_SKIS = path.join(T, 'fixtures', 'test_copies', 'pc6_skis.json');   // (the card moved to test_copies, ONE-CESSNA a052552dd)
 const CASES = {
   wheels_gravel: { build: PC6, snow: null, label: 'PC-6 on wheels, gravel (today: the datum)' },
   wheels_powder: { build: PC6, snow: 9, label: 'PC-6 on wheels, powder (no skis)' },

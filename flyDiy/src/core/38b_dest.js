@@ -53,7 +53,9 @@ function flightBasesOf(doc) {
       const O = typeof BASE_OFFERS === 'object' ? BASE_OFFERS[aero] : null;
       const sh = typeof SHELLS === 'object' && SHELLS[S[id].shell];
       out[aero] = B ? Object.assign({}, B, { hangars: [] })
-        : { id: aero, aero, name: S[id].name || (O && O.words ? O.words.split(' · ')[0] : aero),
+        // WS-232 (the user 6 Dec): the field's name from the table (01_names.js) - the plot words' first part was the
+        // place's word, so w3's base read "Ridgeback" (the hill) where every other screen says Fishing Village Strip
+        : { id: aero, aero, name: S[id].name || (Object.prototype.hasOwnProperty.call(GAME_NAMES.fields, aero) ? fieldName(aero) : (O && O.words ? O.words.split(' · ')[0] : aero)),
             hangar: 'the ' + ((sh && sh.name) || S[id].shell || 'hangar').toLowerCase(), hangars: [] };
     }
     out[aero].hangars.push(id);

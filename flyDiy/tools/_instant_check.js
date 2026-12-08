@@ -119,7 +119,7 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
       // G1453 (RELEASE-FAST): THE RELEASE IS THE SETTLE. The pause that settles a drag is held off while the hand is
       // down (the node page's clock moves ~10 us a call, so a build's own calls carried it past 350 ms inside the gap
       // between two ticks and the settle build ran mid-drag); the slider's change and the pointer up are the release.
-      const rl0 = U.release ? U.release.n : 0, rw0 = U.release ? U.release.whole : 0;
+      const rl0 = U.release ? U.release.n : 0, rw0 = U.release ? U.release.whole : 0; const sl0 = U.release ? (U.release.slices || 0) : 0;   // R5 (2a): the release's detail layers, each in its own task
       U.dragSettleMs = 1e9;
       if (FL) FL.framed = true;                                   // the browser drew frames between two rows
       const cap0 = FL ? FL.stats.captures : 0;
@@ -139,7 +139,7 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
       if (U.releaseFlush) U.releaseFlush();   // (PHONE-EDIT-PERF P-2: the release builds after a paint - here, now)
       if (capD) { dragCaps += capD; bad++; log(k.padEnd(12) + ' FLEET: ' + capD + ' capture(s) started DURING the drag'); }
       const relN = U.release ? U.release.n - rl0 : 0, relW = U.release ? U.release.whole - rw0 : 0;
-      const relTxt = !U.release ? '' : relN ? '  release: partial [' + ((U.release.last && U.release.last.why) || '') + '; floor ' + ((U.release.last && U.release.last.floor) || '') + ']'
+      const relTxt = !U.release ? '' : relN ? '  release: partial [' + ((U.release.last && U.release.last.why) || '') + '; floor ' + ((U.release.last && U.release.last.floor) || '') + ']' + (U.release.last && U.release.last.sliced && relN ? ' sliced [' + U.release.last.sliced + '] in ' + ((U.release.slices || 0) - sl0) + ' task(s)' : '')
         : relW ? '  release: whole (' + ((U.release.last && U.release.last.whole) || '') + ')' : '  release: none';
       await P.until(() => false, SETTLE);
       const previews = U.preview ? U.preview.n - pv0 : 0, deforms = U.preview ? U.preview.deform - df0 : 0;

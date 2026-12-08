@@ -591,7 +591,7 @@ const MANIFEST = {
     // card_drag.js (G3526, GAME-MENUS) right after it: EVERY CARD IS DRAGGABLE - window.FLYDIY_DRAG, before any card's
     // own code (bench.js, app.js, freight_load.js, boombox.js, input_panel.js, gfx_settings.js) makes one
     // program_id.js (PERF-TRACE, 22 Nov): PROGRAMS.own(material, owner) before any material is made; the recorder hooks its registry
-    scripts: ['storage.js', 'program_id.js', 'flight_recorder.js', 'back_guard.js', 'assets.js', 'matlib.js', 'ui_layer.js', 'card_drag.js', 'aa_resolve.js',
+    scripts: ['storage.js', 'program_id.js', 'flight_recorder.js', 'back_guard.js', 'assets.js', 'matlib.js', 'ui_layer.js', 'card_drag.js', 'bug_pill.js', 'aa_resolve.js',
               'light_rig.js', 'day_clock.js', 'forest_mist.js', 'atmo.js', 'sky_light.js', 'sky_glare.js', 'clouds.js', 'clouds_ui.js', 'day_ui.js', 'moon_ui.js', 'aurora.js', 'weather_ui.js', 'climate_link.js',
               // post_fx.js (POST-FX study, 2026-09-21): the switchable post passes over the resolve
               // pass's hook; publishes window.POST_FX at eval, app.js inits it, gfx_settings.js sets its rows
@@ -606,6 +606,7 @@ const MANIFEST = {
               // layers' copy into the arrays (ground_lib.js: no canvas); before every consumer, the world pack's lot_tex.js too
               'ground_tex.js', 'ktx2.js', 'ktx2_twins.js', 'ground_lib.js',   // ktx2.js (AS3, G917): the KTX2 path GROUND_LIB and propTexture take first (the loader itself is lazy, below); ktx2_twins.js the plain maps' twins (tools/ktx2_twins.js)
               'site_ground.js',
+              'ground_v2.js',   // WS-216: the ground v2 program's stages (dormant: ?ground=v2s0), spliced by the splat's make()
               'splat_ground.js',   // the splat: the arrays, the GLSL, F8's handle
               'ground_material_cache.js', // opt-in split material/lighting integration
               'rock_ring_core.js', 'rock_ring.js',   // ROCK-STUDY: the island's rock as geometry round the eye (the worker's law, the ring)

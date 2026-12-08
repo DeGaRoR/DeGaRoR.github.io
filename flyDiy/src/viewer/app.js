@@ -4472,7 +4472,7 @@
       // gearSwing (_cage_join.js: per unit the hinge, the axis in the true frame, the angle); each unit's parts - the
       // leg (its stretch rig still writes the suspension in its own frame), the wheel, the castor - move under ONE
       // group per unit, the identity while the gear is down (every vertex where it was), turned about the hinge as the
-      // gear comes up (poseModel: gearPose, off sim.out.gear) and hidden once stowed. No well is cut yet: the stowed
+      // gear comes up (poseModel: gearPose, off sim.out.gear) - and drawn stowed too (WS-226, below). No well is cut yet: the stowed
       // unit lies inside the skin
       if (data.gearSwing && THREE.Group) {
         const units = {};
@@ -5772,15 +5772,13 @@
     // RETRACT-1 / G1: THE GEAR FOLDS - each unit's group turned about its hinge by its CHAIN at the position out.gear
     // (the gear layer's foldPose, replayed: s = (1 - pos) x frac; the wheel's twist about the leg across all of it, then
     // the turns one after the other), each turn conjugated by the capture's map (conjRot, G357); written only when the
-    // position moved (a gear down or up costs nothing a frame); hidden once stowed - unless it retracts partly (frac < 1:
+    // position moved (a gear down or up costs nothing a frame). WS-226 (the user, 6 Dec: "retracted wheels stop drawing. They should
+    // keep drawing even when fully retracted"): ALWAYS DRAWN (no visibility is written here any more) - in its well, the doors shut on it, or a partial fold's wheel in
+    // its inset; it used to be hidden once stowed, from before the wells were cut (the old rule, for the record: unless frac < 1:
     // the wheel stays in sight in its inset)
     if (model.gearMechRig) {
       // RETRACT GM3: every part from the core's gearMechPose at the position, through the capture's map
       const gp = sim && sim.out && typeof sim.out.gear === 'number' ? sim.out.gear : 1, G = model.gearMechRig;
-      const show = U => gp > 0.02 || (U.frac != null && U.frac < 1);
-      for (const U of G.units) U.obj.visible = show(U);
-      const fr = G.units.length ? G.units[0].frac : 1;
-      for (const Q of G.parts) Q.obj.visible = gp > 0.02 || fr < 1;
       if (gp !== G.a) {
         G.a = gp;
         const T = gearMechPose(G.R, gp), Mp = G.Mp, Mi = G.Mi;
@@ -5800,7 +5798,6 @@
     else if (model.gearSwingRig) {
       const gp = sim && sim.out && typeof sim.out.gear === 'number' ? sim.out.gear : 1;
       for (const U of model.gearSwingRig) {
-        U.obj.visible = gp > 0.02 || U.frac < 1;
         if (gp === U.a) continue;
         U.a = gp;
         const s = Math.max(0, Math.min(1, 1 - gp)) * U.frac, nT = U.turns.length;
@@ -11381,7 +11378,8 @@
     // hangars other than the one it is in (71_ playerShedsOpen), and the free, instant move there (71_ playerSendTo)
     sendTargets: n => { if (typeof playerShedsOpen !== 'function') return [];
       const d = playerLoad(), W = playerWhere(d, n);
-      return playerShedsOpen(d).filter(id => !(W.kind === 'in' && W.hangar === id)).map(id => ({ id, base: d.sheds[id].base, main: id === 'HOME' })); },
+      return playerShedsOpen(d).filter(id => !(W.kind === 'in' && W.hangar === id)).map(id => ({ id, base: d.sheds[id].base, main: id === 'HOME',
+        words: typeof playerHangarWord === 'function' ? playerHangarWord(d, id) : null })); },   // (WS-232: the Send-to list's words)
     sendTo: (n, id) => { try { const r = playerSendTo(playerLoad(), n, id, { foots: storeFoots(n) });
       if (r.ok && r.doc !== playerLoad()) { player = r.doc; playerSave(); storeChanged(); }
       return { ok: !!r.ok, why: r.why || '' }; } catch (e) { return { ok: false, why: String((e && e.message) || e) }; } },
@@ -18739,7 +18737,10 @@
     // held (flightBases(world, doc), ruling gp1), and the line becomes a select once two hangars are held - picking one
     // moves the garage there (playerGoTo, instant: the Kerbal switch). The sandbox holds HOME alone: the same line.
     const hangarWords = (b, h, d) => (h === 'HOME' && b.id === 'HOME') ? b.hangar
-      : (d.sheds[h] && d.sheds[h].name) || ('the ' + (((typeof SHELLS === 'object' && SHELLS[d.sheds[h] && d.sheds[h].shell]) || {}).name || 'hangar').toLowerCase() + (h !== b.id ? ' (' + h + ')' : ''));
+      : (d.sheds[h] && d.sheds[h].name) || ('the ' + (((typeof SHELLS === 'object' && SHELLS[d.sheds[h] && d.sheds[h].shell]) || {}).name || 'hangar').toLowerCase() + hangarNth(b, h));
+    // WS-232 (the user 6 Dec): a second hangar at one base was told apart by its plot id ('(HOME.2)'); now by its place in
+    // the base's own list of hangars - ' (the second)', ' (the third)'; the first and a base's only hangar add nothing
+    const hangarNth = (b, h) => { const i = (b.hangars || []).indexOf(h); return i > 0 ? ' (the ' + (['second', 'third', 'fourth', 'fifth'][i - 1] || (i + 1) + 'th') + ')' : ''; };
     const baseRows = {};                 // what each host's base row is (GATE UISMOKE reads it: FLYDIY_ROUTE.baseRow)
     const routeBuild = (host, where) => {
       if (!host) return;
@@ -22743,6 +22744,26 @@
   // `window.innerWidth`, which is what makes that true; and a ResizeObserver
   // drives it, so the render follows the panel's 160 ms fold instead of
   // snapping at the end of it.
+  // WS-243: THE BENCH REPORT DOCKS AT THE TOP OF THE VIEW (bench.js), and the aeroplane is framed in the room left under
+  // it: a VIEW OFFSET (the projection's window - nothing rebuilt, no buffer resized) that shrinks the whole view into the
+  // free band and centres it there, so what was in frame stays in frame. Eased over a few frames, only while the card
+  // opens or closes; 0 clears it (snap: at once, the roll-out). Nothing runs while it stands still.
+  let vtGoal = 0, vtNow = 0, vtRaf = 0;
+  function viewTopApply() {
+    const w = canvas.clientWidth || window.innerWidth, h = canvas.clientHeight || window.innerHeight;
+    const t = Math.max(0, Math.min(vtNow, h * 0.45));
+    if (t < 0.5) { if (camera.view && camera.view.enabled) camera.clearViewOffset(); }
+    else { const s = h / (h - t); camera.setViewOffset(w, h, (w - w * s) / 2, h / 2 - s * (t + (h - t) / 2), w * s, h * s); }
+    if (window.FLYDIY_IDLE) window.FLYDIY_IDLE.wake();
+  }
+  window.GARAGE_VIEW_TOP = (px, snap) => {
+    vtGoal = Math.max(0, +px || 0);
+    if (snap) { if (vtRaf) cancelAnimationFrame(vtRaf); vtRaf = 0; vtNow = vtGoal; viewTopApply(); return; }
+    if (vtRaf) return;
+    const step = () => { vtNow += (vtGoal - vtNow) * 0.22; if (Math.abs(vtGoal - vtNow) < 0.5) vtNow = vtGoal;
+                         viewTopApply(); vtRaf = vtNow !== vtGoal ? requestAnimationFrame(step) : 0; };
+    vtRaf = requestAnimationFrame(step);
+  };
   function resize() {
     if (window.FLYDIY_IDLE) window.FLYDIY_IDLE.wake();   // PHONE-EDIT-PERF: (the phone's divider resizes the canvas, no window resize)
     const w = canvas.clientWidth || window.innerWidth;
@@ -22750,6 +22771,7 @@
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    if (vtNow > 0) viewTopApply();   // WS-243: the report's framing follows the canvas
     // THE PASS SIZES OFF THE DRAWING BUFFER, not off `w`/`h`. On a screen with
     // devicePixelRatio above 1 those two are different numbers, and a target
     // built from the CSS pair would quietly render the whole game at less than

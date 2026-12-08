@@ -249,6 +249,9 @@ var BOOMBOX = (function () {
     refs.engine = A.get('engine') != null ? range(body, 'engine', () => A.get('engine'), v => A.set('engine', v), 2) : null;
     const ctl = el('div', 'bbBtns');
     refs.skip = pill(ctl, 'skip track', () => M.skip(), 'The next track now');
+    // EDITOR-WINS 1c (the user 6 Dec: the top bar's sound button with the radio merged in - on/off, stations, volume): the
+    // whole game's sound off from here, the same door the off branch's 'turn the sound on' reverses
+    pill(ctl, 'sound off', () => { radio.setSound(false); build(); measure(); }, 'Silence the whole game (the radio, the engine, the room)');
     body.appendChild(ctl);
     refs.talk = toggle(body, 'Radio Jolene talk', () => M.talk, on => M.setTalk(on));
     refs.garage = toggle(body, 'music in the garage', () => !!A.get('musicGarage'), on => A.set('musicGarage', on ? 1 : 0));
@@ -344,7 +347,7 @@ var BOOMBOX = (function () {
     const t = e && e.target;
     if (panel && t && panel.contains && panel.contains(t)) return;
     if (t && t.closest && t.closest('#musicCredits')) return;   // the credits screen opened from here
-    if (t && t.closest && t.closest('[data-q="radio"]')) return;   // G3723: the top bar's radio button toggles it itself
+    if (t && t.closest && t.closest('[data-q="sound"]')) return;   // G3723: the top bar's sound button (the radio merged in, EDITOR-WINS 1c) toggles it itself
     // a press ON the radio leaves it to the click that follows (which toggles the panel shut)
     if (t && t === canvasEl && hovered) return;
     close();

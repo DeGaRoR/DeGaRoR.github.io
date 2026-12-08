@@ -1531,7 +1531,7 @@ const PAVE_BAND = { concrete: 4, asphalt: 1.5, gravel: 2.5, dirt: 1.5, sand: 1, 
 // WHAT A `pav` MAY SAY (v1.16's per-entry knobs, mirrored from src/viewer/pavement.js's ENTRY_KNOBS,
 // which GATE PAVEMENT holds equal): the record is validated against these so a misspelt key is an
 // ISSUE and not a silent no-op - `pav: { mark: 'none' }` used to be read, ignored and never reported
-const PAV_KEYS = ['paintAge', 'crackK', 'rubberK', 'laneW', 'wet', 'mossK', 'patchK', 'marks'];
+const PAV_KEYS = ['paintAge', 'crackK', 'rubberK', 'laneW', 'wet', 'mossK', 'patchK', 'rutBand', 'bareSide', 'marks'];   // (WS-113: rutBand, bareSide)
 // THE PARKING STANDS (v1.21, 2026-09-23, the user: "you may also further design a parking area for
 // planes, with clear ground markings"): a material polygon may carry `stands` - a row of aircraft
 // stands painted on it, each a lead-in line with a nose-stop bar across its end, drawn in the
@@ -3173,7 +3173,7 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
     // strip today - makes nothing, so nothing anywhere moves
     if (typeof STRIP_MICRO !== 'undefined' && STRIP_MICRO.on(r.micro)) {
       let grade = 0; for (let a = 0; a <= r.len; a += 3) grade = Math.max(grade, Math.abs(pr.slopeAt(a)));
-      const MM = makeModifier({ id: r.id + ':micro', kind: 'micro', strip: { c: r.c, hdg: r.hdg, len: r.len, wid: r.wid }, micro: r.micro, grade: +grade.toFixed(4) }, F.y0);
+      const MM = makeModifier({ id: r.id + ':micro', kind: 'micro', strip: Object.assign({ c: r.c, hdg: r.hdg, len: r.len, wid: r.wid }, r.pav && +r.pav.rutBand > 0 ? { rutBand: +r.pav.rutBand } : {}), micro: r.micro, grade: +grade.toFixed(4) }, F.y0);
       // (SNOW-MUD LADDER: a weather look's code rides along - its worn relief is scaled by its rung on the composed ground, wearDelta)
       if (MM) { microMods.push(MM); const L = RUNWAY_LOOKS[r.look]; microStrips.push({ id: r.id, f: MM.field, wx: L && L.wx ? +L.surface : 0 }); }
     }
@@ -4862,6 +4862,11 @@ function issues(rec0) {
   const fl = rec.layers.terrain.filter(e => e.kind === 'flatten' && e.poly && polySimple(e.poly));
   for (let i = 0; i < fl.length; i++) for (let j = 0; j < i; j++) {
     const a = fl[i], b = fl[j];
+    // MAPREDS (6 Dec): only two levels of ONE kind compare here - a relative level is over the frame's y0, which only a world
+    // knows (frameOf). The user's AFB 30 area a44 (relative 674.88) overlaps Skyline's tw_t_platform (absolute 708.7): with
+    // y0 33.819 both are 708.70 m, the ground reads 708.70 there, and the raw levels read "different" (GATE PARKED 7,
+    // PREMISES, STAGES). A relative x absolute pair is held in checks(), where the world gives y0 (below)
+    if (!!a.abs !== !!b.abs) continue;
     if (Math.abs((+a.level || 0) - (+b.level || 0)) < 0.01) continue;
     if (polysOverlap(a.poly, b.poly)) out.push('terrain ' + a.id + ' and ' + b.id + ': two flattens at different levels overlap');
   }
@@ -4994,6 +4999,16 @@ function checks(rec0, world, opts) {
     }
   }
   put(flatOk, flats ? 'every flatten flat to 1 cm over its body (' + flats + ')' : 'no flatten yet');
+  // MAPREDS (6 Dec): a relative and an absolute flatten that overlap compare HERE, at the heights they mean (issues() holds
+  // the pairs of one kind; it has no world for the frame's y0)
+  { const fl = rec.layers.terrain.filter(e => e.kind === 'flatten' && e.poly && polySimple(e.poly)), tgt = m => (m.abs ? 0 : F.y0) + (+m.level || 0);
+    let clash = null;
+    for (let i = 0; i < fl.length && !clash; i++) for (let j = 0; j < i && !clash; j++) {
+      const a = fl[i], b = fl[j];
+      if (!!a.abs === !!b.abs || Math.abs(tgt(a) - tgt(b)) < 0.01) continue;
+      if (polysOverlap(a.poly, b.poly)) clash = a.id + ' (' + tgt(a).toFixed(2) + ' m) and ' + b.id + ' (' + tgt(b).toFixed(2) + ' m)';
+    }
+    put(!clash, clash ? 'terrain ' + clash + ': a relative and an absolute flatten at different heights overlap' : 'no relative and absolute flattens at different heights overlap'); }
   let slopeMax = 0;
   const ex = O.extent, span = Math.max(1, ex.x1 - ex.x0, ex.z1 - ex.z0);
   if (O.n) for (let k = 0; k < 400; k++) {

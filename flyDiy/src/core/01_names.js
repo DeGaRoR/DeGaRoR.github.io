@@ -78,3 +78,14 @@ function fieldName(id, recName) {
   const F = GAME_NAMES.fields;
   return (id && Object.prototype.hasOwnProperty.call(F, id)) ? F[id] : (recName || id);
 }
+// WS-232 (the user 6 Dec: "none should remain unnamed"): THE WORDS A SCREEN SHOWS FOR A FIELD ID IT HOLDS - a logbook
+// row's from / to, a fleet place, a storage line, a route's ends. The stored data keeps its ids (saves, logs, routes);
+// only the text builders read through here: the world's own aerodrome's name when a world is handed (`world`: any
+// { aerodromes }; an island's already went through fieldName - 27_premises runwayAerodrome - and a procedural strip keeps
+// its own), else the table's, else the id. GATE NAMES (5) holds that no screen prints an id
+function placeWord(id, world) {
+  if (id == null || id === '') return '?';
+  const L = world && Array.isArray(world.aerodromes) ? world.aerodromes : null;
+  const a = L ? L.find(q => q && q.id === id) : null;
+  return (a && a.name) || fieldName(id, null);
+}

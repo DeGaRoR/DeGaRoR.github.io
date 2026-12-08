@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 // GATE BOOMBOX (G1713, SND-BOOMBOX) - the shed's radio, in node (no browser, no Web Audio):
 //   BB_QUICK  editor.js's QUICK table, read and run in a vm over recording AUDIO / AUDIO_MUSIC stand-ins and the real
-//             boombox.js: `sound` drives AUDIO.enable both ways and shows the state (a struck speaker off; ?audio=0
-//             greyed and said); `radio` turns the music on when there was none (the sound first, music in the garage
-//             on - OFF by default), else steps the station (stepStation(1)); after 'off' it plays the last station; its
-//             second action (right-click / hold) is setStation('off'); the bar listens to AUDIO's events.
+//             boombox.js: `sound` (EDITOR-WINS 1c: the radio merged in, no `radio` button) opens the boombox's card under
+//             it (BOOMBOX.openAt: on/off, stations, volumes), a second click closes it, with no card the click is the
+//             switch; its second action (right-click / hold) drives AUDIO.enable both ways; it shows the state (a struck
+//             speaker off, a note while the radio plays; ?audio=0 greyed and said); the radio's own doors (radio.next /
+//             listen): the music on when there was none (the sound first, music in the garage on - OFF by default),
+//             else the next station (stepStation(1)); after 'off' the last station; the bar listens to AUDIO's events.
 //   BB_HIT    boombox.js's pick on vendor THREE: the oriented box (PROP_REG's bb) struck along a camera ray; an
 //             aeroplane hit NEARER keeps the click, one behind it does not; a hidden kit is not struck; a vertical ray
 //             inside the world AABB but outside the rotated box misses. hangar.js's mobileProp resolves 'prop:boombox'
@@ -123,62 +125,77 @@ function checkQuick(S) {
     const A = fakeAudio(o.a, store), M = fakeMusic(o.m);
     const pg = bbPage(S, { A, M, search: o.search, store });
     const Q = quickOf(S, pg), q = k => Q.find(x => x.k === k);
-    if (!q('sound') || !q('radio')) { F.push('the quick bar has no `sound` / `radio` entry'); return; }
+    if (!q('sound')) { F.push('the quick bar has no `sound` entry'); return; }
+    if (q('radio')) { F.push('the quick bar has a `radio` button again (EDITOR-WINS 1c: the radio is merged into `sound`)'); return; }
     fn(q, A, M, pg);
   };
-  for (const k of ['sound', 'radio']) run({}, q => { const e = q(k); if (e.row || typeof e.state !== 'string' || !(e.why && e.why.length >= 20)) F.push('`' + k + '` neither names a row nor declares its state and why'); });
-  // sound: on -> off, off -> on, the icon is the state
-  run({ a: { state: 'running' } }, (q, A) => {
-    const v = q('sound').view();
+  run({}, q => { const e = q('sound'); if (e.row || typeof e.state !== 'string' || !(e.why && e.why.length >= 20)) F.push('`sound` neither names a row nor declares its state and why'); });
+  // sound, the click: the boombox's card under the button (on/off, stations, volumes), not a switch; open, a click closes it
+  run({ a: { state: 'running' } }, (q, A, M, pg) => {
+    const v = q('sound').view(), B = pg.BOOMBOX;
     if (!v.on || v.off) F.push('sound running: the button does not read on');
     if (v.icon.indexOf('a3.6 3.6') < 0) F.push('sound on: no waves in the icon');
-    q('sound').act();
-    if (!did(A.calls, 'enable', false)) F.push('sound on, pressed: AUDIO.enable(false) not called');
+    let at = null; B.openAt = btn => { at = btn; return true; };
+    const btn = { b: 1 }; q('sound').act(btn);
+    if (at !== btn) F.push('sound pressed: the boombox card is not opened under the button (BOOMBOX.openAt)');
+    if (A.calls.some(c => c[0] === 'enable')) F.push('sound pressed with a card to open: the sound switched instead');
+    let closed = 0; Object.defineProperty(B, 'isOpen', { get: () => true, configurable: true }); B.close = () => { closed++; };
+    at = null; q('sound').act(btn);
+    if (!closed || at) F.push('sound pressed with the card open: the card does not close');
+    if (typeof q('sound').alt !== 'function') { F.push('sound: no second action'); return; }
+    q('sound').alt();
+    if (!did(A.calls, 'enable', false)) F.push('sound on, held: AUDIO.enable(false) not called');
+  });
+  run({ a: { state: 'running' } }, (q, A, M, pg) => {
+    pg.BOOMBOX.openAt = () => false;   // (no card to open: no page)
+    q('sound').act({});
+    if (!did(A.calls, 'enable', false)) F.push('sound on, pressed with no card to open: AUDIO.enable(false) not called');
   });
   run({ a: { state: 'off' } }, (q, A) => {
     const v = q('sound').view();
     if (v.on || v.icon.indexOf('M2.4 2.6l13.2 12.8') < 0) F.push('sound off: the speaker is not struck through');
-    q('sound').act();
-    if (!did(A.calls, 'enable', true)) F.push('sound off, pressed: AUDIO.enable(true) not called');
+    if (typeof q('sound').alt === 'function') q('sound').alt();
+    if (!did(A.calls, 'enable', true)) F.push('sound off, held: AUDIO.enable(true) not called');
   });
   run({ a: { enabled: false, state: 'off', q0: true }, search: '?audio=0' }, q => {
     const v = q('sound').view();
     if (!v.off || v.on || !/\?audio=0/.test(v.title)) F.push('?audio=0: the sound button is not greyed with its reason (' + v.title + ')');
   });
   run({ a: { enabled: false, state: 'off' }, store: { 'flydiy.audio': '0' } }, (q, A, M, pg) => {
-    q('sound').act();
-    if (pg.store['flydiy.audio'] !== '1') F.push('the stub, pressed: the sound is not switched on for the next load');
+    if (typeof q('sound').alt === 'function') q('sound').alt();
+    if (pg.store['flydiy.audio'] !== '1') F.push('the stub, held: the sound is not switched on for the next load');
     if (!/next page load/.test(q('sound').view().title)) F.push('the stub switched on: the title does not say the next load');
   });
-  // radio: the music on when none (musicGarage), else the next station
-  run({ a: { mg: 0 }, m: { station: 'roots' } }, (q, A, M) => {
-    if (q('radio').view().on) F.push('radio: on with music in the garage off');
-    q('radio').act();
-    if (!did(A.calls, 'set', 'musicGarage', 1)) F.push('radio pressed with music in the garage off: musicGarage not turned on');
-    if (did(M.calls, 'stepStation', 1)) F.push('radio pressed with no music: it stepped instead of playing the station');
+  // the radio playing: the sound button says so (its title and a note in the icon)
+  run({ a: { mg: 1 }, m: { station: 'jazz' } }, q => {
+    const v = q('sound').view();
+    if (!/radio playing/.test(v.title) || v.icon.indexOf('<circle') < 0) F.push('the radio playing: the sound button does not say so (' + v.title + ')');
   });
-  run({ a: { mg: 1 }, m: { station: 'jazz' } }, (q, A, M) => {
-    const v = q('radio').view();
-    if (!v.on || v.title.indexOf('L:jazz') < 0) F.push('radio playing: not on, or the title has no station (' + v.title + ')');
-    q('radio').act();
-    if (!did(M.calls, 'stepStation', 1)) F.push('radio playing, pressed: stepStation(1) not called');
-    if (did(A.calls, 'enable', true)) F.push('radio playing, pressed: the sound switched again');
+  run({ a: { mg: 0 }, m: { station: 'jazz' } }, q => {
+    if (/radio playing/.test(q('sound').view().title)) F.push('no music in the garage: the sound button says the radio plays');
   });
-  run({ a: { mg: 1, state: 'off' }, m: { station: 'jazz' } }, (q, A, M) => {
-    q('radio').act();
+  // the radio's own doors (BOOMBOX.radio): next = the music on when none, else the next station; listen = a station
+  run({ a: { mg: 0 }, m: { station: 'roots' } }, (q, A, M, pg) => {
+    const R = pg.BOOMBOX.radio;
+    if (R.playing()) F.push('radio: playing with music in the garage off');
+    R.next();
+    if (!did(A.calls, 'set', 'musicGarage', 1)) F.push('radio.next with music in the garage off: musicGarage not turned on');
+    if (did(M.calls, 'stepStation', 1)) F.push('radio.next with no music: it stepped instead of playing the station');
+  });
+  run({ a: { mg: 1 }, m: { station: 'jazz' } }, (q, A, M, pg) => {
+    pg.BOOMBOX.radio.next();
+    if (!did(M.calls, 'stepStation', 1)) F.push('radio.next while playing: stepStation(1) not called');
+    if (did(A.calls, 'enable', true)) F.push('radio.next while playing: the sound switched again');
+  });
+  run({ a: { mg: 1, state: 'off' }, m: { station: 'jazz' } }, (q, A, M, pg) => {
+    pg.BOOMBOX.radio.listen('jazz');
     const e = idx(A.calls, 'enable');
-    if (e < 0 || !A.calls[e][1]) F.push('radio pressed with the sound off: AUDIO.enable(true) not called');
-    if (did(M.calls, 'stepStation', 1)) F.push('radio pressed with the sound off: it stepped instead of playing');
+    if (e < 0 || !A.calls[e][1]) F.push('a station asked for with the sound off: AUDIO.enable(true) not called');
+    if (did(M.calls, 'stepStation', 1)) F.push('a station asked for with the sound off: it stepped instead of playing');
   });
-  run({ a: { mg: 1 }, m: { station: 'off', last: 'blues' } }, (q, A, M) => {
-    if (q('radio').view().title.indexOf('L:blues') < 0) F.push('radio off: the title does not name the station it would play');
-    q('radio').act();
-    if (!did(M.calls, 'setStation', 'blues')) F.push('radio off, pressed: the last station not played');
-  });
-  run({ a: { mg: 1 }, m: { station: 'jazz' } }, (q, A, M) => {
-    if (typeof q('radio').alt !== 'function') { F.push('radio: no second action'); return; }
-    q('radio').alt();
-    if (!did(M.calls, 'setStation', 'off')) F.push('radio\'s second action: setStation(\'off\') not called');
+  run({ a: { mg: 1 }, m: { station: 'off', last: 'blues' } }, (q, A, M, pg) => {
+    pg.BOOMBOX.radio.next();
+    if (!did(M.calls, 'setStation', 'blues')) F.push('radio.next after off: the last station not played');
   });
   // the bar's wiring: the second action bound, the repaint on AUDIO's events
   if (!/b\.oncontextmenu = e => \{ e\.preventDefault\(\); alt\(\); \};/.test(S.editor)) F.push('buildQuick: no right-click for the second action');
@@ -293,6 +310,20 @@ function checkPanel(S) {
   };
   const q = (doc, sel) => doc.querySelectorAll(sel);
   const ev = (pg, type, init) => new pg.__D.Event(type, Object.assign({ bubbles: true }, init || {}));
+  // EDITOR-WINS 1c: the top bar's sound button opens this card, so the card switches the whole sound off too
+  {
+    const { pg, A, doc, canvas, obj, B } = mk({ a: { mg: 1 }, m: { station: 'jazz' } });
+    B.open(obj, canvas);
+    const off = [...q(doc, '#bbPanel button.pill')].find(b => b.textContent === 'sound off');
+    if (!off) F.push('the card has no `sound off` (the top bar\'s sound button opens this card: on/off, stations, volume)');
+    else {
+      off.click();
+      if (!did(A.calls, 'enable', false)) F.push('the card\'s `sound off` does not switch the sound off (AUDIO.enable(false))');
+      const on = [...q(doc, '#bbPanel button.pill')].find(b => b.textContent === 'turn the sound on');
+      if (!on) F.push('the card\'s `sound off`: the card is not rebuilt as the sound-off line and its switch');
+    }
+    B.close();
+  }
   // the full panel
   {
     const { pg, A, M, MY, doc, canvas, obj, B } = mk({ a: { mg: 0 }, m: { station: 'roots' } });
@@ -621,11 +652,15 @@ function checkPan(S) {
 const CHECKS = { BB_QUICK: checkQuick, BB_HIT: checkHit, BB_PANEL: checkPanel, BB_MINE: checkMine, BB_PAN: checkPan };
 const MUT = [
   ['sound pressed keeps its state', 'editor', 'if (B) B.radio.setSound(!on); else A.enable(!on);', 'if (B) B.radio.setSound(on); else A.enable(on);', 'BB_QUICK'],
-  ['the sound icon not struck', 'editor', ": '<path d=\"' + QI.spk + '\"/><path d=\"M2.4 2.6l13.2 12.8\"/>' };", ": '<path d=\"' + QI.spk + '\"/>' };", 'BB_QUICK'],
+  ['the sound icon not struck', 'editor', ": '<path d=\"' + QI.spk + '\"/><path d=\"M2.4 2.6l13.2 12.8\"/>') +", ": '<path d=\"' + QI.spk + '\"/>') +", 'BB_QUICK'],
   ['the radio leaves the garage music off', 'boombox', "        A.set('musicGarage', 1);\n", '', 'BB_QUICK'],
   ['the radio always steps', 'boombox', '      if (!radio.playing()) return radio.listen();\n', '', 'BB_QUICK'],
   ['the radio never sounds', 'boombox', '      if (!radio.soundOn()) radio.setSound(true);\n', '', 'BB_QUICK'],
-  ['no second action', 'editor', "      alt: () => { const B = window.BOOMBOX; if (B) B.radio.off(); } },", '      },', 'BB_QUICK'],
+  ['no second action', 'editor', "        this.alt();   // (no card: the sound on / off, the one switch below)\n      },\n      alt: () => {", "        this.alt();   // (no card: the sound on / off, the one switch below)\n      },\n      alt0: () => {", 'BB_QUICK'],
+  ['the sound button switches instead of opening the card', 'editor', 'if (B.openAt(btn)) return; }', 'B.openAt(btn); }', 'BB_QUICK'],
+  ['the sound button never closes the card', 'editor', '        if (B && B.isOpen) { B.close(); return; }\n        if (B && B.openAt)', '        if (B && B.openAt)', 'BB_QUICK'],
+  ['the radio button back on the bar', 'editor', "    // (G3723's RADIO button: merged into SOUND", "    { k: 'radio', state: 'x', why: 'xxxxxxxxxxxxxxxxxxxxxxxx', view: () => ({}), act: () => {} },\n    // (G3723's RADIO button: merged into SOUND", 'BB_QUICK'],
+  ['the card has no sound off', 'boombox', "    pill(ctl, 'sound off',", "    if (0) pill(ctl, 'sound off',", 'BB_PANEL'],
   ['the radio back on to lo-fi', 'boombox', "else if (M.station === 'off') M.setStation(M.lastStation || 'roots');", "else if (M.station === 'off') M.setStation('lofi');", 'BB_QUICK'],
   ['no station event', 'music', '    tell();   // G1712: the bar and the boombox repaint\n', '', 'BB_QUICK'],
   ['the radio steals the aeroplane\'s click', 'boombox', '    return d < pd;', '    return true;', 'BB_HIT'],

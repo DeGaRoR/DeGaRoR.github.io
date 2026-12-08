@@ -988,17 +988,39 @@ if (SELFTEST) {
     // beside a lake is the lake's - it read 13 m over Airport Road. The island's
     // sea level is 0 (20_world.js ~:520), so that is what "over the water" means.
     // A pier is allowed to START on the beach; what must be wet is its FAR END.
+    // (REDS 8 Dec, * World · piers: A LAKE IS WATER TOO. The user's AFB (30) save, merged by SCENERY-SHIP-30 705591966,
+    //  put the seaplane float s63 on the lake at 6154,-5538 - its bed carved to 56.22, the lake's level 59.22: 3 m of water
+    //  under its far end, and the sea's rule read it dry. So the far end may stand in a lake: under the level waterH gives
+    //  THERE, with the sea's own tolerance (+0.05). The sea's rule is unchanged. A lake level waterH hands to a bank above
+    //  it stays dry (Airport Road's 13 m), and row 14e2 below holds that: the same float moved onto the dry ground beside
+    //  that lake is still red.)
+    const wetAt = (x, z) => {
+      const t = O.terrainAt(x, z);
+      if (t <= 0.05) return true;                                               // the sea
+      const wl = IW.waterH ? IW.waterH(x, z) : -Infinity;
+      return isFinite(wl) && wl > 0.05 && t <= wl + 0.05;                       // a lake: its own water over its bed
+    };
     const dry = [];
     for (const r of marine) {
       if (String(r.key).indexOf('breakwater') >= 0) continue;   // a mole IS raised ground
       const L = (r.size && r.size.L) || 0;
       const far = r.toWorld(L / 2 - 2, 0);
-      if (!(O.terrainAt(far[0], far[1]) <= 0.05)) dry.push(r.key + ' @' + far.map(v => v.toFixed(0)));
+      if (!wetAt(far[0], far[1])) dry.push(r.key + ' @' + far.map(v => v.toFixed(0)));
+    }
+    // 14e2 THE CONTROL: s63's far end is in the lake; the same float set down on the dry ground beside that lake - its far
+    // end 10 m inland of its shore end, along its own line - reads dry
+    {
+      const s63 = marine.find(r => String(r.key) === 'marine/seaplane float' && Math.hypot(r.toWorld(0, 0)[0] - 6153.7, r.toWorld(0, 0)[1] + 5538) < 5);
+      const L = s63 && s63.size && s63.size.L || 0, fa = s63 && s63.toWorld(L / 2 - 2, 0), on = s63 && s63.toWorld(-L / 2 - 10, 0);
+      check(!!s63 && wetAt(fa[0], fa[1]) && !wetAt(on[0], on[1]), '14e2 a lake float is wet, the same float on the bank beside it is dry',
+            s63 ? 'far ' + fa.map(v => v.toFixed(0)) + ' wet ' + wetAt(fa[0], fa[1]) + ', bank ' + on.map(v => v.toFixed(0)) + ' wet ' + wetAt(on[0], on[1]) + ' (ground ' + (+O.terrainAt(on[0], on[1])).toFixed(2) + ')' : 's63 not placed');
     }
     // (G3014, A0 + the user's default 12 Oct: two of the user's rev 26 placements stand dry AS DRAWN - kept, and flagged for the
     //  user to move in the editor; any other dry pier, float or wharf is still red)
     // (JOLENE-FOLD 25 Oct: the user's AFB (19) seaplane float s37 likewise, its far end on the shore as drawn - A0's rule, flagged)
-    const DRY_OK = ['marine/net pens @69,-10640', 'marine/wharf deck, small @-1452,-8371', 'marine/seaplane float @2210,-17381'];
+    // (REDS 8 Dec: the net pens @69,-10640 and s37 @2210,-17381 are not dry - each stands in a lake, 3 m of water over a
+    //  carved bed (53.72 under 56.72, 100.14 under 103.14): the row was blind to lakes. Off the list, so they are held now.)
+    const DRY_OK = ['marine/wharf deck, small @-1452,-8371'];
     const dryNew = dry.filter(d => DRY_OK.indexOf(d) < 0), dryUser = dry.filter(d => DRY_OK.indexOf(d) >= 0);
     if (dryUser.length) console.log('     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): ' + dryUser.join(' | '));
     check(dryNew.length === 0, '14e a pier, a float and a wharf reaches the water', dryNew.slice(0, 5).join(', '));

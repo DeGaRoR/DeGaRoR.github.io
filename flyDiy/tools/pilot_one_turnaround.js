@@ -35,7 +35,10 @@ function turnaround(b) {
     if (ap.phase !== last) { R.phases.push(t.toFixed(1) + ' ' + ap.phase); last = ap.phase; }
     if (R.tRoll == null) {
       R.maxX = Math.max(R.maxX, Math.abs(cr)); R.beyond = Math.max(R.beyond, Math.abs(al) - a.len / 2);
-      if (W.surface(cg[0], cg[2]) !== a.surface || Math.abs(al) > a.len / 2) R.offSurf += 1 / 60;
+      // (REDS 8 Dec: a weather strip's code (20-22, 07f GROUND_WX - nv_strip is GRASS_WX 21 since SCENERY-SHIP-30) is compared
+      // as the world resolves it: W.surface answers the day's rung, so the raw code never matched and every step read "off")
+      const own = typeof W.surfaceNow === 'function' ? W.surfaceNow(a.surface) : a.surface;
+      if (W.surface(cg[0], cg[2]) !== own || Math.abs(al) > a.len / 2) R.offSurf += 1 / 60;
     }
     if (process.env.DBG && i % 30 === 0) { const [xA] = sim.axes(), v = sim.cgVel(); console.log(t.toFixed(1), ap.phase, 'al', al.toFixed(1), 'cr', cr.toFixed(1), 'Vg', Math.hypot(v[0], v[2]).toFixed(2), 'hdg', (Math.atan2(-xA[2], -xA[0]) * 57.3).toFixed(0), 'thr', sim.ctl.thr.toFixed(2), 'dr', sim.ctl.dr.toFixed(2), 'brk', sim.ctl.brake.toFixed(2), 'brkD', (sim.ctl.brakeD || 0).toFixed(2)); }
     if (ap.phase === 'ROLL' && R.tRoll == null) R.tRoll = t;

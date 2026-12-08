@@ -8,21 +8,23 @@
 //
 // A. THE PART: on every validated build with the default pod, 61_gen_frame's damage table has the group `pod:mount`
 //    (anchor the body, joint 'mount') whose breaking members are exactly the pod's 16 hangers (parts.podFrame.hangers),
-//    the 6 braces inside the part; no generator issue; the hangers 4130 steel sized by GEN_POD's rule (the full pod's 9 g
-//    forward or the gross bearing at bearG g, the larger), the braces E-glass. No pod: no `pod` group, no DMG.pod, the
-//    integrity record's keys as they were.
+//    the 6 braces inside the part; no generator issue; the hangers 4130 steel sized by GEN_POD's law, re-derived here
+//    (WS-225): the larger of the full pod's 9 g forward (23.561) and the GEAR-UP LANDING - the aeroplane at 23.473(d)'s
+//    10 ft/s cap, lift 2/3 W (23.473(e)), its energy into the hangers' own spring (each its k and its lean), the worst
+//    hanger at 23.303's ultimate 1.5; the braces E-glass. No pod: no `pod` group, no DMG.pod, the integrity record's
+//    keys as they were.
 // B. THE BELLY LANDING (the metal Cessna, the user's; damage on; flat turf at sea level, the touchdown speed 1.1 x a
 //    stall on the probe's CLmax 1.9; GEAR UP: the wheels' contact radii pulled 0.6 m into the wells - the stand-in for a
 //    retracted or collapsed gear, which the generator does not model): on the wheels at 1.5 m/s the pod is never
-//    touched; gear up at 1.5 m/s it is CRUSHED (members set, the group holding) and its freight AT RISK; gear up at
-//    5 m/s it is CRUSHED, its hangers folded and held by their tethers (G4103 - the Jodel tears its pod off) - in the integrity
-//    record's words (sim.damage().structural: damaged, why = the pod's own, not "the landing gear broke"). The Jodel
-//    gear up at 1.5 m/s: torn off (its light gross sizes light fittings - reported). Twice the same verdict to the bit.
-//    RE-PINNED 17 Nov 2026 (Deform, train L40f; A0: the reason in the gate file): the hard row 3 -> 5 m/s. ENGINE-LUMP
-//    (train L40a, merge 154c03927: 835efe122 the crankcase a lump damped along its members in a crash, abbffb87b the nose's
-//    push on its CG) moved it - the bisect over L40a: gen-brakes 3c4865e3d passes, engine-lump fails. The metal Cessna's
-//    pod now breaks 5 of its 16 hangers at 3 and 3.5 m/s (one short of the third that lets the group go), torn off at 4,
-//    5 and 6 m/s (4.5 crushed: 4 is at the edge) - 5 m/s is the first sink clear of it
+//    touched; gear up at 1.5 m/s, at the limit sink (3.05 m/s) and at the ultimate's (1.5 x it) the fittings HOLD, the
+//    shell scuffed or ground, nothing set at the limit sink, the freight safe; the Jodel at the limit sink holds too (the
+//    same law on its own gross); a CARGO-ONLY pod (fittings for 9 g forward alone) tears off gear up at 1.5 m/s, its
+//    freight lost - in the integrity record's words (sim.damage().structural: the pod's own, never "the landing gear
+//    broke"). Twice the same verdict to the bit.
+//    RE-DERIVED 7 Dec 2026 (* Deform, WS-225; USER 7 Dec via A0: "we're only talking about our internal reference. Do
+//    something realistic, adjust the gate, get rid of the random numbers"): the calibrated bearG 8.25 g (G3463 / G3468,
+//    re-pinned 3 -> 5 m/s on 17 Nov after ENGINE-LUMP) took the 16 hangers as vertical; WS-122's stiffer frame tore the
+//    pod off at 3.0-3.05 m/s. The law gives the metal Cessna 86.9 mm2 (was 11.9), the Jodel 49.9 (was 5.3).
 // C. THE SCRAPE: the record is the solver's own contact (each node's slid metres, the friction's work, its peak load);
 //    the wear is work / (eAbr x the node's patch); the tiers' thresholds; a node never touched reads 0.
 // D. THE FREIGHT: an item packed in the pod (76_ freightCardPod / freightPack) rides the pod's four nodes by lever (the
@@ -40,6 +42,10 @@ function belly(C, L, LB, key, o) {
   const spec = clone(LB.loadValidated(key).spec); if (o.pod !== false) spec.pod = { on: 1 };
   const d0 = C.buildGen(spec);
   const def = Object.assign({}, d0, { params: Object.assign({}, d0.params, { damage: true }), nodes: d0.nodes.map(n => Object.assign({}, n)) });
+  // o.cargo: a CARGO-ONLY pod - its fittings sized for 23.561's 9 g forward alone, not for a gear-up landing (WS-225)
+  if (o.cargo && d0.parts.podFrame) { const R = d0.parts.pod, GP = C.GEN_POD, CR = C.GEN_CRASH;
+    const a = GP.mountG * 9.81 * (R.shellKg + R.maxKg) * GP.mountShare / (1.15 * CR[GP.mountMat].tu);
+    def.beams = d0.beams.map(b => Object.assign({}, b)); for (const h of d0.parts.podFrame.hangers) def.beams[h].A = a; }
   if (o.up) for (const i of d0.refs.mains.concat(d0.refs.tw != null && d0.refs.tw >= 0 ? [d0.refs.tw] : [])) def.nodes[i].r = -0.6;
   const { W, strip } = L.flatWorld(0);
   const sim = C.makeSim(def, W); sim.reset(0); C.placeAtAerodrome(sim, Object.assign({}, strip, { elev: 0, spawnElev: 0 }));
@@ -74,38 +80,55 @@ function runChecks(C, quiet) {
     ok(F.braces.every(b => d.beams[b].grp < 0 && d.beams[b].seam === null), k + ': the 6 braces inside the part, no joint');
     ok(F.hangers.every(b => d.beams[b].seam === 'fitting'), k + ': every hanger a fitting');
     ok(!d.parts.dmg.issues.length, k + ': no generator issue in the damage table (' + d.parts.dmg.issues.join('; ') + ')');
-    const gross = F.bearKg;
-    const hA = Math.max(GP.mountG * 9.81 * (R.shellKg + R.maxKg) * GP.mountShare / (1.15 * CR[GP.mountMat].tu), GP.bearG * 9.81 * gross / 16 / CR[GP.mountMat].cy);
-    ok(F.hangers.every(b => d.beams[b].mat === GP.mountMat && Math.abs(d.beams[b].A / hA - 1) < 0.02), k + ': the hangers 4130 at ' + (hA * 1e6).toFixed(1) + ' mm2 (the larger of the 9 g forward and the ' + GP.bearG + ' g bearing of ' + gross.toFixed(0) + ' kg)');
+    // WS-225: the section re-derived here from the law (60d_gen_pod GEN_POD): the gear-up landing at 23.473(d)'s 10 ft/s
+    // cap, lift 2/3 W (23.473(e)), the energy into the hangers' own spring (each its k and its vertical direction cosine),
+    // the most loaded hanger at 23.303's ultimate 1.5 - or the full pod's 9 g forward, the larger
+    const gross = F.bearKg, cyOf = h => { const b = d.beams[h], pa = d.nodes[b.a].p, pb = d.nodes[b.b].p;
+      return Math.abs(pb[1] - pa[1]) / Math.hypot(pb[0] - pa[0], pb[1] - pa[1], pb[2] - pa[2]); };
+    const Kv = F.hangers.reduce((s, h) => s + d.beams[h].k * cyOf(h) ** 2, 0);
+    const Fv = gross * 9.81 * (1 - 2 / 3) + 10 * 0.3048 * Math.sqrt(Kv * gross);
+    const Nmax = Math.max(...F.hangers.map(h => Fv * d.beams[h].k * cyOf(h) / Kv));
+    const hFwd = GP.mountG * 9.81 * (R.shellKg + R.maxKg) * GP.mountShare / (1.15 * CR[GP.mountMat].tu), hBear = 1.5 * Nmax / CR[GP.mountMat].cy, hA = Math.max(hFwd, hBear);
+    ok(GP.bearSink === 10 * 0.3048 && GP.bearLift === 2 / 3 && GP.bearUlt === 1.5, k + ': the pod\'s landing case is FAR 23\'s: 10 ft/s, lift 2/3 W, ultimate 1.5');
+    ok(F.hangers.every(b => d.beams[b].mat === GP.mountMat && Math.abs(d.beams[b].A / hA - 1) < 0.02), k + ': the hangers 4130 at ' + (hA * 1e6).toFixed(1) + ' mm2 (the ' + (hBear >= hFwd ? 'gear-up landing: ' + (Fv / 1e3).toFixed(1) + ' kN = ' + (Fv / (gross * 9.81)).toFixed(2) + ' g limit on ' + gross.toFixed(0) + ' kg into Kv ' + (Kv / 1e3).toFixed(0) + ' kN/m, the worst hanger ' + (Nmax / 1e3).toFixed(2) + ' kN' : '9 g forward, the full pod') + ')');
     ok(F.braces.every(b => d.beams[b].mat === GP.shellMat && d.beams[b].A > 0), k + ': the braces E-glass');
   }
 
   // ===== B. THE BELLY LANDING =====
   const rDown = belly(C, L, LB, 'metal', { sink: 1.5, up: false });
+  const GPB = C.GEN_POD, VL = GPB.bearSink, VU = GPB.bearSink * GPB.bearUlt;   // (23.473's limit sink; the ultimate's: the load goes as the sink)
   const rUp15 = belly(C, L, LB, 'metal', { sink: 1.5, up: true });
-  const rUp30 = belly(C, L, LB, 'metal', { sink: 5.0, up: true });
-  const rUp30b = belly(C, L, LB, 'metal', { sink: 5.0, up: true });
-  const rJ = belly(C, L, LB, 'jodel', { sink: 1.5, up: true });
+  const rUp30 = belly(C, L, LB, 'metal', { sink: VL, up: true });
+  const rUp30b = belly(C, L, LB, 'metal', { sink: VL, up: true });
+  const rUlt = belly(C, L, LB, 'metal', { sink: VU, up: true });
+  const rJ = belly(C, L, LB, 'jodel', { sink: VL, up: true });
+  const rCargo = belly(C, L, LB, 'metal', { sink: 1.5, up: true, cargo: true });
   const rNone = belly(C, L, LB, 'metal', { sink: 1.5, up: true, pod: false });
   const fmt = (lab, r) => lab + ': ' + r.P.state + ', freight ' + r.P.freight + ' - slid ' + Math.max(...r.P.slide).toFixed(1) + ' m, worn ' + (r.P.wornMax * 1000).toFixed(2) + ' mm, members set ' + r.P.members.set + ' / broken ' + r.P.members.broken + ' of ' + r.P.members.of + ', groups [' + r.D.groups.map(g => g.key).join(', ') + '], peak loads ' + Array.from(r.D.pod.fnPeak).map(v => (v / 1000).toFixed(1)).join(' / ') + ' kN; structural: ' + (r.S.damaged ? 'DAMAGED - ' + r.S.why : 'whole');
+  const v2 = v => v.toFixed(2);
   rep('-- belly landings, damage on (touchdown ' + rUp15.fwd.toFixed(1) + ' m/s on turf) --');
   rep(fmt('metal Cessna on its wheels, 1.5 m/s', rDown));
   rep(fmt('metal Cessna gear up, 1.5 m/s', rUp15));
-  rep(fmt('metal Cessna gear up, 5.0 m/s', rUp30));
-  rep(fmt('the Jodel gear up, 1.5 m/s', rJ));
+  rep(fmt('metal Cessna gear up, ' + v2(VL) + ' m/s (the limit sink)', rUp30));
+  rep(fmt('metal Cessna gear up, ' + v2(VU) + ' m/s (the ultimate)', rUlt));
+  rep(fmt('the Jodel gear up, ' + v2(VL) + ' m/s', rJ));
+  rep(fmt('metal Cessna, a CARGO-ONLY pod (fittings for 9 g forward alone), gear up, 1.5 m/s', rCargo));
   ok(rDown.P.state === 'clean' && !rDown.P.touched && !rDown.S.damaged, 'on its wheels at 1.5 m/s: the pod never touched, the aeroplane whole');
-  ok(rUp15.P.state === 'crushed' && rUp15.P.freight === 'at risk' && !rUp15.P.torn && rUp15.P.members.set > 0, 'gear up at 1.5 m/s: CRUSHED, its freight at risk, the fittings holding');
-  ok(rUp15.S.damaged && rUp15.S.pod && /belly pod crushed/.test(rUp15.S.why || ''), 'gear up at 1.5 m/s: the integrity record says the pod (' + rUp15.S.why + ')');
-  // (G4103, JOINT-TETHER: the pod pushed up into the belly FOLDS its 4130 hangers - kinked, each keeps its tension tether
-  // (half its strength, to +30 % of its travel), so the group counts only what they cannot carry and the pod stays on,
-  // crushed and dragged: the metal Cessna's holds to 7 m/s, measured (3-7 m/s: 5-7 hangers kinked, the group holding).
-  // The tear-off and its words are the Jodel's below - its light fittings tear at 1.5 m/s with the tethers too)
-  ok(rUp30.P.state === 'crushed' && rUp30.P.freight === 'at risk' && !rUp30.P.torn && !rUp30.D.groups.some(g => g.key === 'pod:mount') && rUp30.P.members.broken > 0,
-     'gear up at 5 m/s: CRUSHED, its hangers folded and held by their tethers (' + rUp30.P.members.broken + ' kinked), the group holding, its freight at risk');
-  ok(rUp30.S.damaged && /belly pod crushed/.test(rUp30.S.why || '') && !/landing gear/.test(rUp30.S.why || ''), 'gear up at 5 m/s: the record\'s words are the pod\'s, never "the landing gear broke" (' + rUp30.S.why + ')');
+  // (WS-225, USER 7 Dec: the fittings are the landing gear of a gear-up landing, sized to FAR 23's landing case (60d_gen_pod
+  // GEN_POD, the derivation; section A re-derives it). So they HOLD through the limit sink and up to the ultimate's - the
+  // shell scuffed or ground on the runway, nothing set - and a pod whose fittings were sized for its cargo alone tears off.
+  // Measured 7 Dec on master + this law: the metal Cessna holds to 7 m/s (its fuselage breaks first from 3.5 m/s), the
+  // Jodel to 6; the cargo-only pod tears off from 0.5 m/s on both. Before: bearG 8.25 g over 16 hangers taken as
+  // vertical, calibrated - WS-122's stiffer frame tore it off at 3.0-3.05 m/s.)
+  const held = r => !r.P.torn && !r.D.groups.some(g => g.key === 'pod:mount') && r.P.members.broken === 0;
+  ok(held(rUp15) && rUp15.P.touched && rUp15.P.freight === 'safe', 'gear up at 1.5 m/s: the fittings HOLD, the pod ' + rUp15.P.state + ' on the runway, its freight safe');
+  ok(held(rUp30) && rUp30.P.members.set === 0 && rUp30.P.freight === 'safe', 'gear up at 23.473\'s limit sink ' + v2(VL) + ' m/s: the fittings HOLD, nothing set (the design case), its freight safe');
+  ok(held(rUlt), 'gear up at ' + v2(VU) + ' m/s (1.5 x the limit sink: the ultimate load): the fittings still hold (' + rUlt.P.state + ')');
+  ok(held(rJ), 'the Jodel gear up at ' + v2(VL) + ' m/s: its fittings, sized by the same law on its own gross, HOLD (' + rJ.P.state + ')');
+  ok(![rUp15, rUp30, rUlt, rJ].some(r => /landing gear/.test(r.S.why || '')), 'gear up: the record never says "the landing gear broke" (' + [rUp15, rUp30, rUlt, rJ].map(r => r.S.why).join(' | ') + ')');
   ok(rUp30.sig === rUp30b.sig && JSON.stringify(rUp30.P) === JSON.stringify(rUp30b.P), 'twice the same landing, the same verdict to the bit');
-  ok(rJ.P.state === 'torn off' && rJ.P.freight === 'lost' && rJ.D.groups.some(g => g.key === 'pod:mount'), 'the Jodel gear up at 1.5 m/s: TORN OFF at its fittings (its light gross sizes light fittings), its freight lost');
-  ok(rJ.S.damaged && /belly pod torn off/.test(rJ.S.why || '') && !/landing gear/.test(rJ.S.why || ''), 'the Jodel torn off: the record\'s words are the pod\'s, never "the landing gear broke" (' + rJ.S.why + ')');
+  ok(rCargo.P.state === 'torn off' && rCargo.P.freight === 'lost' && rCargo.D.groups.some(g => g.key === 'pod:mount'), 'a CARGO-ONLY pod (fittings for 23.561\'s 9 g forward alone) gear up at 1.5 m/s: TORN OFF at its fittings, its freight lost');
+  ok(rCargo.S.damaged && /belly pod torn off/.test(rCargo.S.why || '') && !/landing gear/.test(rCargo.S.why || ''), 'the cargo-only pod torn off: the record\'s words are the pod\'s, never "the landing gear broke" (' + rCargo.S.why + ')');
   ok(!('pod' in rNone.D) && JSON.stringify(Object.keys(rNone.S)) === JSON.stringify(['damaged', 'broken', 'separated', 'why']), 'no pod: no DMG.pod, the integrity record\'s keys as they were');
 
   // ===== C. THE SCRAPE =====
@@ -116,8 +139,8 @@ function runChecks(C, quiet) {
     ok(P.slide.some(v => v > 0) && P.work.every((w, k) => (P.slide[k] > 0) === (w > 0)), 'the touched nodes slid and did work; the others nothing');
     const D0 = { pod: { slide: [0, 0, 0, 0], work: [0, 0, 0, 0], fnPeak: [0, 0, 0, 0], tFirst: -1 }, broken: [], groups: [], wB: new Float64Array(rUp15.def.beams.length) };
     const tier = w => { const D = clone(D0); D.wB = D0.wB; D.pod.work[2] = w * C.GEN_POD_DMG.eAbr * patch; D.pod.slide[2] = 1; return C.genPodDamage(rUp15.def, D).state; };
-    ok(tier(0) === 'scuffed' && tier(0.0004) === 'scuffed' && tier(0.0006) === 'ground' && tier(0.0021) === 'holed' && C.genPodDamage(rUp15.def, D0).state === 'clean',
-       'the tiers at their bounds: scuffed under ' + C.GEN_POD_DMG.scuff * 1000 + ' mm, ground under ' + C.GEN_POD_DMG.skin * 1000 + ' mm, holed past it, clean untouched');
+    ok(tier(0) === 'scuffed' && tier(0.0004) === 'scuffed' && tier(0.0006) === 'ground' && tier(0.0021) === 'holed' && C.genPodDamage(rUp15.def, D0).state === 'clean' && C.genPodDamage(rUp15.def, Object.assign(clone(D0), { wB: (() => { const w = new Float64Array(rUp15.def.beams.length); w[rUp15.def.parts.podFrame.hangers[0]] = 1; return w; })() })).state === 'crushed',
+       'the tiers at their bounds (and a hanger set: crushed): scuffed under ' + C.GEN_POD_DMG.scuff * 1000 + ' mm, ground under ' + C.GEN_POD_DMG.skin * 1000 + ' mm, holed past it, clean untouched');
     ok(C.genPodDamage(rUp15.def, Object.assign(clone(D0), { wB: D0.wB, pod: Object.assign(clone(D0.pod), { work: [0, 0, 0.0021 * C.GEN_POD_DMG.eAbr * patch, 0], slide: [0, 0, 1, 0] }) })).freight === 'at risk', 'holed: its freight at risk');
   }
 
@@ -152,7 +175,8 @@ function runChecks(C, quiet) {
 // ---- selftest: doctored cores ----
 const DOCTORS = [
   ['the pod a part of the body', 'src/core/61_gen_frame.js', "    if (t === 'POD') return { p: 'pod', r: 4, base: 'pod' };", ''],
-  ['the fittings at the gear tube\'s section', 'src/core/61_gen_frame.js', 'const b0 = beams.length, KM = { noMass: true, kMul: GP.mountK, cMul: 0.1, A: hA }', 'const b0 = beams.length, KM = { noMass: true, kMul: GP.mountK, cMul: 0.1 }'],
+  ['the fittings at the gear tube\'s section', 'src/core/61_gen_frame.js', 'for (const h of podM.hangers) beams[h].A = hA;', ''],
+  ['the landing case at its limit, no ultimate factor', 'src/core/61_gen_frame.js', 'GP.bearUlt * Nmax / CR[GP.mountMat].cy', 'Nmax / CR[GP.mountMat].cy'],
   ['the scrape not recorded', 'src/core/30_solver.js', 'P4.work[k] += kf * sp * sp * dt;', 'P4.work[k] += 0;'],
   ['the pod\'s words lost to the gear\'s', 'src/core/30_solver.js', '(podBad && (!fp || PODM.has(fp.beam))) ? pod.say', '(podBad && !fp) ? pod.say'],
   ['the wear ten times slower', 'src/core/60d_gen_pod.js', 'worn[k] = S.work[k] / (GEN_POD_DMG.eAbr * patch);', 'worn[k] = S.work[k] / (10 * GEN_POD_DMG.eAbr * patch);'],
