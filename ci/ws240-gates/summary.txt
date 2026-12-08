@@ -35,6 +35,8 @@ GATE ALTIPORT: FAIL (2)
 GATE ALTIPORT: FAIL (2)
 === CMD 2026-12-08T15:24:34Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=SLOPE ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
 GATE SLOPE: PASS
+=== CMD 2026-12-08T15:26:32Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TOW ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
+[spawn error] ETIMEDOUT after 1800000 ms
 
 # parsed table (ID STATUS | first failing line)
 BRAKES PASS
@@ -45,6 +47,7 @@ TAKEOFF FAIL | FAIL turn-around (cub, East Point): never off the strip — 7.5 s
 TAXICLEAR CUT (2/3 shards: FAIL (1) FAIL (2)) | FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 6.33 m (billboard ob:tw_g_launch), driven 2.09 m (prop tw_s_summit/pilothut#b || [spawn error] ETIMEDOUT after 1800000 ms
 ALTIPORT FAIL (4/4 shards: FAIL (2) FAIL (1) FAIL (2) FAIL (2)) | FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
 SLOPE PASS
+TOW CUT | [spawn error] ETIMEDOUT after 1800000 ms
 BATTERY: PASS
 === CMD exit=0 2026-12-08T14:09:04Z
 BATTERY: PASS
@@ -60,3 +63,5 @@ BATTERY: FAIL — never deliver red.
 BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-08T15:24:34Z
 BATTERY: PASS
+=== CMD exit=0 2026-12-08T15:26:32Z
+BATTERY: FAIL — never deliver red.
