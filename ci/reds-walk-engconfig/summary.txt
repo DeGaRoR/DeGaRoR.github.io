@@ -5,3 +5,103 @@ Preparing worktree (detached HEAD f9f813191)
 Updating files:   0% (151/20569)Updating files:   1% (206/20569)Updating files:   2% (412/20569)Updating files:   3% (618/20569)Updating files:   4% (823/20569)Updating files:   5% (1029/20569)Updating files:   6% (1235/20569)Updating files:   7% (1440/20569)Updating files:   8% (1646/20569)Updating files:   9% (1852/20569)Updating files:  10% (2057/20569)Updating files:  11% (2263/20569)Updating files:  12% (2469/20569)Updating files:  12% (2498/20569)Updating files:  13% (2674/20569)Updating files:  14% (2880/20569)Updating files:  14% (3013/20569)Updating files:  15% (3086/20569)Updating files:  16% (3292/20569)Updating files:  17% (3497/20569)Updating files:  17% (3511/20569)Updating files:  18% (3703/20569)Updating files:  19% (3909/20569)Updating files:  20% (4114/20569)Updating files:  21% (4320/20569)Updating files:  22% (4526/20569)Updating files:  23% (4731/20569)Updating files:  24% (4937/20569)Updating files:  25% (5143/20569)Updating files:  25% (5167/20569)Updating files:  26% (5348/20569)Updating files:  27% (5554/20569)Updating files:  28% (5760/20569)Updating files:  29% (5966/20569)Updating files:  30% (6171/20569)Updating files:  31% (6377/20569)Updating files:  32% (6583/20569)Updating files:  33% (6788/20569)Updating files:  34% (6994/20569)Updating files:  35% (7200/20569)Updating files:  36% (7405/20569)Updating files:  36% (7415/20569)Updating files:  37% (7611/20569)Updating files:  38% (7817/20569)Updating files:  39% (8022/20569)Updating files:  40% (8228/20569)Updating files:  41% (8434/20569)Updating files:  42% (8639/20569)Updating files:  43% (8845/20569)Updating files:  44% (9051/20569)Updating files:  45% (9257/20569)Updating files:  46% (9462/20569)Updating files:  47% (9668/20569)Updating files:  48% (9874/20569)Updating files:  49% (10079/20569)Updating files:  50% (10285/20569)Updating files:  51% (10491/20569)Updating files:  51% (10618/20569)Updating files:  52% (10696/20569)Updating files:  53% (10902/20569)Updating files:  54% (11108/20569)Updating files:  55% (11313/20569)Updating files:  56% (11519/20569)Updating files:  57% (11725/20569)Updating files:  58% (11931/20569)Updating files:  59% (12136/20569)Updating files:  60% (12342/20569)Updating files:  61% (12548/20569)Updating files:  62% (12753/20569)Updating files:  62% (12897/20569)Updating files:  63% (12959/20569)Updating files:  64% (13165/20569)Updating files:  65% (13370/20569)Updating files:  66% (13576/20569)Updating files:  67% (13782/20569)Updating files:  68% (13987/20569)Updating files:  69% (14193/20569)Updating files:  70% (14399/20569)Updating files:  71% (14604/20569)Updating files:  72% (14810/20569)Updating files:  73% (15016/20569)Updating files:  73% (15023/20569)Updating files:  74% (15222/20569)Updating files:  75% (15427/20569)Updating files:  76% (15633/20569)Updating files:  77% (15839/20569)Updating files:  78% (16044/20569)Updating files:  79% (16250/20569)Updating files:  80% (16456/20569)Updating files:  81% (16661/20569)Updating files:  82% (16867/20569)Updating files:  83% (17073/20569)Updating files:  84% (17278/20569)Updating files:  85% (17484/20569)Updating files:  86% (17690/20569)Updating files:  87% (17896/20569)Updating files:  87% (17905/20569)Updating files:  88% (18101/20569)Updating files:  89% (18307/20569)Updating files:  90% (18513/20569)Updating files:  91% (18718/20569)Updating files:  92% (18924/20569)Updating files:  93% (19130/20569)Updating files:  94% (19335/20569)Updating files:  95% (19541/20569)Updating files:  96% (19747/20569)Updating files:  97% (19952/20569)Updating files:  98% (20158/20569)Updating files:  99% (20364/20569)Updating files: 100% (20569/20569)Updating files: 100% (20569/20569), done.
 HEAD is now at f9f813191 train L40J: merge origin/claude/ready/one-cessna-4
 engconfig: 277 first-parent commits f9f813191..e27956091 | node tools/_engconfig_check.js --pin
+CHANGE at b25b5f133 train L40J: merge origin/claude/ready/chinook-user
+    'builds/chinook_2026-09-21_corrected.json': '01151e5548d93a28 6c1b3ebfa0232062',
+ -> 'builds/chinook_2026-09-21_corrected.json': 'a8c4f9321f68c1da 3bb787a6ace4f234',
+CHANGE at 485862857 train L40J: merge origin/claude/ready/dash-fix
+    'builds/cessna172r_2026-11-08.json': '264dfeb233449c79 1c4c8af8395feccb',
+ -> 'builds/cessna172r_2026-11-08.json': 'a9341fca46494b82 51ab7ae367a116ed',
+CHANGE at 2b2a52772 train L40K: merge origin/claude/ready/ls4-arch-2
+    'builds/cub_2026-09-20_corrected.json': 'ae1624618f2fd513 716e37057d409aa9',
+ -> 'builds/cub_2026-09-20_corrected.json': '79e715b682d801e0 09876b38df10e45c',
+    'builds/jodel_2026-09-20_corrected.json': 'f92314b18436a8cd 9c7102aaf4d201cd',
+ -> 'builds/jodel_2026-09-20_corrected.json': 'c3f3b35af0260ca0 da644f0dc24e3b3c',
+    'builds/cessna172r_2026-11-08.json': 'a9341fca46494b82 51ab7ae367a116ed',
+ -> 'builds/cessna172r_2026-11-08.json': 'e8dfc30553743e0d 96ae51ed71ba26ec',
+    'builds/candidates/build_v8_pusher_2026-09-11.json': '237af0e32a9c48d4 3273d5b42d0eb2a8',
+ -> 'builds/candidates/build_v8_pusher_2026-09-11.json': '0201d6db325ccf35 2ddc03f0ec8749c1',
+CHANGE at cc0bf3f4c PHYSICS-AUDIT 1d: merge physics-cards-1c (the built plan and the seven cards) onto L40K's master 56047b34e
+    'builds/cub_2026-09-20_corrected.json': '79e715b682d801e0 09876b38df10e45c',
+ -> 'builds/cub_2026-09-20_corrected.json': 'a1efa22fb0c239b0 5aa75510a619e6cc',
+    'builds/jodel_2026-09-20_corrected.json': 'c3f3b35af0260ca0 da644f0dc24e3b3c',
+ -> 'builds/jodel_2026-09-20_corrected.json': '4c5fc8d491045267 51863d3604beabd7',
+    'builds/cessna172r_2026-11-08.json': 'e8dfc30553743e0d 96ae51ed71ba26ec',
+ -> 'builds/cessna172r_2026-11-08.json': 'f503876ac465eb70 c3627d7ed310809d',
+    'builds/chinook_2026-09-21_corrected.json': 'a8c4f9321f68c1da 3bb787a6ace4f234',
+ -> 'builds/chinook_2026-09-21_corrected.json': 'bfd443b601475c7e 413d32012053210c',
+    'tools/fixtures/build_v7_ultralight_2026-09-05.json': '6933b1e4a5e09224 6af816a113af9f13',
+ -> 'tools/fixtures/build_v7_ultralight_2026-09-05.json': 'cf4f81ad0c8311f1 d3fd40d586ee4040',
+    'tools/fixtures/test_copies/build_v8_twin-boom_2026-09-11.json': '83acc2285d121dbd 896e7c71253b924b',
+ -> 'tools/fixtures/test_copies/build_v8_twin-boom_2026-09-11.json': '39e9c20a4c27939c 2d3ccc7837ee39b7',
+    'tools/fixtures/test_copies/build_v7_twin_2026-09-04.json': '7be95076757dec14 5921829017147dfa',
+ -> 'tools/fixtures/test_copies/build_v7_twin_2026-09-04.json': 'f1d30c0253a56942 7361f599909ea9bb',
+    'builds/candidates/build_v8_pusher_2026-09-11.json': '0201d6db325ccf35 2ddc03f0ec8749c1',
+ -> 'builds/candidates/build_v8_pusher_2026-09-11.json': '21f709d21e4fa940 f87ac682efb35b00',
+    'bugReports/cessnaFloatsWOrks.json': 'bb23210a648ebe55 cb56a0c7835d1a0a',
+ -> 'bugReports/cessnaFloatsWOrks.json': '19c859653e7b560c 7928e93b58688fb7',
+    'tools/fixtures/test_copies/rufus_2026-10-18_certified.json': '4c6f04d6f22e4782 5358a70609c73271',
+ -> 'tools/fixtures/test_copies/rufus_2026-10-18_certified.json': '45c61fcc3a3b9eaf 4cbbb1b883278513',
+    'stock nose': '24fc486d9998da73 560aad586af01019',
+ -> 'stock nose': 'b1860f95546739e0 0be57c8ba608cbe3',
+    'stock pusher': '14df6848d7f5ec03 6713d2d604b79d8e',
+ -> 'stock pusher': 'afbb261800559f36 9fdcdbeb286f9dce',
+    'stock wingTop': '8fb2cbba994ad916 c2ffd78d18ae1b05',
+ -> 'stock wingTop': 'f169a2f4b3cf7173 468de6df8b5574bc',
+    'stock wing': 'bf1be0132c93e25c e1d6133e6a774d09',
+ -> 'stock wing': '9a0aa278728016e1 a00103c0373aa7d5',
+    'stock 2 nose (clamped to one)': '24fc486d9998da73 560aad586af01019',
+ -> 'stock 2 nose (clamped to one)': 'b1860f95546739e0 0be57c8ba608cbe3',
+    'stock pusher+nose (clamped to one)': '14df6848d7f5ec03 6713d2d604b79d8e',
+ -> 'stock pusher+nose (clamped to one)': 'afbb261800559f36 9fdcdbeb286f9dce',
+CHANGE at e194dd69a train L40M: merge origin/claude/ready/user-fixes-1121-2
+    'tools/fixtures/build_v7_ultralight_2026-09-05.json': 'cf4f81ad0c8311f1 d3fd40d586ee4040',
+ -> 'tools/fixtures/build_v7_ultralight_2026-09-05.json': '8482639656d141b6 9d65d117f64c82a8',
+CHANGE at 540e55816 train L40R: merge origin/claude/ready/ws065-lazair-thrust
+    'builds/chinook_2026-09-21_corrected.json': 'bfd443b601475c7e 413d32012053210c',
+ -> 'builds/chinook_2026-09-21_corrected.json': '115b5454f70df0f4 71b3aab0d1458358',
+    'tools/fixtures/build_v7_ultralight_2026-09-05.json': '8482639656d141b6 9d65d117f64c82a8',
+ -> 'tools/fixtures/build_v7_ultralight_2026-09-05.json': '28c530ac88687859 9d65d117f64c82a8',
+    'tools/fixtures/test_copies/build_v7_twin_2026-09-04.json': 'f1d30c0253a56942 7361f599909ea9bb',
+ -> 'tools/fixtures/test_copies/build_v7_twin_2026-09-04.json': 'ecdad00c216a5407 7361f599909ea9bb',
+    'builds/candidates/build_v8_pusher_2026-09-11.json': '21f709d21e4fa940 f87ac682efb35b00',
+ -> 'builds/candidates/build_v8_pusher_2026-09-11.json': '9c9574700167b150 b162782699fbcc1c',
+    'tools/fixtures/test_copies/rufus_2026-10-18_certified.json': '45c61fcc3a3b9eaf 4cbbb1b883278513',
+ -> 'tools/fixtures/test_copies/rufus_2026-10-18_certified.json': '327defee12eb2497 664a5b675c6af45a',
+CHANGE at 7e6a239eb train L40S: merge origin/claude/ready/ws068-axes
+    'builds/chinook_2026-09-21_corrected.json': '115b5454f70df0f4 71b3aab0d1458358',
+ -> 'builds/chinook_2026-09-21_corrected.json': '936790d1435450e9 8cdb4e1cb2880b8b',
+    'tools/fixtures/build_v7_ultralight_2026-09-05.json': '28c530ac88687859 9d65d117f64c82a8',
+ -> 'tools/fixtures/build_v7_ultralight_2026-09-05.json': 'f19cbeca8b2a1982 181dce1502eeac7e',
+    'tools/fixtures/test_copies/build_v7_twin_2026-09-04.json': 'ecdad00c216a5407 7361f599909ea9bb',
+ -> 'tools/fixtures/test_copies/build_v7_twin_2026-09-04.json': '0cba07143dd03963 965a4bb8cbed5dc0',
+    'builds/candidates/build_v8_pusher_2026-09-11.json': '9c9574700167b150 b162782699fbcc1c',
+ -> 'builds/candidates/build_v8_pusher_2026-09-11.json': '1ba2519e95dbe064 17d42d359732a99a',
+    'tools/fixtures/test_copies/rufus_2026-10-18_certified.json': '327defee12eb2497 664a5b675c6af45a',
+ -> 'tools/fixtures/test_copies/rufus_2026-10-18_certified.json': 'aef34d76362e24b4 a7b4aa7ebf8a6681',
+CHANGE at 0b5b23b5a train L40U: merge claude/ready/ws122-wing-flex-1 (WS-122/WS-124 wing flex, cb9d33414)
+    'builds/cessna172r_2026-11-08.json': 'f503876ac465eb70 c3627d7ed310809d',
+ -> 'builds/cessna172r_2026-11-08.json': '93ac52311471ed94 1e1cd39beb66bf1e',
+CHANGE at 00251b5d2 HOTFIX 54: merge claude/ready/ws068-mount-reland-1 (WS-068 / WS-192, the Chinook's engine mount braced fore-aft again)
+    'builds/chinook_2026-09-21_corrected.json': '936790d1435450e9 8cdb4e1cb2880b8b',
+ -> 'builds/chinook_2026-09-21_corrected.json': '4001d40e1a4c1147 3ce39898ddf81156',
+    'builds/candidates/build_v8_pusher_2026-09-11.json': '1ba2519e95dbe064 17d42d359732a99a',
+ -> 'builds/candidates/build_v8_pusher_2026-09-11.json': 'a715414647dc37c6 404b3f6673ddcc34',
+FINAL e27956091
+1 IDENTITY - the saved builds and the single mounts, digested against master (1bcd01d3e + the landing notch)
+  'builds/cub_2026-09-20_corrected.json': 'a1efa22fb0c239b0 5aa75510a619e6cc',
+  'builds/jodel_2026-09-20_corrected.json': '4c5fc8d491045267 51863d3604beabd7',
+  'builds/cessna172r_2026-11-08.json': '93ac52311471ed94 1e1cd39beb66bf1e',
+  'builds/chinook_2026-09-21_corrected.json': '4001d40e1a4c1147 3ce39898ddf81156',
+  'tools/fixtures/build_v7_ultralight_2026-09-05.json': 'f19cbeca8b2a1982 181dce1502eeac7e',
+  'tools/fixtures/test_copies/build_v8_twin-boom_2026-09-11.json': '39e9c20a4c27939c 2d3ccc7837ee39b7',
+  'tools/fixtures/test_copies/build_v7_twin_2026-09-04.json': '0cba07143dd03963 965a4bb8cbed5dc0',
+  'builds/candidates/build_v8_pusher_2026-09-11.json': 'a715414647dc37c6 404b3f6673ddcc34',
+  'bugReports/cessnaFloatsWOrks.json': '19c859653e7b560c 7928e93b58688fb7',
+  'tools/fixtures/test_copies/rufus_2026-10-18_certified.json': 'aef34d76362e24b4 a7b4aa7ebf8a6681',
+  'stock nose': 'b1860f95546739e0 0be57c8ba608cbe3',
+  'stock pusher': 'afbb261800559f36 9fdcdbeb286f9dce',
+  'stock wingTop': 'f169a2f4b3cf7173 468de6df8b5574bc',
+  'stock wing': '9a0aa278728016e1 a00103c0373aa7d5',
+  'stock 2 nose (clamped to one)': 'b1860f95546739e0 0be57c8ba608cbe3',
+  'stock pusher+nose (clamped to one)': 'afbb261800559f36 9fdcdbeb286f9dce',
+

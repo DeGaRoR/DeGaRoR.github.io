@@ -44,3 +44,110 @@ engconfig: 277 first-parent commits f9f813191..e27956091 | node tools/_engconfig
   read 14 089297693
   read 7 f05dd26a2
   read 3 1eb3a5b03
+  read 1 b25b5f133
+  read 2 485862857
+  read 50 0b7b349fb
+  read 44 e194dd69a
+  read 41 e558c8b1f
+  read 42 2c85503ba
+  read 43 9d2b47fb5
+CHANGE at b25b5f133 train L40J: merge origin/claude/ready/chinook-user
+    'builds/chinook_2026-09-21_corrected.json': '01151e5548d93a28 6c1b3ebfa0232062',
+ -> 'builds/chinook_2026-09-21_corrected.json': 'a8c4f9321f68c1da 3bb787a6ace4f234',
+CHANGE at 485862857 train L40J: merge origin/claude/ready/dash-fix
+    'builds/cessna172r_2026-11-08.json': '264dfeb233449c79 1c4c8af8395feccb',
+ -> 'builds/cessna172r_2026-11-08.json': 'a9341fca46494b82 51ab7ae367a116ed',
+CHANGE at 2b2a52772 train L40K: merge origin/claude/ready/ls4-arch-2
+    'builds/cub_2026-09-20_corrected.json': 'ae1624618f2fd513 716e37057d409aa9',
+ -> 'builds/cub_2026-09-20_corrected.json': '79e715b682d801e0 09876b38df10e45c',
+    'builds/jodel_2026-09-20_corrected.json': 'f92314b18436a8cd 9c7102aaf4d201cd',
+ -> 'builds/jodel_2026-09-20_corrected.json': 'c3f3b35af0260ca0 da644f0dc24e3b3c',
+    'builds/cessna172r_2026-11-08.json': 'a9341fca46494b82 51ab7ae367a116ed',
+ -> 'builds/cessna172r_2026-11-08.json': 'e8dfc30553743e0d 96ae51ed71ba26ec',
+    'builds/candidates/build_v8_pusher_2026-09-11.json': '237af0e32a9c48d4 3273d5b42d0eb2a8',
+ -> 'builds/candidates/build_v8_pusher_2026-09-11.json': '0201d6db325ccf35 2ddc03f0ec8749c1',
+CHANGE at cc0bf3f4c PHYSICS-AUDIT 1d: merge physics-cards-1c (the built plan and the seven cards) onto L40K's master 56047b34e
+    'builds/cub_2026-09-20_corrected.json': '79e715b682d801e0 09876b38df10e45c',
+ -> 'builds/cub_2026-09-20_corrected.json': 'a1efa22fb0c239b0 5aa75510a619e6cc',
+    'builds/jodel_2026-09-20_corrected.json': 'c3f3b35af0260ca0 da644f0dc24e3b3c',
+ -> 'builds/jodel_2026-09-20_corrected.json': '4c5fc8d491045267 51863d3604beabd7',
+    'builds/cessna172r_2026-11-08.json': 'e8dfc30553743e0d 96ae51ed71ba26ec',
+ -> 'builds/cessna172r_2026-11-08.json': 'f503876ac465eb70 c3627d7ed310809d',
+    'builds/chinook_2026-09-21_corrected.json': 'a8c4f9321f68c1da 3bb787a6ace4f234',
+ -> 'builds/chinook_2026-09-21_corrected.json': 'bfd443b601475c7e 413d32012053210c',
+    'tools/fixtures/build_v7_ultralight_2026-09-05.json': '6933b1e4a5e09224 6af816a113af9f13',
+ -> 'tools/fixtures/build_v7_ultralight_2026-09-05.json': 'cf4f81ad0c8311f1 d3fd40d586ee4040',
+    'tools/fixtures/test_copies/build_v8_twin-boom_2026-09-11.json': '83acc2285d121dbd 896e7c71253b924b',
+ -> 'tools/fixtures/test_copies/build_v8_twin-boom_2026-09-11.json': '39e9c20a4c27939c 2d3ccc7837ee39b7',
+    'tools/fixtures/test_copies/build_v7_twin_2026-09-04.json': '7be95076757dec14 5921829017147dfa',
+ -> 'tools/fixtures/test_copies/build_v7_twin_2026-09-04.json': 'f1d30c0253a56942 7361f599909ea9bb',
+    'builds/candidates/build_v8_pusher_2026-09-11.json': '0201d6db325ccf35 2ddc03f0ec8749c1',
+ -> 'builds/candidates/build_v8_pusher_2026-09-11.json': '21f709d21e4fa940 f87ac682efb35b00',
+    'bugReports/cessnaFloatsWOrks.json': 'bb23210a648ebe55 cb56a0c7835d1a0a',
+ -> 'bugReports/cessnaFloatsWOrks.json': '19c859653e7b560c 7928e93b58688fb7',
+    'tools/fixtures/test_copies/rufus_2026-10-18_certified.json': '4c6f04d6f22e4782 5358a70609c73271',
+ -> 'tools/fixtures/test_copies/rufus_2026-10-18_certified.json': '45c61fcc3a3b9eaf 4cbbb1b883278513',
+    'stock nose': '24fc486d9998da73 560aad586af01019',
+ -> 'stock nose': 'b1860f95546739e0 0be57c8ba608cbe3',
+    'stock pusher': '14df6848d7f5ec03 6713d2d604b79d8e',
+ -> 'stock pusher': 'afbb261800559f36 9fdcdbeb286f9dce',
+    'stock wingTop': '8fb2cbba994ad916 c2ffd78d18ae1b05',
+ -> 'stock wingTop': 'f169a2f4b3cf7173 468de6df8b5574bc',
+    'stock wing': 'bf1be0132c93e25c e1d6133e6a774d09',
+ -> 'stock wing': '9a0aa278728016e1 a00103c0373aa7d5',
+    'stock 2 nose (clamped to one)': '24fc486d9998da73 560aad586af01019',
+ -> 'stock 2 nose (clamped to one)': 'b1860f95546739e0 0be57c8ba608cbe3',
+    'stock pusher+nose (clamped to one)': '14df6848d7f5ec03 6713d2d604b79d8e',
+ -> 'stock pusher+nose (clamped to one)': 'afbb261800559f36 9fdcdbeb286f9dce',
+CHANGE at e194dd69a train L40M: merge origin/claude/ready/user-fixes-1121-2
+    'tools/fixtures/build_v7_ultralight_2026-09-05.json': 'cf4f81ad0c8311f1 d3fd40d586ee4040',
+ -> 'tools/fixtures/build_v7_ultralight_2026-09-05.json': '8482639656d141b6 9d65d117f64c82a8',
+CHANGE at 540e55816 train L40R: merge origin/claude/ready/ws065-lazair-thrust
+    'builds/chinook_2026-09-21_corrected.json': 'bfd443b601475c7e 413d32012053210c',
+ -> 'builds/chinook_2026-09-21_corrected.json': '115b5454f70df0f4 71b3aab0d1458358',
+    'tools/fixtures/build_v7_ultralight_2026-09-05.json': '8482639656d141b6 9d65d117f64c82a8',
+ -> 'tools/fixtures/build_v7_ultralight_2026-09-05.json': '28c530ac88687859 9d65d117f64c82a8',
+    'tools/fixtures/test_copies/build_v7_twin_2026-09-04.json': 'f1d30c0253a56942 7361f599909ea9bb',
+ -> 'tools/fixtures/test_copies/build_v7_twin_2026-09-04.json': 'ecdad00c216a5407 7361f599909ea9bb',
+    'builds/candidates/build_v8_pusher_2026-09-11.json': '21f709d21e4fa940 f87ac682efb35b00',
+ -> 'builds/candidates/build_v8_pusher_2026-09-11.json': '9c9574700167b150 b162782699fbcc1c',
+    'tools/fixtures/test_copies/rufus_2026-10-18_certified.json': '45c61fcc3a3b9eaf 4cbbb1b883278513',
+ -> 'tools/fixtures/test_copies/rufus_2026-10-18_certified.json': '327defee12eb2497 664a5b675c6af45a',
+CHANGE at 7e6a239eb train L40S: merge origin/claude/ready/ws068-axes
+    'builds/chinook_2026-09-21_corrected.json': '115b5454f70df0f4 71b3aab0d1458358',
+ -> 'builds/chinook_2026-09-21_corrected.json': '936790d1435450e9 8cdb4e1cb2880b8b',
+    'tools/fixtures/build_v7_ultralight_2026-09-05.json': '28c530ac88687859 9d65d117f64c82a8',
+ -> 'tools/fixtures/build_v7_ultralight_2026-09-05.json': 'f19cbeca8b2a1982 181dce1502eeac7e',
+    'tools/fixtures/test_copies/build_v7_twin_2026-09-04.json': 'ecdad00c216a5407 7361f599909ea9bb',
+ -> 'tools/fixtures/test_copies/build_v7_twin_2026-09-04.json': '0cba07143dd03963 965a4bb8cbed5dc0',
+    'builds/candidates/build_v8_pusher_2026-09-11.json': '9c9574700167b150 b162782699fbcc1c',
+ -> 'builds/candidates/build_v8_pusher_2026-09-11.json': '1ba2519e95dbe064 17d42d359732a99a',
+    'tools/fixtures/test_copies/rufus_2026-10-18_certified.json': '327defee12eb2497 664a5b675c6af45a',
+ -> 'tools/fixtures/test_copies/rufus_2026-10-18_certified.json': 'aef34d76362e24b4 a7b4aa7ebf8a6681',
+CHANGE at 0b5b23b5a train L40U: merge claude/ready/ws122-wing-flex-1 (WS-122/WS-124 wing flex, cb9d33414)
+    'builds/cessna172r_2026-11-08.json': 'f503876ac465eb70 c3627d7ed310809d',
+ -> 'builds/cessna172r_2026-11-08.json': '93ac52311471ed94 1e1cd39beb66bf1e',
+CHANGE at 00251b5d2 HOTFIX 54: merge claude/ready/ws068-mount-reland-1 (WS-068 / WS-192, the Chinook's engine mount braced fore-aft again)
+    'builds/chinook_2026-09-21_corrected.json': '936790d1435450e9 8cdb4e1cb2880b8b',
+ -> 'builds/chinook_2026-09-21_corrected.json': '4001d40e1a4c1147 3ce39898ddf81156',
+    'builds/candidates/build_v8_pusher_2026-09-11.json': '1ba2519e95dbe064 17d42d359732a99a',
+ -> 'builds/candidates/build_v8_pusher_2026-09-11.json': 'a715414647dc37c6 404b3f6673ddcc34',
+FINAL e27956091
+1 IDENTITY - the saved builds and the single mounts, digested against master (1bcd01d3e + the landing notch)
+  'builds/cub_2026-09-20_corrected.json': 'a1efa22fb0c239b0 5aa75510a619e6cc',
+  'builds/jodel_2026-09-20_corrected.json': '4c5fc8d491045267 51863d3604beabd7',
+  'builds/cessna172r_2026-11-08.json': '93ac52311471ed94 1e1cd39beb66bf1e',
+  'builds/chinook_2026-09-21_corrected.json': '4001d40e1a4c1147 3ce39898ddf81156',
+  'tools/fixtures/build_v7_ultralight_2026-09-05.json': 'f19cbeca8b2a1982 181dce1502eeac7e',
+  'tools/fixtures/test_copies/build_v8_twin-boom_2026-09-11.json': '39e9c20a4c27939c 2d3ccc7837ee39b7',
+  'tools/fixtures/test_copies/build_v7_twin_2026-09-04.json': '0cba07143dd03963 965a4bb8cbed5dc0',
+  'builds/candidates/build_v8_pusher_2026-09-11.json': 'a715414647dc37c6 404b3f6673ddcc34',
+  'bugReports/cessnaFloatsWOrks.json': '19c859653e7b560c 7928e93b58688fb7',
+  'tools/fixtures/test_copies/rufus_2026-10-18_certified.json': 'aef34d76362e24b4 a7b4aa7ebf8a6681',
+  'stock nose': 'b1860f95546739e0 0be57c8ba608cbe3',
+  'stock pusher': 'afbb261800559f36 9fdcdbeb286f9dce',
+  'stock wingTop': 'f169a2f4b3cf7173 468de6df8b5574bc',
+  'stock wing': '9a0aa278728016e1 a00103c0373aa7d5',
+  'stock 2 nose (clamped to one)': 'b1860f95546739e0 0be57c8ba608cbe3',
+  'stock pusher+nose (clamped to one)': 'afbb261800559f36 9fdcdbeb286f9dce',
+
