@@ -1,0 +1,12 @@
+job: pilot-rolltoe-a
+ref: claude/pilot-rolltoe
+sha: e8b1a617c2e4eb1a97e1e1fb5e43acaeb7384c7b
+start: 2026-12-08T19:49:36Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+batched: the --only list split into batches of 6, the rest of the command unchanged (A0 23:16: batches under 9 min, a push after each)
+cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=$(($(nproc)-1)) --only=PILOTACT,TAKEOFF,TAXICLEAR,LINEUP,DESTTO,FLIGHTQ
+batch exit: 1 20:31:25
+out: claude/ci-results-pilot-rolltoe-a (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
