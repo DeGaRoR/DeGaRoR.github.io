@@ -86,3 +86,16 @@ wall              34.6 s  (jobs 2)
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-08T19:26:24Z
+===== CMD 4/9 2026-12-08T19:26:26Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=LIVERYREACH
+=== LIVERYREACH ===
+second plane: map + repaint (3 meshes moved, the swap alone left the copy)
+LIVERYREACH: 24 pass, 0 fail
+GATE LIVERYREACH: PASS
+
+──────── summary ────────
+LIVERYREACH PASS     0.1 s
+total              0.1 s
+wall               0.1 s  (jobs 2)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-08T19:26:26Z
