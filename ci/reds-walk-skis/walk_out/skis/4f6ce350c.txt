@@ -1,0 +1,7 @@
+  'bugReports/cessnaFloatsWOrks.json': '6f88abcb2101 a65d67f2d735 3aba2179f974 134',
+  'builds/candidates/carbon_cub_ss.json': 'a1b5aa41ed6d fefa127c3fb7 fb7e5546378d 95',
+  'builds/cub_2026-09-20_corrected.json': 'd024da4b8b6b 59b09f2c0aa5 4ca749961afd 97',
+  'builds/jodel_2026-09-20_corrected.json': '73925fb0a928 37f36395234d d2c30578b0e1 115',
+  'tools/fixtures/build_v7_ultralight_2026-09-05.json': '974a7b7c4c9b db5251618e8e d3aee65b3f44 123',
+  'tools/fixtures/test_copies/cessnaMetal (1).json': '175cb1c86a64 2b3249393954 f3042235f18a 107',
+  'tools/fixtures/test_copies/superpetrel_V4_1.json': '8a31d7586536 6e204343f411 ade57a89db88 184',

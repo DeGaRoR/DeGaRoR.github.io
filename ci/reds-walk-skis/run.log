@@ -1,0 +1,75 @@
+fatal: --unshallow on a complete repository does not make sense
+From https://github.com/DeGaRoR/DeGaRoR.github.io
+ * branch                master     -> FETCH_HEAD
+   f22e53e36..491c8afa1  master     -> origin/master
+Preparing worktree (detached HEAD 81b13f30a)
+Updating files:   0% (151/21193)Updating files:   1% (212/21193)Updating files:   2% (424/21193)Updating files:   3% (636/21193)Updating files:   4% (848/21193)Updating files:   5% (1060/21193)Updating files:   6% (1272/21193)Updating files:   7% (1484/21193)Updating files:   8% (1696/21193)Updating files:   8% (1826/21193)Updating files:   9% (1908/21193)Updating files:  10% (2120/21193)Updating files:  11% (2332/21193)Updating files:  12% (2544/21193)Updating files:  13% (2756/21193)Updating files:  13% (2757/21193)Updating files:  14% (2968/21193)Updating files:  14% (3068/21193)Updating files:  15% (3179/21193)Updating files:  16% (3391/21193)Updating files:  16% (3559/21193)Updating files:  17% (3603/21193)Updating files:  18% (3815/21193)Updating files:  19% (4027/21193)Updating files:  20% (4239/21193)Updating files:  21% (4451/21193)Updating files:  22% (4663/21193)Updating files:  23% (4875/21193)Updating files:  24% (5087/21193)Updating files:  24% (5160/21193)Updating files:  25% (5299/21193)Updating files:  26% (5511/21193)Updating files:  27% (5723/21193)Updating files:  28% (5935/21193)Updating files:  29% (6146/21193)Updating files:  30% (6358/21193)Updating files:  31% (6570/21193)Updating files:  32% (6782/21193)Updating files:  33% (6994/21193)Updating files:  34% (7206/21193)Updating files:  34% (7285/21193)Updating files:  35% (7418/21193)Updating files:  36% (7630/21193)Updating files:  37% (7842/21193)Updating files:  38% (8054/21193)Updating files:  39% (8266/21193)Updating files:  40% (8478/21193)Updating files:  41% (8690/21193)Updating files:  42% (8902/21193)Updating files:  43% (9113/21193)Updating files:  44% (9325/21193)Updating files:  45% (9537/21193)Updating files:  46% (9749/21193)Updating files:  47% (9961/21193)Updating files:  47% (9969/21193)Updating files:  48% (10173/21193)Updating files:  49% (10385/21193)Updating files:  50% (10597/21193)Updating files:  51% (10809/21193)Updating files:  52% (11021/21193)Updating files:  53% (11233/21193)Updating files:  54% (11445/21193)Updating files:  55% (11657/21193)Updating files:  56% (11869/21193)Updating files:  57% (12081/21193)Updating files:  58% (12292/21193)Updating files:  59% (12504/21193)Updating files:  59% (12551/21193)Updating files:  60% (12716/21193)Updating files:  61% (12928/21193)Updating files:  62% (13140/21193)Updating files:  63% (13352/21193)Updating files:  64% (13564/21193)Updating files:  65% (13776/21193)Updating files:  65% (13962/21193)Updating files:  65% (13986/21193)Updating files:  66% (13988/21193)Updating files:  67% (14200/21193)Updating files:  68% (14412/21193)Updating files:  69% (14624/21193)Updating files:  70% (14836/21193)Updating files:  71% (15048/21193)Updating files:  72% (15259/21193)Updating files:  73% (15471/21193)Updating files:  74% (15683/21193)Updating files:  75% (15895/21193)Updating files:  76% (16107/21193)Updating files:  77% (16319/21193)Updating files:  78% (16531/21193)Updating files:  79% (16743/21193)Updating files:  80% (16955/21193)Updating files:  80% (17113/21193)Updating files:  81% (17167/21193)Updating files:  82% (17379/21193)Updating files:  83% (17591/21193)Updating files:  84% (17803/21193)Updating files:  85% (18015/21193)Updating files:  86% (18226/21193)Updating files:  87% (18438/21193)Updating files:  88% (18650/21193)Updating files:  89% (18862/21193)Updating files:  89% (18877/21193)Updating files:  90% (19074/21193)Updating files:  91% (19286/21193)Updating files:  92% (19498/21193)Updating files:  93% (19710/21193)Updating files:  94% (19922/21193)Updating files:  95% (20134/21193)Updating files:  96% (20346/21193)Updating files:  97% (20558/21193)Updating files:  98% (20770/21193)Updating files:  99% (20982/21193)Updating files: 100% (21193/21193)Updating files: 100% (21193/21193), done.
+HEAD is now at 81b13f30a train L40U: merge claude/ready/green-6 (MASTER-GREEN, 9a9b78629 on 0fde9d243)
+skis: 129 first-parent commits 81b13f30a..e27956091 | node /workspace/wt-reds-walk-skis/flyDiy/tools/reds_walk/skis_print.js
+  read 0 81b13f30a
+  read 1 0b5b23b5a
+  read 27 7240b84af
+  read 28 4f6ce350c
+  read 32 3495fa29e
+  read 33 34caa3c22
+  read 101 c7feea721
+  read 102 2bea6b213
+  read 107 dffa6a78b
+  read 108 00251b5d2
+  read 128 e27956091
+  read 30 9adefcf64
+  read 31 ace5eaf4b
+CHANGE at 4f6ce350c Merge remote-tracking branch 'origin/master' into train/L40U
+    'bugReports/cessnaFloatsWOrks.json': '6a39238b168c a65d67f2d735 3aba2179f974 134',
+ -> 'bugReports/cessnaFloatsWOrks.json': '6f88abcb2101 a65d67f2d735 3aba2179f974 134',
+    'builds/candidates/carbon_cub_ss.json': '951fb723ce84 fefa127c3fb7 fb7e5546378d 95',
+ -> 'builds/candidates/carbon_cub_ss.json': 'a1b5aa41ed6d fefa127c3fb7 fb7e5546378d 95',
+    'builds/cub_2026-09-20_corrected.json': '67eaf6303c49 59b09f2c0aa5 4ca749961afd 97',
+ -> 'builds/cub_2026-09-20_corrected.json': 'd024da4b8b6b 59b09f2c0aa5 4ca749961afd 97',
+    'builds/jodel_2026-09-20_corrected.json': '9ea24a29c4b0 37f36395234d d2c30578b0e1 115',
+ -> 'builds/jodel_2026-09-20_corrected.json': '73925fb0a928 37f36395234d d2c30578b0e1 115',
+    'tools/fixtures/build_v7_ultralight_2026-09-05.json': '2c9a9cf687e9 db5251618e8e d3aee65b3f44 123',
+ -> 'tools/fixtures/build_v7_ultralight_2026-09-05.json': '974a7b7c4c9b db5251618e8e d3aee65b3f44 123',
+    'tools/fixtures/test_copies/cessnaMetal (1).json': '7d6cae2bf46c 2b3249393954 f3042235f18a 107',
+ -> 'tools/fixtures/test_copies/cessnaMetal (1).json': '175cb1c86a64 2b3249393954 f3042235f18a 107',
+    'tools/fixtures/test_copies/superpetrel_V4_1.json': 'cfddbed63fbe 6e204343f411 ade57a89db88 184',
+ -> 'tools/fixtures/test_copies/superpetrel_V4_1.json': '8a31d7586536 6e204343f411 ade57a89db88 184',
+CHANGE at 3495fa29e train L40U: the ties' harness fixes - SPITFIX's verdict line, GAMEPREM reads PREM_STORE's tw_ski count, engShaftDy 0 in 
+    'bugReports/cessnaFloatsWOrks.json': '6f88abcb2101 a65d67f2d735 3aba2179f974 134',
+ -> 'bugReports/cessnaFloatsWOrks.json': '6a39238b168c a65d67f2d735 3aba2179f974 134',
+    'builds/candidates/carbon_cub_ss.json': 'a1b5aa41ed6d fefa127c3fb7 fb7e5546378d 95',
+ -> 'builds/candidates/carbon_cub_ss.json': '951fb723ce84 fefa127c3fb7 fb7e5546378d 95',
+    'builds/cub_2026-09-20_corrected.json': 'd024da4b8b6b 59b09f2c0aa5 4ca749961afd 97',
+ -> 'builds/cub_2026-09-20_corrected.json': '67eaf6303c49 59b09f2c0aa5 4ca749961afd 97',
+    'builds/jodel_2026-09-20_corrected.json': '73925fb0a928 37f36395234d d2c30578b0e1 115',
+ -> 'builds/jodel_2026-09-20_corrected.json': '9ea24a29c4b0 37f36395234d d2c30578b0e1 115',
+    'tools/fixtures/build_v7_ultralight_2026-09-05.json': '974a7b7c4c9b db5251618e8e d3aee65b3f44 123',
+ -> 'tools/fixtures/build_v7_ultralight_2026-09-05.json': '2c9a9cf687e9 db5251618e8e d3aee65b3f44 123',
+    'tools/fixtures/test_copies/cessnaMetal (1).json': '175cb1c86a64 2b3249393954 f3042235f18a 107',
+ -> 'tools/fixtures/test_copies/cessnaMetal (1).json': '7d6cae2bf46c 2b3249393954 f3042235f18a 107',
+    'tools/fixtures/test_copies/superpetrel_V4_1.json': '8a31d7586536 6e204343f411 ade57a89db88 184',
+ -> 'tools/fixtures/test_copies/superpetrel_V4_1.json': 'cfddbed63fbe 6e204343f411 ade57a89db88 184',
+CHANGE at 2bea6b213 hotfix batch 44-53: merge claude/ready/spitfire-radiators-1
+    'bugReports/cessnaFloatsWOrks.json': '6a39238b168c a65d67f2d735 3aba2179f974 134',
+ -> 'bugReports/cessnaFloatsWOrks.json': '6a39238b168c a023941c176e 3aba2179f974 134',
+    'builds/candidates/carbon_cub_ss.json': '951fb723ce84 fefa127c3fb7 fb7e5546378d 95',
+ -> 'builds/candidates/carbon_cub_ss.json': '951fb723ce84 924834f2cdda fb7e5546378d 95',
+    'builds/cub_2026-09-20_corrected.json': '67eaf6303c49 59b09f2c0aa5 4ca749961afd 97',
+ -> 'builds/cub_2026-09-20_corrected.json': '67eaf6303c49 92c4c3242a44 4ca749961afd 97',
+    'builds/jodel_2026-09-20_corrected.json': '9ea24a29c4b0 37f36395234d d2c30578b0e1 115',
+ -> 'builds/jodel_2026-09-20_corrected.json': '9ea24a29c4b0 c9f7b25e9ea7 d2c30578b0e1 115',
+    'tools/fixtures/build_v7_ultralight_2026-09-05.json': '2c9a9cf687e9 db5251618e8e d3aee65b3f44 123',
+ -> 'tools/fixtures/build_v7_ultralight_2026-09-05.json': '2c9a9cf687e9 388c961209c3 d3aee65b3f44 123',
+    'tools/fixtures/test_copies/cessnaMetal (1).json': '7d6cae2bf46c 2b3249393954 f3042235f18a 107',
+ -> 'tools/fixtures/test_copies/cessnaMetal (1).json': '7d6cae2bf46c fba08e64edf5 f3042235f18a 107',
+    'tools/fixtures/test_copies/superpetrel_V4_1.json': 'cfddbed63fbe 6e204343f411 ade57a89db88 184',
+ -> 'tools/fixtures/test_copies/superpetrel_V4_1.json': 'cfddbed63fbe fe6f8dbfe57b ade57a89db88 184',
+FINAL e27956091
+  'bugReports/cessnaFloatsWOrks.json': '6a39238b168c a023941c176e 3aba2179f974 134',
+  'builds/candidates/carbon_cub_ss.json': '951fb723ce84 924834f2cdda fb7e5546378d 95',
+  'builds/cub_2026-09-20_corrected.json': '67eaf6303c49 92c4c3242a44 4ca749961afd 97',
+  'builds/jodel_2026-09-20_corrected.json': '9ea24a29c4b0 c9f7b25e9ea7 d2c30578b0e1 115',
+  'tools/fixtures/build_v7_ultralight_2026-09-05.json': '2c9a9cf687e9 388c961209c3 d3aee65b3f44 123',
+  'tools/fixtures/test_copies/cessnaMetal (1).json': '7d6cae2bf46c fba08e64edf5 f3042235f18a 107',
+  'tools/fixtures/test_copies/superpetrel_V4_1.json': 'cfddbed63fbe fe6f8dbfe57b ade57a89db88 184',
+

@@ -1,0 +1,11 @@
+job: reds-walk-skis
+ref: claude/reds-walks
+sha: 23acba20eb9e8d740338301629b7488abf4c448d
+start: 2026-12-08T03:15:37Z
+nproc: 4
+node: v22.23.5
+NOTE: ref claude/reds-walks is at 23acba20e, not the expected 243cfc18a; ran the live ref.
+cmd: git fetch --unshallow origin || true; git fetch origin master; ABS=$(pwd)/flyDiy/tools/reds_walk; git worktree add --detach ../wt-skis 81b13f30a; SEED=0b5b23b5a,4f6ce350c,34caa3c22,2bea6b213,00251b5d2 WALK_OUT=ci/reds-walk-skis/walk_out node flyDiy/tools/reds_walk/digest_walk.js ../wt-skis 81b13f30a e27956091 skis -- node $ABS/skis_print.js
+exit: 0
+end: 2026-12-08T03:25:07Z
+out: claude/ci-results-reds-walk-skis (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
