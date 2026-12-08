@@ -3188,12 +3188,13 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
   // roads that both pass THROUGH one junction - is held at the junction's height across the WHOLE flat bed of the road it
   // crosses (half its graded width), not 7 m: a 5.6 m lane over HOME's 24 m east taxiway held 7 m and eased its own grade
   // back in over the taxiway's last 5 m, lifting the paving 14-38 cm. A spur's end and every junction whose crossed road's
-  // bed is under 14 m wide keep the 7 m, to the bit.
+  // bed and band reach under 7 m from its centre keep the 7 m, to the bit. The hold also spans the crossed road's declared band (8 Dec, probe m4: the
+  // taxiway's 3 m worn band rose 5-11 cm under r39's ease when the hold stopped at the bed's edge).
   const JX = new Map();   // junction id -> [{ r, half }] for each graded road passing THROUGH it
   for (const r of roads) {
     if (r.graded === false || !Array.isArray(r.nodes)) continue;
     const W = r.wp || r.pts;
-    for (let i = 1; i + 1 < W.length && i < r.nodes.length; i++) { const jid = r.nodes[i]; if (!jid) continue; if (!JX.has(jid)) JX.set(jid, []); JX.get(jid).push({ r, half: roadGradeW(r, 0).width / 2 }); }
+    for (let i = 1; i + 1 < W.length && i < r.nodes.length; i++) { const jid = r.nodes[i]; if (!jid) continue; if (!JX.has(jid)) JX.set(jid, []); JX.get(jid).push({ r, half: roadGradeW(r, 0).width / 2 + (+r.band > 0 ? +r.band : 0) }); }   // its flat bed AND its declared band: the worn edge is paving too
   }
   const holdAt = (jid, r, isEnd) => { let h = 7; if (!isEnd) for (const q of JX.get(jid) || []) if (q.r !== r) h = Math.max(h, q.half); return h; };
   for (const r of roads) {
