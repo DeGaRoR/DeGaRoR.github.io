@@ -2546,7 +2546,11 @@ function make(THREE, scene, world, rec0, opts) {
     if (!cm || cm.isShaderMaterial || typeof cm.clone !== 'function') return cm;
     const B = HLOD.band || (HLOD.band = new Map()); let c = B.get(cm); if (c) return c;
     const h = Object.prototype.hasOwnProperty.call(cm, 'onBeforeCompile') ? cm.onBeforeCompile : (cm._atmoHook || null);
-    c = cm.clone(); c.userData = cm.userData;
+    // (FREEZE D, PERF-LEAD 8 Dec: three's Material.copy deep-copies userData through JSON - a texture in it went through
+    // toJSON -> toDataURL, a PNG encode per material, for a copy thrown away on the next line: the clone takes none)
+    const ud = cm.userData; cm.userData = {};
+    try { c = cm.clone(); } finally { cm.userData = ud; }
+    c.userData = ud;
     c.onBeforeCompile = function (sh, r) {
       if (h) h.call(this, sh, r);
       if (sh.fragmentShader.indexOf('vViewPosition') < 0 || sh.fragmentShader.indexOf('#include <clipping_planes_fragment>') < 0 || sh.vertexShader.indexOf('#include <project_vertex>') < 0) return;

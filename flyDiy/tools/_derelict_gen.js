@@ -529,7 +529,9 @@ const nrm2 = (a, b) => { const x = a[0] + b[0], y = a[1] + b[1], l = Math.hypot(
 function barrierCanvas() {
   if (typeof document === 'undefined') return null;
   const W = 1024, mk = () => { const c = document.createElement('canvas'); c.width = c.height = W; return c; };
-  const cD = mk(), cR = mk(), cH = mk(), gD = cD.getContext('2d'), gR = cR.getContext('2d'), gH = cH.getContext('2d');
+  // (FREEZE C, PERF-LEAD 8 Dec: the height sheet is read back for the Sobel below - on a GPU canvas getImageData waited
+  // 81 ms on the GPU, in the shed's task; a CPU-backed context (willReadFrequently) reads its own memory)
+  const cD = mk(), cR = mk(), cH = mk(), gD = cD.getContext('2d'), gR = cR.getContext('2d'), gH = cH.getContext('2d', { willReadFrequently: true });
   const r = rng(19420916), rr = (a, b) => a + (b - a) * r();
   const PX = BARRIER.PXM, { pts, t, segN, P } = BPATH;
   gR.fillStyle = 'rgb(105,105,105)'; gR.fillRect(0, 0, W, W);             // moulded HDPE: a satin 0.41
