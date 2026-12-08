@@ -951,10 +951,31 @@ function flankOf(mesh, sgn, box) {
       if (f.win) glassV.push([a[2], a[1]], [b[2], b[1]], [c[2], c[1]]);
     }
   }
+  // R5 (2b, PERF-LEAD 7 Dec; the user: "absolute garage responsiveness"): THE FACES BUCKETED. find() walked every flank
+  // triangle for each of rectClear's 45 samples, over up to 6 561 candidates a clearSite search (the off-the-doors
+  // fittings: 103 of the access layer's 165 ms on the Jodel's span release). A grid over the triangles' (z, y) boxes,
+  // each cell keeping its triangles in the list's own order: the same triangles tested, in the same order, for any
+  // point (a point outside a triangle's box was skipped anyway) - the same answer, ties included. Built at the first find
+  const G = { n: 0 };
+  const grid = () => {
+    let Z0 = Infinity, Z1 = -Infinity, Y0 = Infinity, Y1 = -Infinity;
+    for (const t of tris) { if (t.z0 < Z0) Z0 = t.z0; if (t.z1 > Z1) Z1 = t.z1; if (t.y0 < Y0) Y0 = t.y0; if (t.y1 > Y1) Y1 = t.y1; }
+    const n = Math.max(1, Math.min(64, Math.round(Math.sqrt(tris.length / 2))));
+    const dz = (Z1 - Z0) / n || 1, dy = (Y1 - Y0) / n || 1;
+    const ci = (v, v0, d) => Math.max(0, Math.min(n - 1, Math.floor((v - v0) / d)));
+    const cells = Array.from({ length: n * n }, () => []);
+    for (const t of tris) {
+      const a0 = ci(t.z0, Z0, dz), a1 = ci(t.z1, Z0, dz), b0 = ci(t.y0, Y0, dy), b1 = ci(t.y1, Y0, dy);
+      for (let a = a0; a <= a1; a++) for (let b = b0; b <= b1; b++) cells[a * n + b].push(t);
+    }
+    Object.assign(G, { n, Z0, Z1, Y0, Y1, dz, dy, ci, cells });
+  };
   // the outermost face over (z, y): its point and normal
   const find = (z, y) => {
+    if (!G.n) grid();
+    if (z < G.Z0 || z > G.Z1 || y < G.Y0 || y > G.Y1) return null;
     let best = null;
-    for (const t of tris) {
+    for (const t of G.cells[G.ci(z, G.Z0, G.dz) * G.n + G.ci(y, G.Y0, G.dy)]) {
       if (z < t.z0 || z > t.z1 || y < t.y0 || y > t.y1) continue;
       const { a, b, c } = t;
       const d = (b[2] - a[2]) * (c[1] - a[1]) - (c[2] - a[2]) * (b[1] - a[1]);
@@ -1024,8 +1045,43 @@ function pillarSite(mesh, sgn, z0, z1, y, hl, hh, o) {
 // its sill before it goes along to a post or up it) - whose
 // samples are all on skin that is not a door's (or what `o.ok` accepts), off the glass, and that `avoid` does not
 // refuse. -> a site or null.
+// R5 (2b, PERF-LEAD 7 Dec): THE SAME SEARCH, ONCE. A release that kept the sheet (a wing row, a tail row) ran the
+// access layer's off-the-doors searches again on the same skin for the same fittings: two thirds of the layer's task
+// (the Jodel: 103 of 165 ms in five calls). The caller passes `o.memo`, a key it built for what its `avoid` and `ok`
+// read (memoKey below: the sheet's stamp and the pillars' survey, once a layer run; then the plates it already
+// placed on that flank); with the call's own numbers it finds the answer of a search already made. The answer is
+// handed back as a copy. Off: ?sitememo=0, FIT_SITE.memoOn = false, or RELEASE_FAST_OFF (GATE INSTANT's long way).
+const CLEAR_MEMO = new Map();
+const strH = s => { s = String(s); let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 1000003; return h; };
+function memoKey(mesh, extra) {
+  if (!memoOn() || !mesh || !mesh.V || !mesh.F) return null;
+  let x; try { x = JSON.stringify(extra === undefined ? null : extra); } catch (e) { return null; }
+  const V = mesh.V, F = mesh.F, SH = new Map(); let a = 0, b = 0;
+  const sh = s => { if (s == null) return 0; let h = SH.get(s); if (h === undefined) SH.set(s, h = strH(s)); return h; };
+  for (let i = 0; i < V.length; i++) { const p = V[i]; a += (p[0] + p[1] * 3.1 + p[2] * 7.3) * ((i % 13) + 1); }
+  for (let i = 0; i < F.length; i++) { const f = F[i]; if (!f || !f.v) { b += 0.5; continue; }
+    let s = f.v.length * 31 + sh(f.m) + sh(f.doorKey) * 3 + (f.win ? 17 : 0) + (f.shoulder ? 19 : 0) + (f.doorPanel ? 23 : 0);
+    for (let j = 0; j < f.v.length; j++) s += f.v[j] * (j + 2);
+    b += s * ((i % 11) + 1); }
+  return V.length + ':' + F.length + ':' + a + ':' + b + ':' + x.length + ':' + strH(x);
+}
+function memoOn() {
+  const W = typeof window !== 'undefined' ? window : null;
+  if (W && W.RELEASE_FAST_OFF) return false;
+  if (API.memoOn === false) return false;
+  return !/(^|[?&])sitememo=0(&|$)/.test((typeof location !== 'undefined' && location.search) || '');
+}
+const siteCopy = s => s && JSON.parse(JSON.stringify(s));
 function clearSite(mesh, sgn, z, y, hl, hh, o) {
   o = o || {};
+  if (o.memo && memoOn()) {
+    const k = o.memo + '|' + [sgn, z, y, hl, hh, +o.FS || 1, o.reach || 0.4].join(',');
+    if (CLEAR_MEMO.has(k)) { API.memoHits = (API.memoHits || 0) + 1; return siteCopy(CLEAR_MEMO.get(k)); }
+    const r = clearSite(mesh, sgn, z, y, hl, hh, Object.assign({}, o, { memo: null }));
+    if (CLEAR_MEMO.size > 400) CLEAR_MEMO.clear();
+    CLEAR_MEMO.set(k, siteCopy(r));
+    return r;
+  }
   const U = +o.FS || 1, reach = (o.reach || 0.4) / U, step = 0.01 / U;
   const FL = flankOf(mesh, sgn, { z0: z - reach - hl - 0.1 / U, z1: z + reach + hl + 0.1 / U, y0: y - reach - hh - 0.1 / U, y1: y + reach + hh + 0.1 / U });
   const ok = o.ok || (f => !f.doorKey && !FLANK_SKIP.has(f.m));
@@ -1151,7 +1207,7 @@ function handleOffGlass(mesh, site, o) {
   return null;
 }
 
-const API = { accessSites, fieldHits, siteToAF, snapTo, sectionCY, frameAt, doorHandleSite, pillarSite, clearSite,
+const API = { memoKey, accessSites, fieldHits, siteToAF, snapTo, sectionCY, frameAt, doorHandleSite, pillarSite, clearSite,
               doorHandleOnSkin, handleOffGlass, flankOf, rectClear,
               sectionArc, AX_RAIL, crownSite, crownRings, crownAtZ, geoMesh,
               NOT_SKIN, AX_METRIC, AX_STRUCT, fieldScan, fieldIndexQuery };

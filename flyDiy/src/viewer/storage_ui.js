@@ -157,7 +157,7 @@
       if (T.length) {
         const se = mk('select', 'hsSend'); se.setAttribute('aria-label', 'send ' + name + ' to');
         const o0 = mk('option', null, 'send to…'); o0.value = ''; se.appendChild(o0);
-        for (const t of T) { const o = mk('option', null, (t.main ? 'the main hangar' : 'the hangar') + ' at ' + t.base); o.value = t.id; se.appendChild(o); }
+        for (const t of T) { const o = mk('option', null, t.words || ((t.main ? 'the main hangar' : 'the hangar') + ' at ' + t.base)); o.value = t.id; se.appendChild(o); }   // (WS-232: t.words, the hangar's name)
         se.addEventListener('click', ev => ev.stopPropagation());
         se.addEventListener('change', () => { if (!se.value) return; const r = A.sendTo(name, se.value);
           if (!r.ok) { se.value = ''; b.appendChild(mk('small', 'hsWhy', r.why)); } });
@@ -331,7 +331,8 @@
     box.innerHTML = '';
     const V = A && A.view ? A.view() : null;
     const head = mk('div', 'hsH');
-    head.appendChild(mk('span', null, 'STORAGE' + (V ? ' · ' + V.hangar + (V.aero !== V.hangar ? ' at ' + V.aero : '') : '')));
+    // WS-232 (the user 6 Dec): the hangar's words ('the medium hangar at Jolene AFB 13/31'), not its ids ('HOME.2 at HOME')
+    head.appendChild(mk('span', null, 'STORAGE' + (V ? ' · ' + (V.words || V.hangar) : '')));
     const x = mk('button', 'dfPill hsClose', 'close'); x.type = 'button'; x.addEventListener('click', close);
     head.appendChild(x);
     box.appendChild(head);

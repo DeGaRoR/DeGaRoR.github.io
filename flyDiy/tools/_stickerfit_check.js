@@ -4,12 +4,15 @@
 // 0.81 m chord, its first cell half past the leading edge; the Cessna's fin measured 6 mm wide). Node, the garage's own
 // layers built headless (tools/_scene_headless.js, the quickshot door: every material tagged with its surface class and
 // whether it takes a marking), stickers.js's own landmarks and fit:
-//   FIT     on every bundled card (the plane list's player classes with a file), with 1 to 7 cells
-//           worn (six tests + the master in the row), every cell of the block lies on the fin's faces that take the
+//   FIT     on every bundled card (the plane list's player classes with a file), with 1 to every cell that can be
+//           worn (STICKER_ORDER, + the master in the row while STICKER_MASTER_ON - the user 6 Dec: "2 stickers only: bench
+//           check and test flight", so 1-2 today; it was 1-7, six tests + the master), every cell of the block lies on the fin's faces that take the
 //           marking - 13 points of each roundel (its centre and twelve round its rim, at 0.95 of the radius), each where
 //           the FRONT face seen from the strip's side (+x) is a tail-class face that takes markings - not the rudder, the
 //           fuselage, a hinge in front of it - in the side projection the decal paints through
 //   FULL    at the default size: the roundels keep 120 mm wherever a two- or three-row block fits (printed per card)
+//   NO FIN  a card whose measured scene has no fin faces (a V tail: the Lazair's, the Risen's) puts the strip on the rear
+//           fuselage (place aft), never hung off a fin that is not there (STICKERFIT 7 Dec)
 //   MASTER  the master's default is the row (resolve -> { row: true }); in it, a cell's size
 //   node tools/_stickerfit_check.js [--selftest] [--only <file,...>]  -> "GATE STICKERFIT: PASS|FAIL"
 //   --selftest: the old strip (no fit: the measured band, all six places kept) must go red on the Chinook
@@ -23,7 +26,7 @@ SH.context({ whole: true });
 const C = SH.context({ whole: true }), W = C.ctx;
 const STK_SRC = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'stickers.js'), 'utf8');
 // stickers.js in its own function scope (so a mutated copy can load beside it): its resolve, landmarks and order
-const loadStickers = src => vm.runInContext('(function () {\n' + src + '\n;return { stickerResolve, stickerLandmarks, stickerAvoid, STICKER_ORDER, STICKER_MASTER, STICKER_MASTER_ROW };\n})()', W, { filename: 'stickers.js' });
+const loadStickers = src => vm.runInContext('(function () {\n' + src + '\n;return { stickerResolve, stickerLandmarks, stickerAvoid, STICKER_ORDER, STICKER_MASTER, STICKER_MASTER_ROW, STICKER_MASTER_ON: typeof STICKER_MASTER_ON === \'undefined\' ? true : STICKER_MASTER_ON };\n})()', W, { filename: 'stickers.js' });
 const ST = loadStickers(STK_SRC);
 const A = W.AEROSKIN;
 
@@ -78,10 +81,12 @@ function checkCard(STK, f) {
   W.AERO_EXTRA_DECALS = hook;
   const avoid = STK.stickerAvoid(fixed);
   res.marks = avoid.length;
-  for (let n = 1; n <= 7; n++) {
+  const NMAX = STK.STICKER_ORDER.length + (STK.STICKER_MASTER_ON ? 1 : 0);
+  for (let n = 1; n <= NMAX; n++) {
     const R = STK.stickerResolve(D, L, 'strip', n, avoid);
     if (!R) { res.bad.push(n + ' cells: no strip'); continue; }
     res.place = R.place;
+    if (!res.faces && R.place !== 'aft') res.bad.push(n + ' worn: no fin faces, yet the strip is placed ' + R.place + ' (not the rear fuselage)');
     if (R.mode !== 'side') { res.rows.push(n + ':' + R.place); continue; }   // (a card that moved its strip off the fin: not this check's)
     res.rows.push(n + ':' + R.rows + 'x' + R.cols + (R.d < 0.1199 ? '@' + Math.round(R.d * 1000) + 'mm' : ''));
     cellsOf(R, n).forEach(([ca, cu], j) => {

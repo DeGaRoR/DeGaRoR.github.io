@@ -642,7 +642,7 @@ const ECON_REF = {
     { m: 'hangar2', k: 'acquire', aero: 'tw_ski', plot: 'tw_ski', shell: 'field' },
   ],
   // what each validated design wants of a hangar (hangarWants on its build file; GATE ECON re-derives it)
-  wants: { cub: ['tube'], jodel: ['wood'], c172: ['metal'], c172f: ['metal'], twinf: ['tube'] },
+  wants: { cub: ['tube'], jodel: ['wood'], c172: ['metal'], c172stol: ['metal'], c172f: ['metal'], twinf: ['tube'] },
   hour: 12,
 };
 

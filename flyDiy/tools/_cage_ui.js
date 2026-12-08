@@ -1770,6 +1770,64 @@ function dragSettleLater(how, key) {
   requestAnimationFrame(() => { if (R.done) return; clearTimeout(R.t); R.t = setTimeout(() => relRun(R), 0); });
 }
 function releaseFlush() { if (REL_PEND) relRun(REL_PEND); }
+// R5 (2a, PERF-LEAD 7 Dec; the user: "Can't we just properly separate these tracks and keep absolute garage
+// responsiveness?"): THE DETAIL LAYERS AFTER THE RELEASE, ONE A TASK. A release's plan ran the four detail layers
+// (CAGE_CHAIN.DEFERS: the access fittings, the lights, the tanks, the hinges - nothing reads them, FEEDS) in the same task
+// as the structure: a wing-span release ~150 ms on the user's 1060, access alone up to 135. Now the release builds the
+// structure and leaves those layers standing as they were (drawn: hidden after a drag, as the drag left them) and STALE;
+// each then runs alone in a fresh task (scheduler.postTask 'background' where it exists, else setTimeout 0), giving way to
+// pending input (navigator.scheduling.isInputPending) before each: the layer and the chain's bookkeeping only; the LAST
+// slice (a task of its own) runs the always-run layers and the release's tail once (releaseSteps 'last': the floor round every sliced layer,
+// the panels, the paint record, the weathering, the rows, the draw). A held pointer or a waiting release pauses them; a
+// release cancels them and makes its own list (the stale ones, and the tail of those already run: OWED); a whole build
+// runs every layer and the tail. A layer still stale when its turn comes runs; one a build has run since is skipped. CAGE_UI.releaseFlush() runs the rest now (the gates' compare, the
+// snapshot: CAGE_UI.sliceFlush). Off: ?relslice=0, or CAGE_UI.releaseSlice = false - the release as before.
+let SLICE = null;                       // { built, left: [layer names still to run], all: [every sliced one], done, waits }
+const sliceOff = () => (window.CAGE_UI && window.CAGE_UI.releaseSlice === false) ||
+  /(^|[?&])relslice=0(&|$)/.test((typeof location !== 'undefined' && location.search) || '');
+// OWED: the layers a 'mid' slice ran whose tail (the floor round them, the weathering ...) has not run yet - the next
+// release's tail takes them (a release that comes before the last slice, sliceCancel)
+const SLICE_OWED = new Set();
+function sliceCancel() { if (SLICE) { SLICE.done = true; SLICE = null; } }
+function sliceNext(S) {
+  const go = () => sliceRun(S, false);
+  const sch = typeof scheduler !== 'undefined' && scheduler && typeof scheduler.postTask === 'function' ? scheduler : null;
+  if (sch) { try { sch.postTask(go, { priority: 'background' }).catch(() => {}); return; } catch (e) {} }
+  setTimeout(go, 0);
+}
+function sliceRun(S, now) {
+  if (S.done || SLICE !== S) return;
+  const CH = window.CAGE_CHAIN;
+  // a new sheet (a whole build: nothing is left stale) - stop
+  if (!CH || S.built !== LAST_SHEET || !meshObj || S.built.mesh !== MS) { SLICE_OWED.clear(); sliceCancel(); return; }
+  // a held pointer or a release waiting: later (a drag's release makes its own list, sliceCancel; a press that does not
+  // drag lets these go on)
+  if (!now && (REL_PEND || DRAG_ON)) { setTimeout(() => sliceRun(S, false), 50); return; }
+  if (!now) {
+    const sc = typeof navigator !== 'undefined' ? navigator.scheduling : null;
+    if (sc && typeof sc.isInputPending === 'function' && sc.isInputPending() && ++S.waits < 30) { setTimeout(() => sliceRun(S, false), 16); return; }
+  }
+  const staleOf = n => { const l = CH.layers.find(x => x.name === n); return !!(l && l.stale); };
+  let name = null;
+  while (S.left.length && !name) { const n = S.left.shift(); if (staleOf(n)) name = n; }
+  // every layer in a task of its own, then the LAST slice: the always-run layers and the release's tail (releaseSteps),
+  // a task of its own too (the floor cut again round the sliced layers, the weathering: ~80 ms on the Cessna 172)
+  const last = !name;
+  let plan = null;
+  if (last) { plan = CH.only ? CH.only(name ? [name] : []) : null; if (plan) plan.why = plan.why.map(w => w === 'only' ? 'slice' : w); }
+  else plan = { run: CH.layers.map(l => l.name === name), why: CH.layers.map(l => l.name === name ? 'slice' : '') };
+  if (!plan) { sliceCancel(); return; }
+  const t0 = geNow();
+  geBegin(); GE.path = 'release slice';
+  try { for (const _ of releaseSteps(S.built, plan, last ? 'last' : 'mid', last ? S.all : null)) { /* this task */ } if (last) eyeAfterBuild(); }
+  catch (e) { console.error('CAGE_UI: a release slice did not build —', e); S.left.length = 0; }
+  finally { GE.nb = 1; GE.build = geNow() - t0; geEnd('slice', name || 'tail'); }
+  if (last) SLICE_OWED.clear(); else if (name) SLICE_OWED.add(name);
+  if (last) { S.done = true; if (SLICE === S) SLICE = null; return; }
+  if (!now) sliceNext(S);
+}
+function sliceFlush() { const S = SLICE; let k = 0; while (S && SLICE === S && !S.done && k++ < 16) sliceRun(S, true); }
+function releaseFlushAll() { releaseFlush(); sliceFlush(); }
 let BUSY_EL = null;
 function busySpin(on) {
   if (typeof document === 'undefined' || !document.createElement) return;
@@ -2366,7 +2424,7 @@ const preKey = () => {
   } catch (e) { return null; }
 };
 let PRE_KEY = null, STAT0 = '', WHOLE_SEQ = 0;      // WHOLE_SEQ: the chain's run counter after the last whole build
-const RELEASE_INFO = { n: 0, whole: 0, last: null };
+const RELEASE_INFO = { n: 0, whole: 0, last: null, slices: 0, lastSlice: null };   // (R5: slices - the detail layers' own tasks)
 function releaseWhy(built) {
   const CH = window.CAGE_CHAIN;
   if (!RELEASE && !CG_ONLY) return 'not a release';
@@ -2384,23 +2442,32 @@ function releaseWhy(built) {
   // the whole build measures it at its own; it no longer sends the release whole)
   return '';
 }
-function* releaseSteps(built, rplan) {
+// R5 (2a): isSlice - a detail layer's own task after the release (SLICE, above): 'mid' runs its layer and the chain's own
+// bookkeeping (the sections, the scene's order, the late hooks); 'last' adds the release's tail once, for every sliced layer
+// (sliced: their names) - the floor, the panels, the paint record, the weathering, the rows, the draw. The finish panels
+// are the release's own (applied before any layer ran, as a release applies them)
+function* releaseSteps(built, rplan, isSlice, sliced) {
   const t0 = performance.now();
   const CH = window.CAGE_CHAIN, spec = built.spec, sFix = built.sheet;
   // the build's own order: the finish panels, then the chain in its own task when the caller slices
-  try { buildMatPanel(); decRange(); decApplyRanges(); applyDecals(); }
-  catch (e) { console.error('CAGE_UI: the finish panels did not build —', e); }
+  if (!isSlice) {
+    try { buildMatPanel(); decRange(); decApplyRanges(); applyDecals(); }
+    catch (e) { console.error('CAGE_UI: the finish panels did not build —', e); }
+  }
   SEC_EPOCH++;
-  yield 'post';
+  if (!isSlice) yield 'post';
   DRAG_LATE = false;
   if (DRAG_T) { clearTimeout(DRAG_T); DRAG_T = null; }
   const ci = CH.layers.findIndex(l => l.name === 'crew');
   const FL = window.CAGE_CREW_FLOOR;
+  // (R5 (2a): a mid slice takes the floor out too - a whole build's chain never sees this build's floor, and the Cub's
+  // tank laid out against it drew five meshes the plain build does not, GATE INSTANTREL wgSpan; it goes back uncut,
+  // the last slice cuts it once round every sliced layer)
   const floorOut = ci >= 0 && !rplan.run[ci] && FL && FL.detach ? FL.detach() : false;
   const stat = { textContent: STAT0 };
   const ctx = { scene, spec, mesh: sFix, P, stat, defer: false };
   try { CH.run(ctx, P, rplan); } catch (e) { console.error('page post hook (release):', e); }
-  try { wellApply(); wingWellApply(); nacWellApply(); } catch (e) { console.error('wells:', e); }     // RETRACT G4/G5 (GR: the nacelles)
+  if (isSlice !== 'mid') try { wellApply(); wingWellApply(); nacWellApply(); } catch (e) { console.error('wells:', e); }     // RETRACT G4/G5 (GR: the nacelles)
   if ($('stat')) $('stat').textContent = STAT0 + CH.layers.map(l => l.statApp || '').join('');
   // the scene's order as a whole build leaves it: everything else as it stands, the fuselage's own objects, then each
   // layer's groups in the chain's order (a layer that ran re-added its groups at the end)
@@ -2418,10 +2485,12 @@ function* releaseSteps(built, rplan) {
   }
   standParts(built, false);
   // the floor: cut again when any layer but the always-run ones ran (it is cut round their meshes), else put back
-  const ran = rplan.run.some((r, i) => r && rplan.why[i] !== 'always');
+  const slicedOf = l => !!(sliced && sliced.includes(l.name));
+  const ran = rplan.run.some((r, i) => r && rplan.why[i] !== 'always') || !!(sliced && sliced.length);
   let floor = 'kept';
-  if (floorOut) {
-    const tops = []; CH.layers.forEach((l, i) => { if (rplan.run[i]) for (const o of l.objs || []) tops.push(o); });
+  if (floorOut && isSlice === 'mid') { FL.reattach(); floor = 'put back (a slice)'; }
+  else if (floorOut) {
+    const tops = []; CH.layers.forEach((l, i) => { if (rplan.run[i] || slicedOf(l)) for (const o of l.objs || []) tops.push(o); });
     if (ran && (!FL.needs || FL.needs(tops))) { const sink = SEC_SINK = new Set(); try { FL.rebuild(); } finally { SEC_SINK = null; } LATE_SECS = sink; floor = 'cut again'; }
     else { FL.reattach(); floor = ran ? 'put back (nothing re-run reaches its band)' : 'put back'; }
   }
@@ -2432,6 +2501,11 @@ function* releaseSteps(built, rplan) {
   if (!lateRan && floor !== 'cut again') for (const k of LATE_SECS) if (k in SEC_CTX) SEC_LIVE[k] = SEC_EPOCH;
   for (const k in SEC_LIVE)
     if (SEC_LIVE[k] !== SEC_EPOCH) { delete SEC_LIVE[k]; delete SEC_CTX[k]; }
+  if (isSlice === 'mid') {
+    WHOLE_SEQ = CH.seqNow ? CH.seqNow() : WHOLE_SEQ;
+    RELEASE_INFO.slices++; RELEASE_INFO.lastSlice = { ran: CH.layers.filter((l, i) => rplan.run[i]).map(l => l.name), floor: 'last slice', ms: +(performance.now() - t0).toFixed(1) };
+    return;
+  }
   try { buildMatPanel(); } catch (e) {}
   // the paint record keeps what the meshes wear: a material no mesh wears any more leaves it
   {
@@ -2449,6 +2523,7 @@ function* releaseSteps(built, rplan) {
   syncFollow();
   draw();
   WHOLE_SEQ = CH.seqNow ? CH.seqNow() : WHOLE_SEQ;      // what stands is a whole build's aeroplane
+  if (isSlice) { RELEASE_INFO.slices++; RELEASE_INFO.lastSlice = { ran: CH.layers.filter((l, i) => rplan.run[i]).map(l => l.name), floor, ms: +(performance.now() - t0).toFixed(1) }; return; }
   RELEASE_INFO.n++;
   RELEASE_INFO.last = { ran: CH.layers.filter((l, i) => rplan.run[i]).map(l => l.name), why: rplan.why.map((y, i) => y ? CH.layers[i].name + '(' + y + ')' : null).filter(Boolean).join(' '),
     floor, ms: +(performance.now() - t0).toFixed(1) };
@@ -2619,12 +2694,30 @@ function* buildSteps() {
           CRAFT_KEY = craftKey();
         }
       }
-      GE.path = 'release plan'; yield* releaseSteps(built, rplan); eyeAfterBuild(); return;
+      // R5 (2a): the detail layers leave this task (SLICE, above) - not one the caller forced
+      sliceCancel();
+      let sliced = null;
+      if (!sliceOff() && CH.DEFERS && CH.only && typeof setTimeout === 'function')
+        CH.layers.forEach((l, i) => {
+          if (!rplan.run[i] || !CH.DEFERS.has(l.name) || rplan.why[i] === 'always' || (Array.isArray(RF) && RF.includes(l.name))) return;
+          rplan.run[i] = false; rplan.why[i] = ''; l.stale = true; (sliced || (sliced = [])).push(l.name);
+        });
+      const owed = [...SLICE_OWED].filter(n => !(sliced && sliced.includes(n)));
+      GE.path = 'release plan'; yield* releaseSteps(built, rplan, undefined, sliced ? null : owed);
+      eyeAfterBuild();
+      if (!sliced) SLICE_OWED.clear();
+      if (sliced) {
+        if (RELEASE_INFO.last) RELEASE_INFO.last.sliced = sliced.join(' ');
+        SLICE = { built, left: sliced.slice(), all: sliced.concat(owed), done: false, waits: 0 };
+        sliceNext(SLICE);
+      }
+      return;
     }
     RELEASE_INFO.whole++; RELEASE_INFO.last = { whole: crewMoved ? 'the crew moved in the drag' : wingMoved ? 'the wing moved under its engines' : sitTurned ? 'the sit turned under the crew' : (why || 'no plan') };
     GE.why = RELEASE_INFO.last.whole;
   }
   LAST_SHEET = built;
+  sliceCancel(); SLICE_OWED.clear();          // R5 (2a): a whole build runs every layer and the whole tail
   M0 = m;
   let s = built.mesh;
   MS = s;
@@ -5034,7 +5127,8 @@ function applyWeather() {
       if (!c.p) continue;
       const p = craft(c.p);
       const R = c.R || (c.st && c.st.R) || 0.2;
-      wheels.push({ x: p[0], y: p[1], z: p[2], R, hw: R * prof.hw,
+      const pw = c.st && c.st.P && c.st.P.whProfile != null && GG && GG.TYRE ? (GG.TYRE[Math.round(+c.st.P.whProfile || 0)] || prof) : prof;   // WS-236
+      wheels.push({ x: p[0], y: p[1], z: p[2], R, hw: R * pw.hw,
                     kind: (c.st && c.st.leg === 3) ? 'T' : 'M' });
     }
   } catch (e) { console.error('weather: wheels', e); }
@@ -5919,8 +6013,6 @@ function buildDecPanel() {
       }
       return true;
     };
-    if (!thumbFill() && typeof window !== 'undefined' && typeof window.FLYDIY_LAZY === 'function')
-      try { window.FLYDIY_LAZY('livery_marks').then(() => { thumbFill(); if (A.aeroVinylReady) A.aeroVinylReady(); draw(); }); } catch (e) {}
     for (let li = 1; li <= A.AERO_VINYL_N; li++) {
       const q = 'vn' + li;
       const det = document.createElement('details');
@@ -5941,6 +6033,9 @@ function buildDecPanel() {
       // the mark: twelve buttons, the picked one outlined
       {
         const d = row('mark', 'the twelve North Coast marks: one colour, cut from vinyl', det);
+        // WS-253 (the user, 7 Dec): two lines of six marks in a one-line row (#edRows .r is 30 px) spilled over the rows under
+        // it - the row grows to its grid (GARAGEBUGS-PAGE: no garage row's widget leaves its row)
+        d.style.height = 'auto'; d.style.padding = '3px 0';
         const grid = document.createElement('div');
         grid.style.cssText = 'flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:3px';
         const btns = [];
@@ -5995,6 +6090,11 @@ function buildDecPanel() {
            (was, now) => decReframe(was, now, { l: q + 'L', c: q + 'C' }), det);
       redo();
     }
+    // WS-253b (the user, 7 Dec: "I don't wanna see numbers, I wanna see the icons"): the pictures go in once the buttons
+    // exist - this ran before the slots were made, so with the marks' geometry already loaded it filled an empty list,
+    // never asked again, and every button said its number for good
+    if (!thumbFill() && typeof window !== 'undefined' && typeof window.FLYDIY_LAZY === 'function')
+      try { window.FLYDIY_LAZY('livery_marks').then(() => { thumbFill(); if (A.aeroVinylReady) A.aeroVinylReady(); draw(); }); } catch (e) {}
   }
 
   // THE CERTIFICATION STICKERS (G208.2, the user: "we should be able to
@@ -6742,7 +6842,7 @@ if (typeof ResizeObserver !== 'undefined')
 if (PAGE.defaultStep && $('step')) $('step').value = PAGE.defaultStep;
 anchorSize();                              // the page opens at its ×1
 syncSliders();
-window.CAGE_UI = { P, build, buildCg, releaseFlush, repaint, draw, applyPreset, syncSliders, republish /* G2227 */, reg: () => decReg(),   // G318: the tape reads it
+window.CAGE_UI = { P, build, buildCg, releaseFlush: releaseFlushAll, sliceFlush, repaint, draw, applyPreset, syncSliders, republish /* G2227 */, reg: () => decReg(),   // G318: the tape reads it
   preview: PREVIEW,                      // G1442: the drag previews (n, the last plan)
   budget: BUDGET,                        // PERF-SLIDERS: the drag budget (held / rests / live ticks, each row's timed preview)
   release: RELEASE_INFO,                 // G1451: the releases (n run partially, whole, the last one's plan)

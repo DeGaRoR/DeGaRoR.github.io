@@ -7,6 +7,22 @@
 //   node tools/_stol_check.js --bench      -> the published-figures table only
 //                                             (--bench --cub: and the user's Cub with its kit, flown)
 //
+// RE-PINNED 7 Dec (REDS, reds-5; section 1's fixture was 1a223f427's, 23 Nov, + hotfix 54's skymaster / pushPull): 8 cards
+// and 2 builds re-taken WHOLE from a pristine capture on master 32f2ce618 (tools/_stol_samebits.js --capture), every other
+// card and build untouched. A built-core bisect over master (each train's flight_core.js, the old stored spec) ties every
+// move to an accepted train merge, and nothing else moved:
+//   L40N (24-25 Nov, built 501202928): chinook, floatplane - flown bits (F!) - the merge named in reds-5's commit
+//   L40R (29 Nov, built 2509e4d5c): chinook, roadster, ul1, floatplane, pusherPod, mw5, archaeopteryx - def + flown; and
+//     the builds rufus (def, flown, check) and twinFloats (its joined fuselage / float rows too) - the WS-092 merge
+//     1f7b1c86b (genOleoUsable: a strokeless tail oleo flies as the sprung leg; aid.sim), the only src/core change between
+//     the last D= core and the first D! merge
+//   L40T (30 Nov, built 6c43b5db8): radial - flown bits only - the merge named in reds-5's commit
+//   WS-231 0e58d5d67 (hotfix 65, 7 Dec): the build metal (cessna172r) - its stored spec only, the nav aerial row
+//     cage.acc_navAerial_z undefined -> 1.91; def / fly / draw / check unchanged; re-taken on master f321ce05a
+//     (/_tmp/reds/stol_build_rec.js: spec, def, fly, draw, check re-taken, the old lap kept)
+// The spec rows the capture writes differently (cage frLeanCap, boomRound(At), finVentralLand, cw_keel/deck rows at 0
+// dropped; tail.ctl / stabUp / stabDn null) are the absent keys GEN_CAGE_ROW_NEUTRAL already strips: neutral.
+//
 // The user (2026-10-10): "it's a bush flying game, and there were plans for
 // STOL wing features back in the day ... Could we resurrect that?" — slats
 // ("the mini wing on the leading edge"), endplates ("the large flat surfaces

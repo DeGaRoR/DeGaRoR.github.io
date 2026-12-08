@@ -175,6 +175,11 @@ const FAMILY = {
                  Object.assign({ dim: 'm', when: P => handKind(k) !== 'none' }, opt('z'))]);
       hand.push(['acc_' + k + '_h', label + (wing ? ' — chord' : ' — height %'), 0, wing ? 1.7 : 100, wing ? 0.01 : 0.5,
                  Object.assign({ when: P => ['flank', 'wing'].includes(handKind(k)) }, opt('h'))]);
+      // WS-231 (the user, 6 Dec, on the C172's nav aerial: "Move the antenna, and add a garage control for moving it
+      // manually"): a centreline fitting (crown, keel) moves ACROSS too - metres off the centreline, starboard +, round
+      // the section's own arc (handSites); auto is the centreline (0), and an absent row is 0: no file moves
+      hand.push(['acc_' + k + '_x', label + ' — across', -0.6, 0.6, 0.005,
+                 Object.assign({ dim: 'm', when: P => handKind(k) === 'spine' }, opt('x'))]);
     }
     if (hand.length)
       hostHand.push([NAME[fam] || fam, hand,
@@ -267,6 +272,7 @@ function autoOf(row, kind, sites, atSL0, mesh, K2) {
   if (!sites.length) return out;
   const s = sites.find(q => q.side === 'star') || sites[0];
   if (kind === 'wing') { out.z = r4(s.sL); out.h = r4(s.lv); return out; }
+  if (kind === 'spine') out.x = 0;                // WS-231: the auto site is on the centreline
   let sLc = s.sL;
   if (s.mat === 'door' || sLc == null) { const f = fieldAt(mesh, s.p); sLc = f ? f[0] : null; }
   if (sLc == null) return out;
@@ -277,13 +283,37 @@ function autoOf(row, kind, sites, atSL0, mesh, K2) {
   }
   return out;
 }
+// WS-231 ACROSS THE SPINE: a crown (keel) fitting xC cage units off the centreline, starboard +. The rails run lv 0 at the
+// keel to 5 at the crown, so from the centreline's rail down (up) the flank the point's |x| grows to the section's
+// half-width at the waist: walked in 0.05 steps, bracketed, bisected. Past the half-width it CLAMPS there (the editor
+// takes a typed value past the row's range; the section decides what is possible). Nothing found: the centre site.
+function spineAcross(mesh, sLc, atLV, xC, want) {
+  const sgn = xC < 0 ? -1 : 1, side = sgn > 0 ? 'star' : 'port', top = atLV !== 'keel';
+  const xAt = lv => { let b = null;
+    for (const h of SITE.fieldHits(mesh, SITE.AX_RAIL, sLc, lv)) if (h.p[0] * sgn > -1e-4 && (!b || h.p[0] * sgn > b.p[0] * sgn)) b = h;
+    return b ? b.p[0] * sgn : null; };
+  const want0 = Math.abs(xC), lv0 = top ? 5 : 0, d = top ? -0.05 : 0.05;
+  let a = lv0, xa = xAt(lv0), b = null;
+  if (xa == null) xa = 0;
+  for (let k = 1; k <= 50; k++) {
+    const lv = lv0 + d * k, x = xAt(lv);
+    if (x == null) continue;
+    if (x >= want0) { b = lv; break; }
+    if (x < xa - 1e-6) break;                     // past the waist: the half-width is the last point
+    a = lv; xa = x;
+  }
+  let lv = a;
+  if (b != null) for (let i = 0; i < 30; i++) { const m = (a + b) / 2, x = xAt(m); if (x == null) break; if (x < want0) a = m; else b = m; lv = (a + b) / 2; }
+  const got = SITE.accessSites(mesh, { sL: sLc, lv, snap: 'free', side });
+  return got.length ? got : SITE.accessSites(mesh, { sL: sLc, lv: atLV, snap: 'free', side: want });
+}
 // THE HAND SITE: the skin's point at that station and height, on the asked flank(s)
-function handSites(row, kind, zM, hV, atLV, want, mesh, K2, WF) {
+function handSites(row, kind, zM, hV, atLV, want, mesh, K2, WF, xM) {
   if (kind === 'wing')
     return WF ? SITE.accessSites(WF, { sL: zM, lv: hV != null ? hV : row.at.lv, sC: row.at.sC, snap: 'free',
                                        side: row.side, allow: [row.on] }) : [];
   const sLc = zM / K2;
-  if (kind === 'spine') return SITE.accessSites(mesh, { sL: sLc, lv: atLV, snap: 'free', side: want });
+  if (kind === 'spine') return xM ? spineAcross(mesh, sLc, atLV, xM / K2, want) : SITE.accessSites(mesh, { sL: sLc, lv: atLV, snap: 'free', side: want });
   const ys = sectionYs(mesh, sLc);
   if (!ys) return [];
   const yT = ys[0] + Math.max(0, Math.min(100, hV != null ? hV : 50)) / 100 * (ys[1] - ys[0]);
@@ -791,6 +821,15 @@ PAGE.post = ctx => {
     try { PSa = PSm.pillarsOf(mesh, CG2.cageResolve(ctx.spec), FS); } catch (e) { PSa = null; }
   }
   const pilMoved = [], pilTaken = [];
+  // R5 (2b): the off-the-doors searches' memo key (_fit_site.js clearSite): the sheet and the pillars' survey, once a
+  // run and a sheet; each call adds the plates already taken on its flank and its own `ok`
+  const MKS = new Map();
+  const memoOf = (m, sgn, tag) => {
+    if (!SITE.memoKey) return null;
+    if (!MKS.has(m)) MKS.set(m, SITE.memoKey(m, PSa));
+    const k = MKS.get(m); if (!k) return null;
+    try { return k + '|' + tag + '|' + JSON.stringify(pilTaken.filter(t => t.sgn === sgn)); } catch (e) { return null; }
+  };
   AUTO = {}; AUTO_BUILT = true;
   // RETRACT GM1: the wheel wells' outlines (the gear layer's cuts, cage units: u = z, v = -x) - a site inside one is moved
   const CUTS = (window.CAGE_GEAR && Array.isArray(window.CAGE_GEAR.cuts) && window.CAGE_GEAR.cuts.length) ? window.CAGE_GEAR.cuts : null;
@@ -835,7 +874,8 @@ PAGE.post = ctx => {
     // BEFORE they run; every other surface is placed auto first (the follow rows read it) and then by hand.
     const kind = handKindOf(row, atLV);
     const hz = handVal(P['acc_' + row.key + '_z']), hh = handVal(P['acc_' + row.key + '_h']);
-    const byHand = kind !== 'none' && (hz != null || hh != null);
+    const hx = kind === 'spine' ? handVal(P['acc_' + row.key + '_x']) || null : null;   // WS-231: 0 / absent = the centreline
+    const byHand = kind !== 'none' && (hz != null || hh != null || hx != null);
     const atSL = byHand && (kind === 'rod' || kind === 'boom') && hz != null ? hz : atSL0;
     // a fitting the table does not fit here, not placed by hand: its site is published (the rows), nothing drawn -
     // and a rod or boom placer is not run at all (it draws its collar as it places)
@@ -1069,7 +1109,7 @@ PAGE.post = ctx => {
             if (q) return take(q, pl.key);
           }
         }
-        const q = SITE.clearSite && SITE.clearSite(mesh, sgn, pm[2] / K2, pm[1] / K2, hl, hh, { FS: K2, avoid, reach: 0.4 });
+        const q = SITE.clearSite && SITE.clearSite(mesh, sgn, pm[2] / K2, pm[1] / K2, hl, hh, { FS: K2, avoid, reach: 0.4, memo: memoOf(mesh, sgn, 'off') });
         if (q) return take(q, 'off');
         if (anchor || onAll) return s;
         // nowhere off the doors: then wholly ON the one it overlaps (a flush hatch on a door rides it), never across
@@ -1077,7 +1117,7 @@ PAGE.post = ctx => {
         const dk = (() => { for (const d of PSa.doors) if (d.sgn === sgn && pm[2] > d.z0 - m && pm[2] < d.z1 + m) return d.doorKey; return null; })();
         const avoidT = (z, y) => pilTaken.some(t => t.sgn === sgn && Math.abs(t.z - z) < t.hl + hl + 0.01 / K2 && Math.abs(t.y - y) < t.hh + hh + 0.01 / K2);
         const q2 = dk && SITE.clearSite(mesh, sgn, pm[2] / K2, pm[1] / K2, hl, hh,
-          { FS: K2, avoid: avoidT, reach: 0.25, ok: f => f.doorKey === dk && !f.win && !['joint', 'doorSeal', 'paneEdge'].includes(f.m) });
+          { FS: K2, avoid: avoidT, reach: 0.25, memo: memoOf(mesh, sgn, 'door:' + dk), ok: f => f.doorKey === dk && !f.win && !['joint', 'doorSeal', 'paneEdge'].includes(f.m) });
         return q2 ? take(q2, 'door') : s;
       });
     }
@@ -1089,7 +1129,7 @@ PAGE.post = ctx => {
       const wantSide = typeof row.side === 'function' ? row.side(R) : row.side;
       const onSides = new Set(sites.map(q => q.side));
       sites = zM == null ? [] : handSites(row, kind, zM, hV, atLV, wantSide, mesh, K2, kind === 'wing'
-        ? (row.on === 'wing2' ? wingF2 : wingF) : null);
+        ? (row.on === 'wing2' ? wingF2 : wingF) : null, hx);
       // a hand site stays on the flanks the auto site found (a door handle stays on the door's side)
       if (onSides.size && sites.length > 1) sites = sites.filter(q => onSides.has(q.side) || q.side === 'centre');
     }
