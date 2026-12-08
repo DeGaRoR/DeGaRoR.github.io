@@ -54,6 +54,8 @@ GATE REALBAND: FAIL
 GATE GROUNDLIB: PASS
 === CMD 2026-12-08T16:06:16Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=GROUNDBOX ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
 GATE GROUNDBOX: PASS
+=== CMD 2026-12-08T16:06:20Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=GROUNDQUERY ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
+GATE GROUNDQUERY: PASS
 
 # parsed table (ID STATUS | first failing line)
 BRAKES PASS
@@ -69,6 +71,7 @@ SKIS FAIL (7) | FAIL builds/cub_2026-09-20_corrected.json: def 67eaf6303c49, she
 REALBAND FAIL | FAIL dc3r moved, the core changed (3fce445188586285 -> 97dda72e2eff6e54): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
 GROUNDLIB PASS
 GROUNDBOX PASS
+GROUNDQUERY PASS
 BATTERY: PASS
 === CMD exit=0 2026-12-08T14:09:04Z
 BATTERY: PASS
@@ -93,4 +96,6 @@ BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-08T16:06:07Z
 BATTERY: PASS
 === CMD exit=0 2026-12-08T16:06:16Z
+BATTERY: PASS
+=== CMD exit=0 2026-12-08T16:06:20Z
 BATTERY: PASS

@@ -764,3 +764,16 @@ total              0.3 s
 wall               0.3 s  (jobs 2)
 
 BATTERY: PASS
+=== CMD exit=0 2026-12-08T16:06:20Z
+=== CMD 2026-12-08T16:06:20Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=GROUNDQUERY ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
+=== GROUNDQUERY ===
+  ok   core hyp2: public pavedAt results match the walk, including reach/dPre and recomposition (1848 queries)
+  6 checks
+GATE GROUNDQUERY: PASS
+
+──────── summary ────────
+GROUNDQUERY PASS     3.4 s
+total              3.4 s
+wall               3.4 s  (jobs 2)
+
+BATTERY: PASS
