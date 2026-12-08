@@ -4,7 +4,8 @@
 // rows under the battery (tools/_cage_panel.js); the ring it snaps to and the billed centre are the core's
 // (60_gen_spec.js genBattPlace, over genRingXs / genRingST - the frame's own rings, one home); the frame bills the battery
 // on that ring's four nodes (61_gen_frame.js), the starter cable runs from it (genHarnessKg), and the box is drawn where
-// it is billed (tools/_eng_mesh.js battAt on the nose's plate, tools/_cage_eng.js battDraw on any other ring).
+// it is billed (tools/_cage_eng.js battDraw, on every ring: the bay's own box on the engine's plate stands 37 cm ahead
+// of the C172's ring 0, so a placed battery turns it off and is drawn on the billed ring, the firewall's included).
 //
 //   node tools/_battplace_check.js                     -> "GATE BATTPLACE: PASS|FAIL" (laws 1-4)
 //   node tools/_battplace_check.js --selftest          -> a copy of the core with the battPlace billing ignored: law 2
@@ -26,9 +27,10 @@
 //      snaps to a ring short of the last (never the tailpost's).
 //   3. THE DRAWN BOX IS WHERE IT IS BILLED, through the headless cage (tools/_scene_headless.js with the panel, the join
 //      re-run on the joined build as the game's garage does): the battBox's centre within 2 cm of the billed centre
-//      across the ring's section (y, z), and fore/aft within half its own depth + 2 cm (it stands off the plate on the
-//      nose; it is centred on an aft ring) - on the firewall ring (the plate) and on an aft ring.
-//   4. THE BOX STAYS INSIDE ITS RING'S SECTION (an aft ring: floor to deck, wall to wall, 1 mm).
+//      across the ring's section (y, z); fore/aft centred on an aft ring (2 cm), and on the firewall (ring 0) standing on
+//      its forward face (the engine's side): the centre within half its own depth + 2 cm, its aft face on the station
+//      (2 cm), never aft of it - one case in the scene, the bay's own box off.
+//   4. THE BOX STAYS INSIDE ITS RING'S SECTION (floor to deck, wall to wall, 1 mm), the firewall's included.
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os');
 const T = __dirname;
@@ -182,7 +184,7 @@ function cageRun(lab, spec0, bp) {
   BJ.joinIn(W);
   W.CAGE_JOIN.export();
   const rec = W.CAGE_BATT && W.CAGE_BATT.rec;
-  // the drawn battBox's own vertices: on the plate (the engine unit's mesh, the part's vertex range) or the aft case
+  // the drawn battBox's own vertices (the case battDraw stood in the scene)
   let drawn = 0;
   r2.scene.traverse(o => { if (o.name === 'cageBattery') drawn++; });
   return { billed, rec, drawn, errors: (r1.errors || []).concat(r2.errors || []), sec: billed ? C.genBattPlace(def.spec).ring : null, W };
@@ -193,7 +195,7 @@ if (!NOCAGE) {
   SH.context({ include: SH.WHOLE_LAYERS });
   SH.stubCanvas();
   const ce = console.error, cw = console.warn; console.error = () => {}; console.warn = () => {};
-  const RUNS = [['C172', 'c172', { st: 0, y: 0.45, x: 0.3 }, 'the plate (ring 0)'],
+  const RUNS = [['C172', 'c172', { st: 0, y: 0.45, x: 0.3 }, 'the firewall (ring 0)'],
                 ['C172', 'c172', { st: 0.45, y: 0.3, x: -0.4 }, 'an aft ring'],
                 ['Cub', 'cub', { st: 0.4, y: 0.5, x: 0.4 }, 'an aft ring']];
   const out = [];
@@ -210,13 +212,15 @@ if (!NOCAGE) {
     const c = r.rec.frame.centre, b = r.billed.at;
     const dSec = Math.hypot(c[1] - b[1], c[2] - b[2]), dx = Math.abs(c[0] - b[0]);
     const half = 0.5 * (r.rec.frame.max[0] - r.rec.frame.min[0]);
-    const plate = r.rec.on === 'plate';
-    ok(r.rec.ring === r.billed.ring && (where.includes('plate') ? plate : !plate && r.drawn === 1),
-      tag + ': drawn on the billed ring (' + r.rec.on + ', ring ' + r.rec.ring + ')', r.drawn + ' aft case(s) in the scene');
-    ok(dSec <= 0.02 && dx <= (plate ? half : 0) + 0.02, tag + ': the drawn battBox\'s centre is within 2 cm of the billed one',
-       'across the section ' + (100 * dSec).toFixed(1) + ' cm, fore/aft ' + (100 * dx).toFixed(1) + ' cm (half its depth ' + (100 * half).toFixed(1) + ' cm); drawn [' +
+    const fw = r.billed.ring === 0, aftFace = r.rec.frame.max[0];
+    ok(r.rec.ring === r.billed.ring && r.rec.on === (fw ? 'firewall' : 'ring') && r.drawn === 1,
+      tag + ': drawn on the billed ring (' + r.rec.on + ', ring ' + r.rec.ring + ')', r.drawn + ' case(s) in the scene');
+    ok(dSec <= 0.02 && dx <= (fw ? half : 0) + 0.02 && (!fw || (aftFace <= b[0] + 0.02 && aftFace >= b[0] - 0.02)),
+       tag + ': the drawn battBox\'s centre is within 2 cm of the billed one' + (fw ? ' (on the firewall\'s forward face)' : ''),
+       'across the section ' + (100 * dSec).toFixed(1) + ' cm, fore/aft ' + (100 * dx).toFixed(1) + ' cm (half its depth ' + (100 * half).toFixed(1) + ' cm' +
+       (fw ? ', aft face ' + (100 * (aftFace - b[0])).toFixed(1) + ' cm off the station' : '') + '); drawn [' +
        c.map(v => v.toFixed(3)).join(', ') + '], billed [' + b.map(v => v.toFixed(3)).join(', ') + ']');
-    if (!plate) {
+    {
       const s = r.sec, lo = r.rec.frame.min, hi = r.rec.frame.max, e = 1e-3;
       ok(lo[1] >= s.yb - e && hi[1] <= s.yt + e && lo[2] >= -s.w - e && hi[2] <= s.w + e,
         tag + ': the box stays inside its ring\'s section', 'y ' + lo[1].toFixed(3) + '..' + hi[1].toFixed(3) + ' in ' + s.yb.toFixed(3) + '..' + s.yt.toFixed(3) +

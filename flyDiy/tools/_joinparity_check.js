@@ -22,6 +22,8 @@
 //   5. THE CENSUS: every tool that names a validated build file loads it through tools/_load_build.js, or is declared
 //      below with the door it uses (the real page, a spec-level reader, a join under test). A new loader that reads a
 //      validated file and flies it raw fails here.
+//   6. A BATTERY PLACED BY HAND (WS-252, spec.systems.battPlace) RIDES THE CHAIN: on the metal Cessna the placement
+//      moves node's def and the page's the same way (the hand-minus-base delta, to TOL; the base's own gap is check 1's).
 //
 //   node tools/_joinparity_check.js [--selftest] [--show]
 // NEGATIVE-VERIFIED: --selftest feeds check 1 the file as written (must FAIL), plants a raw loader in the census (must
@@ -318,23 +320,75 @@ for (const via of ['pilot_trace.js', '_treecrash_lib.js', '_tour_lib.js'])
 
 // ---- 6. a battery placed by hand rides the chain (WS-252) ---------------------------------------------------------------
 // spec.systems.battPlace (the Instruments column's rows): node's load path carries it through the panel's toSpec and the
-// join's merge, and node's def is the page's own spec with the same rows set - the frame bills the battery on the ring
-// it snaps to, the same on both paths (and not where the unplaced build bills it)
+// join's merge, and THE HAND PLACEMENT MOVES NODE'S DEF AND THE PAGE'S THE SAME WAY: the def with the rows set minus the
+// def without them, node's path against the page's own spec, every node and member field, the refs and the total mass,
+// to this gate's TOL (1e-9, relative past 1) - the frame bills the battery on the same ring on both paths, and not where
+// the unplaced build bills it.
+// WHY A DELTA, NOT node = page OUTRIGHT: the unplaced metal Cessna is not node = page today (check 1's own line, e.g.
+// node 0 (S0BL).m 4.989 vs 4.982, the total 1069.6 / 1061.8 kg: a gap master carries, owned and reported by check 1).
+// Comparing the placed builds outright would only repeat that gap and could never say whether the placement rides the
+// chain; the hand-minus-base delta cancels it and holds exactly what WS-252 adds. The base gap is printed, not judged.
 console.log('== 6. a battery placed by hand rides the load chain (WS-252) ==');
+// the four defs' field-by-field delta: (a - a0) against (b - b0), numbers to TOL (relative past 1), any other value must
+// change the same way on both paths (unchanged on both, or changed to the same value)
+function deltaDiff(a, a0, b, b0) {
+  const out = { worst: 0, where: null, first: null, moved: 0 };
+  const num = (x, x0, y, y0, at) => {
+    if ([x, x0, y, y0].every(v => typeof v === 'number')) {
+      const e = Math.abs((x - x0) - (y - y0)) / Math.max(1, Math.abs(x), Math.abs(y));
+      if (e > out.worst) { out.worst = e; out.where = at; }
+      if (e > TOL && !out.first) out.first = at + ' moved ' + (x - x0) + ' (node) vs ' + (y - y0) + ' (page)';
+      if (Math.abs(y - y0) > TOL) out.moved++;
+      return;
+    }
+    if ([x, x0, y, y0].every(Array.isArray)) {
+      if (new Set([x.length, x0.length, y.length, y0.length]).size !== 1) { if (!out.first) out.first = at + ' lengths differ'; return; }
+      for (let i = 0; i < x.length; i++) num(x[i], x0[i], y[i], y0[i], at + '[' + i + ']');
+      return;
+    }
+    if ([x, x0, y, y0].every(v => v && typeof v === 'object')) {
+      for (const k of new Set([x, x0, y, y0].flatMap(Object.keys))) num(x[k], x0[k], y[k], y0[k], at + '.' + k);
+      return;
+    }
+    const J = JSON.stringify, cN = J(x) !== J(x0), cP = J(y) !== J(y0);
+    if (cP) out.moved++;
+    if ((cN !== cP || (cN && J(x) !== J(y))) && !out.first) out.first = at + ' ' + J(x0) + ' -> ' + J(x) + ' (node) vs ' + J(y0) + ' -> ' + J(y) + ' (page)';
+  };
+  const n = d => d.nodes.length;
+  if (new Set([a, a0, b, b0].map(n)).size !== 1 || new Set([a, a0, b, b0].map(d => d.beams.length)).size !== 1) {
+    out.first = 'n/nb differ: ' + [a, a0, b, b0].map(d => n(d) + '/' + d.beams.length).join(', '); return out; }
+  for (let i = 0; i < n(a); i++) num(a.nodes[i], a0.nodes[i], b.nodes[i], b0.nodes[i], 'node ' + i + ' (' + (b.nodes[i].tag || '') + ')');
+  const len = (d, m) => { const A = d.nodes[m.a].p, B = d.nodes[m.b].p; return Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]); };
+  for (let i = 0; i < a.beams.length; i++) {
+    num(a.beams[i], a0.beams[i], b.beams[i], b0.beams[i], 'member ' + i);
+    num(len(a, a.beams[i]), len(a0, a0.beams[i]), len(b, b.beams[i]), len(b0, b0.beams[i]), 'member ' + i + ' rest length');
+  }
+  num(a.refs, a0.refs, b.refs, b0.refs, 'refs');
+  const M = d => d.nodes.reduce((s, q) => s + q.m, 0);
+  out.dm = [M(a) - M(a0), M(b) - M(b0)];
+  num(M(a), M(a0), M(b), M(b0), 'total mass');
+  return out;
+}
 if (PAGE && PAGE.builds.metal) {
   const BPX = { st: 0.45, y: 0.5, x: 0.4 };
-  const env = JSON.parse(fs.readFileSync(path.join(FLY, LB.VALIDATED.metal.build), 'utf8'));
-  const sp0 = env.spec || env;
-  sp0.systems = Object.assign({}, sp0.systems, { battPlace: BPX });
-  const sN = LB.gameSpec(env);
+  const file = path.join(FLY, LB.VALIDATED.metal.build);
+  const env0 = JSON.parse(fs.readFileSync(file, 'utf8')), env = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const sp = env.spec || env;
+  sp.systems = Object.assign({}, sp.systems, { battPlace: BPX });
+  const sN0 = LB.gameSpec(env0), sN = LB.gameSpec(env);
   const sP = clone(PAGE.builds.metal.spec);
   sP.systems = Object.assign({}, sP.systems, { battPlace: BPX });
-  const dN = C.buildGen(clone(sN)), dP = C.buildGen(sP), d0 = C.buildGen(clone(PAGE.builds.metal.spec));
-  const d = defDiff(dN, dP), moved = !same(defDiff(dP, d0));
-  ok(same(d) && moved && JSON.stringify((sN.systems || {}).battPlace) === JSON.stringify(BPX) && !!(dN.parts.battAt),
-    'metal Cessna, battery placed by hand ' + JSON.stringify(BPX) + ': node = page: ' + fmtD(d) + ', carried ' +
-    JSON.stringify((sN.systems || {}).battPlace) + ', billed on ring ' + (dN.parts.battAt ? dN.parts.battAt.ring + ' (' + dN.parts.battAt.role + ')' : 'NONE') +
-    (moved ? '' : ' - NOT MOVED from the unplaced build'));
+  const dN0 = C.buildGen(clone(sN0)), dN = C.buildGen(clone(sN)), dP0 = C.buildGen(clone(PAGE.builds.metal.spec)), dP = C.buildGen(sP);
+  const base = defDiff(dN0, dP0);
+  console.log('     (the unplaced build, node against page - check 1\'s gap, not judged here: ' + fmtD(base) + ')');
+  const d = deltaDiff(dN, dN0, dP, dP0), bN = dN.parts.battAt, bP = dP.parts.battAt;
+  const carried = JSON.stringify((sN.systems || {}).battPlace) === JSON.stringify(BPX);
+  ok(!d.first && d.worst <= TOL && d.moved > 0 && carried && !!bN && !!bP && bN.ring === bP.ring && bN.role === bP.role,
+    'metal Cessna, battery placed by hand ' + JSON.stringify(BPX) + ': node and page move the same way: ' + d.moved +
+    ' field(s) moved, worst ' + d.worst.toExponential(2) + ' at ' + (d.where || '-') + ', mass ' +
+    (d.dm ? d.dm.map(x => (x >= 0 ? '+' : '') + x.toFixed(4)).join(' / ') : '?') + ' kg' + (d.first ? ' - FIRST: ' + d.first : '') +
+    ', carried ' + JSON.stringify((sN.systems || {}).battPlace) + ', billed on ring ' + (bN ? bN.ring + ' (' + bN.role + ')' : 'NONE') +
+    ' / page ' + (bP ? bP.ring + ' (' + bP.role + ')' : 'NONE') + (d.moved ? '' : ' - NOT MOVED from the unplaced build'));
 }
 
 if (SHOW && PAGE) for (const k of KEYS) {
