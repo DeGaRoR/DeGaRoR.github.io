@@ -1,0 +1,25 @@
+=== CMD 2026-12-08T05:35:08Z: node flyDiy/tools/run_gates.js --only=PREMISES,COMMITHYGIENE --jobs=2
+tools/flight_core.js (5161.6 KB), index.html (20457.6 KB), dev.html (151.0 KB), career_core.04abe504.js (679.7 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 137a3819cb2c (487 named inputs), 2343 ms
+=== COMMITHYGIENE ===
+note: 1 commit(s) since origin/master (merge-base 491c8afa1)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+[run_gates] 1/2 jobs done · running PREMISES 30 s
+[run_gates] 1/2 jobs done · running PREMISES 60 s
+=== PREMISES ===
+5b the strips' drainage domes (G413) move the bare bake at 1 of 400 outside samples — the bake's, not the layer's
+     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): marine/wharf deck, small @-1452,-8371
+  ! 14a island_jolene has no issues — terrain a44~t and tw_t_platform: two flattens at different levels overlap
+  ! 14q the record without the town has no issues — terrain a44~t and tw_t_platform: two flattens at different levels overlap
+  ! 14q ...with no issue — terrain a44~t and tw_t_platform: two flattens at different levels overlap
+GATE PREMISES: FAIL (3)
+(exit code 1)
+
+──────── summary ────────
+COMMITHYGIENE PASS     0.9 s
+PREMISES  FAIL    83.1 s
+total             84.0 s
+wall              83.1 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-08T05:36:34Z

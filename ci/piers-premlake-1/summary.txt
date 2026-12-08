@@ -1,0 +1,4 @@
+COMMITHYGIENE PASS
+PREMISES FAIL (3) | ! 14a island_jolene has no issues — terrain a44~t and tw_t_platform: two flattens at different levels overlap
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-08T05:36:34Z

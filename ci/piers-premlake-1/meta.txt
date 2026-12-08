@@ -1,0 +1,9 @@
+job piers-premlake-1
+ref claude/ready/premises-lake-1 -> 85d9480815a54b999081635c7833d7a4544681f4
+start 2026-12-08T05:35:08Z
+nproc 4
+build 0
+cwd /workspace/wt-job-piers-premlake-1
+cmd:
+node flyDiy/tools/run_gates.js --only=PREMISES,COMMITHYGIENE --jobs=2
+end 2026-12-08T05:36:34Z
