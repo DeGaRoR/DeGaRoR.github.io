@@ -438,15 +438,22 @@ function run(mut) {
     const crate = M.freightItem({ id: 'crate', kind: 'crate', kg: 30, dims: [0.6, 0.5, 0.4] }), box = M.freightItem({ id: 'box', kind: 'box', kg: 10, dims: [0.4, 0.3, 0.3] });
     // (ONE-CESSNA 15 Nov: the scenario's Cessna is THE Cessna, list:50, whose cabin top closes lower than B-CESS's - a 0.6 m drum
     //  on the 0.4 m crate met an 18 cm wide hold; the drum is 0.45 m tall, the stack still the scenario's)
+    // (8 Dec, * Planes · fleet fixes, REDS: THE STACK STANDS 20 CM FORWARD, at x 1.1 (the crate 0.80-1.40), not 1.3. The
+    //  refit 172's measured hold (FREIGHT_CARDS.c172, this gate's own re-measure) clears 1.0-1.1 m under the front and rear
+    //  seats' headliner, then its roof slopes down behind the rear seats as a 172's does: >= 46 cm wide to y 0.65 at x 1.4,
+    //  0.60 at x 1.6. Dropped at 1.3 the crate ran 1.00-1.60, its top 0.16 on the floor's -0.24 there, and the drum's top
+    //  (0.61) met the slope at its aft station by a centimetre: "the roof is too low", true, and it hid the stacking rows
+    //  behind it since L40J one-cessna-4. The rows test the stacking, not that station: at 1.1 the drum's top is 0.59 under
+    //  a 0.65 roof, and every refusal below is the same refusal it was)
     const drum = M.freightItem({ id: 'drum', kind: 'drum', kg: 60, dims: [0.45, 0.45, 0.45] });
     let sC = { v: 1, card: 'c172', pax: 0, seatsOut: [2, 3], items: [crate, box, drum], placed: [] };
-    sC = M.freightLoadMove(c172, sC, 'crate', { x: 1.3, z: 0 }).st;
-    const onTop = M.freightLoadMove(c172, sC, 'box', { x: 1.3, z: 0 });
+    sC = M.freightLoadMove(c172, sC, 'crate', { x: 1.1, z: 0 }).st;
+    const onTop = M.freightLoadMove(c172, sC, 'box', { x: 1.1, z: 0 });
     ok(onTop.ok && onTop.row.on === 'crate' && Math.abs(onTop.row.at.y0 - sC.placed[0].at.y1) < 1e-9, 'a box dropped on a crate stands on it (on: ' + onTop.row.on + ')');
     sC = onTop.st;
     const pull = M.freightLoadMove(c172, sC, 'crate', { x: 2.7, z: 0 }), pullG = M.freightLoadUnload(c172, sC, 'crate');
     ok(!pull.ok && /box is on it/.test(pull.why) && !pullG.ok, 'refused: the crate pulled from under the box (' + pull.why + ')');
-    const over = M.freightLoadMove(c172, M.freightLoadUnload(c172, sC, 'box').st, 'drum', { x: 1.3, z: 0 });
+    const over = M.freightLoadMove(c172, M.freightLoadUnload(c172, sC, 'box').st, 'drum', { x: 1.1, z: 0 });
     ok(over.ok && over.row.on === 'crate', 'the drum stands on the crate (the crate is stackable)' + (over.why ? ': ' + over.why : ''));
     const low = M.freightLoadTarget(c172, Object.assign({}, sC, { placed: sC.placed.filter(p => p.id === 'crate').map(p => Object.assign({}, p, { at: Object.assign({}, p.at, { x0: 2.4, x1: 3.0 }) })) }), 'drum', { x: 2.7, z: 0 });
     ok(!low.ok && /roof is too low|hold closes/.test(low.why), 'refused: the drum on a crate under the tail\'s low roof (' + low.why + ')');
@@ -458,7 +465,7 @@ function run(mut) {
     } else ok(false, 'refused: a box on the drum - NOT READ: the drum never stood on the crate (' + (over.why || 'no row') + ')');
     const bigOn = M.freightItem({ id: 'tub', kind: 'box', kg: 10, dims: [0.9, 0.3, 0.6] });
     const sO = Object.assign({}, sC, { items: sC.items.concat([bigOn]), placed: sC.placed.filter(p => p.id === 'crate') });
-    const rO = M.freightLoadTarget(c172, sO, 'tub', { x: 1.3, z: 0 });
+    const rO = M.freightLoadTarget(c172, sO, 'tub', { x: 1.1, z: 0 });
     ok(!rO.ok && /would not stand|overhangs/.test(rO.why), 'refused: a bigger item on a smaller one (' + rO.why + ')');
     // the snap: a drop between stations lands on the grid; near a wall it slides off it
     const sn = M.freightLoadTarget(c172, sC, 'box', { x: 2.533, z: 0.013 });
