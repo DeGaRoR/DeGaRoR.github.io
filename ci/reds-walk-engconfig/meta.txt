@@ -1,0 +1,9 @@
+job: reds-walk-engconfig
+ref: claude/reds-walks
+sha: d979aa664adddae0d8e84eb7e1c8ec9894f3cb0a
+start: 2026-12-08T11:27:42Z
+nproc: 4
+node: v22.23.5
+NOTE: ref claude/reds-walks is at d979aa664, not the expected 243cfc18a; ran the live ref.
+cmd: git fetch --unshallow origin || true; git fetch origin master; ABS=$(pwd)/flyDiy/tools/reds_walk; git worktree add --detach ../wt-engconfig f9f813191; SEED=2b2a52772,8d56cac43,cc0bf3f4c,1a223f427,c52beccb2,a87595d0b,91f7e0ec3,107e6a8c0,8cdf75f3c,540e55816,1f7b1c86b,7e6a239eb,9d9665008,66fc5e254,0b5b23b5a,4f6ce350c,34caa3c22,2bea6b213,00251b5d2 WALK_OUT=ci/reds-walk-engconfig/walk_out node flyDiy/tools/reds_walk/digest_walk.js ../wt-engconfig f9f813191 e27956091 engconfig -- node tools/_engconfig_check.js --pin
+out: claude/ci-results-reds-walk-engconfig (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
