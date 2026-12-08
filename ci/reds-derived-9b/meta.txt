@@ -1,0 +1,10 @@
+note: the command is run exactly as sent (no --no-build was sent, so run_gates builds by its default; nothing built is committed), wrapped as one step so a partial run.log is pushed every 10 min during the ~2 h run. run.log is raw: every SHARD, FAIL and GATE line.
+job: reds-derived-9b
+ref: claude/reds-9b
+sha: 52d8b7d75572ead1107f10bb0853a1674245f07d
+start: 2026-12-08T20:59:31Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/steps.sh reds-derived-9b /tmp/claude-0/s/289104190658/scratchpad/steps_reds-derived-9b.txt
+cmd: cd flyDiy && node tools/run_gates.js --only=DERIVED,COMMITHYGIENE --jobs=2
+out: claude/ci-results-reds-derived-9b (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

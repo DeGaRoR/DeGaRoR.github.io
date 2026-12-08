@@ -1,0 +1,21 @@
+##### step 1/1: cd flyDiy && node tools/run_gates.js --only=DERIVED,COMMITHYGIENE --jobs=2
+tools/flight_core.js (5170.3 KB), index.html (20527.8 KB), dev.html (151.2 KB), career_core.c0980dd2.js (684.1 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build cad083d98980 (489 named inputs), 2145 ms
+[run_gates] 0/11 jobs done · running DERIVED/0 30 s, DERIVED/1 30 s
+[run_gates] 0/11 jobs done · running DERIVED/0 60 s, DERIVED/1 60 s
+[run_gates] 0/11 jobs done · running DERIVED/0 90 s, DERIVED/1 90 s
+[run_gates] 0/11 jobs done · running DERIVED/0 120 s, DERIVED/1 120 s
+[run_gates] 0/11 jobs done · running DERIVED/0 150 s, DERIVED/1 150 s
+[run_gates] 0/11 jobs done · running DERIVED/0 180 s, DERIVED/1 180 s
+[run_gates] 0/11 jobs done · running DERIVED/0 210 s, DERIVED/1 210 s
+[run_gates] 0/11 jobs done · running DERIVED/0 240 s, DERIVED/1 240 s
+[run_gates] 0/11 jobs done · running DERIVED/0 270 s, DERIVED/1 270 s
+[run_gates] 0/11 jobs done · running DERIVED/0 300 s, DERIVED/1 300 s
+[run_gates] 1/11 jobs done · running DERIVED/0 330 s, DERIVED/2 0 s
+[run_gates] 1/11 jobs done · running DERIVED/0 360 s, DERIVED/2 30 s
+[run_gates] 1/11 jobs done · running DERIVED/0 390 s, DERIVED/2 60 s
+[run_gates] 1/11 jobs done · running DERIVED/0 420 s, DERIVED/2 90 s
+[run_gates] 1/11 jobs done · running DERIVED/0 450 s, DERIVED/2 120 s
+[run_gates] 1/11 jobs done · running DERIVED/0 480 s, DERIVED/2 150 s
+[run_gates] 1/11 jobs done · running DERIVED/0 510 s, DERIVED/2 180 s
+[run_gates] 1/11 jobs done · running DERIVED/0 540 s, DERIVED/2 210 s
+[run_gates] 1/11 jobs done · running DERIVED/0 570 s, DERIVED/2 240 s
