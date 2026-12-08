@@ -1,0 +1,9 @@
+job reds-16-b
+ref 70b12c20643b6a7e3f2cf621e7904ab6eda34980 -> 70b12c20643b6a7e3f2cf621e7904ab6eda34980
+start 2026-12-08T20:11:05Z
+nproc 4
+build 0
+cwd /workspace/wt-job-reds-16-b
+cmd:
+cd flyDiy && node tools/run_gates.js --only=CLOUDGHOST,GEOPARITY,STORYPACK,ENGCONFIG,COMMITHYGIENE --jobs=2
+end 2026-12-08T20:16:38Z
