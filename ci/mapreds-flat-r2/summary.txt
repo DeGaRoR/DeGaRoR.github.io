@@ -1,0 +1,5 @@
+PREMISES FAIL GATE PREMISES: FAIL (1) (no FAIL-prefixed rows; see run.log)
+STAGES PASS
+PARKED FAIL GATE PARKED: FAIL (4) (no FAIL-prefixed rows; see run.log)
+BUILT PASS
+COMMITHYGIENE PASS

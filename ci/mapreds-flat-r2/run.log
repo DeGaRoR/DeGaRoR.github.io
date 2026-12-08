@@ -1,0 +1,66 @@
+##### node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=PREMISES,STAGES,PARKED,BUILT,COMMITHYGIENE
+[run_gates] 0/5 jobs done · running PARKED 30 s, STAGES 30 s, PREMISES 30 s
+[run_gates] 0/5 jobs done · running PARKED 60 s, STAGES 60 s, PREMISES 60 s
+[run_gates] 1/5 jobs done · running PARKED 90 s, STAGES 90 s, BUILT 2 s
+=== COMMITHYGIENE ===
+note: 2 commit(s) since origin/master (merge-base dffa6a78b)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== PREMISES ===
+5b the strips' drainage domes (G413) move the bare bake at 1 of 400 outside samples — the bake's, not the layer's
+     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): marine/net pens @69,-10640 | marine/wharf deck, small @-1452,-8371 | marine/seaplane float @2210,-17381
+  ! 14e a pier, a float and a wharf reaches the water — marine/seaplane float @6151,-5556
+GATE PREMISES: FAIL (1)
+(exit code 1)
+[run_gates] 3/5 jobs done · running PARKED 120 s, STAGES 120 s
+[run_gates] 3/5 jobs done · running PARKED 150 s, STAGES 150 s
+[run_gates] 3/5 jobs done · running PARKED 180 s, STAGES 180 s
+[run_gates] 4/5 jobs done · running PARKED 210 s
+[run_gates] 4/5 jobs done · running PARKED 240 s
+[run_gates] 4/5 jobs done · running PARKED 270 s
+[run_gates] 4/5 jobs done · running PARKED 300 s
+[run_gates] 4/5 jobs done · running PARKED 330 s
+[run_gates] 4/5 jobs done · running PARKED 360 s
+[run_gates] 4/5 jobs done · running PARKED 390 s
+[run_gates] 4/5 jobs done · running PARKED 420 s
+[run_gates] 4/5 jobs done · running PARKED 450 s
+[run_gates] 4/5 jobs done · running PARKED 480 s
+[run_gates] 4/5 jobs done · running PARKED 510 s
+[run_gates] 4/5 jobs done · running PARKED 540 s
+[run_gates] 4/5 jobs done · running PARKED 571 s
+=== PARKED ===
+the cook: 4 keys, cooked on build 48a71176c5a6 - STALE for this build (fea2be4ef4e0): the page captures live until tools/parked_cook.js runs
+  11 mine:parkC172: 321434 tris under the Cub, 321434 under the metal Cessna; geometry a40eec016f23254a / a40eec016f23254a, atlas d2b0981b81811951 / d2b0981b81811951 (47 s)
+  11 arch:c172: 317502 tris under the Cub, 317502 under the metal Cessna; geometry bba0867aa9ddde6d / bba0867aa9ddde6d, atlas 0999cb77178e82e5 / 0999cb77178e82e5 (42 s)
+  11b arch:c172: 1 inside-only buckets, 6062 triangles; in the cut 0; silhouette x 10765 / 10765, y 59164 / 59164, z 23233 / 23233; doctored 6062
+  11 NEGATIVE CONTROL (the leak re-opened): mine:parkC172 385920 tris under the Cub, 375354 under the metal Cessna; geometry c4d8bebbad591dac / b3f4791636e2921b, atlas 53f03e31a80a2bc9 / 4de23ca66626ab65
+  ! 7 o114 stands on a flatten — 1098.83,-9009.2
+  ! 7 o155 stands on a flatten — -3984.11,-23613.14
+  ! 7 o162 stands on a flatten — -582.31,-17207.51
+  ! 7 o180 stands on a flatten — 8076.28,100.34
+GATE PARKED: FAIL (4)
+[stderr]
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+(exit code 1)
+=== STAGES ===
+GATE STAGES
+  37 stage values composed and censused (16428 rows) in 189 s
+GATE STAGES: PASS
+=== BUILT ===
+  the working tree's outputs = the fresh build (7 files)
+  HEAD 327894398a's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+COMMITHYGIENE PASS     0.9 s
+PREMISES  FAIL    87.9 s
+PARKED    FAIL   584.2 s
+STAGES    PASS   189.1 s
+BUILT     PASS     3.8 s
+total            865.9 s
+wall             584.2 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.
