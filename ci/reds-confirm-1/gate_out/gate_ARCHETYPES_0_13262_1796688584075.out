@@ -1,0 +1,135 @@
+  Cub-alike: flies the DRAWN tail
+  ok     Cub-alike: clamp did not bite the declared span
+  ok     Cub-alike: clamp did not bite the declared chord
+  ok     Cub-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): TORun 158.0/180 · Vs 16.0/13 · climbGrad 0.1/0.12
+  ok     Cub-alike: no NaN in flight
+  ok     Cub-alike: the circuit completes
+  ok     Cub-alike: full stop inside 700 s
+  Air Camper-alike: flies the DRAWN tail
+  ok     Air Camper-alike: clamp did not bite the declared span
+  ok     Air Camper-alike: clamp did not bite the declared chord
+  ok     Air Camper-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 37.7/50 · LD 7.5/12 · TORun 237.0/420
+  ok     Air Camper-alike: no NaN in flight
+  ok     Air Camper-alike: the circuit completes
+  ok     Air Camper-alike: full stop inside 700 s
+  Tiger Moth-alike: flies the DRAWN tail
+  ok     Tiger Moth-alike: clamp did not bite the declared span
+  ok     Tiger Moth-alike: clamp did not bite the declared chord
+  ok     Tiger Moth-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.6/15 · TORun 170.0/300 · staticMargin 0.1/0.15
+  ok     Tiger Moth-alike: no NaN in flight
+  ok     Tiger Moth-alike: the circuit completes
+  ok     Tiger Moth-alike: full stop inside 700 s
+  Stearman-alike: flies the DRAWN tail
+  ok     Stearman-alike: clamp did not bite the declared span
+  ok     Stearman-alike: clamp did not bite the declared chord
+  ok     Stearman-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 20.4/15 · TORun 177.0/300 · staticMargin 0.1/0.15
+  ok     Stearman-alike: no NaN in flight
+  ok     Stearman-alike: the circuit completes
+  ok     Stearman-alike: full stop inside 700 s
+  Camel-alike: flies the DRAWN tail
+  ok     Camel-alike: clamp did not bite the declared span
+  ok     Camel-alike: clamp did not bite the declared chord
+  ok     Camel-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 43.3/50 · LD 7.3/12 · TORun 198.0/420
+  ok     Camel-alike: no NaN in flight
+  ok     Camel-alike: the circuit completes
+  ok     Camel-alike: full stop inside 700 s
+  aerobatic biplane: flies the DRAWN tail
+  ok     aerobatic biplane: clamp did not bite the declared span
+  ok     aerobatic biplane: clamp did not bite the declared chord
+  ok     aerobatic biplane: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 45.0/50 · LD 5.3/12 · TORun 225.0/420
+  ok     aerobatic biplane: no NaN in flight
+  ok     aerobatic biplane: the circuit completes
+  ok     aerobatic biplane: full stop inside 700 s
+  sesquiplane: flies the DRAWN tail
+  ok     sesquiplane: clamp did not bite the declared span
+  ok     sesquiplane: clamp did not bite the declared chord
+  ok     sesquiplane: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 32.7/50 · LD 7.9/12 · TORun 317.0/420
+  ok     sesquiplane: no NaN in flight
+  ok     sesquiplane: the circuit completes
+  ok     sesquiplane: full stop inside 700 s
+  Jodel-alike: flies the DRAWN tail
+  ok     Jodel-alike: clamp did not bite the declared span
+  ok     Jodel-alike: clamp did not bite the declared chord
+  ok     Jodel-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 36.0/50 · LD 7.6/12 · TORun 183.0/420
+  ok     Jodel-alike: no NaN in flight
+  ok     Jodel-alike: the circuit completes
+  ok     Jodel-alike: full stop inside 700 s
+  C172-alike: flies the DRAWN tail
+  ok     C172-alike: clamp did not bite the declared span
+  ok     C172-alike: clamp did not bite the declared chord
+  ok     C172-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 53.6/50 · LD 8.8/12 · TORun 309.0/420
+  ok     C172-alike: no NaN in flight
+  ok     C172-alike: the circuit completes
+  ok     C172-alike: full stop inside 700 s
+  Chinook-alike: flies the DRAWN tail
+  ok     Chinook-alike: clamp did not bite the declared span
+  ok     Chinook-alike: clamp did not bite the declared chord
+  ok     Chinook-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 15.7/15 · TORun 83.0/300 · staticMargin 0.1/0.15
+  ok     Chinook-alike: no NaN in flight
+  FAIL   Chinook-alike: the circuit completes — rejected-takeoff
+  ok     Chinook-alike: full stop inside 700 s
+  Caravan-alike: flies the DRAWN tail
+  ok     Caravan-alike: clamp did not bite the declared span
+  ok     Caravan-alike: clamp did not bite the declared chord
+  ok     Caravan-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 62.0/50 · LD 11.0/12 · TORun 118.0/420
+  ok     Caravan-alike: no NaN in flight
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  RV-alike: flies the DRAWN tail
+  ok     RV-alike: clamp did not bite the declared span
+  ok     RV-alike: clamp did not bite the declared chord
+  ok     RV-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 53.4/50 · LD 9.5/12 · TORun 156.0/420
+  ok     RV-alike: no NaN in flight
+  ok     RV-alike: the circuit completes
+  ok     RV-alike: full stop inside 700 s
+  SKIP   Spitfire-alike (WIP) — WIP: the Spitfire is half-matched (tools/REF_MATCH.md section 10) and not flown
+  SKIP   Boat-tail roadster (car, WIP) — WIP: a car (CAR-1) - it drives on the ground vehicle's physics (tools/car_sheet.js), it does not fly
+  Savannah-alike: flies the DRAWN tail
+  ok     Savannah-alike: clamp did not bite the declared span
+  ok     Savannah-alike: clamp did not bite the declared chord
+  ok     Savannah-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): TORun 175.0/180 · Vs 18.8/13 · climbGrad 0.2/0.12
+  ok     Savannah-alike: no NaN in flight
+  ok     Savannah-alike: the circuit completes
+  ok     Savannah-alike: full stop inside 700 s
+  Single-seat ultralight: flies the DRAWN tail
+  ok     Single-seat ultralight: clamp did not bite the declared span
+  ok     Single-seat ultralight: clamp did not bite the declared chord
+  ok     Single-seat ultralight: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 16.3/15 · TORun 135.0/300 · staticMargin 0.2/0.15
+  ok     Single-seat ultralight: no NaN in flight
+  ok     Single-seat ultralight: the circuit completes
+  ok     Single-seat ultralight: full stop inside 700 s
+  Twin-582 floatplane: flies the DRAWN tail
+  ok     Twin-582 floatplane: clamp did not bite the declared span
+  ok     Twin-582 floatplane: clamp did not bite the declared chord
+  ok     Twin-582 floatplane: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.5/15 · TORun 73.0/300 · staticMargin 0.1/0.15
+  ok     Twin-582 floatplane: no NaN in flight
+  ok     Twin-582 floatplane: the circuit completes
+  ok     Twin-582 floatplane: full stop inside 700 s
+  Pod-and-boom pusher: flies the DRAWN tail
+  ok     Pod-and-boom pusher: clamp did not bite the declared span
+  ok     Pod-and-boom pusher: clamp did not bite the declared chord
+  ok     Pod-and-boom pusher: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.5/15 · TORun 132.0/300 · staticMargin 0.1/0.15
+  ok     Pod-and-boom pusher: no NaN in flight
+  ok     Pod-and-boom pusher: the circuit completes
+  ok     Pod-and-boom pusher: full stop inside 700 s
+  Motorglider: flies the DRAWN tail
+  ok     Motorglider: clamp did not bite the declared span
+  ok     Motorglider: clamp did not bite the declared chord
+  ok     Motorglider: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 10.5/22 · Vs 15.3/16 · wingLoad 23.6/34

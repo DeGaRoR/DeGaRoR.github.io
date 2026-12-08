@@ -1,1 +1,7 @@
 BOOTLIFT FAIL  FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
+    FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
+ARCHETYPES CUT (container restart, not a verdict). Partial raw output (gate_out/gate_ARCHETYPES_*.out), run alone at --jobs=1:
+      FAIL   Chinook-alike: the circuit completes — rejected-takeoff
+      FAIL   Caravan-alike: the circuit completes — null
+      FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+NOTE: gate_out/ holds each gate's full raw stdout (run_gates.js prints only a tail for passing gates).
