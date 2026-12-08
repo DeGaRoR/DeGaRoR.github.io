@@ -1,0 +1,9 @@
+job fleet-probe-boomload
+ref claude/scratch-planes-fleet-probes -> 1e041934c37d0b55b6c5afde841e81d0b08c4196
+start 2026-12-08T05:37:00Z
+nproc 4
+build 0
+cwd /workspace/wt-job-fleet-probe-boomload
+cmd:
+bash scratch/planes-fleet/run.sh boom; bash scratch/planes-fleet/run.sh load
+end 2026-12-08T05:43:27Z

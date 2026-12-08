@@ -1,0 +1,22 @@
+=== CMD 2026-12-08T05:37:00Z: bash scratch/planes-fleet/run.sh boom; bash scratch/planes-fleet/run.sh load
+master                             post 4.14 mm  ref 1.77 mm  ratio 2.35  omega 617  boxRear 1.947 pinned 57/119
+k,c fus / 0.55 (pre-B50 k)         post 3.44 mm  ref 1.77 mm  ratio 1.95  omega 617  boxRear 1.947 pinned 57/119
+lin fus / 0.45 (pre-B50 mass)      post 4.06 mm  ref 1.77 mm  ratio 2.30  omega 589  boxRear 1.947 pinned 57/119
+both (pre-B50 row)                 post 3.38 mm  ref 1.77 mm  ratio 1.91  omega 589  boxRear 1.947 pinned 57/119
+k fus x10 (lattice stiff)          post 1.84 mm  ref 1.77 mm  ratio 1.04  omega 617  boxRear 1.947 pinned 57/119
+fc_1bcd01d3e.js
+  glass cantilever @5.7 g as built : tip 7.06 %  worst 111 % (wing)  verdict HELD — over yield   lin {"fus":0.5,"wing":0.57,"gear":1.1}
+  glass cantilever, lin / 0.75     : tip 7.17 %  worst 92 % (wing)  verdict HELD   rows 1
+  carbon cantilever @5.7 g as built : tip 3.49 %  worst 13 % (wing)  verdict HELD   lin {"fus":0.38,"wing":0.44,"gear":0.85}
+  alloy cantilever @5.7 g as built : tip 5.70 %  worst 82 % (wing)  verdict HELD   lin {"fus":0.5,"wing":0.55,"gear":1.1}
+fc_b25872b51.js
+  glass cantilever @5.7 g as built : tip 7.63 %  worst 149 % (wing)  verdict BROKE UP   lin {"fus":0.38,"wing":0.43,"gear":0.83}
+  glass cantilever, lin / 0.75     : tip 7.06 %  worst 111 % (wing)  verdict HELD — over yield   rows 1
+  carbon cantilever @5.7 g as built : tip 6.21 %  worst 24 % (wing)  verdict HELD   lin {"fus":0.17,"wing":0.2,"gear":0.38}
+  alloy cantilever @5.7 g as built : tip 5.70 %  worst 82 % (wing)  verdict HELD   lin {"fus":0.5,"wing":0.55,"gear":1.1}
+fc_491c8afa1.js
+  glass cantilever @5.7 g as built : tip 7.32 %  worst 148 % (wing)  verdict BROKE UP   lin {"fus":0.38,"wing":0.43,"gear":0.83}
+  glass cantilever, lin / 0.75     : tip 7.06 %  worst 111 % (wing)  verdict HELD — over yield   rows 1
+  carbon cantilever @5.7 g as built : tip 6.21 %  worst 24 % (wing)  verdict HELD   lin {"fus":0.17,"wing":0.2,"gear":0.38}
+  alloy cantilever @5.7 g as built : tip 5.70 %  worst 83 % (wing)  verdict HELD   lin {"fus":0.5,"wing":0.55,"gear":1.1}
+=== CMD exit=0 2026-12-08T05:43:27Z
