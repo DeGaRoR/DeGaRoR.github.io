@@ -1,0 +1,32 @@
+##### step 1/2: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=FRAMECOST,GARAGERES,COVERBOOT,LINKFLEX
+[run_gates] 0/4 jobs done · running COVERBOOT 30 s
+[run_gates] 0/4 jobs done · running COVERBOOT 60 s
+[run_gates] 0/4 jobs done · running COVERBOOT 90 s
+[run_gates] 0/4 jobs done · running COVERBOOT 120 s
+[run_gates] 0/4 jobs done · running COVERBOOT 150 s
+[run_gates] 0/4 jobs done · running COVERBOOT 180 s
+[run_gates] 1/4 jobs done · running GARAGERES 2 s, LINKFLEX 2 s
+[run_gates] 1/4 jobs done · running GARAGERES 32 s, LINKFLEX 32 s
+[run_gates] 1/4 jobs done · running GARAGERES 62 s, LINKFLEX 62 s
+[run_gates] 1/4 jobs done · running GARAGERES 92 s, LINKFLEX 92 s
+[run_gates] 1/4 jobs done · running GARAGERES 122 s, LINKFLEX 122 s
+[run_gates] 1/4 jobs done · running GARAGERES 152 s, LINKFLEX 152 s
+=== GARAGERES ===
+PASS the desktop page on the laptop preset (desktop, laptop)
+FAIL the garage keeps its resolution at boot (pixel ratio 1 of 1, draw scale 1, the GFX scale 1 on laptop, buffer 300x150)
+FAIL the garage keeps its resolution after the preset changed in it to potato (pixel ratio 1 of 1, draw scale 1, the GFX scale 1 on potato, buffer 300x150)
+FAIL the garage keeps its resolution after the preset changed in it to retro (pixel ratio 1 of 1, draw scale 1, the GFX scale 1 on retro, buffer 300x150)
+PASS Fly rolls out (the flight)
+FAIL the flight draws at the preset's scale (retro) (draw scale 1, the GFX scale 1 on retro, buffer 300x150)
+FAIL the flight draws at the preset's scale after the preset changed in flight to laptop (draw scale 1, the GFX scale 1 on laptop, buffer 300x150)
+PASS the way back (#bHangar2) reaches the garage
+FAIL the garage keeps its resolution after the way back (pixel ratio 1 of 1, draw scale 1, the GFX scale 1 on laptop, buffer 300x150)
+GATE GARAGERES: FAIL (6)
+(exit code 1)
+[run_gates] 2/4 jobs done · running LINKFLEX 182 s, FRAMECOST 2 s
+[run_gates] 2/4 jobs done · running LINKFLEX 212 s, FRAMECOST 32 s
+[run_gates] 2/4 jobs done · running LINKFLEX 242 s, FRAMECOST 62 s
+[run_gates] 2/4 jobs done · running LINKFLEX 272 s, FRAMECOST 92 s
+[run_gates] 2/4 jobs done · running LINKFLEX 302 s, FRAMECOST 122 s
+[run_gates] 2/4 jobs done · running LINKFLEX 332 s, FRAMECOST 152 s
+[run_gates] 3/4 jobs done · running FRAMECOST 182 s
