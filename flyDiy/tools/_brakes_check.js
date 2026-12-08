@@ -15,15 +15,24 @@
 //
 //   1 THE PARAMS: no brakes, no params.brake (the old line); each option carries its GEN_BRAKES torque and a source line
 //     (INFERRED is said so); a cable line is 0.7 with its dead band; the sailplane drum is a hand lever
-//   2 THE ORDER: on pavement the Cub-alike stops shorter with each step up (none > drum > disc), and every option stops
-//     shorter than rolling free; pavement stops shorter than wet grass for the same brake
+//   2 THE ORDER: on pavement a C172-alike stops shorter with each step up (drum > disc, a double no longer than a disc),
+//     and every option stops shorter than rolling free; pavement stops shorter than wet grass for every brake the grip
+//     limits (the discs, the old line). (A drum on the C172-alike is limited by its torque - 120 N m, ~0.12 g on
+//     pavement - and wet grass's own drag stops anything in ~108 m: the surface's grip does not decide its stop.)
+//     (WS-240 probe, 8 Dec: the Cub was the first subject - from the gate's 20 m/s, about its flying speed, it noses
+//     over even rolling free, stick neutral; held back, the discs still put it on its nose: realistic, and every stop
+//     ended in a prop strike, not a stop. The tricycle cannot. "none" left the order: with no brake chosen the build
+//     keeps the old line exactly (law 1), a grip-limited hold - 74 m against the drum's 127 m - never the weakest)
 //   3 THE LOCK: a brake that asks less than the tyre's grip never locks (drums on pavement); one that asks more locks
-//     (double discs on wet grass) - and a locked stop is longer than the best unlocked one would be on its surface
+//     (double discs on wet grass) - the C172-alike
 //   4 THE SLIDE STEERS NOT: at 12 m/s with a 2 m/s side slip, a locked pair loses less side speed in 0.5 s than a
 //     rolling pair (the friction ellipse: no cornering when sliding)
 //   5 THE CONTROLS: toe brakes with full differential yaw the aeroplane; the hand lever ignores the differential; a
 //     cable under its dead band holds nothing
-//   6 THE HEAT: three stops back to back heat the brake; the third stop is longer than the first (the fade)
+//   6 THE HEAT: three stops back to back from 25 m/s (past the 250 K rise where the fade starts: from 20 m/s three stops
+//     reach ~208 K) heat the brake; the third stop is longer than the first (the fade) - drums on
+//     the C172-alike: a brake that locks slides and takes no heat (its discs lock on pavement, 87 m every time), so the
+//     fade is a drum's, which asks less than the grip
 //   7 THE FREE WHEEL: unbraked at 20 m/s, the wheel's rim speed is the ground's within 1 % (no drag invented)
 //   8 THE FLEET (WS-240, 7 Dec): the official braked cards through the load door, full brake from 20 m/s on pavement,
 //     grass, gravel, snow and wet grass: no NaN, and stopped inside 60 s. A wheel bounced clear (Fn 0) made the friction
@@ -121,21 +130,23 @@ const rec = (n, r) => n + ' ' + r.dist.toFixed(1) + ' m/' + r.t.toFixed(1) + ' s
 }
 
 // 2 THE ORDER, 3 THE LOCK
-const cub = {};
-for (const k of [null, 'drum', 'disc', 'double']) cub[k || 'none'] = C.buildGen(specOf('cub', k));
+const cub = {}, tri = {};
+for (const k of [null, 'drum', 'disc', 'double']) { cub[k || 'none'] = C.buildGen(specOf('cub', k)); tri[k || 'none'] = C.buildGen(specOf('c172', k)); }
 const R = {};
 for (const k of ['none', 'drum', 'disc', 'double']) for (const sn of ['paved', 'wet']) {
-  R[k + sn] = stop(cub[k], SURF[sn], 20, { brake: 1 });
-  lines.push('       cub ' + k.padEnd(6) + ' ' + rec(sn, R[k + sn]));
+  R[k + sn] = stop(tri[k], SURF[sn], 20, { brake: 1 });
+  lines.push('       c172 ' + k.padEnd(6) + ' ' + rec(sn, R[k + sn]));
 }
-const free = stop(cub.none, SURF.paved, 20, { brake: 0 });
-lines.push('       cub rolling free  ' + rec('paved', free));
+const free = stop(tri.none, SURF.paved, 20, { brake: 0 });
+lines.push('       c172 rolling free  ' + rec('paved', free));
 const anyNaN = Object.values(R).some(r => r.nan) || free.nan;
 ok(!anyNaN, '2 no NaN in any stop');
-ok(R.nonepaved.dist > R.drumpaved.dist && R.drumpaved.dist > R.discpaved.dist, '2 pavement: none > drum > disc',
-   [R.nonepaved, R.drumpaved, R.discpaved].map(r => r.dist.toFixed(1)).join(' > '));
+ok(R.drumpaved.dist > R.discpaved.dist && R.doublepaved.dist <= R.discpaved.dist * 1.02, '2 pavement: drum > disc, a double no longer than a disc',
+   [R.drumpaved, R.discpaved, R.doublepaved].map(r => r.dist.toFixed(1)).join(' > ') + ' (old line ' + R.nonepaved.dist.toFixed(1) + ')');
+ok(Object.values(R).every(r => !r.strike), '2 no stop ends in a prop strike (a stop, not a nose-over)');
 ok(['drum', 'disc', 'double'].every(k => R[k + 'paved'].dist < free.dist), '2 every brake stops shorter than rolling free', free.dist.toFixed(1) + ' m free');
-ok(['drum', 'disc', 'double'].every(k => R[k + 'paved'].dist < R[k + 'wet'].dist), '2 pavement stops shorter than wet grass, every brake');
+ok(['none', 'disc', 'double'].every(k => R[k + 'paved'].dist < R[k + 'wet'].dist), '2 pavement stops shorter than wet grass, every brake the grip limits (discs, the old line)',
+   ['none', 'disc', 'double'].map(k => k + ' ' + R[k + 'paved'].dist.toFixed(1) + ' < ' + R[k + 'wet'].dist.toFixed(1)).join(', '));
 ok(!R.drumpaved.lock, '3 drums on pavement ask less than the grip: no lock', rec('paved', R.drumpaved));
 ok(R.doublewet.lock, '3 double discs on wet grass ask more than the grip: the wheels lock', rec('wet', R.doublewet));
 
@@ -163,10 +174,10 @@ ok(R.doublewet.lock, '3 double discs on wet grass ask more than the grip: the wh
 
 // 6 THE HEAT
 {
-  const a = stop(cub.disc, SURF.paved, 25, { brake: 1 });
-  const b = stop(cub.disc, SURF.paved, 25, { brake: 1 }, { sim: a.sim });
-  const c = stop(cub.disc, SURF.paved, 25, { brake: 1 }, { sim: b.sim });
-  lines.push('       cub disc 3 stops  ' + [a, b, c].map((r, i) => rec('#' + (i + 1), r)).join(' | '));
+  const a = stop(tri.drum, SURF.paved, 25, { brake: 1 });
+  const b = stop(tri.drum, SURF.paved, 25, { brake: 1 }, { sim: a.sim });
+  const c = stop(tri.drum, SURF.paved, 25, { brake: 1 }, { sim: b.sim });
+  lines.push('       c172 drum 3 stops ' + [a, b, c].map((r, i) => rec('#' + (i + 1), r)).join(' | '));
   ok(c.hot > a.hot && c.dist > a.dist, '6 three stops back to back: hotter, and the third is longer (the fade)', a.dist.toFixed(1) + ' -> ' + c.dist.toFixed(1) + ' m, ' + a.hot.toFixed(0) + ' -> ' + c.hot.toFixed(0) + ' K');
 }
 
