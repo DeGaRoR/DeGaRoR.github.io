@@ -223,3 +223,16 @@ wall               1.2 s  (jobs 2)
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-08T20:53:02Z
+===== CMD 6/7 2026-12-08T20:53:04Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=CONTRACTS
+[run_gates] 0/1 jobs done · running CONTRACTS 30 s
+=== CONTRACTS ===
+2656 checks
+GATE CONTRACTS: PASS
+
+──────── summary ────────
+CONTRACTS PASS    53.2 s
+total             53.2 s
+wall              53.2 s  (jobs 2)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-08T20:53:58Z
