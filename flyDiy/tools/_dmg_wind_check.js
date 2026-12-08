@@ -89,8 +89,11 @@ const rep = msg => console.log('  --    REPORT ' + msg);
   const jobs = [['hook', 'cub'], ['page', 'cub']];
   for (const k of LAND) for (const U of US) jobs.push(['sweep', k, V_PAGE, U]);
   for (const k of ['floats', 'twinFloats']) jobs.push(['water', k]);
-  for (const k of LAND) for (const U of US) jobs.push(['sweep', k, V_IMPACT, U]);
-  jobs.push(['offset', 'cub', V_PAGE], ['offset', 'cub', V_IMPACT]);
+  // (REDS 8 Dec, the passing-gates audit, A0's yes: the 3.6 m/s sweep of the three land builds and the Cub's 3.6 m/s offsets
+  // were REPORT-only here and are the same child runs GATE DMGNOSE GATES - _dmg_nose_check.js runs `sweep` and `offset` at
+  // V_IMPACT on the same _dmg_wind_lib taxi, the same TH / US / OFFS, the certificate on, and asks no mount member breaks in
+  // any of the 49 winds and any offset, on all three. They ran twice a battery for one printed line; ~3.5 of DMGWIND's 7.3 min.)
+  jobs.push(['offset', 'cub', V_PAGE]);
   const run = j => new Promise(res => {
     const c = spawn(process.execPath, [__filename, '--part'].concat(j.map(String)), { stdio: ['ignore', 'pipe', 'pipe'] });
     let so = '', se = ''; c.stdout.on('data', d => { so += d; }); c.stderr.on('data', d => { se += d; });
@@ -151,11 +154,7 @@ const rep = msg => console.log('  --    REPORT ' + msg);
   const H = R.find(r => r.kind === 'hook');
   if (H) yes(H.plain === H.hooked && H.n > 0, 'the per-substep reader (sim.onSubstep, damagePush) changes nothing: ' + H.plain + ' / ' + H.hooked + ' (' + H.n + ' substeps read)');
   // REPORT: the page's impact speed, the offsets
-  console.log('REPORT: THE PAGE\'S IMPACT SPEED (started at ' + V_IMPACT + ' m/s: the trunk met at ~3 m/s, as on the page)');
-  for (const k of LAND) {
-    const rows = sweep(k, V_IMPACT), bad = rows.filter(x => x.mount > 0), vi = rows.filter(x => x.hit).map(x => x.vImp);
-    rep(LAB[k] + ': ' + bad.length + ' of ' + rows.length + ' winds break the mount (met at ' + f2(Math.min(...vi)) + '-' + f2(Math.max(...vi)) + ' m/s)' + (bad.length ? ': ' + bad.map(x => x.U + '/' + x.th + ' ' + x.first + ' (' + x.work + ' J)').join('; ') : ''));
-  }
+  console.log('REPORT: the page\'s impact speed (' + V_IMPACT + ' m/s) is GATED by DMGNOSE (the same sweep and offsets, the certificate on)');
   for (const r of R.filter(r => r.kind === 'offset')) {
     const bad = r.rows.filter(x => x.mount > 0);
     rep('the Cub, no wind, started at ' + r.V + ' m/s, the trunk across the nose (' + OFFS[0] + '..' + OFFS[OFFS.length - 1] + ' m): ' + (bad.length ? bad.length + ' of ' + r.rows.length + ' break the mount: ' + bad.map(x => x.off + ' m ' + x.first).join('; ') : 'none of ' + r.rows.length + ' break the mount'));

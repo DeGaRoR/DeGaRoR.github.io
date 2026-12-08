@@ -17,5 +17,8 @@
 // GATE INSTANT's two aeroplanes carry one engine on the nose and its rows turn no sit: it could see neither.
 // Usage: node --max-old-space-size=8192 tools/_instant_rel_check.js      (about 25 min alone; exit 1 on any difference)
 'use strict';
-process.argv.push('--gate', 'INSTANTREL', '--builds', 'dc3,petrel,cub', '--only', 'wgSpan,wgChord,stSpan,s1X,s1Z,seatH');
+// (REDS 8 Dec, the passing-gates audit, A0's yes: the Cub runs only s1Z (defect 2: GATE INSTANT has no s1Z row)
+// and seatH after it (INSTANT's seatH follows s1X, not an s1Z drag that turns the sit). Its wgSpan / wgChord / stSpan / s1X were INSTANT's own first four Cub rows a second time: the same
+// file builds/cub_2026-09-20_corrected.json, the same order, a fresh boot of the same deterministic page. ~1.3 min.)
+process.argv.push('--gate', 'INSTANTREL', '--builds', 'dc3,petrel,cub', '--only', 'wgSpan,wgChord,stSpan,s1X,s1Z,seatH', '--only-cub', 's1Z,seatH');
 require('./_instant_check.js');

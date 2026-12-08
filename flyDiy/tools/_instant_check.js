@@ -117,7 +117,7 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
     if (FL) log('fleet: on ' + W.PARKED.fleetOn() + ', stood ' + (W.FLEET_STAND ? W.FLEET_STAND.state.holders.length : 0) + ', queued ' + FL.stats.queued + ', captures so far ' + FL.stats.captures + ', queue ' + FL.queue.join(' '));
     let dragCaps = 0;
     const tBoot = Date.now() - tB;
-    for (const k of ROWS) {
+    for (const k of (opt('only-' + bk, null) ? opt('only-' + bk).split(',') : ROWS)) {   // --only-<build>: that build's own rows (GATE INSTANTREL's Cub)
       const tR = Date.now();
       const el = D.getElementById('p_' + k);
       if (!el || el.type !== 'range' || el.offsetParent === null || el.disabled) { log(k.padEnd(12) + ' (no visible slider)'); continue; }
