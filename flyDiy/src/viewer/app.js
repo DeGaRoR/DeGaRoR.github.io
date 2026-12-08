@@ -9288,7 +9288,7 @@
       DUST.sources(sys, st, F.env, dt);
       DUST.step(sys, dt, F.env);
     }
-    const alive = sys.P.live + sys.G.live;
+    const alive = sys.P.live + sys.G.live + (sys.S ? sys.S.live : 0);   // (WS-246: the landed splats lie on after the throw: still drawn)
     if (!alive) { if (F.draw.mesh.visible) F.draw.mesh.visible = false; F.ms = performance.now() - t0; return; }
     // lit by the world's own sun and sky (the key's direction, as the spray), the sunlit ground's bounce from below
     const L = F.light;
