@@ -1,0 +1,9 @@
+job pl-r2-a
+ref claude/perf-garage-r2a3a -> b111025de2a4ee21ba96f925bd05c66d19bd31cb
+start 2026-12-08T04:23:44Z
+nproc 4
+build 0
+cwd /workspace/wt-job-pl-r2-a
+cmd:
+node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=<nproc-1> --only=BUILT,COMMITHYGIENE,BOOT,PROGRAMS,GARAGEFIRST
+end 2026-12-08T04:23:49Z
