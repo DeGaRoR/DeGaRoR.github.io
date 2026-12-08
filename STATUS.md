@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-08T21:29:21Z
+# WORKER-1 status, 2026-12-08T21:49:04Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pilot-taxi-a since 21:29:16Z
+- last progress: [run_gates] 4/12 jobs done · running WS109/0 516 s, WS109/1 482 s, WS109/2 140 s
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -15,6 +17,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - freezec-g1  ref=eb960e795
 - archaeo-a-b  ref=956f062dfcae1a805e9aa75b80f863bfecf1725f build
 - archaeo-a-m  ref=bab27dd1d8d56f10aa4ae5a2cdb02b99c43a57d5
+- tutreg-1b  ref=aba4b3a7f55a31a4d2fdfc1a3565efd966dcc899
 - then the baseline master-node-e2795-sk1of3: 109 gates left, in 8-gate batches, a push after each
 
 ## Pushed (claude/ci-results-<id>)
