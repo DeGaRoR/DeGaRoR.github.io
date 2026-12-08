@@ -1,0 +1,10 @@
+
+== _bootlift_check.js --only hard,fly (ok/FAIL lines)
+  ok   hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails [], 4 virtual s)
+  ok   hard: no page error ([])
+  ok   fly: the screen lifted at compile (the chain still running: true)
+  ok   fly: Fly mid-chain - the roll-out landed (trip {"kind":"rollout","done":true,"ran":["craft","shedWarm","restore","frames"]})
+  ok   fly: the world drawn after the roll-out (60 renders in 60 frames)
+  ok   fly: a reveal marked (2)
+  ok   fly: no roll-out screen gave up (["hard timeout (GATE BOOTLIFT)"])
+  ok   fly: no page error ([])

@@ -1,0 +1,16 @@
+===== BUILD node flyDiy/tools/build.js
+tools/flight_core.js (5161.6 KB), index.html (20458.1 KB), dev.html (151.0 KB), career_core.04abe504.js (679.7 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 6053f3f84567 (487 named inputs), 3437 ms
+===== BUILD EXIT 0
+===== CMD 1/2 2026-12-08T05:26:50Z: cd flyDiy && node --max-old-space-size=4096 tools/_bootlift_check.js --only hard,fly
+hard (198 s)
+  ok   hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails [], 4 virtual s)
+  ok   hard: no page error ([])
+fly (259 s)
+  ok   fly: the screen lifted at compile (the chain still running: true)
+  ok   fly: Fly mid-chain - the roll-out landed (trip {"kind":"rollout","done":true,"ran":["craft","shedWarm","restore","frames"]})
+  ok   fly: the world drawn after the roll-out (60 renders in 60 frames)
+  ok   fly: a reveal marked (2)
+  ok   fly: no roll-out screen gave up (["hard timeout (GATE BOOTLIFT)"])
+  ok   fly: no page error ([])
+GATE BOOTLIFT: PASS
+===== EXIT 0 2026-12-08T05:34:28Z
