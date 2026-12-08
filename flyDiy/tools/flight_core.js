@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 75bd895b39ee6710
+// body-sha256: 95a05a6ae29ee145
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -28575,6 +28575,15 @@ function makeServos(sim, def, opts) {
   // B4: armed on the STRIP-FRAME cross component
   S.crossWind = (F) => servoCrossWind(S.out || sim.out, F);
   S.decrabArmed = (agl, F) => agl < g('decrabAgl') && Math.abs(S.crossWind(F)) > G.xwArm;
+  // WS-175 FLARE-ALIGN (UNIFY STRIP, 8 Dec: Megan's Cub into tw_ski, 1 kt): A TAILDRAGGER TOUCHES DOWN WITH ITS NOSE ON THE
+  // RUNWAY'S AXIS, WIND OR NO WIND. The upslope flare is flown on power (0.33 -> 0.74, 780 N at 14 m/s): its torque and
+  // slipstream put 6.9 deg of sideslip on, the nose 5.9 deg off the axis with the track still straight, and the air law's
+  // beta loop answered with 0.09 of rudder. Touched down slipping, the wheels took the slip out at once, the runway law kicked
+  // 0.75 of rudder (the linked tail wheel 21 deg at 12.7 m/s) and the nose swung through to +24 deg: 4.8 m across a 6 m
+  // strip. FAA-H-8083-3 (as recalled): the longitudinal axis aligned with the runway at touchdown, held with the rudder, the
+  // drift with the aileron - the decrab's own law. Below decrabAgl, a taildragger flies it in calm air too; a tricycle and
+  // the water keep the crosswind arming bit for bit
+  S.alignArmed = (agl) => !trike && agl < g('decrabAgl');
 
   // ---- throttle -----------------------------------------------------------------
   S.speedThrottle = (Vtgt) => {
@@ -28760,7 +28769,14 @@ function makeServos(sim, def, opts) {
     // a few degrees, full power at 0.6 m/s: the guard took the toe brake's 0.19 that held the start of the roll, the tail
     // wheel broke out at 1.5 s and the Cub looped 30 deg at 6.3 m/s). Within brakeCatchE of the line the roll keeps G3077
     const pivot = !trike && !tailUp && (S.Vg ?? V) < g('brakeDVTail') * g('VTailUp') && Math.abs(e) > g('brakeCatchE');
-    if (FT.groundP1D && !onWater && onG > 0 && (c.thr || 0) > 0.5 && !pivot) {
+    // WS-175 ROLL-TOE (UNIFY STRIP, 8 Dec: the user's Cub, the bush pilot, onto Skyline's 6 m strip): ...AND ON A TAILDRAGGER'S
+    // LANDING ROLL, TAIL DOWN, AT ANY POWER (S.rollToe: 43 sets it in ROLLOUT). Touched 5.8 deg off the line at 13.8 m/s,
+    // the rudder went -0.75 and back, the nose swung through to +24 deg with the rudder on its stop (0.82, shrinking with
+    // the speed) and no toe brake - the throttle closed - while both brakes ramped 0.2 -> 0.5; it slid 5 m across and off
+    // the strip. FAA-H-8083-3: a swerve the rudder cannot hold is caught on the toe brake. The line is the runway's (no
+    // turn to pivot through): the same past-the-stop share, the tail-up roll (a wheel landing) left to the rudder alone
+    const rollToe = !!S.rollToe && !trike && !tailUp;
+    if (FT.groundP1D && !onWater && onG > 0 && (((c.thr || 0) > 0.5 && !pivot) || rollToe)) {
       const over = Math.abs(-kP * e - kD * S.eR - S.gI) - drMax;
       if (over > 0) { c.brakeD = clamp(Math.sign(-kP * e - kD * S.eR - S.gI) * g('brakeDK') * over, -g('brakeDMax'), g('brakeDMax')); S.bdOn = true; }
       else if (S.bdOn) { c.brakeD = 0; S.bdOn = false; }
@@ -32980,6 +32996,7 @@ function makePilot(sim, def, world, opts) {
     const legsRun = ap.legs;                    // G2120: ...and the legs (the step that ends a drawn route plans the arrival's)
     if (ap.phase !== 'FINAL') { slipK = 0; p3Closed = false; p3FlapOut = false; dragFlap = false; dragSaid = false; }   // G1936: the slip is the short final's only
     if (!BX.on && c.brakeD) c.brakeD = 0;    // G1938: the differential brake is the pivot's only
+    SV.rollToe = ap.phase === 'ROLLOUT';     // WS-175 ROLL-TOE: the landing roll's toe brake (39b groundSteer)
     // G3800 (TAILWHEELS): THE TAILWHEEL LOCK (a lockable wheel's; FAA-H-8083-3 and the DC-3's own checklist: unlocked to
     // taxi, locked for the take-off and the landing). In for the runway and the air, out on the taxiways, the stand and
     // the line-up's turn; the pin drops in once the castoring wheel trails straight (30_solver twLine)
@@ -35182,7 +35199,7 @@ function makePilot(sim, def, world, opts) {
           goAround('flown off the flare: ' + Math.round(aglG) + ' m up with ' + Math.round(left) + ' m of strip left'); break; }
         // B4: armed on the STRIP-FRAME crosswind (|windZ| + |windX| armed it on
         // a headwind straight down the strip too) — 39b_servos.js decrabArmed
-        const decrab = SV.decrabArmed(agl, F);
+        const decrab = SV.decrabArmed(agl, F) || (!sim.hydro && SV.alignArmed(agl));   // WS-175 FLARE-ALIGN (39b alignArmed)
         // G2385 (DMG-RECAL2; ported 2 Nov): ON THE WATER THE DRIFT IS KILLED BEFORE THE TOUCH - the upwind wing low (the
         // sideslip), FAA-H-8083-23's crosswind landing (as recalled): a float that meets the water sliding sideways trips the
         // aeroplane onto its downwind float. The decrab's bank is a track law; the Cessna on floats met the water drifting
