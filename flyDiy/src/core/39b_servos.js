@@ -451,7 +451,7 @@ function makeServos(sim, def, opts) {
   // strip. FAA-H-8083-3 (as recalled): the longitudinal axis aligned with the runway at touchdown, held with the rudder, the
   // drift with the aileron - the decrab's own law. Below decrabAgl, a taildragger flies it in calm air too; a tricycle and
   // the water keep the crosswind arming bit for bit
-  S.alignArmed = (agl) => !trike && agl < g('decrabAgl');
+  S.alignArmed = (agl) => false;
 
   // ---- throttle -----------------------------------------------------------------
   S.speedThrottle = (Vtgt) => {
