@@ -14143,9 +14143,9 @@
   }
   window.FLYDIY_SCENE_DECK = sceneDeckY;   // (the crowd's ground below; the rig's read)
   function scenePlace(o) { return (SIMW && SIMW.place(o)) || Promise.resolve(SIM_HOST.place(sim, o)); }
-  // (8 Dec, draft 3) the page's copy of a worker sim takes the placed snapshot on a drawn frame, not on the 'placed'
-  // reply: a read of sim.p / cgPos() at once is the old pose. A few frames first
-  const sceneFrames = n => new Promise(res => { const f = () => (--n <= 0 ? res() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+  // (8 Dec, drafts 3-4) the page's copy of a worker sim is no reading of a placement (draft 3 read the old pose at once,
+  // draft 4 three frames on still 2.44 m off): the CG and the nodes come back WITH the placement. Inline, the sim itself
+  const got0 = r => (r && r.cg) ? r.cg : (r || sim.cgPos());
   function sceneEngineOff() { if (sim && sim.setEngine && sim.eng) for (let i = 0; i < sim.eng.length; i++) sim.setEngine(i, { key: 'off' }); if (sim && sim.ctl) sim.ctl.thr = 0; }
   // the cabin door's foot and its outward side, the crowd's own reading (crowdRoute: -x in the crew's frame, 1.3 m out)
   function sceneDoor() {
@@ -14167,7 +14167,7 @@
     g.name = 'scene:' + key;
     scene.add(g); SCN.props.push(g);
   }
-  function sceneClear() { for (const g of SCN.props) if (g.parent) g.parent.remove(g); SCN.props = []; SCN.phase = 0; SCN.moor = null; }
+  function sceneClear() { for (const g of SCN.props) if (g.parent) g.parent.remove(g); SCN.props = []; SCN.phase = 0; SCN.moor = null; SCN.moorLog = null; }
   // the roll-out (crowdStart's turn): the scene takes the crowd's place
   function sceneStart() {
     sceneClear(); crowdStop(false);
@@ -14191,9 +14191,11 @@
       // a few frames for the drawn group to follow the placement, then the door is read where it is drawn. The mooring is
       // held HERE only (put back, positions, no velocity, past 10 cm), before anyone walks: a put-back once the aeroplane
       // rests against the float teleported it into the contact it was resting on (the 8 Dec draft: the floatplane broke up)
+      // (draft 4: the page's mirrored CG is no measure of whether to - the put-back is made every time, and the sim that
+      // owns the aeroplane moves it by its own CG: nothing when it is there)
       if (++SCN.waitN === 6 && SCN.moor && sim) {
-        const c = sim.cgPos(), m = SCN.moor;
-        if (Math.hypot(c[0] - m.at[0], c[2] - m.at[2]) > 0.10) scenePlace({ at: [m.at[0], null, m.at[2]], zeroV: true });
+        const m = SCN.moor;
+        scenePlace({ at: [m.at[0], null, m.at[2]], zeroV: true }).then(r => { if (SCN.moorLog) { const c = got0(r); SCN.moorLog.cg2 = [c[0], c[2]]; } });
       }
       if (SCN.waitN < 12) return;
       SCN.phase = 3;
@@ -14224,18 +14226,25 @@
     // off the flank by that reach
     const hdg = Math.atan2(want[1], want[0]);
     const w0 = scToW(D.moorX, -D.W / 2 - 3), P0 = { hdg, x: w0[0], z: w0[1], y: scWater(w0[0], w0[1]) };
-    return scenePlace({ pose: P0 }).then(() => sceneFrames(3)).then(() => {
+    // (8 Dec, draft 4) the nodes and the CG come back WITH the placement (withP): the page's mirror of a worker sim, read
+    // three frames on, still stood 2.44 m off - the mooring is measured on the sim that was placed, never on its copy
+    const got = r => (r && r.cg && r.p) ? r : { cg: r || sim.cgPos(), p: sim.p };
+    return scenePlace({ pose: P0, withP: true }).then(r => {
       sceneEngineOff();
       // the CG against the spawn (a pose places the design origin, the CG stands off it) and the reach toward the float of
       // every node under the deck's height + 1 m (the floats, the hull, a low wing's tip)
-      const p = sim.p, N = sim.n, c = sim.cgPos(), off = [c[0] - P0.x, c[2] - P0.z];
+      const G = got(r), p = G.p, N = sim.n, c = G.cg, off = [c[0] - P0.x, c[2] - P0.z];
       let reach = -Infinity;
       for (let i = 0; i < N; i++) { if (p[i * 3 + 1] > P0.y + D.freeboard + 1.0) continue;
         const l = scToL(p[i * 3], p[i * 3 + 2]); reach = Math.max(reach, l[1]); }
       const cl = scToL(c[0], c[2]), dz = Number.isFinite(reach) ? (-D.W / 2 - D.clear) - reach : 0;
       const at1 = scToW(D.moorX, cl[1] + dz);
       SCN.moor = { at: [at1[0], 0, at1[1]] };
-      return scenePlace({ pose: { hdg, x: at1[0] - off[0], z: at1[1] - off[1], y: P0.y } }).then(() => { sceneEngineOff(); });
+      SCN.moorLog = { hdg, P0: [P0.x, P0.z], cg0: [c[0], c[2]], off, reach, dz, at: [at1[0], at1[1]] };
+      return scenePlace({ pose: { hdg, x: at1[0] - off[0], z: at1[1] - off[1], y: P0.y } }).then(r2 => {
+        sceneEngineOff();
+        const c2 = got(r2).cg; SCN.moorLog.cg1 = [c2[0], c2[2]];
+      });
     });
   }
   // DRESS: the cargo, the luggage by the door, then the walk
@@ -14287,6 +14296,7 @@
   // (the rig's read: `drift` is the CG's horizontal distance from the mooring now, `up` the aeroplane's up axis - upright 1,
   // `fwd` its nose in plan and `along` the float's +x: moored, |fwd . along| ~ 1)
   window.FLYDIY_SCENE = () => ({ kind: SCN.kind, phase: SCN.phase, walkT: SCN.walkT, freeze: SCN.freeze, moor: SCN.moor,
+    moorLog: SCN.moorLog || null,
     drift: (() => { try { const c = sim.cgPos(), m = SCN.moor; return m ? Math.hypot(c[0] - m.at[0], c[2] - m.at[2]) : null; } catch (e) { return null; } })(),
     up: (() => { try { return sim.axes()[1][1]; } catch (e) { return null; } })(),
     fwd: (() => { try { const x = sim.axes()[0], L = Math.hypot(x[0], x[2]) || 1; return [-x[0] / L, -x[2] / L]; } catch (e) { return null; } })(),

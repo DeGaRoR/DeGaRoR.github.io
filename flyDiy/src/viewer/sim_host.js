@@ -1050,7 +1050,7 @@ function simHostBody(CORE, SH, port) {
         case 'pause': stopClock(); if (H) publish(0, 0); return;
         // G1096: a rig's placement - at once, at this step boundary (lockstep: after every step the page posted; real
         // time: between two turns), the snapshot published, then the word the page's promise waits for
-        case 'place': { const cg = H ? SH.simHostPlace(H.sim, m, CORE) : null; if (H) publish(0, 0); post({ kind: 'placed', id: m.id, cg }); return; }
+        case 'place': { const cg = H ? SH.simHostPlace(H.sim, m, CORE) : null; if (H) publish(0, 0); post({ kind: 'placed', id: m.id, cg, p: m.withP && H ? Array.from(H.sim.p) : undefined }); return; }   // WS-258: withP - the nodes as placed, not the page's mirror a frame or two late
         case 'rate': rate = m.x > 0 ? m.x : 1; if (running) anchor(); return;
         case 'steps': {
           // LOCKSTEP: exactly n steps now, a snapshot after each (`every`) or after the last. `dayBatch` (G815, the

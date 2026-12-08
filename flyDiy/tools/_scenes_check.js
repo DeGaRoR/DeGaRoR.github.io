@@ -121,9 +121,16 @@ yes(/cmd: 'place'[^\n]*turn: \+o\.turn/.test(read('src/viewer/sim_link.js')), 't
   yes(/case 'place': \{ const cg = H \? SH\.simHostPlace\(H\.sim, m, CORE\)/.test(SH), 'the worker hands its CORE to the placement');
   yes(/cmd: 'place'[^\n]*pose: o\.pose \|\| null/.test(read('src/viewer/sim_link.js')), 'the worker\'s link passes `pose` on');
   const m0 = app.indexOf('function sceneMoor()'), m1 = app.indexOf('\n  }\n', m0), moor = m0 >= 0 ? app.slice(m0, m1) : '';
-  yes(moor && /scenePlace\(\{ pose: P0 \}\)/.test(moor) && /scenePlace\(\{ pose: \{ hdg/.test(moor) && !/\bturn\b/.test(moor.replace(/\/\/[^\n]*/g, '')),
+  yes(moor && /scenePlace\(\{ pose: P0, withP: true \}\)/.test(moor) && /scenePlace\(\{ pose: \{ hdg/.test(moor) && !/\bturn\b/.test(moor.replace(/\/\/[^\n]*/g, '')),
     'the dock scene moors by pose twice (to measure the reach, then alongside) and never turns a live aeroplane');
-  yes(/scenePlace\(\{ pose: P0 \}\)\.then\(\(\) => sceneFrames\(\d+\)\)/.test(moor), 'the reach is read a few drawn frames after the first pose (the page takes a worker\'s placed snapshot on a frame, draft 3)');
+  // (drafts 3-4) the page's mirror of a worker sim is no reading of a placement: the old pose at once (draft 3), 2.44 m
+  // off three frames on (draft 4). The worker's reply carries the nodes as placed, and the mooring reads those
+  yes(/post\(\{ kind: 'placed', id: m\.id, cg, p: m\.withP && H \? Array\.from\(H\.sim\.p\)/.test(SH), 'the worker\'s placed reply carries the nodes as placed when asked (withP)');
+  const LK = read('src/viewer/sim_link.js');
+  yes(/cmd: 'place'[^\n]*withP: !!o\.withP/.test(LK) && /if \(r\) r\(m\.p \? \{ cg: m\.cg, p: m\.p \} : m\.cg\)/.test(LK), 'the link asks for them and hands them to the caller with the CG');
+  yes(/const G = got\(r\), p = G\.p, N = sim\.n, c = G\.cg/.test(moor) && !/sceneFrames/.test(app), 'the reach and the CG are read from the placement\'s reply, never from the page\'s mirror a few frames on');
+  const pb = app.slice(app.indexOf('++SCN.waitN === 6'), app.indexOf('++SCN.waitN === 6') + 400);
+  yes(/scenePlace\(\{ at: \[m\.at\[0\], null, m\.at\[2\]\], zeroV: true \}\)/.test(pb) && !/sim\.cgPos\(\)/.test(pb.split('\n')[0] + pb.split('\n')[1]), 'the put-back before the walk is made by the owning sim on its own CG, not on a test of the mirror');
 }
 
 console.log('5. the page');
