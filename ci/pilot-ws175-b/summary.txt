@@ -1,4 +1,10 @@
-PILOTMATRIX FAIL GATE PILOTMATRIX: FAIL (6 regressed) (no FAIL-prefixed rows; see run.log)
+PILOTMATRIX FAIL GATE PILOTMATRIX: FAIL (6 regressed) ("!" rows:)
+    REGRESSED cub:HOME:x2: verdict true -> warn
+    REGRESSED cub:HOME:x4: verdict warn -> false
+    REGRESSED cub:HOME:x4: swing 15 -> 25.1
+    REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+    REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04
+    REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2
 WS109 FAIL FAIL 1 chinook:w2:student:w2 touched within -30..80 m of the aim  (112 m)
     FAIL 3 cub:HOME:expert landed first time  (gave-up, 0 GA)
 RADIALDIV FAIL FAIL mosquito: FLIGHT airborne inside 300 s
@@ -20,5 +26,5 @@ UNIFY FAIL FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski
     FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [short] FAULTS off-strip (asked: short)
 ENGTORQUE FAIL FAIL SIGN swirl: the Lycoming hand + (hands-off swing, + = left) - -36.7590
     FAIL SIGN swirl: the other hand mirrors it (25 %) - 36.7590 vs 36.7590
-JOIN PENDING (not run yet)
-SPECFIX PENDING (not run yet)
+JOIN PASS
+SPECFIX PASS
