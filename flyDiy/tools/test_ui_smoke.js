@@ -1040,8 +1040,13 @@ try {
     rowG.sel.onchange({ target: { value: 'HOME' } });
     if (PL.doc().here !== 'HOME') throw new Error('the base select did not come back to HOME');
     // the place badge, as the page computes it
+    // (WS-232, the user 6 Dec: "none should remain unnamed" - the badge names the hangar and the field, never the ids it
+    //  printed before, 'in HOME' / 'out at <id>': the same rows, held to the words now; HOME's shed the sandbox's club = medium)
     const pc = PL.place('Cub'), pj = PL.place('Jodel'), pt = PL.place('Twin');
-    if (pc.text !== 'in HOME' || !pc.here || pj.text !== 'out at ' + other.id || pj.here || !/^away at /.test(pt.text) || pt.here)
+    const nmOf = id => (W.aerodromes.find(a => a.id === id) || {}).name;
+    if (!nmOf('HOME') || !other.name || other.name === other.id)
+      throw new Error(`the place badge: the sandbox's fields have no names to show (HOME ${nmOf('HOME')}, ${other.id} ${other.name})`);
+    if (pc.text !== 'in the medium hangar at ' + nmOf('HOME') || !pc.here || pj.text !== 'out at ' + other.name || pj.here || !/^away at /.test(pt.text) || pt.here)
       throw new Error(`the place badge: ${pc.text} / ${pj.text} / ${pt.text}`);
     // THE POPUP, garage.js from its own source, its doors this page's
     const kids = [];
