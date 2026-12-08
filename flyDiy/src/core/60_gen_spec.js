@@ -328,10 +328,12 @@ const GEN_MATERIALS = {
   //           GLASS STRUCTURE'S BENDING MEMBERS ARE UD SPAR CAPS, and kept the skin's allowable: GATE LOAD's glass
   //           cantilever broke at 5.7 g, its worst member at 148 % of 180 (8 Dec, * Planes · fleet fixes). A glass
   //           wing's members are its caps (UD E-glass rovings: the glass glider's spar) and its webs: UD E-glass/epoxy
-  //           compression F1c ~600 MPa (Daniel & Ishai, Engineering Mechanics of Composite Materials, the E-glass/
-  //           epoxy property table; CMH-17 Vol 2 UD E-glass 500-700 - both AS RECALLED, A0 opens the sources),
-  //           halved for the B-basis and hot-wet knockdown (~0.8) and the caps' share of a member's section (~0.6)
-  //           = 300 MPa, the row's own tension figure. Glass stays under carbon (cy 360) and brittle (ecu 0).
+  //           compression F1c 620 MPa (FOUND 8 Dec by a web search's summary, the paper itself not read: the control E-glass/epoxy laminate of the NSF-funded SAMPE 2019
+  //           nanofibre study, https://par.nsf.gov/servlets/purl/10096112 - "620 MPa", the unmodified laminate; Daniel &
+  //           Ishai's E-glass/epoxy table, ~600 as recalled, NOT opened here; a generic table, AZoM's
+  //           E-glass/epoxy https://www.azom.com/article.aspx?ArticleID=2453, gives 300 MPa longitudinal: the low end),
+  //           x0.8 for the B-basis and hot-wet knockdown and x0.6 for the caps' share of a member's section
+  //           = 298 -> 300 MPa, the row's own tension figure. Glass stays under carbon (cy 360) and brittle (ecu 0).
   //   lin     x1.3 the carbon row's: a glass structure of the same stiffness needs more laminate (a glass glider
   //           against its carbon successor ~ +20-30 % in wing structure: ASW 19 / ASW 24, LS4 / LS8 class
   //           figures as recalled) - the gauge then follows the design gross as every row's does.
