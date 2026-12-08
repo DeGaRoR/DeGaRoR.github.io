@@ -856,9 +856,20 @@ async function fleetStood() {
   const S = FS.state, g = S.grp;
   check(!!g && g.parent === scene && S.holders.length === 7 && S.holders.every(h => h.children.length === 1 && h.children[0].isLOD),
     '13 the flag on: every stood row a filled holder (decoded) in one group in the scene', S.holders.length + ' holders, ' + S.holders.filter(h => h.children.length).length + ' filled');
-  const ok = P1.stand.every((p, i) => { const h = S.holders[i]; const y = Math.max(world.terrainH(p.x, p.z), Number.isFinite(world.waterH(p.x, p.z)) ? world.waterH(p.x, p.z) : -1e9);
-    return h.userData.fleetSlot === p.slot && h.userData.parkedKey === 'mine:' + p.slot && near(h.position.x, p.x, 1e-9) && near(h.position.z, p.z, 1e-9) && near(h.position.y, y, 1e-9) && near(h.rotation.y, p.ry, 1e-9); });
-  check(ok, '13 ...each at its spot: x, z, the yaw, on the ground (the water where it is higher)');
+  // (MAPREDS-PARKED, the user 6 Dec: "they seat on their own wheels, with pitch and roll taken from the ground" - on land a
+  //  holder whose bake gives three feet stands on its SEAT (parked.js seatGrp: the plane through the ground under its feet):
+  //  its height the seat's h0, its turn the yaw then the up tilted to the seat's normal, EXACTLY, and each foot ON the world's ground under it; on the water, or with no
+  //  feet, or on a level seat, as before: the ground's / the water's height and the yaw alone)
+  const seatQ = (yaw, Sd) => new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), yaw).multiply(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(-Sd.a, 1, -Sd.b).normalize()));
+  let seated = 0;
+  const ok = P1.stand.every((p, i) => { const h = S.holders[i]; const wl = world.waterH(p.x, p.z), gnd = world.terrainH(p.x, p.z), wet = Number.isFinite(wl) && wl > gnd, y = wet ? wl : gnd;
+    const Sd = h.userData.seat, tilted = !wet && Sd && !(Math.abs(Sd.a) < 1e-4 && Math.abs(Sd.b) < 1e-4 && Math.abs(Sd.h0 - y) < 1e-4);
+    const at = h.userData.fleetSlot === p.slot && h.userData.parkedKey === 'mine:' + p.slot && near(h.position.x, p.x, 1e-9) && near(h.position.z, p.z, 1e-9);
+    if (!tilted) return at && near(h.position.y, y, 1e-9) && near(h.rotation.y, p.ry, 1e-9);
+    seated++; const q = seatQ(p.ry, Sd);
+    return at && near(h.position.y, Sd.h0, 1e-9) && Math.abs(Math.abs(q.dot(h.quaternion)) - 1) < 1e-9 && Sd.feet.every(f => { const c = Math.cos(p.ry), sn = Math.sin(p.ry), gx = p.x + f[0] * c + f[1] * sn, gz = p.z - f[0] * sn + f[1] * c;
+      return near(f[2], world.terrainH(gx, gz), 1e-9) && near(Sd.h0 + Sd.a * f[0] + Sd.b * f[1], f[2], 1e-6); }); });
+  check(ok, '13 ...each at its spot: x, z, the yaw, on the ground (the water where it is higher) - seated on its wheels where the ground tilts', seated + ' of ' + P1.stand.length + ' seated');
   { let auto = 0, n = 0; g.traverse(o => { n++; if (o.matrixAutoUpdate) auto++; });
     check(auto === 0 && n > 7 && S.holders.every(h => { const e = h.matrixWorld.elements; return near(e[12], h.position.x, 1e-6) && near(e[14], h.position.z, 1e-6); }),
       '13 ...STATIC: every object of the fleet group frozen (matrixAutoUpdate off), its world matrices made (the holders at their spots)', auto + ' of ' + n + ' still auto'); }
