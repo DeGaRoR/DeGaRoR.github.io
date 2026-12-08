@@ -38,3 +38,23 @@
 [run_gates] 0/7 jobs done · running DMGDETERMINISM 1141 s
 [run_gates] 0/7 jobs done · running DMGDETERMINISM 1171 s
 [run_gates] 0/7 jobs done · running DMGDETERMINISM 1201 s
+[run_gates] 0/7 jobs done · running DMGDETERMINISM 1231 s
+[run_gates] 1/7 jobs done · running WINCH 25 s, HOUSEWORKER 25 s
+[run_gates] 1/7 jobs done · running WINCH 55 s, HOUSEWORKER 55 s
+[run_gates] 1/7 jobs done · running WINCH 85 s, HOUSEWORKER 85 s
+[run_gates] 1/7 jobs done · running WINCH 115 s, HOUSEWORKER 115 s
+[run_gates] 1/7 jobs done · running WINCH 145 s, HOUSEWORKER 145 s
+[run_gates] 1/7 jobs done · running WINCH 175 s, HOUSEWORKER 175 s
+[run_gates] 1/7 jobs done · running WINCH 205 s, HOUSEWORKER 205 s
+[run_gates] 2/7 jobs done · running HOUSEWORKER 235 s, TAXICLEAR/0 0 s
+[run_gates] 2/7 jobs done · running HOUSEWORKER 265 s, TAXICLEAR/0 30 s
+[run_gates] 2/7 jobs done · running HOUSEWORKER 295 s, TAXICLEAR/0 60 s
+[run_gates] 2/7 jobs done · running HOUSEWORKER 325 s, TAXICLEAR/0 91 s
+[run_gates] 2/7 jobs done · running HOUSEWORKER 355 s, TAXICLEAR/0 121 s
+[run_gates] 2/7 jobs done · running HOUSEWORKER 385 s, TAXICLEAR/0 151 s
+[run_gates] 2/7 jobs done · running HOUSEWORKER 416 s, TAXICLEAR/0 181 s
+[run_gates] 2/7 jobs done · running HOUSEWORKER 446 s, TAXICLEAR/0 211 s
+[run_gates] 2/7 jobs done · running HOUSEWORKER 476 s, TAXICLEAR/0 241 s
+[run_gates] 2/7 jobs done · running HOUSEWORKER 506 s, TAXICLEAR/0 271 s
+[run_gates] 2/7 jobs done · running HOUSEWORKER 536 s, TAXICLEAR/0 301 s
+[run_gates] 2/7 jobs done · running HOUSEWORKER 566 s, TAXICLEAR/0 331 s
