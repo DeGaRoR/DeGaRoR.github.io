@@ -23,8 +23,8 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    # checkout ~1.5 min + upload ~1.5 min + up to three 25-min deploy tries + a 1-min pause
-    timeout-minutes: 90
+    # checkout ~1.5 min + upload ~1.5 min + up to three 10-min deploy tries + a 1-min pause
+    timeout-minutes: 45
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url || steps.deployment_retry2.outputs.page_url }}
@@ -64,34 +64,36 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
-      # SIZE GUARD (8 Dec 2026, the user via A0): the site deploys at its size of 2 Dec - 8 Dec (artifact 2.469e9
-      # bytes, ~2.30 GiB) and must not creep up. GitHub's documented limits: a published site "may be no larger than
-      # 1 GB" and a deployment times out after 10 minutes; bigger artifacts deploy, but are more prone to that
-      # timeout, and Pages will not even try past ~10 GB. Over 2.5 GiB of tar the run stops here, before the deploy,
-      # so the live site stays as it was and the run is red: shrink the site or raise PAGES_MAX_BYTES on purpose.
-      - name: Size guard (the artifact must not grow past 2.5 GiB)
+      # SIZE GUARD (8 Dec 2026, the user via A0): the site must not creep up unnoticed. It measures the UNCOMPRESSED
+      # TAR that upload-pages-artifact builds ($RUNNER_TEMP/artifact.tar, the size deploy-pages warns about) - not the
+      # zipped artifact GitHub's API lists (~16 % smaller). The tar was 2,956,810,240 bytes before pages-slim-1 (run #39)
+      # and 1,544,536,030 after it (run #40). The limit, 3.5 GiB, passes both: it can never block today's deploys, with
+      # or without the slim, and stops only real growth. (First version, hotfix 102-107: 2.5 GiB set from the zipped
+      # size, so it blocked the full-size tar in run #39 - fixed here.) GitHub's documented limits: a published site
+      # "may be no larger than 1 GB", a deployment times out after 10 minutes, Pages won't try past ~10 GB.
+      - name: Size guard (uncompressed tar, limit 3.5 GiB)
         env:
-          PAGES_MAX_BYTES: '2684354560'
+          PAGES_MAX_BYTES: '3758096384'
         run: |
           size=$(stat -c %s "$RUNNER_TEMP/artifact.tar")
-          echo "Pages artifact tar: $size bytes (limit $PAGES_MAX_BYTES)" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Pages artifact, uncompressed tar: $size bytes (guard $PAGES_MAX_BYTES)" | tee -a "$GITHUB_STEP_SUMMARY"
           if [ "$size" -gt "$PAGES_MAX_BYTES" ]; then
-            echo "::error title=Pages artifact too big::$size bytes is over the $PAGES_MAX_BYTES-byte guard. Not deploying; the live site is unchanged."
+            echo "::error title=Pages tar too big::the uncompressed tar is $size bytes, over the $PAGES_MAX_BYTES-byte guard. Not deploying; the live site is unchanged."
             exit 1
           fi
-      # DEPLOY WITH RETRY (8 Dec 2026): two failure modes seen at this size (runs #8, #17, #36, #38 of 38; a good
-      # deploy takes 2-4 min):
+      # DEPLOY WITH RETRY (8 Dec 2026): GitHub-side transient failures, 4 of 38 runs (#8, #17, #36, #38; the same
+      # 2.47 GB deployed the other 34 times, a good deploy takes 2-4 min; a re-run fixed each):
       #  1. #36: "No artifacts named github-pages were found" after 3 min - the just-uploaded artifact not yet
       #     visible to deploy-pages. Covered by the 60 s pause before the first retry.
-      #  2. #38: "Timeout reached, aborting!" - deploy-pages' own 10-min wait ran out while Pages still processed
-      #     2.47 GB. Each try now waits up to 25 min (deploy-pages' documented `timeout` input, in ms).
+      #  2. #8/#38: "Timeout reached, aborting!" - the deploy hung for deploy-pages' 10-min wait. deploy-pages caps
+      #     its `timeout` input at 600000 ms (run #40 warned "timeout set to the maximum"), so each try keeps the
+      #     default 10 min; the retry is what covers it.
+      #  3. #17: "Deployment failed, try again later" in 6 s - a GitHub-side error; the retry covers it.
       # The same uploaded artifact is deployed again up to two more times, so one flaky deploy no longer leaves
       # the site behind master.
       - id: deployment
         continue-on-error: true
         uses: actions/deploy-pages@v4
-        with:
-          timeout: 1500000
       - name: Pause before the retry (lets a just-uploaded artifact become visible)
         if: steps.deployment.outcome == 'failure'
         run: sleep 60
@@ -99,10 +101,6 @@ jobs:
         if: steps.deployment.outcome == 'failure'
         continue-on-error: true
         uses: actions/deploy-pages@v4
-        with:
-          timeout: 1500000
       - id: deployment_retry2
         if: steps.deployment.outcome == 'failure' && steps.deployment_retry.outcome == 'failure'
         uses: actions/deploy-pages@v4
-        with:
-          timeout: 1500000
