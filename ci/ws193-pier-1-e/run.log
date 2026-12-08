@@ -98,3 +98,183 @@
 [run_gates] 6/7 jobs done · running TAXICLEAR/2 256 s
 [run_gates] 6/7 jobs done · running TAXICLEAR/2 286 s
 [run_gates] 6/7 jobs done · running TAXICLEAR/2 316 s
+[run_gates] 6/7 jobs done · running TAXICLEAR/2 346 s
+[run_gates] 6/7 jobs done · running TAXICLEAR/2 376 s
+[run_gates] 6/7 jobs done · running TAXICLEAR/2 406 s
+[run_gates] 6/7 jobs done · running TAXICLEAR/2 436 s
+=== TAXICLEAR ===
+--- shard 0/4 (1271.8 s) ---
+stock build     span 10.0 m: flown, nearest wing to a parked footprint 110.43 m (o1 at (-152.2, 618.4) in TAXI)
+  Cessna 172 (F-HCSN) span 11.0 m: flown, nearest wing to a parked footprint 109.87 m (o1 at (-152.2, 618.7) in TAXI)
+  Jolene: 444 stand / parked / route rows, Jumbo Mine Street's tightest 0.32 m over its need
+  KNOWN 9 Cessna 172 (F-HCSN) from the mill: tried, rejected on the roll - will not reach Vr: 1.44 m/s^2 needs 198 m more, 158 m left
+  Cessna 172 (F-HCSN) span 11.0 m from the mill: NOT airborne at 360 s, the wing 2.67 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  the user's Cub  span 10.7 m from the mill: airborne at 50 s, the wing 2.63 m off the nearest footprint (item mn_s_mine/clinic at (7255.5, -15353.3) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  the Jodel       span 8.3 m from the mill: airborne at 96 s, the wing 4.03 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  FAIL 10 the page's fleet pack (src/viewer/fleet_spots_pack.js) is this census  (STALE - re-cook: node tools/fleet_spots.js --cook)
+  10 the fleet's spots: w2 12 (aaaaaaaaaaaa), xw_rough 0 (), HOME 12 (saaaaaaaaaaa), w3 12 (aaaaaaaaaaaa), SEA 12 (rrrrrrrrrrrr), mk_sea 12 (rrrrrrrrrrrr), mn_strip 0 (), nv_strip 3 (aaa), tw_ski 1 (p), w5 7 (rrrrrrr), w6 3 (rrr), w7 12 (aaarrrrrrrrr), w4 12 (aaaaaaaaaaaa), w8 12 (aaaaaaaarrrr), w1 3 (saa), cb_sea 12 (rrrrrrrrrrrr), mt_strip 0 (), w9 12 (aaaaaaaaaaaa), w10 0 (), w11 9 (aaaaaaaaa), w12 0 (), w13 9 (aarrrrrrr), w14 12 (rrrrrrrrrrrr), w15 9 (rrrrrrrrr), w16 1 (r), w17 0 (), w18 12 (aaaaaaaaarrr), w19 0 (); 43401 rows in 1.7 s
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 6.33 m (billboard ob:tw_g_launch), driven 2.09 m (prop tw_s_summit/pilothut#bin_metal2))
+  11c the Cessna 172 (F-HCSN) from Jumbo Mine's street 45 m from its south end: NOT airborne at 150 s, the wing 3.07 m off (item mn_s_mine/mill at (7254.6, -15384.1) in ABORT, t 83 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 0/4] in 240 s
+  12 the plots: 7 censused, 3 with a way of their own
+GATE TAXICLEAR: FAIL (2)
+[stderr]
+SHARD 0/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 1/4 (68.2 s) ---
+11a w7 the user's Cub: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the user's Cub   304 turn-around plans, the tightest 3.69 m over its need (HOME end1 -15 m the user's Cub)
+  11c the user's Cub   from the altiport apron after the slope roll-on: airborne at 50 s, the wing 4.93 m off (billboard ob:tw_g_launch at (315.4, -7807.3) in ROLL, t 38 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.6, -7868.6) in TAXI, t 5 s), crashed false)
+  11 the turn-around [shard 1/4] in 62 s
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 1/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 2/4 (447.7 s) ---
+11a w7 the Jodel: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the Jodel        304 turn-around plans, the tightest 4.89 m over its need (HOME end1 -15 m the Jodel)
+  11c the Cessna 172 (F-HCSN) declines East Point (strip-too-short: East Point Clearing has 150 m of strip for a 242 m landing run (and a 407 m take-off) - not going there) - flown to 02/20
+  FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: the altiport (280 m) too short for it from where it lines up - the take-off rejected, said, and stopped on the strip  (no rejection said | LINEUP>STOP>HOLD>ROLL>LIFTOFF, stopped -136.3 m along / -0.6 m across the strip (len 280))
+  FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: touched nothing  (0 node contacts, 0 trunk hits, crashed true)
+  11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: NOT airborne at 80 s, the wing 5.65 m off (billboard ob:tw_g_launch at (314.6, -7807.6) in ROLL, t 71 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 2/4] in 441 s
+GATE TAXICLEAR: FAIL (2)
+[stderr]
+SHARD 2/4: 2 of 10 heavy jobs
+(exit code 1)
+--- shard 3/4 (51.5 s) ---
+  11c the user's Cub   from Jumbo Mine's street 45 m from its south end: airborne at 58 s, the wing 2.06 m off (item mn_s_mine/clinic at (7255.0, -15352.9) in ROLL, t 39 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 3/4] in 45 s
+GATE TAXICLEAR: PASS
+=== WINCH ===
+ok   PLACED    the page stands it: 5 of 5 hooks (render_premises GEN_PROPS / buildGenProp: built, weathered, hitAdd 'prop'; world_boot asks for its files)
+ok   PAGE      4 of 4 winch files lazy (not in MANIFEST.core); the page: 5 of 5 hooks
+GATE WINCH: PASS
+=== DMGDETERMINISM ===
+1. the core is fresh; a stale core is refused
+  ok    tools/flight_core.js is the core src/core builds (body-sha256 a63f53ed91b9aaed)
+  ok    a core whose header is not its sources' hash is refused (STALE CORE)
+2. the tiers (TurboFan, Maglev, --always-turbofan on every case; the interpreter, Sparkplug, --no-opt on the 30 m/s centrelines and the Jodel's flight)
+  ok    cub: the certificate under turbofan fc0bc350c872998085170970, ignition fc0bc350c872998085170970
+  ok    jodel: the certificate under turbofan 5d631ec069910e23677e5e86, ignition 5d631ec069910e23677e5e86
+  ok    metal: the certificate under turbofan 4ac9f587e785513ad7520608, ignition 4ac9f587e785513ad7520608
+  ok    cub/taxi/on: 0 broken, 0 J, one hash 01a9cb4758acf062 under 3 tier sets
+  ok    cub/noseover/on: 24 broken, 6222.4 J, one hash 89d80d17594e1788 under 3 tier sets
+  ok    cub/trunk0/on: 104 broken, 26535 J, one hash 5efbd7e4dbf72ad9 under 6 tier sets
+  ok    cub/trunk25/on: 54 broken, 13766.6 J, one hash 75e60fbc611b188b under 3 tier sets
+  ok    cub/trunk0/off: 0 broken, 0 J, one hash e00dd797df7e752e under 3 tier sets
+  ok    cub/flight/off: 0 broken, 0 J, one hash f223d3aeaf5aa2de under 3 tier sets
+  ok    jodel/taxi/on: 0 broken, 0 J, one hash 3016e9419fd969a7 under 3 tier sets
+  ok    jodel/noseover/on: 17 broken, 721.4 J, one hash d0ff4f2e71eaf0d8 under 3 tier sets
+  ok    jodel/trunk0/on: 137 broken, 12195.2 J, one hash 65b75bda27ee2c21 under 6 tier sets
+  ok    jodel/trunk25/on: 59 broken, 4518.4 J, one hash e6ffc7773017feac under 3 tier sets
+  ok    jodel/trunk0/off: 0 broken, 0 J, one hash 27e2b5ae60d69d62 under 3 tier sets
+  ok    jodel/flight/off: 0 broken, 0 J, one hash f1c77bb852ce4072 under 6 tier sets
+  ok    metal/taxi/on: 0 broken, 0 J, one hash 771d5eda4e5da63d under 3 tier sets
+  ok    metal/noseover/on: 15 broken, 3521.4 J, one hash fe490ac22ac13f44 under 3 tier sets
+  ok    metal/trunk0/on: 113 broken, 42008.5 J, one hash d0176b3a3759ca5b under 6 tier sets
+  ok    metal/trunk25/on: 37 broken, 19642.8 J, one hash a5e0cb013729918e under 3 tier sets
+  ok    metal/trunk0/off: 0 broken, 0 J, one hash 830804d040b179c7 under 3 tier sets
+  ok    metal/flight/off: 0 broken, 0 J, one hash e3fdc63ab367aae8 under 3 tier sets
+4. the page (headless Chromium) against node; the page's Math untouched
+  ok    the sources: no `Math` binding in src/core (none) nor in the built page (none); CORE_MATH declared 1 x in the page, elsewhere in src/ nowhere
+  FAIL  the census: 600 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 7 STRAY on the builtin: 27_premises.js:5113 rockScatter cos, 27_premises.js:5113 rockScatter sin, 29_obstacles.js:726 lyingTilt sin, 30_solver.js:4128 castor sin, 43_pilot.js:6106 side cos, 62_gen_aero.js:2233 engine cos, 62_gen_aero.js:2233 engine sin (node tools/_core_math_sites.js --apply)
+  ok    the parity script in node: the Jodel's centreline 65b75bda27ee2c21 = the library's 65b75bda27ee2c21
+  ok    THE PAGE'S Math UNTOUCHED after the core loads: `Math` is the page's own object (globalThis.Math too), Math.sin === the builtin true, Math.pow === the builtin true, 45 of 45 properties unchanged; CORE_MATH the core's own (frozen; its sin / pow not the builtins)
+  FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
+  FAIL  cub/noseover/on: Chromium 158.0.8127.88 3c047991db91fe28 (24 broken, 10812.8 J) - node 89d80d17594e1788 (24)
+  FAIL  cub/trunk0/on: Chromium 158.0.8127.88 b258e35b4c1e6110 (105 broken, 26867.6 J) - node 5efbd7e4dbf72ad9 (104)
+  FAIL  cub/trunk25/on: Chromium 158.0.8127.88 d2754e4c10722e16 (54 broken, 13775.6 J) - node 75e60fbc611b188b (54)
+  FAIL  cub/trunk0/off: Chromium 158.0.8127.88 2ac9efa5937c59ff (0 broken, 0.0 J) - node e00dd797df7e752e (0)
+  FAIL  cub/flight/off: Chromium 158.0.8127.88 e61cf1c42e6c975c (0 broken, 0.0 J) - node f223d3aeaf5aa2de (0)
+  FAIL  jodel/taxi/on: Chromium 158.0.8127.88 faac5b3badfd721b (0 broken, 0.0 J) - node 3016e9419fd969a7 (0)
+  FAIL  jodel/noseover/on: Chromium 158.0.8127.88 79dbb29b985922ff (17 broken, 721.6 J) - node d0ff4f2e71eaf0d8 (17)
+  FAIL  jodel/trunk0/on: Chromium 158.0.8127.88 1c77f7f078233732 (137 broken, 12196.7 J) - node 65b75bda27ee2c21 (137)
+  FAIL  jodel/trunk25/on: Chromium 158.0.8127.88 1e10a058a2dfc380 (59 broken, 4518.4 J) - node e6ffc7773017feac (59)
+  FAIL  jodel/trunk0/off: Chromium 158.0.8127.88 497b3ae25db834b9 (0 broken, 0.0 J) - node 27e2b5ae60d69d62 (0)
+  FAIL  jodel/flight/off: Chromium 158.0.8127.88 b892269e4d2e53e7 (0 broken, 0.0 J) - node f1c77bb852ce4072 (0)
+  FAIL  metal/taxi/on: Chromium 158.0.8127.88 3035ff6f753f0d6c (0 broken, 0.0 J) - node 771d5eda4e5da63d (0)
+  FAIL  metal/noseover/on: Chromium 158.0.8127.88 677ca9d2e9c7e826 (15 broken, 3498.7 J) - node fe490ac22ac13f44 (15)
+  FAIL  metal/trunk0/on: Chromium 158.0.8127.88 532c395a712ad8de (115 broken, 41590.8 J) - node d0176b3a3759ca5b (113)
+  FAIL  metal/trunk25/on: Chromium 158.0.8127.88 95727555503b57ce (37 broken, 19642.8 J) - node a5e0cb013729918e (37)
+  FAIL  metal/trunk0/off: Chromium 158.0.8127.88 97053b6bd389aeeb (0 broken, 0.0 J) - node 830804d040b179c7 (0)
+  FAIL  metal/flight/off: Chromium 158.0.8127.88 0b88cf1e3c9e5043 (0 broken, 0.0 J) - node e3fdc63ab367aae8 (0)
+  REPORT  the BUILTINS, Chromium 158.0.8127.88 against node 12.4.254.21-node.57 (200 000 arguments each): sin 3335, cos 3310, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 12807, exp 7875, log 5885, cbrt 16600, tanh 82 differ
+  FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ
+  ok    the core's fsin / fcos / fpow against node's Math.sin / cos / pow: 0 of 300000 arguments (+ the specials) differ
+  27/47 checks, 1236 s
+GATE DMGDETERMINISM: FAIL
+(exit code 1)
+=== HOUSEWORKER ===
+GATE HOUSEWORKER
+  local: 509 entries, 330 s, worker {"on":false,"why":"off (?housew=0)","ready":false,"failed":false,"results":0,"initMs":0,"composeMs":0,"dispatched":0,"placed":0,"here":0,"prefetch":"off","tallyMiss":0}, page errors 65
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  cold: 509 entries, 354 s, worker {"on":true,"why":"on","ready":true,"failed":false,"results":51,"initMs":10605,"composeMs":5780,"built":49,"hits":0,"misses":0,"genMs":4465,"cache":true,"mb":101.3,"moved":8051,"kept":0,"tallies":2,"dispatched":51,"placed":509,"here":2,"prefetch":500,"tallyMiss":0}, page errors 65
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  warm: 509 entries, 342 s, worker {"on":true,"why":"on","ready":true,"failed":false,"results":51,"initMs":8445,"composeMs":4857,"built":0,"hits":49,"misses":0,"genMs":0,"cache":true,"mb":179.7,"moved":2982,"kept":0,"tallies":2,"dispatched":51,"placed":509,"here":2,"prefetch":500,"tallyMiss":0}, page errors 65
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  partial: 509 entries, 356 s, worker {"on":true,"why":"on","ready":true,"failed":false,"results":51,"initMs":11209,"composeMs":5048,"built":16,"hits":33,"misses":0,"genMs":2030,"cache":true,"mb":154,"moved":4700,"kept":0,"tallies":2,"dispatched":51,"placed":509,"here":2,"prefetch":500,"tallyMiss":0}, page errors 65
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  ok   local: no script, timer or frame of the page threw
+  ok   cold: no script, timer or frame of the page threw
+  ok   warm: no script, timer or frame of the page threw
+  ok   partial: no script, timer or frame of the page threw
+  local: the town step's generation on the page's thread {"HOUSE_GEN.build0":32,"HOUSE_KIT.bakeAO":126,"HOUSE_GEN.build1":43,"VILLAGE_GEN.finishPlot":40,"BIG_GEN.build":4,"SHED_GEN.build":8,"HANGAR_GEN.build":4,"TOWER_GEN.build":2,"NAVAID_GEN.build":2,"VILLAGE_GEN.lotGround":32,"VILLAGE_GEN.placeHouse":29,"VILLAGE_GEN.buildFence":98}
+  ok   local: the premises built (509 entries)
+  ok   cold: every entry bit-identical to the page's own build (509 / 509)
+  FAIL cold: G844 every entry has the obstacles of the page own build (508 / 509; {"base":60,"walk":138,"tallies":"town"} vs local {"base":0,"walk":198,"tallies":"town"}; differ: ob:o3; parked aeroplanes waited 120016 / local 120008 ms, STILL PENDING [["ob:o1","ob:af_park2","ob:o2","ob:o3"],["ob:o1","ob:af_park2","ob:o2"]])
+  ok   cold: G844 the worker rasterised the bags, the page only its props (60 over the worker raster, 138 whole walks)
+  cold: garage:town 4445 ms wall here, 4 ms of it waiting on the worker (local: 9271 ms)
+  cold: garage:settle 671 ms wall here, 644 ms of it waiting on the worker (local: 776 ms)
+  cold: the page's generation calls - town step {"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}, whole boot {"HANGAR_GEN.build":3,"HOUSE_KIT.bakeAO":37,"HOUSE_GEN.build0":6,"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}
+  ok   cold: the town step makes no house generation call on the page's thread (0)
+  ok   cold: the house worker ran (on)
+  ok   cold: every array the worker sent was transferred, not copied (8051 buffers, 101.3 MB; 0 copied)
+  ok   cold: the worker generated every entry (49 built, 0 from the cache)
+  ok   warm: every entry bit-identical to the page's own build (509 / 509)
+  FAIL warm: G844 every entry has the obstacles of the page own build (508 / 509; {"base":60,"walk":138,"tallies":"town"} vs local {"base":0,"walk":198,"tallies":"town"}; differ: ob:o3; parked aeroplanes waited 120016 / local 120008 ms, STILL PENDING [["ob:o1","ob:af_park2","ob:o2","ob:o3"],["ob:o1","ob:af_park2","ob:o2"]])
+  warm: garage:town 5336 ms wall here, 2 ms of it waiting on the worker (local: 9271 ms)
+  warm: garage:settle 66 ms wall here, 27 ms of it waiting on the worker (local: 776 ms)
+  warm: the page's generation calls - town step {"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}, whole boot {"HANGAR_GEN.build":3,"HOUSE_KIT.bakeAO":37,"HOUSE_GEN.build0":6,"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}
+  ok   warm: the town step makes no house generation call on the page's thread (0)
+  ok   warm: the house worker ran (on)
+  ok   warm: every array the worker sent was transferred, not copied (2982 buffers, 179.7 MB; 0 copied)
+  ok   warm: a second visit builds nothing (0 built, 49 from the cache)
+  ok   partial: every entry bit-identical to the page's own build (509 / 509)
+  FAIL partial: G844 every entry has the obstacles of the page own build (508 / 509; {"base":60,"walk":138,"tallies":"town"} vs local {"base":0,"walk":198,"tallies":"town"}; differ: ob:o3; parked aeroplanes waited 120016 / local 120008 ms, STILL PENDING [["ob:o1","ob:af_park2","ob:o2","ob:o3"],["ob:o1","ob:af_park2","ob:o2"]])
+  partial: garage:town 4940 ms wall here, 0 ms of it waiting on the worker (local: 9271 ms)
+  partial: garage:settle 311 ms wall here, 281 ms of it waiting on the worker (local: 776 ms)
+  partial: the page's generation calls - town step {"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}, whole boot {"HANGAR_GEN.build":3,"HOUSE_KIT.bakeAO":37,"HOUSE_GEN.build0":6,"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}
+  ok   partial: the town step makes no house generation call on the page's thread (0)
+  ok   partial: the house worker ran (on)
+  ok   partial: every array the worker sent was transferred, not copied (4700 buffers, 154 MB; 0 copied)
+  ok   partial: exactly the deleted entries generated (16 built of 16 deleted, 33 from the cache)
+GATE HOUSEWORKER: FAIL (3)
+(exit code 1)
+
+──────── summary ────────
+TAXICLEAR FAIL  1271.8 s  [4 shards]
+WINCH     PASS   234.9 s
+DMGDETERMINISM FAIL  1236.0 s
+HOUSEWORKER FAIL  1382.9 s
+total           4125.6 s
+wall            3134.8 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

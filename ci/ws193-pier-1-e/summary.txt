@@ -1,4 +1,32 @@
-TAXICLEAR NO VERDICT (no GATE line in log: still running)
-WINCH NO VERDICT (no GATE line in log: still running)
-DMGDETERMINISM NO VERDICT (no GATE line in log: still running)
-HOUSEWORKER NO VERDICT (no GATE line in log: still running)
+TAXICLEAR FAIL (GATE TAXICLEAR: FAIL (2); GATE TAXICLEAR: FAIL (1); GATE TAXICLEAR: FAIL (2))
+    FAIL 10 the page's fleet pack (src/viewer/fleet_spots_pack.js) is this census  (STALE - re-cook: node tools/fleet_spots.js --cook)
+    FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 6.33 m (billboard ob:tw_g_launch), driven 2.09 m (prop tw_s_summit/pilothut#bin_metal2))
+    FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.6, -7868.6) in TAXI, t 5 s), crashed false)
+    FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: the altiport (280 m) too short for it from where it lines up - the take-off rejected, said, and stopped on the strip  (no rejection said | LINEUP>STOP>HOLD>ROLL>LIFTOFF, stopped -136.3 m along / -0.6 m across the strip
+    FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: touched nothing  (0 node contacts, 0 trunk hits, crashed true)
+WINCH PASS
+DMGDETERMINISM FAIL (GATE DMGDETERMINISM: FAIL)
+    FAIL  the census: 600 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 7 STRAY on the builtin: 27_premises.js:5113 rockScatter cos, 27_premises.js:5113 rockScatter sin, 29_obstacles.js:726 lyingTilt sin, 30_solver.js:4128 castor sin, 43_pilot.js:6
+    FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
+    FAIL  cub/noseover/on: Chromium 158.0.8127.88 3c047991db91fe28 (24 broken, 10812.8 J) - node 89d80d17594e1788 (24)
+    FAIL  cub/trunk0/on: Chromium 158.0.8127.88 b258e35b4c1e6110 (105 broken, 26867.6 J) - node 5efbd7e4dbf72ad9 (104)
+    FAIL  cub/trunk25/on: Chromium 158.0.8127.88 d2754e4c10722e16 (54 broken, 13775.6 J) - node 75e60fbc611b188b (54)
+    FAIL  cub/trunk0/off: Chromium 158.0.8127.88 2ac9efa5937c59ff (0 broken, 0.0 J) - node e00dd797df7e752e (0)
+    FAIL  cub/flight/off: Chromium 158.0.8127.88 e61cf1c42e6c975c (0 broken, 0.0 J) - node f223d3aeaf5aa2de (0)
+    FAIL  jodel/taxi/on: Chromium 158.0.8127.88 faac5b3badfd721b (0 broken, 0.0 J) - node 3016e9419fd969a7 (0)
+    FAIL  jodel/noseover/on: Chromium 158.0.8127.88 79dbb29b985922ff (17 broken, 721.6 J) - node d0ff4f2e71eaf0d8 (17)
+    FAIL  jodel/trunk0/on: Chromium 158.0.8127.88 1c77f7f078233732 (137 broken, 12196.7 J) - node 65b75bda27ee2c21 (137)
+    FAIL  jodel/trunk25/on: Chromium 158.0.8127.88 1e10a058a2dfc380 (59 broken, 4518.4 J) - node e6ffc7773017feac (59)
+    FAIL  jodel/trunk0/off: Chromium 158.0.8127.88 497b3ae25db834b9 (0 broken, 0.0 J) - node 27e2b5ae60d69d62 (0)
+    FAIL  jodel/flight/off: Chromium 158.0.8127.88 b892269e4d2e53e7 (0 broken, 0.0 J) - node f1c77bb852ce4072 (0)
+    FAIL  metal/taxi/on: Chromium 158.0.8127.88 3035ff6f753f0d6c (0 broken, 0.0 J) - node 771d5eda4e5da63d (0)
+    FAIL  metal/noseover/on: Chromium 158.0.8127.88 677ca9d2e9c7e826 (15 broken, 3498.7 J) - node fe490ac22ac13f44 (15)
+    FAIL  metal/trunk0/on: Chromium 158.0.8127.88 532c395a712ad8de (115 broken, 41590.8 J) - node d0176b3a3759ca5b (113)
+    FAIL  metal/trunk25/on: Chromium 158.0.8127.88 95727555503b57ce (37 broken, 19642.8 J) - node a5e0cb013729918e (37)
+    FAIL  metal/trunk0/off: Chromium 158.0.8127.88 97053b6bd389aeeb (0 broken, 0.0 J) - node 830804d040b179c7 (0)
+    FAIL  metal/flight/off: Chromium 158.0.8127.88 0b88cf1e3c9e5043 (0 broken, 0.0 J) - node e3fdc63ab367aae8 (0)
+    FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ
+HOUSEWORKER FAIL (GATE HOUSEWORKER: FAIL (3))
+    FAIL cold: G844 every entry has the obstacles of the page own build (508 / 509; {"base":60,"walk":138,"tallies":"town"} vs local {"base":0,"walk":198,"tallies":"town"}; differ: ob:o3; parked aeroplanes waited 120016 / local 120008 ms, STILL PENDING [["ob:o1","ob:af_park2","ob:o2","ob:o3"],["ob:o1","
+    FAIL warm: G844 every entry has the obstacles of the page own build (508 / 509; {"base":60,"walk":138,"tallies":"town"} vs local {"base":0,"walk":198,"tallies":"town"}; differ: ob:o3; parked aeroplanes waited 120016 / local 120008 ms, STILL PENDING [["ob:o1","ob:af_park2","ob:o2","ob:o3"],["ob:o1","
+    FAIL partial: G844 every entry has the obstacles of the page own build (508 / 509; {"base":60,"walk":138,"tallies":"town"} vs local {"base":0,"walk":198,"tallies":"town"}; differ: ob:o3; parked aeroplanes waited 120016 / local 120008 ms, STILL PENDING [["ob:o1","ob:af_park2","ob:o2","ob:o3"],["ob:o1

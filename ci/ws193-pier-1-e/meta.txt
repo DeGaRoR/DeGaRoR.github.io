@@ -6,3 +6,5 @@ nproc: 4
 node: v22.23.5
 cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TAXICLEAR,WINCH,DMGDETERMINISM,HOUSEWORKER
 out: claude/ci-results-ws193-pier-1-e (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+exit: 1
+end: 2026-12-08T07:04:10Z
