@@ -693,3 +693,35 @@ BATTERY: PASS
 [run_gates] 0/3 jobs done · running PILOT/0 240 s, PILOT/1 240 s
 [run_gates] 0/3 jobs done · running PILOT/0 270 s, PILOT/1 270 s
 [run_gates] 1/3 jobs done · running PILOT/0 300 s, PILOT/2 11 s
+[run_gates] 2/3 jobs done · running PILOT/2 41 s
+[run_gates] 2/3 jobs done · running PILOT/2 71 s
+[run_gates] 2/3 jobs done · running PILOT/2 101 s
+[run_gates] 2/3 jobs done · running PILOT/2 131 s
+[run_gates] 2/3 jobs done · running PILOT/2 161 s
+[run_gates] 2/3 jobs done · running PILOT/2 191 s
+[run_gates] 2/3 jobs done · running PILOT/2 221 s
+[run_gates] 2/3 jobs done · running PILOT/2 251 s
+[run_gates] 2/3 jobs done · running PILOT/2 281 s
+[run_gates] 2/3 jobs done · running PILOT/2 311 s
+[run_gates] 2/3 jobs done · running PILOT/2 341 s
+=== PILOT ===
+--- shard 0/3 (317.9 s) ---
+  ok     STOL: the gain rides the shakedown and the sheet (the first read 0 ms: no probe sims at the roll's start)
+   [STOL-QUAL part: 23 s wall]
+GATE PILOT: PASS
+--- shard 1/3 (289.4 s) ---
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+--- shard 2/3 (366.0 s) ---
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+
+──────── summary ────────
+PILOT     PASS   366.0 s  [3 shards]
+total            366.0 s
+wall             655.3 s  (jobs 2)
+
+BATTERY: PASS
+##### step 12 exit: 0

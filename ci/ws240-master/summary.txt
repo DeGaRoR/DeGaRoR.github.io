@@ -52,5 +52,7 @@
   GATE GROUNDBOX: PASS
 ## step 11/17: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=GROUNDQUERY   [exit 0]
   GATE GROUNDQUERY: PASS
-## step 12/17: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PILOT   [exit running]
-  NO VERDICT PILOT (still running)
+## step 12/17: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PILOT   [exit 0]
+  GATE PILOT: PASS
+  GATE PILOT: PASS
+  GATE PILOT: PASS
