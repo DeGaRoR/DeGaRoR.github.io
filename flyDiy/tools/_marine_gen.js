@@ -331,6 +331,7 @@ function lampPost(bags, lights, x, y, z, h) {
 // (NOT a DEF key: every placed item resolves its P over DEF and the island's cook keeps P byte for byte).
 const PRO_OFF = P => P.pro === 0 || P.pro === false;
 const PRO_KINDS = [0, 1];
+const LOD_NEAR_R = 3.5;   // WS-190 (A): the radius a pro pier's lod-0 edge comes off (x F / swapPx: ~120 m at 1080p, 46 deg)
 // the sets each bag wears (house_tex.js) and the tint over the set's own colour (1 = as scanned)
 const PRO_LOOK = {
   deck: { set: 'rough', tint: 0xe4ddd2, rough: 0.95 },      // silver, sun-bleached sawn boards
@@ -338,7 +339,7 @@ const PRO_LOOK = {
   pile: { set: 'darkwood', tint: 0xb4aa9c, rough: 0.97 },   // creosoted piles
   steel: { set: 'galv', tint: 0xd8dcdc, rough: 0.55 },      // hot-dip galvanised fittings
   body: { set: 'concrete', gain: 1.45, rough: 0.9 },      // precast concrete: the pontoons, the guide piles, the abutment and its steps
-  buoy: { set: 'concretec', tint: 0xd8452f, rough: 0.68, nrm: 0.35, noMap: 1 },   // moulded vinyl: its own red (no scan under it), the set's pits in its relief and its sheen
+  buoy: { set: 'concretec', tint: 0xe2583a, rough: 0.68, noMap: 1, noNrm: 1 },   // moulded vinyl: its own red, the set's sheen (no scan under it, no relief: a tilted normal map on a 12-round lathe lights each face its own way and the buoy reads as facets)
 };
 // a vertex range's occlusion times k: a board's own tone, the shade under a deck
 function aoMul(bag, v0, k) { const a = bag.raw().ao; for (let i = v0; i < a.length; i++) a[i] *= k; }
@@ -401,24 +402,28 @@ function lathe(bag, cx, cz, y0, prof, segs, o) {
       const j = (i + 1) % N, t0 = 2 * Math.PI * i / N;
       const a = rings[k][i], b = rings[k][j], c = rings[k + 1][j], d = rings[k + 1][i];
       const mid = 2 * Math.PI * (i + 0.5) / N, pm = pn[k];
-      const uvf = p => { let da = Math.atan2(p[2] - cz, p[0] - cx) - t0; while (da < -Math.PI) da += 2 * Math.PI; while (da > Math.PI) da -= 2 * Math.PI; if (da < -0.5) da += 2 * Math.PI; return [(t0 + da) * rRef + (opt.u0 || 0), p[1] - y0]; };
+      const uvf = opt.sph ? (p => { let da = Math.atan2(p[2] - cz, p[0] - cx) - t0; while (da < -Math.PI) da += 2 * Math.PI; while (da > Math.PI) da -= 2 * Math.PI; if (da < -0.5) da += 2 * Math.PI; return [(t0 + da) / (2 * Math.PI) + (opt.u0 || 0), (p[1] - opt.sph[0]) * opt.sph[1]]; }) : p => { let da = Math.atan2(p[2] - cz, p[0] - cx) - t0; while (da < -Math.PI) da += 2 * Math.PI; while (da > Math.PI) da -= 2 * Math.PI; if (da < -0.5) da += 2 * Math.PI; return [(t0 + da) * rRef + (opt.u0 || 0), p[1] - y0]; };
       const nf = flat ? null : p => { const kk = Math.abs(p[1] - (y0 + prof[k][0])) < 1e-6 ? k : k + 1, n = pn[kk], dx = p[0] - cx, dz = p[2] - cz, L = Math.hypot(dx, dz); if (L < 1e-6) return [0, n[1] > 0 ? 1 : -1, 0]; return nrm([n[0] * dx / L, n[1], n[0] * dz / L]); };
-      face(bag, [a, b, c, d], [pm[0] * Math.cos(mid), pm[1], pm[0] * Math.sin(mid)], uvf, nf);
+      face(bag, [a, b, c, d], [pm[0] * Math.cos(mid), pm[1], pm[0] * Math.sin(mid)], uvf, nf);   // (uvf: metres, or the sheet's sphere)
     }
   }
   if (opt.capTop && prof[prof.length - 1][1] > 1e-4) face(bag, rings[rings.length - 1], [0, 1, 0]);
   if (opt.capBot && prof[0][1] > 1e-4) face(bag, rings[0].slice().reverse(), [0, -1, 0]);
 }
+// THE BUOY SHEET'S MAPPING (rwy_kit.js buoySheet): once round (u), and up so the sheet's waterline (v 0.445: the weed)
+// lies at yWater and its top (v 1: the paint and the streaks starting) at yTop - [vy0, vs] for lathe's opt.sph
+function sphUV(yWater, yTop) { const vs = 0.555 / Math.max(0.05, yTop - yWater); return [yWater - 0.445 / vs, vs]; }
 // THE WEAR OF A THING IN THE WATER, per vertex on the occlusion channel: its own tone, a few darker streaks down it
 // (rain off the deck, a rope's rub), the scuffs where it rubs (the face towards `rub` [x, z] darkened), the weed low
 function wearRound(bag, v0, cx, cz, yLo, yHi, rnd, o) {
-  const R = bag.raw(), a = R.ao, p = R.pos, opt = o || {}, S = 7, st = [];
-  for (let i = 0; i < S; i++) st.push(rnd() < 0.45 ? 0.72 + 0.18 * rnd() : 1);
-  const tone = 0.74 + 0.22 * rnd(), ph = rnd() * 6.283;
+  // (the streaks are SMOOTH round the thing - two and three lobes, random phases: a streak stepped per sector on a
+  // 12-round lathe lit each face its own gradient and the buoy read as facets, though its normals are smooth)
+  const R = bag.raw(), a = R.ao, p = R.pos, opt = o || {};
+  const tone = 0.74 + 0.22 * rnd(), ph2 = rnd() * 6.283, ph3 = rnd() * 6.283, sk = 0.16 + 0.14 * rnd();
   for (let i = v0; i < a.length; i++) {
     const x = p[i * 3] - cx, y = p[i * 3 + 1], z = p[i * 3 + 2] - cz, L = Math.hypot(x, z) || 1;
     let k = tone;
-    const ang = Math.atan2(z, x) + ph, s = st[((Math.floor((ang / 6.283 + 2) * S)) % S + S) % S];
+    const ang = Math.atan2(z, x), s = 1 - sk * Math.max(0, 0.55 * Math.cos(2 * ang + ph2) + 0.45 * Math.cos(3 * ang + ph3));
     const ty = clamp((y - yLo) / Math.max(1e-3, yHi - yLo), 0, 1);
     k *= 1 - (1 - s) * (0.35 + 0.65 * ty);                                    // a streak, strongest at the top where it starts
     if (opt.rub) { const d = (x * opt.rub[0] + z * opt.rub[1]) / L; if (d > 0.2) k *= 1 - (opt.rubK || 0.38) * (d - 0.2) / 0.8; }
@@ -438,9 +443,9 @@ function fender(bags, x, z, o, yTop, h, r, rnd, yd) {
   for (const d of [-90, -60, -30]) prof.push([R * Math.sin(d * Math.PI / 180), R * Math.cos(d * Math.PI / 180)]);
   prof.push([-0.07 * R, 1.035 * R], [0.07 * R, 1.035 * R]);
   for (const d of [30, 60, 90]) prof.push([R * Math.sin(d * Math.PI / 180), R * Math.cos(d * Math.PI / 180)]);
-  lathe(B, cx, cz, yc, prof, 12, { u0: rnd() * 2 });
-  lathe(B, cx, cz, yc + R * 0.97, [[0, 0.34 * R], [0.06, 0.24 * R]], 6, { capTop: true });   // the eye tube
-  wearRound(B, v0, cx, cz, yc - R, yc + R, rnd, { rub: [-o[0], -o[1]], rubK: 0.55, kLo: 0.42, weed: 0.45 });
+  lathe(B, cx, cz, yc, prof, 12, { u0: rnd(), sph: sphUV(yc - 0.8 * R, yc + R) });   // (a fender hangs clear: the sheet's weed only on its foot, where the wash reaches)
+  lathe(B, cx, cz, yc + R * 0.97, [[0, 0.34 * R], [0.06, 0.24 * R]], 6, { capTop: true, sph: sphUV(yc - 0.8 * R, yc + R) });   // the eye tube
+  wearRound(B, v0, cx, cz, yc - R, yc + R, rnd, { rub: [-o[0], -o[1]], rubK: 0.4, kLo: 0.62, weed: 0.3 });   // (light: the sheet carries the paint's wear)
   // the line: out of the eye, up and over the deck's edge, flat on the boards to where it is made fast (no loop drawn:
   // Perf Lead 8 Dec - the thin parts go first, a loop is not seen past a few metres)
   const deck = yd === undefined ? yTop + 0.02 : yd, ex = x - o[0] * 0.03, ez = z - o[1] * 0.03, er = 0, ty = yc + R * 0.97 + 0.06;
@@ -456,9 +461,9 @@ function floatBuoy(bags, x, z, wy, r, rnd, tie) {
     if (j === NR / 2) { prof.push([-0.08 * r, Math.cos(-0.1) * r], [-0.07 * r, 1.045 * r], [0.07 * r, 1.045 * r], [0.08 * r, Math.cos(0.1) * r]); continue; }
     prof.push([r * Math.sin(ph), r * Math.cos(ph)]);
   }
-  lathe(B, x, z, yc, prof, 12, { u0: rnd() * 2 });
-  lathe(B, x, z, yc + r * 0.97, [[0, 0.2 * r], [0.06, 0.17 * r]], 6, { capTop: true });   // the moulded boss on top
-  wearRound(B, v0, x, z, yc - r, yc + r, rnd, { kLo: 0.45, weed: 0.42 });
+  lathe(B, x, z, yc, prof, 12, { u0: rnd(), sph: sphUV(wy, yc + r) });   // (the sheet's waterline at the water)
+  lathe(B, x, z, yc + r * 0.97, [[0, 0.2 * r], [0.06, 0.17 * r]], 6, { capTop: true, sph: sphUV(wy, yc + r) });   // the moulded boss on top
+  wearRound(B, v0, x, z, yc - r, yc + r, rnd, { kLo: 0.65, weed: 0.3 });
   // the galvanised eye (an upright ring) and the shackle the line takes
   const ty = yc + r * 0.97 + 0.06, er = 0.045, n = 4;
   for (let i = 0; i < n; i++) {
@@ -483,15 +488,15 @@ function guidePile(bags, x, z, bed, top, r, wy, tide, rnd, lod) {
   prof.push([top - 0.04 - bed, r * 0.9]);
   lathe(B, x, z, bed, prof, lod >= 1 ? 6 : 12, { u0: rnd() * 3, capTop: true });
   if (lod < 1) {
-    const R = B.raw(), a = R.ao, p = R.pos, st = [];
-    for (let i = 0; i < 12; i++) st.push(rnd() < 0.4 ? 0.55 + 0.25 * rnd() : 1);
+    const R = B.raw(), a = R.ao, p = R.pos, q2 = rnd() * 6.283, q5 = rnd() * 6.283;
     for (let i = v0; i < a.length; i++) {
       const y = p[i * 3 + 1], ang = Math.atan2(p[i * 3 + 2] - z, p[i * 3] - x);
-      const s = st[((Math.round((ang / 6.2832 + 1) * 12)) % 12 + 12) % 12];
+      const s = 1 - 0.4 * Math.max(0, 0.5 * Math.cos(2 * ang + q2) + 0.5 * Math.cos(3 * ang + q5));
       if (y > top - 0.95) a[i] *= s;                                             // rust run from the cap, under its bolts
       if (y > wy - 0.45 && y < wy + 0.3) a[i] *= 0.6;                            // the barnacles and the weed at the water
     }
   }
+  aoRamp(B, v0, wy - 0.3, hw + 0.8, 0.5, 1);   // WET LOW, DRY HIGH (the user 8 Dec): dark where the tide washes it, lighter up in the air
   lathe(bags.steel, x, z, top - 0.12, lod >= 1 ? [[0, r * 1.07], [0.14, r * 1.07], [0.24, 0]] : [[0, r * 1.07], [0.14, r * 1.07], [0.16, r * 0.95], [0.22, r * 0.55], [0.25, r * 0.12], [0.26, 0]], lod >= 1 ? 6 : 12, { capBot: false });
   hitRod('pile', [x, bed, z], [x, top + 0.14, z], r * 1.07);
 }
@@ -698,6 +703,9 @@ function buildTrestlePro(bags, P, PL, g, wy, rnd, lights, lod) {
     for (const sd of [-1, 1]) { const zb = (sd < 0 ? fz0 : fz1) + sd * 0.55, xb = fxa + 1.4; floatBuoy(bags, xb, zb, wy, 0.3, rnd, [xb + 0.3, y - 0.05, (sd < 0 ? fz0 : fz1)]); }
   }
   aoUnder(bags.beam, vb, y, 2.5); aoUnder(bags.pile, vp, y, 5); aoUnder(bags.deck, vd, y + 0.001, 0.3);
+  // WET LOW, DRY HIGH (the user 8 Dec: "much darker close to the water, then lighter as they are exposed to the air"): the
+  // piles and the braces dark through the tide's wash, lightening to their own tone a metre over high water
+  { const hw = wy + (P.tide || 2.4); aoRamp(bags.pile, vp, wy - 0.3, hw + 1, 0.42, 1); aoRamp(bags.beam, vb, wy - 0.3, hw + 1, 0.5, 1); }
   return { deckY: y, head: head ? { x0: hx0, x1: hx1, z0: hz0, z1: hz1 } : null, root: [x0, y, 0], tip: [hx1, y, 0] };
 }
 
@@ -1195,6 +1203,11 @@ function build(P0, lod, F) {
   else out = buildPens(bags, P, PL, g, wy, rnd, lights);
   if (HIT && HIT.length) out.hit = HIT;
   } finally { HIT = null; }
+  // WS-190 (A; the user's cost rule via A0, 8 Dec: "no more expensive than today's"): a pro pier or float is at full detail only
+  // NEAR - its lod-0 edge comes off this radius, not its length (render_premises: the edge R x F / swapPx, ~120 m at the
+  // game's view; the far rung's cull keeps the whole extent, so a long pier never loses its far end). Past it, its lod 1:
+  // lighter than the old piers. A dock stand then has the pier it is at in full, the rest light.
+  if ((PL.kind === 0 || PL.kind === 1) && !PRO_OFF(P)) out.lodR = LOD_NEAR_R;
 
   let tris = 0, verts = 0, nan = 0; const per = {};
   const bb = { x0: Infinity, y0: Infinity, z0: Infinity, x1: -Infinity, y1: -Infinity, z1: -Infinity };
@@ -1247,7 +1260,12 @@ function applyFinish(P, F) {
       HG.dressMat(m, L.set, 0, { rough: L.rough, nrm: L.nrm });
       if (m.color && L.gain && m.color.setScalar) m.color.setScalar(L.gain); else if (m.color && m.color.setHex) m.color.setHex(L.tint);   // (the concrete set is dark: the ramp lifts it 1.5x too)
       if (L.noMap) { m.map = null; m.needsUpdate = true; }
+      if (L.noNrm) { m.normalMap = null; m.needsUpdate = true; }
     }
+    // THE BUOYS WEAR THE STRIP BUOYS' PAINTED SHEET (the user 8 Dec: "the buoys marking the water strips have been very
+    // nicely weathered - why wouldn't you use the same"): rwy_kit.js buoySheet, their red dulled as theirs are, their sheen
+    const RK = typeof window !== 'undefined' && window.RWY_KIT, sheet = RK && RK.buoySheet && M.buoy ? RK.buoySheet(T) : null;
+    if (sheet) { M.buoy.map = sheet; if (M.buoy.color && M.buoy.color.setHex) { M.buoy.color.setHex(PRO_LOOK.buoy.tint); RK.buoyDull(M.buoy.color); } M.buoy.roughness = 0.78; M.buoy.needsUpdate = true; }
   }
   for (const k of ['deck', 'pile', 'beam', 'steel', 'body', 'rock', 'buoy', 'slab', 'planks']) HG.shadeHouse(M[k], SHADE_U);
   // salt and weed: the timber below the tide is darker and greener than the deck
@@ -1264,9 +1282,9 @@ function applyFinish(P, F) {
   }
   // (WS-190) the fenders and buoys: the salt cloud and a light grime of their own (they ride with the float: no tide mark)
   if (PRO_KINDS.indexOf(Math.round(+P.kind)) >= 0 && !PRO_OFF(P) && M.buoy) {
-    HG.cloudWeather(M.buoy, 0.75, 0);
+    HG.cloudWeather(M.buoy, 0.45, 0);
     const ud = M.buoy.userData && M.buoy.userData.dirt;
-    if (ud) { ud.uDirtGain.value = 0.8; ud.uAgeDesat.value = 0.45; ud.uAgeDark.value = 0.3; ud.uDirtOwn.value.setHex(0x3c4a3a); ud.uWander.value = 0; }
+    if (ud) { ud.uDirtGain.value = 0.45; ud.uAgeDesat.value = 0.3; ud.uAgeDark.value = 0.15; ud.uDirtOwn.value.setHex(0x3c4a3a); ud.uWander.value = 0; }
   }
 }
 

@@ -558,7 +558,34 @@
     return api;
   }
 
-  const RWY_KIT = { SOCK, BUOY, sockDir, sockPlace, poleGeometry, sockGeometry, buoyPlaces, pool,
+  // THE BUOYS' PAINTED SHEET (BUOY-LOOK, the user 4 Nov: they "read as flat plain plastic while real buoys are nicely
+  // textured"; moved here from render_world for WS-190, the user 8 Dec: the piers' own buoys should be weathered the same):
+  // one small painted sheet, shared: chalked paint, rust and grime running down, scuffs, and the green-brown weed at the
+  // waterline (v 0.445: the strip buoy rides 0.15 m over the level, so the line sits a little under its equator), dark
+  // below. White, so each buoy's own colour tints it. Opaque. One per page (cached); null without a document.
+  let SHEET;
+  function buoySheet(THREE) {
+    if (SHEET !== undefined) return SHEET;
+    SHEET = (() => {
+      if (typeof document === 'undefined' || !THREE.CanvasTexture) return null;
+      const c = document.createElement('canvas'); c.width = 256; c.height = 128;
+      const g = c.getContext('2d'); let sd = 7;
+      const rnd = () => { sd = (sd * 16807) % 2147483647; return (sd - 1) / 2147483646; };
+      g.fillStyle = '#e4e1da'; g.fillRect(0, 0, 256, 128);
+      for (let i = 0; i < 260; i++) { const v = rnd() > 0.5 ? 255 : 150; g.fillStyle = 'rgba(' + v + ',' + v + ',' + (v - 6) + ',' + (0.03 + 0.08 * rnd()) + ')'; g.beginPath(); g.arc(rnd() * 256, rnd() * 128, 2 + 12 * rnd(), 0, 6.3); g.fill(); }
+      for (let i = 0; i < 70; i++) { const x = rnd() * 256, y = rnd() * 40, l = 18 + 46 * rnd(); g.strokeStyle = (rnd() > 0.5 ? 'rgba(88,52,28,' : 'rgba(46,42,36,') + (0.1 + 0.28 * rnd()) + ')'; g.lineWidth = 0.6 + 1.8 * rnd(); g.beginPath(); g.moveTo(x, y); g.lineTo(x + (rnd() - 0.5) * 3, y + l); g.stroke(); }
+      for (let i = 0; i < 46; i++) { g.strokeStyle = 'rgba(38,34,30,' + (0.2 + 0.4 * rnd()) + ')'; g.lineWidth = 0.5 + rnd(); const x = rnd() * 256, y = 8 + rnd() * 60; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 3 + 10 * rnd(), y + (rnd() - 0.5) * 3); g.stroke(); }
+      const line = 71;
+      for (let x = 0; x < 256; x += 1) { const top = line - 3 - 7 * rnd() - 3 * Math.sin(x * 0.11) ; const w = g.createLinearGradient(0, top, 0, top + 12); w.addColorStop(0, 'rgba(58,66,40,0)'); w.addColorStop(1, 'rgba(46,56,34,0.88)'); g.fillStyle = w; g.fillRect(x, top, 1, 12); }
+      g.fillStyle = 'rgba(30,36,26,0.92)'; g.fillRect(0, line + 8, 256, 128 - line - 8);
+      const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; if (THREE.SRGBColorSpace) t.colorSpace = THREE.SRGBColorSpace; return t;
+    })();
+    return SHEET;
+  }
+  // BUOY-DESAT (the user 5 Nov: "too saturated for the scene. Desaturate them a bit"): half way to their own grey
+  const buoyDull = c => { const g = 0.3 * c.r + 0.5 * c.g + 0.2 * c.b; c.r += (g - c.r) * 0.5; c.g += (g - c.g) * 0.5; c.b += (g - c.b) * 0.5; return c; };
+
+  const RWY_KIT = { SOCK, BUOY, buoySheet, buoyDull, sockDir, sockPlace, poleGeometry, sockGeometry, buoyPlaces, pool,
     PIECE, KIT_COL, latheParts, boxParts, torusParts, linearColours,
     SOCK2, KT, sockState, sockStep, sockFill, sockShape, sockRing, sockPlaces, sockSheet, sockTopology, mastArrays, mastGeometry, fabricLayout, fabricGeometry, fabricWrite, FAB_U, STEEL_U };
   if (typeof window !== 'undefined') window.RWY_KIT = RWY_KIT;

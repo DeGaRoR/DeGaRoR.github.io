@@ -2425,6 +2425,7 @@ function make(THREE, scene, world, rec0, opts) {
     const c = new THREE.Vector3(); if (big) c.copy(big.geometry.boundingSphere.center).applyMatrix4(big.matrixWorld); else grp.getWorldPosition(c);
     const keep = cand.map(x => x[0]).filter(m => !list.includes(m) && !list2.includes(m));
     D = grp.userData.detail = { list, list2, keep, plain: cand.map(x => x[0]), c, R, on: true, on2: true };
+    if (grp.userData.lodEdgeR > 0) D.Re = grp.userData.lodEdgeR;   // WS-190 (A): its lod-0 edge off this radius, not its extent
     return D;
   }
   // THE FAR TOWN (G559, HLOD): past HLOD.near from a 256 m cell's edge, the cell's houses are ONE mesh - each house's
@@ -2484,7 +2485,10 @@ function make(THREE, scene, world, rec0, opts) {
   // a house's edges (G1395), GLSL: `p` + r (its radius), a (the lod-0 / lod-1 edge), w (that band's width), b (where the
   // far town's detail leaves; its band a tenth of b wide) from `r`, the vertex's |aHC.w|; uLodS / uLodSB 0 = fixed metres
   const LOD_E = [60, 600];
-  const lodEdges = (p, r) => 'float ' + p + 'r = abs(' + r + '), ' + p + 'a = uLodS > 0.0 ? clamp(' + p + 'r * uLodS, ' + LOD_E[0].toFixed(1) + ', ' + LOD_E[1].toFixed(1) + ') : uLodA, ' +
+  // WS-190 (A, the user's cost rule 8 Dec: a pier at full detail only near): `r` may PACK an item's own edge radius with
+  // its true extent - edge + 1024 x ceil(extent) (hcR) - so the edge comes off the small radius and the far rung's cull
+  // (p + 'E') keeps the whole extent: a long pier never loses its far end. A plain house (r < 1024): E = r, as before
+  const lodEdges = (p, r) => 'float ' + p + 'q = abs(' + r + '), ' + p + 'E = floor(' + p + 'q / 1024.0), ' + p + 'r = ' + p + 'q - 1024.0 * ' + p + 'E; ' + p + 'E = ' + p + 'E > 0.5 ? ' + p + 'E : ' + p + 'r; float ' + p + 'a = uLodS > 0.0 ? clamp(' + p + 'r * uLodS, ' + LOD_E[0].toFixed(1) + ', ' + LOD_E[1].toFixed(1) + ') : uLodA, ' +
     p + 'w = max(uLodS > 0.0 ? ' + p + 'a * uLodW / max(uLodA, 1.0) : uLodW, 1e-3), ' + p + 'b = uLodSB > 0.0 ? max(' + p + 'r * uLodSB, ' + p + 'a + ' + p + 'w) : uLodB;';
   // the fragment half: `edges` 'in:A' / 'out:A' (the house's lod-0 / lod-1 edge), 'out:B' (the far town's detail - a
   // vertex whose aHC.w is negative - leaves at b) - where this rung arrives or leaves
@@ -2503,7 +2507,7 @@ function make(THREE, scene, world, rec0, opts) {
   const LOD_VDECL = LOD_DECL + '\nattribute float aHR;', LOD_VDECL_FAR = LOD_DECL + '\nattribute vec4 aHC;';
   const LOD_VNEAR = 'vLodR = aHR;';
   const LOD_VMID = 'vLodR = aHC.w;\n{ float _hd = distance(cameraPosition, aHC.xyz); ' + lodEdges('_h', 'aHC.w') +
-    ' if (uLodOn > 0.5 && (_hd + _hr < _ha - 0.5 * _hw || (aHC.w < 0.0 && _hd - _hr > 1.05 * _hb))) gl_Position = vec4(0.0, 0.0, 2.0, 1.0); }';
+    ' if (uLodOn > 0.5 && (_hd + _hE < _ha - 0.5 * _hw || (aHC.w < 0.0 && _hd - _hE > 1.05 * _hb))) gl_Position = vec4(0.0, 0.0, 2.0, 1.0); }';
   // a house's edge on the CPU (the rungs' visibility, a superset of the shader's): [edge, half band]
   // (r 0: a cell of items alone - their hard switch stays at near)
   const lodEdgeCPU = r => { const S = r > 0 && r < Infinity ? LOD_U.uLodS.value : 0, a = S > 0 ? Math.min(LOD_E[1], Math.max(LOD_E[0], r * S)) : HLOD.near;
@@ -2699,7 +2703,7 @@ function make(THREE, scene, world, rec0, opts) {
     const cl = { key, sig: houses.map(g => g.id).join(','), houses, x0: Infinity, x1: -Infinity, z0: Infinity, z1: -Infinity, y: 0, far: false, far2: false, mesh: null, box: null, near: null,
                  meshH: null, boxH: null, nearH: null, tmid: null, farTris: 0, casters: [], castOn: true, tarrShort: false, bake: null, rMin: Infinity, rMax: 0 };
     for (const g of houses) { const D = detailOf(g); cl.y += D.c.y / houses.length; cl.x0 = Math.min(cl.x0, D.c.x - D.R); cl.x1 = Math.max(cl.x1, D.c.x + D.R); cl.z0 = Math.min(cl.z0, D.c.z - D.R); cl.z1 = Math.max(cl.z1, D.c.z + D.R);
-                              if (banded(g)) { cl.rMin = Math.min(cl.rMin, D.R); cl.rMax = Math.max(cl.rMax, D.R); } }   // (G1395: the banded houses' span of edges)
+                              if (banded(g)) { cl.rMin = Math.min(cl.rMin, edgeR(D)); cl.rMax = Math.max(cl.rMax, edgeR(D)); } }   // (G1395: the banded houses' span of edges)
     // G800: a house's lod 1 (its walls and roof make its box) into the banded far town; the rest's lod-0 kept bags (G559)
     // into the hard one
     const bagsB = [], bagsH = [];
@@ -2723,13 +2727,16 @@ function make(THREE, scene, world, rec0, opts) {
   // near rung aHR (the radius: 4 B a vertex of the lod-0 town); `gpu`: a drawn-only geometry (house_tarr's merge, G1200)
   // gives the array back once uploaded, as its other attributes do
   const hcRelease = function () { this.array = new Float32Array(0); };
+  // WS-190 (A): the radius a rung carries - an item's own edge radius (D.Re, smaller than its extent) packed with its
+  // extent (lodEdges decodes it); else the extent alone. edgeR: the radius its edge comes off
+  const hcR = D => (D.Re > 0 && D.Re < D.R ? D.Re + 1024 * Math.ceil(D.R) : D.R), edgeR = D => (D.Re > 0 && D.Re < D.R ? D.Re : D.R);
   function hcOf(geo, list, of, near, gpu) {
     let nV = 0; for (const m of list) nV += m.geometry.attributes.position.count;
     const k = near ? 1 : 4, HC = new Float32Array(nV * k); let vo = 0;
     for (const m of list) {
       const n = m.geometry.attributes.position.count, [D, sg] = of(m);
-      if (near) HC.fill(sg * D.R, vo, vo + n);
-      else for (let i = 0; i < n; i++) { const o4 = (vo + i) * 4; HC[o4] = D.c.x; HC[o4 + 1] = D.c.y; HC[o4 + 2] = D.c.z; HC[o4 + 3] = sg * D.R; }
+      if (near) HC.fill(sg * hcR(D), vo, vo + n);
+      else for (let i = 0; i < n; i++) { const o4 = (vo + i) * 4; HC[o4] = D.c.x; HC[o4 + 1] = D.c.y; HC[o4 + 2] = D.c.z; HC[o4 + 3] = sg * hcR(D); }
       vo += n;
     }
     const a = new THREE.BufferAttribute(HC, k);
@@ -2799,7 +2806,7 @@ function make(THREE, scene, world, rec0, opts) {
           if (AN) { const a = AN[i * 3], b = AN[i * 3 + 1], c = AN[i * 3 + 2]; const X = q[0] * a + q[3] * b + q[6] * c, Y = q[1] * a + q[4] * b + q[7] * c, Z = q[2] * a + q[5] * b + q[8] * c, l = Math.hypot(X, Y, Z) || 1; N[o3] = X / l; N[o3 + 1] = Y / l; N[o3 + 2] = Z / l; if (Y / l > 0.45) up++; else side++; } else N[o3 + 1] = 1;
           const f = vc ? [vc.getX(i), vc.getY(i), vc.getZ(i)] : null;
           C[o3] = col.r * (f ? f[0] : 1); C[o3 + 1] = col.g * (f ? f[1] : 1); C[o3 + 2] = col.b * (f ? f[2] : 1);
-          if (HC) { const o4 = (vo + i) * 4; HC[o4] = D.c.x; HC[o4 + 1] = D.c.y; HC[o4 + 2] = D.c.z; HC[o4 + 3] = D.R; }
+          if (HC) { const o4 = (vo + i) * 4; HC[o4] = D.c.x; HC[o4 + 1] = D.c.y; HC[o4 + 2] = D.c.z; HC[o4 + 3] = hcR(D); }
         }
         const ix = g.index.array; for (let i = 0; i < g.index.count; i++) I[io + i] = ix[i] + vo;
         vo += n; io += g.index.count;
@@ -4416,6 +4423,7 @@ function make(THREE, scene, world, rec0, opts) {
     // them: the user's "houses without roof and black"; the meteo station kept three floating lids)
     if (HLOD.lod1 && o.game && (HLOD.streamLod1 || !IN_STREAM) && R.lod1) { try { grp.userData.lod1 = lod1Bags(GEN, it.P, F, R.lod1); } catch (e) { console.warn('premises item lod 1', it.id, e && e.message); } }
     if (built.stats && built.stats.hit && built.stats.hit.length) grp.userData.hitPieces = built.stats.hit;   // WS-190: its own pieces
+    if (built.stats && built.stats.lodR > 0) grp.userData.lodEdgeR = built.stats.lodR;   // WS-190 (A): its own lod-0 edge radius
     hitAdd(grp, 'item', 1.0);
     if (built.bags.aoskirt && GEN.MAT && GEN.MAT.aoskirt) { const sk = built.bags.aoskirt.mesh(grp, GEN.MAT.aoskirt); if (sk) { sk.renderOrder = 5; sk.castShadow = false; sk.receiveShadow = false; } }
     // A HAND-PLACED SITE ITEM DRESSES LIKE A PLOT (G401, the user: "the ground textures of all lots"): a

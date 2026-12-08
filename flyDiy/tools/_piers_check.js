@@ -122,18 +122,33 @@ for (const id in PINS) {
 }
 const near0 = [];
 for (const [sid, n, ov, wx, wz] of placed) {
-  const P = mk(n, ov), was = M.build(Object.assign({}, P, { pro: 0 }), 0).stats.tris, t0 = M.build(P, 0).stats.tris;
-  tot.before += was; tot.lod0 += t0; tot.lod1 += M.build(P, 1).stats.tris;
-  near0.push({ sid, n, x: wx, z: wz, t0 });
+  const P = mk(n, ov), was = M.build(Object.assign({}, P, { pro: 0 }), 0).stats.tris, b0 = M.build(P, 0).stats, t0 = b0.tris, t1 = M.build(P, 1).stats.tris;
+  tot.before += was; tot.lod0 += t0; tot.lod1 += t1;
+  const bb = b0.bbox, R = Math.hypot((bb.x1 - bb.x0) / 2, (bb.z1 - bb.z0) / 2);
+  near0.push({ sid, n, x: wx, z: wz, t0, t1, was, R, lodR: b0.lodR });
 }
-// FROM A REAL EYE (Perf Lead 8 Dec: '461k all at lod 0 never happens - what matters is how many are at lod 0 at once').
-// An item leaves lod 0 where its radius stands HLOD.swapPx (48) pixels tall, clamped to LOD_E = [60, 600] m
-// (render_premises.js); every pier and float is big enough to sit on the 600 m clamp. So: the lod-0 tris of every
-// pier and float within 600 m of each one's centre, summed - the busiest stand on the island; under ~150k.
-const EDGE0 = 600, SPOT0 = 150000;
-let worst = { t: 0, at: '' };
-for (const a of near0) { let t = 0; const who = []; for (const b of near0) if (Math.hypot(a.x - b.x, a.z - b.z) <= EDGE0) { t += b.t0; who.push(b.sid); } if (t > worst.t) worst = { t, at: a.sid + ' (' + a.n + '): ' + who.join(' ') }; }
-check(worst.t <= SPOT0, 'the busiest stand: the lod-0 piers and floats within ' + EDGE0 + ' m under ' + SPOT0, worst.t + ' at ' + worst.at);
+// FROM A REAL EYE (Perf Lead 8 Dec: '461k all at lod 0 never happens - what matters is how many are at lod 0 at once';
+// the user via A0, 8 Dec 18:40: "no more expensive than today's"). An item leaves lod 0 where its edge radius stands
+// HLOD.swapPx (48) px tall at the game's view (F: hMax 1440 rows, 46 deg), clamped to LOD_E = [60, 600] m
+// (render_premises.js). A pro pier's edge comes off its own lodR (WS-190 (A)), not its length; the rest of it, and every
+// pier past the edge, is at lod 1. So, standing at each pier: what the piers and floats within 600 m draw - lod 0 where
+// any of it is inside its edge (its centre less its half length), lod 1 past it - against master's (their old builds,
+// one rung) - EVERY stand at or under master's, and the busiest printed.
+const F_GAME = 720 / Math.tan(23 * Math.PI / 180), SWAP = 48, LOD_E = [60, 600];
+const edgeOf = r => Math.min(LOD_E[1], Math.max(LOD_E[0], r * F_GAME / SWAP));
+let worst = { t: 0, was: 0, at: '' }, over = [];
+for (const a of near0) {
+  let t = 0, was = 0; const who = [];
+  for (const b of near0) {
+    const d = Math.hypot(a.x - b.x, a.z - b.z); if (d > LOD_E[1]) continue;
+    const e = edgeOf(b.lodR > 0 ? b.lodR : b.R), in0 = d - b.R <= e;
+    t += in0 ? b.t0 : b.t1; was += b.was; who.push(b.sid + (in0 ? '*' : ''));
+  }
+  if (t > was) over.push(a.sid + ' ' + t + ' > ' + was);
+  if (t > worst.t) worst = { t, was, at: a.sid + ' (' + a.n + '): ' + who.join(' ') };
+}
+check(!over.length, 'every dock stand at or under master (the piers within ' + LOD_E[1] + ' m: lod 0 inside their edge, lod 1 past it, vs the old builds)', over.length ? over.join('; ') : 'the busiest ' + worst.t + ' vs master ' + worst.was + ' at ' + worst.at + ' (* at lod 0)');
+check(near0.every(b => b.lodR > 0), 'every pro pier and float carries its near edge (lodR: ' + edgeOf(near0[0] && near0[0].lodR || 0).toFixed(0) + ' m at the game view)', near0.filter(b => !(b.lodR > 0)).map(b => b.sid).join(' ') || 'all ' + near0.length);
 check(placed.length >= 20, 'the island\'s piers and floats', placed.length + ' placed: ' + tot.before + ' tris before, ' + tot.lod0 + ' near (lod 0), ' + tot.lod1 + ' far (lod 1)');
 check(tot.lod1 <= tot.before, 'the far island no heavier than before', tot.lod1 + ' <= ' + tot.before);
 

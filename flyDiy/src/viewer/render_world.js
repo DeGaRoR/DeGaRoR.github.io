@@ -3929,23 +3929,11 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       const geoB = new THREE.SphereGeometry(0.9, 20, 14);
       // BUOY-LOOK (the user 4 Nov: they "read as flat plain plastic while real buoys are nicely textured"): one small painted sheet, shared: chalked paint, rust and grime running down, scuffs, and
       // the green-brown weed at the waterline (the sphere rides 0.15 m over the level, so the line sits a little under the equator). White, so each buoy's own colour tints it. Opaque; no new system
-      const buoyMap = (() => {
-        if (typeof document === 'undefined' || !THREE.CanvasTexture) return null;
-        const c = document.createElement('canvas'); c.width = 256; c.height = 128;
-        const g = c.getContext('2d'); let sd = 7;
-        const rnd = () => { sd = (sd * 16807) % 2147483647; return (sd - 1) / 2147483646; };
-        g.fillStyle = '#e4e1da'; g.fillRect(0, 0, 256, 128);
-        for (let i = 0; i < 260; i++) { const v = rnd() > 0.5 ? 255 : 150; g.fillStyle = 'rgba(' + v + ',' + v + ',' + (v - 6) + ',' + (0.03 + 0.08 * rnd()) + ')'; g.beginPath(); g.arc(rnd() * 256, rnd() * 128, 2 + 12 * rnd(), 0, 6.3); g.fill(); }
-        for (let i = 0; i < 70; i++) { const x = rnd() * 256, y = rnd() * 40, l = 18 + 46 * rnd(); g.strokeStyle = (rnd() > 0.5 ? 'rgba(88,52,28,' : 'rgba(46,42,36,') + (0.1 + 0.28 * rnd()) + ')'; g.lineWidth = 0.6 + 1.8 * rnd(); g.beginPath(); g.moveTo(x, y); g.lineTo(x + (rnd() - 0.5) * 3, y + l); g.stroke(); }
-        for (let i = 0; i < 46; i++) { g.strokeStyle = 'rgba(38,34,30,' + (0.2 + 0.4 * rnd()) + ')'; g.lineWidth = 0.5 + rnd(); const x = rnd() * 256, y = 8 + rnd() * 60; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 3 + 10 * rnd(), y + (rnd() - 0.5) * 3); g.stroke(); }
-        const line = 71;
-        for (let x = 0; x < 256; x += 1) { const top = line - 3 - 7 * rnd() - 3 * Math.sin(x * 0.11) ; const w = g.createLinearGradient(0, top, 0, top + 12); w.addColorStop(0, 'rgba(58,66,40,0)'); w.addColorStop(1, 'rgba(46,56,34,0.88)'); g.fillStyle = w; g.fillRect(x, top, 1, 12); }
-        g.fillStyle = 'rgba(30,36,26,0.92)'; g.fillRect(0, line + 8, 256, 128 - line - 8);
-        const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; if (THREE.SRGBColorSpace) t.colorSpace = THREE.SRGBColorSpace; return t;
-      })();
+      // (WS-190: the sheet is the runway kit's, rwy_kit.js buoySheet - the piers' fenders and float buoys wear it too)
+      const buoyMap = KIT && KIT.buoySheet ? KIT.buoySheet(THREE) : null;
       const matOf = {};
       // BUOY-DESAT (the user 5 Nov: "too saturated for the scene. Desaturate them a bit"): half way to their own grey; the lamps' option keeps the full colour
-      const buoyDull = c => { const g = 0.3 * c.r + 0.5 * c.g + 0.2 * c.b; c.r += (g - c.r) * 0.5; c.g += (g - c.g) * 0.5; c.b += (g - c.b) * 0.5; return c; };
+      const buoyDull = KIT && KIT.buoyDull ? KIT.buoyDull : (c => c);
       const mat = hex => matOf[hex] || (matOf[hex] = new THREE.MeshStandardMaterial({ userData: { progOwner: 'water / buoys / body' }, color: buoyDull(C(hex)), map: buoyMap, emissive: C(hex), emissiveIntensity: 0, roughness: 0.78 }));  // pre-ok: 0 here; seaUpdate drives it x P
       const matP = hex => { const m = mat(hex); if (!buoyMats.includes(m)) buoyMats.push(m); return m; };
       // THE BUOYS POOLED (WS-138 step 1, rwy_kit.js; no look change): a lane's buoys of one colour are ONE merged mesh (its
