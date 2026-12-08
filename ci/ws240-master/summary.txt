@@ -58,3 +58,5 @@
   GATE PILOT: PASS
 ## step 13/17: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PILOTCANFLY   [exit 0]
   GATE PILOTCANFLY: PASS
+## step 14/17: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PILOTACT   [exit 0]
+  GATE PILOTACT: PASS

@@ -32,3 +32,5 @@ cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build -
 step 12 exit: 0 14:54:11
 cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PILOTCANFLY
 step 13 exit: 0 14:54:35
+cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PILOTACT
+step 14 exit: 0 14:58:00
