@@ -66,6 +66,8 @@ GATE PILOTCANFLY: PASS
 GATE PILOTACT: PASS
 === CMD 2026-12-08T16:26:01Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PILOTS ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
 GATE PILOTS: PASS
+=== CMD 2026-12-08T16:26:06Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=SIMWORKER ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
+GATE SIMWORKER: PASS
 
 # parsed table (ID STATUS | first failing line)
 BRAKES PASS
@@ -86,6 +88,7 @@ PILOT PASS
 PILOTCANFLY PASS
 PILOTACT PASS
 PILOTS PASS
+SIMWORKER PASS
 BATTERY: PASS
 === CMD exit=0 2026-12-08T14:09:04Z
 BATTERY: PASS
@@ -120,4 +123,6 @@ BATTERY: PASS
 === CMD exit=0 2026-12-08T16:21:34Z
 BATTERY: PASS
 === CMD exit=0 2026-12-08T16:26:01Z
+BATTERY: PASS
+=== CMD exit=0 2026-12-08T16:26:06Z
 BATTERY: PASS
