@@ -27,5 +27,9 @@
   GATE ALTIPORT: FAIL (2)
 ## step 5/17: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=SLOPE   [exit 0]
   GATE SLOPE: PASS
-## step 6/17: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TOW   [exit running]
-  NO VERDICT TOW (still running)
+## step 6/17: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TOW   [exit 1]
+  NO VERDICT TOW (no GATE line in log)
+  NO VERDICT TOW (a run was killed: ETIMEDOUT/spawn error; any GATE lines below are partial)
+  FAIL CIRCUIT  archaeopteryx: released at 95 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 220 m out, glide ratio flown 1.2: ; landed on the runway, 1999 m in (1485 past the aim), 5.0 m off the centreline, sink 16.04 m/s, 326 m left (capsized)
+  [spawn error] ETIMEDOUT after 1800000 ms
+  (exit code null)
