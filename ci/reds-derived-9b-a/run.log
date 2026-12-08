@@ -27,3 +27,25 @@ tools/flight_core.js (5170.3 KB), index.html (20527.8 KB), dev.html (151.2 KB), 
 GATE DERIVED: PASS
 SHARD 0/10: 5 of 42 heavy jobs
 ##### shard 0 exit 0
+remote: 
+remote: Create a pull request for 'claude/ci-results-reds-derived-9b-a' on GitHub by visiting:        
+remote:      https://github.com/DeGaRoR/DeGaRoR.github.io/pull/new/claude/ci-results-reds-derived-9b-a        
+remote: 
+=== CMD exit=1 2026-12-08T20:42:59Z
+=== CMD 2026-12-08T20:42:59Z: cd flyDiy && echo "##### shard 1/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=1/10; echo "##### shard 1 exit $?"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-derived-9b-a
+##### shard 1/10
+  GATE DERIVED [shard 1/10]: 42 aeroplanes, the derived reads' own rows
+  == list:2 Jodel D112  (boot)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (215 s)
+  == list:47 Carbon Cub SS  (ok)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (33 s)
+  == list:21 pusherLight  (ok)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (24 s)
+  == list:102 Beaver  (ok)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (54 s)
+  == list:113 Cessna STOL  (ok)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (69 s)
+  5 aeroplanes looked at: 5 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+GATE DERIVED: PASS
+SHARD 1/10: 5 of 42 heavy jobs
+##### shard 1 exit 0
