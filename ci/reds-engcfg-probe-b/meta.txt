@@ -1,0 +1,9 @@
+job reds-engcfg-probe-b
+ref 75de32445b16577ac66196cb96a27d75cff4a9fd -> 75de32445b16577ac66196cb96a27d75cff4a9fd
+start 2026-12-08T20:17:01Z
+nproc 4
+build 0
+cwd /workspace/wt-job-reds-engcfg-probe-b
+cmd:
+cd flyDiy && node tools/build.js && node --max-old-space-size=6144 tools/reds_walk/engcfg_probe.js
+end 2026-12-08T20:19:55Z
