@@ -1,0 +1,9 @@
+job: reds-walk-dmgfabric
+ref: claude/reds-walks
+sha: 23acba20eb9e8d740338301629b7488abf4c448d
+start: 2026-12-08T03:36:12Z
+nproc: 4
+node: v22.23.5
+NOTE: ref claude/reds-walks is at 23acba20e, not the expected 243cfc18a; ran the live ref.
+cmd: git fetch --unshallow origin || true; git fetch origin master; ABS=$(pwd)/flyDiy/tools/reds_walk; git worktree add --detach ../wt-dmgfabric df347ca21; SEED=f9f813191,cc0bf3f4c,c52beccb2,0b5b23b5a,2bea6b213 WALK_OUT=ci/reds-walk-dmgfabric/walk_out node flyDiy/tools/reds_walk/digest_walk.js ../wt-dmgfabric df347ca21 e27956091 dmgfabric -- node $ABS/dmgfabric_print.js
+out: claude/ci-results-reds-walk-dmgfabric (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
