@@ -1,19 +1,68 @@
-SCENERYLIGHTS NO VERDICT (no GATE line in log: still running)
-CLOUDGHOST NO VERDICT (no GATE line in log: still running)
+SCENERYLIGHTS NO VERDICT (THROW (no GATE line)); 0 GATE line(s): -
+CLOUDGHOST FAIL (GATE CLOUDGHOST: FAIL (22/23))
+    FAIL drizzle: with the fix the lag beside the silhouettes is 4.894 px (<= 1; turn 4.894 - hold 0)
 STORYPACK NO VERDICT (no GATE line in log: still running)
 CONTRACTS NO VERDICT (no GATE line in log: still running)
 WATERDAMP NO VERDICT (no GATE line in log: still running)
 DMGPOD NO VERDICT (no GATE line in log: still running)
-GEOPARITY NO VERDICT (no GATE line in log: still running)
+GEOPARITY FAIL (GATE GEOPARITY: FAIL)
+    FAIL   cessna: wing mean +0.016/-0.001 worst +0.049/-0.001 chord +0.017 | stab mean +0.001/-0.000 worst +0.060/-0.000 chord -0.198 | fin mean +0.059/+0.000 worst +0.192/+0.000 chord -0.326  <- fin mean dx +0.059; fin worst dx +0.192
 FREIGHT NO VERDICT (no GATE line in log: still running)
-BENCH NO VERDICT (no GATE line in log: still running)
-DMGFABRIC NO VERDICT (no GATE line in log: still running)
+BENCH FAIL (GATE BENCH: FAIL)
+    FAIL builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 9; now 10, 10)
+    FAIL builds/rufus_2026-10-18_certified.json: the load door still builds the body that was stamped (1a66f8b1, recorded cc88a9ce)
+DMGFABRIC FAIL (GATE DMGFABRIC: FAIL)
+    FAIL  cub t25: damage OFF - the base's bits (5cf495852b9a), no tie store
+    FAIL  cub t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (3980ffef0633)
+    FAIL  cub t0: damage OFF - the base's bits (aaa8a6439dc3), no tie store
+    FAIL  cub t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (5c79c5f643b4)
+    FAIL  cub t0: damage ON, no covered panel parted - the base's bits (5c79c5f643b4)
+    FAIL  metal t25: damage OFF - the base's bits (57c94f341794), no tie store
+    FAIL  metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (afc6683be9f2)
+    FAIL  metal t0: damage OFF - the base's bits (16863cc26460), no tie store
+    FAIL  metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (5a88b36e2779)
 PREMRASTER NO VERDICT (no GATE line in log: still running)
-DMGTYRE NO VERDICT (no GATE line in log: still running)
+DMGTYRE FAIL (GATE DMGTYRE: FAIL (5))
+    FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+    FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+    FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+    FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+    FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 51.3 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
 FLEX NO VERDICT (no GATE line in log: still running)
 ENGCONFIG NO VERDICT (no GATE line in log: still running)
-TAKEOFF NO VERDICT (no GATE line in log: still running)
-DMGSCAR NO VERDICT (no GATE line in log: still running)
-BOOTLIFT NO VERDICT (no GATE line in log: still running)
-DMGDETERMINISM NO VERDICT (no GATE line in log: still running)
-TREECRASH NO VERDICT (no GATE line in log: still running)
+TAKEOFF FAIL (GATE TAKEOFF: FAIL)
+    FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+DMGSCAR FAIL (GATE DMGSCAR: FAIL (2 of 111))
+    FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+    FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+BOOTLIFT FAIL (GATE BOOTLIFT: FAIL (1))
+    [hard] ok   fly: no roll-out screen gave up (["hard timeout (GATE BOOTLIFT)"])
+    [hard] hard (94 s)
+    [hard] FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
+    [hard] ok   hard: no page error ([])
+    FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
+DMGDETERMINISM FAIL (GATE DMGDETERMINISM: FAIL)
+    FAIL  the census: 600 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 7 STRAY on the builtin: 27_premises.js:5128 rockScatter cos, 27_premises.js:5128 rockScatter sin, 29_obstacles.js:708 lyingTilt sin, 30_solver.js:4125 castor sin, 43_pilot.js:6
+    FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
+    FAIL  cub/noseover/on: Chromium 158.0.8127.88 3c047991db91fe28 (24 broken, 10812.8 J) - node 89d80d17594e1788 (24)
+    FAIL  cub/trunk0/on: Chromium 158.0.8127.88 b258e35b4c1e6110 (105 broken, 26867.6 J) - node 5efbd7e4dbf72ad9 (104)
+    FAIL  cub/trunk25/on: Chromium 158.0.8127.88 d2754e4c10722e16 (54 broken, 13775.6 J) - node 75e60fbc611b188b (54)
+    FAIL  cub/trunk0/off: Chromium 158.0.8127.88 2ac9efa5937c59ff (0 broken, 0.0 J) - node e00dd797df7e752e (0)
+    FAIL  cub/flight/off: Chromium 158.0.8127.88 e61cf1c42e6c975c (0 broken, 0.0 J) - node f223d3aeaf5aa2de (0)
+    FAIL  jodel/taxi/on: Chromium 158.0.8127.88 faac5b3badfd721b (0 broken, 0.0 J) - node 3016e9419fd969a7 (0)
+    FAIL  jodel/noseover/on: Chromium 158.0.8127.88 79dbb29b985922ff (17 broken, 721.6 J) - node d0ff4f2e71eaf0d8 (17)
+    FAIL  jodel/trunk0/on: Chromium 158.0.8127.88 1c77f7f078233732 (137 broken, 12196.7 J) - node 65b75bda27ee2c21 (137)
+    FAIL  jodel/trunk25/on: Chromium 158.0.8127.88 1e10a058a2dfc380 (59 broken, 4518.4 J) - node e6ffc7773017feac (59)
+    FAIL  jodel/trunk0/off: Chromium 158.0.8127.88 497b3ae25db834b9 (0 broken, 0.0 J) - node 27e2b5ae60d69d62 (0)
+    FAIL  jodel/flight/off: Chromium 158.0.8127.88 b892269e4d2e53e7 (0 broken, 0.0 J) - node f1c77bb852ce4072 (0)
+    FAIL  metal/taxi/on: Chromium 158.0.8127.88 4cc422ad053a9e17 (0 broken, 0.0 J) - node 36b21a93bd707873 (0)
+    FAIL  metal/noseover/on: Chromium 158.0.8127.88 fd449e0275ee2f6d (15 broken, 3531.2 J) - node d8b91eaa9ab25f6d (15)
+    FAIL  metal/trunk0/on: Chromium 158.0.8127.88 4efc4e4c61ecbbf8 (117 broken, 39093.1 J) - node fdd9da0101ecbda6 (117)
+    FAIL  metal/trunk25/on: Chromium 158.0.8127.88 4fb0af25cf692d8e (35 broken, 19407.9 J) - node b78581d9f0477133 (35)
+    FAIL  metal/trunk0/off: Chromium 158.0.8127.88 3ca814e627121175 (0 broken, 0.0 J) - node 4835ec96dc73f596 (0)
+    FAIL  metal/flight/off: Chromium 158.0.8127.88 c9e894d89500a7af (0 broken, 0.0 J) - node d99126a6fc13fd01 (0)
+    FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ
+TREECRASH FAIL (GATE TREECRASH: FAIL)
+    FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 1.07 (wing, compression)
+    FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.5); pieces median 2 -> 4 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13636.099999999999 (pooled p10-p90
+    FAIL  metal/trunk0 against the reference: broken MOVED p 0.002, pieces MOVED p 0.002, work MOVED p 0.000, mountOff p 0.576, cowlOff p 0.576 - broken median 111.5 -> 145 (pooled p10-p90 spread 77.0); pieces median 8 -> 9.5 (pooled p10-p90 spread 4.5); work median 36580.55 -> 71854.6 (pooled p10-p90 s
