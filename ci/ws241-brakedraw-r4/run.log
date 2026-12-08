@@ -119,3 +119,62 @@ wall               0.8 s  (jobs 2)
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-08T08:22:38Z
+===== CMD 6/6 2026-12-08T08:22:40Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=RETRACT
+[run_gates] 0/1 jobs done · running RETRACT 30 s
+[run_gates] 0/1 jobs done · running RETRACT 60 s
+[run_gates] 0/1 jobs done · running RETRACT 90 s
+[run_gates] 0/1 jobs done · running RETRACT 120 s
+[run_gates] 0/1 jobs done · running RETRACT 150 s
+[run_gates] 0/1 jobs done · running RETRACT 180 s
+[run_gates] 0/1 jobs done · running RETRACT 210 s
+[run_gates] 0/1 jobs done · running RETRACT 240 s
+[run_gates] 0/1 jobs done · running RETRACT 270 s
+[run_gates] 0/1 jobs done · running RETRACT 300 s
+[run_gates] 0/1 jobs done · running RETRACT 330 s
+[run_gates] 0/1 jobs done · running RETRACT 360 s
+[run_gates] 0/1 jobs done · running RETRACT 390 s
+[run_gates] 0/1 jobs done · running RETRACT 420 s
+[run_gates] 0/1 jobs done · running RETRACT 450 s
+[run_gates] 0/1 jobs done · running RETRACT 480 s
+[run_gates] 0/1 jobs done · running RETRACT 510 s
+[run_gates] 0/1 jobs done · running RETRACT 541 s
+[run_gates] 0/1 jobs done · running RETRACT 571 s
+[run_gates] 0/1 jobs done · running RETRACT 601 s
+[run_gates] 0/1 jobs done · running RETRACT 631 s
+[run_gates] 0/1 jobs done · running RETRACT 661 s
+[run_gates] 0/1 jobs done · running RETRACT 691 s
+[run_gates] 0/1 jobs done · running RETRACT 721 s
+[run_gates] 0/1 jobs done · running RETRACT 751 s
+[run_gates] 0/1 jobs done · running RETRACT 781 s
+[run_gates] 0/1 jobs done · running RETRACT 811 s
+[run_gates] 0/1 jobs done · running RETRACT 841 s
+[run_gates] 0/1 jobs done · running RETRACT 871 s
+[run_gates] 0/1 jobs done · running RETRACT 901 s
+[run_gates] 0/1 jobs done · running RETRACT 931 s
+[run_gates] 0/1 jobs done · running RETRACT 961 s
+[run_gates] 0/1 jobs done · running RETRACT 991 s
+[run_gates] 0/1 jobs done · running RETRACT 1021 s
+[run_gates] 0/1 jobs done · running RETRACT 1051 s
+[run_gates] 0/1 jobs done · running RETRACT 1081 s
+[run_gates] 0/1 jobs done · running RETRACT 1111 s
+[run_gates] 0/1 jobs done · running RETRACT 1141 s
+[run_gates] 0/1 jobs done · running RETRACT 1171 s
+[run_gates] 0/1 jobs done · running RETRACT 1201 s
+[run_gates] 0/1 jobs done · running RETRACT 1231 s
+[run_gates] 0/1 jobs done · running RETRACT 1261 s
+[run_gates] 0/1 jobs done · running RETRACT 1291 s
+[run_gates] 0/1 jobs done · running RETRACT 1321 s
+[run_gates] 0/1 jobs done · running RETRACT 1351 s
+[run_gates] 0/1 jobs done · running RETRACT 1381 s
+=== RETRACT ===
+  ok   the skin over a cell (skinTopAt) is the section's own top line (400 angles: within 2 mm)  (480 cells, worst 0.68 mm)
+  ok   a well held under its wheel names how far (the gearWellCut row's note)  (well clamped: wheel 20 cm proud)
+GATE RETRACT: PASS
+
+──────── summary ────────
+RETRACT   PASS  1389.8 s
+total           1389.8 s
+wall            1389.8 s  (jobs 2)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-08T08:45:50Z

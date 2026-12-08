@@ -13,3 +13,4 @@ commands (each run from repo root via bash -c; split into batches per A0 23:16, 
   cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=GEAR
   cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=RETRACT
 ws241-brakedraw-r4: per its sender, also runs ws241-batch-r3's other gates (WILGAGEAR JOINPARITY CLIP GEAR RETRACT) on 5a368ab1f, one gate per batch; CREW is not a gate id
+end: 2026-12-08T08:45:50Z
