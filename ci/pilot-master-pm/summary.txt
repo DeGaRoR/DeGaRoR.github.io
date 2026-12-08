@@ -1,0 +1,9 @@
+PILOTMATRIX FAIL (GATE PILOTMATRIX: FAIL (6 regressed))
+    REGRESSED cub:HOME:x2: verdict true -> warn
+    REGRESSED cub:HOME:x4: verdict warn -> false
+    REGRESSED cub:HOME:x4: swing 15 -> 25.1
+    REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+    REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04
+    REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2
+WS109 FAIL (GATE WS109: FAIL (1))
+    FAIL 1 chinook:w2:student:w2 touched within -30..80 m of the aim  (112 m)

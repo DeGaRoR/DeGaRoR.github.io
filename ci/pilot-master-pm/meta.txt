@@ -1,0 +1,13 @@
+job: pilot-master-pm
+ref: e27956091c2212da1f79941e8f102b6fca0821b2
+sha: e27956091c2212da1f79941e8f102b6fca0821b2
+start: 2026-12-08T09:48:37Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+batched: the --only list split into batches of 6, the rest of the command unchanged (A0 23:16: batches under 9 min, a push after each)
+cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=$(($(nproc)-1)) --only=PILOTMATRIX,WS109
+batch exit: 1 10:21:42
+end: 2026-12-08T10:21:42Z
+out: claude/ci-results-pilot-master-pm (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
