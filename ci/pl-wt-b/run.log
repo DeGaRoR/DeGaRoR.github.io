@@ -354,3 +354,48 @@ wall             355.2 s  (jobs 3)
 
 BATTERY: FAIL — never deliver red.
 ===== EXIT 1 2026-12-08T08:57:45Z
+===== CMD 2/2 2026-12-08T08:57:49Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=GARAGEFIRST,COVERBOOT,LINKFLEX
+[run_gates] 0/3 jobs done · running COVERBOOT 30 s
+[run_gates] 0/3 jobs done · running COVERBOOT 60 s
+[run_gates] 0/3 jobs done · running COVERBOOT 90 s
+[run_gates] 0/3 jobs done · running COVERBOOT 120 s
+[run_gates] 0/3 jobs done · running COVERBOOT 150 s
+[run_gates] 0/3 jobs done · running COVERBOOT 180 s
+[run_gates] 0/3 jobs done · running COVERBOOT 210 s
+[run_gates] 0/3 jobs done · running COVERBOOT 240 s
+[run_gates] 0/3 jobs done · running COVERBOOT 270 s
+=== GARAGEFIRST ===
+  ok   5d no step ran twice and none was skipped by the join
+  ok   5e the picture's hold is released when the join ends
+GATE GARAGEFIRST: PASS
+=== COVERBOOT ===
+ok   4 no rock drawn twice: the cover ring keeps only the rocks under the rocks' ring's split  [rocks' ring on true, its split 0.6 m, the cover ring's 0.6 m]
+  at the start: cover ring 35935 inst, 201 live cells; rocks' ring 617 inst, 345 live cells; stand cards none
+GATE COVERBOOT: PASS
+[run_gates] 2/3 jobs done · running LINKFLEX 19 s
+[run_gates] 2/3 jobs done · running LINKFLEX 49 s
+[run_gates] 2/3 jobs done · running LINKFLEX 79 s
+[run_gates] 2/3 jobs done · running LINKFLEX 109 s
+[run_gates] 2/3 jobs done · running LINKFLEX 139 s
+[run_gates] 2/3 jobs done · running LINKFLEX 169 s
+[run_gates] 2/3 jobs done · running LINKFLEX 200 s
+[run_gates] 2/3 jobs done · running LINKFLEX 230 s
+[run_gates] 2/3 jobs done · running LINKFLEX 260 s
+[run_gates] 2/3 jobs done · running LINKFLEX 290 s
+[run_gates] 2/3 jobs done · running LINKFLEX 320 s
+[run_gates] 2/3 jobs done · running LINKFLEX 350 s
+[run_gates] 2/3 jobs done · running LINKFLEX 380 s
+=== LINKFLEX ===
+  PASS NEGATIVE CONTROL: without the binding the aileron rods part from the bent wing by > 1 cm  [ailR 6.4 cm flapR 0.2 cm ailL 6.3 cm flapL 0.2 cm]
+  PASS no page error
+GATE LINKFLEX: PASS
+
+──────── summary ────────
+GARAGEFIRST PASS     0.2 s
+COVERBOOT PASS   281.0 s
+LINKFLEX  PASS   398.5 s
+total            679.7 s
+wall             679.5 s  (jobs 3)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-08T09:09:09Z
