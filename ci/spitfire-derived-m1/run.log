@@ -158,3 +158,8 @@ BATTERY: PASS
      s1X        -> 3.2      objects 1027/1027  same  (noise 2)  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
      wgSpan     -> 20       objects 1027/1027  same  (noise 2)  crew runs in the ticks: on 0/3, off 0/3  release: on whole (the wing moved under its engines), off whole (the wing moved under its engines)
      stSpan     -> 2.1      objects 1027/1027  same  (noise 2)  crew runs in the ticks: on 0/3, off 0/3  release: on planned, off whole (the wing moved under its engines)
+     seatH      -> 1.2      objects 1027/1027  same  (noise 2)  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (1480 s)
+  2 aeroplanes looked at: 0 call neither (the same code in both modes), 2 compared on the stand (2 where the every-row layers of the two modes differ), 12 walks compared (2 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 16
+GATE DERIVED: PASS
+##### step 8 exit: 0

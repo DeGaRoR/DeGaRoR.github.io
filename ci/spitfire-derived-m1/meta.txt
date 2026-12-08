@@ -22,3 +22,6 @@ step 6 exit: 0 17:01:49
 cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=GEAR
 step 7 exit: 0 17:01:52
 cmd: cd flyDiy && node --max-old-space-size=6144 tools/_derived_check.js --planes list:12,list:41
+step 8 exit: 0 17:39:14
+exit: 1
+end: 2026-12-08T17:39:19Z
