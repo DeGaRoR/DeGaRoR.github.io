@@ -1254,7 +1254,7 @@ const SPLAT_GROUND = (() => {
     // GROUND-COST G2075: THE STRIPS - parts of the ground's program cut at COMPILE time (#define GS_<NAME>), a measuring tool
     // (tools/perf/ground_cost.js): ?gstrip=vote4,nohex,... at the load or api.strip([...]) live (the programs re-key: a cold
     // compile each). Empty by default: no define, the key unchanged - the production programs are the same text.
-    const GS_OK = /^(flat|nohex|notri|nocoast|norecol|nosrgb|nonrm|nograde|nopools|nobank|noibl|nostack|hexfar|cand4|nrmcut|notrond|trlite|trdbg|v2s0)$/;   // (notrond / trlite: R1's text out / its lite text - the box's bisect)
+    const GS_OK = /^(flat|nohex|notri|nocoast|norecol|nosrgb|nonrm|nograde|nopools|nobank|noibl|nostack|hexfar|cand4|nrmcut|notrond|trlite|trdbg|v2s0|v2s1)$/;   // (notrond / trlite: R1's text out / its lite text - the box's bisect)
     let strips = [];
     try { const m = /[?&]gstrip=([^&]*)/.exec(location.search); if (m) strips = decodeURIComponent(m[1]).split(',').filter(x => GS_OK.test(x)); } catch (e) {}
     // WS-216 GROUND v2 (ground_v2.js): the stage drawn in place of the splat's text - ?ground=v2s<N> at the load, or the strip
@@ -1547,7 +1547,8 @@ const SPLAT_GROUND = (() => {
       state: () => JSON.parse(JSON.stringify({ codes: R.codes, knobs: R.knobs, grade: R.grade, on: R.on })),
     };
     return { uniforms: U, glslCommon: glslCommon(false), glslCommonFull: glslCommon(true), glslMap: glslMap(), glslNormal: glslNormal(), glslRough: glslRough(), api,
-      v2Common: V2 ? V2.glslCommon(0) : '', v2Map: V2 ? V2.glslMap(0) : '' };   // WS-216 (S0 the only stage yet)
+      get v2Common() { return V2 ? V2.glslCommon(Math.max(0, v2Stage()), G) : ''; },   // WS-216: the stage drawn (S0.1 | S0.2 - the host keys ':v2s<N>')
+      v2Map: V2 ? V2.glslMap(0) : '' };
   }
   return { make, oneCode, oneCodeSteps };
 })();
