@@ -1,0 +1,11 @@
+note: a light ~1 min git-only gate, run at once alongside pilot-master-arch2.
+job: a0-h109-hyg
+ref: bab27dd1d8d56f10aa4ae5a2cdb02b99c43a57d5
+sha: bab27dd1d8d56f10aa4ae5a2cdb02b99c43a57d5
+start: 2026-12-08T19:08:17Z
+nproc: 4
+node: v22.23.5
+cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --only=COMMITHYGIENE
+exit: 0
+end: 2026-12-08T19:08:32Z
+out: claude/ci-results-a0-h109-hyg (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
