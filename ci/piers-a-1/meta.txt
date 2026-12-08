@@ -1,0 +1,9 @@
+note: replaces piers-framecost-wip (same branch; it would have run the live ref fe47325f3 too, and its 5 gates are all in this list); takes its queue slot.
+job: piers-a-1
+ref: claude/world-piers/ws190-wip
+sha: fe47325f38566d667a96b84477c5c2dfd6f40e3b
+start: 2026-12-08T18:02:16Z
+nproc: 4
+node: v22.23.5
+cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PIERS,TARR,LODS,PREMCOOK,PREMISES,RWYKIT,STRIPINC,UILAYER,HOUSE,BLDLIGHT,MAPBAKE,OBSTACLE,FRAMECOST,COMMITHYGIENE
+out: claude/ci-results-piers-a-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
