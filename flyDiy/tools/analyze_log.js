@@ -531,6 +531,7 @@ function report(A, opt) {
       L.push('  ' + ts(e.t) + '  ' + String(e.how).padEnd(8) + ' ' + String(e.k || '-').padEnd(12) + f0(e.ms).padStart(7) + ' ms: build ' + f0(e.build) + ' (' + e.builds + ', ' + (e.path || '?') +
         (e.why ? ': ' + e.why : '') + '), sheet ' + f0(e.sheet) + ', on-build ' + f0(e.onBuild) + (e.ticks ? ' | drag ' + e.ticks + ' ticks, mean ' + f1(e.tickMean) + ' max ' + f0(e.tickMax) + ' ms' : ''));
       if (e.layers) L.push('             layers: ' + e.layers);
+      if (e.tail) L.push('             tail: ' + e.tail);     // R5c: the build's own steps (_cage_ui.js geTail)
     }
     L.push('');
   }

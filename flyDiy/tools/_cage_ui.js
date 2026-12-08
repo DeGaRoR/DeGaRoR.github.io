@@ -1568,9 +1568,15 @@ function build() {
 const GE = { on: 0, t0: 0, build: 0, nb: 0, sheet: 0, path: '', why: '', onBuild: 0, key: '', ticks: 0, tickSum: 0, tickMax: 0, tickBuild: 0 };
 const geNow = () => (window.__realNow ? window.__realNow() : performance.now());   // (a rig's real clock, as the chain's)
 const geR = x => Math.round(x * 10) / 10;
+// R5c (A0 / PERF-LEAD 8 Dec: "the untimed ~230 ms of a whole build"): THE BUILD'S TAIL, TIMED. What a build does besides the
+// sheet and the layers - the skin mesh, the finish panels and the decals, the wells, the stand, the weather, the rows'
+// visibility, the draw, and on a release the floor's cut and the scene's order - each a named span, summed over the edit's
+// builds and logged with it ('tail' on the gedit event, the eight longest, like 'layers'). Nothing here changes what is built.
+const GT = new Map();
+const geTail = (name, t0) => { const t = geNow(); GT.set(name, (GT.get(name) || 0) + t - t0); return t; };
 function geBegin() {
   if (GE.on++ > 0) return;
-  GE.t0 = geNow(); GE.build = 0; GE.nb = 0; GE.sheet = 0; GE.path = ''; GE.why = ''; GE.onBuild = 0;
+  GE.t0 = geNow(); GE.build = 0; GE.nb = 0; GE.sheet = 0; GE.path = ''; GE.why = ''; GE.onBuild = 0; GT.clear();
 }
 function geEnd(how, key) {
   if (GE.on <= 0) return;
@@ -1579,14 +1585,15 @@ function geEnd(how, key) {
 }
 function geDone(how, key, ms) {
   if (!GE.nb && ms < 4) return;              // nothing built, nothing to say
-  if (how === 'drag' && ms < 50) { GE.ticks++; GE.tickSum += ms; GE.tickBuild += GE.build; if (ms > GE.tickMax) GE.tickMax = ms; return; }
+  if (how === 'drag' && ms < 50) { GE.ticks++; GE.tickSum += ms; GE.tickBuild += GE.build; if (ms > GE.tickMax) GE.tickMax = ms; GT.clear(); return; }
   const R = typeof window !== 'undefined' ? window.FLIGHT_REC : null;
-  if (!R || typeof R.event !== 'function') { if (how !== 'drag') GE.ticks = GE.tickSum = GE.tickMax = GE.tickBuild = 0; return; }
+  if (!R || typeof R.event !== 'function') { if (how !== 'drag') GE.ticks = GE.tickSum = GE.tickMax = GE.tickBuild = 0; GT.clear(); return; }
   const CH = window.CAGE_CHAIN, L = GE.nb && CH && Array.isArray(CH.last) ? CH.last : null;
   let layers = '';
   if (L) layers = L.filter(l => l.ran && l.ms >= 1).sort((a, b) => b.ms - a.ms).slice(0, 8).map(l => l.name + ' ' + Math.round(l.ms)).join(', ');
   const d = { k: key || null, how, build: geR(GE.build), builds: GE.nb, sheet: geR(GE.sheet), path: GE.path || null, why: GE.why || null,
               layers, onBuild: geR(GE.onBuild) };
+  if (GT.size) { d.tail = [...GT].filter(e => e[1] >= 1).sort((a, b) => b[1] - a[1]).slice(0, 8).map(e => e[0] + ' ' + Math.round(e[1])).join(', '); GT.clear(); }
   if (how !== 'drag' && GE.ticks) { d.ticks = GE.ticks; d.tickMean = geR(GE.tickSum / GE.ticks); d.tickMax = geR(GE.tickMax); d.tickBuild = geR(GE.tickBuild); }
   if (how !== 'drag') GE.ticks = GE.tickSum = GE.tickMax = GE.tickBuild = 0;
   try { R.event('gedit', ms, d); } catch (e) {}
@@ -1599,7 +1606,7 @@ function geBuilt(ms) {
   const why = (UI && UI.buildWhy) || (DRAG_TICK ? 'drag' : 'call');
   if (UI && UI.buildWhy) UI.buildWhy = null;
   geDone(why, why === 'drag' ? GE.key : '', ms);
-  GE.build = 0; GE.nb = 0; GE.sheet = 0; GE.path = ''; GE.why = ''; GE.onBuild = 0;
+  GE.build = 0; GE.nb = 0; GE.sheet = 0; GE.path = ''; GE.why = ''; GE.onBuild = 0; GT.clear();
 }
 // G1303 (GARAGE-LAG-2): THE DETAIL LAYERS WAIT FOR THE PAUSE. A slider dragged under a held pointer rebuilt every
 // layer on every tick; the ones that only DRESS the aeroplane - the lights, the control hinges, the access fittings,
@@ -1788,6 +1795,7 @@ const sliceOff = () => (window.CAGE_UI && window.CAGE_UI.releaseSlice === false)
 // OWED: the layers a 'mid' slice ran whose tail (the floor round them, the weathering ...) has not run yet - the next
 // release's tail takes them (a release that comes before the last slice, sliceCancel)
 const SLICE_OWED = new Set();
+let WHOLE_SLICED = null;                // R5c: the detail layers a release gone whole left to the slicer (buildSteps)
 function sliceCancel() { if (SLICE) { SLICE.done = true; SLICE = null; } }
 function sliceNext(S) {
   const go = () => sliceRun(S, false);
@@ -2450,9 +2458,11 @@ function* releaseSteps(built, rplan, isSlice, sliced) {
   const t0 = performance.now();
   const CH = window.CAGE_CHAIN, spec = built.spec, sFix = built.sheet;
   // the build's own order: the finish panels, then the chain in its own task when the caller slices
+  let tT = geNow();
   if (!isSlice) {
     try { buildMatPanel(); decRange(); decApplyRanges(); applyDecals(); }
     catch (e) { console.error('CAGE_UI: the finish panels did not build —', e); }
+    tT = geTail('panels+decals', tT);
   }
   SEC_EPOCH++;
   if (!isSlice) yield 'post';
@@ -2463,11 +2473,15 @@ function* releaseSteps(built, rplan, isSlice, sliced) {
   // (R5 (2a): a mid slice takes the floor out too - a whole build's chain never sees this build's floor, and the Cub's
   // tank laid out against it drew five meshes the plain build does not, GATE INSTANTREL wgSpan; it goes back uncut,
   // the last slice cuts it once round every sliced layer)
+  tT = geNow();
   const floorOut = ci >= 0 && !rplan.run[ci] && FL && FL.detach ? FL.detach() : false;
+  tT = geTail('floor', tT);
   const stat = { textContent: STAT0 };
   const ctx = { scene, spec, mesh: sFix, P, stat, defer: false };
   try { CH.run(ctx, P, rplan); } catch (e) { console.error('page post hook (release):', e); }
+  tT = geNow();
   if (isSlice !== 'mid') try { wellApply(); wingWellApply(); nacWellApply(); } catch (e) { console.error('wells:', e); }     // RETRACT G4/G5 (GR: the nacelles)
+  tT = geTail('wells', tT);
   if ($('stat')) $('stat').textContent = STAT0 + CH.layers.map(l => l.statApp || '').join('');
   // the scene's order as a whole build leaves it: everything else as it stands, the fuselage's own objects, then each
   // layer's groups in the chain's order (a layer that ran re-added its groups at the end)
@@ -2483,7 +2497,9 @@ function* releaseSteps(built, rplan, isSlice, sliced) {
     if (order.length === scene.children.length && order.some((o, i) => o !== scene.children[i]))
       scene.children.splice(0, scene.children.length, ...order);
   }
+  tT = geTail('order', tT);
   standParts(built, false);
+  tT = geTail('stand', tT);
   // the floor: cut again when any layer but the always-run ones ran (it is cut round their meshes), else put back
   const slicedOf = l => !!(sliced && sliced.includes(l.name));
   const ran = rplan.run.some((r, i) => r && rplan.why[i] !== 'always') || !!(sliced && sliced.length);
@@ -2494,8 +2510,10 @@ function* releaseSteps(built, rplan, isSlice, sliced) {
     if (ran && (!FL.needs || FL.needs(tops))) { const sink = SEC_SINK = new Set(); try { FL.rebuild(); } finally { SEC_SINK = null; } LATE_SECS = sink; floor = 'cut again'; }
     else { FL.reattach(); floor = ran ? 'put back (nothing re-run reaches its band)' : 'put back'; }
   }
+  tT = geTail('floor', tT);
   const lateRan = drainLate();
   if (!lateRan && ci >= 0 && rplan.run[ci]) LATE_SECS = new Set();      // the crew ran without a floor
+  tT = geTail('late sections', tT);
   // a kept layer's sections (and a kept floor's) are live as they were
   for (const l of CH.layers) if (!l.ran && l.secs) for (const k of l.secs) if (k in SEC_CTX) SEC_LIVE[k] = SEC_EPOCH;
   if (!lateRan && floor !== 'cut again') for (const k of LATE_SECS) if (k in SEC_CTX) SEC_LIVE[k] = SEC_EPOCH;
@@ -2506,7 +2524,9 @@ function* releaseSteps(built, rplan, isSlice, sliced) {
     RELEASE_INFO.slices++; RELEASE_INFO.lastSlice = { ran: CH.layers.filter((l, i) => rplan.run[i]).map(l => l.name), floor: 'last slice', ms: +(performance.now() - t0).toFixed(1) };
     return;
   }
+  tT = geNow();
   try { buildMatPanel(); } catch (e) {}
+  tT = geTail('panels', tT);
   // the paint record keeps what the meshes wear: a material no mesh wears any more leaves it
   {
     const used = new Set();
@@ -2518,10 +2538,14 @@ function* releaseSteps(built, rplan, isSlice, sliced) {
   // twin 16.9 cm lower), and a whole build puts the editor's back when its crew layer runs; a release that keeps the crew
   // layer kept the flown one (INSTANT twin wgSpan, the first row after the boot)
   if (ci >= 0 && !rplan.run[ci]) republishCrew(false);
+  tT = geTail('paint record', tT);
   try { applyWeather(); } catch (e) { console.error('weather:', e); }
+  tT = geTail('weather', tT);
   applyRowVis();
   syncFollow();
+  tT = geTail('rows', tT);
   draw();
+  tT = geTail('draw', tT);
   WHOLE_SEQ = CH.seqNow ? CH.seqNow() : WHOLE_SEQ;      // what stands is a whole build's aeroplane
   if (isSlice) { RELEASE_INFO.slices++; RELEASE_INFO.lastSlice = { ran: CH.layers.filter((l, i) => rplan.run[i]).map(l => l.name), floor, ms: +(performance.now() - t0).toFixed(1) }; return; }
   RELEASE_INFO.n++;
@@ -2636,6 +2660,7 @@ function* buildSteps() {
     return;
   }
   // G1451: a drag's release that keeps the sheet runs what the drag reached
+  let wholeSlice = false;                // R5c: a release that goes whole slices its detail layers (below)
   if (RELEASE || CG_ONLY) {
     const why = releaseWhy(built);
     const rplan = !why ? budgetPlan(CH.plan(P, true, built.sheet), false) : null;   // (PERF-SLIDERS: the layers a lite drag owes)
@@ -2715,9 +2740,21 @@ function* buildSteps() {
     }
     RELEASE_INFO.whole++; RELEASE_INFO.last = { whole: crewMoved ? 'the crew moved in the drag' : wingMoved ? 'the wing moved under its engines' : sitTurned ? 'the sit turned under the crew' : (why || 'no plan') };
     GE.why = RELEASE_INFO.last.whole;
+    // R5c (A0 / PERF-LEAD R0, 8 Dec: the C172's fuselage-length release, one task of ~900 ms - access 127, crew 124, gear 65 ...):
+    // A RELEASE THAT GOES WHOLE SLICES ITS DETAIL LAYERS AS THE RELEASE'S PLAN DOES (R5 (2a)). The four layers that only dress
+    // the aeroplane (CAGE_CHAIN.DEFERS: the access fittings, the lights, the tanks, the hinges - the ones a drag tick defers)
+    // leave the whole build's task, marked stale, and each runs in a task of its own after it, then the last slice runs the
+    // always-run layers and the release's tail again (the floor cut round them, the weathering). Only a release - a drag's,
+    // a typed value's - and only where the release's own reasons sent it whole (a deformed drag, a moved sheet or pre-chain
+    // row, a crew, wing or sit that moved); never a chain that threw, a plain build, a boot, a CG build, a drag tick.
+    // GATE INSTANT / INSTANTREL: the long way (RELEASE_FAST_OFF) is the plain whole build. Off: ?relslice=0 (as R5 (2a)).
+    wholeSlice = !!(RELEASE && !CG_ONLY && !DRAG_TICK && CH && CH.on && !CH.dirty && CH.DEFERS && CH.only && !sliceOff() &&
+      typeof setTimeout === 'function' && ['', 'a deformed drag', 'the sheet moved', 'a pre-chain row moved'].includes(why) &&
+      (why !== '' || crewMoved || wingMoved || sitTurned));
   }
   LAST_SHEET = built;
-  sliceCancel(); SLICE_OWED.clear();          // R5 (2a): a whole build runs every layer and the whole tail
+  sliceCancel(); SLICE_OWED.clear(); WHOLE_SLICED = null;   // R5 (2a): a whole build runs every layer and the whole tail (R5c: or slices its detail ones, below)
+  let tW = geNow();                           // R5c: the whole build's tail, timed (geTail)
   M0 = m;
   let s = built.mesh;
   MS = s;
@@ -2801,6 +2838,7 @@ function* buildSteps() {
   scene.add(meshObj);
   eyeAfterBuild();                       // G3715: the interior view's (or a capture's) eye sheet over it
   quadHandles(s, spec, FS);              // WINDOWS-FREE
+  tW = geTail('skin mesh', tW);
 
   disposeObj(cageObj); cageObj = null;
   if ($('cage').checked && L > 0) {
@@ -2846,6 +2884,7 @@ function* buildSteps() {
     `cage ${m.V.length} v / ${m.F.length} q  →  L${L}: ` +
     `${s.V.length} v / ${s.F.length} q`;
   STAT0 = $('stat').textContent; PRE_KEY = preKey();      // G1451: what a release keeps the fuselage's mesh by
+  tW = geTail('cage, loops, fit', tW);
   // The materials panel lists the sections THIS build actually has. Guarded
   // because build() runs during boot, BEFORE the panel's own host elements
   // exist — and they are const/let, so reaching them early is a temporal
@@ -2876,6 +2915,7 @@ function* buildSteps() {
       draw();
     } catch (e) { console.error('page post hook (sit pre-pass):', e); }
   }
+  tW = geTail('sit pre-pass', tW);
   try {
     const A0 = AK(), root = (typeof window !== 'undefined') && window.CAGE_UI_SCENE;
     // THE CRAFT FRAME IS THE AEROPLANE'S, NOT THE ROOM'S (G216, the user:
@@ -2914,8 +2954,10 @@ function* buildSteps() {
     };
     cabinCover();
   } catch (e) {}
+  tW = geTail('craft frame', tW);
   try { buildMatPanel(); decRange(); decApplyRanges(); applyDecals(); }
   catch (e) { console.error('CAGE_UI: the finish panels did not build —', e); }
+  tW = geTail('panels+decals', tW);
   // page post hook (cage5 crew layer): extra scene content rebuilt after
   // every cage build — additive, pages without it are unaffected.
   // LAYERS SEE THE AEROPLANE AS-BUILT (G29): exploded cut parts carry
@@ -2957,27 +2999,45 @@ function* buildSteps() {
   if (PAGE.post) try {
     const ctx = { scene, spec, mesh: sFix, P, stat: $('stat'), defer };
     // G1441: the chain records what each layer reads (the preview's plan is made from it)
-    if (CH && CH.run) CH.run(ctx, P, null); else PAGE.post(ctx);
-    BUDGET.owed.clear();                 // (PERF-SLIDERS: every layer ran)
+    // R5c: a release gone whole runs every layer but the detail ones (wholeSlice, above); they are stale till their slice
+    let wplan = null;
+    if (wholeSlice && !defer && CH && CH.run && CH.layers.length) {
+      const names = CH.layers.filter(l => CH.DEFERS.has(l.name)).map(l => l.name);
+      if (names.length) {
+        wplan = { run: CH.layers.map(l => !CH.DEFERS.has(l.name)), why: CH.layers.map(l => CH.DEFERS.has(l.name) ? '' : 'whole') };
+        WHOLE_SLICED = names;
+      }
+    }
+    if (CH && CH.run) CH.run(ctx, P, wplan); else PAGE.post(ctx);
+    if (wplan) for (const l of CH.layers) if (CH.DEFERS.has(l.name)) l.stale = true;
+    BUDGET.owed.clear();                 // (PERF-SLIDERS: every layer ran, or is stale for its slice)
   }
   catch (e) { console.error('page post hook:', e); }
+  tW = geNow();                          // (after the layers: the chain times its own)
   if (!DRAG_TICK) try { wellApply(); wingWellApply(); nacWellApply(); } catch (e) { console.error('wells:', e); }   // RETRACT G4/G5: the wells, as the gear says
+  tW = geTail('wells', tW);
   standParts(built, true);               // G1443: new parts on a fresh mesh
+  tW = geTail('stand', tW);
   // G331: LATE — what a layer wants drawn once every layer has drawn (the
   // crew's floor, cut round the other layers' meshes), in this same task
   if (!drainLate()) LATE_SECS = new Set();
+  tW = geTail('late sections', tW);
   if (CH && CH.seqNow) WHOLE_SEQ = CH.seqNow();
   for (const k in SEC_LIVE)
     if (SEC_LIVE[k] !== SEC_EPOCH) { delete SEC_LIVE[k]; delete SEC_CTX[k]; }
   try { buildMatPanel(); } catch (e) {}
+  tW = geTail('panels', tW);
   // THE WEATHERING'S SOURCES ARE MEASURED AFTER THE LAYERS, and have to be:
   // the exhausts and the wheels do not exist until the engine and gear
   // layers have run (G345; craft space, so no field lookup any more)
   try { applyWeather(); } catch (e) { console.error('weather:', e); }
+  tW = geTail('weather', tW);
   // `when` rows follow their discriminators live (P just changed)
   applyRowVis();
   syncFollow();                          // T2.1: the follow rows read the new derivation
+  tW = geTail('rows', tW);
   draw();
+  tW = geTail('draw', tW);
   // G1443: AFTER A DEFORMED DRAG THE SIT CATCHES UP IN THIS BUILD. A build measures the craft frame from where the
   // previous draw put the mount (CRAFT_KEY), and a drag's last tick used to be a whole build with the final rows, so
   // the settle build met the final sit. A deformed tick moves no gear: the sit this build measured is the stand's,
@@ -2996,6 +3056,13 @@ function* buildSteps() {
         CRAFT_KEY = craftKey();
       }
     } catch (e) {}
+  }
+  // R5c: a release gone whole - its detail layers, a task each, then the last slice (the tail), as the release plan's
+  if (WHOLE_SLICED) {
+    const sliced = WHOLE_SLICED; WHOLE_SLICED = null;
+    if (RELEASE_INFO.last) RELEASE_INFO.last.sliced = sliced.join(' ');
+    SLICE = { built, left: sliced.slice(), all: sliced.slice(), done: false, waits: 0 };
+    sliceNext(SLICE);
   }
 }
 
