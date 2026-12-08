@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-08T14:47:31Z)
+# WORKER-3 status (2026-12-08T14:53:55Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -23,7 +23,8 @@ ws240-master
 13. ew30-instantrel - a4c05f54c90fc7fb4b302b8a432ccf6a79998de0 (a4c05f54c)
 14. pilot-master-arch - e27956091c2212da1f79941e8f102b6fca0821b2 (e27956091), build
 15. pilot-rolltoe-a - claude/pilot-rolltoe (e8b1a617c), build
-16. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+16. reds-phone-15 - claude/reds-15 (435e52467)
+17. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
