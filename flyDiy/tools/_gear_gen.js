@@ -844,7 +844,7 @@ function brakeDraw(bags, W, BM) {
     const hCap = hubIn - tT - 0.003 - tD, hWant = Math.max(hw * 1.16, hw + g + tp + tb + 0.002);
     const h0 = -Math.min(hWant, hCap), h1 = h0 - tD, ch = tD * 0.22;
     if (hWant > hCap) { const over0 = q(Rh * 0.06, 0.008, 0.014), hB = -h0 - g - tp - tb;
-      dR = Math.max(bead * 1.13, Math.min(dR, bead + Math.max(0, hB - beadH) - 0.004 - over0)); }   // (1.13: the seat as the tyre is drawn, 1.10 x its own)
+      dR = Math.max(bead * 1.16, Math.min(dR, bead + Math.max(0, hB - beadH) - 0.004 - over0)); }   // (1.16 x the bead: >= 1.10 x the seat as the tyre is drawn, ~1 mm over the bead; 1.13 gave 57.0 mm on a 51.x seat, a hair short)
     // the bore clears the torque plate's ring on the axle flange by 3 mm (a small wheel's rotor sat on the ring)
     const rRing = rAx + clamp(0.08 * R, 0.014, 0.024);
     const dI = Math.max(L ? dR * 0.36 : Math.min(Rh * 0.22, dR * 0.40), rRing + 0.003);
