@@ -1,0 +1,19 @@
+# verbatim: GATE lines and FAIL lines, in run order
+=== CMD 2026-12-08T22:37:55Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=$(($(nproc)-1)) --only=DUST,SNOWMUDFX,MUDCOAT,MUDDEPOSIT,PHONEFX,GFXLOOK ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws246-cheap-g1
+FAIL the render scale is the preset's (1) while profile.js scale is null
+GATE PHONEFX: FAIL (1)
+  FAIL p99 under 1 ms a frame (node, this machine)
+GATE DUST: FAIL (1 of 56)
+GATE SNOWMUDFX: PASS
+GATE MUDCOAT: PASS
+GATE MUDDEPOSIT: PASS
+GATE GFXLOOK: PASS
+
+# parsed table (ID STATUS | first failing line)
+PHONEFX FAIL (1) | FAIL the render scale is the preset's (1) while profile.js scale is null
+DUST FAIL (1 of 56) | FAIL p99 under 1 ms a frame (node, this machine)
+SNOWMUDFX PASS
+MUDCOAT PASS
+MUDDEPOSIT PASS
+GFXLOOK PASS
+BATTERY: FAIL — never deliver red.

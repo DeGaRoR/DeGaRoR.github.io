@@ -1,0 +1,120 @@
+=== node flyDiy/tools/build.js
+tools/flight_core.js (5170.3 KB), index.html (20550.4 KB), dev.html (151.2 KB), career_core.c0980dd2.js (684.1 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build d650a0df437c (489 named inputs), 2089 ms
+=== build exit=0
+=== CMD 2026-12-08T22:37:55Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=$(($(nproc)-1)) --only=DUST,SNOWMUDFX,MUDCOAT,MUDDEPOSIT,PHONEFX,GFXLOOK ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws246-cheap-g1
+[run_gates] 5/6 jobs done · running PHONEFX 30 s
+[run_gates] 5/6 jobs done · running PHONEFX 60 s
+[run_gates] 5/6 jobs done · running PHONEFX 90 s
+[run_gates] 5/6 jobs done · running PHONEFX 120 s
+=== PHONEFX ===
+PASS the phone profile (the studio room)
+PASS the studio baked the panes their own reflections (STUDIO.glassDome 0.5, GLASS_DOME 0.5; a texture apart from the room's)
+PASS the Cub stands with its panes (8 glass materials)
+PASS every pane mirrors the glass bake (material.envMap)
+PASS the metals and the skin keep the room's (177 materials; the PHONE-1b look)
+PASS a restored context re-bakes the glass's reflections too, and the panes take the new one (canvas true, restores 0 -> 1, new texture true)
+PASS PROFILE fx is few on the phone
+PASS the dust is made on its few tier (few, 24 puffs)
+FAIL the render scale is the preset's (1) while profile.js scale is null
+PASS ?studioglass=0: no glass bake, the panes on the room's reflections (the look before)
+PASS ?fx=full: the dust on the preset's tier (phone)
+PASS ?pscale=0.67: the render scale 0.67
+PASS the desktop: fx full, no glass bake, no studio
+GATE PHONEFX: FAIL (1)
+(exit code 1)
+=== DUST ===
+1. the wiring
+  ok   dust.js is in the viewer's scripts, before app.js
+  ok   synced in the frame beside the spray, on the frame's own time (paused: drawn, not stepped)
+  ok   the batch is made with the world and parked (worldSettle): linked by the roll-out's compile, never in flight
+  ok   ?dust=0 makes none (the A/B's lever)
+  ok   the soil reaches the pavement and the puddles by typeof (a top-level const is never on window: window.PAVEMENT would read nothing)
+  ok   the shader carries the log depth chunks (the renderer's logarithmic depth buffer)
+2. the weather
+  ok   a dry take-off raises a cloud that outlives 30 s (465 puffs emitted, 50 alive at 40 s)
+  ok   it HANGS: visible 25 s after the lift-off, optical depth 0.41 at 40 s > 0.05 (a low layer thins as 1/r)
+  ok   then it GOES: thinning (0.22 at 60 s), nothing left 2.5 x linger (30 s) after the roll
+  ok   never stretched: the widest puff 2.00x its height (aspect 2)
+  ok   a low layer: the tallest puff 5.5 m half-height
+  ok   damp ground (S 0.3) raises under a third of the dry cloud (37.1 vs 1084.3 optical m^2 at 20 s)
+  ok   wet ground (S 0.6): no dust at all, mud clods off the tyres (0 puffs, 11542 mud particle-frames)
+3. the sources
+  ok   the run-up's blast alone (V = 0, 0.85 power) raises dust (96 puffs)
+  ok   a landing raises less than a take-off (110.5 vs 1071.9)
+  ok   paved: next to none (0.54)
+  ok   a puddle under the wheels and the blast: mud thrown, the tyres' dust gone (46942 mud particle-frames)
+  ok   per surface: dirt the dustiest, sand less dust and more grit, dry grass little
+  ok   a taxi (6 m/s, 0.3 power) raises little (the user, 9 Nov): 67 vs the 20 m/s roll: 767 over 10 s
+4. the pools
+  ok   phone: never past the pools (64/64 puffs, 60/160 grit)
+  ok   potato: never past the pools (80/80 puffs, 55/240 grit)
+  ok   retro: never past the pools (160/160 puffs, 55/400 grit)
+  ok   gamer: never past the pools (188/256 puffs, 55/700 grit)
+  ok   old puffs merge: a 60 s take-off peaks at 185 live puffs (280 merges)
+  ok   a trail stays a trail: the widest puff at 60 s is 11 m (no merge past 20 m)
+  ok   a full pool tops up the nearest puff, never deletes one (phone: 615 absorbed, the cloud alive at 40 s)
+  ok   the gfx presets map to the tiers (laptop = the phone's)
+4b. the splash
+  ok   4b no flying grit or clod overwritten by a splash: two mains through 2 cm, every tier, dirt and mud, 6 / 9 / 15 m/s
+  ok   4b the splashes keep within 0.4 x the ring a second (drops/s of the budget: phone 62/64, potato 91/96, retro 154/160, gamer 276/280)
+  ok   4b over the budget both sides spray (phone, 15 m/s: the left wheel 52 % of the drops)
+  ok   4b every class's puddle sprays by splashRun (the dirt's, and in projWheel the mud's and the slush's)
+5. the draw
+  ok   one batch: every live particle drawn (46)
+  ok   far to near
+  ok   inside the cloud the cover (2.9 screens, budget 6) moves the near fade out (0.0 m)
+  ok   nothing alive: nothing drawn (the mesh hidden)
+  ok   the billow texture is made in code (no file)
+  ok   the batch takes its ground colour (setGround; no colour: the row kept)
+5b. the look (the user, 10 Nov: "the color of the dirt cloud is not well matched to the ground at all ... and maybe a lower cloud density")
+  ok   the dust is its ground hue (0.213, 0.139, 0.092 off the strip 0.17, 0.111, 0.074)
+  ok   a shade lighter than its ground, never a pale tan (luminance 0.151 vs the ground 0.121)
+  ok   on the dark strip it is darker than the 9 Nov fixed tan (0.151 vs 0.343)
+  ok   held to a soil range (0.05 .. 0.32)
+  ok   backlit at a low sun it glows, never blows out: the peak 20 % of the 9 Nov puff (forward cap 1.8, was 4)
+  ok   a lower drawn density (0.45 of the 9 Nov optical depth)
+  ok   the shader draws them (uDens on the optical depth, uFwdMax on the lobe)
+  ok   the page hands the drawn surface colour (PAVEMENT.surfaceColor -> the batch setGround)
+5c. V2 (the user, 10 Nov: "vortices ... zones where they are more and less dense ... the sprites ... really old school")
+  ok   the eddies fold the cloud: divergence 3.2e-16 /s, speed up to 0.88 x the set (curl noise)
+  ok   the puff thins over its life (coverage 0.26 -> 0.18, centre depth 12.3 -> 3.6)
+  ok   the lobes shade themselves: a pixel lit from one side vs the other differs by 0.42 (x), 0.47 (y)
+  ok   backlit, the edges glow and the core is dark (rim 0.82 vs core 0.03)
+       the bake: 256x256 x2 atlases, 16 frames, 2060 ms in node - the page never pays it: shipped
+  ok   the page loads the atlas baked, never bakes it (dust_atlas.js sig 80d143dda1e10bf8 = this bake 80d143dda1e10bf8; re-run tools/dust_atlas_bake.js after a sixWay change)
+  ok   no hard circle: the baked body still covers 0.90 at the quad edge, so the shader soft-caps the puff depth (1.6) and fades depth and alpha from 0.45 r
+  ok   a crash-dense puff (centre depth 6) is never a flat disc: alpha 0.81 at the centre, 0.03 at 0.8 r
+  ok   the build loads the atlas table before dust.js
+  ok   the cloud shades itself: the puff behind another from the sun gets 69 % of the sun, the front one 100 %
+  ok   the draw's sync with the shadow, a full gamer pool (256 puffs): median 1.13 ms (node)
+6. the cost
+       the simulation a frame over a 60 s take-off: median 30 us, p99 1057 us
+  FAIL p99 under 1 ms a frame (node, this machine)
+56 checks, 5.6 s
+GATE DUST: FAIL (1 of 56)
+(exit code 1)
+=== SNOWMUDFX ===
+(1 s)
+GATE SNOWMUDFX: PASS
+=== MUDCOAT ===
+(9 s)
+GATE MUDCOAT: PASS
+=== MUDDEPOSIT ===
+CUB: grid 137x90x37 (10579 airframe cells) 214 ms, 20 s run 519 ms; thrown 6574, hits 1567, coat 0.105
+C172: grid 141x104x42 (11907 airframe cells) 242 ms, 20 s run 454 ms; thrown 4685, hits 3910, coat 0.032
+GATE MUDDEPOSIT: PASS
+=== GFXLOOK ===
+(17 ms)
+GATE GFXLOOK: PASS
+
+──────── summary ────────
+PHONEFX   FAIL   123.4 s
+DUST      FAIL     5.6 s
+SNOWMUDFX PASS     0.9 s
+MUDCOAT   PASS     8.7 s
+MUDDEPOSIT PASS    27.1 s
+GFXLOOK   PASS     0.1 s
+total            165.8 s
+wall             123.4 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.
