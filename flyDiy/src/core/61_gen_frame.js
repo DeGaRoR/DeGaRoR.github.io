@@ -4381,7 +4381,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
   // with no battery) bill nothing: they are not fitted.
   const SYS = genSystemsResolve(S);
   let battAt = null;                                // WS-252: the hand-placed battery's billed centre (parts.battAt)
-  const halfOn =(a, b, kg) => { if (kg > 0) { pt(a, 0.5 * kg); pt(b, 0.5 * kg); } };
+  const halfOn = (a, b, kg) => { if (kg > 0) { pt(a, 0.5 * kg); pt(b, 0.5 * kg); } };
   const engPair = (EL >= 0 && ER >= 0) ? [EL, ER] : [F[0].BL, F[0].BR];
   sec('panel');
   spend(SYS.bill.panel.price);
