@@ -3,6 +3,11 @@
 # Settings > Pages > Source to "GitHub Actions".
 # EXCLUDED (checked 2 Dec against index.html, dev.html, sw.js and src/: no served file loads them; bugReports appears
 # only in a code comment): flyDiy/reports (test evidence), flyDiy/screenshots, flyDiy/bugReports, flyDiy/tools/perf.
+# TIER 1 (8 Dec 2026, flydiy-notes/PAGES-SIZE-STUDY-2026-12-08.md; ~1.31 GB raw): files no shipped html/js/json/css/
+# svg/txt/xml names (checked on all 5,493 text files of master f3b86e723): ecurieDeLegende/NOSYNC (originals),
+# ContribuerVoler/versionsOld, processor/oldVersions, XBC/archive, every .blend/.blend1/.psd/.xcf/.odt/.docx/.zip
+# (sources and office files), Recycle2's two *upscayl* PNGs, flyDiy/assets/jodel_structure/*.obj (raw models).
+# Exclusions only: git keeps every file; take a line out to serve it again.
 name: pages
 on:
   push:
@@ -34,10 +39,26 @@ jobs:
             !/flyDiy/screenshots/
             !/flyDiy/bugReports/
             !/flyDiy/tools/perf/
+            !/ecurieDeLegende/NOSYNC/
+            !/ContribuerVoler/versionsOld/
+            !/processor/oldVersions/
+            !/XBC/archive/
+            !*.blend
+            !*.blend1
+            !*.psd
+            !*.xcf
+            !*.odt
+            !*.docx
+            !*.zip
+            !/Recycle2/*upscayl*
+            !/flyDiy/assets/jodel_structure/*.obj
       - name: Drop the folders no page serves
         run: |
           rm -rf .git .github .claude
           rm -rf flyDiy/reports flyDiy/screenshots flyDiy/bugReports flyDiy/tools/perf
+          rm -rf ecurieDeLegende/NOSYNC ContribuerVoler/versionsOld processor/oldVersions XBC/archive
+          find . -type f \( -iname '*.blend' -o -iname '*.blend1' -o -iname '*.psd' -o -iname '*.xcf' -o -iname '*.odt' -o -iname '*.docx' -o -iname '*.zip' \) -delete
+          rm -f Recycle2/*upscayl* flyDiy/assets/jodel_structure/*.obj
           du -sh .
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
