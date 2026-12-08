@@ -49,6 +49,9 @@ const GROUND_V2 = (() => {
     const V4 = (x, y, z, w) => new THREE.Vector4(x, y, z, w);
     return {
       uV2Col: { value: Array.from({ length: NCODE }, () => V4(0.2, 0.2, 0.2, -1)) },
+      // S0.1 (the user 8 Dec: "S0 turns a lot of the green into brown"): the code's FAR colour - its far sets as the splat's
+      // far tier draws them (rgb; w unused), crossed from uV2Col over the splat's detail band (uSDist.x .. y)
+      uV2Far: { value: Array.from({ length: NCODE }, () => V4(0.2, 0.2, 0.2, 0)) },
       uV2Set: { value: Array.from({ length: NCODE }, () => V4(1, 0.2, 0, 0)) },
       // x the mip bias over the splat's (1 = the 256 px level), y the grain's strength, z / w the tile's span in pixels
       // where the grain fades in (none under z, whole from w), so a tile of a few pixels costs no fetch
@@ -59,15 +62,24 @@ const GROUND_V2 = (() => {
 
   // THE COLOUR TABLE: the splat's recipe through its own grading (gradedMean - the same numbers meanAt hands the grass
   // field), one row per shader slot (the bank's row 17 in slot 1, as splat_ground push() does)
-  const fill = (U, R, LIB, gradedMean, SETS, BANK, BANK_SLOT) => {
+  // S0.1: a code's colour is no longer its FIRST set alone. The splat draws the A | B pair by the fields' mask (28b mixK)
+  // when its near blend has more than one set (uSNearN; the 'lean' ground row has one), and its far tier draws the FAR
+  // sets (uSFarN the same) - the moor's (7) mud is green grassRock in the far, the lush (15), the scrub's (14) and the
+  // forest edge's (16) the same. shareOf(m, far) is the B set's mean share under the mask (splat_ground: mixK averaged
+  // over a grid, cached per mix row), so the table is the pair's area mean.
+  const fill = (U, R, LIB, gradedMean, SETS, BANK, BANK_SLOT, shareOf) => {
     if (!U.uV2Col) return;
     const meanOf = k => (SETS.find(s => s.key === k) || {}).mean || [0.2, 0.2, 0.2];
+    const nearN = U.uSNearN ? U.uSNearN.value : 3, farN = U.uSFarN ? U.uSFarN.value : 3;
+    const pair = (a, b, n, m, far) => { const ca = gradedMean(a); if (!b || n < 1.5 || !shareOf) return ca;
+      const cb = gradedMean(b), s = shareOf(m, far); return [ca[0] + (cb[0] - ca[0]) * s, ca[1] + (cb[1] - ca[1]) * s, ca[2] + (cb[2] - ca[2]) * s]; };
     for (let i = 0; i < NCODE; i++) {
-      const m = R.codes[i === BANK_SLOT ? BANK : i], C = U.uV2Col.value[i], S = U.uV2Set.value[i];
+      const m = R.codes[i === BANK_SLOT ? BANK : i], C = U.uV2Col.value[i], S = U.uV2Set.value[i], FC = U.uV2Far ? U.uV2Far.value[i] : null;
       const k = m && m.tex && m.tex[0];
-      if (!k) { C.set(0.2, 0.2, 0.2, -1); S.set(1, 0.2, 0, 0); continue; }
-      const c = gradedMean(k);
+      if (!k) { C.set(0.2, 0.2, 0.2, -1); S.set(1, 0.2, 0, 0); if (FC) FC.set(0.2, 0.2, 0.2, 0); continue; }
+      const c = pair(k, m.tex[1], nearN, m, false);
       C.set(c[0], c[1], c[2], LIB.indexOf(k));
+      if (FC) { const f = m.far && m.far[0] ? pair(m.far[0], m.far[1], farN, m, true) : c; FC.set(f[0], f[1], f[2], 0); }
       S.set(Math.max(0.01, (m.scale && m.scale[0]) || 1), Math.max(1e-3, lumOf(meanOf(k))), m.orient === 'sea' ? 1 : 0, 0);
     }
     U.uV2On.value = R.on ? 1 : 0;
@@ -82,8 +94,10 @@ const GROUND_V2 = (() => {
   uniform float uSplatOn, uV2On;
   uniform vec4 uSSplit, uSSplit2, uSDist, uSDist2, uSHex, uSFilt, uSCon, uSBank, uSBank2;
   uniform vec2 uSSeam;
-  uniform vec4 uV2Col[${NCODE}], uV2Set[${NCODE}];
+  uniform vec4 uV2Col[${NCODE}], uV2Set[${NCODE}], uV2Far[${NCODE}];
   uniform vec4 uV2K;
+  float gV2fb = 0.0;   // S0.1: the near -> far crossing at this pixel (the splat's detail band, uSDist.x .. y)
+  vec3 v2C(int i){ return mix(uV2Col[i].rgb, uV2Far[i].rgb, gV2fb); }
   // (the splat's outputs the hook's normal / roughness splices would read: a v2 program has none of those splices)
   // THE FOUR SLOTS of the 2 x 2 kernel (code, weight), in registers: no array written at a computed index
   int gV2k0 = -1, gV2k1 = -1, gV2k2 = -1, gV2k3 = -1;
@@ -99,9 +113,9 @@ const GROUND_V2 = (() => {
   // a slot's colour: the derived codes (6 -> 12 cliff by slope, 8 -> 13 old forest and 7 -> 14 dense scrub by canopy)
   // blended by their splits, the bank's share (non-mineral codes only: scree and rock keep theirs) given to slot 1's row
   vec3 v2ColOf(int c, float sC, float sO, float sD, float bank){
-    vec3 a = uV2Col[c].rgb;
-    if (c == 6) a = mix(a, uV2Col[12].rgb, sC); else if (c == 8) a = mix(a, uV2Col[13].rgb, sO); else if (c == 7) a = mix(a, uV2Col[14].rgb, sD);
-    if (c != 5 && c != 6) a = mix(a, uV2Col[1].rgb, bank);
+    vec3 a = v2C(c);
+    if (c == 6) a = mix(a, v2C(12), sC); else if (c == 8) a = mix(a, v2C(13), sO); else if (c == 7) a = mix(a, v2C(14), sD);
+    if (c != 5 && c != 6) a = mix(a, v2C(1), bank);
     return a;
   }
   int v2DomOf(int c, float sC, float sO, float sD, float bank){
@@ -182,7 +196,9 @@ const GROUND_V2 = (() => {
       bank = bankZ * smoothstep(uSBank.y - uSBank2.x, uSBank.z + uSBank2.x, sj);
       bankM = bankZ * smoothstep(uSBank.y - 4.0 - uSBank2.x, uSBank.y + 4.0, sj);
     }
-    // THE PLAIN COLOUR: the slots' table colours by their weights; THE DOMINANT slot's set wears the grain
+    // THE PLAIN COLOUR: the slots' table colours by their weights (near -> far across the detail band); THE DOMINANT slot's set wears the grain
+    float d = distance(vWPi, cameraPosition);
+    gV2fb = smoothstep(uSDist.x, max(uSDist.y, uSDist.x + 1.0), d);
     vec3 col = vec3(0.0); float wt = 0.0, wd = -1.0; int dom = -1;
     if (gV2k0 >= 0) { col += v2ColOf(gV2k0, sC, sO, sD, bank) * gV2w0; wt += gV2w0; if (gV2w0 > wd) { wd = gV2w0; dom = gV2k0; } }
     if (gV2k1 >= 0) { col += v2ColOf(gV2k1, sC, sO, sD, bank) * gV2w1; wt += gV2w1; if (gV2w1 > wd) { wd = gV2w1; dom = gV2k1; } }
@@ -190,7 +206,6 @@ const GROUND_V2 = (() => {
     if (gV2k3 >= 0) { col += v2ColOf(gV2k3, sC, sO, sD, bank) * gV2w3; wt += gV2w3; if (gV2w3 > wd) { wd = gV2w3; dom = gV2k3; } }
     if (wt < 1e-4) return macro;
     col /= wt; wd /= wt;
-    float d = distance(vWPi, cameraPosition);
     float rel = 1.0;
     if (dom >= 0 && uSplatOn > 0.5) {
       int dc = v2DomOf(dom, sC, sO, sD, bank);
