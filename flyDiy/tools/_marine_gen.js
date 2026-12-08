@@ -421,7 +421,7 @@ function wearRound(bag, v0, cx, cz, yLo, yHi, rnd, o) {
     const ang = Math.atan2(z, x) + ph, s = st[((Math.floor((ang / 6.283 + 2) * S)) % S + S) % S];
     const ty = clamp((y - yLo) / Math.max(1e-3, yHi - yLo), 0, 1);
     k *= 1 - (1 - s) * (0.35 + 0.65 * ty);                                    // a streak, strongest at the top where it starts
-    if (opt.rub) { const d = (x * opt.rub[0] + z * opt.rub[1]) / L; if (d > 0.35) k *= 1 - 0.38 * (d - 0.35) / 0.65; }
+    if (opt.rub) { const d = (x * opt.rub[0] + z * opt.rub[1]) / L; if (d > 0.2) k *= 1 - (opt.rubK || 0.38) * (d - 0.2) / 0.8; }
     k *= (opt.kLo || 0.55) + (1 - (opt.kLo || 0.55)) * Math.min(1, ty / (opt.weed || 0.35));   // the weed and the grime low
     a[i] *= k;
   }
@@ -433,20 +433,18 @@ function wearRound(bag, v0, cx, cz, yLo, yHi, rnd, o) {
 // [ox, oz]; yTop: where its eye is; h: the drop it may fill; yd the deck. r is kept for the callers' spacing.
 function fender(bags, x, z, o, yTop, h, r, rnd, yd) {
   const R = clamp(h * 0.35, 0.15, 0.22), cx = x + o[0] * R, cz = z + o[1] * R, B = bags.buoy, v0 = B.verts;
-  const yc = yTop - 0.05 - R, prof = [], NR = 6;   // (the cost: 8 round, 6 up - the band and the shading carry the round)
-  for (let j = 0; j <= NR; j++) {
-    const ph = -Math.PI / 2 + Math.PI * j / NR;
-    if (j === NR / 2) { prof.push([-0.08 * R, Math.cos(-0.1) * R], [-0.07 * R, 1.04 * R], [0.07 * R, 1.04 * R], [0.08 * R, Math.cos(0.1) * R]); continue; }
-    prof.push([R * Math.sin(ph), R * Math.cos(ph)]);
-  }
-  lathe(B, cx, cz, yc, prof, 8, { u0: rnd() * 2 });
+  const yc = yTop - 0.05 - R, prof = [];   // (the cost: 12 round, rows every 30 deg and the raised belt at the waist -
+  // a rounder outline than 8 round x 6 up for the same triangles; the smooth normals carry the rest)
+  for (const d of [-90, -60, -30]) prof.push([R * Math.sin(d * Math.PI / 180), R * Math.cos(d * Math.PI / 180)]);
+  prof.push([-0.07 * R, 1.035 * R], [0.07 * R, 1.035 * R]);
+  for (const d of [30, 60, 90]) prof.push([R * Math.sin(d * Math.PI / 180), R * Math.cos(d * Math.PI / 180)]);
+  lathe(B, cx, cz, yc, prof, 12, { u0: rnd() * 2 });
   lathe(B, cx, cz, yc + R * 0.97, [[0, 0.34 * R], [0.06, 0.24 * R]], 6, { capTop: true });   // the eye tube
-  wearRound(B, v0, cx, cz, yc - R, yc + R, rnd, { rub: [-o[0], -o[1]], kLo: 0.5, weed: 0.35 });
+  wearRound(B, v0, cx, cz, yc - R, yc + R, rnd, { rub: [-o[0], -o[1]], rubK: 0.55, kLo: 0.42, weed: 0.45 });
   // the line: out of the eye, up and over the deck's edge, flat on the boards to where it is made fast (no loop drawn:
   // Perf Lead 8 Dec - the thin parts go first, a loop is not seen past a few metres)
   const deck = yd === undefined ? yTop + 0.02 : yd, ex = x - o[0] * 0.03, ez = z - o[1] * 0.03, er = 0, ty = yc + R * 0.97 + 0.06;
   beam(bags.beam, [cx, ty + er, cz], [ex, deck + 0.012, ez], 0.01, 0.01, [0, 1, 0], 0, {});
-  beam(bags.beam, [ex, deck + 0.012, ez], [ex - o[0] * 0.22, deck + 0.01, ez - o[1] * 0.22], 0.01, 0.008, [0, 1, 0], 0, {});
   hitRod('fender', [cx, yc - R, cz], [cx, ty + er, cz], R);
 }
 // A FLOAT BUOY next to them: a round mooring buoy riding a third in the water - a moulded band round its middle, a
@@ -480,7 +478,8 @@ function rope(bag, a, b, sag, n) {
 function guidePile(bags, x, z, bed, top, r, wy, tide, rnd, lod) {
   const B = bags.body, v0 = B.verts, hw = wy + tide;
   const rows = lod >= 1 ? [bed, top - 0.1] : [bed, wy - 0.4, wy + 0.25, Math.min(hw, top - 1.2), top - 0.9, top - 0.1];
-  const prof = rows.filter((v, i) => i === 0 || v > rows[i - 1] + 0.05).map(v => [v - bed, r]);
+  const crust = v => lod < 1 && v > wy - 0.45 && v < wy + 0.3;   // the barnacles: proud of the pile and rough (ribbed)
+  const prof = rows.filter((v, i) => i === 0 || v > rows[i - 1] + 0.05).map(v => crust(v) ? [v - bed, r * 1.05, 0.06] : [v - bed, r]);
   prof.push([top - 0.04 - bed, r * 0.9]);
   lathe(B, x, z, bed, prof, lod >= 1 ? 6 : 12, { u0: rnd() * 3, capTop: true });
   if (lod < 1) {
@@ -1265,9 +1264,9 @@ function applyFinish(P, F) {
   }
   // (WS-190) the fenders and buoys: the salt cloud and a light grime of their own (they ride with the float: no tide mark)
   if (PRO_KINDS.indexOf(Math.round(+P.kind)) >= 0 && !PRO_OFF(P) && M.buoy) {
-    HG.cloudWeather(M.buoy, 0.45, 0);
+    HG.cloudWeather(M.buoy, 0.75, 0);
     const ud = M.buoy.userData && M.buoy.userData.dirt;
-    if (ud) { ud.uDirtGain.value = 0.45; ud.uAgeDesat.value = 0.35; ud.uAgeDark.value = 0.2; ud.uDirtOwn.value.setHex(0x3c4a3a); ud.uWander.value = 0; }
+    if (ud) { ud.uDirtGain.value = 0.8; ud.uAgeDesat.value = 0.45; ud.uAgeDark.value = 0.3; ud.uDirtOwn.value.setHex(0x3c4a3a); ud.uWander.value = 0; }
   }
 }
 
