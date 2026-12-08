@@ -14,3 +14,4 @@ out: claude/ci-results-pilot-ws175-c (claude/ci-results/<id> cannot be pushed: c
 cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=$(($(nproc)-1)) --only=MISSIONS,SKISARDENT,JOINPARITY,ARCHETYPES
 batch exit: 1 03:15:17
 end: 2026-12-08T03:15:17Z
+note: summary.txt rewritten 05:05:25 under A0's verdict rule (PASS/FAIL only from the gate's own GATE line; cut/throw/missing = NO VERDICT); run.log unchanged.

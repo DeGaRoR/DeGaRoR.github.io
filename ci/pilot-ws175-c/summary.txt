@@ -1,4 +1,5 @@
-TOUR FAIL FAIL 5 the user's Cub: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
+TOUR FAIL (GATE TOUR: FAIL (3); GATE TOUR: FAIL (4); GATE TOUR: FAIL (1); GATE TOUR: FAIL (1))
+    FAIL 5 the user's Cub: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
     FAIL 5 the user's Cub HOME > w3: stopped at its To with no fault  (ground-loop: the nose 48.7 deg off the take-off run at 5 m/s; off-strip: the take-off roll left HOME's box)
     FAIL 5 the user's Cub: the tour is complete, back at HOME  (1 of 6 legs)
     FAIL 5 the Cessna 172 (F-HCSN): the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
@@ -8,7 +9,8 @@ TOUR FAIL FAIL 5 the user's Cub: the game's flight - the game's day and the page
     FAIL 5 the float Cessna: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":null})
     FAIL 6 the user's Cub HOME > nv_strip: lands at East Point and stops on it, no fault  (ground-loop: the nose 48.7 deg off the take-off run at 5 m/s; off-strip: the take-off roll left HOME's box)
 GLIDE PASS
-SKIS FAIL FAIL builds/cub_2026-09-20_corrected.json: def 67eaf6303c49, sheet 92c4c3242a44, 300 steps 4ca749961afd (base 67eaf6303c49 / 59b09f2c0aa5 / 4ca749961afd)
+SKIS FAIL (GATE SKIS: FAIL (8))
+    FAIL builds/cub_2026-09-20_corrected.json: def 67eaf6303c49, sheet 92c4c3242a44, 300 steps 4ca749961afd (base 67eaf6303c49 / 59b09f2c0aa5 / 4ca749961afd)
     FAIL builds/jodel_2026-09-20_corrected.json: def 9ea24a29c4b0, sheet c9f7b25e9ea7, 300 steps d2c30578b0e1 (base 9ea24a29c4b0 / 37f36395234d / d2c30578b0e1)
     FAIL tools/fixtures/test_copies/cessnaMetal (1).json: def 7d6cae2bf46c, sheet fba08e64edf5, 300 steps f3042235f18a (base 7d6cae2bf46c / 2b3249393954 / f3042235f18a)
     FAIL bugReports/cessnaFloatsWOrks.json: def 6a39238b168c, sheet a023941c176e, 300 steps 3aba2179f974 (base 6a39238b168c / a65d67f2d735 / 3aba2179f974)
@@ -17,22 +19,25 @@ SKIS FAIL FAIL builds/cub_2026-09-20_corrected.json: def 67eaf6303c49, sheet 92c
     FAIL builds/candidates/carbon_cub_ss.json: def 951fb723ce84, sheet 924834f2cdda, 300 steps fb7e5546378d (base 951fb723ce84 / fefa127c3fb7 / fb7e5546378d)
     FAIL the Carbon Cub on its drawn skis lifts off in null m (25.0 s)
 SKISFLY PASS
-DMGTYRE FAIL FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+DMGTYRE FAIL (GATE DMGTYRE: FAIL (5))
+    FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
     FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
     FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.779, 0.80-1.10; the kinematic bicycle 11.6 m)
     FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
     FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 51.3 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
-DESIGNCHECK FAIL FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
-    DESIGNCHECK: 31/32 ok, 1 FAIL
+DESIGNCHECK FAIL (GATE DESIGNCHECK: FAIL)
+    FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
 MISSIONS PASS
-SKISARDENT FAIL FAIL PACKED, TAKE-OFF: off in 32 m (162 m left), no damage
+SKISARDENT FAIL (GATE SKISARDENT: FAIL (2))
+    FAIL PACKED, TAKE-OFF: off in 32 m (162 m left), no damage
     FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 5213 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
-JOINPARITY FAIL (the load chain's files changed since the capture of 2026-11-22T03:04:10.072Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+JOINPARITY FAIL (GATE JOINPARITY: 4 FAIL)
     FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.613/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484924056771908 vs 8.477218907026227
     FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
     FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
     FAIL no tool flies a validated build raw: _beta_check.js, _garagetaps_check.js, _muddeposit_check.js, _precise_check.js, _qscut_check.js, _tutorlock_check.js, _unify_check.js, large_hangar_shot.js, large_hangar_store_shot.js
-ARCHETYPES FAIL FAIL   Chinook-alike: the circuit completes — rejected-takeoff
+ARCHETYPES FAIL (GATE ARCHETYPES: FAIL (1); GATE ARCHETYPES: FAIL (3); GATE ARCHETYPES: FAIL (1))
+    FAIL   Chinook-alike: the circuit completes — rejected-takeoff
     FAIL   Caravan-alike: the circuit completes — null
     FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
     FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
