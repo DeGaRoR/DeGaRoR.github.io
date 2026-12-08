@@ -1,0 +1,9 @@
+job pod-datum-base
+ref 3443800fa -> 3443800fa603ba0c474279a6b0924e34742ea17c
+start 2026-12-08T05:50:36Z
+nproc 4
+build 1
+cwd /workspace/wt-job-pod-datum-base
+cmd:
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=3 --only=POD,CAGEFIT
+end 2026-12-08T05:53:48Z

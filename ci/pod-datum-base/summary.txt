@@ -1,0 +1,4 @@
+CAGEFIT PASS
+POD FAIL | FAIL c172: pod off, the whole def is the base's bytes (b2794a26:176515)
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-08T05:53:48Z
