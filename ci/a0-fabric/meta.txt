@@ -1,0 +1,2 @@
+note: 2 steps as sent (the ';' made them independent): step 1 the batch tip 3a8028fde, no build; step 2 the proof tip 102b20f1b in ../wt-fp, built by run_gates (nothing committed).
+out: claude/ci-results-a0-fabric (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

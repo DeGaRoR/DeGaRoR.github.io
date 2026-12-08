@@ -1,0 +1,1 @@
+QUEUED, NOT RUN YET (21:35Z): moved to run NEXT, right after reds-derived-9b (running since 20:59Z, ~2 h, 5 of 11 jobs done). Not run alongside it: 4 vCPU and DERIVED's ~1470 s shards sit near the 1800 s gate timeout, so a parallel run could cut them. Results will land on this branch.
