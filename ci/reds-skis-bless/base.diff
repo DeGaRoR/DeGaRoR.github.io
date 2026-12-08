@@ -1,0 +1,61 @@
+diff --git a/../base_old.json b/tools/fixtures/skis/base.json
+index 7d7ce9de9..5e000e6a8 100644
+--- a/../base_old.json
++++ b/tools/fixtures/skis/base.json
+@@ -5,49 +5,49 @@
+  "builds": {
+   "builds/cub_2026-09-20_corrected.json": {
+    "def": "67eaf6303c49",
+-   "sh": "59b09f2c0aa5",
++   "sh": "92c4c3242a44",
+    "sim": "4ca749961afd",
+    "nodes": 97,
+    "ski": false
+   },
+   "builds/jodel_2026-09-20_corrected.json": {
+    "def": "9ea24a29c4b0",
+-   "sh": "37f36395234d",
++   "sh": "c9f7b25e9ea7",
+    "sim": "d2c30578b0e1",
+    "nodes": 115,
+    "ski": false
+   },
+   "tools/fixtures/test_copies/cessnaMetal (1).json": {
+    "def": "7d6cae2bf46c",
+-   "sh": "2b3249393954",
++   "sh": "fba08e64edf5",
+    "sim": "f3042235f18a",
+    "nodes": 107,
+    "ski": false
+   },
+   "bugReports/cessnaFloatsWOrks.json": {
+    "def": "6a39238b168c",
+-   "sh": "a65d67f2d735",
++   "sh": "a023941c176e",
+    "sim": "3aba2179f974",
+    "nodes": 134,
+    "ski": false
+   },
+   "tools/fixtures/build_v7_ultralight_2026-09-05.json": {
+    "def": "2c9a9cf687e9",
+-   "sh": "db5251618e8e",
++   "sh": "388c961209c3",
+    "sim": "d3aee65b3f44",
+    "nodes": 123,
+    "ski": false
+   },
+   "tools/fixtures/test_copies/superpetrel_V4_1.json": {
+    "def": "cfddbed63fbe",
+-   "sh": "6e204343f411",
++   "sh": "fe6f8dbfe57b",
+    "sim": "ade57a89db88",
+    "nodes": 184,
+    "ski": false
+   },
+   "builds/candidates/carbon_cub_ss.json": {
+    "def": "951fb723ce84",
+-   "sh": "fefa127c3fb7",
++   "sh": "924834f2cdda",
+    "sim": "fb7e5546378d",
+    "nodes": 95,
+    "ski": false

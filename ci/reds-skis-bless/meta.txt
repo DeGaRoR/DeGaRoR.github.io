@@ -1,0 +1,10 @@
+job: reds-skis-bless
+ref: 491c8afa10427b5cc5af8b45f042546033a312a6
+sha: 491c8afa10427b5cc5af8b45f042546033a312a6
+start: 2026-12-08T07:04:29Z
+nproc: 4
+node: v22.23.5
+cmd: cd flyDiy && cp tools/fixtures/skis/base.json ../base_old.json && node tools/_skis_check.js --bless > /dev/null 2>&1; mkdir -p ../ci/reds-skis-bless && cp tools/fixtures/skis/base.json ../ci/reds-skis-bless/base.json && (git diff --no-index ../base_old.json tools/fixtures/skis/base.json > ../ci/reds-skis-bless/base.diff || true) && node tools/_skis_check.js 2>&1 | tail -40
+exit: 0
+end: 2026-12-08T07:07:29Z
+out: claude/ci-results-reds-skis-bless (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
