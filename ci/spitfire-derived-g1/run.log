@@ -147,3 +147,16 @@ wall             677.7 s  (jobs 2)
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-08T19:37:55Z
+===== CMD 7/9 2026-12-08T19:37:57Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=GEAR
+=== GEAR ===
+3 leg families, 18 declared bags, 35654 triangles measured
+  tundra 31": lugs 1.55 % R proud, 4064 tris (standard 4400, smooth tundra 2464)
+GATE GEAR: PASS
+
+──────── summary ────────
+GEAR      PASS     1.0 s
+total              1.0 s
+wall               1.0 s  (jobs 2)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-08T19:37:58Z
