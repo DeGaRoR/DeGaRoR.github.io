@@ -4516,9 +4516,53 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       renderer.readRenderTargetPixels(rt, 0, 0, N, N, px);
       return sheetStat(px, N);
     }
+    // FREEZE C (Perf Lead 8 Dec, the V8 profile of a live first visit, ~147 s): the async read of the WHOLE N x N sheet spent
+    // 349 ms in getBufferSubData and 45 ms in sheetStat, in one frame. The sheet is now REDUCED ON THE GPU first: a pass over
+    // a SHEET_RED x SHEET_RED float target, each texel the exact count of its K x K block's drawn texels (alpha byte >= 128)
+    // and the exact sum of their r + g + b bytes (an sRGB sheet re-encoded to its stored bytes). The sums are whole numbers a
+    // float holds exactly, so { cover, mean } are sheetStat's own to the texel - the same EMPTY / BLACK verdict (GATE
+    // IMPHOLD's floors), read back as 64 KB instead of 4 MB. No float colour buffer (or an N the grid does not divide): the
+    // whole sheet as before
+    const SHEET_RED = 64;
+    let SHEET_RT = null, SHEET_Q = null;
+    const sheetRedOk = N => N % SHEET_RED === 0 && N / SHEET_RED <= 32 && !!(renderer.extensions && renderer.extensions.has && renderer.extensions.has('EXT_color_buffer_float'));
     function sheetCheckAsync(rt, N) {
-      const px = new Uint8Array(N * N * 4);
-      return Promise.resolve(renderer.readRenderTargetPixelsAsync(rt, 0, 0, N, N, px)).then(() => sheetStat(px, N));
+      if (!sheetRedOk(N)) {
+        const px = new Uint8Array(N * N * 4);
+        return Promise.resolve(renderer.readRenderTargetPixelsAsync(rt, 0, 0, N, N, px)).then(() => sheetStat(px, N));
+      }
+      const R = SHEET_RED;
+      if (!SHEET_RT) {
+        SHEET_RT = new THREE.WebGLRenderTarget(R, R, { type: THREE.FloatType, format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter,
+                                                      depthBuffer: false, generateMipmaps: false });
+        const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), MATLIB.make(THREE, 'shader', { uniforms: { uSrc: { value: null }, uK: { value: 1 }, uSrgb: { value: 1 } },
+          vertexShader: 'void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }',
+          fragmentShader: ['precision highp float;', 'uniform highp sampler2D uSrc;', 'uniform int uK;', 'uniform float uSrgb;',
+            'vec3 encS(vec3 c) { return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(vec3(0.0031308), c)); }',
+            'void main() {', '  ivec2 o = ivec2(gl_FragCoord.xy) * uK; float n = 0.0, s = 0.0;',
+            '  for (int j = 0; j < 32; j++) { if (j >= uK) break; for (int i = 0; i < 32; i++) { if (i >= uK) break;',
+            '    vec4 c = texelFetch(uSrc, o + ivec2(i, j), 0);',
+            '    if (floor(c.a * 255.0 + 0.5) < 128.0) continue;',
+            '    vec3 b = floor(clamp(uSrgb > 0.5 ? encS(c.rgb) : c.rgb, 0.0, 1.0) * 255.0 + 0.5);',
+            '    n += 1.0; s += b.r + b.g + b.b; } }',
+            '  gl_FragColor = vec4(n, s, 0.0, 1.0);', '}'].join('\n'),
+          depthTest: false, depthWrite: false, toneMapped: false, blending: THREE.NoBlending }, 'forest / impostor bake / sheet statistics (reduce)'));
+        q.frustumCulled = false; const sc = new THREE.Scene(); sc.add(q);
+        SHEET_Q = { q, sc, cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1) };
+      }
+      const U = SHEET_Q.q.material.uniforms;
+      U.uSrc.value = rt.texture; U.uK.value = N / R; U.uSrgb.value = rt.texture.colorSpace === THREE.SRGBColorSpace ? 1 : 0;
+      const pRT = renderer.getRenderTarget(), pVP = renderer.getViewport(new THREE.Vector4()), pST = renderer.getScissorTest();
+      renderer.setRenderTarget(SHEET_RT); renderer.setScissorTest(false); renderer.setViewport(0, 0, R, R);
+      renderer.render(SHEET_Q.sc, SHEET_Q.cam);
+      renderer.setRenderTarget(pRT); renderer.setViewport(pVP); renderer.setScissorTest(pST);
+      const px = new Float32Array(R * R * 4);   // queued here, in the command stream: the next sheet into the shared target is not read
+      return Promise.resolve(renderer.readRenderTargetPixelsAsync(SHEET_RT, 0, 0, R, R, px)).then(() => sheetRedStat(px, R, N));
+    }
+    function sheetRedStat(px, R, N) {
+      let n = 0, sum = 0;
+      for (let i = 0; i < R * R; i++) { n += px[i * 4]; sum += px[i * 4 + 1]; }
+      return { cover: n / (N * N), mean: n ? sum / n / 3 : 0 };
     }
     function sheetStat(px, N) {
       let n = 0, sum = 0;
@@ -6547,6 +6591,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         SHAPE.real = !!real;
         biomePools.clear();
         if (real) {
+          // FREEZE C (Perf Lead 8 Dec): the layers this pool will take, ONE grow up front - not a grow (a copy of every layer so
+          // far, 30 ms in the first visit's freeze) every few sheets while the world loads
+          if (canBake) { let want = IMPA.used; for (const H of real) want += H.series.length; IMPA.grow(want); }
           for (const H of real) {
             H.series.forEach((S, si) => {
               for (const R of S.ladder) for (const q of R.parts) { chunkBounds(q.geo, CH); SHAPE.kit.push(q.mat, q.depth); }
