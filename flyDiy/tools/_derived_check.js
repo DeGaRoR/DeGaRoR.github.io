@@ -59,6 +59,7 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
 (async () => {
   const { openPage } = require('./_page_node.js');
   let bad = 0, walks = 0, saved = 0, withReads = 0, stands = 0, overs = 0, sameCode = 0, P = null, W = null, D = null, U = null, CH = null, run = null;
+  const RAFQ = [];   // the page's animation frames, held (boot below) and run only inside load()'s wait
   const boot = async file => {
     if (P) { try { P.close(); } catch (e) {} }
     P = await openPage({ quiet: true, storage: { 'flydiy.wip': fs.readFileSync(path.join(ROOT, file), 'utf8') }, query: 'fleet=0' });
@@ -66,18 +67,29 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
     await P.until(() => W.BOOT && W.BOOT.state === 'gone', 600000);
     await P.until(() => !!W.CAGE_UI, 60000);
     await P.until(() => false, 6000);
-    W.requestAnimationFrame = () => 0;
+    // (REDS 8 Dec, LOAD-WAIT 76b1fd236 of 2 Dec: the garage's openListed now runs its loadSpec inside waitOn's go() - two
+    //  animation frames, then a timeout - and this gate DROPPED every frame here (() => 0), so from then on no aeroplane
+    //  after the first was loaded in the page: each read "not loaded in the page (the spec on the stand did not change)" and
+    //  was booted afresh - 41 boots, past the runner's 1800 s on every --only run since (no verdict). The frames are now
+    //  QUEUED, never run on their own: load() below runs the ones a load queues, and only while it waits; the drawing loop
+    //  stays off as before. No row, no comparison, no tolerance changed.)
+    RAFQ.length = 0; W.requestAnimationFrame = f => { RAFQ.push(f); return RAFQ.length; };
     U = W.CAGE_UI; CH = W.CAGE_CHAIN;
     // THE CALLS, COUNTED (the gate's own wrap; the call sites read window.CAGE_CHAIN.over / .derived when they call):
     // an aeroplane on which neither is called builds by the same code in both modes - nothing to compare there
     run('(() => { const C = window.CAGE_CHAIN, N = window.__DCN = { over: 0, derived: 0 }; if (C && C.over && !C.over.__n) { const o0 = C.over, d0 = C.derived; C.over = function (P, o) { N.over++; return o0(P, o); }; C.over.__n = 1; C.derived = function (P, n, f) { N.derived++; return d0(P, n, f); }; } return 1; })()');
   };
   const load = async p => {
-    W.__DC = 'pending';
+    W.__DC = 'pending'; RAFQ.length = 0;   // (the frames held since the last load - the drawing loop's among them - dropped, as before)
     const s0 = run('JSON.stringify(GARAGE_SPEC.get())');
     run('(() => { const p = ' + JSON.stringify({ file: p.file, n: p.n, name: p.name }) + '; try { Promise.resolve(GARAGE_SPEC.openListed(p)).then(() => { window.__DC = "ok"; }, e => { window.__DC = "err " + (e && e.message); }); } catch (e) { window.__DC = "threw " + e.message; } })()');
     await P.until(() => W.__DC !== 'pending', 600000);
     if (W.__DC !== 'ok') return W.__DC;
+    // the load's own frames (waitOn's go: frame, frame, timeout - LOAD-WAIT), at most 8 rounds, until the stand's spec moves
+    for (let i = 0; i < 8 && run('JSON.stringify(GARAGE_SPEC.get())') === s0; i++) {
+      const q = RAFQ.splice(0); for (const f of q) f(W.performance && W.performance.now ? W.performance.now() : 0);
+      await P.until(() => false, 50);
+    }
     await P.until(() => false, 4000);
     if (U.releaseFlush) U.releaseFlush();
     return run('JSON.stringify(GARAGE_SPEC.get())') !== s0 ? 'ok' : 'the spec on the stand did not change';
