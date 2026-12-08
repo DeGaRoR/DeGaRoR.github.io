@@ -1,0 +1,3 @@
+TAXICLEAR NO VERDICT (no GATE line in log: still running)
+WINCH NO VERDICT (no GATE line in log: still running)
+LIFE NO VERDICT (no GATE line in log: still running)

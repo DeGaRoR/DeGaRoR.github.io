@@ -1,0 +1,8 @@
+job: ws193-master-b
+ref: 4a565ea1d0c77c12343d3707d2240d701447a733
+sha: 4a565ea1d0c77c12343d3707d2240d701447a733
+start: 2026-12-08T15:59:14Z
+nproc: 4
+node: v22.23.5
+cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TAXICLEAR,WINCH,LIFE
+out: claude/ci-results-ws193-master-b (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
