@@ -526,7 +526,7 @@ function makeSim(def, world) {
   const nb = beams.length;
   const DMG = { yields: 0, breaks: 0, work: 0, broken: [], firstBreak: null, firstYield: null,
                 crashed: false, reason: null, at: null, dented: false, propStrike: false, propAt: null, rest: null, restFrom: null, fall: false,
-                sinking: false, sunk: null, wreckAt: null, deep: null, deepAt: null,   // WS-174 (dmgOver)
+                sinking: false, sunk: null, wreckAt: null, deep: null, deepCg: null, deepAt: null,   // WS-174 (dmgOver)
                 gPeak: 0, setMax: 0, orphans: [], members: 0, dents: 0, primary: 0, firstPrimary: null, holed: 0, wires: 0,
                 // DMG-D1a: the groups broken (in order, G1815), the kink floors (G1813), the spruce cracks and their log
                 // [member, stage, t] (G1814), the frames armed (the census GATE DMGMEMBERS reads parked)
@@ -1452,7 +1452,7 @@ function makeSim(def, world) {
     DMG.yields = 0; DMG.breaks = 0; DMG.work = 0; DMG.broken.length = 0; DMG.firstBreak = null; DMG.firstYield = null;
     DMG.crashed = false; DMG.over = false; DMG.reason = null; DMG.at = null; DMG.dented = false; DMG.propStrike = false; DMG.propAt = null; DMG.noseAt = null;
     DMG.rest = null; DMG.restFrom = null; DMG.fall = false;
-    DMG.sinking = false; DMG.sunk = null; DMG.wreckAt = null; DMG.deep = null; DMG.deepAt = null;   // WS-174
+    DMG.sinking = false; DMG.sunk = null; DMG.wreckAt = null; DMG.deep = null; DMG.deepCg = null; DMG.deepAt = null;   // WS-174
     DMG.gPeak = 0; DMG.setMax = 0; DMG.orphans.length = 0; DMG.members = 0; DMG.dents = 0; DMG.primary = 0; DMG.firstPrimary = null; DMG.holed = 0; DMG.wires = 0; gF = 0; cIx = cIy = cIz = 0;
     for (const b of beams) b.yielded = false;
     DMG.wB.fill(0);   // G1802
@@ -1987,13 +1987,18 @@ function makeSim(def, world) {
     if (DMG.over && WB && world && typeof world.waterH === 'function') {
       if (!WB.wreck) { WB.wreck = true; DMG.wreckAt = simT; DMG.deepAt = simT; }
       if (DMG.sunk === null) {
-        let top = -Infinity, cx = 0, cz = 0;
-        for (let i = 0; i < n; i++) { if (p[i*3+1] > top) top = p[i*3+1]; cx += p[i*3] * m[i]; cz += p[i*3+2] * m[i]; }
+        let top = -Infinity, cx = 0, cy = 0, cz = 0;
+        for (let i = 0; i < n; i++) { if (p[i*3+1] > top) top = p[i*3+1]; cx += p[i*3] * m[i]; cy += p[i*3+1] * m[i]; cz += p[i*3+2] * m[i]; }
         const hw = world.waterH(cx / totalM, cz / totalM, simT);
         if (hw > -1e8) {
           const d = hw - top;
           if (DMG.deep === null) DMG.deep = d;
           else if (d > DMG.deep + 0.02) { DMG.deep = d; DMG.deepAt = simT; }
+          // ...AND ITS MASS'S: a wreck goes down one end first - the user's Cub held its tail up at 2.9 m for 22 s while its
+          // CG went down a metre (8 Dec, the WATERDAMP trace) - so a new mark of the CG's depth is going down too
+          const dc = hw - cy / totalM;
+          if (DMG.deepCg === null) DMG.deepCg = dc;
+          else if (dc > DMG.deepCg + 0.02) { DMG.deepCg = dc; DMG.deepAt = simT; }
           if (d > DMG_SUNK) DMG.sunk = simT;
         }
       }
