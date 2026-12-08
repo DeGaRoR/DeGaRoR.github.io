@@ -25,3 +25,4 @@ cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs
 cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PILOTS ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
 cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=SIMWORKER ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
 cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=GEAR ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
+end 2026-12-08T16:27:58Z
