@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-08T17:55:21Z)
+# WORKER-3 status (2026-12-08T17:59:41Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -8,16 +8,17 @@ Alive. This worker cannot message sessions back: this file and the result branch
 fleet-flex-tw
 
 ## Queue, in run order
-1. piers-a-1 - claude/world-piers/ws190-wip (fe47325f3)
-2. pl-wt2-c - claude/perf-world-tasks-2 (66f5930fc)
-3. sl-dress-a - claude/scenerylights-dress-1 (9c3cedcf7)
-4. pilot-master-arch2 - 18489d83b (18489d83b)
-5. pilot-iso-noalign - claude/pilot-iso-noalign (64997c70d), build
-6. pilot-iso-notoe - claude/pilot-iso-notoe (e8ca5fff1), build
-7. pilot-rolltoe-a - claude/pilot-rolltoe (e8b1a617c), build
-8. reds-derived-9b - claude/reds-9b (52d8b7d75)
-9. reds-retire-confirm - master (f3b86e723)
-10. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+1. reds-fin-master - master (f3b86e723)
+2. piers-a-1 - claude/world-piers/ws190-wip (fe47325f3)
+3. pl-wt2-c - claude/perf-world-tasks-2 (66f5930fc)
+4. sl-dress-a - claude/scenerylights-dress-1 (9c3cedcf7)
+5. pilot-master-arch2 - master (f3b86e723)
+6. pilot-iso-noalign - claude/pilot-iso-noalign (64997c70d), build
+7. pilot-iso-notoe - claude/pilot-iso-notoe (e8ca5fff1), build
+8. pilot-rolltoe-a - claude/pilot-rolltoe (e8b1a617c), build
+9. reds-derived-9b - claude/reds-9b (52d8b7d75)
+10. reds-retire-confirm - master (f3b86e723)
+11. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
