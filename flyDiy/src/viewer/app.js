@@ -22742,6 +22742,26 @@
   // `window.innerWidth`, which is what makes that true; and a ResizeObserver
   // drives it, so the render follows the panel's 160 ms fold instead of
   // snapping at the end of it.
+  // WS-243: THE BENCH REPORT DOCKS AT THE TOP OF THE VIEW (bench.js), and the aeroplane is framed in the room left under
+  // it: a VIEW OFFSET (the projection's window - nothing rebuilt, no buffer resized) that shrinks the whole view into the
+  // free band and centres it there, so what was in frame stays in frame. Eased over a few frames, only while the card
+  // opens or closes; 0 clears it (snap: at once, the roll-out). Nothing runs while it stands still.
+  let vtGoal = 0, vtNow = 0, vtRaf = 0;
+  function viewTopApply() {
+    const w = canvas.clientWidth || window.innerWidth, h = canvas.clientHeight || window.innerHeight;
+    const t = Math.max(0, Math.min(vtNow, h * 0.45));
+    if (t < 0.5) { if (camera.view && camera.view.enabled) camera.clearViewOffset(); }
+    else { const s = h / (h - t); camera.setViewOffset(w, h, (w - w * s) / 2, h / 2 - s * (t + (h - t) / 2), w * s, h * s); }
+    if (window.FLYDIY_IDLE) window.FLYDIY_IDLE.wake();
+  }
+  window.GARAGE_VIEW_TOP = (px, snap) => {
+    vtGoal = Math.max(0, +px || 0);
+    if (snap) { if (vtRaf) cancelAnimationFrame(vtRaf); vtRaf = 0; vtNow = vtGoal; viewTopApply(); return; }
+    if (vtRaf) return;
+    const step = () => { vtNow += (vtGoal - vtNow) * 0.22; if (Math.abs(vtGoal - vtNow) < 0.5) vtNow = vtGoal;
+                         viewTopApply(); vtRaf = vtNow !== vtGoal ? requestAnimationFrame(step) : 0; };
+    vtRaf = requestAnimationFrame(step);
+  };
   function resize() {
     if (window.FLYDIY_IDLE) window.FLYDIY_IDLE.wake();   // PHONE-EDIT-PERF: (the phone's divider resizes the canvas, no window resize)
     const w = canvas.clientWidth || window.innerWidth;
@@ -22749,6 +22769,7 @@
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    if (vtNow > 0) viewTopApply();   // WS-243: the report's framing follows the canvas
     // THE PASS SIZES OFF THE DRAWING BUFFER, not off `w`/`h`. On a screen with
     // devicePixelRatio above 1 those two are different numbers, and a target
     // built from the CSS pair would quietly render the whole game at less than

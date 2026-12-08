@@ -149,7 +149,10 @@ function vehIslandSpec(RG, opts) {
       const f = E[L[q]]; if (f === e || f.road === e.road) continue;
       const m = L[q + 1], F = viSegFoot(p, f.pts[m], f.pts[m + 1]);
       // (a runway's end on another runway's pavement - 02/20's north end 13.6 m off 13/31's centreline: the half width)
-      const tol = e.cls === 'runway' && f.cls === 'runway' ? Math.max(tTol, f.w / 2) : tTol;
+      // (MAPREDS-r39, 6 Dec: and a road's end on another ROAD's pavement - r39 back on the user's own line (its end at
+      //  52.02, 680.25, before TOW-LAUNCH 2a's join, ecd32bd62) stops 10.9 m off r_taxi_e's centreline, on its 24 m: a T)
+      const road = c => c !== 'runway' && c !== 'taxiway' && c !== 'link';   // (a premises road; not an aerodrome's own lanes)
+      const tol = (e.cls === 'runway' && f.cls === 'runway') || (road(e.cls) && road(f.cls)) ? Math.max(tTol, f.w / 2) : tTol;
       if (F.d <= tol && (!best || F.d < best.F.d)) best = { f, m, F };
     }
     if (!best) continue;

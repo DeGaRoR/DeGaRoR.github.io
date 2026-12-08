@@ -1637,6 +1637,9 @@
         },
         "spinner": {
           "tint": 16777215
+        },
+        "pillarWindow": {
+          "rough": 2.2
         }
       },
       "decals": {
@@ -1843,6 +1846,10 @@
           },
           "spinner": {
             "tint": 15708933
+          },
+          "pillarWindow": {
+            "metal": 1,
+            "rough": 2.2
           }
         },
         "decals": {
@@ -1955,6 +1962,9 @@
           },
           "spinner": {
             "tint": 15708933
+          },
+          "pillarWindow": {
+            "rough": 2.2
           }
         },
         "decals": {

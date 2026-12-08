@@ -1,8 +1,8 @@
 {
  "what": "join-parity-page",
- "at": "2026-11-22T03:04:10.072Z",
+ "at": "2026-12-08T03:08:25.202Z",
  "door": "load (GARAGE_SPEC.set)",
- "chainSig": "1206b8be6ee10b275c0bd3ec7d179f3d6ff8ca9a",
+ "chainSig": "1bd8f9a9beab81bbaf64c319d0b124d5be73225a",
  "builds": {
   "cub": {
    "file": "builds/cub_2026-09-20_corrected.json",
@@ -6522,8 +6522,8 @@
    "page": {
     "n": 184,
     "nb": 845,
-    "mass": 584.188366022455,
-    "build": "23ed96589acd"
+    "mass": 584.1428199641915,
+    "build": "2b267beb7f9d"
    },
    "spec": {
     "cage": {
@@ -6794,9 +6794,6 @@
      "frCabTopZ": 0,
      "frCabWaistZ": 0,
      "frCabBotZ": 0,
-     "frLeanCap": 0,
-     "boomRound": 0,
-     "boomRoundAt": 0.5,
      "frPaxTopY": null,
      "frPaxWaistY": null,
      "frPaxBotY": null,
@@ -6986,7 +6983,6 @@
      "finProject": 1,
      "finCut": 2,
      "finVentralOn": 1,
-     "finVentralLand": 0,
      "finVentralH": 0.4,
      "finVentralC": 0.6,
      "finVentralZ": 0.08,
@@ -7429,9 +7425,6 @@
      "cw_faceRise": 0,
      "cw_deckSweep": 0,
      "cw_keelSweep": 0,
-     "cw_keelLevel": 0,
-     "cw_deckLevel": 0,
-     "cw_deckFall": 0,
      "cw_waistSweep": 0,
      "cw_lidMode": 1,
      "cw_lidR": 0.17,
@@ -7801,7 +7794,8 @@
      "struts": 2,
      "cabPylon": 1,
      "section": null,
-     "jury": null
+     "jury": null,
+     "wireSection": null
     },
     "controls": {
      "flap": {
@@ -7817,7 +7811,7 @@
       "chord": 0.26511699688453
      },
      "rudder": {
-      "chord": 0.4498320891217242
+      "chord": 0.4546808534727518
      }
     },
     "engines": [
@@ -8319,7 +8313,7 @@
       "regL": 3.6,
       "regC": 0.14,
       "regCol": 0,
-      "regW": 0.6465394183951365,
+      "regW": 0.6465395989216549,
       "m1On": 1,
       "m1Pat": 1,
       "m1A": 2902577,
@@ -8465,7 +8459,7 @@
      "type": "conventional",
      "vAngle": null,
      "Sh": 2.0661235724550684,
-     "Sv": 1.162993055693054,
+     "Sv": 1.1505907756632987,
      "Svt": null,
      "hSpan": 2.704853820800781,
      "hChord": 0.7638577569575962,
@@ -8484,8 +8478,8 @@
       "area": 0
      },
      "vHeight": 1.7604708389451553,
-     "vChord": 0.6606147798448624,
-     "vX": 4.269045629032073,
+     "vChord": 0.653569914485328,
+     "vX": 4.272975209980767,
      "vTaper": 0.1849482613224248,
      "place": {
       "dx": 0
@@ -8499,11 +8493,14 @@
      "boomIncl": null,
      "boomDy": null,
      "stabY": null,
-     "vRootDrop": 0.07525209997722326,
+     "vRootDrop": 0.06820332083957648,
      "hInc": 0,
      "finMaterial": null,
      "stabMaterial": null,
-     "drawn": 1
+     "drawn": 1,
+     "ctl": null,
+     "stabUp": null,
+     "stabDn": null
     },
     "cooling": {
      "face": 0,
