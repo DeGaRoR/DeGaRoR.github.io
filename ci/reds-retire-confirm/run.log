@@ -159,3 +159,23 @@ tools/flight_core.js (5170.3 KB), index.html (20549.0 KB), dev.html (151.2 KB), 
 [run_gates] 3/21 jobs done · running BOOTLIFT 1235 s
 [run_gates] 3/21 jobs done · running BOOTLIFT 1265 s
 [run_gates] 4/21 jobs done · running DMGFABRIC 23 s
+[run_gates] 4/21 jobs done · running DMGFABRIC 53 s
+[run_gates] 5/21 jobs done · running DMGTYRE 3 s
+[run_gates] 5/21 jobs done · running DMGTYRE 33 s
+[run_gates] 5/21 jobs done · running DMGTYRE 63 s
+[run_gates] 5/21 jobs done · running DMGTYRE 93 s
+[run_gates] 5/21 jobs done · running DMGTYRE 123 s
+[run_gates] 5/21 jobs done · running DMGTYRE 153 s
+[run_gates] 6/21 jobs done · running TAKEOFF 10 s, FREIGHT 10 s
+[run_gates] 6/21 jobs done · running TAKEOFF 40 s, FREIGHT 40 s
+[run_gates] 6/21 jobs done · running TAKEOFF 70 s, FREIGHT 70 s
+[run_gates] 7/21 jobs done · running TAKEOFF 100 s, FLEX/0 12 s
+[run_gates] 7/21 jobs done · running TAKEOFF 130 s, FLEX/0 42 s
+[run_gates] 7/21 jobs done · running TAKEOFF 160 s, FLEX/0 72 s
+[run_gates] 7/21 jobs done · running TAKEOFF 190 s, FLEX/0 102 s
+[run_gates] 7/21 jobs done · running TAKEOFF 220 s, FLEX/0 132 s
+[run_gates] 7/21 jobs done · running TAKEOFF 250 s, FLEX/0 162 s
+[run_gates] 7/21 jobs done · running TAKEOFF 280 s, FLEX/0 192 s
+[run_gates] 7/21 jobs done · running TAKEOFF 311 s, FLEX/0 222 s
+[run_gates] 7/21 jobs done · running TAKEOFF 341 s, FLEX/0 252 s
+[run_gates] 8/21 jobs done · running TAKEOFF 371 s, FLEX/1 25 s
