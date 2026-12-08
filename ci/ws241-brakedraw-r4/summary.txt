@@ -1,2 +1,8 @@
 BRAKEDRAW PASS
+JOINPARITY FAIL  FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.613/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484924056771908 vs 8.477218907026227
+    FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.613/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484924056771908 vs 8.477218907026227
+    FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+    FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+    FAIL no tool flies a validated build raw: _beta_check.js, _garagetaps_check.js, _muddeposit_check.js, _precise_check.js, _qscut_check.js, _skisel_check.js, _tutorlock_check.js, _unify_check.js, large_hangar_shot.js, large_hangar_store_shot.js
+    GATE JOINPARITY: 4 FAIL
 WILGAGEAR PASS
