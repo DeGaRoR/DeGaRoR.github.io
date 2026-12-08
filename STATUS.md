@@ -1,21 +1,23 @@
-# WORKER-3 status (2026-12-08T17:20:07Z)
+# WORKER-3 status (2026-12-08T17:50:32Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
 ## Replies
 
 ## Running now
-spitfire-derived-m1
+ws252-green-m
 
 ## Queue, in run order
-1. ws252-green-m - 18489d83b (18489d83b)
-2. fleet-flex-tw - claude/planes-flex-tw (636546a40)
-3. piers-framecost-wip - claude/world-piers/ws190-wip (d5aa15a99)
-4. pl-wt2-c - claude/perf-world-tasks-2 (66f5930fc)
-5. sl-dress-a - claude/scenerylights-dress-1 (9c3cedcf7)
-6. pilot-rolltoe-a - claude/pilot-rolltoe (e8b1a617c), build
-7. reds-derived-9b - claude/reds-9b (52d8b7d75)
-8. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+1. fleet-flex-tw - claude/planes-flex-tw (636546a40)
+2. piers-framecost-wip - claude/world-piers/ws190-wip (d5aa15a99)
+3. pl-wt2-c - claude/perf-world-tasks-2 (66f5930fc)
+4. sl-dress-a - claude/scenerylights-dress-1 (9c3cedcf7)
+5. pilot-master-arch2 - 18489d83b (18489d83b)
+6. pilot-iso-noalign - claude/pilot-iso-noalign (64997c70d), build
+7. pilot-iso-notoe - claude/pilot-iso-notoe (e8ca5fff1), build
+8. pilot-rolltoe-a - claude/pilot-rolltoe (e8b1a617c), build
+9. reds-derived-9b - claude/reds-9b (52d8b7d75)
+10. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
@@ -50,6 +52,7 @@ spitfire-derived-m1
 | ws193-master-b | 4a565ea1d | claude/ci-results-ws193-master-b |
 | ws171-snagfloor-g1 | b0fa78c18 | claude/ci-results-ws171-snagfloor-g1 |
 | reds-phone-15 | 435e52467 | claude/ci-results-reds-phone-15 |
+| spitfire-derived-m1 | 18489d83b | claude/ci-results-spitfire-derived-m1 |
 | master-node-e2795-sk3of3 (batches 1-2 of 8) | e27956091 | claude/ci-results-master-node-e2795-sk3of3 |
 
 Dropped on request: mapreds-flat-g1/-g2 (-> mapreds-flat-r2), mapreds-parked-r3 (-> r4), ws252-battplace (-> -r2), ws233-trio-r2, fleet-probe-d1arch, pl-wt-c (-> pl-wt-g), pilot-ws175-c2 (sent to WORKER-2 by Pilot, 06:55Z).
