@@ -9,3 +9,4 @@ cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=
 batch exit: 1 00:32:29
 end: 2026-12-08T00:32:29Z
 out: claude/ci-results-mapreds-flat-r2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+note: summary.txt rewritten 05:05:29 under A0's verdict rule (PASS/FAIL only from the gate's own GATE line; cut/throw/missing = NO VERDICT); run.log unchanged.
