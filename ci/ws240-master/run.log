@@ -614,3 +614,33 @@ wall             166.7 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 ##### step 7 exit: 1
+##### step 8/17: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=REALBAND
+[run_gates] 0/1 jobs done · running REALBAND 30 s
+[run_gates] 0/1 jobs done · running REALBAND 60 s
+[run_gates] 0/1 jobs done · running REALBAND 90 s
+[run_gates] 0/1 jobs done · running REALBAND 120 s
+[run_gates] 0/1 jobs done · running REALBAND 150 s
+[run_gates] 0/1 jobs done · running REALBAND 180 s
+[run_gates] 0/1 jobs done · running REALBAND 210 s
+[run_gates] 0/1 jobs done · running REALBAND 240 s
+=== REALBAND ===
+selftest red on a stall speed 2 % up: archaeo moved, build and core unchanged: min Vs 39.9428 -> 40.741656
+  selftest red on the empty mass 5 kg up: archaeo moved, build and core unchanged: empty 81.1626 -> 86.1626
+  selftest red on the margin a point up: archaeo moved, build and core unchanged: min sm 6.97288 -> 7.97288
+  selftest red on the span 2 % up: archaeo moved, build and core unchanged: span 13.5 -> 13.77
+  selftest red on a plane taken out of the live set: archaeo: in the baseline but no longer live (--write to drop it)
+  selftest red on a live plane with no baseline: archaeo: no baseline row (a new live plane: --write to take it in)
+  note: the report's evidence is not fresh for etrainer (never flown), pc6 (never flown), pc6f (never flown), cub (unstamped), jodelg (never flown), pa18f (unstamped), ruckus (never flown), ruckusbc (never flown), dc3r (never flown), chinookm (never flown), tigermothm (never flown), camelm (never flown), stearman (unstamped), ls4 (never flown), archaeo (never flown), petrel42 (never flown), carboncubss (unstamped), c172v2 (unstamped) - re-fly them (real_check --all)
+  FAIL dc3r moved, the core changed (3fce445188586285 -> 562a71aa3f714c0d): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+  FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+  18 planes in 241 s
+GATE REALBAND: FAIL
+(exit code 1)
+
+──────── summary ────────
+REALBAND  FAIL   240.9 s
+total            240.9 s
+wall             240.9 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+##### step 8 exit: 1
