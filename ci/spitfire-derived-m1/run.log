@@ -136,3 +136,7 @@ wall               0.5 s  (jobs 2)
 
 BATTERY: PASS
 ##### step 7 exit: 0
+##### step 8/8: cd flyDiy && node --max-old-space-size=6144 tools/_derived_check.js --planes list:12,list:41
+  GATE DERIVED: 2 aeroplanes, the derived reads' own rows
+  == list:12 DC-3-alike  (boot)  derived reads on: s1X
+     called in one plain build: derived 2, over 12
