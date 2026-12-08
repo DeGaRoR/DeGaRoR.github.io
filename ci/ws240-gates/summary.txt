@@ -21,6 +21,18 @@ GATE TAXICLEAR: FAIL (1)
   FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: touched nothing  (0 node contacts, 0 trunk hits, crashed true)
 GATE TAXICLEAR: FAIL (2)
 GATE TAXICLEAR: PASS
+=== CMD 2026-12-08T15:03:24Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=ALTIPORT ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh ws240-gates
+  FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+  FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 950 m, over the strip's 709 m)  (FINAL at 828.8 m MSL, 1397.5 m out (120 m over the strip's highest ground; the circuit 305 m))
+GATE ALTIPORT: FAIL (2)
+  FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 759.5 m MSL (the strip 690..709 m); no flare-guard said | )
+GATE ALTIPORT: FAIL (1)
+  FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":887.7,"fuel":25})
+  FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":1911,"breaks":15,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; ground-loop: the nose 31.5 deg off the landing roll on tw_ski at 36.5 m/s; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1911 member(s) yielded (first: {"beam":445,"cls":"fus","t":692.1233332957206}); break: 15 member(s) broke; prop-strike: the propeller struck (ground, t 689.4); dent: the airframe dented; obstacle: a node inside an obstacle on 11 steps (max 14 nodes))
+GATE ALTIPORT: FAIL (2)
+  FAIL 5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200)a: the flown downhill run no longer than the contract law's  (never 2.5 m up)
+  FAIL 5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200)b: the run fits the 280 m strip from its top end with 10 m to spare (the pilot lines up 18 m below the top: Pilot's)  (-)
+GATE ALTIPORT: FAIL (2)
 
 # parsed table (ID STATUS | first failing line)
 BRAKES PASS
@@ -29,6 +41,7 @@ COMMITHYGIENE PASS
 STOL FAIL | FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: ls4 def
 TAKEOFF FAIL | FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
 TAXICLEAR CUT (2/3 shards: FAIL (1) FAIL (2)) | FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 6.33 m (billboard ob:tw_g_launch), driven 2.09 m (prop tw_s_summit/pilothut#b || [spawn error] ETIMEDOUT after 1800000 ms
+ALTIPORT FAIL (4/4 shards: FAIL (2) FAIL (1) FAIL (2) FAIL (2)) | FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
 BATTERY: PASS
 === CMD exit=0 2026-12-08T14:09:04Z
 BATTERY: PASS
@@ -39,4 +52,6 @@ BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-08T14:22:07Z
 BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-08T14:33:19Z
+BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-08T15:03:24Z
 BATTERY: FAIL — never deliver red.
