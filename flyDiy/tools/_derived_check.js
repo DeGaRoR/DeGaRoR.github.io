@@ -38,6 +38,12 @@
 // Usage: node --max-old-space-size=6144 tools/_derived_check.js [--planes list:12,list:41 | --all] [--rows k1,k2] [--mode afmemo]
 // GATES_CORE=1 (the runner's core tier): two aeroplanes (a retractable twin, a hull amphibian).
 // Exit 1 on any difference. Ends with one line: GATE DERIVED: PASS|FAIL. No --help.
+// SHARDED 8 Dec (REDS, run_gates.js row 'shards: 6', tools/_shard.js): the aeroplanes round-robin over the shards (take() once
+// per aeroplane, in the list's order), each shard its own page booted on its first aeroplane; every row, every comparison, every
+// tolerance as before. Why: with LOAD-WAIT's frames queued again (claude/reds-9) every aeroplane is loaded and compared, and the
+// whole list overran the runner's 1800 s on the box (9 of 42 aeroplanes in 1800 s: the DC-3 582 s, the Chinook 170 s; the row's
+// own wall has said 2400 s since 23 Nov) - the cap is not raised. A shard that owns no aeroplane (the core tier's two over six
+// shards) compares nothing and passes; shard 0 still fails an empty list ('nothing was compared').
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
 const ROOT = path.join(__dirname, '..');
@@ -58,6 +64,7 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
 
 (async () => {
   const { openPage } = require('./_page_node.js');
+  const SH = require('./_shard.js'); let mine = 0;
   let bad = 0, walks = 0, saved = 0, withReads = 0, stands = 0, overs = 0, sameCode = 0, P = null, W = null, D = null, U = null, CH = null, run = null;
   const RAFQ = [];   // the page's animation frames, held (boot below) and run only inside load()'s wait
   const boot = async file => {
@@ -145,9 +152,11 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
     return { diffs, noise, specNoise, specBad, same: !diffs.length && !specBad }; };
   const show = (A, B, diffs) => { for (const i of diffs.slice(0, 3)) { const a = A.fp.out[i] || '(none)', b = B.fp.out[i] || '(none)'; let c = 0; while (c < a.length && a[c] === b[c]) c++;
     log('     @' + i + ' on:  ' + a.slice(0, 50) + ' ..@' + c + ': ' + a.slice(Math.max(0, c - 60), c + 120) + '\n       off: ' + b.slice(0, 50) + ' ..@' + c + ': ' + b.slice(Math.max(0, c - 60), c + 120)); } };
-  log('GATE DERIVED: ' + PLANES.length + ' aeroplanes, the derived reads\' own rows' + (ROWS.length ? ' + ' + ROWS.join(' ') : ''));
+  log('GATE DERIVED' + SH.tag + ': ' + PLANES.length + ' aeroplanes, the derived reads\' own rows' + (ROWS.length ? ' + ' + ROWS.join(' ') : ''));
   let first = true;
   for (const p of PLANES) {
+    if (!SH.take()) continue;   // (sharded: this aeroplane is another shard's)
+    mine++;
     const tP = Date.now();
     try {
       let how = 'boot';
@@ -232,7 +241,7 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
   }
   try { if (P) P.close(); } catch (e) {}
   log(stands + ' aeroplanes looked at: ' + sameCode + ' call neither (the same code in both modes), ' + (stands - sameCode) + ' compared on the stand (' + overs + ' where the every-row layers of the two modes differ), ' + walks + ' walks compared (' + withReads + ' aeroplanes with a derived read), ' + bad + ' failures; crew runs saved in the ticks: ' + saved);
-  if (!stands) { bad++; log('nothing was compared'); }
+  if (!stands && (mine || SH.first)) { bad++; log('nothing was compared'); }
   console.log('GATE ' + (MODE === 'afmemo' ? 'AFMEMO' : 'DERIVED') + ': ' + (bad ? 'FAIL' : 'PASS'));
   process.exit(bad ? 1 : 0);
 })().catch(e => { console.error('_derived_check: ' + (e && e.stack || e)); console.log('GATE DERIVED: FAIL'); process.exit(1); });
