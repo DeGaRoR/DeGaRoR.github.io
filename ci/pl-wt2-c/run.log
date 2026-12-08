@@ -21,3 +21,6 @@ PASS out of a slice the stand is whole in one tick (owed 0)
 PASS    and the same items
 ALL PASS
 ##### step 1 exit: 0
+##### step 2/5: node flyDiy/tools/perf/hull_eq.js
+PASS 452 cases, 0 mismatches (planes and order bit for bit); all cases once: old 973 ms, new 261 ms
+##### step 2 exit: 0
