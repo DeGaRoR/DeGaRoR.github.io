@@ -1,24 +1,22 @@
-# WORKER-3 status (2026-12-08T18:10:25Z)
+# WORKER-3 status (2026-12-08T18:34:51Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
 ## Replies
 
 ## Running now
-piers-a-1
+pl-wt2-c
 
 ## Queue, in run order
-1. reds-fin-master - master (f3b86e723)
-2. pl-wt2-c - claude/perf-world-tasks-2 (66f5930fc)
-3. sl-dress-a - claude/scenerylights-dress-1 (9c3cedcf7)
-4. pilot-master-arch2 - master (f3b86e723)
-5. pilot-iso-noalign - claude/pilot-iso-noalign (64997c70d), build
-6. pilot-iso-notoe - claude/pilot-iso-notoe (e8ca5fff1), build
-7. pilot-rolltoe-a - claude/pilot-rolltoe (e8b1a617c), build
-8. reds-16 - claude/reds-16 (70b12c206)
-9. reds-derived-9b - claude/reds-9b (52d8b7d75)
-10. reds-retire-confirm - master (f3b86e723)
-11. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+1. sl-dress-a - claude/scenerylights-dress-1 (9c3cedcf7)
+2. pilot-master-arch2 - master (f3b86e723)
+3. pilot-iso-noalign - claude/pilot-iso-noalign (64997c70d), build
+4. pilot-iso-notoe - claude/pilot-iso-notoe (e8ca5fff1), build
+5. pilot-rolltoe-a - claude/pilot-rolltoe (e8b1a617c), build
+6. reds-16 - claude/reds-16 (70b12c206)
+7. reds-derived-9b - claude/reds-9b (52d8b7d75)
+8. reds-retire-confirm - master (f3b86e723)
+9. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
@@ -56,6 +54,9 @@ piers-a-1
 | spitfire-derived-m1 | 18489d83b | claude/ci-results-spitfire-derived-m1 |
 | ws252-green-m | 18489d83b | claude/ci-results-ws252-green-m |
 | fleet-flex-tw | 636546a40 | claude/ci-results-fleet-flex-tw |
+| reds-fin-master | f3b86e723 | claude/ci-results-reds-fin-master |
+| piers-a-1 | fe47325f3 | claude/ci-results-piers-a-1 |
+| a0-h107-hyg | 98d935662 | claude/ci-results-a0-h107-hyg |
 | master-node-e2795-sk3of3 (batches 1-2 of 8) | e27956091 | claude/ci-results-master-node-e2795-sk3of3 |
 
 Dropped on request: mapreds-flat-g1/-g2 (-> mapreds-flat-r2), mapreds-parked-r3 (-> r4), ws252-battplace (-> -r2), ws233-trio-r2, fleet-probe-d1arch, pl-wt-c (-> pl-wt-g), pilot-ws175-c2 (sent to WORKER-2 by Pilot, 06:55Z).
