@@ -1,0 +1,51 @@
+===== CMD 1/4 2026-12-08T06:09:48Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=3 --only=DMGCOMPOSITE,DMGGLASS,LIGHTWING
+[run_gates] 0/3 jobs done · running DMGCOMPOSITE 30 s
+[run_gates] 0/3 jobs done · running DMGCOMPOSITE 60 s
+[run_gates] 0/3 jobs done · running DMGCOMPOSITE 90 s
+[run_gates] 0/3 jobs done · running DMGCOMPOSITE 120 s
+[run_gates] 0/3 jobs done · running DMGCOMPOSITE 150 s
+[run_gates] 0/3 jobs done · running DMGCOMPOSITE 180 s
+[run_gates] 0/3 jobs done · running DMGCOMPOSITE 210 s
+[run_gates] 0/3 jobs done · running DMGCOMPOSITE 240 s
+[run_gates] 0/3 jobs done · running DMGCOMPOSITE 270 s
+[run_gates] 0/3 jobs done · running DMGCOMPOSITE 300 s
+[run_gates] 0/3 jobs done · running DMGCOMPOSITE 330 s
+[run_gates] 0/3 jobs done · running DMGCOMPOSITE 360 s
+[run_gates] 1/3 jobs done · running DMGGLASS 15 s
+[run_gates] 1/3 jobs done · running DMGGLASS 45 s
+[run_gates] 1/3 jobs done · running DMGGLASS 76 s
+[run_gates] 1/3 jobs done · running DMGGLASS 106 s
+[run_gates] 1/3 jobs done · running DMGGLASS 136 s
+[run_gates] 2/3 jobs done · running LIGHTWING 18 s
+[run_gates] 2/3 jobs done · running LIGHTWING 48 s
+[run_gates] 2/3 jobs done · running LIGHTWING 78 s
+[run_gates] 2/3 jobs done · running LIGHTWING 108 s
+[run_gates] 2/3 jobs done · running LIGHTWING 138 s
+[run_gates] 2/3 jobs done · running LIGHTWING 168 s
+[run_gates] 2/3 jobs done · running LIGHTWING 198 s
+[run_gates] 2/3 jobs done · running LIGHTWING 228 s
+[run_gates] 2/3 jobs done · running LIGHTWING 258 s
+[run_gates] 2/3 jobs done · running LIGHTWING 288 s
+[run_gates] 2/3 jobs done · running LIGHTWING 318 s
+=== LIGHTWING ===
+F. THE EXPLOIT (negative control)
+  ok   F without its build weight the D-tube wing on the C172 (48.98 kg) holds 11.27 g unbroken, past the 3.8 g limit (it ended SIM DIVERGED): the build weight is what shuts the exploit
+GATE LIGHTWING: PASS
+=== DMGCOMPOSITE ===
+  REPORT  trunk25: 178 broken, 0.4 kJ of member work, steel set 1, CRASHED (a wing member broke), back 0.02 m
+13/13 checks, 375 s
+GATE DMGCOMPOSITE: PASS
+=== DMGGLASS ===
+         reported: noseover 0 (1 events, 16.7 s); drop6 0 (9 events, 12.2 s); stump 0 (25 events, 16.4 s)
+DMGGLASS wall: 148 s
+GATE DMGGLASS: PASS
+
+──────── summary ────────
+LIGHTWING PASS   322.7 s
+DMGCOMPOSITE PASS   374.9 s
+DMGGLASS  PASS   147.7 s
+total            845.3 s
+wall             845.2 s  (jobs 3)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-08T06:23:54Z
