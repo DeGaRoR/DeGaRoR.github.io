@@ -8154,8 +8154,16 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // its key (place, dims, shell, dress) changes; one no longer listed comes down. Residents are never drawn here: the
     // exterior's doors are shut (premResidentsDrawn: an open door AND the camera within 60 m - FLEET-PROPS' to draw).
     const sideSheds = new Map();   // id -> { key, node }
+    // GARAGE-STALLS (c), 8 Dec: a host's window.FLYDIY_SHED_SLICE.on() (app.js: a LIVE garage) - ONE SHED A TASK. Each shed is a whole
+    // genHangarBuild (its hull, window rows, door frames): two or three in one task were 447 ms with the garage on screen
+    // (the 3080's profile, worldBuilt > setPlayerSheds). The drops stay synchronous; each build waits for its own task,
+    // the hook's each() after it (the app's texture warm). A newer call supersedes the queued builds (shedGen): its own diff
+    // builds what is still missing. No hook, or off: as before, all at once.
+    let shedGen = 0;
     function setPlayerSheds(list) {
       if (!(typeof genHangarBuild === 'function' && typeof genHangarSupported === 'function' && genHangarSupported(THREE))) return 0;
+      const H = typeof window !== 'undefined' ? window.FLYDIY_SHED_SLICE : null, gen = ++shedGen;
+      let sliced = false; try { sliced = !!(H && H.on && H.on()) && typeof setTimeout === 'function'; } catch (e) {}
       const want = new Map();
       // (CLOSED-SHED, the user 28 Oct: a plot not held but flagged stands its offer's shed, shut - `closed` entries, outside
       // the two held: GQ4 counts what the player holds, not what the street shows)
@@ -8163,16 +8171,27 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       for (const q of (list || []).filter(q => q && !q.closed).slice(0, 2)) if (ok(q)) want.set(q.id, q);
       for (const q of (list || []).filter(q => q && q.closed)) if (ok(q) && !want.has(q.id)) want.set(q.id, q);
       for (const [id, e] of sideSheds) if (!want.has(id)) { dropShed(e.node); sideSheds.delete(id); }
+      const jobs = [];
       for (const [id, q] of want) {
         const key = JSON.stringify([q.x, q.z, q.ry, q.y, q.dims, q.dress || null]);
         const had = sideSheds.get(id);
         if (had && had.key === key) continue;
-        if (had) dropShed(had.node);
+        if (had) { dropShed(had.node); sideSheds.delete(id); }
         // (CABIN-PAD, the cabin's grey roof, 21 Oct: a held side shed without parts drew the builder's plain material - the
         // dress was laid only when the player had parts. A held shed always wears its shell's skin (HOME's stays undressed)
-        const node = shedNodeAt({ x: +q.x, z: +q.z, ry: +q.ry || 0, y: q.y }, q.dims, q.dress || {});
-        node.name = 'shed:' + id; node.userData.premPlot = id;
-        sideSheds.set(id, { key, node });
+        const build = () => {
+          const node = shedNodeAt({ x: +q.x, z: +q.z, ry: +q.ry || 0, y: q.y }, q.dims, q.dress || {});
+          node.name = 'shed:' + id; node.userData.premPlot = id;
+          sideSheds.set(id, { key, node });
+        };
+        if (sliced) jobs.push(build); else build();
+      }
+      if (jobs.length) {
+        const next = () => { if (gen !== shedGen || !jobs.length) return;
+          try { jobs.shift()(); } catch (e) { console.warn('side shed:', e && e.message); }
+          try { if (H.each) H.each(); } catch (e) {}
+          if (jobs.length) setTimeout(next, 0); };
+        setTimeout(next, 0);
       }
       return sideSheds.size;
     }

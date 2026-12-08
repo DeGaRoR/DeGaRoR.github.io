@@ -971,6 +971,9 @@
     else for (const o of hid) o.visible = true;
     return n;
   }
+  // GARAGE-STALLS (c), 8 Dec: the world's side sheds ONE A TASK behind a LIVE garage (gfLive) - render_world.js setPlayerSheds
+  // asks this host hook; each shed's textures warmed as it stands (worldBuilt's all-at-once build: 447 ms, the garage on screen)
+  if (typeof window !== 'undefined') window.FLYDIY_SHED_SLICE = { on: () => gfLive(), each: () => shedTexWarm() };
   function worldBuilt(wf) {
     WF = wf;
     // G2310 (PREM-S3): the side hangars held stand at their plots from the world's first frame (none in the sandbox)
