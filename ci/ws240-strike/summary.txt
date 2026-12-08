@@ -1,0 +1,39 @@
+=== CMD 2026-12-08T02:49:25Z: cd flyDiy && node tools/_brakes_strike_probe.js tools
+none free de0                      dist 369.3 m 49.3 s  pitch0 7.2 min -9.0 max 7.6  strike t 0.93 s @19.1 m/s {"eng":0,"what":"ground","t":2.9500000000001334}
+none free de+1                     dist 276.2 m 42.3 s  pitch0 7.2 min -0.4 max 13.0  strike none  
+none brake de0                     dist 32.3 m 4.0 s  pitch0 7.2 min -88.1 max 7.2  strike t 0.78 s @18.3 m/s {"eng":0,"what":"ground","t":2.80000000000005}
+none brake de+1                    dist 70.1 m 7.1 s  pitch0 7.2 min -88.9 max 10.5  strike t 3.67 s @11.0 m/s {"eng":0,"what":"ground","t":5.683333333331622}
+drum brake de0                     dist 43.3 m 3.5 s  pitch0 7.2 min -42.6 max 7.2  strike t 0.80 s @18.5 m/s {"eng":0,"what":"ground","t":2.816666666666726}
+drum brake de+1                    dist 93.7 m 8.6 s  pitch0 7.2 min 3.7 max 10.5  strike none  
+disc brake de+1                    dist 77.7 m 6.2 s  pitch0 7.2 min -59.0 max 10.5  strike t 4.97 s @6.9 m/s {"eng":0,"what":"ground","t":6.983333333329747}
+double brake de+1                  dist 82.2 m 6.8 s  pitch0 7.2 min 1.7 max 10.5  strike none  
+double WET brake de+1              dist 118.0 m 11.3 s  pitch0 7.2 min 1.9 max 11.6  strike none  
+disc 25 brake de+1                 dist 81.6 m 7.8 s  pitch0 7.2 min -50.7 max 33.0  strike t 4.95 s @9.5 m/s {"eng":0,"what":"ground","t":6.966666666663104}
+=== CMD exit=0 2026-12-08T02:50:21Z
+=== CMD 2026-12-08T02:50:24Z: cd flyDiy && node tools/_brakes_check.js
+  FAIL 2 pavement: none > drum > disc - 32.3 > 43.3 > 34.8
+  FAIL 3 drums on pavement ask less than the grip: no lock - paved 43.3 m/3.5 s LOCK 11 K STRIKE
+  FAIL 6 three stops back to back: hotter, and the third is longer (the fade) - 56.4 -> 18.5 m, 12 -> 17 K
+GATE BRAKES: FAIL (3)
+=== CMD exit=1 2026-12-08T02:56:30Z
+=== CMD 2026-12-08T02:56:33Z: cd flyDiy && node tools/_brakes_check.js --selftest
+  FAIL 2 pavement: none > drum > disc - 32.3 > 43.3 > 34.8
+  FAIL 3 double discs on wet grass ask more than the grip: the wheels lock - wet 50.1 m/4.1 s 0 K STRIKE
+  FAIL 4 locked, the side slip stays (no cornering): side speed after 0.5 s - locked 0.94 vs rolling 0.79 m/s
+  FAIL 6 three stops back to back: hotter, and the third is longer (the fade) - 56.4 -> 18.5 m, 12 -> 17 K
+GATE BRAKES selftest: PASS (the mutant failed 4 laws)
+=== CMD exit=0 2026-12-08T03:01:49Z
+=== CMD 2026-12-08T03:01:51Z: cd flyDiy && node tools/_brakes_check.js --selftest=nan
+  FAIL 2 no NaN in any stop
+  FAIL 2 pavement: none > drum > disc - 32.3 > NaN > NaN
+  FAIL 2 every brake stops shorter than rolling free - 369.3 m free
+  FAIL 2 pavement stops shorter than wet grass, every brake
+  FAIL 6 three stops back to back: hotter, and the third is longer (the fade) - NaN -> NaN m, 0 -> 0 K
+  FAIL 7 unbraked, the rim speed is the ground's within 1 % - NaN vs NaN m/s
+  FAIL 8 jodel_geo.json: full brake from 20 m/s, every surface: no NaN, stopped - paved NaN, grass NaN, gravel NaN, snow NaN, wet NaN
+  FAIL 8 ruckus_2026-11-09.json: full brake from 20 m/s, every surface: no NaN, stopped - paved NaN, grass NaN, gravel NaN, snow NaN, wet NaN
+  FAIL 8 ruckus_std_2026-11-09.json: full brake from 20 m/s, every surface: no NaN, stopped - paved NaN, grass NaN, gravel NaN, snow NaN, wet NaN
+  FAIL 8 chinook_stol_2026-12-04.json: full brake from 20 m/s, every surface: no NaN, stopped - paved NaN, grass NaN, gravel NaN, snow NaN, wet NaN
+  FAIL 8 minimax_2026-12-04.json: full brake from 20 m/s, every surface: no NaN, stopped - paved NaN, grass NaN, gravel NaN, snow NaN, wet NaN
+GATE BRAKES selftest=nan: PASS (the mutant failed 5 laws)
+=== CMD exit=0 2026-12-08T03:05:19Z

@@ -110,3 +110,48 @@ GATE BRAKES: FAIL (3)
 GATE BRAKES selftest: PASS (the mutant failed 4 laws)
 === CMD exit=0 2026-12-08T03:01:49Z
 === CMD 2026-12-08T03:01:49Z: git add -f ci/ws240-strike && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m "CI ws240-strike: partial after batch 3" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && git push -q origin HEAD:refs/heads/claude/ci-results-ws240-strike
+=== CMD exit=0 2026-12-08T03:01:51Z
+=== CMD 2026-12-08T03:01:51Z: cd flyDiy && node tools/_brakes_check.js --selftest=nan
+  ok   1 no brakes chosen: no params.brake (the old line) - undefined
+  ok   1 drum: the hub torque is GEN_BRAKES' 120 N m - T 120 Iw 0.129
+  ok   1 drum: its torque carries its source line (INFERRED said so) - INFERRED: the 600 N hold at a 0.20 m whe
+  ok   1 disc: the hub torque is GEN_BRAKES' 250 N m - T 250 Iw 0.129
+  ok   1 disc: its torque carries its source line (INFERRED said so) - INFERRED: the 1400 N hold at a 0.18 m wh
+  ok   1 double: the hub torque is GEN_BRAKES' 650 N m - T 650 Iw 0.129
+  ok   1 double: its torque carries its source line (INFERRED said so) - INFERRED: the 2600 N hold at a 0.25 m wh
+  ok   1 sailplane: the hub torque is GEN_BRAKES' 80 N m - T 80 Iw 0.022
+  ok   1 sailplane: its torque carries its source line (INFERRED said so) - INFERRED: the 450 N hold at a 0.18 m gli
+  ok   1 a cable line: 0.7 of the torque, a dead band, slower - {"k":0.7,"dead":0.08,"tau":0.15}
+  ok   1 the sailplane drum is a hand lever
+  ok   1 every brake carries its default control (drum heel, discs toe, sailplane hand)
+  ok   1 a set control row wins over the brake's default
+       cub none   paved 32.3 m/4.0 s STRIKE
+       cub none   wet 41.1 m/3.4 s STRIKE
+       cub drum   paved NaN m/0.1 s 0 K STRIKE NaN
+       cub drum   wet NaN m/0.1 s LOCK 0 K STRIKE NaN
+       cub disc   paved NaN m/0.1 s LOCK 0 K STRIKE NaN
+       cub disc   wet NaN m/0.1 s LOCK 0 K STRIKE NaN
+       cub double paved NaN m/0.1 s LOCK 0 K STRIKE NaN
+       cub double wet NaN m/0.1 s LOCK 0 K STRIKE NaN
+       cub rolling free  paved 369.3 m/49.3 s STRIKE
+  FAIL 2 no NaN in any stop
+  FAIL 2 pavement: none > drum > disc - 32.3 > NaN > NaN
+  FAIL 2 every brake stops shorter than rolling free - 369.3 m free
+  FAIL 2 pavement stops shorter than wet grass, every brake
+  ok   3 drums on pavement ask less than the grip: no lock - paved NaN m/0.1 s 0 K STRIKE NaN
+  ok   3 double discs on wet grass ask more than the grip: the wheels lock - wet NaN m/0.1 s LOCK 0 K STRIKE NaN
+  ok   4 locked, the side slip stays (no cornering): side speed after 0.5 s - locked 1.84 vs rolling 0.79 m/s
+  ok   5 toe brakes, full differential: it yaws - 24.2 deg vs 0.0 deg even
+  ok   5 the hand lever ignores the differential - 0.0 deg vs 0.0 deg even
+  ok   5 a cable under its dead band holds nothing - 16.48 m vs 16.48 m free
+       cub disc 3 stops  #1 NaN m/0.1 s LOCK 0 K STRIKE NaN | #2 NaN m/0.0 s STRIKE NaN | #3 NaN m/0.0 s STRIKE NaN
+  FAIL 6 three stops back to back: hotter, and the third is longer (the fade) - NaN -> NaN m, 0 -> 0 K
+  FAIL 7 unbraked, the rim speed is the ground's within 1 % - NaN vs NaN m/s
+  FAIL 8 jodel_geo.json: full brake from 20 m/s, every surface: no NaN, stopped - paved NaN, grass NaN, gravel NaN, snow NaN, wet NaN
+  ok   8 ls4_2026-11.json: full brake from 20 m/s, every surface: no NaN, stopped - paved 156.6 m/15.4 s LOCK 196 K STRIKE | grass 134.3 m/13.0 s LOCK 170 K STRIKE | gravel 138.1 m/13.4 s LOCK 172 K STRIKE | snow 78.6 m/7.5 s LOCK 101 K STRIKE | wet 136.7 m/12.4 s LOCK 23 K STRIKE
+  FAIL 8 ruckus_2026-11-09.json: full brake from 20 m/s, every surface: no NaN, stopped - paved NaN, grass NaN, gravel NaN, snow NaN, wet NaN
+  FAIL 8 ruckus_std_2026-11-09.json: full brake from 20 m/s, every surface: no NaN, stopped - paved NaN, grass NaN, gravel NaN, snow NaN, wet NaN
+  FAIL 8 chinook_stol_2026-12-04.json: full brake from 20 m/s, every surface: no NaN, stopped - paved NaN, grass NaN, gravel NaN, snow NaN, wet NaN
+  FAIL 8 minimax_2026-12-04.json: full brake from 20 m/s, every surface: no NaN, stopped - paved NaN, grass NaN, gravel NaN, snow NaN, wet NaN
+GATE BRAKES selftest=nan: PASS (the mutant failed 5 laws)
+=== CMD exit=0 2026-12-08T03:05:19Z
