@@ -1,0 +1,4 @@
+DMGSETTLE FAIL | FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+DMGWRECK FAIL | FAIL  a trunk at 30 m/s strikes the prop on the trunk, drawn
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-08T00:45:19Z
