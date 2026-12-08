@@ -356,3 +356,21 @@ wall             331.3 s  (jobs 3)
 
 BATTERY: FAIL — never deliver red.
 ===== EXIT 1 2026-12-08T05:23:21Z
+===== CMD 2/2 2026-12-08T05:23:24Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=WORLDRENDER,COMMITHYGIENE
+=== WORLDRENDER ===
+S4 60 m/s for 4 km: nearest unready chunk 3359 m (dense band 2500 m), near parts' worst wait 9 frames / 37 ms, parts 60, urgent false
+
+GATE WORLDRENDER: PASS
+=== COMMITHYGIENE ===
+note: 2 commit(s) since origin/master (merge-base e27956091)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+
+──────── summary ────────
+WORLDRENDER PASS     8.8 s
+COMMITHYGIENE PASS     0.9 s
+total              9.7 s
+wall               8.8 s  (jobs 3)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-08T05:23:33Z
