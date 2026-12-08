@@ -133,21 +133,26 @@ for (const [sid, n, ov, wx, wz] of placed) {
 // (render_premises.js). A pro pier's edge comes off its own lodR (WS-190 (A)), not its length; the rest of it, and every
 // pier past the edge, is at lod 1. So, standing at each pier: what the piers and floats within 600 m draw - lod 0 where
 // any of it is inside its edge (its centre less its half length), lod 1 past it - against master's (their old builds,
-// one rung) - EVERY stand at or under master's, and the busiest printed.
+// one rung) - the far ones capped at master's, the near ones reported (below), and the busiest printed.
 const F_GAME = 720 / Math.tan(23 * Math.PI / 180), SWAP = 48, LOD_E = [60, 600];
 const edgeOf = r => Math.min(LOD_E[1], Math.max(LOD_E[0], r * F_GAME / SWAP));
-let worst = { t: 0, was: 0, at: '' }, over = [];
+// (A0 8 Dec, on the user's 19:30 "a detailed pier close by should be acceptable": the piers PAST the near edge are
+//  capped at master's, stand by stand; the detailed one(s) inside it are REPORTED, not capped - with the whole stand)
+let worst = { t: 0, was: 0, at: '' }, over = [], nearMax = { t: 0, at: '' };
 for (const a of near0) {
-  let t = 0, was = 0; const who = [];
+  let t = 0, was = 0, far = 0, farWas = 0, nearT = 0; const who = [];
   for (const b of near0) {
     const d = Math.hypot(a.x - b.x, a.z - b.z); if (d > LOD_E[1]) continue;
     const e = edgeOf(b.lodR > 0 ? b.lodR : b.R), in0 = d - b.R <= e;
     t += in0 ? b.t0 : b.t1; was += b.was; who.push(b.sid + (in0 ? '*' : ''));
+    if (in0) nearT += b.t0; else { far += b.t1; farWas += b.was; }
   }
-  if (t > was) over.push(a.sid + ' ' + t + ' > ' + was);
+  if (far > farWas) over.push(a.sid + ' ' + far + ' > ' + farWas);
+  if (nearT > nearMax.t) nearMax = { t: nearT, at: a.sid };
   if (t > worst.t) worst = { t, was, at: a.sid + ' (' + a.n + '): ' + who.join(' ') };
 }
-check(!over.length, 'every dock stand at or under master (the piers within ' + LOD_E[1] + ' m: lod 0 inside their edge, lod 1 past it, vs the old builds)', over.length ? over.join('; ') : 'the busiest ' + worst.t + ' vs master ' + worst.was + ' at ' + worst.at + ' (* at lod 0)');
+check(!over.length, 'every dock stand: the piers past the near edge at or under master (within ' + LOD_E[1] + ' m, lod 1 vs the old builds)', over.length ? over.join('; ') : 'all ' + near0.length + ' stands');
+console.log('     REPORTED (not capped): the detailed pier(s) inside the near edge, at most ' + nearMax.t + ' tris (' + nearMax.at + '); the busiest whole stand ' + worst.t + ' vs master ' + worst.was + ' at ' + worst.at + ' (* at lod 0)');
 check(near0.every(b => b.lodR > 0), 'every pro pier and float carries its near edge (lodR: ' + edgeOf(near0[0] && near0[0].lodR || 0).toFixed(0) + ' m at the game view)', near0.filter(b => !(b.lodR > 0)).map(b => b.sid).join(' ') || 'all ' + near0.length);
 check(placed.length >= 20, 'the island\'s piers and floats', placed.length + ' placed: ' + tot.before + ' tris before, ' + tot.lod0 + ' near (lod 0), ' + tot.lod1 + ' far (lod 1)');
 check(tot.lod1 <= tot.before, 'the far island no heavier than before', tot.lod1 + ' <= ' + tot.before);

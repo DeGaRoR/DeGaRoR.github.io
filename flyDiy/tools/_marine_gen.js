@@ -331,7 +331,7 @@ function lampPost(bags, lights, x, y, z, h) {
 // (NOT a DEF key: every placed item resolves its P over DEF and the island's cook keeps P byte for byte).
 const PRO_OFF = P => P.pro === 0 || P.pro === false;
 const PRO_KINDS = [0, 1];
-const LOD_NEAR_R = 3.5;   // WS-190 (A): the radius a pro pier's lod-0 edge comes off (x F / swapPx: ~120 m at 1080p, 46 deg)
+const LOD_NEAR_R = 1.6;   // WS-190 (A): the radius a pro pier's lod-0 edge comes off (x F / swapPx, clamped to 60 m: A0 8 Dec (b), the detail only on the pier you are at)
 // the sets each bag wears (house_tex.js) and the tint over the set's own colour (1 = as scanned)
 const PRO_LOOK = {
   deck: { set: 'rough', tint: 0xe4ddd2, rough: 0.95 },      // silver, sun-bleached sawn boards
@@ -1207,8 +1207,8 @@ function build(P0, lod, F) {
   if (HIT && HIT.length) out.hit = HIT;
   } finally { HIT = null; }
   // WS-190 (A; the user's cost rule via A0, 8 Dec: "no more expensive than today's"): a pro pier or float is at full detail only
-  // NEAR - its lod-0 edge comes off this radius, not its length (render_premises: the edge R x F / swapPx, ~120 m at the
-  // game's view; the far rung's cull keeps the whole extent, so a long pier never loses its far end). Past it, its lod 1:
+  // NEAR - its lod-0 edge comes off this radius, not its length (render_premises: the edge R x F / swapPx, at its
+  // 60 m floor at the game's view; the far rung's cull keeps the whole extent, so a long pier never loses its far end). Past it, its lod 1:
   // lighter than the old piers. A dock stand then has the pier it is at in full, the rest light.
   if ((PL.kind === 0 || PL.kind === 1) && !PRO_OFF(P)) out.lodR = LOD_NEAR_R;
 
