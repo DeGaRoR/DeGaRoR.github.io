@@ -1,0 +1,7 @@
+sha: d979aa664adddae0d8e84eb7e1c8ec9894f3cb0a
+RECEIPT 2026-12-08T08:30:11Z: JOB reds-walk-ardent received by WORKER-3 (this worker cannot message sessions back; this branch is the reply).
+queued 4th: behind pl-wt-g (running), pilot-ws175-a2 (~85 min), pilot-master-pm (~30 min); start ~10:30 UTC.
+end check added: when both ends (f64361295, e6f28a133) are read, their lines are logged; if either is ERR the walk is stopped and pushed.
+also received: reds-skis-bless (done, pushed, SKIS PASS after the bless); reds-walk-dmgfabric stopped at A0's 06:30 reorder with 62 cached reads, resumes after ardent; reds-walk-engconfig after it.
+---- run ----
+out: claude/ci-results-reds-walk-ardent (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
