@@ -416,7 +416,7 @@ function session(script) {
   const sc = MANIFEST.viewer.scripts;
   verdict(sc.indexOf('flight_recorder.js') >= 0 && sc.indexOf('flight_recorder.js') < sc.indexOf('gfx_settings.js') && sc.indexOf('flight_recorder.js') < sc.indexOf('app.js') && sc.indexOf('flight_recorder.js') < sc.indexOf('render_world.js'),
     `7 the build's MANIFEST loads flight_recorder.js (at ${sc.indexOf('flight_recorder.js')}) before render_world, gfx_settings and app`);
-  const L0 = app.indexOf('  function loop(ts) {'), L1 = app.indexOf('\n  }\n', L0), loop = app.slice(L0, L1);
+  const L0 = app.indexOf('  function loop('), L1 = app.indexOf('\n  }\n', L0), loop = app.slice(L0, L1);
   const iB = loop.indexOf('if (FR) FR.begin(ts, pc);'), iP = loop.indexOf('const pc = PACE.frame(ts);'), iE = loop.indexOf('if (FR) FR.end(true, cg);'), iPE = loop.lastIndexOf('PACE.end(');   // (REVEAL: the drawn frame's - a held frame reports earlier, flagged)
   // RE-PINNED 22 Nov 2026 (PERF-TRACE; red since NEW-PLANE a586da804 on master, on claude/perf-codex and every branch of it): the
   // loop's hold was `if (holdRender) {` and is now `if (holdRender || uiHold || <the new-plane chooser open> || <the fleet screen

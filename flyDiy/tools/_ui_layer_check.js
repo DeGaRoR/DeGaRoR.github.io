@@ -67,7 +67,7 @@ const KITW = require(V('rwy_kit.js'));
   const grp = new THREE.Group(); grp.add(new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial(), 1)); grp.add(new THREE.Points(pg, new THREE.PointsMaterial()));
   grp.traverse(o => papiObjs.push(o)); }
 check(!pv.layers.papi.children.length, 'U1 the pattern overlay carries no PAPI any more (WS-138: the runway kit\'s, in the world)');
-{ const RWs = fs.readFileSync(V('render_world.js'), 'utf8'), a = RWs.indexOf('// ---- THE RUNWAY KIT: THE STATIC PIECES AND THE APPROACH AIDS'), b = RWs.indexOf('\n  let ', RWs.indexOf('function standKit(a)', a)), blk = a > 0 ? RWs.slice(a, b) : '';
+{ const RWs = fs.readFileSync(V('render_world.js'), 'utf8'), a = RWs.indexOf('// ---- THE RUNWAY KIT: THE STATIC PIECES AND THE APPROACH AIDS'), b = RWs.indexOf('\n  let ', RWs.indexOf('function standKit(', a)), blk = a > 0 ? RWs.slice(a, b) : '';
   check(!!blk && /scene\.add\(p\); KSTAT\.aidsPts = p;/.test(blk) && /if \(m\) scene\.add\(m\);/.test(blk) && !/UI_LAYER|claim\(/.test(blk), 'U1 render_world stands the kit\'s housings and lenses in the world and claims none of them'); }
 const drawn = uiObjs.filter(([, o]) => o.isMesh || o.isLine || o.isPoints || o.isSprite);
 const perKey = k => drawn.filter(([kk]) => kk === k).length;

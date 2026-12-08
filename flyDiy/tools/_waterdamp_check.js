@@ -132,7 +132,7 @@ const win = (S, a, b) => { const w = S.W.find(x => x.t0 === a); return w ? w.hea
     sim.damage = real;
     verdict(before === 0.6 && after === 0, `the worker's step: the lever at 0.6 stays 0.6 in flight, and is 0 once the crash is over (${before} -> ${after})`);
     const app = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'app.js'), 'utf8');
-    const i0 = app.indexOf('  function script(dt) {'), i1 = app.indexOf('  function scriptView(dt) {');
+    const i0 = app.indexOf('  function script('), i1 = app.indexOf('  function scriptView(');
     const body = i0 >= 0 && i1 > i0 ? app.slice(i0, i1) : '';
     verdict(/if \(sim\.damage && sim\.damage\(\)\.over\) sim\.ctl\.thr = 0;/.test(body), `app.js script() (the inline path) closes the throttle on the same condition`);
   }

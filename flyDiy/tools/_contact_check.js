@@ -169,7 +169,7 @@ if (process.argv.includes('--drawn')) {
   ok(contactPoseOrder(app.replace('    if (sceneSample) FR.sceneDetail.lap(0);\n', '')), 'contact: removing optional pose timing preserves the wiring');
   ok(/'contact_shadow\.js'/.test(build) && build.indexOf("'contact_shadow.js'") < build.indexOf("'app.js'"), 'build.js ships contact_shadow.js before app.js');
   // G2055: both meshes made at load and left in their scenes (the compile steps link the one program), the shed's floor
-  const iMk = app.indexOf('  function contactMeshes() {'), iCall = app.indexOf('\n  contactMeshes();\n', iMk);
+  const iMk = app.indexOf('  function contactMeshes('), iCall = app.indexOf('\n  contactMeshes();\n', iMk);
   ok(iMk > 0 && iCall > iMk && /scene\.add\(contactMesh\)/.test(app) && /hangarScene\.add\(contactMeshG\)/.test(app), 'app.js makes the world\'s and the shed\'s blob meshes at load, in their scenes');
   ok(/if \(inGarage\) \{[\s\S]{0,200}CS\.update\(THREE, contactMeshG, shedContacts\(\)\)/.test(app) && /CAGE_GEAR/.test(app.slice(app.indexOf('function shedContacts'), app.indexOf('function contactShadows'))), 'in the shed: the cage\'s contacts or the flown wheels, on the floor');
 }

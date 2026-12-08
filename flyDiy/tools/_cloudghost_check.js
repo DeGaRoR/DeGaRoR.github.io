@@ -29,7 +29,7 @@ yes(/float dz = rpDepth\(d, dv, vUv\);/.test(cj), 'the march reads its depth (tS
 yes(/float dm = dist\(rpDepth\(normalize\(mat3\(uCamMat\) \* dvP\), dvP, vUv\)\);/.test(cj), 'the composite\'s upsample weighs by the same depth');
 yes((cj.match(/\$\{RP_GLSL\}/g) || []).length === 2, 'RP_GLSL in the march and the composite');
 yes(/uni\.uRP = uRP; uni\.uPrevD = uPrevD;/.test(cj) && /uCamMat: U\.uCamMat, uRP: uRP, uPrevD: uPrevD \}/.test(cj), 'the march and the composite share the uniforms');
-const dr = cj.slice(cj.indexOf('function draw(r, camera, target, main)'));
+const dr = cj.slice(cj.indexOf('function draw('));
 const iCopy = dr.indexOf('uPrevD.value.copy(_rpM)'), iKeep = dr.indexOf('_rpM.premultiply(camera.projectionMatrix)'), iMarch = dr.indexOf('quad.material = marchMat');
 yes(iCopy > 0 && iKeep > iCopy && iMarch > iKeep, 'draw(): last frame\'s matrix swapped in, then this frame\'s kept, before the march');
 yes(/\} else uRP\.value\.x = 0;/.test(dr), 'a mirror or a capture (not the main eye) reads the plain way');

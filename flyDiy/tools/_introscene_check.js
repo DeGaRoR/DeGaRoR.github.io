@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert'),root=path.join(__dirname,'..');
 const app=fs.readFileSync(process.env.INTRO_APP||root+'/src/viewer/app.js','utf8'),src=fs.readFileSync(process.env.INTRO_AA||root+'/src/viewer/aa_resolve.js','utf8');
-const a=src.indexOf('    function render(scene, camera) {'),b=src.indexOf('    // needRT(on)',a);assert(a>0&&b>a);
+const a=src.indexOf('    function render('),b=src.indexOf('    // needRT(on)',a);assert(a>0&&b>a);
 const world={},garage={},camera={updateWorldMatrix(){calls.push('matrix');}},rt={},calls=[];
 const c={S:{rt,fsScene:{},fsCam:{}},AUTO:{on:false},renderer:{getRenderTarget:()=>null,setRenderTarget(){},render(sc){calls.push(sc===world?'world':sc===garage?'garage':'resolve');}}};
 vm.createContext(c);vm.runInContext(src.slice(a,b)+';this.draw=render;',c);

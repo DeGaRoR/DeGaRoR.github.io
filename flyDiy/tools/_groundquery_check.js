@@ -7,7 +7,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm'), assert = r
 const ROOT = path.join(__dirname, '..');
 const CORE_MATH = require('./_core_math_global.js');
 const src = fs.readFileSync(path.join(ROOT, 'src/core/27_premises.js'), 'utf8').replace(/\r\n/g, '\n');
-const at = src.indexOf('  function roadEndIn(it, x, z) {'), end = src.indexOf('  // `reach`', at);
+const at = src.indexOf('  function roadEndIn('), end = src.indexOf('  // `reach`', at);
 assert(at >= 0 && end > at, 'visual end helper exists');
 const fastSource = src.slice(at, end);
 const walkSource = "  function roadEndIn(it, x, z) {                  // metres inside the nearer DEAD end, along the road (Infinity: not near one)\n    const pts = it.road && it.road.pts, n = pts ? pts.length : 0;\n    if (n < 2 || (pts[0][0] === pts[n - 1][0] && pts[0][1] === pts[n - 1][1])) return Infinity;\n    const DE = roadDeadEnds(it);\n    if (!DE[0] && !DE[1]) return Infinity;\n    let best = Infinity, bi = 1, bt = 0;\n    for (let i = 1; i < n; i++) {\n      const a = pts[i - 1], b = pts[i], dx = b[0] - a[0], dz = b[1] - a[1], l2 = dx * dx + dz * dz;\n      const t = l2 > 1e-12 ? ((x - a[0]) * dx + (z - a[1]) * dz) / l2 : 0, tc = Math.max(0, Math.min(1, t));\n      const d = HYP2(x - (a[0] + dx * tc), z - (a[1] + dz * tc));\n      if (d < best) { best = d; bi = i; bt = t; }\n    }\n    const len = i => HYP2(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);\n    let e = Infinity;\n    if (bi === 1 && DE[0]) e = bt * len(1);\n    if (bi === n - 1 && DE[1]) e = Math.min(e, (1 - bt) * len(n - 1));\n    return e;\n  }\n";

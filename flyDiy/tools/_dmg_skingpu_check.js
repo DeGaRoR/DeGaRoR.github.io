@@ -440,8 +440,8 @@ const yes = (ok, msg) => { checks++; if (!ok) fails++; console.log('  ' + (ok ? 
     // compileCraftLinks - and, on the lab's ?latelinks=bg, from its background pass behind the garage, after the scuff's)
     // as well as at the first break - a second prepare() finds it made; nothing else links it)
     const prep = (app.match(/SKIN_GPU\.prepare\(/g) || []).length, prepIn = /function brkGpu\(K\) \{[\s\S]{0,400}SKIN_GPU\.prepare\(renderer\);/.test(app);
-    const cpFn = app.slice(app.indexOf('function crashPrelink(inW) {'), app.indexOf('function crashPrelink(inW) {') + 1500);
-    const prepPre = app.indexOf('function crashPrelink(inW) {') > 0 && /window\.FLYDIY_SKINGPU !== false && renderer\) SKIN_GPU\.prepare\(renderer\)/.test(cpFn)
+    const cpFn = app.slice(app.indexOf('function crashPrelink('), app.indexOf('function crashPrelink(') + 1500);
+    const prepPre = app.indexOf('function crashPrelink(') > 0 && /window\.FLYDIY_SKINGPU !== false && renderer\) SKIN_GPU\.prepare\(renderer\)/.test(cpFn)
       && /\.then\(\(\) => crashPrelink\(inW\)\)/.test(app)
       && (app.match(/crashPrelink\(/g) || []).length === 2 + (/lateBgScuff\(\)\)\.then\(\(\) => crashPrelink\(craftInWorldNow\)\)/.test(app) ? 1 : 0);   // (its definition, the call in compileCraftLinks, the lab's background pass's)
     yes(guard && gpuCalls === 1 && inCage && prep === 2 && prepIn && prepPre, 'app.js: the GPU riding (brkGpu) is reached once, inside brkCage past the damage state\'s guard (nothing broken: it returns first); its program is linked there (at the first break) and by the roll-out\'s crash prelink (row 14: once a model, the switch respected) - nowhere else');
@@ -463,7 +463,7 @@ const yes = (ok, msg) => { checks++; if (!ok) fails++; console.log('  ' + (ok ? 
     yes(wOk && skips === 6, 'app.js poseModel: a group the wreck rides whole skips its rig row (' + skips + ' rows: rigs, struts, legs, surfaces, anchored, links) only while the page holds a break, only for an active whole-riding record with its rest normals; nothing broken: every row as the base');
     // G1818 (the box, 12:50): under the physics worker the page's sim is the view's mirror - its damage state too
     const link = code(fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'sim_link.js'), 'utf8'));
-    const att = link.slice(link.indexOf('function attach()'), link.indexOf('function detach()'));
+    const att = link.slice(link.indexOf('function attach('), link.indexOf('function detach('));
     const savedL = (/for \(const k of \[([^\]]*)\]\) saved\[k\] = own\(k\);/.exec(att) || [])[1] || '';
     yes(/'dmgState'/.test(savedL) && /def\('dmgState',\s*\{[^}]*value:\s*\(\)\s*=>\s*V\.dmgState\(\)/.test(att)
       && /function dmgNow\(\) \{\s*if \(!sim\) return null;\s*if \(sim\.dmgState\) return sim\.dmgState\(\);/.test(app),

@@ -1721,7 +1721,7 @@ if (SELFTEST) {
 // frame); the shipped maps' means now come with the page (src/viewer/tex_means.js, tools/tex_means.py)
 {
   const RP = fs.readFileSync(path.join(TOOLS, '..', 'src', 'viewer', 'render_premises.js'), 'utf8');
-  const i0 = RP.indexOf('  function meanOf(tex) {'), i1 = i0 >= 0 ? RP.indexOf('\n  }\n', i0) : -1, body = i1 > i0 ? RP.slice(i0, i1) : '';
+  const i0 = RP.indexOf('  function meanOf('), i1 = i0 >= 0 ? RP.indexOf('\n  }\n', i0) : -1, body = i1 > i0 ? RP.slice(i0, i1) : '';
   check(!!body && !/drawImage|getImageData/.test(body) && /TEX_MEANS/.test(body), '22 meanOf reads TEX_MEANS and draws / reads back no canvas (a map with none is measured off the frame)');
   let TM = null;
   try { TM = new Function(fs.readFileSync(path.join(TOOLS, '..', 'src', 'viewer', 'tex_means.js'), 'utf8') + '\nreturn TEX_MEANS;')(); } catch (e) {}

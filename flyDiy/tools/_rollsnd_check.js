@@ -384,7 +384,7 @@ function checkWiring(M, F) {
   const a = M.app, i0 = a.indexOf('function rollAnimPlay('), body = a.slice(i0, a.indexOf('function rollAnimSolo', i0));
   if (!/handover: !!handover/.test(body)) F.push('WIRING: rollAnimPlay does not hand the shot `handover`');
   if (!/audioPose: window\.AUDIO && AUDIO\.space \? AUDIO\.space\.shotPose : null/.test(body)) F.push('WIRING: rollAnimPlay does not hand the shot space.js\'s shotPose');
-  const j0 = a.indexOf('function rollAnim(trip, next)'), ra = a.slice(j0, a.indexOf('function rollOutStand', j0));
+  const j0 = a.indexOf('function rollAnim('), ra = a.slice(j0, a.indexOf('function rollOutStand', j0));
   if (!/\}, true\);/.test(ra)) F.push('WIRING: the roll-out does not ask for the handover');
   const so = a.slice(a.indexOf('function rollAnimSolo'), a.indexOf('window.FLYDIY_ROLLANIM = rollAnimSolo'));
   if (/\}, true\)/.test(so)) F.push('WIRING: the solo shot hands over (it goes back to the shed: every field must come back)');

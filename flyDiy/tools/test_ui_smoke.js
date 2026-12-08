@@ -167,7 +167,7 @@ if (html.indexOf('id="boot"') < 0 || html.indexOf('id="boot"') > html.indexOf('<
   const app = pick('function setAircraft', 'app');
   if (!/  if \(FREIGHT_PAGE\) window\.FLYDIY_STRAP = /.test(app) || !/  if \(FREIGHT_PAGE\) setInterval\(\(\) => \{ try \{ if \(inGarage\) fsRigDue\(\); fsSync\(\); \} catch \(e\) \{\} \}, 700\);/.test(app)) throw new Error('app.js: window.FLYDIY_STRAP / the strap drawing\'s timer are not behind the flags');
   if (!/if \(!FREIGHT_PAGE \|\| !sim \|\| typeof sim\.setFreight !== 'function'\) return null;/.test(app)) throw new Error('app.js: the strap\'s masses are not behind the flags');
-  const ro = app.slice(app.indexOf('function rollOutStand()'), app.indexOf('fullReset();', app.indexOf('function rollOutStand()')));
+  const ro = app.slice(app.indexOf('function rollOutStand('), app.indexOf('fullReset();', app.indexOf('function rollOutStand(')));
   if (!/BENCH_ROLLOUT[\s\S]*playerFlightStart\(\);[\s\S]*fsFlightStart\(\);/.test(ro)) throw new Error('app.js: the load does not go aboard at the roll-out, after the bench\'s fingerprint and before the reset');
   if (!/try \{ fsGarage\(\); \} catch \(e\) \{\}/.test(app)) throw new Error('app.js: the shed does not take the load off');
   if (!/if \(CAREER_DEV\) out\.freight = fsStop\(\);/.test(app)) throw new Error('app.js: the stop does not hand the next stage\'s load over');

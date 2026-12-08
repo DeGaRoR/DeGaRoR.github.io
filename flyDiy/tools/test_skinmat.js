@@ -700,7 +700,7 @@ check((SRC.match(/aeroDep = max\(aeroDep,/g) || []).length >= 3,
   'aeroStructure does not report its sag valleys');
 {
   // the glass: the shared block, a per-pane multiplier, no bake of the years
-  const g0 = SRC.indexOf('function aeroGlass(THREE, o)');
+  const g0 = SRC.indexOf('function aeroGlass(');
   const gs = SRC.slice(g0, SRC.indexOf('\n}\n', g0));
   check(/m\.userData\.aeroD = aeroSharedU\(THREE\);/.test(gs),
     'the glass does not read the shared block — the flown pane cannot weather');
@@ -1705,7 +1705,7 @@ if (process.argv.includes('--selftest')) {
   // The builder's dials are still the floor: the block ADDS to them.
   check(/uWearK:\s*\{\s*value: wr \}/.test(SK),
         'glazing: the pane has no per-pane multiplier uniform on the macros');
-  check(/m\.userData\.aeroD = aeroSharedU\(THREE\);/.test(SK.slice(SK.indexOf('function aeroGlass(THREE, o)'))),
+  check(/m\.userData\.aeroD = aeroSharedU\(THREE\);/.test(SK.slice(SK.indexOf('function aeroGlass('))),
         'glazing: the pane does not read the shared block — the flown pane cannot weather');
   check(!/if \(k === 'touch'\) return Math\.min\(1, v \+ wr/.test(SK),
         'glazing: the years are baked into the handling again (a slider would rebuild the pane)');
@@ -1915,7 +1915,7 @@ function patternGate() {
   check(UI.indexOf('tc.dataset.clr = q + slot;') >= 0
         && UI.indexOf("DEC[q + 'Clr'] = tc.checked ? (v | bit) : (v & ~bit);") >= 0,
     'patterns: no colour well offers TRANSPARENT');
-  const ap = UI.slice(UI.indexOf('function applyDecals()'), UI.indexOf('function applyDecals()') + 1600);
+  const ap = UI.slice(UI.indexOf('function applyDecals('), UI.indexOf('function applyDecals(') + 1600);
   check(ap.indexOf('decFitApply(A);') > 0 && ap.indexOf('decFitApply(A);') < ap.indexOf('A.aeroDecalsFor('),
     'patterns: a fitted layer is placed AFTER the list is built — the first frame lands where it was');
   const fa = UI.slice(UI.indexOf('function decFitApply('), UI.indexOf('function decFitGrey('));

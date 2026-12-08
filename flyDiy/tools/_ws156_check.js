@@ -68,14 +68,14 @@ function run(R) {
   ok(JSON.stringify(R.playerSandboxHangars(J(sb))) === JSON.stringify(sb), '2 today\'s sandbox (a club HOME) byte-identical');
   { const car = J(hit); car.mode = 'career'; ok(R.playerSandboxHangars(J(car)).sheds.HOME.shell === 'works', '2 a career\'s works HOME is never touched'); }
   // 3 THE PAGE
-  const A = R.__app, i0 = A.indexOf('function sandboxWideRoom()'), i1 = i0 < 0 ? -1 : A.indexOf('\n  }\n', i0);
+  const A = R.__app, i0 = A.indexOf('function sandboxWideRoom('), i1 = i0 < 0 ? -1 : A.indexOf('\n  }\n', i0);
   const body = i0 < 0 || i1 < 0 ? '' : A.slice(i0, i1);
   ok(!!body, '3 app.js has sandboxWideRoom');
   ok(!/setShell/.test(body), '3 sandboxWideRoom re-shells nothing (no setShell)');
   ok(/playerWideHangar\(/.test(body) && /playerGoTo\(/.test(body), '3 sandboxWideRoom goes to the hangar that takes it (playerWideHangar -> playerGoTo)');
   ok(/storeFloorFollows\(/.test(body) && /roomFollow\(\)/.test(body) && /playerSave\(\)/.test(body), '3 the build on its floor, the room follows, the document saved');
   ok(!/setShell\(\s*['"]works['"]\s*\)/.test(A), '3 nothing in app.js calls setShell(\'works\')');
-  ok(/sandboxWideRoom\(\);/.test(A.slice(A.indexOf('function enterGarage()'), A.indexOf('function enterGarage()') + 4000)), '3 enterGarage still calls sandboxWideRoom');
+  ok(/sandboxWideRoom\(\);/.test(A.slice(A.indexOf('function enterGarage('), A.indexOf('function enterGarage(') + 4000)), '3 enterGarage still calls sandboxWideRoom');
   return { fails, checks };
 }
 

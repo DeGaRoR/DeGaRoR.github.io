@@ -31,7 +31,7 @@ const ok = (m, c) => results.push({ m, c: !!c });
 
 // ---- lift bayCage out of the layer -----------------------------------------
 const src = fs.readFileSync(SRC, 'utf8');
-const at = src.indexOf('function bayCage(geo) {');
+const at = src.indexOf('function bayCage(');
 ok('bayCage is present in ' + path.basename(SRC), at >= 0);
 let bayCage = null;
 if (at >= 0) {

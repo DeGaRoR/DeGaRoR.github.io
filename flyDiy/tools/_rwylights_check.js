@@ -205,7 +205,7 @@ if (check(!!J, 'Jolene composes in node (island_node + its premises fixture)')) 
   // (LOOK-1 6dba7723b reads the transmittance through apScaled() - the weather's haze; still a product, nothing added)
   check(/gl_FragColor\.rgb \*= (apScaled\()?atmoAP\(\)\)?\.a;/.test(RW) && /mistApply\(vec3\(1\.0\), rwV, rwL, cameraPosition\.y\) - mistApply\(vec3\(0\.0\)/.test(RW), 'the haze transmits the light and adds nothing to the sprite');
   check(/\.declare\('runway', 'runway lights', 'emissive', \(\) => \{ RWY\.U\.lvl\.value = 0; RWY\.shown = false; for \(const g of RWY\.glows\) g\.visible = false; \}\)/.test(RW), 'the NIGHT strip still mutes them (the switchboard\'s `runway`)');
-  const ap = RW.slice(RW.indexOf('  function runwayLightsApply('), RW.indexOf('  function applyWorldLights()'));
+  const ap = RW.slice(RW.indexOf('  function runwayLightsApply('), RW.indexOf('  function applyWorldLights('));
   check(!/for \(let i/.test(ap) && /if \(RWY\.shown !== show\) \{ RWY\.shown = show; for \(const g of RWY\.glows\) g\.visible = show; \}/.test(ap), 'nothing per light per frame: one uniform; the strips\' layers hidden by day (a loop over the strips, only when the state turns)');
 }
 

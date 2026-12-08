@@ -1,7 +1,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm'), assert = require('assert');
 const src = fs.readFileSync(process.env.HULL_SOURCE || path.join(__dirname, '../src/viewer/app.js'), 'utf8');
-const start = src.indexOf('  function craftHullWarm() {'), end = src.indexOf('  function compileCraftLinks() {', start);
+const start = src.indexOf('  function craftHullWarm('), end = src.indexOf('  function compileCraftLinks(', start);
 assert(start > 0 && end > start, 'loader helper present');
 assert(src.includes('.then(() => craftHullWarm()).then(() => hybridWarm()).then(release,'), 'reflection awaited and main light state restored before release');
 async function check(fail) {

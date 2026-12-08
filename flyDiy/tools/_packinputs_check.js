@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert');
 const s=fs.readFileSync(process.env.PACK_SOURCE||path.join(__dirname,'../src/viewer/house_tarr.js'),'utf8');
-const a=s.indexOf('    function packOff(px, A, N) {'),b=s.indexOf('    // ---- the materials',a);
+const a=s.indexOf('    function packOff('),b=s.indexOf('    // ---- the materials',a);
 assert(a>0&&b>a);
 async function check(failedFetch){
   let draws=0,fetches=0,posts=0,revoked=0,terminated=0;

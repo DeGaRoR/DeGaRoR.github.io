@@ -789,7 +789,7 @@ for (const [name, file, gps, want, onLine, allDials] of PANELS) {
   check(/m\.panel === 'gps' \|\| m\.panel === 'gps2'\) && window\.FLYDIY_GPS/.test(app), 'H app.js builds the screen on the GPS\'s own material (the editor block need not be loaded; G2815: the second display\'s too)');
   check(/avionics: 'swAvionics'/.test(app), 'H W2: the shed\'s avionics click is the shed\'s swAvionics');
   {
-    const iG = app.indexOf('function enterGarage()');
+    const iG = app.indexOf('function enterGarage(');
     check(iG > 0 && app.indexOf('window.FLYDIY_GPS.standby()', iG) > iG && app.indexOf('window.FLYDIY_GPS.standby()', iG) - iG < 1500,
       'H app.js: entering the garage puts the GPS back in standby (the flight releases it)');
   }

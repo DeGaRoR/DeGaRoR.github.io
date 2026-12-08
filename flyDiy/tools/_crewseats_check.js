@@ -103,11 +103,11 @@ function sourceRows() {
   const row = (id, ok, what) => rows.push({ id, ok: !!ok, what, detail: '' });
   const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
   const app = rd('src/viewer/app.js'), parked = rd('src/viewer/parked.js'), crew = rd('tools/_cage_crew.js'), energy = rd('tools/_cage_energy.js');
-  const ro = app.indexOf('  function rollOut(after, sync) {'), roDoor = app.indexOf('fsCrewSync(true);', ro), roTrip = app.indexOf("tripOpen('rollout')", ro);
+  const ro = app.indexOf('  function rollOut('), roDoor = app.indexOf('fsCrewSync(true);', ro), roTrip = app.indexOf("tripOpen('rollout')", ro);
   row('7a', ro > 0 && roDoor > ro && roDoor < roTrip, 'the roll-out sets the door NOW, before its trip (the snapshot takes the job\'s crew)');
   row('7b', /id: 'snapshot', part: 'craft', label: 'committing your build', w: 8, key: \(\) => snapKey\(buildKey\(\)\)/.test(app) && /tripKeys\.snapshot = snapKey\(x\.key\)/.test(app),
       'the snapshot\'s key carries the job (and syncApply records it so: no snapshot every roll-out)');
-  const fp = app.slice(app.indexOf('  function fsPeople() {'), app.indexOf('  // G3619 (PEOPLE, the user 25 Oct)'));
+  const fp = app.slice(app.indexOf('  function fsPeople('), app.indexOf('  // G3619 (PEOPLE, the user 25 Oct)'));
   row('7c', fp.length > 0 && !/figM/.test(fp) && /livePeople\(/.test(fp), 'fsPeople copies no pilot record (the crew layer\'s own, after a stop)');
   row('7d', /if \(inGarage\) fsCrewSync\(\);/.test(app) && !/fsChairs\(/.test(app), 'the shed\'s tick sets the door; the chairs are no longer hidden after the fact');
   row('7e', /W\.FLYDIY_CREW_PILOT = null; W\.FLYDIY_CREW_JOB = null;/.test(parked) && /unAs\(\); crewBack\(\);/.test(parked) && (parked.match(/crewBack\(\)/g) || []).length >= 2,

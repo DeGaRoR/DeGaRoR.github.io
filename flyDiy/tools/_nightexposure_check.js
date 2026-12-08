@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert');
-const s=fs.readFileSync(process.env.NIGHT_EXPOSURE_SOURCE||path.join(__dirname,'../src/viewer/render_world.js'),'utf8'),a=s.indexOf('  const LE = { on:'),b=s.indexOf('  function dayApply()',a);assert(a>0&&b>a);
+const s=fs.readFileSync(process.env.NIGHT_EXPOSURE_SOURCE||path.join(__dirname,'../src/viewer/render_world.js'),'utf8'),a=s.indexOf('  const LE = { on:'),b=s.indexOf('  function dayApply(',a);assert(a>0&&b>a);
 class Col { constructor(){this.r=this.g=this.b=1;}copy(c){this.r=c.r;this.g=c.g;this.b=c.b;return this;}lerp(c,k){this.r+=(c.r-this.r)*k;this.g+=(c.g-this.g)*k;this.b+=(c.b-this.b)*k;return this;} }
 let base=1.12,writes=0;const sun={intensity:1,color:new Col()},hemi={intensity:.2,color:new Col(),groundColor:new Col()},renderer={toneMappingExposure:base},G={exposureBase:()=>base,setExposure(r,v){base=v;writes++;r.toneMappingExposure=v;}};
 const c={C:()=>new Col(),window:{GFX:G},sun,hemi,renderer};vm.createContext(c);vm.runInContext(s.slice(a,b)+';this.test={LE,lightTake,lightEase,lightShow};',c);const T=c.test;
@@ -19,7 +19,7 @@ T.LE.on=false;T.lightTake(2);assert.strictEqual(base,2,'disabled ease applies ta
 // Execute the actual post-selection light-aim block: lunar direction, solar direction, and horizon clamp.
 // (NIGHT-LOOK: the block calls G2600's keyAim - SUN clamped for the shadows, KEY_SKY the true direction - run with it)
 const keyStart=s.indexOf('    // applyDay selects the key with hysteresis.'),keyEnd=s.indexOf('    const dim =',keyStart);assert(keyStart>0&&keyEnd>keyStart);
-const kaStart=s.indexOf('  function keyAim(d) {'),kaEnd=s.indexOf('\n  }\n',kaStart)+4;assert(kaStart>0&&kaEnd>kaStart);
+const kaStart=s.indexOf('  function keyAim('),kaEnd=s.indexOf('\n  }\n',kaStart)+4;assert(kaStart>0&&kaEnd>kaStart);
 const V3=()=>({x:0,y:0,z:0,set(x,y,z){this.x=x;this.y=y;this.z=z;return this;},copy(o){return this.set(o.x,o.y,o.z);}});
 const vec=V3(),key=V3();
 const aim={ATMO_ON:true,SKY_LIGHT:{isMoon:true},day:{moon:[.6,.8,0]},v:[0,.5,Math.sqrt(.75)],SUN:vec,KEY_SKY:key,SUN_MIN_Y:Math.sin(2*Math.PI/180),Math};vm.createContext(aim);

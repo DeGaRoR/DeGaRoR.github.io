@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert/strict');
 const THREE=require('../vendor/three.min.js'),src=fs.readFileSync(path.join(__dirname,'../src/viewer/app.js'),'utf8');
-const begin=src.indexOf('  function probeLightPadding(subjects) {'),end=src.indexOf('  function probeCompileDress(fn)',begin);
+const begin=src.indexOf('  function probeLightPadding('),end=src.indexOf('  function probeCompileDress(',begin);
 assert(begin>=0&&end>begin);
 const scene=new THREE.Scene(),subject=new THREE.Group();scene.add(new THREE.PointLight(0xffffff,2));scene.add(subject);
 subject.add(new THREE.PointLight(0xffffff,3));subject.add(new THREE.SpotLight(0xffffff,4));

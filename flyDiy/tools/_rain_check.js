@@ -119,7 +119,7 @@ const at = (m, i, j) => [(i + 0.5) / N * m.span, (j + 0.5) / N * m.span];   // a
      '7g the streaks take the log-depth chunks (after the final gl_Position) and declare their GLSL3 output');
   ok(SRC.indexOf('side: THREE.DoubleSide,') > 0, '7h the streak quads are drawn DOUBLE-SIDED: their winding follows the streak on screen (a falling drop winds clockwise - FrontSide culled every one, 17 Nov)');
   // 7f LAZY: the page makes it only when the eye's rain is above 0 and the tier is not off; ?rain=0 never makes it
-  const sy = APP.slice(APP.indexOf('function syncRainFx(dt) {'), APP.indexOf("window.RAIN_LIVE ="));
+  const sy = APP.slice(APP.indexOf('function syncRainFx('), APP.indexOf("window.RAIN_LIVE ="));
   const guard = sy.indexOf("if (!(R > 0 || dayRains) || tier === 'off'"), make = sy.indexOf('RAIN_FX.make(THREE)');
   ok(guard > 0 && make > guard && sy.indexOf("RAIN_Q === 0 ? 'off'") > 0 && APP.indexOf('if (!inGarage) syncRainFx(running ? fdt : 0);') > 0,
      '7f the program is made on a day that rains (since 21 Nov: ahead of the shower, linked off the frame - 12), never on a dry day or under ?rain=0; synced each frame out of the shed'); }

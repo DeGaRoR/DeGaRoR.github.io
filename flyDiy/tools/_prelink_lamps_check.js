@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert');
 const text=fs.readFileSync(path.join(__dirname,'../src/viewer/app.js'),'utf8');
-const start=text.indexOf('function withWorldLampSignature(fn) {'),end=text.indexOf('\n  const worldPrelinkDress',start);
+const start=text.indexOf('function withWorldLampSignature('),end=text.indexOf('\n  const worldPrelinkDress',start);
 assert(start>=0&&end>start);
 let desired=true,calls=0;const lamps={armed:false,pool:[]};
 const ctx={location:{search:'?prelinklamps=1'},WF:{premises:{lamps},lampsWant:()=>desired,lampsArm(on){calls++;if(!lamps.pool.length)lamps.pool=Array.from({length:8},()=>({intensity:0}));lamps.armed=on;if(!on)for(const l of lamps.pool)l.intensity=0;}}};

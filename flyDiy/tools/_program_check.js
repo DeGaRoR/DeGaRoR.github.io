@@ -222,7 +222,7 @@ function warmThenFrame(useOld) {
   // The asynchronous compiler dresses only its synchronous slices. No subject or
   // camera state may remain changed while another task or the live view runs.
   {
-    const at = app.indexOf('  function probeCompileDress(fn) {'), end = app.indexOf('  // G584: THE GENERATORS ARE KEPT.', at);
+    const at = app.indexOf('  function probeCompileDress('), end = app.indexOf('  // G584: THE GENERATORS ARE KEPT.', at);
     const craft = { visible: true }, edSit = { visible: true }, refSit = { visible: false }, bpSit = { visible: true };
     const hangar = { shafts: { visible: true } }, camera = { layers: { mask: 1073741825 } };
     const state = { craft, edSit, refSit, bpSit, hangar, camera, craftInProbe: false, hangarScene: null };
@@ -258,7 +258,7 @@ function warmThenFrame(useOld) {
   const pattern = { nodes: [{ id: 'a', x: 0, z: 0, kind: 'hold', hdg: 0 }, { id: 'b', x: 5, z: 0, kind: 'stand' }],
     routes: { out: [['a', 'b'], ['a', 'b']], back: [['b', 'a'], ['b', 'a']] }, approaches: [] };
   const app = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'app.js'), 'utf8');
-  const start = app.indexOf('  function patternVisFor('), end = app.indexOf('  function applyRoute()', start);
+  const start = app.indexOf('  function patternVisFor('), end = app.indexOf('  function applyRoute(', start);
   Object.assign(ctx, { scene, def: { params: { gen: { span: 10 } } }, world: { terrainH: () => 0 },
     sitePattern: () => pattern, patternPath: () => ({ pts: [{ x: 0, z: 0, hdg: 0 }, { x: 5, z: 0, hdg: 0 }] }) });
   const counts = [];

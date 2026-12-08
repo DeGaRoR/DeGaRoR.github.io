@@ -48,7 +48,7 @@ async function run(src, files) {
   const load = G.slice(G.indexOf('const loadSlot = n =>'), G.indexOf('const loadSlot = n =>') + 1400);
   ok(/loadSpec\([\s\S]{0,800}PLANE_THUMB\.saved\(n\)/.test(load), 'garage.js loadSlot: PLANE_THUMB.saved(n) after the load');
   ok(/lsDel\(SLOT \+ n\);[\s\S]{0,200}PLANE_THUMB\.forget\(n\)/.test(G), 'garage.js delete: PLANE_THUMB.forget(n)');
-  const card = A.slice(A.indexOf('function storeCard(name)'), A.indexOf('function storeCard(name)') + 1200);
+  const card = A.slice(A.indexOf('function storeCard('), A.indexOf('function storeCard(') + 1200);
   ok(/PLANE_THUMB\.get\('mine:' \+ name\)/.test(card) && card.indexOf('PLANE_THUMB.get') < card.indexOf('PARKED.fleetThumb'), "app.js storeCard: PLANE_THUMB.get('mine:' + name) first");
   ok(/addEventListener\('plane-thumb'/.test(U), "storage_ui.js: redraws on 'plane-thumb'");
   // ---- THE LIVE DRAW OFF: the source as shipped, in its own stub window

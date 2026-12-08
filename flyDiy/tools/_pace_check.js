@@ -323,7 +323,7 @@ function med0(a) { const s = a.slice().sort((x, y) => x - y); return s[s.length 
   const THREE = require(path.join(__dirname, '..', 'vendor', 'three.min.js'));
   const END = '    return headCam.p;\n  };';
   const h0 = src.indexOf('  const headCam = { off: new THREE.Vector3()'), h1 = src.indexOf(END, h0);
-  const e0 = src.indexOf('  function easeK(k, dt) {'), e1 = src.indexOf('\n', e0);
+  const e0 = src.indexOf('  function easeK('), e1 = src.indexOf('\n', e0);
   verdict(h0 > 0 && h1 > h0 && e0 > 0, "the head's block (headCam .. update) and easeK found in app.js");
   if (h0 > 0 && h1 > h0 && e0 > 0) {
     const code = src.slice(e0, e1) + '\n' + src.slice(h0, h1 + END.length) + '\nreturn headCam;';

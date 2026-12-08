@@ -70,7 +70,7 @@ const rd = f => fs.readFileSync(path.join(T, f), 'utf8');
         'G2781: the FrontSide pane has no outward-winding guard (an inside-out loft would show its inside)');
   // the glazing it borrows is a real glass: aeroGlass marks itself for the understudy and the snapshot
   const SK = stripComments(fs.readFileSync(path.join(T, '..', 'src', 'viewer', 'aeroskin.js'), 'utf8'));
-  const ag = SK.slice(SK.indexOf('function aeroGlass(THREE, o)'));
+  const ag = SK.slice(SK.indexOf('function aeroGlass('));
   check(/m\.userData\.aeroFinish = 'glass'/.test(ag.slice(0, 8000)),
         'G2781: aeroGlass no longer stamps aeroFinish \'glass\' — the flown pane would rebuild as covering');
 }

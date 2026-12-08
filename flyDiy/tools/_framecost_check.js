@@ -1357,7 +1357,7 @@ async function main() {
   // The census above boots the SANDBOX (HOME alone): no side shed is built, so these rows hold what a held one may cost.
   {
     const RWs = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'render_world.js'), 'utf8'), APs = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'app.js'), 'utf8');
-    const sps = RWs.slice(RWs.indexOf('function setPlayerSheds(list)'), RWs.indexOf('playerSheds = setPlayerSheds;'));
+    const sps = RWs.slice(RWs.indexOf('function setPlayerSheds('), RWs.indexOf('playerSheds = setPlayerSheds;'));
     ok(/shedNodeAt\(/.test(sps) && /const merged = SHELL\.merge \? mergeShell\(shed\.group, SHELL\.castMin\) : null;/.test(RWs.slice(RWs.indexOf('function shedNodeAt('), RWs.indexOf('standShed(shedDims);'))),
        'S3 source: a side hangar is HOME\'s build - merged by material, its coarse rung and LOD (shedNodeAt), ~ the club shed\'s draws each');
     ok(/\.slice\(0, 2\)/.test(sps) && /q\.id !== 'HOME'/.test(sps), 'S3 source: at most two side sheds, never HOME\'s twice');

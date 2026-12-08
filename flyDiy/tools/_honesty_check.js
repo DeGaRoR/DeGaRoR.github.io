@@ -106,7 +106,7 @@ const ok = (cond, msg) => { checks++; if (!cond) fails.push(msg); return !!cond;
 // ---- WIRING -----------------------------------------------------------------
 {
   const app = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'app.js'), 'utf8');
-  const i0 = app.indexOf('function applyRoute()'), i1 = app.indexOf('let pilotChoice', i0);
+  const i0 = app.indexOf('function applyRoute('), i1 = app.indexOf('let pilotChoice', i0);
   const ar = i0 >= 0 && i1 > i0 ? app.slice(i0, i1) : '';
   ok(ar.length > 0, 'applyRoute is not where the gate expects it');
   ok(/standFor\(st, shedD, stGround\)/.test(ar), 'applyRoute does not hand standFor the world\'s ground');

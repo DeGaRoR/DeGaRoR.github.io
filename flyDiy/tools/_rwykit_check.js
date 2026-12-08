@@ -136,7 +136,7 @@ console.log('GATE RWYKIT - the runway kit (WS-138)');
       'AIDS the glow\'s GLSL fits the vendor\'s types: vColor is a vec4 in three r186, touched only as vColor.rgb (the program compiles)', bare + ' bare uses'); }
   // 3 DEG EVERY END (A0 1 Dec, the user's expectation; WS-153 aligns the pilot): the record's kit.papiGs, else 3 - never the
   // runway model's raised slope (those ends are listed for the user)
-  { const f = RW.slice(RW.indexOf('  function aidGsOf(a, e) {'), RW.indexOf('\n  }\n', RW.indexOf('  function aidGsOf(a, e) {')));
+  { const f = RW.slice(RW.indexOf('  function aidGsOf('), RW.indexOf('\n  }\n', RW.indexOf('  function aidGsOf(')));
     ok(/const RWY_AID_GS = 3;/.test(RW) && /return said > 0 \? said : RWY_AID_GS;/.test(f) && !/siteRunwayModel/.test(f), 'AIDS every end\'s aids at 3 deg unless its record sets kit.papiGs (the runway model never raises them)'); }
   const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   const whiteK = (u, eye) => smooth(u.set - band, u.set + band, Math.atan2(eye[1] - u.y, Math.hypot(eye[0] - u.x, eye[2] - u.z)));

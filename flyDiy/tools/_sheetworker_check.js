@@ -337,7 +337,7 @@ function sectionPage() {
   console.log('3 THE PAGE (source)');
   let APP = rd('src/viewer/app.js');
   if (SELF) APP = APP.replace('indicatorsStale();\n      if (gInd', 'shakeOf();\n      if (gInd');
-  const bi0 = APP.indexOf('function buildIndicators() {');
+  const bi0 = APP.indexOf('function buildIndicators(');
   const bi = APP.slice(bi0, APP.indexOf('\n  }\n', bi0));
   ok(/SHEET && !SHEET\.dead[^]*?!shakeKnown\(\) && sheetAsk\(\)\) \{\s*indicatorsStale\(\);/.test(bi) && bi.indexOf('shakeOf()') > bi.indexOf('indicatorsStale()'),
      'the posts: with the thread up and no answer known, buildIndicators asks the thread and keeps the standing posts dimmed - before any shakeOf; a link that does not take it (the node page) falls to the page\'s run');
