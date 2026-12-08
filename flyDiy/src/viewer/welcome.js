@@ -546,8 +546,12 @@
     // (?beta=0 leaves it: the remembered flag cleared - a browser that opened beta.html once is the game again)
     // (the user 4 Dec, 'stuck in beta test mode': the address alone - ?beta=1 - makes the beta; the old remembered flag is cleared)
     try { localStorage.removeItem('flydiy.beta'); BETA = /[?&]beta=1(&|$)/.test(location.search || ''); } catch (e) {}
+    // WS-255 (the user 7 Dec, the second batch: "I have a second batch of beta testers, which will need the tutorial and
+    // everything"): the beta adds New career (it starts at the tutorial) and Continue (a tester's career, the tab closed
+    // and opened again); the rest stays hidden
+    const BETA_ROWS = ['sandbox', 'settings', 'career', 'continue'];
     const row = (k, ico, label, sub, tag, on) => {
-      if (BETA && k !== 'sandbox' && k !== 'settings') return el('button', 'wmode');
+      if (BETA && !BETA_ROWS.includes(k)) return el('button', 'wmode');
       const b = el('button', 'wmode'); b.type = 'button'; b.dataset.mode = k; b.setAttribute('role', 'menuitem');
       b.appendChild(el('span', 'wico', ico));
       const t = el('span', null, label); if (sub) t.appendChild(el('small', null, sub)); b.appendChild(t);

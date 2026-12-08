@@ -11,7 +11,8 @@
 // The beta: beta.html -> index.html?beta=1, remembered as localStorage flydiy.beta (welcome.js's menu, garage.js isBeta).
 // Boots of the real garage (tools/plane_shot.js, SwiftShader, a fresh profile each; plane_shot's page is a rig, so the
 // first-load Cub is asked with ?firstcub=1):
-//   BETA (?beta=1)   the mode menu holds only Sandbox and Settings; the plane list is EXACTLY builds/lists/official_planes.json's
+//   BETA (?beta=1)   the mode menu holds only Sandbox, Settings, New career and Continue (WS-255, 8 Dec: the second batch
+//                    plays the tutorial); the plane list is EXACTLY builds/lists/official_planes.json's
 //                    rows, in its order; every picker empty of the rest: no candidates, no official pool (New Plane's
 //                    pools); the fresh profile opened the plane list's row 1 itself (its file); every beta row's thumbnail
 //                    and hero resolve on the live paths; the plaque's Retake picture shoots the stand as the row's picture
@@ -145,8 +146,12 @@ console.log('BETA the beta boot (?beta=1)');
   if (ok(P, 'BETA: the garage booted in beta and the probe ran', P ? '' : tail)) {
     ok(P.beta === true, 'BETA: the page is the beta (?beta=1 / flydiy.beta)');
     const menu = P.menu || [];
-    ok(menu.length === 2 && menu.includes('sandbox') && menu.includes('settings'),
-      'BETA: the mode menu holds only Sandbox and Settings (story, career, garage-only, mission editor hidden)', JSON.stringify(menu) + (P.menuErr ? ' ' + P.menuErr : ''));
+    // (re-pinned 8 Dec, WS-255, the user 7 Dec for the second batch: "I have a second batch of beta testers, which will need
+    // the tutorial and everything" - New career (it starts at the tutorial) and Continue joined Sandbox and Settings; a
+    // fresh profile has no career, so no Continue row)
+    const BETA_OK = ['sandbox', 'settings', 'career', 'continue'];
+    ok(['sandbox', 'settings', 'career'].every(k => menu.includes(k)) && menu.every(k => BETA_OK.includes(k)),
+      'BETA: the mode menu holds only Sandbox, Settings, New career and Continue (no-tutorial career, the careers list, garage-only, mission editor hidden)', JSON.stringify(menu) + (P.menuErr ? ' ' + P.menuErr : ''));
     const want = (P.file || []).filter(n => !(P.deleted || []).includes(n));
     ok(Array.isArray(P.list) && JSON.stringify(P.list) === JSON.stringify(want),
       'BETA: the plane list (Fleet, New Plane\'s real planes) is exactly official_planes.json\'s rows, in its order', 'list ' + JSON.stringify(P.list) + ' / file ' + JSON.stringify(want));
