@@ -1,3 +1,4 @@
+NOTE INSTANT: KILLED, not a gate FAIL. The kernel's memory cgroup OOM-killed its node process at ~22:26:53Z (anon RSS 9.0 GB, total 15 GB, INSTANTREL shards running beside it); the gate printed no GATE line (exit code null) after 741 s, mid-way through the metal plane's boot. INSTANTREL passed. A retry of INSTANT alone with --jobs=1 is queued as ew30h-instant-r1.
 INSTANT FAIL
 INSTANTREL PASS
 BATTERY: FAIL — never deliver red.
