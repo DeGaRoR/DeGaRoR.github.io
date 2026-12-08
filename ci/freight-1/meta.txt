@@ -1,0 +1,9 @@
+job freight-1
+ref claude/planes-freight -> b28a3845798bbe1369f4c81a8045ff452ed6d4c8
+start 2026-12-08T23:17:46Z
+nproc 4
+build 0
+cwd /workspace/wt-job-freight-1
+cmd:
+cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --only=FREIGHT,COMMITHYGIENE
+end 2026-12-08T23:19:41Z

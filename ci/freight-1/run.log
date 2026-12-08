@@ -1,0 +1,21 @@
+=== CMD 2026-12-08T23:17:46Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --only=FREIGHT,COMMITHYGIENE
+=== COMMITHYGIENE ===
+note: 2 commit(s) since origin/master (merge-base bab27dd1d)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== FREIGHT ===
+- a drum is stowed upright
+  - the C172's hold has the room for the stretcher (the seats out)
+  - a 200 kg drum (the seats out): placed, and its floor load over the limit said ()
+  - ...and goes back once the item is moved
+2569 checks (cards measured)
+GATE FREIGHT: FAIL (4 of 2569)
+(exit code 1)
+
+──────── summary ────────
+COMMITHYGIENE PASS     0.8 s
+FREIGHT   FAIL   114.2 s
+total            115.0 s
+
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-08T23:19:41Z
