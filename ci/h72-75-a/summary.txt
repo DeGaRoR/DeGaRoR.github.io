@@ -1,5 +1,6 @@
 BENCHREPORT PASS
-BENCHTIME FAIL FAIL   cub_2026-09-20_corrected: the bench check in 9213 ms (<= 6000)
+BENCHTIME FAIL (GATE BENCHTIME: FAIL)
+    FAIL   cub_2026-09-20_corrected: the bench check in 9213 ms (<= 6000)
     FAIL   jodel_2026-09-20_corrected: the bench check in 10825 ms (<= 6000)
     FAIL   jodel_2026-09-20_corrected: the wing loading, computed, in 9161 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
     FAIL   cessna172r_2026-11-08: the bench check in 12208 ms (<= 6000)
