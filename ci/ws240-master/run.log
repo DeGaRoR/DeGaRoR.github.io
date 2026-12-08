@@ -757,3 +757,16 @@ wall             203.7 s  (jobs 2)
 
 BATTERY: PASS
 ##### step 14 exit: 0
+##### step 15/17: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PILOTS
+=== PILOTS ===
+  the sandbox: the career doors inert without ?career=1 (careerCrewProfile undefined; the row, the logbook, the flight's end, the crew body under CAREER_DEV); the persona select PILOT-PERSONA's own
+5471 checks
+GATE PILOTS: PASS
+
+──────── summary ────────
+PILOTS    PASS     0.5 s
+total              0.5 s
+wall               0.5 s  (jobs 2)
+
+BATTERY: PASS
+##### step 15 exit: 0
