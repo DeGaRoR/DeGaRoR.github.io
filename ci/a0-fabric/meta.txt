@@ -9,3 +9,7 @@ node: v22.23.5
 cmd: bash /tmp/claude-0/s/289104190658/scratchpad/steps.sh a0-fabric /tmp/claude-0/s/289104190658/scratchpad/steps_a0-fabric.txt # cleanup: worktree add --detach ../wt-fp
 cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGFABRIC,BUILT,COMMITHYGIENE
 step 1 exit: 0 22:12:55
+cmd: git fetch origin claude/ci/a0-fabric-proof && git worktree add --detach ../wt-fp 102b20f1bcf75dba87469e7ff523f96a38287a0a && cd ../wt-fp/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --jobs=1 --only=DMGFABRIC
+step 2 exit: 0 22:14:57
+exit: 1
+end: 2026-12-08T22:15:05Z

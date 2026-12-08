@@ -2,3 +2,5 @@
   GATE DMGFABRIC: PASS
   GATE COMMITHYGIENE: PASS
   GATE BUILT: PASS
+## step 2/2: git fetch origin claude/ci/a0-fabric-proof && git worktree add --detach ../wt-fp 102b20f1bcf75dba87469e7ff523f96a38287a0a && cd ../wt-fp/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --jobs=1 --only=DMGFABRIC   [exit 0]
+  GATE DMGFABRIC: PASS
