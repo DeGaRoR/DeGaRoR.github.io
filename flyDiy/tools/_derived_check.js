@@ -38,12 +38,16 @@
 // Usage: node --max-old-space-size=6144 tools/_derived_check.js [--planes list:12,list:41 | --all] [--rows k1,k2] [--mode afmemo]
 // GATES_CORE=1 (the runner's core tier): two aeroplanes (a retractable twin, a hull amphibian).
 // Exit 1 on any difference. Ends with one line: GATE DERIVED: PASS|FAIL. No --help.
-// SHARDED 8 Dec (REDS, run_gates.js row 'shards: 6', tools/_shard.js): the aeroplanes round-robin over the shards (take() once
+// SHARDED 8 Dec (REDS, run_gates.js row 'shards: 10', tools/_shard.js): the aeroplanes round-robin over the shards (take() once
 // per aeroplane, in the list's order), each shard its own page booted on its first aeroplane; every row, every comparison, every
 // tolerance as before. Why: with LOAD-WAIT's frames queued again (claude/reds-9) every aeroplane is loaded and compared, and the
 // whole list overran the runner's 1800 s on the box (9 of 42 aeroplanes in 1800 s: the DC-3 582 s, the Chinook 170 s; the row's
 // own wall has said 2400 s since 23 Nov) - the cap is not raised. A shard that owns no aeroplane (the core tier's two over six
 // shards) compares nothing and passes; shard 0 still fails an empty list ('nothing was compared').
+// TEN shards, not six (8 Dec, the box): over six, shard 2 held the Chinook (219 s with the boot) and the Super Petrel LS (1289 s,
+// 'settled: NOT the same after 6 builds') and ran out at 1800 s on the Christen Eagle. Over ten the Super Petrel shares its
+// shard (8) with the STOL Cub, the PC-6 and list:109 only - the cap still not raised. A new aeroplane early in the list moves
+// the round-robin: read the shards' times in the log before adding one heavy aeroplane.
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
 const ROOT = path.join(__dirname, '..');
