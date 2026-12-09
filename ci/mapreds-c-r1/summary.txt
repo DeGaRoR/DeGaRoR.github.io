@@ -1,1 +1,5 @@
-
+PREMCOOK PASS
+PREMISES PASS
+PREMRASTER FAIL  FAIL the raster against the analytic ground, 171441 points: p50 0.000 mm, p99 1.28 mm, p99.9 3.7 mm, worst 127.1 mm (micro w6:micro)
+    FAIL the raster against the analytic ground, 171441 points: p50 0.000 mm, p99 1.28 mm, p99.9 3.7 mm, worst 127.1 mm (micro w6:micro)
+    GATE PREMRASTER: FAIL
