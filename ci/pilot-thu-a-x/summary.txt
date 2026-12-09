@@ -1,33 +1,7 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-09T16:29:18Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=$(($(nproc)-1)) --only=DESTTO,LINEUP,TAKEOFF,TOUR ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh pilot-thu-a-x
-  FAIL turn-around (cub, East Point): never off the strip — 3.8 s, -5.7 m past an end
-GATE TAKEOFF: FAIL
-  FAIL 5 the user's Cub: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
-  FAIL 5 the user's Cub w2 > HOME: the roll began at the strip's hold or nearer the end  (513.7 m (the hold 110 m in))
-GATE TOUR: FAIL (2)
-  FAIL 5 the Cessna 172 (F-HCSN): the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
-  FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: stopped at its To with no fault  (crash: the damage ended the flight: a fus member broke; yield: 79 member(s) yielded (first: {"beam":128,"cls":"fus","t":914.7053085614209}); break: 3 member(s) broke; prop-strike: the propeller struck (ground, t 914.7); dent: the airframe dented)
-  FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: landed on its To (the landing judged on null)
-  FAIL 5 the Cessna 172 (F-HCSN): the tour is complete, back at HOME  (2 of 4 legs)
-GATE TOUR: FAIL (4)
-  FAIL 5 the float Cessna: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":null})
-GATE TOUR: FAIL (1)
-GATE TOUR: PASS
-FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
-  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
-  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 250 s
-  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 6.21 m, 1.05 deg
-GATE LINEUP: FAIL (4)
-GATE DESTTO: PASS
-GATE DESTTO: PASS
-[spawn error] ETIMEDOUT after 1800000 ms
-=== CMD 2026-12-09T17:36:20Z: node --max-old-space-size=4096 flyDiy/tools/_lineup_check.js --selftest --show ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh pilot-thu-a-x
-GATE LINEUP: PASS
-
-# parsed table (ID STATUS | first failing line)
 TAKEOFF FAIL | FAIL turn-around (cub, East Point): never off the strip — 3.8 s, -5.7 m past an end
 TOUR FAIL (3/4 shards: FAIL (2) FAIL (4) FAIL (1)) | FAIL 5 the user's Cub: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
 LINEUP FAIL (4) | FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
 DESTTO CUT (0/2 shards: ) | [spawn error] ETIMEDOUT after 1800000 ms
 BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-09T17:36:20Z
+=== CMD exit=0 2026-12-09T17:36:41Z
