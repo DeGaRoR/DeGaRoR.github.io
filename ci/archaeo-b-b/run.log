@@ -1,0 +1,104 @@
+===== BUILD node flyDiy/tools/build.js
+tools/flight_core.js (5170.3 KB), index.html (20549.5 KB), dev.html (151.2 KB), career_core.c0980dd2.js (684.1 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 963e30df0e18 (489 named inputs), 1890 ms
+===== BUILD EXIT 0
+===== CMD 1/12 2026-12-09T03:02:44Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=SUBSTEP,AUDIO,CLIMATE,GEN,PILOT
+[run_gates] 0/10 jobs done · running PILOT/0 30 s, PILOT/1 30 s
+[run_gates] 0/10 jobs done · running PILOT/0 60 s, PILOT/1 60 s
+[run_gates] 0/10 jobs done · running PILOT/0 90 s, PILOT/1 90 s
+[run_gates] 0/10 jobs done · running PILOT/0 120 s, PILOT/1 120 s
+[run_gates] 0/10 jobs done · running PILOT/0 150 s, PILOT/1 150 s
+[run_gates] 0/10 jobs done · running PILOT/0 180 s, PILOT/1 180 s
+[run_gates] 0/10 jobs done · running PILOT/0 210 s, PILOT/1 210 s
+[run_gates] 1/10 jobs done · running PILOT/0 240 s, PILOT/2 20 s
+[run_gates] 1/10 jobs done · running PILOT/0 270 s, PILOT/2 50 s
+[run_gates] 1/10 jobs done · running PILOT/0 300 s, PILOT/2 80 s
+[run_gates] 2/10 jobs done · running PILOT/2 110 s, GEN/0 22 s
+[run_gates] 2/10 jobs done · running PILOT/2 140 s, GEN/0 52 s
+[run_gates] 2/10 jobs done · running PILOT/2 170 s, GEN/0 82 s
+[run_gates] 2/10 jobs done · running PILOT/2 200 s, GEN/0 112 s
+[run_gates] 2/10 jobs done · running PILOT/2 230 s, GEN/0 142 s
+[run_gates] 2/10 jobs done · running PILOT/2 260 s, GEN/0 172 s
+[run_gates] 3/10 jobs done · running GEN/0 202 s, GEN/1 3 s
+[run_gates] 3/10 jobs done · running GEN/0 232 s, GEN/1 33 s
+[run_gates] 3/10 jobs done · running GEN/0 262 s, GEN/1 63 s
+[run_gates] 3/10 jobs done · running GEN/0 292 s, GEN/1 93 s
+[run_gates] 3/10 jobs done · running GEN/0 322 s, GEN/1 123 s
+[run_gates] 3/10 jobs done · running GEN/0 353 s, GEN/1 153 s
+[run_gates] 3/10 jobs done · running GEN/0 383 s, GEN/1 183 s
+[run_gates] 4/10 jobs done · running GEN/1 213 s, GEN/2 24 s
+[run_gates] 4/10 jobs done · running GEN/1 243 s, GEN/2 54 s
+[run_gates] 4/10 jobs done · running GEN/1 273 s, GEN/2 84 s
+[run_gates] 4/10 jobs done · running GEN/1 303 s, GEN/2 114 s
+[run_gates] 4/10 jobs done · running GEN/1 333 s, GEN/2 144 s
+[run_gates] 4/10 jobs done · running GEN/1 363 s, GEN/2 174 s
+[run_gates] 4/10 jobs done · running GEN/1 393 s, GEN/2 205 s
+[run_gates] 4/10 jobs done · running GEN/1 423 s, GEN/2 235 s
+[run_gates] 4/10 jobs done · running GEN/1 453 s, GEN/2 265 s
+[run_gates] 5/10 jobs done · running GEN/2 295 s, GEN/3 28 s
+[run_gates] 5/10 jobs done · running GEN/2 325 s, GEN/3 58 s
+[run_gates] 5/10 jobs done · running GEN/2 355 s, GEN/3 89 s
+[run_gates] 5/10 jobs done · running GEN/2 385 s, GEN/3 119 s
+[run_gates] 5/10 jobs done · running GEN/2 415 s, GEN/3 149 s
+[run_gates] 6/10 jobs done · running GEN/3 179 s, AUDIO 26 s
+[run_gates] 6/10 jobs done · running GEN/3 209 s, AUDIO 56 s
+[run_gates] 6/10 jobs done · running GEN/3 239 s, AUDIO 86 s
+[run_gates] 6/10 jobs done · running GEN/3 269 s, AUDIO 116 s
+[run_gates] 6/10 jobs done · running GEN/3 299 s, AUDIO 146 s
+[run_gates] 6/10 jobs done · running GEN/3 329 s, AUDIO 176 s
+=== SUBSTEP ===
+  test_copies/build_v10_c172_wipline2350_2026-09-20.json the flight box: 200 -> 120 substeps, 66 wing springs softened (x0.27 at most), network 2.71
+42 builds, 10 on the dampers' step: 326 substeps saved between them; 19 fly the flight box: 1057 substeps saved between them
+GATE SUBSTEP: PASS
+=== AUDIO ===
+  ok   SELF-TEST the restored sources are the ones checked green
+  ok   SELF-TEST 425 / 425 mutations caught
+GATE AUDIO: PASS
+[run_gates] 8/10 jobs done · running GEN/3 359 s, CLIMATE 2 s
+=== CLIMATE ===
+  ok   the sea can be re-applied without being redrawn, and walks after the wind
+  ok   the felt band is the draw’s, never re-decided
+GATE CLIMATE: PASS
+[run_gates] 9/10 jobs done · running GEN/3 389 s
+[run_gates] 9/10 jobs done · running GEN/3 419 s
+=== GEN ===
+--- shard 0/4 (388.2 s) ---
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 77/77 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+--- shard 1/4 (454.5 s) ---
+WING (strut-braced, dihedral 3): flap 3.0..3.2 deg | chatter 0.1 deg/s
+QC: 76/76 checks
+GATE GEN: PASS
+--- shard 2/4 (418.8 s) ---
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 76/76 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+--- shard 3/4 (430.5 s) ---
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 76/76 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+=== PILOT ===
+--- shard 0/3 (308.1 s) ---
+  ok     STOL: the gain rides the shakedown and the sheet (the first read 0 ms: no probe sims at the roll's start)
+   [STOL-QUAL part: 82 s wall]
+GATE PILOT: PASS
+--- shard 1/3 (220.1 s) ---
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+--- shard 2/3 (287.8 s) ---
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+
+──────── summary ────────
+SUBSTEP   PASS    23.4 s
+AUDIO     PASS   180.8 s
+CLIMATE   PASS    14.3 s
+GEN       PASS   454.5 s  [4 shards]
+PILOT     PASS   308.1 s  [3 shards]
+total            981.1 s
+wall            1392.9 s  (jobs 2)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-09T03:25:57Z
