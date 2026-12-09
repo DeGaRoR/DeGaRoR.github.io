@@ -31,6 +31,11 @@ GATE LIGHTWING: PASS
 GATE RODROW: PASS
 GATE ULTRALIGHT: PASS
 GATE WATERTANK: PASS
+=== CMD 2026-12-09T05:44:20Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=WINGFLEX,BETA,DESIGN ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-m
+  FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (50 list:50 (build 2026-12-07), 106 list:106 (build 2026-12-07), 107 list:107 (build 2026-12-07), 111 list:111 (build 2026-12-07))
+GATE BETA: FAIL
+GATE DESIGN: PASS
+GATE WINGFLEX: PASS
 
 # parsed table (ID STATUS | first failing line)
 GLIDE PASS
@@ -44,6 +49,9 @@ LIGHTWING PASS
 RODROW PASS
 ULTRALIGHT PASS
 WATERTANK PASS
+BETA FAIL | FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (50 list:50 (build 2026-12-07), 106 list:106 (build 2026-12-07), 107 list:107 (build 2026-12-07), 111 list:111 (build 2026-12-07))
+DESIGN PASS
+WINGFLEX PASS
 BATTERY: PASS
 === CMD exit=0 2026-12-09T04:25:40Z
 BATTERY: FAIL — never deliver red.
@@ -53,3 +61,5 @@ BATTERY: FAIL — never deliver red.
 BATTERY: PASS
 === CMD exit=0 2026-12-09T05:35:17Z
 BATTERY: PASS
+=== CMD exit=0 2026-12-09T05:44:20Z
+BATTERY: FAIL — never deliver red.
