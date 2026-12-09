@@ -1,15 +1,33 @@
-BAY NO VERDICT (no GATE line in log: still running)
+BAY PASS
 CLOUDGHOST FAIL (GATE CLOUDGHOST: FAIL (22/23))
     FAIL drizzle: with the fix the lag beside the silhouettes is 4.894 px (<= 1; turn 4.894 - hold 0)
-CONTACT NO VERDICT (no GATE line in log: still running)
-CREWSEATS NO VERDICT (no GATE line in log: still running)
+CONTACT FAIL (GATE CONTACT: FAIL)
+    FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 39212, mean -0.7, p5 -17, p95 11.8 mm)
+    FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (879 of 197389 <= 749)
+    FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2209 of 118897 <= 1977)
+    FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (57 of 172994 <= 20)
+    FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+CREWSEATS PASS
 DMGSKINGPU PASS
-EDBUGS NO VERDICT (no GATE line in log: still running)
+EDBUGS PASS
 FLIGHTREC PASS
-FRAMECOST NO VERDICT (no GATE line in log: still running)
-GPSFACE NO VERDICT (no GATE line in log: still running)
+FRAMECOST FAIL (GATE FRAMECOST: FAIL (13))
+    FAIL cub stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 683532
+    FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+    FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+    FAIL cub boot/garage:landing/draws.total rose 12304 -> 12540
+    FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 13962
+    FAIL cessna stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+    FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+    FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14520
+    FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 70351
+    FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16467
+    FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+GPSFACE PASS
 GROUNDQUERY PASS
-HONESTY NO VERDICT (no GATE line in log: still running)
+HONESTY PASS
 HULLWARM PASS
 INTROSCENE PASS
 INTROSTATE PASS
@@ -18,20 +36,21 @@ NIGHTVISIBILITY PASS
 PACE PASS
 PACECADENCE PASS
 PACKINPUTS PASS
-PLANETHUMB NO VERDICT (no GATE line in log: still running)
-PREMISES NO VERDICT (no GATE line in log: still running)
+PLANETHUMB PASS
+PREMISES PASS
 PROGRAMS PASS
 RAIN PASS
-ROLLSND NO VERDICT (no GATE line in log: still running)
-RWYKIT NO VERDICT (no GATE line in log: still running)
-RWYLIGHTS NO VERDICT (no GATE line in log: still running)
+ROLLSND PASS
+RWYKIT PASS
+RWYLIGHTS PASS
 SCENERYLIGHTS PASS
-SHEETWORKER NO VERDICT (no GATE line in log: still running)
-UILAYER NO VERDICT (no GATE line in log: still running)
-WATERDAMP NO VERDICT (no GATE line in log: still running)
+SHEETWORKER PASS
+UILAYER PASS
+WATERDAMP FAIL (GATE WATERDAMP: FAIL (1))
+    FAIL the metal Cessna settles under 1 cm p-p from 18 s (bound 12 s: re-derived by name on train 41's honest damper, DMG-DAMP G1885 - the Cub settles in 11 s, not master's 7) and stays under to 30 s (the most after 10 s 18.5 mm)
 UISMOKE PASS
 UISMOKE-PHONE PASS
 UISMOKE-PHONEFLY PASS
-SKINMAT NO VERDICT (no GATE line in log: still running)
-WS156 NO VERDICT (no GATE line in log: still running)
-COMMITHYGIENE NO VERDICT (no GATE line in log: still running)
+SKINMAT PASS
+WS156 PASS
+COMMITHYGIENE PASS
