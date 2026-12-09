@@ -9,10 +9,24 @@ GATE FLEX: PASS
 GATE FLEX: FAIL
   FAIL  every airframe survived the ultimate load
 GATE LOAD: FAIL
+=== CMD 2026-12-09T11:14:10Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGCERT,DMGINST,DMGSCAR ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh shell-omega-base-w1
+GATE DMGCERT: PASS
+  FAIL  every k x 5 in flight (past the integrator's limit): tripped at frame 1 as 'speed' (node 65 at 494.33 m/s off the CG), every number finite, stats().bad; it never went NaN in 600 frames - the old watchdog would have flown it on (at rest the fastest node read 0.16 m/s)
+  FAIL  the worker host's diverged() (its snapshot's F_DIVERGED, the page's sw.diverged): false, then true on the blown lattice with p still finite
+GATE DMGINST: FAIL
+GATE DMGSCAR (632 s, 3 builds, the certificate stamped)
+  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+GATE DMGSCAR: FAIL (2 of 111)
 
 # parsed table (ID STATUS | first failing line)
 WEIGHT PASS
 DESIGNCHECK FAIL | FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
 FLEX FAIL (1/3 shards: FAIL) | FAIL  tail arm: the tube factor is live (K 1 reads 3x softer in rise or roll)
 LOAD FAIL | FAIL  every airframe survived the ultimate load
+DMGCERT PASS
+DMGINST FAIL | FAIL  every k x 5 in flight (past the integrator's limit): tripped at frame 1 as 'speed' (node 65 at 494.33 m/s off the CG), every number finite, stats().bad; it never went NaN in 600 frames - the old watchdog would have flown it on (at res
+DMGSCAR FAIL (2 of 111) | FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-09T11:14:10Z
 BATTERY: FAIL — never deliver red.
