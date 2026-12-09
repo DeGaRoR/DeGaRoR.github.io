@@ -24,6 +24,7 @@ DMGCLUSTERS FAIL  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN ro
     FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.70 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
     FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.897 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
     GATE DMGCLUSTERS: FAIL
+DMGDRIVE PASS
 DMGFALL PASS
 DMGGEAR FAIL  FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
     FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
@@ -40,6 +41,9 @@ DMGINST FAIL  FAIL  every k x 5 in flight (past the integrator's limit): tripped
 DMGINTEGRITY PASS
 DMGMEMBERS PASS
 DMGNOSE PASS
+DMGSKIN PASS
+DMGUPLOAD NO VERDICT  ETIMEDOUT: [spawn error] ETIMEDOUT after 1800000 ms
+    GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.html?simw=1&damage=1&flownbake=1, and the default path without the bake: crash -> the shed -> roll-out)
 DMGWIND PASS
 LEAVES PASS
 PHONEFX FAIL  FAIL the render scale is the preset's (1) while profile.js scale is null

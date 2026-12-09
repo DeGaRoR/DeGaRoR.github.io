@@ -1467,3 +1467,150 @@ wall            1169.9 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 ===== EXIT 1 2026-12-09T08:47:57Z
+===== CMD 9/10 2026-12-09T08:47:59Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGSKIN,DMGUPLOAD,DMGDRIVE
+[run_gates] 0/3 jobs done · running DMGDRIVE 30 s
+[run_gates] 0/3 jobs done · running DMGDRIVE 60 s
+[run_gates] 0/3 jobs done · running DMGDRIVE 90 s
+[run_gates] 0/3 jobs done · running DMGDRIVE 120 s
+[run_gates] 0/3 jobs done · running DMGDRIVE 150 s
+[run_gates] 0/3 jobs done · running DMGDRIVE 180 s
+[run_gates] 0/3 jobs done · running DMGDRIVE 210 s
+[run_gates] 0/3 jobs done · running DMGDRIVE 240 s
+[run_gates] 0/3 jobs done · running DMGDRIVE 270 s
+[run_gates] 0/3 jobs done · running DMGDRIVE 300 s
+[run_gates] 0/3 jobs done · running DMGDRIVE 330 s
+[run_gates] 0/3 jobs done · running DMGDRIVE 360 s
+[run_gates] 0/3 jobs done · running DMGDRIVE 390 s
+[run_gates] 0/3 jobs done · running DMGDRIVE 420 s
+[run_gates] 0/3 jobs done · running DMGDRIVE 450 s
+[run_gates] 0/3 jobs done · running DMGDRIVE 480 s
+[run_gates] 0/3 jobs done · running DMGDRIVE 510 s
+[run_gates] 0/3 jobs done · running DMGDRIVE 541 s
+[run_gates] 0/3 jobs done · running DMGDRIVE 571 s
+[run_gates] 0/3 jobs done · running DMGDRIVE 601 s
+[run_gates] 0/3 jobs done · running DMGDRIVE 631 s
+[run_gates] 0/3 jobs done · running DMGDRIVE 661 s
+[run_gates] 0/3 jobs done · running DMGDRIVE 691 s
+[run_gates] 0/3 jobs done · running DMGDRIVE 721 s
+[run_gates] 0/3 jobs done · running DMGDRIVE 751 s
+[run_gates] 0/3 jobs done · running DMGDRIVE 781 s
+[run_gates] 0/3 jobs done · running DMGDRIVE 811 s
+[run_gates] 0/3 jobs done · running DMGDRIVE 841 s
+[run_gates] 0/3 jobs done · running DMGDRIVE 871 s
+[run_gates] 0/3 jobs done · running DMGDRIVE 901 s
+[run_gates] 0/3 jobs done · running DMGDRIVE 931 s
+[run_gates] 0/3 jobs done · running DMGDRIVE 961 s
+[run_gates] 0/3 jobs done · running DMGDRIVE 991 s
+[run_gates] 0/3 jobs done · running DMGDRIVE 1021 s
+[run_gates] 0/3 jobs done · running DMGDRIVE 1051 s
+[run_gates] 0/3 jobs done · running DMGDRIVE 1081 s
+[run_gates] 0/3 jobs done · running DMGDRIVE 1111 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 14 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 44 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 74 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 104 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 134 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 164 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 194 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 224 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 254 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 284 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 314 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 344 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 374 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 404 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 434 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 464 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 494 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 524 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 554 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 584 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 614 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 644 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 674 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 704 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 734 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 764 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 795 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 825 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 855 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 885 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 915 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 945 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 975 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 1005 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 1035 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 1065 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 1095 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 1125 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 1155 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 1185 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 1215 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 1245 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 1275 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 1305 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 1335 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 1365 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 1395 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 1425 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 1455 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 1485 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 1515 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 1545 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 1575 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 1605 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 1635 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 1665 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 1695 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 1725 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 1755 s
+[run_gates] 1/3 jobs done · running DMGUPLOAD 1785 s
+[run_gates] 2/3 jobs done · running DMGSKIN 15 s
+[run_gates] 2/3 jobs done · running DMGSKIN 45 s
+[run_gates] 2/3 jobs done · running DMGSKIN 76 s
+[run_gates] 2/3 jobs done · running DMGSKIN 106 s
+=== DMGSKIN ===
+  ok    app.js: the skin's break path (38 calls) runs only through brkGen / brkCage, each returning at once unless the damage state holds a broken member
+  160/160 checks
+GATE DMGSKIN: PASS
+=== DMGUPLOAD ===
+GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.html?simw=1&damage=1&flownbake=1, and the default path without the bake: crash -> the shed -> roll-out)
+  cub: the mild staging not flown - its crushable nose takes it whole; the hard staging below is its crash
+  metal: fresh - 603 drawn buffers checked, 0 stale; the crash {"br":134,"wreck":9,"stage":{"V":30,"agl":4,"tr":0.3,"D":40,"off":0}}; after the shed and the roll-out (live true) - 603 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":24722,"subs":33666,"contexts":3}; drawn meshes by class {"mesh":89,"fold":7}; the flown bake {"module":true,"hit":"fake","cm":0.52,"hybrid":true,"hyT":0,"folds":2,"foldMeshes":7,"views":160,"merge":{"ext":{"from":99,"to":3,"bones":33,"verts":520116,"skip":{}},"in":{"from":96,"to":4,"bones":38,"verts":466128,"skip":{}}}}
+  metal THE ROLL-OUT SHOT: fresh - {"frames":675,"worst":0,"shot":674}; after the crash - {"frames":665,"worst":0,"shot":664} (the shot’s wreck resets 0)
+  metal: fold buffers checked fresh 50, after 50 (by class {"mesh":553,"fold":50})
+  metal: the wreck objects at the crash {"twins":24,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+  cub, THE HARD STAGING ({"id":"hard","V":30,"agl":1,"tr":0.5,"D":40}): the wreck must break up (80+ members)
+  cub: fresh - 556 drawn buffers checked, 0 stale; the crash {"br":80,"wreck":12,"stage":{"V":30,"agl":1,"tr":0.5,"D":40,"off":0}}; after the shed and the roll-out (live true) - 556 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":23309,"subs":31039,"contexts":3}; drawn meshes by class {"mesh":83,"fold":7}; the flown bake {"module":true,"hit":"fake","cm":0.49,"hybrid":true,"hyT":0,"folds":2,"foldMeshes":7,"views":141,"merge":{"ext":{"from":98,"to":3,"bones":33,"verts":548250,"skip":{}},"in":{"from":80,"to":4,"bones":29,"verts":301728,"skip":{}}}}
+  cub THE ROLL-OUT SHOT: fresh - {"frames":658,"worst":0,"shot":657}; after the crash - {"frames":657,"worst":0,"shot":656} (the shot’s wreck resets 0)
+  cub: fold buffers checked fresh 50, after 50 (by class {"mesh":506,"fold":50})
+  cub: the wreck objects at the crash {"twins":21,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+  cub, THE DEFAULT PATH (the flown bake off, as the player flies since 21 Nov):
+  cub: fresh - 1776 drawn buffers checked, 0 stale; the crash {"br":80,"wreck":12,"stage":{"V":30,"agl":1,"tr":0.5,"D":40,"off":0}}; after the shed and the roll-out (live true) - 1776 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":24612,"subs":65217,"contexts":3}; drawn meshes by class {"mesh":258,"still":1}; the flown bake {"module":false,"hit":null,"cm":null,"hybrid":false,"hyT":null,"folds":0,"foldMeshes":0,"views":0,"merge":null}
+  cub THE ROLL-OUT SHOT: fresh - {"frames":661,"worst":0,"shot":660}; after the crash - {"frames":660,"worst":0,"shot":659} (the shot’s wreck resets 0)
+  cub: the wreck objects at the crash {"twins":42,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+  metal, THE DEFAULT PATH (the flown bake off, as the player flies since 21 Nov):
+  metal: fresh - 1922 drawn buffers checked, 0 stale; the crash {"br":134,"wreck":8,"stage":{"V":30,"agl":4,"tr":0.3,"D":40,"off":0}}; after the shed and the roll-out (live true) - 1922 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":26141,"subs":75521,"contexts":3}; drawn meshes by class {"mesh":279,"still":2}; the flown bake {"module":false,"hit":null,"cm":null,"hybrid":false,"hyT":null,"folds":0,"foldMeshes":0,"views":0,"merge":null}
+  metal THE ROLL-OUT SHOT: fresh - {"frames":675,"worst":0,"shot":674}; after the crash - {"frames":665,"worst":0,"shot":664} (the shot’s wreck resets 0)
+  metal: the wreck objects at the crash {"twins":62,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+  cub: fresh - 473 drawn buffers checked, 0 stale; the crash {"br":0,"wreck":0,"stage":{"V":30,"agl":4,"tr":0.3,"D":40,"off":0}}; after the shed and the roll-out (live true) - 473 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":21374,"subs":23091,"contexts":3}; drawn meshes by class {"mesh":75,"still":1,"fold":7}; the flown bake {"module":true,"hit":"fake","cm":0.49,"hybrid":true,"hyT":0,"folds":2,"foldMeshes":7,"views":141,"merge":{"ext":{"from":98,"to":3,"bones":33,"verts":548250,"skip":{}},"in":{"from":80,"to":4,"bones":29,"verts":301728,"skip":{}}}}
+  cub THE ROLL-OUT SHOT: fresh - {"frames":658,"worst":0,"shot":657}; after the crash - {"frames":657,"worst":0,"shot":656} (the shot’s wreck resets 0)
+  cub DAMAGE OFF: the heal upload marking fired 0 times; 0 stale
+  cub: fold buffers checked fresh 44, after 44 (by class {"mesh":422,"still":7,"fold":44})
+  cub: the wreck objects at the crash {"twins":0,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+=== DMGDRIVE ===
+  --    the teardown's internal damage (seeded, 15 %): AOPA, 2007 (the DEFORM doc §10.2's line: only 10-20 % of the engines torn down after a strike show internal damage) 10-20 % - a ratio for the bill, never a gate
+  162/162 checks
+GATE DMGDRIVE: PASS
+
+──────── summary ────────
+DMGSKIN   PASS   130.1 s
+DMGUPLOAD FAIL  1800.0 s
+DMGDRIVE  PASS  1127.4 s
+total           3057.5 s
+wall            3057.5 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-09T09:38:57Z
