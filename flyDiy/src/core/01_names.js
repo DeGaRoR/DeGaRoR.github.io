@@ -70,6 +70,10 @@ var GAME_NAMES = {
     w17:      'Barely A Strip',               // 217 x 5 m of grass (weather)
     w18:      'Sand Bar',                     // 151 x 5 m of sand (weather)
     w19:      'High Lake',                    // a 1 036 m floats lane on a lake
+    w20:      'Pacific Airfield',
+    w21:      'Pacific Airfield Gravel',
+    w22:      'Long Lake',
+    w23:      'Glider Field',
   },
 };
 

@@ -144,7 +144,8 @@ function check(o) {
       rc.per[a.id] + ' px for ' + expect.toFixed(1) + ' px of true area');
   }
   // (G3014: the user's rev 26 / 27 strips w5, w6, w7 shipped - eleven; G3020 rev 28: w4 strip 9, w8 strip 13 - thirteen)
-  ok(proj.aerodromes.length === 28, 'the 28 runways are in the projection (' + proj.aerodromes.map(a => a.id).join(', ') + ')');   // (CABIN-LAKE: + cb_sea; OBSERVATORY-SITE: + mt_strip; AFB-0220: + xw_rough; SCENERY-SHIP-23, the user's Jolene AFB (23) save 30 Nov: + w9-w14; the user's AFB (24) export: + w15; the user's AFB (30) export, merged on (24): + w16-w19)
+  // (the user's Jolene AFB (39) save, 5 Dec, landed at their word 6 Dec: + w20 Pacific Airfield, w21 its gravel, w22 Long Lake, w23 Glider Field - 28 -> 32)
+  ok(proj.aerodromes.length === 32, 'the 32 runways are in the projection (' + proj.aerodromes.map(a => a.id).join(', ') + ')');   // (CABIN-LAKE: + cb_sea; OBSERVATORY-SITE: + mt_strip; AFB-0220: + xw_rough; SCENERY-SHIP-23, the user's Jolene AFB (23) save 30 Nov: + w9-w14; the user's AFB (24) export: + w15; the user's AFB (30) export, merged on (24): + w16-w19)
 
   console.log('THE BUDGET');
   ok(png.length <= 2 * 1024 * 1024, 'the picture ' + (png.length / 1024).toFixed(0) + ' KB <= 2048 KB');

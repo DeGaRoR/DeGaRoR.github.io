@@ -201,9 +201,11 @@ function main() {
     // length ... 6 meters only of runway"): 280 x 6 m at EVERY stage (the C172's take-off limit from the top end, flown - the
     // 320 -> 380 m growth step is gone), its top end where the 380 m strip had it (352.00, -7872.00); the tired station
     // (resort 0) has no windsock and no tie-down spots, the deal (resort 1) puts them there
-    const wantLen = 280, wantWid = 6, skiBare = V.t.resort < 1;
+    // (the user's Jolene AFB (39) save, 5 Dec, "yes, land rev 39" 6 Dec: their own reshaping of Skyline - 333.7 x 6 m, grown at the LOWER
+    //  end; the top end moved 9 cm with the new heading, (352.00, -7872.00) -> (352.006, -7871.913), still held to 1 cm at every stage)
+    const wantLen = 333.7, wantWid = 6, skiBare = V.t.resort < 1;
     const top = (() => { const r = SV.rec.layers.runways.find(q => q.id === 'tw_ski'); return PG.runwayEnds(Object.assign({}, PG.RUNWAY_DEF, r)).end1; })();
-    check(ski && ski.len === wantLen && ski.wid === wantWid && Math.hypot(top[0] - skiTop[0], top[1] - skiTop[1]) < 0.01 && Math.hypot(top[0] - 352.0, top[1] + 7872.0) < 0.01, '2 ' + tag + ' the altiport is ' + wantLen + ' x ' + wantWid + ' m, its top end where it was', ski ? ski.len + ' x ' + ski.wid + ' m, top ' + top.map(v => v.toFixed(3)).join(', ') : 'missing');
+    check(ski && ski.len === wantLen && ski.wid === wantWid && Math.hypot(top[0] - skiTop[0], top[1] - skiTop[1]) < 0.01 && Math.hypot(top[0] - 352.006, top[1] + 7871.913) < 0.01, '2 ' + tag + ' the altiport is ' + wantLen + ' x ' + wantWid + ' m, its top end where it was', ski ? ski.len + ' x ' + ski.wid + ' m, top ' + top.map(v => v.toFixed(3)).join(', ') : 'missing');
     check(!!ski && (ski.sock === false) === skiBare && (ski.ties === false) === skiBare, '2 ' + tag + ' Skyline Altiport ' + (skiBare ? 'has no windsock and no tie-down spot (the tired station)' : 'has its windsock and its tie-downs'), 'sock ' + (ski && ski.sock) + ', ties ' + (ski && ski.ties));
     const eastBare = V.t.survey < 1;
     const spots = C.fleetSpots(east, C.siteOf('nv_strip'), {});
