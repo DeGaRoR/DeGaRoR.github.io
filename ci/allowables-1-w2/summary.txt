@@ -36,3 +36,4 @@ JOINPARITY FAIL  FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 10
     FAIL no tool flies a validated build raw: _beta_check.js, _garagetaps_check.js, _muddeposit_check.js, _precise_check.js, _qscut_check.js, _tutorlock_check.js, _unify_check.js, large_hangar_shot.js, large_hangar_store_shot.js
     GATE JOINPARITY: 4 FAIL
 LOAD PASS
+STOPPED at 11:16Z at the sender's request (Planes · fleet fixes: 'batches 1 are enough'), during batch 3 (TREECRASH,WEIGHT,REALBAND). Batches 1-2 are complete; batches 3-4 (TREECRASH, WEIGHT, REALBAND, CERTGATES, BOOMBOX, ULTRALIGHT) were not run.
