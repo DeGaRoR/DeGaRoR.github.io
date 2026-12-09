@@ -1,0 +1,43 @@
+##### step 1/2: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --jobs=2 --only=WORLDRENDER,TREES,PROGRAMS,COVER,IMPHOLD,FRAMECOST,DERELICT,PREMISES,PREMCOOK,PREMRASTER,GAMEPREM,COVERIDLE,GFX,FADES,SPLAT,GROUNDLIB,ROCKS,GFXLOOK,ROCKMAP,STRIPGROUND,COMMITHYGIENE
+tools/flight_core.js (5178.6 KB), index.html (20630.6 KB), dev.html (151.2 KB), career_core.c0980dd2.js (684.1 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 296545e8017f (489 named inputs), 3295 ms
+[run_gates] 0/21 jobs done · running ROCKMAP 30 s
+[run_gates] 0/21 jobs done · running ROCKMAP 60 s
+[run_gates] 0/21 jobs done · running ROCKMAP 90 s
+[run_gates] 0/21 jobs done · running ROCKMAP 120 s
+[run_gates] 0/21 jobs done · running ROCKMAP 150 s
+[run_gates] 0/21 jobs done · running ROCKMAP 180 s
+[run_gates] 0/21 jobs done · running ROCKMAP 210 s
+[run_gates] 0/21 jobs done · running ROCKMAP 240 s
+[run_gates] 0/21 jobs done · running ROCKMAP 270 s
+[run_gates] 0/21 jobs done · running ROCKMAP 300 s
+[run_gates] 1/21 jobs done · running PREMCOOK 12 s, ROCKS 12 s
+=== COVERIDLE ===
+GATE COVERIDLE: PASS
+[run_gates] 6/21 jobs done · running PREMCOOK 42 s, WORLDRENDER 10 s
+=== WORLDRENDER ===
+S4 60 m/s for 4 km: nearest unready chunk 3359 m (dense band 2500 m), near parts' worst wait 10 frames / 59 ms, parts 60, urgent false
+
+GATE WORLDRENDER: PASS
+=== TREES ===
+  551,223 vertices · 552,017 triangles · 11.03 MB
+  reach: Metlakatla cut, 3 of 48 collections unreached (birch_autumn, grass_scan, maple); the town on, 2 (birch_autumn, grass_scan)
+GATE TREES: PASS
+=== GFX ===
+  ok   G3360: FLYDIY_CAREER_ID / _NAME are written by welcome.js alone (src/viewer/welcome.js)
+  ok   no device test outside welcome.js beyond the six of 6 Oct (rigs, records, the pill's CSS)
+GATE GFX: PASS
+=== PROGRAMS ===
+  ok   10 aa_resolve.js marks its six passes
+  ok   8 the standard boots' census: none pinned - NOT PINNED YET: garage-cold, world-noon, world-night (a boot on the box, then program_report.js --pin)
+GATE PROGRAMS: PASS
+[run_gates] 10/21 jobs done · running PREMCOOK 73 s, COVER 9 s
+=== COVER ===
+  ok   18d new fallen wood: every piece in the forest, ~0.1 of them (and smaller) 45 m out in the open, the classic back exactly  (forest 780 -> 780, open 530 -> 52 (x0.10), size 1.02 -> 0.62)
+  ok   18d new fallen wood is inert without the forest edge field (the same sticks)  (4224 / 4224)
+GATE COVER: PASS
+[run_gates] 12/21 jobs done · running PREMCOOK 103 s, SPLAT 6 s
+[run_gates] 14/21 jobs done · running PREMCOOK 133 s, PREMISES 27 s
+[run_gates] 14/21 jobs done · running PREMCOOK 163 s, PREMISES 57 s
+[run_gates] 14/21 jobs done · running PREMCOOK 193 s, PREMISES 87 s
+[run_gates] 15/21 jobs done · running PREMCOOK 223 s, PREMRASTER 14 s
+[run_gates] 15/21 jobs done · running PREMCOOK 253 s, PREMRASTER 44 s
