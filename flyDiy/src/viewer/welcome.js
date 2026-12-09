@@ -45,7 +45,7 @@
   if (!W) return;
   const KEY = 'flydiy.welcome';
   const ORDER = ['laptop', 'potato', 'retro', 'current', 'gamer', 'ultra'];   // GATE GFX holds it to Object.keys(GFX.PRESETS)
-  const LABEL = { laptop: 'laptop', potato: 'potato', retro: '5 years ago', current: 'current', gamer: 'gamer', ultra: 'ultra' };
+  const LABEL = { laptop: '0 phone', potato: '1 laptop', retro: '2 retro', current: '3 current', gamer: '4 gamer', ultra: '5 ultra' };   // THE LADDER 0-5 (the user 9 Dec: "Phone is 0, Laptop is 1, Retro is 2, Current is 3, Gamer is 4, Ultra is 5"; the ids stay)
   const WHY = {
     laptop: 'integrated graphics (Intel HD / UHD, AMD Radeon Graphics), a phone: the lightest picture',
     potato: 'an older or entry-level card (GTX 600-900, GT / MX), Intel Iris Xe: the light picture',
