@@ -213,6 +213,10 @@ const DOORS = {
     // (COWL-RES G3713/G3716: the eye variants' stills and the entry/exit probe hand the file to the real page's
     // GARAGE_SPEC.set - the page's own load chain - and judge what it draws)
     'cowl_res_stills', 'cowl_res_probe',
+    // (HOME-DERELICT, REDS 9 Dec: the large hangar's room shot fetches the Cub's file in the real page and hands it to
+    // GARAGE_SPEC.set - the page's own load chain - and only pictures it; never flown in node; its store twin seeds the
+    // Cub and the Jodel into the page's shelf (localStorage flydiy.build.<name>) and stands them through GARAGE_SPEC.set)
+    'large_hangar_shot', 'large_hangar_store_shot',
     // (DMG-OCCUPANT G2373-G2377: GATE DMGOCCUPANT's crash-card row boots the page under node (_page_node.js) with the
     // Cub's file as its autosave (flydiy.wip) - the page's own chain; its node rows fly through _treecrash_lib.js defOf)
     '_dmg_occupant_check',
