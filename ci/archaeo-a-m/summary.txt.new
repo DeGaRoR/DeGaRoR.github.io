@@ -40,6 +40,11 @@ GATE WINGFLEX: PASS
 GATE PLANELISTS: PASS
 GATE NEWPLANE: PASS
 GATE NEWPLANE-BUILDS: PASS
+=== CMD 2026-12-09T05:58:29Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=MEDIA,STOL,TECH ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-m
+  FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 102.23 km/h, Vs0 78.64, TO 407 m)
+GATE STOL: FAIL
+GATE MEDIA: PASS
+GATE TECH: PASS
 
 # parsed table (ID STATUS | first failing line)
 GLIDE PASS
@@ -59,6 +64,9 @@ WINGFLEX PASS
 PLANELISTS PASS
 NEWPLANE PASS
 NEWPLANE-BUILDS PASS
+STOL FAIL | FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =,
+MEDIA PASS
+TECH PASS
 BATTERY: PASS
 === CMD exit=0 2026-12-09T04:25:40Z
 BATTERY: FAIL — never deliver red.
@@ -72,3 +80,5 @@ BATTERY: PASS
 BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-09T05:56:40Z
 BATTERY: PASS
+=== CMD exit=0 2026-12-09T05:58:29Z
+BATTERY: FAIL — never deliver red.
