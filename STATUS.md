@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-09T16:31:27Z
+# WORKER-1 status, 2026-12-09T16:51:31Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pilot-thu-a-x since 16:27:37Z
-- last progress: [run_gates] 0/9 jobs done · running DESTTO/0 120 s, DESTTO/1 120 s, DESTTO/2 120 s
+- last progress: [run_gates] 1/9 jobs done · running DESTTO/1 1321 s, DESTTO/2 1321 s, TOUR/0 491 s
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
@@ -23,6 +23,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - archaeo-c-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
 - archaeo-d-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
 - pavlod-a  ref=eedf761c00a6f671f214e1d76d838d5c8a1c2688 build
+- garage-phone-4-base  ref=2d9accb9d71b6877e132ac98b7af64c7ed79b0a4
 - then the baseline master-node-e2795-sk1of3: 109 gates left, in 8-gate batches, a push after each
 
 ## Pushed (claude/ci-results-<id>)
