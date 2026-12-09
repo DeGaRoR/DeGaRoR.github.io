@@ -227,7 +227,12 @@ const DOORS = {
     'dmg_glass_stills', 'dmg_scuff_evidence', 'terrain_still', 'livery5_shot', '_floatdup_check',
     // (ONE-CESSNA 15 Nov: list:50 joins the load door's validated set; the frames stills plant the file as the page's
     // autosave (flydiy.wip) - the page's own load chain)
-    'frames_shot'],
+    'frames_shot',
+    // (* Garage, 9 Dec, for REDS: GATE GARAGETAPS (WS-239) and GATE PRECISE (EDITOR-WINS 1b) hand the Cub's file to
+    // tools/plane_shot.js, which boots the real garage and brings it in through the fleet's Import (#gFile -> loadSpec): the
+    // page's own load chain. The large hangar's store shot seeds the shelf (localStorage flydiy.build.<name>) as storage_shot
+    // does and stands a plane with GARAGE_SPEC.set; its node side only measures the roster's footprints for the packer)
+    '_garagetaps_check', '_precise_check', 'large_hangar_store_shot'],
   // through a loader that is itself on the chain: pilot_trace.js specOf (a .json key; pilot_matrix.js flies its cells
   // through it), _treecrash_lib.js defOf
   // WS-109 (ws109-final, L40U tie): tools/final_probe.js spawns pilot_trace.js on each cell's build file - its door is pilot_trace's
