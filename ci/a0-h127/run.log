@@ -1,0 +1,39 @@
+=== node flyDiy/tools/build.js
+tools/flight_core.js (5173.8 KB), index.html (20592.2 KB), dev.html (151.2 KB), career_core.c0980dd2.js (684.1 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build d3f287587183 (489 named inputs), 2576 ms
+=== build exit=0
+=== CMD 2026-12-09T20:47:37Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DERELICT,PREMISES,PREMCOOK ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh a0-h127
+[run_gates] 0/3 jobs done · running PREMCOOK 30 s, PREMISES 30 s
+[run_gates] 0/3 jobs done · running PREMCOOK 60 s, PREMISES 60 s
+=== PREMISES ===
+     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): marine/wharf deck, small @-1452,-8371
+  584 checks on 6 fixture(s), the flight world loaded
+GATE PREMISES: PASS
+[run_gates] 2/3 jobs done · running PREMCOOK 90 s
+[run_gates] 2/3 jobs done · running PREMCOOK 120 s
+[run_gates] 2/3 jobs done · running PREMCOOK 150 s
+[run_gates] 2/3 jobs done · running PREMCOOK 180 s
+[run_gates] 2/3 jobs done · running PREMCOOK 210 s
+[run_gates] 2/3 jobs done · running PREMCOOK 240 s
+[run_gates] 2/3 jobs done · running PREMCOOK 270 s
+[run_gates] 2/3 jobs done · running PREMCOOK 300 s
+[run_gates] 2/3 jobs done · running PREMCOOK 330 s
+[run_gates] 2/3 jobs done · running PREMCOOK 360 s
+[run_gates] 2/3 jobs done · running PREMCOOK 390 s
+[run_gates] 2/3 jobs done · running PREMCOOK 420 s
+=== PREMCOOK ===
+  ok   default: the queue built BACKWARDS on the cooked tallies gives the cooked placements (502 things, hash f965aca66095fe96 / f965aca66095fe96, 0 cells differ; 19.9 s)
+  ok   default: makeTallies.at(rank) is the running sum at every rank (502 ranks, 0 differ)
+GATE PREMCOOK: PASS
+=== DERELICT ===
+DERELICT: sheets 1068/1682 (bent 61, hung 10), panes 1527 (milky 159, shards 1010), weeds 411, puddles 392 m2, truss stamped on 4 frames
+DERELICT: 116/116 checks
+GATE DERELICT: PASS
+
+──────── summary ────────
+PREMISES  PASS    74.4 s
+PREMCOOK  PASS   425.9 s
+DERELICT  PASS     5.4 s
+total            505.7 s
+wall             425.9 s  (jobs 2)
+
+BATTERY: PASS

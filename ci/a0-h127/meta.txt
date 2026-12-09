@@ -1,0 +1,13 @@
+job a0-h127
+ref bf098ddbcd1f57de893fe011a05b997d8680cc0c -> bf098ddbcd1f57de893fe011a05b997d8680cc0c
+start 2026-12-09T20:47:35Z
+nproc 4
+build 1
+cwd /workspace/wt-job-a0-h127
+cmd:
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DERELICT,PREMISES,PREMCOOK ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh a0-h127
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PREMRASTER,GAMEPREM,WORLDRENDER ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh a0-h127
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=FRAMECOST,COMMITHYGIENE ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh a0-h127
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=GARAGEFIRST,BOOT ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh a0-h127
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=BOOTLIFT,UISMOKE ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh a0-h127
+echo "##### MASTER CONTROL 5f1ab0cde (built): FRAMECOST,PREMISES,DERELICT"; M=/workspace/wt-m-a0-h127; git -C /workspace/DeGaRoR.github.io worktree remove --force $M 2>/dev/null; git fetch -q origin master; git worktree add -q --detach $M 5f1ab0cde8eafc470d7aa47c0799b01e5b67c962 && cd $M/flyDiy && sed 's/^/[master] /' < <(node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=FRAMECOST,PREMISES,DERELICT 2>&1) ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh a0-h127
