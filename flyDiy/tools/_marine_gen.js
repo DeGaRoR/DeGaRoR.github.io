@@ -1342,9 +1342,10 @@ function applyFinish(P, F) {
       if (m.color && L.gain && m.color.setScalar) m.color.setScalar(L.gain); else if (m.color && m.color.setHex) m.color.setHex(L.tint);   // (the concrete set is dark: the ramp lifts it 1.5x too)
     }
     // THE BUOYS WEAR THE STRIP BUOYS' PAINTED SHEET (the user 8 Dec: "the buoys marking the water strips have been very
-    // nicely weathered - why wouldn't you use the same"): rwy_kit.js buoySheet, their red dulled as theirs are, their sheen
+    // nicely weathered - why wouldn't you use the same"): rwy_kit.js buoySheet, their red dulled as theirs are, their sheen;
+    // the colour READ off the strip's edge buoys (RWY_KIT.BUOY.edge - A0 9 Dec: exactly theirs, never a copy that can drift)
     const RK = typeof window !== 'undefined' && window.RWY_KIT, sheet = RK && RK.buoySheet && M.buoy ? RK.buoySheet(T) : null;
-    if (sheet) { M.buoy.map = sheet; if (M.buoy.color && M.buoy.color.setHex) { M.buoy.color.setHex(PRO_LOOK.buoy.tint); RK.buoyDull(M.buoy.color); } M.buoy.roughness = PRO_LOOK.buoy.rough; M.buoy.needsUpdate = true; }
+    if (sheet) { M.buoy.map = sheet; if (M.buoy.color && M.buoy.color.setHex) { M.buoy.color.setHex(RK.BUOY && RK.BUOY.edge !== undefined ? RK.BUOY.edge : PRO_LOOK.buoy.tint); RK.buoyDull(M.buoy.color); } M.buoy.roughness = PRO_LOOK.buoy.rough; M.buoy.needsUpdate = true; }
   }
   for (const k of ['deck', 'pile', 'beam', 'steel', 'body', 'rock', 'buoy', 'slab', 'planks']) HG.shadeHouse(M[k], SHADE_U);
   // salt and weed: the timber below the tide is darker and greener than the deck
