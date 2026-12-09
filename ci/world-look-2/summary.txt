@@ -1,0 +1,4 @@
+## step 1/2: cd flyDiy && node tools/_splat_check.js --selftest   [exit 0]
+     real muskeg on Jolene with the slope gate: 2.71 km2, 1.49 % water, 7 ponds/km2, median 336 m2, largest 12992 m2
+  PASS the tree as it stands passes all three
+  GATE SPLAT (selftest): PASS
