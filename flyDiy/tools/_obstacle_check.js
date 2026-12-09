@@ -42,6 +42,19 @@ console.log('1. the shape');
   const rd = { x: 0, z: 0, yaw: 0, y0: 0, c: 1, s: 0, shape: deck };
   yes(OB.penetration(rd, 0, 1.0, 0, [0, 0, 0]) === null, 'under a deck on posts the air is free');
   p = OB.penetration(rd, 0, 2.05, 0, [0, 0, 0]); yes(p && p[1] < 0 && p[1] > -0.2, 'just under its underside a point goes DOWN (' + (p && p[1].toFixed(2)) + ')');
+  // WS-193 (the user 6 Dec, the Petrel at a seaplane float: "like it was a soapy slope ... it ends up capsizing"): THE WAY
+  // OUT IS THE WAY IN. The solver passes where the node came from (py0, its previous substep's height; +Infinity for a
+  // node riding a top): the rows above (no py0, the tools' shortest way) restated for it - up only from above, down only
+  // from below, sideways for a node that came in through the side
+  const Q = (dx, dy, dz, y0) => OB.penetration(r, 100 + dx * r.c + dz * r.s, 10 + dy, 50 - dx * r.s + dz * r.c, [0, 0, 0], 10 + y0);
+  const hz = q => q ? Math.hypot(q[0], q[2]) : NaN;
+  p = Q(0, 1.3, 0, 1.6); yes(p && p[0] === 0 && p[2] === 0 && p[1] > 0.2 && p[1] < 0.3, 'WS-193: a point near the roof that came from above goes UP ' + (p && p[1].toFixed(2)));
+  p = Q(0, 1.3, 0, Infinity); yes(p && p[0] === 0 && p[2] === 0 && p[1] > 0.2 && p[1] < 0.3, 'WS-193: ...and so does one riding the roof (the solver\'s +Infinity) ' + (p && p[1].toFixed(2)));
+  p = Q(0.8, 1.3, 0, 1.3); yes(p && p[1] === 0 && hz(p) > 0.15 && (p[0] * r.c - p[2] * r.s) > 0.15, 'WS-193: the same height come in through the side wall goes SIDEWAYS, outward, never up (' + (p && p.map(v => v.toFixed(2)).join(',')) + ')');
+  p = Q(0, 0.5, 0, 1.6); yes(p && p[1] > 1.0 && p[1] < 1.1, 'WS-193: deep in a grounded box, come from above, goes UP, never into the ground (' + (p && p[1].toFixed(2)) + ')');
+  p = Q(0, 0.5, 0, 0.5); yes(p && p[1] === 0 && hz(p) > 0.5, 'WS-193: deep in a grounded box, come in through the side, goes SIDEWAYS, never into the ground (' + (p && p.map(v => v.toFixed(2)).join(',')) + ')');
+  p = OB.penetration(rd, 0, 2.05, 0, [0, 0, 0], 1.9); yes(p && p[1] < 0 && p[1] > -0.2, 'WS-193: just under a deck\'s underside, come from below, goes DOWN (' + (p && p[1].toFixed(2)) + ')');
+  p = OB.penetration(rd, 1.8, 2.05, 0, [0, 0, 0], 2.05); yes(p && p[1] === 0 && p[0] > 0, 'WS-193: ...come in through its edge, goes SIDEWAYS, out over the edge (' + (p && p.map(v => v.toFixed(2)).join(',')) + ')');
 }
 
 console.log('2. the registry');
@@ -154,6 +167,88 @@ console.log('5. the world');
   yes(!!W.obstacles && W.obstacles.count === W.roadNet.buildings.length && W.obstacles.count > 0, 'the analytic world registers its ' + W.roadNet.buildings.length + ' settlement buildings (' + (W.obstacles && W.obstacles.count) + ')');
   const b = W.roadNet.buildings[0], out = [];
   yes(W.obstacles.near(b.x, b.z, out).length >= 1, 'a settlement building answers near() at its own place');
+}
+
+console.log('6. WS-193: a seaplane at a float pier');
+// The user 6 Dec: "I tried with the petrel, and it just gets on top of the pier, like it tries to hump it, like it was a
+// soapy slope, then its attitude shifts ridiculously, and it ends up capsizing, where it should have simply and gently
+// bumped into the float's side." Jolene's seaplane float (Cedar Harbour, mk_mf_air) as the game registers it
+// (tools/_pier_fixture.js, * World · piers): its deck 0.42 m over the water, its keel 0.45 under, 1 m cells. Master
+// 953b88f07 pushed a node 5 cm inside its flank straight UP at every waterline height (+0.77 m at -0.3, +0.47 at 0).
+{
+  const F = require('./_pier_fixture.js')(path.join(__dirname, '..'), OB, 'float');
+  const T = require('./_pier_fixture.js')(path.join(__dirname, '..'), OB, 'trestle');
+  const R = F.rec, out = F.out;
+  let worstUp = 0, worstOut = 1;
+  for (const y of [-0.3, 0, 0.2, 0.35]) { const q = F.flank(y), o = OB.penetration(R, q[0], q[1], q[2], [0, 0, 0], y);
+    if (!o) { worstOut = -1; continue; } const h = Math.hypot(o[0], o[2]) || 1e-9; worstUp = Math.max(worstUp, Math.abs(o[1])); worstOut = Math.min(worstOut, (o[0] * out[0] + o[2] * out[1]) / h); }
+  yes(worstUp === 0 && worstOut > 0.9, 'a node come in through the float\'s flank (y -0.3 .. +0.35 about the water) goes out SIDEWAYS through the flank, never up (worst vertical ' + worstUp.toFixed(2) + ' m, worst cosine to the flank\'s normal ' + worstOut.toFixed(2) + ')');
+  { const q = F.flank(0.3), o = OB.penetration(R, q[0], q[1], q[2], [0, 0, 0], Infinity); yes(o && o[1] > 0 && o[0] === 0 && o[2] === 0, 'a node riding the float\'s deck stays on it (UP ' + (o && o[1].toFixed(2)) + ' m)'); }
+  { // the trestle walk's pile: the column through the waterline nearest the fixture's pile point (at 1 m cells the
+    // pile's skin falls in a neighbouring cell - the point's own holds the deck alone, 2.2 .. 2.6 m over the water), a
+    // node 5 cm inside its edge toward a free neighbour, under the deck (y 0.5)
+    const S = T.shape, r = T.rec, q0 = T.flank(0.5), dx0 = q0[0] - r.x, dz0 = q0[2] - r.z;
+    const lx0 = dx0 * r.c - dz0 * r.s, lz0 = dx0 * r.s + dz0 * r.c;
+    const solid = (i, j, y) => { if (i < 0 || j < 0 || i >= S.nx || j >= S.nz) return false; const k = j * S.nx + i; return S.hi[k] >= S.lo[k] && S.lo[k] <= y && S.hi[k] >= y; };
+    let best = null;
+    for (let j = 0; j < S.nz; j++) for (let i = 0; i < S.nx; i++) {
+      const k = j * S.nx + i; if (!(S.hi[k] >= S.lo[k] && S.lo[k] < 0 && S.hi[k] > 0.5)) continue;
+      const cx = S.ox + (i + 0.5) * S.cell, cz = S.oz + (j + 0.5) * S.cell, d = Math.hypot(cx - lx0, cz - lz0);
+      for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (!solid(i + di, j + dj, 0.5) && (!best || d < best.d)) best = { d, cx, cz, di, dj };
+    }
+    let o = null, o0 = null;
+    if (best) {
+      const lx = best.cx + best.di * (S.cell / 2 - 0.05), lz = best.cz + best.dj * (S.cell / 2 - 0.05);
+      const x = r.x + lx * r.c + lz * r.s, z = r.z - lx * r.s + lz * r.c;
+      o = OB.penetration(r, x, 0.5, z, [0, 0, 0], 0.5); o0 = OB.penetration(r, x, 0.5, z, [0, 0, 0]);
+    }
+    yes(!!best && o && o[1] === 0 && Math.hypot(o[0], o[2]) > 0.01 && o0 && o0[1] === 0, 'the trestle walk\'s pile (its column ' + (best ? best.d.toFixed(1) + ' m from the fixture\'s point' : 'NOT FOUND') + ') pushes a node 5 cm inside it SIDEWAYS, with and without the way in (' + (o && o.map(v => v.toFixed(2)).join(',')) + ')'); }
+  // THE PETREL DRIFTS INTO IT: the Super Petrel LS (V4.2, list 41) settled on SEA, engine off, the float placed 1 m off its
+  // bow (then its beam) with the flank across the drift, the whole aeroplane given 1.5 m/s at it (the user's slow drift)
+  const LB = require('./_load_build.js');
+  const pj = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'builds/candidates/superpetrel_V4_2.json'), 'utf8'));
+  const pspec = LB.gameSpec(pj.spec || pj);
+  const drift = (mode, speed) => {
+    const W0 = C.makeWorld(), sea = W0.aerodromes.find(a => a.id === 'SEA'), reg = OB.make();
+    const W = Object.assign({}, W0, { obstacles: reg });
+    const def = C.buildGen(C.genMigrateSpec(JSON.parse(JSON.stringify(pspec)))), sim = C.makeSim(def, W);
+    sim.reset(0); C.placeAtAerodrome(sim, sea); sim.ctl.thr = 0;
+    for (let f = 0; f < 600; f++) sim.step(1 / 60);
+    const n = sim.n, p = sim.p, v = sim.v, cg = sim.cgPos(), xA = sim.axes()[0];
+    const fl = Math.hypot(xA[0], xA[2]), fwd = [-xA[0] / fl, -xA[2] / fl], dir = mode === 'bow' ? fwd : [-fwd[1], fwd[0]];
+    const wY = W.waterH(cg[0], cg[2]), S = F.shape;
+    // the hull's nodes under the deck's height (a higher one passes over it); the LOWER WING's apart (WF / WR / WB / WB2 -
+    // GEN_LOAD_WINGTAGS; probe2 7 Dec: WF 93 and WB 106, plane 1): its tip stands 0.11 m over the deck's height at rest and
+    // passes over the deck at its own height (0.13 m over it, beam on) - not the hull climbing it; bounded
+    const low = [], tips = []; for (let i = 0; i < n; i++) if (p[i * 3 + 1] - wY < F.deckY) (/^(WF|WR|WB|WB2)$/.test(def.nodes[i].tag || '') ? tips : low).push(i);
+    let reach = -Infinity; for (const i of low.concat(tips)) reach = Math.max(reach, (p[i * 3] - cg[0]) * dir[0] + (p[i * 3 + 2] - cg[2]) * dir[1]);
+    const yaw = Math.atan2(dir[0], dir[1]), fw = F.P.floatW || F.P.w, d0 = reach + 1.0 + fw / 2;
+    const rec = reg.get(reg.add({ x: cg[0] + dir[0] * d0, z: cg[2] + dir[1] * d0, yaw, y0: wY, shape: S, tag: 'float' }));
+    for (let i = 0; i < n; i++) { v[i * 3] += dir[0] * speed; v[i * 3 + 2] += dir[1] * speed; }
+    const top = (x, z) => { const dx = x - rec.x, dz = z - rec.z, lx = dx * rec.c - dz * rec.s, lz = dx * rec.s + dz * rec.c;
+      const i = Math.floor((lx - S.ox) / S.cell), j = Math.floor((lz - S.oz) / S.cell); if (i < 0 || j < 0 || i >= S.nx || j >= S.nz) return null;
+      const k = j * S.nx + i; return S.hi[k] >= S.lo[k] ? rec.y0 + S.hi[k] : null; };
+    const R2 = { bad: false, roll: 0, over: -Infinity, tipOver: -Infinity, obst: 0, rise: -Infinity, back: 0, nLow: low.length }, y0 = cg[1];
+    for (let f = 0; f < 12 * 60; f++) {
+      sim.step(1 / 60);
+      if (sim.stats().bad) { R2.bad = true; break; }
+      const za = sim.axes()[2], ya = sim.axes()[1];
+      R2.roll = Math.max(R2.roll, ya[1] < 0.2 ? 90 : Math.abs(Math.asin(Math.max(-1, Math.min(1, za[1])))) * 180 / Math.PI);
+      for (const i of low) { const t = top(p[i * 3], p[i * 3 + 2]); if (t !== null) R2.over = Math.max(R2.over, p[i * 3 + 1] - t); }
+      for (const i of tips) { const t = top(p[i * 3], p[i * 3 + 2]); if (t !== null) R2.tipOver = Math.max(R2.tipOver, p[i * 3 + 1] - t); }
+      R2.obst = Math.max(R2.obst, sim.out.obst || 0);
+      const g = sim.cgPos(), cv = sim.cgVel(); R2.rise = Math.max(R2.rise, g[1] - y0); R2.back = Math.max(R2.back, -(cv[0] * dir[0] + cv[2] * dir[1]));
+    }
+    return R2;
+  };
+  for (const mode of ['bow', 'beam']) {
+    const q = drift(mode, 1.5);
+    yes(!q.bad && q.obst > 0, mode + ': 1.5 m/s into the float - the hull meets it (' + q.obst + ' nodes in contact at the most), the simulation finite');
+    yes(q.roll < 20, mode + ': it stays upright (the worst roll ' + q.roll.toFixed(1) + ' deg, < 20)');
+    yes(q.over < 0, mode + ': no hull node climbs onto the deck (the highest of ' + q.nLow + ' low nodes over the float\'s footprint ' + (isFinite(q.over) ? q.over.toFixed(2) + ' m about its top' : 'never over it') + ', < 0)');
+    yes(q.tipOver < 0.25, mode + ': the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprint ' + (isFinite(q.tipOver) ? q.tipOver.toFixed(2) + ' m' : 'never over it') + ', < 0.25; master 0.79 beam on)');
+    yes(q.rise < 0.15, mode + ': it bumps, it does not ride up (the CG rises ' + q.rise.toFixed(2) + ' m at the most, < 0.15; back off the float ' + q.back.toFixed(2) + ' m/s, reported)');
+  }
 }
 
 console.log(checks + ' checks, ' + fails + ' failed');

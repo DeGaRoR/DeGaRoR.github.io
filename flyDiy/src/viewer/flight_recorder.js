@@ -742,6 +742,7 @@
     }
 
     // ---- the log: rows and events out --------------------------------------------------------------------------
+    const STORE_EST = { at: -1e9, when: 0, usage: 0, quota: 0 };   // BENCH-LOG-1: the storage estimate's last answer
     function header() {
       const H = {
         // G3322: v2 = the flight's columns (hdg ... wdir, `units`), the 'flight' and 'wind' events, the header's flight and
@@ -779,6 +780,10 @@
       try { if (W.FLYDIY_AA && W.FLYDIY_AA.tier) H.aa = W.FLYDIY_AA.tier(); } catch (e) {}
       try { if (W.POST_FX && W.POST_FX.catcher) H.catcher = W.POST_FX.catcher.summary(); } catch (e) {}   // G1357: the frame catcher's count and its own cost
       try { if (rec.info) H.aircraft = rec.info(); } catch (e) {}
+      // BENCH-LOG-1 (A0 9 Dec, the Steam specs: the disk a player needs): the origin's storage as the browser estimates it - the
+      // last answer (asked at most every 30 s, never awaited: header() stays synchronous)
+      try { const N = W.navigator; if (N && N.storage && N.storage.estimate && !(STORE_EST.at > now() - 30000)) { STORE_EST.at = now(); N.storage.estimate().then(v => { STORE_EST.usage = v.usage; STORE_EST.quota = v.quota; STORE_EST.when = now(); }, () => {}); }
+            if (STORE_EST.when) H.storage = { usage: STORE_EST.usage, quota: STORE_EST.quota, at: Math.round(STORE_EST.when) }; } catch (e) {}
       // G3322: THE FLIGHT (the last one begun, as it began; else the page's state now) and how many this session flew -
       // the route, the pilot, the day and its wind, damage, the build's identity (tools/log_replay.js reads it) - and the
       // BUILD'S SPEC as flown, so a user's log is a test case even for an aeroplane that lives only in their browser
@@ -818,7 +823,10 @@
       // ... and THE NETWORK, as the browser timed it (resource timing: [name, start ms, end ms, KB, kind]) - the loading
       // timeline's lane (tools/load_timeline.js), on this log's own clock. Read here, at the save; nothing during the frames
       let resrc = null; try { resrc = perf.getEntriesByType ? perf.getEntriesByType('resource').map(r => [String(r.name).replace(/^https?:\/\/[^/]+\//, '').replace(/\?.*$/, '').slice(-90),
-        Math.round(r.startTime), Math.round(r.responseEnd), Math.round((r.transferSize || r.encodedBodySize || 0) / 1024), r.initiatorType || '']) : null; } catch (e) {}
+        Math.round(r.startTime), Math.round(r.responseEnd), Math.round((r.transferSize || r.encodedBodySize || 0) / 1024), r.initiatorType || '',
+        // BENCH-LOG-1 (PERF-LEAD 9 Dec, A0: the 1060's failing SSD - a disk stall must read as a slow CACHE read, not the game): the bytes
+        // over the wire (0 = a cache served it) and 'sw' where the service worker answered
+        Math.round(r.transferSize || 0), r.workerStart > 0 ? 'sw' : '']) : null; } catch (e) {}
       let wks = null; try { wks = typeof WK !== 'undefined' && WK.on ? wkRows(true) : null; } catch (e) {}   // PERF-TRACE: the workers' traffic in 250 ms buckets
       parts.push('},"events":' + JSON.stringify(events) + ',"programs":' + JSON.stringify(progs) + ',"resources":' + JSON.stringify(resrc) + ',"premises":' + JSON.stringify(prem) + ',"uploads":' + JSON.stringify(upl) +
         ',"workers":' + JSON.stringify(wks) + ',"laps":' + JSON.stringify(lapsTable()) + (PASS ? ',"gpuPasses":' + JSON.stringify(passTable()) : '') + '}');

@@ -125,6 +125,10 @@
     shutter: 0.018,                  // s: the blur's exposure (a 60 Hz frame); the streak TRAILS the lump, never leads it
     fan: true,                       // the rooster tail: a spray sheet off each throwing tyre (one quad a wheel, the same draw)
     fanLen: 1, fanOpacity: 0.5, fanRise: 0.36,   // its length (x), its densest alpha, its rise (rad above the run)
+    // WS-246 CHEAPER THAN BEFORE (the user, 8 Dec: "the new mud projections look good", ideally cheaper than the old ones):
+    cullPx: 0.5,                     // a speck (grit, clod, drop, drift, clump) under this many pixels ACROSS (1080 rows) is not drawn: the
+                                     // pixel floor held it at ~2 px with 6 % of a speck's ink or less (0: the floor draws them all, as before)
+    fanPx: 12,                       // a rooster tail shorter than this many pixels on screen (1080 rows) fades out, and under half of it is not drawn
     splatDirt: 0.5,                  // a wet DIRT strip's clods leave splats too (x the mud's share); 0: only mud and slush
     dustSat: 1,                      // the dry dust's colour saturation about its own luminance (F9 only: 1 keeps it its ground's own hue, the user's 10 Nov ruling, GATE DUST 5b)
   };
@@ -753,7 +757,7 @@
     attribute vec2 iC;                                              // iC (V2): the puff's sun and sky through the other puffs (0..1)
     uniform float uStretch, uMinNdc, uNear;
     uniform vec3 uCol[9]; uniform vec3 uMud, uSlush; uniform vec3 uSunV;
-    uniform vec3 uMudDry; uniform vec4 uMudVar; uniform vec3 uStreak; uniform vec4 uFan; uniform float uLift;   // WS-246 (LOOK's: see make)
+    uniform vec3 uMudDry; uniform vec4 uMudVar; uniform vec4 uStreak; uniform vec4 uFan; uniform float uLift;   // WS-246 (LOOK's: see make; uStreak.w cullPx, uFan.w fanPx)
     varying vec2 vUv; varying vec4 vA; varying vec3 vCol; varying float vTau, vGd, vK, vSv;
     varying vec3 vLq, vUq; varying vec2 vSh;                         // V2: the sun and the sky's up in the sprite's frame; iC
     varying float vCi, vSnow; varying vec3 vUpV;                    // SNOW-MUD: the class, snow's (6, 7: the cloud's own phase and shade), the view's up
@@ -790,10 +794,11 @@
         vec3 sd = cross(dv, normalize(rv)); float sl = length(sd); sd = sl > 1e-3 ? sd / sl : vec3(1.0, 0.0, 0.0);
         float hw = mix(0.05 + 0.4 * iA.y, 0.1 + 0.42 * Lf, uv.y);
         vec4 vps = vec4(rv + dv * Lf * uv.y + sd * (uv.x - 0.5) * 2.0 * hw, 1.0);
-        vTau = iA.x; vSv = Lf; vK = 1.0; vLq = uSunV; vUq = vUpV; vSh = vec2(1.0);
+        float fpx = Lf * projectionMatrix[1][1] / max(0.05, -rv.z) * 540.0;   // (WS-246 cheaper: its length in pixels, 1080 rows)
+        vTau = iA.x * smoothstep(0.5 * uFan.w, uFan.w, fpx); vSv = Lf; vK = 1.0; vLq = uSunV; vUq = vUpV; vSh = vec2(1.0);
         vGd = (root.y + dir.y * Lf * uv.y) - iB.y + 0.1;
         vCol = ci >= 6 ? (ci == 8 ? uSlush : cc) : earth(iA.z, dryC, cc, uMudVar.z, dry); vDry = dry;
-        gl_Position = vps.z < -0.05 ? projectionMatrix * vps : vec4(2.0, 2.0, 2.0, 1.0);
+        gl_Position = vps.z < -0.05 && vTau > 0.004 ? projectionMatrix * vps : vec4(2.0, 2.0, 2.0, 1.0);   // (faded out: no fragments)
         #include <logdepthbuf_vertex>
         return;
       }
@@ -829,7 +834,9 @@
       vK = 1.0;
       float s0 = s;                                                 // (WS-246: the lump's own size, before the pixel floor)
       vPx = ndc * 540.0;
-      if (kind < 0.5 || kind > 1.5) { if (ndc < uMinNdc && ndc > 0.0) { vK = max(0.1, (ndc / uMinNdc) * (ndc / uMinNdc)); s *= uMinNdc / ndc; } }
+      if (kind < 0.5 || kind > 1.5) {
+        if (ndc * 1080.0 < uStreak.w) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }   // (WS-246 cheaper: under cullPx across, not drawn)
+        if (ndc < uMinNdc && ndc > 0.0) { vK = max(0.1, (ndc / uMinNdc) * (ndc / uMinNdc)); s *= uMinNdc / ndc; } }
       // WS-246: THE THROWN LUMPS (grit 0, clod 2, drop 5): their own earth; a streak only when fast, at most streakMax x the lump
       // (its own size, not the pixel floor's: a speck never becomes a line; a dry class's grit mostly its own ground's colour - grey
       // stones off gravel, pale off sand), and it TRAILS - the quad's head at the lump, the
@@ -911,8 +918,10 @@
         float al = vUv.y, ac = vUv.x * 2.0 - 1.0;
         float env = smoothstep(0.0, 0.07, al) * (1.0 - smoothstep(0.55, 1.0, al)) * (1.0 - smoothstep(0.5, 1.0, abs(ac))) * vTau * uFan.y * smoothstep(-0.05, 0.1, vGd);
         if (env < 0.004) discard;                                  // (WS-246 cost: the fringe is most of the quad)
-        float lc = (ac * 0.5 + 0.5) * 22.0, id = floor(lc), r1 = hsh(vec2(id, seed * 17.0 + 1.3)), r2 = hsh(vec2(id + 3.1, seed * 5.0 + 0.7));
+        float lc = (ac * 0.5 + 0.5) * 22.0, id = floor(lc), r1 = hsh(vec2(id, seed * 17.0 + 1.3));
         float fl = fract(lc) - 0.5 + (r1 - 0.5) * 0.5;
+        if (al >= 0.4 && abs(fl) >= 0.32) discard;                 // (WS-246 cheaper: between two lanes of drops, past the sheet: nothing)
+        float r2 = hsh(vec2(id + 3.1, seed * 5.0 + 0.7));
         float k = 4.0 + 5.0 * r1, ph = al * k - uTime * k * (5.0 + 2.5 * r2);
         float cl = floor(ph), fp = fract(ph);
         float on = step(0.3 + 0.45 * al, hsh(vec2(id * 1.7 + 0.3, cl)));
@@ -921,6 +930,7 @@
         float sheet = 0.0;
         if (al < 0.4) sheet = 0.3 * (1.0 - smoothstep(0.05, 0.4, al)) * (1.0 - smoothstep(0.3, 0.9, abs(ac))) * (0.6 + 0.4 * texture2D(uNoise, vec2(vUv.x * 1.3 + seed, al * 0.4 - uTime * 2.0)).r);   // (the sheet only at the root: its fetch only there)
         a = max(drop, sheet) * env;
+        if (a < 0.004) discard;                                    // (WS-246 cheaper: a gap between drops, never blended)
         col = vCol * (uSunCol * (0.3 + 0.35 * max(0.0, uSunV.y + 0.3)) + uSkyCol * 0.85 + uGndCol * 0.3) / 3.14159265;
       } else if (kind > 0.5 && kind < 1.5 && uV2 > 0.5) {
         // V2 THE PUFF: a six-way lit volume, a frame of its life. The frame: the puff's seconds on a log clock (the
@@ -1336,7 +1346,7 @@
         uSixA: { value: texA }, uSixB: { value: texB }, uV2: { value: LOOK.v2 && sixReady() ? 1 : 0 }, uLife: { value: sys.tier.life }, uTauRef: { value: SIX.tauRef }, uZoom: { value: SIX.zoom }, uGain: { value: SIX.gain.slice(0, 16).concat(Array(Math.max(0, 16 - SIX.gain.length)).fill(1)) },
         uAtlas: { value: new THREE.Vector4(SIX.C, SIX.R, SIX.F, SIX.PX) },
         // WS-246 (LOOK's, read every frame: the F9 rows move them live)
-        uDebris: { value: dTex }, uMudDry: { value: new THREE.Vector3() }, uMudVar: { value: new THREE.Vector4() }, uStreak: { value: new THREE.Vector3() },
+        uDebris: { value: dTex }, uMudDry: { value: new THREE.Vector3() }, uMudVar: { value: new THREE.Vector4() }, uStreak: { value: new THREE.Vector4() },
         uFan: { value: new THREE.Vector4() }, uLift: { value: LOOK.lift }, uTime: { value: 0 } } }, 'fx / dust / six-way puffs');
     mat.toneMapped = true; mat.name = 'dust';
     const mesh = new THREE.Mesh(g, mat); mesh.frustumCulled = false; mesh.renderOrder = 4; mesh.name = 'dust';
@@ -1353,7 +1363,7 @@
         mat.uniforms.uDens.value = LOOK.dens; mat.uniforms.uFwdMax.value = LOOK.fwdMax;
         { const U = mat.uniforms, w = LOOK.mudWet, d = LOOK.mudDry;   // WS-246: the thrown lumps' look
           U.uMud.value.set(w[0], w[1], w[2]); U.uMudDry.value.set(d[0], d[1], d[2]); U.uMudVar.value.set(LOOK.mudVar, LOOK.mudHue, LOOK.mudGround, LOOK.glintPx);
-          U.uStreak.value.set(LOOK.streakV, LOOK.streakMax, LOOK.shutter); U.uFan.value.set(LOOK.fanLen, LOOK.fanOpacity, LOOK.fanRise, 0); U.uLift.value = LOOK.lift; U.uTime.value = sys.t; }
+          U.uStreak.value.set(LOOK.streakV, LOOK.streakMax, LOOK.shutter, LOOK.cullPx); U.uFan.value.set(LOOK.fanLen, LOOK.fanOpacity, LOOK.fanRise, LOOK.fanPx); U.uLift.value = LOOK.lift; U.uTime.value = sys.t; }
         for (let ci = 0; ci < colV.length; ci++) if (!LOOK.ground || !gotGround[ci]) { const c = CLS[CLASSES[ci]].col; colV[ci].set(c[0], c[1], c[2]); }
         let m = 0;
         for (let i = 0; i < P.n; i++) if (P.age[i] >= 0 && P.tau[i] >= L.tauMin) {
