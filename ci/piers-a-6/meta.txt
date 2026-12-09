@@ -1,0 +1,10 @@
+job: piers-a-6
+ref: 50ffca2a0a75058115fac697b49711552cc7e155
+sha: 50ffca2a0a75058115fac697b49711552cc7e155
+start: 2026-12-09T20:30:06Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PIERS,OBSTACLE,SIMWORKER-FLOAT,WATERRAMP,HITBOX,OBSTFRAME,HOUSEWORKER,TAXICLEAR,BUILT,COMMITHYGIENE,TARR,PREMCOOK,PREMISES,BLDLIGHT,MAPBAKE,FRAMECOST,LODS,MATLIB,RWYKIT,HOUSE,SCENERYLIGHTS,PETRELTRIM
+out: claude/ci-results-piers-a-6 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
