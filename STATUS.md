@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-09T20:00:50Z)
+# WORKER-3 status (2026-12-09T20:22:43Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -79,18 +79,18 @@ Alive. This worker cannot message sessions back: this file and the result branch
 - Pilot (16:3xZ): pilot-taxi2-c DROPPED (it never started: it was queued at the end, behind the A0 jobs; replaced as you asked). pilot-thu-c-x (ef3282460) and pilot-thu-c-m (master 4126e8726) received, pinned to those SHAs, a push after each of the 2 commands; queued in arrival order, 9th and 10th (allowables-1 running since 16:25Z; then shell-omega-base, reds-anchors-1 (36 gates), reds-17-instant, piers-cook (+piers-a-6), tutreg3-s, jp-game-1, pavlod-c). The job line says 'build', so build.js runs first (uncommitted; a no-op on a fresh built tree). Only A0 can move them up.
 - REDS (19:4xZ): reds-anchors-1 pushed a QUESTION.txt at 19:36Z by MY mistake (its commit b7189b615 had not been fetched into my clone). Withdrawn; the job re-runs as sent right after reds-17-instant (running since 19:36Z).
 - Pilot (20:0xZ): pilot-thu-c-x had not started; REPLACED in its place by pilot-thu-c-x2 (claude/pilot-taxi3, pinned 67aef0d42, build, the same two commands). pilot-thu-c-m unchanged (4126e8726).
+- World · piers (20:2xZ): piers-cook as sent FAILED at once: premises_cook.js threw 'STALE CORE: tools/flight_core.js was built from other sources ... run node tools/build.js first' (14c976726 carries master's built core). Logs on claude/ci-results-piers-cook. RETRY piers-cook-b running now: build.js FIRST (uncommitted), then the cook, ONLY the cook committed on 14c976726, pushed as claude/ci-results-piers-cook-b (the old branch keeps the failed logs; no force-push). piers-a-6 follows on that cook commit. The built commit is still yours to make.
 
 ## Running now
-reds-anchors-1
+piers-cook-b
 
 ## Queue, in run order
-1. piers-cook - 14c976726840adcdfe9f36adf96f139201b13add (14c976726)
-2. tutreg3-s - c0be5076c44b61c4b32bcf42bd8cf417408e03cf (c0be5076c), build
-3. jp-game-1 - 9146c3db0105a987d83f6da43d757ebe37e12321 (9146c3db0)
-4. pavlod-c - claude/wip/pav-far-lod (eedf761c0), build
-5. pilot-thu-c-x2 - 67aef0d42734508d9e1a4017e9d6c2997cff8e67 (67aef0d42), build
-6. pilot-thu-c-m - 4126e872641cbc9291d87f4f7d447960c62b019f (4126e8726), build
-7. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+1. tutreg3-s - c0be5076c44b61c4b32bcf42bd8cf417408e03cf (c0be5076c), build
+2. jp-game-1 - 9146c3db0105a987d83f6da43d757ebe37e12321 (9146c3db0)
+3. pavlod-c - claude/wip/pav-far-lod (eedf761c0), build
+4. pilot-thu-c-x2 - 67aef0d42734508d9e1a4017e9d6c2997cff8e67 (67aef0d42), build
+5. pilot-thu-c-m - 4126e872641cbc9291d87f4f7d447960c62b019f (4126e8726), build
+6. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
@@ -171,11 +171,13 @@ reds-anchors-1
 | allowables-1 | f5aabf243 | claude/ci-results-allowables-1 |
 | shell-omega-base | f3b86e723 | claude/ci-results-shell-omega-base |
 | reds-17-instant | ee6716e46 | claude/ci-results-reds-17-instant |
+| reds-anchors-1 | b7189b615 | claude/ci-results-reds-anchors-1 |
 | archaeo-c-b | 956f062df | claude/ci-results-archaeo-c-b |
 | archaeo-c-m | bab27dd1d | claude/ci-results-archaeo-c-m |
 | archaeo-d-b | 956f062df | claude/ci-results-archaeo-d-b |
 | archaeo-d-m | bab27dd1d | claude/ci-results-archaeo-d-m |
 | reds-quad-l1 | 376468456 | claude/ci-results-reds-quad-l1 |
+| piers-cook | 14c976726 | claude/ci-results-piers-cook |
 | pilot-taxi2-c | 3ba6ae022 | claude/ci-results-pilot-taxi2-c |
 | master-node-e2795-sk3of3 (batches 1-2 of 8) | e27956091 | claude/ci-results-master-node-e2795-sk3of3 |
 
