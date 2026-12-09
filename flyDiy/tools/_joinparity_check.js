@@ -215,6 +215,10 @@ const DOORS = {
     // (COWL-RES G3713/G3716: the eye variants' stills and the entry/exit probe hand the file to the real page's
     // GARAGE_SPEC.set - the page's own load chain - and judge what it draws)
     'cowl_res_stills', 'cowl_res_probe',
+    // (HOME-DERELICT, REDS 9 Dec: the large hangar's room shot fetches the Cub's file in the real page and hands it to
+    // GARAGE_SPEC.set - the page's own load chain - and only pictures it; never flown in node; its store twin seeds the
+    // Cub and the Jodel into the page's shelf (localStorage flydiy.build.<name>) and stands them through GARAGE_SPEC.set)
+    'large_hangar_shot', 'large_hangar_store_shot',
     // (DMG-OCCUPANT G2373-G2377: GATE DMGOCCUPANT's crash-card row boots the page under node (_page_node.js) with the
     // Cub's file as its autosave (flydiy.wip) - the page's own chain; its node rows fly through _treecrash_lib.js defOf)
     '_dmg_occupant_check',
@@ -229,7 +233,11 @@ const DOORS = {
     'dmg_glass_stills', 'dmg_scuff_evidence', 'terrain_still', 'livery5_shot', '_floatdup_check',
     // (ONE-CESSNA 15 Nov: list:50 joins the load door's validated set; the frames stills plant the file as the page's
     // autosave (flydiy.wip) - the page's own load chain)
-    'frames_shot'],
+    'frames_shot',
+    // (* Garage, 9 Dec, for REDS: GATE GARAGETAPS (WS-239) and GATE PRECISE (EDITOR-WINS 1b) give plane_shot.js only the
+    // Cub's PATH; plane_shot boots the real garage and brings the file in through the fleet's Import button (#gFile ->
+    // garage.js readFile -> loadSpec), the player's own door - no GARAGE_SPEC.set, no storage seeding, nothing built in node)
+    '_garagetaps_check', '_precise_check'],
   // through a loader that is itself on the chain: pilot_trace.js specOf (a .json key; pilot_matrix.js flies its cells
   // through it), _treecrash_lib.js defOf
   // WS-109 (ws109-final, L40U tie): tools/final_probe.js spawns pilot_trace.js on each cell's build file - its door is pilot_trace's
@@ -245,8 +253,9 @@ const DOORS = {
     // (G2818: ENGINE-TORQUE's gate flies L.BUILDS = LB.VALIDATED through L.defOf, its twinFloatsLand row too)
     '_engtorque_check'],
   // THROUGH tools/_tour_lib.js's defOf (G2818, the census of 8 Nov: = LB.gameSpec, the load door): PILOT-CANFLY's gate calls
-  // TR.defOf; APSMOOTH hands the file to ap_smooth_probe / ap_lineup_probe, which call it
-  viaTourLib: ['_canfly_check', '_apsmooth_check'],
+  // TR.defOf; APSMOOTH hands the file to ap_smooth_probe / ap_lineup_probe, which call it; PILOT-UNIFY flies its Cub, metal
+  // Cessna and Archaeopteryx through TR.defOf (tour(), the C172's and the glider's rows) - REDS 9 Dec, JOINPARITY 5
+  viaTourLib: ['_canfly_check', '_apsmooth_check', '_unify_check'],
   // never flies it: the stock designs' source (_cage_page5 rows were imported from these files), a comment, a paint
   // round trip at the spec level
   spec: ['_cage_page5', '_cage_stab', '_livery_check',

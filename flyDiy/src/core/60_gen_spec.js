@@ -323,7 +323,17 @@ const GEN_MATERIALS = {
   //           (MIL-HDBK-17-2 / CMH-17 Vol 2 woven E-glass/epoxy; Hexcel 7781 / Gurit SE 84 datasheets) against a
   //           carbon QI's 45-55 - the UD 135 GPa of the carbon row is a FIBRE-DIRECTION number, kept for GATE FLEX;
   //           rho 1900 (glass 2540 at Vf 0.45 in epoxy 1150-1200); sigY the governing allowable IN COMPRESSION,
-  //           as the row defines it: 0.6 x the laminate's tension (GEN_CRASH.glass), 180 MPa.
+  //           as the row defines it: 300 MPa (GEN_CRASH.glass cy). It was 0.6 x the woven laminate's tension, 180 MPa
+  //           - a QI skin's figure. HULL-B50 (x0.75 on lin, below) then thinned the members ON THE REASONING THAT A
+  //           GLASS STRUCTURE'S BENDING MEMBERS ARE UD SPAR CAPS, and kept the skin's allowable: GATE LOAD's glass
+  //           cantilever broke at 5.7 g, its worst member at 148 % of 180 (8 Dec, * Planes · fleet fixes). A glass
+  //           wing's members are its caps (UD E-glass rovings: the glass glider's spar) and its webs: UD E-glass/epoxy
+  //           compression F1c 620 MPa (FOUND 8 Dec by a web search's summary, the paper itself not read: the control E-glass/epoxy laminate of the NSF-funded SAMPE 2019
+  //           nanofibre study, https://par.nsf.gov/servlets/purl/10096112 - "620 MPa", the unmodified laminate; Daniel &
+  //           Ishai's E-glass/epoxy table, ~600 as recalled, NOT opened here; a generic table, AZoM's
+  //           E-glass/epoxy https://www.azom.com/article.aspx?ArticleID=2453, gives 300 MPa longitudinal: the low end),
+  //           x0.8 for the B-basis and hot-wet knockdown and x0.6 for the caps' share of a member's section
+  //           = 298 -> 300 MPa, the row's own tension figure. Glass stays under carbon (cy 360) and brittle (ecu 0).
   //   lin     x1.3 the carbon row's: a glass structure of the same stiffness needs more laminate (a glass glider
   //           against its carbon successor ~ +20-30 % in wing structure: ASW 19 / ASW 24, LS4 / LS8 class
   //           figures as recalled) - the gauge then follows the design gross as every row's does.
@@ -337,7 +347,7 @@ const GEN_MATERIALS = {
   //   price   below carbon's: the cloth is a tenth the price per kilo, the moulds and the hours are the same.
   glass: {
     name: 'glass + epoxy',
-    phys: { E: 20e9, rho: 1900, sigY: 180e6 },
+    phys: { E: 20e9, rho: 1900, sigY: 300e6 },   // (8 Dec: the spar cap's allowable, above - was 180e6)
     lin:   { fus: 0.38, wing: 0.43, gear: 0.83 },   // (HULL-B50: x0.75 - glassfibre's members ~25 % under alloy's, carbon's ~50 % under glass)
     cover: 3.00,
     k:     { fus: 6.05e5, wing: 1.80e6, gear: 1.55e5 },
@@ -559,7 +569,7 @@ const GEN_CRASH = {
   aluTube:    { ty: 276e6, tu: 276e6 * 42 / 35, etu: 0.06, cy: 276e6, ecu: 0.03, thf: 0.8 },
   carbon:     { ty: 600e6, tu: 600e6,           etu: 0,    cy: 360e6, ecu: 0,    thf: 0,
                 scat: 0.10, fitE: 0.5, tauC: 0.9e6, cC: 0.0095, tS: 0.0006 },
-  glass:      { ty: 300e6, tu: 300e6,           etu: 0,    cy: 180e6, ecu: 0,    thf: 0,
+  glass:      { ty: 300e6, tu: 300e6,           etu: 0,    cy: 300e6, ecu: 0,    thf: 0,   // (8 Dec: cy 180e6 -> 300e6, GEN_MATERIALS.glass)
                 scat: 0.10, fitE: 0.5, tauC: 0.9e6, cC: 0.0095, tS: 0.0008 },
   // (WEIGHT STUDY L4: the soft shell's 7075-T6 poles, MMPDS as recalled - 503 / 572 MPa, 11 % elongation; a pole FOLDS
   //  a long way before it tears: thf 1.0)
