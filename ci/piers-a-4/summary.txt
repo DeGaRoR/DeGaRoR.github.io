@@ -101,3 +101,4 @@ BATTERY: FAIL — never deliver red.
 BATTERY: PASS
 === CMD exit=0 2026-12-09T10:54:12Z
 BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-09T10:55:57Z
