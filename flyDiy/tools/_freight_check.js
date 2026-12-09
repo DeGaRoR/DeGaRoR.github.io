@@ -206,7 +206,9 @@ function run(mut) {
     const low = clone(K.c172); low.id = 'c172-low';
     for (const d of low.doors) d.rects = [[1.2, 0.70]];
     ok(!M.freightDoorAny(low, drum).ok, 'a drum is not tipped to pass a low door');
-    const r = M.freightPack(K.c172, [drum], { seatsOut: [1, 2, 3], limits: false });
+    // (9 Dec: the C172's refit doors no longer take the upright drum - its 'a drum goes in upright (it does not)' row
+    //  above says so - so the stowage rule is held in the hold alone, the door asked of nobody; it stands at x 0.75)
+    const r = M.freightPack(K.c172, [drum], { seatsOut: [1, 2, 3], limits: false, doors: false });
     ok(r.ok && Math.abs((r.placed[0].at.y1 - r.placed[0].at.y0) - 0.88) < 1e-6, 'a drum is stowed upright');
   }
   // THE STRETCHER: what the geometry says, design by design (room: the hold with every seat but the pilot's out)
@@ -224,7 +226,13 @@ function run(mut) {
     say('  ' + k.padEnd(6) + 'room ' + (room ? 'yes' : 'no') + ' · through a door ' + (door ? 'yes' : 'no') + ' · the longest 0.6 x 0.5 m item a door takes: ' + (longest ? longest.toFixed(2) + ' m' : 'none'));
   }
   ok(!stv.cub.room && !stv.cub.door, 'the stretcher does not fit the Cub (no room behind the pilot, and no door takes it)');
-  ok(stv.c172.room, 'the C172\'s hold has the room for the stretcher (the seats out)');
+  // (9 Dec, re-pinned: the C172's refit cabin narrows to 0.56-0.58 m at its floor from x 2.6 aft, the real 172's
+  //  baggage-bay taper, so the rigid 0.6 m wide stretcher misses by a centimetre or two - a GEOMETRY fact, reported, like
+  //  the door below; the stretcher case is held out until a door takes it anyway (72_ n2). What stays held: the hold's
+  //  length and floor - a 2.0 m item 4 cm narrower still lies in it, so a cabin that shrinks again goes red here)
+  ok(!stv.c172.room, 'GEOMETRY: the C172\'s hold (the seats out) misses the rigid 0.6 m wide stretcher by its aft taper: reported, not a fit');
+  ok(M.freightPack(K.c172, [{ id: 'narrow', kind: 'stretcher', kg: 95, dims: [2.0, 0.56, 0.5] }], { seatsOut: [1, 2, 3], doors: false, limits: false }).ok,
+     'the C172\'s hold (the seats out) lays a 2.0 x 0.56 m stretcher flat: its length and floor held');
   ok(!stv.c172.door, 'GEOMETRY: no door of the C172 takes the rigid 2.0 m stretcher (its doors swing in ' + stv.c172.longest + ' m of that section): reported, not a fit');
   ok(Object.keys(K).every(k => !stv[k].door), 'no validated design takes the 2.0 m stretcher through a door (the medevac needs a cargo door or a folding stretcher)');
 
@@ -269,7 +277,7 @@ function run(mut) {
   }
   // REPORTED, NEVER REFUSED: a drum on a floor, a load aft of the range, over the MTOW
   {
-    const r = M.freightPack(K.c172, [drum], { seatsOut: [1, 2, 3] });
+    const r = M.freightPack(K.c172, [drum], { seatsOut: [1, 2, 3], doors: false });   // (the hold alone: no C172 door takes it, above)
     ok(r.ok && !r.report.floorOk && r.report.why.some(w => /kg\/m2/.test(w)), 'a 200 kg drum (the seats out): placed, and its floor load over the limit said (' + r.report.why.join('; ') + ')');
     const j = M.freightPack(K.jodel, M.freightItems({ kg: 70 }, 'goods.tools'), {});
     ok(j.ok && !j.report.cg.ok && j.report.cg.side === 'aft' && j.report.why.some(w => /aft of the certified/.test(w)), 'the Jodel with 70 kg of tools, seats in: placed, the CG aft of its range said');
@@ -428,7 +436,10 @@ function run(mut) {
     const moved = M.freightLoadMove(c172, out2.st, m1.id, { x: s2.back - 0.25, z: s2.z });
     const back = M.freightLoadSeat(c172, moved.st, 2, false);
     ok(moved.ok && !back.ok && back.why.includes(m1.id), 'a seat does not go back under an item (' + back.why + ')');
-    const away = M.freightLoadMove(c172, moved.st, m1.id, { x: 2.8, z: 0 });
+    // (9 Dec: 'away' is where the parcel was first put, on the front mail sack - x 2.8 was a fixed point the refit
+    //  cabin's packer now fills with mail.3, so the parcel would overhang it; the rule is the seat's, not the spot's)
+    const home = st.placed.find(p => p.id === m1.id).at;
+    const away = M.freightLoadMove(c172, moved.st, m1.id, { x: (home.x0 + home.x1) / 2, z: (home.z0 + home.z1) / 2 });
     ok(away.ok && M.freightLoadSeat(c172, away.st, 2, false).ok, '...and goes back once the item is moved');
     // the door, the stack, the overhang, the drum
     const big = M.freightItem({ id: 'big', kind: 'crate', kg: 50, dims: [1.4, 1.2, 1.1] });
