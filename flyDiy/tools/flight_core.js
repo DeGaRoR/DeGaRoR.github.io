@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: d87ee6b7ec9f1d51
+// body-sha256: 54ccdad505517cb3
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -31600,10 +31600,15 @@ function makePilot(sim, def, world, opts) {
       const onC = (x, z) => { const s = (x - from.x) * ux + (z - from.z) * uz; return [from.x + ux * s, from.z + uz * s]; };
       // ALTI-LINEUP: where HOLD's backtrack takes a taildragger on an altiport under 300 m - the turn's spot at the upper end (8 m or more
       // of strip behind the pose): applied to EVERY answer below, so the skip is the taxi's end, never a different start (LINEUP w4)
+      // ...AND HOLD'S PILOT-UNIFY BACKTRACK on any strip under 300 m (LINEUP-B, 9 Dec: the Cub skipped onto w18 Sand Bar's
+      // hold, 151 m, 117 m ahead for a run of 155, and HOLD sent it 27 m back to the end - HOLD>TAXI): the same law as
+      // HOLD's (the run ahead = runwayLeft's, the take-off 0.85 of the sheet + the reserve, 20 m or more to gain)
       const topQ = (q, how, tD) => {
-        if (!trike && !sim.hydro && from.altiport && (from.len || 1100) < 300 && tD) {
+        if (!trike && !sim.hydro && (from.len || 1100) < 300 && tD && isFinite(RgMin)) {
           const spot = pivRoom(), behind = (q[0] - from.x) * tD[0] + (q[1] - from.z) * tD[1] + from.len / 2;
-          if (behind - spot >= 8) return [[from.x - tD[0] * (from.len / 2 - spot), from.z - tD[1] * (from.len / 2 - spot)], 'backtrack'];
+          const fitTO = 0.85 * (A.TORun ?? 500) + reserveOf();
+          if (from.altiport ? behind - spot >= 8 : (fitTO > from.len - behind && behind - spot >= 20))
+            return [[from.x - tD[0] * (from.len / 2 - spot), from.z - tD[1] * (from.len / 2 - spot)], 'backtrack'];
         }
         return [q, how];
       };
@@ -33677,13 +33682,18 @@ function makePilot(sim, def, world, opts) {
         engage('TAXI', 'DE', 'TAXI', { dr: SV.taxiRudder(0, 0.45), de: A.taxiDe ?? 0.30,
                                         gsp: alig > 0.5 && !trikeMerge && !(!trike && stripRoughOf(ap.route.from)) ? 4.5 : altiM ? (A.altiWalk ?? 1.2) : 2.4 });   // (TAIL-DOWN: a taildragger lines up on a rough strip at a walk, not 4.5 m/s - East Point's Cub)
         ap.trackHold = true;
+        const holdEnd = !trike && ap.stopAfterLineup;   // (below)
         setStatus('lining up on the centreline', [
-          cond('off centre', Math.abs(sCr), 8, Math.abs(sCr) < 8, 'm'),
-          cond('aligned', Math.round(Math.acos(clamp(alig, -1, 1)) * 57.3), 9, alig > 0.988, 'deg')]);
+          cond('off centre', Math.abs(sCr), holdEnd ? 2.5 : 8, Math.abs(sCr) < (holdEnd ? 2.5 : 8), 'm'),
+          cond('aligned', Math.round(Math.acos(clamp(alig, -1, 1)) * 57.3), holdEnd ? 6 : 9, alig > (holdEnd ? 0.9945 : 0.988), 'deg')]);
         // G1949: A TRICYCLE THAT TURNED ON A SHORT STRIP walks on along it back to the centreline (2.4 m/s, a 20 m look)
         // and stops lined up as HOLD wants it (within 2 m and 6 deg): stopped where LINEUP was content (6.8 m off, then
         // 2 m off at 6 deg) the C172's replanning at East Point taxied a full circle round the strip's end, twice
+        // ...AND A TAILDRAGGER THAT STOPS AT THE HOLD ends where HOLD calls it lined (6 deg, 2.5 m - HOLD's `lined`), 9 Dec: ended
+        // at LINEUP's 9 deg / 8 m (the Cub at HOME's hold after its 180: 8 deg), HOLD sent it back to a LINEUP already content,
+        // twice (LINEUP>STOP>HOLD x2, DESTTO store:cub), and rolled on holdN 2's 18 deg - the taxi's roll 7.9 deg off the skip's (GATE LINEUP C)
         if (trikeMerge ? (alig > 0.9945 && Math.abs(sCr) < 2.0 && Math.abs(eR) < 0.10)
+            : holdEnd ? (alig > 0.9945 && Math.abs(sCr) < 2.5 && Math.abs(eR) < 0.15)
                        : (alig > 0.988 && Math.abs(sCr) < 8 && Math.abs(eR) < 0.15)) {
           if (ap.stopAfterLineup) { go('STOP'); break; }
           go('ROLL'); ap.t = Math.max(ap.t, 1); rollS0 = null;
