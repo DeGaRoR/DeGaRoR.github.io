@@ -11303,7 +11303,8 @@
   // ONE MOVE: { kind: 'floor' | 'inside' | 'outside' | 'long', hangar?, slot? } -> { ok, why, where, swapped }. The floor IS
   // "Work on": the slot onto the stand through the garage's own load (the fleet rack's door, a resident's swap in the
   // career), which moves it there (storeFloorFollows); an unsaved build on the stand is the caller's to confirm.
-  function storeMove(name, to) {
+  // WS-255 (9 Dec, walk 5): `late` (optional) hears how a deferred floor load ended - { ok, why, where, swapped }
+  function storeMove(name, to, late) {
     const out = r => ({ ok: !!r.ok, why: r.why || '', where: r.where || null, swapped: r.swapped || null });
     try {
       if (to && to.kind === 'floor' && name !== slotOnStand() && window.GARAGE_SPEC && window.GARAGE_SPEC.open) {
@@ -11312,8 +11313,22 @@
         if (CAREER_DEV && RES.plan.some(p => p.name === name)) residentSwap(name, { force: true });
         else window.GARAGE_SPEC.open(name);
         if (inGarage) applyEnv();
-        const W = playerStoreWhere(playerLoad(), name);
-        return { ok: W.kind === 'floor', why: W.kind === 'floor' ? '' : 'the load did not reach the stand', where: W, swapped: pre.swapped };
+        // WS-255 (9 Dec, walk 5): THE FLOOR IS READ WHEN THE LOAD LANDS. Since LOAD-WAIT the garage's load is deferred
+        // (garage.js waitOn: two frames and a timeout), and the floor follows only once it has landed (api.loaded ->
+        // storeFloorFollows). Read at once, as it was, every career "work on" said "the load did not reach the stand"
+        // and Storage kept the words. Now: the move is answered as the core planned it (pre), and the floor is looked
+        // at until it holds the aeroplane - `late` hears the end (10 s: the load did not reach the stand, said then)
+        const W0 = playerStoreWhere(playerLoad(), name);
+        if (W0.kind === 'floor') return { ok: true, why: '', where: W0, swapped: pre.swapped };
+        const t0 = Date.now();
+        const look = () => {
+          let W = null; try { W = playerStoreWhere(playerLoad(), name); } catch (e) {}
+          if (W && W.kind === 'floor') { if (late) try { late({ ok: true, why: '', where: W, swapped: pre.swapped }); } catch (e) {} return; }
+          if (Date.now() - t0 > 10000) { if (late) try { late({ ok: false, why: 'the load did not reach the stand', where: W, swapped: null }); } catch (e) {} return; }
+          setTimeout(look, 250);
+        };
+        setTimeout(look, 250);
+        return { ok: true, why: '', pending: true, where: playerStoreWhere(pre.doc, name), swapped: pre.swapped };
       }
       const r = playerMove(playerLoad(), name, to, { foots: storeFoots(name) });
       if (r.ok && r.doc !== playerLoad()) {
@@ -11385,8 +11400,8 @@
   window.FLYDIY_STORE = {
     view: () => { storeFloorStand(); return typeof playerStoreView === 'function' ? playerStoreView(playerLoad(), roomId()) : null; },
     where: n => (typeof playerStoreWhere === 'function' ? playerStoreWhere(playerLoad(), n) : null),
-    move: (n, to) => storeMove(n, to),
-    workOn: n => storeMove(n, { kind: 'floor' }),
+    move: (n, to, late) => storeMove(n, to, late),     // (WS-255: late hears a deferred floor load's end)
+    workOn: (n, late) => storeMove(n, { kind: 'floor' }, late),
     flyStart: n => (typeof playerFlyStart === 'function' ? playerFlyStart(playerLoad(), n) : null),
     // WEAR-PRICE: broken and grounded (the WEAR tab, the rack): what broke and its price (0 in the sandbox), the repair
     broken: n => brokenOf(n), repair: n => brokenRepair(n),
