@@ -81,6 +81,23 @@ var COVER_RING = (() => {
   // bench's other rule is that the ground wears the grass's colour, not the reverse.
   const srgbEnc = v => (v <= 0.0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - 0.055);
   const meanOf = key => meanRaw(key).map(srgbEnc);
+  // ROCKS-NEW (rocks-1, the user 8 Dec 19:30: "half the rocks or fewer, in clusters with falloff, blended with the ground ... 50 %
+  // darker"): the clusters' field, one for every rock species, continuous across the cells - seeds on a 24 m lattice (60 % of the
+  // lattice's cells hold one, jittered in it), each a Gaussian of radius 6..14 m (sigma half of it); the field at a point is the
+  // strongest seed's. placeRocks keeps a rock by 0.08 + 1.84 x the field (a loner's chance 8 %; ~0.4 of the classic count over all),
+  // and scales it by 0.7 + 0.6 x the field (the big ones in the middle, the small at the rim)
+  // DEBRIS-NEW (debris-1, the user 8 Dec 19:30: "sprinkle small debris next to everything with trees ... a few in the muskeg and around
+  // ponds"; the south coast's drift piles dropped 9 Dec): a debris piece is kept by how near trees it lies - inside a forest (ctx.edgeD > 0)
+  // all of it, fading to none 12 m out; on a ground whose code carries scattered trees (scrub 7, forest 8, old forest 13, dense scrub 14,
+  // the town's wood 16) at least 0.6; elsewhere (the muskeg, the heath, the open) 0.1 - and a piece away from the trees is smaller
+  const DEBRIS_TREE_CODES = new Set([7, 8, 13, 14, 16]);
+  const CLUSTER_M = 24;
+  const clusterW = (x, z) => { const gx = Math.floor(x / CLUSTER_M), gz = Math.floor(z / CLUSTER_M); let w = 0;
+    for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const ci = gx + i, cj = gz + j;
+      if (hsh(ci * 7 + 101, cj * 13 - 211) > 0.6) continue;
+      const sx = (ci + hsh(ci + 31, cj - 17)) * CLUSTER_M, sz = (cj + hsh(ci - 53, cj + 41)) * CLUSTER_M, sg = (6 + 8 * hsh(ci + 97, cj + 89)) / 2;
+      const d2 = (x - sx) * (x - sx) + (z - sz) * (z - sz); if (d2 < 9 * sg * sg) w = Math.max(w, Math.exp(-d2 / (2 * sg * sg))); }
+    return w; };
   const hsh = (ix, iz) => { let h = (ix * 374761393 + iz * 668265263 + 1013904223) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
   const rng = seed => { let s = seed >>> 0 || 1; return () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; }; };
   const mix32 = h => { h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); return (h ^ (h >>> 16)) >>> 0; };   // (WS-139: a rock's own seed)
@@ -197,6 +214,47 @@ var COVER_RING = (() => {
   // visible change for 45.6 k rocks, 621 hit sets and a worst cell of 27.8 ms; it is being retuned. So the lab's BASE rows
   // are the game as it ships, and ?alprocks=1 is the scatter's price tag. Its own branch keeps its default.)
   let ALP_ON = false; try { const m = /[?&]alprocks=([01])/.exec(location.search); if (m) ALP_ON = m[1] === '1'; } catch (e) {}
+  // THE PLANTING LEDGER (cover-split-1, 8 Dec; A0's freeze D: "buildCell at 17+8 ms in one frame", Perf Lead's V8 profile of a
+  // first visit). Each ring (cover, field, lawn, rocks) kept its OWN budgetMs a frame and they added up; a cell was built whole
+  // whatever it cost. Now the rings share one ledger a frame - none starts or resumes a cell once the frame's planting has spent
+  // LEDGER_MS - and the cover's cell is built over as many frames as it takes (cellGen below). The frame is the rAF's
+  // (document.timeline.currentTime, one value for every callback of a frame); none in node, where every update is its own frame.
+  const LEDGER_MS = 6, LEDGER = { at: null, spent: 0 };
+  const ledgerFrame = () => (typeof document !== 'undefined' && document.timeline && document.timeline.currentTime != null) ? document.timeline.currentTime : null;
+  const ledgerOpen = () => { const at = ledgerFrame(); if (at === null) return true; if (at !== LEDGER.at) { LEDGER.at = at; LEDGER.spent = 0; } return LEDGER.spent < LEDGER_MS; };
+  const ledgerAdd = ms => { const at = ledgerFrame(); if (at === null) return; if (at !== LEDGER.at) { LEDGER.at = at; LEDGER.spent = 0; } LEDGER.spent += ms; };
+  // THE COVER'S DENSITY, ONE TABLE PER 'ground cover' RUNG (density-1, 7 Dec; the user 6 Dec, WS-220 "Debris far too numerous: cut
+  // density" and WS-221 "Grass and flower density too high: cut"). gfx_settings apply reads it for the cover ring (ring) and the
+  // grass field (field) - the two tables that lived inline there - and the ring's own defaults are the full rung's, so a cell planted
+  // before the first apply plants what the apply would. The three cuts are the ring's planting dials (ring.set, a replant; 1 = 6 Dec's
+  // planting): debris x the mix's forest.debris (the sticks, logs and stumps - NEVER the rocks: the user, 2 Dec, "sticks yes, rocks
+  // no"), grass x a grass row's density (the ring's grass_* cards), flowers x a flower row's (flower_*, and the forest edge's weeds).
+  // The field's tufts are its own grass: full 70 -> 49, lean 42 -> 29 (x 0.7). A proposal judged on stills (Tue 11:00 GPU window)
+  // and measured against * Perf Lead's WS-215 rows (Tue 14:00); the numbers move here, and nowhere else.
+  const CUT = { debris: 0.35, grass: 0.7, flowers: 0.5 };
+  // ?covercut=0: the 6 Dec planting (every cut 1, the field's 70 / 42 tufts) - the 'before' of the user's stills page (8 Dec)
+  try { if (/[?&]covercut=0(?:&|$)/.test(location.search)) { CUT.debris = 1; CUT.grass = 1; CUT.flowers = 1; } } catch (e) {}
+  const DENSITY = {
+    full: { ring: Object.assign({ on: true, reach: 220, density: 2, castMinH: 0.35, castMinDebris: 1.0, castMinShrub: 1.0 }, CUT),
+            field: { off: false, near: 15, reach: 90, aglFull: 27, aglOff: 90, aglPre: 150, tufts: Math.round(70 * CUT.grass) } },
+    lean: { ring: Object.assign({ on: true, reach: 120, density: 1, castMinH: 1, castMinDebris: 1.0, castMinShrub: 1.2 }, CUT),
+            field: { off: false, near: 8, reach: 50, aglFull: 15, aglOff: 50, aglPre: 110, tufts: Math.round(42 * CUT.grass) } },
+    off:  { ring: { on: false }, field: { off: true } } };
+  // COVER-SLIDERS (the user 9 Dec, via A0: "give me ample options for finding the best settings, maybe even SLIDERS PER TYPE"): one
+  // factor per kind over the rung's own planting above (1 = the rung as the table says; 0 = none of that kind): grass (the ring's
+  // grass_* cards), bushes (the shrubs, the shaped bushes - blueberry, crowberry ... - the ferns and reeds, the forest edge's shrubs),
+  // sticks (the debris: sticks, logs, stumps), rocks (the ring's and the rocks' ring's, and so the rock map's sprites), flowers (and the
+  // edge's weeds), tufts (the grass field's) and reach (both rings' distance). gfx_settings' rows hold the factors; KINDS turns a rung
+  // and the factors into the ring's, the field's and the rocks' ring's set() objects - the numbers stay in this table.
+  const KINDS = (rung, K) => {
+    const D = DENSITY[rung] || DENSITY.full, k = n => (K && isFinite(+K[n]) ? Math.max(0, +K[n]) : 1), r = k('reach') || 1;
+    const ring = D.ring.on === false ? Object.assign({}, D.ring)
+      : Object.assign({}, D.ring, { grass: D.ring.grass * k('grass'), flowers: D.ring.flowers * k('flowers'), debris: D.ring.debris * k('sticks'),
+                                     bushes: k('bushes'), rocksK: k('rocks'), rockNew: K && K.rockNew ? 1 : 0, debrisNew: K && K.debrisNew ? 1 : 0, reach: Math.round(D.ring.reach * r) });
+    const field = D.field.off || k('tufts') <= 0 ? { off: true }
+      : Object.assign({}, D.field, { tufts: Math.max(1, Math.round(D.field.tufts * k('tufts'))), reach: Math.round(D.field.reach * r) });
+    return { ring, field, rocks: { rocksK: k('rocks'), rockNew: K && K.rockNew ? 1 : 0 } };   // (rockNew: ROCKS-NEW, the rocks' old / new row)
+  };
   const FIELD_ON = true;   // the grass field's default (train 43: off; train 44: on - its cost under today's on every view, G2567)
   // (the size fade's ceiling is the field's `sizeMax`: a tuft taller than the reference reaches at most sizeMax x the reach - trees.js FADE_VS uFadeSizeMax)
   const FIELD_TYPES = {
@@ -331,6 +389,7 @@ var COVER_RING = (() => {
           texGrass: 0 }   // (16 Nov) the density floor by the texture drawn: texGrass x SET_GRASS over the near sets' weights (0 = today)   // (16 Nov; the user: "maybe you have a cut grass setting that does not work") a MOWN node's density floor, whatever the type it is cut from (0 = today: the type's, 0.2 by a forest strip)   // (16 Nov) the density blended across class boundaries, 0..1 - off until the user's frame says (the A/B)
       : { on: true, cell: 32, reach: 220, near: 50, taper: 0.5, aglFull: 60, farBush: 3, farGrid: 4, rockSkin: 1,   // farGrid: the rock map's lattice for a thinned mix (m; WS-139: 4 = the ring's own, its rocks exactly; 8 cheaper, ~4 % differ)
           // rockSkin: the rocks wear the rock ring's boulder skin when it runs (17 Nov; 0 = their scans' pictures)   // farBush: the bushes' far tier, n cards a sprite (0 = off; 17 Nov: 6 -> 3, a finer grain - the user: "smooth out rather than looking like blotches")
+        debris: CUT.debris, grass: CUT.grass, flowers: CUT.flowers,   // density-1 (WS-220 / WS-221): the full rung's cuts (DENSITY above)
         aglOff: 150, density: 2, shrubs: 1, rocks: 1, budgetMs: 4, maxCells: 400, blockBudget: 2, debrisKinds: 4, castMinH: 0.35, castMinDebris: 1.0, castMinShrub: 1.0, batch: true,
           aglPre: 260, preBudgetMs: 2, lead: 4, grow: 0.8, growNear: 140, trunc: 1 };   // G670/G671: the grow, the pre-grow and the lead (update)   // density 2 (2026-09-22, the user: "the grass is really too sparse")
     // THE FIELD SHIPS OFF until its cost is cut (A0, train 43: the dials early, the field behind its editor switch - VEGETATION > the
@@ -346,6 +405,7 @@ var COVER_RING = (() => {
     // string each, and split every live cell's key back into numbers to test its reach
     const cellKey = (cx, cz) => (cx + 32768) * 65536 + (cz + 32768);
     const protos = new Map();           // species key -> [{ key, w, parts:[{geo, mat}], h, kind }]
+    let pend = null;   // cover-split-1: the cell in the making { key, g } (the cover's main ring; null in the field / the lawn)
     const STAT = { built: 0, lastMs: 0, maxMs: 0, live: 0, queued: 0, instances: 0, agl: 0, mixAt: null, by: {}, scarSkip: 0, floorSkip: 0, outSkip: 0 };
     const ALP = { cells: 0, worstMs: 0, sets: 0, ops: 0, hits: 0, logged: '', t: 0 };   // the alpine rocks' counter (PERF-LEAD's line)
     let flowerTex = new Map();
@@ -366,6 +426,11 @@ var COVER_RING = (() => {
     const speciesOf = () => (pack ? pack.collections : []).filter(c => ROCKS ? c.kind === 'rock' : LAWN ? LAWN_SPECIES.includes(c.name) : FIELD ? FIELD_SPECIES.includes(c.name)
       : ['cover', 'shrub', 'rock', 'debris'].includes(c.kind) && !(ctx.owned && ctx.owned(c.name)) && (SHAPED_ON || !shapedOf(c)));
     const rockish = c => c.kind === 'rock' || c.kind === 'debris';
+    // density-1: a planting dial read as a factor (1 where a ring has none: the field, the lawn, the rocks' own ring)
+    const dialK = k => (S[k] === undefined ? 1 : Math.max(0, +S[k]));
+    // (COVER-SLIDERS, the user 9 Dec: "sliders per type") the bushes dial: the shaped bushes' cards (not the floating lily) and a cover
+    // mesh that is neither grass nor flower (the ferns, the reeds); the shrubs and the forest edge's shrubs below
+    const coverK = c => c.kind !== 'cover' ? 1 : shapedOf(c) ? (c.place.shape === 'float' ? 1 : dialK('bushes')) : /^flower_/.test(c.name) ? dialK('flowers') : /^grass/.test(c.name) ? dialK('grass') : dialK('bushes');
     // THE ROCK SKIN (MOUNTAIN-VEG 17 Nov; the user: "keep your models, which are good and different ... and texture them using the
     // method of the rocks there"): a rock's material (not the debris) takes the ROCK RING's boulder look - rock_ring.js skin(sh): the
     // game's 'cliff' photograph triplanar, toned to the ground's rock, moss on what looks up, the foot darker - with that ring's LIVE
@@ -769,7 +834,7 @@ var COVER_RING = (() => {
     function placeRocks(c, row, F, G, centreMix, cx, cz, C, emit, K) {
       const place = c.place || {};
       const P = protosOf(c); if (!P.length) return 0;
-      const per = ((c.kind === 'debris' ? F.debris : F.rocks) || 0) / 1000 * S.rocks * (row.proportion === undefined ? 1 : row.proportion);
+      const per = ((c.kind === 'debris' ? F.debris : F.rocks) || 0) / 1000 * S.rocks * (row.proportion === undefined ? 1 : row.proportion) * (c.kind === 'debris' ? dialK('debris') : dialK('rocksK'));   // (density-1: the debris's cut; COVER-SLIDERS: the rocks' own dial, rocksK - the same on the rocks' ring and in rockPlan, so the rock map's sprites follow)
       if (per <= 0) return 0;
       const x0 = cx * C, z0 = cz * C, sSeed = hashStr(c.name);
       // the alpine rocks (above): the cell's own ground on the mix's band; the rows' exposed rule fades out over it
@@ -780,10 +845,13 @@ var COVER_RING = (() => {
       const blotchAt = (x, z, seed) => (GF && GF.blotch) ? GF.blotch(x, z, seed) : 1 - blotch * vnoise(x, z, blotchM, seed % 1000);
       const vary = place.vary === undefined ? 0.05 : place.vary;
       const n = Math.round(perA * C * C); let made = 0;
+      const NEW = c.kind === 'rock' && S.rockNew > 0;   // ROCKS-NEW (above clusterW): the clusters, the falloff, 50 % darker
+      const NEWD = c.kind === 'debris' && S.debrisNew > 0 && !!ctx.edgeD;   // DEBRIS-NEW (above DEBRIS_TREE_CODES): by the trees (inert without the edge field)
       for (let i = 0; i < n; i++) {
         if (K > 1 && i % K) continue;
         const Rq = rng(mix32((rs0 + Math.imul(i + 1, 0x9E3779B1)) >>> 0));
         const x = x0 + Rq() * C, z = z0 + Rq() * C, r1 = Rq(), r2 = Rq(), r3 = Rq();
+        let cw = 1; if (NEW) { cw = clusterW(x, z); if (Rq() > Math.min(1, 0.08 + 1.84 * cw)) continue; }
         // the bench's GF.blotch: keeps 1 - blotch .. 1 by area; a rock takes it only when its row says `cluster`
         // (THE ROCKY SHORE: a foreshore's rocks lie in beds along the tide line, not evenly)
         if (blotch && row.cluster && r1 > blotchAt(x, z, sSeed)) continue;
@@ -823,6 +891,8 @@ var COVER_RING = (() => {
         }
         const gk = G.at(x, z);
         if (G.mix[gk] !== centreMix) continue;
+        let tw = 1;
+        if (NEWD) { const d = +ctx.edgeD(x, z); tw = Math.max(d > 0 ? 1 : 1 - smooth(0, 12, -d), DEBRIS_TREE_CODES.has(G.code[gk]) ? 0.6 : 0); if (Rq() > 0.1 + 0.9 * tw) continue; }
         // NOTHING LIES ON A PAVEMENT (2026-09-22; G502's rule, kept whole, asked PER PIECE). A log has no
         // business on a runway, an apron, a road or a track. `kill` is 1 over a hard surface AND its drawn
         // band, falling to 0 over the 6 m fade past it - but a GRASS strip only ever thins the cover to 0.6,
@@ -842,7 +912,7 @@ var COVER_RING = (() => {
         else if (!G.ok[gk]) continue;
         const p = draw(P, r2);
         const y = world.terrainH(x, z);
-        const s = (row.size !== undefined ? row.size : (place.size || 1)) * Math.exp((Rq() * 2 - 1) * (place.sizeVar === undefined ? 0.35 : place.sizeVar));
+        const s = (row.size !== undefined ? row.size : (place.size || 1)) * Math.exp((Rq() * 2 - 1) * (place.sizeVar === undefined ? 0.35 : place.sizeVar)) * (NEW ? 0.7 + 0.6 * cw : 1) * (NEWD ? 0.6 + 0.4 * tw : 1);
         const yaw = r3 * Math.PI * 2;
         // a rock's row may say how deep it sits (`bury`, a fraction of its height; the shore's lie deeper)
         const yy = y - p.h0 * s * (floats ? (row.poolBury === undefined ? 0.06 : row.poolBury)
@@ -864,6 +934,7 @@ var COVER_RING = (() => {
           col = [(1 + (g[0] / gm - 1) * row.tint) * j, (1 + (g[1] / gm - 1) * row.tint) * j, (1 + (g[2] / gm - 1) * row.tint) * j];
         }
         if (dim !== 1) { if (!col) col = [1, 1, 1]; col = [col[0] * dim, col[1] * dim, col[2] * dim]; }
+        if (NEW) { if (!col) col = [1, 1, 1]; col = [col[0] * 0.5, col[1] * 0.5, col[2] * 0.5]; }   // (ROCKS-NEW: 50 % darker - the rock skin's tone and the rock map's sprite read it)
         // `tilt`: the rock leans to the ground's slope over its OWN footprint (a 10 m strip read at +-1.5 m stood on
         // the wrong plane and showed its skirt as a plate), scaled by the row's tilt (1 = the ground's own)
         let tx = 0, tz = 0;
@@ -1280,7 +1351,7 @@ var COVER_RING = (() => {
         for (const [n, w] of L) { const c = cols.find(q => q.name === n), P = c && protosOf(c); if (P && P.length) { out.push([c, P, w]); tot += w; } }
         return { out, tot }; };
       const SH = set(EDGE_SHRUB), WD = set(EDGE_WEED);
-      const nS = Math.round(K.edgeShrubDens * C * C), nW = Math.round(K.edgeWeedDens * C * C);   // drawn over the cell, kept in their band: the density there
+      const nS = Math.round(K.edgeShrubDens * C * C * dialK('bushes')), nW = Math.round(K.edgeWeedDens * C * C * dialK('flowers'));   // (density-1: the weeds band is the flowers' cut)   // drawn over the cell, kept in their band: the density there
       const ix0 = Math.round(x0), iz0 = Math.round(z0);
       for (let i = 0; i < nS + nW; i++) {
         const weed = i >= nS, x = x0 + hsh(ix0 + i * 7919, iz0 - 31) * C, z = z0 + hsh(ix0 - 17, iz0 + i * 104729) * C;
@@ -1339,7 +1410,15 @@ var COVER_RING = (() => {
       if (BIO && BIO.hold && !BIO.held) { BIO.hold(true); try { return buildCell(cx, cz, dTier, born); } finally { BIO.hold(false); } }   // the biomes' knobs once a pass (28c hold)
       if (LAWN) return buildLawn(cx, cz, dTier || 0, born);
       if (FIELD) return buildField(cx, cz, dTier || 0, born);
-      const t0 = performance.now();
+      const g = cellGen(cx, cz); let r; do r = g.next(); while (!r.done); return r.value;
+    }
+    // A CELL OVER FRAMES (cover-split-1): the cover's cell as a generator - it pauses after each species, before the edge and the
+    // water bands and between the cell's prototypes as they go into the batches, and update() resumes it on the next frame's budget.
+    // The planting is the same to the instance: every draw is the cell's own seeded stream (R, each species' rs0) in the same order,
+    // and the cell holds its square (cells.set) from its first step, so it is neither queued twice nor dropped unseen (dropCell
+    // ends a cell in the making). Its blocks are marked again at the end: a block rebuilt mid-cell shows the rest when it is done.
+    function* cellGen(cx, cz) {
+      let t0 = performance.now();
       STAT.building = cx + ',' + cz;
       const C = S.cell, x0 = cx * C, z0 = cz * C;
       const seed = (hsh(cx, cz) * 4294967295) >>> 0;
@@ -1387,6 +1466,7 @@ var COVER_RING = (() => {
         if (GF && GF.C && GF.C.blotch) { GF.C.blotch.amount = blotch; GF.C.blotch.cellM = blotchM; }
         const blotchAt = (x, z, seed) => (GF && GF.blotch) ? GF.blotch(x, z, seed) : 1 - blotch * vnoise(x, z, blotchM, seed % 1000);
         for (const c of speciesOf()) {
+          { const y0 = performance.now(); yield; t0 += performance.now() - y0; }
           const row = M.species && M.species[c.name]; if (!row) continue;
           if (row.onWater) continue;   // a water plant (17 Nov): the water band plants it, on the lake, never on the land
           const place = c.place || {};
@@ -1406,11 +1486,11 @@ var COVER_RING = (() => {
           }
           let per = 0;   // per m2
           if (isShrub) { const tot = Object.keys(M.species).filter(k => { const cc = pack.collections.find(q => q.name === k); return cc && cc.kind === 'shrub'; }).reduce((a, k) => a + (M.species[k].proportion === undefined ? 1 : M.species[k].proportion), 0) || 1;
-            per = (F.under || 0) / 1000 * S.shrubs * (row.proportion === undefined ? 1 : row.proportion) / tot; }
+            per = (F.under || 0) / 1000 * S.shrubs * (row.proportion === undefined ? 1 : row.proportion) / tot * dialK('bushes'); }   // (COVER-SLIDERS: the bushes dial)
           // THE BENCH'S COUNT: a cover's density times the MIX's own `forest.cover` (1 for every
           // shipped mix), then the ring's global `density` dial on top. The game used to skip the
           // mix's multiplier and lean on S.density alone.
-          else per = (row.density !== undefined ? row.density : (place.density || 0)) * (F.cover === undefined ? 1 : F.cover) * S.density;   // no proportion, as the bench
+          else per = (row.density !== undefined ? row.density : (place.density || 0)) * (F.cover === undefined ? 1 : F.cover) * S.density * coverK(c);   // no proportion, as the bench (density-1: x the grass / flowers cut)
           if (per <= 0) continue;
           const patch = row.patch !== undefined ? row.patch : (place.patch || 0), share = place.patchShare || row.patchShare || 0.35;
           // the bench's beds: centres for 0.25 x patchShare of the area, each of radius `patch`,
@@ -1519,6 +1599,7 @@ var COVER_RING = (() => {
         }
       }
       if (cell.hits.length && world.treeHits) { cell.hitKey = 'alprocks:' + cellKey(cx, cz); world.treeHits.set(cell.hitKey, cell.hits); ALP.sets++; ALP.ops++; ALP.hits += cell.hits.length / 5; }   // (one op to the sim worker, sim_link)
+      { const y0 = performance.now(); yield; t0 += performance.now() - y0; }
       if (!ROCKS && ctx.edgeD && BIO.edgeOn) edgeBand(G, x0, z0, C, push, cell);   // FOREST-EDGE: the bushes and weeds on the open side of an edge
       if (!ROCKS && ctx.lakeSD && ctx.waterY && S.water !== false) waterBand(G, x0, z0, C, push, cell);   // THE WATER PLANTS: the lily pads on the shallow lake
       // WS-117 (the gates' read): every plant of the cell by its species and its root, while who(true) is on - off, nothing kept
@@ -1532,6 +1613,7 @@ var COVER_RING = (() => {
       cell.box = [x0, yLo - 1, z0, x0 + C, yHi + 6, z0 + C];   // the instances' feet +- a bush's height: the reach test below
       for (const it of items.values()) {
         const n = it.xs.length / 7; if (!n) continue;
+        { const y0 = performance.now(); yield; t0 += performance.now() - y0; }
         const rand = new Float32Array(n); for (let i = 0; i < n; i++) rand[i] = R();
         const mats = new Float32Array(n * 16);
         for (let i = 0; i < n; i++) {
@@ -1558,12 +1640,15 @@ var COVER_RING = (() => {
         } else for (const part of it.p.parts) cell.parts.set(part, { n, mats, col, rand, cast, kind: it.p.kind, cell });
         cell.n += n;
       }
-      STAT.built++; STAT.lastMs = performance.now() - t0; STAT.maxMs = Math.max(STAT.maxMs, STAT.lastMs); STAT.building = null;
+      if (cell.dead) return cell;   // (dropped while it was being made: dropCell took what it had)
+      markBlock(cx, cz);   // (cover-split-1: a block rebuilt while the cell was in the making shows the rest now)
+      STAT.built++; STAT.lastMs = performance.now() - t0; STAT.maxMs = Math.max(STAT.maxMs, STAT.lastMs); STAT.sumMs = (STAT.sumMs || 0) + STAT.lastMs; STAT.building = null;   // (sumMs: the mean plant time, ground_cost rows)
       if (ROCKS && STAT.lastMs > ALP.worstMs) ALP.worstMs = STAT.lastMs;
       return cell;
     }
     function dropCell(key) {
       const cell = cells.get(key); if (!cell) return;
+      if (pend && pend.key === key) { const g = pend.g; pend = null; cell.dead = true; try { g.return(); } catch (e) {} }   // (cover-split-1: a cell in the making ends here)
       markBlock(cell.cx, cell.cz);
       for (let k = 0; k < cell.inst.length; k += 2) { batchVis(cell.inst[k], cell.inst[k + 1], false); cell.inst[k].deleteInstance(cell.inst[k + 1]); }   // the batched ones go now (past Rdrop: out of reach)
       cell.inst.length = 0;
@@ -1821,7 +1906,14 @@ var COVER_RING = (() => {
       const nearOf = cell => { const dx = Math.max(0, Math.abs((cell.cx + 0.5) * C - ex) - C / 2), dz = Math.max(0, Math.abs((cell.cz + 0.5) * C - ez) - C / 2);
         return Math.hypot(dx, dz, Math.max(0, ey - (cell.box ? cell.box[4] : gy))); };
       const tierFor = d => (!FIELD || !S.tier || d <= S.near * 0.5) ? 0 : d * 0.6;
-      while (queue.length && performance.now() - t0 < budget && cells.size < S.maxCells) { const [, cx, cz] = queue.shift();
+      // cover-split-1: the cover's cell in the making goes on first (at least one step a frame: it always finishes), then new cells
+      // while the ring's budget and the frame's ledger last; the field and the lawn still build a cell whole, on the ledger
+      const room = () => performance.now() - t0 < budget && ledgerOpen();
+      const step = () => { const hold = BIO && BIO.hold && !BIO.held; if (hold) BIO.hold(true);
+        try { do { const r = pend.g.next(); if (r.done) { pend = null; return; } } while (room()); } finally { if (hold) BIO.hold(false); } };
+      if (pend && room()) step();
+      while (!pend && queue.length && room() && cells.size < S.maxCells) { const [, cx, cz] = queue.shift();
+        if (!FIELD && !LAWN) { pend = { key: cellKey(cx, cz), g: cellGen(cx, cz) }; step(); continue; }
         const dx = Math.max(0, Math.abs((cx + 0.5) * C - ex) - C / 2), dz = Math.max(0, Math.abs((cz + 0.5) * C - ez) - C / 2);
         buildCell(cx, cz, FIELD ? tierFor(Math.hypot(dx, dz, Math.max(0, ey - world.terrainH((cx + 0.5) * C, (cz + 0.5) * C) - 4))) : 0); }   // (the cell's own ground, a hill's tufts are nearer than the AGL)
       if (FIELD && S.tier && performance.now() - t0 < budget) {
@@ -1830,7 +1922,7 @@ var COVER_RING = (() => {
         up.sort((a, b) => a[0] - b[0]); STAT.tierUp = up.length;
         for (const [d, cell] of up) { if (performance.now() - t0 >= budget) break; const born = cell.born; dropCell(cellKey(cell.cx, cell.cz)); buildCell(cell.cx, cell.cz, tierFor(d), born); }
       }
-      STAT.plantMs = performance.now() - t0;
+      STAT.plantMs = performance.now() - t0; ledgerAdd(STAT.plantMs); STAT.pending = pend ? pend.key : null;
       for (const [k, cell] of cells) { const mx = (cell.cx + 0.5) * C - ex, mz = (cell.cz + 0.5) * C - ez; if (mx * mx + mz * mz > Rdrop) dropCell(k); }
       // A CELL PAST THE REACH DRAWS NOTHING (PERF 2026-09-23): the fade collapses every instance whose
       // 3D distance to the eye is past `reach` (trees.js FADE_VS), so a cell whose NEAREST point is past
@@ -1918,7 +2010,7 @@ var COVER_RING = (() => {
         // what the planting reads (a replant); the fade's dials (near, reach, taper, AGL, the size fade's strength) are live
         const PLANT = LAWN ? ['cell', 'dens', 'cutH', 'cutSigma', 'tallH', 'tallSigma', 'stripH', 'stripSigma', 'stripDens', 'lean', 'hRef', 'sizeMax', 'colour', 'match', 'vary', 'tier', 'trunc', 'minCut', 'lawnWet', 'tallCards', 'lakeMargin']
                     : FIELD ? ['cell', 'cards', 'variants', 'tufts', 'sizeMax', 'lakeMargin', 'hK', 'sigmaK', 'blotch', 'clumpM', 'clumpAmp', 'tier', 'hRef', 'colour', 'match', 'vary', 'cutH', 'tallH', 'tallSigma', 'minH', 'cutSigma', 'cutDens', 'stripH', 'stripDens', 'trunc', 'weeds', 'weedsH', 'weedsD', 'green', 'greenDens', 'greenLo', 'greenSpan', 'feather', 'cutFloor', 'texGrass', 'minAlb']
-                            : ['cell', 'density', 'shrubs', 'rocks', 'batch', 'castMinH', 'castMinDebris', 'castMinShrub', 'trunc', 'rockSplit'];   // (rockSplit: the rocks' own ring's split, 17 Nov)
+                            : ['cell', 'density', 'shrubs', 'rocks', 'batch', 'castMinH', 'castMinDebris', 'castMinShrub', 'trunc', 'rockSplit', 'debris', 'grass', 'flowers', 'bushes', 'rocksK', 'rockNew', 'debrisNew'];   // (density-1's three cuts)   // (rockSplit: the rocks' own ring's split, 17 Nov)
         if (PLANT.some(k => S[k] !== was[k])) api.replant(); return api.get(); },
       species: () => (LAWN ? LAWN_SPECIES.slice() : FIELD ? FIELD_SPECIES.slice() : []),   // what the field plants (the first ring leaves it to it: ctx.owned)
       layer: ROCKS ? 'rocks' : LAWN ? 'lawn' : FIELD ? 'grass' : 'cover',
@@ -1965,6 +2057,6 @@ var COVER_RING = (() => {
     };
     return api;
   }
-  return { make, FIELD_TYPES, FIELD_SPECIES, greenOf, SET_GRASS, LAWN_DEF, LAWN_SPECIES };   // greenOf: GRASS ON GREEN (GATE GREENGRASS) // (the field's table: the biome card's defaults, world_rail)
+  return { make, FIELD_TYPES, FIELD_SPECIES, greenOf, SET_GRASS, LAWN_DEF, LAWN_SPECIES, DENSITY, CUT, KINDS };   // (DENSITY: the 'ground cover' rungs' table, gfx_settings apply)   // greenOf: GRASS ON GREEN (GATE GREENGRASS) // (the field's table: the biome card's defaults, world_rail)
 })();
 if (typeof window !== 'undefined') window.COVER_RING = COVER_RING;
