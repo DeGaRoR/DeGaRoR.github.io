@@ -1,0 +1,11 @@
+job: piers-a-base
+ref: f3b86e723
+sha: f3b86e72307360c176f3e8174a7a0302bce8ae8e
+start: 2026-12-09T01:45:28Z
+nproc: 4
+node: v22.23.5
+build: 0 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TARR,LODS,PREMCOOK,PREMISES
+  cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=RWYKIT,STRIPINC,UILAYER,HOUSE
+  cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=BLDLIGHT,MAPBAKE,OBSTACLE
