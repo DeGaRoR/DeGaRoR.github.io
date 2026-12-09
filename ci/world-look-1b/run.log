@@ -1,0 +1,21 @@
+===== BUILD node flyDiy/tools/build.js
+tools/flight_core.js (5170.3 KB), index.html (20554.3 KB), dev.html (151.2 KB), career_core.c0980dd2.js (684.1 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build c87fc974b5da (489 named inputs), 1807 ms
+===== BUILD EXIT 0
+===== CMD 1/1 2026-12-09T02:13:00Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=$(($(nproc)-1)) --only=COVER,GREENGRASS
+=== COVER ===
+  ok   18 density-1: one table per cover rung (full / lean / off: the ring and the field), the cuts under 1 on both rungs, gfx_settings reads it (no inline copy)  (cut {"debris":0.35,"grass":0.7,"flowers":0.5}, field tufts 49 / 29)
+  ok   18 density-1: the debris cut plants ~0.35 x the sticks (the rock stream's own count) and the same rocks  (sticks 11712 -> 4224 (x0.36), rocks 7872 -> 7872)
+GATE COVER: PASS
+=== GREENGRASS ===
+  ok   11 a TALL cut stands at tallH (0.4 m), a lawn at the shortest grass (minH 0.3 m, the user: "no grass should be smaller than 30 cm")  (lawn h 0.3, tall h 0.4)
+  ok   11b minH 0: the lawn back at cutH (0.08 m)  (h 0.08)
+GATE GREENGRASS: PASS
+
+──────── summary ────────
+COVER     PASS    16.8 s
+GREENGRASS PASS    21.1 s
+total             37.9 s
+wall              21.1 s  (jobs 3)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-09T02:13:21Z
