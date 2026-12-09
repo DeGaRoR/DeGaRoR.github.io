@@ -1,14 +1,12 @@
-# WORKER-1 status, 2026-12-09T20:32:04Z
+# WORKER-1 status, 2026-12-09T20:41:42Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- pilot-thu-f-x since 19:35:20Z
+- a0-h126n since 20:41:37Z
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
-- pilot-thu-e-m  ref=4126e872641cbc9291d87f4f7d447960c62b019f build
-- a0-h126n  ref=4cd22149053580e494a7efe2282d942918643980 build
 - a0-h127  ref=bf098ddbcd1f57de893fe011a05b997d8680cc0c build
 - softgpu-hdri  ref=80e30fe3ab2d6aa38b210e08a9d7d2648bdef8a6
 - reds-quad-l1-w1  ref=e74e40c7149093641d21ac7b4da585b8d00c8ed3
@@ -16,6 +14,8 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - a0-h133a  ref=f5dc4f720fe1fcf32a6a4f2184dc990820c9a77d
 - a0-h139c  ref=825aadf3961582678e538307df265ad59aa0395f build
 - a0-h140b  ref=02261e8351ab33ff0e23ac917bf25f61a8014241 build
+- pilot-thu2-a-x  ref=956768327ab64990c52ae8abc573a8a9ca9adb72
+- pilot-thu2-a-m  ref=03e8b05d2e02bc9145c36e056303f32002072aeb
 - archaeo-a-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
 - archaeo-b-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
 - archaeo-c-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
