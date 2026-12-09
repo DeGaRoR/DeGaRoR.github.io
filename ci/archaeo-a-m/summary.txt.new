@@ -64,6 +64,11 @@ GATE LOAD: FAIL
 GATE ENGINELESS: PASS
 GATE CARDS: PASS
 GATE PLANEFICHE: PASS
+=== CMD 2026-12-09T06:33:57Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=WINCH,TRAILER,GEOPARITY ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-m
+GATE TRAILER: PASS
+GATE WINCH: PASS
+  FAIL   cessna: wing mean +0.016/-0.001 worst +0.049/-0.001 chord +0.017 | stab mean +0.001/-0.000 worst +0.060/-0.000 chord -0.198 | fin mean +0.059/+0.000 worst +0.192/+0.000 chord -0.326  <- fin mean dx +0.059; fin worst dx +0.192
+GATE GEOPARITY: FAIL
 
 # parsed table (ID STATUS | first failing line)
 GLIDE PASS
@@ -95,6 +100,9 @@ LOAD FAIL | FAIL  every airframe survived the ultimate load
 ENGINELESS PASS
 CARDS PASS
 PLANEFICHE PASS
+TRAILER PASS
+WINCH PASS
+GEOPARITY FAIL | FAIL   cessna: wing mean +0.016/-0.001 worst +0.049/-0.001 chord +0.017 | stab mean +0.001/-0.000 worst +0.060/-0.000 chord -0.198 | fin mean +0.059/+0.000 worst +0.192/+0.000 chord -0.326  <- fin mean dx +0.059; fin worst dx +0.192
 BATTERY: PASS
 === CMD exit=0 2026-12-09T04:25:40Z
 BATTERY: FAIL — never deliver red.
@@ -116,3 +124,5 @@ BATTERY: FAIL — never deliver red.
 BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-09T06:33:35Z
 BATTERY: PASS
+=== CMD exit=0 2026-12-09T06:33:57Z
+BATTERY: FAIL — never deliver red.
