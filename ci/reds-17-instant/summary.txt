@@ -1,2 +1,3 @@
-INSTANT NO VERDICT (no GATE line in log: still running)
-COMMITHYGIENE NO VERDICT (no GATE line in log: still running)
+INSTANT FAIL (GATE INSTANT: FAIL (4 row(s) differ))
+    (no FAIL-prefixed rows; see run.log)
+COMMITHYGIENE PASS

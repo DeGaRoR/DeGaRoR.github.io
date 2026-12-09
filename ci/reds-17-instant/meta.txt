@@ -7,3 +7,5 @@ nproc: 4
 node: v22.23.5
 cmd: cd flyDiy && GATES_CORE=1 node --max-old-space-size=6144 tools/run_gates.js --jobs=1 --only=INSTANT,COMMITHYGIENE
 out: claude/ci-results-reds-17-instant (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+exit: 1
+end: 2026-12-09T20:00:01Z
