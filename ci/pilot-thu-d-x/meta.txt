@@ -1,0 +1,8 @@
+job pilot-thu-d-x
+ref ef328246089a39333b2c6a4535316be0d741b35c -> ef328246089a39333b2c6a4535316be0d741b35c
+start 2026-12-09T18:51:27Z
+nproc 4
+build 1
+cwd /workspace/wt-job-pilot-thu-d-x
+cmd:
+echo '(pilot-thu-d-m runs at the same time, in its own worktree, from 60 s after this line starts)'; ( sleep 60; /tmp/claude-0/s/347597138356/scratchpad/jobrun.sh pilot-thu-d-m 4126e872641cbc9291d87f4f7d447960c62b019f 1 /tmp/claude-0/s/347597138356/scratchpad/q/9u_pilot-thu-d-m > /tmp/claude-0/s/347597138356/scratchpad/q/9u_pilot-thu-d-m.out 2>&1; tail -1 /tmp/claude-0/s/347597138356/scratchpad/q/9u_pilot-thu-d-m.out >> /tmp/claude-0/s/347597138356/scratchpad/qrun.out; echo 9u_pilot-thu-d-m >> /tmp/claude-0/s/347597138356/scratchpad/q/done.txt ) & node --max-old-space-size=4096 flyDiy/tools/_destto_check.js --show --only ltd:floats,ltd:twinFloats ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh pilot-thu-d-x; wait

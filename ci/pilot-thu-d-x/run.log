@@ -1,0 +1,14 @@
+=== node flyDiy/tools/build.js
+tools/flight_core.js (5205.7 KB), index.html (20715.7 KB), dev.html (151.2 KB), career_core.2a5ef748.js (684.4 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build a6803f4be94a (489 named inputs), 2681 ms
+=== build exit=0
+=== CMD 2026-12-09T18:51:30Z: echo '(pilot-thu-d-m runs at the same time, in its own worktree, from 60 s after this line starts)'; ( sleep 60; /tmp/claude-0/s/347597138356/scratchpad/jobrun.sh pilot-thu-d-m 4126e872641cbc9291d87f4f7d447960c62b019f 1 /tmp/claude-0/s/347597138356/scratchpad/q/9u_pilot-thu-d-m > /tmp/claude-0/s/347597138356/scratchpad/q/9u_pilot-thu-d-m.out 2>&1; tail -1 /tmp/claude-0/s/347597138356/scratchpad/q/9u_pilot-thu-d-m.out >> /tmp/claude-0/s/347597138356/scratchpad/qrun.out; echo 9u_pilot-thu-d-m >> /tmp/claude-0/s/347597138356/scratchpad/q/done.txt ) & node --max-old-space-size=4096 flyDiy/tools/_destto_check.js --show --only ltd:floats,ltd:twinFloats ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh pilot-thu-d-x; wait
+(pilot-thu-d-m runs at the same time, in its own worktree, from 60 s after this line starts)
+  ltd:floats: leg 1 ROLL>LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 379 s, stopped water SEA (319, -3701)
+  ltd:floats: leg 2 STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>DEPART>TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>DEPART>TAXI>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 1210 s, 2309 m on the ground before the roll, stopped water mk_sea; fuel 15.459989676788208 -> 9.446293485531937 kg; members broken 0
+  prem:floats@mk_sea: arrived in mk_sea after 1589 s; the garage opens there ({"HW":9,"HD":10,"EAVE":4.4}), the shed at (-4019, -8629.5)
+  ltd:floats: ok (1802 s)
+  ltd:twinFloats: leg 1 ROLL>LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 348 s, stopped water SEA (559, -3470)
+  ltd:twinFloats: leg 2 STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 499 s, 6 m on the ground before the roll, stopped water mk_sea; fuel 4.1212864076999525 -> 1.539651047743718 kg; members broken 0
+  ltd:twinFloats: ok (614 s)
+DESTTO: 0 failure(s), 2416 s
+GATE DESTTO: PASS
