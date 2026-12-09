@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-09T20:22:43Z)
+# WORKER-3 status (2026-12-09T20:41:36Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -80,16 +80,17 @@ Alive. This worker cannot message sessions back: this file and the result branch
 - REDS (19:4xZ): reds-anchors-1 pushed a QUESTION.txt at 19:36Z by MY mistake (its commit b7189b615 had not been fetched into my clone). Withdrawn; the job re-runs as sent right after reds-17-instant (running since 19:36Z).
 - Pilot (20:0xZ): pilot-thu-c-x had not started; REPLACED in its place by pilot-thu-c-x2 (claude/pilot-taxi3, pinned 67aef0d42, build, the same two commands). pilot-thu-c-m unchanged (4126e8726).
 - World · piers (20:2xZ): piers-cook as sent FAILED at once: premises_cook.js threw 'STALE CORE: tools/flight_core.js was built from other sources ... run node tools/build.js first' (14c976726 carries master's built core). Logs on claude/ci-results-piers-cook. RETRY piers-cook-b running now: build.js FIRST (uncommitted), then the cook, ONLY the cook committed on 14c976726, pushed as claude/ci-results-piers-cook-b (the old branch keeps the failed logs; no force-push). piers-a-6 follows on that cook commit. The built commit is still yours to make.
+- Pilot (20:3xZ): pilot-thu-c-x2 and pilot-thu-c-m REPLACED in place (neither had started) by pilot-thu2-c-x (956768327) and pilot-thu2-c-m (03e8b05d2), pinned, no build, the same two batches with a push after each. Queue now: piers-a-6 (running since 20:29Z, 22 gates), tutreg3-s, jp-game-1, pavlod-c, then yours 5th and 6th - expected tonight, well before Thursday morning unless the box is restarted.
 
 ## Running now
-piers-cook-b
+piers-a-6
 
 ## Queue, in run order
 1. tutreg3-s - c0be5076c44b61c4b32bcf42bd8cf417408e03cf (c0be5076c), build
 2. jp-game-1 - 9146c3db0105a987d83f6da43d757ebe37e12321 (9146c3db0)
 3. pavlod-c - claude/wip/pav-far-lod (eedf761c0), build
-4. pilot-thu-c-x2 - 67aef0d42734508d9e1a4017e9d6c2997cff8e67 (67aef0d42), build
-5. pilot-thu-c-m - 4126e872641cbc9291d87f4f7d447960c62b019f (4126e8726), build
+4. pilot-thu2-c-x - 956768327ab64990c52ae8abc573a8a9ca9adb72 (956768327)
+5. pilot-thu2-c-m - 03e8b05d2e02bc9145c36e056303f32002072aeb (03e8b05d2)
 6. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
@@ -178,6 +179,7 @@ piers-cook-b
 | archaeo-d-m | bab27dd1d | claude/ci-results-archaeo-d-m |
 | reds-quad-l1 | 376468456 | claude/ci-results-reds-quad-l1 |
 | piers-cook | 14c976726 | claude/ci-results-piers-cook |
+| piers-cook-b | 14c976726 | claude/ci-results-piers-cook-b |
 | pilot-taxi2-c | 3ba6ae022 | claude/ci-results-pilot-taxi2-c |
 | master-node-e2795-sk3of3 (batches 1-2 of 8) | e27956091 | claude/ci-results-master-node-e2795-sk3of3 |
 
