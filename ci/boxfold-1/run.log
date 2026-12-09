@@ -1,0 +1,13 @@
+=== node flyDiy/tools/build.js
+tools/flight_core.js (5170.3 KB), index.html (20568.2 KB), dev.html (151.2 KB), career_core.c0980dd2.js (684.1 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 323d3ce558db (489 named inputs), 2963 ms
+=== build exit=0
+=== CMD 2026-12-09T10:56:22Z: cd flyDiy && node tools/_scratch_box_fold.js . FIX > ../ci/boxfold-1/fold.txt 2>&1; git show bab27dd1d:flyDiy/tools/_cage_gen.js > tools/_cage_gen.js && node tools/_scratch_box_fold.js . MASTER >> ../ci/boxfold-1/fold.txt 2>&1; git checkout -- tools/_cage_gen.js; cat ../ci/boxfold-1/fold.txt
+FIX arch:tigermoth     box plate forward 1128.83 cm2 backward 0.00 cm2
+FIX arch:chinook       box plate forward 278.06 cm2 backward 0.00 cm2
+FIX file:cessna172r    box plate forward 3522.49 cm2 backward 0.00 cm2
+FIX file:cessna_stol   box plate forward 3403.55 cm2 backward 0.00 cm2
+MASTER arch:tigermoth     box plate forward 1129.07 cm2 backward 0.00 cm2
+MASTER arch:chinook       box plate forward 254.31 cm2 backward -59.52 cm2
+MASTER file:cessna172r    box plate forward 3522.96 cm2 backward 0.00 cm2
+MASTER file:cessna_stol   box plate forward 3403.99 cm2 backward 0.00 cm2
+=== CMD exit=0 2026-12-09T10:56:46Z

@@ -1,0 +1,9 @@
+job boxfold-1
+ref 71c05129bad45b502d9871e29d4d1da0b673f8f0 -> 71c05129bad45b502d9871e29d4d1da0b673f8f0
+start 2026-12-09T10:56:18Z
+nproc 4
+build 1
+cwd /workspace/wt-job-boxfold-1
+cmd:
+cd flyDiy && node tools/_scratch_box_fold.js . FIX > ../ci/boxfold-1/fold.txt 2>&1; git show bab27dd1d:flyDiy/tools/_cage_gen.js > tools/_cage_gen.js && node tools/_scratch_box_fold.js . MASTER >> ../ci/boxfold-1/fold.txt 2>&1; git checkout -- tools/_cage_gen.js; cat ../ci/boxfold-1/fold.txt
+end 2026-12-09T10:56:46Z
