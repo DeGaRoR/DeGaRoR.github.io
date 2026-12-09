@@ -235,3 +235,179 @@ wall             630.7 s  (jobs 2)
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-09T02:31:05Z
+===== CMD 4/5 2026-12-09T02:31:08Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=HOUSEWORKER,TAXICLEAR,RWYKIT
+[run_gates] 0/6 jobs done · running HOUSEWORKER 30 s, TAXICLEAR/0 30 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 60 s, TAXICLEAR/0 60 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 90 s, TAXICLEAR/0 90 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 120 s, TAXICLEAR/0 120 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 150 s, TAXICLEAR/0 150 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 180 s, TAXICLEAR/0 180 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 210 s, TAXICLEAR/0 210 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 240 s, TAXICLEAR/0 240 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 270 s, TAXICLEAR/0 270 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 300 s, TAXICLEAR/0 300 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 330 s, TAXICLEAR/0 330 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 360 s, TAXICLEAR/0 360 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 390 s, TAXICLEAR/0 390 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 420 s, TAXICLEAR/0 420 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 450 s, TAXICLEAR/0 450 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 480 s, TAXICLEAR/0 480 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 511 s, TAXICLEAR/0 510 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 541 s, TAXICLEAR/0 541 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 571 s, TAXICLEAR/0 571 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 601 s, TAXICLEAR/0 601 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 631 s, TAXICLEAR/0 631 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 661 s, TAXICLEAR/0 661 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 691 s, TAXICLEAR/0 691 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 721 s, TAXICLEAR/0 721 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 751 s, TAXICLEAR/0 751 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 781 s, TAXICLEAR/0 781 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 811 s, TAXICLEAR/0 811 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 841 s, TAXICLEAR/0 841 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 871 s, TAXICLEAR/0 871 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 901 s, TAXICLEAR/0 901 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 931 s, TAXICLEAR/0 931 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 961 s, TAXICLEAR/0 961 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 991 s, TAXICLEAR/0 991 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 1021 s, TAXICLEAR/0 1021 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 1051 s, TAXICLEAR/0 1051 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 1081 s, TAXICLEAR/0 1081 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 1111 s, TAXICLEAR/0 1111 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 1141 s, TAXICLEAR/0 1141 s
+[run_gates] 0/6 jobs done · running HOUSEWORKER 1171 s, TAXICLEAR/0 1171 s
+[run_gates] 1/6 jobs done · running HOUSEWORKER 1201 s, TAXICLEAR/1 16 s
+[run_gates] 1/6 jobs done · running HOUSEWORKER 1231 s, TAXICLEAR/1 46 s
+[run_gates] 2/6 jobs done · running HOUSEWORKER 1261 s, TAXICLEAR/2 13 s
+[run_gates] 2/6 jobs done · running HOUSEWORKER 1291 s, TAXICLEAR/2 43 s
+[run_gates] 2/6 jobs done · running HOUSEWORKER 1321 s, TAXICLEAR/2 73 s
+[run_gates] 3/6 jobs done · running TAXICLEAR/2 103 s, TAXICLEAR/3 25 s
+[run_gates] 4/6 jobs done · running TAXICLEAR/2 133 s, RWYKIT 7 s
+[run_gates] 5/6 jobs done · running TAXICLEAR/2 163 s
+[run_gates] 5/6 jobs done · running TAXICLEAR/2 193 s
+[run_gates] 5/6 jobs done · running TAXICLEAR/2 223 s
+[run_gates] 5/6 jobs done · running TAXICLEAR/2 253 s
+[run_gates] 5/6 jobs done · running TAXICLEAR/2 283 s
+[run_gates] 5/6 jobs done · running TAXICLEAR/2 313 s
+[run_gates] 5/6 jobs done · running TAXICLEAR/2 343 s
+[run_gates] 5/6 jobs done · running TAXICLEAR/2 373 s
+[run_gates] 5/6 jobs done · running TAXICLEAR/2 403 s
+=== TAXICLEAR ===
+--- shard 0/4 (1185.4 s) ---
+stock build     span 10.0 m: flown, nearest wing to a parked footprint 110.43 m (o1 at (-152.2, 618.4) in TAXI)
+  Cessna 172 (F-HCSN) span 11.0 m: flown, nearest wing to a parked footprint 109.87 m (o1 at (-152.2, 618.7) in TAXI)
+  Jolene: 444 stand / parked / route rows, Jumbo Mine Street's tightest 0.32 m over its need
+  KNOWN 9 Cessna 172 (F-HCSN) from the mill: tried, rejected on the roll - will not reach Vr: 1.44 m/s^2 needs 198 m more, 158 m left
+  Cessna 172 (F-HCSN) span 11.0 m from the mill: NOT airborne at 360 s, the wing 2.68 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  the user's Cub  span 10.7 m from the mill: airborne at 50 s, the wing 2.63 m off the nearest footprint (item mn_s_mine/clinic at (7255.5, -15353.3) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  the Jodel       span 8.3 m from the mill: airborne at 96 s, the wing 4.03 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  10 the fleet's spots: w2 12 (aaaaaaaaaaaa), xw_rough 0 (), HOME 12 (saaaaaaaaaaa), w3 12 (aaaaaaaaaaaa), SEA 12 (rrrrrrrrrrrr), mk_sea 12 (rrrrrrrrrrrr), mn_strip 0 (), nv_strip 3 (aaa), tw_ski 1 (p), w5 7 (rrrrrrr), w6 3 (rrr), w7 12 (aaarrrrrrrrr), w4 12 (aaaaaaaaaaaa), w8 12 (aaaaaaaarrrr), w1 3 (saa), cb_sea 12 (rrrrrrrrrrrr), mt_strip 0 (), w9 12 (aaaaaaaaaaaa), w10 0 (), w11 9 (aaaaaaaaa), w12 0 (), w13 9 (aarrrrrrr), w14 12 (rrrrrrrrrrrr), w15 9 (rrrrrrrrr), w16 1 (r), w17 0 (), w18 12 (aaaaaaaaarrr), w19 0 (); 43401 rows in 1.5 s
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 6.33 m (billboard ob:tw_g_launch), driven 2.09 m (prop tw_s_summit/pilothut#bin_metal2))
+  11c the Cessna 172 (F-HCSN) from Jumbo Mine's street 45 m from its south end: NOT airborne at 150 s, the wing 3.10 m off (item mn_s_mine/mill at (7254.5, -15384.3) in ABORT, t 83 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 0/4] in 222 s
+  12 the plots: 7 censused, 3 with a way of their own
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 0/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 1/4 (62.7 s) ---
+11a w7 the user's Cub: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the user's Cub   304 turn-around plans, the tightest 3.69 m over its need (HOME end1 -15 m the user's Cub)
+  11c the user's Cub   from the altiport apron after the slope roll-on: airborne at 50 s, the wing 4.93 m off (billboard ob:tw_g_launch at (315.4, -7807.3) in ROLL, t 38 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.6, -7868.6) in TAXI, t 5 s), crashed false)
+  11 the turn-around [shard 1/4] in 57 s
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 1/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 2/4 (404.3 s) ---
+11a w7 the Jodel: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the Jodel        304 turn-around plans, the tightest 4.89 m over its need (HOME end1 -15 m the Jodel)
+  11c the Cessna 172 (F-HCSN) declines East Point (strip-too-short: East Point Clearing has 150 m of strip for a 242 m landing run (and a 407 m take-off) - not going there) - flown to 02/20
+  FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: the altiport (280 m) too short for it from where it lines up - the take-off rejected, said, and stopped on the strip  (no rejection said | LINEUP>STOP>HOLD>ROLL>LIFTOFF, stopped -135.8 m along / -0.6 m across the strip (len 280))
+  FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: touched nothing  (0 node contacts, 0 trunk hits, crashed true)
+  11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: NOT airborne at 81 s, the wing 5.61 m off (billboard ob:tw_g_launch at (314.7, -7807.8) in ROLL, t 71 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 2/4] in 398 s
+GATE TAXICLEAR: FAIL (2)
+[stderr]
+SHARD 2/4: 2 of 10 heavy jobs
+(exit code 1)
+--- shard 3/4 (48.5 s) ---
+  11c the user's Cub   from Jumbo Mine's street 45 m from its south end: airborne at 58 s, the wing 2.06 m off (item mn_s_mine/clinic at (7255.0, -15352.9) in ROLL, t 39 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 3/4] in 42 s
+GATE TAXICLEAR: PASS
+=== HOUSEWORKER ===
+GATE HOUSEWORKER
+  local: 509 entries, 326 s, worker {"on":false,"why":"off (?housew=0)","ready":false,"failed":false,"results":0,"initMs":0,"composeMs":0,"dispatched":0,"placed":0,"here":0,"prefetch":"off","tallyMiss":0}, page errors 65
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  cold: 509 entries, 330 s, worker {"on":true,"why":"on","ready":true,"failed":false,"results":51,"initMs":7918,"composeMs":4542,"built":49,"hits":0,"misses":0,"genMs":4378,"cache":true,"mb":102,"moved":8058,"kept":0,"tallies":2,"dispatched":51,"placed":509,"here":2,"prefetch":500,"tallyMiss":0}, page errors 65
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  warm: 509 entries, 345 s, worker {"on":true,"why":"on","ready":true,"failed":false,"results":51,"initMs":9750,"composeMs":5487,"built":0,"hits":49,"misses":0,"genMs":0,"cache":true,"mb":180.9,"moved":2980,"kept":0,"tallies":2,"dispatched":51,"placed":509,"here":2,"prefetch":500,"tallyMiss":0}, page errors 65
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  partial: 509 entries, 324 s, worker {"on":true,"why":"on","ready":true,"failed":false,"results":51,"initMs":8721,"composeMs":4909,"built":16,"hits":33,"misses":0,"genMs":1994,"cache":true,"mb":155.2,"moved":4698,"kept":0,"tallies":2,"dispatched":51,"placed":509,"here":2,"prefetch":500,"tallyMiss":0}, page errors 65
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  ok   local: no script, timer or frame of the page threw
+  ok   cold: no script, timer or frame of the page threw
+  ok   warm: no script, timer or frame of the page threw
+  ok   partial: no script, timer or frame of the page threw
+  local: the town step's generation on the page's thread {"HOUSE_GEN.build0":32,"HOUSE_KIT.bakeAO":126,"HOUSE_GEN.build1":43,"VILLAGE_GEN.finishPlot":40,"BIG_GEN.build":4,"SHED_GEN.build":8,"HANGAR_GEN.build":4,"TOWER_GEN.build":2,"NAVAID_GEN.build":2,"VILLAGE_GEN.lotGround":32,"VILLAGE_GEN.placeHouse":29,"VILLAGE_GEN.buildFence":98}
+  ok   local: the premises built (509 entries)
+  ok   cold: every entry bit-identical to the page's own build (509 / 509)
+  FAIL cold: G844 every entry has the obstacles of the page own build (508 / 509; {"base":59,"walk":138,"tallies":"town"} vs local {"base":0,"walk":197,"tallies":"town"}; differ: ob:o3; parked aeroplanes waited 120016 / local 120007 ms, STILL PENDING [["ob:o1","ob:af_park2","ob:o2","ob:o3"],["ob:o1","ob:af_park2","ob:o2"]])
+  ok   cold: G844 the worker rasterised the bags, the page only its props (59 over the worker raster, 138 whole walks)
+  cold: garage:town 4203 ms wall here, 0 ms of it waiting on the worker (local: 9123 ms)
+  cold: garage:settle 684 ms wall here, 656 ms of it waiting on the worker (local: 826 ms)
+  cold: the page's generation calls - town step {"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}, whole boot {"HANGAR_GEN.build":3,"HOUSE_KIT.bakeAO":37,"HOUSE_GEN.build0":6,"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}
+  ok   cold: the town step makes no house generation call on the page's thread (0)
+  ok   cold: the house worker ran (on)
+  ok   cold: every array the worker sent was transferred, not copied (8058 buffers, 102 MB; 0 copied)
+  ok   cold: the worker generated every entry (49 built, 0 from the cache)
+  ok   warm: every entry bit-identical to the page's own build (509 / 509)
+  FAIL warm: G844 every entry has the obstacles of the page own build (508 / 509; {"base":59,"walk":138,"tallies":"town"} vs local {"base":0,"walk":197,"tallies":"town"}; differ: ob:o3; parked aeroplanes waited 120016 / local 120007 ms, STILL PENDING [["ob:o1","ob:af_park2","ob:o2","ob:o3"],["ob:o1","ob:af_park2","ob:o2"]])
+  warm: garage:town 4618 ms wall here, 1 ms of it waiting on the worker (local: 9123 ms)
+  warm: garage:settle 63 ms wall here, 39 ms of it waiting on the worker (local: 826 ms)
+  warm: the page's generation calls - town step {"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}, whole boot {"HANGAR_GEN.build":3,"HOUSE_KIT.bakeAO":37,"HOUSE_GEN.build0":6,"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}
+  ok   warm: the town step makes no house generation call on the page's thread (0)
+  ok   warm: the house worker ran (on)
+  ok   warm: every array the worker sent was transferred, not copied (2980 buffers, 180.9 MB; 0 copied)
+  ok   warm: a second visit builds nothing (0 built, 49 from the cache)
+  ok   partial: every entry bit-identical to the page's own build (509 / 509)
+  FAIL partial: G844 every entry has the obstacles of the page own build (508 / 509; {"base":59,"walk":138,"tallies":"town"} vs local {"base":0,"walk":197,"tallies":"town"}; differ: ob:o3; parked aeroplanes waited 120016 / local 120007 ms, STILL PENDING [["ob:o1","ob:af_park2","ob:o2","ob:o3"],["ob:o1","ob:af_park2","ob:o2"]])
+  partial: garage:town 4311 ms wall here, 1 ms of it waiting on the worker (local: 9123 ms)
+  partial: garage:settle 326 ms wall here, 298 ms of it waiting on the worker (local: 826 ms)
+  partial: the page's generation calls - town step {"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}, whole boot {"HANGAR_GEN.build":3,"HOUSE_KIT.bakeAO":37,"HOUSE_GEN.build0":6,"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}
+  ok   partial: the town step makes no house generation call on the page's thread (0)
+  ok   partial: the house worker ran (on)
+  ok   partial: every array the worker sent was transferred, not copied (4698 buffers, 155.2 MB; 0 copied)
+  ok   partial: exactly the deleted entries generated (16 built of 16 deleted, 33 from the cache)
+GATE HOUSEWORKER: FAIL (3)
+(exit code 1)
+=== RWYKIT ===
+GATE RWYKIT - the runway kit (WS-138)
+  51 ok, 0 failed
+GATE RWYKIT: PASS
+
+──────── summary ────────
+TAXICLEAR FAIL  1185.4 s  [4 shards]
+HOUSEWORKER FAIL  1325.8 s
+RWYKIT    PASS    11.4 s
+total           2522.6 s
+wall            1652.4 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-09T02:58:41Z

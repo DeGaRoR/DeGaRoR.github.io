@@ -1,5 +1,11 @@
 BLDLIGHT PASS
 HITBOX PASS
+HOUSEWORKER FAIL  FAIL cold: G844 every entry has the obstacles of the page own build (508 / 509; {"base":59,"walk":138,"tallies":"town"} vs local {"base":0,"walk":197,"tallies":"town"}; differ: ob:o3; parked aeroplanes waited 120016 / local 120007 ms, STILL PENDING [["ob:o1","
+    GATE HOUSEWORKER
+    FAIL cold: G844 every entry has the obstacles of the page own build (508 / 509; {"base":59,"walk":138,"tallies":"town"} vs local {"base":0,"walk":197,"tallies":"town"}; differ: ob:o3; parked aeroplanes waited 120016 / local 120007 ms, STILL PENDING [["ob:o1","ob:af_park2","ob:o2","ob:o3"],["ob:o1","ob:af_park2","ob:o2"]])
+    FAIL warm: G844 every entry has the obstacles of the page own build (508 / 509; {"base":59,"walk":138,"tallies":"town"} vs local {"base":0,"walk":197,"tallies":"town"}; differ: ob:o3; parked aeroplanes waited 120016 / local 120007 ms, STILL PENDING [["ob:o1","ob:af_park2","ob:o2","ob:o3"],["ob:o1","ob:af_park2","ob:o2"]])
+    FAIL partial: G844 every entry has the obstacles of the page own build (508 / 509; {"base":59,"walk":138,"tallies":"town"} vs local {"base":0,"walk":197,"tallies":"town"}; differ: ob:o3; parked aeroplanes waited 120016 / local 120007 ms, STILL PENDING [["ob:o1","ob:af_park2","ob:o2","ob:o3"],["ob:o1","ob:af_park2","ob:o2"]])
+    GATE HOUSEWORKER: FAIL (3)
 LODS PASS
 MAPBAKE PASS
 OBSTACLE NO VERDICT  THROW: TypeError: Cannot read properties of undefined (reading 'NaN')
@@ -17,6 +23,16 @@ PREMCOOK FAIL  FAIL the page's placement code (lifted from render_premises.js) i
     FAIL default: the queue built BACKWARDS on the cooked tallies gives the cooked placements (502 things, hash 7250c5f727edf35d / f965aca66095fe96, 11 cells differ; 15.6 s)
     GATE PREMCOOK: FAIL
 PREMISES PASS
+RWYKIT PASS
 SIMWORKER-FLOAT PASS
 TARR PASS
+TAXICLEAR FAIL  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 6.33 m (billboard ob:tw_g_launch), driven 2.09 m (prop tw_s_summit/pilothut#bin_metal2))
+    FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 6.33 m (billboard ob:tw_g_launch), driven 2.09 m (prop tw_s_summit/pilothut#bin_metal2))
+    GATE TAXICLEAR: FAIL (1)
+    FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.6, -7868.6) in TAXI, t 5 s), crashed false)
+    GATE TAXICLEAR: FAIL (1)
+    FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: the altiport (280 m) too short for it from where it lines up - the take-off rejected, said, and stopped on the strip  (no rejection said | LINEUP>STOP>HOLD>ROLL>LIFTOFF, stopped -135.8 m along / -0.6 m across the strip (len 280))
+    FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: touched nothing  (0 node contacts, 0 trunk hits, crashed true)
+    GATE TAXICLEAR: FAIL (2)
+    GATE TAXICLEAR: PASS
 WATERRAMP PASS
