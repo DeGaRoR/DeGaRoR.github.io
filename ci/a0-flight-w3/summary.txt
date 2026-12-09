@@ -21,12 +21,14 @@
   GATE LINEUP: FAIL (6)
     FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
   GATE OBSTACLE: FAIL
+## (step 2, first attempt: KILLED by the container restart at ~00:30Z; no verdicts - ignore)
 ## step 2/2: git fetch origin master && git worktree add --detach ../wt-m bab27dd1d && cd ../wt-m/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TAXICLEAR,LINEUP,TAKEOFF,PILOT,OBSTACLE   [exit running]
   NO VERDICT TAXICLEAR (still running)
   NO VERDICT LINEUP (still running)
   NO VERDICT TAKEOFF (still running)
   NO VERDICT PILOT (still running)
   NO VERDICT OBSTACLE (still running)
+## (step 2, the re-run after the restart, 00:33-01:16Z: the real result)
 ## step 2/2: git fetch origin master && git worktree add --detach ../wt-m bab27dd1d && cd ../wt-m/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TAXICLEAR,LINEUP,TAKEOFF,PILOT,OBSTACLE   [exit 1]
   GATE PILOT: PASS
   GATE PILOT: PASS
