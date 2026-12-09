@@ -3,6 +3,13 @@ CERTGATES PASS
 DESIGNCHECK FAIL  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
     FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
     GATE DESIGNCHECK: FAIL
+DMGCERT PASS
+DMGINST PASS
+DMGSCAR FAIL  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+    GATE DMGSCAR (624 s, 3 builds, the certificate stamped)
+    FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+    FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+    GATE DMGSCAR: FAIL (2 of 111)
 FLEX PASS
 LOAD PASS
 REALBAND FAIL  FAIL dc3r moved, the core changed (3fce445188586285 -> 2e0768f1674919dc): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
