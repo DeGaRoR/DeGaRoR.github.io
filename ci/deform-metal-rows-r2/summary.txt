@@ -7,3 +7,6 @@
   FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 51.3 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
   GATE DMGTYRE: FAIL (5)
 ## step 3/4: cd flyDiy && node tools/_treecrash_check.js   [exit running]
+    ok    cub/trunk0 against the reference: broken p 0.910, pieces p 0.766, work p 0.462, mountOff p 1.000, cowlOff p 1.000
+    ok    Cub, 30 m/s trunk, 2.5 m out: every member crashed, a wing member broken, finite, the energy bounded - broken 54 [51-56], pieces 4 [3-4], work 13.6 [13.5-13.9], mountOff 0/16, cowlOff 0/16 (kJ for the work)
+    FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.5); pieces median 2 -> 4 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13636.099999999999 (pooled p10-p
