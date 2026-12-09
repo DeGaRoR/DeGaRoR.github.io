@@ -13,3 +13,15 @@ total            207.3 s
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-09T23:20:12Z
+===== CMD 2/2 2026-12-09T23:20:16Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=1 --only=NOCONES
+=== NOCONES ===
+  ok   11 no page exception from the load through the frames (0)
+  .    615 s
+GATE NOCONES: PASS
+
+──────── summary ────────
+NOCONES   PASS   615.1 s
+total            615.1 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-09T23:30:32Z

@@ -1,1 +1,8 @@
 COVERBOOT PASS
+NOCONES PASS
+
+== NOCONES: its source rows and its page half (from run.log)
+  ok   11 no page exception from the load through the frames (0)
+GATE NOCONES: PASS
+NOCONES   PASS   615.1 s
+BATTERY: PASS
