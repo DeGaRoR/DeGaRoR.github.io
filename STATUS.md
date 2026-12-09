@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-09T11:09:47Z)
+# WORKER-3 status (2026-12-09T11:12:53Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -65,6 +65,7 @@ Alive. This worker cannot message sessions back: this file and the result branch
 - A0 Assist (10:5xZ): a0-h131c (0cea318d6, master side 5802d55cc) received; runs NEXT. a0-h125b had already finished (10:39Z, pushed) and a0-h131 had started (10:39Z, step 1 all 8 PASS, step 2 running) - both started before this message, so neither is dropped; a0-h131 finishes its step 2 (a few minutes), then a0-h131c.
 - REDS (10:53Z): reds-quad-l1 DROPPED (never started): WORKER-1's STATUS.md lists reds-quad-l1-w1. reds-anchors-1 and reds-17-instant stay.
 - Planes (11:0xZ, A0's call): archaeo-c-b, archaeo-c-m, archaeo-d-b, archaeo-d-m DROPPED (never started; moved to WORKER-1). ws240-stol-r1 keeps its place.
+- Game (11:1xZ): tutreg3-s (c0be5076c, build) and jp-game-1 (9146c3db0) received, queued in arrival order at the END (positions 18-19, behind pilot-taxi2-c; many hours). Only A0 can move them up. tutreg-1 (aba4b3a7f, 10th) is still queued - if tutreg3-s supersedes it, say 'drop tutreg-1' (or tutreg3-s can take its slot: you swap your own job).
 
 ## Running now
 a0-h131
@@ -84,13 +85,11 @@ a0-h131
 12. shell-omega-base - f3b86e723 (f3b86e723)
 13. reds-anchors-1 - b7189b615fe22a4072a7adc628d7175fab182557 (b7189b615)
 14. reds-17-instant - ee6716e469ea69793ae7216af076de14ddf6f585 (ee6716e46)
-15. archaeo-c-b - claude/planes-archaeo-tow (956f062df), build
-16. archaeo-c-m - bab27dd1d (bab27dd1d)
-17. archaeo-d-b - claude/planes-archaeo-tow (956f062df), build
-18. archaeo-d-m - bab27dd1d (bab27dd1d)
-19. piers-cook - 14c976726840adcdfe9f36adf96f139201b13add (14c976726)
-20. pilot-taxi2-c - claude/pilot-taxi2-pin (3ba6ae022), build
-21. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+15. piers-cook - 14c976726840adcdfe9f36adf96f139201b13add (14c976726)
+16. pilot-taxi2-c - claude/pilot-taxi2-pin (3ba6ae022), build
+17. tutreg3-s - c0be5076c44b61c4b32bcf42bd8cf417408e03cf (c0be5076c), build
+18. jp-game-1 - 9146c3db0105a987d83f6da43d757ebe37e12321 (9146c3db0)
+19. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
@@ -155,6 +154,10 @@ a0-h131
 | a0-h125b | 65bfca70b | claude/ci-results-a0-h125b |
 | reds-recount-267 | 267dcba17 | claude/ci-results-reds-recount-267 |
 | a0-h109-hyg | bab27dd1d | claude/ci-results-a0-h109-hyg |
+| archaeo-c-b | 956f062df | claude/ci-results-archaeo-c-b |
+| archaeo-c-m | bab27dd1d | claude/ci-results-archaeo-c-m |
+| archaeo-d-b | 956f062df | claude/ci-results-archaeo-d-b |
+| archaeo-d-m | bab27dd1d | claude/ci-results-archaeo-d-m |
 | reds-quad-l1 | 376468456 | claude/ci-results-reds-quad-l1 |
 | master-node-e2795-sk3of3 (batches 1-2 of 8) | e27956091 | claude/ci-results-master-node-e2795-sk3of3 |
 
