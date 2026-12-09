@@ -1,0 +1,12 @@
+# verbatim: GATE lines and FAIL lines, in run order
+=== CMD 2026-12-09T09:25:10Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PIERS,OBSTACLE,SIMWORKER-FLOAT ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh piers-a-4
+GATE SIMWORKER-FLOAT: PASS
+GATE PIERS: PASS
+  FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+  FAIL the trestle walk's pile (its column 0.1 m from the fixture's point) pushes a node 5 cm inside it SIDEWAYS, with and without the way in (0.08,-0.01,0.05)
+
+# parsed table (ID STATUS | first failing line)
+SIMWORKER-FLOAT PASS
+PIERS PASS
+OBSTACLE THROW | FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported) || TypeError: Cannot read properties of undefined (reading 'NaN')
+BATTERY: FAIL — never deliver red.

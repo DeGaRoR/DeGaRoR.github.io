@@ -1,0 +1,16 @@
+job piers-a-4
+ref 7ba0348c698ad2e9c09585b5b7a2f6ac906ddf40 -> 7ba0348c698ad2e9c09585b5b7a2f6ac906ddf40
+start 2026-12-09T09:25:10Z
+nproc 4
+build 0
+cwd /workspace/wt-job-piers-a-4
+cmd:
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PIERS,OBSTACLE,SIMWORKER-FLOAT ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh piers-a-4
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=WATERRAMP,HITBOX,OBSTFRAME ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh piers-a-4
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=HOUSEWORKER ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh piers-a-4
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TAXICLEAR ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh piers-a-4
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=BUILT,COMMITHYGIENE,TARR ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh piers-a-4
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PREMCOOK,PREMISES,BLDLIGHT ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh piers-a-4
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=MAPBAKE,FRAMECOST,LODS ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh piers-a-4
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=MATLIB,RWYKIT,HOUSE ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh piers-a-4
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=SCENERYLIGHTS,PETRELTRIM ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh piers-a-4
