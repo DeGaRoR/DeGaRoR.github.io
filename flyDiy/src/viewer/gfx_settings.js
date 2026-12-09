@@ -115,12 +115,24 @@
     // rock, mud to moss), each hex-tiled, colour + normal - the dearest pixels of the frame. Past the detail fade
     // (~900 m) a blotch is a few pixels: 'lean far' draws one set there (8 ms of 44 at 300 m on the wide screen)
     { k: 'ground', label: 'ground blend', steps: [
-        { v: 'full', label: 'full', why: 'every terrain type blends its 2-3 texture sets at every distance' },
-        { v: 'far1', label: 'lean far', why: 'one set per terrain type past ~400 m, where a blotch is a few pixels; all of them near (~10 ms on a 5120 x 1440 screen at 300 m, 5 ms at 30 m)' },
-        { v: 'lean', label: 'lean', why: 'one set per terrain type everywhere - the material patchwork near the ground is gone, its colour stays' },
+        // (the user's ladder, A0 9 Dec: TERRAIN STEP 0 = plain, 1 = quick, 2 = quick+, 3 = today's look - full / lean far / lean by preset)
+        { v: 'full', label: 'full', why: 'TERRAIN STEP 3, today\'s look: every terrain type blends its 2-3 texture sets at every distance' },
+        { v: 'far1', label: 'lean far', why: 'TERRAIN STEP 3, today\'s look: one set per terrain type past ~400 m, where a blotch is a few pixels; all of them near (~10 ms on a 5120 x 1440 screen at 300 m, 5 ms at 30 m)' },
+        { v: 'lean', label: 'lean', why: 'TERRAIN STEP 3, today\'s look as "current" draws it: one set per terrain type everywhere - the material patchwork near the ground is gone, its colour stays' },
         // G1521 (POTATO-DEEP, the user on the GTX 660: "detailed ground textures were still present" - 'lean' is the same
         // splat program with one set a type: the 5 x 5 code vote, hex-tiled colour + normal fetches, the IBL'd roughness)
-        { v: 'plain', label: 'plain', why: 'no ground textures: the satellite colour with a fine grain - the cheapest ground (no texture sets fetched, a far shorter compile)' } ] },
+        // TERRAIN STEP 1 (the user 8 Dec, 20:35: S0.1 'ok for the performance and should be kept in the ladder'): the ground v2 program
+        // (ground_v2.js, the strip 'v2s0') - each type's plain colour near and far, one texture's grain near; 1-2 ms where lean is 4-9
+        // TERRAIN STEP 2, its first piece (the user 9 Dec: "the little patches breaking the full uniformity"): v2 stage 1 (the
+        // strip 'v2s1') - S0.1 plus the splat's own breakup on the plain colours: each type's sets mixed by the fields' mask, its
+        // hue / brightness vary; noise in registers, no fetch more (every set near and far: the blend's depth costs nothing here)
+        // TERRAIN STEP 2, textured (the user 9 Dec: "what's the best we can do with textures? ... we need to have a level doing that"):
+        // v2 stage 2 (the strip 'v2s2') - quick+ with the dominant type's texture in its own colours near (the same 3 fetches at
+        // the 256 px level, no normal map, no 5 x 5 vote, no second set's texture): the textures back at quick+'s cost
+        { v: 'v2c', label: 'textured', why: 'TERRAIN STEP 2, textured: quick+ with each terrain type\'s own texture in its colours near you (one texture, low resolution, no relief) - the look of lean at a fraction of its cost' },
+        { v: 'v2b', label: 'quick+', why: 'TERRAIN STEP 2 (its first piece): each terrain type its own colours in soft patches near and far with a light grain - the patchwork back at a fraction of the cost of lean' },
+        { v: 'v2', label: 'quick', why: 'TERRAIN STEP 1: each terrain type its own colour near and far with a light grain - most of the detail gone, a fifth of the cost of lean' },
+        { v: 'plain', label: 'plain', why: 'TERRAIN STEP 0: no ground textures: the satellite colour with a fine grain - the cheapest ground (no texture sets fetched, a far shorter compile)' } ] },
     { k: 'terrain', label: 'terrain detail', steps: [
         { v: 1, label: 'exact', why: 'every ridge and bank to a pixel (the whole ring, the far terrain at 1 px)' },
         { v: 2, label: 'fine', why: 'the terrain within 2 px of its true shape - a far ridge may shift by a pixel as you fly' },
@@ -195,6 +207,33 @@
         { v: 'full', label: 'full', why: 'rocks, debris and shrubs to 220 m, their shadows from 35 cm' },
         { v: 'lean', label: 'lean', why: 'to 120 m, half as dense, shadows only from 1 m: about a third of the draws' },
         { v: 'off',  label: 'off', why: 'no ground cover (the ground and the forest as they are)' } ] },
+    // COVER-SLIDERS (the user 9 Dec, via A0: "give me ample options for finding the best settings, maybe even SLIDERS PER TYPE, so I can
+    // adjust until it looks right and feels right"): one factor per kind over the 'ground cover' rung (x1 = the rung as it is; the
+    // presets leave them at x1 - free rows, a move is the player's and stays). cover_ring.js KINDS applies them; a move replants live.
+    // (x1 is density-1's planting: the 6 Dec planting was sticks x3, grass x1.5 (1.43), flowers x2)
+    ...[['covGrass', 'grass', 'the grass cards among the cover (not the grass field’s tufts: their own row)'],
+        ['covBushes', 'bushes & ferns', 'the shrubs, the low bushes (blueberry, crowberry ...), the ferns and reeds'],
+        ['covSticks', 'sticks & logs', 'the fallen wood: sticks, logs, stumps'],
+        ['covRocks', 'rocks', 'the rocks on the ground near and far (and their marks on the far ground)'],
+        ['covFlowers', 'flowers', 'the flowers and the forest edge’s weeds'],
+        ['covTufts', 'grass field', 'the grass field’s tufts round you (the meadow’s carpet)']].map(([k, label, what]) => ({ k, label, free: true, def: 1, steps: [
+        { v: 0, label: 'off', why: 'none of ' + what }, { v: 0.25, label: '×0.25', why: 'a quarter of ' + what },
+        { v: 0.5, label: '×0.5', why: 'half of ' + what }, { v: 0.75, label: '×0.75', why: 'three quarters of ' + what },
+        { v: 1, label: '×1', why: what + ' as the ground cover row plants them' }, { v: 1.5, label: '×1.5', why: 'half as many again of ' + what },
+        { v: 2, label: '×2', why: 'twice ' + what }].concat(k === 'covSticks' ? [{ v: 3, label: '×3', why: 'three times ' + what + ' (the 6 Dec planting)' }] : []) })),
+    // ROCKS-NEW (rocks-1; the user 9 Dec via A0: "the new rocks ... as graphics options (old / new), so the user can swap and measure")
+    { k: 'rockLook', label: 'rocks', free: true, def: 'classic', steps: [
+        { v: 'classic', label: 'classic', why: 'the rocks as they were: thrown evenly at each ground’s rate, the scans’ own pale colour' },
+        { v: 'new', label: 'new', why: 'about 0.4 as many, in clusters that fade out at their edges (big rocks in the middle, small at the rim), half as bright - near and on the far ground' } ] },
+    // DEBRIS-NEW (debris-1; the same call: old / new so the user can swap)
+    { k: 'debrisLook', label: 'fallen wood', free: true, def: 'classic', steps: [
+        { v: 'classic', label: 'classic', why: 'the sticks and logs as they were: thrown evenly at each ground’s rate (the muskeg’s the highest)' },
+        { v: 'new', label: 'new', why: 'where the trees are: all of it in the forest, fading out 12 m past its edge, most of it among scattered trees, a few small pieces in the open and the muskeg' } ] },
+    { k: 'covReach', label: 'cover distance', free: true, def: 1, steps: [
+        { v: 0.5, label: '×0.5', why: 'the ground cover and the grass field to half their distance (a quarter of the cells)' },
+        { v: 0.75, label: '×0.75', why: 'to three quarters of their distance (about half the cells)' },
+        { v: 1, label: '×1', why: 'as far as the ground cover row says (220 m full, 120 m lean)' },
+        { v: 1.25, label: '×1.25', why: 'a quarter farther (about 1.5 times the cells)' } ] },
     { k: 'scenery', label: 'town detail', steps: [
         { v: 'full', label: 'full', why: 'a house whole to 150 m (the far town past it), its trims to ~270 m' },
         { v: 'lean', label: 'lean', why: 'the far town from 60 m, the trims to ~110 m' },
@@ -488,20 +527,28 @@
       if (g && g.isMeshPhysicalMaterial && !SOFT) { const tr = budget().shedGlass === false ? 0 : 0.90; if (g.transmission !== tr) g.transmission = tr; } }
     // the cover ring and the premises (G570): both exist only in the flight world, so they apply when it has them
     const cov = W.TREE_FILL && W.TREE_FILL.cover ? W.TREE_FILL.cover() : null;
-    if (cov && cov.set && applied.cover !== S.cover) {
-      // (DEBRIS-SHADOW 26 Oct: castMinDebris - the debris's own shadow floor, the user's "no shadows on small ones")
-      const C = { full: { on: true, reach: 220, density: 2, castMinH: 0.35, castMinDebris: 1.0, castMinShrub: 1.0 }, lean: { on: true, reach: 120, density: 1, castMinH: 1, castMinDebris: 1.0, castMinShrub: 1.2 }, off: { on: false } }[S.cover];   // (castMinShrub, FOREST-SHADOW 24 Nov: the undergrowth casts no shadow)
-      if (C) { cov.set(C); applied.cover = S.cover; }
+    // (DEBRIS-SHADOW 26 Oct: castMinDebris - the debris's own shadow floor, the user's "no shadows on small ones")
+    // (density-1, 7 Dec: the rungs live in ONE table, cover_ring.js DENSITY - the ring's and the field's - with WS-220 / WS-221's cuts)
+    // (COVER-SLIDERS, the user 9 Dec: one factor per kind over the rung - COVER_RING.KINDS(rung, factors) makes the rings' settings
+    // from that one table; a factor's move replants the cells live, the rock map re-plans when the rocks' factor moves)
+    const KF = { grass: S.covGrass, bushes: S.covBushes, sticks: S.covSticks, rocks: S.covRocks, flowers: S.covFlowers, tufts: S.covTufts, reach: S.covReach, rockNew: S.rockLook === 'new', debrisNew: S.debrisLook === 'new' };
+    const covKey = S.cover + '|' + Object.keys(KF).map(k => KF[k]).join(',');
+    const KS = W.COVER_RING && W.COVER_RING.KINDS && W.COVER_RING.DENSITY && W.COVER_RING.DENSITY[S.cover] ? W.COVER_RING.KINDS(S.cover, KF) : null;   // (castMinShrub, FOREST-SHADOW 24 Nov: the undergrowth casts no shadow)
+    if (cov && cov.set && KS && applied.cover !== covKey) {
+      cov.set(KS.ring); applied.cover = covKey;
+      const rk = JSON.stringify(KS.rocks);
+      if (W.TREE_FILL.rockLayerSet && applied.rocksK !== rk) {
+        W.TREE_FILL.rockLayerSet(KS.rocks);
+        const rm = W.WORLD && W.WORLD.ground && W.WORLD.ground.rockMap ? W.WORLD.ground.rockMap() : null;
+        if (rm && rm.replan && applied.rocksK !== undefined) rm.replan();   // (the first apply: the map plans with it from the start)
+        applied.rocksK = rk; }
     }
     // THE GRASS FIELD's column (GRASS-DENSE G2563/G2564/G2567, GRASS-STUDY §4.7): full = the gamer row (near 15 m, gone at 90, the AGL
     // term 27 -> 90 m, 70 tufts a m2 at the meadow = ~8x today's cards), lean = retro's (8 / 50, 15 -> 50, 42 tufts), off = none.
     // (70 / 42: the timed cost on the box 11 Oct - every view under train 43's grass ms, cost3/)
     // The field keeps its own on/off (?grassfield=0, TREE_FILL.field) inside a row that has grass at all
     const fld = W.TREE_FILL && W.TREE_FILL.grass ? W.TREE_FILL.grass() : null;
-    if (fld && fld.set && applied.field !== S.cover) {
-      const F = { full: { off: false, near: 15, reach: 90, aglFull: 27, aglOff: 90, aglPre: 150, tufts: 70 }, lean: { off: false, near: 8, reach: 50, aglFull: 15, aglOff: 50, aglPre: 110, tufts: 42 }, off: { off: true } }[S.cover];
-      if (F) { fld.set(F); applied.field = S.cover; }
-    }
+    if (fld && fld.set && KS && applied.field !== covKey) { fld.set(KS.field); applied.field = covKey; }   // (density-1: cover_ring.js DENSITY, through KINDS)
     // THE LAWN (GRASS-CARDS, G4180): the mown grass row's ladder (the user 17 Nov: D -> B -> the phone's). D: 10 cm, 300 cards / m2 to
     // 20 m on 4 m cells (a cell's build stays small at that density); B: 8 cm, 150 / m2 to 40 m on 8 m cells; phone: D's look to 12 m;
     // off: none (the field then keeps the cut ground's tufts). The field replants with it (it leaves the cut ground to the lawn)
@@ -559,11 +606,16 @@
     if (W.SKY_GLARE && applied.glare !== S.glare) { W.SKY_GLARE.S.on = S.glare !== 'off'; if (W.ATMO && W.ATMO.U && W.ATMO.U.glare) W.ATMO.U.glare.value = S.glare !== 'off' ? (W.ATMO.glareDial != null ? W.ATMO.glareDial : 1) : 0; applied.glare = S.glare; }
     if (W.WORLD && W.WORLD.vis && applied.drawDist !== S.drawDist) { W.WORLD.vis.on = S.drawDist !== 'full'; applied.drawDist = S.drawDist; }
     { const sp = W.WORLD && W.WORLD.ground && W.WORLD.ground.splat && W.WORLD.ground.splat();
-      if (sp && sp.blend && applied.ground !== S.ground) { sp.blend(S.ground === 'lean' || S.ground === 'plain' ? 1 : 3, S.ground === 'full' ? 3 : 1, S.ground === 'full' ? 0 : 100, S.ground === 'full' ? 0 : 400);
+      if (sp && sp.blend && applied.ground !== S.ground) { sp.blend(S.ground === 'lean' || S.ground === 'plain' || S.ground === 'v2' ? 1 : 3, S.ground === 'full' || S.ground === 'v2b' || S.ground === 'v2c' ? 3 : 1, S.ground === 'full' ? 0 : 100, S.ground === 'full' ? 0 : 400);
         // G1521: the plain ground re-keys the ground's programs (and fetches the sets the first time a step wants them) - live
         // both ways (G1531: leaving plain once drew no ground - three's cached program met a plain compile's uniforms; the
         // ground hook now hands every state the same uniforms, render_world; GATE SPLAT holds it)
         if (sp.plain) sp.plain(S.ground === 'plain');
+        // TERRAIN STEP 1: the v2 program is the splat's strip 'v2s0' - in on 'v2', out on every other step (the strips the rest set are kept)
+        // (TERRAIN STEP 2: 'v2s1' on 'v2b', 'v2s2' on 'v2c' the same way - one v2 strip at most)
+        if (sp.strip) { const was = sp.strip(), want = S.ground === 'v2' ? 'v2s0' : S.ground === 'v2b' ? 'v2s1' : S.ground === 'v2c' ? 'v2s2' : null;
+          const next = was.filter(x => !/^v2s\d+$/.test(x)).concat(want ? [want] : []);
+          if (next.slice().sort().join() !== was.slice().sort().join()) sp.strip(next); }
         applied.ground = S.ground; } }
     if (W.WORLD && W.WORLD.ground && applied.terrain !== S.terrain) {
       const g = W.WORLD.ground, far = g.farLod && g.farLod(), ring = g.ringLod && g.ringLod();
@@ -684,7 +736,7 @@
   const GROUPS = [
     { k: 'perf', label: 'performance', sub: 'the preset, the frame rate, the scale, the smoothing', rows: ['fps', 'scale', 'aa', 'drawDist'] },
     { k: 'light', label: 'light & shadows', sub: 'the shadows, the light rig, the exposure, the tone curve', rows: ['shadows', 'canopy', 'lighting', 'exposure', 'tone', 'compositing', 'colour'] },
-    { k: 'terrain', label: 'terrain & vegetation', sub: 'the ground, the forest, the cover', rows: ['terrain', 'ground', 'density', 'bands', 'sway', 'cover', 'lawn'] },
+    { k: 'terrain', label: 'terrain & vegetation', sub: 'the ground, the forest, the cover', rows: ['terrain', 'ground', 'density', 'bands', 'sway', 'cover', 'covGrass', 'covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covTufts', 'covReach', 'rockLook', 'debrisLook', 'lawn'] },
     { k: 'water', label: 'water', sub: 'the sea and its reflections', rows: ['water', 'mirror'] },
     { k: 'sky', label: 'sky', sub: 'the clouds, the mist, the sun', rows: ['clouds', 'mist', 'fmist', 'rain', 'glare'] },
     { k: 'post', label: 'post-fx', sub: 'the passes over the finished frame', rows: ['bloom', 'look', 'lens', 'rays', 'eye'] },
