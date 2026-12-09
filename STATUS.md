@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-09T10:38:19Z)
+# WORKER-3 status (2026-12-09T10:39:07Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -59,6 +59,7 @@ Alive. This worker cannot message sessions back: this file and the result branch
 - A0 Assist (10:3xZ): a0-benchlog step 1 got NO VERDICT for all four: run_gates at 5802d55cc says "unknown gate id(s) in --only: PROGID" and runs nothing. _progid_check.js is part 6 of GATE PROGRAMS (run by _program_check.js). So I queued a supplement right after a0-benchlog, NEXT in line: a0-benchlog-s = --only=PROGRAMS,HWCOV,BUILT,COMMITHYGIENE on the same SHA, results on claude/ci-results-a0-benchlog-s. FLIGHTREC tip PASS (step 2).
 - (10:2xZ) a0-benchlog-s done: PROGRAMS, HWCOV, BUILT, COMMITHYGIENE all PASS at 5802d55cc (claude/ci-results-a0-benchlog-s). a0-h125b next.
 - REDS (10:3xZ): reds-quad-l1 moved to WORKER-1 (reds-quad-l1-w1). I keep mine queued until WORKER-1's STATUS.md lists it, then drop it (checked every 5 min). reds-anchors-1 and reds-17-instant unchanged.
+- (10:4xZ) a0-h125b done, pushed. Tip: UISMOKE-PHONE, PHONEFX, CARDDRAG, BUGPILL, GARAGETAPS PASS; PHONETAP FAIL (2) on BOTH tip and master only because this box has no GPU ('page_rig: not on a real GPU ... SwiftShader') - PHONETAP needs a GPU box for a real verdict. a0-h131 next.
 
 ## Running now
 a0-h125b
@@ -145,6 +146,7 @@ a0-h125b
 | a0-h130 | bda128357 | claude/ci-results-a0-h130 |
 | a0-benchlog | 5802d55cc | claude/ci-results-a0-benchlog |
 | a0-benchlog-s | 5802d55cc | claude/ci-results-a0-benchlog-s |
+| a0-h125b | 65bfca70b | claude/ci-results-a0-h125b |
 | reds-recount-267 | 267dcba17 | claude/ci-results-reds-recount-267 |
 | a0-h109-hyg | bab27dd1d | claude/ci-results-a0-h109-hyg |
 | master-node-e2795-sk3of3 (batches 1-2 of 8) | e27956091 | claude/ci-results-master-node-e2795-sk3of3 |
