@@ -10,8 +10,9 @@
 ## step 2/2: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=LINKFLEX,POSEHIDDEN,ROOMMERGE,SHEDSHADOW,CLOUD,CLOUDSOFT,UISMOKE   [exit running]
   NO VERDICT LINKFLEX (still running)
   NO VERDICT POSEHIDDEN (still running)
-  NO VERDICT ROOMMERGE (still running)
-  NO VERDICT SHEDSHADOW (still running)
   GATE CLOUD: PASS
   GATE CLOUDSOFT: PASS
   GATE UISMOKE: PASS
+    FAIL 8 retro's shed frame: the cache draws under 40 % of the full pass  [3940 vs 4164 draws (95 %)]
+  GATE SHEDSHADOW: 1 FAIL
+  GATE ROOMMERGE: PASS
