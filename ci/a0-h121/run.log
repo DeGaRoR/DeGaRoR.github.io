@@ -396,3 +396,25 @@ wall             306.0 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 ===== EXIT 1 2026-12-09T17:27:44Z
+===== CMD 2/2 2026-12-09T17:27:47Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=NOCONES,GARAGEBUGS-PAGE,COVERBOOT
+=== GARAGEBUGS-PAGE ===
+  ok   TANK-LOOP: see inside ticked, the skin faded  ({"box":true,"xray":1,"faded":43})
+  ok   TANK-LOOP: ...and after the drag and its re-check the skin is still as the box says  ({"box":true,"xray":1,"faded":43} (the master: the box ticked, xray 0, the faded meshes 40 -> 8))
+GATE GARAGEBUGS-PAGE: PASS
+=== COVERBOOT ===
+ok   4 no rock drawn twice: the cover ring keeps only the rocks under the rocks' ring's split  [rocks' ring on true, its split 0.6 m, the cover ring's 0.6 m]
+  at the start: cover ring 35935 inst, 201 live cells; rocks' ring 617 inst, 345 live cells; stand cards none
+GATE COVERBOOT: PASS
+=== NOCONES ===
+  ok   11 no page exception from the load through the frames (0)
+  .    542 s
+GATE NOCONES: PASS
+
+──────── summary ────────
+GARAGEBUGS-PAGE PASS   389.5 s
+COVERBOOT PASS   211.5 s
+NOCONES   PASS   542.0 s
+total           1143.0 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-09T17:46:50Z
