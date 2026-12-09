@@ -1098,7 +1098,12 @@ const VIEW_STATE = [
     to: 1,
     hidden: 'a panel row of the retractable gear (its preview), not a display control in the rail: the flown model ' +
       'is captured with the gear down and swings it from there' },
-  { row: 'section colours', ..._vChk('color'),      to: true },
+  // R5 (PERF-LEAD 7 Dec): since G67.1 the box SHOWS THE PALETTE (#mat 'sections'); under AEROSKIN (#mat 'material', the
+  // default) it reached the capture only through the tail's section cut, and the tail cuts by section under AEROSKIN
+  // now (_cage_fin / _cage_stab) - so AEROSKIN reads as neutral here and every snapshot (the boot's, the roll-out's, the
+  // bench's checks) is spared a whole build out and a whole build back (0.65-0.83 s + 0.46 s on SwiftShader)
+  { row: 'section colours', get: () => { const e = _vEl('color'); if (!e) return null; const m = _vEl('mat'); return e.checked || !!(m && m.value === 'material'); },
+    set: v => { const e = _vEl('color'); if (e) e.checked = v; }, to: true },
   // THE THREE THAT REPLACE THE FUSELAGE MESH OUTRIGHT. build() picks one of
   // surfMesh / curvatureMesh / quadWire / meshFrom, so with any of these on
   // there is no skin in the scene for the capture to find at all.
@@ -2503,6 +2508,8 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
   const snapshotAt = spec => {
     const mount = joinMount();
     if (!mount) return null;
+    // R5 (2a): a release's detail layers still waiting for their own tasks are built now - the snapshot is the whole aeroplane
+    try { const U = window.CAGE_UI; if (U && typeof U.sliceFlush === 'function') U.sliceFlush(); } catch (e) {}
     // calibration: rest-lattice main axles vs cage mains. The sim's body
     // frame is CG-RELATIVE (makeSkinBinding subtracts defCG; the pose
     // adds cg back), so the lattice axle must be taken RELATIVE TO THE
@@ -3681,7 +3688,9 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
       for (const c of (G3 && G3.contacts) || []) {
         if (!c.p) continue;
         const R = c.R || (c.st && c.st.R) || 0.2;
-        wheels.push(Object.assign(pt(c.p), { R: +R.toFixed(4), hw: +(R * prof.hw).toFixed(4),
+        // WS-236: the third wheel's own carcass where it has one (its station's view; absent = the mains')
+        const pw = c.st && c.st.P && c.st.P.whProfile != null && GG && GG.TYRE ? (GG.TYRE[Math.round(+c.st.P.whProfile || 0)] || prof) : prof;
+        wheels.push(Object.assign(pt(c.p), { R: +R.toFixed(4), hw: +(R * pw.hw).toFixed(4),
                                             kind: (c.st && c.st.leg === 3) ? 'T' : 'M' }));
       }
       if (exhaust.length || wheels.length)

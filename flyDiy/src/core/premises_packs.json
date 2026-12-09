@@ -3,7 +3,7 @@
   {
    "id": "jolene",
    "fixture": "tools/fixtures/island_jolene.json",
-   "cooked": "2026-12-02",
+   "cooked": "2026-12-08",
    "variants": [
     {
      "name": "default",
@@ -15,7 +15,7 @@
       "mk_mp_air",
       "mk_mf_air"
      ],
-     "record": "77238365b03f41af",
+     "record": "6a08ddb6941fe0b4",
      "mods": 177,
      "places": {
       "things": 502,
@@ -24,17 +24,17 @@
       "failed": 0
      },
      "raster": {
-      "tiles": 36259,
+      "tiles": 36261,
       "cells": 579,
-      "nodes": 56985539,
-      "raw": 456763792,
+      "nodes": 56980645,
+      "raw": 456724688,
       "worstMm": 0.0331
      }
     },
     {
      "name": "town",
      "drop": [],
-     "record": "323d9391b1a1d331",
+     "record": "11b7c624b8aeb447",
      "mods": 250,
      "places": {
       "things": 990,
@@ -43,10 +43,10 @@
       "failed": 0
      },
      "raster": {
-      "tiles": 40288,
+      "tiles": 40290,
       "cells": 604,
-      "nodes": 71411232,
-      "raw": 572266432,
+      "nodes": 71406338,
+      "raw": 572227328,
       "worstMm": 0.0331
      }
     }
@@ -69,19 +69,19 @@
      "town"
     ],
     "bytes": {
-     "raw": 681309648,
-     "ship": 106020696
+     "raw": 681270544,
+     "ship": 106035081
     },
     "fetched": {
      "default": {
       "cells": 579,
-      "raw": 456763792,
-      "ship": 73336367
+      "raw": 456724688,
+      "ship": 73350752
      },
      "town": {
       "cells": 604,
-      "raw": 572266432,
-      "ship": 87407145
+      "raw": 572227328,
+      "ship": 87421530
      }
     },
     "cells": [
@@ -8089,7 +8089,7 @@
        -2,
        1
       ],
-      "sig": "g1-485d2c2ae685b2b8",
+      "sig": "g1-1c3dea3a369927e2",
       "src": "media/world/jolene/premises/r_m2_1.0de89ddc.bin",
       "raw": 1762608,
       "tiles": 153,
@@ -8103,7 +8103,7 @@
        -2,
        2
       ],
-      "sig": "g1-c907083414fb3840",
+      "sig": "g1-b46e7714ae80f281",
       "src": "media/world/jolene/premises/r_m2_2.6365b2b1.bin",
       "raw": 141616,
       "tiles": 25,
@@ -8271,7 +8271,7 @@
        -1,
        1
       ],
-      "sig": "g1-fcfe45a1d48496ba",
+      "sig": "g1-f7f9f30548ecac60",
       "src": "media/world/jolene/premises/r_m1_1.acb74321.bin",
       "raw": 622928,
       "tiles": 242,
@@ -8285,9 +8285,9 @@
        -1,
        2
       ],
-      "sig": "g1-48cf20b9ae8aeade",
-      "src": "media/world/jolene/premises/r_m1_2.65368832.bin",
-      "raw": 1053840,
+      "sig": "g1-e6856d8f7390af71",
+      "src": "media/world/jolene/premises/r_m1_2.ea615bee.bin",
+      "raw": 1047440,
       "tiles": 252,
       "in": [
        "default",
@@ -8299,8 +8299,8 @@
        -1,
        3
       ],
-      "sig": "g1-08056b1d7ef7d4f5",
-      "src": "media/world/jolene/premises/r_m1_3.5743fdf5.bin",
+      "sig": "g1-67c4f27159d993f9",
+      "src": "media/world/jolene/premises/r_m1_3.ce6cfbd6.bin",
       "raw": 146896,
       "tiles": 30,
       "in": [
@@ -8467,10 +8467,10 @@
        0,
        2
       ],
-      "sig": "g1-40762216316608bb",
-      "src": "media/world/jolene/premises/r_0_2.735e16df.bin",
-      "raw": 1202832,
-      "tiles": 244,
+      "sig": "g1-bcd89786adc209ec",
+      "src": "media/world/jolene/premises/r_0_2.20a977a5.bin",
+      "raw": 1163728,
+      "tiles": 246,
       "in": [
        "default",
        "town"
@@ -8481,9 +8481,9 @@
        0,
        3
       ],
-      "sig": "g1-7b6c1cdb9ff94372",
-      "src": "media/world/jolene/premises/r_0_3.bcf46b03.bin",
-      "raw": 67760,
+      "sig": "g1-df597d3bdc8d9471",
+      "src": "media/world/jolene/premises/r_0_3.6c0b98e4.bin",
+      "raw": 74160,
       "tiles": 29,
       "in": [
        "default",
@@ -10652,7 +10652,7 @@
          -1,
          2
         ],
-        "sig": "p1-47cc6ed9ee505176",
+        "sig": "p1-d7cd36383cabd719",
         "src": "media/world/jolene/premises/p_m1_2.4329d9a2.bin",
         "raw": 35533,
         "n": 40
@@ -10952,7 +10952,7 @@
          0,
          2
         ],
-        "sig": "p1-c4cf90a350748107",
+        "sig": "p1-83144b19009be366",
         "src": "media/world/jolene/premises/p_0_2.7e63c6c7.bin",
         "raw": 265,
         "n": 1
@@ -11337,7 +11337,7 @@
          -1,
          2
         ],
-        "sig": "p1-47cc6ed9ee505176",
+        "sig": "p1-d7cd36383cabd719",
         "src": "media/world/jolene/premises/p_m1_2.4329d9a2.bin",
         "raw": 35533,
         "n": 40
@@ -11937,7 +11937,7 @@
          0,
          2
         ],
-        "sig": "p1-c4cf90a350748107",
+        "sig": "p1-83144b19009be366",
         "src": "media/world/jolene/premises/p_0_2.7e63c6c7.bin",
         "raw": 265,
         "n": 1

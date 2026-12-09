@@ -723,7 +723,7 @@ const TREE_HITS = (() => {
     const t = Array.isArray(tilt) ? Math.max(Math.abs(+tilt[0] || 0), Math.abs(+tilt[1] || 0)) : 0;
     if (!(t > 0) || !bb || !out.length) return out;
     s = s || 1;
-    const lift = 0.5 * Math.max((bb[3] - bb[0]) * s, (bb[5] - bb[2]) * s) * Math.sin(Math.min(t, Math.PI / 2));
+    const lift = 0.5 * Math.max((bb[3] - bb[0]) * s, (bb[5] - bb[2]) * s) * CORE_MATH.sin(Math.min(t, Math.PI / 2));
     for (const q of out) q[4] += lift;
     return out;
   }

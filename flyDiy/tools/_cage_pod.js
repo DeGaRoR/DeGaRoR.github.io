@@ -99,10 +99,11 @@ function datum(P) {
   try {
     const R = C2.cageResolve(C2.cageSpec(Object.assign({}, P)));
     const FS = (C2.CAGE_UNIT || 1) * (P.planeScale || 1);
-    const zOf2 = name => { const r = R.rings.find(q => q.name === name); const l = r && r.lv && (r.lv.waist || r.lv.keel);
-                           return l && isFinite(l.z) ? l.z * FS : null; };
-    fw = zOf2('wsFront') != null ? zOf2('wsFront') : zOf2('wsAft') != null ? zOf2('wsAft')
-       : zOf2('aeroWsA') != null ? zOf2('aeroWsA') : zOf2('ring');
+    // THE FIREWALL'S ONE HOME (G3050, _cage_gen cageFirewallZ / cageNamedZ), the join's own call. This layer kept a copy
+    // of the old chain (wsFront, wsAft, aeroWsA, ring); CESSNA-FINAL A1 put 'noseFw' at its head (a body nose: the refit
+    // C172), so the C172's pod hung off the windscreen while the join measured from the nose ring - GATE POD's "c172: its
+    // datums are the join's" red since one-cessna-4 (8 Dec, * Planes · fleet fixes)
+    fw = C2.cageFirewallZ(C2.cageNamedZ(R, FS));
   } catch (e) { fw = null; }
   if (fw == null) return null;
   return { zFw: fw, yD: AF.surf(zs, 0)[1], from: 'anatomy' };

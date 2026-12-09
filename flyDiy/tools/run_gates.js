@@ -127,6 +127,8 @@ const GATES = [
   { id: 'ATMO', file: '_atmo_check.js', tier: 'core' },
   { id: 'FMIST', file: '_fmist_check.js', tier: 'core' },   // FOREST-MIST (2026-11-10): off is identical, the map, the weather's law, the row
   { id: 'CLOUD', file: '_cloud_check.js', tier: 'core' },
+  // WS-224 (World, 6 Dec): the world boots and flies at ZERO samples on software GL (SwiftShader, no GPU slot, potato + the player's AA off - gamer and retro by hand: --cases all) without one page exception - the clouds' depth copy ran
+  { id: 'CLOUDSOFT', file: '_cloudsoft_check.js', tier: 'core', wall: 1200 },
   { id: 'CLOUDGHOST', file: '_cloudghost_check.js', tier: 'core' },   // WS-149 (1 Dec): the clouds' depth read where the ray was last frame; the box's fast-turn record <= 1 px
   { id: 'FARSLOTS', file: '_farslots_check.js', tier: 'core' },   // PERF-LEAD 29 Nov: the far terrain's slot rows draw exactly their cut (the transparent mountains of L40N)
   { id: 'RAIN', file: '_rain_check.js', tier: 'core' },   // RAIN step 1 (LOOK-1, 16 Nov): the rain field - the weather map's A channel, rainAt, a dry day dry
@@ -443,6 +445,9 @@ const GATES = [
   { id: 'SKIS', file: '_skis_check.js', tier: 'core', wall: 240 },
   { id: 'SKISFLY', file: '_skis_check.js', argv: ['--fly'], tier: 'full', wall: 900 },
   { id: 'SKISARDENT', file: '_skis_ardent.js', argv: ['--gate'], tier: 'full', wall: 1500 },   // SKIS-PC6: the PC-6 on its wheel-skis at the Ardent altiport (needs OBSERVATORY-SITE's mt_strip)
+  // WS-247 (the user 7 Dec): THE WHEEL-SKIS MOVE WHEN ASKED - a garage-built wheel-ski Cub in the page, the key (Digit0) and
+  // the cockpit's selector each put the skis down and up, under the physics worker (the default) and inline
+  { id: 'SKISEL', file: '_skisel_check.js', tier: 'full', timeout: 3600_000, weight: 2, wall: 900 },
   // G1890-G1892 (DMG-CERTCOST): the certificate's cost - its frames (exact) and its node time per build against a budget,
   // the target (~5 s) and what is left printed; its envelope against the UNCUT certificate (the stored reference while it
   // is still this physics' answer, else computed again) to the bit; the store (IndexedDB) - a record's checks, the round
@@ -488,10 +493,10 @@ const GATES = [
   // DMG-D4b: what the GPU holds after a wreck is what the CPU holds (the page in node, the worker: crash -> the shed ->
   // roll-out; every drawn buffer of the flown model shadowed off the GL, GPU copy = CPU array; damage off: no extra upload).
   // The hybrid bake's folds are not made in node (no GPU bake): their heal upload is box-proved, not gated here
-  { id: 'DMGUPLOAD', file: '_dmg_upload_check.js', tier: 'core', weight: 3, wall: 900 },
+  { id: 'DMGUPLOAD', file: '_dmg_upload_check.js', tier: 'full', weight: 3, wall: 900 },   // FULL since 8 Dec (the user's yes, REDS' passing-gates audit): 29.6 min a core run for a narrow check; the nightly --all runs it
   // GATE DMGCRASHUI (DMG-D4b, train 41): after a crash the crew is never drawn outside the wreck, a damaged aeroplane is not
   // certified (sim.damage().structural, the same inline and under the worker), and the card names it - worker and inline
-  { id: 'DMGCRASHUI', file: '_dmg_crash_ui_check.js', tier: 'core', weight: 3, wall: 900 },
+  { id: 'DMGCRASHUI', file: '_dmg_crash_ui_check.js', tier: 'full', weight: 3, wall: 900 },   // FULL since 8 Dec (the user's yes, REDS' passing-gates audit): 10.4 min a core run for a narrow check; the nightly --all runs it
   // G2044-G2046 (DMG-SETTLE): a wreck's pieces lie ON the ground at rest (the user: "the pieces hover") - on the Cub, the
   // Jodel and the metal Cessna's 30 m/s trunk break-ups, 15 s: every detached piece's lowest node within +1 / -6 cm of
   // the ground (the boxes' third chords meet it at the drawn surface: 61_gen_frame `so`, 30_solver rC), its flown-snapshot
@@ -753,6 +758,7 @@ const GATES = [
   { id: 'BETA', file: '_beta_check.js', tier: 'core', wall: 900 },   // BETA (3 Dec; BETA-TRIAGE 3 Dec: the list's row 1 on a fresh profile in both modes, every picker, the beta rows' pictures current and resolving, the plaque's Retake picture): the beta testers' game (beta.html / ?beta=1) - the menu trimmed to Sandbox + Settings, the plane list = builds/lists/official_planes.json in order, no candidates, a fresh profile's canon Cub; the normal page unchanged (two real-garage boots, ~3-4 min)
   { id: 'HISTORY', file: '_history_check.js', argv: ['--selftest'], tier: 'core', wall: 2 },   // HISTORY (EDITOR-WINS 1a, the user 6 Dec): the garage's undo / redo / History - the 50-step cap, a group = one step, the merge, remove-middle keeps the later steps, a conflict asks, one build per undo / jump / removal, no timer; the wiring (build list, top bar, garage load / commit, Ctrl+Z)
   { id: 'PRECISE', file: '_precise_check.js', tier: 'core', wall: 120 },   // PRECISE (EDITOR-WINS 1b, the user 6 Dec): Shift = a tenth of the drag, the arrow keys one step, a typed value past the range accepted amber + listed by the bench, the hard limits (no negative from 0, no 0 from above 0); one real-garage boot
+  { id: 'BUGPILL', file: '_bugpill_check.js', argv: ['--selftest'], tier: 'core', wall: 2 },   // BUGPILL (EDITOR-WINS 1d, the user 6 Dec): the bug pill - zero cost until clicked, one mark a click + its note, the FPS meter, Export my log
   { id: 'GARAGETAPS', file: '_garagetaps_check.js', tier: 'core', wall: 300 },   // GARAGETAPS (WS-239, the user 6 Dec: 'the button issue is the case for all garage UI' - 1c's second setView shadowed the tabs'): two real-garage boots (phone with touch, desktop); every kind of control tapped at its centre acts, no page error, no layer over a control
   { id: 'REFLOCK', file: '_reflock_check.js', argv: ['--selftest'], tier: 'core', wall: 3 },   // REF-LOCK (the user 21 Nov): a locked row shows no slider
   // THE FITTINGS (G81-G85): GEN_ACCESS resolved against the built skin, and
@@ -783,7 +789,7 @@ const GATES = [
   // a hull with a pylon engine (the Super Petrel) and the Cub; six rows each, the main gear's station along the fuselage
   // among them (a row that turns the sit: the Cub's tank, the limbs) - _instant_rel_check.js
   // (A0, 23 Nov: 1 405 s alone was the battery's longest chunk - one aeroplane a shard: the DC-3 ~7 min, the Petrel ~13, the Cub ~4)
-  { id: 'INSTANTREL', file: '_instant_rel_check.js', tier: 'core', shards: 3, wall: 900 },
+  { id: 'INSTANTREL', file: '_instant_rel_check.js', tier: 'full', shards: 3, wall: 900 },   // FULL since 8 Dec (the user's yes, REDS' passing-gates audit): 12.2 min after reds-17 a core run for a narrow check; the nightly --all runs it
   // PERF-SLIDERS: A DERIVED READ GIVES THE AEROPLANE THE RAW READ GAVE (CAGE_CHAIN.derived: the dash's gear selector asks
   // "do the mains stand off the centreline", the crew layer no longer re-runs on every tick of the gear's station) - per
   // aeroplane and derived row, three walks from the same aeroplane (ON, OFF, OFF: the two OFF name the noise), the scene's
@@ -810,7 +816,7 @@ const GATES = [
   // G2111 (GARAGE-LAPTOP): the flown model hidden behind the editor's cage is not deformed in the garage - two deterministic
   // pages (the skip, the old every-frame pose) hold bit-identical skins when it is shown for a call and on the stand after
   // the roll-out; the idle garage uploads no more skin than before
-  { id: 'POSEHIDDEN', file: '_posehidden_check.js', tier: 'core', wall: 300 },
+  { id: 'POSEHIDDEN', file: '_posehidden_check.js', tier: 'full', wall: 300 },   // FULL since 8 Dec (the user's yes, REDS' passing-gates audit): 5.6 min a core run for a narrow check; the nightly --all runs it
   // THE CONTROL HARDWARE (G241): every control surface's nose turns INSIDE
   // its cove instead of through the wing — measured off the emitted vertices,
   // station by station, which is the clearance at every deflection because a
@@ -927,6 +933,9 @@ const GATES = [
   // G3780 CERT-RULE (the user 26 Oct: "Everything should be as fast as the bench check and the altitude check"): no
   // watched test left, and the bench check, the density altitude and the computed wing loading each under a ceiling
   { id: 'BENCHTIME', file: '_benchtime_check.js', tier: 'core', wall: 120 },
+  // WS-243 (the user 7 Dec): a PRESSED bench check ends on its report card, docked at the top of the view - the fixes are
+  // exactly what withholds the certificate, each remedy the model's own words; ?shot=bench on a dev page only; ~1 s
+  { id: 'BENCHREPORT', file: '_benchreport_check.js', argv: ['--selftest'], tier: 'core', wall: 3 },
   // G3450 P1 CG-COLOURS: the garage's CG / neutral-point indicators wear one band (red / orange / green from
   // genMarginBand, 0 / 5 % / 40 %), '!' on red and orange, a tooltip with the reasons on a hover and a tap.
   { id: 'CGBAND', file: '_cgband_check.js', tier: 'core', wall: 30 },
@@ -1000,6 +1009,12 @@ const GATES = [
   // the tyre reading as a circle, and the leg mirroring vertex for vertex.
   // Runs headless on a THREE stub, which is the only reason it never existed.
   { id: 'GEAR', file: '_gear_check.js', tier: 'core' },
+  // WS-241 (the user via A0, 7 Dec: "professional 3d models for the brake systems"): THE BRAKES AS DRAWN - per option
+  // (disc, double, drum, the sailplane's hub drum; hydraulic or cable) its parts on the wheel (rotor, calipers astride it,
+  // the torque plate; the drum, its backing plate, cam lever or wheel cylinder), the triangle budget, nothing fixed on a
+  // spinning bag; in the cage no new draw call, the line up the leg, the cockpit's control (toe, heel, hand, the handle);
+  // and its mutants (broken copies of _gear_gen.js) each red
+  { id: 'BRAKEDRAW', file: '_brake_draw_check.js', tier: 'core', wall: 600 },
   // RETRACT-1 (futureDesigns/RETRACT-STUDY-2026-11.md §3.1): THE RETRACTABLE GEAR - the spec, the bill, the squat switch,
   // the expert's circuit (up in the climb, down for the circuit), the drag, the gear-up landing, the power and the
   // emergency, the forgetful person, the horn; on the metal Cessna fixture, with retract and without
@@ -1268,6 +1283,7 @@ const GATES = [
   { id: 'COVERBOOT', file: '_coverboot_check.js', tier: 'core', weight: 4, wall: 1200 },   // WS-152: the cover ring's boot block runs to its end (rockSync lost in L40F, 17 Nov)
   { id: 'ROCKMAP', file: '_rockmap_check.js', tier: 'core', weight: 4, wall: 1200 },   // WS-139: the far rock map awake, the ring's own rocks, its cost
   { id: 'IMPHOLD', file: '_imphold_check.js', tier: 'core', wall: 30 },   // WS-171: a forced EMPTY / BLACK impostor bake keeps its species' far cards hidden (never black), the retry scheduled
+  { id: 'NOCONES', file: '_nocones_check.js', tier: 'core', wall: 1200 },   // WS-171 reopened (7 Dec): the game never draws the cone trees - the fill's settle hook always registered (before / inside / after the build's fill yield), a SwiftShader boot with the tree maps held: no cone drawn, the real trees take over
   // THE SCENERY'S LIFE (2026-09-23): the procedural kit, the placement laws on a synthetic premises, the draw's
   // distances, the hooks (~1 s)
   { id: 'LIFE', file: '_life_check.js', tier: 'core' },
@@ -1334,7 +1350,7 @@ const GATES = [
   { id: 'STORAGE', file: '_storage_check.js', tier: 'core' },
   // STORESPOT (G2701, HANGAR-STORAGE-2): an apron aeroplane's storage Fly starts on its own tie-down spot (HOME's first
   // six, the drawn cap): its nose along the prop's, the pilot taxis from there to its roll and lifts off on the runway. ~7 min
-  { id: 'STORESPOT', file: '_store_spot_check.js', tier: 'core', wall: 420 },
+  { id: 'STORESPOT', file: '_store_spot_check.js', tier: 'full', wall: 420 },   // FULL since 8 Dec (the user's yes, REDS' passing-gates audit): 8.6 min a core run for a narrow check; the nightly --all runs it
   // STOREDRAW (G2703): the fleet bake bound admits the garage's drawn residents (the inside slots, the floor's), never a
   // long-term one - an airframe saved on the floor and moved inside had its bake refused, its resident never filled. ~1 s
   { id: 'STOREDRAW', file: '_store_draw_check.js', tier: 'core' },

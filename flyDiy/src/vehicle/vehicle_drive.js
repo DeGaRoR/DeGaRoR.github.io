@@ -419,8 +419,10 @@ function vehRoadGraph(spec) {
   const turns = {};
   for (const n of nodes) if (n.adj.length === 1 && n.place == null) turns['end' + n.id] = { id: 'end' + n.id, kind: 'end', node: n.id, x: n.x, z: n.z, name: 'the end of the road' };
   for (const n of nodes) if (n.adj.length >= 3 && n.place == null) {
-    const rs = []; for (const e of n.adj) { const r = spec.roads[edges[e].road], nm = (r && (r.name || r.road || r.id)) || ('road ' + edges[e].road); if (rs.indexOf(nm) < 0) rs.push(nm); }
-    turns['jn' + n.id] = { id: 'jn' + n.id, kind: 'junction', node: n.id, x: n.x, z: n.z, name: 'the junction (' + rs.join(' / ') + ')' };
+    // WS-232 (the user 6 Dec: "none should remain unnamed"; * World: invent no names): a road's OWN name only - its ids
+    // (r.road / r.id: "r39", "taxi:HOME:0", "rwy:w3") were printed here; a junction of unnamed roads is "the junction"
+    const rs = []; for (const e of n.adj) { const r = spec.roads[edges[e].road], nm = r && typeof r.name === 'string' && r.name.trim() ? r.name.trim() : null; if (nm && rs.indexOf(nm) < 0) rs.push(nm); }
+    turns['jn' + n.id] = { id: 'jn' + n.id, kind: 'junction', node: n.id, x: n.x, z: n.z, name: rs.length ? 'the junction (' + rs.join(' / ') + ')' : 'the junction' };
   }
   return { nodes, edges, places, turns, spec };
 }

@@ -135,6 +135,61 @@ check(STATIONS.length >= 1, 'the default bench has no gear stations');
   check(S2.length === 2 && S2[0].single === false && S2[1].single === true,
         'gearStations: row 2 is the single station whatever its lateral offset');
 }
+// WS-236 (the user 6 Dec): THE THIRD WHEEL'S OWN WHEEL ROWS. Absent, row 2's view reads the mains' rows (a build that
+// never set one draws as before); set, only row 2 reads them; every twin is a row of the third wheel's section
+{
+  const base = Object.assign({}, P0, { s1On: 1, s2On: 1, whProfile: 1, whWide: 1.2, whRim: 2 });
+  const A = GP.gearStations(base);
+  check(GP.THIRD_WHEEL_KEYS.every(k => A[1].P[k] === base[k] && A[0].P[k] === base[k]),
+        'WS-236: absent twins - the third wheel reads the mains\' wheel rows');
+  const B = GP.gearStations(Object.assign({}, base, { s2_whProfile: 2, s2_whWide: 0.8, s2_whRim: 4 }));
+  check(B[1].P.whProfile === 2 && B[1].P.whWide === 0.8 && B[1].P.whRim === 4 && B[0].P.whProfile === 1 && B[0].P.whWide === 1.2 && B[0].P.whRim === 2,
+        'WS-236: set twins - only the third wheel reads them, the mains keep theirs');
+  check(GP.THIRD_WHEEL_KEYS.every(k => !('s2_' + k in P0)), 'WS-236: no twin in the defaults (absent = follows the mains)');
+  const rows = GP.THIRD_WHEEL_ROWS;
+  check(rows.length === GP.THIRD_WHEEL_KEYS.length && rows.every(r => /^s2_wh/.test(r[0]) && r[r.length - 1].follow && r[r.length - 1].when),
+        'WS-236: one twin row per key, each a "follows" row with its own when');
+  const PARTS = require(path.join(__dirname, '_cage_parts.js'));
+  const third = PARTS.partByKey.third, wheels = PARTS.partByKey.wheels;
+  const keysOf = p => p ? [].concat(...p.groups.map(g => g[1])) : [];
+  check(third && ['s2R', 'skiT', 'gearFoldNose', 'gearShortNose'].concat(rows.map(r => r[0])).every(k => keysOf(third).includes(k)) &&
+        !keysOf(wheels).includes('s2R'), 'WS-236: the third wheel\'s section holds its diameter, its own wheel rows, its ski, its fold, its short leg', third ? '' : 'no parts table');
+}
+
+// WS-240 (the user via A0 + * Planes, 7 Dec): THE BRAKE CONTROL AND THE BRAKE LINE beside the brakes' hold - absent at toe
+// brakes on hydraulic lines (no key in the defaults, no saved build moves), shown only once a brake is chosen, filed in
+// the wheels' rim group next to brkHold, each with its design tile (the tile writes its own row only)
+{
+  const R = k => GP.WHEEL_ROWS.find(r => r[0] === k), opt = r => r && r[r.length - 1];
+  const ctl = R('brkCtl'), line = R('brkLine');
+  // A0 (7 Dec: no control on master doing nothing): without the brake model (master's GEN_BRAKES, no .ctl) neither row,
+  // nor the torque note, is offered; with it (* Planes' WS-240 core) they are - the rest of the block runs with the model
+  delete win.GEN_BRAKES;
+  check(ctl && line && !GP.brakeModel() && [ctl, line].every(r => !r[r.length - 1].when({ brkHold: 2 })) && R('brkHold')[R('brkHold').length - 1].note({ brkHold: 2 }) === '',
+        'WS-240: no brake model (master today) - the control and line rows and the torque note are hidden');
+  win.GEN_BRAKES = { sailplane: { ctl: 'hand' } };
+  check(ctl && line && ctl[2] === 0 && ctl[3] === 2 && line[2] === 0 && line[3] === 1 && ctl[5].length === 3 && line[5].length === 2,
+        'WS-240: brkCtl (toe / heel / hand lever) and brkLine (hydraulic / cable) are gear-page rows');
+  check(!('brkCtl' in P0) && !('brkLine' in P0) && opt(line).absent === 0 && typeof opt(ctl).follow === 'function' && opt(ctl).absent == null,
+        'WS-240: both ABSENT - no key in the defaults; the line hydraulic, the control FOLLOWS the brakes chosen');
+  check([0, 1, 2, 3, 4].map(h => GP.brakeCtlOf({ brkHold: h })).join() === '0,1,0,0,2' && GP.brakeCtlOf({ brkHold: 1, brkCtl: 2 }) === 2,
+        'WS-240: the control a brake comes with - drums heel, discs toe, the sailplane drum the hand lever; a set row wins');
+  check([ctl, line].every(r => !opt(r).when({ brkHold: 0 }) && opt(r).when({ brkHold: 2 })) && !opt(ctl).when({ brkHold: 4 }) && opt(line).when({ brkHold: 4 }),
+        'WS-240: both shown only once a brake is chosen; no control row on the sailplane drum (its airbrake handle)');
+  const hn = opt(R('brkHold')).note;
+  check(typeof hn === 'function' && hn({ brkHold: 0 }) === '' && /estimated/.test(hn({ brkHold: 2 })) && /locks the wheel/.test(hn({ brkHold: 2 })) &&
+        GP.BRAKE_TEXT.slice(1).every(t => /estimated/.test(t)),
+        'WS-240: the brakes row says its torque is estimated (A0: unsourced = inferred) and that a brake past the grip locks the wheel');
+  const PARTS = require(path.join(__dirname, '_cage_parts.js'));
+  const rim = (PARTS.partByKey.wheels.groups.find(g => g[0] === 'rim') || [0, []])[1];
+  check(rim.indexOf('brkCtl') === rim.indexOf('brkHold') + 1 && rim.indexOf('brkLine') === rim.indexOf('brkHold') + 2,
+        'WS-240: filed beside brkHold in the wheels\' rim group', JSON.stringify(rim));
+  const DSRC = fs.readFileSync(path.join(__dirname, '_cage_design.js'), 'utf8');
+  const tw = k => new RegExp("twin: \\['" + k + "'\\], when: P => !!\\(W\\.GEAR_PAGE && W\\.GEAR_PAGE\\.brakeModel\\(\\)\\) && \\+P\\.brkHold > 0");
+  check(/key: 'brakeCtlT'/.test(DSRC) && tw('brkCtl').test(DSRC) && /key: 'brakeLineT'/.test(DSRC) && tw('brkLine').test(DSRC) &&
+        /writes: \{ cage: \{ brkCtl: i \} \}/.test(DSRC) && /writes: \{ cage: \{ brkLine: i \} \}/.test(DSRC),
+        'WS-240: the design tiles brakeCtlT / brakeLineT - their own row each, shown once a brake is chosen');
+}
 
 // build ONE leg of a named family at a station, with its wheel on it
 function buildLeg(legKind, opt) {

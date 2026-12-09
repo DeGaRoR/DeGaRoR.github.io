@@ -11,6 +11,9 @@
 //   4 GOOD AFTER A RETRY: shown (the uniform back to its layer, the diameter restored), logged
 //   5 NO READ-BACK (an old context) or a failed one: shown, as before (nothing says the sheet is bad)
 //   6 RETRY OFF (window.FLYDIY_BAKE_RETRY = false): a bad sheet is not retried and STAYS hidden
+//   8 THE PER-SERIES FLOOR (A0 8 Dec: the user's layers 33 / 57, birch Birch2_21 / snag and pine_lampi / snag, read EMPTY at
+//     0.46 % on all 5 tries - thin, not failed): a snag or dead_* sheet at 0.46 % / mean 49.6 is SHOWN; the same check on a live
+//     series (stand) still reads EMPTY; a forced EMPTY (0 %) and a BLACK one (mean < 8) on a snag sheet are still held
 //   7 WIRED: render_world.js makes IMPA.H from IMP_HOLD, holds every copied layer till its verdict (the sheet bake, both the
 //     stub and the real copy), routes the read-back's verdict (and a failed read-back) through it, gives the one-layer materials
 //     the layer's shared uniform (no `uLayer = { value: atlas.layer }` left), writes IMPA.set's diameter through it, and keeps a
@@ -75,6 +78,17 @@ try {
   // 6
   { const R = rig(false), L = 6; R.H.pending(L); const v = R.H.verdict(L, EMPTY, 0, () => {});
     ok(v === 'hidden' && R.H.held(L) && R.q.length === 0, '6 retry off (FLYDIY_BAKE_RETRY = false): no retry, the layer STAYS hidden', 'verdict ' + v); }
+  // 8
+  { const TH = { cover: 0.0046, mean: 49.6 }, snag = { key: 'birch|Birch2_21', series: 'snag' }, lampi = { key: 'pine_lampi.glb|bark04_0', series: 'snag' },
+      dead = { key: 'dead_deciduous|DeciduousDead2_28', series: 'rungs' }, live = { key: 'birch|Birch2_21', series: 'stand' };
+    const judge = (tag, c) => { const R = rig(), L = 9; R.H.pending(L); R.set(L, 7); const v = R.H.verdict(L, Object.assign({}, c, { floor: R.H.floorOf(tag) }), 0, () => {}); return v + (R.H.held(L) ? ' held' : ' shown'); };
+    const got = { snag: judge(snag, TH), lampi: judge(lampi, TH), dead: judge(dead, TH), live: judge(live, TH), none: judge(null, TH),
+      snagEmpty: judge(snag, EMPTY), snagBlack: judge(snag, { cover: 0.01, mean: 3 }), deadEmpty: judge(dead, { cover: 0.0005, mean: 40 }) };
+    ok(got.snag === 'shown shown' && got.lampi === 'shown shown' && got.dead === 'shown shown' && got.live === 'retry held' && got.none === 'retry held' &&
+       got.snagEmpty === 'retry held' && got.snagBlack === 'retry held' && got.deadEmpty === 'retry held' &&
+       IMP_HOLD.floorOf(snag) === 0.001 && IMP_HOLD.floorOf(live) === 0.005 && IMP_HOLD.bad({ cover: 0.0046, mean: 49.6 }),
+      '8 the per-series floor: a thin snag / dead_* sheet (0.46 %, as the user read layers 33 / 57) is shown; a live series at 0.46 %, a 0 % snag, a black snag (mean < 8) and a dead_* under 0.1 % stay held',
+      JSON.stringify(got)); }
   // 7
   const RW = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'render_world.js'), 'utf8');
   const BJ = fs.readFileSync(path.join(ROOT, 'tools', 'build.js'), 'utf8');
@@ -87,6 +101,7 @@ try {
     ['the bake holds BOTH copies (stub and real) till the verdict', (bake.match(/holdOrJudge\(layer\)/g) || []).length === 2],
     ['the read-back verdict goes through IMPA.H (a failed one too)', /if \(atlas\.layer >= 0\) judge\(atlas\.layer\)/.test(bake) && /IMPA\.H\.verdict\(l, verdict, tries \|\| 0,/.test(bake) && /shout\(null\)/.test(bake) && /IMPA\.H\.pending\(l\)/.test(bake)],
     ['the one-layer materials read the layer\'s shared uniform', (RW.match(/uLayer = atlas\.layer >= 0 \? IMPA\.H\.layerU\(atlas\.layer\)/g) || []).length === 2 && !/uLayer = \{ value: atlas\.layer \}/.test(RW)],
+    ['the bake writes the per-series floor on its check and judges it through IMPA.H', /const shout = c => \{ if \(c\) c\.floor = IMPA\.H\.floorOf\(tag\);/.test(bake) && /if \(c && IMPA\.H\.bad\(c\)\)/.test(bake) && !/c\.cover < 0\.005/.test(RW)],
     ['IMPA.set writes the diameter through the hold', /d\[o \+ 1\] = IMPA\.H\.diamOf\(layer, diam\)/.test(RW)],
     ['no held sheet in a stand card', /if \(!a \|\| IMPA\.H\.held\(a\.layer\)\) return null/.test(comp)],
     ['no held sheet on the hangar\'s wall', /IMPA\.H\.held\(a\.layer\)\) continue/.test(side)],

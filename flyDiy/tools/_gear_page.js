@@ -190,6 +190,19 @@ const vTipOf = P => {
   return { mode, R: 0.5 * cl(P.vtD, 0.06, 0.50, 0.20), wide: cl(P.vtWide, 0, 1.5, 0), fork: cl(P.vtFork, 0, 0.40, 0.03),
            castor: !Math.round(+P.vtCastor || 0) };
 };
+// WS-240: the brakes' own words (* Planes, 7 Dec - every torque INFERRED until a maker's rating is sourced) and the control
+// a brake comes with (drums: heel, discs: toe, the sailplane drum: the hand lever on the airbrake handle)
+const BRAKE_TEXT = [null, 'about 120 N·m a wheel at the hub (estimated); cable or heel-operated drums, the J-3 / D.112 era',
+  'about 250 N·m a wheel (estimated, Cleveland 30-9 class)', 'about 650 N·m a wheel (estimated, Beringer / Grove class)',
+  'about 80 N·m (estimated, Tost class); pulled by the airbrake handle, both wheels together'];
+const BRAKE_CTL_OF_HOLD = [0, 1, 0, 0, 2];
+// A0 (7 Dec: "no control may sit on master doing nothing"): the two rows, their tiles and these texts show only once the
+// physics carries the brake model (* Planes' WS-240 join + core: GEN_BRAKES gives each brake its control, sailplane.ctl);
+// before that the core reads neither row, so neither is offered
+const brakeModel = () => { let B = null; try { B = typeof GEN_BRAKES !== "undefined" ? GEN_BRAKES : null; } catch (e) {}
+  if (!B && typeof window !== "undefined") B = window.GEN_BRAKES || null;
+  return !!(B && B.sailplane && B.sailplane.ctl); };
+const brakeCtlOf = P => (P.brkCtl != null ? Math.round(+P.brkCtl) : BRAKE_CTL_OF_HOLD[Math.round(+P.brkHold || 0)] || 0);
 const WHEEL_ROWS = [
   ['whProfile', 'carcass', 0, 4, 1, ['standard', 'tundra balloon', 'slim', 'bicycle (light)', 'military lug (1940s)']],
   // G3852: the 'tread' row (ribbed / smooth / blocked) is gone - each carcass draws its own; whTread stays in DEF
@@ -205,7 +218,20 @@ const WHEEL_ROWS = [
   ['whCap', 'hub cap', 0, 2, 1, ['none', 'domed', 'flat'], notCycle],
   ['whValve', 'valve stem', 0, 1, 1, notCycle],
   ['whBrake', 'brake type', 0, 2, 1, ['disc', 'drum', 'car drum (inside the rim)'], notCycle],
-  ['brkHold', 'brakes (hold, mass)', 0, 4, 1, ['as it was', 'heel drums', 'single-caliper discs', 'double-caliper discs', 'sailplane wheel drum']],
+  ['brkHold', 'brakes (hold, mass)', 0, 4, 1, ['as it was', 'heel drums', 'single-caliper discs', 'double-caliper discs', 'sailplane wheel drum'],
+    // WS-240 (* Planes' texts, 7 Dec; A0's rule: a torque not sourced from a maker says it is estimated)
+    { note: P => { const i = Math.round(+P.brkHold || 0); return i && brakeModel() ? BRAKE_TEXT[i] + ' - torque ratings estimated; a bigger wheel holds less per N·m of brake. ' +
+        'A brake that asks more than the tyre’s grip locks the wheel: it slides and stops steering' : ''; } }],
+  // WS-240 (the user via A0 + * Planes, 7 Dec: a pro brake model, a model per option): HOW the brakes are worked and WHAT
+  // carries the force - shown once a brake is chosen (brkHold > 0), absent = toe brakes on hydraulic lines (no key, no saved
+  // build moves). The join (* Planes, WS-240) writes spec.gear.brakeCtl ('heel' | 'hand') and spec.gear.brakeLine ('cable')
+  // (absent, the control FOLLOWS the brakes chosen - drums are heel brakes, discs toe brakes - a display only, no key
+  // written; the sailplane drum is on the airbrake handle whatever this says (GEN_BRAKES.sailplane.ctl), so no row there)
+  ['brkCtl', 'brake control', 0, 2, 1, ['toe brakes (each main on its own)', 'heel brakes (each main on its own)', 'hand lever (both together, no differential)'],
+    { when: P => brakeModel() && +P.brkHold > 0 && Math.round(+P.brkHold) !== 4, follow: () => brakeCtlOf((window.CAGE_UI && window.CAGE_UI.P) || {}),
+      followTitle: 'follows the brakes chosen (drums: heel brakes, discs: toe brakes) - untick to choose' }],
+  ['brkLine', 'brake line', 0, 1, 1, ['hydraulic', 'cable / mechanical (0.7 of the torque, a dead band, slower)'],
+    { when: P => brakeModel() && +P.brkHold > 0, absent: 0 }],
   // CAR-3 (WHEEL-TEX): the tyres' and rims' own PBR maps - the tread, the sidewall's lettering, the wear and the dirt
   // (absent = the plain materials); the pattern (auto: a car all-season, an aeroplane ribbed) and the dirt. Not on the
   // bicycle wheel (wheelCycle draws its own)
@@ -280,6 +306,29 @@ const WHEEL_ROWS = [
   ['extDoorTop', 'rear doors: top edge up (m)', -0.2, 0.2, 0.005, { when: P => +P.extRelief === 4 }],
   ['extDoorOut', 'rear doors: outline outward (m)', -0.2, 0.2, 0.005, { when: P => +P.extRelief === 4 }],
 ];
+// WS-236 (the user 6 Dec: "Third wheel diameter should be in third wheel section, and maybe other parameters relative to
+// third wheel, including the type and the wheel geometry options"): THE THIRD WHEEL'S OWN WHEEL. Each shared wheel row
+// above that shapes a wheel gets a twin `s2_<key>` for row 2 (the tail or nose wheel). ABSENT = it FOLLOWS the mains'
+// row (a "follows" box, ticked), so a build that never set one is drawn and flown exactly as before; unticked it is the
+// third wheel's own. gearLegP lays them over station 2's view (absent: the mains' key reads through). The look of the
+// tyres (whTex, the tread pattern, the dirt) and the brake system (brkHold) stay one row for every wheel.
+const THIRD_WHEEL_KEYS = ['whProfile', 'whSlick', 'whBulge', 'whRibs', 'whRim', 'whRimD', 'whWide', 'whBolts', 'whCap', 'whValve', 'whBrake'];
+// what a shared row reads as when its own key is absent (the generator's own defaults, _gear_gen.js wheel())
+const WHEEL_ABSENT = { whProfile: 0, whSlick: 0, whBulge: 1, whRibs: 3, whRim: 0, whRimD: 0, whWide: 0, whBolts: 6, whCap: 1, whValve: 1, whBrake: 0 };
+const thirdOwn = (P, k) => (P && P['s2_' + k] != null ? P['s2_' + k] : P ? P[k] : null);
+const thirdNotCycle = P => Math.round(+thirdOwn(P, 'whProfile') || 0) !== 3;
+const THIRD_WHEEL_ROWS = WHEEL_ROWS.filter(r => THIRD_WHEEL_KEYS.indexOf(r[0]) >= 0).map(r => {
+  const k = r[0], names = Array.isArray(r[5]) ? r[5] : null, o0 = (names ? r[6] : r[5]) || {};
+  const when = k === 'whProfile' ? (P => +P.s2On > 0)
+    : k === 'whSlick' ? (P => +P.s2On > 0 && Math.round(+thirdOwn(P, 'whProfile') || 0) === 1)
+    : o0.when ? (P => +P.s2On > 0 && thirdNotCycle(P)) : (P => +P.s2On > 0);
+  const opts = { when, follow: () => { const P = window.CAGE_UI && window.CAGE_UI.P; const v = P ? P[k] : null; return v != null ? +v : WHEEL_ABSENT[k]; },
+                 followTitle: 'follows the main wheels’ row - untick to give the third wheel its own' };
+  const row = ['s2_' + k, r[1], r[2], r[3], r[4]];
+  if (names) row.push(names);
+  row.push(opts);
+  return row;
+});
 
 const PRESETS = {
   // stations sited on the REAL fuselage and tuned here until the CG
@@ -318,6 +367,8 @@ const gearDefaults = () => JSON.parse(JSON.stringify(DEF));
 const gearLegP = (P, i) => {
   const o = Object.create(P);
   for (const k of LEG_KEYS) o[k] = P['s' + i + '_' + k];
+  // WS-236: the third wheel's own wheel rows, where set (absent: the mains' row reads through the overlay)
+  if (i === 2) for (const k of THIRD_WHEEL_KEYS) { const v = P['s2_' + k]; if (v != null) o[k] = v; }
   return o;
 };
 
@@ -359,6 +410,7 @@ const gearStations = P => {
   return out;
 };
 
-window.GEAR_PAGE = { DEF, LEG_ROWS, LEG_KEYS, LEGS, STEERS, TW_STEERS, WHEEL_ROWS,
+window.GEAR_PAGE = { DEF, LEG_ROWS, LEG_KEYS, LEGS, STEERS, TW_STEERS, WHEEL_ROWS, THIRD_WHEEL_ROWS, THIRD_WHEEL_KEYS,
+                     BRAKE_TEXT, BRAKE_CTL_OF_HOLD, brakeCtlOf, brakeModel,
                      PRESETS, gearDefaults, gearLegP, gearStations, vDownOf, vTipOf };
 })();

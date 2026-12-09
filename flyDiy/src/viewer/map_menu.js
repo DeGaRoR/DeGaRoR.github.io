@@ -165,7 +165,9 @@
     const e = doc.fleet[n];
     if (!e) return { kind: 'none', aero: null, hangar: null };
     if (e.kind === 'route') return { kind: 'route', hangar: null, aero: e.aero || null, a: e.a || null, b: e.b || null };   // (G3260: on a route)
-    if (e.hangar && doc.sheds && doc.sheds[e.hangar]) return { kind: 'in', hangar: e.hangar, aero: doc.sheds[e.hangar].base };
+    // WS-232: + hw, the hangar's words (71_player_bases.js playerHangarWord: 'the medium hangar at Jolene AFB 13/31') - its id is no word
+    if (e.hangar && doc.sheds && doc.sheds[e.hangar]) return { kind: 'in', hangar: e.hangar, aero: doc.sheds[e.hangar].base,
+      hw: typeof playerHangarWord === 'function' ? playerHangarWord(doc, e.hangar) : null };
     const aero = e.aero || null, held = aero && doc.sheds && Object.keys(doc.sheds).some(k => doc.sheds[k] && doc.sheds[k].base === aero);
     return { kind: held ? 'out' : 'away', hangar: null, aero };
   }
@@ -174,7 +176,8 @@
   const stageOf = (M, c) => Math.max(0, Math.min((c.stages.length || 1) - 1, M.career.stage[c.id] | 0));
   const subsNow = (M, c) => ((c.stages[stageOf(M, c)] || {}).subs) || [];
   const subsAll = c => c.stages.reduce((a, s) => a.concat(s.subs), []);
-  const aeroName = (M, id) => (M.aeros[id] && M.aeros[id].name) || id || '';
+  // (WS-232: an aerodrome the baked map does not carry - the user's own strip - reads the table's or its id, never nothing)
+  const aeroName = (M, id) => (M.aeros[id] && M.aeros[id].name) || (id && typeof placeWord === 'function' ? placeWord(id) : id) || '';
   // the contract's TYPE: build; survey (it flies over something); passengers (someone aboard); cargo (everything else)
   function typeOf(c) {
     if (c.kind === 'build') return 'build';
@@ -348,7 +351,7 @@
   }
   // the list's rows, in its order (every section's, folded or not)
   const rowsOf = (M, st) => contractView(M, st).rows;
-  const placeName = (M, pid) => ((M.places.find(p => p.id === pid) || {}).name) || pid || '';
+  const placeName = (M, pid) => ((M.places.find(p => p.id === pid) || {}).name) || (pid && typeof placeWord === 'function' ? placeWord(pid) : pid) || '';   // (WS-232)
   // (G2665 NIGHT-OPS) THE JOB LINE'S TIME OF DAY: the window ("after dusk · opens 22:29", "arrive 00:00-01:00"), and at
   // night each runway lit or unlit and the moon at the window's hour ("full moon, up" / "half moon, down" / "no moon") -
   // the facts only: an unlit strip at night is the player's call, never a ✗
@@ -525,7 +528,7 @@
   function whereWord(M, w) {
     if (!w || w.kind === 'none') return 'nowhere yet';
     if (w.kind === 'route') return 'flying the route ' + aeroName(M, w.a) + ' – ' + aeroName(M, w.b) + ' (end it in Storage)';
-    if (w.kind === 'in') return 'in the ' + w.hangar + ' hangar' + (w.aero && w.aero !== w.hangar ? ' at ' + aeroName(M, w.aero) : '');
+    if (w.kind === 'in') return 'in ' + (w.hw || 'the hangar at ' + aeroName(M, w.aero));   // (WS-232: was 'in the HOME hangar', 'in the w1 hangar at ...')
     return (w.kind === 'out' ? 'tied down at ' : 'away at ') + aeroName(M, w.aero);
   }
   const fleetRows = (M, st) => M.fleet.filter(f => !st.at || placeOfAero(M, f.where && f.where.aero) === st.at);
