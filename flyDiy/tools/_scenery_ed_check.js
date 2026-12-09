@@ -955,9 +955,14 @@ if (plots.length) {
   try { ed.cmd('point', { x: 6000, z: 6700 }); ed.cmd('point', { x: 6300, z: 6700 }); } catch (e) {}
   const n2 = ed.record().layers.runways.length;
   check(n1 === n0 + 1 && n2 === n1, '21 a strip drawn hands the tool back: two more clicks add no second strip (' + n0 + ' -> ' + n1 + ' -> ' + n2 + ')');
-  const FXr = PG.unwrap(fs.readFileSync(path.join(TOOLS, 'fixtures', 'island_jolene.json'), 'utf8')).rec.layers.runways, near = [];
-  for (let i = 0; i < FXr.length; i++) for (let j = i + 1; j < FXr.length; j++) if (Math.hypot(FXr[i].c[0] - FXr[j].c[0], FXr[i].c[1] - FXr[j].c[1]) < 50) near.push(FXr[i].id + '/' + FXr[j].id);
-  check(!near.length, '21 no two shipped strips stand within 50 m of each other', near.join(' '));
+  const FXr = PG.unwrap(fs.readFileSync(path.join(TOOLS, 'fixtures', 'island_jolene.json'), 'utf8')).rec.layers.runways;
+  // (AFB39, 10 Dec: ONE pair is side by side on purpose - Pacific Airfield's asphalt w20 and its gravel w21, the user's Jolene AFB (39) save:
+  //  parallel, 45 m centre to centre, their edges 1 m apart. Named by its two ids; every other pair keeps the 50 m, w20 and w21 too)
+  const PAIR = 'w20/w21', nearOf = L => { const o = []; for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) if (Math.hypot(L[i].c[0] - L[j].c[0], L[i].c[1] - L[j].c[1]) < 50) o.push([L[i].id, L[j].id].sort().join('/')); return o.filter(p => p !== PAIR); };
+  const near = nearOf(FXr), w20 = FXr.find(r => r.id === 'w20');
+  check(!near.length, '21 no two shipped strips stand within 50 m of each other (' + PAIR + ' declared: side by side on purpose)', near.join(' '));
+  const third = w20 ? nearOf(FXr.concat([Object.assign({}, w20, { id: 'third', c: [w20.c[0] + 10, w20.c[1]] })])) : [];
+  check(third.includes('third/w20'), '21 (the control: a third strip placed on Pacific Airfield is refused)', third.join(' ') || 'nothing refused');
   ed.cmd('tool', { name: 'select' });
 }
 
