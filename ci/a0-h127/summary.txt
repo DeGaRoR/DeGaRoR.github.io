@@ -29,6 +29,10 @@ GATE COMMITHYGIENE: PASS
 === CMD 2026-12-09T21:03:33Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=GARAGEFIRST,BOOT ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh a0-h127
 GATE BOOT: PASS
 GATE GARAGEFIRST: PASS
+=== CMD 2026-12-09T21:03:35Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=BOOTLIFT,UISMOKE ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh a0-h127
+GATE UISMOKE: PASS
+  FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
+GATE BOOTLIFT: FAIL (1)
 
 # parsed table (ID STATUS | first failing line)
 PREMISES PASS
@@ -41,6 +45,8 @@ FRAMECOST FAIL (14) | FAIL cub stand/world.terrainH rose 137.5 -> 140.5 (toleran
 COMMITHYGIENE PASS
 BOOT PASS
 GARAGEFIRST PASS
+UISMOKE PASS
+BOOTLIFT FAIL (1) | FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
 BATTERY: PASS
 === CMD exit=0 2026-12-09T20:54:46Z
 BATTERY: FAIL — never deliver red.
@@ -48,3 +54,5 @@ BATTERY: FAIL — never deliver red.
 BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-09T21:03:33Z
 BATTERY: PASS
+=== CMD exit=0 2026-12-09T21:03:35Z
+BATTERY: FAIL — never deliver red.
