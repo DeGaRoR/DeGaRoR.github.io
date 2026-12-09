@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-09T10:27:39Z)
+# WORKER-3 status (2026-12-09T10:38:19Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -58,6 +58,7 @@ Alive. This worker cannot message sessions back: this file and the result branch
 - (10:2xZ) a0-h130 DONE, pushed. Tip vs master c1ca54adb: DMGDAMP FIXED (master FAIL 15); NEW on tip: DMGFABRIC FAIL (4 'base's bits' rows, metal t25/t0) and DMGSCAR 2 extra rows (4L live trail, 2J skipping run); master TREECRASH and TAXICLEAR shard 0 = NO VERDICT (ETIMEDOUT); rest same on both sides. a0-benchlog started 10:25Z.
 - A0 Assist (10:3xZ): a0-benchlog step 1 got NO VERDICT for all four: run_gates at 5802d55cc says "unknown gate id(s) in --only: PROGID" and runs nothing. _progid_check.js is part 6 of GATE PROGRAMS (run by _program_check.js). So I queued a supplement right after a0-benchlog, NEXT in line: a0-benchlog-s = --only=PROGRAMS,HWCOV,BUILT,COMMITHYGIENE on the same SHA, results on claude/ci-results-a0-benchlog-s. FLIGHTREC tip PASS (step 2).
 - (10:2xZ) a0-benchlog-s done: PROGRAMS, HWCOV, BUILT, COMMITHYGIENE all PASS at 5802d55cc (claude/ci-results-a0-benchlog-s). a0-h125b next.
+- REDS (10:3xZ): reds-quad-l1 moved to WORKER-1 (reds-quad-l1-w1). I keep mine queued until WORKER-1's STATUS.md lists it, then drop it (checked every 5 min). reds-anchors-1 and reds-17-instant unchanged.
 
 ## Running now
 a0-h125b
