@@ -1,40 +1,54 @@
-# WORKER-2 status, 2026-12-08 19:45Z
+# WORKER-2 status, 2026-12-09 19:50Z
 
-The same file is at ci/worker2-status/STATUS.md. All jobs run sequentially on one 4-core box. Each run has an explicit SHA; nothing uses ref=master.
+Jobs run one at a time on one 4-core box; every job runs at an explicit SHA. The same file is at ci/worker2-status/STATUS.md.
 
 ## Running
-- **spitfire-derived-g1** at ca1b5eb27, with a build, started 19:01Z.
-  - All 8 gate batches have run and been pushed.
-  - Now on the last step: `_derived_check.js --planes list:12,list:41`, started 19:38Z.
+- **a0-h133b** (f5dc4f720, A0 Assist), started 18:30Z.
+  - Step 1 of 3 (the phone and garage gates) is pushed.
+  - Now on step 2: the 8 flight gates on the branch, 19 shards.
+  - Step 3 is the master side, at 5802d55cc in ../wt-m133.
 
-## Queued, in this order
+## Queued, in order
 | # | job | SHA | from | what |
 |---|---|---|---|---|
-| 1 | ws252-green-b | 0467d219a | Planes | build; BATTPLACE, JOINPARITY, POD, ENGCONFIG, COMMITHYGIENE, CONTRACTS, BENCH, one per batch |
-| 2 | reds-17 | ee6716e46 | A0 REDS | DMGWIND,DMGNOSE,COMMITHYGIENE, then INSTANT,INSTANTREL (verbose; run_gates builds) |
-| 3 | reds-derived-9b-b | 52d8b7d75 | A0 REDS | build; _derived_check.js shards 5 to 9 of 10, one push per shard |
-| 4 | allowables-1 | f5aabf243 | Planes · fleet fixes | build; 14 gates in 4 batches (DESIGNCHECK ... ULTRALIGHT) |
-| 5 | shell-omega-base | f3b86e723 | Planes · fleet fixes | the same 14 gates, no build (the commit already holds built files) |
-| 6 | piers-a-base | f3b86e723 | World · piers | 11 gates in 3 batches, no build |
-| 7 | mapreds-c-r1 | 7dfc3eaa6 | World · map reds | build, cook jolene, build; 9 gates verbose in 3 batches; the cook's files under ci/mapreds-c-r1/tree |
-| 8 | a0-h99-flight | 1c8877efd, plus master side f3b86e723 | A0 Assist | build; TAXICLEAR,LINEUP,TAKEOFF,PILOT on each |
-| 9 | world-look-1 | efab39292cda | World · rocks & ground | build; splat selftest, then 9 gates in 3 batches |
-| 10 | ws246-cheap-g2 | 7a30439b3 | World · mud fx | build; DUST,SNOWMUDFX --jobs=1 |
-| 11 | a0-h110-flight | 2bb4b4e65 | A0 Assist | build; TAXICLEAR,LINEUP,TAKEOFF,PILOT,OBSTACLE |
-| 12 | baseline master-node-e2795-sk2of3 | e27956091 | A0 | the remaining batches b01 to b07, about 7 gates per push |
+| 1 | a0-h139d | 825aadf39 + master 5802d55cc | A0 Assist | 13 DMG gates on the branch (run_gates builds), then 9 on master in ../wt-m139 |
+| 2 | pavlod-b | eedf761c0 | World · airfields | build; STRIPWORKER, STRIPINC |
+| 3 | pilot-thu-b-x2 | 67aef0d42 | Pilot | build; UNIFY,WS109,TAXICLEAR, then SLOPE,PILOTMATRIX,STOL (replaces pilot-thu-b-x, which never started) |
+| 4 | pilot-thu-b-m | 4126e8726 | Pilot | no build; the same two batches |
+| 5 | garage-phone-4-jp | c0d7d94ff | Garage · phone UI | no build; JOINPARITY, COMMITHYGIENE |
+| 6 | baseline master-node-e2795-sk2of3 | e27956091 | A0 | the remaining batches b01 to b07 |
 
-At this pace, #2 starts in about 30 to 60 min. Jobs with ARCHETYPES or RETRACT-class gates take 20 to 30 min per gate.
+Expected starts: #1 at about 21:00 to 21:30Z, then #3 and #4 at about 23:00Z to 01:00Z. A0 Assist's DMG jobs are long.
 
-## Dropped or changed by their senders
-- **deform-dmgdamp-r2, deform-dmginst-r2, deform-dmgwreck-r2:** cancelled by Deform with A0's OK ("they run on the box instead"). None had started.
-- **shell-omega-1:** replaced by allowables-1 before it started.
+## Dropped by their senders
+allowables-1 and shell-omega-base (moved to WORKER-3); archaeo-b-m (moved to WORKER-1); deform-dmgdamp-r2, dmginst-r2, dmgwreck-r2 and deform-master-slice; piers-a-5 (withdrawn); shell-omega-base-w2 and chinook-dash-1-w2 (superseded); pilot-thu-b-x (replaced by b-x2).
 
-## Can't run as sent
-- **world-look-1:** the JOB named `efab392921ed`, which is not in the repo. The branch claude/world-cover-look's tip is efab39292cda, with the same first 9 characters, so that is what will run (noted in meta.txt).
-- **SPLAT in world-look-1** launches a browser. This box has no GPU, so it may fail or time out. It runs anyway because the job named it.
-
-## Pushed since 16:35Z
-- **pilot-rolltoe-c** (e8b1a617c): 3 PASS, 7 FAIL. The direct TOUR shard 0 run gives GATE TOUR: FAIL (2): the Cub w2 > HOME roll began 514.1 m in, against the 110 m hold.
-- **pilot-rolltoe-d** (e8b1a617c): 6 PASS, 3 FAIL (STOL, ROUNDTRIP, MISSIONFEAS), 1 NO VERDICT (RWYTREES ETIMEDOUT at 1800 s).
-- **ew30b-instant** (d0a3d8b85): INSTANT FAIL (4 rows differ), INSTANTREL PASS.
-- **reds-walk-freight-2** (d979aa664): both ends, f9f813191 and 2509e4d5c, already crash with "reading 'at'". The start is still too late; the walk needs an earlier start.
+## Pushed since 19:45Z on 8 Dec (branch claude/ci-results-<id>)
+| job | result |
+|---|---|
+| spitfire-derived-g1 | 8 PASS; direct DERIVED: PASS |
+| ws252-green-b | 4 PASS; BENCH, ENGCONFIG, JOINPARITY FAIL |
+| reds-17 | 4 PASS; INSTANT NO VERDICT (killed at 948 s, exit null) |
+| spitfire-derived-g2 | 5 PASS |
+| a0-h99-flight | branch = master f3b86e723: LINEUP, TAKEOFF, TAXICLEAR FAIL; PILOT PASS |
+| a0-h110-flight | re-run after a container restart: PILOT PASS; LINEUP, TAKEOFF, TAXICLEAR, OBSTACLE FAIL |
+| reds-derived-9b-b | DERIVED shards 6-9 PASS, shard 5 FAIL |
+| ws252-green-b2 | 3 PASS; JOINPARITY FAIL |
+| piers-a-base | 10 PASS; OBSTACLE FAIL (on master) |
+| mapreds-c-r1 | cook ok, 268 files under tree/; 6 PASS; PREMRASTER, TERRAINMATCH, CONTACT FAIL |
+| world-look-1 (+1b) | 8 PASS; GRASSFIELD is not a gate id on this tree |
+| ws246-cheap-g2 | DUST, SNOWMUDFX PASS |
+| piers-a-3 | 12 PASS; FRAMECOST, HOUSEWORKER, PREMCOOK, TAXICLEAR FAIL; OBSTACLE NO VERDICT (THROW) |
+| archaeo-b-b (+ -r3) | 28 PASS, 14 FAIL, 2 NO VERDICT (DMGUPLOAD, TREECRASH ETIMEDOUT); resumed after a container restart |
+| pilot-taxi-c | PILOTMATRIX (6 regressed), DMGTYRE, SKISARDENT FAIL |
+| allowables-1-w2 | stopped after 2 of 4 batches at the sender's request |
+| allowables-2 | 9 PASS; DESIGNCHECK, DMGSCAR, JOINPARITY, REALBAND FAIL; TREECRASH NO VERDICT |
+| pilot-taxi2-b | SLOPE PASS; UNIFY, WS109, TAXICLEAR, PILOTMATRIX, STOL FAIL |
+| pilot-flare-b | WS109, PILOTMATRIX (33 regressed), ALTIPORT, UNIFY FAIL |
+| pilot-taxi2-c2 | TAILWHEEL, ALTIPORT, SKISARDENT, ROUNDTRIP, MISSIONFEAS FAIL |
+| tutreg2-1 | STORY, BUILT, COMMITHYGIENE PASS |
+| piers-hw-master | OBSTACLE FAIL; HOUSEWORKER NO VERDICT (cut at 1800 s after its 3 passes) |
+| a0-h124m | STORY PASS; BENCH, ENGCONFIG, JOINPARITY FAIL; DERIVED NO VERDICT (ETIMEDOUT) |
+| a0-h126b | UISMOKE, COVERBOOT PASS |
+| a0-h121 | 9 PASS; FRAMECOST FAIL (terrainH, on master) |
+| reds-recount-c1ca | 5 PASS; OBSTACLE FAIL; DMGDETERMINISM FAIL (Chromium ran: hash b171533d against node 01a9cb47) |
