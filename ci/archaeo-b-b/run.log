@@ -102,3 +102,124 @@ wall            1392.9 s  (jobs 2)
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-09T03:25:57Z
+===== CMD 2/12 2026-12-09T03:26:00Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PILOTCANFLY,STRIPSURF,RADIALDIV,TAXICLEAR
+[run_gates] 0/7 jobs done · running RADIALDIV 30 s, TAXICLEAR/0 30 s
+[run_gates] 0/7 jobs done · running RADIALDIV 60 s, TAXICLEAR/0 60 s
+[run_gates] 0/7 jobs done · running RADIALDIV 90 s, TAXICLEAR/0 90 s
+[run_gates] 0/7 jobs done · running RADIALDIV 120 s, TAXICLEAR/0 120 s
+[run_gates] 0/7 jobs done · running RADIALDIV 150 s, TAXICLEAR/0 150 s
+[run_gates] 0/7 jobs done · running RADIALDIV 180 s, TAXICLEAR/0 180 s
+[run_gates] 0/7 jobs done · running RADIALDIV 210 s, TAXICLEAR/0 210 s
+[run_gates] 0/7 jobs done · running RADIALDIV 240 s, TAXICLEAR/0 240 s
+[run_gates] 0/7 jobs done · running RADIALDIV 270 s, TAXICLEAR/0 270 s
+[run_gates] 0/7 jobs done · running RADIALDIV 300 s, TAXICLEAR/0 300 s
+[run_gates] 0/7 jobs done · running RADIALDIV 330 s, TAXICLEAR/0 330 s
+[run_gates] 0/7 jobs done · running RADIALDIV 360 s, TAXICLEAR/0 360 s
+[run_gates] 0/7 jobs done · running RADIALDIV 390 s, TAXICLEAR/0 390 s
+[run_gates] 0/7 jobs done · running RADIALDIV 420 s, TAXICLEAR/0 420 s
+[run_gates] 0/7 jobs done · running RADIALDIV 450 s, TAXICLEAR/0 450 s
+[run_gates] 0/7 jobs done · running RADIALDIV 480 s, TAXICLEAR/0 480 s
+[run_gates] 0/7 jobs done · running RADIALDIV 510 s, TAXICLEAR/0 510 s
+[run_gates] 0/7 jobs done · running RADIALDIV 541 s, TAXICLEAR/0 541 s
+[run_gates] 0/7 jobs done · running RADIALDIV 571 s, TAXICLEAR/0 571 s
+[run_gates] 0/7 jobs done · running RADIALDIV 601 s, TAXICLEAR/0 601 s
+[run_gates] 0/7 jobs done · running RADIALDIV 631 s, TAXICLEAR/0 631 s
+[run_gates] 0/7 jobs done · running RADIALDIV 661 s, TAXICLEAR/0 661 s
+[run_gates] 0/7 jobs done · running RADIALDIV 691 s, TAXICLEAR/0 691 s
+[run_gates] 0/7 jobs done · running RADIALDIV 721 s, TAXICLEAR/0 721 s
+[run_gates] 0/7 jobs done · running RADIALDIV 751 s, TAXICLEAR/0 751 s
+[run_gates] 0/7 jobs done · running RADIALDIV 781 s, TAXICLEAR/0 781 s
+[run_gates] 0/7 jobs done · running RADIALDIV 811 s, TAXICLEAR/0 811 s
+[run_gates] 0/7 jobs done · running RADIALDIV 841 s, TAXICLEAR/0 841 s
+[run_gates] 0/7 jobs done · running RADIALDIV 871 s, TAXICLEAR/0 871 s
+[run_gates] 0/7 jobs done · running RADIALDIV 901 s, TAXICLEAR/0 901 s
+[run_gates] 0/7 jobs done · running RADIALDIV 931 s, TAXICLEAR/0 931 s
+[run_gates] 0/7 jobs done · running RADIALDIV 961 s, TAXICLEAR/0 961 s
+[run_gates] 0/7 jobs done · running RADIALDIV 991 s, TAXICLEAR/0 991 s
+[run_gates] 0/7 jobs done · running RADIALDIV 1021 s, TAXICLEAR/0 1021 s
+[run_gates] 0/7 jobs done · running RADIALDIV 1051 s, TAXICLEAR/0 1051 s
+[run_gates] 0/7 jobs done · running RADIALDIV 1081 s, TAXICLEAR/0 1081 s
+[run_gates] 1/7 jobs done · running RADIALDIV 1111 s, TAXICLEAR/1 9 s
+[run_gates] 1/7 jobs done · running RADIALDIV 1141 s, TAXICLEAR/1 39 s
+[run_gates] 2/7 jobs done · running RADIALDIV 1171 s, TAXICLEAR/2 6 s
+[run_gates] 2/7 jobs done · running RADIALDIV 1201 s, TAXICLEAR/2 36 s
+[run_gates] 3/7 jobs done · running TAXICLEAR/2 66 s, TAXICLEAR/3 14 s
+[run_gates] 3/7 jobs done · running TAXICLEAR/2 96 s, TAXICLEAR/3 44 s
+[run_gates] 5/7 jobs done · running TAXICLEAR/2 126 s, PILOTCANFLY 15 s
+=== PILOTCANFLY ===
+  roster:megan / c172w             -         -  land 216         -         -         -         -         -         -  land 216         -         -         -         -  land 216         -  land 216
+  (21.2 s)
+GATE PILOTCANFLY: PASS
+=== STRIPSURF ===
+(10.7 s)
+GATE STRIPSURF: PASS
+=== RADIALDIV ===
+FAIL mosquito: FLIGHT airborne inside 300 s
+  FAIL mosquito_1: FLIGHT airborne inside 300 s
+  FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
+GATE RADIALDIV: FAIL (3)
+(exit code 1)
+[run_gates] 6/7 jobs done · running TAXICLEAR/2 156 s
+[run_gates] 6/7 jobs done · running TAXICLEAR/2 186 s
+[run_gates] 6/7 jobs done · running TAXICLEAR/2 217 s
+[run_gates] 6/7 jobs done · running TAXICLEAR/2 247 s
+[run_gates] 6/7 jobs done · running TAXICLEAR/2 277 s
+[run_gates] 6/7 jobs done · running TAXICLEAR/2 307 s
+[run_gates] 6/7 jobs done · running TAXICLEAR/2 337 s
+[run_gates] 6/7 jobs done · running TAXICLEAR/2 367 s
+[run_gates] 6/7 jobs done · running TAXICLEAR/2 397 s
+=== TAXICLEAR ===
+--- shard 0/4 (1102.3 s) ---
+stock build     span 10.0 m: flown, nearest wing to a parked footprint 110.43 m (o1 at (-152.2, 618.4) in TAXI)
+  Cessna 172 (F-HCSN) span 11.0 m: flown, nearest wing to a parked footprint 109.87 m (o1 at (-152.2, 618.7) in TAXI)
+  Jolene: 444 stand / parked / route rows, Jumbo Mine Street's tightest 0.32 m over its need
+  KNOWN 9 Cessna 172 (F-HCSN) from the mill: tried, rejected on the roll - will not reach Vr: 1.44 m/s^2 needs 198 m more, 158 m left
+  Cessna 172 (F-HCSN) span 11.0 m from the mill: NOT airborne at 360 s, the wing 2.68 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  the user's Cub  span 10.7 m from the mill: airborne at 50 s, the wing 2.63 m off the nearest footprint (item mn_s_mine/clinic at (7255.5, -15353.3) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  the Jodel       span 8.3 m from the mill: airborne at 96 s, the wing 4.03 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  10 the fleet's spots: w2 12 (aaaaaaaaaaaa), xw_rough 0 (), HOME 12 (saaaaaaaaaaa), w3 12 (aaaaaaaaaaaa), SEA 12 (rrrrrrrrrrrr), mk_sea 12 (rrrrrrrrrrrr), mn_strip 0 (), nv_strip 3 (aaa), tw_ski 1 (p), w5 7 (rrrrrrr), w6 3 (rrr), w7 12 (aaarrrrrrrrr), w4 12 (aaaaaaaaaaaa), w8 12 (aaaaaaaarrrr), w1 3 (saa), cb_sea 12 (rrrrrrrrrrrr), mt_strip 0 (), w9 12 (aaaaaaaaaaaa), w10 0 (), w11 9 (aaaaaaaaa), w12 0 (), w13 9 (aarrrrrrr), w14 12 (rrrrrrrrrrrr), w15 9 (rrrrrrrrr), w16 1 (r), w17 0 (), w18 12 (aaaaaaaaarrr), w19 0 (); 43401 rows in 1.5 s
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 6.33 m (billboard ob:tw_g_launch), driven 2.09 m (prop tw_s_summit/pilothut#bin_metal2))
+  11c the Cessna 172 (F-HCSN) from Jumbo Mine's street 45 m from its south end: NOT airborne at 150 s, the wing 3.10 m off (item mn_s_mine/mill at (7254.5, -15384.3) in ABORT, t 83 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 0/4] in 216 s
+  12 the plots: 7 censused, 3 with a way of their own
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 0/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 1/4 (62.3 s) ---
+11a w7 the user's Cub: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the user's Cub   304 turn-around plans, the tightest 3.69 m over its need (HOME end1 -15 m the user's Cub)
+  11c the user's Cub   from the altiport apron after the slope roll-on: airborne at 50 s, the wing 4.93 m off (billboard ob:tw_g_launch at (315.4, -7807.3) in ROLL, t 38 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.6, -7868.6) in TAXI, t 5 s), crashed false)
+  11 the turn-around [shard 1/4] in 56 s
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 1/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 2/4 (401.6 s) ---
+11a w7 the Jodel: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the Jodel        304 turn-around plans, the tightest 4.89 m over its need (HOME end1 -15 m the Jodel)
+  11c the Cessna 172 (F-HCSN) declines East Point (strip-too-short: East Point Clearing has 150 m of strip for a 242 m landing run (and a 407 m take-off) - not going there) - flown to 02/20
+  FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: the altiport (280 m) too short for it from where it lines up - the take-off rejected, said, and stopped on the strip  (no rejection said | LINEUP>STOP>HOLD>ROLL>LIFTOFF, stopped -135.8 m along / -0.6 m across the strip (len 280))
+  FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: touched nothing  (0 node contacts, 0 trunk hits, crashed true)
+  11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: NOT airborne at 81 s, the wing 5.61 m off (billboard ob:tw_g_launch at (314.7, -7807.8) in ROLL, t 71 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 2/4] in 395 s
+GATE TAXICLEAR: FAIL (2)
+[stderr]
+SHARD 2/4: 2 of 10 heavy jobs
+(exit code 1)
+--- shard 3/4 (47.9 s) ---
+  11c the user's Cub   from Jumbo Mine's street 45 m from its south end: airborne at 58 s, the wing 2.06 m off (item mn_s_mine/clinic at (7255.0, -15352.9) in ROLL, t 39 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 3/4] in 42 s
+GATE TAXICLEAR: PASS
+
+──────── summary ────────
+PILOTCANFLY PASS    26.5 s
+STRIPSURF PASS    10.9 s
+RADIALDIV FAIL  1217.0 s
+TAXICLEAR FAIL  1102.3 s  [4 shards]
+total           2356.7 s
+wall            1566.3 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-09T03:52:06Z
