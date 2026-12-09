@@ -321773,3 +321773,10 @@ NOT re-run on the merged tree (each rests on its lane's own branch table) - REDS
 Dropped to Thursday (A0): 122 spitfire-derived-1 (DERIVED never ran here) and 134 pilot-taxi-1 (its DESTTO/LINEUP/TAXICLEAR/TAILWHEEL table is on a 7 Dec base) - both reverted in the stack. 126 world-bench-1: held on FRAMECOST's cub garage:restore rows (0 -> 908 draws), rocks & ground's 126-2 pending.
 17:24 correction: 133 garage-phone-2 was ALSO reverted - GATE GFX red on the merged tree (src/viewer/phone_bench.js a device test outside welcome.js; master green); Thursday, with the phone bench's device test moved into welcome.js or declared. Final batch: 123, 124, 125, 128, 138, 139, 143, 147, 148.
 
+
+### GARAGE-PHONE-3 - the phone bench again, GFX green (9 Dec)
+garage-phone-2 was reverted at 17:24 (GATE GFX: "no device test outside welcome.js ... phone_bench.js 1 > 0"). The bench's log
+read navigator.userAgent itself; it now records welcome.js's own reading (W.WELCOME.env.ua), so welcome.js stays the one
+device test and GFX's list is untouched. Same bench, same URL: ?profile=phone&testflight=1&phonebench=1.
+TRAP: any new log or record that wants the browser's name takes it from W.WELCOME.env, never from navigator - GFX counts
+navigator.userAgent / userAgentData / location.host(name) / pointer:coarse / innerWidth< in every src file.

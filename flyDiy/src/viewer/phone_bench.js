@@ -118,7 +118,8 @@
     try { const g = W.FLYDIY_RENDERER && W.FLYDIY_RENDERER.getContext(), d = g && g.getExtension('WEBGL_debug_renderer_info'); gpu = d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : (g ? g.getParameter(g.RENDERER) : null); } catch (e) {}
     const P = W.PROFILE;
     API.result = { what: 'flydiy-phonebench', v: 1, date: new Date().toISOString(), build: W.FLYDIY_BUILD || null, quick: QUICK,
-      ua: (W.navigator && W.navigator.userAgent) || '', screen: [W.screen && W.screen.width, W.screen && W.screen.height], dpr: W.devicePixelRatio || 1,
+      // the device as welcome.js read it once (GATE GFX: no device test outside welcome.js; the bench only records it)
+      ua: (W.WELCOME && W.WELCOME.env && W.WELCOME.env.ua) || '', screen: [W.screen && W.screen.width, W.screen && W.screen.height], dpr: W.devicePixelRatio || 1,
       inner: [W.innerWidth, W.innerHeight], gpu, profile: P ? P.name : null, preset: P && P.get ? P.get('preset') : null, was,
       phases: out };
     API.state = 'done';
