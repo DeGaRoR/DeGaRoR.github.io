@@ -32,3 +32,36 @@ DASHHASH lines 92/92 ERR 0
   ok     Chinook-alike: full stop inside 700 s
   1 archetypes flown, 0 skipped with reasons (the backlog above)
 GATE ARCHETYPES: PASS
+remote: 
+remote: Create a pull request for 'claude/ci-results-chinook-dash-1' on GitHub by visiting:        
+remote:      https://github.com/DeGaRoR/DeGaRoR.github.io/pull/new/claude/ci-results-chinook-dash-1        
+remote: 
+=== CMD exit=0 2026-12-09T08:29:14Z
+=== CMD 2026-12-09T08:29:14Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --only=DASH,INTERIORCUT,COWL,GFX ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh chinook-dash-1
+=== GFX ===
+  ok   G3360: FLYDIY_CAREER_ID / _NAME are written by welcome.js alone (src/viewer/welcome.js)
+  ok   no device test outside welcome.js beyond the six of 6 Oct (rigs, records, the pill's CSS)
+GATE GFX: PASS
+[run_gates] 2/4 jobs done · running INTERIORCUT 30 s, DASH 29 s
+=== INTERIORCUT ===
+  ok   list:8 Chinook: the lining meets the drawn windows - 2 window sides, 1875 rays through the skin round them, 0 met bare skin
+  ok   stock chinook: the lining meets the drawn windows - 2 window sides, 1875 rays through the skin round them, 0 met bare skin
+GATE INTERIORCUT: PASS
+=== COWL ===
+  ok   a firewall too small for the engine is REPORTED, not drawn silently  radial cowl: the firewall is too small — 0.64 m across where this engine needs 1.75 m
+  ok   ...and the taper still stops at the row's own limit  1.15
+GATE COWL: PASS
+=== DASH ===
+  jodel tanks: box nose 45 L 1 pts / arch nose 45 L 0 pts
+83 checks
+GATE DASH: PASS
+
+──────── summary ────────
+GFX       PASS     0.5 s
+INTERIORCUT PASS    43.1 s
+COWL      PASS     0.4 s
+DASH      PASS    58.9 s
+total            102.9 s
+wall              59.8 s  (jobs 2)
+
+BATTERY: PASS
