@@ -1,0 +1,20 @@
+##### step 1/3: cd flyDiy && node tools/premises_cook.js --island jolene && git add -A media/world/jolene/premises src/core/premises_packs.json && git commit -q -F /tmp/claude-0/s/289104190658/scratchpad/piers_cook_msg.txt && git rev-parse HEAD > /tmp/claude-0/s/289104190658/scratchpad/ci/piers-cook/cook.sha && git update-ref refs/heads/claude/ci-results-piers-cook HEAD && git log --stat --format='%H %s' -1 HEAD | tail -5
+premises_cook: island jolene
+/workspace/wt-piers-cook/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /workspace/wt-piers-cook/flyDiy/tools/flight_core.js was built from other sources (body-sha256 377839c2a2a21400, its src/core now 4ea9780a62969e80) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/workspace/wt-piers-cook/flyDiy/tools/_core_fresh.js:26:20)
+    at /workspace/wt-piers-cook/flyDiy/tools/flight_core.js:73952:47
+    at Object.<anonymous> (/workspace/wt-piers-cook/flyDiy/tools/flight_core.js:73953:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+
+Node.js v22.23.5
+##### step 1 exit: 1
