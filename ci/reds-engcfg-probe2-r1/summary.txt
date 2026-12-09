@@ -1,0 +1,102 @@
+tools/flight_core.js (5170.3 KB), index.html (20549.0 KB), dev.html (151.2 KB), career_core.c0980dd2.js (684.1 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 86bd26b2fcbd (489 named inputs), 2651 ms
+== pushpull: saved geo 820837f255c7f74b | loaded geo 9eaf5620e0671ad9 DIFFERENT; 113 differing paths, join errors 0
+   keys that move the geometry alone (9):
+     controls.rudder.chord: saved 0.26984833099490485 -> loaded 0.26984833099490446
+     tail.hX: saved 5.6295133088053895 -> loaded 5.629513219994468
+     tail.vHeight: saved 1.6001583798164014 -> loaded 1.6001583908620935
+     tail.vChord: saved 0.7410740703481618 -> loaded 0.7410740652326206
+     tail.Sh: saved 2.619483578447071 -> loaded 2.6194835784470736
+     tail.hTaper: saved 0.5505598423927259 -> loaded 0.5505598423927256
+     tail.vTaper: saved 0.4955552370512084 -> loaded 0.5012533967991082
+     tail.boomX0: saved 2.112791866923432 -> loaded 2.1127917873067803
+     cooling: saved undefined -> loaded {"face":0.06711,"scoop":0.00534,"scoopAlt":0,"scoopRev":0,"nacInlet":0,"exit":0,"gills":0,"units":[{"aft":0,"k":1,"turned":0},{"aft":1,"k":2.124932444288054,"turned":0}],"headsOut":0.01672,"headsAll":0.26756}
+   the rest (no geometry alone): dumOn dumSize dumElbows dumKnees dumRecline dumMarkers pilotWho copWho dumFist dumIdle dumHandGrip dumHandsApart dumFistL dumFistR dumGripL dumGripR paxSize rodRootAft rodSocket rodSocketLen rodSocketGap rodSocketWall aeroAftOver finVentralShape finDorsalTube brkHold whSlick bpStrutK bpCabDraw bpCabPylon bpPylonZ bpPylonLen wgPlan wgPlanAxis radMode radX radAt radLen radW radH radFlap radOilK wgSlat wgSlatSpan wgVG wgFence wgCuff wgCuffSpan wgDroop wgFowlerGrow w2Plan w2PlanAxis engPylonFair engPylonForm engPylonAt engPylonAft engPylonFwd engFinAt engFinFwd engNacOver engNacLift eng_exPair pilOn pilElbows pilKnees pilRecline cabWho pilFist pilIdle pilHandGrip pilStickFwd pilHandsApart pilFistL pilFistR pilGripL pilGripR fltStyle fltFrontRing fltBoard fltKit fltKitPrevD fltKitPrevN fltKitPrevMat fltKitPrevPitch fpLegacy wings.0.plan wings.0.planAxis wings.0.tipShape wings.0.stol bracing.section bracing.jury bracing.wireSection controls.elevator.chord tail.hChord tail.vX tail.dorsal.area tail.ctl tail.stabUp tail.stabDn tail.ivAngle tail.ivGap tail.ivS tail.ivDir tail.ivReach
+   loaded spec with the movers put back: geo 820837f255c7f74b = SAVED (the movers explain it all)
+   the bake vs the saved file: 134 paths; bake geo d4401cdf2fe06423; vs loaded: cage.cw_apW 0.296->0.365, cage.cw_apH 0.108->0.133, cage.cw_scoopLen 0.22->0.432, cage.cw_scoopW 0.065->0.248, cage.cw_scoopH 0.055->0.2, cage.cw_scoopAp 0.68->0.9, cage.fpLegacy {"pilotWho":0,"dumSize":1,"paxSize":1,"dumMarkers":1}->undefined, cage.cw_scoopFollow undefined->1, cage.cw_scoopAft undefined->1, cage.cw_scoopHold undefined->0.33, fuel.litres 45->46, systems.lights {"nav":3,"beacon":2,"taxi":1,"land":1,"flood":1,"pedal":1,"pax":3,"instr":1}->undefined, outfit.drawn {"board":0.3543,"dash":0.364,"shoulder":0.625,"door":0,"floor":2.6261,"console":0}->undefined, outfit.ctl {"stations":2,"kind":"stick"}->undefined, energy.vessels.0.capacity 45->46, energy.vessels.0.along -0.1508714159885665->-0.1976, energy.vessels.0.lv 0.4642857142857143->0.5732, energy.vessels.0.form "box"->"deck", energy.vessels.0.dims.L 0.261->0.205, energy.vessels.0.dims.W 0.961->1.06, energy.vessels.0.dims.H 0.211->0.282, energy.vessels.0.dims.profile undefined->[1,0.989,0.978,0.954,0.922,0.878,0.818,0.738,0.63], energy.vessels.0.fit undefined->"auto", cooling.face 0.06711->0.11853, cooling.scoop 0.00534->0.12013, cooling.scoopAlt 0->0.11955, cooling.units.1.turned 0->1
+== trimotor: saved geo e97b548c06b91d7d | loaded geo 8748412d3e9dec68 DIFFERENT; 101 differing paths, join errors 0
+   keys that move the geometry alone (4):
+     engines.1.x: saved 0.011293968255324138 -> loaded 0.011293967634442126
+     engines.1.y: saved 0.8813408843646888 -> loaded 0.8813408968447609
+     tail.vTaper: saved 0.47686486988917876 -> loaded 0.5339484236420776
+     cooling: saved undefined -> loaded {"face":0.06711,"scoop":0.00534,"scoopAlt":0,"scoopRev":0,"nacInlet":0,"exit":0,"gills":0,"units":[{"aft":0,"k":1,"turned":0},{"aft":0,"k":0.11823305430598326,"turned":0},{"aft":0,"k":0.11823305430598326,"turned":0}],"headsOut":0,"headsAll":0.09665}
+   the rest (no geometry alone): dumOn dumSize dumElbows dumKnees dumRecline dumMarkers pilotWho copWho dumFist dumIdle dumHandGrip dumHandsApart dumFistL dumFistR dumGripL dumGripR paxSize rodRootAft rodSocket rodSocketLen rodSocketGap rodSocketWall aeroAftOver finVentralShape finDorsalTube brkHold whSlick bpStrutK bpCabDraw bpCabPylon bpPylonZ bpPylonLen wgPlan wgPlanAxis radMode radX radAt radLen radW radH radFlap radOilK wgSlat wgSlatSpan wgVG wgFence wgCuff wgCuffSpan wgDroop wgFowlerGrow w2Plan w2PlanAxis engPylonFair engPylonForm engPylonAt engPylonAft engPylonFwd engFinAt engFinFwd engNacOver engNacLift eng_exPair pilOn pilElbows pilKnees pilRecline cabWho pilFist pilIdle pilHandGrip pilStickFwd pilHandsApart pilFistL pilFistR pilGripL pilGripR fltStyle fltFrontRing fltBoard fltKit fltKitPrevD fltKitPrevN fltKitPrevMat fltKitPrevPitch fpLegacy wings.0.plan wings.0.planAxis wings.0.tipShape wings.0.stol bracing.section bracing.jury bracing.wireSection engines.2.x engines.2.y tail.ctl tail.stabUp tail.stabDn
+   loaded spec with the movers put back: geo e97b548c06b91d7d = SAVED (the movers explain it all)
+   the bake vs the saved file: 119 paths; bake geo b05c60bbd065298d; vs loaded: cage.cw_scoopLen 0.22->0.432, cage.cw_scoopW 0.065->0.165, cage.cw_scoopH 0.055->0.135, cage.cw_scoopAp 0.68->0.9, cage.fpLegacy {"pilotWho":0,"dumSize":1,"paxSize":1,"dumMarkers":1}->undefined, cage.cw_scoopFollow undefined->1, cage.cw_scoopHold undefined->0.33, fuel.litres 45->54, systems.lights {"nav":3,"beacon":1,"taxi":1,"land":1,"flood":1,"pedal":1,"pax":3,"instr":1}->undefined, outfit.drawn {"board":0.3543,"dash":0.3667,"shoulder":0.625,"door":0,"floor":0.6166,"console":0}->undefined, outfit.ctl {"stations":2,"kind":"stick"}->undefined, energy.vessels.0.capacity 45->54, energy.vessels.0.along -0.15104165931092153->-0.1975, energy.vessels.0.lv 0.5178571428571428->0.5208, energy.vessels.0.form "box"->"deck", energy.vessels.0.dims.L 0.262->0.205, energy.vessels.0.dims.W 0.864->1.043, energy.vessels.0.dims.H 0.234->0.326, energy.vessels.0.dims.profile undefined->[1,0.99,0.981,0.962,0.934,0.898,0.847,0.783,0.688], energy.vessels.0.fit undefined->"auto", cooling.scoop 0.00534->0.05362, cooling.scoopAlt 0->0.05362
+== four: saved geo 23a95f6726a3fbb5 | loaded geo 926d4921a5d1707b DIFFERENT; 106 differing paths, join errors 0
+   keys that move the geometry alone (4):
+     engines.0.y: saved 0.8551563951510892 -> loaded 0.8551564510066512
+     engines.2.y: saved 0.9453757721027016 -> loaded 0.9453757522560955
+     tail.vTaper: saved 0.47694541390486905 -> loaded 0.5337801738256887
+     cooling: saved undefined -> loaded {"face":0.05217,"scoop":0.00424,"scoopAlt":0,"scoopRev":0,"nacInlet":0,"exit":0,"gills":0,"units":[{"aft":0,"k":1,"turned":0},{"aft":0,"k":1,"turned":0},{"aft":0,"k":1,"turned":0},{"aft":0,"k":1,"turned":0}],"headsOut":0,"headsAll":0.09665}
+   the rest (no geometry alone): cw_cowlLen cw_aftW cw_aftH cw_taperW cw_taperH dumOn dumSize dumElbows dumKnees dumRecline dumMarkers pilotWho copWho dumFist dumIdle dumHandGrip dumHandsApart dumFistL dumFistR dumGripL dumGripR paxSize rodRootAft rodSocket rodSocketLen rodSocketGap rodSocketWall aeroAftOver finVentralShape finDorsalTube brkHold whSlick bpStrutK bpCabDraw bpCabPylon bpPylonZ bpPylonLen wgPlan wgPlanAxis radMode radX radAt radLen radW radH radFlap radOilK wgSlat wgSlatSpan wgVG wgFence wgCuff wgCuffSpan wgDroop wgFowlerGrow w2Plan w2PlanAxis engPylonFair engPylonForm engPylonAt engPylonAft engPylonFwd engFinAt engFinFwd engNacOver engNacLift eng_exPair pilOn pilElbows pilKnees pilRecline cabWho pilFist pilIdle pilHandGrip pilStickFwd pilHandsApart pilFistL pilFistR pilGripL pilGripR fltStyle fltFrontRing fltBoard fltKit fltKitPrevD fltKitPrevN fltKitPrevMat fltKitPrevPitch fpLegacy wings.0.plan wings.0.planAxis wings.0.tipShape wings.0.stol bracing.section bracing.jury bracing.wireSection engines.1.y engines.3.y tail.ctl tail.stabUp tail.stabDn
+   loaded spec with the movers put back: geo 23a95f6726a3fbb5 = SAVED (the movers explain it all)
+   the bake vs the saved file: 135 paths; bake geo 7fd681ff7062fe8f; vs loaded: cage.fitNose 1->2, cage.cw_aftW 0.322325->0.5346006505551372, cage.cw_aftH 0.207539->0.3406349704887502, cage.cw_lidRise 0.06->0, cage.cw_lidLen 0.125->0.05, cage.cw_lidShoulder 0.45->0.92, cage.cw_lidRound 0.53->0.96, cage.cw_faceRise 0.018->0, cage.cw_keelSweep 0.55->0, cage.cw_sqAftTop 0.5329149083978864->0.55, cage.cw_sqAftBot 0.5639850552920584->0.55, cage.cw_sqFrontTop 0.54->0.55, cage.cw_sqFrontBot 0.48->0.55, cage.cw_lobeN 2->0, cage.cw_apW 0.296->0.15, cage.cw_apH 0.108->0.15, cage.cw_scoopLen 0.22->0.432, cage.cw_scoopW 0.065->0.165, cage.cw_scoopH 0.055->0.135, cage.cw_scoopAp 0.68->0.9, cage.fpLegacy {"pilotWho":0,"dumSize":1,"paxSize":1,"dumMarkers":1}->undefined, cage.cw_scoopFollow undefined->1, cage.cw_scoopHold undefined->0.33, engines.0.y 0.8551564510066512->0.7771564510066512, engines.1.y 0.8551564510066618->0.7771564510066619, engines.2.y 0.9453757522560955->0.8673757522560955, engines.3.y 0.9453757522560955->0.8673757522560955, fuel.litres 45->60, systems.lights {"nav":3,"beacon":1,"taxi":1,"land":1,"flood":1,"pedal":1,"pax":3,"instr":1}->undefined, outfit.drawn {"board":0.3543,"dash":0.364,"shoulder":0.625,"door":0,"floor":2.6136,"console":0}->undefined, outfit.ctl {"stations":2,"kind":"stick"}->undefined, energy.vessels.0.capacity 45->60, energy.vessels.0.along -0.29474474128164835->-0.2642, energy.vessels.0.lv 1->0.7283, energy.vessels.0.form "box"->"deck", energy.vessels.0.dims null->{"L":0.356,"W":0.81,"H":0.281,"profile":[1,0.988,0.976,0.953,0.916,0.873,0.804,0.707,0.537]}, energy.vessels.0.fit undefined->"auto", cooling.face 0.05217->0.03774, cooling.scoop 0.00424->0.05375, cooling.scoopAlt 0->0.05375
+== quad
+   A: VCruise 51.1 | VTurn 42.7 | bankLim 0.4 | bankSlew 0.13 | rollP 0.425 | rollD 0.293 | hdgP 0.65 | hdgD 0.878 | lookCruise 409; look0 409; mass undefined; Ixx undefined
+   t+  0 DOWNWIND  DOWNWIND  roll    3.7 hdg  112 xt  -457 s    10 V 40.5 R25 359 p 0.0
+   t+  2 DOWNWIND  DOWNWIND  roll  -11.7 hdg  108 xt  -381 s   -17 V 40.5 R25 359 p 0.0
+   t+  4 DOWNWIND  DOWNWIND  roll  -21.2 hdg   99 xt  -303 s   -38 V 40.6 R25 360 p 0.0
+   t+  6 DOWNWIND  DOWNWIND  roll  -24.3 hdg   86 xt  -222 s   -44 V 40.6 R25 361 p 0.0
+   t+  8 DOWNWIND  DOWNWIND  roll  -25.2 hdg   72 xt  -142 s   -32 V 40.6 R25 361 p 0.0
+   t+ 10 DOWNWIND  DOWNWIND  roll  -25.4 hdg   59 xt   -66 s    -2 V 40.6 R25 361 p 0.0
+   t+ 12 DOWNWIND  DOWNWIND  roll  -25.4 hdg   46 xt     1 s    43 V 40.6 R25 361 p 0.0
+   t+ 14 DOWNWIND  DOWNWIND  roll  -25.4 hdg   33 xt    55 s   103 V 40.6 R25 360 p 0.0
+   t+ 16 DOWNWIND  DOWNWIND  roll  -25.3 hdg   20 xt    95 s   174 V 40.6 R25 360 p 0.0
+   t+ 18 DOWNWIND  DOWNWIND  roll  -25.3 hdg    7 xt   118 s   252 V 40.6 R25 360 p 0.0
+   t+ 20 DOWNWIND  DOWNWIND  roll  -25.3 hdg   -6 xt   122 s   333 V 40.6 R25 360 p 0.0
+   t+ 22 DOWNWIND  DOWNWIND  roll  -25.3 hdg  -19 xt   108 s   412 V 40.6 R25 360 p 0.0
+   t+ 24 DOWNWIND  DOWNWIND  roll  -21.1 hdg  -32 xt    77 s   487 V 40.6 R25 360 p 0.0
+   t+ 26 DOWNWIND  DOWNWIND  roll   -8.7 hdg  -39 xt    32 s   554 V 40.5 R25 359 p 0.0
+   t+ 28 DOWNWIND  DOWNWIND  roll    5.9 hdg  -39 xt   -18 s   618 V 40.5 R25 358 p 0.0
+   t+ 30 DOWNWIND  DOWNWIND  roll   17.7 hdg  -31 xt   -65 s   684 V 40.5 R25 359 p 0.0
+   t+ 32 DOWNWIND  DOWNWIND  roll   21.4 hdg  -20 xt  -102 s   756 V 40.6 R25 359 p 0.0
+   t+ 34 DOWNWIND  DOWNWIND  roll   22.4 hdg   -9 xt  -125 s   834 V 40.6 R25 360 p 0.0
+   t+ 36 DOWNWIND  DOWNWIND  roll   22.6 hdg    3 xt  -133 s   914 V 40.6 R25 360 p 0.0
+   t+ 38 DOWNWIND  DOWNWIND  roll   22.7 hdg   15 xt  -124 s   995 V 40.6 R25 360 p 0.0
+   t+ 40 DOWNWIND  DOWNWIND  roll   22.3 hdg   26 xt   -99 s  1072 V 40.6 R25 360 p 0.0
+   t+ 42 DOWNWIND  DOWNWIND  roll   13.4 hdg   36 xt   -59 s  1143 V 40.5 R25 359 p 0.0
+   t+ 44 DOWNWIND  DOWNWIND  roll   -0.3 hdg   39 xt   -12 s  1208 V 40.5 R25 358 p 0.0
+   t+ 46 DOWNWIND  DOWNWIND  roll  -15.3 hdg   34 xt    35 s  1274 V 40.5 R25 358 p 0.0
+   t+ 48 DOWNWIND  DOWNWIND  roll  -22.6 hdg   22 xt    75 s  1344 V 40.5 R25 359 p 0.0
+   t+ 50 DOWNWIND  DOWNWIND  roll  -24.8 hdg    9 xt   100 s  1421 V 40.5 R25 359 p 0.0
+   t+ 52 DOWNWIND  DOWNWIND  roll  -25.3 hdg   -4 xt   107 s  1502 V 40.3 R25 355 p 0.0
+   t+ 54 DOWNWIND  DOWNWIND  roll  -25.2 hdg  -16 xt    97 s  1581 V 40.0 R25 349 p 0.0
+   t+ 56 DOWNWIND  DOWNWIND  roll  -21.6 hdg  -29 xt    70 s  1656 V 39.9 R25 348 p 0.0
+   t+ 58 DOWNWIND  DOWNWIND  roll  -10.0 hdg  -38 xt    29 s  1724 V 39.8 R25 347 p 0.0
+   t+ 60 DOWNWIND  DOWNWIND  roll    4.5 hdg  -38 xt   -18 s  1788 V 39.8 R25 347 p 0.0
+   t+ 62 DOWNWIND  DOWNWIND  roll   17.0 hdg  -31 xt   -63 s  1854 V 39.9 R25 348 p 0.0
+   t+ 64 DOWNWIND  DOWNWIND  roll   21.3 hdg  -19 xt   -99 s  1925 V 39.9 R25 348 p 0.0
+   t+ 66 DOWNWIND  DOWNWIND  roll   22.5 hdg   -7 xt  -120 s  2002 V 39.8 R25 347 p 0.0
+   t+ 68 DOWNWIND  DOWNWIND  roll   22.8 hdg    5 xt  -126 s  2081 V 39.8 R25 346 p 0.0
+   t+ 70 DOWNWIND  DOWNWIND  roll   22.8 hdg   17 xt  -115 s  2159 V 39.8 R25 346 p 0.0
+   t+ 72 DOWNWIND  DOWNWIND  roll   21.4 hdg   28 xt   -88 s  2234 V 39.8 R25 346 p 0.0
+   t+ 74 DOWNWIND  DOWNWIND  roll   11.3 hdg   38 xt   -47 s  2302 V 39.8 R25 346 p 0.0
+   t+ 76 DOWNWIND  DOWNWIND  roll   -2.7 hdg   39 xt     0 s  2366 V 39.8 R25 346 p 0.0
+   t+ 78 DOWNWIND  DOWNWIND  roll  -17.0 hdg   33 xt    47 s  2430 V 39.8 R25 347 p 0.0
+   t+ 80 BASE      BASE      roll  -22.3 hdg   21 xt  -404 s   -84 V 38.2 R25 319 p 0.0
+   t+ 82 BASE      BASE      roll  -23.6 hdg    8 xt  -334 s  -106 V 36.5 R25 291 p 0.0
+   t+ 84 BASE      BASE      roll  -24.7 hdg   -9 xt  -263 s  -111 V 35.8 R25 280 p 0.0
+   t+ 86 BASE      BASE      roll  -25.6 hdg  -24 xt  -193 s   -96 V 36.2 R25 287 p 0.0
+   t+ 88 BASE      BASE      roll  -25.9 hdg  -40 xt  -129 s   -62 V 36.1 R25 286 p 0.0
+   t+ 90 BASE      BASE      roll  -25.9 hdg  -54 xt   -77 s   -13 V 35.9 R25 282 p 0.0
+   default: never level in 90 s (look 409)
+   look x0.75: never level in 90 s (look 307)
+   look x1.5: never level in 90 s (look 614)
+   look x2: never level in 90 s (look 818)
+== tri
+   A: VCruise 48.7 | VTurn 40.1 | bankLim 0.4 | bankSlew 0.257 | rollP 0.884 | rollD 0.307 | hdgP 0.65 | hdgD 0.878 | lookCruise 390; look0 390; mass undefined; Ixx undefined
+   t+  0 DOWNWIND  DOWNWIND  roll  -17.1 hdg   82 xt  -360 s     5 V 37.1 R25 301 p 0.0
+   t+  2 DOWNWIND  DOWNWIND  roll  -20.0 hdg   73 xt  -287 s    18 V 37.1 R25 301 p 0.0
+   t+  4 DOWNWIND  DOWNWIND  roll  -20.4 hdg   61 xt  -218 s    45 V 37.2 R25 302 p 0.0
+   t+  6 DOWNWIND  DOWNWIND  roll  -20.0 hdg   50 xt  -155 s    84 V 37.2 R25 303 p 0.0
+   t+  8 DOWNWIND  DOWNWIND  roll  -19.6 hdg   39 xt  -101 s   135 V 37.2 R25 303 p 0.0
+   t+ 10 DOWNWIND  DOWNWIND  roll  -19.5 hdg   29 xt   -57 s   195 V 37.2 R25 303 p 0.0
+   t+ 12 DOWNWIND  DOWNWIND  roll  -19.6 hdg   18 xt   -25 s   262 V 37.2 R25 303 p 0.0
+   t+ 14 DOWNWIND  DOWNWIND  roll  -16.7 hdg    8 xt    -6 s   334 V 37.2 R25 303 p 0.0
+   t+ 16 DOWNWIND  DOWNWIND  roll   -9.1 hdg    1 xt     1 s   408 V 37.2 R25 302 p 0.0
+   t+ 18 DOWNWIND  DOWNWIND  roll   -2.4 hdg   -1 xt     2 s   483 V 37.2 R25 302 p 0.0
+   t+ 20 DOWNWIND  DOWNWIND  roll    0.4 hdg   -1 xt     0 s   557 V 37.2 R25 302 p 0.0
+   default: LEVEL 3 s at t+21.2 (look 390)
+   look x0.75: LEVEL 3 s at t+21.2 (look 293)
+   look x1.5: LEVEL 3 s at t+21.2 (look 585)
+   look x2: LEVEL 3 s at t+21.2 (look 780)
