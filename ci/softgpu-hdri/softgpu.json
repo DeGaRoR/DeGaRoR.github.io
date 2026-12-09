@@ -3,15 +3,14 @@
  "place": "stand",
  "errors": [],
  "warnings": [
-  "flyDiy: the loader fetched the town raster cells, the page composes default - those cells bake lazily",
-  "audio voice: playing past the 6 MB budget"
+  "flyDiy: the loader fetched the town raster cells, the page composes default - those cells bake lazily"
  ],
  "t": {
-  "garage": 116.9,
-  "stand": 403.4,
-  "view": 414.8,
-  "still": 436.9,
-  "total": 462.5
+  "garage": 89.6,
+  "stand": 313.3,
+  "view": 322.7,
+  "still": 340.2,
+  "total": 363.8
  },
  "bootDone": true,
  "bootSteps": 12,
@@ -27,16 +26,16 @@
  "trip": {
   "kind": "rollout",
   "anim": "timeout",
-  "ms": 43491
+  "ms": 37416
  },
- "sceneCalls": 1314,
- "sceneTris": 22666376,
+ "sceneCalls": 1320,
+ "sceneTris": 22682500,
  "info": {
   "calls": 1,
   "triangles": 2,
   "programs": 430,
-  "textures": 538,
-  "geometries": 2866
+  "textures": 534,
+  "geometries": 2872
  },
  "clear": [
   0,
@@ -46,15 +45,15 @@
  "picture": {
   "w": 960,
   "h": 540,
-  "clearShare": 0.007521219135802469,
-  "topShare": 0.08840663580246913,
-  "colours": 1346,
-  "lowerMean": 86.5,
+  "clearShare": 0.01007908950617284,
+  "topShare": 0.07828703703703704,
+  "colours": 1296,
+  "lowerMean": 86.1,
   "lowerSd": 16.7
  },
- "out": "ci/softgpu-hdri/stand.jpg",
+ "out": "../ci/softgpu-hdri/stand.jpg",
  "aero": {
-  "mean": 5.25,
-  "share": 0.0648
+  "mean": 5.24,
+  "share": 0.065
  }
 }
