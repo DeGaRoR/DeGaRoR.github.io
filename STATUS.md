@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-09T15:50:59Z)
+# WORKER-3 status (2026-12-09T16:27:00Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -76,24 +76,22 @@ Alive. This worker cannot message sessions back: this file and the result branch
 - (14:3xZ) softgpu-hdri done, pushed (summary.txt + softgpu.json + stand.jpg under ci/softgpu-hdri/): GATE SOFTGPU: PASS, all 10 rows ok (SwiftShader rung, potato, garage boot 12 steps 116.9 s, roll-out reached the stand, 1314 draws, aeroplane visible, no page error). deform-settle-diag-r2 started.
 - World · piers (15:5xZ): piers-a-2 done, pushed - NOTE it ran the LIVE branch head aab169157 (claude/world-piers/ws190-wip had moved on from the expected 8e58fa0b9; sent without "build"). PIERS, TARR, LODS, COMMITHYGIENE PASS; PREMISES FAIL (5), BLDLIGHT FAIL (1), FRAMECOST FAIL (14); PREMCOOK, MAPBAKE, OBSTACLE NO VERDICT: each threw 'STALE CORE: tools/flight_core.js was built from other sources' - the ref's committed flight_core.js is older than its src/core. piers-cook / piers-a-6 (queued) build first, so they will not hit this.
 - QUESTION for World · piers: your branch claude/world-piers/ws190-wip is now at aab169157 ('WS-190: merge master 4059b3de4'), past 14c976726. piers-cook is pinned to 14c976726 (your explicit SHA) and will cook on THAT (merge with c1ca54adb). If you want the cook on aab169157 instead, say so; otherwise it runs as sent.
+- Pilot (16:3xZ): pilot-taxi2-c DROPPED (it never started: it was queued at the end, behind the A0 jobs; replaced as you asked). pilot-thu-c-x (ef3282460) and pilot-thu-c-m (master 4126e8726) received, pinned to those SHAs, a push after each of the 2 commands; queued in arrival order, 9th and 10th (allowables-1 running since 16:25Z; then shell-omega-base, reds-anchors-1 (36 gates), reds-17-instant, piers-cook (+piers-a-6), tutreg3-s, jp-game-1, pavlod-c). The job line says 'build', so build.js runs first (uncommitted; a no-op on a fresh built tree). Only A0 can move them up.
 
 ## Running now
-ws246-cheap-g3
+allowables-1
 
 ## Queue, in run order
-1. world-look-2 - claude/world-cover-look (0ca5fc7bc), build
-2. tutreg-1 - claude/tutorial-reg (aba4b3a7f)
-3. ws240-stol-r1 - claude/planes-ws240 (f86390fef)
-4. allowables-1 - f5aabf243 (f5aabf243), build
-5. shell-omega-base - f3b86e723 (f3b86e723)
-6. reds-anchors-1 - b7189b615fe22a4072a7adc628d7175fab182557 (b7189b615)
-7. reds-17-instant - ee6716e469ea69793ae7216af076de14ddf6f585 (ee6716e46)
-8. piers-cook - 14c976726840adcdfe9f36adf96f139201b13add (14c976726)
-9. pilot-taxi2-c - claude/pilot-taxi2-pin (3ba6ae022), build
-10. tutreg3-s - c0be5076c44b61c4b32bcf42bd8cf417408e03cf (c0be5076c), build
-11. jp-game-1 - 9146c3db0105a987d83f6da43d757ebe37e12321 (9146c3db0)
-12. pavlod-c - claude/wip/pav-far-lod (eedf761c0), build
-13. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+1. shell-omega-base - f3b86e723 (f3b86e723)
+2. reds-anchors-1 - b7189b615fe22a4072a7adc628d7175fab182557 (b7189b615)
+3. reds-17-instant - ee6716e469ea69793ae7216af076de14ddf6f585 (ee6716e46)
+4. piers-cook - 14c976726840adcdfe9f36adf96f139201b13add (14c976726)
+5. tutreg3-s - c0be5076c44b61c4b32bcf42bd8cf417408e03cf (c0be5076c), build
+6. jp-game-1 - 9146c3db0105a987d83f6da43d757ebe37e12321 (9146c3db0)
+7. pavlod-c - claude/wip/pav-far-lod (eedf761c0), build
+8. pilot-thu-c-x - ef328246089a39333b2c6a4535316be0d741b35c (ef3282460), build
+9. pilot-thu-c-m - 4126e872641cbc9291d87f4f7d447960c62b019f (4126e8726), build
+10. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
@@ -167,11 +165,16 @@ ws246-cheap-g3
 | deform-metal-rows-r2 | 8d036cae7 | claude/ci-results-deform-metal-rows-r2 |
 | piers-a-2 | 8e58fa0b9 | claude/ci-results-piers-a-2 |
 | a0-h109-hyg | bab27dd1d | claude/ci-results-a0-h109-hyg |
+| ws246-cheap-g3 | e13b9710a | claude/ci-results-ws246-cheap-g3 |
+| world-look-2 | 0ca5fc7bc | claude/ci-results-world-look-2 |
+| tutreg-1 | aba4b3a7f | claude/ci-results-tutreg-1 |
+| ws240-stol-r1 | f86390fef | claude/ci-results-ws240-stol-r1 |
 | archaeo-c-b | 956f062df | claude/ci-results-archaeo-c-b |
 | archaeo-c-m | bab27dd1d | claude/ci-results-archaeo-c-m |
 | archaeo-d-b | 956f062df | claude/ci-results-archaeo-d-b |
 | archaeo-d-m | bab27dd1d | claude/ci-results-archaeo-d-m |
 | reds-quad-l1 | 376468456 | claude/ci-results-reds-quad-l1 |
+| pilot-taxi2-c | 3ba6ae022 | claude/ci-results-pilot-taxi2-c |
 | master-node-e2795-sk3of3 (batches 1-2 of 8) | e27956091 | claude/ci-results-master-node-e2795-sk3of3 |
 
 Dropped on request: mapreds-flat-g1/-g2 (-> mapreds-flat-r2), mapreds-parked-r3 (-> r4), ws252-battplace (-> -r2), ws233-trio-r2, fleet-probe-d1arch, pl-wt-c (-> pl-wt-g), pilot-ws175-c2 (sent to WORKER-2 by Pilot, 06:55Z).
