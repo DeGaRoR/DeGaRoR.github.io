@@ -1,0 +1,22 @@
+##### node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=STORY,BUILT,COMMITHYGIENE
+=== COMMITHYGIENE ===
+note: 2 commit(s) since origin/master (merge-base f3b86e723)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== STORY ===
+  ok   a landing whose story effects lift the hangar's lock (T1 done) opens the roll-in there: the go-to again after storyOnFlightEnd (B'1, the 26 Oct page run: The shed opened the cabin's garage)
+all story rows hold
+GATE STORY: PASS
+=== BUILT ===
+  the working tree's outputs = the fresh build (7 files)
+  HEAD aba4b3a7f5's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+COMMITHYGIENE PASS     1.1 s
+STORY     PASS     4.3 s
+BUILT     PASS     3.9 s
+total              9.3 s
+wall               4.3 s  (jobs 3)
+
+BATTERY: PASS
