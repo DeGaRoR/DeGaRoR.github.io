@@ -10,6 +10,21 @@ ALTIPORT FAIL  FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt 
     FAIL 5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200)a: the flown downhill run no longer than the contract law's  (never 2.5 m up)
     FAIL 5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200)b: the run fits the 280 m strip from its top end with 10 m to spare (the pilot lines up 18 m below the top: Pilot's)  (-)
     GATE ALTIPORT: FAIL (2)
+MISSIONFEAS FAIL  FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+    FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+    FAIL 3d ...and stops on the stand  (909.2 m)
+    GATE MISSIONFEAS: FAIL (2)
+ROUNDTRIP FAIL  FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    GATE ROUNDTRIP
+    FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    FAIL roll-out 2 uploads no world texture and samples no ground en masse  (links 19, gl.calls 6373556, draws.total 931828, bytes.bufferData 56536066, bytes.bufferSubData 771972816, world.terrainH 25791, three.updateMatrixWorld 2116846)
+    FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 247 / 19 / 0 (roll-out 2: the new aeroplane's own))
+    FAIL the physics worker (the default candidate) flew every flight: placed, live, the world version held  ({"flights":4,"inline":1,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":7584.989085000008,"readyWaitFrames":2})
+    FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    FAIL roll-out 2 uploads no world texture and samples no ground en masse  (links 19, gl.calls 7105022, draws.total 1040699, bytes.bufferData 63925676, bytes.bufferSubData 561415400, world.terrainH 25280, three.updateMatrixWorld 2762739)
+    FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 247 / 21 / 0 (roll-out 2: the new aeroplane's own))
+    FAIL the physics worker (the default candidate) flew every flight: placed, live, the world version held  ({"flights":4,"inline":1,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":7164.7713959999965,"readyWaitFrames":2})
+    GATE ROUNDTRIP: FAIL (8)
 SKISARDENT FAIL  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 6576 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the
     GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
     FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 6576 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
