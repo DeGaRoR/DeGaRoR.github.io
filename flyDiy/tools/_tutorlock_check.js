@@ -54,7 +54,8 @@ ok(JSON.stringify(AA) === JSON.stringify(d), '2 a checkpoint of a checkpoint is 
 const S = C.storySkip(C.careerNormalise(C.careerNew({ id: 'main', seed: 'c-s-1', name: 's' })), { aeros });
 ok(S.ok && JSON.stringify(strip(S.doc)) === JSON.stringify(strip(d)), '3 Skip at New career = the checkpoint a flown tutorial reaches');
 // 4 the exact build
-const cub = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds', 'cub_2026-09-20_corrected.json'), 'utf8')).spec;
+// (GATE JOINPARITY section 5, REDS 9 Dec: a validated build is read through tools/_load_build.js - the game's own chain)
+const cub = JSON.parse(JSON.stringify(require(path.join(T, '_load_build.js')).loadValidated('cub').spec));
 const tgt = JSON.parse(JSON.stringify(cub));
 tgt.gear.suspension = 'oleo'; tgt.wings[0].span = 11.2; tgt.meta = Object.assign({}, tgt.meta, { name: 'renamed' }); tgt.paint = { body: 'red' };
 const D = C.storyEditDiff(cub, tgt);

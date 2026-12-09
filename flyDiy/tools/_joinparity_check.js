@@ -212,6 +212,8 @@ const DOORS = {
     // (PLANE-RENDERS 10 Nov: LISTS-SHOT pictures every plane list; its three validated files are seeded into the real page's
     // storage shelf (localStorage flydiy.build.<name>), as storage_shot's - the page's own load chain; never flown)
     'lists_shot',
+    // (BETA, 3 Dec: GATE BETA hands the Cub's file to plane_shot.js - the real page's still, its own load chain; never flown)
+    '_beta_check',
     // (COWL-RES G3713/G3716: the eye variants' stills and the entry/exit probe hand the file to the real page's
     // GARAGE_SPEC.set - the page's own load chain - and judge what it draws)
     'cowl_res_stills', 'cowl_res_probe',
