@@ -1,0 +1,5 @@
+HOUSEWORKER NO VERDICT  ETIMEDOUT: [spawn error] ETIMEDOUT after 1800000 ms
+    GATE HOUSEWORKER
+OBSTACLE FAIL  FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+    FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+    GATE OBSTACLE: FAIL
