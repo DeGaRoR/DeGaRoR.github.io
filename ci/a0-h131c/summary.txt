@@ -8,9 +8,7 @@
   GATE WATER: PASS
   GATE GFXLOOK: PASS
   GATE PANEL: PASS
-## step 2/3: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=LINKFLEX,POSEHIDDEN,ROOMMERGE,SHEDSHADOW,CLOUD,CLOUDSOFT,UISMOKE,FLIGHTREC   [exit running]
-  NO VERDICT LINKFLEX (still running)
-  NO VERDICT POSEHIDDEN (still running)
+## step 2/3: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=LINKFLEX,POSEHIDDEN,ROOMMERGE,SHEDSHADOW,CLOUD,CLOUDSOFT,UISMOKE,FLIGHTREC   [exit 1]
   GATE FLIGHTREC: PASS
   GATE CLOUD: PASS
   GATE CLOUDSOFT: PASS
@@ -18,3 +16,5 @@
     FAIL 8 retro's shed frame: the cache draws under 40 % of the full pass  [3940 vs 4164 draws (95 %)]
   GATE SHEDSHADOW: 1 FAIL
   GATE ROOMMERGE: PASS
+  GATE POSEHIDDEN: PASS
+  GATE LINKFLEX: PASS

@@ -109,3 +109,25 @@ GATE SHEDSHADOW: 1 FAIL
   PASS 5 the exterior build carries no room merge (render_world merges it its own way)
   PASS 5 opts.merge false: the room built unmerged  [null]
 GATE ROOMMERGE: PASS
+=== POSEHIDDEN ===
+  PASS   no new page errors  [0 vs 0]
+  PASS NEGATIVE CONTROL: without the catch-up pose the shown skin diverges and the comparison catches it  [max position diff 8.39e-2 m, normal 1.45e-1]
+GATE POSEHIDDEN: PASS
+=== LINKFLEX ===
+  PASS NEGATIVE CONTROL: without the binding the aileron rods part from the bent wing by > 1 cm  [ailR 6.4 cm flapR 0.2 cm ailL 6.3 cm flapL 0.2 cm]
+  PASS no page error
+GATE LINKFLEX: PASS
+
+──────── summary ────────
+FLIGHTREC PASS     1.6 s
+CLOUD     PASS  1300.8 s
+CLOUDSOFT PASS  1397.5 s
+UISMOKE   PASS   228.8 s
+SHEDSHADOW FAIL   224.5 s
+ROOMMERGE PASS   235.2 s
+POSEHIDDEN PASS   745.9 s
+LINKFLEX  PASS   394.4 s
+total           4528.7 s
+
+BATTERY: FAIL — never deliver red.
+##### step 2 exit: 1
