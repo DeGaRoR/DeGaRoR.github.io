@@ -73,7 +73,7 @@ function ring(batch, split) {
   // 19 (cover-split-1): `split` plants on a 0.05 ms budget - a cell over many updates, a step or two each - until none is in the making
   if (split) { let k = 0; do { CR.update(); k++; } while ((CR.stat().pending || CR.stat().queued) && k < 200000); CR.splitUpdates = k; }
   for (let i = 0; i < 4; i++) CR.update();
-  return { B, THREE, R, CR, scene, camera, ctx };
+  return { B, THREE, R, CR, scene, camera, ctx, mix };   // (mix: 18b switches its rock map on for rockPlan alone)
 }
 // every rock / debris instance as a record: geometry height, matrix, colour, threshold
 const REC = (h, m, c, r) => [h.toFixed(3)].concat(Array.from(m).map(v => v.toFixed(4)), c.map(v => v.toFixed(4)), [r.toFixed(6)]).join(',');
@@ -789,8 +789,8 @@ function exclRing() {
     const gf = require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8');
     ok(D && D.full && D.lean && D.off && D.full.ring && D.full.field && D.lean.ring && D.lean.field && D.off.ring.on === false && D.off.field.off === true
        && ['debris', 'grass', 'flowers'].every(k => CUT[k] > 0 && CUT[k] < 1 && D.full.ring[k] === CUT[k] && D.lean.ring[k] === CUT[k])
-       && /COVER_RING\.DENSITY\[S\.cover\]\.ring/.test(gf) && /COVER_RING\.DENSITY\[S\.cover\]\.field/.test(gf) && !/tufts: 70 \}/.test(gf),
-       '18 density-1: one table per cover rung (full / lean / off: the ring and the field), the cuts under 1 on both rungs, gfx_settings reads it (no inline copy)',
+       && /COVER_RING\.KINDS\(S\.cover, KF\)/.test(gf) && /cov\.set\(KS\.ring\)/.test(gf) && /fld\.set\(KS\.field\)/.test(gf) && !/tufts: 70 \}/.test(gf),
+       '18 density-1: one table per cover rung (full / lean / off: the ring and the field), the cuts under 1 on both rungs, gfx_settings reads it through KINDS (no inline copy)',
        'cut ' + JSON.stringify(CUT) + ', field tufts ' + D.full.field.tufts + ' / ' + D.lean.field.tufts);
     // (STAT.by is the LIVE tally - a replant drops the old cells before it plants - so the counts are read after each planting)
     const plant = o => { A.CR.set(o); for (let i = 0; i < 4; i++) A.CR.update(); return Object.assign({}, A.CR.stat().by); };
@@ -801,5 +801,28 @@ function exclRing() {
        'sticks ' + s1 + ' -> ' + s2 + ' (x' + (s1 ? (s2 / s1).toFixed(2) : '?') + '), rocks ' + r1 + ' -> ' + r2);
     A.CR.set({ debris: CUT.debris });
   } catch (e) { ok(false, '18 density-1 runs', (e && e.message || String(e)).slice(0, 200)); } }
+// 18b. COVER-SLIDERS (the user 9 Dec: "sliders per type"): KINDS(rung, factors) at x1 IS the rung's table (ring and field, every key), a
+// factor scales its own kind and no other - rocks x0.5 plants ~half the rocks, the same sticks and bushes, and the rock map's plan (rockPlan)
+// follows the planting; bushes x0 plants no shrub, the same rocks; tufts x0 turns the field off - and gfx_settings has one row per kind
+{ try {
+    const CRm = A.ctx.COVER_RING, D = CRm.DENSITY, one = CRm.KINDS('full', {}), half = CRm.KINDS('lean', { grass: 0.5, sticks: 2, flowers: 0, tufts: 0.5, reach: 0.5 });
+    const same = (a, b) => Object.keys(a).every(k => a[k] === b[k]);
+    ok(same(D.full.ring, one.ring) && one.ring.bushes === 1 && one.ring.rocksK === 1 && same(D.full.field, one.field) && one.rocks.rocksK === 1
+       && half.ring.grass === D.lean.ring.grass * 0.5 && half.ring.debris === D.lean.ring.debris * 2 && half.ring.flowers === 0 && half.ring.reach === Math.round(D.lean.ring.reach * 0.5)
+       && half.field.tufts === Math.round(D.lean.field.tufts * 0.5) && CRm.KINDS('full', { tufts: 0 }).field.off === true && CRm.KINDS('off', { grass: 2 }).ring.on === false,
+       '18b sliders: KINDS at x1 is the rung\'s own table; each factor scales its own key (grass, sticks, flowers, tufts, reach); tufts x0 = no field; the off rung stays off');
+    const plant = o => { A.CR.set(o); for (let i = 0; i < 4; i++) A.CR.update(); return Object.assign({}, A.CR.stat().by); };
+    const planOf = () => { A.mix.forest.rockMap = true; let n = 0; try { for (let cz = -2; cz <= 2; cz++) for (let cx = -2; cx <= 2; cx++) { const r = A.CR.rockPlan(cx, cz, true); n += r ? r.filter(q => q.p && q.p.kind === 'rock').length : 0; } } finally { delete A.mix.forest.rockMap; } return n; };
+    const a = plant({ rocksK: 1, bushes: 1 }), pa = planOf(), b = plant({ rocksK: 0.5 }), pb = planOf(), c = plant({ rocksK: 1, bushes: 0 });
+    const R = o => o.rocksA || 0, Sx = o => o.sticks || 0, B = o => (o.bush || 0) + (o.sapling || 0);
+    ok(R(a) > 20 && Math.abs(R(b) / R(a) - 0.5) < 0.15 && Sx(b) === Sx(a) && B(b) === B(a) && pa > 0 && Math.abs(pb / pa - 0.5) < 0.15,
+       '18b sliders: rocks x0.5 plants ~half the rocks (and the rock map plans ~half), the same sticks and bushes',
+       'rocks ' + R(a) + ' -> ' + R(b) + ', plan ' + pa + ' -> ' + pb + ', sticks ' + Sx(a) + ' -> ' + Sx(b) + ', bushes ' + B(a) + ' -> ' + B(b));
+    ok(B(a) > 0 && B(c) === 0 && R(c) === R(a) && Sx(c) === Sx(a), '18b sliders: bushes x0 plants no shrub, the same rocks and sticks', 'bushes ' + B(a) + ' -> ' + B(c) + ', rocks ' + R(a) + ' -> ' + R(c));
+    plant({ rocksK: 1, bushes: 1 });
+    const gf = require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8');
+    ok(['covGrass', 'covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covTufts', 'covReach'].every(k => gf.includes("'" + k + "'")) && /rockLayerSet\(KS\.rocks\)/.test(gf) && /rm\.replan\(\)/.test(gf),
+       '18b sliders: gfx_settings has a row per kind (grass, bushes, sticks, rocks, flowers, tufts) and the distance; the rocks\' ring and the rock map follow the rocks\' row');
+  } catch (e) { ok(false, '18b sliders run', (e && e.message || String(e)).slice(0, 200)); } }
 console.log('GATE COVER: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);

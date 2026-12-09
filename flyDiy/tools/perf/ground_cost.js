@@ -159,8 +159,10 @@ const INSTRUMENT = `(() => {
       const wet = (x, z) => W.waterH ? W.waterH(x, z) > H(x, z) - 0.05 : false;
       const paved = (x, z) => { const c = W.coverAt ? W.coverAt(x, z, 1) : null; return !!(c && c.kill > 0.2); };
       const cls = (x, z) => W.treeGround(x, z), dry = (x, z) => !wet(x, z) && !paved(x, z);
-      const K = { field: (x, z) => { const c = cls(x, z); return (c === 0 || c === 13) && dry(x, z); },
-                  muskeg: (x, z) => { const c = cls(x, z); return (c === 11 || c === 12) && dry(x, z); },
+      // (9 Dec: the muskeg is a terrain TYPE - the island ttype 3 muskeg, 7 scrub - not a surface class; a field is grass off it)
+      const tt = (x, z) => { const I = W.island, k = I && I.cellAt && I.ttype ? I.cellAt(x, z) : -1; return k < 0 ? -1 : I.ttype[k]; }, mk = (x, z) => { const t = tt(x, z); return t === 3 || t === 7; };
+      const K = { field: (x, z) => { const c = cls(x, z); return (c === 0 || c === 13) && !mk(x, z) && dry(x, z); },
+                  muskeg: (x, z) => mk(x, z) && cls(x, z) !== 3 && dry(x, z),
                   forest: (x, z) => cls(x, z) === 3 && dry(x, z),
                   shore: (x, z) => dry(x, z) && [[25, 0], [-25, 0], [0, 25], [0, -25]].some(([p, q]) => wet(x + p, z + q)) };
       const round = (x, z, f, r) => [[r, 0], [-r, 0], [0, r], [0, -r], [r * 0.7, r * 0.7], [-r * 0.7, -r * 0.7]].every(([a, b]) => f(x + a, z + b));

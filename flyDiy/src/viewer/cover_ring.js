@@ -223,6 +223,21 @@ var COVER_RING = (() => {
     lean: { ring: Object.assign({ on: true, reach: 120, density: 1, castMinH: 1, castMinDebris: 1.0, castMinShrub: 1.2 }, CUT),
             field: { off: false, near: 8, reach: 50, aglFull: 15, aglOff: 50, aglPre: 110, tufts: Math.round(42 * CUT.grass) } },
     off:  { ring: { on: false }, field: { off: true } } };
+  // COVER-SLIDERS (the user 9 Dec, via A0: "give me ample options for finding the best settings, maybe even SLIDERS PER TYPE"): one
+  // factor per kind over the rung's own planting above (1 = the rung as the table says; 0 = none of that kind): grass (the ring's
+  // grass_* cards), bushes (the shrubs, the shaped bushes - blueberry, crowberry ... - the ferns and reeds, the forest edge's shrubs),
+  // sticks (the debris: sticks, logs, stumps), rocks (the ring's and the rocks' ring's, and so the rock map's sprites), flowers (and the
+  // edge's weeds), tufts (the grass field's) and reach (both rings' distance). gfx_settings' rows hold the factors; KINDS turns a rung
+  // and the factors into the ring's, the field's and the rocks' ring's set() objects - the numbers stay in this table.
+  const KINDS = (rung, K) => {
+    const D = DENSITY[rung] || DENSITY.full, k = n => (K && isFinite(+K[n]) ? Math.max(0, +K[n]) : 1), r = k('reach') || 1;
+    const ring = D.ring.on === false ? Object.assign({}, D.ring)
+      : Object.assign({}, D.ring, { grass: D.ring.grass * k('grass'), flowers: D.ring.flowers * k('flowers'), debris: D.ring.debris * k('sticks'),
+                                     bushes: k('bushes'), rocksK: k('rocks'), reach: Math.round(D.ring.reach * r) });
+    const field = D.field.off || k('tufts') <= 0 ? { off: true }
+      : Object.assign({}, D.field, { tufts: Math.max(1, Math.round(D.field.tufts * k('tufts'))), reach: Math.round(D.field.reach * r) });
+    return { ring, field, rocks: { rocksK: k('rocks') } };
+  };
   const FIELD_ON = true;   // the grass field's default (train 43: off; train 44: on - its cost under today's on every view, G2567)
   // (the size fade's ceiling is the field's `sizeMax`: a tuft taller than the reference reaches at most sizeMax x the reach - trees.js FADE_VS uFadeSizeMax)
   const FIELD_TYPES = {
@@ -396,7 +411,9 @@ var COVER_RING = (() => {
     const rockish = c => c.kind === 'rock' || c.kind === 'debris';
     // density-1: a planting dial read as a factor (1 where a ring has none: the field, the lawn, the rocks' own ring)
     const dialK = k => (S[k] === undefined ? 1 : Math.max(0, +S[k]));
-    const coverK = c => c.kind !== 'cover' || shapedOf(c) ? 1 : /^flower_/.test(c.name) ? dialK('flowers') : /^grass/.test(c.name) ? dialK('grass') : 1;
+    // (COVER-SLIDERS, the user 9 Dec: "sliders per type") the bushes dial: the shaped bushes' cards (not the floating lily) and a cover
+    // mesh that is neither grass nor flower (the ferns, the reeds); the shrubs and the forest edge's shrubs below
+    const coverK = c => c.kind !== 'cover' ? 1 : shapedOf(c) ? (c.place.shape === 'float' ? 1 : dialK('bushes')) : /^flower_/.test(c.name) ? dialK('flowers') : /^grass/.test(c.name) ? dialK('grass') : dialK('bushes');
     // THE ROCK SKIN (MOUNTAIN-VEG 17 Nov; the user: "keep your models, which are good and different ... and texture them using the
     // method of the rocks there"): a rock's material (not the debris) takes the ROCK RING's boulder look - rock_ring.js skin(sh): the
     // game's 'cliff' photograph triplanar, toned to the ground's rock, moss on what looks up, the foot darker - with that ring's LIVE
@@ -800,7 +817,7 @@ var COVER_RING = (() => {
     function placeRocks(c, row, F, G, centreMix, cx, cz, C, emit, K) {
       const place = c.place || {};
       const P = protosOf(c); if (!P.length) return 0;
-      const per = ((c.kind === 'debris' ? F.debris : F.rocks) || 0) / 1000 * S.rocks * (row.proportion === undefined ? 1 : row.proportion) * (c.kind === 'debris' ? dialK('debris') : 1);   // (density-1: the debris's cut; the rocks untouched)
+      const per = ((c.kind === 'debris' ? F.debris : F.rocks) || 0) / 1000 * S.rocks * (row.proportion === undefined ? 1 : row.proportion) * (c.kind === 'debris' ? dialK('debris') : dialK('rocksK'));   // (density-1: the debris's cut; COVER-SLIDERS: the rocks' own dial, rocksK - the same on the rocks' ring and in rockPlan, so the rock map's sprites follow)
       if (per <= 0) return 0;
       const x0 = cx * C, z0 = cz * C, sSeed = hashStr(c.name);
       // the alpine rocks (above): the cell's own ground on the mix's band; the rows' exposed rule fades out over it
@@ -1311,7 +1328,7 @@ var COVER_RING = (() => {
         for (const [n, w] of L) { const c = cols.find(q => q.name === n), P = c && protosOf(c); if (P && P.length) { out.push([c, P, w]); tot += w; } }
         return { out, tot }; };
       const SH = set(EDGE_SHRUB), WD = set(EDGE_WEED);
-      const nS = Math.round(K.edgeShrubDens * C * C), nW = Math.round(K.edgeWeedDens * C * C * dialK('flowers'));   // (density-1: the weeds band is the flowers' cut)   // drawn over the cell, kept in their band: the density there
+      const nS = Math.round(K.edgeShrubDens * C * C * dialK('bushes')), nW = Math.round(K.edgeWeedDens * C * C * dialK('flowers'));   // (density-1: the weeds band is the flowers' cut)   // drawn over the cell, kept in their band: the density there
       const ix0 = Math.round(x0), iz0 = Math.round(z0);
       for (let i = 0; i < nS + nW; i++) {
         const weed = i >= nS, x = x0 + hsh(ix0 + i * 7919, iz0 - 31) * C, z = z0 + hsh(ix0 - 17, iz0 + i * 104729) * C;
@@ -1446,7 +1463,7 @@ var COVER_RING = (() => {
           }
           let per = 0;   // per m2
           if (isShrub) { const tot = Object.keys(M.species).filter(k => { const cc = pack.collections.find(q => q.name === k); return cc && cc.kind === 'shrub'; }).reduce((a, k) => a + (M.species[k].proportion === undefined ? 1 : M.species[k].proportion), 0) || 1;
-            per = (F.under || 0) / 1000 * S.shrubs * (row.proportion === undefined ? 1 : row.proportion) / tot; }
+            per = (F.under || 0) / 1000 * S.shrubs * (row.proportion === undefined ? 1 : row.proportion) / tot * dialK('bushes'); }   // (COVER-SLIDERS: the bushes dial)
           // THE BENCH'S COUNT: a cover's density times the MIX's own `forest.cover` (1 for every
           // shipped mix), then the ring's global `density` dial on top. The game used to skip the
           // mix's multiplier and lean on S.density alone.
@@ -1970,7 +1987,7 @@ var COVER_RING = (() => {
         // what the planting reads (a replant); the fade's dials (near, reach, taper, AGL, the size fade's strength) are live
         const PLANT = LAWN ? ['cell', 'dens', 'cutH', 'cutSigma', 'tallH', 'tallSigma', 'stripH', 'stripSigma', 'stripDens', 'lean', 'hRef', 'sizeMax', 'colour', 'match', 'vary', 'tier', 'trunc', 'minCut', 'lawnWet', 'tallCards', 'lakeMargin']
                     : FIELD ? ['cell', 'cards', 'variants', 'tufts', 'sizeMax', 'lakeMargin', 'hK', 'sigmaK', 'blotch', 'clumpM', 'clumpAmp', 'tier', 'hRef', 'colour', 'match', 'vary', 'cutH', 'tallH', 'tallSigma', 'minH', 'cutSigma', 'cutDens', 'stripH', 'stripDens', 'trunc', 'weeds', 'weedsH', 'weedsD', 'green', 'greenDens', 'greenLo', 'greenSpan', 'feather', 'cutFloor', 'texGrass', 'minAlb']
-                            : ['cell', 'density', 'shrubs', 'rocks', 'batch', 'castMinH', 'castMinDebris', 'castMinShrub', 'trunc', 'rockSplit', 'debris', 'grass', 'flowers'];   // (density-1's three cuts)   // (rockSplit: the rocks' own ring's split, 17 Nov)
+                            : ['cell', 'density', 'shrubs', 'rocks', 'batch', 'castMinH', 'castMinDebris', 'castMinShrub', 'trunc', 'rockSplit', 'debris', 'grass', 'flowers', 'bushes', 'rocksK'];   // (density-1's three cuts)   // (rockSplit: the rocks' own ring's split, 17 Nov)
         if (PLANT.some(k => S[k] !== was[k])) api.replant(); return api.get(); },
       species: () => (LAWN ? LAWN_SPECIES.slice() : FIELD ? FIELD_SPECIES.slice() : []),   // what the field plants (the first ring leaves it to it: ctx.owned)
       layer: ROCKS ? 'rocks' : LAWN ? 'lawn' : FIELD ? 'grass' : 'cover',
@@ -2017,6 +2034,6 @@ var COVER_RING = (() => {
     };
     return api;
   }
-  return { make, FIELD_TYPES, FIELD_SPECIES, greenOf, SET_GRASS, LAWN_DEF, LAWN_SPECIES, DENSITY, CUT };   // (DENSITY: the 'ground cover' rungs' table, gfx_settings apply)   // greenOf: GRASS ON GREEN (GATE GREENGRASS) // (the field's table: the biome card's defaults, world_rail)
+  return { make, FIELD_TYPES, FIELD_SPECIES, greenOf, SET_GRASS, LAWN_DEF, LAWN_SPECIES, DENSITY, CUT, KINDS };   // (DENSITY: the 'ground cover' rungs' table, gfx_settings apply)   // greenOf: GRASS ON GREEN (GATE GREENGRASS) // (the field's table: the biome card's defaults, world_rail)
 })();
 if (typeof window !== 'undefined') window.COVER_RING = COVER_RING;
