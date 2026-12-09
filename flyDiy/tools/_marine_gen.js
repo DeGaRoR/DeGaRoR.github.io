@@ -336,7 +336,7 @@ const LOD_NEAR_R = 1.6;   // WS-190 (A): the radius a pro pier's lod-0 edge come
 const PRO_LOOK = {
   deck: { set: 'rough', tint: 0xe4ddd2, rough: 0.95 },      // silver, sun-bleached sawn boards
   beam: { set: 'rough', tint: 0x9c907e, rough: 0.95 },      // the joists, caps, braces, rails: the same timber, in the shade's tone
-  pile: { set: 'darkwood', tint: 0xece6dc, rough: 0.97 },   // creosoted piles: dark at the water by the occlusion ramp, the scan's own brown above it (2.3 % of the light, GATE BLDLIGHT's 2 % floor)
+  pile: { set: 'rough', tint: 0xc2b8a6, rough: 0.97 },     // weathered piles (the user 8 Dec: 'much darker close to the water ... lighter as they are exposed'; 9 Dec, the stills: creosoted darkwood was nearly the weed's own dark, so the tide's gradient never read): the pier's own sawn timber (the deck's and beams' set, no new texture), lighter than the beams in the shade - the weed mix (house hook, under high water) and the wet ramp make the foot dark
   steel: { set: 'galv', tint: 0xd8dcdc, rough: 0.55 },      // hot-dip galvanised fittings
   body: { set: 'concrete', gain: 1.45, rough: 0.9 },      // precast concrete: the pontoons, the guide piles, the abutment and its steps
   buoy: { set: null, tint: 0xff6a00, rough: 0.78 },   // the strip buoys' own orange (rwy_kit BUOY.edge; 0xe2583a dulled read salmon-pink beside them, 9 Dec). Moulded vinyl: NO library set (the user via A0, 8 Dec: textures no bigger than they look) - the strip buoys' shared painted sheet only (rwy_kit.js buoySheet, 256 x 128), its red dulled as theirs, their sheen
@@ -1360,11 +1360,13 @@ function applyFinish(P, F) {
     ud.uDirtOwn.value.setHex(0x3c4a3a);     // weed, not dust: this is a tide mark
     ud.uWander.value = 0;
   }
-  // (WS-190) the fenders and buoys: the salt cloud and a light grime of their own (they ride with the float: no tide mark)
+  // (WS-190) the fenders and buoys WEAR THE STRIP BUOYS' LOOK AND NOTHING ELSE (9 Dec, the stills: their orange read
+  // salmon-pink on the piers - this block mixed the tide's weed in at 45 %, took 30 % of the chroma and laid the salt cloud
+  // over them; the strip buoys have none of it). Their weathering is the strip buoys' painted sheet, as theirs; the house
+  // hook keeps only each one's own tone and streaks (the occlusion channel, wearRound) and the light's noise
   if (PRO_KINDS.indexOf(Math.round(+P.kind)) >= 0 && !PRO_OFF(P) && M.buoy) {
-    HG.cloudWeather(M.buoy, 0.45, 0);
     const ud = M.buoy.userData && M.buoy.userData.dirt;
-    if (ud) { ud.uDirtGain.value = 0.45; ud.uAgeDesat.value = 0.3; ud.uAgeDark.value = 0.15; ud.uDirtOwn.value.setHex(0x3c4a3a); ud.uWander.value = 0; }
+    if (ud) { ud.uDirtGain.value = 0; ud.uAgeDesat.value = 0; ud.uAgeDark.value = 0; ud.uWander.value = 0; }
   }
 }
 
