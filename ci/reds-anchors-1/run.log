@@ -90,3 +90,31 @@ GATE UISMOKE-PHONEFLY: PASS
 [run_gates] 22/36 jobs done · running GPSFACE 301 s, CONTACT 19 s
 [run_gates] 22/36 jobs done · running GPSFACE 331 s, CONTACT 49 s
 [run_gates] 22/36 jobs done · running GPSFACE 361 s, CONTACT 79 s
+[run_gates] 23/36 jobs done · running CONTACT 109 s, RWYKIT 12 s
+[run_gates] 28/36 jobs done · running CONTACT 139 s, PREMISES 8 s
+[run_gates] 28/36 jobs done · running CONTACT 169 s, PREMISES 38 s
+[run_gates] 28/36 jobs done · running CONTACT 199 s, PREMISES 68 s
+[run_gates] 32/36 jobs done · running CONTACT 229 s
+[run_gates] 32/36 jobs done · running CONTACT 259 s
+[run_gates] 33/36 jobs done · running DMGSKINGPU 11 s
+[run_gates] 33/36 jobs done · running DMGSKINGPU 41 s
+[run_gates] 33/36 jobs done · running DMGSKINGPU 72 s
+[run_gates] 33/36 jobs done · running DMGSKINGPU 102 s
+=== DMGSKINGPU ===
+  ok    RIDE_VS carries the mirror's steps (the 8 slots on the dominant's hemisphere, the normalised turn, the offset turned, the drape, the frame, B^T n)
+  57/57 checks
+GATE DMGSKINGPU: PASS
+=== PROGRAMS ===
+  ok   10 aa_resolve.js marks its six passes
+  ok   8 the standard boots' census: none pinned - NOT PINNED YET: garage-cold, world-noon, world-night (a boot on the box, then program_report.js --pin)
+GATE PROGRAMS: PASS
+[run_gates] 34/36 jobs done · running FRAMECOST 26 s
+[run_gates] 34/36 jobs done · running FRAMECOST 56 s
+[run_gates] 34/36 jobs done · running FRAMECOST 86 s
+[run_gates] 34/36 jobs done · running FRAMECOST 116 s
+[run_gates] 34/36 jobs done · running FRAMECOST 146 s
+[run_gates] 34/36 jobs done · running FRAMECOST 176 s
+[run_gates] 34/36 jobs done · running FRAMECOST 206 s
+[run_gates] 34/36 jobs done · running FRAMECOST 236 s
+[run_gates] 34/36 jobs done · running FRAMECOST 266 s
+[run_gates] 34/36 jobs done · running FRAMECOST 296 s
