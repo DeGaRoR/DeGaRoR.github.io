@@ -17,3 +17,24 @@
 [run_gates] 0/25 jobs done · running SIMWORKER-FLOAT 511 s
 [run_gates] 0/25 jobs done · running SIMWORKER-FLOAT 541 s
 [run_gates] 0/25 jobs done · running SIMWORKER-FLOAT 571 s
+[run_gates] 1/25 jobs done · running HOUSEWORKER 10 s, PREMCOOK 10 s
+[run_gates] 1/25 jobs done · running HOUSEWORKER 40 s, PREMCOOK 40 s
+[run_gates] 1/25 jobs done · running HOUSEWORKER 70 s, PREMCOOK 70 s
+[run_gates] 1/25 jobs done · running HOUSEWORKER 100 s, PREMCOOK 100 s
+[run_gates] 1/25 jobs done · running HOUSEWORKER 130 s, PREMCOOK 130 s
+[run_gates] 1/25 jobs done · running HOUSEWORKER 160 s, PREMCOOK 160 s
+[run_gates] 1/25 jobs done · running HOUSEWORKER 190 s, PREMCOOK 190 s
+[run_gates] 1/25 jobs done · running HOUSEWORKER 220 s, PREMCOOK 220 s
+[run_gates] 1/25 jobs done · running HOUSEWORKER 250 s, PREMCOOK 250 s
+[run_gates] 1/25 jobs done · running HOUSEWORKER 280 s, PREMCOOK 280 s
+[run_gates] 1/25 jobs done · running HOUSEWORKER 310 s, PREMCOOK 310 s
+[run_gates] 1/25 jobs done · running HOUSEWORKER 341 s, PREMCOOK 341 s
+[run_gates] 1/25 jobs done · running HOUSEWORKER 371 s, PREMCOOK 371 s
+[run_gates] 1/25 jobs done · running HOUSEWORKER 401 s, PREMCOOK 401 s
+[run_gates] 1/25 jobs done · running HOUSEWORKER 431 s, PREMCOOK 431 s
+[run_gates] 1/25 jobs done · running HOUSEWORKER 461 s, PREMCOOK 461 s
+[run_gates] 1/25 jobs done · running HOUSEWORKER 491 s, PREMCOOK 491 s
+[run_gates] 1/25 jobs done · running HOUSEWORKER 521 s, PREMCOOK 521 s
+[run_gates] 2/25 jobs done · running HOUSEWORKER 551 s, HITBOX 10 s
+[run_gates] 2/25 jobs done · running HOUSEWORKER 581 s, HITBOX 40 s
+[run_gates] 2/25 jobs done · running HOUSEWORKER 611 s, HITBOX 70 s
