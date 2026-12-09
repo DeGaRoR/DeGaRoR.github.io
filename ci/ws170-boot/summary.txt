@@ -6,3 +6,8 @@ NOCONES PASS
 GATE NOCONES: PASS
 NOCONES   PASS   615.1 s
 BATTERY: PASS
+
+NOTE (worker-2): NOCONES's page half did NOT skip here - this container has a headless Chromium, so the page half ran
+(its row 11 "no page exception from the load through the frames (0)" is the page half) and the gate's own line is
+"GATE NOCONES: PASS". run_gates without --verbose printed only that last row, not the source rows; a --verbose re-run
+(job ws170-boot-v, same ref, same branch, dir ci/ws170-boot-v/) is queued to list every row.
