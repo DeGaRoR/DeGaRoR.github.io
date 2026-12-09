@@ -1,0 +1,65 @@
+GLIDE PASS
+SAILPLANE PASS
+SOAR PASS
+UNIFY FAIL (2/4 shards: FAIL FAIL) | FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [short, STOL] | judged NO
+ARCHETYPES FAIL (3/4 shards: FAIL (1) FAIL (3) FAIL (1)) | FAIL   Chinook-alike: the circuit completes — rejected-takeoff
+HUB PASS
+NACELLE PASS
+LIGHTWING PASS
+RODROW PASS
+ULTRALIGHT PASS
+WATERTANK PASS
+BETA FAIL | FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (50 list:50 (build 2026-12-07), 106 list:106 (build 2026-12-07), 107 list:107 (build 2026-12-07), 111 list:111 (build 2026-12-07))
+DESIGN PASS
+WINGFLEX PASS
+PLANELISTS PASS
+NEWPLANE PASS
+NEWPLANE-BUILDS PASS
+STOL FAIL | FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =,
+MEDIA PASS
+TECH PASS
+MONOWHEEL PASS
+DESIGNCHECK FAIL | FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+TANKMOUNT PASS
+BENCH FAIL | FAIL builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 9; now 10, 10)
+FLEX FAIL (1/3 shards: FAIL) | FAIL  tail arm: the tube factor is live (K 1 reads 3x softer in rise or roll)
+LOAD FAIL | FAIL  every airframe survived the ultimate load
+ENGINELESS PASS
+CARDS PASS
+PLANEFICHE PASS
+TRAILER PASS
+WINCH PASS
+GEOPARITY FAIL | FAIL   cessna: wing mean +0.016/-0.001 worst +0.049/-0.001 chord +0.017 | stab mean +0.001/-0.000 worst +0.060/-0.000 chord -0.198 | fin mean +0.059/+0.000 worst +0.192/+0.000 chord -0.326  <- fin mean dx +0.059; fin worst dx +0.192
+JOINPARITY FAIL | FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+TOW CUT | FAIL CIRCUIT  archaeopteryx: released at 95 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 220 m out, glide ratio flown 1.2: ; landed on the runway, 1999 m in (1485 past the aim), 5.0 m off the centreline, sink 16.04 m/s, 326 m || [spawn error] ETIMEDOUT after 1800000 ms
+DERIVED CUT | [spawn error] ETIMEDOUT after 1800000 ms
+BATTERY: PASS
+=== CMD exit=0 2026-12-09T04:25:40Z
+BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-09T04:43:56Z
+BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-09T05:31:07Z
+BATTERY: PASS
+=== CMD exit=0 2026-12-09T05:35:17Z
+BATTERY: PASS
+=== CMD exit=0 2026-12-09T05:44:20Z
+BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-09T05:56:40Z
+BATTERY: PASS
+=== CMD exit=0 2026-12-09T05:58:29Z
+BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-09T06:07:11Z
+BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-09T06:20:47Z
+BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-09T06:33:35Z
+BATTERY: PASS
+=== CMD exit=0 2026-12-09T06:33:57Z
+BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-09T06:38:40Z
+BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-09T06:40:20Z
+BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-09T07:10:23Z
+BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-09T07:40:26Z
