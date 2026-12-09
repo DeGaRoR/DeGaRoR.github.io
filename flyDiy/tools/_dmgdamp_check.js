@@ -22,6 +22,12 @@
 //   - the last window <= 0.5 x the damper-off run's (DEFDAMP still does the work, the beams' own dampers alone do less);
 //   - every window within 10 % of the old damper's (the deformation is damped as before: a pluck carries no rotation
 //     worth the name, so the old and the new damper see the same deformation).
+// THE ENGINES ARE OFF (8 Dec 2026, * Deform; REDS sweep): G2080 ENGINE-TORQUE gave the running propeller its reaction
+// torque and gyroscopic couple (H = I_p Omega forward, the airframe pays H x omega) - with the reset's idling engines every
+// spin drifted (pitch 8-21 %, yaw 0.2-0.6 %, roll 0.3-2.8 % in 10 s: the gyro's order, H along roll), the airframe's L
+// traded with the rotor's. This gate measures the deformation damper, so the airframe spins with the propeller's four
+// moments off (PAR.propFx all 0, as GATE ENGTORQUE's INERT row) and its key off. The key alone changed nothing (the
+// drift identical to 3 digits: a keyed-off prop windmills on in vacuum); the card's and the solver's masses agree.
 //   node tools/_dmgdamp_check.js [--show]       -> "GATE DMGDAMP: PASS|FAIL"
 'use strict';
 const path = require('path');
@@ -38,8 +44,19 @@ function vacSim(key, mode) {
   const d = L.defOf(key, { elastic: true });
   if (mode === 'mean') d.params.defDampMean = true;
   if (mode === 'off') d.params.defDamp = 0;
-  const sim = C.makeSim(d, null); sim.reset(0);
+  // the propeller's moments OFF (PAR.propFx, read once per makeSim): since G2080 ENGINE-TORQUE (12 Oct; on master with
+  // a69f31fda) the prop is a rotor whose reaction torque and gyroscopic couple trade angular momentum with the airframe -
+  // real physics (GATE ENGTORQUE's), but the rotor's H is not in the node set's L: the vacuum premise (no torque about
+  // the CG) holds only without it. The key alone does not do it: in vacuum a keyed-off prop windmills on (968 rpm at
+  // 10 s on the Cub's pitch spin) and its gyro still pays H x omega
+  const FX0 = C.PAR.propFx;
+  C.PAR.propFx = { torque: 0, gyro: 0, pfactor: 0, swirl: 0 };
+  let sim;
+  try { sim = C.makeSim(d, null); } finally { C.PAR.propFx = FX0; }
+  sim.reset(0);
   sim.setAtmos(VAC, 0);
+  // and the engines' key off (no idle thrust at a mount off the CG)
+  for (let i = 0; i < (sim.eng || []).length; i++) sim.setEngine(i, { key: 'off' });
   for (let i = 0; i < sim.n; i++) sim.p[i*3+1] += 3000;
   return { sim, m: d.nodes.map(nd => nd.m), def: d };
 }
