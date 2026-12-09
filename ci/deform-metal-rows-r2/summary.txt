@@ -10,3 +10,7 @@
           (the ensembles: 434 s)
     70/73 checks
   GATE TREECRASH: FAIL
+## step 4/4: cd flyDiy && node tools/_obstacle_check.js   [exit 1]
+    ok   a settlement building answers near() at its own place
+  25 checks, 1 failed
+  GATE OBSTACLE: FAIL
