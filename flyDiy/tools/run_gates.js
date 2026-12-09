@@ -603,6 +603,7 @@ const GATES = [
   // G584: the programs - the real three on a fake GL: the depth warm-up is the shadow pass's own set, two
   // boots key and link the same sources, a bake links each program once, the off-scene passes are listed
   { id: 'PROGRAMS', file: '_program_check.js', tier: 'core' },
+  { id: 'SETTLEWARM', file: '_settlewarm_check.js', tier: 'core', wall: 30 },   // FREEZE A (A0 9 Dec): ?settlewarm=1's settled warm leaves the garage's first frame (the frame + the reflection cube) nothing to link - real three r186 on the fake GL; the cube's swap on the LOD level its camera picks; a late landing compiled by the settle pass
   { id: 'CUTFOLD', file: '_cutfold_check.js', tier: 'core' },   // the crash's cut folded into the base program (its copy links nothing), ON by default (perf-lead-20); ?cutfold=0 = the old copy, byte for byte
   // G585: the cover ring's rocks and debris as batches - the same instances, reach and thresholds, a draw per batch
   { id: 'COVER', file: '_cover_check.js', tier: 'core' },   // G585 the batches; G2561 the count truncation (the picture to the pixel); G2563 the grass field (tufts, lengths, colour, tiers)

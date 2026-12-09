@@ -246,7 +246,23 @@ var PROG_WARM = (() => {
     };
     return G;
   }
-  const api = { depthVariants, fogless, passes, twin, standIn, guard };
+  // SETTLE-WARM (?settlewarm=1 in app.js, 9 Dec - PERF-LEAD's cold first visits): A THREE.LOD's level is picked by the
+  // renderer, per camera, INSIDE the render (projectObject -> LOD.update(camera)). A walk of the visible objects made
+  // before a render meets the levels the LAST camera picked: the room's reflection cube (its camera mid-floor) picks other
+  // levels of the shed's props than the frame's camera, so its plain-material swap and its compile both missed them, and
+  // the first garage frame linked five programs in the cube's draw (1.6 s; fv3_ewcd_warm_1, programs 189-193).
+  // lodShown: every level of every visible LOD shown while fn runs (a nested LOD too: a level shown during the walk is
+  // walked), then put back - the next render's LOD.update picks again. walkDrawn: traverseVisible plus those levels,
+  // what ANY camera's pick may draw.
+  function lodShown(scene, fn) {
+    const shown = [];
+    if (scene && scene.traverseVisible) scene.traverseVisible(o => {
+      if (o.isLOD && o.levels) for (const l of o.levels) if (l && l.object && !l.object.visible) { l.object.visible = true; shown.push(l.object); }
+    });
+    try { return fn(); } finally { for (const o of shown) o.visible = false; }
+  }
+  function walkDrawn(scene, visit) { return lodShown(scene, () => scene.traverseVisible(visit)); }
+  const api = { depthVariants, fogless, passes, twin, standIn, guard, lodShown, walkDrawn };
   if (typeof window !== 'undefined') window.PROG_WARM = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   return api;

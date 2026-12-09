@@ -245,6 +245,16 @@
   //                  "ready" covers the link, not that). With the flag the boot's compile step ends, under its screen, with a
   //                  warm draw of the room (warmDrawSliced: one primitive per material / kind / layout into aa.target(), then
   //                  its shadow pass) so the variants are built before the reveal. FLYDIY_GARAGE_WARM = { drawn, shadow, ms }.
+  //   ?settlewarm=1  FREEZE A, the SETTLED KEYS (PERF-LEAD's cold first visits of 9 Dec: ?garagewarm=1 bought nothing - the
+  //                  garage's freezes were programs it never made). Two causes, both under the boot screen:
+  //                  - The props are THREE.LODs, whose level the renderer picks per camera inside the render. The cube's
+  //                    plain swap walks the visible objects BEFORE its render, so the levels the cube's camera picks drew
+  //                    with their own materials: five programs the cube was never meant to have, 1.6 s, in its draw.
+  //                  - A compile made before the room settled: what lands after the passes links on its first draw.
+  //                  With the flag: the cube's swap and the compile step's walks show every LOD level (PROG_WARM.lodShown).
+  //                  After the texture uploads, one more incremental pass compiles what changed since and draws the
+  //                  frame's and the shadow pass's first primitives (garageSettleWarm). FLYDIY_SETTLE_WARM:
+  //                  { made, ms, missed() } - missed() lists the programs made after it (the reveal's, if any).
   //   ?latelinks=1   A MEASURE, not a behaviour to keep: the load WITHOUT the two sets of programs it links for views
   //                  the player may never open - the damage look's awake programs (scuffPrelink: every exterior skin
   //                  again with the scuff block, ~30 programs of 225 KB) and the see-through view's twins
@@ -273,7 +283,7 @@
   const LAB = { gf: LABQ('boot=garagefirst') || GF_DEFAULT, gfS: { armed: false, running: false, done: false, fast: false, joining: false, warm: !LABQ('gfwarm=0'), bufWarm: !LABQ('gfbuf=0'), cloudEarly: !LABQ('gfcloud=late'), step: null, log: [], passed: {}, waits: {}, t0: 0, ms: 0, revealAt: 0,
       inputAt: -1e9, deadline: 0, restMs: GFN('gfrest', 12), busyMs: GFN('gfbusy', 3), delayMs: GFN('gfdelay', 1500), worstSlice: 0, slices: 0, why: null, err: null },
     coverK: GFN('coverbudget', 0), coverSet: null,   // (?coverbudget=K: see labCoverBudget)
-    noLogs: LABQ('shaderlogs=0'), wcSliced: LABQ('wcsliced=1'), firstUse: LABQ('firstuse=1'), lampsFixed: LABQ('lampsfixed=1'), cubeLean: LABQ('cubelean=1'), cubeSkipped: 0, lateLinks: LABQ('latelinks=1'), lateSkipped: 0,
+    noLogs: LABQ('shaderlogs=0'), wcSliced: LABQ('wcsliced=1'), firstUse: LABQ('firstuse=1'), lampsFixed: LABQ('lampsfixed=1'), cubeLean: LABQ('cubelean=1'), cubeSkipped: 0, settleWarm: LABQ('settlewarm=1'), lateLinks: LABQ('latelinks=1'), lateSkipped: 0,
     groundFirst: LABQ('groundfirst=1'), ground: { at: {}, n: 0, keys: [], keysCompile: null, same: null, err: null }, paveFirst: LABQ('pavefirst=1'), pave: { handed: false, at: 0, readyAt: 0, sig: null, sigCompile: null, err: null },
     lateBg: LABQ('latelinks=bg'), bg: { armed: false, revealed: false, revealAt: 0, running: false, done: false, xrayRun: false, startedAt: 0, xrayMs: 0, ms: 0, xrayLinks: 0, scuffLinks: 0, twins: 0, noTwin: 0, err: null } };
   if (LAB.noLogs && renderer.debug) renderer.debug.checkShaderErrors = false;
@@ -1354,7 +1364,9 @@
   function cubePlainSwap(S) {
     if (!CUBE_PLAIN || !S) return () => {};
     const back = [];
-    S.traverseVisible(o => { if (!o.isMesh || !o.material) return; const m = o.material;
+    // (?settlewarm=1: every LOD level too - the cube's camera picks its own levels inside the render: PROG_WARM.lodShown)
+    const walk = LAB.settleWarm && typeof PROG_WARM !== 'undefined' && PROG_WARM.walkDrawn ? f => PROG_WARM.walkDrawn(S, f) : f => S.traverseVisible(f);
+    walk(o => { if (!o.isMesh || !o.material) return; const m = o.material;
       const p = Array.isArray(m) ? m.map(cubePlainOf) : cubePlainOf(m);
       if (p !== m) { back.push([o, m]); o.material = p; } });
     return () => { for (let i = back.length - 1; i >= 0; i--) back[i][0].material = back[i][1]; };
@@ -24510,6 +24522,35 @@
         .then(s => { window.FLYDIY_GARAGE_WARM = { drawn: k, shadow: s, ms: Math.round(performance.now() - t0) }; }))
       .catch(e => console.warn('garage warm draw:', e && e.message));
   }
+  // FREEZE A, THE SETTLED KEYS (?settlewarm=1, off by default - LAB's note; GATE SETTLEWARM holds the mechanism in node).
+  // A walk shows every LOD level of the room (PROG_WARM.lodShown), so a compile meets the levels each camera may pick;
+  // the cube's dress over it (its subjects hidden, its plain stand-ins - cubePlainSwap walks the same levels)
+  const SETTLE_DRESS = {
+    frame: f => PROG_WARM.lodShown(hangarScene, f),
+    cube: f => PROG_WARM.lodShown(hangarScene, () => probeCompileDress(f)),
+  };
+  // the room as it stands after its uploads - a crew, a prop or the aeroplane's rebuild landed since the compile step's
+  // first passes re-keys its materials: the same passes again (a known key costs its lookup; only what changed links),
+  // then the frame's and the shadow pass's first primitives drawn, so their draw-time variants are built here too
+  const SETTLE = { keys: null, made: 0, ms: 0, drawn: 0, shadow: 0, err: null };
+  if (typeof window !== 'undefined') window.FLYDIY_SETTLE_WARM = {
+    get made() { return SETTLE.made; }, get ms() { return SETTLE.ms; }, get drawn() { return SETTLE.drawn; }, get err() { return SETTLE.err; },
+    // the programs made AFTER the settled warm: [{ name, key }] - the reveal's, if the warm missed any (null before it ran)
+    missed: () => SETTLE.keys ? renderer.info.programs.filter(p => !SETTLE.keys.has(p.cacheKey)).map(p => ({ name: p.name, key: p.cacheKey })) : null,
+  };
+  function garageSettleWarm() {
+    const t0 = performance.now(), keysNow = () => new Set((renderer.info && renderer.info.programs || []).map(p => p.cacheKey));
+    const before = keysNow(), tgt = aa && aa.target ? aa.target() : null;
+    return compileSliced(hangarScene, ensureEnvRT(), null, false, SETTLE_DRESS.cube)
+      .then(() => compileDepthVariants(hangarScene, true, SETTLE_DRESS.cube))
+      .then(() => compileSliced(hangarScene, tgt, null, false, SETTLE_DRESS.frame))
+      .then(() => compileDepthVariants(hangarScene, true, SETTLE_DRESS.frame))
+      .then(() => warmDrawSliced(hangarScene, tgt, null, null, SETTLE_DRESS.frame))
+      .then(k => { SETTLE.drawn = k; return warmDrawSliced(hangarScene, tgt, null, null, SETTLE_DRESS.frame, { shadow: true }); })
+      .then(s => { SETTLE.shadow = s; })
+      .catch(e => { SETTLE.err = e && e.message || String(e); console.warn('garage settle warm:', SETTLE.err); })
+      .then(() => { const now = keysNow(); SETTLE.keys = now; SETTLE.made = [...now].filter(k => !before.has(k)).length; SETTLE.ms = Math.round(performance.now() - t0); });
+  }
   bootStep('compile', 'compiling the shaders', 14, () => {
     shedCompileStarted = true;   // G1999b: from here a new light set preps (GARAGE_LIGHTS_PREP)
     const done = () => { envDeferred = false; if (envDirty || !envPM) { envDirty = false; bakeHangarEnv(); } if (hangar && hangar.bakeGroundShadow) hangar.bakeGroundShadow(renderer, hangarScene); };
@@ -24529,14 +24570,17 @@
     const settled = () => (typeof BOOT.settled !== 'function') || BOOT.settled(['props', 'crew', 'crewBuild']);
     const t0 = performance.now();
     const whenComplete = () => new Promise(res => { const poll = () => { if (settled() || performance.now() - t0 > 8000) res(); else setTimeout(poll, 50); }; poll(); });
+    // (?settlewarm=1: each walk with every LOD level shown - the cube's camera and the frame's pick their own: SETTLE_DRESS)
+    const cubeD = LAB.settleWarm ? SETTLE_DRESS.cube : probeCompileDress, frameD = LAB.settleWarm ? SETTLE_DRESS.frame : undefined;
     return whenComplete().then(() => shaderProgress(pmremWarmBake().then(() => { shedEnvKey(); })
-      .then(() => compileSliced(hangarScene, ensureEnvRT(), null, false, probeCompileDress))
+      .then(() => compileSliced(hangarScene, ensureEnvRT(), null, false, cubeD))
       // The cube bake renders shadow maps as well as room materials. Link their
       // depth/distance programs in the existing lit-scene state before that draw.
-      .then(() => compileDepthVariants(hangarScene, true, probeCompileDress))
-      .then(() => { done(); return pass(aa && aa.target ? aa.target() : null); })
-      .then(() => compileDepthVariants(hangarScene, true)), 'garage'))   // G680: its shadow pass and the full-screen passes too
+      .then(() => compileDepthVariants(hangarScene, true, cubeD))
+      .then(() => { done(); return frameD ? compileSliced(hangarScene, aa && aa.target ? aa.target() : null, null, false, frameD) : pass(aa && aa.target ? aa.target() : null); })
+      .then(() => compileDepthVariants(hangarScene, true, frameD)), 'garage'))   // G680: its shadow pass and the full-screen passes too
       .then(() => (typeof renderer.initTexture === 'function') ? uploadSliced(hangarScene, 'compile', 'uploading the textures') : null)   // G999: not in the first frame
+      .then(() => LAB.settleWarm ? garageSettleWarm() : null)   // FREEZE A (?settlewarm=1): the settled keys, compiled and drawn once
       .then(() => GARAGE_WARM ? garageWarmDraw() : null)   // FREEZE A (?garagewarm=1): the first draws, under this screen
       .then(() => { tripKeys.shedCompile = gfxKey(); })   // B9: the graphics the shed was compiled for (the Fly press re-checks)
       .catch(e => { console.warn('boot compile:', e && e.message); done(); });
