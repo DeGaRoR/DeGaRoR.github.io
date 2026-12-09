@@ -1,0 +1,9 @@
+note: run alone (this worker runs one job at a time), exactly as sent; no --no-build was sent, so run_gates builds by default; nothing committed.
+job: reds-17-instant
+ref: ee6716e469ea69793ae7216af076de14ddf6f585
+sha: ee6716e469ea69793ae7216af076de14ddf6f585
+start: 2026-12-09T19:36:25Z
+nproc: 4
+node: v22.23.5
+cmd: cd flyDiy && GATES_CORE=1 node --max-old-space-size=6144 tools/run_gates.js --jobs=1 --only=INSTANT,COMMITHYGIENE
+out: claude/ci-results-reds-17-instant (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

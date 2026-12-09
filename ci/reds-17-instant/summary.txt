@@ -1,0 +1,2 @@
+INSTANT NO VERDICT (no GATE line in log: still running)
+COMMITHYGIENE NO VERDICT (no GATE line in log: still running)
