@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-09T12:25:52Z)
+# WORKER-3 status (2026-12-09T12:57:24Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -69,6 +69,7 @@ Alive. This worker cannot message sessions back: this file and the result branch
 - A0 Assist (11:1xZ): a0-h137 (4059b3de4, master side 5802d55cc) received; runs right after a0-h131c.
 - (11:5xZ) a0-h131 done, pushed (superseded by a0-h131c, which started now). Step 1: all 8 PASS. Step 2: LINKFLEX, POSEHIDDEN, ROOMMERGE, CLOUD, CLOUDSOFT, UISMOKE PASS; SHEDSHADOW 1 FAIL (8 retro's shed frame: the cache draws 95 % of the full pass, limit 40 %).
 - A0 Assist (12:2xZ): a0-h140n (02261e835, build; master side 5802d55cc) received; runs right after a0-h137 (a0-h131c running since 11:54Z, step 1 all 9 PASS).
+- World · airfields (12:5xZ): pavlod-c (claude/wip/pav-far-lod, eedf761c0, build) received, queued in arrival order at the END (behind ~19 jobs; many hours). Only A0 can move it up.
 
 ## Running now
 a0-h131c
@@ -93,7 +94,8 @@ a0-h131c
 17. pilot-taxi2-c - claude/pilot-taxi2-pin (3ba6ae022), build
 18. tutreg3-s - c0be5076c44b61c4b32bcf42bd8cf417408e03cf (c0be5076c), build
 19. jp-game-1 - 9146c3db0105a987d83f6da43d757ebe37e12321 (9146c3db0)
-20. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+20. pavlod-c - claude/wip/pav-far-lod (eedf761c0), build
+21. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
