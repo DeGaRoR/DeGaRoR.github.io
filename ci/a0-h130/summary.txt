@@ -81,24 +81,51 @@
   NO VERDICT DMGDAMP (still running)
   NO VERDICT DMGFABRIC (still running)
   NO VERDICT DMGSCAR (still running)
-  NO VERDICT DMGFPS (still running)
   NO VERDICT HULL (still running)
   NO VERDICT SIMWORKER (still running)
-  NO VERDICT TAILWHEEL (still running)
-  NO VERDICT WILGAGEAR (still running)
   NO VERDICT DMGDETERMINISM (still running)
   NO VERDICT JOIN (still running)
-  NO VERDICT DMGSETTLE (still running)
   NO VERDICT DMGWRECK (still running)
   NO VERDICT ENGTORQUE (still running)
   NO VERDICT TREECRASH (still running)
-  NO VERDICT DMGCLUSTERS (still running)
-  NO VERDICT TAXICLEAR (still running)
-  NO VERDICT LINEUP (still running)
+  NO VERDICT TREECRASH (a run was killed: ETIMEDOUT/spawn error; any GATE lines below are partial)
+  NO VERDICT TAXICLEAR (a run was killed: ETIMEDOUT/spawn error; any GATE lines below are partial)
   NO VERDICT OBSTACLE (still running)
-  NO VERDICT WINCH (still running)
   GATE PILOT: PASS
   GATE PILOT: PASS
   GATE PILOT: PASS
     FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
   GATE TAKEOFF: FAIL
+    FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 6.33 m (billboard ob:tw_g_launch), driven 2.09 m (prop tw_s_summit/pilothut#bin_metal2))
+  [spawn error] ETIMEDOUT after 1800000 ms
+  (exit code null)
+    FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.6, -7868.6) in TAXI, t 5 s), crashed false)
+  GATE TAXICLEAR: FAIL (1)
+    FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: the altiport (280 m) too short for it from where it lines up - the take-off rejected, said, and stopped on the strip  (no rejection said | LINEUP>STOP>HOLD>ROLL>LIFTOFF, stopped -135.8 m along / -0.6 m across the str
+    FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: touched nothing  (0 node contacts, 0 trunk hits, crashed true)
+  GATE TAXICLEAR: FAIL (2)
+  GATE TAXICLEAR: PASS
+  FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+    FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+    FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+    FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+    FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+    FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+  GATE LINEUP: FAIL (6)
+    FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
+  GATE TAILWHEEL: FAIL (1)
+  GATE WINCH: PASS
+    FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 1.07 (wing, compression)
+    FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.5); pieces median 2 -> 4 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13636.099999999999 (pooled p10-p
+  [spawn error] ETIMEDOUT after 1800000 ms
+  (exit code null)
+  GATE WILGAGEAR: PASS
+    FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+    FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.70 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+    FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.897 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at
+  GATE DMGCLUSTERS: FAIL
+  GATE DMGFPS: PASS
+    FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+    FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
+    FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
+  GATE DMGSETTLE: FAIL
