@@ -27662,38 +27662,8 @@
      ]
     }
    },
-   {
-    "id": "tw_g_ridge",
-    "kind": "billboard",
-    "key": "rwy:RIDGE",
-    "x": 273.56,
-    "z": -7819.14,
-    "yaw": -1.0472,
-    "w": 0.9,
-    "stage": {
-     "track": "resort",
-     "show": [
-      1,
-      null
-     ]
-    }
-   },
-   {
-    "id": "tw_g_launch",
-    "kind": "billboard",
-    "key": "rwy:LAUNCH",
-    "x": 324.96,
-    "z": -7802.17,
-    "yaw": 2.0944,
-    "w": 0.9,
-    "stage": {
-     "track": "resort",
-     "show": [
-      1,
-      null
-     ]
-    }
-   },
+
+
    {
     "id": "tw_g_lookout",
     "kind": "billboard",
