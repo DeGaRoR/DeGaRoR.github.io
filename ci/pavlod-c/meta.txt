@@ -11,3 +11,6 @@ batched: the --only list split into batches of 6, the rest of the command unchan
 cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=PAVEXACT,CONTACT,WORLD,TERRAINMATCH,RWYKIT,RWYLIGHTS
 batch exit: 1 21:53:08
 out: claude/ci-results-pavlod-c (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=AFB0220
+batch exit: 0 22:02:38
+end: 2026-12-09T22:02:38Z

@@ -26,4 +26,4 @@ TERRAINMATCH FAIL (GATE TERRAINMATCH: FAIL)
     FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4715838 (patch 1245280, pavement 3462366, tier 8192))
 RWYKIT PASS
 RWYLIGHTS PASS
-AFB0220 PENDING (not run yet)
+AFB0220 PASS

@@ -355,3 +355,33 @@ total           1514.6 s
 wall             576.2 s  (jobs 3)
 
 BATTERY: FAIL — never deliver red.
+##### node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=AFB0220
+[run_gates] 0/1 jobs done · running AFB0220 30 s
+[run_gates] 0/1 jobs done · running AFB0220 60 s
+[run_gates] 0/1 jobs done · running AFB0220 90 s
+[run_gates] 0/1 jobs done · running AFB0220 120 s
+[run_gates] 0/1 jobs done · running AFB0220 150 s
+[run_gates] 0/1 jobs done · running AFB0220 180 s
+[run_gates] 0/1 jobs done · running AFB0220 210 s
+[run_gates] 0/1 jobs done · running AFB0220 240 s
+[run_gates] 0/1 jobs done · running AFB0220 270 s
+[run_gates] 0/1 jobs done · running AFB0220 300 s
+[run_gates] 0/1 jobs done · running AFB0220 330 s
+[run_gates] 0/1 jobs done · running AFB0220 360 s
+[run_gates] 0/1 jobs done · running AFB0220 390 s
+[run_gates] 0/1 jobs done · running AFB0220 420 s
+[run_gates] 0/1 jobs done · running AFB0220 450 s
+[run_gates] 0/1 jobs done · running AFB0220 480 s
+[run_gates] 0/1 jobs done · running AFB0220 510 s
+[run_gates] 0/1 jobs done · running AFB0220 541 s
+=== AFB0220 ===
+  ok   flown off w2 onto the rough lane, the C172 lands fine (lateral -0.61 m, 280 m from the centre (phase FLARE); none crashed, 0 members broken)
+40 checks, 0 failed
+GATE AFB0220: PASS
+
+──────── summary ────────
+AFB0220   PASS   557.0 s
+total            557.0 s
+wall             557.0 s  (jobs 3)
+
+BATTERY: PASS
