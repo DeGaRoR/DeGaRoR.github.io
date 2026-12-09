@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-09T23:14:29Z)
+# WORKER-3 status (2026-12-09T23:16:10Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -83,13 +83,15 @@ Alive. This worker cannot message sessions back: this file and the result branch
 - Pilot (20:3xZ): pilot-thu-c-x2 and pilot-thu-c-m REPLACED in place (neither had started) by pilot-thu2-c-x (956768327) and pilot-thu2-c-m (03e8b05d2), pinned, no build, the same two batches with a push after each. Queue now: piers-a-6 (running since 20:29Z, 22 gates), tutreg3-s, jp-game-1, pavlod-c, then yours 5th and 6th - expected tonight, well before Thursday morning unless the box is restarted.
 - (21:3xZ) piers-a-6 done, pushed (on the cook commit 50ffca2a0, built in its worktree). 17 PASS incl. PIERS, PREMCOOK, PREMISES, MAPBAKE, BLDLIGHT, TARR, BUILT, COMMITHYGIENE; FAIL: OBSTACLE, TAXICLEAR (3 shards), FRAMECOST (14); NO VERDICT: HOUSEWORKER (ETIMEDOUT 30 min), SCENERYLIGHTS (AssertionError, no GATE line). tutreg3-s next.
 - World (23:0xZ): ws170-framecost received; runs NEXT after pilot-thu2-c-m (running since 22:57Z; the queue is otherwise empty, ahead of the baselines). A = master e0427c1d8 (full SHA e0427c1d8e14..., the parent of B), B = 141dc51a5 (claude/tree-sway-4); each built (uncommitted), FRAMECOST --jobs=1, A then B, a push after each; master.log / branch.log full; summary.txt = GATE verdicts, FAIL rows side by side, every counter whose value differs.
+- World · map reds (23:1xZ): afb39-r1 (60c2ab236, claude/afb39-land-wip) received, queued in arrival order: after pilot-thu2-c-m (running) and ws170-framecost. 7 steps: the cooks (stop at the first failure; changed/new files under ci/afb39-r1/tree/, list in changed.txt; nothing committed on your branch), the Pacific runs (logs + census.json, w20.svg, csv under ci/afb39-r1/pacific/), then gate batches a..e, a push after each. If the cooks fail, the later steps are skipped rather than run on a half-cooked tree.
 
 ## Running now
 pilot-thu2-c-m
 
 ## Queue, in run order
 1. ws170-framecost - 141dc51a5d81310811aaf76a86b8528c0f37b616 (141dc51a5), build
-2. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+2. afb39-r1 - 60c2ab23686c7a954c5310b1702c00459a626d75 (60c2ab236)
+3. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
