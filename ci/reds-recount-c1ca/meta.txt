@@ -1,12 +1,10 @@
-job: reds-recount-c1ca
-ref: c1ca54adb
-sha: c1ca54adb3c4e5b6a1e5008766d60733a4b5cc1a
-start: 2026-12-09T17:46:59Z
-nproc: 4
-node: v22.23.5
-build: 0 (built output not committed)
-commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
-  cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PHONEFX,PHONETRIP,WATERDAMP,FLEX
-  cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=OBSTACLE,PARKED
-  cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGDETERMINISM
-end: 2026-12-09T18:29:38Z
+job reds-recount-c1ca
+ref c1ca54adb3c4e5b6a1e5008766d60733a4b5cc1a -> c1ca54adb3c4e5b6a1e5008766d60733a4b5cc1a
+start 2026-12-09T22:31:57Z
+nproc 4
+build 0
+cwd /workspace/wt-job-reds-recount-c1ca
+cmd:
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PHONEFX,PHONETRIP,WATERDAMP ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-recount-c1ca
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=FLEX,DMGDETERMINISM ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-recount-c1ca
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=OBSTACLE,PARKED ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-recount-c1ca
