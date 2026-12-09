@@ -1,0 +1,159 @@
+===== BUILD node flyDiy/tools/build.js
+tools/flight_core.js (5173.2 KB), index.html (20443.8 KB), dev.html (151.0 KB), career_core.04abe504.js (679.7 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build fb3e3ec27ae5 (487 named inputs), 2857 ms
+===== BUILD EXIT 0
+===== CMD 1/1 2026-12-09T09:52:46Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=$(($(nproc)-1)) --only=PILOTMATRIX,DMGTYRE,SKISARDENT
+[run_gates] 0/3 jobs done · running SKISARDENT 30 s
+[run_gates] 0/3 jobs done · running SKISARDENT 60 s
+[run_gates] 0/3 jobs done · running SKISARDENT 90 s
+[run_gates] 0/3 jobs done · running SKISARDENT 120 s
+[run_gates] 0/3 jobs done · running SKISARDENT 150 s
+[run_gates] 0/3 jobs done · running SKISARDENT 180 s
+[run_gates] 0/3 jobs done · running SKISARDENT 210 s
+[run_gates] 0/3 jobs done · running SKISARDENT 240 s
+[run_gates] 0/3 jobs done · running SKISARDENT 270 s
+[run_gates] 0/3 jobs done · running SKISARDENT 300 s
+[run_gates] 0/3 jobs done · running SKISARDENT 330 s
+[run_gates] 0/3 jobs done · running SKISARDENT 360 s
+[run_gates] 0/3 jobs done · running SKISARDENT 390 s
+[run_gates] 0/3 jobs done · running SKISARDENT 420 s
+[run_gates] 0/3 jobs done · running SKISARDENT 450 s
+[run_gates] 0/3 jobs done · running SKISARDENT 480 s
+[run_gates] 0/3 jobs done · running SKISARDENT 510 s
+[run_gates] 0/3 jobs done · running SKISARDENT 540 s
+[run_gates] 0/3 jobs done · running SKISARDENT 571 s
+[run_gates] 0/3 jobs done · running SKISARDENT 601 s
+[run_gates] 0/3 jobs done · running SKISARDENT 631 s
+[run_gates] 0/3 jobs done · running SKISARDENT 661 s
+[run_gates] 0/3 jobs done · running SKISARDENT 691 s
+[run_gates] 0/3 jobs done · running SKISARDENT 721 s
+[run_gates] 0/3 jobs done · running SKISARDENT 751 s
+=== SKISARDENT ===
+the stand faces the take-off within 0.0 deg: the take-offs FROM THE STAND (taxi, the turn onto the strip, the roll)
+GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
+  {"case":"skis_powder","leg":"land","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"STOPPED","t":800.9,"maxSkiSinkCm":19.3,"maxSoftZcm":19.3,"skiPos":[1,1],"landing":{"run":90,"sink":-1.32,"V":22,"offCentre":0,"pastAim":14,"k":1,"three":true,"onStrip":true,"tdIn":27,"stopLeft":93},"stopLeft":35,"wallS":747}
+  {"case":"skis_powder","leg":"to","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":49.6,"maxSkiSinkCm":18.8,"maxSoftZcm":18.8,"skiPos":[0.98],"roll":62,"vLiftoff":25.2,"tRoll":21.1,"holdSlide":0.1,"to15m":252,"stripLeftAtLiftoff":119,"wallS":114}
+  {"case":"skis_packed","leg":"land","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":{"t":801.52,"ph":"ROLLOUT","V":6.51,"tail":{"s":197.8,"off":3.3,"clr":0.18,"ground":1053.2},"cg":{"s":204.3,"off":4.3},"reason":null},"damage":{"yields":7486,"breaks":3,"over":true,"reason":"a fus member broke"},"phase":"ROLLOUT","t":806.3,"maxSkiSinkCm":0.9,"maxSoftZcm":0.9,"skiPos":[1],"landing":null,"stopLeft":null,"wallS":745}
+  {"case":"skis_packed","leg":"to","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":46.5,"maxSkiSinkCm":0.6,"maxSoftZcm":0.6,"skiPos":[0.98],"roll":76,"vLiftoff":28.2,"tRoll":22.1,"holdSlide":0.5,"to15m":245,"stripLeftAtLiftoff":105,"wallS":110}
+  ok   POWDER, LANDING uphill: the skis down at the touchdown (1,1), 27 m in at 22 m/s, run 90 m, stopped with 35 m left, no damage
+  ok   ...the skis in powder: a 19.3 cm rut (the fresh top's decimetres, not the layer's bottom)
+  ok   POWDER, TAKE-OFF downhill: off in 62 m (119 m of the strip left), 15 m over the lift-off point at 252 m, no damage
+  ok   PACKED, TAKE-OFF: off in 76 m (105 m left), no damage
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 7486 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+GATE SKISARDENT: FAIL (1)
+(exit code 1)
+[run_gates] 1/3 jobs done · running PILOTMATRIX 5 s
+[run_gates] 1/3 jobs done · running PILOTMATRIX 35 s
+[run_gates] 1/3 jobs done · running PILOTMATRIX 65 s
+[run_gates] 1/3 jobs done · running PILOTMATRIX 95 s
+[run_gates] 1/3 jobs done · running PILOTMATRIX 125 s
+[run_gates] 1/3 jobs done · running PILOTMATRIX 155 s
+[run_gates] 1/3 jobs done · running PILOTMATRIX 185 s
+[run_gates] 1/3 jobs done · running PILOTMATRIX 215 s
+[run_gates] 1/3 jobs done · running PILOTMATRIX 245 s
+[run_gates] 1/3 jobs done · running PILOTMATRIX 275 s
+[run_gates] 1/3 jobs done · running PILOTMATRIX 305 s
+[run_gates] 1/3 jobs done · running PILOTMATRIX 335 s
+[run_gates] 1/3 jobs done · running PILOTMATRIX 365 s
+[run_gates] 1/3 jobs done · running PILOTMATRIX 395 s
+[run_gates] 1/3 jobs done · running PILOTMATRIX 425 s
+[run_gates] 1/3 jobs done · running PILOTMATRIX 455 s
+[run_gates] 1/3 jobs done · running PILOTMATRIX 485 s
+[run_gates] 1/3 jobs done · running PILOTMATRIX 515 s
+[run_gates] 1/3 jobs done · running PILOTMATRIX 545 s
+[run_gates] 1/3 jobs done · running PILOTMATRIX 575 s
+[run_gates] 1/3 jobs done · running PILOTMATRIX 605 s
+[run_gates] 1/3 jobs done · running PILOTMATRIX 635 s
+[run_gates] 1/3 jobs done · running PILOTMATRIX 665 s
+[run_gates] 1/3 jobs done · running PILOTMATRIX 695 s
+[run_gates] 1/3 jobs done · running PILOTMATRIX 725 s
+[run_gates] 1/3 jobs done · running PILOTMATRIX 756 s
+[run_gates] 1/3 jobs done · running PILOTMATRIX 786 s
+[run_gates] 1/3 jobs done · running PILOTMATRIX 816 s
+[run_gates] 1/3 jobs done · running PILOTMATRIX 846 s
+[run_gates] 1/3 jobs done · running PILOTMATRIX 876 s
+[run_gates] 1/3 jobs done · running PILOTMATRIX 906 s
+[run_gates] 1/3 jobs done · running PILOTMATRIX 936 s
+[run_gates] 1/3 jobs done · running PILOTMATRIX 966 s
+[run_gates] 1/3 jobs done · running PILOTMATRIX 996 s
+[run_gates] 1/3 jobs done · running PILOTMATRIX 1026 s
+[run_gates] 1/3 jobs done · running PILOTMATRIX 1056 s
+[run_gates] 1/3 jobs done · running PILOTMATRIX 1086 s
+[run_gates] 2/3 jobs done · running DMGTYRE 2 s
+[run_gates] 2/3 jobs done · running DMGTYRE 32 s
+[run_gates] 2/3 jobs done · running DMGTYRE 62 s
+[run_gates] 2/3 jobs done · running DMGTYRE 92 s
+[run_gates] 2/3 jobs done · running DMGTYRE 122 s
+[run_gates] 2/3 jobs done · running DMGTYRE 152 s
+[run_gates] 2/3 jobs done · running DMGTYRE 182 s
+[run_gates] 2/3 jobs done · running DMGTYRE 212 s
+[run_gates] 2/3 jobs done · running DMGTYRE 242 s
+=== DMGTYRE ===
+FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.779, 0.80-1.10; the kinematic bicycle 11.6 m)
+FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 33.6 deg (<= 15), 1 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+GATE DMGTYRE: FAIL (5)
+(exit code 1)
+=== PILOTMATRIX ===
+PILOT MATRIX: 18 cells, 2 at a time (quick) on core_1796810742243.js
+  ok cub:HOME:calm               completed 349 s · sink 0.79 · 1.1 Vs · aim 25 · swing 1.4
+  ok c172:HOME:calm              completed 361.2 s · sink 1.14 · 1.09 Vs · aim 35 · swing 2
+  X  stearman:HOME:calm          completed 319.2 s · sink 0.89 · 1.15 Vs · aim 33 · swing 1.6
+  ~  cub:HOME:x2                 completed 341.5 s · sink 0.81 · 1.14 Vs · aim 30 · swing 6.5
+  ok c172:HOME:x2                completed 359 s · sink 1.18 · 1.08 Vs · aim 27 · swing 3.1
+  X  stearman:HOME:x2            completed 321.6 s · sink 0.91 · 1.15 Vs · aim 23 · swing 2.1
+  ~  cub:HOME:calm:up4           completed 293 s · sink 1.5 · 1.14 Vs · aim 10 · swing 3.1
+  ok cub:HOME-A3:calm            completed 493.6 s · sink 0.79 · 1.1 Vs · aim 22 · swing 1.4
+  ok cub:HOME:calm:dn4           completed 295.6 s · sink 0.97 · 1.14 Vs · aim 7 · swing 3.2
+  X  cub:HOME:x4                 completed 353.4 s · sink 0.99 · 1.15 Vs · aim 33 · swing 22.7
+  ok cub:HOME-A5:calm            completed 625.7 s · sink 1.34 · 1.06 Vs · aim 49 · swing 1.2
+  ok cub:HOME:calm:sand          completed 351.1 s · sink 0.8 · 1.1 Vs · aim 25 · swing 1.3
+  X  stearman:HOME:x4            completed 328.2 s · sink 1.37 · 1.14 Vs · aim 25 · swing 4.1
+  ok cub:HOME:calm:club          completed 351.3 s · sink 0.89 · 1.12 Vs · aim 20 · swing 0.7
+  ok c172:HOME:calm:rh           completed 361.6 s · sink 1.14 · 1.09 Vs · aim 36 · swing 2.3
+  ok cub:HOME:calm:student       completed 361.3 s · sink 0.8 · 1.14 Vs · aim 12 · swing 0.5
+  ok cub:HOME:calm:bush          completed 381.6 s · sink 1.18 · 1.06 Vs · aim 32 · swing 1.4
+  ~  cub:HOME:calm:hamfist       completed 350.7 s · sink 1.97 · 1.14 Vs · aim -5 · swing 8.1
+
+cell                              outcome go-arounds  overshoot   roll rev    ctl rev  slope rms  speed rms       sink       V/Vs        aim        off      swing  reversals   t
+  cub:HOME:calm                 completed          0        6 m    0.9/min    legs 10      0.7 m   0.32 m/s   0.79 m/s        1.1       25 m        0 m    1.4 deg          0   349
+  c172:HOME:calm                completed          0       13 m    0.6/min   legs 6.8      2.1 m   0.66 m/s   1.14 m/s       1.09       35 m      0.6 m      2 deg          0 361.2
+ Xstearman:HOME:calm            completed          0       10 m    0.6/min*takeoff 130      0.9 m   0.25 m/s   0.89 m/s       1.15       33 m      0.2 m    1.6 deg          0 319.2
+ ~cub:HOME:x2                   completed          0        4 m    1.7/min    legs 10      1.2 m   0.45 m/s   0.81 m/s       1.14       30 m      0.2 m   ~6.5 deg          0 341.5
+ Xstearman:HOME:x2              completed          0        4 m    1.1/min*takeoff 114      0.7 m   0.21 m/s   0.91 m/s       1.15       23 m      0.5 m    2.1 deg          0 321.6
+  c172:HOME:x2                  completed          0        4 m    0.9/min   legs 6.7      1.4 m   0.47 m/s   1.18 m/s       1.08       27 m      0.5 m    3.1 deg          1   359
+  cub:HOME-A3:calm              completed          0        3 m      0/min takeoff 14      0.9 m   0.32 m/s   0.79 m/s        1.1       22 m        0 m    1.4 deg          0 493.6
+ ~cub:HOME:calm:up4             completed          0       15 m    0.9/min   ~legs 14      0.7 m   0.31 m/s    1.5 m/s       1.14       10 m        0 m    3.1 deg          0   293
+  cub:HOME:calm:dn4             completed          0       13 m    0.9/min    legs 12      0.6 m   0.31 m/s   0.97 m/s       1.14        7 m        0 m    3.2 deg          0 295.6
+ Xcub:HOME:x4                   completed          0        3 m    0.9/min  ~final 22      1.2 m   0.46 m/s   0.99 m/s       1.15       33 m      0.1 m  *22.7 deg          0 353.4   Δ sink 0.64->0.99, swing 15->22.7
+ Xstearman:HOME:x4              completed          0        3 m    0.6/min*takeoff 116      0.8 m   0.29 m/s   1.37 m/s       1.14       25 m      0.3 m    4.1 deg          0 328.2   Δ sink 1.03->1.37
+  cub:HOME-A5:calm              completed          0        2 m    0.8/min takeoff 14      0.6 m   0.61 m/s   1.34 m/s       1.06       49 m      0.1 m    1.2 deg          0 625.7   Δ sink 1.06->1.34
+  cub:HOME:calm:sand            completed          0        6 m    0.9/min final 10.1      0.7 m   0.32 m/s    0.8 m/s        1.1       25 m        0 m    1.3 deg          0 351.1
+  c172:HOME:calm:rh             completed          0       28 m    0.9/min   legs 6.8      2.2 m   0.68 m/s   1.14 m/s       1.09       36 m      0.1 m    2.3 deg          0 361.6
+  cub:HOME:calm:club            completed          0        5 m    2.4/min          —      0.7 m   0.36 m/s   0.89 m/s       1.12       20 m      0.2 m    0.7 deg          0 351.3
+  cub:HOME:calm:student         completed          0       10 m    4.7/min          —      0.9 m   0.43 m/s    0.8 m/s       1.14       12 m      0.2 m    0.5 deg          0 361.3   Δ sink 1.1->0.8
+  cub:HOME:calm:bush            completed          0        4 m    2.1/min          —      0.4 m   0.11 m/s   1.18 m/s       1.06       32 m      0.1 m    1.4 deg          0 381.6
+ ~cub:HOME:calm:hamfist         completed          0        5 m    7.7/min          —      1.2 m   0.52 m/s  ~1.97 m/s       1.14       -5 m      1.9 m   ~8.1 deg          0 350.7   Δ sink 0.82->1.97, swing 2.6->8.1
+
+18 cells: 11 good, 3 warn, 4 bad
+wall 1113 s
+  REGRESSED cub:HOME:x2: verdict true -> warn
+  REGRESSED cub:HOME:x4: verdict warn -> false
+  REGRESSED cub:HOME:x4: swing 15 -> 22.7
+  REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+  REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 1.97
+  REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.1
+  ratchet: 6 regressed against pilot_baseline.json; 4 known bad, 3 warn
+GATE PILOTMATRIX: FAIL (6 regressed)
+(exit code 1)
+
+──────── summary ────────
+SKISARDENT FAIL   775.9 s
+DMGTYRE   FAIL   258.9 s
+PILOTMATRIX FAIL  1113.7 s
+total           2148.5 s
+wall            2148.5 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-09T10:28:34Z
