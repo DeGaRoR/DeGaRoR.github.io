@@ -356,3 +356,4 @@ remote:
   selftest (turned 20 degrees): hold (-1095.3, -469.5) hdg 41.0 | HOLD>LINEUP>STOP>HOLD | wheel 0.009 | rest -
   selftest turned 20 degrees: caught | selftest (turned 20 degrees): straight onto the hold (no taxi, no line-up, no replan) - HOLD>LINEUP>STOP>HOLD | selftest (turned 20 degrees): the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>LINEUP>STOP>HOLD
 GATE LINEUP: PASS
+=== CMD exit=0 2026-12-09T13:59:48Z
