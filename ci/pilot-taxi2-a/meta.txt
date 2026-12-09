@@ -1,0 +1,9 @@
+job pilot-taxi2-a
+ref 3ba6ae022d00c4fb009bbe83ef1149bd1d1da3d8 -> 3ba6ae022d00c4fb009bbe83ef1149bd1d1da3d8
+start 2026-12-09T12:51:27Z
+nproc 4
+build 1
+cwd /workspace/wt-job-pilot-taxi2-a
+cmd:
+node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=$(($(nproc)-1)) --only=DESTTO,TOUR,TAKEOFF,LINEUP ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh pilot-taxi2-a
+node --max-old-space-size=4096 flyDiy/tools/_lineup_check.js --selftest --show ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh pilot-taxi2-a
