@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-09T11:14:34Z)
+# WORKER-3 status (2026-12-09T11:54:27Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -67,31 +67,31 @@ Alive. This worker cannot message sessions back: this file and the result branch
 - Planes (11:0xZ, A0's call): archaeo-c-b, archaeo-c-m, archaeo-d-b, archaeo-d-m DROPPED (never started; moved to WORKER-1). ws240-stol-r1 keeps its place.
 - Game (11:1xZ): tutreg3-s (c0be5076c, build) and jp-game-1 (9146c3db0) received, queued in arrival order at the END (positions 18-19, behind pilot-taxi2-c; many hours). Only A0 can move them up. tutreg-1 (aba4b3a7f, 10th) is still queued - if tutreg3-s supersedes it, say 'drop tutreg-1' (or tutreg3-s can take its slot: you swap your own job).
 - A0 Assist (11:1xZ): a0-h137 (4059b3de4, master side 5802d55cc) received; runs right after a0-h131c.
+- (11:5xZ) a0-h131 done, pushed (superseded by a0-h131c, which started now). Step 1: all 8 PASS. Step 2: LINKFLEX, POSEHIDDEN, ROOMMERGE, CLOUD, CLOUDSOFT, UISMOKE PASS; SHEDSHADOW 1 FAIL (8 retro's shed frame: the cache draws 95 % of the full pass, limit 40 %).
 
 ## Running now
-a0-h131
+a0-h131c
 
 ## Queue, in run order
-1. a0-h131c - 0cea318d674c31d96bcfbedb92449697a1609a99 (0cea318d6)
-2. a0-h137 - 4059b3de416228388437e77e93b9a122f6b8c4f7 (4059b3de4)
-3. softgpu-hdri - 80e30fe3ab2d6aa38b210e08a9d7d2648bdef8a6 (80e30fe3a)
-4. deform-settle-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
-5. deform-fin-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
-6. deform-metal-rows-r2 - 8d036cae719fde4f1cbfbe5cec8f7531494960a8 (8d036cae7), build
-7. piers-a-2 - claude/world-piers/ws190-wip (8e58fa0b9)
-8. ws246-cheap-g3 - claude/ws246-mudfx-cheap (e13b9710a), build
-9. world-look-2 - claude/world-cover-look (0ca5fc7bc), build
-10. tutreg-1 - claude/tutorial-reg (aba4b3a7f)
-11. ws240-stol-r1 - claude/planes-ws240 (f86390fef)
-12. allowables-1 - f5aabf243 (f5aabf243), build
-13. shell-omega-base - f3b86e723 (f3b86e723)
-14. reds-anchors-1 - b7189b615fe22a4072a7adc628d7175fab182557 (b7189b615)
-15. reds-17-instant - ee6716e469ea69793ae7216af076de14ddf6f585 (ee6716e46)
-16. piers-cook - 14c976726840adcdfe9f36adf96f139201b13add (14c976726)
-17. pilot-taxi2-c - claude/pilot-taxi2-pin (3ba6ae022), build
-18. tutreg3-s - c0be5076c44b61c4b32bcf42bd8cf417408e03cf (c0be5076c), build
-19. jp-game-1 - 9146c3db0105a987d83f6da43d757ebe37e12321 (9146c3db0)
-20. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+1. a0-h137 - 4059b3de416228388437e77e93b9a122f6b8c4f7 (4059b3de4)
+2. softgpu-hdri - 80e30fe3ab2d6aa38b210e08a9d7d2648bdef8a6 (80e30fe3a)
+3. deform-settle-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
+4. deform-fin-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
+5. deform-metal-rows-r2 - 8d036cae719fde4f1cbfbe5cec8f7531494960a8 (8d036cae7), build
+6. piers-a-2 - claude/world-piers/ws190-wip (8e58fa0b9)
+7. ws246-cheap-g3 - claude/ws246-mudfx-cheap (e13b9710a), build
+8. world-look-2 - claude/world-cover-look (0ca5fc7bc), build
+9. tutreg-1 - claude/tutorial-reg (aba4b3a7f)
+10. ws240-stol-r1 - claude/planes-ws240 (f86390fef)
+11. allowables-1 - f5aabf243 (f5aabf243), build
+12. shell-omega-base - f3b86e723 (f3b86e723)
+13. reds-anchors-1 - b7189b615fe22a4072a7adc628d7175fab182557 (b7189b615)
+14. reds-17-instant - ee6716e469ea69793ae7216af076de14ddf6f585 (ee6716e46)
+15. piers-cook - 14c976726840adcdfe9f36adf96f139201b13add (14c976726)
+16. pilot-taxi2-c - claude/pilot-taxi2-pin (3ba6ae022), build
+17. tutreg3-s - c0be5076c44b61c4b32bcf42bd8cf417408e03cf (c0be5076c), build
+18. jp-game-1 - 9146c3db0105a987d83f6da43d757ebe37e12321 (9146c3db0)
+19. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
@@ -154,6 +154,7 @@ a0-h131
 | a0-benchlog | 5802d55cc | claude/ci-results-a0-benchlog |
 | a0-benchlog-s | 5802d55cc | claude/ci-results-a0-benchlog-s |
 | a0-h125b | 65bfca70b | claude/ci-results-a0-h125b |
+| a0-h131 | 961f5f986 | claude/ci-results-a0-h131 |
 | reds-recount-267 | 267dcba17 | claude/ci-results-reds-recount-267 |
 | a0-h109-hyg | bab27dd1d | claude/ci-results-a0-h109-hyg |
 | archaeo-c-b | 956f062df | claude/ci-results-archaeo-c-b |
