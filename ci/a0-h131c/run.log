@@ -59,3 +59,7 @@ GATE FLIGHTREC: PASS
   ok   the resolve is in the warm list
 257 checks, 0 failed
 GATE CLOUD: PASS
+=== CLOUDSOFT ===
+  ok   [aaoff] 7 no page exception from the load through the frames (0)
+  .    [aaoff] 680 s
+GATE CLOUDSOFT: PASS
