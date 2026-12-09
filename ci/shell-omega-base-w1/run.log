@@ -633,3 +633,147 @@ total           1872.2 s
 wall            1872.1 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-09T11:45:25Z
+=== CMD 2026-12-09T11:45:25Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGFABRIC,JOINPARITY,REALBAND ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh shell-omega-base-w1
+[run_gates] 0/3 jobs done · running DMGFABRIC 30 s
+[run_gates] 0/3 jobs done · running DMGFABRIC 60 s
+[run_gates] 0/3 jobs done · running DMGFABRIC 90 s
+=== DMGFABRIC ===
+(117 s)
+1. the panels
+  ok    cub: 41 covered panels, 50.42 m2, all fabric ({"fabric":41})
+  ok    jodel: 41 covered panels, 45.32 m2, all fabric ({"fabric":41})
+  ok    metal: 44 covered panels, 58 m2, all sheet ({"sheet":44})
+  ok    floats: 40 covered panels, 60.53 m2, all sheet ({"sheet":40})
+  ok    twinFloats: 16 covered panels, 43.2 m2, all fabric ({"fabric":16})
+2. none when intact
+  ok    cub: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+  ok    jodel: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+  ok    metal: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+  ok    floats: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+  ok    twinFloats: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+3. the ties in a crash (the certificate stamped)
+  cub trunk25: 4 ties made (fabric), 1 torn (1 at birth), first 0.0598 s after contact, the tears at [2.2616]; held / pieces at 0.5 / 1 / 2 / 4 s: 1/2 1/2 3/4 2/4; the covering took 1.14 kJ
+  ok    cub trunk25: the covering is tied across the parting (4 ties)
+  ok    cub trunk25: no tie before the first break
+  ok    cub trunk25: tension only - never a push, nothing while slack (20656 substeps with ties)
+  ok    cub trunk25: a live tie never past its strain at break (the worst live 11.21 %)
+  ok    cub trunk25: every torn tie tore by strain, past eu over its slack length (the least 379.78 %)
+  ok    cub trunk25: a pair is tied once, ever
+  ok    cub trunk25: the covering HOLDS the struck wing - fewer held pieces than pieces on every frame a tie is live (276 / 276 frames)
+  ok    cub trunk25: read every 1 / 2 / 6 / 30 fixed steps (60 / 30 / 10 / 2 fps) - the same ties, torn at the same instants, the same bits (b82710b73639 b82710b73639 b82710b73639 b82710b73639)
+  cub trunk0: 2 ties made (fabric), 0 torn (0 at birth), first 0.0584 s after contact, the tears at []; held / pieces at 0.5 / 1 / 2 / 4 s: 11/12 13/14 13/14 13/14; the covering took 0.52 kJ
+  ok    cub trunk0: the covering is tied across the parting (2 ties)
+  ok    cub trunk0: no tie before the first break
+  ok    cub trunk0: tension only - never a push, nothing while slack (20962 substeps with ties)
+  ok    cub trunk0: a live tie never past its strain at break (the worst live 7.62 %)
+  ok    cub trunk0: every torn tie tore by strain, past eu over its slack length (the least - (none torn))
+  ok    cub trunk0: a pair is tied once, ever
+  jodel trunk25: 5 ties made (fabric), 5 torn (5 at birth), first 0.0893 s after contact, the tears at [0.0893,0.0893,0.0893,0.0893,0.0893]; held / pieces at 0.5 / 1 / 2 / 4 s: 4/4 4/4 4/4 4/4; the covering took 0.00 kJ
+  ok    jodel trunk25: the covering is tied across the parting (5 ties)
+  ok    jodel trunk25: no tie before the first break
+  ok    jodel trunk25: tension only - never a push, nothing while slack (33077 substeps with ties)
+  ok    jodel trunk25: a live tie never past its strain at break (the worst live 0.00 %)
+  ok    jodel trunk25: every torn tie tore by strain, past eu over its slack length (the least 28.45 %)
+  ok    jodel trunk25: a pair is tied once, ever
+  metal trunk0: 15 ties made (sheet 15), 11 torn (10 at birth), first 0.0816 s after contact, the tears at [0.0816,0.0816,0.1267,0.1267,0.1267,0.1267,0.1267,0.1267,0.1362,0.1362,0.1393]; held / pieces at 0.5 / 1 / 2 / 4 s: 8/10 8/10 8/10 8/10; the covering took 4.27 kJ
+  ok    metal trunk0: the covering is tied across the parting (15 ties)
+  ok    metal trunk0: no tie before the first break
+  ok    metal trunk0: tension only - never a push, nothing while slack (37814 substeps with ties)
+  ok    metal trunk0: a live tie never past its strain at break (the worst live 14.96 %)
+  ok    metal trunk0: every torn tie tore by strain, past eu over its slack length (the least 15.06 %)
+  ok    metal trunk0: a pair is tied once, ever
+4-5. the base's bytes
+  FAIL  cub t25: damage OFF - the base's bits (5cf495852b9a), no tie store
+  FAIL  cub t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (3980ffef0633)
+    cub t25, damage ON: 2 ties made - the run is its own (d42ecf15adca, the base 6c8a933ccd97)
+  FAIL  cub t0: damage OFF - the base's bits (aaa8a6439dc3), no tie store
+  FAIL  cub t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (5c79c5f643b4)
+  FAIL  cub t0: damage ON, no covered panel parted - the base's bits (5c79c5f643b4)
+  FAIL  metal t25: damage OFF - the base's bits (57c94f341794), no tie store
+  FAIL  metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (afc6683be9f2)
+    metal t25, damage ON: 4 ties made - the run is its own (38a2bf082f2a, the base 174ca146f36c)
+  FAIL  metal t0: damage OFF - the base's bits (16863cc26460), no tie store
+  FAIL  metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (5a88b36e2779)
+    metal t0, damage ON: 4 ties made - the run is its own (44ae99a3d188, the base 14bdcf12d3b7)
+6. the drawing agrees (the hop)
+  ok    no tie key in a payload before a tie is made (77 payloads)
+  ok    the live and the torn ties reach the page's state on every payload once made (73 payloads, 0 off)
+  ok    a tear is a payload of its own (3)
+  39/48 checks
+GATE DMGFABRIC: FAIL
+(exit code 1)
+[run_gates] 1/3 jobs done · running REALBAND 3 s
+[run_gates] 1/3 jobs done · running REALBAND 33 s
+[run_gates] 1/3 jobs done · running REALBAND 63 s
+[run_gates] 1/3 jobs done · running REALBAND 93 s
+[run_gates] 1/3 jobs done · running REALBAND 123 s
+[run_gates] 1/3 jobs done · running REALBAND 153 s
+[run_gates] 1/3 jobs done · running REALBAND 183 s
+[run_gates] 1/3 jobs done · running REALBAND 213 s
+[run_gates] 1/3 jobs done · running REALBAND 243 s
+[run_gates] 1/3 jobs done · running REALBAND 273 s
+=== REALBAND ===
+selftest red on a stall speed 2 % up: archaeo moved, build and core unchanged: min Vs 39.9428 -> 40.741656
+  selftest red on the empty mass 5 kg up: archaeo moved, build and core unchanged: empty 81.1626 -> 86.1626
+  selftest red on the margin a point up: archaeo moved, build and core unchanged: min sm 6.97288 -> 7.97288
+  selftest red on the span 2 % up: archaeo moved, build and core unchanged: span 13.5 -> 13.77
+  selftest red on a plane taken out of the live set: archaeo: in the baseline but no longer live (--write to drop it)
+  selftest red on a live plane with no baseline: archaeo: no baseline row (a new live plane: --write to take it in)
+  note: the report's evidence is not fresh for etrainer (never flown), pc6 (never flown), pc6f (never flown), cub (unstamped), jodelg (never flown), pa18f (unstamped), ruckus (never flown), ruckusbc (never flown), dc3r (never flown), chinookm (never flown), tigermothm (never flown), camelm (never flown), stearman (unstamped), ls4 (never flown), archaeo (never flown), petrel42 (never flown), carboncubss (unstamped), c172v2 (unstamped) - re-fly them (real_check --all)
+  FAIL dc3r moved, the core changed (3fce445188586285 -> efee0d7df622cd28): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+  FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+  18 planes in 281 s
+GATE REALBAND: FAIL
+(exit code 1)
+[run_gates] 2/3 jobs done · running JOINPARITY 22 s
+[run_gates] 2/3 jobs done · running JOINPARITY 52 s
+[run_gates] 2/3 jobs done · running JOINPARITY 82 s
+=== JOINPARITY ===
+== 1. node's load path against the page's own spec (tools/fixtures/join_parity_page.json) ==
+PASS the page capture holds every validated build (cub, jodel, metal, floats, twinFloats, petrel)
+     (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+PASS Cub              node = page: n 97/97 nb 404/404 mass 477.299/477.299 kg, worst 0.00e+0
+PASS Jodel            node = page: n 115/115 nb 502/502 mass 469.732/469.732 kg, worst 2.22e-16
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+PASS Cessna floats    the float station (the page's CG handshake, declared): x 1.22720 / page 1.22720, y -1.09042 / page -1.09042 (within 5 mm)
+PASS Cessna floats    node = page: n 134/134 nb 543/543 mass 951.334/951.334 kg, worst 1.88e-16
+PASS twin floatplane  the float station (the page's CG handshake, declared): x 1.21968 / page 1.21939, y -0.45508 / page -0.45884 (within 5 mm)
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+PASS Super Petrel     node = page: n 184/184 nb 845/845 mass 584.143/584.143 kg, worst 9.16e-16
+== 2. the file as written is NOT the game's aeroplane (the pre-G1985 loaders) ==
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+PASS Cub: the nose tank's nodes as written 0.924 m over the firewall's foot, in the game 0.924; 476.14 kg as written (box), 477.30 in the game (deck, the tank 45 L)
+== 3. the chain is a pure function of its inputs ==
+PASS metal Cessna: two fresh computations and the cache agree to the byte
+PASS Cub: two fresh computations and the cache agree to the byte
+== 4. the game's spec saved and opened again (question 4) ==
+PASS Cub              save -> open: n 97/97 nb 404/404 mass 477.299/477.299 kg, worst 0.00e+0, engines[0].x -0.8920 carried
+PASS Jodel            save -> open: n 115/115 nb 502/502 mass 469.732/469.732 kg, worst 0.00e+0, engines[0].x -0.9855 carried
+PASS metal Cessna     save -> open: n 117/117 nb 495/495 mass 1069.480/1069.480 kg, worst 0.00e+0, engines[0].x -0.6035 carried
+PASS Cessna floats    save -> open: n 134/134 nb 543/543 mass 951.334/951.334 kg, worst 0.00e+0, engines[0].x -1.1619 carried
+PASS twin floatplane  save -> open: n 123/123 nb 500/500 mass 474.573/474.573 kg, worst 0.00e+0
+PASS Super Petrel     save -> open: n 184/184 nb 845/845 mass 584.143/584.143 kg, worst 0.00e+0
+== 5. every loader of a validated build goes through tools/_load_build.js ==
+PASS the legacy list only shrinks: 19 of at most 19, every one still raw (owner Deform)
+PASS the incoming list only shrinks: 5 of at most 5
+  OPEN pod_still.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN pod_trials.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _pod_check.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _pod_fly.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _radialdiv_check.js reads a validated build raw [owner RADIAL-DIVERGE, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+FAIL no tool flies a validated build raw: _beta_check.js, _garagetaps_check.js, _muddeposit_check.js, _precise_check.js, _qscut_check.js, _tutorlock_check.js, _unify_check.js, large_hangar_shot.js, large_hangar_store_shot.js
+PASS pilot_trace.js loads saved builds through tools/_load_build.js
+PASS _treecrash_lib.js loads saved builds through tools/_load_build.js
+PASS _tour_lib.js loads saved builds through tools/_load_build.js
+GATE JOINPARITY: 4 FAIL
+(exit code 1)
+
+──────── summary ────────
+DMGFABRIC FAIL   117.1 s
+REALBAND  FAIL   281.5 s
+JOINPARITY FAIL   107.9 s
+total            506.5 s
+wall             506.5 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
