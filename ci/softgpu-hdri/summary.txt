@@ -1,0 +1,12 @@
+(--json/--out given as ../ci/softgpu-hdri/... because the command runs in flyDiy/; the files land in this folder)
+  ok   the software rung is on: software on ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  ok   the rung chose potato with no ?gfx= (potato)
+  ok   the garage boot ran its whole chain (12 steps, 89.6 s)
+  ok   the roll-out reached the stand (313.3 s, trip {"kind":"rollout","anim":"timeout","ms":37416})
+  ok   the still is not the clear colour (1.0 % of the pixels are)
+  ok   nor one flat colour (the most common is 7.8 %, 1296 colours)
+  ok   the ground under the horizon has texture (the lower half's luma spread 16.7)
+  ok   the frame drew the world (1320 draw calls in the scene pass, 22682500 triangles)
+  ok   the aeroplane is in it: hidden, 6.50 % of the pixels change (mean 5.24)
+  ok   no page error
+GATE SOFTGPU: PASS

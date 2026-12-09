@@ -1,0 +1,59 @@
+{
+ "page": "index.html",
+ "place": "stand",
+ "errors": [],
+ "warnings": [
+  "flyDiy: the loader fetched the town raster cells, the page composes default - those cells bake lazily"
+ ],
+ "t": {
+  "garage": 89.6,
+  "stand": 313.3,
+  "view": 322.7,
+  "still": 340.2,
+  "total": 363.8
+ },
+ "bootDone": true,
+ "bootSteps": 12,
+ "hardTimeout": false,
+ "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+ "soft": {
+  "tier": "software",
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "forced": false,
+  "preset": "potato"
+ },
+ "gfx": null,
+ "trip": {
+  "kind": "rollout",
+  "anim": "timeout",
+  "ms": 37416
+ },
+ "sceneCalls": 1320,
+ "sceneTris": 22682500,
+ "info": {
+  "calls": 1,
+  "triangles": 2,
+  "programs": 430,
+  "textures": 534,
+  "geometries": 2872
+ },
+ "clear": [
+  0,
+  0,
+  0
+ ],
+ "picture": {
+  "w": 960,
+  "h": 540,
+  "clearShare": 0.01007908950617284,
+  "topShare": 0.07828703703703704,
+  "colours": 1296,
+  "lowerMean": 86.1,
+  "lowerSd": 16.7
+ },
+ "out": "../ci/softgpu-hdri/stand.jpg",
+ "aero": {
+  "mean": 5.24,
+  "share": 0.065
+ }
+}

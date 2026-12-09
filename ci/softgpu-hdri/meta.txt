@@ -1,0 +1,9 @@
+job softgpu-hdri
+ref 80e30fe3ab2d6aa38b210e08a9d7d2648bdef8a6 -> 80e30fe3ab2d6aa38b210e08a9d7d2648bdef8a6
+start 2026-12-09T21:42:54Z
+nproc 4
+build 0
+cwd /workspace/wt-job-softgpu-hdri
+cmd:
+cd flyDiy && node tools/_softgpu_check.js --json=../ci/softgpu-hdri/softgpu.json --out=../ci/softgpu-hdri/stand.jpg
+end 2026-12-09T21:48:58Z
