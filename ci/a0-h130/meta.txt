@@ -11,3 +11,6 @@ cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --jobs=2 --o
 out: claude/ci-results-a0-h130 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
 step 1 exit: 1 07:37:51
 cmd: git fetch origin master && git worktree add --detach ../wt-m c1ca54adb3c4e5b6a1e5008766d60733a4b5cc1a && cd ../wt-m/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGDAMP,DMGFABRIC,DMGSCAR,DMGFPS,HULL,SIMWORKER,TAILWHEEL,WILGAGEAR,DMGDETERMINISM,JOIN,DMGSETTLE,DMGWRECK,ENGTORQUE,TREECRASH,DMGCLUSTERS,TAXICLEAR,LINEUP,TAKEOFF,PILOT,OBSTACLE,WINCH
+step 2 exit: 1 10:25:35
+exit: 1
+end: 2026-12-09T10:25:46Z
