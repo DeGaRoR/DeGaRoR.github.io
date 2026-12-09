@@ -41,8 +41,37 @@
   GATE PARKED: PASS
   GATE STAGES: PASS
   GATE WORLD: PASS
-## step 2/2: git fetch origin master && git worktree add --detach ../wt-m 267dcba171b37f9de91fc494c0cc403d34925a06 && cd ../wt-m/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PARKED,CONTACT,TAXICLEAR,TERRAINMATCH   [exit running]
-  NO VERDICT PARKED (still running)
-  NO VERDICT CONTACT (still running)
-  NO VERDICT TAXICLEAR (still running)
-  NO VERDICT TERRAINMATCH (still running)
+## step 2/2: git fetch origin master && git worktree add --detach ../wt-m 267dcba171b37f9de91fc494c0cc403d34925a06 && cd ../wt-m/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PARKED,CONTACT,TAXICLEAR,TERRAINMATCH   [exit 1]
+    FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 6.33 m (billboard ob:tw_g_launch), driven 2.09 m (prop tw_s_summit/pilothut#bin_metal2))
+  GATE TAXICLEAR: FAIL (1)
+    FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.6, -7868.6) in TAXI, t 5 s), crashed false)
+  GATE TAXICLEAR: FAIL (1)
+    FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: the altiport (280 m) too short for it from where it lines up - the take-off rejected, said, and stopped on the strip  (no rejection said | LINEUP>STOP>HOLD>ROLL>LIFTOFF, stopped -135.8 m along / -0.6 m across the str
+    FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: touched nothing  (0 node contacts, 0 trunk hits, crashed true)
+  GATE TAXICLEAR: FAIL (2)
+  GATE TAXICLEAR: PASS
+    FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 39212, mean -0.7, p5 -17, p95 11.8 mm)
+    FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (879 of 197389 <= 749)
+    FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2209 of 118897 <= 1977)
+    FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (57 of 172994 <= 20)
+    FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+  GATE CONTACT: FAIL
+    FAIL gamer nv_strip overrun end: |drawn - terrainH| p95 8.5 mm (<= 8), worst -33.2 (<= 40) off 26 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 10004,-11587 on apron:grass)
+    FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+    FAIL gamer w17 strip: |drawn - terrainH| p95 9.8 mm (<= 5), worst 25.0 (<= 30) off 295 creased / stepped points  (worst at 10843.4,-5715.4 on apron:grass)
+    FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 117 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+    FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+    FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+    FAIL potato nv_strip overrun end: |drawn - terrainH| p95 8.5 mm (<= 8), worst -33.2 (<= 40) off 26 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 10004,-11587 on apron:grass)
+    FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+    FAIL potato w17 strip: |drawn - terrainH| p95 9.8 mm (<= 5), worst 25.0 (<= 30) off 295 creased / stepped points  (worst at 10843.4,-5715.4 on apron:grass)
+    FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 117 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+    FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+    FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+    FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (5750 points, the shallowest 0.3 m at w17 start +99 m)
+    FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3563812 -> 3648396 (patch 430400, pavement 3209804, tier 8192))
+    FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 3875018 (patch 412464, pavement 3454362, tier 8192))
+    FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4425916 (patch 1207920, pavement 3209804, tier 8192))
+    FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4707834 (patch 1245280, pavement 3454362, tier 8192))
+  GATE TERRAINMATCH: FAIL
+  GATE PARKED: PASS
