@@ -1,0 +1,9 @@
+job chinook-preset-ws109
+ref a2a7d0949 -> a2a7d0949cc4c05f7184e71dfd12753ef785c658
+start 2026-12-09T08:48:43Z
+nproc 4
+build 1
+cwd /workspace/wt-job-chinook-preset-ws109
+cmd:
+cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --only=WS109
+end 2026-12-09T09:17:59Z

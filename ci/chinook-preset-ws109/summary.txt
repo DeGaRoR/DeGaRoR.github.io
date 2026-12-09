@@ -1,0 +1,3 @@
+WS109 FAIL (1/4 shards: FAIL (1)) | FAIL 1 chinook:w2:student:w2 touched within -30..80 m of the aim  (119 m)
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-09T09:17:59Z

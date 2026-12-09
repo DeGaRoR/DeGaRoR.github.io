@@ -1,0 +1,102 @@
+=== node flyDiy/tools/build.js
+tools/flight_core.js (5170.3 KB), index.html (20568.2 KB), dev.html (151.2 KB), career_core.c0980dd2.js (684.1 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 323d3ce558db (489 named inputs), 2343 ms
+=== build exit=0
+=== CMD 2026-12-09T08:48:46Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --only=WS109
+[run_gates] 0/4 jobs done · running WS109/0 30 s, WS109/1 30 s
+[run_gates] 0/4 jobs done · running WS109/0 60 s, WS109/1 60 s
+[run_gates] 0/4 jobs done · running WS109/0 90 s, WS109/1 90 s
+[run_gates] 0/4 jobs done · running WS109/0 120 s, WS109/1 120 s
+[run_gates] 0/4 jobs done · running WS109/0 150 s, WS109/1 150 s
+[run_gates] 0/4 jobs done · running WS109/0 180 s, WS109/1 180 s
+[run_gates] 0/4 jobs done · running WS109/0 210 s, WS109/1 210 s
+[run_gates] 0/4 jobs done · running WS109/0 240 s, WS109/1 240 s
+[run_gates] 0/4 jobs done · running WS109/0 270 s, WS109/1 270 s
+[run_gates] 0/4 jobs done · running WS109/0 300 s, WS109/1 300 s
+[run_gates] 0/4 jobs done · running WS109/0 330 s, WS109/1 330 s
+[run_gates] 0/4 jobs done · running WS109/0 360 s, WS109/1 360 s
+[run_gates] 0/4 jobs done · running WS109/0 390 s, WS109/1 390 s
+[run_gates] 0/4 jobs done · running WS109/0 420 s, WS109/1 420 s
+[run_gates] 0/4 jobs done · running WS109/0 450 s, WS109/1 450 s
+[run_gates] 0/4 jobs done · running WS109/0 480 s, WS109/1 480 s
+[run_gates] 0/4 jobs done · running WS109/0 510 s, WS109/1 510 s
+[run_gates] 1/4 jobs done · running WS109/1 540 s, WS109/2 21 s
+[run_gates] 1/4 jobs done · running WS109/1 571 s, WS109/2 51 s
+[run_gates] 1/4 jobs done · running WS109/1 601 s, WS109/2 81 s
+[run_gates] 1/4 jobs done · running WS109/1 631 s, WS109/2 111 s
+[run_gates] 1/4 jobs done · running WS109/1 661 s, WS109/2 141 s
+[run_gates] 1/4 jobs done · running WS109/1 691 s, WS109/2 171 s
+[run_gates] 1/4 jobs done · running WS109/1 721 s, WS109/2 201 s
+[run_gates] 1/4 jobs done · running WS109/1 751 s, WS109/2 231 s
+[run_gates] 1/4 jobs done · running WS109/1 781 s, WS109/2 261 s
+[run_gates] 1/4 jobs done · running WS109/1 811 s, WS109/2 291 s
+[run_gates] 1/4 jobs done · running WS109/1 841 s, WS109/2 321 s
+[run_gates] 1/4 jobs done · running WS109/1 871 s, WS109/2 351 s
+[run_gates] 1/4 jobs done · running WS109/1 901 s, WS109/2 381 s
+[run_gates] 1/4 jobs done · running WS109/1 931 s, WS109/2 411 s
+[run_gates] 1/4 jobs done · running WS109/1 961 s, WS109/2 441 s
+[run_gates] 1/4 jobs done · running WS109/1 991 s, WS109/2 471 s
+[run_gates] 1/4 jobs done · running WS109/1 1021 s, WS109/2 501 s
+[run_gates] 1/4 jobs done · running WS109/1 1051 s, WS109/2 531 s
+[run_gates] 1/4 jobs done · running WS109/1 1081 s, WS109/2 561 s
+[run_gates] 1/4 jobs done · running WS109/1 1111 s, WS109/2 591 s
+[run_gates] 1/4 jobs done · running WS109/1 1141 s, WS109/2 621 s
+[run_gates] 1/4 jobs done · running WS109/1 1171 s, WS109/2 651 s
+[run_gates] 2/4 jobs done · running WS109/2 681 s, WS109/3 13 s
+[run_gates] 2/4 jobs done · running WS109/2 711 s, WS109/3 43 s
+[run_gates] 2/4 jobs done · running WS109/2 741 s, WS109/3 73 s
+[run_gates] 2/4 jobs done · running WS109/2 771 s, WS109/3 103 s
+[run_gates] 2/4 jobs done · running WS109/2 801 s, WS109/3 133 s
+[run_gates] 2/4 jobs done · running WS109/2 831 s, WS109/3 163 s
+[run_gates] 3/4 jobs done · running WS109/3 193 s
+[run_gates] 3/4 jobs done · running WS109/3 224 s
+[run_gates] 3/4 jobs done · running WS109/3 254 s
+[run_gates] 3/4 jobs done · running WS109/3 284 s
+[run_gates] 3/4 jobs done · running WS109/3 314 s
+[run_gates] 3/4 jobs done · running WS109/3 344 s
+[run_gates] 3/4 jobs done · running WS109/3 374 s
+[run_gates] 3/4 jobs done · running WS109/3 404 s
+[run_gates] 3/4 jobs done · running WS109/3 434 s
+[run_gates] 3/4 jobs done · running WS109/3 464 s
+[run_gates] 3/4 jobs done · running WS109/3 494 s
+[run_gates] 3/4 jobs done · running WS109/3 524 s
+[run_gates] 3/4 jobs done · running WS109/3 554 s
+=== WS109 ===
+--- shard 0/4 (519.9 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. chinook:w2:expert:w2: completed, 0 GA (169 s)
+  .. chinook:w2:student:w2: completed, 0 GA (184 s)
+  .. pa18f:SEA:student:SEA: completed, 0 GA (166 s)
+  ok   1 chinook:w2:expert:w2 down first time  (completed, 0 GA)
+  ok   1 chinook:w2:expert:w2 touched within -30..80 m of the aim  (51 m)
+  ok   1 chinook:w2:expert:w2 flared: touchdown sink under 1 m/s  (0.79 m/s)
+  ok   1 chinook:w2:student:w2 down first time  (completed, 0 GA)
+  FAIL 1 chinook:w2:student:w2 touched within -30..80 m of the aim  (119 m)
+  ok   1 chinook:w2:student:w2 flared: touchdown sink under 1 m/s  (0.74 m/s)
+  ok   1 at least one Chinook persona flew the approach to 02/20  (2 of 2)
+  ok   2 pa18f:SEA:student:SEA every final rolled out 30 s or more from the aim  (42.3 s)
+  ok   3 pa18f:SEA:student:SEA landed first time  (completed, 0 GA)
+  ([shard 0/4])
+GATE WS109: FAIL (1)
+[stderr]
+SHARD 0/4: 2 of 8 heavy jobs
+(exit code 1)
+--- shard 1/4 (1187.8 s) ---
+  ok   4 jodel:w4:student completed (no capsize)  (completed)
+  ([shard 1/4])
+GATE WS109: PASS
+--- shard 2/4 (832.2 s) ---
+  ok   4 jodel:tw_ski:student completed (no capsize)  (completed)
+  ([shard 2/4])
+GATE WS109: PASS
+--- shard 3/4 (565.1 s) ---
+  ok   5 the roll held to 0.12 of throttle parks on the brakes, no roll-back  ({"end":"parked-back","short":81}, back 0 m)
+  ([shard 3/4])
+GATE WS109: PASS
+
+──────── summary ────────
+WS109     FAIL  1187.8 s  [4 shards]
+total           1187.8 s
+wall            1752.8 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-09T09:17:59Z
