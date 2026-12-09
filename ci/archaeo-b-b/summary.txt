@@ -4,18 +4,7 @@ GEN PASS
 PILOT PASS
 PILOTCANFLY PASS
 RADIALDIV FAIL  FAIL mosquito: FLIGHT airborne inside 300 s
-    FAIL mosquito: FLIGHT airborne inside 300 s
-    FAIL mosquito_1: FLIGHT airborne inside 300 s
-    FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
-    GATE RADIALDIV: FAIL (3)
 STRIPSURF PASS
 SUBSTEP PASS
 TAXICLEAR FAIL  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 6.33 m (billboard ob:tw_g_launch), driven 2.09 m (prop tw_s_summit/pilothut#bin_metal2))
-    FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 6.33 m (billboard ob:tw_g_launch), driven 2.09 m (prop tw_s_summit/pilothut#bin_metal2))
-    GATE TAXICLEAR: FAIL (1)
-    FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.6, -7868.6) in TAXI, t 5 s), crashed false)
-    GATE TAXICLEAR: FAIL (1)
-    FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: the altiport (280 m) too short for it from where it lines up - the take-off rejected, said, and stopped on the strip  (no rejection said | LINEUP>STOP>HOLD>ROLL>LIFTOFF, stopped -135.8 m along / -0.6 m across the strip (len 280))
-    FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: touched nothing  (0 node contacts, 0 trunk hits, crashed true)
-    GATE TAXICLEAR: FAIL (2)
-    GATE TAXICLEAR: PASS
+NOTE: batches 1-2 complete; batch 3 (TOUR) was killed by a container restart; batches 3-12 continue in ci/archaeo-b-b-r3/.
