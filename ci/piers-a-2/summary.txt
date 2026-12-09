@@ -1,0 +1,30 @@
+PIERS PASS
+TARR PASS
+LODS PASS
+PREMCOOK NO VERDICT (THROW (no GATE line)); 0 GATE line(s): -
+PREMISES FAIL (GATE PREMISES: FAIL (5))
+    ! 7 flatten t2 holds over its body — 0.083 m over 400 samples
+    ! 12 the #chk lines are green on premises_v1_game.json — every flatten flat to 1 cm over its body (2)
+    ! 12 premises_v1_official.json baked and live agree — over by 0.003 m
+    ! 12 the #chk lines are green on premises_v1_official.json — cable l2: the line is -4 deg, outside 15..45
+    ! 6 two hundred thousand terrainH calls under 500 ms (2.5 us a call) — 1376 ms on village-bench
+BLDLIGHT FAIL (GATE BLDLIGHT: FAIL (1))
+    (no FAIL-prefixed rows; see run.log)
+MAPBAKE NO VERDICT (THROW (no GATE line)); 0 GATE line(s): -
+OBSTACLE NO VERDICT (THROW (no GATE line)); 0 GATE line(s): -
+FRAMECOST FAIL (GATE FRAMECOST: FAIL (14))
+    FAIL cub stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+    FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+    FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+    FAIL cub boot/garage:landing/draws.total rose 12304 -> 12540
+    FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 13962
+    FAIL cessna stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL cessna taxi/gl.uniform1f rose 671 -> 679 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+    FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+    FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14520
+    FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 70465
+    FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16467
+    FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+COMMITHYGIENE PASS

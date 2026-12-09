@@ -1,0 +1,11 @@
+job: piers-a-2
+ref: claude/world-piers/ws190-wip
+sha: aab169157319319505089574ccc41e20eaa3d37b
+start: 2026-12-09T15:43:19Z
+nproc: 4
+node: v22.23.5
+NOTE: ref claude/world-piers/ws190-wip is at aab169157, not the expected 8e58fa0b9; ran the live ref.
+cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PIERS,TARR,LODS,PREMCOOK,PREMISES,BLDLIGHT,MAPBAKE,OBSTACLE,FRAMECOST,COMMITHYGIENE
+exit: 1
+end: 2026-12-09T15:50:34Z
+out: claude/ci-results-piers-a-2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
