@@ -1,0 +1,8 @@
+job: shell-omega-base
+ref: f3b86e723
+sha: f3b86e72307360c176f3e8174a7a0302bce8ae8e
+start: 2026-12-09T17:59:43Z
+nproc: 4
+node: v22.23.5
+cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --only=DESIGNCHECK,FLEX,LOAD,DMGCERT,DMGINST,DMGSCAR,DMGFABRIC,JOINPARITY,TREECRASH,WEIGHT,REALBAND,CERTGATES,BOOMBOX,ULTRALIGHT
+out: claude/ci-results-shell-omega-base (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
