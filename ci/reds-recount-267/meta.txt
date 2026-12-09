@@ -7,3 +7,4 @@ nproc: 4
 node: v22.23.5
 cmd: cd flyDiy && node tools/run_gates.js --only=DMGDETERMINISM,PHONEFX,PHONETRIP,WATERDAMP,FLEX,JOINPARITY,OBSTACLE,PARKED --jobs=2
 out: claude/ci-results-reds-recount-267 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+note: DROPPED at 05:13:35Z at REDS's word (no longer needed); DMGDETERMINISM had run ~20 min with 0/10 gates done; no gate verdicts. end: 2026-12-09T05:13:35Z
