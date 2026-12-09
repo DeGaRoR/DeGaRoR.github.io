@@ -817,3 +817,26 @@ total            381.5 s
 wall             346.5 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-09T10:53:21Z
+=== CMD 2026-12-09T10:53:21Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=MATLIB,RWYKIT,HOUSE ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh piers-a-4
+=== RWYKIT ===
+GATE RWYKIT - the runway kit (WS-138)
+  51 ok, 0 failed
+GATE RWYKIT: PASS
+[run_gates] 1/3 jobs done · running MATLIB 30 s, HOUSE 16 s
+=== MATLIB ===
+  materials by uuid -> the families' records: props 1127 -> 300, trees 317 -> 92, strip stones 19 -> 7
+  wall 42.7 s
+GATE MATLIB: PASS
+=== HOUSE ===
+signs: 11 on posts, 204 stands / spots; the nearest s_club/clubhouse 19.1 m from HOME apron:46:195
+GATE HOUSE: PASS
+
+──────── summary ────────
+RWYKIT    PASS    14.1 s
+MATLIB    PASS    42.9 s
+HOUSE     PASS    33.3 s
+total             90.3 s
+wall              47.4 s  (jobs 2)
+
+BATTERY: PASS
