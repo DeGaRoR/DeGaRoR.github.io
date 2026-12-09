@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-09T13:44:08Z)
+# WORKER-3 status (2026-12-09T13:54:36Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -71,32 +71,32 @@ Alive. This worker cannot message sessions back: this file and the result branch
 - A0 Assist (12:2xZ): a0-h140n (02261e835, build; master side 5802d55cc) received; runs right after a0-h137 (a0-h131c running since 11:54Z, step 1 all 9 PASS).
 - World · airfields (12:5xZ): pavlod-c (claude/wip/pav-far-lod, eedf761c0, build) received, queued in arrival order at the END (behind ~19 jobs; many hours). Only A0 can move it up.
 - (13:4xZ) a0-h131c done, pushed. Tip 0cea318d6: 16 of 17 PASS (step 1 all 9; step 2 FLIGHTREC, CLOUD, CLOUDSOFT, UISMOKE, ROOMMERGE, POSEHIDDEN, LINKFLEX), SHEDSHADOW 1 FAIL (retro shed frame cache 95 % of the full pass, limit 40 %; not in the master list). Master 5802d55cc: GFX, LAWN, HWCOV, GFXLOOK, LINKFLEX, CLOUD, UISMOKE all PASS. a0-h137 next.
+- (13:5xZ) a0-h137 done, pushed. Tip 4059b3de4: QSCUT, MUDDEPOSIT, BUILT, COMMITHYGIENE PASS; JOINPARITY 4 FAIL (metal Cessna and twin floatplane node=page mass, metal Cessna engine x, raw-flying tools down to _beta_check + _tutorlock_check). Master 5802d55cc: MUDDEPOSIT PASS, JOINPARITY 4 FAIL (the same 3 plane rows; the raw-flying list is longer there). So the tip clears most of the raw-flying list; the 3 plane rows are on master too. a0-h140n next.
 
 ## Running now
-a0-h131c
+a0-h137
 
 ## Queue, in run order
-1. a0-h137 - 4059b3de416228388437e77e93b9a122f6b8c4f7 (4059b3de4)
-2. a0-h140n - 02261e8351ab33ff0e23ac917bf25f61a8014241 (02261e835), build
-3. softgpu-hdri - 80e30fe3ab2d6aa38b210e08a9d7d2648bdef8a6 (80e30fe3a)
-4. deform-settle-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
-5. deform-fin-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
-6. deform-metal-rows-r2 - 8d036cae719fde4f1cbfbe5cec8f7531494960a8 (8d036cae7), build
-7. piers-a-2 - claude/world-piers/ws190-wip (8e58fa0b9)
-8. ws246-cheap-g3 - claude/ws246-mudfx-cheap (e13b9710a), build
-9. world-look-2 - claude/world-cover-look (0ca5fc7bc), build
-10. tutreg-1 - claude/tutorial-reg (aba4b3a7f)
-11. ws240-stol-r1 - claude/planes-ws240 (f86390fef)
-12. allowables-1 - f5aabf243 (f5aabf243), build
-13. shell-omega-base - f3b86e723 (f3b86e723)
-14. reds-anchors-1 - b7189b615fe22a4072a7adc628d7175fab182557 (b7189b615)
-15. reds-17-instant - ee6716e469ea69793ae7216af076de14ddf6f585 (ee6716e46)
-16. piers-cook - 14c976726840adcdfe9f36adf96f139201b13add (14c976726)
-17. pilot-taxi2-c - claude/pilot-taxi2-pin (3ba6ae022), build
-18. tutreg3-s - c0be5076c44b61c4b32bcf42bd8cf417408e03cf (c0be5076c), build
-19. jp-game-1 - 9146c3db0105a987d83f6da43d757ebe37e12321 (9146c3db0)
-20. pavlod-c - claude/wip/pav-far-lod (eedf761c0), build
-21. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+1. a0-h140n - 02261e8351ab33ff0e23ac917bf25f61a8014241 (02261e835), build
+2. softgpu-hdri - 80e30fe3ab2d6aa38b210e08a9d7d2648bdef8a6 (80e30fe3a)
+3. deform-settle-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
+4. deform-fin-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
+5. deform-metal-rows-r2 - 8d036cae719fde4f1cbfbe5cec8f7531494960a8 (8d036cae7), build
+6. piers-a-2 - claude/world-piers/ws190-wip (8e58fa0b9)
+7. ws246-cheap-g3 - claude/ws246-mudfx-cheap (e13b9710a), build
+8. world-look-2 - claude/world-cover-look (0ca5fc7bc), build
+9. tutreg-1 - claude/tutorial-reg (aba4b3a7f)
+10. ws240-stol-r1 - claude/planes-ws240 (f86390fef)
+11. allowables-1 - f5aabf243 (f5aabf243), build
+12. shell-omega-base - f3b86e723 (f3b86e723)
+13. reds-anchors-1 - b7189b615fe22a4072a7adc628d7175fab182557 (b7189b615)
+14. reds-17-instant - ee6716e469ea69793ae7216af076de14ddf6f585 (ee6716e46)
+15. piers-cook - 14c976726840adcdfe9f36adf96f139201b13add (14c976726)
+16. pilot-taxi2-c - claude/pilot-taxi2-pin (3ba6ae022), build
+17. tutreg3-s - c0be5076c44b61c4b32bcf42bd8cf417408e03cf (c0be5076c), build
+18. jp-game-1 - 9146c3db0105a987d83f6da43d757ebe37e12321 (9146c3db0)
+19. pavlod-c - claude/wip/pav-far-lod (eedf761c0), build
+20. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
@@ -161,6 +161,7 @@ a0-h131c
 | a0-h125b | 65bfca70b | claude/ci-results-a0-h125b |
 | a0-h131 | 961f5f986 | claude/ci-results-a0-h131 |
 | a0-h131c | 0cea318d6 | claude/ci-results-a0-h131c |
+| a0-h137 | 4059b3de4 | claude/ci-results-a0-h137 |
 | reds-recount-267 | 267dcba17 | claude/ci-results-reds-recount-267 |
 | a0-h109-hyg | bab27dd1d | claude/ci-results-a0-h109-hyg |
 | archaeo-c-b | 956f062df | claude/ci-results-archaeo-c-b |
