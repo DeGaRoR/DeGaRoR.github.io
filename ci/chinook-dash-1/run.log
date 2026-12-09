@@ -1,0 +1,34 @@
+=== node flyDiy/tools/build.js
+tools/flight_core.js (5170.3 KB), index.html (20568.2 KB), dev.html (151.2 KB), career_core.c0980dd2.js (684.1 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 323d3ce558db (489 named inputs), 2827 ms
+=== build exit=0
+=== CMD 2026-12-09T08:21:09Z: cd flyDiy && node tools/_scratch_dash_hash.js > ../ci/chinook-dash-1/dh_new.txt && git show bab27dd1d:flyDiy/tools/_cage_gen.js > tools/_cage_gen.js && node tools/_scratch_dash_hash.js > ../ci/chinook-dash-1/dh_old.txt; git checkout -- tools/_cage_gen.js; echo "DASHHASH lines $(wc -l < ../ci/chinook-dash-1/dh_new.txt)/$(wc -l < ../ci/chinook-dash-1/dh_old.txt) ERR $(grep -c ERR ../ci/chinook-dash-1/dh_new.txt)"; diff ../ci/chinook-dash-1/dh_old.txt ../ci/chinook-dash-1/dh_new.txt; node tools/_arch_check.js --only=chinook 2>&1 | tail -5; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh chinook-dash-1
+DASHHASH lines 92/92 ERR 0
+5c5
+< arch:tigermoth style0 8bbeee9b48e9
+---
+> arch:tigermoth style0 ae0b83ef46ba
+19,20c19,20
+< arch:chinook style0 b9c7b0a06a40
+< arch:chinook style1 91c5242fee80
+---
+> arch:chinook style0 48be95887d10
+> arch:chinook style1 d94bf7d571ed
+71c71
+< file:cessna172r_2026-11-08.json style0 f3602f66fffd
+---
+> file:cessna172r_2026-11-08.json style0 8122408521c3
+73c73
+< file:cessna_stol_2026-12-07.json style0 3a61973eb23b
+---
+> file:cessna_stol_2026-12-07.json style0 7c2ad43c3bd6
+77,78c77,78
+< file:chinook_2026-09-21_corrected.json style0 b9c7b0a06a40
+< file:chinook_2026-09-21_corrected.json style1 91c5242fee80
+---
+> file:chinook_2026-09-21_corrected.json style0 48be95887d10
+> file:chinook_2026-09-21_corrected.json style1 d94bf7d571ed
+  ok     Chinook-alike: no NaN in flight
+  ok     Chinook-alike: the circuit completes
+  ok     Chinook-alike: full stop inside 700 s
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS

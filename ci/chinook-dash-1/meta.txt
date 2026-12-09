@@ -1,0 +1,11 @@
+job chinook-dash-1
+ref a2a7d0949 -> a2a7d0949cc4c05f7184e71dfd12753ef785c658
+start 2026-12-09T08:21:06Z
+nproc 4
+build 1
+cwd /workspace/wt-job-chinook-dash-1
+cmd:
+cd flyDiy && node tools/_scratch_dash_hash.js > ../ci/chinook-dash-1/dh_new.txt && git show bab27dd1d:flyDiy/tools/_cage_gen.js > tools/_cage_gen.js && node tools/_scratch_dash_hash.js > ../ci/chinook-dash-1/dh_old.txt; git checkout -- tools/_cage_gen.js; echo "DASHHASH lines $(wc -l < ../ci/chinook-dash-1/dh_new.txt)/$(wc -l < ../ci/chinook-dash-1/dh_old.txt) ERR $(grep -c ERR ../ci/chinook-dash-1/dh_new.txt)"; diff ../ci/chinook-dash-1/dh_old.txt ../ci/chinook-dash-1/dh_new.txt; node tools/_arch_check.js --only=chinook 2>&1 | tail -5; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh chinook-dash-1
+cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --only=DASH,INTERIORCUT,COWL,GFX ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh chinook-dash-1
+cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --only=HANGAR,NEWPLANE,PLANELISTS,DESIGN ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh chinook-dash-1
+cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --only=TANKMOUNT,CREWSYM,WEIGHT ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh chinook-dash-1

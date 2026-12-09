@@ -1,0 +1,6 @@
+# verbatim: GATE lines and FAIL lines, in run order
+=== CMD 2026-12-09T08:21:09Z: cd flyDiy && node tools/_scratch_dash_hash.js > ../ci/chinook-dash-1/dh_new.txt && git show bab27dd1d:flyDiy/tools/_cage_gen.js > tools/_cage_gen.js && node tools/_scratch_dash_hash.js > ../ci/chinook-dash-1/dh_old.txt; git checkout -- tools/_cage_gen.js; echo "DASHHASH lines $(wc -l < ../ci/chinook-dash-1/dh_new.txt)/$(wc -l < ../ci/chinook-dash-1/dh_old.txt) ERR $(grep -c ERR ../ci/chinook-dash-1/dh_new.txt)"; diff ../ci/chinook-dash-1/dh_old.txt ../ci/chinook-dash-1/dh_new.txt; node tools/_arch_check.js --only=chinook 2>&1 | tail -5; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh chinook-dash-1
+GATE ARCHETYPES: PASS
+
+# parsed table (ID STATUS | first failing line)
+ARCHETYPES PASS (direct)
