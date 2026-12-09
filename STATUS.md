@@ -1,14 +1,14 @@
-# WORKER-3 status (2026-12-09T01:49:27Z)
+# WORKER-3 status (2026-12-09T03:03:07Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
 ## Replies
 
 ## Running now
-a0-h116
+a0-h110b
 
 ## Queue, in run order
-1. a0-h110b - 9cffb8c7bf38d620697b6c738304b32557815857 (9cffb8c7b), build
+1. a0-h120 - 46399a845ca6cc73a9f700e1cf7428baa31dc8d7 (46399a845)
 2. reds-recount-267 - 267dcba171b37f9de91fc494c0cc403d34925a06 (267dcba17)
 3. softgpu-hdri - 80e30fe3ab2d6aa38b210e08a9d7d2648bdef8a6 (80e30fe3a)
 4. deform-settle-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
@@ -83,6 +83,7 @@ a0-h116
 | a0-h108-hyg | 8d036cae7 | claude/ci-results-a0-h108-hyg |
 | a0-flight-w3 | 3a8028fde | claude/ci-results-a0-flight-w3 |
 | a0-h111 | fdfada282 | claude/ci-results-a0-h111 |
+| a0-h116 | 50357c71a | claude/ci-results-a0-h116 |
 | a0-h109-hyg | bab27dd1d | claude/ci-results-a0-h109-hyg |
 | master-node-e2795-sk3of3 (batches 1-2 of 8) | e27956091 | claude/ci-results-master-node-e2795-sk3of3 |
 
