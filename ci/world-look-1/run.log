@@ -66,3 +66,25 @@ wall               6.3 s  (jobs 3)
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-09T02:12:00Z
+===== CMD 3/4 2026-12-09T02:12:02Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=$(($(nproc)-1)) --only=LIGHT,WORLDRENDER,LAKEBED
+=== WORLDRENDER ===
+S4 60 m/s for 4 km: nearest unready chunk 3363 m (dense band 2500 m), near parts' worst wait 7 frames / 27 ms, parts 60, urgent false
+
+GATE WORLDRENDER: PASS
+=== LAKEBED ===
+  ok   4 the ground is continuous over the bank reach (no jump over the raw DEM own + 0.5 m on a 0.25 m walk)  (0 steps; worst +0.22 m)
+  ok   4 the bank shelves into the water (2-4 m out, under a bank a metre and a half over the water: the ground within 1.5 m of it)  (1192 of 1192)
+GATE LAKEBED: PASS
+=== LIGHT ===
+sources: shed 7 [key lamps desk stove panels env sky], world 6 [sun hemi env sky runway lamps]; ground bounce 1
+GATE LIGHT: PASS
+
+──────── summary ────────
+WORLDRENDER PASS     6.8 s
+LAKEBED   PASS     6.8 s
+LIGHT     PASS     6.0 s
+total             19.6 s
+wall               6.8 s  (jobs 3)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-09T02:12:09Z
