@@ -169,10 +169,12 @@ const OBSTACLES = (() => {
   }
   const inBox = (b, x, y, z) => x >= b[0] && x <= b[3] && y >= b[1] && y <= b[4] && z >= b[2] && z <= b[5];
   // list: [{ tag, pts: [[x, y, z], ...] }] in the object's frame -> the shape (null when no piece stands)
+  // (WS-190: a piece may bring its own faces, q.planes [nx, ny, nz, d, ...] - a marine prism or ball, _marine_gen.js
+  //  hitPrism / hitBall - and then no hull is run; its points still give its box)
   function pieces(list) {
     const out = [];
     for (const q of list) {
-      const planes = hull(q.pts); if (!planes) continue;
+      const planes = q.planes && q.planes.length >= 16 ? Float64Array.from(q.planes) : hull(q.pts); if (!planes) continue;
       const bb = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity];
       for (const p of q.pts) for (let a = 0; a < 3; a++) { if (p[a] < bb[a]) bb[a] = p[a]; if (p[a] > bb[a + 3]) bb[a + 3] = p[a]; }
       out.push({ tag: q.tag, planes, bb });

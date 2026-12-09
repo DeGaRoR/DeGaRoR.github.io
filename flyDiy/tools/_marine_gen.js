@@ -58,7 +58,7 @@ function makeMats() {
     body: std(0x9aa2a6, { roughness: 0.75, metalness: 0.05 }),
     rock: std(0x7c7a76, { roughness: 1.0 }),
     net: std(0x2f3a33, { roughness: 0.95, transparent: true, opacity: 0.30, side: T ? T.DoubleSide : 2, depthWrite: false }),
-    buoy: std(0xe2583a, { roughness: 0.7 }),
+    buoy: std(0xff6a00, { roughness: 0.7 }),
     // (WS-131) the slipway: weathered concrete (applyFinish turns it to timber for a wooden ramp); the planks' boards
     slab: std(0xa29f96, { roughness: 0.93, userData: { progOwner: 'props / marine kit / piers floats and pens', hitGround: true } }),
     planks: std(0x8b7f6b, { roughness: 0.94, userData: { progOwner: 'props / marine kit / piers floats and pens', hitGround: true } }),
@@ -339,7 +339,7 @@ const PRO_LOOK = {
   pile: { set: 'darkwood', tint: 0xece6dc, rough: 0.97 },   // creosoted piles: dark at the water by the occlusion ramp, the scan's own brown above it (2.3 % of the light, GATE BLDLIGHT's 2 % floor)
   steel: { set: 'galv', tint: 0xd8dcdc, rough: 0.55 },      // hot-dip galvanised fittings
   body: { set: 'concrete', gain: 1.45, rough: 0.9 },      // precast concrete: the pontoons, the guide piles, the abutment and its steps
-  buoy: { set: null, tint: 0xe2583a, rough: 0.78 },   // moulded vinyl: NO library set (the user via A0, 8 Dec: textures no bigger than they look) - the strip buoys' shared painted sheet only (rwy_kit.js buoySheet, 256 x 128), its red dulled as theirs, their sheen
+  buoy: { set: null, tint: 0xff6a00, rough: 0.78 },   // the strip buoys' own orange (rwy_kit BUOY.edge; 0xe2583a dulled read salmon-pink beside them, 9 Dec). Moulded vinyl: NO library set (the user via A0, 8 Dec: textures no bigger than they look) - the strip buoys' shared painted sheet only (rwy_kit.js buoySheet, 256 x 128), its red dulled as theirs, their sheen
 };
 // a vertex range's occlusion times k: a board's own tone, the shade under a deck
 function aoMul(bag, v0, k) { const a = bag.raw().ao; for (let i = v0; i < a.length; i++) a[i] *= k; }
@@ -355,21 +355,44 @@ function aoRamp(bag, v0, yLo, yHi, kLo, kHi) {
 // boards' top, each pile, each fender, the gangway's walk and its rails, the gate), cut from the same numbers the
 // meshes are. render_premises registers them as OBSTACLES.pieces (the parked aeroplanes' exact shape) in place of the
 // 1 m raster, which stood a 0.24 m fender as a 1 m column. Collected at lod 0 only (build() opens and closes HIT).
-let HIT = null;
+let HIT = null, HIT_SOFT = null;
 const q3 = v => Math.round(v * 1000) / 1000;
-const hitPts = (tag, pts) => { if (HIT) HIT.push({ tag, pts: pts.map(p => [q3(p[0]), q3(p[1]), q3(p[2])]) }); };
+const hitPts = (tag, pts, planes) => { if (HIT) HIT.push(planes ? { tag, pts: pts.map(p => [q3(p[0]), q3(p[1]), q3(p[2])]), planes } : { tag, pts: pts.map(p => [q3(p[0]), q3(p[1]), q3(p[2])]) }); };
+// THE FACES COME WITH THE PIECE (WS-190, the collision fix the user OK'd 9 Dec): a box, a bar, a rod is a PRISM - two end
+// rings, the same order round - so its faces are its sides and its two ends, known here; OBSTACLES.pieces takes them as
+// given (q.planes) instead of the brute-force hull (O(n^4): 0.2 ms a 16-point rod, 3 ms a 30-point ball - a harbour's
+// 46 buoys were 140 ms of hull at its placing). [nx, ny, nz, d, ...], n outward, inside where n.p <= d; cut from the
+// ROUNDED points the piece publishes, so pts and planes are one shape.
+function prismPlanes(A, B) {
+  const n = A.length, c = [0, 0, 0], P = [];
+  for (const p of A.concat(B)) for (let k = 0; k < 3; k++) c[k] += p[k] / (2 * n);
+  const add3 = (p, q, r) => {
+    const m = crs(sub(q, p), sub(r, p)), L = len(m);
+    if (L < 1e-9) return;
+    let N = mul(m, 1 / L), d = dot(N, p);
+    if (dot(N, c) > d) { N = mul(N, -1); d = -d; }
+    P.push(N[0], N[1], N[2], d);
+  };
+  for (let i = 0; i < n; i++) add3(A[i], A[(i + 1) % n], B[i]);
+  add3(A[0], A[1], A[2]); add3(B[0], B[1], B[2]);
+  return P;
+}
+function hitPrism(tag, A, B) {
+  if (!HIT) return;
+  const r3 = p => [q3(p[0]), q3(p[1]), q3(p[2])], a = A.map(r3), b = B.map(r3);
+  HIT.push({ tag, pts: a.concat(b), planes: prismPlanes(a, b) });
+}
 function hitBox(tag, mn, mx) {
   if (!HIT) return;
-  const pts = [];
-  for (const x of [mn[0], mx[0]]) for (const y of [mn[1], mx[1]]) for (const z of [mn[2], mx[2]]) pts.push([x, y, z]);
-  hitPts(tag, pts);
+  const ring = y => [[mn[0], y, mn[2]], [mx[0], y, mn[2]], [mx[0], y, mx[2]], [mn[0], y, mx[2]]];
+  hitPrism(tag, ring(mn[1]), ring(mx[1]));
 }
-// a round thing from a to b (upright or leaning): an octagon at each end
+// a round thing from a to b (upright or leaning): an octagon at each end (the first 8 points the a end, the last 8 the b:
+// GATE OBSTACLE 6 reads a pile's centre off them)
 function hitRod(tag, a, b, r) {
   if (!HIT) return;
-  const pts = [];
-  for (const c of [a, b]) for (let i = 0; i < 8; i++) { const t = Math.PI * (i + 0.5) / 4; pts.push([c[0] + r * Math.cos(t), c[1], c[2] + r * Math.sin(t)]); }
-  hitPts(tag, pts);
+  const ring = c => { const q = []; for (let i = 0; i < 8; i++) { const t = Math.PI * (i + 0.5) / 4; q.push([c[0] + r * Math.cos(t), c[1], c[2] + r * Math.sin(t)]); } return q; };
+  hitPrism(tag, ring(a), ring(b));
 }
 // a bar a -> b, hw to either side (level), hh above and below
 function hitBar(tag, a, b, hw, hh) {
@@ -377,9 +400,31 @@ function hitBar(tag, a, b, hw, hh) {
   const d = nrm([b[0] - a[0], b[1] - a[1], b[2] - a[2]]), sl = Math.hypot(d[0], d[2]);
   const s = sl > 1e-6 ? [d[2] / sl, 0, -d[0] / sl] : [0, 0, 1];
   const u = [s[1] * d[2] - s[2] * d[1], s[2] * d[0] - s[0] * d[2], s[0] * d[1] - s[1] * d[0]];
-  const pts = [];
-  for (const c of [a, b]) for (const i of [-1, 1]) for (const j of [-1, 1]) pts.push([c[0] + s[0] * hw * i + u[0] * hh * j, c[1] + s[1] * hw * i + u[1] * hh * j, c[2] + s[2] * hw * i + u[2] * hh * j]);
-  hitPts(tag, pts);
+  const ring = c => [[-1, -1], [-1, 1], [1, 1], [1, -1]].map(([i, j]) => [c[0] + s[0] * hw * i + u[0] * hh * j, c[1] + s[1] * hw * i + u[1] * hh * j, c[2] + s[2] * hw * i + u[2] * hh * j]);
+  hitPrism(tag, ring(a), ring(b));
+}
+// A ROUND BUOY'S PIECE IS A BALL (the user 7 Dec, "realistic collision boxes"; OK'd 9 Dec): 66 planes tangent to the round
+// at r - a ring of 16 at the waist, 12 at 30 deg, 8 at 55, 4 at 75 either side and the two poles - so the round is held
+// exactly and the piece's corners stand at most 5.5 % of r off it (1.5 cm on a 0.28 m float buoy; GATE PIERS holds 2 cm).
+// Its points: the six where it touches the round on the axes (the box GATE and the grid read).
+const BALL_N = (() => {
+  const N = [[0, 1, 0], [0, -1, 0]];
+  for (const [la, n, o] of [[0, 16, 0], [30, 12, 0.5], [55, 8, 0], [75, 4, 0.5]]) for (const s of la ? [-1, 1] : [1]) {
+    const l = s * la * Math.PI / 180;
+    for (let i = 0; i < n; i++) { const t = 2 * Math.PI * (i + o) / n; N.push([Math.cos(l) * Math.cos(t), Math.sin(l), Math.cos(l) * Math.sin(t)]); }
+  }
+  return N;
+})();
+function hitBall(tag, c, r) {
+  if (!HIT) return;
+  const C = [q3(c[0]), q3(c[1]), q3(c[2])], R = q3(r), P = [];
+  for (const N of BALL_N) P.push(N[0], N[1], N[2], N[0] * C[0] + N[1] * C[1] + N[2] * C[2] + R);
+  HIT.push({ tag, pts: [[C[0] - R, C[1], C[2]], [C[0] + R, C[1], C[2]], [C[0], C[1] - R, C[2]], [C[0], C[1] + R, C[2]], [C[0], C[1], C[2] - R], [C[0], C[1], C[2] + R]], planes: P, ball: [C[0], C[1], C[2], R] });
+}
+// A LINE IS NOT A THING TO BUMP: a fender's line, a buoy's tie (their vertex range in a bag, for GATE PIERS' coverage row)
+function hitSoft(bags, bag, v0) {
+  if (!HIT_SOFT) return;
+  for (const k in bags) if (bags[k] === bag) { HIT_SOFT.push({ bag: k, v0, v1: bag.verts }); return; }
 }
 
 // ---- THE CONTACT BUOYS (WS-190, the user 7 Dec: "include contact buoys and floats next to them, well weathered";
@@ -449,8 +494,13 @@ function fender(bags, x, z, o, yTop, h, r, rnd, yd) {
   // the line: out of the eye, up and over the deck's edge, flat on the boards to where it is made fast (no loop drawn:
   // Perf Lead 8 Dec - the thin parts go first, a loop is not seen past a few metres)
   const deck = yd === undefined ? yTop + 0.02 : yd, ex = x - o[0] * 0.03, ez = z - o[1] * 0.03, er = 0, ty = yc + R * 0.97 + 0.06;
+  const vl = bags.beam.verts;
   beam(bags.beam, [cx, ty + er, cz], [ex, deck + 0.012, ez], 0.01, 0.01, [0, 1, 0], 0, {});
-  hitRod('fender', [cx, yc - R, cz], [cx, ty + er, cz], R);
+  hitSoft(bags, bags.beam, vl);
+  // its piece: a ball round its body and its belt, the eye tube a short rod on top (an upright octagonal post stood
+  // 3-4 cm proud of the belt and square off the round at its rims)
+  hitBall('fender', [cx, yc, cz], R * 1.035);
+  hitRod('eye', [cx, yc + R * 0.9, cz], [cx, ty + er, cz], 0.36 * R);
 }
 // A FLOAT BUOY next to them: a round mooring buoy riding a third in the water - a moulded band round its middle, a
 // galvanised eye on top with its shackle, the weed at the waterline, the streaks, its own tone - on a short line
@@ -470,8 +520,10 @@ function floatBuoy(bags, x, z, wy, r, rnd, tie) {
     const a0 = Math.PI * i / n * 2, a1 = Math.PI * (i + 1) / n * 2;
     beam(bags.steel, [x + er * Math.cos(a0), ty + er + er * Math.sin(a0), z], [x + er * Math.cos(a1), ty + er + er * Math.sin(a1), z], 0.009, 0.009, [0, 0, 1], 0, {});
   }
-  if (tie) rope(bags.beam, [x, ty + er * 2, z], tie, 0.12, 3);
-  hitRod('buoy', [x, yc - r, z], [x, ty + er * 2, z], r);
+  if (tie) { const vl = bags.beam.verts; rope(bags.beam, [x, ty + er * 2, z], tie, 0.12, 3); hitSoft(bags, bags.beam, vl); }
+  // its piece: a ball round it and its moulded band, the eye and shackle a short rod on top
+  hitBall('buoy', [x, yc, z], r * 1.045);
+  hitRod('eye', [x, yc + r * 0.9, z], [x, ty + er * 2 + 0.01, z], er + 0.015);
 }
 // A LINE that hangs: a -> b in n pieces, sagging `sag` at its middle
 function rope(bag, a, b, sag, n) {
@@ -519,13 +571,14 @@ function marker(bags, x, y, z) {
 }
 // THE SHADE UNDER THE DECK: what lies under the boards sees little sky - the joists dark, the piles darkening up to
 // the cap, open again towards the water where the sky comes in from the side
-function aoUnder(bag, v0, deckY, depth) {
-  const r = bag.raw(), a = r.ao, p = r.pos;
+// (k0: the darkest, right under the boards - 0.5; a pile's 0.72 over its top 1.5 m only, so the tide's ramp reads)
+function aoUnder(bag, v0, deckY, depth, k0) {
+  const r = bag.raw(), a = r.ao, p = r.pos, lo = k0 === undefined ? 0.5 : k0;
   for (let i = v0; i < a.length; i++) {
     const d = deckY - p[i * 3 + 1];
     if (d <= 0.04) continue;
     const t = Math.min(1, d / depth);
-    a[i] *= 0.5 + 0.45 * t * t;
+    a[i] *= lo + (0.95 - lo) * t * t;
   }
 }
 // THE BOARDS: a run of boards laid across [c0, c1], stacked from a0 to a1 along `ax` ('x' or 'z'), their tops at y.
@@ -585,7 +638,10 @@ const stick = (bag, a, b, hw, ht, up, lod, uv) => beam(bag, a, b, hw, ht, up || 
 function timberRail(bag, a, b, y, h, lod, yb) {
   const dx = b[0] - a[0], dz = b[1] - a[1], dy = (yb === undefined ? y : yb) - y, L = Math.hypot(dx, dz);
   if (L < 0.3) return;
-  hitBar('rail', [a[0], y + h / 2, a[1]], [b[0], y + dy + h / 2, b[1]], 0.06, h / 2);   // the rail as one slab, deck to top rail
+  // the rail as one slab, deck to the top rail's own top (it sits on the posts, y + h + 0.035, 0.07 either way), past
+  // its end posts by their half width
+  const hr = h + 0.105, ux = dx / L * 0.05, uz = dz / L * 0.05;
+  hitBar('rail', [a[0] - ux, y + hr / 2, a[1] - uz], [b[0] + ux, y + dy + hr / 2, b[1] + uz], 0.06, hr / 2);
   const n = Math.max(1, Math.round(L / 2.2));
   for (let i = 0; i <= n; i++) {
     if (lod >= 1 && i % 2 && i !== n) continue;
@@ -606,6 +662,10 @@ function cleatPro(bags, x, y, z, ax) {
   beam(s, m0, m1, 0.035, 0.03, [0, 1, 0], 0, { bevel: 0.01 });
   beam(s, a, m0, 0.022, 0.022, [0, 1, 0], 0, { bevel: 0.006 });
   beam(s, m1, b, 0.022, 0.022, [0, 1, 0], 0, { bevel: 0.006 });
+  // its piece: the horn's length and the plate's width, deck to the horn's top (a wheel rolls over one, a float's
+  // step meets it)
+  const c0 = M(-0.26, y, -0.075), c1 = M(0.26, y, 0.075);
+  hitBox('cleat', [Math.min(c0[0], c1[0]), y, Math.min(c0[2], c1[2])], [Math.max(c0[0], c1[0]), y + 0.185, Math.max(c0[2], c1[2])]);
 }
 
 // THE TRESTLE PIER, pro. Same deck, same reach, same head as buildTrestle; built as a pier is.
@@ -651,12 +711,14 @@ function buildTrestlePro(bags, P, PL, g, wy, rnd, lights, lod) {
       const xo = x + s * (P.pileR + 0.04);
       stick(bags.beam, [xo, yC - CAP / 2, za - 0.18], [xo, yC - CAP / 2, zb + 0.18], lod >= 1 ? P.pileR + 0.08 : 0.04, CAP / 2, [0, 1, 0], lod, [x, 0]);
     }
+    hitBox('cap', [x - P.pileR - 0.1, yC - CAP, za - 0.18], [x + P.pileR + 0.1, yC, zb + 0.18]);   // its ends past the deck's edge, its bolts
     if (lod < 1) for (const z of zs) cyl(bags.steel, [x - P.pileR - 0.09, yC - CAP / 2, z], [1, 0, 0], 0.025, 2 * P.pileR + 0.18, 6, true, {});
     if (brace && lod < 1 && yC - CAP - lowW > 0.8) {
       const za2 = zs[0], zb2 = zs[zs.length - 1], xf = x + P.pileR + 0.03, top = yC - CAP - 0.05;
       stick(bags.beam, [xf, top, za2], [xf, lowW, zb2], 0.03, 0.09, [1, 0, 0], lod, [x, 1]);
       stick(bags.beam, [xf + 0.07, lowW, za2], [xf + 0.07, top, zb2], 0.03, 0.09, [1, 0, 0], lod, [x, 2]);
-      hitBar('brace', [xf, top, za2], [xf, lowW, zb2], 0.03, 0.09); hitBar('brace', [xf + 0.07, lowW, za2], [xf + 0.07, top, zb2], 0.03, 0.09);
+      // (the stick's 0.09 is along x - its `up` - and its 0.03 across the run: the bar's hw is level, so 0.09 hw, 0.03 hh)
+      hitBar('brace', [xf, top, za2], [xf, lowW, zb2], 0.09, 0.03); hitBar('brace', [xf + 0.07, lowW, za2], [xf + 0.07, top, zb2], 0.09, 0.03);
     }
   };
   const nB = Math.max(2, Math.round(L / P.bay));
@@ -695,6 +757,7 @@ function buildTrestlePro(bags, P, PL, g, wy, rnd, lights, lod) {
     const lx = hx1 - 0.6, zf = (head ? hz1 : w / 2) + 0.14, yl = wy - P.tide - 0.4;
     for (const dx of [-0.22, 0.22]) cyl(bags.steel, [lx + dx, yl, zf], [0, 1, 0], 0.03, y + 0.9 - yl, 8, true, { smooth: true });
     for (let ry = wy - P.tide; ry < y - 0.1; ry += 0.3) cyl(bags.steel, [lx - 0.22, ry, zf], [1, 0, 0], 0.018, 0.44, 6, false, {});
+    hitBox('ladder', [lx - 0.26, yl, zf - 0.04], [lx + 0.26, y + 0.9, zf + 0.04]);
   }
   // THE CONTACT BUOYS: long fenders hung off the head's sides and between its fender piles (where a boat lies
   // alongside), two float buoys riding beside it on their lines; a pier with no head has them along its last 8 m
@@ -705,10 +768,13 @@ function buildTrestlePro(bags, P, PL, g, wy, rnd, lights, lod) {
     if (head) { const nF = Math.max(2, Math.round((hz1 - hz0) / 2.5)); for (let i = 0; i < nF; i++) fender(bags, hx1 + 0.02, hz0 + 0.3 + (hz1 - hz0 - 0.6) * (i + 0.5) / nF, [1, 0], yT, fh, fr, rnd, y); }
     for (const sd of [-1, 1]) { const zb = (sd < 0 ? fz0 : fz1) + sd * 0.55, xb = fxa + 1.4; floatBuoy(bags, xb, zb, wy, 0.3, rnd, [xb + 0.3, y - 0.05, (sd < 0 ? fz0 : fz1)]); }
   }
-  aoUnder(bags.beam, vb, y, 2.5); aoUnder(bags.pile, vp, y, 5); aoUnder(bags.deck, vd, y + 0.001, 0.3);
+  aoUnder(bags.beam, vb, y, 2.5); aoUnder(bags.pile, vp, y, 1.5, 0.72); aoUnder(bags.deck, vd, y + 0.001, 0.3);
   // WET LOW, DRY HIGH (the user 8 Dec: "much darker close to the water, then lighter as they are exposed to the air"): the
-  // piles and the braces dark through the tide's wash, lightening to their own tone a metre over high water
-  { const hw = wy + (P.tide || 2.4); aoRamp(bags.pile, vp, wy - 0.3, hw + 1, 0.42, 1); aoRamp(bags.beam, vb, wy - 0.3, hw + 1, 0.5, 1); }
+  // piles and the braces dark through the tide's wash, lightening to their own tone at high water. (9 Dec: the deck's shade
+  // ran 5 m down a pile, darkest at its top, and the ramp a metre past high water: the two cancelled, ~0.4 from the water
+  // to the cap - one dark colour in the stills. Now the shade is the cap's last 1.5 m and the ramp ends at high water:
+  // 0.36 at the water to ~0.72 under the cap, twice as light.)
+  { const hw = wy + (P.tide || 2.4); aoRamp(bags.pile, vp, wy - 0.3, hw, 0.38, 1); aoRamp(bags.beam, vb, wy - 0.3, hw + 1, 0.5, 1); }
   return { deckY: y, head: head ? { x0: hx0, x1: hx1, z0: hz0, z1: hz1 } : null, root: [x0, y, 0], tip: [hx1, y, 0] };
 }
 
@@ -797,6 +863,7 @@ function buildFloatPro(bags, P, PL, g, wy, rnd, lights, lod) {
     cyl(bags.steel, [x, y - 0.12, z], [0, 1, 0], 0.3, 0.3, lod >= 1 ? 6 : 14, false, { smooth: true });
     hitRod('hoop', [x, y - 0.12, z], [x, y + 0.18, z], 0.3);
     if (lod < 1) boxAB(bags.steel, [x - 0.22, y - 0.1, fw / 2 - 0.02], [x + 0.22, y + 0.02, z - 0.28], {});
+    hitBox('bracket', [x - 0.23, y - 0.1, fw / 2 - 0.03], [x + 0.23, y + 0.03, z - 0.27]);
   }
   let gang = null;
   if (P.gangway) {
@@ -807,8 +874,11 @@ function buildFloatPro(bags, P, PL, g, wy, rnd, lights, lod) {
     gang = { x0: gx0, y0: sy, x1: gx1, y1: ye };
     for (const s of [-1, 1]) stick(bags.steel, [gx0, sy, s * w2], [gx1, ye, s * w2], 0.04, 0.12, [0, 1, 0], lod);
     // its pieces: the walk (stringers and treads) and each truss rail as a slab to its top rail
-    hitBar('gangway', [gx0, sy - 0.04, 0], [gx1, ye - 0.04, 0], w2 + 0.04, 0.12);
-    for (const s of [-1, 1]) hitBar('gangrail', [gx0, sy + 0.56, s * w2], [gx1, ye + 0.6, s * w2], 0.04, 0.52);
+    // (the walk line itself is the bar's middle: the stringers stand 0.12 either side of it, square to the slope)
+    hitBar('gangway', [gx0, sy, 0], [gx1, ye, 0], w2 + 0.045, 0.135);
+    // (upright ends: a bar square to the slope cut the top rail's end off at the high, shore end)
+    for (const s of [-1, 1]) { const zr = s * w2, ring = (x, yy) => [[x, yy + 0.04, zr - 0.04], [x, yy + 0.04, zr + 0.04], [x, yy + 1.13, zr + 0.04], [x, yy + 1.13, zr - 0.04]];
+      hitPrism('gangrail', ring(gx0 - 0.05, sy), ring(gx1 + 0.05, ye + 0.04)); }
     const nS = Math.max(4, Math.round(P.gangL / 0.3));
     for (let i = 0; i < nS; i++) {
       if (lod >= 1 && i % 3) continue;
@@ -835,6 +905,13 @@ function buildFloatPro(bags, P, PL, g, wy, rnd, lights, lod) {
       const gA = g(gx0, 0);
       boxAB(bags.body, [gx0 - 0.9, Math.min(gA, sy - 0.5) - 0.4, -w2 - 0.35], [gx0 + 0.25, sy - 0.12, w2 + 0.35], { ny: true }, [rnd() * 2, rnd() * 2]);
       hitBox('abutment', [gx0 - 0.9, Math.min(gA, sy - 0.5) - 0.4, -w2 - 0.35], [gx0 + 0.25, sy - 0.12, w2 + 0.35]);
+      // the hinge (its pin, knuckles and leaves) on the abutment; the gangway's foot on the float (the stringers' ends,
+      // the rollers on their tracks) and the transition plate as the ramp it is, not a step
+      hitBox('hinge', [gx0 - 0.33, sy - 0.15, -w2 - 0.09], [gx0 + 0.09, sy + 0.03, w2 + 0.09]);
+      hitBox('gangfoot', [gx1 - 0.1, y, -w2 - 0.06], [gx1 + 0.25, ye + 0.13, w2 + 0.06]);
+      { const pyAt = xx => ye + (y + 0.012 - ye) * (xx - gx1 + 0.05) / 0.85;
+        hitPts('plate', [[gx1 + 0.25, y, -w2], [gx1 + 0.25, y, w2], [gx1 + 0.25, pyAt(gx1 + 0.25) + 0.01, -w2], [gx1 + 0.25, pyAt(gx1 + 0.25) + 0.01, w2],
+          [gx1 + 0.82, y, -w2], [gx1 + 0.82, y, w2], [gx1 + 0.82, y + 0.02, -w2], [gx1 + 0.82, y + 0.02, w2]]); }
       // THE RAMP THAT RIDES THE TIDE: the hinge's knuckles and leaves ashore; at the float end two rollers under the
       // stringers' feet, each on its galvanised track plate (the gangway's foot rolls along the float as it rises and falls)
       for (const zk of [-w2 + 0.06, 0, w2 - 0.06]) cyl(bags.steel, [gx0, sy - 0.06, zk - 0.11], [0, 0, 1], 0.085, 0.22, 12, true, { smooth: true });
@@ -894,7 +971,7 @@ function buildFloatPro(bags, P, PL, g, wy, rnd, lights, lod) {
       beam(bags.steel, [xl - 0.25, y + 0.55, zl + dz], [xl - 0.45, y + 0.02, zl + dz], 0.018, 0.018, [0, 0, 1], 0, {});
     }
     for (let ry = yl + 0.25; ry < y - 0.1; ry += 0.28) cyl(bags.steel, [xl, ry, zl - 0.2], [0, 0, 1], 0.016, 0.4, 6, false, {});
-    hitBox('ladder', [x1, yl, zl - 0.25], [xl + 0.04, y + 0.57, zl + 0.25]);
+    hitBox('ladder', [xl - 0.47, yl, zl - 0.25], [xl + 0.04, y + 0.57, zl + 0.25]);   // (its grab hoops come back over the deck)
   }
   aoUnder(bags.body, vbd, y, 1.0); aoUnder(bags.beam, vbm, y + 0.02, 0.6); aoUnder(bags.deck, vd, y + 0.001, 0.2);
   return { deckY: y, x0, x1, fw, slips: n, gang };
@@ -1197,6 +1274,7 @@ function build(P0, lod, F) {
   let out;
   // the collision pieces: a pro pier or float at lod 0 (stats.hit; the far build and the old look keep the raster)
   HIT = (!(lod >= 1) && (PL.kind === 0 || PL.kind === 1) && !PRO_OFF(P)) ? [] : null;
+  HIT_SOFT = HIT ? [] : null;
   try {
   if (PL.kind === 0) out = PRO_OFF(P) ? buildTrestle(bags, P, PL, g, wy, rnd, lights) : buildTrestlePro(bags, P, PL, g, wy, rnd, lights, lod | 0);
   else if (PL.kind === 1) out = PRO_OFF(P) ? buildFloat(bags, P, PL, g, wy, rnd, lights) : buildFloatPro(bags, P, PL, g, wy, rnd, lights, lod | 0);
@@ -1204,8 +1282,8 @@ function build(P0, lod, F) {
   else if (PL.kind === 3) out = buildWharf(bags, P, PL, g, wy, rnd, lights);
   else if (PL.kind === 5) out = buildRamp(bags, P, PL, g, wy, rnd, lights, lod);
   else out = buildPens(bags, P, PL, g, wy, rnd, lights);
-  if (HIT && HIT.length) out.hit = HIT;
-  } finally { HIT = null; }
+  if (HIT && HIT.length) { out.hit = HIT; if (HIT_SOFT.length) out.hitSoft = HIT_SOFT; }
+  } finally { HIT = null; HIT_SOFT = null; }
   // WS-190 (A; the user's cost rule via A0, 8 Dec: "no more expensive than today's"): a pro pier or float is at full detail only
   // NEAR - its lod-0 edge comes off this radius, not its length (render_premises: the edge R x F / swapPx, at its
   // 60 m floor at the game's view; the far rung's cull keeps the whole extent, so a long pier never loses its far end). Past it, its lod 1:

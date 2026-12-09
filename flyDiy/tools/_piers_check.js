@@ -180,6 +180,58 @@ console.log('5 THE PIECES (the user 7 Dec: "realistic collision boxes")');
       if (OB.penetration(rec(sh), cx, ym, cz) && dirs.some(d => !OB.penetration(rec(sh), cx + d[0] * (r + 0.05), ym, cz + d[1] * (r + 0.05)))) exact++;
     }
     check(exact === fd.length, id + ': each fender hits at its axis, misses 5 cm off its skin', exact + ' / ' + fd.length);
+    // (the user 9 Dec via A0, "Ok with the default suggestions": the gaps closed, the round buoys balls)
+    // 5b NOTHING YOU CAN SEE STANDS OUTSIDE THE PIECES: every vertex of every bag (the glass is inside its lamp) above the
+    // water's skin less a float's draught lies in a piece within 3 cm - the lines (a fender's, a buoy's tie) excepted,
+    // stats.hitSoft. (Before: a cleat, the head ladder, the caps' ends, the braces (the bar's width and depth swapped),
+    // the top rail (10 cm over its piece), the gangway's walk (4 cm low its whole slope) stood out; the buoys' belts 3-4 cm.)
+    {
+      const TOL = 0.03, inside = (x, y, z) => sh.pieces.some(pc => { const B = pc.bb; return x >= B[0] - TOL && x <= B[3] + TOL && y >= B[1] - TOL && y <= B[4] + TOL && z >= B[2] - TOL && z <= B[5] + TOL && OB.sdist(pc, x, y, z) <= TOL; });
+      const out = [];
+      for (const k of M.BAGS) {
+        if (k === 'glass') continue;
+        const d = b.bags[k].data(), soft = new Uint8Array(d.pos.length / 3);
+        for (const q of b.stats.hitSoft || []) if (q.bag === k) soft.fill(1, q.v0, q.v1);
+        let n = 0, o = 0, at = '';
+        for (let i = 0; i < d.pos.length; i += 3) {
+          if (soft[i / 3] || d.pos[i + 1] < 0.5 - 0.6) continue;
+          n++; if (!inside(d.pos[i], d.pos[i + 1], d.pos[i + 2])) { o++; if (!at) at = [d.pos[i], d.pos[i + 1], d.pos[i + 2]].map(v => v.toFixed(2)).join(','); }
+        }
+        if (o) out.push(k + ' ' + o + ' of ' + n + ' out, at ' + at);
+      }
+      check(!out.length, id + ': every visible part inside a piece (within 3 cm; the lines excepted)', out.join('; ') || 'all in');
+    }
+    // 5c A ROUND BUOY'S PIECE IS A BALL: every face tangent to its round (it holds the round exactly) and no corner more than
+    // 2 cm off it (the octagonal post stood 3-4 cm proud of a belt and square at its rims)
+    {
+      const balls = list.filter(q => q.ball), bad5 = [];
+      let worst = 0;
+      for (const q of balls) {
+        const [cx, cy, cz, R] = q.ball, P = q.planes;
+        for (let i = 0; i < P.length; i += 4) if (Math.abs(P[i + 3] - (P[i] * cx + P[i + 1] * cy + P[i + 2] * cz) - R) > 1e-6) { bad5.push(q.tag + ' a face not on its round'); break; }
+        for (let a = 0; a < 600; a++) {   // the farthest the piece reaches along a direction (a golden-spiral sweep)
+          const u = 1 - 2 * (a + 0.5) / 600, c = Math.sqrt(1 - u * u), ph = a * 2.39996, dx = c * Math.cos(ph), dz = c * Math.sin(ph);
+          let t = Infinity; for (let i = 0; i < P.length; i += 4) { const k = P[i] * dx + P[i + 1] * u + P[i + 2] * dz; if (k > 1e-9) t = Math.min(t, R / k); }
+          worst = Math.max(worst, t - R);
+        }
+      }
+      const nRound = list.filter(q => q.tag === 'fender' || q.tag === 'buoy').length;
+      check(balls.length && balls.length === nRound && !bad5.length && worst <= 0.02, id + ': each round buoy\'s piece a ball - holds its round, no corner past 2 cm',
+            balls.length + ' balls of ' + nRound + ', the farthest corner ' + (worst * 100).toFixed(1) + ' cm' + (bad5.length ? '; ' + bad5[0] : ''));
+    }
+    // 5d THE FACES COME WITH THE PIECE (no hull at the placing: 18-26 ms a pier before, under 1 ms now) and they are its
+    // points' own hull: every box, bar and rod's given faces are the brute-force hull's, face for face
+    {
+      const given = list.filter(q => q.planes && !q.ball), mism = [];
+      for (const q of given) {
+        const H = OB.hull(q.pts), G = q.planes;
+        const has = (A, i) => { for (let j = 0; j < H.length; j += 4) if (A[i] * H[j] + A[i + 1] * H[j + 1] + A[i + 2] * H[j + 2] > 1 - 1e-6 && Math.abs(A[i + 3] - H[j + 3]) < 1e-5) return true; return false; };
+        let ok = H && H.length === G.length; for (let i = 0; ok && i < G.length; i += 4) ok = has(G, i);
+        if (!ok) mism.push(q.tag);
+      }
+      const cut = list.filter(q => !q.planes).map(q => q.tag), HAND = ['stairs', 'fence', 'plate'];   // (hitPts: hulled at the placing, a few a pier)
+      check(cut.every(t => HAND.includes(t)) && !mism.length, id + ': each prism\'s given faces are its hull\'s', given.length + ' of ' + list.length + ' pieces bring their faces, ' + cut.length + ' hand-cut (' + [...new Set(cut)].join(' ') + ')' + (mism.length ? '; differ: ' + mism.slice(0, 4).join(' ') : ''));
+    }
     // the far build and the old look publish none (they stand as the raster)
     check(!M.build(P, 1).stats.hit && !M.build(Object.assign({}, P, { pro: 0 }), 0).stats.hit, id + ': lod 1 and P.pro = 0 keep the raster');
   }
