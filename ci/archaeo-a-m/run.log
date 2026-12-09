@@ -1,0 +1,120 @@
+=== CMD(cut: restart / moved last) 2026-12-09T03:43:51Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TOW ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-m
+[run_gates] 0/1 jobs done · running TOW 30 s
+[run_gates] 0/1 jobs done · running TOW 60 s
+[run_gates] 0/1 jobs done · running TOW 90 s
+[run_gates] 0/1 jobs done · running TOW 120 s
+[run_gates] 0/1 jobs done · running TOW 150 s
+[run_gates] 0/1 jobs done · running TOW 180 s
+[run_gates] 0/1 jobs done · running TOW 210 s
+[run_gates] 0/1 jobs done · running TOW 240 s
+[run_gates] 0/1 jobs done · running TOW 270 s
+[run_gates] 0/1 jobs done · running TOW 300 s
+[run_gates] 0/1 jobs done · running TOW 330 s
+[run_gates] 0/1 jobs done · running TOW 360 s
+[run_gates] 0/1 jobs done · running TOW 390 s
+[run_gates] 0/1 jobs done · running TOW 420 s
+[run_gates] 0/1 jobs done · running TOW 450 s
+[run_gates] 0/1 jobs done · running TOW 480 s
+[run_gates] 0/1 jobs done · running TOW 510 s
+[run_gates] 0/1 jobs done · running TOW 541 s
+[run_gates] 0/1 jobs done · running TOW 571 s
+[run_gates] 0/1 jobs done · running TOW 601 s
+[run_gates] 0/1 jobs done · running TOW 631 s
+[run_gates] 0/1 jobs done · running TOW 661 s
+[run_gates] 0/1 jobs done · running TOW 691 s
+[run_gates] 0/1 jobs done · running TOW 721 s
+[run_gates] 0/1 jobs done · running TOW 751 s
+[run_gates] 0/1 jobs done · running TOW 781 s
+[run_gates] 0/1 jobs done · running TOW 811 s
+[run_gates] 0/1 jobs done · running TOW 841 s
+[run_gates] 0/1 jobs done · running TOW 871 s
+[run_gates] 0/1 jobs done · running TOW 901 s
+[run_gates] 0/1 jobs done · running TOW 931 s
+[run_gates] 0/1 jobs done · running TOW 961 s
+[run_gates] 0/1 jobs done · running TOW 991 s
+[run_gates] 0/1 jobs done · running TOW 1021 s
+[run_gates] 0/1 jobs done · running TOW 1051 s
+[run_gates] 0/1 jobs done · running TOW 1081 s
+[run_gates] 0/1 jobs done · running TOW 1111 s
+[run_gates] 0/1 jobs done · running TOW 1141 s
+[run_gates] 0/1 jobs done · running TOW 1171 s
+[run_gates] 0/1 jobs done · running TOW 1201 s
+[run_gates] 0/1 jobs done · running TOW 1231 s
+[run_gates] 0/1 jobs done · running TOW 1261 s
+[run_gates] 0/1 jobs done · running TOW 1291 s
+[run_gates] 0/1 jobs done · running TOW 1321 s
+[run_gates] 0/1 jobs done · running TOW 1351 s
+[run_gates] 0/1 jobs done · running TOW 1381 s
+[run_gates] 0/1 jobs done · running TOW 1411 s
+[run_gates] 0/1 jobs done · running TOW 1441 s
+[run_gates] 0/1 jobs done · running TOW 1471 s
+[run_gates] 0/1 jobs done · running TOW 1501 s
+[run_gates] 0/1 jobs done · running TOW 1531 s
+=== RESUMED 2026-12-09T04:09:46Z after a container restart (finished commands kept, the cut one runs again)
+=== CMD(cut: restart / moved last) 2026-12-09T04:09:46Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TOW ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-m
+[run_gates] 0/1 jobs done · running TOW 30 s
+=== NOTE killed 2026-12-09T04:10:38Z (TOW stopped by hand: moved to the end of the job so a container restart every ~27 min cannot hold the whole job on it)
+=== RESUMED 2026-12-09T04:10:55Z after a container restart (finished commands kept, the cut one runs again)
+=== CMD 2026-12-09T04:10:55Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=GLIDE,SOAR,SAILPLANE ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-m
+[run_gates] 0/6 jobs done · running SAILPLANE 30 s, SOAR 30 s
+[run_gates] 1/6 jobs done · running SOAR 60 s, GLIDE/0 15 s
+[run_gates] 1/6 jobs done · running SOAR 90 s, GLIDE/0 45 s
+[run_gates] 1/6 jobs done · running SOAR 120 s, GLIDE/0 75 s
+[run_gates] 1/6 jobs done · running SOAR 150 s, GLIDE/0 105 s
+[run_gates] 1/6 jobs done · running SOAR 180 s, GLIDE/0 135 s
+[run_gates] 1/6 jobs done · running SOAR 210 s, GLIDE/0 165 s
+[run_gates] 2/6 jobs done · running SOAR 240 s, GLIDE/1 27 s
+[run_gates] 2/6 jobs done · running SOAR 270 s, GLIDE/1 57 s
+[run_gates] 2/6 jobs done · running SOAR 300 s, GLIDE/1 87 s
+[run_gates] 2/6 jobs done · running SOAR 330 s, GLIDE/1 117 s
+[run_gates] 2/6 jobs done · running SOAR 360 s, GLIDE/1 147 s
+[run_gates] 2/6 jobs done · running SOAR 390 s, GLIDE/1 177 s
+[run_gates] 2/6 jobs done · running SOAR 420 s, GLIDE/1 207 s
+[run_gates] 2/6 jobs done · running SOAR 450 s, GLIDE/1 238 s
+[run_gates] 2/6 jobs done · running SOAR 480 s, GLIDE/1 268 s
+[run_gates] 2/6 jobs done · running SOAR 510 s, GLIDE/1 298 s
+[run_gates] 2/6 jobs done · running SOAR 541 s, GLIDE/1 328 s
+[run_gates] 2/6 jobs done · running SOAR 571 s, GLIDE/1 358 s
+[run_gates] 2/6 jobs done · running SOAR 601 s, GLIDE/1 388 s
+[run_gates] 3/6 jobs done · running SOAR 631 s, GLIDE/2 4 s
+[run_gates] 4/6 jobs done · running GLIDE/2 34 s, GLIDE/3 23 s
+[run_gates] 4/6 jobs done · running GLIDE/2 64 s, GLIDE/3 53 s
+[run_gates] 4/6 jobs done · running GLIDE/2 94 s, GLIDE/3 83 s
+[run_gates] 4/6 jobs done · running GLIDE/2 124 s, GLIDE/3 113 s
+[run_gates] 5/6 jobs done · running GLIDE/2 154 s
+[run_gates] 5/6 jobs done · running GLIDE/2 184 s
+[run_gates] 5/6 jobs done · running GLIDE/2 214 s
+[run_gates] 5/6 jobs done · running GLIDE/2 244 s
+=== GLIDE ===
+--- shard 0/4 (167.9 s) ---
+ok   CIRCUIT  motorglider (motor off), 280 m over Jolene: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 13.3: burn 262 m, downwind 199 m, base 124 m, final 91 m; landed on the runway 874 m in (360 past the aim), 1.6 m off the centreline, sink 0.22 m/s, 1039 m left (completed)
+ok   FAIL300  the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the engine stops at 300 m: the engine stopped at t=12 s, 327 m up — an emergency: gliding to Cannery Runway, 1399 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 9.2: downwind 261 m, base 139 m, final 88 m; landed on the runway 84 m in (65 past the aim), 8.5 m off the centreline, sink 2.70 m/s, 81 m left (forced-landing); 0 members broken
+GATE GLIDE: PASS
+--- shard 1/4 (413.4 s) ---
+ok   CIRCUIT  archaeopteryx (motor off), 360 m over Jolene: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 12.8: burn 356 m, downwind 119 m, base 75 m, final 59 m; landed on the runway 795 m in (282 past the aim), 0.3 m off the centreline, sink 0.42 m/s, 1450 m left (completed)
+ok   FAIL1000 the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the engine stops at 1000 m: the engine stopped at t=12 s, 932 m up — an emergency: gliding to Cannery Runway, 1385 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 6.1: burn 866 m, downwind 314 m, base 195 m, final 148 m; landed on the runway 106 m in (88 past the aim), 9.1 m off the centreline, sink 1.58 m/s, 57 m left (forced-landing); 0 members broken
+GATE GLIDE: PASS
+--- shard 2/4 (252.8 s) ---
+ok   TOFIRST  off Skyline Altiport (696 m), sent to Jolene 7.6 km away: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 13.2: direct 662 m, final 80 m; landed on the runway 1397 m in (883 past the aim), 10.4 m off the centreline, sink 0.23 m/s, 562 m left (completed)
+ok   FUELDRY  the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the tanks run dry at 600 m: out of fuel at t=10 s, 609 m up — an emergency: gliding to Cannery Runway, 1477 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 6.1: burn 540 m, downwind 301 m, base 151 m, final 96 m; landed on the runway 115 m in (97 past the aim), 6.2 m off the centreline, sink 1.54 m/s, 66 m left (forced-landing); 0 members broken
+GATE GLIDE: PASS
+--- shard 3/4 (132.1 s) ---
+ok   NEAREST  sent to New Community Runway (24.2 km, out of reach) from 280 m over Jolene: left-hand at Jolene AFB 02/20, heading 204 deg, the glide flown 13.3: downwind 199 m, base 113 m, final 81 m; landed on the runway 721 m in (349 past the aim), 1.7 m off the centreline, sink 0.62 m/s, 607 m left (completed)
+GATE GLIDE: PASS
+=== SAILPLANE ===
+  ok   C 170 L in the wings (wingRoot 140, wingPanel 30), dumped in 3.4 min
+  ok   C 30 s at 300 m with the valve open: finite true, the water 170.0 -> 145.0 kg
+GATE SAILPLANE: PASS
+=== SOAR ===
+  ok   and it GAINS 66 m in 200 s (899 -> 965) where the same circle without the columns loses 477
+  ok   the netto vario reads the AIR to -0.58 m/s of the field itself on the mean of 169 samples (the instantaneous spread 2.03: a turn's load factor is not on a wings-level polar)
+GATE SOAR: PASS
+
+──────── summary ────────
+GLIDE     PASS   413.4 s  [4 shards]
+SAILPLANE PASS    45.0 s
+SOAR      PASS   637.8 s
+total           1096.2 s
+wall             879.2 s  (jobs 2)
+
+BATTERY: PASS
