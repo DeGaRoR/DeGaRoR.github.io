@@ -1,0 +1,9 @@
+job chinook-still-after
+ref a2a7d0949 -> a2a7d0949cc4c05f7184e71dfd12753ef785c658
+start 2026-12-09T08:46:21Z
+nproc 4
+build 1
+cwd /workspace/wt-job-chinook-still-after
+cmd:
+cd flyDiy && node tools/plane_shot.js --build stock:chinook --views hero:38/-12/35,profile,i --out ../ci/chinook-still-after/shots
+end 2026-12-09T08:48:11Z
