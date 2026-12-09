@@ -1,0 +1,21 @@
+##### step 1/2: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --jobs=2 --only=PARKED,MEDIA,DRIVE-TRIP,PREMISES,PREMCOOK,MAPBAKE,CITYCOOK,STAGES,WORLD,CONTACT,TAXICLEAR,TERRAINMATCH,COMMITHYGIENE
+tools/flight_core.js (5175.3 KB), index.html (20592.0 KB), dev.html (151.2 KB), career_core.c0980dd2.js (684.1 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 8580798a1e56 (489 named inputs), 3140 ms
+[run_gates] 0/16 jobs done · running PARKED 30 s, TERRAINMATCH 30 s
+[run_gates] 0/16 jobs done · running PARKED 60 s, TERRAINMATCH 60 s
+[run_gates] 0/16 jobs done · running PARKED 90 s, TERRAINMATCH 90 s
+[run_gates] 0/16 jobs done · running PARKED 120 s, TERRAINMATCH 120 s
+[run_gates] 0/16 jobs done · running PARKED 150 s, TERRAINMATCH 150 s
+[run_gates] 0/16 jobs done · running PARKED 180 s, TERRAINMATCH 180 s
+[run_gates] 0/16 jobs done · running PARKED 210 s, TERRAINMATCH 210 s
+[run_gates] 0/16 jobs done · running PARKED 240 s, TERRAINMATCH 240 s
+[run_gates] 0/16 jobs done · running PARKED 270 s, TERRAINMATCH 270 s
+[run_gates] 0/16 jobs done · running PARKED 300 s, TERRAINMATCH 300 s
+[run_gates] 0/16 jobs done · running PARKED 330 s, TERRAINMATCH 330 s
+[run_gates] 0/16 jobs done · running PARKED 360 s, TERRAINMATCH 360 s
+[run_gates] 1/16 jobs done · running PARKED 390 s, PREMCOOK 30 s
+[run_gates] 1/16 jobs done · running PARKED 420 s, PREMCOOK 60 s
+[run_gates] 1/16 jobs done · running PARKED 450 s, PREMCOOK 90 s
+[run_gates] 1/16 jobs done · running PARKED 480 s, PREMCOOK 120 s
+[run_gates] 1/16 jobs done · running PARKED 510 s, PREMCOOK 150 s
+[run_gates] 1/16 jobs done · running PARKED 541 s, PREMCOOK 180 s
+[run_gates] 2/16 jobs done · running PREMCOOK 210 s, TAXICLEAR/0 9 s

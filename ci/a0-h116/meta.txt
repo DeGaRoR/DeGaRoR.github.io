@@ -1,0 +1,12 @@
+note: built (build.js, uncommitted) as the job says; 2 steps as sent: step 1 tip 50357c71a (run_gates also builds), step 2 master 267dcba17 in ../wt-m, no build; both pushed even if one fails.
+job: a0-h116
+ref: 50357c71ac8509c2dcaadbbaf582143fc271196a
+sha: 50357c71ac8509c2dcaadbbaf582143fc271196a
+start: 2026-12-09T01:37:42Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/steps.sh a0-h116 /tmp/claude-0/s/289104190658/scratchpad/steps_a0-h116.txt # cleanup: worktree add --detach ../wt-m
+cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --jobs=2 --only=PARKED,MEDIA,DRIVE-TRIP,PREMISES,PREMCOOK,MAPBAKE,CITYCOOK,STAGES,WORLD,CONTACT,TAXICLEAR,TERRAINMATCH,COMMITHYGIENE
+out: claude/ci-results-a0-h116 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
