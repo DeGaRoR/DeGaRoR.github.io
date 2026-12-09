@@ -152,7 +152,9 @@ if (A) {
   const of = /const LAWN_OF = (\{[^}]*\})/.exec(src), lad = /const LAWN_LADDER = (\{[\s\S]*?\n    off:\s*\{ off: true \} \})/.exec(src);
   const obj = t => Function('return (' + t + ')')();
   const O = of ? obj(of[1]) : {}, L = lad ? obj(lad[1]) : {};
-  ok(O.ultra === 'D' && O.gamer === 'D' && O.current === 'B' && O.retro === 'B' && O.potato === 'off' && O.laptop === 'off', '10a auto: D on ultra / gamer, B on current / retro, off on potato / laptop (the phones: 17 Nov 12:40, the cards do not match their plain ground)', JSON.stringify(O));
+  // RE-PINNED 9 Dec (PERF-LEAD, LADDER-1, the user 8 Dec: "mown grass = advanced option, not a default rung"): 'auto' is off everywhere
+  // RE-PINNED 9 Dec (PERF-LEAD, THE LADDER 0-5, the user 9 Dec: "mown grass, you can turn it on for the ultra as well")
+  ok(O.ultra === 'D' && ['gamer', 'current', 'retro', 'potato', 'laptop'].every(k => O[k] === 'off'), '10a auto: dense on ultra, off on every other preset (the user 8-9 Dec: an advanced option; ultra takes it)');
   ok(L.D && L.D.dens === 300 && L.D.cutH === 0.10 && L.D.reach === 20 && L.B && L.B.dens === 150 && L.B.cutH === 0.08 && L.B.reach === 40 && L.phone && L.phone.reach < L.D.reach && L.off && L.off.off === true,
     '10b the rungs: D 300 / 10 cm / 20 m, B 150 / 8 cm / 40 m, the phone nearer than D, off', JSON.stringify({ D: L.D, B: L.B, phone: L.phone }));
   ok(/\{ k: 'lawn', label: 'mown grass', free: true, def: 'auto'/.test(src), "10c the row is free with 'auto' its default (the desktop presets as train 31 shipped them)"); }
