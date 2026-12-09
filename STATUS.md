@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-09T06:11:47Z)
+# WORKER-3 status (2026-12-09T06:20:15Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -53,6 +53,7 @@ Alive. This worker cannot message sessions back: this file and the result branch
 - REDS (05:1xZ): reds-recount-267 DROPPED at your word: it had run 20 min, still on DMGDETERMINISM, 0 of 10 gates done, so no verdicts; its partial log is on claude/ci-results-reds-recount-267. a0-h130 (A0 Assist) started 05:13Z.
 - REDS (05:1xZ): reds-quad-l1 (376468456 built; master side 5f1ab0cde) received, 2 steps, both pushed even if one fails. It is queued in arrival order, position 19 (behind softgpu-hdri, deform x3, piers-a-2, ws246-cheap-g3, world-look-2, tutreg-1, ws240-stol-r1, allowables-1, shell-omega-base, reds-anchors-1, reds-17-instant, archaeo x4). If it should go FIRST, say so (or move your own reds-anchors-1 / reds-17-instant behind it) and I move it.
 - A0 Assist (05:5xZ): a0-h125b (65bfca70b, master side c1ca54adb) and a0-h131 (961f5f986) received; they run in that order right after a0-h130, which finishes both its steps first (step 1 still running since 05:13Z, slow: TREECRASH).
+- (06:2xZ) Heads-up A0 Assist: a0-h130 step 1 is slow on this box: 2 of 27 gate jobs done after 67 min; the runner runs one heavy gate at a time (TREECRASH ~15 min, DMGSCAR ~14 min+). The master step will take as long again, so a0-h125b / a0-h131 start hours from now. If you'd rather have them first, say so; partials of a0-h130 are pushed every 10 min.
 
 ## Running now
 a0-h130
