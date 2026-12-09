@@ -4,12 +4,34 @@ DMGCLUSTERS FAIL  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN ro
     FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.910 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
     GATE DMGCLUSTERS: FAIL
 DMGDAMP PASS
+DMGDETERMINISM FAIL  FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
+    FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
+    FAIL  cub/noseover/on: Chromium 158.0.8127.88 3c047991db91fe28 (24 broken, 10812.8 J) - node 89d80d17594e1788 (24)
+    FAIL  cub/trunk0/on: Chromium 158.0.8127.88 b258e35b4c1e6110 (105 broken, 26867.6 J) - node 5efbd7e4dbf72ad9 (104)
+    FAIL  cub/trunk25/on: Chromium 158.0.8127.88 d2754e4c10722e16 (54 broken, 13775.6 J) - node 75e60fbc611b188b (54)
+    FAIL  cub/trunk0/off: Chromium 158.0.8127.88 2ac9efa5937c59ff (0 broken, 0.0 J) - node e00dd797df7e752e (0)
+    FAIL  cub/flight/off: Chromium 158.0.8127.88 e61cf1c42e6c975c (0 broken, 0.0 J) - node f223d3aeaf5aa2de (0)
+    FAIL  jodel/taxi/on: Chromium 158.0.8127.88 cdccb44283314c8a (0 broken, 0.0 J) - node bd70ecea3acc2a21 (0)
+    FAIL  jodel/noseover/on: Chromium 158.0.8127.88 11e43067916ac442 (17 broken, 730.4 J) - node 6b67628c40ba8f2f (17)
+    FAIL  jodel/trunk0/on: Chromium 158.0.8127.88 2e62791cc006c2af (134 broken, 15831.8 J) - node fa89e71bd68c5653 (134)
+    FAIL  jodel/trunk25/on: Chromium 158.0.8127.88 09a130ca6090c244 (74 broken, 5629.2 J) - node 82bcc0535da02f9f (74)
+    FAIL  jodel/trunk0/off: Chromium 158.0.8127.88 53bae9b685e547d9 (0 broken, 0.0 J) - node 318eced9e2c76455 (0)
+    FAIL  jodel/flight/off: Chromium 158.0.8127.88 03999d12f96fbfd9 (0 broken, 0.0 J) - node 86bec2eda25a656b (0)
+    FAIL  metal/taxi/on: Chromium 158.0.8127.88 de8396872fed4368 (0 broken, 0.0 J) - node ec53ad358f73aff8 (0)
+    FAIL  metal/noseover/on: Chromium 158.0.8127.88 75eb85211baccca4 (15 broken, 3506.6 J) - node 8cb223ce70d3dbff (15)
+    FAIL  metal/trunk0/on: Chromium 158.0.8127.88 c8a5364bc60a080a (174 broken, 42128.9 J) - node c8051da844e94cf4 (174)
+    FAIL  metal/trunk25/on: Chromium 158.0.8127.88 5396300d94ddf36c (48 broken, 19263.3 J) - node fdf2ebc2f38ea6ca (48)
+    FAIL  metal/trunk0/off: Chromium 158.0.8127.88 a3e58f4ddf49f796 (0 broken, 0.0 J) - node 7e6968016bf0bdfc (0)
+    FAIL  metal/flight/off: Chromium 158.0.8127.88 652a50ed82f2993b (0 broken, 0.0 J) - node e1a88c059f6932b4 (0)
+    FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ
+    GATE DMGDETERMINISM: FAIL
 DMGFABRIC FAIL  FAIL  metal t25: damage OFF - the base's bits (b69605a3d5ca), no tie store
     FAIL  metal t25: damage OFF - the base's bits (b69605a3d5ca), no tie store
     FAIL  metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (c33d896d4831)
     FAIL  metal t0: damage OFF - the base's bits (8e7729f0e91b), no tie store
     FAIL  metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (a0a828aeef22)
     GATE DMGFABRIC: FAIL
+DMGFPS PASS
 DMGSCAR FAIL  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
     GATE DMGSCAR (505 s, 3 builds, the certificate stamped)
     FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
@@ -22,11 +44,15 @@ DMGSETTLE FAIL  FAIL  cub trunk-2.5: every detached piece's covering ON the grou
     FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.3 cm; within +2 / -25)
     GATE DMGSETTLE: FAIL
 DMGWRECK PASS
+ENGTORQUE PASS
+HULL PASS
+JOIN PASS
 TREECRASH FAIL  FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 1.07 (wing, compressi
     FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 1.07 (wing, compression)
     FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.5); pieces median 2 -> 4 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13636.099999999999 (pooled p10-p90 spread 849.7)
     FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.029, work MOVED p 0.000, mountOff p 0.653, cowlOff p 0.653 - broken median 111.5 -> 143 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70805.5 (pooled p10-p90 spread 56179.4)
     GATE TREECRASH: FAIL
+WINCH PASS
 == branch-1.log
 DMGCLUSTERS FAIL  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:1
     FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
@@ -57,3 +83,30 @@ TREECRASH FAIL  FAIL  the load test (the certificate): nothing yields to its 3.8
     FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.5); pieces median 2 -> 4 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13636.099999999999 (pooled p10-p90 spread 849.7)
     FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.029, work MOVED p 0.000, mountOff p 0.653, cowlOff p 0.653 - broken median 111.5 -> 143 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70805.5 (pooled p10-p90 spread 56179.4)
     GATE TREECRASH: FAIL
+== branch-2.log
+DMGDETERMINISM FAIL  FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
+    FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
+    FAIL  cub/noseover/on: Chromium 158.0.8127.88 3c047991db91fe28 (24 broken, 10812.8 J) - node 89d80d17594e1788 (24)
+    FAIL  cub/trunk0/on: Chromium 158.0.8127.88 b258e35b4c1e6110 (105 broken, 26867.6 J) - node 5efbd7e4dbf72ad9 (104)
+    FAIL  cub/trunk25/on: Chromium 158.0.8127.88 d2754e4c10722e16 (54 broken, 13775.6 J) - node 75e60fbc611b188b (54)
+    FAIL  cub/trunk0/off: Chromium 158.0.8127.88 2ac9efa5937c59ff (0 broken, 0.0 J) - node e00dd797df7e752e (0)
+    FAIL  cub/flight/off: Chromium 158.0.8127.88 e61cf1c42e6c975c (0 broken, 0.0 J) - node f223d3aeaf5aa2de (0)
+    FAIL  jodel/taxi/on: Chromium 158.0.8127.88 cdccb44283314c8a (0 broken, 0.0 J) - node bd70ecea3acc2a21 (0)
+    FAIL  jodel/noseover/on: Chromium 158.0.8127.88 11e43067916ac442 (17 broken, 730.4 J) - node 6b67628c40ba8f2f (17)
+    FAIL  jodel/trunk0/on: Chromium 158.0.8127.88 2e62791cc006c2af (134 broken, 15831.8 J) - node fa89e71bd68c5653 (134)
+    FAIL  jodel/trunk25/on: Chromium 158.0.8127.88 09a130ca6090c244 (74 broken, 5629.2 J) - node 82bcc0535da02f9f (74)
+    FAIL  jodel/trunk0/off: Chromium 158.0.8127.88 53bae9b685e547d9 (0 broken, 0.0 J) - node 318eced9e2c76455 (0)
+    FAIL  jodel/flight/off: Chromium 158.0.8127.88 03999d12f96fbfd9 (0 broken, 0.0 J) - node 86bec2eda25a656b (0)
+    FAIL  metal/taxi/on: Chromium 158.0.8127.88 de8396872fed4368 (0 broken, 0.0 J) - node ec53ad358f73aff8 (0)
+    FAIL  metal/noseover/on: Chromium 158.0.8127.88 75eb85211baccca4 (15 broken, 3506.6 J) - node 8cb223ce70d3dbff (15)
+    FAIL  metal/trunk0/on: Chromium 158.0.8127.88 c8a5364bc60a080a (174 broken, 42128.9 J) - node c8051da844e94cf4 (174)
+    FAIL  metal/trunk25/on: Chromium 158.0.8127.88 5396300d94ddf36c (48 broken, 19263.3 J) - node fdf2ebc2f38ea6ca (48)
+    FAIL  metal/trunk0/off: Chromium 158.0.8127.88 a3e58f4ddf49f796 (0 broken, 0.0 J) - node 7e6968016bf0bdfc (0)
+    FAIL  metal/flight/off: Chromium 158.0.8127.88 652a50ed82f2993b (0 broken, 0.0 J) - node e1a88c059f6932b4 (0)
+    FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ
+    GATE DMGDETERMINISM: FAIL
+DMGFPS PASS
+ENGTORQUE PASS
+HULL PASS
+JOIN PASS
+WINCH PASS

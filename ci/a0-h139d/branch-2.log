@@ -1,0 +1,141 @@
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 30 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 60 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 90 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 120 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 150 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 180 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 210 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 240 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 270 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 300 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 330 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 360 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 390 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 420 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 450 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 480 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 510 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 541 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 571 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 601 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 631 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 661 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 691 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 721 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 751 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 781 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 811 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 841 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 871 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 901 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 931 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 961 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 991 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 1021 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 1051 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 1081 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 1111 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 1141 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 1171 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 1201 s
+[run_gates] 0/6 jobs done · running DMGDETERMINISM 1231 s
+[run_gates] 1/6 jobs done · running WINCH 10 s, HULL 10 s
+[run_gates] 1/6 jobs done · running WINCH 40 s, HULL 40 s
+[run_gates] 2/6 jobs done · running WINCH 70 s, ENGTORQUE 11 s
+[run_gates] 2/6 jobs done · running WINCH 100 s, ENGTORQUE 41 s
+[run_gates] 4/6 jobs done · running WINCH 130 s
+[run_gates] 4/6 jobs done · running WINCH 160 s
+[run_gates] 4/6 jobs done · running WINCH 190 s
+[run_gates] 4/6 jobs done · running WINCH 220 s
+=== WINCH ===
+ok   PLACED    the page stands it: 5 of 5 hooks (render_premises GEN_PROPS / buildGenProp: built, weathered, hitAdd 'prop'; world_boot asks for its files)
+ok   PAGE      4 of 4 winch files lazy (not in MANIFEST.core); the page: 5 of 5 hooks
+GATE WINCH: PASS
+[run_gates] 5/6 jobs done · running DMGFPS 6 s
+[run_gates] 5/6 jobs done · running DMGFPS 36 s
+[run_gates] 5/6 jobs done · running DMGFPS 66 s
+[run_gates] 5/6 jobs done · running DMGFPS 96 s
+[run_gates] 5/6 jobs done · running DMGFPS 126 s
+=== DMGFPS ===
+  ok    worker host, turns of 4, the page reading every 2: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  145/145 checks
+GATE DMGFPS: PASS
+=== DMGDETERMINISM ===
+1. the core is fresh; a stale core is refused
+  ok    tools/flight_core.js is the core src/core builds (body-sha256 1f4a4be6b3c6e313)
+  ok    a core whose header is not its sources' hash is refused (STALE CORE)
+2. the tiers (TurboFan, Maglev, --always-turbofan on every case; the interpreter, Sparkplug, --no-opt on the 30 m/s centrelines and the Jodel's flight)
+  ok    cub: the certificate under turbofan fc0bc350c872998085170970, ignition fc0bc350c872998085170970
+  ok    jodel: the certificate under turbofan d5b578f2da38b2855b44fe16, ignition d5b578f2da38b2855b44fe16
+  ok    metal: the certificate under turbofan 36f79add7691be449cd59637, ignition 36f79add7691be449cd59637
+  ok    cub/taxi/on: 0 broken, 0 J, one hash 01a9cb4758acf062 under 3 tier sets
+  ok    cub/noseover/on: 24 broken, 6222.4 J, one hash 89d80d17594e1788 under 3 tier sets
+  ok    cub/trunk0/on: 104 broken, 26535 J, one hash 5efbd7e4dbf72ad9 under 6 tier sets
+  ok    cub/trunk25/on: 54 broken, 13766.6 J, one hash 75e60fbc611b188b under 3 tier sets
+  ok    cub/trunk0/off: 0 broken, 0 J, one hash e00dd797df7e752e under 3 tier sets
+  ok    cub/flight/off: 0 broken, 0 J, one hash f223d3aeaf5aa2de under 3 tier sets
+  ok    jodel/taxi/on: 0 broken, 0 J, one hash bd70ecea3acc2a21 under 3 tier sets
+  ok    jodel/noseover/on: 17 broken, 721.3 J, one hash 6b67628c40ba8f2f under 3 tier sets
+  ok    jodel/trunk0/on: 134 broken, 15834.4 J, one hash fa89e71bd68c5653 under 6 tier sets
+  ok    jodel/trunk25/on: 74 broken, 5629.2 J, one hash 82bcc0535da02f9f under 3 tier sets
+  ok    jodel/trunk0/off: 0 broken, 0 J, one hash 318eced9e2c76455 under 3 tier sets
+  ok    jodel/flight/off: 0 broken, 0 J, one hash 86bec2eda25a656b under 6 tier sets
+  ok    metal/taxi/on: 0 broken, 0 J, one hash ec53ad358f73aff8 under 3 tier sets
+  ok    metal/noseover/on: 15 broken, 3549.3 J, one hash 8cb223ce70d3dbff under 3 tier sets
+  ok    metal/trunk0/on: 174 broken, 42125.6 J, one hash c8051da844e94cf4 under 6 tier sets
+  ok    metal/trunk25/on: 48 broken, 19263.3 J, one hash fdf2ebc2f38ea6ca under 3 tier sets
+  ok    metal/trunk0/off: 0 broken, 0 J, one hash 7e6968016bf0bdfc under 3 tier sets
+  ok    metal/flight/off: 0 broken, 0 J, one hash e1a88c059f6932b4 under 3 tier sets
+4. the page (headless Chromium) against node; the page's Math untouched
+  ok    the sources: no `Math` binding in src/core (none) nor in the built page (none); CORE_MATH declared 1 x in the page, elsewhere in src/ nowhere
+  ok    the census: 607 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), none stray
+  ok    the parity script in node: the Jodel's centreline fa89e71bd68c5653 = the library's fa89e71bd68c5653
+  ok    THE PAGE'S Math UNTOUCHED after the core loads: `Math` is the page's own object (globalThis.Math too), Math.sin === the builtin true, Math.pow === the builtin true, 45 of 45 properties unchanged; CORE_MATH the core's own (frozen; its sin / pow not the builtins)
+  FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
+  FAIL  cub/noseover/on: Chromium 158.0.8127.88 3c047991db91fe28 (24 broken, 10812.8 J) - node 89d80d17594e1788 (24)
+  FAIL  cub/trunk0/on: Chromium 158.0.8127.88 b258e35b4c1e6110 (105 broken, 26867.6 J) - node 5efbd7e4dbf72ad9 (104)
+  FAIL  cub/trunk25/on: Chromium 158.0.8127.88 d2754e4c10722e16 (54 broken, 13775.6 J) - node 75e60fbc611b188b (54)
+  FAIL  cub/trunk0/off: Chromium 158.0.8127.88 2ac9efa5937c59ff (0 broken, 0.0 J) - node e00dd797df7e752e (0)
+  FAIL  cub/flight/off: Chromium 158.0.8127.88 e61cf1c42e6c975c (0 broken, 0.0 J) - node f223d3aeaf5aa2de (0)
+  FAIL  jodel/taxi/on: Chromium 158.0.8127.88 cdccb44283314c8a (0 broken, 0.0 J) - node bd70ecea3acc2a21 (0)
+  FAIL  jodel/noseover/on: Chromium 158.0.8127.88 11e43067916ac442 (17 broken, 730.4 J) - node 6b67628c40ba8f2f (17)
+  FAIL  jodel/trunk0/on: Chromium 158.0.8127.88 2e62791cc006c2af (134 broken, 15831.8 J) - node fa89e71bd68c5653 (134)
+  FAIL  jodel/trunk25/on: Chromium 158.0.8127.88 09a130ca6090c244 (74 broken, 5629.2 J) - node 82bcc0535da02f9f (74)
+  FAIL  jodel/trunk0/off: Chromium 158.0.8127.88 53bae9b685e547d9 (0 broken, 0.0 J) - node 318eced9e2c76455 (0)
+  FAIL  jodel/flight/off: Chromium 158.0.8127.88 03999d12f96fbfd9 (0 broken, 0.0 J) - node 86bec2eda25a656b (0)
+  FAIL  metal/taxi/on: Chromium 158.0.8127.88 de8396872fed4368 (0 broken, 0.0 J) - node ec53ad358f73aff8 (0)
+  FAIL  metal/noseover/on: Chromium 158.0.8127.88 75eb85211baccca4 (15 broken, 3506.6 J) - node 8cb223ce70d3dbff (15)
+  FAIL  metal/trunk0/on: Chromium 158.0.8127.88 c8a5364bc60a080a (174 broken, 42128.9 J) - node c8051da844e94cf4 (174)
+  FAIL  metal/trunk25/on: Chromium 158.0.8127.88 5396300d94ddf36c (48 broken, 19263.3 J) - node fdf2ebc2f38ea6ca (48)
+  FAIL  metal/trunk0/off: Chromium 158.0.8127.88 a3e58f4ddf49f796 (0 broken, 0.0 J) - node 7e6968016bf0bdfc (0)
+  FAIL  metal/flight/off: Chromium 158.0.8127.88 652a50ed82f2993b (0 broken, 0.0 J) - node e1a88c059f6932b4 (0)
+  REPORT  the BUILTINS, Chromium 158.0.8127.88 against node 12.4.254.21-node.57 (200 000 arguments each): sin 3335, cos 3310, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 12807, exp 7875, log 5885, cbrt 16600, tanh 82 differ
+  FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ
+  ok    the core's fsin / fcos / fpow against node's Math.sin / cos / pow: 0 of 300000 arguments (+ the specials) differ
+  28/47 checks, 1251 s
+GATE DMGDETERMINISM: FAIL
+(exit code 1)
+=== JOIN ===
+  ok     G1283: a station inside the envelope flies as measured, in silence
+  ok     G1283: no core loaded, no claim
+GATE JOIN: PASS
+=== HULL ===
+PASS the run holds its line: heading swing 0.8 deg (bound 30), roll 11.0 deg (bound 15)
+
+GATE HULL: PASS
+=== ENGTORQUE ===
+PASS TWIN: the counter-rotating swing under a fifth of the same-hand swing - same -24.14 counter 0.00 deg
+17/17 checks
+GATE ENGTORQUE: PASS
+
+──────── summary ────────
+WINCH     PASS   244.0 s
+DMGFPS    PASS   140.1 s
+DMGDETERMINISM FAIL  1251.6 s
+JOIN      PASS     4.0 s
+HULL      PASS    59.0 s
+ENGTORQUE PASS    62.3 s
+total           1761.0 s
+wall            1635.7 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
