@@ -212,3 +212,227 @@ Preparing worktree (detached HEAD bab27dd1d)
 Updating files:   0% (198/21418)Updating files:   1% (215/21418)Updating files:   2% (429/21418)Updating files:   3% (643/21418)Updating files:   4% (857/21418)Updating files:   5% (1071/21418)Updating files:   6% (1286/21418)Updating files:   7% (1500/21418)Updating files:   8% (1714/21418)Updating files:   9% (1928/21418)Updating files:  10% (2142/21418)Updating files:  11% (2356/21418)Updating files:  11% (2551/21418)Updating files:  12% (2571/21418)Updating files:  13% (2785/21418)Updating files:  14% (2999/21418)Updating files:  14% (3140/21418)Updating files:  15% (3213/21418)Updating files:  16% (3427/21418)Updating files:  17% (3642/21418)Updating files:  18% (3856/21418)Updating files:  19% (4070/21418)Updating files:  20% (4284/21418)Updating files:  20% (4390/21418)Updating files:  21% (4498/21418)Updating files:  22% (4712/21418)Updating files:  23% (4927/21418)Updating files:  24% (5141/21418)Updating files:  25% (5355/21418)Updating files:  26% (5569/21418)Updating files:  27% (5783/21418)Updating files:  28% (5998/21418)Updating files:  29% (6212/21418)Updating files:  30% (6426/21418)Updating files:  31% (6640/21418)Updating files:  32% (6854/21418)Updating files:  33% (7068/21418)Updating files:  33% (7109/21418)Updating files:  34% (7283/21418)Updating files:  35% (7497/21418)Updating files:  36% (7711/21418)Updating files:  37% (7925/21418)Updating files:  38% (8139/21418)Updating files:  39% (8354/21418)Updating files:  40% (8568/21418)Updating files:  41% (8782/21418)Updating files:  42% (8996/21418)Updating files:  43% (9210/21418)Updating files:  44% (9424/21418)Updating files:  45% (9639/21418)Updating files:  46% (9853/21418)Updating files:  46% (10014/21418)Updating files:  47% (10067/21418)Updating files:  48% (10281/21418)Updating files:  49% (10495/21418)Updating files:  50% (10709/21418)Updating files:  51% (10924/21418)Updating files:  52% (11138/21418)Updating files:  53% (11352/21418)Updating files:  54% (11566/21418)Updating files:  55% (11780/21418)Updating files:  56% (11995/21418)Updating files:  57% (12209/21418)Updating files:  58% (12423/21418)Updating files:  59% (12637/21418)Updating files:  60% (12851/21418)Updating files:  60% (13008/21418)Updating files:  61% (13065/21418)Updating files:  62% (13280/21418)Updating files:  63% (13494/21418)Updating files:  64% (13708/21418)Updating files:  65% (13922/21418)Updating files:  66% (14136/21418)Updating files:  67% (14351/21418)Updating files:  68% (14565/21418)Updating files:  69% (14779/21418)Updating files:  70% (14993/21418)Updating files:  71% (15207/21418)Updating files:  71% (15213/21418)Updating files:  72% (15421/21418)Updating files:  73% (15636/21418)Updating files:  74% (15850/21418)Updating files:  75% (16064/21418)Updating files:  76% (16278/21418)Updating files:  77% (16492/21418)Updating files:  78% (16707/21418)Updating files:  79% (16921/21418)Updating files:  80% (17135/21418)Updating files:  81% (17349/21418)Updating files:  82% (17563/21418)Updating files:  83% (17777/21418)Updating files:  84% (17992/21418)Updating files:  85% (18206/21418)Updating files:  86% (18420/21418)Updating files:  87% (18634/21418)Updating files:  87% (18758/21418)Updating files:  88% (18848/21418)Updating files:  89% (19063/21418)Updating files:  90% (19277/21418)Updating files:  91% (19491/21418)Updating files:  92% (19705/21418)Updating files:  93% (19919/21418)Updating files:  94% (20133/21418)Updating files:  95% (20348/21418)Updating files:  96% (20562/21418)Updating files:  97% (20776/21418)Updating files:  98% (20990/21418)Updating files:  99% (21204/21418)Updating files: 100% (21418/21418)Updating files: 100% (21418/21418), done.
 HEAD is now at bab27dd1d hotfix 109: pages-guard-1 (the size guard measures the uncompressed tar, 3.5 GiB; deploy-pages' default timeout)
 [run_gates] 0/10 jobs done · running PILOT/0 30 s, PILOT/1 30 s
+[run_gates] 0/10 jobs done · running PILOT/0 60 s, PILOT/1 60 s
+[run_gates] 0/10 jobs done · running PILOT/0 90 s, PILOT/1 90 s
+[run_gates] 0/10 jobs done · running PILOT/0 120 s, PILOT/1 120 s
+[run_gates] 0/10 jobs done · running PILOT/0 150 s, PILOT/1 150 s
+[run_gates] 0/10 jobs done · running PILOT/0 180 s, PILOT/1 180 s
+[run_gates] 1/10 jobs done · running PILOT/0 210 s, PILOT/2 8 s
+[run_gates] 1/10 jobs done · running PILOT/0 240 s, PILOT/2 38 s
+[run_gates] 1/10 jobs done · running PILOT/0 270 s, PILOT/2 68 s
+[run_gates] 2/10 jobs done · running PILOT/2 98 s, TAKEOFF 11 s
+[run_gates] 2/10 jobs done · running PILOT/2 128 s, TAKEOFF 41 s
+##### (container restart: step 2 restarted)
+##### step 2/2: git fetch origin master && git worktree add --detach ../wt-m bab27dd1d && cd ../wt-m/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TAXICLEAR,LINEUP,TAKEOFF,PILOT,OBSTACLE
+From https://github.com/DeGaRoR/DeGaRoR.github.io
+ * branch                master     -> FETCH_HEAD
+Preparing worktree (detached HEAD bab27dd1d)
+Updating files:   0% (118/21418)Updating files:   0% (134/21418)Updating files:   0% (141/21418)Updating files:   0% (150/21418)Updating files:   0% (188/21418)Updating files:   0% (199/21418)Updating files:   1% (215/21418)Updating files:   1% (222/21418)Updating files:   1% (225/21418)Updating files:   1% (233/21418)Updating files:   1% (392/21418)Updating files:   2% (429/21418)Updating files:   2% (499/21418)Updating files:   2% (510/21418)Updating files:   3% (643/21418)Updating files:   4% (857/21418)Updating files:   5% (1071/21418)Updating files:   6% (1286/21418)Updating files:   7% (1500/21418)Updating files:   8% (1714/21418)Updating files:   9% (1928/21418)Updating files:  10% (2142/21418)Updating files:  11% (2356/21418)Updating files:  11% (2491/21418)Updating files:  11% (2505/21418)Updating files:  11% (2516/21418)Updating files:  11% (2526/21418)Updating files:  11% (2540/21418)Updating files:  11% (2555/21418)Updating files:  11% (2566/21418)Updating files:  12% (2571/21418)Updating files:  12% (2577/21418)Updating files:  12% (2588/21418)Updating files:  12% (2600/21418)Updating files:  12% (2612/21418)Updating files:  12% (2622/21418)Updating files:  12% (2629/21418)Updating files:  12% (2638/21418)Updating files:  12% (2650/21418)Updating files:  12% (2682/21418)Updating files:  13% (2785/21418)Updating files:  13% (2793/21418)Updating files:  13% (2920/21418)Updating files:  14% (2999/21418)Updating files:  14% (3014/21418)Updating files:  14% (3087/21418)Updating files:  14% (3115/21418)Updating files:  14% (3126/21418)Updating files:  14% (3137/21418)Updating files:  15% (3213/21418)Updating files:  15% (3216/21418)Updating files:  16% (3427/21418)Updating files:  16% (3526/21418)Updating files:  16% (3536/21418)Updating files:  16% (3545/21418)Updating files:  16% (3552/21418)Updating files:  16% (3567/21418)Updating files:  16% (3586/21418)Updating files:  17% (3642/21418)Updating files:  18% (3856/21418)Updating files:  19% (4070/21418)Updating files:  20% (4284/21418)Updating files:  20% (4368/21418)Updating files:  20% (4389/21418)Updating files:  20% (4468/21418)Updating files:  21% (4498/21418)Updating files:  21% (4630/21418)Updating files:  22% (4712/21418)Updating files:  23% (4927/21418)Updating files:  24% (5141/21418)Updating files:  24% (5154/21418)Updating files:  24% (5265/21418)Updating files:  24% (5307/21418)Updating files:  25% (5355/21418)Updating files:  25% (5416/21418)Updating files:  25% (5512/21418)Updating files:  26% (5569/21418)Updating files:  26% (5581/21418)Updating files:  26% (5667/21418)Updating files:  26% (5759/21418)Updating files:  27% (5783/21418)Updating files:  27% (5919/21418)Updating files:  27% (5950/21418)Updating files:  28% (5998/21418)Updating files:  28% (6185/21418)Updating files:  29% (6212/21418)Updating files:  30% (6426/21418)Updating files:  30% (6493/21418)Updating files:  31% (6640/21418)Updating files:  31% (6774/21418)Updating files:  32% (6854/21418)Updating files:  33% (7068/21418)Updating files:  33% (7175/21418)Updating files:  34% (7283/21418)Updating files:  34% (7305/21418)Updating files:  34% (7363/21418)Updating files:  34% (7460/21418)Updating files:  34% (7471/21418)Updating files:  35% (7497/21418)Updating files:  36% (7711/21418)Updating files:  36% (7728/21418)Updating files:  37% (7925/21418)Updating files:  37% (7944/21418)Updating files:  38% (8139/21418)Updating files:  38% (8165/21418)Updating files:  39% (8354/21418)Updating files:  40% (8568/21418)Updating files:  40% (8583/21418)Updating files:  40% (8735/21418)Updating files:  41% (8782/21418)Updating files:  42% (8996/21418)Updating files:  43% (9210/21418)Updating files:  43% (9229/21418)Updating files:  44% (9424/21418)Updating files:  45% (9639/21418)Updating files:  46% (9853/21418)Updating files:  47% (10067/21418)Updating files:  47% (10254/21418)Updating files:  48% (10281/21418)Updating files:  49% (10495/21418)Updating files:  50% (10709/21418)Updating files:  50% (10769/21418)Updating files:  51% (10924/21418)Updating files:  51% (11029/21418)Updating files:  52% (11138/21418)Updating files:  53% (11352/21418)Updating files:  53% (11440/21418)Updating files:  54% (11566/21418)Updating files:  54% (11618/21418)Updating files:  54% (11717/21418)Updating files:  55% (11780/21418)Updating files:  55% (11975/21418)Updating files:  56% (11995/21418)Updating files:  57% (12209/21418)Updating files:  58% (12423/21418)Updating files:  58% (12532/21418)Updating files:  59% (12637/21418)Updating files:  59% (12772/21418)Updating files:  60% (12851/21418)Updating files:  60% (13010/21418)Updating files:  61% (13065/21418)Updating files:  62% (13280/21418)Updating files:  63% (13494/21418)Updating files:  63% (13504/21418)Updating files:  63% (13598/21418)Updating files:  64% (13708/21418)Updating files:  64% (13808/21418)Updating files:  64% (13820/21418)Updating files:  64% (13919/21418)Updating files:  65% (13922/21418)Updating files:  65% (13974/21418)Updating files:  65% (13985/21418)Updating files:  65% (14005/21418)Updating files:  65% (14055/21418)Updating files:  66% (14136/21418)Updating files:  66% (14163/21418)Updating files:  66% (14195/21418)Updating files:  66% (14346/21418)Updating files:  67% (14351/21418)Updating files:  68% (14565/21418)Updating files:  68% (14596/21418)Updating files:  69% (14779/21418)Updating files:  69% (14992/21418)Updating files:  70% (14993/21418)Updating files:  71% (15207/21418)Updating files:  72% (15421/21418)Updating files:  72% (15559/21418)Updating files:  73% (15636/21418)Updating files:  74% (15850/21418)Updating files:  75% (16064/21418)Updating files:  76% (16278/21418)Updating files:  76% (16292/21418)Updating files:  76% (16361/21418)Updating files:  77% (16492/21418)Updating files:  78% (16707/21418)Updating files:  79% (16921/21418)Updating files:  79% (16967/21418)Updating files:  80% (17135/21418)Updating files:  80% (17296/21418)Updating files:  80% (17336/21418)Updating files:  81% (17349/21418)Updating files:  82% (17563/21418)Updating files:  83% (17777/21418)Updating files:  84% (17992/21418)Updating files:  85% (18206/21418)Updating files:  86% (18420/21418)Updating files:  87% (18634/21418)Updating files:  87% (18725/21418)Updating files:  87% (18751/21418)Updating files:  87% (18760/21418)Updating files:  87% (18787/21418)Updating files:  88% (18848/21418)Updating files:  89% (19063/21418)Updating files:  89% (19209/21418)Updating files:  90% (19277/21418)Updating files:  91% (19491/21418)Updating files:  92% (19705/21418)Updating files:  93% (19919/21418)Updating files:  94% (20133/21418)Updating files:  94% (20316/21418)Updating files:  95% (20348/21418)Updating files:  96% (20562/21418)Updating files:  97% (20776/21418)Updating files:  98% (20990/21418)Updating files:  99% (21204/21418)Updating files: 100% (21418/21418)Updating files: 100% (21418/21418), done.
+HEAD is now at bab27dd1d hotfix 109: pages-guard-1 (the size guard measures the uncompressed tar, 3.5 GiB; deploy-pages' default timeout)
+[run_gates] 0/10 jobs done · running PILOT/0 30 s, PILOT/1 30 s
+[run_gates] 0/10 jobs done · running PILOT/0 60 s, PILOT/1 60 s
+[run_gates] 0/10 jobs done · running PILOT/0 90 s, PILOT/1 90 s
+[run_gates] 0/10 jobs done · running PILOT/0 120 s, PILOT/1 120 s
+[run_gates] 0/10 jobs done · running PILOT/0 150 s, PILOT/1 150 s
+[run_gates] 0/10 jobs done · running PILOT/0 180 s, PILOT/1 180 s
+[run_gates] 0/10 jobs done · running PILOT/0 210 s, PILOT/1 210 s
+[run_gates] 0/10 jobs done · running PILOT/0 240 s, PILOT/1 240 s
+[run_gates] 0/10 jobs done · running PILOT/0 270 s, PILOT/1 270 s
+[run_gates] 0/10 jobs done · running PILOT/0 300 s, PILOT/1 300 s
+[run_gates] 1/10 jobs done · running PILOT/0 330 s, PILOT/2 26 s
+[run_gates] 1/10 jobs done · running PILOT/0 360 s, PILOT/2 56 s
+[run_gates] 1/10 jobs done · running PILOT/0 390 s, PILOT/2 87 s
+[run_gates] 1/10 jobs done · running PILOT/0 420 s, PILOT/2 117 s
+[run_gates] 2/10 jobs done · running PILOT/2 147 s, TAKEOFF 21 s
+[run_gates] 2/10 jobs done · running PILOT/2 177 s, TAKEOFF 51 s
+[run_gates] 2/10 jobs done · running PILOT/2 207 s, TAKEOFF 81 s
+[run_gates] 2/10 jobs done · running PILOT/2 237 s, TAKEOFF 111 s
+[run_gates] 2/10 jobs done · running PILOT/2 267 s, TAKEOFF 141 s
+[run_gates] 2/10 jobs done · running PILOT/2 297 s, TAKEOFF 171 s
+[run_gates] 2/10 jobs done · running PILOT/2 327 s, TAKEOFF 201 s
+[run_gates] 2/10 jobs done · running PILOT/2 357 s, TAKEOFF 231 s
+[run_gates] 2/10 jobs done · running PILOT/2 387 s, TAKEOFF 261 s
+=== PILOT ===
+--- shard 0/3 (429.8 s) ---
+  ok     STOL: the gain rides the shakedown and the sheet (the first read 0 ms: no probe sims at the roll's start)
+   [STOL-QUAL part: 114 s wall]
+GATE PILOT: PASS
+--- shard 1/3 (303.8 s) ---
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+--- shard 2/3 (396.7 s) ---
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+[run_gates] 3/10 jobs done · running TAKEOFF 291 s, LINEUP 20 s
+[run_gates] 3/10 jobs done · running TAKEOFF 321 s, LINEUP 50 s
+[run_gates] 3/10 jobs done · running TAKEOFF 351 s, LINEUP 80 s
+[run_gates] 3/10 jobs done · running TAKEOFF 381 s, LINEUP 110 s
+[run_gates] 3/10 jobs done · running TAKEOFF 411 s, LINEUP 140 s
+[run_gates] 3/10 jobs done · running TAKEOFF 441 s, LINEUP 170 s
+[run_gates] 3/10 jobs done · running TAKEOFF 471 s, LINEUP 200 s
+[run_gates] 3/10 jobs done · running TAKEOFF 501 s, LINEUP 230 s
+[run_gates] 3/10 jobs done · running TAKEOFF 531 s, LINEUP 260 s
+=== TAKEOFF ===
+crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in 35.4 s CPU, 35.0 s wall
+THE TECHNIQUE (pilot_one_trace: Vr, Vlof, the lift-offs, the pitch rate, the run)
+  cub    wheels Vs 16.0 Vr 16.2 Vlof 17.4 (1.09 Vs)  lifts 1 (first at 17.4)  touch-after 0  qMax -2.5 deg/s  run 106 m  to 15 m 306 m
+  jodel  wheels Vs 19.0 Vr 18.8 Vlof 20.7 (1.09 Vs)  lifts 1 (first at 20.7)  touch-after 0  qMax -2.7 deg/s  run 178 m  to 15 m 504 m
+  c172   wheels Vs 25.8 Vr 26.1 Vlof 28.3 (1.10 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax -4.7 deg/s  run 296 m  to 15 m 704 m
+  wip    water  Vs 24.4 Vr 24.7 Vlof 28.3 (1.16 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax 9.1 deg/s  run 355 m  to 15 m 520 m
+  ultraf water  Vs 16.1 Vr 16.3 Vlof 20.3 (1.26 Vs)  lifts 1 (first at 20.3)  touch-after 0  qMax 10.2 deg/s  run 76 m  to 15 m 173 m
+  twinf  water  Vs 18.4 Vr 18.9 Vlof 30.5 (1.66 Vs)  lifts 1 (first at 30.5)  touch-after 0  qMax 7.3 deg/s  run 238 m  to 15 m 365 m
+  c172f  water  Vs 27.4 Vr - Vlof - (0.00 Vs)  lifts 0 (first at -)  touch-after 0  qMax 1.3 deg/s  run - m  to 15 m - m  ABORT rejected-takeoff
+THE TURN-AROUND (pilot_one_turnaround: the Cub at East Point, 150 x 12 m, stopped 20 m from the closed end)
+  roll at 21.9 s; max |cross| 1.9 m, past an end -5.7 m, off the surface 7.5 s; LIFTOFF (airborne); backtrack,pivot,committed-takeoff
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+GATE TAKEOFF: FAIL
+(exit code 1)
+[run_gates] 4/10 jobs done · running LINEUP 290 s, TAXICLEAR/0 26 s
+[run_gates] 4/10 jobs done · running LINEUP 320 s, TAXICLEAR/0 56 s
+[run_gates] 4/10 jobs done · running LINEUP 350 s, TAXICLEAR/0 86 s
+[run_gates] 5/10 jobs done · running TAXICLEAR/0 116 s, TAXICLEAR/1 29 s
+[run_gates] 5/10 jobs done · running TAXICLEAR/0 146 s, TAXICLEAR/1 59 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 176 s, TAXICLEAR/2 10 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 206 s, TAXICLEAR/2 40 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 236 s, TAXICLEAR/2 70 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 267 s, TAXICLEAR/2 100 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 297 s, TAXICLEAR/2 130 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 327 s, TAXICLEAR/2 160 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 357 s, TAXICLEAR/2 190 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 387 s, TAXICLEAR/2 220 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 417 s, TAXICLEAR/2 250 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 447 s, TAXICLEAR/2 280 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 477 s, TAXICLEAR/2 310 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 507 s, TAXICLEAR/2 340 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 537 s, TAXICLEAR/2 370 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 567 s, TAXICLEAR/2 400 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 597 s, TAXICLEAR/2 431 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 627 s, TAXICLEAR/2 461 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 657 s, TAXICLEAR/2 491 s
+[run_gates] 7/10 jobs done · running TAXICLEAR/0 687 s, TAXICLEAR/3 5 s
+[run_gates] 7/10 jobs done · running TAXICLEAR/0 717 s, TAXICLEAR/3 35 s
+[run_gates] 7/10 jobs done · running TAXICLEAR/0 747 s, TAXICLEAR/3 66 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 777 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 807 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 837 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 867 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 897 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 927 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 957 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 987 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 1017 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 1047 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 1077 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 1107 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 1137 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 1167 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 1197 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 1227 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 1257 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 1287 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 1317 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 1347 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 1378 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 1408 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 1438 s
+=== TAXICLEAR ===
+--- shard 0/4 (1456.7 s) ---
+stock build     span 10.0 m: flown, nearest wing to a parked footprint 110.43 m (o1 at (-152.2, 618.4) in TAXI)
+  Cessna 172 (F-HCSN) span 11.0 m: flown, nearest wing to a parked footprint 109.87 m (o1 at (-152.2, 618.7) in TAXI)
+  Jolene: 444 stand / parked / route rows, Jumbo Mine Street's tightest 0.32 m over its need
+  KNOWN 9 Cessna 172 (F-HCSN) from the mill: tried, rejected on the roll - will not reach Vr: 1.44 m/s^2 needs 198 m more, 158 m left
+  Cessna 172 (F-HCSN) span 11.0 m from the mill: NOT airborne at 360 s, the wing 2.68 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  the user's Cub  span 10.7 m from the mill: airborne at 50 s, the wing 2.63 m off the nearest footprint (item mn_s_mine/clinic at (7255.5, -15353.3) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  the Jodel       span 8.3 m from the mill: airborne at 96 s, the wing 4.03 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  10 the fleet's spots: w2 12 (aaaaaaaaaaaa), xw_rough 0 (), HOME 12 (saaaaaaaaaaa), w3 12 (aaaaaaaaaaaa), SEA 12 (rrrrrrrrrrrr), mk_sea 12 (rrrrrrrrrrrr), mn_strip 0 (), nv_strip 3 (aaa), tw_ski 1 (p), w5 7 (rrrrrrr), w6 3 (rrr), w7 12 (aaarrrrrrrrr), w4 12 (aaaaaaaaaaaa), w8 12 (aaaaaaaarrrr), w1 3 (saa), cb_sea 12 (rrrrrrrrrrrr), mt_strip 0 (), w9 12 (aaaaaaaaaaaa), w10 0 (), w11 9 (aaaaaaaaa), w12 0 (), w13 9 (aarrrrrrr), w14 12 (rrrrrrrrrrrr), w15 9 (rrrrrrrrr), w16 1 (r), w17 0 (), w18 12 (aaaaaaaaarrr), w19 0 (); 43401 rows in 1.8 s
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 6.33 m (billboard ob:tw_g_launch), driven 2.09 m (prop tw_s_summit/pilothut#bin_metal2))
+  11c the Cessna 172 (F-HCSN) from Jumbo Mine's street 45 m from its south end: NOT airborne at 150 s, the wing 3.10 m off (item mn_s_mine/mill at (7254.5, -15384.3) in ABORT, t 83 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 0/4] in 275 s
+  12 the plots: 7 censused, 3 with a way of their own
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 0/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 1/4 (78.6 s) ---
+11a w7 the user's Cub: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the user's Cub   304 turn-around plans, the tightest 3.69 m over its need (HOME end1 -15 m the user's Cub)
+  11c the user's Cub   from the altiport apron after the slope roll-on: airborne at 50 s, the wing 4.93 m off (billboard ob:tw_g_launch at (315.4, -7807.3) in ROLL, t 38 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.6, -7868.6) in TAXI, t 5 s), crashed false)
+  11 the turn-around [shard 1/4] in 71 s
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 1/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 2/4 (515.1 s) ---
+11a w7 the Jodel: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the Jodel        304 turn-around plans, the tightest 4.89 m over its need (HOME end1 -15 m the Jodel)
+  11c the Cessna 172 (F-HCSN) declines East Point (strip-too-short: East Point Clearing has 150 m of strip for a 242 m landing run (and a 407 m take-off) - not going there) - flown to 02/20
+  FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: the altiport (280 m) too short for it from where it lines up - the take-off rejected, said, and stopped on the strip  (no rejection said | LINEUP>STOP>HOLD>ROLL>LIFTOFF, stopped -135.8 m along / -0.6 m across the strip (len 280))
+  FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: touched nothing  (0 node contacts, 0 trunk hits, crashed true)
+  11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: NOT airborne at 81 s, the wing 5.61 m off (billboard ob:tw_g_launch at (314.7, -7807.8) in ROLL, t 71 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 2/4] in 508 s
+GATE TAXICLEAR: FAIL (2)
+[stderr]
+SHARD 2/4: 2 of 10 heavy jobs
+(exit code 1)
+--- shard 3/4 (69.4 s) ---
+  11c the user's Cub   from Jumbo Mine's street 45 m from its south end: airborne at 58 s, the wing 2.06 m off (item mn_s_mine/clinic at (7255.0, -15352.9) in ROLL, t 39 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 3/4] in 61 s
+GATE TAXICLEAR: PASS
+=== LINEUP ===
+FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+GATE LINEUP: FAIL (6)
+(exit code 1)
+=== OBSTACLE ===
+1. the shape
+  ok   a 4.5 x 1.8 x 1.5 box at 0.5 m is 4 x 10 occupied cells, top 1.5 (40, 1.5)
+  ok   a point near the roof goes UP 0.25
+  ok   a point deep in a grounded box goes UP, never into the ground (1.05)
+  ok   a point by the side wall goes SIDEWAYS, outward, in the world frame (0.76,0.00,-0.24)
+  ok   a point by the nose goes out through the nose
+  ok   outside, above and below are free
+  ok   under a deck on posts the air is free
+  ok   just under its underside a point goes DOWN (-0.10)
+2. the registry
+  ok   two added, maxTop the taller
+  ok   near() answers by bin
+  ok   move re-bins and turns
+  ok   remove drops the bins and re-reads maxTop
+  ok   a thing astride a bin edge is in both bins
+3. the discrepancy against the baked meshes
+  ok   101 baked props rasterised from their own geometry
+  ok   every vertex of every mesh lies inside its shape (worst miss 0.0000 m)
+  ok   no shape reaches more than a cell (0.5 m) outside its mesh's box (worst 0.000 m) - the 1 m rule holds by construction
+  ok   no prop off the rule
+4. the solver stops at a wall
+  ok   both runs finite and rolling (8.8 m/s at the most)
+  ok   with no wall the aeroplane rolls through the place (86.2 m)
+  ok   against the wall the solver reports nodes in contact (2 at the most)
+  ok   the nose never passes the far face of the wall (70.2 m of 78)
+  ok   the CG stays this side of the wall (62.5 m of 70)
+  FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+5. the world
+  ok   the analytic world registers its 132 settlement buildings (132)
+  ok   a settlement building answers near() at its own place
+25 checks, 1 failed
+GATE OBSTACLE: FAIL
+(exit code 1)
+
+──────── summary ────────
+PILOT     PASS   429.8 s  [3 shards]
+TAKEOFF   FAIL   534.7 s
+TAXICLEAR FAIL  1456.7 s  [4 shards]
+LINEUP    FAIL   351.8 s
+OBSTACLE  FAIL    14.4 s
+total           2787.4 s
+wall            2421.2 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+##### step 2 exit: 1
