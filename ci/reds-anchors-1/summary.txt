@@ -1,0 +1,37 @@
+BAY NO VERDICT (no GATE line in log: still running)
+CLOUDGHOST FAIL (GATE CLOUDGHOST: FAIL (22/23))
+    FAIL drizzle: with the fix the lag beside the silhouettes is 4.894 px (<= 1; turn 4.894 - hold 0)
+CONTACT NO VERDICT (no GATE line in log: still running)
+CREWSEATS NO VERDICT (no GATE line in log: still running)
+DMGSKINGPU NO VERDICT (no GATE line in log: still running)
+EDBUGS NO VERDICT (no GATE line in log: still running)
+FLIGHTREC PASS
+FRAMECOST NO VERDICT (no GATE line in log: still running)
+GPSFACE NO VERDICT (no GATE line in log: still running)
+GROUNDQUERY PASS
+HONESTY NO VERDICT (no GATE line in log: still running)
+HULLWARM PASS
+INTROSCENE PASS
+INTROSTATE PASS
+NIGHTEXPOSURE PASS
+NIGHTVISIBILITY PASS
+PACE PASS
+PACECADENCE PASS
+PACKINPUTS PASS
+PLANETHUMB NO VERDICT (no GATE line in log: still running)
+PREMISES NO VERDICT (no GATE line in log: still running)
+PROGRAMS NO VERDICT (no GATE line in log: still running)
+RAIN PASS
+ROLLSND NO VERDICT (no GATE line in log: still running)
+RWYKIT NO VERDICT (no GATE line in log: still running)
+RWYLIGHTS NO VERDICT (no GATE line in log: still running)
+SCENERYLIGHTS PASS
+SHEETWORKER NO VERDICT (no GATE line in log: still running)
+UILAYER NO VERDICT (no GATE line in log: still running)
+WATERDAMP NO VERDICT (no GATE line in log: still running)
+UISMOKE PASS
+UISMOKE-PHONE PASS
+UISMOKE-PHONEFLY PASS
+SKINMAT NO VERDICT (no GATE line in log: still running)
+WS156 NO VERDICT (no GATE line in log: still running)
+COMMITHYGIENE NO VERDICT (no GATE line in log: still running)

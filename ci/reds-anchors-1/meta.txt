@@ -1,4 +1,9 @@
-note: b7189b615 is the head of claude/reds-anchors. Run exactly as sent, one run_gates call (no --no-build was sent, so it builds by default; nothing committed); a partial run.log is pushed every 10 min; summary.txt keeps every FAIL line of each red gate.
+RERUN 19:36Z: the first attempt (19:36Z) pushed a QUESTION.txt by WORKER-3's mistake - the commit b7189b615 was never fetched into this clone (run2 fetches branch names, not bare SHAs). It is fetched now; the job runs as sent. The QUESTION.txt is removed on this rerun.
 job: reds-anchors-1
-ref: b7189b615fe22a4072a7adc628d7175fab182557 (MISSING)
+ref: b7189b615fe22a4072a7adc628d7175fab182557
+sha: b7189b615fe22a4072a7adc628d7175fab182557
+start: 2026-12-09T20:00:28Z
+nproc: 4
+node: v22.23.5
+cmd: cd flyDiy && GATES_CORE=1 node tools/run_gates.js --jobs=2 --only=BAY,CLOUDGHOST,CONTACT,CREWSEATS,DMGSKINGPU,EDBUGS,FLIGHTREC,FRAMECOST,GPSFACE,GROUNDQUERY,HONESTY,HULLWARM,INTROSCENE,INTROSTATE,NIGHTEXPOSURE,NIGHTVISIBILITY,PACE,PACECADENCE,PACKINPUTS,PLANETHUMB,PREMISES,PROGRAMS,RAIN,ROLLSND,RWYKIT,RWYLIGHTS,SCENERYLIGHTS,SHEETWORKER,UILAYER,WATERDAMP,UISMOKE,UISMOKE-PHONE,UISMOKE-PHONEFLY,SKINMAT,WS156,COMMITHYGIENE
 out: claude/ci-results-reds-anchors-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
