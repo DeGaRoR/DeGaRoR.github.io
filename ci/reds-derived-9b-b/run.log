@@ -29,3 +29,33 @@ GATE DERIVED: FAIL
 SHARD 5/10: 4 of 42 heavy jobs
 ##### shard 5 exit 1
 ===== EXIT 0 2026-12-09T00:50:41Z
+===== CMD 2/5 2026-12-09T00:50:44Z: cd flyDiy && echo "##### shard 6/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=6/10; echo "##### shard 6 exit $?"
+##### shard 6/10
+  GATE DERIVED [shard 6/10]: 42 aeroplanes, the derived reads' own rows
+  == list:12 DC-3-alike  (boot)  derived reads on: s1X
+     called in one plain build: derived 2, over 12
+     the stand   objects 1181/1181  same  layers that read every row: on [], off [crew]
+     s1X        -> 0        objects 1146/1146  same  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 2        objects 1181/1181  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 1181/1181  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     wgSpan     -> 33.3     objects 1181/1181  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the wing moved under its engines), off whole (the crew moved in the drag)
+     stSpan     -> 2.1      objects 1181/1181  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     seatH      -> 1.2      objects 1181/1181  same  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (689 s)
+  == list:26 Client Cub  (ok)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (20 s)
+  == list:38 sailPlane  (ok)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (22 s)
+  == list:107 Chinook STOL  (ok)  derived reads on: none
+     called in one plain build: derived 0, over 1
+     the stand   objects 324/324  same  layers that read every row: on [access], off [crew access]
+     wgSpan     -> 23       objects 324/324  same  crew runs in the ticks: on 0/3, off 2/3  release: on planned, off whole (the crew moved in the drag)
+     stSpan     -> 2.1      objects 324/324  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 324/324  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     seatH      -> 1.2      objects 324/324  same  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (286 s)
+  4 aeroplanes looked at: 2 call neither (the same code in both modes), 2 compared on the stand (2 where the every-row layers of the two modes differ), 10 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 8
+GATE DERIVED: PASS
+SHARD 6/10: 4 of 42 heavy jobs
+##### shard 6 exit 0
+===== EXIT 0 2026-12-09T01:07:42Z
