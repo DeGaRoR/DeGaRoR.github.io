@@ -9,3 +9,8 @@
   GATE PARKED: PASS
   GATE FREIGHT: PASS
   GATE BUILT: PASS
+## step 2/2: git fetch origin master && git worktree add --detach ../wt-m 5f1ab0cde8eafc470d7aa47c0799b01e5b67c962 && cd ../wt-m/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=FREIGHT,BENCH   [exit 1]
+    FAIL builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 9; now 10, 10)
+    FAIL builds/rufus_2026-10-18_certified.json: the load door still builds the body that was stamped (1a66f8b1, recorded cc88a9ce)
+  GATE BENCH: FAIL
+  GATE FREIGHT: FAIL (6 of 2567)
