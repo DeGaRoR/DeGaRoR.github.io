@@ -10,3 +10,4 @@ commands (each run from repo root via bash -c; split into batches per A0 23:16, 
   [ -e ci/mapreds-c-r1/STEP_FAIL ] && { echo 'SKIPPED: an earlier step failed'; exit 1; }; cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=PREMRASTER,PREMISES,PREMCOOK
   [ -e ci/mapreds-c-r1/STEP_FAIL ] && { echo 'SKIPPED: an earlier step failed'; exit 1; }; cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=TERRAINMATCH,CONTACT,STAGES
   [ -e ci/mapreds-c-r1/STEP_FAIL ] && { echo 'SKIPPED: an earlier step failed'; exit 1; }; cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=MEDIA,BUILT,COMMITHYGIENE
+end: 2026-12-09T02:11:09Z
