@@ -1,0 +1,12 @@
+job shell-omega-base-w1
+ref f3b86e72307360c176f3e8174a7a0302bce8ae8e -> f3b86e72307360c176f3e8174a7a0302bce8ae8e
+start 2026-12-09T11:00:41Z
+nproc 4
+build 0
+cwd /workspace/wt-job-shell-omega-base-w1
+cmd:
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DESIGNCHECK,FLEX,LOAD,WEIGHT ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh shell-omega-base-w1
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGCERT,DMGINST,DMGSCAR ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh shell-omega-base-w1
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGFABRIC,JOINPARITY,REALBAND ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh shell-omega-base-w1
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=CERTGATES,BOOMBOX,ULTRALIGHT ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh shell-omega-base-w1
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TREECRASH ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh shell-omega-base-w1
