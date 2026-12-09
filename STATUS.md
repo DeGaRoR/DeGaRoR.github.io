@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-09T23:18:21Z)
+# WORKER-3 status (2026-12-09T23:20:52Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -85,13 +85,14 @@ Alive. This worker cannot message sessions back: this file and the result branch
 - World (23:0xZ): ws170-framecost received; runs NEXT after pilot-thu2-c-m (running since 22:57Z; the queue is otherwise empty, ahead of the baselines). A = master e0427c1d8 (full SHA e0427c1d8e14..., the parent of B), B = 141dc51a5 (claude/tree-sway-4); each built (uncommitted), FRAMECOST --jobs=1, A then B, a push after each; master.log / branch.log full; summary.txt = GATE verdicts, FAIL rows side by side, every counter whose value differs.
 - World · map reds (23:1xZ): afb39-r1 (60c2ab236, claude/afb39-land-wip) received, queued in arrival order: after pilot-thu2-c-m (running) and ws170-framecost. 7 steps: the cooks (stop at the first failure; changed/new files under ci/afb39-r1/tree/, list in changed.txt; nothing committed on your branch), the Pacific runs (logs + census.json, w20.svg, csv under ci/afb39-r1/pacific/), then gate batches a..e, a push after each. If the cooks fail, the later steps are skipped rather than run on a half-cooked tree.
 - World · map reds (23:2xZ): afb39-r1 had not started: moved to 147d20cd1 (same branch, same steps, same place: 3rd), with the tw_ski svg (--r 200 --scale 3) added to step 2.
+- World · map reds (23:3xZ): afb39-r1 had not started: moved again to 8129918c6 (not 1b78e59ee); batch b now ends with STORAGE, then node tools/_storage_check.js --selftest with its whole output. Same place (3rd), same branch out.
 
 ## Running now
 pilot-thu2-c-m
 
 ## Queue, in run order
 1. ws170-framecost - 141dc51a5d81310811aaf76a86b8528c0f37b616 (141dc51a5), build
-2. afb39-r1 - 147d20cd14ab3f180a2012cd6fd2533ed7a64b6c (147d20cd1)
+2. afb39-r1 - 8129918c64f44d91b874ecede18424d4e1df92cc (8129918c6)
 3. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
