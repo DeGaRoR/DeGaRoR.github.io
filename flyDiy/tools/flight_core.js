@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: c071d26416bc7a88
+// body-sha256: 04b126da0104c42e
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -30509,6 +30509,13 @@ function makePilot(sim, def, world, opts) {
     : clamp((A.bankLim ?? 0.30) * ST.bank, 0.15, 0.55);
   const Rturn = VTurn * VTurn / (9.81 * Math.tan(bankLim));
   const lookC = A.lookCruise ?? 150, lookA = A.lookAppr ?? 100;
+  // REDS 9 Dec (GATE ENGCONFIG 5, the quad): THE L1 PERIOD KEEPS CLEAR OF THE BANK'S OWN TIME. pathFollow's L1 law closes
+  // with a period of pi sqrt2 L1 / V (Park), 17.8 s at the fleet's 4 s of ground speed - fine while the bank reverses
+  // well inside it. The quad (four engines out on the wing, bankSlew 0.13 = 0.05 wRoll) needs 2 bankLim / bankSlew =
+  // 6.15 s to reverse its bank: 2.9 of them a period, and it S-turned +-40 deg at the bank limit for the whole downwind
+  // (L1 5-8 s levelled it at t+24-29 s, so did bankSlew x2). The period is held to at least 3.5 reversals: every file
+  // in builds/ and tools/fixtures/ reverses in 5.06 s or less (the STOL C172 4.55) and keeps 4.0 exactly
+  const l1T = Math.max(4.0, 3.5 * (2 * (A.bankLim ?? 0.30) / (A.bankSlew ?? 0.18)) / (Math.PI * Math.SQRT2));
   const windAt = (a, h) => {
     if (!world || !world.wind) return [0, 0];
     const wv = world.wind(a.x, (a.elev || 0) + (h || 30), a.z, ap.t);
@@ -31783,7 +31790,7 @@ function makePilot(sim, def, world, opts) {
       let L = pathLocate(airPath, airPathI, cg[0], cg[2]);
       const P = airPath.pts;
       const Vg2 = Math.max(o_.Vg ?? Vg, 8);
-      const L1 = Math.max(60, 4.0 * Vg2);
+      const L1 = Math.max(60, l1T * Vg2);   // l1T: 4.0, longer only for a bank slower than the fleet's (above)
       // P1 (found on the A3 cross-countries: every archetype flew away
       // from the strip for 900 s): the locate window is 60 points (300 m)
       // about the last index — an aeroplane that left the path during the
