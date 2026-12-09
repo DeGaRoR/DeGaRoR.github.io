@@ -1622,3 +1622,82 @@ total             96.5 s
 wall              96.5 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-09T06:40:20Z
+=== CMD 2026-12-09T06:40:20Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TOW ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-m
+[run_gates] 0/1 jobs done · running TOW 30 s
+[run_gates] 0/1 jobs done · running TOW 60 s
+[run_gates] 0/1 jobs done · running TOW 90 s
+[run_gates] 0/1 jobs done · running TOW 120 s
+[run_gates] 0/1 jobs done · running TOW 150 s
+[run_gates] 0/1 jobs done · running TOW 180 s
+[run_gates] 0/1 jobs done · running TOW 210 s
+[run_gates] 0/1 jobs done · running TOW 240 s
+[run_gates] 0/1 jobs done · running TOW 270 s
+[run_gates] 0/1 jobs done · running TOW 300 s
+[run_gates] 0/1 jobs done · running TOW 330 s
+[run_gates] 0/1 jobs done · running TOW 360 s
+[run_gates] 0/1 jobs done · running TOW 390 s
+[run_gates] 0/1 jobs done · running TOW 420 s
+[run_gates] 0/1 jobs done · running TOW 450 s
+[run_gates] 0/1 jobs done · running TOW 480 s
+[run_gates] 0/1 jobs done · running TOW 510 s
+[run_gates] 0/1 jobs done · running TOW 541 s
+[run_gates] 0/1 jobs done · running TOW 571 s
+[run_gates] 0/1 jobs done · running TOW 601 s
+[run_gates] 0/1 jobs done · running TOW 631 s
+[run_gates] 0/1 jobs done · running TOW 661 s
+[run_gates] 0/1 jobs done · running TOW 691 s
+[run_gates] 0/1 jobs done · running TOW 721 s
+[run_gates] 0/1 jobs done · running TOW 751 s
+[run_gates] 0/1 jobs done · running TOW 781 s
+[run_gates] 0/1 jobs done · running TOW 811 s
+[run_gates] 0/1 jobs done · running TOW 841 s
+[run_gates] 0/1 jobs done · running TOW 871 s
+[run_gates] 0/1 jobs done · running TOW 901 s
+[run_gates] 0/1 jobs done · running TOW 931 s
+[run_gates] 0/1 jobs done · running TOW 961 s
+[run_gates] 0/1 jobs done · running TOW 991 s
+[run_gates] 0/1 jobs done · running TOW 1021 s
+[run_gates] 0/1 jobs done · running TOW 1051 s
+[run_gates] 0/1 jobs done · running TOW 1081 s
+[run_gates] 0/1 jobs done · running TOW 1111 s
+[run_gates] 0/1 jobs done · running TOW 1141 s
+[run_gates] 0/1 jobs done · running TOW 1171 s
+[run_gates] 0/1 jobs done · running TOW 1201 s
+[run_gates] 0/1 jobs done · running TOW 1231 s
+[run_gates] 0/1 jobs done · running TOW 1261 s
+[run_gates] 0/1 jobs done · running TOW 1291 s
+[run_gates] 0/1 jobs done · running TOW 1321 s
+[run_gates] 0/1 jobs done · running TOW 1351 s
+[run_gates] 0/1 jobs done · running TOW 1381 s
+[run_gates] 0/1 jobs done · running TOW 1411 s
+[run_gates] 0/1 jobs done · running TOW 1441 s
+[run_gates] 0/1 jobs done · running TOW 1471 s
+[run_gates] 0/1 jobs done · running TOW 1501 s
+[run_gates] 0/1 jobs done · running TOW 1531 s
+[run_gates] 0/1 jobs done · running TOW 1562 s
+[run_gates] 0/1 jobs done · running TOW 1592 s
+[run_gates] 0/1 jobs done · running TOW 1622 s
+[run_gates] 0/1 jobs done · running TOW 1652 s
+[run_gates] 0/1 jobs done · running TOW 1682 s
+[run_gates] 0/1 jobs done · running TOW 1712 s
+[run_gates] 0/1 jobs done · running TOW 1742 s
+[run_gates] 0/1 jobs done · running TOW 1772 s
+=== TOW ===
+ok   LAUNCH   the motorglider (engine off, 304 kg; the hook 2 nodes) on 400 m of line behind the Conquer at 28 m/s, Jolene AFB 13/31 from runway 13's end: lift-off 13.1 s, 24.7 m/s, 175 m down the runway; released at 364 m, 47 s (the top of the launch (the line 65 deg up)); 369 m at most; the line 4.83 kN at most (weak link 6.0 kN, k 2500 N/m, c 872 N s/m); the car on the runway (0 corner samples off it)
+ok   GLIDE    released, 15 s gliding (tow.js's hands: wings level, the glide attitude): 26.2-34.5 m/s, bank 0.6 deg at most, 353 m at the end
+ok   RELEASE  the key at 100 m: off at 100.1 m (released by the pilot); the car's pull gone, the car at 26.6 m/s
+ok   WEAK     a 1.2 kN weak link: the weak link broke (3.6 kN) at 1.6 s, 1.0 m up - the glider let go, never dragged past its link
+ok   AUTOPILOT the glider launched by the autopilot: released at 364 m, the pilot from 49 s: CLIMB -> GLIDE; 40 s after the release 301 m up at 24.9 m/s
+ok   TAKEUP   the take-up to the lift-off - motorglider - CG release: at rest 5.3 deg; to 10 m/s: pitch 5.3 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: 1.3 (0.0), 0.8 deg (13.1 s at 24.7 m/s) | the nose hook (before): at rest 5.3 deg; to 10 m/s: pitch 2.9 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: -0.7 (0.7), 3.4 deg (15.0 s at 26.5 m/s); archaeopteryx - CG release: at rest -9.1 deg; to 10 m/s: pitch -12.0 at its lowest (2.8 under its base), bank 2.2 deg; to the lift-off: -12.0 (2.8), 7.1 deg (8.8 s at 16.9 m/s) | the nose hook (before): at rest -9.1 deg; to 10 m/s: pitch -10.1 at its lowest (0.9 under its base), bank 2.2 deg; to the lift-off: -10.1 (0.9), 9.1 deg (8.8 s at 17.3 m/s)
+ok   CIRCUIT  motorglider: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 420 m out, glide ratio flown 13.3: burn 356 m, downwind 191 m, base 102 m, final 65 m; landed on the runway, 877 m in (364 past the aim), 2.4 m off the centreline, sink 0.24 m/s, 1038 m left (completed)
+FAIL CIRCUIT  archaeopteryx: released at 95 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 220 m out, glide ratio flown 1.2: ; landed on the runway, 1999 m in (1485 past the aim), 5.0 m off the centreline, sink 16.04 m/s, 326 m left (capsized)
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+
+──────── summary ────────
+TOW       FAIL  1800.1 s
+total           1800.1 s
+wall            1800.1 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
