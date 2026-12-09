@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-09T12:57:24Z)
+# WORKER-3 status (2026-12-09T13:44:08Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -70,6 +70,7 @@ Alive. This worker cannot message sessions back: this file and the result branch
 - (11:5xZ) a0-h131 done, pushed (superseded by a0-h131c, which started now). Step 1: all 8 PASS. Step 2: LINKFLEX, POSEHIDDEN, ROOMMERGE, CLOUD, CLOUDSOFT, UISMOKE PASS; SHEDSHADOW 1 FAIL (8 retro's shed frame: the cache draws 95 % of the full pass, limit 40 %).
 - A0 Assist (12:2xZ): a0-h140n (02261e835, build; master side 5802d55cc) received; runs right after a0-h137 (a0-h131c running since 11:54Z, step 1 all 9 PASS).
 - World · airfields (12:5xZ): pavlod-c (claude/wip/pav-far-lod, eedf761c0, build) received, queued in arrival order at the END (behind ~19 jobs; many hours). Only A0 can move it up.
+- (13:4xZ) a0-h131c done, pushed. Tip 0cea318d6: 16 of 17 PASS (step 1 all 9; step 2 FLIGHTREC, CLOUD, CLOUDSOFT, UISMOKE, ROOMMERGE, POSEHIDDEN, LINKFLEX), SHEDSHADOW 1 FAIL (retro shed frame cache 95 % of the full pass, limit 40 %; not in the master list). Master 5802d55cc: GFX, LAWN, HWCOV, GFXLOOK, LINKFLEX, CLOUD, UISMOKE all PASS. a0-h137 next.
 
 ## Running now
 a0-h131c
@@ -159,6 +160,7 @@ a0-h131c
 | a0-benchlog-s | 5802d55cc | claude/ci-results-a0-benchlog-s |
 | a0-h125b | 65bfca70b | claude/ci-results-a0-h125b |
 | a0-h131 | 961f5f986 | claude/ci-results-a0-h131 |
+| a0-h131c | 0cea318d6 | claude/ci-results-a0-h131c |
 | reds-recount-267 | 267dcba17 | claude/ci-results-reds-recount-267 |
 | a0-h109-hyg | bab27dd1d | claude/ci-results-a0-h109-hyg |
 | archaeo-c-b | 956f062df | claude/ci-results-archaeo-c-b |
