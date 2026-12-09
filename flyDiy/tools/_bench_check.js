@@ -745,7 +745,9 @@ if (SELF) {
 // record both hashes; never edit the plaque's numbers.
 // CANON-REDS (PHYSICS_V 7 -> 9): the flight is awarded once and never re-flown (G3780 R6), so a re-stamp leaves the flight row on
 // the fingerprint it was awarded under; `flight` records that one (absent: the page's)
-const SHIPPED_CERTS = { 'builds/rufus_2026-10-18_certified.json': { page: '01f845e8', door: 'cc88a9ce', flight: '58f5a348' } };
+// RUFUS-RESTAMP (the user 8 Dec, "Re-stamp the rufus"): PHYSICS_V 9 -> 10 (PHYSICS-AUDIT step 1, 5cb00ef4b) and the door's tail
+// group moved with STABILATOR (af27a5688: the join states tail.ctl / stabUp / stabDn) - re-stamped on the page, physics 10
+const SHIPPED_CERTS = { 'builds/rufus_2026-10-18_certified.json': { page: '4bb73245', door: '1a66f8b1', flight: '58f5a348' } };
 if (CORE) {
   const LB = require(path.join(ROOT, 'tools', '_load_build.js'));
   for (const f of Object.keys(SHIPPED_CERTS)) {

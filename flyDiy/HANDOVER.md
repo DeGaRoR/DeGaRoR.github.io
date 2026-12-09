@@ -321646,3 +321646,35 @@ The user's OK 6 Dec via A0: left = menu, hangar switch, plane name (kept); top r
   Cessna's engine x row, "no tool flies a validated build raw") - THE SAME 4 with R5 (1) taken out (jp_noR51.log),
   and WS-260 does not touch the node chain: master's own after hotfixes 78-82 (FIN-FOLD's re-capture), master's
   run: claude/ci-results-ew29-master-jp.
+
+### WS-241 - THE BRAKES DRAWN AS PARTS (the user: the brake models matter)
+- What a card's gear.brakes says is now drawn at the wheel (_gear_gen.js, _cage_gear.js): the disc (a turned rotor on
+  the hub, a caliper reaching both faces, its torque plate on the axle flange), the double (two pucks a wheel, the rotor
+  clamped to 1.16 x the bead so it clears the 8" rim's seat), the drum and the heel drums (a backing plate, its anchor
+  arm), the sailplane drum. The line runs up the leg to the fuselage (a pigtail at the port; a lever leg's hose in the
+  arm's dark bag, under the axle boss, to a swivel). In the cockpit (_cage_crew.js): toe pedals, heel pedals or the
+  hand lever, by brakeCtl; the hand brake is drawn with the pilot's pedals (no second station copy).
+- GATE BRAKEDRAW (tools/_brake_draw_check.js, new): every kind on 8" and the bush wheels - the parts on the leg's side,
+  the rotor true on the axle and inside the rim's seat, the caliper on both faces, the line's pigtail at its port. It
+  reads the game's own spec (_load_build.js gameSpec), so JOINPARITY's census does not list it.
+- Gates (cloud, 5a368ab1f): BRAKEDRAW, CLIP, GEAR, RETRACT, WILGAGEAR PASS; JOINPARITY = master's 4 (metal Cessna and
+  twin float node = page, the metal Cessna's engine nodes, the raw-tool census); BUILT + COMMITHYGIENE PASS on the box.
+- Stills (SwiftShader, plane_shot at:<the left wheel>): the MiniMax's drum and the Ruckus's disc. The Ruckus's
+  balloon tyre hides the caliper from outside; a C172 with spats shows nothing (no gear.brakes on that card).
+- Lesson: plane_shot close:<az>/<el>/<dist> aims at the aeroplane's middle; a wheel needs at:<x>/<y>/<z>/... in the
+  layers' frame (the edWheelL box centre, measured with _scene_headless sceneBuild).
+### RUFUS-RESTAMP ready-1 (9 Dec, * Garage / EDITOR-WINS): the story's Rufus re-stamped under physics 10 - GATE BENCH green
+
+- The user, 8 Dec 19:30 (via REDS / A0): "Re-stamp the rufus". BENCH's two SHIPPED_CERTS rows were red: the stamp predated
+  PHYSICS_V 10 (PHYSICS-AUDIT step 1, 5cb00ef4b), and the load door's body had moved cc88a9ce -> 1a66f8b1 - the tail group
+  alone (a1299d14 -> 3e04a951): the join states tail.ctl / stabUp / stabDn since STABILATOR (af27a5688, 1 Dec). Real changes.
+- How (the gate's header): the game page (master 8d036cae7, SwiftShader, phone profile), the file through the fleet's Import
+  (#gFile), the bench check pressed (BENCH_RUN('shake')), GARAGE_SPEC.json() saved. FLIES A CIRCUIT, design pass, f3
+  4bb73245, spec 10, physics 10, passed true. The wing loading HELD is a line of the bench check now (6 Dec, one check, two
+  stickers), so the plaque's separate 'load' row is gone, as the game writes it. The flight stays on 58f5a348 (G3780 R6).
+- The file: the plaque and log are the game's; the spec is the file's byte for byte (the game's 34 normalising differences -
+  defaults filled, li_flood, regW - not taken, as G3914). SHIPPED_CERTS: page 4bb73245, door 1a66f8b1, flight 58f5a348.
+- The rig, reusable for the next re-stamp: D:/Dev/_tmp/editor-wins/rufus/restamp.js (load, press, save; CPU_WEIGHT=2 - a
+  SwiftShader Chrome) and compose.js (the file's spec kept, the game's plaque + log; refuses if the flight's fp moves).
+- Gates (tree eca8e13c2): BENCH, NACELLE, ULTRALIGHT, COMMITHYGIENE, LIVERY, SKINMAT - all PASS. No build: the file is not
+  in the bundle.

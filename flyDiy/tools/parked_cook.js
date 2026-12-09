@@ -152,7 +152,12 @@ const getJSON = url => new Promise((res, rej) => { http.get(url, r => { let b = 
       return r.result.result.value;
     };
     await cmd('Page.enable'); await cmd('Runtime.enable');
-    const url = 'http://localhost:' + PORT + '/flyDiy/' + PAGE + '?parkcook=0&world=none';
+    // (MAPREDS-parked 8 Dec: &boot=loadfirst - garage-first, the default since 9ea5b9a34 (23 Nov, the user's "Make it default"),
+    //  skips the boot's 'parked' step (G2100: no world rows under it), so PARKED.ready never came and every cook since stopped at
+    //  "the garage never booted" (the last cook: 18 Nov). The cook asks for the boot it was written on. And &parktrio=0: the
+    //  static trio, the default since 8b38df7dc (21 Nov, the user: player bakes deferred), stands parked aeroplanes in from
+    //  COOKED records and never captures live - capture() answered null, "no capture of arch:cub"; the cook IS the live capture)
+    const url = 'http://localhost:' + PORT + '/flyDiy/' + PAGE + '?parkcook=0&world=none&boot=loadfirst&parktrio=0';
     const t0 = Date.now();
     await cmd('Page.navigate', { url });
     // the garage boot done: the editor stands, the boot's own 'parked' step ran (PARKED.ready), no chain left

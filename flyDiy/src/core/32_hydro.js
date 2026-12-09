@@ -2459,6 +2459,13 @@ const WB_WING = { fabric: { air: 0.5, tau: 60 }, steel: { air: 0.5, tau: 60 }, a
                   alloy: { air: 0.9, tau: 600 }, carbon: { air: 0.9, tau: 900 }, glass: { air: 0.9, tau: 900 } };
 const WB_DRAIN = 30;            // s: a slice out of the water drains (its flooding decays) on this time
 const WB_BREACH_K = 10;         // a holed slice floods this much faster
+// WS-174 THE WRECK SINKS (the user, 6 Dec: "when the plane is crashed, it's over ... It's fun to watch the plane sink"; the
+// ruling: a crashed aeroplane in the water sinks until it is out of sight). Once the solver calls the crash OVER (30_solver
+// dmgOver) it sets WB.wreck, and from then on every part of the wet body lets its air go on this one e-folding time: the
+// slices, the wing slabs and the tanks (holed, their fuel's share too - it leaks out of a broken tank). The fill still
+// rises only TOWARD the submerged share, so the wreck goes down as it floods, not at once. Before the over, and on
+// every flight that is no crash, nothing here is read: the base's bits.
+const WB_WRECK_TAU = 4;         // s
 const WB_BETA_MIN = 10 * D2R;   // the slam's floor on a face's deadrise: a flat bottom is cushioned (air, skin flex)
 const WB_WING_TC = 0.12;        // the wing slab's thickness over chord (no per-strip thickness in the def)
 // G1385 TANKS-FLOAT: THE REAL TANKS. Each fuel vessel (spec.energy.vessels, GEN_TANKS' stations) is its own buoyant
@@ -2680,7 +2687,7 @@ function wetBuild(def, p, v, m, fuel) {
            // (N s/m), the buoyancy's own share of fh (N, up: the cap leaves it alone); the body's heave frequency (rad/s,
            // the last compute's), its mass, its waterplane (m2) and A33 (kg)
            kY: new Float64Array(p.length / 3), y0: new Float64Array(p.length / 3), cY: new Float64Array(p.length / 3), fb: new Float64Array(p.length / 3), om: 0, zK: 1, M: Mt, Awp: 0, A33: 0,
-           def, torn: false, every0: every,   // G1898.9: the rest the tear reads; the hold restored at reset
+           def, torn: false, every0: every, wreck: false,   // G1898.9: the rest the tear reads; the hold restored at reset; WS-174
            gK: Uint8Array.from(gK), gN, gW, gV, G: new Float64Array(gK.length * WFX) };   // G2090: the FX groups' accumulators
 }
 // the fill toward the water outside: in over tau, out over WB_DRAIN (exact exponential steps, any interval)
@@ -2732,6 +2739,7 @@ function wetReset(WB) {
   for (const s of WB.tanks) { s.f = 0; s.br = false; s.wetS = 0; s.dead = false; }
   for (const t of WB.tris) t.dead = false;   // G1898.5
   WB.torn = false; WB.every = WB.every0;     // G1898.9
+  WB.wreck = false;                          // WS-174
   WB.tick = 0; WB.wet = 0; WB.flood = 0; WB.slamPeak = 0; WB.om = 0; WB.zK = 1; WB.Awp = 0; WB.A33 = 0;   // (G2105)
   if (WB.G) WB.G.fill(0);                    // G2090
 }
@@ -2881,7 +2889,7 @@ function wetCompute(WB, fh, dtH) {
       }
     }
     S8.wetS = wNow;
-    const tau = S8.br ? S8.tau / WB_BREACH_K : S8.tau;
+    const tau = WB.wreck ? WB_WRECK_TAU : S8.br ? S8.tau / WB_BREACH_K : S8.tau;   // WS-174
     S8.f = flood(S8.f, S8.wetS, tau, dtH);
     fl += S8.f; flN++;
     GA[sI * WFX + WFX_WS] = S8.wetS; GA[sI * WFX + WFX_F] = S8.f;   // G2090
@@ -2929,7 +2937,7 @@ function wetCompute(WB, fh, dtH) {
       }
     }
     SB.wetS = wS;
-    SB.f = flood(SB.f, wS, SB.tau, dtH);
+    SB.f = flood(SB.f, wS, WB.wreck ? WB_WRECK_TAU : SB.tau, dtH);   // WS-174
     fl += SB.f; flN++;
     GA[SB.g * WFX + WFX_WS] = wS; GA[SB.g * WFX + WFX_F] = SB.f;   // G2090
   }
@@ -2945,15 +2953,16 @@ function wetCompute(WB, fh, dtH) {
     for (let c = 0; c < n.length; c++) { y += w[c] * p[n[c] * 3 + 1]; hS += w[c] * H[n[c]]; }
     const xs = (hS - y) / T.th + 0.5, wS = smooth01(xs);
     if (!T.br && T.host >= 0 && WB.slices[T.host].pk > T.breach) T.br = true;
-    if (T.br) T.f = flood(T.f, wS, T.tau, dtH);
+    if (T.br || WB.wreck) T.f = flood(T.f, wS, WB.wreck ? WB_WRECK_TAU : T.tau, dtH);   // WS-174: a wreck's tanks are holed
     T.wetS = wS;
     if (!wS) continue;
     const vf = Math.min(T.vol, FV && FV[T.k] ? Math.max(0, FV[T.k].litres) / 1000 * T.share : T.fuel0);
-    const Fb = rho * G * (vf * wS + (T.vol - vf) * Math.max(0, wS - T.f));
+    const Fb = WB.wreck ? rho * G * T.vol * Math.max(0, wS - T.f)   // WS-174: the fuel leaks out with the air
+                        : rho * G * (vf * wS + (T.vol - vf) * Math.max(0, wS - T.f));
     for (let c = 0; c < n.length; c++) { fh[n[c] * 3 + 1] += w[c] * Fb; fb[n[c]] += w[c] * Fb; }
     buoy += Fb; wet += T.vol * wS;
     if (xs < 1) {                                           // G2105: the tank's gradient (no radiation: see WB_RAD)
-      const a = (vf + (wS > T.f ? T.vol - vf : 0)) * 6 * xs * (1 - xs) / T.th, kS = rho * G * a;
+      const a = (WB.wreck ? (wS > T.f ? T.vol : 0) : vf + (wS > T.f ? T.vol - vf : 0)) * 6 * xs * (1 - xs) / T.th, kS = rho * G * a;
       for (let c = 0; c < n.length; c++) kY[n[c]] += w[c] * kS;
       Awp += a;
     }
@@ -3095,7 +3104,7 @@ function hydroHeel(HY, p) {
 const API = { DEF, G, NU, makeFloat, sectionOf, makeBody, makeScratch, hydroForces, bodyStep, readState, levelVolume,
               stillWater, gerstner, submergedVolumeMC, expDrop, expTow, expLand, nodeSlam, stabilityReport, ENVELOPE,
               savitskyStatic, rotPitch, polyArea, hullTriangles,
-              hydroPanels, rigidCtx, tetraCtx, baryOf, hydroBuild, hydroFree, hydroHeel, hydroSolverPass, wetBuild, wetSolverPass, wetReset, wetCut, wetFx, WFX_R, WFX_HEAD, WB_MAT, WB_WING, WB_OPT, WB_RAD, floatParamsFor, FLOAT_DISP, hullParamsFromTable, tableSection, hullTipFit, hullRestTrim, propDiscs, sponsonTable, sponsonVol, tipFloatParams,
+              hydroPanels, rigidCtx, tetraCtx, baryOf, hydroBuild, hydroFree, hydroHeel, hydroSolverPass, wetBuild, wetSolverPass, wetReset, wetCut, wetFx, WB_WRECK_TAU, WFX_R, WFX_HEAD, WB_MAT, WB_WING, WB_OPT, WB_RAD, floatParamsFor, FLOAT_DISP, hullParamsFromTable, tableSection, hullTipFit, hullRestTrim, propDiscs, sponsonTable, sponsonVol, tipFloatParams,
               FLOAT_PRESETS, FLOAT_PRESET_NAMES, WIPLINE_AMPHIB, AMPHIB_GEOM, amphibOf, TYRE_OD, TYRE_W, FLOAT_METRIC, FLOAT_SPEC_KEYS, WIPLINE_AFT, presetParams, fineParams, scaleParams, secPoly, secAreaTo, keelOf, deckAt,
               EDO_STYLE, EDO_AFT, EDO_HULL, edoArc, edoArcP, EDO_PRESETS, EDO_PRESET_NAMES, deckYAt, noseRof, floatPrice, FLOAT_PRICE_RATE,
               waterRudder, WR_AREA, WR_DEPTH, WR_TRAVEL, WR_UP_V, HYDRO_EVERY, floatAdvice };

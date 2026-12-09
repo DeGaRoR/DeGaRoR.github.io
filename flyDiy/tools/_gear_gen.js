@@ -416,8 +416,8 @@ function pressedDisc(bag, at, ax, s, hf, Rh, bead, N) {
 // MONOWHEEL (the user, 11 Nov, the Archaeopteryx's photograph: "super light wheels ... a new model"): THE BICYCLE WHEEL
 // (whProfile 3) - its own drawing: a narrow tube tyre (a round section 0.20 R wide on a 0.16 R wall), a thin box-section
 // rim, a small barrel hub with its two flanges, 24 wire spokes crossing from alternate flanges to the rim, a valve.
-// Every part in the spinning bags (tyre, hub, alloy, dark), as wheel()'s are; no brake (a glider's wheel has none)
-function wheelCycle(bags, ctr, axis, R) {
+// Every part in the spinning bags (tyre, hub, alloy, dark), as wheel()'s are; no brake unless the build bought one (WS-241)
+function wheelCycle(bags, ctr, axis, R, opt) {
   const ax = nrm(axis);
   let e1 = Math.abs(ax[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
   e1 = nrm(sub(e1, mul(ax, dot(e1, ax))));
@@ -439,11 +439,21 @@ function wheelCycle(bags, ctr, axis, R) {
   }
   const b0 = at(Rr - rd, 0, 0.4), b1 = at(Rr - rd - 0.03, 0, 0.4);
   taper(bags.dark, b0, b1, 0.003, 0.0025, 6);
+  // WS-241: A BRAKE ONLY WHERE THE BUILD BOUGHT ONE (brkHold: the sailplane's drum, Tost class) - hidden in the hub, its
+  // barrel round the inboard flange (the spokes' flange on it), its plate, the cam lever on the airbrake handle's cable.
+  // Without the row the bicycle wheel stays as it was drawn (the Archaeopteryx's has none)
+  const BM = opt && opt.brake ? brakeModel(opt.P) : null;
+  if (!BM || !BM.held) return null;
+  const F = brakeFrame(ctr, axis);
+  // (its plate and lever with the leg's hardware: a sailplane's wheel never drew a brake, so no cast bag of its own - no new draw)
+  const hwb = bags.brakehw || bags.brakefix || bags.alloy, lineB = bags.brakeline || bags.brakefix || bags.dark;
+  const port = hubDrum(bags, F, { rS: Math.max(0.022, fl * 1.2), rIn: hb * 1.05, hb0: -hw2 * 0.40, hb1: -hw2 * 0.98, rAx: Math.max(0.008, hb * 0.9) }, BM, hwb, hwb);
+  return { kind: 'sail', line: 1, n: 1, ...brakePigtail(lineB, F, ctr, R, port, 0.0032) };
 }
 function wheel(bags, ctr, axis, R, opt) {
   opt = opt || {};
   const P = opt.P || {};
-  if (Math.round(+P.whProfile || 0) === 3) return wheelCycle(bags, ctr, axis, R);
+  if (Math.round(+P.whProfile || 0) === 3) return wheelCycle(bags, ctr, axis, R, opt);   // (WS-241: its hub drum)
   const prof0 = TYRE[Math.round(P.whProfile || 0)] || TYRE[0];
   // G3851: the proposal's carcass (null = today's, untouched). The tundra's bevelled lugs (G3851b) come with it when the
   // tundra row picks them (whSlick 2) or the page asks (?tyres=new&lugs=1); the proposal itself stays off by default
@@ -676,13 +686,16 @@ function wheel(bags, ctr, axis, R, opt) {
   }
 
   // ---- brake --------------------------------------------------------------
+  let brk = null;
   if (opt.brake) {
     // +axis IS outboard for both wheels of a pair (the station builds
     // axis = [sgn,0,0]), so inboard is simply -axis. Taking the sign from
     // the station as well flipped it back on the port wheel and put that
     // brake — and the valve — on the wrong face.
     const s = 1;
-    const kind = Math.round(P.whBrake == null ? 0 : P.whBrake);
+    // WS-241: THE BRAKE AS BUILT - the hold row's kind (brkHold: drum / disc / double / sailplane), else the drawn row
+    // (whBrake: 0 the disc, 1 the drum, 2 the car's drum); brakeModel() is the one reading of it
+    const BM = brakeModel(P), kind = BM.kind === 'car' ? 2 : -1;
     if (kind === 2) {
       // CAR-3 (the user, 13 Nov: "resize the brake disc and the inside of the wheels so they look good"): A CAR'S DRUM,
       // INSIDE THE RIM. The disc (kind 0) is an aeroplane's, sized off Rh - on a car's big rim (whRimD) it stood 0.3 m
@@ -706,42 +719,262 @@ function wheel(bags, ctr, axis, R, opt) {
         revolve(bags.hub, at(dRd * 0.78, hp - s * 0.012, an), ax,
                 [[Math.max(0.003, 0.03 * dRd), 0], [Math.max(0.003, 0.03 * dRd), -s * 0.010]], 6, true);
       }
-    } else if (kind === 1) {
-      revolve(bags.brake, off(ctr, ax, -s * hw * 1.02), ax,
-        [[Rh * 0.20, 0], [Rh * 0.60, 0], [Rh * 0.60, -s * hw * 0.44],
-         [Rh * 0.54, -s * hw * 0.52], [Rh * 0.20, -s * hw * 0.52]], 30, true);
     } else {
-      const dz = -s * hw * 1.16;
-      // G3851: the proposal's disc is a Cleveland's, ~1.3 x the rim's radius (7.6" on a 6" wheel), the caliper sized
-      // in metres between a floor and a ceiling; G3548's disc is 0.62 Rh (1.48 x the rim)
-      const dR = L ? bead * 1.28 : Rh * 0.62, dI = L ? dR * 0.36 : Rh * 0.22, dRing = L ? dR * 0.74 : Rh * 0.46;
-      revolve(bags.brake, off(ctr, ax, dz), ax,
-        [[dI, 0], [dR, 0], [dR, -s * 0.010],
-         [dI, -s * 0.010]], 30, true);
-      for (let k = 0; k < 16; k++) {
-        const an = 2 * Math.PI * k / 16;
-        revolve(bags.hub, at(dRing, dz + s * 0.001, an), ax,
-                [[q(Rh * 0.032, 0.0025, 0.005), 0], [q(Rh * 0.032, 0.0025, 0.005), -s * 0.012]], 8, true);
-      }
-      const up = [0, 1, 0];
-      const rad = nrm(sub(up, mul(ax, dot(up, ax))));
-      const cc = add(off(ctr, ax, dz), mul(rad, L ? dR * 0.84 : Rh * 0.52));
-      // G58.3/G148: the CALIPER does not turn with the wheel — it bolts to
-      // the leg. When the caller provides a `brakefix` bag (the cage join's
-      // per-wheel split routes it into the LEG unit), the caliper goes
-      // there and rides the axle without spinning; the bench and every
-      // other caller fall through to `brake` unchanged. The PIPE is brake
-      // plumbing too and must follow the caliper it feeds — in `dark` it
-      // either froze on the fuselage or spun with the wheel, depending on
-      // who owned that bag.
-      boxIn(bags.brakefix || bags.brake, cc, [q(Rh * 0.15, 0.016, 0.030), q(Rh * 0.24, 0.024, 0.045), q(Rh * 0.115, 0.012, 0.024)],
-            nrm(crs(rad, ax)), rad, ax);
-      taper(bags.brakefix || bags.dark, add(cc, mul(rad, q(Rh * 0.16, 0.018, 0.035))),
-            add(cc, add(mul(rad, q(Rh * 0.40, 0.045, 0.08)), mul(ax, -s * q(Rh * 0.10, 0.011, 0.02)))),
-            q(Rh * 0.022, 0.003, 0.005), q(Rh * 0.018, 0.0025, 0.004), 7);
+      // WS-241 (the user via A0, 7 Dec: "professional 3d models for the brake systems"): drawn from the real parts -
+      // Cleveland 30-9 / 30-18 class calipers on a machined rotor, a Goodyear / Matco class drum on its backing plate, the
+      // sailplane's drum in its hub; see brakeDraw below
+      brk = brakeDraw(bags, { ctr, ax, R, Rh, hw, hwHub, beadH, bead, wall, L, q, lever: !!(opt && opt.lever) }, BM);
     }
   }
   if (WT) { T.uvf = null; Hb.uvf = null; }   // (WHEEL-TEX: the mappers are this wheel's alone)
+  return brk;   // (WS-241: the brake's record - its line's port, for the layer's run up the leg; null without one)
+}
+// ---- WS-241: THE BRAKES AS BUILT -----------------------------------------------------------------------------------
+// The user via A0, 7 Dec 2026: "do not forget professional 3d models for the brake systems, most important". Each kind
+// is drawn from the real parts, sized off the wheel (its rim and its tyre), the small parts floored and ceilinged in
+// metres as the hub's are (q: the proposal's clamp):
+//   disc    a Cleveland 30-9 class: a machined steel rotor (1.28 x the rim's radius, ~6.4 mm) on the wheel's inboard
+//           half with its drive bolts; ONE caliper astride its rim aft of the axle - the cylinder housing inboard (its
+//           piston boss, the anchor ears under it), the back plate outboard (above the rim's flange), two through-bolts
+//           over the rotor's edge, two anchor bolts sliding in the torque plate's bushings; the torque plate on the axle
+//           flange at the leg's foot (its ring, four bolts, an arm to the caliper's ear); the bleeder on the housing's
+//           crown, the inlet's B-nut on its inboard face
+//   double  the same with TWO calipers either side of aft on one torque plate (the Beringer / Grove class: the bush
+//           builds), a thicker rotor, a crossover tube between the two inlets
+//   drum    a Goodyear / Matco class drum cast in the wheel's inboard half (three cooling fins, a turned mouth), the
+//           pressed backing plate over its mouth (a dish with a stiffening ring, a lip lapped over the drum's, four flange
+//           bolts, the anchor pin); a cable line works a CAM LEVER (its boss, the arm, the clevis), a hydraulic line a
+//           WHEEL CYLINDER (its housing, the inlet, the bleeder)
+//   sail    a Tost class drum hidden in the hub: a barrel inside the hub, a small plate, a cam lever on its cable (the
+//           airbrake handle's end of travel pulls it) - on the bicycle wheel (wheelCycle) the same on its hub
+// WHERE EACH PART RIDES: what turns rides the wheel unit (brake: the rotor; hub: a drum, cast in the wheel half; alloy:
+// the rotor's bolts); what is bolted to the leg rides the leg (brakefix: the cast parts; brakehw: the bolts, bleeder and
+// fittings; brakeline: the pigtail from the inlet). _cage_gear's proxy hands brakehw / brakeline the leg's own alloy and
+// dark bags (bags the leg already draws in: no new draw call); a caller that does not (the bench, GATE GEAR) gets them
+// in brakefix, or with no brakefix in alloy / dark, as before. The finishes are the gear table's (aeroskin AERO_HARD.gear:
+// brake the machined steel, brakefix and hub the sand cast); no livery reaches them (the gear's hardware, never painted).
+// Returns { kind, line, port, up, inb } - `port` the pigtail's top (0.78 R off the axle, inboard of the brake), where
+// the layer's line up the leg starts (_cage_gear brakeRun); null without a brake.
+const BRAKE_KINDS = [null, 'drum', 'disc', 'double', 'sail'];
+// THE ONE READING OF THE BRAKE ROWS: brkHold (the hold the build bought: 1 drum, 2 disc, 3 double, 4 sailplane), else
+// the drawn row whBrake (0 the disc, 1 the drum, 2 the car's drum); the control brkCtl (0 toe, 1 heel, 2 hand lever -
+// absent: a drum's heel, a disc's toe, the sailplane's handle: GEAR_PAGE.brakeCtlOf's rule) and the line brkLine (1 a
+// cable; absent hydraulic; the sailplane's is a cable). `on`: the mains are braked at all (s1Brake, absent = yes)
+function brakeModel(P) {
+  P = P || {};
+  const held = BRAKE_KINDS[Math.round(+P.brkHold || 0)] || null;
+  const w = Math.round(P.whBrake == null ? 0 : +P.whBrake);
+  const kind = held || (w === 2 ? 'car' : w === 1 ? 'drum' : 'disc');
+  const ctl = kind === 'sail' ? 2 : (P.brkCtl != null && isFinite(+P.brkCtl)) ? clamp(Math.round(+P.brkCtl), 0, 2)
+            : kind === 'drum' ? 1 : 0;
+  const line = kind === 'sail' ? 1 : Math.round(+P.brkLine || 0) === 1 ? 1 : 0;
+  const on = P.s1Brake == null || !!+P.s1Brake;          // (as the gear draws it: the cockpit never shows a brake the wheels lack)
+  return { kind, held: !!held, ctl, line, on };
+}
+// a CAST BLOCK in a frame: a rounded-rectangle section in X-Y (half sizes hx, hy, corner radius r) swept along Z (half
+// hz), its two ends bevelled by b - a casting's edges, never a box's (96 triangles)
+function block(bag, c, X, Y, Z, hx, hy, hz, r, b) {
+  r = Math.max(1e-4, Math.min(r, hx * 0.95, hy * 0.95)); b = Math.max(0, Math.min(b || 0, hz * 0.45, r * 0.8));
+  const sec = ins => { const o = [], ax = hx - r, ay = hy - r, rr = Math.max(1e-5, r - ins);
+    for (const [cx, cy, a0] of [[ax, ay, 0], [-ax, ay, Math.PI / 2], [-ax, -ay, Math.PI], [ax, -ay, -Math.PI / 2]])
+      for (let k = 0; k <= 2; k++) { const a = a0 + Math.PI / 4 * k; o.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]); }
+    return o; };
+  const P3 = (u, v, w) => [c[0] + X[0] * u + Y[0] * v + Z[0] * w, c[1] + X[1] * u + Y[1] * v + Z[1] * w,
+                           c[2] + X[2] * u + Y[2] * v + Z[2] * w];
+  const rings = [[-hz, b], [-hz + b, 0], [hz - b, 0], [hz, b]].map(([w, ins]) => sec(ins).map(([u, v]) => bag.v(P3(u, v, w))));
+  const flip = dot(crs(X, Y), Z) < 0, K = rings[0].length;
+  for (let i = 0; i < 3; i++) for (let k = 0; k < K; k++) {
+    const k2 = (k + 1) % K, a = rings[i][k], b2 = rings[i][k2], c2 = rings[i + 1][k2], d = rings[i + 1][k];
+    if (flip) bag.quad(d, c2, b2, a); else bag.quad(a, b2, c2, d);
+  }
+  const c0 = bag.v(P3(0, 0, -hz)), c1 = bag.v(P3(0, 0, hz));
+  for (let k = 0; k < K; k++) { const k2 = (k + 1) % K;
+    if (flip) { bag.tri(c0, rings[0][k], rings[0][k2]); bag.tri(c1, rings[3][k2], rings[3][k]); }
+    else { bag.tri(c0, rings[0][k2], rings[0][k]); bag.tri(c1, rings[3][k], rings[3][k2]); } }
+}
+// the small hardware: a hex head or nut (24 triangles); a pipe along a path - a hose, a cable, a rigid line (6 sides)
+const hexAt = (bag, p, dir, R, h) => revolve(bag, p, dir, [[R, 0], [R, h]], 6, true);
+const pipe = (bag, pts, r) => sweep(bag, pts, () => secRound(r, 6), true);
+// THE BRAKE'S OWN FRAME at a wheel: +ax outboard, `up` the world's up across the axle, `aft` the world's aft across it
+function brakeFrame(ctr, axis) {
+  const ax = nrm(axis);
+  const u0 = sub([0, 1, 0], mul(ax, ax[1]));
+  const up = len(u0) > 1e-6 ? nrm(u0) : nrm(crs(ax, [0, 0, 1]));
+  let aft = nrm(crs(up, ax)); if (aft[2] > 0) aft = mul(aft, -1);
+  const P3 = (r, h, th) => add(ctr, add(mul(ax, h), add(mul(aft, Math.cos(th) * r), mul(up, Math.sin(th) * r))));
+  const radOf = th => add(mul(aft, Math.cos(th)), mul(up, Math.sin(th)));
+  return { ax, inb: mul(ax, -1), up, aft, P3, radOf };
+}
+const BRAKE_TH = 20 * D2R;            // the caliper, the cam, the wheel cylinder: aft of the axle, a little above it
+// a CAM LEVER on a plate's inboard face at (r, h, th): its boss, the arm up toward the leg, the clevis - the port is the
+// clevis, where the cable takes hold
+function camLever(F, fix, hwb, r, h, th, Lv) {
+  const { ax, inb, up, aft, P3 } = F;
+  const b = P3(r, h, th);
+  revolve(fix, b, inb, [[0.0075, -0.001], [0.0075, 0.005], [0.0052, 0.0072], [0, 0.0072]], 12);
+  const e0 = add(b, mul(inb, 0.0085)), dir = nrm(add(up, mul(aft, 0.30))), e1 = add(e0, mul(dir, Lv));
+  sweep(fix, [e0, e1], t => { const w = 0.0062 - 0.0018 * t; return [[-0.0022, -w], [0.0022, -w], [0.0022, w], [-0.0022, w]]; }, true, ax);
+  const Tg = nrm(crs(ax, dir));
+  block(hwb, e1, Tg, dir, ax, 0.0045, 0.0055, 0.0042, 0.002, 0.0006);      // the clevis
+  revolve(hwb, add(e1, mul(ax, 0.0052)), inb, [[0.0018, 0], [0.0018, 0.0105]], 6, true);   // its pin
+  return add(e1, mul(inb, 0.0045));
+}
+function brakeDraw(bags, W, BM) {
+  const { ctr, ax: axis, R, Rh, hw, hwHub, beadH, bead, wall, L, q, lever } = W;
+  const F = brakeFrame(ctr, axis), { ax, inb, up, aft, P3, radOf } = F;
+  const spin = bags.brake, spinHw = bags.alloy;
+  const fix = bags.brakefix || bags.brake;
+  const hwb = bags.brakehw || bags.brakefix || bags.alloy;
+  const lineB = bags.brakeline || bags.brakefix || bags.dark;
+  const hubIn = R * 0.40 + 0.020;                       // every leg family's foot (legBeam ... legLever): the axle flange
+  const rAx = clamp(0.022 + 0.05 * R, 0.026, 0.034);    // just outside axleStub's flange (0.030)
+  const TH = BRAKE_TH;
+  let port = null, n = 0;
+  if (BM.kind === 'disc' || BM.kind === 'double') {
+    n = BM.kind === 'double' ? 2 : 1;
+    // THE ROTOR: G3851's size (a Cleveland's disc is ~1.3 x the rim's radius: 7.6" on a 6" wheel), 6.4 mm (a double's
+    // heavy disc 8.6 mm), its outboard face clear of the tyre's flank by the back plate and 2 mm
+    let dR = L ? bead * 1.28 : Rh * 0.62;
+    const tD = n > 1 ? q(Rh * 0.040, 0.0075, 0.0110) : q(Rh * 0.032, 0.0060, 0.0095);
+    const g = 0.0015, tp = q(Rh * 0.022, 0.0035, 0.0050), tb = q(Rh * 0.030, 0.0040, 0.0060);
+    const tT = q(Rh * 0.025, 0.004, 0.006), hT = -hubIn + tT / 2 + 0.001;
+    // the rotor's inboard face clear of the torque plate on the axle flange (3 mm): a tyre wider than the leg's foot
+    // (a tundra's) takes the rotor inside its width - then the rotor, its caliper's crown and back plate stay under the
+    // tyre's flank (the flank rises from the bead seat at least as fast as it widens: 4 mm clear)
+    const hCap = hubIn - tT - 0.003 - tD, hWant = Math.max(hw * 1.16, hw + g + tp + tb + 0.002);
+    const h0 = -Math.min(hWant, hCap), h1 = h0 - tD, ch = tD * 0.22;
+    if (hWant > hCap) { const over0 = q(Rh * 0.06, 0.008, 0.014), hB = -h0 - g - tp - tb;
+      dR = Math.max(bead * 1.16, Math.min(dR, bead + Math.max(0, hB - beadH) - 0.004 - over0)); }   // (1.16 x the bead: >= 1.10 x the seat as the tyre is drawn, ~1 mm over the bead; 1.13 gave 57.0 mm on a 51.x seat, a hair short)
+    // the bore clears the torque plate's ring on the axle flange by 3 mm (a small wheel's rotor sat on the ring)
+    const rRing = rAx + clamp(0.08 * R, 0.014, 0.024);
+    const dI = Math.max(L ? dR * 0.36 : Math.min(Rh * 0.22, dR * 0.40), rRing + 0.003);
+    revolve(spin, ctr, ax, [[dI, h0], [dR - ch, h0], [dR, h0 - ch], [dR, h1 + ch], [dR - ch, h1], [dI, h1], [dI, h0]], 40);
+    const rDb = dI + (dR - dI) * 0.16;
+    for (let k = 0; k < 6; k++)
+      hexAt(spinHw, P3(rDb, h1, TH + Math.PI * (2 * k + 1) / 6), inb, q(Rh * 0.022, 0.0035, 0.0055), q(Rh * 0.014, 0.0025, 0.0040));
+    // THE CALIPER (Cleveland 30-9: the housing ~60 x 50 x 30 mm on a 6.00-6)
+    const pad = q(Rh * 0.11, 0.014, 0.024), over = q(Rh * 0.06, 0.008, 0.014);
+    const r0 = dR - pad, r1 = dR + over, rc = (r0 + r1) / 2, rh = (r1 - r0) / 2;
+    const tw = q(Rh * 0.15, 0.016, 0.030), hd = q(Rh * 0.12, 0.014, 0.026);
+    const hA = h1 - g - tp, hC = hA - hd / 2;
+    const ra = r0 - 0.0075;
+    // the torque plate: its ring on the axle flange at the leg's foot, four bolts, an arm to each caliper's ear
+    revolve(fix, ctr, ax, [[rAx, hT + tT / 2], [rRing, hT + tT / 2], [rRing, hT - tT / 2], [rAx, hT - tT / 2], [rAx, hT + tT / 2]], 24);
+    for (let k = 0; k < 4; k++) hexAt(hwb, P3((rAx + rRing) / 2, hT - tT / 2, TH + Math.PI / 4 + k * Math.PI / 2), inb, 0.0042, 0.0035);
+    const ths = n > 1 ? [TH - 0.62, TH + 0.62] : [TH], ports = [];
+    for (const th of ths) {
+      const Rd = radOf(th), Tg = nrm(crs(ax, Rd)), wE = tw * 0.62 + 0.009;
+      sweep(fix, [P3(rAx + 0.004, hT, th), P3(ra + 0.004, hT, th)],
+            t => { const w = rRing * 0.75 + (wE - rRing * 0.75) * t; return [[-tT / 2, -w], [tT / 2, -w], [tT / 2, w], [-tT / 2, w]]; }, true, ax);
+      // the cylinder housing, its anchor ears under it, the piston's boss on its inboard face
+      block(fix, P3(rc, hC, th), Tg, Rd, ax, tw, rh, hd / 2, Math.min(tw, rh) * 0.45, 0.002);
+      block(fix, P3(ra + 0.002, hC, th), Tg, Rd, ax, tw * 0.62 + 0.0075, 0.0075, hd / 2 - 0.0015, 0.0045, 0.0012);
+      const pr = Math.min(tw, pad * 0.5) * 0.80;
+      revolve(fix, P3(r0 + pad * 0.5, hA - hd, th), inb, [[pr, -0.001], [pr, 0.004], [pr * 0.86, 0.0058], [0, 0.0058]], 16);
+      // the back plate outboard of the rotor, above the rim's flange
+      const rB0 = Math.max(r0, bead * 1.22 + 0.002), rBh = Math.max(0.004, (r1 - rB0) / 2), hB = h0 + g + tp + tb / 2;
+      block(fix, P3(rB0 + rBh, hB, th), Tg, Rd, ax, tw * 0.86, rBh, tb / 2, Math.min(tw, rBh) * 0.5, 0.0008);
+      for (const sd of [-1, 1]) {
+        const o = mul(Tg, sd * tw * 0.62);
+        // the anchor bolts: threaded into the ears, sliding in the torque plate's bushings, their nuts inboard
+        const a = add(P3(ra, hA - 0.004, th), o), e = add(P3(ra, Math.min(hT - tT / 2, hA - hd) - 0.007, th), o);
+        pipe(hwb, [a, e], 0.0028);
+        hexAt(hwb, add(e, mul(ax, 0.0045)), inb, 0.0048, 0.004);
+        revolve(fix, add(P3(ra, hT + tT / 2 + 0.0015, th), o), inb, [[0.0058, 0], [0.0058, tT + 0.003]], 10, true);
+        // the through-bolts over the rotor's rim, back plate to housing, a nut inboard
+        const rTb = dR + over * 0.5;
+        pipe(hwb, [add(P3(rTb, hB + tb / 2 + 0.0015, th), o), add(P3(rTb, hA - hd - 0.0015, th), o)], 0.0024);
+        hexAt(hwb, add(P3(rTb, hA - hd, th), o), inb, 0.0042, 0.0035);
+      }
+      // the bleeder on the housing's crown, inboard; the inlet's B-nut on its inboard face
+      const bd = nrm(add(Rd, mul(inb, 0.55))), b0 = add(P3(r1 - 0.001, hC - hd * 0.2, th), mul(Tg, tw * 0.45));
+      hexAt(hwb, b0, bd, 0.0036, 0.003);
+      taper(hwb, add(b0, mul(bd, 0.003)), add(b0, mul(bd, 0.011)), 0.0021, 0.0015, 6);
+      const ip = add(P3(rc + rh * 0.30, hA - hd, th), mul(Tg, -tw * 0.42));
+      hexAt(hwb, add(ip, mul(ax, 0.001)), inb, 0.0055, 0.0065);
+      ports.push(add(ip, mul(inb, 0.0055)));
+    }
+    if (n > 1) {                                           // the crossover tube between the two inlets
+      const [a, b] = ports, m = add(mul(add(a, b), 0.5), mul(inb, 0.014));
+      pipe(lineB, bez(a, m, b, 8), 0.0022);
+    }
+    port = ports[ports.length - 1];
+  } else if (BM.kind === 'drum') {
+    n = 1;
+    // THE DRUM: cast in the wheel's inboard half (the hub bag: the wheel's own casting), inside the rim's well and out
+    // past its lip, three cooling fins, a turned mouth
+    const wellR = Rh * 0.335 - wall;
+    const dRi = Math.max(0.022, Math.min(wellR - 0.004, bead * 0.86));            // in the rim's well
+    const dRd = Math.max(dRi, bead * 0.86);                                       // past the wheel's face: its size
+    const tk = clamp(0.06 * dRd, 0.003, 0.006), fin = clamp(0.05 * dRd, 0.003, 0.0055), ft = 0.0018;
+    const hF = -beadH * 1.02, extW = q(Rh * 0.09, 0.012, 0.024);
+    const ext = Math.max(0.006, Math.min(extW, hubIn - beadH * 1.16 - 0.006));    // (its plate's dish must reach the flange)
+    const hIn = -beadH * 0.35, hOut = -(beadH * 1.16 + ext), lip = clamp(0.08 * dRd, 0.004, 0.008);
+    const prof = [[dRi - tk, hIn], [dRi, hIn], [dRi, hF + 0.002], [dRd, hF - 0.001]];
+    const f0 = hF - 0.003, f1 = hOut + lip + 0.003, nF = Math.max(0, Math.min(3, Math.floor((f0 - f1) / (2 * ft + 0.003))));
+    for (let k = 0; k < nF; k++) { const hm = f0 + (f1 - f0) * (k + 0.5) / nF; prof.push([dRd, hm + ft], [dRd + fin, hm], [dRd, hm - ft]); }
+    prof.push([dRd, hOut + lip], [dRd + fin * 0.9, hOut + lip * 0.7], [dRd + fin * 0.9, hOut], [dRd - tk, hOut], [dRd - tk, hF - 0.001],
+              [dRi - tk, hF + 0.002], [dRi - tk, hIn]);
+    revolve(bags.hub, ctr, ax, prof, 28);
+    // THE BACKING PLATE: a pressed dish from the axle flange out over the drum's mouth, a stiffening ring, its edge
+    // lapped over the drum's lip (the labyrinth that keeps the mud out)
+    const hp = hOut - 0.0015, dish = clamp(hubIn - 0.0005 + hp, 0.004, 0.035), tpl = 0.0025, rE = dRd + fin * 0.9 + 0.0025;
+    const ob = [[rAx, hp - dish], [rAx + 0.45 * (dRd - rAx), hp - dish * 0.92], [rAx + 0.66 * (dRd - rAx), hp - dish * 0.40],
+                [dRd * 0.96, hp - dish * 0.22], [rE, hp - 0.001], [rE, hp + 0.004]];
+    const ib = ob.map(([r, h], i) => i >= 4 ? [r - tpl, i === 5 ? hp + 0.004 : h + tpl] : [r, h + tpl]).reverse();
+    revolve(fix, ctr, ax, ob.concat(ib, [ob[0]]), 24);
+    const faceAt = r => { for (let i = 0; i < 4; i++) if (r <= ob[i + 1][0]) { const t = (r - ob[i][0]) / Math.max(1e-6, ob[i + 1][0] - ob[i][0]); return ob[i][1] + (ob[i + 1][1] - ob[i][1]) * t; } return hp; };
+    for (let k = 0; k < 4; k++) hexAt(hwb, P3(rAx + 0.008, hp - dish, TH + Math.PI / 4 + k * Math.PI / 2), inb, 0.0042, 0.0035);
+    // the anchor pin, opposite the actuator: a boss and its nut
+    const rP = rAx + 0.62 * (dRd - rAx), hPn = faceAt(rP);
+    revolve(fix, P3(rP, hPn + 0.001, TH + Math.PI), inb, [[0.0085, 0], [0.0085, 0.004]], 12, true);
+    hexAt(hwb, P3(rP, hPn - 0.003, TH + Math.PI), inb, 0.0062, 0.0045);
+    const rA = rAx + 0.70 * (dRd - rAx), hAc = faceAt(rA);
+    if (BM.line) port = camLever(F, fix, hwb, rA, hAc, TH, clamp(0.55 * dRd, 0.035, 0.07));
+    else {
+      // THE WHEEL CYLINDER: its housing through the plate, laid along the plate's tangent, the inlet and the bleeder
+      const hx = clamp(0.22 * dRd, 0.009, 0.020), hy = clamp(0.12 * dRd, 0.005, 0.0085);
+      const rW = Math.min(rA, Math.sqrt(Math.max(0, (rE - 0.003) ** 2 - hx * hx)) - hy);   // (inside the plate's rim)
+      const Rd = radOf(TH), Tg = nrm(crs(ax, Rd)), c = add(P3(rW, faceAt(rW) - 0.005, TH), mul(inb, 0.001));
+      block(fix, c, Tg, Rd, ax, hx, hy, 0.0065, Math.min(0.004, hy * 0.6), 0.001);
+      const ip = add(c, mul(inb, 0.0065));
+      hexAt(hwb, ip, inb, 0.0052, 0.006);
+      const b0 = add(c, add(mul(Rd, hy), mul(Tg, hx * 0.6))), bd = nrm(add(mul(Rd, 0.3), inb));
+      hexAt(hwb, b0, bd, 0.0034, 0.003);
+      taper(hwb, add(b0, mul(bd, 0.003)), add(b0, mul(bd, 0.010)), 0.0020, 0.0014, 6);
+      port = add(ip, mul(inb, 0.006));
+    }
+  } else if (BM.kind === 'sail') {
+    n = 1;
+    port = hubDrum(bags, F, { rS: Math.max(0.02, Rh * 0.22), rIn: Rh * 0.16, hb0: -hwHub * 0.50, hb1: -hwHub * 0.96, rAx: Math.max(0.010, Rh * 0.10) }, BM, hwb, hwb);   // (as the bicycle wheel's: no new draw)
+  }
+  if (!port) return null;
+  return { kind: BM.kind, line: BM.line, n, ...brakePigtail(lineB, F, ctr, R, port, BM.line ? 0.0032 : 0.0028, hw * 1.10 + 0.004, lever) };
+}
+// THE SAILPLANE'S DRUM, hidden in the hub (Tost class): a barrel round the hub's inboard end (the hub's casting: hub), a
+// small backing plate over it (brakefix), the cam lever on it (the cable's port)
+function hubDrum(bags, F, D, BM, hwb, fix) {
+  const { ax, inb, P3 } = F;
+  const { rS, rIn, hb0, hb1, rAx } = D;
+  revolve(bags.hub, P3(0, 0, 0), ax, [[rIn, hb0], [rS, hb0 - 0.003], [rS, hb1], [rIn, hb1], [rIn, hb0]], 24);
+  const hp = hb1 - 0.0015;
+  revolve(fix, P3(0, 0, 0), ax, [[rAx, hp - 0.004], [rS + 0.002, hp - 0.0025], [rS + 0.002, hp + 0.003], [rS - 0.001, hp + 0.003],
+                                 [rS - 0.001, hp + 0.0005], [rAx, hp - 0.0015], [rAx, hp - 0.004]], 20);
+  return camLever(F, fix, hwb, Math.max(rAx + 0.006, rS * 0.70), hp - 0.0035, BRAKE_TH, clamp(1.4 * rS, 0.03, 0.05));
+}
+// THE PIGTAIL: from the port inboard a little, then up to 0.78 R off the axle, where the layer's line up the leg takes
+// over (a hose on a hydraulic brake, the cable's sheath on a mechanical one)
+// (clr: the tyre's inboard face off the wheel's centre plane - the line steps inboard past it before it climbs; a
+// wide tundra tyre over a narrow hub had the sailplane drum's cable rising through the tyre)
+// (flat: a trailing arm's wheel - no climb: the layer runs the hose along the arm to its pivot; standing 0.78 R over the
+// axle, it rode the arm up into the leg's boot at full stroke)
+function brakePigtail(lineB, F, ctr, R, port, rl, clr, flat) {
+  const { ax, inb, up } = F;
+  const v = sub(port, ctr), rv = sub(v, mul(ax, dot(v, ax))), sIn = Math.max(0.012, clr != null ? dot(v, ax) + clr : 0);
+  const want = 0.78 * R, a = dot(rv, up), k = flat ? 0.012 : Math.max(0.03, -a + Math.sqrt(Math.max(0, a * a - dot(rv, rv) + want * want)));
+  const p1 = add(port, mul(inb, sIn)), p2 = add(p1, mul(up, k));
+  pipe(lineB, resample(bez(port, add(p1, mul(up, k * 0.12)), p2, 10), 7), rl);
+  return { port: p2, up, inb, aft: F.aft, rl };
 }
 // ---- THE SPAT -------------------------------------------------------------
 // A wheel fairing is a STREAMLINED BODY, and the shape is the whole point
@@ -1723,7 +1956,11 @@ function legBeam(bags, AF, P, st, sgn) {
   const axis = [sgn, 0, 0];
   if (!cen) axleStub(bags, axleIn, axis, hubIn);
   // G58.7: `root` is the AIRFRAME anchor — the join pins the leg there
-  return { axle, axis, root: F.p, travel: nrm([aS * 0.32, 1, 0]) };
+  // WS-241: THE BRAKE LINE'S PLACE on a spring leg - along the blade's trailing edge (its half-width at each station and
+  // 7 mm), root -> foot; the gear layer runs the brake's line up it (brakeRun)
+  const aftF = F.fore[2] > 0 ? mul(F.fore, -1) : F.fore;
+  const linePath = cen ? null : path.map((p, i) => off(p, aftF, (w0 + (w1 - w0) * i / (path.length - 1)) / 2 + 0.007));
+  return { axle, axis, root: F.p, travel: nrm([aS * 0.32, 1, 0]), linePath };
 }
 
 // (b) SWINGING LINK — the axle rides an arm that rotates about a pivot on
@@ -3780,5 +4017,6 @@ window.GEAR_GEN = { MAT, TYRE, tyreTorus, TYRE_LOOK, tyreLook, tyreLugs, gearMat
                     padOn, exactAirframe, padArc, PAD_ARC,
                     wheel, spat, fitFrame, memberFrame, pivotOn, padFlat,
                     fitPad, towRelease, legBeam, legLink, legOleo, castorUnit, inlineFork, steerRun, pc6Scissor, pc6CompMax, pc6PistonRun, PC6_RAKE,
-                    legTailwheel, legTipWheel, legLever, leverRowsOf, Bag };
+                    legTailwheel, legTipWheel, legLever, leverRowsOf, Bag,
+                    brakeModel, brakeFrame, brakeDraw, BRAKE_KINDS, castBlock: block };   // (WS-241: the brakes as built)
 })();

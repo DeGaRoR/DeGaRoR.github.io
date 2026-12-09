@@ -134,9 +134,10 @@
     g.name = 'fleetStand';
     c.scene.add(g);
     for (const p of P.stand) {
-      let y = c.world.terrainH(p.x, p.z);
-      if (typeof c.world.waterH === 'function') { const w = c.world.waterH(p.x, p.z); if (Number.isFinite(w) && w > y) y = w; }
-      const h = W.PARKED.place(c.THREE, p.key, p.x, y, p.z, p.ry);
+      let y = c.world.terrainH(p.x, p.z), wet = false;
+      if (typeof c.world.waterH === 'function') { const w = c.world.waterH(p.x, p.z); if (Number.isFinite(w) && w > y) { y = w; wet = true; } }
+      // MAPREDS-PARKED (the user 6 Dec): on land it seats on its own wheels (parked.js seatGrp); on the water, level as before
+      const h = W.PARKED.place(c.THREE, p.key, p.x, y, p.z, p.ry, wet ? null : { ground: (x, z) => c.world.terrainH(x, z) });
       h.userData.fleetSlot = p.slot;
       g.add(h);
       ST.holders.push(h);

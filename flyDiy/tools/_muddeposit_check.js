@@ -128,7 +128,10 @@ const scen = (name, spec, S, o) => MR.run(spec, Object.assign({ seed: 7, S, scen
 // 0.07 m2) and a few drawn clods decide them, so one seed is a coin - over 8 seeds the Cub's fin front read 0.03-0.46 on the
 // same law, and master's 6 extra triangles (L40d) reshuffled seed 7's throw and flipped three rows. The mean over SEEDS
 // is the claim; the cover of one run is a sample of it.
-const SEEDS = [1, 2, 3, 4, 5, 6];
+// 24 SEEDS (REDS 9 Dec, A0's yes): the fin front reads bimodal per seed (0.03-0.08 or 0.24-0.51), so 6 seeds' standard error
+// (~0.07) was the size of the 0.1 limit; over 24 h102 reads 0.175 and h103 0.111 - WS-241's brake parts on the leg are real
+// targets and take a third of the fin's mud (real, owned by WS-241, no action). The limits are unchanged.
+const SEEDS = Array.from({ length: 24 }, (_, i) => i + 1);
 function seedMean(name, spec, S, keys, o) {
   const acc = {}; keys.forEach(k => acc[k] = 0);
   for (const seed of SEEDS) { const F = pb(MR.run(spec, Object.assign({ seed, S, scen: name }, o || {}))); keys.forEach(k => acc[k] += F(k).mud / SEEDS.length); }

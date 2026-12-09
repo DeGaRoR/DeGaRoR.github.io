@@ -3184,6 +3184,19 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
   // THE ROADS (stage 3): a road's nodes sit on the ground AFTER the runways graded it
   const T1r = (lx, lz) => { const w = F.toWorld(lx, lz); let h = world.terrainH(w[0], w[1]); for (const M of mods) h = M.apply(lx, lz, h); return h; };
   const JH = new Map();   // (G2950) a junction's height: the first road graded through it sets it
+  // (MAPREDS-jd49x, the user 8 Dec: "a clean crossing straight across, at grade, flush with the paving") a CROSSING - two
+  // roads that both pass THROUGH one junction - is held at the junction's height across the WHOLE flat bed of the road it
+  // crosses (half its graded width), not 7 m: a 5.6 m lane over HOME's 24 m east taxiway held 7 m and eased its own grade
+  // back in over the taxiway's last 5 m, lifting the paving 14-38 cm. A spur's end and every junction whose crossed road's
+  // bed and band reach under 7 m from its centre keep the 7 m, to the bit. The hold also spans the crossed road's declared band (8 Dec, probe m4: the
+  // taxiway's 3 m worn band rose 5-11 cm under r39's ease when the hold stopped at the bed's edge).
+  const JX = new Map();   // junction id -> [{ r, half }] for each graded road passing THROUGH it
+  for (const r of roads) {
+    if (r.graded === false || !Array.isArray(r.nodes)) continue;
+    const W = r.wp || r.pts;
+    for (let i = 1; i + 1 < W.length && i < r.nodes.length; i++) { const jid = r.nodes[i]; if (!jid) continue; if (!JX.has(jid)) JX.set(jid, []); JX.get(jid).push({ r, half: roadGradeW(r, 0).width / 2 + (+r.band > 0 ? +r.band : 0) }); }   // its flat bed AND its declared band: the worn edge is paving too
+  }
+  const holdAt = (jid, r, isEnd) => { let h = 7; if (!isEnd) for (const q of JX.get(jid) || []) if (q.r !== r) h = Math.max(h, q.half); return h; };
   for (const r of roads) {
     if (r.graded === false) continue;
     // THE ROAD FOLLOWS THE GROUND (v6): its grade is read every 6 m along the traced line, not only at
@@ -3264,11 +3277,11 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
         //  moved, 0.2-3.7 m (the island gates' triage, 12 Nov); a junction a car takes as it is keeps the 7 m to the bit)
         // (a stretched ease is an EVEN ramp - linear, its slope the height over the length - and never longer than the road
         //  leaves it: to the far end's own 7 m level approach)
-        const sEnd = s[s.length - 1];
-        const easeOf = sg => { const far = sj + sg * 14; if (far < 0 || far > sEnd) return 7; const dh = Math.abs(hAt(far) - H); if (1.5 * dh / 7 <= 0.30) return 7;
-          const room = (sg > 0 ? sEnd - sj : sj) - 14; return Math.max(7, Math.min(80, room, dh / gJ)); };
+        const sEnd = s[s.length - 1], HD = holdAt(jid, r, isEnd);   // the hold: 7 m, or a crossed road's flat bed
+        const easeOf = sg => { const far = sj + sg * (HD + 7); if (far < 0 || far > sEnd) return 7; const dh = Math.abs(hAt(far) - H); if (1.5 * dh / 7 <= 0.30) return 7;
+          const room = (sg > 0 ? sEnd - sj : sj) - (HD + 7); return Math.max(7, Math.min(80, room, dh / gJ)); };
         const eN = easeOf(-1), eP = easeOf(1);
-        for (let k = 0; k < dense.length; k++) { const dd = s[k] - sj, d = Math.abs(dd), E = dd < 0 ? eN : eP; if (d >= 7 + E) continue; const u = d <= 7 ? 0 : (d - 7) / E, w = E > 7 ? u : u * u * (3 - 2 * u); hs[k] = H + (hs[k] - H) * w; }
+        for (let k = 0; k < dense.length; k++) { const dd = s[k] - sj, d = Math.abs(dd), E = dd < 0 ? eN : eP; if (d >= HD + E) continue; const u = d <= HD ? 0 : (d - HD) / E, w = E > 7 ? u : u * u * (3 - 2 * u); hs[k] = H + (hs[k] - H) * w; }
       }
       jAt.s = s;
     }
@@ -5125,7 +5138,7 @@ function rockScatter(base, n, r, keys, opt) {
   for (let i = 0; i < N; i++) {
     const a = rnd() * Math.PI * 2, d = R * Math.sqrt(rnd()), k = keys && keys.length ? keys[Math.floor(rnd() * keys.length)] : base.key;
     const sz = +((+base.size || 1) * (0.6 + 0.7 * rnd())).toFixed(3), yaw = +(rnd() * Math.PI * 2).toFixed(4);
-    const e = { kind: 'tree', key: k, x: +(base.x + Math.cos(a) * d).toFixed(2), z: +(base.z + Math.sin(a) * d).toFixed(2), size: sz, yaw };
+    const e = { kind: 'tree', key: k, x: +(base.x + CORE_MATH.cos(a) * d).toFixed(2), z: +(base.z + CORE_MATH.sin(a) * d).toFixed(2), size: sz, yaw };
     if (+base.sink > 0) e.sink = +base.sink;
     if (lean) e.tilt = [+((rnd() - 0.5) * 0.3).toFixed(4), +((rnd() - 0.5) * 0.3).toFixed(4)];
     out.push(e);

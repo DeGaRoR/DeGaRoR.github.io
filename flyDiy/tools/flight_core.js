@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 8932d07279563090
+// body-sha256: 377839c2a2a21400
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -13366,6 +13366,19 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
   // THE ROADS (stage 3): a road's nodes sit on the ground AFTER the runways graded it
   const T1r = (lx, lz) => { const w = F.toWorld(lx, lz); let h = world.terrainH(w[0], w[1]); for (const M of mods) h = M.apply(lx, lz, h); return h; };
   const JH = new Map();   // (G2950) a junction's height: the first road graded through it sets it
+  // (MAPREDS-jd49x, the user 8 Dec: "a clean crossing straight across, at grade, flush with the paving") a CROSSING - two
+  // roads that both pass THROUGH one junction - is held at the junction's height across the WHOLE flat bed of the road it
+  // crosses (half its graded width), not 7 m: a 5.6 m lane over HOME's 24 m east taxiway held 7 m and eased its own grade
+  // back in over the taxiway's last 5 m, lifting the paving 14-38 cm. A spur's end and every junction whose crossed road's
+  // bed and band reach under 7 m from its centre keep the 7 m, to the bit. The hold also spans the crossed road's declared band (8 Dec, probe m4: the
+  // taxiway's 3 m worn band rose 5-11 cm under r39's ease when the hold stopped at the bed's edge).
+  const JX = new Map();   // junction id -> [{ r, half }] for each graded road passing THROUGH it
+  for (const r of roads) {
+    if (r.graded === false || !Array.isArray(r.nodes)) continue;
+    const W = r.wp || r.pts;
+    for (let i = 1; i + 1 < W.length && i < r.nodes.length; i++) { const jid = r.nodes[i]; if (!jid) continue; if (!JX.has(jid)) JX.set(jid, []); JX.get(jid).push({ r, half: roadGradeW(r, 0).width / 2 + (+r.band > 0 ? +r.band : 0) }); }   // its flat bed AND its declared band: the worn edge is paving too
+  }
+  const holdAt = (jid, r, isEnd) => { let h = 7; if (!isEnd) for (const q of JX.get(jid) || []) if (q.r !== r) h = Math.max(h, q.half); return h; };
   for (const r of roads) {
     if (r.graded === false) continue;
     // THE ROAD FOLLOWS THE GROUND (v6): its grade is read every 6 m along the traced line, not only at
@@ -13446,11 +13459,11 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
         //  moved, 0.2-3.7 m (the island gates' triage, 12 Nov); a junction a car takes as it is keeps the 7 m to the bit)
         // (a stretched ease is an EVEN ramp - linear, its slope the height over the length - and never longer than the road
         //  leaves it: to the far end's own 7 m level approach)
-        const sEnd = s[s.length - 1];
-        const easeOf = sg => { const far = sj + sg * 14; if (far < 0 || far > sEnd) return 7; const dh = Math.abs(hAt(far) - H); if (1.5 * dh / 7 <= 0.30) return 7;
-          const room = (sg > 0 ? sEnd - sj : sj) - 14; return Math.max(7, Math.min(80, room, dh / gJ)); };
+        const sEnd = s[s.length - 1], HD = holdAt(jid, r, isEnd);   // the hold: 7 m, or a crossed road's flat bed
+        const easeOf = sg => { const far = sj + sg * (HD + 7); if (far < 0 || far > sEnd) return 7; const dh = Math.abs(hAt(far) - H); if (1.5 * dh / 7 <= 0.30) return 7;
+          const room = (sg > 0 ? sEnd - sj : sj) - (HD + 7); return Math.max(7, Math.min(80, room, dh / gJ)); };
         const eN = easeOf(-1), eP = easeOf(1);
-        for (let k = 0; k < dense.length; k++) { const dd = s[k] - sj, d = Math.abs(dd), E = dd < 0 ? eN : eP; if (d >= 7 + E) continue; const u = d <= 7 ? 0 : (d - 7) / E, w = E > 7 ? u : u * u * (3 - 2 * u); hs[k] = H + (hs[k] - H) * w; }
+        for (let k = 0; k < dense.length; k++) { const dd = s[k] - sj, d = Math.abs(dd), E = dd < 0 ? eN : eP; if (d >= HD + E) continue; const u = d <= HD ? 0 : (d - HD) / E, w = E > 7 ? u : u * u * (3 - 2 * u); hs[k] = H + (hs[k] - H) * w; }
       }
       jAt.s = s;
     }
@@ -15307,7 +15320,7 @@ function rockScatter(base, n, r, keys, opt) {
   for (let i = 0; i < N; i++) {
     const a = rnd() * Math.PI * 2, d = R * Math.sqrt(rnd()), k = keys && keys.length ? keys[Math.floor(rnd() * keys.length)] : base.key;
     const sz = +((+base.size || 1) * (0.6 + 0.7 * rnd())).toFixed(3), yaw = +(rnd() * Math.PI * 2).toFixed(4);
-    const e = { kind: 'tree', key: k, x: +(base.x + Math.cos(a) * d).toFixed(2), z: +(base.z + Math.sin(a) * d).toFixed(2), size: sz, yaw };
+    const e = { kind: 'tree', key: k, x: +(base.x + CORE_MATH.cos(a) * d).toFixed(2), z: +(base.z + CORE_MATH.sin(a) * d).toFixed(2), size: sz, yaw };
     if (+base.sink > 0) e.sink = +base.sink;
     if (lean) e.tilt = [+((rnd() - 0.5) * 0.3).toFixed(4), +((rnd() - 0.5) * 0.3).toFixed(4)];
     out.push(e);
@@ -16490,12 +16503,10 @@ const OBSTACLES = (() => {
   }
   const inBox = (b, x, y, z) => x >= b[0] && x <= b[3] && y >= b[1] && y <= b[4] && z >= b[2] && z <= b[5];
   // list: [{ tag, pts: [[x, y, z], ...] }] in the object's frame -> the shape (null when no piece stands)
-  // (WS-190: a piece may bring its own faces, q.planes [nx, ny, nz, d, ...] - a marine prism or ball, _marine_gen.js
-  //  hitPrism / hitBall - and then no hull is run; its points still give its box)
   function pieces(list) {
     const out = [];
     for (const q of list) {
-      const planes = q.planes && q.planes.length >= 16 ? Float64Array.from(q.planes) : hull(q.pts); if (!planes) continue;
+      const planes = hull(q.pts); if (!planes) continue;
       const bb = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity];
       for (const p of q.pts) for (let a = 0; a < 3; a++) { if (p[a] < bb[a]) bb[a] = p[a]; if (p[a] > bb[a + 3]) bb[a + 3] = p[a]; }
       out.push({ tag: q.tag, planes, bb });
@@ -17046,7 +17057,7 @@ const TREE_HITS = (() => {
     const t = Array.isArray(tilt) ? Math.max(Math.abs(+tilt[0] || 0), Math.abs(+tilt[1] || 0)) : 0;
     if (!(t > 0) || !bb || !out.length) return out;
     s = s || 1;
-    const lift = 0.5 * Math.max((bb[3] - bb[0]) * s, (bb[5] - bb[2]) * s) * Math.sin(Math.min(t, Math.PI / 2));
+    const lift = 0.5 * Math.max((bb[3] - bb[0]) * s, (bb[5] - bb[2]) * s) * CORE_MATH.sin(Math.min(t, Math.PI / 2));
     for (const q of out) q[4] += lift;
     return out;
   }
@@ -17864,6 +17875,7 @@ function makeSim(def, world) {
   const nb = beams.length;
   const DMG = { yields: 0, breaks: 0, work: 0, broken: [], firstBreak: null, firstYield: null,
                 crashed: false, reason: null, at: null, dented: false, propStrike: false, propAt: null, rest: null, restFrom: null, fall: false,
+                sinking: false, sunk: null, wreckAt: null, deep: null, deepCg: null, deepAt: null,   // WS-174 (dmgOver)
                 gPeak: 0, setMax: 0, orphans: [], members: 0, dents: 0, primary: 0, firstPrimary: null, holed: 0, wires: 0,
                 // DMG-D1a: the groups broken (in order, G1815), the kink floors (G1813), the spruce cracks and their log
                 // [member, stage, t] (G1814), the frames armed (the census GATE DMGMEMBERS reads parked)
@@ -18789,6 +18801,7 @@ function makeSim(def, world) {
     DMG.yields = 0; DMG.breaks = 0; DMG.work = 0; DMG.broken.length = 0; DMG.firstBreak = null; DMG.firstYield = null;
     DMG.crashed = false; DMG.over = false; DMG.reason = null; DMG.at = null; DMG.dented = false; DMG.propStrike = false; DMG.propAt = null; DMG.noseAt = null;
     DMG.rest = null; DMG.restFrom = null; DMG.fall = false;
+    DMG.sinking = false; DMG.sunk = null; DMG.wreckAt = null; DMG.deep = null; DMG.deepCg = null; DMG.deepAt = null;   // WS-174
     DMG.gPeak = 0; DMG.setMax = 0; DMG.orphans.length = 0; DMG.members = 0; DMG.dents = 0; DMG.primary = 0; DMG.firstPrimary = null; DMG.holed = 0; DMG.wires = 0; gF = 0; cIx = cIy = cIz = 0;
     for (const b of beams) b.yielded = false;
     DMG.wB.fill(0);   // G1802
@@ -19261,6 +19274,7 @@ function makeSim(def, world) {
   // Under all three a set is a DENT (DMG.dented): the aeroplane taxies on, bent. A prop strike stops its engine and is
   // not a crash on its own (a nose-over on the ground is a crash only if it breaks something).
   const CRASH_G = 9, CRASH_J = 1500;
+  const DMG_SUNK = 0.5;   // m: WS-174, the wreck's highest node this far under the surface is out of sight (wreck_debris.js SUNK)
   // G3505 (DC3-BUILD, 2026-10-23): ...AND ON A HEAVY AEROPLANE THE WORK IS IN PROPORTION. 1.5 kJ is a light aeroplane's
   // crushed nose (11 t at 0.5 m/s carries 1.4 kJ): above CRASH_J_KG of mass the threshold grows with it. Every aeroplane
   // at or under 3 t (the whole fleet): 1500, the same comparison. Set once the mass is summed (below)
@@ -19311,6 +19325,34 @@ function makeSim(def, world) {
     DMG.fall = vd > 3;
     if (v2 > 0.09) { DMG.restFrom = null; DMG.rest = null; }
     else { if (DMG.restFrom === null) DMG.restFrom = simT; if (DMG.rest === null && simT - DMG.restFrom >= 0.5) DMG.rest = simT; }
+    // WS-174 THE WRECK SINKS (the user, 6 Dec: a crashed aeroplane in the water sinks until it is out of sight): the crash
+    // over, the wet body lets its air go (32_hydro.js WB_WRECK_TAU). DMG.sinking while it goes down; DMG.sunk the time its
+    // highest node is DMG_SUNK under the surface - out of sight, the debris' own rule (wreck_debris.js SUNK): the page
+    // hides it there and its watch ends the flight. It is SINKING while it still goes down: its depth (the highest node
+    // under the surface) has made a new mark, 2 cm past the last, within four flooding times - a slow wreck sinking at a few
+    // cm/s is still sinking; one on the bed short of out of sight (a shallow lake), or held at the surface, no longer is
+    // four flooding times after its last mark: it lies there. A wreck on land, or a flight with no crash,
+    // never reaches this: the base's bits.
+    if (DMG.over && WB && world && typeof world.waterH === 'function') {
+      if (!WB.wreck) { WB.wreck = true; DMG.wreckAt = simT; DMG.deepAt = simT; }
+      if (DMG.sunk === null) {
+        let top = -Infinity, cx = 0, cy = 0, cz = 0;
+        for (let i = 0; i < n; i++) { if (p[i*3+1] > top) top = p[i*3+1]; cx += p[i*3] * m[i]; cy += p[i*3+1] * m[i]; cz += p[i*3+2] * m[i]; }
+        const hw = world.waterH(cx / totalM, cz / totalM, simT);
+        if (hw > -1e8) {
+          const d = hw - top;
+          if (DMG.deep === null) DMG.deep = d;
+          else if (d > DMG.deep + 0.02) { DMG.deep = d; DMG.deepAt = simT; }
+          // ...AND ITS MASS'S: a wreck goes down one end first - the user's Cub held its tail up at 2.9 m for 22 s while its
+          // CG went down a metre (8 Dec, the WATERDAMP trace) - so a new mark of the CG's depth is going down too
+          const dc = hw - cy / totalM;
+          if (DMG.deepCg === null) DMG.deepCg = dc;
+          else if (dc > DMG.deepCg + 0.02) { DMG.deepCg = dc; DMG.deepAt = simT; }
+          if (d > DMG_SUNK) DMG.sunk = simT;
+        }
+      }
+      DMG.sinking = DMG.sunk === null && !!WB.wet && simT - DMG.deepAt <= 4 * HYDRO.WB_WRECK_TAU;
+    }
   }
   const _treeScratch = [], _obstScratch = [], _obstRecs = [], _pen = [0, 0, 0];
   // WS-193: the way each node was last pushed out of an obstacle (0 free, 1 up, 2 down, 3 sideways)
@@ -21463,7 +21505,7 @@ function makeSim(def, world) {
         if (fwd && V > TW_SCOTT.vSlide) b = Math.min(b, S.Mf / Math.max(1e-6, cN * S.N * S.trail));
         const g = S.ang[q], e = g < a - b ? a - b - g : g > a + b ? a + b - g : 0;
         if (e !== 0) {
-          const r = V * dt / S.trail * Math.sin(Math.min(Math.abs(e), Math.PI / 2));
+          const r = V * dt / S.trail * CORE_MATH.sin(Math.min(Math.abs(e), Math.PI / 2));
           S.ang[q] = Math.abs(e) <= r ? g + e : g + (e > 0 ? r : -r);
         }
       }
@@ -25332,6 +25374,13 @@ const WB_WING = { fabric: { air: 0.5, tau: 60 }, steel: { air: 0.5, tau: 60 }, a
                   alloy: { air: 0.9, tau: 600 }, carbon: { air: 0.9, tau: 900 }, glass: { air: 0.9, tau: 900 } };
 const WB_DRAIN = 30;            // s: a slice out of the water drains (its flooding decays) on this time
 const WB_BREACH_K = 10;         // a holed slice floods this much faster
+// WS-174 THE WRECK SINKS (the user, 6 Dec: "when the plane is crashed, it's over ... It's fun to watch the plane sink"; the
+// ruling: a crashed aeroplane in the water sinks until it is out of sight). Once the solver calls the crash OVER (30_solver
+// dmgOver) it sets WB.wreck, and from then on every part of the wet body lets its air go on this one e-folding time: the
+// slices, the wing slabs and the tanks (holed, their fuel's share too - it leaks out of a broken tank). The fill still
+// rises only TOWARD the submerged share, so the wreck goes down as it floods, not at once. Before the over, and on
+// every flight that is no crash, nothing here is read: the base's bits.
+const WB_WRECK_TAU = 4;         // s
 const WB_BETA_MIN = 10 * D2R;   // the slam's floor on a face's deadrise: a flat bottom is cushioned (air, skin flex)
 const WB_WING_TC = 0.12;        // the wing slab's thickness over chord (no per-strip thickness in the def)
 // G1385 TANKS-FLOAT: THE REAL TANKS. Each fuel vessel (spec.energy.vessels, GEN_TANKS' stations) is its own buoyant
@@ -25553,7 +25602,7 @@ function wetBuild(def, p, v, m, fuel) {
            // (N s/m), the buoyancy's own share of fh (N, up: the cap leaves it alone); the body's heave frequency (rad/s,
            // the last compute's), its mass, its waterplane (m2) and A33 (kg)
            kY: new Float64Array(p.length / 3), y0: new Float64Array(p.length / 3), cY: new Float64Array(p.length / 3), fb: new Float64Array(p.length / 3), om: 0, zK: 1, M: Mt, Awp: 0, A33: 0,
-           def, torn: false, every0: every,   // G1898.9: the rest the tear reads; the hold restored at reset
+           def, torn: false, every0: every, wreck: false,   // G1898.9: the rest the tear reads; the hold restored at reset; WS-174
            gK: Uint8Array.from(gK), gN, gW, gV, G: new Float64Array(gK.length * WFX) };   // G2090: the FX groups' accumulators
 }
 // the fill toward the water outside: in over tau, out over WB_DRAIN (exact exponential steps, any interval)
@@ -25605,6 +25654,7 @@ function wetReset(WB) {
   for (const s of WB.tanks) { s.f = 0; s.br = false; s.wetS = 0; s.dead = false; }
   for (const t of WB.tris) t.dead = false;   // G1898.5
   WB.torn = false; WB.every = WB.every0;     // G1898.9
+  WB.wreck = false;                          // WS-174
   WB.tick = 0; WB.wet = 0; WB.flood = 0; WB.slamPeak = 0; WB.om = 0; WB.zK = 1; WB.Awp = 0; WB.A33 = 0;   // (G2105)
   if (WB.G) WB.G.fill(0);                    // G2090
 }
@@ -25754,7 +25804,7 @@ function wetCompute(WB, fh, dtH) {
       }
     }
     S8.wetS = wNow;
-    const tau = S8.br ? S8.tau / WB_BREACH_K : S8.tau;
+    const tau = WB.wreck ? WB_WRECK_TAU : S8.br ? S8.tau / WB_BREACH_K : S8.tau;   // WS-174
     S8.f = flood(S8.f, S8.wetS, tau, dtH);
     fl += S8.f; flN++;
     GA[sI * WFX + WFX_WS] = S8.wetS; GA[sI * WFX + WFX_F] = S8.f;   // G2090
@@ -25802,7 +25852,7 @@ function wetCompute(WB, fh, dtH) {
       }
     }
     SB.wetS = wS;
-    SB.f = flood(SB.f, wS, SB.tau, dtH);
+    SB.f = flood(SB.f, wS, WB.wreck ? WB_WRECK_TAU : SB.tau, dtH);   // WS-174
     fl += SB.f; flN++;
     GA[SB.g * WFX + WFX_WS] = wS; GA[SB.g * WFX + WFX_F] = SB.f;   // G2090
   }
@@ -25818,15 +25868,16 @@ function wetCompute(WB, fh, dtH) {
     for (let c = 0; c < n.length; c++) { y += w[c] * p[n[c] * 3 + 1]; hS += w[c] * H[n[c]]; }
     const xs = (hS - y) / T.th + 0.5, wS = smooth01(xs);
     if (!T.br && T.host >= 0 && WB.slices[T.host].pk > T.breach) T.br = true;
-    if (T.br) T.f = flood(T.f, wS, T.tau, dtH);
+    if (T.br || WB.wreck) T.f = flood(T.f, wS, WB.wreck ? WB_WRECK_TAU : T.tau, dtH);   // WS-174: a wreck's tanks are holed
     T.wetS = wS;
     if (!wS) continue;
     const vf = Math.min(T.vol, FV && FV[T.k] ? Math.max(0, FV[T.k].litres) / 1000 * T.share : T.fuel0);
-    const Fb = rho * G * (vf * wS + (T.vol - vf) * Math.max(0, wS - T.f));
+    const Fb = WB.wreck ? rho * G * T.vol * Math.max(0, wS - T.f)   // WS-174: the fuel leaks out with the air
+                        : rho * G * (vf * wS + (T.vol - vf) * Math.max(0, wS - T.f));
     for (let c = 0; c < n.length; c++) { fh[n[c] * 3 + 1] += w[c] * Fb; fb[n[c]] += w[c] * Fb; }
     buoy += Fb; wet += T.vol * wS;
     if (xs < 1) {                                           // G2105: the tank's gradient (no radiation: see WB_RAD)
-      const a = (vf + (wS > T.f ? T.vol - vf : 0)) * 6 * xs * (1 - xs) / T.th, kS = rho * G * a;
+      const a = (WB.wreck ? (wS > T.f ? T.vol : 0) : vf + (wS > T.f ? T.vol - vf : 0)) * 6 * xs * (1 - xs) / T.th, kS = rho * G * a;
       for (let c = 0; c < n.length; c++) kY[n[c]] += w[c] * kS;
       Awp += a;
     }
@@ -25968,7 +26019,7 @@ function hydroHeel(HY, p) {
 const API = { DEF, G, NU, makeFloat, sectionOf, makeBody, makeScratch, hydroForces, bodyStep, readState, levelVolume,
               stillWater, gerstner, submergedVolumeMC, expDrop, expTow, expLand, nodeSlam, stabilityReport, ENVELOPE,
               savitskyStatic, rotPitch, polyArea, hullTriangles,
-              hydroPanels, rigidCtx, tetraCtx, baryOf, hydroBuild, hydroFree, hydroHeel, hydroSolverPass, wetBuild, wetSolverPass, wetReset, wetCut, wetFx, WFX_R, WFX_HEAD, WB_MAT, WB_WING, WB_OPT, WB_RAD, floatParamsFor, FLOAT_DISP, hullParamsFromTable, tableSection, hullTipFit, hullRestTrim, propDiscs, sponsonTable, sponsonVol, tipFloatParams,
+              hydroPanels, rigidCtx, tetraCtx, baryOf, hydroBuild, hydroFree, hydroHeel, hydroSolverPass, wetBuild, wetSolverPass, wetReset, wetCut, wetFx, WB_WRECK_TAU, WFX_R, WFX_HEAD, WB_MAT, WB_WING, WB_OPT, WB_RAD, floatParamsFor, FLOAT_DISP, hullParamsFromTable, tableSection, hullTipFit, hullRestTrim, propDiscs, sponsonTable, sponsonVol, tipFloatParams,
               FLOAT_PRESETS, FLOAT_PRESET_NAMES, WIPLINE_AMPHIB, AMPHIB_GEOM, amphibOf, TYRE_OD, TYRE_W, FLOAT_METRIC, FLOAT_SPEC_KEYS, WIPLINE_AFT, presetParams, fineParams, scaleParams, secPoly, secAreaTo, keelOf, deckAt,
               EDO_STYLE, EDO_AFT, EDO_HULL, edoArc, edoArcP, EDO_PRESETS, EDO_PRESET_NAMES, deckYAt, noseRof, floatPrice, FLOAT_PRICE_RATE,
               waterRudder, WR_AREA, WR_DEPTH, WR_TRAVEL, WR_UP_V, HYDRO_EVERY, floatAdvice };
@@ -35336,7 +35387,7 @@ function makePilot(sim, def, world, opts) {
             // (...AND NEVER ON A GROUND LOOP: the nose more than slopeLoopDeg (20) off the roll's line, the push is dropped and the
             // aeroplane parked on the brakes. The doctored Cub onto Skyline (GATE ALTIPORT row 3) looped 30 deg at 12 m/s, the push
             // drove it on off the strip into the trees and it broke up; master closed the throttle there and stopped)
-            const nh = Math.hypot(nose[0], nose[1]) || 1, loop = (nose[0] * flatRoll.ux + nose[1] * flatRoll.uz) / nh < Math.cos((A.slopeLoopDeg ?? 20) * Math.PI / 180);
+            const nh = Math.hypot(nose[0], nose[1]) || 1, loop = (nose[0] * flatRoll.ux + nose[1] * flatRoll.uz) / nh < CORE_MATH.cos((A.slopeLoopDeg ?? 20) * Math.PI / 180);
             const back = vAl < -0.2, stuck = flatRoll.capT > 2;
             if ((back || stuck || loop) && dRem >= 3) {
               ap.slopePark = true; ap.report.slopeRoll = { end: loop ? 'parked-loop' : back ? 'parked-back' : 'parked-stuck', short: Math.round(dRem) };
@@ -53856,7 +53907,7 @@ function genParams(S, fr, strips) {
       const det = ax * by - ay * bx || 1;
       // design X = al a + be b, design Y = ga a + de b; the shaft (downthrust +) = cos(t) X + sin(t) Y
       const al = by / det, be = -ay / det, ga = -bx / det, de = ax / det;
-      return S.engines.map(e => { const t = (+e.tilt || 0) * Math.PI / 180, c = Math.cos(t), s = Math.sin(t);
+      return S.engines.map(e => { const t = (+e.tilt || 0) * Math.PI / 180, c = CORE_MATH.cos(t), s = CORE_MATH.sin(t);
         return [c * al + s * ga, c * be + s * de]; });
     })() } : {}),
     // G194: per engine, the hand and the side (the viewer spins each prop by

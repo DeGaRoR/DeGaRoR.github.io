@@ -10647,6 +10647,13 @@
   // G1868: the crash watched (its sim time at the solver's 'over', then at the debris' rest); the card waits for it
   let crashWatch = null;
   const WATCH_REST = 6, WATCH_HOLD = 3;          // s of sim time: the debris' longest wait, then the wreck held still
+  // WS-174 THE WRECK SINKS (the user, 6 Dec: "It's fun to watch the plane sink"): a wreck going down in the water (30_solver
+  // DMG.sinking) is watched until it is out of sight (DMG.sunk: its highest node half a metre under), WATCH_SINK at most;
+  // sunk, the aeroplane is hidden (the debris' own rule, wreck_debris.js) and the sim stops with the flight - no cost left
+  const WATCH_SINK = 90;
+  // (a var and a declaration: enterGarage may run at boot, before this line - no temporal dead zone)
+  var wreckSunkHid = null;                     // WS-174: the group hidden at the sinking; shown again by the next flight
+  function wreckSunkShow() { if (wreckSunkHid) { wreckSunkHid.visible = true; wreckSunkHid = null; } }
   const WATCH_PIECES = 12, WATCH_FALL = 40;     // DMG-FALL: s of sim time after the over, the solver's pieces' longest wait - and
                                                 // a piece's still falling from a break-up in the air (400 m: ~20 s)
   // DMG-FALL: the HUD's word for the crash - a break-up's reason is already 'broke up: ...' (30_solver.js compEvent),
@@ -16238,6 +16245,7 @@
     for (const k of ['rpm', 'rpmEng', 'thrustPer']) { const a = o[k]; if (a && a.length) for (let i = 0; i < a.length; i++) a[i] = 0; }
   }
   function enterGarage() {
+    wreckSunkShow();                   // WS-174: a sunk wreck's aeroplane stands again in the shed
     crowdStop(false);                  // G2970: the stand's passengers seated, the start that waited on them dropped
     if (CAREER_DEV) missionLiveEnd();  // MISSIONS-LIVE: nothing tracked, nothing drawn in the shed
     parkedFlush();
@@ -18080,6 +18088,7 @@
     rollInScreen();
   };
   function fullReset() {
+    wreckSunkShow();                     // WS-174: the sunk wreck's aeroplane stands again
     { const DM = driveOn(); if (DM) { DM.restart(); return; } }   // TOW-LAUNCH: Restart puts the car back where it started
     { const T = towOn(); if (T) T.towStop(); TOWS.busy = false; TOWS.failed = null; }   // (a tow is laid out again once the flight starts)
     if (inGarage) return enterGarage();   // Reset in the garage means back to the stand
@@ -23399,7 +23408,10 @@
         // too (DMG.rest: every node at rest, 30_solver.js dmgOver) - it waited for the debris bodies only, so a part
         // flung off or the halves of a break-up in the air froze where they were 3 s after the over
         const tw = sim.t - crashWatch.t, still = !D || D.rest != null || (tw > WATCH_PIECES && !D.fall) || tw > WATCH_FALL;
-        if (crashWatch.rest == null && ((settled || tw > WATCH_REST) && still)) crashWatch.rest = sim.t;
+        // WS-174: a sinking wreck holds the watch until it is out of sight; sunk, it is hidden and the watch closes at once
+        const sunk = !!(D && D.sunk != null), sinking = !!(D && D.sinking) && tw < WATCH_SINK;
+        if (sunk && !wreckSunkHid && model && model.grp && model.grp.visible) { model.grp.visible = false; wreckSunkHid = model.grp; }
+        if (crashWatch.rest == null && (sunk || ((settled || tw > WATCH_REST) && still && !sinking))) crashWatch.rest = sim.t;
         if (crashWatch.rest != null && sim.t - crashWatch.rest >= WATCH_HOLD) {
           endFlight(up ? 'broke-up' : 'crashed');
           $('phName').textContent = crashWord(D, up) + ' — RESET';
