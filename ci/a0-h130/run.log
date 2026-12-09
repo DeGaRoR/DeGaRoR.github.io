@@ -1472,3 +1472,36 @@ HEAD is now at c1ca54adb hotfix 129 - reds-19 (MUDDEPOSIT's two tail rows read 2
 [run_gates] 5/26 jobs done · running WINCH 242 s, PILOT/0 242 s
 [run_gates] 5/26 jobs done · running WINCH 272 s, PILOT/0 272 s
 [run_gates] 5/26 jobs done · running WINCH 302 s, PILOT/0 302 s
+[run_gates] 5/26 jobs done · running WINCH 332 s, PILOT/0 332 s
+[run_gates] 6/26 jobs done · running PILOT/0 362 s, PILOT/1 24 s
+[run_gates] 7/26 jobs done · running PILOT/1 54 s, PILOT/2 10 s
+[run_gates] 7/26 jobs done · running PILOT/1 84 s, PILOT/2 40 s
+[run_gates] 7/26 jobs done · running PILOT/1 114 s, PILOT/2 70 s
+[run_gates] 7/26 jobs done · running PILOT/1 144 s, PILOT/2 100 s
+[run_gates] 7/26 jobs done · running PILOT/1 174 s, PILOT/2 130 s
+[run_gates] 7/26 jobs done · running PILOT/1 204 s, PILOT/2 160 s
+[run_gates] 7/26 jobs done · running PILOT/1 234 s, PILOT/2 191 s
+[run_gates] 7/26 jobs done · running PILOT/1 264 s, PILOT/2 221 s
+[run_gates] 7/26 jobs done · running PILOT/1 294 s, PILOT/2 251 s
+[run_gates] 8/26 jobs done · running PILOT/2 281 s, TAKEOFF 8 s
+[run_gates] 8/26 jobs done · running PILOT/2 311 s, TAKEOFF 38 s
+[run_gates] 8/26 jobs done · running PILOT/2 341 s, TAKEOFF 68 s
+[run_gates] 8/26 jobs done · running PILOT/2 371 s, TAKEOFF 98 s
+[run_gates] 8/26 jobs done · running PILOT/2 401 s, TAKEOFF 128 s
+=== PILOT ===
+--- shard 0/3 (381.5 s) ---
+  ok     STOL: the gain rides the shakedown and the sheet (the first read 0 ms: no probe sims at the roll's start)
+   [STOL-QUAL part: 46 s wall]
+GATE PILOT: PASS
+--- shard 1/3 (316.4 s) ---
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+--- shard 2/3 (416.0 s) ---
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+[run_gates] 9/26 jobs done · running TAKEOFF 158 s, LINEUP 15 s
+[run_gates] 9/26 jobs done · running TAKEOFF 188 s, LINEUP 45 s
+[run_gates] 9/26 jobs done · running TAKEOFF 218 s, LINEUP 75 s
+[run_gates] 9/26 jobs done · running TAKEOFF 248 s, LINEUP 105 s
