@@ -1,0 +1,5 @@
+## step 1/3: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PROGID,HWCOV,BUILT,COMMITHYGIENE   [exit 2]
+  NO VERDICT PROGID (no GATE line in log)
+  NO VERDICT HWCOV (no GATE line in log)
+  NO VERDICT BUILT (no GATE line in log)
+  NO VERDICT COMMITHYGIENE (no GATE line in log)
