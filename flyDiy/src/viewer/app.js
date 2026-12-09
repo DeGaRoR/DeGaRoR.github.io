@@ -13088,7 +13088,12 @@
   // the pill at the bottom edge (the garage's look, never centred): T1 only, in the shed, on the stand and in flight
   function storySkipSync() {
     if (!STORY_PAGE || typeof document === 'undefined' || !document.body) return;
-    const s = stLive(), on = !!(s && !s.open && s.beat === 'T1' && !stIntroWas);
+    // WS-255 (9 Dec, walk 4): the pill stood on in the air after the skip had put the aeroplane on its final - a second
+    // press cut it back to the final. Off once the flight is on its way in (the ladder's approach and landing phases): a
+    // skip has nothing left to skip there, the skipped flight and a flown one alike. A Restart (fullReset) brings it back
+    let late = false;
+    try { late = !inGarage && !!ap && STORY_LADDER.some(c => (c.id === 'approach' || c.id === 'landing') && c.at.includes(ap.phase)); } catch (e) {}
+    const s = stLive(), on = !!(s && !s.open && s.beat === 'T1' && !stIntroWas && !late);
     if (!stSkipEl && !on) return;
     if (!stSkipEl) {
       stSkipEl = document.createElement('button');

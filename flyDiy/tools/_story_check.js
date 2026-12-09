@@ -714,6 +714,11 @@ async function ladderRun() {
   H.inGarage = true; H.ap = null; X.storySkipSync();
   const sk = X.skip();
   ok(sk && sk.id === 'stSkip' && !sk.hidden && /Skip the flight/.test(sk.textContent) && P.bodyCls.has('stSkipOn'), 'T1 in the shed: "Skip the flight" shows at the bottom edge (Tim\'s band above it)');
+  {  // WS-255 walk 4 (9 Dec): in the air the pill stands until the flight is on its way in, then goes (no second cut to the final)
+    const seen = ['CLIMB', 'INBOUND', 'FINAL', 'ROLLOUT'].map(ph => { H.inGarage = false; H.ap = { phase: ph }; X.storySkipSync(); return ph + (sk.hidden ? ':off' : ':on'); });
+    H.inGarage = true; H.ap = null; X.storySkipSync();
+    ok(seen.join() === 'CLIMB:on,INBOUND:off,FINAL:off,ROLLOUT:off' && !sk.hidden, 'the skip pill in the air: on in the climb, off once on the way in (approach, final, landing); back in the shed', seen.join(' '));
+  }
   d = P.get();
   const w0 = d.wallet, log0 = JSON.stringify(d.career.pilots || null), led0 = d.ledger.length, con0 = JSON.stringify(d.career.contracts);
   sk.listeners.click({});
@@ -927,6 +932,8 @@ async function tutorRun() {
      'the opening renders fresh world clouds; garage passes do not march them and user veil settings are preserved');
   ok(/stSkipEl\.textContent = 'Skip the flight: start on the final';/.test(app) && /rollOut\(\(\) => \{ const r = storyFinalNow\(\);/.test(app) && /ap\.reEngage\(\{ phase: 'INBOUND' \}\);/.test(app),
      'Skip the flight: rolled out, then on the final at the WWII field, a fresh pilot planning its arrival from there (G3584); the garage alone keeps the hangar skip');
+  ok(app.includes("late = !inGarage && !!ap && STORY_LADDER.some(c => (c.id === 'approach' || c.id === 'landing') && c.at.includes(ap.phase));") && app.includes("beat === 'T1' && !stIntroWas && !late);"),
+     'the skip pill is off once the flight is on its way in (approach / landing phases): no second cut to the final (WS-255 walk 4, 9 Dec)');
   ok(/ap\.afcs\.sel\.de = 0; \} catch \(e\) \{\}\n\s*ap\.reEngage\(\{ phase: 'INBOUND' \}\);/.test(app),
      "the skip's fresh pilot starts with the stick neutral before its first update (its default 'DE' mode has no setting: the sim diverged at 0 s, the 25 Oct page run)");
   ok(/function storyFinalNow\(o\)[\s\S]{0,2400}ap\.setRoute\(H, H\);/.test(app),
