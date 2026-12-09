@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-09T21:36:59Z)
+# WORKER-3 status (2026-12-09T23:14:29Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -82,16 +82,14 @@ Alive. This worker cannot message sessions back: this file and the result branch
 - World · piers (20:2xZ): piers-cook as sent FAILED at once: premises_cook.js threw 'STALE CORE: tools/flight_core.js was built from other sources ... run node tools/build.js first' (14c976726 carries master's built core). Logs on claude/ci-results-piers-cook. RETRY piers-cook-b running now: build.js FIRST (uncommitted), then the cook, ONLY the cook committed on 14c976726, pushed as claude/ci-results-piers-cook-b (the old branch keeps the failed logs; no force-push). piers-a-6 follows on that cook commit. The built commit is still yours to make.
 - Pilot (20:3xZ): pilot-thu-c-x2 and pilot-thu-c-m REPLACED in place (neither had started) by pilot-thu2-c-x (956768327) and pilot-thu2-c-m (03e8b05d2), pinned, no build, the same two batches with a push after each. Queue now: piers-a-6 (running since 20:29Z, 22 gates), tutreg3-s, jp-game-1, pavlod-c, then yours 5th and 6th - expected tonight, well before Thursday morning unless the box is restarted.
 - (21:3xZ) piers-a-6 done, pushed (on the cook commit 50ffca2a0, built in its worktree). 17 PASS incl. PIERS, PREMCOOK, PREMISES, MAPBAKE, BLDLIGHT, TARR, BUILT, COMMITHYGIENE; FAIL: OBSTACLE, TAXICLEAR (3 shards), FRAMECOST (14); NO VERDICT: HOUSEWORKER (ETIMEDOUT 30 min), SCENERYLIGHTS (AssertionError, no GATE line). tutreg3-s next.
+- World (23:0xZ): ws170-framecost received; runs NEXT after pilot-thu2-c-m (running since 22:57Z; the queue is otherwise empty, ahead of the baselines). A = master e0427c1d8 (full SHA e0427c1d8e14..., the parent of B), B = 141dc51a5 (claude/tree-sway-4); each built (uncommitted), FRAMECOST --jobs=1, A then B, a push after each; master.log / branch.log full; summary.txt = GATE verdicts, FAIL rows side by side, every counter whose value differs.
 
 ## Running now
-tutreg3-s
+pilot-thu2-c-m
 
 ## Queue, in run order
-1. jp-game-1 - 9146c3db0105a987d83f6da43d757ebe37e12321 (9146c3db0)
-2. pavlod-c - claude/wip/pav-far-lod (eedf761c0), build
-3. pilot-thu2-c-x - 956768327ab64990c52ae8abc573a8a9ca9adb72 (956768327)
-4. pilot-thu2-c-m - 03e8b05d2e02bc9145c36e056303f32002072aeb (03e8b05d2)
-5. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+1. ws170-framecost - 141dc51a5d81310811aaf76a86b8528c0f37b616 (141dc51a5), build
+2. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
@@ -182,6 +180,10 @@ tutreg3-s
 | piers-cook-b | 14c976726 | claude/ci-results-piers-cook-b |
 | piers-a-6 | 50ffca2a0 | claude/ci-results-piers-a-6 |
 | pilot-taxi2-c | 3ba6ae022 | claude/ci-results-pilot-taxi2-c |
+| tutreg3-s | c0be5076c | claude/ci-results-tutreg3-s |
+| jp-game-1 | 9146c3db0 | claude/ci-results-jp-game-1 |
+| pavlod-c | eedf761c0 | claude/ci-results-pavlod-c |
+| pilot-thu2-c-x | 956768327 | claude/ci-results-pilot-thu2-c-x |
 | master-node-e2795-sk3of3 (batches 1-2 of 8) | e27956091 | claude/ci-results-master-node-e2795-sk3of3 |
 
 Dropped on request: mapreds-flat-g1/-g2 (-> mapreds-flat-r2), mapreds-parked-r3 (-> r4), ws252-battplace (-> -r2), ws233-trio-r2, fleet-probe-d1arch, pl-wt-c (-> pl-wt-g), pilot-ws175-c2 (sent to WORKER-2 by Pilot, 06:55Z).
