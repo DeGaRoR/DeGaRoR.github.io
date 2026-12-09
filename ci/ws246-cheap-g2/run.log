@@ -1,0 +1,19 @@
+===== BUILD node flyDiy/tools/build.js
+tools/flight_core.js (5170.3 KB), index.html (20550.4 KB), dev.html (151.2 KB), career_core.c0980dd2.js (684.1 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build d650a0df437c (489 named inputs), 2103 ms
+===== BUILD EXIT 0
+===== CMD 1/1 2026-12-09T02:12:34Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=1 --only=DUST,SNOWMUDFX
+=== DUST ===
+  ok   p99 under 1 ms a frame (node, this machine)
+56 checks, 3.9 s
+GATE DUST: PASS
+=== SNOWMUDFX ===
+(1 s)
+GATE SNOWMUDFX: PASS
+
+──────── summary ────────
+DUST      PASS     3.9 s
+SNOWMUDFX PASS     0.5 s
+total              4.4 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-09T02:12:38Z
