@@ -1,0 +1,13 @@
+note: built uncommitted; the ';'-separated commands run as independent steps (each from flyDiy), every one run even if one fails; run.log holds the full output of each.
+job: deform-fin-diag-r2
+ref: claude/deform-settle-diag
+sha: 0dcc793fd39338727dc2a49f28612417ba9d7b59
+start: 2026-12-09T14:35:18Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/steps.sh deform-fin-diag-r2 /tmp/claude-0/s/289104190658/scratchpad/steps_deform-fin-diag-r2.txt
+cmd: cd flyDiy && node tools/_deform_fin_diag.js metal
+step 1 exit: 0 14:35:36
+out: claude/ci-results-deform-fin-diag-r2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

@@ -1,0 +1,4 @@
+## step 1/3: cd flyDiy && node tools/_deform_fin_diag.js metal   [exit 0]
+    t 1.450 lam 52.970 BROKE 400 VR#99 - TPT#29 cls tail seam fitting mat alloy A 0.000020624347794458534 inCut true how  grp 6
+    t 1.450 lam 52.970 BROKE 401 VR#99 - TPB#28 cls tail seam fitting mat alloy A 0.000020624347794458534 inCut true how  grp 6
+    t 1.450 lam 52.970 BROKE 402 VR#99 - S6TL#26 cls tail seam fitting mat alloy A 0.000020624347794458534 inCut true how  grp 6
