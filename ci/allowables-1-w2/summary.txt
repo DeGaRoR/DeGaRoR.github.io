@@ -1,0 +1,10 @@
+DESIGNCHECK FAIL  FAIL   200 N sideways at the post: 5.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+    FAIL   200 N sideways at the post: 5.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+    GATE DESIGNCHECK: FAIL
+DMGCERT PASS
+FLEX FAIL  FAIL  tail arm: the tube factor is live (K 1 reads 3x softer in rise or roll)
+    GATE FLEX: PASS
+    GATE FLEX: PASS
+    FAIL  tail arm: the tube factor is live (K 1 reads 3x softer in rise or roll)
+    GATE FLEX: FAIL
+LOAD PASS
