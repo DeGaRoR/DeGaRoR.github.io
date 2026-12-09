@@ -1,0 +1,60 @@
+===== CMD 1/3 2026-12-09T17:46:59Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PHONEFX,PHONETRIP,WATERDAMP,FLEX
+[run_gates] 0/6 jobs done · running PHONETRIP 30 s, PHONEFX 30 s
+[run_gates] 0/6 jobs done · running PHONETRIP 60 s, PHONEFX 60 s
+[run_gates] 0/6 jobs done · running PHONETRIP 90 s, PHONEFX 90 s
+[run_gates] 1/6 jobs done · running PHONEFX 120 s, FLEX/0 23 s
+=== PHONEFX ===
+PASS ?pscale=0.67: the render scale 0.67
+PASS the desktop: fx full, no glass bake, no studio
+GATE PHONEFX: PASS
+=== PHONETRIP ===
+PASS the garage keeps its resolution on the reload trip's garage page after a graphics row changed in it (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5, buffer 300x150)
+PASS its Test stores the intent and reloads, as since G3791 (reload 1)
+GATE PHONETRIP: PASS
+[run_gates] 2/6 jobs done · running FLEX/0 53 s, FLEX/1 17 s
+[run_gates] 2/6 jobs done · running FLEX/0 84 s, FLEX/1 47 s
+[run_gates] 2/6 jobs done · running FLEX/0 114 s, FLEX/1 77 s
+[run_gates] 2/6 jobs done · running FLEX/0 144 s, FLEX/1 107 s
+[run_gates] 2/6 jobs done · running FLEX/0 174 s, FLEX/1 137 s
+[run_gates] 2/6 jobs done · running FLEX/0 204 s, FLEX/1 167 s
+[run_gates] 3/6 jobs done · running FLEX/0 234 s, FLEX/2 6 s
+[run_gates] 3/6 jobs done · running FLEX/0 264 s, FLEX/2 36 s
+[run_gates] 4/6 jobs done · running FLEX/2 66 s
+[run_gates] 4/6 jobs done · running FLEX/2 96 s
+[run_gates] 4/6 jobs done · running FLEX/2 126 s
+[run_gates] 4/6 jobs done · running FLEX/2 156 s
+[run_gates] 4/6 jobs done · running FLEX/2 187 s
+[run_gates] 4/6 jobs done · running FLEX/2 217 s
+[run_gates] 5/6 jobs done · running WATERDAMP 21 s
+[run_gates] 5/6 jobs done · running WATERDAMP 51 s
+[run_gates] 5/6 jobs done · running WATERDAMP 81 s
+[run_gates] 5/6 jobs done · running WATERDAMP 111 s
+[run_gates] 5/6 jobs done · running WATERDAMP 141 s
+=== WATERDAMP ===
+(wall 162 s)
+
+GATE WATERDAMP: PASS
+=== FLEX ===
+--- shard 0/3 (276.1 s) ---
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+--- shard 1/3 (190.9 s) ---
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+--- shard 2/3 (226.0 s) ---
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+
+──────── summary ────────
+PHONEFX   PASS   133.0 s
+PHONETRIP PASS    96.6 s
+WATERDAMP PASS   162.3 s
+FLEX      PASS   276.1 s  [3 shards]
+total            668.0 s
+wall             712.2 s  (jobs 2)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-09T17:58:51Z
