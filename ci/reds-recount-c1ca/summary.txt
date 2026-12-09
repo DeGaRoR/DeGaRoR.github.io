@@ -27,6 +27,10 @@ GATE DMGDETERMINISM: FAIL
 GATE FLEX: PASS
 GATE FLEX: PASS
 GATE FLEX: PASS
+=== CMD 2026-12-09T23:11:39Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=OBSTACLE,PARKED ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-recount-c1ca
+GATE PARKED: PASS
+  FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+GATE OBSTACLE: FAIL
 
 # parsed table (ID STATUS | first failing line)
 PHONEFX PASS
@@ -34,6 +38,10 @@ PHONETRIP PASS
 WATERDAMP PASS
 DMGDETERMINISM FAIL | FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
 FLEX PASS
+PARKED PASS
+OBSTACLE FAIL | FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
 BATTERY: PASS
 === CMD exit=0 2026-12-09T22:37:31Z
+BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-09T23:11:39Z
 BATTERY: FAIL — never deliver red.
