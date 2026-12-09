@@ -243,8 +243,9 @@ const DOORS = {
     // (G2818: ENGINE-TORQUE's gate flies L.BUILDS = LB.VALIDATED through L.defOf, its twinFloatsLand row too)
     '_engtorque_check'],
   // THROUGH tools/_tour_lib.js's defOf (G2818, the census of 8 Nov: = LB.gameSpec, the load door): PILOT-CANFLY's gate calls
-  // TR.defOf; APSMOOTH hands the file to ap_smooth_probe / ap_lineup_probe, which call it
-  viaTourLib: ['_canfly_check', '_apsmooth_check'],
+  // TR.defOf; APSMOOTH hands the file to ap_smooth_probe / ap_lineup_probe, which call it; PILOT-UNIFY flies its Cub, metal
+  // Cessna and Archaeopteryx through TR.defOf (tour(), the C172's and the glider's rows) - REDS 9 Dec, JOINPARITY 5
+  viaTourLib: ['_canfly_check', '_apsmooth_check', '_unify_check'],
   // never flies it: the stock designs' source (_cage_page5 rows were imported from these files), a comment, a paint
   // round trip at the spec level
   spec: ['_cage_page5', '_cage_stab', '_livery_check',
