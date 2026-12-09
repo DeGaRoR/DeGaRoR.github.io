@@ -489,6 +489,12 @@ function checkV2(splice, splice0, quiet, stage = 0) {
   else { const U = splice.uniforms;
     say(/#define V2_PATCH/.test(tx) && /float gfMixNoise\(/.test(tx) && /float v2MixN\(/.test(tx) && /gV2sh = gfShade\(/.test(tx), 'v2 stage 1: the fields\' mask noise and the vary spliced (V2_PATCH, gfMixNoise, v2MixN, gfShade)');
     say(['uV2NA', 'uV2NB', 'uV2NC', 'uV2FA', 'uV2FB', 'uV2FC'].every(k => U[k] && U[k].value.length === 17), 'v2 stage 1: the per-code set rows near and far, 17 wide'); }
+  // S0.3 ('textured', the user 9 Dec: "we need to have a level doing that"): stage 2 = stage 1 + the texel in colour over its
+  // set's mean rgb (V2_TEX; the same fetch sites, held above); stages 0 and 1 wear the luminance alone
+  if (stage >= 2) { const S2 = splice.uniforms.uV2Set && splice.uniforms.uV2Set.value;
+    say(/#define V2_TEX/.test(tx) && /relC = mix\(vec3\(1\.0\), pow\(max\(tx \/ mc/.test(tx) && /col \*= relC;/.test(tx), 'v2 stage 2: the texture worn in colour (V2_TEX: the texel over its set\'s mean rgb)');
+    say(!!S2 && S2.some(v => v.x > 0 && v.w > 0) && S2.every(v => v.w >= 0 && v.w <= 65535 && v.w === Math.floor(v.w)), 'v2 stage 2: every drawn code\'s set mean chroma packed in uV2Set.w (r8 x 256 + b8)'); }
+  else say(!/#define V2_TEX/.test(tx), `v2 stage ${stage}: the texture's luminance alone (no V2_TEX: TERRAIN STEP ${stage + 1} as measured)`);
   { const rw = fs.readFileSync(path.join(ROOT, 'src/viewer/render_world.js'), 'utf8');
     say(/V2T \? SP\.v2Common/.test(rw) && /V2T \? SP\.v2Map : SP\.glslMap/.test(rw) && /if \(SP && !V2T\) sh\.fragmentShader/.test(rw), 'render_world splices v2\'s text in the splat\'s place (common, map under the apron skip; no normal / roughness splice)'); }
   if (!quiet) for (const [ok, line] of out) verdict(ok, line);
@@ -724,7 +730,11 @@ async function checkGPU() {
       verdict(!checkV2(v1, v1, true), 'v2: a stage drawn with no ?ground= (not dormant) is caught');
       const v2 = spliceOf(G, splatSrc, G.RECIPE.library, '?ground=v2s1', { plain: true });
       verdict(checkV2(v2, v0, true, 1), 'v2: the tree as it stands passes 3b at stage 1 (?ground=v2s1)');
-      verdict(!checkV2(v2, v0, true, 0), 'v2: stage 1\'s breakup in the stage 0 program (TERRAIN STEP 1 changed) is caught'); }
+      verdict(!checkV2(v2, v0, true, 0), 'v2: stage 1\'s breakup in the stage 0 program (TERRAIN STEP 1 changed) is caught');
+      const v3 = spliceOf(G, splatSrc, G.RECIPE.library, '?ground=v2s2', { plain: true });
+      verdict(checkV2(v3, v0, true, 2), 'v2: the tree as it stands passes 3b at stage 2 (?ground=v2s2, textured)');
+      verdict(!checkV2(v3, v0, true, 1), 'v2: stage 2\'s colour texture in the stage 1 program (quick+ changed) is caught');
+      verdict(!checkV2(v2, v0, true, 2), 'v2: a stage 2 that wears the luminance alone is caught'); }
     verdict(checkRecipe(G, splatSrc, true) && checkManifest(G, manifest, ROOT, true) && checkShader(G, sp, true), 'the tree as it stands passes all three');
     console.log(`GATE SPLAT (selftest): ${fails ? 'FAIL' : 'PASS'}`); process.exit(fails ? 1 : 0);
   }
@@ -743,7 +753,10 @@ async function checkGPU() {
     if (v0 && v1) checkV2(v1, v0, false);
     let v2 = null; try { v2 = spliceOf(G, splatSrc, G.RECIPE.library, '?ground=v2s1', { plain: true }); }
     catch (e) { verdict(false, 'v2 stage 1: splat_ground.js + ground_v2.js run against the stub: ' + e.message); }
-    if (v0 && v2) checkV2(v2, v0, false, 1); }
+    if (v0 && v2) checkV2(v2, v0, false, 1);
+    let v3 = null; try { v3 = spliceOf(G, splatSrc, G.RECIPE.library, '?ground=v2s2', { plain: true }); }
+    catch (e) { verdict(false, 'v2 stage 2: splat_ground.js + ground_v2.js run against the stub: ' + e.message); }
+    if (v0 && v3) checkV2(v3, v0, false, 2); }
   if (process.argv.includes('--gpu')) { console.log('4. --gpu: the census and the fxc probe (Chrome)'); await checkGPU(); }
   else console.log('4. (--gpu not asked: the sampler census on Jolene and the fxc probe need Chrome; node tools/_splat_check.js --gpu)');
   console.log(`GATE SPLAT: ${fails ? 'FAIL' : 'PASS'}`);

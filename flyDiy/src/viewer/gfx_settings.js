@@ -126,6 +126,10 @@
         // TERRAIN STEP 2, its first piece (the user 9 Dec: "the little patches breaking the full uniformity"): v2 stage 1 (the
         // strip 'v2s1') - S0.1 plus the splat's own breakup on the plain colours: each type's sets mixed by the fields' mask, its
         // hue / brightness vary; noise in registers, no fetch more (every set near and far: the blend's depth costs nothing here)
+        // TERRAIN STEP 2, textured (the user 9 Dec: "what's the best we can do with textures? ... we need to have a level doing that"):
+        // v2 stage 2 (the strip 'v2s2') - quick+ with the dominant type's texture in its own colours near (the same 3 fetches at
+        // the 256 px level, no normal map, no 5 x 5 vote, no second set's texture): the textures back at quick+'s cost
+        { v: 'v2c', label: 'textured', why: 'TERRAIN STEP 2, textured: quick+ with each terrain type\'s own texture in its colours near you (one texture, low resolution, no relief) - the look of lean at a fraction of its cost' },
         { v: 'v2b', label: 'quick+', why: 'TERRAIN STEP 2 (its first piece): each terrain type its own colours in soft patches near and far with a light grain - the patchwork back at a fraction of the cost of lean' },
         { v: 'v2', label: 'quick', why: 'TERRAIN STEP 1: each terrain type its own colour near and far with a light grain - most of the detail gone, a fifth of the cost of lean' },
         { v: 'plain', label: 'plain', why: 'TERRAIN STEP 0: no ground textures: the satellite colour with a fine grain - the cheapest ground (no texture sets fetched, a far shorter compile)' } ] },
@@ -602,14 +606,14 @@
     if (W.SKY_GLARE && applied.glare !== S.glare) { W.SKY_GLARE.S.on = S.glare !== 'off'; if (W.ATMO && W.ATMO.U && W.ATMO.U.glare) W.ATMO.U.glare.value = S.glare !== 'off' ? (W.ATMO.glareDial != null ? W.ATMO.glareDial : 1) : 0; applied.glare = S.glare; }
     if (W.WORLD && W.WORLD.vis && applied.drawDist !== S.drawDist) { W.WORLD.vis.on = S.drawDist !== 'full'; applied.drawDist = S.drawDist; }
     { const sp = W.WORLD && W.WORLD.ground && W.WORLD.ground.splat && W.WORLD.ground.splat();
-      if (sp && sp.blend && applied.ground !== S.ground) { sp.blend(S.ground === 'lean' || S.ground === 'plain' || S.ground === 'v2' ? 1 : 3, S.ground === 'full' || S.ground === 'v2b' ? 3 : 1, S.ground === 'full' ? 0 : 100, S.ground === 'full' ? 0 : 400);
+      if (sp && sp.blend && applied.ground !== S.ground) { sp.blend(S.ground === 'lean' || S.ground === 'plain' || S.ground === 'v2' ? 1 : 3, S.ground === 'full' || S.ground === 'v2b' || S.ground === 'v2c' ? 3 : 1, S.ground === 'full' ? 0 : 100, S.ground === 'full' ? 0 : 400);
         // G1521: the plain ground re-keys the ground's programs (and fetches the sets the first time a step wants them) - live
         // both ways (G1531: leaving plain once drew no ground - three's cached program met a plain compile's uniforms; the
         // ground hook now hands every state the same uniforms, render_world; GATE SPLAT holds it)
         if (sp.plain) sp.plain(S.ground === 'plain');
         // TERRAIN STEP 1: the v2 program is the splat's strip 'v2s0' - in on 'v2', out on every other step (the strips the rest set are kept)
-        // (TERRAIN STEP 2: 'v2s1' on 'v2b' the same way - one v2 strip at most)
-        if (sp.strip) { const was = sp.strip(), want = S.ground === 'v2' ? 'v2s0' : S.ground === 'v2b' ? 'v2s1' : null;
+        // (TERRAIN STEP 2: 'v2s1' on 'v2b', 'v2s2' on 'v2c' the same way - one v2 strip at most)
+        if (sp.strip) { const was = sp.strip(), want = S.ground === 'v2' ? 'v2s0' : S.ground === 'v2b' ? 'v2s1' : S.ground === 'v2c' ? 'v2s2' : null;
           const next = was.filter(x => !/^v2s\d+$/.test(x)).concat(want ? [want] : []);
           if (next.slice().sort().join() !== was.slice().sort().join()) sp.strip(next); }
         applied.ground = S.ground; } }

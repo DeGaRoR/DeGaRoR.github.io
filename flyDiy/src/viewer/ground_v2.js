@@ -44,7 +44,13 @@ const GROUND_V2 = (() => {
   // still looking odd ... the little patches breaking the full uniformity") - the splat's own breakup on the plain colours:
   // each code's sets mixed per pixel by the fields' mask (28b mixK, today's period / bias / sharpness) and its hue /
   // brightness vary (28b shade, today's uSVary), both noise in registers - no fetch more than S0.1
-  const STAGES = [0, 1];
+  // 2 = S0.3 ('textured', the user 9 Dec: "what's the best we can do with textures? ... we need to have a level doing that"):
+  // stage 1 with the dominant set's texture worn in COLOUR, not its luminance alone - the same 3 fetches at the 256 px level,
+  // the texel over its set's mean rgb (uV2Set.w packs the mean's chroma), so the plain colour stays the area's mean and the
+  // texture's own colours (the moss in the gravel, the needles on the floor) show near
+  const STAGES = [0, 1, 2];
+  // the set mean's chroma (rgb over its luminance; g follows from the luminance) packed in one float: r8 x 256 + b8, 4 / 255 a step
+  const chromaPack = c => { const l = Math.max(1e-4, lumOf(c)), q = v => Math.max(0, Math.min(255, Math.round(v / l * 63.75))); return q(c[0]) * 256 + q(c[2]); };
   const lumOf = c => 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2];   // = the hook's gLuma: the texel over this mean is 1 on average
 
   // the uniforms: x the code's plain colour (linear rgb) + w its set's layer (-1: none) | its set's tile (m), its set's
@@ -92,7 +98,7 @@ const GROUND_V2 = (() => {
       const c = pair(k, m.tex[1], nearN, m, false);
       C.set(c[0], c[1], c[2], LIB.indexOf(k));
       if (FC) { const f = m.far && m.far[0] ? pair(m.far[0], m.far[1], farN, m, true) : c; FC.set(f[0], f[1], f[2], 0); }
-      S.set(Math.max(0.01, (m.scale && m.scale[0]) || 1), Math.max(1e-3, lumOf(meanOf(k))), m.orient === 'sea' ? 1 : 0, 0);
+      S.set(Math.max(0.01, (m.scale && m.scale[0]) || 1), Math.max(1e-3, lumOf(meanOf(k))), m.orient === 'sea' ? 1 : 0, chromaPack(meanOf(k)));
     }
     // S0.2: the sets per code, read back from the splat's own rows (push() filled uSMatA / uSMatF before this), resolved as
     // its sMat does: the near B / C out under uSNearN 1, an absent far set takes the near one, the far B / C out under uSFarN 1
@@ -125,7 +131,7 @@ const GROUND_V2 = (() => {
   // G: GROUND_FIELDS (its GLSL and constants) - stage 1 needs it; without it stage 1 compiles as stage 0
   const glslCommon = (stage, G) => {
     const patch = stage >= 1 && G && G.glsl && G.C && G.C.mix;
-    return `
+    return `${stage >= 2 ? '\n#define V2_TEX' : ''}
   uniform highp sampler2DArray uSplat;
   uniform float uSplatOn, uV2On;
   uniform vec4 uSSplit, uSSplit2, uSDist, uSDist2, uSHex, uSFilt, uSCon, uSBank, uSBank2;
@@ -183,8 +189,8 @@ ${patch ? `#define V2_PATCH
   }
   vec2 sHash2v(vec2 p){ return fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)))) * 43758.5453); }
   // THE GRAIN: one set, hex-tiled (3 taps, the splat's lattice - each fetch keeps its corner across a triangle edge,
-  // GROUND-LOOK G2610), height-blended; its luminance (linear) out
-  float v2Grain(float layer, vec2 st, bool hex){
+  // GROUND-LOOK G2610), height-blended; its colour (linear) out - stages 0 / 1 take its luminance, stage 2 the colour
+  vec3 v2Grain(float layer, vec2 st, bool hex){
     // (one exit: an early return made fxc warn X4000 on the probe; the first corner's fetch is the plain tile's too - 3 sites)
     float bias = uSFilt.x + uV2K.x;
     vec2 sk = mat2(1.0, 0.0, -0.57735027, 1.15470054) * (st * uSHex.z);
@@ -211,7 +217,7 @@ ${patch ? `#define V2_PATCH
       vec3 hb = max(hl - (max(max(hl.x, hl.y), hl.z) - uSHex.x), 0.0); hb /= max(hb.x + hb.y + hb.z, 1e-5);
       rgb = c1.rgb * hb.x + c2.rgb * hb.y + c3.rgb * hb.z;
     }
-    return gLuma(sRGBTransferEOTF(vec4(rgb, 1.0)).rgb);
+    return sRGBTransferEOTF(vec4(rgb, 1.0)).rgb;
   }
   vec3 v2Ground(vec3 macro, vec3 nGeo, vec3 nTri, float canopy, float sd, float lsd){
     if (uV2On < 0.5) return macro;
@@ -275,6 +281,9 @@ ${patch ? `#define V2_PATCH
     if (wt < 1e-4) return macro;
     col /= wt; wd /= wt;
     float rel = 1.0;
+#ifdef V2_TEX
+    vec3 relC = vec3(1.0);
+#endif
     if (dom >= 0 && uSplatOn > 0.5) {
       int dc = v2DomOf(dom, sC, sO, sD, bank);
       vec4 L = uV2Col[dc], S = uV2Set[dc];
@@ -284,12 +293,23 @@ ${patch ? `#define V2_PATCH
         // ONE PROJECTION: the facet's dominant plane (flat ground: the top)
         vec3 an = abs(nTri);
         vec2 st = an.y >= max(an.x, an.z) * 1.2 ? vWPi.xz : (an.x > an.z ? vWPi.zy : vWPi.xy);
-        float r = v2Grain(L.w, st / S.x, S.z < 0.5 && uSHex.y > 0.5) / S.y;
+        vec3 tx = v2Grain(L.w, st / S.x, S.z < 0.5 && uSHex.y > 0.5);
+        float r = gLuma(tx) / S.y;
         float ck = mix(uSCon.x, uSCon.y, smoothstep(uSCon.z, max(uSCon.w, uSCon.z + 1.0), d));
         rel = mix(1.0, pow(max(r, 1e-3), ck), k);
+#ifdef V2_TEX
+        // S0.3: the texel over its set's mean rgb (the chroma unpacked: r8 x 256 + b8, 4 / 255 a step; g from the luminance)
+        { float cr = floor(S.w / 256.0), cb = S.w - 256.0 * cr; cr /= 63.75; cb /= 63.75;
+          vec3 mc = max(vec3(cr, (1.0 - 0.299 * cr - 0.114 * cb) / 0.587, cb) * S.y, vec3(1e-3));
+          relC = mix(vec3(1.0), pow(max(tx / mc, vec3(1e-3)), vec3(ck)), k); rel = gLuma(relC); }
+#endif
       }
     }
+#ifdef V2_TEX
+    col *= relC;
+#else
     col *= rel;
+#endif
     // THE MACRO (the splat's: the imagery's colour and brightness wearing the grain, less on a face and on the bank's rock),
     // then the far tier dissolving into it
     vec3 mac = macro * uSSeam.y;
