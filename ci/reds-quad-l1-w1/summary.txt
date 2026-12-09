@@ -39,3 +39,32 @@ BATTERY: PASS
 BATTERY: PASS
 === CMD exit=0 2026-12-09T22:09:52Z
 === CMD exit=0 2026-12-09T22:18:20Z
+=== CMD exit=0 2026-12-09T22:31:35Z
+
+# step 2: master 5f1ab0cde (ENGCONFIG,BENCH,DEFAULT,HITBOX,MOUNT,STORAGE,WINGFLEX,QUADWIN), verbatim with a [master] prefix; the rows above are e74e40c71
+[master] GATE DEFAULT: PASS
+[master]   FAIL builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 9; now 10, 10)
+[master]   FAIL builds/rufus_2026-10-18_certified.json: the load door still builds the body that was stamped (1a66f8b1, recorded cc88a9ce)
+[master] GATE BENCH: FAIL
+[master] GATE HITBOX: PASS
+[master]   FAIL  quad level: never wings-level on the downwind
+[master]   FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+[master]   FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+[master]   FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+[master]   FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+[master]   FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+[master]   FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+[master] FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+[master] GATE ENGCONFIG: FAIL
+[master] DEFAULT   PASS     5.9 s
+[master] BENCH     FAIL    84.8 s
+[master] HITBOX    PASS   489.1 s
+[master] ENGCONFIG FAIL   385.5 s
+[master] GATE QUADWIN: PASS
+[master] GATE STORAGE: PASS
+[master] GATE WINGFLEX: PASS
+[master] GATE MOUNT: PASS
+[master] QUADWIN   PASS     1.2 s
+[master] STORAGE   PASS     1.7 s
+[master] WINGFLEX  PASS   783.5 s
+[master] MOUNT     PASS    59.0 s
