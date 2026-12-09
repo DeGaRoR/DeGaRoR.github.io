@@ -1,0 +1,10 @@
+job: allowables-1
+ref: f5aabf243
+sha: f5aabf243254fc59af4e4edb6cf13318c6c93b0e
+start: 2026-12-09T16:26:03Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --only=DESIGNCHECK,FLEX,LOAD,DMGCERT,DMGINST,DMGSCAR,DMGFABRIC,JOINPARITY,TREECRASH,WEIGHT,REALBAND,CERTGATES,BOOMBOX,ULTRALIGHT
+out: claude/ci-results-allowables-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
