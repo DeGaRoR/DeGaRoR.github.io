@@ -115,9 +115,10 @@
     // rock, mud to moss), each hex-tiled, colour + normal - the dearest pixels of the frame. Past the detail fade
     // (~900 m) a blotch is a few pixels: 'lean far' draws one set there (8 ms of 44 at 300 m on the wide screen)
     { k: 'ground', label: 'ground blend', steps: [
-        { v: 'full', label: 'full', why: 'every terrain type blends its 2-3 texture sets at every distance' },
-        { v: 'far1', label: 'lean far', why: 'one set per terrain type past ~400 m, where a blotch is a few pixels; all of them near (~10 ms on a 5120 x 1440 screen at 300 m, 5 ms at 30 m)' },
-        { v: 'lean', label: 'lean', why: 'one set per terrain type everywhere - the material patchwork near the ground is gone, its colour stays' },
+        // (the user's ladder, A0 9 Dec: TERRAIN STEP 0 = plain, 1 = quick, 2 = quick+, 3 = today's look - full / lean far / lean by preset)
+        { v: 'full', label: 'full', why: 'TERRAIN STEP 3, today\'s look: every terrain type blends its 2-3 texture sets at every distance' },
+        { v: 'far1', label: 'lean far', why: 'TERRAIN STEP 3, today\'s look: one set per terrain type past ~400 m, where a blotch is a few pixels; all of them near (~10 ms on a 5120 x 1440 screen at 300 m, 5 ms at 30 m)' },
+        { v: 'lean', label: 'lean', why: 'TERRAIN STEP 3, today\'s look as "current" draws it: one set per terrain type everywhere - the material patchwork near the ground is gone, its colour stays' },
         // G1521 (POTATO-DEEP, the user on the GTX 660: "detailed ground textures were still present" - 'lean' is the same
         // splat program with one set a type: the 5 x 5 code vote, hex-tiled colour + normal fetches, the IBL'd roughness)
         // TERRAIN STEP 1 (the user 8 Dec, 20:35: S0.1 'ok for the performance and should be kept in the ladder'): the ground v2 program
@@ -125,9 +126,9 @@
         // TERRAIN STEP 2, its first piece (the user 9 Dec: "the little patches breaking the full uniformity"): v2 stage 1 (the
         // strip 'v2s1') - S0.1 plus the splat's own breakup on the plain colours: each type's sets mixed by the fields' mask, its
         // hue / brightness vary; noise in registers, no fetch more (every set near and far: the blend's depth costs nothing here)
-        { v: 'v2b', label: 'quick+', why: 'each terrain type its own colours in soft patches near and far with a light grain - the patchwork back at a fraction of the cost of lean' },
-        { v: 'v2', label: 'quick', why: 'each terrain type its own colour near and far with a light grain - most of the detail gone, a fifth of the cost of lean' },
-        { v: 'plain', label: 'plain', why: 'no ground textures: the satellite colour with a fine grain - the cheapest ground (no texture sets fetched, a far shorter compile)' } ] },
+        { v: 'v2b', label: 'quick+', why: 'TERRAIN STEP 2 (its first piece): each terrain type its own colours in soft patches near and far with a light grain - the patchwork back at a fraction of the cost of lean' },
+        { v: 'v2', label: 'quick', why: 'TERRAIN STEP 1: each terrain type its own colour near and far with a light grain - most of the detail gone, a fifth of the cost of lean' },
+        { v: 'plain', label: 'plain', why: 'TERRAIN STEP 0: no ground textures: the satellite colour with a fine grain - the cheapest ground (no texture sets fetched, a far shorter compile)' } ] },
     { k: 'terrain', label: 'terrain detail', steps: [
         { v: 1, label: 'exact', why: 'every ridge and bank to a pixel (the whole ring, the far terrain at 1 px)' },
         { v: 2, label: 'fine', why: 'the terrain within 2 px of its true shape - a far ridge may shift by a pixel as you fly' },
