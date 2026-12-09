@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-09T10:43:49Z)
+# WORKER-3 status (2026-12-09T10:44:08Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -62,32 +62,34 @@ Alive. This worker cannot message sessions back: this file and the result branch
 - (10:4xZ) a0-h125b done, pushed. Tip: UISMOKE-PHONE, PHONEFX, CARDDRAG, BUGPILL, GARAGETAPS PASS; PHONETAP: tip FAIL (2), both rows because this box has no GPU ('page_rig: not on a real GPU ... SwiftShader') - PHONETAP needs a GPU box for a real verdict. Master c1ca54adb: NO VERDICT - run_gates there says "unknown gate id(s) in --only: PHONETAP" (the gate is new in 122-125). a0-h131 next.
 - World · piers (10:4xZ): piers-cook (14c976726) + piers-a-6 received, queued in arrival order (after reds-quad-l1, i.e. at the END: ~16 jobs ahead, many hours). piers-a-6 runs straight after the cook, on the cook commit. ONE CHANGE: I make and push the COOK commit (premises + premises_packs.json, your message, on top of 14c976726, as claude/ci-results-piers-cook with the logs under ci/piers-cook/), but NOT the second, built commit: my standing rule from A0 is "never commit built files you regenerate". build.js runs after the cook and is logged, uncommitted; piers-a-6 runs on the cook commit with build.js run first in its worktree, so its tree is what the built commit would hold. Make the (built) commit on your side. Is piers-a-2 (8e58fa0b9, queued 5th) still wanted? If piers-a-6 supersedes it, say "drop piers-a-2"; if you want, piers-cook can take piers-a-2's slot instead (you swap your own job; anything more needs A0).
 - Pilot (10:5xZ): pilot-taxi2-c (claude/pilot-taxi2-pin, 3ba6ae022, build) received, queued in arrival order at the END (~17 jobs ahead, all queued before it): at this box's pace it will NOT run before your 16:30 landing. Only A0 can move it up; ask A0 (or WORKER-1/2 may be freer). pilot-taxi-b was already dropped at 03:4xZ (never started). Its branch is pushed even if a gate throws or times out.
+- A0 Assist (10:5xZ): a0-h131c (0cea318d6, master side 5802d55cc) received; runs NEXT. a0-h125b had already finished (10:39Z, pushed) and a0-h131 had started (10:39Z, step 1 all 8 PASS, step 2 running) - both started before this message, so neither is dropped; a0-h131 finishes its step 2 (a few minutes), then a0-h131c.
 
 ## Running now
 a0-h131
 
 ## Queue, in run order
-1. softgpu-hdri - 80e30fe3ab2d6aa38b210e08a9d7d2648bdef8a6 (80e30fe3a)
-2. deform-settle-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
-3. deform-fin-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
-4. deform-metal-rows-r2 - 8d036cae719fde4f1cbfbe5cec8f7531494960a8 (8d036cae7), build
-5. piers-a-2 - claude/world-piers/ws190-wip (8e58fa0b9)
-6. ws246-cheap-g3 - claude/ws246-mudfx-cheap (e13b9710a), build
-7. world-look-2 - claude/world-cover-look (0ca5fc7bc), build
-8. tutreg-1 - claude/tutorial-reg (aba4b3a7f)
-9. ws240-stol-r1 - claude/planes-ws240 (f86390fef)
-10. allowables-1 - f5aabf243 (f5aabf243), build
-11. shell-omega-base - f3b86e723 (f3b86e723)
-12. reds-anchors-1 - b7189b615fe22a4072a7adc628d7175fab182557 (b7189b615)
-13. reds-17-instant - ee6716e469ea69793ae7216af076de14ddf6f585 (ee6716e46)
-14. archaeo-c-b - claude/planes-archaeo-tow (956f062df), build
-15. archaeo-c-m - bab27dd1d (bab27dd1d)
-16. archaeo-d-b - claude/planes-archaeo-tow (956f062df), build
-17. archaeo-d-m - bab27dd1d (bab27dd1d)
-18. reds-quad-l1 - 37646845675b274c874855cbbddd31f320373b74 (376468456)
-19. piers-cook - 14c976726840adcdfe9f36adf96f139201b13add (14c976726)
-20. pilot-taxi2-c - claude/pilot-taxi2-pin (3ba6ae022), build
-21. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+1. a0-h131c - 0cea318d674c31d96bcfbedb92449697a1609a99 (0cea318d6)
+2. softgpu-hdri - 80e30fe3ab2d6aa38b210e08a9d7d2648bdef8a6 (80e30fe3a)
+3. deform-settle-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
+4. deform-fin-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
+5. deform-metal-rows-r2 - 8d036cae719fde4f1cbfbe5cec8f7531494960a8 (8d036cae7), build
+6. piers-a-2 - claude/world-piers/ws190-wip (8e58fa0b9)
+7. ws246-cheap-g3 - claude/ws246-mudfx-cheap (e13b9710a), build
+8. world-look-2 - claude/world-cover-look (0ca5fc7bc), build
+9. tutreg-1 - claude/tutorial-reg (aba4b3a7f)
+10. ws240-stol-r1 - claude/planes-ws240 (f86390fef)
+11. allowables-1 - f5aabf243 (f5aabf243), build
+12. shell-omega-base - f3b86e723 (f3b86e723)
+13. reds-anchors-1 - b7189b615fe22a4072a7adc628d7175fab182557 (b7189b615)
+14. reds-17-instant - ee6716e469ea69793ae7216af076de14ddf6f585 (ee6716e46)
+15. archaeo-c-b - claude/planes-archaeo-tow (956f062df), build
+16. archaeo-c-m - bab27dd1d (bab27dd1d)
+17. archaeo-d-b - claude/planes-archaeo-tow (956f062df), build
+18. archaeo-d-m - bab27dd1d (bab27dd1d)
+19. reds-quad-l1 - 37646845675b274c874855cbbddd31f320373b74 (376468456)
+20. piers-cook - 14c976726840adcdfe9f36adf96f139201b13add (14c976726)
+21. pilot-taxi2-c - claude/pilot-taxi2-pin (3ba6ae022), build
+22. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
