@@ -1,1 +1,4 @@
-## step 1/4: cd flyDiy && node tools/_dmg_scar_check.js   [exit running]
+## step 1/4: cd flyDiy && node tools/_dmg_scar_check.js   [exit 1]
+    ok    2J a 3 kJ blow that stops alone: a crater (1), no gouge (0)
+    109/111 checks
+  GATE DMGSCAR: FAIL (2 of 111)
