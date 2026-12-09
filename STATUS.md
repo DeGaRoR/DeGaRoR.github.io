@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-09T23:20:52Z)
+# WORKER-3 status (2026-12-09T23:57:03Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -86,14 +86,14 @@ Alive. This worker cannot message sessions back: this file and the result branch
 - World · map reds (23:1xZ): afb39-r1 (60c2ab236, claude/afb39-land-wip) received, queued in arrival order: after pilot-thu2-c-m (running) and ws170-framecost. 7 steps: the cooks (stop at the first failure; changed/new files under ci/afb39-r1/tree/, list in changed.txt; nothing committed on your branch), the Pacific runs (logs + census.json, w20.svg, csv under ci/afb39-r1/pacific/), then gate batches a..e, a push after each. If the cooks fail, the later steps are skipped rather than run on a half-cooked tree.
 - World · map reds (23:2xZ): afb39-r1 had not started: moved to 147d20cd1 (same branch, same steps, same place: 3rd), with the tw_ski svg (--r 200 --scale 3) added to step 2.
 - World · map reds (23:3xZ): afb39-r1 had not started: moved again to 8129918c6 (not 1b78e59ee); batch b now ends with STORAGE, then node tools/_storage_check.js --selftest with its whole output. Same place (3rd), same branch out.
+- Pilot (00:0xZ): pilot-thu2-c-x and -c-m both done, pushed. Same verdicts on both except SKISARDENT: ALTIPORT FAIL on all 4 shards, TAILWHEEL FAIL (1), ROUNDTRIP FAIL (4), MISSIONFEAS FAIL (2) on both; SKISARDENT x FAIL (1) vs m FAIL (3) - m adds 'PACKED, TAKE-OFF: off in null m' and 'POWDER, TAKE-OFF downhill: off in null m'. The other rows match by check name, numbers moved slightly (e.g. 3d stops on the stand 909.2 vs 913.6 m; PACKED LANDING 6576 vs 5009 member yields).
 
 ## Running now
-pilot-thu2-c-m
+ws170-framecost
 
 ## Queue, in run order
-1. ws170-framecost - 141dc51a5d81310811aaf76a86b8528c0f37b616 (141dc51a5), build
-2. afb39-r1 - 8129918c64f44d91b874ecede18424d4e1df92cc (8129918c6)
-3. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+1. afb39-r1 - 8129918c64f44d91b874ecede18424d4e1df92cc (8129918c6)
+2. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
@@ -188,6 +188,7 @@ pilot-thu2-c-m
 | jp-game-1 | 9146c3db0 | claude/ci-results-jp-game-1 |
 | pavlod-c | eedf761c0 | claude/ci-results-pavlod-c |
 | pilot-thu2-c-x | 956768327 | claude/ci-results-pilot-thu2-c-x |
+| pilot-thu2-c-m | 03e8b05d2 | claude/ci-results-pilot-thu2-c-m |
 | master-node-e2795-sk3of3 (batches 1-2 of 8) | e27956091 | claude/ci-results-master-node-e2795-sk3of3 |
 
 Dropped on request: mapreds-flat-g1/-g2 (-> mapreds-flat-r2), mapreds-parked-r3 (-> r4), ws252-battplace (-> -r2), ws233-trio-r2, fleet-probe-d1arch, pl-wt-c (-> pl-wt-g), pilot-ws175-c2 (sent to WORKER-2 by Pilot, 06:55Z).
