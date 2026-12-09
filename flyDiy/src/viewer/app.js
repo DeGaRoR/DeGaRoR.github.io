@@ -14114,24 +14114,30 @@
     SCN.kind = m ? m[1] : null;
     const f = GFN('freeze', null); SCN.freeze = f == null ? null : +f;
   } catch (e) {}
-  // the float: its site (world x, z, yaw), its deck (local, x along it, +z the shore side with the pile guides), the open
-  // flank -z between the main float's -x end and the -z finger (x 11 +- 0.8), the deck 0.42 over the water
+  // the float: its site (world x, z, yaw), its deck (the item's own frame, x along it, +z the flank with the pile guides,
+  // drawn turned half round - scYaw below), the fingers (-5 on +z, 11 on -z, +- 0.8), the deck 0.42 over the water
   const SCENE_DOCK = { site: { x: -3351, z: -9114, yaw: -2.3213 }, L: 26, W: 3.2, freeboard: 0.42,
     fingers: [{ x: -5, z0: 1.6, z1: 14.6, w: 1.6 }, { x: 11, z0: -14.6, z1: -1.6, w: 1.6 }],
-    // THE BERTH (8 Dec, the GPU still): the -z finger's -x side, out in open water. The main float's open flank was the
-    // first berth, and the seaplane base's trestle (mk_mp_air, its deck 2.5-3.5 m up) crosses over the float there: a high
-    // wing moored alongside ran under its deck and the aeroplane capsized. A deck edge in the float's frame: o its point at
-    // s 0, u along it, n outward (to the water), `at` the station the CG stands abreast, s the edge's run; the walk comes
-    // along the main float (via, float-local points) and down the berth's lane (laneD: the lane's d, inboard < 0)
-    berth: { o: [10.2, -1.6], u: [0, -1], n: [-1, 0], at: 8, s: [0, 13], laneD: -0.8, via: [[11.5, 0.35], [11.0, -1.0]] },
+    // THE BERTH (9 Dec, the float as it is drawn): the +z finger's +x side, out in open water. The seaplane base's trestle
+    // (mk_mp_air, its deck 2.5-3.5 m up) crosses the main float on the diagonal, over the -z finger's root and the main
+    // float's flanks (8 Dec: a high wing moored under it capsized); the +z finger is clear of it beyond z 4. A deck edge in
+    // the float's frame: o its point at s 0, u along it, n outward (to the water), `at` the station the CG stands abreast,
+    // s the edge's run; the walk comes along the main float clear of the trestle (via, float-local points) and up the
+    // berth's lane (laneD: the lane's d, inboard < 0) - on the finger's far half: a guide pile stands on its near half at
+    // the root (x -5.0 .. -4.2, z 1.2 .. 3.0 in the collider), and the main float's flank piles reach z 1.0
+    berth: { o: [-4.2, 1.6], u: [0, 1], n: [1, 0], at: 9, s: [0, 13], laneD: -1.2, via: [[2.5, 0.6], [-5.4, 0.6]] },
     clear: 0.60,             // its hull / floats this far off the DRAWN edge: the float's collider (1 m cells on the item's
                              // lattice) runs 0.4 m past it - at 0.30 the floats sat in it and were shoved up the side (8 Dec)
-    // the cargo, deck-local (x along, z across: -1.6 the open flank) - stood off the walkers' lane
-    cargo: [['pallets_stack', -10.6, 0.7, 0.2], ['crate_wood_a', -9.1, 0.8, 1.4], ['crate_wood_b', -9.3, 0.9, 0.6],
-            ['bags_stack', -11.8, -0.6, 0.0], ['handtruck', -7.2, -0.9, 2.2], ['crate_wood_a', -7.6, -0.9, 0.3],
-            ['person_john', -6.6, -0.3, -1.9], ['drum_steel', -12.2, 1.1, 0.0], ['box_cardboard', -8.4, 1.2, 0.9]],
+    // the cargo, deck-local (x along, z across: +-1.6 the flanks), on the main float's +x reach out from under the trestle
+    // and off the walkers' lane
+    cargo: [['pallets_stack', 6.4, 0.7, 0.2], ['crate_wood_a', 7.9, 0.8, 1.4], ['crate_wood_b', 7.7, -0.1, 0.6],
+            ['bags_stack', 5.2, -0.6, 0.0], ['handtruck', 9.8, -0.9, 2.2], ['crate_wood_a', 9.4, 0.2, 0.3],
+            ['person_john', 10.4, -0.3, -1.9], ['drum_steel', 4.8, 1.1, 0.0], ['box_cardboard', 8.6, 1.2, 0.9]],
     luggage: [['load_suitcase', 0.9, 0.0], ['load_fishbox', 1.5, 0.5], ['load_tote', 1.2, -0.6]] };   // by the door: along, across
-  const scDock = SCENE_DOCK, scC = Math.cos(scDock.site.yaw), scS = Math.sin(scDock.site.yaw);
+  // (9 Dec, the GPU still: the luggage stood on the water, the finger on the aeroplane's far side) THE FLOAT IS DRAWN TURNED HALF
+  // ROUND: placeSite (src/core/27_premises.js) stands a site's item at at.yaw + PI + item.yaw - the scene's frame is the
+  // drawn float's (scYaw), `site` the record's (GATE SCENES reads the turn off placeSite's source)
+  const scDock = SCENE_DOCK, scYaw = scDock.site.yaw + Math.PI, scC = Math.cos(scYaw), scS = Math.sin(scYaw);
   // _pier_fixture.js's convention: world = (x + lx c + lz s, z - lx s + lz c); local = (dx c - dz s, dx s + dz c)
   const scToW = (lx, lz) => [scDock.site.x + lx * scC + lz * scS, scDock.site.z - lx * scS + lz * scC];
   const scToL = (x, z) => { const dx = x - scDock.site.x, dz = z - scDock.site.z; return [dx * scC - dz * scS, dx * scS + dz * scC]; };
@@ -14263,9 +14269,9 @@
     const D = scDock, dr = sceneDoor();
     if (SCN.kind === 'dock') {
       const yD = scWater(scDock.site.x, scDock.site.z) + D.freeboard;
-      for (const [k, lx, lz, ry] of D.cargo) { const w = scToW(lx, lz); sceneProp(k, w[0], w[1], scDock.site.yaw + ry, yD); }
+      for (const [k, lx, lz, ry] of D.cargo) { const w = scToW(lx, lz); sceneProp(k, w[0], w[1], scYaw + ry, yD); }
       if (dr) {
-        const B = scB, db = scToB(dr.d[0], dr.d[1]), yB = scDock.site.yaw - Math.atan2(B.u[1], B.u[0]);
+        const B = scB, db = scToB(dr.d[0], dr.d[1]), yB = scYaw - Math.atan2(B.u[1], B.u[0]);
         for (const [k, a, b] of D.luggage) { const w = scBW(db[0] + a, -(0.5 + b * 0.5)); sceneProp(k, w[0], w[1], yB + 0.3 * b, yD); }
         // the path: along the main float from its +x end (via), down the berth's lane abreast the door, then across to the
         // edge at the door; at the door they face the aeroplane (the edge's outward normal: crowd.js's face = atan2 of it)
@@ -14305,13 +14311,13 @@
   // the walkers' clock: held at &freeze=N seconds into the walk
   const sceneCrowdDt = dt => (SCN.phase === 3 && SCN.freeze != null && SCN.walkT >= SCN.freeze) ? 0 : dt;
   // (the rig's read: `drift` is the CG's horizontal distance from the mooring now, `up` the aeroplane's up axis - upright 1,
-  // `fwd` its nose in plan and `along` the float's +x: moored, |fwd . along| ~ 1)
+  // `fwd` its nose in plan and `along` the berth's run in the world: moored, |fwd . along| ~ 1)
   window.FLYDIY_SCENE = () => ({ kind: SCN.kind, phase: SCN.phase, walkT: SCN.walkT, freeze: SCN.freeze, moor: SCN.moor,
     moorLog: SCN.moorLog || null,
     drift: (() => { try { const c = sim.cgPos(), m = SCN.moor; return m ? Math.hypot(c[0] - m.at[0], c[2] - m.at[2]) : null; } catch (e) { return null; } })(),
     up: (() => { try { return sim.axes()[1][1]; } catch (e) { return null; } })(),
     fwd: (() => { try { const x = sim.axes()[0], L = Math.hypot(x[0], x[2]) || 1; return [-x[0] / L, -x[2] / L]; } catch (e) { return null; } })(),
-    along: [scC, -scS],
+    along: scDirW(scB.u),
     props: SCN.props.map(g => g.name), door: (() => { try { return sceneDoor(); } catch (e) { return null; } })(),
     dock: { site: scDock.site, toW: (lx, lz) => scToW(lx, lz) } });
   // G2404 (SEATS-OUT) -> G2715 (CREW-SEATS): the chairs the accepted load took out are the crew layer's to leave out

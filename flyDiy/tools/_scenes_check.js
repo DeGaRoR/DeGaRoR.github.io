@@ -3,7 +3,7 @@
 // them to the world they were written for, reading files only (no page, no GPU, ~1 s):
 //   1. the float the dock scene moors to is the fixture's (tools/fixtures/island_jolene.json mk_mf_air): its site, its
 //      preset with the site's P - length, width, freeboard, the fingers where buildFloat lays them (tools/_marine_gen.js)
-//   2. the berth: a deck edge (the -z finger, out of the trestle's way), the station with room along it, the hull clear of
+//   2. the berth: a deck edge (the +z finger, out of the trestle's way), the station with room along it, the hull clear of
 //      the float's collider, the aeroplane's room (a wing's height) clear of the float and the trestle
 //   3. the cargo stands on the deck, off the passengers' lane; every cargo and luggage key is a prop the page carries
 //   4. the mooring is a POSE (simHostPlace `pose`: a reset sim placed by the core's placeAtAerodrome, the worker's CORE),
@@ -29,6 +29,17 @@ const J = JSON.parse(read('tools/fixtures/island_jolene.json'));
 const site = J.layers.sites.find(s => s.id === 'mk_mf_air');
 yes(!!site && Math.abs(site.at.x - D.site.x) < 0.01 && Math.abs(site.at.z - D.site.z) < 0.01 && Math.abs((site.at.yaw + ((site.items[0] || {}).yaw || 0)) - D.site.yaw) < 1e-4,
   'the site: mk_mf_air at (' + (site && [site.at.x, site.at.z, site.at.yaw].join(', ')) + ') = the scene\'s (' + [D.site.x, D.site.z, D.site.yaw].join(', ') + ')');
+// (9 Dec, the GPU still: the luggage stood on the water) THE DRAWN TURN: placeSite (src/core/27_premises.js) stands a site's
+// item at at.yaw + PI + item.yaw. Read off its source; the scene's frame (app.js scYaw) and the colliders' fixture
+// (_pier_fixture.js) must both take it, or the berth is drawn on the other side of the float from where it was written
+const turnOf = (src, re) => { const m = src.match(re); return m ? (m[1] ? Math.PI : 0) : null; };
+const TURN = turnOf(read('src/core/27_premises.js'), /function placeSite[\s\S]{0,900}?const yaw = \(SF\.at\.yaw \|\| 0\)( \+ Math\.PI)? \+ \(it\.yaw \|\| 0\);/);
+const tApp = turnOf(app, /scYaw = scDock\.site\.yaw( \+ Math\.PI)?,/);
+const tFix = turnOf(read('tools/_pier_fixture.js'), /const yaw = site\.at\.yaw( \+ Math\.PI)? \+ \(it\.yaw \|\| 0\)/);
+yes(TURN != null && tApp === TURN && tFix === TURN, 'the drawn turn: placeSite stands a site item at at.yaw ' + (TURN ? '+ PI ' : '') + '+ item.yaw (' +
+  (TURN == null ? 'NOT FOUND in 27_premises.js' : 'read off its source') + '); the scene\'s frame ' + (tApp == null ? 'has no scYaw' : (tApp ? '+ PI' : '+ 0')) +
+  ', the colliders\' fixture ' + (tFix == null ? 'not found' : (tFix ? '+ PI' : '+ 0')));
+const YAW = D.site.yaw + (TURN || 0);   // the float's drawn yaw
 const ctx = { console, Math, JSON, Object, Array, Map, Set, Float32Array, Float64Array, Int32Array, Int16Array, Uint8Array, Uint16Array, isFinite, Number, String, CORE_MATH: Math };
 ctx.window = ctx; vm.createContext(ctx);
 for (const f of ['tools/_house_kit.js', 'tools/_marine_gen.js']) vm.runInContext(read(f), ctx, { filename: f });
@@ -63,6 +74,7 @@ yes(D.clear >= 0.2 && D.clear <= 0.8, 'the hull stands ' + D.clear + ' m off the
 // (8 Dec, the first draft: the floatplane broke up at its mooring) THE COLLIDER, NOT THE DRAWING: the float as the game
 // registers it (_pier_fixture.js: 1 m cells on the item's lattice) reaches past its drawn flank. The hull's side at the
 // station, 5 cm toward the float, must be free of it from the water to the deck, 6 m fore and aft of the station
+let headHit = null;   // (x, z, y) float-local -> the first collider standing there (section 3: the walkers' heads)
 {
   let OB = null, F = null, T = null;
   try {
@@ -73,10 +85,11 @@ yes(D.clear >= 0.2 && D.clear <= 0.8, 'the hull stands ' + D.clear + ' m off the
   } catch (e) { console.log('  (' + (e && e.message) + ')'); F = null; }
   yes(!!F && !!T, 'the float\'s and the trestle\'s colliders load (_pier_fixture.js on src/core/29_obstacles.js)');
   if (F && T) {
-    const c = Math.cos(D.site.yaw), sn = Math.sin(D.site.yaw), o = [0, 0, 0];
+    const c = Math.cos(YAW), sn = Math.sin(YAW), o = [0, 0, 0];
     // a float-local point at height y over the water, in a registered shape (both fixtures stand on water 0)
     const inR = (R, x, y, z) => !!OB.penetration(R.rec, D.site.x + x * c + z * sn, R.rec.y0 + y, D.site.z - x * sn + z * c, o);
     const inB = (R, s, d, y) => { const l = BL(s, d); return inR(R, l[0], y, l[1]); };
+    headHit = (x, z, y) => [['float', F], ['trestle', T]].find(([, R]) => inR(R, x, y, z));
     const hits = [];
     for (let s = B.at - 6; s <= B.at + 6 + 1e-9; s += 0.5)
       for (const y of [0.05, 0.2, 0.4]) if (inB(F, s, D.clear - 0.05, y)) hits.push(s.toFixed(1) + '/' + y);
@@ -112,6 +125,13 @@ for (const [a, b] of legs) {
     if (!onDeckL(x, z)) offPath.push(x.toFixed(1) + ',' + z.toFixed(1));
     for (const cg of D.cargo) if (Math.hypot(cg[1] - x, cg[2] - z) < 0.6) nearPath.add(cg[0]); }
 }
+// (9 Dec) and nothing of the float (its guide piles) or the trestle stands in it from the deck to a walker's head
+const inHead = [];
+if (headHit) for (const [a, b] of legs) { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.ceil(L / 0.25));
+  for (let k = 0; k <= n; k++) { const x = a[0] + (b[0] - a[0]) * k / n, z = a[1] + (b[1] - a[1]) * k / n;
+    for (const y of [D.freeboard + 0.6, D.freeboard + 1.2, D.freeboard + 1.8]) { const h = headHit(x, z, y); if (h) { inHead.push(h[0] + ' ' + x.toFixed(1) + ',' + z.toFixed(1) + '/' + y.toFixed(1)); break; } } } }
+yes(!!headHit && !inHead.length, 'the passengers\' path has head room: no pile of the float nor the trestle in it to 1.8 m over the deck' + (headHit ? '' : ' (no colliders)') +
+  (inHead.length ? ' - ' + inHead.length + ' samples, first ' + inHead.slice(0, 4).join(', ') : ''));
 yes(!offPath.length && !nearPath.size, 'the passengers\' path (via ' + JSON.stringify(B.via) + ', the berth\'s lane d ' + B.laneD + ', the edge) is on the deck and clear of the cargo' +
   (offPath.length ? ' - off the deck at ' + offPath.slice(0, 4).join(' ') : '') + (nearPath.size ? ' - by ' + [...nearPath].join(', ') : ''));
 // every key a prop the page carries: a registry pack names it
