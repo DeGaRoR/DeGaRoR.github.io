@@ -55,3 +55,16 @@ wall             137.2 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 ===== EXIT 1 2026-12-09T01:44:44Z
+===== CMD 2/4 2026-12-09T01:44:46Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=BATTPLACE
+=== BATTPLACE ===
+  ok    Cub on an aft ring {"st":0.4,"y":0.5,"x":0.4}: the drawn battBox's centre is within 2 cm of the billed one - across the section 0.0 cm, fore/aft 0.0 cm (half its depth 4.0 cm); drawn [2.304, 0.635, 0.150], billed [2.304, 0.635, 0.150]
+  ok    Cub on an aft ring {"st":0.4,"y":0.5,"x":0.4}: the box stays inside its ring's section - y 0.551..0.719 in 0.185..1.085, z 0.061..0.239 in +-0.375
+GATE BATTPLACE: PASS
+
+──────── summary ────────
+BATTPLACE PASS    15.7 s
+total             15.7 s
+wall              15.7 s  (jobs 2)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-09T01:45:02Z
