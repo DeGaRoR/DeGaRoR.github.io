@@ -6,3 +6,5 @@
   GATE OBSTACLE: FAIL
     FAIL the garage clears the scene's cargo
   GATE SCENES: FAIL
+## step 2/2: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=PAGERIG   [exit 0]
+  GATE PAGERIG: PASS
