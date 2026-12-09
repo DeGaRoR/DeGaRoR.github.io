@@ -6,9 +6,22 @@ MUDDEPOSIT PASS
 PHONEFX FAIL (GATE PHONEFX: FAIL (1))
     FAIL the render scale is the preset's (1) while profile.js scale is null
 GFXLOOK PASS
-SOFTGROUND PENDING (not run yet)
-SKIS PENDING (not run yet)
-SOILWET PENDING (not run yet)
-WEATHER PENDING (not run yet)
-MEDIA PENDING (not run yet)
-FRAMECOST PENDING (not run yet)
+SOFTGROUND PASS
+SKIS PASS
+SOILWET PASS
+WEATHER PASS
+MEDIA PASS
+FRAMECOST FAIL (GATE FRAMECOST: FAIL (13))
+    FAIL cub stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 683532
+    FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+    FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+    FAIL cub boot/garage:landing/draws.total rose 12304 -> 12540
+    FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 13962
+    FAIL cessna stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+    FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+    FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14520
+    FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 70351
+    FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16467
+    FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
