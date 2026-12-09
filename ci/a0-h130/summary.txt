@@ -1,16 +1,4 @@
-## step 1/2: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --jobs=2 --only=DMGDAMP,DMGFABRIC,DMGSCAR,DMGFPS,HULL,SIMWORKER,TAILWHEEL,WILGAGEAR,DMGDETERMINISM,JOIN,DMGSETTLE,DMGWRECK,ENGTORQUE,TREECRASH,DMGCLUSTERS,TAXICLEAR,LINEUP,TAKEOFF,PILOT,OBSTACLE,WINCH,COMMITHYGIENE   [exit running]
-  NO VERDICT DMGDAMP (still running)
-  NO VERDICT DMGFABRIC (still running)
-  NO VERDICT DMGSCAR (still running)
-  NO VERDICT HULL (still running)
-  NO VERDICT SIMWORKER (still running)
-  NO VERDICT DMGDETERMINISM (still running)
-  NO VERDICT JOIN (still running)
-  NO VERDICT DMGSETTLE (still running)
-  NO VERDICT DMGWRECK (still running)
-  NO VERDICT ENGTORQUE (still running)
-  NO VERDICT OBSTACLE (still running)
-  NO VERDICT COMMITHYGIENE (still running)
+## step 1/2: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --jobs=2 --only=DMGDAMP,DMGFABRIC,DMGSCAR,DMGFPS,HULL,SIMWORKER,TAILWHEEL,WILGAGEAR,DMGDETERMINISM,JOIN,DMGSETTLE,DMGWRECK,ENGTORQUE,TREECRASH,DMGCLUSTERS,TAXICLEAR,LINEUP,TAKEOFF,PILOT,OBSTACLE,WINCH,COMMITHYGIENE   [exit 1]
   GATE PILOT: PASS
   GATE PILOT: PASS
   GATE PILOT: PASS
@@ -44,3 +32,48 @@
     FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.915 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at
   GATE DMGCLUSTERS: FAIL
   GATE DMGFPS: PASS
+    FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+    FAIL  metal trunk-0: every detached piece still at 15 s (fastest 0.197 m/s)
+    FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-44.4, -4.3 cm; within +2 / -25)
+  GATE DMGSETTLE: FAIL
+  GATE DMGWRECK: PASS
+  GATE DMGDAMP: PASS
+    FAIL  metal t25: damage OFF - the base's bits (38d6f49a9beb), no tie store
+    FAIL  metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (87d95e6d2b1d)
+    FAIL  metal t0: damage OFF - the base's bits (503b2cbf918c), no tie store
+    FAIL  metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (484b68af7490)
+  GATE DMGFABRIC: FAIL
+    FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+    FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+    FAIL  4L the live trail: strokes on the page from 1.26666666666658 s, the seal at 1.3833333333331717 s (the first contact 1.3333333333332038 s); 217 strokes, at most 5 a frame (cap 64), every one queued for the page
+    FAIL  2J 30 m/s into a trunk, the centreline: 1 skipping run(s) the reader saw (6 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it - node 55 (6 touchdowns): 0 % in one gouge, 1 craters on it
+  GATE DMGSCAR: FAIL (4 of 109)
+    FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
+    FAIL  cub/noseover/on: Chromium 158.0.8127.88 3c047991db91fe28 (24 broken, 10812.8 J) - node 89d80d17594e1788 (24)
+    FAIL  cub/trunk0/on: Chromium 158.0.8127.88 b258e35b4c1e6110 (105 broken, 26867.6 J) - node 5efbd7e4dbf72ad9 (104)
+    FAIL  cub/trunk25/on: Chromium 158.0.8127.88 d2754e4c10722e16 (54 broken, 13775.6 J) - node 75e60fbc611b188b (54)
+    FAIL  cub/trunk0/off: Chromium 158.0.8127.88 2ac9efa5937c59ff (0 broken, 0.0 J) - node e00dd797df7e752e (0)
+    FAIL  cub/flight/off: Chromium 158.0.8127.88 e61cf1c42e6c975c (0 broken, 0.0 J) - node f223d3aeaf5aa2de (0)
+    FAIL  jodel/taxi/on: Chromium 158.0.8127.88 a23a460f9230cd25 (0 broken, 0.0 J) - node eba6854a02dc5e2e (0)
+    FAIL  jodel/noseover/on: Chromium 158.0.8127.88 bac03862f3cb6664 (17 broken, 730.4 J) - node 4d88c0a7d2f1be38 (17)
+    FAIL  jodel/trunk0/on: Chromium 158.0.8127.88 99186e443c495d2c (134 broken, 15882.6 J) - node 0ff430e31aefae6b (134)
+    FAIL  jodel/trunk25/on: Chromium 158.0.8127.88 d54de2cbe6b4dfe4 (74 broken, 5633.6 J) - node a4b55b215c62924d (74)
+    FAIL  jodel/trunk0/off: Chromium 158.0.8127.88 1131754e58c8bd69 (0 broken, 0.0 J) - node 48263018b9dc7b3b (0)
+    FAIL  jodel/flight/off: Chromium 158.0.8127.88 d4a6078f4f5c0b58 (0 broken, 0.0 J) - node 3a13830d32c99ed7 (0)
+    FAIL  metal/taxi/on: Chromium 158.0.8127.88 415337cfc850280e (0 broken, 0.0 J) - node 378c1aa8814e8ac5 (0)
+    FAIL  metal/noseover/on: Chromium 158.0.8127.88 c34767062a75079c (15 broken, 3506.5 J) - node dca2b33047b042cf (15)
+    FAIL  metal/trunk0/on: Chromium 158.0.8127.88 68fd83f49e723484 (173 broken, 41955.3 J) - node d8c208f73a4e9aef (173)
+    FAIL  metal/trunk25/on: Chromium 158.0.8127.88 1915d678ad3f2a7e (48 broken, 19235.5 J) - node 6b120ca8b17e88a8 (48)
+    FAIL  metal/trunk0/off: Chromium 158.0.8127.88 b3ba41fae4e62669 (0 broken, 0.0 J) - node d769688239e44c44 (0)
+    FAIL  metal/flight/off: Chromium 158.0.8127.88 9da839a4ceb35bb9 (0 broken, 0.0 J) - node 1f325de10cc643b4 (0)
+    FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ
+  GATE DMGDETERMINISM: FAIL
+  GATE COMMITHYGIENE: PASS
+  GATE JOIN: PASS
+  GATE SIMWORKER: PASS
+    FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+  GATE OBSTACLE: FAIL
+  GATE HULL: PASS
+  FAIL SIGN swirl: the Lycoming hand + (hands-off swing, + = left) - -36.7590
+  FAIL SIGN swirl: the other hand mirrors it (25 %) - 36.7590 vs 36.7590
+  GATE ENGTORQUE: FAIL (2)
