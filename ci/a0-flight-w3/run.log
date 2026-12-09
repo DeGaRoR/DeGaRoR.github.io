@@ -1,0 +1,33 @@
+##### step 1/2: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TAXICLEAR,LINEUP,TAKEOFF,PILOT,OBSTACLE
+[run_gates] 0/10 jobs done · running PILOT/0 30 s, PILOT/1 30 s
+[run_gates] 0/10 jobs done · running PILOT/0 60 s, PILOT/1 60 s
+[run_gates] 0/10 jobs done · running PILOT/0 90 s, PILOT/1 90 s
+[run_gates] 0/10 jobs done · running PILOT/0 120 s, PILOT/1 120 s
+[run_gates] 0/10 jobs done · running PILOT/0 150 s, PILOT/1 150 s
+[run_gates] 0/10 jobs done · running PILOT/0 180 s, PILOT/1 180 s
+[run_gates] 0/10 jobs done · running PILOT/0 210 s, PILOT/1 210 s
+[run_gates] 1/10 jobs done · running PILOT/0 240 s, PILOT/2 21 s
+[run_gates] 1/10 jobs done · running PILOT/0 270 s, PILOT/2 51 s
+[run_gates] 1/10 jobs done · running PILOT/0 300 s, PILOT/2 81 s
+[run_gates] 2/10 jobs done · running PILOT/2 111 s, TAKEOFF 19 s
+[run_gates] 2/10 jobs done · running PILOT/2 141 s, TAKEOFF 49 s
+[run_gates] 2/10 jobs done · running PILOT/2 171 s, TAKEOFF 79 s
+[run_gates] 2/10 jobs done · running PILOT/2 201 s, TAKEOFF 109 s
+[run_gates] 2/10 jobs done · running PILOT/2 231 s, TAKEOFF 139 s
+[run_gates] 2/10 jobs done · running PILOT/2 261 s, TAKEOFF 169 s
+=== PILOT ===
+--- shard 0/3 (311.7 s) ---
+  ok     STOL: the gain rides the shakedown and the sheet (the first read 0 ms: no probe sims at the roll's start)
+   [STOL-QUAL part: 84 s wall]
+GATE PILOT: PASS
+--- shard 1/3 (219.3 s) ---
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+--- shard 2/3 (286.9 s) ---
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+[run_gates] 3/10 jobs done · running TAKEOFF 199 s, LINEUP 4 s
+[run_gates] 3/10 jobs done · running TAKEOFF 229 s, LINEUP 34 s
+[run_gates] 3/10 jobs done · running TAKEOFF 259 s, LINEUP 64 s

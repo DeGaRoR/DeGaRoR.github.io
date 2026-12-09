@@ -1,0 +1,8 @@
+## step 1/2: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TAXICLEAR,LINEUP,TAKEOFF,PILOT,OBSTACLE   [exit running]
+  NO VERDICT TAXICLEAR (still running)
+  NO VERDICT LINEUP (still running)
+  NO VERDICT TAKEOFF (still running)
+  NO VERDICT OBSTACLE (still running)
+  GATE PILOT: PASS
+  GATE PILOT: PASS
+  GATE PILOT: PASS
