@@ -179,6 +179,26 @@ const INSTRUMENT = `(() => {
     console.log('  eyes ' + JSON.stringify(eyes));
     for (const k of ['field', 'muskeg', 'forest', 'shore']) if (eyes && eyes[k]) VIEW['eye_' + k] = { free: eyes[k].slice(0, 5) };
   }
+  // FAR EYES (9 Dec): eye_bush - the blueberry (alp_vaccinium) stand 200 m down the Hiking Strip (w8; bench1201 mtn_census_after: 116 in
+  // one 20 m bin), 9 m off at 1.6 m, the bush shading's still (WS-127 / WS-222); w15_taxi / w15_appr - the Plateau Wild Strip (w15,
+  // 831 m of grass; A0 9 Dec: "a steady 30 at gamer on the 3080" with the heavy cover): its axis the flattest line through its centre
+  // (36 headings, +-300 m), the taxi eye 350 m before the centre at 2.5 m looking down the strip, the approach 1.5 km out on a 3 deg path
+  if (VIEWS.some(v => v === 'eye_bush' || /^w15_/.test(v))) {
+    const far = await ev(`(() => { const W = FLIGHT_PROBE.world(), H = (x, z) => W.terrainH(x, z), out = {};
+      const look = (ex, ey, ez, tx, ty, tz) => [+ex.toFixed(1), +ey.toFixed(2), +ez.toFixed(1), +Math.atan2(tx - ex, -(tz - ez)).toFixed(3), +Math.atan2(ty - ey, Math.hypot(tx - ex, tz - ez)).toFixed(3)];
+      { const T = [4235.0, -16406.9], E = [T[0] - 6.4, T[1] + 6.4]; out.bush = look(E[0], H(E[0], E[1]) + 1.6, E[1], T[0], H(T[0], T[1]) + 0.3, T[1]); }
+      { const c = [740, -8994], h0 = H(c[0], c[1]); let best = 1e9, hd = 0;
+        for (let i = 0; i < 36; i++) { const a = i * Math.PI / 36, dx = Math.cos(a), dz = Math.sin(a); let s = 0;
+          for (let d = -300; d <= 300; d += 25) { const h = H(c[0] + dx * d, c[1] + dz * d), lin = h0 + (H(c[0] + dx * 300, c[1] + dz * 300) - H(c[0] - dx * 300, c[1] - dz * 300)) * d / 600; s += Math.abs(h - lin); }
+          if (s < best) { best = s; hd = a; } }
+        const dx = Math.cos(hd), dz = Math.sin(hd), tx = c[0] - dx * 415, tz = c[1] - dz * 415, th = H(tx, tz);
+        const ex = c[0] - dx * 350, ez = c[1] - dz * 350; out.w15_taxi = look(ex, H(ex, ez) + 2.5, ez, c[0] + dx * 400, H(c[0] + dx * 400, c[1] + dz * 400) + 2.5, c[1] + dz * 400);
+        const ax = tx - dx * 1500, az = tz - dz * 1500; out.w15_appr = look(ax, th + 1500 * Math.tan(3 * Math.PI / 180), az, tx, th, tz); out.w15_hdg = +hd.toFixed(3); out.w15_dev = +(best / 25).toFixed(2); }
+      return out; })()`);
+    console.log('  far eyes ' + JSON.stringify(far));
+    if (far && far.bush) VIEW.eye_bush = { free: far.bush };
+    if (far && far.w15_taxi) { VIEW.w15_taxi = { free: far.w15_taxi }; VIEW.w15_appr = { free: far.w15_appr }; }
+  }
   const place = async v => { await ev(pause); if (!VIEW[v]) throw new Error('no such view (not found round the stand?): ' + v);
     if (VIEW[v].free) { await ev('FLIGHT_PROBE.devFree(' + VIEW[v].free.join(',') + ')'); return; }
     await ev("(()=>{const FP=FLIGHT_PROBE; if (FP.camModeNow && FP.camModeNow()!=='orbit') FP.camMode('orbit'); return 1;})()");
@@ -198,7 +218,7 @@ const INSTRUMENT = `(() => {
   const rows = [];
   for (let rep = 0; rep < REPEAT; rep++) for (const v of VIEWS) {
     if (!VIEW[v]) { console.log('  ' + v + ': not found round the stand - skipped'); continue; }
-    await place(v); await sleep(VIEW[v].free ? 10000 : 2500);
+    await place(v); await sleep(VIEW[v].free ? (v === 'eye_bush' || /^w15_/.test(v) ? 25000 : 10000) : 2500);   // (the far eyes: kilometres from the stand - the cover, the rock map and the ground stream in)
     for (const V of VARIANTS) {
       const how = await apply(V);
       await ev(pause); await place(v); await sleep(2000); await ev('FLIGHT_PROBE.camSet(' + VIEW[v].cam.join(',') + ')');
