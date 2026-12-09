@@ -8578,6 +8578,49 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // actually is. It says so now.
     console.warn('premises: the record is here and RENDER_PREMISES is not loaded - nothing of the place will draw');
   }
+  // FAR STRIPS (PAV-FAR-LOD, A0 9 Dec: the w15 bench - 'pavement / runways and aprons' 5.4 M triangles in 9 draws, 10-16 ms
+  // of a 36-42 ms frame at the taxi). A strip's ribbon is refined for its bumps (rows to STRIP_MICRO.REFINE_MIN along,
+  // REFINE_MIN_V across) and drawn so at any distance - three.js culls by the frustum only. Graphics > terrain > 'far strips'
+  // (gfx_settings 'pavlod', a FREE row, default 'full' = today, nothing swapped and nothing built): 'coarse' draws a strip
+  // whose box is past STRIPLOD.far metres from the eye on the COARSE form (the same builder, its refinement off - NEAR FIRST's
+  // coarse strip: 47 k vertices for all of Jolene against 2.1 M), built once when first wanted, swapped back inside
+  // far - hyst. The near strip and the wheels never change (the wheels read world.terrainH, never a mesh). A coarse form whose
+  // attributes are not the refined one's is refused (counted, the strip stays refined). Live: window.FLYDIY_STRIPLOD.
+  var STRIPLOD = { meshes: new Set(), far: 900, hyst: 80, every: 250, t: 0, coarse: 0, built: 0, refused: 0, swaps: 0, mode: 'full' };
+  if (typeof window !== 'undefined') window.FLYDIY_STRIPLOD = STRIPLOD;
+  const stripLodAdd = (pm, a, sd) => { pm.userData.stripLod = { a, sd, near: pm.geometry, far: null, no: false }; STRIPLOD.meshes.add(pm); };
+  const stripLodCoarse = L => {
+    const g = PAV.stripGeometry(THREE, Object.assign({}, L.sd, { refine: false, refineMin: 0, refineMinV: 0 })), N = L.near;
+    if (N.attributes.aPavId) {   // the table (G925): the near geometry's row on every vertex, aPavK and uv dropped as make() drops them
+      const row = N.attributes.aPavId.getX(0);
+      g.setAttribute('aPavId', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count).fill(row), 1));
+      if (g.attributes.aPavK) g.deleteAttribute('aPavK'); if (g.attributes.uv) g.deleteAttribute('uv');
+    }
+    const ka = Object.keys(N.attributes).sort().join(), kb = Object.keys(g.attributes).sort().join();
+    if (ka !== kb || !!N.index !== !!g.index) { g.dispose(); STRIPLOD.refused++; return null; }
+    if (N.userData.pavRow) g.userData.pavRow = N.userData.pavRow;   // whichever form stands when the strip is taken away frees the row
+    STRIPLOD.built++; return g;
+  };
+  function stripLodApply(eye) {   // a declaration (hoisted) over a var: dayApply may run before the strips' stage stands
+    if (!STRIPLOD) return;
+    const G = typeof window !== 'undefined' && window.GFX && window.GFX.get ? window.GFX.get() : null;
+    const on = !!(G && G.pavlod === 'coarse'); STRIPLOD.mode = on ? 'coarse' : 'full';
+    if (!on && !STRIPLOD.coarse) { for (const pm of STRIPLOD.meshes) if (!pm.parent) STRIPLOD.meshes.delete(pm); return; }   // today: nothing swapped
+    const now = performance.now(); if (now - STRIPLOD.t < STRIPLOD.every) return; STRIPLOD.t = now;
+    let n = 0;
+    for (const pm of STRIPLOD.meshes) {
+      const L = pm.userData.stripLod;
+      if (!pm.parent) {   // the strip was taken away (a repaint, a landing, the world's end): the form not standing is ours to free
+        const other = pm.geometry === L.far ? L.near : L.far; if (other) other.dispose(); STRIPLOD.meshes.delete(pm); continue;
+      }
+      const d = on ? stripBoxDist(L.a, eye.x, eye.z) : 0, isFar = pm.geometry === L.far && !!L.far;
+      const want = on && (isFar ? d > STRIPLOD.far - STRIPLOD.hyst : d > STRIPLOD.far);
+      if (want && !isFar && !L.no) { if (!L.far) { L.far = stripLodCoarse(L); if (!L.far) { L.no = true; continue; } } pm.geometry = L.far; STRIPLOD.swaps++; }
+      else if (!want && isFar) { pm.geometry = L.near; STRIPLOD.swaps++; }
+      if (pm.geometry === L.far && L.far) n++;
+    }
+    STRIPLOD.coarse = n;
+  };
   yield 'strips';
   { // stage-4 aerodromes: strip decals + windsocks at every field/strip
     const mkTex = kind => {
@@ -8743,6 +8786,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           micro: typeof STRIP_MICRO !== 'undefined' && STRIP_MICRO.glslRow ? STRIP_MICRO.glslRow(a.id) : null });   // DIRT-STRIP: a bumpy strip's puddles
         const pm = new THREE.Mesh(pgeo, pmat); pm.renderOrder = 1.99 + Math.min(19, rank) * 0.0005; pm.receiveShadow = true; pm.name = 'pavement:' + a.id; pm.userData.pavMat = true;
         scene.add(keep(pm));
+        if (!coarse) stripLodAdd(pm, a, sd);   // PAV-FAR-LOD: the far form on demand (gfx 'pavlod')
         // (SNOW-MUD LADDER) a weather strip's rung drawn: its colour, its film and (bumpy) its worn relief follow the soil - wxGroundFrame
         if (LKp.wx) wxGroundAdd({ id: a.id, code: +LKp.surface, cls: RS.cls, part: (pgeo.userData && pgeo.userData.pavRow) || pmat, geo: pgeo });
         geo.dispose();
@@ -9407,6 +9451,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     if (ATMO_ON && typeof FMIST !== 'undefined' && FMIST.ON) FMIST.update(day, camera.position, world, typeof SOIL_WET !== 'undefined' ? SOIL_WET.at(day) : null);   // FOREST-MIST (?fmist only)
     // THE CLOUDS every frame (C1/C4): the drift, the eye (the probe's and the in-cloud slab's), the shadow's scalars - not gated on the sun's move below
     if (ATMO_ON && typeof CLOUDS !== 'undefined' && CLOUDS.ready) { CLOUDS.S.inShed = false; CLOUDS.update(day, camera, world); }
+    try { stripLodApply(camera.position); } catch (e) { if (STRIPLOD) { STRIPLOD.err = String(e && e.message || e); STRIPLOD.meshes.forEach(pm => { const L = pm.userData.stripLod; if (L && pm.geometry !== L.near) pm.geometry = L.near; L.no = true; }); } }   // PAV-FAR-LOD: the far strips' form (gfx 'pavlod'; 'full' touches nothing)
     if (rigCur.manual) return;                                                          // the hand-placed sun: the LIGHT stops following the almanac; the weather does not
     // A clock cut (Codex, NIGHTVISIBILITY) or a P switch (G2620, the pre-exposure) must not fade yesterday's cube under
     // today's units: both cut the probes at once (the mirror re-captures itself on a P switch: water.js)

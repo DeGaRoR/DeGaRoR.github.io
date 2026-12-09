@@ -191,6 +191,12 @@
         { v: 'B',     label: 'lawn', why: 'cards 8 cm tall, 150 a square metre, to 40 m: a little lighter, farther (current, retro)' },
         { v: 'phone', label: 'near', why: 'the dense lawn to 12 m only: the phone\u2019s and the laptop\u2019s' },
         { v: 'off',   label: 'off', why: 'no cards: the short grass tufts of the ground cover row, or bare ground where that row is off' } ] },
+    // FAR STRIPS (PAV-FAR-LOD, A0 9 Dec, the w15 bench: the strips' ribbons 5.4 M triangles at the taxi). A FREE row, no preset
+    // sets it, 'full' (today) by default; 'coarse' draws a strip past ~900 m on its unrefined rows (render_world STRIPLOD),
+    // live - nothing reloads. The strip you stand on and the wheels never change.
+    { k: 'pavlod', label: 'far strips', free: true, def: 'full', steps: [
+        { v: 'full',   label: 'full', why: 'every strip’s surface at its full relief at any distance (today)' },
+        { v: 'coarse', label: 'coarse', why: 'a strip past ~900 m drawn on its coarse rows (its bumps and ruts flattened, its colours and marks the same): fewer triangles far off' } ] },
     { k: 'cover', label: 'ground cover', steps: [
         { v: 'full', label: 'full', why: 'rocks, debris and shrubs to 220 m, their shadows from 35 cm' },
         { v: 'lean', label: 'lean', why: 'to 120 m, half as dense, shadows only from 1 m: about a third of the draws' },
@@ -684,7 +690,7 @@
   const GROUPS = [
     { k: 'perf', label: 'performance', sub: 'the preset, the frame rate, the scale, the smoothing', rows: ['fps', 'scale', 'aa', 'drawDist'] },
     { k: 'light', label: 'light & shadows', sub: 'the shadows, the light rig, the exposure, the tone curve', rows: ['shadows', 'canopy', 'lighting', 'exposure', 'tone', 'compositing', 'colour'] },
-    { k: 'terrain', label: 'terrain & vegetation', sub: 'the ground, the forest, the cover', rows: ['terrain', 'ground', 'density', 'bands', 'sway', 'cover', 'lawn'] },
+    { k: 'terrain', label: 'terrain & vegetation', sub: 'the ground, the forest, the cover', rows: ['terrain', 'ground', 'density', 'bands', 'sway', 'cover', 'lawn', 'pavlod'] },
     { k: 'water', label: 'water', sub: 'the sea and its reflections', rows: ['water', 'mirror'] },
     { k: 'sky', label: 'sky', sub: 'the clouds, the mist, the sun', rows: ['clouds', 'mist', 'fmist', 'rain', 'glare'] },
     { k: 'post', label: 'post-fx', sub: 'the passes over the finished frame', rows: ['bloom', 'look', 'lens', 'rays', 'eye'] },
