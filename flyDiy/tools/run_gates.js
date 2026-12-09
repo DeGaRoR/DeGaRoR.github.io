@@ -445,6 +445,11 @@ const GATES = [
   { id: 'SKIS', file: '_skis_check.js', tier: 'core', wall: 240 },
   { id: 'SKISFLY', file: '_skis_check.js', argv: ['--fly'], tier: 'full', wall: 900 },
   { id: 'SKISARDENT', file: '_skis_ardent.js', argv: ['--gate'], tier: 'full', wall: 1500 },   // SKIS-PC6: the PC-6 on its wheel-skis at the Ardent altiport (needs OBSERVATORY-SITE's mt_strip)
+  // WS-252 (the user via A0, 7 Dec: the battery placed by hand, "on structure the frame can bill, never floating"): absent is
+  // master to the bit (the Cub and the C172 archetypes: spec, node masses, CG); each row moves the billing on its ring's
+  // four nodes, the CG by the battery's moment and the starter cable's change (1 mm); the drawn battBox within 2 cm of the
+  // billed place on the firewall (its forward face) and on an aft ring, inside the ring's section (the headless cage, the join re-run)
+  { id: 'BATTPLACE', file: '_battplace_check.js', tier: 'full', weight: 1, wall: 900 },
   // WS-247 (the user 7 Dec): THE WHEEL-SKIS MOVE WHEN ASKED - a garage-built wheel-ski Cub in the page, the key (Digit0) and
   // the cockpit's selector each put the skis down and up, under the physics worker (the default) and inline
   { id: 'SKISEL', file: '_skisel_check.js', tier: 'full', timeout: 3600_000, weight: 2, wall: 900 },

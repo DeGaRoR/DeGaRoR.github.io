@@ -587,6 +587,87 @@ function bayElec() {
   return { battOn: R.elec.battery !== 'none' ? 1 : 0, genOn: R.elec.alternator !== 'none' && !R.altInternal ? 1 : 0,
            starter: R.elec.starter !== 'none' ? 1 : 0, batt: part('battery'), gen: part('alternator') };
 }
+// ---- WS-252: THE BATTERY PLACED BY HAND -----------------------------------------------------------------------------
+// The fit's battery part carries `place` when spec.systems.battPlace is set (genBattPlace, 60_gen_spec.js: the ring it
+// snapped to, its section {x, w, yb, yt} and `at`, the centre the frame bills - frame metres: x aft of the firewall, y
+// over the keel datum, z the frame's +z, the R nodes). Drawn WHERE IT IS BILLED, on every ring the firewall's included:
+// the bay's own box (on the engine's plate, which stands ahead of the frame's ring 0 - 37 cm on the C172: a box there
+// is not where ring 0 bills it) is off, and battDraw draws the same case, strap and terminals on the billed ring, inside
+// its section. The record (CAGE_BATT.rec) is the drawn box's own vertices.
+// The frame point in the layer's frame through the join's datum (CAGE_DATUM, G49: cage z = zFw - x, cage y = y + yD,
+// cage x = z), or null before the join has measured one.
+function battCageOf(at) {
+  const D = window.CAGE_DATUM;
+  if (!D || !D.fwOk || !isFinite(D.zFw) || !isFinite(D.yD)) return null;
+  return [at[2], at[1] + D.yD, D.zFw - at[0]];
+}
+let BATT_SCENE = null, battG = null, battKey = null, BATT_REC = null;
+const battDispose = () => { if (battG) dispose(battG); battG = null; battKey = null; };
+// the box's extent in the layer's frame, off its own vertices (a mesh's geometry through its matrices up to `top`)
+function battBoxOf(meshes, top) {
+  const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity], v = new THREE.Vector3();
+  for (const [o, ids] of meshes) {
+    const m4 = new THREE.Matrix4();
+    for (let a = o; a && a !== top; a = a.parent) { a.updateMatrix(); m4.premultiply(a.matrix); }
+    const p = o.geometry.attributes.position;
+    const each = i => { v.set(p.getX(i), p.getY(i), p.getZ(i)).applyMatrix4(m4);
+      lo[0] = Math.min(lo[0], v.x); lo[1] = Math.min(lo[1], v.y); lo[2] = Math.min(lo[2], v.z);
+      hi[0] = Math.max(hi[0], v.x); hi[1] = Math.max(hi[1], v.y); hi[2] = Math.max(hi[2], v.z); };
+    if (ids) for (let i = ids[0]; i < ids[1]; i++) each(i); else for (let i = 0; i < p.count; i++) each(i);
+  }
+  if (!isFinite(lo[0])) return null;
+  return { min: lo, max: hi, centre: [0, 1, 2].map(k => 0.5 * (lo[k] + hi[k])) };
+}
+// a box in the layer's frame as the frame's (x aft, y over the keel, z the R side), through the join's datum
+function battFrameOf(bb) {
+  const D = window.CAGE_DATUM;
+  if (!bb || !D || !D.fwOk) return null;
+  const toF = c => [D.zFw - c[2], c[1] - D.yD, c[0]], a = toF(bb.min), b = toF(bb.max);
+  return { centre: toF(bb.centre), min: [0, 1, 2].map(k => Math.min(a[k], b[k])), max: [0, 1, 2].map(k => Math.max(a[k], b[k])) };
+}
+// THE CASE ON ITS RING. Its length across the ring (along it when the section is too narrow for that), its height up,
+// its width fore/aft, at the billed place kept inside the section by the case's own half sizes: centred on an aft ring's
+// station; on the firewall (ring 0) standing on its forward face, the engine's side (a firewall battery's bracket), so
+// its centre is half its depth (and 3 mm) ahead of the station. Run after
+// the chain (the datum is the join's): the join calls it once it has measured; the layer's post queues it too.
+// Idempotent on its inputs, so a second call draws nothing new.
+function battDraw() {
+  const sc = BATT_SCENE;
+  const BE = bayElec(), pl = BE && BE.battOn && BE.batt && BE.batt.place ? BE.batt.place : null;
+  if (!sc || !pl || !pl.sec || !battCageOf(pl.at)) { battDispose(); BATT_REC = null; return null; }
+  const D = window.CAGE_DATUM, dims = (BE.batt.dims || [0.17, 0.115, 0.13]);
+  const key = JSON.stringify([pl, dims, D.zFw, D.yD, sc.uuid]);
+  if (battG && battKey === key && battG.parent === sc) return BATT_REC;
+  battDispose();
+  const s = pl.sec, m = 0.01, bH = dims[2];
+  const turned = dims[0] > 2 * s.w - 2 * m && dims[1] < dims[0];
+  const across = turned ? dims[1] : dims[0], fore = turned ? dims[0] : dims[1];
+  const inS = (v, lo, hi) => lo <= hi ? Math.min(hi, Math.max(lo, v)) : 0.5 * (lo + hi);
+  const yc = inS(pl.at[1], s.yb + 0.5 * bH + m, s.yt - 0.5 * bH - m);
+  const zc = inS(pl.at[2], -s.w + 0.5 * across + m, s.w - 0.5 * across - m);
+  const onFw = pl.ring === 0, xc = onFw ? s.x - 0.5 * fore - 0.003 : s.x;
+  const C = battCageOf([xc, yc, zc]);
+  const g = new THREE.Group();
+  g.name = 'cageBattery';
+  g.position.set(C[0], C[1], C[2]);
+  const box = new THREE.Mesh(new THREE.BoxGeometry(across, bH, fore), matOf('emPuck'));
+  box.name = 'battBox';
+  const strap = new THREE.Mesh(new THREE.BoxGeometry(across + 0.006, 0.008, 0.03), matOf('emFlange'));
+  strap.position.set(0, 0.5 * bH + 0.002, 0);
+  g.add(box); g.add(strap);
+  for (const tx of [-1, 1]) {
+    const t = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.011, 0.026, 10), matOf('emFlange'));
+    t.position.set(tx * 0.32 * across, 0.5 * bH + 0.013, 0.30 * fore);
+    g.add(t);
+  }
+  sc.add(g);
+  battG = g; battKey = key;
+  const bb = battBoxOf([[box, null]], sc);
+  BATT_REC = { ring: pl.ring, role: pl.role, on: onFw ? 'firewall' : 'ring', billed: pl.at.slice(), sec: Object.assign({}, s), turned,
+               size: [across, bH, fore], box: bb, frame: battFrameOf(bb) };
+  return BATT_REC;
+}
+window.CAGE_BATT = { draw: battDraw, get rec() { return BATT_REC; } };
 // bench groups -> cage subgroups, every row, same labels + ranges
 const engRow = r => {
   const [k, label, m3, a, b, ] = r;
@@ -1487,6 +1568,10 @@ PAGE.post = ctx => {
     return JSON.stringify([faces, under]);
   });
   else engPlace(ctx, null);
+  // WS-252: a battery placed on a ring the bay does not draw - after the chain (the datum is the join's, which calls
+  // battDraw outright once it has measured); queued here for a build the join does not follow
+  BATT_SCENE = ctx.scene;
+  if (typeof queueMicrotask === 'function') queueMicrotask(() => { try { battDraw(); } catch (e) {} });
 };
 // CONFIG-MATRIX (2 Nov, the user: a push-pull or a pusher on a single rod "is very possible, with Rod on top or
 // below the engine and prop. A lot of our current planes use this"): THE ROD CLEARS THE REAR DISC. The rod leaves the
@@ -1511,6 +1596,7 @@ function engPlace(ctx, prev) {
   if (prev) prev.superseded = true;
   dispose(group); group = null;
   window.CAGE_ENG_LOST = null;
+  battDispose(); BATT_REC = null;   // WS-252: the last build's battery, wherever it stood
   if (!P.engOn) return null;
 
   const FS = (CG2 && CG2.CAGE_UNIT || 1) * (P.planeScale || 1);
@@ -1551,6 +1637,10 @@ function engPlace(ctx, prev) {
     spec.battOn = BE.battOn; spec.genOn = BE.genOn; spec.starter = BE.starter;
     if (BE.batt && BE.batt.dims) spec.battDims = BE.batt.dims.slice();
   }
+  // WS-252: A BATTERY PLACED BY HAND (BE.batt.place, genBattPlace's ring): the bay's box is off (battOn stays the
+  // bill's: only the drawing moves) and battDraw draws it where the frame bills it, the firewall ring's included
+  const BPL = BE && BE.battOn && BE.batt && BE.batt.place ? BE.batt.place : null;
+  if (BPL) spec.battOn = 0;
   spec.quality = Math.max(0.3, P.engDetail || 0.8);
   spec.screws = P.eng_screws ? 1 : 0;
   // the genuine firewall is the cage's — off the body (a pylon, a nacelle)
