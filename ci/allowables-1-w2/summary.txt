@@ -2,9 +2,37 @@ DESIGNCHECK FAIL  FAIL   200 N sideways at the post: 5.1 mm against the drawn ca
     FAIL   200 N sideways at the post: 5.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
     GATE DESIGNCHECK: FAIL
 DMGCERT PASS
+DMGFABRIC FAIL  FAIL  cub t25: damage OFF - the base's bits (5cf495852b9a), no tie store
+    FAIL  cub t25: damage OFF - the base's bits (5cf495852b9a), no tie store
+    FAIL  cub t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (3980ffef0633)
+    FAIL  cub t0: damage OFF - the base's bits (aaa8a6439dc3), no tie store
+    FAIL  cub t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (5c79c5f643b4)
+    FAIL  cub t0: damage ON, no covered panel parted - the base's bits (5c79c5f643b4)
+    FAIL  metal t25: damage OFF - the base's bits (a33a42631cad), no tie store
+    FAIL  metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (59c2b334f69c)
+    FAIL  metal t0: damage OFF - the base's bits (37c5c3fd157d), no tie store
+    FAIL  metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (672833c9cb58)
+    GATE DMGFABRIC: FAIL
+DMGINST FAIL  FAIL  every k x 5 in flight (past the integrator's limit): tripped at frame 1 as 'speed' (node 65 at 494.33 m/s off the CG), every number finite, stats().bad; it never went NaN in 600 frames - the old watchdog would have flown it on (at rest the fastest node r
+    FAIL  every k x 5 in flight (past the integrator's limit): tripped at frame 1 as 'speed' (node 65 at 494.33 m/s off the CG), every number finite, stats().bad; it never went NaN in 600 frames - the old watchdog would have flown it on (at rest the fastest node read 0.16 m/s)
+    FAIL  the worker host's diverged() (its snapshot's F_DIVERGED, the page's sw.diverged): false, then true on the blown lattice with p still finite
+    GATE DMGINST: FAIL
+DMGSCAR FAIL  FAIL  2J 30 m/s into a trunk, 2.5 m out: 19 skipping run(s) the reader saw (4, 5, 5, 25, 3, 3, 12, 3, 3, 5, 18, 15, 6, 3, 5, 6, 10, 7, 12 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it - node 72 (3 touchdowns): 60 % in one gouge, 0 crat
+    GATE DMGSCAR (668 s, 3 builds, the certificate stamped)
+    FAIL  2J 30 m/s into a trunk, 2.5 m out: 19 skipping run(s) the reader saw (4, 5, 5, 25, 3, 3, 12, 3, 3, 5, 18, 15, 6, 3, 5, 6, 10, 7, 12 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it - node 72 (3 touchdowns): 60 % in one gouge, 0 craters on it
+    FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+    FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+    FAIL  2H 30 m/s into a trunk, 2.5 m out: the wreck as it lies (4 piece(s), 33.1 m2 of hull) inside the grass's cull (137.5 m2, its 4 hull(s) with it) - 3417 points, 374 out: -79.01,-2.58; -80.31,-3.60; -78.97,-2.64
+    GATE DMGSCAR: FAIL (4 of 108)
 FLEX FAIL  FAIL  tail arm: the tube factor is live (K 1 reads 3x softer in rise or roll)
     GATE FLEX: PASS
     GATE FLEX: PASS
     FAIL  tail arm: the tube factor is live (K 1 reads 3x softer in rise or roll)
     GATE FLEX: FAIL
+JOINPARITY FAIL  FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+    FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+    FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+    FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+    FAIL no tool flies a validated build raw: _beta_check.js, _garagetaps_check.js, _muddeposit_check.js, _precise_check.js, _qscut_check.js, _tutorlock_check.js, _unify_check.js, large_hangar_shot.js, large_hangar_store_shot.js
+    GATE JOINPARITY: 4 FAIL
 LOAD PASS
