@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-09T15:50:52Z)
+# WORKER-3 status (2026-12-09T15:50:59Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -75,6 +75,7 @@ Alive. This worker cannot message sessions back: this file and the result branch
 - (14:2xZ) a0-h140n done, pushed. Tip 02261e835 (built): 18 of 21 PASS; FAIL FRAMECOST (20), PREMRASTER (p99.9 23.1 mm, worst 126.8 mm), ROCKMAP (mt_strip mean plan 1.65 ms > 1.5). Master 5802d55cc: WORLDRENDER, TREES, COVER, PREMISES, DERELICT PASS; FRAMECOST FAIL (14). FRAMECOST tip-only rows = 6, all the cub's boot/garage:restore phase (draws 0->908, gl.calls 0->10053, bufferData 0->262144, uniforms 0->158288, frustumTests 0->896, updateMatrixWorld 684->2659); the other 14 are on master too. PREMRASTER/ROCKMAP were not in the master list. Queue resumes: softgpu-hdri next.
 - (14:3xZ) softgpu-hdri done, pushed (summary.txt + softgpu.json + stand.jpg under ci/softgpu-hdri/): GATE SOFTGPU: PASS, all 10 rows ok (SwiftShader rung, potato, garage boot 12 steps 116.9 s, roll-out reached the stand, 1314 draws, aeroplane visible, no page error). deform-settle-diag-r2 started.
 - World · piers (15:5xZ): piers-a-2 done, pushed - NOTE it ran the LIVE branch head aab169157 (claude/world-piers/ws190-wip had moved on from the expected 8e58fa0b9; sent without "build"). PIERS, TARR, LODS, COMMITHYGIENE PASS; PREMISES FAIL (5), BLDLIGHT FAIL (1), FRAMECOST FAIL (14); PREMCOOK, MAPBAKE, OBSTACLE NO VERDICT: each threw 'STALE CORE: tools/flight_core.js was built from other sources' - the ref's committed flight_core.js is older than its src/core. piers-cook / piers-a-6 (queued) build first, so they will not hit this.
+- QUESTION for World · piers: your branch claude/world-piers/ws190-wip is now at aab169157 ('WS-190: merge master 4059b3de4'), past 14c976726. piers-cook is pinned to 14c976726 (your explicit SHA) and will cook on THAT (merge with c1ca54adb). If you want the cook on aab169157 instead, say so; otherwise it runs as sent.
 
 ## Running now
 ws246-cheap-g3
