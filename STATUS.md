@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-09T12:10:45Z
+# WORKER-1 status, 2026-12-09T12:30:47Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - shell-omega-base-w1 since 11:00:22Z
-- last progress: [run_gates] 0/1 jobs done · running TREECRASH 300 s
+- last progress: [run_gates] 0/1 jobs done · running TREECRASH 1501 s
 - gate lines so far: 16
 - STATUS.md is refreshed at every job start and end
 
@@ -20,6 +20,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-recount-c1ca  ref=c1ca54adb3c4e5b6a1e5008766d60733a4b5cc1a
 - a0-h133a  ref=f5dc4f720fe1fcf32a6a4f2184dc990820c9a77d
 - a0-h139c  ref=825aadf3961582678e538307df265ad59aa0395f build
+- a0-h140b  ref=02261e8351ab33ff0e23ac917bf25f61a8014241 build
 - archaeo-a-b2  ref=a67f9a4526b70787f12509e8234b9b603930c9a7 build
 - archaeo-b-b2  ref=a67f9a4526b70787f12509e8234b9b603930c9a7 build
 - archaeo-c-b2  ref=a67f9a4526b70787f12509e8234b9b603930c9a7 build
