@@ -363,3 +363,298 @@ total              5.7 s
 wall               3.6 s  (jobs 2)
 
 BATTERY: PASS
+=== CMD exit=0 2026-12-09T22:09:52Z
+=== CMD 2026-12-09T22:09:52Z: echo "##### STEP 2: MASTER 5f1ab0cde (built): ENGCONFIG,BENCH,DEFAULT,HITBOX"; M=/workspace/wt-m-reds-quad-l1-w1; git -C /workspace/DeGaRoR.github.io worktree remove --force $M 2>/dev/null; git worktree add -q --detach $M 5f1ab0cde8eafc470d7aa47c0799b01e5b67c962 && cd $M/flyDiy && sed 's/^/[master] /' < <(node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=ENGCONFIG,BENCH,DEFAULT,HITBOX 2>&1) ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-quad-l1-w1
+##### STEP 2: MASTER 5f1ab0cde (built): ENGCONFIG,BENCH,DEFAULT,HITBOX
+[master] [run_gates] 0/4 jobs done · running ENGCONFIG 30 s, HITBOX 30 s
+[master] [run_gates] 0/4 jobs done · running ENGCONFIG 60 s, HITBOX 60 s
+[master] [run_gates] 0/4 jobs done · running ENGCONFIG 90 s, HITBOX 90 s
+[master] [run_gates] 0/4 jobs done · running ENGCONFIG 120 s, HITBOX 120 s
+[master] [run_gates] 0/4 jobs done · running ENGCONFIG 150 s, HITBOX 150 s
+[master] [run_gates] 0/4 jobs done · running ENGCONFIG 180 s, HITBOX 180 s
+[master] [run_gates] 0/4 jobs done · running ENGCONFIG 210 s, HITBOX 210 s
+[master] [run_gates] 0/4 jobs done · running ENGCONFIG 240 s, HITBOX 240 s
+[master] [run_gates] 0/4 jobs done · running ENGCONFIG 270 s, HITBOX 270 s
+[master] [run_gates] 0/4 jobs done · running ENGCONFIG 300 s, HITBOX 300 s
+[master] [run_gates] 0/4 jobs done · running ENGCONFIG 330 s, HITBOX 330 s
+[master] [run_gates] 0/4 jobs done · running ENGCONFIG 360 s, HITBOX 360 s
+[master] [run_gates] 1/4 jobs done · running HITBOX 390 s, BENCH 5 s
+[master] [run_gates] 1/4 jobs done · running HITBOX 420 s, BENCH 35 s
+[master] [run_gates] 1/4 jobs done · running HITBOX 450 s, BENCH 65 s
+[master] === DEFAULT ===
+[master] GATE DEFAULT: PASS
+[master] === BENCH ===
+[master] THE SHEET
+[master]   ok   drawPlaque prints 67 literal rows
+[master]   ok   every row has an explanation
+[master]   ok   every section heading has its line
+[master]   ok   the energy section's two headings are explained
+[master]   ok   climb bound 0.5 m/s, red below it
+[master]   ok   take-off run 500 / 1100 m
+[master]   ok   static margin 0.05 / 0
+[master]   ok   crosswind 4 / 2 m/s
+[master]   ok   prop clearance 0.12 / 0.05 m
+[master]   ok   the four loading corners left the plaque
+[master]   ok   the bench check runs without the corners
+[master]   ok   judge: climb
+[master]   ok   judge: take-off run
+[master]   ok   judge: static margin
+[master]   ok   the band bar's marker stays on the bar and its zone is the judge's
+[master]   ok   the marker moves monotonically with the value
+[master]   ok   the sheet renders headings and rows
+[master]   ok   a red row carries its fix in the hover text
+[master]   ok   a judged row carries its band bar
+[master]   ok   no row went unexplained
+[master] THE WORD
+[master]   ok   a new colour, a new finish and a new name keep the fingerprint
+[master]   ok   a longer wing changes it
+[master]   ok   a cage row changes it
+[master]   ok   the hash is eight hex digits and stable
+[master]   ok   FNV-1a reference values
+[master]   ok   the cosmetic set is paint, finish, meta (+ ENGINE-COOLING's measured cooling)
+[master]   ok   a tank hue, tint or finish keeps it
+[master]   ok   the panel bezel keeps it
+[master]   ok   the lights, who is aboard, a view toggle and a look row keep it
+[master]   ok   a light switched on (the cabin flood, the nav lights) keeps it (G3449)
+[master]   ok   a lamp taken out (li_floodFit) keeps it (G3780 R2: lamps fitted are minor)
+[master]   ok   a smooth tundra tread (whSlick) keeps it (G3852: drawing only)
+[master]   ok   whTread off its default still changes it (G3852: every file signed it)
+[master]   ok   a cage row added at its default keeps it
+[master]   ok   the key order keeps it
+[master]   ok   a float printed to the last digit keeps it
+[master]   ok   a cage row moved off its default changes it
+[master]   ok   a row put back to its default changes it (it was moved)
+[master]   ok   a vessel capacity changes it
+[master]   ok   the systems fit keeps it (G3780 R2: avionics and instruments are minor)
+[master]   ok   without defaults every row counts (a core-only caller)
+[master]   ok   a box build switched to the arch hashes as it was certified on the box (G3451)
+[master]   ok   an arch build through the switch hashes as before
+[master]   ok   after the switch the dash is a look: the box picked again, or other legs, keep it
+[master]   ok   a build born after the switch hashes as an arch build did, whatever dash it wears
+[master]   ok   a cage from before the switch (no dashV) still hashes as it is (the box is not the arch there)
+[master]   ok   through the switch a real cage row still changes it
+[master]   ok   the scheme is named in the tag
+[master]   ok   canonical JSON sorts keys at every depth
+[master]   ok   fpNow reads the default aeroplane garage.js publishes
+[master]   ok   another PHYSICS_V is the same f3 fingerprint (R3: an update never withdraws - the row is held and said older, USER 2 Dec: on demand only)
+[master]   ok   the OLD f2 still folds the versions in
+[master]   ok   M1: an f2 certificate of this body under ANY past version is recognised (and not one of another body)
+[master]   ok   the dirty hook compares the major fingerprint, and an undone change restores (G3780 R4)
+[master]   ok   the restore: held on the same aeroplane, held and said under another version (older: the press confirms it - USER 2 Dec: on demand only), an f2 of this body re-stamped (M1), an unstamped one withdrawn (M2)
+[master]   ok   a withdrawn certificate is kept, struck through
+[master]   ok   every settled result is dated
+[master]   ok   BENCH_STATE carries the advised trim only from a live, accepted flight
+[master]   ok   roll-out seeds the hand from the advised trim
+[master]   ok   the pilot publishes the trim it held
+[master]   ok   trim words in clicks of 0.02
+[master] THE RULE
+[master]   ok   f3: the major fingerprint and its five groups (4b6e77f7)
+[master]   ok   keeps: a passenger aboard (T4)
+[master]   ok   keeps: another pilot, the crew hidden (T5)
+[master]   ok   keeps: a GPS and a radio (T6)
+[master]   ok   keeps: the cargo and the fuel aboard
+[master]   ok   keeps: the glazed area and the seats' stations (measured)
+[master]   ok   keeps: the name, the registration and the paint
+[master]   ok   keeps: the floats' station the join measures off the CG (T3) - and another float model is a change
+[master]   ok   keeps: the belly pod fitted, resized and removed (a bolt-on, outside the certificate)
+[master]   ok   the weight & balance line names no pod (the tanks or the seats changed)
+[master]   ok   M1 with a pod: an f2 taken with the pod fitted, or before it was, is still this aeroplane
+[master]   ok   M3 with a pod: the factory p1 signature, taken before or after the pod, still names this airframe
+[master]   ok   withdraws and names it: the wing or the structure changed (structure)
+[master]   ok   withdraws and names it: the engine or the propeller changed (engine)
+[master]   ok   withdraws and names it: the landing gear changed (gear)
+[master]   ok   withdraws and names it: the tail or the controls changed (tail)
+[master]   ok   withdraws and names it: the tanks or the seats changed (wb)
+[master]   ok   M3: procureFp is the bench's f3; a p1 signature of this spec under any version is recognised, another spec's is not
+[master]   ok   DASH x f3: a cage saved after the dash switch hashes its certified dash on both paths (procureFp = the bench's f3; another dash keeps both)
+[master]   ok   M4: an acceptance leg under the live f3 or one of its f2 aliases counts, another build's does not
+[master] THE STRIP
+[master]   ok   the phase strip knows all 24 pilot phases
+[master]   ok   the crosswind leg is cruise, taxi and stopped map to their steps (A9: the ladder has its own card)
+[master]   ok   every roundel of the strip draws on a stub context (RE-PINNED 6 Dec: two - USER 6 Dec: one bench check, two stickers)
+[master]   ok   the master roundel still draws (an old save's; RETIRED 6 Dec - USER 6 Dec: one bench check, two stickers - never worn now): AIRWORTHY, 120 mm, on page 7
+[master]   ok   USER 6 Dec: one bench check, two stickers - the AIRWORTHY master is retired: never placed on the aeroplane, its card never shown
+[master]   ok   the master is dated by the last GATING certificate (a rating does not date it)
+[master]   ok   a roundel is a disc with lettering round it
+[master]   ok   USER 6 Dec: one bench check, two stickers - the strip is the bench check and the test flight; the four retired rows are no test of their own
+[master]   ok   one sticker per declared test, and every test has one (two since USER 6 Dec: one bench check, two stickers; the belly pod's G2410 row, an option measured, wears none)
+[master]   ok   120 mm roundels 15 mm apart: six make a 0.795 m strip, the two worn since USER 6 Dec: one bench check, two stickers a 0.255 m one
+[master]   ok   no decal block = the rear fuselage under the registration
+[master]   ok   the fin place (box side frame), fine-tuned, smaller, turned
+[master]   ok   with a measured fin, the strip is centred on its chord 0.35 m under the top
+[master]   ok   without a chord, hung short of the top's station
+[master]   ok   the fin's fit: three worn stickers in one row, six in two rows of three, full size, every one inside the chord (3: 1 row(s); 6: 2 x 3)
+[master]   ok   one row asked of a fin too short for it: the roundels shrink to fit, never past the edge
+[master]   ok   no decal block = the master in the sticker row; on a place of its own, 120 mm, one roundel wide
+[master]   ok   the master on the fin, fine-tuned, bigger, turned — on its own keys
+[master]   ok   the master off hides the master and not the strip
+[master]   ok   with a measured wing, the strip lies across the span on its chord station
+[master]   ok   stickers shown off = no strip
+[master]   ok   five named places, each with surfaces and a projection
+[master]   ok   the sticker keys are decal defaults, so they ride finish.decals — the default place the fin, the spacing and the rows with their panel rows (WS-071)
+[master]   ok   the master keys are decal defaults too (in the sticker row, 120 mm - WS-071), with their panel rows
+[master]   ok   the panel has a stickers block and the finish view a heading for it
+[master]   ok   the strip lives on atlas page 6 (0 reg, 1-2 images, 3-5 the kit)
+[master]   ok   the shader has the strip's and the master's slots (15: LIVERY-5's five layers, LIVERY-TEXT's six pieces)
+[master]   ok   aeroDecalsFor takes the stickers through the hook, with the decal block and the markings already placed (WS-071: kept clear of)
+[master]   ok   the manifest carries plaque.js, stickers.js, bench_worker.js, bench.js and bench.css
+[master]   ok   the editor can be asked to rebuild its decal list
+[master] THE THREAD
+[master]   ok   the worker imports this module and the core bundle, and names the rig and the ladder
+[master]   ok   the page backend steps under a frame's budget
+[master]   ok   the rig's thread is killed at every way out (5 sites), with terminate()
+[master]   ok   the certificate fails on a break-up or the tip cap, never on the yield proxy
+[master]   ok   the proxy is reported as a warning, named for what it is
+[master]   ok   the fix line names rows that exist (fixation, construction, span), not a deeper spar
+[master]   ok   the advisor's levers are the wing page's rows; thickness and spar stations are not offered (measured useless / worse)
+[master]   ok   a cantilever aluminium wing is offered struts, carbon and a metre off — not aluminium again
+[master]   ok   a wing that follows an aluminium fuselage is not offered aluminium either (genSurfKey decides)
+[master]   ok   the advisor runs after the verdict through the bridge, line by line
+[master]   ok   a lever line names the row and the tip it buys
+[master]   ok   the test flight is a flown card: it hands off to the game
+[master]   ok   an arrival on the pilot awards, with the landing run and the trim
+[master]   ok   a refusal is a failed test with its reason
+[master]   ok   an arrival by hand awards, and carries no trim reading
+[master]   ok   logFlight hands every flight to the bench; the offscreen circuit is gone
+[master]   ok   the game pilot publishes the trim it held (the advisor reads the real flight now)
+[master]   ok   the director cuts on the phases and a framing pick ends it
+[master]   ok   2x steps twice a frame (twice what the real time owes, G586), refuses floats, drops itself
+[master]   ok   no watched test left: the crosswind ladder is gone, nothing is live (G3780)
+[master]   ok   the crosswind line is the design check's rudder row against the plaque's bar, said and never withholding
+[master]   ok   USER 6 Dec: one bench check, two stickers - the bench check is one press: quick (it waits for the hydroplane's run on a float build, settles at once otherwise)
+[master]   ok   the wing line reads the solved case with the rig's own verdict rule (HELD, its numbers)
+[master]   ok   a member that lets go still fails the bench check, its why said
+[master]   ok   a tip past the 15 % cap at ultimate fails it, as the wing loading did
+[master]   ok   the crosswind and the hot day are said (advisory): they never withhold the certificate
+[master]   ok   on floats, the water take-off gates the bench check, and the fiche still finds it (results.hydro)
+[master]   ok   the page runs the rig unpaced on the bench's thread (page fallback) and the water run to its end
+[master]   ok   the probe publishes its rungs as they land (read-only)
+[master]   ok   the plaque has the crosswind section, from the card's sheet
+[master]   ok   the worker's run is the rig: same verdict, same tip (HELD, 1.022 %)
+[master] THE FLIGHT
+[master]   ok   the default garage build leaves LIFTOFF for CLIMB within 40 s of lifting off (10 s)
+[master]   ok   it flies the whole circuit and stops: completed — ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND BASE FINAL FLARE ROLLOUT STOPPED
+[master]   ok   with a landing run (211 m)
+[master] THE FIRST FLIGHT
+[master]   ok   an unarmed arrival settles the flight certificate on the roll-out's fingerprint (4b6e77f7)
+[master]   ok   the first arrival awards the flight quietly and a second changes nothing (0, then 0 cards)
+[master]   ok   the reload restores it valid, with its first day
+[master]   ok   R6: even an arrival fingerprinted out in the world (pre-G700) keeps its flight across the reload - the flight is the airframe's
+[master]   ok   Rufus ships used: its flight awarded 2009-05-16, built 2009-04-25, 5 logged flights, 4.1 h
+[master]   ok   ...restored, its flight holds (2009-05-16) and the player's first landing awards nothing (2009-05-16, 0 cards)
+[master]   ok   a rebuild out in the world (the story's skip onto the final) supersedes nothing, and back in the garage the aeroplane holds (1, 1, 1 of 1 held)
+[master]   ok   the guard is not vacuous: the same engine and propeller rows hashed in the garage supersede it (0 held)
+[master]   ok   app.js hands the bench whether the page is in the garage
+[master]   ok   under the roll-out screen a rebuild is fingerprinted only once the screen goes (1 held while held, 0 at rest), and nothing runs after it (0 running, 1 superseded)
+[master]   ok   a major edit then the garage idle: 0 bench passes and every row outdated, the change named - USER 2 Dec: on demand only (0 passes, 1 outdated: "the aeroplane changed", timers left 0)
+[master]   ok   the outdated row says so and asks for the press; an older version's row says so too (USER 2 Dec: on demand only)
+[master]   ok   no re-run left in the bench (no scheduleRecheck, no recheckUpdate - USER 2 Dec: on demand only); the run queue still waits for a garage at rest
+[master]   ok   an f2 stamp of THIS game version restores as it is; an older version's is held and marked older (USER 2 Dec: on demand only)
+[master]   ok   in the garage the belly pod fitted, resized and removed supersedes nothing (1, 1, 1 of 1 held); a tank change does (0 held)
+[master]   ok   app.js rollOut fingerprints the aeroplane before it closes the editor
+[master]   ok   builds/rufus_2026-10-18_certified.json: its bench check holds, the design not failed (FLIES A CIRCUIT)
+[master]   ok   builds/rufus_2026-10-18_certified.json: the test flight held too, so the page reads it passed - RE-PINNED 6 Dec, USER 6 Dec: one bench check, two stickers (the wing loading a line of the bench check) (FLEW THE CIRCUIT)
+[master]   FAIL builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 9; now 10, 10)
+[master]   ok   builds/rufus_2026-10-18_certified.json: the plaque is the stamp recorded here (01f845e8, recorded 01f845e8; flight awarded under 58f5a348)
+[master]   FAIL builds/rufus_2026-10-18_certified.json: the load door still builds the body that was stamped (1a66f8b1, recorded cc88a9ce)
+[master] 
+[master] 164/166 checks
+[master] GATE BENCH: FAIL
+[master] (exit code 1)
+[master] [run_gates] 3/4 jobs done · running HITBOX 480 s
+[master] === HITBOX ===
+[master]   ok   Cub d: 1 cm into arch:cub's drawn wing - contact  (8 node-steps)
+[master] 89/89 checks
+[master] GATE HITBOX: PASS
+[master] === ENGCONFIG ===
+[master] 1 IDENTITY - the saved builds and the single mounts, digested against master (1bcd01d3e + the landing notch)
+[master]   1 IDENTITY: retired 8 Dec (the build digests; tools/retired/README.md; --pin still prints the table)
+[master] 2 CLAMP - the exact lists keep their engines; every other list clamps as before
+[master]   ok    [nose, pusher] keeps both, one engine type, the rear hand mirrored (o200_eprops/1 o200_eprops/-1)
+[master]   ok    [nose, wing, wing] keeps three, the pair mirrored off its port entry
+[master]   ok    [wing x4] keeps four, the outer pair outboard (z 1.5 1.5 3 3)
+[master]   ok    every other list: one engine, or the classic pair (a lone wing entry doubled)
+[master]   ok    genEngLayoutOf: a layout only for the exact lists (the classic pair is not one)
+[master] 3 LATTICE / 4 SHAKEDOWN - each layout built, balanced, on paper
+[master]   ok    skymaster: 124 nodes, 531 beams - finite true, no zero member true, mirrored true
+[master]   ok    skymaster: nEngines 2, engineOf [0,0,1,1] - every engine on its own mount nodes
+[master]   ok    skymaster: the extra engines weigh what they weigh (+207 kg for 1 x 138 kg dry)
+[master]   ok    skymaster: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+[master]   ok    skymaster: static margin 0.234, flyable circuit true (mass 790 kg, Vs 22.9 m/s)
+[master]   ok    skymaster: the rear disc clears the booms by 0.210 m and turns 3.95 m ahead of the stab
+[master]   ok    skymaster: the props counter-rotate (the rear engine turned round) - torque and P-factor cancel in pairs
+[master]   ok    tri: 101 nodes, 423 beams - finite true, no zero member true, mirrored true
+[master]   ok    tri: nEngines 3, engineOf [0,0,1,2] - every engine on its own mount nodes
+[master]   ok    tri: the extra engines weigh what they weigh (+241 kg for 2 x 80 kg dry)
+[master]   ok    tri: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+[master]   ok    tri: static margin 0.206, flyable circuit true (mass 701 kg, Vs 21.6 m/s)
+[master]   ok    quad: 100 nodes, 432 beams - finite true, no zero member true, mirrored true
+[master]   ok    quad: nEngines 4, engineOf [0,1,2,3] - every engine on its own mount nodes
+[master]   ok    quad: the extra engines weigh what they weigh (+368 kg for 3 x 80 kg dry)
+[master]   ok    quad: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+[master]   ok    quad: static margin 0.153, flyable circuit true (mass 828 kg, Vs 23.5 m/s)
+[master] 5 FLIGHT - a straight downwind, wings level; every engine, then one cut (10 s)
+[master]   ok    skymaster level, every engine: beta 0.06 deg, roll 0.51 deg, r 0.15 deg/s, -0.7 m in 10 s at 39.5 m/s
+[master]   ok    tri       level, every engine: beta 0.13 deg, roll 0.32 deg, r 0.08 deg/s, -0.7 m in 10 s at 37.2 m/s
+[master]   FAIL  quad level: never wings-level on the downwind
+[master]   ok    CONTROL twin      cut  0: beta 8.25 deg, r 9.75 deg/s, roll 9.4, hdg 5.65 deg, alt -5.0 m, rudder 0.248, thrust [-132 845] N - an asymmetric cut is seen
+[master]   ok    skymaster cut  0: beta 0.08 deg, r 0.17 deg/s, roll 0.6, hdg 0.11 deg, alt -7.4 m, rudder 0.004, thrust [-251 1350] N - centreline: small yaw
+[master]   ok    skymaster cut  1: beta 0.05 deg, r 0.15 deg/s, roll 0.5, hdg 0.07 deg, alt -6.7 m, rudder 0.003, thrust [1360 -249] N - centreline: small yaw
+[master]   ok    REFERENCE single    cut  0: beta 8.62 deg, r 14.80 deg/s, roll 23.5, hdg -47.73 deg, alt -29.3 m, rudder 0.118, thrust [-100] N - a single's own power cut (its torque, P-factor and swirl go)
+[master]   ok    tri       cut  0: beta 1.00 deg, r 1.07 deg/s, roll 0.4, hdg -0.30 deg, alt -4.3 m, rudder 0.048, thrust [-221 600 600] N - the nose engine: no thrust couple, a yaw under the single's power cut (8.62 deg)
+[master]   ok    tri       cut  1: beta 4.39 deg, r 5.65 deg/s, roll 5.6, hdg -0.88 deg, alt -2.8 m, rudder 0.145, thrust [595 -219 595] N - a wing engine: a yaw, under the twin's
+[master]   FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+[master]   FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+[master] 6 CERTIFY - the certificate and the bench to the ultimate (damage on)
+[master]   ok    skymaster certificate: 531 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (33258 ms)
+[master]   ok    tri       certificate: 423 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (25914 ms)
+[master]   ok    quad      certificate: 432 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (25268 ms)
+[master] 7 EDITOR - the join and the design tiles
+[master]   ok    join: engMount 0-3 -> the lists they always were (nose | pusher | wingTop | wing,wing)
+[master]   ok    join: engMount 4 / 5 / 6 -> push-pull / three / four (nose,pusher | nose,wing,wing | wing,wing,wing,wing)
+[master]   ok    join: each push-pull entry carries its own drawn station (nose flange -1.1, pusher 2.9 / 0.50)
+[master]   ok    join -> resolved: pushPull, the pusher at its drawn station, the rear hand the nose's mirror
+[master]   ok    join: the four's pairs each tops-inward (1,-1,1,-1)
+[master]   ok    tile Push-pull: engMount 4, twin booms at 1.24 (the disc's radius + 0.30), the nose cowl on
+[master]   ok    tile Three: engMount 5, the nose keeps its cowl, the nacelles a tail
+[master]   ok    tile Four: engMount 6, the outer pair outboard of the inner
+[master]   ok    tile Single: a layout goes back to the nose
+[master]   ok    the Engines row's Three / Four / Push-pull tiles are live
+[master]   ok    the Engines row reads the layout back
+[master]   ok    designBake (the birth intent) carries the push-pull (nose,pusher)
+[master] 8 PHYSICS - the propeller's moments, the wakes, the break groups
+[master]   ok    TORQUE skymaster: reaction 473.9 / -473.9 N.m, net 0.0e+0; angular momentum 186.3 / 186.3 (hands 1,-1), net 0.0e+0 - they cancel in pairs
+[master]   ok    TORQUE tri: every engine's reaction 201.3 N.m the same hand - the sum 604.0 N.m, 3 x a single's
+[master]   ok    TORQUE quad: every engine's reaction 201.3 N.m the same hand - the sum 805.4 N.m, 4 x a single's
+[master]   ok    WAKES tri: the tail in the nose's wake (15 strips), the wing in the nose's or its nacelle's
+[master]   ok    WAKES skymaster: the stab in the centreline's series wake (12 strips), the boom fins out of it (4), no wing strip blown by the pusher
+[master]   ok    WAKES quad: no tail wash (between the nacelles), each of the four discs blows its own wing strips
+[master]   ok    WAKES tri in the solver: every disc 24.2 / 24.2 / 24.2 m/s; the nose off -0.1 / 24.7 / 24.7 (the mean disc would say 19.8 on the tail); a wing off 25.6 / -0.1 / 25.6
+[master]   ok    WAKES skymaster in the solver: the series wake 49.0 m/s over one disc's 33.8; the nose off: the pusher's own 36.4
+[master]   ok    DAMAGE skymaster: a mount break group per engine (eng, engAft), 0 engine issues, 8 other (the twin boom's own: 8)
+[master]   ok    DAMAGE tri: a mount break group per engine (eng, engL, engR), 0 engine issues, 0 other (the twin boom's own: 0)
+[master]   ok    DAMAGE quad: a mount break group per engine (engL, engL2, engR, engR2), 0 engine issues, 0 other (the twin boom's own: 0)
+[master] 9 FIXTURES - the example builds (tools/fixtures/build_v10_engcfg_*): loaded as the game loads them, design-checked, flown, certified
+[master]   FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+[master]   FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+[master]   FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+[master]   FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+[master]   ok    pushpull  cut  1: beta 0.07 deg, r 0.11 deg/s, roll 0.4, hdg -0.07 deg, alt -6.5 m, rudder 0.003, thrust [1346 -254] N - flies the circuit, one engine cut
+[master]   ok    pushpull  certificate: 552 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+[master]   ok    trimotor  cut  0: beta 0.66 deg, r 0.79 deg/s, roll 0.4, hdg -0.09 deg, alt -5.9 m, rudder 0.034, thrust [-270 576 576] N - flies the circuit, one engine cut
+[master]   ok    trimotor  certificate: 408 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+[master]   ok    four      cut  2: beta 6.14 deg, r 7.16 deg/s, roll 9.5, hdg 1.61 deg, alt -3.1 m, rudder 0.225, thrust [473 473 -307 473] N - flies the circuit, one engine cut
+[master]   ok    four      certificate: 413 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+[master] FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+[master] GATE ENGCONFIG: FAIL
+[master] (exit code 1)
+[master] 
+[master] ──────── summary ────────
+[master] DEFAULT   PASS     5.9 s
+[master] BENCH     FAIL    84.8 s
+[master] HITBOX    PASS   489.1 s
+[master] ENGCONFIG FAIL   385.5 s
+[master] total            965.3 s
+[master] wall             489.1 s  (jobs 2)
+[master] 
+[master] BATTERY: FAIL — never deliver red.

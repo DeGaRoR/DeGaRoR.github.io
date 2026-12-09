@@ -18,6 +18,7 @@ GATE MOUNT: PASS
 GATE COMMITHYGIENE: PASS
 GATE QUADWIN: PASS
 GATE BUILT: PASS
+=== CMD 2026-12-09T22:09:52Z: echo "##### STEP 2: MASTER 5f1ab0cde (built): ENGCONFIG,BENCH,DEFAULT,HITBOX"; M=/workspace/wt-m-reds-quad-l1-w1; git -C /workspace/DeGaRoR.github.io worktree remove --force $M 2>/dev/null; git worktree add -q --detach $M 5f1ab0cde8eafc470d7aa47c0799b01e5b67c962 && cd $M/flyDiy && sed 's/^/[master] /' < <(node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=ENGCONFIG,BENCH,DEFAULT,HITBOX 2>&1) ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-quad-l1-w1
 
 # parsed table (ID STATUS | first failing line)
 DEFAULT PASS
@@ -35,3 +36,4 @@ BATTERY: FAIL — never deliver red.
 BATTERY: PASS
 === CMD exit=0 2026-12-09T22:09:46Z
 BATTERY: PASS
+=== CMD exit=0 2026-12-09T22:09:52Z
