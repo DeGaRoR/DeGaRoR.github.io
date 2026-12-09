@@ -1,4 +1,12 @@
-## step 1/2: cd flyDiy && mkdir -p ci/softgpu-hdri && node tools/_softgpu_check.js --json=ci/softgpu-hdri/softgpu.json --out=ci/softgpu-hdri/stand.jpg   [exit 0]
-    ok   no page error
-    the still: ci/softgpu-hdri/stand.jpg (462.5 s in all)
-  GATE SOFTGPU: PASS
+GATE SOFTGPU: PASS
+SKIP: Playwright (Chromium) was not available - the check did not run
+  ok   the software rung is on: software on ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  ok   the rung chose potato with no ?gfx= (potato)
+  ok   the garage boot ran its whole chain (12 steps, 116.9 s)
+  ok   the roll-out reached the stand (403.4 s, trip {"kind":"rollout","anim":"timeout","ms":43491})
+  ok   the still is not the clear colour (0.8 % of the pixels are)
+  ok   nor one flat colour (the most common is 8.8 %, 1346 colours)
+  ok   the ground under the horizon has texture (the lower half's luma spread 16.7)
+  ok   the frame drew the world (1314 draw calls in the scene pass, 22666376 triangles)
+  ok   the aeroplane is in it: hidden, 6.48 % of the pixels change (mean 5.25)
+  ok   no page error

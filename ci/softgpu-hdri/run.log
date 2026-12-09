@@ -21,3 +21,8 @@
   the still: ci/softgpu-hdri/stand.jpg (462.5 s in all)
 GATE SOFTGPU: PASS
 ##### step 1 exit: 0
+##### step 2/2: mkdir -p ci/softgpu-hdri && cp -f flyDiy/ci/softgpu-hdri/softgpu.json flyDiy/ci/softgpu-hdri/stand.jpg ci/softgpu-hdri/ 2>/dev/null; L=/tmp/claude-0/s/289104190658/scratchpad/ci/softgpu-hdri/run.log; { grep -E '^\s*GATE ' $L; grep -iE '\bSKIP' $L | grep -qi playwright && echo 'SKIP: Playwright (Chromium) was not available - the check did not run'; grep -E '^\s*(ok|FAIL)\b' $L; } > ci/softgpu-hdri/summary.txt; ls ci/softgpu-hdri
+softgpu.json
+stand.jpg
+summary.txt
+##### step 2 exit: 0

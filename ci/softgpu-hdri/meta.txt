@@ -9,3 +9,7 @@ cmd: bash /tmp/claude-0/s/289104190658/scratchpad/steps.sh softgpu-hdri /tmp/cla
 cmd: cd flyDiy && mkdir -p ci/softgpu-hdri && node tools/_softgpu_check.js --json=ci/softgpu-hdri/softgpu.json --out=ci/softgpu-hdri/stand.jpg
 step 1 exit: 0 14:31:39
 out: claude/ci-results-softgpu-hdri (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+cmd: mkdir -p ci/softgpu-hdri && cp -f flyDiy/ci/softgpu-hdri/softgpu.json flyDiy/ci/softgpu-hdri/stand.jpg ci/softgpu-hdri/ 2>/dev/null; L=/tmp/claude-0/s/289104190658/scratchpad/ci/softgpu-hdri/run.log; { grep -E '^\s*GATE ' $L; grep -iE '\bSKIP' $L | grep -qi playwright && echo 'SKIP: Playwright (Chromium) was not available - the check did not run'; grep -E '^\s*(ok|FAIL)\b' $L; } > ci/softgpu-hdri/summary.txt; ls ci/softgpu-hdri
+step 2 exit: 0 14:31:42
+exit: 1
+end: 2026-12-09T14:31:56Z
