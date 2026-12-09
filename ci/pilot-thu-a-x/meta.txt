@@ -1,0 +1,9 @@
+job pilot-thu-a-x
+ref ef328246089a39333b2c6a4535316be0d741b35c -> ef328246089a39333b2c6a4535316be0d741b35c
+start 2026-12-09T16:29:18Z
+nproc 4
+build 0
+cwd /workspace/wt-job-pilot-thu-a-x
+cmd:
+node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=$(($(nproc)-1)) --only=DESTTO,LINEUP,TAKEOFF,TOUR ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh pilot-thu-a-x
+node --max-old-space-size=4096 flyDiy/tools/_lineup_check.js --selftest --show ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh pilot-thu-a-x
