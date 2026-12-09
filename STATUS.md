@@ -1,17 +1,24 @@
-# WORKER-1 status, 2026-12-09T10:30:32Z
+# WORKER-1 status, 2026-12-09T10:50:34Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - piers-a-4 since 09:24:52Z
-- last progress: [run_gates] 3/4 jobs done · running TAXICLEAR/0 1171 s
-- gate lines so far: 6
+- last progress: [run_gates] 0/3 jobs done · running FRAMECOST 180 s
+- gate lines so far: 17
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
+- allowables-1-w1  ref=f5aabf243254fc59af4e4edb6cf13318c6c93b0e build
+- shell-omega-base-w1  ref=f3b86e72307360c176f3e8174a7a0302bce8ae8e
+- pilot-taxi2-a  ref=3ba6ae022d00c4fb009bbe83ef1149bd1d1da3d8 build
 - a0-h124t  ref=75166a81a8b417594890cbcaa29f9748f5477539
 - a0-h126n  ref=4cd22149053580e494a7efe2282d942918643980 build
 - a0-h127  ref=bf098ddbcd1f57de893fe011a05b997d8680cc0c build
+- softgpu-hdri  ref=80e30fe3ab2d6aa38b210e08a9d7d2648bdef8a6
+- reds-quad-l1-w1  ref=e74e40c7149093641d21ac7b4da585b8d00c8ed3
+- reds-recount-c1ca  ref=c1ca54adb3c4e5b6a1e5008766d60733a4b5cc1a
+- a0-h133a  ref=f5dc4f720fe1fcf32a6a4f2184dc990820c9a77d
 - then the baseline master-node-e2795-sk1of3: 109 gates left, in 8-gate batches, a push after each
 
 ## Pushed (claude/ci-results-<id>)
