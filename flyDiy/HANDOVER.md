@@ -321780,3 +321780,10 @@ read navigator.userAgent itself; it now records welcome.js's own reading (W.WELC
 device test and GFX's list is untouched. Same bench, same URL: ?profile=phone&testflight=1&phonebench=1.
 TRAP: any new log or record that wants the browser's name takes it from W.WELCOME.env, never from navigator - GFX counts
 navigator.userAgent / userAgentData / location.host(name) / pointer:coarse / innerWidth< in every src file.
+
+### 9 Dec evening - hotfix 149, world-bench-3 (* World, rocks & ground): the ground cover options, and a SPARSER DEFAULT on test
+
+New graphics rows under terrain & vegetation: one amount per kind (grass, bushes & ferns, sticks & logs, rock amount, flowers), cover distance, rock style and fallen wood (classic / new, both start on classic), and three cheaper ground steps (textured, quick+, quick).
+THE DEFAULT PLANTING CHANGED: x1 is density-1 (cover_ring.js CUT: sticks x0.35, grass x0.7, flowers x0.5 of the planting before). The nearest rows to the old amounts are sticks x3, grass x1.5, flowers x2; ?covercut=0 plants the old amounts.
+STATUS OF THAT DEFAULT: accepted by the user for this test only (A0, 9 Dec evening), to be judged in the game. It is NOT the user's final word: they set the defaults after testing. Do not cite it as an approved look, and do not build further cuts on it.
+Also in it: the eye is placed at the roll-out's cut (app.js), so the forest no longer builds chunks round the shed's camera (the +5 parked draws of world-bench-2); a cover cell is built over several frames (cover-split-1).
