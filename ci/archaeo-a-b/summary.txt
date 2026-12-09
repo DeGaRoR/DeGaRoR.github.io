@@ -23,6 +23,14 @@ GATE ARCHETYPES: FAIL (3)
   FAIL   LS4-alike: the circuit completes — in-the-water
 GATE ARCHETYPES: FAIL (1)
 GATE SOAR: PASS
+=== CMD 2026-12-09T01:27:42Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=NACELLE,HUB,LIGHTWING,RODROW,ULTRALIGHT,WATERTANK ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-b
+GATE HUB: PASS
+GATE NACELLE: PASS
+GATE LIGHTWING: PASS
+GATE RODROW: PASS
+  FAIL C dropped at the limit sink (0.22 m): 4 broken (2027 yields: the poles take a set - a repair, not a wreck)
+GATE ULTRALIGHT: FAIL (1)
+GATE WATERTANK: PASS
 
 # parsed table (ID STATUS | first failing line)
 GLIDE PASS
@@ -31,4 +39,12 @@ SAILPLANE PASS
 TOW CUT | FAIL CIRCUIT  archaeopteryx: released at 92 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 220 m out, glide ratio flown 1.3: ; landed OFF it, 1997 m in (1483 past the aim), 45.3 m off the centreline, sink 5.34 m/s, 328 m left ( || [spawn error] ETIMEDOUT after 1800000 ms
 ARCHETYPES FAIL (3/4 shards: FAIL (1) FAIL (3) FAIL (1)) | FAIL   Chinook-alike: the circuit completes — rejected-takeoff
 SOAR PASS
+HUB PASS
+NACELLE PASS
+LIGHTWING PASS
+RODROW PASS
+ULTRALIGHT FAIL (1) | FAIL C dropped at the limit sink (0.22 m): 4 broken (2027 yields: the poles take a set - a repair, not a wreck)
+WATERTANK PASS
+BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-09T01:27:42Z
 BATTERY: FAIL — never deliver red.

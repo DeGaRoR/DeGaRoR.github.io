@@ -455,3 +455,85 @@ total           4642.1 s
 wall            4540.3 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
+remote: 
+remote: Create a pull request for 'claude/ci-results-archaeo-a-b' on GitHub by visiting:        
+remote:      https://github.com/DeGaRoR/DeGaRoR.github.io/pull/new/claude/ci-results-archaeo-a-b        
+remote: 
+=== CMD exit=0 2026-12-09T01:27:42Z
+=== CMD 2026-12-09T01:27:42Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=NACELLE,HUB,LIGHTWING,RODROW,ULTRALIGHT,WATERTANK ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-b
+[run_gates] 0/6 jobs done · running ULTRALIGHT 30 s, LIGHTWING 30 s
+[run_gates] 0/6 jobs done · running ULTRALIGHT 60 s, LIGHTWING 60 s
+[run_gates] 0/6 jobs done · running ULTRALIGHT 90 s, LIGHTWING 90 s
+[run_gates] 0/6 jobs done · running ULTRALIGHT 120 s, LIGHTWING 120 s
+[run_gates] 0/6 jobs done · running ULTRALIGHT 150 s, LIGHTWING 150 s
+[run_gates] 1/6 jobs done · running ULTRALIGHT 180 s, HUB 4 s
+=== HUB ===
+D. THE DRAWING
+  ok   D the rod carried through the wing (rodHubSocket) under its hump with the row, none without
+GATE HUB: PASS
+[run_gates] 2/6 jobs done · running ULTRALIGHT 210 s, RODROW 15 s
+[run_gates] 2/6 jobs done · running ULTRALIGHT 240 s, RODROW 45 s
+[run_gates] 2/6 jobs done · running ULTRALIGHT 270 s, RODROW 75 s
+[run_gates] 2/6 jobs done · running ULTRALIGHT 300 s, RODROW 105 s
+[run_gates] 2/6 jobs done · running ULTRALIGHT 330 s, RODROW 135 s
+[run_gates] 2/6 jobs done · running ULTRALIGHT 360 s, RODROW 165 s
+[run_gates] 2/6 jobs done · running ULTRALIGHT 390 s, RODROW 195 s
+[run_gates] 2/6 jobs done · running ULTRALIGHT 420 s, RODROW 225 s
+[run_gates] 2/6 jobs done · running ULTRALIGHT 450 s, RODROW 255 s
+[run_gates] 4/6 jobs done · running WATERTANK 20 s, NACELLE 3 s
+[run_gates] 5/6 jobs done · running NACELLE 33 s
+=== NACELLE ===
+  ok   D parasol: the mast drawn (-0.212 to 0.883 m), no cabane strut (null)
+  ok   D without the row: no mast, no cut, the parasol's cabane drawn (8 members)
+GATE NACELLE: PASS
+=== LIGHTWING ===
+F. THE EXPLOIT (negative control)
+  ok   F without its build weight the D-tube wing on the C172 (48.98 kg) holds 11.27 g unbroken, past the 3.8 g limit (it ended SIM DIVERGED): the build weight is what shuts the exploit
+GATE LIGHTWING: PASS
+=== RODROW ===
+F. THE MINIMUM WALL
+  ok   F at the row's least (0.3 mm) the pusher pod breaks cleanly: fus/root-bend at 0.38 g, BROKE UP; the build's substeps 95 (1.2 mm: 83)
+GATE RODROW: PASS
+=== ULTRALIGHT ===
+A. THE ROWS
+  ok   A the Construction tile's 7th option (intCons 6) writes 'softShell' (0: 'carbon'); the row built for 250 kg, its own phys, its hard roles 'carbon'
+  ok   A the ultralight monowheel (s1Ul) writes gear.ul on the monowheel (true), nothing with it off (false) nor on a two-wheel gear (false)
+  ok   A latent: none of the 33 other cards flies either (none)
+B. LIGHT
+  ok   B the pod on the soft shell 3.8 kg against its moulded carbon's 18.0
+  ok   B the carry-through on the hub 3.1 kg (the fitting 1.5 + the box at 0.25) against the box billed whole 6.5
+  ok   B the gear on the ultralight monowheel 2.9 kg against the standard monowheel's 6.2
+  ok   B the Archaeopteryx empty 81.1 kg (L7 118.7)
+C. IT STANDS AND HOLDS
+  ok   C parked 10 s: 0 yields, 0 broken, the wing settles 1.3 cm
+  ok   C the wing's destroy bench: BROKE AT 6.21 g at wing0R:strut (the ultimate 5.7 g)
+  FAIL C dropped at the limit sink (0.22 m): 4 broken (2027 yields: the poles take a set - a repair, not a wreck)
+D. THE MAST IS WHAT CARRIES IT
+  ok   D without the mast (the wing on the poles) parked 10 s: 80837 yields, 0 broken, the wing sinks 4.0 cm (on the mast 1.3)
+E. HEAVIER AEROPLANES COME DOWN AT REST
+  ok   E cub (W0 433 kg) on the soft shell parked: 15 broken by 0.20 s (27921 yields); on its own construction 0 broken
+  ok   E c172 (W0 673 kg) on the soft shell parked: 12 broken by 1.10 s (45138 yields); on its own construction 0 broken
+F. THE ULTRALIGHT WHEEL ON A HEAVIER AEROPLANE FOLDS
+  ok   F a Cub on one centreline main (W0 518 kg) dropped at the limit sink: the ultralight wheel's gear loses 6 members, the standard's 0
+G. THE ULTRALIGHT MONOWHEEL RETRACTS
+  ok   G gearRetract on the ultralight monowheel writes gear.retract ({"time":3,"act":"manual"}: the lever, no choice); none without it, none on the standard taildragger monowheel
+  ok   G the kit billed ultralight: +2.04 kg on the gear's row (GEN_RULES.ulGear.retractKg 2)
+  ok   G it flies as a retract: params.retract with the tail wheel fixed (fixedTw true), the sim's gear present
+GATE ULTRALIGHT: FAIL (1)
+(exit code 1)
+=== WATERTANK ===
+  ok   E the outlet's run judged: {"ok":true,"len":"0.090","why":null}
+  ok   E the shell blue polyethylene (#2f6fd0)
+GATE WATERTANK: PASS
+
+──────── summary ────────
+HUB       PASS    19.5 s
+NACELLE   PASS    47.6 s
+LIGHTWING PASS   176.1 s
+RODROW    PASS   264.7 s
+ULTRALIGHT FAIL   477.6 s
+WATERTANK PASS    34.8 s
+total           1020.3 s
+wall             525.2 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
