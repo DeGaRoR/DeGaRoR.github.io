@@ -669,3 +669,29 @@ total           1116.2 s
 wall             737.7 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-09T05:56:40Z
+=== CMD 2026-12-09T05:56:40Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=NEWPLANE,NEWPLANE-BUILDS,PLANELISTS ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-m
+[run_gates] 0/3 jobs done · running NEWPLANE 30 s, NEWPLANE-BUILDS 30 s
+=== PLANELISTS ===
+  selftest files: a test copy nobody reads: red (ok)
+  selftest the floats draft shown to a player before its file lands: red (ok)
+GATE PLANELISTS: PASS
+=== NEWPLANE ===
+  ok     random 20796#4: composed and built (ul1 pusher flat low trike, empty 336 kg)
+  67 ok, 0 failed, 41.4 s
+GATE NEWPLANE: PASS
+[run_gates] 2/3 jobs done · running NEWPLANE-BUILDS 60 s
+[run_gates] 2/3 jobs done · running NEWPLANE-BUILDS 90 s
+=== NEWPLANE-BUILDS ===
+  ok     random 20796#4: composed and built (ul1 pusher flat low trike, empty 336 kg)
+  11 ok, 0 failed, 106.3 s
+GATE NEWPLANE-BUILDS: PASS
+
+──────── summary ────────
+PLANELISTS PASS    14.8 s
+NEWPLANE  PASS    41.5 s
+NEWPLANE-BUILDS PASS   106.4 s
+total            162.7 s
+wall             106.4 s  (jobs 2)
+
+BATTERY: PASS
