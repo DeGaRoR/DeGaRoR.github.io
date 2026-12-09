@@ -8,6 +8,24 @@ GATE WORLDRENDER: PASS
 FAIL the raster against the analytic ground, 171441 points: p50 0.000 mm, p99 2.92 mm, p99.9 23.1 mm, worst 126.8 mm (micro w6:micro)
 GATE PREMRASTER: FAIL
 GATE GAMEPREM: PASS
+=== CMD 2026-12-09T20:58:33Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=FRAMECOST,COMMITHYGIENE ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh a0-h127
+GATE FRAMECOST
+  FAIL cub stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12540
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 13962
+  FAIL cessna stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna taxi/gl.uniform1f rose 671 -> 679 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14520
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 70465
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16467
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+GATE FRAMECOST: FAIL (14)
+GATE COMMITHYGIENE: PASS
 
 # parsed table (ID STATUS | first failing line)
 PREMISES PASS
@@ -16,6 +34,10 @@ DERELICT PASS
 WORLDRENDER PASS
 PREMRASTER FAIL | FAIL the raster against the analytic ground, 171441 points: p50 0.000 mm, p99 2.92 mm, p99.9 23.1 mm, worst 126.8 mm (micro w6:micro)
 GAMEPREM PASS
+FRAMECOST FAIL (14) | FAIL cub stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+COMMITHYGIENE PASS
 BATTERY: PASS
 === CMD exit=0 2026-12-09T20:54:46Z
+BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-09T20:58:33Z
 BATTERY: FAIL — never deliver red.
