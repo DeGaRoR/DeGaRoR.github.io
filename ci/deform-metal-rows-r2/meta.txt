@@ -14,3 +14,4 @@ step 1 exit: 1 14:57:01
 cmd: cd flyDiy && node tools/_dmgtyre_check.js
 step 2 exit: 1 15:00:58
 cmd: cd flyDiy && node tools/_treecrash_check.js
+step 3 exit: 1 15:42:28

@@ -281,3 +281,15 @@ Super Petrel:
   ok    cub/trunk0 against the reference: broken p 0.910, pieces p 0.766, work p 0.462, mountOff p 1.000, cowlOff p 1.000
   ok    Cub, 30 m/s trunk, 2.5 m out: every member crashed, a wing member broken, finite, the energy bounded - broken 54 [51-56], pieces 4 [3-4], work 13.6 [13.5-13.9], mountOff 0/16, cowlOff 0/16 (kJ for the work)
   FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.5); pieces median 2 -> 4 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13636.099999999999 (pooled p10-p90 spread 849.7)
+  ok    Jodel, 30 m/s trunk, the centreline: every member crashed, a wing member broken, finite, the energy bounded - broken 151 [142-159], pieces 8 [7-9], work 16.4 [10.9-19.6], mountOff 16/16, cowlOff 16/16 (kJ for the work)
+  ok    jodel/trunk0 against the reference: broken p 0.317, pieces p 0.465, work p 0.611, mountOff p 1.000, cowlOff p 1.000
+  ok    Jodel, 30 m/s trunk, 2.5 m out: every member crashed, a wing member broken, finite, the energy bounded - broken 81 [65-111], pieces 5 [4-8], work 3.8 [2.8-5.0], mountOff 0/16, cowlOff 0/16 (kJ for the work)
+  ok    jodel/trunk25 against the reference: broken p 0.836, pieces p 0.969, work p 0.356, mountOff p 1.000, cowlOff p 1.000
+  ok    metal Cessna, 30 m/s trunk, the centreline: every member crashed, a wing member broken, finite, the energy bounded - broken 145 [117-164], pieces 10 [8-12], work 71.9 [42.2-90.6], mountOff 15/16, cowlOff 15/16 (kJ for the work)
+  FAIL  metal/trunk0 against the reference: broken MOVED p 0.002, pieces MOVED p 0.002, work MOVED p 0.000, mountOff p 0.576, cowlOff p 0.576 - broken median 111.5 -> 145 (pooled p10-p90 spread 77.0); pieces median 8 -> 9.5 (pooled p10-p90 spread 4.5); work median 36580.55 -> 71854.6 (pooled p10-p90 spread 48420.4)
+  ok    metal Cessna, 30 m/s trunk, 2.5 m out: every member crashed, a wing member broken, finite, the energy bounded - broken 64 [36-105], pieces 5 [4-8], work 20.1 [7.8-36.0], mountOff 0/16, cowlOff 0/16 (kJ for the work)
+  ok    metal/trunk25 against the reference: broken p 0.428, pieces p 0.224, work p 0.638, mountOff p 1.000, cowlOff p 1.000
+        (the ensembles: 434 s)
+  70/73 checks
+GATE TREECRASH: FAIL
+##### step 3 exit: 1
