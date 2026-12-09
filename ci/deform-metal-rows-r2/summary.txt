@@ -2,3 +2,7 @@
     ok    2J a 3 kJ blow that stops alone: a crater (1), no gouge (0)
     109/111 checks
   GATE DMGSCAR: FAIL (2 of 111)
+## step 2/4: cd flyDiy && node tools/_dmgtyre_check.js   [exit 1]
+  FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+  FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 51.3 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+  GATE DMGTYRE: FAIL (5)
