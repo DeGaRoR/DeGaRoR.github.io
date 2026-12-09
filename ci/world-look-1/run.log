@@ -43,3 +43,26 @@ PASS v2: a stage drawn with no ?ground= (not dormant) is caught
 PASS the tree as it stands passes all three
 GATE SPLAT (selftest): PASS
 ===== EXIT 0 2026-12-09T02:11:51Z
+===== CMD 2/4 2026-12-09T02:11:54Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=$(($(nproc)-1)) --only=SPLAT,GROUNDLIB,LOOKS
+=== LOOKS ===
+  ok   4 the failure is said on the console
+  ok   5 the cover ring refuses the drawn water (wetBy: the drawn lakes' field and waterDrawY; the first ring at 0.3 m, the grass field at lakeMargin by a lake)
+GATE LOOKS: PASS
+=== SPLAT ===
+PASS render_world splices v2's text in the splat's place (common, map under the apron skip; no normal / roughness splice)
+4. (--gpu not asked: the sampler census on Jolene and the fxc probe need Chrome; node tools/_splat_check.js --gpu)
+GATE SPLAT: PASS
+=== GROUNDLIB ===
+PASS 5 no canvas in the ground's array path (pavement.js library, splat_ground.js, ground_lib.js)
+  66 sets (57 cooked), aliases: splat 22, pavement 35, lot 5, site 10; 6.3 s
+GATE GROUNDLIB: PASS
+
+──────── summary ────────
+LOOKS     PASS     5.5 s
+SPLAT     PASS     4.2 s
+GROUNDLIB PASS     6.3 s
+total             16.0 s
+wall               6.3 s  (jobs 3)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-09T02:12:00Z
