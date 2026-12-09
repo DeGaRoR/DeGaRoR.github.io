@@ -17,12 +17,37 @@
     FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
     FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
   GATE ENGCONFIG: FAIL
-## step 2/2: git fetch origin master && git worktree add --detach ../wt-m 267dcba171b37f9de91fc494c0cc403d34925a06 && cd ../wt-m/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=CLOUDGHOST,ENGCONFIG,GEOPARITY,DMGINST,DMGWRECK   [exit running]
-  NO VERDICT ENGCONFIG (still running)
-  NO VERDICT GEOPARITY (still running)
-  NO VERDICT DMGWRECK (still running)
+## step 2/2: git fetch origin master && git worktree add --detach ../wt-m 267dcba171b37f9de91fc494c0cc403d34925a06 && cd ../wt-m/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=CLOUDGHOST,ENGCONFIG,GEOPARITY,DMGINST,DMGWRECK   [exit 1]
     FAIL drizzle: with the fix the lag beside the silhouettes is 4.894 px (<= 1; turn 4.894 - hold 0)
   GATE CLOUDGHOST: FAIL (22/23)
     FAIL  every k x 5 in flight (past the integrator's limit): tripped at frame 1 as 'speed' (node 65 at 494.33 m/s off the CG), every number finite, stats().bad; it never went NaN in 600 frames - the old watchdog would have flown it on (at rest the fastest node read 0.16 m/s)
     FAIL  the worker host's diverged() (its snapshot's F_DIVERGED, the page's sw.diverged): false, then true on the blown lattice with p still finite
   GATE DMGINST: FAIL
+    FAIL  a trunk at 30 m/s strikes the prop on the trunk, drawn
+  GATE DMGWRECK: FAIL
+    FAIL   cessna: wing mean +0.016/-0.001 worst +0.049/-0.001 chord +0.017 | stab mean +0.001/-0.000 worst +0.060/-0.000 chord -0.198 | fin mean +0.059/+0.000 worst +0.192/+0.000 chord -0.326  <- fin mean dx +0.059; fin worst dx +0.192
+  GATE GEOPARITY: FAIL
+    FAIL  builds/cub_2026-09-20_corrected.json                 a1efa22fb0c239b0 5aa75510a619e6cc  (master 3648bf163799cae9 811852016151aab6)
+    FAIL  builds/jodel_2026-09-20_corrected.json               4c5fc8d491045267 51863d3604beabd7  (master 071aec8b30f75954 91de808589c2b7bd)
+    FAIL  builds/cessna172r_2026-11-08.json                    d5013838bcfc0739 a6a54d851776e208  (master 29b63f0af774d526 e7d6edfc42051ef7)
+    FAIL  builds/chinook_2026-09-21_corrected.json             4001d40e1a4c1147 3ce39898ddf81156  (master 23410ab32b1cb6c1 9a62a6a61fcc8556)
+    FAIL  tools/fixtures/build_v7_ultralight_2026-09-05.json   f19cbeca8b2a1982 181dce1502eeac7e  (master d2ed8ef26a86b6c5 a04a230e8d631667)
+    FAIL  tools/fixtures/test_copies/build_v8_twin-boom_2026-09-11.json 39e9c20a4c27939c 2d3ccc7837ee39b7  (master fe78edfd3ef1fea5 77b62ab7c4146aaa)
+    FAIL  tools/fixtures/test_copies/build_v7_twin_2026-09-04.json 0cba07143dd03963 965a4bb8cbed5dc0  (master 9ea1934fc404b8fc 221d6c2405b15e1e)
+    FAIL  builds/candidates/build_v8_pusher_2026-09-11.json    a715414647dc37c6 404b3f6673ddcc34  (master 888ebfdf96341e38 1e888903ddfb652c)
+    FAIL  bugReports/cessnaFloatsWOrks.json                    19c859653e7b560c 7928e93b58688fb7  (master ec60bc853a4a12a8 55bf1eec20118296)
+    FAIL  tools/fixtures/test_copies/rufus_2026-10-18_certified.json aef34d76362e24b4 a7b4aa7ebf8a6681  (master 5ef573483ffd5d4d 210d8b580d8fe556)
+    FAIL  stock nose                                           b1860f95546739e0 0be57c8ba608cbe3  (master e959f1716ede56c4 31cce33943cc578a)
+    FAIL  stock pusher                                         afbb261800559f36 9fdcdbeb286f9dce  (master d4a273f9985f43a7 5613f19c025bd3cf)
+    FAIL  stock wingTop                                        f169a2f4b3cf7173 468de6df8b5574bc  (master 76401b1f0fa1c967 53a5929a6f5191d4)
+    FAIL  stock wing                                           9a0aa278728016e1 a00103c0373aa7d5  (master 495c25ec142c03ee 7f98742af70074a4)
+    FAIL  stock 2 nose (clamped to one)                        b1860f95546739e0 0be57c8ba608cbe3  (master e959f1716ede56c4 31cce33943cc578a)
+    FAIL  stock pusher+nose (clamped to one)                   afbb261800559f36 9fdcdbeb286f9dce  (master d4a273f9985f43a7 5613f19c025bd3cf)
+    FAIL  quad level: never wings-level on the downwind
+    FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+    FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+    FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+    FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+    FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+    FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+  GATE ENGCONFIG: FAIL
