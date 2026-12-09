@@ -1658,6 +1658,9 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
       // frame), and needs the firewall and keel datums to bring it into the
       // cage's frame: cage z = zFw - x, cage y = y + yD
       window.CAGE_DATUM = { zFw, yD, fwOk };
+      // WS-252: a battery placed by hand (the bay's own box off) stands where the frame bills it - through this
+      // datum, so it is drawn here, once measured (the engine layer's battDraw; idempotent)
+      if (window.CAGE_BATT && window.CAGE_BATT.draw) { try { window.CAGE_BATT.draw(); } catch (e) {} }
       // G266.1: the wing's height — the wing layer maps the frame's root
       // front-spar node onto its anchor (deck / waist / belly band, plus
       // the up/down nudge); read it back in the frame's own y

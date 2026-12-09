@@ -22,6 +22,8 @@
 //   5. THE CENSUS: every tool that names a validated build file loads it through tools/_load_build.js, or is declared
 //      below with the door it uses (the real page, a spec-level reader, a join under test). A new loader that reads a
 //      validated file and flies it raw fails here.
+//   6. A BATTERY PLACED BY HAND (WS-252, spec.systems.battPlace) RIDES THE CHAIN: on the Super Petrel (unplaced node =
+//      page) the placed build is node = page outright, to TOL; the metal Cessna's placed line is a report (see check 6).
 //
 //   node tools/_joinparity_check.js [--selftest] [--show]
 // NEGATIVE-VERIFIED: --selftest feeds check 1 the file as written (must FAIL), plants a raw loader in the census (must
@@ -315,6 +317,53 @@ for (const n of DOORS.incoming) { const p2 = path.join(T, n + '.js'); const raw 
 ok(!rogue.length, 'no tool flies a validated build raw' + (rogue.length ? ': ' + rogue.join(', ') : ' (' + Object.values(DOORS).flat().length + ' declared doors)'));
 for (const via of ['pilot_trace.js', '_treecrash_lib.js', '_tour_lib.js'])
   ok(/_load_build/.test(fs.readFileSync(path.join(T, via), 'utf8')), via + ' loads saved builds through tools/_load_build.js');
+
+// ---- 6. a battery placed by hand rides the chain (WS-252) ---------------------------------------------------------------
+// spec.systems.battPlace (the Instruments column's rows): node's load path carries it through the panel's toSpec and the
+// join's merge, and NODE = PAGE OUTRIGHT with the battery placed by hand - node's path on the saved file with the rows
+// set against the page's own spec with the same rows, every node and member field, the refs and the total mass, to this
+// gate's TOL (1e-9, relative past 1); the frame bills the battery on the same ring on both paths, and not where the
+// unplaced build bills it.
+// JUDGED ON THE SUPER PETREL: a validated build with a battery (lead, a starter) whose UNPLACED node = page holds exactly
+// (check 1's own line). WHY NOT THE METAL CESSNA: its unplaced build is not node = page today (check 1's line, node 0
+// (S0BL).m 8.48475 vs 8.47722, the total 1069.48 / 1061.80 kg: a gap master carries, owned and reported by check 1), and
+// the placement redistributes the battery over masses that already differ, so neither the placed builds outright nor
+// their hand-minus-base delta can be equal at TOL (the delta's first node moved -3.4955131 vs -3.4954859 kg: the base
+// gap, not the placement). Its placed line is PRINTED as a report, not judged; loosening TOL to swallow it would hide a
+// real chain error on every other build.
+console.log('== 6. a battery placed by hand rides the load chain (WS-252) ==');
+const BPX = { st: 0.45, y: 0.5, x: 0.4 };
+const placedPair = k => {
+  const B = LB.VALIDATED[k];
+  let env = JSON.parse(fs.readFileSync(path.join(FLY, B.build), 'utf8'));
+  if (B.patch) env = B.patch(env);
+  const sp = env.spec || env;
+  sp.systems = Object.assign({}, sp.systems, { battPlace: BPX });
+  const sN = LB.gameSpec(env);
+  const sP = clone(PAGE.builds[k].spec);
+  sP.systems = Object.assign({}, sP.systems, { battPlace: BPX });
+  const dN = C.buildGen(clone(sN)), dP = C.buildGen(sP), dP0 = C.buildGen(clone(PAGE.builds[k].spec));
+  return { sN, dN, dP, d: defDiff(dN, dP), moved: !same(defDiff(dP, dP0)), bN: dN.parts.battAt, bP: dP.parts.battAt,
+           carried: JSON.stringify((sN.systems || {}).battPlace) === JSON.stringify(BPX) };
+};
+const ringOf = b => b ? b.ring + ' (' + b.role + ')' : 'NONE';
+if (PAGE && PAGE.builds.petrel) {
+  const r = placedPair('petrel');
+  ok(r.carried, 'Super Petrel, battery placed by hand ' + JSON.stringify(BPX) + ': the rows ride node\'s load chain (carried ' +
+    JSON.stringify((r.sN.systems || {}).battPlace) + ')');
+  ok(!!r.bN && !!r.bP && r.bN.ring === r.bP.ring && r.bN.role === r.bP.role && r.moved,
+    'Super Petrel, battery placed by hand: billed on the same ring on both paths, node ' + ringOf(r.bN) + ' / page ' + ringOf(r.bP) +
+    (r.moved ? ', moved from the unplaced build' : ' - NOT MOVED from the unplaced build'));
+  ok(same(r.d), 'Super Petrel, battery placed by hand: node = page: ' + fmtD(r.d));
+}
+if (PAGE && PAGE.builds.metal) {
+  let line;
+  try { const r = placedPair('metal');
+    line = 'node vs page ' + fmtD(r.d) + ', carried ' + JSON.stringify((r.sN.systems || {}).battPlace) + ', billed on ring ' + ringOf(r.bN) + ' / page ' + ringOf(r.bP); }
+  catch (e) { line = 'ERR ' + e.message; }
+  console.log('     (REPORT, not judged - the unplaced build\'s own gap is check 1\'s) metal Cessna, battery placed by hand ' +
+    JSON.stringify(BPX) + ': ' + line);
+}
 
 if (SHOW && PAGE) for (const k of KEYS) {
   const s = PAGE.builds[k] && PAGE.builds[k].spec;

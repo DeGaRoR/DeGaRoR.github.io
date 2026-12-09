@@ -139,7 +139,9 @@ check(unhoused.length === 0,
 // was an allowance for the rows the old hand-copied pass list missed)
 // RETRACT G4 (SEAPLANES 8 Nov): a role the editor gives a MESH of its own, not a cageSheet face - each named with the
 // file that must still use it, so the row cannot go stale unseen (a row whose user is gone reads as a ghost again)
-const MESH_ROLES = { wheelWell: ['_cage_ui.js', "matOf('wheelWell')"] };   // _cage_ui wellApply: the wells' own meshes (edWellWing / edWellNac)
+// (8 Dec: the wells ask for the surface branch 0 by name - a knife cut's well has no aStruct - so the call reads
+// matOf('wheelWell', undefined, 0); GATE DERIVED's Spitfire WIP)
+const MESH_ROLES = { wheelWell: ['_cage_ui.js', "matOf('wheelWell', undefined, 0)"] };   // _cage_ui wellApply: the wells' own meshes (edWellWing / edWellNac)
 for (const [k, [file, use]] of Object.entries(MESH_ROLES))
   check(fs.readFileSync(path.join(ROOT, 'tools', file), 'utf8').includes(use), 'the mesh role ' + k + ' is still used by ' + file, use);
 const ghosts = Object.keys(A.AERO_ROLE).filter(k => !sections.has(k) && !(MESH_ROLES[k] && fs.readFileSync(path.join(ROOT, 'tools', MESH_ROLES[k][0]), 'utf8').includes(MESH_ROLES[k][1])));
