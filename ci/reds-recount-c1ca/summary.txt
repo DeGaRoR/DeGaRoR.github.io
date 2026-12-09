@@ -1,0 +1,11 @@
+# verbatim: GATE lines and FAIL lines, in run order
+=== CMD 2026-12-09T22:31:58Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PHONEFX,PHONETRIP,WATERDAMP ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-recount-c1ca
+GATE PHONEFX: PASS
+GATE PHONETRIP: PASS
+GATE WATERDAMP: PASS
+
+# parsed table (ID STATUS | first failing line)
+PHONEFX PASS
+PHONETRIP PASS
+WATERDAMP PASS
+BATTERY: PASS
