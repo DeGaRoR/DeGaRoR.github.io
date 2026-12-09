@@ -1,0 +1,26 @@
+=== HWCOV ===
+  ok   3c app.js flRevealStart calls FLIGHT_REC.reveal (screen or none)
+  ok   3d analyze_log.js infers the reveal of a log that never marked one
+GATE HWCOV: PASS
+=== PROGRAMS ===
+  ok   10 aa_resolve.js marks its six passes
+  ok   8 the standard boots' census: none pinned - NOT PINNED YET: garage-cold, world-noon, world-night (a boot on the box, then program_report.js --pin)
+GATE PROGRAMS: PASS
+=== COMMITHYGIENE ===
+note: 2 commit(s) since origin/master (merge-base c1ca54adb)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== BUILT ===
+  the working tree's outputs = the fresh build (7 files)
+  HEAD 5802d55cc0's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+HWCOV     PASS     0.1 s
+PROGRAMS  PASS     6.1 s
+COMMITHYGIENE PASS     0.9 s
+BUILT     PASS     3.9 s
+total             11.0 s
+wall               6.1 s  (jobs 2)
+
+BATTERY: PASS
