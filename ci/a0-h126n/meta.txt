@@ -1,0 +1,12 @@
+job a0-h126n
+ref 4cd22149053580e494a7efe2282d942918643980 -> 4cd22149053580e494a7efe2282d942918643980
+start 2026-12-09T20:41:53Z
+nproc 4
+build 1
+cwd /workspace/wt-job-a0-h126n
+cmd:
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=COVERIDLE,TREES,GFX ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh a0-h126n
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PROGRAMS,COVER,FADES ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh a0-h126n
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=SPLAT,GROUNDLIB,ROCKS ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh a0-h126n
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=GFXLOOK,ROCKMAP,STRIPGROUND ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh a0-h126n
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=COMMITHYGIENE ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh a0-h126n
