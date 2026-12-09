@@ -1,0 +1,11 @@
+job: a0-h130
+ref: bda12835726be16ac508b082cbe93e97fbf9de9f
+sha: bda12835726be16ac508b082cbe93e97fbf9de9f
+start: 2026-12-09T05:13:49Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/steps.sh a0-h130 /tmp/claude-0/s/289104190658/scratchpad/steps_a0-h130.txt # cleanup: worktree add --detach ../wt-m
+cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --jobs=2 --only=DMGDAMP,DMGFABRIC,DMGSCAR,DMGFPS,HULL,SIMWORKER,TAILWHEEL,WILGAGEAR,DMGDETERMINISM,JOIN,DMGSETTLE,DMGWRECK,ENGTORQUE,TREECRASH,DMGCLUSTERS,TAXICLEAR,LINEUP,TAKEOFF,PILOT,OBSTACLE,WINCH,COMMITHYGIENE
+out: claude/ci-results-a0-h130 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
