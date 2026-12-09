@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-09T11:00:27Z
+# WORKER-1 status, 2026-12-09T11:10:37Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - shell-omega-base-w1 since 11:00:22Z
+- last progress: [run_gates] 3/6 jobs done · running LOAD 273 s, DESIGNCHECK 87 s
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -15,6 +17,10 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-quad-l1-w1  ref=e74e40c7149093641d21ac7b4da585b8d00c8ed3
 - reds-recount-c1ca  ref=c1ca54adb3c4e5b6a1e5008766d60733a4b5cc1a
 - a0-h133a  ref=f5dc4f720fe1fcf32a6a4f2184dc990820c9a77d
+- archaeo-a-b2  ref=a67f9a4526b70787f12509e8234b9b603930c9a7 build
+- archaeo-b-b2  ref=a67f9a4526b70787f12509e8234b9b603930c9a7 build
+- archaeo-c-b2  ref=a67f9a4526b70787f12509e8234b9b603930c9a7 build
+- archaeo-d-b2  ref=a67f9a4526b70787f12509e8234b9b603930c9a7 build
 - then the baseline master-node-e2795-sk1of3: 109 gates left, in 8-gate batches, a push after each
 
 ## Pushed (claude/ci-results-<id>)
