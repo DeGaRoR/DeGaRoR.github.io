@@ -288,3 +288,55 @@ total            833.2 s
 wall             418.4 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
+remote: 
+remote: Create a pull request for 'claude/ci-results-reds-quad-l1-w1' on GitHub by visiting:        
+remote:      https://github.com/DeGaRoR/DeGaRoR.github.io/pull/new/claude/ci-results-reds-quad-l1-w1        
+remote: 
+=== CMD exit=0 2026-12-09T21:56:33Z
+=== CMD 2026-12-09T21:56:33Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=MOUNT,STORAGE,WINGFLEX ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-quad-l1-w1
+[run_gates] 0/3 jobs done · running WINGFLEX 30 s, MOUNT 30 s
+[run_gates] 0/3 jobs done · running WINGFLEX 60 s, MOUNT 60 s
+=== STORAGE ===
+94 checks
+GATE STORAGE: PASS
+[run_gates] 2/3 jobs done · running WINGFLEX 90 s
+[run_gates] 2/3 jobs done · running WINGFLEX 120 s
+[run_gates] 2/3 jobs done · running WINGFLEX 150 s
+[run_gates] 2/3 jobs done · running WINGFLEX 180 s
+[run_gates] 2/3 jobs done · running WINGFLEX 210 s
+[run_gates] 2/3 jobs done · running WINGFLEX 240 s
+[run_gates] 2/3 jobs done · running WINGFLEX 270 s
+[run_gates] 2/3 jobs done · running WINGFLEX 300 s
+[run_gates] 2/3 jobs done · running WINGFLEX 330 s
+[run_gates] 2/3 jobs done · running WINGFLEX 360 s
+[run_gates] 2/3 jobs done · running WINGFLEX 390 s
+[run_gates] 2/3 jobs done · running WINGFLEX 420 s
+[run_gates] 2/3 jobs done · running WINGFLEX 450 s
+[run_gates] 2/3 jobs done · running WINGFLEX 480 s
+[run_gates] 2/3 jobs done · running WINGFLEX 510 s
+[run_gates] 2/3 jobs done · running WINGFLEX 541 s
+[run_gates] 2/3 jobs done · running WINGFLEX 571 s
+[run_gates] 2/3 jobs done · running WINGFLEX 601 s
+[run_gates] 2/3 jobs done · running WINGFLEX 631 s
+[run_gates] 2/3 jobs done · running WINGFLEX 661 s
+[run_gates] 2/3 jobs done · running WINGFLEX 691 s
+[run_gates] 2/3 jobs done · running WINGFLEX 721 s
+[run_gates] 2/3 jobs done · running WINGFLEX 751 s
+[run_gates] 2/3 jobs done · running WINGFLEX 781 s
+=== WINGFLEX ===
+  T-RUEX, carry-through out      braced     semi 5.50 m | park-jig -5.75 % | 1 g-park 93.4 cm = 16.99 % (band <= 1) | linearity 1.20
+  ok   SELFTEST: the planted defect is red on its band, its linearity and the lint
+GATE WINGFLEX: PASS
+=== MOUNT ===
+  stock nose             power nose-over 0.00 x, cap 1.00  roll: tail agl max 0.23 m, throttle max 1.00, airborne (CLIMB at 60 s)
+
+GATE MOUNT: PASS
+
+──────── summary ────────
+STORAGE   PASS     1.7 s
+WINGFLEX  PASS   790.8 s
+MOUNT     PASS    60.8 s
+total            853.3 s
+wall             790.8 s  (jobs 2)
+
+BATTERY: PASS
