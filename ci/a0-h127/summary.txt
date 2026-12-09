@@ -58,3 +58,27 @@ BATTERY: PASS
 === CMD exit=0 2026-12-09T21:03:35Z
 BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-09T21:35:54Z
+=== CMD exit=0 2026-12-09T21:42:25Z
+
+# master control 5f1ab0cde (FRAMECOST, PREMISES, DERELICT), verbatim with a [master] prefix
+[master] GATE FRAMECOST
+[master]   FAIL cub stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+[master]   FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+[master]   FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+[master]   FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+[master]   FAIL cub boot/garage:landing/draws.total rose 12304 -> 12540
+[master]   FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 13962
+[master]   FAIL cessna stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+[master]   FAIL cessna taxi/gl.uniform1f rose 671 -> 679 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+[master]   FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+[master]   FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+[master]   FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14520
+[master]   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 70465
+[master]   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16467
+[master]   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+[master] GATE FRAMECOST: FAIL (14)
+[master] GATE PREMISES: PASS
+[master] GATE DERELICT: PASS
+[master] FRAMECOST FAIL   298.4 s
+[master] PREMISES  PASS    75.1 s
+[master] DERELICT  PASS     5.7 s
