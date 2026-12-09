@@ -6,3 +6,4 @@
   FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
   FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 51.3 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
   GATE DMGTYRE: FAIL (5)
+## step 3/4: cd flyDiy && node tools/_treecrash_check.js   [exit running]
