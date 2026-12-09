@@ -6,3 +6,5 @@
    M sw.js
    M tools/flight_core.js
    M version.json
+## step 3/3: bash /tmp/claude-0/s/289104190658/scratchpad/piers_cook_q.sh   [exit 1]
+  no cook commit: piers-a-6 NOT queued
