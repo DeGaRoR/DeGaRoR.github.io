@@ -1,0 +1,8 @@
+job pilot-flare-a
+ref ce45bdc72483e9441dcf8567a0f19bdfe18b5500 -> ce45bdc72483e9441dcf8567a0f19bdfe18b5500
+start 2026-12-09T14:00:11Z
+nproc 4
+build 0
+cwd /workspace/wt-job-pilot-flare-a
+cmd:
+node flyDiy/tools/build.js && node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=$(($(nproc)-1)) --only=WS109,PILOTMATRIX,ALTIPORT,UNIFY ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh pilot-flare-a
