@@ -41,3 +41,23 @@ GATE COVER: PASS
 [run_gates] 14/21 jobs done · running PREMCOOK 193 s, PREMISES 87 s
 [run_gates] 15/21 jobs done · running PREMCOOK 223 s, PREMRASTER 14 s
 [run_gates] 15/21 jobs done · running PREMCOOK 253 s, PREMRASTER 44 s
+[run_gates] 15/21 jobs done · running PREMCOOK 283 s, PREMRASTER 74 s
+[run_gates] 15/21 jobs done · running PREMCOOK 313 s, PREMRASTER 104 s
+[run_gates] 15/21 jobs done · running PREMCOOK 343 s, PREMRASTER 134 s
+[run_gates] 15/21 jobs done · running PREMCOOK 373 s, PREMRASTER 164 s
+[run_gates] 15/21 jobs done · running PREMCOOK 403 s, PREMRASTER 194 s
+[run_gates] 15/21 jobs done · running PREMCOOK 433 s, PREMRASTER 224 s
+[run_gates] 15/21 jobs done · running PREMCOOK 463 s, PREMRASTER 254 s
+[run_gates] 15/21 jobs done · running PREMCOOK 493 s, PREMRASTER 284 s
+[run_gates] 16/21 jobs done · running PREMCOOK 523 s, GAMEPREM 15 s
+[run_gates] 20/21 jobs done · running FRAMECOST 4 s
+[run_gates] 20/21 jobs done · running FRAMECOST 34 s
+[run_gates] 20/21 jobs done · running FRAMECOST 65 s
+[run_gates] 20/21 jobs done · running FRAMECOST 95 s
+[run_gates] 20/21 jobs done · running FRAMECOST 125 s
+[run_gates] 20/21 jobs done · running FRAMECOST 155 s
+[run_gates] 20/21 jobs done · running FRAMECOST 185 s
+[run_gates] 20/21 jobs done · running FRAMECOST 215 s
+[run_gates] 20/21 jobs done · running FRAMECOST 245 s
+[run_gates] 20/21 jobs done · running FRAMECOST 275 s
+[run_gates] 20/21 jobs done · running FRAMECOST 305 s
