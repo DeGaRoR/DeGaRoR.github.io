@@ -152,3 +152,28 @@ total           1126.5 s
 wall            1126.5 s  (jobs 3)
 
 BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-09T08:14:57Z
+=== CMD 2026-12-09T08:14:57Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=$(($(nproc)-1)) --only=DMGTYRE ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh pilot-taxi-b2
+[run_gates] 0/1 jobs done · running DMGTYRE 30 s
+[run_gates] 0/1 jobs done · running DMGTYRE 60 s
+[run_gates] 0/1 jobs done · running DMGTYRE 90 s
+[run_gates] 0/1 jobs done · running DMGTYRE 120 s
+[run_gates] 0/1 jobs done · running DMGTYRE 150 s
+[run_gates] 0/1 jobs done · running DMGTYRE 180 s
+[run_gates] 0/1 jobs done · running DMGTYRE 210 s
+[run_gates] 0/1 jobs done · running DMGTYRE 240 s
+=== DMGTYRE ===
+FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.779, 0.80-1.10; the kinematic bicycle 11.6 m)
+FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 33.6 deg (<= 15), 1 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+GATE DMGTYRE: FAIL (5)
+(exit code 1)
+
+──────── summary ────────
+DMGTYRE   FAIL   269.8 s
+total            269.8 s
+wall             269.8 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.
