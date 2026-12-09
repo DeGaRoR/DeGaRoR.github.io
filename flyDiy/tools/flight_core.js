@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: c071d26416bc7a88
+// body-sha256: 377839c2a2a21400
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -13366,6 +13366,19 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
   // THE ROADS (stage 3): a road's nodes sit on the ground AFTER the runways graded it
   const T1r = (lx, lz) => { const w = F.toWorld(lx, lz); let h = world.terrainH(w[0], w[1]); for (const M of mods) h = M.apply(lx, lz, h); return h; };
   const JH = new Map();   // (G2950) a junction's height: the first road graded through it sets it
+  // (MAPREDS-jd49x, the user 8 Dec: "a clean crossing straight across, at grade, flush with the paving") a CROSSING - two
+  // roads that both pass THROUGH one junction - is held at the junction's height across the WHOLE flat bed of the road it
+  // crosses (half its graded width), not 7 m: a 5.6 m lane over HOME's 24 m east taxiway held 7 m and eased its own grade
+  // back in over the taxiway's last 5 m, lifting the paving 14-38 cm. A spur's end and every junction whose crossed road's
+  // bed and band reach under 7 m from its centre keep the 7 m, to the bit. The hold also spans the crossed road's declared band (8 Dec, probe m4: the
+  // taxiway's 3 m worn band rose 5-11 cm under r39's ease when the hold stopped at the bed's edge).
+  const JX = new Map();   // junction id -> [{ r, half }] for each graded road passing THROUGH it
+  for (const r of roads) {
+    if (r.graded === false || !Array.isArray(r.nodes)) continue;
+    const W = r.wp || r.pts;
+    for (let i = 1; i + 1 < W.length && i < r.nodes.length; i++) { const jid = r.nodes[i]; if (!jid) continue; if (!JX.has(jid)) JX.set(jid, []); JX.get(jid).push({ r, half: roadGradeW(r, 0).width / 2 + (+r.band > 0 ? +r.band : 0) }); }   // its flat bed AND its declared band: the worn edge is paving too
+  }
+  const holdAt = (jid, r, isEnd) => { let h = 7; if (!isEnd) for (const q of JX.get(jid) || []) if (q.r !== r) h = Math.max(h, q.half); return h; };
   for (const r of roads) {
     if (r.graded === false) continue;
     // THE ROAD FOLLOWS THE GROUND (v6): its grade is read every 6 m along the traced line, not only at
@@ -13446,11 +13459,11 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
         //  moved, 0.2-3.7 m (the island gates' triage, 12 Nov); a junction a car takes as it is keeps the 7 m to the bit)
         // (a stretched ease is an EVEN ramp - linear, its slope the height over the length - and never longer than the road
         //  leaves it: to the far end's own 7 m level approach)
-        const sEnd = s[s.length - 1];
-        const easeOf = sg => { const far = sj + sg * 14; if (far < 0 || far > sEnd) return 7; const dh = Math.abs(hAt(far) - H); if (1.5 * dh / 7 <= 0.30) return 7;
-          const room = (sg > 0 ? sEnd - sj : sj) - 14; return Math.max(7, Math.min(80, room, dh / gJ)); };
+        const sEnd = s[s.length - 1], HD = holdAt(jid, r, isEnd);   // the hold: 7 m, or a crossed road's flat bed
+        const easeOf = sg => { const far = sj + sg * (HD + 7); if (far < 0 || far > sEnd) return 7; const dh = Math.abs(hAt(far) - H); if (1.5 * dh / 7 <= 0.30) return 7;
+          const room = (sg > 0 ? sEnd - sj : sj) - (HD + 7); return Math.max(7, Math.min(80, room, dh / gJ)); };
         const eN = easeOf(-1), eP = easeOf(1);
-        for (let k = 0; k < dense.length; k++) { const dd = s[k] - sj, d = Math.abs(dd), E = dd < 0 ? eN : eP; if (d >= 7 + E) continue; const u = d <= 7 ? 0 : (d - 7) / E, w = E > 7 ? u : u * u * (3 - 2 * u); hs[k] = H + (hs[k] - H) * w; }
+        for (let k = 0; k < dense.length; k++) { const dd = s[k] - sj, d = Math.abs(dd), E = dd < 0 ? eN : eP; if (d >= HD + E) continue; const u = d <= HD ? 0 : (d - HD) / E, w = E > 7 ? u : u * u * (3 - 2 * u); hs[k] = H + (hs[k] - H) * w; }
       }
       jAt.s = s;
     }
@@ -16345,7 +16358,8 @@ if (typeof window !== 'undefined') window.BIOMES = BIOMES;
 // stands and takes down the objects (render_premises.js), move for the
 // traffic. `penetration(rec, px, py, pz, out)` answers a point: null, or the
 // world displacement that takes it out - the smaller of straight up and
-// sideways along the distance field's gradient - which the solver turns into
+// sideways along the distance field's gradient, up only for a node that came
+// from above (WS-193, its sixth argument) - which the solver turns into
 // a spring force per node (the trees' KTn / CTn).
 //
 // Pure: no THREE, browser and node.
@@ -16520,7 +16534,9 @@ const OBSTACLES = (() => {
     }
     return { x0, z0, g, nx, nz, cells };
   }
-  function penPieces(S, lx, y, lz) {
+  // y0 (WS-193, optional): the node's previous height in the object's frame - an up-facing face (ny > 0.5) is a way out
+  // only for a node that came from above that piece's box, a down-facing one only for a node that came from under it
+  function penPieces(S, lx, y, lz, y0) {
     const L = S.pieces, G = S.grid;
     let C = null;
     if (G) {
@@ -16540,10 +16556,12 @@ const OBSTACLES = (() => {
       if (!inBox(pc.bb, lx, y, lz) || sdist(pc, lx, y, lz) > 0) continue;
       any = true;
       const P = pc.planes, grounded = pc.bb[1] < 0.25;
+      const noUp = y0 !== undefined && y0 < pc.bb[4], noDown = y0 !== undefined && y0 > pc.bb[1];
       for (let m = 0; m < P.length; m += 4) {
         const depth = P[m + 3] - (P[m] * lx + P[m + 1] * y + P[m + 2] * lz);
         if (depth >= best) continue;
         if (grounded && P[m + 1] < -0.5) continue;              // a thing on the ground never pushes a node into it
+        if ((noUp && P[m + 1] > 0.5) || (noDown && P[m + 1] < -0.5)) continue;   // WS-193: the way out is the way in
         const e = depth + 0.01, qx = lx + P[m] * e, qy = y + P[m + 1] * e, qz = lz + P[m + 2] * e;
         let inner = false;
         for (let j = 0; j < L.length && !inner; j++) if (j !== i && inBox(L[j].bb, qx, qy, qz) && sdist(L[j], qx, qy, qz) < 0) inner = true;
@@ -16785,15 +16803,25 @@ const OBSTACLES = (() => {
 
   // ---- a point against a placed shape --------------------------------------------------------
   // rec: { x, z, yaw, y0, c, s, shape }. out: [dx, dy, dz] world displacement to be out of it, or null.
+  // WS-193 (the user 6 Dec, the Petrel at a seaplane float: "it just gets on top of the pier, like it tries to hump it,
+  // like it was a soapy slope ... and it ends up capsizing"): THE WAY OUT IS THE WAY IN. `py0` (optional) is where the
+  // node came from: its height on the previous substep (the solver passes +Infinity for a node it pushed UP last
+  // substep - riding a top - and -Infinity for one it pushed DOWN). A node goes UP only if it came from above the top it
+  // is in (a column's hi, a piece's box top), DOWN only if it came from below the bottom (a raised deck's lo, a piece's
+  // box bottom); a node that came in through the side goes out SIDEWAYS. A float's deck stands 0.42 m over the water
+  // and its column was 1 m wide: a hull node 0.2 m into its flank was nearer the deck than the side (0.47 m up, 0.55 m
+  // out) and the hull was pushed up the flank, a slope with no friction, until it rolled over. Without `py0` (the
+  // tools' census, GATE HITBOX's probes) the answer is the old shortest way.
   const MARGIN = 0.05;
-  function penetration(rec, px, py, pz, out) {
+  function penetration(rec, px, py, pz, out, py0) {
     const S = rec.shape;
     const dx = px - rec.x, dz = pz - rec.z;
     if (dx * dx + dz * dz > S.xr * S.xr) return null;
     const lx = dx * rec.c - dz * rec.s, lz = dx * rec.s + dz * rec.c;
+    const ly0 = py0 === undefined ? undefined : py0 - rec.y0;
     if (S.pieces) {
       if (py - rec.y0 > S.top) return null;
-      const q = penPieces(S, lx, py - rec.y0, lz); if (!q) return null;
+      const q = penPieces(S, lx, py - rec.y0, lz, ly0); if (!q) return null;
       const o = out || [0, 0, 0], e = q[3] + MARGIN;
       o[0] = (q[0] * rec.c + q[2] * rec.s) * e; o[1] = q[1] * e; o[2] = (-q[0] * rec.s + q[2] * rec.c) * e;
       return o;
@@ -16812,10 +16840,13 @@ const OBSTACLES = (() => {
     if (gl < 1e-6) { gx = lx - (S.ox + S.nx * S.cell / 2); gz = lz - (S.oz + S.nz * S.cell / 2); const g2 = Math.hypot(gx, gz) || 1; gx /= g2; gz /= g2; } else { gx /= gl; gz /= gl; }
     const side = -S.d[k] + S.cell * 0.5 + MARGIN;
     const o = out || [0, 0, 0];
+    // WS-193: up only for a node that came from above this column's top, down only for one that came from under its
+    // bottom; one that came in through the side goes out sideways (no py0: either, the shorter)
+    const fromUp = ly0 === undefined || ly0 >= S.hi[k], fromDown = ly0 === undefined || ly0 <= S.lo[k];
     // down only from under something that stands clear of the ground (a deck on posts, a wing): a
     // box on the ground never pushes a node into the ground
-    if (S.lo[k] > 0.25 && down < up && down < side) { o[0] = 0; o[1] = -down; o[2] = 0; return o; }
-    if (up <= side) { o[0] = 0; o[1] = up; o[2] = 0; return o; }
+    if (fromDown && S.lo[k] > 0.25 && (!fromUp || down < up) && down < side) { o[0] = 0; o[1] = -down; o[2] = 0; return o; }
+    if (fromUp && up <= side) { o[0] = 0; o[1] = up; o[2] = 0; return o; }
     // local (gx, gz) -> world through the yaw (world = R(yaw) local: wx = lx c + lz s, wz = -lx s + lz c)
     o[0] = (gx * rec.c + gz * rec.s) * side; o[1] = 0; o[2] = (-gx * rec.s + gz * rec.c) * side;
     return o;
@@ -19324,6 +19355,8 @@ function makeSim(def, world) {
     }
   }
   const _treeScratch = [], _obstScratch = [], _obstRecs = [], _pen = [0, 0, 0];
+  // WS-193: the way each node was last pushed out of an obstacle (0 free, 1 up, 2 down, 3 sideways)
+  let _obWay = new Uint8Array(0), _obLive = false;
   // the obstacles this frame can touch (G433): the registry's bins round the CG, kept to the shapes
   // whose reach covers the aeroplane's own (a node is never 15 m from the CG) - read once a FRAME,
   // not a substep, and only when low enough for the tallest of them
@@ -20374,6 +20407,7 @@ function makeSim(def, world) {
     PFO.netF = 0; PFO.mErr = 0;
     if (TWL) twReset();                              // G3800: the tail contact steered (or pinned) again, centred
     if (WB) HYDRO.wetReset(WB);                     // G1384.3: a fresh aeroplane is dry and whole
+    if (_obLive) { _obWay.fill(0); _obLive = false; }   // WS-193: a fresh aeroplane touches nothing
     dmgReset();                    // G1470: every member whole, every set undone (before G610's k restore below)
     // (G610) a reset is the aeroplane as it FLIES: a rig's trueBox() (the load test on the garage's own sim)
     // lasts until the next one, so the roll-out after a sandbag test flies the flight box again
@@ -22332,22 +22366,34 @@ function makeSim(def, world) {
     // cars, the parked aeroplanes, the settlements' boxes, the traffic), a column grid each; a node
     // inside one is pushed out along the shortest way (up, or sideways along the footprint's distance
     // field) by the trees' own spring and damper. Only when low enough to reach the tallest of them.
+    // WS-193 (the Petrel climbed a seaplane float's flank and capsized): THE WAY OUT IS THE WAY IN. Each node keeps the
+    // way it was last pushed (_obWay: 0 free, 1 up - riding a top, 2 down, 3 sideways); a node riding a top asks as one
+    // from above (+Infinity), one pushed down as one from below, any other with its height on the previous substep
+    // (p - v dt, the integrator's own step back): it goes up only if it came from above (29_obstacles penetration).
+    // (No contact friction: a Coulomb 0.3 here was tried and cut, 8 Dec - the float rows pass without it, and GATE
+    // OBSTACLE's wall row rebounded harder with it, 6.8 against master's 5.5 m/s: the way out alone is the fix)
     out.obst = 0;
     if (_obstRecs.length) {
+      if (_obWay.length < n) _obWay = new Uint8Array(n);
       for (let i = 0; i < n; i++) {
-        const i3 = i*3;
+        const i3 = i*3, w = _obWay[i];
+        const y0 = w === 1 ? Infinity : w === 2 ? -Infinity : p[i3+1] - v[i3+1] * dt;
+        let way = 0;
         for (const r of _obstRecs) {
-          if (!OBSTACLES.penetration(r, p[i3], p[i3+1], p[i3+2], _pen)) continue;
+          if (!OBSTACLES.penetration(r, p[i3], p[i3+1], p[i3+2], _pen, y0)) continue;
           const px = _pen[0], py = _pen[1], pz = _pen[2], L = hyp3(px, py, pz) || 1e-6;
           const nx = px / L, ny = py / L, nz = pz / L;
           const vn = v[i3]*nx + v[i3+1]*ny + v[i3+2]*nz;               // the velocity into the thing, damped; the rest kept
           const fk = KTn[i] * L - (vn < 0 ? CTn[i] * vn : 0);
           f[i3] += fk*nx; f[i3+1] += fk*ny; f[i3+2] += fk*nz;
           cIx += fk * nx * dt; cIy += fk * ny * dt; cIz += fk * nz * dt;
+          if (ny > 0.5) way = 1; else if (ny < -0.5) { if (way !== 1) way = 2; } else if (!way) way = 3;
           out.obst++;
         }
+        _obWay[i] = way;
       }
-    }
+      _obLive = true;
+    } else if (_obLive) { _obWay.fill(0); _obLive = false; }
     if (out.trq) out.trqTotal = trqOf();
     // integrate; damp only deformation (G1885: the velocity relative to the RIGID-BODY field, not to the mean)
     // G348: a fresh reset's clusters take their rest from THIS pose (placed)
