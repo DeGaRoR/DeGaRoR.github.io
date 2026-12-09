@@ -321787,3 +321787,13 @@ New graphics rows under terrain & vegetation: one amount per kind (grass, bushes
 THE DEFAULT PLANTING CHANGED: x1 is density-1 (cover_ring.js CUT: sticks x0.35, grass x0.7, flowers x0.5 of the planting before). The nearest rows to the old amounts are sticks x3, grass x1.5, flowers x2; ?covercut=0 plants the old amounts.
 STATUS OF THAT DEFAULT: accepted by the user for this test only (A0, 9 Dec evening), to be judged in the game. It is NOT the user's final word: they set the defaults after testing. Do not cite it as an approved look, and do not build further cuts on it.
 Also in it: the eye is placed at the roll-out's cut (app.js), so the forest no longer builds chunks round the shed's camera (the +5 parked draws of world-bench-2); a cover cell is built over several frames (cover-split-1).
+
+### 10 Dec - hotfix 150, dmgdamp-undo-1 (* Deform): hotfix 139's solver change is taken out
+
+139 (dmgdamp-2, the twist hold in src/core/30_solver.js) landed on 9 Dec although its DMGFABRIC run on the merged tree had
+died unfinished. REDS' A/B on 2d9accb9d: with it, DMGFABRIC's 4 metal digests and DMGSCAR's metal rows "4L the live trail"
+and "2J 30 m/s into a trunk, 2.5 m out" go red. The cause is not known yet.
+Only the solver change goes. 139's correction to tools/_dmgdamp_check.js (the propeller's moments off) stays, so GATE
+DMGDAMP is RED AGAIN BY DESIGN: the twist hold's off-axis torque is back and the fix is owed by Deform. Never re-pin it.
+TRAP: dmgdamp-1 and dmgdamp-2 are already in master's history; merging them again brings nothing back. The new fix comes as
+a new ready with new commits.
