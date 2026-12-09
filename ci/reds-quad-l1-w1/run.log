@@ -658,3 +658,59 @@ BATTERY: PASS
 [master] wall             489.1 s  (jobs 2)
 [master] 
 [master] BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-09T22:18:20Z
+=== CMD 2026-12-09T22:18:20Z: echo "##### STEP 2: MASTER 5f1ab0cde (built): MOUNT,STORAGE,WINGFLEX,QUADWIN"; M=/workspace/wt-m-reds-quad-l1-w1; { [ -d $M/flyDiy ] || { git -C /workspace/DeGaRoR.github.io worktree prune; git -C /workspace/DeGaRoR.github.io worktree add -q --detach $M 5f1ab0cde8eafc470d7aa47c0799b01e5b67c962; }; } && cd $M/flyDiy && sed 's/^/[master] /' < <(node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=MOUNT,STORAGE,WINGFLEX,QUADWIN 2>&1) ; git -C /workspace/DeGaRoR.github.io worktree remove --force $M; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-quad-l1-w1
+##### STEP 2: MASTER 5f1ab0cde (built): MOUNT,STORAGE,WINGFLEX,QUADWIN
+[master] [run_gates] 0/4 jobs done · running WINGFLEX 30 s, MOUNT 30 s
+[master] [run_gates] 1/4 jobs done · running WINGFLEX 60 s, QUADWIN 1 s
+[master] === QUADWIN ===
+[master]   ok     5 SAVE the quad's corners save and load back exact  [8 rows]
+[master] 30 checks
+[master] GATE QUADWIN: PASS
+[master] === STORAGE ===
+[master] 94 checks
+[master] GATE STORAGE: PASS
+[master] [run_gates] 3/4 jobs done · running WINGFLEX 90 s
+[master] [run_gates] 3/4 jobs done · running WINGFLEX 120 s
+[master] [run_gates] 3/4 jobs done · running WINGFLEX 150 s
+[master] [run_gates] 3/4 jobs done · running WINGFLEX 180 s
+[master] [run_gates] 3/4 jobs done · running WINGFLEX 210 s
+[master] [run_gates] 3/4 jobs done · running WINGFLEX 240 s
+[master] [run_gates] 3/4 jobs done · running WINGFLEX 270 s
+[master] [run_gates] 3/4 jobs done · running WINGFLEX 300 s
+[master] [run_gates] 3/4 jobs done · running WINGFLEX 330 s
+[master] [run_gates] 3/4 jobs done · running WINGFLEX 360 s
+[master] [run_gates] 3/4 jobs done · running WINGFLEX 390 s
+[master] [run_gates] 3/4 jobs done · running WINGFLEX 420 s
+[master] [run_gates] 3/4 jobs done · running WINGFLEX 450 s
+[master] [run_gates] 3/4 jobs done · running WINGFLEX 480 s
+[master] [run_gates] 3/4 jobs done · running WINGFLEX 510 s
+[master] [run_gates] 3/4 jobs done · running WINGFLEX 541 s
+[master] [run_gates] 3/4 jobs done · running WINGFLEX 571 s
+[master] [run_gates] 3/4 jobs done · running WINGFLEX 601 s
+[master] [run_gates] 3/4 jobs done · running WINGFLEX 631 s
+[master] [run_gates] 3/4 jobs done · running WINGFLEX 661 s
+[master] [run_gates] 3/4 jobs done · running WINGFLEX 691 s
+[master] [run_gates] 3/4 jobs done · running WINGFLEX 721 s
+[master] [run_gates] 3/4 jobs done · running WINGFLEX 751 s
+[master] [run_gates] 3/4 jobs done · running WINGFLEX 781 s
+[master] === WINGFLEX ===
+[master]   T-RUEX, carry-through out      braced     semi 5.50 m | park-jig -5.75 % | 1 g-park 93.4 cm = 16.99 % (band <= 1) | linearity 1.20
+[master]   ok   SELFTEST: the planted defect is red on its band, its linearity and the lint
+[master] GATE WINGFLEX: PASS
+[master] === MOUNT ===
+[master]   stock nose             power nose-over 0.00 x, cap 1.00  roll: tail agl max 0.23 m, throttle max 1.00, airborne (CLIMB at 60 s)
+[master] 
+[master] GATE MOUNT: PASS
+[master] 
+[master] ──────── summary ────────
+[master] QUADWIN   PASS     1.2 s
+[master] STORAGE   PASS     1.7 s
+[master] WINGFLEX  PASS   783.5 s
+[master] MOUNT     PASS    59.0 s
+[master] total            845.4 s
+[master] wall             783.5 s  (jobs 2)
+[master] 
+[master] BATTERY: PASS
+shell-init: error retrieving current directory: getcwd: cannot access parent directories: No such file or directory
+chdir: error retrieving current directory: getcwd: cannot access parent directories: No such file or directory
