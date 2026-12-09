@@ -9,3 +9,4 @@ build exit: 0
 cmd: bash /tmp/claude-0/s/289104190658/scratchpad/steps.sh a0-h140n /tmp/claude-0/s/289104190658/scratchpad/steps_a0-h140n.txt # cleanup: worktree add --detach ../wt-m
 cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --jobs=2 --only=WORLDRENDER,TREES,PROGRAMS,COVER,IMPHOLD,FRAMECOST,DERELICT,PREMISES,PREMCOOK,PREMRASTER,GAMEPREM,COVERIDLE,GFX,FADES,SPLAT,GROUNDLIB,ROCKS,GFXLOOK,ROCKMAP,STRIPGROUND,COMMITHYGIENE
 out: claude/ci-results-a0-h140n (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+step 1 exit: 1 14:15:40

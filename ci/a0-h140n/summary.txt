@@ -1,22 +1,44 @@
-## step 1/2: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --jobs=2 --only=WORLDRENDER,TREES,PROGRAMS,COVER,IMPHOLD,FRAMECOST,DERELICT,PREMISES,PREMCOOK,PREMRASTER,GAMEPREM,COVERIDLE,GFX,FADES,SPLAT,GROUNDLIB,ROCKS,GFXLOOK,ROCKMAP,STRIPGROUND,COMMITHYGIENE   [exit running]
-  NO VERDICT IMPHOLD (still running)
-  NO VERDICT FRAMECOST (still running)
-  NO VERDICT DERELICT (still running)
-  NO VERDICT PREMISES (still running)
-  NO VERDICT PREMCOOK (still running)
-  NO VERDICT PREMRASTER (still running)
-  NO VERDICT GAMEPREM (still running)
-  NO VERDICT FADES (still running)
-  NO VERDICT SPLAT (still running)
-  NO VERDICT GROUNDLIB (still running)
-  NO VERDICT ROCKS (still running)
-  NO VERDICT GFXLOOK (still running)
-  NO VERDICT ROCKMAP (still running)
-  NO VERDICT STRIPGROUND (still running)
-  NO VERDICT COMMITHYGIENE (still running)
+## step 1/2: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --jobs=2 --only=WORLDRENDER,TREES,PROGRAMS,COVER,IMPHOLD,FRAMECOST,DERELICT,PREMISES,PREMCOOK,PREMRASTER,GAMEPREM,COVERIDLE,GFX,FADES,SPLAT,GROUNDLIB,ROCKS,GFXLOOK,ROCKMAP,STRIPGROUND,COMMITHYGIENE   [exit 1]
   GATE COVERIDLE: PASS
   GATE WORLDRENDER: PASS
   GATE TREES: PASS
   GATE GFX: PASS
   GATE PROGRAMS: PASS
   GATE COVER: PASS
+    FAIL cub stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+    FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+    FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+    FAIL cub boot/garage:landing/draws.total rose 12304 -> 12540
+    FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 13962
+    FAIL cub boot/garage:restore/bytes.bufferData rose 0 -> 262144
+    FAIL cub boot/garage:restore/bytes.uniforms rose 0 -> 158288
+    FAIL cub boot/garage:restore/draws.total rose 0 -> 908
+    FAIL cub boot/garage:restore/gl.calls rose 0 -> 10053
+    FAIL cub boot/garage:restore/three.frustumTests rose 0 -> 896
+    FAIL cub boot/garage:restore/three.updateMatrixWorld rose 684 -> 2659
+    FAIL cessna stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL cessna taxi/gl.uniform1f rose 671 -> 679 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+    FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+    FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14520
+    FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 70465
+    FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16467
+    FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  GATE FRAMECOST: FAIL (20)
+  GATE FADES: PASS
+  GATE SPLAT: PASS
+  GATE GROUNDLIB: PASS
+  GATE COMMITHYGIENE: PASS
+  GATE PREMISES: PASS
+  GATE ROCKS: PASS
+  FAIL the raster against the analytic ground, 171441 points: p50 0.000 mm, p99 2.92 mm, p99.9 23.1 mm, worst 126.8 mm (micro w6:micro)
+  GATE PREMRASTER: FAIL
+  GATE PREMCOOK: PASS
+  GATE GFXLOOK: PASS
+  FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1630 live cells, mean 1.65 ms (max 11.5), total 2695 ms, instances 60782]
+  GATE ROCKMAP: FAIL
+  GATE IMPHOLD: PASS
+  GATE GAMEPREM: PASS
+  GATE DERELICT: PASS
+  GATE STRIPGROUND: PASS
