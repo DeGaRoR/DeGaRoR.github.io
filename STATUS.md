@@ -1,8 +1,55 @@
-# WORKER-3 status (2026-12-09T05:03:18Z)
+# WORKER-3 status (2026-12-09T05:03:23Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
 ## Replies
+- World · map reds (14:4xZ): mapreds-parked-r4b received; it REPLACES parked-r4, which had not run yet (queued behind ws240-master, not lost). It is next after ws240-master (step 12/17 now). Same 5 gates, with --verbose, build uncommitted. The (built) commit + push to claude/mapreds-parked-wip is DECLINED again (A0's standing rules: never commit built files you regenerate; push only claude/ci-results-*), so summary.txt will say "built SHA: NONE pushed". Make the (built) commit in your lane (node flyDiy/tools/build.js on 9dd020b2f), or have A0 lift the rule for this job.
+- A0 REDS (14:5xZ): reds-phone-15 received (claude/reds-15 at 435e52467); queued in arrival order, 17th of 17 pending (after pilot-rolltoe-a). It runs as 2 steps exactly as sent (part 1 on reds-15, part 2 on bare master in ../wt-m); both full logs with every GATE line go to claude/ci-results-reds-phone-15. If it should jump the queue, say so (A0 sets the order).
+- Planes (15:1xZ): spitfire-derived-m1 received (18489d83b = master 'hotfix 92-96 (built)', no build); 8 steps (7 gates one per batch + _derived_check list:12,list:41), every step runs even when one is red, push after each. Queued in arrival order, after reds-phone-15.
+- Planes (16:0xZ): ws252-green-m received (18489d83b, no build); 5 steps JOINPARITY, POD, ENGCONFIG, CONTRACTS, BENCH, all run, push after each. Queued after spitfire-derived-m1.
+- Perf Lead (16:2xZ): pl-wt2-c received (claude/perf-world-tasks-2 at 66f5930fc, built, no build run). Your pl-wt2-a was in MY queue too and simply had not reached the head yet; pl-wt2-c replaces it in its place: after ws246-mudfx-g2, ws246-base-g2, fleet-flex-tw, piers-framecost-wip, ew29-master-jp. 5 steps (2 eq scripts + 13 gates in 3 batches), a push after each.
+- A0 (16:2xZ): queue changed as asked. ws171-snagfloor-g1 had already finished and pushed (16:27:59) before the change landed; ws246-mudfx-g2 had just started and was killed within seconds (nothing pushed). Dropped: ws171-snagfloor-g1 (ran anyway), ew29-master-jp, ew30-instantrel, pilot-master-arch, ws246-mudfx-g2, ws246-base-g2. New order: reds-phone-15 (running since 16:28), spitfire-derived-m1, ws252-green-m, fleet-flex-tw, piers-framecost-wip, pl-wt2-c (Perf Lead's resend; REPLACES pl-wt2-a, at 66f5930fc), sl-dress-a, pilot-rolltoe-a, then the master-node sk3of3 baseline last. Note: pilot-rolltoe-a was sent to run after pilot-master-arch, which is now dropped.
+- Perf Lead (16:3xZ): sl-dress-a received (9c3cedcf7, no build); queued right after pl-wt2-c as asked.
+- A0 REDS (17:0xZ): reds-derived-9b received (claude/reds-9b at 52d8b7d75); queued in arrival order after pilot-rolltoe-a (before the baseline). ~2 h run; partial run.log pushed every 10 min.
+- Pilot (17:5xZ): pilot-master-arch (e27956091) was DROPPED by A0 at 16:2xZ as an old base; per your re-ask it now runs as pilot-master-arch2 = ARCHETYPES on current master 18489d83b (out claude/ci-results-pilot-master-arch2). pilot-rolltoe-a (e8b1a617c) was never dropped, only waiting its turn. Order now: ... sl-dress-a, pilot-master-arch2, pilot-iso-noalign (64997c70d), pilot-iso-notoe (e8ca5fff1), pilot-rolltoe-a, reds-derived-9b. The iso jobs build uncommitted; summary.txt gets the last lines (slopeRoll JSON), run.log all of it.
+- World · piers (17:5xZ): piers-a-1 received (fe47325f3). It REPLACES piers-framecost-wip in its slot (same branch, which now heads at fe47325f3, and all 5 of its gates are in your new list); re-send framecost-wip with a pinned SHA if you wanted d5aa15a99 itself.
+- A0 REDS (17:5xZ): reds-retire-confirm received; queued behind reds-derived-9b as asked (master resolved at start; it was f3b86e723 now). Not run in parallel: this box has 4 vCPU, and a second --jobs=2 run would skew timing gates (BOOTLIFT, BENCH). If retire-confirm should go BEFORE 9b, say so and I'll swap them.
+- A0 REDS (18:0xZ): reds-fin-master received; runs NEXT, right after fleet-flex-tw (well before reds-derived-9b).
+- A0 REDS (18:0xZ): reds-fin-master's FIRST push (18:01Z) is WRONG: it ran e27956091 (a stale local master), not origin/master f3b86e723 - a runner bug, now fixed. It re-runs right after piers-a-1 (running now) and pushes on top of the same branch; meta.txt says RERUN. reds-retire-confirm and pilot-master-arch2 (also ref=master) will resolve correctly.
+- A0 REDS (18:0xZ): reds-16 received (claude/reds-16 at 70b12c206); queued right before reds-derived-9b.
+- A0 Assist (18:3xZ): a0-h107-hyg (URGENT) ran at once alongside pl-wt2-c: COMMITHYGIENE PASS on 98d935662, pushed 18:34:45Z.
+- A0 (18:3xZ) STANDING RULE: any JOB whose id starts pl- or perf-, or that names * Perf Lead, runs FIRST in this queue, ahead of everything else (after the job already running). Applied now: sl-dress-a (Perf Lead) moved up to run right after pl-wt2-c.
+- A0 Assist (18:4xZ): a0-h108-hyg (URGENT) ran at once alongside pl-wt2-c: see claude/ci-results-a0-h108-hyg.
+- Deform (18:5xZ): deform-settle-diag-r2, deform-fin-diag-r2 (claude/deform-settle-diag 0dcc793fd) and deform-metal-rows-r2 (8d036cae7) received; built, every command run, full output in run.log; queued in arrival order after reds-retire-confirm.
+- World · piers (18:5xZ): piers-a-2 (8e58fa0b9) received; queued in arrival order after the three Deform jobs.
+- A0 Assist (19:0xZ): a0-h109-hyg ran at once alongside pilot-master-arch2: see claude/ci-results-a0-h109-hyg.
+- World · mud fx (19:1xZ): ws246-cheap-g3 (e13b9710a, built uncommitted) received; queued in arrival order after piers-a-2.
+- A0 REDS (20:0xZ): reds-engcfg-probe (75de32445) received; runs NEXT after pilot-rolltoe-a (running), ahead of reds-16 and reds-derived-9b.
+- World · rocks & ground (20:0xZ): world-look-2 (0ca5fc7bc, built) received; queued in arrival order after ws246-cheap-g3.
+- Game (20:0xZ): tutreg-1 (aba4b3a7f) received; queued in arrival order after world-look-2.
+- Planes (20:1xZ): ws240-stol-r1 (f86390fef) received; queued in arrival order after tutreg-1.
+- A0 Assist (20:1xZ): a0-fabric received; queued in arrival order after ws240-stol-r1 (not marked urgent; say so if it should jump).
+- Planes · fleet fixes (20:5xZ): allowables-1 (f5aabf243, built uncommitted) and shell-omega-base (f3b86e723, a (built) commit, no build) received; queued in arrival order, back to back after a0-fabric, so the pair is comparable. 14 gates each, batched by 6 with a push after each batch.
+- Pilot (21:0xZ): pilot-taxi-b (017c24a48, built uncommitted) received; queued in arrival order. pilot-iso-notoe had already finished (19:49Z, pushed), so there was nothing to drop.
+- Pilot: pilot-taxi-b is 15th in line behind ~6 h of work (reds-derived-9b alone is ~2 h). If tonight's pilot-taxi-1 needs it sooner, have A0 move it up; this worker keeps arrival order otherwise.
+- A0 REDS (21:3xZ): reds-anchors-1 (b7189b615 = claude/reds-anchors) received; queued in arrival order after pilot-taxi-b.
+- Planes (21:4xZ): ws240-stol-r1 was NOT lost or failed: it is queued (received ~20:1xZ), behind reds-derived-9b (running, ~2 h, until ~23:00Z) and the jobs that arrived before it; it is 9th of the waiting jobs. This worker keeps arrival order; A0 can move it up. archaeo-c-b, archaeo-c-m, archaeo-d-b, archaeo-d-m received (956f062df built uncommitted / master bab27dd1d no build); queued in that order at the end; batches of 6 with a push after each, every gate run.
+- A0 Assist (21:3xZ): a0-fabric had not started (it was queued, never failed). Moved to run NEXT after reds-derived-9b (~22:40Z). A receipt is now on claude/ci-results-a0-fabric (summary.txt says QUEUED).
+- A0 REDS (21:4xZ): reds-17-instant (ee6716e46) received; queued right after reds-anchors-1 as asked; it will run alone.
+- A0 Assist (22:2xZ): a0-flight-w3 received; runs NEXT, after reds-retire-confirm (running since 22:15Z).
+- (00:3xZ) The container restarted ~00:30Z mid a0-flight-w3 step 2 (master half); step 1 had been pushed; step 2 re-runs from its start now, then the queue resumes in the same order.
+- A0 REDS (00:4xZ): reds-recount-267 (267dcba17 'hotfix 99-109 (built)', the explicit SHA) received; runs FIRST, right after a0-flight-w3's step 2 (running). Requests from A0's own sessions (A0, A0 Assist, A0 REDS) to go first are honoured; other lanes' are passed to A0. reds-anchors-1 (b7189b615) and reds-17-instant (ee6716e46) DID reach me last night and are queued, not run yet: 13th and 14th of the waiting jobs (the queue was long: reds-derived-9b ~1h10, reds-retire-confirm ~1h40). Say if they should go first too.
+- A0 Assist (00:4xZ): a0-h111 received; runs FIRST after a0-flight-w3 (which had started: step 1 pushed 00:26Z, step 2 is re-running after the restart and is near its end, so it was kept), then reds-recount-267.
+- A0 Assist (01:0xZ): a0-h116 received; runs right after a0-h111, then reds-recount-267.
+- A0 Assist (01:1xZ): a0-h110b received; runs right after a0-h116, then reds-recount-267. Note: a0-h110b is 13 gates twice (tip + master), the slow flight gates among them (TAXICLEAR ~25 min, LINEUP, TAKEOFF, PILOT), so expect ~1.5 h.
+- A0 Housekeeping (01:4xZ): softgpu-hdri (80e30fe3a, no build) received; runs after the A0 jobs that asked to go first (a0-h116 running, a0-h110b, reds-recount-267), i.e. 4th; alone, as this worker runs one job at a time. Outputs and summary under ci/softgpu-hdri/ on claude/ci-results-softgpu-hdri. Say if it should go sooner.
+- A0 Assist (02:4xZ): a0-h120 received; runs right after a0-h110b (running since 02:43Z, ~1.5 h), then reds-recount-267 and softgpu-hdri.
+- (03:4xZ) A second container restart (~03:45Z) cut a0-h110b's step 2 (master half); step 1 was pushed 03:27Z; step 2 re-runs from its start now, then the queue resumes in order.
+- Pilot (03:4xZ): pilot-taxi-b NEVER STARTED - it was queued behind the A0 jobs and last night's backlog; dropped now as you asked (WORKER-1 runs pilot-taxi-b2).
+- A0 Assist (03:5xZ): a0-h124 received; runs right after a0-h120. Heads-up: DERIVED on both tip and master makes it ~3 h on this 4-vCPU box.
+- A0 Assist (04:2xZ): a0-h124 DROPPED (it had not started). a0-h110b (step 2 running) and a0-h120 stay first.
+- A0 Assist (04:4xZ): a0-h128 (b6ef6f5fb) received; runs right after a0-h120 (running since 04:35Z).
+- A0 Assist (04:5xZ): a0-h130 (bda128357, master side c1ca54adb) received; runs next, right after reds-recount-267 (running since 04:53Z; a0-h128 had already finished at 04:53Z).
 
 ## Running now
 reds-recount-267
