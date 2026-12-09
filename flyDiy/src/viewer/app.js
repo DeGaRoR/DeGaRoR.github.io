@@ -240,6 +240,11 @@
   //                  keyed their materials too: 22 skin programs of ~206 KB linked for the cube, 2 ever drawn
   //                  (PERF-TRACE, 22 Nov). With the flag a compile for the cube leaves the probe's hidden subjects out
   //                  (not while the "craft in probe" light test is on, which draws them there).
+  //   ?garagewarm=1  FREEZE A (PERF-LEAD's GPU trace, 8 Dec: the first garage frame, 2.27 s, was ONE D3DCompile of 2285 ms - a
+  //                  pixel shader's draw-time variant, built by ANGLE at the program's first draw into the frame's target;
+  //                  "ready" covers the link, not that). With the flag the boot's compile step ends, under its screen, with a
+  //                  warm draw of the room (warmDrawSliced: one primitive per material / kind / layout into aa.target(), then
+  //                  its shadow pass) so the variants are built before the reveal. FLYDIY_GARAGE_WARM = { drawn, shadow, ms }.
   //   ?latelinks=1   A MEASURE, not a behaviour to keep: the load WITHOUT the two sets of programs it links for views
   //                  the player may never open - the damage look's awake programs (scuffPrelink: every exterior skin
   //                  again with the scuff block, ~30 programs of 225 KB) and the see-through view's twins
@@ -24495,6 +24500,16 @@
       .then(() => compileDepthVariants(hangarScene, true, dress))
       .catch(e => console.warn('garage lights prep:', e && e.message));
   };
+  // FREEZE A (?garagewarm=1, off by default - LAB's note): the room's programs drawn once into the frame's own target (and
+  // the shadow pass's), so ANGLE builds their draw-time variants under the screen, not in the reveal's frame
+  const GARAGE_WARM = LABQ('garagewarm=1');
+  function garageWarmDraw() {
+    const tgt = aa && aa.target ? aa.target() : null, t0 = performance.now();
+    return warmDrawSliced(hangarScene, tgt, null, null, null)   // (no label: a label drives BOOT.phase('frames'), the world's step)
+      .then(k => warmDrawSliced(hangarScene, tgt, null, null, null, { shadow: true })
+        .then(s => { window.FLYDIY_GARAGE_WARM = { drawn: k, shadow: s, ms: Math.round(performance.now() - t0) }; }))
+      .catch(e => console.warn('garage warm draw:', e && e.message));
+  }
   bootStep('compile', 'compiling the shaders', 14, () => {
     shedCompileStarted = true;   // G1999b: from here a new light set preps (GARAGE_LIGHTS_PREP)
     const done = () => { envDeferred = false; if (envDirty || !envPM) { envDirty = false; bakeHangarEnv(); } if (hangar && hangar.bakeGroundShadow) hangar.bakeGroundShadow(renderer, hangarScene); };
@@ -24522,6 +24537,7 @@
       .then(() => { done(); return pass(aa && aa.target ? aa.target() : null); })
       .then(() => compileDepthVariants(hangarScene, true)), 'garage'))   // G680: its shadow pass and the full-screen passes too
       .then(() => (typeof renderer.initTexture === 'function') ? uploadSliced(hangarScene, 'compile', 'uploading the textures') : null)   // G999: not in the first frame
+      .then(() => GARAGE_WARM ? garageWarmDraw() : null)   // FREEZE A (?garagewarm=1): the first draws, under this screen
       .then(() => { tripKeys.shedCompile = gfxKey(); })   // B9: the graphics the shed was compiled for (the Fly press re-checks)
       .catch(e => { console.warn('boot compile:', e && e.message); done(); });
   });
