@@ -1,0 +1,4 @@
+## step 1/2: cd flyDiy && mkdir -p ci/softgpu-hdri && node tools/_softgpu_check.js --json=ci/softgpu-hdri/softgpu.json --out=ci/softgpu-hdri/stand.jpg   [exit 0]
+    ok   no page error
+    the still: ci/softgpu-hdri/stand.jpg (462.5 s in all)
+  GATE SOFTGPU: PASS

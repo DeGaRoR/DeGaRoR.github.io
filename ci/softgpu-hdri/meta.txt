@@ -1,0 +1,11 @@
+note: run alone (this worker runs one job at a time; a0-h116 before it had finished). Built files are committed on 80e30fe3a, no build. The check's outputs (softgpu.json, stand.jpg) are copied to ci/softgpu-hdri/; summary.txt holds the GATE line and every ok/FAIL line (and says SKIP if Playwright was missing). The worker added 'mkdir -p ci/softgpu-hdri' before the check so its --json/--out paths exist.
+job: softgpu-hdri
+ref: 80e30fe3ab2d6aa38b210e08a9d7d2648bdef8a6
+sha: 80e30fe3ab2d6aa38b210e08a9d7d2648bdef8a6
+start: 2026-12-09T14:23:56Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/steps.sh softgpu-hdri /tmp/claude-0/s/289104190658/scratchpad/steps_softgpu-hdri.txt
+cmd: cd flyDiy && mkdir -p ci/softgpu-hdri && node tools/_softgpu_check.js --json=ci/softgpu-hdri/softgpu.json --out=ci/softgpu-hdri/stand.jpg
+step 1 exit: 0 14:31:39
+out: claude/ci-results-softgpu-hdri (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

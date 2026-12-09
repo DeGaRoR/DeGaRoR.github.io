@@ -1,0 +1,23 @@
+##### step 1/2: cd flyDiy && mkdir -p ci/softgpu-hdri && node tools/_softgpu_check.js --json=ci/softgpu-hdri/softgpu.json --out=ci/softgpu-hdri/stand.jpg
+[0.8s] nav http://127.0.0.1:45801/flyDiy/index.html?day=afternoon
+[11.1s] warn flyDiy: the loader fetched the town raster cells, the page composes default - those cells bake lazily
+[119.8s] garage ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) tier software
+[126.7s] roll out
+[251.4s] warn audio voice: playing past the 6 MB budget
+[405.7s] stand {"kind":"rollout","anim":"timeout","ms":43491}
+[441.5s] still ci/softgpu-hdri/stand.jpg {"w":960,"h":540,"clearShare":0.007521219135802469,"topShare":0.08840663580246913,"colours":1346,"lowerMean":86.5,"lowerSd":16.7} {"calls":1,"triangles":2,"programs":430,"textures":538,"geometries":2866}
+[462.5s] aero {"mean":5.25,"share":0.0648}
+  SOFTGPU {"t":{"garage":116.9,"stand":403.4,"view":414.8,"still":436.9,"total":462.5},"gpu":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","soft":{"tier":"software","gpu":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","forced":false,"preset":"potato"},"info":{"calls":1,"triangles":2,"programs":430,"textures":538,"geometries":2866},"picture":{"w":960,"h":540,"clearShare":0.007521219135802469,"topShare":0.08840663580246913,"colours":1346,"lowerMean":86.5,"lowerSd":16.7},"aero":{"mean":5.25,"share":0.0648},"trip":{"kind":"rollout","anim":"timeout","ms":43491}}
+  ok   the software rung is on: software on ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  ok   the rung chose potato with no ?gfx= (potato)
+  ok   the garage boot ran its whole chain (12 steps, 116.9 s)
+  ok   the roll-out reached the stand (403.4 s, trip {"kind":"rollout","anim":"timeout","ms":43491})
+  ok   the still is not the clear colour (0.8 % of the pixels are)
+  ok   nor one flat colour (the most common is 8.8 %, 1346 colours)
+  ok   the ground under the horizon has texture (the lower half's luma spread 16.7)
+  ok   the frame drew the world (1314 draw calls in the scene pass, 22666376 triangles)
+  ok   the aeroplane is in it: hidden, 6.48 % of the pixels change (mean 5.25)
+  ok   no page error
+  the still: ci/softgpu-hdri/stand.jpg (462.5 s in all)
+GATE SOFTGPU: PASS
+##### step 1 exit: 0
