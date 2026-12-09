@@ -10,3 +10,4 @@ commands (each run from repo root via bash -c; split into batches per A0 23:16, 
   cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --only=REALBAND,CERTGATES,ULTRALIGHT,BOOMBOX
   cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --only=DMGCERT,DMGINST,DMGSCAR
   cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --only=DMGFABRIC,JOINPARITY,TREECRASH
+end: 2026-12-09T12:49:22Z

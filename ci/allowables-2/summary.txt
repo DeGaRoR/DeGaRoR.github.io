@@ -4,6 +4,7 @@ DESIGNCHECK FAIL  FAIL   200 N sideways at the post: 4.1 mm against the drawn ca
     FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
     GATE DESIGNCHECK: FAIL
 DMGCERT PASS
+DMGFABRIC PASS
 DMGINST PASS
 DMGSCAR FAIL  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
     GATE DMGSCAR (624 s, 3 builds, the certificate stamped)
@@ -11,10 +12,19 @@ DMGSCAR FAIL  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only t
     FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
     GATE DMGSCAR: FAIL (2 of 111)
 FLEX PASS
+JOINPARITY FAIL  FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+    FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+    FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+    FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+    FAIL no tool flies a validated build raw: _beta_check.js, _garagetaps_check.js, _muddeposit_check.js, _precise_check.js, _qscut_check.js, _tutorlock_check.js, _unify_check.js, large_hangar_shot.js, large_hangar_store_shot.js
+    GATE JOINPARITY: 4 FAIL
 LOAD PASS
 REALBAND FAIL  FAIL dc3r moved, the core changed (3fce445188586285 -> 2e0768f1674919dc): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
     FAIL dc3r moved, the core changed (3fce445188586285 -> 2e0768f1674919dc): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
     FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
     GATE REALBAND: FAIL
+TREECRASH NO VERDICT  ETIMEDOUT: [spawn error] ETIMEDOUT after 1800000 ms
+    FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 1.07 (wing, compression)
+    FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.5); pieces median 2 -> 4 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13636.099999999999 (pooled p10-p90 spread 849.7)
 ULTRALIGHT PASS
 WEIGHT PASS
