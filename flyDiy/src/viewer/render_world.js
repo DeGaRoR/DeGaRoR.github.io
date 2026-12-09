@@ -4675,9 +4675,21 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // WS-171 (the user 3 Dec: 'never those polygonal trees, ever'): A LAYER IS HELD HIDDEN until its read-back says the sheet is
     // good (imp_hold.js) - the merged meshes through the table's diameter (0: the quad collapses), the one-layer materials through
     // one shared uLayer a layer (-1: the shaders' own collapse). No program changes: hold and release are uniform / table writes
+    IMPA.RQ = []; IMPA.rqOn = false;   // the due retries, one re-bake a frame (below: later)
+    IMPA.rqNext = () => {
+      if (IMPA.rqOn || !IMPA.RQ.length) return; IMPA.rqOn = true;
+      (typeof requestAnimationFrame === 'function' ? requestAnimationFrame : f => setTimeout(f, 16))(() => {
+        IMPA.rqOn = false; const fn = IMPA.RQ.shift();
+        try { if (fn) fn(); } catch (e) { console.warn('impostor bake retry:', e && e.message); }
+        IMPA.rqNext(); });
+    };
     IMPA.H = (typeof IMP_HOLD !== 'undefined' ? IMP_HOLD : window.IMP_HOLD).make({
       apply: (l, shown, diam) => { if (!IMPA.tbl || diam === null) return; IMPA.tbl.image.data[l * 4 + 1] = shown ? diam : 0; IMPA.tbl.needsUpdate = true; },
-      later: (fn, ms) => setTimeout(fn, ms),
+      // THE RETRIES ONE A FRAME (PERF-LEAD 9 Dec, hotfix 131's SHEDSHADOW red): sheets baked together that read back bad
+      // together retry together - each timer at its own 2 / 4 / 8 / 16 s, but all of them in one task: 5344 ortho renders in
+      // one frame of the shed (the stack: drawAll < bakeImpostorAtlasNow < imp_hold's retry). A due retry now joins a queue
+      // drained ONE re-bake a frame (~90 renders), so a batch of bad sheets is spread over as many frames, never one freeze.
+      later: (fn, ms) => setTimeout(() => { IMPA.RQ.push(fn); IMPA.rqNext(); }, ms),
       log: (kind, text) => { console.warn('impostor bake: ' + text);
         try { if (typeof window !== 'undefined' && window.FLIGHT_REC && window.FLIGHT_REC.event) window.FLIGHT_REC.event(kind, null, text); } catch (e) {} },
       retryOn: () => !(typeof window !== 'undefined' && window.FLYDIY_BAKE_RETRY === false) });
