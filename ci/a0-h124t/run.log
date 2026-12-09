@@ -1,0 +1,22 @@
+=== CMD 2026-12-09T15:09:44Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=GEAR,LIVERY,LIVERYREACH ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh a0-h124t
+=== LIVERYREACH ===
+second plane: map + repaint (3 meshes moved, the swap alone left the copy)
+LIVERYREACH: 24 pass, 0 fail
+GATE LIVERYREACH: PASS
+[run_gates] 2/3 jobs done · running LIVERY 30 s
+=== LIVERY ===
+292 checks: A -> B and back, the boot, the pool key (11 dials both ways), the source, the struts on every build
+GATE LIVERY: PASS
+=== GEAR ===
+3 leg families, 18 declared bags, 38504 triangles measured
+  tundra 31": lugs 1.55 % R proud, 4064 tris (standard 4400, smooth tundra 2464)
+GATE GEAR: PASS
+
+──────── summary ────────
+LIVERYREACH PASS     0.1 s
+LIVERY    PASS    30.6 s
+GEAR      PASS     1.0 s
+total             31.7 s
+wall              30.6 s  (jobs 2)
+
+BATTERY: PASS
