@@ -7312,7 +7312,7 @@
     "reg": "HB-WXA",
     "dims": {
      "span": 13.49,
-     "length": 6.01,
+     "length": 6.02,
      "height": 3.56
     },
     "wings": 1,
@@ -7322,11 +7322,11 @@
     "nEngines": 1,
     "seats": 1,
     "specs": {
-     "empty": 81.07962805424907,
-     "allUp": 166.0796280542489,
-     "Vs": 11.45002666284719,
+     "empty": 81.14320741882723,
+     "allUp": 166.14320741882733,
+     "Vs": 11.452218128979467,
      "VCruise": 25,
-     "climb": 2.1776169406101373,
+     "climb": 2.176873587949389,
      "TORun": 99,
      "engine": "e-PPG 12 kW direct drive",
      "propD": 0.95,
@@ -7352,7 +7352,7 @@
        "name": "Engine",
        "cat": "engine",
        "kg": 7,
-       "x": 2.089,
+       "x": 2.017,
        "payload": false
       },
       {
@@ -7360,7 +7360,7 @@
        "name": "Installation",
        "cat": "engine",
        "kg": 0.42,
-       "x": 2.089,
+       "x": 2.017,
        "payload": false
       },
       {
@@ -7368,15 +7368,15 @@
        "name": "Propeller",
        "cat": "engine",
        "kg": 0.58,
-       "x": 2.089,
+       "x": 2.017,
        "payload": false
       },
       {
        "key": "wings",
        "name": "Wings",
        "cat": "structure",
-       "kg": 31.09,
-       "x": 1.45,
+       "kg": 31.17,
+       "x": 1.449,
        "payload": false
       },
       {
@@ -7399,16 +7399,16 @@
        "key": "gearMain",
        "name": "Main gear",
        "cat": "gear",
-       "kg": 1.96,
-       "x": 1.807,
+       "kg": 2.01,
+       "x": 1.721,
        "payload": false
       },
       {
        "key": "gearAux",
        "name": "Nose gear",
        "cat": "gear",
-       "kg": 0.89,
-       "x": 0.375,
+       "kg": 0.83,
+       "x": 0.316,
        "payload": false
       },
       {
@@ -7456,7 +7456,7 @@
        "name": "Cowl, windows, controls",
        "cat": "outfit",
        "kg": 6.55,
-       "x": 1.643,
+       "x": 1.613,
        "payload": false
       },
       {
@@ -7468,48 +7468,48 @@
        "payload": false
       }
      ],
-     "M": 166.09,
-     "cg": 1.3237,
+     "M": 166.16,
+     "cg": 1.3181,
      "steps": [
       [
        "empty",
        {
-        "m": 86.09,
-        "x": 1.5157
+        "m": 86.16,
+        "x": 1.5047
        }
       ],
       [
        "+ crew",
        {
-        "m": 166.09,
-        "x": 1.3237
+        "m": 166.16,
+        "x": 1.3181
        }
       ],
       [
        "+ fuel",
        {
-        "m": 166.09,
-        "x": 1.3237
+        "m": 166.16,
+        "x": 1.3181
        }
       ],
       [
        "+ cargo",
        {
-        "m": 166.09,
-        "x": 1.3237
+        "m": 166.16,
+        "x": 1.3181
        }
       ]
      ],
      "noFuel": {
-      "m": 166.09,
-      "x": 1.3237
+      "m": 166.16,
+      "x": 1.3181
      },
      "mtow": 166.1,
      "bal": {
-      "npX": 1.5391,
+      "npX": 1.5389,
       "cBar": 1.014,
-      "sm": 0.2124,
-      "cgX": 1.3236
+      "sm": 0.2177,
+      "cgX": 1.3181
      },
      "bands": {
       "comfy": 0.05,
