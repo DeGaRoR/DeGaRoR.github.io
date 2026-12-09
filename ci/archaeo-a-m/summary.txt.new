@@ -6,9 +6,19 @@ GATE GLIDE: PASS
 GATE GLIDE: PASS
 GATE SAILPLANE: PASS
 GATE SOAR: PASS
+=== CMD 2026-12-09T04:25:40Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=UNIFY ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-m
+FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [short, STOL] | judged NO
+GATE UNIFY: FAIL
+GATE UNIFY: PASS
+FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [short] FAULTS off-strip (asked: short)
+GATE UNIFY: FAIL
+GATE UNIFY: PASS
 
 # parsed table (ID STATUS | first failing line)
 GLIDE PASS
 SAILPLANE PASS
 SOAR PASS
+UNIFY FAIL (2/4 shards: FAIL FAIL) | FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [short, STOL] | judged NO
 BATTERY: PASS
+=== CMD exit=0 2026-12-09T04:25:40Z
+BATTERY: FAIL — never deliver red.
