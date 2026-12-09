@@ -268,3 +268,23 @@ GATE TAKEOFF: FAIL
 [run_gates] 15/27 jobs done · running TAXICLEAR/0 632 s, TAXICLEAR/2 503 s
 [run_gates] 15/27 jobs done · running TAXICLEAR/0 662 s, TAXICLEAR/2 533 s
 [run_gates] 16/27 jobs done · running TAXICLEAR/0 692 s, TAXICLEAR/3 28 s
+[run_gates] 16/27 jobs done · running TAXICLEAR/0 722 s, TAXICLEAR/3 59 s
+[run_gates] 17/27 jobs done · running TAXICLEAR/0 752 s, ENGTORQUE 24 s
+[run_gates] 17/27 jobs done · running TAXICLEAR/0 782 s, ENGTORQUE 54 s
+[run_gates] 18/27 jobs done · running TAXICLEAR/0 812 s, SIMWORKER 11 s
+[run_gates] 18/27 jobs done · running TAXICLEAR/0 842 s, SIMWORKER 41 s
+[run_gates] 18/27 jobs done · running TAXICLEAR/0 872 s, SIMWORKER 71 s
+[run_gates] 18/27 jobs done · running TAXICLEAR/0 902 s, SIMWORKER 101 s
+[run_gates] 20/27 jobs done · running TAXICLEAR/0 932 s, OBSTACLE 23 s
+[run_gates] 20/27 jobs done · running TAXICLEAR/0 962 s, OBSTACLE 53 s
+[run_gates] 20/27 jobs done · running TAXICLEAR/0 992 s, OBSTACLE 83 s
+[run_gates] 20/27 jobs done · running TAXICLEAR/0 1022 s, OBSTACLE 113 s
+[run_gates] 21/27 jobs done · running TAXICLEAR/0 1052 s, COMMITHYGIENE 0 s
+[run_gates] 22/27 jobs done · running TAXICLEAR/0 1082 s
+[run_gates] 22/27 jobs done · running TAXICLEAR/0 1112 s
+[run_gates] 22/27 jobs done · running TAXICLEAR/0 1142 s
+[run_gates] 22/27 jobs done · running TAXICLEAR/0 1172 s
+[run_gates] 22/27 jobs done · running TAXICLEAR/0 1202 s
+[run_gates] 22/27 jobs done · running TAXICLEAR/0 1232 s
+[run_gates] 22/27 jobs done · running TAXICLEAR/0 1262 s
+[run_gates] 22/27 jobs done · running TAXICLEAR/0 1292 s
