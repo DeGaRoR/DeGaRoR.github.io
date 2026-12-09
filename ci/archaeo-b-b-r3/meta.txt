@@ -16,3 +16,4 @@ commands (each run from repo root via bash -c; split into batches per A0 23:16, 
   cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGFALL,DMGCLUSTERS,DMGINST,DMGINTEGRITY
   cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGSKIN,DMGUPLOAD,DMGDRIVE
   cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGNOSEOVER,DMGWRECK,DMGWALL
+end: 2026-12-09T09:52:31Z

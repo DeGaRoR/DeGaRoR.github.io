@@ -41,10 +41,18 @@ DMGINST FAIL  FAIL  every k x 5 in flight (past the integrator's limit): tripped
 DMGINTEGRITY PASS
 DMGMEMBERS PASS
 DMGNOSE PASS
+DMGNOSEOVER PASS
 DMGSKIN PASS
 DMGUPLOAD NO VERDICT  ETIMEDOUT: [spawn error] ETIMEDOUT after 1800000 ms
     GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.html?simw=1&damage=1&flownbake=1, and the default path without the bake: crash -> the shed -> roll-out)
+DMGWALL FAIL  FAIL  metal nosein: the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %)
+    FAIL  metal nosein: the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %)
+    FAIL  metal nosein: past 1 cm 5662 of 839366 (<= 0.1 %)
+    GATE DMGWALL: FAIL
 DMGWIND PASS
+DMGWRECK FAIL  FAIL  a trunk at 30 m/s strikes the prop on the trunk, drawn
+    FAIL  a trunk at 30 m/s strikes the prop on the trunk, drawn
+    GATE DMGWRECK: FAIL
 LEAVES PASS
 PHONEFX FAIL  FAIL the render scale is the preset's (1) while profile.js scale is null
     FAIL the render scale is the preset's (1) while profile.js scale is null
