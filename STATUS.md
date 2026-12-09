@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-09T04:49:47Z
+# WORKER-1 status, 2026-12-09T05:09:49Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - archaeo-a-m since 04:10:55Z
-- last progress: [run_gates] 0/4 jobs done · running ARCHETYPES/0 330 s, ARCHETYPES/1 330 s
+- last progress: [run_gates] 2/4 jobs done · running ARCHETYPES/2 389 s, ARCHETYPES/3 267 s
 - gate lines so far: 10
 - STATUS.md is refreshed at every job start and end
 
@@ -17,7 +17,6 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - piers-a-4  ref=7ba0348c698ad2e9c09585b5b7a2f6ac906ddf40
 - a0-h124t  ref=75166a81a8b417594890cbcaa29f9748f5477539
 - a0-h126n  ref=4cd22149053580e494a7efe2282d942918643980 build
-- deform-dmgdamp2-slice  ref=7a88e759ab0924281d93d6c20013f379ebaadd42 build
 - a0-h127  ref=bf098ddbcd1f57de893fe011a05b997d8680cc0c build
 - then the baseline master-node-e2795-sk1of3: 109 gates left, in 8-gate batches, a push after each
 
@@ -25,7 +24,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 archaeo-a-b, cover-split-1, deform-dmg-a, deform-dmg-b, deform-dmg-c, deform-fabric-1, deform-settle-diag-1, ew28-derived, ew30h-instant, ew30h-instant-r1, fleet-chinook-cmp, fleet-probe-bisect, fleet-probe-boomload, fleet-probe-members, freezec-g1, freight-1, h72-75-b, mapreds-jd49x-r1b, mapreds-names-r3, mapreds-names-r4, mapreds-nv-1, mapreds-parked-m1, mapreds-parked-r2, phonefx-master-18489, piers-base3, piers-fc-wip2, piers-premlake-1, pilot-master-c, pilot-master-tour0, pilot-probes-1, pilot-probes-2, pilot-rolltoe-1, pilot-rolltoe-b, pilot-taxi-a, pl-b-a, pl-fc-r1a, pl-r2-a, pl-wt-a, pl-wt-d, pl-wt-e, pl-wt2-b, pod-datum-2, pod-datum-base, reds-16-b, reds-derived-9, reds-derived-9b-a, reds-engcfg-probe-b, reds-repin-1, reds-twski-ab, reds-walk-poddatum, reds-walk-takeoff, world-density-1-1, world-ground-s0-3, wreck-sinks-2, wreck-sinks-2-base, ws193-master-c, ws193-pier-1, ws193-pier-1-c, ws240-gates, ws240-order, ws240-strike, ws246-base-g1, ws246-cheap-g1
 
 ## Dropped / moved
-- reds-walk-engconfig/-stolbuilds/-pod/-skis/-dmgfabric (REDS 22:40), reds-walk-boothard (REDS), mapreds-parked-b1 (-> r2), pod-datum-1 (-> pod-datum-2), pilot-ws175-b2 (WORKER-3 has it), ew30-instant (A0: superseded, re-gated on the box), ws240-gates-r2 (served by ws240-gates, mirrored to its r2 branch), fleet-arch-ab (-> fleet-chinook-cmp), deform-dmgdamp-1/-dmginst-1/-dmgwreck-1 (Deform: on the box), deform-metal-rows-1/-settle-diag-2/-fin-diag-1 (Deform: WORKER-3 -r2 copies; skipped as unsure), freight-base (fleet fixes: FREIGHT proven on the box), chinook-preset-1/-base (-> chinook-preset-ws109; passed on the box)
+- reds-walk-engconfig/-stolbuilds/-pod/-skis/-dmgfabric (REDS 22:40), reds-walk-boothard (REDS), mapreds-parked-b1 (-> r2), pod-datum-1 (-> pod-datum-2), pilot-ws175-b2 (WORKER-3 has it), ew30-instant (A0: superseded, re-gated on the box), ws240-gates-r2 (served by ws240-gates, mirrored to its r2 branch), fleet-arch-ab (-> fleet-chinook-cmp), deform-dmgdamp-1/-dmginst-1/-dmgwreck-1 (Deform: on the box), deform-metal-rows-1/-settle-diag-2/-fin-diag-1 (Deform: WORKER-3 -r2 copies; skipped as unsure), freight-base (fleet fixes: FREIGHT proven on the box), chinook-preset-1/-base (-> chinook-preset-ws109; passed on the box), deform-dmgdamp2-slice (Deform: covered by a0-h130 on WORKER-3)
 
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
