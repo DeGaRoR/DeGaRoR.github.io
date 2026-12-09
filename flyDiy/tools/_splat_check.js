@@ -485,7 +485,7 @@ function checkV2(splice, splice0, quiet, stage = 0) {
   say(splice.api.v2() === stage && new RegExp(':v2s' + stage + '(?:$|:)').test(splice.api.stripKey()) && splice.api.plain() === false, `v2: ?ground=v2s${stage} draws stage ${stage} (keyed :v2s${stage}, never the plain ground under it)`);
   // S0.2 (TERRAIN STEP 2's first piece, the user 9 Dec): stage 1 = stage 0 + the splat's own breakup (the fields' mask, the
   // vary) in registers; stage 0 (TERRAIN STEP 1, the ladder's 'quick') keeps none of it
-  if (stage === 0) say(!/#define V2_PATCH|gfMixNoise|uSMatM/.test(tx), 'v2 stage 0: no breakup text (TERRAIN STEP 1 as measured: no mask noise, no uSMatM / uSVary)');
+  if (stage === 0) say(!/#define V2_PATCH/.test(tx) && !/gfMixNoise|uSMatM|uSVary/.test(tx.replace(/#ifdef V2_PATCH[\s\S]*?#endif/g, '')), 'v2 stage 0: no breakup text (TERRAIN STEP 1 as measured: no mask noise, no uSMatM / uSVary)');
   else { const U = splice.uniforms;
     say(/#define V2_PATCH/.test(tx) && /float gfMixNoise\(/.test(tx) && /float v2MixN\(/.test(tx) && /gV2sh = gfShade\(/.test(tx), 'v2 stage 1: the fields\' mask noise and the vary spliced (V2_PATCH, gfMixNoise, v2MixN, gfShade)');
     say(['uV2NA', 'uV2NB', 'uV2NC', 'uV2FA', 'uV2FB', 'uV2FC'].every(k => U[k] && U[k].value.length === 17), 'v2 stage 1: the per-code set rows near and far, 17 wide'); }

@@ -770,15 +770,15 @@ function exclRing() {
 // The cover's cell is a generator (cover_ring.js cellGen) resumed on each frame's budget: planted on a 0.05 ms budget (a step or two
 // an update) it must give the very instances the whole build gives - every rock, stick, shrub and card, matrix, colour and fade
 // threshold - in the instanced path and in the batches, and it must have taken many updates (else the budget never split a cell).
-{ let s = null, sb = null;
-  try { s = ring(false, true); sb = ring(true, true); } catch (e) { ok(false, '19 the ring plants on a tiny budget', (e && e.message || String(e)).slice(0, 200)); }
-  if (s && sb) {
-    const a1 = instanced(A).all, a2 = instanced(s).all, b1 = batchedRecs(Bt).all, b2 = batchedRecs(sb).all, c1 = instanced(Bt).all, c2 = instanced(sb).all;
-    const cells = A.CR.stat().built, up = s.CR.splitUpdates, same = (x, y) => x.length === y.length && x.every((v, i) => v === y[i]);
+{ let s = null, sb = null, wa = null, wb = null;   // (wa / wb: the whole build planted fresh beside it - A and Bt carry checks 2 and 5's eye moves, A the cells kept behind a 150 m step)
+  try { s = ring(false, true); sb = ring(true, true); wa = ring(false); wb = ring(true); } catch (e) { ok(false, '19 the ring plants on a tiny budget', (e && e.message || String(e)).slice(0, 200)); }
+  if (s && sb && wa && wb) {
+    const a1 = instanced(wa).all, a2 = instanced(s).all, b1 = batchedRecs(wb).all, b2 = batchedRecs(sb).all, c1 = instanced(wb).all, c2 = instanced(sb).all;
+    const cells = wa.CR.stat().built, up = s.CR.splitUpdates, same = (x, y) => x.length === y.length && x.every((v, i) => v === y[i]);
     ok(same(a1, a2) && same(b1, b2) && same(c1, c2) && a1.length > 0 && b1.length > 0 && up > 2 * cells,
       '19 A CELL BUILT OVER FRAMES IS THE SAME CELL: on a 0.05 ms budget the cover plants the very instances of the whole build (instanced ' + a2.length + '/' + a1.length + ', batched ' + b2.length + '/' + b1.length + ')',
       cells + ' cells over ' + up + ' updates');
-    const st = s.CR.stat(); ok(!st.pending && st.live === A.CR.stat().live, '19b nothing is left in the making and the same cells live', 'live ' + st.live + ' / ' + A.CR.stat().live);
+    const st = s.CR.stat(); ok(!st.pending && st.live === wa.CR.stat().live, '19b nothing is left in the making and the same cells live', 'live ' + st.live + ' / ' + wa.CR.stat().live);
   }
 }
 // 18. DENSITY-1 (WS-220 / WS-221, 7 Dec): ONE table per 'ground cover' rung (cover_ring.js DENSITY, gfx_settings apply reads it - no
