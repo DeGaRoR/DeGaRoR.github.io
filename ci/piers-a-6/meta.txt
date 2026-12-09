@@ -8,3 +8,5 @@ cmd: node flyDiy/tools/build.js
 build exit: 0
 cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PIERS,OBSTACLE,SIMWORKER-FLOAT,WATERRAMP,HITBOX,OBSTFRAME,HOUSEWORKER,TAXICLEAR,BUILT,COMMITHYGIENE,TARR,PREMCOOK,PREMISES,BLDLIGHT,MAPBAKE,FRAMECOST,LODS,MATLIB,RWYKIT,HOUSE,SCENERYLIGHTS,PETRELTRIM
 out: claude/ci-results-piers-a-6 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+exit: 1
+end: 2026-12-09T21:36:46Z
