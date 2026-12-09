@@ -5,14 +5,14 @@
 // back to 'full', every strip on its refined form again. Prints each strip's triangles refined / coarse and its distance,
 // and the sum in view of the frustum - so the near strip's own share of the pavement's triangles is read off the page.
 //   node tools/perf/pav_lod_smoke.js [--soft] [--strip w15] [--size 960x540] [--cap 1500] [--out file.json]
-//   --soft: SwiftShader (a CPU-token draft, the E-cores: cpu_token pins it); without it the real GPU (a booked slot, --headed
-//   comes from the rig's own default).
+//   --soft: SwiftShader (a CPU-token draft, the E-cores: cpu_token pins it); without it the real GPU, in a booked slot only,
+//   with --headed (GPU runs are headed and visible).
 'use strict';
 const path = require('path'), fs = require('fs');
 const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
 const SOFT = argv.includes('--soft'), STRIP = opt('strip', 'w15'), OUT = opt('out', null);
 (async () => {
-  const rig = await require(path.join(__dirname, '..', 'page_rig.js')).start({ soft: SOFT, needGpu: !SOFT, cap: +opt('cap', 1500), size: opt('size', '960x540') });
+  const rig = await require(path.join(__dirname, '..', 'page_rig.js')).start({ soft: SOFT, needGpu: !SOFT, headed: argv.includes('--headed'), cap: +opt('cap', 1500), size: opt('size', '960x540') });
   const res = { strip: STRIP, soft: SOFT, gpu: rig.gpu, steps: [], ok: false };
   const say = s => { console.log(s); res.steps.push(s); };
   try {
