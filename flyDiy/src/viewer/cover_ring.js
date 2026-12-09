@@ -197,6 +197,15 @@ var COVER_RING = (() => {
   // visible change for 45.6 k rocks, 621 hit sets and a worst cell of 27.8 ms; it is being retuned. So the lab's BASE rows
   // are the game as it ships, and ?alprocks=1 is the scatter's price tag. Its own branch keeps its default.)
   let ALP_ON = false; try { const m = /[?&]alprocks=([01])/.exec(location.search); if (m) ALP_ON = m[1] === '1'; } catch (e) {}
+  // THE PLANTING LEDGER (cover-split-1, 8 Dec; A0's freeze D: "buildCell at 17+8 ms in one frame", Perf Lead's V8 profile of a
+  // first visit). Each ring (cover, field, lawn, rocks) kept its OWN budgetMs a frame and they added up; a cell was built whole
+  // whatever it cost. Now the rings share one ledger a frame - none starts or resumes a cell once the frame's planting has spent
+  // LEDGER_MS - and the cover's cell is built over as many frames as it takes (cellGen below). The frame is the rAF's
+  // (document.timeline.currentTime, one value for every callback of a frame); none in node, where every update is its own frame.
+  const LEDGER_MS = 6, LEDGER = { at: null, spent: 0 };
+  const ledgerFrame = () => (typeof document !== 'undefined' && document.timeline && document.timeline.currentTime != null) ? document.timeline.currentTime : null;
+  const ledgerOpen = () => { const at = ledgerFrame(); if (at === null) return true; if (at !== LEDGER.at) { LEDGER.at = at; LEDGER.spent = 0; } return LEDGER.spent < LEDGER_MS; };
+  const ledgerAdd = ms => { const at = ledgerFrame(); if (at === null) return; if (at !== LEDGER.at) { LEDGER.at = at; LEDGER.spent = 0; } LEDGER.spent += ms; };
   const FIELD_ON = true;   // the grass field's default (train 43: off; train 44: on - its cost under today's on every view, G2567)
   // (the size fade's ceiling is the field's `sizeMax`: a tuft taller than the reference reaches at most sizeMax x the reach - trees.js FADE_VS uFadeSizeMax)
   const FIELD_TYPES = {
@@ -346,6 +355,7 @@ var COVER_RING = (() => {
     // string each, and split every live cell's key back into numbers to test its reach
     const cellKey = (cx, cz) => (cx + 32768) * 65536 + (cz + 32768);
     const protos = new Map();           // species key -> [{ key, w, parts:[{geo, mat}], h, kind }]
+    let pend = null;   // cover-split-1: the cell in the making { key, g } (the cover's main ring; null in the field / the lawn)
     const STAT = { built: 0, lastMs: 0, maxMs: 0, live: 0, queued: 0, instances: 0, agl: 0, mixAt: null, by: {}, scarSkip: 0, floorSkip: 0, outSkip: 0 };
     const ALP = { cells: 0, worstMs: 0, sets: 0, ops: 0, hits: 0, logged: '', t: 0 };   // the alpine rocks' counter (PERF-LEAD's line)
     let flowerTex = new Map();
@@ -1339,7 +1349,15 @@ var COVER_RING = (() => {
       if (BIO && BIO.hold && !BIO.held) { BIO.hold(true); try { return buildCell(cx, cz, dTier, born); } finally { BIO.hold(false); } }   // the biomes' knobs once a pass (28c hold)
       if (LAWN) return buildLawn(cx, cz, dTier || 0, born);
       if (FIELD) return buildField(cx, cz, dTier || 0, born);
-      const t0 = performance.now();
+      const g = cellGen(cx, cz); let r; do r = g.next(); while (!r.done); return r.value;
+    }
+    // A CELL OVER FRAMES (cover-split-1): the cover's cell as a generator - it pauses after each species, before the edge and the
+    // water bands and between the cell's prototypes as they go into the batches, and update() resumes it on the next frame's budget.
+    // The planting is the same to the instance: every draw is the cell's own seeded stream (R, each species' rs0) in the same order,
+    // and the cell holds its square (cells.set) from its first step, so it is neither queued twice nor dropped unseen (dropCell
+    // ends a cell in the making). Its blocks are marked again at the end: a block rebuilt mid-cell shows the rest when it is done.
+    function* cellGen(cx, cz) {
+      let t0 = performance.now();
       STAT.building = cx + ',' + cz;
       const C = S.cell, x0 = cx * C, z0 = cz * C;
       const seed = (hsh(cx, cz) * 4294967295) >>> 0;
@@ -1387,6 +1405,7 @@ var COVER_RING = (() => {
         if (GF && GF.C && GF.C.blotch) { GF.C.blotch.amount = blotch; GF.C.blotch.cellM = blotchM; }
         const blotchAt = (x, z, seed) => (GF && GF.blotch) ? GF.blotch(x, z, seed) : 1 - blotch * vnoise(x, z, blotchM, seed % 1000);
         for (const c of speciesOf()) {
+          { const y0 = performance.now(); yield; t0 += performance.now() - y0; }
           const row = M.species && M.species[c.name]; if (!row) continue;
           if (row.onWater) continue;   // a water plant (17 Nov): the water band plants it, on the lake, never on the land
           const place = c.place || {};
@@ -1519,6 +1538,7 @@ var COVER_RING = (() => {
         }
       }
       if (cell.hits.length && world.treeHits) { cell.hitKey = 'alprocks:' + cellKey(cx, cz); world.treeHits.set(cell.hitKey, cell.hits); ALP.sets++; ALP.ops++; ALP.hits += cell.hits.length / 5; }   // (one op to the sim worker, sim_link)
+      { const y0 = performance.now(); yield; t0 += performance.now() - y0; }
       if (!ROCKS && ctx.edgeD && BIO.edgeOn) edgeBand(G, x0, z0, C, push, cell);   // FOREST-EDGE: the bushes and weeds on the open side of an edge
       if (!ROCKS && ctx.lakeSD && ctx.waterY && S.water !== false) waterBand(G, x0, z0, C, push, cell);   // THE WATER PLANTS: the lily pads on the shallow lake
       // WS-117 (the gates' read): every plant of the cell by its species and its root, while who(true) is on - off, nothing kept
@@ -1532,6 +1552,7 @@ var COVER_RING = (() => {
       cell.box = [x0, yLo - 1, z0, x0 + C, yHi + 6, z0 + C];   // the instances' feet +- a bush's height: the reach test below
       for (const it of items.values()) {
         const n = it.xs.length / 7; if (!n) continue;
+        { const y0 = performance.now(); yield; t0 += performance.now() - y0; }
         const rand = new Float32Array(n); for (let i = 0; i < n; i++) rand[i] = R();
         const mats = new Float32Array(n * 16);
         for (let i = 0; i < n; i++) {
@@ -1558,12 +1579,15 @@ var COVER_RING = (() => {
         } else for (const part of it.p.parts) cell.parts.set(part, { n, mats, col, rand, cast, kind: it.p.kind, cell });
         cell.n += n;
       }
+      if (cell.dead) return cell;   // (dropped while it was being made: dropCell took what it had)
+      markBlock(cx, cz);   // (cover-split-1: a block rebuilt while the cell was in the making shows the rest now)
       STAT.built++; STAT.lastMs = performance.now() - t0; STAT.maxMs = Math.max(STAT.maxMs, STAT.lastMs); STAT.building = null;
       if (ROCKS && STAT.lastMs > ALP.worstMs) ALP.worstMs = STAT.lastMs;
       return cell;
     }
     function dropCell(key) {
       const cell = cells.get(key); if (!cell) return;
+      if (pend && pend.key === key) { const g = pend.g; pend = null; cell.dead = true; try { g.return(); } catch (e) {} }   // (cover-split-1: a cell in the making ends here)
       markBlock(cell.cx, cell.cz);
       for (let k = 0; k < cell.inst.length; k += 2) { batchVis(cell.inst[k], cell.inst[k + 1], false); cell.inst[k].deleteInstance(cell.inst[k + 1]); }   // the batched ones go now (past Rdrop: out of reach)
       cell.inst.length = 0;
@@ -1821,7 +1845,14 @@ var COVER_RING = (() => {
       const nearOf = cell => { const dx = Math.max(0, Math.abs((cell.cx + 0.5) * C - ex) - C / 2), dz = Math.max(0, Math.abs((cell.cz + 0.5) * C - ez) - C / 2);
         return Math.hypot(dx, dz, Math.max(0, ey - (cell.box ? cell.box[4] : gy))); };
       const tierFor = d => (!FIELD || !S.tier || d <= S.near * 0.5) ? 0 : d * 0.6;
-      while (queue.length && performance.now() - t0 < budget && cells.size < S.maxCells) { const [, cx, cz] = queue.shift();
+      // cover-split-1: the cover's cell in the making goes on first (at least one step a frame: it always finishes), then new cells
+      // while the ring's budget and the frame's ledger last; the field and the lawn still build a cell whole, on the ledger
+      const room = () => performance.now() - t0 < budget && ledgerOpen();
+      const step = () => { const hold = BIO && BIO.hold && !BIO.held; if (hold) BIO.hold(true);
+        try { do { const r = pend.g.next(); if (r.done) { pend = null; return; } } while (room()); } finally { if (hold) BIO.hold(false); } };
+      if (pend && room()) step();
+      while (!pend && queue.length && room() && cells.size < S.maxCells) { const [, cx, cz] = queue.shift();
+        if (!FIELD && !LAWN) { pend = { key: cellKey(cx, cz), g: cellGen(cx, cz) }; step(); continue; }
         const dx = Math.max(0, Math.abs((cx + 0.5) * C - ex) - C / 2), dz = Math.max(0, Math.abs((cz + 0.5) * C - ez) - C / 2);
         buildCell(cx, cz, FIELD ? tierFor(Math.hypot(dx, dz, Math.max(0, ey - world.terrainH((cx + 0.5) * C, (cz + 0.5) * C) - 4))) : 0); }   // (the cell's own ground, a hill's tufts are nearer than the AGL)
       if (FIELD && S.tier && performance.now() - t0 < budget) {
@@ -1830,7 +1861,7 @@ var COVER_RING = (() => {
         up.sort((a, b) => a[0] - b[0]); STAT.tierUp = up.length;
         for (const [d, cell] of up) { if (performance.now() - t0 >= budget) break; const born = cell.born; dropCell(cellKey(cell.cx, cell.cz)); buildCell(cell.cx, cell.cz, tierFor(d), born); }
       }
-      STAT.plantMs = performance.now() - t0;
+      STAT.plantMs = performance.now() - t0; ledgerAdd(STAT.plantMs); STAT.pending = pend ? pend.key : null;
       for (const [k, cell] of cells) { const mx = (cell.cx + 0.5) * C - ex, mz = (cell.cz + 0.5) * C - ez; if (mx * mx + mz * mz > Rdrop) dropCell(k); }
       // A CELL PAST THE REACH DRAWS NOTHING (PERF 2026-09-23): the fade collapses every instance whose
       // 3D distance to the eye is past `reach` (trees.js FADE_VS), so a cell whose NEAREST point is past

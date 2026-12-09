@@ -28,7 +28,7 @@ let fails = 0;
 const ok = (c, msg, extra) => { console.log((c ? '  ok   ' : '  FAIL ') + msg + (extra !== undefined ? '  (' + extra + ')' : '')); if (!c) fails++; };
 
 // ---- a world the ring can plant: a pack, a mix, flat ground ---------------------------------------------
-function ring(batch) {
+function ring(batch, split) {
   const B = boot();
   const { THREE, renderer: R, ctx } = B;
   B.load(path.join('src', 'viewer', 'trees.js'));
@@ -69,7 +69,9 @@ function ring(batch) {
   B.load(path.join('src', 'viewer', 'cover_ring.js'));
   const CR = ctx.COVER_RING.make(THREE, { scene, world, camera, treeBuild, treeList, LEAF: ctx.TREE_LEAF, BIO, GF: null,
     biomeAt: () => 'mix', codeAt: () => 1, okAt: () => true });
-  CR.set({ batch, budgetMs: 1e9, blockBudget: 1e9, grow: 0 });   // the picture as planted (G670: the batched grow is on the CPU; GATE FADES holds it ends here)
+  CR.set({ batch, budgetMs: split ? 0.05 : 1e9, blockBudget: 1e9, grow: 0 });   // the picture as planted (G670: the batched grow is on the CPU; GATE FADES holds it ends here)
+  // 19 (cover-split-1): `split` plants on a 0.05 ms budget - a cell over many updates, a step or two each - until none is in the making
+  if (split) { let k = 0; do { CR.update(); k++; } while ((CR.stat().pending || CR.stat().queued) && k < 200000); CR.splitUpdates = k; }
   for (let i = 0; i < 4; i++) CR.update();
   return { B, THREE, R, CR, scene, camera, ctx };
 }
@@ -764,5 +766,20 @@ function exclRing() {
     ok(r.F === 0.05 && near(r.dead, 0.03) && near(r.green, 0.05) && near(r.over, 0.1) && near(r.none, 0.2) && near(r.deadOld, 0.006),
       '17 WS-064 THE ROOT\'S FLOOR: the root darkens a tuft down to the floor (' + r.F + ' albedo) and never under; a tuft already under it (the dead grass) is not darkened; the rest untouched; floor 0 = before',
       'dead 0.03 at root 0.2 -> ' + r.dead.toFixed(4) + ' (floor 0: ' + r.deadOld.toFixed(4) + '), green 0.2 at 0.1 -> ' + r.green.toFixed(4) + ', at 0.5 -> ' + r.over.toFixed(4) + ', no root -> ' + r.none.toFixed(4)); } }
+// ---- 19 (cover-split-1, 8 Dec; A0's freeze D: the cover's buildCell 17 + 8 ms in one frame) A CELL BUILT OVER FRAMES IS THE SAME CELL.
+// The cover's cell is a generator (cover_ring.js cellGen) resumed on each frame's budget: planted on a 0.05 ms budget (a step or two
+// an update) it must give the very instances the whole build gives - every rock, stick, shrub and card, matrix, colour and fade
+// threshold - in the instanced path and in the batches, and it must have taken many updates (else the budget never split a cell).
+{ let s = null, sb = null;
+  try { s = ring(false, true); sb = ring(true, true); } catch (e) { ok(false, '19 the ring plants on a tiny budget', (e && e.message || String(e)).slice(0, 200)); }
+  if (s && sb) {
+    const a1 = instanced(A).all, a2 = instanced(s).all, b1 = batchedRecs(Bt).all, b2 = batchedRecs(sb).all, c1 = instanced(Bt).all, c2 = instanced(sb).all;
+    const cells = A.CR.stat().built, up = s.CR.splitUpdates, same = (x, y) => x.length === y.length && x.every((v, i) => v === y[i]);
+    ok(same(a1, a2) && same(b1, b2) && same(c1, c2) && a1.length > 0 && b1.length > 0 && up > 2 * cells,
+      '19 A CELL BUILT OVER FRAMES IS THE SAME CELL: on a 0.05 ms budget the cover plants the very instances of the whole build (instanced ' + a2.length + '/' + a1.length + ', batched ' + b2.length + '/' + b1.length + ')',
+      cells + ' cells over ' + up + ' updates');
+    const st = s.CR.stat(); ok(!st.pending && st.live === A.CR.stat().live, '19b nothing is left in the making and the same cells live', 'live ' + st.live + ' / ' + A.CR.stat().live);
+  }
+}
 console.log('GATE COVER: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
