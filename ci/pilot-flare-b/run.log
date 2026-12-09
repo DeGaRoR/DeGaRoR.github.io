@@ -240,3 +240,152 @@ wall            2499.5 s  (jobs 3)
 
 BATTERY: FAIL — never deliver red.
 ===== EXIT 1 2026-12-09T15:00:32Z
+===== CMD 2/2 2026-12-09T15:00:37Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=$(($(nproc)-1)) --only=ALTIPORT,UNIFY
+[run_gates] 0/8 jobs done · running UNIFY/0 30 s, UNIFY/1 30 s, UNIFY/2 30 s
+[run_gates] 0/8 jobs done · running UNIFY/0 60 s, UNIFY/1 60 s, UNIFY/2 60 s
+[run_gates] 0/8 jobs done · running UNIFY/0 90 s, UNIFY/1 90 s, UNIFY/2 90 s
+[run_gates] 0/8 jobs done · running UNIFY/0 120 s, UNIFY/1 120 s, UNIFY/2 120 s
+[run_gates] 0/8 jobs done · running UNIFY/0 150 s, UNIFY/1 150 s, UNIFY/2 150 s
+[run_gates] 0/8 jobs done · running UNIFY/0 180 s, UNIFY/1 180 s, UNIFY/2 180 s
+[run_gates] 0/8 jobs done · running UNIFY/0 210 s, UNIFY/1 210 s, UNIFY/2 210 s
+[run_gates] 0/8 jobs done · running UNIFY/0 240 s, UNIFY/1 240 s, UNIFY/2 240 s
+[run_gates] 0/8 jobs done · running UNIFY/0 270 s, UNIFY/1 270 s, UNIFY/2 270 s
+[run_gates] 1/8 jobs done · running UNIFY/0 300 s, UNIFY/1 300 s, UNIFY/3 1 s
+[run_gates] 1/8 jobs done · running UNIFY/0 330 s, UNIFY/1 330 s, UNIFY/3 31 s
+[run_gates] 1/8 jobs done · running UNIFY/0 360 s, UNIFY/1 360 s, UNIFY/3 61 s
+[run_gates] 1/8 jobs done · running UNIFY/0 390 s, UNIFY/1 390 s, UNIFY/3 91 s
+[run_gates] 1/8 jobs done · running UNIFY/0 420 s, UNIFY/1 420 s, UNIFY/3 121 s
+[run_gates] 1/8 jobs done · running UNIFY/0 450 s, UNIFY/1 450 s, UNIFY/3 151 s
+[run_gates] 1/8 jobs done · running UNIFY/0 480 s, UNIFY/1 480 s, UNIFY/3 181 s
+[run_gates] 1/8 jobs done · running UNIFY/0 510 s, UNIFY/1 510 s, UNIFY/3 211 s
+[run_gates] 1/8 jobs done · running UNIFY/0 540 s, UNIFY/1 540 s, UNIFY/3 241 s
+[run_gates] 1/8 jobs done · running UNIFY/0 570 s, UNIFY/1 570 s, UNIFY/3 271 s
+[run_gates] 1/8 jobs done · running UNIFY/0 601 s, UNIFY/1 601 s, UNIFY/3 301 s
+[run_gates] 3/8 jobs done · running UNIFY/0 631 s, ALTIPORT/0 13 s, ALTIPORT/1 0 s
+[run_gates] 3/8 jobs done · running UNIFY/0 661 s, ALTIPORT/0 43 s, ALTIPORT/1 30 s
+[run_gates] 3/8 jobs done · running UNIFY/0 691 s, ALTIPORT/0 73 s, ALTIPORT/1 60 s
+[run_gates] 3/8 jobs done · running UNIFY/0 721 s, ALTIPORT/0 103 s, ALTIPORT/1 90 s
+[run_gates] 3/8 jobs done · running UNIFY/0 751 s, ALTIPORT/0 133 s, ALTIPORT/1 120 s
+[run_gates] 3/8 jobs done · running UNIFY/0 781 s, ALTIPORT/0 164 s, ALTIPORT/1 150 s
+[run_gates] 3/8 jobs done · running UNIFY/0 811 s, ALTIPORT/0 194 s, ALTIPORT/1 181 s
+[run_gates] 3/8 jobs done · running UNIFY/0 841 s, ALTIPORT/0 224 s, ALTIPORT/1 211 s
+[run_gates] 3/8 jobs done · running UNIFY/0 871 s, ALTIPORT/0 254 s, ALTIPORT/1 241 s
+[run_gates] 3/8 jobs done · running UNIFY/0 901 s, ALTIPORT/0 284 s, ALTIPORT/1 271 s
+[run_gates] 3/8 jobs done · running UNIFY/0 931 s, ALTIPORT/0 314 s, ALTIPORT/1 301 s
+[run_gates] 4/8 jobs done · running ALTIPORT/0 344 s, ALTIPORT/1 331 s, ALTIPORT/2 21 s
+[run_gates] 5/8 jobs done · running ALTIPORT/1 361 s, ALTIPORT/2 51 s, ALTIPORT/3 23 s
+[run_gates] 6/8 jobs done · running ALTIPORT/2 81 s, ALTIPORT/3 53 s
+[run_gates] 6/8 jobs done · running ALTIPORT/2 111 s, ALTIPORT/3 83 s
+[run_gates] 6/8 jobs done · running ALTIPORT/2 141 s, ALTIPORT/3 113 s
+[run_gates] 6/8 jobs done · running ALTIPORT/2 171 s, ALTIPORT/3 143 s
+[run_gates] 6/8 jobs done · running ALTIPORT/2 201 s, ALTIPORT/3 173 s
+[run_gates] 6/8 jobs done · running ALTIPORT/2 231 s, ALTIPORT/3 203 s
+[run_gates] 6/8 jobs done · running ALTIPORT/2 261 s, ALTIPORT/3 233 s
+[run_gates] 6/8 jobs done · running ALTIPORT/2 291 s, ALTIPORT/3 263 s
+[run_gates] 6/8 jobs done · running ALTIPORT/2 321 s, ALTIPORT/3 293 s
+[run_gates] 6/8 jobs done · running ALTIPORT/2 352 s, ALTIPORT/3 323 s
+[run_gates] 6/8 jobs done · running ALTIPORT/2 382 s, ALTIPORT/3 353 s
+[run_gates] 6/8 jobs done · running ALTIPORT/2 412 s, ALTIPORT/3 383 s
+[run_gates] 6/8 jobs done · running ALTIPORT/2 442 s, ALTIPORT/3 413 s
+[run_gates] 6/8 jobs done · running ALTIPORT/2 472 s, ALTIPORT/3 443 s
+[run_gates] 7/8 jobs done · running ALTIPORT/2 502 s
+[run_gates] 7/8 jobs done · running ALTIPORT/2 532 s
+[run_gates] 7/8 jobs done · running ALTIPORT/2 562 s
+=== ALTIPORT ===
+--- shard 0/4 (350.6 s) ---
+the user's Cub: ok   HOME > tw_ski          703 s | dep: turned 250.4 deg (U-turn), roll 116.2 m in, lift-off 94.8 m | final 1397.6 m / 729.8 m, clear 10.7 m (ground) | td sink 1.19 m/s, 16.7 m/s, run 55 m, off 0 m | fuel 26.7 L (350 s)
+  FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+  FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 950 m, over the strip's 709 m)  (FINAL at 828.8 m MSL, 1397.6 m out (120 m over the strip's highest ground; the circuit 305 m))
+  ([shard 0/4])
+GATE ALTIPORT: FAIL (2)
+[stderr]
+SHARD 0/4: 1 of 4 heavy jobs
+(exit code 1)
+--- shard 1/4 (364.6 s) ---
+doctored: ok   HOME > tw_ski          700 s | dep: turned 250.4 deg (U-turn), roll 116.2 m in, lift-off 94.8 m | final 1397.4 m / 660.4 m, clear 10.8 m (ground) | td sink 1.26 m/s, 16.7 m/s, run 55 m, off 0 m | fuel 26.7 L (364 s)
+  FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 759.5 m MSL (the strip 690..709 m); no flare-guard said | )
+  ([shard 1/4])
+GATE ALTIPORT: FAIL (1)
+[stderr]
+SHARD 1/4: 1 of 4 heavy jobs
+(exit code 1)
+--- shard 2/4 (568.7 s) ---
+the metal Cessna: FAIL HOME > tw_ski          692 s | dep: turned 294.4 deg (U-turn), roll 109.8 m in, lift-off 169.2 m | final 1676.3 m / 828.6 m, clear 15.3 m (ground) | td - | fuel 20.1 L | warnings lineup-timeout at 284.9 s | FAULTS off-strip (the landing roll left tw_ski's box); ground-loop (the nose 31.5 deg off the landing roll on tw_ski at 36.5 m/s); crash (the damage ended the flight: broke up: the fuselage parted (TPB off the core)); yield (1911 member(s) yielded (first: {"beam":445,"cls":"fus","t":692.1233332957206})); break (15 member(s) broke); prop-strike (the propeller struck (ground, t 689.4)); dent (the airframe dented); obstacle (a node inside an obstacle on 11 steps (max 14 nodes)) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>DEPART>TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>FLARE>ROLLOUT (568 s)
+    verdicts lineup-timeout: could not line up in 60 s — stopping to replan | replan: not lined up with a run ahead (1975 m, 6.3 m off) — planning the departure again | rotate-pull: the nose will not come up at 27.5 m/s on the stop - full back stick | strip-short: 280 m of strip for a 249 m landing run — landing short-field, no margin | slope-power: the elevator cannot hold the nose on the slope - power on to regain it | vref-raised: the elevator cannot hold 26.6 m/s at this power — flying the approach faster | slip: high on energy on the short final (+15.4 m at idle) — slipping it down | committed-unstable: unstabilised (18 m off the centreline) but committed - landing it
+  FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":887.7,"fuel":25})
+  FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":1911,"breaks":15,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; ground-loop: the nose 31.5 deg off the landing roll on tw_ski at 36.5 m/s; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1911 member(s) yielded (first: {"beam":445,"cls":"fus","t":692.1233332957206}); break: 15 member(s) broke; prop-strike: the propeller struck (ground, t 689.4); dent: the airframe dented; obstacle: a node inside an obstacle on 11 steps (max 14 nodes))
+  KNOWN 4 the metal Cessna HOME > tw_ski: tried, landed committed - off-strip: the landing roll left tw_ski's box; ground-loop: the nose 31.5 deg off the landing roll on tw_ski at 36.5 m/s; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1911 member(s) yielded (first: {"beam":445,"cls":"fus","t":692.1233332957206}); break: 15 member(s) broke; prop-strike: the propeller struck (ground, t 689.4); dent: the airframe dented; obstacle: a node inside an obstacle on 11 steps (max 14 nodes) (td {}); the final begun at 855.5 m MSL - row 2's finding (the final begun low at tw_ski) - ROLL-OUT TRACKING + the vref-raised elevator, owed
+  ([shard 2/4])
+GATE ALTIPORT: FAIL (2)
+[stderr]
+SHARD 2/4: 1 of 4 heavy jobs
+(exit code 1)
+--- shard 3/4 (458.0 s) ---
+5 the Cub + 1 passenger (resort.01) (+80 kg flown, the law at +80): brake release 6 m below the top end, 2.5 m up after 179.9 m; the law 209 m (flat 246 m): measured ratio 0.730 vs altiK 0.85
+  5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200): brake release 18 m below the top end, 2.5 m up after - m; the law 493 m (flat 580 m): measured ratio - vs altiK 0.85
+  FAIL 5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200)a: the flown downhill run no longer than the contract law's  (never 2.5 m up)
+  FAIL 5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200)b: the run fits the 280 m strip from its top end with 10 m to spare (the pilot lines up 18 m below the top: Pilot's)  (-)
+  ([shard 3/4])
+GATE ALTIPORT: FAIL (2)
+[stderr]
+SHARD 3/4: 1 of 4 heavy jobs
+(exit code 1)
+=== UNIFY ===
+--- shard 0/4 (939.6 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [short] | tw_ski>HOME on HOME [normal] FAULTS prop-strike (asked: short, normal)
+FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [short, STOL] | judged NO
+FAIL EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the student: Cannery Runway (right-hand); on the runway 3.8 m off, sink 3.84, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1383 m away - a glider's circuit, right-hand, landing head", 12 broken
+GATE UNIFY: FAIL
+[stderr]
+SHARD 0/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 1/4 (617.2 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [short] FAULTS prop-strike (asked: short)
+FAIL GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the expert (rated): Jolene AFB 13/31 (left-hand); on the runway 1.9 m off, sink 2.01, completed - "gliding (no engine running) at t=0 s, 279 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+ok   ARCH    the Archaeopteryx card, motor off 360 m over Jolene, the expert: Jolene AFB 13/31 (left-hand); on the runway 0.4 m off, sink 0.42, completed - "gliding (no engine running) at t=0 s, 359 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+GATE UNIFY: FAIL
+[stderr]
+SHARD 1/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 2/4 (299.1 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+ok   STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [short] (asked: short)
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the club pilot (unrated): Jolene AFB 13/31 (left-hand); on the runway 1.3 m off, sink 1.88, forced-landing - "no power at t=2 s, 278 m up — an emergency: gliding to Jolene AFB 13/31, 52 m away - a glider's circuit, left-hand, landing heading 311 deg"
+GATE UNIFY: PASS
+[stderr]
+SHARD 2/4: 2 of 10 heavy jobs
+--- shard 3/4 (331.1 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+ok   STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [short] (asked: short)
+FAIL EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the expert: Cannery Runway (right-hand); on the runway 3.6 m off, sink 4.78, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1382 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 3/4: 2 of 10 heavy jobs
+(exit code 1)
+
+──────── summary ────────
+ALTIPORT  FAIL   568.7 s  [4 shards]
+UNIFY     FAIL   939.6 s  [4 shards]
+total           1508.3 s
+wall            1508.4 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-09T15:25:46Z
