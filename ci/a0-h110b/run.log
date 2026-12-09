@@ -108,3 +108,294 @@ GATE TAKEOFF: FAIL
 [run_gates] 14/18 jobs done · running TAXICLEAR/0 1253 s, HYDRODYN 46 s
 [run_gates] 14/18 jobs done · running TAXICLEAR/0 1283 s, HYDRODYN 76 s
 [run_gates] 14/18 jobs done · running TAXICLEAR/0 1313 s, HYDRODYN 106 s
+[run_gates] 15/18 jobs done · running TAXICLEAR/0 1343 s, HYDRO 2 s
+[run_gates] 16/18 jobs done · running TAXICLEAR/0 1373 s
+=== TAXICLEAR ===
+--- shard 0/4 (1382.9 s) ---
+stock build     span 10.0 m: flown, nearest wing to a parked footprint 110.43 m (o1 at (-152.2, 618.4) in TAXI)
+  Cessna 172 (F-HCSN) span 11.0 m: flown, nearest wing to a parked footprint 109.87 m (o1 at (-152.2, 618.7) in TAXI)
+  Jolene: 444 stand / parked / route rows, Jumbo Mine Street's tightest 0.32 m over its need
+  KNOWN 9 Cessna 172 (F-HCSN) from the mill: tried, rejected on the roll - will not reach Vr: 1.44 m/s^2 needs 198 m more, 158 m left
+  Cessna 172 (F-HCSN) span 11.0 m from the mill: NOT airborne at 360 s, the wing 2.68 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  the user's Cub  span 10.7 m from the mill: airborne at 50 s, the wing 2.63 m off the nearest footprint (item mn_s_mine/clinic at (7255.5, -15353.3) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  the Jodel       span 8.3 m from the mill: airborne at 96 s, the wing 4.03 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  10 the fleet's spots: w2 12 (aaaaaaaaaaaa), xw_rough 0 (), HOME 12 (saaaaaaaaaaa), w3 12 (aaaaaaaaaaaa), SEA 12 (rrrrrrrrrrrr), mk_sea 12 (rrrrrrrrrrrr), mn_strip 0 (), nv_strip 3 (aaa), tw_ski 1 (p), w5 7 (rrrrrrr), w6 3 (rrr), w7 12 (aaarrrrrrrrr), w4 12 (aaaaaaaaaaaa), w8 12 (aaaaaaaarrrr), w1 3 (saa), cb_sea 12 (rrrrrrrrrrrr), mt_strip 0 (), w9 12 (aaaaaaaaaaaa), w10 0 (), w11 9 (aaaaaaaaa), w12 0 (), w13 9 (aarrrrrrr), w14 12 (rrrrrrrrrrrr), w15 9 (rrrrrrrrr), w16 1 (r), w17 0 (), w18 12 (aaaaaaaaarrr), w19 0 (); 43401 rows in 2.0 s
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 6.33 m (billboard ob:tw_g_launch), driven 2.09 m (prop tw_s_summit/pilothut#bin_metal2))
+  11c the Cessna 172 (F-HCSN) from Jumbo Mine's street 45 m from its south end: NOT airborne at 150 s, the wing 3.10 m off (item mn_s_mine/mill at (7254.5, -15384.3) in ABORT, t 83 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 0/4] in 273 s
+  12 the plots: 7 censused, 3 with a way of their own
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 0/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 1/4 (73.1 s) ---
+11a w7 the user's Cub: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the user's Cub   304 turn-around plans, the tightest 3.69 m over its need (HOME end1 -15 m the user's Cub)
+  11c the user's Cub   from the altiport apron after the slope roll-on: airborne at 50 s, the wing 4.93 m off (billboard ob:tw_g_launch at (315.4, -7807.3) in ROLL, t 38 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.6, -7868.6) in TAXI, t 5 s), crashed false)
+  11 the turn-around [shard 1/4] in 66 s
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 1/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 2/4 (503.5 s) ---
+11a w7 the Jodel: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the Jodel        304 turn-around plans, the tightest 4.89 m over its need (HOME end1 -15 m the Jodel)
+  11c the Cessna 172 (F-HCSN) declines East Point (strip-too-short: East Point Clearing has 150 m of strip for a 242 m landing run (and a 407 m take-off) - not going there) - flown to 02/20
+  FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: the altiport (280 m) too short for it from where it lines up - the take-off rejected, said, and stopped on the strip  (no rejection said | LINEUP>STOP>HOLD>ROLL>LIFTOFF, stopped -135.8 m along / -0.6 m across the strip (len 280))
+  FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: touched nothing  (0 node contacts, 0 trunk hits, crashed true)
+  11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: NOT airborne at 81 s, the wing 5.61 m off (billboard ob:tw_g_launch at (314.7, -7807.8) in ROLL, t 71 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 2/4] in 496 s
+GATE TAXICLEAR: FAIL (2)
+[stderr]
+SHARD 2/4: 2 of 10 heavy jobs
+(exit code 1)
+--- shard 3/4 (61.6 s) ---
+  11c the user's Cub   from Jumbo Mine's street 45 m from its south end: airborne at 58 s, the wing 2.06 m off (item mn_s_mine/clinic at (7255.0, -15352.9) in ROLL, t 39 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 3/4] in 55 s
+GATE TAXICLEAR: PASS
+=== LINEUP ===
+FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+GATE LINEUP: FAIL (6)
+(exit code 1)
+=== WINCH ===
+ok   PLACED    the page stands it: 5 of 5 hooks (render_premises GEN_PROPS / buildGenProp: built, weathered, hitAdd 'prop'; world_boot asks for its files)
+ok   PAGE      4 of 4 winch files lazy (not in MANIFEST.core); the page: 5 of 5 hooks
+GATE WINCH: PASS
+=== CONTACT ===
+ok   SINK.liftIn is a metre or two  (1.5)
+  ok   the side and the edge keep the whole lift
+  ok   from liftIn in the lift is 0 on every class (concrete, grass, gravel)
+  ok   the ground sinks at least what the pavement lost (SINK.pre by the same law), 0..liftIn
+  ok   the deep sink still reaches S past d0 + ramp
+  ok   a strip on the patch pins a row at liftIn inside its edge
+  ok   every strip vertex from liftIn in is AT heightAt  (6.4e-8)
+  ok   off the patch (no sinkD0) a strip keeps its constant lift  (0.0700)
+  ok   Jolene road past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 340409, mean 0, p5 -3, p95 3 mm)
+  ok   Jolene apron past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 219278, mean 0.2, p5 -5.8, p95 8 mm)
+  ok   Jolene strip:concrete past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 103776, mean 0, p5 0, p95 0 mm)
+  FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 39212, mean -0.7, p5 -17, p95 11.8 mm)
+  ok   Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 34452, mean -0.4, p5 -9.3, p95 5.4 mm)
+  FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (879 of 197546 <= 749)
+  FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2209 of 119176 <= 1977)
+  ok   Jolene road band: pavement points within 5 mm of the ground no more than rev 28's 196 (+ slack)  (180 of 2021910 <= 236)
+  ok   Jolene road edge: pavement points within 5 mm of the ground no more than rev 28's 331 (+ slack)  (297 of 758466 <= 384)
+  ok   Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (7821 of 1137593 <= 8301)
+  ok   Jolene concrete edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (0 of 29957 <= 20)
+  ok   Jolene concrete band: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (0 of 272817 <= 20)
+  ok   Jolene concrete side: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (0 of 45007 <= 20)
+  ok   Jolene gravel edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (11 of 19793 <= 20)
+  FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (57 of 172994 <= 20)
+  ok   at rest: a blob under each wheel and one under the body  (4 for 3 wheels)
+  ok   at rest the wheels' blobs are at full strength (halo and core, G2055)  (0.80/0.90 0.80/0.90 0.80/0.90 0.24/0.00)
+  ok   each wheel's blob is straight under its node, on the ground
+  ok   20 cm up the blobs are fainter  (0.398)
+  ok   lifted past coreReach: the core is gone, the halo stays  (0.000 / 0.706)
+  ok   lifted, the halo spreads  (0.675 -> 0.703 m)
+  ok   pressed 2 cm in, the footprint lengthens  (0.179 -> 0.266 m)
+  ok   the core is as wide as the drawn tyre
+  ok   past reach: no blob
+  ok   on a floor 3 m up: the same blobs, on the floor  (4)
+  ok   past `reach` the wheels cast no blob  (1 left (the body's fades by bodyReach))
+  ok   on floats (sim.hydro) no blob
+  ok   over drawn water no wheel blob
+  ok   one InstancedMesh, transparent, no depth write, after the pavement (renderOrder 4), casting nothing
+  ok   the shader: pulled toward the eye on its ray, halo and core composed as occlusions, black (the ground multiplied)
+  ok   update writes one instance a blob  (4)
+  ok   the first blob sits on the sloped ground, on its plane  (y 0.0454, tilt 0.000 deg)
+  ok   every instance right-handed, its front face up the normal (G1002's were mirrored and culled)  (4/4 unmirrored, 4 facing up)
+  ok   its halo, core and footprint ride the instance attribute
+  ok   no blob: nothing drawn
+  ok   app.js poses the contact shadows right after poseModel in the frame
+  ok   contact negative: moving contact shadow before pose is rejected
+  ok   contact: removing optional pose timing preserves the wiring
+  ok   build.js ships contact_shadow.js before app.js
+  ok   app.js makes the world's and the shed's blob meshes at load, in their scenes
+  ok   in the shed: the cage's contacts or the flown wheels, on the floor
+  ok   the premises answer pavedNear
+  ok   13/31's centre is 13/31  (HOME)
+  ok   skipped by its own id, 13/31 does not answer for itself  (null)
+  ok   0.3 m off its edge: near within 0.5 m, not on it
+  ok   ...and its own band stones there are not refused by their own strip
+  FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+  ok   13/31's gravel shoulders are gone (rev 28): no y_sh surface shipped
+  ok   the pad (a PAVED surface polygon and its look polygon) answers
+  ok   render_world standRocks refuses a stone on or within its size + 0.5 m of another pavement
+  ok   scenery_life: litter never lies on a pavement
+  ok   scenery_life: a road's things keep off every pavement but their road, an apron's off every pavement
+  ok   scenery_life: the apron's clutter and cones stand outside it
+  ok   render_premises hands the life its pavedNear
+GROUND DRAWN: the patch's drop at w3's stand (open grass) 0 mm, its grid 2 m; FINE.step 5 m; TW_DRAW_DROP 0 mm; terrainH analytic (FLYDIY_GROUND_RASTER unset); 340 pavement meshes, 3985 patch chunks
+  ok   app.js TW_DRAW_DROP is 0 (G1543: the drawn tail gear on its node)
+  ok   render_premises.js drops the patch by patchDrop (G1541), not a flat 2 cm
+  ok   the patch at terrainH on the open grass round Jolene's aerodromes (no drop 3 m and more off a pavement)  (2383 points, 0 dropped)
+  ok   ...and 2 cm under a pavement, where its interior and side are drawn over it (none under a grass road: its own 1 cm, G2115)  (854 points, 0 not)
+  ok   inside a residential zone (z_village) the lots keep the patch 2 cm under them (G434.2)  (20.0 mm)
+  ok   mn_strip's stand is the start of mn_stand_lane  (0.00 m)
+  ok   mn_strip's stand stands on its drawn pad (mn_y_stand_d)  (paved true)
+  ok   the pad has an open edge (grass 1.5 m out)
+  ok   G1542: 1.5 m off the stand pad's open edge nothing is paved, nothing sunk, the drawn patch within 3 cm of the ground (the side tuck, no pit at the pad's edge)  (-21.2 mm)
+  ok   ...1 m inside the pad the patch takes the edge's 7 cm, not the deep sink  (5.2 cm)
+  ok   ...6 m inside, the deep sink  (0.80 m)
+  ok   HOME: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:concrete 0.7/0.0, apron:concrete 0.5/0.0, apron:concrete -1.3/0.0)
+  ok   w3: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch -1.5/2.0, patch -1.6/2.1, patch -1.2/0.1)
+  ok   mn_strip: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:gravel 0.7/0.0, apron:gravel 0.5/0.0, apron:gravel -1.3/0.0)
+  ok   nv_strip: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:grass 2.2/-1.4, apron:grass 1.6/-1.1, road -1.3/-0.0)
+  ok   tw_ski: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:grass 0.7/-0.0, apron:grass 0.5/-0.0, apron:grass -1.3/-0.0)
+  ok   w4: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:gravel 0.9/-0.2, apron:gravel 0.9/-0.3, apron:gravel -1.2/-0.2)
+  ok   w1: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:gravel 0.7/0.0, apron:gravel 0.5/-0.0, apron:gravel -1.3/0.0)
+  ok   mt_strip: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:snow 0.7/0.0, apron:snow 0.5/-0.0, apron:snow -1.3/-0.0)
+  ok   the metal Cessna (tricycle): stance turns the airframe onto its three wheels (not refused)  (-4.57 deg)
+  ok   the metal Cessna (tricycle): the stance holds - parked 2 s, the third wheel where it stood against the mains  (9.8 mm)
+  ok   the metal Cessna (tricycle): nothing but a wheel within 10 cm of the ground  (48.1 cm the lowest)
+  ok   the metal Cessna (tricycle): the lowest contact no higher than reset left it (no drop at the first step)  (0.0 mm)
+  ok   the Cub (taildragger): stance turns the airframe onto its three wheels (not refused)  (-11.41 deg)
+  ok   the Cub (taildragger): the stance holds - parked 2 s, the third wheel where it stood against the mains  (13.3 mm)
+  ok   the Cub (taildragger): nothing but a wheel within 10 cm of the ground  (28.9 cm the lowest)
+  ok   the Cub (taildragger): the lowest contact no higher than reset left it (no drop at the first step)  (-15.7 mm)
+GATE CONTACT: FAIL
+(exit code 1)
+=== JOINPARITY ===
+== 1. node's load path against the page's own spec (tools/fixtures/join_parity_page.json) ==
+PASS the page capture holds every validated build (cub, jodel, metal, floats, twinFloats, petrel)
+     (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+PASS Cub              node = page: n 97/97 nb 404/404 mass 477.299/477.299 kg, worst 0.00e+0
+PASS Jodel            node = page: n 115/115 nb 502/502 mass 469.732/469.732 kg, worst 2.22e-16
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+PASS Cessna floats    the float station (the page's CG handshake, declared): x 1.22720 / page 1.22720, y -1.09042 / page -1.09042 (within 5 mm)
+PASS Cessna floats    node = page: n 134/134 nb 543/543 mass 951.334/951.334 kg, worst 1.88e-16
+PASS twin floatplane  the float station (the page's CG handshake, declared): x 1.21968 / page 1.21939, y -0.45508 / page -0.45884 (within 5 mm)
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+PASS Super Petrel     node = page: n 184/184 nb 845/845 mass 584.143/584.143 kg, worst 9.16e-16
+== 2. the file as written is NOT the game's aeroplane (the pre-G1985 loaders) ==
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+PASS Cub: the nose tank's nodes as written 0.924 m over the firewall's foot, in the game 0.924; 476.14 kg as written (box), 477.30 in the game (deck, the tank 45 L)
+== 3. the chain is a pure function of its inputs ==
+PASS metal Cessna: two fresh computations and the cache agree to the byte
+PASS Cub: two fresh computations and the cache agree to the byte
+== 4. the game's spec saved and opened again (question 4) ==
+PASS Cub              save -> open: n 97/97 nb 404/404 mass 477.299/477.299 kg, worst 0.00e+0, engines[0].x -0.8920 carried
+PASS Jodel            save -> open: n 115/115 nb 502/502 mass 469.732/469.732 kg, worst 0.00e+0, engines[0].x -0.9855 carried
+PASS metal Cessna     save -> open: n 117/117 nb 495/495 mass 1069.480/1069.480 kg, worst 0.00e+0, engines[0].x -0.6035 carried
+PASS Cessna floats    save -> open: n 134/134 nb 543/543 mass 951.334/951.334 kg, worst 0.00e+0, engines[0].x -1.1619 carried
+PASS twin floatplane  save -> open: n 123/123 nb 500/500 mass 474.573/474.573 kg, worst 0.00e+0
+PASS Super Petrel     save -> open: n 184/184 nb 845/845 mass 584.143/584.143 kg, worst 0.00e+0
+== 5. every loader of a validated build goes through tools/_load_build.js ==
+PASS the legacy list only shrinks: 19 of at most 19, every one still raw (owner Deform)
+PASS the incoming list only shrinks: 5 of at most 5
+  OPEN pod_still.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN pod_trials.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _pod_check.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _pod_fly.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _radialdiv_check.js reads a validated build raw [owner RADIAL-DIVERGE, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+FAIL no tool flies a validated build raw: _beta_check.js, _garagetaps_check.js, _muddeposit_check.js, _precise_check.js, _qscut_check.js, _tutorlock_check.js, _unify_check.js, large_hangar_shot.js, large_hangar_store_shot.js
+PASS pilot_trace.js loads saved builds through tools/_load_build.js
+PASS _treecrash_lib.js loads saved builds through tools/_load_build.js
+PASS _tour_lib.js loads saved builds through tools/_load_build.js
+GATE JOINPARITY: 4 FAIL
+(exit code 1)
+=== GEAR ===
+3 leg families, 18 declared bags, 38504 triangles measured
+  tundra 31": lugs 1.55 % R proud, 4064 tris (standard 4400, smooth tundra 2464)
+GATE GEAR: PASS
+=== OBSTACLE ===
+1. the shape
+  ok   a 4.5 x 1.8 x 1.5 box at 0.5 m is 4 x 10 occupied cells, top 1.5 (40, 1.5)
+  ok   a point near the roof goes UP 0.25
+  ok   a point deep in a grounded box goes UP, never into the ground (1.05)
+  ok   a point by the side wall goes SIDEWAYS, outward, in the world frame (0.76,0.00,-0.24)
+  ok   a point by the nose goes out through the nose
+  ok   outside, above and below are free
+  ok   under a deck on posts the air is free
+  ok   just under its underside a point goes DOWN (-0.10)
+  ok   WS-193: a point near the roof that came from above goes UP 0.25
+  ok   WS-193: ...and so does one riding the roof (the solver's +Infinity) 0.25
+  ok   WS-193: the same height come in through the side wall goes SIDEWAYS, outward, never up (0.76,0.00,-0.24)
+  ok   WS-193: deep in a grounded box, come from above, goes UP, never into the ground (1.05)
+  ok   WS-193: deep in a grounded box, come in through the side, goes SIDEWAYS, never into the ground (1.24,0.00,-0.38)
+  ok   WS-193: just under a deck's underside, come from below, goes DOWN (-0.10)
+  ok   WS-193: ...come in through its edge, goes SIDEWAYS, out over the edge (1.30,0.00,0.00)
+2. the registry
+  ok   two added, maxTop the taller
+  ok   near() answers by bin
+  ok   move re-bins and turns
+  ok   remove drops the bins and re-reads maxTop
+  ok   a thing astride a bin edge is in both bins
+3. the discrepancy against the baked meshes
+  ok   101 baked props rasterised from their own geometry
+  ok   every vertex of every mesh lies inside its shape (worst miss 0.0000 m)
+  ok   no shape reaches more than a cell (0.5 m) outside its mesh's box (worst 0.000 m) - the 1 m rule holds by construction
+  ok   no prop off the rule
+4. the solver stops at a wall
+  ok   both runs finite and rolling (8.8 m/s at the most)
+  ok   with no wall the aeroplane rolls through the place (86.2 m)
+  ok   against the wall the solver reports nodes in contact (2 at the most)
+  ok   the nose never passes the far face of the wall (70.2 m of 78)
+  ok   the CG stays this side of the wall (62.5 m of 70)
+  FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+5. the world
+  ok   the analytic world registers its 132 settlement buildings (132)
+  ok   a settlement building answers near() at its own place
+6. WS-193: a seaplane at a float pier
+  ok   a node come in through the float's flank (y -0.3 .. +0.35 about the water) goes out SIDEWAYS through the flank, never up (worst vertical 0.00 m, worst cosine to the flank's normal 1.00)
+  ok   a node riding the float's deck stays on it (UP 0.15 m)
+  ok   the trestle walk's pile (its column 0.6 m from the fixture's point) pushes a node 5 cm inside it SIDEWAYS, with and without the way in (0.31,0.00,1.52)
+  ok   bow: 1.5 m/s into the float - the hull meets it (2 nodes in contact at the most), the simulation finite
+  ok   bow: it stays upright (the worst roll 1.3 deg, < 20)
+  ok   bow: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint -0.08 m about its top, < 0)
+  ok   bow: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprint never over it, < 0.25; master 0.79 beam on)
+  ok   bow: it bumps, it does not ride up (the CG rises 0.02 m at the most, < 0.15; back off the float 1.38 m/s, reported)
+  ok   beam: 1.5 m/s into the float - the hull meets it (1 nodes in contact at the most), the simulation finite
+  ok   beam: it stays upright (the worst roll 4.9 deg, < 20)
+  ok   beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint never over it, < 0)
+  ok   beam: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprint -0.14 m, < 0.25; master 0.79 beam on)
+  ok   beam: it bumps, it does not ride up (the CG rises 0.01 m at the most, < 0.15; back off the float 0.48 m/s, reported)
+45 checks, 1 failed
+GATE OBSTACLE: FAIL
+(exit code 1)
+=== HYDRODYN ===
+PASS an aft-cabin tank (hull slice 2) in a 5 m/s pancake: its slice slammed to 551 kPa (the tank's breach 400) - holed 2 of 2, flooding 22 %, 22 %
+
+GATE HYDRODYN: PASS
+[run_gates] 17/18 jobs done · running WATERDAMP 20 s
+[run_gates] 17/18 jobs done · running WATERDAMP 50 s
+[run_gates] 17/18 jobs done · running WATERDAMP 80 s
+[run_gates] 17/18 jobs done · running WATERDAMP 111 s
+[run_gates] 17/18 jobs done · running WATERDAMP 141 s
+=== WATERDAMP ===
+(wall 166 s)
+
+GATE WATERDAMP: PASS
+=== PETRELTRIM ===
+PASS (g) FINITE SEA: 300 steps from rest all finite
+PASS (f) PROP: the garage's propeller check clear, the lowest tip 3.8 cm over the body under the disc (>= 2 cm)
+GATE PETRELTRIM: PASS
+=== HYDRO ===
+A0 sweep riverCells: 4824 >= 2924 >= 1953
+hydro: 528 reaches | 175.8 km | 365 lakes (28168 cells) | bake 483 ms | 14 checks, 0 failed
+GATE HYDRO: PASS
+
+──────── summary ────────
+PILOT     PASS   402.5 s  [3 shards]
+TAKEOFF   FAIL   507.3 s
+TAXICLEAR FAIL  1382.9 s  [4 shards]
+LINEUP    FAIL   336.1 s
+WINCH     PASS   288.8 s
+CONTACT   FAIL   229.0 s
+JOINPARITY FAIL    99.3 s
+GEAR      PASS     0.7 s
+OBSTACLE  FAIL   110.3 s
+HYDRODYN  PASS   134.5 s
+WATERDAMP PASS   165.9 s
+PETRELTRIM PASS   105.3 s
+HYDRO     PASS     4.0 s
+total           3766.6 s
+wall            2637.6 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+##### step 1 exit: 1
