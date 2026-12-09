@@ -13,3 +13,4 @@ cmd: mkdir -p ci/softgpu-hdri && cp -f flyDiy/ci/softgpu-hdri/softgpu.json flyDi
 step 2 exit: 0 14:31:42
 exit: 1
 end: 2026-12-09T14:31:56Z
+note: 14:32Z summary.txt corrected by WORKER-3: a 'SKIP: Playwright was not available' line was written by mistake (WORKER-3's own summary step matched its own command echoed in run.log). Playwright/Chromium DID run; GATE SOFTGPU: PASS stands.
