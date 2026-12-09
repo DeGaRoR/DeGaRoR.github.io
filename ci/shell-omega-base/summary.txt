@@ -6,9 +6,11 @@ DMGINST NO VERDICT (no GATE line in log: still running)
 DMGSCAR NO VERDICT (no GATE line in log: still running)
 DMGFABRIC NO VERDICT (no GATE line in log: still running)
 JOINPARITY NO VERDICT (no GATE line in log: still running)
-TREECRASH NO VERDICT (no GATE line in log: still running)
-WEIGHT NO VERDICT (no GATE line in log: still running)
+TREECRASH NO VERDICT (ETIMEDOUT/killed: [spawn error] ETIMEDOUT after 1800000 ms); 0 GATE line(s): -
+    FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 1.07 (wing, compression)
+    FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.5); pieces median 2 -> 4 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13636.099999999999 (pooled p10-p90
+WEIGHT PASS
 REALBAND NO VERDICT (no GATE line in log: still running)
 CERTGATES NO VERDICT (no GATE line in log: still running)
-BOOMBOX NO VERDICT (no GATE line in log: still running)
-ULTRALIGHT NO VERDICT (no GATE line in log: still running)
+BOOMBOX PASS
+ULTRALIGHT PASS
