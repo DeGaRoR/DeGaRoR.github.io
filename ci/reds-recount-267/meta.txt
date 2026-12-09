@@ -1,0 +1,9 @@
+note: run at the explicit SHA 267dcba17 as asked; exactly as sent (no --no-build, so run_gates builds by default; nothing committed).
+job: reds-recount-267
+ref: 267dcba171b37f9de91fc494c0cc403d34925a06
+sha: 267dcba171b37f9de91fc494c0cc403d34925a06
+start: 2026-12-09T04:53:26Z
+nproc: 4
+node: v22.23.5
+cmd: cd flyDiy && node tools/run_gates.js --only=DMGDETERMINISM,PHONEFX,PHONETRIP,WATERDAMP,FLEX,JOINPARITY,OBSTACLE,PARKED --jobs=2
+out: claude/ci-results-reds-recount-267 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

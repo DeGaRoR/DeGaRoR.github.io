@@ -1,0 +1,8 @@
+DMGDETERMINISM NO VERDICT (no GATE line in log: still running)
+PHONEFX NO VERDICT (no GATE line in log: still running)
+PHONETRIP NO VERDICT (no GATE line in log: still running)
+WATERDAMP NO VERDICT (no GATE line in log: still running)
+FLEX NO VERDICT (no GATE line in log: still running)
+JOINPARITY NO VERDICT (no GATE line in log: still running)
+OBSTACLE NO VERDICT (no GATE line in log: still running)
+PARKED NO VERDICT (no GATE line in log: still running)
