@@ -464,3 +464,126 @@ wall            3125.5 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 ===== EXIT 1 2026-12-09T06:08:17Z
+===== CMD 3/10 2026-12-09T06:08:19Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=ROUTE,STABILATOR,DEFAULT,WEIGHT,CTXRESTORE
+[run_gates] 1/7 jobs done · running CTXRESTORE 30 s, WEIGHT 23 s
+[run_gates] 3/7 jobs done · running ROUTE/0 23 s, ROUTE/1 7 s
+[run_gates] 3/7 jobs done · running ROUTE/0 54 s, ROUTE/1 37 s
+[run_gates] 3/7 jobs done · running ROUTE/0 84 s, ROUTE/1 67 s
+[run_gates] 3/7 jobs done · running ROUTE/0 114 s, ROUTE/1 97 s
+[run_gates] 3/7 jobs done · running ROUTE/0 144 s, ROUTE/1 127 s
+[run_gates] 3/7 jobs done · running ROUTE/0 174 s, ROUTE/1 157 s
+[run_gates] 3/7 jobs done · running ROUTE/0 204 s, ROUTE/1 187 s
+[run_gates] 3/7 jobs done · running ROUTE/0 234 s, ROUTE/1 217 s
+[run_gates] 3/7 jobs done · running ROUTE/0 264 s, ROUTE/1 247 s
+[run_gates] 3/7 jobs done · running ROUTE/0 294 s, ROUTE/1 277 s
+[run_gates] 3/7 jobs done · running ROUTE/0 324 s, ROUTE/1 307 s
+[run_gates] 3/7 jobs done · running ROUTE/0 354 s, ROUTE/1 337 s
+[run_gates] 3/7 jobs done · running ROUTE/0 384 s, ROUTE/1 367 s
+[run_gates] 3/7 jobs done · running ROUTE/0 414 s, ROUTE/1 397 s
+[run_gates] 3/7 jobs done · running ROUTE/0 444 s, ROUTE/1 427 s
+[run_gates] 3/7 jobs done · running ROUTE/0 474 s, ROUTE/1 457 s
+[run_gates] 3/7 jobs done · running ROUTE/0 504 s, ROUTE/1 487 s
+[run_gates] 3/7 jobs done · running ROUTE/0 534 s, ROUTE/1 517 s
+[run_gates] 3/7 jobs done · running ROUTE/0 564 s, ROUTE/1 547 s
+[run_gates] 3/7 jobs done · running ROUTE/0 594 s, ROUTE/1 577 s
+[run_gates] 3/7 jobs done · running ROUTE/0 624 s, ROUTE/1 607 s
+[run_gates] 3/7 jobs done · running ROUTE/0 654 s, ROUTE/1 637 s
+[run_gates] 3/7 jobs done · running ROUTE/0 684 s, ROUTE/1 667 s
+[run_gates] 4/7 jobs done · running ROUTE/1 697 s, ROUTE/2 27 s
+[run_gates] 4/7 jobs done · running ROUTE/1 727 s, ROUTE/2 57 s
+[run_gates] 4/7 jobs done · running ROUTE/1 757 s, ROUTE/2 87 s
+[run_gates] 6/7 jobs done · running ROUTE/2 117 s
+[run_gates] 6/7 jobs done · running ROUTE/2 147 s
+[run_gates] 6/7 jobs done · running ROUTE/2 177 s
+[run_gates] 6/7 jobs done · running ROUTE/2 207 s
+[run_gates] 6/7 jobs done · running ROUTE/2 237 s
+[run_gates] 6/7 jobs done · running ROUTE/2 267 s
+[run_gates] 6/7 jobs done · running ROUTE/2 297 s
+[run_gates] 6/7 jobs done · running ROUTE/2 327 s
+[run_gates] 6/7 jobs done · running ROUTE/2 357 s
+[run_gates] 6/7 jobs done · running ROUTE/2 387 s
+[run_gates] 6/7 jobs done · running ROUTE/2 417 s
+[run_gates] 6/7 jobs done · running ROUTE/2 447 s
+[run_gates] 6/7 jobs done · running ROUTE/2 477 s
+[run_gates] 6/7 jobs done · running ROUTE/2 507 s
+=== ROUTE ===
+--- shard 0/3 (687.1 s) ---
+  persona:student: ok (223 s) [shard 0/3]
+ROUTE: 0 failure(s), 687 s [shard 0/3]
+GATE ROUTE: PASS
+--- shard 1/3 (780.2 s) ---
+fly:jodel: WP1 63 m of 150, +3.5 m
+  fly:jodel: WP2 142 m of 232, -6.0 m
+  fly:jodel: WP3 30 m of 150, -0.3 m
+  fly:jodel: WP4 20 m of 150, -0.5 m
+  fly:jodel: WP5 0 m of 150, +1.3 m
+  fly:jodel: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>LOITER in 759 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.56 m/s past); route 102-609 s, min 151 m agl, reversals 2.0/15.2
+  fly:jodel: 1 failed (299 s) [shard 1/3]
+  fly:cub: WP1 77 m of 150, +3.8 m
+  fly:cub: WP2 115 m of 201, -5.7 m
+  fly:cub: WP3 26 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 985 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.44 m/s past); route 80-629 s, min 151 m agl, reversals 1.2/8.4
+  fly:dest-air: ok (251 s) [shard 1/3]
+  fly:cub/hamfist: WP1 76 m of 150, +4.5 m
+  fly:cub/hamfist: WP2 114 m of 201, -5.6 m
+  fly:cub/hamfist: WP3 26 m of 150, +0.4 m
+  fly:cub/hamfist: WP4 17 m of 150, -1.6 m
+  fly:cub/hamfist: WP5 0 m of 150, +2.6 m
+  fly:cub/hamfist: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 946 s; vs flown outside 0.1 s (worst 0.51, the hand-over's first 10 s -0.36 m/s past); route 82-631 s, min 149 m agl, reversals 103.1/87.2
+  persona:hamfist: ok (231 s) [shard 1/3]
+  FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+ROUTE: 1 failure(s), 780 s [shard 1/3]
+GATE ROUTE: FAIL
+[stderr]
+SHARD 1/3: 3 of 8 heavy jobs
+(exit code 1)
+--- shard 2/3 (525.4 s) ---
+fly:metal: WP1 113 m of 183, +5.2 m
+  fly:metal: WP2 324 m of 433, -9.5 m
+  fly:metal: WP3 63 m of 150, -1.2 m
+  fly:metal: WP4 38 m of 150, -1.4 m
+  fly:metal: WP5 0 m of 150, +1.9 m
+  fly:metal: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 710 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.50 m/s past); route 84-428 s, min 151 m agl, reversals 2.3/23.6
+  fly:metal: 2 failed (314 s) [shard 2/3]
+  fly:cub/club: WP1 76 m of 156, +4.0 m
+  fly:cub/club: WP2 128 m of 216, -5.7 m
+  fly:cub/club: WP3 27 m of 150, -0.5 m
+  fly:cub/club: WP4 17 m of 150, -1.0 m
+  fly:cub/club: WP5 0 m of 150, +1.3 m
+  fly:cub/club: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 946 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.10 m/s past); route 80-630 s, min 151 m agl, reversals 5.6/4.8
+  persona:club: ok (211 s) [shard 2/3]
+  FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+  FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.6 /min over 344 s
+ROUTE: 2 failure(s), 525 s [shard 2/3]
+GATE ROUTE: FAIL
+[stderr]
+SHARD 2/3: 2 of 8 heavy jobs
+(exit code 1)
+=== STABILATOR ===
+ok   G        all-moving: elevR quarter 16.0 deg at 27 % of the chord, elevL quarter 16.0 deg at 27 % of the chord; fixed stab skins 0, elevator hinge hardware 0, layer errors 0
+ok   G        stab + elevator (as before): elevR declared 28.0 deg, elevL declared 28.0 deg; fixed stab skins 8
+GATE STABILATOR: PASS
+=== DEFAULT ===
+GATE DEFAULT: PASS
+=== WEIGHT ===
+  ok     mw5: every gauge inside GEN_GAUGE's clamp
+  ok     mw5: the design gross carries a load over the empty weight
+GATE WEIGHT: PASS
+=== CTXRESTORE ===
+PASS after the pause the autosave holds it (wgSpan 16.55)
+PASS a move followed AT ONCE by pagehide is in the autosave (wgSpan 29.95, moved to 29.95)
+GATE CTXRESTORE: PASS
+
+──────── summary ────────
+ROUTE     FAIL   780.2 s  [3 shards]
+STABILATOR PASS     6.7 s
+DEFAULT   PASS     5.1 s
+WEIGHT    PASS    29.8 s
+CTXRESTORE PASS    53.5 s
+total            875.3 s
+wall            1249.1 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-09T06:29:08Z
