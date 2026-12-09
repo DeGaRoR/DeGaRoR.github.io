@@ -31,3 +31,39 @@ GATE PILOT: PASS
 [run_gates] 3/10 jobs done · running TAKEOFF 199 s, LINEUP 4 s
 [run_gates] 3/10 jobs done · running TAKEOFF 229 s, LINEUP 34 s
 [run_gates] 3/10 jobs done · running TAKEOFF 259 s, LINEUP 64 s
+[run_gates] 3/10 jobs done · running TAKEOFF 289 s, LINEUP 94 s
+[run_gates] 3/10 jobs done · running TAKEOFF 319 s, LINEUP 124 s
+[run_gates] 3/10 jobs done · running TAKEOFF 349 s, LINEUP 154 s
+[run_gates] 3/10 jobs done · running TAKEOFF 379 s, LINEUP 184 s
+=== TAKEOFF ===
+crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in 23.3 s CPU, 23.0 s wall
+THE TECHNIQUE (pilot_one_trace: Vr, Vlof, the lift-offs, the pitch rate, the run)
+  cub    wheels Vs 16.0 Vr 16.2 Vlof 17.4 (1.09 Vs)  lifts 1 (first at 17.4)  touch-after 0  qMax -2.5 deg/s  run 106 m  to 15 m 306 m
+  jodel  wheels Vs 19.0 Vr 18.8 Vlof 20.7 (1.09 Vs)  lifts 1 (first at 20.7)  touch-after 0  qMax -2.7 deg/s  run 178 m  to 15 m 504 m
+  c172   wheels Vs 25.8 Vr 26.1 Vlof 28.3 (1.10 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax -4.7 deg/s  run 296 m  to 15 m 704 m
+  wip    water  Vs 24.4 Vr 24.7 Vlof 28.3 (1.16 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax 9.1 deg/s  run 355 m  to 15 m 520 m
+  ultraf water  Vs 16.1 Vr 16.3 Vlof 20.3 (1.26 Vs)  lifts 1 (first at 20.3)  touch-after 0  qMax 10.2 deg/s  run 76 m  to 15 m 173 m
+  twinf  water  Vs 18.4 Vr 18.9 Vlof 30.5 (1.66 Vs)  lifts 1 (first at 30.5)  touch-after 0  qMax 7.3 deg/s  run 238 m  to 15 m 365 m
+  c172f  water  Vs 27.4 Vr - Vlof - (0.00 Vs)  lifts 0 (first at -)  touch-after 0  qMax 1.3 deg/s  run - m  to 15 m - m  ABORT rejected-takeoff
+THE TURN-AROUND (pilot_one_turnaround: the Cub at East Point, 150 x 12 m, stopped 20 m from the closed end)
+  roll at 21.9 s; max |cross| 1.9 m, past an end -5.7 m, off the surface 7.5 s; LIFTOFF (airborne); backtrack,pivot,committed-takeoff
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+GATE TAKEOFF: FAIL
+(exit code 1)
+[run_gates] 4/10 jobs done · running LINEUP 214 s, TAXICLEAR/0 27 s
+[run_gates] 4/10 jobs done · running LINEUP 245 s, TAXICLEAR/0 57 s
+[run_gates] 5/10 jobs done · running TAXICLEAR/0 87 s, TAXICLEAR/1 11 s
+[run_gates] 5/10 jobs done · running TAXICLEAR/0 117 s, TAXICLEAR/1 41 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 147 s, TAXICLEAR/2 9 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 177 s, TAXICLEAR/2 39 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 207 s, TAXICLEAR/2 69 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 237 s, TAXICLEAR/2 99 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 267 s, TAXICLEAR/2 129 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 297 s, TAXICLEAR/2 159 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 327 s, TAXICLEAR/2 189 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 357 s, TAXICLEAR/2 219 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 387 s, TAXICLEAR/2 249 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 417 s, TAXICLEAR/2 279 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 447 s, TAXICLEAR/2 309 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 477 s, TAXICLEAR/2 339 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 507 s, TAXICLEAR/2 369 s
