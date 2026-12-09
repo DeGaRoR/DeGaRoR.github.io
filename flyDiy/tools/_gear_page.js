@@ -170,7 +170,7 @@ const STEERS = ['fixed', 'linked', 'full swivel'];   // (the MAINS' row - pictur
 // Scott-type wheel (the Cub's, the default), 2 the lockable wheel (the DC-3's: locked straight for the runway, a free
 // castor to taxi), 3 fixed straight, 4 the tail skid. Every index keeps its number: 0 (an old 'fixed' that flew linked)
 // is shown as 1 and flies 1; G3575's 2 ('full swivel', the DC-3's) is the lockable wheel
-const TW_STEERS = ['steerable', 'steerable', 'lockable', 'fixed', 'skid'];
+const TW_STEERS = ['steerable', 'steerable', 'lockable', 'fixed', 'skid', 'steerable + lock'];   // (WS-175: 5 the P-51's)
 
 // THE WHEEL ROWS, shared (G33 — the cage panel had lost this group
 // entirely; the port-the-full-surface rule again). Lifted verbatim from

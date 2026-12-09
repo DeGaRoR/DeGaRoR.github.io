@@ -1116,6 +1116,10 @@ function iconSteer(mode) {
   if (mode === 3) return { vb: '0 0 64 40', paths: [
     { d: 'M32 6 a2.4 2.4 0 1 0 0.1 0', w: 1 }, { d: 'M32 8.4 L32 16', w: 1.6 },
     { d: box(32, 24, 0) }, { d: 'M24 8.4 L40 8.4', w: 2.2 }] };
+  // WS-175: the steerable wheel with a lock - the steerable's spring and arm, a pin across its pivot
+  if (mode === 5) return { vb: '0 0 64 40', paths: [
+    { d: box(24, 20, 0.45) }, { d: 'M27 20 L52 20', w: 1 },
+    { d: 'M52 14 L56 14 L56 26 L52 26 Z', w: 1 }, { d: 'M16 9 L32 9', w: 2.2 }] };
   if (mode === 4) return { vb: '0 0 64 40', paths: [
     { d: 'M14 10 Q34 12 46 30', w: 2.6 }, { d: 'M40 31 L54 31 L54 34 L40 34 Z' }, { d: 'M8 36 L58 36', w: 1 }] };
   return { vb: '0 0 64 40', paths: [
@@ -2275,6 +2279,10 @@ const DESIGN_ROWS = [
       { value: 1, label: 'Steerable', icon: iconSteer(1),
         note: 'sprung to the rudder; swivels free past its arc in a tight turn, re-locks near centre (Scott type)',
         writes: { cage: { s2Steer: 1 } } },
+      // WS-175 (the user, 6 Dec): the steerable wheel with a lock (the P-51's, the T-6's) - 30_solver twLine's law 5
+      { value: 5, label: 'Steerable + lock', icon: iconSteer(5),
+        note: 'sprung to the rudder and locked to it (no breakout); unlocked it castors free, re-locks where the pedals point',
+        writes: { cage: { s2Steer: 5 } } },
       { value: 2, label: 'Lockable', icon: iconSteer(3),
         note: 'locked straight for the runway, a free castor to taxi (brake and power steer it)',
         writes: { cage: { s2Steer: 2 } } },
