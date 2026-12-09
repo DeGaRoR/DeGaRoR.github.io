@@ -1,3 +1,88 @@
+# verbatim: GATE lines and FAIL lines, in run order
+=== CMD 2026-12-09T04:10:55Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=GLIDE,SOAR,SAILPLANE ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-m
+GATE GLIDE: PASS
+GATE GLIDE: PASS
+GATE GLIDE: PASS
+GATE GLIDE: PASS
+GATE SAILPLANE: PASS
+GATE SOAR: PASS
+=== CMD 2026-12-09T04:25:40Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=UNIFY ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-m
+FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [short, STOL] | judged NO
+GATE UNIFY: FAIL
+GATE UNIFY: PASS
+FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [short] FAULTS off-strip (asked: short)
+GATE UNIFY: FAIL
+GATE UNIFY: PASS
+=== CMD 2026-12-09T04:43:56Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=ARCHETYPES ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-m
+GATE ARCHETYPES: PASS
+  FAIL   Chinook-alike: the circuit completes — rejected-takeoff
+GATE ARCHETYPES: FAIL (1)
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+GATE ARCHETYPES: FAIL (3)
+  FAIL   LS4-alike: the circuit completes — in-the-water
+GATE ARCHETYPES: FAIL (1)
+=== CMD 2026-12-09T05:31:07Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=NACELLE,HUB,LIGHTWING ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-m
+GATE HUB: PASS
+GATE NACELLE: PASS
+GATE LIGHTWING: PASS
+=== CMD 2026-12-09T05:35:17Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=RODROW,ULTRALIGHT,WATERTANK ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-m
+GATE RODROW: PASS
+GATE ULTRALIGHT: PASS
+GATE WATERTANK: PASS
+=== CMD 2026-12-09T05:44:20Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=WINGFLEX,BETA,DESIGN ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-m
+  FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (50 list:50 (build 2026-12-07), 106 list:106 (build 2026-12-07), 107 list:107 (build 2026-12-07), 111 list:111 (build 2026-12-07))
+GATE BETA: FAIL
+GATE DESIGN: PASS
+GATE WINGFLEX: PASS
+=== CMD 2026-12-09T05:56:40Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=NEWPLANE,NEWPLANE-BUILDS,PLANELISTS ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-m
+GATE PLANELISTS: PASS
+GATE NEWPLANE: PASS
+GATE NEWPLANE-BUILDS: PASS
+=== CMD 2026-12-09T05:58:29Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=MEDIA,STOL,TECH ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-m
+  FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 102.23 km/h, Vs0 78.64, TO 407 m)
+GATE STOL: FAIL
+GATE MEDIA: PASS
+GATE TECH: PASS
+=== CMD 2026-12-09T06:07:11Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TANKMOUNT,MONOWHEEL,DESIGNCHECK ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-m
+GATE MONOWHEEL: PASS
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+GATE DESIGNCHECK: FAIL
+GATE TANKMOUNT: PASS
+=== CMD 2026-12-09T06:20:47Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=LOAD,FLEX,BENCH ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-m
+  FAIL builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 9; now 10, 10)
+  FAIL builds/rufus_2026-10-18_certified.json: the load door still builds the body that was stamped (1a66f8b1, recorded cc88a9ce)
+GATE BENCH: FAIL
+GATE FLEX: PASS
+GATE FLEX: PASS
+  FAIL  tail arm: the tube factor is live (K 1 reads 3x softer in rise or roll)
+GATE FLEX: FAIL
+  FAIL  every airframe survived the ultimate load
+GATE LOAD: FAIL
+=== CMD 2026-12-09T06:33:35Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=CARDS,PLANEFICHE,ENGINELESS ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-m
+GATE ENGINELESS: PASS
+GATE CARDS: PASS
+GATE PLANEFICHE: PASS
+=== CMD 2026-12-09T06:33:57Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=WINCH,TRAILER,GEOPARITY ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-m
+GATE TRAILER: PASS
+GATE WINCH: PASS
+  FAIL   cessna: wing mean +0.016/-0.001 worst +0.049/-0.001 chord +0.017 | stab mean +0.001/-0.000 worst +0.060/-0.000 chord -0.198 | fin mean +0.059/+0.000 worst +0.192/+0.000 chord -0.326  <- fin mean dx +0.059; fin worst dx +0.192
+GATE GEOPARITY: FAIL
+=== CMD 2026-12-09T06:38:40Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=JOINPARITY ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-m
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+FAIL no tool flies a validated build raw: _beta_check.js, _garagetaps_check.js, _muddeposit_check.js, _precise_check.js, _qscut_check.js, _tutorlock_check.js, _unify_check.js, large_hangar_shot.js, large_hangar_store_shot.js
+GATE JOINPARITY: 4 FAIL
+=== CMD 2026-12-09T06:40:20Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TOW ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-m
+FAIL CIRCUIT  archaeopteryx: released at 95 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 220 m out, glide ratio flown 1.2: ; landed on the runway, 1999 m in (1485 past the aim), 5.0 m off the centreline, sink 16.04 m/s, 326 m left (capsized)
+[spawn error] ETIMEDOUT after 1800000 ms
+=== CMD 2026-12-09T07:10:23Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DERIVED ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-m
+GATE DERIVED: 42 aeroplanes, the derived reads' own rows
+[spawn error] ETIMEDOUT after 1800000 ms
+
+# parsed table (ID STATUS | first failing line)
 GLIDE PASS
 SAILPLANE PASS
 SOAR PASS
