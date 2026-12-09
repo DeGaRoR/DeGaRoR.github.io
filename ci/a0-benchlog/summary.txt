@@ -5,3 +5,5 @@
   NO VERDICT COMMITHYGIENE (no GATE line in log)
 ## step 2/3: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=FLIGHTREC   [exit 0]
   GATE FLIGHTREC: PASS
+## step 3/3: git fetch origin master && git worktree add --detach ../wt-m c1ca54adb3c4e5b6a1e5008766d60733a4b5cc1a && cd ../wt-m/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=FLIGHTREC   [exit 0]
+  GATE FLIGHTREC: PASS
