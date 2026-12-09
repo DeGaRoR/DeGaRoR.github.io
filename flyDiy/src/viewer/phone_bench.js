@@ -42,12 +42,14 @@
 
   // the card, in the garage's look (editor.css's --ed-* tokens; the phone's 48 px targets)
   let card = null, line = null, body = null;
+  // the card: over the flight's top buttons (they sat on its title at z 200), under profile.js's turn-your-phone hint (z max,
+  // three lines at the top in portrait: the card starts under it); bug pill 9985, the card 9990
   function ui() {
     if (card) return;
     const st = D.createElement('style');
-    st.textContent = '#phBench{position:fixed;left:8px;right:8px;top:8px;z-index:200;padding:12px 14px;border-radius:12px;' +
+    st.textContent = '#phBench{position:fixed;left:8px;right:8px;top:calc(env(safe-area-inset-top, 0px) + 64px);z-index:9990;padding:12px 14px;border-radius:12px;' +
       'background:var(--ed-plate,#201d1a);color:var(--ed-ink,#efe8dc);border:1px solid var(--ed-border,rgba(255,248,236,.14));' +
-      'font:400 13px/1.4 "IBM Plex Sans",system-ui,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.45);max-height:calc(100dvh - 16px);overflow:auto}' +
+      'font:400 13px/1.4 "IBM Plex Sans",system-ui,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.45);max-height:calc(100dvh - 72px);overflow:auto}' +
       '#phBench b{font-weight:600}#phBench .k{font:600 9px/1 "IBM Plex Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.6}' +
       '#phBench table{border-collapse:collapse;margin:8px 0;width:100%;font:500 12px/1.3 "IBM Plex Mono",monospace}' +
       '#phBench td,#phBench th{padding:3px 4px;text-align:right}#phBench th{font-weight:600;opacity:.7}' +
