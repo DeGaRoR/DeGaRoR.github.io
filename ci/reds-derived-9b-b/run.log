@@ -100,3 +100,19 @@ GATE DERIVED: PASS
 SHARD 8/10: 4 of 42 heavy jobs
 ##### shard 8 exit 0
 ===== EXIT 0 2026-12-09T01:36:36Z
+===== CMD 5/5 2026-12-09T01:36:38Z: cd flyDiy && echo "##### shard 9/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=9/10; echo "##### shard 9 exit $?"
+##### shard 9/10
+  GATE DERIVED [shard 9/10]: 42 aeroplanes, the derived reads' own rows
+  == list:53 Ruckus Solo 103  (boot)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (146 s)
+  == list:17 ugly bi  (ok)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (59 s)
+  == list:58 PC-6 on Wiplines  (ok)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (96 s)
+  == list:110 Pipistrel Starter  (ok)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (26 s)
+  4 aeroplanes looked at: 4 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+GATE DERIVED: PASS
+SHARD 9/10: 4 of 42 heavy jobs
+##### shard 9 exit 0
+===== EXIT 0 2026-12-09T01:42:06Z

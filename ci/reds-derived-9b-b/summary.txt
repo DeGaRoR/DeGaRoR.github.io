@@ -22,3 +22,9 @@ SHARD 7/10: 4 of 42 heavy jobs
 GATE DERIVED: PASS
 SHARD 8/10: 4 of 42 heavy jobs
 ##### shard 8 exit 0
+===== CMD 5/5 2026-12-09T01:36:38Z: cd flyDiy && echo "##### shard 9/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=9/10; echo "##### shard 9 exit $?"
+##### shard 9/10
+  GATE DERIVED [shard 9/10]: 42 aeroplanes, the derived reads' own rows
+GATE DERIVED: PASS
+SHARD 9/10: 4 of 42 heavy jobs
+##### shard 9 exit 0

@@ -11,3 +11,4 @@ commands (each run from repo root via bash -c; split into batches per A0 23:16, 
   cd flyDiy && echo "##### shard 7/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=7/10; echo "##### shard 7 exit $?"
   cd flyDiy && echo "##### shard 8/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=8/10; echo "##### shard 8 exit $?"
   cd flyDiy && echo "##### shard 9/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=9/10; echo "##### shard 9 exit $?"
+end: 2026-12-09T01:42:06Z
