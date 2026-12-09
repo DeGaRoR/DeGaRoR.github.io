@@ -30,3 +30,149 @@ total            431.5 s
 wall             328.8 s  (jobs 2)
 
 BATTERY: PASS
+=== CMD exit=0 2026-12-09T22:37:31Z
+=== CMD 2026-12-09T22:37:31Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=FLEX,DMGDETERMINISM ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-recount-c1ca
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 30 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 60 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 90 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 120 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 150 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 180 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 210 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 240 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 270 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 300 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 330 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 360 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 390 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 420 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 450 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 480 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 510 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 540 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 570 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 601 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 631 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 661 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 691 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 721 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 751 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 781 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 811 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 841 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 871 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 901 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 931 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 961 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 991 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 1021 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 1051 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 1081 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 1111 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 1141 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 1171 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 1201 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 1231 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 1261 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 1291 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 1321 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 1351 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 1381 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 1411 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 1441 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 1471 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 1501 s
+[run_gates] 0/4 jobs done · running DMGDETERMINISM 1531 s
+=== DMGDETERMINISM ===
+1. the core is fresh; a stale core is refused
+  ok    tools/flight_core.js is the core src/core builds (body-sha256 377839c2a2a21400)
+  ok    a core whose header is not its sources' hash is refused (STALE CORE)
+2. the tiers (TurboFan, Maglev, --always-turbofan on every case; the interpreter, Sparkplug, --no-opt on the 30 m/s centrelines and the Jodel's flight)
+  ok    cub: the certificate under turbofan fc0bc350c872998085170970, ignition fc0bc350c872998085170970
+  ok    jodel: the certificate under turbofan 5d631ec069910e23677e5e86, ignition 5d631ec069910e23677e5e86
+  ok    metal: the certificate under turbofan f9f1967de9429adf8ae78551, ignition f9f1967de9429adf8ae78551
+  ok    cub/taxi/on: 0 broken, 0 J, one hash 01a9cb4758acf062 under 3 tier sets
+  ok    cub/noseover/on: 24 broken, 6222.4 J, one hash 89d80d17594e1788 under 3 tier sets
+  ok    cub/trunk0/on: 104 broken, 26535 J, one hash 5efbd7e4dbf72ad9 under 6 tier sets
+  ok    cub/trunk25/on: 54 broken, 13766.6 J, one hash 75e60fbc611b188b under 3 tier sets
+  ok    cub/trunk0/off: 0 broken, 0 J, one hash e00dd797df7e752e under 3 tier sets
+  ok    cub/flight/off: 0 broken, 0 J, one hash f223d3aeaf5aa2de under 3 tier sets
+  ok    jodel/taxi/on: 0 broken, 0 J, one hash 3016e9419fd969a7 under 3 tier sets
+  ok    jodel/noseover/on: 17 broken, 721.4 J, one hash d0ff4f2e71eaf0d8 under 3 tier sets
+  ok    jodel/trunk0/on: 137 broken, 12195.2 J, one hash 65b75bda27ee2c21 under 6 tier sets
+  ok    jodel/trunk25/on: 59 broken, 4518.4 J, one hash e6ffc7773017feac under 3 tier sets
+  ok    jodel/trunk0/off: 0 broken, 0 J, one hash 27e2b5ae60d69d62 under 3 tier sets
+  ok    jodel/flight/off: 0 broken, 0 J, one hash f1c77bb852ce4072 under 6 tier sets
+  ok    metal/taxi/on: 0 broken, 0 J, one hash 36b21a93bd707873 under 3 tier sets
+  ok    metal/noseover/on: 15 broken, 3559.9 J, one hash d8b91eaa9ab25f6d under 3 tier sets
+  ok    metal/trunk0/on: 117 broken, 39207.7 J, one hash fdd9da0101ecbda6 under 6 tier sets
+  ok    metal/trunk25/on: 35 broken, 19407.9 J, one hash b78581d9f0477133 under 3 tier sets
+  ok    metal/trunk0/off: 0 broken, 0 J, one hash 4835ec96dc73f596 under 3 tier sets
+  ok    metal/flight/off: 0 broken, 0 J, one hash d99126a6fc13fd01 under 3 tier sets
+4. the page (headless Chromium) against node; the page's Math untouched
+  ok    the sources: no `Math` binding in src/core (none) nor in the built page (none); CORE_MATH declared 1 x in the page, elsewhere in src/ nowhere
+  ok    the census: 607 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), none stray
+  ok    the parity script in node: the Jodel's centreline 65b75bda27ee2c21 = the library's 65b75bda27ee2c21
+  ok    THE PAGE'S Math UNTOUCHED after the core loads: `Math` is the page's own object (globalThis.Math too), Math.sin === the builtin true, Math.pow === the builtin true, 45 of 45 properties unchanged; CORE_MATH the core's own (frozen; its sin / pow not the builtins)
+  FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
+  FAIL  cub/noseover/on: Chromium 158.0.8127.88 3c047991db91fe28 (24 broken, 10812.8 J) - node 89d80d17594e1788 (24)
+  FAIL  cub/trunk0/on: Chromium 158.0.8127.88 b258e35b4c1e6110 (105 broken, 26867.6 J) - node 5efbd7e4dbf72ad9 (104)
+  FAIL  cub/trunk25/on: Chromium 158.0.8127.88 d2754e4c10722e16 (54 broken, 13775.6 J) - node 75e60fbc611b188b (54)
+  FAIL  cub/trunk0/off: Chromium 158.0.8127.88 2ac9efa5937c59ff (0 broken, 0.0 J) - node e00dd797df7e752e (0)
+  FAIL  cub/flight/off: Chromium 158.0.8127.88 e61cf1c42e6c975c (0 broken, 0.0 J) - node f223d3aeaf5aa2de (0)
+  FAIL  jodel/taxi/on: Chromium 158.0.8127.88 faac5b3badfd721b (0 broken, 0.0 J) - node 3016e9419fd969a7 (0)
+  FAIL  jodel/noseover/on: Chromium 158.0.8127.88 79dbb29b985922ff (17 broken, 721.6 J) - node d0ff4f2e71eaf0d8 (17)
+  FAIL  jodel/trunk0/on: Chromium 158.0.8127.88 1c77f7f078233732 (137 broken, 12196.7 J) - node 65b75bda27ee2c21 (137)
+  FAIL  jodel/trunk25/on: Chromium 158.0.8127.88 1e10a058a2dfc380 (59 broken, 4518.4 J) - node e6ffc7773017feac (59)
+  FAIL  jodel/trunk0/off: Chromium 158.0.8127.88 497b3ae25db834b9 (0 broken, 0.0 J) - node 27e2b5ae60d69d62 (0)
+  FAIL  jodel/flight/off: Chromium 158.0.8127.88 b892269e4d2e53e7 (0 broken, 0.0 J) - node f1c77bb852ce4072 (0)
+  FAIL  metal/taxi/on: Chromium 158.0.8127.88 4cc422ad053a9e17 (0 broken, 0.0 J) - node 36b21a93bd707873 (0)
+  FAIL  metal/noseover/on: Chromium 158.0.8127.88 fd449e0275ee2f6d (15 broken, 3531.2 J) - node d8b91eaa9ab25f6d (15)
+  FAIL  metal/trunk0/on: Chromium 158.0.8127.88 4efc4e4c61ecbbf8 (117 broken, 39093.1 J) - node fdd9da0101ecbda6 (117)
+  FAIL  metal/trunk25/on: Chromium 158.0.8127.88 4fb0af25cf692d8e (35 broken, 19407.9 J) - node b78581d9f0477133 (35)
+  FAIL  metal/trunk0/off: Chromium 158.0.8127.88 3ca814e627121175 (0 broken, 0.0 J) - node 4835ec96dc73f596 (0)
+  FAIL  metal/flight/off: Chromium 158.0.8127.88 c9e894d89500a7af (0 broken, 0.0 J) - node d99126a6fc13fd01 (0)
+  REPORT  the BUILTINS, Chromium 158.0.8127.88 against node 12.4.254.21-node.57 (200 000 arguments each): sin 3335, cos 3310, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 12807, exp 7875, log 5885, cbrt 16600, tanh 82 differ
+  FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ
+  ok    the core's fsin / fcos / fpow against node's Math.sin / cos / pow: 0 of 300000 arguments (+ the specials) differ
+  28/47 checks, 1545 s
+GATE DMGDETERMINISM: FAIL
+(exit code 1)
+[run_gates] 1/4 jobs done · running FLEX/0 16 s, FLEX/1 16 s
+[run_gates] 1/4 jobs done · running FLEX/0 46 s, FLEX/1 46 s
+[run_gates] 1/4 jobs done · running FLEX/0 76 s, FLEX/1 76 s
+[run_gates] 1/4 jobs done · running FLEX/0 106 s, FLEX/1 106 s
+[run_gates] 1/4 jobs done · running FLEX/0 137 s, FLEX/1 137 s
+[run_gates] 1/4 jobs done · running FLEX/0 167 s, FLEX/1 167 s
+[run_gates] 1/4 jobs done · running FLEX/0 197 s, FLEX/1 197 s
+[run_gates] 1/4 jobs done · running FLEX/0 227 s, FLEX/1 227 s
+[run_gates] 2/4 jobs done · running FLEX/0 257 s, FLEX/2 24 s
+[run_gates] 2/4 jobs done · running FLEX/0 287 s, FLEX/2 54 s
+[run_gates] 3/4 jobs done · running FLEX/2 84 s
+[run_gates] 3/4 jobs done · running FLEX/2 114 s
+[run_gates] 3/4 jobs done · running FLEX/2 144 s
+[run_gates] 3/4 jobs done · running FLEX/2 174 s
+[run_gates] 3/4 jobs done · running FLEX/2 204 s
+[run_gates] 3/4 jobs done · running FLEX/2 234 s
+[run_gates] 3/4 jobs done · running FLEX/2 264 s
+=== FLEX ===
+--- shard 0/3 (311.9 s) ---
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+--- shard 1/3 (233.0 s) ---
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+--- shard 2/3 (267.8 s) ---
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+
+──────── summary ────────
+DMGDETERMINISM FAIL  1545.1 s
+FLEX      PASS   311.9 s  [3 shards]
+total           1857.0 s
+wall            2045.8 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
