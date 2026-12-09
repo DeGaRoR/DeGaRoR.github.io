@@ -94,3 +94,42 @@ total            546.9 s
 wall             540.3 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
+remote: 
+remote: Create a pull request for 'claude/ci-results-piers-a-4' on GitHub by visiting:        
+remote:      https://github.com/DeGaRoR/DeGaRoR.github.io/pull/new/claude/ci-results-piers-a-4        
+remote: 
+=== CMD exit=0 2026-12-09T09:34:14Z
+=== CMD 2026-12-09T09:34:14Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=WATERRAMP,HITBOX,OBSTFRAME ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh piers-a-4
+[run_gates] 0/3 jobs done · running HITBOX 30 s, WATERRAMP 30 s
+[run_gates] 0/3 jobs done · running HITBOX 60 s, WATERRAMP 60 s
+=== WATERRAMP ===
+  ok   the amphibian taxis out of the water, up the slope, and stops braked on the platform, every wheel on the deck  (parked at u -8.9 at 21.4 s)
+  ok   upright all the way, nothing broken  (roll 1.6 deg)
+GATE WATERRAMP: PASS
+[run_gates] 2/3 jobs done · running HITBOX 90 s
+[run_gates] 2/3 jobs done · running HITBOX 120 s
+[run_gates] 2/3 jobs done · running HITBOX 150 s
+[run_gates] 2/3 jobs done · running HITBOX 180 s
+[run_gates] 2/3 jobs done · running HITBOX 210 s
+[run_gates] 2/3 jobs done · running HITBOX 240 s
+[run_gates] 2/3 jobs done · running HITBOX 270 s
+[run_gates] 2/3 jobs done · running HITBOX 300 s
+[run_gates] 2/3 jobs done · running HITBOX 330 s
+[run_gates] 2/3 jobs done · running HITBOX 360 s
+[run_gates] 2/3 jobs done · running HITBOX 390 s
+=== HITBOX ===
+  ok   Cub d: 1 cm into arch:cub's drawn wing - contact  (8 node-steps)
+89/89 checks
+GATE HITBOX: PASS
+=== OBSTFRAME ===
+houses 132 (unmatched 0), samples 3168, agreement 100.0 % (the opposite yaw would read 96.8 %)
+GATE OBSTFRAME: PASS
+
+──────── summary ────────
+WATERRAMP PASS    80.1 s
+HITBOX    PASS   392.7 s
+OBSTFRAME PASS     1.5 s
+total            474.3 s
+wall             392.7 s  (jobs 2)
+
+BATTERY: PASS
