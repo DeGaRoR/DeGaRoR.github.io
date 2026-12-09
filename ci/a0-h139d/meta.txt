@@ -1,0 +1,12 @@
+job: a0-h139d
+ref: 825aadf3961582678e538307df265ad59aa0395f
+sha: 825aadf3961582678e538307df265ad59aa0395f
+start: 2026-12-09T20:32:05Z
+nproc: 4
+node: v22.23.5
+build: 0 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  set -o pipefail; cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --jobs=2 --only=DMGDAMP,DMGFABRIC,DMGSCAR,TREECRASH,DMGCLUSTERS,DMGSETTLE,DMGWRECK 2>&1 | tee /workspace/wt/ci/a0-h139d/branch-1.log
+  set -o pipefail; cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGDETERMINISM,ENGTORQUE,DMGFPS,HULL,JOIN,WINCH 2>&1 | tee /workspace/wt/ci/a0-h139d/branch-2.log
+  set -o pipefail; git fetch origin master && git worktree add --detach ../wt-m139 5802d55cc067691ab543b9521081d228eaad715d && cd ../wt-m139/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGDAMP,DMGFABRIC,DMGSCAR,TREECRASH,DMGCLUSTERS 2>&1 | tee /workspace/wt/ci/a0-h139d/master-5802d55cc-1.log
+  set -o pipefail; cd ../wt-m139/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGSETTLE,DMGWRECK,DMGDETERMINISM,ENGTORQUE 2>&1 | tee /workspace/wt/ci/a0-h139d/master-5802d55cc-2.log

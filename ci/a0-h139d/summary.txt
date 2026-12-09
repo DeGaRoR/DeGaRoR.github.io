@@ -1,0 +1,59 @@
+DMGCLUSTERS FAIL  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:1
+    FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+    FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.70 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+    FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.910 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+    GATE DMGCLUSTERS: FAIL
+DMGDAMP PASS
+DMGFABRIC FAIL  FAIL  metal t25: damage OFF - the base's bits (b69605a3d5ca), no tie store
+    FAIL  metal t25: damage OFF - the base's bits (b69605a3d5ca), no tie store
+    FAIL  metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (c33d896d4831)
+    FAIL  metal t0: damage OFF - the base's bits (8e7729f0e91b), no tie store
+    FAIL  metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (a0a828aeef22)
+    GATE DMGFABRIC: FAIL
+DMGSCAR FAIL  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+    GATE DMGSCAR (505 s, 3 builds, the certificate stamped)
+    FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+    FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+    FAIL  4L the live trail: strokes on the page from 1.26666666666658 s, the seal at 1.3833333333331717 s (the first contact 1.3333333333332038 s); 216 strokes, at most 5 a frame (cap 64), every one queued for the page
+    FAIL  2J 30 m/s into a trunk, 2.5 m out: 13 skipping run(s) the reader saw (6, 6, 3, 4, 3, 5, 5, 5, 5, 3, 6, 7, 6 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it - node 64 (3 touchdowns): 77 % in one gouge, 0 craters on it
+    GATE DMGSCAR: FAIL (4 of 109)
+DMGSETTLE FAIL  FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+    FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+    FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.3 cm; within +2 / -25)
+    GATE DMGSETTLE: FAIL
+DMGWRECK PASS
+TREECRASH FAIL  FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 1.07 (wing, compressi
+    FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 1.07 (wing, compression)
+    FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.5); pieces median 2 -> 4 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13636.099999999999 (pooled p10-p90 spread 849.7)
+    FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.029, work MOVED p 0.000, mountOff p 0.653, cowlOff p 0.653 - broken median 111.5 -> 143 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70805.5 (pooled p10-p90 spread 56179.4)
+    GATE TREECRASH: FAIL
+== branch-1.log
+DMGCLUSTERS FAIL  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:1
+    FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+    FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.70 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+    FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.910 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+    GATE DMGCLUSTERS: FAIL
+DMGDAMP PASS
+DMGFABRIC FAIL  FAIL  metal t25: damage OFF - the base's bits (b69605a3d5ca), no tie store
+    FAIL  metal t25: damage OFF - the base's bits (b69605a3d5ca), no tie store
+    FAIL  metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (c33d896d4831)
+    FAIL  metal t0: damage OFF - the base's bits (8e7729f0e91b), no tie store
+    FAIL  metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (a0a828aeef22)
+    GATE DMGFABRIC: FAIL
+DMGSCAR FAIL  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+    GATE DMGSCAR (505 s, 3 builds, the certificate stamped)
+    FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+    FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+    FAIL  4L the live trail: strokes on the page from 1.26666666666658 s, the seal at 1.3833333333331717 s (the first contact 1.3333333333332038 s); 216 strokes, at most 5 a frame (cap 64), every one queued for the page
+    FAIL  2J 30 m/s into a trunk, 2.5 m out: 13 skipping run(s) the reader saw (6, 6, 3, 4, 3, 5, 5, 5, 5, 3, 6, 7, 6 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it - node 64 (3 touchdowns): 77 % in one gouge, 0 craters on it
+    GATE DMGSCAR: FAIL (4 of 109)
+DMGSETTLE FAIL  FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+    FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+    FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.3 cm; within +2 / -25)
+    GATE DMGSETTLE: FAIL
+DMGWRECK PASS
+TREECRASH FAIL  FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 1.07 (wing, compressi
+    FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 1.07 (wing, compression)
+    FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.5); pieces median 2 -> 4 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13636.099999999999 (pooled p10-p90 spread 849.7)
+    FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.029, work MOVED p 0.000, mountOff p 0.653, cowlOff p 0.653 - broken median 111.5 -> 143 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70805.5 (pooled p10-p90 spread 56179.4)
+    GATE TREECRASH: FAIL
