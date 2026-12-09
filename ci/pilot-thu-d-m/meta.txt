@@ -1,0 +1,8 @@
+job pilot-thu-d-m
+ref 4126e872641cbc9291d87f4f7d447960c62b019f -> 4126e872641cbc9291d87f4f7d447960c62b019f
+start 2026-12-09T18:52:54Z
+nproc 4
+build 1
+cwd /workspace/wt-job-pilot-thu-d-m
+cmd:
+node --max-old-space-size=4096 flyDiy/tools/_destto_check.js --show --only ltd:floats,ltd:twinFloats ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh pilot-thu-d-m
