@@ -329,6 +329,10 @@ const GATES = [
   // few tier, no rain streaks, the spray halved), its render scale the preset's until the S20 times a step; the switches
   // (?studioglass ?fx ?pscale) and the desktop untouched. Three pages in node
   { id: 'PHONEFX', file: '_phonefx_check.js', tier: 'core', wall: 360 },
+  // PHONEBENCH (GARAGE-PHONE-2, A0 8 Dec): the one-tap phone bench (src/viewer/phone_bench.js, ?phonebench=1|quick) in a
+  // vm page: nothing without the flag; the stats; a run waits for the flight, flies 1 / .75 / .5 / 1 with the cap and the
+  // auto scale off, then puts the player's scale, auto and cap back - also after a thrown phase; the card's Share/Save/Close
+  { id: 'PHONEBENCH', file: '_phonebench_check.js', tier: 'core', wall: 30 },
   // MOBILE-LOOP 3 (WS-086 + WS-096): the phone's one-page trip (?phtrip=1) - the garage page on the test field, two Tests
   // and two ways back in the page, nothing reloaded; the default (reload) trip unchanged
   { id: 'PHONETRIP', file: '_phonetrip_check.js', tier: 'core', wall: 900 },
