@@ -1,15 +1,12 @@
-# WORKER-1 status, 2026-12-09T12:50:50Z
+# WORKER-1 status, 2026-12-09T12:51:14Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- allowables-2-base since 12:35:48Z
-- last progress: [run_gates] 4/6 jobs done · running LOAD 516 s, WEIGHT 12 s
-- gate lines so far: 6
+- pilot-taxi2-a since 12:51:08Z
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
-- pilot-taxi2-a  ref=3ba6ae022d00c4fb009bbe83ef1149bd1d1da3d8 build
 - pilot-flare-a  ref=ce45bdc72483e9441dcf8567a0f19bdfe18b5500
 - a0-h124t  ref=75166a81a8b417594890cbcaa29f9748f5477539
 - a0-h126n  ref=4cd22149053580e494a7efe2282d942918643980 build
