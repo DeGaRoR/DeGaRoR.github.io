@@ -68,3 +68,16 @@ wall              15.7 s  (jobs 2)
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-09T01:45:02Z
+===== CMD 3/4 2026-12-09T01:45:04Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=BUILT
+=== BUILT ===
+  the working tree's outputs = the fresh build (7 files)
+  HEAD 4082cdf764's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+BUILT     PASS     2.0 s
+total              2.0 s
+wall               2.0 s  (jobs 2)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-09T01:45:06Z
