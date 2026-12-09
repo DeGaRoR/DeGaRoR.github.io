@@ -279,3 +279,188 @@ wall            3600.1 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 ===== EXIT 1 2026-12-09T05:16:07Z
+===== CMD 2/10 2026-12-09T05:16:11Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=ALTIPORT,SLOPE,LEAVES,PROFILE,DESTTO
+[run_gates] 0/10 jobs done · running PROFILE 30 s
+[run_gates] 0/10 jobs done · running PROFILE 60 s
+[run_gates] 0/10 jobs done · running PROFILE 90 s
+[run_gates] 0/10 jobs done · running PROFILE 120 s
+[run_gates] 0/10 jobs done · running PROFILE 150 s
+[run_gates] 0/10 jobs done · running PROFILE 180 s
+[run_gates] 0/10 jobs done · running PROFILE 210 s
+[run_gates] 0/10 jobs done · running PROFILE 240 s
+[run_gates] 0/10 jobs done · running PROFILE 270 s
+[run_gates] 0/10 jobs done · running PROFILE 300 s
+[run_gates] 0/10 jobs done · running PROFILE 330 s
+[run_gates] 0/10 jobs done · running PROFILE 360 s
+[run_gates] 0/10 jobs done · running PROFILE 390 s
+[run_gates] 0/10 jobs done · running PROFILE 420 s
+[run_gates] 0/10 jobs done · running PROFILE 450 s
+[run_gates] 0/10 jobs done · running PROFILE 480 s
+[run_gates] 0/10 jobs done · running PROFILE 510 s
+[run_gates] 0/10 jobs done · running PROFILE 541 s
+[run_gates] 0/10 jobs done · running PROFILE 571 s
+[run_gates] 0/10 jobs done · running PROFILE 601 s
+[run_gates] 0/10 jobs done · running PROFILE 631 s
+[run_gates] 1/10 jobs done · running DESTTO/0 22 s, DESTTO/1 22 s
+[run_gates] 1/10 jobs done · running DESTTO/0 52 s, DESTTO/1 52 s
+[run_gates] 1/10 jobs done · running DESTTO/0 82 s, DESTTO/1 82 s
+[run_gates] 1/10 jobs done · running DESTTO/0 112 s, DESTTO/1 112 s
+[run_gates] 1/10 jobs done · running DESTTO/0 142 s, DESTTO/1 142 s
+[run_gates] 1/10 jobs done · running DESTTO/0 172 s, DESTTO/1 172 s
+[run_gates] 1/10 jobs done · running DESTTO/0 202 s, DESTTO/1 202 s
+[run_gates] 1/10 jobs done · running DESTTO/0 232 s, DESTTO/1 232 s
+[run_gates] 1/10 jobs done · running DESTTO/0 262 s, DESTTO/1 262 s
+[run_gates] 1/10 jobs done · running DESTTO/0 292 s, DESTTO/1 292 s
+[run_gates] 1/10 jobs done · running DESTTO/0 322 s, DESTTO/1 322 s
+[run_gates] 1/10 jobs done · running DESTTO/0 352 s, DESTTO/1 352 s
+[run_gates] 1/10 jobs done · running DESTTO/0 382 s, DESTTO/1 382 s
+[run_gates] 1/10 jobs done · running DESTTO/0 413 s, DESTTO/1 413 s
+[run_gates] 1/10 jobs done · running DESTTO/0 443 s, DESTTO/1 443 s
+[run_gates] 1/10 jobs done · running DESTTO/0 473 s, DESTTO/1 473 s
+[run_gates] 1/10 jobs done · running DESTTO/0 503 s, DESTTO/1 503 s
+[run_gates] 1/10 jobs done · running DESTTO/0 533 s, DESTTO/1 533 s
+[run_gates] 1/10 jobs done · running DESTTO/0 563 s, DESTTO/1 563 s
+[run_gates] 1/10 jobs done · running DESTTO/0 593 s, DESTTO/1 593 s
+[run_gates] 1/10 jobs done · running DESTTO/0 623 s, DESTTO/1 623 s
+[run_gates] 2/10 jobs done · running DESTTO/1 653 s, DESTTO/2 24 s
+[run_gates] 2/10 jobs done · running DESTTO/1 683 s, DESTTO/2 54 s
+[run_gates] 2/10 jobs done · running DESTTO/1 713 s, DESTTO/2 84 s
+[run_gates] 2/10 jobs done · running DESTTO/1 743 s, DESTTO/2 114 s
+[run_gates] 2/10 jobs done · running DESTTO/1 773 s, DESTTO/2 144 s
+[run_gates] 2/10 jobs done · running DESTTO/1 803 s, DESTTO/2 174 s
+[run_gates] 2/10 jobs done · running DESTTO/1 833 s, DESTTO/2 204 s
+[run_gates] 2/10 jobs done · running DESTTO/1 863 s, DESTTO/2 234 s
+[run_gates] 2/10 jobs done · running DESTTO/1 893 s, DESTTO/2 265 s
+[run_gates] 2/10 jobs done · running DESTTO/1 923 s, DESTTO/2 295 s
+[run_gates] 2/10 jobs done · running DESTTO/1 953 s, DESTTO/2 325 s
+[run_gates] 2/10 jobs done · running DESTTO/1 983 s, DESTTO/2 355 s
+[run_gates] 2/10 jobs done · running DESTTO/1 1013 s, DESTTO/2 385 s
+[run_gates] 2/10 jobs done · running DESTTO/1 1043 s, DESTTO/2 415 s
+[run_gates] 2/10 jobs done · running DESTTO/1 1073 s, DESTTO/2 445 s
+[run_gates] 2/10 jobs done · running DESTTO/1 1103 s, DESTTO/2 475 s
+[run_gates] 2/10 jobs done · running DESTTO/1 1133 s, DESTTO/2 505 s
+[run_gates] 2/10 jobs done · running DESTTO/1 1163 s, DESTTO/2 535 s
+[run_gates] 2/10 jobs done · running DESTTO/1 1193 s, DESTTO/2 565 s
+[run_gates] 2/10 jobs done · running DESTTO/1 1223 s, DESTTO/2 595 s
+[run_gates] 2/10 jobs done · running DESTTO/1 1253 s, DESTTO/2 625 s
+[run_gates] 2/10 jobs done · running DESTTO/1 1283 s, DESTTO/2 655 s
+[run_gates] 2/10 jobs done · running DESTTO/1 1313 s, DESTTO/2 685 s
+[run_gates] 2/10 jobs done · running DESTTO/1 1343 s, DESTTO/2 715 s
+[run_gates] 2/10 jobs done · running DESTTO/1 1373 s, DESTTO/2 745 s
+[run_gates] 2/10 jobs done · running DESTTO/1 1403 s, DESTTO/2 775 s
+[run_gates] 3/10 jobs done · running DESTTO/2 805 s, ALTIPORT/0 15 s
+[run_gates] 3/10 jobs done · running DESTTO/2 835 s, ALTIPORT/0 45 s
+[run_gates] 3/10 jobs done · running DESTTO/2 865 s, ALTIPORT/0 75 s
+[run_gates] 3/10 jobs done · running DESTTO/2 895 s, ALTIPORT/0 105 s
+[run_gates] 3/10 jobs done · running DESTTO/2 925 s, ALTIPORT/0 135 s
+[run_gates] 3/10 jobs done · running DESTTO/2 955 s, ALTIPORT/0 165 s
+[run_gates] 3/10 jobs done · running DESTTO/2 985 s, ALTIPORT/0 195 s
+[run_gates] 3/10 jobs done · running DESTTO/2 1015 s, ALTIPORT/0 225 s
+[run_gates] 3/10 jobs done · running DESTTO/2 1045 s, ALTIPORT/0 255 s
+[run_gates] 3/10 jobs done · running DESTTO/2 1075 s, ALTIPORT/0 285 s
+[run_gates] 4/10 jobs done · running ALTIPORT/0 315 s, ALTIPORT/1 20 s
+[run_gates] 5/10 jobs done · running ALTIPORT/1 50 s, ALTIPORT/2 5 s
+[run_gates] 5/10 jobs done · running ALTIPORT/1 80 s, ALTIPORT/2 35 s
+[run_gates] 5/10 jobs done · running ALTIPORT/1 110 s, ALTIPORT/2 65 s
+[run_gates] 5/10 jobs done · running ALTIPORT/1 140 s, ALTIPORT/2 95 s
+[run_gates] 5/10 jobs done · running ALTIPORT/1 170 s, ALTIPORT/2 125 s
+[run_gates] 5/10 jobs done · running ALTIPORT/1 200 s, ALTIPORT/2 155 s
+[run_gates] 5/10 jobs done · running ALTIPORT/1 230 s, ALTIPORT/2 185 s
+[run_gates] 5/10 jobs done · running ALTIPORT/1 260 s, ALTIPORT/2 215 s
+[run_gates] 5/10 jobs done · running ALTIPORT/1 290 s, ALTIPORT/2 245 s
+[run_gates] 5/10 jobs done · running ALTIPORT/1 320 s, ALTIPORT/2 275 s
+[run_gates] 6/10 jobs done · running ALTIPORT/2 305 s, ALTIPORT/3 12 s
+[run_gates] 6/10 jobs done · running ALTIPORT/2 335 s, ALTIPORT/3 42 s
+[run_gates] 6/10 jobs done · running ALTIPORT/2 365 s, ALTIPORT/3 72 s
+[run_gates] 6/10 jobs done · running ALTIPORT/2 395 s, ALTIPORT/3 103 s
+[run_gates] 6/10 jobs done · running ALTIPORT/2 425 s, ALTIPORT/3 133 s
+[run_gates] 6/10 jobs done · running ALTIPORT/2 455 s, ALTIPORT/3 163 s
+[run_gates] 6/10 jobs done · running ALTIPORT/2 485 s, ALTIPORT/3 193 s
+[run_gates] 6/10 jobs done · running ALTIPORT/2 515 s, ALTIPORT/3 223 s
+[run_gates] 8/10 jobs done · running ALTIPORT/3 253 s, SLOPE 18 s
+[run_gates] 8/10 jobs done · running ALTIPORT/3 283 s, SLOPE 48 s
+[run_gates] 9/10 jobs done · running ALTIPORT/3 313 s
+[run_gates] 9/10 jobs done · running ALTIPORT/3 343 s
+[run_gates] 9/10 jobs done · running ALTIPORT/3 373 s
+[run_gates] 9/10 jobs done · running ALTIPORT/3 403 s
+[run_gates] 9/10 jobs done · running ALTIPORT/3 433 s
+=== ALTIPORT ===
+--- shard 0/4 (339.9 s) ---
+the user's Cub: ok   HOME > tw_ski          741 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 109.1 m | final 1397.5 m / 729.9 m, clear 10.6 m (ground) | td sink 0.41 m/s, 13.2 m/s, run 38 m, off -0.3 m | fuel 26.7 L (340 s)
+  FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+  FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 950 m, over the strip's 709 m)  (FINAL at 828.8 m MSL, 1397.5 m out (120 m over the strip's highest ground; the circuit 305 m))
+  ([shard 0/4])
+GATE ALTIPORT: FAIL (2)
+[stderr]
+SHARD 0/4: 1 of 4 heavy jobs
+(exit code 1)
+--- shard 1/4 (337.7 s) ---
+doctored: ok   HOME > tw_ski          737 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 109.1 m | final 1397.6 m / 660.5 m, clear 10.8 m (ground) | td sink 0.42 m/s, 13.3 m/s, run 38 m, off -0.3 m | fuel 26.6 L (337 s)
+  FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 759.5 m MSL (the strip 690..709 m); no flare-guard said | )
+  ([shard 1/4])
+GATE ALTIPORT: FAIL (1)
+[stderr]
+SHARD 1/4: 1 of 4 heavy jobs
+(exit code 1)
+--- shard 2/4 (516.3 s) ---
+the metal Cessna: FAIL HOME > tw_ski          692 s | dep: turned 294.4 deg (U-turn), roll 109.8 m in, lift-off 169.2 m | final 1676.3 m / 828.6 m, clear 15.3 m (ground) | td - | fuel 20.1 L | warnings lineup-timeout at 284.9 s | FAULTS off-strip (the landing roll left tw_ski's box); ground-loop (the nose 31.5 deg off the landing roll on tw_ski at 36.5 m/s); crash (the damage ended the flight: broke up: the fuselage parted (TPB off the core)); yield (1911 member(s) yielded (first: {"beam":445,"cls":"fus","t":692.1233332957206})); break (15 member(s) broke); prop-strike (the propeller struck (ground, t 689.4)); dent (the airframe dented); obstacle (a node inside an obstacle on 11 steps (max 14 nodes)) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>DEPART>TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>FLARE>ROLLOUT (516 s)
+    verdicts lineup-timeout: could not line up in 60 s — stopping to replan | replan: not lined up with a run ahead (1975 m, 6.3 m off) — planning the departure again | rotate-pull: the nose will not come up at 27.5 m/s on the stop - full back stick | strip-short: 280 m of strip for a 249 m landing run — landing short-field, no margin | slope-power: the elevator cannot hold the nose on the slope - power on to regain it | vref-raised: the elevator cannot hold 26.6 m/s at this power — flying the approach faster | slip: high on energy on the short final (+15.4 m at idle) — slipping it down | committed-unstable: unstabilised (18 m off the centreline) but committed - landing it
+  FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":887.7,"fuel":25})
+  FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":1911,"breaks":15,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; ground-loop: the nose 31.5 deg off the landing roll on tw_ski at 36.5 m/s; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1911 member(s) yielded (first: {"beam":445,"cls":"fus","t":692.1233332957206}); break: 15 member(s) broke; prop-strike: the propeller struck (ground, t 689.4); dent: the airframe dented; obstacle: a node inside an obstacle on 11 steps (max 14 nodes))
+  KNOWN 4 the metal Cessna HOME > tw_ski: tried, landed committed - off-strip: the landing roll left tw_ski's box; ground-loop: the nose 31.5 deg off the landing roll on tw_ski at 36.5 m/s; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1911 member(s) yielded (first: {"beam":445,"cls":"fus","t":692.1233332957206}); break: 15 member(s) broke; prop-strike: the propeller struck (ground, t 689.4); dent: the airframe dented; obstacle: a node inside an obstacle on 11 steps (max 14 nodes) (td {}); the final begun at 855.5 m MSL - row 2's finding (the final begun low at tw_ski) - ROLL-OUT TRACKING + the vref-raised elevator, owed
+  ([shard 2/4])
+GATE ALTIPORT: FAIL (2)
+[stderr]
+SHARD 2/4: 1 of 4 heavy jobs
+(exit code 1)
+--- shard 3/4 (435.4 s) ---
+5 the Cub + 1 passenger (resort.01) (+80 kg flown, the law at +80): brake release 6 m below the top end, 2.5 m up after 179.9 m; the law 209 m (flat 246 m): measured ratio 0.730 vs altiK 0.85
+  5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200): brake release 18 m below the top end, 2.5 m up after - m; the law 493 m (flat 580 m): measured ratio - vs altiK 0.85
+  FAIL 5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200)a: the flown downhill run no longer than the contract law's  (never 2.5 m up)
+  FAIL 5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200)b: the run fits the 280 m strip from its top end with 10 m to spare (the pilot lines up 18 m below the top: Pilot's)  (-)
+  ([shard 3/4])
+GATE ALTIPORT: FAIL (2)
+[stderr]
+SHARD 3/4: 1 of 4 heavy jobs
+(exit code 1)
+=== SLOPE ===
+  ok   5 parked across ~9 %, no brake: it settles - 0.91 cm in 6-10 s
+8 checks, 0 failed
+GATE SLOPE: PASS
+=== LEAVES ===
+GATE LEAVES: PASS
+=== PROFILE ===
+  PASS  3 on final the lowest node >= 10 m over every tree top within 15 m of the track - 67.2 m (611 m before the threshold); the approach {"technique":"short","gs":0.105,"reqGs":0.122,"aimIn":10,"displaced":null}
+(638 s)
+GATE PROFILE: PASS
+=== DESTTO ===
+--- shard 0/3 (628.5 s) ---
+  air:metal: ok (232 s) [shard 0/3]
+DESTTO: 0 failure(s), 628 s [shard 0/3]
+GATE DESTTO: PASS
+--- shard 1/3 (1418.9 s) ---
+ltd:metal: ok (854 s) [shard 1/3]
+  ltd:jodel: ok (410 s) [shard 1/3]
+  store:cub: 1 failed (155 s) [shard 1/3]
+  FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+DESTTO: 1 failure(s), 1419 s [shard 1/3]
+GATE DESTTO: FAIL
+[stderr]
+SHARD 1/3: 3 of 8 heavy jobs
+(exit code 1)
+--- shard 2/3 (1085.4 s) ---
+  ltd:twinFloats: ok (493 s) [shard 2/3]
+DESTTO: 0 failure(s), 1085 s [shard 2/3]
+GATE DESTTO: PASS
+
+──────── summary ────────
+ALTIPORT  FAIL   516.3 s  [4 shards]
+SLOPE     PASS    74.3 s
+LEAVES    PASS    11.2 s
+PROFILE   PASS   638.5 s
+DESTTO    FAIL  1418.9 s  [3 shards]
+total           2659.2 s
+wall            3125.5 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-09T06:08:17Z
