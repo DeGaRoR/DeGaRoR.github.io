@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-09T08:50:18Z
+# WORKER-1 status, 2026-12-09T09:10:20Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - chinook-preset-ws109 since 08:48:24Z
-- last progress: [run_gates] 0/4 jobs done · running WS109/0 90 s, WS109/1 90 s
+- last progress: [run_gates] 2/4 jobs done · running WS109/2 771 s, WS109/3 103 s
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
