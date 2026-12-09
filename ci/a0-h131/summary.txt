@@ -12,6 +12,6 @@
   NO VERDICT POSEHIDDEN (still running)
   NO VERDICT ROOMMERGE (still running)
   NO VERDICT SHEDSHADOW (still running)
-  NO VERDICT CLOUDSOFT (still running)
-  NO VERDICT UISMOKE (still running)
   GATE CLOUD: PASS
+  GATE CLOUDSOFT: PASS
+  GATE UISMOKE: PASS
