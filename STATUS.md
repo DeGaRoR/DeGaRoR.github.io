@@ -1,12 +1,15 @@
-# WORKER-1 status, 2026-12-09T03:42:07Z
+# WORKER-1 status, 2026-12-09T04:02:00Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - archaeo-a-m since 03:42:00Z
+- last progress: [run_gates] 0/1 jobs done · running TOW 1081 s
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
+- pilot-taxi-b2  ref=cff2f82e3 build
 - tutreg-1b  ref=aba4b3a7f55a31a4d2fdfc1a3565efd966dcc899
 - reds-engcfg-probe2  ref=370f872be
 - chinook-preset-ws109  ref=d627cfa41
