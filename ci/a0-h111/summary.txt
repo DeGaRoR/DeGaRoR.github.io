@@ -18,8 +18,11 @@
     FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
   GATE ENGCONFIG: FAIL
 ## step 2/2: git fetch origin master && git worktree add --detach ../wt-m 267dcba171b37f9de91fc494c0cc403d34925a06 && cd ../wt-m/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=CLOUDGHOST,ENGCONFIG,GEOPARITY,DMGINST,DMGWRECK   [exit running]
-  NO VERDICT CLOUDGHOST (still running)
   NO VERDICT ENGCONFIG (still running)
   NO VERDICT GEOPARITY (still running)
-  NO VERDICT DMGINST (still running)
   NO VERDICT DMGWRECK (still running)
+    FAIL drizzle: with the fix the lag beside the silhouettes is 4.894 px (<= 1; turn 4.894 - hold 0)
+  GATE CLOUDGHOST: FAIL (22/23)
+    FAIL  every k x 5 in flight (past the integrator's limit): tripped at frame 1 as 'speed' (node 65 at 494.33 m/s off the CG), every number finite, stats().bad; it never went NaN in 600 frames - the old watchdog would have flown it on (at rest the fastest node read 0.16 m/s)
+    FAIL  the worker host's diverged() (its snapshot's F_DIVERGED, the page's sw.diverged): false, then true on the blown lattice with p still finite
+  GATE DMGINST: FAIL

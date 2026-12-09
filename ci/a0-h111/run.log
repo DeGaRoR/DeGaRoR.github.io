@@ -170,4 +170,124 @@ BATTERY: FAIL — never deliver red.
 From https://github.com/DeGaRoR/DeGaRoR.github.io
  * branch                master     -> FETCH_HEAD
 Preparing worktree (detached HEAD 267dcba17)
-Updating files:   0% (151/21419)Updating files:   1% (215/21419)Updating files:   2% (429/21419)Updating files:   2% (491/21419)Updating files:   3% (643/21419)Updating files:   4% (857/21419)Updating files:   5% (1071/21419)Updating files:   6% (1286/21419)Updating files:   7% (1500/21419)Updating files:   8% (1714/21419)Updating files:   9% (1928/21419)Updating files:  10% (2142/21419)Updating files:  11% (2357/21419)Updating files:  12% (2571/21419)Updating files:  12% (2574/21419)Updating files:  13% (2785/21419)Updating files:  14% (2999/21419)Updating files:  14% (3088/21419)Updating files:  15% (3213/21419)Updating files:  16% (3428/21419)Updating files:  16% (3558/21419)Updating files:  17% (3642/21419)Updating files:  18% (3856/21419)Updating files:  19% (4070/21419)Updating files:  20% (4284/21419)Updating files:  21% (4498/21419)Updating files:  21% (4548/21419)Updating files:  22% (4713/21419)Updating files:  23% (4927/21419)Updating files:  24% (5141/21419)Updating files:  25% (5355/21419)Updating files:  26% (5569/21419)Updating files:  27% (5784/21419)Updating files:  28% (5998/21419)Updating files:  29% (6212/21419)Updating files:  29% (6424/21419)Updating files:  30% (6426/21419)Updating files:  31% (6640/21419)Updating files:  32% (6855/21419)Updating files:  33% (7069/21419)Updating files:  34% (7283/21419)Updating files:  35% (7497/21419)Updating files:  36% (7711/21419)Updating files:  37% (7926/21419)Updating files:  37% (8059/21419)Updating files:  38% (8140/21419)Updating files:  39% (8354/21419)Updating files:  40% (8568/21419)Updating files:  41% (8782/21419)Updating files:  42% (8996/21419)Updating files:  43% (9211/21419)Updating files:  44% (9425/21419)Updating files:  45% (9639/21419)Updating files:  46% (9853/21419)Updating files:  47% (10067/21419)Updating files:  48% (10282/21419)Updating files:  49% (10496/21419)Updating files:  49% (10534/21419)Updating files:  50% (10710/21419)Updating files:  51% (10924/21419)Updating files:  52% (11138/21419)Updating files:  53% (11353/21419)Updating files:  54% (11567/21419)Updating files:  55% (11781/21419)Updating files:  56% (11995/21419)Updating files:  57% (12209/21419)Updating files:  58% (12424/21419)Updating files:  58% (12493/21419)Updating files:  59% (12638/21419)Updating files:  60% (12852/21419)Updating files:  61% (13066/21419)Updating files:  62% (13280/21419)Updating files:  63% (13494/21419)Updating files:  64% (13709/21419)Updating files:  65% (13923/21419)Updating files:  65% (13939/21419)Updating files:  66% (14137/21419)Updating files:  67% (14351/21419)Updating files:  68% (14565/21419)Updating files:  69% (14780/21419)Updating files:  70% (14994/21419)Updating files:  71% (15208/21419)Updating files:  72% (15422/21419)Updating files:  73% (15636/21419)Updating files:  74% (15851/21419)Updating files:  75% (16065/21419)Updating files:  76% (16279/21419)Updating files:  76% (16348/21419)Updating files:  77% (16493/21419)Updating files:  78% (16707/21419)Updating files:  79% (16922/21419)Updating files:  80% (17136/21419)Updating files:  80% (17338/21419)Updating files:  81% (17350/21419)Updating files:  82% (17564/21419)Updating files:  83% (17778/21419)Updating files:  84% (17992/21419)Updating files:  85% (18207/21419)Updating files:  86% (18421/21419)Updating files:  87% (18635/21419)Updating files:  87% (18761/21419)Updating files:  88% (18849/21419)
+Updating files:   0% (151/21419)Updating files:   1% (215/21419)Updating files:   2% (429/21419)Updating files:   2% (491/21419)Updating files:   3% (643/21419)Updating files:   4% (857/21419)Updating files:   5% (1071/21419)Updating files:   6% (1286/21419)Updating files:   7% (1500/21419)Updating files:   8% (1714/21419)Updating files:   9% (1928/21419)Updating files:  10% (2142/21419)Updating files:  11% (2357/21419)Updating files:  12% (2571/21419)Updating files:  12% (2574/21419)Updating files:  13% (2785/21419)Updating files:  14% (2999/21419)Updating files:  14% (3088/21419)Updating files:  15% (3213/21419)Updating files:  16% (3428/21419)Updating files:  16% (3558/21419)Updating files:  17% (3642/21419)Updating files:  18% (3856/21419)Updating files:  19% (4070/21419)Updating files:  20% (4284/21419)Updating files:  21% (4498/21419)Updating files:  21% (4548/21419)Updating files:  22% (4713/21419)Updating files:  23% (4927/21419)Updating files:  24% (5141/21419)Updating files:  25% (5355/21419)Updating files:  26% (5569/21419)Updating files:  27% (5784/21419)Updating files:  28% (5998/21419)Updating files:  29% (6212/21419)Updating files:  29% (6424/21419)Updating files:  30% (6426/21419)Updating files:  31% (6640/21419)Updating files:  32% (6855/21419)Updating files:  33% (7069/21419)Updating files:  34% (7283/21419)Updating files:  35% (7497/21419)Updating files:  36% (7711/21419)Updating files:  37% (7926/21419)Updating files:  37% (8059/21419)Updating files:  38% (8140/21419)Updating files:  39% (8354/21419)Updating files:  40% (8568/21419)Updating files:  41% (8782/21419)Updating files:  42% (8996/21419)Updating files:  43% (9211/21419)Updating files:  44% (9425/21419)Updating files:  45% (9639/21419)Updating files:  46% (9853/21419)Updating files:  47% (10067/21419)Updating files:  48% (10282/21419)Updating files:  49% (10496/21419)Updating files:  49% (10534/21419)Updating files:  50% (10710/21419)Updating files:  51% (10924/21419)Updating files:  52% (11138/21419)Updating files:  53% (11353/21419)Updating files:  54% (11567/21419)Updating files:  55% (11781/21419)Updating files:  56% (11995/21419)Updating files:  57% (12209/21419)Updating files:  58% (12424/21419)Updating files:  58% (12493/21419)Updating files:  59% (12638/21419)Updating files:  60% (12852/21419)Updating files:  61% (13066/21419)Updating files:  62% (13280/21419)Updating files:  63% (13494/21419)Updating files:  64% (13709/21419)Updating files:  65% (13923/21419)Updating files:  65% (13939/21419)Updating files:  66% (14137/21419)Updating files:  67% (14351/21419)Updating files:  68% (14565/21419)Updating files:  69% (14780/21419)Updating files:  70% (14994/21419)Updating files:  71% (15208/21419)Updating files:  72% (15422/21419)Updating files:  73% (15636/21419)Updating files:  74% (15851/21419)Updating files:  75% (16065/21419)Updating files:  76% (16279/21419)Updating files:  76% (16348/21419)Updating files:  77% (16493/21419)Updating files:  78% (16707/21419)Updating files:  79% (16922/21419)Updating files:  80% (17136/21419)Updating files:  80% (17338/21419)Updating files:  81% (17350/21419)Updating files:  82% (17564/21419)Updating files:  83% (17778/21419)Updating files:  84% (17992/21419)Updating files:  85% (18207/21419)Updating files:  86% (18421/21419)Updating files:  87% (18635/21419)Updating files:  87% (18761/21419)Updating files:  88% (18849/21419)Updating files:  89% (19063/21419)Updating files:  89% (19210/21419)Updating files:  90% (19278/21419)Updating files:  91% (19492/21419)Updating files:  92% (19706/21419)Updating files:  93% (19920/21419)Updating files:  94% (20134/21419)Updating files:  95% (20349/21419)Updating files:  96% (20563/21419)Updating files:  97% (20777/21419)Updating files:  98% (20991/21419)Updating files:  99% (21205/21419)Updating files: 100% (21419/21419)Updating files: 100% (21419/21419), done.
+HEAD is now at 267dcba17 hotfix 99-109 (built)
+[run_gates] 0/5 jobs done · running DMGINST 30 s, ENGCONFIG 30 s
+[run_gates] 0/5 jobs done · running DMGINST 60 s, ENGCONFIG 60 s
+[run_gates] 0/5 jobs done · running DMGINST 90 s, ENGCONFIG 90 s
+[run_gates] 0/5 jobs done · running DMGINST 120 s, ENGCONFIG 120 s
+[run_gates] 0/5 jobs done · running DMGINST 150 s, ENGCONFIG 150 s
+[run_gates] 0/5 jobs done · running DMGINST 180 s, ENGCONFIG 180 s
+[run_gates] 0/5 jobs done · running DMGINST 210 s, ENGCONFIG 210 s
+[run_gates] 0/5 jobs done · running DMGINST 240 s, ENGCONFIG 240 s
+[run_gates] 0/5 jobs done · running DMGINST 270 s, ENGCONFIG 270 s
+[run_gates] 0/5 jobs done · running DMGINST 300 s, ENGCONFIG 300 s
+[run_gates] 0/5 jobs done · running DMGINST 330 s, ENGCONFIG 330 s
+[run_gates] 0/5 jobs done · running DMGINST 360 s, ENGCONFIG 360 s
+[run_gates] 1/5 jobs done · running ENGCONFIG 390 s, GEOPARITY 2 s
+[run_gates] 1/5 jobs done · running ENGCONFIG 420 s, GEOPARITY 32 s
+=== CLOUDGHOST ===
+1. the source
+  ok   RP_GLSL: rpDepth, the plain read when off
+  ok   a ray off the screen last frame (the strip a turn brings in) is SKY: marched whole, hidden by this frame's depth test
+  ok   the second read: the point at that depth, moved by the eye
+  ok   the march reads its depth (tScene, the key) through rpDepth
+  ok   the composite's upsample weighs by the same depth
+  ok   RP_GLSL in the march and the composite
+  ok   the march and the composite share the uniforms
+  ok   draw(): last frame's matrix swapped in, then this frame's kept, before the march
+  ok   a mirror or a capture (not the main eye) reads the plain way
+  ok   a paused pass forgets the last frame
+  ok   only the same target size reprojects
+  ok   ?cldrp=0: as it was
+2. the measure (the box)
+  ok   the record tools/evidence/ws149_ghost.json
+  ok   dusk: measured
+  ok   dusk: the forest mist was live (the case the march stops in)
+  ok   dusk: a fast turn (3 deg a frame)
+  ok   dusk: with the fix the lag beside the silhouettes is 0.293 px (<= 1; turn 0.295 - hold 0.002)
+  ok   dusk: the fix off it was 1.588 px (turn 1.589 - hold 0.001; the defect the record cures)
+  ok   drizzle: measured
+  ok   drizzle: the forest mist was live (the case the march stops in)
+  ok   drizzle: a fast turn (3 deg a frame)
+  FAIL drizzle: with the fix the lag beside the silhouettes is 4.894 px (<= 1; turn 4.894 - hold 0)
+  ok   drizzle: the fix off it was 45.6 px (turn 45.6 - hold 0; the defect the record cures)
+GATE CLOUDGHOST: FAIL (22/23)
+(exit code 1)
+=== DMGINST ===
+1. G1800: sim-diverged (the numbers) vs broke-up (the structure)
+  ok    the page's watchdog ends a NaN / guarded flight 'sim-diverged' (the message "SIM DIVERGED — RESET" stays); 'broke-up' only when the structure's refs part (DMG.brokeUp)
+  ok    the load test's NaN verdict is 'SIM DIVERGED' (65_gen_loadtest.js); 'BROKE UP' only on the damage layer's breaks (1)
+  ok    the crosswind probe's NaN ending is 'sim-diverged' (42_crosswind.js)
+  ok    no code writes 'broke-up' but the structure's ending (DMG.brokeUp): none of the 11 readers / writers
+  ok    the Cub's load test with a 1e300 kick in its ramp: 'SIM DIVERGED'
+  ok    the bench card: SIM DIVERGED - "the simulation diverged before the ultimate load (a numerical fault, not a member)"
+  ok    a BROKE UP (the structure, D1b / D2) still reads as a member that let go: "a member let go before the ultimate load"
+2. G1801: the velocity guard (150 m/s off the CG)
+  FAIL  every k x 5 in flight (past the integrator's limit): tripped at frame 1 as 'speed' (node 65 at 494.33 m/s off the CG), every number finite, stats().bad; it never went NaN in 600 frames - the old watchdog would have flown it on (at rest the fastest node read 0.16 m/s)
+  ok    reset() clears it
+  ok    damage OFF, every k x 5: no speed fault, the guard not run (G1898.10: the layer off runs the master path)
+  ok    a 1e300 kick (GATE SIMWORKER-EDGES' divergence): tripped the first frame ('nan')
+  ok    the whole aeroplane at 194.81 m/s (200 m/s true at 20 km): not tripped - the fastest node 4.21 m/s off the CG
+  FAIL  the worker host's diverged() (its snapshot's F_DIVERGED, the page's sw.diverged): false, then true on the blown lattice with p still finite
+        Cub: a flown 3.8 g pull: the fastest node 10.00 m/s off the CG
+        Cub: a 10 ft/s drop: the fastest node 2.99 m/s off the CG
+        Jodel: a flown 3.8 g pull: the fastest node 12.67 m/s off the CG
+        Jodel: a 10 ft/s drop: the fastest node 3.36 m/s off the CG
+        metal Cessna: a flown 3.8 g pull: the fastest node 20.95 m/s off the CG
+        metal Cessna: a 10 ft/s drop: the fastest node 3.00 m/s off the CG
+        Cessna floats: a flown 3.8 g pull: the fastest node 8.50 m/s off the CG
+        Cessna floats: a 10 ft/s drop: the fastest node 2.47 m/s off the CG
+        twin floatplane: a flown 3.8 g pull: the fastest node 9.82 m/s off the CG
+        twin floatplane: a 10 ft/s drop: the fastest node 2.00 m/s off the CG
+        Super Petrel: a flown 3.8 g pull: the fastest node 8.14 m/s off the CG
+        Super Petrel: a 10 ft/s drop: the fastest node 2.36 m/s off the CG
+        the Cub: a circuit with the pilot: the fastest node 1.79 m/s off the CG
+        the Cub: 30 m/s into a trunk (crash): the fastest node 25.86 m/s off the CG
+        the metal Cessna: 30 m/s into a trunk (crash): the fastest node 37.92 m/s off the CG
+        the Cub: 30 m/s, the wing 2.5 m out (crash): the fastest node 23.73 m/s off the CG
+        the Cub: SEVERE 180 km/h, 10 m/s, 60 deg into the water: the fastest node 77.22 m/s off the CG
+        the twin: SEVERE 150 km/h, 10 m/s, 60 deg float nose-in: the fastest node 36.88 m/s off the CG
+  ok    the census: 18 runs, never tripped; the worst 77.22 m/s (the Cub: SEVERE 180 km/h, 10 m/s, 60 deg into the water), under 3/4 of the guard
+3. G1802: the plastic work per beam
+  ok    DMG.wB: a Float64Array, one per beam (404), on sim.damage()
+  ok    the Cub at 30 m/s into a trunk: the beams' work sums to the total (60520.489 J against 60520.489 J)
+  ok    95 beams carry work, every one of them yielded or bent; none negative
+        by section: fuselage 29.0 kJ, wings 16.8 kJ, engines 8.0 kJ, gear 3.7 kJ, vessel 3.0 kJ
+  ok    the metal Cessna's: 71854.624 J against 71854.624 J
+  ok    reset() after a crash zeroes every beam's work
+4. G1803: every beam carries its ledger section
+  ok    Cub: 404 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, fus > engines 23, wing > wings 52, wing > bracing 12, tail > tail 180, wire > tail 4, gear > gear 15, fus > vessel 9
+  ok    Jodel: 502 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, fus > engines 23, wing > wings 68, wing > bracing 118, tail > tail 156, wire > tail 4, gear > gear 15, fus > vessel 9
+  ok    metal Cessna: 495 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, fus > engines 23, wing > wings 62, fus > wings 9, wing > bracing 74, tail > tail 199, wire > tail 4, gear > gear 15
+  ok    Cessna floats: 543 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, fus > engines 23, wing > wings 62, wing > bracing 74, tail > tail 156, wire > tail 4, gear > gear 106, fus > vessel 9
+  ok    twin floatplane: 500 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, wing > wings 52, wing > bracing 12, fus > engines 28, tail > tail 180, wire > tail 4, gear > gear 106, fus > vessel 9
+  ok    Super Petrel: 845 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, wing > wings 118, cabane > wings 35, wing > bracing 218, interplane > bracing 6, fus > engines 15, tail > tail 189, wire > tail 4, gear > gear 151
+5. G1804: the damage view's colours (src/viewer/dmg_overlay.js)
+  ok    calm: |F| / limit up to 0.25 draws the frame's neutral [0.34,0.49,0.69]
+  ok    stress: ramps to amber [1,0.78,0.12] at the limit, held past it; between the ends in between
+  ok    set: from 0.01 % (orange stretched, cyan crushed), full at 3 %; under it no set
+  ok    the precedence: broken > set > stress > calm
+  ok    the Cub's 30 m/s crash drawn: {"calm":305,"stress":0,"set":19,"broken":80} - every broken member red, every set member orange / cyan
+  ok    a member stretched to its yield reads 1.000000, crushed to its crush load 1.000000
+  ok    the layer off (params.damage false): all 3289 members of the five builds calm
+  ok    under the probe (sim.damagePeak()) the ratio is the member's peak, tension or compression
+  ok    app.js: the view is off unless ?dmgview=1 or the overlays pill; off, sync() is the strain colouring; dmg_overlay.js is in the page (build.js) before app.js
+        the legend:
+          calm   |F| / limit <= 0.25    rgb 0.340 0.490 0.690  #577db0
+          stress |F| / limit = 0.625    rgb 0.670 0.635 0.405  #aba267
+          stress |F| / limit >= 1       rgb 1.000 0.780 0.120  #ffc71f
+          set    stretched 0.01 %       rgb 0.737 0.556 0.419  #bc8e6b
+          set    stretched >= 3 %       rgb 1.000 0.600 0.240  #ff993d
+          set    crushed 0.01 %         rgb 0.322 0.706 0.822  #52b4d2
+          set    crushed >= 3 %         rgb 0.310 0.850 0.910  #4fd9e8
+          broken k = 0                  rgb 0.890 0.180 0.170  #e32e2b
+  32/34 checks
+GATE DMGINST: FAIL
+(exit code 1)
+[run_gates] 3/5 jobs done · running ENGCONFIG 450 s
+[run_gates] 4/5 jobs done · running DMGWRECK 29 s
+[run_gates] 4/5 jobs done · running DMGWRECK 59 s
+[run_gates] 4/5 jobs done · running DMGWRECK 89 s
+[run_gates] 4/5 jobs done · running DMGWRECK 119 s
+[run_gates] 4/5 jobs done · running DMGWRECK 149 s
