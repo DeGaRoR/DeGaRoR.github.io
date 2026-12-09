@@ -321681,6 +321681,11 @@ The user's OK 6 Dec via A0: left = menu, hangar switch, plane name (kept); top r
   divider and a turn of the phone: phone.css #musicNow (!important over music.js's inline place), update_now.js's phone
   rule. The bench's run / award cards already had theirs (phone.css G3060, on the sheet). A place taken in px at show
   time went stale on a turn (the first try: the line off the top in landscape) - tokens, not a rect, for what stays up.
+- PHONE BUG 3 (found by the gate on master 267dcba17, 9 Dec): the BUG PILL (bug_pill.js #bugPill, style.css left:12
+  bottom:12, z 9985) stood on the phone's tab bar in portrait and ate every tap on the PARTS tab. phone.css stands it at
+  the view's foot (the same tokens), without !important so a pill the player dragged stays put (card_drag writes left/top
+  inline). The update pill is lifted to 40 px over the view's foot so it never covers the bug pill or the music line; the
+  cards row now fails a card on another card in the view.
 - PHONE BUG 2: since RAIN 10 (d3e9860d8) the GLASS program failed to compile on the phone's lite tier ("'aeroRainD' :
   undeclared identifier"): aeroskin.js's glass chunk read the rain values the weather prelude declares, and aeroLite()
   injects no prelude - no canopy / window glass drawn on a phone. #ifdef AEROWX_NL (the prelude's own define) round the

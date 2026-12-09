@@ -32,8 +32,8 @@
 //   setview  EDITOR_SET_VIEW(v) - the door design_flow, new_plane, ref_wizard and the bench use - switches every view
 //   bar      every top-bar (#edQuick) button reacts (undo / redo may be still)
 //   cards    portrait and landscape: the bench's run / award cards in the sheet, the music line (#musicNow) and the update
-//            pill (#updNow) in the view (#c's box), none over the tab bar (A0 7 Dec: --ws-left is the desktop's 320 px on a
-//            phone)
+//            pill (#updNow) and the bug pill (#bugPill) in the view (#c's box), none over the tab bar (A0 7 Dec: --ws-left is
+//            the desktop's 320 px on a phone; 9 Dec: the bug pill sat on the Parts tab), no card on another in the view
 //   errors   no page exception
 //   shaders  no shader program fails to compile (three.js logs it, never throws: the lite tier's glass, 8 Dec)
 // A tap's DOM changes alone never pass a chip: the panel's part name rewrites hundreds of nodes on any tap.
@@ -275,7 +275,7 @@ async function one(build, fail) {
     // 6 THE FLOATING CARDS sit where a finger is not (A0 / * Garage, 7 Dec: on the phone --ws-left stays at the desktop's
     //   320 px while the view starts at x = 0, so a card at calc(var(--ws-left) + N) lands on the sheet and its tab bar).
     //   In portrait and in landscape: the bench's run and award cards in the SHEET (G3060), the music's now-playing line
-    //   and the update pill in the VIEW (#c's box); none of them over the tab bar (#phTabs)
+    //   the update pill and the bug pill in the VIEW (#c's box); none of them over the tab bar (#phTabs), none on another
     if (CARDS) O.cards = await cards(C, frames, fail, name);
     O.errors = exc().slice(0, 10);
     if (exc().length) fail(name, exc().length + ' page error(s): ' + exc()[0]);
@@ -312,7 +312,7 @@ async function cards(C, frames, fail, name) {
       const inside = (a, z) => a.l >= z.l - 2 && a.t >= z.t - 2 && a.r <= z.r + 2 && a.b <= z.b + 2;
       const meets = (a, z) => !!z && a.l < z.r - 1 && a.r > z.l + 1 && a.t < z.b - 1 && a.b > z.t + 1;
       const o = { view: V, tabs: TB, cards: {} };
-      for (const [id, zone] of [['bRun', 'sheet'], ['bAward', 'sheet'], ['musicNow', 'view'], ['updNow', 'view']]) {
+      for (const [id, zone] of [['bRun', 'sheet'], ['bAward', 'sheet'], ['musicNow', 'view'], ['updNow', 'view'], ['bugPill', 'view']]) {
         const e = document.getElementById(id);
         if (!e) { o.cards[id] = { absent: true }; continue; }
         const cs = getComputedStyle(e);
@@ -320,12 +320,16 @@ async function cards(C, frames, fail, name) {
         const a = R(e), Z = zone === 'view' ? V : S;
         o.cards[id] = { zone, rect: a, inZone: inside(a, Z), overTabs: meets(a, TB), onScreen: a.l >= -1 && a.r <= innerWidth + 1 && a.t >= -1 && a.b <= innerHeight + 1 };
       }
+      // no card on another in the view (the bug pill stays up the whole time: a tap on one would land on the other)
+      const VC = ['musicNow', 'updNow', 'bugPill'].filter(k => o.cards[k] && o.cards[k].rect);
+      for (const k of VC) o.cards[k].under = VC.filter(j => j !== k && VC.indexOf(j) > VC.indexOf(k) && meets(o.cards[k].rect, o.cards[j].rect));
       return o; })()`);
     out[o] = r;
     for (const id in r.cards) {
       const c = r.cards[id];
       if (c.absent || c.hidden) { log(name, o, id, c.absent ? 'absent' : 'hidden'); continue; }
-      const bad = [!c.inZone && 'outside the ' + c.zone, c.overTabs && 'over the tab bar', !c.onScreen && 'off the screen'].filter(Boolean);
+      const bad = [!c.inZone && 'outside the ' + c.zone, c.overTabs && 'over the tab bar', !c.onScreen && 'off the screen',
+        c.under && c.under.length && 'under #' + c.under.join(', #')].filter(Boolean);
       log(name, o, id, JSON.stringify(c.rect), bad.length ? 'BAD ' + bad.join(', ') : 'in the ' + c.zone);
       if (bad.length) fail(name, o + ': the card #' + id + ' sits ' + bad.join(', ') + ' (' + JSON.stringify(c.rect) + '; view ' + JSON.stringify(r.view) + ')');
     }

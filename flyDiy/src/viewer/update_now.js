@@ -127,9 +127,10 @@ body.mode-ws #updNow { bottom:128px; }
 }
 /* the phone's garage (* Garage · phone UI, 7 Dec): the view is phone.css's box (--ph-vw x --ph-vh at the top left; the
    desktop's --ws-left / --ws-right do not describe it), and the sheet under it (portrait) or beside it (landscape) is
-   all fingers: the pill sits at the foot of the VIEW, centred in it, never over the sheet's rows or its tab bar */
+   all fingers: the pill sits at the foot of the VIEW, centred in it, never over the sheet's rows or its tab bar; 40 px up,
+   over the row the bug pill (left) and the music's line stand on (phone.css) - GATE PHONETAP (cards: no card on another) */
 html.phone:where(:not(.phfly)) body.mode-ws #updNow { left:calc(var(--ph-vw, 100vw) / 2);
-  bottom:calc(100vh - var(--ph-vh, 50vh) + 16px); bottom:calc(100dvh - var(--ph-vh, 50dvh) + 16px);
+  bottom:calc(100vh - var(--ph-vh, 50vh) + 40px); bottom:calc(100dvh - var(--ph-vh, 50dvh) + 40px);
   max-width:calc(var(--ph-vw, 100vw) - 24px); }
 body.mode-fly #updNow { left:auto; right:22px; bottom:76px; transform:none; }
 @media (max-width:760px) { body.mode-fly #updNow { right:12px; bottom:112px; } }
