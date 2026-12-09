@@ -186,7 +186,10 @@ yes(/cmd: 'place'[^\n]*turn: \+o\.turn/.test(read('src/viewer/sim_link.js')), 't
 console.log('5. the page');
 yes(/if \(!sceneStart\(\)\) crowdStart\(\);/.test(app), 'the roll-out starts the scene, the crowd only without one');
 yes(/if \(SCN\.phase && !inGarage\) sceneTick\(fdt\);/.test(app) && /sceneCrowdDt\(fdt\)/.test(app), 'the frame ticks the scene, the walkers on its clock (&freeze)');
-yes(/function enterGarage\(\) \{[\s\S]{0,200}sceneClear\(\);/.test(app), 'the garage clears the scene\'s cargo');
+// the head of enterGarage (the statements every entry runs, before its `if (!inGarage)`), not a fixed 200 characters:
+// WS-174's wreckSunkShow() line at the top pushed a right sceneClear() out of the window (hotfix 128's merge, 9 Dec)
+const egHead = (app.match(/function enterGarage\(\) \{([\s\S]*?)\n\s*if \(!inGarage\)/) || [])[1] || '';
+yes(/^\s*sceneClear\(\);/m.test(egHead), 'the garage clears the scene\'s cargo (in the head of enterGarage, every entry)');
 yes(/\[\?&\]scene=\(dock\|apron\)/.test(app), 'only ?scene=dock | apron wakes it (no scene: no path taken)');
 
 console.log(checks + ' checks, ' + fails + ' failed');
