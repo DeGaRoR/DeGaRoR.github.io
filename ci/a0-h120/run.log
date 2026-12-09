@@ -18,3 +18,63 @@
 [run_gates] 0/10 jobs done · running PARKED 510 s, ULTRALIGHT 510 s
 [run_gates] 1/10 jobs done · running ULTRALIGHT 541 s, FREIGHT 12 s
 [run_gates] 1/10 jobs done · running ULTRALIGHT 571 s, FREIGHT 42 s
+[run_gates] 1/10 jobs done · running ULTRALIGHT 601 s, FREIGHT 72 s
+[run_gates] 2/10 jobs done · running ULTRALIGHT 631 s, NACELLE 2 s
+[run_gates] 2/10 jobs done · running ULTRALIGHT 661 s, NACELLE 32 s
+[run_gates] 3/10 jobs done · running NACELLE 62 s, BENCH 11 s
+=== NACELLE ===
+  ok   D parasol: the mast drawn (-0.237 to 0.883 m), no cabane strut (null)
+  ok   D without the row: no mast, no cut, the parasol's cabane drawn (8 members)
+GATE NACELLE: PASS
+=== ULTRALIGHT ===
+  ok   G the kit billed ultralight: +2.04 kg on the gear's row (GEN_RULES.ulGear.retractKg 2)
+  ok   G it flies as a retract: params.retract with the tail wheel fixed (fixedTw true), the sim's gear present
+GATE ULTRALIGHT: PASS
+=== MEDIA ===
+  4667 references from 111 manifests, 4667 files in media/ · index.html 20.13 MiB, 6.77 MiB gzipped (budget 7), +4.7 KB over ea9650f0 (budget 307.2 KB), data: 118 KB (budget 400)
+  index.html 21107708 B (20613.0 KB, 6936.9 KB gzipped) · the career core career_core.c0980dd2.js 684.4 KB (217.3 KB gzipped; budget 720 KB), fetched by a career / ?map=1 / ?freight=1 boot alone · the route drawing route_draw.551be74d.js 32.5 KB (10.7 KB gzipped; budget 64 KB), fetched when the drawing is opened or a route is armed
+GATE MEDIA: PASS
+=== SKINMAT ===
+sections 41, finishes 36, constructions 4, hardware 113 names over 9 layers
+GATE SKINMAT: PASS
+[run_gates] 6/10 jobs done · running BENCH 41 s, LIVERY 21 s
+=== LIVERY ===
+292 checks: A -> B and back, the boot, the pool key (11 dials both ways), the source, the struts on every build
+GATE LIVERY: PASS
+=== COMMITHYGIENE ===
+note: 20 commit(s) since origin/master (merge-base 5f1ab0cde)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+[run_gates] 9/10 jobs done · running BENCH 71 s
+=== BENCH ===
+
+166/166 checks
+GATE BENCH: PASS
+=== PARKED ===
+  11 NEGATIVE CONTROL (the leak re-opened): mine:parkC172 387824 tris under the Cub, 377258 under the metal Cessna; geometry f1b5afaafda2201f / ac5939b6b0eab073, atlas 53f03e31a80a2bc9 / 4de23ca66626ab65
+  266 checks
+GATE PARKED: PASS
+=== FREIGHT ===
+2570 checks (cards measured)
+GATE FREIGHT: PASS
+=== BUILT ===
+  the working tree's outputs = the fresh build (7 files)
+  HEAD 46399a845c's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+NACELLE   PASS    66.5 s
+ULTRALIGHT PASS   679.2 s
+MEDIA     PASS     1.8 s
+SKINMAT   PASS     3.3 s
+LIVERY    PASS    27.0 s
+COMMITHYGIENE PASS     1.6 s
+BENCH     PASS    80.3 s
+PARKED    PASS   528.8 s
+FREIGHT   PASS    99.6 s
+BUILT     PASS     2.5 s
+total           1490.6 s
+wall             759.5 s  (jobs 2)
+
+BATTERY: PASS
+##### step 1 exit: 0
