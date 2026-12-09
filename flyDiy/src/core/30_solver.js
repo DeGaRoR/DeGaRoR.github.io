@@ -326,6 +326,29 @@ function makeSim(def, world) {
       if (nm !== null && nm[i]) { const s = m[i] / (dt * dt); clAcc(Cm, nm[i], i3, s * ex, s * ey, s * ez); }
     }
   }
+  // DMG-DAMP-2: a ring's inertia tensor about its centroid (all three axes: the off-axis products are the point),
+  // [xx, xy, xz, yy, yz, zz]; null under 2 nodes
+  function ringTensor(r, c) {
+    if (r.length < 2) return null;
+    let xx = 0, xy = 0, xz = 0, yy = 0, yz = 0, zz = 0;
+    for (const i of r) {
+      const x = p[i*3] - c[0], y = p[i*3+1] - c[1], z = p[i*3+2] - c[2], mi = m[i];
+      xx += mi * (y*y + z*z); yy += mi * (x*x + z*z); zz += mi * (x*x + y*y);
+      xy -= mi * x * y; xz -= mi * x * z; yz -= mi * y * z;
+    }
+    return [xx, xy, xz, yy, yz, zz];
+  }
+  // T x = a for a symmetric 3x3 T (Cramer); null when T is near singular (a line of nodes: no moment about the line)
+  function sym3Solve(T, a) {
+    const [xx, xy, xz, yy, yz, zz] = T;
+    const c00 = yy * zz - yz * yz, c01 = xz * yz - xy * zz, c02 = xy * yz - xz * yy;
+    const det = xx * c00 + xy * c01 + xz * c02, tr = xx + yy + zz;
+    if (!(det > 1e-9 * tr * tr * tr)) return null;
+    const c11 = xx * zz - xz * xz, c12 = xy * xz - xx * yz, c22 = xx * yy - xy * xy;
+    return [(c00 * a[0] + c01 * a[1] + c02 * a[2]) / det,
+            (c01 * a[0] + c11 * a[1] + c12 * a[2]) / det,
+            (c02 * a[0] + c12 * a[1] + c22 * a[2]) / det];
+  }
   function twistHold(C, dt) {
     if (!C.twist) return;
     // G1841 (DMG-D3): on a measured substep, each bay's torque (I_red phi / dt^2: the ring's angular impulse over the
@@ -343,14 +366,36 @@ function makeSim(def, world) {
       const al = Math.min(1, (T.w * dt) * (T.w * dt));
       const phi = al * d;
       if (Math.abs(phi) < 1e-9) continue;
-      // split by inertia: the lighter ring turns more
-      const s0 = g.I1 / Math.max(1e-9, g.I0 + g.I1), s1 = 1 - s0;
-      rotateRing(C.rings[k], g.c0, g.ax, phi * s0, dt, Cm);
-      rotateRing(C.rings[k + 1], g.c1, g.ax, -phi * s1, dt, Cm);
+      // DMG-DAMP-2 (9 Dec 2026, * Deform): EQUAL AND OPPOSITE TORQUES, NOT EQUAL AND OPPOSITE TURNS ABOUT THE AXIS. Each
+      // ring turned about the bay's axis a by a share of phi weighted by its moment ABOUT a: that cancels the angular
+      // impulse along a only. A ring whose inertia tensor is not principal on a (a tapered shell: the centroids climb to
+      // the tail, the station rings stay square to the fuselage line) takes I_c . a phi_k, off a too, and the two do not
+      // cancel - a torque from nowhere every substep: in vacuum the Jodel's yaw spin lost 4.3e-3 of L in 10 s (GATE
+      // DMGDAMP, the twist off: 2.3e-4). Now the rings take the angular impulses +lam a and -lam a: ring k turns by
+      // lam I_c0^-1 a, ring k+1 by -lam I_c1^-1 a, lam set so the twist about a closes by phi as before. On a principal
+      // axis it is the old split exactly (I^-1 a = a / I: lam = phi I0 I1 / (I0 + I1)). A ring too thin for its tensor
+      // (a line of nodes) keeps the old split.
+      const T0 = ringTensor(C.rings[k], g.c0), T1 = ringTensor(C.rings[k + 1], g.c1);
+      const b0 = T0 && sym3Solve(T0, g.ax), b1 = T1 && sym3Solve(T1, g.ax);
+      const den = b0 && b1 ? (b0[0]*g.ax[0] + b0[1]*g.ax[1] + b0[2]*g.ax[2]) + (b1[0]*g.ax[0] + b1[1]*g.ax[1] + b1[2]*g.ax[2]) : 0;
+      let tq;   // each ring's angular impulse about a, times dt (N.m.s2): the bay's torque below is tq / dt^2
+      if (den > 1e-12) {
+        const lam = phi / den;
+        const w0 = hyp3(b0[0], b0[1], b0[2]), w1 = hyp3(b1[0], b1[1], b1[2]);
+        rotateRing(C.rings[k], g.c0, [b0[0] / w0, b0[1] / w0, b0[2] / w0], lam * w0, dt, Cm);
+        rotateRing(C.rings[k + 1], g.c1, [b1[0] / w1, b1[1] / w1, b1[2] / w1], -lam * w1, dt, Cm);
+        tq = Math.abs(lam);
+      } else {
+        // split by inertia: the lighter ring turns more
+        const s0 = g.I1 / Math.max(1e-9, g.I0 + g.I1), s1 = 1 - s0;
+        rotateRing(C.rings[k], g.c0, g.ax, phi * s0, dt, Cm);
+        rotateRing(C.rings[k + 1], g.c1, g.ax, -phi * s1, dt, Cm);
+        tq = g.I0 * Math.abs(phi * s0);
+      }
       if (tw) {
         const k0 = C.rk[k];
         if (C.rk[k + 1] === k0 + 1 && tw[k0] > 0) {
-          const r = g.I0 * Math.abs(phi * s0) / (dt * dt) / tw[k0];
+          const r = tq / (dt * dt) / tw[k0];
           if (r > C.twR) C.twR = r;
           if (r > C.twPk) C.twPk = r;
           if (r >= 1 && !PEAK) { bayPart(clusters.indexOf(C), k0, r); return; }
