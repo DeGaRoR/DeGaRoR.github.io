@@ -1,11 +1,11 @@
-# WORKER-1 status, 2026-12-09T01:49:32Z
+# WORKER-1 status, 2026-12-09T02:09:34Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - archaeo-a-b since 00:09:24Z
-- last progress: [run_gates] 0/6 jobs done · running MONOWHEEL 210 s
-- gate lines so far: 26
+- last progress: [run_gates] 0/5 jobs done · running DERIVED 30 s, WINCH 30 s
+- gate lines so far: 40
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -15,6 +15,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - chinook-preset-1  ref=bb769870b build
 - chinook-preset-base  ref=f3b86e723
 - softgpu-master  ref=267dcba17
+- piers-a-4  ref=7ba0348c698ad2e9c09585b5b7a2f6ac906ddf40
 - then the baseline master-node-e2795-sk1of3: 109 gates left, in 8-gate batches, a push after each
 
 ## Pushed (claude/ci-results-<id>)
