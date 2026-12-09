@@ -1,0 +1,21 @@
+##### node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=STORAGE,STORY,TUTORLOCK
+=== STORAGE ===
+95 checks
+GATE STORAGE: PASS
+=== STORY ===
+  ok   a landing whose story effects lift the hangar's lock (T1 done) opens the roll-in there: the go-to again after storyOnFlightEnd (B'1, the 26 Oct page run: The shed opened the cabin's garage)
+all story rows hold
+GATE STORY: PASS
+=== TUTORLOCK ===
+  ok   8 the page: a row step waits on the live plane, lights its part and row, and the machine shop takes the client's parts
+  selftest a wallet off by one: red (ok)
+GATE TUTORLOCK: PASS
+
+──────── summary ────────
+STORAGE   PASS     2.3 s
+STORY     PASS     4.4 s
+TUTORLOCK PASS     0.9 s
+total              7.6 s
+wall               4.4 s  (jobs 3)
+
+BATTERY: PASS
