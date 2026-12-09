@@ -40,3 +40,77 @@ PASS v2: a stage drawn with no ?ground= (not dormant) is caught
 PASS the tree as it stands passes all three
 GATE SPLAT (selftest): PASS
 ##### step 1 exit: 0
+##### step 2/2: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=$(($(nproc)-1)) --only=SPLAT,GROUNDLIB,LOOKS,LIGHT,WORLDRENDER,LAKEBED,COVER,GREENGRASS,ROCKS,ROCKMAP
+[run_gates] 0/10 jobs done · running ROCKMAP 30 s
+[run_gates] 0/10 jobs done · running ROCKMAP 60 s
+[run_gates] 0/10 jobs done · running ROCKMAP 90 s
+[run_gates] 0/10 jobs done · running ROCKMAP 120 s
+[run_gates] 0/10 jobs done · running ROCKMAP 150 s
+[run_gates] 0/10 jobs done · running ROCKMAP 180 s
+[run_gates] 0/10 jobs done · running ROCKMAP 210 s
+[run_gates] 0/10 jobs done · running ROCKMAP 240 s
+[run_gates] 0/10 jobs done · running ROCKMAP 270 s
+[run_gates] 0/10 jobs done · running ROCKMAP 300 s
+[run_gates] 0/10 jobs done · running ROCKMAP 330 s
+=== WORLDRENDER ===
+S4 60 m/s for 4 km: nearest unready chunk 3355 m (dense band 2500 m), near parts' worst wait 11 frames / 47 ms, parts 60, urgent false
+
+GATE WORLDRENDER: PASS
+[run_gates] 2/10 jobs done · running ROCKS 20 s, COVER 20 s, GREENGRASS 8 s
+=== COVER ===
+  ok   18 density-1: one table per cover rung (full / lean / off: the ring and the field), the cuts under 1 on both rungs, gfx_settings reads it (no inline copy)  (cut {"debris":0.35,"grass":0.7,"flowers":0.5}, field tufts 49 / 29)
+  ok   18 density-1: the debris cut plants ~0.35 x the sticks (the rock stream's own count) and the same rocks  (sticks 11712 -> 4224 (x0.36), rocks 7872 -> 7872)
+GATE COVER: PASS
+=== GREENGRASS ===
+  ok   11 a TALL cut stands at tallH (0.4 m), a lawn at the shortest grass (minH 0.3 m, the user: "no grass should be smaller than 30 cm")  (lawn h 0.3, tall h 0.4)
+  ok   11b minH 0: the lawn back at cutH (0.08 m)  (h 0.08)
+GATE GREENGRASS: PASS
+=== LOOKS ===
+  ok   4 the failure is said on the console
+  ok   5 the cover ring refuses the drawn water (wetBy: the drawn lakes' field and waterDrawY; the first ring at 0.3 m, the grass field at lakeMargin by a lake)
+GATE LOOKS: PASS
+=== LAKEBED ===
+  ok   4 the ground is continuous over the bank reach (no jump over the raw DEM own + 0.5 m on a 0.25 m walk)  (0 steps; worst +0.22 m)
+  ok   4 the bank shelves into the water (2-4 m out, under a bank a metre and a half over the water: the ground within 1.5 m of it)  (1192 of 1192)
+GATE LAKEBED: PASS
+=== SPLAT ===
+PASS render_world splices v2's text in the splat's place (common, map under the apron skip; no normal / roughness splice)
+4. (--gpu not asked: the sampler census on Jolene and the fxc probe need Chrome; node tools/_splat_check.js --gpu)
+GATE SPLAT: PASS
+=== GROUNDLIB ===
+PASS 5 no canvas in the ground's array path (pavement.js library, splat_ground.js, ground_lib.js)
+  66 sets (57 cooked), aliases: splat 22, pavement 35, lot 5, site 10; 3.0 s
+GATE GROUNDLIB: PASS
+=== LIGHT ===
+sources: shed 7 [key lamps desk stove panels env sky], world 6 [sun hemi env sky runway lamps]; ground bounce 1
+GATE LIGHT: PASS
+=== ROCKS ===
+  ok   the inspector: rock, size, turn, sink, lean, scatter n in r
+  ok   the page's hit chain for a placed rock takes its lean
+GATE ROCKS: PASS
+=== ROCKMAP ===
+ok   1 the far rock map is awake by default (no ?rocks=1), map 2048 px, atlas 1024 px, plan budget 1.5 ms a frame  [on true, px 2048, atlas 1024, budget 1.5]
+ok   2 THE SAME ROCKS: every rock the map plans round mt_strip / tw_ski is one the ring plants (same subject, x, z), sqrt(K) wider; a thinned cell keeps about 1 / K of them  [1333 live cells, 25834 map rocks of 195944 ring rocks, K seen 8/1 (subalpine 8, scree 1), stray 0, size off 0; thinned cells keep 25163 of 195252 (1.03 x 1/8)]
+ok   4 NOTHING ON A STRIP round mt_strip / tw_ski: no bush sprite where the world keeps the bushes out (world.bushAeroBlocked - its clearances, and a strip's outline once WS-117 lands), no rock on a strip's surface (wid/2)  [0 inside]
+ok   3 THE COAST UNCHANGED (round nv_strip, the shore): the shingle / shore keep K 1 and their map plans exactly the ring's rocks  [K shingle 1 shore 1; 118 live cells round nv_strip, 118 identical, 0 differ]
+FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1632 live cells, mean 1.97 ms (max 9.2), total 3219 ms, instances 63957]
+ok   6 THE MAP PAINTS at mt_strip: cells planned, rocks in the map, rendered  [planned 6707, rocks 5, renders 3, sprites 45, last plan 1.52 ms]
+GATE ROCKMAP: FAIL
+(exit code 1)
+
+──────── summary ────────
+WORLDRENDER PASS    11.5 s
+COVER     PASS    26.9 s
+GREENGRASS PASS    33.5 s
+LOOKS     PASS     9.3 s
+LAKEBED   PASS     9.3 s
+SPLAT     PASS     6.0 s
+GROUNDLIB PASS     3.0 s
+LIGHT     PASS     8.1 s
+ROCKS     PASS    24.8 s
+ROCKMAP   FAIL   340.7 s
+total            473.1 s
+wall             388.1 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.
+##### step 2 exit: 1

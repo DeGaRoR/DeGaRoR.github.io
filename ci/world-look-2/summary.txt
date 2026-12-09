@@ -2,3 +2,15 @@
      real muskeg on Jolene with the slope gate: 2.71 km2, 1.49 % water, 7 ponds/km2, median 336 m2, largest 12992 m2
   PASS the tree as it stands passes all three
   GATE SPLAT (selftest): PASS
+## step 2/2: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=$(($(nproc)-1)) --only=SPLAT,GROUNDLIB,LOOKS,LIGHT,WORLDRENDER,LAKEBED,COVER,GREENGRASS,ROCKS,ROCKMAP   [exit 1]
+  GATE WORLDRENDER: PASS
+  GATE COVER: PASS
+  GATE GREENGRASS: PASS
+  GATE LOOKS: PASS
+  GATE LAKEBED: PASS
+  GATE SPLAT: PASS
+  GATE GROUNDLIB: PASS
+  GATE LIGHT: PASS
+  GATE ROCKS: PASS
+  FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1632 live cells, mean 1.97 ms (max 9.2), total 3219 ms, instances 63957]
+  GATE ROCKMAP: FAIL
