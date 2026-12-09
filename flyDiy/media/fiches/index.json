@@ -7322,16 +7322,16 @@
     "nEngines": 1,
     "seats": 1,
     "specs": {
-     "empty": 81.16262375465438,
-     "allUp": 166.16262375465442,
-     "Vs": 11.449130768439774,
-     "VCruise": 24.5,
-     "climb": 2.1539348077373313,
-     "TORun": 102,
+     "empty": 81.07962805424907,
+     "allUp": 166.0796280542489,
+     "Vs": 11.45002666284719,
+     "VCruise": 25,
+     "climb": 2.1776169406101373,
+     "TORun": 99,
      "engine": "e-PPG 12 kW direct drive",
      "propD": 0.95,
      "propBlades": 2,
-     "landing": "55 % flap (more will not trim)"
+     "landing": "without its flap (the flap will not trim)"
     },
     "sea": false,
     "heroProp": "disc",
@@ -7352,7 +7352,7 @@
        "name": "Engine",
        "cat": "engine",
        "kg": 7,
-       "x": 1.889,
+       "x": 2.089,
        "payload": false
       },
       {
@@ -7360,7 +7360,7 @@
        "name": "Installation",
        "cat": "engine",
        "kg": 0.42,
-       "x": 1.889,
+       "x": 2.089,
        "payload": false
       },
       {
@@ -7368,15 +7368,15 @@
        "name": "Propeller",
        "cat": "engine",
        "kg": 0.58,
-       "x": 1.889,
+       "x": 2.089,
        "payload": false
       },
       {
        "key": "wings",
        "name": "Wings",
        "cat": "structure",
-       "kg": 31.22,
-       "x": 1.277,
+       "kg": 31.09,
+       "x": 1.45,
        "payload": false
       },
       {
@@ -7384,7 +7384,7 @@
        "name": "Struts & bracing",
        "cat": "structure",
        "kg": 3.13,
-       "x": 1.192,
+       "x": 1.392,
        "payload": false
       },
       {
@@ -7399,16 +7399,16 @@
        "key": "gearMain",
        "name": "Main gear",
        "cat": "gear",
-       "kg": 1.98,
-       "x": 1.587,
+       "kg": 1.96,
+       "x": 1.807,
        "payload": false
       },
       {
        "key": "gearAux",
        "name": "Nose gear",
        "cat": "gear",
-       "kg": 0.83,
-       "x": 0.316,
+       "kg": 0.89,
+       "x": 0.375,
        "payload": false
       },
       {
@@ -7456,7 +7456,7 @@
        "name": "Cowl, windows, controls",
        "cat": "outfit",
        "kg": 6.55,
-       "x": 1.559,
+       "x": 1.643,
        "payload": false
       },
       {
@@ -7468,48 +7468,48 @@
        "payload": false
       }
      ],
-     "M": 166.18,
-     "cg": 1.2721,
+     "M": 166.09,
+     "cg": 1.3237,
      "steps": [
       [
        "empty",
        {
-        "m": 86.18,
-        "x": 1.416
+        "m": 86.09,
+        "x": 1.5157
        }
       ],
       [
        "+ crew",
        {
-        "m": 166.18,
-        "x": 1.2721
+        "m": 166.09,
+        "x": 1.3237
        }
       ],
       [
        "+ fuel",
        {
-        "m": 166.18,
-        "x": 1.2721
+        "m": 166.09,
+        "x": 1.3237
        }
       ],
       [
        "+ cargo",
        {
-        "m": 166.18,
-        "x": 1.2721
+        "m": 166.09,
+        "x": 1.3237
        }
       ]
      ],
      "noFuel": {
-      "m": 166.18,
-      "x": 1.2721
+      "m": 166.09,
+      "x": 1.3237
      },
-     "mtow": 166.2,
+     "mtow": 166.1,
      "bal": {
-      "npX": 1.3592,
+      "npX": 1.5391,
       "cBar": 1.014,
-      "sm": 0.0858,
-      "cgX": 1.2722
+      "sm": 0.2124,
+      "cgX": 1.3236
      },
      "bands": {
       "comfy": 0.05,
