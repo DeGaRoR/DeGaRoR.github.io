@@ -50,3 +50,8 @@ wall              89.6 s  (jobs 2)
 
 BATTERY: PASS
 ##### step 1 exit: 0
+##### step 2/3: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=LINKFLEX,POSEHIDDEN,ROOMMERGE,SHEDSHADOW,CLOUD,CLOUDSOFT,UISMOKE,FLIGHTREC
+=== FLIGHTREC ===
+PASS   gfx_settings.js: the meter and the log's rows mounted, a setting an event, the freezes in the readout
+PASS   the F8 panel and the flyout's `frame rate` read rendered frames (no count of hud() calls or rAF callbacks)
+GATE FLIGHTREC: PASS

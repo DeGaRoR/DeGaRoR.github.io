@@ -8,3 +8,12 @@
   GATE WATER: PASS
   GATE GFXLOOK: PASS
   GATE PANEL: PASS
+## step 2/3: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=LINKFLEX,POSEHIDDEN,ROOMMERGE,SHEDSHADOW,CLOUD,CLOUDSOFT,UISMOKE,FLIGHTREC   [exit running]
+  NO VERDICT LINKFLEX (still running)
+  NO VERDICT POSEHIDDEN (still running)
+  NO VERDICT ROOMMERGE (still running)
+  NO VERDICT SHEDSHADOW (still running)
+  NO VERDICT CLOUD (still running)
+  NO VERDICT CLOUDSOFT (still running)
+  NO VERDICT UISMOKE (still running)
+  GATE FLIGHTREC: PASS
