@@ -1,3 +1,15 @@
 ##### step 1/3: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PROGID,HWCOV,BUILT,COMMITHYGIENE
 run_gates: unknown gate id(s) in --only: PROGID
 ##### step 1 exit: 2
+##### step 2/3: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=FLIGHTREC
+=== FLIGHTREC ===
+PASS   gfx_settings.js: the meter and the log's rows mounted, a setting an event, the freezes in the readout
+PASS   the F8 panel and the flyout's `frame rate` read rendered frames (no count of hud() calls or rAF callbacks)
+GATE FLIGHTREC: PASS
+
+──────── summary ────────
+FLIGHTREC PASS     1.4 s
+total              1.4 s
+
+BATTERY: PASS
+##### step 2 exit: 0
