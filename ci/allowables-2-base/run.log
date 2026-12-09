@@ -1,0 +1,244 @@
+=== CMD 2026-12-09T12:36:02Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DESIGNCHECK,FLEX,LOAD,WEIGHT ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh allowables-2-base
+[run_gates] 0/6 jobs done · running FLEX/0 30 s, FLEX/1 30 s
+[run_gates] 0/6 jobs done · running FLEX/0 60 s, FLEX/1 60 s
+[run_gates] 0/6 jobs done · running FLEX/0 90 s, FLEX/1 90 s
+[run_gates] 0/6 jobs done · running FLEX/0 120 s, FLEX/1 120 s
+[run_gates] 0/6 jobs done · running FLEX/0 150 s, FLEX/1 150 s
+[run_gates] 0/6 jobs done · running FLEX/0 180 s, FLEX/1 180 s
+[run_gates] 0/6 jobs done · running FLEX/0 210 s, FLEX/1 210 s
+[run_gates] 1/6 jobs done · running FLEX/0 240 s, FLEX/2 1 s
+[run_gates] 1/6 jobs done · running FLEX/0 270 s, FLEX/2 31 s
+[run_gates] 1/6 jobs done · running FLEX/0 300 s, FLEX/2 61 s
+[run_gates] 2/6 jobs done · running FLEX/2 91 s, LOAD 5 s
+[run_gates] 2/6 jobs done · running FLEX/2 121 s, LOAD 35 s
+[run_gates] 2/6 jobs done · running FLEX/2 151 s, LOAD 65 s
+[run_gates] 2/6 jobs done · running FLEX/2 181 s, LOAD 95 s
+[run_gates] 2/6 jobs done · running FLEX/2 211 s, LOAD 125 s
+[run_gates] 2/6 jobs done · running FLEX/2 241 s, LOAD 155 s
+[run_gates] 2/6 jobs done · running FLEX/2 271 s, LOAD 185 s
+[run_gates] 3/6 jobs done · running LOAD 215 s, DESIGNCHECK 18 s
+[run_gates] 3/6 jobs done · running LOAD 245 s, DESIGNCHECK 48 s
+[run_gates] 3/6 jobs done · running LOAD 275 s, DESIGNCHECK 78 s
+[run_gates] 3/6 jobs done · running LOAD 306 s, DESIGNCHECK 108 s
+[run_gates] 3/6 jobs done · running LOAD 336 s, DESIGNCHECK 138 s
+[run_gates] 3/6 jobs done · running LOAD 366 s, DESIGNCHECK 168 s
+[run_gates] 3/6 jobs done · running LOAD 396 s, DESIGNCHECK 198 s
+[run_gates] 3/6 jobs done · running LOAD 426 s, DESIGNCHECK 228 s
+[run_gates] 3/6 jobs done · running LOAD 456 s, DESIGNCHECK 258 s
+[run_gates] 3/6 jobs done · running LOAD 486 s, DESIGNCHECK 288 s
+[run_gates] 4/6 jobs done · running LOAD 516 s, WEIGHT 12 s
+=== WEIGHT ===
+  ok     mw5: every gauge inside GEN_GAUGE's clamp
+  ok     mw5: the design gross carries a load over the empty weight
+GATE WEIGHT: PASS
+=== DESIGNCHECK ===
+VALIDATED - no FAIL row
+  ok     cub: WARN pitch.sm=0.033(warn) pitch.Vh=0.362 pitch.short=0.66 ctl.elevator=0.166 ctl.flare=1 yaw.Vv=0.022 yaw.cnb=0.09 roll.clb=-0.038 roll.spiral=15.16(warn) yaw.dutch=0.214 roll.mode=0.08 ctl.aileron=0.265 ctl.rudder=13.6
+           warn pitch.sm: as drawn 0.177, at the worst loading corner (full cabin · reserves) 0.033 of the mean chord. Below zero the aeroplane diverges in pitch: any bump grows. -> move the CG forward by 0.03 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+           warn roll.spiral: unstable: a bank of 5 deg becomes 10 in 15.16 s, then tightens into a spiral dive -> the dihedral effect is weak against the fin: more dihedral (or a higher wing); a smaller fin also helps the spiral but costs the dutch roll
+  ok     jodel: WARN pitch.sm=0.021(warn) pitch.Vh=0.338 pitch.short=0.7 ctl.elevator=0.269 ctl.flare=1 yaw.Vv=0.032 yaw.cnb=0.115 roll.clb=-0.189 roll.spiral=- yaw.dutch=0.067(warn) roll.mode=0.11 ctl.aileron=0.28 ctl.rudder=16.48
+           warn pitch.sm: as drawn 0.045, at the worst loading corner (solo · reserves) 0.021 of the mean chord. Below zero the aeroplane diverges in pitch: any bump grows. -> move the CG forward by 0.05 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+           warn yaw.dutch: frequency 2.53 rad/s (period 2.48 s), damping 0.067 -> more fin area further aft (yaw damping grows with fin area x arm squared); less dihedral also calms it, at the spiral's expense
+  ok     cessna: PASS pitch.sm=0.281 pitch.Vh=0.593 pitch.short=0.5 ctl.elevator=0.388 ctl.flare=1 yaw.Vv=0.038 yaw.cnb=0.155 roll.clb=-0.075 roll.spiral=- yaw.dutch=0.195 roll.mode=0.1 ctl.aileron=0.196 ctl.rudder=19.22
+  ok     floats: PASS pitch.sm=0.202 pitch.Vh=0.455 pitch.short=0.43 ctl.elevator=0.157 ctl.flare=1 yaw.Vv=0.039 yaw.cnb=0.143 roll.clb=-0.061 roll.spiral=36.09 yaw.dutch=0.182 roll.mode=0.1 ctl.aileron=0.241 ctl.rudder=22.42
+  ok     twinFloats: WARN pitch.sm=0.023(warn) pitch.Vh=0.324 pitch.short=0.78 ctl.elevator=0.148 ctl.flare=1 yaw.Vv=0.019(warn) yaw.cnb=0.054 roll.clb=-0.028 roll.spiral=14.75(warn) yaw.dutch=0.177 roll.mode=0.09 ctl.aileron=0.179 ctl.rudder=13.34
+           warn pitch.sm: as drawn 0.039, at the worst loading corner (solo · reserves) 0.023 of the mean chord. Below zero the aeroplane diverges in pitch: any bump grows. -> move the CG forward by 0.04 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+           warn yaw.Vv: fin area 1.71 m2 on a 2.36 m arm against the wing's 17.7 m2 x 11.8 m span -> the fin is too small or too close: grow it by 0.06 m2, or move it aft by 0.09 m
+           warn roll.spiral: unstable: a bank of 5 deg becomes 10 in 14.75 s, then tightens into a spiral dive -> the dihedral effect is weak against the fin: more dihedral (or a higher wing); a smaller fin also helps the spiral but costs the dutch roll
+THE USER'S MOSQUITO (the repro builds, joined) - printed
+           mosquito_2: WARN pitch.sm=0.138 pitch.Vh=0.405 pitch.short=0.57 ctl.elevator=0.175 ctl.flare=1 yaw.Vv=0.022 yaw.cnb=0.071 roll.clb=-0.036 roll.spiral=18.68(warn) yaw.dutch=0.197 roll.mode=0.06 ctl.aileron=0.25 ctl.rudder=15.99
+           mosquito_3: PASS pitch.sm=0.274 pitch.Vh=0.593 pitch.short=0.56 ctl.elevator=0.284 ctl.flare=1 yaw.Vv=0.04 yaw.cnb=0.131 roll.clb=-0.167 roll.spiral=- yaw.dutch=0.174 roll.mode=0.06 ctl.aileron=0.153 ctl.rudder=15.44
+THE USER'S RUFUS (nose-heavy: the elevator runs out before the stall) - ctl.flare catches it
+  ok     rufus: ctl.flare warn (1.1 x Vs; flown 1.16) -> it is nose-heavy for its elevator: the CG 0.15 m further aft (a lighter engine, or the wing moved forward by about that) - near the stall a bigger elevator barely helps
+DOCTORED - each defect fails on its own row, with a fix
+  ok     the fin shrunk to 30 %: yaw.Vv fail (0.007) -> the fin is too small or too close: grow it by 0.58 m2 (moving it aft would take 8 m: the area is what is missing)
+  ok     the fin a sliver (12 %): yaw.Vv fail (0.003) -> the fin is too small or too close: grow it by 0.76 m2 (moving it aft would take 28 m: the area is what is missing)
+  ok     the fin dragged forward to 1.2 m behind the wing: yaw.Vv fail (0.007) -> the fin is too small or too close: grow it by 1.93 m2 (moving it aft would take 3 m: the area is what is missing)
+  ok     the stab shrunk to 40 %: pitch.Vh fail (0.145) -> grow the stabiliser by 1.07 m2 (moving it aft would take 5 m: the area is what is missing)
+  ok     the tail pulled 1.2 m forward: pitch.sm fail (-0.021) -> move the CG forward by 0.12 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+  ok     no aileron: ctl.aileron fail (0) -> longer or wider ailerons (their span outboard counts most)
+  ok     the wing 0.4 m aft of the CG: ctl.flare fail (1.35) -> it is nose-heavy for its elevator: the CG 0.34 m further aft (a lighter engine, or the wing moved forward by about that) - near the stall a bigger elevator barely helps
+  ok     the engine 0.8 m forward: ctl.elevator pass (0.086), ctl.flare warn (1.18 x Vs) -> it is nose-heavy for its elevator: the CG 0.2 m further aft (a lighter engine, or the wing moved forward by about that) - near the stall a bigger elevator barely helps
+SWEEPS - the physics points the right way
+  ok     fin area x0.6..1.5 -> yaw stiffness rises: 0.0755 0.0839 0.0902 0.0960 0.1001
+  ok     fin area x0.6..1.5 -> dutch-roll damping (zeta x wn) rises: 0.3935 0.4274 0.4509 0.4702 0.4802
+  ok     fin area x0.6..1.5 -> the spiral root rises (less stable): 0.0438 0.0449 0.0457 0.0465 0.0473
+  ok     dihedral 0..6 deg -> dihedral effect grows (Clb falls): -0.0205 -0.0473 -0.0743 -0.1018 -0.1295
+  ok     dihedral 0..6 deg -> the spiral root falls (more stable): 0.0536 0.0418 0.0299 0.0180 0.0058
+  ok     tail moved -0.6..+0.6 m -> static margin rises: 0.149 0.164 0.177 0.186 0.189
+DATA AND DETERMINISM
+  ok     13 rows, every one with id/group/label/level/limit/why and a fix when not a pass
+  ok     the same build twice: the same check to the bit
+  ok     the bench renders every row (benchDesignHtml)
+THE BOOM - a stressed skin is a shell, a truss a truss
+  ok     the carbon mosquito's boom flies on a shell cluster (omega 617 rad/s)
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  ok     ...and the revert switch (shellBoom 0) is the soft truss again: 37.6 mm
+  ok     the Cub's tube-and-fabric fuselage stays a truss (no shell)
+THE MARGINS ARE THE GARAGE CG COLOURS
+  ok     cub: pitch.sm warn = the garage CG colour orange (worst corner 0.031, drawn 0.175 green)
+  ok     jodel: pitch.sm warn = the garage CG colour orange (worst corner 0.021, drawn 0.045 orange)
+  ok     cessna: pitch.sm pass = the garage CG colour green (worst corner 0.281, drawn 0.317 green)
+  ok     the Cub row follows GEN_MARGIN_BANDS: the orange edge raised over its margin -> pass becomes warn
+  ok     the pitch.sm row carries no margin number of its own (only GEN_MARGIN_BANDS)
+
+DESIGNCHECK: 31/32 ok, 1 FAIL
+GATE DESIGNCHECK: FAIL
+(exit code 1)
+=== FLEX ===
+--- shard 0/3 (325.0 s) ---
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+--- shard 1/3 (239.0 s) ---
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+--- shard 2/3 (283.8 s) ---
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+=== LOAD ===
+LOAD — the sandbag test. FAR 23 normal category: LIMIT +3.8 g (no permanent
+set), ULTIMATE +5.7 g (no failure). Load laid out over the wing strips in
+proportion to their area, applied against the aeroplane's own inertia, and
+measured from the FREE-FALL jig shape. Deflection is % of semispan.
+
+Real light aircraft, for scale: ~0.3-1 % of semispan at 1 g, ~2-4 % at limit.
+
+airframe                     1.0 g    3.8 g LIMIT   5.7 g ULT    worst member @ult
+  GEN tubeFabric strut         0.18 %      0.68 %        1.02 %     37% of yield (wing)   ok
+  GEN tubeFabric cantilever    2.86 %     10.85 %       16.25 %    125% of yield (wing)   over yield
+  GEN wood strut               0.22 %      0.82 %        1.23 %     37% of yield (wing)   ok
+  GEN wood cantilever          2.11 %      7.91 %       11.73 %     99% of yield (wing)   ok
+  GEN alloy strut              0.08 %      0.29 %        0.44 %     29% of yield (wing)   ok
+  GEN alloy cantilever         1.01 %      3.81 %        5.70 %     83% of yield (wing)   ok
+  GEN carbon strut             0.08 %      0.32 %        0.48 %      9% of yield (wing)   ok
+  GEN carbon cantilever        1.10 %      4.15 %        6.21 %     24% of yield (wing)   ok
+  GEN aluTube strut            0.52 %      2.00 %        3.01 %     38% of yield (wing)   ok
+  GEN aluTube cantilever       6.90 %     25.32 %       37.26 %    105% of yield (wing)   over yield
+  GEN glass strut              0.09 %      0.36 %        0.54 %     48% of yield (wing)   ok
+  GEN glass cantilever         1.23 %      4.67 %        7.32 %    148% of yield (wing)   *** DID NOT SURVIVE
+  GEN softShell strut          0.76 %      2.88 %        4.34 %     35% of yield (wing)   ok
+  GEN softShell cantilever    17.22 %     82.19 %       83.11 %     46% of yield (wing)   folds, as built (the soft shell: a cantilever wing on its poles folds (the user 12 Nov: "it should crumble"))
+  GEN tubeFabric biplane       0.23 %      1.16 %        1.79 %    164% of yield (wire)   over yield
+  GEN wood biplane             0.20 %      1.01 %        1.57 %     15% of yield (wing)   ok
+
+OVER YIELD AT ULTIMATE — reported, deliberately NOT gated:
+    GEN tubeFabric cantilever — 125% of yield
+    GEN aluTube cantilever — 105% of yield
+    GEN glass cantilever — 148% of yield
+    GEN tubeFabric biplane — 164% of yield
+  The load is right and the force is right (the root bending moment
+  checks out by hand), but the ALLOWABLE is coarse: `A = lin/rho` gives
+  ONE area for the whole wing class, and the worst member here is not a
+  spar cap — it is the 3.4 m LIFT STRUT, which a real aeroplane sizes
+  separately. The wood row is the loud case because it pairs a big
+  section (12.9 cm2) with a small allowable (39 MPa crushing), i.e. a
+  WOODEN lift strut, which nobody builds: wooden aeroplanes use steel
+  struts, and the Jodel is a cantilever precisely to avoid the joint.
+  Gating this would be gating the proxy, not the aeroplane. What it is
+  really saying is that strut sizing wants its own area, and that is a
+  materials-model change, not a load-test result.
+
+STOCK BUILD, right wing seen from the front, root -> tip.
+Full height = 1.02 % of semispan (5.1 cm at the tip).
+  5.7 g ULTIMATE   tip 1.02 % = 5.1 cm
+                         ===
+                     =======
+                  ==========
+               =============
+             ===============
+       =====================
+    ========================
+  3.8 g LIMIT   tip 0.68 % = 3.4 cm
+                            
+                            
+                        ====
+                   =========
+               =============
+         ===================
+    ========================
+  1.0 g level   tip 0.18 % = 0.9 cm
+                            
+                            
+                            
+                            
+                            
+                ============
+    ========================
+
+  spanwise profile (% of semispan), station z in metres:
+    z           0.36   1.91   3.45   5.00
+    1.0 g       0.00   0.04   0.12   0.18
+    3.8 g       0.00   0.15   0.47   0.68
+    5.7 g       0.00   0.23   0.71   1.02
+
+THE TAIL — the stab under bags, the fin on its side, on every material
+airframe                     surface   1.0 g    3.8 g LIMIT   5.7 g ULT    worst member @ult
+  GEN tubeFabric             stab     1.14 %      4.24 %        6.07 %     25% of yield (tail)   ok
+  GEN tubeFabric             fin     -0.21 %     -0.79 %       -1.18 %      9% of yield (wire)   ok
+  GEN wood                   stab     0.86 %      3.24 %        4.74 %     26% of yield (tail)   ok
+  GEN wood                   fin     -3.11 %    -11.67 %      -17.27 %     20% of yield (tail)   ok
+  GEN alloy                  stab     0.55 %      2.10 %        3.14 %     20% of yield (tail)   ok
+  GEN alloy                  fin     -0.75 %     -2.86 %       -4.28 %      5% of yield (tail)   ok
+  GEN carbon                 stab     0.60 %      2.30 %        3.41 %      6% of yield (tail)   ok
+  GEN carbon                 fin     -0.45 %     -1.69 %       -2.54 %      1% of yield (tail)   ok
+  GEN aluTube                stab     1.90 %      6.58 %        8.83 %     23% of yield (tail)   ok
+  GEN aluTube                fin     -0.51 %     -1.95 %       -2.93 %      1% of yield (tail)   ok
+  GEN glass                  stab     0.68 %      2.58 %        3.82 %     34% of yield (tail)   ok
+  GEN glass                  fin     -2.40 %     -9.04 %      -13.43 %     24% of yield (tail)   ok
+  GEN softShell              stab     1.95 %      6.73 %        9.00 %     21% of yield (tail)   ok
+  GEN softShell              fin     -0.71 %     -2.68 %       -4.02 %      2% of yield (tail)   ok
+  TWIN BOOM tubeFabric       stab    -2.13 %     -6.41 %       -8.30 %     37% of yield (tail)   ok
+  TWIN BOOM tubeFabric       fin     -0.41 %     -1.57 %       -2.35 %      4% of yield (tail)   ok
+  V-TAIL tubeFabric          stab   *** NOT MEASURABLE: no HF/HR spar stations (the stab has no tagged truss on this airframe) — OWED (REVIEW D4: no spar truss)
+  V-TAIL tubeFabric          fin    *** NOT MEASURABLE: no VF/VR spar stations (the fin has no tagged truss on this airframe) — OWED (REVIEW D4: no spar truss)
+
+THE FIN'S SIDE DEFLECTION IS REPORTED, NOT GATED — the lattice has two
+chords where the real fin has a skin (see the note in this file):
+    tubeFabric fin — -1 % of its height at ultimate
+    wood fin — -17 % of its height at ultimate
+    alloy fin — -4 % of its height at ultimate
+    carbon fin — -3 % of its height at ultimate
+    aluTube fin — -3 % of its height at ultimate
+    glass fin — -13 % of its height at ultimate
+    softShell fin — -4 % of its height at ultimate
+    twin fin — -2 % of its height at ultimate
+  GEN tubeFabric strut: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN tubeFabric cantilever: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN wood strut: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN wood cantilever: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN alloy strut: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN alloy cantilever: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN carbon strut: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN carbon cantilever: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN aluTube strut: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN aluTube cantilever: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN glass strut: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN glass cantilever: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN softShell strut: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN softShell cantilever: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN tubeFabric biplane: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN wood biplane: wire-braced, bilinear by construction — held to "grows", not to linear
+
+  FAIL  every airframe survived the ultimate load
+  ok    D4: the rig refuses the V-tail's stab and fin, naming the missing tag
+  ok    P4: every tail surface survived its ultimate case
+  ok    P4: the stab stays inside 10 % of its semispan at ultimate
+  ok    deflection grows with load on every airframe
+  ok    deflection scales with load (linear, +/-15%)
+  ok    every case was measured
+failed: every airframe survived the ultimate load
+GATE LOAD: FAIL
+(exit code 1)
+
+──────── summary ────────
+WEIGHT    PASS    30.2 s
+DESIGNCHECK FAIL   305.8 s
+FLEX      PASS   325.0 s  [3 shards]
+LOAD      FAIL   524.7 s
+total           1185.7 s
+wall             858.8 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

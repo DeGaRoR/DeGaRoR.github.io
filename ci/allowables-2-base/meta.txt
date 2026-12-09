@@ -1,0 +1,12 @@
+job allowables-2-base
+ref 5802d55cc067691ab543b9521081d228eaad715d -> 5802d55cc067691ab543b9521081d228eaad715d
+start 2026-12-09T12:36:02Z
+nproc 4
+build 0
+cwd /workspace/wt-job-allowables-2-base
+cmd:
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DESIGNCHECK,FLEX,LOAD,WEIGHT ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh allowables-2-base
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGCERT,DMGINST,DMGSCAR ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh allowables-2-base
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGFABRIC,JOINPARITY,REALBAND ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh allowables-2-base
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=CERTGATES,BOOMBOX,ULTRALIGHT ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh allowables-2-base
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TREECRASH ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh allowables-2-base

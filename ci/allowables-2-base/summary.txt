@@ -1,0 +1,17 @@
+# verbatim: GATE lines and FAIL lines, in run order
+=== CMD 2026-12-09T12:36:02Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DESIGNCHECK,FLEX,LOAD,WEIGHT ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh allowables-2-base
+GATE WEIGHT: PASS
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+GATE DESIGNCHECK: FAIL
+GATE FLEX: PASS
+GATE FLEX: PASS
+GATE FLEX: PASS
+  FAIL  every airframe survived the ultimate load
+GATE LOAD: FAIL
+
+# parsed table (ID STATUS | first failing line)
+WEIGHT PASS
+DESIGNCHECK FAIL | FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+FLEX PASS
+LOAD FAIL | FAIL  every airframe survived the ultimate load
+BATTERY: FAIL — never deliver red.
