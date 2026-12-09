@@ -6892,6 +6892,9 @@ function clampSpec(spec) {
   if (S.gear.twSwivel === true && S.gear.twMode == null) S.gear.twMode = 'lock';
   delete S.gear.twSwivel;
   if (!['lock', 'fixed', 'skid', 'steerlock'].includes(S.gear.twMode)) delete S.gear.twMode;   // (WS-175: 'steerlock' the P-51's)
+  // WS-237: THE TAIL SPRING'S LEAF PACK (61_gen_frame LEAF) - 2 to 4 leaves; 1 (or no key) is the single leaf every build
+  // flew, so no key: a saved build without it flies as it did; a taildragger's leaf spring only (a tricycle's nose leg, floats, the PC-6 oleo strut: no key)
+  if (S.gear.twLeaves != null) { const n = Math.round(+S.gear.twLeaves); if (n >= 2 && S.gear.type === 'taildragger' && !S.gear.twOleo) S.gear.twLeaves = Math.min(4, n); else delete S.gear.twLeaves; }
   // LAZAIR (24 Nov): THE V TIPS' WHEELS (the join's gear.vTip, a single body's V hung down: tail.type 'v', vAngle < 0) -
   // mode 'tail' (the tail contact is the two tips: a taildragger's), 'extra' (two more rolling contacts, castoring or
   // fixed); R the wheel's radius, fork the hub's drop past the tyre under the tip, z the tips' lateral place, x / y an

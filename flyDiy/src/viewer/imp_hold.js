@@ -16,7 +16,16 @@
 (() => {
   'use strict';
   const TRIES = 4;                                    // BAKE-RETRY's bound: 2 / 4 / 8 / 16 s
-  const bad = c => !!c && (c.cover < 0.005 || c.mean < 8);
+  // THE EMPTY FLOOR, PER SERIES (A0 8 Dec, after the user's layers 33 and 57 read EMPTY on all 5 tries): a SNAG sheet (a dead
+  // trunk and its few bare limbs) and every dead_* species draw ~1 % of their sheet when good - birch Birch2_21 / snag 1.06 %,
+  // pine_lampi / snag 1.04 %, dead_deciduous Dead2 0.97 % on the box, 0.46 % on the user's - so the one 0.5 % floor called
+  // them EMPTY and hid their far cards for good. Those read EMPTY only below 0.1 %; the live series keep 0.5 %; BLACK (mean
+  // byte < 8) stays for every series. The bake writes the floor on its check (c.floor = floorOf(tag)).
+  const FLOOR = 0.005, THIN_FLOOR = 0.001;
+  const thin = tag => !!tag && (tag.series === 'snag' || /^dead_/.test(String(tag.key || '')));
+  const floorOf = tag => thin(tag) ? THIN_FLOOR : FLOOR;
+  const empty = c => !!c && c.cover < (c.floor > 0 ? c.floor : FLOOR);
+  const bad = c => !!c && (empty(c) || c.mean < 8);
   const make = io => {
     const held = [], dia = [], uL = [], state = [];
     let retries = 0, gaveUp = 0;
@@ -26,7 +35,7 @@
       if (io && io.apply) io.apply(l, shown, dia[l] !== undefined ? dia[l] : null);
     };
     const H = {
-      TRIES, bad,
+      TRIES, bad, empty, floorOf,
       // the one-layer materials' uLayer: one object a layer, so a hold reaches every material made from that sheet
       layerU: l => uL[l] || (uL[l] = { value: held[l] ? -1 : l }),
       held: l => !!held[l],
@@ -44,7 +53,7 @@
           return 'shown';
         }
         apply(l, false);
-        const why = (c.cover < 0.005 ? 'EMPTY' : 'BLACK') + ' (drawn ' + (c.cover * 100).toFixed(2) + ' %, mean byte ' + c.mean.toFixed(1) + ')';
+        const why = (empty(c) ? 'EMPTY' : 'BLACK') + ' (drawn ' + (c.cover * 100).toFixed(2) + ' %, mean byte ' + c.mean.toFixed(1) + ')';
         if (n < TRIES && typeof rebake === 'function' && !(io && io.retryOn && !io.retryOn())) {
           state[l] = 'retry'; retries++;
           const ms = 1000 * Math.pow(2, n + 1);
@@ -61,7 +70,7 @@
     };
     return H;
   };
-  const IMP_HOLD = { make, TRIES, bad };
+  const IMP_HOLD = { make, TRIES, bad, empty, floorOf, FLOOR, THIN_FLOOR };
   if (typeof window !== 'undefined') window.IMP_HOLD = IMP_HOLD;
   if (typeof globalThis !== 'undefined') globalThis.IMP_HOLD = IMP_HOLD;
   if (typeof module !== 'undefined' && module.exports) module.exports = IMP_HOLD;

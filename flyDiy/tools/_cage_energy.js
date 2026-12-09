@@ -3498,18 +3498,26 @@ function fitOf(cand, opts) {
                  rule: r.rule || null, pods: r.pods || null, jms: r.jms || null } : null;
   } finally { EN.vessels = keep; FIT_ASKING = false; }
 }
-function relayout() {
+function relayout(append) {
   const ctx = LAST.ctx;
   if (!ctx || !window.THREE) return;
   const { scene } = ctx;
+  // WS-260 (-29): THE LAYER KEEPS ITS PLACE IN THE SCENE. A relayout outside the chain (the nose shaping's last slice,
+  // a drag's release) took the group out and added the new one LAST - after the hinge layer the chain builds behind it -
+  // so the scene's order depended on whether the tank settled before or after a build (GATE INSTANT, the Cub's rimW,
+  // paxLen, dashDepth, shoulderT: the same objects in another order). Outside the chain the new group stands where the old
+  // one stood; the chain's own run (PAGE.post: relayout(true)) appends it in the chain's order, as before
+  let slot = -1;
   if (group) {
     group.traverse(c => { if (c.geometry && c.geometry !== CLASH_GEO && !(c.geometry.userData && c.geometry.userData.keep)) c.geometry.dispose(); });
+    if (!append && group.parent === scene) slot = scene.children.indexOf(group);
     scene.remove(group);
     group = null;
   }
   group = new THREE.Group();
   group.name = 'cageLayer:energy';
   scene.add(group);
+  if (slot >= 0 && slot < scene.children.length - 1) { const ch = scene.children; ch.splice(ch.length - 1, 1); ch.splice(slot, 0, group); }
   group.updateMatrixWorld(true);
   const inv = new THREE.Matrix4().copy(group.matrixWorld).invert();
   const t0 = msNow();
@@ -3643,7 +3651,7 @@ PAGE.post = ctx => {
     if (!BAYS.find(b => b.key === v.bay) && !(v.bay === 'strut' && !legacyFit()) &&
         !(!legacyFit() && core().BAYS && core().BAYS[v.bay] && core().BAYS[v.bay].mount)) v.bay = (BAYS[0] || {}).key || 'nose';
   if (HAS_DOM) { mountPanel(); renderPanel(); }
-  relayout();
+  relayout(true);   // (the chain's run: appended in the chain's order, as every layer's group)
 };
 // a preset or a reset on the bench is a new aeroplane: it gets the default tank
 const prevLoad = PAGE.load;

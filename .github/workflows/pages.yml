@@ -3,6 +3,11 @@
 # Settings > Pages > Source to "GitHub Actions".
 # EXCLUDED (checked 2 Dec against index.html, dev.html, sw.js and src/: no served file loads them; bugReports appears
 # only in a code comment): flyDiy/reports (test evidence), flyDiy/screenshots, flyDiy/bugReports, flyDiy/tools/perf.
+# TIER 1 (8 Dec 2026, flydiy-notes/PAGES-SIZE-STUDY-2026-12-08.md; ~1.31 GB raw): files no shipped html/js/json/css/
+# svg/txt/xml names (checked on all 5,493 text files of master f3b86e723): ecurieDeLegende/NOSYNC (originals),
+# ContribuerVoler/versionsOld, processor/oldVersions, XBC/archive, every .blend/.blend1/.psd/.xcf/.odt/.docx/.zip
+# (sources and office files), Recycle2's two *upscayl* PNGs, flyDiy/assets/jodel_structure/*.obj (raw models).
+# Exclusions only: git keeps every file; take a line out to serve it again.
 name: pages
 on:
   push:
@@ -18,10 +23,11 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # checkout ~1.5 min + upload ~1.5 min + up to three 10-min deploy tries + a 1-min pause
+    timeout-minutes: 45
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url || steps.deployment_retry2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,14 +39,68 @@ jobs:
             !/flyDiy/screenshots/
             !/flyDiy/bugReports/
             !/flyDiy/tools/perf/
+            !/ecurieDeLegende/NOSYNC/
+            !/ContribuerVoler/versionsOld/
+            !/processor/oldVersions/
+            !/XBC/archive/
+            !*.blend
+            !*.blend1
+            !*.psd
+            !*.xcf
+            !*.odt
+            !*.docx
+            !*.zip
+            !/Recycle2/*upscayl*
+            !/flyDiy/assets/jodel_structure/*.obj
       - name: Drop the folders no page serves
         run: |
           rm -rf .git .github .claude
           rm -rf flyDiy/reports flyDiy/screenshots flyDiy/bugReports flyDiy/tools/perf
+          rm -rf ecurieDeLegende/NOSYNC ContribuerVoler/versionsOld processor/oldVersions XBC/archive
+          find . -type f \( -iname '*.blend' -o -iname '*.blend1' -o -iname '*.psd' -o -iname '*.xcf' -o -iname '*.odt' -o -iname '*.docx' -o -iname '*.zip' \) -delete
+          rm -f Recycle2/*upscayl* flyDiy/assets/jodel_structure/*.obj
           du -sh .
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      # SIZE GUARD (8 Dec 2026, the user via A0): the site must not creep up unnoticed. It measures the UNCOMPRESSED
+      # TAR that upload-pages-artifact builds ($RUNNER_TEMP/artifact.tar, the size deploy-pages warns about) - not the
+      # zipped artifact GitHub's API lists (~16 % smaller). The tar was 2,956,810,240 bytes before pages-slim-1 (run #39)
+      # and 1,544,536,030 after it (run #40). The limit, 3.5 GiB, passes both: it can never block today's deploys, with
+      # or without the slim, and stops only real growth. (First version, hotfix 102-107: 2.5 GiB set from the zipped
+      # size, so it blocked the full-size tar in run #39 - fixed here.) GitHub's documented limits: a published site
+      # "may be no larger than 1 GB", a deployment times out after 10 minutes, Pages won't try past ~10 GB.
+      - name: Size guard (uncompressed tar, limit 3.5 GiB)
+        env:
+          PAGES_MAX_BYTES: '3758096384'
+        run: |
+          size=$(stat -c %s "$RUNNER_TEMP/artifact.tar")
+          echo "Pages artifact, uncompressed tar: $size bytes (guard $PAGES_MAX_BYTES)" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$size" -gt "$PAGES_MAX_BYTES" ]; then
+            echo "::error title=Pages tar too big::the uncompressed tar is $size bytes, over the $PAGES_MAX_BYTES-byte guard. Not deploying; the live site is unchanged."
+            exit 1
+          fi
+      # DEPLOY WITH RETRY (8 Dec 2026): GitHub-side transient failures, 4 of 38 runs (#8, #17, #36, #38; the same
+      # 2.47 GB deployed the other 34 times, a good deploy takes 2-4 min; a re-run fixed each):
+      #  1. #36: "No artifacts named github-pages were found" after 3 min - the just-uploaded artifact not yet
+      #     visible to deploy-pages. Covered by the 60 s pause before the first retry.
+      #  2. #8/#38: "Timeout reached, aborting!" - the deploy hung for deploy-pages' 10-min wait. deploy-pages caps
+      #     its `timeout` input at 600000 ms (run #40 warned "timeout set to the maximum"), so each try keeps the
+      #     default 10 min; the retry is what covers it.
+      #  3. #17: "Deployment failed, try again later" in 6 s - a GitHub-side error; the retry covers it.
+      # The same uploaded artifact is deployed again up to two more times, so one flaky deploy no longer leaves
+      # the site behind master.
       - id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Pause before the retry (lets a just-uploaded artifact become visible)
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+      - id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - id: deployment_retry2
+        if: steps.deployment.outcome == 'failure' && steps.deployment_retry.outcome == 'failure'
         uses: actions/deploy-pages@v4
