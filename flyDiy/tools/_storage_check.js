@@ -187,6 +187,28 @@ function run(mut) {
     return true;
   };
   ok(slotsOk(m) && slotsOk(back), 'every inside / apron slot holds one aeroplane at most');
+  // A FIELD THAT LOSES ITS TIE-DOWN (AFB39, 10 Dec; A0's condition for landing: the user's AFB (39) save takes away the car park that held
+  // Skyline Altiport's one spot). A save made with an aeroplane on that spot, loaded by a game whose cook stands none there: long-term in
+  // the club it belongs to - itself, its data and its wear kept, nothing charged - and from there back onto the floor
+  {
+    const SP = C.PREM_STORE.spots, was = SP.tw_ski;
+    try {
+      SP.tw_ski = 1;
+      let a = clone(D); a.clock = 36000; a.wallet = 777; a.mode = 'career';
+      a.sheds.tw_ski = shed('club', 'tw_ski', { since: 1 });
+      a.fleet = { Tied: { hangar: null, aero: 'tw_ski', outSince: 0, foot: FOOT.cub, note: 'mine' }, Other: { hangar: 'HOME', aero: 'HOME', foot: FOOT.cub } };
+      a = R.playerNormalise(a);
+      const wear = R.playerWearNow(a, 'Tied'), saved = JSON.stringify(a);
+      ok(where(a, 'Tied').kind === 'outside' && where(a, 'Tied').slot === 0 && wear > 0, 'Skyline with its one spot: the aeroplane tied down on it (wear ' + wear.toFixed(3) + ')');
+      SP.tw_ski = 0;
+      const b = R.playerNormalise(R.playerMigrate(JSON.parse(saved))), W = where(b, 'Tied'), e = b.fleet.Tied;
+      ok(eq(Object.keys(b.fleet).sort(), ['Other', 'Tied']) && W.kind === 'long' && W.hangar === 'tw_ski' && W.aero === 'tw_ski', 'the spot gone: the saved aeroplane is long-term in Skyline's club, not lost (' + W.kind + ' in ' + W.hangar + ')');
+      ok(!!e && eq(e.foot, FOOT.cub) && e.note === 'mine' && Math.abs(R.playerWearNow(b, 'Tied') - wear) < 1e-3 && b.wallet === a.wallet && b.ledger.length === a.ledger.length, '...its data and its wear kept, nothing charged');
+      ok(eq(R.playerNormalise(clone(b)), b) && eq(b.fleet.Other, a.fleet.Other), '...once: the next load changes nothing, and no other aeroplane moved');
+      const fl = e ? R.playerMove(b, 'Tied', { kind: 'floor' }) : null;
+      ok(fl && fl.ok && where(fl.doc, 'Tied').kind === 'floor' && where(fl.doc, 'Tied').hangar === 'tw_ski', '...and it comes out of long-term onto the floor (' + ((fl && fl.why) || 'ok') + ')');
+    } finally { SP.tw_ski = was; }
+  }
 
   // ==== NEVER DRAWN ========================================================================================================
   const FS = loadStand(mut.stand ? mut.stand(rd('src/viewer/fleet_stand.js')) : rd('src/viewer/fleet_stand.js'));
@@ -339,6 +361,7 @@ const BREAKS = [
   ['the spots table drifts from the cook', { spots: s => Object.assign(s, { w3: 11 }) }],
   ['a move that ignores a full apron', { core: R => Object.assign(R, { playerMove: (doc, n, to, o) => (to && to.kind === 'outside' ? Object.assign(C.playerMove(doc, n, { kind: 'long' }, o), {}) : C.playerMove(doc, n, to, o)) }) }],
   ['the migration drops the overflow', { core: R => Object.assign(R, { playerNormalise: x => { const d = C.playerNormalise(x); for (const n of Object.keys(d.fleet)) if (d.fleet[n].kind === 'long') delete d.fleet[n]; return d; } }) }],
+  ['a field that loses its tie-down loses the aeroplane', { core: R => Object.assign(R, { playerNormalise: x => { const d = C.playerNormalise(x); for (const n of Object.keys(d.fleet)) if (d.fleet[n].kind === 'long' && d.fleet[n].aero === 'tw_ski') delete d.fleet[n]; return d; } }) }],
   ['FLEET_STAND draws a long-term aeroplane', { stand: sub("filter(n => F[n] && !F[n].hangar && F[n].aero && F[n].kind !== 'long')", 'filter(n => F[n] && F[n].aero)') }],
   ['FLEET_STAND ignores the apron slot', { stand: sub('r.at != null && r.at < L.length', 'false') }],
   ['an inside Fly from the door', { core: R => Object.assign(R, { playerFlyStart: (d, n) => { const s = C.playerFlyStart(d, n); return s.kind === 'inside' ? Object.assign(s, { start: 'door' }) : s; } }) }],
