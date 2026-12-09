@@ -1625,6 +1625,10 @@ const GATES = [
   // review is NOT registered because it is red on master until its finding is fixed: _genpairs_check.js (B10: the
   // lattice over paired configurations - the twin boom's two zero-length beams)
   { id: 'OBSTFRAME', file: '_obstframe_check.js', tier: 'core', wall: 5 },
+  // WS-258 (the Steam art, the user 7 Dec): the saved scenes (?scene=dock | apron) held to the world they were written
+  // for - the float's site and preset, the mooring station, the cargo on the deck off the lane and in the prop packs, the
+  // place hook's turn, the page's wiring; files only, ~1 s
+  { id: 'SCENES', file: '_scenes_check.js', tier: 'core', wall: 3 },
   // REVIEW 2026-10-04 (A5), registered with G1560 WORLD-STRIPS: every generated strip on the ground its record says -
   // walked at 2 m down its centreline and both edges, |elev - terrainH| < 0.5 m and no water, seeds 0-3 (seed 0's
   // A2 Pelham Field sat across a river); ~6 s
