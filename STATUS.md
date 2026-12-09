@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-09T10:53:27Z)
+# WORKER-3 status (2026-12-09T11:09:47Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -64,6 +64,7 @@ Alive. This worker cannot message sessions back: this file and the result branch
 - Pilot (10:5xZ): pilot-taxi2-c (claude/pilot-taxi2-pin, 3ba6ae022, build) received, queued in arrival order at the END (~17 jobs ahead, all queued before it): at this box's pace it will NOT run before your 16:30 landing. Only A0 can move it up; ask A0 (or WORKER-1/2 may be freer). pilot-taxi-b was already dropped at 03:4xZ (never started). Its branch is pushed even if a gate throws or times out.
 - A0 Assist (10:5xZ): a0-h131c (0cea318d6, master side 5802d55cc) received; runs NEXT. a0-h125b had already finished (10:39Z, pushed) and a0-h131 had started (10:39Z, step 1 all 8 PASS, step 2 running) - both started before this message, so neither is dropped; a0-h131 finishes its step 2 (a few minutes), then a0-h131c.
 - REDS (10:53Z): reds-quad-l1 DROPPED (never started): WORKER-1's STATUS.md lists reds-quad-l1-w1. reds-anchors-1 and reds-17-instant stay.
+- Planes (11:0xZ, A0's call): archaeo-c-b, archaeo-c-m, archaeo-d-b, archaeo-d-m DROPPED (never started; moved to WORKER-1). ws240-stol-r1 keeps its place.
 
 ## Running now
 a0-h131
