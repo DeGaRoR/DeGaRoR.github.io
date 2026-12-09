@@ -17,7 +17,9 @@
   NO VERDICT TAXICLEAR (still running)
   NO VERDICT LINEUP (still running)
   NO VERDICT TAKEOFF (still running)
-  NO VERDICT PILOT (still running)
   NO VERDICT OBSTACLE (still running)
   NO VERDICT WINCH (still running)
   NO VERDICT COMMITHYGIENE (still running)
+  GATE PILOT: PASS
+  GATE PILOT: PASS
+  GATE PILOT: PASS
