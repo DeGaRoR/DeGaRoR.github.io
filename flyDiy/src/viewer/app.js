@@ -13050,6 +13050,8 @@
     // (the skip hands the aeroplane to the autopilot, as every flight starts: the hand is one toggle away)
     try { if (manual && typeof setManual === 'function') setManual(false, 'skip'); } catch (e) {}
     try { destId = H.id; } catch (e) {}
+    // WS-255 (9 Dec, walk 4): the ladder opens on the approach card (79_story storyLadderStep's jump), not the take-off's
+    try { if (stLad) { storyLadderReset(); stLad.jump = true; } } catch (e) {}
     // (the pilot flies its own plan from its own final; no flip, A0 27 Oct)
     stSkipLast = { way, by: wayBy, again: wayAgain };
     return { ok: true, why: '', final: H.id, pose: P, way };

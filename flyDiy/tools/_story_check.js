@@ -650,6 +650,14 @@ async function ladderRun() {
     return { seen, L }; };
   const A = run(null);
   ok(A.seen.join() === ids.join(), 'a flight to HOME: every card in turn, none skipped', A.seen.join(' > '));
+  {  // WS-255 walk 4 (9 Dec): a flight that starts on the final (the skip) opens on the approach card, then one at a time
+    let L = Object.assign(M.storyLadderNew(), { jump: true }), t = 0; const seen = [];
+    for (const [ph, n] of [['INBOUND', 30], ['FINAL', 40], ['FLARE', 6], ['ROLLOUT', 15], ['STOPPED', 10]]) for (let k = 0; k < n; k++, t++) {
+      const r = M.storyLadderStep(L, { phase: ph, t, dHome: 3000, manual: false }); L = r.L;
+      const c = r.card ? r.card.id : null; if (seen[seen.length - 1] !== c) seen.push(c); }
+    ok(seen.join() === 'approach,landing' && !L.jump, 'a flight started on the final (the skip): the approach card first, then the landing - not the take-off and the four after it', seen.join(' > '));
+    ok(/try \{ if \(stLad\) \{ storyLadderReset\(\); stLad\.jump = true; \} \} catch \(e\) \{\}/.test(app), "the skip's final (storyFinalNow) opens the ladder with its jump");
+  }
   const B = run(70);
   ok(B.L.off && B.seen[B.seen.length - 1] === null && !B.seen.slice(B.seen.indexOf(null)).some(Boolean),
      'the player takes the controls: the ladder stops and stays off for the rest of the flight (the hand-back does not bring it back)', B.seen.join(' > '));
