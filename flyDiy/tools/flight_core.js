@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 01d1cb72d2cadc19
+// body-sha256: df709aa2d0b8c566
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -33846,7 +33846,7 @@ function makePilot(sim, def, world, opts) {
         engage('TAXI', 'DE', 'TAXI', { dr: SV.taxiRudder(0, 0.45), de: A.taxiDe ?? 0.30,
                                         gsp: alig > 0.5 && !trikeMerge && !(!trike && stripRoughOf(ap.route.from)) ? 4.5 : altiM ? (A.altiWalk ?? 1.2) : 2.4 });   // (TAIL-DOWN: a taildragger lines up on a rough strip at a walk, not 4.5 m/s - East Point's Cub)
         ap.trackHold = true;
-        const holdEnd = !trike && ap.stopAfterLineup;   // (below)
+        const holdEnd = !trike && !sim.hydro && ap.stopAfterLineup;   // (below)
         setStatus('lining up on the centreline', [
           cond('off centre', Math.abs(sCr), holdEnd ? 2.5 : 8, Math.abs(sCr) < (holdEnd ? 2.5 : 8), 'm'),
           cond('aligned', Math.round(Math.acos(clamp(alig, -1, 1)) * 57.3), holdEnd ? 6 : 9, alig > (holdEnd ? 0.9945 : 0.988), 'deg')]);
@@ -33856,6 +33856,7 @@ function makePilot(sim, def, world, opts) {
         // ...AND A TAILDRAGGER THAT STOPS AT THE HOLD ends where HOLD calls it lined (6 deg, 2.5 m - HOLD's `lined`), 9 Dec: ended
         // at LINEUP's 9 deg / 8 m (the Cub at HOME's hold after its 180: 8 deg), HOLD sent it back to a LINEUP already content,
         // twice (LINEUP>STOP>HOLD x2, DESTTO store:cub), and rolled on holdN 2's 18 deg - the taxi's roll 7.9 deg off the skip's (GATE LINEUP C)
+        // (Not on the water: the float Cessna held to it re-planned twice and water-taxied 2309 m before its roll, 81 m without - DESTTO ltd:floats)
         if (trikeMerge ? (alig > 0.9945 && Math.abs(sCr) < 2.0 && Math.abs(eR) < 0.10)
             : holdEnd ? (alig > 0.9945 && Math.abs(sCr) < 2.5 && Math.abs(eR) < 0.15)
                        : (alig > 0.988 && Math.abs(sCr) < 8 && Math.abs(eR) < 0.15)) {
