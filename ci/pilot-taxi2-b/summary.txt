@@ -1,3 +1,12 @@
+PILOTMATRIX FAIL  GATE PILOTMATRIX: FAIL (6 regressed)
+    GATE PILOTMATRIX: FAIL (6 regressed)
+SLOPE PASS
+STOL FAIL  FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: chinook def fly, roadster def fly, ul1 def fly, floatplane def fly, pusherPod def fly, radial fly, mw5 def fly, archaeopteryx def fly
+    FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: chinook def fly, roadster def fly, ul1 def fly, floatplane def fly, pusherPod def fly, radial fly, mw5 def fly, archaeopteryx def fly
+    FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 102.23 km/h, Vs0 78.64, TO 407 m)
+    FAIL twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def DIFFERS, 4 s DIFFERS, drawing =, design check + sheet DIFFERS (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
+    FAIL rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def DIFFERS, 4 s DIFFERS, drawing =, design check + sheet DIFFERS (pass Vref 57.64 km/h, Vs0 44.34, TO 76 m)
+    GATE STOL: FAIL
 TAXICLEAR FAIL  FAIL 10 the page's fleet pack (src/viewer/fleet_spots_pack.js) is this census  (STALE - re-cook: node tools/fleet_spots.js --cook)
     FAIL 10 the page's fleet pack (src/viewer/fleet_spots_pack.js) is this census  (STALE - re-cook: node tools/fleet_spots.js --cook)
     FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 6.33 m (billboard ob:tw_g_launch), driven 2.09 m (prop tw_s_summit/pilothut#bin_metal2))
