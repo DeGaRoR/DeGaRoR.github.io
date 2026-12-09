@@ -65,3 +65,31 @@ total            102.9 s
 wall              59.8 s  (jobs 2)
 
 BATTERY: PASS
+=== CMD exit=0 2026-12-09T08:30:17Z
+=== CMD 2026-12-09T08:30:17Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --only=HANGAR,NEWPLANE,PLANELISTS,DESIGN ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh chinook-dash-1
+=== PLANELISTS ===
+  selftest files: a test copy nobody reads: red (ok)
+  selftest the floats draft shown to a player before its file lands: red (ok)
+GATE PLANELISTS: PASS
+=== DESIGN ===
+RETRACT-LAB: node true, a page true, ?retract=lab true, dev true
+  61 rows, 291 options (0 declared with reasons), 34 archetypes (32 live)
+GATE DESIGN: PASS
+[run_gates] 3/4 jobs done · running NEWPLANE 30 s
+=== NEWPLANE ===
+  ok     random 20796#4: composed and built (ul1 pusher flat low trike, empty 336 kg)
+  67 ok, 0 failed, 43.3 s
+GATE NEWPLANE: PASS
+=== HANGAR ===
+1492 checks
+GATE HANGAR: PASS
+
+──────── summary ────────
+PLANELISTS PASS     7.4 s
+DESIGN    PASS    14.9 s
+NEWPLANE  PASS    43.3 s
+HANGAR    PASS     1.5 s
+total             67.1 s
+wall              43.4 s  (jobs 2)
+
+BATTERY: PASS
