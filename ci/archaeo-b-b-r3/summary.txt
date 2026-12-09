@@ -18,6 +18,7 @@ DESTTO FAIL  FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAX
     GATE DESTTO: FAIL
     GATE DESTTO: PASS
 DMGCERT PASS
+DMGCERTCOST PASS
 DMGGEAR FAIL  FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
     FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
     FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
@@ -27,6 +28,8 @@ DMGGEAR FAIL  FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR
     FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0R:root, gearR:gear, wing0L:root, fin:attach, wing1R:strut, wing1L:interplane, wing1L:strut; a wing member broke
     GATE DMGGEAR: FAIL
 DMGMEMBERS PASS
+DMGNOSE PASS
+DMGWIND PASS
 LEAVES PASS
 PHONEFX FAIL  FAIL the render scale is the preset's (1) while profile.js scale is null
     FAIL the render scale is the preset's (1) while profile.js scale is null
