@@ -2,3 +2,7 @@
       at Module.require (node:internal/modules/cjs/loader:1527:12)
       at require (node:internal/modules/helpers:147:16)
   Node.js v22.23.5
+## step 2/3: cd flyDiy && node tools/build.js && git status --short | head -20   [exit 0]
+   M sw.js
+   M tools/flight_core.js
+   M version.json
