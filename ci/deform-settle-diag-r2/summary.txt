@@ -1,0 +1,4 @@
+## step 1/1: cd flyDiy && DMGSETTLE_DIAG=$(pwd)/settle_diag.txt node tools/_dmg_settle_check.js ; echo ===DIAG=== ; cat settle_diag.txt   [exit 0]
+    node 52 WR p=-85.442,300.000,-1.775 rest=1.390,1.266,-5.350 r=0.000 so=0.000 yGround=-0.000
+    cover c8b95a2: 915 vertex-uses, y -0.264..0.038, lowest at -83.260,299.736,-2.619 v=9288 sag=0.076 layer=wing restV=0.896,1.434,-3.044 | lowest UNDRAPED y=-0.188 (v=9288, sag 0.076)
+    cover ca85fb0: 3333 vertex-uses, y -0.188..0.038, lowest at -84.607,299.812,-2.297 v=3725 sag=0 layer=wing restV=0.908,1.459,-4.492 | lowest UNDRAPED y=-0.188 (v=3725, sag 0)
