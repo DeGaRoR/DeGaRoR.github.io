@@ -170,6 +170,8 @@ function landThenDepart(key, check, trace, doctor, lead) {
   check(iRoll > 0 && pre.every(p => ['DEPART', 'TAXI', 'LINEUP', 'STOP', 'HOLD'].includes(p)), tag + 'leg 2 goes from the landing stop to its take-off (DEPART -> TAXI|STOP -> HOLD -> ROLL)', ph.join('>'));
   if (lead === 'short') check(pre.includes('TAXI'), tag + 'off a short strip the next leg taxis before it rolls', ph.join('>'));
   check(ph.includes('LIFTOFF') && ph.includes('CLIMB'), tag + 'leg 2 takes off', ph.join('>'));
+  // 9 Dec: every row here passed while the float Cessna re-planned its line-up twice and water-taxied 2309 m (master 81 m, the twin 6 m)
+  if (wet) check(taxiM < 300, tag + 'leg 2 rolls near where it stopped on the lane (under 300 m on the water before the roll)', taxiM.toFixed(0) + ' m, ' + ph.join('>'));
   check(r2.outcome === 'completed' && ap.phase === 'STOPPED' && w3.id === P.b, tag + 'leg 2 flies to ' + P.b + ' and lands there', r2.outcome + ' ' + ap.phase + ' ' + w3.kind + ' ' + w3.id + ' after ' + r2.t.toFixed(0) + ' s' +
         (r2.outcome !== 'completed' ? ' | ' + r2.verdicts.map(v => v.t + ' ' + v.code + ': ' + v.note).join(' / ') : ''));
   check(!r2.verdicts.some(v => /rejected|wrong-surface|taxi-lost/.test(v.code)), tag + 'no rejected take-off, no wrong surface, no lost taxi', r2.verdicts.map(v => v.code).join(','));

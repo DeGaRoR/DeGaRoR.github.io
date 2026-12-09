@@ -321222,6 +321222,31 @@ Only src/core/43_pilot.js and 39b_servos.js (the pilot's). Plan: D:/Dev/flydiy-n
 - RED, NAMED, HARNESS: HOUSEWORKER G844 x3 - NOT the ramp: on base 4e8eae190 the local page in node has all four parked aeroplanes (ob:o1, af_park2, o2, o3) still pending at 120 s; the ramp's +1 entry shifted the timing so local landed o3 and the worker did not (differ ob:o3). The parked capture in node never lands: owner premises / HOUSEWORKER. DMGLOOK jodel trunk-0 "c": a wall-clock row (3.21 ms loaded, 2.51 ms at jobs 1, limit 2 ms).
 - FRAMECOST: bufferSubData 3 -> 13 calls, bytes 768 -> 19072, cub taxi bindBuffer 2 -> 13 (perf-lead-24, by design per PERF-LEAD); onBeforeRender 1 -> 4 (perf-lead-24's scene hook + ws138-kit-5's runway glow Points); draws.main fell 220-250 per row. PERF-LEAD's re-baseline (perf-lead-25-rebase: steady views, a GROW row, the ALLOW rows) follows this train.
 
+## READY claude/ready/ws151-hunting-1 (PILOT, 3 Dec 2026) - WS-151: the DC-3's taxi and the expert's slow rudder hunt
+Base: claude/ready/ws109-final-2 (with gear-taxi-a-1) + origin/master; only src/core/43_pilot.js and 39b_servos.js.
+- THE DC-3 TAXIES (the user 1 Dec: "The DC-3 taxies like crap. The autopilot overcorrects ... misses the line by metres").
+  Not the wheelbase alone and not the tail wheel's place: the card's lockable wheel is UNLOCKED to taxi (heavy), so it castors
+  and the TAXI phase steers on the toe brakes (43 G3800: brakeD = brakeCastK (SEL.dr - brakeCastD eR) / 0.85, +-0.8) with fixed
+  gains. The yaw answers as kz^2 / track (inertia over the brakes' moment, the grip going with the weight): DC-3 4.54 m, the Cub
+  2.25, the Chinook 1.46, the Jodel 1.41. YAW_R = max(1, (kz^2/track) / 2.25); the gain / YAW_R, the rate term x YAW_R^1.6.
+  The light set flies YAW_R 1 (their taxi to the bit). DC-3 from HOME's stand (gear_trace, 400 s): before still in TAXI at 400 s
+  (Expert and Student, heading +-25-55 deg at a 13 s period, the brake slamming +-0.8); after on the runway at 304-306 s,
+  lift-off 336 / 361 s; heading error rms 20.6 -> 17.4 deg. (A moved tail wheel cannot help: a castoring wheel steers nothing.)
+- THE EXPERT CATCHES ITS OWN SLOW HUNT (the user: "the expert should really catch itself doing that ... a global 'stop
+  hunting'"). Measured: the route's rudder reversals are the yaw-rate terms' (yawDampK / yawRateK: at a quarter gain jodel 11.8,
+  metal 10.3 /min; betaK / ariK are per-aircraft in 62_gen_aero and move nothing). 39b: a slow scorer at the judges' own scale
+  (huntAmp 0.03 reversals, a huntWin 30 s memory): over huntMax 10 /min the yaw-rate terms wind down (yawHuntK, 0.25 at least),
+  under huntBack 6 they come back (0.005 /s; off the route 0.05 /s). ONLY ON THE DRAWN ROUTE AND ITS HOLD (43 SV.huntOK = ROUTE |
+  LOITER): from a circuit's climb on, it moved the Chinook Student's downwind and its touch to 107 m past 02/20's aim (80 without).
+  GATE ROUTE: jodel 15.2 -> 11.1, metal 23.9 -> 4.7 rudder reversals /min (PILOTACT's 12). A rudder that does not hunt is untouched.
+  Wired on the rudder only (the aileron's 2 /min and the elevator showed no hunt); the same scorer is the pattern for them.
+- Gates (fix vs the same tree without the WS-151 commits, FAIL rows by name): ROUTE, PILOTACT, APSMOOTH, PILOT, PILOTMATRIX,
+  TAKEOFF, TAXICLEAR, TAILWHEEL, WS109, ARCHETYPES, DESTTO, LINEUP - the only differences: the two ROUTE reversal rows red on the
+  base, green here. WS109 PASS (the Chinook Student at 80 m of 80: no margin, as on the base). ARCHETYPES' LS4 rejected-takeoff as
+  the base (the wider scorer had capsized it).
+- Owed: a DC-3 taxi row in a gate (with PLAN 3's one ground-turn law); the user's "differential power" for twins (plan 3, a6).
+
+
 ## WS-141 - A SNOW STRIP IS THE GROUND'S OWN SNOW, GROOMED (A0 agent, 30 Nov 2026; claude/ws141-snow-runway off origin/master 2b6aaae43, not pushed)
 The user, 30 Nov ~21:25, on Ardent Altiport (mt_strip, look 'powder'): "the snow material for the runway is rubbish, it absolutely
 does not blend" - a flat olive-grey rectangle with hard edges on the bright summit snow. WHY (arithmetic, then the gate): the pavement's
