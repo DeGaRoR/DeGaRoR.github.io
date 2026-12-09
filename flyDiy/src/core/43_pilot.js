@@ -1276,7 +1276,10 @@ function makePilot(sim, def, world, opts) {
   // well inside it. The quad (four engines out on the wing, bankSlew 0.13 = 0.05 wRoll) needs 2 bankLim / bankSlew =
   // 6.15 s to reverse its bank: 2.9 of them a period, and it S-turned +-40 deg at the bank limit for the whole downwind
   // (L1 5-8 s levelled it at t+24-29 s, so did bankSlew x2). The period is held to at least 3.5 reversals: every file
-  // in builds/ and tools/fixtures/ reverses in 5.06 s or less (the STOL C172 4.55) and keeps 4.0 exactly
+  // in builds/ and tools/fixtures/ reverses in 5.06 s or less (the STOL C172 4.55) and keeps 4.0 exactly. tau reads the
+  // CARD's A.bankLim, not the flown bankLim (x ST.bank, PRF.bankK) - on purpose: conservative, and the fleet stays bit for
+  // bit (an Expert's ST.bank would push a slow-rolling card past 4.0). Not the inner loop either: bankSlew 0.13 IS the
+  // quad's roll inertia (* Pilot's review 9 Dec)
   const l1T = Math.max(4.0, 3.5 * (2 * (A.bankLim ?? 0.30) / (A.bankSlew ?? 0.18)) / (Math.PI * Math.SQRT2));
   const windAt = (a, h) => {
     if (!world || !world.wind) return [0, 0];
