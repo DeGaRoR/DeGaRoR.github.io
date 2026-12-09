@@ -8172,7 +8172,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         rgeo.setAttribute('uv', new THREE.Float32BufferAttribute([
           0, 0, 6, 0, 0, 6, 6, 6, 0, 6, 6, 6], 2));
         rgeo.computeVertexNormals();
-        const plainOf = m => { if (!m || !(m.userData && m.userData.houseShaded)) return m; const q = m.clone(); q.onBeforeCompile = () => {}; q.userData = { progOwner: 'town / hangar shell / coarse roof (plain)' }; return q; };   // G3532
+        const plainOf = m => { if (!m || !(m.userData && m.userData.houseShaded)) return m; const ud = m.userData; m.userData = {}; let q; try { q = m.clone(); } finally { m.userData = ud; } q.onBeforeCompile = () => {}; q.userData = { progOwner: 'town / hangar shell / coarse roof (plain)' }; return q; };   // G3532 (FREEZE C: the clone skips three's JSON copy of a userData it replaces - bandOf's trap)
         const roof = new THREE.Mesh(rgeo, plainOf(MT.roofOut || CC[1] || CC[0]));
         coarse.add(body, roof);
         coarse.traverse(o => { o.castShadow = true; o.receiveShadow = true; });
