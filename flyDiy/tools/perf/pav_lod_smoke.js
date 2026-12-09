@@ -32,7 +32,10 @@ const SOFT = argv.includes('--soft'), STRIP = opt('strip', 'w15'), OUT = opt('ou
         rows.push({ id: A.id, d: Math.round(d), near: tri(S.near), far: S.far ? tri(S.far) : null, on: pm.geometry === S.far ? 'coarse' : 'refined', live: !!pm.parent }); }
       rows.sort((p, q) => p.d - q.d);
       return { mode: L.mode, coarse: L.coarse, built: L.built, refused: L.refused, swaps: L.swaps, err: L.err || null, far: L.far, gfx: window.GFX.get().pavlod, rows }; })()`);
-    const s0 = await state();
+    // the frame's median over n rAF frames (the page's clock; the aircraft paused, the world drawn): a GPU slot's comparison, a draft on --soft
+    const NF = SOFT ? 6 : 120, ft = () => rig.J(`new Promise(res => { const t = []; let p = performance.now(); const f = () => { const q = performance.now(); t.push(q - p); p = q; if (t.length < ${NF}) requestAnimationFrame(f); else { t.shift(); t.sort((a, b) => a - b); res({ med: +t[t.length >> 1].toFixed(2), p90: +t[Math.floor(t.length * 0.9)].toFixed(2), n: t.length }); } }; requestAnimationFrame(f); })`);
+    const s0 = await state(), f0 = await ft();
+    say(`frame (full): median ${f0.med} ms, p90 ${f0.p90} ms over ${f0.n}`); res.f0 = f0;
     if (!s0) throw new Error('window.FLYDIY_STRIPLOD missing (not this build?)');
     say(`full (default): gfx ${s0.gfx}, ${s0.rows.length} strips registered, coarse ${s0.coarse}, built ${s0.built}, swaps ${s0.swaps}, err ${s0.err}`);
     for (const r of s0.rows) say(`  ${r.id.padEnd(10)} ${String(r.d).padStart(6)} m  refined ${String(r.near).padStart(8)} tris`);
@@ -40,7 +43,8 @@ const SOFT = argv.includes('--soft'), STRIP = opt('strip', 'w15'), OUT = opt('ou
     say(`all strips refined: ${sum} tris; ${STRIP} (the near strip) ${own} = ${(100 * own / Math.max(1, sum)).toFixed(0)} %`);
     const okFull0 = s0.gfx === 'full' && s0.coarse === 0 && s0.built === 0 && s0.swaps === 0 && !s0.err;
     await rig.ev(`window.GFX.set('pavlod', 'coarse')`); await rig.frames(30);
-    const s1 = await state();
+    const s1 = await state(), f1 = await ft();
+    say(`frame (coarse): median ${f1.med} ms, p90 ${f1.p90} ms over ${f1.n}`); res.f1 = f1;
     say(`coarse: coarse ${s1.coarse}, built ${s1.built}, refused ${s1.refused}, swaps ${s1.swaps}, err ${s1.err}`);
     for (const r of s1.rows) say(`  ${r.id.padEnd(10)} ${String(r.d).padStart(6)} m  ${r.on.padEnd(8)} ${String(r.on === 'coarse' ? r.far : r.near).padStart(8)} tris`);
     const drawn = s1.rows.reduce((t, r) => t + (r.on === 'coarse' ? r.far : r.near), 0);
