@@ -133,3 +133,93 @@ total            474.3 s
 wall             392.7 s  (jobs 2)
 
 BATTERY: PASS
+=== CMD exit=0 2026-12-09T09:40:49Z
+=== CMD 2026-12-09T09:40:49Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=HOUSEWORKER ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh piers-a-4
+[run_gates] 0/1 jobs done · running HOUSEWORKER 30 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 60 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 90 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 120 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 150 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 180 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 210 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 240 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 270 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 300 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 330 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 360 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 390 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 420 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 450 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 480 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 511 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 541 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 571 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 601 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 631 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 661 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 691 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 721 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 751 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 781 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 811 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 841 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 871 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 901 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 931 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 961 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 991 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 1021 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 1051 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 1081 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 1111 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 1141 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 1171 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 1201 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 1231 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 1261 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 1291 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 1321 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 1351 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 1381 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 1411 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 1441 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 1471 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 1501 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 1531 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 1562 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 1592 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 1622 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 1652 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 1682 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 1712 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 1742 s
+[run_gates] 0/1 jobs done · running HOUSEWORKER 1772 s
+=== HOUSEWORKER ===
+GATE HOUSEWORKER
+  local: 509 entries, 476 s, worker {"on":false,"why":"off (?housew=0)","ready":false,"failed":false,"results":0,"initMs":0,"composeMs":0,"dispatched":0,"placed":0,"here":0,"prefetch":"off","tallyMiss":0}, page errors 65
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  cold: 509 entries, 450 s, worker {"on":true,"why":"on","ready":true,"failed":false,"results":51,"initMs":13338,"composeMs":6562,"built":49,"hits":0,"misses":0,"genMs":5486,"cache":true,"mb":102,"moved":8058,"kept":0,"tallies":2,"dispatched":51,"placed":509,"here":2,"prefetch":500,"tallyMiss":0}, page errors 65
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  warm: 509 entries, 485 s, worker {"on":true,"why":"on","ready":true,"failed":false,"results":51,"initMs":12108,"composeMs":5987,"built":0,"hits":49,"misses":0,"genMs":0,"cache":true,"mb":180.9,"moved":2979,"kept":0,"tallies":2,"dispatched":51,"placed":509,"here":2,"prefetch":500,"tallyMiss":0}, page errors 65
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+
+──────── summary ────────
+HOUSEWORKER FAIL  1800.0 s
+total           1800.0 s
+wall            1800.0 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

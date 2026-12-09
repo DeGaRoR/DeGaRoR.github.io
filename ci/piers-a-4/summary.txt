@@ -8,6 +8,9 @@ GATE PIERS: PASS
 GATE WATERRAMP: PASS
 GATE HITBOX: PASS
 GATE OBSTFRAME: PASS
+=== CMD 2026-12-09T09:40:49Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=HOUSEWORKER ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh piers-a-4
+GATE HOUSEWORKER
+[spawn error] ETIMEDOUT after 1800000 ms
 
 # parsed table (ID STATUS | first failing line)
 SIMWORKER-FLOAT PASS
@@ -16,6 +19,9 @@ OBSTACLE THROW | FAIL against the wall under a third of throttle the aeroplane n
 WATERRAMP PASS
 HITBOX PASS
 OBSTFRAME PASS
+HOUSEWORKER CUT | [spawn error] ETIMEDOUT after 1800000 ms
 BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-09T09:34:14Z
 BATTERY: PASS
+=== CMD exit=0 2026-12-09T09:40:49Z
+BATTERY: FAIL — never deliver red.
