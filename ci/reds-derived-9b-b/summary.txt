@@ -1,0 +1,6 @@
+===== CMD 1/5 2026-12-09T00:37:57Z: cd flyDiy && echo "##### shard 5/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=5/10; echo "##### shard 5 exit $?"
+##### shard 5/10
+  GATE DERIVED [shard 5/10]: 42 aeroplanes, the derived reads' own rows
+GATE DERIVED: FAIL
+SHARD 5/10: 4 of 42 heavy jobs
+##### shard 5 exit 1

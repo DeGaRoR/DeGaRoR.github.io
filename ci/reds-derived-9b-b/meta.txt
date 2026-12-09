@@ -1,0 +1,13 @@
+job: reds-derived-9b-b
+ref: 52d8b7d75
+sha: 52d8b7d75572ead1107f10bb0853a1674245f07d
+start: 2026-12-09T00:37:51Z
+nproc: 4
+node: v22.23.5
+build: 1 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  cd flyDiy && echo "##### shard 5/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=5/10; echo "##### shard 5 exit $?"
+  cd flyDiy && echo "##### shard 6/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=6/10; echo "##### shard 6 exit $?"
+  cd flyDiy && echo "##### shard 7/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=7/10; echo "##### shard 7 exit $?"
+  cd flyDiy && echo "##### shard 8/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=8/10; echo "##### shard 8 exit $?"
+  cd flyDiy && echo "##### shard 9/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=9/10; echo "##### shard 9 exit $?"
