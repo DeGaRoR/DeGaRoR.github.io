@@ -321646,3 +321646,21 @@ The user's OK 6 Dec via A0: left = menu, hangar switch, plane name (kept); top r
   Cessna's engine x row, "no tool flies a validated build raw") - THE SAME 4 with R5 (1) taken out (jp_noR51.log),
   and WS-260 does not touch the node chain: master's own after hotfixes 78-82 (FIN-FOLD's re-capture), master's
   run: claude/ci-results-ew29-master-jp.
+
+### WS-252 - THE BATTERY PLACED BY HAND (Instruments: station, height, side)
+- spec.systems.battPlace = { st, y, x }, each key only when its row is set; absent = the firewall's lower pair, as before.
+  The core (60_gen_spec genBattPlace) snaps st to the nearest ring 0..n-2 and bills the battery on that ring's four nodes
+  (bilinear weights; parts.battAt records it); the starter cable's feed runs from that ring; clampSpec normalises the key.
+  The frame's rings have one home now (genRingXs / genRingST / genRingCabSub; 61_gen_frame uses them unchanged).
+- The garage: three slider rows under the battery tiles (_cage_panel.js). _cage_eng.js battDraw draws the case, strap and
+  terminals on the billed ring inside its section (ring 0 on the firewall's forward face; the bay's own box off once
+  placed); _cage_join.js calls it once the datum is measured.
+- GATE BATTPLACE (tools/_battplace_check.js, new, tier full): billed where drawn, every ring inside its section, ring 0 on
+  the firewall. GATE JOINPARITY check 6: judged on the Super Petrel (lead battery and starter; its unplaced node = page
+  holds, 9.16e-16): placed by hand at { st 0.45, y 0.5, x 0.4 } the rows ride node's load chain, the battery is billed on
+  the same ring and role on both paths, and node = page at the gate's TOL 1e-9. The metal Cessna's placed line is a
+  REPORT only: its unplaced build already differs (node 0 8.48475 vs 8.47722 kg, check 1, master's own red), so a
+  placement spread over those masses can never match at TOL.
+- Gates (cloud green-b 0467d219a, green-b2 4082cdf76): BATTPLACE, POD, CONTRACTS, BUILT, COMMITHYGIENE PASS; ENGCONFIG,
+  BENCH and JOINPARITY = master's lines (JOINPARITY's 4: metal Cessna and twin float node = page, the metal Cessna's
+  engine nodes, the raw-tool census), the Petrel's three check 6 lines PASS.
