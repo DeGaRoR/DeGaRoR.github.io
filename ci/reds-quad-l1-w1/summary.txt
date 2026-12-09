@@ -14,6 +14,10 @@ GATE ENGCONFIG: FAIL
 GATE STORAGE: PASS
 GATE WINGFLEX: PASS
 GATE MOUNT: PASS
+=== CMD 2026-12-09T22:09:46Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=QUADWIN,COMMITHYGIENE,BUILT ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-quad-l1-w1
+GATE COMMITHYGIENE: PASS
+GATE QUADWIN: PASS
+GATE BUILT: PASS
 
 # parsed table (ID STATUS | first failing line)
 DEFAULT PASS
@@ -23,6 +27,11 @@ ENGCONFIG FAIL | FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game
 STORAGE PASS
 WINGFLEX PASS
 MOUNT PASS
+COMMITHYGIENE PASS
+QUADWIN PASS
+BUILT PASS
 BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-09T21:56:33Z
+BATTERY: PASS
+=== CMD exit=0 2026-12-09T22:09:46Z
 BATTERY: PASS

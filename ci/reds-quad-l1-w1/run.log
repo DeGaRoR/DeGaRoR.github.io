@@ -340,3 +340,26 @@ total            853.3 s
 wall             790.8 s  (jobs 2)
 
 BATTERY: PASS
+=== CMD exit=0 2026-12-09T22:09:46Z
+=== CMD 2026-12-09T22:09:46Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=QUADWIN,COMMITHYGIENE,BUILT ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-quad-l1-w1
+=== COMMITHYGIENE ===
+note: 6 commit(s) since origin/master (merge-base 5f1ab0cde)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== QUADWIN ===
+  ok     5 SAVE the quad's corners save and load back exact  [8 rows]
+30 checks
+GATE QUADWIN: PASS
+=== BUILT ===
+  the working tree's outputs = the fresh build (7 files)
+  HEAD e801f5e424's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+COMMITHYGIENE PASS     0.9 s
+QUADWIN   PASS     1.2 s
+BUILT     PASS     3.6 s
+total              5.7 s
+wall               3.6 s  (jobs 2)
+
+BATTERY: PASS
