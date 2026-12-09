@@ -969,6 +969,7 @@ function makePilot(sim, def, world, opts) {
   let finalLevel = null;
   let flThr0 = 0, flWI = 0, flDI = 0;   // G3079 (FLOATS-FIX, PERSONA-2 G2462's): the water flare's power - the approach throttle at the flare's start, its integrator; flDI: G2385, its drift integrator
   let flDbg = null;
+  let flAsk = 0;   // FLARE-RAMP (below): the round-out's last attitude ask
   let flThPk = 0, flI = 0, flCap = 0, flTau = 3.2, flVsF = 0, tdThree = false, altG = 0, flH0 = 1;   // altG: GTRAM, the altiport's grade at the aim; flH0: STOL-PILOT, the flare's entry height
   // G381.1: the power assist on the approach (see apply)
   let pAsst = 0, flLeft = Infinity;
@@ -4111,7 +4112,7 @@ function makePilot(sim, def, world, opts) {
           flCap = trike ? A.thMax
                 : Math.min(A.thMax, (thRest != null ? thRest : A.liftoffTh) + (A.flareOverRest ?? 0.035));
           flCap = Math.max(flCap, thFlare0 + 0.03);
-          flI = 0; flVsF = vcg[1]; flH0 = Math.max(0.5, aglG);
+          flI = 0; flVsF = vcg[1]; flH0 = Math.max(0.5, aglG); flAsk = th;
         }
         break;
       }
@@ -5936,7 +5937,7 @@ function makePilot(sim, def, world, opts) {
           // The roll-out's held attitude (min(the touch's, flCap)) follows it
           if (sim.hydro && typeof hydroHeel === 'function') flCap = Math.min(A.thMax, th + hydroHeel(sim.hydro, sim.p) - (A.heelMargin ?? 0.0175));
           if (altG > 0) flCap += Math.atan(altG);   // GTRAM: the attitude on the slope is the slope's more
-          flI = 0; flVsF = vcg[1]; flH0 = Math.max(0.5, aglG); flDI = 0;
+          flI = 0; flVsF = vcg[1]; flH0 = Math.max(0.5, aglG); flAsk = th; flDI = 0;
         }
         break;
       }
@@ -6056,6 +6057,11 @@ function makePilot(sim, def, world, opts) {
           const deSat = SV.aDe > ((ap.stolFld || ap.feelFld) ? (A.deStol ?? 0.70) : (A.deFlare ?? 0.70)) - 0.05;   // STOL-PILOT + G2813 + the FEEL ARRIVAL (PILOT-UNIFY): the stick's whole travel is the flare's
           flI = clamp(flI + (deSat ? -0.15 : (A.flareI ?? 0.30) * ev) * dt, 0, Math.max(0, flCap - thFlare0));
           let thC = clamp(thFlare0 + (A.flareP ?? 0.20) * ev + flI, thFlare0 - 0.02, flCap);
+          // FLARE-RAMP (9 Dec, GATE WS109 chinook:w2:student:w2, 119 m past the aim): THE ROUND-OUT IS PROGRESSIVE - the attitude ask
+          // RISES at flareThRate (0.05 rad/s, 2.9 deg/s) at most. Armed late (the Student's flareK 0.8: 4.6 m, sinking 1.55 against
+          // the law's 0.99) the P term put the ask from 0.2 deg on its 3.7 deg cap in 0.3 s; the Student's hands (reaction 0.35 s)
+          // overshot to 10 deg, the light Chinook ballooned 3.7 -> 6.4 m and floated 10 s. The Expert's ramp there is 0.024 rad/s
+          if (thC > flAsk) thC = Math.min(thC, flAsk + (A.flareThRate ?? 0.05) * dt);
           // G2813 (FLARE-NOPUSH; FAA-H-8083-3C ch. 9, p. 9-8: "Once the actual process of rounding out is started, the pilot should
           // not push the elevator control forward. If too much back-elevator pressure was exerted, this pressure is either slightly
           // relaxed or held constant"): THE ROUND OUT NEVER LOWERS THE NOSE MORE THAN flareNoPush (0.035 rad, 2 deg) UNDER THE
@@ -6110,6 +6116,7 @@ function makePilot(sim, def, world, opts) {
           // (gain 4: 1.37 m/s calm, 1.65 breeze; 10: 1.24 / 1.60. Fired whenever the nose was slow to close the gap it pulled the
           // sink to -0.4 at 3.5 m, floated and bled the speed: 1.41-1.82 - the pull alone does not land it: flareNoPushHi above)
           if (highThrust && q <= 0 && th < thC - (A.flareSagTh ?? 0.017) && ev > 0.2) SV.IthGain = Math.max(SV.IthGain ?? 0, A.flareSagIth ?? 10);
+          flAsk = thC;
           flDbg = { vsC, thC, sinkF, cap: flCap };   // the trace's FLARE columns (pilot_trace: hdotC = vsC, thC)
           if (altG > 0) engage(decrab ? 'DECRAB' : 'LOC', 'PITCH', 'SPD', { pitch: thC, bank: 0.10, ias: 0.95 * ap.VAppr });   // GTRAM: the round-out onto the slope is flown on power
           else if (sim.hydro) {
