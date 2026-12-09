@@ -4082,8 +4082,6 @@ function makeSim(def, world) {
   //  2 LOCKABLE (the DC-3's, the warbirds'): ctl.twLock 1 (the reset's) pins it straight, rigid; 0 lets it castor
   //    free (the kingpin's friction only) - steered by brake and power; locking again engages when the castoring fork
   //    passes within E of centre (the pin drops in). The autopilot sets it (43_pilot), the hand has its key (input.js)
-  //  5 STEERABLE WITH A LOCK (WS-175, the P-51's): linked to the pedals while ctl.twLock is 1 (no breakout: a pin), a free
-  //    castor at 0; it re-locks when the fork is within E of the ARM (the pedals' angle)
   //  3 FIXED: straight, rigid, always
   //  4 SKID: no wheel - a steel shoe sliding on the ground, Coulomb in every direction at TW_SKID_MU of its surface
   //    (and the brake: its drag is the only one the tail has); steered by the rudder in the wash alone
@@ -4245,24 +4243,6 @@ function makeSim(def, world) {
         // (WS-076: the fork broke out at the arm, so the pawl catches it only once it has been out of E and comes back)
         if (S.ox[q] === 0 && Math.abs(S.ang[q] - s) >= S.E) S.ox[q] = 1;
         if (S.ox[q] !== 0 && Math.abs(S.ang[q] - s) < S.E) { st = 0; S.df[q] = S.ang[q]; line = S.ang[q]; S.rl[q] = 1; }
-      }
-    } else if (S.m === 5) {
-      // WS-175 (the user, 6 Dec: "we need the ability to lock the steerable tailwheel too, and more predictable ways to get
-      // in and out of castor mode"): THE STEERABLE WHEEL WITH A LOCK (the P-51's, the T-6's). ctl.twLock 1 (the reset's)
-      // LINKS it to the pedals through the springs - the Scott wheel's fork, but a PIN, not a pawl: no breakout; 0 lets it
-      // castor free (the kingpin's friction only). The pin drops in when the castoring fork comes within E of WHERE THE
-      // PEDALS POINT (the arm, not the centre): the pilot catches it by putting the pedals where the wheel is
-      const lock = ctl.twLock == null ? 1 : ctl.twLock;
-      if (st === 0 && !lock) { st = 1; S.ang[q] = S.df[q]; S.rl[q] = 0; }
-      if (st === 0) {
-        let d = s;
-        if (a !== null) { const sl = a - s, g = S.trail * Math.abs(S.F[q]) / S.k; d = s + (Math.abs(sl) > g ? Math.sign(sl) * g : sl); }
-        const rl = S.rl[q] !== 0;
-        if (rl) d = relax(d);
-        S.df[q] = d; line = rl ? d : s;
-      } else {
-        line = castor();
-        if (lock && Math.abs(S.ang[q] - s) < S.E) { st = 0; S.df[q] = S.ang[q]; S.rl[q] = 1; line = S.ang[q]; }
       }
     } else if (S.m === 2) {
       const lock = ctl.twLock == null ? 1 : ctl.twLock;

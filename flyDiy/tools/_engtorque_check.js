@@ -65,12 +65,9 @@ function handsOff(key, sense, fx) {
   for (let i = 0; i < 180; i++) sim.step(1 / 60);
   sim.ctl.thr = 1; sim.ctl.brake = 1;
   for (let i = 0; i < 60; i++) sim.step(1 / 60);
-  let f0 = fwd(sim), turned = 0; sim.ctl.brake = 0;
-  // (ENGTORQUE-WRAP, Pilot 8 Dec: the swing SUMMED a frame at a time - since the tail contact's laws (G3800 3cfc6d101)
-  //  the hands-off Cub's Scott wheel breaks out in the swirl's push and it turns 323 deg LEFT in the 5 s, which one
-  //  atan2 of the first and last headings read as 37 deg RIGHT: the sign test failed on a left swing)
-  for (let i = 0; i < 300; i++) { sim.step(1 / 60); const f1 = fwd(sim); turned += leftOf(f0, f1); f0 = f1; }
-  return turned;
+  const f0 = fwd(sim); sim.ctl.brake = 0;
+  for (let i = 0; i < 300; i++) sim.step(1 / 60);
+  return leftOf(f0, fwd(sim));
 }
 // in the air at V, full power, 150 m up, settled 0.5 s with the controls at `de`; then `kick` (a rigid pitch rate,
 // rad/s, + = nose up) and 0.5 s more: the heading change (+ = LEFT) and, for COUPLES, the CG velocity after ONE frame
