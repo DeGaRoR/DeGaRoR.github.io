@@ -1,0 +1,3 @@
+PILOT PASS
+TAKEOFF FAIL  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+NOTE: partial - the container restarted mid-run; the job is re-running from the start and will replace this.
