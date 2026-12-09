@@ -21,6 +21,8 @@ GATE LINEUP: FAIL (4)
 GATE DESTTO: PASS
 [spawn error] ETIMEDOUT after 1800000 ms
 [spawn error] ETIMEDOUT after 1800000 ms
+=== CMD 2026-12-09T13:59:24Z: node --max-old-space-size=4096 flyDiy/tools/_lineup_check.js --selftest --show ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh pilot-taxi2-a
+GATE LINEUP: PASS
 
 # parsed table (ID STATUS | first failing line)
 TAKEOFF FAIL | FAIL turn-around (cub, East Point): never off the strip — 18.2 s, -5.7 m past an end
@@ -28,3 +30,4 @@ TOUR FAIL (3/4 shards: FAIL (2) FAIL (4) FAIL (1)) | FAIL 5 the user's Cub: the 
 LINEUP FAIL (4) | FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
 DESTTO CUT | [spawn error] ETIMEDOUT after 1800000 ms
 BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-09T13:59:24Z
