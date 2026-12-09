@@ -93,3 +93,36 @@ total             67.1 s
 wall              43.4 s  (jobs 2)
 
 BATTERY: PASS
+=== CMD exit=0 2026-12-09T08:31:03Z
+=== CMD 2026-12-09T08:31:03Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --only=TANKMOUNT,CREWSYM,WEIGHT ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh chinook-dash-1
+[run_gates] 1/3 jobs done · running WEIGHT 30 s, TANKMOUNT 5 s
+=== WEIGHT ===
+  ok     mw5: every gauge inside GEN_GAUGE's clamp
+  ok     mw5: the design gross carries a load over the empty weight
+GATE WEIGHT: PASS
+=== CREWSYM ===
+  selftest caught  the Cessna right knee moved 3 cm in, turned
+  selftest caught  the world-axis pole offsets back in the source
+GATE CREWSYM: PASS
+[run_gates] 2/3 jobs done · running TANKMOUNT 35 s
+[run_gates] 2/3 jobs done · running TANKMOUNT 65 s
+[run_gates] 2/3 jobs done · running TANKMOUNT 95 s
+[run_gates] 2/3 jobs done · running TANKMOUNT 125 s
+[run_gates] 2/3 jobs done · running TANKMOUNT 155 s
+[run_gates] 2/3 jobs done · running TANKMOUNT 185 s
+[run_gates] 2/3 jobs done · running TANKMOUNT 215 s
+[run_gates] 2/3 jobs done · running TANKMOUNT 245 s
+[run_gates] 2/3 jobs done · running TANKMOUNT 275 s
+=== TANKMOUNT ===
+  beaver x0.66       vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  beaver x0.45       vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+GATE TANKMOUNT: PASS
+
+──────── summary ────────
+WEIGHT    PASS    34.1 s
+CREWSYM   PASS    25.2 s
+TANKMOUNT PASS   303.0 s
+total            362.3 s
+wall             328.2 s  (jobs 2)
+
+BATTERY: PASS
