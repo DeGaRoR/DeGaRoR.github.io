@@ -216,6 +216,10 @@
         { v: 0.5, label: '×0.5', why: 'half of ' + what }, { v: 0.75, label: '×0.75', why: 'three quarters of ' + what },
         { v: 1, label: '×1', why: what + ' as the ground cover row plants them' }, { v: 1.5, label: '×1.5', why: 'half as many again of ' + what },
         { v: 2, label: '×2', why: 'twice ' + what }].concat(k === 'covSticks' ? [{ v: 3, label: '×3', why: 'three times ' + what + ' (the 6 Dec planting)' }] : []) })),
+    // ROCKS-NEW (rocks-1; the user 9 Dec via A0: "the new rocks ... as graphics options (old / new), so the user can swap and measure")
+    { k: 'rockLook', label: 'rocks', free: true, def: 'classic', steps: [
+        { v: 'classic', label: 'classic', why: 'the rocks as they were: thrown evenly at each ground’s rate, the scans’ own pale colour' },
+        { v: 'new', label: 'new', why: 'about 0.4 as many, in clusters that fade out at their edges (big rocks in the middle, small at the rim), half as bright - near and on the far ground' } ] },
     { k: 'covReach', label: 'cover distance', free: true, def: 1, steps: [
         { v: 0.5, label: '×0.5', why: 'the ground cover and the grass field to half their distance (a quarter of the cells)' },
         { v: 0.75, label: '×0.75', why: 'to three quarters of their distance (about half the cells)' },
@@ -518,16 +522,17 @@
     // (density-1, 7 Dec: the rungs live in ONE table, cover_ring.js DENSITY - the ring's and the field's - with WS-220 / WS-221's cuts)
     // (COVER-SLIDERS, the user 9 Dec: one factor per kind over the rung - COVER_RING.KINDS(rung, factors) makes the rings' settings
     // from that one table; a factor's move replants the cells live, the rock map re-plans when the rocks' factor moves)
-    const KF = { grass: S.covGrass, bushes: S.covBushes, sticks: S.covSticks, rocks: S.covRocks, flowers: S.covFlowers, tufts: S.covTufts, reach: S.covReach };
+    const KF = { grass: S.covGrass, bushes: S.covBushes, sticks: S.covSticks, rocks: S.covRocks, flowers: S.covFlowers, tufts: S.covTufts, reach: S.covReach, rockNew: S.rockLook === 'new' };
     const covKey = S.cover + '|' + Object.keys(KF).map(k => KF[k]).join(',');
     const KS = W.COVER_RING && W.COVER_RING.KINDS && W.COVER_RING.DENSITY && W.COVER_RING.DENSITY[S.cover] ? W.COVER_RING.KINDS(S.cover, KF) : null;   // (castMinShrub, FOREST-SHADOW 24 Nov: the undergrowth casts no shadow)
     if (cov && cov.set && KS && applied.cover !== covKey) {
       cov.set(KS.ring); applied.cover = covKey;
-      if (W.TREE_FILL.rockLayerSet && applied.rocksK !== KS.rocks.rocksK) {
+      const rk = JSON.stringify(KS.rocks);
+      if (W.TREE_FILL.rockLayerSet && applied.rocksK !== rk) {
         W.TREE_FILL.rockLayerSet(KS.rocks);
         const rm = W.WORLD && W.WORLD.ground && W.WORLD.ground.rockMap ? W.WORLD.ground.rockMap() : null;
         if (rm && rm.replan && applied.rocksK !== undefined) rm.replan();   // (the first apply: the map plans with it from the start)
-        applied.rocksK = KS.rocks.rocksK; }
+        applied.rocksK = rk; }
     }
     // THE GRASS FIELD's column (GRASS-DENSE G2563/G2564/G2567, GRASS-STUDY §4.7): full = the gamer row (near 15 m, gone at 90, the AGL
     // term 27 -> 90 m, 70 tufts a m2 at the meadow = ~8x today's cards), lean = retro's (8 / 50, 15 -> 50, 42 tufts), off = none.

@@ -819,9 +819,16 @@ function exclRing() {
        '18b sliders: rocks x0.5 plants ~half the rocks (and the rock map plans ~half), the same sticks and bushes',
        'rocks ' + R(a) + ' -> ' + R(b) + ', plan ' + pa + ' -> ' + pb + ', sticks ' + Sx(a) + ' -> ' + Sx(b) + ', bushes ' + B(a) + ' -> ' + B(b));
     ok(B(a) > 0 && B(c) === 0 && R(c) === R(a) && Sx(c) === Sx(a), '18b sliders: bushes x0 plants no shrub, the same rocks and sticks', 'bushes ' + B(a) + ' -> ' + B(c) + ', rocks ' + R(a) + ' -> ' + R(c));
-    plant({ rocksK: 1, bushes: 1 });
+    // ROCKS-NEW (rocks-1): the clusters keep ~0.4 of the rocks (0.2 .. 0.7 here), the same sticks; the map's plan follows; every new rock
+    // half as bright (its colour at most 0.6 a channel - the classic's is 1 or the ground's chroma)
+    const n1 = plant({ rocksK: 1, bushes: 1, rockNew: 1 }), pn = planOf();
+    let darkOk = true; A.mix.forest.rockMap = true; try { for (let cz = -2; cz <= 2; cz++) for (let cx = -2; cx <= 2; cx++) for (const q of (A.CR.rockPlan(cx, cz, true) || [])) if (q.p && q.p.kind === 'rock' && !(q.col && Math.max(q.col[0], q.col[1], q.col[2]) <= 0.6)) darkOk = false; } finally { delete A.mix.forest.rockMap; }
+    ok(R(n1) / R(a) > 0.2 && R(n1) / R(a) < 0.7 && Sx(n1) === Sx(a) && Math.abs(pn / pa - R(n1) / R(a)) < 0.15 && darkOk,
+       '18c new rocks: in clusters ~0.4 of the classic count, the same sticks, the rock map\'s plan the same share, every rock half as bright',
+       'rocks ' + R(a) + ' -> ' + R(n1) + ' (x' + (R(n1) / R(a)).toFixed(2) + '), plan ' + pa + ' -> ' + pn + ', sticks ' + Sx(a) + ' -> ' + Sx(n1) + ', dark ' + darkOk);
+    plant({ rocksK: 1, bushes: 1, rockNew: 0 });
     const gf = require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8');
-    ok(['covGrass', 'covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covTufts', 'covReach'].every(k => gf.includes("'" + k + "'")) && /rockLayerSet\(KS\.rocks\)/.test(gf) && /rm\.replan\(\)/.test(gf),
+    ok(['covGrass', 'covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covTufts', 'covReach', 'rockLook'].every(k => gf.includes("'" + k + "'")) && /rockLayerSet\(KS\.rocks\)/.test(gf) && /rm\.replan\(\)/.test(gf),
        '18b sliders: gfx_settings has a row per kind (grass, bushes, sticks, rocks, flowers, tufts) and the distance; the rocks\' ring and the rock map follow the rocks\' row');
   } catch (e) { ok(false, '18b sliders run', (e && e.message || String(e)).slice(0, 200)); } }
 console.log('GATE COVER: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));

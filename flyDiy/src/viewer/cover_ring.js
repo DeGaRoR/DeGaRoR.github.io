@@ -81,6 +81,18 @@ var COVER_RING = (() => {
   // bench's other rule is that the ground wears the grass's colour, not the reverse.
   const srgbEnc = v => (v <= 0.0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - 0.055);
   const meanOf = key => meanRaw(key).map(srgbEnc);
+  // ROCKS-NEW (rocks-1, the user 8 Dec 19:30: "half the rocks or fewer, in clusters with falloff, blended with the ground ... 50 %
+  // darker"): the clusters' field, one for every rock species, continuous across the cells - seeds on a 24 m lattice (60 % of the
+  // lattice's cells hold one, jittered in it), each a Gaussian of radius 6..14 m (sigma half of it); the field at a point is the
+  // strongest seed's. placeRocks keeps a rock by 0.08 + 1.84 x the field (a loner's chance 8 %; ~0.4 of the classic count over all),
+  // and scales it by 0.7 + 0.6 x the field (the big ones in the middle, the small at the rim)
+  const CLUSTER_M = 24;
+  const clusterW = (x, z) => { const gx = Math.floor(x / CLUSTER_M), gz = Math.floor(z / CLUSTER_M); let w = 0;
+    for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const ci = gx + i, cj = gz + j;
+      if (hsh(ci * 7 + 101, cj * 13 - 211) > 0.6) continue;
+      const sx = (ci + hsh(ci + 31, cj - 17)) * CLUSTER_M, sz = (cj + hsh(ci - 53, cj + 41)) * CLUSTER_M, sg = (6 + 8 * hsh(ci + 97, cj + 89)) / 2;
+      const d2 = (x - sx) * (x - sx) + (z - sz) * (z - sz); if (d2 < 9 * sg * sg) w = Math.max(w, Math.exp(-d2 / (2 * sg * sg))); }
+    return w; };
   const hsh = (ix, iz) => { let h = (ix * 374761393 + iz * 668265263 + 1013904223) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
   const rng = seed => { let s = seed >>> 0 || 1; return () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; }; };
   const mix32 = h => { h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); return (h ^ (h >>> 16)) >>> 0; };   // (WS-139: a rock's own seed)
@@ -233,10 +245,10 @@ var COVER_RING = (() => {
     const D = DENSITY[rung] || DENSITY.full, k = n => (K && isFinite(+K[n]) ? Math.max(0, +K[n]) : 1), r = k('reach') || 1;
     const ring = D.ring.on === false ? Object.assign({}, D.ring)
       : Object.assign({}, D.ring, { grass: D.ring.grass * k('grass'), flowers: D.ring.flowers * k('flowers'), debris: D.ring.debris * k('sticks'),
-                                     bushes: k('bushes'), rocksK: k('rocks'), reach: Math.round(D.ring.reach * r) });
+                                     bushes: k('bushes'), rocksK: k('rocks'), rockNew: K && K.rockNew ? 1 : 0, reach: Math.round(D.ring.reach * r) });
     const field = D.field.off || k('tufts') <= 0 ? { off: true }
       : Object.assign({}, D.field, { tufts: Math.max(1, Math.round(D.field.tufts * k('tufts'))), reach: Math.round(D.field.reach * r) });
-    return { ring, field, rocks: { rocksK: k('rocks') } };
+    return { ring, field, rocks: { rocksK: k('rocks'), rockNew: K && K.rockNew ? 1 : 0 } };   // (rockNew: ROCKS-NEW, the rocks' old / new row)
   };
   const FIELD_ON = true;   // the grass field's default (train 43: off; train 44: on - its cost under today's on every view, G2567)
   // (the size fade's ceiling is the field's `sizeMax`: a tuft taller than the reference reaches at most sizeMax x the reach - trees.js FADE_VS uFadeSizeMax)
@@ -828,10 +840,12 @@ var COVER_RING = (() => {
       const blotchAt = (x, z, seed) => (GF && GF.blotch) ? GF.blotch(x, z, seed) : 1 - blotch * vnoise(x, z, blotchM, seed % 1000);
       const vary = place.vary === undefined ? 0.05 : place.vary;
       const n = Math.round(perA * C * C); let made = 0;
+      const NEW = c.kind === 'rock' && S.rockNew > 0;   // ROCKS-NEW (above clusterW): the clusters, the falloff, 50 % darker
       for (let i = 0; i < n; i++) {
         if (K > 1 && i % K) continue;
         const Rq = rng(mix32((rs0 + Math.imul(i + 1, 0x9E3779B1)) >>> 0));
         const x = x0 + Rq() * C, z = z0 + Rq() * C, r1 = Rq(), r2 = Rq(), r3 = Rq();
+        let cw = 1; if (NEW) { cw = clusterW(x, z); if (Rq() > Math.min(1, 0.08 + 1.84 * cw)) continue; }
         // the bench's GF.blotch: keeps 1 - blotch .. 1 by area; a rock takes it only when its row says `cluster`
         // (THE ROCKY SHORE: a foreshore's rocks lie in beds along the tide line, not evenly)
         if (blotch && row.cluster && r1 > blotchAt(x, z, sSeed)) continue;
@@ -890,7 +904,7 @@ var COVER_RING = (() => {
         else if (!G.ok[gk]) continue;
         const p = draw(P, r2);
         const y = world.terrainH(x, z);
-        const s = (row.size !== undefined ? row.size : (place.size || 1)) * Math.exp((Rq() * 2 - 1) * (place.sizeVar === undefined ? 0.35 : place.sizeVar));
+        const s = (row.size !== undefined ? row.size : (place.size || 1)) * Math.exp((Rq() * 2 - 1) * (place.sizeVar === undefined ? 0.35 : place.sizeVar)) * (NEW ? 0.7 + 0.6 * cw : 1);
         const yaw = r3 * Math.PI * 2;
         // a rock's row may say how deep it sits (`bury`, a fraction of its height; the shore's lie deeper)
         const yy = y - p.h0 * s * (floats ? (row.poolBury === undefined ? 0.06 : row.poolBury)
@@ -912,6 +926,7 @@ var COVER_RING = (() => {
           col = [(1 + (g[0] / gm - 1) * row.tint) * j, (1 + (g[1] / gm - 1) * row.tint) * j, (1 + (g[2] / gm - 1) * row.tint) * j];
         }
         if (dim !== 1) { if (!col) col = [1, 1, 1]; col = [col[0] * dim, col[1] * dim, col[2] * dim]; }
+        if (NEW) { if (!col) col = [1, 1, 1]; col = [col[0] * 0.5, col[1] * 0.5, col[2] * 0.5]; }   // (ROCKS-NEW: 50 % darker - the rock skin's tone and the rock map's sprite read it)
         // `tilt`: the rock leans to the ground's slope over its OWN footprint (a 10 m strip read at +-1.5 m stood on
         // the wrong plane and showed its skirt as a plate), scaled by the row's tilt (1 = the ground's own)
         let tx = 0, tz = 0;
@@ -1987,7 +2002,7 @@ var COVER_RING = (() => {
         // what the planting reads (a replant); the fade's dials (near, reach, taper, AGL, the size fade's strength) are live
         const PLANT = LAWN ? ['cell', 'dens', 'cutH', 'cutSigma', 'tallH', 'tallSigma', 'stripH', 'stripSigma', 'stripDens', 'lean', 'hRef', 'sizeMax', 'colour', 'match', 'vary', 'tier', 'trunc', 'minCut', 'lawnWet', 'tallCards', 'lakeMargin']
                     : FIELD ? ['cell', 'cards', 'variants', 'tufts', 'sizeMax', 'lakeMargin', 'hK', 'sigmaK', 'blotch', 'clumpM', 'clumpAmp', 'tier', 'hRef', 'colour', 'match', 'vary', 'cutH', 'tallH', 'tallSigma', 'minH', 'cutSigma', 'cutDens', 'stripH', 'stripDens', 'trunc', 'weeds', 'weedsH', 'weedsD', 'green', 'greenDens', 'greenLo', 'greenSpan', 'feather', 'cutFloor', 'texGrass', 'minAlb']
-                            : ['cell', 'density', 'shrubs', 'rocks', 'batch', 'castMinH', 'castMinDebris', 'castMinShrub', 'trunc', 'rockSplit', 'debris', 'grass', 'flowers', 'bushes', 'rocksK'];   // (density-1's three cuts)   // (rockSplit: the rocks' own ring's split, 17 Nov)
+                            : ['cell', 'density', 'shrubs', 'rocks', 'batch', 'castMinH', 'castMinDebris', 'castMinShrub', 'trunc', 'rockSplit', 'debris', 'grass', 'flowers', 'bushes', 'rocksK', 'rockNew'];   // (density-1's three cuts)   // (rockSplit: the rocks' own ring's split, 17 Nov)
         if (PLANT.some(k => S[k] !== was[k])) api.replant(); return api.get(); },
       species: () => (LAWN ? LAWN_SPECIES.slice() : FIELD ? FIELD_SPECIES.slice() : []),   // what the field plants (the first ring leaves it to it: ctx.owned)
       layer: ROCKS ? 'rocks' : LAWN ? 'lawn' : FIELD ? 'grass' : 'cover',
