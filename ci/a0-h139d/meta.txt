@@ -10,3 +10,4 @@ commands (each run from repo root via bash -c; split into batches per A0 23:16, 
   set -o pipefail; cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGDETERMINISM,ENGTORQUE,DMGFPS,HULL,JOIN,WINCH 2>&1 | tee /workspace/wt/ci/a0-h139d/branch-2.log
   set -o pipefail; git fetch origin master && git worktree add --detach ../wt-m139 5802d55cc067691ab543b9521081d228eaad715d && cd ../wt-m139/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGDAMP,DMGFABRIC,DMGSCAR,TREECRASH,DMGCLUSTERS 2>&1 | tee /workspace/wt/ci/a0-h139d/master-5802d55cc-1.log
   set -o pipefail; cd ../wt-m139/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGSETTLE,DMGWRECK,DMGDETERMINISM,ENGTORQUE 2>&1 | tee /workspace/wt/ci/a0-h139d/master-5802d55cc-2.log
+end: 2026-12-09T23:16:25Z
