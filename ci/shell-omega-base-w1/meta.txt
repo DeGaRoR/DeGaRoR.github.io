@@ -10,3 +10,4 @@ cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs
 cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGFABRIC,JOINPARITY,REALBAND ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh shell-omega-base-w1
 cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=CERTGATES,BOOMBOX,ULTRALIGHT ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh shell-omega-base-w1
 cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TREECRASH ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh shell-omega-base-w1
+end 2026-12-09T12:35:42Z
