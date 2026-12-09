@@ -41,3 +41,8 @@
   GATE PARKED: PASS
   GATE STAGES: PASS
   GATE WORLD: PASS
+## step 2/2: git fetch origin master && git worktree add --detach ../wt-m 267dcba171b37f9de91fc494c0cc403d34925a06 && cd ../wt-m/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PARKED,CONTACT,TAXICLEAR,TERRAINMATCH   [exit running]
+  NO VERDICT PARKED (still running)
+  NO VERDICT CONTACT (still running)
+  NO VERDICT TAXICLEAR (still running)
+  NO VERDICT TERRAINMATCH (still running)
