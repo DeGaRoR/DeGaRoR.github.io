@@ -321726,3 +321726,24 @@ The user's OK 6 Dec via A0: left = menu, hangar switch, plane name (kept); top r
   any tap); a CLOSED <details> keeps its rows laid out (getBoundingClientRect says visible, checkVisibility says no);
   scrollIntoView left #edProps at 0 - scroll the scroller as a swipe does; re-find a control by its label at each tap (a
   tap rebuilds the panel); update_now.js hides its pill on a headless UA (?update=1 shows it).
+
+### GARAGE-PHONE-2 - THE ONE-TAP PHONE BENCH (* Garage · phone UI, 9 Dec; A0 8 Dec: the phone's render scale, no GPU slot)
+- The user (via A0, 8 Dec): "On the phone, we have to check the performance for the resolution. On PC, never by default."
+  The box's GPU says nothing about a phone, so the PHONE measures itself. src/viewer/phone_bench.js (build list after
+  phone.js): without ?phonebench= it only sets window.PHONE_BENCH {state:'off'} - nothing runs, nothing is drawn.
+- THE URL: <site>/flyDiy/?profile=phone&testflight=1&phonebench=1 - the test flight boots; once it flies (mode-fly, the
+  cover gone, FLIGHT_PROBE.sim().t rising) the bench waits 5 s, then turns the frame cap off (FLYDIY_PACE 'off': a 30 cap
+  reads 33 ms at every scale) and the automatic scale off, and holds the render scale at 1, 0.75, 0.5 and 1 again (the
+  second 1 reads a phone that heats up), each 4 s settle + 20 s measure: the rendered frames' intervals (rAF; median,
+  p90, p99, fps, % over 33 / 50 ms), the AA buffer, and the page's work per drawn frame. Then everything is put back
+  (scale, auto, cap - also when a phase throws) and a card shows the table with Share (the share sheet, a .json file),
+  Save (a download) and Close; 48 px buttons. ?phonebench=quick = 4 s phases; &pbms=<ms> any length (the gate).
+- The work per frame: the loop hands it to FLYDIY_PACE.end(workMs, ..., held) every frame, but the pace keeps it
+  (state().workMs) only in 'auto' - with the cap off it reads 0. The bench wraps PACE.end for a phase (held frames
+  skipped) and puts it back. Work well under the interval = the GPU is the wall (the scale helps); work near it = the CPU.
+- GATE PHONEBENCH (tools/_phonebench_check.js, core, < 1 s, vm): no flag = nothing; the stats; a quick run waits for the
+  flight, flies 1/.75/.5/1, cap and auto off during and the player's own back after, the work read off end (not the held
+  frames, not the off cap's 0) and end put back, the log's fields, the card's three buttons; a thrown phase restores all.
+- Seen end to end on the box (page_rig, SwiftShader, 375x812 dpr 2, quick): 4.6 fps at 1, 6.7 at 0.75, 10.8 at 0.5,
+  4.5 at 1 again - the software GPU, not a phone; the log and the card work. The phone default scale is proposed from
+  the user's numbers (a phone-only row in profile.js if it goes below 1; no PC preset defaults below 1).
