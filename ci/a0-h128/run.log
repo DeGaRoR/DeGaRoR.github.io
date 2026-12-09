@@ -1,0 +1,127 @@
+##### step 1/2: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --jobs=2 --only=SCENES,SIMWORKER,CHARS,OBSTACLE,COMMITHYGIENE
+tools/flight_core.js (5178.6 KB), index.html (20613.8 KB), dev.html (151.2 KB), career_core.c0980dd2.js (684.1 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build a3a4be1237be (489 named inputs), 2522 ms
+=== CHARS ===
+PASS 8 ch01 stands 1.73 m (1.6-1.9)
+PASS 8 ch20 stands 1.77 m (1.6-1.9)
+GATE CHARS: PASS
+[run_gates] 1/5 jobs done · running SIMWORKER 30 s, OBSTACLE 29 s
+[run_gates] 1/5 jobs done · running SIMWORKER 60 s, OBSTACLE 59 s
+[run_gates] 1/5 jobs done · running SIMWORKER 90 s, OBSTACLE 90 s
+=== COMMITHYGIENE ===
+note: 39 commit(s) since origin/master (merge-base 5f1ab0cde)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== SIMWORKER ===
+
+52 checks, 0 failed, 100.4 s
+GATE SIMWORKER: PASS
+[run_gates] 4/5 jobs done · running OBSTACLE 120 s
+=== OBSTACLE ===
+1. the shape
+  ok   a 4.5 x 1.8 x 1.5 box at 0.5 m is 4 x 10 occupied cells, top 1.5 (40, 1.5)
+  ok   a point near the roof goes UP 0.25
+  ok   a point deep in a grounded box goes UP, never into the ground (1.05)
+  ok   a point by the side wall goes SIDEWAYS, outward, in the world frame (0.76,0.00,-0.24)
+  ok   a point by the nose goes out through the nose
+  ok   outside, above and below are free
+  ok   under a deck on posts the air is free
+  ok   just under its underside a point goes DOWN (-0.10)
+  ok   WS-193: a point near the roof that came from above goes UP 0.25
+  ok   WS-193: ...and so does one riding the roof (the solver's +Infinity) 0.25
+  ok   WS-193: the same height come in through the side wall goes SIDEWAYS, outward, never up (0.76,0.00,-0.24)
+  ok   WS-193: deep in a grounded box, come from above, goes UP, never into the ground (1.05)
+  ok   WS-193: deep in a grounded box, come in through the side, goes SIDEWAYS, never into the ground (1.24,0.00,-0.38)
+  ok   WS-193: just under a deck's underside, come from below, goes DOWN (-0.10)
+  ok   WS-193: ...come in through its edge, goes SIDEWAYS, out over the edge (1.30,0.00,0.00)
+2. the registry
+  ok   two added, maxTop the taller
+  ok   near() answers by bin
+  ok   move re-bins and turns
+  ok   remove drops the bins and re-reads maxTop
+  ok   a thing astride a bin edge is in both bins
+3. the discrepancy against the baked meshes
+  ok   101 baked props rasterised from their own geometry
+  ok   every vertex of every mesh lies inside its shape (worst miss 0.0000 m)
+  ok   no shape reaches more than a cell (0.5 m) outside its mesh's box (worst 0.000 m) - the 1 m rule holds by construction
+  ok   no prop off the rule
+4. the solver stops at a wall
+  ok   both runs finite and rolling (8.8 m/s at the most)
+  ok   with no wall the aeroplane rolls through the place (86.2 m)
+  ok   against the wall the solver reports nodes in contact (2 at the most)
+  ok   the nose never passes the far face of the wall (70.2 m of 78)
+  ok   the CG stays this side of the wall (62.5 m of 70)
+  FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+5. the world
+  ok   the analytic world registers its 132 settlement buildings (132)
+  ok   a settlement building answers near() at its own place
+6. WS-193: a seaplane at a float pier
+  ok   a node come in through the float's flank (y -0.3 .. +0.35 about the water) goes out SIDEWAYS through the flank, never up (worst vertical 0.00 m, worst cosine to the flank's normal 1.00)
+  ok   a node riding the float's deck stays on it (UP 0.15 m)
+  ok   the trestle walk's pile (its column 0.6 m from the fixture's point) pushes a node 5 cm inside it SIDEWAYS, with and without the way in (-0.31,0.00,-1.52)
+  ok   bow: 1.5 m/s into the float - the hull meets it (2 nodes in contact at the most), the simulation finite
+  ok   bow: it stays upright (the worst roll 1.3 deg, < 20)
+  ok   bow: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint -0.08 m about its top, < 0)
+  ok   bow: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprint never over it, < 0.25; master 0.79 beam on)
+  ok   bow: it bumps, it does not ride up (the CG rises 0.02 m at the most, < 0.15; back off the float 1.38 m/s, reported)
+  ok   beam: 1.5 m/s into the float - the hull meets it (1 nodes in contact at the most), the simulation finite
+  ok   beam: it stays upright (the worst roll 4.9 deg, < 20)
+  ok   beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint never over it, < 0)
+  ok   beam: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprint -0.14 m, < 0.25; master 0.79 beam on)
+  ok   beam: it bumps, it does not ride up (the CG rises 0.01 m at the most, < 0.15; back off the float 0.48 m/s, reported)
+45 checks, 1 failed
+GATE OBSTACLE: FAIL
+(exit code 1)
+=== SCENES ===
+1. the float is the fixture's
+  ok   app.js declares SCENE_DOCK (site, L, W, freeboard, fingers, berth, clear, cargo, luggage)
+  ok   the site: mk_mf_air at (-3351, -9114, -2.3213) = the scene's (-3351, -9114, -2.3213)
+  ok   the drawn turn: placeSite stands a site item at at.yaw + PI + item.yaw (read off its source); the scene's frame + PI, the colliders' fixture + PI
+  ok   the item is a seaplane float (marine/seaplane float)
+  ok   its float: L 26 W 3.2 freeboard 0.42 = the scene's 26 / 3.2 / 0.42
+  ok   its fingers: [{"x":-5,"z0":1.6,"z1":14.6,"w":1.6},{"x":11,"z0":-14.6,"z1":-1.6,"w":1.6}] = the scene's
+2. the mooring
+  ok   SCENE_DOCK has a berth with unit, square u and n ({"o":[-4.2,1.6],"u":[0,1],"n":[1,0]})
+  ok   the berth runs along a deck edge, deck inboard, water out, s 0 .. 13
+  ok   the station 9 m has 4 m of the edge each way at least (0 .. 13)
+  ok   the hull stands 0.6 m off the edge (0.2 .. 0.8: touching the fenders, not out at sea)
+  ok   the float's and the trestle's colliders load (_pier_fixture.js on src/core/29_obstacles.js)
+  ok   the hull's side at the station (d 0.60) is clear of the float's collider (it starts at d 0.17)
+  ok   the aeroplane's room at the berth (s 3 .. 15, d -7 .. 10, y 1.5 .. 3.5) is clear of the float and the trestle
+3. the cargo
+  ok   every cargo piece stands on the main float's deck, 0.3 m in (all 9)
+  ok   the passengers' path has head room: no pile of the float nor the trestle in it to 1.8 m over the deck
+  ok   the passengers' path (via [[2.5,0.6],[-5.4,0.6]], the berth's lane d -1.2, the edge) is on the deck and clear of the cargo
+  ok   every cargo and luggage key is in a prop pack the page carries (11 keys)
+4. the placement: a pose for the mooring (the turn kept for the rigs)
+  ok   simHostPlace turns about the CG in placeAtAerodrome's sense (the CG kept to 1e-9; node 0 at 0.3354, -0.4874)
+  ok   the velocities turn with it
+  ok   with no turn it moves as before (the CG to (5, ., 5))
+  ok   the worker's link passes `turn` on
+  ok   simHostPlace { pose } resets the sim and places it by the core's placeAtAerodrome (hdg, spawn x z, elev y): {"hdg":0.4,"spawn":[7,-3],"elev":0.25}
+  ok   the worker hands its CORE to the placement
+  ok   the worker's link passes `pose` on
+  ok   the dock scene moors by pose twice (to measure the reach, then alongside) and never turns a live aeroplane
+  ok   the worker's placed reply carries the nodes as placed when asked (withP)
+  ok   the link asks for them and hands them to the caller with the CG
+  ok   the reach and the CG are read from the placement's reply, never from the page's mirror a few frames on
+  ok   the put-back before the walk is made by the owning sim on its own CG, not on a test of the mirror
+5. the page
+  ok   the roll-out starts the scene, the crowd only without one
+  ok   the frame ticks the scene, the walkers on its clock (&freeze)
+  FAIL the garage clears the scene's cargo
+  ok   only ?scene=dock | apron wakes it (no scene: no path taken)
+33 checks, 1 failed
+GATE SCENES: FAIL
+(exit code 1)
+
+──────── summary ────────
+CHARS     PASS     0.5 s
+COMMITHYGIENE PASS     1.6 s
+SIMWORKER PASS   100.8 s
+OBSTACLE  FAIL   132.0 s
+SCENES    FAIL     0.2 s
+total            235.1 s
+wall             132.6 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+##### step 1 exit: 1

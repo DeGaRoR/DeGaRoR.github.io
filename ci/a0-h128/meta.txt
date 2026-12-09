@@ -1,0 +1,13 @@
+note: built (build.js, uncommitted) as the job says; 2 steps as sent (each from flyDiy, as the original chain): 1 the 5 gates (run_gates also builds), 2 PAGERIG --jobs=1; both pushed even if one fails.
+job: a0-h128
+ref: b6ef6f5fbf44718b30677f1b41eebbbe906e1028
+sha: b6ef6f5fbf44718b30677f1b41eebbbe906e1028
+start: 2026-12-09T04:50:32Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/steps.sh a0-h128 /tmp/claude-0/s/289104190658/scratchpad/steps_a0-h128.txt
+cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --jobs=2 --only=SCENES,SIMWORKER,CHARS,OBSTACLE,COMMITHYGIENE
+step 1 exit: 1 04:52:49
+out: claude/ci-results-a0-h128 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

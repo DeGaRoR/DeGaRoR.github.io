@@ -1,0 +1,8 @@
+## step 1/2: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --jobs=2 --only=SCENES,SIMWORKER,CHARS,OBSTACLE,COMMITHYGIENE   [exit 1]
+  GATE CHARS: PASS
+  GATE COMMITHYGIENE: PASS
+  GATE SIMWORKER: PASS
+    FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+  GATE OBSTACLE: FAIL
+    FAIL the garage clears the scene's cargo
+  GATE SCENES: FAIL
