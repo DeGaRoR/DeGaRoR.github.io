@@ -75,3 +75,28 @@ GATE DERIVED: PASS
 SHARD 7/10: 4 of 42 heavy jobs
 ##### shard 7 exit 0
 ===== EXIT 0 2026-12-09T01:12:44Z
+===== CMD 4/5 2026-12-09T01:12:46Z: cd flyDiy && echo "##### shard 8/10"; timeout 2400 node --max-old-space-size=6144 tools/_derived_check.js --shard=8/10; echo "##### shard 8 exit $?"
+##### shard 8/10
+  GATE DERIVED [shard 8/10]: 42 aeroplanes, the derived reads' own rows
+  == list:41 Super Petrel LS  (boot)  derived reads on: s1X
+     called in one plain build: derived 2, over 1
+     (settled: NOT the same after 6 builds)
+     the stand   objects 1027/1027  same  (noise 2)  layers that read every row: on [access], off [wing access]
+     s1X        -> 0        objects 1006/1006  same  (noise 2)  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 2        objects 1027/1027  same  (noise 2)  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 1027/1027  same  (noise 2)  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     wgSpan     -> 20       objects 1027/1027  same  (noise 2)  crew runs in the ticks: on 0/3, off 0/3  release: on whole (the wing moved under its engines), off whole (the wing moved under its engines)
+     stSpan     -> 2.1      objects 1027/1027  same  (noise 2)  crew runs in the ticks: on 0/3, off 0/3  release: on planned, off whole (the wing moved under its engines)
+     seatH      -> 1.2      objects 1027/1027  same  (noise 2)  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (1319 s)
+  == list:13 STOL Cub  (ok)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (25 s)
+  == list:57 PC-6 Turbo Porter  (ok)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (42 s)
+  == list:109 PA-28 Cherokee  (ok)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (44 s)
+  4 aeroplanes looked at: 3 call neither (the same code in both modes), 1 compared on the stand (1 where the every-row layers of the two modes differ), 6 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 8
+GATE DERIVED: PASS
+SHARD 8/10: 4 of 42 heavy jobs
+##### shard 8 exit 0
+===== EXIT 0 2026-12-09T01:36:36Z
