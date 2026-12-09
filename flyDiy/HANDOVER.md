@@ -321765,3 +321765,9 @@ The user's OK 6 Dec via A0: left = menu, hangar switch, plane name (kept); top r
 - Gates (tree 2nd commit): QSCUT PASS, COMMITHYGIENE PASS. JOINPARITY: section 5 no longer names these four; still
   red on section 1 (metal Cessna, twin floats: REDS's) and on five other tools in section 5 (large_hangar_shot,
   _beta_check, _muddeposit_check, _tutorlock_check, _unify_check).
+
+### 9 Dec 17:00 - the bench batch (A0 Assist): gates NOT re-run on the merged tree
+
+The 17:00 batch (hotfix 123, 124, 125, 128, 133, 138, 139, 143, 147, 148 on master c5dbb1c98) landed on a cut slice: the box had no time for the full one before the 17:30 bench build, and the cloud workers returned nothing after 11:45. Run on the merged tree: BUILT, COMMITHYGIENE, JOINPARITY, TUTORLOCK, STORAGE, STORY, UISMOKE, the phone gates (PHONETAP, UISMOKE-PHONE, UISMOKE-PHONEFLY, PHONEFX, GARAGETAPS, BUGPILL, CARDDRAG), SCENES, CHARS, PHONEBENCH, DASH, ARCHETYPES, DMGDAMP, DMGFABRIC, PAVEMENT, PAVEXACT, STRIPINC, RWYKIT, BATTPLACE, GFX, CONTRACTS, ENGCONFIG.
+NOT re-run on the merged tree (each rests on its lane's own branch table) - REDS runs them first after 20:00: the deform crash slice beyond DMGDAMP/DMGFABRIC (DMGSCAR, TREECRASH, DMGCLUSTERS, DMGSETTLE, DMGWRECK, DMGDETERMINISM, ENGTORQUE); the pavement world gates (CONTACT, TERRAINMATCH, STRIPWORKER, RWYLIGHTS, WORLD, MICRO); the Chinook rows INTERIORCUT, COWL, PLANELISTS, HANGAR, CREWSYM, TANKMOUNT, RODROW, WS109; LOAD, LIVERY*, SKINMAT, BENCH; PAGERIG.
+Dropped to Thursday (A0): 122 spitfire-derived-1 (DERIVED never ran here) and 134 pilot-taxi-1 (its DESTTO/LINEUP/TAXICLEAR/TAILWHEEL table is on a 7 Dec base) - both reverted in the stack. 126 world-bench-1: held on FRAMECOST's cub garage:restore rows (0 -> 908 draws), rocks & ground's 126-2 pending.
