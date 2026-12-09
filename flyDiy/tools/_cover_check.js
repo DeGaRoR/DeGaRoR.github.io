@@ -828,8 +828,8 @@ function exclRing() {
        'rocks ' + R(a) + ' -> ' + R(n1) + ' (x' + (R(n1) / R(a)).toFixed(2) + '), plan ' + pa + ' -> ' + pn + ', sticks ' + Sx(a) + ' -> ' + Sx(n1) + ', dark ' + darkOk);
     plant({ rocksK: 1, bushes: 1, rockNew: 0 });
     const gf = require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8');
-    ok(['covGrass', 'covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covTufts', 'covReach', 'rockLook', 'debrisLook'].every(k => gf.includes("'" + k + "'")) && /rockLayerSet\(KS\.rocks\)/.test(gf) && /rm\.replan\(\)/.test(gf),
-       '18b sliders: gfx_settings has a row per kind (grass, bushes, sticks, rocks, flowers, tufts) and the distance; the rocks\' ring and the rock map follow the rocks\' row');
+    ok(!gf.includes('covGrass') && ['covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covTufts', 'covReach', 'rockLook', 'debrisLook'].every(k => gf.includes("'" + k + "'")) && /rockLayerSet\(KS\.rocks\)/.test(gf) && /rm\.replan\(\)/.test(gf),
+       '18b sliders: gfx_settings has a row per kind that plants (the grass = the field tufts, bushes, sticks, rocks, flowers; no dead row for the ring grass cards) and the distance; the rocks\' ring and the rock map follow the rocks\' row');
   } catch (e) { ok(false, '18b sliders run', (e && e.message || String(e)).slice(0, 200)); } }
 // 18d. DEBRIS-NEW (debris-1): the fallen wood by the trees - a forest east of x = 60 m (ctx.edgeD, + inside): the forest keeps every piece,
 // the open ground 45 m and more outside keeps ~0.1 of them and smaller; the rock map's plan reads the same rule; without the edge field it is inert

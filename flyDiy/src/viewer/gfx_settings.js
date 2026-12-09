@@ -217,12 +217,13 @@
     // adjust until it looks right and feels right"): one factor per kind over the 'ground cover' rung (x1 = the rung as it is; the
     // presets leave them at x1 - free rows, a move is the player's and stays). cover_ring.js KINDS applies them; a move replants live.
     // (x1 is density-1's planting: the 6 Dec planting was sticks x3, grass x1.5 (1.43), flowers x2)
-    ...[['covGrass', 'grass', 'the grass cards among the cover (not the grass field’s tufts: their own row)'],
+    // (world-bench-3, 9 Dec, the browser check: NO ROW FOR THE RING'S GRASS CARDS - every mix's grass is the reed, the grass field holds it
+    // (cover_ring ctx.owned), at 'off' too, so a move of the old 'grass' row planted the same to the plant. The field's row IS the grass)
+    ...[['covTufts', 'grass', 'the grass round you (the meadow’s carpet of tufts)'],
         ['covBushes', 'bushes & ferns', 'the shrubs, the low bushes (blueberry, crowberry ...), the ferns and reeds'],
         ['covSticks', 'sticks & logs', 'the fallen wood: sticks, logs, stumps'],
         ['covRocks', 'rock amount', 'the rocks on the ground near and far (and their marks on the far ground)'],
-        ['covFlowers', 'flowers', 'the flowers and the forest edge’s weeds'],
-        ['covTufts', 'grass field', 'the grass field’s tufts round you (the meadow’s carpet)']].map(([k, label, what]) => ({ k, label, free: true, def: 1, steps: [
+        ['covFlowers', 'flowers', 'the flowers and the forest edge’s weeds']].map(([k, label, what]) => ({ k, label, free: true, def: 1, steps: [
         { v: 0, label: 'off', why: 'none of ' + what }, { v: 0.25, label: '×0.25', why: 'a quarter of ' + what },
         { v: 0.5, label: '×0.5', why: 'half of ' + what }, { v: 0.75, label: '×0.75', why: 'three quarters of ' + what },
         { v: 1, label: '×1', why: what + ' as the ground cover row plants them' }, { v: 1.5, label: '×1.5', why: 'half as many again of ' + what },
@@ -559,7 +560,7 @@
     // (density-1, 7 Dec: the rungs live in ONE table, cover_ring.js DENSITY - the ring's and the field's - with WS-220 / WS-221's cuts)
     // (COVER-SLIDERS, the user 9 Dec: one factor per kind over the rung - COVER_RING.KINDS(rung, factors) makes the rings' settings
     // from that one table; a factor's move replants the cells live, the rock map re-plans when the rocks' factor moves)
-    const KF = { grass: S.covGrass, bushes: S.covBushes, sticks: S.covSticks, rocks: S.covRocks, flowers: S.covFlowers, tufts: S.covTufts, reach: S.covReach, rockNew: S.rockLook === 'new', debrisNew: S.debrisLook === 'new' };
+    const KF = { bushes: S.covBushes, sticks: S.covSticks, rocks: S.covRocks, flowers: S.covFlowers, tufts: S.covTufts, reach: S.covReach, rockNew: S.rockLook === 'new', debrisNew: S.debrisLook === 'new' };
     const covKey = S.cover + '|' + Object.keys(KF).map(k => KF[k]).join(',');
     const KS = W.COVER_RING && W.COVER_RING.KINDS && W.COVER_RING.DENSITY && W.COVER_RING.DENSITY[S.cover] ? W.COVER_RING.KINDS(S.cover, KF) : null;   // (castMinShrub, FOREST-SHADOW 24 Nov: the undergrowth casts no shadow)
     if (cov && cov.set && KS && applied.cover !== covKey) {
@@ -768,7 +769,7 @@
   const GROUPS = [
     { k: 'perf', label: 'performance', sub: 'the preset, the frame rate, the scale, the smoothing', rows: ['fps', 'scale', 'aa', 'drawDist'] },
     { k: 'light', label: 'light & shadows', sub: 'the shadows, the light rig, the exposure, the tone curve', rows: ['shadows', 'canopy', 'lighting', 'exposure', 'tone', 'compositing', 'colour'] },
-    { k: 'terrain', label: 'terrain & vegetation', sub: 'the ground, the forest, the cover', rows: ['terrain', 'ground', 'density', 'bands', 'sway', 'cover', 'covGrass', 'covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covTufts', 'covReach', 'rockLook', 'debrisLook', 'lawn', 'pavlod'] },
+    { k: 'terrain', label: 'terrain & vegetation', sub: 'the ground, the forest, the cover', rows: ['terrain', 'ground', 'density', 'bands', 'sway', 'cover', 'covTufts', 'covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covReach', 'rockLook', 'debrisLook', 'lawn', 'pavlod'] },
     { k: 'water', label: 'water', sub: 'the sea and its reflections', rows: ['water', 'mirror'] },
     { k: 'sky', label: 'sky', sub: 'the clouds, the mist, the sun', rows: ['clouds', 'mist', 'fmist', 'rain', 'glare'] },
     { k: 'post', label: 'post-fx', sub: 'the passes over the finished frame', rows: ['bloom', 'look', 'lens', 'rays', 'eye'] },
