@@ -1,4 +1,4 @@
-===== CMD 1/1 2026-12-08T23:35:12Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TAXICLEAR,LINEUP,TAKEOFF,PILOT,OBSTACLE
+===== CMD 1/1 2026-12-09T00:06:41Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TAXICLEAR,LINEUP,TAKEOFF,PILOT,OBSTACLE
 [run_gates] 0/10 jobs done · running PILOT/0 30 s, PILOT/1 30 s
 [run_gates] 0/10 jobs done · running PILOT/0 60 s, PILOT/1 60 s
 [run_gates] 0/10 jobs done · running PILOT/0 90 s, PILOT/1 90 s
@@ -6,44 +6,37 @@
 [run_gates] 0/10 jobs done · running PILOT/0 150 s, PILOT/1 150 s
 [run_gates] 0/10 jobs done · running PILOT/0 180 s, PILOT/1 180 s
 [run_gates] 0/10 jobs done · running PILOT/0 210 s, PILOT/1 210 s
-[run_gates] 0/10 jobs done · running PILOT/0 240 s, PILOT/1 240 s
-[run_gates] 0/10 jobs done · running PILOT/0 270 s, PILOT/1 270 s
-[run_gates] 1/10 jobs done · running PILOT/0 300 s, PILOT/2 8 s
-[run_gates] 1/10 jobs done · running PILOT/0 330 s, PILOT/2 38 s
-[run_gates] 1/10 jobs done · running PILOT/0 360 s, PILOT/2 68 s
-[run_gates] 1/10 jobs done · running PILOT/0 390 s, PILOT/2 98 s
-[run_gates] 2/10 jobs done · running PILOT/2 128 s, TAKEOFF 7 s
-[run_gates] 2/10 jobs done · running PILOT/2 158 s, TAKEOFF 37 s
-[run_gates] 2/10 jobs done · running PILOT/2 188 s, TAKEOFF 67 s
-[run_gates] 2/10 jobs done · running PILOT/2 218 s, TAKEOFF 97 s
-[run_gates] 2/10 jobs done · running PILOT/2 248 s, TAKEOFF 127 s
-[run_gates] 2/10 jobs done · running PILOT/2 278 s, TAKEOFF 157 s
-[run_gates] 2/10 jobs done · running PILOT/2 308 s, TAKEOFF 187 s
-[run_gates] 2/10 jobs done · running PILOT/2 338 s, TAKEOFF 217 s
-[run_gates] 2/10 jobs done · running PILOT/2 368 s, TAKEOFF 247 s
+[run_gates] 1/10 jobs done · running PILOT/0 240 s, PILOT/2 14 s
+[run_gates] 1/10 jobs done · running PILOT/0 270 s, PILOT/2 44 s
+[run_gates] 1/10 jobs done · running PILOT/0 300 s, PILOT/2 74 s
+[run_gates] 2/10 jobs done · running PILOT/2 104 s, TAKEOFF 5 s
+[run_gates] 2/10 jobs done · running PILOT/2 134 s, TAKEOFF 35 s
+[run_gates] 2/10 jobs done · running PILOT/2 164 s, TAKEOFF 65 s
+[run_gates] 2/10 jobs done · running PILOT/2 194 s, TAKEOFF 95 s
+[run_gates] 2/10 jobs done · running PILOT/2 224 s, TAKEOFF 125 s
+[run_gates] 2/10 jobs done · running PILOT/2 255 s, TAKEOFF 155 s
+[run_gates] 2/10 jobs done · running PILOT/2 285 s, TAKEOFF 185 s
 === PILOT ===
---- shard 0/3 (413.3 s) ---
+--- shard 0/3 (325.6 s) ---
   ok     STOL: the gain rides the shakedown and the sheet (the first read 0 ms: no probe sims at the roll's start)
-   [STOL-QUAL part: 109 s wall]
+   [STOL-QUAL part: 90 s wall]
 GATE PILOT: PASS
---- shard 1/3 (292.5 s) ---
+--- shard 1/3 (225.9 s) ---
 -- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
    (flown in another shard)
 GATE PILOT: PASS
---- shard 2/3 (371.6 s) ---
+--- shard 2/3 (289.3 s) ---
 -- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
    (flown in another shard)
 GATE PILOT: PASS
-[run_gates] 3/10 jobs done · running TAKEOFF 277 s, LINEUP 27 s
-[run_gates] 3/10 jobs done · running TAKEOFF 307 s, LINEUP 57 s
-[run_gates] 3/10 jobs done · running TAKEOFF 337 s, LINEUP 87 s
-[run_gates] 3/10 jobs done · running TAKEOFF 367 s, LINEUP 117 s
-[run_gates] 3/10 jobs done · running TAKEOFF 397 s, LINEUP 147 s
-[run_gates] 3/10 jobs done · running TAKEOFF 427 s, LINEUP 177 s
-[run_gates] 3/10 jobs done · running TAKEOFF 457 s, LINEUP 207 s
-[run_gates] 3/10 jobs done · running TAKEOFF 488 s, LINEUP 237 s
+[run_gates] 3/10 jobs done · running TAKEOFF 215 s, LINEUP 25 s
+[run_gates] 3/10 jobs done · running TAKEOFF 245 s, LINEUP 55 s
+[run_gates] 3/10 jobs done · running TAKEOFF 275 s, LINEUP 85 s
+[run_gates] 3/10 jobs done · running TAKEOFF 305 s, LINEUP 115 s
+[run_gates] 3/10 jobs done · running TAKEOFF 335 s, LINEUP 145 s
+[run_gates] 3/10 jobs done · running TAKEOFF 365 s, LINEUP 175 s
 === TAKEOFF ===
-crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in 32.3 s CPU, 32.2 s wall
+crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in 24.4 s CPU, 24.0 s wall
 THE TECHNIQUE (pilot_one_trace: Vr, Vlof, the lift-offs, the pitch rate, the run)
   cub    wheels Vs 16.0 Vr 16.2 Vlof 17.4 (1.09 Vs)  lifts 1 (first at 17.4)  touch-after 0  qMax -2.5 deg/s  run 106 m  to 15 m 306 m
   jodel  wheels Vs 19.0 Vr 18.8 Vlof 20.7 (1.09 Vs)  lifts 1 (first at 20.7)  touch-after 0  qMax -2.7 deg/s  run 178 m  to 15 m 504 m
@@ -57,31 +50,161 @@ THE TURN-AROUND (pilot_one_turnaround: the Cub at East Point, 150 x 12 m, stoppe
   FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
 GATE TAKEOFF: FAIL
 (exit code 1)
-[run_gates] 4/10 jobs done · running LINEUP 267 s, TAXICLEAR/0 6 s
-[run_gates] 4/10 jobs done · running LINEUP 297 s, TAXICLEAR/0 36 s
-[run_gates] 4/10 jobs done · running LINEUP 327 s, TAXICLEAR/0 66 s
-[run_gates] 5/10 jobs done · running TAXICLEAR/0 96 s, TAXICLEAR/1 28 s
-[run_gates] 5/10 jobs done · running TAXICLEAR/0 126 s, TAXICLEAR/1 58 s
-[run_gates] 6/10 jobs done · running TAXICLEAR/0 156 s, TAXICLEAR/2 13 s
-[run_gates] 6/10 jobs done · running TAXICLEAR/0 186 s, TAXICLEAR/2 43 s
-[run_gates] 6/10 jobs done · running TAXICLEAR/0 216 s, TAXICLEAR/2 73 s
-[run_gates] 6/10 jobs done · running TAXICLEAR/0 246 s, TAXICLEAR/2 103 s
-[run_gates] 6/10 jobs done · running TAXICLEAR/0 276 s, TAXICLEAR/2 133 s
-[run_gates] 6/10 jobs done · running TAXICLEAR/0 306 s, TAXICLEAR/2 163 s
-[run_gates] 6/10 jobs done · running TAXICLEAR/0 336 s, TAXICLEAR/2 193 s
-[run_gates] 6/10 jobs done · running TAXICLEAR/0 366 s, TAXICLEAR/2 224 s
-[run_gates] 6/10 jobs done · running TAXICLEAR/0 396 s, TAXICLEAR/2 254 s
-[run_gates] 6/10 jobs done · running TAXICLEAR/0 426 s, TAXICLEAR/2 284 s
-[run_gates] 6/10 jobs done · running TAXICLEAR/0 456 s, TAXICLEAR/2 314 s
-[run_gates] 6/10 jobs done · running TAXICLEAR/0 486 s, TAXICLEAR/2 344 s
-[run_gates] 6/10 jobs done · running TAXICLEAR/0 517 s, TAXICLEAR/2 374 s
-[run_gates] 6/10 jobs done · running TAXICLEAR/0 547 s, TAXICLEAR/2 404 s
-[run_gates] 6/10 jobs done · running TAXICLEAR/0 577 s, TAXICLEAR/2 434 s
-[run_gates] 6/10 jobs done · running TAXICLEAR/0 607 s, TAXICLEAR/2 464 s
-[run_gates] 7/10 jobs done · running TAXICLEAR/0 637 s, TAXICLEAR/3 8 s
-[run_gates] 7/10 jobs done · running TAXICLEAR/0 667 s, TAXICLEAR/3 38 s
-[run_gates] 8/10 jobs done · running TAXICLEAR/0 697 s, OBSTACLE 10 s
-[run_gates] 8/10 jobs done · running TAXICLEAR/0 727 s, OBSTACLE 40 s
-[run_gates] 8/10 jobs done · running TAXICLEAR/0 757 s, OBSTACLE 70 s
-[run_gates] 8/10 jobs done · running TAXICLEAR/0 787 s, OBSTACLE 100 s
-===== KILLED 2026-12-09T00:05:32Z: the container restarted at ~00:00Z mid-run (TAXICLEAR/0 at 787 s, OBSTACLE at 100 s). The job re-runs from the start.
+[run_gates] 4/10 jobs done · running LINEUP 205 s, TAXICLEAR/0 5 s
+[run_gates] 4/10 jobs done · running LINEUP 235 s, TAXICLEAR/0 35 s
+[run_gates] 4/10 jobs done · running LINEUP 265 s, TAXICLEAR/0 65 s
+[run_gates] 5/10 jobs done · running TAXICLEAR/0 95 s, TAXICLEAR/1 23 s
+[run_gates] 5/10 jobs done · running TAXICLEAR/0 125 s, TAXICLEAR/1 53 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 155 s, TAXICLEAR/2 20 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 185 s, TAXICLEAR/2 50 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 215 s, TAXICLEAR/2 80 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 245 s, TAXICLEAR/2 110 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 275 s, TAXICLEAR/2 141 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 305 s, TAXICLEAR/2 171 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 335 s, TAXICLEAR/2 201 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 365 s, TAXICLEAR/2 231 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 395 s, TAXICLEAR/2 261 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 425 s, TAXICLEAR/2 291 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 455 s, TAXICLEAR/2 321 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 485 s, TAXICLEAR/2 351 s
+[run_gates] 6/10 jobs done · running TAXICLEAR/0 515 s, TAXICLEAR/2 381 s
+[run_gates] 7/10 jobs done · running TAXICLEAR/0 545 s, TAXICLEAR/3 2 s
+[run_gates] 7/10 jobs done · running TAXICLEAR/0 575 s, TAXICLEAR/3 32 s
+[run_gates] 8/10 jobs done · running TAXICLEAR/0 605 s, OBSTACLE 13 s
+[run_gates] 8/10 jobs done · running TAXICLEAR/0 635 s, OBSTACLE 43 s
+[run_gates] 8/10 jobs done · running TAXICLEAR/0 665 s, OBSTACLE 73 s
+[run_gates] 8/10 jobs done · running TAXICLEAR/0 695 s, OBSTACLE 103 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 725 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 755 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 786 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 816 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 846 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 876 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 906 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 936 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 966 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 996 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 1026 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 1056 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 1086 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/0 1116 s
+=== TAXICLEAR ===
+--- shard 0/4 (1124.1 s) ---
+stock build     span 10.0 m: flown, nearest wing to a parked footprint 110.43 m (o1 at (-152.2, 618.4) in TAXI)
+  Cessna 172 (F-HCSN) span 11.0 m: flown, nearest wing to a parked footprint 109.87 m (o1 at (-152.2, 618.7) in TAXI)
+  Jolene: 444 stand / parked / route rows, Jumbo Mine Street's tightest 0.32 m over its need
+  KNOWN 9 Cessna 172 (F-HCSN) from the mill: tried, rejected on the roll - will not reach Vr: 1.44 m/s^2 needs 198 m more, 158 m left
+  Cessna 172 (F-HCSN) span 11.0 m from the mill: NOT airborne at 360 s, the wing 2.68 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  the user's Cub  span 10.7 m from the mill: airborne at 50 s, the wing 2.63 m off the nearest footprint (item mn_s_mine/clinic at (7255.5, -15353.3) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  the Jodel       span 8.3 m from the mill: airborne at 96 s, the wing 4.03 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  10 the fleet's spots: w2 12 (aaaaaaaaaaaa), xw_rough 0 (), HOME 12 (saaaaaaaaaaa), w3 12 (aaaaaaaaaaaa), SEA 12 (rrrrrrrrrrrr), mk_sea 12 (rrrrrrrrrrrr), mn_strip 0 (), nv_strip 3 (aaa), tw_ski 1 (p), w5 7 (rrrrrrr), w6 3 (rrr), w7 12 (aaarrrrrrrrr), w4 12 (aaaaaaaaaaaa), w8 12 (aaaaaaaarrrr), w1 3 (saa), cb_sea 12 (rrrrrrrrrrrr), mt_strip 0 (), w9 12 (aaaaaaaaaaaa), w10 0 (), w11 9 (aaaaaaaaa), w12 0 (), w13 9 (aarrrrrrr), w14 12 (rrrrrrrrrrrr), w15 9 (rrrrrrrrr), w16 1 (r), w17 0 (), w18 12 (aaaaaaaaarrr), w19 0 (); 43401 rows in 1.7 s
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 6.33 m (billboard ob:tw_g_launch), driven 2.09 m (prop tw_s_summit/pilothut#bin_metal2))
+  11c the Cessna 172 (F-HCSN) from Jumbo Mine's street 45 m from its south end: NOT airborne at 150 s, the wing 3.10 m off (item mn_s_mine/mill at (7254.5, -15384.3) in ABORT, t 83 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 0/4] in 214 s
+  12 the plots: 7 censused, 3 with a way of their own
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 0/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 1/4 (63.0 s) ---
+11a w7 the user's Cub: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the user's Cub   304 turn-around plans, the tightest 3.69 m over its need (HOME end1 -15 m the user's Cub)
+  11c the user's Cub   from the altiport apron after the slope roll-on: airborne at 50 s, the wing 4.93 m off (billboard ob:tw_g_launch at (315.4, -7807.3) in ROLL, t 38 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.6, -7868.6) in TAXI, t 5 s), crashed false)
+  11 the turn-around [shard 1/4] in 57 s
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 1/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 2/4 (408.5 s) ---
+11a w7 the Jodel: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the Jodel        304 turn-around plans, the tightest 4.89 m over its need (HOME end1 -15 m the Jodel)
+  11c the Cessna 172 (F-HCSN) declines East Point (strip-too-short: East Point Clearing has 150 m of strip for a 242 m landing run (and a 407 m take-off) - not going there) - flown to 02/20
+  FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: the altiport (280 m) too short for it from where it lines up - the take-off rejected, said, and stopped on the strip  (no rejection said | LINEUP>STOP>HOLD>ROLL>LIFTOFF, stopped -135.8 m along / -0.6 m across the strip (len 280))
+  FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: touched nothing  (0 node contacts, 0 trunk hits, crashed true)
+  11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: NOT airborne at 81 s, the wing 5.61 m off (billboard ob:tw_g_launch at (314.7, -7807.8) in ROLL, t 71 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 2/4] in 403 s
+GATE TAXICLEAR: FAIL (2)
+[stderr]
+SHARD 2/4: 2 of 10 heavy jobs
+(exit code 1)
+--- shard 3/4 (49.5 s) ---
+  11c the user's Cub   from Jumbo Mine's street 45 m from its south end: airborne at 58 s, the wing 2.06 m off (item mn_s_mine/clinic at (7255.0, -15352.9) in ROLL, t 39 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 3/4] in 44 s
+GATE TAXICLEAR: PASS
+=== LINEUP ===
+FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+GATE LINEUP: FAIL (6)
+(exit code 1)
+=== OBSTACLE ===
+1. the shape
+  ok   a 4.5 x 1.8 x 1.5 box at 0.5 m is 4 x 10 occupied cells, top 1.5 (40, 1.5)
+  ok   a point near the roof goes UP 0.25
+  ok   a point deep in a grounded box goes UP, never into the ground (1.05)
+  ok   a point by the side wall goes SIDEWAYS, outward, in the world frame (0.76,0.00,-0.24)
+  ok   a point by the nose goes out through the nose
+  ok   outside, above and below are free
+  ok   under a deck on posts the air is free
+  ok   just under its underside a point goes DOWN (-0.10)
+  ok   WS-193: a point near the roof that came from above goes UP 0.25
+  ok   WS-193: ...and so does one riding the roof (the solver's +Infinity) 0.25
+  ok   WS-193: the same height come in through the side wall goes SIDEWAYS, outward, never up (0.76,0.00,-0.24)
+  ok   WS-193: deep in a grounded box, come from above, goes UP, never into the ground (1.05)
+  ok   WS-193: deep in a grounded box, come in through the side, goes SIDEWAYS, never into the ground (1.24,0.00,-0.38)
+  ok   WS-193: just under a deck's underside, come from below, goes DOWN (-0.10)
+  ok   WS-193: ...come in through its edge, goes SIDEWAYS, out over the edge (1.30,0.00,0.00)
+2. the registry
+  ok   two added, maxTop the taller
+  ok   near() answers by bin
+  ok   move re-bins and turns
+  ok   remove drops the bins and re-reads maxTop
+  ok   a thing astride a bin edge is in both bins
+3. the discrepancy against the baked meshes
+  ok   101 baked props rasterised from their own geometry
+  ok   every vertex of every mesh lies inside its shape (worst miss 0.0000 m)
+  ok   no shape reaches more than a cell (0.5 m) outside its mesh's box (worst 0.000 m) - the 1 m rule holds by construction
+  ok   no prop off the rule
+4. the solver stops at a wall
+  ok   both runs finite and rolling (8.8 m/s at the most)
+  ok   with no wall the aeroplane rolls through the place (86.2 m)
+  ok   against the wall the solver reports nodes in contact (2 at the most)
+  ok   the nose never passes the far face of the wall (70.2 m of 78)
+  ok   the CG stays this side of the wall (62.5 m of 70)
+  FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+5. the world
+  ok   the analytic world registers its 132 settlement buildings (132)
+  ok   a settlement building answers near() at its own place
+6. WS-193: a seaplane at a float pier
+  ok   a node come in through the float's flank (y -0.3 .. +0.35 about the water) goes out SIDEWAYS through the flank, never up (worst vertical 0.00 m, worst cosine to the flank's normal 1.00)
+  ok   a node riding the float's deck stays on it (UP 0.15 m)
+  ok   the trestle walk's pile (its column 0.6 m from the fixture's point) pushes a node 5 cm inside it SIDEWAYS, with and without the way in (0.31,0.00,1.52)
+  ok   bow: 1.5 m/s into the float - the hull meets it (2 nodes in contact at the most), the simulation finite
+  ok   bow: it stays upright (the worst roll 1.3 deg, < 20)
+  ok   bow: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint -0.08 m about its top, < 0)
+  ok   bow: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprint never over it, < 0.25; master 0.79 beam on)
+  ok   bow: it bumps, it does not ride up (the CG rises 0.02 m at the most, < 0.15; back off the float 1.38 m/s, reported)
+  ok   beam: 1.5 m/s into the float - the hull meets it (1 nodes in contact at the most), the simulation finite
+  ok   beam: it stays upright (the worst roll 4.9 deg, < 20)
+  ok   beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint never over it, < 0)
+  ok   beam: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprint -0.14 m, < 0.25; master 0.79 beam on)
+  ok   beam: it bumps, it does not ride up (the CG rises 0.01 m at the most, < 0.15; back off the float 0.48 m/s, reported)
+45 checks, 1 failed
+GATE OBSTACLE: FAIL
+(exit code 1)
+
+──────── summary ────────
+PILOT     PASS   325.6 s  [3 shards]
+TAKEOFF   FAIL   390.2 s
+TAXICLEAR FAIL  1124.1 s  [4 shards]
+LINEUP    FAIL   272.0 s
+OBSTACLE  FAIL   105.8 s
+total           2217.7 s
+wall            1839.9 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-09T00:37:21Z
