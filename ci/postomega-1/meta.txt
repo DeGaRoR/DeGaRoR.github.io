@@ -1,0 +1,9 @@
+job postomega-1
+ref 3baaa6725b0b0248fe3d48f10e53ec9cece811b1 -> 3baaa6725b0b0248fe3d48f10e53ec9cece811b1
+start 2026-12-09T10:57:16Z
+nproc 4
+build 1
+cwd /workspace/wt-job-postomega-1
+cmd:
+cd flyDiy && node tools/_scratch_post_probe.js
+end 2026-12-09T11:00:11Z
