@@ -321695,3 +321695,34 @@ The user's OK 6 Dec via A0: left = menu, hangar switch, plane name (kept); top r
 - Gates (cloud green-b 0467d219a, green-b2 4082cdf76): BATTPLACE, POD, CONTRACTS, BUILT, COMMITHYGIENE PASS; ENGCONFIG,
   BENCH and JOINPARITY = master's lines (JOINPARITY's 4: metal Cessna and twin float node = page, the metal Cessna's
   engine nodes, the raw-tool census), the Petrel's three check 6 lines PASS.
+
+
+### GARAGE-PHONE-1 - THE PHONE GARAGE TAPPED WITH A REAL FINGER (* Garage · phone UI, 7-8 Dec; WS-239's touch half)
+- GATE PHONETAP (tools/_phonetap_check.js, core, ~2.5 min, a browser run = 2 CPU tokens): the phone garage (375x812,
+  touch) on the T-RUEX and the Cub through the COMMON RIG (tools/page_rig.js: metrics + touch + seed; SwiftShader, no GPU
+  slot), tapped with CDP Input.dispatchTouchEvent - the browser makes the click a finger makes, so a preventDefault, a
+  capture or a cover that eats it shows (GARAGETAPS hand-dispatches: its "every control acts" half). Rows: the sheet's
+  tabs; the views (Design hidden outside the new-plane flow: reported); a Finish control changes the aeroplane (P, the
+  spec - the livery lives there - or its own lit); a knob dragged in Wear and Shape; EDITOR_SET_VIEW x4; the top bar; the
+  floating cards in portrait AND landscape; no page exception; no shader program that fails to compile. --sweep (every
+  control, a report), --only cards, --no-cards.
+- PHONE BUG 1 (A0 / * Garage 7 Dec): --ws-left stays the desktop's 320 px on a phone while its view starts at 0. The
+  music's now-playing line (#musicNow) sat at calc(var(--ws-left) + 22px): off the screen over the tab bar in portrait.
+  The update pill (#updNow) sat at bottom:128 over the sheet's rows in portrait and over the sheet in landscape. Both now
+  sit in the VIEW's box through phone.css's tokens (--ph-vw / --ph-vh: the box #c is sized from), so they follow the
+  divider and a turn of the phone: phone.css #musicNow (!important over music.js's inline place), update_now.js's phone
+  rule. The bench's run / award cards already had theirs (phone.css G3060, on the sheet). A place taken in px at show
+  time went stale on a turn (the first try: the line off the top in landscape) - tokens, not a rect, for what stays up.
+- PHONE BUG 3 (found by the gate on master 267dcba17, 9 Dec): the BUG PILL (bug_pill.js #bugPill, style.css left:12
+  bottom:12, z 9985) stood on the phone's tab bar in portrait and ate every tap on the PARTS tab. phone.css stands it at
+  the view's foot (the same tokens), without !important so a pill the player dragged stays put (card_drag writes left/top
+  inline). The update pill is lifted to 40 px over the view's foot so it never covers the bug pill or the music line; the
+  cards row now fails a card on another card in the view.
+- PHONE BUG 2: since RAIN 10 (d3e9860d8) the GLASS program failed to compile on the phone's lite tier ("'aeroRainD' :
+  undeclared identifier"): aeroskin.js's glass chunk read the rain values the weather prelude declares, and aeroLite()
+  injects no prelude - no canopy / window glass drawn on a phone. #ifdef AEROWX_NL (the prelude's own define) round the
+  block. Red on master for both builds (the shaders row), green here.
+- Tool traps (also in flydiy-notes/lanes/GARAGE.md "The phone"): judge a tap by STATE (#edPartName rewrites 400+ nodes on
+  any tap); a CLOSED <details> keeps its rows laid out (getBoundingClientRect says visible, checkVisibility says no);
+  scrollIntoView left #edProps at 0 - scroll the scroller as a swipe does; re-find a control by its label at each tap (a
+  tap rebuilds the panel); update_now.js hides its pill on a headless UA (?update=1 shows it).
