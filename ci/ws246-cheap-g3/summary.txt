@@ -1,0 +1,14 @@
+DUST PASS
+SNOWMUDFX FAIL (GATE SNOWMUDFX: FAIL (1))
+    FAIL E the cost on powder: the frame's simulation p99 under 1 ms (node), the batch within the pools - median 115 us, p99 1398 us, 313 instances
+MUDCOAT PASS
+MUDDEPOSIT PASS
+PHONEFX FAIL (GATE PHONEFX: FAIL (1))
+    FAIL the render scale is the preset's (1) while profile.js scale is null
+GFXLOOK PASS
+SOFTGROUND PENDING (not run yet)
+SKIS PENDING (not run yet)
+SOILWET PENDING (not run yet)
+WEATHER PENDING (not run yet)
+MEDIA PENDING (not run yet)
+FRAMECOST PENDING (not run yet)

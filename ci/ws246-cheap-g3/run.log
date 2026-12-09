@@ -1,0 +1,53 @@
+##### node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=$(($(nproc)-1)) --only=DUST,SNOWMUDFX,MUDCOAT,MUDDEPOSIT,PHONEFX,GFXLOOK
+[run_gates] 4/6 jobs done · running PHONEFX 30 s, MUDDEPOSIT 30 s
+[run_gates] 5/6 jobs done · running PHONEFX 60 s
+[run_gates] 5/6 jobs done · running PHONEFX 90 s
+[run_gates] 5/6 jobs done · running PHONEFX 120 s
+[run_gates] 5/6 jobs done · running PHONEFX 150 s
+=== PHONEFX ===
+PASS the phone profile (the studio room)
+PASS the studio baked the panes their own reflections (STUDIO.glassDome 0.5, GLASS_DOME 0.5; a texture apart from the room's)
+PASS the Cub stands with its panes (8 glass materials)
+PASS every pane mirrors the glass bake (material.envMap)
+PASS the metals and the skin keep the room's (177 materials; the PHONE-1b look)
+PASS a restored context re-bakes the glass's reflections too, and the panes take the new one (canvas true, restores 0 -> 1, new texture true)
+PASS PROFILE fx is few on the phone
+PASS the dust is made on its few tier (few, 24 puffs)
+FAIL the render scale is the preset's (1) while profile.js scale is null
+PASS ?studioglass=0: no glass bake, the panes on the room's reflections (the look before)
+PASS ?fx=full: the dust on the preset's tier (phone)
+PASS ?pscale=0.67: the render scale 0.67
+PASS the desktop: fx full, no glass bake, no studio
+GATE PHONEFX: FAIL (1)
+(exit code 1)
+=== DUST ===
+  ok   p99 under 1 ms a frame (node, this machine)
+56 checks, 6.9 s
+GATE DUST: PASS
+=== SNOWMUDFX ===
+FAIL E the cost on powder: the frame's simulation p99 under 1 ms (node), the batch within the pools - median 115 us, p99 1398 us, 313 instances
+  (1 s)
+GATE SNOWMUDFX: FAIL (1)
+(exit code 1)
+=== MUDCOAT ===
+(10 s)
+GATE MUDCOAT: PASS
+=== MUDDEPOSIT ===
+CUB: grid 137x90x37 (10579 airframe cells) 365 ms, 20 s run 676 ms; thrown 6574, hits 1567, coat 0.105
+C172: grid 141x104x42 (11907 airframe cells) 273 ms, 20 s run 458 ms; thrown 4685, hits 3910, coat 0.032
+GATE MUDDEPOSIT: PASS
+=== GFXLOOK ===
+(14 ms)
+GATE GFXLOOK: PASS
+
+──────── summary ────────
+PHONEFX   FAIL   166.7 s
+DUST      PASS     6.9 s
+SNOWMUDFX FAIL     1.0 s
+MUDCOAT   PASS    10.1 s
+MUDDEPOSIT PASS    32.4 s
+GFXLOOK   PASS     0.0 s
+total            217.1 s
+wall             166.7 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.
