@@ -1,0 +1,12 @@
+job: allowables-2
+ref: b9a03deca529
+sha: b9a03deca529b5f3182b071e0381f0e3813e98cf
+start: 2026-12-09T11:17:02Z
+nproc: 4
+node: v22.23.5
+build: 1 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --only=DESIGNCHECK,FLEX,LOAD,WEIGHT
+  cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --only=REALBAND,CERTGATES,ULTRALIGHT,BOOMBOX
+  cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --only=DMGCERT,DMGINST,DMGSCAR
+  cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --only=DMGFABRIC,JOINPARITY,TREECRASH
