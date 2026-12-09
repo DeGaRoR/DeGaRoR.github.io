@@ -1,0 +1,4 @@
+note: b7189b615 is the head of claude/reds-anchors. Run exactly as sent, one run_gates call (no --no-build was sent, so it builds by default; nothing committed); a partial run.log is pushed every 10 min; summary.txt keeps every FAIL line of each red gate.
+job: reds-anchors-1
+ref: b7189b615fe22a4072a7adc628d7175fab182557 (MISSING)
+out: claude/ci-results-reds-anchors-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
