@@ -1,0 +1,13 @@
+PILOTMATRIX FAIL  GATE PILOTMATRIX: FAIL (33 regressed)
+    GATE PILOTMATRIX: FAIL (33 regressed)
+WS109 FAIL  FAIL 1 chinook:w2:student:w2 touched within -30..80 m of the aim  (115 m)
+    FAIL 1 chinook:w2:student:w2 touched within -30..80 m of the aim  (115 m)
+    GATE WS109: FAIL (1)
+    FAIL 3 c172:HOME:student landed first time  (capsized, 0 GA)
+    FAIL 4 the Expert Jodel rolls on power to the top of Mountainside  ({"end":"parked-back","short":124}, completed)
+    FAIL 4 jodel:w4:expert never rolls back more than 3 m  (4 m)
+    FAIL 4 jodel:w4:student never rolls back more than 3 m  (4 m)
+    GATE WS109: FAIL (4)
+    FAIL 3 jodel:HOME:expert landed first time  (completed, 2 GA)
+    GATE WS109: FAIL (1)
+    GATE WS109: PASS

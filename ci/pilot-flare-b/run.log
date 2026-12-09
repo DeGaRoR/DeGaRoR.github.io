@@ -1,0 +1,242 @@
+===== BUILD node flyDiy/tools/build.js
+tools/flight_core.js (5186.7 KB), index.html (20585.7 KB), dev.html (151.2 KB), career_core.c0980dd2.js (684.1 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build e02d6c20ebb4 (489 named inputs), 3554 ms
+===== BUILD EXIT 0
+===== CMD 1/2 2026-12-09T14:18:52Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=$(($(nproc)-1)) --only=WS109,PILOTMATRIX
+[run_gates] 0/5 jobs done · running PILOTMATRIX 30 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 60 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 90 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 120 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 150 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 180 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 210 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 240 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 270 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 300 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 330 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 360 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 390 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 420 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 450 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 480 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 510 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 540 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 571 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 601 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 631 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 661 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 691 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 721 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 751 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 781 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 811 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 841 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 871 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 901 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 931 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 961 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 991 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 1021 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 1051 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 1081 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 1111 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 1141 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 1171 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 1201 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 1231 s
+[run_gates] 0/5 jobs done · running PILOTMATRIX 1261 s
+[run_gates] 1/5 jobs done · running WS109/0 4 s, WS109/1 4 s, WS109/2 4 s
+[run_gates] 1/5 jobs done · running WS109/0 34 s, WS109/1 34 s, WS109/2 34 s
+[run_gates] 1/5 jobs done · running WS109/0 64 s, WS109/1 64 s, WS109/2 64 s
+[run_gates] 1/5 jobs done · running WS109/0 94 s, WS109/1 94 s, WS109/2 94 s
+[run_gates] 1/5 jobs done · running WS109/0 124 s, WS109/1 124 s, WS109/2 124 s
+[run_gates] 1/5 jobs done · running WS109/0 154 s, WS109/1 154 s, WS109/2 154 s
+[run_gates] 1/5 jobs done · running WS109/0 184 s, WS109/1 184 s, WS109/2 184 s
+[run_gates] 1/5 jobs done · running WS109/0 214 s, WS109/1 214 s, WS109/2 214 s
+[run_gates] 1/5 jobs done · running WS109/0 244 s, WS109/1 244 s, WS109/2 244 s
+[run_gates] 1/5 jobs done · running WS109/0 274 s, WS109/1 274 s, WS109/2 274 s
+[run_gates] 1/5 jobs done · running WS109/0 304 s, WS109/1 304 s, WS109/2 304 s
+[run_gates] 1/5 jobs done · running WS109/0 334 s, WS109/1 334 s, WS109/2 334 s
+[run_gates] 1/5 jobs done · running WS109/0 364 s, WS109/1 364 s, WS109/2 364 s
+[run_gates] 1/5 jobs done · running WS109/0 394 s, WS109/1 394 s, WS109/2 394 s
+[run_gates] 1/5 jobs done · running WS109/0 424 s, WS109/1 424 s, WS109/2 424 s
+[run_gates] 1/5 jobs done · running WS109/0 454 s, WS109/1 454 s, WS109/2 454 s
+[run_gates] 1/5 jobs done · running WS109/0 485 s, WS109/1 485 s, WS109/2 485 s
+[run_gates] 1/5 jobs done · running WS109/0 515 s, WS109/1 515 s, WS109/2 515 s
+[run_gates] 2/5 jobs done · running WS109/1 545 s, WS109/2 545 s, WS109/3 24 s
+[run_gates] 2/5 jobs done · running WS109/1 575 s, WS109/2 575 s, WS109/3 54 s
+[run_gates] 2/5 jobs done · running WS109/1 605 s, WS109/2 605 s, WS109/3 84 s
+[run_gates] 2/5 jobs done · running WS109/1 635 s, WS109/2 635 s, WS109/3 115 s
+[run_gates] 2/5 jobs done · running WS109/1 665 s, WS109/2 665 s, WS109/3 145 s
+[run_gates] 2/5 jobs done · running WS109/1 695 s, WS109/2 695 s, WS109/3 175 s
+[run_gates] 2/5 jobs done · running WS109/1 725 s, WS109/2 725 s, WS109/3 205 s
+[run_gates] 2/5 jobs done · running WS109/1 755 s, WS109/2 755 s, WS109/3 235 s
+[run_gates] 2/5 jobs done · running WS109/1 785 s, WS109/2 785 s, WS109/3 265 s
+[run_gates] 2/5 jobs done · running WS109/1 815 s, WS109/2 815 s, WS109/3 295 s
+[run_gates] 2/5 jobs done · running WS109/1 845 s, WS109/2 845 s, WS109/3 325 s
+[run_gates] 2/5 jobs done · running WS109/1 875 s, WS109/2 875 s, WS109/3 355 s
+[run_gates] 2/5 jobs done · running WS109/1 905 s, WS109/2 905 s, WS109/3 385 s
+[run_gates] 2/5 jobs done · running WS109/1 935 s, WS109/2 935 s, WS109/3 415 s
+[run_gates] 2/5 jobs done · running WS109/1 965 s, WS109/2 965 s, WS109/3 445 s
+[run_gates] 2/5 jobs done · running WS109/1 995 s, WS109/2 995 s, WS109/3 475 s
+[run_gates] 2/5 jobs done · running WS109/1 1025 s, WS109/2 1025 s, WS109/3 505 s
+[run_gates] 2/5 jobs done · running WS109/1 1055 s, WS109/2 1055 s, WS109/3 535 s
+[run_gates] 3/5 jobs done · running WS109/1 1085 s, WS109/2 1085 s
+[run_gates] 3/5 jobs done · running WS109/1 1115 s, WS109/2 1115 s
+[run_gates] 3/5 jobs done · running WS109/1 1145 s, WS109/2 1145 s
+[run_gates] 4/5 jobs done · running WS109/1 1175 s
+[run_gates] 4/5 jobs done · running WS109/1 1205 s
+=== WS109 ===
+--- shard 0/4 (520.2 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. chinook:w2:expert:w2: completed, 0 GA (175 s)
+  .. chinook:w2:student:w2: completed, 0 GA (183 s)
+  .. pa18f:SEA:student:SEA: completed, 0 GA (163 s)
+  ok   1 chinook:w2:expert:w2 down first time  (completed, 0 GA)
+  ok   1 chinook:w2:expert:w2 touched within -30..80 m of the aim  (50 m)
+  ok   1 chinook:w2:expert:w2 flared: touchdown sink under 1 m/s  (0.66 m/s)
+  ok   1 chinook:w2:student:w2 down first time  (completed, 0 GA)
+  FAIL 1 chinook:w2:student:w2 touched within -30..80 m of the aim  (115 m)
+  ok   1 chinook:w2:student:w2 flared: touchdown sink under 1 m/s  (0.72 m/s)
+  ok   1 at least one Chinook persona flew the approach to 02/20  (2 of 2)
+  ok   2 pa18f:SEA:student:SEA every final rolled out 30 s or more from the aim  (42.3 s)
+  ok   3 pa18f:SEA:student:SEA landed first time  (completed, 0 GA)
+  ([shard 0/4])
+GATE WS109: FAIL (1)
+[stderr]
+SHARD 0/4: 2 of 8 heavy jobs
+(exit code 1)
+--- shard 1/4 (1212.4 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. c172:HOME:student: capsized, 0 GA (330 s)
+  .. jodel:w4:expert: completed, 0 GA (441 s)
+  .. jodel:w4:student: completed, 0 GA (442 s)
+  ok   2 c172:HOME:student every final rolled out 30 s or more from the aim  (41.3 s)
+  FAIL 3 c172:HOME:student landed first time  (capsized, 0 GA)
+  FAIL 4 the Expert Jodel rolls on power to the top of Mountainside  ({"end":"parked-back","short":124}, completed)
+  ok   4 the Student Jodel reaches the top of Mountainside or parks on the brakes  ({"end":"parked-back","short":137}, completed)
+  FAIL 4 jodel:w4:expert never rolls back more than 3 m  (4 m)
+  ok   4 jodel:w4:expert completed (no capsize)  (completed)
+  FAIL 4 jodel:w4:student never rolls back more than 3 m  (4 m)
+  ok   4 jodel:w4:student completed (no capsize)  (completed)
+  ([shard 1/4])
+GATE WS109: FAIL (4)
+[stderr]
+SHARD 1/4: 2 of 8 heavy jobs
+(exit code 1)
+--- shard 2/4 (1155.7 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. jodel:HOME:expert: completed, 2 GA (548 s)
+  .. jodel:tw_ski:expert: completed, 0 GA (331 s)
+  .. jodel:tw_ski:student: completed, 0 GA (277 s)
+  ok   2 jodel:HOME:expert every final rolled out 30 s or more from the aim  (53 s, 53.1 s, 53.1 s)
+  FAIL 3 jodel:HOME:expert landed first time  (completed, 2 GA)
+  ok   4 the Expert Jodel rolls on power to the top of Skyline  ({"end":"top","short":2}, completed)
+  ok   4 the Student Jodel reaches the top of Skyline or parks on the brakes  ({"end":"parked-loop","short":60}, completed)
+  ok   4 jodel:tw_ski:expert never rolls back more than 3 m  (0 m)
+  ok   4 jodel:tw_ski:expert completed (no capsize)  (completed)
+  ok   4 jodel:tw_ski:student never rolls back more than 3 m  (0 m)
+  ok   4 jodel:tw_ski:student completed (no capsize)  (completed)
+  ([shard 2/4])
+GATE WS109: FAIL (1)
+[stderr]
+SHARD 2/4: 2 of 8 heavy jobs
+(exit code 1)
+--- shard 3/4 (561.8 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. cub:HOME:expert: completed, 0 GA (125 s)
+  .. jodel:w4:expert:HOME:cap0.12: completed, 0 GA (437 s)
+  ok   2 cub:HOME:expert every final rolled out 30 s or more from the aim  (65.1 s)
+  ok   3 cub:HOME:expert landed first time  (completed, 0 GA)
+  ok   5 the roll held to 0.12 of throttle parks on the brakes, no roll-back  ({"end":"parked-back","short":100}, back 0 m)
+  ([shard 3/4])
+GATE WS109: PASS
+[stderr]
+SHARD 3/4: 2 of 8 heavy jobs
+=== PILOTMATRIX ===
+PILOT MATRIX: 18 cells, 2 at a time (quick) on core_1796825932597.js
+  X  cub:HOME:calm               completed 348.6 s · sink 2.83 · 1.27 Vs · aim -26 · swing 3.1
+  ~  c172:HOME:calm              completed 360.3 s · sink 2.45 · 1.21 Vs · aim -24 · swing 2.1
+  X  stearman:HOME:calm          completed 318.9 s · sink 1.17 · 1.19 Vs · aim 8 · swing 0.6
+  ~  cub:HOME:x2                 completed 340.4 s · sink 0.22 · 1.22 Vs · aim -2 · swing 6.1
+  X  c172:HOME:x2                completed 358 s · sink 2.57 · 1.19 Vs · aim -29 · swing 3.6
+  X  stearman:HOME:x2            completed 320.7 s · sink 1.32 · 1.17 Vs · aim -2 · swing 2.8
+  X  cub:HOME:calm:up4           completed 249.7 s · sink 3.01 · 1.27 Vs · aim -14 · swing 3.1
+  X  cub:HOME-A3:calm            completed 493.2 s · sink 2.86 · 1.27 Vs · aim -28 · swing 3
+  X  cub:HOME:calm:dn4           completed 252.1 s · sink 2.88 · 1.27 Vs · aim -13 · swing 0.1
+  ~  cub:HOME:x4                 completed 353.5 s · sink 1.1 · 1.3 Vs · aim -16 · swing 10.7
+  ok cub:HOME-A5:calm            completed 623.1 s · sink 1.48 · 1.18 Vs · aim -14 · swing 2.6
+  X  stearman:HOME:x4            completed 328.2 s · sink 1.14 · 1.22 Vs · aim -6 · swing 6.7
+  X  cub:HOME:calm:sand          completed 349.7 s · sink 2.84 · 1.27 Vs · aim -26 · swing 0.7
+  X  cub:HOME:calm:club          completed 350.8 s · sink 3.08 · 1.28 Vs · aim -28 · swing 1.2
+  ~  c172:HOME:calm:rh           completed 360.7 s · sink 2.45 · 1.21 Vs · aim -25 · swing 1.2
+  X  cub:HOME:calm:student       completed 361.1 s · sink 3.42 · 1.31 Vs · aim -28 · swing 1.7
+  ~  cub:HOME:calm:bush          completed 379.3 s · sink 1.68 · 1.19 Vs · aim -23 · swing 3.2
+  X  cub:HOME:calm:hamfist       completed 351.1 s · sink 3.44 · 1.33 Vs · aim -43 · swing 6.1
+
+cell                              outcome go-arounds  overshoot   roll rev    ctl rev  slope rms  speed rms       sink       V/Vs        aim        off      swing  reversals   t
+ Xcub:HOME:calm                 completed          0        6 m    0.9/min    legs 10      0.7 m   0.32 m/s  *2.83 m/s       1.27      -26 m        0 m    3.1 deg          0 348.6   Δ sink 0.76->2.83, aim 24->-26
+ ~c172:HOME:calm                completed          0       13 m    0.6/min   legs 6.8      2.1 m   0.66 m/s  ~2.45 m/s       1.21      -24 m      0.2 m    2.1 deg          0 360.3   Δ sink 1.14->2.45, aim 37->-24
+ Xstearman:HOME:calm            completed          0       10 m    0.6/min*takeoff 130      0.9 m   0.25 m/s   1.17 m/s       1.19        8 m      0.3 m    0.6 deg          0 318.9   Δ sink 0.84->1.17
+ ~cub:HOME:x2                   completed          0        4 m    1.7/min    legs 10      1.2 m   0.45 m/s   0.22 m/s       1.22       -2 m      0.3 m   ~6.1 deg          0 340.4   Δ sink 0.74->0.22, aim 29->-2
+ Xstearman:HOME:x2              completed          0        4 m    1.1/min*takeoff 114      0.7 m   0.21 m/s   1.32 m/s       1.17       -2 m      0.3 m    2.8 deg          0 320.7   Δ sink 0.92->1.32
+ Xc172:HOME:x2                  completed          0        4 m    0.9/min   legs 6.7      1.4 m   0.47 m/s  *2.57 m/s       1.19      -29 m      0.4 m    3.6 deg          0   358   Δ sink 1.16->2.57, aim 28->-29
+ Xcub:HOME-A3:calm              completed          0        3 m      0/min takeoff 14      0.9 m   0.32 m/s  *2.86 m/s       1.27      -28 m        0 m      3 deg          0 493.2   Δ sink 0.73->2.86, aim 23->-28
+ Xcub:HOME:calm:up4             completed          0       15 m    0.9/min   ~legs 14      0.7 m   0.31 m/s  *3.01 m/s       1.27      -14 m        0 m    3.1 deg          0 249.7   Δ sink 1.57->3.01
+ Xcub:HOME:calm:dn4             completed          0       13 m    0.9/min    legs 12      0.6 m   0.31 m/s  *2.88 m/s       1.27      -13 m        0 m    0.1 deg          0 252.1   Δ sink 0.9->2.88
+ ~cub:HOME:x4                   completed          0        3 m    0.9/min  ~final 22      1.2 m   0.46 m/s    1.1 m/s        1.3      -16 m      0.2 m  ~10.7 deg          0 353.5   Δ sink 0.64->1.1, aim 36->-16, swing 15->10.7
+ Xstearman:HOME:x4              completed          0        3 m    0.6/min*takeoff 116      0.8 m   0.29 m/s   1.14 m/s       1.22       -6 m        0 m   ~6.7 deg          0 328.2   Δ aim 41->-6
+  cub:HOME-A5:calm              completed          0        2 m    0.8/min takeoff 14      0.6 m   0.61 m/s   1.48 m/s       1.18      -14 m      0.1 m    2.6 deg          0 623.1   Δ sink 1.06->1.48, aim 29->-14
+ Xcub:HOME:calm:sand            completed          0        6 m    0.9/min final 10.1      0.7 m   0.32 m/s  *2.84 m/s       1.27      -26 m        0 m    0.7 deg          0 349.7   Δ sink 0.76->2.84, aim 24->-26
+ ~c172:HOME:calm:rh             completed          0       28 m    0.9/min   legs 6.8      2.2 m   0.68 m/s  ~2.45 m/s       1.21      -25 m      0.2 m    1.2 deg          0 360.7   Δ sink 1.14->2.45, aim 37->-25
+ Xcub:HOME:calm:club            completed          0        5 m    2.4/min          —      0.7 m   0.36 m/s  *3.08 m/s       1.28      -28 m      0.1 m    1.2 deg          0 350.8   Δ sink 0.87->3.08, aim 25->-28
+ Xcub:HOME:calm:student         completed          0       10 m    4.7/min          —      0.9 m   0.43 m/s  *3.42 m/s       1.31      -28 m      0.1 m    1.7 deg          0 361.1   Δ sink 1.1->3.42, aim 10->-28
+ ~cub:HOME:calm:bush            completed          0        4 m    2.1/min          —      0.4 m   0.11 m/s  ~1.68 m/s       1.19      -23 m      0.1 m    3.2 deg          0 379.3   Δ sink 1.16->1.68, aim 31->-23
+ Xcub:HOME:calm:hamfist         completed          0        5 m    7.7/min          —      1.2 m   0.52 m/s  *3.44 m/s       1.33      -43 m      0.8 m   ~6.1 deg          0 351.1   Δ sink 0.82->3.44, aim 20->-43, swing 2.6->6.1
+
+18 cells: 1 good, 5 warn, 12 bad
+wall 1287 s
+  REGRESSED cub:HOME:calm: verdict true -> false
+  REGRESSED cub:HOME:calm: sink 0.76 m/s -> 2.83 m/s
+  REGRESSED cub:HOME:calm: sink 0.76 -> 2.83
+  REGRESSED c172:HOME:calm: verdict true -> warn
+  REGRESSED c172:HOME:calm: sink 1.14 -> 2.45
+  REGRESSED cub:HOME:x2: verdict true -> warn
+  REGRESSED c172:HOME:x2: verdict true -> false
+  REGRESSED c172:HOME:x2: sink 1.16 m/s -> 2.57 m/s
+  REGRESSED c172:HOME:x2: sink 1.16 -> 2.57
+  REGRESSED cub:HOME-A3:calm: verdict true -> false
+  REGRESSED cub:HOME-A3:calm: sink 0.73 m/s -> 2.86 m/s
+  REGRESSED cub:HOME-A3:calm: sink 0.73 -> 2.86
+  REGRESSED cub:HOME:calm:up4: verdict warn -> false
+  REGRESSED cub:HOME:calm:up4: sink 1.57 -> 3.01
+  REGRESSED cub:HOME:calm:dn4: verdict warn -> false
+  REGRESSED cub:HOME:calm:dn4: sink 0.9 m/s -> 2.88 m/s
+  REGRESSED cub:HOME:calm:dn4: sink 0.9 -> 2.88
+  REGRESSED cub:HOME:calm:sand: verdict true -> false
+  REGRESSED cub:HOME:calm:sand: sink 0.76 m/s -> 2.84 m/s
+  REGRESSED cub:HOME:calm:sand: sink 0.76 -> 2.84
+  REGRESSED c172:HOME:calm:rh: verdict true -> warn
+  REGRESSED c172:HOME:calm:rh: sink 1.14 -> 2.45
+  REGRESSED cub:HOME:calm:club: verdict true -> false
+  REGRESSED cub:HOME:calm:club: sink 0.87 m/s -> 3.08 m/s
+  REGRESSED cub:HOME:calm:club: sink 0.87 -> 3.08
+  REGRESSED cub:HOME:calm:student: verdict true -> false
+  REGRESSED cub:HOME:calm:student: sink 1.1 m/s -> 3.42 m/s
+  REGRESSED cub:HOME:calm:student: sink 1.1 -> 3.42
+  REGRESSED cub:HOME:calm:bush: verdict true -> warn
+  REGRESSED cub:HOME:calm:bush: sink 1.16 -> 1.68
+  REGRESSED cub:HOME:calm:hamfist: verdict true -> false
+  REGRESSED cub:HOME:calm:hamfist: sink 0.82 m/s -> 3.44 m/s
+  REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 3.44
+  ratchet: 33 regressed against pilot_baseline.json; 12 known bad, 5 warn
+GATE PILOTMATRIX: FAIL (33 regressed)
+(exit code 1)
+
+──────── summary ────────
+WS109     FAIL  1212.4 s  [4 shards]
+PILOTMATRIX FAIL  1287.1 s
+total           2499.5 s
+wall            2499.5 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-09T15:00:32Z
