@@ -372,15 +372,20 @@ function makeSim(def, world) {
       // the tail, the station rings stay square to the fuselage line) takes I_c . a phi_k, off a too, and the two do not
       // cancel - a torque from nowhere every substep: in vacuum the Jodel's yaw spin lost 4.3e-3 of L in 10 s (GATE
       // DMGDAMP, the twist off: 2.3e-4). Now the rings take the angular impulses +lam a and -lam a: ring k turns by
-      // lam I_c0^-1 a, ring k+1 by -lam I_c1^-1 a, lam set so the twist about a closes by phi as before. On a principal
-      // axis it is the old split exactly (I^-1 a = a / I: lam = phi I0 I1 / (I0 + I1)). A ring too thin for its tensor
+      // lam I_c0^-1 a, ring k+1 by -lam I_c1^-1 a, lam the tube's torque as before (phi I0 I1 / (I0 + I1)). On a
+      // principal axis it is the old split exactly (I^-1 a = a / I). A ring too thin for its tensor
       // (a line of nodes) keeps the old split.
       const T0 = ringTensor(C.rings[k], g.c0), T1 = ringTensor(C.rings[k + 1], g.c1);
       const b0 = T0 && sym3Solve(T0, g.ax), b1 = T1 && sym3Solve(T1, g.ax);
       const den = b0 && b1 ? (b0[0]*g.ax[0] + b0[1]*g.ax[1] + b0[2]*g.ax[2]) + (b1[0]*g.ax[0] + b1[1]*g.ax[1] + b1[2]*g.ax[2]) : 0;
       let tq;   // each ring's angular impulse about a, times dt (N.m.s2): the bay's torque below is tq / dt^2
       if (den > 1e-12) {
-        const lam = phi / den;
+        // the TUBE'S OWN TORQUE, as before: (GJ / L) d dt^2 = phi I_red (T.w is derived from the axial moments I0, I1).
+        // Free to turn off the axis too, a ring is softer about a (1 / (a.I^-1.a) <= a.I.a): lam = phi / den would close
+        // the same phi with less torque - every shell torsionally softer than its GJ (dmgdamp-1: the metal's trunk crash
+        // took twice the work, a0-h130). Capped at the whole excess d (no overshoot past the rest twist).
+        const lamK = phi * g.I0 * g.I1 / Math.max(1e-9, g.I0 + g.I1), lamD = d / den;
+        const lam = Math.abs(lamK) < Math.abs(lamD) ? lamK : lamD;
         const w0 = hyp3(b0[0], b0[1], b0[2]), w1 = hyp3(b1[0], b1[1], b1[2]);
         rotateRing(C.rings[k], g.c0, [b0[0] / w0, b0[1] / w0, b0[2] / w0], lam * w0, dt, Cm);
         rotateRing(C.rings[k + 1], g.c1, [b1[0] / w1, b1[1] / w1, b1[2] / w1], -lam * w1, dt, Cm);
