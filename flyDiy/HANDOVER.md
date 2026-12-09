@@ -321646,3 +321646,19 @@ The user's OK 6 Dec via A0: left = menu, hangar switch, plane name (kept); top r
   Cessna's engine x row, "no tool flies a validated build raw") - THE SAME 4 with R5 (1) taken out (jp_noR51.log),
   and WS-260 does not touch the node chain: master's own after hotfixes 78-82 (FIN-FOLD's re-capture), master's
   run: claude/ci-results-ew29-master-jp.
+
+### RUFUS-RESTAMP ready-1 (9 Dec, * Garage / EDITOR-WINS): the story's Rufus re-stamped under physics 10 - GATE BENCH green
+
+- The user, 8 Dec 19:30 (via REDS / A0): "Re-stamp the rufus". BENCH's two SHIPPED_CERTS rows were red: the stamp predated
+  PHYSICS_V 10 (PHYSICS-AUDIT step 1, 5cb00ef4b), and the load door's body had moved cc88a9ce -> 1a66f8b1 - the tail group
+  alone (a1299d14 -> 3e04a951): the join states tail.ctl / stabUp / stabDn since STABILATOR (af27a5688, 1 Dec). Real changes.
+- How (the gate's header): the game page (master 8d036cae7, SwiftShader, phone profile), the file through the fleet's Import
+  (#gFile), the bench check pressed (BENCH_RUN('shake')), GARAGE_SPEC.json() saved. FLIES A CIRCUIT, design pass, f3
+  4bb73245, spec 10, physics 10, passed true. The wing loading HELD is a line of the bench check now (6 Dec, one check, two
+  stickers), so the plaque's separate 'load' row is gone, as the game writes it. The flight stays on 58f5a348 (G3780 R6).
+- The file: the plaque and log are the game's; the spec is the file's byte for byte (the game's 34 normalising differences -
+  defaults filled, li_flood, regW - not taken, as G3914). SHIPPED_CERTS: page 4bb73245, door 1a66f8b1, flight 58f5a348.
+- The rig, reusable for the next re-stamp: D:/Dev/_tmp/editor-wins/rufus/restamp.js (load, press, save; CPU_WEIGHT=2 - a
+  SwiftShader Chrome) and compose.js (the file's spec kept, the game's plaque + log; refuses if the flight's fp moves).
+- Gates (tree eca8e13c2): BENCH, NACELLE, ULTRALIGHT, COMMITHYGIENE, LIVERY, SKINMAT - all PASS. No build: the file is not
+  in the bundle.
