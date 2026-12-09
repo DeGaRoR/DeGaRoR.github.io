@@ -1,16 +1,38 @@
-DESIGNCHECK NO VERDICT (no GATE line in log: still running)
-FLEX NO VERDICT (no GATE line in log: still running)
-LOAD NO VERDICT (no GATE line in log: still running)
-DMGCERT NO VERDICT (no GATE line in log: still running)
-DMGINST NO VERDICT (no GATE line in log: still running)
-DMGSCAR NO VERDICT (no GATE line in log: still running)
-DMGFABRIC NO VERDICT (no GATE line in log: still running)
-JOINPARITY NO VERDICT (no GATE line in log: still running)
+DESIGNCHECK FAIL (GATE DESIGNCHECK: FAIL)
+    FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+FLEX FAIL (GATE FLEX: FAIL)
+    FAIL  tail arm: the tube factor is live (K 1 reads 3x softer in rise or roll)
+LOAD FAIL (GATE LOAD: FAIL)
+    FAIL  every airframe survived the ultimate load
+DMGCERT PASS
+DMGINST FAIL (GATE DMGINST: FAIL)
+    FAIL  every k x 5 in flight (past the integrator's limit): tripped at frame 1 as 'speed' (node 65 at 494.33 m/s off the CG), every number finite, stats().bad; it never went NaN in 600 frames - the old watchdog would have flown it on (at rest the fastest node read 0.16 m/s)
+    FAIL  the worker host's diverged() (its snapshot's F_DIVERGED, the page's sw.diverged): false, then true on the blown lattice with p still finite
+DMGSCAR FAIL (GATE DMGSCAR: FAIL (2 of 111))
+    FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+    FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+DMGFABRIC FAIL (GATE DMGFABRIC: FAIL)
+    FAIL  cub t25: damage OFF - the base's bits (5cf495852b9a), no tie store
+    FAIL  cub t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (3980ffef0633)
+    FAIL  cub t0: damage OFF - the base's bits (aaa8a6439dc3), no tie store
+    FAIL  cub t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (5c79c5f643b4)
+    FAIL  cub t0: damage ON, no covered panel parted - the base's bits (5c79c5f643b4)
+    FAIL  metal t25: damage OFF - the base's bits (57c94f341794), no tie store
+    FAIL  metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (afc6683be9f2)
+    FAIL  metal t0: damage OFF - the base's bits (16863cc26460), no tie store
+    FAIL  metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (5a88b36e2779)
+JOINPARITY FAIL (GATE JOINPARITY: 4 FAIL)
+    FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+    FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+    FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+    FAIL no tool flies a validated build raw: _beta_check.js, _garagetaps_check.js, _muddeposit_check.js, _precise_check.js, _qscut_check.js, _tutorlock_check.js, _unify_check.js, large_hangar_shot.js, large_hangar_store_shot.js
 TREECRASH NO VERDICT (ETIMEDOUT/killed: [spawn error] ETIMEDOUT after 1800000 ms); 0 GATE line(s): -
     FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 1.07 (wing, compression)
     FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.5); pieces median 2 -> 4 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13636.099999999999 (pooled p10-p90
 WEIGHT PASS
-REALBAND NO VERDICT (no GATE line in log: still running)
-CERTGATES NO VERDICT (no GATE line in log: still running)
+REALBAND FAIL (GATE REALBAND: FAIL)
+    FAIL dc3r moved, the core changed (3fce445188586285 -> efee0d7df622cd28): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+    FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+CERTGATES PASS
 BOOMBOX PASS
 ULTRALIGHT PASS
