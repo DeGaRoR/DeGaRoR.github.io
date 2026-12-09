@@ -48,3 +48,26 @@ total             27.4 s
 wall              22.5 s  (jobs 2)
 
 BATTERY: PASS
+=== CMD exit=0 2026-12-09T20:42:33Z
+=== CMD 2026-12-09T20:42:33Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=SPLAT,GROUNDLIB,ROCKS ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh a0-h126n
+=== SPLAT ===
+PASS render_world splices v2's text in the splat's place (common, map under the apron skip; no normal / roughness splice)
+4. (--gpu not asked: the sampler census on Jolene and the fxc probe need Chrome; node tools/_splat_check.js --gpu)
+GATE SPLAT: PASS
+=== GROUNDLIB ===
+PASS 5 no canvas in the ground's array path (pavement.js library, splat_ground.js, ground_lib.js)
+  66 sets (57 cooked), aliases: splat 22, pavement 35, lot 5, site 10; 2.7 s
+GATE GROUNDLIB: PASS
+=== ROCKS ===
+  ok   the inspector: rock, size, turn, sink, lean, scatter n in r
+  ok   the page's hit chain for a placed rock takes its lean
+GATE ROCKS: PASS
+
+──────── summary ────────
+SPLAT     PASS     4.9 s
+GROUNDLIB PASS     2.7 s
+ROCKS     PASS    19.3 s
+total             26.9 s
+wall              19.3 s  (jobs 2)
+
+BATTERY: PASS
