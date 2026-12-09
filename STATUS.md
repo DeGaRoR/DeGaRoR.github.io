@@ -1,36 +1,34 @@
-# WORKER-3 status (2026-12-09T01:10:30Z)
+# WORKER-3 status (2026-12-09T01:49:27Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
 ## Replies
 
 ## Running now
-none
+a0-h116
 
 ## Queue, in run order
-1. a0-flight-w3 - 3a8028fde94023005abc9219a9710963fae7dd52 (3a8028fde)
-2. a0-h111 - fdfada2825b052b37e5fe109b7ea3bd87fdf69c8 (fdfada282), build
-3. a0-h116 - 50357c71ac8509c2dcaadbbaf582143fc271196a (50357c71a), build
-4. a0-h110b - 9cffb8c7bf38d620697b6c738304b32557815857 (9cffb8c7b), build
-5. reds-recount-267 - 267dcba171b37f9de91fc494c0cc403d34925a06 (267dcba17)
-6. deform-settle-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
-7. deform-fin-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
-8. deform-metal-rows-r2 - 8d036cae719fde4f1cbfbe5cec8f7531494960a8 (8d036cae7), build
-9. piers-a-2 - claude/world-piers/ws190-wip (8e58fa0b9)
-10. ws246-cheap-g3 - claude/ws246-mudfx-cheap (e13b9710a), build
-11. world-look-2 - claude/world-cover-look (0ca5fc7bc), build
-12. tutreg-1 - claude/tutorial-reg (aba4b3a7f)
-13. ws240-stol-r1 - claude/planes-ws240 (f86390fef)
-14. allowables-1 - f5aabf243 (f5aabf243), build
-15. shell-omega-base - f3b86e723 (f3b86e723)
-16. pilot-taxi-b - claude/pilot-rolltoe (017c24a48), build
-17. reds-anchors-1 - b7189b615fe22a4072a7adc628d7175fab182557 (b7189b615)
-18. reds-17-instant - ee6716e469ea69793ae7216af076de14ddf6f585 (ee6716e46)
-19. archaeo-c-b - claude/planes-archaeo-tow (956f062df), build
-20. archaeo-c-m - bab27dd1d (bab27dd1d)
-21. archaeo-d-b - claude/planes-archaeo-tow (956f062df), build
-22. archaeo-d-m - bab27dd1d (bab27dd1d)
-23. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+1. a0-h110b - 9cffb8c7bf38d620697b6c738304b32557815857 (9cffb8c7b), build
+2. reds-recount-267 - 267dcba171b37f9de91fc494c0cc403d34925a06 (267dcba17)
+3. softgpu-hdri - 80e30fe3ab2d6aa38b210e08a9d7d2648bdef8a6 (80e30fe3a)
+4. deform-settle-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
+5. deform-fin-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
+6. deform-metal-rows-r2 - 8d036cae719fde4f1cbfbe5cec8f7531494960a8 (8d036cae7), build
+7. piers-a-2 - claude/world-piers/ws190-wip (8e58fa0b9)
+8. ws246-cheap-g3 - claude/ws246-mudfx-cheap (e13b9710a), build
+9. world-look-2 - claude/world-cover-look (0ca5fc7bc), build
+10. tutreg-1 - claude/tutorial-reg (aba4b3a7f)
+11. ws240-stol-r1 - claude/planes-ws240 (f86390fef)
+12. allowables-1 - f5aabf243 (f5aabf243), build
+13. shell-omega-base - f3b86e723 (f3b86e723)
+14. pilot-taxi-b - claude/pilot-rolltoe (017c24a48), build
+15. reds-anchors-1 - b7189b615fe22a4072a7adc628d7175fab182557 (b7189b615)
+16. reds-17-instant - ee6716e469ea69793ae7216af076de14ddf6f585 (ee6716e46)
+17. archaeo-c-b - claude/planes-archaeo-tow (956f062df), build
+18. archaeo-c-m - bab27dd1d (bab27dd1d)
+19. archaeo-d-b - claude/planes-archaeo-tow (956f062df), build
+20. archaeo-d-m - bab27dd1d (bab27dd1d)
+21. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
@@ -83,6 +81,8 @@ none
 | a0-fabric | 3a8028fde | claude/ci-results-a0-fabric |
 | reds-retire-confirm | f3b86e723 | claude/ci-results-reds-retire-confirm |
 | a0-h108-hyg | 8d036cae7 | claude/ci-results-a0-h108-hyg |
+| a0-flight-w3 | 3a8028fde | claude/ci-results-a0-flight-w3 |
+| a0-h111 | fdfada282 | claude/ci-results-a0-h111 |
 | a0-h109-hyg | bab27dd1d | claude/ci-results-a0-h109-hyg |
 | master-node-e2795-sk3of3 (batches 1-2 of 8) | e27956091 | claude/ci-results-master-node-e2795-sk3of3 |
 
