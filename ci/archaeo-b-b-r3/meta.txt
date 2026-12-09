@@ -1,0 +1,18 @@
+job: archaeo-b-b-r3
+ref: 956f062df
+sha: 956f062dfcae1a805e9aa75b80f863bfecf1725f
+start: 2026-12-09T04:15:53Z
+nproc: 4
+node: v22.23.5
+build: 1 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=TOUR
+  cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=ALTIPORT,SLOPE,LEAVES,PROFILE,DESTTO
+  cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=ROUTE,STABILATOR,DEFAULT,WEIGHT,CTXRESTORE
+  cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PHONEFX,PHONETRIP,TESTFIELD,TREECRASH
+  cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGMEMBERS,DMGCERT,DMGGEAR
+  cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=SKIS,SKISFLY,SKISARDENT,SKISEL
+  cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGCERTCOST,DMGWIND,DMGNOSE
+  cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGFALL,DMGCLUSTERS,DMGINST,DMGINTEGRITY
+  cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGSKIN,DMGUPLOAD,DMGDRIVE
+  cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGNOSEOVER,DMGWRECK,DMGWALL
