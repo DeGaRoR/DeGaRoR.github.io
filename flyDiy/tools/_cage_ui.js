@@ -770,15 +770,8 @@ const paintNote = (m, name) => typeof paintRec === 'function' ? paintRec(m, PAIN
 // LINER-BACK (9 Nov): sd is the group's side - 'f' a skin face a liner lines (its front only), 'b' the liner on it (its
 // back only), none the two-sided default every other face keeps (_cage_gen.js linerBack)
 const SIDE_OF = sd => sd === 'f' ? THREE.FrontSide : sd === 'b' ? THREE.BackSide : THREE.DoubleSide;
-const matOf = (name, sd, surfAt) => {
+const matOf = (name, sd) => {
   const a = alphaOf(name);
-  // THE SURFACE BRANCH IS IN THE KEY (8 Dec, GATE DERIVED's Spitfire WIP): the branch was read from matSurf (meshFrom's
-  // groups) when the material was MADE and the key ignored it, so the first asker won for good - the wheel well's material
-  // made for the wing's own well mesh (edWellWing, a knife cut with no aStruct: branch 0) dressed the cage mesh's fielded
-  // wheelWell slot too, or the other way round, by build order: the derived reads (a layer not re-run) flipped it. A
-  // caller whose geometry has no field (the wells' own meshes) says so with surfAt = 0; every other caller follows matSurf
-  const sf = surfAt != null ? (surfAt ? 1 : 0) : (matSurf[name] ? 1 : 0);
-  const note = m => surfAt != null ? (typeof paintRec === 'function' ? paintRec(m, PAINT_KIND, name, { surf: sf }) : m) : paintNote(m, name);
   if (aeroOn()) {
     const A = AK();
     // THE SECTION WEARS ITS MATERIAL UNTIL YOU PICK A COLOUR. The SEC palette
@@ -808,8 +801,8 @@ const matOf = (name, sd, surfAt) => {
                 (A.AERO_GLASS.has(name)
                   ? ':G' + [GLASS.opacity, GLASS.scratch, GLASS.wipe,
                             GLASS.grime, GLASS.refl, GLASS.rainbow, P.glazeMat || 0].join(',')
-                  : '') + (sd ? ':S' + sd : '') + ':F' + sf;
-    if (matCache[key]) return note(matCache[key]);
+                  : '') + (sd ? ':S' + sd : '');
+    if (matCache[key]) return paintNote(matCache[key], name);
     if (A.AERO_GLASS.has(name)) {
       // the VIEW alpha still wins when it is asking for less: `glass a` is a
       // way of LOOKING at the build and must be able to see through it
@@ -856,11 +849,11 @@ const matOf = (name, sd, surfAt) => {
         memF: memFOf(),
         // the field is per-SECTION and pure (see _surf_check): the mesh
         // publishes which groups carry it, and meshFrom passes it in
-        surf: sf,
+        surf: matSurf[name] ? 1 : 0,
         side: SIDE_OF(sd), exactSide: sd ? 1 : 0,   // (LINER-BACK: FrontSide is 0 - aeroMaterial's || would make it DoubleSide)
       });
     }
-    return note(matCache[key]);
+    return paintNote(matCache[key], name);
   }
   const neutral = !$('color').checked;
   const key = (neutral ? 'n:' : 'c:') + name + ':' + a + (sd ? ':S' + sd : '');
@@ -1033,7 +1026,7 @@ function repaint() {
       let nu = null;
       for (const [kind, name, g] of q.values()) {
         if (kind === 'm' && ownSlots) continue;          // the cage mesh's own slots: answered above
-        const x = kind === 's' ? secMat(name, g) : matOf(name, undefined, g && g.surf != null ? g.surf : undefined);
+        const x = kind === 's' ? secMat(name, g) : matOf(name);
         if (!x || (nu && x !== nu)) { ok = false; clash = [...q.values()].map(v => v[0] + ':' + v[1]).join(' '); break; }
         nu = x;
       }
@@ -2017,7 +2010,7 @@ function wingWellApply() {
     const r = KG.knifeWellsGeo(THREE, g0, mine, (ud.wingPlane || 0) ? null : tops, inBody);
     if (!r.skin) continue;
     o.geometry = r.skin; ud.wellCutGeo = r.skin;
-    if (r.well) { const wm = new THREE.Mesh(r.well, matOf('wheelWell', undefined, 0)); wm.name = 'edWellWing'; o.add(wm); ud.wellMesh = wm; }
+    if (r.well) { const wm = new THREE.Mesh(r.well, matOf('wheelWell')); wm.name = 'edWellWing'; o.add(wm); ud.wellMesh = wm; }
     n++;
   }
   WELL_STATS.wing = n;
@@ -2046,7 +2039,7 @@ function nacWellApply() {
     const r = KG.knifeWellsMesh(THREE, ud.wellGeo0, rel, cuts, ud.nacSkin !== 'skin');   // (twins and shells: the hole only)
     if (!r.skin) continue;
     o.geometry = r.skin; ud.wellCutGeo = r.skin;
-    if (r.well) { const wm = new THREE.Mesh(r.well, matOf('wheelWell', undefined, 0)); wm.name = 'edWellNac'; o.add(wm); ud.wellMesh = wm; }
+    if (r.well) { const wm = new THREE.Mesh(r.well, matOf('wheelWell')); wm.name = 'edWellNac'; o.add(wm); ud.wellMesh = wm; }
     n++;
   }
   WELL_STATS.nac = n;
