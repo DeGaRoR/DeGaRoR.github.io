@@ -341,3 +341,16 @@ total           5000.7 s
 wall            4019.4 s  (jobs 3)
 
 BATTERY: FAIL — never deliver red.
+remote: 
+remote: Create a pull request for 'claude/ci-results-pilot-thu-a-x' on GitHub by visiting:        
+remote:      https://github.com/DeGaRoR/DeGaRoR.github.io/pull/new/claude/ci-results-pilot-thu-a-x        
+remote: 
+=== CMD exit=0 2026-12-09T17:36:20Z
+=== CMD 2026-12-09T17:36:20Z: node --max-old-space-size=4096 flyDiy/tools/_lineup_check.js --selftest --show ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh pilot-thu-a-x
+  selftest (a metre in the air): hold (-1095.3, -469.5) hdg 41.0 | HOLD>ROLL @2.0 s, 0.02 m | wheel 1.010 | rest 2.7 cm
+  selftest a metre in the air: caught | selftest (a metre in the air): placed on the strip's true surface (lowest wheel 1 cm over terrainH, nothing under it) - wheel 1.010 m, any node 1.010 m | selftest (a metre in the air): no drop and no bounce after the first second - 1.50 m/s
+  selftest (30 cm into the ground): hold (-1095.3, -469.5) hdg 41.0 | HOLD>ROLL @2.0 s, 0.01 m | wheel -0.290 | rest 1.7 cm
+  selftest 30 cm into the ground: caught | selftest (30 cm into the ground): placed on the strip's true surface (lowest wheel 1 cm over terrainH, nothing under it) - wheel -0.290 m, any node -0.290 m | selftest (30 cm into the ground): no drop and no bounce after the first second - 0.37 m/s
+  selftest (turned 20 degrees): hold (-1095.3, -469.5) hdg 41.0 | HOLD>LINEUP>STOP>HOLD | wheel 0.009 | rest -
+  selftest turned 20 degrees: caught | selftest (turned 20 degrees): straight onto the hold (no taxi, no line-up, no replan) - HOLD>LINEUP>STOP>HOLD | selftest (turned 20 degrees): the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>LINEUP>STOP>HOLD
+GATE LINEUP: PASS
