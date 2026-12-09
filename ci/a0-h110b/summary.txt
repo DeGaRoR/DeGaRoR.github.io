@@ -45,10 +45,13 @@
   NO VERDICT JOINPARITY (still running)
   NO VERDICT TAXICLEAR (still running)
   NO VERDICT LINEUP (still running)
-  NO VERDICT TAKEOFF (still running)
-  NO VERDICT PILOT (still running)
   NO VERDICT CONTACT (still running)
   NO VERDICT HYDRO (still running)
   NO VERDICT HYDRODYN (still running)
   NO VERDICT WATERDAMP (still running)
   NO VERDICT GEAR (still running)
+  GATE PILOT: PASS
+  GATE PILOT: PASS
+  GATE PILOT: PASS
+    FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+  GATE TAKEOFF: FAIL
