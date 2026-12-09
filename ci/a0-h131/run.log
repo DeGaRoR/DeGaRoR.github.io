@@ -1,0 +1,47 @@
+##### step 1/2: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=GFX,LAWN,HWCOV,GFXLOOK,FMIST,WATER,PANEL,HONESTY
+=== FMIST ===
+  ok   the row stored off: off
+30 of 30 checks
+GATE FMIST: PASS
+=== HWCOV ===
+  ok   3c app.js flRevealStart calls FLIGHT_REC.reveal (screen or none)
+  ok   3d analyze_log.js infers the reveal of a log that never marked one
+GATE HWCOV: PASS
+=== GFX ===
+  ok   G3360: FLYDIY_CAREER_ID / _NAME are written by welcome.js alone (src/viewer/welcome.js)
+  ok   no device test outside welcome.js beyond the six of 6 Oct (rigs, records, the pill's CSS)
+GATE GFX: PASS
+[run_gates] 4/8 jobs done · running HONESTY 30 s, LAWN 25 s
+=== LAWN ===
+  ok   10b the rungs: D 300 / 10 cm / 20 m, B 150 / 8 cm / 40 m, the phone nearer than D, off  ({"D":{"off":false,"dens":300,"cutH":0.1,"reach":20,"near":6,"cell":4,"block":8,"lean":1},"B":{"off":false,"dens":150,"cutH":0.08,"reach":40,"near":10,"cell":8,"block":4,"lean":1},"phone":{"off":false,"dens":300,"cutH":0.1,"reach":12,"near":4,"cell":4,"block":8,"lean":1}})
+  ok   10c the row is free with 'auto' its default (the desktop presets as train 31 shipped them)
+GATE LAWN: PASS
+[run_gates] 7/8 jobs done · running HONESTY 60 s
+=== HONESTY ===
+GARAGE: the overflow bar counts only rows it would show (pools: materials, decals; retired: dims box)
+78 checks, 0 failed
+GATE HONESTY: PASS
+=== WATER ===
+PASS the ring over a bay takes the lake's rule by the bay's weight - after the 'off' return (the reflections off still pay nothing)
+
+GATE WATER: PASS
+=== GFXLOOK ===
+(26 ms)
+GATE GFXLOOK: PASS
+=== PANEL ===
+GATE PANEL: PASS
+
+──────── summary ────────
+FMIST     PASS     4.3 s
+HWCOV     PASS     0.1 s
+GFX       PASS     0.6 s
+LAWN      PASS    33.5 s
+HONESTY   PASS    80.9 s
+WATER     PASS    10.1 s
+GFXLOOK   PASS     0.1 s
+PANEL     PASS     1.3 s
+total            130.9 s
+wall              80.9 s  (jobs 2)
+
+BATTERY: PASS
+##### step 1 exit: 0
