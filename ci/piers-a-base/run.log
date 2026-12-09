@@ -35,3 +35,36 @@ wall             320.7 s  (jobs 2)
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-09T01:50:49Z
+===== CMD 2/3 2026-12-09T01:50:52Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=RWYKIT,STRIPINC,UILAYER,HOUSE
+[run_gates] 2/4 jobs done · running STRIPINC 30 s, HOUSE 18 s
+[run_gates] 3/4 jobs done · running STRIPINC 60 s
+[run_gates] 3/4 jobs done · running STRIPINC 90 s
+[run_gates] 3/4 jobs done · running STRIPINC 120 s
+[run_gates] 3/4 jobs done · running STRIPINC 150 s
+[run_gates] 3/4 jobs done · running STRIPINC 180 s
+[run_gates] 3/4 jobs done · running STRIPINC 210 s
+=== STRIPINC ===
+  a road point near a strip (r_taxi_e): the material map kept, the same as a full paint
+  a road point near a strip (r_taxi_e): incremental yes, 3 of 23 strips stood in 8910 ms; the full repaint 14588 ms; 23 of 23 strips the same
+GATE STRIPINC: PASS
+=== UILAYER ===
+UILAYER: 39 ok, 0 failed
+GATE UILAYER: PASS
+=== RWYKIT ===
+GATE RWYKIT - the runway kit (WS-138)
+  51 ok, 0 failed
+GATE RWYKIT: PASS
+=== HOUSE ===
+signs: 11 on posts, 204 stands / spots; the nearest s_club/clubhouse 19.1 m from HOME apron:46:195
+GATE HOUSE: PASS
+
+──────── summary ────────
+STRIPINC  PASS   222.1 s
+UILAYER   PASS     1.2 s
+RWYKIT    PASS    11.1 s
+HOUSE     PASS    25.6 s
+total            260.0 s
+wall             222.1 s  (jobs 2)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-09T01:54:34Z
