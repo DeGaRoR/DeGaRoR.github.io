@@ -1,19 +1,17 @@
-# WORKER-1 status, 2026-12-09T23:12:28Z
+# WORKER-1 status, 2026-12-09T23:21:00Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- reds-recount-c1ca since 22:31:41Z
-- last progress: [run_gates] 0/2 jobs done · running PARKED 30 s, OBSTACLE 30 s
-- gate lines so far: 7
+- a0-h133a since 23:20:55Z
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
-- a0-h133a  ref=f5dc4f720fe1fcf32a6a4f2184dc990820c9a77d
 - a0-h139c  ref=825aadf3961582678e538307df265ad59aa0395f build
 - a0-h140b  ref=02261e8351ab33ff0e23ac917bf25f61a8014241 build
 - pilot-thu2-a-x  ref=956768327ab64990c52ae8abc573a8a9ca9adb72
 - pilot-thu2-a-m  ref=03e8b05d2e02bc9145c36e056303f32002072aeb
+- ws170-gates  ref=141dc51a5d81310811aaf76a86b8528c0f37b616
 - archaeo-a-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
 - archaeo-b-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
 - archaeo-c-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
@@ -23,7 +21,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - then the baseline master-node-e2795-sk1of3: 109 gates left, in 8-gate batches, a push after each
 
 ## Pushed (claude/ci-results-<id>)
-a0-h124t, a0-h126n, a0-h127, archaeo-a-b, archaeo-a-m, boxfold-1, chinook-dash-1, chinook-preset-ws109, chinook-still-after, chinook-still-before, cover-split-1, deform-dmg-a, deform-dmg-b, deform-dmg-c, deform-fabric-1, deform-settle-diag-1, ew28-derived, ew30h-instant, ew30h-instant-r1, fleet-chinook-cmp, fleet-probe-bisect, fleet-probe-boomload, fleet-probe-members, freezec-g1, freight-1, h72-75-b, mapreds-jd49x-r1b, mapreds-names-r3, mapreds-names-r4, mapreds-nv-1, mapreds-parked-m1, mapreds-parked-r2, phonefx-master-18489, piers-a-4, piers-base3, piers-fc-wip2, piers-premlake-1, pilot-flare-a, pilot-master-c, pilot-master-tour0, pilot-probes-1, pilot-probes-2, pilot-rolltoe-1, pilot-rolltoe-b, pilot-taxi-a, pilot-taxi-b2, pilot-taxi2-a, pilot-thu-a-m, pilot-thu-a-x, pilot-thu-d-m, pilot-thu-d-x, pilot-thu-f-x, pl-b-a, pl-fc-r1a, pl-r2-a, pl-wt-a, pl-wt-d, pl-wt-e, pl-wt2-b, pod-datum-2, pod-datum-base, postomega-1, reds-16-b, reds-derived-9, reds-derived-9b-a, reds-engcfg-probe-b, reds-engcfg-probe2, reds-engcfg-probe2-r1, reds-quad-l1-w1, reds-repin-1, reds-twski-ab, reds-walk-poddatum, reds-walk-takeoff, shell-omega-base-w1, softgpu-hdri, softgpu-master, tutreg-1b, world-density-1-1, world-ground-s0-3, wreck-sinks-2, wreck-sinks-2-base, ws193-master-c, ws193-pier-1, ws193-pier-1-c, ws240-gates, ws240-order, ws240-strike, ws246-base-g1, ws246-cheap-g1
+a0-h124t, a0-h126n, a0-h127, archaeo-a-b, archaeo-a-m, boxfold-1, chinook-dash-1, chinook-preset-ws109, chinook-still-after, chinook-still-before, cover-split-1, deform-dmg-a, deform-dmg-b, deform-dmg-c, deform-fabric-1, deform-settle-diag-1, ew28-derived, ew30h-instant, ew30h-instant-r1, fleet-chinook-cmp, fleet-probe-bisect, fleet-probe-boomload, fleet-probe-members, freezec-g1, freight-1, h72-75-b, mapreds-jd49x-r1b, mapreds-names-r3, mapreds-names-r4, mapreds-nv-1, mapreds-parked-m1, mapreds-parked-r2, phonefx-master-18489, piers-a-4, piers-base3, piers-fc-wip2, piers-premlake-1, pilot-flare-a, pilot-master-c, pilot-master-tour0, pilot-probes-1, pilot-probes-2, pilot-rolltoe-1, pilot-rolltoe-b, pilot-taxi-a, pilot-taxi-b2, pilot-taxi2-a, pilot-thu-a-m, pilot-thu-a-x, pilot-thu-d-m, pilot-thu-d-x, pilot-thu-f-x, pl-b-a, pl-fc-r1a, pl-r2-a, pl-wt-a, pl-wt-d, pl-wt-e, pl-wt2-b, pod-datum-2, pod-datum-base, postomega-1, reds-16-b, reds-derived-9, reds-derived-9b-a, reds-engcfg-probe-b, reds-engcfg-probe2, reds-engcfg-probe2-r1, reds-quad-l1-w1, reds-recount-c1ca, reds-repin-1, reds-twski-ab, reds-walk-poddatum, reds-walk-takeoff, shell-omega-base-w1, softgpu-hdri, softgpu-master, tutreg-1b, world-density-1-1, world-ground-s0-3, wreck-sinks-2, wreck-sinks-2-base, ws193-master-c, ws193-pier-1, ws193-pier-1-c, ws240-gates, ws240-order, ws240-strike, ws246-base-g1, ws246-cheap-g1
 
 ## Dropped / moved
 - reds-walk-engconfig/-stolbuilds/-pod/-skis/-dmgfabric (REDS 22:40), reds-walk-boothard (REDS), mapreds-parked-b1 (-> r2), pod-datum-1 (-> pod-datum-2), pilot-ws175-b2 (WORKER-3 has it), ew30-instant (A0: superseded, re-gated on the box), ws240-gates-r2 (served by ws240-gates, mirrored to its r2 branch), fleet-arch-ab (-> fleet-chinook-cmp), deform-dmgdamp-1/-dmginst-1/-dmgwreck-1 (Deform: on the box), deform-metal-rows-1/-settle-diag-2/-fin-diag-1 (Deform: WORKER-3 -r2 copies; skipped as unsure), freight-base (fleet fixes: FREIGHT proven on the box), chinook-preset-1/-base (-> chinook-preset-ws109; passed on the box), deform-dmgdamp2-slice (Deform: covered by a0-h130 on WORKER-3), allowables-1-w1 (fleet fixes: WORKER-2 delivers it), allowables-2-base (fleet fixes: answered by the old master base; cut mid-run, partial pushes stand), pilot-thu-e-m (Pilot: replaced by pilot-thu2-a-x/-m; stopped at 41 min of TOUR shard 0, nothing pushed)
