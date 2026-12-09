@@ -1,9 +1,11 @@
 BLDLIGHT PASS
+HITBOX PASS
 LODS PASS
 MAPBAKE PASS
 OBSTACLE NO VERDICT  THROW: TypeError: Cannot read properties of undefined (reading 'NaN')
     FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
     FAIL the trestle walk's pile (its column 0.1 m from the fixture's point) pushes a node 5 cm inside it SIDEWAYS, with and without the way in (0.08,-0.01,0.05)
+OBSTFRAME PASS
 PIERS PASS
 PREMCOOK FAIL  FAIL the page's placement code (lifted from render_premises.js) is the one cooked (58cfcffdd1ed0fca / b2696a3bae87a7ad)
     GATE PREMCOOK
@@ -15,4 +17,6 @@ PREMCOOK FAIL  FAIL the page's placement code (lifted from render_premises.js) i
     FAIL default: the queue built BACKWARDS on the cooked tallies gives the cooked placements (502 things, hash 7250c5f727edf35d / f965aca66095fe96, 11 cells differ; 15.6 s)
     GATE PREMCOOK: FAIL
 PREMISES PASS
+SIMWORKER-FLOAT PASS
 TARR PASS
+WATERRAMP PASS

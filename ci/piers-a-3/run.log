@@ -187,3 +187,51 @@ wall              72.8 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 ===== EXIT 1 2026-12-09T02:20:32Z
+===== CMD 3/5 2026-12-09T02:20:34Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=SIMWORKER-FLOAT,WATERRAMP,HITBOX,OBSTFRAME
+[run_gates] 0/4 jobs done · running SIMWORKER-FLOAT 30 s
+[run_gates] 0/4 jobs done · running SIMWORKER-FLOAT 60 s
+[run_gates] 0/4 jobs done · running SIMWORKER-FLOAT 90 s
+[run_gates] 0/4 jobs done · running SIMWORKER-FLOAT 120 s
+[run_gates] 0/4 jobs done · running SIMWORKER-FLOAT 150 s
+[run_gates] 0/4 jobs done · running SIMWORKER-FLOAT 180 s
+[run_gates] 0/4 jobs done · running SIMWORKER-FLOAT 210 s
+[run_gates] 0/4 jobs done · running SIMWORKER-FLOAT 240 s
+[run_gates] 0/4 jobs done · running SIMWORKER-FLOAT 270 s
+[run_gates] 0/4 jobs done · running SIMWORKER-FLOAT 300 s
+[run_gates] 0/4 jobs done · running SIMWORKER-FLOAT 330 s
+[run_gates] 0/4 jobs done · running SIMWORKER-FLOAT 360 s
+=== SIMWORKER-FLOAT ===
+  (superseded readies refused: 1; flights begun: 2)
+PASS 5 RACE: the crossing happened and the stale ready was refused - 5 messages held over 1 -> 2 flights, 1 refused (>= 1)
+GATE SIMWORKER-FLOAT: PASS
+[run_gates] 1/4 jobs done · running HITBOX 27 s, WATERRAMP 27 s
+[run_gates] 1/4 jobs done · running HITBOX 57 s, WATERRAMP 57 s
+=== WATERRAMP ===
+  ok   the amphibian taxis out of the water, up the slope, and stops braked on the platform, every wheel on the deck  (parked at u -8.9 at 21.4 s)
+  ok   upright all the way, nothing broken  (roll 1.6 deg)
+GATE WATERRAMP: PASS
+[run_gates] 3/4 jobs done · running HITBOX 87 s
+[run_gates] 3/4 jobs done · running HITBOX 117 s
+[run_gates] 3/4 jobs done · running HITBOX 147 s
+[run_gates] 3/4 jobs done · running HITBOX 177 s
+[run_gates] 3/4 jobs done · running HITBOX 207 s
+[run_gates] 3/4 jobs done · running HITBOX 237 s
+[run_gates] 3/4 jobs done · running HITBOX 267 s
+=== HITBOX ===
+  ok   Cub d: 1 cm into arch:cub's drawn wing - contact  (8 node-steps)
+89/89 checks
+GATE HITBOX: PASS
+=== OBSTFRAME ===
+houses 132 (unmatched 0), samples 3168, agreement 100.0 % (the opposite yaw would read 96.8 %)
+GATE OBSTFRAME: PASS
+
+──────── summary ────────
+SIMWORKER-FLOAT PASS   363.8 s
+WATERRAMP PASS    60.3 s
+HITBOX    PASS   266.9 s
+OBSTFRAME PASS     1.1 s
+total            692.1 s
+wall             630.7 s  (jobs 2)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-09T02:31:05Z
