@@ -1,0 +1,8 @@
+job pilot-thu-a-m
+ref 4126e872641cbc9291d87f4f7d447960c62b019f -> 4126e872641cbc9291d87f4f7d447960c62b019f
+start 2026-12-09T17:37:02Z
+nproc 4
+build 0
+cwd /workspace/wt-job-pilot-thu-a-m
+cmd:
+node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=$(($(nproc)-1)) --only=DESTTO,LINEUP,TAKEOFF,TOUR ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh pilot-thu-a-m
