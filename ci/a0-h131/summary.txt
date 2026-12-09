@@ -7,8 +7,7 @@
   GATE WATER: PASS
   GATE GFXLOOK: PASS
   GATE PANEL: PASS
-## step 2/2: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=LINKFLEX,POSEHIDDEN,ROOMMERGE,SHEDSHADOW,CLOUD,CLOUDSOFT,UISMOKE   [exit running]
-  NO VERDICT LINKFLEX (still running)
+## step 2/2: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=LINKFLEX,POSEHIDDEN,ROOMMERGE,SHEDSHADOW,CLOUD,CLOUDSOFT,UISMOKE   [exit 1]
   GATE CLOUD: PASS
   GATE CLOUDSOFT: PASS
   GATE UISMOKE: PASS
@@ -16,3 +15,4 @@
   GATE SHEDSHADOW: 1 FAIL
   GATE ROOMMERGE: PASS
   GATE POSEHIDDEN: PASS
+  GATE LINKFLEX: PASS

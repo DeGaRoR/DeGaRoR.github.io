@@ -104,3 +104,20 @@ GATE ROOMMERGE: PASS
   PASS   no new page errors  [0 vs 0]
   PASS NEGATIVE CONTROL: without the catch-up pose the shown skin diverges and the comparison catches it  [max position diff 8.39e-2 m, normal 1.45e-1]
 GATE POSEHIDDEN: PASS
+=== LINKFLEX ===
+  PASS NEGATIVE CONTROL: without the binding the aileron rods part from the bent wing by > 1 cm  [ailR 6.4 cm flapR 0.2 cm ailL 6.3 cm flapL 0.2 cm]
+  PASS no page error
+GATE LINKFLEX: PASS
+
+──────── summary ────────
+CLOUD     PASS  1193.5 s
+CLOUDSOFT PASS  1450.6 s
+UISMOKE   PASS   208.2 s
+SHEDSHADOW FAIL   216.9 s
+ROOMMERGE PASS   227.2 s
+POSEHIDDEN PASS   702.1 s
+LINKFLEX  PASS   399.3 s
+total           4397.8 s
+
+BATTERY: FAIL — never deliver red.
+##### step 2 exit: 1

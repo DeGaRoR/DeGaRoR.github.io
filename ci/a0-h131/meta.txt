@@ -9,3 +9,6 @@ cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build -
 step 1 exit: 0 10:40:53
 out: claude/ci-results-a0-h131 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
 cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=LINKFLEX,POSEHIDDEN,ROOMMERGE,SHEDSHADOW,CLOUD,CLOUDSOFT,UISMOKE
+step 2 exit: 1 11:54:13
+exit: 1
+end: 2026-12-09T11:54:20Z
