@@ -98,3 +98,23 @@
 [run_gates] 1/16 jobs done · running DMGSCAR 1143 s
 [run_gates] 1/16 jobs done · running DMGSCAR 1173 s
 [run_gates] 1/16 jobs done · running DMGSCAR 1203 s
+[run_gates] 1/16 jobs done · running DMGSCAR 1233 s
+[run_gates] 2/16 jobs done · running DMGFABRIC 4 s
+[run_gates] 2/16 jobs done · running DMGFABRIC 34 s
+[run_gates] 2/16 jobs done · running DMGFABRIC 64 s
+[run_gates] 2/16 jobs done · running DMGFABRIC 94 s
+[run_gates] 3/16 jobs done · running ULTRALIGHT 11 s, FLEX/0 11 s
+[run_gates] 3/16 jobs done · running ULTRALIGHT 41 s, FLEX/0 41 s
+[run_gates] 3/16 jobs done · running ULTRALIGHT 71 s, FLEX/0 71 s
+[run_gates] 3/16 jobs done · running ULTRALIGHT 101 s, FLEX/0 101 s
+[run_gates] 3/16 jobs done · running ULTRALIGHT 131 s, FLEX/0 131 s
+[run_gates] 3/16 jobs done · running ULTRALIGHT 161 s, FLEX/0 161 s
+[run_gates] 3/16 jobs done · running ULTRALIGHT 191 s, FLEX/0 191 s
+[run_gates] 3/16 jobs done · running ULTRALIGHT 221 s, FLEX/0 221 s
+[run_gates] 3/16 jobs done · running ULTRALIGHT 251 s, FLEX/0 251 s
+[run_gates] 3/16 jobs done · running ULTRALIGHT 281 s, FLEX/0 281 s
+[run_gates] 3/16 jobs done · running ULTRALIGHT 311 s, FLEX/0 311 s
+[run_gates] 3/16 jobs done · running ULTRALIGHT 341 s, FLEX/0 341 s
+[run_gates] 4/16 jobs done · running ULTRALIGHT 371 s, FLEX/1 18 s
+[run_gates] 4/16 jobs done · running ULTRALIGHT 401 s, FLEX/1 48 s
+[run_gates] 4/16 jobs done · running ULTRALIGHT 431 s, FLEX/1 78 s
