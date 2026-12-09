@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-09T23:57:03Z)
+# WORKER-3 status (2026-12-09T23:59:18Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -87,12 +87,13 @@ Alive. This worker cannot message sessions back: this file and the result branch
 - World · map reds (23:2xZ): afb39-r1 had not started: moved to 147d20cd1 (same branch, same steps, same place: 3rd), with the tw_ski svg (--r 200 --scale 3) added to step 2.
 - World · map reds (23:3xZ): afb39-r1 had not started: moved again to 8129918c6 (not 1b78e59ee); batch b now ends with STORAGE, then node tools/_storage_check.js --selftest with its whole output. Same place (3rd), same branch out.
 - Pilot (00:0xZ): pilot-thu2-c-x and -c-m both done, pushed. Same verdicts on both except SKISARDENT: ALTIPORT FAIL on all 4 shards, TAILWHEEL FAIL (1), ROUNDTRIP FAIL (4), MISSIONFEAS FAIL (2) on both; SKISARDENT x FAIL (1) vs m FAIL (3) - m adds 'PACKED, TAKE-OFF: off in null m' and 'POWDER, TAKE-OFF downhill: off in null m'. The other rows match by check name, numbers moved slightly (e.g. 3d stops on the stand 909.2 vs 913.6 m; PACKED LANDING 6576 vs 5009 member yields).
+- World · map reds (00:0xZ): afb39-r1 had not started: now 3c7f1b93d (same steps incl. STORAGE + --selftest; 2nd in line, after ws170-framecost which started 23:57Z). meta.txt's sha: line names the SHA run.
 
 ## Running now
 ws170-framecost
 
 ## Queue, in run order
-1. afb39-r1 - 8129918c64f44d91b874ecede18424d4e1df92cc (8129918c6)
+1. afb39-r1 - 3c7f1b93de2c78b882b83e631022bf2daa81dd10 (3c7f1b93d)
 2. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
