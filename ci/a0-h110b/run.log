@@ -1,0 +1,21 @@
+##### step 1/2: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --jobs=2 --only=OBSTACLE,WINCH,PETRELTRIM,JOINPARITY,TAXICLEAR,LINEUP,TAKEOFF,PILOT,CONTACT,HYDRO,HYDRODYN,WATERDAMP,GEAR
+tools/flight_core.js (5178.6 KB), index.html (20595.3 KB), dev.html (151.2 KB), career_core.c0980dd2.js (684.1 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build b6030b3b1d7b (489 named inputs), 2820 ms
+[run_gates] 0/18 jobs done · running WINCH 30 s, PILOT/0 30 s
+[run_gates] 0/18 jobs done · running WINCH 60 s, PILOT/0 60 s
+[run_gates] 0/18 jobs done · running WINCH 90 s, PILOT/0 90 s
+[run_gates] 0/18 jobs done · running WINCH 120 s, PILOT/0 120 s
+[run_gates] 0/18 jobs done · running WINCH 150 s, PILOT/0 150 s
+[run_gates] 0/18 jobs done · running WINCH 180 s, PILOT/0 180 s
+[run_gates] 0/18 jobs done · running WINCH 210 s, PILOT/0 210 s
+[run_gates] 0/18 jobs done · running WINCH 240 s, PILOT/0 240 s
+[run_gates] 0/18 jobs done · running WINCH 270 s, PILOT/0 270 s
+[run_gates] 1/18 jobs done · running PILOT/0 300 s, PILOT/1 11 s
+[run_gates] 1/18 jobs done · running PILOT/0 330 s, PILOT/1 41 s
+[run_gates] 1/18 jobs done · running PILOT/0 360 s, PILOT/1 71 s
+[run_gates] 1/18 jobs done · running PILOT/0 390 s, PILOT/1 102 s
+[run_gates] 2/18 jobs done · running PILOT/1 132 s, PILOT/2 18 s
+[run_gates] 2/18 jobs done · running PILOT/1 162 s, PILOT/2 48 s
+[run_gates] 2/18 jobs done · running PILOT/1 192 s, PILOT/2 78 s
+[run_gates] 2/18 jobs done · running PILOT/1 222 s, PILOT/2 108 s
+[run_gates] 2/18 jobs done · running PILOT/1 252 s, PILOT/2 138 s
+[run_gates] 2/18 jobs done · running PILOT/1 282 s, PILOT/2 168 s
