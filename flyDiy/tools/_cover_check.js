@@ -28,7 +28,7 @@ let fails = 0;
 const ok = (c, msg, extra) => { console.log((c ? '  ok   ' : '  FAIL ') + msg + (extra !== undefined ? '  (' + extra + ')' : '')); if (!c) fails++; };
 
 // ---- a world the ring can plant: a pack, a mix, flat ground ---------------------------------------------
-function ring(batch, split) {
+function ring(batch, split, extra) {   // (extra: more of the ring's ctx - 18d's forest edge)
   const B = boot();
   const { THREE, renderer: R, ctx } = B;
   B.load(path.join('src', 'viewer', 'trees.js'));
@@ -68,7 +68,7 @@ function ring(batch, split) {
   sun.shadow.camera.left = sun.shadow.camera.bottom = -150; sun.shadow.camera.right = sun.shadow.camera.top = 150; sun.shadow.camera.far = 600; scene.add(sun); scene.add(sun.target);
   B.load(path.join('src', 'viewer', 'cover_ring.js'));
   const CR = ctx.COVER_RING.make(THREE, { scene, world, camera, treeBuild, treeList, LEAF: ctx.TREE_LEAF, BIO, GF: null,
-    biomeAt: () => 'mix', codeAt: () => 1, okAt: () => true });
+    biomeAt: () => 'mix', codeAt: () => 1, okAt: () => true, ...(extra || {}) });
   CR.set({ batch, budgetMs: split ? 0.05 : 1e9, blockBudget: 1e9, grow: 0 });   // the picture as planted (G670: the batched grow is on the CPU; GATE FADES holds it ends here)
   // 19 (cover-split-1): `split` plants on a 0.05 ms budget - a cell over many updates, a step or two each - until none is in the making
   if (split) { let k = 0; do { CR.update(); k++; } while ((CR.stat().pending || CR.stat().queued) && k < 200000); CR.splitUpdates = k; }
@@ -828,8 +828,22 @@ function exclRing() {
        'rocks ' + R(a) + ' -> ' + R(n1) + ' (x' + (R(n1) / R(a)).toFixed(2) + '), plan ' + pa + ' -> ' + pn + ', sticks ' + Sx(a) + ' -> ' + Sx(n1) + ', dark ' + darkOk);
     plant({ rocksK: 1, bushes: 1, rockNew: 0 });
     const gf = require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8');
-    ok(['covGrass', 'covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covTufts', 'covReach', 'rockLook'].every(k => gf.includes("'" + k + "'")) && /rockLayerSet\(KS\.rocks\)/.test(gf) && /rm\.replan\(\)/.test(gf),
+    ok(['covGrass', 'covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covTufts', 'covReach', 'rockLook', 'debrisLook'].every(k => gf.includes("'" + k + "'")) && /rockLayerSet\(KS\.rocks\)/.test(gf) && /rm\.replan\(\)/.test(gf),
        '18b sliders: gfx_settings has a row per kind (grass, bushes, sticks, rocks, flowers, tufts) and the distance; the rocks\' ring and the rock map follow the rocks\' row');
   } catch (e) { ok(false, '18b sliders run', (e && e.message || String(e)).slice(0, 200)); } }
+// 18d. DEBRIS-NEW (debris-1): the fallen wood by the trees - a forest east of x = 60 m (ctx.edgeD, + inside): the forest keeps every piece,
+// the open ground 45 m and more outside keeps ~0.1 of them and smaller; the rock map's plan reads the same rule; without the edge field it is inert
+{ try {
+    const E = ring(true, false, { edgeD: (x, z) => x > 60 ? 5 : x - 60 });
+    const planD = () => { E.mix.forest.rockMap = true; const o = []; try { for (let cz = -3; cz <= 3; cz++) for (let cx = -3; cx <= 6; cx++) for (const q of (E.CR.rockPlan(cx, cz, true) || [])) if (q.p && q.p.kind === 'debris') o.push(q); } finally { E.mix.forest.rockMap = undefined; } return o; };
+    const c0 = planD(); E.CR.set({ debrisNew: 1 }); const c1 = planD(); E.CR.set({ debrisNew: 0 }); const c2 = planD();
+    const inF = a => a.filter(q => q.x > 61), open = a => a.filter(q => q.x < 15), mS = a => a.reduce((t, q) => t + q.s, 0) / Math.max(1, a.length);
+    const kF = inF(c1).length / Math.max(1, inF(c0).length), kO = open(c1).length / Math.max(1, open(c0).length);
+    ok(inF(c0).length > 30 && open(c0).length > 30 && kF === 1 && kO > 0.03 && kO < 0.2 && mS(open(c1)) < mS(open(c0)) && c2.length === c0.length,
+       '18d new fallen wood: every piece in the forest, ~0.1 of them (and smaller) 45 m out in the open, the classic back exactly',
+       'forest ' + inF(c0).length + ' -> ' + inF(c1).length + ', open ' + open(c0).length + ' -> ' + open(c1).length + ' (x' + kO.toFixed(2) + '), size ' + mS(open(c0)).toFixed(2) + ' -> ' + mS(open(c1)).toFixed(2));
+    const N = ring(true, false); N.CR.set({ debrisNew: 1 }); for (let i = 0; i < 4; i++) N.CR.update();
+    ok((N.CR.stat().by.sticks || 0) === (A.CR.stat().by.sticks || 0), '18d new fallen wood is inert without the forest edge field (the same sticks)', (N.CR.stat().by.sticks || 0) + ' / ' + (A.CR.stat().by.sticks || 0));
+  } catch (e) { ok(false, '18d new fallen wood runs', (e && e.message || String(e)).slice(0, 200)); } }
 console.log('GATE COVER: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);

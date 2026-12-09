@@ -86,6 +86,11 @@ var COVER_RING = (() => {
   // lattice's cells hold one, jittered in it), each a Gaussian of radius 6..14 m (sigma half of it); the field at a point is the
   // strongest seed's. placeRocks keeps a rock by 0.08 + 1.84 x the field (a loner's chance 8 %; ~0.4 of the classic count over all),
   // and scales it by 0.7 + 0.6 x the field (the big ones in the middle, the small at the rim)
+  // DEBRIS-NEW (debris-1, the user 8 Dec 19:30: "sprinkle small debris next to everything with trees ... a few in the muskeg and around
+  // ponds"; the south coast's drift piles dropped 9 Dec): a debris piece is kept by how near trees it lies - inside a forest (ctx.edgeD > 0)
+  // all of it, fading to none 12 m out; on a ground whose code carries scattered trees (scrub 7, forest 8, old forest 13, dense scrub 14,
+  // the town's wood 16) at least 0.6; elsewhere (the muskeg, the heath, the open) 0.1 - and a piece away from the trees is smaller
+  const DEBRIS_TREE_CODES = new Set([7, 8, 13, 14, 16]);
   const CLUSTER_M = 24;
   const clusterW = (x, z) => { const gx = Math.floor(x / CLUSTER_M), gz = Math.floor(z / CLUSTER_M); let w = 0;
     for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const ci = gx + i, cj = gz + j;
@@ -245,7 +250,7 @@ var COVER_RING = (() => {
     const D = DENSITY[rung] || DENSITY.full, k = n => (K && isFinite(+K[n]) ? Math.max(0, +K[n]) : 1), r = k('reach') || 1;
     const ring = D.ring.on === false ? Object.assign({}, D.ring)
       : Object.assign({}, D.ring, { grass: D.ring.grass * k('grass'), flowers: D.ring.flowers * k('flowers'), debris: D.ring.debris * k('sticks'),
-                                     bushes: k('bushes'), rocksK: k('rocks'), rockNew: K && K.rockNew ? 1 : 0, reach: Math.round(D.ring.reach * r) });
+                                     bushes: k('bushes'), rocksK: k('rocks'), rockNew: K && K.rockNew ? 1 : 0, debrisNew: K && K.debrisNew ? 1 : 0, reach: Math.round(D.ring.reach * r) });
     const field = D.field.off || k('tufts') <= 0 ? { off: true }
       : Object.assign({}, D.field, { tufts: Math.max(1, Math.round(D.field.tufts * k('tufts'))), reach: Math.round(D.field.reach * r) });
     return { ring, field, rocks: { rocksK: k('rocks'), rockNew: K && K.rockNew ? 1 : 0 } };   // (rockNew: ROCKS-NEW, the rocks' old / new row)
@@ -841,6 +846,7 @@ var COVER_RING = (() => {
       const vary = place.vary === undefined ? 0.05 : place.vary;
       const n = Math.round(perA * C * C); let made = 0;
       const NEW = c.kind === 'rock' && S.rockNew > 0;   // ROCKS-NEW (above clusterW): the clusters, the falloff, 50 % darker
+      const NEWD = c.kind === 'debris' && S.debrisNew > 0 && !!ctx.edgeD;   // DEBRIS-NEW (above DEBRIS_TREE_CODES): by the trees (inert without the edge field)
       for (let i = 0; i < n; i++) {
         if (K > 1 && i % K) continue;
         const Rq = rng(mix32((rs0 + Math.imul(i + 1, 0x9E3779B1)) >>> 0));
@@ -885,6 +891,8 @@ var COVER_RING = (() => {
         }
         const gk = G.at(x, z);
         if (G.mix[gk] !== centreMix) continue;
+        let tw = 1;
+        if (NEWD) { const d = +ctx.edgeD(x, z); tw = Math.max(d > 0 ? 1 : 1 - smooth(0, 12, -d), DEBRIS_TREE_CODES.has(G.code[gk]) ? 0.6 : 0); if (Rq() > 0.1 + 0.9 * tw) continue; }
         // NOTHING LIES ON A PAVEMENT (2026-09-22; G502's rule, kept whole, asked PER PIECE). A log has no
         // business on a runway, an apron, a road or a track. `kill` is 1 over a hard surface AND its drawn
         // band, falling to 0 over the 6 m fade past it - but a GRASS strip only ever thins the cover to 0.6,
@@ -904,7 +912,7 @@ var COVER_RING = (() => {
         else if (!G.ok[gk]) continue;
         const p = draw(P, r2);
         const y = world.terrainH(x, z);
-        const s = (row.size !== undefined ? row.size : (place.size || 1)) * Math.exp((Rq() * 2 - 1) * (place.sizeVar === undefined ? 0.35 : place.sizeVar)) * (NEW ? 0.7 + 0.6 * cw : 1);
+        const s = (row.size !== undefined ? row.size : (place.size || 1)) * Math.exp((Rq() * 2 - 1) * (place.sizeVar === undefined ? 0.35 : place.sizeVar)) * (NEW ? 0.7 + 0.6 * cw : 1) * (NEWD ? 0.6 + 0.4 * tw : 1);
         const yaw = r3 * Math.PI * 2;
         // a rock's row may say how deep it sits (`bury`, a fraction of its height; the shore's lie deeper)
         const yy = y - p.h0 * s * (floats ? (row.poolBury === undefined ? 0.06 : row.poolBury)
@@ -2002,7 +2010,7 @@ var COVER_RING = (() => {
         // what the planting reads (a replant); the fade's dials (near, reach, taper, AGL, the size fade's strength) are live
         const PLANT = LAWN ? ['cell', 'dens', 'cutH', 'cutSigma', 'tallH', 'tallSigma', 'stripH', 'stripSigma', 'stripDens', 'lean', 'hRef', 'sizeMax', 'colour', 'match', 'vary', 'tier', 'trunc', 'minCut', 'lawnWet', 'tallCards', 'lakeMargin']
                     : FIELD ? ['cell', 'cards', 'variants', 'tufts', 'sizeMax', 'lakeMargin', 'hK', 'sigmaK', 'blotch', 'clumpM', 'clumpAmp', 'tier', 'hRef', 'colour', 'match', 'vary', 'cutH', 'tallH', 'tallSigma', 'minH', 'cutSigma', 'cutDens', 'stripH', 'stripDens', 'trunc', 'weeds', 'weedsH', 'weedsD', 'green', 'greenDens', 'greenLo', 'greenSpan', 'feather', 'cutFloor', 'texGrass', 'minAlb']
-                            : ['cell', 'density', 'shrubs', 'rocks', 'batch', 'castMinH', 'castMinDebris', 'castMinShrub', 'trunc', 'rockSplit', 'debris', 'grass', 'flowers', 'bushes', 'rocksK', 'rockNew'];   // (density-1's three cuts)   // (rockSplit: the rocks' own ring's split, 17 Nov)
+                            : ['cell', 'density', 'shrubs', 'rocks', 'batch', 'castMinH', 'castMinDebris', 'castMinShrub', 'trunc', 'rockSplit', 'debris', 'grass', 'flowers', 'bushes', 'rocksK', 'rockNew', 'debrisNew'];   // (density-1's three cuts)   // (rockSplit: the rocks' own ring's split, 17 Nov)
         if (PLANT.some(k => S[k] !== was[k])) api.replant(); return api.get(); },
       species: () => (LAWN ? LAWN_SPECIES.slice() : FIELD ? FIELD_SPECIES.slice() : []),   // what the field plants (the first ring leaves it to it: ctx.owned)
       layer: ROCKS ? 'rocks' : LAWN ? 'lawn' : FIELD ? 'grass' : 'cover',

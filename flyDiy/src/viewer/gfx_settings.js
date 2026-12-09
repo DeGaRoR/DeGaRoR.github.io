@@ -220,6 +220,10 @@
     { k: 'rockLook', label: 'rocks', free: true, def: 'classic', steps: [
         { v: 'classic', label: 'classic', why: 'the rocks as they were: thrown evenly at each ground’s rate, the scans’ own pale colour' },
         { v: 'new', label: 'new', why: 'about 0.4 as many, in clusters that fade out at their edges (big rocks in the middle, small at the rim), half as bright - near and on the far ground' } ] },
+    // DEBRIS-NEW (debris-1; the same call: old / new so the user can swap)
+    { k: 'debrisLook', label: 'fallen wood', free: true, def: 'classic', steps: [
+        { v: 'classic', label: 'classic', why: 'the sticks and logs as they were: thrown evenly at each ground’s rate (the muskeg’s the highest)' },
+        { v: 'new', label: 'new', why: 'where the trees are: all of it in the forest, fading out 12 m past its edge, most of it among scattered trees, a few small pieces in the open and the muskeg' } ] },
     { k: 'covReach', label: 'cover distance', free: true, def: 1, steps: [
         { v: 0.5, label: '×0.5', why: 'the ground cover and the grass field to half their distance (a quarter of the cells)' },
         { v: 0.75, label: '×0.75', why: 'to three quarters of their distance (about half the cells)' },
@@ -522,7 +526,7 @@
     // (density-1, 7 Dec: the rungs live in ONE table, cover_ring.js DENSITY - the ring's and the field's - with WS-220 / WS-221's cuts)
     // (COVER-SLIDERS, the user 9 Dec: one factor per kind over the rung - COVER_RING.KINDS(rung, factors) makes the rings' settings
     // from that one table; a factor's move replants the cells live, the rock map re-plans when the rocks' factor moves)
-    const KF = { grass: S.covGrass, bushes: S.covBushes, sticks: S.covSticks, rocks: S.covRocks, flowers: S.covFlowers, tufts: S.covTufts, reach: S.covReach, rockNew: S.rockLook === 'new' };
+    const KF = { grass: S.covGrass, bushes: S.covBushes, sticks: S.covSticks, rocks: S.covRocks, flowers: S.covFlowers, tufts: S.covTufts, reach: S.covReach, rockNew: S.rockLook === 'new', debrisNew: S.debrisLook === 'new' };
     const covKey = S.cover + '|' + Object.keys(KF).map(k => KF[k]).join(',');
     const KS = W.COVER_RING && W.COVER_RING.KINDS && W.COVER_RING.DENSITY && W.COVER_RING.DENSITY[S.cover] ? W.COVER_RING.KINDS(S.cover, KF) : null;   // (castMinShrub, FOREST-SHADOW 24 Nov: the undergrowth casts no shadow)
     if (cov && cov.set && KS && applied.cover !== covKey) {
