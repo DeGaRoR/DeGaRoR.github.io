@@ -1,0 +1,10 @@
+job: a0-h126b
+ref: 4cd22149053580e494a7efe2282d942918643980
+sha: 4cd22149053580e494a7efe2282d942918643980
+start: 2026-12-09T17:15:35Z
+nproc: 4
+node: v22.23.5
+build: 0 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --jobs=1 --only=UISMOKE,COVERBOOT
+end: 2026-12-09T17:22:11Z
