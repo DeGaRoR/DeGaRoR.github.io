@@ -71,3 +71,33 @@ total             26.9 s
 wall              19.3 s  (jobs 2)
 
 BATTERY: PASS
+=== CMD exit=0 2026-12-09T20:42:55Z
+=== CMD 2026-12-09T20:42:55Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=GFXLOOK,ROCKMAP,STRIPGROUND ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh a0-h126n
+[run_gates] 0/3 jobs done · running ROCKMAP 30 s
+[run_gates] 0/3 jobs done · running ROCKMAP 60 s
+[run_gates] 0/3 jobs done · running ROCKMAP 90 s
+[run_gates] 0/3 jobs done · running ROCKMAP 120 s
+[run_gates] 0/3 jobs done · running ROCKMAP 150 s
+[run_gates] 0/3 jobs done · running ROCKMAP 180 s
+[run_gates] 0/3 jobs done · running ROCKMAP 210 s
+[run_gates] 0/3 jobs done · running ROCKMAP 240 s
+=== GFXLOOK ===
+(16 ms)
+GATE GFXLOOK: PASS
+=== ROCKMAP ===
+ok   5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1630 live cells, mean 1.22 ms (max 5.7), total 1990 ms, instances 60782]
+ok   6 THE MAP PAINTS at mt_strip: cells planned, rocks in the map, rendered  [planned 6710, rocks 5, renders 3, sprites 45, last plan 1.53 ms]
+GATE ROCKMAP: PASS
+=== STRIPGROUND ===
+ok  seed 3  A5    strip hdg   23 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Vass Strip
+31 strips on seeds 0, 1, 2, 3
+GATE STRIPGROUND: PASS
+
+──────── summary ────────
+GFXLOOK   PASS     0.0 s
+ROCKMAP   PASS   241.7 s
+STRIPGROUND PASS     5.5 s
+total            247.2 s
+wall             247.2 s  (jobs 2)
+
+BATTERY: PASS
