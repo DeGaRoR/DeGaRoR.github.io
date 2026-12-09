@@ -209,9 +209,9 @@ const INSTRUMENT = `(() => {
     const gr = await ev(`(()=>{ window.__GC.g0 = window.__GC.g0 || GFX.get(); const want = Object.assign({}, ${JSON.stringify(V.gfx)}); let n = 0;
       for (const k of Object.keys(window.__GC.g0)) { const v = k in want ? want[k] : window.__GC.g0[k]; if (GFX.get()[k] !== v && GFX.OPTIONS.some(o => o.k === k && !o.reload)) { GFX.set(k, v); if (typeof FLYDIY_SETTLE === 'function') FLYDIY_SETTLE(k); n++; } }
       return n; })()`);
-    const r = await ev(`(()=>{const sp=WORLD.ground.splat(); if(!sp) return 'no splat'; if (!sp.strip) { if (${JSON.stringify(V.strip)}.length) return 'NO STRIPS IN THIS TREE'; } const was=sp.strip ? JSON.stringify(sp.strip()) : '[]'; const k0=sp.knobs();
+    const r = await ev(`(()=>{const sp=WORLD.ground.splat(); if(!sp) return 'no splat'; if (!sp.strip) { if (${JSON.stringify(V.strip)}.length) return 'NO STRIPS IN THIS TREE'; } const was=sp.strip ? JSON.stringify(sp.strip()) : '[]'; const k0=sp.knobs(); const tgt=JSON.stringify(${st}.concat(sp.strip ? sp.strip().filter(x => /^v2s\\d+$/.test(x)) : []).sort());   /* (9 Dec: the ground row's own v2 strip - TERRAIN STEPS 1-2 - is kept: a bare '||ground:v2' variant wiped it and measured lean) */
       window.__GC.k0 = window.__GC.k0 || k0; sp.set(Object.assign({}, window.__GC.k0, ${JSON.stringify(V.knobs)}));
-      if (was !== '${st}') sp.strip(${st}); return was === '${st}' ? 'same' : 'rekeyed';})()`);
+      if (was !== tgt) sp.strip(JSON.parse(tgt)); return was === tgt ? 'same' : 'rekeyed';})()`);
     const ms = await ev('__GC.flowing()');
     return r + (gr ? ' +' + gr + ' gfx' : '') + ' (' + ms + ' ms to flow)';
   };
@@ -221,7 +221,7 @@ const INSTRUMENT = `(() => {
     await place(v); await sleep(VIEW[v].free ? (v === 'eye_bush' || /^w15_/.test(v) ? 25000 : 10000) : 2500);   // (the far eyes: kilometres from the stand - the cover, the rock map and the ground stream in)
     for (const V of VARIANTS) {
       const how = await apply(V);
-      await ev(pause); await place(v); await sleep(2000); await ev('FLIGHT_PROBE.camSet(' + VIEW[v].cam.join(',') + ')');
+      await ev(pause); await place(v); await sleep(2000); if (VIEW[v].cam) await ev('FLIGHT_PROBE.camSet(' + VIEW[v].cam.join(',') + ')');   // (a free eye has no orbit cam: place() set it)
       const fr = await ev('__GC.frame(2000)');
       const gr = await ev('__GC.ground(' + FRAMES + ')');
       const sst = await ev("(()=>{const sp=WORLD.ground.splat(); return sp ? (sp.ready() ? 'R' : 'r') + (sp.plain() ? 'P' : '') + (sp.on() ? '' : 'off') + ' ' + (sp.strip ? sp.strip().join('+') : '(before G2075)') + (sp.lean && sp.lean() ? ' lean' : '') : 'none';})()");
