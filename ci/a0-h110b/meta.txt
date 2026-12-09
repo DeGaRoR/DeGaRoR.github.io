@@ -12,3 +12,6 @@ cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --jobs=2 --o
 out: claude/ci-results-a0-h110b (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
 step 1 exit: 1 03:27:37
 cmd: git fetch origin master && git worktree add --detach ../wt-m 267dcba171b37f9de91fc494c0cc403d34925a06 && cd ../wt-m/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=OBSTACLE,WINCH,PETRELTRIM,JOINPARITY,TAXICLEAR,LINEUP,TAKEOFF,PILOT,CONTACT,HYDRO,HYDRODYN,WATERDAMP,GEAR
+note: the container restarted during step 2; steps before it are kept as they ran, step 2 on was run again from its start at 03:49Z.
+step 2 exit: 1 04:34:46
+end: 2026-12-09T04:34:46Z

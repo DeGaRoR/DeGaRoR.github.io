@@ -55,3 +55,45 @@
   GATE PILOT: PASS
     FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
   GATE TAKEOFF: FAIL
+## step 2/2: git fetch origin master && git worktree add --detach ../wt-m 267dcba171b37f9de91fc494c0cc403d34925a06 && cd ../wt-m/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=OBSTACLE,WINCH,PETRELTRIM,JOINPARITY,TAXICLEAR,LINEUP,TAKEOFF,PILOT,CONTACT,HYDRO,HYDRODYN,WATERDAMP,GEAR   [exit 1]
+  GATE PILOT: PASS
+  GATE PILOT: PASS
+  GATE PILOT: PASS
+    FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+  GATE TAKEOFF: FAIL
+    FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 6.33 m (billboard ob:tw_g_launch), driven 2.09 m (prop tw_s_summit/pilothut#bin_metal2))
+  GATE TAXICLEAR: FAIL (1)
+    FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.6, -7868.6) in TAXI, t 5 s), crashed false)
+  GATE TAXICLEAR: FAIL (1)
+    FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: the altiport (280 m) too short for it from where it lines up - the take-off rejected, said, and stopped on the strip  (no rejection said | LINEUP>STOP>HOLD>ROLL>LIFTOFF, stopped -135.8 m along / -0.6 m across the str
+    FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: touched nothing  (0 node contacts, 0 trunk hits, crashed true)
+  GATE TAXICLEAR: FAIL (2)
+  GATE TAXICLEAR: PASS
+  FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+    FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+    FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+    FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+    FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+    FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+  GATE LINEUP: FAIL (6)
+  GATE WINCH: PASS
+    FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 39212, mean -0.7, p5 -17, p95 11.8 mm)
+    FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (879 of 197389 <= 749)
+    FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2209 of 118897 <= 1977)
+    FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (57 of 172994 <= 20)
+    FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+  GATE CONTACT: FAIL
+  FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+  FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+  FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+  FAIL no tool flies a validated build raw: _beta_check.js, _garagetaps_check.js, _muddeposit_check.js, _precise_check.js, _qscut_check.js, _tutorlock_check.js, _unify_check.js, large_hangar_shot.js, large_hangar_store_shot.js
+  GATE JOINPARITY: 4 FAIL
+  GATE GEAR: PASS
+    FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+  GATE OBSTACLE: FAIL
+  GATE HYDRODYN: PASS
+  GATE WATERDAMP: PASS
+  FAIL (e) STABLE MIN: 464.0 kg, CG 38.1 % MAC, static margin 0.22 % (>= 0.50)
+  FAIL (e) STABLE TYP: 491.1 kg, CG 37.2 % MAC, static margin 1.32 % (>= 1.55)
+  GATE PETRELTRIM: FAIL
+  GATE HYDRO: PASS

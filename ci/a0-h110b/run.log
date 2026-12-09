@@ -464,3 +464,411 @@ THE TURN-AROUND (pilot_one_turnaround: the Cub at East Point, 150 x 12 m, stoppe
   FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
 GATE TAKEOFF: FAIL
 (exit code 1)
+[run_gates] 5/18 jobs done · running LINEUP 277 s, TAXICLEAR/0 14 s
+[run_gates] 6/18 jobs done · running TAXICLEAR/0 44 s, TAXICLEAR/1 20 s
+[run_gates] 6/18 jobs done · running TAXICLEAR/0 74 s, TAXICLEAR/1 50 s
+[run_gates] 7/18 jobs done · running TAXICLEAR/0 104 s, TAXICLEAR/2 12 s
+[run_gates] 7/18 jobs done · running TAXICLEAR/0 134 s, TAXICLEAR/2 42 s
+[run_gates] 7/18 jobs done · running TAXICLEAR/0 164 s, TAXICLEAR/2 72 s
+[run_gates] 7/18 jobs done · running TAXICLEAR/0 194 s, TAXICLEAR/2 102 s
+[run_gates] 7/18 jobs done · running TAXICLEAR/0 224 s, TAXICLEAR/2 132 s
+[run_gates] 7/18 jobs done · running TAXICLEAR/0 254 s, TAXICLEAR/2 162 s
+[run_gates] 7/18 jobs done · running TAXICLEAR/0 284 s, TAXICLEAR/2 192 s
+##### (container restart: step 2 restarted)
+##### step 2/2: git fetch origin master && git worktree add --detach ../wt-m 267dcba171b37f9de91fc494c0cc403d34925a06 && cd ../wt-m/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=OBSTACLE,WINCH,PETRELTRIM,JOINPARITY,TAXICLEAR,LINEUP,TAKEOFF,PILOT,CONTACT,HYDRO,HYDRODYN,WATERDAMP,GEAR
+From https://github.com/DeGaRoR/DeGaRoR.github.io
+ * branch                master     -> FETCH_HEAD
+Preparing worktree (detached HEAD 267dcba17)
+Updating files:   0% (107/21419)Updating files:   0% (134/21419)Updating files:   0% (141/21419)Updating files:   0% (151/21419)Updating files:   0% (195/21419)Updating files:   1% (215/21419)Updating files:   1% (224/21419)Updating files:   1% (233/21419)Updating files:   2% (429/21419)Updating files:   2% (463/21419)Updating files:   2% (511/21419)Updating files:   3% (643/21419)Updating files:   4% (857/21419)Updating files:   5% (1071/21419)Updating files:   6% (1286/21419)Updating files:   7% (1500/21419)Updating files:   8% (1714/21419)Updating files:   9% (1928/21419)Updating files:  10% (2142/21419)Updating files:  11% (2357/21419)Updating files:  11% (2491/21419)Updating files:  11% (2501/21419)Updating files:  11% (2515/21419)Updating files:  11% (2527/21419)Updating files:  11% (2537/21419)Updating files:  11% (2554/21419)Updating files:  11% (2565/21419)Updating files:  12% (2571/21419)Updating files:  12% (2574/21419)Updating files:  12% (2585/21419)Updating files:  12% (2594/21419)Updating files:  12% (2609/21419)Updating files:  12% (2621/21419)Updating files:  12% (2628/21419)Updating files:  12% (2641/21419)Updating files:  12% (2656/21419)Updating files:  12% (2736/21419)Updating files:  13% (2785/21419)Updating files:  13% (2853/21419)Updating files:  13% (2920/21419)Updating files:  14% (2999/21419)Updating files:  14% (3014/21419)Updating files:  14% (3089/21419)Updating files:  14% (3121/21419)Updating files:  14% (3135/21419)Updating files:  15% (3213/21419)Updating files:  16% (3428/21419)Updating files:  16% (3442/21419)Updating files:  16% (3527/21419)Updating files:  16% (3537/21419)Updating files:  16% (3552/21419)Updating files:  16% (3567/21419)Updating files:  16% (3585/21419)Updating files:  17% (3642/21419)Updating files:  18% (3856/21419)Updating files:  19% (4070/21419)Updating files:  20% (4284/21419)Updating files:  20% (4368/21419)Updating files:  20% (4393/21419)Updating files:  20% (4474/21419)Updating files:  21% (4498/21419)Updating files:  22% (4713/21419)Updating files:  22% (4729/21419)Updating files:  23% (4927/21419)Updating files:  24% (5141/21419)Updating files:  24% (5245/21419)Updating files:  24% (5287/21419)Updating files:  25% (5355/21419)Updating files:  25% (5384/21419)Updating files:  25% (5492/21419)Updating files:  26% (5569/21419)Updating files:  26% (5595/21419)Updating files:  26% (5731/21419)Updating files:  27% (5784/21419)Updating files:  27% (5901/21419)Updating files:  27% (5943/21419)Updating files:  28% (5998/21419)Updating files:  28% (6067/21419)Updating files:  29% (6212/21419)Updating files:  29% (6356/21419)Updating files:  30% (6426/21419)Updating files:  31% (6640/21419)Updating files:  31% (6696/21419)Updating files:  32% (6855/21419)Updating files:  33% (7069/21419)Updating files:  33% (7152/21419)Updating files:  34% (7283/21419)Updating files:  34% (7338/21419)Updating files:  34% (7462/21419)Updating files:  35% (7497/21419)Updating files:  35% (7696/21419)Updating files:  36% (7711/21419)Updating files:  36% (7914/21419)Updating files:  37% (7926/21419)Updating files:  38% (8140/21419)Updating files:  38% (8192/21419)Updating files:  39% (8354/21419)Updating files:  40% (8568/21419)Updating files:  40% (8583/21419)Updating files:  40% (8751/21419)Updating files:  41% (8782/21419)Updating files:  42% (8996/21419)Updating files:  42% (9137/21419)Updating files:  43% (9211/21419)Updating files:  44% (9425/21419)Updating files:  45% (9639/21419)Updating files:  46% (9853/21419)Updating files:  47% (10067/21419)Updating files:  47% (10211/21419)Updating files:  48% (10282/21419)Updating files:  49% (10496/21419)Updating files:  50% (10710/21419)Updating files:  50% (10769/21419)Updating files:  51% (10924/21419)Updating files:  51% (11033/21419)Updating files:  52% (11138/21419)Updating files:  53% (11353/21419)Updating files:  53% (11542/21419)Updating files:  54% (11567/21419)Updating files:  55% (11781/21419)Updating files:  55% (11937/21419)Updating files:  56% (11995/21419)Updating files:  57% (12209/21419)Updating files:  58% (12424/21419)Updating files:  58% (12492/21419)Updating files:  59% (12638/21419)Updating files:  60% (12852/21419)Updating files:  60% (12872/21419)Updating files:  61% (13066/21419)Updating files:  61% (13260/21419)Updating files:  62% (13280/21419)Updating files:  63% (13494/21419)Updating files:  63% (13504/21419)Updating files:  63% (13607/21419)Updating files:  64% (13709/21419)Updating files:  64% (13813/21419)Updating files:  64% (13892/21419)Updating files:  65% (13923/21419)Updating files:  65% (13924/21419)Updating files:  65% (13969/21419)Updating files:  65% (13978/21419)Updating files:  65% (13984/21419)Updating files:  65% (14032/21419)Updating files:  65% (14070/21419)Updating files:  66% (14137/21419)Updating files:  66% (14175/21419)Updating files:  66% (14211/21419)Updating files:  66% (14343/21419)Updating files:  67% (14351/21419)Updating files:  67% (14464/21419)Updating files:  68% (14565/21419)Updating files:  69% (14780/21419)Updating files:  69% (14799/21419)Updating files:  70% (14994/21419)Updating files:  71% (15208/21419)Updating files:  72% (15422/21419)Updating files:  73% (15636/21419)Updating files:  73% (15800/21419)Updating files:  74% (15851/21419)Updating files:  75% (16065/21419)Updating files:  76% (16279/21419)Updating files:  76% (16295/21419)Updating files:  76% (16440/21419)Updating files:  77% (16493/21419)Updating files:  78% (16707/21419)Updating files:  78% (16908/21419)Updating files:  79% (16922/21419)Updating files:  80% (17136/21419)Updating files:  80% (17222/21419)Updating files:  80% (17337/21419)Updating files:  80% (17339/21419)Updating files:  81% (17350/21419)Updating files:  82% (17564/21419)Updating files:  83% (17778/21419)Updating files:  84% (17992/21419)Updating files:  85% (18207/21419)Updating files:  86% (18421/21419)Updating files:  87% (18635/21419)Updating files:  87% (18731/21419)Updating files:  87% (18752/21419)Updating files:  87% (18769/21419)Updating files:  88% (18849/21419)Updating files:  88% (18984/21419)Updating files:  89% (19063/21419)Updating files:  90% (19278/21419)Updating files:  90% (19323/21419)Updating files:  91% (19492/21419)Updating files:  92% (19706/21419)Updating files:  93% (19920/21419)Updating files:  94% (20134/21419)Updating files:  95% (20349/21419)Updating files:  96% (20563/21419)Updating files:  97% (20777/21419)Updating files:  98% (20991/21419)Updating files:  99% (21205/21419)Updating files:  99% (21368/21419)Updating files: 100% (21419/21419)Updating files: 100% (21419/21419), done.
+HEAD is now at 267dcba17 hotfix 99-109 (built)
+[run_gates] 0/18 jobs done · running WINCH 30 s, PILOT/0 30 s
+[run_gates] 0/18 jobs done · running WINCH 60 s, PILOT/0 60 s
+[run_gates] 0/18 jobs done · running WINCH 90 s, PILOT/0 90 s
+[run_gates] 0/18 jobs done · running WINCH 120 s, PILOT/0 120 s
+[run_gates] 0/18 jobs done · running WINCH 150 s, PILOT/0 150 s
+[run_gates] 0/18 jobs done · running WINCH 180 s, PILOT/0 180 s
+[run_gates] 0/18 jobs done · running WINCH 210 s, PILOT/0 210 s
+[run_gates] 0/18 jobs done · running WINCH 240 s, PILOT/0 240 s
+[run_gates] 0/18 jobs done · running WINCH 270 s, PILOT/0 270 s
+[run_gates] 1/18 jobs done · running PILOT/0 300 s, PILOT/1 24 s
+[run_gates] 1/18 jobs done · running PILOT/0 330 s, PILOT/1 54 s
+[run_gates] 1/18 jobs done · running PILOT/0 360 s, PILOT/1 84 s
+[run_gates] 2/18 jobs done · running PILOT/1 114 s, PILOT/2 7 s
+[run_gates] 2/18 jobs done · running PILOT/1 144 s, PILOT/2 37 s
+[run_gates] 2/18 jobs done · running PILOT/1 174 s, PILOT/2 67 s
+[run_gates] 2/18 jobs done · running PILOT/1 204 s, PILOT/2 97 s
+[run_gates] 2/18 jobs done · running PILOT/1 234 s, PILOT/2 127 s
+[run_gates] 2/18 jobs done · running PILOT/1 264 s, PILOT/2 157 s
+[run_gates] 3/18 jobs done · running PILOT/2 187 s, TAKEOFF 25 s
+[run_gates] 3/18 jobs done · running PILOT/2 217 s, TAKEOFF 55 s
+[run_gates] 3/18 jobs done · running PILOT/2 247 s, TAKEOFF 85 s
+[run_gates] 3/18 jobs done · running PILOT/2 277 s, TAKEOFF 115 s
+[run_gates] 3/18 jobs done · running PILOT/2 307 s, TAKEOFF 145 s
+[run_gates] 3/18 jobs done · running PILOT/2 337 s, TAKEOFF 175 s
+=== PILOT ===
+--- shard 0/3 (383.5 s) ---
+  ok     STOL: the gain rides the shakedown and the sheet (the first read 0 ms: no probe sims at the roll's start)
+   [STOL-QUAL part: 101 s wall]
+GATE PILOT: PASS
+--- shard 1/3 (269.9 s) ---
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+--- shard 2/3 (347.0 s) ---
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+[run_gates] 4/18 jobs done · running TAKEOFF 205 s, LINEUP 20 s
+[run_gates] 4/18 jobs done · running TAKEOFF 235 s, LINEUP 50 s
+[run_gates] 4/18 jobs done · running TAKEOFF 265 s, LINEUP 80 s
+[run_gates] 4/18 jobs done · running TAKEOFF 295 s, LINEUP 110 s
+[run_gates] 4/18 jobs done · running TAKEOFF 325 s, LINEUP 140 s
+[run_gates] 4/18 jobs done · running TAKEOFF 355 s, LINEUP 170 s
+[run_gates] 4/18 jobs done · running TAKEOFF 385 s, LINEUP 200 s
+[run_gates] 4/18 jobs done · running TAKEOFF 415 s, LINEUP 230 s
+[run_gates] 4/18 jobs done · running TAKEOFF 445 s, LINEUP 260 s
+[run_gates] 4/18 jobs done · running TAKEOFF 475 s, LINEUP 290 s
+=== TAKEOFF ===
+crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in 28.9 s CPU, 28.5 s wall
+THE TECHNIQUE (pilot_one_trace: Vr, Vlof, the lift-offs, the pitch rate, the run)
+  cub    wheels Vs 16.0 Vr 16.2 Vlof 17.4 (1.09 Vs)  lifts 1 (first at 17.4)  touch-after 0  qMax -2.5 deg/s  run 106 m  to 15 m 306 m
+  jodel  wheels Vs 19.0 Vr 18.8 Vlof 20.7 (1.09 Vs)  lifts 1 (first at 20.7)  touch-after 0  qMax -2.7 deg/s  run 178 m  to 15 m 504 m
+  c172   wheels Vs 25.8 Vr 26.1 Vlof 28.3 (1.10 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax -4.7 deg/s  run 296 m  to 15 m 704 m
+  wip    water  Vs 24.4 Vr 24.7 Vlof 28.3 (1.16 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax 9.1 deg/s  run 355 m  to 15 m 520 m
+  ultraf water  Vs 16.1 Vr 16.3 Vlof 20.3 (1.26 Vs)  lifts 1 (first at 20.3)  touch-after 0  qMax 10.2 deg/s  run 76 m  to 15 m 173 m
+  twinf  water  Vs 18.4 Vr 18.9 Vlof 30.5 (1.66 Vs)  lifts 1 (first at 30.5)  touch-after 0  qMax 7.3 deg/s  run 238 m  to 15 m 365 m
+  c172f  water  Vs 27.4 Vr - Vlof - (0.00 Vs)  lifts 0 (first at -)  touch-after 0  qMax 1.3 deg/s  run - m  to 15 m - m  ABORT rejected-takeoff
+THE TURN-AROUND (pilot_one_turnaround: the Cub at East Point, 150 x 12 m, stopped 20 m from the closed end)
+  roll at 21.9 s; max |cross| 1.9 m, past an end -5.7 m, off the surface 7.5 s; LIFTOFF (airborne); backtrack,pivot,committed-takeoff
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+GATE TAKEOFF: FAIL
+(exit code 1)
+[run_gates] 5/18 jobs done · running LINEUP 320 s, TAXICLEAR/0 23 s
+[run_gates] 6/18 jobs done · running TAXICLEAR/0 53 s, TAXICLEAR/1 24 s
+[run_gates] 6/18 jobs done · running TAXICLEAR/0 83 s, TAXICLEAR/1 54 s
+[run_gates] 7/18 jobs done · running TAXICLEAR/0 113 s, TAXICLEAR/2 9 s
+[run_gates] 7/18 jobs done · running TAXICLEAR/0 143 s, TAXICLEAR/2 39 s
+[run_gates] 7/18 jobs done · running TAXICLEAR/0 173 s, TAXICLEAR/2 69 s
+[run_gates] 7/18 jobs done · running TAXICLEAR/0 203 s, TAXICLEAR/2 99 s
+[run_gates] 7/18 jobs done · running TAXICLEAR/0 233 s, TAXICLEAR/2 129 s
+[run_gates] 7/18 jobs done · running TAXICLEAR/0 263 s, TAXICLEAR/2 159 s
+[run_gates] 7/18 jobs done · running TAXICLEAR/0 293 s, TAXICLEAR/2 189 s
+[run_gates] 7/18 jobs done · running TAXICLEAR/0 323 s, TAXICLEAR/2 219 s
+[run_gates] 7/18 jobs done · running TAXICLEAR/0 354 s, TAXICLEAR/2 249 s
+[run_gates] 7/18 jobs done · running TAXICLEAR/0 384 s, TAXICLEAR/2 279 s
+[run_gates] 7/18 jobs done · running TAXICLEAR/0 414 s, TAXICLEAR/2 310 s
+[run_gates] 7/18 jobs done · running TAXICLEAR/0 444 s, TAXICLEAR/2 340 s
+[run_gates] 7/18 jobs done · running TAXICLEAR/0 474 s, TAXICLEAR/2 370 s
+[run_gates] 7/18 jobs done · running TAXICLEAR/0 504 s, TAXICLEAR/2 400 s
+[run_gates] 7/18 jobs done · running TAXICLEAR/0 534 s, TAXICLEAR/2 430 s
+[run_gates] 7/18 jobs done · running TAXICLEAR/0 564 s, TAXICLEAR/2 460 s
+[run_gates] 7/18 jobs done · running TAXICLEAR/0 594 s, TAXICLEAR/2 490 s
+[run_gates] 8/18 jobs done · running TAXICLEAR/0 624 s, TAXICLEAR/3 21 s
+[run_gates] 8/18 jobs done · running TAXICLEAR/0 654 s, TAXICLEAR/3 51 s
+[run_gates] 9/18 jobs done · running TAXICLEAR/0 684 s, PETRELTRIM 21 s
+[run_gates] 9/18 jobs done · running TAXICLEAR/0 714 s, PETRELTRIM 51 s
+[run_gates] 9/18 jobs done · running TAXICLEAR/0 744 s, PETRELTRIM 81 s
+[run_gates] 10/18 jobs done · running TAXICLEAR/0 774 s, JOINPARITY 3 s
+[run_gates] 10/18 jobs done · running TAXICLEAR/0 804 s, JOINPARITY 33 s
+[run_gates] 10/18 jobs done · running TAXICLEAR/0 834 s, JOINPARITY 63 s
+[run_gates] 10/18 jobs done · running TAXICLEAR/0 864 s, JOINPARITY 93 s
+[run_gates] 11/18 jobs done · running TAXICLEAR/0 894 s, CONTACT 10 s
+[run_gates] 11/18 jobs done · running TAXICLEAR/0 924 s, CONTACT 40 s
+[run_gates] 11/18 jobs done · running TAXICLEAR/0 954 s, CONTACT 70 s
+[run_gates] 11/18 jobs done · running TAXICLEAR/0 984 s, CONTACT 100 s
+[run_gates] 11/18 jobs done · running TAXICLEAR/0 1014 s, CONTACT 130 s
+[run_gates] 11/18 jobs done · running TAXICLEAR/0 1044 s, CONTACT 160 s
+[run_gates] 11/18 jobs done · running TAXICLEAR/0 1074 s, CONTACT 190 s
+[run_gates] 11/18 jobs done · running TAXICLEAR/0 1104 s, CONTACT 221 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 1134 s, OBSTACLE 12 s
+[run_gates] 14/18 jobs done · running TAXICLEAR/0 1164 s, HYDRODYN 29 s
+[run_gates] 14/18 jobs done · running TAXICLEAR/0 1194 s, HYDRODYN 59 s
+[run_gates] 14/18 jobs done · running TAXICLEAR/0 1224 s, HYDRODYN 89 s
+[run_gates] 14/18 jobs done · running TAXICLEAR/0 1254 s, HYDRODYN 119 s
+[run_gates] 16/18 jobs done · running TAXICLEAR/0 1284 s
+[run_gates] 16/18 jobs done · running TAXICLEAR/0 1314 s
+[run_gates] 16/18 jobs done · running TAXICLEAR/0 1344 s
+[run_gates] 16/18 jobs done · running TAXICLEAR/0 1374 s
+=== TAXICLEAR ===
+--- shard 0/4 (1399.1 s) ---
+stock build     span 10.0 m: flown, nearest wing to a parked footprint 110.43 m (o1 at (-152.2, 618.4) in TAXI)
+  Cessna 172 (F-HCSN) span 11.0 m: flown, nearest wing to a parked footprint 109.87 m (o1 at (-152.2, 618.7) in TAXI)
+  Jolene: 444 stand / parked / route rows, Jumbo Mine Street's tightest 0.32 m over its need
+  KNOWN 9 Cessna 172 (F-HCSN) from the mill: tried, rejected on the roll - will not reach Vr: 1.44 m/s^2 needs 198 m more, 158 m left
+  Cessna 172 (F-HCSN) span 11.0 m from the mill: NOT airborne at 360 s, the wing 2.68 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  the user's Cub  span 10.7 m from the mill: airborne at 50 s, the wing 2.63 m off the nearest footprint (item mn_s_mine/clinic at (7255.5, -15353.3) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  the Jodel       span 8.3 m from the mill: airborne at 96 s, the wing 4.03 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  10 the fleet's spots: w2 12 (aaaaaaaaaaaa), xw_rough 0 (), HOME 12 (saaaaaaaaaaa), w3 12 (aaaaaaaaaaaa), SEA 12 (rrrrrrrrrrrr), mk_sea 12 (rrrrrrrrrrrr), mn_strip 0 (), nv_strip 3 (aaa), tw_ski 1 (p), w5 7 (rrrrrrr), w6 3 (rrr), w7 12 (aaarrrrrrrrr), w4 12 (aaaaaaaaaaaa), w8 12 (aaaaaaaarrrr), w1 3 (saa), cb_sea 12 (rrrrrrrrrrrr), mt_strip 0 (), w9 12 (aaaaaaaaaaaa), w10 0 (), w11 9 (aaaaaaaaa), w12 0 (), w13 9 (aarrrrrrr), w14 12 (rrrrrrrrrrrr), w15 9 (rrrrrrrrr), w16 1 (r), w17 0 (), w18 12 (aaaaaaaaarrr), w19 0 (); 43401 rows in 1.8 s
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 6.33 m (billboard ob:tw_g_launch), driven 2.09 m (prop tw_s_summit/pilothut#bin_metal2))
+  11c the Cessna 172 (F-HCSN) from Jumbo Mine's street 45 m from its south end: NOT airborne at 150 s, the wing 3.10 m off (item mn_s_mine/mill at (7254.5, -15384.3) in ABORT, t 83 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 0/4] in 268 s
+  12 the plots: 7 censused, 3 with a way of their own
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 0/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 1/4 (75.0 s) ---
+11a w7 the user's Cub: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the user's Cub   304 turn-around plans, the tightest 3.69 m over its need (HOME end1 -15 m the user's Cub)
+  11c the user's Cub   from the altiport apron after the slope roll-on: airborne at 50 s, the wing 4.93 m off (billboard ob:tw_g_launch at (315.4, -7807.3) in ROLL, t 38 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.6, -7868.6) in TAXI, t 5 s), crashed false)
+  11 the turn-around [shard 1/4] in 68 s
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 1/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 2/4 (498.6 s) ---
+11a w7 the Jodel: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the Jodel        304 turn-around plans, the tightest 4.89 m over its need (HOME end1 -15 m the Jodel)
+  11c the Cessna 172 (F-HCSN) declines East Point (strip-too-short: East Point Clearing has 150 m of strip for a 242 m landing run (and a 407 m take-off) - not going there) - flown to 02/20
+  FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: the altiport (280 m) too short for it from where it lines up - the take-off rejected, said, and stopped on the strip  (no rejection said | LINEUP>STOP>HOLD>ROLL>LIFTOFF, stopped -135.8 m along / -0.6 m across the strip (len 280))
+  FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: touched nothing  (0 node contacts, 0 trunk hits, crashed true)
+  11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: NOT airborne at 81 s, the wing 5.61 m off (billboard ob:tw_g_launch at (314.7, -7807.8) in ROLL, t 71 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 2/4] in 491 s
+GATE TAXICLEAR: FAIL (2)
+[stderr]
+SHARD 2/4: 2 of 10 heavy jobs
+(exit code 1)
+--- shard 3/4 (59.9 s) ---
+  11c the user's Cub   from Jumbo Mine's street 45 m from its south end: airborne at 58 s, the wing 2.06 m off (item mn_s_mine/clinic at (7255.0, -15352.9) in ROLL, t 39 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 3/4] in 53 s
+GATE TAXICLEAR: PASS
+=== LINEUP ===
+FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+GATE LINEUP: FAIL (6)
+(exit code 1)
+=== WINCH ===
+ok   PLACED    the page stands it: 5 of 5 hooks (render_premises GEN_PROPS / buildGenProp: built, weathered, hitAdd 'prop'; world_boot asks for its files)
+ok   PAGE      4 of 4 winch files lazy (not in MANIFEST.core); the page: 5 of 5 hooks
+GATE WINCH: PASS
+=== CONTACT ===
+ok   SINK.liftIn is a metre or two  (1.5)
+  ok   the side and the edge keep the whole lift
+  ok   from liftIn in the lift is 0 on every class (concrete, grass, gravel)
+  ok   the ground sinks at least what the pavement lost (SINK.pre by the same law), 0..liftIn
+  ok   the deep sink still reaches S past d0 + ramp
+  ok   a strip on the patch pins a row at liftIn inside its edge
+  ok   every strip vertex from liftIn in is AT heightAt  (6.4e-8)
+  ok   off the patch (no sinkD0) a strip keeps its constant lift  (0.0700)
+  ok   Jolene road past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 340306, mean 0, p5 -3, p95 3 mm)
+  ok   Jolene apron past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 219159, mean 0.2, p5 -5.8, p95 8 mm)
+  ok   Jolene strip:concrete past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 103776, mean 0, p5 0, p95 0 mm)
+  FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 39212, mean -0.7, p5 -17, p95 11.8 mm)
+  ok   Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 34452, mean -0.4, p5 -9.3, p95 5.4 mm)
+  FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (879 of 197389 <= 749)
+  FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2209 of 118897 <= 1977)
+  ok   Jolene road band: pavement points within 5 mm of the ground no more than rev 28's 196 (+ slack)  (180 of 2020891 <= 236)
+  ok   Jolene road edge: pavement points within 5 mm of the ground no more than rev 28's 331 (+ slack)  (297 of 758069 <= 384)
+  ok   Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (7821 of 1136996 <= 8301)
+  ok   Jolene concrete edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (0 of 29957 <= 20)
+  ok   Jolene concrete band: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (0 of 272817 <= 20)
+  ok   Jolene concrete side: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (0 of 45007 <= 20)
+  ok   Jolene gravel edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (11 of 19793 <= 20)
+  FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (57 of 172994 <= 20)
+  ok   at rest: a blob under each wheel and one under the body  (4 for 3 wheels)
+  ok   at rest the wheels' blobs are at full strength (halo and core, G2055)  (0.80/0.90 0.80/0.90 0.80/0.90 0.24/0.00)
+  ok   each wheel's blob is straight under its node, on the ground
+  ok   20 cm up the blobs are fainter  (0.398)
+  ok   lifted past coreReach: the core is gone, the halo stays  (0.000 / 0.706)
+  ok   lifted, the halo spreads  (0.675 -> 0.703 m)
+  ok   pressed 2 cm in, the footprint lengthens  (0.179 -> 0.266 m)
+  ok   the core is as wide as the drawn tyre
+  ok   past reach: no blob
+  ok   on a floor 3 m up: the same blobs, on the floor  (4)
+  ok   past `reach` the wheels cast no blob  (1 left (the body's fades by bodyReach))
+  ok   on floats (sim.hydro) no blob
+  ok   over drawn water no wheel blob
+  ok   one InstancedMesh, transparent, no depth write, after the pavement (renderOrder 4), casting nothing
+  ok   the shader: pulled toward the eye on its ray, halo and core composed as occlusions, black (the ground multiplied)
+  ok   update writes one instance a blob  (4)
+  ok   the first blob sits on the sloped ground, on its plane  (y 0.0454, tilt 0.000 deg)
+  ok   every instance right-handed, its front face up the normal (G1002's were mirrored and culled)  (4/4 unmirrored, 4 facing up)
+  ok   its halo, core and footprint ride the instance attribute
+  ok   no blob: nothing drawn
+  ok   app.js poses the contact shadows right after poseModel in the frame
+  ok   contact negative: moving contact shadow before pose is rejected
+  ok   contact: removing optional pose timing preserves the wiring
+  ok   build.js ships contact_shadow.js before app.js
+  ok   app.js makes the world's and the shed's blob meshes at load, in their scenes
+  ok   in the shed: the cage's contacts or the flown wheels, on the floor
+  ok   the premises answer pavedNear
+  ok   13/31's centre is 13/31  (HOME)
+  ok   skipped by its own id, 13/31 does not answer for itself  (null)
+  ok   0.3 m off its edge: near within 0.5 m, not on it
+  ok   ...and its own band stones there are not refused by their own strip
+  FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+  ok   13/31's gravel shoulders are gone (rev 28): no y_sh surface shipped
+  ok   the pad (a PAVED surface polygon and its look polygon) answers
+  ok   render_world standRocks refuses a stone on or within its size + 0.5 m of another pavement
+  ok   scenery_life: litter never lies on a pavement
+  ok   scenery_life: a road's things keep off every pavement but their road, an apron's off every pavement
+  ok   scenery_life: the apron's clutter and cones stand outside it
+  ok   render_premises hands the life its pavedNear
+GROUND DRAWN: the patch's drop at w3's stand (open grass) 0 mm, its grid 2 m; FINE.step 5 m; TW_DRAW_DROP 0 mm; terrainH analytic (FLYDIY_GROUND_RASTER unset); 339 pavement meshes, 3985 patch chunks
+  ok   app.js TW_DRAW_DROP is 0 (G1543: the drawn tail gear on its node)
+  ok   render_premises.js drops the patch by patchDrop (G1541), not a flat 2 cm
+  ok   the patch at terrainH on the open grass round Jolene's aerodromes (no drop 3 m and more off a pavement)  (2383 points, 0 dropped)
+  ok   ...and 2 cm under a pavement, where its interior and side are drawn over it (none under a grass road: its own 1 cm, G2115)  (854 points, 0 not)
+  ok   inside a residential zone (z_village) the lots keep the patch 2 cm under them (G434.2)  (20.0 mm)
+  ok   mn_strip's stand is the start of mn_stand_lane  (0.00 m)
+  ok   mn_strip's stand stands on its drawn pad (mn_y_stand_d)  (paved true)
+  ok   the pad has an open edge (grass 1.5 m out)
+  ok   G1542: 1.5 m off the stand pad's open edge nothing is paved, nothing sunk, the drawn patch within 3 cm of the ground (the side tuck, no pit at the pad's edge)  (-21.2 mm)
+  ok   ...1 m inside the pad the patch takes the edge's 7 cm, not the deep sink  (5.2 cm)
+  ok   ...6 m inside, the deep sink  (0.80 m)
+  ok   HOME: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:concrete 0.7/0.0, apron:concrete 0.5/0.0, apron:concrete -1.3/0.0)
+  ok   w3: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch -1.5/2.0, patch -1.6/2.1, patch -1.2/0.1)
+  ok   mn_strip: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:gravel 0.7/0.0, apron:gravel 0.5/0.0, apron:gravel -1.3/0.0)
+  ok   nv_strip: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:grass 2.2/-1.4, apron:grass 1.6/-1.1, road -1.3/-0.0)
+  ok   tw_ski: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:grass 0.7/-0.0, apron:grass 0.5/-0.0, apron:grass -1.3/-0.0)
+  ok   w4: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:gravel 0.9/-0.2, apron:gravel 0.9/-0.3, apron:gravel -1.2/-0.2)
+  ok   w1: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:gravel 0.7/0.0, apron:gravel 0.5/-0.0, apron:gravel -1.3/0.0)
+  ok   mt_strip: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:snow 0.7/0.0, apron:snow 0.5/-0.0, apron:snow -1.3/-0.0)
+  ok   the metal Cessna (tricycle): stance turns the airframe onto its three wheels (not refused)  (-4.57 deg)
+  ok   the metal Cessna (tricycle): the stance holds - parked 2 s, the third wheel where it stood against the mains  (9.8 mm)
+  ok   the metal Cessna (tricycle): nothing but a wheel within 10 cm of the ground  (48.1 cm the lowest)
+  ok   the metal Cessna (tricycle): the lowest contact no higher than reset left it (no drop at the first step)  (0.0 mm)
+  ok   the Cub (taildragger): stance turns the airframe onto its three wheels (not refused)  (-11.41 deg)
+  ok   the Cub (taildragger): the stance holds - parked 2 s, the third wheel where it stood against the mains  (13.3 mm)
+  ok   the Cub (taildragger): nothing but a wheel within 10 cm of the ground  (28.9 cm the lowest)
+  ok   the Cub (taildragger): the lowest contact no higher than reset left it (no drop at the first step)  (-15.7 mm)
+GATE CONTACT: FAIL
+(exit code 1)
+=== JOINPARITY ===
+== 1. node's load path against the page's own spec (tools/fixtures/join_parity_page.json) ==
+PASS the page capture holds every validated build (cub, jodel, metal, floats, twinFloats, petrel)
+     (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+PASS Cub              node = page: n 97/97 nb 404/404 mass 477.299/477.299 kg, worst 0.00e+0
+PASS Jodel            node = page: n 115/115 nb 502/502 mass 469.732/469.732 kg, worst 2.22e-16
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+PASS Cessna floats    the float station (the page's CG handshake, declared): x 1.22720 / page 1.22720, y -1.09042 / page -1.09042 (within 5 mm)
+PASS Cessna floats    node = page: n 134/134 nb 543/543 mass 951.334/951.334 kg, worst 1.88e-16
+PASS twin floatplane  the float station (the page's CG handshake, declared): x 1.21968 / page 1.21939, y -0.45508 / page -0.45884 (within 5 mm)
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+PASS Super Petrel     node = page: n 184/184 nb 845/845 mass 584.143/584.143 kg, worst 9.16e-16
+== 2. the file as written is NOT the game's aeroplane (the pre-G1985 loaders) ==
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+PASS Cub: the nose tank's nodes as written 0.924 m over the firewall's foot, in the game 0.924; 476.14 kg as written (box), 477.30 in the game (deck, the tank 45 L)
+== 3. the chain is a pure function of its inputs ==
+PASS metal Cessna: two fresh computations and the cache agree to the byte
+PASS Cub: two fresh computations and the cache agree to the byte
+== 4. the game's spec saved and opened again (question 4) ==
+PASS Cub              save -> open: n 97/97 nb 404/404 mass 477.299/477.299 kg, worst 0.00e+0, engines[0].x -0.8920 carried
+PASS Jodel            save -> open: n 115/115 nb 502/502 mass 469.732/469.732 kg, worst 0.00e+0, engines[0].x -0.9855 carried
+PASS metal Cessna     save -> open: n 117/117 nb 495/495 mass 1069.480/1069.480 kg, worst 0.00e+0, engines[0].x -0.6035 carried
+PASS Cessna floats    save -> open: n 134/134 nb 543/543 mass 951.334/951.334 kg, worst 0.00e+0, engines[0].x -1.1619 carried
+PASS twin floatplane  save -> open: n 123/123 nb 500/500 mass 474.573/474.573 kg, worst 0.00e+0
+PASS Super Petrel     save -> open: n 184/184 nb 845/845 mass 584.143/584.143 kg, worst 0.00e+0
+== 5. every loader of a validated build goes through tools/_load_build.js ==
+PASS the legacy list only shrinks: 19 of at most 19, every one still raw (owner Deform)
+PASS the incoming list only shrinks: 5 of at most 5
+  OPEN pod_still.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN pod_trials.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _pod_check.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _pod_fly.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _radialdiv_check.js reads a validated build raw [owner RADIAL-DIVERGE, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+FAIL no tool flies a validated build raw: _beta_check.js, _garagetaps_check.js, _muddeposit_check.js, _precise_check.js, _qscut_check.js, _tutorlock_check.js, _unify_check.js, large_hangar_shot.js, large_hangar_store_shot.js
+PASS pilot_trace.js loads saved builds through tools/_load_build.js
+PASS _treecrash_lib.js loads saved builds through tools/_load_build.js
+PASS _tour_lib.js loads saved builds through tools/_load_build.js
+GATE JOINPARITY: 4 FAIL
+(exit code 1)
+=== GEAR ===
+3 leg families, 18 declared bags, 38504 triangles measured
+  tundra 31": lugs 1.55 % R proud, 4064 tris (standard 4400, smooth tundra 2464)
+GATE GEAR: PASS
+=== OBSTACLE ===
+1. the shape
+  ok   a 4.5 x 1.8 x 1.5 box at 0.5 m is 4 x 10 occupied cells, top 1.5 (40, 1.5)
+  ok   a point near the roof goes UP 0.25
+  ok   a point deep in a grounded box goes UP, never into the ground (1.05)
+  ok   a point by the side wall goes SIDEWAYS, outward, in the world frame (0.76,0.00,-0.24)
+  ok   a point by the nose goes out through the nose
+  ok   outside, above and below are free
+  ok   under a deck on posts the air is free
+  ok   just under its underside a point goes DOWN (-0.10)
+2. the registry
+  ok   two added, maxTop the taller
+  ok   near() answers by bin
+  ok   move re-bins and turns
+  ok   remove drops the bins and re-reads maxTop
+  ok   a thing astride a bin edge is in both bins
+3. the discrepancy against the baked meshes
+  ok   101 baked props rasterised from their own geometry
+  ok   every vertex of every mesh lies inside its shape (worst miss 0.0000 m)
+  ok   no shape reaches more than a cell (0.5 m) outside its mesh's box (worst 0.000 m) - the 1 m rule holds by construction
+  ok   no prop off the rule
+4. the solver stops at a wall
+  ok   both runs finite and rolling (8.8 m/s at the most)
+  ok   with no wall the aeroplane rolls through the place (86.2 m)
+  ok   against the wall the solver reports nodes in contact (2 at the most)
+  ok   the nose never passes the far face of the wall (70.2 m of 78)
+  ok   the CG stays this side of the wall (62.5 m of 70)
+  FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+5. the world
+  ok   the analytic world registers its 132 settlement buildings (132)
+  ok   a settlement building answers near() at its own place
+25 checks, 1 failed
+GATE OBSTACLE: FAIL
+(exit code 1)
+=== HYDRODYN ===
+PASS an aft-cabin tank (hull slice 2) in a 5 m/s pancake: its slice slammed to 551 kPa (the tank's breach 400) - holed 2 of 2, flooding 22 %, 22 %
+
+GATE HYDRODYN: PASS
+[run_gates] 17/18 jobs done · running WATERDAMP 5 s
+[run_gates] 17/18 jobs done · running WATERDAMP 35 s
+[run_gates] 17/18 jobs done · running WATERDAMP 65 s
+[run_gates] 17/18 jobs done · running WATERDAMP 95 s
+[run_gates] 17/18 jobs done · running WATERDAMP 125 s
+[run_gates] 17/18 jobs done · running WATERDAMP 155 s
+=== WATERDAMP ===
+(wall 173 s)
+
+GATE WATERDAMP: PASS
+=== PETRELTRIM ===
+card builds/candidates/superpetrel_V4_2.json  605.3 kg  gear tricycle
+  CG x 1.397 y 0.611; the hull step keel x 1.624 y 0.003, stern x 3.05: the step 20.5 deg aft of the CG (the seaplane rule 10-15)
+  the thrust line 0.835 m over the CG; the tail 47 nodes, its underside 0.590 m over the step keel; the boom upsweep 15.4 deg (node 16 -> 28)
+PASS (a) REST: the tail 0.16 m over the water at rest (>= 0.10)
+PASS (b) RUN: the fin, the rudder (over the root) and the tailplane lowest on the run 0.25 m over the water (> 0: never touch)
+PASS (b3) FOOT: the fin's root and the tail post (on the boom) lowest on the run -0.10 m over the water (>= -0.15: a brief dip over the hump allowed, A0 13 Nov)
+PASS (b2) BOOM ROOT: the boom's lowest on the run -0.21 m over the water (>= -0.4: the hump's squat, a coarse bound)
+PASS (c) LEVEL: the highest pitch on the water 7.2 deg <= the boom's upsweep 15.4 deg (at most parallel)
+PASS (d) AWAY: 30 kt at 18.4 s, lift-off at 26.7 s (inside 90 s)
+FAIL (e) STABLE MIN: 464.0 kg, CG 38.1 % MAC, static margin 0.22 % (>= 0.50)
+FAIL (e) STABLE TYP: 491.1 kg, CG 37.2 % MAC, static margin 1.32 % (>= 1.55)
+PASS (e) STABLE MTOW: 649.0 kg, CG 27.8 % MAC, static margin 12.23 % (>= 11.50)
+PASS (g) FINITE HOME: 300 steps from rest all finite
+PASS (g) FINITE SEA: 300 steps from rest all finite
+PASS (f) PROP: the garage's propeller check clear, the lowest tip 3.8 cm over the body under the disc (>= 2 cm)
+GATE PETRELTRIM: FAIL
+(exit code 1)
+=== HYDRO ===
+A0 sweep riverCells: 4824 >= 2924 >= 1953
+hydro: 528 reaches | 175.8 km | 365 lakes (28168 cells) | bake 405 ms | 14 checks, 0 failed
+GATE HYDRO: PASS
+
+──────── summary ────────
+PILOT     PASS   383.5 s  [3 shards]
+TAKEOFF   FAIL   481.7 s
+TAXICLEAR FAIL  1399.1 s  [4 shards]
+LINEUP    FAIL   326.3 s
+WINCH     PASS   276.1 s
+CONTACT   FAIL   237.3 s
+JOINPARITY FAIL   112.7 s
+GEAR      PASS     0.8 s
+OBSTACLE  FAIL    13.2 s
+HYDRODYN  PASS   128.2 s
+WATERDAMP PASS   173.0 s
+PETRELTRIM FAIL   108.5 s
+HYDRO     PASS     4.0 s
+total           3644.4 s
+wall            2599.8 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+##### step 2 exit: 1
