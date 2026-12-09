@@ -1,6 +1,2 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-09T18:52:57Z: node --max-old-space-size=4096 flyDiy/tools/_destto_check.js --show --only ltd:floats,ltd:twinFloats ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh pilot-thu-d-m
-GATE DESTTO: PASS
-
-# parsed table (ID STATUS | first failing line)
 DESTTO PASS (direct)
+=== CMD exit=0 2026-12-09T19:19:00Z
