@@ -16929,6 +16929,11 @@
     // moving): 3.67 MB a frame on the Cub in GATE FRAMECOST once B9's roll-out stopped holding a screen over the stand
     // (the transient ran out under the old screen) and B10's shot left the shed's pose in the linkage (flap 0.67)
     if (model && model.link && typeof model.link.snap === 'function') model.link.snap(sim.ctl);
+    // G1119's rule AT THE CUT ITSELF (world-bench-3, 9 Dec): the reveal places the eye, but the trip's world steps run between this
+    // cut and the reveal, and the first frame in that gap updated the world from the SHED's camera (-9, 4, -7; the stand ~640 m off).
+    // When the forest's every-12th-update queue pass fell on it, 16 chunks at the ring's edge were built and kept (R_DROP is 700 m
+    // past R_ACT): +5 impostor draws at the stand. The eye goes round the aeroplane now, as this frame's own camera pass would put it
+    { const c = cgFinite(sim.cgPos()); target.set(c[0], c[1], c[2]); placeCamera(); }
   }
   let frameWait = null, holdRender = false, worldPrelink = null;
   // NEW-PLANE (3 Nov): AN OPAQUE PANEL OVER THE SHED HOLDS ITS FRAMES. The full-screen new-aeroplane chooser covers the

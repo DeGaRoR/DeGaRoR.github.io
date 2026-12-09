@@ -220,7 +220,7 @@
     ...[['covGrass', 'grass', 'the grass cards among the cover (not the grass field’s tufts: their own row)'],
         ['covBushes', 'bushes & ferns', 'the shrubs, the low bushes (blueberry, crowberry ...), the ferns and reeds'],
         ['covSticks', 'sticks & logs', 'the fallen wood: sticks, logs, stumps'],
-        ['covRocks', 'rocks', 'the rocks on the ground near and far (and their marks on the far ground)'],
+        ['covRocks', 'rock amount', 'the rocks on the ground near and far (and their marks on the far ground)'],
         ['covFlowers', 'flowers', 'the flowers and the forest edge’s weeds'],
         ['covTufts', 'grass field', 'the grass field’s tufts round you (the meadow’s carpet)']].map(([k, label, what]) => ({ k, label, free: true, def: 1, steps: [
         { v: 0, label: 'off', why: 'none of ' + what }, { v: 0.25, label: '×0.25', why: 'a quarter of ' + what },
@@ -228,7 +228,7 @@
         { v: 1, label: '×1', why: what + ' as the ground cover row plants them' }, { v: 1.5, label: '×1.5', why: 'half as many again of ' + what },
         { v: 2, label: '×2', why: 'twice ' + what }].concat(k === 'covSticks' ? [{ v: 3, label: '×3', why: 'three times ' + what + ' (the 6 Dec planting)' }] : []) })),
     // ROCKS-NEW (rocks-1; the user 9 Dec via A0: "the new rocks ... as graphics options (old / new), so the user can swap and measure")
-    { k: 'rockLook', label: 'rocks', free: true, def: 'classic', steps: [
+    { k: 'rockLook', label: 'rock style', free: true, def: 'classic', steps: [
         { v: 'classic', label: 'classic', why: 'the rocks as they were: thrown evenly at each ground’s rate, the scans’ own pale colour' },
         { v: 'new', label: 'new', why: 'about 0.4 as many, in clusters that fade out at their edges (big rocks in the middle, small at the rim), half as bright - near and on the far ground' } ] },
     // DEBRIS-NEW (debris-1; the same call: old / new so the user can swap)
