@@ -321678,3 +321678,21 @@ The user's OK 6 Dec via A0: left = menu, hangar switch, plane name (kept); top r
   SwiftShader Chrome) and compose.js (the file's spec kept, the game's plaque + log; refuses if the flight's fp moves).
 - Gates (tree eca8e13c2): BENCH, NACELLE, ULTRALIGHT, COMMITHYGIENE, LIVERY, SKINMAT - all PASS. No build: the file is not
   in the bundle.
+
+### JOINPARITY-GARAGE ready-1 (9 Dec, * Garage / EDITOR-WINS): JOINPARITY section 5 loses the Garage lane's four tools
+
+- REDS, 9 Dec: section 5 (every loader of a validated build goes through tools/_load_build.js) was red on master for
+  _garagetaps_check, _precise_check, _qscut_check and large_hangar_store_shot. A0's law: a declared door needs its reason
+  (the build loaded as the player loads it), and whatever can go through the load door does.
+- Through the load door (2):
+  - _qscut_check names the Cub through LB.VALIDATED.cub.build and runs quickshot with --door, the join's spec.
+  - large_hangar_store_shot's one node build (the roster's footprints for the packer) reads LB.gameSpec. The feet match
+    the raw migrated spec's, except the Jodel's tail: 4.5 m raw against the game's 4.4.
+- Page doors (2), DOORS.page:
+  - _garagetaps_check and _precise_check give plane_shot.js the file's PATH only.
+  - plane_shot boots the real garage and sets that file on the fleet's Import button (#gFile, DOM.setFileInputFiles ->
+    garage.js readFile -> loadSpec), the player's own door. There is no node build, no GARAGE_SPEC.set and no storage
+    seeding.
+- Gates (tree 2nd commit): QSCUT PASS, COMMITHYGIENE PASS. JOINPARITY: section 5 no longer names these four; still
+  red on section 1 (metal Cessna, twin floats: REDS's) and on five other tools in section 5 (large_hangar_shot,
+  _beta_check, _muddeposit_check, _tutorlock_check, _unify_check).
