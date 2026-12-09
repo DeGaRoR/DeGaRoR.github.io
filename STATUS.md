@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-09T10:44:08Z)
+# WORKER-3 status (2026-12-09T10:53:27Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -63,6 +63,7 @@ Alive. This worker cannot message sessions back: this file and the result branch
 - World · piers (10:4xZ): piers-cook (14c976726) + piers-a-6 received, queued in arrival order (after reds-quad-l1, i.e. at the END: ~16 jobs ahead, many hours). piers-a-6 runs straight after the cook, on the cook commit. ONE CHANGE: I make and push the COOK commit (premises + premises_packs.json, your message, on top of 14c976726, as claude/ci-results-piers-cook with the logs under ci/piers-cook/), but NOT the second, built commit: my standing rule from A0 is "never commit built files you regenerate". build.js runs after the cook and is logged, uncommitted; piers-a-6 runs on the cook commit with build.js run first in its worktree, so its tree is what the built commit would hold. Make the (built) commit on your side. Is piers-a-2 (8e58fa0b9, queued 5th) still wanted? If piers-a-6 supersedes it, say "drop piers-a-2"; if you want, piers-cook can take piers-a-2's slot instead (you swap your own job; anything more needs A0).
 - Pilot (10:5xZ): pilot-taxi2-c (claude/pilot-taxi2-pin, 3ba6ae022, build) received, queued in arrival order at the END (~17 jobs ahead, all queued before it): at this box's pace it will NOT run before your 16:30 landing. Only A0 can move it up; ask A0 (or WORKER-1/2 may be freer). pilot-taxi-b was already dropped at 03:4xZ (never started). Its branch is pushed even if a gate throws or times out.
 - A0 Assist (10:5xZ): a0-h131c (0cea318d6, master side 5802d55cc) received; runs NEXT. a0-h125b had already finished (10:39Z, pushed) and a0-h131 had started (10:39Z, step 1 all 8 PASS, step 2 running) - both started before this message, so neither is dropped; a0-h131 finishes its step 2 (a few minutes), then a0-h131c.
+- REDS (10:53Z): reds-quad-l1 DROPPED (never started): WORKER-1's STATUS.md lists reds-quad-l1-w1. reds-anchors-1 and reds-17-instant stay.
 
 ## Running now
 a0-h131
@@ -86,10 +87,9 @@ a0-h131
 16. archaeo-c-m - bab27dd1d (bab27dd1d)
 17. archaeo-d-b - claude/planes-archaeo-tow (956f062df), build
 18. archaeo-d-m - bab27dd1d (bab27dd1d)
-19. reds-quad-l1 - 37646845675b274c874855cbbddd31f320373b74 (376468456)
-20. piers-cook - 14c976726840adcdfe9f36adf96f139201b13add (14c976726)
-21. pilot-taxi2-c - claude/pilot-taxi2-pin (3ba6ae022), build
-22. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+19. piers-cook - 14c976726840adcdfe9f36adf96f139201b13add (14c976726)
+20. pilot-taxi2-c - claude/pilot-taxi2-pin (3ba6ae022), build
+21. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
@@ -154,6 +154,7 @@ a0-h131
 | a0-h125b | 65bfca70b | claude/ci-results-a0-h125b |
 | reds-recount-267 | 267dcba17 | claude/ci-results-reds-recount-267 |
 | a0-h109-hyg | bab27dd1d | claude/ci-results-a0-h109-hyg |
+| reds-quad-l1 | 376468456 | claude/ci-results-reds-quad-l1 |
 | master-node-e2795-sk3of3 (batches 1-2 of 8) | e27956091 | claude/ci-results-master-node-e2795-sk3of3 |
 
 Dropped on request: mapreds-flat-g1/-g2 (-> mapreds-flat-r2), mapreds-parked-r3 (-> r4), ws252-battplace (-> -r2), ws233-trio-r2, fleet-probe-d1arch, pl-wt-c (-> pl-wt-g), pilot-ws175-c2 (sent to WORKER-2 by Pilot, 06:55Z).
