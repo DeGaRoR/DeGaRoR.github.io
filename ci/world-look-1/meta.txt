@@ -11,3 +11,4 @@ commands (each run from repo root via bash -c; split into batches per A0 23:16, 
   cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=$(($(nproc)-1)) --only=LIGHT,WORLDRENDER,LAKEBED
   cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=$(($(nproc)-1)) --only=COVER,GRASSFIELD,GREENGRASS
 note: the JOB named efab392921ed, which is not in the repo; claude/world-cover-look's tip is efab39292cda (same first 9 chars efab39292) - ran that.
+end: 2026-12-09T02:12:11Z
