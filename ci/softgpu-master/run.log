@@ -1,0 +1,42 @@
+=== CMD 2026-12-09T09:18:21Z: cd flyDiy && node tools/_softgpu_check.js --json=../ci/softgpu-master/softgpu.json --out=../ci/softgpu-master/stand.jpg
+[1s] nav http://127.0.0.1:44011/flyDiy/index.html?day=afternoon
+[7.9s] warn flyDiy: the loader fetched the town raster cells, the page composes default - those cells bake lazily
+[96.2s] garage ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) tier software
+[101.2s] roll out
+[194.9s] warn THREE.DataUtils.toHalfFloat(): Value out of range.
+[194.9s] warn THREE.DataUtils.toHalfFloat(): Value out of range.
+[194.9s] warn THREE.DataUtils.toHalfFloat(): Value out of range.
+[194.9s] warn THREE.DataUtils.toHalfFloat(): Value out of range.
+[194.9s] warn THREE.DataUtils.toHalfFloat(): Value out of range.
+[194.9s] warn THREE.DataUtils.toHalfFloat(): Value out of range.
+[194.9s] warn THREE.DataUtils.toHalfFloat(): Value out of range.
+[194.9s] warn THREE.DataUtils.toHalfFloat(): Value out of range.
+[194.9s] warn THREE.DataUtils.toHalfFloat(): Value out of range.
+[194.9s] warn THREE.DataUtils.toHalfFloat(): Value out of range.
+[194.9s] warn THREE.DataUtils.toHalfFloat(): Value out of range.
+[194.9s] warn THREE.DataUtils.toHalfFloat(): Value out of range.
+[194.9s] warn THREE.DataUtils.toHalfFloat(): Value out of range.
+[194.9s] warn THREE.DataUtils.toHalfFloat(): Value out of range.
+[194.9s] warn THREE.DataUtils.toHalfFloat(): Value out of range.
+[194.9s] warn THREE.DataUtils.toHalfFloat(): Value out of range.
+[194.9s] warn THREE.DataUtils.toHalfFloat(): Value out of range.
+[194.9s] warn THREE.DataUtils.toHalfFloat(): Value out of range.
+[194.9s] warn THREE.DataUtils.toHalfFloat(): Value out of range.
+[210.8s] warn audio voice: playing past the 6 MB budget
+[332.9s] stand {"kind":"rollout","anim":"timeout","ms":38288}
+[362.3s] still ../ci/softgpu-master/stand.jpg {"w":960,"h":540,"clearShare":0.00003472222222222222,"topShare":0.06524112654320988,"colours":1707,"lowerMean":95.6,"lowerSd":17.7} {"calls":1,"triangles":2,"programs":430,"textures":534,"geometries":2857}
+[381.6s] aero {"mean":5.39,"share":0.0636}
+  SOFTGPU {"t":{"garage":93.7,"stand":331,"view":341.1,"still":358.5,"total":381.6},"gpu":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","soft":{"tier":"software","gpu":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","forced":false,"preset":"potato"},"info":{"calls":1,"triangles":2,"programs":430,"textures":534,"geometries":2857},"picture":{"w":960,"h":540,"clearShare":0.00003472222222222222,"topShare":0.06524112654320988,"colours":1707,"lowerMean":95.6,"lowerSd":17.7},"aero":{"mean":5.39,"share":0.0636},"trip":{"kind":"rollout","anim":"timeout","ms":38288}}
+  ok   the software rung is on: software on ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  ok   the rung chose potato with no ?gfx= (potato)
+  ok   the garage boot ran its whole chain (12 steps, 93.7 s)
+  ok   the roll-out reached the stand (331 s, trip {"kind":"rollout","anim":"timeout","ms":38288})
+  ok   the still is not the clear colour (0.0 % of the pixels are)
+  ok   nor one flat colour (the most common is 6.5 %, 1707 colours)
+  ok   the ground under the horizon has texture (the lower half's luma spread 17.7)
+  ok   the frame drew the world (1302 draw calls in the scene pass, 22585296 triangles)
+  ok   the aeroplane is in it: hidden, 6.36 % of the pixels change (mean 5.39)
+  ok   no page error
+  the still: ../ci/softgpu-master/stand.jpg (381.6 s in all)
+GATE SOFTGPU: PASS
+=== CMD exit=0 2026-12-09T09:24:43Z

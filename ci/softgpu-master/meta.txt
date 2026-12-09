@@ -1,0 +1,9 @@
+job softgpu-master
+ref 267dcba17 -> 267dcba171b37f9de91fc494c0cc403d34925a06
+start 2026-12-09T09:18:21Z
+nproc 4
+build 0
+cwd /workspace/wt-job-softgpu-master
+cmd:
+cd flyDiy && node tools/_softgpu_check.js --json=../ci/softgpu-master/softgpu.json --out=../ci/softgpu-master/stand.jpg
+end 2026-12-09T09:24:43Z
