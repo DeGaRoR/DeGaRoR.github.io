@@ -32,3 +32,39 @@ metal fin cut FIN limits Mu/T 5033.806210445149 14650.300224437093 cut members 1
   t 1.450 lam 52.970 BROKE 401 VR#99 - TPB#28 cls tail seam fitting mat alloy A 0.000020624347794458534 inCut true how  grp 6
   t 1.450 lam 52.970 BROKE 402 VR#99 - S6TL#26 cls tail seam fitting mat alloy A 0.000020624347794458534 inCut true how  grp 6
 ##### step 1 exit: 0
+##### step 2/3: cd flyDiy && node tools/_deform_fin_diag.js floats
+floats fin cut FIN limits Mu/T 6846.407916607276 14591.464987299523 cut members 16 part nodes 13
+  cut member 363 VF#90 - TPT#29 cls tail seam fitting mat alloy A 0.000019784172661870508 k 1772247.393712606 tu - L 1.316
+  cut member 364 VF#90 - TPB#28 cls tail seam fitting mat alloy A 0.000019784172661870508 k 1772247.393712606 tu - L 1.377
+  cut member 365 VF#90 - S6TL#26 cls tail seam fitting mat alloy A 0.000019784172661870508 k 1772247.393712606 tu - L 0.970
+  cut member 366 VF#90 - S6TR#27 cls tail seam fitting mat alloy A 0.000019784172661870508 k 1772247.393712606 tu - L 0.970
+  cut member 367 VR#91 - TPT#29 cls tail seam fitting mat alloy A 0.000019784172661870508 k 1772247.393712606 tu - L 0.848
+  cut member 368 VR#91 - TPB#28 cls tail seam fitting mat alloy A 0.000019784172661870508 k 1772247.393712606 tu - L 0.941
+  cut member 369 VR#91 - S6TL#26 cls tail seam fitting mat alloy A 0.000019784172661870508 k 1772247.393712606 tu - L 0.506
+  cut member 370 VR#91 - S6TR#27 cls tail seam fitting mat alloy A 0.000019784172661870508 k 1772247.393712606 tu - L 0.506
+  cut member 371 VX#92 - TPT#29 cls tail seam fitting mat alloy A 0.000019784172661870508 k 1772247.393712606 tu - L 1.087
+  cut member 372 VX#92 - TPB#28 cls tail seam fitting mat alloy A 0.000019784172661870508 k 1772247.393712606 tu - L 1.161
+  cut member 373 VX#92 - S6TL#26 cls tail seam fitting mat alloy A 0.000019784172661870508 k 1772247.393712606 tu - L 0.757
+  cut member 374 VX#92 - S6TR#27 cls tail seam fitting mat alloy A 0.000019784172661870508 k 1772247.393712606 tu - L 0.732
+  cut member 375 VX#93 - TPT#29 cls tail seam fitting mat alloy A 0.000019784172661870508 k 1772247.393712606 tu - L 1.087
+  cut member 376 VX#93 - TPB#28 cls tail seam fitting mat alloy A 0.000019784172661870508 k 1772247.393712606 tu - L 1.161
+  cut member 377 VX#93 - S6TL#26 cls tail seam fitting mat alloy A 0.000019784172661870508 k 1772247.393712606 tu - L 0.732
+  cut member 378 VX#93 - S6TR#27 cls tail seam fitting mat alloy A 0.000019784172661870508 k 1772247.393712606 tu - L 0.757
+  ramp 50.4097 g/s; fin nodes: VF#90 0.65kg, VF#94 1.12kg, VF#98 0.58kg, VR#91 0.56kg, VR#95 1.11kg, VR#99 0.59kg, VX#92 0.57kg, VX#96 0.82kg, VX#100 0.37kg, VX#93 0.57kg, VX#97 0.82kg, VX#101 0.37kg, FIN#89 0.75kg
+  t 0.02 lam 0.000 root Mb 32.4 Tq -0.0 cl []
+  t 0.27 lam 12.602 root Mb 167.0 Tq -853.7 cl []
+  t 0.52 lam 25.205 root Mb 321.0 Tq -1721.3 cl []
+  t 0.77 lam 37.807 root Mb 478.5 Tq -2584.3 cl []
+  t 1.02 lam 50.410 root Mb 637.0 Tq -3444.3 cl []
+  t 1.27 lam 63.012 root Mb 795.6 Tq -4302.9 cl []
+  t 1.52 lam 75.615 root Mb 954.1 Tq -5160.4 cl []
+  t 1.77 lam 88.217 root Mb 1112.8 Tq -6017.1 cl []
+  t 2.02 lam 100.819 root Mb 1271.7 Tq -6873.1 cl []
+  t 2.27 lam 113.422 root Mb 1431.1 Tq -7728.4 cl []
+  t 2.52 lam 126.024 root Mb 1591.3 Tq -8583.2 cl []
+  t 2.77 lam 138.627 root Mb 1752.4 Tq -9437.4 cl []
+  t 3.02 lam 151.229 root Mb 1914.5 Tq -10291.0 cl []
+  t 3.27 lam 163.831 root Mb 2077.7 Tq -11144.1 cl []
+  t 3.52 lam 176.434 root Mb 2242.0 Tq -11996.6 cl []
+  t 3.77 lam 189.036 root Mb 2407.6 Tq -12848.3 cl []
+##### step 2 exit: 0
