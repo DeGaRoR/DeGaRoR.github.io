@@ -1,0 +1,38 @@
+# verbatim: GATE lines and FAIL lines, in run order
+=== CMD 2026-12-08T23:57:26Z: cd flyDiy && node tools/run_gates.js --only=IMPHOLD,WORLDRENDER,TREES,COVER,COVERBOOT,PROGRAMS,BUILT,COMMITHYGIENE,FRAMECOST --jobs=2
+GATE WORLDRENDER: PASS
+GATE TREES: PASS
+GATE PROGRAMS: PASS
+GATE COVER: PASS
+GATE FRAMECOST
+  FAIL cub stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 683532
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12540
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 13962
+  FAIL cessna stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14520
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 70351
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16467
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+GATE FRAMECOST: FAIL (13)
+GATE COMMITHYGIENE: PASS
+GATE COVERBOOT: PASS
+GATE IMPHOLD: PASS
+GATE BUILT: PASS
+
+# parsed table (ID STATUS | first failing line)
+WORLDRENDER PASS
+TREES PASS
+PROGRAMS PASS
+COVER PASS
+FRAMECOST FAIL (13) | FAIL cub stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+COMMITHYGIENE PASS
+COVERBOOT PASS
+IMPHOLD PASS
+BUILT PASS
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-09T00:05:56Z

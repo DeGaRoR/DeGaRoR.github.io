@@ -1,0 +1,9 @@
+job freezec-g1
+ref eb960e795 -> eb960e795a3f306d5764b6e93fcc3b02487891de
+start 2026-12-08T23:57:26Z
+nproc 4
+build 0
+cwd /workspace/wt-job-freezec-g1
+cmd:
+cd flyDiy && node tools/run_gates.js --only=IMPHOLD,WORLDRENDER,TREES,COVER,COVERBOOT,PROGRAMS,BUILT,COMMITHYGIENE,FRAMECOST --jobs=2
+end 2026-12-09T00:05:56Z
