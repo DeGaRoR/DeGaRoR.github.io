@@ -1,38 +1,3 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-09T22:31:58Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PHONEFX,PHONETRIP,WATERDAMP ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-recount-c1ca
-GATE PHONEFX: PASS
-GATE PHONETRIP: PASS
-GATE WATERDAMP: PASS
-=== CMD 2026-12-09T22:37:31Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=FLEX,DMGDETERMINISM ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-recount-c1ca
-  FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
-  FAIL  cub/noseover/on: Chromium 158.0.8127.88 3c047991db91fe28 (24 broken, 10812.8 J) - node 89d80d17594e1788 (24)
-  FAIL  cub/trunk0/on: Chromium 158.0.8127.88 b258e35b4c1e6110 (105 broken, 26867.6 J) - node 5efbd7e4dbf72ad9 (104)
-  FAIL  cub/trunk25/on: Chromium 158.0.8127.88 d2754e4c10722e16 (54 broken, 13775.6 J) - node 75e60fbc611b188b (54)
-  FAIL  cub/trunk0/off: Chromium 158.0.8127.88 2ac9efa5937c59ff (0 broken, 0.0 J) - node e00dd797df7e752e (0)
-  FAIL  cub/flight/off: Chromium 158.0.8127.88 e61cf1c42e6c975c (0 broken, 0.0 J) - node f223d3aeaf5aa2de (0)
-  FAIL  jodel/taxi/on: Chromium 158.0.8127.88 faac5b3badfd721b (0 broken, 0.0 J) - node 3016e9419fd969a7 (0)
-  FAIL  jodel/noseover/on: Chromium 158.0.8127.88 79dbb29b985922ff (17 broken, 721.6 J) - node d0ff4f2e71eaf0d8 (17)
-  FAIL  jodel/trunk0/on: Chromium 158.0.8127.88 1c77f7f078233732 (137 broken, 12196.7 J) - node 65b75bda27ee2c21 (137)
-  FAIL  jodel/trunk25/on: Chromium 158.0.8127.88 1e10a058a2dfc380 (59 broken, 4518.4 J) - node e6ffc7773017feac (59)
-  FAIL  jodel/trunk0/off: Chromium 158.0.8127.88 497b3ae25db834b9 (0 broken, 0.0 J) - node 27e2b5ae60d69d62 (0)
-  FAIL  jodel/flight/off: Chromium 158.0.8127.88 b892269e4d2e53e7 (0 broken, 0.0 J) - node f1c77bb852ce4072 (0)
-  FAIL  metal/taxi/on: Chromium 158.0.8127.88 4cc422ad053a9e17 (0 broken, 0.0 J) - node 36b21a93bd707873 (0)
-  FAIL  metal/noseover/on: Chromium 158.0.8127.88 fd449e0275ee2f6d (15 broken, 3531.2 J) - node d8b91eaa9ab25f6d (15)
-  FAIL  metal/trunk0/on: Chromium 158.0.8127.88 4efc4e4c61ecbbf8 (117 broken, 39093.1 J) - node fdd9da0101ecbda6 (117)
-  FAIL  metal/trunk25/on: Chromium 158.0.8127.88 4fb0af25cf692d8e (35 broken, 19407.9 J) - node b78581d9f0477133 (35)
-  FAIL  metal/trunk0/off: Chromium 158.0.8127.88 3ca814e627121175 (0 broken, 0.0 J) - node 4835ec96dc73f596 (0)
-  FAIL  metal/flight/off: Chromium 158.0.8127.88 c9e894d89500a7af (0 broken, 0.0 J) - node d99126a6fc13fd01 (0)
-  FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ
-GATE DMGDETERMINISM: FAIL
-GATE FLEX: PASS
-GATE FLEX: PASS
-GATE FLEX: PASS
-=== CMD 2026-12-09T23:11:39Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=OBSTACLE,PARKED ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh reds-recount-c1ca
-GATE PARKED: PASS
-  FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
-GATE OBSTACLE: FAIL
-
-# parsed table (ID STATUS | first failing line)
 PHONEFX PASS
 PHONETRIP PASS
 WATERDAMP PASS
@@ -45,3 +10,4 @@ BATTERY: PASS
 BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-09T23:11:39Z
 BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-09T23:20:48Z
