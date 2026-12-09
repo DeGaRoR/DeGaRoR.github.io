@@ -6,3 +6,7 @@
     t 3.27 lam 163.831 root Mb 2077.7 Tq -11144.1 cl []
     t 3.52 lam 176.434 root Mb 2242.0 Tq -11996.6 cl []
     t 3.77 lam 189.036 root Mb 2407.6 Tq -12848.3 cl []
+## step 3/3: cd flyDiy && node tools/_deform_fin_diag.js cub   [exit 0]
+    t 2.850 lam 372.866 BROKE 320 VR#81 - TPB#28 cls tail seam fitting mat tubeFabric A 0.000015881794185065838 inCut true how  grp 6
+    t 2.850 lam 372.866 BROKE 321 VR#81 - S6TL#26 cls tail seam fitting mat tubeFabric A 0.000015881794185065838 inCut true how  grp 6
+    t 2.850 lam 372.866 BROKE 322 VR#81 - S6TR#27 cls tail seam fitting mat tubeFabric A 0.000015881794185065838 inCut true how  grp 6

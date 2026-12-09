@@ -68,3 +68,43 @@ floats fin cut FIN limits Mu/T 6846.407916607276 14591.464987299523 cut members 
   t 3.52 lam 176.434 root Mb 2242.0 Tq -11996.6 cl []
   t 3.77 lam 189.036 root Mb 2407.6 Tq -12848.3 cl []
 ##### step 2 exit: 0
+##### step 3/3: cd flyDiy && node tools/_deform_fin_diag.js cub
+cub fin cut FIN limits Mu/T 6683.294175185862 11712.211674909764 cut members 16 part nodes 13
+  cut member 315 VF#80 - TPT#29 cls tail seam fitting mat tubeFabric A 0.000015881794185065838 k 474927.30761345837 tu - L 0.790
+  cut member 316 VF#80 - TPB#28 cls tail seam fitting mat tubeFabric A 0.000015881794185065838 k 474927.30761345837 tu - L 0.861
+  cut member 317 VF#80 - S6TL#26 cls tail seam fitting mat tubeFabric A 0.000015881794185065838 k 474927.30761345837 tu - L 0.443
+  cut member 318 VF#80 - S6TR#27 cls tail seam fitting mat tubeFabric A 0.000015881794185065838 k 474927.30761345837 tu - L 0.443
+  cut member 319 VR#81 - TPT#29 cls tail seam fitting mat tubeFabric A 0.000015881794185065838 k 474927.30761345837 tu - L 0.487
+  cut member 320 VR#81 - TPB#28 cls tail seam fitting mat tubeFabric A 0.000015881794185065838 k 474927.30761345837 tu - L 0.596
+  cut member 321 VR#81 - S6TL#26 cls tail seam fitting mat tubeFabric A 0.000015881794185065838 k 474927.30761345837 tu - L 0.146
+  cut member 322 VR#81 - S6TR#27 cls tail seam fitting mat tubeFabric A 0.000015881794185065838 k 474927.30761345837 tu - L 0.146
+  cut member 323 VX#82 - TPT#29 cls tail seam fitting mat tubeFabric A 0.000015881794185065838 k 474927.30761345837 tu - L 0.644
+  cut member 324 VX#82 - TPB#28 cls tail seam fitting mat tubeFabric A 0.000015881794185065838 k 474927.30761345837 tu - L 0.729
+  cut member 325 VX#82 - S6TL#26 cls tail seam fitting mat tubeFabric A 0.000015881794185065838 k 474927.30761345837 tu - L 0.317
+  cut member 326 VX#82 - S6TR#27 cls tail seam fitting mat tubeFabric A 0.000015881794185065838 k 474927.30761345837 tu - L 0.290
+  cut member 327 VX#83 - TPT#29 cls tail seam fitting mat tubeFabric A 0.000015881794185065838 k 474927.30761345837 tu - L 0.644
+  cut member 328 VX#83 - TPB#28 cls tail seam fitting mat tubeFabric A 0.000015881794185065838 k 474927.30761345837 tu - L 0.729
+  cut member 329 VX#83 - S6TL#26 cls tail seam fitting mat tubeFabric A 0.000015881794185065838 k 474927.30761345837 tu - L 0.290
+  cut member 330 VX#83 - S6TR#27 cls tail seam fitting mat tubeFabric A 0.000015881794185065838 k 474927.30761345837 tu - L 0.317
+  ramp 131.5996 g/s; fin nodes: VF#80 0.40kg, VF#84 0.60kg, VF#88 0.34kg, VR#81 0.32kg, VR#85 0.59kg, VR#89 0.34kg, VX#82 0.31kg, VX#86 0.33kg, VX#90 0.26kg, VX#83 0.31kg, VX#87 0.33kg, VX#91 0.26kg, FIN#79 0.41kg
+  t 0.02 lam 0.000 root Mb 16.1 Tq -0.0 cl []
+  t 0.27 lam 32.900 root Mb 596.1 Tq -918.8 cl []
+  t 0.52 lam 65.800 root Mb 1184.0 Tq -1829.4 cl []
+  t 0.77 lam 98.700 root Mb 1772.0 Tq -2739.9 cl []
+  t 1.02 lam 131.600 root Mb 2360.1 Tq -3650.5 cl []
+  t 1.27 lam 164.500 root Mb 2948.1 Tq -4561.0 cl []
+  t 1.52 lam 197.399 root Mb 3536.1 Tq -5471.5 cl []
+  t 1.77 lam 230.299 root Mb 4124.2 Tq -6381.9 cl []
+  t 2.02 lam 263.199 root Mb 4712.2 Tq -7292.3 cl []
+  t 2.27 lam 296.099 root Mb 5300.2 Tq -8202.6 cl []
+  t 2.52 lam 328.999 root Mb 5888.3 Tq -9112.8 cl []
+  t 2.77 lam 361.899 root Mb 6476.3 Tq -10022.9 cl []
+  t 2.850 lam 372.866 BROKE 315 VF#80 - TPT#29 cls tail seam fitting mat tubeFabric A 0.000015881794185065838 inCut true how root-bend grp 6
+  t 2.850 lam 372.866 BROKE 316 VF#80 - TPB#28 cls tail seam fitting mat tubeFabric A 0.000015881794185065838 inCut true how  grp 6
+  t 2.850 lam 372.866 BROKE 317 VF#80 - S6TL#26 cls tail seam fitting mat tubeFabric A 0.000015881794185065838 inCut true how  grp 6
+  t 2.850 lam 372.866 BROKE 318 VF#80 - S6TR#27 cls tail seam fitting mat tubeFabric A 0.000015881794185065838 inCut true how  grp 6
+  t 2.850 lam 372.866 BROKE 319 VR#81 - TPT#29 cls tail seam fitting mat tubeFabric A 0.000015881794185065838 inCut true how  grp 6
+  t 2.850 lam 372.866 BROKE 320 VR#81 - TPB#28 cls tail seam fitting mat tubeFabric A 0.000015881794185065838 inCut true how  grp 6
+  t 2.850 lam 372.866 BROKE 321 VR#81 - S6TL#26 cls tail seam fitting mat tubeFabric A 0.000015881794185065838 inCut true how  grp 6
+  t 2.850 lam 372.866 BROKE 322 VR#81 - S6TR#27 cls tail seam fitting mat tubeFabric A 0.000015881794185065838 inCut true how  grp 6
+##### step 3 exit: 0

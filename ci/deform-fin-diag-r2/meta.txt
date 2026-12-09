@@ -13,3 +13,7 @@ step 1 exit: 0 14:35:36
 out: claude/ci-results-deform-fin-diag-r2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
 cmd: cd flyDiy && node tools/_deform_fin_diag.js floats
 step 2 exit: 0 14:36:04
+cmd: cd flyDiy && node tools/_deform_fin_diag.js cub
+step 3 exit: 0 14:36:21
+exit: 1
+end: 2026-12-09T14:36:21Z
