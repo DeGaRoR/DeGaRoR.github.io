@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-09T14:23:39Z)
+# WORKER-3 status (2026-12-09T14:32:11Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -73,29 +73,29 @@ Alive. This worker cannot message sessions back: this file and the result branch
 - (13:4xZ) a0-h131c done, pushed. Tip 0cea318d6: 16 of 17 PASS (step 1 all 9; step 2 FLIGHTREC, CLOUD, CLOUDSOFT, UISMOKE, ROOMMERGE, POSEHIDDEN, LINKFLEX), SHEDSHADOW 1 FAIL (retro shed frame cache 95 % of the full pass, limit 40 %; not in the master list). Master 5802d55cc: GFX, LAWN, HWCOV, GFXLOOK, LINKFLEX, CLOUD, UISMOKE all PASS. a0-h137 next.
 - (13:5xZ) a0-h137 done, pushed. Tip 4059b3de4: QSCUT, MUDDEPOSIT, BUILT, COMMITHYGIENE PASS; JOINPARITY 4 FAIL (metal Cessna and twin floatplane node=page mass, metal Cessna engine x, raw-flying tools down to _beta_check + _tutorlock_check). Master 5802d55cc: MUDDEPOSIT PASS, JOINPARITY 4 FAIL (the same 3 plane rows; the raw-flying list is longer there). So the tip clears most of the raw-flying list; the 3 plane rows are on master too. a0-h140n next.
 - (14:2xZ) a0-h140n done, pushed. Tip 02261e835 (built): 18 of 21 PASS; FAIL FRAMECOST (20), PREMRASTER (p99.9 23.1 mm, worst 126.8 mm), ROCKMAP (mt_strip mean plan 1.65 ms > 1.5). Master 5802d55cc: WORLDRENDER, TREES, COVER, PREMISES, DERELICT PASS; FRAMECOST FAIL (14). FRAMECOST tip-only rows = 6, all the cub's boot/garage:restore phase (draws 0->908, gl.calls 0->10053, bufferData 0->262144, uniforms 0->158288, frustumTests 0->896, updateMatrixWorld 684->2659); the other 14 are on master too. PREMRASTER/ROCKMAP were not in the master list. Queue resumes: softgpu-hdri next.
+- (14:3xZ) softgpu-hdri done, pushed (summary.txt + softgpu.json + stand.jpg under ci/softgpu-hdri/): GATE SOFTGPU: PASS, all 10 rows ok (SwiftShader rung, potato, garage boot 12 steps 116.9 s, roll-out reached the stand, 1314 draws, aeroplane visible, no page error). deform-settle-diag-r2 started.
 
 ## Running now
-softgpu-hdri
+deform-settle-diag-r2
 
 ## Queue, in run order
-1. deform-settle-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
-2. deform-fin-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
-3. deform-metal-rows-r2 - 8d036cae719fde4f1cbfbe5cec8f7531494960a8 (8d036cae7), build
-4. piers-a-2 - claude/world-piers/ws190-wip (8e58fa0b9)
-5. ws246-cheap-g3 - claude/ws246-mudfx-cheap (e13b9710a), build
-6. world-look-2 - claude/world-cover-look (0ca5fc7bc), build
-7. tutreg-1 - claude/tutorial-reg (aba4b3a7f)
-8. ws240-stol-r1 - claude/planes-ws240 (f86390fef)
-9. allowables-1 - f5aabf243 (f5aabf243), build
-10. shell-omega-base - f3b86e723 (f3b86e723)
-11. reds-anchors-1 - b7189b615fe22a4072a7adc628d7175fab182557 (b7189b615)
-12. reds-17-instant - ee6716e469ea69793ae7216af076de14ddf6f585 (ee6716e46)
-13. piers-cook - 14c976726840adcdfe9f36adf96f139201b13add (14c976726)
-14. pilot-taxi2-c - claude/pilot-taxi2-pin (3ba6ae022), build
-15. tutreg3-s - c0be5076c44b61c4b32bcf42bd8cf417408e03cf (c0be5076c), build
-16. jp-game-1 - 9146c3db0105a987d83f6da43d757ebe37e12321 (9146c3db0)
-17. pavlod-c - claude/wip/pav-far-lod (eedf761c0), build
-18. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+1. deform-fin-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
+2. deform-metal-rows-r2 - 8d036cae719fde4f1cbfbe5cec8f7531494960a8 (8d036cae7), build
+3. piers-a-2 - claude/world-piers/ws190-wip (8e58fa0b9)
+4. ws246-cheap-g3 - claude/ws246-mudfx-cheap (e13b9710a), build
+5. world-look-2 - claude/world-cover-look (0ca5fc7bc), build
+6. tutreg-1 - claude/tutorial-reg (aba4b3a7f)
+7. ws240-stol-r1 - claude/planes-ws240 (f86390fef)
+8. allowables-1 - f5aabf243 (f5aabf243), build
+9. shell-omega-base - f3b86e723 (f3b86e723)
+10. reds-anchors-1 - b7189b615fe22a4072a7adc628d7175fab182557 (b7189b615)
+11. reds-17-instant - ee6716e469ea69793ae7216af076de14ddf6f585 (ee6716e46)
+12. piers-cook - 14c976726840adcdfe9f36adf96f139201b13add (14c976726)
+13. pilot-taxi2-c - claude/pilot-taxi2-pin (3ba6ae022), build
+14. tutreg3-s - c0be5076c44b61c4b32bcf42bd8cf417408e03cf (c0be5076c), build
+15. jp-game-1 - 9146c3db0105a987d83f6da43d757ebe37e12321 (9146c3db0)
+16. pavlod-c - claude/wip/pav-far-lod (eedf761c0), build
+17. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
@@ -163,6 +163,7 @@ softgpu-hdri
 | a0-h137 | 4059b3de4 | claude/ci-results-a0-h137 |
 | a0-h140n | 02261e835 | claude/ci-results-a0-h140n |
 | reds-recount-267 | 267dcba17 | claude/ci-results-reds-recount-267 |
+| softgpu-hdri | 80e30fe3a | claude/ci-results-softgpu-hdri |
 | a0-h109-hyg | bab27dd1d | claude/ci-results-a0-h109-hyg |
 | archaeo-c-b | 956f062df | claude/ci-results-archaeo-c-b |
 | archaeo-c-m | bab27dd1d | claude/ci-results-archaeo-c-m |
