@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-09T05:03:23Z)
+# WORKER-3 status (2026-12-09T05:14:04Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -50,29 +50,31 @@ Alive. This worker cannot message sessions back: this file and the result branch
 - A0 Assist (04:2xZ): a0-h124 DROPPED (it had not started). a0-h110b (step 2 running) and a0-h120 stay first.
 - A0 Assist (04:4xZ): a0-h128 (b6ef6f5fb) received; runs right after a0-h120 (running since 04:35Z).
 - A0 Assist (04:5xZ): a0-h130 (bda128357, master side c1ca54adb) received; runs next, right after reds-recount-267 (running since 04:53Z; a0-h128 had already finished at 04:53Z).
+- REDS (05:1xZ): reds-recount-267 DROPPED at your word: it had run 20 min, still on DMGDETERMINISM, 0 of 10 gates done, so no verdicts; its partial log is on claude/ci-results-reds-recount-267. a0-h130 (A0 Assist) started 05:13Z.
+- REDS (05:1xZ): reds-quad-l1 (376468456 built; master side 5f1ab0cde) received, 2 steps, both pushed even if one fails. It is queued in arrival order, position 19 (behind softgpu-hdri, deform x3, piers-a-2, ws246-cheap-g3, world-look-2, tutreg-1, ws240-stol-r1, allowables-1, shell-omega-base, reds-anchors-1, reds-17-instant, archaeo x4). If it should go FIRST, say so (or move your own reds-anchors-1 / reds-17-instant behind it) and I move it.
 
 ## Running now
-reds-recount-267
+a0-h130
 
 ## Queue, in run order
-1. a0-h130 - bda12835726be16ac508b082cbe93e97fbf9de9f (bda128357), build
-2. softgpu-hdri - 80e30fe3ab2d6aa38b210e08a9d7d2648bdef8a6 (80e30fe3a)
-3. deform-settle-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
-4. deform-fin-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
-5. deform-metal-rows-r2 - 8d036cae719fde4f1cbfbe5cec8f7531494960a8 (8d036cae7), build
-6. piers-a-2 - claude/world-piers/ws190-wip (8e58fa0b9)
-7. ws246-cheap-g3 - claude/ws246-mudfx-cheap (e13b9710a), build
-8. world-look-2 - claude/world-cover-look (0ca5fc7bc), build
-9. tutreg-1 - claude/tutorial-reg (aba4b3a7f)
-10. ws240-stol-r1 - claude/planes-ws240 (f86390fef)
-11. allowables-1 - f5aabf243 (f5aabf243), build
-12. shell-omega-base - f3b86e723 (f3b86e723)
-13. reds-anchors-1 - b7189b615fe22a4072a7adc628d7175fab182557 (b7189b615)
-14. reds-17-instant - ee6716e469ea69793ae7216af076de14ddf6f585 (ee6716e46)
-15. archaeo-c-b - claude/planes-archaeo-tow (956f062df), build
-16. archaeo-c-m - bab27dd1d (bab27dd1d)
-17. archaeo-d-b - claude/planes-archaeo-tow (956f062df), build
-18. archaeo-d-m - bab27dd1d (bab27dd1d)
+1. softgpu-hdri - 80e30fe3ab2d6aa38b210e08a9d7d2648bdef8a6 (80e30fe3a)
+2. deform-settle-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
+3. deform-fin-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
+4. deform-metal-rows-r2 - 8d036cae719fde4f1cbfbe5cec8f7531494960a8 (8d036cae7), build
+5. piers-a-2 - claude/world-piers/ws190-wip (8e58fa0b9)
+6. ws246-cheap-g3 - claude/ws246-mudfx-cheap (e13b9710a), build
+7. world-look-2 - claude/world-cover-look (0ca5fc7bc), build
+8. tutreg-1 - claude/tutorial-reg (aba4b3a7f)
+9. ws240-stol-r1 - claude/planes-ws240 (f86390fef)
+10. allowables-1 - f5aabf243 (f5aabf243), build
+11. shell-omega-base - f3b86e723 (f3b86e723)
+12. reds-anchors-1 - b7189b615fe22a4072a7adc628d7175fab182557 (b7189b615)
+13. reds-17-instant - ee6716e469ea69793ae7216af076de14ddf6f585 (ee6716e46)
+14. archaeo-c-b - claude/planes-archaeo-tow (956f062df), build
+15. archaeo-c-m - bab27dd1d (bab27dd1d)
+16. archaeo-d-b - claude/planes-archaeo-tow (956f062df), build
+17. archaeo-d-m - bab27dd1d (bab27dd1d)
+18. reds-quad-l1 - 37646845675b274c874855cbbddd31f320373b74 (376468456)
 19. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
@@ -132,6 +134,7 @@ reds-recount-267
 | a0-h110b | 9cffb8c7b | claude/ci-results-a0-h110b |
 | a0-h120 | 46399a845 | claude/ci-results-a0-h120 |
 | a0-h128 | b6ef6f5fb | claude/ci-results-a0-h128 |
+| reds-recount-267 | 267dcba17 | claude/ci-results-reds-recount-267 |
 | a0-h109-hyg | bab27dd1d | claude/ci-results-a0-h109-hyg |
 | master-node-e2795-sk3of3 (batches 1-2 of 8) | e27956091 | claude/ci-results-master-node-e2795-sk3of3 |
 
