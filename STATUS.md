@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-09T03:57:39Z)
+# WORKER-3 status (2026-12-09T04:28:02Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -10,26 +10,25 @@ none
 ## Queue, in run order
 1. a0-h110b - 9cffb8c7bf38d620697b6c738304b32557815857 (9cffb8c7b), build
 2. a0-h120 - 46399a845ca6cc73a9f700e1cf7428baa31dc8d7 (46399a845)
-3. a0-h124 - 75166a81a8b417594890cbcaa29f9748f5477539 (75166a81a)
-4. reds-recount-267 - 267dcba171b37f9de91fc494c0cc403d34925a06 (267dcba17)
-5. softgpu-hdri - 80e30fe3ab2d6aa38b210e08a9d7d2648bdef8a6 (80e30fe3a)
-6. deform-settle-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
-7. deform-fin-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
-8. deform-metal-rows-r2 - 8d036cae719fde4f1cbfbe5cec8f7531494960a8 (8d036cae7), build
-9. piers-a-2 - claude/world-piers/ws190-wip (8e58fa0b9)
-10. ws246-cheap-g3 - claude/ws246-mudfx-cheap (e13b9710a), build
-11. world-look-2 - claude/world-cover-look (0ca5fc7bc), build
-12. tutreg-1 - claude/tutorial-reg (aba4b3a7f)
-13. ws240-stol-r1 - claude/planes-ws240 (f86390fef)
-14. allowables-1 - f5aabf243 (f5aabf243), build
-15. shell-omega-base - f3b86e723 (f3b86e723)
-16. reds-anchors-1 - b7189b615fe22a4072a7adc628d7175fab182557 (b7189b615)
-17. reds-17-instant - ee6716e469ea69793ae7216af076de14ddf6f585 (ee6716e46)
-18. archaeo-c-b - claude/planes-archaeo-tow (956f062df), build
-19. archaeo-c-m - bab27dd1d (bab27dd1d)
-20. archaeo-d-b - claude/planes-archaeo-tow (956f062df), build
-21. archaeo-d-m - bab27dd1d (bab27dd1d)
-22. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+3. reds-recount-267 - 267dcba171b37f9de91fc494c0cc403d34925a06 (267dcba17)
+4. softgpu-hdri - 80e30fe3ab2d6aa38b210e08a9d7d2648bdef8a6 (80e30fe3a)
+5. deform-settle-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
+6. deform-fin-diag-r2 - claude/deform-settle-diag (0dcc793fd), build
+7. deform-metal-rows-r2 - 8d036cae719fde4f1cbfbe5cec8f7531494960a8 (8d036cae7), build
+8. piers-a-2 - claude/world-piers/ws190-wip (8e58fa0b9)
+9. ws246-cheap-g3 - claude/ws246-mudfx-cheap (e13b9710a), build
+10. world-look-2 - claude/world-cover-look (0ca5fc7bc), build
+11. tutreg-1 - claude/tutorial-reg (aba4b3a7f)
+12. ws240-stol-r1 - claude/planes-ws240 (f86390fef)
+13. allowables-1 - f5aabf243 (f5aabf243), build
+14. shell-omega-base - f3b86e723 (f3b86e723)
+15. reds-anchors-1 - b7189b615fe22a4072a7adc628d7175fab182557 (b7189b615)
+16. reds-17-instant - ee6716e469ea69793ae7216af076de14ddf6f585 (ee6716e46)
+17. archaeo-c-b - claude/planes-archaeo-tow (956f062df), build
+18. archaeo-c-m - bab27dd1d (bab27dd1d)
+19. archaeo-d-b - claude/planes-archaeo-tow (956f062df), build
+20. archaeo-d-m - bab27dd1d (bab27dd1d)
+21. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
