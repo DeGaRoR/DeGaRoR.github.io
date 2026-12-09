@@ -1034,3 +1034,92 @@ wall            1987.5 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 ===== EXIT 1 2026-12-09T07:36:47Z
+===== CMD 6/10 2026-12-09T07:36:49Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=SKIS,SKISFLY,SKISARDENT,SKISEL
+[run_gates] 0/4 jobs done · running SKISARDENT 30 s, SKISFLY 30 s
+[run_gates] 0/4 jobs done · running SKISARDENT 60 s, SKISFLY 60 s
+[run_gates] 0/4 jobs done · running SKISARDENT 90 s, SKISFLY 90 s
+[run_gates] 0/4 jobs done · running SKISARDENT 120 s, SKISFLY 120 s
+[run_gates] 0/4 jobs done · running SKISARDENT 150 s, SKISFLY 150 s
+[run_gates] 0/4 jobs done · running SKISARDENT 180 s, SKISFLY 180 s
+[run_gates] 0/4 jobs done · running SKISARDENT 210 s, SKISFLY 210 s
+[run_gates] 0/4 jobs done · running SKISARDENT 240 s, SKISFLY 240 s
+[run_gates] 0/4 jobs done · running SKISARDENT 270 s, SKISFLY 270 s
+[run_gates] 0/4 jobs done · running SKISARDENT 300 s, SKISFLY 300 s
+[run_gates] 0/4 jobs done · running SKISARDENT 330 s, SKISFLY 330 s
+[run_gates] 0/4 jobs done · running SKISARDENT 360 s, SKISFLY 360 s
+[run_gates] 0/4 jobs done · running SKISARDENT 390 s, SKISFLY 390 s
+[run_gates] 0/4 jobs done · running SKISARDENT 420 s, SKISFLY 420 s
+[run_gates] 0/4 jobs done · running SKISARDENT 450 s, SKISFLY 450 s
+[run_gates] 0/4 jobs done · running SKISARDENT 480 s, SKISFLY 480 s
+[run_gates] 1/4 jobs done · running SKISARDENT 510 s, SKIS 3 s
+[run_gates] 1/4 jobs done · running SKISARDENT 540 s, SKIS 33 s
+[run_gates] 1/4 jobs done · running SKISARDENT 571 s, SKIS 63 s
+[run_gates] 1/4 jobs done · running SKISARDENT 601 s, SKIS 93 s
+[run_gates] 1/4 jobs done · running SKISARDENT 631 s, SKIS 123 s
+=== SKIS ===
+  ok   the plume's data (SNOW-MUD owns the plume): def.refs.skis [[92,0.56,2.06,true,"plain"],[93,0.56,2.06,true,"plain"],[94,0.21,0.62,false,"plain"]] in out.skiSink's order; no key without skis
+  ok   the sole slides on GROUND_SKI_MU (the snow rows are GROUND_SOFT's own); no ski row on the mud (no ski belongs there: its selector stays up)
+GATE SKIS: PASS
+=== SKISFLY ===
+  touchdown 1.28 m/s, deepest ski 0.0 cm, brake asked 0.30, crashed false
+  ok   the PC-6: a circuit on its wheels with the skis up
+GATE SKISFLY: PASS
+[run_gates] 2/4 jobs done · running SKISARDENT 661 s
+[run_gates] 2/4 jobs done · running SKISARDENT 691 s
+[run_gates] 2/4 jobs done · running SKISARDENT 721 s
+[run_gates] 2/4 jobs done · running SKISARDENT 751 s
+[run_gates] 2/4 jobs done · running SKISARDENT 781 s
+[run_gates] 2/4 jobs done · running SKISARDENT 811 s
+[run_gates] 2/4 jobs done · running SKISARDENT 841 s
+[run_gates] 2/4 jobs done · running SKISARDENT 871 s
+[run_gates] 2/4 jobs done · running SKISARDENT 901 s
+[run_gates] 2/4 jobs done · running SKISARDENT 931 s
+[run_gates] 2/4 jobs done · running SKISARDENT 961 s
+[run_gates] 2/4 jobs done · running SKISARDENT 991 s
+[run_gates] 2/4 jobs done · running SKISARDENT 1021 s
+[run_gates] 2/4 jobs done · running SKISARDENT 1051 s
+[run_gates] 2/4 jobs done · running SKISARDENT 1081 s
+=== SKISARDENT ===
+the stand faces the take-off within 0.0 deg: the take-offs FROM THE STAND (taxi, the turn onto the strip, the roll)
+GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
+  {"case":"skis_powder","leg":"land","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"STOPPED","t":1036.8,"maxSkiSinkCm":19.3,"maxSoftZcm":19.3,"skiPos":[1,1],"landing":{"run":89,"sink":-1.36,"V":22,"offCentre":0,"pastAim":15,"k":1,"three":true,"onStrip":true,"tdIn":27,"stopLeft":93},"stopLeft":35,"wallS":1073}
+  {"case":"skis_powder","leg":"to","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":{"t":70.65,"ph":"TAXI","V":0.54,"tail":{"s":68.6,"off":-4.1,"clr":0.11,"ground":1038.7},"cg":{"s":74.1,"off":-7.3},"reason":null},"damage":{"yields":41,"breaks":0,"over":false,"reason":null},"phase":"TAXI","t":150,"maxSkiSinkCm":21.1,"maxSoftZcm":21.1,"skiPos":[],"roll":null,"vLiftoff":null,"tRoll":null,"holdSlide":null,"to15m":null,"stripLeftAtLiftoff":null,"wallS":422}
+  {"case":"skis_packed","leg":"land","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":{"t":1036.93,"ph":"ROLLOUT","V":6.83,"tail":{"s":195.8,"off":3.1,"clr":0.44,"ground":1053.6},"cg":{"s":202.3,"off":4},"reason":null},"damage":{"yields":5009,"breaks":11,"over":true,"reason":"broke up: the fuselage parted (TPB off the core)"},"phase":"ROLLOUT","t":1040.8,"maxSkiSinkCm":0.9,"maxSoftZcm":0.9,"skiPos":[1],"landing":null,"stopLeft":null,"wallS":1059}
+  {"case":"skis_packed","leg":"to","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"TAXI","t":150,"maxSkiSinkCm":0.8,"maxSoftZcm":0.8,"skiPos":[],"roll":null,"vLiftoff":null,"tRoll":null,"holdSlide":null,"to15m":null,"stripLeftAtLiftoff":null,"wallS":438}
+  ok   POWDER, LANDING uphill: the skis down at the touchdown (1,1), 27 m in at 22 m/s, run 89 m, stopped with 35 m left, no damage
+  ok   ...the skis in powder: a 19.3 cm rut (the fresh top's decimetres, not the layer's bottom)
+  FAIL POWDER, TAKE-OFF downhill: off in null m (null m of the strip left), 15 m over the lift-off point at null m, no damage
+  FAIL PACKED, TAKE-OFF: off in null m (null m left), no damage
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 5009 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+GATE SKISARDENT: FAIL (3)
+(exit code 1)
+[run_gates] 3/4 jobs done · running SKISEL 8 s
+[run_gates] 3/4 jobs done · running SKISEL 38 s
+[run_gates] 3/4 jobs done · running SKISEL 68 s
+[run_gates] 3/4 jobs done · running SKISEL 99 s
+[run_gates] 3/4 jobs done · running SKISEL 129 s
+[run_gates] 3/4 jobs done · running SKISEL 159 s
+[run_gates] 3/4 jobs done · running SKISEL 189 s
+[run_gates] 3/4 jobs done · running SKISEL 219 s
+[run_gates] 3/4 jobs done · running SKISEL 249 s
+[run_gates] 3/4 jobs done · running SKISEL 279 s
+[run_gates] 3/4 jobs done · running SKISEL 309 s
+[run_gates] 3/4 jobs done · running SKISEL 339 s
+[run_gates] 3/4 jobs done · running SKISEL 369 s
+[run_gates] 3/4 jobs done · running SKISEL 399 s
+[run_gates] 3/4 jobs done · running SKISEL 429 s
+[run_gates] 3/4 jobs done · running SKISEL 459 s
+[run_gates] 3/4 jobs done · running SKISEL 489 s
+=== SKISEL ===
+GATE SKISEL: PASS
+
+──────── summary ────────
+SKIS      PASS   127.5 s
+SKISFLY   PASS   507.3 s
+SKISARDENT FAIL  1102.5 s
+SKISEL    PASS   514.4 s
+total           2251.7 s
+wall            1616.9 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-09T08:03:46Z

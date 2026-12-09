@@ -43,6 +43,15 @@ ROUTE FAIL  FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 1
     FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
     FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.6 /min over 344 s
     GATE ROUTE: FAIL
+SKIS PASS
+SKISARDENT FAIL  FAIL POWDER, TAKE-OFF downhill: off in null m (null m of the strip left), 15 m over the lift-off point at null m, no damage
+    GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
+    FAIL POWDER, TAKE-OFF downhill: off in null m (null m of the strip left), 15 m over the lift-off point at null m, no damage
+    FAIL PACKED, TAKE-OFF: off in null m (null m left), no damage
+    FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 5009 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+    GATE SKISARDENT: FAIL (3)
+SKISEL PASS
+SKISFLY PASS
 SLOPE PASS
 STABILATOR PASS
 TESTFIELD PASS
