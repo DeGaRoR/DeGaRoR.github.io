@@ -3,9 +3,18 @@
 GATE COVERIDLE: PASS
 GATE TREES: PASS
 GATE GFX: PASS
+=== CMD 2026-12-09T20:42:08Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PROGRAMS,COVER,FADES ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh a0-h126n
+GATE PROGRAMS: PASS
+GATE COVER: PASS
+GATE FADES: PASS
 
 # parsed table (ID STATUS | first failing line)
 COVERIDLE PASS
 TREES PASS
 GFX PASS
+PROGRAMS PASS
+COVER PASS
+FADES PASS
+BATTERY: PASS
+=== CMD exit=0 2026-12-09T20:42:08Z
 BATTERY: PASS

@@ -21,3 +21,30 @@ total             10.4 s
 wall               9.9 s  (jobs 2)
 
 BATTERY: PASS
+remote: 
+remote: Create a pull request for 'claude/ci-results-a0-h126n' on GitHub by visiting:        
+remote:      https://github.com/DeGaRoR/DeGaRoR.github.io/pull/new/claude/ci-results-a0-h126n        
+remote: 
+=== CMD exit=0 2026-12-09T20:42:08Z
+=== CMD 2026-12-09T20:42:08Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PROGRAMS,COVER,FADES ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh a0-h126n
+=== PROGRAMS ===
+  ok   10 aa_resolve.js marks its six passes
+  ok   8 the standard boots' census: none pinned - NOT PINNED YET: garage-cold, world-noon, world-night (a boot on the box, then program_report.js --pin)
+GATE PROGRAMS: PASS
+=== COVER ===
+  ok   18d new fallen wood: every piece in the forest, ~0.1 of them (and smaller) 45 m out in the open, the classic back exactly  (forest 780 -> 780, open 530 -> 52 (x0.10), size 1.02 -> 0.62)
+  ok   18d new fallen wood is inert without the forest edge field (the same sticks)  (4224 / 4224)
+GATE COVER: PASS
+=== FADES ===
+  ok   5 the stream raises what it builds (inline and from the house worker)
+  ok   5 the prewarm (under the roll-out screen) does not (either way)
+GATE FADES: PASS
+
+──────── summary ────────
+PROGRAMS  PASS     4.4 s
+COVER     PASS    22.5 s
+FADES     PASS     0.5 s
+total             27.4 s
+wall              22.5 s  (jobs 2)
+
+BATTERY: PASS
