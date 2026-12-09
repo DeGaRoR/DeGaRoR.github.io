@@ -100,3 +100,90 @@ wall             334.7 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 ===== EXIT 1 2026-12-09T02:19:17Z
+===== CMD 2/5 2026-12-09T02:19:19Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PREMISES,BLDLIGHT,MAPBAKE,OBSTACLE
+=== MAPBAKE ===
+  ok   red: the tram's top station 2 px off
+(27.5 s)
+GATE MAPBAKE: PASS
+[run_gates] 1/4 jobs done · running PREMISES 30 s, BLDLIGHT 2 s
+[run_gates] 2/4 jobs done · running PREMISES 60 s, OBSTACLE 27 s
+=== PREMISES ===
+     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): marine/wharf deck, small @-1452,-8371
+  584 checks on 6 fixture(s), the flight world loaded
+GATE PREMISES: PASS
+=== BLDLIGHT ===
+  2: HOME 0 % snow
+130 checks
+GATE BLDLIGHT: PASS
+=== OBSTACLE ===
+1. the shape
+  ok   a 4.5 x 1.8 x 1.5 box at 0.5 m is 4 x 10 occupied cells, top 1.5 (40, 1.5)
+  ok   a point near the roof goes UP 0.25
+  ok   a point deep in a grounded box goes UP, never into the ground (1.05)
+  ok   a point by the side wall goes SIDEWAYS, outward, in the world frame (0.76,0.00,-0.24)
+  ok   a point by the nose goes out through the nose
+  ok   outside, above and below are free
+  ok   under a deck on posts the air is free
+  ok   just under its underside a point goes DOWN (-0.10)
+  ok   WS-193: a point near the roof that came from above goes UP 0.25
+  ok   WS-193: ...and so does one riding the roof (the solver's +Infinity) 0.25
+  ok   WS-193: the same height come in through the side wall goes SIDEWAYS, outward, never up (0.76,0.00,-0.24)
+  ok   WS-193: deep in a grounded box, come from above, goes UP, never into the ground (1.05)
+  ok   WS-193: deep in a grounded box, come in through the side, goes SIDEWAYS, never into the ground (1.24,0.00,-0.38)
+  ok   WS-193: just under a deck's underside, come from below, goes DOWN (-0.10)
+  ok   WS-193: ...come in through its edge, goes SIDEWAYS, out over the edge (1.30,0.00,0.00)
+2. the registry
+  ok   two added, maxTop the taller
+  ok   near() answers by bin
+  ok   move re-bins and turns
+  ok   remove drops the bins and re-reads maxTop
+  ok   a thing astride a bin edge is in both bins
+3. the discrepancy against the baked meshes
+  ok   101 baked props rasterised from their own geometry
+  ok   every vertex of every mesh lies inside its shape (worst miss 0.0000 m)
+  ok   no shape reaches more than a cell (0.5 m) outside its mesh's box (worst 0.000 m) - the 1 m rule holds by construction
+  ok   no prop off the rule
+4. the solver stops at a wall
+  ok   both runs finite and rolling (8.8 m/s at the most)
+  ok   with no wall the aeroplane rolls through the place (86.2 m)
+  ok   against the wall the solver reports nodes in contact (2 at the most)
+  ok   the nose never passes the far face of the wall (70.2 m of 78)
+  ok   the CG stays this side of the wall (62.5 m of 70)
+  FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+5. the world
+  ok   the analytic world registers its 132 settlement buildings (132)
+  ok   a settlement building answers near() at its own place
+6. WS-193: a seaplane at a float pier
+  ok   a node come in through the float's flank (y -0.3 .. +0.35 about the water) goes out SIDEWAYS through the flank, never up (worst vertical 0.00 m, worst cosine to the flank's normal 1.00)
+  ok   a node riding the float's deck stays on it (UP 0.17 m)
+  FAIL the trestle walk's pile (its column 0.1 m from the fixture's point) pushes a node 5 cm inside it SIDEWAYS, with and without the way in (0.08,-0.01,0.05)
+[stderr]
+/workspace/wt/flyDiy/tools/_obstacle_check.js:246
+      const k = j * S.nx + i; return S.hi[k] >= S.lo[k] ? rec.y0 + S.hi[k] : null; };
+                                         ^
+
+TypeError: Cannot read properties of undefined (reading 'NaN')
+    at top (/workspace/wt/flyDiy/tools/_obstacle_check.js:246:42)
+    at drift (/workspace/wt/flyDiy/tools/_obstacle_check.js:253:40)
+    at Object.<anonymous> (/workspace/wt/flyDiy/tools/_obstacle_check.js:261:15)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
+(exit code 1)
+
+──────── summary ────────
+MAPBAKE   PASS    27.6 s
+PREMISES  PASS    61.4 s
+BLDLIGHT  PASS     5.2 s
+OBSTACLE  FAIL    40.1 s
+total            134.3 s
+wall              72.8 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-09T02:20:32Z
