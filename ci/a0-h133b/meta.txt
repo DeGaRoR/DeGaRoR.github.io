@@ -1,0 +1,11 @@
+job: a0-h133b
+ref: f5dc4f720fe1fcf32a6a4f2184dc990820c9a77d
+sha: f5dc4f720fe1fcf32a6a4f2184dc990820c9a77d
+start: 2026-12-09T18:30:01Z
+nproc: 4
+node: v22.23.5
+build: 0 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  set -o pipefail; cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=PHONETAP,UISMOKE-PHONE,UISMOKE-PHONEFLY,PHONEFX,GARAGETAPS,BUGPILL,CARDDRAG 2>&1 | tee /workspace/wt/ci/a0-h133b/branch-phone.log
+  set -o pipefail; cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DESTTO,ALTIPORT,UNIFY,DMGTYRE,SKISARDENT,TAILWHEEL,LINEUP,TAXICLEAR 2>&1 | tee /workspace/wt/ci/a0-h133b/branch-flight.log
+  set -o pipefail; git fetch origin master && git worktree add --detach ../wt-m133 5802d55cc067691ab543b9521081d228eaad715d && cd ../wt-m133/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DESTTO,ALTIPORT,UNIFY,DMGTYRE,SKISARDENT,TAILWHEEL,LINEUP,TAXICLEAR,PHONETAP 2>&1 | tee /workspace/wt/ci/a0-h133b/master-5802d55cc.log
