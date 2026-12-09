@@ -37,3 +37,46 @@ total            505.7 s
 wall             425.9 s  (jobs 2)
 
 BATTERY: PASS
+remote: 
+remote: Create a pull request for 'claude/ci-results-a0-h127' on GitHub by visiting:        
+remote:      https://github.com/DeGaRoR/DeGaRoR.github.io/pull/new/claude/ci-results-a0-h127        
+remote: 
+=== CMD exit=0 2026-12-09T20:54:46Z
+=== CMD 2026-12-09T20:54:46Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PREMRASTER,GAMEPREM,WORLDRENDER ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh a0-h127
+=== WORLDRENDER ===
+S4 60 m/s for 4 km: nearest unready chunk 3355 m (dense band 2500 m), near parts' worst wait 9 frames / 59 ms, parts 60, urgent false
+
+GATE WORLDRENDER: PASS
+[run_gates] 2/3 jobs done · running PREMRASTER 30 s
+[run_gates] 2/3 jobs done · running PREMRASTER 60 s
+[run_gates] 2/3 jobs done · running PREMRASTER 90 s
+[run_gates] 2/3 jobs done · running PREMRASTER 120 s
+[run_gates] 2/3 jobs done · running PREMRASTER 150 s
+[run_gates] 2/3 jobs done · running PREMRASTER 180 s
+[run_gates] 2/3 jobs done · running PREMRASTER 210 s
+=== PREMRASTER ===
+PASS the raster is on when asked for (groundRaster)
+PASS and off by default (the analytic ground, the same bits)
+FAIL the raster against the analytic ground, 171441 points: p50 0.000 mm, p99 2.92 mm, p99.9 23.1 mm, worst 126.8 mm (micro w6:micro)
+PASS the stand's pad reads its level (30.600 m): 0.0e+0 m at 400 points round it
+  the raster: 15894 tiles baked (0.25 m 3949, 1 m 7386, 0.5 m 1489, 0.2222222222222222 m 2608, 0.8888888888888888 m 410, 0.4444444444444444 m 52), 62159 tiles the ground itself, 50.3 MB, 13602 evicted, 1.78 ms a tile
+PASS the ceiling bounds the raster's ground: 244 rectangles, 427306 points, 0 above it
+PASS a composition takes its own cap (rasterCap 2097152 B)
+PASS the 2 MB cache answers as the 48 MB one, bit for bit: 60192 reads, 0 differ (22259 evicted, 2.07 MB held)
+PASS the cache is an LRU: the stand's tile, read between every two of a sweep's reads (6389 evictions), is made 1 time(s) - the sweep alone makes 6493 tiles, with the stand's reads 6494
+PASS the surface and exclude indexes answer as the scans on 1336025 points (0 surface, 0 exclude differ)
+  surfaceAt 147 -> 31 ms, excludeAt 376 -> 20 ms (90 k points, 4 m round the stand)
+GATE PREMRASTER: FAIL
+(exit code 1)
+=== GAMEPREM ===
+686 checks
+GATE GAMEPREM: PASS
+
+──────── summary ────────
+WORLDRENDER PASS     8.3 s
+PREMRASTER FAIL   223.9 s
+GAMEPREM  PASS    14.5 s
+total            246.7 s
+wall             223.9 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
