@@ -138,3 +138,39 @@
 [run_gates] 7/16 jobs done · running DMGINST 194 s, LOAD 88 s
 [run_gates] 7/16 jobs done · running DMGINST 224 s, LOAD 118 s
 [run_gates] 7/16 jobs done · running DMGINST 254 s, LOAD 148 s
+[run_gates] 7/16 jobs done · running DMGINST 284 s, LOAD 178 s
+[run_gates] 8/16 jobs done · running LOAD 208 s, DESIGNCHECK 25 s
+[run_gates] 8/16 jobs done · running LOAD 238 s, DESIGNCHECK 55 s
+[run_gates] 8/16 jobs done · running LOAD 268 s, DESIGNCHECK 85 s
+[run_gates] 8/16 jobs done · running LOAD 298 s, DESIGNCHECK 115 s
+[run_gates] 8/16 jobs done · running LOAD 328 s, DESIGNCHECK 145 s
+[run_gates] 8/16 jobs done · running LOAD 358 s, DESIGNCHECK 175 s
+[run_gates] 8/16 jobs done · running LOAD 388 s, DESIGNCHECK 205 s
+[run_gates] 8/16 jobs done · running LOAD 419 s, DESIGNCHECK 235 s
+[run_gates] 8/16 jobs done · running LOAD 449 s, DESIGNCHECK 265 s
+[run_gates] 8/16 jobs done · running LOAD 479 s, DESIGNCHECK 295 s
+[run_gates] 8/16 jobs done · running LOAD 509 s, DESIGNCHECK 325 s
+[run_gates] 9/16 jobs done · running LOAD 539 s, WEIGHT 28 s
+=== BOOMBOX ===
+  ok   SELF-TEST the sources are byte-identical after 44 mutations
+  ok   SELF-TEST 44 / 44 mutations caught
+GATE BOOMBOX: PASS
+=== ULTRALIGHT ===
+  ok   G the kit billed ultralight: +2.04 kg on the gear's row (GEN_RULES.ulGear.retractKg 2)
+  ok   G it flies as a retract: params.retract with the tail wheel fixed (fixedTw true), the sim's gear present
+GATE ULTRALIGHT: PASS
+=== WEIGHT ===
+  ok     mw5: every gauge inside GEN_GAUGE's clamp
+  ok     mw5: the design gross carries a load over the empty weight
+GATE WEIGHT: PASS
+=== TREECRASH ===
+
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+[run_gates] 13/16 jobs done · running JOINPARITY 21 s
+[run_gates] 13/16 jobs done · running JOINPARITY 51 s
+[run_gates] 13/16 jobs done · running JOINPARITY 81 s
+[run_gates] 14/16 jobs done · running REALBAND 2 s
+[run_gates] 14/16 jobs done · running REALBAND 32 s
+[run_gates] 14/16 jobs done · running REALBAND 62 s
+[run_gates] 14/16 jobs done · running REALBAND 92 s
