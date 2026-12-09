@@ -100,3 +100,7 @@ GATE SHEDSHADOW: 1 FAIL
   PASS 5 the exterior build carries no room merge (render_world merges it its own way)
   PASS 5 opts.merge false: the room built unmerged  [null]
 GATE ROOMMERGE: PASS
+=== POSEHIDDEN ===
+  PASS   no new page errors  [0 vs 0]
+  PASS NEGATIVE CONTROL: without the catch-up pose the shown skin diverges and the comparison catches it  [max position diff 8.39e-2 m, normal 1.45e-1]
+GATE POSEHIDDEN: PASS
