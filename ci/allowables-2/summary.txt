@@ -1,6 +1,13 @@
+BOOMBOX PASS
+CERTGATES PASS
 DESIGNCHECK FAIL  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
     FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
     GATE DESIGNCHECK: FAIL
 FLEX PASS
 LOAD PASS
+REALBAND FAIL  FAIL dc3r moved, the core changed (3fce445188586285 -> 2e0768f1674919dc): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+    FAIL dc3r moved, the core changed (3fce445188586285 -> 2e0768f1674919dc): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+    FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+    GATE REALBAND: FAIL
+ULTRALIGHT PASS
 WEIGHT PASS
