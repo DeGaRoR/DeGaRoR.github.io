@@ -2,3 +2,6 @@
    M sw.js
    M tools/flight_core.js
    M version.json
+## step 2/2: bash /tmp/claude-0/s/289104190658/scratchpad/piers_cook_b_q.sh   [exit 0]
+  85:piers-a-6|50ffca2a0a75058115fac697b49711552cc7e155|50ffca
+  piers-a-6 queued on 50ffca2a0a75058115fac697b49711552cc7e155 (next)

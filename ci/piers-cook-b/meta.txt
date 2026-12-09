@@ -9,3 +9,7 @@ cmd: bash /tmp/claude-0/s/289104190658/scratchpad/steps.sh piers-cook-b /tmp/cla
 cmd: cd flyDiy && node tools/build.js && node tools/premises_cook.js --island jolene && git add -A media/world/jolene/premises src/core/premises_packs.json && git commit -q -F /tmp/claude-0/s/289104190658/scratchpad/piers_cook_msg.txt && git rev-parse HEAD > /tmp/claude-0/s/289104190658/scratchpad/ci/piers-cook-b/cook.sha && git update-ref refs/heads/claude/ci-results-piers-cook-b HEAD && git log --stat --format='%H %s' -1 HEAD | tail -5 && git status --short | head
 step 1 exit: 0 20:29:38
 out: claude/ci-results-piers-cook-b (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/piers_cook_b_q.sh
+step 2 exit: 0 20:29:41
+exit: 1
+end: 2026-12-09T20:29:41Z
