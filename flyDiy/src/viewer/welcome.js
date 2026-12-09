@@ -77,7 +77,15 @@
   // llvmpipe / softpipe: Mesa's; Microsoft's Basic Render Driver). The game's 'software' rung keys on this answer
   // (gfx_settings.js SOFT); on any other name it is false and nothing of the rung exists
   const isSoftware = raw => /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(String(raw || ''));
+  // LADDER-1 (the user 9 Dec ~02:00, via A0: "Ok with the default suggestions" on PERF-LEAD's ladder page): A LAPTOP PART ONE
+  // RUNG LOWER than its desktop name - NVIDIA calls it "... Laptop GPU" (an RTX 4070 Laptop is power-limited, well below a
+  // desktop 3080: current, not gamer). The integrated rung is the floor; a software renderer is left as the table says
   const gpuClass = raw => {
+    const t = gpuTable(raw);
+    if (!isSoftware(raw) && /\bLaptop GPU\b/i.test(cleanGpu(raw)) && rank(t.cls) > 0) return { cls: ORDER[rank(t.cls) - 1], why: t.why + ', a laptop part: one rung lower', table: t.cls };
+    return t;
+  };
+  const gpuTable = raw => {
     const s = cleanGpu(raw);
     let m;
     if (!s) return { cls: 'current', why: 'the card did not say its name' };
@@ -116,9 +124,16 @@
   // ---- THE MEMORY CLASS: the cap the device's memory puts on the preset ------------------------------------------
   // env { mobile, mem } -> { cls, why }. deviceMemory is rounded and capped at 8 by the browsers; absent (Firefox,
   // Safari) it says nothing, and a desktop is not capped on nothing
+  // LADDER-1 (A0 9 Dec, the 1060 bench): THE CARD'S OWN MEMORY where its name says it ("GeForce GTX 1060 3GB") - the browser
+  // gives no VRAM figure. Housekeeping's census: retro's textures ~2.1 GB at most, laptop / potato ~1.1 GB, so 2 GB or less caps
+  // at potato and 3 GB at retro; 4 GB or more, or a name without it, caps nothing. env.gpu is the raw name (decide's env)
+  const vramGB = raw => { const m = /\b(\d{1,2})\s?GB\b/i.exec(cleanGpu(raw)); return m ? +m[1] : 0; };
   const memClass = env => {
     if (env.mobile) return { cls: 'potato', why: 'a phone or tablet: a few hundred MB a tab' };
     if (env.mem > 0 && env.mem <= 4) return { cls: 'potato', why: env.mem + ' GB of memory or less' };
+    const v = vramGB(env.gpu);
+    if (v > 0 && v <= 2) return { cls: 'potato', why: 'the card has ' + v + ' GB of its own memory' };
+    if (v === 3) return { cls: 'retro', why: 'the card has 3 GB of its own memory' };
     return { cls: 'gamer', why: env.mem > 0 ? (env.mem >= 8 ? '8 GB of memory or more' : env.mem + ' GB of memory') : 'the browser does not say its memory' };
   };
 

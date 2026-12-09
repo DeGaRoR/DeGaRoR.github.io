@@ -93,12 +93,12 @@ console.log('GATE GFX');
   ok(Object.keys(G.PRESETS).join(',') === 'laptop,potato,retro,current,gamer,ultra' && G.DEFAULT === 'gamer',
      'six tiers, laptop .. ultra, gamer the default (' + Object.keys(G.PRESETS).join(',') + ')');
   const OLD_MEDIUM = { ground: 'far1', terrain: 1, scale: 1, drawDist: 'vis', aa: 'msaa', density: 128, bands: 'near', shadows: 'full', canopy: 'on', rails: 'on', poles: 'on', lighting: 'sunset', tone: 'cineon', exposure: 1, colour: 'managed', glare: 'on', sway: 'on', mist: 'land', clouds: 'half', bloom: 'off', look: 'off', lens: 'off', rays: 'off', ao: 'off', eye: 'off', compositing: 'linear', water: 'simple', mirror: 'off' };
-  OLD_MEDIUM.aa = 'full'; // USER 4 Dec: the new base of the ladder
+  OLD_MEDIUM.aa = 'msaa'; // USER 4 Dec: the new base of the ladder; LADDER-1 (the user 9 Dec): gamer back to smooth (8x, no supersample)
   OLD_MEDIUM.mirror = 'auto';   // G2830 (WATER-STEADY, the user 13 Oct: AUTO the default on gamer and ultra - master's behaviour)
   OLD_MEDIUM.cover = 'full'; OLD_MEDIUM.scenery = 'full';   // G570's rows: gamer keeps the whole of both
   OLD_MEDIUM.bloom = 'soft';   // the default look (2026-09-23): the soft bloom from 'current' up
   OLD_MEDIUM.bands = 'mid';   // G1113 'minimum', G1114.2 'mid': gamer's trees whole to 50 m, the light rung to 120 m (TREES-NEAR, the user's call)
-  ok(G.OPTIONS.every(o => G.PRESETS.gamer[o.k] === OLD_MEDIUM[o.k]), 'USER 4 Dec: gamer retains its full option pin and uses smoothest AA');
+  ok(G.OPTIONS.every(o => G.PRESETS.gamer[o.k] === OLD_MEDIUM[o.k]), 'USER 4 Dec + LADDER-1: gamer retains its full option pin and uses smooth AA');
   const w2 = boot({ 'flydiy.gfx': JSON.stringify(Object.assign({ preset: 'medium' }, OLD_MEDIUM)) });
   ok(w2.GFX.get().preset === 'gamer', 'a choice saved as medium reads as gamer');
   ok(Object.keys(G.PRESETS).every(p => G.PRESET_LABEL[p]), 'every tier has its label');
@@ -122,7 +122,7 @@ console.log('GATE GFX');
   const w2 = boot({ 'flydiy.gfx': '{not json' });
   ok(w2.GFX.get().preset === 'gamer', 'a corrupt pref boots on gamer');
   const w3 = boot({ 'flydiy.gfx': JSON.stringify({ preset: 'custom', pv: 11, aa: 'nope', density: 5 }) });   // a current pref (pv 2) with values no step has
-  ok(w3.GFX.get().aa === 'full' && w3.GFX.get().density === 128, 'unknown steps in the pref fall back to gamer’s');
+  ok(w3.GFX.get().aa === 'msaa' && w3.GFX.get().density === 128, 'unknown steps in the pref fall back to gamer’s (LADDER-1, the user 9 Dec: gamer smooth)');
 }
 // 3 + 4. applying, and custom
 {
@@ -130,8 +130,8 @@ console.log('GATE GFX');
   const w = boot(store);
   const G = w.GFX;
   G.onWorld();
-  ok(w.FLYDIY_AA.tier() === 'full' && w.rig.shadowMap === 2048 && w.rig.farShadow === true && w.rig.floor === 0.30,
-     'USER 4 Dec: gamer at boot: smoothest, 2048 map, far cascade, floor on');
+  ok(w.FLYDIY_AA.tier() === 'msaa' && w.rig.shadowMap === 2048 && w.rig.farShadow === true && w.rig.floor === 0.30,
+     'USER 4 Dec + LADDER-1 (the user 9 Dec): gamer at boot: smooth (8x, no supersample), 2048 map, far cascade, floor on');
   const nBefore = w.log.filter(e => e[0] === 'fill').length;
   ok(nBefore === 0, 'the boot did not re-grid a fill already at gamer’s density (' + nBefore + ' re-grids)');
   G.set('preset', 'retro');
@@ -247,12 +247,21 @@ console.log('GATE GFX');
     ['AMD Radeon(TM) Graphics', 'laptop'],
     ['Google SwiftShader', 'potato'], ['ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)', 'potato'],
     ['Apple M2 Pro', 'current'], ['', 'current'], ['Some Future Card 9000', 'current'],
+    // LADDER-1 (the user 9 Dec via A0): a laptop part one rung lower than its desktop name; the bench machines (BENCH-MACHINES.md)
+    ['ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002860) Direct3D11 vs_5_0 ps_5_0, D3D11)', 'current', 'NVIDIA GeForce RTX 4070 Laptop GPU'],
+    ['NVIDIA GeForce RTX 3060 Laptop GPU', 'retro'], ['NVIDIA GeForce RTX 4080', 'gamer'],
+    ['ANGLE (Intel, Intel(R) HD Graphics 620 (0x00005916) Direct3D11 vs_5_0 ps_5_0, D3D11)', 'laptop'],
   ];
   const bad = GPUS.filter(([n, c, clean]) => WL.gpuClass(n).cls !== c || (clean && WL.cleanGpu(n) !== clean));
   for (const [n, c] of bad) console.log('    ' + JSON.stringify(n) + ' -> ' + WL.gpuClass(n).cls + ' (' + WL.cleanGpu(n) + '), want ' + c);
   ok(!bad.length, 'the GPU table on ' + GPUS.length + ' sample names: Intel HD/UHD, AMD integrated, Mali/Adreno laptop; Iris Xe, GTX 6xx-9xx potato; GTX 10xx, RX 4xx/5xx retro; RTX 20xx / below a 3070 current; 3070+ / RX 6800+ gamer; unknown current');
   ok(WL.memClass({ mobile: true, mem: 8 }).cls === 'potato' && WL.memClass({ mem: 4 }).cls === 'potato' && WL.memClass({ mem: 2 }).cls === 'potato' &&
      WL.memClass({ mem: 8 }).cls === 'gamer' && WL.memClass({ mem: 0 }).cls === 'gamer', 'the memory class: a phone or 4 GB or less caps at potato; 8 GB, or nothing said, caps nothing');
+  // LADDER-1 (A0 9 Dec, the GTX 1060 3 GB bench): the card's own memory where its name says it - 2 GB or less potato, 3 GB retro
+  ok(WL.memClass({ mem: 8, gpu: 'ANGLE (NVIDIA, NVIDIA GeForce GTX 1060 3GB (0x00001C02) Direct3D11 vs_5_0 ps_5_0, D3D11)' }).cls === 'retro' &&
+     WL.memClass({ mem: 8, gpu: 'NVIDIA GeForce GTX 1050 2GB' }).cls === 'potato' && WL.memClass({ mem: 8, gpu: 'NVIDIA GeForce RTX 3080' }).cls === 'gamer' &&
+     WL.memClass({ mem: 8, gpu: 'ANGLE (AMD, Radeon RX 580 Series (0x000067DF) Direct3D11 vs_5_0 ps_5_0, D3D11)' }).cls === 'gamer',
+     "the card's memory from its name: a 1060 3GB caps at retro, a 2 GB card at potato; no size in the name caps nothing");
   // the decision: (env, store, query, navigator)
   const store = o => ({ getItem: k => (o && k in o ? o[k] : null) });
   const desk = (gpu, x) => Object.assign({ gpu, webgl2: true, mem: 8, threads: 16, mobile: false, uaMobile: false, ua: 'Mozilla/5.0 (Windows NT 10.0) Chrome/140', coarse: false, fine: true, minSide: 1440 }, x || {});
@@ -261,6 +270,12 @@ console.log('GATE GFX');
   ok(D(desk('NVIDIA GeForce RTX 3080', { mem: 4 })).suggest === 'potato', 'the lower wins: a 3080 with 4 GB of memory is potato');
   ok(D(desk('NVIDIA GeForce GTX 1060 3GB', { mem: 8 })).suggest === 'retro', '...and a GTX 1060 with 8 GB is retro (the card the lower)');
   ok(D(desk('Intel(R) UHD Graphics 620', { mem: 0 })).suggest === 'laptop', '...and an Intel UHD with no memory said is laptop (G1524)');
+  // LADDER-1 (A0 9 Dec): the bench machines' suggestions, as the welcome makes them (BENCH-MACHINES.md T1-T4, U-1060)
+  ok(D(desk('ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002860) Direct3D11 vs_5_0 ps_5_0, D3D11)', { mem: 8 })).suggest === 'current' &&
+     D(desk('ANGLE (NVIDIA, NVIDIA GeForce GTX 1060 3GB (0x00001C02) Direct3D11 vs_5_0 ps_5_0, D3D11)', { mem: 8 })).suggest === 'retro' &&
+     D(desk('ANGLE (AMD, Radeon RX 580 Series (0x000067DF) Direct3D11 vs_5_0 ps_5_0, D3D11)', { mem: 8 })).suggest === 'retro' &&
+     D(desk('ANGLE (Intel, Intel(R) HD Graphics 620 (0x00005916) Direct3D11 vs_5_0 ps_5_0, D3D11)', { mem: 8 })).suggest === 'laptop',
+     '...the bench machines: a 4070 Laptop current, a 1060 3GB and an RX 580 retro, an HD 620 laptop');
   const seen = { 'flydiy.welcome': JSON.stringify({ gpu: 'NVIDIA GeForce RTX 3080', preset: 'ultra' }) };
   ok(D(desk('ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002206) Direct3D11 vs_5_0 ps_5_0, D3D11)'), seen).screen === 'none', 'remembered per card: the same card (its ANGLE name) is not asked again');
   ok(D(desk('NVIDIA GeForce RTX 4090'), seen).screen === 'welcome', '...a new card is');
@@ -374,7 +389,8 @@ console.log('GATE GFX');
 {
   // USER 4 Dec: the new base of the ladder. Preserve the desktop build budgets.
   // RE-PINNED 7 Dec (PERF-LEAD, WS-249, the user 7 Dec: "remove the ambient occlusion option from the graphic options, it fails"): the 'ao' key left every preset with its row; no other value moved
-  const FROZEN = {"retro":{"ground":"plain","scale":1,"cover":"off","scenery":"lean","drawDist":"vis","terrain":2,"aa":"msaa","density":100,"bands":"mid","shadows":"near","canopy":"off","rails":"on","poles":"off","glare":"on","sway":"off","mist":"on","clouds":"half","water":"simple","mirror":"off","lighting":"sunset","tone":"cineon","exposure":1,"colour":"managed","bloom":"off","look":"off","lens":"off","rays":"off","eye":"off","compositing":"linear"},"current":{"ground":"lean","scale":1,"cover":"full","scenery":"full","drawDist":"vis","terrain":2,"aa":"full","density":128,"bands":"mid","shadows":"full","canopy":"on","rails":"on","poles":"on","glare":"on","sway":"on","mist":"on","clouds":"half","water":"simple","mirror":"auto","lighting":"sunset","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"off","eye":"off","compositing":"linear"},"gamer":{"ground":"far1","scale":1,"cover":"full","scenery":"full","drawDist":"vis","terrain":1,"aa":"full","density":128,"bands":"mid","shadows":"full","canopy":"on","rails":"on","poles":"on","glare":"on","sway":"on","mist":"land","clouds":"half","water":"simple","mirror":"auto","lighting":"sunset","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"off","eye":"off","compositing":"linear"},"ultra":{"ground":"full","scale":1,"cover":"full","scenery":"full","drawDist":"vis","terrain":1,"aa":"full","density":200,"bands":"mid","shadows":"ultra","canopy":"on","rails":"on","poles":"on","glare":"on","sway":"on","mist":"banks","clouds":"full","water":"full","mirror":"auto","lighting":"sunset","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"off","eye":"off","compositing":"linear"}};
+  // RE-PINNED 9 Dec (PERF-LEAD, LADDER-1, the user 9 Dec ~02:00 via A0: "Ok with the default suggestions" on the ladder page): current and gamer 'aa' full -> msaa (smooth); no other value moved
+  const FROZEN = {"retro":{"ground":"plain","scale":1,"cover":"off","scenery":"lean","drawDist":"vis","terrain":2,"aa":"msaa","density":100,"bands":"mid","shadows":"near","canopy":"off","rails":"on","poles":"off","glare":"on","sway":"off","mist":"on","clouds":"half","water":"simple","mirror":"off","lighting":"sunset","tone":"cineon","exposure":1,"colour":"managed","bloom":"off","look":"off","lens":"off","rays":"off","eye":"off","compositing":"linear"},"current":{"ground":"lean","scale":1,"cover":"full","scenery":"full","drawDist":"vis","terrain":2,"aa":"msaa","density":128,"bands":"mid","shadows":"full","canopy":"on","rails":"on","poles":"on","glare":"on","sway":"on","mist":"on","clouds":"half","water":"simple","mirror":"auto","lighting":"sunset","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"off","eye":"off","compositing":"linear"},"gamer":{"ground":"far1","scale":1,"cover":"full","scenery":"full","drawDist":"vis","terrain":1,"aa":"msaa","density":128,"bands":"mid","shadows":"full","canopy":"on","rails":"on","poles":"on","glare":"on","sway":"on","mist":"land","clouds":"half","water":"simple","mirror":"auto","lighting":"sunset","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"off","eye":"off","compositing":"linear"},"ultra":{"ground":"full","scale":1,"cover":"full","scenery":"full","drawDist":"vis","terrain":1,"aa":"full","density":200,"bands":"mid","shadows":"ultra","canopy":"on","rails":"on","poles":"on","glare":"on","sway":"on","mist":"banks","clouds":"full","water":"full","mirror":"auto","lighting":"sunset","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"off","eye":"off","compositing":"linear"}};
   // (G1529, A0's call 2026-10-05: retro's BUILD budget moved - no flown bake - after the user's i5-9300H / GTX 1660 Ti laptop loaded
   // the garage in 120.5 s on retro (the bake 38.5 s + 31.3 s at the roll-out); townBoot stays 4000 (1500 streamed houses into the
   // taxi: 217-250 ms hitches); retro's drawn ROWS are untouched, current / gamer / ultra's budgets too)
@@ -385,7 +401,7 @@ console.log('GATE GFX');
   ok(G.PRESETS.potato.ground === 'plain' && G.PRESETS.laptop.ground === 'plain' && G.PRESETS.retro.ground === 'plain', 'USER 4 Dec: laptop, potato and retro draw plain ground');
   for (const [tier, row] of Object.entries(G.PRESETS)) {
     ok(row.scale === 1 && row.clouds === (tier === 'laptop' ? 'off' : tier === 'ultra' ? 'full' : 'half') &&
-       row.aa === (['laptop', 'potato', 'retro'].includes(tier) ? 'msaa' : 'full'), 'USER 4 Dec: resolution, clouds and AA on ' + tier);
+       row.aa === (tier === 'ultra' ? 'full' : 'msaa'), 'USER 4 Dec + LADDER-1 (the user 9 Dec: smooth below ultra): resolution, clouds and AA on ' + tier);
     const stored = { preset: tier, build: tier, pv: 10, clouds: 'off', scale: 0.5, town: 'nearby', fps: 60, fpsOwn: true };
     const migrated = boot({ 'flydiy.gfx': JSON.stringify(stored) }).GFX.get();
     ok(migrated.preset === tier && migrated.clouds === row.clouds && migrated.aa === row.aa && migrated.scale === 1 &&
@@ -431,7 +447,7 @@ console.log('GATE GFX');
   { const h2 = hook('?gfx=gamer'); h2.w.GFX.set('ground', 'plain'); h2.w.GFX.set('ground', 'lean'); ok(h2.calls.reload === 0 && h2.calls.plain.slice(-2).join() === 'true,false', '...textured -> plain -> textured, live both ways'); }
   ok(hl.calls.msaa.length === 0 && hg.calls.msaa.length === 0 && hp.calls.msaa.length === 0, 'USER 4 Dec: the budget does not cap laptop, potato or gamer MSAA');
   hl.w.GFX.set('preset', 'gamer');
-  ok(hl.calls.msaa.length === 0 && hl.w.FLYDIY_AA.tier() === 'full', 'USER 4 Dec: laptop to gamer applies smoothest AA without a sample cap');
+  ok(hl.calls.msaa.length === 0 && hl.w.FLYDIY_AA.tier() === 'msaa', 'USER 4 Dec + LADDER-1: laptop to gamer applies smooth AA (8x) without a sample cap');
   // G1526 (A0, train 32: the 'town' row's default becomes 'all'): potato, laptop and the software rung never build Metlakatla
   // (the row is set live: a saved 'town' does not reload into the menu on train 31 - S has no 'town' key when the pref is read;
   // reported to A0 for G1408)

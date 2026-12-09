@@ -186,7 +186,7 @@
     // A FREE ROW (the desktop presets stay as train 31 shipped them - GATE GFX 10, the user's rule): 'auto' picks the rung by the
     // preset (LAWN_OF), a player's own pick is kept
     { k: 'lawn', label: 'mown grass', free: true, def: 'auto', steps: [
-        { v: 'auto',  label: 'auto', why: 'by the graphics preset: dense on gamer and ultra, lawn on current and retro, off on potato and laptop (the phones)' },
+        { v: 'auto',  label: 'auto', why: 'by the graphics preset: off on every preset (the user 8 Dec: an advanced option) - pick dense, lawn or near here' },
         { v: 'D',     label: 'dense', why: 'cards 10 cm tall, 300 a square metre, to 20 m: the lawn at its best (gamer, ultra)' },
         { v: 'B',     label: 'lawn', why: 'cards 8 cm tall, 150 a square metre, to 40 m: a little lighter, farther (current, retro)' },
         { v: 'phone', label: 'near', why: 'the dense lawn to 12 m only: the phone\u2019s and the laptop\u2019s' },
@@ -302,11 +302,14 @@
   const COLOUR = { lighting: 'sunset', tone: 'cineon', exposure: 1, colour: 'managed' };
   const PRESETS = {
     // USER 4 Dec: full render scale, plain terrain below current, and clouds on every preset except laptop.
+    // LADDER-1 (the user 9 Dec ~02:00 via A0, PERF-LEAD's ladder page: "Ok with the default suggestions"): current and gamer
+    // smooth (8x MSAA) instead of smoothest - the 1.25x supersample was +56 % pixels at 5K (Bernard 6 Dec: the approach at 30 fps
+    // 63 -> 28 %); ultra keeps smoothest
     laptop:  Object.assign({ ground: 'plain', scale: 1,  cover: 'off',  scenery: 'low',  drawDist: 'vis', terrain: 6, aa: 'msaa',  density: 100, bands: 'near', shadows: 'off',   canopy: 'off', rails: 'off', poles: 'off', glare: 'off', sway: 'off', mist: 'on',    clouds: 'off',  water: 'simple', mirror: 'off' }, COLOUR, POST_OFF),
     potato:  Object.assign({ ground: 'plain', scale: 1, cover: 'off',  scenery: 'low',  drawDist: 'vis', terrain: 6, aa: 'msaa',  density: 100, bands: 'near', shadows: 'off',   canopy: 'off', rails: 'off', poles: 'off', glare: 'off', sway: 'off', mist: 'on',    clouds: 'half',  water: 'simple', mirror: 'off' }, COLOUR, POST_OFF),
     retro:   Object.assign({ ground: 'plain', scale: 1, cover: 'off', scenery: 'lean', drawDist: 'vis', terrain: 2, aa: 'msaa',   density: 100, bands: 'mid', shadows: 'near',  canopy: 'off', rails: 'on', poles: 'off', glare: 'on',  sway: 'off', mist: 'on',    clouds: 'half',  water: 'simple', mirror: 'off' }, COLOUR, POST_OFF),
-    current: Object.assign({ ground: 'lean', scale: 1,    cover: 'full', scenery: 'full', drawDist: 'vis', terrain: 2, aa: 'full',   density: 128, bands: 'mid', shadows: 'full',  canopy: 'on',  rails: 'on', poles: 'on', glare: 'on',  sway: 'on',  mist: 'on',    clouds: 'half', water: 'simple',   mirror: 'auto' }, COLOUR, POST_BLOOM),
-    gamer:   Object.assign({ ground: 'far1', scale: 1,    cover: 'full', scenery: 'full', drawDist: 'vis', terrain: 1, aa: 'full', density: 128, bands: 'mid', shadows: 'full',  canopy: 'on',  rails: 'on', poles: 'on', glare: 'on',  sway: 'on',  mist: 'land',  clouds: 'half', water: 'simple',   mirror: 'auto' }, COLOUR, POST_BLOOM),
+    current: Object.assign({ ground: 'lean', scale: 1,    cover: 'full', scenery: 'full', drawDist: 'vis', terrain: 2, aa: 'msaa',   density: 128, bands: 'mid', shadows: 'full',  canopy: 'on',  rails: 'on', poles: 'on', glare: 'on',  sway: 'on',  mist: 'on',    clouds: 'half', water: 'simple',   mirror: 'auto' }, COLOUR, POST_BLOOM),
+    gamer:   Object.assign({ ground: 'far1', scale: 1,    cover: 'full', scenery: 'full', drawDist: 'vis', terrain: 1, aa: 'msaa', density: 128, bands: 'mid', shadows: 'full',  canopy: 'on',  rails: 'on', poles: 'on', glare: 'on',  sway: 'on',  mist: 'land',  clouds: 'half', water: 'simple',   mirror: 'auto' }, COLOUR, POST_BLOOM),
     ultra:   Object.assign({ ground: 'full', scale: 1,    cover: 'full', scenery: 'full', drawDist: 'vis', terrain: 1, aa: 'full', density: 200, bands: 'mid', shadows: 'ultra', canopy: 'on',  rails: 'on', poles: 'on', glare: 'on',  sway: 'on',  mist: 'banks', clouds: 'full', water: 'full',   mirror: 'auto' }, COLOUR, POST_BLOOM),
   };
   // G1113 (TREES-NEAR, 2026-09-30): gamer draws 'minimum' (the full tree to 30 m, its light rung to 60 m) - the step that held
@@ -372,8 +375,8 @@
     laptop:  'integrated graphics (Intel HD / UHD, AMD Radeon Graphics): plain terrain, smooth AA and a shorter town and forest reach',
     potato:  'an integrated or very old GPU: plain terrain, scattered clouds, no ground cover, sparse forest',
     retro:   'GTX 1060 / RX 580 class: plain terrain, scattered clouds, near trees and near shadows',
-    current: 'RTX 3060 class: lean ground shading, smoothest AA and automatic water reflections',
-    gamer:   'RTX 3080 class: detailed ground shading out to the visible distance, smoothest AA and automatic reflections',
+    current: 'RTX 3060 class: lean ground shading, smooth AA and automatic water reflections',
+    gamer:   'RTX 3080 class: detailed ground shading out to the visible distance, smooth AA and automatic reflections',
     ultra:   'the dearest picture: supersampled, the densest forest, 4096 shadows, live reflections - for screenshots and the cards above a 3080',
   };
 
@@ -478,7 +481,9 @@
   // 'auto': the rung by the preset (the user 17 Nov: "D -> B -> phone"; a custom mix takes its build preset's)
   // (potato / laptop - the phones - 'off': the 12:40 slot 17 Nov - on their PLAIN ground the cards take the textured ground's colour,
   //  pale and pixelated against the olive, with a hard line at 12 m; owed to perf week: the cards in the plain ground's colour)
-  const LAWN_OF = { ultra: 'D', gamer: 'D', current: 'B', retro: 'B', potato: 'off', laptop: 'off' };
+  // LADDER-1 (the user 8 Dec: "mown grass = advanced option, not a default rung"): 'auto' is off on every preset; the dense / lawn /
+  // near steps stay in the row for a player who picks them (the 7 Dec matrix, gamer: off -2.4 ms at the taxi, -6.0 on the 360)
+  const LAWN_OF = { ultra: 'off', gamer: 'off', current: 'off', retro: 'off', potato: 'off', laptop: 'off' };
   const apply = () => {
     const AA = W.FLYDIY_AA, world = W.WORLD, rig = W.WORLD_RIG;
     if (W.FLYDIY_PACE && applied.fps !== S.fps) { W.FLYDIY_PACE.set(S.fps); applied.fps = S.fps; }   // G586: the frame cap
