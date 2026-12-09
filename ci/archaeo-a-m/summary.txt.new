@@ -60,6 +60,10 @@ GATE FLEX: PASS
 GATE FLEX: FAIL
   FAIL  every airframe survived the ultimate load
 GATE LOAD: FAIL
+=== CMD 2026-12-09T06:33:35Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=CARDS,PLANEFICHE,ENGINELESS ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-m
+GATE ENGINELESS: PASS
+GATE CARDS: PASS
+GATE PLANEFICHE: PASS
 
 # parsed table (ID STATUS | first failing line)
 GLIDE PASS
@@ -88,6 +92,9 @@ TANKMOUNT PASS
 BENCH FAIL | FAIL builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 9; now 10, 10)
 FLEX FAIL (1/3 shards: FAIL) | FAIL  tail arm: the tube factor is live (K 1 reads 3x softer in rise or roll)
 LOAD FAIL | FAIL  every airframe survived the ultimate load
+ENGINELESS PASS
+CARDS PASS
+PLANEFICHE PASS
 BATTERY: PASS
 === CMD exit=0 2026-12-09T04:25:40Z
 BATTERY: FAIL — never deliver red.
@@ -107,3 +114,5 @@ BATTERY: FAIL — never deliver red.
 BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-09T06:20:47Z
 BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-09T06:33:35Z
+BATTERY: PASS
