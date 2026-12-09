@@ -202,7 +202,7 @@ function run(mut) {
       ok(where(a, 'Tied').kind === 'outside' && where(a, 'Tied').slot === 0 && wear > 0, 'Skyline with its one spot: the aeroplane tied down on it (wear ' + wear.toFixed(3) + ')');
       SP.tw_ski = 0;
       const b = R.playerNormalise(R.playerMigrate(JSON.parse(saved))), W = where(b, 'Tied'), e = b.fleet.Tied;
-      ok(eq(Object.keys(b.fleet).sort(), ['Other', 'Tied']) && W.kind === 'long' && W.hangar === 'tw_ski' && W.aero === 'tw_ski', 'the spot gone: the saved aeroplane is long-term in Skyline's club, not lost (' + W.kind + ' in ' + W.hangar + ')');
+      ok(eq(Object.keys(b.fleet).sort(), ['Other', 'Tied']) && W.kind === 'long' && W.hangar === 'tw_ski' && W.aero === 'tw_ski', 'the spot gone: the saved aeroplane is long-term in the club at Skyline, not lost (' + W.kind + ' in ' + W.hangar + ')');
       ok(!!e && eq(e.foot, FOOT.cub) && e.note === 'mine' && Math.abs(R.playerWearNow(b, 'Tied') - wear) < 1e-3 && b.wallet === a.wallet && b.ledger.length === a.ledger.length, '...its data and its wear kept, nothing charged');
       ok(eq(R.playerNormalise(clone(b)), b) && eq(b.fleet.Other, a.fleet.Other), '...once: the next load changes nothing, and no other aeroplane moved');
       const fl = e ? R.playerMove(b, 'Tied', { kind: 'floor' }) : null;
