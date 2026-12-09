@@ -38,3 +38,17 @@
   GATE WATERDAMP: PASS
   GATE PETRELTRIM: PASS
   GATE HYDRO: PASS
+## step 2/2: git fetch origin master && git worktree add --detach ../wt-m 267dcba171b37f9de91fc494c0cc403d34925a06 && cd ../wt-m/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=OBSTACLE,WINCH,PETRELTRIM,JOINPARITY,TAXICLEAR,LINEUP,TAKEOFF,PILOT,CONTACT,HYDRO,HYDRODYN,WATERDAMP,GEAR   [exit running]
+  NO VERDICT OBSTACLE (still running)
+  NO VERDICT WINCH (still running)
+  NO VERDICT PETRELTRIM (still running)
+  NO VERDICT JOINPARITY (still running)
+  NO VERDICT TAXICLEAR (still running)
+  NO VERDICT LINEUP (still running)
+  NO VERDICT TAKEOFF (still running)
+  NO VERDICT PILOT (still running)
+  NO VERDICT CONTACT (still running)
+  NO VERDICT HYDRO (still running)
+  NO VERDICT HYDRODYN (still running)
+  NO VERDICT WATERDAMP (still running)
+  NO VERDICT GEAR (still running)

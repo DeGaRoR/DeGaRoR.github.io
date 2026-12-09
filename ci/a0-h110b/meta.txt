@@ -11,3 +11,4 @@ cmd: bash /tmp/claude-0/s/289104190658/scratchpad/steps.sh a0-h110b /tmp/claude-
 cmd: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --jobs=2 --only=OBSTACLE,WINCH,PETRELTRIM,JOINPARITY,TAXICLEAR,LINEUP,TAKEOFF,PILOT,CONTACT,HYDRO,HYDRODYN,WATERDAMP,GEAR
 out: claude/ci-results-a0-h110b (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
 step 1 exit: 1 03:27:37
+cmd: git fetch origin master && git worktree add --detach ../wt-m 267dcba171b37f9de91fc494c0cc403d34925a06 && cd ../wt-m/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=OBSTACLE,WINCH,PETRELTRIM,JOINPARITY,TAXICLEAR,LINEUP,TAKEOFF,PILOT,CONTACT,HYDRO,HYDRODYN,WATERDAMP,GEAR
