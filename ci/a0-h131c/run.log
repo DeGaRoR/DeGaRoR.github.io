@@ -55,3 +55,7 @@ BATTERY: PASS
 PASS   gfx_settings.js: the meter and the log's rows mounted, a setting an event, the freezes in the readout
 PASS   the F8 panel and the flyout's `frame rate` read rendered frames (no count of hud() calls or rAF callbacks)
 GATE FLIGHTREC: PASS
+=== CLOUD ===
+  ok   the resolve is in the warm list
+257 checks, 0 failed
+GATE CLOUD: PASS
