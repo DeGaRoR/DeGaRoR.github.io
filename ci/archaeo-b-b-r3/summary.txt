@@ -18,6 +18,13 @@ DESTTO FAIL  FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAX
     GATE DESTTO: FAIL
     GATE DESTTO: PASS
 LEAVES PASS
+PHONEFX FAIL  FAIL the render scale is the preset's (1) while profile.js scale is null
+    FAIL the render scale is the preset's (1) while profile.js scale is null
+    GATE PHONEFX: FAIL (1)
+PHONETRIP FAIL  FAIL the flight draws at the phone's render scale on Test 1 (draw scale 1, the GFX scale 1, buffer 300x150)
+    FAIL the flight draws at the phone's render scale on Test 1 (draw scale 1, the GFX scale 1, buffer 300x150)
+    FAIL the flight draws at the phone's render scale on Test 2 (draw scale 1, the GFX scale 1, buffer 300x150)
+    GATE PHONETRIP: FAIL (2)
 PROFILE PASS
 ROUTE FAIL  FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
     GATE ROUTE: PASS
@@ -28,6 +35,7 @@ ROUTE FAIL  FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 1
     GATE ROUTE: FAIL
 SLOPE PASS
 STABILATOR PASS
+TESTFIELD PASS
 TOUR FAIL  FAIL 5 the Cessna 172 (F-HCSN): the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})   [+ NO VERDICT on 1 shard(s): ETIMEDOUT: [spawn error] ETIMEDOUT after 36
     FAIL 5 the Cessna 172 (F-HCSN): the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
     FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: stopped at its To with no fault  (crash: the damage ended the flight: a fus member broke; yield: 267 member(s) yielded (first: {"beam":122,"cls":"fus","t":915.7856789316429}); break: 3 member(s) broke; prop-strike: the propeller struck (ground, t 915.8); dent: the airframe dented)
@@ -37,4 +45,8 @@ TOUR FAIL  FAIL 5 the Cessna 172 (F-HCSN): the game's flight - the game's day an
     FAIL 5 the float Cessna: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":null})
     GATE TOUR: FAIL (1)
     GATE TOUR: PASS
+TREECRASH NO VERDICT  ETIMEDOUT: [spawn error] ETIMEDOUT after 1800000 ms
+    FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 1.07 (wing, compression)
+    FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.5); pieces median 2 -> 4 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13636.099999999999 (pooled p10-p90 spread 849.7)
+    FAIL  metal/trunk0 against the reference: broken MOVED p 0.002, pieces MOVED p 0.002, work MOVED p 0.000, mountOff p 0.576, cowlOff p 0.576 - broken median 111.5 -> 145 (pooled p10-p90 spread 77.0); pieces median 8 -> 9.5 (pooled p10-p90 spread 4.5); work median 36580.55 -> 71854.6 (pooled p10-p90 spread 48420.4)
 WEIGHT PASS
