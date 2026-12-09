@@ -24,3 +24,104 @@ total             33.3 s
 wall              27.9 s  (jobs 2)
 
 BATTERY: PASS
+remote: 
+remote: Create a pull request for 'claude/ci-results-a0-h133a' on GitHub by visiting:        
+remote:      https://github.com/DeGaRoR/DeGaRoR.github.io/pull/new/claude/ci-results-a0-h133a        
+remote: 
+=== CMD exit=0 2026-12-09T23:21:40Z
+=== CMD 2026-12-09T23:21:40Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=MONOWHEEL,RETRACT,SKINMAT,BATTPLACE ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh a0-h133a
+[run_gates] 0/4 jobs done · running MONOWHEEL 30 s
+[run_gates] 0/4 jobs done · running MONOWHEEL 60 s
+[run_gates] 0/4 jobs done · running MONOWHEEL 90 s
+[run_gates] 0/4 jobs done · running MONOWHEEL 120 s
+[run_gates] 0/4 jobs done · running MONOWHEEL 150 s
+[run_gates] 0/4 jobs done · running MONOWHEEL 180 s
+[run_gates] 0/4 jobs done · running MONOWHEEL 210 s
+[run_gates] 0/4 jobs done · running MONOWHEEL 240 s
+[run_gates] 0/4 jobs done · running MONOWHEEL 270 s
+[run_gates] 0/4 jobs done · running MONOWHEEL 300 s
+[run_gates] 0/4 jobs done · running MONOWHEEL 330 s
+[run_gates] 0/4 jobs done · running MONOWHEEL 360 s
+[run_gates] 0/4 jobs done · running MONOWHEEL 390 s
+[run_gates] 0/4 jobs done · running MONOWHEEL 420 s
+[run_gates] 0/4 jobs done · running MONOWHEEL 450 s
+[run_gates] 0/4 jobs done · running MONOWHEEL 480 s
+[run_gates] 0/4 jobs done · running MONOWHEEL 511 s
+[run_gates] 0/4 jobs done · running MONOWHEEL 541 s
+=== MONOWHEEL ===
+  ok   F leaving the single wheel for a pair brings the pair's half track back (0 -> 0.86), a pair keeps its own
+(547 s)
+GATE MONOWHEEL: PASS
+[run_gates] 1/4 jobs done · running BATTPLACE 23 s, RETRACT 23 s
+=== BATTPLACE ===
+  ok    Cub on an aft ring {"st":0.4,"y":0.5,"x":0.4}: the drawn battBox's centre is within 2 cm of the billed one - across the section 0.0 cm, fore/aft 0.0 cm (half its depth 4.0 cm); drawn [2.304, 0.635, 0.150], billed [2.304, 0.635, 0.150]
+  ok    Cub on an aft ring {"st":0.4,"y":0.5,"x":0.4}: the box stays inside its ring's section - y 0.551..0.719 in 0.185..1.085, z 0.061..0.239 in +-0.375
+GATE BATTPLACE: PASS
+=== SKINMAT ===
+sections 41, finishes 36, constructions 4, hardware 113 names over 9 layers
+GATE SKINMAT: PASS
+[run_gates] 3/4 jobs done · running RETRACT 53 s
+[run_gates] 3/4 jobs done · running RETRACT 83 s
+[run_gates] 3/4 jobs done · running RETRACT 113 s
+[run_gates] 3/4 jobs done · running RETRACT 143 s
+[run_gates] 3/4 jobs done · running RETRACT 173 s
+[run_gates] 3/4 jobs done · running RETRACT 203 s
+[run_gates] 3/4 jobs done · running RETRACT 233 s
+[run_gates] 3/4 jobs done · running RETRACT 263 s
+[run_gates] 3/4 jobs done · running RETRACT 293 s
+[run_gates] 3/4 jobs done · running RETRACT 323 s
+[run_gates] 3/4 jobs done · running RETRACT 353 s
+[run_gates] 3/4 jobs done · running RETRACT 383 s
+[run_gates] 3/4 jobs done · running RETRACT 413 s
+[run_gates] 3/4 jobs done · running RETRACT 443 s
+[run_gates] 3/4 jobs done · running RETRACT 473 s
+[run_gates] 3/4 jobs done · running RETRACT 504 s
+[run_gates] 3/4 jobs done · running RETRACT 534 s
+[run_gates] 3/4 jobs done · running RETRACT 564 s
+[run_gates] 3/4 jobs done · running RETRACT 594 s
+[run_gates] 3/4 jobs done · running RETRACT 624 s
+[run_gates] 3/4 jobs done · running RETRACT 654 s
+[run_gates] 3/4 jobs done · running RETRACT 684 s
+[run_gates] 3/4 jobs done · running RETRACT 714 s
+[run_gates] 3/4 jobs done · running RETRACT 744 s
+[run_gates] 3/4 jobs done · running RETRACT 774 s
+[run_gates] 3/4 jobs done · running RETRACT 804 s
+[run_gates] 3/4 jobs done · running RETRACT 834 s
+[run_gates] 3/4 jobs done · running RETRACT 864 s
+[run_gates] 3/4 jobs done · running RETRACT 894 s
+[run_gates] 3/4 jobs done · running RETRACT 924 s
+[run_gates] 3/4 jobs done · running RETRACT 954 s
+[run_gates] 3/4 jobs done · running RETRACT 984 s
+[run_gates] 3/4 jobs done · running RETRACT 1014 s
+[run_gates] 3/4 jobs done · running RETRACT 1044 s
+[run_gates] 3/4 jobs done · running RETRACT 1074 s
+[run_gates] 3/4 jobs done · running RETRACT 1104 s
+[run_gates] 3/4 jobs done · running RETRACT 1134 s
+[run_gates] 3/4 jobs done · running RETRACT 1164 s
+[run_gates] 3/4 jobs done · running RETRACT 1194 s
+[run_gates] 3/4 jobs done · running RETRACT 1224 s
+[run_gates] 3/4 jobs done · running RETRACT 1254 s
+[run_gates] 3/4 jobs done · running RETRACT 1284 s
+[run_gates] 3/4 jobs done · running RETRACT 1314 s
+[run_gates] 3/4 jobs done · running RETRACT 1344 s
+[run_gates] 3/4 jobs done · running RETRACT 1374 s
+[run_gates] 3/4 jobs done · running RETRACT 1404 s
+[run_gates] 3/4 jobs done · running RETRACT 1434 s
+[run_gates] 3/4 jobs done · running RETRACT 1464 s
+[run_gates] 3/4 jobs done · running RETRACT 1494 s
+[run_gates] 3/4 jobs done · running RETRACT 1524 s
+[run_gates] 3/4 jobs done · running RETRACT 1555 s
+=== RETRACT ===
+  ok   the skin over a cell (skinTopAt) is the section's own top line (400 angles: within 2 mm)  (480 cells, worst 0.68 mm)
+  ok   a well held under its wheel names how far (the gearWellCut row's note)  (well clamped: wheel 20 cm proud)
+GATE RETRACT: PASS
+
+──────── summary ────────
+MONOWHEEL PASS   547.5 s
+BATTPLACE PASS    26.5 s
+SKINMAT   PASS     4.5 s
+RETRACT   PASS  1581.2 s
+total           2159.7 s
+wall            2128.7 s  (jobs 2)
+
+BATTERY: PASS
