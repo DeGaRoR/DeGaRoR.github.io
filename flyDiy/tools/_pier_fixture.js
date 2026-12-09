@@ -9,7 +9,7 @@
 //   F.shape     OBSTACLES.pieces(stats.hit) for a pro build (shape.pieces), else the 1 m raster; F.toW(lx, lz) local -> world
 // How the game builds it (render_premises.js buildItem -> hitAdd(grp, 'item', 1.0) -> shapeOf): MARINE_GEN.build at lod 0,
 // every bag but glass, a bag flatter than 0.15 m skipped (shapeOf's "a flat thing is the ground's"), OBSTACLES.rasterise at
-// 1.0 m, the group at the site's (x, z), yaw = the site's yaw (+ the item's own 0). Water at 0 here; the game's is the
+// 1.0 m, the group at the site's (x, z), yaw = the site's yaw + PI (+ the item's own 0; placeSite). Water at 0 here; the game's is the
 // world's water there (the composer's P.waterY) - only y0 moves.
 // MEASURED ON MASTER 953b88f07 (and on the reworked float, the same): flank, y -0.3 -> [0, +0.77, 0]; y 0 -> [0, +0.47, 0];
 // y +0.2 -> [0, +0.27, 0]: straight up at every waterline height.
@@ -36,7 +36,9 @@ module.exports = (FLY, OBS, which) => {
   // (WS-190: a pro pier or float publishes its own convex pieces, stats.hit - the game registers THOSE (render_premises
   //  piecesOf -> OBSTACLES.pieces) in place of the 1 m raster; the raster only for a build without them, P.pro = 0)
   const hit = b.stats.hit, shape = hit && hit.length && O.pieces ? O.pieces(hit) : O.rasterise(pos, idx, 1.0);
-  const yaw = site.at.yaw + (it.yaw || 0), c = Math.cos(yaw), s = Math.sin(yaw);
+  // (9 Dec, * Planes · seaplanes, WS-258: the game draws a site item at at.yaw + PI + item.yaw - 27_premises.js placeSite;
+  //  without the PI the fixture's pier stood turned 180 deg about its site from the game's. The same line as WS-258's)
+  const yaw = site.at.yaw + Math.PI + (it.yaw || 0), c = Math.cos(yaw), s = Math.sin(yaw);
   // the registry's convention (29_obstacles penetration): local = (dx c - dz s, dx s + dz c); world = (lx c + lz s, -lx s + lz c)
   const rec = { shape, x: site.at.x, z: site.at.z, y0: 0, c, s, tag: 'item' };
   const toW = (lx, lz) => [site.at.x + lx * c + lz * s, site.at.z - lx * s + lz * c];

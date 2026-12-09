@@ -200,25 +200,30 @@ console.log('6. WS-193: a seaplane at a float pier');
     // (WS-190: a pro trestle registers its own convex pieces, as the game does - render_premises piecesOf. The same
     //  probe on them: the pile piece through the waterline nearest the fixture's point, its centre at y 0.5 between its
     //  two end rings (a battered pile leans), a node 5 cm inside its skin on the side away from the walk's centre line)
+    // (9 Dec, piers-a-3, agreed with * Planes · seaplanes: a BATTERED pile leans (mk_mp_air's walk: every pile, 4 deg) -
+    //  its faces lean with it, so the way out of one has a vertical part (-0.007 of the 0.1 push): its face's own normal,
+    //  not a hump. The row's bound is the pile's own: never up, and down no more than its lean's sine of the push - for a
+    //  plumb pile (sin 0) exactly the raster's o[1] === 0)
+    let sinLean = 0;
     if (S.pieces && T.hit) for (const h of T.hit) {
       if (h.tag !== 'pile' || h.pts.length !== 16) continue;
       const m = k => [0, 1, 2].map(a => h.pts.slice(k, k + 8).reduce((t, p) => t + p[a], 0) / 8), A = m(0), B = m(8);
       if (!(Math.min(A[1], B[1]) < 0 && Math.max(A[1], B[1]) > 0.5)) continue;
       const t = (0.5 - A[1]) / (B[1] - A[1]), cx = A[0] + (B[0] - A[0]) * t, cz = A[2] + (B[2] - A[2]) * t;
       const rr = Math.hypot(h.pts[0][0] - A[0], h.pts[0][2] - A[2]) * Math.cos(Math.PI / 8), d = Math.hypot(cx - lx0, cz - lz0);
-      if (!best || d < best.d) best = { d, cx, cz, rr };
+      const sinLean = Math.hypot(B[0] - A[0], B[2] - A[2]) / Math.hypot(B[0] - A[0], B[1] - A[1], B[2] - A[2]), q = { d, cx, cz, rr, sinLean };
+      if (!best || d < best.d) best = q;
     }
-    if (best && S.pieces) {
-      const lx = best.cx, lz = best.cz + (best.cz < 0 ? -1 : 1) * (best.rr - 0.05);
-      const x = r.x + lx * r.c + lz * r.s, z = r.z - lx * r.s + lz * r.c;
-      o = OB.penetration(r, x, 0.5, z, [0, 0, 0], 0.5); o0 = OB.penetration(r, x, 0.5, z, [0, 0, 0]);
-    }
+    const probe = q => { const lx = q.cx, lz = q.cz + (q.cz < 0 ? -1 : 1) * (q.rr - 0.05), x = r.x + lx * r.c + lz * r.s, z = r.z - lx * r.s + lz * r.c;
+      return [OB.penetration(r, x, 0.5, z, [0, 0, 0], 0.5), OB.penetration(r, x, 0.5, z, [0, 0, 0])]; };
+    if (best && S.pieces) { [o, o0] = probe(best); sinLean = best.sinLean; }
     if (best && !S.pieces) {
       const lx = best.cx + best.di * (S.cell / 2 - 0.05), lz = best.cz + best.dj * (S.cell / 2 - 0.05);
       const x = r.x + lx * r.c + lz * r.s, z = r.z - lx * r.s + lz * r.c;
       o = OB.penetration(r, x, 0.5, z, [0, 0, 0], 0.5); o0 = OB.penetration(r, x, 0.5, z, [0, 0, 0]);
     }
-    yes(!!best && o && o[1] === 0 && Math.hypot(o[0], o[2]) > 0.01 && o0 && o0[1] === 0, 'the trestle walk\'s pile (its column ' + (best ? best.d.toFixed(1) + ' m from the fixture\'s point' : 'NOT FOUND') + ') pushes a node 5 cm inside it SIDEWAYS, with and without the way in (' + (o && o.map(v => v.toFixed(2)).join(',')) + ')'); }
+    const vOk = v => v[1] === 0 || (v[1] < 0 && -v[1] <= sinLean * Math.hypot(v[0], v[1], v[2]) + 1e-9);
+    yes(!!best && o && vOk(o) && Math.hypot(o[0], o[2]) > 0.01 && o0 && vOk(o0), 'the trestle walk\'s pile (its column ' + (best ? best.d.toFixed(1) + ' m from the fixture\'s point' + (sinLean ? ', battered ' + (Math.asin(sinLean) * 180 / Math.PI).toFixed(1) + ' deg: out along its own face' : '') : 'NOT FOUND') + ') pushes a node 5 cm inside it SIDEWAYS, never up, with and without the way in (' + (o && o.map(v => v.toFixed(sinLean ? 3 : 2)).join(',')) + ')'); }
   // THE PETREL DRIFTS INTO IT: the Super Petrel LS (V4.2, list 41) settled on SEA, engine off, the float placed 1 m off its
   // bow (then its beam) with the flank across the drift, the whole aeroplane given 1.5 m/s at it (the user's slow drift)
   const LB = require('./_load_build.js');
@@ -241,7 +246,10 @@ console.log('6. WS-193: a seaplane at a float pier');
     const yaw = Math.atan2(dir[0], dir[1]), fw = F.P.floatW || F.P.w, d0 = reach + 1.0 + fw / 2;
     const rec = reg.get(reg.add({ x: cg[0] + dir[0] * d0, z: cg[2] + dir[1] * d0, yaw, y0: wY, shape: S, tag: 'float' }));
     for (let i = 0; i < n; i++) { v[i * 3] += dir[0] * speed; v[i * 3 + 2] += dir[1] * speed; }
+    // (WS-190: the float stands as its own pieces, as the game registers it - the top over a plan point is the highest
+    //  piece over it, as a raster cell's hi is the highest thing in its metre)
     const top = (x, z) => { const dx = x - rec.x, dz = z - rec.z, lx = dx * rec.c - dz * rec.s, lz = dx * rec.s + dz * rec.c;
+      if (S.pieces) { let t = -Infinity; for (const pc of S.pieces) { const b = pc.bb; if (lx >= b[0] && lx <= b[3] && lz >= b[2] && lz <= b[5] && b[4] > t) t = b[4]; } return t > -Infinity ? rec.y0 + t : null; }
       const i = Math.floor((lx - S.ox) / S.cell), j = Math.floor((lz - S.oz) / S.cell); if (i < 0 || j < 0 || i >= S.nx || j >= S.nz) return null;
       const k = j * S.nx + i; return S.hi[k] >= S.lo[k] ? rec.y0 + S.hi[k] : null; };
     const R2 = { bad: false, roll: 0, over: -Infinity, tipOver: -Infinity, obst: 0, rise: -Infinity, back: 0, nLow: low.length }, y0 = cg[1];
