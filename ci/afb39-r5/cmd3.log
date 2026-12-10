@@ -16,3 +16,5 @@ LOW t 472.93 ROLLOUT thr 0.00 brake 0.03 V 18.53 at -8583.0,-19383.3 least prope
 LOW t 472.95 ROLLOUT thr 0.00 brake 0.04 V 18.51 at -8582.8,-19383.1 least propeller clearance so far -0.044 m
 the landing strike counted again at t 490.70
 t 490.70 TAXI thr 0.00 brake 0.00 V 0.38 at -8511.8,-19263.0 least propeller clearance so far -0.061 m
+t 849.07 STOPPED thr 0.08 brake 0.00 V 0.26 at -8439.9,-19264.8 least propeller clearance so far -0.061 m
+LOOP c172 w20 wind -2,-3.4: completed at 849.1 s, events 0, state [false,true,false,null,false,null,1,0], least clearance -0.061 m, taxi in {"went":true,"off":1.2} verdicts ["170.9s vx-climb: ground ahead above the aeroplane — climbing at Vx 32.7 m/s until clear","490.7s taxi-in: taxiing in to the stand, 1648 m"]
