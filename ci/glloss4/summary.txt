@@ -33,3 +33,30 @@ CARDS FAIL
    rows, branch | master:
      branch FAIL FAIL   S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host) - 1:
      master FAIL FAIL   S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host) - 1:
+BETA FAIL
+   master d1120a3b8: no GATE line
+   rows, branch | master:
+     branch    ok   BETA: the garage booted in beta and the probe ran
+     branch    ok   BETA: the page is the beta 
+     branch    ok   BETA: the mode menu holds only Sandbox and Settings   
+     branch    ok   BETA: the plane list  is exactly official_planes.json's rows, in its order  
+     branch    ok   BETA: the Fleet displays the authored order  
+     branch    ok   BETA: Risen is displayed as work in progress
+     branch    ok   BETA: the candidates picker is empty   
+     branch    ok   BETA: New Plane's official pool is empty and New Plane can ask the flag   
+     branch    ok   BETA: a fresh profile stands the plane list's row 1 itself   
+     branch    ok   BETA: every beta row's thumbnail and hero resolve through PLANE_THUMB on the live paths   
+     branch    ok   BETA: the plaque's Retake picture shoots the stand as the row's picture, read first by the lists   
+     branch    ok   BETA: the normal garage booted and the probe ran
+     branch    ok   BETA: the normal page is not the beta
+     branch    ok   BETA: the normal mode menu keeps its other rows  
+     branch    ok   the full list includes reproductions, originals and WIP  
+     branch    ok   the full list starts with the same official roster and categorizes extra rows as WIP
+     branch    ok   BETA: the normal page offers the candidates and the official pool  
+     branch    ok   BETA : a fresh profile stands the plane list's row 1 itself   
+     branch    FAIL BETA: the ?beta=0 garage booted and the probe ran  
+     master    FAIL BETA: the garage booted in beta and the probe ran   ), SwiftShader driver)","profile":"phone","room":"studio","preset":"laptop","soft":true,"bootSteps":11,"hardTimeout":false,"dialogs":[]})
+     branch FAIL   FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (50 list:50 (build 2026-12-07), 106 list:106 (build 2026-12-07), 107 list:107 (build 2026-12-07), 111 list:111 (build 2026-12-07))
+     branch FAIL   FAIL BETA: the ?beta=0 garage booted and the probe ran  ([ 133.0 s] FAIL the page crashed waiting for the garage | PLANE_SHOT {"ok":false,"code":1,"builds":[],"errors":[],"fails":[{"code":1,"why":"the page crashed waiting for the garage"}],"t":{"all":135.4},"dialogs":[]})
+     master FAIL   FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (50 list:50 (build 2026-12-07), 106 list:106 (build 2026-12-07), 107 list:107 (build 2026-12-07), 111 list:111 (build 2026-12-07))
+     master FAIL   FAIL BETA: the garage booted in beta and the probe ran  ([ 791.8 s] PROBE cub_2026-09-20_corrected threw timeout after 300000 ms | [ 911.9 s] FAIL cub_2026-09-20_corrected s: timeout after 120000 ms | PLANE_SHOT {"ok":false,"code":1,"builds":[{"file":"builds/cub_2026-09-20_corrected.json","views":[{"view":"s","t":120.1,"fail":"timeout after 120000 ms"}],"cageRows":892,"cageSame":892,"box":[-6,-0.243,-6,6,2.512,6],"t":48.4}],"errors":[],"fails":[{"code":1,"why":"cub_2026-09-20_corrected s: timeout after 120000 ms"}],"t":{"boot":431.2,"all":1035},"gpu":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","profile":"phone","room":"studio","preset":"laptop","soft":true,"bootSteps":11,"hardTimeout":false,"dialogs":[]})

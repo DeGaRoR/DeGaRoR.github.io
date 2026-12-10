@@ -524,3 +524,57 @@ total              2.6 s
 
 BATTERY: FAIL — never deliver red.
 ===== EXIT 1 2026-12-10T09:22:31Z
+===== 11/13 2026-12-10T09:22:34Z BETA on the built commit
+=== BETA ===
+BETA the beta rows' pictures on disk
+  ok   BETA: every beta row has a baked thumbnail and hero on disk (media/thumbs, media/heroes, its key)  (36 rows)
+  FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (50 list:50 (build 2026-12-07), 106 list:106 (build 2026-12-07), 107 list:107 (build 2026-12-07), 111 list:111 (build 2026-12-07))
+BETA the beta boot (?beta=1)
+  ok   BETA: the garage booted in beta and the probe ran
+  ok   BETA: the page is the beta (?beta=1 / flydiy.beta)
+  ok   BETA: the mode menu holds only Sandbox and Settings (story, career, garage-only, mission editor hidden)  (["sandbox","settings"])
+  ok   BETA: the plane list (Fleet, New Plane's real planes) is exactly official_planes.json's rows, in its order  (list [1,2,8,9,10,12,25,41,47,50,53,54,61,85,97,6,13,17,18,21,22,23,27,26,57,58,102,103,104,105,106,107,108,109,110,111] / file [1,2,8,9,10,12,25,41,47,50,53,54,61,85,97,6,13,17,18,21,22,23,27,26,57,58,102,103,104,105,106,107,108,109,110,111])
+  ok   BETA: the Fleet displays the authored order  (list:1,list:2,list:8,list:9,list:10,list:12,list:25,list:41,list:47,list:50,list:53,list:54,list:61,list:85,list:97,list:6,list:13,list:17,list:18,list:21,list:22,list:23,list:27,list:26,list:57,list:58,list:102,list:103,list:104,list:105,list:106,list:107,list:108,list:109,list:110,list:111)
+  ok   BETA: Risen is displayed as work in progress
+  ok   BETA: the candidates picker is empty (no planes in progress)  (candidates 0)
+  ok   BETA: New Plane's official pool is empty and New Plane can ask the flag (its pools and authored recreations hidden)  (pool 0, isBeta true)
+  ok   BETA: a fresh profile stands the plane list's row 1 itself (its own file, through the list's door)  (opened {"n":1,"file":"builds/cub_2026-09-20_corrected.json"} / row 1 "builds/cub_2026-09-20_corrected.json")
+  ok   BETA: every beta row's thumbnail and hero resolve through PLANE_THUMB on the live paths (the lists' own keys)  (36 rows)
+  ok   BETA: the plaque's Retake picture shoots the stand as the row's picture, read first by the lists (thumb and hero)  ({"key":"design:cub","data":true,"hero":true,"changed":true,"bytes":5327,"note":"picture taken - the lists show it now"})
+BETA the normal page (no flag)
+  ok   BETA: the normal garage booted and the probe ran
+  ok   BETA: the normal page is not the beta
+  ok   BETA: the normal mode menu keeps its other rows  (["career","careerSkip","sandbox","garage","missions","settings"])
+  ok   the full list includes reproductions, originals and WIP  (["reproduction","original","story","wip"])
+  ok   the full list starts with the same official roster and categorizes extra rows as WIP
+  ok   BETA: the normal page offers the candidates and the official pool  (candidates 19, pool 3)
+  ok   BETA (normal): a fresh profile stands the plane list's row 1 itself (its own file, through the list's door)  (opened {"n":1,"file":"builds/cub_2026-09-20_corrected.json"} / row 1 "builds/cub_2026-09-20_corrected.json")
+BETA leaving it (?beta=0, the flag remembered)
+  FAIL BETA: the ?beta=0 garage booted and the probe ran  ([ 133.0 s] FAIL the page crashed waiting for the garage | PLANE_SHOT {"ok":false,"code":1,"builds":[],"errors":[],"fails":[{"code":1,"why":"the page crashed waiting for the garage"}],"t":{"all":135.4},"dialogs":[]})
+GATE BETA: FAIL
+(exit code 1)
+
+──────── summary ────────
+BETA      FAIL   963.9 s
+total            963.9 s
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-10T09:38:38Z
+===== BETA on master d1120a3b8
+master side at d1120a3b8
+=== BETA ===
+BETA the beta rows' pictures on disk
+  ok   BETA: every beta row has a baked thumbnail and hero on disk (media/thumbs, media/heroes, its key)  (36 rows)
+  FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (50 list:50 (build 2026-12-07), 106 list:106 (build 2026-12-07), 107 list:107 (build 2026-12-07), 111 list:111 (build 2026-12-07))
+BETA the beta boot (?beta=1)
+  FAIL BETA: the garage booted in beta and the probe ran  ([ 791.8 s] PROBE cub_2026-09-20_corrected threw timeout after 300000 ms | [ 911.9 s] FAIL cub_2026-09-20_corrected s: timeout after 120000 ms | PLANE_SHOT {"ok":false,"code":1,"builds":[{"file":"builds/cub_2026-09-20_corrected.json","views":[{"view":"s","t":120.1,"fail":"timeout after 120000 ms"}],"cageRows":892,"cageSame":892,"box":[-6,-0.243,-6,6,2.512,6],"t":48.4}],"errors":[],"fails":[{"code":1,"why":"cub_2026-09-20_corrected s: timeout after 120000 ms"}],"t":{"boot":431.2,"all":1035},"gpu":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","profile":"phone","room":"studio","preset":"laptop","soft":true,"bootSteps":11,"hardTimeout":false,"dialogs":[]})
+BETA the normal page (no flag)
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+
+──────── summary ────────
+BETA      FAIL  1800.1 s
+total           1800.1 s
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-10T10:08:39Z
