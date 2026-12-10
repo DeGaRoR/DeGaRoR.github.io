@@ -1,0 +1,20 @@
+deleted flyDiy/career_core.2a5ef748.js   (built: not copied)
+modified flyDiy/dev.html   (built: not copied)
+modified flyDiy/index.html   (built: not copied)
+deleted flyDiy/media/world/jolene/premises/p_m34_m76.5cac7552.bin
+deleted flyDiy/media/world/jolene/premises/r_m33_m76.c747746a.bin
+deleted flyDiy/media/world/jolene/premises/r_m34_m76.b81ee381.bin
+deleted flyDiy/media/world/jolene/premises/t_default.4f1d5443.bin
+deleted flyDiy/media/world/jolene/premises/t_town.c5b978b7.bin
+modified flyDiy/src/core/city_packs.json
+modified flyDiy/src/core/premises_packs.json
+modified flyDiy/src/viewer/fleet_spots_pack.js
+modified flyDiy/sw.js   (built: not copied)
+modified flyDiy/tools/flight_core.js   (built: not copied)
+modified flyDiy/version.json   (built: not copied)
+added flyDiy/career_core.73bd27b8.js   (built: not copied)
+added flyDiy/media/world/jolene/premises/p_m34_m76.1b27fe96.bin
+added flyDiy/media/world/jolene/premises/r_m33_m76.4b428b04.bin
+added flyDiy/media/world/jolene/premises/r_m34_m76.d0dcb4ea.bin
+added flyDiy/media/world/jolene/premises/t_default.04a49ad4.bin
+added flyDiy/media/world/jolene/premises/t_town.dc93e58a.bin
