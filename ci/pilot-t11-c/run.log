@@ -435,3 +435,18 @@ wall            1078.9 s  (jobs 3)
 
 BATTERY: FAIL — never deliver red.
 ##### step 2 exit: 1
+##### step 3/3: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=$(($(nproc)-1)) --only=ARCHETYPES
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 30 s, ARCHETYPES/1 30 s, ARCHETYPES/2 30 s
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 60 s, ARCHETYPES/1 60 s, ARCHETYPES/2 60 s
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 90 s, ARCHETYPES/1 90 s, ARCHETYPES/2 90 s
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 120 s, ARCHETYPES/1 120 s, ARCHETYPES/2 120 s
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 150 s, ARCHETYPES/1 150 s, ARCHETYPES/2 150 s
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 180 s, ARCHETYPES/1 180 s, ARCHETYPES/2 180 s
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 210 s, ARCHETYPES/1 210 s, ARCHETYPES/2 210 s
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 240 s, ARCHETYPES/1 240 s, ARCHETYPES/2 240 s
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 270 s, ARCHETYPES/1 270 s, ARCHETYPES/2 270 s
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 300 s, ARCHETYPES/1 300 s, ARCHETYPES/2 300 s
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 330 s, ARCHETYPES/1 330 s, ARCHETYPES/2 330 s
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 360 s, ARCHETYPES/1 360 s, ARCHETYPES/2 360 s
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 390 s, ARCHETYPES/1 390 s, ARCHETYPES/2 390 s
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 420 s, ARCHETYPES/1 420 s, ARCHETYPES/2 420 s

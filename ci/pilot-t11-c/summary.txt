@@ -24,3 +24,5 @@
   FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
     FAIL 3d ...and stops on the stand  (907.2 m)
   GATE MISSIONFEAS: FAIL (2)
+## step 3/3: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=$(($(nproc)-1)) --only=ARCHETYPES   [exit running]
+  NO VERDICT ARCHETYPES (still running)
