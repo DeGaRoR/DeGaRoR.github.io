@@ -1,0 +1,15 @@
+perf-blocks-6: ab2ca83da (built, uncommitted)
+
+== step 1: node flyDiy/tools/_coverblocks_check.js --rows 4,8 (exit 0; whole output in rows4_8.txt)
+GATE COVERBLOCKS
+  ok   4 a cell in the making is in no block; every plant drawn has its birth  (343 frames mid-cell, up to 13050 plants drawn, 0 without)
+  ok   8 planted finer again and again before the rebuild: every plant drawn has its birth  (56884 drawn, 0 without, 108 cells planted meanwhile)
+  ok   8 the control: the first swap forgotten, and plants are drawn with no birth  (1427 of 56884)
+rows 4,8 alone: 0 failed
+
+== step 2: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=COVER,COVERGROW,COVERBLOCKS (exit 0)
+  GATE COVER: PASS
+  GATE COVERGROW: PASS
+  GATE COVERBLOCKS: PASS
+
+failing lines (tip), whole:

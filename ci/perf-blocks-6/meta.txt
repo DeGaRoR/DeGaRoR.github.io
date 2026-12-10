@@ -12,3 +12,5 @@ step1 cmd: node flyDiy/tools/_coverblocks_check.js --rows 4,8
 step1 exit: 0 11:17:37
 out: claude/ci-results-perf-blocks-6 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
 step2 cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=COVER,COVERGROW,COVERBLOCKS
+exit: 0
+end: 2026-12-10T11:27:53Z
