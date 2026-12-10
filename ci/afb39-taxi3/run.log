@@ -86,3 +86,4 @@ cub_w11_stand exit 1
 cub_w22_floats exit 0
 cub_SEA_floats exit 0
 cub_HOME_a exit 0
+cub_HOME_b exit 0
