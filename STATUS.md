@@ -1,12 +1,15 @@
-# WORKER-1 status, 2026-12-10T08:12:25Z
+# WORKER-1 status, 2026-12-10T08:15:53Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - deform-settle-up-2 since 08:12:19Z
+- last progress: 
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
+- perf-fc-3  ref=49eeeb9374fb3dad4a80196ca490969b3571ccf2
 - archaeo-a-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
 - archaeo-b-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
 - archaeo-c-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
@@ -30,6 +33,8 @@ a0-h124t, a0-h126n, a0-h127, a0-h133a, afb39-r3, archaeo-a-b, archaeo-a-m, boxfo
 - perf-mirown-1 (Perf Lead, 10 Dec): queued right after afb39-r3 (map reds jobs go first), ahead of deform-settle-up-2 and the REDS jobs. The 09:10Z deadline depends on when afb39-r3 ends. Step 2 (commit the built files and push claude/perf-lead-mirseen-built) is NOT done: WORKER-1 never commits built files. Steps 3 to 6 run on the uncommitted built tree; see the note in its summary.txt.
 
 - deform-ens-d56 (A0 REDS for Deform, 10 Dec): ea7d9ce84 with a build (not committed), node tools/_diag/ens_amp.js with no time limit, a partial push about every 20 min. Queued in reds-d56-1's old place after archaeo-d-b2; reds-d56-1 now runs right after it.
+
+- perf-fc-3 (Perf Lead, 10 Dec, needed by 11:00Z): FRAMECOST on base 312bc25e0, own 49eeeb937, grow3 1c9a63682, then base again, each built uncommitted, then the three compares. Queued right after deform-settle-up-2.
 
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
