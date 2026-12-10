@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-10T10:02:42Z
+# WORKER-1 status, 2026-12-10T10:10:41Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -10,6 +10,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 
 ## Queue, in order
 - perf-fc-3  ref=49eeeb9374fb3dad4a80196ca490969b3571ccf2
+- perf-fc-4  ref=cf9810f1d8ad34632f8019cb543a2433d1cd35e0
 - archaeo-a-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
 - archaeo-b-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
 - archaeo-c-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
@@ -45,6 +46,8 @@ a0-h124t, a0-h126n, a0-h127, a0-h133a, afb39-r3, archaeo-a-b, archaeo-a-m, boxfo
 - deform-taxi-0 (A0 REDS for Deform, 10 Dec): 3de9f0a94 (changed before start from c18e44bfd; HEAD~3 = d56dcfafc checked), with a build, nothing committed; queued right before deform-ens-d56. It stops if /tmp/core_today.js and /tmp/core_fix.js are identical.
 
 - float-rows (Planes seaplanes, 10 Dec): 18e69c091, no build, read-only probes; queued at the end of the lane queue (before the master baseline), a partial push about every 20 min.
+
+- perf-fc-3 changed (Perf Lead): grow3 dropped before it ran; base, own, base2 and their two compares stay. perf-fc-4 (Perf Lead, by 14:30Z): FRAMECOST on black c1f012ff0 and blocks4 cf9810f1d, built uncommitted, the compare and the reds side by side; queued right after perf-fc-3.
 
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
