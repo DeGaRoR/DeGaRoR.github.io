@@ -9567,6 +9567,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     if (ATMO_ON && typeof FMIST !== 'undefined' && FMIST.ON) FMIST.update(day, camera.position, world, typeof SOIL_WET !== 'undefined' ? SOIL_WET.at(day) : null);   // FOREST-MIST (?fmist only)
     // THE CLOUDS every frame (C1/C4): the drift, the eye (the probe's and the in-cloud slab's), the shadow's scalars - not gated on the sun's move below
     if (ATMO_ON && typeof CLOUDS !== 'undefined' && CLOUDS.ready) { CLOUDS.S.inShed = false; CLOUDS.update(day, camera, world); }
+    try { if (PAV && PAV.roadLodTick) PAV.roadLodTick(camera.position, !(typeof window !== 'undefined' && window.GFX && window.GFX.get && window.GFX.get().pavlod === 'full')); } catch (e) { PAV.ROADLOD.err = String(e && e.message || e); PAV.ROADLOD.set.forEach(L => { L.g.setIndex(L.fullAttr); L.g.setDrawRange(0, Infinity); }); PAV.ROADLOD.set.clear(); }   // ROAD-FAR-LOD
     try { stripLodApply(camera.position); } catch (e) { if (STRIPLOD) { STRIPLOD.err = String(e && e.message || e); STRIPLOD.meshes.forEach(pm => { const L = pm.userData.stripLod; if (L && pm.geometry !== L.near) pm.geometry = L.near; L.no = true; }); } }   // PAV-FAR-LOD: the far strips' form (gfx 'pavlod'; 'full' touches nothing)
     if (rigCur.manual) return;                                                          // the hand-placed sun: the LIGHT stops following the almanac; the weather does not
     // A clock cut (Codex, NIGHTVISIBILITY) or a P switch (G2620, the pre-exposure) must not fade yesterday's cube under
