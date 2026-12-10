@@ -2,13 +2,13 @@
 // node tools/_scratch_petrel_variants.js [build.json]     (from flyDiy/)
 'use strict';
 const fs = require('fs'), path = require('path'), C = require('./flight_core.js'), LB = require('./_load_build.js'), R = path.join(__dirname, '..');
-const J = JSON.parse(fs.readFileSync(path.join(R, process.argv[2] || 'builds/candidates/superpetrel_V4_2.json'), 'utf8')), S0 = J.spec || J, cl = o => JSON.parse(JSON.stringify(o)), f = (x, n) => x == null || !isFinite(x) ? '?' : (+x).toFixed(n == null ? 2 : n);
+const J = JSON.parse(fs.readFileSync(path.join(R, (process.argv[2] && !process.argv[2].startsWith('--') ? path.relative(R, path.resolve(process.argv[2])) : '') || 'builds/candidates/superpetrel_V4_2.json'), 'utf8')), S0 = J.spec || J, cl = o => JSON.parse(JSON.stringify(o)), f = (x, n) => x == null || !isFinite(x) ? '?' : (+x).toFixed(n == null ? 2 : n);
 // wing construction rows: 1 carbon 2 steel 3 fabric (wood) 4 alloy 5 aluFabric (the card's) 6 glass 7 fabricAlu 8 dtube
 const V = [['as the card', {}], ['both wings carbon (the real one has carbon spars in both)', { wgCons: 1, w2Cons: 1 }], ['lower wing carbon', { w2Cons: 1 }], ['upper wing carbon', { wgCons: 1 }],
   ['both aluminium spar + fabric', { wgCons: 7, w2Cons: 7 }], ['lower aluminium spar + fabric', { w2Cons: 7 }], ['upper aluminium spar + fabric', { wgCons: 7 }],
   ['both glass', { wgCons: 6, w2Cons: 6 }], ['both 13 % thick', { wgThick: 13, w2Thick: 13 }], ['both 14 % thick', { wgThick: 14, w2Thick: 14 }], ['lower 14 % thick', { w2Thick: 14 }], ['construction strong', { certCat: 2 }],
   ['carbon wings, 13 % thick', { wgCons: 1, w2Cons: 1, wgThick: 13, w2Thick: 13 }], ['flying wires (the real one has none)', { bpWires: 2 }]];
-for (const [name, rows] of V) { const t = Date.now(); try {
+for (const [name, rows] of process.argv.includes('--asis') ? [['the build as given', {}]] : V) { const t = Date.now(); try {
   const s = cl(S0); const miss = Object.keys(rows).filter(k => !(k in s.cage)); Object.assign(s.cage, rows);
   const g = LB.gameSpecFull({ v: s.v, spec: s }), sp = g.spec, mk = () => C.buildGen(C.genMigrateSpec(cl(sp))), def = mk(), cfg = { material: sp.fuselage && sp.fuselage.material, wingMaterial: C.genSurfKey(def.spec, 'wing', 0) };
   const nz = C.genCatNz ? C.genCatNz(def.spec) : 3.8, run = u => C.genLoadStatic(mk(), Object.assign({}, cfg, { limit: u / 1.5, ult: u }));
