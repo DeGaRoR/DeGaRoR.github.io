@@ -1,37 +1,3 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-10T08:12:39Z: cd flyDiy && node tools/_diag/inverted.js; echo "=== inverted exit $?" ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-settle-up-2
-=== CMD 2026-12-10T08:14:47Z: cd flyDiy && node tools/_dmg_settle_check.js; echo "=== DMGSETTLE exit $?" ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-settle-up-2
-  FAIL  metal trunk-0: every detached piece still at 15 s (fastest 0.070 m/s)
-  FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
-GATE DMGSETTLE: FAIL
-=== CMD 2026-12-10T08:16:34Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=2 --only=STOL,SIMWORKER,GEN,LIVERYSET ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-settle-up-2
-  FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 102.23 km/h, Vs0 78.64, TO 407 m)
-GATE STOL: FAIL
-GATE GEN: PASS
-GATE GEN: PASS
-GATE GEN: PASS
-GATE GEN: PASS
-GATE LIVERYSET: PASS
-GATE SIMWORKER: PASS
-=== CMD 2026-12-10T08:47:57Z: cd flyDiy && node tools/_dmg_scar_check.js; echo "=== DMGSCAR exit $?" ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-settle-up-2
-GATE DMGSCAR (677 s, 3 builds, the certificate stamped)
-  FAIL  2J 30 m/s into a trunk, 2.5 m out: 11 skipping run(s) the reader saw (3, 3, 4, 3, 5, 8, 3, 5, 6, 7, 5 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it - node 41 (5 touchdowns): 0 % in one gouge, 0 craters on it
-  FAIL  2J 30 m/s into a trunk, 2.5 m out: 14 skipping run(s) the reader saw (4, 3, 6, 6, 4, 5, 7, 14, 4, 3, 6, 12, 5, 3 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it - node 71 (3 touchdowns): 33 % in one gouge, 0 craters on it
-  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
-  FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
-GATE DMGSCAR: FAIL (4 of 111)
-=== CMD 2026-12-10T09:08:23Z: cd flyDiy && node tools/_dmg_fabric_check.js; echo "=== DMGFABRIC exit $?" ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-settle-up-2
-  FAIL  metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (000384a78d01)
-  FAIL  metal t0: damage OFF - the base's bits (8e9aa0cbfbc8), no tie store
-  FAIL  metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (38b20d658ef5)
-GATE DMGFABRIC: FAIL
-=== CMD 2026-12-10T09:10:21Z: cd flyDiy && node tools/_treecrash_check.js; echo "=== TREECRASH exit $?" ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-settle-up-2
-  FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 1.07 (wing, compression)
-  FAIL  cub/trunk25 against the reference: broken MOVED p 0.007, pieces MOVED p 0.001, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 52 (pooled p10-p90 spread 6.0); pieces median 2 -> 3 (pooled p10-p90 spread 2.0); work median 14567.8 -> 13400.7 (pooled p10-p90 spread 849.7)
-  FAIL  metal/trunk0 against the reference: broken MOVED p 0.003, pieces MOVED p 0.003, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 137 (pooled p10-p90 spread 77.0); pieces median 8 -> 9 (pooled p10-p90 spread 4.0); work median 36580.55 -> 70358.25 (pooled p10-p90 spread 45170.8)
-GATE TREECRASH: FAIL
-
-# parsed table (ID STATUS | first failing line)
 STOL FAIL | FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =,
 GEN PASS
 LIVERYSET PASS
@@ -46,3 +12,4 @@ BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-10T08:47:57Z
 === CMD exit=0 2026-12-10T09:08:23Z
 === CMD exit=0 2026-12-10T09:10:21Z
+=== CMD exit=0 2026-12-10T09:48:40Z
