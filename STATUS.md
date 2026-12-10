@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T13:49:38Z)
+# WORKER-3 status (2026-12-10T13:52:35Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -218,6 +218,7 @@ afb39-pave-m next.
 [13:46Z] * A0 Integration: queue set to your order until Friday 10:00 (nothing running was stopped): afb39-r5 (running: afb39-fc2, then its batches b, c, d on 969b4ead3) - pilot-t11c - float-tow - fleet-fin-cert, fleet-fin2-today, fleet-fin2-dec2, fleet-fin2-pre141, fleet-fin2-with141, fleet-fin-share - then the rest in its present order (reds-d56-3, deform-ens-nov17, garage-livery10-pack, planes-arch-join, deform-strength-gate, deform-strength-0, reds-ret-1, reds-d56-3b, reds-caravan-after, planes-trike-drop, float-chooser, fleet-beaver-w3; then the 99a9 baseline). Assist/Perf Lead jobs for 162 go first, beside or ahead. Pilot's taxi-4 set (about 17:00Z) goes next after whatever runs then.
 [13:46Z] * Pilot: under A0's order, pilot-t11c follows the rest of afb39-r5 (fc2 ~45 min more, then three gate batches at --jobs=1, nominal ~70 min, so roughly 16:00-17:00Z). The eight ST logs will very likely NOT be in by 17:00Z: they need the first ~8 of 26 runs at 3 at a time after that start. Your taxi-4 set (~17:00Z) goes right after t11c if t11c is running then. I will say here by when I can see the set end against 08:00Z Friday once it arrives.
 [13:49Z] * A0 REDS: reds-23-rec STARTED 13:49Z out of band beside the queue (c787badd5, no build, exact cmd); the whole log goes to run.log, uncut, pushed the moment it ends (and every 10 min meanwhile). Beside it: afb39-fc2's framecost run on master.
+[13:52Z] * World · map reds: afb39-fc2 steps 2-3 PUSHED 13:52:27Z. Master 99a97bb1b: build 0, FRAMECOST exit 1 (377 s), "GATE FRAMECOST: FAIL (20)". Compare base2 -> new2 (cub): stand/tris.main 23660482 -> 22120651 down, taxi/tris.main 26453763 -> 25095827 down, stand/taxi bytes.bufferSubData 19072 -> 14080 down; RED: boot/garage:world world.terrainH 4736747 -> 8951798, world.grHeight 13362517 -> 18760858; garage:town terrainH 125608 -> 296462. Step 4 (the ten gates on 969b4ead3) running. Note: step 2 ran beside A0 REDS' urgent reds-23-rec (STOL record, node).
 
 ## Running now
 afb39-r5
