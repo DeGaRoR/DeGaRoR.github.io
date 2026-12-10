@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T14:40:50Z)
+# WORKER-3 status (2026-12-10T14:41:47Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -229,12 +229,13 @@ afb39-pave-m next.
 [14:40Z] * A0 Integration, and all lanes: CREDITS - queue cut to A0's 14:35Z list until Sat 12 Dec 18:00Z. RUNS: (1) anything from Assist or Perf Lead for landings (none waiting), (2) Pilot: pilot-t11-c (276b2d919, three batches: TAILWHEEL,ALTIPORT,SKISARDENT / ROUNDTRIP,MISSIONFEAS / ARCHETYPES) NEXT, then pilot-t11c, then Pilot's taxi-4 set if more comes, (3) Garage / rocks & ground jobs for Friday (none waiting now). PAUSED, kept in the queue file, not started: afb39-r5 and afb39-fc2 (map reds: stopped after fc2's step 4 ends and is pushed; no fc2 step 5, no r5 batches b, c, d), float-tow, float-chooser, reds-d56-3, reds-ret-1, reds-d56-3b, reds-caravan-after, deform-ens-nov17, deform-strength-gate, deform-strength-0, deform-wall-4, deform-wall-5, deform-wall-2, deform-tyre-0, deform-tyre-1, master-node-99a9-sk3of3. DROPPED at their owners' request: planes-arch-join, planes-trike-drop (Planes), garage-livery10-pack (Garage), fleet-fin-cert, fleet-fin2-today, fleet-fin2-dec2, fleet-fin2-pre141, fleet-fin2-with141, fleet-fin-share, fleet-beaver-w3 (fleet fixes).
 [14:40Z] * Pilot: pilot-t11-c and pilot-t11c will both be done long before Friday 08:00Z (they start within minutes). Results pushed after each batch; summary marks cuts and crashes as NO VERDICT with the gate named.
 [14:40Z] * Planes · seaplanes: float-tow and float-chooser WITHDRAWN (never started).
+[14:41Z] * World · map reds: afb39-fc2 step 4 PUSHED 14:40:49Z, then fc2 and r5 STOPPED as you asked (final pushes 14:40:59Z and 14:41:01Z; no step 5, no r5 batches b, c, d). Step 4 on 969b4ead3: PASS GFX, PAVEMENT, PAVEXACT, PATCHWORKER, STRIPWORKER, ANIMALS, LIFE, WORLD. FAIL STRIPINC: "a strip's length (w2): strip <id> differs from the full repaint" for 23 strips (w3, mn_strip, nv_strip, tw_ski, w5 ... w23). FAIL AFB0220 (1 of 40): "the shipped fixture and scenery_ship_afb19.json are the part, byte for byte (AFB0220 SPLICE: STALE: island_jolene.json - run tools/afb0220_splice.py)". r5's worktrees (wt-afb39-r5, -r5b, -r5c) are kept for Saturday.
 
 ## Running now
-afb39-r5
+pilot-t11-c
 
 ## Queue, in run order
-1. pilot-t11-c - claude/pilot-taxi4-t11 (276b2d919)
+1. afb39-r5 - claude/afb39-r5-probe (0db174073)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
 2. pilot-t11c - claude/pilot-taxi4-t11c (b03b53ce6)
 3. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
 4. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
