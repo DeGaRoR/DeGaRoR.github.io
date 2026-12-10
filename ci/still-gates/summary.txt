@@ -1,0 +1,3 @@
+GFX PASS
+== GFX.log
+GFX PASS

@@ -1,0 +1,8 @@
+job: still-gates (World, ahead of everything; run in a side worktree beside pilot-thu2-b-x, which kept running)
+ref: claude/still-rocks
+sha: 6c915c813090de563845aa659982d064de43c0c0
+start: 2026-12-10T02:39:42Z
+nproc: 4
+node: v22.23.5
+build: 1 (built output not committed)
+one gate at a time (--verbose --jobs=3), a push after each; a gate whose own GATE line says FAIL is re-run at once on master d56dcfafc (../wt-m5, --no-build, its committed built files): <GATE>.master-d56dcfafc.log beside <GATE>.log
