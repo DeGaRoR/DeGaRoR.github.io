@@ -1,11 +1,10 @@
-# WORKER-2 status, 2026-12-10 11:26Z
+# WORKER-2 status, 2026-12-10 11:28Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **pilot-t4p9**, started 09:28Z: STEP 1, the short strips (no verdict of their own; one line per take-off, as printed):; STEP 2, TDLINE per plane (from its own GATE line):
 - **perf-blocks-4**, started 10:11Z: COMMITHYGIENE PASS; COVER PASS; COVERBLOCKS FAIL  FAIL 4 a cell in the making is in no block; every plant drawn has its birth  (0 frames mid-cell, 0 without); COVERBOOT PASS; COVERGROW PASS; COVERIDLE PASS; DMGSCAR NO VERDICT  ETIMEDOUT: [spawn error] ETIMEDOUT after 1800000 ms; FADES FAIL  FAIL 4 p
-- **fleet-beaver-power-2**, started 10:17Z
 - **plaintufts4**, started 11:02Z: BUILT PASS; COMMITHYGIENE PASS; COVER PASS; COVERBOOT PASS; COVERIDLE PASS; FADES PASS; GFX PASS; GREENGRASS PASS; LAWN PASS; SPLAT PASS; STAND PASS; SWAY PASS; WORLDRENDER PASS
 
 ## Waiting beside the queue (side worktrees)
@@ -39,6 +38,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 | bench-still-2 | 11:26 | end | _scratch_bench_still.js exit 0 2026-12-10T11:26:15Z (a scratch script, no GATE line); complete: JOB END benchstill seen; files written in ci/bench-still-2: 7 |
 | fleet-cards-3 step 2 | 10:24 | dropped |  |
 | bench-still | 10:32 | end | _scratch_bench_still.js exit 0 2026-12-10T10:32:41Z (a scratch script, no GATE line); complete: JOB END benchstill seen; files written in ci/bench-still: 3 |
+| fleet-beaver-power-2 | 11:27 | end | _scratch_beaver_power2.js exit 0 (a scratch script, no GATE line) |
 | fleet-beaver-power | 10:17 | dropped |  |
 | coverblack3 | 10:17 | end | master (cd flyDiy && node --max-old-space-size=6144 --expose-gc tools/_framecost_check.js --census cub > cub.master.json): exit 0, 24316 bytes, ended 2026-12-10T10:08:39Z; ref (cd flyDiy && node --max-old-space-size=6144 --expose-gc tools/_framecost_check.js --census cub > cub.ref.json): exit 0, 24311 bytes, ended 2026-12-10T10:17:28Z |
 | petrel-load | 10:02 | end | _scratch_petrel_load.js exit 0 (a scratch script, no GATE line); complete: JOB END petrelload seen |
