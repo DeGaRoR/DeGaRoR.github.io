@@ -1,0 +1,13 @@
+  DOOR AXIS: 5 aeroplanes, every door on one hinge line a run (co-axial < 1 mm, on the skin, on its edge)
+  ok   a fouling nose is caught by the cove check
+  ok   a radian of travel would be caught
+  ok   the stations are inset at the root
+  ok   the family discriminates
+  ok   a collapsed trailing edge is caught by the curb check
+  ok   two whole hinges on a two-faced station are caught by ONE FITTING
+  ok   the one fitting (the second face's legs only) passes ONE FITTING
+  ok   two barrels on one line pass DOOR AXIS
+  ok   the polyline placement (the corner and the slant) is caught by DOOR AXIS
+  ok   a barrel 1.2 mm off the line is caught by DOOR AXIS
+  6 wings, every control surface hung and clear
+GATE HINGE: PASS

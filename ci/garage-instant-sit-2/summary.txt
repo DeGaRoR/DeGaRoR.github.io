@@ -1,3 +1,5 @@
 
 == 1-hinge-287c28a91.log
 
+== 2-hinge-selftest.log
+
