@@ -302,3 +302,18 @@ wall              19.3 s  (jobs 3)
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-10T01:02:51Z
+===== CMD 5/7 2026-12-10T01:02:54Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=3 --only=TREES 2>&1 | tee /workspace/wt/ci/ws170-five/TREES.log; if grep -q '^GATE TREES: FAIL' /workspace/wt/ci/ws170-five/TREES.log; then echo '----- TREES FAILED on the branch: the same gate on master f1a3dfa03 (../wt-m5, --no-build, its committed built files) -----'; ( [ -d ../wt-m5 ] && git -C ../wt-m5 checkout -q --detach f1a3dfa0346e0b2eea411bd4a29e679f2ae3129a ) || git worktree add -q --detach ../wt-m5 f1a3dfa0346e0b2eea411bd4a29e679f2ae3129a; ( cd ../wt-m5/flyDiy && git log -1 --format='master side at %h' && node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=3 --only=TREES ) 2>&1 | tee /workspace/wt/ci/ws170-five/TREES.master-f1a3dfa03.log; fi
+=== TREES ===
+48 collections · 103 subjects · 205 rungs · 317 parts · 246 materials
+  maps 39.22 MB
+  551,223 vertices · 552,017 triangles · 11.03 MB
+  reach: Metlakatla cut, 3 of 48 collections unreached (birch_autumn, grass_scan, maple); the town on, 2 (birch_autumn, grass_scan)
+GATE TREES: PASS
+
+──────── summary ────────
+TREES     PASS    14.4 s
+total             14.4 s
+wall              14.4 s  (jobs 3)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T01:03:08Z
