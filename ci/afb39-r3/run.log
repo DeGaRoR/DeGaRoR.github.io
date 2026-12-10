@@ -1242,3 +1242,141 @@ total           3852.7 s
 wall            3486.2 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-10T06:17:36Z
+=== CMD 2026-12-10T06:17:36Z: [ -f ci/afb39-r3/STOPPED.txt ] && { echo "skipped: step 1 stopped ($(cat ci/afb39-r3/STOPPED.txt))"; exit 0; }; cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=2 --only=RWYTREES ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh afb39-r3
+[run_gates] 0/4 jobs done · running RWYTREES/0 30 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 60 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 90 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 120 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 150 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 180 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 210 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 240 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 270 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 300 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 330 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 360 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 390 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 420 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 450 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 480 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 511 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 541 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 571 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 601 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 631 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 661 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 691 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 721 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 751 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 781 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 811 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 841 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 871 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 901 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 931 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 961 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 991 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1021 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1051 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1081 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1111 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1141 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1171 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1201 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1231 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1261 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1291 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1321 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1351 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1381 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1411 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1441 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1471 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1501 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1531 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1561 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1591 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1622 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1652 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1682 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1712 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1742 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1772 s
+[run_gates] 1/4 jobs done · running RWYTREES/1 2 s
+[run_gates] 1/4 jobs done · running RWYTREES/1 32 s
+[run_gates] 1/4 jobs done · running RWYTREES/1 62 s
+[run_gates] 1/4 jobs done · running RWYTREES/1 92 s
+[run_gates] 1/4 jobs done · running RWYTREES/1 122 s
+[run_gates] 1/4 jobs done · running RWYTREES/1 152 s
+[run_gates] 1/4 jobs done · running RWYTREES/1 182 s
+[run_gates] 1/4 jobs done · running RWYTREES/1 212 s
+[run_gates] 1/4 jobs done · running RWYTREES/1 242 s
+[run_gates] 1/4 jobs done · running RWYTREES/1 272 s
+[run_gates] 1/4 jobs done · running RWYTREES/1 302 s
+[run_gates] 1/4 jobs done · running RWYTREES/1 332 s
+[run_gates] 1/4 jobs done · running RWYTREES/1 362 s
+[run_gates] 1/4 jobs done · running RWYTREES/1 392 s
+[run_gates] 1/4 jobs done · running RWYTREES/1 422 s
+[run_gates] 1/4 jobs done · running RWYTREES/1 452 s
+[run_gates] 2/4 jobs done · running RWYTREES/2 18 s
+[run_gates] 2/4 jobs done · running RWYTREES/2 48 s
+[run_gates] 2/4 jobs done · running RWYTREES/2 78 s
+[run_gates] 2/4 jobs done · running RWYTREES/2 108 s
+[run_gates] 2/4 jobs done · running RWYTREES/2 138 s
+[run_gates] 2/4 jobs done · running RWYTREES/2 168 s
+[run_gates] 2/4 jobs done · running RWYTREES/2 198 s
+[run_gates] 2/4 jobs done · running RWYTREES/2 228 s
+[run_gates] 2/4 jobs done · running RWYTREES/2 258 s
+[run_gates] 3/4 jobs done · running RWYTREES/3 4 s
+[run_gates] 3/4 jobs done · running RWYTREES/3 34 s
+[run_gates] 3/4 jobs done · running RWYTREES/3 64 s
+[run_gates] 3/4 jobs done · running RWYTREES/3 94 s
+[run_gates] 3/4 jobs done · running RWYTREES/3 125 s
+=== RWYTREES ===
+--- shard 0/4 (1800.1 s) ---
+GATE RWYTREES - the trees by the runways (core + full)
+  ok   1 Jolene's runway clearances are named  (fans a36~x a46~x a48~x a50~x a51~x a62~x a63~x a71~x a72~x mn_x_fan_n nv_fan_s x_fan3_0 x_fan_w1_0 | boxes 26 | shoulders )
+  ok   1 today lifts none  (0 lifted: none)
+  ok   1 map lifts box+fan  (39 lifted: box+fan)
+  ok   1 mapx lifts box  (26 lifted: box)
+  ok   3 today: no collidable tree on paving  (24634 trees; 0 on paving, 0 on a side)
+  ok   5 today: every collidable tree stands where the fill may plant (one rule)  (0 outside it)
+  ok   4 today: the analytic world's corridor is not the island's  (15 collidable trees in |z| < 60, -3300 < x < 150)
+  ok   4 today: no collidable tree inside the aerodrome box the fill keeps (no unseen hitbox)  (0 inside)
+  ok   3 map: no collidable tree on paving or its drawn side  (24711 trees; 0 on paving, 0 on a side)
+  ok   5 map: every collidable tree stands where the fill may plant (one rule)  (0 outside it)
+  ok   4 map: the analytic world's corridor is not the island's  (15 collidable trees in |z| < 60, -3300 < x < 150)
+  ok   3 mapx: no collidable tree on paving or its drawn side  (24695 trees; 0 on paving, 0 on a side)
+  ok   5 mapx: every collidable tree stands where the fill may plant (one rule)  (0 outside it)
+  ok   4 mapx: the analytic world's corridor is not the island's  (15 collidable trees in |z| < 60, -3300 < x < 150)
+  ok   4 mapx: the shoulders and the fans stay clear  (0 inside)
+  ok   4 map: 13/31 has its woods nearer than today on both sides, and no side of 13/31 or 02/20 farther  (nearer HOME L, HOME R | HOME L 50.8 -> 39.0, HOME R 46.9 -> 33.2, w2 L 70.5 -> 70.5, w2 R 40.5 -> 40.5)
+  ok   6 map: every stand's way out clears every collidable tree by the widest half-span (twinBush 8 m)  (least margin 21.3 m)
+  ok   6 map: every runway's centreline clears every collidable tree by the widest half-span  (least margin 8.8 m)
+  ok   6 map: 13/31's climb-out and approach clear a 5 % surface over the collidable trees  (7.5 m under it at worst (past end 0, 162 m out))
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+--- shard 1/4 (464.1 s) ---
+ok   8 map: the Cessna 172 (F-HCSN) flies Jolene AFB 13/31's circuit (airborne >= 30 m) to a stop and touches no tree  (STOPPED at 663 s, highest 342 m over the ground, completed; nearest node to a tree cylinder (below its top): taxi 49.8 m, roll 61.5 m, climb 69.9 m, circuit none within 64 m, final none within 64 m, landing 70.2 m)
+GATE RWYTREES: PASS
+[stderr]
+SHARD 1/4: 1 of 4 heavy jobs
+--- shard 2/4 (283.8 s) ---
+ok   8 map: the Cub flies Jolene AFB 13/31's circuit (airborne >= 30 m) to a stop and touches no tree  (STOPPED at 639 s, highest 314 m over the ground, completed; nearest node to a tree cylinder (below its top): taxi 49.8 m, roll 75.8 m, climb 69.1 m, circuit none within 64 m, final none within 64 m, landing 70.1 m)
+GATE RWYTREES: PASS
+[stderr]
+SHARD 2/4: 1 of 4 heavy jobs
+--- shard 3/4 (127.4 s) ---
+ok   8 map: the Cub flies East Point Clearing's circuit (airborne >= 30 m) to a stop and touches no tree  (STOPPED at 250 s, highest 242 m over the ground, completed; nearest node to a tree cylinder (below its top): taxi 70.0 m, roll 74.3 m, climb 21.5 m, circuit none within 64 m, final none within 64 m, landing 43.2 m)
+GATE RWYTREES: PASS
+[stderr]
+SHARD 3/4: 1 of 4 heavy jobs
+(shard partition disagrees: none 1/4 1/4 1/4 — a heavy job was dropped or flown twice)
+
+──────── summary ────────
+RWYTREES  FAIL  1800.1 s  [4 shards]
+total           1800.1 s
+wall            2675.4 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

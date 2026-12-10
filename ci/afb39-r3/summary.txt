@@ -65,6 +65,12 @@ GATE DESTTO: PASS
   FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
 GATE DESTTO: FAIL
 GATE DESTTO: PASS
+=== CMD 2026-12-10T06:17:36Z: [ -f ci/afb39-r3/STOPPED.txt ] && { echo "skipped: step 1 stopped ($(cat ci/afb39-r3/STOPPED.txt))"; exit 0; }; cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=2 --only=RWYTREES ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh afb39-r3
+GATE RWYTREES - the trees by the runways (core + full)
+[spawn error] ETIMEDOUT after 1800000 ms
+GATE RWYTREES: PASS
+GATE RWYTREES: PASS
+GATE RWYTREES: PASS
 
 # parsed table (ID STATUS | first failing line)
 MAPBAKE PASS
@@ -98,6 +104,7 @@ TAKEOFF FAIL | FAIL turn-around (cub, East Point): never off the strip — 7.5 s
 TAXICLEAR FAIL (2/4 shards: FAIL (2) FAIL (1)) | FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
 LINEUP FAIL (6) | FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
 DESTTO FAIL (1/3 shards: FAIL) | FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+RWYTREES CUT (0/3 shards: ) | [spawn error] ETIMEDOUT after 1800000 ms
 === CMD exit=0 2026-12-10T04:37:13Z
 === CMD exit=0 2026-12-10T05:00:27Z
 BATTERY: FAIL — never deliver red.
@@ -106,4 +113,6 @@ BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-10T05:12:17Z
 BATTERY: PASS
 === CMD exit=0 2026-12-10T05:19:27Z
+BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-10T06:17:36Z
 BATTERY: FAIL — never deliver red.
