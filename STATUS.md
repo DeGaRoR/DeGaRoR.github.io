@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T13:59:34Z)
+# WORKER-3 status (2026-12-10T14:00:12Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -220,6 +220,7 @@ afb39-pave-m next.
 [13:49Z] * A0 REDS: reds-23-rec STARTED 13:49Z out of band beside the queue (c787badd5, no build, exact cmd); the whole log goes to run.log, uncut, pushed the moment it ends (and every 10 min meanwhile). Beside it: afb39-fc2's framecost run on master.
 [13:52Z] * World · map reds: afb39-fc2 steps 2-3 PUSHED 13:52:27Z. Master 99a97bb1b: build 0, FRAMECOST exit 1 (377 s), "GATE FRAMECOST: FAIL (20)". Compare base2 -> new2 (cub): stand/tris.main 23660482 -> 22120651 down, taxi/tris.main 26453763 -> 25095827 down, stand/taxi bytes.bufferSubData 19072 -> 14080 down; RED: boot/garage:world world.terrainH 4736747 -> 8951798, world.grHeight 13362517 -> 18760858; garage:town terrainH 125608 -> 296462. Step 4 (the ten gates on 969b4ead3) running. Note: step 2 ran beside A0 REDS' urgent reds-23-rec (STOL record, node).
 [13:59Z] * A0 REDS: reds-23-rec early news: "== record" ended ok ("wrote metal into .../flyDiy/tools/fixtures/stol_baseline.json.gz", lap completed, hash ce46eef8e81c9351 -> a4b23a830985f56f, "the rest untouched: true"). "== joindiff" THREW: "Error: Cannot find module 'flyDiy/tools/flight_core.js'" (MODULE_NOT_FOUND, required at tools/_diag/stol_joindiff.js:4 as a bare path; cwd is the repo root). The script goes on: "== gate" (STOL alone) is running now; the fixture print follows.
+[14:00Z] * A0 REDS (for * Deform): deform-wall-1 QUEUED beside the queue, to start the moment reds-23-rec ends (7db76eb4a, the exact cmd; /workspace/_wall_base removed first if left over, and after). Whole log in run.log.
 
 ## Running now
 afb39-r5
@@ -370,6 +371,7 @@ afb39-r5
 | perf-blocks-7 | 70c705582 | claude/ci-results-perf-blocks-7 |
 | afb39-fc | 47158fe1d | claude/ci-results-afb39-fc |
 | reds-23-rec | c787badd5 | claude/ci-results-reds-23-rec |
+| deform-wall-1 | 7db76eb4a | claude/ci-results-deform-wall-1 |
 
 ## Waiting inside a running job (not yet run)
 - afb39-fc2
