@@ -5,6 +5,15 @@ DMGTYRE FAIL  FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the
     FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
     FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 51.3 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
     GATE DMGTYRE: FAIL (5)
+SKISARDENT FAIL  FAIL POWDER, TAKE-OFF downhill: off in null m (null m of the strip left), 15 m over the lift-off point at null m, no damage
+    GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
+    FAIL POWDER, TAKE-OFF downhill: off in null m (null m of the strip left), 15 m over the lift-off point at null m, no damage
+    FAIL PACKED, TAKE-OFF: off in null m (null m left), no damage
+    FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 5009 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+    GATE SKISARDENT: FAIL (3)
+TAILWHEEL FAIL  FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
+    FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
+    GATE TAILWHEEL: FAIL (1)
 UNIFY FAIL  FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [short, STOL] | judged NO
     FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [short, STOL] | judged NO
     GATE UNIFY: FAIL
@@ -27,3 +36,13 @@ UNIFY FAIL  FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the
     FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [short] FAULTS off-strip (asked: short)
     GATE UNIFY: FAIL
     GATE UNIFY: PASS
+== master-5802d55cc-3.log
+SKISARDENT FAIL  FAIL POWDER, TAKE-OFF downhill: off in null m (null m of the strip left), 15 m over the lift-off point at null m, no damage
+    GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
+    FAIL POWDER, TAKE-OFF downhill: off in null m (null m of the strip left), 15 m over the lift-off point at null m, no damage
+    FAIL PACKED, TAKE-OFF: off in null m (null m left), no damage
+    FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 5009 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+    GATE SKISARDENT: FAIL (3)
+TAILWHEEL FAIL  FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
+    FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
+    GATE TAILWHEEL: FAIL (1)
