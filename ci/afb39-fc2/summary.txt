@@ -1,4 +1,5 @@
 afb39-fc2: new 969b4ead3, base master 99a97bb1b (each built in its own worktree, nothing committed, no cook)
+(stopped after step 4: step 5 not run, as map reds asked)
 new 969b4ead3 build exit: 0
 step 1 framecost new2 exit: 1 (412 s, 13:45:56)
 master 99a97bb1b build exit: 0
