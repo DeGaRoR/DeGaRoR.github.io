@@ -16,14 +16,14 @@
 //                 its finish, no sticker resolved, its decal block (aeroDecalsFor + aeroSetDecals on the vendor three)
 //                 everything it wore kept (nothing dropped by the budget) and no slot on page 15; and saving it
 //                 through the editor (finishFromSpec -> finishToSpec) gives back its own finish, byte for byte
-//   5 PLACEMENT   the rows -> the decal: Side 0/1/2 -> uDecE.z 0/+R/-R (R = AERO_VINYL_RIGHT), Mir -> uDecC.w
+//   5 PLACEMENT   the rows -> the decal: Side 0/1/2 -> the slot's one 0/+R/-R (R = AERO_VINYL_RIGHT), Mir -> its noMirror (both packed in uDecC.w)
 //                 (noMirror), Tgt / Mode the livery layer's tables, the ink's height = the size row exactly (the cell's
 //                 margin grown out), the width = the size x the mark's aspect, the rect = the slot's own cell of page
 //                 15 (four disjoint cells, none outside the page, none on pages 0-14), the order kit < stickers <
 //                 registration, and the worst case (5 kit + 4 stickers + both registrations + strip + master = 13)
 //                 kept whole inside AERO_MAXD = 15, and with LIVERY-TEXT's six pieces on (the user's cap: a shared budget - the
 //                 fixed markings and the text always, the kit
-//                 then the stickers give way from the last, `dropped` counted); uDecE.x 2 for a sticker (a float takes it); parked.js's usedPages reads the cells back as page 15 (a parked aeroplane's
+//                 then the stickers give way from the last, `dropped` counted); sdf 2 for a sticker (a float takes it); parked.js's usedPages reads the cells back as page 15 (a parked aeroplane's
 //                 atlas copy holds the pages its stickers read)
 //   6 THE DRAW    aeroVinylDraw on a recording canvas: the mark's every ring traced inside its slot's ink box and
 //                 touching all four sides of it (fitted, aspect kept), filled even-odd in the picked colour (the trim
@@ -299,7 +299,7 @@ function run(SRC) {
     const Ls = A.aeroVinylLayers(D, 0xabcdef);
     check(Ls.length === 4 && Ls.map(l => l.slot).join() === '0,1,2,3', 'four stickers, one per slot');
     const one = Ls.map(l => l.place.one), nm = Ls.map(l => l.place.noMirror);
-    const code = sg => (sg > 0 ? 1 : 2);   // a flank's sign -> LIVERY-TEXT's uDecE.z code
+    const code = sg => (sg > 0 ? 1 : 2);   // a flank's sign -> LIVERY-TEXT's one-side code
     check(one.join() === [0, code(Rt), code(-Rt), code(-Rt)].join() && one.join() === '0,2,1,1', 'sides: both 0, the right flank 2 (-x), the left 1 (+x)', one.join());
     check(nm.join() === '0,1,0,1', 'mirror -> noMirror', nm.join());
     // MEASURED (stickers_shot.js --probe, 9 Nov): +x is the left flank and reads a noMirror decal as drawn, so the right
@@ -343,8 +343,8 @@ function run(SRC) {
     check(lastKit < firstSt && lastSt < reg, 'the paint order: the kit, then the stickers, then the registration', pages.join(','));
     A.aeroSetDecals(THREE, r.list);
     const ez = [], cw = [], bs = [];
-    for (let i = 0; i < U.uDecN.value; i++) if (r.list[i].page === 15) { ez.push(U.uDecE.value[i].z); cw.push(U.uDecC.value[i].w); bs.push(U.uDecB.value[i].toArray().map(v => +v.toFixed(6)).join(',')); }
-    check(ez.join() === '0,2,1,1' && cw.join() === '0,1,0,1', 'aeroSetDecals hands the sides (uDecE.z) and the mirror (uDecC.w)', ez.join() + ' / ' + cw.join());
+    for (let i = 0; i < U.uDecN.value; i++) if (r.list[i].page === 15) { { const q = A.aeroDecUnpack(U.uDecC.value[i].w); ez.push(q.one); cw.push(q.noMirror); } bs.push(U.uDecB.value[i].toArray().map(v => +v.toFixed(6)).join(',')); }
+    check(ez.join() === '0,2,1,1' && cw.join() === '0,1,0,1', 'aeroSetDecals hands the sides and the mirror (LIVERY-10: unpacked from uDecC.w)', ez.join() + ' / ' + cw.join());
     check(bs.join(';') === cells.map(c => c.map(v => +v.toFixed(6)).join(',')).join(';'), 'aeroSetDecals hands each sticker its cell\'s rect (uDecB)');
     // parked.js's usedPages (a parked aeroplane's atlas copy holds the pages its block reads): the sticker cells map to
     // page 15 and every whole page to itself
@@ -369,10 +369,10 @@ function run(SRC) {
             pg.indexOf(15) > pg.indexOf(3) && pg.lastIndexOf(15) < pg.findIndex(p => p >= 8 && p <= 13),
         'with six text pieces on: 15 slots - the text and the fixed kept, the four stickers, the first kit layer; 4 dropped; paint order kit, stickers, text', t && t.err ? t.err : pg.join(',') + ' dropped ' + t.dropped);
     }
-    // stickers are a distance field that is NOT lettering (uDecE.x 2: a float takes them); the registration's is (1)
-    { const ex = r.list.map((d, i) => d.page === 15 ? U.uDecE.value[i].x : null).filter(v => v != null);
-      const er = r.list.map((d, i) => d.page === 0 ? U.uDecE.value[i].x : null).filter(v => v != null);
-      check(ex.length === 4 && ex.every(v => v === 2) && er.length === 2 && er.every(v => v === 1), 'uDecE.x: 2 for a sticker (floats take it), 1 for the registration (floats decline it)', ex.join() + ' / ' + er.join()); }
+    // stickers are a distance field that is NOT lettering (sdf 2: a float takes them); the registration's is (1)
+    { const ex = r.list.map((d, i) => d.page === 15 ? A.aeroDecUnpack(U.uDecC.value[i].w).sdf : null).filter(v => v != null);
+      const er = r.list.map((d, i) => d.page === 0 ? A.aeroDecUnpack(U.uDecC.value[i].w).sdf : null).filter(v => v != null);
+      check(ex.length === 4 && ex.every(v => v === 2) && er.length === 2 && er.every(v => v === 1), 'sdf: 2 for a sticker (floats take it), 1 for the registration (floats decline it)', ex.join() + ' / ' + er.join()); }
     // THE BUDGET (the user's cap of 15): more fixed markings than today forces the trim - the fixed ones are all kept, the
     // kit gives way first (its last layers), then the stickers (their last slots); `dropped` counts what found no slot
     for (const [nx, want] of [[6, { kit: [3, 4, 5], st: 4, drop: 2 }], [9, { kit: [], st: 4, drop: 5 }], [12, { kit: [], st: 1, drop: 8 }]]) {
@@ -435,13 +435,13 @@ function run(SRC) {
   }
 
   // 7 SOURCE -----------------------------------------------------------------------------------------------------
-  // (LIVERY-TEXT's convention, on master since L39: uDecE.z 1 = the +x side, 2 = the -x side - the stickers use it as is)
+  // (LIVERY-TEXT's convention, on master since L39: one 1 = the +x side, 2 = the -x side - the stickers use it as is)
   check(/float aSg = \(aOne > 1\.5\) \? -1\.0 : 1\.0;/.test(SRC.skin) && /step\(-0\.02, aeroA\.x \* aSg\) \* step\(0\.0, vCraftNrm\.x \* aSg\)/.test(SRC.skin) &&
         /mix\(1\.0, aSide, step\(0\.5, aOne\)\)/.test(SRC.skin), 'the shader\'s one-side test: 1 the +x side, 2 the -x side');
   check(/d\.one === true \? 1 : Math\.max\(0, Math\.min\(2, Math\.round\(\+d\.one \|\| 0\)\)\)/.test(SRC.skin), 'aeroSetDecals hands the side code (0 / 1 / 2)');
   check(/const AERO_MAXD = 15;/.test(SRC.skin) && /#define AERO_MAXD 15\n/.test(SRC.skin), 'both AERO_MAXDs are 15 (the user\'s cap)');
-  check(/float aLet = step\(0\.5, uDecE\[di\]\.x\) \* step\(uDecE\[di\]\.x, 1\.5\);/.test(SRC.skin) && /\(1\.0 - aLet \* step\(uDecOk, 0\.75\)\)/.test(SRC.skin) &&
-        /float aSdf = step\(0\.5, uDecE\[di\]\.x\);/.test(SRC.skin), 'the shader: a float declines letters (uDecE.x 1) and takes a sticker (2); both thresholded as a field');
+  check(/float aLet = step\(0\.5, dSdf\) \* step\(dSdf, 1\.5\);/.test(SRC.skin) && /\(1\.0 - aLet \* step\(uDecOk, 0\.75\)\)/.test(SRC.skin) &&
+        /float aSdf = step\(0\.5, dSdf\);/.test(SRC.skin), 'the shader: a float declines letters (dSdf 1) and takes a sticker (2); both thresholded as a field');
   check(/\['src\/viewer', 'livery_marks\.js'\]/.test(SRC.build) && /lazy: \[/.test(SRC.build), 'livery_marks.js is in build.js MANIFEST.lazy');
   check(/FLYDIY_LAZY\('livery_marks'\)/.test(SRC.skin), 'aeroskin asks the lazy loader for it');
   check(/await A\.aeroVinylWait\(spec\)/.test(SRC.flown), 'the flown bake waits for the marks before it draws (its cache is keyed by the build)');
