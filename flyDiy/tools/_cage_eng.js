@@ -1597,6 +1597,9 @@ function engPlace(ctx, prev) {
   dispose(group); group = null;
   window.CAGE_ENG_LOST = null;
   battDispose(); BATT_REC = null;   // WS-252: the last build's battery, wherever it stood
+  // OPEN-ORDER (10 Dec): AND THE LAST BUILD'S ENGINE. A build with the engine off returned below with it still standing: the LS4
+  // opened after the Cub was refused for the Cub's propeller, and the join wrote the Cub's engine place into its spec (flown)
+  window.CAGE_ENG = null; window.CAGE_COOL_HEADS = null;
   if (!P.engOn) return null;
 
   const FS = (CG2 && CG2.CAGE_UNIT || 1) * (P.planeScale || 1);
@@ -1619,7 +1622,6 @@ function engPlace(ctx, prev) {
   if (units.length < want) window.CAGE_ENG_LOST = { mount: mountK, want, got: units.length, why: whyLost };
   if (!units.length) {
     if (stat) stat.textContent += '  ·  engine: ' + whyLost;
-    window.CAGE_ENG = null;
     return null;
   }
   if (units.length < want && stat) stat.textContent += '  ·  engine: ' + units.length + ' of ' + want + ' drawn — ' + whyLost;
