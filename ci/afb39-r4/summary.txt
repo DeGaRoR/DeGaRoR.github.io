@@ -1,57 +1,24 @@
-== c172_w20_a  (exit 0)
-  cmd: cd /workspace/wt-afb39-r4/flyDiy && FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js c172 --world jolene --from w20 --to w20 --stand --taxi-in --wind 2,3.4 --max 1200 --csv flights/c172_w20_a.csv
-  TAXI@0 STOP@186.7 HOLD@187.8 ROLL@189.8 LIFTOFF@204 CLIMB@218.3 CROSSWIND@259.9 DOWNWIND@310.3 BASE@390.5 FINAL@448.2 FLARE@512.7 ROLLOUT@517.9 TAXI@537.1 STOPPED@995.4
-  taxi in: stopped 445.1 m from the stand
-  ! 537.1s taxi-in: taxiing in to the stand, 1242 m
-  ! 995.4s taxi-timeout: the route took 458 s — stopping where it is
-  completed at 995.4 s (1703 s wall)
-
-== c172_w20_b  (exit 0)
-  cmd: cd /workspace/wt-afb39-r4/flyDiy && FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js c172 --world jolene --from w20 --to w20 --stand --taxi-in --wind -2,-3.4 --max 1200 --csv flights/c172_w20_b.csv
-  TAXI@0 STOP@138.2 HOLD@138.3 ROLL@140.3 LIFTOFF@156.3 CLIMB@170.9 CROSSWIND@213.3 DOWNWIND@263.6 BASE@344.3 FINAL@402.1 FLARE@467.3 ROLLOUT@472.5 TAXI@490.8 STOPPED@1085.9
-  taxi in: stopped 72.7 m from the stand
-  ! 170.9s vx-climb: ground ahead above the aeroplane — climbing at Vx 32.7 m/s until clear
-  ! 490.8s taxi-in: taxiing in to the stand, 1648 m
-  ! 1085.9s taxi-timeout: the route took 595 s — stopping where it is
-  completed at 1085.9 s (1923 s wall)
-
-== cub_w20_a  (exit 0)
-  cmd: cd /workspace/wt-afb39-r4/flyDiy && FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js cub --world jolene --from w20 --to w20 --stand --taxi-in --wind 2,3.4 --max 1200 --csv flights/cub_w20_a.csv
-  TAXI@0 STOP@187.8 HOLD@188.3 ROLL@190.3 LIFTOFF@199.4 CLIMB@208.4 CROSSWIND@266 DOWNWIND@298.7 BASE@383 FINAL@416.6 FLARE@513.3 ROLLOUT@518 TAXI@529.2 STOPPED@1023.4
-  taxi in: stopped 34.4 m from the stand
-  ! 208.4s vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear
-  ! 529.2s taxi-in: taxiing in to the stand, 1348 m
-  ! 720.5s pivot: a 174 deg turn tighter than the wheels steer (11.3 m) — turning on the spot
-  ! 1023.4s taxi-timeout: the route took 494 s — stopping where it is
-  completed at 1023.4 s (979 s wall)
-
-== jodel_w20_a  (exit 0)
-  cmd: cd /workspace/wt-afb39-r4/flyDiy && FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js jodel --world jolene --from w20 --to w20 --stand --taxi-in --wind 2,3.4 --max 1200 --csv flights/jodel_w20_a.csv
-  TAXI@0 STOP@187.1 HOLD@187.7 ROLL@189.7 LIFTOFF@201.6 CLIMB@212.9 CROSSWIND@273.6 DOWNWIND@310.2 BASE@394.7 FINAL@434.4 FLARE@510 ROLLOUT@516.4 TAXI@527.1 STOPPED@1019.3
-  taxi in: stopped 368.2 m from the stand
-  ! 527.1s taxi-in: taxiing in to the stand, 1342 m
-  ! 716.9s pivot: a 174 deg turn tighter than the wheels steer (9.2 m) — turning on the spot
-  ! 1019.3s taxi-timeout: the route took 492 s — stopping where it is
-  completed at 1019.3 s (1661 s wall)
-
-== cub_w20_b  (exit 0)
-  cmd: cd /workspace/wt-afb39-r4/flyDiy && FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js cub --world jolene --from w20 --to w20 --stand --taxi-in --wind -2,-3.4 --max 1200 --csv flights/cub_w20_b.csv
-  TAXI@0 STOP@119.4 HOLD@119.6 ROLL@121.6 LIFTOFF@132.7 CLIMB@141.7 CROSSWIND@199.9 DOWNWIND@232.2 BASE@316.6 FINAL@350.2 FLARE@449.2 ROLLOUT@454 TAXI@464.9 STOPPED@931.3
-  taxi in: stopped 1.3 m from the stand
-  ! 92.6s pivot: a 157 deg turn tighter than the wheels steer (11.3 m) — turning on the spot
-  ! 141.7s vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear
-  ! 464.9s taxi-in: taxiing in to the stand, 1751 m
-  ! 747.5s pivot: a turn of 65 deg that the wheels (11.3 m) cannot steer on the route - turning on the spot
-  completed at 931.3 s (907 s wall)
-
-== jodel_w20_b  (exit 0)
-  cmd: cd /workspace/wt-afb39-r4/flyDiy && FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js jodel --world jolene --from w20 --to w20 --stand --taxi-in --wind -2,-3.4 --max 1200 --csv flights/jodel_w20_b.csv
-  TAXI@0 STOP@120.4 HOLD@120.5 ROLL@122.5 LIFTOFF@136.6 CLIMB@147.5 CROSSWIND@209.3 DOWNWIND@245.4 BASE@330 FINAL@369.4 FLARE@446.4 ROLLOUT@452.8 TAXI@458.7 STOPPED@951.1
-  taxi in: stopped 1.3 m from the stand
-  ! 92.2s pivot: a 157 deg turn tighter than the wheels steer (9.2 m) — turning on the spot
-  ! 147.6s vx-climb: ground ahead above the aeroplane — climbing at Vx 24.6 m/s until clear
-  ! 452.4s wings-level: the rudder eased off: the aileron on its stop against 9 deg of bank (0 deg of sideslip)
-  ! 458.7s taxi-in: taxiing in to the stand, 1777 m
-  ! 460.2s pivot: a turn of 53 deg that the wheels (9.2 m) cannot steer on the route - turning on the spot
-  completed at 951.1 s (1726 s wall)
-
+## step 1/8: cd flyDiy && { node tools/build.js && node tools/premises_cook.js --island jolene && node tools/town_kit.js --table && node tools/city_cook.js --island jolene && node tools/map_bake.js && node tools/fleet_spots.js --cook && node tools/build.js; } > /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r4/cooks.log 2>&1; rc=$?; [ $rc -ne 0 ] && touch /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r4/.cookfail; echo "cooks exit $rc"; tail -15 /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r4/cooks.log; cd .. && bash /tmp/claude-0/s/289104190658/scratchpad/r4_tree.sh; exit $rc   [exit 0]
+  cooked src/viewer/fleet_spots_pack.js: w2 12, xw_rough 0, HOME 12, w3 12, SEA 12, mk_sea 12, mn_strip 0, nv_strip 3, tw_ski 0, w5 7, w6 3, w7 12, w4 12, w8 12, w1 3, cb_sea 12, mt_strip 0, w9 12, w10 0, w11 12, w12 0, w13 12, w14 12, w15 3, w16 1, w17 0, w18 12, w19 0, w20 12, w21 12, w22 0, w23 12
+  tools/flight_core.js (5188.1 KB), index.html (20742.5 KB), dev.html (151.2 KB), career_core.73bd27b8.js (684.7 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build e9028e58dcb1 (490 named inputs), 3742 ms
+  changed.txt: 6 added, 8 modified, 6 deleted, 7 built files listed only; tree/ holds 8 files
+## step 2/8: [ -f /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r4/.cookfail ] && { echo 'skipped: a cook failed in step 1'; exit 9; }; bash /tmp/claude-0/s/289104190658/scratchpad/r4_fly.sh /tmp/claude-0/s/289104190658/scratchpad/r4_list.txt; mkdir -p ci/afb39-r4 && python3 /tmp/claude-0/s/289104190658/scratchpad/taxi3_sum.py /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r4/flights /tmp/claude-0/s/289104190658/scratchpad/r4_list.txt > ci/afb39-r4/summary.txt; bash /tmp/claude-0/s/289104190658/scratchpad/r4_tree.sh >/dev/null; cat ci/afb39-r4/summary.txt   [exit 0]
+    ! 458.7s taxi-in: taxiing in to the stand, 1777 m
+    ! 460.2s pivot: a turn of 53 deg that the wheels (9.2 m) cannot steer on the route - turning on the spot
+    completed at 951.1 s (1726 s wall)
+## step 3/8: bash /tmp/claude-0/s/289104190658/scratchpad/landprobe.sh; [ -f /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r4/.cookfail ] && { echo 'skipped: a cook failed in step 1'; mkdir -p ci/afb39-r4; exit 9; }; cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=2 --only=PREMISES,PREMCOOK,PREMRASTER,CONTRACTS,SCENERYED,STRIPSURF,MAPBAKE,PARKED 2>&1 | tee ../ci/afb39-r4/gates_a.log; rc=${PIPESTATUS[0]}; { echo; echo "## step 3a: PREMISES,PREMCOOK,PREMRASTER,CONTRACTS,SCENERYED,STRIPSURF,MAPBAKE,PARKED on 9955590574 (full rows in run.log)"; grep -E "^GATE |^\s*FAIL\b|^\s*! |ETIMEDOUT" ../ci/afb39-r4/gates_a.log; } >> ../ci/afb39-r4/summary.txt; exit $rc   [exit 1]
+  NO VERDICT PREMCOOK (no GATE line in log)
+  NO VERDICT PREMCOOK (a run was killed: ETIMEDOUT/spawn error; any GATE lines below are partial)
+  NO VERDICT PARKED (no GATE line in log)
+  NO VERDICT PARKED (a run was killed: ETIMEDOUT/spawn error; any GATE lines below are partial)
+  GATE STRIPSURF: PASS
+  GATE MAPBAKE: PASS
+  GATE PREMISES: PASS
+    ! 20b ...and with Metlakatla put back under 2500 ms (3379 ms, 442 plots; 3.95 s before G3081 on the flight world)
+  GATE SCENERYED: FAIL (1)
+  FAIL the raster against the analytic ground, 175041 points: p50 0.000 mm, p99 2.98 mm, p99.9 22.1 mm, worst 96.4 mm (micro w6:micro)
+  GATE PREMRASTER: FAIL
+    FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.99 mm, p99.9 3.7 mm, worst 43.5 mm at (773.8, -582.4))
+  (exit code null)
+  (exit code null)
+  GATE CONTRACTS: PASS
