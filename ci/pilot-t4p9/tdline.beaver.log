@@ -23,3 +23,7 @@ $ FLYDIY_STALE_OK=1 node flyDiy/tools/_tdline_check.js --only=beaver --show   (2
   FAIL C beaver w3 the way the game took: the roll begins lined up (2.5 m, 6 deg), no line-up over 60 s, no replan  (TAXI at 0 s, -0.07 m, 0.3 deg, the longest line-up 0 s, 0 timeouts/replans, a fus member broke: 4 members, 2 breaks, 242 yields, first {"beam":127,"cls":"fus","t":2.0626096491223627})
   ok   C beaver w15 leaving west: it takes off, whole  (LIFTOFF)
   ok   C beaver w15 leaving west: the roll begins lined up (2.5 m, 6 deg), no line-up over 60 s, no replan  (ROLL at 15 s, -0.05 m, 2.8 deg, the longest line-up 13 s, 0 timeouts/replans)
+  FAIL C beaver w15 leaving east: it takes off, whole  (ABORT)
+  FAIL C beaver w15 leaving east: the roll begins lined up (2.5 m, 6 deg), no line-up over 60 s, no replan  (ROLL at 334 s, -1.95 m, 3.6 deg, the longest line-up 79 s, 0 timeouts/replans)
+GATE TDLINE: FAIL (9)
+===== EXIT 1 2026-12-10T11:27:25Z

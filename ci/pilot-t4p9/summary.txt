@@ -14,13 +14,22 @@ STEP 1, the short strips (no verdict of their own; one line per take-off, as pri
      p9 pc6 w11 235 m landed + | ROLL 39.6 s off 2.33 m 2.7 deg, ahead 207.5 m, used 20.6 m | LIFT 99.4 m, left 108.1 m | over the end 9.1 m above the ground, dir -1 at 39.8 m/s | end LIFTOFF 49.6   | backtrack,pivot,committed-takeoff | 0 LINEUP > 37 STOP > 38 HOLD > 40 ROLL > 47 LIFTOFF
      p9 pc6 w11 235 m landed - | ROLL 101.3 s off 2.38 m 2.4 deg, ahead 204.7 m, used 23.4 m | LIFT 99.2 m, left 105.5 m | over the end 8.5 m above the ground, dir -1 at 39.7 m/s | end LIFTOFF 111.3   | pivot,backtrack,committed-takeoff | 0 TAXI > 70 LINEUP > 99 STOP > 99 HOLD > 101 ROLL > 108 LIFTOFF
 STEP 2, TDLINE per plane (from its own GATE line):
-  beaver RUNNING
+  beaver FAIL (9)
+        FAIL A beaver from 5 m right: lined up within 2.5 m and 5 deg inside 60 s  (5.00 m, 0.0 deg, 120 s, STOP)
+        FAIL A beaver from 12 m left: lined up within 2.5 m and 5 deg inside 60 s  (-12.00 m, 0.0 deg, 120 s, STOP)
+        FAIL A beaver from 23 m right: lined up within 2.5 m and 5 deg inside 60 s  (23.00 m, 0.0 deg, 120 s, STOP)
+        FAIL B beaver: 10 of 10 turns on the spot, within 8.9 m of where it stood  (3 of 10; worst 6.2 m; left 1/2, right 2/8)
+        FAIL B beaver: no damage in the turns  (3 of 10; a fus member broke: 7 members, 4 breaks, 268 yields, first {"beam":125,"cls":"fus","t":4.091447368423952})
+        FAIL C beaver w3 the way the game took: it takes off, whole  (TAXI, a fus member broke: 4 members, 2 breaks, 242 yields, first {"beam":127,"cls":"fus","t":2.0626096491223627})
+        FAIL C beaver w3 the way the game took: the roll begins lined up (2.5 m, 6 deg), no line-up over 60 s, no replan  (TAXI at 0 s, -0.07 m, 0.3 deg, the longest line-up 0 s, 0 timeouts/replans, a fus member broke: 4 members, 2 breaks, 242 yields, first {"beam":127,"cls":"fus","t":2.0626096491223627})
+        FAIL C beaver w15 leaving east: it takes off, whole  (ABORT)
+        FAIL C beaver w15 leaving east: the roll begins lined up (2.5 m, 6 deg), no line-up over 60 s, no replan  (ROLL at 334 s, -1.95 m, 3.6 deg, the longest line-up 79 s, 0 timeouts/replans)
   beaverF FAIL (2)
         FAIL B beaverF: 10 of 10 turns on the spot, within 8.2 m of where it stood  (8 of 10; worst 2.3 m; left 5/5, right 3/5)
         FAIL B beaverF: no damage in the turns  (4 of 10; a tail member broke: 1 members, 16 breaks, 466 yields, first {"beam":366,"cls":"tail","t":2.25959999999979})
   dc3 PASS
   pc6 PASS
   stearman PASS
-  spitfire NOT STARTED
+  spitfire RUNNING
   cub NOT STARTED
   jodel NOT STARTED

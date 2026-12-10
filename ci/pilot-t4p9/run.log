@@ -11,3 +11,4 @@ short p9 jodel exit 124
 tdline  beaverF exit 1
 tdline  dc3 exit 0
 tdline  pc6 exit 0
+tdline  stearman exit 0
