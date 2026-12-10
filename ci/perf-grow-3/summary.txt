@@ -27,3 +27,8 @@ PAVEMENT
   branch: GATE PAVEMENT: FAIL
     branch FAIL and is no dearer a call (best of 5 interleaved: 50 ms against 44, within 10 %) - the tree fill runs it on every lattice point
   312bc25e0: GATE PAVEMENT: PASS
+ROCKMAP
+  branch: GATE ROCKMAP: FAIL
+    branch FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1630 live cells, mean 2.50 ms (max 11.5), total 4079 ms, instances 55485]
+  312bc25e0: GATE ROCKMAP: FAIL
+    312bc25e0 FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1630 live cells, mean 2.20 ms (max 14.3), total 3589 ms, instances 55485]

@@ -915,3 +915,42 @@ wall              39.8 s  (jobs 3)
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-10T09:56:30Z
+===== ROCKMAP on 312bc25e0
+parent side at 312bc25e0
+[run_gates] 0/1 jobs done · running ROCKMAP 30 s
+[run_gates] 0/1 jobs done · running ROCKMAP 60 s
+[run_gates] 0/1 jobs done · running ROCKMAP 90 s
+[run_gates] 0/1 jobs done · running ROCKMAP 120 s
+[run_gates] 0/1 jobs done · running ROCKMAP 150 s
+[run_gates] 0/1 jobs done · running ROCKMAP 180 s
+[run_gates] 0/1 jobs done · running ROCKMAP 210 s
+[run_gates] 0/1 jobs done · running ROCKMAP 240 s
+[run_gates] 0/1 jobs done · running ROCKMAP 270 s
+[run_gates] 0/1 jobs done · running ROCKMAP 300 s
+[run_gates] 0/1 jobs done · running ROCKMAP 330 s
+[run_gates] 0/1 jobs done · running ROCKMAP 360 s
+[run_gates] 0/1 jobs done · running ROCKMAP 390 s
+[run_gates] 0/1 jobs done · running ROCKMAP 420 s
+[run_gates] 0/1 jobs done · running ROCKMAP 450 s
+[run_gates] 0/1 jobs done · running ROCKMAP 481 s
+[run_gates] 0/1 jobs done · running ROCKMAP 511 s
+[run_gates] 0/1 jobs done · running ROCKMAP 541 s
+[run_gates] 0/1 jobs done · running ROCKMAP 571 s
+[run_gates] 0/1 jobs done · running ROCKMAP 601 s
+=== ROCKMAP ===
+ok   1 the far rock map is awake by default (no ?rocks=1), map 2048 px, atlas 1024 px, plan budget 1.5 ms a frame  [on true, px 2048, atlas 1024, budget 1.5]
+ok   2 THE SAME ROCKS: every rock the map plans round mt_strip / tw_ski is one the ring plants (same subject, x, z), sqrt(K) wider; a thinned cell keeps about 1 / K of them  [1331 live cells, 18286 map rocks of 137413 ring rocks, K seen 8/1 (subalpine 8, scree 1), stray 0, size off 0; thinned cells keep 17632 of 136749 (1.03 x 1/8)]
+ok   4 NOTHING ON A STRIP round mt_strip / tw_ski: no bush sprite where the world keeps the bushes out (world.bushAeroBlocked - its clearances, and a strip's outline once WS-117 lands), no rock on a strip's surface (wid/2)  [0 inside]
+ok   3 THE COAST UNCHANGED (round nv_strip, the shore): the shingle / shore keep K 1 and their map plans exactly the ring's rocks  [K shingle 1 shore 1; 118 live cells round nv_strip, 118 identical, 0 differ]
+FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1630 live cells, mean 2.20 ms (max 14.3), total 3589 ms, instances 55485]
+ok   6 THE MAP PAINTS at mt_strip: cells planned, rocks in the map, rendered  [planned 5551, rocks 5, renders 2, sprites 45, last plan 1.53 ms]
+GATE ROCKMAP: FAIL
+(exit code 1)
+
+──────── summary ────────
+ROCKMAP   FAIL   623.7 s
+total            623.7 s
+wall             623.7 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-10T10:06:58Z
