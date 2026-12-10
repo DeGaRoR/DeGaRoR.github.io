@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-10 12:42Z
+# WORKER-2 status, 2026-12-10 12:57Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -6,9 +6,9 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **plaintufts4**, started 11:02Z: BUILT PASS; COMMITHYGIENE PASS; COVER PASS; COVERBOOT PASS; COVERIDLE PASS; FADES PASS; GFX PASS; GREENGRASS PASS; LAWN PASS; SPLAT PASS; STAND PASS; SWAY PASS; WORLDRENDER PASS
 - **fleet-page-1**, started 11:48Z
 - **perf-blocks-4 steps 3-4**, started 11:48Z
-- **pilot-t4rest**, started 12:34Z
-- **fleet-jet**, started 12:34Z
-- **ws181b-3**, started 12:34Z: build: 912120b3f (flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json); DRYHULL PASS; BUILT PASS; COMMITHYGIENE PASS; WATER PASS; PROGRAMS PASS; WORLDRENDER PASS; HULL PASS
+- **pilot-t4rest**, started 12:34Z: early: GH_HOME_p9 and GH_HOME_m have ended, 2026-12-10T12:43:28Z:; CW_m: RUNNING; GH_HOME_m: exit 0; GH_HOME_p9: exit 0; GH_w3_m: RUNNING; GH_w3_p9: RUNNING; TILE: RUNNING
+- **fleet-jet**, started 12:34Z: step 1: exit 0 (a scratch script, no GATE line); 'done' seen
+- **ws181b-3**, started 12:34Z: build: 912120b3f (flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json); DRYHULL PASS; BUILT PASS; COMMITHYGIENE PASS; WATER PASS; PROGRAMS PASS; WORLDRENDER PASS; HULL PASS; FRAMECOST built: GATE FRAMECOST: FAIL (20)===== EXIT 1 2026-12-10T12:50:49Z
 
 ## Waiting beside the queue (side worktrees)
 - **perf-blocks-4 steps 3-4** (Perf Lead): PAVEMENT 3+3 and ROUNDTRIP 1+1 alone (--jobs=1), when my side jobs and the running queue job are done (no new queue job starts then), by 13:00Z at the latest.
@@ -18,6 +18,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **fleet-dry** (Planes · fleet fixes; needed by 14:45Z): in /workspace/wt-gis right after fleet-jet (by 13:45Z at the latest, so before the 14:00Z drop line).
 - **pilot-t4rest** (Pilot): in /workspace/wt-b2 right after perf-blocks-4's last alone run (ROUNDTRIP on the parent, running now); built, no time limit; an early push when GH_HOME_p9 and GH_HOME_m end, then every 20 min.
 - **ws181b-3** (World · water; needed by 14:45Z): in /workspace/wt-m5 right after perf-blocks-4's last alone run: build, 7 gates, then FRAMECOST on the built commit and on master 99a97bb1b.
+- master-node-e2795-sk2of3: RETIRED (A0 REDS), replaced by master-node-99a9-sk2of3 (queued last, 10 batches, 161 gates; see its meta.txt)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -38,6 +39,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 | 14 | refusals | 889575606 |
 | 15 | petrel-load-7 | 9c809a485 |
 | 16 | petrel-nominal | 2962a726d |
+| 17 | master-node-99a9-sk2of3 | 99a97bb1b |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
