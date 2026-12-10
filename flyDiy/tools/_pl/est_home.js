@@ -1,5 +1,5 @@
 // est_home.js: HOME's lift-off - which lakes are on the capture's plane, which are in view, which the bare ground lets the eye see; and every other lake in view (they trigger a capture they cannot read)
-const P=(require('path').join(__dirname,'..','..').split('\').join('/')+'/');const THREE=require(P+'vendor/three.min.js'),W=require('./w_mirror.js'),M=W.mirror;require(P+'tools/flight_core.js');
+const P=(__dirname+'/../../');const THREE=require(P+'vendor/three.min.js'),W=require('./w_mirror.js'),M=W.mirror;require(P+'tools/flight_core.js');
 const IN=require(P+'tools/island_node.js'),fs=require('fs'),fx=P+'tools/fixtures/island_jolene.json';
 const w=IN.islandWorld('jolene',{premises:fs.existsSync(fx)?fs.readFileSync(fx,'utf8'):null}),I=w.island,G=I.grid,F=I.lake,plane=28.65;
 for(const L of I.lakes)L.y=I.lakeBed&&I.lakeBed.levelOf?I.lakeBed.levelOf(L):L.level;
