@@ -1,0 +1,4 @@
+# verbatim: GATE lines and FAIL lines, in run order
+=== CMD 2026-12-10T04:29:16Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/a2_afb39-r3.step1.sh ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh afb39-r3
+
+# parsed table (ID STATUS | first failing line)

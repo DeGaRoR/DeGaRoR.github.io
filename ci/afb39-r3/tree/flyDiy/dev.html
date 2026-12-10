@@ -1,0 +1,1366 @@
+<!-- GENERATED FILE - DO NOT EDIT. Built from src/ by tools/build.js. Regenerate when markup or MANIFEST changes; plain JS/CSS edits only need a refresh. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wingsmith</title>
+<!-- G3910 (PHONE-1b): THE INSTALLED APP - the manifest (start_url ./, standalone); the page itself is never the worker's (GATE PWA) -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d0c0b">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="src/viewer/style.css?v=5ed340fb">
+<link rel="stylesheet" href="src/viewer/editor.css?v=e15ec877">
+<link rel="stylesheet" href="src/viewer/flight.css?v=a2e32fe3">
+<link rel="stylesheet" href="src/viewer/controls.css?v=7f173cf4">
+<link rel="stylesheet" href="src/viewer/bench.css?v=5ca56e41">
+<link rel="stylesheet" href="src/viewer/blueprint.css?v=e9920f89">
+<link rel="stylesheet" href="src/viewer/phone.css?v=65d489e1">
+</head>
+<body>
+<!-- THE LOADING SCREEN (LOADING chantier S1, 2026-09-14). Sits at the very
+     top of <body>, ahead of the vendor/core/MODELS blocks, so the browser
+     paints it from the first few KB while the rest of the artifact streams.
+     The pictures rotate on CSS animations alone (compositor-driven: they keep
+     moving while the main thread is blocked by a build step); the words are
+     written by src/viewer/boot.js (window.BOOT, evaluated right after this
+     markup - the BOOT slot below) and the app reports its phases and the
+     landing of every asset into it. The overlay lifts when the garage is
+     FINISHED - every step run, every required asset landed, three quiet
+     frames rendered underneath - never on frame 1 (that was the mirror
+     aircraft and the empty back wall the user saw). The same element serves
+     the roll-out (data-set="rollout", the world pictures). -->
+<div id="boot" data-set="garage" role="status" aria-live="polite">
+  <div id="bootShots"><figure class="bs" data-set="garage" data-fx="50" data-txt="A float plane on the lake at night, its lights on, the northern lights over the hills."><img src="media/tex/shots/image-1793954989710_1.ed61dd22.webp" fetchpriority="high" style="object-position:50% 50%;transform-origin:50% 55%" alt="" decoding="async"><figcaption>floats, under the northern lights</figcaption></figure>
+<figure class="bs" data-set="garage" data-fx="50" data-txt="The wooden shed after dark, under its lamps."><img data-src="media/tex/shots/flydiy-chinook-shed-2026-11-26-031032.aeffa434.webp" style="object-position:50% 50%;transform-origin:50% 55%" alt="" decoding="async"><figcaption>nose on, the wooden shed at night</figcaption></figure>
+<figure class="bs" data-set="garage" data-fx="44" data-txt="The steel hangar, its doors open on the trees."><img data-src="media/tex/shots/moth-1.6091ac58.webp" style="object-position:44% 50%;transform-origin:44% 55%" alt="" decoding="async"><figcaption>a biplane in the steel hangar</figcaption></figure>
+<figure class="bs" data-set="garage" data-fx="56"><img data-src="media/tex/shots/petrel-1.ffa936b1.webp" style="object-position:56% 50%;transform-origin:56% 55%" alt="" decoding="async"><figcaption>an amphibian, the door open</figcaption></figure>
+<figure class="bs" data-set="garage" data-fx="48" data-txt="A high wing on its gear under the lamps, the engine out in the open."><img data-src="media/tex/shots/s-cub-5.2f304119.webp" style="object-position:48% 50%;transform-origin:48% 55%" alt="" decoding="async"><figcaption>engine bare, the wooden shed</figcaption></figure>
+<figure class="bs" data-set="garage" data-fx="58" data-txt="A twin on floats in the wooden shed, the drawings out on the table."><img data-src="media/tex/shots/s-twinFloats-1.ff06c947.webp" style="object-position:58% 50%;transform-origin:58% 55%" alt="" decoding="async"><figcaption>two engines, two floats</figcaption></figure>
+<figure class="bs" data-set="rollout" data-fx="51"><img data-src="media/tex/shots/flydiy-jodel-d112-2026-11-26-024958.53921a04.webp" style="object-position:51% 50%;transform-origin:51% 55%" alt="" decoding="async"><figcaption>banking, into the sun</figcaption></figure>
+<figure class="bs" data-set="rollout" data-fx="52" data-txt="A grass strip in the trees; the wheels kick up the dust."><img data-src="media/tex/shots/flydiy-chinook-2026-11-26-031654.02f34826.webp" style="object-position:52% 50%;transform-origin:52% 55%" alt="" decoding="async"><figcaption>lifting off the grass</figcaption></figure>
+<figure class="bs" data-set="rollout" data-fx="48" data-txt="A ridge with its cable-car station at the top, the sun low over the hills."><img data-src="media/tex/shots/flydiy-jodel-d112-2026-11-26-012816.35822561.webp" style="object-position:48% 50%;transform-origin:48% 55%" alt="" decoding="async"><figcaption>over the cable car</figcaption></figure>
+<figure class="bs" data-set="rollout" data-fx="47" data-txt="Rain, and an ultralight down in the bushes."><img data-src="media/tex/shots/flydiy-lazair-shed-2026-11-26-033141.5081a954.webp" style="object-position:47% 50%;transform-origin:47% 55%" alt="" decoding="async"><figcaption>down in the scrub, rain</figcaption></figure></div>
+  <div id="bootVeil"></div>
+  <div id="bootPanel">
+    <span id="bootBrand">Wingsmith</span>
+    <div id="bootPhase">opening the shed</div>
+    <!-- G640: the step in plain words, and the bar with its per cent (boot.js drives both) -->
+    <div id="bootWhy"></div>
+    <div id="bootMeter"><div id="bootBar" class="idle"><i></i></div><span id="bootPct"></span></div>
+    <div id="bootTick"></div>
+    <!-- the loading music's switch (music.js mountBootMusic; hidden with ?audio=0) -->
+    <button id="bootMusic" type="button" hidden>&#9834; music off</button>
+    <!-- G710: THE ROUTE AT ROLL-OUT - from / to, filled and driven by app.js (never boot.js), shown only
+         under the roll-out screen: nothing flies until it lifts, so a change re-plans the stand there -->
+    <div id="bootRoute" class="routePick" hidden></div>
+    <!-- THE SHADERS' BLOCK (G567): a COLD compile - the first launch, the first after an update, a
+         cleared browser cache - is the graphics driver's work, the one long wait the game cannot
+         shorten. boot.js's BOOT.shaders(done, total, warm) shows it, counts, and hides it. -->
+    <div id="bootShader" hidden>
+      <div id="bootShaderHead">Preparing the graphics for this computer</div>
+      <div id="bootShaderText">On the first launch, and after an update, your graphics driver compiles the game's shaders for this machine. It is done once: the next launches reuse them and start much faster.</div>
+      <div id="bootShaderBar"><i></i></div>
+      <div id="bootShaderN"></div>
+    </div>
+    <div id="bootNote" hidden></div>
+    <button id="bootSkip" type="button" hidden>continue anyway</button>
+  </div>
+  <!-- B8 (G1024): THE SETUP SCREEN - the flight rail's own sections (app.js flSetupBuild: FLY, VIEW, SKY & WORLD,
+       GRAPHICS, from the same builders and keepers), shown from the shed's step on the first boot. Untouched, the
+       screen lifts by itself when the load is done; a touch holds it and #bootFly lights up when it is. -->
+  <aside id="bootSetup" hidden>
+    <div id="bootSetupHead">Before you fly</div>
+    <div id="bootSetupBody"></div>
+    <div id="bootSetupFoot"><span id="bootSetupNote"></span><button id="bootFly" type="button" disabled>Fly</button></div>
+  </aside>
+  <!-- G640: THE CAROUSEL - what is happening, the island, flying, the shed; the
+       pictures' own cards in between. boot.js deals it from window.BOOT_CARDS
+       (boot_cards.js) and the pictures above; a timer on the card's length,
+       prev / next by hand, the pointer over it holds it. -->
+  <aside id="bootCard" hidden>
+    <div id="bootCardKind"></div>
+    <div id="bootCardTitle"></div>
+    <div id="bootCardText"></div>
+    <div id="bootCardFoot">
+      <button id="bootCardPrev" type="button" aria-label="previous card">&#8249;</button>
+      <span id="bootCardN"></span>
+      <button id="bootCardNext" type="button" aria-label="next card">&#8250;</button>
+      <div id="bootCardTime"></div>
+    </div>
+  </aside>
+</div>
+<script>window.FLYDIY_BUILD='b58380acb5ee';window.FLYDIY_BUILD_DATE='2026-12-10T04:37:06.631Z';</script>
+<script src="src/core/01_names.js?v=11312a6b"></script>
+<script src="src/viewer/boot_cards.js?v=b0895e50"></script>
+<script src="src/viewer/boot.js?v=25e10488"></script>
+<script src="src/viewer/update_now.js?v=70072d80"></script>
+<script src="src/viewer/profile.js?v=f070e7c7"></script>
+<script>window.FLYDIY_MUSIC=[{"id":"fma238392","file":"media/audio/music/holiznacc0_yet_again.ae80f04f.mp3","title":"Yet Again","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/yet-again-lofi-peaceful/","station":"lofi","contexts":["garage","welcome"],"lufs":-16,"durationS":135.9},{"id":"fma275835","file":"media/audio/music/holiznacc0_break_from_reality.6cd41edd.mp3","title":"Break From Reality","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/break-from-reality-lofi-peaceful-mp3/","station":"lofi","contexts":["garage","welcome","cruise"],"lufs":-16,"durationS":207},{"id":"fma275843","file":"media/audio/music/holiznacc0_the_best_of_times.4c1984ae.mp3","title":"The Best Of Times","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/the-best-of-times-lofi-relaxing-mp3/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":168},{"id":"fma267057","file":"media/audio/music/holiznacc0_faded_in_the_sunlight.4ce1349b.mp3","title":"Faded in the Sunlight","artist":"HoliznaCC0","album":"Summer Air ( Lo-fi )","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/summer-air-lo-fi/faded-in-the-sunlight/","station":"lofi","contexts":["garage","welcome"],"lufs":-17.2,"durationS":178.2},{"id":"fma265836","file":"media/audio/music/holiznacc0_peaceful_drift.55118944.mp3","title":"Peaceful Drift","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/peaceful-drift-lofi-nostalgic-calm/","station":"lofi","contexts":["garage"],"lufs":-17.4,"durationS":128.3},{"id":"fma265847","file":"media/audio/music/holiznacc0_ease_into_night.32448511.mp3","title":"Ease into Night","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ease-into-night-lofi-relax-chill/","station":"lofi","contexts":["garage"],"lufs":-17.9,"durationS":151.8},{"id":"fma268742","file":"media/audio/music/holiznacc0_washed_up.eca2e877.mp3","title":"Washed Up","artist":"HoliznaCC0","album":"OCEAN MEMORY ( Lo-fi Chill )","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/ocean-memory-lo-fi-chill/washed-up/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":234.6},{"id":"fma275832","file":"media/audio/music/holiznacc0_down_time.c1f35243.mp3","title":"Down Time","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/down-time-lofi-peaceful-mp3/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":130.3},{"id":"fma275836","file":"media/audio/music/holiznacc0_ocean_breeze.1c28251e.mp3","title":"Ocean Breeze","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ocean-breeze-lofi-ukulele-peaceful-mp3/","station":"lofi","contexts":["garage","cruise"],"lufs":-16,"durationS":197.6},{"id":"fma164357","file":"media/audio/music/loyalty_freak_music_traveling_in_your_mind.993d471f.mp3","title":"Traveling in your mind","artist":"Loyalty Freak Music","album":"TO CHILL AND STAY AWAKE","licence":"CC0","source":"https://freemusicarchive.org/music/Loyalty_Freak_Music/TO_CHILL_AND_STAY_AWAKE/Loyalty_Freak_Music_-_TO_CHILL_AND_STAY_AWAKE_-_05_Traveling_in_your_mind/","station":"lofi","contexts":["cruise","welcome","garage"],"lufs":-18.2,"durationS":236.6},{"id":"fma171982","file":"media/audio/music/loyalty_freak_music_beach.b048753f.mp3","title":"Beach","artist":"Loyalty Freak Music","album":"MELODIES WITH A BEAT","licence":"CC0","source":"https://freemusicarchive.org/music/Loyalty_Freak_Music/MELODIES_WITH_A_BEAT/Loyalty_Freak_Music_-_MELODIES_WITH_A_BEAT_-_08_Beach/","station":"lofi","contexts":["garage"],"lufs":-17.3,"durationS":161},{"id":"fma279362","file":"media/audio/music/holiznacc0_kodama.566d47aa.mp3","title":"Kodama","artist":"HoliznaCC0","album":"Nature Spirit","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/nature-spirit/kodama/","station":"jazz","contexts":["garage"],"lufs":-18.7,"durationS":150.7},{"id":"fma278622","file":"media/audio/music/ketsa_as_above_so_below.89e379ac.mp3","title":"As Above So Below","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/soul-sighs/as-above-so-below-1/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":233.4},{"id":"fma279012","file":"media/audio/music/ketsa_time_runs_like_the_thames.6ff984d7.mp3","title":"Time Runs Like The Thames","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/vintage-modernity/time-runs-like-the-thames/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":274},{"id":"fmaia_shreveport_stomp","file":"media/audio/music/jelly_roll_morton_shreveport_stomp.e54398f1.mp3","title":"Shreveport Stomp","artist":"Jelly Roll Morton","album":"1924","licence":"Public domain","source":"https://archive.org/details/shreveport-stomp-jelly-roll-morton-1924","station":"jazz","contexts":["garage"],"lufs":-21,"durationS":171},{"id":"fmaia_wolverine_blues","file":"media/audio/music/benson_orchestra_of_chicago_jelly_roll_morton_wolverine_blues.1d938bf6.mp3","title":"Wolverine Blues","artist":"Benson Orchestra of Chicago (Jelly Roll Morton)","album":"1923, Library of Congress National Jukebox","licence":"Public domain","source":"https://archive.org/details/loc-jukebox-67806-wolverine-blues","station":"jazz","contexts":["garage"],"lufs":-17.5,"durationS":184.8},{"id":"fma278664","file":"media/audio/music/tommaso_croce_generic_sloppy_dub.9cc4f5ec.mp3","title":"Generic Sloppy Dub","artist":"Tommaso Croce","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Dilating_Times/backwards/generic-sloppy-dub/","station":"dubambient","contexts":["garage","cruise"],"lufs":-17.4,"durationS":316.7},{"id":"fma278757","file":"media/audio/music/1000_handz_greenery.6b82d1b4.mp3","title":"Greenery","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/greenery/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":209.4},{"id":"fma278845","file":"media/audio/music/guided_levitation_return_to_our_home.763873e2.mp3","title":"Return To Our Home","artist":"Guided Levitation","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/guided-levitation/eternal/return-to-our-home/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":430.2},{"id":"fma279307","file":"media/audio/music/matthew_c_wright_calming_royalty_free_piano_a_season_of_change.1228ba10.mp3","title":"Calming Royalty Free Piano - \"A Season of Change\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/calming-royalty-free-piano-a-season-of-change/","station":"classical","contexts":["garage","welcome"],"lufs":-17.6,"durationS":151},{"id":"fma279308","file":"media/audio/music/matthew_c_wright_gentle_royalty_free_piano_autumn_sunshine.cfc128af.mp3","title":"Gentle Royalty Free Piano - \"Autumn Sunshine\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/gentle-royalty-free-piano-autumn-sunshine/","station":"classical","contexts":["garage","welcome"],"lufs":-18.7,"durationS":186.2},{"id":"fma279304","file":"media/audio/music/matthew_c_wright_gentle_royalty_free_piano_rustling.3ea1a7a8.mp3","title":"Gentle Royalty Free Piano - \"Rustling\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/gentle-royalty-free-piano-rustling/","station":"classical","contexts":["garage","welcome"],"lufs":-17,"durationS":161.1},{"id":"fmaia_goldberg_14","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_13.e46289fd.mp3","title":"Goldberg Variations, BWV 988: Variatio 13","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-17.2,"durationS":254.5},{"id":"fmaia_goldberg_20","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_19.024a83f6.mp3","title":"Goldberg Variations, BWV 988: Variatio 19","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16.2,"durationS":85},{"id":"fmaia_goldberg_25","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_24_canone_a.38d27e77.mp3","title":"Goldberg Variations, BWV 988: Variatio 24, Canone all'Ottava","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16.4,"durationS":165.5},{"id":"fmaia_goldberg_27","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_26.cb2b4f50.mp3","title":"Goldberg Variations, BWV 988: Variatio 26","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16,"durationS":122.8},{"id":"fmaia_goldberg_31","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_aria_da_capo.b65c85c5.mp3","title":"Goldberg Variations, BWV 988: Aria da capo","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-17.2,"durationS":170.1},{"id":"fmaia_goldberg_01","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_aria.8a525c07.mp3","title":"Goldberg Variations, BWV 988: Aria","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-19.6,"durationS":299.5},{"id":"fma278391","file":"media/audio/music/matthew_c_wright_peaceful_royalty_free_guitar_i_m_callin_late.73576f4b.mp3","title":"Peaceful Royalty Free Guitar - \"I'm Callin' Late\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/peaceful-royalty-free-guitar-im-callin-late/","station":"roots","contexts":["garage","cruise"],"lufs":-19.2,"durationS":138.8},{"id":"fma279039","file":"media/audio/music/mr_smith_ranchero.03b7fda8.mp3","title":"Ranchero","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/synchromatic/ranchero/","station":"roots","contexts":["garage","cruise"],"lufs":-16.5,"durationS":114.2},{"id":"fma278388","file":"media/audio/music/matthew_c_wright_calming_royalty_free_guitar_a_cloudy_life.5400048e.mp3","title":"Calming Royalty Free Guitar - \"A Cloudy Life\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/calming-royalty-free-guitar-a-cloudy-life/","station":"roots","contexts":["garage"],"lufs":-19,"durationS":170.8},{"id":"fma237449","file":"media/audio/music/mr_smith_ships.d2277b62.mp3","title":"Ships","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/ships/","station":"roots","contexts":["garage","cruise"],"lufs":-16.6,"durationS":82.1},{"id":"fma248055","file":"media/audio/music/mr_smith_quidi_vidi.94325e9a.mp3","title":"Quidi Vidi","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/quidi-vidi/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":66.9},{"id":"fma248226","file":"media/audio/music/mr_smith_in_the_mist.4ca7d4da.mp3","title":"In the Mist","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/in-the-mist/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":54.7},{"id":"fma256748","file":"media/audio/music/maarten_schellekens_whispers_of_the_glen.a0af8efe.mp3","title":"Whispers of the Glen","artist":"Maarten Schellekens","album":null,"licence":"CC0","source":"https://freemusicarchive.org/music/maarten-schellekens/public-domain-1/whispers-of-the-glen/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":161.6},{"id":"fma273704p1","file":"media/audio/music/daniel_william_lawrence_ghostman_blues_full_album_part_1.cc7cdbdd.mp3","title":"Ghostman Blues, part 1","artist":"Daniel William Lawrence","album":"Ghostman Blues - Full Album (Traditional, Instrumental Blues)","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/ghostman-blues-full-album-traditional-instrumental-blues/ghostman-blues-full-album-traditional-instrumental-blues-album/","station":"blues","contexts":["garage"],"lufs":-16,"durationS":161},{"id":"fma273704p3","file":"media/audio/music/daniel_william_lawrence_ghostman_blues_full_album_part_3.0ee810e4.mp3","title":"Ghostman Blues, part 3","artist":"Daniel William Lawrence","album":"Ghostman Blues - Full Album (Traditional, Instrumental Blues)","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/ghostman-blues-full-album-traditional-instrumental-blues/ghostman-blues-full-album-traditional-instrumental-blues-album/","station":"blues","contexts":["garage"],"lufs":-16.1,"durationS":178.9},{"id":"fma271999p2","file":"media/audio/music/daniel_william_lawrence_a_land_of_corn_and_wine_part_2.1a3e2a6e.mp3","title":"A Land of Corn and Wine, part 2","artist":"Daniel William Lawrence","album":"A Land of Corn and Wine","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/a-land-of-corn-and-wine/a-land-of-corn-and-wine-traditional-instrumental-blues-full-album/","station":"blues","contexts":["garage"],"lufs":-16,"durationS":355.7},{"id":"fma277192","file":"media/audio/music/ketsa_time_falls_like_autumn_leaves.0b326725.mp3","title":"Time falls like Autumn Leaves","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/soul-sighs/time-falls-like-autumn-leaves/","station":"jazz","contexts":["garage","cruise"],"lufs":-16,"durationS":159.7},{"id":"fma279132","file":"media/audio/music/1000_handz_neighbor.194f378e.mp3","title":"Neighbor","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/neighbor/","station":"jazz","contexts":["garage","cruise"],"lufs":-16,"durationS":129.9},{"id":"fma279302","file":"media/audio/music/1000_handz_busted_tape.8ac88609.mp3","title":"Busted Tape","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/busted-tape/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":66},{"id":"fma277908","file":"media/audio/music/pamela_yuen_beloved.95635664.mp3","title":"Beloved","artist":"Pamela Yuen","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/pamela-yuen/ambient-music-1/beloved-1/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":211.7},{"id":"fma233918","file":"media/audio/music/mr_smith_the_newfie.010088ef.mp3","title":"The Newfie","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/the-newfie/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":87.3},{"id":"fma237242","file":"media/audio/music/mr_smith_da_rock.f15eeafe.mp3","title":"Da Rock","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/da-rock/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":119},{"id":"fma237915","file":"media/audio/music/mr_smith_nfld.ba344a97.mp3","title":"NFLD","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/nfld/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":105.5},{"id":"fma246044","file":"media/audio/music/mr_smith_the_newfie_pt_2.6d0e2be2.mp3","title":"The Newfie Pt 2","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/the-newfie-pt-2/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":85.4},{"id":"fma250186","file":"media/audio/music/mr_smith_sun_glitter.0a050709.mp3","title":"Sun Glitter","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/sun-glitter/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":66.5},{"id":"fma252236","file":"media/audio/music/mr_smith_birchy_nap.e91e17e6.mp3","title":"Birchy Nap","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/birchy-nap/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":55.2},{"id":"fma278389","file":"media/audio/music/matthew_c_wright_quiet_royalty_free_guitar_brown_hair_and_chacos.53071383.mp3","title":"Quiet Royalty Free Guitar - \"Brown Hair and Chacos\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/quiet-royalty-free-guitar-brown-hair-and-chacos/","station":"roots","contexts":["garage","cruise"],"lufs":-18.5,"durationS":151},{"id":"fma278390","file":"media/audio/music/matthew_c_wright_slow_royalty_free_guitar_how_about_forever.19ea0bdb.mp3","title":"Slow Royalty Free Guitar - \"How About Forever\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/slow-royalty-free-guitar-how-about-forever/","station":"roots","contexts":["garage","cruise"],"lufs":-20.4,"durationS":189.2},{"id":"fma278392","file":"media/audio/music/matthew_c_wright_relaxing_royalty_free_guitar_just_a_flight_away.b39b38a7.mp3","title":"Relaxing Royalty Free Guitar - \"Just a Flight Away\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/relaxing-royalty-free-guitar-just-a-flight-away/","station":"roots","contexts":["garage","cruise"],"lufs":-17.9,"durationS":124.3},{"id":"fma278394","file":"media/audio/music/matthew_c_wright_peaceful_royalty_free_guitar_montana.ac8ceebf.mp3","title":"Peaceful Royalty Free Guitar - \"Montana\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/peaceful-royalty-free-guitar-montana/","station":"roots","contexts":["garage","cruise"],"lufs":-18.9,"durationS":156},{"id":"fma278395","file":"media/audio/music/matthew_c_wright_soothing_royalty_free_guitar_old_steel.a75dce3f.mp3","title":"Soothing Royalty Free Guitar - \"Old Steel\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/soothing-royalty-free-guitar-old-steel/","station":"roots","contexts":["garage","cruise"],"lufs":-20.6,"durationS":131.9},{"id":"fma278396","file":"media/audio/music/matthew_c_wright_relaxing_royalty_free_guitar_so_proud_of_you.dd50ab59.mp3","title":"Relaxing Royalty Free Guitar - \"So Proud of You\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/relaxing-royalty-free-guitar-so-proud-of-you/","station":"roots","contexts":["garage","cruise"],"lufs":-19.5,"durationS":205.4},{"id":"fma278397","file":"media/audio/music/matthew_c_wright_quiet_royalty_free_guitar_this_here_house.560c1a4a.mp3","title":"Quiet Royalty Free Guitar - \"This Here House\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/quiet-royalty-free-guitar-this-here-house/","station":"roots","contexts":["garage","cruise"],"lufs":-22,"durationS":157},{"id":"fma278398","file":"media/audio/music/matthew_c_wright_calming_royalty_free_guitar_time_to_let_go.c14ebc99.mp3","title":"Calming Royalty Free Guitar - \"Time to Let Go\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/calming-royalty-free-guitar-time-to-let-go/","station":"roots","contexts":["garage","cruise"],"lufs":-20.4,"durationS":178.8},{"id":"fma278399","file":"media/audio/music/matthew_c_wright_simple_royalty_free_guitar_village_on_the_lake.b92784aa.mp3","title":"Simple Royalty Free Guitar - \"Village on the Lake\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/simple-royalty-free-guitar-village-on-the-lake/","station":"roots","contexts":["garage","cruise"],"lufs":-18.9,"durationS":130.3}];</script>
+<script src="src/viewer/audio/menu_music.js?v=e1804a48"></script>
+<script src="src/viewer/welcome.js?v=934088cf"></script>
+<canvas id="c"></canvas>
+<!-- PHONE-TESTFLIGHT-UX: THE TEST FLIGHT'S HAND-OFF SAID (app.js phoneFlyNote) - from the press until the reload's own
+     loading screen takes over, the boot's look ("Taking ... to the test field"); a hand-off that cannot go says why,
+     with an OK. The phone garage's alone (hidden everywhere else). -->
+<div id="phFlyGo" role="status" aria-live="polite" hidden>
+  <div id="phFlyWrap">
+    <span id="phFlyBrand">Test flight</span>
+    <div id="phFlyMsg"></div>
+    <div id="phFlyBar"><i></i></div>
+    <button id="phFlyOk" type="button" hidden>OK</button>
+  </div>
+</div>
+<!-- FLIGHT. Everything on this layer is about WATCHING AN AEROPLANE FLY,
+     and none of it exists in the workshop (G86). One switch hides the lot —
+     see setMode() in app.js — rather than a dozen rules each hiding one
+     thing, which is what put the old aircraft card underneath the new name
+     chip.
+
+     REBASELINED (the flight-interface handoff). It was four always-on panels
+     plus a bottom bar carrying eight selects and buttons, two spans and a
+     disabled placeholder in one wrapping row, in the amber-on-glass palette
+     and in IBM Plex MONO — the typeface the editor dropped on purpose. It is
+     now FOUR SURFACES and nothing appears in two of them:
+
+       the top bar    WHAT YOU FLY, and the verbs   (#flTop)
+       the rail       HOW YOU LOOK                  (#flRail + #flFly)
+       the PFD        WHAT IT IS DOING              (#pfd, phase rail inside)
+       the panels     WHAT HAPPENED                 (#mmp, #telp, #arrCard)
+
+     THE SELECTS DID NOT GO ANYWHERE. Every control the old bar carried is
+     still in #flStore, still wired to app.js's own handlers; the plate and
+     the flyouts are a VIEW over them. That is the whole reason this redesign
+     added no second source of truth — and it is why GATE UISMOKE can still
+     drive `selAc` and `bSkin` by hand. -->
+<div id="ui">
+  <!-- THE WRITERS. Hidden, never removed: `#selAc` has been hidden since
+       G135 and the other five join it here. A flyout BORROWS a select into
+       a row and puts it back on close (the editor's own rule), so there is
+       exactly one element per decision and exactly one handler on it. -->
+  <div id="flStore">
+    <select id="selAc" aria-label="Aircraft" hidden>
+      <option value="gen">⚒ Garage build</option>
+    </select>
+    <select id="selPilot" aria-label="Pilot">
+      <option value="auto">Pilot &middot; auto</option>
+      <option value="cautious">Pilot &middot; cautious</option>
+      <option value="brisk">Pilot &middot; brisk</option>
+    </select>
+    <!-- G2085 (PILOT-PERSONA): WHO the pilot is - the personality under the style; its options are app.js's, off
+         43 PILOT_PROFILES (one table), and the choice is the player document's (pilot.profile) -->
+    <select id="selPersona" aria-label="Pilot personality"></select>
+    <!-- G1945 DEST-TO: #selFrom is retired - the From is where the aeroplane is; the To is the one choice -->
+    <select id="selDest" aria-label="Destination"></select>
+    <!-- CONDITIONS, not wind (G72): a day is air AND wind, and the air half
+         is what decides whether a build gets out of a mountain strip.
+         CLIMATE K2 (2026-09-22): the options are the WEATHER panel's presets
+         and the handler writes them to the DAY, so the wind has a direction,
+         the column has a shape and the day can carry a front. This select
+         stays THE KEEPER - the panel presses it, never replaces it. -->
+    <select id="selCond" aria-label="Conditions">
+      <option value="calm">Standard day &middot; calm</option>
+      <option value="showcase" selected>Showcase evening &middot; 17:00, nearly calm</option>
+      <option value="breeze">Standard &middot; light breeze 8 kt</option>
+      <option value="ridge">Ridge day &middot; 20 kt on the hills</option>
+      <option value="thermal">Thermal day &middot; cumulus, a lid at 1900</option>
+      <option value="hot">Hot and high &middot; 35&deg;C, 1008</option>
+      <option value="front">A front &middot; one hour out</option>
+      <option value="gale">Gale &middot; 35 kt</option>
+    </select>
+    <!-- THE TIME OF DAY (SKY chantier, 2026-09-15) was a select here; since 2026-09-20 the
+         clock's presets are the day panel's pills (day_ui.js, on both rails) and DAY_CLOCK is
+         the one state - no element to borrow. -->
+    <!-- THE COVERING. Off the HUD and into the `camera` flyout as a row of
+         pills, because what the aeroplane is DRAWN AS is a looking question
+         and the rail is where looking lives. The button keeps its id, its
+         handler and applySkinVis's label logic; the pills press it. -->
+    <button id="bSkin">Covered &times;1</button>
+    <!-- retired with the bar: #bTel (the trace is a rail flyout now) and
+         #bGo/#bReset/#bPause/#bHangar2 moved up to #flActs as the verbs. -->
+  </div>
+
+  <!-- ===================================================================
+       1. THE TOP BAR — WHAT YOU FLY, and the verbs.
+       Mirrors #edTopBar: a plate at the left, the verbs at margin-left:auto
+       on the same row, the bar at left:22px right:22px top:18px, wrapping.
+       =================================================================== -->
+  <div id="flTop">
+    <div id="flBrief">
+      <!-- THE FLIGHT PLATE. Four slots, one decision each, every slot a
+           flyout. It FOLDS to #flLine the moment the phase leaves HOLDING,
+           because nobody changes their aeroplane at 400 ft — and that fold
+           is most of how this screen gets quiet. Reopening it airborne is
+           allowed; it just is not the default. -->
+      <div id="flPlate" class="flPlate">
+        <div id="flPlateHead">
+          <b>The flight</b>
+          <!-- the phase in a word, then the aeroplane's own line. #acSpec
+               keeps its writer in setAircraft(); it lost the node count,
+               which was a debug number on a header. -->
+          <span id="flMeta"><i id="flHold">held</i> &middot; <span id="acSpec"></span></span>
+        </div>
+        <div id="flSlots">
+          <button class="flSlot" data-s="ac" type="button">
+            <i>aeroplane</i><span><b id="acName">Garage build</b><em>&#9662;</em></span>
+          </button>
+          <button class="flSlot" data-s="pilot" type="button">
+            <i>pilot</i><span><b id="flPilotV">Pilot &middot; auto</b><em>&#9662;</em></span>
+          </button>
+          <button class="flSlot" data-s="route" type="button">
+            <i>route</i><span><b id="flRouteV">Home base &rarr; Circuit</b><em>&#9662;</em></span>
+          </button>
+          <button class="flSlot" data-s="day" type="button">
+            <i>day</i><span><b id="flDayV">Standard &middot; calm</b><em>&#9662;</em></span>
+          </button>
+        </div>
+      </div>
+      <!-- the folded brief: name · trip · day · ▾ -->
+      <button id="flLine" class="flPlate" type="button" hidden>
+        <b id="flLineName">Garage build</b><s></s>
+        <span id="flLineTrip"></span><s></s>
+        <span id="flLineDay" class="faint"></span><em>&#9662;</em>
+      </button>
+      <!-- THE NOTICE. One line, one job, and it is where #bGo.warn's meaning
+           went: the bench's verdict said out loud instead of hidden in the
+           colour of a button. Failures and wear land here too when they come
+           — it already exists and it already has one job. -->
+      <div id="flNotice" hidden><b id="flNoticeK">not certified</b><span id="flNoticeV"></span></div>
+    </div>
+    <!-- 3. THE PFD — WHAT IT IS DOING. The one always-on instrument, and it
+         rides the TOP BAR, in the middle, between the brief and the verbs
+         (the user: "I'd rather have the info widget with speed etc on top, in
+         the middle, and on semi transparent background, like before"). It is
+         IN THE FLOW of that row rather than absolutely centred, which is what
+         stops it landing on the brief when the brief is open — and the row
+         already wraps, so on a narrow screen it drops to its own line instead
+         of being squeezed. Its plate is lighter than the ones that carry a
+         decision: you read THROUGH this one at the aeroplane behind it.
+         THE PHASE RAIL IS INSIDE IT: #rail was its own panel across the top
+         and is now a hairline under the numbers, because the progress belongs
+         where you were already looking.
+         Three readouts always; the other six are the `instruments` flyout's
+         business. The cells that answered nothing a builder asks — elevator,
+         aileron, rudder — are gone, and PEAK STRAIN became a line on the
+         trace. -->
+    <div id="pfd" class="flPlate">
+      <div id="pfdRow">
+        <div class="rd" data-i="ias"><b id="r-ias">0</b><i>km/h ias</i></div>
+        <div class="rd" data-i="alt"><b id="r-alt">0</b><i>m alt</i></div>
+        <div class="rd" data-i="vs"><b id="r-vs">0.0</b><i>m/s vs</i></div>
+        <!-- THE NETTO VARIOMETER (CLIMATE K3): what the AIR is doing, which is
+             vs with the aeroplane's own sink at this speed added back (the
+             machine sheet's polar). Off by default; the instruments row turns
+             it on, and a soaring pilot turns it on first. -->
+        <div class="rd" data-i="netto"><b id="r-netto">0.0</b><i>m/s air</i></div>
+        <!-- A3 (the 2026-09-20 playtest): WHAT IS LEFT TO FLY ON, always -
+             litres of a tank or kWh of a pack, by the build's energy kind;
+             the label carries the endurance at the current draw once the
+             solver says it; red under the reserve; EMPTY when starved. -->
+        <div class="rd" data-i="nrg"><b id="r-nrg">0</b><i id="r-nrgU">L fuel</i></div>
+        <!-- G3524 (the 24 Oct playtest): THE WIND, live and always - the air at the aeroplane (the solver's own, a
+             second's average): an arrow where it goes with the nose up (a headwind points down at you), the speed in
+             km/h, and the unit line the bearing it comes FROM; "calm" under 2 km/h -->
+        <div class="rd" data-i="wind"><b><svg class="windA calm" id="r-windA" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 15V3M4.5 7.5 9 3l4.5 4.5"/></svg><span id="r-wind">0</span></b><i id="r-windU">km/h wind</i></div>
+        <!-- RETRACT-1 (futureDesigns/RETRACT-STUDY-2026-11.md §3.1): THE GEAR'S THREE LAMPS - a retractable build's
+             only (app.js hudGear shows the cell when the solver publishes a gear): green down and locked, red in
+             transit, dark up; the line says which, and EMERG when the emergency extension was pulled -->
+        <div class="rd" data-i="abrk" hidden><b id="r-abrk">0 %</b><i id="r-abrkU">airbrakes in</i></div>
+        <div class="rd" data-i="wtr" hidden><b id="r-wtr">0 kg</b><i id="r-wtrU">water</i></div>
+        <div class="rd" data-i="gear" hidden><b id="r-gear"><span class="gl"></span><span class="gl"></span><span class="gl"></span></b><i id="r-gearU">gear down</i></div>
+        <div class="rd" data-i="aoa" hidden><b id="r-aoa">0.0</b><i>&deg; aoa</i></div>
+        <div class="rd" data-i="bank" hidden><b id="r-bank">0.0</b><i>&deg; bank</i></div>
+        <div class="rd" data-i="agl" hidden><b id="r-agl">0</b><i>m agl</i></div>
+        <div class="rd" data-i="thr" hidden><b id="r-thr">0</b><i>% thr</i></div>
+        <div class="rd" data-i="tas" hidden><b id="r-tas">0</b><i>km/h tas</i></div>
+        <div class="rd" data-i="pwr" hidden><b id="r-pwr">100</b><i>% power</i></div>
+        <!-- G200: the three control cells, back for the one case that asks
+             for them — when the pilot is you. `instruments` toggles, signed as
+             a pilot reads them (+ is nose up, roll right, right pedal). -->
+        <div class="rd" data-i="de" hidden><b id="r-de">+0</b><i>% elev</i></div>
+        <div class="rd" data-i="da" hidden><b id="r-da">+0</b><i>% ail</i></div>
+        <div class="rd" data-i="dr" hidden><b id="r-dr">+0</b><i>% rud</i></div>
+      </div>
+      <div id="rail" class="held"><b id="phName">HOLDING</b><div id="track"></div>
+        <!-- THE SMALL PFD. Four numbers instead of nine, two thirds of the
+             type, the steps unchanged — for when the aeroplane is what you
+             want to be looking at. It overrides the `instruments` flyout for
+             as long as it is on, and says so there. -->
+        <button id="pfdFold" type="button" title="Smaller">&#9662;</button>
+      </div>
+      <!-- G1090: THE PILOT'S EXPLANATION HAS ITS OWN AREA (the user, 2026-09-29: "the top bar with the
+           readings keeps resizing because of the explanation text of what the pilot is doing. It
+           shouldn't resize. Size the box, and have the text flow in its own dedicated area"). The
+           status line (G202: the goal, the conditions, the modes) wraps to two lines and clips; the
+           plan line (G710: where it flies to, the height asked, the vertical speed against its
+           limit - app.js railPlan, off ap.intent) is the third, clipped. The area is always there,
+           empty or not, so the plate never changes size with what the pilot says. -->
+      <div id="phWhy"><i id="phNext"></i><i id="phPlan"></i></div>
+    </div>
+  </div>
+
+  <!-- THE CONTROLS STRIP (CONTROLS-STRIP, the user 16 Nov: "option A"): what the hands are doing, bottom centre, read
+       THROUGH like the PFD's plate - the stick (a dot, its last half second as a trail, the trim's arrow), the rudder,
+       the toe brakes, the throttle, the flaps, and the gear on a retractable only. Amber while the autopilot flies, white
+       by hand, the AP/HAND tag saying which. app.js ctlStrip() writes it from the HUD's tick (0.1 s), transforms only;
+       Graphics > interface > controls strip turns it off. The PFD's own throttle cell stays. -->
+  <div id="ctlStrip" class="flPlate ap" hidden aria-hidden="true">
+    <div class="csSide"><span class="csTag" id="csTag">AP</span><span class="csLab" id="csTrimT">TRIM</span></div>
+    <div class="csMid">
+      <div class="csStick"><i class="csAx csAxV"></i><i class="csAx csAxH"></i><i class="csTrim" id="csTrim"></i><i class="csTr"></i><i class="csTr"></i><i class="csTr"></i><i class="csTr"></i><i class="csDot" id="csDot"></i></div>
+      <div class="csRud"><i class="csRudC"></i><i class="csRudM" id="csRud"></i></div>
+      <div class="csToe"><i><b id="csToeL"></b></i><i><b id="csToeR"></b></i></div>
+    </div>
+    <div class="csCol"><div class="csBar"><b id="csThr"></b></div><span class="csLab">THR</span><span class="csNum" id="csThrT">0 %</span></div>
+    <div class="csCol"><div class="csBar csFlapBar"><b id="csFlap"></b></div><span class="csLab">FLAP</span><span class="csNum" id="csFlapT">UP</span></div>
+    <div class="csCol" id="csGearC" hidden><i class="csLamp" id="csGear"></i><span class="csLab">GEAR</span><span class="csNum" id="csGearT">DOWN</span></div>
+  </div>
+
+  <!-- THE VERBS, BOTTOM RIGHT (the user: "the action buttons back on the
+       bottom right"). Their own surface, not a passenger on the top row: the
+       top row is WHAT YOU FLY and this is WHAT YOU DO, and with the look
+       ribbon standing up the left edge the bottom row is the natural place
+       for the row of actions. Like ROLL OUT the primary is NEVER disabled:
+       flying something uncertified and finding out why is content, not error;
+       it changes its WORDS, not its state. Pause and Restart never move. -->
+  <div id="flActs">
+    <!-- G3325 (AP-TOGGLE, the user 19 Oct): WHO FLIES IT, always in sight - the autopilot by default; a hand on the controls
+         takes it (the toggle says so), a press gives it back. Tim: you can take control yourself, you never have to -->
+    <button id="bAP" class="verb ap" hidden aria-pressed="true">Autopilot</button>
+    <button id="bPause" class="verb" hidden>Pause</button>
+    <button id="bReset" class="verb" hidden>Restart</button>
+    <!-- G771: SKIP TO LINE-UP - from the stand (at roll-out, or taxiing) straight to the runway hold, lined
+         up, engine running: the state the taxi ends in. Disabled at the hold, rolling, and once airborne. -->
+    <button id="bSkip" class="verb" hidden>Skip to line-up</button>
+    <button id="bGo" class="verb pri">Fly the circuit</button>
+    <button id="bHangar2" class="verb">The shed</button>
+  </div>
+
+  <!-- ===================================================================
+       2. THE LOOK RIBBON — HOW YOU LOOK. STANDING UP THE LEFT EDGE (the
+       user: "let's actually have the options ribbon vertically on the
+       left"), which is where a tool rail belongs and which gives the whole
+       bottom row back to the trace and the verbs. Same buttons, same
+       metrics, same table (#edRail's, verbatim) — turned a quarter.
+       Its flyouts open TO THE RIGHT of their own button now, for the reason
+       they opened upward before: an answer that always appears in the same
+       place does not say which question it answers.
+       =================================================================== -->
+  <div id="flRail" class="flPlate"></div>
+  <div id="flFly" hidden>
+    <div id="flFlyHead"></div>
+    <div id="flFlyBody"></div>
+  </div>
+
+  <!-- ===================================================================
+       4. THE SUMMONED PANELS, and the arrival.
+       =================================================================== -->
+  <!-- the map hangs at the top right, under whatever the top bar has grown
+       to, and is 196 px rather than 172 because it is not permanent any more -->
+  <div id="mmp" class="flPlate" hidden><canvas id="mm" width="344" height="344"></canvas></div>
+  <!-- THE TRACE IS FURNITURE, NOT CHROME (the user: "should render below
+       everything, should also be more light in design, and should be
+       resizable and draggable"). It sits UNDER every other surface in the
+       stack, so a ribbon flyout opening over it is still reachable; it
+       is lighter than the plates that carry a decision; and it is the one
+       panel the player places. Drag it by its header, size it by the grip,
+       double-click the header to put it back. -->
+  <section id="telp" class="flPlate" hidden>
+    <header id="telHead"><h2>The trace</h2><span id="tsum"></span></header>
+    <canvas id="tel" width="1052" height="264"></canvas>
+    <!-- THE LEGEND IS THE SWITCHBOARD (the user: "be able to select/deselect
+         the one I want to see from the legend"). app.js builds it from TEL_CH
+         — one chip per channel, click to add or drop its lane. -->
+    <div id="legend"></div>
+    <i id="telGrip" title="Drag to resize"></i>
+  </section>
+  <!-- THE ARRIVAL CARD (G107.2, re-cut here): the flight's ENDING, and the
+       ONE panel that appears rather than being summoned. On --ed-panel and
+       not a plate, because it is a document and not chrome, and in the
+       plaque's own two-column grammar so the flight's numbers and the
+       bench's numbers read as the same kind of thing.
+       Its two buttons belong to the FLIGHT and so they are on the card; the
+       top row's verbs belong to the SCREEN. `Fly again` and `Back to the
+       hangar` retired with the old card — they are `Fly on` and `The shed`
+       up there now, one name for one place. -->
+  <div id="arrCard" hidden>
+    <div id="arrHead"><b id="arrTitle">Arrived</b><span id="arrTag">landed</span></div>
+    <div id="arrRows"></div>
+    <div id="arrNotes"></div>
+    <div id="arrBtns">
+      <button id="bLog" class="pri">Log the flight</button>
+      <button id="bWhy">What went wrong</button>
+      <button id="bBring" hidden title="Free: back into the hangar it last left, else the main hangar">Bring it home</button>
+    </div>
+  </div>
+  <!-- "drag to orbit" was permanent chrome; it is shown once, on the first
+       flight this browser has ever seen, and then never again. -->
+  <div id="flHint" hidden>drag to orbit &middot; scroll to zoom</div>
+</div>
+
+<!-- WORKSHOP. The other interface (G86). Everything about DESIGNING
+     an aeroplane, and none of it exists in flight. The two layers are
+     siblings and neither borrows from the other; GATE UISMOKE asserts
+     the contested ids are on the right side of the seam. -->
+<section id="wsUI" hidden>
+
+<!-- INFORMATION (the user's design review). WHAT THIS AEROPLANE IS, and the
+     answer to "did it work?". It is a PANEL and not a sheet on purpose: the
+     plaque is the feedback loop of the whole game, and a plaque you have to
+     open hides the consequence of the slider you just moved.
+
+     OBSERVE LEFT, CHANGE RIGHT. That spatial rule is the whole layout, and it
+     is why this is on the opposite side from the properties column rather than
+     stacked with it.
+
+     It PUSHES THE RENDER, like the right panel has since G77.1 — the canvas is
+     inset by both, so the orbit centre is the centre of what you can see. -->
+<aside id="edInfo">
+  <header id="edInfoHead">
+    <b id="edName">Garage build</b>
+    <span id="edSpec"></span>
+  </header>
+  <div id="edInfoBody">
+    <!-- PHONE-TESTFLIGHT-UX (the user, 24 Nov, on the phone: "the test flight might rather be an option in the plaque"):
+         THE PHONE'S TEST FLIGHT ON THE PLAQUE - the bench's own Test flight row run (bench.js BENCH_RUN, the menu's line
+         does the same), over the certificate it earns. Hidden on the desktop (its bench row is the way there); app.js
+         shows it on a phone garage whose profile has the test field (profile.js fly 'testfield'). -->
+    <div id="pqFlyRow" hidden>
+      <button id="pqFly" type="button">Test flight</button>
+      <span>a circuit on the pilot, on the flat test field</span>
+    </div>
+    <!-- RETAKE-PICTURE (the user, 3 Dec: "Petrel, Cessna, the Archaeopteryx, the Electric trainer and 2-3 others have no
+         pictures"): the simplest remedy in the player's hands - the stand's plane, shot as the lists' picture now, kept on
+         this device under the plane's list row (or its save's name) and read before the baked one (plane_thumb.js retake,
+         garage.js wires it). -->
+    <div id="pqShotRow">
+      <button id="pqShot" type="button">Retake picture</button>
+      <span id="pqShotNote">the lists' picture of this plane, shot from the stand as it is now</span>
+    </div>
+    <!-- THE PLAQUE (P3). The aeroplane's own measured numbers. It starts empty
+         on purpose — a certificate you get for free is not one — and every
+         editor rebuild withdraws it. app.js owns the rows. -->
+    <section id="plaque">
+      <header><h2>The plaque</h2><span id="pqName"></span></header>
+      <div id="pqVerdict"></div>
+      <div id="pqRows"></div>
+      <div id="pqNote"></div>
+    </section>
+    <!-- THE ENGINEERING BENCH (G64): the declared tests and their verdicts.
+         bench.js owns #bTests. TEST FLIGHT is a row in its table with no
+         `run` yet, and lands here when it is built. -->
+    <div id="edBench"></div>
+    <!-- THE LOGBOOK (G130): the flights the save envelope has been recording
+         since G65, finally displayed. garage.js renders it (it owns the log
+         closure); hidden while the log is empty. -->
+    <section id="edLog" hidden>
+      <div class="edH"><span>logbook</span><i></i><em id="lgMeta"></em></div>
+      <div id="lgRows"></div>
+    </section>
+    <!-- THE VERSION LINE (G437, A2): which build this is, on the shed's own
+         panel - storage.js writes it (FLYDIY_BUILD, version.json's date). -->
+    <footer id="edVersion"></footer>
+    <!-- WHAT IS ON THE STAND was a section here, and `#shAc` took the game's
+         own aircraft select on loan to fill it. G135 retired both with the
+         menu they existed to show: the bench aircraft were already ruled
+         "subjects to measure, not fleet members" (the user, 2026-08-31), and
+         a panel that lends a control holding one hidden option is lending an
+         empty box. The question the section asked — WHICH AEROPLANE — is the
+         FLEET RACK's (UI-MODEL 2.4), and the rack browses YOUR builds. Until
+         it lands, the ribbon's own `#fbName` says which one is on the stand. -->
+    <!-- THE ABOUT LINE. `#credit` used to ride the flight bar; the flight
+         rebaseline took it off that screen (it is a credit, not a HUD
+         element) and CC-BY's requirement is VISIBLE attribution, so it lands
+         HERE — the shed's information panel, which is on screen for as long
+         as you are building. The reference aeroplanes (G138) are helijah's
+         too and are named as a set; CREDITS.md carries every title, listing
+         and licence in full. -->
+    <p id="credit">PA-18 model: Emmanuel Baranger (helijah) &middot; livery: Brett Harrison &middot; C172 model: NLM (CC-BY 4.0) &middot; reference aeroplanes: Emmanuel Baranger (helijah), CC-BY 4.0</p>
+  </div>
+  <button id="edInfoFold" class="pill" title="Fold the information panel">‹</button>
+</aside>
+<button id="edInfoTab" title="Show the information panel">›<b>Information &amp; testing</b></button>
+
+<!-- THE EDITOR. A PANEL ONLY since G36: the cage build renders in the
+     game's own garage scene through the game's own renderer and camera
+     (the window.CAGE_UI_SCENE mount), so there is no editor canvas — the
+     game view behind IS the viewport. Hidden until the garage build is
+     opened; CAGE_UI_BOOT() runs lazily on first entry. -->
+<!-- TWO COLUMNS, ONE JOB EACH (G77, design option 9b). The PROPERTIES column
+     edits the selected part and nothing else; the PARTS column selects and
+     never edits. src/viewer/editor.js owns both, and builds no widget of its
+     own: every row below the header is _cage_ui.js's own element, MOVED into
+     #edRows one part at a time, so the row grammar is one implementation. -->
+<section id="edWrap" hidden>
+  <div id="edProps">
+    <!-- THE VIEW'S OWN CONTROLS, in the DOM only so _cage_ui.js can adopt them
+         at boot: subsurf, cage, wireframe and section colours are elements it
+         MOVES into its `view` and `polycount` groups, and editor.js then moves
+         those rows again into the icon rail's flyouts (G78). The bar itself is
+         never shown — it is a nursery, like #cgUi and #edNursery. `reset` and
+         `export OBJ` stay here unshown: reset-the-whole-design belongs with
+         saving, in the sheet (G80), and an OBJ dump is a bench tool that the
+         design does not give the game a place for. -->
+    <div id="edBar" hidden>
+      <label>subsurf <select id="lvl">
+        <option>0</option><option>1</option><option selected>2</option><option>3</option>
+      </select></label>
+      <label><input type="checkbox" id="cage"> cage</label>
+      <label><input type="checkbox" id="wire"> wireframe</label>
+      <label><input type="checkbox" id="color" checked> sections</label>
+      <button id="resetBtn">reset</button>
+      <button id="objBtn">export OBJ</button>
+    </div>
+    <!-- THREE VIEWS OF ONE TREE (UI-MODEL §2.3, widened 2026-08-31 — the
+         user: "the structure and livery should be completely at the top,
+         and divide the whole space. We'll now have 3 of them"). The tree
+         stays the only selector — the noun; the tab is the adjective.
+         DESIGN is the whole aeroplane's macro rows (the tiles — selection-
+         independent by nature); SHAPE is what the selected part is; FINISH
+         is what it is made of and looks like. The bar heads the column,
+         above the selection it qualifies. -->
+    <nav id="edViewTabs">
+      <!-- 2026-09-04 (the user: "I am getting annoyed with my own previous
+           decision of splitting the controls into design and shape"): the
+           design tiles are SPRINKLED into the structure view, by part — click
+           the boom and its fuselage-style tile is there — and the grid as a
+           whole is reached from NEW > Custom build. The tab stays in the
+           document (the smoke gate names it, EDITOR_SET_VIEW opens it) but
+           not in the bar. -->
+      <button id="edTabDesign" class="edTab" hidden
+              title="The whole aeroplane's macro choices — class, role, configuration">design</button>
+      <button id="edTabShape" class="edTab on"
+              title="What this part is — its structure, its dimensions and its shape">structure</button>
+      <button id="edTabFinish" class="edTab"
+              title="What this part is made of — finish, colour, and the grain of it">finish</button>
+      <!-- WEAR-TAB (2026-11-05, the user: "a third tab ... on top of structure and finish, we'll have wear"):
+           how worn it looks and how worn it flies; shut while the story holds the finish view -->
+      <button id="edTabWear" class="edTab"
+              title="How worn it is — the look of its years and hours, and what they cost in power and drag">wear</button>
+    </nav>
+    <!-- the selection, and what has moved on it since the design was loaded -->
+    <header id="edPropHead">
+      <button id="edPropFold" class="pill" title="Fold the properties column">›</button>
+      <span id="edCrumb"></span><b id="edPartName"></b><span id="edChanged"></span>
+      <!-- THE TWO PILLS BELONG TO THE TITLE, not to a footer (the user:
+           "reset parts and expert rows should be at the top of the menu,
+           integrated in the title bar"). Both act on the SELECTION, which is
+           what the title names, so they sat a column-scroll away from the
+           thing they operate on. -->
+      <button id="edResetPart" class="pill"
+              title="Every row of this part back to the design you loaded">reset part</button>
+      <button id="edExpert" class="pill"
+              title="Show the frozen constants — what the &quot;don't touch&quot; folder was">expert rows</button>
+      <!-- ...and the third: every section of this column at once. Its label is
+           its own state (fold / open), the same one-button-two-jobs shape the
+           tree's own "fold all" already has. -->
+      <button id="edSecAll" class="pill"
+              title="Roll every section of this column up, or open them all">fold sections</button>
+      <!-- the anchor this part is placed against — a fact about the
+           SELECTION, so it belongs under the selection's name rather than in
+           a footer at the far end of the column. -->
+      <span id="edPartMeta"></span>
+    </header>
+    <div id="edRows"></div>
+    <!-- WHAT IS LEFT OF THE OLD ACCORDION. The parameter rows went into the
+         inspector at G77; the VIEW's rows went into the icon rail's flyouts
+         and the ROOM's into the shed sheet at G78. What can still be here is
+         the aeroplane's MATERIALS, which are the aeroplane's, plus anything a
+         later layer adds that nothing has claimed yet — so this stays as the
+         honest overflow rather than being deleted and taking an unclaimed row
+         off the screen with it. Empty, it hides itself. -->
+    <div id="edOpts">
+      <div id="edOptsHead"><span>materials &amp; extras</span><i></i><em>the aeroplane's finish</em></div>
+      <aside id="cgUi"></aside>
+    </div>
+    <div id="edStat"><span id="stat"></span></div>
+  </div>
+  <!-- IT SELECTS, IT NEVER EDITS. The tree is the declared assembly of
+       tools/_cage_parts.js, filtered to the parts this build actually has. -->
+  <div id="edParts">
+    <div id="edPartsHead">
+      <button id="edCollapse" class="pill" title="Fold the parts column">›</button>
+      <button id="edFoldAll" class="pill"
+              title="Fold every branch, or open them all again">fold all</button>
+      <b>Parts</b>
+    </div>
+    <div id="edTree"></div>
+  </div>
+  <button id="edPropsTab" title="Show the properties column">‹<b>Properties</b></button>
+  <button id="edPartsTab" title="Show the parts column">‹<b>Parts</b></button>
+</section>
+
+<!-- THE VIEW OWNS LOOKING (G78, design option 9b). Floating chrome over the
+     render — NOT over the panel: #edView is inset by the panel's own width,
+     exactly as the canvas is, so nothing here can ever land under it.
+
+     Everything on this layer is about HOW YOU LOOK at the build or WHAT YOU
+     DO WITH IT WHOLE. Nothing here edits a parameter; that is the properties
+     column's one job. The rail's flyouts are filled by editor.js with rows
+     _cage_ui.js built — the same elements, moved again — so `cage`,
+     `wireframe`, `sections`, `subsurf`, the alphas, `explode`, `cutaway` and
+     the dims box keep their own behaviour and gain a home that says what they
+     are for. -->
+<div id="edView" hidden>
+  <!-- THE SAME LAYOUT AS THE FLIGHT SCREEN (2026-09-03, the user: "simply the
+       plane's name on the top left, clicking on it gives all the ribbon
+       options in a standard menu. The display options ribbon goes to the
+       left, and the action button(s) go to the bottom right. We are also
+       consistent with the in-flight layout then"). They are: name top left,
+       look ribbon up the left edge, verbs bottom right — #flRail and #flActs
+       already own those pixels in flight, and the workshop now owns the
+       matching ones here. Nothing here edits a parameter; that is the
+       properties column's one job.
+       The rail's flyouts are filled by editor.js with rows _cage_ui.js built
+       — the same elements, moved again — so `cage`, `wireframe`, `sections`,
+       `subsurf`, the alphas, `explode`, `cutaway` and the dims box keep their
+       own behaviour and gain a home that says what they are for. -->
+
+  <!-- 1. THE NAME, TOP LEFT — and the whole file ribbon behind it.
+       The six verbs were a segmented control on permanent display; what a
+       builder needs on screen is WHICH AEROPLANE THIS IS, and the file
+       operations one click behind its name. #edShelf keeps its id and its
+       meaning — the file operations on YOUR build — so garage.js's isGen sync
+       and the smoke test's seam assert both hold; it is a dropdown menu now
+       rather than a row. The NOUNS (your saved aeroplanes, the stock designs,
+       delete) are still behind LOAD, in the fleet popup garage.js builds.
+       #gFile is a sibling of the menu and not a child: a hidden file input
+       inside a `display:none` menu is not reliably clickable, and the drop
+       target has to be something that is always on screen. -->
+  <div id="edTopBar">
+    <div id="edFleet">
+      <button id="fbName" type="button" aria-haspopup="true" aria-expanded="false"
+              title="This aeroplane — save, load, import, export">unsaved</button>
+      <div id="edShelf" role="menu" hidden>
+        <button id="gSave"  title="Save over this aeroplane">save</button>
+        <button id="gSaveAs" title="Save as a new aeroplane">save as</button>
+        <button id="gNew"
+                title="Start a new aeroplane — pick an archetype">✚ new</button>
+        <!-- NEW FROM REF (the user 22 Nov): the drafting table - match a real aeroplane to its blueprints (was the start menu's row) -->
+        <button id="gNewRef"
+                title="Start a new aeroplane from a real one's blueprints — the drafting table">✚ new from ref</button>
+        <button id="gLoad"
+                title="Your saved aeroplanes and the stock designs">load</button>
+        <!-- G2690 (HANGAR-STORAGE): where your aeroplanes are kept - the floor, inside, outside, long-term; fly any
+             shown one from where it stands (storage_ui.js) -->
+        <button id="gStore"
+                title="Where your aeroplanes are kept: inside, outside, long-term - and fly one from where it stands">storage</button>
+        <button id="gImport"
+                title="Open an aeroplane from a .json file">import</button>
+        <button id="gExport"
+                title="Download the aeroplane on the stand as a .json file"
+                >export</button>
+        <!-- CANDIDATE OFFICIAL (the user, 2 Nov): every saved aeroplane in this browser, one .json file -->
+        <button id="gExportAll"
+                title="Download every aeroplane saved in this browser as one .json file"
+                >export all</button>
+      </div>
+      <input id="gFile" type="file" accept="application/json,.json" hidden>
+    </div>
+
+    <!-- 1b. THE QUICK ACTIONS, TOP RIGHT (2026-09-03, the user: "promote the
+         view interior option into a quick action bar, that's a new one
+         floating on top of the editor screen... a button for alternating the
+         reference plane views (disabled if no reference plane is selected)...
+         a single button alternating between interior and exterior views...
+         another single button cycling through the time of day").
+
+         THE BAR PRESSES ROWS, IT DOES NOT OWN STATE. Every button here is a
+         second FACE of a control that already exists — `see inside`'s
+         checkbox, `time of day`'s select, the reference panel's `cut` — and
+         it presses that control rather than keeping a value of its own. That
+         is the rail's rule ("a flyout borrows, it does not take") applied to
+         a bar with no flyout: one element per decision, one handler on it,
+         and nothing on this bar can ever disagree with the panel it shadows.
+
+         ICON ONLY, AND THE ICON IS THE STATE. Three questions you ask over
+         and over while building — am I inside or outside, how does this sit
+         against the reference, what light am I looking in — each one click
+         away and each wearing the answer, so the bar reads as a status line
+         you can press. editor.js's QUICK table builds them; GATE VIEW holds
+         it against the rail. -->
+    <div id="edQuick"></div>
+  </div>
+
+  <!-- 2. THE LOOK RIBBON — HOW YOU LOOK. Standing up the left edge, which is
+       where the flight screen's has stood since its own rebaseline, and which
+       gives the bottom of the render back to the verbs. Same buttons, same
+       metrics, same table. #edBotBar keeps its id — it is the rail's
+       positioner wherever the rail stands — and its flyouts open TO THE RIGHT
+       of their own button, for the reason they opened upward before: an
+       answer that always appears in the same place does not say which
+       question it answers. -->
+  <div id="edBotBar">
+    <div id="edRail"></div>
+  </div>
+
+  <!-- 3. THE VERBS, BOTTOM RIGHT — opposite the ribbon, on the pixel #flActs
+       owns in flight. ROLL OUT is the primary and is NEVER disabled: it is
+       your aeroplane, and building it wrong and learning why is content, not
+       error; it changes its WORDS, not its state. -->
+  <div id="edActs">
+    <!-- G710: WHERE THE ROLL-OUT GOES - from / to (the circuit, or a strip), remembered; app.js fills it -->
+    <div id="edRoute" class="routePick"></div>
+    <button id="edRoll" class="verb pri">Roll out &amp; fly</button>
+  </div>
+
+  <div id="edFly" hidden><div id="edFlyHead"></div><div id="edFlyBody"></div></div>
+</div>
+
+<!-- THERE ARE NO SHEETS LEFT (G108). The aeroplane's went at G91 — the
+     plaque, the bench and the fleet are the permanent INFORMATION panel now,
+     because a plaque you have to open hides the consequence of the slider you
+     just moved. The shed's goes here: it is a tree ROOT beside the aeroplane
+     and the reference, which is what makes the WORLD's arrival cost nothing.
+     UI-MODEL section 2.4 reserves exactly one sheet for the FLEET RACK, and
+     that chantier brings its own scrim rather than inheriting a dead one. -->
+</section>
+
+<!-- THE CONTROLS PANEL (G200). A THIRD top-level host, sibling of #ui and
+     #wsUI: each of those hides the other by a body-class rule, and this one
+     mapping interface opens from both screens. Empty here on purpose —
+     src/viewer/input_panel.js builds it on the first open, off the input
+     model app.js makes (window.FLYDIY_INPUT); src/viewer/controls.css
+     styles it. Neither screen holds any of its state. -->
+<div id="ctlPanel" hidden></div>
+
+
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), tsl = q.get('tsl');
+  try { if (!q.has('tsl')) tsl = localStorage.getItem('flydiy.tsl') || ''; } catch (e) {}
+  window.FLYDIY_TSL = (tsl === '1' || tsl === 'gpu') ? tsl : '';
+  document.write('<script src="vendor/' + (window.FLYDIY_TSL ? 'three.webgpu.min.js' : 'three.min.js') + '"><\/script>');
+})();
+</script>
+<script>
+(function () {
+  var cm = new URLSearchParams(location.search).get('cm');
+  try { if (cm === null) cm = localStorage.getItem('flydiy.cm'); } catch (e) {}
+  if (cm === '0') THREE.ColorManagement.enabled = false;   // "as authored" (the r128 reading); managed is the ruling
+  var ready = Promise.resolve();
+  if (window.FLYDIY_TSL) {
+    var r = new THREE.WebGPURenderer({ canvas: document.getElementById('c'), antialias: true,
+      logarithmicDepthBuffer: true, forceWebGL: window.FLYDIY_TSL !== 'gpu' });
+    window.FLYDIY_RENDERER = r;
+    ready = r.init();
+  }
+  window.FLYDIY_BOOT = ready;
+})();
+</script>
+<script>
+(function () {
+  // THE ISLAND (W2, 2026-09-14): ?world=jolene boots the data world. The asset
+  // (the quadtree) and the grids are fetched BEFORE any script runs, because
+  // makeWorld is called during app.js's own evaluation.
+  // THE WORLD SHIPS (2026-09-23): out of media/world/<id>, named by the
+  // manifest src/core/world_packs.json which tools/world_prep.js bakes and
+  // build.js inlines below. It read bench/ until this landing - gitignored,
+  // so Jolene, the DEFAULT map, was in no clone, no worktree and no cloud
+  // session. Every payload is ONE gzip stream under a content-hashed .bin,
+  // so there is one decode path and sw.js's permanent /media/ cache is safe.
+  // The manifest KEY is the path into the boot object, so nothing here spells
+  // a filename and a second island is a bake, not an edit.
+  // JOLENE IS THE DEFAULT (G434, the user: "make Jolene the new starting
+  // terrain ... the old map stays"): the map is ?world= when given, else the
+  // GRAPHICS menu's choice (localStorage flydiy.world), else jolene; 'none' is
+  // the analytic world. The list is published for the menu. An island whose
+  // files are not there falls back to the analytic world with a line in the
+  // console - never a page that hangs.
+  var name = new URLSearchParams(location.search).get('world');
+  if (name === null) { try { name = localStorage.getItem('flydiy.world'); } catch (e) {} }
+  if (!name) name = 'jolene';
+  window.FLYDIY_WORLD = name;
+  // (G835) the ground raster's flag, for any world: read by makeWorld (20_world.js groundRasterFlag)
+  var rq = new URLSearchParams(location.search).get('raster');
+  if (rq === null) { try { rq = localStorage.getItem('flydiy.raster'); } catch (e) {} }
+  // ON BY DEFAULT IN THE PAGE (2026-09-27, the batch-A integration): the analytic composed terrain made the solver's
+  // step climb 2.6 -> 8.1 ms along Jolene's taxi and the auto cap fell to 30; the cooked raster held it at ~3.3 ms and
+  // 60 fps all the way (rollout_perf A/B). ?raster=0 or localStorage flydiy.raster = '0' turns it off; node (the gates)
+  // keeps the analytic path unless FLYDIY_GROUND_RASTER=1 (GATE PREMRASTER holds the two within tolerance)
+  window.FLYDIY_GROUND_RASTER = rq !== '0';
+  // (G1430, TOWN-COOK) THE VARIANT THIS PAGE WILL COMPOSE - 'town' (Metlakatla on) or 'default' (cut) - read here, before
+  // the world boots, by world_boot.js TOWN's own rule (?town=1|all / ?town=0 in the URL, else the GRAPHICS 'town' row:
+  // 'nearby' off, anything else on; gfx_settings.js reads a pref saved before pv 7 with 'nearby' as the new default), so the
+  // raster cells fetched below are this variant's alone: a town-off page never pays the town's cells
+  var tq = new URLSearchParams(location.search).get('town'), townOn = true;
+  if (tq !== null) townOn = tq === '1' || tq === 'all';
+  else { try { var gp = JSON.parse(localStorage.getItem('flydiy.gfx') || 'null'); townOn = !(gp && gp.town === 'nearby' && gp.pv >= 10); } catch (e) {} }   // (METLA-ON: a 'nearby' saved before pv 10 was the old default - gfx_settings makes it 'all')
+  // (G1526, POTATO-DEEP) potato and laptop never build Metlakatla (GFX.BUDGETS town 'nearby'): their page composes the default
+  // variant - a ?gfx= in the URL, else the saved preset's build budget (a custom mix keeps its last preset's: gp.build)
+  if (tq === null) { try { var gq = new URLSearchParams(location.search).get('gfx'), gs = JSON.parse(localStorage.getItem('flydiy.gfx') || 'null');
+    var gb = gq || (gs && (gs.build || gs.preset)); if (gb === 'potato' || gb === 'laptop') townOn = false; } catch (e) {} }
+  window.FLYDIY_TOWN_VARIANT = townOn ? 'town' : 'default';
+  // (G1091, POLISH-2) THE TREES BY THE RUNWAYS: ?rwytrees=today|map|mapx (or localStorage flydiy.rwytrees) - read by
+  // the premises' composition (27_premises.js rwyTreesMode) for a data island; anything else is 'mapx', the default (G3023)
+  var rt = new URLSearchParams(location.search).get('rwytrees');
+  if (rt === null) { try { rt = localStorage.getItem('flydiy.rwytrees'); } catch (e) {} }
+  window.FLYDIY_RWYTREES = rt === 'today' || rt === 'map' ? rt : 'mapx';   // (G3023: 'mapx' the default)
+  var u8 = function (b) { return new Uint8Array(b); };
+  var gz = function (buf) { var ds = new DecompressionStream('gzip'); return new Response(new Blob([buf]).stream().pipeThrough(ds)).arrayBuffer().then(u8); };
+  // the manifest key is a dotted path; this is the only assembly either
+  // consumer needs (island_node.js carries the same line)
+  var set = function (o, k, v) { var p = k.split('.'); for (var j = 0; j < p.length - 1; j++) o = (o[p[j]] = o[p[j]] || {}); o[p[p.length - 1]] = v; };
+  var boot = { id: name, grid: {}, far: {}, hydro: new URLSearchParams(location.search).get('hydro') || 'map' };
+  // THE MANIFEST IS FETCHED, NOT INLINED. It was inlined at build time at first,
+  // to spend no round trip before the payloads - but index.html is held to
+  // 8.7 MiB by GATE MEDIA and had 589 bytes of headroom the day this landed, so
+  // 2.3 KB of manifest was not this asset's to spend. One ~700-byte request in
+  // front of a 35 MB download is nothing, and the world now costs the page
+  // LESS than the loader it replaced. FLYDIY_WORLDS therefore arrives async;
+  // both readers (app.js, gfx_settings.js) build a menu on demand long after
+  // boot and already guard on it being a non-empty array.
+  // G1210 (WELCOME): the welcome screen or the device gate holds the island's download and every script's promote until
+  // the player has chosen (welcome.js, in the BOOT slot, publishes FLYDIY_WELCOME only when it shows a screen)
+  if (window.FLYDIY_WELCOME) window.FLYDIY_BOOT = window.FLYDIY_BOOT.then(function () { return window.FLYDIY_WELCOME; });
+  window.FLYDIY_BOOT = window.FLYDIY_BOOT.then(function () {
+    // G2100 (MOBILE-GARAGE 1): the phone profile (profile.js - ?profile=phone, or welcome.js on a phone or tablet, chosen
+    // by now) boots the garage alone: the island is never fetched, the world is the analytic one (as ?world=none)
+    // MOBILE-LOOP 3 (WS-086): the one-page trip (PROFILE trip 'page', ?phtrip=1) boots the garage on the test field
+    // instead, built behind it - the test flight is then the in-page roll-out
+    if (window.PROFILE && window.PROFILE.is('boot', 'garage')) { name = window.PROFILE.is('trip', 'page') ? 'testfield' : 'none'; window.FLYDIY_WORLD = name; }
+    // G3791 (PHONE-TESTFLIGHT): the phone's test flight (profile.js, the flight variant: boot 'testfield') boots the test
+    // field whatever the menu saved - a few KB of world (makeWorld's opts.flat), never the island
+    else if (window.PROFILE && window.PROFILE.is('boot', 'testfield')) { name = 'testfield'; window.FLYDIY_WORLD = 'testfield'; }
+    return fetch('src/core/world_packs.json').then(function (r) { return r.ok ? r.json() : { islands: [] }; }, function () { return { islands: [] }; }).then(function (PACK) {
+    var all = PACK.islands || [];
+    // G3790 (PHONE-TESTFLIGHT): THE TEST FIELD - the analytic HOME strip and its hangar on endless flat ground (20_world.js
+    // opts.flat, world_boot.js); no file of its own, so it is named here beside the analytic world
+    window.FLYDIY_WORLDS = all.map(function (w) { return { id: w.id, name: w.name }; }).concat([{ id: 'none', name: 'Home Strip (the analytic world)' }, { id: 'testfield', name: 'Test field' }]);
+    var isl = null;
+    for (var i = 0; i < all.length; i++) if (all[i].id === name) isl = all[i];
+    if (!isl) { window.FLYDIY_WORLD = name === 'testfield' ? 'testfield' : 'none'; window.ISLAND_BOOT = null; return; }
+    var keys = Object.keys(isl.files), done = 0, fetched = 0;
+    for (var k2 = 0; k2 < keys.length; k2++) if (!('json' in isl.files[keys[k2]])) fetched++;
+    // G998 (A5-LOAD): THE PREMISES FIXTURE, ALONGSIDE. app.js read it with a SYNCHRONOUS XHR inside its own evaluation
+    // (the boot's longest task: its network wait counted in it); it is fetched here with the island, and app.js takes
+    // boot.premFixture when it is there (a miss is the XHR, as before)
+    var fixP = fetch('tools/fixtures/island_' + name + '.json').then(function (r) { return r.ok ? r.text() : null; }, function () { return null; });
+    return Promise.all(keys.map(function (k) {
+      var r = isl.files[k];
+      // PRESENCE IS THE CONTRACT: a key that is named must arrive. The old
+      // loader's opt() let a grid 404 quietly; GATE MEDIA now holds
+      // referenced == present, so a miss here is a broken checkout and the
+      // catch below says so rather than drawing an island with a hole in it.
+      if ('json' in r) { set(boot, k, r.json); return null; }
+      return fetch(r.src).then(function (res) { if (!res.ok) throw new Error(r.src + ' ' + res.status); return res.arrayBuffer(); })
+        .then(gz).then(function (u) {
+          set(boot, k, r.kind === 'json' ? JSON.parse(new TextDecoder().decode(u)) : u);
+          done++;
+          // ~35 MB now rides in front of the first paint - without a phase the
+          // loading screen would sit frozen on the step before it
+          try { if (window.BOOT && BOOT.phase) BOOT.phase('world', 'reading the island', done / fetched); } catch (e) {}
+        });
+    })).then(function () {
+      if (!(boot.far && boot.far.header && boot.far.topo && boot.far.payload)) boot.far = null;
+      // THE GROUND RASTER (G835, OFF BY DEFAULT): ?raster=1 (or localStorage flydiy.raster = '1') turns on the
+      // premises' composed-ground raster, and brings its COOKED cells (tools/premises_cook.js, named by
+      // src/core/premises_packs.json) onto the boot object; makeWorld loads those whose signature its own
+      // composition gives, the rest bake lazily. Off, nothing here is fetched. A cook that does not arrive is
+      // a lazy raster, never a failed boot.
+      // G841 (C2c): THE COOK'S PLACES, whatever the raster flag - each variant's record-order TALLIES (a few KB: the page
+      // and the house worker dress every entry on the tallies the cook gave it) and its per-cell manifest (the cells
+      // themselves are fetched by the renderer, by the aircraft's distance). A cook that does not arrive is the live
+      // tallies, never a failed boot.
+      return fetch('src/core/premises_packs.json').then(function (r) { return r.ok ? r.json() : { islands: [] }; }).then(function (PP) {
+        var pi = null; for (var q = 0; q < (PP.islands || []).length; q++) if (PP.islands[q].id === name) pi = PP.islands[q];
+        if (!pi) return;
+        var got = [], places = null, jobs = [];
+        if (pi.places && pi.places.variants) {
+          places = { v: pi.places.v, cell: pi.places.cell, page: pi.places.page, variants: {} };
+          Object.keys(pi.places.variants).forEach(function (vn) {
+            var V = pi.places.variants[vn], out = places.variants[vn] = { name: vn, hash: V.hash, cells: V.cells, tallies: null };
+            if (V.tallies && V.tallies.src) jobs.push(fetch(V.tallies.src).then(function (res) { if (!res.ok) throw new Error(V.tallies.src + ' ' + res.status); return res.arrayBuffer(); })
+              .then(gz).then(function (u) { out.tallies = JSON.parse(new TextDecoder().decode(u)).list; })
+              .catch(function (e) { console.warn('flyDiy: the cooked tallies (' + vn + ') did not load (' + (e && e.message) + '); the live ones dress'); }));
+          });
+        }
+        // (G1430) the cells of THIS page's variant alone (a cell names the variants it serves, c.in; a manifest without
+        // it, every cell)
+        var vn = window.FLYDIY_TOWN_VARIANT;
+        if (window.FLYDIY_GROUND_RASTER && pi.raster) jobs = jobs.concat(pi.raster.cells.filter(function (c) { return !c.in || c.in.indexOf(vn) >= 0; }).map(function (c) {
+          return fetch(c.src).then(function (res) { if (!res.ok) throw new Error(c.src + ' ' + res.status); return res.arrayBuffer(); })
+            .then(gz).then(function (u) { got.push({ ci: c.c[0], cj: c.c[1], sig: c.sig, bytes: u }); });
+        }));
+        return Promise.all(jobs).then(function () { boot.premCook = { raster: window.FLYDIY_GROUND_RASTER && got.length ? got : null, places: places }; });
+      }).catch(function (e) { console.warn('flyDiy: the premises cook did not load (' + (e && e.message) + '); the ground raster bakes lazily'); });
+    }).then(function () { return fixP; }).then(function (t) {
+      if (typeof t === 'string') boot.premFixture = t;
+      window.ISLAND_BOOT = boot;
+    });
+    })
+      .catch(function (e) { console.warn('flyDiy: the island "' + name + '" did not load (' + (e && e.message) + '); the analytic world boots instead'); window.FLYDIY_WORLD = 'none'; window.ISLAND_BOOT = null; });
+  });
+})();
+</script>
+<script>window.FLYDIY_CAREER_WANT = function () { return /[?&](career|map|freight)=1(&|$)/.test(location.search || '') || window.FLYDIY_MODE === 'career'; };
+// (STORY-REVAMP) the pack a career page reads, under index.html's own rule, before the career's modules are promoted
+(function () {
+  var mode = window.FLYDIY_WELCOME ? Promise.resolve(window.FLYDIY_WELCOME).then(null, function () {}) : Promise.resolve();
+  var load = mode.then(function () { return window.FLYDIY_CAREER_WANT() ? (function () {
+        var pk = (/[?&]pack=([A-Za-z0-9_.-]+)/.exec(location.search || '') || [])[1];
+        if (!pk && window.FLYDIY_MODE === 'career' && !/[?&]career=1(&|$)/.test(location.search || '')) pk = "story";
+        window.FLYDIY_PACK_ID = pk || null;
+        if (pk && pk !== 'draft') return fetch('src/missions/' + pk + '.json').then(function (r) { return r.ok ? r.text() : null; }).then(function (p) { window.FLYDIY_PACK_TEXT = p; return true; }, function () { return true; });
+        return Promise.resolve(true);
+      })() : true; });
+  window.FLYDIY_BOOT = Promise.all([window.FLYDIY_BOOT, load]).then(function (a) { return a[0]; });
+})();
+</script>
+<script>window.FLYDIY_ROUTE_WANT = function () { try { var d = JSON.parse(localStorage.getItem('flydiy.routeDraw') || 'null'); return !!(d && d.fly && d.route && d.route.pts && d.route.pts.length); } catch (e) { return false; } }; window.FLYDIY_ROUTE_SRC = "src/viewer/route_draw.js?v=ccb81eaa";</script>
+
+<script type="text/x-flydiy" src="src/core/00_registry.js?v=3d5d5b8a"></script>
+<script type="text/x-flydiy" src="src/core/01_names.js?v=11312a6b"></script>
+<script type="text/x-flydiy" src="src/core/05_atmos.js?v=2f2e3f2f"></script>
+<script type="text/x-flydiy" src="src/core/06_solar.js?v=5277d582"></script>
+<script type="text/x-flydiy" src="src/core/07_day.js?v=78b22afd"></script>
+<script type="text/x-flydiy" src="src/core/07b_clock.js?v=436e5e43"></script>
+<script type="text/x-flydiy" src="src/core/07c_weather_days.js?v=983a227a"></script>
+<script type="text/x-flydiy" src="src/core/07d_weather_plan.js?v=9c794dfc"></script>
+<script type="text/x-flydiy" src="src/core/07e_soil_wet.js?v=6d5ed7cc"></script>
+<script type="text/x-flydiy" src="src/core/07f_ground_wx.js?v=9b3b7ea3"></script>
+<script type="text/x-flydiy" src="src/core/08_cloud_field.js?v=1b5bfc80"></script>
+<script type="text/x-flydiy" src="src/core/09_climate.js?v=32fe8278"></script>
+<script type="text/x-flydiy" src="src/core/19_terrain_codec.js?v=dfab6fcd"></script>
+<script type="text/x-flydiy" src="src/core/20_world.js?v=fa1c8aa9"></script>
+<script type="text/x-flydiy" src="src/core/21_world_hydro.js?v=9caa4115"></script>
+<script type="text/x-flydiy" src="src/core/22_world_biomes.js?v=da7fb9a6"></script>
+<script type="text/x-flydiy" src="src/core/23_world_settle.js?v=8716fa34"></script>
+<script type="text/x-flydiy" src="src/core/24_world_aero.js?v=dded95f5"></script>
+<script type="text/x-flydiy" src="src/core/25_airfield.js?v=cfc10d60"></script>
+<script type="text/x-flydiy" src="src/core/26_hangar_fit.js?v=04b5152e"></script>
+<script type="text/x-flydiy" src="src/core/26b_strip_micro.js?v=3ca05b1f"></script>
+<script type="text/x-flydiy" src="src/core/27_premises.js?v=95f59b2f"></script>
+<script type="text/x-flydiy" src="src/core/28_island.js?v=9446f3a4"></script>
+<script type="text/x-flydiy" src="src/core/28b_ground_fields.js?v=281546ba"></script>
+<script type="text/x-flydiy" src="src/core/28c_biomes.js?v=fa9744d4"></script>
+<script type="text/x-flydiy" src="src/core/29_obstacles.js?v=d8375d9c"></script>
+<script type="text/x-flydiy" src="src/core/29c_ski.js?v=e972ed66"></script>
+<script type="text/x-flydiy" src="src/core/30_solver.js?v=059f0c4b"></script>
+<script type="text/x-flydiy" src="src/core/31_elec.js?v=5755a50a"></script>
+<script type="text/x-flydiy" src="src/core/32_hydro.js?v=1714c322"></script>
+<script type="text/x-flydiy" src="src/core/33_drive.js?v=fae4819f"></script>
+<script type="text/x-flydiy" src="src/core/34_scar.js?v=4dc5c8c5"></script>
+<script type="text/x-flydiy" src="src/core/34_occupant.js?v=8340014a"></script>
+<script type="text/x-flydiy" src="src/core/38_nav.js?v=a3e64626"></script>
+<script type="text/x-flydiy" src="src/core/38b_dest.js?v=222e078f"></script>
+<script type="text/x-flydiy" src="src/core/38c_route.js?v=0964c645"></script>
+<script type="text/x-flydiy" src="src/core/39_ground_path.js?v=22489610"></script>
+<script type="text/x-flydiy" src="src/core/39b_servos.js?v=0419e7e0"></script>
+<script type="text/x-flydiy" src="src/core/39c_placement.js?v=7c84ae3a"></script>
+<script type="text/x-flydiy" src="src/core/42_crosswind.js?v=9e664d1b"></script>
+<script type="text/x-flydiy" src="src/core/43_pilot.js?v=8ee0004a"></script>
+<script type="text/x-flydiy" src="src/core/44_machine_sheet.js?v=813cb820"></script>
+<script type="text/x-flydiy" src="src/core/44_vprofile.js?v=79efbe8d"></script>
+<script type="text/x-flydiy" src="src/core/50_model_codec.js?v=55621d46"></script>
+<script type="text/x-flydiy" src="src/core/51_prop_codec.js?v=e76af048"></script>
+<script type="text/x-flydiy" src="src/core/52_char_codec.js?v=3c81707b"></script>
+<script type="text/x-flydiy" src="src/core/55_animal_codec.js?v=a20a9fb7"></script>
+<script type="text/x-flydiy" src="src/core/53_tree_codec.js?v=377a975f"></script>
+<script type="text/x-flydiy" src="src/core/54_decimate.js?v=389dde44"></script>
+<script type="text/x-flydiy" src="src/core/60_gen_spec.js?v=150546f8"></script>
+<script type="text/x-flydiy" src="src/core/60b_gen_loft.js?v=0dc0e428"></script>
+<script type="text/x-flydiy" src="src/core/60c_gen_energy.js?v=94e5dc14"></script>
+<script type="text/x-flydiy" src="src/core/60d_gen_pod.js?v=47b2a607"></script>
+<script type="text/x-flydiy" src="src/core/61_gen_frame.js?v=cf5fc5a3"></script>
+<script type="text/x-flydiy" src="src/core/62_gen_aero.js?v=2bd603f8"></script>
+<script type="text/x-flydiy" src="src/core/62c_gear_mech.js?v=3760eecb"></script>
+<script type="text/x-flydiy" src="src/core/63_gen_wing.js?v=a0011232"></script>
+<script type="text/x-flydiy" src="src/core/64_gen_build.js?v=43c8d112"></script>
+<script type="text/x-flydiy" src="src/core/64b_gen_design.js?v=269fa763"></script>
+<script type="text/x-flydiy" src="src/core/64c_gen_aids.js?v=fb4e0c8d"></script>
+<script type="text/x-flydiy" src="src/core/65_gen_loadtest.js?v=2004913b"></script>
+<script type="text/x-flydiy" src="src/core/66_gen_cert.js?v=67562142"></script>
+<script type="text/x-flydiy" src="src/core/66b_cert_rule.js?v=4cffceb5"></script>
+<script type="text/x-flydiy" src="src/core/66c_gen_fiche_pages.js?v=7051804e"></script>
+<script type="text/x-flydiy" src="src/core/66c_livery.js?v=d0742460"></script>
+<script type="text/x-flydiy" src="src/core/70_player.js?v=cbbc4195"></script>
+<script type="text/x-flydiy" src="src/core/71_player_bases.js?v=b60c120f"></script>
+<script type="text/x-flydiy" src="src/core/72_people_faces.js?v=03f83f7e"></script>
+<script type="text/x-flydiy" src="src/core/72_people_bgs.js?v=570efc02"></script>
+<script type="text/x-flydiy" src="src/core/72_people.js?v=0ca8feda"></script>
+<script type="text/x-flydiy" src="src/core/72_accept.js?v=d3708242"></script>
+<script data-career type="text/x-flydiy" src="src/core/72_contract_data.js?v=1540f3dc"></script>
+<script data-career type="text/x-flydiy" src="src/core/73_contracts.js?v=8b8af7bb"></script>
+<script data-career type="text/x-flydiy" src="src/core/73b_missions.js?v=98050567"></script>
+<script data-career type="text/x-flydiy" src="src/core/73c_mission_run.js?v=e2f417af"></script>
+<script data-career type="text/x-flydiy" src="src/core/74_career.js?v=3fb68b77"></script>
+<script data-career type="text/x-flydiy" src="src/core/75_career_wire.js?v=38cf823c"></script>
+<script type="text/x-flydiy" src="src/core/76_stages.js?v=7d56c7d9"></script>
+<script data-career type="text/x-flydiy" src="src/core/76_economy.js?v=bc6c15e2"></script>
+<script data-career type="text/x-flydiy" src="src/core/76_procure.js?v=d5f620ef"></script>
+<script data-career type="text/x-flydiy" src="src/core/76_freight.js?v=e5c1007d"></script>
+<script data-career type="text/x-flydiy" src="src/core/76_pilots.js?v=26a207a2"></script>
+<script data-career type="text/x-flydiy" src="src/core/77_freight_load.js?v=b15384d6"></script>
+<script type="text/x-flydiy" src="src/core/78_freight_strap.js?v=bb03f96c"></script>
+<script data-career type="text/x-flydiy" src="src/core/78b_routes.js?v=e8198233"></script>
+<script data-career type="text/x-flydiy" src="src/core/79_story.js?v=ed46c447"></script>
+<script data-career type="text/x-flydiy" src="src/core/79b_tech.js?v=cc8e0103"></script>
+<script type="text/x-flydiy" src="src/core/90_node_exports.js?v=cf57d443"></script>
+<script>window.FLYDIY_CORE_SHA='4601ccdac9c2';window.FLYDIY_BUILD='b58380acb5ee';window.FLYDIY_AUDIO_SRC={"engine_worklet":"src/viewer/audio/engine_worklet.js?v=26807db6","prop_worklet":"src/viewer/audio/prop_worklet.js?v=48283511","airframe_worklet":"src/viewer/audio/airframe_worklet.js?v=d627c4b0"};window.FLYDIY_MUSIC=[{"id":"fma238392","file":"media/audio/music/holiznacc0_yet_again.ae80f04f.mp3","title":"Yet Again","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/yet-again-lofi-peaceful/","station":"lofi","contexts":["garage","welcome"],"lufs":-16,"durationS":135.9},{"id":"fma275835","file":"media/audio/music/holiznacc0_break_from_reality.6cd41edd.mp3","title":"Break From Reality","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/break-from-reality-lofi-peaceful-mp3/","station":"lofi","contexts":["garage","welcome","cruise"],"lufs":-16,"durationS":207},{"id":"fma275843","file":"media/audio/music/holiznacc0_the_best_of_times.4c1984ae.mp3","title":"The Best Of Times","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/the-best-of-times-lofi-relaxing-mp3/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":168},{"id":"fma267057","file":"media/audio/music/holiznacc0_faded_in_the_sunlight.4ce1349b.mp3","title":"Faded in the Sunlight","artist":"HoliznaCC0","album":"Summer Air ( Lo-fi )","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/summer-air-lo-fi/faded-in-the-sunlight/","station":"lofi","contexts":["garage","welcome"],"lufs":-17.2,"durationS":178.2},{"id":"fma265836","file":"media/audio/music/holiznacc0_peaceful_drift.55118944.mp3","title":"Peaceful Drift","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/peaceful-drift-lofi-nostalgic-calm/","station":"lofi","contexts":["garage"],"lufs":-17.4,"durationS":128.3},{"id":"fma265847","file":"media/audio/music/holiznacc0_ease_into_night.32448511.mp3","title":"Ease into Night","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ease-into-night-lofi-relax-chill/","station":"lofi","contexts":["garage"],"lufs":-17.9,"durationS":151.8},{"id":"fma268742","file":"media/audio/music/holiznacc0_washed_up.eca2e877.mp3","title":"Washed Up","artist":"HoliznaCC0","album":"OCEAN MEMORY ( Lo-fi Chill )","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/ocean-memory-lo-fi-chill/washed-up/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":234.6},{"id":"fma275832","file":"media/audio/music/holiznacc0_down_time.c1f35243.mp3","title":"Down Time","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/down-time-lofi-peaceful-mp3/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":130.3},{"id":"fma275836","file":"media/audio/music/holiznacc0_ocean_breeze.1c28251e.mp3","title":"Ocean Breeze","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ocean-breeze-lofi-ukulele-peaceful-mp3/","station":"lofi","contexts":["garage","cruise"],"lufs":-16,"durationS":197.6},{"id":"fma164357","file":"media/audio/music/loyalty_freak_music_traveling_in_your_mind.993d471f.mp3","title":"Traveling in your mind","artist":"Loyalty Freak Music","album":"TO CHILL AND STAY AWAKE","licence":"CC0","source":"https://freemusicarchive.org/music/Loyalty_Freak_Music/TO_CHILL_AND_STAY_AWAKE/Loyalty_Freak_Music_-_TO_CHILL_AND_STAY_AWAKE_-_05_Traveling_in_your_mind/","station":"lofi","contexts":["cruise","welcome","garage"],"lufs":-18.2,"durationS":236.6},{"id":"fma171982","file":"media/audio/music/loyalty_freak_music_beach.b048753f.mp3","title":"Beach","artist":"Loyalty Freak Music","album":"MELODIES WITH A BEAT","licence":"CC0","source":"https://freemusicarchive.org/music/Loyalty_Freak_Music/MELODIES_WITH_A_BEAT/Loyalty_Freak_Music_-_MELODIES_WITH_A_BEAT_-_08_Beach/","station":"lofi","contexts":["garage"],"lufs":-17.3,"durationS":161},{"id":"fma279362","file":"media/audio/music/holiznacc0_kodama.566d47aa.mp3","title":"Kodama","artist":"HoliznaCC0","album":"Nature Spirit","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/nature-spirit/kodama/","station":"jazz","contexts":["garage"],"lufs":-18.7,"durationS":150.7},{"id":"fma278622","file":"media/audio/music/ketsa_as_above_so_below.89e379ac.mp3","title":"As Above So Below","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/soul-sighs/as-above-so-below-1/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":233.4},{"id":"fma279012","file":"media/audio/music/ketsa_time_runs_like_the_thames.6ff984d7.mp3","title":"Time Runs Like The Thames","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/vintage-modernity/time-runs-like-the-thames/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":274},{"id":"fmaia_shreveport_stomp","file":"media/audio/music/jelly_roll_morton_shreveport_stomp.e54398f1.mp3","title":"Shreveport Stomp","artist":"Jelly Roll Morton","album":"1924","licence":"Public domain","source":"https://archive.org/details/shreveport-stomp-jelly-roll-morton-1924","station":"jazz","contexts":["garage"],"lufs":-21,"durationS":171},{"id":"fmaia_wolverine_blues","file":"media/audio/music/benson_orchestra_of_chicago_jelly_roll_morton_wolverine_blues.1d938bf6.mp3","title":"Wolverine Blues","artist":"Benson Orchestra of Chicago (Jelly Roll Morton)","album":"1923, Library of Congress National Jukebox","licence":"Public domain","source":"https://archive.org/details/loc-jukebox-67806-wolverine-blues","station":"jazz","contexts":["garage"],"lufs":-17.5,"durationS":184.8},{"id":"fma278664","file":"media/audio/music/tommaso_croce_generic_sloppy_dub.9cc4f5ec.mp3","title":"Generic Sloppy Dub","artist":"Tommaso Croce","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Dilating_Times/backwards/generic-sloppy-dub/","station":"dubambient","contexts":["garage","cruise"],"lufs":-17.4,"durationS":316.7},{"id":"fma278757","file":"media/audio/music/1000_handz_greenery.6b82d1b4.mp3","title":"Greenery","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/greenery/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":209.4},{"id":"fma278845","file":"media/audio/music/guided_levitation_return_to_our_home.763873e2.mp3","title":"Return To Our Home","artist":"Guided Levitation","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/guided-levitation/eternal/return-to-our-home/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":430.2},{"id":"fma279307","file":"media/audio/music/matthew_c_wright_calming_royalty_free_piano_a_season_of_change.1228ba10.mp3","title":"Calming Royalty Free Piano - \"A Season of Change\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/calming-royalty-free-piano-a-season-of-change/","station":"classical","contexts":["garage","welcome"],"lufs":-17.6,"durationS":151},{"id":"fma279308","file":"media/audio/music/matthew_c_wright_gentle_royalty_free_piano_autumn_sunshine.cfc128af.mp3","title":"Gentle Royalty Free Piano - \"Autumn Sunshine\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/gentle-royalty-free-piano-autumn-sunshine/","station":"classical","contexts":["garage","welcome"],"lufs":-18.7,"durationS":186.2},{"id":"fma279304","file":"media/audio/music/matthew_c_wright_gentle_royalty_free_piano_rustling.3ea1a7a8.mp3","title":"Gentle Royalty Free Piano - \"Rustling\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/gentle-royalty-free-piano-rustling/","station":"classical","contexts":["garage","welcome"],"lufs":-17,"durationS":161.1},{"id":"fmaia_goldberg_14","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_13.e46289fd.mp3","title":"Goldberg Variations, BWV 988: Variatio 13","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-17.2,"durationS":254.5},{"id":"fmaia_goldberg_20","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_19.024a83f6.mp3","title":"Goldberg Variations, BWV 988: Variatio 19","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16.2,"durationS":85},{"id":"fmaia_goldberg_25","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_24_canone_a.38d27e77.mp3","title":"Goldberg Variations, BWV 988: Variatio 24, Canone all'Ottava","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16.4,"durationS":165.5},{"id":"fmaia_goldberg_27","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_26.cb2b4f50.mp3","title":"Goldberg Variations, BWV 988: Variatio 26","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16,"durationS":122.8},{"id":"fmaia_goldberg_31","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_aria_da_capo.b65c85c5.mp3","title":"Goldberg Variations, BWV 988: Aria da capo","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-17.2,"durationS":170.1},{"id":"fmaia_goldberg_01","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_aria.8a525c07.mp3","title":"Goldberg Variations, BWV 988: Aria","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-19.6,"durationS":299.5},{"id":"fma278391","file":"media/audio/music/matthew_c_wright_peaceful_royalty_free_guitar_i_m_callin_late.73576f4b.mp3","title":"Peaceful Royalty Free Guitar - \"I'm Callin' Late\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/peaceful-royalty-free-guitar-im-callin-late/","station":"roots","contexts":["garage","cruise"],"lufs":-19.2,"durationS":138.8},{"id":"fma279039","file":"media/audio/music/mr_smith_ranchero.03b7fda8.mp3","title":"Ranchero","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/synchromatic/ranchero/","station":"roots","contexts":["garage","cruise"],"lufs":-16.5,"durationS":114.2},{"id":"fma278388","file":"media/audio/music/matthew_c_wright_calming_royalty_free_guitar_a_cloudy_life.5400048e.mp3","title":"Calming Royalty Free Guitar - \"A Cloudy Life\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/calming-royalty-free-guitar-a-cloudy-life/","station":"roots","contexts":["garage"],"lufs":-19,"durationS":170.8},{"id":"fma237449","file":"media/audio/music/mr_smith_ships.d2277b62.mp3","title":"Ships","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/ships/","station":"roots","contexts":["garage","cruise"],"lufs":-16.6,"durationS":82.1},{"id":"fma248055","file":"media/audio/music/mr_smith_quidi_vidi.94325e9a.mp3","title":"Quidi Vidi","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/quidi-vidi/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":66.9},{"id":"fma248226","file":"media/audio/music/mr_smith_in_the_mist.4ca7d4da.mp3","title":"In the Mist","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/in-the-mist/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":54.7},{"id":"fma256748","file":"media/audio/music/maarten_schellekens_whispers_of_the_glen.a0af8efe.mp3","title":"Whispers of the Glen","artist":"Maarten Schellekens","album":null,"licence":"CC0","source":"https://freemusicarchive.org/music/maarten-schellekens/public-domain-1/whispers-of-the-glen/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":161.6},{"id":"fma273704p1","file":"media/audio/music/daniel_william_lawrence_ghostman_blues_full_album_part_1.cc7cdbdd.mp3","title":"Ghostman Blues, part 1","artist":"Daniel William Lawrence","album":"Ghostman Blues - Full Album (Traditional, Instrumental Blues)","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/ghostman-blues-full-album-traditional-instrumental-blues/ghostman-blues-full-album-traditional-instrumental-blues-album/","station":"blues","contexts":["garage"],"lufs":-16,"durationS":161},{"id":"fma273704p3","file":"media/audio/music/daniel_william_lawrence_ghostman_blues_full_album_part_3.0ee810e4.mp3","title":"Ghostman Blues, part 3","artist":"Daniel William Lawrence","album":"Ghostman Blues - Full Album (Traditional, Instrumental Blues)","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/ghostman-blues-full-album-traditional-instrumental-blues/ghostman-blues-full-album-traditional-instrumental-blues-album/","station":"blues","contexts":["garage"],"lufs":-16.1,"durationS":178.9},{"id":"fma271999p2","file":"media/audio/music/daniel_william_lawrence_a_land_of_corn_and_wine_part_2.1a3e2a6e.mp3","title":"A Land of Corn and Wine, part 2","artist":"Daniel William Lawrence","album":"A Land of Corn and Wine","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/a-land-of-corn-and-wine/a-land-of-corn-and-wine-traditional-instrumental-blues-full-album/","station":"blues","contexts":["garage"],"lufs":-16,"durationS":355.7},{"id":"fma277192","file":"media/audio/music/ketsa_time_falls_like_autumn_leaves.0b326725.mp3","title":"Time falls like Autumn Leaves","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/soul-sighs/time-falls-like-autumn-leaves/","station":"jazz","contexts":["garage","cruise"],"lufs":-16,"durationS":159.7},{"id":"fma279132","file":"media/audio/music/1000_handz_neighbor.194f378e.mp3","title":"Neighbor","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/neighbor/","station":"jazz","contexts":["garage","cruise"],"lufs":-16,"durationS":129.9},{"id":"fma279302","file":"media/audio/music/1000_handz_busted_tape.8ac88609.mp3","title":"Busted Tape","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/busted-tape/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":66},{"id":"fma277908","file":"media/audio/music/pamela_yuen_beloved.95635664.mp3","title":"Beloved","artist":"Pamela Yuen","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/pamela-yuen/ambient-music-1/beloved-1/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":211.7},{"id":"fma233918","file":"media/audio/music/mr_smith_the_newfie.010088ef.mp3","title":"The Newfie","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/the-newfie/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":87.3},{"id":"fma237242","file":"media/audio/music/mr_smith_da_rock.f15eeafe.mp3","title":"Da Rock","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/da-rock/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":119},{"id":"fma237915","file":"media/audio/music/mr_smith_nfld.ba344a97.mp3","title":"NFLD","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/nfld/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":105.5},{"id":"fma246044","file":"media/audio/music/mr_smith_the_newfie_pt_2.6d0e2be2.mp3","title":"The Newfie Pt 2","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/the-newfie-pt-2/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":85.4},{"id":"fma250186","file":"media/audio/music/mr_smith_sun_glitter.0a050709.mp3","title":"Sun Glitter","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/sun-glitter/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":66.5},{"id":"fma252236","file":"media/audio/music/mr_smith_birchy_nap.e91e17e6.mp3","title":"Birchy Nap","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/birchy-nap/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":55.2},{"id":"fma278389","file":"media/audio/music/matthew_c_wright_quiet_royalty_free_guitar_brown_hair_and_chacos.53071383.mp3","title":"Quiet Royalty Free Guitar - \"Brown Hair and Chacos\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/quiet-royalty-free-guitar-brown-hair-and-chacos/","station":"roots","contexts":["garage","cruise"],"lufs":-18.5,"durationS":151},{"id":"fma278390","file":"media/audio/music/matthew_c_wright_slow_royalty_free_guitar_how_about_forever.19ea0bdb.mp3","title":"Slow Royalty Free Guitar - \"How About Forever\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/slow-royalty-free-guitar-how-about-forever/","station":"roots","contexts":["garage","cruise"],"lufs":-20.4,"durationS":189.2},{"id":"fma278392","file":"media/audio/music/matthew_c_wright_relaxing_royalty_free_guitar_just_a_flight_away.b39b38a7.mp3","title":"Relaxing Royalty Free Guitar - \"Just a Flight Away\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/relaxing-royalty-free-guitar-just-a-flight-away/","station":"roots","contexts":["garage","cruise"],"lufs":-17.9,"durationS":124.3},{"id":"fma278394","file":"media/audio/music/matthew_c_wright_peaceful_royalty_free_guitar_montana.ac8ceebf.mp3","title":"Peaceful Royalty Free Guitar - \"Montana\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/peaceful-royalty-free-guitar-montana/","station":"roots","contexts":["garage","cruise"],"lufs":-18.9,"durationS":156},{"id":"fma278395","file":"media/audio/music/matthew_c_wright_soothing_royalty_free_guitar_old_steel.a75dce3f.mp3","title":"Soothing Royalty Free Guitar - \"Old Steel\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/soothing-royalty-free-guitar-old-steel/","station":"roots","contexts":["garage","cruise"],"lufs":-20.6,"durationS":131.9},{"id":"fma278396","file":"media/audio/music/matthew_c_wright_relaxing_royalty_free_guitar_so_proud_of_you.dd50ab59.mp3","title":"Relaxing Royalty Free Guitar - \"So Proud of You\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/relaxing-royalty-free-guitar-so-proud-of-you/","station":"roots","contexts":["garage","cruise"],"lufs":-19.5,"durationS":205.4},{"id":"fma278397","file":"media/audio/music/matthew_c_wright_quiet_royalty_free_guitar_this_here_house.560c1a4a.mp3","title":"Quiet Royalty Free Guitar - \"This Here House\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/quiet-royalty-free-guitar-this-here-house/","station":"roots","contexts":["garage","cruise"],"lufs":-22,"durationS":157},{"id":"fma278398","file":"media/audio/music/matthew_c_wright_calming_royalty_free_guitar_time_to_let_go.c14ebc99.mp3","title":"Calming Royalty Free Guitar - \"Time to Let Go\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/calming-royalty-free-guitar-time-to-let-go/","station":"roots","contexts":["garage","cruise"],"lufs":-20.4,"durationS":178.8},{"id":"fma278399","file":"media/audio/music/matthew_c_wright_simple_royalty_free_guitar_village_on_the_lake.b92784aa.mp3","title":"Simple Royalty Free Guitar - \"Village on the Lake\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/simple-royalty-free-guitar-village-on-the-lake/","station":"roots","contexts":["garage","cruise"],"lufs":-18.9,"durationS":130.3}];window.FLYDIY_AUDIO_MEDIA={"amb.forest.day":["media/audio/sfx/amb_forest_day_288899.157bf96e.mp3"],"amb.forest.night":["media/audio/sfx/amb_forest_night_333221.3df54da1.mp3"],"amb.wind.light":["media/audio/sfx/amb_wind_light_160469.4d45c6a1.mp3"],"amb.wind.clear":["media/audio/sfx/amb_wind_clear_156414.f23315bb.mp3"],"amb.wind.mountain":["media/audio/sfx/amb_wind_mountain_165526.140f3920.mp3"],"amb.wind.storm":["media/audio/sfx/amb_wind_storm_157280.9fdd2a2c.mp3"],"amb.shore.surf":["media/audio/sfx/amb_shore_surf_155641.27350310.mp3"],"amb.shore.rocks":["media/audio/sfx/amb_shore_rocks_155895.6ee71344.mp3"],"amb.lake.near":["media/audio/sfx/amb_lake_near_135046.22d12339.mp3"],"amb.lake.lap":["media/audio/sfx/amb_lake_lap_428088.0018a69a.mp3"],"amb.stream":["media/audio/sfx/amb_stream_264180.4ff25da2.mp3"],"amb.harbour":["media/audio/sfx/amb_harbour_339440.fc5b7cd1.mp3"],"amb.village":["media/audio/sfx/amb_village_435819.20299c23.mp3"],"amb.airfield":["media/audio/sfx/amb_airfield_319102.6b4237cf.mp3"],"amb.hangar":["media/audio/sfx/amb_hangar_427861.f9afe454.mp3"],"amb.rain.roof":["media/audio/sfx/amb_rain_roof_329578.c0aba715.mp3"],"amb.frogs.night":["media/audio/sfx/amb_frogs_night_135561.9aa1f6e9.mp3"],"amb.loons":["media/audio/sfx/amb_loons_39339.7d136ae5.mp3"],"amb.meadow":["media/audio/sfx/amb_meadow_639459.3facef88.mp3"],"bird.eagle":["media/audio/sfx/bird_eagle_381200.1d11590c.mp3","media/audio/sfx/bird_eagle_392212.13114290.mp3","media/audio/sfx/bird_eagle_nps-golden-eagle.ca760fa8.mp3"],"bird.gull":["media/audio/sfx/bird_gull_166710.bb2f19eb.mp3","media/audio/sfx/bird_gull_263786.51e3ecb8.mp3","media/audio/sfx/bird_gull_73497.919ce49c.mp3"],"bird.crow":["media/audio/sfx/bird_crow_182090.1a94cd39.mp3","media/audio/sfx/bird_crow_361470.92582da1.mp3","media/audio/sfx/bird_crow_75162.543a2c22.mp3","media/audio/sfx/bird_crow_nps-raven.8c13e1ca.mp3"],"bird.owl":["media/audio/sfx/bird_owl_465697.2ee834d0.mp3","media/audio/sfx/bird_owl_479588.817cca9b.mp3","media/audio/sfx/bird_owl_558396.fc398755.mp3"],"dog":["media/audio/sfx/dog_160366.86fe02dc.mp3"],"gnd.gravel":["media/audio/sfx/gnd_gravel_251661.0e48f11b.mp3"],"mech.creak":["media/audio/sfx/mech_creak_119468.101f6d88.mp3","media/audio/sfx/mech_creak_238289.6d8b72b3.mp3"],"mech.door":["media/audio/sfx/mech_door_345066.66dbaf6d.mp3"],"mech.switch":["media/audio/sfx/mech_switch_361371.9ced067b.mp3","media/audio/sfx/mech_switch_423957.6b08a0c1.mp3"],"water.drip":["media/audio/sfx/water_drip_166986.f81c294b.mp3"],"ui.click":["media/audio/sfx/ui_click_528561.bdd8b52e.mp3"],"vehicle.pickup":["media/audio/sfx/vehicle_pickup_450227.be208f91.mp3"],"amb.rain.outside":["media/audio/sfx/amb_rain_outside_523391.da71d15a.mp3"],"amb.birds.open":["media/audio/sfx/amb_birds_open_456766.c24bacac.mp3"],"amb.lake.shore":["media/audio/sfx/amb_lake_shore_352356.21fc75ef.mp3"],"amb.sea.open":["media/audio/sfx/amb_sea_open_460061.6c0c2f0e.mp3"],"bird.loon":["media/audio/sfx/bird_loon_39339.3c306d67.mp3","media/audio/sfx/bird_loon_nps-loon.ebce31d5.mp3","media/audio/sfx/bird_loon_nps-loon.c47baae3.mp3"],"tram.bell":["media/audio/sfx/tram_bell_497561.9e7279e8.mp3"],"tram.hum":["media/audio/sfx/tram_hum_442493.2b3fe7d3.mp3"],"boat.idle":["media/audio/sfx/boat_idle_637743.0d3d93e0.mp3"],"animal.bear":["media/audio/sfx/animal_bear_nps-grizzly-vocal.def683e6.mp3","media/audio/sfx/animal_bear_nps-grizzly-vocal.98163160.mp3","media/audio/sfx/animal_bear_nps-grizzly-roar.02f72aba.mp3"],"animal.elk":["media/audio/sfx/animal_elk_nps-elk-bugle-1.10ba252d.mp3","media/audio/sfx/animal_elk_nps-elk-bugle-2.d2390a80.mp3","media/audio/sfx/animal_elk_nps-elk-bugle-2.c7320d85.mp3"],"animal.deer":["media/audio/sfx/animal_deer_351113.97a7d90b.mp3","media/audio/sfx/animal_deer_351113.5b6da753.mp3"],"animal.whale.blow":["media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.58dfd4e5.mp3","media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.d2504229.mp3","media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.7663f71d.mp3"],"animal.orca.blow":["media/audio/sfx/animal_orca_blow_nps-porpoise.b8a0c8fc.mp3","media/audio/sfx/animal_orca_blow_nps-porpoise.5d0de2ec.mp3","media/audio/sfx/animal_orca_blow_nps-porpoise.45872e4e.mp3"],"bird.thrush":["media/audio/sfx/bird_thrush_nps-varied-thrush.603dc854.mp3","media/audio/sfx/bird_thrush_nps-varied-thrush.dc4d4664.mp3","media/audio/sfx/bird_thrush_nps-varied-thrush.dba365b7.mp3"],"mill.stamp":["media/audio/sfx/mill_stamp_322871.33f9ef7a.mp3"]};window.FLYDIY_VOICE={"voice":{"name":"norman","id":"en_US-norman-medium","who":"male, US, low and even","role":"Norman, the host","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/norman/medium","dataset":"LibriVox readings by one reader, ~15.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (1200 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"voices":{"norman":{"name":"norman","id":"en_US-norman-medium","who":"male, US, low and even","role":"Norman, the host","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/norman/medium","dataset":"LibriVox readings by one reader, ~15.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (1200 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"john":{"name":"john","id":"en_US-john-medium","who":"male, US","role":"Chief Walt Brennan (the interview)","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/john/medium","dataset":"LibriVox readings by one reader, ~12.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"fine-tuned (600 epochs) from en_US-kristin-medium, itself trained from scratch on public-domain LibriVox","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"kristin":{"name":"kristin","id":"en_US-kristin-medium","who":"female, US","role":"Officer Dana Hale (recorded messages)","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/kristin/medium","dataset":"LibriVox readings by one reader, ~11.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (2000 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"libritts":{"name":"libritts","id":"en_US-libritts-high","who":"US, 904 speakers (LibriTTS)","role":"the residents who phone in","quality":"high","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/libritts/high","dataset":"LibriTTS train-clean-360 (Zen et al. 2019; from LibriSpeech, from LibriVox)","datasetLicence":"CC BY 4.0","datasetUrl":"http://www.openslr.org/60/","lineage":"trained from scratch on train-clean-360","credit":"LibriTTS corpus by Heiga Zen et al. (Google), CC BY 4.0, http://www.openslr.org/60/","render":{"lufs":-20,"kbps":48,"takes":"whole"}}},"script":{"file":"media/audio/voice/radio_script.96bc74e6.json","items":352,"seconds":2085.9,"bytes":12743609}}</script>
+<script type="text/x-flydiy" src="src/models/pa18_model.js?v=d854feec"></script>
+<script type="text/x-flydiy" src="src/models/c172_model.js?v=52c3ced6"></script>
+<script type="text/x-flydiy" src="src/models/d112_model.js?v=3678040d"></script>
+<script type="text/x-flydiy" src="src/models/pio200_model.js?v=c346445a"></script>
+<script type="text/x-flydiy" src="src/models/c195_model.js?v=1089e6fa"></script>
+<script type="text/x-flydiy" src="src/models/stemme_model.js?v=a1d73393"></script>
+<script type="text/x-flydiy" src="src/models/guepard_model.js?v=1ef76293"></script>
+<script type="text/x-flydiy" src="src/models/da40_model.js?v=fa9d96fe"></script>
+<script type="text/x-flydiy" src="src/models/g115_model.js?v=557a914e"></script>
+<script type="text/x-flydiy" src="src/models/yak18t_model.js?v=a0835586"></script>
+<script type="text/x-flydiy" src="src/models/eiii_model.js?v=b0b79596"></script>
+<script type="text/x-flydiy" src="src/models/pa28_model.js?v=255247ce"></script>
+<script type="text/x-flydiy" src="src/props/props_bench.js?v=13505430"></script>
+<script type="text/x-flydiy" src="src/props/props_storage.js?v=8523978b"></script>
+<script type="text/x-flydiy" src="src/props/props_machine.js?v=379734e9"></script>
+<script type="text/x-flydiy" src="src/props/props_handling.js?v=fc059980"></script>
+<script type="text/x-flydiy" src="src/props/props_vessel.js?v=931185ee"></script>
+<script type="text/x-flydiy" src="src/props/props_tools.js?v=38e1f020"></script>
+<script type="text/x-flydiy" src="src/props/props_curio.js?v=03435bbf"></script>
+<script type="text/x-flydiy" src="src/props/props_vehicle.js?v=b61a51d4"></script>
+<script type="text/x-flydiy" src="src/props/props_fixture.js?v=18a71ff5"></script>
+<script type="text/x-flydiy" src="src/props/props_airframe.js?v=62e84151"></script>
+<script type="text/x-flydiy" src="src/props/props_lods.js?v=474cd801"></script>
+<script type="text/x-flydiy" src="src/panelhw/panelhw_switch.js?v=f5059084"></script>
+<script type="text/x-flydiy" src="src/panelhw/panelhw_knob.js?v=fc278536"></script>
+<script type="text/x-flydiy" src="src/panelhw/panelhw_button.js?v=20d824d9"></script>
+<script type="text/x-flydiy" src="src/panelhw/panelhw_key.js?v=13c56205"></script>
+<script type="text/x-flydiy" src="src/chars/ch42_char.js?v=5944e3d7"></script>
+<script type="text/x-flydiy" src="src/chars/ch02_char.js?v=6fc14c61"></script>
+<script type="text/x-flydiy" src="src/chars/remy_char.js?v=4ae772d9"></script>
+<script type="text/x-flydiy" src="src/chars/ch22_char.js?v=0d0f9ec4"></script>
+<script type="text/x-flydiy" src="src/chars/ch01_char.js?v=774e0b0a"></script>
+<script type="text/x-flydiy" src="src/chars/ch20_char.js?v=19a43786"></script>
+<script type="text/x-flydiy" src="src/chars/sitidle_anim.js?v=2c1e4f52"></script>
+<script type="text/x-flydiy" src="src/chars/piloting_anim.js?v=a1f7150e"></script>
+<script type="text/x-flydiy" src="src/chars/chars_ktx2.js?v=7533a942"></script>
+<script type="text/x-flydiy" src="src/animals/bear_animal.js?v=06b6bbee"></script>
+<script type="text/x-flydiy" src="src/animals/elk_animal.js?v=4fbc60ad"></script>
+<script type="text/x-flydiy" src="src/animals/doe_animal.js?v=848103a1"></script>
+<script type="text/x-flydiy" src="src/animals/orca_animal.js?v=bdb7b78c"></script>
+<script type="text/x-flydiy" src="src/animals/whale_animal.js?v=001d455c"></script>
+<script type="text/x-flydiy" src="src/animals/bird_animal.js?v=40c4fad1"></script>
+<script type="text/x-flydiy" src="src/animals/animals_lods.js?v=378aeebc"></script>
+<script>window.CAGE_UI_LAZY = 1; window.CAGE_IN_GAME = 1;</script>
+<script>
+(function () {
+  var SRC = {"_sport_gen":"tools/_sport_gen.js?v=8223a32c","_marine_gen":"tools/_marine_gen.js?v=320d82d7","_navaid_gen":"tools/_navaid_gen.js?v=130193d7","_meteo_gen":"tools/_meteo_gen.js?v=8a1635d6","scenery_landmark":"src/scenery/scenery_landmark.js?v=bfc3ff4b","scenery_vessel":"src/scenery/scenery_vessel.js?v=e743cbf2","scenery_wreck":"src/scenery/scenery_wreck.js?v=f02332a8","scenery_crowd":"src/scenery/scenery_crowd.js?v=7912e4ef","scenery_lods":"src/scenery/scenery_lods.js?v=4d103a39","camp_camp":"src/camp/camp_camp.js?v=1f4ae79d","camp_lods":"src/camp/camp_lods.js?v=15cbff06","infra_pylon":"src/infra/infra_pylon.js?v=552fef8f","premises_host":"src/viewer/premises_host.js?v=f48ddf2c","premises_ui":"src/viewer/premises_ui.js?v=45eb3302","world_rail":"src/viewer/world_rail.js?v=94f3e6c4","ktx2_loader":"vendor/ktx2/ktx2_loader.js?v=841b4114","townkit":"src/viewer/townkit.js?v=66e5b695","kit_lot":"src/viewer/kit_lot.js?v=57d263e0","diag":"src/viewer/diag.js?v=2e0b8354","story_intro":"src/viewer/story_intro.js?v=816a6e70","map_pack":"src/viewer/map_pack.js?v=bc0f6536","map_menu":"src/viewer/map_menu.js?v=b3c9c483","freight_load":"src/viewer/freight_load.js?v=01ed060d","freight_strap":"src/viewer/freight_strap.js?v=57f2d389","crowd":"src/viewer/crowd.js?v=ba5b4c86","cars_car":"src/cars/cars_car.js?v=25075f4b","cars_lods":"src/cars/cars_lods.js?v=fd2fd3d6","vehicle":"src/vehicle/vehicle.js?v=da9a3c68","car_sheet_core":"src/vehicle/car_sheet_core.js?v=6db3e366","vehicle_drive":"src/vehicle/vehicle_drive.js?v=cc88c485","vehicle_island":"src/vehicle/vehicle_island.js?v=2f356cd5","tow":"src/vehicle/tow.js?v=8d9b82b8","trailer":"src/vehicle/trailer.js?v=7df609b6","trailer_model":"src/vehicle/trailer_model.js?v=91e3faf1","drive_mode":"src/viewer/drive_mode.js?v=deb21ca1","livery_marks":"src/viewer/livery_marks.js?v=1ded3a33","winch":"src/vehicle/winch.js?v=bc5a0d21","_winch_gen":"tools/_winch_gen.js?v=4bf64eac","_winch_weather":"tools/_winch_weather.js?v=93493b5e","winch_mode":"src/viewer/winch_mode.js?v=f1557317","_mission_gen":"tools/_mission_gen.js?v=7d29e5c7","mission_live":"src/viewer/mission_live.js?v=9a68f646"}, got = {}, busy = 0;
+  window.FLYDIY_LAZY_SRC = SRC;
+  var lazy = window.FLYDIY_LAZY = function (names) {
+    return Promise.all([].concat(names).map(function (n) {
+      if (got[n]) return got[n];
+      var u = SRC[n]; if (!u) return Promise.resolve(false);
+      busy++;
+      return (got[n] = new Promise(function (res) {
+        var s = document.createElement('script'); s.async = false; s.setAttribute('data-lazy', n);
+        s.onload = function () { busy--; res(true); };
+        s.onerror = function () { busy--; console.warn('flyDiy: ' + u + ' did not load'); res(false); };
+        s.src = u; s.setAttribute('src', u);
+        (document.body || document.head).appendChild(s);
+      }));
+    }));
+  };
+  lazy.pending = function () { return busy; };
+  lazy.has = function (n) { return !!got[n]; };
+  // the WORLD rail applies this browser's saved look at boot: loaded now when there is one (or a shown rail, or
+  // ?scenery=1); otherwise F9 fetches it (its own F9 handler takes over once it is in)
+  try { if (localStorage.getItem('flydiy.worldlook.v1') || /"shown":true/.test(localStorage.getItem('flydiy.worldrail.ui') || '') || /[?&]scenery=1/.test(location.search)) lazy('world_rail'); } catch (e) {}
+  // G1995 (HW-COVERAGE): THE SELF-TEST, ?diag - its module loads only when the URL asks (zero cost otherwise)
+  try { if (/[?&]diag(=[^&]*)?(&|$)/.test(location.search)) lazy('diag'); } catch (e) {}
+  // G2252 (MAP-MENU): THE MAP ENTRY - only with ?map=1 (the dev flag) or in the career mode (FLYDIY_MODE, welcome.js's);
+  // the sandbox has none. A button, and nothing else: the screen, its projection, the picture and the contracts load when
+  // it is pressed (lazy, like diag.js)
+  // G3521 (GAME-MENUS, the 24 Oct playtest: "the map button is confused with the minimap"): the entry is CONTRACTS and
+  // opens the screen on the contracts list; Tab is the map (app.js); where it stands, beside MENU, is app.js gmLayout
+  window.FLYDIY_MAP_SRC = { fixture: "tools/fixtures/contracts_sample.json?v=3e591f24" };
+  var mapEntry = window.FLYDIY_MAP_ENTRY = function () {
+    var on = /[?&]map=1(&|$)/.test(location.search) || window.FLYDIY_MODE === 'career';
+    if (!on) return false;   // the sandbox: nothing touched
+    if (!document.body || document.getElementById('mapEntry')) return !!document.getElementById('mapEntry');
+    var b = document.createElement('button');
+    b.id = 'mapEntry'; b.type = 'button'; b.textContent = 'CONTRACTS'; b.setAttribute('aria-label', 'the contracts, on the island map');
+    b.style.cssText = 'position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:2147482000;min-width:72px;min-height:48px;padding:0 18px;border-radius:24px;' +
+      "border:1px solid rgba(255,178,87,.85);background:rgba(28,24,20,.86);color:#ffb257;font:600 13px/1 'IBM Plex Sans',sans-serif;letter-spacing:.16em;cursor:pointer";
+    b.onclick = function () { lazy(['map_pack', 'map_menu']).then(function () { if (window.MAP_MENU) window.MAP_MENU.open({ list: 'contracts' }); }); };
+    document.body.appendChild(b);
+    return true;
+  };
+  try { if (document.body) mapEntry(); else document.addEventListener('DOMContentLoaded', mapEntry); } catch (e) {}
+  window.addEventListener('keydown', function (e) {
+    if (e.code !== 'F9' || window.WORLD_RAIL) return;
+    e.preventDefault(); lazy('world_rail').then(function () { if (window.WORLD_RAIL) window.WORLD_RAIL.show(true); });
+  }, true);
+})();
+</script>
+<script type="text/x-flydiy" src="tools/_ray_index.js?v=1d0000cb"></script>
+<script type="text/x-flydiy" src="tools/_cage_parts.js?v=1f240ec4"></script>
+<script type="text/x-flydiy" src="tools/_fin_gen.js?v=3310ea7e"></script>
+<script type="text/x-flydiy" src="tools/_cage_design.js?v=5519cd83"></script>
+<script type="text/x-flydiy" src="tools/_new_plane.js?v=b6a555bd"></script>
+<script type="text/x-flydiy" src="tools/_cage_page5.js?v=93805027"></script>
+<script type="text/x-flydiy" src="tools/_knife_gen.js?v=b3458663"></script>
+<script type="text/x-flydiy" src="tools/_shoulder_gen.js?v=b1a5ab18"></script>
+<script type="text/x-flydiy" src="tools/_cage_gen.js?v=6df3ec83"></script>
+<script type="text/x-flydiy" src="tools/_cage_char.js?v=0d7a3c39"></script>
+<script type="text/x-flydiy" src="tools/_cage_chain.js?v=6fe375ab"></script>
+<script type="text/x-flydiy" src="tools/_seat_gen.js?v=18471e61"></script>
+<script type="text/x-flydiy" src="tools/_cage_crew.js?v=4268c2da"></script>
+<script type="text/x-flydiy" src="tools/_panel_gen.js?v=5489b437"></script>
+<script type="text/x-flydiy" src="tools/_cage_panel.js?v=ad9d6ac2"></script>
+<script type="text/x-flydiy" src="tools/_cage_furnish.js?v=cf9e5ca8"></script>
+<script type="text/x-flydiy" src="tools/_gear_kit.js?v=66f97e9b"></script>
+<script type="text/x-flydiy" src="tools/_gear_gen.js?v=f11caaf9"></script>
+<script type="text/x-flydiy" src="tools/_gear_page.js?v=996d4581"></script>
+<script type="text/x-flydiy" src="tools/_fit_site.js?v=ac646f1c"></script>
+<script type="text/x-flydiy" src="tools/_pillar_site.js?v=7ca07a3b"></script>
+<script type="text/x-flydiy" src="tools/_fit_gen.js?v=05b09fb7"></script>
+<script type="text/x-flydiy" src="tools/_hinge_gen.js?v=612d2d25"></script>
+<script type="text/x-flydiy" src="tools/_rod_fit.js?v=2733c766"></script>
+<script type="text/x-flydiy" src="tools/_eng_gen.js?v=5139261d"></script>
+<script type="text/x-flydiy" src="tools/_eng_mesh.js?v=426a3e65"></script>
+<script type="text/x-flydiy" src="tools/_eng_page.js?v=70c2ba21"></script>
+<script type="text/x-flydiy" src="tools/_cowl_gen.js?v=21d52aab"></script>
+<script type="text/x-flydiy" src="tools/_cowl_rows.js?v=0984a7ac"></script>
+<script type="text/x-flydiy" src="tools/_cage_cowl.js?v=4742af78"></script>
+<script type="text/x-flydiy" src="tools/_cage_eng.js?v=5ec4ef21"></script>
+<script type="text/x-flydiy" src="tools/_strut_gen.js?v=68a77e75"></script>
+<script type="text/x-flydiy" src="tools/_boom_gen.js?v=b6e0fda9"></script>
+<script type="text/x-flydiy" src="tools/_cage_wing.js?v=1cfe76a0"></script>
+<script type="text/x-flydiy" src="tools/_cage_brace.js?v=755164a6"></script>
+<script type="text/x-flydiy" src="tools/_cage_gear.js?v=facee981"></script>
+<script type="text/x-flydiy" src="tools/_float_gen.js?v=6002ec14"></script>
+<script type="text/x-flydiy" src="tools/_cage_float.js?v=6bfcdbe5"></script>
+<script type="text/x-flydiy" src="tools/_cage_fin.js?v=7af4fa78"></script>
+<script type="text/x-flydiy" src="tools/_cage_stab.js?v=6e1d4f63"></script>
+<script type="text/x-flydiy" src="tools/_tail_headless.js?v=f54e17f0"></script>
+<script type="text/x-flydiy" src="tools/_cage_access.js?v=65c92074"></script>
+<script type="text/x-flydiy" src="tools/_cage_light.js?v=97be451e"></script>
+<script type="text/x-flydiy" src="tools/_bay_site.js?v=7bbcf819"></script>
+<script type="text/x-flydiy" src="tools/_vessel_gen.js?v=e9d16f22"></script>
+<script type="text/x-flydiy" src="tools/_vessel_mesh.js?v=139ced89"></script>
+<script type="text/x-flydiy" src="tools/_cage_energy.js?v=b83739b4"></script>
+<script type="text/x-flydiy" src="tools/_cage_hinge.js?v=9cc97385"></script>
+<script type="text/x-flydiy" src="tools/_pod_gen.js?v=0e8a930c"></script>
+<script type="text/x-flydiy" src="tools/_cage_pod.js?v=64136645"></script>
+<script type="text/x-flydiy" src="tools/_cage_join.js?v=a6a17e25"></script>
+<script type="text/x-flydiy" src="tools/drafting/dt_core.js?v=04f862dc"></script>
+<script type="text/x-flydiy" src="tools/drafting/dt_build.js?v=5c0c8a13"></script>
+<script type="text/x-flydiy" src="tools/_cage_ui.js?v=754c2c3d"></script>
+<script type="text/x-flydiy" src="src/viewer/storage.js?v=0b90001c"></script>
+<script type="text/x-flydiy" src="src/viewer/program_id.js?v=b0817723"></script>
+<script type="text/x-flydiy" src="src/viewer/flight_recorder.js?v=9d17b7ee"></script>
+<script type="text/x-flydiy" src="src/viewer/back_guard.js?v=c0ef917e"></script>
+<script type="text/x-flydiy" src="src/viewer/assets.js?v=4c8eb76c"></script>
+<script type="text/x-flydiy" src="src/viewer/matlib.js?v=a964cb5c"></script>
+<script type="text/x-flydiy" src="src/viewer/ui_layer.js?v=a5675d51"></script>
+<script type="text/x-flydiy" src="src/viewer/card_drag.js?v=b0d8ed48"></script>
+<script type="text/x-flydiy" src="src/viewer/bug_pill.js?v=98141c2a"></script>
+<script type="text/x-flydiy" src="src/viewer/aa_resolve.js?v=3275bde7"></script>
+<script type="text/x-flydiy" src="src/viewer/light_rig.js?v=7231f24a"></script>
+<script type="text/x-flydiy" src="src/viewer/day_clock.js?v=6e8c0e32"></script>
+<script type="text/x-flydiy" src="src/viewer/forest_mist.js?v=4a07146e"></script>
+<script type="text/x-flydiy" src="src/viewer/atmo.js?v=1cbd003d"></script>
+<script type="text/x-flydiy" src="src/viewer/sky_light.js?v=a36466a0"></script>
+<script type="text/x-flydiy" src="src/viewer/sky_glare.js?v=bbbdea8f"></script>
+<script type="text/x-flydiy" src="src/viewer/clouds.js?v=6e24c6c5"></script>
+<script type="text/x-flydiy" src="src/viewer/clouds_ui.js?v=b34698a0"></script>
+<script type="text/x-flydiy" src="src/viewer/day_ui.js?v=c0743a38"></script>
+<script type="text/x-flydiy" src="src/viewer/moon_ui.js?v=043efbe3"></script>
+<script type="text/x-flydiy" src="src/viewer/aurora.js?v=1609464e"></script>
+<script type="text/x-flydiy" src="src/viewer/weather_ui.js?v=150d085e"></script>
+<script type="text/x-flydiy" src="src/viewer/climate_link.js?v=f80c0554"></script>
+<script type="text/x-flydiy" src="src/viewer/post_fx.js?v=c5c83869"></script>
+<script type="text/x-flydiy" src="src/viewer/shadow_near.js?v=e68e487c"></script>
+<script type="text/x-flydiy" src="src/viewer/shed_shadow.js?v=5b4ed8a2"></script>
+<script type="text/x-flydiy" src="src/viewer/studio.js?v=9d688dbd"></script>
+<script type="text/x-flydiy" src="src/viewer/prop_disc.js?v=8fa7fea2"></script>
+<script type="text/x-flydiy" src="src/viewer/contact_shadow.js?v=27e4cdf9"></script>
+<script type="text/x-flydiy" src="src/viewer/shader_warm.js?v=e9ee4578"></script>
+<script type="text/x-flydiy" src="src/viewer/ground_tex.js?v=404a7b57"></script>
+<script type="text/x-flydiy" src="src/viewer/ktx2.js?v=854db9b0"></script>
+<script type="text/x-flydiy" src="src/viewer/ktx2_twins.js?v=87add48c"></script>
+<script type="text/x-flydiy" src="src/viewer/ground_lib.js?v=f1291888"></script>
+<script type="text/x-flydiy" src="src/viewer/site_ground.js?v=6b4bc700"></script>
+<script type="text/x-flydiy" src="src/viewer/ground_v2.js?v=47973197"></script>
+<script type="text/x-flydiy" src="src/viewer/splat_ground.js?v=0bb7e533"></script>
+<script type="text/x-flydiy" src="src/viewer/ground_material_cache.js?v=a81de41b"></script>
+<script type="text/x-flydiy" src="src/viewer/rock_ring_core.js?v=c0983d89"></script>
+<script type="text/x-flydiy" src="src/viewer/rock_ring.js?v=45a414fd"></script>
+<script type="text/x-flydiy" src="src/viewer/pavement_noise_cache.js?v=ac8617d4"></script>
+<script type="text/x-flydiy" src="src/viewer/pavement_field_cache.js?v=87f32111"></script>
+<script type="text/x-flydiy" src="src/viewer/pavement_way_cache.js?v=00770647"></script>
+<script type="text/x-flydiy" src="src/viewer/pavement_static_cache.js?v=33bcae60"></script>
+<script type="text/x-flydiy" src="src/viewer/pavement.js?v=b9d13746"></script>
+<script type="text/x-flydiy" src="src/viewer/ground_tier.js?v=882de76b"></script>
+<script type="text/x-flydiy" src="src/viewer/guardrail.js?v=8bf8e017"></script>
+<script type="text/x-flydiy" src="src/viewer/water.js?v=4430a655"></script>
+<script type="text/x-flydiy" src="src/viewer/spray.js?v=4d46d6bd"></script>
+<script type="text/x-flydiy" src="src/viewer/dust_atlas.js?v=059719d0"></script>
+<script type="text/x-flydiy" src="src/viewer/rain.js?v=7a4d00a3"></script>
+<script type="text/x-flydiy" src="src/viewer/dust.js?v=80f5b15f"></script>
+<script type="text/x-flydiy" src="src/viewer/ground_deposit.js?v=e1da9a31"></script>
+<script type="text/x-flydiy" src="src/viewer/groundfx_look.js?v=9fec3150"></script>
+<script type="text/x-flydiy" src="src/viewer/trees_pack.js?v=3645e6bd"></script>
+<script type="text/x-flydiy" src="src/viewer/trees.js?v=fff09897"></script>
+<script type="text/x-flydiy" src="src/viewer/cover_ring.js?v=41063a4e"></script>
+<script type="text/x-flydiy" src="src/viewer/ground_scar.js?v=f69e104d"></script>
+<script type="text/x-flydiy" src="src/viewer/stand_cards.js?v=2d0268b4"></script>
+<script type="text/x-flydiy" src="src/viewer/rock_map.js?v=db23aa3f"></script>
+<script type="text/x-flydiy" src="src/viewer/cliffs.js?v=cb96a6dc"></script>
+<script type="text/x-flydiy" src="src/viewer/rwy_kit.js?v=dfceedc5"></script>
+<script type="text/x-flydiy" src="src/viewer/imp_hold.js?v=68492347"></script>
+<script type="text/x-flydiy" src="src/viewer/render_world.js?v=aaa77b93"></script>
+<script type="text/x-flydiy" src="src/viewer/hangar_floor.js?v=ece11d41"></script>
+<script type="text/x-flydiy" src="src/viewer/hangar_walls.js?v=528fac45"></script>
+<script type="text/x-flydiy" src="src/viewer/hangar_sky.js?v=b50cd6c6"></script>
+<script type="text/x-flydiy" src="src/viewer/props.js?v=b6343dee"></script>
+<script type="text/x-flydiy" src="src/viewer/wood_tex.js?v=36ccc69d"></script>
+<script type="text/x-flydiy" src="src/viewer/skin_tex.js?v=f8929f75"></script>
+<script type="text/x-flydiy" src="src/viewer/vessel_tex.js?v=93684013"></script>
+<script type="text/x-flydiy" src="src/viewer/panel_tex.js?v=3204781f"></script>
+<script type="text/x-flydiy" src="src/viewer/aeroweather.js?v=27478dcb"></script>
+<script type="text/x-flydiy" src="src/viewer/aeroskin.js?v=929c6b43"></script>
+<script type="text/x-flydiy" src="src/viewer/hangar.js?v=c36cf8e4"></script>
+<script type="text/x-flydiy" src="src/viewer/hangar_view.js?v=39c6a8a3"></script>
+<script type="text/x-flydiy" src="src/viewer/garage_view.js?v=becb58d5"></script>
+<script type="text/x-flydiy" src="src/viewer/wing_struct.js?v=34ebe227"></script>
+<script type="text/x-flydiy" src="src/viewer/vehicle_kind.js?v=0fee5572"></script>
+<script type="text/x-flydiy" src="src/viewer/ref_block.js?v=92bdc72b"></script>
+<script type="text/x-flydiy" src="src/viewer/garage.js?v=aaca7ed3"></script>
+<script type="text/x-flydiy" src="src/viewer/plane_thumb.js?v=df4e731a"></script>
+<script type="text/x-flydiy" src="src/viewer/plane_fiche.js?v=36291cea"></script>
+<script type="text/x-flydiy" src="src/viewer/fiche_board.js?v=e1593fd9"></script>
+<script type="text/x-flydiy" src="src/viewer/fiche_mass.js?v=22441acd"></script>
+<script type="text/x-flydiy" src="src/viewer/fiche_kit.js?v=98312cf0"></script>
+<script type="text/x-flydiy" src="src/viewer/fiche_physics.js?v=40ca0cc7"></script>
+<script type="text/x-flydiy" src="src/viewer/storage_ui.js?v=af8978e1"></script>
+<script type="text/x-flydiy" src="src/viewer/workshop.js?v=1fe07f23"></script>
+<script type="text/x-flydiy" src="src/viewer/plaque.js?v=16503b66"></script>
+<script type="text/x-flydiy" src="src/viewer/stickers.js?v=ad7cf43b"></script>
+<script type="text/x-flydiy" src="src/viewer/bench_worker.js?v=ec28ba52"></script>
+<script type="text/x-flydiy" src="src/viewer/bench.js?v=852128be"></script>
+<script type="text/x-flydiy" src="src/viewer/accept_rec.js?v=d20a721e"></script>
+<script type="text/x-flydiy" src="src/viewer/refplane.js?v=17bed987"></script>
+<script type="text/x-flydiy" src="src/viewer/blueprint_library.js?v=71ea21ee"></script>
+<script type="text/x-flydiy" src="src/viewer/blueprint.js?v=664b618e"></script>
+<script type="text/x-flydiy" src="src/viewer/bp_view.js?v=c818f9c6"></script>
+<script type="text/x-flydiy" src="src/viewer/ref_wizard.js?v=c332282e"></script>
+<script type="text/x-flydiy" src="src/viewer/sim_host.js?v=148f084f"></script>
+<script type="text/x-flydiy" src="src/viewer/sim_view.js?v=cf2062f3"></script>
+<script type="text/x-flydiy" src="src/viewer/sim_link.js?v=43c7e04f"></script>
+<script type="text/x-flydiy" src="src/viewer/sheet_link.js?v=3d397ba0"></script>
+<script type="text/x-flydiy" src="src/viewer/ap_why.js?v=12bb5e7a"></script>
+<script type="text/x-flydiy" src="src/viewer/house_worker.js?v=6545257f"></script>
+<script type="text/x-flydiy" src="src/viewer/new_plane.js?v=e4f5e3d9"></script>
+<script type="text/x-flydiy" src="src/viewer/fleet_screen.js?v=6e89e7b8"></script>
+<script type="text/x-flydiy" src="src/viewer/start_chooser.js?v=3e6bf162"></script>
+<script type="text/x-flydiy" src="src/viewer/design_flow.js?v=4848efe3"></script>
+<script type="text/x-flydiy" src="src/viewer/livery_ui.js?v=5b6c2a96"></script>
+<script type="text/x-flydiy" src="src/viewer/balance.js?v=6b250999"></script>
+<script type="text/x-flydiy" src="src/viewer/pattern_vis.js?v=f69973e7"></script>
+<script data-routedraw type="text/x-flydiy" src="src/viewer/route_draw.js?v=ccb81eaa"></script>
+<script type="text/x-flydiy" src="src/viewer/route_lazy.js?v=6ea3c96f"></script>
+<script type="text/x-flydiy" src="src/viewer/input.js?v=946b762a"></script>
+<script type="text/x-flydiy" src="src/viewer/input_panel.js?v=7be49c0e"></script>
+<script type="text/x-flydiy" src="src/viewer/gfx_settings.js?v=f3bb8798"></script>
+<script type="text/x-flydiy" src="src/viewer/editor.js?v=61df3dc4"></script>
+<script type="text/x-flydiy" src="src/viewer/edit_history.js?v=35e0f69c"></script>
+<script type="text/x-flydiy" src="src/viewer/hangar_switch.js?v=2d5a84f9"></script>
+<script type="text/x-flydiy" src="src/viewer/phone.js?v=cf99c10e"></script>
+<script type="text/x-flydiy" src="src/viewer/phone_bench.js?v=8eec332f"></script>
+<script type="text/x-flydiy" src="src/viewer/cockpit.js?v=43f86269"></script>
+<script type="text/x-flydiy" src="src/viewer/gps_face.js?v=2485b47e"></script>
+<script type="text/x-flydiy" src="src/viewer/rollanim.js?v=b115bf8e"></script>
+<script type="text/x-flydiy" src="src/viewer/audio/audio_params.js?v=4edcf2fd"></script>
+<script type="text/x-flydiy" src="src/viewer/audio/audio.js?v=92a4183e"></script>
+<script type="text/x-flydiy" src="src/viewer/audio/engine_config.js?v=bffa50bb"></script>
+<script type="text/x-flydiy" src="src/viewer/audio/src_engine.js?v=8ae04ee7"></script>
+<script type="text/x-flydiy" src="src/viewer/audio/prop_config.js?v=1659a7b3"></script>
+<script type="text/x-flydiy" src="src/viewer/audio/src_prop.js?v=729d840c"></script>
+<script type="text/x-flydiy" src="src/viewer/audio/radio_talk.js?v=0181657b"></script>
+<script type="text/x-flydiy" src="src/viewer/audio/music.js?v=da341fa2"></script>
+<script type="text/x-flydiy" src="src/viewer/audio/my_music.js?v=96bbc259"></script>
+<script type="text/x-flydiy" src="src/viewer/boombox.js?v=815f69eb"></script>
+<script type="text/x-flydiy" src="src/viewer/audio/airframe_model.js?v=6c953853"></script>
+<script type="text/x-flydiy" src="src/viewer/audio/samples.js?v=a67f644f"></script>
+<script type="text/x-flydiy" src="src/viewer/audio/src_airframe.js?v=d40442dd"></script>
+<script type="text/x-flydiy" src="src/viewer/audio/space_config.js?v=e74df6f7"></script>
+<script type="text/x-flydiy" src="src/viewer/audio/space.js?v=be8c1102"></script>
+<script type="text/x-flydiy" src="src/viewer/audio/ambience_model.js?v=2615071c"></script>
+<script type="text/x-flydiy" src="src/viewer/audio/ambience.js?v=c5e45379"></script>
+<script type="text/x-flydiy" src="src/viewer/audio/emitters_model.js?v=fe70a8d4"></script>
+<script type="text/x-flydiy" src="src/viewer/audio/emitters.js?v=7f47fad7"></script>
+<script type="text/x-flydiy" src="src/viewer/audio/voice_model.js?v=2f627213"></script>
+<script type="text/x-flydiy" src="src/viewer/audio/voice.js?v=ddb88896"></script>
+<script type="text/x-flydiy" src="src/viewer/dmg_overlay.js?v=8bf53e23"></script>
+<script type="text/x-flydiy" src="src/viewer/skin_break.js?v=4e562e5e"></script>
+<script type="text/x-flydiy" src="src/viewer/skin_gpu.js?v=e85d90fb"></script>
+<script type="text/x-flydiy" src="src/viewer/dmg_members.js?v=eb3a7a76"></script>
+<script type="text/x-flydiy" src="src/viewer/wreck_debris.js?v=fd90f270"></script>
+<script type="text/x-flydiy" src="src/viewer/crack_sheet.js?v=e0b36928"></script>
+<script type="text/x-flydiy" src="src/viewer/dmg_glass.js?v=c8550a89"></script>
+<script type="text/x-flydiy" src="src/viewer/skin_scuff.js?v=b6c23834"></script>
+<script type="text/x-flydiy" src="src/viewer/world_boot.js?v=5c19f5ca"></script>
+<script type="text/x-flydiy" src="src/viewer/plume.js?v=4d8012e2"></script>
+<script type="text/x-flydiy" src="src/viewer/wakes.js?v=459ee008"></script>
+<script type="text/x-flydiy" src="src/viewer/animals.js?v=4d0cbb1b"></script>
+<script type="text/x-flydiy" src="src/viewer/animal_run.js?v=7dccbba7"></script>
+<script type="text/x-flydiy" src="src/viewer/house_tex.js?v=a765bb80"></script>
+<script type="text/x-flydiy" src="src/viewer/lot_tex.js?v=419247f5"></script>
+<script type="text/x-flydiy" src="src/viewer/sign_tex.js?v=3253f601"></script>
+<script type="text/x-flydiy" src="src/viewer/tex_means.js?v=61737bec"></script>
+<script type="text/x-flydiy" src="src/pier/pier_pier.js?v=466b9b36"></script>
+<script type="text/x-flydiy" src="src/pier/pier_boat.js?v=def21a66"></script>
+<script type="text/x-flydiy" src="src/pier/pier_people.js?v=70b02026"></script>
+<script type="text/x-flydiy" src="src/pier/pier_yard.js?v=e4acc959"></script>
+<script type="text/x-flydiy" src="src/pier/pier_car.js?v=52533993"></script>
+<script type="text/x-flydiy" src="src/pier/pier_vehicle.js?v=7ad28dc5"></script>
+<script type="text/x-flydiy" src="src/pier/pier_auto.js?v=55b718cd"></script>
+<script type="text/x-flydiy" src="src/pier/pier_construction.js?v=955e86b5"></script>
+<script type="text/x-flydiy" src="src/pier/pier_lods.js?v=6627fc64"></script>
+<script type="text/x-flydiy" src="src/loads/loads_load.js?v=08ea341c"></script>
+<script type="text/x-flydiy" src="src/loads/loads_camp.js?v=188d6504"></script>
+<script type="text/x-flydiy" src="src/loads/loads_lods.js?v=aab25d06"></script>
+<script type="text/x-flydiy" src="src/totems/totems_poles.js?v=e732f551"></script>
+<script type="text/x-flydiy" src="tools/_house_kit.js?v=b41ee912"></script>
+<script type="text/x-flydiy" src="tools/_house_gen.js?v=2bddad71"></script>
+<script type="text/x-flydiy" src="tools/_big_gen.js?v=965b8bc7"></script>
+<script type="text/x-flydiy" src="tools/_shed_gen.js?v=b916fb8b"></script>
+<script type="text/x-flydiy" src="tools/_hangar_gen.js?v=59d85033"></script>
+<script type="text/x-flydiy" src="tools/_derelict_gen.js?v=9242f63a"></script>
+<script type="text/x-flydiy" src="tools/_tower_gen.js?v=2effe404"></script>
+<script type="text/x-flydiy" src="tools/_tram_gen.js?v=1773c14a"></script>
+<script type="text/x-flydiy" src="tools/_totem_gen.js?v=feb9fc0b"></script>
+<script type="text/x-flydiy" src="src/cabin/cabin_cabin.js?v=a7a49ad4"></script>
+<script type="text/x-flydiy" src="src/viewer/cabin_livery.js?v=9d8bc57e"></script>
+<script type="text/x-flydiy" src="src/viewer/cabin.js?v=f6e094fa"></script>
+<script type="text/x-flydiy" src="src/viewer/tram_run.js?v=9bccf31a"></script>
+<script type="text/x-flydiy" src="src/viewer/powerline.js?v=4ad75100"></script>
+<script type="text/x-flydiy" src="tools/_village_gen.js?v=963127d6"></script>
+<script type="text/x-flydiy" src="src/viewer/parked.js?v=69205458"></script>
+<script type="text/x-flydiy" src="src/viewer/fleet_spots_pack.js?v=d6200ee8"></script>
+<script type="text/x-flydiy" src="src/viewer/fleet_stand.js?v=09da002a"></script>
+<script type="text/x-flydiy" src="src/viewer/flown_bake.js?v=adfdf6a1"></script>
+<script type="text/x-flydiy" src="src/viewer/scenery_life.js?v=c217ed42"></script>
+<script type="text/x-flydiy" src="src/viewer/premises_build.js?v=896f9b6e"></script>
+<script type="text/x-flydiy" src="src/viewer/house_tarr.js?v=6ab3e592"></script>
+<script type="text/x-flydiy" src="src/viewer/town_ring.js?v=a1919302"></script>
+<script type="text/x-flydiy" src="src/viewer/render_premises.js?v=82bd0407"></script>
+<script type="text/x-flydiy" src="src/viewer/app.js?v=83da478c"></script>
+<script type="text/x-flydiy" src="src/viewer/perf_bench.js?v=94aef1aa"></script>
+<script type="text/x-flydiy" src="src/viewer/dev_panel.js?v=2aba4aff"></script>
+<script>
+window.FLYDIY_BOOT.then(function () {
+  var tags = document.querySelectorAll('script[type="text/x-flydiy"]'), career = window.FLYDIY_CAREER_WANT(), route = window.FLYDIY_ROUTE_WANT();
+  for (var i = 0; i < tags.length; i++) {
+    if (tags[i].hasAttribute('data-career') && !career) continue;   // G2685: the career's modules, under its rule alone
+    if (tags[i].hasAttribute('data-routedraw') && !route) continue;   // G3070: the drawing, at boot only for an armed route
+    var s = document.createElement('script');
+    s.src = tags[i].getAttribute('src'); s.async = false;
+    document.body.appendChild(s);
+  }
+}, function (e) { console.error('flyDiy: the renderer did not initialise', e); });
+</script>
+</body>
+</html>
