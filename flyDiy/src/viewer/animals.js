@@ -890,7 +890,7 @@ function farGather(camera) {
     }
   }
   let inst = 0, draws = 0;
-  for (const B of FAR.buckets.values()) { B.im.count = B.n; B.im.visible = B.n > 0; if (B.n) { B.im.instanceMatrix.needsUpdate = true; inst += B.n; draws++; } }
+  for (const B of FAR.buckets.values()) { B.im.count = B.n; B.im.visible = B.n > 0; if (B.n) { const a = B.im.instanceMatrix; a.clearUpdateRanges(); a.addUpdateRange(0, B.n * 16); a.needsUpdate = true; inst += B.n; draws++; } }   // (AFB39, 10 Dec 2026: the instances drawn go up, not the bucket's whole room - every one of the B.n is written above, each render)
   FAR.stats.animals = animals; FAR.stats.instances = inst; FAR.stats.draws = draws;
 }
 // the animals' scene: its renders gather the far levels (idempotent; a second scene takes over)
