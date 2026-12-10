@@ -1,0 +1,62 @@
+  == cub  boot spec 77322bf8524af6df  chain ok, 17 layers
+  halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 3  (noise 3)  release: whole (a deformed drag)  (15.4 s)
+     @615 short: Mesh # edHinge_rud_metal # true # 0 # 0,0,1,0,0.19 ..@121: ,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 # 1476:8172:-3329.96991:-13310.23928:41833590:aCav,normal,position: # MeshPhysicalMaterial||ff9c00|000000|1|false|2|true|true|false|0|true|0
+     long:  Mesh # edHinge_rud_metal # true # 0 # 0,0,1,0,0.19 ..@121: ,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 # 1476:8172:-3329.96592:-13310.22312:41833590:aCav,normal,position: # MeshPhysicalMaterial||ff9c00|000000|1|false|2|true|true|false|0|true|0
+     @694 short: Mesh # edLink_twP # true # 0 # 0,0,1,0,0.19456,0.9 ..@113: 9,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 # 1956:11172:-5470.24309:-21877.65052:75746907:aCav,normal,position: # MeshPhysicalMaterial||ff9c00|000000|1|false|2|true|true|false|0|true
+     long:  Mesh # edLink_twP # true # 0 # 0,0,1,0,0.19456,0.9 ..@113: 9,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 # 1956:11172:-5470.13242:-21877.20809:75746907:aCav,normal,position: # MeshPhysicalMaterial||ff9c00|000000|1|false|2|true|true|false|0|true
+     @695 short: Mesh # edLink_twS # true # 0 # 0,0,1,0,0.19456,0.9 ..@111: 089,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 # 1956:11172:-5698.09516:-22789.03067:75746907:aCav,normal,position: # MeshPhysicalMaterial||ff9c00|000000|1|false|2|true|true|false|0|tr
+     long:  Mesh # edLink_twS # true # 0 # 0,0,1,0,0.19456,0.9 ..@111: 089,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 # 1956:11172:-5697.98447:-22788.58822:75746907:aCav,normal,position: # MeshPhysicalMaterial||ff9c00|000000|1|false|2|true|true|false|0|tr
+     footwell, crew: short {"xHalf":0.453,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}  long {"xHalf":0.453,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}
+   writes, short:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3492:21) < PAGE.post (_cage_crew.js:3540:3) < runLayer (_cage_chain.js:134:23)
+     -2.161/0.002/-0.412  flownBlock (app.js:3740:16) < buildModel (app.js:3752:5) < setAircraft (app.js:9628:13)
+     -2.157/-0.127/-0.541  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5107:3) < applyStand (app.js:18623:30)
+   writes, long:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3492:21) < PAGE.post (_cage_crew.js:3540:3) < runLayer (_cage_chain.js:134:23)
+  roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 3  (noise 3)  release: whole (a deformed drag)  (14.5 s)
+     @615 short: Mesh # edHinge_rud_metal # true # 0 # 0,0,1,0,0.19 ..@121: ,0,0,-0.98094,0.19429,0,0,0,0.93602,0,1 # 1476:8172:-3329.96514:-13310.21998:41833590:aCav,normal,position: # MeshPhysicalMaterial||ff9c00|000000|1|false|2|true|true|false|0|true|0
+     long:  Mesh # edHinge_rud_metal # true # 0 # 0,0,1,0,0.19 ..@121: ,0,0,-0.98094,0.19429,0,0,0,0.93602,0,1 # 1476:8172:-3329.96802:-13310.23164:41833590:aCav,normal,position: # MeshPhysicalMaterial||ff9c00|000000|1|false|2|true|true|false|0|true|0
+     @694 short: Mesh # edLink_twP # true # 0 # 0,0,1,0,0.19429,0.9 ..@114: ,0,0,-0.98094,0.19429,0,0,0,0.93602,0,1 # 1956:11172:-5470.11095:-21877.12227:75746907:aCav,normal,position: # MeshPhysicalMaterial||ff9c00|000000|1|false|2|true|true|false|0|true|
+     long:  Mesh # edLink_twP # true # 0 # 0,0,1,0,0.19429,0.9 ..@114: ,0,0,-0.98094,0.19429,0,0,0,0.93602,0,1 # 1956:11172:-5470.19073:-21877.4412:75746907:aCav,normal,position: # MeshPhysicalMaterial||ff9c00|000000|1|false|2|true|true|false|0|true|0
+     @695 short: Mesh # edLink_twS # true # 0 # 0,0,1,0,0.19429,0.9 ..@111: 094,0,0,-0.98094,0.19429,0,0,0,0.93602,0,1 # 1956:11172:-5697.963:-22788.50242:75746907:aCav,normal,position: # MeshPhysicalMaterial||ff9c00|000000|1|false|2|true|true|false|0|true
+     long:  Mesh # edLink_twS # true # 0 # 0,0,1,0,0.19429,0.9 ..@111: 094,0,0,-0.98094,0.19429,0,0,0,0.93602,0,1 # 1956:11172:-5698.04279:-22788.82134:75746907:aCav,normal,position: # MeshPhysicalMaterial||ff9c00|000000|1|false|2|true|true|false|0|tr
+     footwell, crew: short {"xHalf":0.427,"yLip":-2.157,"zTop":-0.125,"zFloor":-0.541}  long {"xHalf":0.427,"yLip":-2.157,"zTop":-0.125,"zFloor":-0.541}
+   writes, short:
+     -2.157/-0.125/-0.541  footwellSet (_cage_crew.js:3492:21) < PAGE.post (_cage_crew.js:3540:3) < runLayer (_cage_chain.js:134:23)
+     -2.161/0.002/-0.412  flownBlock (app.js:3740:16) < buildModel (app.js:3752:5) < setAircraft (app.js:9628:13)
+     -2.157/-0.125/-0.541  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5107:3) < applyStand (app.js:18623:30)
+   writes, long:
+     -2.157/-0.125/-0.541  footwellSet (_cage_crew.js:3492:21) < PAGE.post (_cage_crew.js:3540:3) < runLayer (_cage_chain.js:134:23)
+  noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 3  (noise 3)  release: whole (a deformed drag)  (14.7 s)
+     @615 short: Mesh # edHinge_rud_metal # true # 0 # 0,0,1,0,0.19 ..@120: 3,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 # 1476:8172:-3329.96847:-13310.23346:41833590:aCav,normal,position: # MeshPhysicalMaterial||ff9c00|000000|1|false|2|true|true|false|0|true|
+     long:  Mesh # edHinge_rud_metal # true # 0 # 0,0,1,0,0.19 ..@120: 3,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 # 1476:8172:-3329.97668:-13310.26667:41833590:aCav,normal,position: # MeshPhysicalMaterial||ff9c00|000000|1|false|2|true|true|false|0|true|
+     @694 short: Mesh # edLink_twP # true # 0 # 0,0,1,0,0.19438,0.9 ..@113: 3,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 # 1956:11172:-5470.20325:-21877.49125:75746907:aCav,normal,position: # MeshPhysicalMaterial||ff9c00|000000|1|false|2|true|true|false|0|true
+     long:  Mesh # edLink_twP # true # 0 # 0,0,1,0,0.19438,0.9 ..@113: 3,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 # 1956:11172:-5470.43059:-21878.40005:75746907:aCav,normal,position: # MeshPhysicalMaterial||ff9c00|000000|1|false|2|true|true|false|0|true
+     @695 short: Mesh # edLink_twS # true # 0 # 0,0,1,0,0.19438,0.9 ..@113: 3,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 # 1956:11172:-5698.05531:-22788.8714:75746907:aCav,normal,position: # MeshPhysicalMaterial||ff9c00|000000|1|false|2|true|true|false|0|true|
+     long:  Mesh # edLink_twS # true # 0 # 0,0,1,0,0.19438,0.9 ..@113: 3,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 # 1956:11172:-5698.28267:-22789.7802:75746907:aCav,normal,position: # MeshPhysicalMaterial||ff9c00|000000|1|false|2|true|true|false|0|true|
+     footwell, crew: short {"xHalf":0.427,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}  long {"xHalf":0.427,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}
+   writes, short:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3492:21) < PAGE.post (_cage_crew.js:3540:3) < runLayer (_cage_chain.js:134:23)
+     -2.161/0.002/-0.412  flownBlock (app.js:3740:16) < buildModel (app.js:3752:5) < setAircraft (app.js:9628:13)
+     -2.157/-0.127/-0.541  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5107:3) < applyStand (app.js:18623:30)
+   writes, long:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3492:21) < PAGE.post (_cage_crew.js:3540:3) < runLayer (_cage_chain.js:134:23)
+  dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 3  (noise 3)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (15.1 s)
+     @615 short: Mesh # edHinge_rud_metal # true # 0 # 0,0,1,0,0.19 ..@121: ,0,0,-0.98093,0.19438,0,0,0,0.93644,0,1 # 1476:8172:-3329.96868:-13310.23428:41833590:aCav,normal,position: # MeshPhysicalMaterial||ff9c00|000000|1|false|2|true|true|false|0|true|0
+     long:  Mesh # edHinge_rud_metal # true # 0 # 0,0,1,0,0.19 ..@121: ,0,0,-0.98093,0.19438,0,0,0,0.93644,0,1 # 1476:8172:-3329.96223:-13310.20819:41833590:aCav,normal,position: # MeshPhysicalMaterial||ff9c00|000000|1|false|2|true|true|false|0|true|0
+     @694 short: Mesh # edLink_twP # true # 0 # 0,0,1,0,0.19438,0.9 ..@113: 3,0,0,-0.98093,0.19438,0,0,0,0.93644,0,1 # 1956:11172:-5470.20883:-21877.51356:75746907:aCav,normal,position: # MeshPhysicalMaterial||ff9c00|000000|1|false|2|true|true|false|0|true
+     long:  Mesh # edLink_twP # true # 0 # 0,0,1,0,0.19438,0.9 ..@113: 3,0,0,-0.98093,0.19438,0,0,0,0.93644,0,1 # 1956:11172:-5470.03024:-21876.79967:75746907:aCav,normal,position: # MeshPhysicalMaterial||ff9c00|000000|1|false|2|true|true|false|0|true
+     @695 short: Mesh # edLink_twS # true # 0 # 0,0,1,0,0.19438,0.9 ..@111: 093,0,0,-0.98093,0.19438,0,0,0,0.93644,0,1 # 1956:11172:-5698.06089:-22788.8937:75746907:aCav,normal,position: # MeshPhysicalMaterial||ff9c00|000000|1|false|2|true|true|false|0|tru
+     long:  Mesh # edLink_twS # true # 0 # 0,0,1,0,0.19438,0.9 ..@111: 093,0,0,-0.98093,0.19438,0,0,0,0.93644,0,1 # 1956:11172:-5697.88229:-22788.17979:75746907:aCav,normal,position: # MeshPhysicalMaterial||ff9c00|000000|1|false|2|true|true|false|0|tr
+     footwell, crew: short {"xHalf":0.427,"yLip":-2.125,"zTop":-0.127,"zFloor":-0.544}  long {"xHalf":0.427,"yLip":-2.125,"zTop":-0.127,"zFloor":-0.544}
+   writes, short:
+     -2.125/-0.127/-0.544  footwellSet (_cage_crew.js:3492:21) < PAGE.post (_cage_crew.js:3540:3) < runLayer (_cage_chain.js:134:23)
+     -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5090:30) < releaseSteps (_cage_ui.js:2520:34) < releaseSteps.next (<anonymous>)
+     -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5090:30) < releaseSteps (_cage_ui.js:2520:34) < releaseSteps.next (<anonymous>)
+     -2.161/0.002/-0.412  flownBlock (app.js:3740:16) < buildModel (app.js:3752:5) < setAircraft (app.js:9628:13)
+     -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5107:3) < applyStand (app.js:18623:30)
+   writes, long:
+     -2.125/-0.127/-0.544  footwellSet (_cage_crew.js:3492:21) < PAGE.post (_cage_crew.js:3540:3) < runLayer (_cage_chain.js:134:23)
+  wall cub: 317 s (boot 207 s; slowest rows halfW 15 s, dashBack 15 s, noseDroop 15 s)
+  4 row(s) differ
+GATE INSTANT: FAIL (4 row(s) differ)
