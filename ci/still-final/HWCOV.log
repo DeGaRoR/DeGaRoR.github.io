@@ -1,0 +1,34 @@
+=== HWCOV ===
+1 THE WATCHDOG: A {"liftAt":null,"atEnd":"landing","state":"gone","steps":30,"ready":true,"fail":null} | B {"liftAt":120000,"fail":"hard timeout"} | C {"liftAt":30000,"fail":"nothing landed for 30 s"} | D {"liftAt":600000,"fail":"hard timeout"}
+  ok   1A a chain landing a step every 6 s for 180 s is never lifted (all 30 steps ran; it lifts on its own landing frames)
+  ok   1B a step that stopped moving (keys still landing) is lifted on the hard timeout (120 s)
+  ok   1C nothing at all for 30 s: 'nothing landed for 30 s', as before
+  ok   1D a step whose count rises for ever is progress - lifted only at 5x the hard timeout (600 s)
+2 THE STEP-DOWN: {"table":{"retro4":"potato","potato6":"laptop","laptop3":null,"gamer14":"current","retro16":null,"fewFrames":null,"twice":null,"otherState":"laptop","explicit":null,"custom":null},"off":{"pages":"","localhost":"localhost (a rig or a dev server)","rig":"a rig (a driven or headless browser)","gfxq":"?gfx= chose the preset","off0":"?hwstep=0","forced":""},"explicit":{"welcomeSuggested":"","welcomePicked":"your pick on the welcome screen","own":"your pick in the menu"}}
+  ok   2a one rung down (retro -> potato, potato -> laptop, gamer -> current), never below laptop
+  ok   2b never over 15 fps, never on too few frames
+  ok   2c once per state (the ground again: no; the shed after the ground: yes)
+  ok   2d never an explicit choice, never a custom mix
+  ok   2e on on a player's page; off on localhost, a rig, ?gfx=, ?hwstep=0; ?hwstep=1 forces it
+  ok   2f explicit = the menu's pick (own) or a welcome pick other than its suggestion; the suggestion taken is not
+   loop {"preset":"potato","build":"potato","own":false,"hw":{"from":"retro","to":"potato","kind":"ground","fps":4,"medMs":250,"gpuMs":237.5,"workMs":30,"gpu":"","at":"2026-12-10T02:46:24.534Z","t":22000,"reload":["mipSkip","townBoot","parked","forestK","impTile","aeroAtlas","islandHalf","islandColour","patchTolPx","cabinFar","shedLamps"]},"hwclass":"{\"from\":\"retro\",\"to\":\"potato\",\"kind\":\"ground\",\"fps\":4,\"medMs\":250,\"gpuMs\":237.5,\"workMs\":30,\"gpu\":\"\",\"at\":\"2026-12-10T02:46:24.534Z\",\"t\":22000,\"reload\":[\"mipSkip\",\"townBoot\",\"parked\",\"forestK\",\"impTile\",\"aeroAtlas\",\"islandHalf\",\"islandColour\",\"patchTolPx\",\"cabinFar\",\"shedLamps\"]}","saved":"potato","events":1,"settles":["preset"],"state":{"on":true,"why":"","kind":"ground","stepped":["ground"],"last":{"from":"retro","to":"potato","kind":"ground","fps":4,"medMs":250,"gpuMs":237.5,"workMs":30,"gpu":"","at":"2026-12-10T02:46:24.534Z","t":22000,"reload":["mipSkip","townBoot","parked","forestK","impTile","aeroAtlas","islandHalf","islandColour","patchTolPx","cabinFar","shedLamps"]},"reading":{"verdict":"4.0 fps in the ground on retro","frames":32,"fps":4,"medMs":250,"gpuMs":237.5,"workMs":30,"kind":"ground"},"ticks":30,"explicit":""},"after":"potato"}
+  ok   2g the loop: 4 fps on the ground on retro steps to potato, saved, not marked as the player's pick
+  ok   2h ...recorded (S.hw, flydiy.hwclass), logged (one hwstep event), under the settings screen
+  ok   2i ...and not again in the same state (still potato a minute on)
+  ok   2j a 30 fps frame, an explicit pick, the air, the self-test's hold: never a step
+  ok   2l the shed at 4 fps steps when idle, never while the player edits ({"idle":"potato","idleKind":"shed","editing":"retro"})
+  ok   2m one slow reading then a steady 30 fps: no step - the plateau needs two readings running (retro)
+  ok   2k localhost: no timer at all ({"preset":"retro","ticks":0})
+3 THE REVEAL: {"api":true,"events":1,"revealAt":1000,"second":2}
+  ok   3a reveal() marks it with no screen (one event, the header's revealAt); a second within 2 s is the same reveal
+  ok   3b a later roll-out is its own reveal
+  ok   3c app.js flRevealStart calls FLIGHT_REC.reveal (screen or none)
+  ok   3d analyze_log.js infers the reveal of a log that never marked one
+GATE HWCOV: PASS
+
+──────── summary ────────
+HWCOV     PASS     0.2 s
+total              0.2 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T02:46:24Z
