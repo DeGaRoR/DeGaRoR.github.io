@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-10T10:55:54Z
+# WORKER-1 status, 2026-12-10T10:58:25Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -22,6 +22,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-caravan-before  ref=6d1588e1047c1581b12e877b356d1357e6fc7feb build
 - float-rows  ref=18e69c09132e1e7f269d2472470a010e7fd1ad11
 - petrel-variants  ref=4e84fe5f21acb14d753b201fc11ead40fb88a19c
+- petrel-book  ref=1d7869b38b2fc7d3dccd7e68fbe96dfb3581d60a
 - tail-env  ref=72fb68f7be43d0d5a7ab9013f64347955bd5fff8
 - then the baseline master-node-e2795-sk1of3: 109 gates left, in 8-gate batches, a push after each
 
@@ -55,6 +56,8 @@ a0-h124t, a0-h126n, a0-h127, a0-h133a, afb39-r3, archaeo-a-b, archaeo-a-m, boxfo
 - petrel-variants (Planes seaplanes, 10 Dec): 4e84fe5f2, no build; queued right after float-rows, as asked.
 
 - tail-env (Planes seaplanes, 10 Dec, no hurry): 72fb68f7b; queued after petrel-variants; reds re-run on master 4a4392984.
+
+- petrel-book (Planes seaplanes, 10 Dec): 1d7869b38, no build; queued after petrel-variants, before tail-env.
 
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
