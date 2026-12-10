@@ -7,3 +7,4 @@ cmd1: cd /workspace/wt-lpM/flyDiy && FLYDIY_GROUND_RASTER=1 node /workspace/wt-l
 cmd2: cd /workspace/wt-lpM/flyDiy && FLYDIY_GROUND_RASTER=1 node /workspace/wt-lpN/flyDiy/tools/_diag/afb39/landprobe.js probe_master builds/cessna172r_2026-11-08.json HOME 3,2.6 1
 cmd1 exit: 0 10:50:45
 out: claude/ci-results-afb39-landprobe2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+cmd2 exit: 0 10:51:54

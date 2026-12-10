@@ -8,3 +8,7 @@ t 255.85 CROSSWIND thr 1.00 brake 0.00 V 34.48 wheels 0 engines [{"run":true,"se
 t 304.00 DOWNWIND thr 0.55 brake 0.00 V 38.63 wheels 0 engines [{"run":true,"seized":false,"key":"both"}]
 t 385.05 BASE thr 0.17 brake 0.00 V 43.56 wheels 0 engines [{"run":true,"seized":false,"key":"both"}]
 t 439.42 FINAL thr 0.30 brake 0.00 V 32.04 wheels 0 engines [{"run":true,"seized":false,"key":"both"}]
+t 503.20 FLARE thr 0.47 brake 0.00 V 24.48 wheels 0 engines [{"run":true,"seized":false,"key":"both"}]
+t 509.07 ROLLOUT thr 0.00 brake 0.00 V 19.99 wheels 2 engines [{"run":true,"seized":false,"key":"both"}]
+t 528.57 STOPPED thr 0.00 brake 0.00 V 0.38 wheels 3 engines [{"run":true,"seized":false,"key":"both"}]
+flight ended completed at 528.6 struck null
