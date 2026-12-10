@@ -1,4 +1,4 @@
-## step 1/2: bash /tmp/claude-0/s/289104190658/scratchpad/taxi_fly.sh /tmp/claude-0/s/289104190658/scratchpad/taxi_list1.txt; mkdir -p ci/afb39-taxi && python3 /tmp/claude-0/s/289104190658/scratchpad/taxi_sum.py /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-taxi/flights /tmp/claude-0/s/289104190658/scratchpad/taxi_list1.txt > ci/afb39-taxi/summary.txt; cat ci/afb39-taxi/summary.txt   [exit running]
-  cub_w20_b exit 0
-  c172_w20_a exit 0
-  jodel_w20_b exit 0
+## step 1/2: bash /tmp/claude-0/s/289104190658/scratchpad/taxi_fly.sh /tmp/claude-0/s/289104190658/scratchpad/taxi_list1.txt; mkdir -p ci/afb39-taxi && python3 /tmp/claude-0/s/289104190658/scratchpad/taxi_sum.py /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-taxi/flights /tmp/claude-0/s/289104190658/scratchpad/taxi_list1.txt > ci/afb39-taxi/summary.txt; cat ci/afb39-taxi/summary.txt   [exit 0]
+    ! 579.9s pivot: a turn of 93 deg that the wheels (9.2 m) cannot steer on the route - turning on the spot
+    ! 987.1s taxi-timeout: the route took 523 s — stopping where it is
+    completed at 987.1 s (2754 s wall)
