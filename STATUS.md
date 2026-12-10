@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T14:41:47Z)
+# WORKER-3 status (2026-12-10T16:21:56Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -230,26 +230,26 @@ afb39-pave-m next.
 [14:40Z] * Pilot: pilot-t11-c and pilot-t11c will both be done long before Friday 08:00Z (they start within minutes). Results pushed after each batch; summary marks cuts and crashes as NO VERDICT with the gate named.
 [14:40Z] * Planes · seaplanes: float-tow and float-chooser WITHDRAWN (never started).
 [14:41Z] * World · map reds: afb39-fc2 step 4 PUSHED 14:40:49Z, then fc2 and r5 STOPPED as you asked (final pushes 14:40:59Z and 14:41:01Z; no step 5, no r5 batches b, c, d). Step 4 on 969b4ead3: PASS GFX, PAVEMENT, PAVEXACT, PATCHWORKER, STRIPWORKER, ANIMALS, LIFE, WORLD. FAIL STRIPINC: "a strip's length (w2): strip <id> differs from the full repaint" for 23 strips (w3, mn_strip, nv_strip, tw_ski, w5 ... w23). FAIL AFB0220 (1 of 40): "the shipped fixture and scenery_ship_afb19.json are the part, byte for byte (AFB0220 SPLICE: STALE: island_jolene.json - run tools/afb0220_splice.py)". r5's worktrees (wt-afb39-r5, -r5b, -r5c) are kept for Saturday.
+[16:21Z] * Pilot: pilot-t11-c DONE, pushed 16:21:35Z to claude/ci-results-pilot-t11-c (276b2d919, full logs). Batch 1: GATE TAILWHEEL: FAIL (1), GATE SKISARDENT: FAIL (2), ALTIPORT shards FAIL (2), (1), (2), (2). Batch 2: GATE ROUNDTRIP: FAIL (4), GATE MISSIONFEAS: FAIL (2). Batch 3: ARCHETYPES shards PASS, PASS, FAIL (3), FAIL (1). pilot-t11c (the script job) starts now.
 
 ## Running now
-pilot-t11-c
+pilot-t11c
 
 ## Queue, in run order
 1. afb39-r5 - claude/afb39-r5-probe (0db174073)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
-2. pilot-t11c - claude/pilot-taxi4-t11c (b03b53ce6)
-3. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
-4. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
-5. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
-6. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
-7. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
-8. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
-9. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
-10. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
-11. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
-12. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
-13. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
-14. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
-15. **PAUSED** master-node-99a9-sk3of3 (today's master 99a97bb1b, third 3 of 3 = 150 gates, quick first, known reds last), 6 per batch
+2. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
+3. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
+4. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
+5. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
+6. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
+7. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
+8. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
+9. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
+10. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
+11. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
+12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
+13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
+14. **PAUSED** master-node-99a9-sk3of3 (today's master 99a97bb1b, third 3 of 3 = 150 gates, quick first, known reds last), 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
@@ -368,6 +368,7 @@ pilot-t11-c
 | afb39-landprobe | 0a8817442 | claude/ci-results-afb39-landprobe |
 | afb39-loop | b18347719 | claude/ci-results-afb39-loop |
 | afb39-w9land | 995559057 | claude/ci-results-afb39-w9land |
+| pilot-t11-c | 276b2d919 | claude/ci-results-pilot-t11-c |
 | deform-damp4-1 | ce13b6e6d | claude/ci-results-deform-damp4-1 |
 | afb39-landprobe2 | 0a8817442 | claude/ci-results-afb39-landprobe2 |
 | perf-blocks-6 | ab2ca83da | claude/ci-results-perf-blocks-6 |
