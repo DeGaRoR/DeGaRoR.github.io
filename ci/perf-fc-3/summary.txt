@@ -1,0 +1,7 @@
+# verbatim: GATE lines and FAIL lines, in run order
+=== CMD 2026-12-10T10:16:53Z: P=$PWD; O=$P/ci/perf-fc-3; W=/workspace/wt-fc3-base; [ -d $W ] || git worktree add -f --detach $W 312bc25e0f970ba644dea1c2095aa7d327369cc7 >/dev/null 2>&1; git -C $W checkout -q -f --detach 312bc25e0f970ba644dea1c2095aa7d327369cc7; echo "base tree $(git -C $W rev-parse HEAD)"; cd $W && node --max-old-space-size=6000 flyDiy/tools/build.js > $O/build_base.txt 2>&1; echo "build base exit $? (in the working tree, not committed)"; node --max-old-space-size=6000 flyDiy/tools/_framecost_check.js --json $O/fc_base.json > $O/framecost_base.txt 2>&1; e=$?; tail -8 $O/framecost_base.txt; echo "framecost base exit $e"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh perf-fc-3
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+GATE FRAMECOST: FAIL (20)
+
+# parsed table (ID STATUS | first failing line)
+FRAMECOST FAIL (direct) (20) | FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
