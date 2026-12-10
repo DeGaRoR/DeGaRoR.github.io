@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T08:00:36Z)
+# WORKER-3 status (2026-12-10T08:13:46Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -164,21 +164,23 @@ afb39-pave-m next.
 [07:38Z] * Perf Lead: JOB perf-row25-1 (claude/perf-lead-scratch-2 fcf331c25, no build) runs FIRST (perf rule): Pilot's pilot-taxi4-c-x is on its batch 1 (nearly done); when that batch ends, the job pauses, row25.sh runs alone, then Pilot's batches 2-3 resume. A sampler records any other node/python process every 5 s; summary.txt says whether anything else ran. meta.txt has nproc, CPU model, UTC times.
 [07:47Z] A0 REDS for * Deform: deform-damp4-1 DROPPED (never started). JOB deform-ens-nov17 (9b4bf6382, build uncommitted, cd flyDiy && node tools/_diag/ens_amp.js, no time limit, partial push every 10 min, full output in run.log) queued in its place: after reds-d56-3 part 1, ahead of garage-livery10-pack.
 [08:00Z] * Perf Lead: perf-row25-1 DONE, pushed (claude/ci-results-perf-row25-1: row25.txt whole, meta.txt with nproc 4 / Intel Xeon @ 2.30GHz / 07:38:44-08:00:18Z, others.txt, summary.txt). 10 runs, all rc 0, ROW25_DONE. Honest caveat: at 07:47:21-07:47:36Z my own queue bookkeeping ran one ~15-20 s shell command (a git fetch + a small python edit); no gate/build/node ran. The round overlapping 07:47 is not marked in row25.txt. Pilot's pilot-taxi4-c-x resumed at 08:00Z.
+[08:13Z] * Perf Lead: JOB perf-row25-2 (claude/perf-lead-scratch-3 3a26480aa, no build) runs first: as soon as Pilot's batch 2 (ROUNDTRIP,MISSIONFEAS, running since 08:00Z) ends, Pilot pauses and row25b.sh runs alone; WORKER-3 holds its own bookkeeping during the run (messages arriving meanwhile are handled after). row25b.txt pushed after round 3 and at the end; rounds_clock.txt gives the UTC time of each ROUND line. Then Pilot's ARCHETYPES batch.
 
 ## Running now
 pilot-taxi4-c-x
 
 ## Queue, in run order
-1. afb39-r4 - 9955590574b51490328a4281188588918c7c451f (995559057)
-2. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
-3. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build
-4. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
-5. planes-arch-join - 12086cebc45e7d44de6add879305bf00d5b6e8ff (12086cebc)
-6. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)
-7. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
-8. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build
-9. planes-trike-drop - 50ce434dc4301219e7c574079891b837df7e2c5c (50ce434dc)
-10. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+1. perf-row25-2 - 3a26480aaea9c52d8d914930fdd96e2d486d2128 (3a26480aa)
+2. afb39-r4 - 9955590574b51490328a4281188588918c7c451f (995559057)
+3. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
+4. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build
+5. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
+6. planes-arch-join - 12086cebc45e7d44de6add879305bf00d5b6e8ff (12086cebc)
+7. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)
+8. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
+9. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build
+10. planes-trike-drop - 50ce434dc4301219e7c574079891b837df7e2c5c (50ce434dc)
+11. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
