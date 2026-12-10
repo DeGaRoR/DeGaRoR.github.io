@@ -15,25 +15,27 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | fleet-page-1 | 51e23fa36 |
-| 2 | fleet-stand-1 | 822f8c1a0 |
-| 3 | fleet-save-2 | 4e19983d5 |
-| 4 | fleet-cards-4 | 6ad7e6c71 |
-| 5 | fleet-glass-roles | d46fbea42 |
-| 6 | reds-bootlift | 6b41abfec |
-| 7 | reds-jp-cap | d56dcfafc |
-| 8 | reds-d56-2 | d56dcfafc |
-| 9 | reds-page-2 | 39d727578 |
-| 10 | reds-21-derived | 1cdb76c15 |
-| 11 | garage-instant-sit-4 | ea27cd0d2 |
-| 12 | float-listed | 18e69c091 |
-| 13 | refusals | 889575606 |
-| 14 | petrel-load-7 | 9c809a485 |
-| 15 | petrel-nominal | 2962a726d |
+| 1 | fleet-power-1 | ecf7a210a |
+| 2 | fleet-page-1 | 51e23fa36 |
+| 3 | fleet-stand-2 | ecf7a210a |
+| 4 | fleet-save-2 | 4e19983d5 |
+| 5 | fleet-cards-4 | 6ad7e6c71 |
+| 6 | fleet-glass-roles | d46fbea42 |
+| 7 | reds-bootlift | 6b41abfec |
+| 8 | reds-jp-cap | d56dcfafc |
+| 9 | reds-d56-2 | d56dcfafc |
+| 10 | reds-page-2 | 39d727578 |
+| 11 | reds-21-derived | 1cdb76c15 |
+| 12 | garage-instant-sit-4 | ea27cd0d2 |
+| 13 | float-listed | 18e69c091 |
+| 14 | refusals | 889575606 |
+| 15 | petrel-load-7 | 9c809a485 |
+| 16 | petrel-nominal | 2962a726d |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| fleet-stand-1 | 11:36 | dropped |  |
 | bench-still-3 | 11:34 | end | _scratch_bench_still.js exit 0 2026-12-10T11:34:03Z (a scratch script, no GATE line); complete: JOB END benchstill seen; files written in ci/bench-still-3: 4 |
 | fleet-fin-today, fleet-fin-pre141, fleet-fin-with141, fleet-fin-dec2 | 11:26 | dropped |  |
 | glloss5 | 10:56 | end | GLLOSS PASS; BUILT PASS; COMMITHYGIENE PASS; GFX PASS; FLIGHTREC PASS; CTXRESTORE PASS; BACKGUARD PASS; UPDATE PASS; UISMOKE PASS; STORAGE PASS; CARDS FAIL |
