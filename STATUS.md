@@ -12,7 +12,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - master-node-e2795-sk2of3: RETIRED (A0 REDS), replaced by master-node-99a9-sk2of3 (queued last, 10 batches, 161 gates; see its meta.txt)
 - CORRECTION ws181b-3: my 13:01Z report quoted the wrong compare file (an old evidence file). The real framecost.compare.txt: no draw/mesh/material count moved on cub or cessna; the FAIL rows are the same 20 on both sides; only memory moved (heapUsed -0.5 MiB, rss +-20 MiB)
 - garage-cert-reload (A0 REDS for Garage): side job in wt-freight right after reds-certkeys-fri (pages up to 8 GB); push after 'first reload' and at the end; limit 90 min
-- perf-blocks-9 (Perf Lead, cover fix; by 16:15Z): ROUNDTRIP + DMGSCAR (60 min) side by side in wt-gis on cb137a265; push after each
+- perf-blocks-9 (Perf Lead, cover fix) DONE 14:55Z on cb137a265: ROUNDTRIP FAIL (3), DMGSCAR FAIL (2 of 111); these stand for a0-163 (left out there)
 - ORDER (A0 Integration, ~14:40Z; credits until Sat 18:00Z): run ONLY (1) Assist + Perf Lead landing jobs (2) Pilot's taxi-4 set on 276b2d919 (3) Garage, rocks & ground, Planes' Archaeopteryx tow fix for Friday. Everything else PAUSED (kept, not started).
 - PAUSED (runners kept in the scratchpad, restartable): bench-sweep, float-listed, master-node-99a9-sk2of3, petrel-load-7, petrel-nominal, reds-21-derived, reds-bootlift, reds-certkeys-7dec, reds-d56-2, reds-jp-cap, reds-page-2, refusals
 - garage-instant-sit-4, garage-open-order-red: CANCELLED by Garage before they started (instant-sit-4 was held, nothing run)
