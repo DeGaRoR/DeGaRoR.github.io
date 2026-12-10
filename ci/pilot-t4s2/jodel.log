@@ -1,0 +1,1 @@
+$ node tools/_tdline_check.js --show --trace --only=jodel   (2026-12-10T06:33:59Z, limit 1800 s)

@@ -1,4 +1,5 @@
 dc3 PASS
 pc6 PASS
-spitfire RUNNING
+spitfire PASS
 cub PASS
+jodel RUNNING

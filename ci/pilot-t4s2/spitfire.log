@@ -270,3 +270,32 @@ $ node tools/_tdline_check.js --show --trace --only=spitfire   (2026-12-10T06:26
     B spitfire HOME 9 1.5 s  e -170  cr 0.0  s -581.7  thr 0.43 de 0.00 dr -1.00 br 0.0 -0.47  tw 1 -77
     B spitfire HOME 9 2.0 s  e -160  cr -0.0  s -582.1  thr 0.50 de 0.00 dr -1.00 br 0.0 0.05  tw 1 -63
     B spitfire HOME 9 2.5 s  e -150  cr -0.2  s -582.7  thr 0.41 de 0.00 dr -1.00 br 0.0 0.12  tw 1 -62
+    B spitfire HOME 9 3.0 s  e -140  cr -0.4  s -583.2  thr 0.30 de 0.00 dr -1.00 br 0.0 0.07  tw 1 -61
+    B spitfire HOME 9 3.5 s  e -130  cr -0.8  s -583.7  thr 0.00 de 0.00 dr -1.00 br 0.6 0.03  tw 1 -62
+    B spitfire HOME 9 4.0 s  e -120  cr -1.2  s -584.1  thr 0.33 de 0.00 dr -1.00 br 0.0 0.02  tw 1 -61
+    B spitfire HOME 9 4.5 s  e -110  cr -1.7  s -584.4  thr 0.00 de 0.00 dr -1.00 br 0.6 0.04  tw 1 -62
+    B spitfire HOME 9 5.0 s  e -100  cr -2.2  s -584.7  thr 0.38 de 0.00 dr -1.00 br 0.0 0.06  tw 1 -62
+    B spitfire HOME 9 5.5 s  e -90  cr -2.8  s -584.8  thr 0.27 de 0.00 dr -1.00 br 0.0 0.07  tw 1 -62
+    B spitfire HOME 9 6.0 s  e -80  cr -3.4  s -584.9  thr 0.15 de 0.00 dr -1.00 br 0.0 0.06  tw 1 -62
+    B spitfire HOME 9 6.5 s  e -70  cr -4.0  s -584.8  thr 0.15 de 0.00 dr -1.00 br 0.0 0.06  tw 1 -62
+    B spitfire HOME 9 7.0 s  e -60  cr -4.5  s -584.7  thr 0.15 de 0.00 dr -1.00 br 0.0 0.08  tw 1 -62
+    B spitfire HOME 9 7.5 s  e -49  cr -5.1  s -584.4  thr 0.15 de 0.00 dr -1.00 br 0.0 0.11  tw 1 -63
+    B spitfire HOME 9 8.0 s  e -39  cr -5.5  s -584.1  thr 0.15 de 0.00 dr -1.00 br 0.0 0.15  tw 1 -64
+    B spitfire HOME 9 8.5 s  e -28  cr -5.9  s -583.6  thr 0.15 de 0.00 dr -1.00 br 0.0 0.19  tw 1 -64
+    B spitfire HOME 9 9.0 s  e -18  cr -6.2  s -583.3  thr 0.00 de 0.00 dr -0.70 br 0.3 0.23  tw 1 -74
+    B spitfire HOME 9 9.5 s  e -13  cr -6.3  s -583.2  thr 0.00 de 0.00 dr -0.50 br 0.0 -0.10  tw 1 -86
+       B spitfire HOME right: round in 8.2 s, 1.8 m
+       B spitfire w3 left: round in 10.8 s, 4.0 m
+       B spitfire w15 right: round in 8.2 s, 1.9 m
+       B spitfire HOME left: round in 9.9 s, 6.5 m
+       B spitfire w3 right: round in 7.4 s, 1.7 m
+       B spitfire w15 left: round in 9.4 s, 6.0 m
+       B spitfire HOME right: round in 7.9 s, 1.9 m
+       B spitfire w3 left: round in 10.7 s, 3.8 m
+       B spitfire w15 right: round in 8.1 s, 1.8 m
+       B spitfire HOME left: round in 9.8 s, 6.5 m
+  ok   B spitfire: 10 of 10 turns on the spot, within 8.1 m of where it stood  (10 of 10; worst 6.5 m; left 5/5, right 5/5)
+  ok   B spitfire: no damage in the turns
+  ok   B spitfire: both ways round were flown
+GATE TDLINE: PASS
+===== EXIT 0 2026-12-10T06:34:08Z
