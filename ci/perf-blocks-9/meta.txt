@@ -1,0 +1,5 @@
+job: perf-blocks-9 (Perf Lead; ROUNDTRIP and DMGSCAR for the cover fix, A0's order item 1) - side worktree /workspace/wt-gis; no build (built and committed)
+ref: cb137a26569369dc708dc5216ec3779b23073f49 (claude/perf-lead-blocks-6; parent c727415d8b34bc5acf21aa8dda53e516016a95eb)
+ROUNDTRIP: node --max-old-space-size=4096 flyDiy/tools/_roundtrip_check.js > roundtrip.txt (no limit)
+DMGSCAR: timeout 3600 node --max-old-space-size=4096 flyDiy/tools/_dmg_scar_check.js > dmgscar.txt (60 min)
+side by side (4 cores; beside garage-cert-reload); start 2026-12-10T14:31:59Z; MemAvailable 11 GB; load 1.30 1.99 3.95

@@ -1,0 +1,86 @@
+GATE ROUNDTRIP
+  ---- the trips, cub (the first boot)
+  ok   cub: the page booted and made its five trips
+  ok   the ONE LOADING ran the world's steps and the aeroplane's programs in its light  (ran world town parking trees ring settle snapshot spec images upload worldCompile frames craft)
+  ok   untouched, the loading screen lifted by itself (no hold, no wait)  (ready)
+  ok   G3649: the default boot runs the flight layout fl2 - no setup panel on its loading screen (the setup screen is the old layout, ?flui=old)  (FLYDIY_FL2.on true)
+  the world settled at the stand: {"n":516,"ms":1881,"rest":true,"near":0,"fill":{"live":247,"base":247,"fill":85,"queued":0,"busy":false,"budgetMs":4,"trees":939910,"gens":332},"why":"rest","rule":"all","looks":42,"naps":0,"held":{"geo":42,"fill":38,"cover":19,"grass":3,"rocks":18,"hlod":13,"hit":3,"count":1},"last":{"geo":[516,1881],"fill":[258,1720],"cover":[65,914],"grass":[5,149],"rocks":[60,866],"hlod":[40,637],"hit":[5,149],"count":[301,1760]},"end":{"prem":0,"geo":1,"fill":0,"fillNear":0,"cover":0,"grass":0,"lawn":0,"rocks":0,"rockRing":0,"cards":0,"stripsFar":0,"hlod":0,"hit":0,"life":0}}
+  boot rows (the world's, now in the one loading):
+    world         links 18, gl.calls 179843, draws.total 14095, bytes.bufferData 343019484, world.terrainH 4736729, three.updateMatrixWorld 109617
+    town          links 58, gl.calls 3849, draws.total 238, world.terrainH 125608, three.updateMatrixWorld 8912
+    parking       three.updateMatrixWorld 3008
+    trees         nothing
+    ring          gl.calls 1005, draws.total 240, world.terrainH 1478841, three.updateMatrixWorld 6730
+    settle        links 25, gl.calls 44151, draws.total 7120, bytes.bufferData 27208660, world.terrainH 12186797, three.updateMatrixWorld 36618
+    images        gl.calls 241, draws.total 49, world.terrainH 23, three.updateMatrixWorld 466
+    upload        gl.calls 4194
+    worldCompile  links 4, gl.calls 122, draws.total 3, world.terrainH 21, three.updateMatrixWorld 265
+    frames        links 7, gl.calls 138541, draws.total 9163, bytes.bufferData 706209104, bytes.bufferSubData 4993280, world.terrainH 18720, three.updateMatrixWorld 141118
+    craft         links 7, gl.calls 2696, draws.total 113, world.terrainH 21, three.updateMatrixWorld 41847
+    compile       links 64, gl.calls 38146, draws.total 6367, bytes.bufferData 1686848, three.updateMatrixWorld 17115
+    firstFrame    gl.calls 43006, draws.total 4180, bytes.bufferData 13135484, world.terrainH 3, three.updateMatrixWorld 2548
+  roll-out 1 (after the boot): ran [restore] skipped [snapshot bake spec craft shedWarm world stages town parking trees ring settle images upload worldCompile frames] anim played, 661 frames; cost gl.calls 6699070, draws.total 956544, bytes.bufferData 5926332, bytes.bufferSubData 790366224, world.terrainH 55871, three.updateMatrixWorld 1953480
+      rollout:restore       gl.calls 448, draws.total 47, world.terrainH 50417, three.updateMatrixWorld 1085
+  ok   roll-out 1 (after the boot): done
+  back 1: ran [shed board frames] skipped [] anim null, 3 frames; cost links 16, gl.calls 75167, draws.total 13876, bytes.bufferData 6464717, bytes.bufferSubData 1920, world.terrainH 9, three.updateMatrixWorld 21859
+      garage:shed           links 1, gl.calls 4725, draws.total 498, three.updateMatrixWorld 5550
+      garage:board          gl.calls 1002, draws.total 240, three.updateMatrixWorld 6253
+      garage:frames         links 15, gl.calls 69440, draws.total 13138, bytes.bufferData 6464717, bytes.bufferSubData 1920, world.terrainH 9, three.updateMatrixWorld 10056
+  ok   back 1: done
+  roll-out 2 (a slider moved): ran [snapshot spec craft shedWarm] skipped [bake world stages restore town parking trees ring settle images upload worldCompile frames] anim played, 661 frames; cost links 19, gl.calls 6481527, draws.total 943533, bytes.bufferData 57046624, bytes.bufferSubData 791176944, world.terrainH 18513, three.updateMatrixWorld 2058574
+      the export against the build last committed: @281: 1.876,"glazing":"glass","glazingMat":"acrylic","h":1.304881818,"halfW":0.3719116556,"len":1.31356348,"noseGap":0.99029896,"occupied":[1,0],"  VS  1.876,"glazing":"glass","glazingMat":"acrylic","h":1.304881818,"halfW":0.371911666,"len":1.31356348,"noseGap":0.99029896,"occupied":[1,0],"p
+      craft re-keyed: @1: m1|w|{"build":"gamer","pv":13,"ground":"far1","scale":1,"cove  VS  m3|w|{"build":"gamer","pv":13,"ground":"far1","scale":1,"cove
+      shedWarm re-keyed: @1: m1|{"build":"gamer","pv":13,"ground":"far1","scale":1,"cover"  VS  m3|{"build":"gamer","pv":13,"ground":"far1","scale":1,"cover"
+      rollout:snapshot      three.updateMatrixWorld 1404
+      rollout:spec          gl.calls 1009, draws.total 240, world.terrainH 2948, three.updateMatrixWorld 7153
+      rollout:craft         links 19, gl.calls 17548, draws.total 415, bytes.bufferData 57046624, world.terrainH 21, three.updateMatrixWorld 112418
+      rollout:shedWarm      gl.calls 6462970, draws.total 942878, bytes.bufferSubData 791176944, world.terrainH 15544, three.updateMatrixWorld 1935493
+  ok   roll-out 2 (a slider moved): done
+  back 2: ran [shed board frames] skipped [] anim null, 3 frames; cost links 1, gl.calls 64841, draws.total 13218, bytes.bufferData 860, bytes.bufferSubData 1920, world.terrainH 3, three.updateMatrixWorld 19977
+      garage:shed           gl.calls 4689, draws.total 498, three.updateMatrixWorld 5572
+      garage:board          gl.calls 1002, draws.total 240, three.updateMatrixWorld 6275
+      garage:frames         links 1, gl.calls 59150, draws.total 12480, bytes.bufferData 860, bytes.bufferSubData 1920, world.terrainH 3, three.updateMatrixWorld 8130
+  ok   back 2: done
+  roll-out 3 (no change): ran [] skipped [snapshot bake spec craft shedWarm world stages restore town parking trees ring settle images upload worldCompile frames] anim played, 660 frames; cost gl.calls 5658909, draws.total 659275, bytes.bufferData 4124416, bytes.bufferSubData 790750704, world.terrainH 5455, three.updateMatrixWorld 1950656
+  ok   roll-out 3 (no change): done
+  FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+  ok   roll-out 3 with no change runs NO step and links nothing  (ran none, links 0)
+  ok   a slider of the editor was moved in the shed  (noseLen 0.48 -> 0.49)
+  ok   roll-out 2 (a slider moved) runs ONLY the aircraft's steps  (ran snapshot:key spec:key craft:key shedWarm:key)
+  ok   roll-out 2 runs no world step  (none)
+  ok   roll-out 2 uploads no world texture and samples no ground en masse  (links 19, gl.calls 6481527, draws.total 943533, bytes.bufferData 57046624, bytes.bufferSubData 791176944, world.terrainH 18513, three.updateMatrixWorld 2058574)
+  ok   the way back runs the shed's three steps only  (shed board frames)
+  ok   the way back runs the shed's three steps only  (shed board frames)
+  ok   NOTHING TICKS THE WORLD IN THE SHED - after the boot  (worldUpdate 0, premises tick 0, world updateMatrixWorld 0 over 30 frames)
+  ok   NOTHING TICKS THE WORLD IN THE SHED - the shed, the slider moved in it  (worldUpdate 0, premises tick 0, world updateMatrixWorld 0 over 40 frames)
+  ok   NOTHING TICKS THE WORLD IN THE SHED - the shed, untouched  (worldUpdate 0, premises tick 0, world updateMatrixWorld 0 over 40 frames)
+  the first 40 frames after roll-out 1: gl.calls 474375, draws.total 56546, bytes.bufferData 7404932, bytes.bufferSubData 180038480, world.terrainH 88203, three.updateMatrixWorld 427462
+  the first 40 frames after roll-out 2: gl.calls 452577, draws.total 54430, bytes.bufferData 16766844, bytes.bufferSubData 178352432, world.terrainH 5321, three.updateMatrixWorld 423019
+  the first 40 frames after roll-out 3: gl.calls 448193, draws.total 54683, bytes.bufferData 83958, bytes.bufferSubData 170569072, world.terrainH 5381, three.updateMatrixWorld 422208
+  ok   the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 0 / 0 / 0)
+  ok   no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 7 / 17 / 0 (roll-out 2: the new aeroplane's own))
+  ok   the one loading let the world come to rest at the stand (the stream's near queue empty, the fill idle)  ({"n":516,"ms":1881,"rest":true,"near":0,"fill":{"live":247,"base":247,"fill":85,"queued":0,"busy":false,"budgetMs":4,"trees":939910,"gens":332},"why":"rest","rule":"all","looks":42,"naps":0,"held":{"geo":42,"fill":38,"cover":19,"grass":3,"rocks":18,"hlod":13,"hit":3,"count":1},"last":{"geo":[516,1881],"fill":[258,1720],"cover":[65,914],"grass":[5,149],"rocks":[60,866],"hlod":[40,637],"hit":[5,149],"count":[301,1760]},"end":{"prem":0,"geo":1,"fill":0,"fillNear":0,"cover":0,"grass":0,"lawn":0,"rocks":0,"rockRing":0,"cards":0,"stripsFar":0,"hlod":0,"hit":0,"life":0}})
+  ok   the counters can see: in flight the world ticks  (worldUpdate 40, world updateMatrixWorld 410073 over 40 frames)
+  ok   trips: no script, timer or frame of the page threw
+  FAIL the physics worker (the default candidate) flew every flight: placed, live, the world version held  ({"flights":4,"inline":1,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":17044.03140800004,"readyWaitFrames":2})
+  ---- the trips, cessna (builds/cessna172r_2026-11-08.json)
+  FAIL cessna: the page booted and made its five trips  (exit null: )
+  ok   setup: the page booted touched and lifted on Fly
+  ok   G3649: the setup child runs the old layout (?flui=old), where the setup screen lives  (FLYDIY_FL2.on false)
+  ok   the setup screen mounts the rail's sections  (route drawn start engines controls camera instruments map trace screen night weather gfx.perf gfx.light gfx.terrain gfx.water gfx.sky gfx.post gfx.town gfx.ui sound; 140 rows, 231 pills)
+  ok   ONE REGISTRY: every section, row and pill of the setup screen is the rail's  ({"sections":[],"rows":[],"pills":[]})
+  ok   every graphics option that does not reload is on the setup screen  (all)
+  ok   the options that reload the page are LEFT OUT of the setup screen (the rail keeps them)  (present none; missing from the rail none)
+  ok   the setup screen's sections: FLY route/start/engines/controls, VIEW, SKY & WORLD time/weather, GRAPHICS  ([{"k":"fly","secs":["route","drawn","start","engines","controls"]},{"k":"view","secs":["camera","instruments","map","trace","screen"]},{"k":"sky","secs":["night","weather"]},{"k":"graphics","secs":["graphics"]},{"k":"audio","secs":["sound"]}])
+  ok   a touch on the setup screen holds the auto-start  (before {"touched":false,"boot":"loading","fly":false,"pulse":false}, hold logged true)
+  ok   G1065 Fly pulses once the setup is touched (not before; still when the load is done and it waits)  (before {"touched":false,"boot":"loading","fly":false,"pulse":false}, after {"touched":true,"boot":"loading","fly":false,"pulse":true}, 60 frames on {"state":"waiting","fly":true,"pulse":true,"flyText":"Fly"})
+  ok   LIVE: a pick on the setup screen shows in the rail  ({"row":"anti-aliasing","picked":"off","was":"smooth","setupNow":"off","railNow":"off","gfx":"off"})
+  ok   LIVE: a switch flipped in the rail shows on the setup screen  ({"railNow":false,"setupBefore":true,"setupNow":false})
+  ok   touched: the load finishes and the screen WAITS, Fly lit (60 frames on)  ({"state":"waiting","fly":true,"pulse":true,"flyText":"Fly"})
+  ok   a graphics row picked while it waited is compiled BEFORE the lift  (shadows full -> off; the settle ran craft restore worldCompile frames shedCompile; links 133, gl.calls 120490, draws.total 7562, bytes.bufferData 1556172, bytes.bufferSubData 7944808, world.terrainH 376, three.updateMatrixWorld 110758)
+  ok   after the lift, nothing links (30 frames)  (gl.calls 235808, draws.total 25116, bytes.bufferSubData 19200, world.terrainH 15, three.updateMatrixWorld 80868)
+  ok   the setup screen goes with the loading screen
+  ok   setup: no script, timer or frame of the page threw
+  wall 1298.7 s
+GATE ROUNDTRIP: FAIL (3)
+===== EXIT 1 2026-12-10T14:53:38Z
