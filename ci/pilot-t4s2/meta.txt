@@ -1,0 +1,10 @@
+job: pilot-t4s2
+ref: 9e319a8914c9aa2215333fff1750028e05c05a9d
+sha: 9e319a8914c9aa2215333fff1750028e05c05a9d
+start: 2026-12-10T06:21:12Z
+nproc: 4
+node: v22.23.5
+build: 1 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  printf '%s\n' dc3 pc6 spitfire cub jodel stearman beaver beaverF | xargs -P2 -I{} /tmp/claude-0/s/227682572163/scratchpad/t4_plane.sh pilot-t4s2 {}; cat /workspace/wt/ci/pilot-t4s2/summary.txt
+From Pilot; replaces pilot-t4s1 (stopped after its dc3). Built with build.js (nothing committed). TDLINE run directly: tools/_tdline_check.js --show --trace --only=<plane>, in the order dc3, pc6, spitfire, cub, jodel, stearman, beaver, beaverF, two at a time, a 1800 s limit each, each to <plane>.log, a push after each. summary.txt: one line per plane from its own 'GATE TDLINE:' line (with its FAIL rows); NO VERDICT for a crash or a cut.
