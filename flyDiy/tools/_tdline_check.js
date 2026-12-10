@@ -52,7 +52,7 @@ const specOf = (k, f) => {
   require(path.join(T, 'pilot_trace.js')).loadPanel();   // (the garage panel's globals: designBake needs CAGE2)
   const G = require(path.join(T, '_cage_design.js')), a = G.ARCHETYPES.find(q => q.key === f.slice(5));
   const s = G.designBake(a.sel, a.over);
-  return J.gameSpecFull({ v: s.v, birth: 1, spec: s }).spec;   // (joined, as the game births the card: the bare bake is an aeroplane no player has)
+  return J.gameSpecFull({ v: s.v, birth: 1, spec: s }).spec;   // (the card's bake, joined. NOT the Beaver a player makes: the new-aeroplane tile goes through generate() and its stance fit - Planes, 10 Dec)
 };
 const defOf = (k, f) => { if (!defs[k]) { const d = C.buildGen(specOf(k, f)); defs[k] = Object.assign({}, d, { params: Object.assign({}, d.params, { damage: true }) }); } return defs[k]; };
 const strip = (id, way) => Object.assign({}, world().aerodromes.find(a => a.id === id), way == null ? {} : { takeoffHdg: way });
