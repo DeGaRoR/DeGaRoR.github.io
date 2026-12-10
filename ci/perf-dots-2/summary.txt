@@ -3,4 +3,4 @@ GATE MIRROWN: FAIL (3)
 FAIL 4160 x 1271: a lake right across the picture, 4 pixels high: whole after Infinity frames, then captured every frame (0 of 210)
 FAIL 1920 x 1080, the grid 1 in 46 x 46: HOME's dots, 100 s: 61 captures past the first 40 frames (without the switch 2960)
 FAIL 1920 x 1080: a lake right across the picture, 4 pixels high: whole after Infinity frames, then captured every frame (0 of 210)
-WATER not re-run: it had already run in perf-dots-1 (on 9e4d43ab0).
+WATER also run on c96032663 -> water.txt (exit 1): GATE WATER: FAIL (1) 

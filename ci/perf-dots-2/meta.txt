@@ -10,3 +10,4 @@ mirrown exit 1 10:49:17
 exit: 1
 end: 2026-12-10T10:49:28Z
 out: claude/ci-results-perf-dots-2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+water (node flyDiy/tools/_water_check.js on c96032663, run after mirrown at Perf Lead's 'on this commit') exit 1 10:50:11
