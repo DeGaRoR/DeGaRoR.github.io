@@ -1,13 +1,12 @@
-# WORKER-2 status, 2026-12-10 15:33Z
+# WORKER-2 status, 2026-12-10 17:16Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **plaintufts4**, started 11:02Z: BUILT PASS; COMMITHYGIENE PASS; COVER PASS; COVERBOOT PASS; COVERIDLE PASS; FADES PASS; GFX PASS; GREENGRASS PASS; LAWN PASS; SPLAT PASS; STAND PASS; SWAY PASS; WORLDRENDER PASS
 - **pilot-t11-b**, started 15:33Z
+- **plaintufts5**, started 17:16Z
 
 ## Waiting beside the queue (side worktrees)
-- **plaintufts4 part 4** (World · rocks & ground): the cub/cessna FRAMECOST counts, one at a time, after pilot-t11-b; no new queue job beside.
 - master-node-e2795-sk2of3: RETIRED (A0 REDS), replaced by master-node-99a9-sk2of3 (queued last, 10 batches, 161 gates; see its meta.txt)
 - CORRECTION ws181b-3: my 13:01Z report quoted the wrong compare file (an old evidence file). The real framecost.compare.txt: no draw/mesh/material count moved on cub or cessna; the FAIL rows are the same 20 on both sides; only memory moved (heapUsed -0.5 MiB, rss +-20 MiB)
 - perf-blocks-9 (Perf Lead, cover fix) DONE 14:55Z on cb137a265: ROUNDTRIP FAIL (3), DMGSCAR FAIL (2 of 111); these stand for a0-163 (left out there)
@@ -18,6 +17,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - fleet-page-1b, fleet-stand-2, fleet-save-2, fleet-cards-4, fleet-glass-roles: WITHDRAWN by Planes · fleet fixes, none had started.
 - CORRECTION fleet-page-1: it HAD started at 12:34Z (my 14:40Z note was wrong). It hung after 12:43Z ("offered:caravan press Generate: ok", no page_card.json); killed at 15:11Z and pushed as NO VERDICT
 - pilot-t11-b: now after a0-163-fc2 and a0-163-rt
+- plaintufts5 (World · rocks & ground, needed Fri 07:00Z): side job in wt-m133 (+wtfix for master 46388ff18): build -> claude/ci-results-plaintufts5-built, 15 gates --jobs=2 now beside Pilot's set, then the 4 censuses each ALONE after pilot-t11-b; push after every part. plaintufts4 part 4 (old ref) DROPPED, superseded
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -64,6 +64,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 | fleet-power-node | 11:44 | end | _scratch_page_power.js --node exit 0 (a scratch script, no GATE line); complete: 'done' seen |
 | bench-still-3 | 11:34 | end | _scratch_bench_still.js exit 0 2026-12-10T11:34:03Z (a scratch script, no GATE line); complete: JOB END benchstill seen; files written in ci/bench-still-3: 4 |
 | fleet-fin-today, fleet-fin-pre141, fleet-fin-with141, fleet-fin-dec2 | 11:26 | dropped |  |
+| plaintufts4 | 17:16 | stopped | BUILT PASS; COMMITHYGIENE PASS; COVER PASS; COVERBOOT PASS; COVERIDLE PASS; FADES PASS; GFX PASS; GREENGRASS PASS; LAWN PASS; SPLAT PASS; STAND PASS; SWAY PASS; WORLDRENDER PASS |
 | glloss5 | 10:56 | end | GLLOSS PASS; BUILT PASS; COMMITHYGIENE PASS; GFX PASS; FLIGHTREC PASS; CTXRESTORE PASS; BACKGUARD PASS; UPDATE PASS; UISMOKE PASS; STORAGE PASS; CARDS FAIL |
 | bench-still-2 | 11:26 | end | _scratch_bench_still.js exit 0 2026-12-10T11:26:15Z (a scratch script, no GATE line); complete: JOB END benchstill seen; files written in ci/bench-still-2: 7 |
 | fleet-cards-3 step 2 | 10:24 | dropped |  |
