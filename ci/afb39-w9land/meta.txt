@@ -1,0 +1,9 @@
+job: afb39-w9land
+ref: 9955590574b51490328a4281188588918c7c451f (run in afb39-r4's own worktree after r4, on its cooked + built files; nothing committed)
+sha: 9955590574b51490328a4281188588918c7c451f
+nproc: 4
+node: v22.23.5
+cmd: mkdir -p flights; FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js cub --world jolene --from w9 --to w9 --max 1200 --csv flights/cub_w9.csv
+start: 2026-12-10T12:35:33Z
+cub_w9 exit: 0 12:37:09
+out: claude/ci-results-afb39-w9land (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

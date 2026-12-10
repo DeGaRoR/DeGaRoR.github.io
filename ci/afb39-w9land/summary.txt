@@ -1,0 +1,15 @@
+== cub_w9  (exit 0)
+  cmd: cd flyDiy && mkdir -p flights; FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js cub --world jolene --from w9 --to w9 --max 1200 --csv flights/cub_w9.csv
+  ROLL@0 LIFTOFF@12 CLIMB@22 CROSSWIND@79.3 DOWNWIND@101.4 BASE@128.5 FINAL@151.8 FLARE@228.6 ROLLOUT@234 STOPPED@248.2
+  ! 22s vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear
+  completed at 248.2 s (95 s wall)
+
+== c172_w9  (exit not run)
+   (no log)
+
+== pc6_w9  (exit not run)
+   (no log)
+
+== c172r_w9  (exit not run)
+   (no log)
+
