@@ -22,11 +22,11 @@
     "farGain": 0.2
    },
    "inputs": {
-    "fixture": "4e4f9c966983be06",
-    "record": "11b7c624b8aeb447",
-    "places": "01b017bd33a7bbb3",
+    "fixture": "447488f6c6cb0e3a",
+    "record": "12bfbc5216f9d72c",
+    "places": "9b3006a4bfc24aac",
     "kitPack": "2e8c3968b3e6d9b8e62809e562f6adeb8da454db23fbf0da527b217980288011",
-    "kitTable": "6a8464fb13937a9e",
+    "kitTable": "cb87d05b78540f09",
     "cook": "a1c6aed7a7daa3b2",
     "means": "6623a4a696933e10",
     "lotKit": "078a44c2f83c968c"
@@ -886,17 +886,17 @@
      }
     ]
    },
-   "hash": "da3c67a705f24d74",
+   "hash": "b225568ff391331a",
    "counts": {
     "cells": 13,
-    "plots": 383,
-    "kitRows": 440,
-    "props": 3781,
-    "lots": 36120,
-    "uniques": 63,
+    "plots": 381,
+    "kitRows": 439,
+    "props": 3760,
+    "lots": 36032,
+    "uniques": 61,
     "objects": 42,
-    "farTris": 6458,
-    "farVerts": 12306
+    "farTris": 6424,
+    "farVerts": 12240
    },
    "cells": [
     {
@@ -904,9 +904,9 @@
       -9,
       -17
      ],
-     "src": "media/city/jolene/metlakatla/c_m9_m17.7dbdb0ff.bin",
-     "raw": 70424,
-     "gz": 34437,
+     "src": "media/city/jolene/metlakatla/c_m9_m17.deba4246.bin",
+     "raw": 70344,
+     "gz": 34373,
      "box": [
       -4264.06,
       5.25,
@@ -917,7 +917,7 @@
      ],
      "plots": 20,
      "kitRows": 23,
-     "props": 183,
+     "props": 179,
      "lots": 1685,
      "uniques": 1,
      "objects": 0,
@@ -956,9 +956,9 @@
       -8,
       -18
      ],
-     "src": "media/city/jolene/metlakatla/c_m8_m18.738e5bab.bin",
-     "raw": 59660,
-     "gz": 28331,
+     "src": "media/city/jolene/metlakatla/c_m8_m18.d5f8357b.bin",
+     "raw": 59700,
+     "gz": 28362,
      "box": [
       -4097.8,
       -5.98,
@@ -969,7 +969,7 @@
      ],
      "plots": 15,
      "kitRows": 16,
-     "props": 184,
+     "props": 186,
      "lots": 1292,
      "uniques": 13,
      "objects": 0,
@@ -982,9 +982,9 @@
       -8,
       -17
      ],
-     "src": "media/city/jolene/metlakatla/c_m8_m17.8c24f3ba.bin",
-     "raw": 412360,
-     "gz": 191353,
+     "src": "media/city/jolene/metlakatla/c_m8_m17.97b57e42.bin",
+     "raw": 412280,
+     "gz": 191291,
      "box": [
       -4099.05,
       -5,
@@ -995,7 +995,7 @@
      ],
      "plots": 101,
      "kitRows": 128,
-     "props": 916,
+     "props": 912,
      "lots": 10157,
      "uniques": 7,
      "objects": 0,
@@ -1008,9 +1008,9 @@
       -7,
       -18
      ],
-     "src": "media/city/jolene/metlakatla/c_m7_m18.be95f9e7.bin",
-     "raw": 283672,
-     "gz": 134401,
+     "src": "media/city/jolene/metlakatla/c_m7_m18.ea1d6f0c.bin",
+     "raw": 283492,
+     "gz": 134260,
      "box": [
       -3599.28,
       -5.54,
@@ -1021,7 +1021,7 @@
      ],
      "plots": 78,
      "kitRows": 80,
-     "props": 804,
+     "props": 795,
      "lots": 6826,
      "uniques": 16,
      "objects": 0,
@@ -1034,9 +1034,9 @@
       -7,
       -17
      ],
-     "src": "media/city/jolene/metlakatla/c_m7_m17.5859093c.bin",
-     "raw": 327788,
-     "gz": 152785,
+     "src": "media/city/jolene/metlakatla/c_m7_m17.d28bdd92.bin",
+     "raw": 327608,
+     "gz": 152647,
      "box": [
       -3587.09,
       9.05,
@@ -1047,7 +1047,7 @@
      ],
      "plots": 81,
      "kitRows": 93,
-     "props": 803,
+     "props": 794,
      "lots": 8101,
      "uniques": 9,
      "objects": 3,
@@ -1060,25 +1060,25 @@
       -7,
       -16
      ],
-     "src": "media/city/jolene/metlakatla/c_m7_m16.ed0dcc5c.bin",
-     "raw": 31996,
-     "gz": 16537,
+     "src": "media/city/jolene/metlakatla/c_m7_m16.161bc18d.bin",
+     "raw": 30804,
+     "gz": 15806,
      "box": [
-      -3295.09,
+      -3281.53,
       29.8,
       -8029.45,
       -3077.86,
-      53.95,
-      -7820.2
+      48.71,
+      -7921.79
      ],
      "plots": 9,
      "kitRows": 11,
-     "props": 101,
-     "lots": 704,
-     "uniques": 2,
+     "props": 93,
+     "lots": 684,
+     "uniques": 1,
      "objects": 3,
-     "farTris": 170,
-     "farVerts": 324,
+     "farTris": 160,
+     "farVerts": 304,
      "draws": 1
     },
     {
@@ -1086,9 +1086,9 @@
       -6,
       -18
      ],
-     "src": "media/city/jolene/metlakatla/c_m6_m18.6b19fcd4.bin",
+     "src": "media/city/jolene/metlakatla/c_m6_m18.7b7dd885.bin",
      "raw": 56652,
-     "gz": 26697,
+     "gz": 26706,
      "box": [
       -3067.59,
       -5.19,
@@ -1112,25 +1112,25 @@
       -6,
       -17
      ],
-     "src": "media/city/jolene/metlakatla/c_m6_m17.c15b45cc.bin",
-     "raw": 209892,
-     "gz": 98696,
+     "src": "media/city/jolene/metlakatla/c_m6_m17.fd50f79e.bin",
+     "raw": 206476,
+     "gz": 97084,
      "box": [
-      -3078.54,
+      -3075.14,
       10.09,
-      -8699.63,
-      -2599.31,
-      27.49,
+      -8705.21,
+      -2649.46,
+      27.33,
       -8241.35
      ],
-     "plots": 57,
-     "kitRows": 63,
-     "props": 555,
-     "lots": 5124,
+     "plots": 55,
+     "kitRows": 62,
+     "props": 560,
+     "lots": 5036,
      "uniques": 3,
      "objects": 13,
-     "farTris": 864,
-     "farVerts": 1634,
+     "farTris": 850,
+     "farVerts": 1608,
      "draws": 1
     },
     {
@@ -1138,9 +1138,9 @@
       -6,
       -16
      ],
-     "src": "media/city/jolene/metlakatla/c_m6_m16.bf722289.bin",
-     "raw": 32560,
-     "gz": 15822,
+     "src": "media/city/jolene/metlakatla/c_m6_m16.054c4387.bin",
+     "raw": 33716,
+     "gz": 16568,
      "box": [
       -3063.17,
       30.32,
@@ -1151,12 +1151,12 @@
      ],
      "plots": 8,
      "kitRows": 10,
-     "props": 92,
-     "lots": 762,
-     "uniques": 0,
+     "props": 98,
+     "lots": 782,
+     "uniques": 1,
      "objects": 8,
-     "farTris": 140,
-     "farVerts": 264,
+     "farTris": 150,
+     "farVerts": 284,
      "draws": 1
     },
     {
@@ -1164,15 +1164,15 @@
       -5,
       -17
      ],
-     "src": "media/city/jolene/metlakatla/c_m5_m17.bb6f0a7d.bin",
+     "src": "media/city/jolene/metlakatla/c_m5_m17.b1a657ba.bin",
      "raw": 1520,
-     "gz": 930,
+     "gz": 1005,
      "box": [
       -2383.93,
-      17.68,
+      17.39,
       -8517.98,
       -2371.88,
-      22.33,
+      22.76,
       -8505.98
      ],
      "plots": 0,
@@ -1190,13 +1190,13 @@
       -4,
       -17
      ],
-     "src": "media/city/jolene/metlakatla/c_m4_m17.6ee1f274.bin",
-     "raw": 4708,
-     "gz": 2473,
+     "src": "media/city/jolene/metlakatla/c_m4_m17.d2265679.bin",
+     "raw": 3892,
+     "gz": 2121,
      "box": [
       -1996.27,
       -5.2,
-      -8510.13,
+      -8454.51,
       -1534.99,
       22.1,
       -8395.56
@@ -1205,10 +1205,10 @@
      "kitRows": 0,
      "props": 8,
      "lots": 65,
-     "uniques": 4,
+     "uniques": 2,
      "objects": 5,
-     "farTris": 40,
-     "farVerts": 80,
+     "farTris": 20,
+     "farVerts": 40,
      "draws": 1
     },
     {
@@ -1216,16 +1216,16 @@
       -3,
       -17
      ],
-     "src": "media/city/jolene/metlakatla/c_m3_m17.48b421dc.bin",
-     "raw": 1212,
-     "gz": 745,
+     "src": "media/city/jolene/metlakatla/c_m3_m17.96d4b65b.bin",
+     "raw": 1216,
+     "gz": 748,
      "box": [
-      -1431.87,
-      -5.33,
-      -8399.28,
-      -1351.39,
-      1.92,
-      -8320.04
+      -1325.71,
+      -5.38,
+      -8399.78,
+      -1245.23,
+      1.95,
+      -8320.54
      ],
      "plots": 0,
      "kitRows": 0,
