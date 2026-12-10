@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-10 14:39Z
+# WORKER-2 status, 2026-12-10 14:40Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -22,16 +22,19 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - perf-blocks-9 (Perf Lead, cover fix; by 16:15Z): ROUNDTRIP + DMGSCAR (60 min) side by side in wt-gis on cb137a265; push after each
 - ORDER (A0 Integration, ~14:40Z; credits until Sat 18:00Z): run ONLY (1) Assist + Perf Lead landing jobs (2) Pilot's taxi-4 set on 276b2d919 (3) Garage, rocks & ground, Planes' Archaeopteryx tow fix for Friday. Everything else PAUSED (kept, not started).
 - PAUSED (runners kept in the scratchpad, restartable): bench-sweep, fleet-cards-4, fleet-glass-roles, fleet-page-1, fleet-page-1b, fleet-save-2, fleet-stand-2, float-listed, master-node-99a9-sk2of3, petrel-load-7, petrel-nominal, reds-21-derived, reds-bootlift, reds-certkeys-7dec, reds-d56-2, reds-jp-cap, reds-page-2, refusals
-- still allowed: garage-instant-sit-4, garage-open-order-red (Garage; queued, start when the queue's hold lifts after plaintufts4 part 4), plaintufts4 part 4 (rocks & ground), garage-cert-reload, perf-blocks-9
+- garage-instant-sit-4, garage-open-order-red: CANCELLED by Garage before they started (instant-sit-4 was held, nothing run)
+- pilot-t11-b (Pilot, taxi-4 set, final; needed Fri 08:00Z): side job in wt-b2, starts when perf-blocks-9 and garage-cert-reload end; 3 batches, push after each
+- plaintufts4 part 4 (rocks & ground): after pilot-t11-b
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | garage-open-order-red | ecbba5d08 |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| garage-open-order-red 14:40:23 |  | dropped |  |
+| garage-instant-sit-4 14:40:23 |  | dropped |  |
 | a0-163a | 14:22 | end | BUILT PASS; COMMITHYGIENE PASS; BUILD PASS; STOL PASS; _arch_check --only=none (FLYDIY_STALE_OK=1): EXIT 0 |
 | a0-ventral 13:53:03 |  | dropped |  |
 | reds-certkeys-fri | 14:28 | end | complete: CERTKEYS DONE seen ===== EXIT 0; KEYS lines: 3; MOVED lines: 0; lines with ERROR: 1; CERTKEYS DONE |
