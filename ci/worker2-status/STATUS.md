@@ -1,10 +1,10 @@
-# WORKER-2 status, 2026-12-10 14:57Z
+# WORKER-2 status, 2026-12-10 15:01Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **plaintufts4**, started 11:02Z: BUILT PASS; COMMITHYGIENE PASS; COVER PASS; COVERBOOT PASS; COVERIDLE PASS; FADES PASS; GFX PASS; GREENGRASS PASS; LAWN PASS; SPLAT PASS; STAND PASS; SWAY PASS; WORLDRENDER PASS
-- **a0-163**, started 14:43Z: BUILT PASS; COMMITHYGIENE PASS; BUILD PASS; FRAMECOST FAIL (3)  (EXIT 1); COVER PASS; COVERGROW PASS
+- **a0-163**, started 14:43Z: BUILT PASS; COMMITHYGIENE PASS; BUILD PASS; FRAMECOST FAIL (3)  (EXIT 1); COVER PASS; COVERGROW PASS; COVERBLOCKS PASS; FADES PASS; STAND PASS; GREENGRASS PASS; PROGRAMS PASS; WORLDRENDER PASS
 
 ## Waiting beside the queue (side worktrees)
 - **plaintufts4 part 4** (World · rocks & ground): the cub/cessna FRAMECOST counts, one at a time, after pilot-t11-b; no new queue job beside.
@@ -17,6 +17,8 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - pilot-t11-b (Pilot, taxi-4 set, final; needed Fri 08:00Z): side job in wt-b2, starts when perf-blocks-9, garage-cert-reload and a0-163 end; 3 batches, push after each
 - fleet-page-1, fleet-page-1b, fleet-stand-2, fleet-save-2, fleet-cards-4, fleet-glass-roles: WITHDRAWN by Planes · fleet fixes, none had started (fleet-page-1's 11:48Z START was only the runner line; it stayed held)
 - a0-163 (A0 Assist, tonight's landing, by 16:30Z): side job in wt-m5; built -> claude/ci-results-a0-163-built; 13 gates one at a time (ROUNDTRIP, DMGSCAR left out: running in perf-blocks-9); FRAMECOST vs a0-162-fc's mine; reds re-run on 848483c98 in wt-b2
+- a0-163-fc2 then a0-163-rt (A0 Assist, by 16:15Z / 16:30Z): each ALONE on 14d682511 in wt-m5, right after a0-163 (its STOL, 13/13, is running now); 848483c98 alone in wt-b2 only if a page is killed again. The first FRAMECOST's 'exit null' = the kernel OOM killer of the sandbox memory cgroup (limit 13.7 GiB, full), at ~14:49Z
+- pilot-t11-b: now after a0-163-fc2 and a0-163-rt
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
