@@ -900,3 +900,18 @@ wall            1800.1 s  (jobs 3)
 
 BATTERY: FAIL — never deliver red.
 ===== EXIT 1 2026-12-10T09:55:46Z
+===== PAVEMENT on 312bc25e0
+parent side at 312bc25e0
+[run_gates] 0/1 jobs done · running PAVEMENT 30 s
+=== PAVEMENT ===
+PASS the felt ruts follow the band: a 20 m bumpy strip (rut 10 cm) with rutBand 10 sits 6.6 cm lower 3.2-3.8 m out (the lanes spread there), 0.00 um apart 9 m out; no rutBand: the same field to the bit
+PASS the runway panel carries the two rows ("ruts drawn over (m)", "bare sides (m)") on a soft / grass strip
+GATE PAVEMENT: PASS
+
+──────── summary ────────
+PAVEMENT  PASS    39.8 s
+total             39.8 s
+wall              39.8 s  (jobs 3)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T09:56:30Z

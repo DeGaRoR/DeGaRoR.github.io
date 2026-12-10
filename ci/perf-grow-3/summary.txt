@@ -23,3 +23,7 @@ DMGSCAR
   312bc25e0: 
     312bc25e0   FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
     312bc25e0   FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+PAVEMENT
+  branch: GATE PAVEMENT: FAIL
+    branch FAIL and is no dearer a call (best of 5 interleaved: 50 ms against 44, within 10 %) - the tree fill runs it on every lattice point
+  312bc25e0: GATE PAVEMENT: PASS
