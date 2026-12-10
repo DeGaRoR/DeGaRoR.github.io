@@ -223,3 +223,5 @@ BATTERY: FAIL — never deliver red.
 ##### step 1 exit: 1
 ##### step 2/3: bash /tmp/claude-0/s/289104190658/scratchpad/pl_hold.sh; node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=$(($(nproc)-1)) --only=ROUNDTRIP,MISSIONFEAS
 ##### HELD 07:38:32: perf-row25-1 (Perf Lead, A0: nothing else running) runs here, between batch 1 and batch 2 of this job
+##### RESUMED 08:00:25 after perf-row25-1
+[run_gates] 0/2 jobs done · running ROUNDTRIP 30 s, MISSIONFEAS 30 s
