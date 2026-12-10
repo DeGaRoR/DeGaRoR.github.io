@@ -1,4 +1,4 @@
 ## step 1/2: bash /tmp/claude-0/s/289104190658/scratchpad/taxi_fly.sh /tmp/claude-0/s/289104190658/scratchpad/taxi_list1.txt; mkdir -p ci/afb39-taxi && python3 /tmp/claude-0/s/289104190658/scratchpad/taxi_sum.py /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-taxi/flights /tmp/claude-0/s/289104190658/scratchpad/taxi_list1.txt > ci/afb39-taxi/summary.txt; cat ci/afb39-taxi/summary.txt   [exit running]
-  jodel_w20_a exit 0
   cub_w20_b exit 0
   c172_w20_a exit 0
+  jodel_w20_b exit 0
