@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-10 13:45Z
+# WORKER-2 status, 2026-12-10 13:46Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -16,13 +16,14 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **glloss6** (World; ready due 15:30Z): in /workspace/wt-freight right after perf-blocks-4's alone runs (by 13:30Z at the latest): GLLOSS first, then the build, then 12 gates.
 - **pilot-t4rest** (Pilot): in /workspace/wt-b2 right after perf-blocks-4's last alone run (ROUNDTRIP on the parent, running now); built, no time limit; an early push when GH_HOME_p9 and GH_HOME_m end, then every 20 min.
 - master-node-e2795-sk2of3: RETIRED (A0 REDS), replaced by master-node-99a9-sk2of3 (queued last, 10 batches, 161 gates; see its meta.txt)
-- bench-sweep (Planes · seaplanes): side job in wt-m5, nice 19, waits for plaintufts4 part 4 to end, then runs (hours); push every 40 min to claude/ci-results-bench-sweep
+- bench-sweep (Planes · seaplanes): side job in wt-m5, nice 19, waits for plaintufts4 part 4 AND Pilot's taxi-4 set (A0 Integration's order), then runs (hours); push every 40 min to claude/ci-results-bench-sweep
 - a0-162 (A0 Assist, urgent 14:30Z): side job in wt-freight; built commit 848483c98 -> claude/ci-results-a0-162-built; 13 gates one at a time
 - a0-162-fc (A0 Assist, urgent): FRAMECOST on 848483c98 as ws181b-3's mine, compared with ws181b-3's master.json; right after a0-162
 - CORRECTION ws181b-3: my 13:01Z report quoted the wrong compare file (an old evidence file). The real framecost.compare.txt: no draw/mesh/material count moved on cub or cessna; the FAIL rows are the same 20 on both sides; only memory moved (heapUsed -0.5 MiB, rss +-20 MiB)
 - fleet-dry: first try (5d608b74a) ENDED BAD 13:32Z, pushed. Its retry DROPPED, replaced by fleet-dry-2 (5148143d0, was 82d4e2f80 before its start; 25-min page calls, 102_steer_live.jsonl) right after a0-162-fc; my limit 15:13Z (needed 15:15Z); push at 'RUN 102 steer', every 20 min, end
 - reds-certkeys-fri (A0 REDS, before Friday's landing): beside the queue in /workspace/ck (flyDiy-only sparse clone at 0bbf58d32), starts right after a0-162-fc; push every 10 min + end
 - reds-certkeys-7dec (A0 REDS): the same way, after reds-d56-2 is done (and after certkeys-fri)
+- ORDER until Fri 10:00 (A0 Integration): 1 Assist landings + Perf Lead ROUNDTRIP/DMGSCAR (cover fix) 2 reds-certkeys-fri 3 Pilot's taxi-4 set (~17:00Z, next after the running job) 4 the rest as queued; bench-sweep and the baseline after taxi-4
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
