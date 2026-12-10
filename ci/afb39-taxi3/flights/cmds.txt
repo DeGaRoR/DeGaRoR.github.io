@@ -11,3 +11,4 @@ cub_HOME_a|cd /workspace/wt-afb39-taxi3/flyDiy && FLYDIY_GROUND_RASTER=1 node to
 cub_HOME_b|cd /workspace/wt-afb39-taxi3/flyDiy && FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js cub --world jolene --from HOME --to HOME --stand --taxi-in --wind -3,-2.6 --max 1200 --csv flights/cub_HOME_b.csv
 cub_w11|cd /workspace/wt-afb39-taxi3/flyDiy && FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js cub --world jolene --from w11 --to w11 --max 1200 --csv flights/cub_w11.csv
 cub_w11_stand|cd /workspace/wt-afb39-taxi3/flyDiy && FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js cub --world jolene --from w11 --to w11 --stand --taxi-in --max 1200 --csv flights/cub_w11_stand.csv
+cub_w22_floats|cd /workspace/wt-afb39-taxi3/flyDiy && FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js cub --floats --world jolene --from w22 --to w22 --max 1200 --csv flights/cub_w22_floats.csv
