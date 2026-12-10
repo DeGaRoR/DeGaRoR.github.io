@@ -1,0 +1,49 @@
+  cub stand (a -> b, what moved)
+  cub taxi (a -> b, what moved)
+  cub boot (a -> b, what moved)
+  cub KTX2 (a -> b): {"packs":0,"fetched":0,"lent":0,"failed":0,"bytes":0,"ktx2Packs":3,"ktx2Layers":92,"ktx2Bytes":22977493,"ktx2Lent":0,"ktx2Shared":18,"ktx2Fallbacks":0,"ktx2Why":null} -> {"packs":0,"fetched":0,"lent":0,"failed":0,"bytes":0,"ktx2Packs":3,"ktx2Layers":92,"ktx2Bytes":22977493,"ktx2Lent":0,"ktx2Shared":18,"ktx2Fallbacks":0,"ktx2Why":null}; loader {"files":442,"bytes":73975092,"failed":0,"fallbacks":0,"target":36492,"off":null,"workers":4,"skipped":0}; worker messages 888
+  cub texture upload MiB by step (a -> b): total 1267.1 -> 1267.1
+  cub crew at the stand (a -> b): 1 character(s) (ch20), 1 materials (1 on the budget set), 2 textures (2 KTX2, 0 images, 0 pending): 2.7 MiB on the GPU (ch20 2.7)  ->  1 character(s) (ch20), 1 materials (1 on the budget set), 2 textures (2 KTX2, 0 images, 0 pending): 2.7 MiB on the GPU (ch20 2.7)
+  cub memory after rollout (MiB, a -> b): heapUsed 860.8 -> 860.4, arrayBuffers 2790.1 -> 2790.1, external 2857.2 -> 2857.2, rss 4231.2 -> 4231.8
+  cub memory after end (MiB, a -> b): heapUsed 867.6 -> 867.2, arrayBuffers 2830.8 -> 2830.8, external 2897.9 -> 2897.9, rss 4284.6 -> 4286.5
+  cub the aeroplane at stand (a -> b)
+    craft.stand/draws.main                              258        258  
+    craft.stand/draws.other                               0          0  
+    craft.stand/draws.shadow                            248        248  
+    craft.stand/materials                               153        153  
+    craft.stand/meshes                                  284        284  
+    craft.stand/programs                                 17         17  
+    craft.stand/skinnedDraws                              1          1  
+  cub the aeroplane at taxi (a -> b)
+    craft.taxi/draws.main                               258        258  
+    craft.taxi/draws.other                                0          0  
+    craft.taxi/draws.shadow                               0          0  
+    craft.taxi/materials                                153        153  
+    craft.taxi/meshes                                   284        284  
+    craft.taxi/programs                                  17         17  
+    craft.taxi/skinnedDraws                               1          1  
+  cessna stand (a -> b, what moved)
+  cessna taxi (a -> b, what moved)
+  cessna boot (a -> b, what moved)
+  cessna KTX2 (a -> b): {"packs":0,"fetched":0,"lent":0,"failed":0,"bytes":0,"ktx2Packs":3,"ktx2Layers":92,"ktx2Bytes":22977493,"ktx2Lent":0,"ktx2Shared":18,"ktx2Fallbacks":0,"ktx2Why":null} -> {"packs":0,"fetched":0,"lent":0,"failed":0,"bytes":0,"ktx2Packs":3,"ktx2Layers":92,"ktx2Bytes":22977493,"ktx2Lent":0,"ktx2Shared":18,"ktx2Fallbacks":0,"ktx2Why":null}; loader {"files":446,"bytes":77457167,"failed":0,"fallbacks":0,"target":36492,"off":null,"workers":4,"skipped":0}; worker messages 896
+  cessna texture upload MiB by step (a -> b): total 1272.9 -> 1272.9
+  cessna crew at the stand (a -> b): 2 character(s) (ch20, ch22), 3 materials (3 on the budget set), 6 textures (6 KTX2, 0 images, 0 pending): 8.0 MiB on the GPU (ch20 2.7, ch22 5.3)  ->  2 character(s) (ch20, ch22), 3 materials (3 on the budget set), 6 textures (6 KTX2, 0 images, 0 pending): 8.0 MiB on the GPU (ch20 2.7, ch22 5.3)
+  cessna memory after rollout (MiB, a -> b): heapUsed 922.9 -> 923.6, arrayBuffers 2799.6 -> 2799.6, external 2866.7 -> 2866.7, rss 4266.1 -> 4310.5
+  cessna memory after end (MiB, a -> b): heapUsed 929.5 -> 930.2, arrayBuffers 2840.7 -> 2840.7, external 2907.7 -> 2907.7, rss 4317.2 -> 4358.2
+  cessna the aeroplane at stand (a -> b)
+    craft.stand/draws.main                              281        281  
+    craft.stand/draws.other                               0          0  
+    craft.stand/draws.shadow                              0          0  
+    craft.stand/materials                               158        158  
+    craft.stand/meshes                                  312        312  
+    craft.stand/programs                                 18         18  
+    craft.stand/skinnedDraws                              7          7  
+  cessna the aeroplane at taxi (a -> b)
+    craft.taxi/draws.main                               281        281  
+    craft.taxi/draws.other                                0          0  
+    craft.taxi/draws.shadow                               0          0  
+    craft.taxi/materials                                158        158  
+    craft.taxi/meshes                                   312        312  
+    craft.taxi/programs                                  18         18  
+    craft.taxi/skinnedDraws                               7          7  
+===== EXIT 0 2026-12-10T13:45:10Z

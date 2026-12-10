@@ -1,0 +1,8 @@
+job: a0-162-fc (A0 Assist; urgent, right after a0-162) - side worktree /workspace/wt-freight, the same machine as ws181b-3
+ref: 848483c98b768e7bb9a05489ab4470e2d185d9bb (hotfix 162 (built), tip of claude/ci-results-a0-162-built; parent 4126be22de3eeb69eb9afa5de8a33c61110f19ce); no new build
+run exactly as ws181b-3's mine: node flyDiy/tools/_framecost_check.js --json mine.json (from the repo root), after MemAvailable >= 7 GB
+master side NOT re-run: master.json and framecost.master.log are ws181b-3's (master 99a97bb1b, run 2026-12-10 12:50-13:01Z), copied here
+compare: node flyDiy/tools/_framecost_check.js --compare master.json mine.json (this commit's tool)
+start: 2026-12-10T13:34:53Z
+  start 2026-12-10T13:34:53Z: MemAvailable 12 GB, load 4.68 6.06 6.22
+end: 2026-12-10T13:45:10Z

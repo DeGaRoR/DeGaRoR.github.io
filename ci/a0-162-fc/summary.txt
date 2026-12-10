@@ -1,0 +1,16 @@
+FRAMECOST mine (848483c98): GATE FRAMECOST: FAIL (20)  ===== EXIT 1 2026-12-10T13:45:10Z
+FRAMECOST master (99a97bb1b, ws181b-3's run): GATE FRAMECOST: FAIL (20)
+FAIL rows: mine 20, master 20
+--- FAIL rows diff (< master only, > mine only; numbers kept):
+--- FAIL rows diff with numbers masked (< master only, > mine only):
+  (none: the same FAIL rows on both sides)
+--- every count that differs (framecost.compare.txt: table rows whose a and b differ, and every 'a -> b' line whose two sides differ):
+  cub memory after rollout (MiB, a -> b):heapUsed 860.8 -> 860.4
+  cub memory after rollout (MiB, a -> b): rss 4231.2 -> 4231.8
+  cub memory after end (MiB, a -> b):heapUsed 867.6 -> 867.2
+  cub memory after end (MiB, a -> b): rss 4284.6 -> 4286.5
+  cessna memory after rollout (MiB, a -> b):heapUsed 922.9 -> 923.6
+  cessna memory after rollout (MiB, a -> b): rss 4266.1 -> 4310.5
+  cessna memory after end (MiB, a -> b):heapUsed 929.5 -> 930.2
+  cessna memory after end (MiB, a -> b): rss 4317.2 -> 4358.2
+--- full compare: framecost.compare.txt (49 lines)
