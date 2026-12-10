@@ -29,6 +29,14 @@ GATE ARCHETYPES: FAIL (1)
 GATE ARCHETYPES: FAIL (3)
   FAIL   LS4-alike: the circuit completes — in-the-water
 GATE ARCHETYPES: FAIL (1)
+=== CMD 2026-12-10T13:25:44Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=WINGFLEX,BETA,DESIGN,NEWPLANE,NEWPLANE-BUILDS,PLANELISTS ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-b2
+GATE PLANELISTS: PASS
+  FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (50 list:50 (build 2026-12-07), 106 list:106 (build 2026-12-07), 107 list:107 (build 2026-12-07), 111 list:111 (build 2026-12-07))
+GATE BETA: FAIL
+GATE DESIGN: PASS
+GATE NEWPLANE: PASS
+GATE NEWPLANE-BUILDS: PASS
+GATE WINGFLEX: PASS
 
 # parsed table (ID STATUS | first failing line)
 GLIDE PASS
@@ -43,6 +51,14 @@ LIGHTWING PASS
 RODROW PASS
 WATERTANK PASS
 ARCHETYPES FAIL (3/4 shards: FAIL (1) FAIL (3) FAIL (1)) | FAIL   Chinook-alike: the circuit completes — rejected-takeoff
+PLANELISTS PASS
+BETA FAIL | FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (50 list:50 (build 2026-12-07), 106 list:106 (build 2026-12-07), 107 list:107 (build 2026-12-07), 111 list:111 (build 2026-12-07))
+DESIGN PASS
+NEWPLANE PASS
+NEWPLANE-BUILDS PASS
+WINGFLEX PASS
 BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-10T12:21:36Z
+BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-10T13:25:44Z
 BATTERY: FAIL — never deliver red.

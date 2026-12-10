@@ -584,3 +584,97 @@ total           2940.9 s
 wall            3846.0 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-10T13:25:44Z
+=== CMD 2026-12-10T13:25:44Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=WINGFLEX,BETA,DESIGN,NEWPLANE,NEWPLANE-BUILDS,PLANELISTS ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-b2
+[run_gates] 0/6 jobs done · running BETA 30 s, WINGFLEX 30 s
+[run_gates] 0/6 jobs done · running BETA 60 s, WINGFLEX 60 s
+[run_gates] 0/6 jobs done · running BETA 90 s, WINGFLEX 90 s
+[run_gates] 0/6 jobs done · running BETA 120 s, WINGFLEX 120 s
+[run_gates] 0/6 jobs done · running BETA 150 s, WINGFLEX 150 s
+[run_gates] 0/6 jobs done · running BETA 180 s, WINGFLEX 180 s
+[run_gates] 0/6 jobs done · running BETA 210 s, WINGFLEX 210 s
+[run_gates] 0/6 jobs done · running BETA 240 s, WINGFLEX 240 s
+[run_gates] 0/6 jobs done · running BETA 270 s, WINGFLEX 270 s
+[run_gates] 0/6 jobs done · running BETA 300 s, WINGFLEX 300 s
+[run_gates] 0/6 jobs done · running BETA 330 s, WINGFLEX 330 s
+[run_gates] 0/6 jobs done · running BETA 360 s, WINGFLEX 360 s
+[run_gates] 0/6 jobs done · running BETA 390 s, WINGFLEX 390 s
+[run_gates] 2/6 jobs done · running WINGFLEX 420 s, NEWPLANE 8 s
+[run_gates] 2/6 jobs done · running WINGFLEX 450 s, NEWPLANE 38 s
+[run_gates] 3/6 jobs done · running WINGFLEX 480 s, NEWPLANE-BUILDS 21 s
+[run_gates] 3/6 jobs done · running WINGFLEX 510 s, NEWPLANE-BUILDS 51 s
+[run_gates] 3/6 jobs done · running WINGFLEX 540 s, NEWPLANE-BUILDS 81 s
+[run_gates] 3/6 jobs done · running WINGFLEX 570 s, NEWPLANE-BUILDS 111 s
+[run_gates] 4/6 jobs done · running WINGFLEX 600 s, PLANELISTS 8 s
+=== PLANELISTS ===
+  selftest files: a test copy nobody reads: red (ok)
+  selftest the floats draft shown to a player before its file lands: red (ok)
+GATE PLANELISTS: PASS
+=== BETA ===
+BETA the beta rows' pictures on disk
+  ok   BETA: every beta row has a baked thumbnail and hero on disk (media/thumbs, media/heroes, its key)  (36 rows)
+  FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (50 list:50 (build 2026-12-07), 106 list:106 (build 2026-12-07), 107 list:107 (build 2026-12-07), 111 list:111 (build 2026-12-07))
+BETA the beta boot (?beta=1)
+  ok   BETA: the garage booted in beta and the probe ran
+  ok   BETA: the page is the beta (?beta=1 / flydiy.beta)
+  ok   BETA: the mode menu holds only Sandbox and Settings (story, career, garage-only, mission editor hidden)  (["sandbox","settings"])
+  ok   BETA: the plane list (Fleet, New Plane's real planes) is exactly official_planes.json's rows, in its order  (list [1,2,8,9,10,12,25,41,47,50,53,54,61,85,97,6,13,17,18,21,22,23,27,26,57,58,102,103,104,105,106,107,108,109,110,111] / file [1,2,8,9,10,12,25,41,47,50,53,54,61,85,97,6,13,17,18,21,22,23,27,26,57,58,102,103,104,105,106,107,108,109,110,111])
+  ok   BETA: the Fleet displays the authored order  (list:1,list:2,list:8,list:9,list:10,list:12,list:25,list:41,list:47,list:50,list:53,list:54,list:61,list:85,list:97,list:6,list:13,list:17,list:18,list:21,list:22,list:23,list:27,list:26,list:57,list:58,list:102,list:103,list:104,list:105,list:106,list:107,list:108,list:109,list:110,list:111)
+  ok   BETA: Risen is displayed as work in progress
+  ok   BETA: the candidates picker is empty (no planes in progress)  (candidates 0)
+  ok   BETA: New Plane's official pool is empty and New Plane can ask the flag (its pools and authored recreations hidden)  (pool 0, isBeta true)
+  ok   BETA: a fresh profile stands the plane list's row 1 itself (its own file, through the list's door)  (opened {"n":1,"file":"builds/cub_2026-09-20_corrected.json"} / row 1 "builds/cub_2026-09-20_corrected.json")
+  ok   BETA: every beta row's thumbnail and hero resolve through PLANE_THUMB on the live paths (the lists' own keys)  (36 rows)
+  ok   BETA: the plaque's Retake picture shoots the stand as the row's picture, read first by the lists (thumb and hero)  ({"key":"design:cub","data":true,"hero":true,"changed":true,"bytes":5311,"note":"picture taken - the lists show it now"})
+BETA the normal page (no flag)
+  ok   BETA: the normal garage booted and the probe ran
+  ok   BETA: the normal page is not the beta
+  ok   BETA: the normal mode menu keeps its other rows  (["career","careerSkip","sandbox","garage","missions","settings"])
+  ok   the full list includes reproductions, originals and WIP  (["reproduction","original","story","wip"])
+  ok   the full list starts with the same official roster and categorizes extra rows as WIP
+  ok   BETA: the normal page offers the candidates and the official pool  (candidates 19, pool 3)
+  ok   BETA (normal): a fresh profile stands the plane list's row 1 itself (its own file, through the list's door)  (opened {"n":1,"file":"builds/cub_2026-09-20_corrected.json"} / row 1 "builds/cub_2026-09-20_corrected.json")
+BETA leaving it (?beta=0, the flag remembered)
+  ok   BETA: the ?beta=0 garage booted and the probe ran
+  ok   BETA: ?beta=0 is the normal game and clears the remembered flag  (beta false, flydiy.beta null)
+  ok   BETA: ...with the player lists and the candidates  (["reproduction","original","story","wip"], candidates 19)
+GATE BETA: FAIL
+(exit code 1)
+=== DESIGN ===
+RETRACT-LAB: node true, a page true, ?retract=lab true, dev true
+  61 rows, 291 options (0 declared with reasons), 34 archetypes (32 live)
+GATE DESIGN: PASS
+=== NEWPLANE ===
+  ok     random 20797#4: composed and built (sail nose inline high trike, empty 211 kg)
+  67 ok, 0 failed, 47.6 s
+GATE NEWPLANE: PASS
+=== NEWPLANE-BUILDS ===
+  ok     random 20797#4: composed and built (sail nose inline high trike, empty 211 kg)
+  11 ok, 0 failed, 132.5 s
+GATE NEWPLANE-BUILDS: PASS
+[run_gates] 5/6 jobs done · running WINGFLEX 630 s
+[run_gates] 5/6 jobs done · running WINGFLEX 661 s
+[run_gates] 5/6 jobs done · running WINGFLEX 691 s
+[run_gates] 5/6 jobs done · running WINGFLEX 721 s
+[run_gates] 5/6 jobs done · running WINGFLEX 751 s
+[run_gates] 5/6 jobs done · running WINGFLEX 781 s
+[run_gates] 5/6 jobs done · running WINGFLEX 811 s
+[run_gates] 5/6 jobs done · running WINGFLEX 841 s
+[run_gates] 5/6 jobs done · running WINGFLEX 871 s
+[run_gates] 5/6 jobs done · running WINGFLEX 901 s
+=== WINGFLEX ===
+  T-RUEX, carry-through out      braced     semi 5.50 m | park-jig -5.75 % | 1 g-park 93.4 cm = 16.99 % (band <= 1) | linearity 1.20
+  ok   SELFTEST: the planted defect is red on its band, its linearity and the lint
+GATE WINGFLEX: PASS
+
+──────── summary ────────
+PLANELISTS PASS     8.5 s
+BETA      FAIL   396.0 s
+DESIGN    PASS    16.0 s
+NEWPLANE  PASS    47.7 s
+NEWPLANE-BUILDS PASS   132.6 s
+WINGFLEX  PASS   903.3 s
+total           1504.1 s
+wall             903.3 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
