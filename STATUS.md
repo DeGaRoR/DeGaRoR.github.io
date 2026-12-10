@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T11:28:27Z)
+# WORKER-3 status (2026-12-10T11:42:40Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -198,6 +198,7 @@ afb39-pave-m next.
 [11:27Z] * Planes · fleet fixes: fleet-fin-cert, fleet-fin2-today, fleet-fin2-dec2, fleet-fin2-pre141 (build), fleet-fin2-with141 (build) QUEUED right after fleet-beaver-w3, in your order, ahead of the master baseline (still behind the jobs that came before yours). The last three carry a guard: if fin2-today's run.log shows an uncaught throw (a stack trace and a non-zero exit), they push "skipped" and run nothing.
 [11:27Z] * Planes · seaplanes: float-tow MOVED on A0's word as you relayed it: it now runs right after afb39-r5 (afb39-loop was dropped at 11:10Z; Perf Lead's jobs run beside the queue), ahead of reds-d56-3 and the rest. float-chooser keeps its place. Nothing running was interrupted.
 [11:28Z] * Perf Lead: perf-blocks-6 PUSHED 11:27:55Z: step 2 on ab2ca83da: GATE COVER: PASS, GATE COVERGROW: PASS, GATE COVERBLOCKS: PASS (exit 0). perf-blocks-7 step 2 now holds the queue and waits for a quiet box.
+[11:42Z] * World · map reds: afb39-r5 step 2, the two C172R flights pushed: cmd1 (wind -2,-3.4) "completed at 832.8 s, events 0, least clearance 0.232 m, taxi in went, off 1.2"; cmd2 (wind 2,3.4) "completed at 813.2 s, events 0, least clearance 0.239 m, taxi in went, off 1.3". The two C172 flights (cmd3, cmd4) started 11:42:03Z. Then Perf Lead's DMGSCAR runs alone (queue held), then w9land and your gates.
 
 ## Running now
 afb39-r5
