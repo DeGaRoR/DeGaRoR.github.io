@@ -1,0 +1,21 @@
+Jodel-alike (rule tail) w9 {"wind":{"base":[-3,0,-1.4],"gust":0,"refH":10}} · normal
+  ROLL@0 LIFTOFF@14 CLIMB@29.9 CROSSWIND@93.3 DOWNWIND@129 BASE@146.4 FINAL@180.6 FLARE@253.6 ROLLOUT@260.7 STOPPED@270.9
+  take-off: run 150 m, lift-off 18.3 m/s (3 lift-offs, rotation 4.1 deg/s) · crosswind turn at 183 m
+  circuit tracking: cross-track rms 57.4 m on the straights · bounces 1
+  CROSSWIND overshoot  118 m  settle 8 s  roll reversals 0.6/min
+  DOWNWIND  overshoot   12 m  settle 8 s  roll reversals 1.1/min
+  BASE      overshoot    7 m  settle 8 s  roll reversals 0.3/min
+  final: captured at 185.6 s · above-slope rms 0.8 m · V-VAppr rms 0.3 (mean -0.1) · thr 0.33..0.54
+  arrival 1: downwind 27.3 m/s (1.31 Vref) · base turn 28.3 m/s, 91 m lost on the base · final - m / 73 s, rolled out - m above · line |err| p50 0 p95 3 (below 150 m: 0 / 3, signed p50 0) · flap at 11.7 s · -> FLARE
+  flare: from 7.41 m at -1.78 m/s, 7.1 s
+  departure: normal · Vx 22.2 m/s · run needed 183 m of 1565.8
+  circuit: left-hand at 305 m, join straight
+  approach: normal · Vref 20.8 m/s · aim 324 m in · flap 0.8 · run needed 135 m of 1565.8
+  landing: sink 2.38 m/s · 14.4 m/s = 0.9 Vs · 22 m past the aim · -0.4 m off · run 53 m · three-point
+  control reversals /min (da dr de): takeoff 10 20 54 · climb 0 0 0 · legs 8.4 75.7 0 · downwind 6 14 4 · base 3.5 5.3 1.8 · final 1.6 3.3 1.6 · landing 16 6 4
+  rollout: max heading 8.2 deg, 0 reversals, rudder 0.4 · 0 m off at the stop
+  stabilised approach: gate 91 m, 1 final judged, 0 go-arounds · worst / limit vLo 0.15 vHi 0 dev 0.08 sink 0.64 xt 0.13
+  ! 29.9s vx-climb: ground ahead above the aeroplane — climbing at Vx 24.6 m/s until clear
+  completed at 270.9 s (229 s wall)
+{"key":"jodel","name":"Jodel-alike","from":"w9","to":"w9","style":"normal","profile":"expert","seed":null,"floats":false,"tail":"rule","slope":0,"surface":null,"weather":{"wind":{"base":[-3,0,-1.4],"gust":0,"refH":10}},"day":"2026-06-21 10:00:00 AKDT","outcome":"completed","phase":"STOPPED","t":270.9,"phases":["ROLL@0","LIFTOFF@14","CLIMB@29.9","CROSSWIND@93.3","DOWNWIND@129","BASE@146.4","FINAL@180.6","FLARE@253.6","ROLLOUT@260.7","STOPPED@270.9"],"goArounds":0,"verdicts":["29.9s vx-climb: ground ahead above the aeroplane — climbing at Vx 24.6 m/s until clear"],"slopeRoll":null,"takeoff":{"run":150,"Vlo":18.3,"lifts":3,"qMax":4.1},"climb":{"hTurn":183,"vsMean":2.58},"legs":[{"name":"CROSSWIND","overshoot":118,"settleT":8,"rollRev":0.6},{"name":"DOWNWIND","overshoot":12,"settleT":8,"rollRev":1.1},{"name":"BASE","overshoot":7,"settleT":8,"rollRev":0.3}],"final":{"captureT":185.6,"aboveRms":0.8,"vRms":0.3,"vErrMean":-0.1,"thrMin":0.33,"thrMax":0.54},"flare":{"entryAgl":7.41,"entryVs":-1.78,"t0":253.6,"dur":7.1},"arrivals":[{"dw":true,"dwV":27.3,"dwVoverVref":1.31,"Vbase":28.3,"baseLost":91,"rollOut":null,"finalLen":null,"finalT":73,"lineP50":0,"lineP95":3,"lowP50":0,"lowP95":3,"signedP50":0,"flapT":11.7,"end":"FLARE"}],"track":{"xtRms":57.4,"n":2518},"bounces":1,"pitchMax":14,"taxiIn":null,"stab":{"gateH":91,"finals":1,"ga":0,"committed":null,"worst":{"vLo":0.15,"vHi":0,"dev":0.08,"sink":0.64,"xt":0.13}},"landing":{"sink":2.38,"V":14.4,"VoverVs":0.9,"pastAim":22,"off":-0.4,"run":53,"three":true,"drift":-0.74},"activity":{"takeoff":{"s":30,"da":10,"dr":20,"de":54},"climb":{"s":63,"da":0,"dr":0,"de":0},"legs":{"s":36,"da":8.4,"dr":75.7,"de":0},"downwind":{"s":17,"da":6,"dr":14,"de":4},"base":{"s":34,"da":3.5,"dr":5.3,"de":1.8},"final":{"s":73,"da":1.6,"dr":3.3,"de":1.6},"landing":{"s":17,"da":16,"dr":6,"de":4}},"rollout":{"maxE":8.2,"zeroX":0,"maxDr":0.4,"xtEnd":0},"Vs":18.5,"VsLanding":16,"VAppr":20.8,"appr":{"technique":"normal","Vref":20.8,"Vbase":20.8,"gust":0,"aimIn":324,"flap":0.8,"len":1565.8,"surface":6,"runNeed":135,"gs":0.1,"reqGs":0.072,"gsWhy":"type","obst":{"d":100,"h":7.2}},"dep":{"technique":"normal","Vx":22.2,"runNeed":183,"len":1565.8,"surface":6},"circuit":{"hand":"left","hC":305,"join":"straight","declared":null},"mass":442,"sheet":{"Vs":18.39,"Vs0":16.03,"Vref":20.84,"Vrot":18.3,"Vx":22.19,"Vy":25.5,"Vbg":27.05,"Vms":20.56,"Vcruise":36,"climbMax":2.78,"sinkMin":2.64,"LDbest":8.97,"TORun":183,"LDGrun":135.48,"mass":442.41},"tecs":true,"path":true,"wall":229,"csv":"../ci/afb39-r3/flights/jodel_w9_b.csv"}
+EXIT 0

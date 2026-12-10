@@ -1,0 +1,21 @@
+Cub-alike (rule tail) w9 {"wind":{"base":[-3,0,-1.4],"gust":0,"refH":10}} · normal
+  ROLL@0 LIFTOFF@12.8 CLIMB@24.5 CROSSWIND@82.7 DOWNWIND@112.3 BASE@119.6 FINAL@153.5 FLARE@245.7 ROLLOUT@251 STOPPED@262.6
+  take-off: run 129 m, lift-off 16.8 m/s (1 lift-off, rotation 2.6 deg/s) · crosswind turn at 183 m
+  circuit tracking: cross-track rms 35.7 m on the straights · bounces 0
+  CROSSWIND overshoot   56 m  settle 8 s  roll reversals 1/min
+  DOWNWIND  overshoot    0 m  settle   —  roll reversals 0/min
+  BASE      overshoot   92 m  settle 8 s  roll reversals 0.3/min
+  final: captured at 160.4 s · above-slope rms 0.7 m · V-VAppr rms 0.35 (mean 0.04) · thr 0.05..0.43
+  arrival 1: downwind 21.9 m/s (1.15 Vref) · base turn 24 m/s, 112 m lost on the base · final - m / 92.2 s, rolled out - m above · line |err| p50 0 p95 4 (below 150 m: 0 / 4, signed p50 0) · flap at 10.9 s · -> FLARE
+  flare: from 6.26 m at -1.46 m/s, 5.3 s
+  departure: normal · Vx 19.7 m/s · run needed 158 m of 1565.8
+  circuit: left-hand at 305 m, join straight
+  approach: normal · Vref 19 m/s · aim 324 m in · flap 0.6 · run needed 114 m of 1565.8
+  landing: sink 1.03 m/s · 15.8 m/s = 1.08 Vs · 5 m past the aim · 0 m off · run 68 m
+  control reversals /min (da dr de): takeoff 4 30 44 · climb 0 0 2.1 · legs 12 106 8 · downwind 2 4 2 · base 37.2 148.8 3.5 · final 4.6 2.6 3.9 · landing 2 14 8
+  rollout: max heading 3.6 deg, 0 reversals, rudder 0.37 · 0 m off at the stop
+  stabilised approach: gate 91 m, 1 final judged, 0 go-arounds · worst / limit vLo 0.03 vHi 0.02 dev 0.05 sink 0.57 xt 0.04
+  ! 24.5s vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear
+  completed at 262.6 s (121 s wall)
+{"key":"cub","name":"Cub-alike","from":"w9","to":"w9","style":"normal","profile":"expert","seed":null,"floats":false,"tail":"rule","slope":0,"surface":null,"weather":{"wind":{"base":[-3,0,-1.4],"gust":0,"refH":10}},"day":"2026-06-21 10:00:00 AKDT","outcome":"completed","phase":"STOPPED","t":262.6,"phases":["ROLL@0","LIFTOFF@12.8","CLIMB@24.5","CROSSWIND@82.7","DOWNWIND@112.3","BASE@119.6","FINAL@153.5","FLARE@245.7","ROLLOUT@251","STOPPED@262.6"],"goArounds":0,"verdicts":["24.5s vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear"],"slopeRoll":null,"takeoff":{"run":129,"Vlo":16.8,"lifts":1,"qMax":2.6},"climb":{"hTurn":183,"vsMean":2.85},"legs":[{"name":"CROSSWIND","overshoot":56,"settleT":8,"rollRev":1},{"name":"DOWNWIND","overshoot":0,"settleT":null,"rollRev":0},{"name":"BASE","overshoot":92,"settleT":8,"rollRev":0.3}],"final":{"captureT":160.4,"aboveRms":0.7,"vRms":0.35,"vErrMean":0.04,"thrMin":0.05,"thrMax":0.43},"flare":{"entryAgl":6.26,"entryVs":-1.46,"t0":245.66666666666666,"dur":5.3},"arrivals":[{"dw":true,"dwV":21.9,"dwVoverVref":1.15,"Vbase":24,"baseLost":112,"rollOut":null,"finalLen":null,"finalT":92.2,"lineP50":0,"lineP95":4,"lowP50":0,"lowP95":4,"signedP50":0,"flapT":10.9,"end":"FLARE"}],"track":{"xtRms":35.7,"n":2152},"bounces":0,"pitchMax":8.3,"taxiIn":null,"stab":{"gateH":91,"finals":1,"ga":0,"committed":null,"worst":{"vLo":0.03,"vHi":0.02,"dev":0.05,"sink":0.57,"xt":0.04}},"landing":{"sink":1.03,"V":15.8,"VoverVs":1.08,"pastAim":5,"off":0,"run":68,"three":false,"drift":-0.09},"activity":{"takeoff":{"s":25,"da":4,"dr":30,"de":44},"climb":{"s":58,"da":0,"dr":0,"de":2.1},"legs":{"s":30,"da":12,"dr":106,"de":8},"downwind":{"s":7,"da":2,"dr":4,"de":2},"base":{"s":34,"da":37.2,"dr":148.8,"de":3.5},"final":{"s":92,"da":4.6,"dr":2.6,"de":3.9},"landing":{"s":17,"da":2,"dr":14,"de":8}},"rollout":{"maxE":3.6,"zeroX":0,"maxDr":0.37,"xtEnd":0},"Vs":16.3,"VsLanding":14.6,"VAppr":19,"appr":{"technique":"normal","Vref":19,"Vbase":19,"gust":0,"aimIn":324,"flap":0.6,"len":1565.8,"surface":6,"runNeed":114,"gs":0.091,"reqGs":0.072,"gsWhy":"type","obst":{"d":100,"h":7.2}},"dep":{"technique":"normal","Vx":19.7,"runNeed":158,"len":1565.8,"surface":6},"circuit":{"hand":"left","hC":305,"join":"straight","declared":null},"mass":477,"sheet":{"Vs":16.01,"Vs0":14.59,"Vref":18.97,"Vrot":16.2,"Vx":19.66,"Vy":22.6,"Vbg":22.65,"Vms":17.22,"Vcruise":31.3,"climbMax":2.95,"sinkMin":2.11,"LDbest":9.4,"TORun":158,"LDGrun":113.72,"mass":477.8},"tecs":true,"path":true,"wall":121,"csv":"../ci/afb39-r3/flights/cub_w9_b.csv"}
+EXIT 0

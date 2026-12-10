@@ -1,0 +1,20 @@
+C172-alike (rule tail) w9 {"wind":{"base":[3,0,1.4],"gust":0,"refH":10}} · normal
+  ROLL@0 LIFTOFF@16.2 CLIMB@28 CROSSWIND@71.8 DOWNWIND@121.8 BASE@202.9 FINAL@260.1 FLARE@323 ROLLOUT@329 STOPPED@348.2
+  take-off: run 205 m, lift-off 27.4 m/s (1 lift-off, rotation 8.8 deg/s) · crosswind turn at 183 m
+  circuit tracking: cross-track rms 3.2 m on the straights · bounces 0
+  CROSSWIND overshoot    3 m  settle 18.2 s  roll reversals 0.8/min
+  DOWNWIND  overshoot    1 m  settle 12.3 s  roll reversals 0.1/min
+  BASE      overshoot   22 m  settle 12.2 s  roll reversals 0.7/min
+  final: captured at 274.8 s · above-slope rms 1.3 m · V-VAppr rms 0.45 (mean -0.2) · thr 0.35..0.51
+  arrival 1: downwind 34.7 m/s (1.29 Vref) · base turn 34.9 m/s, 136.5 m lost on the base · final - m / 62.9 s, rolled out - m above · line |err| p50 1 p95 6 (below 150 m: 1 / 6, signed p50 -1) · flap at 13.6 s · -> FLARE
+  flare: from 8.26 m at -2.03 m/s, 6.1 s
+  departure: normal · Vx 30.1 m/s · run needed 309 m of 1565.8
+  circuit: right-hand at 305 m, join straight
+  approach: normal · Vref 26.9 m/s · aim 324 m in · flap 1 · run needed 219 m of 1565.8
+  landing: sink 1.24 m/s · 22.1 m/s = 1.07 Vs · 22 m past the aim · 0.3 m off · run 169 m
+  control reversals /min (da dr de): takeoff 14 8 16 · climb 0 0 0 · legs 2.4 4.8 0 · downwind 0.7 1.5 0.7 · base 4.2 3.1 2.1 · final 1 3.8 4.8 · landing 0 0 14
+  rollout: max heading 2 deg, 0 reversals, rudder 0.05 · 0 m off at the stop
+  stabilised approach: gate 91 m, 1 final judged, 0 go-arounds · worst / limit vLo 0.42 vHi 0.01 dev 0.24 sink 0.86 xt 0.16
+  completed at 348.2 s (303 s wall)
+{"key":"c172","name":"C172-alike","from":"w9","to":"w9","style":"normal","profile":"expert","seed":null,"floats":false,"tail":"rule","slope":0,"surface":null,"weather":{"wind":{"base":[3,0,1.4],"gust":0,"refH":10}},"day":"2026-06-21 10:00:00 AKDT","outcome":"completed","phase":"STOPPED","t":348.2,"phases":["ROLL@0","LIFTOFF@16.2","CLIMB@28","CROSSWIND@71.8","DOWNWIND@121.8","BASE@202.9","FINAL@260.1","FLARE@323","ROLLOUT@329","STOPPED@348.2"],"goArounds":0,"verdicts":[],"slopeRoll":null,"takeoff":{"run":205,"Vlo":27.4,"lifts":1,"qMax":8.8},"climb":{"hTurn":183,"vsMean":3.66},"legs":[{"name":"CROSSWIND","overshoot":3,"settleT":18.2,"rollRev":0.8},{"name":"DOWNWIND","overshoot":1,"settleT":12.3,"rollRev":0.1},{"name":"BASE","overshoot":22,"settleT":12.2,"rollRev":0.7}],"final":{"captureT":274.8,"aboveRms":1.3,"vRms":0.45,"vErrMean":-0.2,"thrMin":0.35,"thrMax":0.51},"flare":{"entryAgl":8.26,"entryVs":-2.03,"t0":322.95,"dur":6.1},"arrivals":[{"dw":true,"dwV":34.7,"dwVoverVref":1.29,"Vbase":34.9,"baseLost":136.5,"rollOut":null,"finalLen":null,"finalT":62.9,"lineP50":1,"lineP95":6,"lowP50":1,"lowP95":6,"signedP50":-1,"flapT":13.6,"end":"FLARE"}],"track":{"xtRms":3.2,"n":7862},"bounces":0,"pitchMax":12.1,"taxiIn":null,"stab":{"gateH":91,"finals":1,"ga":0,"committed":null,"worst":{"vLo":0.42,"vHi":0.01,"dev":0.24,"sink":0.86,"xt":0.16}},"landing":{"sink":1.24,"V":22.1,"VoverVs":1.07,"pastAim":22,"off":0.3,"run":169,"three":false,"drift":-0.16},"activity":{"takeoff":{"s":28,"da":14,"dr":8,"de":16},"climb":{"s":44,"da":0,"dr":0,"de":0},"legs":{"s":50,"da":2.4,"dr":4.8,"de":0},"downwind":{"s":81,"da":0.7,"dr":1.5,"de":0.7},"base":{"s":57,"da":4.2,"dr":3.1,"de":2.1},"final":{"s":63,"da":1,"dr":3.8,"de":4.8},"landing":{"s":25,"da":0,"dr":0,"de":14}},"rollout":{"maxE":2,"zeroX":0,"maxDr":0.05,"xtEnd":0},"Vs":25.1,"VsLanding":20.7,"VAppr":26.9,"appr":{"technique":"normal","Vref":26.9,"Vbase":26.9,"gust":0,"aimIn":324,"flap":1,"len":1565.8,"surface":6,"runNeed":219,"gs":0.086,"reqGs":0.025,"gsWhy":"type","obst":{"d":150,"h":3.8}},"dep":{"technique":"normal","Vx":30.1,"runNeed":309,"len":1565.8,"surface":6},"circuit":{"hand":"right","hC":305,"join":"straight","declared":null},"mass":994,"sheet":{"Vs":24.4,"Vs0":20.73,"Vref":26.94,"Vrot":24.8,"Vx":30.1,"Vy":34.6,"Vbg":36.72,"Vms":27.91,"Vcruise":53.6,"climbMax":4.01,"sinkMin":2.8,"LDbest":11.49,"TORun":309,"LDGrun":219.49,"mass":995.62},"tecs":true,"path":true,"wall":303,"csv":"../ci/afb39-r3/flights/c172_w9_a.csv"}
+EXIT 0
