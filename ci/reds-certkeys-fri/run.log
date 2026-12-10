@@ -36,3 +36,12 @@ $ bash flyDiy/tools/_diag/cert_keys_run.sh 99a97bb1be8134d12355da5dd168d708c3c15
 103 Christen Eagle: c00523ee (28 s)
 104 Lazair: 40784a03 (9 s)
 105 Mini-Max: 76de953d (10 s)
+106 Spitfire (WIP): dd7a93b9 (16 s)
+107 Chinook STOL: 1fb58aeb (17 s)
+108 Garage Touring Prototype: 7caf05ec (15 s)
+109 PA-28 Cherokee: c1d7f844 (14 s)
+110 Pipistrel Starter: 30fd03cf (12 s)
+111 Risen: e90dde4e (29 s)
+113 Cessna STOL: eadcd4dc (28 s)
+DUMP 43 planes, 1 errors, PHYSICS_V 10
+== engine 3afb003c6bfbbfee6700317800b8e5e94204e9bf
