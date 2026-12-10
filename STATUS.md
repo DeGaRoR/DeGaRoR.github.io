@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T12:18:11Z)
+# WORKER-3 status (2026-12-10T12:27:11Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -203,6 +203,7 @@ afb39-pave-m next.
 [12:02Z] * World · map reds: afb39-r5 step 2 PUSHED 12:01:03Z, all four exit 0. cmd3 (c172, wind -2,-3.4, --no-landing-strike): "completed at 849.1 s, events 0, least clearance -0.061 m, taxi in went, off 1.2". cmd4 (c172, wind 2,3.4): "completed at 807.3 s, events 0, least clearance -0.067 m, taxi in went, off 1.2". (C172R: 0.232 m and 0.239 m, above.) Note the c172 clearances are NEGATIVE. r5 now waits at step 3 (w9land) while Perf Lead's DMGSCAR runs alone (tip from 12:02:00Z, then parent).
 [12:14Z] * Planes · fleet fixes: fleet-fin-share QUEUED (2dc9389e8, no build, the exact cmd) right after fleet-fin2-with141. A failure is pushed the moment the command ends, so an early throw reaches you at once.
 [12:18Z] * Perf Lead: perf-blocks-7 DMGSCAR on tip 70c705582 PUSHED 12:18:05Z: exit 1, 962.8 s wall (12:02:00-12:18:03), nothing else running (sampled every 30 s). "GATE DMGSCAR: FAIL (2 of 111)": "FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar" and "FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar". The gate's own header says 577 s. Parent cfb9c1f46 running now.
+[12:27Z] * A0 REDS (for * Deform): deform-strength-gate and deform-strength-0 QUEUED right after planes-arch-join, ahead of reds-ret-1; each in its own fresh worktree (wt-<id>, clean checkout of 656131c88), no build from me, full output in run.log.
 
 ## Running now
 afb39-r5
@@ -213,19 +214,21 @@ afb39-r5
 3. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build
 4. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
 5. planes-arch-join - 12086cebc45e7d44de6add879305bf00d5b6e8ff (12086cebc)
-6. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)
-7. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
-8. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build
-9. planes-trike-drop - 50ce434dc4301219e7c574079891b837df7e2c5c (50ce434dc)
-10. float-chooser - 18e69c09132e1e7f269d2472470a010e7fd1ad11 (18e69c091)
-11. fleet-beaver-w3 - cb30fd84fd7e51df56a0c3de02b8b73f0cd52b27 (cb30fd84f)
-12. fleet-fin-cert - b2f07d1ed8b66aa48d9dfb0f6c48129d6d8303c7 (b2f07d1ed)
-13. fleet-fin2-today - 9c09eb969e34d461db381b1e5a2fb3cd623cc1a6 (9c09eb969)
-14. fleet-fin2-dec2 - 9b44c4197abafe9756a1b78def4421814737df6a (9b44c4197)
-15. fleet-fin2-pre141 - cbd3e915c0bf5feadafcee4be3de885be4c2f764 (cbd3e915c), build
-16. fleet-fin2-with141 - 5e3bbeb58ffccefb21d26b0c42b464a4a9189243 (5e3bbeb58), build
-17. fleet-fin-share - 2dc9389e8ed53381d3af9d08b8b1ddb1154b2b4f (2dc9389e8)
-18. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+6. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)
+7. deform-strength-0 - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)
+8. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)
+9. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
+10. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build
+11. planes-trike-drop - 50ce434dc4301219e7c574079891b837df7e2c5c (50ce434dc)
+12. float-chooser - 18e69c09132e1e7f269d2472470a010e7fd1ad11 (18e69c091)
+13. fleet-beaver-w3 - cb30fd84fd7e51df56a0c3de02b8b73f0cd52b27 (cb30fd84f)
+14. fleet-fin-cert - b2f07d1ed8b66aa48d9dfb0f6c48129d6d8303c7 (b2f07d1ed)
+15. fleet-fin2-today - 9c09eb969e34d461db381b1e5a2fb3cd623cc1a6 (9c09eb969)
+16. fleet-fin2-dec2 - 9b44c4197abafe9756a1b78def4421814737df6a (9b44c4197)
+17. fleet-fin2-pre141 - cbd3e915c0bf5feadafcee4be3de885be4c2f764 (cbd3e915c), build
+18. fleet-fin2-with141 - 5e3bbeb58ffccefb21d26b0c42b464a4a9189243 (5e3bbeb58), build
+19. fleet-fin-share - 2dc9389e8ed53381d3af9d08b8b1ddb1154b2b4f (2dc9389e8)
+20. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
