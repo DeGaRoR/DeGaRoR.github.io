@@ -5562,7 +5562,10 @@ function makePilot(sim, def, world, opts) {
         // height over the slope, > 2 m); eased off as the excess goes and straightened before the flare. The
         // low wing is the upwind one (the slip is the crosswind landing's own attitude); calm air: right wing low.
         {
-          const eE = (V * V - iasF * iasF) / (2 * 9.81) + above;
+          // (SLIP-VREF, 10 Dec: the excess is over the speed this final FLIES, the raised Vref (tVAdapt) included, as the gate below
+          // reads it. Over iasF alone the Caravan-alike, on its slope at the 35.1 m/s its elevator holds, read +7 m of energy for
+          // ever, slipped at full rudder from 78 m, swung 17 m off the centreline when it was let go and went round, twice)
+          const vRef = iasF + tVAdapt, eE = (V * V - vRef * vRef) / (2 * 9.81) + above;
           const hOff = (A.flareK ?? 1.3) * A.flareAgl + 0.6 * V;
           // WINGS-LEVEL (A0 16 Nov; the refit Cessna, Clb -0.041 -> -0.075, capsized in tw_ski's flare): THE SLIP IS ARMED AND LET GO
           // ON THE HEIGHT OVER THE STRIP, NOT OVER THE GROUND UNDER THE AEROPLANE. tw_ski stands on a plateau over a valley: over the
