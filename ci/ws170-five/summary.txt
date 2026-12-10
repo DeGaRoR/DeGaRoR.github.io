@@ -1,0 +1,3 @@
+SWAY PASS
+== SWAY.log
+SWAY PASS
