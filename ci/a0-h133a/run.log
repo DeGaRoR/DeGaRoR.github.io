@@ -437,3 +437,26 @@ total           1800.5 s
 wall            1800.5 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-10T00:39:35Z
+=== RESUMED 2026-12-10T00:44:34Z after a container restart (finished commands kept, the cut one runs again)
+=== CMD 2026-12-10T00:44:34Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=STORY,UISMOKE,PAGERIG ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh a0-h133a
+=== UISMOKE ===
+G1090 the top bar holds one size over 47 texts (29 phase labels): desktop 540 x 143, desktop small 448 x 76, phone screen x 132, phone small screen x 76; the pilot's area 35 px, two lines clamped + the plan line
+ran app block: raf x1997, handlers wired: _ce1002 _ce1003 _ce1004 _ce1008 _ce1009 _ce1013 _ce1014 _ce1016 _ce102 _ce1023 _ce1024 _ce1028 _ce1029 _ce1030 _ce1034 _ce1035 _ce1039 _ce1040 _ce1042 _ce1049 _ce105 _ce1050 _ce1053 _ce1059 _ce1064 _ce1068 _ce1072 _ce1076 _ce108 _ce1080 _ce1084 _ce1088 _ce1092 _ce1096 _ce1100 _ce1104 _ce1108 _ce111 _ce1112 _ce1115 _ce1123 _ce1126 _ce1137 _ce114 _ce1145 _ce1146 _ce1149 _ce1158 _ce1169 _ce1177 _ce1180 _ce1186 _ce1190 _ce1196 _ce1200 _ce1204 _ce1208 _ce1212 _ce1220 _ce1226 _ce1229 _ce1236 _ce1237 _ce124 _ce1242 _ce1245 _ce1250 _ce1251 _ce1253 _ce1254 _ce1257 _ce1261 _ce1265 _ce1269 _ce1275 _ce1282 _ce1286 _ce1290 _ce1294 _ce1298 _ce1302 _ce1306 _ce1310 _ce1314 _ce1318 _ce1322 _ce1328 _ce1332 _ce1336 _ce1339 _ce1345 _ce1348 _ce1349 _ce1350 _ce1353 _ce1363 _ce1364 _ce1368 _ce1371 _ce1382 _ce1390 _ce1393 _ce1399 _ce1403 _ce1409 _ce1413 _ce1417 _ce1421 _ce1425 _ce143 _ce1433 _ce1439 _ce1442 _ce1449 _ce1450 _ce1454 _ce1455 _ce1456 _ce1457 _ce1458 _ce1459 _ce1479 _ce1484 _ce1485 _ce1486 _ce1487 _ce1488 _ce1491 _ce1495 _ce1499 _ce1503 _ce1507 _ce1511 _ce1515 _ce1519 _ce1523 _ce1527 _ce1532 _ce1533 _ce1534 _ce1537 _ce1541 _ce1545 _ce1549 _ce1556 _ce1559 _ce1564 _ce1565 _ce1567 _ce1568 _ce1569 _ce1572 _ce1576 _ce1580 _ce1584 _ce159 _ce1590 _ce1597 _ce1601 _ce1605 _ce1609 _ce1613 _ce1617 _ce1621 _ce1625 _ce1629 _ce1633 _ce1637 _ce164 _ce1643 _ce1647 _ce1651 _ce1654 _ce1660 _ce1663 _ce1664 _ce1665 _ce1668 _ce1678 _ce1679 _ce1683 _ce1686 _ce1694 _ce1699 _ce1700 _ce1701 _ce1702 _ce1703 _ce1704 _ce1705 _ce1706 _ce1708 _ce1711 _ce1713 _ce1717 _ce1718 _ce1719 _ce1720 _ce1721 _ce1726 _ce1728 _ce1732 _ce1738 _ce1742 _ce1747 _ce1748 _ce1750 _ce1751 _ce1754 _ce1758 _ce1762 _ce1766 _ce1770 _ce1774 _ce1778 _ce1782 _ce1793 _ce1797 _ce180 _ce1801 _ce1805 _ce1813 _ce1819 _ce1822 _ce1826 _ce1834 _ce1839 _ce1840 _ce1841 _ce1842 _ce1843 _ce1844 _ce1845 _ce1846 _ce1848 _ce185 _ce1851 _ce1853 _ce1857 _ce1858 _ce1859 _ce1860 _ce1861 _ce1866 _ce1868 _ce1890 _ce1896 _ce1900 _ce1908 _ce1911 _ce1922 _ce1926 _ce1930 _ce1938 _ce1941 _ce1952 _ce1956 _ce1960 _ce1968 _ce1971 _ce1975 _ce1986 _ce1990 _ce1994 _ce2002 _ce2005 _ce2009 _ce201 _ce2020 _ce2028 _ce2029 _ce2032 _ce2041 _ce2049 _ce2052 _ce2056 _ce206 _ce2067 _ce2071 _ce2075 _ce2083 _ce2086 _ce2097 _ce2101 _ce222 _ce227 _ce243 _ce248 _ce264 _ce269 _ce288 _ce307 _ce326 _ce34 _ce345 _ce364 _ce383 _ce39 _ce402 _ce421 _ce444 _ce463 _ce486 _ce497 _ce505 _ce508 _ce514 _ce518 _ce524 _ce528 _ce532 _ce536 _ce540 _ce548 _ce55 _ce554 _ce557 _ce564 _ce565 _ce570 _ce573 _ce578 _ce579 _ce581 _ce582 _ce585 _ce589 _ce593 _ce597 _ce60 _ce603 _ce610 _ce614 _ce618 _ce622 _ce626 _ce630 _ce634 _ce638 _ce642 _ce646 _ce650 _ce656 _ce660 _ce664 _ce667 _ce673 _ce676 _ce677 _ce678 _ce681 _ce691 _ce692 _ce696 _ce699 _ce707 _ce712 _ce713 _ce714 _ce715 _ce716 _ce717 _ce718 _ce719 _ce721 _ce724 _ce726 _ce730 _ce731 _ce732 _ce733 _ce734 _ce739 _ce74 _ce741 _ce75 _ce76 _ce763 _ce769 _ce77 _ce777 _ce778 _ce78 _ce783 _ce785 _ce79 _ce792 _ce793 _ce794 _ce795 _ce796 _ce797 _ce80 _ce802 _ce803 _ce804 _ce805 _ce809 _ce81 _ce810 _ce811 _ce812 _ce813 _ce814 _ce818 _ce819 _ce820 _ce821 _ce825 _ce826 _ce829 _ce836 _ce837 _ce838 _ce839 _ce84 _ce843 _ce844 _ce848 _ce849 _ce853 _ce854 _ce855 _ce856 _ce857 _ce858 _ce862 _ce863 _ce864 _ce865 _ce866 _ce867 _ce87 _ce871 _ce872 _ce876 _ce877 _ce879 _ce886 _ce887 _ce888 _ce889 _ce893 _ce894 _ce895 _ce896 _ce90 _ce900 _ce901 _ce902 _ce903 _ce907 _ce908 _ce909 _ce910 _ce914 _ce915 _ce919 _ce920 _ce921 _ce925 _ce926 _ce927 _ce928 _ce929 _ce93 _ce931 _ce938 _ce939 _ce943 _ce944 _ce945 _ce947 _ce954 _ce955 _ce956 _ce96 _ce960 _ce961 _ce962 _ce963 _ce967 _ce968 _ce972 _ce973 _ce974 _ce975 _ce979 _ce980 _ce982 _ce989 _ce99 _ce990 _ce991 _ce995 _ce996 _ce997 _ce998 bAP bBring bEdit bGo bHangar2 bLog bMood bPause bReset bSkin bSkip bWhy edClose flLine mm pfdFold selAc selCond selDest selPersona selPilot tabBench tabDesign
+GATE UISMOKE: PASS
+=== STORY ===
+  ok   a landing whose story effects lift the hangar's lock (T1 done) opens the roll-in there: the go-to again after storyOnFlightEnd (B'1, the 26 Oct page run: The shed opened the cabin's garage)
+all story rows hold
+GATE STORY: PASS
+=== PAGERIG ===
+  ok   4j a frame never drawn: a MISS after 5 s, not a hang
+  (the page half runs by hand in a GPU slot: --gpu)
+GATE PAGERIG: PASS
+
+──────── summary ────────
+UISMOKE   PASS   182.6 s
+STORY     PASS     3.0 s
+PAGERIG   PASS     5.1 s
+total            190.7 s
+
+BATTERY: PASS

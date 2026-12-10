@@ -37,6 +37,10 @@ GATE BUILT: PASS
 === CMD 2026-12-10T00:09:32Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DERIVED ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh a0-h133a
 GATE DERIVED: 42 aeroplanes, the derived reads' own rows
 [spawn error] ETIMEDOUT after 1800000 ms
+=== CMD 2026-12-10T00:44:34Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=STORY,UISMOKE,PAGERIG ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh a0-h133a
+GATE UISMOKE: PASS
+GATE STORY: PASS
+GATE PAGERIG: PASS
 
 # parsed table (ID STATUS | first failing line)
 LIVERYREACH PASS
@@ -59,6 +63,9 @@ COMMITHYGIENE PASS
 SIMWORKER PASS
 BUILT PASS
 DERIVED CUT | [spawn error] ETIMEDOUT after 1800000 ms
+UISMOKE PASS
+STORY PASS
+PAGERIG PASS
 BATTERY: PASS
 === CMD exit=0 2026-12-09T23:21:40Z
 BATTERY: PASS
@@ -70,3 +77,5 @@ BATTERY: FAIL — never deliver red.
 BATTERY: PASS
 === CMD exit=0 2026-12-10T00:09:32Z
 BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-10T00:39:35Z
+BATTERY: PASS
