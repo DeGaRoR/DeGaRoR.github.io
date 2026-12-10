@@ -2,4 +2,6 @@ ROUNDTRIP: GATE ROUNDTRIP: FAIL (3)  ===== EXIT 1 2026-12-10T14:53:38Z
      FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
      FAIL the physics worker (the default candidate) flew every flight: placed, live, the world version held  ({"flights":4,"inline":1,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":17044.03140800004,"readyWaitFrames":2})
      FAIL cessna: the page booted and made its five trips  (exit null: )
-DMGSCAR: running
+DMGSCAR: GATE DMGSCAR: FAIL (2 of 111)  ===== EXIT 1 2026-12-10T14:55:26Z
+     FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+     FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
