@@ -13,6 +13,7 @@
 //   6. the tuft's length on a bare type is the meadow's (FIELD_TYPES.grassland h 0.30): the mean scale sits by it
 //   7. the feather (16 Nov): off, the grass stops at a class edge; feather 1 runs it one node across, no further, never onto a kill
 //   8. the instrument fieldAt(x, z): what the field plants at a point and why (wild / no row, not green / kill)
+//  12. PLAIN-TUFTS (10 Dec): render_world.js's own groundMeanAt under the ring - the plain ground's tufts wear the island's imagery
 //   node tools/_greengrass_check.js   -> "GATE GREENGRASS: PASS|FAIL"
 'use strict';
 const path = require('path');
@@ -47,13 +48,13 @@ function field(o) {
     bare: { species: {}, forest: { cover: 0 } } }, o.mixes || {});
   const BIO = { mixAt: o.mixAt || (() => 'bare'), mixOf: k => MIX[k] || null, knobs: () => ({ edgeShrubIn: 1, edgeShrubOut: 3, edgeWeedOut: 6 }) };
   if (o.edgeOn === false) BIO.edgeOn = false;
-  const world = { terrainH: () => 0, waterH: () => -10, island: null };
+  const world = { terrainH: () => 0, waterH: () => -10, island: o.island || null };
   if (o.surface) { world.surface = o.surface; world.SURFACE = o.SURFACE; }
   const camera = new THREE.PerspectiveCamera(60, 16 / 9, 0.5, 5000); camera.position.set(0, 2, 0); camera.lookAt(40, 0, 10); camera.updateMatrixWorld();
   B.load(path.join('src', 'viewer', 'cover_ring.js'));
   const col = o.col || LIB.lush;
   const CR = ctx.COVER_RING.make(THREE, { scene: new THREE.Scene(), world, camera, treeBuild, treeList, LEAF: ctx.TREE_LEAF, BIO, GF: null, layer: 'grass',
-    biomeAt: () => 'bare', codeAt: o.codeAt || (() => 2), okAt: () => true, coverAt: o.coverAt || (() => null), groundMeanAt: () => col.slice(), groundSetsAt: o.setsAt || null, edgeD: o.edgeD || null });
+    biomeAt: () => 'bare', codeAt: o.codeAt || (() => 2), okAt: () => true, coverAt: o.coverAt || (() => null), groundMeanAt: o.meanAt ? o.meanAt(world) : () => col.slice(), groundSetsAt: o.setsAt || null, edgeD: o.edgeD || null });
   CR.set(Object.assign({ on: true, budgetMs: 1e9, blockBudget: 1e9, grow: 0, tufts: 12, reach: 60, near: 10, blotch: 0, tier: 0 }, o.set || {}));
   for (let i = 0; i < 4; i++) CR.update();
   const c = CR.census(), pts = []; for (let i = 0; i < c.length; i += 3) pts.push([c[i + 1], c[i + 2]]);
@@ -152,6 +153,26 @@ ok(bareB.length === 0, '3 a bare type on brown (dry) ground: none', bareB.length
   const F0 = field({ col: LIB.lush, mixAt: () => 'grassland', set: { minH: 0 }, coverAt: (x) => (x < 20 ? Object.assign({}, lawn) : Object.assign({ tall: 1 }, lawn)) });
   const a0 = F0.CR.fieldAt(10, 0);
   ok(a0 && Math.abs(a0.h - F0.CR.get().cutH) < 1e-6, '11b minH 0: the lawn back at cutH (' + F0.CR.get().cutH + ' m)', 'h ' + (a0 && a0.h)); }
+
+// 12 PLAIN-TUFTS (10 Dec): the plain ground draws the island's imagery, no set - the tufts wear it there, the sets' mean on every other
+//    step and where a small budget dropped the colour grid. groundMeanAt is render_world.js's OWN (cut from the source, run on a stub
+//    splat whose sets read brown over an island that reads green), the ring the real one
+{ const src = require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'render_world.js'), 'utf8');
+  const a = src.indexOf('const groundMeanAt = '), b = src.indexOf('coverRing = COVER_RING.make(', a), cut = a > 0 && b > a ? src.slice(a, b) : '';
+  ok(cut.length > 0 && cut.length < 1500, "12a groundMeanAt is found in render_world.js", cut.length + ' characters');
+  const srgb = v => Math.round(255 * (v <= 0.0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - 0.055));
+  const island = full => ({ cellAt: () => 0, albedo: full ? Uint8Array.from(LIB.lush.map(srgb)) : null });
+  const tint = (plain, full, col) => { const F = field({ mixAt: () => 'grassland', col, island: island(full),
+      meanAt: col ? null : world => new Function('groundApi', 'world', cut + '; return groundMeanAt;')({ splat: () => ({ plain: () => plain, meanAt: () => LIB.dry.slice() }) }, world) });
+    const s = [0, 0, 0]; let k = 0; F.CR.root.traverse(m => { if (!m.isInstancedMesh || !m.instanceColor) return; const C = m.instanceColor.array; for (let i = 0; i < m.count; i++, k++) for (let j = 0; j < 3; j++) s[j] += C[i * 3 + j]; });
+    return { n: k, gr: s[1] / Math.max(1e-9, s[0]) }; };
+  try { const green = tint(false, true, LIB.lush), brown = tint(false, true, LIB.dry), near = (p, q) => Math.abs(p.gr - q.gr) < 0.03, say = p => p.n + ' tufts, green / red ' + p.gr.toFixed(2);
+    const pl = tint(true, true), tx = tint(false, true), noGrid = tint(true, false);
+    ok(green.n > 200 && brown.n > 200 && green.gr > brown.gr * 1.5, '12b the two colours tell apart on the tufts', say(green) + ' / ' + say(brown));
+    ok(pl.n > 200 && near(pl, green), "12c on the plain ground the tufts wear the island's imagery", say(pl));
+    ok(tx.n > 200 && near(tx, brown), "12d on a textured step, the sets' mean as before", say(tx));
+    ok(noGrid.n > 200 && near(noGrid, brown), "12e plain with the colour grid dropped (a small budget): the sets' mean", say(noGrid));
+  } catch (e) { ok(false, '12 the field plants: ' + String(e && e.stack || e).slice(0, 300)); } }
 
 console.log(fails ? `GATE GREENGRASS: FAIL (${fails})` : 'GATE GREENGRASS: PASS');
 process.exit(fails ? 1 : 0);
