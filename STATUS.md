@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T14:12:56Z)
+# WORKER-3 status (2026-12-10T14:16:16Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -224,34 +224,36 @@ afb39-pave-m next.
 [14:01Z] * A0 REDS (for * Deform): deform-tyre-0 then deform-tyre-1 QUEUED (ac45c3502) behind Pilot's pilot-t11c (and Pilot's taxi-4 set when it comes), Pacific's afb39-r5 and Perf Lead's, ahead of float-tow, with A0's condition built in: tyre-0 waits until 17:00Z if reached earlier. Same checkout: tyre-0 builds in /workspace/wt-deform-tyre-0 and locks it; tyre-1 runs tools/_diag/tyre_trace.js there. If tyre-0 does not end with exit 0, tyre-1 pushes "skipped" and runs nothing. reds-23-rec: the STOL gate still runs; the fixture block and final push follow at once.
 [14:05Z] * A0 REDS: reds-23-rec PUSHED 14:05:46Z (claude/ci-results-reds-23-rec, run.log whole and uncut, ends "S23-CLOUD-DONE"). GATE STOL: PASS. Fixture sha256 366c5132a6c3b21ad8588e845f1cbc1a36594170bd97e1120bf4db0d4d57ae8a; I decoded the FIXTURE-BEGIN..END block from the pushed log and it gives the same sha256. The joindiff step threw (MODULE_NOT_FOUND 'flyDiy/tools/flight_core.js'), as noted above. deform-wall-1 starts now.
 [14:12Z] * A0 REDS (for * Deform): deform-wall-1 PUSHED 14:12:39Z (7db76eb4a, exit 0, whole log, ends "WALL RUN DONE"; master tree at ../_wall_base = 99a97bb1b, removed after). == master: GATE OBSTACLE: FAIL - "FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)". == the fix: GATE OBSTACLE: FAIL - "FAIL the wall does not throw it back: in at 8.00 m/s, the worst speed back 2.91 m/s (< 1.5)"; the beam rows ok.
+[14:16Z] * A0 REDS (for * Deform): deform-wall-2 QUEUED (3d9ac2c1f) in the queue itself, so no second queue job runs beside it: behind afb39-r5 (Pacific) and pilot-t11c (Pilot), ahead of deform-tyre-0/1 (which wait for 17:00Z). The log's first line states how many other node processes ran at its start (Perf Lead's jobs, if any, run beside the queue).
 
 ## Running now
 afb39-r5
 
 ## Queue, in run order
 1. pilot-t11c - claude/pilot-taxi4-t11c (b03b53ce6)
-2. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)
-3. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)
-4. float-tow - d205ed2c455068b2853e8c296686fcbf8f18bd56 (d205ed2c4)
-5. fleet-fin-cert - b2f07d1ed8b66aa48d9dfb0f6c48129d6d8303c7 (b2f07d1ed)
-6. fleet-fin2-today - 9c09eb969e34d461db381b1e5a2fb3cd623cc1a6 (9c09eb969)
-7. fleet-fin2-dec2 - 9b44c4197abafe9756a1b78def4421814737df6a (9b44c4197)
-8. fleet-fin2-pre141 - cbd3e915c0bf5feadafcee4be3de885be4c2f764 (cbd3e915c), build
-9. fleet-fin2-with141 - 5e3bbeb58ffccefb21d26b0c42b464a4a9189243 (5e3bbeb58), build
-10. fleet-fin-share - 2dc9389e8ed53381d3af9d08b8b1ddb1154b2b4f (2dc9389e8)
-11. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
-12. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build
-13. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
-14. planes-arch-join - 12086cebc45e7d44de6add879305bf00d5b6e8ff (12086cebc)
-15. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)
-16. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)
-17. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)
-18. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
-19. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build
-20. planes-trike-drop - 50ce434dc4301219e7c574079891b837df7e2c5c (50ce434dc)
-21. float-chooser - 18e69c09132e1e7f269d2472470a010e7fd1ad11 (18e69c091)
-22. fleet-beaver-w3 - cb30fd84fd7e51df56a0c3de02b8b73f0cd52b27 (cb30fd84f)
-23. master-node-99a9-sk3of3 (today's master 99a97bb1b, third 3 of 3 = 150 gates, quick first, known reds last), 6 per batch
+2. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)
+3. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)
+4. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)
+5. float-tow - d205ed2c455068b2853e8c296686fcbf8f18bd56 (d205ed2c4)
+6. fleet-fin-cert - b2f07d1ed8b66aa48d9dfb0f6c48129d6d8303c7 (b2f07d1ed)
+7. fleet-fin2-today - 9c09eb969e34d461db381b1e5a2fb3cd623cc1a6 (9c09eb969)
+8. fleet-fin2-dec2 - 9b44c4197abafe9756a1b78def4421814737df6a (9b44c4197)
+9. fleet-fin2-pre141 - cbd3e915c0bf5feadafcee4be3de885be4c2f764 (cbd3e915c), build
+10. fleet-fin2-with141 - 5e3bbeb58ffccefb21d26b0c42b464a4a9189243 (5e3bbeb58), build
+11. fleet-fin-share - 2dc9389e8ed53381d3af9d08b8b1ddb1154b2b4f (2dc9389e8)
+12. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
+13. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build
+14. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
+15. planes-arch-join - 12086cebc45e7d44de6add879305bf00d5b6e8ff (12086cebc)
+16. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)
+17. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)
+18. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)
+19. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
+20. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build
+21. planes-trike-drop - 50ce434dc4301219e7c574079891b837df7e2c5c (50ce434dc)
+22. float-chooser - 18e69c09132e1e7f269d2472470a010e7fd1ad11 (18e69c091)
+23. fleet-beaver-w3 - cb30fd84fd7e51df56a0c3de02b8b73f0cd52b27 (cb30fd84f)
+24. master-node-99a9-sk3of3 (today's master 99a97bb1b, third 3 of 3 = 150 gates, quick first, known reds last), 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
