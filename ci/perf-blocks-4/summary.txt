@@ -37,3 +37,4 @@ SWAY PASS
 == step 3-4, alone (--jobs=1, one at a time):
 PAVEMENT branch #1: PASS |  | at start: load 0.92 1.43 3.60; beside:  1 --only=[^, 1 tools/[^, 1 tools/_serve.js
 PAVEMENT parent #1: PASS |  | at start: load 0.88 1.36 3.49; beside:  1 --only=[^, 1 tools/[^, 1 tools/_serve.js
+PAVEMENT branch #2: PASS |  | at start: load 1.03 1.36 3.42; beside:  1 --only=[^, 1 tools/[^, 1 tools/_serve.js
