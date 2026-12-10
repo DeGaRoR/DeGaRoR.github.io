@@ -1,15 +1,14 @@
-# WORKER-1 status, 2026-12-10T12:02:59Z
+# WORKER-1 status, 2026-12-10T12:13:28Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - archaeo-a-b2 since 11:24:08Z
-- last progress: [run_gates] 5/12 jobs done · running UNIFY/3 217 s, SAILPLANE 16 s
+- last progress: [run_gates] 8/12 jobs done · running SOAR 571 s, GLIDE/1 294 s
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
-- perf-blocks-8  ref=b7480b3fef5f8e4c5ca04c486a88d04c1edc8d7f
 - archaeo-b-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
 - archaeo-c-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
 - archaeo-d-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
@@ -29,7 +28,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 a0-h124t, a0-h126n, a0-h127, a0-h133a, afb39-r3, archaeo-a-b, archaeo-a-m, boxfold-1, chinook-dash-1, chinook-preset-ws109, chinook-still-after, chinook-still-before, cover-split-1, deform-dmg-a, deform-dmg-b, deform-dmg-c, deform-fabric-1, deform-settle-diag-1, deform-settle-up-2, ew28-derived, ew30h-instant, ew30h-instant-r1, fleet-chinook-cmp, fleet-probe-bisect, fleet-probe-boomload, fleet-probe-members, freezec-g1, freight-1, h72-75-b, mapreds-jd49x-r1b, mapreds-names-r3, mapreds-names-r4, mapreds-nv-1, mapreds-parked-m1, mapreds-parked-r2, perf-fc-3, perf-fc-4, perf-mirown-1, perf-mirown-2, phonefx-master-18489, piers-a-4, piers-base3, piers-fc-wip2, piers-premlake-1, pilot-flare-a, pilot-master-c, pilot-master-tour0, pilot-probes-1, pilot-probes-2, pilot-rolltoe-1, pilot-rolltoe-b, pilot-t4census, pilot-t4strips, pilot-taxi-a, pilot-taxi-b2, pilot-taxi2-a, pilot-thu-a-m, pilot-thu-a-x, pilot-thu-d-m, pilot-thu-d-x, pilot-thu-f-x, pilot-thu2-a-m, pilot-thu2-a-x, pl-b-a, pl-fc-r1a, pl-r2-a, pl-wt-a, pl-wt-d, pl-wt-e, pl-wt2-b, pod-datum-2, pod-datum-base, postomega-1, reds-16-b, reds-derived-9, reds-derived-9b-a, reds-e04-1, reds-engcfg-probe-b, reds-engcfg-probe2, reds-engcfg-probe2-r1, reds-quad-l1-w1, reds-recount-c1ca, reds-repin-1, reds-twski-ab, reds-walk-poddatum, reds-walk-takeoff, shell-omega-base-w1, softgpu-hdri, softgpu-master, tutreg-1b, world-density-1-1, world-ground-s0-3, wreck-sinks-2, wreck-sinks-2-base, ws193-master-c, ws193-pier-1, ws193-pier-1-c, ws240-gates, ws240-order, ws240-strike, ws246-base-g1, ws246-cheap-g1
 
 ## Dropped / moved
-- reds-walk-engconfig/-stolbuilds/-pod/-skis/-dmgfabric (REDS 22:40), reds-walk-boothard (REDS), mapreds-parked-b1 (-> r2), pod-datum-1 (-> pod-datum-2), pilot-ws175-b2 (WORKER-3 has it), ew30-instant (A0: superseded, re-gated on the box), ws240-gates-r2 (served by ws240-gates, mirrored to its r2 branch), fleet-arch-ab (-> fleet-chinook-cmp), deform-dmgdamp-1/-dmginst-1/-dmgwreck-1 (Deform: on the box), deform-metal-rows-1/-settle-diag-2/-fin-diag-1 (Deform: WORKER-3 -r2 copies; skipped as unsure), freight-base (fleet fixes: FREIGHT proven on the box), chinook-preset-1/-base (-> chinook-preset-ws109; passed on the box), deform-dmgdamp2-slice (Deform: covered by a0-h130 on WORKER-3), allowables-1-w1 (fleet fixes: WORKER-2 delivers it), allowables-2-base (fleet fixes: answered by the old master base; cut mid-run, partial pushes stand), pilot-thu-e-m (Pilot: replaced by pilot-thu2-a-x/-m; stopped at 41 min of TOUR shard 0, nothing pushed), a0-h139c (A0 Assist: out of date; stopped in its first batch, nothing pushed), a0-h140b (A0 Assist: out of date; never started), ws170-gates (World: landed on master d56dcfafc, gates ran elsewhere; never started), afb39-r2 (map reds: replaced by afb39-r3; never started), garage-phone-4-base (Garage: withdrawn; never started), deform-settle-up-1 (REDS for Deform: replaced by deform-settle-up-2; never started), afb39-m1 (map reds: no longer needed; never started), deform-twist3-1 (REDS for Deform: answered on the box; never started), pilot-taxi4-a-x (Pilot: withdrawn, that version will not land; never started), coverblack1 (World: cancelled, WORKER-2 runs coverblack2; never started), prop-advice (Planes: dropped, on an older master, run on the box; never started)
+- reds-walk-engconfig/-stolbuilds/-pod/-skis/-dmgfabric (REDS 22:40), reds-walk-boothard (REDS), mapreds-parked-b1 (-> r2), pod-datum-1 (-> pod-datum-2), pilot-ws175-b2 (WORKER-3 has it), ew30-instant (A0: superseded, re-gated on the box), ws240-gates-r2 (served by ws240-gates, mirrored to its r2 branch), fleet-arch-ab (-> fleet-chinook-cmp), deform-dmgdamp-1/-dmginst-1/-dmgwreck-1 (Deform: on the box), deform-metal-rows-1/-settle-diag-2/-fin-diag-1 (Deform: WORKER-3 -r2 copies; skipped as unsure), freight-base (fleet fixes: FREIGHT proven on the box), chinook-preset-1/-base (-> chinook-preset-ws109; passed on the box), deform-dmgdamp2-slice (Deform: covered by a0-h130 on WORKER-3), allowables-1-w1 (fleet fixes: WORKER-2 delivers it), allowables-2-base (fleet fixes: answered by the old master base; cut mid-run, partial pushes stand), pilot-thu-e-m (Pilot: replaced by pilot-thu2-a-x/-m; stopped at 41 min of TOUR shard 0, nothing pushed), a0-h139c (A0 Assist: out of date; stopped in its first batch, nothing pushed), a0-h140b (A0 Assist: out of date; never started), ws170-gates (World: landed on master d56dcfafc, gates ran elsewhere; never started), afb39-r2 (map reds: replaced by afb39-r3; never started), garage-phone-4-base (Garage: withdrawn; never started), deform-settle-up-1 (REDS for Deform: replaced by deform-settle-up-2; never started), afb39-m1 (map reds: no longer needed; never started), deform-twist3-1 (REDS for Deform: answered on the box; never started), pilot-taxi4-a-x (Pilot: withdrawn, that version will not land; never started), coverblack1 (World: cancelled, WORKER-2 runs coverblack2; never started), prop-advice (Planes: dropped, on an older master, run on the box; never started), perf-blocks-8 (Perf Lead: withdrawn, run on the box on a newer commit; never started)
 
 ## Changes to queued jobs
 - reds-21 (A0 REDS, 10 Dec): ref changed from 1cdb76c15 to 6c1bd077b (adds tools/_flown_bake_check.js), no build. cmd1 now runs SCENERYLIGHTS, CLOUDGHOST, FLOWNBAKE and COMMITHYGIENE. The mutants and the DERIVED shard 5/10 are unchanged. It keeps its place and its out branch; cmd1 to cmd3 still run nested inside reds-d56-1, now on the new ref.
@@ -57,8 +56,6 @@ a0-h124t, a0-h126n, a0-h127, a0-h133a, afb39-r3, archaeo-a-b, archaeo-a-m, boxfo
 - tail-env (Planes seaplanes, 10 Dec, no hurry): 72fb68f7b; queued after petrel-variants; reds re-run on master 4a4392984.
 
 - petrel-book (Planes seaplanes, 10 Dec): 1d7869b38, no build; queued after petrel-variants, before tail-env.
-
-- perf-blocks-8 (Perf Lead, 10 Dec): b7480b3fe, no build, _coverblocks_check.js; queued next (perf-fc-4 already done), after archaeo-a-b2 which is running.
 
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
