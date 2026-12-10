@@ -1842,3 +1842,7 @@ c172_w9_a exit EXIT 0
 c172_w9_b exit EXIT 0
 jodel_w9_a exit EXIT 0
 jodel_w9_b exit EXIT 0
+=== CMD exit=0 2026-12-10T07:32:20Z
+=== CMD 2026-12-10T07:32:20Z: [ -f ci/afb39-r3/STOPPED.txt ] && { echo "skipped: step 1 stopped ($(cat ci/afb39-r3/STOPPED.txt))"; exit 0; }; mkdir -p ci/afb39-r3/flights && cd flyDiy && printf '%s\n' 'a 3,2.6' 'b -3,-2.6' | xargs -P 2 -L 1 sh -c 'f=../ci/afb39-r3/flights/c172_HOME_$0; FLYDIY_GROUND_RASTER=1 node --max-old-space-size=4096 tools/pilot_trace.js c172 --world jolene --from HOME --to HOME --stand --taxi-in --wind $1 --max 1200 --csv $f.csv > $f.log 2>&1; echo "EXIT $?" >> $f.log; echo "c172_HOME_$0 exit $(tail -1 $f.log)"' ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh afb39-r3
+c172_HOME_a exit EXIT 0
+c172_HOME_b exit EXIT 0

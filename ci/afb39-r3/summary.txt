@@ -121,6 +121,7 @@ GATE PARKED: PASS
 === CMD 2026-12-10T07:17:49Z: [ -f ci/afb39-r3/STOPPED.txt ] && { echo "skipped: step 1 stopped ($(cat ci/afb39-r3/STOPPED.txt))"; exit 0; }; cd flyDiy && node --max-old-space-size=4096 tools/taxi_census.js --seeds none > census.log 2>&1; echo "=== taxi_census exit=$?"; tail -30 census.log; cp -p census.log ../ci/afb39-r3/census.log ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh afb39-r3
 === CMD 2026-12-10T07:17:59Z: [ -f ci/afb39-r3/STOPPED.txt ] && { echo "skipped: step 1 stopped ($(cat ci/afb39-r3/STOPPED.txt))"; exit 0; }; cd flyDiy && echo '=== STEP 3a strip_end_roll.js'; FLYDIY_GROUND_RASTER=1 node --max-old-space-size=4096 tools/strip_end_roll.js --json strip_end_roll.json; echo "=== STEP 3a exit=$?"; cp -p strip_end_roll.json ../ci/afb39-r3/ 2>/dev/null; true ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh afb39-r3
 === CMD 2026-12-10T07:23:23Z: [ -f ci/afb39-r3/STOPPED.txt ] && { echo "skipped: step 1 stopped ($(cat ci/afb39-r3/STOPPED.txt))"; exit 0; }; mkdir -p ci/afb39-r3/flights && cd flyDiy && for p in cub c172 jodel; do echo "$p a 3,1.4"; echo "$p b -3,-1.4"; done | xargs -P 3 -L 1 sh -c 'f=../ci/afb39-r3/flights/$0_w9_$1; FLYDIY_GROUND_RASTER=1 node --max-old-space-size=4096 tools/pilot_trace.js $0 --world jolene --from w9 --to w9 --wind $2 --max 1200 --csv $f.csv > $f.log 2>&1; echo "EXIT $?" >> $f.log; echo "$0_w9_$1 exit $(tail -1 $f.log)"' ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh afb39-r3
+=== CMD 2026-12-10T07:32:20Z: [ -f ci/afb39-r3/STOPPED.txt ] && { echo "skipped: step 1 stopped ($(cat ci/afb39-r3/STOPPED.txt))"; exit 0; }; mkdir -p ci/afb39-r3/flights && cd flyDiy && printf '%s\n' 'a 3,2.6' 'b -3,-2.6' | xargs -P 2 -L 1 sh -c 'f=../ci/afb39-r3/flights/c172_HOME_$0; FLYDIY_GROUND_RASTER=1 node --max-old-space-size=4096 tools/pilot_trace.js c172 --world jolene --from HOME --to HOME --stand --taxi-in --wind $1 --max 1200 --csv $f.csv > $f.log 2>&1; echo "EXIT $?" >> $f.log; echo "c172_HOME_$0 exit $(tail -1 $f.log)"' ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh afb39-r3
 
 # parsed table (ID STATUS | first failing line)
 MAPBAKE PASS
@@ -174,3 +175,4 @@ BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-10T07:17:49Z
 === CMD exit=0 2026-12-10T07:17:59Z
 === CMD exit=0 2026-12-10T07:23:23Z
+=== CMD exit=0 2026-12-10T07:32:20Z
