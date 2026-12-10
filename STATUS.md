@@ -7,6 +7,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **fleet-page-1**, started 11:48Z
 - **perf-blocks-4 steps 3-4**, started 11:48Z
 - **pilot-t4rest**, started 12:34Z: partial, 2026-12-10T13:43:44Z:; CW_m: exit 0; CW_nn: exit 0; CW_p9: exit 0; GH_HOME_m: exit 0; GH_HOME_p9: exit 0; GH_w3_m: exit 0; GH_w3_p9: exit 0; J16_m: exit 0; J16_p9: exit 0; NEED_joined: exit 0; NEED_tile: exit 0; TF_nn_dc3: RUNNING; TF_nn_stearman: RUNNING
+- **fleet-dry-2**, started 13:45Z
 
 ## Waiting beside the queue (side worktrees)
 - **perf-blocks-4 steps 3-4** (Perf Lead): PAVEMENT 3+3 and ROUNDTRIP 1+1 alone (--jobs=1), when my side jobs and the running queue job are done (no new queue job starts then), by 13:00Z at the latest.
