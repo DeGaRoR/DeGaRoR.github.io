@@ -648,7 +648,60 @@
       for (const p of vis.parts) for (const k in p.groups) scan(p.groups[k], p.stretch ? 0 : p.pivot[0], p.stretch ? 0 : p.pivot[1]);
     }
     if (!isFinite(low)) low = 0;
-    return { pitch: th, lift: -low };
+    // MAPREDS-PARKED (the user 6 Dec via A0: "they seat on their own wheels, with pitch and roll taken from the ground under
+    // them"): the three FEET - the left mains', the right mains' and the third wheel's tyre bottoms - in the holder's frame
+    // (u along the nose, +x after the turn; v = -z), where seatOf stands them on the ground. None without the three (floats,
+    // the wheel-less): those stand level as before
+    const side = k => wh.m.filter(p => p.kind === k);
+    const foot = ps => { let x = 0, y = 0, z = 0; for (const p of ps) { x += p.pivot[0]; y += p.pivot[1]; z += p.pivot[2] || 0; } x /= ps.length; y /= ps.length; z /= ps.length;
+      return [+(-(x * cs - y * sn)).toFixed(4), +(-z).toFixed(4)]; };
+    const feet = side('mainsL').length && side('mainsR').length && wh.t.length ? [foot(side('mainsL')), foot(side('mainsR')), foot(wh.t)] : null;
+    return feet ? { pitch: th, lift: -low, feet } : { pitch: th, lift: -low };
+  }
+
+  // MAPREDS-PARKED: the feet of a record - the stance's own, or (a cooked record from before the feet: its header carries
+  // the mains' pivots in shapeVis and the gear's box) the mains from their pivots and the third wheel at the gear box's far
+  // end along the nose, on the centreline
+  function feetOf(rec, st) {
+    if (st && st.feet) return st.feet;
+    const sv = rec && rec.shapeVis, gb = rec && Array.isArray(rec.hitbox) ? rec.hitbox.find(b => b.name === 'gear') : null;
+    if (!st || !sv || !sv.parts || !gb) return null;
+    const cs = Math.cos(st.pitch), sn = Math.sin(st.pitch);
+    const mean = k => { const ps = sv.parts.filter(p => p.kind === k); if (!ps.length) return null; let x = 0, y = 0, z = 0;
+      for (const p of ps) { x += p.pivot[0]; y += p.pivot[1]; z += p.pivot[2] || 0; } x /= ps.length; y /= ps.length; z /= ps.length; return [-(x * cs - y * sn), -z]; };
+    const L = mean('mainsL'), R = mean('mainsR');
+    if (!L || !R) return null;
+    const um = (L[0] + R[0]) / 2, ut = Math.abs(gb.min[0] - um) > Math.abs(gb.max[0] - um) ? gb.min[0] : gb.max[0];
+    return [L, R, [ut, 0]];
+  }
+  // the seat: the feet stood on ground(x, z) from a holder at (x, z) turned by yaw (rotation.y) - the plane through the
+  // three feet's ground heights, h = h0 + a u + b v in the holder's frame (pure: GATE PARKED 2b proves it)
+  function seatOf(feet, x, z, yaw, ground) {
+    if (!feet || feet.length !== 3 || typeof ground !== 'function') return null;
+    const c = Math.cos(yaw || 0), s = Math.sin(yaw || 0);
+    const P = feet.map(([u, v]) => [u, v, ground(x + u * c + v * s, z - u * s + v * c)]);
+    if (P.some(p => !Number.isFinite(p[2]))) return null;
+    const du1 = P[1][0] - P[0][0], dv1 = P[1][1] - P[0][1], dh1 = P[1][2] - P[0][2];
+    const du2 = P[2][0] - P[0][0], dv2 = P[2][1] - P[0][1], dh2 = P[2][2] - P[0][2];
+    const D = du1 * dv2 - du2 * dv1;
+    if (Math.abs(D) < 1e-6) return null;
+    const a = (dh1 * dv2 - dh2 * dv1) / D, b = (du1 * dh2 - du2 * dh1) / D, h0 = P[0][2] - a * P[0][0] - b * P[0][1];
+    return { a, b, h0, pitch: Math.atan(a), roll: Math.atan(b), feet: P };
+  }
+  // stand a holder on its seat (once, before its world matrix is read: the craft frame and the weathering read it): the
+  // yaw, then the up turned to the plane's normal about the holder's own axes, at the plane's height. A level seat (the
+  // flattens) keeps the holder as place() stood it, to the bit
+  function seatGrp(THREE, grp, rec, st) {
+    const U = grp && grp.userData;
+    if (!U || typeof U.ground !== 'function' || U.seat !== undefined) return;
+    const S = seatOf(feetOf(rec, st), grp.position.x, grp.position.z, U.yaw || 0, U.ground);
+    U.seat = S || null;
+    if (!S) return;
+    if (Math.abs(S.a) < 1e-4 && Math.abs(S.b) < 1e-4 && Math.abs(S.h0 - grp.position.y) < 1e-4) return;
+    const up = new THREE.Vector3(0, 1, 0), n = new THREE.Vector3(-S.a, 1, -S.b).normalize();
+    grp.quaternion.setFromAxisAngle(up, U.yaw || 0).multiply(new THREE.Quaternion().setFromUnitVectors(up, n));
+    grp.position.y = S.h0;
+    grp.updateMatrix();
   }
 
   // ---- what shows at which level ---------------------------------------------------
@@ -1738,6 +1791,7 @@ self.onmessage = function (e) {
   function build(THREE, rec, grp) {
     if (!rec.geos) rec.geos = new Map();
     const st = rec.stance || (rec.stance = stance(rec.vis));
+    if (grp) seatGrp(THREE, grp, rec, st);   // MAPREDS-PARKED: on its own wheels, before the craft frame reads the holder
     const lod = new THREE.LOD();
     lod.name = 'parked:' + rec.key;
     const models = [];
@@ -1874,12 +1928,16 @@ self.onmessage = function (e) {
   }
   // stand one at (x, y, z) turned by yaw (rotation.y); returns the group at once
   // — filled now when the key is captured, or when its capture lands
-  function place(THREE, key, x, y, z, yaw) {
+  // MAPREDS-PARKED: opts.ground(x, z) -> the ground's height: the holder seats on its own wheels there when it fills
+  // (seatGrp: the pitch and the roll the ground under its three feet gives); without it, level at y as before
+  function place(THREE, key, x, y, z, yaw, opts) {
     key = staticKey(key);
     const grp = new THREE.Group();
     grp.name = 'parkedAt:' + key;
     grp.position.set(x, y, z); grp.rotation.y = yaw || 0;
     grp.userData.parkedKey = key;
+    grp.userData.yaw = yaw || 0;
+    if (opts && typeof opts.ground === 'function') grp.userData.ground = opts.ground;
     // G2222: with FLYDIY_FLEET a `mine:` key is the FLEET's - decoded from its bake (made in the garage when it was saved),
     // never captured here; a key with no bake (or a stale one) leaves its holder empty
     if (fleetOn() && isMine(key)) {
@@ -2185,7 +2243,7 @@ self.onmessage = function (e) {
 
   const trisOf = grp => { let n = 0; grp.traverse(o => { if (o.isMesh && o.geometry && o.visible) { const g = o.geometry; n += (g.index ? g.index.count : g.attributes.position.count) / 3; } }); return n; };
 
-  W.PARKED = { staticTrio: STATIC_TRIO, staticKey, keys, specOf, capture, captureAll, place, build, stance, hitboxOf, records: REC, pending: PENDING,
+  W.PARKED = { staticTrio: STATIC_TRIO, staticKey, keys, specOf, capture, captureAll, place, build, stance, feetOf, seatOf, hitboxOf, records: REC, pending: PENDING,
                async: false, flush, whenIdle, queued: () => ASYNC.queue.length + (ASYNC.run ? 1 : 0),   // G680: the roll-out screen's door
                fleetBusy: () => FLEET.busy,   // (EDITOR-WINS 1a: a fleet bake holds a foreign aeroplane in the editor - the edit history waits)
                LEVELS, CUT, WEAR, ready: false, boxes: false, cleanCapture: !W.__parkClean0 /* G2220: false re-opens the capture leak (the gate's negative control; ?parkclean=0) */, decodeImages, L0: false /* the interior rung, shelved: G571 */, quiet: false, trisOf, drawBoxes, exteriorMesh, cloneBlock, copyBlock,

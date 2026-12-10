@@ -16,10 +16,13 @@
 //   2. ?profile=phone (trip 'reload', the default until the S20 times the switch): the garage alone (FLYDIY_WORLD 'none'),
 //      Test stores the intent and reloads, as since G3791 - unchanged.
 //   THE GARAGE NEVER DROPS (the user via A0, 30 Nov 01:30: "don't downgrade the garage resolution in any case" - the phone's
-//   render scale, the laptop preset's 0.5, is the flight's only): on both pages the garage is drawn at its pixel ratio of today
+//   render scale, the laptop preset's - 1 since the user's 4 Dec, 0.5 before - is the flight's only): on both pages the garage is drawn at its pixel ratio of today
 //   (min(devicePixelRatio, 1.75)) and a draw scale of 1 (FLYDIY_AA.report().drawScale) - after the world is built behind it,
 //   after a graphics row is changed in it (GFX.set scale 0.5), after each way back - while the flight draws at the GFX scale.
 // Usage: node --max-old-space-size=8192 tools/_phonetrip_check.js     (several minutes; exit 1 on a failure)
+// RE-PINNED 8 Dec (REDS): the user's 4f176f1f8 (4 Dec, "full render scale") set the laptop preset - the phone's - to scale 1:
+// the flight on Test 1 and 2 draws at the GFX scale, now 1 (was 0.5). flightRes takes the scale it wants; the garage rows
+// (draw scale 1 after the player picks 0.5 in it) unchanged. Nothing loosened.
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
@@ -46,10 +49,10 @@ async function garageRes(P, W, what) {
   const pr = R && R.getPixelRatio ? R.getPixelRatio() : NaN, want = Math.min(W.devicePixelRatio || 1, 1.75);
   ok(inShed(W) && Math.abs(pr - want) < 1e-6 && !!A && A.drawScale === 1, 'the garage keeps its resolution ' + what + ' (pixel ratio ' + pr + ' of ' + want + ', draw scale ' + (A && A.drawScale) + ', the GFX scale ' + (W.GFX && W.GFX.get().scale) + ', buffer ' + (A && A.buf) + ')');
 }
-async function flightRes(P, W, what) {
+async function flightRes(P, W, what, want) {
   await P.until(() => false, 600);
   const A = W.FLYDIY_AA && W.FLYDIY_AA.report ? W.FLYDIY_AA.report() : null, g = W.GFX && W.GFX.get().scale;
-  ok(!inShed(W) && !!A && A.drawScale === g && g === 0.5, 'the flight draws at the phone\'s render scale ' + what + ' (draw scale ' + (A && A.drawScale) + ', the GFX scale ' + g + ', buffer ' + (A && A.buf) + ')');
+  ok(!inShed(W) && !!A && A.drawScale === g && g === want, 'the flight draws at the phone\'s render scale (' + want + ') ' + what + ' (draw scale ' + (A && A.drawScale) + ', the GFX scale ' + g + ', buffer ' + (A && A.buf) + ')');
 }
 const trips = W => W.FLYDIY_TRIPS || [];
 async function trip(P, W, kind, press) {
@@ -78,7 +81,7 @@ async function trip(P, W, kind, press) {
     const o = await trip(P, W, 'rollout', ask);
     ok(o.done && !inShed(W), 'Test ' + n + ' rolls out IN THE PAGE (trip ' + o.ms + ' ms, wall ' + o.wall + ' ms; steps ' + o.ran.join(',') + ')');
     if (n === 1) ok(!!G && G.done && !G.running, 'after the first Test the world is built (garage first ran ' + (G && G.ms) + ' ms' + (G && G.held ? ', under the roll-out\'s screen' : '') + ')');
-    await flightRes(P, W, 'on Test ' + n);
+    await flightRes(P, W, 'on Test ' + n, 1);   // (the laptop preset's 1, the user's 4 Dec)
     const s0 = simT(); await P.until(() => false, 4000); const s1 = simT();
     ok(s1 > s0, 'the aeroplane flies on the test field (sim t ' + s0 + ' -> ' + s1 + ')');
     const i = await trip(P, W, 'rollin', back);

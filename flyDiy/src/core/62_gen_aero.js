@@ -2230,7 +2230,7 @@ function genParams(S, fr, strips) {
       const det = ax * by - ay * bx || 1;
       // design X = al a + be b, design Y = ga a + de b; the shaft (downthrust +) = cos(t) X + sin(t) Y
       const al = by / det, be = -ay / det, ga = -bx / det, de = ax / det;
-      return S.engines.map(e => { const t = (+e.tilt || 0) * Math.PI / 180, c = Math.cos(t), s = Math.sin(t);
+      return S.engines.map(e => { const t = (+e.tilt || 0) * Math.PI / 180, c = CORE_MATH.cos(t), s = CORE_MATH.sin(t);
         return [c * al + s * ga, c * be + s * de]; });
     })() } : {}),
     // G194: per engine, the hand and the side (the viewer spins each prop by

@@ -32,6 +32,10 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const GD = require(path.join(ROOT, 'src', 'viewer', 'ground_deposit.js'));
 const MR = require(path.join(ROOT, 'tools', 'mud_roll.js'));
+// JOIN-PARITY (REDS 9 Dec): the aeroplanes are the spec the GAME flies (tools/_load_build.js: the page's load chain and join),
+// never the saved file as written - GATE JOINPARITY section 5. One load per plane, shared by every section.
+const LB = require(path.join(ROOT, 'tools', '_load_build.js'));
+const SPECS = {}, specOf = k => SPECS[k] || (SPECS[k] = LB.loadValidated(k).spec);
 const SHOW = process.argv.includes('--show'), SELF = process.argv.includes('--selftest');
 const fails = [], say = s => console.log(s), fail = s => { fails.push(s); say('  FAIL ' + s); }, ok = (c, s) => { if (!c) fail(s); else if (SHOW) say('  ok ' + s); };
 
@@ -82,8 +86,8 @@ const grp = (lab, nx, ny, nz) => {
   if (/^sheet:(body|aluminium|taper|floorLoop)/.test(lab)) return 'body ' + f;
   return null;
 };
-function plane(name, file, want) {
-  const raw = JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8')), spec = raw.spec || raw;
+function plane(name, key, want) {
+  const spec = specOf(key);
   const R = MR.run(spec, { seed: 7 });
   const st = R.stats, C = MR.coverBy(R, grp), m = k => (C[k] ? C[k].mean : 0);
   say(name + ': grid ' + st.dims.join('x') + ' (' + st.occupied + ' airframe cells) ' + st.msGrid + ' ms, 20 s run ' + st.msAll + ' ms; thrown ' + st.emitted + ', hits ' + st.hits + ', coat ' + st.coat.toFixed(3));
@@ -99,7 +103,7 @@ const clean = (m, C, name) => {
   ok(m('cowl top') < 0.01, name + ' cowl top clean (' + m('cowl top').toFixed(3) + ')');
   ok(m('body top') < 0.01, name + ' fuselage top clean (' + m('body top').toFixed(3) + ')');
 };
-const cub = plane('CUB', 'builds/cub_2026-09-20_corrected.json', (m, C) => {
+const cub = plane('CUB', 'cub', (m, C) => {
   ok(m('leg front') > 0.1 && m('leg side') > 0.15, 'CUB gear legs hold mud (front ' + m('leg front').toFixed(3) + ', side ' + m('leg side').toFixed(3) + ')');
   ok(m('leg back') < m('leg front') / 3, 'CUB a leg\'s lee under a third of its front (' + m('leg back').toFixed(3) + ' vs ' + m('leg front').toFixed(3) + ')');
   ok(m('body under') > 0.02 && (C['body under'] || { max: 0 }).max > 0.6, 'CUB the belly holds mud (mean ' + m('body under').toFixed(3) + ', max ' + (C['body under'] || { max: 0 }).max.toFixed(2) + ')');
@@ -128,14 +132,17 @@ const scen = (name, spec, S, o) => MR.run(spec, Object.assign({ seed: 7, S, scen
 // 0.07 m2) and a few drawn clods decide them, so one seed is a coin - over 8 seeds the Cub's fin front read 0.03-0.46 on the
 // same law, and master's 6 extra triangles (L40d) reshuffled seed 7's throw and flipped three rows. The mean over SEEDS
 // is the claim; the cover of one run is a sample of it.
-const SEEDS = [1, 2, 3, 4, 5, 6];
+// 24 SEEDS (REDS 9 Dec, A0's yes): the fin front reads bimodal per seed (0.03-0.08 or 0.24-0.51), so 6 seeds' standard error
+// (~0.07) was the size of the 0.1 limit; over 24 h102 reads 0.175 and h103 0.111 - WS-241's brake parts on the leg are real
+// targets and take a third of the fin's mud (real, owned by WS-241, no action). The limits are unchanged.
+const SEEDS = Array.from({ length: 24 }, (_, i) => i + 1);
 function seedMean(name, spec, S, keys, o) {
   const acc = {}; keys.forEach(k => acc[k] = 0);
   for (const seed of SEEDS) { const F = pb(MR.run(spec, Object.assign({ seed, S, scen: name }, o || {}))); keys.forEach(k => acc[k] += F(k).mud / SEEDS.length); }
   return acc;
 }
 {
-  const raw = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds/cub_2026-09-20_corrected.json'), 'utf8')), spec = raw.spec || raw;
+  const spec = specOf('cub');
   const Hr = scen('heavy', spec, cub.S), M = pb(cub), H = pb(Hr), H0 = pb(scen('heavy', spec, cub.S, { thrust: 0 }));
   const Dr = scen('dust', spec, cub.S), D = pb(Dr), D0r = scen('dust', spec, cub.S, { thrust: 0 }), D0 = pb(D0r);
   if (SHOW) for (const [nm, F] of [['mud', M], ['heavy', H], ['heavy, no prop', H0], ['dust', D], ['dust, no prop', D0]])
@@ -171,11 +178,11 @@ function seedMean(name, spec, S, keys, o) {
 }
 // the LOW WING (the Jodel): the throw reaches the wing's underside, heavy mud more - the same law as the Cub's, the geometry decides
 {
-  const raw = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds/jodel_2026-09-20_corrected.json'), 'utf8')), spec = raw.spec || raw;
+  const spec = specOf('jodel');
   const R = MR.run(spec, { seed: 7 }), Ms = seedMean('mud', spec, R.S, ['wing under']), Hs = seedMean('heavy', spec, R.S, ['wing under']);
   ok(Ms['wing under'] > 0.1 && Hs['wing under'] > Ms['wing under'] + 0.02, 'G1 JODEL (low wing) mud reaches the wing undersides (' + Ms['wing under'].toFixed(2) + ' over ' + SEEDS.length + ' seeds), heavy mud more (' + Hs['wing under'].toFixed(2) + ')');
 }
-const c172 = plane('C172', 'builds/cessna172r_2026-11-08.json', (m, C) => {
+const c172 = plane('C172', 'metal', (m, C) => {
   ok(m('leg side') > 0.3 && m('gear side') > 0.5, 'C172 legs and fairings caked (leg ' + m('leg side').toFixed(3) + ', fairing ' + m('gear side').toFixed(3) + ')');
   ok(m('leg back') < m('leg front') / 3, 'C172 a leg\'s lee under a third of its front (' + m('leg back').toFixed(3) + ' vs ' + m('leg front').toFixed(3) + ')');
   clean(m, C, 'C172');
@@ -200,10 +207,10 @@ const c172 = plane('C172', 'builds/cessna172r_2026-11-08.json', (m, C) => {
 // ---- E. determinism ------------------------------------------------------------------------------------------------------
 {
   // (the headless scene is one: the C172's, built last, is the one still standing)
-  const raw = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds/cessna172r_2026-11-08.json'), 'utf8'));
-  const R2 = MR.run(raw.spec || raw, { seed: 7, S: c172.S });
+  const spec = specOf('metal');
+  const R2 = MR.run(spec, { seed: 7, S: c172.S });
   ok(Math.abs(R2.G.mass - c172.G.mass) < 1e-6 && R2.stats.hits === c172.stats.hits, 'E1 the same seed, the same deposit (' + R2.stats.hits + ' hits, mass ' + R2.G.mass.toFixed(2) + ')');
-  if (SELF) { const R3 = MR.run(raw.spec || raw, { seed: 8, S: c172.S }); say('  selftest: another seed gives ' + R3.stats.hits + ' hits (must differ from ' + c172.stats.hits + ')'); if (R3.stats.hits === c172.stats.hits && Math.abs(R3.G.mass - c172.G.mass) < 1e-6) fail('selftest: the seed does not reach the throw'); }
+  if (SELF) { const R3 = MR.run(spec, { seed: 8, S: c172.S }); say('  selftest: another seed gives ' + R3.stats.hits + ' hits (must differ from ' + c172.stats.hits + ')'); if (R3.stats.hits === c172.stats.hits && Math.abs(R3.G.mass - c172.G.mass) < 1e-6) fail('selftest: the seed does not reach the throw'); }
 }
 // ---- F. THE EDGE (A0, 15 Nov: the first pictures' belly "hard voxel squares", "the user will call that slapped too") ----
 {

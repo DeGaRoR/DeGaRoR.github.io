@@ -321646,3 +321646,144 @@ The user's OK 6 Dec via A0: left = menu, hangar switch, plane name (kept); top r
   Cessna's engine x row, "no tool flies a validated build raw") - THE SAME 4 with R5 (1) taken out (jp_noR51.log),
   and WS-260 does not touch the node chain: master's own after hotfixes 78-82 (FIN-FOLD's re-capture), master's
   run: claude/ci-results-ew29-master-jp.
+
+### WS-241 - THE BRAKES DRAWN AS PARTS (the user: the brake models matter)
+- What a card's gear.brakes says is now drawn at the wheel (_gear_gen.js, _cage_gear.js): the disc (a turned rotor on
+  the hub, a caliper reaching both faces, its torque plate on the axle flange), the double (two pucks a wheel, the rotor
+  clamped to 1.16 x the bead so it clears the 8" rim's seat), the drum and the heel drums (a backing plate, its anchor
+  arm), the sailplane drum. The line runs up the leg to the fuselage (a pigtail at the port; a lever leg's hose in the
+  arm's dark bag, under the axle boss, to a swivel). In the cockpit (_cage_crew.js): toe pedals, heel pedals or the
+  hand lever, by brakeCtl; the hand brake is drawn with the pilot's pedals (no second station copy).
+- GATE BRAKEDRAW (tools/_brake_draw_check.js, new): every kind on 8" and the bush wheels - the parts on the leg's side,
+  the rotor true on the axle and inside the rim's seat, the caliper on both faces, the line's pigtail at its port. It
+  reads the game's own spec (_load_build.js gameSpec), so JOINPARITY's census does not list it.
+- Gates (cloud, 5a368ab1f): BRAKEDRAW, CLIP, GEAR, RETRACT, WILGAGEAR PASS; JOINPARITY = master's 4 (metal Cessna and
+  twin float node = page, the metal Cessna's engine nodes, the raw-tool census); BUILT + COMMITHYGIENE PASS on the box.
+- Stills (SwiftShader, plane_shot at:<the left wheel>): the MiniMax's drum and the Ruckus's disc. The Ruckus's
+  balloon tyre hides the caliper from outside; a C172 with spats shows nothing (no gear.brakes on that card).
+- Lesson: plane_shot close:<az>/<el>/<dist> aims at the aeroplane's middle; a wheel needs at:<x>/<y>/<z>/... in the
+  layers' frame (the edWheelL box centre, measured with _scene_headless sceneBuild).
+### RUFUS-RESTAMP ready-1 (9 Dec, * Garage / EDITOR-WINS): the story's Rufus re-stamped under physics 10 - GATE BENCH green
+
+- The user, 8 Dec 19:30 (via REDS / A0): "Re-stamp the rufus". BENCH's two SHIPPED_CERTS rows were red: the stamp predated
+  PHYSICS_V 10 (PHYSICS-AUDIT step 1, 5cb00ef4b), and the load door's body had moved cc88a9ce -> 1a66f8b1 - the tail group
+  alone (a1299d14 -> 3e04a951): the join states tail.ctl / stabUp / stabDn since STABILATOR (af27a5688, 1 Dec). Real changes.
+- How (the gate's header): the game page (master 8d036cae7, SwiftShader, phone profile), the file through the fleet's Import
+  (#gFile), the bench check pressed (BENCH_RUN('shake')), GARAGE_SPEC.json() saved. FLIES A CIRCUIT, design pass, f3
+  4bb73245, spec 10, physics 10, passed true. The wing loading HELD is a line of the bench check now (6 Dec, one check, two
+  stickers), so the plaque's separate 'load' row is gone, as the game writes it. The flight stays on 58f5a348 (G3780 R6).
+- The file: the plaque and log are the game's; the spec is the file's byte for byte (the game's 34 normalising differences -
+  defaults filled, li_flood, regW - not taken, as G3914). SHIPPED_CERTS: page 4bb73245, door 1a66f8b1, flight 58f5a348.
+- The rig, reusable for the next re-stamp: D:/Dev/_tmp/editor-wins/rufus/restamp.js (load, press, save; CPU_WEIGHT=2 - a
+  SwiftShader Chrome) and compose.js (the file's spec kept, the game's plaque + log; refuses if the flight's fp moves).
+- Gates (tree eca8e13c2): BENCH, NACELLE, ULTRALIGHT, COMMITHYGIENE, LIVERY, SKINMAT - all PASS. No build: the file is not
+  in the bundle.
+### WS-252 - THE BATTERY PLACED BY HAND (Instruments: station, height, side)
+- spec.systems.battPlace = { st, y, x }, each key only when its row is set; absent = the firewall's lower pair, as before.
+  The core (60_gen_spec genBattPlace) snaps st to the nearest ring 0..n-2 and bills the battery on that ring's four nodes
+  (bilinear weights; parts.battAt records it); the starter cable's feed runs from that ring; clampSpec normalises the key.
+  The frame's rings have one home now (genRingXs / genRingST / genRingCabSub; 61_gen_frame uses them unchanged).
+- The garage: three slider rows under the battery tiles (_cage_panel.js). _cage_eng.js battDraw draws the case, strap and
+  terminals on the billed ring inside its section (ring 0 on the firewall's forward face; the bay's own box off once
+  placed); _cage_join.js calls it once the datum is measured.
+- GATE BATTPLACE (tools/_battplace_check.js, new, tier full): billed where drawn, every ring inside its section, ring 0 on
+  the firewall. GATE JOINPARITY check 6: judged on the Super Petrel (lead battery and starter; its unplaced node = page
+  holds, 9.16e-16): placed by hand at { st 0.45, y 0.5, x 0.4 } the rows ride node's load chain, the battery is billed on
+  the same ring and role on both paths, and node = page at the gate's TOL 1e-9. The metal Cessna's placed line is a
+  REPORT only: its unplaced build already differs (node 0 8.48475 vs 8.47722 kg, check 1, master's own red), so a
+  placement spread over those masses can never match at TOL.
+- Gates (cloud green-b 0467d219a, green-b2 4082cdf76): BATTPLACE, POD, CONTRACTS, BUILT, COMMITHYGIENE PASS; ENGCONFIG,
+  BENCH and JOINPARITY = master's lines (JOINPARITY's 4: metal Cessna and twin float node = page, the metal Cessna's
+  engine nodes, the raw-tool census), the Petrel's three check 6 lines PASS.
+
+
+### GARAGE-PHONE-1 - THE PHONE GARAGE TAPPED WITH A REAL FINGER (* Garage · phone UI, 7-8 Dec; WS-239's touch half)
+- GATE PHONETAP (tools/_phonetap_check.js, core, ~2.5 min, a browser run = 2 CPU tokens): the phone garage (375x812,
+  touch) on the T-RUEX and the Cub through the COMMON RIG (tools/page_rig.js: metrics + touch + seed; SwiftShader, no GPU
+  slot), tapped with CDP Input.dispatchTouchEvent - the browser makes the click a finger makes, so a preventDefault, a
+  capture or a cover that eats it shows (GARAGETAPS hand-dispatches: its "every control acts" half). Rows: the sheet's
+  tabs; the views (Design hidden outside the new-plane flow: reported); a Finish control changes the aeroplane (P, the
+  spec - the livery lives there - or its own lit); a knob dragged in Wear and Shape; EDITOR_SET_VIEW x4; the top bar; the
+  floating cards in portrait AND landscape; no page exception; no shader program that fails to compile. --sweep (every
+  control, a report), --only cards, --no-cards.
+- PHONE BUG 1 (A0 / * Garage 7 Dec): --ws-left stays the desktop's 320 px on a phone while its view starts at 0. The
+  music's now-playing line (#musicNow) sat at calc(var(--ws-left) + 22px): off the screen over the tab bar in portrait.
+  The update pill (#updNow) sat at bottom:128 over the sheet's rows in portrait and over the sheet in landscape. Both now
+  sit in the VIEW's box through phone.css's tokens (--ph-vw / --ph-vh: the box #c is sized from), so they follow the
+  divider and a turn of the phone: phone.css #musicNow (!important over music.js's inline place), update_now.js's phone
+  rule. The bench's run / award cards already had theirs (phone.css G3060, on the sheet). A place taken in px at show
+  time went stale on a turn (the first try: the line off the top in landscape) - tokens, not a rect, for what stays up.
+- PHONE BUG 3 (found by the gate on master 267dcba17, 9 Dec): the BUG PILL (bug_pill.js #bugPill, style.css left:12
+  bottom:12, z 9985) stood on the phone's tab bar in portrait and ate every tap on the PARTS tab. phone.css stands it at
+  the view's foot (the same tokens), without !important so a pill the player dragged stays put (card_drag writes left/top
+  inline). The update pill is lifted to 40 px over the view's foot so it never covers the bug pill or the music line; the
+  cards row now fails a card on another card in the view.
+- PHONE BUG 2: since RAIN 10 (d3e9860d8) the GLASS program failed to compile on the phone's lite tier ("'aeroRainD' :
+  undeclared identifier"): aeroskin.js's glass chunk read the rain values the weather prelude declares, and aeroLite()
+  injects no prelude - no canopy / window glass drawn on a phone. #ifdef AEROWX_NL (the prelude's own define) round the
+  block. Red on master for both builds (the shaders row), green here.
+- Tool traps (also in flydiy-notes/lanes/GARAGE.md "The phone"): judge a tap by STATE (#edPartName rewrites 400+ nodes on
+  any tap); a CLOSED <details> keeps its rows laid out (getBoundingClientRect says visible, checkVisibility says no);
+  scrollIntoView left #edProps at 0 - scroll the scroller as a swipe does; re-find a control by its label at each tap (a
+  tap rebuilds the panel); update_now.js hides its pill on a headless UA (?update=1 shows it).
+
+### GARAGE-PHONE-2 - THE ONE-TAP PHONE BENCH (* Garage · phone UI, 9 Dec; A0 8 Dec: the phone's render scale, no GPU slot)
+- The user (via A0, 8 Dec): "On the phone, we have to check the performance for the resolution. On PC, never by default."
+  The box's GPU says nothing about a phone, so the PHONE measures itself. src/viewer/phone_bench.js (build list after
+  phone.js): without ?phonebench= it only sets window.PHONE_BENCH {state:'off'} - nothing runs, nothing is drawn.
+- THE URL: <site>/flyDiy/?profile=phone&testflight=1&phonebench=1 - the test flight boots; once it flies (mode-fly, the
+  cover gone, FLIGHT_PROBE.sim().t rising) the bench waits 5 s, then turns the frame cap off (FLYDIY_PACE 'off': a 30 cap
+  reads 33 ms at every scale) and the automatic scale off, and holds the render scale at 1, 0.75, 0.5 and 1 again (the
+  second 1 reads a phone that heats up), each 4 s settle + 20 s measure: the rendered frames' intervals (rAF; median,
+  p90, p99, fps, % over 33 / 50 ms), the AA buffer, and the page's work per drawn frame. Then everything is put back
+  (scale, auto, cap - also when a phase throws) and a card shows the table with Share (the share sheet, a .json file),
+  Save (a download) and Close; 48 px buttons. ?phonebench=quick = 4 s phases; &pbms=<ms> any length (the gate).
+- The work per frame: the loop hands it to FLYDIY_PACE.end(workMs, ..., held) every frame, but the pace keeps it
+  (state().workMs) only in 'auto' - with the cap off it reads 0. The bench wraps PACE.end for a phase (held frames
+  skipped) and puts it back. Work well under the interval = the GPU is the wall (the scale helps); work near it = the CPU.
+- GATE PHONEBENCH (tools/_phonebench_check.js, core, < 1 s, vm): no flag = nothing; the stats; a quick run waits for the
+  flight, flies 1/.75/.5/1, cap and auto off during and the player's own back after, the work read off end (not the held
+  frames, not the off cap's 0) and end put back, the log's fields, the card's three buttons; a thrown phase restores all.
+- Seen end to end on the box (page_rig, SwiftShader, 375x812 dpr 2, quick): 4.6 fps at 1, 6.7 at 0.75, 10.8 at 0.5,
+  4.5 at 1 again - the software GPU, not a phone; the log and the card work. The phone default scale is proposed from
+  the user's numbers (a phone-only row in profile.js if it goes below 1; no PC preset defaults below 1).
+
+### JOINPARITY-GARAGE ready-1 (9 Dec, * Garage / EDITOR-WINS): JOINPARITY section 5 loses the Garage lane's four tools
+
+- REDS, 9 Dec: section 5 (every loader of a validated build goes through tools/_load_build.js) was red on master for
+  _garagetaps_check, _precise_check, _qscut_check and large_hangar_store_shot. A0's law: a declared door needs its reason
+  (the build loaded as the player loads it), and whatever can go through the load door does.
+- Through the load door (2):
+  - _qscut_check names the Cub through LB.VALIDATED.cub.build and runs quickshot with --door, the join's spec.
+  - large_hangar_store_shot's one node build (the roster's footprints for the packer) reads LB.gameSpec. The feet match
+    the raw migrated spec's, except the Jodel's tail: 4.5 m raw against the game's 4.4.
+- Page doors (2), DOORS.page:
+  - _garagetaps_check and _precise_check give plane_shot.js the file's PATH only.
+  - plane_shot boots the real garage and sets that file on the fleet's Import button (#gFile, DOM.setFileInputFiles ->
+    garage.js readFile -> loadSpec), the player's own door. There is no node build, no GARAGE_SPEC.set and no storage
+    seeding.
+- Gates (tree 2nd commit): QSCUT PASS, COMMITHYGIENE PASS. JOINPARITY: section 5 no longer names these four; still
+  red on section 1 (metal Cessna, twin floats: REDS's) and on five other tools in section 5 (large_hangar_shot,
+  _beta_check, _muddeposit_check, _tutorlock_check, _unify_check).
+
+### 9 Dec 17:00 - the bench batch (A0 Assist): gates NOT re-run on the merged tree
+
+The 17:00 batch (hotfix 123, 124, 125, 128, 133, 138, 139, 143, 147, 148 on master c5dbb1c98) landed on a cut slice: the box had no time for the full one before the 17:30 bench build, and the cloud workers returned nothing after 11:45. Run on the merged tree: BUILT, COMMITHYGIENE, JOINPARITY, TUTORLOCK, STORAGE, STORY, UISMOKE, the phone gates (PHONETAP, UISMOKE-PHONE, UISMOKE-PHONEFLY, PHONEFX, GARAGETAPS, BUGPILL, CARDDRAG), SCENES, CHARS, PHONEBENCH, DASH, DMGDAMP, PAVEMENT, PAVEXACT, STRIPINC, RWYKIT, BATTPLACE, GFX, CONTRACTS.
+NOT re-run on the merged tree (each rests on its lane's own branch table) - REDS runs them first after 20:00: ARCHETYPES, DMGFABRIC and ENGCONFIG (corrected 9 Dec evening: first listed as run, but that slice died before they finished); FRAMECOST (never run on the ladder tree before its push: 10 new rows against 4059b3de4, owner Perf Lead, no re-pin); the deform crash slice beyond DMGDAMP (DMGSCAR, TREECRASH, DMGCLUSTERS, DMGSETTLE, DMGWRECK, DMGDETERMINISM, ENGTORQUE); the pavement world gates (CONTACT, TERRAINMATCH, STRIPWORKER, RWYLIGHTS, WORLD, MICRO); the Chinook rows INTERIORCUT, COWL, PLANELISTS, HANGAR, CREWSYM, TANKMOUNT, RODROW, WS109; LOAD, LIVERY*, SKINMAT, BENCH; PAGERIG.
+Dropped to Thursday (A0): 122 spitfire-derived-1 (DERIVED never ran here) and 134 pilot-taxi-1 (its DESTTO/LINEUP/TAXICLEAR/TAILWHEEL table is on a 7 Dec base) - both reverted in the stack. 126 world-bench-1: held on FRAMECOST's cub garage:restore rows (0 -> 908 draws), rocks & ground's 126-2 pending.
+17:24 correction: 133 garage-phone-2 was ALSO reverted - GATE GFX red on the merged tree (src/viewer/phone_bench.js a device test outside welcome.js; master green); Thursday, with the phone bench's device test moved into welcome.js or declared. Final batch: 123, 124, 125, 128, 138, 139, 143, 147, 148.
+
+
+### GARAGE-PHONE-3 - the phone bench again, GFX green (9 Dec)
+garage-phone-2 was reverted at 17:24 (GATE GFX: "no device test outside welcome.js ... phone_bench.js 1 > 0"). The bench's log
+read navigator.userAgent itself; it now records welcome.js's own reading (W.WELCOME.env.ua), so welcome.js stays the one
+device test and GFX's list is untouched. Same bench, same URL: ?profile=phone&testflight=1&phonebench=1.
+TRAP: any new log or record that wants the browser's name takes it from W.WELCOME.env, never from navigator - GFX counts
+navigator.userAgent / userAgentData / location.host(name) / pointer:coarse / innerWidth< in every src file.
+
+### 9 Dec evening - hotfix 149, world-bench-3 (* World, rocks & ground): the ground cover options, and a SPARSER DEFAULT on test
+
+New graphics rows under terrain & vegetation: one amount per kind (grass, bushes & ferns, sticks & logs, rock amount, flowers), cover distance, rock style and fallen wood (classic / new, both start on classic), and three cheaper ground steps (textured, quick+, quick).
+THE DEFAULT PLANTING CHANGED: x1 is density-1 (cover_ring.js CUT: sticks x0.35, grass x0.7, flowers x0.5 of the planting before). The nearest rows to the old amounts are sticks x3, grass x1.5, flowers x2; ?covercut=0 plants the old amounts.
+STATUS OF THAT DEFAULT: accepted by the user for this test only (A0, 9 Dec evening), to be judged in the game. It is NOT the user's final word: they set the defaults after testing. Do not cite it as an approved look, and do not build further cuts on it.
+Also in it: the eye is placed at the roll-out's cut (app.js), so the forest no longer builds chunks round the shed's camera (the +5 parked draws of world-bench-2); a cover cell is built over several frames (cover-split-1).

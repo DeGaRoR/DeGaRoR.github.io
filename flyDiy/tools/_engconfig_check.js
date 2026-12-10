@@ -292,7 +292,12 @@ const ID_KEYS = ['builds/cub_2026-09-20_corrected.json', 'builds/jodel_2026-09-2
   //  ONE-CESSNA 15 Nov: the metal Cessna's row is THE Cessna's, list:50, above - one row)
   'bugReports/cessnaFloatsWOrks.json', 'tools/fixtures/test_copies/rufus_2026-10-18_certified.json',
   ...Object.keys(IDS)];
-for (const k of ID_KEYS) {
+// RETIRED 8 Dec 2026 (REDS, reds-16; the user 8 Dec 18:40 "retire the stale pins", A0: rows, not files): the identity rows. Each compared a build's def + 4 s flight digest to a pin
+// last taken 15-22 Nov; no train re-takes it, so every accepted core change since (PHYSICS_V 10, ENGINE-COOLING 5, WS-122, WS-231 ...)
+// left it red with nothing to tell an accepted move from a wrong one. The loop runs only under --pin now (the table printer), so the
+// rows can come back: run --pin on master, paste PIN, and remove the `if (PINMODE)` below. tools/retired/README.md.
+if (!PINMODE) console.log('  1 IDENTITY: retired 8 Dec (the build digests; tools/retired/README.md; --pin still prints the table)');
+if (PINMODE) for (const k of ID_KEYS) {
   let got;
   try {
     const def = C.buildGen(IDS[k] ? IDS[k]() : VAL_FILES.has(k) ? clone(LB.loadBuild(k).spec) : readSpec(k));

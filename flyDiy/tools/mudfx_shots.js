@@ -20,6 +20,14 @@
 //   mid-roll (IAS > 11): close (low, 3/4 rear, at the main wheel), rear34, front34 (the user's still's angle)
 //   late roll (IAS > 16): rear34, front34
 // Writes <out>/<tag>_<surface>_<eye>.png and <out>/<tag>_<surface>.json (base sha, GPU, the surface's check, every eye).
+//
+// --gpulog <file> (WS-246 cost, 8 Dec: the user wants the mud fx no dearer than the projections before): NO STILLS - the
+// same boot, surface and take-off, run with ?recgpu=pass:2 (PERF-TRACE 9, the recorder's GPU time by pass) and the dust
+// batch's OWN draw marked as a pass of its own ('dust': its mesh's onBeforeRender -> FLIGHT_REC.gpuMark('dust'),
+// onAfterRender -> gpuMark('scene pass') - so the dust's GPU time is read directly, not as the difference of two noisy
+// scene passes). The roll is marked 'seg:roll' (the pilot's ROLL to 4 s after lift-off) and the flight log is written to
+// <file>; read it with: node tools/gpu_passes.js <file> --mark roll [--against <other> --label-a A --label-b B].
+// --nobuild: the first boot's own aeroplane (the Cub), no garage set-up (a GPU turn's half minute).
 'use strict';
 const fs = require('fs'), path = require('path'), { execSync } = require('child_process');
 const PR = require(path.join(__dirname, 'page_rig.js'));
@@ -44,7 +52,9 @@ const say = s => console.log('[' + new Date().toTimeString().slice(0, 8) + '] mu
   const name = TAG + '_' + SURF;
   const rec = { at: new Date().toISOString(), tag: TAG, surface: SURF, look: LOOKN, day: DAY, tree, base: sha, build: BUILD, eyes: {}, trace: [] };
   const save = () => fs.writeFileSync(path.join(OUT, name + '.json'), JSON.stringify(rec, null, 1));
-  const q = ['day=' + DAY, opt('q', '')].filter(Boolean).join('&');
+  const GPULOG = opt('gpulog', null), NOBUILD = argv.includes('--nobuild');
+  const q = ['day=' + DAY, GPULOG ? 'recgpu=pass:2' : '', opt('q', '')].filter(Boolean).join('&');
+  if (GPULOG) rec.gpulog = GPULOG;
   const rig = await PR.start(Object.assign({ cap: CAP, page: 'index.html', size: opt('size', '1600x900'), q, name: 'mudfx_shots ' + name, headed: true },
     REPO ? { repo: path.resolve(REPO) } : {}));   // (--repo: the repo root holding flyDiy/, e.g. a worktree of master for the BEFORE set)
   rec.gpu = rig.gpu; rec.bootS = rig.bootS; rec.url = rig.url;
@@ -54,12 +64,14 @@ const say = s => console.log('[' + new Date().toTimeString().slice(0, 8) + '] mu
     // ---- the garage: the build, settled
     const ready = '(window.BOOT && BOOT.state === "gone" && !(typeof BOOT.busy === "function" && BOOT.busy()) && window.GARAGE_SPEC && window.FLIGHT_PROBE && !(window.CAGE_CREW_PENDING && CAGE_CREW_PENDING()))';
     for (let i = 0; i < 120; i++) { if (await ev(ready).catch(() => false)) break; await sleep(2000); }
+    if (!NOBUILD) {
     await ev('(()=>{window.GARAGE_SPEC.set(' + JSON.stringify(spec) + ');return 1})()');
     { let last = null, same = 0;
       for (let i = 0; i < 150; i++) { await sleep(2000); const sx = await ev(ready + ' ? JSON.stringify(GARAGE_SPEC.get()) : null').catch(() => null);
         if (!sx) continue; if (sx === last) { if (++same >= 2) break; } else { last = sx; same = 0; } } }
     await ev("(()=>{[...document.querySelectorAll('button,a,div')].filter(b=>/keep the current build/i.test(b.textContent||'')&&b.children.length===0).forEach(x=>x.click());return 1})()");
     say('build set at ' + Math.round((Date.now() - T0) / 1000) + ' s');
+    } else { rec.build = 'the first boot\'s own (--nobuild)'; say('no build set (--nobuild) at ' + Math.round((Date.now() - T0) / 1000) + ' s'); }
 
     // ---- THE SURFACE: HOME's strip in the premises record, recomposed the world editor's way
     rec.surf = await J(`(() => { const W = FLIGHT_PROBE.world(), o = {}, LOOK = ${JSON.stringify(LOOKN)}, CODE = ${CODE};
@@ -150,6 +162,42 @@ const say = s => console.log('[' + new Date().toTimeString().slice(0, 8) + '] mu
       save(); if (misses >= 2) throw new Error('two misses: stop (RIG-PROCEDURE 4)');
     };
 
+    // ---- --gpulog: the take-off timed, the dust's draw its own GPU pass, no stills
+    if (GPULOG) {
+      rec.hook = await J(`(() => { const F = window.DUST_FX && DUST_FX.make && DUST_FX.make(), R = window.FLIGHT_REC;
+        if (!F || !F.draw || !F.draw.mesh) return 'no dust draw'; if (!R || !R.gpuMark) return 'no FLIGHT_REC.gpuMark';
+        const m = F.draw.mesh, b0 = m.onBeforeRender, a0 = m.onAfterRender;
+        m.onBeforeRender = function () { R.gpuMark('dust'); return b0.apply(this, arguments); };
+        m.onAfterRender = function () { const r = a0.apply(this, arguments); R.gpuMark('scene pass'); return r; };
+        return 'ok'; })()`).catch(e => 'threw: ' + String(e.message || e));
+      say('the dust pass hook: ' + rec.hook); save();
+      if (rec.hook !== 'ok' && !(/(^|&)dust=0(&|$)/.test(q) && rec.hook === 'no dust draw')) throw new Error('the dust pass hook: ' + rec.hook);   // (?dust=0: the floor run, no dust to hook)
+      let last = null, marked = false, lift = 0;
+      const tEnd = Date.now() + Math.max(60, CAP - (Date.now() - T0) / 1000 - 40) * 1000;
+      while (Date.now() < tEnd) {
+        const s = await J("(()=>{const ap=FLIGHT_PROBE.ap(),sim=FLIGHT_PROBE.sim();return {ph:ap.phase,ias:sim&&sim.out?(sim.out.ias!=null?sim.out.ias:sim.out.V):null}})()").catch(() => null);
+        if (!s) { await sleep(200); continue; }
+        if (s.ph !== last) { rec.trace.push([((Date.now() - T0) / 1000).toFixed(1), s.ph, s.ias]); last = s.ph; say(s.ph + ' ias=' + s.ias); save(); }
+        if (!marked && s.ph === 'ROLL') { await ev("FLIGHT_REC.mark('seg:roll')"); marked = true; rec.rollAt = Date.now(); say('marked seg:roll'); }
+        if (marked && !lift && /LIFT|CLIMB/.test(s.ph || '')) lift = Date.now();
+        if (marked && ((lift && Date.now() - lift > 4000) || Date.now() - rec.rollAt > 60000)) break;
+        await sleep(150);
+      }
+      rec.rollS = marked ? +((Date.now() - rec.rollAt) / 1000).toFixed(1) : null;
+      if (!marked) throw new Error('no ROLL phase seen');
+      await ev("FLIGHT_REC.mark('seg:after')");
+      rec.drawn = await J('(()=>{const F=window.DUST_FX&&DUST_FX.fx;return F?{drawn:F.draw.drawn,puffs:F.sys.P.live,thrown:F.sys.G.live}:null})()').catch(() => null);
+      await rig.frames(10);
+      // the log the game's own save writes (FLIGHT_REC.save: a download) - its blob taken before the click downloads it
+      const txt = await ev(`(async () => { const P = HTMLAnchorElement.prototype, click = P.click; let url = null;
+        P.click = function () { if (this.download && /flightlog/.test(this.download)) { url = this.href; return; } return click.apply(this, arguments); };
+        try { await FLIGHT_REC.save(); } finally { P.click = click; }
+        return url ? await (await fetch(url)).text() : null; })()`, 120000);
+      if (!txt) throw new Error('no flight log from FLIGHT_REC.save()');
+      fs.writeFileSync(GPULOG, txt); rec.logBytes = txt.length; say('wrote ' + GPULOG + ' (' + Math.round(txt.length / 1024) + ' kB, the roll ' + rec.rollS + ' s)');
+      rec.done = true; rec.ageS = Math.round((Date.now() - T0) / 1000); save();
+      return;
+    }
     // ---- the take-off, the pilot's own
     let last = null, midDone = false, lateDone = false;
     const tEnd = Date.now() + Math.max(60, CAP - (Date.now() - T0) / 1000 - 40) * 1000;

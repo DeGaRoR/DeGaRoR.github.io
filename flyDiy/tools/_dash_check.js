@@ -134,12 +134,19 @@ function skinOut(M, FS) {                       // dash vertices past the outer 
   return [n, +(worst * 1000).toFixed(1)];
 }
 // (the three saved builds all have a door whose opening runs ahead of the
-// panel, so their legs end at the plate; the Chinook-alike's birth spec has
-// none, and its legs go down to its rail - the arch's lower half judged too)
+// panel, so their legs end at the plate; the LS4's birth spec has none, and
+// its legs go down to its rail - the arch's lower half judged too. 9 Dec: the
+// Chinook-alike was that card until its stock became its corrected file, a
+// 3.4 cm panel 3.8 cm deep with no rail at the wall in that depth - its legs
+// end at the plate by the arch's own rule; it stays for every other row: the
+// shallow panel is where the lip's inset once folded the plate)
 const GEO = BUILDS.map(b => ({ nm: path.basename(b).split('_')[0], spec: SH.loadFixture(b).spec, saved: true }));
 {
-  const D = BJ.loadPanel().D, a = D.ARCHETYPES.find(x => x.key === 'chinook');
-  if (check(!!a, 'the chinook card exists')) GEO.push({ nm: 'chinook (birth)', spec: D.designBake(a.sel, a.over), legs: true });
+  const D = BJ.loadPanel().D;
+  for (const [key, legs] of [['ls4', true], ['chinook', false]]) {
+    const a = D.ARCHETYPES.find(x => x.key === key);
+    if (check(!!a, 'the ' + key + ' card exists')) GEO.push({ nm: key + ' (birth)', spec: D.designBake(a.sel, a.over), legs });
+  }
 }
 for (const g of GEO) {
   const nm = g.nm, spec = g.spec;
@@ -178,7 +185,10 @@ for (const g of GEO) {
   const plateA = sh => { let a = 0, sg = 0; for (const f of sh.F) { if (f.m !== 'dashFace') continue; const v = f.v.map(i => sh.V[i]);
     for (let i = 1; i + 1 < v.length; i++) { const c = ((v[i][0] - v[0][0]) * (v[i + 1][1] - v[0][1]) - (v[i + 1][0] - v[0][0]) * (v[i][1] - v[0][1])) / 2; a += Math.abs(c); sg += c; } }
     return [a * FS * FS, Math.abs(sg) * FS * FS]; };
-  const [aA, sA] = plateA(M), [aB] = plateA(rB.built.sheet);
+  const [aA, sA] = plateA(M), [aB, sB] = plateA(rB.built.sheet);
+  // (9 Dec: the box's plate too - the stock Chinook draws the box, and on its 3.4 cm panel the lip's inset had folded
+  // 60 of its 314 cm2 backwards, unseen: only the arch's plate was held unfolded)
+  check(sB > 0.995 * aB, nm + ': the box\'s plate is unfolded', 'box ' + aB.toFixed(4) + ' (signed ' + sB.toFixed(4) + ') m2');
   // (the arch's plate runs down to the box's bottom line: the box's black
   // border under it is gone, so it is never smaller and at most a lip taller)
   check(sA > 0.995 * aA && aA >= 0.995 * aB && aA <= aB + 1.05 * 2 * xW * lipU * FS * FS, nm + ': the plate is the box\'s or a lip more, unfolded', 'arch ' + aA.toFixed(4) + ' (signed ' + sA.toFixed(4) + ') vs box ' + aB.toFixed(4) + ' m2');

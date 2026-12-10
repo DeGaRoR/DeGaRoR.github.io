@@ -461,7 +461,7 @@ function checkShader(G, splice, quiet) {
 // S0 = a 2 x 2 code kernel, a per-code plain colour table, ONE set's hex grain (3 taps), no normal array. The rules are the
 // splat's own (ANGLE / D3D): implicit texture() on the array, no local arrays (indexable temps), no loop, few fetch sites,
 // no `out` parameter, the colour decoded in the shader; and the stage is DORMANT (no URL, no strip: the splat as it was).
-function checkV2(splice, splice0, quiet) {
+function checkV2(splice, splice0, quiet, stage = 0) {
   const out = []; const say = (ok, line) => { out.push([ok, line]); return ok; };
   const tx = (splice.v2Common || '') + (splice.v2Map || '');
   say(tx.length > 2000 && /v2Ground\(/.test(splice.v2Map || ''), 'v2: the S0 text is spliced by the splat (v2Common + v2Map, the map calls v2Ground)');
@@ -482,7 +482,19 @@ function checkV2(splice, splice0, quiet) {
   { const U = splice.uniforms; const ok = U.uV2Col && U.uV2Col.value.length === 17 && U.uV2Set && U.uV2Set.value.length === 17 && U.uV2K;
     say(!!ok, 'v2: the colour table and set rows are 17 wide (the splat NCODE: the bank rides slot 1)'); }
   say(splice0.api.v2() === -1 && !/:v2s/.test(splice0.api.stripKey()), 'v2 DORMANT: no ?ground=, no strip - the splat as it was (stage -1, the key unchanged)');
-  say(splice.api.v2() === 0 && /:v2s0/.test(splice.api.stripKey()) && splice.api.plain() === false, 'v2: ?ground=v2s0 draws S0 (stage 0, keyed :v2s0, never the plain ground under it)');
+  say(splice.api.v2() === stage && new RegExp(':v2s' + stage + '(?:$|:)').test(splice.api.stripKey()) && splice.api.plain() === false, `v2: ?ground=v2s${stage} draws stage ${stage} (keyed :v2s${stage}, never the plain ground under it)`);
+  // S0.2 (TERRAIN STEP 2's first piece, the user 9 Dec): stage 1 = stage 0 + the splat's own breakup (the fields' mask, the
+  // vary) in registers; stage 0 (TERRAIN STEP 1, the ladder's 'quick') keeps none of it
+  if (stage === 0) say(!/#define V2_PATCH/.test(tx) && !/gfMixNoise|uSMatM|uSVary/.test(tx.replace(/#ifdef V2_PATCH[\s\S]*?#endif/g, '')), 'v2 stage 0: no breakup text (TERRAIN STEP 1 as measured: no mask noise, no uSMatM / uSVary)');
+  else { const U = splice.uniforms;
+    say(/#define V2_PATCH/.test(tx) && /float gfMixNoise\(/.test(tx) && /float v2MixN\(/.test(tx) && /gV2sh = gfShade\(/.test(tx), 'v2 stage 1: the fields\' mask noise and the vary spliced (V2_PATCH, gfMixNoise, v2MixN, gfShade)');
+    say(['uV2NA', 'uV2NB', 'uV2NC', 'uV2FA', 'uV2FB', 'uV2FC'].every(k => U[k] && U[k].value.length === 17), 'v2 stage 1: the per-code set rows near and far, 17 wide'); }
+  // S0.3 ('textured', the user 9 Dec: "we need to have a level doing that"): stage 2 = stage 1 + the texel in colour over its
+  // set's mean rgb (V2_TEX; the same fetch sites, held above); stages 0 and 1 wear the luminance alone
+  if (stage >= 2) { const S2 = splice.uniforms.uV2Set && splice.uniforms.uV2Set.value;
+    say(/#define V2_TEX/.test(tx) && /relC = mix\(vec3\(1\.0\), pow\(max\(tx \/ mc/.test(tx) && /col \*= relC;/.test(tx), 'v2 stage 2: the texture worn in colour (V2_TEX: the texel over its set\'s mean rgb)');
+    say(!!S2 && S2.some(v => v.x > 0 && v.w > 0) && S2.every(v => v.w >= 0 && v.w <= 65535 && v.w === Math.floor(v.w)), 'v2 stage 2: every drawn code\'s set mean chroma packed in uV2Set.w (r8 x 256 + b8)'); }
+  else say(!/#define V2_TEX/.test(tx), `v2 stage ${stage}: the texture's luminance alone (no V2_TEX: TERRAIN STEP ${stage + 1} as measured)`);
   { const rw = fs.readFileSync(path.join(ROOT, 'src/viewer/render_world.js'), 'utf8');
     say(/V2T \? SP\.v2Common/.test(rw) && /V2T \? SP\.v2Map : SP\.glslMap/.test(rw) && /if \(SP && !V2T\) sh\.fragmentShader/.test(rw), 'render_world splices v2\'s text in the splat\'s place (common, map under the apron skip; no normal / roughness splice)'); }
   if (!quiet) for (const [ok, line] of out) verdict(ok, line);
@@ -715,7 +727,14 @@ async function checkGPU() {
       verdict(!checkV2(bv('  int v2CodeAt(', '  float v2Loop(){ float a = 0.0; for (int i = 0; i < 4; i++) a += 1.0; return a; }\n  int v2CodeAt('), v0, true), 'v2: a loop is caught');
       verdict(!checkV2(bv('uniform highp sampler2DArray uSplat;', 'uniform highp sampler2DArray uSplat, uSplatN;'), v0, true), 'v2: the normal array back in S0 is caught');
       verdict(!checkV2(bv('  uniform vec4 uV2K;', '  uniform vec4 uV2K, uV2Ghost;'), v0, true), 'v2: a uniform the ground\'s uniforms object lacks is caught');
-      verdict(!checkV2(v1, v1, true), 'v2: a stage drawn with no ?ground= (not dormant) is caught'); }
+      verdict(!checkV2(v1, v1, true), 'v2: a stage drawn with no ?ground= (not dormant) is caught');
+      const v2 = spliceOf(G, splatSrc, G.RECIPE.library, '?ground=v2s1', { plain: true });
+      verdict(checkV2(v2, v0, true, 1), 'v2: the tree as it stands passes 3b at stage 1 (?ground=v2s1)');
+      verdict(!checkV2(v2, v0, true, 0), 'v2: stage 1\'s breakup in the stage 0 program (TERRAIN STEP 1 changed) is caught');
+      const v3 = spliceOf(G, splatSrc, G.RECIPE.library, '?ground=v2s2', { plain: true });
+      verdict(checkV2(v3, v0, true, 2), 'v2: the tree as it stands passes 3b at stage 2 (?ground=v2s2, textured)');
+      verdict(!checkV2(v3, v0, true, 1), 'v2: stage 2\'s colour texture in the stage 1 program (quick+ changed) is caught');
+      verdict(!checkV2(v2, v0, true, 2), 'v2: a stage 2 that wears the luminance alone is caught'); }
     verdict(checkRecipe(G, splatSrc, true) && checkManifest(G, manifest, ROOT, true) && checkShader(G, sp, true), 'the tree as it stands passes all three');
     console.log(`GATE SPLAT (selftest): ${fails ? 'FAIL' : 'PASS'}`); process.exit(fails ? 1 : 0);
   }
@@ -731,7 +750,13 @@ async function checkGPU() {
   console.log('3b. THE GROUND v2 PROGRAM (ground_v2.js, WS-216: the splat\'s rules on its text, dormant)');
   { let v0 = null, v1 = null; try { v0 = spliceOf(G, splatSrc, G.RECIPE.library); v1 = spliceOf(G, splatSrc, G.RECIPE.library, '?ground=v2s0', { plain: true }); }
     catch (e) { verdict(false, 'v2: splat_ground.js + ground_v2.js run against the stub: ' + e.message); }
-    if (v0 && v1) checkV2(v1, v0, false); }
+    if (v0 && v1) checkV2(v1, v0, false);
+    let v2 = null; try { v2 = spliceOf(G, splatSrc, G.RECIPE.library, '?ground=v2s1', { plain: true }); }
+    catch (e) { verdict(false, 'v2 stage 1: splat_ground.js + ground_v2.js run against the stub: ' + e.message); }
+    if (v0 && v2) checkV2(v2, v0, false, 1);
+    let v3 = null; try { v3 = spliceOf(G, splatSrc, G.RECIPE.library, '?ground=v2s2', { plain: true }); }
+    catch (e) { verdict(false, 'v2 stage 2: splat_ground.js + ground_v2.js run against the stub: ' + e.message); }
+    if (v0 && v3) checkV2(v3, v0, false, 2); }
   if (process.argv.includes('--gpu')) { console.log('4. --gpu: the census and the fxc probe (Chrome)'); await checkGPU(); }
   else console.log('4. (--gpu not asked: the sampler census on Jolene and the fxc probe need Chrome; node tools/_splat_check.js --gpu)');
   console.log(`GATE SPLAT: ${fails ? 'FAIL' : 'PASS'}`);

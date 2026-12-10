@@ -28,7 +28,7 @@ let fails = 0;
 const ok = (c, msg, extra) => { console.log((c ? '  ok   ' : '  FAIL ') + msg + (extra !== undefined ? '  (' + extra + ')' : '')); if (!c) fails++; };
 
 // ---- a world the ring can plant: a pack, a mix, flat ground ---------------------------------------------
-function ring(batch) {
+function ring(batch, split, extra) {   // (extra: more of the ring's ctx - 18d's forest edge)
   const B = boot();
   const { THREE, renderer: R, ctx } = B;
   B.load(path.join('src', 'viewer', 'trees.js'));
@@ -68,10 +68,12 @@ function ring(batch) {
   sun.shadow.camera.left = sun.shadow.camera.bottom = -150; sun.shadow.camera.right = sun.shadow.camera.top = 150; sun.shadow.camera.far = 600; scene.add(sun); scene.add(sun.target);
   B.load(path.join('src', 'viewer', 'cover_ring.js'));
   const CR = ctx.COVER_RING.make(THREE, { scene, world, camera, treeBuild, treeList, LEAF: ctx.TREE_LEAF, BIO, GF: null,
-    biomeAt: () => 'mix', codeAt: () => 1, okAt: () => true });
-  CR.set({ batch, budgetMs: 1e9, blockBudget: 1e9, grow: 0 });   // the picture as planted (G670: the batched grow is on the CPU; GATE FADES holds it ends here)
+    biomeAt: () => 'mix', codeAt: () => 1, okAt: () => true, ...(extra || {}) });
+  CR.set({ batch, budgetMs: split ? 0.05 : 1e9, blockBudget: 1e9, grow: 0 });   // the picture as planted (G670: the batched grow is on the CPU; GATE FADES holds it ends here)
+  // 19 (cover-split-1): `split` plants on a 0.05 ms budget - a cell over many updates, a step or two each - until none is in the making
+  if (split) { let k = 0; do { CR.update(); k++; } while ((CR.stat().pending || CR.stat().queued) && k < 200000); CR.splitUpdates = k; }
   for (let i = 0; i < 4; i++) CR.update();
-  return { B, THREE, R, CR, scene, camera, ctx };
+  return { B, THREE, R, CR, scene, camera, ctx, mix };   // (mix: 18b switches its rock map on for rockPlan alone)
 }
 // every rock / debris instance as a record: geometry height, matrix, colour, threshold
 const REC = (h, m, c, r) => [h.toFixed(3)].concat(Array.from(m).map(v => v.toFixed(4)), c.map(v => v.toFixed(4)), [r.toFixed(6)]).join(',');
@@ -764,5 +766,84 @@ function exclRing() {
     ok(r.F === 0.05 && near(r.dead, 0.03) && near(r.green, 0.05) && near(r.over, 0.1) && near(r.none, 0.2) && near(r.deadOld, 0.006),
       '17 WS-064 THE ROOT\'S FLOOR: the root darkens a tuft down to the floor (' + r.F + ' albedo) and never under; a tuft already under it (the dead grass) is not darkened; the rest untouched; floor 0 = before',
       'dead 0.03 at root 0.2 -> ' + r.dead.toFixed(4) + ' (floor 0: ' + r.deadOld.toFixed(4) + '), green 0.2 at 0.1 -> ' + r.green.toFixed(4) + ', at 0.5 -> ' + r.over.toFixed(4) + ', no root -> ' + r.none.toFixed(4)); } }
+// ---- 19 (cover-split-1, 8 Dec; A0's freeze D: the cover's buildCell 17 + 8 ms in one frame) A CELL BUILT OVER FRAMES IS THE SAME CELL.
+// The cover's cell is a generator (cover_ring.js cellGen) resumed on each frame's budget: planted on a 0.05 ms budget (a step or two
+// an update) it must give the very instances the whole build gives - every rock, stick, shrub and card, matrix, colour and fade
+// threshold - in the instanced path and in the batches, and it must have taken many updates (else the budget never split a cell).
+{ let s = null, sb = null, wa = null, wb = null;   // (wa / wb: the whole build planted fresh beside it - A and Bt carry checks 2 and 5's eye moves, A the cells kept behind a 150 m step)
+  try { s = ring(false, true); sb = ring(true, true); wa = ring(false); wb = ring(true); } catch (e) { ok(false, '19 the ring plants on a tiny budget', (e && e.message || String(e)).slice(0, 200)); }
+  if (s && sb && wa && wb) {
+    const a1 = instanced(wa).all, a2 = instanced(s).all, b1 = batchedRecs(wb).all, b2 = batchedRecs(sb).all, c1 = instanced(wb).all, c2 = instanced(sb).all;
+    const cells = wa.CR.stat().built, up = s.CR.splitUpdates, same = (x, y) => x.length === y.length && x.every((v, i) => v === y[i]);
+    ok(same(a1, a2) && same(b1, b2) && same(c1, c2) && a1.length > 0 && b1.length > 0 && up > 2 * cells,
+      '19 A CELL BUILT OVER FRAMES IS THE SAME CELL: on a 0.05 ms budget the cover plants the very instances of the whole build (instanced ' + a2.length + '/' + a1.length + ', batched ' + b2.length + '/' + b1.length + ')',
+      cells + ' cells over ' + up + ' updates');
+    const st = s.CR.stat(); ok(!st.pending && st.live === wa.CR.stat().live, '19b nothing is left in the making and the same cells live', 'live ' + st.live + ' / ' + wa.CR.stat().live);
+  }
+}
+// 18. DENSITY-1 (WS-220 / WS-221, 7 Dec): ONE table per 'ground cover' rung (cover_ring.js DENSITY, gfx_settings apply reads it - no
+// inline copy), the cuts under 1, and the debris's cut planted: a third-ish of the sticks, the SAME rocks (the user: "sticks yes,
+// rocks no"), the tufts untouched (not a grass_ / flower_ row)
+{ try {
+    const D = A.ctx.COVER_RING.DENSITY, CUT = A.ctx.COVER_RING.CUT;
+    const gf = require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8');
+    ok(D && D.full && D.lean && D.off && D.full.ring && D.full.field && D.lean.ring && D.lean.field && D.off.ring.on === false && D.off.field.off === true
+       && ['debris', 'grass', 'flowers'].every(k => CUT[k] > 0 && CUT[k] < 1 && D.full.ring[k] === CUT[k] && D.lean.ring[k] === CUT[k])
+       && /COVER_RING\.KINDS\(S\.cover, KF\)/.test(gf) && /cov\.set\(KS\.ring\)/.test(gf) && /fld\.set\(KS\.field\)/.test(gf) && !/tufts: 70 \}/.test(gf),
+       '18 density-1: one table per cover rung (full / lean / off: the ring and the field), the cuts under 1 on both rungs, gfx_settings reads it through KINDS (no inline copy)',
+       'cut ' + JSON.stringify(CUT) + ', field tufts ' + D.full.field.tufts + ' / ' + D.lean.field.tufts);
+    // (STAT.by is the LIVE tally - a replant drops the old cells before it plants - so the counts are read after each planting)
+    const plant = o => { A.CR.set(o); for (let i = 0; i < 4; i++) A.CR.update(); return Object.assign({}, A.CR.stat().by); };
+    const a1 = plant({ debris: 1 }), b1 = plant({ debris: CUT.debris });
+    const s1 = a1.sticks || 0, s2 = b1.sticks || 0, r1 = a1.rocksA || 0, r2 = b1.rocksA || 0;
+    ok(s1 > 50 && Math.abs(s2 / s1 - CUT.debris) < 0.12 && r1 > 0 && r1 === r2,
+       '18 density-1: the debris cut plants ~' + CUT.debris + ' x the sticks (the rock stream\'s own count) and the same rocks',
+       'sticks ' + s1 + ' -> ' + s2 + ' (x' + (s1 ? (s2 / s1).toFixed(2) : '?') + '), rocks ' + r1 + ' -> ' + r2);
+    A.CR.set({ debris: CUT.debris });
+  } catch (e) { ok(false, '18 density-1 runs', (e && e.message || String(e)).slice(0, 200)); } }
+// 18b. COVER-SLIDERS (the user 9 Dec: "sliders per type"): KINDS(rung, factors) at x1 IS the rung's table (ring and field, every key), a
+// factor scales its own kind and no other - rocks x0.5 plants ~half the rocks, the same sticks and bushes, and the rock map's plan (rockPlan)
+// follows the planting; bushes x0 plants no shrub, the same rocks; tufts x0 turns the field off - and gfx_settings has one row per kind
+{ try {
+    const CRm = A.ctx.COVER_RING, D = CRm.DENSITY, one = CRm.KINDS('full', {}), half = CRm.KINDS('lean', { grass: 0.5, sticks: 2, flowers: 0, tufts: 0.5, reach: 0.5 });
+    const same = (a, b) => Object.keys(a).every(k => a[k] === b[k]);
+    ok(same(D.full.ring, one.ring) && one.ring.bushes === 1 && one.ring.rocksK === 1 && same(D.full.field, one.field) && one.rocks.rocksK === 1
+       && half.ring.grass === D.lean.ring.grass * 0.5 && half.ring.debris === D.lean.ring.debris * 2 && half.ring.flowers === 0 && half.ring.reach === Math.round(D.lean.ring.reach * 0.5)
+       && half.field.tufts === Math.round(D.lean.field.tufts * 0.5) && CRm.KINDS('full', { tufts: 0 }).field.off === true && CRm.KINDS('off', { grass: 2 }).ring.on === false,
+       '18b sliders: KINDS at x1 is the rung\'s own table; each factor scales its own key (grass, sticks, flowers, tufts, reach); tufts x0 = no field; the off rung stays off');
+    const plant = o => { A.CR.set(o); for (let i = 0; i < 4; i++) A.CR.update(); return Object.assign({}, A.CR.stat().by); };
+    const planOf = () => { A.mix.forest.rockMap = true; let n = 0; try { for (let cz = -2; cz <= 2; cz++) for (let cx = -2; cx <= 2; cx++) { const r = A.CR.rockPlan(cx, cz, true); n += r ? r.filter(q => q.p && q.p.kind === 'rock').length : 0; } } finally { delete A.mix.forest.rockMap; } return n; };
+    const a = plant({ rocksK: 1, bushes: 1 }), pa = planOf(), b = plant({ rocksK: 0.5 }), pb = planOf(), c = plant({ rocksK: 1, bushes: 0 });
+    const R = o => o.rocksA || 0, Sx = o => o.sticks || 0, B = o => (o.bush || 0) + (o.sapling || 0);
+    ok(R(a) > 20 && Math.abs(R(b) / R(a) - 0.5) < 0.15 && Sx(b) === Sx(a) && B(b) === B(a) && pa > 0 && Math.abs(pb / pa - 0.5) < 0.15,
+       '18b sliders: rocks x0.5 plants ~half the rocks (and the rock map plans ~half), the same sticks and bushes',
+       'rocks ' + R(a) + ' -> ' + R(b) + ', plan ' + pa + ' -> ' + pb + ', sticks ' + Sx(a) + ' -> ' + Sx(b) + ', bushes ' + B(a) + ' -> ' + B(b));
+    ok(B(a) > 0 && B(c) === 0 && R(c) === R(a) && Sx(c) === Sx(a), '18b sliders: bushes x0 plants no shrub, the same rocks and sticks', 'bushes ' + B(a) + ' -> ' + B(c) + ', rocks ' + R(a) + ' -> ' + R(c));
+    // ROCKS-NEW (rocks-1): the clusters keep ~0.4 of the rocks (0.2 .. 0.7 here), the same sticks; the map's plan follows; every new rock
+    // half as bright (its colour at most 0.6 a channel - the classic's is 1 or the ground's chroma)
+    const n1 = plant({ rocksK: 1, bushes: 1, rockNew: 1 }), pn = planOf();
+    let darkOk = true; A.mix.forest.rockMap = true; try { for (let cz = -2; cz <= 2; cz++) for (let cx = -2; cx <= 2; cx++) for (const q of (A.CR.rockPlan(cx, cz, true) || [])) if (q.p && q.p.kind === 'rock' && !(q.col && Math.max(q.col[0], q.col[1], q.col[2]) <= 0.6)) darkOk = false; } finally { delete A.mix.forest.rockMap; }
+    ok(R(n1) / R(a) > 0.2 && R(n1) / R(a) < 0.7 && Sx(n1) === Sx(a) && Math.abs(pn / pa - R(n1) / R(a)) < 0.15 && darkOk,
+       '18c new rocks: in clusters ~0.4 of the classic count, the same sticks, the rock map\'s plan the same share, every rock half as bright',
+       'rocks ' + R(a) + ' -> ' + R(n1) + ' (x' + (R(n1) / R(a)).toFixed(2) + '), plan ' + pa + ' -> ' + pn + ', sticks ' + Sx(a) + ' -> ' + Sx(n1) + ', dark ' + darkOk);
+    plant({ rocksK: 1, bushes: 1, rockNew: 0 });
+    const gf = require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8');
+    ok(!gf.includes('covGrass') && ['covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covTufts', 'covReach', 'rockLook', 'debrisLook'].every(k => gf.includes("'" + k + "'")) && /rockLayerSet\(KS\.rocks\)/.test(gf) && /rm\.replan\(\)/.test(gf),
+       '18b sliders: gfx_settings has a row per kind that plants (the grass = the field tufts, bushes, sticks, rocks, flowers; no dead row for the ring grass cards) and the distance; the rocks\' ring and the rock map follow the rocks\' row');
+  } catch (e) { ok(false, '18b sliders run', (e && e.message || String(e)).slice(0, 200)); } }
+// 18d. DEBRIS-NEW (debris-1): the fallen wood by the trees - a forest east of x = 60 m (ctx.edgeD, + inside): the forest keeps every piece,
+// the open ground 45 m and more outside keeps ~0.1 of them and smaller; the rock map's plan reads the same rule; without the edge field it is inert
+{ try {
+    const E = ring(true, false, { edgeD: (x, z) => x > 60 ? 5 : x - 60 });
+    const planD = () => { E.mix.forest.rockMap = true; const o = []; try { for (let cz = -3; cz <= 3; cz++) for (let cx = -3; cx <= 6; cx++) for (const q of (E.CR.rockPlan(cx, cz, true) || [])) if (q.p && q.p.kind === 'debris') o.push(q); } finally { E.mix.forest.rockMap = undefined; } return o; };
+    const c0 = planD(); E.CR.set({ debrisNew: 1 }); const c1 = planD(); E.CR.set({ debrisNew: 0 }); const c2 = planD();
+    const inF = a => a.filter(q => q.x > 61), open = a => a.filter(q => q.x < 15), mS = a => a.reduce((t, q) => t + q.s, 0) / Math.max(1, a.length);
+    const kF = inF(c1).length / Math.max(1, inF(c0).length), kO = open(c1).length / Math.max(1, open(c0).length);
+    ok(inF(c0).length > 30 && open(c0).length > 30 && kF === 1 && kO > 0.03 && kO < 0.2 && mS(open(c1)) < mS(open(c0)) && c2.length === c0.length,
+       '18d new fallen wood: every piece in the forest, ~0.1 of them (and smaller) 45 m out in the open, the classic back exactly',
+       'forest ' + inF(c0).length + ' -> ' + inF(c1).length + ', open ' + open(c0).length + ' -> ' + open(c1).length + ' (x' + kO.toFixed(2) + '), size ' + mS(open(c0)).toFixed(2) + ' -> ' + mS(open(c1)).toFixed(2));
+    const N = ring(true, false); N.CR.set({ debrisNew: 1 }); for (let i = 0; i < 4; i++) N.CR.update();
+    ok((N.CR.stat().by.sticks || 0) === (A.CR.stat().by.sticks || 0), '18d new fallen wood is inert without the forest edge field (the same sticks)', (N.CR.stat().by.sticks || 0) + ' / ' + (A.CR.stat().by.sticks || 0));
+  } catch (e) { ok(false, '18d new fallen wood runs', (e && e.message || String(e)).slice(0, 200)); } }
 console.log('GATE COVER: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);

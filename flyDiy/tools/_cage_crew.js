@@ -596,7 +596,7 @@ function buildStickSide(g0, A, P, sx, seat) {
 // The finishes are the cabin's own (4130 tube, cast alloy, plated steel,
 // bare alloy) — object-space triplanar, like every piece of hardware here.
 // The plates FLOAT no more: what sits on the floor is bolted to it.
-function buildPedals(g, A, P, sx) {
+function buildPedals(g, A, P, sx, hb) {
   const K = window.GEAR_KIT;
   const kind = Math.max(1, Math.round(+P.ctlPed || 1));      // 1 tube on a bar, 2 pierced plate
   const zP = A.zBack + P.pedalZ;
@@ -609,6 +609,7 @@ function buildPedals(g, A, P, sx) {
   // this angle, and the poser's own ankle limit is 30 degrees of
   // dorsiflexion, so a steeper plate could not be stood on.
   const PED_RAMP = (P.pedalAngle != null ? P.pedalAngle : 25) * D2R;
+  const BRK = crewBrake(P);                    // WS-241: the brake's control as built (toe / heel), or null
   const c = Math.cos(PED_RAMP), s = Math.sin(PED_RAMP);
   // THE SOLE SITS ON THE PEDAL: the ankle is placed so that the mid-sole
   // (0.06 forward of the ankle, 0.0725 below it in bone space) lands on
@@ -665,6 +666,8 @@ function buildPedals(g, A, P, sx) {
     for (const dz of [-0.018, 0.018]) K.bolt(pl0, [xb, yB + 0.012, zA + dz], [0, -1, 0], 0.0035, 0.010);   // hold-downs
     K.bolt(pl0, [xb, yA + rA + 0.0055, zA], [0, -1, 0], 0.003, 0.012);                                 // the pinch bolt
   }
+  // WS-241: the pilot's hand-lever brake in these bags (static, the same materials: no new draw)
+  if (hb && !hb.done) hb.done = drawHandBrake(A, P, hb.pilot, hb.sbs, { cast: cast0, frame: steel0, plated: pl0 });
   steel0.mesh(g, M.frame); cast0.mesh(g, M.cast);            // (the plated bag closes after the cables)
   // ---- EACH PEDAL: G240, a pedal swings on the axle. Both hang off one
   // bar, so pushing one sends the other back — the two take the same drive
@@ -736,6 +739,28 @@ function buildPedals(g, A, P, sx) {
       for (const xe of [-0.050, 0.050]) K.revolve(pl, [xe - 0.0015, top[1], top[2]], X, [[rT + 0.0015, 0], [rT + 0.0015, 0.003]], 16, true);
       out[sd] = sole(gp, top[1] + rT * c, top[2] - rT * s, 0.003);
     }
+    // WS-241: TOE BRAKES (the brake as built - GEAR_GEN.brakeModel: a disc's, or the brkCtl row's toe): a Cleveland 10-xx
+    // class MASTER CYLINDER on each pedal, ahead of its bar - its body on a lug welded to the bar's front face, its rod up
+    // to a toe lug under the foot (the tube's or the plate's front), its hose leaving the body's foot forward (the run to
+    // the firewall is drawn on the floor below). In the pedal's own bags: it swings with the pedal, no new draw
+    let hoseEnd = null;
+    if (BRK && BRK.ctl === 0) {
+      const nF = [0, -Math.sin(LEAN), Math.cos(LEAN)];                 // the bar's forward normal
+      const barAt = f => [0, H * f, H * f * Math.tan(LEAN)];
+      const A0 = K.add(barAt(0.28), K.mul(nF, 0.019));
+      const B0 = K.add(K.add(top, K.mul(nF, 0.019)), K.mul(up, kind === 2 ? 0.004 : -0.002));
+      const d = K.sub(B0, A0), Lc = K.len(d), dC = K.nrm(d), Lb = Math.max(0.012, 0.62 * Lc - 0.008);
+      K.lug(bar, A0, X, nF, 0.0052, 0.0045, 0.017);
+      K.lug(bar, B0, X, nF, 0.0048, 0.0040, 0.017);
+      const b0 = K.add(A0, K.mul(dC, 0.007));
+      K.revolve(pl, b0, dC, [[0, 0], [0.0062, 0], [0.0095, 0.004], [0.0095, Lb - 0.005], [0.0078, Lb],
+                              [0.0042, Lb + 0.002], [0, Lb + 0.002]], 12);                    // the body
+      K.revolve(pl, K.add(b0, K.mul(dC, Lb)), dC, [[0.0032, 0], [0.0032, Math.max(0.006, Lc - Lb - 0.012)]], 8, true);   // the rod
+      K.revolve(pl, K.add(b0, K.mul(dC, Lb * 0.45)), nF, [[0.0058, 0.006], [0.0058, 0.0125], [0.0036, 0.0145], [0, 0.0145]], 10);   // the reservoir's cap
+      const h0 = K.add(b0, K.mul(nF, -0.004)), h1 = K.add(h0, K.add(K.mul(nF, 0.016), [0, -0.014, 0])), h2 = K.add(h1, [0, -0.012, 0.020]);
+      K.sweep(bar, K.bez(h0, h1, h2, 6), () => K.secRound(0.0026, 6), true);              // the hose's first bend
+      hoseEnd = [xp + h2[0], yA + h2[1], zA + h2[2]];
+    }
     bar.mesh(gp, M.frame); pl.mesh(gp, M.plated); alu.mesh(gp, M.metal);
     // the cable: from the horn's eye at rest, forward and down to a
     // fairlead on the boards 30 cm ahead (drawn still — the eye moves a
@@ -788,6 +813,35 @@ function buildPedals(g, A, P, sx) {
     } else {
       K.boxIn(fl, [xp, yC + 0.007, zC], [0.011, 0.007, 0.012], X, Y, Z);
       K.bolt(pl0, [xp, yC + 0.014, zC - 0.015], [0, -1, 0], 0.0025, 0.008);
+    }
+    // WS-241: the brake's run forward beside the rudder cable, on the same lifted legs, to a union on the firewall (or
+    // the fairlead's station): the toe brake's hose from its master cylinder; the heel brake's cable from its pedal
+    const runBeside = (p0, dx, r) => {
+      const pts = [p0].concat(legs.slice(1, -1).filter(q => q[2] > p0[2] + 0.02 && q[2] < zC - 0.02).map(q => [q[0] + dx, q[1] + 0.004, q[2]]),
+                              [[xp + dx, yC + 0.016, zC]]);
+      K.sweep(cb, pts, () => K.secRound(r, 6), true);
+      K.revolve(fl, [xp + dx, yC + 0.016, zC - 0.010], [0, 0, 1], [[0.0055, 0], [0.0055, 0.009]], 6, true);   // the union
+    };
+    if (hoseEnd) runBeside(hoseEnd, 0.024, 0.0026);
+    if (BRK && BRK.ctl === 1) {
+      // HEEL BRAKES (a drum's, the J-3's; or the brkCtl row's heel): a small pedal under each heel, aft of the rudder
+      // pedal - its bracket on the boards, its arm up and aft to a cast pad the heel pushes forward, a horn under the
+      // pivot and the cable forward beside the rudder cable. Static (the heel pedal does not swing with the rudder)
+      const heel = [xp, yA + top[1] - 0.13 * s - 0.010, zA + top[2] - 0.13 * c];
+      const zB = heel[2] + 0.010, yG = groundAt(xp, zB, 0.02);
+      const pad = [xp, Math.max(yG + 0.030, heel[1] - 0.030), heel[2] - 0.026];
+      const piv = [xp, yG + 0.014, zB + 0.040];
+      K.boxIn(fl, [xp, yG + 0.004, piv[2]], [0.013, 0.004, 0.018], X, Y, Z);                      // the bracket's foot
+      for (const sx of [-1, 1]) K.boxIn(fl, [xp + sx * 0.0085, yG + 0.012, piv[2]], [0.0018, 0.009, 0.009], X, Y, Z);   // its cheeks
+      K.revolve(pl0, [xp - 0.012, piv[1], piv[2]], X, [[0.0028, 0], [0.0028, 0.024]], 8, true);    // the pivot pin
+      for (const dz of [-0.012, 0.012]) K.bolt(pl0, [xp, yG + 0.008, piv[2] + dz], [0, -1, 0], 0.0025, 0.008);
+      K.sweep(cb, [piv, pad], () => [[-0.0025, -0.006], [0.0025, -0.006], [0.0025, 0.006], [-0.0025, 0.006]], true, [0, 1, 0]);   // the arm
+      const pn = K.nrm(K.sub(heel, pad)), pt = K.nrm(K.sub(Y, K.mul(pn, K.dot(Y, pn))));
+      K.boxIn(fl, pad, [0.026, 0.019, 0.004], X, pt, pn);                                           // the pad
+      for (const k of [-2, -1, 0, 1, 2]) K.boxIn(fl, K.add(pad, K.add(K.mul(pt, k * 0.007), K.mul(pn, 0.0045))), [0.022, 0.0012, 0.0008], X, pt, pn);   // its tread
+      const horn = [xp, piv[1] - 0.004, piv[2] + 0.012];
+      K.lug(cb, horn, X, [0, 0, 1], 0.004, 0.004, 0.012);
+      runBeside(horn, -0.024, 0.0016);
     }
     cb.mesh(g, M.frame); fl.mesh(g, M.cast);
   }
@@ -1190,6 +1244,20 @@ function buildAirbrakeHandle(g0, A, P, sx, seat, left) {
   const br = K.Bag();
   K.sweep(br, [[x, y0 + 0.07, z], [x, y0 + 0.13, z]],
     () => [[-0.012, -0.03], [0.012, -0.03], [0.012, 0.03], [-0.012, 0.03]], true, [0, 0, 1]);
+  // WS-241: THE WHEEL BRAKE ON THE HANDLE'S END OF TRAVEL (the sailplane's drum, GEAR_GEN.brakeModel 'sail'): the cam
+  // plate on the bracket's aft face the handle's heel bears on when pulled fully aft, the cable's stop under it, and the
+  // cable down to the floor and aft along it to the wheel box's fairlead (the drum's lever is drawn on the wheel)
+  const BRK = crewBrake(P);
+  if (BRK && BRK.kind === 'sail') {
+    const X = [1, 0, 0], Y = [0, 1, 0], Z = [0, 0, 1];
+    K.boxIn(br, [x, y0 + 0.088, z - 0.016], [0.010, 0.016, 0.004], X, Y, Z);                 // the cam plate
+    K.boxIn(br, [x, y0 + 0.064, z - 0.014], [0.006, 0.006, 0.006], X, Y, Z);                 // the cable's stop
+    const xi = x - s * 0.02, zE = z - 0.42, fl0 = (xx, zz) => liftOut(A, xx, A.floorAt(zz), zz, 0.004) + 0.008;
+    const pts = [[x, y0 + 0.058, z - 0.014], [x, y0 + 0.030, z - 0.030], [xi, fl0(xi, z - 0.08), z - 0.08],
+                 [xi, fl0(xi, z - 0.25), z - 0.25], [xi, fl0(xi, zE), zE]];
+    K.sweep(br, pts, () => K.secRound(0.0016, 6), true);                                       // (in the bracket's bag: no new draw)
+    K.boxIn(br, [xi, fl0(xi, zE) - 0.002, zE - 0.008], [0.009, 0.007, 0.010], X, Y, Z);       // the fairlead
+  }
   br.mesh(g0, M.cast);
   const gH = movingAt(g0, 'edCtl_airbrake', piv, [1, 0, 0], 'airbrake', -1, 1.2);
   const lev = K.Bag(), grip = K.Bag();
@@ -1331,6 +1399,70 @@ function buildOverheadConsole(gRoot, A, P, mesh, front) {
   A.ohc = { zSeat: zS, r: LAMP_R,
             seats: xs.map(x => ({ sd: Math.abs(x) < 0.01 ? 0 : Math.sign(x), p: [x, bot(zc - 0.075, x) - 0.003, zc - 0.075] })) };
   return A.ohc;
+}
+// WS-241 (the user via A0, 7 Dec: "professional 3d models for the brake systems ... in the cockpit"): THE BRAKES'
+// CONTROL as built - GEAR_GEN.brakeModel, the one reading of the rows (brkHold / whBrake, brkCtl, brkLine): toe brakes
+// (a master cylinder on each rudder pedal, buildPedals), heel brakes (a heel pedal behind each, buildPedals), a hand
+// lever (buildHandBrake), the sailplane's handle (buildAirbrakeHandle). Null: no brakes on the mains, a car's, or no
+// gear module loaded
+function crewBrake(P) {
+  const GG = typeof window !== 'undefined' && window.GEAR_GEN;
+  if (!GG || !GG.brakeModel) return null;
+  const B = GG.brakeModel(P);
+  return B.on && B.kind !== 'car' ? B : null;
+}
+// THE HAND BRAKE LEVER (brkCtl 2 on a powered build: the Jodel's, a Champ's - both mains together, no differential): a
+// cast quadrant on the floor - between the seats on a side-by-side, else at the pilot's left by the wall - its pawl
+// sector, the lever leaning forward at rest with its grip and the release button, a horn under the pivot and its cable
+// forward along the floor to the firewall. Static, in the controls' own cast / frame / plated: no new draw
+// (WS-241 BRAKEDRAW "no new draw": drawn into the pilot's pedal bags - the same three materials, static - by buildPedals;
+// its own three bags only for a cockpit with no pedals)
+function buildHandBrake(g0, A, P, pilot, sbs) {
+  const K = window.GEAR_KIT;
+  if (!K) return null;
+  const B = { cast: K.Bag(), frame: K.Bag(), plated: K.Bag() };
+  if (!drawHandBrake(A, P, pilot, sbs, B)) return null;
+  B.cast.mesh(g0, M.cast); B.frame.mesh(g0, M.frame); B.plated.mesh(g0, M.plated);
+  return { obj: null, label: 'hand brake' };
+}
+function drawHandBrake(A, P, pilot, sbs, B) {
+  const K = window.GEAR_KIT, BK = crewBrake(P);
+  if (!K || !BK || BK.ctl !== 2 || BK.kind === 'sail') return false;
+  const X = [1, 0, 0], Y = [0, 1, 0], Z = [0, 0, 1];
+  const px = pilot ? +pilot.x || 0 : 0;
+  const z = (pilot && pilot.szc != null ? pilot.szc : A.zBack + 0.20) + 0.12;
+  let x = sbs && Math.abs(px) > 0.05 ? 0 : px + 0.25;
+  if (x !== 0) {
+    const sd = Math.sign(x), wOf = y => Math.abs((A.wallIn && A.wallIn(sd, y, z)) || (A.wallAt && A.wallAt(sd, y, z)) || 0);
+    const w = Math.min(wOf(A.floorAt(z) + 0.05), wOf(A.floorAt(z) + 0.15)) - 0.035;
+    if (w > 0.05 && Math.abs(x) > w) x = sd * w;
+  }
+  const yF = liftOut(A, x, A.floorAt(z), z, 0.02);
+  const { cast, frame, plated } = B;
+  K.boxIn(cast, [x, yF + 0.004, z], [0.017, 0.004, 0.048], X, Y, Z);                                  // its foot
+  for (const s of [-1, 1]) K.boxIn(cast, [x + s * 0.0095, yF + 0.032, z], [0.0025, 0.028, 0.032], X, Y, Z);   // the cheeks
+  for (const dz of [-0.036, 0.036]) K.bolt(plated, [x, yF + 0.009, z + dz], [0, -1, 0], 0.0035, 0.010);
+  const piv = [x, yF + 0.034, z];
+  for (let k = 0; k < 7; k++) {                                                                         // the pawl's sector
+    const a = (-25 + k * 9) * D2R;
+    K.boxIn(cast, [x, piv[1] + 0.030 * Math.cos(a), piv[2] - 0.030 * Math.sin(a)], [0.006, 0.0025, 0.0018], X, Y, Z);
+  }
+  K.revolve(plated, [x - 0.014, piv[1], piv[2]], X, [[0.0042, 0], [0.0042, 0.028]], 8, true);          // the pivot pin
+  const ang = 35 * D2R, Lh = 0.24, dir = [0, Math.cos(ang), Math.sin(ang)], tip = K.add(piv, K.mul(dir, Lh));
+  K.revolve(frame, piv, dir, [[0.0085, -0.008], [0.0085, Lh - 0.085]], 12, true);                     // the lever
+  K.revolve(plated, K.add(piv, K.mul(dir, Lh - 0.088)), dir, [[0.0095, 0], [0.0115, 0.010], [0.0115, 0.080],
+                                                               [0.0085, 0.088], [0, 0.088]], 14);     // its grip
+  K.revolve(plated, K.add(tip, K.mul(dir, -0.002)), dir, [[0.0055, 0], [0.0055, 0.008], [0, 0.009]], 10);   // the release
+  const horn = [x, piv[1] - 0.022, piv[2] + 0.010];
+  K.lug(frame, horn, X, [0, -1, 0.4], 0.0042, 0.004, 0.020);
+  const onFire = A.zFire != null && A.zFire > z + 0.10, zE = onFire ? A.zFire - 0.008 : z + 0.45;
+  const fl0 = zz => { const b = A.bellyAt ? A.bellyAt(x, zz) : null;
+    return liftOut(A, x, Math.max(A.floorAt(zz), b != null ? b + 0.012 : -Infinity), zz, 0.004) + 0.010; };
+  const pts = [horn, [x, fl0(z + 0.06), z + 0.06]];
+  for (let i = 1; i <= 4; i++) { const zz = z + 0.06 + (zE - z - 0.06) * i / 4; pts.push([x, fl0(zz), zz]); }
+  K.sweep(frame, pts, () => K.secRound(0.0016, 6), true);
+  K.boxIn(cast, [x, fl0(zE) + 0.002, zE], [0.010, 0.010, 0.006], X, Y, Z);                            // the fairlead
+  return true;
 }
 // THE BRAKE: a pull knob under the dash on the pilot's left — a bracket
 // hanging off the box, a bushing, the rod and a T handle; it slides aft.
@@ -3460,11 +3592,12 @@ PAGE.post = ({ scene, spec, mesh, P, stat }) => {
     if (stickMode === 1) o.stick = buildYoke(cg, A, P, seat.x);
     if (stickMode === 2) o.stick = buildStickSide(cg, A, P, seat.x, seat);
     if (stickMode === 4) o.stick = buildSteerWheel(cg, A, P, seat.x);
-    if (P.ctlPed) o.pedals = buildPedals(cg, A, P, seat.x);
+    if (P.ctlPed) o.pedals = buildPedals(cg, A, P, seat.x, seat === pilot ? hbReq : null);
     return o;
   };
   // dual controls in the COCKPIT only — a passenger bay's row has none (G180)
   // (CAR-3: a car has ONE wheel - with the steering wheel only the driver's seat gets a station, no dual controls)
+  const hbReq = { pilot, sbs, done: false };            // WS-241: the hand brake rides the pilot's pedal bags
   const stn = seats.map(s2 => (s2.pilot || (sbs && !s2.section && stickMode !== 4)) ? mkStation(s2) : null);
   const st1 = stn[seats.indexOf(pilot)];
   let stick = st1.stick, thr = null;
@@ -3549,6 +3682,7 @@ PAGE.post = ({ scene, spec, mesh, P, stat }) => {
     const abH = buildAirbrakeHandle(tg, A, P, pilot.x, pilot, !thr);
     if (!thr && abH) st1.thr = abH;
     buildBrakeKnob(tg, A, P, pilot.x);
+    if (!hbReq.done) buildHandBrake(tg, A, P, pilot, sbs);   // WS-241: a hand-lever brake's lever (brkCtl 2), when no pedals took it
     buildFuelSelector(tg, A, P, pilot.x, pilot);
     buildTrimWheel(tg, A, P, pilot.x, pilot);
     buildShoulderFurniture(tg, A, P, mesh, pilot);          // G375: the door levers, the jacks, the intercom
