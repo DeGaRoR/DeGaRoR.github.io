@@ -5,3 +5,4 @@ claude/ci-results-coverblack1(-built): not on origin at 2026-12-10T09:16:40Z, so
 CHROME=/opt/pw-browsers/chromium (headless, no GPU)
 start: 2026-12-10T09:16:40Z
 built commit: cfb9c1f46c7eec79d7ae7ec15ada172d15231e3d (parent c1f012ff0a0912d272556d477056a29bd366cf97), files: flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json, the tip of claude/ci-results-coverblack2-built (cfb9c1f46)
+end: 2026-12-10T09:55:50Z
