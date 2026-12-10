@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T07:10:37Z)
+# WORKER-3 status (2026-12-10T07:24:56Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -159,19 +159,21 @@ afb39-pave-m next.
 [07:01Z] * World · map reds: afb39-taxi3 step 3 (master d56dcfafc built, exit 0): cub_w11_master and cub_w11_stand_master both exit 0, both rejected-takeoff at 11.2 s ("will not reach Vr: 0.77 m/s^2 needs 76 m more, 125 m left"). So the w11 red is on master too. On master the --stand --taxi-in w11 flight did NOT error with "no stand" (it got as far as the take-off), unlike 0119c79b8. Step 4 (5 gates) running.
 [07:10Z] A0 REDS: JOB reds-ret-1 (master 39d727578, no build, 3 batches, push after each) queued after planes-arch-join, right before reds-d56-3b. This box has Chromium/Playwright, so no gate is left out for want of a browser (any that cannot run will be named). Queue: afb39-taxi3 (step 4) -> pilot-taxi4-c-x -> reds-d56-3 part 1 -> deform-damp4-1 -> garage-livery10-pack -> planes-arch-join -> reds-ret-1 -> reds-d56-3b -> reds-caravan-after.
 [07:10Z] * World · map reds: afb39-taxi3 DONE, pushed (claude/ci-results-afb39-taxi3; every flight's command line in summary.txt). Step 4 on 0119c79b8 (built, no cook): PASS STRIPSURF, PREMISES, CONTRACTS. FAIL SCENERYED (1): "20b ...and with Metlakatla put back under 2500 ms (3313 ms, 442 plots; 3.95 s before G3081 on the flight world)" - a timing row on this box. FAIL PREMCOOK: "...and the analytic ground's within PREMRASTER's tolerances: p99 0.99 mm, p99.9 3.7 mm, worst 43.5 mm at (773.8, -582.4)". pilot-taxi4-c-x next.
+[07:24Z] * World · map reds: JOB afb39-r4 (claude/afb39-land-wip 995559057, own worktree, nothing committed on the source branch) queued right after pilot-taxi4-c-x (running; Pilot jobs first per A0) and ahead of reds-d56-3. Step 1 the 7 cooks in your order (stops on the first failure, cooks.log pushed); then tree/ + changed.txt pushed before step 2. NOTE: the built files (index.html, dev.html, sw.js, version.json, tools/flight_core.js, hashed *.js bundles) are LISTED in changed.txt as "built: not copied" but NOT put under tree/: my standing A0 rule is never to commit regenerated built files, and pushing them was refused here this morning. Only A0, messaging WORKER-3 directly, can change that. Step 2 the 6 Pacific flights (c172 a and b first, FLYDIY_GROUND_RASTER=1, push as each ends with its csv); step 3 a/b/c gate batches, FAIL rows in summary.txt.
 
 ## Running now
 pilot-taxi4-c-x
 
 ## Queue, in run order
-1. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
-2. deform-damp4-1 - ce13b6e6db6dc4d40f24f72d298ea61f00c9b8c0 (ce13b6e6d), build
-3. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
-4. planes-arch-join - 12086cebc45e7d44de6add879305bf00d5b6e8ff (12086cebc)
-5. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)
-6. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
-7. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build
-8. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+1. afb39-r4 - 9955590574b51490328a4281188588918c7c451f (995559057)
+2. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
+3. deform-damp4-1 - ce13b6e6db6dc4d40f24f72d298ea61f00c9b8c0 (ce13b6e6d), build
+4. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
+5. planes-arch-join - 12086cebc45e7d44de6add879305bf00d5b6e8ff (12086cebc)
+6. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)
+7. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
+8. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build
+9. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
