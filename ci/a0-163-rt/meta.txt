@@ -4,3 +4,4 @@ cmd: cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=1 --only=R
 STOL: already run in a0-163 (gate 13/13, 14:59Z, alone after perf-blocks-9 and garage-cert-reload ended) - not run again
 start: 2026-12-10T15:15:45Z; load 2.35 2.65 3.29
 big processes at the start:
+end: 2026-12-10T15:33:03Z
