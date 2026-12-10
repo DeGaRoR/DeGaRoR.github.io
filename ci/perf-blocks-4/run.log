@@ -610,3 +610,4 @@ total             32.7 s
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-10T11:48:12Z
+# ROUNDTRIP on the branch (cf9810f1d), run 1, 2026-12-10T11:48:15Z; load 1.09 1.26 3.09; beside:  1 --only=[^, 1 tools/[^, 1 tools/_serve.js
