@@ -1,0 +1,15 @@
+##### step 1/5: cd flyDiy && node --max-old-space-size=4096 tools/_arch_check.js --only=archaeopteryx
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Archaeopteryx-alike: flies the DRAWN tail
+  ok     Archaeopteryx-alike: clamp did not bite the declared span
+  ok     Archaeopteryx-alike: clamp did not bite the declared chord
+  ok     Archaeopteryx-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 9.1/22 · Vs 12.9/16 · wingLoad 16.6/34
+  ok     Archaeopteryx-alike: no NaN in flight
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  ok     Archaeopteryx-alike: full stop inside 900 s
+           17.7 s  rotate-pull  the nose will not come up at 14.1 m/s on the stop - full back stick
+           22.3 s  rejected-takeoff  not accelerating (-1.20 m/s^2 at V=10.3) — thrust is going nowhere
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (1)
+##### step 1 exit: 1

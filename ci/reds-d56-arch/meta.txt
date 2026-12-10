@@ -1,0 +1,10 @@
+job: reds-d56-arch
+ref: d56dcfafcf42e709241b632a65d136eeb8316d73
+sha: d56dcfafcf42e709241b632a65d136eeb8316d73
+start: 2026-12-10T04:53:43Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/steps.sh reds-d56-arch /tmp/claude-0/s/289104190658/scratchpad/steps_reds-d56-arch.txt
+cmd: cd flyDiy && node --max-old-space-size=4096 tools/_arch_check.js --only=archaeopteryx
+step 1 exit: 1 04:54:09
+out: claude/ci-results-reds-d56-arch (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

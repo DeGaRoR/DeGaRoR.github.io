@@ -1,0 +1,4 @@
+## step 1/5: cd flyDiy && node --max-old-space-size=4096 tools/_arch_check.js --only=archaeopteryx   [exit 1]
+             22.3 s  rejected-takeoff  not accelerating (-1.20 m/s^2 at V=10.3) — thrust is going nowhere
+    1 archetypes flown, 0 skipped with reasons (the backlog above)
+  GATE ARCHETYPES: FAIL (1)
