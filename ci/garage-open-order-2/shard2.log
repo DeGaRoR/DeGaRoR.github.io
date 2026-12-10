@@ -1,0 +1,28 @@
+GATE OPENORDER [shard 2/4]: 36 rows
+  the page up, 230 s
+     18 mosquito after the page's own: 65 s, 0 errors, 12 layers drawn
+     21 pusherLight after mosquito: 39 s, 1 errors, 11 layers drawn
+     22 twinBoomFail after pusherLight: 41 s, 0 errors, 13 layers drawn
+     23 B-ITES after twinBoomFail: 53 s, 0 errors, 12 layers drawn
+     27 Ultralight twin on floats after B-ITES: 61 s, 0 errors, 12 layers drawn
+     26 Client Cub after Ultralight twin on floats: 40 s, 0 errors, 12 layers drawn
+     57 PC-6 Turbo Porter after Client Cub: 65 s, 0 errors, 12 layers drawn
+     58 PC-6 on Wiplines after PC-6 Turbo Porter: 138 s, 0 errors, 12 layers drawn
+    102 Beaver after PC-6 on Wiplines: 59 s, 0 errors, 11 layers drawn
+  PASS 102 Beaver: the same after PC-6 on Wiplines and after Beaver
+  PASS 58 PC-6 on Wiplines: the same after PC-6 Turbo Porter and after Beaver
+  PASS 57 PC-6 Turbo Porter: the same after Client Cub and after PC-6 on Wiplines
+  PASS 26 Client Cub: the same after Ultralight twin on floats and after PC-6 Turbo Porter
+  PASS 27 Ultralight twin on floats: the same after B-ITES and after Client Cub
+  PASS 23 B-ITES: the same after twinBoomFail and after Ultralight twin on floats
+  PASS 22 twinBoomFail: the same after pusherLight and after B-ITES
+  FAIL 21 pusherLight: the same after mosquito and after twinBoomFail - spec 1, errors 1, notes 0, drawn 2 differ
+         errors.0: "prop: through the rod boom (18 mm of blade past it)" | absent
+         drawn.eng.lo.1: -0.4578 | -0.3888
+         drawn.eng.hi.1: 1.1322 | 1.2012
+         spec.engines.0.y: 0.9753572155608696 | 1.0443572155608698
+  PASS 18 mosquito: the same after the page's own and after pusherLight
+  1322 s
+GATE OPENORDER: FAIL (1)
+SHARD 2/4: 1 of 4 heavy jobs
+EXIT 1 after 1322 s
