@@ -422,13 +422,16 @@ let STOCK_SCENE = null;   // the stock headless scene, built once for TWSTEER an
     }
     // ...AND THE HORN DOES NOT KNOW WHERE THE AEROPLANE STANDS (WS-260b, GATE INSTANT): the game draws this scene on a lifted,
     // pitched stand. The rudder's foot was read off a box in the ROOM's frame and compared with the hinge line in the
-    // aeroplane's, so the horn and both runs moved with the stand. The Cub's stand, and the same 100 mm higher
+    // aeroplane's, so the horn and both runs moved with the stand. The stand is the game's (app.js placeEditor: the gear's own
+    // pitch and ground line, tail down), and the same 50 mm higher
     if (links.length === 2) {
       const flat = links.map(L => ({ key: L.key, tip: L.tip.slice(), pin: L.pin.slice() }));
-      for (const sit of [{ y: 0.937, pitch: 0.1956 }, { y: 1.037, pitch: 0.1956 }]) {
+      const gy = +W.CAGE_GEAR.gy, pitch = +W.CAGE_GEAR.pitch;
+      check(gy < -0.3 && pitch < -0.05, 'TWSTEER: the stock taildragger does not stand tail down', 'gy ' + gy + ' pitch ' + pitch);
+      for (const sit of [{ y: -gy, pitch }, { y: 0.05 - gy, pitch }]) {
         const on = ((SH.sceneBuild(null, { over: {}, sit }).W.CAGE_HINGE || {}).links || []).filter(L => L.kind === 'twSteer');
         for (const f of flat) { const L = on.find(q => q.key === f.key), d = L ? Math.max(dist3(L.tip, f.tip), dist3(L.pin, f.pin)) : Infinity;
-          check(d < 1e-6, 'TWSTEER: a run moves with the stand the aeroplane is on', f.key + ' stand ' + sit.y + ' m: ' + (d * 1000).toFixed(3) + ' mm'); }
+          check(d < 1e-6, 'TWSTEER: a run moves with the stand the aeroplane is on', f.key + ' stand ' + sit.y.toFixed(3) + ' m, ' + (pitch * 57.2958).toFixed(1) + ' deg: ' + (d * 1000).toFixed(3) + ' mm'); }
       }
     }
     // a trike draws none
