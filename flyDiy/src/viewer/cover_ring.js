@@ -236,9 +236,9 @@ var COVER_RING = (() => {
   try { if (/[?&]covercut=0(?:&|$)/.test(location.search)) { CUT.debris = 1; CUT.grass = 1; CUT.flowers = 1; } } catch (e) {}
   const DENSITY = {
     full: { ring: Object.assign({ on: true, reach: 220, density: 2, castMinH: 0.35, castMinDebris: 1.0, castMinShrub: 1.0 }, CUT),
-            field: { off: false, near: 15, reach: 90, aglFull: 27, aglOff: 90, aglPre: 150, tufts: Math.round(70 * CUT.grass) } },
+            field: { off: false, near: 15, reach: 90, aglFull: 27, aglOff: 90, aglPre: 150, tufts: Math.round(70 * CUT.grass), plainGreen: 0 } },
     lean: { ring: Object.assign({ on: true, reach: 120, density: 1, castMinH: 1, castMinDebris: 1.0, castMinShrub: 1.2 }, CUT),
-            field: { off: false, near: 8, reach: 50, aglFull: 15, aglOff: 50, aglPre: 110, tufts: Math.round(42 * CUT.grass) } },
+            field: { off: false, near: 8, reach: 50, aglFull: 15, aglOff: 50, aglPre: 110, tufts: Math.round(42 * CUT.grass), plainGreen: 1 } },   // plainGreen: GRASS ON GREEN by the imagery on the plain ground (below, at the nodes)
     off:  { ring: { on: false }, field: { off: true } } };
   // COVER-SLIDERS (the user 9 Dec, via A0: "give me ample options for finding the best settings, maybe even SLIDERS PER TYPE"): one
   // factor per kind over the rung's own planting above (1 = the rung as the table says; 0 = none of that kind): grass (the ring's
@@ -382,7 +382,7 @@ var COVER_RING = (() => {
           tufts: 70, cards: 3, variants: 2, block: 2, sizeFade: 1, sizeMax: 1, hRef: 0.3, blotch: 0.05, clumpM: 4, clumpAmp: 0.3, hK: 1, sigmaK: 1, tier: 1, trunc: 1, minAlb: 0.06,
           colour: 1, match: 1, vary: 0.05, cutH: 0.08, cutSigma: 0.1, cutDens: 1.2, tallH: 0.4, tallSigma: 0.3, minH: 0.3,   // tallH: the cut beside a soft strip (GRASS TO THE EDGE, the user: "taller grass on the strip side"); minH: THE SHORTEST GRASS - a floor on every mown height (the user, 16 Nov eve: "no grass should be smaller than 30 cm I think, even mown"; 0 = as before); a grass strip's running surface (stripH) is the runway's, not floored
           stripH: 0.07, stripDens: 0,   // WS-119 (the user 30 Nov: "the very short grass on the central part of the grass runway does not look good, you may remove it"): 0 = none on a grass strip's running surface (1 = before); the lawn's stripDens likewise
-          green: 1, greenDens: 0.8, greenLo: 1.05, greenSpan: 0.3,   // GRASS ON GREEN (15 Nov): green 0 = today's (the A/B)
+          green: 1, greenDens: 0.8, greenLo: 1.05, greenSpan: 0.3, plainGreen: 1,   // GRASS ON GREEN (15 Nov): green 0 = today's (the A/B)
           feather: 0,
           cutFloor: 0,
           weeds: 1, weedsH: 1.8, weedsD: 1.3,   // (16 Nov, FOREST-EDGE with MOUNTAIN-VEG) the wild grass taller + denser in the weeds band outside a forest's edge (ctx.edgeD; inert without it)
@@ -746,7 +746,7 @@ var COVER_RING = (() => {
       const bush = new Uint8Array(N * N);   // G1385: inside a strip's own clearance that keeps the bushes out
       const kill = new Float32Array(N * N), boost = new Float32Array(N * N), kind = new Uint8Array(N * N), lawnH = new Float32Array(N * N), lawnD = new Float32Array(N * N), cls = new Uint8Array(N * N);
       const cut = new Float32Array(N * N), surf = new Uint8Array(N * N), tall = new Float32Array(N * N);   // G2565: the premises' cut grass (the 'sides' law)
-      const shore = new Uint8Array(N * N); let nShore = 0;   // G3430: the lake shore's band (the cover ring's; the grass field has none)
+      const shore = new Uint8Array(N * N); let nShore = 0, byset = null;   // G3430: the lake shore's band (the cover ring's; the grass field has none)
       for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
         const x = x0 + i * SG, z = z0 + j * SG, k = j * N + i, r = hsh(Math.round(x * 3.7), Math.round(z * 5.3));
         let cd = ctx.codeAt ? ctx.codeAt(x, z, r) : -1;
@@ -775,7 +775,11 @@ var COVER_RING = (() => {
           find2: for (const rr of [6, 12]) for (let a = 0; a < 8; a++) { const c2 = ctx.codeAt(x + Math.cos(a * 0.7854) * rr, z + Math.sin(a * 0.7854) * rr, r); if (c2 >= 2) { cdC = c2; break find2; } }
         }
         let c;
-        if (FIELD && S.colour && ctx.groundMeanAt) c = (cv && cv.col && (cv.surf || (cv.cls === 'grass' && cv.kill > 0.5))) ? cv.col : (cd >= 0 ? ctx.groundMeanAt(x, z, cd) : null) || imageryAt(x, z);
+        // PLAIN-TUFTS (10 Dec): the plain ground draws the imagery (groundMeanAt null there), greener than the sets: as many tufts again. Lean
+        // takes them; on full they cost 1.1 to 2.0 ms on the 3080, so there (plainGreen 0) the sets' mean still says HOW MANY, the imagery the colour
+        if (FIELD && S.colour && ctx.groundMeanAt) { const own = cv && cv.col && (cv.surf || (cv.cls === 'grass' && cv.kill > 0.5)), g = own || cd < 0 ? null : ctx.groundMeanAt(x, z, cd);
+          c = own ? cv.col : g || imageryAt(x, z);
+          if (!own && !g && cd >= 0 && S.green > 0 && !S.plainGreen) { const q = ctx.groundMeanAt(x, z, cd, true); if (q) (byset || (byset = new Map())).set(k, q); } }
         else c = (cv && cv.col) ? cv.col : (cdC >= 0 ? colAt(x, z, cdC) : null) || imageryAt(x, z);
         if (c) { col[k * 3] = c[0]; col[k * 3 + 1] = c[1]; col[k * 3 + 2] = c[2]; } else { col[k * 3] = 0.3; col[k * 3 + 1] = 0.3; col[k * 3 + 2] = 0.15; }
       }
@@ -792,7 +796,7 @@ var COVER_RING = (() => {
             if (!ok[k] || code[k] === 0 || code[k] === 1) continue;   // (the sea and a lake's code: water's, whatever colour - G2572 above
             //  already gave a lake's DRY bank its land code)
             if (soft.length && world.surface && soft.includes(world.surface(x0 + i * SG, z0 + j * SG))) { ok[k] = 0; continue; }
-            if (S.green > 0) green[k] = greenOf([col[k * 3], col[k * 3 + 1], col[k * 3 + 2]], S.greenLo, S.greenSpan);
+            if (S.green > 0) green[k] = greenOf((byset && byset.get(k)) || [col[k * 3], col[k * 3 + 1], col[k * 3 + 2]], S.greenLo, S.greenSpan);
             if (S.texGrass > 0 && ctx.groundSetsAt && code[k] >= 2) { const L = ctx.groundSetsAt(x0 + i * SG, z0 + j * SG, code[k]); if (L) { let t = 0; for (const [key, w] of L) t += w * (SET_GRASS[key] || 0); texd[k] = t; } }
           }
         }
@@ -2018,7 +2022,7 @@ var COVER_RING = (() => {
         if (FIELD && S.block !== was.block) { const nb = Math.max(1, S.block | 0); S.block = was.block; api.replant(); B = S.block = nb; }   // the old blocks emptied under the old grain, then the new one
         // what the planting reads (a replant); the fade's dials (near, reach, taper, AGL, the size fade's strength) are live
         const PLANT = LAWN ? ['cell', 'dens', 'cutH', 'cutSigma', 'tallH', 'tallSigma', 'stripH', 'stripSigma', 'stripDens', 'lean', 'hRef', 'sizeMax', 'colour', 'match', 'vary', 'tier', 'trunc', 'minCut', 'lawnWet', 'tallCards', 'lakeMargin']
-                    : FIELD ? ['cell', 'cards', 'variants', 'tufts', 'sizeMax', 'lakeMargin', 'hK', 'sigmaK', 'blotch', 'clumpM', 'clumpAmp', 'tier', 'hRef', 'colour', 'match', 'vary', 'cutH', 'tallH', 'tallSigma', 'minH', 'cutSigma', 'cutDens', 'stripH', 'stripDens', 'trunc', 'weeds', 'weedsH', 'weedsD', 'green', 'greenDens', 'greenLo', 'greenSpan', 'feather', 'cutFloor', 'texGrass', 'minAlb']
+                    : FIELD ? ['cell', 'cards', 'variants', 'tufts', 'sizeMax', 'lakeMargin', 'hK', 'sigmaK', 'blotch', 'clumpM', 'clumpAmp', 'tier', 'hRef', 'colour', 'match', 'vary', 'cutH', 'tallH', 'tallSigma', 'minH', 'cutSigma', 'cutDens', 'stripH', 'stripDens', 'trunc', 'weeds', 'weedsH', 'weedsD', 'green', 'greenDens', 'greenLo', 'greenSpan', 'plainGreen', 'feather', 'cutFloor', 'texGrass', 'minAlb']
                             : ['cell', 'density', 'shrubs', 'rocks', 'batch', 'castMinH', 'castMinDebris', 'castMinShrub', 'trunc', 'rockSplit', 'debris', 'grass', 'flowers', 'bushes', 'rocksK', 'rockNew', 'debrisNew'];   // (density-1's three cuts)   // (rockSplit: the rocks' own ring's split, 17 Nov)
         if (PLANT.some(k => S[k] !== was[k])) api.replant();
         if (batches.size && CAST_KEYS.some(k => S[k] !== was[k])) dropBatches();   // COVER-BLACK (the three are PLANT keys: replanted just above, every id let go)

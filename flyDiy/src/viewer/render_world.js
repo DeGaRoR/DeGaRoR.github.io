@@ -7161,8 +7161,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           const GF0 = (typeof GROUND_FIELDS !== 'undefined') ? GROUND_FIELDS : null;
           // PLAIN-TUFTS (10 Dec): the plain ground draws the island's imagery and none of the sets, so there the answer is null and the ring
           // takes the imagery (cover_ring imageryAt) - unless a small budget dropped the colour grid once drawn (then the sets' mean, as before)
-          const groundMeanAt = (x, z, code) => { const SPA = groundApi.splat ? groundApi.splat() : null; if (!SPA || !SPA.meanAt) return null; const d = 3;
-            if (SPA.plain && SPA.plain() && world.island && world.island.albedo) return null;
+          const groundMeanAt = (x, z, code, sets) => { const SPA = groundApi.splat ? groundApi.splat() : null; if (!SPA || !SPA.meanAt) return null; const d = 3;
+            if (!sets && SPA.plain && SPA.plain() && world.island && world.island.albedo) return null;
             const sl = Math.hypot(world.terrainH(x + d, z) - world.terrainH(x - d, z), world.terrainH(x, z + d) - world.terrainH(x, z - d)) / (2 * d);
             return SPA.meanAt(x, z, code, Math.atan(sl) * 180 / Math.PI); };
           coverRing = COVER_RING.make(THREE, { scene, world, camera, treeBuild, treeList, LEAF: TREE_LEAF, BIO,
