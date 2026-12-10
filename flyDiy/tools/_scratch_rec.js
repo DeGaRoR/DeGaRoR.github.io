@@ -1,0 +1,2 @@
+// SCRATCH: node _scratch_rec.js <core> <out>: the same core, the eased brakes counted (ap._td)
+const fs=require("fs"),s=fs.readFileSync(process.argv[2],"utf8"),a="{ c.brake = 0.15; c.de = A.deBack ?? 0.8; }";if(s.split(a).length!==2)throw new Error("anchor "+s.split(a).length);fs.writeFileSync(process.argv[3],s.replace(a,()=>"{ const T_ = ap._td = ap._td || { s: 0, n: 0, at: [] }; T_.s += dt; if (ap.t - (T_.l ?? -9) > 0.5) { T_.n++; T_.at.push([+ap.t.toFixed(1), ap.phase, +SV.Vg.toFixed(1), +c.brake.toFixed(2)]); } T_.l = ap.t; c.brake = 0.15; c.de = A.deBack ?? 0.8; }"));

@@ -1,0 +1,15 @@
+// SCRATCH, never for master (Pilot, 10 Dec 2026). CORE=<flight_core file> swaps the core.
+{const p=require('path'),M=require('module'),o=M._resolveFilename;if(process.env.CORE)M._resolveFilename=function(r,...a){const f=o.call(this,r,...a);return f.split(p.sep).join('/').endsWith('/flyDiy/tools/flight_core.js')?p.resolve(process.env.CORE):f;};}
+process.env.FLYDIY_STALE_OK='1';
+// CORE=.. node -r ./swap.js stops.js <tag> <tile|user|cub> <strip,..> : softer taxi brakes against the ground. From a quarter along the strip, facing either way, the pilot's own departure until ROLL (or 300 s):
+// how far past the strip's end, how far off its centreline, the fastest taxi, the metres rolled from STOP's first second to rest, the guard's work
+process.env.FLYDIY_STALE_OK='1';const T=(__dirname+'/'),fs=require('fs');const C=require(T+'flight_core.js'),IN=require(T+'island_node.js'),J=require(T+'_load_build.js');const B='',[,,tag,pl,ids]=process.argv;
+const sp=pl==='cub'?J.loadBuild('builds/cub_2026-09-20_corrected.json').spec:C.genMigrateSpec(JSON.parse(fs.readFileSync(B+(pl==='tile'?'tile_spec.json':'none.json'),'utf8')));const d=C.buildGen(sp),def=Object.assign({},d,{params:Object.assign({},d.params,{damage:true})});
+const W=IN.islandWorld('jolene',{premises:fs.readFileSync(T+'fixtures/island_jolene.json','utf8')});W.setDay({wind:{kts:8,dirDeg:250,gust:0.15,refH:10,breeze:1}});const HO=W.aerodromes.find(a=>a.id==='HOME');
+for(const id of ids.split(','))for(const [s0,f] of [[0.25,1],[0.25,-1],[-0.25,1],[-0.25,-1]]){const a=Object.assign({},W.aerodromes.find(q=>q.id===id)),u=[Math.cos(a.hdg),Math.sin(a.hdg)],s=C.makeSim(def,W);s.reset(0);if(s.stance)s.stance();
+ C.placeAtLineup(s,a,{x:a.x+u[0]*s0*a.len,z:a.z+u[1]*s0*a.len,hdg:a.hdg+(f<0?Math.PI:0)},W,def.refs);for(let i=0;i<s.eng.length;i++)s.setEngine(i,{key:'both',running:true});for(let i=0;i<120;i++){s.ctl.brake=1;s.step(1/60);}
+ const ap=C.makePilot(s,def,W,{style:'normal',profile:'expert'});ap.setRoute(a,HO);ap.departFrom(a,HO);let past=-99,off=0,vm=0,lp=null,st=null,stops=[],mn=99,t=0;
+ for(;t<300*60;t++){ap.update(1/60);s.step(1/60);const c=s.cgPos(),v=s.cgVel(),x=s.axes()[0],al=(c[0]-a.x)*u[0]+(c[2]-a.z)*u[1],cr=-(c[0]-a.x)*u[1]+(c[2]-a.z)*u[0],V=Math.hypot(v[0],v[2]);
+  if(ap.phase!==lp){lp=ap.phase;if(lp==='STOP')st=[c[0],c[2],V];else if(st){stops.push(st[2].toFixed(1)+' m/s > '+Math.hypot(c[0]-st[0],c[2]-st[1]).toFixed(1)+' m');st=null;}}
+  if(lp==='ROLL'||lp==='STOPPED'||s.damage().crashed||s.damage().propStrike)break;past=Math.max(past,Math.abs(al)-a.len/2);off=Math.max(off,Math.abs(cr));vm=Math.max(vm,V);mn=Math.min(mn,Math.asin(-x[1])*57.3);}
+ const D=s.damage();console.log(tag,pl,id,'s0',s0,'facing',f,'|',lp,(t/60).toFixed(0)+' s',D.crashed?'CRASHED':'',D.propStrike?'PROPELLER STRIKE':'','| past the end',past.toFixed(1),'off',off.toFixed(1),'fastest',vm.toFixed(1),'lowest nose',mn.toFixed(1),'| stops',stops.join(', '),'| guard',ap._td?ap._td.s.toFixed(1)+' s x'+ap._td.n+' '+JSON.stringify(ap._td.at).slice(0,160):'-');}
