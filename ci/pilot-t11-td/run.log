@@ -11,3 +11,4 @@ beaver: EXIT 1, GATE TDLINE: FAIL (2)
 m_beaver: EXIT 1, GATE TDLINE: FAIL (9)
 p9_beaver: EXIT 1, GATE TDLINE: FAIL (3)
 all 11 runs ended
+=== CMD exit=0 2026-12-10T17:25:11Z

@@ -6,3 +6,4 @@ build 0
 cwd /workspace/wt-job-pilot-t11-td
 cmd:
 xargs -P <nproc-1> -L 1 /tmp/claude-0/s/347597138356/scratchpad/q/c4_pilot-t11-td.run.sh < /tmp/claude-0/s/347597138356/scratchpad/q/c4_pilot-t11-td.list; echo 'all 11 runs ended'; git worktree prune; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh pilot-t11-td
+end 2026-12-10T17:25:11Z

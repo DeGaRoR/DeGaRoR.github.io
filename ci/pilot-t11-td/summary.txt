@@ -1,4 +1,14 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-10T16:15:03Z: xargs -P 3 -L 1 /tmp/claude-0/s/347597138356/scratchpad/q/c4_pilot-t11-td.run.sh < /tmp/claude-0/s/347597138356/scratchpad/q/c4_pilot-t11-td.list; echo 'all 11 runs ended'; git worktree prune; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh pilot-t11-td
+=== CMD exit=0 2026-12-10T17:25:11Z
 
-# parsed table (ID STATUS | first failing line)
+# 11 runs, 3 at a time (nproc-1), no time limit; one full log each. m_* = master core 99a97bb1b, p9_* = core 53c3649b7, both in a side worktree of 276b2d919 with FLYDIY_STALE_OK=1
+beaver: GATE TDLINE: FAIL (2) | EXIT 1 after 2441 s (core: own)
+beaverF: GATE TDLINE: FAIL (2) | EXIT 1 after 332 s (core: own)
+stearman: GATE TDLINE: PASS | EXIT 0 after 509 s (core: own)
+dc3: GATE TDLINE: PASS | EXIT 0 after 553 s (core: own)
+pc6: GATE TDLINE: PASS | EXIT 0 after 386 s (core: own)
+spitfire: GATE TDLINE: PASS | EXIT 0 after 508 s (core: own)
+cub: GATE TDLINE: PASS | EXIT 0 after 285 s (core: own)
+jodel: GATE TDLINE: PASS | EXIT 0 after 421 s (core: own)
+m_beaver: GATE TDLINE: FAIL (9) | EXIT 1 after 1976 s (core: 99a97bb1be8134d12355da5dd168d708c3c15c42)
+m_beaverF: GATE TDLINE: FAIL (6) | EXIT 1 after 443 s (core: 99a97bb1be8134d12355da5dd168d708c3c15c42)
+p9_beaver: GATE TDLINE: FAIL (3) | EXIT 1 after 2102 s (core: 53c3649b74898067f968ea68b51233b93b329ca8)
