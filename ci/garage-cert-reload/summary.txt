@@ -1,4 +1,7 @@
-PARTIAL at 2026-12-10T14:36:28Z: 'first reload' is done
+===== EXIT 0 2026-12-10T14:57:05Z
 == first sign exit 0
 == first reload exit 0
-== held sign
+== held sign exit 0
+== held reload exit 0
+== ls4 sign exit 0
+== ls4 reload exit 0

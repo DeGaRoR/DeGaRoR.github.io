@@ -13,3 +13,28 @@ first after the reload | engine place [[null,-0.8919589349855195,0.5956767555921
    bench text: engineering benchCHANGEDrun the teststhe wing or the structure changed · run the testsBench checkrunFLIES A CIRCUIToutdated — the wing or the structure changed — run the bench checkTrim, balance and field length; the wing and the structure at 3.8 g and 5.7 g; 
 exit 0
 == held sign
+the first load stood {"n":1,"file":"builds/cub_2026-09-20_corrected.json"}
+held before | engine place [[null,-0.8919589349855195,0.5956767555921711]] | passed false | row 1.7 | fp now c019d7d0 | signed undefined | ok undefined stale false | why - | verdict  | plane Piper Cub
+   bench text: engineering benchUNTESTEDrun the testsno certificate yetBench checkrunnot runTrim, balance and field length; the wing and the structure at 3.8 g and 5.7 g; the hot day and the crosswind - and on floats, the water take-off. One press, one report.Test flightfly 
+asked true
+done true
+held signed | engine place [[null,-0.8919589349855195,0.5956767555921711]] | passed false | row 1.7 | fp now c019d7d0 | signed c019d7d0 | ok true stale false | why - | verdict FLIES A CIRCUIT | plane Piper Cub
+   bench text: engineering benchNOT PASSEDrun the tests1 of 2 certificatescommercial ✓ with 2 notesBench checkrun againFLIES A CIRCUITcertified 2026-09-27Trim, balance and field length; the wing and the structure at 3.8 g and 5.7 g; the hot day and the crosswind - and on flo
+exit 0
+== held reload
+held after the reload | engine place [[null,-0.8919589349855195,0.5956767555921711]] | passed false | row 1.7 | fp now c019d7d0 | signed c019d7d0 | ok true stale false | why - | verdict FLIES A CIRCUIT | plane Piper Cub
+   bench text: engineering benchNOT PASSEDrun the tests1 of 2 certificatescommercial ✓ with 2 notesBench checkrun againFLIES A CIRCUITcertified 2026-09-27Trim, balance and field length; the wing and the structure at 3.8 g and 5.7 g; the hot day and the crosswind - and on flo
+exit 0
+== ls4 sign
+the first load stood {"n":1,"file":"builds/cub_2026-09-20_corrected.json"}
+ls4 before | engine place [[true,-1.0862545699855195,0.4317996697450203]] | passed false | row 0.36 | fp now 3914d027 | signed undefined | ok undefined stale false | why - | verdict  | plane Garage Special
+   bench text: engineering benchUNTESTEDrun the testsno certificate yetBench checkrunnot runTrim, balance and field length; the wing and the structure at 3.8 g and 5.7 g; the hot day and the crosswind - and on floats, the water take-off. One press, one report.Test flightfly 
+done true
+ls4 signed | engine place [[true,-1.0862545699855195,0.4317996697450203]] | passed false | row 0.36 | fp now 3914d027 | signed undefined | ok undefined stale false | why - | verdict  | plane Garage Special
+   bench text: engineering benchUNTESTEDrun the testsno certificate yetBench checkrunnot runTrim, balance and field length; the wing and the structure at 3.8 g and 5.7 g; the hot day and the crosswind - and on floats, the water take-off. One press, one report.Test flightfly 
+exit 0
+== ls4 reload
+ls4 after the reload | engine place [[true,null,null]] | passed false | row 0.36 | fp now 82df523d | signed undefined | ok undefined stale false | why - | verdict  | plane Garage Special
+   bench text: engineering benchUNTESTEDrun the testsno certificate yetBench checkrunnot runTrim, balance and field length; the wing and the structure at 3.8 g and 5.7 g; the hot day and the crosswind - and on floats, the water take-off. One press, one report.Test flightfly 
+exit 0
+===== EXIT 0 2026-12-10T14:57:05Z
