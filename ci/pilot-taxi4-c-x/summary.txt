@@ -1,0 +1,4 @@
+## step 1/3: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=$(($(nproc)-1)) --only=TAILWHEEL,ALTIPORT,SKISARDENT   [exit running]
+  NO VERDICT TAILWHEEL (still running)
+  NO VERDICT ALTIPORT (still running)
+  NO VERDICT SKISARDENT (still running)
