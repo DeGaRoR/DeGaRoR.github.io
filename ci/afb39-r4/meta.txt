@@ -1,0 +1,9 @@
+job: afb39-r4
+ref: 9955590574b51490328a4281188588918c7c451f
+sha: 9955590574b51490328a4281188588918c7c451f
+start: 2026-12-10T09:28:44Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/steps.sh afb39-r4 /tmp/claude-0/s/289104190658/scratchpad/steps_afb39-r4.txt
+cmd: cd flyDiy && { node tools/build.js && node tools/premises_cook.js --island jolene && node tools/town_kit.js --table && node tools/city_cook.js --island jolene && node tools/map_bake.js && node tools/fleet_spots.js --cook && node tools/build.js; } > /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r4/cooks.log 2>&1; rc=$?; [ $rc -ne 0 ] && touch /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r4/.cookfail; echo "cooks exit $rc"; tail -15 /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r4/cooks.log; cd .. && bash /tmp/claude-0/s/289104190658/scratchpad/r4_tree.sh; exit $rc
+out: claude/ci-results-afb39-r4 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
