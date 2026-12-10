@@ -119,6 +119,7 @@ GATE CONTACT: FAIL
 GATE TERRAINMATCH: FAIL
 GATE PARKED: PASS
 === CMD 2026-12-10T07:17:49Z: [ -f ci/afb39-r3/STOPPED.txt ] && { echo "skipped: step 1 stopped ($(cat ci/afb39-r3/STOPPED.txt))"; exit 0; }; cd flyDiy && node --max-old-space-size=4096 tools/taxi_census.js --seeds none > census.log 2>&1; echo "=== taxi_census exit=$?"; tail -30 census.log; cp -p census.log ../ci/afb39-r3/census.log ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh afb39-r3
+=== CMD 2026-12-10T07:17:59Z: [ -f ci/afb39-r3/STOPPED.txt ] && { echo "skipped: step 1 stopped ($(cat ci/afb39-r3/STOPPED.txt))"; exit 0; }; cd flyDiy && echo '=== STEP 3a strip_end_roll.js'; FLYDIY_GROUND_RASTER=1 node --max-old-space-size=4096 tools/strip_end_roll.js --json strip_end_roll.json; echo "=== STEP 3a exit=$?"; cp -p strip_end_roll.json ../ci/afb39-r3/ 2>/dev/null; true ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh afb39-r3
 
 # parsed table (ID STATUS | first failing line)
 MAPBAKE PASS
@@ -170,3 +171,4 @@ BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-10T07:02:14Z
 BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-10T07:17:49Z
+=== CMD exit=0 2026-12-10T07:17:59Z

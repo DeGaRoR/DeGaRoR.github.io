@@ -1805,3 +1805,32 @@ BATTERY: FAIL — never deliver red.
   info jolene w23          stock build     the roll (reported)       -   m          nothing  (-1580.3, -8206.4)
   info jolene w23          Cessna 172 (F-HCSN)the roll (reported)       -   m          nothing  (-1580.3, -8206.4)
   info jolene w23          the user's Cub  the roll (reported)       -   m          nothing  (-1580.3, -8206.4)
+=== CMD exit=0 2026-12-10T07:17:59Z
+=== CMD 2026-12-10T07:17:59Z: [ -f ci/afb39-r3/STOPPED.txt ] && { echo "skipped: step 1 stopped ($(cat ci/afb39-r3/STOPPED.txt))"; exit 0; }; cd flyDiy && echo '=== STEP 3a strip_end_roll.js'; FLYDIY_GROUND_RASTER=1 node --max-old-space-size=4096 tools/strip_end_roll.js --json strip_end_roll.json; echo "=== STEP 3a exit=$?"; cp -p strip_end_roll.json ../ci/afb39-r3/ 2>/dev/null; true ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh afb39-r3
+=== STEP 3a strip_end_roll.js
+RED  cub   w20   end 0 in   5 m/s | bumpy: hop 0.00 s, pitch 7.1..7.8, 1.38 g, rolled 12 m | flat: hop 0.00 s, pitch 7.1..7.8, 1.38 g, rolled 12 m
+ok   cub   w20   end 0 in  20 m/s | bumpy: hop 0.63 s, pitch -11.2..7.1, 1.82 g, PROP STRIKE, rolled 45 m | flat: hop 0.63 s, pitch -10.8..7.1, 1.63 g, PROP STRIKE, rolled 45 m
+RED  cub   w20   end 0 out  5 m/s | bumpy: hop 0.00 s, pitch 6.8..7.0, 1.37 g, rolled 13 m | flat: hop 0.00 s, pitch 6.9..7.0, 1.37 g, rolled 13 m
+ok   cub   w20   end 0 out 20 m/s | bumpy: hop 0.57 s, pitch -10.3..6.3, 1.38 g, rolled 45 m | flat: hop 0.57 s, pitch -10.3..6.3, 1.48 g, rolled 45 m
+RED  cub   w20   end 1 in   5 m/s | bumpy: hop 0.00 s, pitch 7.1..8.6, 1.39 g, rolled 12 m | flat: hop 0.00 s, pitch 7.1..8.6, 1.39 g, rolled 12 m
+ok   cub   w20   end 1 in  20 m/s | bumpy: hop 0.70 s, pitch -13.9..7.7, 2.13 g, PROP STRIKE, rolled 45 m | flat: hop 0.70 s, pitch -12.2..7.7, 1.86 g, PROP STRIKE, rolled 45 m
+RED  cub   w20   end 1 out  5 m/s | bumpy: hop 0.00 s, pitch 6.1..6.3, 1.37 g, rolled 15 m | flat: hop 0.00 s, pitch 6.2..6.3, 1.37 g, rolled 15 m
+ok   cub   w20   end 1 out 20 m/s | bumpy: hop 0.57 s, pitch -11.0..5.6, 1.52 g, PROP STRIKE, rolled 45 m | flat: hop 0.57 s, pitch -10.9..5.6, 1.48 g, PROP STRIKE, rolled 45 m
+RED  c172  w20   end 0 in   5 m/s | bumpy: hop 0.00 s, pitch -1.5..-0.8, 1.43 g, rolled 12 m | flat: hop 0.00 s, pitch -1.5..-0.8, 1.43 g, rolled 12 m
+ok   c172  w20   end 0 in  20 m/s | bumpy: hop 0.00 s, pitch -3.4..2.4, 1.79 g, rolled 45 m | flat: hop 0.00 s, pitch -1.6..-0.8, 1.43 g, rolled 45 m
+RED  c172  w20   end 0 out  5 m/s | bumpy: hop 0.00 s, pitch -1.8..-1.2, 1.39 g, rolled 13 m | flat: hop 0.00 s, pitch -1.9..-1.4, 1.38 g, rolled 13 m
+ok   c172  w20   end 0 out 20 m/s | bumpy: hop 0.00 s, pitch -3.2..0.2, 2.29 g, rolled 45 m | flat: hop 0.00 s, pitch -2.1..-1.1, 1.38 g, rolled 45 m
+RED  c172  w20   end 1 in   5 m/s | bumpy: hop 0.00 s, pitch -1.5..-0.3, 1.47 g, rolled 12 m | flat: hop 0.00 s, pitch -1.5..-0.3, 1.47 g, rolled 12 m
+ok   c172  w20   end 1 in  20 m/s | bumpy: hop 0.00 s, pitch -3.2..4.1, 1.99 g, rolled 45 m | flat: hop 0.00 s, pitch -1.9..0.3, 1.47 g, rolled 45 m
+RED  c172  w20   end 1 out  5 m/s | bumpy: hop 0.00 s, pitch -2.4..-1.9, 1.38 g, rolled 15 m | flat: hop 0.00 s, pitch -2.5..-2.1, 1.37 g, rolled 15 m
+ok   c172  w20   end 1 out 20 m/s | bumpy: hop 0.00 s, pitch -3.7..0.7, 2.52 g, rolled 45 m | flat: hop 0.00 s, pitch -3.4..-0.7, 1.37 g, rolled 45 m
+RED  jodel w20   end 0 in   5 m/s | bumpy: hop 0.00 s, pitch 9.6..10.1, 1.33 g, rolled 12 m | flat: hop 0.00 s, pitch 9.6..10.1, 1.33 g, rolled 12 m
+RED  jodel w20   end 0 in  20 m/s | bumpy: hop 0.70 s, pitch 6.1..12.5, 1.51 g, rolled 45 m | flat: hop 0.00 s, pitch 6.1..10.1, 1.33 g, rolled 45 m
+RED  jodel w20   end 0 out  5 m/s | bumpy: hop 0.00 s, pitch 9.2..9.4, 1.31 g, rolled 13 m | flat: hop 0.00 s, pitch 9.3..9.3, 1.30 g, rolled 13 m
+RED  jodel w20   end 0 out 20 m/s | bumpy: hop 0.13 s, pitch 6.2..9.8, 1.42 g, rolled 45 m | flat: hop 0.00 s, pitch 6.5..9.8, 1.30 g, rolled 45 m
+RED  jodel w20   end 1 in   5 m/s | bumpy: hop 0.00 s, pitch 9.6..10.8, 1.35 g, rolled 12 m | flat: hop 0.00 s, pitch 9.6..10.8, 1.35 g, rolled 12 m
+RED  jodel w20   end 1 in  20 m/s | bumpy: hop 0.68 s, pitch 4.7..13.3, 1.76 g, rolled 45 m | flat: hop 0.12 s, pitch 4.7..10.7, 1.35 g, rolled 45 m
+RED  jodel w20   end 1 out  5 m/s | bumpy: hop 0.00 s, pitch 8.5..8.7, 1.30 g, rolled 15 m | flat: hop 0.00 s, pitch 8.6..8.7, 1.30 g, rolled 15 m
+RED  jodel w20   end 1 out 20 m/s | bumpy: hop 0.12 s, pitch 5.6..9.7, 1.66 g, rolled 45 m | flat: hop 0.00 s, pitch 5.9..9.8, 1.30 g, rolled 45 m
+16 of 24 runs red
+=== STEP 3a exit=1
