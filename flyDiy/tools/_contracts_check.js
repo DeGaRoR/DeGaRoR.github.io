@@ -719,9 +719,15 @@ function run(mut) {
     const NG = M.CONTRACT_NIGHT;
     // the fields: lit = runwayLightStrips (a land strip), the record's VASI / PAPI
     const AW = RUNWAYS.map(rw => ({ kind: (CORE.stripSurface(rw) || {}).key === 'water' ? 'water' : 'strip', len: rw.len, wid: rw.wid, id: rw.id }));
-    const litIds = CORE.runwayLightStrips(AW).map(a => a.id);
+    // (AFB39, 10 Dec: and the runway kit's word, WS-138, as the game's own table reads it (73_contracts contractFieldsOf): the user's rev 39 is
+    //  the first record to switch lights off - 02/20, East Point Clearing, Plateau Wild Strip, Pacific's gravel - or leave them 'auto' on an
+    //  unlit class, Glider Field. The row read the strip's kind alone)
+    const kitLit = id => { const rw = RUNWAYS.find(q => q.id === id); return CORE.runwayKitOf(rw).lights; };
+    const litIds = CORE.runwayLightStrips(AW).map(a => a.id).filter(kitLit);
+    const offIds = RUNWAYS.filter(rw => rw.kit && rw.kit.lights === 'off').map(rw => rw.id);
+    ok(offIds.length > 0 && offIds.every(id => F[id] && F[id].lit === false && !F[id].glide), 'night: a strip whose lights the user switched off is unlit, with no glideslope lights (' + offIds.join(', ') + ')');
     ok(Object.keys(F).every(k => F[k].lit === litIds.includes(k)) && F.SEA.lit === false && F.mk_sea.lit === false && F.HOME.lit === true,
-       'night: every runway lit or unlit by 25_\'s runwayLightStrips (land strips lit, the two water lanes unlit)');
+       'night: every runway lit or unlit by 25_\'s runwayLightStrips and its kit (land strips lit unless the record says off; the water lanes unlit)');
     ok(F.HOME.glide === 'vasi' && F.w3.glide === 'papi' && !F.mn_strip.glide, 'night: Jolene AFB\'s VASI and Tamgas Hill\'s PAPI off the record');
     // the sample's night jobs (the default sky: the game's first day)
     const NJ = JOBS.filter(j => j.night);

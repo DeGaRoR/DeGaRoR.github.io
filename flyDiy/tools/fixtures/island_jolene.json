@@ -4452,7 +4452,7 @@
      null,
      "mk_j24",
      "mk_j25",
-     "mk_j26",
+     "jd50",
      "mk_j27",
      "mk_j28",
      "mk_j29",
@@ -5230,7 +5230,7 @@
      "mk_j55",
      "mk_j46",
      "mk_j35",
-     "mk_j26",
+     "jd50",
      "mk_j17",
      "mk_j13",
      "mk_j6",
@@ -9853,7 +9853,7 @@
     "traffic": 1,
     "clear": 2,
     "nodes": [
-     "mk_j26",
+     "jd50",
      null,
      "j5",
      null,
@@ -30321,7 +30321,7 @@
   ],
   "junctions": [
    {
-    "id": "mk_c_east",
+    "id": "jd50",
     "name": "Cedar Harbour east (the east road)",
     "conn": true
    },

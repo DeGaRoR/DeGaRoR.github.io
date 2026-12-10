@@ -1712,7 +1712,9 @@ if (SELFTEST) {
     //  sown along them move with them. Was 5a61e780db99fc4b, 398 plots. Re-taken again the same day: two of those joins were
     //  redundant junctions half a metre from the streets' own (mk_sc44 at mk_j100, mk_sc64 at mk_j119 - their overruns, which
     //  doubled the street back, out) and mk_r_walden's crossing on r1 went in a slot early - fixed; 037fdb092a92c16a, 399)
-    check(hp === '6cff23b2a640e5c8', '21d the junctions sow the same ' + JSON.parse(kp).length + ' plots as the town had without them (re-taken for the joins: TOW-LAUNCH 12 Nov)', hp);
+    // (AFB39, 10 Dec: re-taken as the rule above says - the user's rev 39 removes the streets mk_r_walden and mk_r_airport and re-draws r1's
+    //  south end; the plots sown along them go with them. Was 6cff23b2a640e5c8)
+    check(hp === '4496d3e7cc2ec736', '21d the junctions sow the same ' + JSON.parse(kp).length + ' plots as the town had without them (re-taken for the joins: TOW-LAUNCH 12 Nov)', hp);
     check(!PG.issues(J).some(t => /junction|roadside/.test(t)), '21d no junction issue', PG.issues(J).filter(t => /junction|roadside/.test(t)).slice(0, 3).join('; '));
   }
 }

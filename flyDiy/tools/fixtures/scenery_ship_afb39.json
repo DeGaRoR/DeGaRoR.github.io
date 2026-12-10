@@ -1,0 +1,179 @@
+{
+ "what": "the user's Jolene AFB (39) scenery (rev 39, landed 10-11 Dec: 'yes, land rev 39, just do the QC on the taxi lanes and all, pacific airport is major'), made on the shipped island: its 161 edits carried onto master's record. Everything below is all that differs from the save",
+ "save": "scenery_user_jolene_afb39.json",
+ "source": "Jolene AFB (39).json, the user's own export",
+ "sha256": "80199ff490a6bb0fa6554f2c9fcd602b0ee2172f9a28a3af1b07ce5024f132f2",
+ "town": true,
+ "except": [
+  "tw_g_ridge",
+  "tw_g_launch"
+ ],
+ "exceptWhy": "Skyline's RIDGE and LAUNCH signs pointed to the ridge path and the launch pad, which the save removes (the user, 10 Dec via A0: 'remove the signs too'); LOOKOUT and PISTE stay",
+ "remove": [],
+ "renames": {
+  "mk_c_east": "jd50"
+ },
+ "renamesJunction": {
+  "mk_j26": "jd50"
+ },
+ "renamesWhy": "the save starts r1 on the town's junction mk_j26 and removes the old east road (mk_r_walden), whose end carried the named way out mk_c_east. r1 is the town's east road now, so the name sits on r1's junction; its id is an island one (jd) as every other join of an island road to a street, because mk_ ids are cut with the town switched off and r1 is not (GATE PREMISES 14q, 21d). No point moves",
+ "fieldPatches": {
+  "r39": {
+   "pts": [
+    [
+     -274.75,
+     502.88
+    ],
+    [
+     -259.81,
+     516.48
+    ],
+    [
+     -255.17,
+     536.7
+    ],
+    [
+     -252.84,
+     553.66
+    ],
+    [
+     -254.26,
+     574.91
+    ],
+    [
+     -258.07,
+     602.75
+    ],
+    [
+     -231.13,
+     675.47
+    ],
+    [
+     -140.48,
+     745.77
+    ],
+    [
+     -114.99,
+     760.87
+    ],
+    [
+     -76.77,
+     750.49
+    ],
+    [
+     -39.45,
+     773.66
+    ],
+    [
+     -23.34,
+     770.89
+    ],
+    [
+     57.02,
+     698.72
+    ],
+    [
+     49.18,
+     669.76
+    ],
+    [
+     38.21,
+     629.22
+    ]
+   ],
+   "nodes": [
+    "j2",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "jd49",
+    null
+   ],
+   "tan": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    [
+     31.57,
+     24.45
+    ],
+    [
+     11.94,
+     9.21
+    ],
+    null,
+    null,
+    null,
+    [
+     3.58,
+     -2.9
+    ],
+    [
+     -2.61,
+     -9.65
+    ],
+    [
+     -2.61,
+     -9.65
+    ],
+    null
+   ]
+  },
+  "tw_ski": {
+   "stand": {
+    "x": 313.83,
+    "z": -7841.94,
+    "hdg": null
+   }
+  },
+  "w20": {
+   "stand": {
+    "x": -8438.95,
+    "z": -19265.4,
+    "hdg": null
+   },
+   "taxiOut": [
+    [
+     -8464.17,
+     -19250.56
+    ],
+    [
+     -8075.48,
+     -18594.33
+    ],
+    [
+     -8087.46,
+     -18541.91
+    ]
+   ],
+   "taxiOut1": [
+    [
+     -8464.17,
+     -19250.56
+    ],
+    [
+     -8651,
+     -19566.07
+    ],
+    [
+     -8691.2,
+     -19567.85
+    ]
+   ]
+  }
+ },
+ "fieldPatchesWhy": "r39: master's crossing with r_taxi_e, landed after the save was made (mapreds-jd49x). tw_ski: the stand, which the save does not draw, 4 m toward the strip - the user's moved groomer garage stood 0.89 m from a parked aeroplane. w20: Pacific Airfield's stand and its two ways out, along the taxiway the user drew (r59); the save has none",
+ "kept": "m_turn_r39 (master's, landed after the save); every stage entry, which a save never carries"
+}
