@@ -470,3 +470,24 @@ BATTERY: FAIL — never deliver red.
 [run_gates] 0/4 jobs done · running ARCHETYPES/0 961 s, ARCHETYPES/1 961 s, ARCHETYPES/2 961 s
 [run_gates] 0/4 jobs done · running ARCHETYPES/0 991 s, ARCHETYPES/1 991 s, ARCHETYPES/2 991 s
 [run_gates] 0/4 jobs done · running ARCHETYPES/0 1021 s, ARCHETYPES/1 1021 s, ARCHETYPES/2 1021 s
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 1051 s, ARCHETYPES/1 1051 s, ARCHETYPES/2 1051 s
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 1081 s, ARCHETYPES/1 1081 s, ARCHETYPES/2 1081 s
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 1111 s, ARCHETYPES/1 1111 s, ARCHETYPES/2 1111 s
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 1141 s, ARCHETYPES/1 1141 s, ARCHETYPES/2 1141 s
+[run_gates] 0/4 jobs done · running ARCHETYPES/0 1171 s, ARCHETYPES/1 1171 s, ARCHETYPES/2 1171 s
+[run_gates] 1/4 jobs done · running ARCHETYPES/1 1201 s, ARCHETYPES/2 1201 s, ARCHETYPES/3 6 s
+[run_gates] 1/4 jobs done · running ARCHETYPES/1 1231 s, ARCHETYPES/2 1231 s, ARCHETYPES/3 36 s
+[run_gates] 1/4 jobs done · running ARCHETYPES/1 1261 s, ARCHETYPES/2 1261 s, ARCHETYPES/3 66 s
+[run_gates] 1/4 jobs done · running ARCHETYPES/1 1291 s, ARCHETYPES/2 1291 s, ARCHETYPES/3 96 s
+[run_gates] 1/4 jobs done · running ARCHETYPES/1 1321 s, ARCHETYPES/2 1321 s, ARCHETYPES/3 126 s
+[run_gates] 1/4 jobs done · running ARCHETYPES/1 1351 s, ARCHETYPES/2 1351 s, ARCHETYPES/3 156 s
+[run_gates] 1/4 jobs done · running ARCHETYPES/1 1381 s, ARCHETYPES/2 1381 s, ARCHETYPES/3 186 s
+[run_gates] 1/4 jobs done · running ARCHETYPES/1 1411 s, ARCHETYPES/2 1411 s, ARCHETYPES/3 216 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 1441 s, ARCHETYPES/3 246 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 1471 s, ARCHETYPES/3 276 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 1501 s, ARCHETYPES/3 306 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 1531 s, ARCHETYPES/3 336 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 1561 s, ARCHETYPES/3 366 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 1592 s, ARCHETYPES/3 396 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 1622 s, ARCHETYPES/3 426 s
+[run_gates] 2/4 jobs done · running ARCHETYPES/2 1652 s, ARCHETYPES/3 456 s
