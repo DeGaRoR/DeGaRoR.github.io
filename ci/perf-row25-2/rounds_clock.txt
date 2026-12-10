@@ -1,0 +1,6 @@
+08:16:39 (seen within 5 s) ROUND 1 grow load 1.60
+08:19:04 (seen within 5 s) ROUND 1 grow3 load 1.39
+08:21:15 (seen within 5 s) ROUND 1 m152 load 1.22
+08:23:05 (seen within 5 s) ROUND 2 grow3 load 1.17
+08:24:51 (seen within 5 s) ROUND 2 m152 load 1.12
+08:26:36 (seen within 5 s) ROUND 2 grow load 1.08
