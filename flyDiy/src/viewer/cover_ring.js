@@ -623,6 +623,7 @@ var COVER_RING = (() => {
                   sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>' + String.fromCharCode(10) + 'varying float vRockY; uniform float uCut;')
                     .replace('#include <map_fragment>', 'if (vRockY < uCut) discard;' + String.fromCharCode(10) + '#include <map_fragment>'); };
               }
+              mat.userData.still = true;   // a rock or debris does not sway (trees.js windOf)
               LEAF.fadeHook(mat, ROCKS ? FSET : null); if (place.cut > 0) mat.customProgramCacheKey = () => 'fade-rockcut';   // (the rocks' ring: its own fade set)
               if (c.kind === 'rock') rockSkin(mat);
               if (ROCKS) mat.userData.progOwner = 'scenery / alpine rocks / scatter';   // (PERF-TRACE's program registry)   // (17 Nov: the rock ring's boulder skin, when it runs - below)
