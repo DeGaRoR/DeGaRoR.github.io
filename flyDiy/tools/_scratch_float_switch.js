@@ -100,11 +100,11 @@ function hump(def, stick) {
     sim.ctl.thr = 1; sim.ctl.brake = 0; sim.ctl.da = 0; sim.ctl.dr = Math.max(-0.5, Math.min(0.5, 1.5 * e + 1.0 * de)); sim.ctl.de = typeof stick === 'number' ? stick : stick[Math.min(i, stick.length - 1)];
     sim.step(1 / 60); H.dayTick(1 / 60);
     const v = sim.cgVel(), V = Math.hypot(v[0], v[2]), q = rd(), c = sim.cgPos(); vMax = Math.max(vMax, V);
-    if (i % 60 === 59) rows.push([(i + 1) / 60, +V.toFixed(2), +q.pitch.toFixed(1), +q.deep.toFixed(3), +q.clear.toFixed(2), Math.round(sim.out.thrust || 0), +(+sim.ctl.de).toFixed(2), +(e * 57.3).toFixed(0)]);
+    if (i % 60 === 59) rows.push([(i + 1) / 60, +V.toFixed(2), +q.pitch.toFixed(1), +q.deep.toFixed(3), +q.clear.toFixed(2), Math.round(sim.out.thrust || 0), sim.out.rpm ? Math.round(sim.out.rpm[0] != null ? sim.out.rpm[0] : sim.out.rpm) : null, +(+sim.ctl.de).toFixed(2), +(e * 57.3).toFixed(0)]);
     if (c[1] - c0[1] > 15) { air = (i + 1) / 60; break; }
     if (sim.damage().propStrike || !sim.eng.every(g => g.running)) { rows.push(['engine out', (i + 1) / 60]); break; }
   }
-  const c = sim.cgPos(); return { kg: Math.round(sim.totalM), airborne15m: r3(air), vMax: r3(vMax), run: Math.round(Math.hypot(c[0] - c0[0], c[2] - c0[2])), t_V_noseUp_depth_clear_thrustN_de_hdgErr: rows };
+  const c = sim.cgPos(); return { kg: Math.round(sim.totalM), airborne15m: r3(air), vMax: r3(vMax), run: Math.round(Math.hypot(c[0] - c0[0], c[2] - c0[2])), t_V_noseUp_depth_clear_thrustN_rpm_de_hdgErr: rows };
 }
 const build = spec => { const d = C.buildGen(C.genMigrateSpec ? C.genMigrateSpec(cl(spec)) : cl(spec)); d.params = Object.assign({}, d.params, { damage: true }); return d; };
 for (const k of ONLY.length ? ONLY : Object.keys(CASES)) {
@@ -123,6 +123,7 @@ for (const k of ONLY.length ? ONLY : Object.keys(CASES)) {
     try { const AD = C.genDesignAids(build(spec), sh && isFinite(sh.cgX) ? { cgX: sh.cgX, npX: sh.npX, cBar: sh.cBar } : null, {}); row.aid = { water: (AD.prop || []).map(p => r3(p.water)), rows: (AD.rows || []).filter(r => r.level !== 'pass').map(r => [r.id, r.tier, r.level, r3(r.value), r.fix]) }; } catch (e) { row.aid = String(e.message).slice(0, 160); }
     if (g.type === 'floats') {
       { const L = def.parts.ledger || {}, kg = {}; for (const q in L) if (L[q] && L[q].mass > 0.5) kg[q] = +L[q].mass.toFixed(1); let fl = 0; for (const n of def.nodes) if (/^FL[KD]$/.test(n.tag || '')) fl += n.m;
+        { const F = Object.assign({}, def.spec.gear.floats); for (const q in F) if (typeof F[q] === 'object') delete F[q]; row.floatRec = F; const FR = C.HYDRO && def.refs && def.refs.floats; row.floatVol = C.genDesignAids(def, null, {}).floats || null; }
         row.mass = { total: row.kg, empty: r3(sh.empty), payload: r3(sh.payload), floats: r3(fl), ledger: kg }; const PP = def.params.prop || {}; row.TW = { Tstatic: r3(PP.Tstatic), overWeight: r3(PP.Tstatic * (def.params.nEngines || 1) / (row.kg * 9.81)) }; }
       row.sheetMore = { TOrun: r3(sh.TORun), Vs: r3(sh.Vs), climb: r3(sh.climbRate), staticT: r3(sh.Tstatic != null ? sh.Tstatic : sh.T0), hp: r3(sh.power), prop: def.spec.prop, powerplant: def.params.powerplant };
       if (!NOREST) { const H = TR.gameHost(C, W, def, from, to, { day: null, damage: true }), rd = reader(H.sim, H.def || def);
