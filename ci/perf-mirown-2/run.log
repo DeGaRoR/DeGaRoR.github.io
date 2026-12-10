@@ -1,0 +1,491 @@
+=== node flyDiy/tools/build.js
+tools/flight_core.js (5186.5 KB), index.html (20751.3 KB), dev.html (151.2 KB), career_core.2a5ef748.js (684.4 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 474e63e92f68 (490 named inputs), 3032 ms
+=== build exit=0
+=== CMD 2026-12-10T08:12:01Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=3 --only=WATER,MIRROWN,SHADOWSKY,GFX,COMMITHYGIENE ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh perf-mirown-2
+=== GFX ===
+GATE GFX
+  ok   every preset resolves every option to a named step (6 presets, 29 options; the free ones apart)
+  ok   the frame rate: auto / 60 / 30 / uncapped, set by no preset
+  ok   the frame rate's default is 30 on gamer (30)
+  ok   picking a preset brings its frame rate: ultra auto, the others 30
+  ok   a 60 cap leaves the preset gamer (gamer) and is the player’s
+  ok   the player's frame rate survives a preset pick
+  ok   a stored frame rate that is not a step reads the preset’s (30 on gamer: 30)
+  ok   pv 6: gamer's stored 'auto' (the old default) becomes 30 (30)
+  ok   pv 6: ultra's stored 'auto' stays auto (auto)
+  ok   pv 6: a custom mix's 'auto' becomes 30 (the user's near-ultra) (30)
+  ok   pv 6: a stored 60 stays (the player’s) (60)
+  ok   pv 6: a stored uncapped stays (off)
+  ok   pv 7: a picked auto stays (auto)
+  ok   an old pref on ultra (no frame rate stored) reads auto (auto)
+  ok   six tiers, laptop .. ultra, gamer the default (laptop,potato,retro,current,gamer,ultra)
+  ok   USER 4 Dec + LADDER-1: gamer retains its full option pin and uses smooth AA
+  ok   a choice saved as medium reads as gamer
+  ok   every tier has its label
+  ok   an old pref saved on medium reads as today's gamer (100 %, soft bloom)
+  ok   an old custom mix keeps its options
+  ok   a pref saved on G528's gamer (auto by default) reads as today's gamer at 100 %
+  ok   a current pref's auto is the player's choice and stays
+  ok   no tier turns the auto render scale on: it is the player's option (G551)
+  ok   the auto render scale is in the menu
+  ok   no first-launch tier probe (G551: start in standard, no wait)
+  ok   no pref boots on gamer (the default tier)
+  ok   a corrupt pref boots on gamer
+  ok   unknown steps in the pref fall back to gamer’s (THE LADDER 0-5, the user 9 Dec: gamer smooth, dense forest)
+  ok   USER 4 Dec + LADDER-1 (the user 9 Dec): gamer at boot: smooth (8x, no supersample), 2048 map, far cascade, floor on
+  ok   the boot did not re-grid a fill already at gamer’s density (0 re-grids)
+  ok   USER 4 Dec + THE LADDER 0-5: retro uses soft AA (4x), 100 fill, near trees, near shadows, no cascade and floor off; the sun still casts
+  ok   one option changed under a preset makes it custom
+  ok   shadows off: the sun stops casting and the cascade is off
+  ok   picking a preset again rewrites every option
+  ok   ultra: the sun casts again, 4096 map, 200, smoothest
+  ok   a lighting row change re-asserts the shadow choice over the row’s own
+  ok   the saved choice is the choice at the next boot ({"preset":"custom","build":"ultra","pv":13,"fps":"auto","fpsOwn":false,"ground":"full","scale":1,"cover":"full","scenery":"full","drawDist":"full","terrain":1,"aa":"full","density":200,"bands":"far","shadows":"ultra","canopy":"on","rails":"on","poles":"on","glare":"on","sway":"on","mist":"banks","clouds":"full","water":"full","mirror":"auto","lighting":"alps","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"on","eye":"off","compositing":"linear","own":false,"hw":null,"fmist":"on","rain":"auto","lawn":"auto","pavlod":"full","covTufts":1,"covBushes":1,"covSticks":1,"covRocks":1,"covFlowers":1,"rockLook":"classic","debrisLook":"classic","covReach":1,"town":"all","ctlstrip":"on"})
+  ok   and it is applied to the handles at that boot
+  ok   every option states what changing it costs; nothing needs a restart
+  ok   WS-249: the ambient occlusion row is gone, and a saved ao: on is dropped on load (the user 7 Dec: it fails)
+  ok   every option of the menu as it was regrouped is still an option (31 of 44)
+  ok   every option in exactly one group
+  ok   the screen: every option on exactly one page
+  ok   the screen: one water row, simple / auto / full (a saved live mirror reads custom)
+  ok   the screen: towns and colour management badged restart, the forest mist restart to turn on
+  ok   the screen: Apply of a whole rung is that rung (ultra, its own frame rate auto), saved
+  ok   the seven groups of PLAYTEST-2026-09-26 §3, in its order, then interface (CONTROLS-STRIP): performance · light & shadows · terrain & vegetation · water · sky · post-fx · town · interface
+  ok   the controls strip: a free row, on by default, set by no preset (CONTROLS-STRIP)
+  ok   the far strips: a free row, full (today) by default, set by no preset (PAV-FAR-LOD)
+  ok   performance carries the frame rate, the scale and the smoothing (the preset heads it)
+  ok   no row lost: 49 rows flat, 49 grouped (8 folds) + the map, the meter and the log placed by the hosts
+  ok   and no pill: 174 flat, 174 grouped
+  ok   a host with sections gets one per group, keyed gfx.<group>
+  ok   welcome.js's preset order is the menu's (laptop,potato,retro,current,gamer,ultra)
+  ok   with no document it shows nothing and holds nothing
+  ok   the GPU table on 36 sample names: Intel HD/UHD, AMD integrated, Mali/Adreno laptop; Iris Xe, GTX 6xx-9xx potato; GTX 10xx, RX 4xx/5xx retro; RTX 20xx / below a 3070 current; 3070+ / RX 6800+ gamer; unknown current
+  ok   the memory class: a phone or 4 GB or less caps at potato; 8 GB, or nothing said, caps nothing
+  ok   the card's memory from its name: a 1060 3GB caps at retro, a 2 GB card at potato; no size in the name caps nothing
+  ok   a first visit on a 3080 with 8 GB: the welcome, gamer suggested
+  ok   the lower wins: a 3080 with 4 GB of memory is potato
+  ok   ...and a GTX 1060 with 8 GB is retro (the card the lower)
+  ok   ...and an Intel UHD with no memory said is laptop (G1524)
+  ok   ...the bench machines: a 4070 Laptop current, a 1060 3GB and an RX 580 retro, an HD 620 laptop
+  ok   remembered per card: the same card (its ANGLE name) is not asked again
+  ok   ...a new card is
+  ok   the player's choice wins: a preset already saved in the menu is kept, no welcome (the card adopted)
+  ok   ?gfx= skips it
+  ok   ?welcome=1 forces it
+  ok   localhost skips it (the rigs, a dev server)
+  ok   ...?welcome=1 still forces it there
+  ok   ...and Pages still shows it
+  ok   the phone / tablet test: userAgentData.mobile, an iPad (a coarse pointer on 820 px, no mouse), Firefox on Android by its UA - and not a touch laptop nor a desktop
+  ok   a phone and a tablet: the phone profile at once, no card (a phone or tablet (the browser says it is a phone or tablet): the phone garage)
+  ok   a browser without WebGL2 gets the device gate
+  ok   an older "try anyway" or "Build on this phone" on a phone: the phone profile too, no card
+  ok   a desktop never gets the phone profile (a phone record included); ?profile=desktop on a phone keeps the trunk, no card
+  ok   ?devgate=1 still shows the device card (for a rig that looks at it)
+  ok   the rigs (navigator.webdriver, HeadlessChrome) never see the welcome nor the gate - a phone or no WebGL2 included
+  ok   the rig test is gfx_settings.js's (G528): webdriver or HeadlessChrome
+  ok   the welcome's pick is the menu's preset, saved
+  ok   ?gfx= wins over a pick (retro)
+  ok   the menu carries "re-check my computer" (not on the loading screen)
+  ok   index.html: welcome.js after boot.js and before the core; the island loader holds on FLYDIY_WELCOME before its first fetch
+  ok   isSoftware: the 5 software renderers yes, the 8 cards (an empty name included) no
+  ok   ...and gpuClass still classes them potato (G1210's table, through isSoftware)
+  ok   GFX.soft() is null on every card (8 names x 6 starts)
+  ok   on a card the resolved options, the saved choice and the presets table are those of a boot without the rung (48 boots compared)
+  ok   on SwiftShader with nothing chosen: the software rung, on potato's options (software, potato)
+  ok   ...and nothing saved for it (the rung is not a player's choice)
+  ok   a saved choice wins over the rung (gamer stays gamer)
+  ok   ?gfx= wins over the rung
+  ok   ?soft=0 turns the rung off (the default preset, as before G1460)
+  ok   ?soft=1 turns it on over a card (A0's A/B on the box)
+  ok   no welcome.js (a harness, an old page): no rung
+  ok   every rung site is a conditional on GFX.soft() (boot.js:453, render_world.js:1476, hangar.js:866, app.js:288, aa_resolve.js:419)
+  ok   retro, current, gamer, ultra: every row as train 31 shipped it (gamer and ultra: the auto mirror, G2830 - the user’s call)
+  ok   ...and their build budgets (none of the new levers; retro: G1529 no flown bake - the user’s laptop load)
+  ok   USER 4 Dec: laptop, potato and retro draw plain ground
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest): resolution, clouds and AA on laptop
+  ok   USER 4 Dec: migrate laptop while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest): resolution, clouds and AA on potato
+  ok   USER 4 Dec: migrate potato while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest): resolution, clouds and AA on retro
+  ok   USER 4 Dec: migrate retro while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest): resolution, clouds and AA on current
+  ok   USER 4 Dec: migrate current while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest): resolution, clouds and AA on gamer
+  ok   USER 4 Dec: migrate gamer while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest): resolution, clouds and AA on ultra
+  ok   USER 4 Dec: migrate ultra while preserving free choices
+  ok   potato builds: impostor tile 64, aero atlas 2048, no flown bake, no lamp maps, no shed glass, the tier's own MSAA
+  ok   USER 4 Dec + 10 Dec: laptop (0 Phone) flies at 50 % with the tier MSAA; smaller town and forest budgets, both on rough terrain
+  ok   a potato saved at pv 7 reads potato, the plain ground (pv 8)
+  ok   ...a gamer saved at pv 11 takes the ladder's gamer (gamer, density 160, aa msaa); a custom mix keeps its density (128)
+  ok   pv 13: a dense lawn saved before is auto again - gamer none, ultra 300@20, a custom mix none
+  ok   ...and nothing else in the saved mix moves
+  ok   ...a custom mix built on ultra has no lawn (custom on ultra: none)
+  ok   pv 13: a player on 0 Phone at 100 % takes its 0.5 (laptop); a custom mix keeps 1; 1 to 5 stay at 1 1 1 1 1
+  ok   the phone profile flies at its preset's 0.5 (its own scale is null); a scale of the profile's own still wins (0.67)
+  ok   ...one picked from now on is the player's own and stays (300@20)
+  ok   ...a gamer saved at pv 7 reads gamer, every row the same
+  ok   ...a custom mix keeps its rows
+  ok   ...a gamer / ultra saved at pv 8 takes the auto mirror (gamer/auto, ultra/auto); a custom mix keeps its 'off' (off) and a saved ON stays on (live); retro stays off (off)
+  ok   the plain ground reaches the splat: potato and laptop plain, gamer not
+  ok   the shed's glass: no transmission on potato, gamer's as it was
+  ok   ...potato -> gamer: the textured ground and the glass back LIVE (no reload, G1531)
+  ok   ...textured -> plain -> textured, live both ways
+  ok   USER 4 Dec: the budget does not cap laptop, potato or gamer MSAA
+  ok   USER 4 Dec + LADDER-1: laptop to gamer applies smooth AA (8x) without a sample cap
+  ok   potato's and laptop's budgets cap the town at 'nearby'
+  ok   G1528: potato's and laptop's premises patch at 6 px (the taxi's largest owner: 780 k -> 205 k triangles; the sink and the pavement tolerance in render_premises)
+  ok   ...the row at 'all' builds no Metlakatla on potato or laptop (saved or ?gfx=)
+  ok   ...gamer builds what its row says ('all' on, 'nearby' off)
+  ok   METLA-ON: a fresh player builds Metlakatla (all); a 'nearby' saved at pv 9 takes 'all' (all), one saved at pv 10 stays off (nearby); potato still none
+  ok   METLA-ON: the loader's raster variant reads a 'nearby' saved before pv 10 as the old default (town on)
+  ok   ...the software rung builds none either (a saved gamer + all on SwiftShader)
+  ok   the world's TOWN and the loader's raster variant both read the cap (world_boot.js GFX.townAll, build.js potato / laptop -> 'default')
+  ok   three modes; the sandbox and the career ready (G2740 CAREER-ON), garage-only not yet (MOBILE-GARAGE M1)
+  ok   a real host: the menu at every load (?gfx= picks the preset, not the mode)
+  ok   ?mode=sandbox skips it
+  ok   ?mode=career skips the menu into the career (G2740)
+  ok   ?mode=garage, not built yet: the sandbox, the ask kept for the console
+  ok   an unknown ?mode= is no mode
+  ok   localhost skips it: implicitly the sandbox
+  ok   the rigs skip it anywhere: implicitly the sandbox
+  ok   ?welcome=1 / ?devgate=1 force the menu there; with ?mode=sandbox the mode wins
+  ok   localhost: no screen, FLYDIY_WELCOME unset (the loader does not wait), FLYDIY_MODE sandbox
+  ok   127.0.0.1: no screen, FLYDIY_WELCOME unset (the loader does not wait), FLYDIY_MODE sandbox
+  ok   a rig on Pages: no screen, FLYDIY_WELCOME unset (the loader does not wait), FLYDIY_MODE sandbox
+  ok   ?mode=sandbox on Pages (card seen): no screen, FLYDIY_WELCOME unset (the loader does not wait), FLYDIY_MODE sandbox
+  ok   Pages, a returning player: the menu first, the load held, the mode not chosen
+  ok   the rows: no Continue (no career saved), New career LIVE (G2740), Sandbox, Garage only disabled, Settings naming the preset
+  ok   no row says anything in title= (R17: nothing hover-only)
+  ok   Sandbox: the menu gone, FLYDIY_MODE sandbox, no preset forced (the saved one stands)
+  ok   no career saved: no Continue, no Careers... row
+  ok   New career (none saved): FLYDIY_MODE career, a new id cmxha3q4z named "your career", listed and the last; no fresh flag
+  ok   G2740's career migrated in place: the index's first entry 'main', its key and bytes kept; Continue names it with a line
+  ok   the fresh flag retired (cleared), no .prev backup made
+  ok   Continue: the career 'main', its document untouched
+  ok   New career says it starts beside the others (no backup, nothing replaced)
+  ok   New career over a saved one: a NEW id (cmxha3q51), "your career 2", the old document byte for byte (app.js writes the new one)
+  ok   Continue = the last played (c1), its name and its story step (T2: 3 of 8)
+  ok   the index: 'dev' never listed, an id with no document (c9) gone, the broken c2 kept on its key
+  ok   Careers...: one row per career (main, c1, c3): the broken c2 skipped, never a crash; dev not shown
+  ok   each row: Continue, Rename and Delete written on it (nothing hover-only)
+  ok   Rename: an inline field holding the name
+  ok   an empty name is refused (the name kept)
+  ok   Escape leaves it as it was
+  ok   Enter keeps the name (the document's career.name, the rest untouched), the row says it
+  ok   Delete asks inside the row (no confirm()): nothing gone yet
+  ok   "Keep it": nothing deleted
+  ok   confirmed: the document and its index entry gone, the last moved to the newest left (c3); the others and the dev career untouched
+  ok   the list's Continue: that career, made the last played
+  ok   the list's back: the menu again, nothing chosen
+  ok   a broken career save: no Continue, the menu still opens, the document kept on its key
+  ok   ?mode=career: the last played career (c1), no menu
+  ok   ?mode=career with none saved: a new career
+  ok   ?career=1 (the dev career): nothing chosen here (app.js: flydiy.career.dev)
+  ok   two New careers at the same instant: two ids (crs, crt); dev and main.prev are no ids
+  ok   a first visit: the graphics card first ("Use <preset>": the menu follows)
+  ok   ...then the menu, the pick taken and remembered
+  ok   ...Sandbox: the pick reaches the graphics menu as on the first run today
+  ok   Settings: the card, opened on the saved preset
+  ok   ...back: the menu, nothing chosen (a custom mix in GRAPHICS is kept)
+  ok   ...a preset chosen there is the pick, the row says it
+  ok   ?welcome=1&mode=sandbox: the card as today ("Play on <preset>"), the mode known
+  ok   ...Play: no menu, FLYDIY_WELCOME resolves with the pick (today's boot path)
+  ok   ?welcome=1 alone on localhost: the card, then the menu (the forced screen, whole)
+  ok   ?mode=garage: the sandbox at once, said in the console
+  ok   a phone: no device card, no "try anyway" (screen: menu)
+  ok   the rows: min-height 56 px, 8 px apart (MOBILE-GARAGE R1/R3)
+  ok   the menu: the garage's --ed-* tokens (editor.css's token root names #welcome), IBM Plex Sans upright, no serif, no italics
+  ok   the menu and the careers list: rows min-height 56 px (56, 56)
+  ok   FLYDIY_MODE is written by welcome.js alone (src/viewer/welcome.js)
+  ok   G3360: FLYDIY_CAREER_ID / _NAME are written by welcome.js alone (src/viewer/welcome.js)
+  ok   no device test outside welcome.js beyond the six of 6 Oct (rigs, records, the pill's CSS)
+GATE GFX: PASS
+=== SHADOWSKY ===
+GATE SHADOWSKY
+  ok   1 install() patches the PCF lookup  ({"bias":true,"grid":true})
+  ok   1 PCF: the bias is subtracted under the reversed buffer, added otherwise
+  ok   1 PCF: four fixed bilinear-compare taps (a 3x3 tent), no per-pixel noise disc - fewer than the five of three: no heavier to compile
+  ok   1 PCF: the taps are written out (no loop of fetches for fxc to inline)
+  ok   1 the VSM and BASIC lookups are untouched
+  ok   2 the stand (5 m AGL): the near depth reaches the ground shadow  (far 310 m >= 68)
+  ok   2 the stand: the bias is 0.05 m of depth
+  ok   2 the stand: the craft is in the near map's craft cascade (CRAFT_LAYER), not the far map (FAR_LAYER), not a near caster (NEAR_LAYER; the box keeps it whole - G1125 boxCraft)
+  ok   2 the stand: the craft's cascade half 2.75 m (<= 30), its depth 90 m reaches the ground shadow
+  ok   2 the stand: G1410 the sun's penumbra within penFitTx 24 of the craft's texels (13.96 texels; the kernel crisper, capped at 2.5)
+  ok   2 the stand: fitted to the craft's sphere and the penumbra (r 0.866 m -> half 2.75 m, 0.54 cm a texel)
+  ok   2 the stand: the kernel radius 1.00 in [1, 2.5]
+  ok   2 the circuit (60 m AGL): the near depth reaches the ground shadow  (far 399 m >= 157)
+  ok   2 the circuit: the bias is 0.05 m of depth
+  ok   2 the circuit: the craft is in the near map's craft cascade (CRAFT_LAYER), not the far map (FAR_LAYER), not a near caster (NEAR_LAYER; the box keeps it whole - G1125 boxCraft)
+  ok   2 the circuit: the craft's cascade half 21.11 m (<= 30), its depth 223 m reaches the ground shadow
+  ok   2 the circuit: G1410 the sun's penumbra within penFitTx 24 of the craft's texels (21.82 texels; the kernel crisper, capped at 2.5)
+  ok   2 the circuit: fitted to the craft's sphere and the penumbra (r 0.866 m -> half 21.11 m, 4.12 cm a texel)
+  ok   2 the circuit: the kernel radius 2.50 in [1, 2.5]
+  ok   2 the cruise (400 m AGL): the near depth reaches the ground shadow  (far 947 m >= 705)
+  ok   2 the cruise: the bias is 0.05 m of depth
+  ok   2 the cruise: the craft is in the near map's craft cascade (CRAFT_LAYER), not the far map (FAR_LAYER), not a near caster (NEAR_LAYER; the box keeps it whole - G1125 boxCraft)
+  ok   2 the cruise: the craft's cascade half 30.00 m (<= 30), its depth 1045 m reaches the ground shadow
+  ok   2 the cruise: G1410 the sun's penumbra within penFitTx 24 of the craft's texels (102.37 texels; the kernel crisper, capped at 2.5)
+  ok   2 the cruise: the kernel radius 2.50 in [1, 2.5]
+  ok   2 high (1500 m AGL): the near depth reaches the ground shadow  (far 2721 m >= 2479)
+  ok   2 high: the bias is 0.05 m of depth
+  ok   2 high: the craft is in the near map's craft cascade (CRAFT_LAYER), not the far map (FAR_LAYER), not a near caster (NEAR_LAYER; the box keeps it whole - G1125 boxCraft)
+  ok   2 high: the craft's cascade half 30.00 m (<= 30), its depth 3706 m reaches the ground shadow
+  ok   2 high: G1410 the sun's penumbra within penFitTx 24 of the craft's texels (383.89 texels; the kernel crisper, capped at 2.5)
+  ok   2 high: the cascade is the 60 m box again
+  ok   2 high: the kernel radius 2.50 in [1, 2.5]
+  ok   2 G1005/G1410: the near map is a 2 x 1 atlas of two viewports - the craft's 1 x 1 (1024 texels), the box's 1 x 1
+  ok   2 G1005: viewport 0 draws the craft (and the near casters in its box), viewport 1 the near casters
+  ok   2 G1005: the craft cascade walks the craft alone - the rest of the scene hidden for viewport 0, back for viewport 1  (hidden true restored true)
+  ok   2 G1005: a near caster in the craft box given without its object - the cascade walks everything
+  ok   2 G1005: a caster in the window keeps its chain alone - its siblings and the rest of the scene hidden for the cascade, all back after  (path true)
+  ok   2 G1005: a near caster past the craft ground shadow (150 m down-sun) does not stop the pruning - the window, not the frustum
+  ok   2 G1005: the window holds the craft and stops past its ground shadow  (window -0.000..1.000, CG 0.666, 200 m down-sun 2.923)
+  ok   2 G1005: follow() restores a walk that never reached viewport 1
+  ok   2 G1005: the CG maps into the box's viewport through the 60 m matrix and into the craft's (left) through uNearM1  (0.750 / 0.250)
+  ok   2 G1005: one near lookup - the craft cascade inside its box, the 60 m viewport elsewhere
+  ok   2 G1005: the PCF taps are square in texels on the 2 x 1 atlas
+  ok   2 near map off: the craft casts into the far map
+  ok   2 near map on again: the craft leaves the far map
+  ok   2 G874: apply() - the near light hidden and not casting, the craft on the far map, before any follow()
+  ok   2 G874: ...and back on at once
+  ok   2 G874: gfx_settings applies the near light where the shadows row sets its dial
+  ok   2 G1080 (as it was): aimed at the eye 90 m off, the cascade grew to its 30 m cap and still missed the aeroplane  (half 30.0 m, the craft 45.0 m across the light)
+  ok   2 G1080: aimed at the drawn aeroplane whatever the eye - the cascade fitted to the craft  (half 2.75 m)
+  ok   2 G1080: the 60 m box round the aeroplane too
+  ok   2 G1080: aim() after the pose - the cascade on this frame's aeroplane at once, not grown by the jump  (half 2.75 m)
+  ok   2 G1080: the near casters are tagged round the drawn aeroplane (aimPoint)
+  ok   2 G1080: an aeroplane off the stage (the scenery mode) leaves the aim with the given point
+  ok   2 G1410: the near map's sun held under 0.01 deg (render_world re-reads it as the clouds' light moves), taken past it  (0.024 deg)
+  ok   2 G1410: a 0.03 deg turn of the sun - the craft's cascade counted from the aeroplane stays on its texel (render_world's grid, from the origin 1.5 km away, re-rolls the staircase)  (anchored 0.00 texel, world grid 0.06)
+  ok   2 G1410: the near map drawn when it must - a new sun (0.3 deg), the aeroplane moved 5 mm, a part shown / hidden - and held when nothing moved (or 0.1 mm)  ([true,false,false,true,false,true,true] craft)
+  ok   2 G1410: S.cache off, or the pass not hooked - drawn every frame as before
+  ok   2 G1080: three r186 - the shadow walk tests the MAIN camera's layers (the far map's camera layers filter nothing): the reason for farLight
+  ok   2 G1080: the aeroplane hidden while the far map draws, shown again for the near map  (far pass hidden true, near pass visible true)
+  ok   2 G1080: follow() shows it again (a far pass the near one never followed)
+  ok   2 G1080: with the near map off the aeroplane stays in the far map (its only shadow)
+  ok   2 G1080: farHide off (the A/B) - the aeroplane in the far map, as before
+  ok   2 G1080: render_world hands the far light to farLight
+  ok   2 G1080: app.js re-aims right after poseModel; render_world hands follow() the ground under the aeroplane
+  ok   3 water.js exports obliqueClip
+  ok   3 reversed: a point on the water is at the near plane (1)  (1.00000, 1.00000)
+  ok   3 reversed: a point above the water is inside the depth range  (0.9338, 0.9196)
+  ok   3 reversed: a point under the water is clipped  (1.1277)
+  ok   3 reversed: the inverse projection follows the bent matrix
+  ok   3 OpenGL: a point on the water is at the near plane (-1)  (-1.00000, -1.00000)
+  ok   3 OpenGL: a point above the water is inside the depth range  (-0.8675, -0.8392)
+  ok   3 OpenGL: a point under the water is clipped  (-1.2555)
+  ok   3 OpenGL: the inverse projection follows the bent matrix
+  ok   4 aa_resolve: the camera's world matrix is made current before the clouds' pre hook
+  ok   4 clouds: a stale depth nearer than the first deck is sky - marched through, its key the far plane (the composite hides behind this frame's scene)
+  ok   4 render_world: the canopy cover pass is off on an island by default
+  ok   4 app: FLYDIY_HELD is the Pause button's
+  ok   4 render_world: the sea, the sway and the premises' wall clock hold while paused
+  ok   4 water: the capture has a guard band; a turn re-captures only near its edge
+  ok   4 shadows near: the sun keeps casting (no relink), its camera on an empty layer, its map drawn once - the craft map alone
+  ok   4 water: the mirror camera is reversed before its first draw (three would recompute its projection and wipe the clip)
+  ok   5 G1125: hook(renderer) wraps three's shadow pass once
+  ok   5 G1125 (as it was): the 60 m box drew the craft, a crumb and the instanced trees - a NEAR_LAYER camera filters nothing in three r186  (v1 craft,crate,hangar,trees)
+  ok   5 G1125: the 60 m box draws nearTag's casters and the craft alone - exactly what it drew before that stands on NEAR_LAYER or CRAFT_LAYER  (v1 craft,hangar (want craft,hangar))
+  ok   5 G1125: boxCraft off - the box its near casters alone (G1005's letter: a receiver deeper than the cascade's window then loses the craft's shadow)  (v1 hangar)
+  ok   5 G1125: the craft's cascade draws what it drew (the craft and the near caster in its window)  (v0 craft,hangar)
+  ok   5 G1125: the far map draws what it drew - everything but the craft (FAR_LAYER's scheme)  (far crate,hangar,shed,trees)
+  ok   5 G1125: the main pass drew the same, and nothing is left hidden after the pass  (main craft,crate,ground,hangar,trees; hidden none)
+  ok   5 G1125: before nearTag has spoken (no list) the box walks whole, as before
+  ok   5 G1125: a pass that throws inside the box's walk leaves nothing hidden (the hook)  (none)
+  ok   5 G1126: a far camera on an empty layer draws nothing (the 'near' tier); the near map as before; all shown again  (far nothing, v1 craft,hangar, hidden none)
+  ok   5 G1126 (as it was, farEmpty off): the empty layer filtered nothing - the whole world into the far map  (far crate,hangar,shed,trees)
+  ok   5 G1125: app.js hooks the renderer's shadow pass
+  ok   6 G1359.1: inject() binds the SHARED near uniforms over three's clone (the cascade's matrix is live in every program)
+  ok   6 G1359.1: the flown bake binds them (FB_HOOK -> ATMO.inject -> SHADOW_NEAR.inject)
+GATE SHADOWSKY: PASS
+=== COMMITHYGIENE ===
+note: 5 commit(s) since origin/master (merge-base 78778e528)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== WATER ===
+1. PARITY - the shipped GLSL against world.waterH
+PASS the world exports sea / setSea
+PASS setSea made 32 trains (the uniform array holds 32)
+PASS a sea point found on the analytic world
+PASS 3000 samples, t up to 1e5 s: max |waterH - gerstnerJS| = 1.09e-11 m (at t 78517)
+PASS the Gerstner GLSL stays inside the transpiler's subset
+PASS the GLSL is the reduced-phase form (cos(k d - phase), phase = mod(om t - ph, 2 pi))
+PASS one wGerstnerH in water.js, spliced into both stages from the one string
+PASS 30_solver.js publishes its clock (get t)
+PASS app.js hands the solver's clock to WATER.setTime after the step (sim.t, or the drawn pose's time: G1100)
+PASS no trains: 0
+PASS the felt band: 8 trains felt (the swell band, L >= 0.75 L), 24 drawn as slope only
+PASS waterH is the felt band, not the sum of all 32 (the two differ)
+PASS the two-train sea is felt whole
+PASS the golden: setWind([3,0,4]) draws 32 trains, A 0.0900 L 10.000, FNV 63eccad3 (pinned 63eccad3)
+
+2. THE RULES
+PASS one onBeforeCompile assignment in water.js (1)
+PASS ATMO.inject(sh) is the hook's first statement
+PASS nothing interpolated into the hook's GLSL (the cache key is the hook's source)
+PASS the uniform arrays hold 32 trains
+PASS seaFrom at 30 m/s: 32 trains <= 32
+PASS render_world.js lifts the patch on the GPU (the CPU loop is the no-shader path only)
+PASS the far plane is at the level on every tier (the stock tier steps under the wavy patch only while it is up)
+PASS the buoys and the patch read the shader's clock (the solver's)
+PASS the sea, the patch and the lakes take the one material with their body attribute
+PASS the coast and lake fields reach the water
+PASS the wind reaches the water (setWindVis)
+PASS build.js lists water.js before render_world.js
+PASS dev.html carries water.js
+PASS five samplers of its own: uWSdf, uWCalm, uWDetail, uWInter, uWMirror
+PASS the interaction slot (setInteraction) exists and the shader reads it
+
+3. THE LAWS
+PASS preset sea: abs 0.46/0.36/1.28 opa 2.17 sct 0.010/0.014/0.004 wave 1 detail 1 depth 14 m
+PASS preset lake: abs 0.55/0.72/2.70 opa 1.56 sct 0.001/0.001/0.000 wave 0 detail 0.55 depth 4 m
+PASS preset river: abs 0.40/0.34/1.11 opa 1.71 sct 0.009/0.011/0.004 wave 0 detail 0.35 depth 1.5 m
+PASS preset premises: abs 0.46/0.36/1.28 opa 2.17 sct 0.010/0.014/0.004 wave 0 detail 0.7 depth 6 m
+PASS clear water is blue (0.0010/0.0063/0.0303)
+PASS a muskeg lake is near-black (0.0011/0.0011/0.0005)
+PASS a bloom is green (0.0022/0.0080/0.0033)
+PASS a silted river is milky (0.0696/0.1409/0.0944)
+PASS the sea upwells under 2 %, green over blue - no lagoon (0.0105/0.0138/0.0042)
+PASS every body is three constituents (cdom, chl, sed)
+PASS the mirror replaces the IBL only where the capture has something, its colour un-premultiplied (alphaToCoverage resolves to a partial alpha)
+PASS the capture is multisampled (its depth texture a resolve: the clouds' composite samples it while drawing into it)
+PASS the capture hides the water, reuses the shadow maps, restores the target and the background
+PASS the capture draws the sky dome at the mirrored eye first (and hands it back to its parent)
+PASS app.js hands the world's sky dome to the capture
+PASS the sky pass makes the dome VISIBLE for its own draw (opts.hide had already silenced it) and puts it back
+PASS Bruneton's mean Fresnel is applied AFTER the mirror's mix (the probe and the capture dim alike)
+PASS the mirror API, 'off' by default (the GRAPHICS row hands its own: G2830)
+PASS the mirror's clock is real seconds (never a count of calls)
+PASS the mirror is projected from the undisplaced position (never the faceted one)
+PASS the slope walks the POINT on the water (the mirrored eye's reflected ray back to the plane), never the capture's uv
+PASS the mirror's plane rides uWMirror4.w (the walk needs it) and the walk is capped at 15 % of the view distance
+PASS a 'periodic' mirror fades out with altitude (full to 500 m, gone by 900 m) - never a cliff; an ON (live) one has no ceiling, an AUTO one fades like master (G2830)
+PASS the re-capture distance scales with the eye's height (3 m at the dock, 5 % of the altitude above it)
+PASS the walk over 2000 eyes: flat water gives back the point (0 misses), it stays on the plane (0), it never exceeds the cap (0)
+PASS the eye re-captures at 3 m / 3 deg, a jump (15 m / 12 deg) at once
+PASS GRAPHICS has the reflections row and hands it to the water
+PASS the mirror is AUTO on current, gamer and ultra (the user's ladder, 4 Dec, 4f176f1f8), off on laptop, potato and retro ({"laptop":"off","potato":"off","retro":"off","current":"auto","gamer":"auto","ultra":"auto"})
+PASS the reflections row: sky only / auto / on (three ways, the menu's ON is 'live')
+PASS an unknown reflections value is 'off', never 'periodic' (periodic/off/live/auto)
+PASS AUTO is the ring: no switch over land (the plane kept, the inland dissolve), faded out from fadeFrom to maxAgl; ?wrefl=legacy = master's old AUTO; ON (live): the sticky sliding plane, no ceiling
+PASS app.js hands the water under the eye (null over land) every frame and never switches the mirror off at a shore
+PASS the plane: sea 0, over land 10 s later 0 (kept), a lake 22 m below slides 1.78 -> 24.1 -> 38.2 (never a jump), a pond 507 m below leaves it 38.2, an eye under the kept lake level takes the sea's 0, a cut snaps 5.5
+PASS a water body off the capture's plane keeps the probe (one plane, one body; the slide makes the hand-over a dissolve)
+PASS THE WATER SEEN: seen 1111, hidden 11000, out of view 0000, back 0011 (the answers land two polls late; the capture runs on 1); the queries are freed on leaving live
+PASS a live capture is skipped while the newest answered frame drew no water pixel (the last capture stays bound)
+PASS a context with no occlusion queries answers seen (the capture runs)
+PASS G2839 SHIPPED: without ?wrefl the ring, the hull's reflection and the shadow are the water (?wrefl=legacy / b / c / bc for the rigs); the hull's uniforms under #ifdef W_HULL
+PASS the hull's sampler and block live under #ifdef W_HULL, defined on the material with the hull (the default; not under ?wrefl=legacy / c) - nothing interpolated
+PASS the ring: full to 1000 m from land and 300 m up, gone by 1300 / 400 m (the fades outside the user's numbers); AUTO's, the default (?wrefl=legacy: none)
+PASS the ring keeps the sky and the clouds in its capture (MIR.ringSky, G2839 (b): one sky within the ring; false = the probe through alpha 0), weighted by height x distance to land
+PASS lakes keep today's full mirror: a plane over the sea's level is a lake - today's height fade and capture (grass and cover in it), the inland dissolve only
+PASS the aircraft's own reflection only while the mirror is not OFF (OFF = the sky; the shadow stays everywhere)
+PASS the ring's distances to land and water come from the coast and lake fields on the CPU (no terrain queries, no streaming)
+PASS one sky: under the mirror's weight the probe's lobe scales by MIR.skyK (1: today's lobe by default) and its level rises to the capture's (1 / the scene's environmentIntensity under the ring; 1 elsewhere)
+PASS the switch: the sea's mirror off (lakes kept), the hull capture under b, the sea receiving the shadow under c
+PASS perspBounds: no offset = the symmetric frustum, a whole-frame offset the same, the lower-right quarter [0, 0.513] x [0, -0.289]
+PASS the worker's snapshot carries each float's water level and the page takes it (the spray's y)
+PASS the spray never throws from a missing level (the drawn water under the keel)
+PASS the wake's foam (the field's) is drawn on every tier; the whitecaps and the shore's lap stay the full tier's
+PASS sigma^2 grows with the footprint
+PASS sigma^2 grows with the wind
+PASS sigma^2 inside Cox-Munk's total, roughness inside [0.05, 1]
+PASS at 7 m/s: the horizon's sigma^2 0.0388 (roughness 0.44), the dock's 0.00000 (roughness 0.06)
+
+4. THE TILE
+PASS deterministic (64x64, two bakes byte-equal), no NaN
+PASS the bake in steps is the one-task bake byte for byte (64 yields: every row)
+PASS periodic across the seam: mean step 5.56 at the wrap vs 6.32 inside
+PASS zero-mean slope (0.000, -0.000)
+
+5. THE FIELD
+PASS the field's API (stamp / fieldStep / fieldOn), 384^2 texels over 192 m
+PASS the kernel's response is never negative (min 0.0066 on the axis, 0.0260 on the diagonal)
+PASS the kernel sums to zero (-1.8e-9)
+PASS the response is |k| over the band: 0.50 |k| at lambda 31 texels, 1.00 at 12.6, 0.98 at 6.3
+PASS the fine level's highest mode: omega dt = 0.148 at the 1/30 s clamp (< 0.5)
+PASS two levels over 192 m (384 / 96: 0.50 / 2.0 m texels), viscosity 0.04
+PASS the derive pass sums both levels' slopes
+PASS damping per SECOND: a wave's e-fold 8 s, the foam's 2 s (never per frame)
+PASS a stamp displaces h and h_prev together (never a velocity)
+PASS the absorbing rim (0.04 of the box)
+PASS the derive pass writes the slot's encode (slope over [-2, 2]) and the shader decodes the same
+PASS the state is cleared to 0 on first use (not the scene's sky colour)
+PASS the slot is half float (a byte slot cannot hold a zero slope: 127.5 rounds to a tilt over the whole box)
+PASS fieldStep reads the caller's target before its clears and restores it after its passes
+PASS app.js stamps press / ring / foam from the hydro's own numbers
+PASS the wake ribbons are retired (the field carries the wake)
+PASS app.js steps the field at the CG (with its velocity) every frame while a floatplane is over water, on the frame's own dt (G586)
+PASS without hydro the field runs only when the dev panel forces it, something ASKS for it, or the wet body is in contact (each ask expires)
+PASS the ask EXPIRES (half a second) and is read off window.WATER (a bare WATER throws where the layer is absent - GATE UISMOKE caught exactly that)
+
+6. THE SPRAY
+PASS spray.js loads headless: make + the two kinds
+PASS the puff is a heavy drop (gravity 1, grow 1, 0.005-0.012 m), streaked, ringing the water where it lands; a faint mist beside
+PASS droplet: life 0.5-0.9 s, size 0.003-0.009 m, grow 1, drag 0.12, gravity 1
+PASS puff: life 0.7-1.3 s, size 0.005-0.012 m, grow 1, drag 0.15, gravity 1
+PASS mist: life 1-1.6 s, size 0.25-0.45 m, grow 1.3, drag 2.2, gravity 0.1
+PASS the sprite shader splices the log-depth chunks (both stages)
+PASS the sprite shader ends in three's tone-mapping and colour-space chunks
+PASS the sprite is stretched along its velocity
+PASS the sprite is lit by the sun and the sky, alpha-blended (never additive)
+PASS app.js draws the spray through spray.js (both kinds emitted, lit each frame)
+PASS build.js lists spray.js beside water.js
+PASS the bow wave: a press ahead of the stem while under way
+PASS spray.js makes the chine sheets (log-depth + tone-mapping chunks)
+PASS the spray, violent: drops 0.003-0.009 / 0.005-0.012 m held at ~1 px and streaked; the sheets gust, shake, tear in travelling holes and shed chunks
+PASS the chine sheets: three layers, a thin film (clear face-on, dense at grazing), soft at the waterline, torn into speckle, the sun through them
+PASS app.js builds two sheets per float off the wet chine stations and commits them each frame
+PASS the droplets peel off the sheet's far edge with its velocity (G2838b: a wider spread)
+PASS the join lists floatStrut among the truss kinds (its members exported for app.js's two-end follow)
+
+7. THE BAYS
+PASS the analytic world has no shelter (calmField null, calmAt 1): its sea is as it was
+PASS Jolene composes in node (the shelter is read on the shipped island)
+PASS the shelter: 310 x 392 cells of 100 m, built once on first use in 76 ms
+PASS the open sea untouched: 96.2 % of the sea's cells at calm 1 exactly
+PASS the south fjord, its head (-500, -5800): calm 0.000 (sheltered: under 0.05)
+PASS the south fjord, mid (300, -3600): calm 0.000 (sheltered: under 0.05)
+PASS Port Chester, its head (-1350, -8550): calm 0.000 (sheltered: under 0.05)
+PASS the south fjord, its mouth (2500, 1300): calm 1.000 (open: 1 exactly)
+PASS the open west sea (-10500, -9000): calm 1.000 (open: 1 exactly)
+PASS the far sea (20000, -10000): calm 1.000 (open: 1 exactly)
+PASS the fjord's mouth is a dissolve: the steepest step along the fjord 0.195 per ~98 m (<= 0.25)
+PASS the wind's ripple kept in a bay: waveK 0.25 at the fjord's head (the dial 0.25), 1 on the open sea
+PASS waterH(x, z, t) on 2914 sea points: 2791 open (the unscaled sum to the bit), 123 waveK x the sum (20 of them deep in a bay: the ripple)
+PASS the bay at the SEA base (300, -3600): 0.026 m of ripple at a 5 m/s sea, 0 in calm air (glassy only when the wind is)
+PASS one source: WATER.calmAt / waveK (the ring, the shader's bytes and ripple) against the world's at 3000 points each, worst 0.0e+0 / 0.0e+0
+PASS no field set: the water reads calm 1 everywhere (the analytic world, the flat field)
+PASS the shader: on the sea's body the shelter blends the swell's slopes and the ripple row toward the lake's and thins the whitecaps; a lake / river / premises row untouched
+PASS the near patch is lifted by the same factor the floats feel (waterH x waveK, the field's ripple dial) - the hull sits in the wave it is drawn in
+PASS render_world hands the world's own field to the water (no second shelter)
+PASS the ring over a bay takes the lake's rule by the bay's weight - after the 'off' return (the reflections off still pay nothing)
+
+GATE WATER: PASS
+=== MIRROWN ===
+PASS the switch is off unless the page asks for it (?mirown=1)
+PASS the same mirror: 14426 frames with a body in view and within reach, 0 without this frame's capture at the stock weight and plane
+PASS without the switch, the same flights: 14426 such frames, 0 missed
+PASS no old picture: 0 frames show a capture older than the hold (without the switch 1231: the last one stays bound)
+PASS no waste: 4219 frames with only water out of reach in view, or none: 0 captures (without the switch 3026)
+PASS a camera cut: 108, 0 without a capture at once at the full weight
+PASS captures: 22428 without the switch, 16176 with it, of 24000 frames
+PASS the slide from the sea to the pond: 22 captures nobody can read without the switch, 1 with it (the new groups' answers on their way); then the pond's own at weight 1
+PASS the groups: every lake's triangles once, the pond and the mere (2.55 m over it) in the first, the tarn in the other; one material
+PASS the control: a reach of 2 m misses 2975 frames
+PASS render_world tells the sea and the lakes apart, and hands the lakes over in the order of their quads
+PASS the shader's reach is still 3 m
+GATE MIRROWN: PASS
+
+──────── summary ────────
+GFX       PASS     0.5 s
+SHADOWSKY PASS     0.2 s
+COMMITHYGIENE PASS     0.9 s
+WATER     PASS     8.4 s
+MIRROWN   PASS     1.2 s
+total             11.2 s
+wall               8.4 s  (jobs 3)
+
+BATTERY: PASS

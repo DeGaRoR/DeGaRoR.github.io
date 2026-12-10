@@ -1,0 +1,8 @@
+job perf-mirown-2
+ref 49eeeb9374fb3dad4a80196ca490969b3571ccf2 -> 49eeeb9374fb3dad4a80196ca490969b3571ccf2
+start 2026-12-10T08:11:58Z
+nproc 4
+build 1
+cwd /workspace/wt-job-perf-mirown-2
+cmd:
+node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=3 --only=WATER,MIRROWN,SHADOWSKY,GFX,COMMITHYGIENE ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh perf-mirown-2
