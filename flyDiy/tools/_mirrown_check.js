@@ -13,6 +13,9 @@
 //   4. A CUT - captured at once, at the full weight, whatever the last answers said
 //   5. THE GROUPS - every lake's triangles in the index once, the ones within reach in the first group
 //   6. THE CONTROL - with a reach of 2 m the first check must fail; the switch is off unless asked
+//   7. A FEW DOTS (?mirdots=1) - the water as a picture's pixels, asked through the module's own second draw at two canvas sizes: HOME's dots
+//      let the mirror go and never bring it back; a lake that comes into view, a long thin one too, has it whole in half a second; no
+//      flicker in between; over the water the switch does nothing; every change is a dissolve
 //
 // node tools/_mirrown_check.js
 'use strict';
@@ -72,7 +75,9 @@ function fly(W, own, seeds, n) {
   return r;
 }
 const W = require('../src/viewer/water.js');
-verdict(W.mirror.own === false && /MIR\.own = \/\[\?&\]mirown=1/.test(SRC), 'the switch is off unless the page asks for it (?mirown=1)');
+const page = search => { const had = global.location; global.location = { search }; try { return load(SRC.replace(/require\('\.\//g, "require('../src/viewer/")); } finally { if (had === undefined) delete global.location; else global.location = had; } };
+{ const A = ['', '?mirown=1', '?mirdots=1', '?mirown=0&mirdots=0'].map(s => { const m = page(s).mirror; return [m.own, m.dots].join(); });
+  verdict(W.mirror.own === false && W.mirror.dots === false && A.join(' | ') === 'false,false | true,false | true,true | false,false', 'the switches are off unless the page asks for them (own,dots for no query | ?mirown=1 | ?mirdots=1 | both 0): ' + A.join(' | ')); }
 const seeds = [1, 2, 3, 4, 5, 6, 7, 8], N = 3000, a = fly(W, false, seeds, N), b = fly(W, true, seeds, N);
 verdict(b.due > 2000 && b.missed === 0, `the same mirror: ${b.due} frames with a body in view and within reach, ${b.missed} without this frame's capture at the stock weight and plane`);
 verdict(a.due === b.due && a.missed === 0, `without the switch, the same flights: ${a.due} such frames, ${a.missed} missed`);
@@ -96,5 +101,39 @@ verdict(b.caps < a.caps, `captures: ${a.caps} without the switch, ${b.caps} with
   verdict(/WATER\.watch\(m, renderer, 'lakes'\); if \(WATER\.setLakeMesh\) WATER\.setLakeMesh\(m, lakeQuads\);/.test(rw) && /WSH\.watch\(water, renderer, 'sea'\)/.test(rw) && /WSH\.watch\(seaNear, renderer, 'sea'\)/.test(rw), 'render_world tells the sea and the lakes apart, and hands the lakes over in the order of their quads');
   verdict(/smoothstep\(1\.0, 3\.0, abs\(vWP0\.y - uWMirror4\.w\)\)/.test(SRC), "the shader's reach is still 3 m"); }
 performance.now = realNow;
+{ // A FEW DOTS OF WATER: the water's pixels as rectangles on the canvas; the stub context answers the second draw from the grid the module hands the program
+  const D = page('?mirdots=1'), U4 = { z: 0 };
+  const run = (size, scene, opt) => { opt = opt || {}; let px = [], clk = 0; const M = D.mirror; Object.assign(D.seen, { ok: null, frame: 0, pending: [], issued: {}, any: {}, base: 0, lastAnswered: 0, lastTrue: -1, mask: 0 });
+    const hit = () => { const N = U4.z; for (const [x, y, w, h] of px) { const a = Math.ceil((x + U4.x) / N) * N - U4.x, b = Math.ceil((y + U4.y) / N) * N - U4.y; if (a < x + w && b < y + h) return true; } return false; };
+    gl.drawElements = () => { gl.q.r = hit(); }; gl.TRIANGLES = 4; gl.UNSIGNED_INT = 5125; gl.UNSIGNED_SHORT = 5123;
+    const P = { getUniforms: () => ({ setValue: (g, n, v) => { if (n === 'uWDots') Object.assign(U4, { x: v.x, y: v.y, z: v.z, w: v.w }); } }) };
+    const R = { capabilities: {}, shadowMap: { autoUpdate: true }, info: { render: { calls: 0 } }, autoClear: true, getContext: () => gl, getDrawingBufferSize: v => v.set(...size), getRenderTarget: () => null, setRenderTarget: () => {}, properties: { get: () => ({ currentProgram: P }) },
+      state: { buffers: { color: { setMask: v => { R.mask = v; } } } }, getClearColor: c => c, getClearAlpha: () => 1, setClearColor: () => {}, clear: () => {}, render: () => { if (M.capturing) clk++; } };
+    D.make(THREE); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(12), 3)); g.setIndex([0, 2, 1, 2, 3, 1]);
+    const lakes = new THREE.Mesh(g, D.material()); D.watch(lakes, R, 'lakes'); D.setLakeMesh(lakes, [{ x0: 0, x1: 50, z0: 0, z1: 50, y: 28.65 }]);
+    M.own = true; M.dots = opt.dots !== false; D.set({ mirror: 'live' }); D.mirrorOff(); const cam = new THREE.PerspectiveCamera(46, 16 / 9, 0.5, 60000), S = new THREE.Scene(), o = [];
+    for (let i = 0; i < opt.n; i++) { px = scene(i); clock += DT; cam.position.set(i, 60, 0); cam.updateMatrixWorld(true); M.waterD = opt.over ? 0 : 40; const c = clk; D.mirrorRender(THREE, R, S, cam, 28.65, {});
+      const mesh = lakes, gr = g.groups.length ? g.groups : [null]; for (const q of gr) { mesh.onBeforeRender(R, S, cam, g, D.material(), q); gl.q.r = px.length > 0; mesh.onAfterRender(R, S, cam, g, D.material(), q); gl.q = null; }
+      o.push([clk > c ? 1 : 0, D.uniforms.uWMirror4.value.x]); }
+    if (U4.z !== 0 || R.mask !== true) o.dirty = true; return o; };
+  let seed = 7; const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  // HOME's dots: 244 pixels of 4160 x 1271 in slivers of 2 x 3, drifting with the view; the same share on 1920 x 1080
+  const dots = (size, share) => { const n = Math.max(1, Math.round(size[0] * size[1] * share / 6)), L = Array.from({ length: n }, () => [rnd() * size[0], size[1] * 0.4 + rnd() * 30]); return i => L.map(([x, y]) => [Math.floor((x + i * 3) % size[0]), Math.floor(y), 2, 3]); };
+  const caps = (o, a) => o.slice(a).filter(v => v[0]).length, jump = o => { let m = 0; for (let i = 41; i < o.length; i++) m = Math.max(m, Math.abs(o[i][1] - o[i - 1][1])); return m; }, full = (o, a) => { for (let i = a; i < o.length; i++) if (o[i][1] >= 0.999) return i - a; return Infinity; };
+  const flips = o => { let n = 0; for (let i = 41; i < o.length; i++) if ((o[i][1] > 0) !== (o[i - 1][1] > 0)) n++; return n; };
+  for (const size of [[4160, 1271], [1920, 1080]]) { const nm = size.join(' x '), A = size[0] * size[1], N = D.dotsN(...size);
+    const few = dots(size, 244 / (4160 * 1271)), a = run(size, few, { n: 3000 }), b = run(size, few, { n: 3000, dots: false });
+    verdict(caps(a, 40) <= 60 && caps(b, 40) > 2900 && !a.dirty, `${nm}, the grid 1 in ${N} x ${N}: HOME's dots, 100 s: ${caps(a, 40)} captures past the first 40 frames (without the switch ${caps(b, 40)})`);
+    // a lake comes into view after 10 s of dots: a patch of 1 % of the canvas, and a thin one right across it, 4 pixels high
+    const at = 300, w = Math.round(Math.sqrt(A * 0.01)), lake = i => i < at ? few(i) : [[300 + i, Math.floor(size[1] * 0.4), w, w]], thin = i => i < at ? few(i) : [[0, Math.floor(size[1] * 0.42 + (i % 3)), size[0], 4]];
+    const l = run(size, lake, { n: 600 }), th = run(size, thin, { n: 600 }), lf = full(l, at), tf = full(th, at);
+    verdict(lf <= 18 && caps(l, at + 18) === 600 - at - 18, `${nm}: a lake of 1 % of the picture comes into view: whole after ${lf} frames, then captured every frame (${caps(l, at + 18)} of ${600 - at - 18})`);
+    verdict(tf <= 90 && caps(th, at + 90) === 600 - at - 90, `${nm}: a lake right across the picture, 4 pixels high: whole after ${tf} frames, then captured every frame (${caps(th, at + 90)} of ${600 - at - 90})`);
+    // the sizes in between: how often the mirror comes and goes in 100 s, and the most pixels that stay without it
+    const S = [0.0001, 0.0002, 0.0004, 0.0008, 0.0016, 0.003].map(s => { const o = run(size, dots(size, s), { n: 3000 }); return [Math.round(A * s), flips(o), (100 * o.slice(40).filter(v => v[1] > 0).length / 2960).toFixed(0)]; });
+    verdict(S.every(s => s[1] <= 12), `${nm}: 100 s at one size, [pixels, times the mirror came or went, % of the frames with it]: ${JSON.stringify(S)}`);
+    const J = Math.max(jump(a), jump(l), jump(th)); verdict(J <= DT / 250 + 0.03, `${nm}: every change is a dissolve: the weight's largest step ${J.toFixed(3)} a frame`); }
+  const o = run([4160, 1271], dots([4160, 1271], 4e-5), { n: 600, over: true }); verdict(caps(o, 40) === 560, `over the water the switch does nothing: ${caps(o, 40)} captures of 560 frames`);
+}
 console.log('GATE MIRROWN: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);

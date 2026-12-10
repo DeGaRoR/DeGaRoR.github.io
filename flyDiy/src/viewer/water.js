@@ -368,7 +368,7 @@ const WATER = (() => {
         transformed.y += wh;
         vWP = vec3(wp0.x, wp0.y + wh, wp0.z); vWP0 = wp0; vWBody = aWater;`);
     sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\n' + GLSL_FRAG_PARS + STAR_PARS())
+      .replace('#include <common>', '#include <common>\n' + GLSL_FRAG_PARS + STAR_PARS() + (DOTS_PROG ? '\nuniform vec4 uWDots;\n' : ''))
       // the body colour: the column's own colour rising with depth, times what the surface lets in
       .replace('#include <map_fragment>', `
         int wB = int(vWBody.x + 0.5);
@@ -380,7 +380,7 @@ const WATER = (() => {
           if (vWBody.y < 0.5 ? wIn : !wIn) discard;
         }
         if (uWDryG.z > 0.5 && wDryIn(vWP)) discard;          // WS-181: no water inside a flying boat's hull
-        vec2 wF = wField(vWP.xz);
+        ${DOTS_PROG ? DOTS_TEST : ''}vec2 wF = wField(vWP.xz);
         float wD = wDepth(wF, wB);
         if (uWSubN > 0.5) wD = wSubDepth(vWP0, wD);        // SWIMMERS: a submerged body under this point (none: no cost)
         // THE FOOTPRINT (G460.7): the GEOMETRIC MEAN of the pixel's two axes on the water, not the longer one.
@@ -1226,6 +1226,9 @@ const WATER = (() => {
     // own (?mirown=1, a SWITCH, off by default; PERF-LEAD, 10 Dec 2026): a capture only for the water that can read it - THE WATER
     // THAT READS THE CAPTURE, below. ownS: the seconds its last capture outlives the water, and the seconds a new one takes to come in
     own: false, ownS: 0.25, ownK: 1, ownSkip: 0, ownOff: false,
+    // dots (?mirdots=1, a SWITCH, off by default, with own): no capture for a few dots of water - A FEW DOTS OF WATER, below.
+    // dotsShare: the share of the canvas one grid point stands for; dotsS: the seconds its mean looks back over
+    dots: false, dotsShare: 0.001, dotsS: 1, dotsSkip: 0,
     starsK: 10, starPx: 0.75 };   // STAR-LOVE: the stars in the mirror's sky - x their level in the sky (10 x the dome's STAR_LVL 0.03 = 0.3 of the old field's light: the user's 'quite lower'), their discs' radius in capture pixels
   // ?mirpace ON BY DEFAULT ON A REAL PAGE since 23 Nov 2026 (the user, 22:10: "turn on all switches leading to good results, we
   // can turn them off easily afterwards, when I'll have a look"): ?mirpace=0 turns it off. VISIBLE, not yet looked at by the
@@ -1237,7 +1240,9 @@ const WATER = (() => {
   { const S = typeof location !== 'undefined' ? (location.search || '') : '';
     const qp = /[?&]mirpace=([0-9.]+)(?:&|$)/.exec(S);
     if (qp && +qp[1] > 0) { MIR.pace = true; if (+qp[1] !== 1) MIR.paceK = +qp[1] / 100; }
-    MIR.lean = /[?&]mirlean=1(?:&|$)/.test(S); MIR.own = /[?&]mirown=1(?:&|$)/.test(S); }
+    MIR.lean = /[?&]mirlean=1(?:&|$)/.test(S); MIR.dots = /[?&]mirdots=1(?:&|$)/.test(S); MIR.own = MIR.dots || /[?&]mirown=1(?:&|$)/.test(S); }
+  const DOTS_TEST = 'if (uWDots.z > 0.5 && (any(greaterThan(mod(floor(gl_FragCoord.xy) + uWDots.xy, uWDots.z), vec2(0.5))) || abs(vWP0.y - uWDots.w) > 3.0)) discard;\n        ';
+  const DOTS_PROG = MIR.dots;   // (the grid's test is in the water's program only on a page that asked for it)
   // G2620 THE PRE-EXPOSURE: a capture holds the radiance of the P it was taken at - a switch re-captures at once
   if (typeof LIGHT_RIG !== 'undefined' && LIGHT_RIG.onPre) LIGHT_RIG.onPre(() => { MIR.last = null; });
   const mirrorTmp = {};
@@ -1278,6 +1283,7 @@ const WATER = (() => {
     for (let f = seen.lastAnswered + 1; f < seen.frame; f++) {
       if (seen.issued[f] > 0) break;
       seen.lastAnswered = f; seen.mask = seen.any[f] | 0; if (seen.any[f]) seen.lastTrue = f;
+      if (MIR.dots && f > seen.base) dotsStep(!!(seen.mask & 16));
       delete seen.issued[f]; delete seen.any[f];
     }
   }
@@ -1319,16 +1325,53 @@ const WATER = (() => {
     const near = y => Math.abs(y - waterY) < OWN_M;
     return !!(mask & 8) || (!!(mask & 1) && near(MIR.seaY)) || (!!(mask & 2) && (OWN.T === null || OWN.yT.some(near))) || (!!(mask & 4) && (OWN.T === null || OWN.yR.some(near)));
   }
+  // A FEW DOTS OF WATER (?mirdots=1; PERF-LEAD, 10 Dec 2026). HOME's lift-off, an RTX 3080: 12 ms a frame for 17 to 244 pixels of water
+  // between the trunks, of 5.3 million. A query only says yes or no, so the water is drawn once more with no colour, and only on a GRID
+  // of single pixels: one in N x N (N x N = dotsShare of the canvas, so every screen is judged alike), moved every frame so that no thin
+  // shore falls between its points, and only where the water can read the capture. The share of frames with a hit tells how much there is.
+  // ON, quick: 3 hits in a row (a patch as large as the grid's cell hits every frame), or a mean over 0.6. OFF, slow: a mean under 0.08
+  // over dotsS, which leaves a wide gap between the two. Both are a dissolve over ownS, captured to its end. After a cut: captured, and
+  // the first 8 answers may say dots. OVER THE WATER (afloat, or flying over it) the switch does nothing
+  const DOTS = { on: true, r: 1, run: 0, n: 0, hits: 0, k: 1, t: 0, v: null, size: null };
+  function dotsReset() { DOTS.on = true; DOTS.r = 1; DOTS.run = DOTS.n = DOTS.hits = 0; DOTS.k = 1; }
+  function dotsStep(hit, dt) {
+    const D = DOTS, a = 1 - Math.exp(-(dt === undefined ? D.dt || 1 / 30 : dt) / MIR.dotsS); D.r += ((hit ? 1 : 0) - D.r) * a; D.run = hit ? D.run + 1 : 0; D.n++; if (hit) D.hits++;
+    if (D.on) { if (D.r < 0.08 || (D.n === 8 && D.hits <= 1)) { D.on = false; D.r = Math.min(D.r, 0.08); } }
+    else if (D.run >= 3 || D.r > 0.6) { D.on = true; D.r = 1; }
+  }
+  // dotsShift(i, N): where the grid stands in frame i (the R2 sequence: even over the cell)
+  const dotsShift = (i, N) => [Math.floor(N * ((i * 0.7548776662) % 1)), Math.floor(N * ((i * 0.5698402910) % 1))], dotsN = (w, h) => Math.max(8, Math.round(Math.sqrt(w * h * MIR.dotsShare)));
+  // dotsGrid(...): the second draw, straight on the context: the program, the vertex arrays and the depth test are the draw's that has just ended
+  function dotsGrid(renderer, geometry, material, group) {
+    const gl = timer.gl, P = renderer.properties && renderer.properties.get(material).currentProgram, ix = geometry.index; if (!P || !ix || MIR.plane === null) return null;
+    const D = DOTS, s = D.size || (D.size = new T3.Vector2()), v = D.v || (D.v = new T3.Vector4()), rt = renderer.getRenderTarget(); if (rt) s.set(rt.width, rt.height); else renderer.getDrawingBufferSize(s);
+    const N = dotsN(s.x, s.y), o = dotsShift(seen.frame % 4096, N), un = P.getUniforms(); v.set(o[0], o[1], N, MIR.plane);
+    const dr = geometry.drawRange, a0 = Math.max(dr.start, group ? group.start : 0), a1 = Math.min(ix.count, dr.start + dr.count, group ? group.start + group.count : Infinity); if (!(a1 > a0)) return null;
+    const q = gl.createQuery(), A = ix.array, col = renderer.state.buffers.color;
+    un.setValue(gl, 'uWDots', v); col.setMask(false); gl.beginQuery(gl.ANY_SAMPLES_PASSED, q);
+    gl.drawElements(gl.TRIANGLES, a1 - a0, A.BYTES_PER_ELEMENT === 4 ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, a0 * A.BYTES_PER_ELEMENT);
+    gl.endQuery(gl.ANY_SAMPLES_PASSED); col.setMask(true); un.setValue(gl, 'uWDots', U.uWDots.value);
+    return q;
+  }
+  // dotsFrame(): the dissolve's step; true = the capture is wanted
+  function dotsFrame() {
+    const D = DOTS, dt = Math.max(0, Math.min(0.1, MIR.t - D.t)); D.t = MIR.t; D.dt = dt;
+    if (!MIR.dots || !DOTS_PROG) { D.k = 1; return true; }
+    if (MIR.waterD === 0) { if (!D.on) { D.on = true; D.r = 1; } }
+    D.k = Math.max(0, Math.min(1, D.k + (D.on ? dt : -dt) / MIR.ownS));
+    return D.on || D.k > 0;
+  }
   // ownFrame(pos, q, waterY): true = take a capture; false = none (the weight let go once the last one is ownS old)
   function ownFrame(pos, q, waterY) {
     ownGroups(MIR.planeT === null ? waterY : MIR.planeT);
     const P = OWN.prev, cut = !P || Math.hypot(pos.x - P[0], pos.y - P[1], pos.z - P[2]) > MIR.jumpM || 2 * Math.acos(Math.min(1, Math.abs(q.x * P[3] + q.y * P[4] + q.z * P[5] + q.w * P[6]))) > MIR.jumpDeg * Math.PI / 180;
     OWN.prev = [pos.x, pos.y, pos.z, q.x, q.y, q.z, q.w];
-    if (cut) { seen.base = seen.frame; MIR.ownOff = false; OWN.back = -1e9; }
+    if (cut) { seen.base = seen.frame; MIR.ownOff = false; OWN.back = -1e9; dotsReset(); }
     const any = waterSeen();   // (the poll and the frame's count, as without the switch)
+    if (!dotsFrame() && (MIR.last || MIR.ownOff)) { MIR.dotsSkip++; MIR.ownOff = true; return false; }
     if ((!MIR.last && !MIR.ownOff) || (any && (!seenOk() || seenDoubt() || ownNeed(seen.mask, waterY)))) {   // (no last one: a new exposure, the mirror just on - at once, as without the switch)
       if (MIR.ownOff) { MIR.ownOff = false; OWN.back = MIR.t; MIR.last = null; }
-      MIR.ownK = Math.max(0.02, Math.min(1, (MIR.t - OWN.back) / MIR.ownS)); return true; }
+      MIR.ownK = Math.max(0.02, Math.min(1, (MIR.t - OWN.back) / MIR.ownS, DOTS.k)); return true; }
     MIR.ownSkip++; if (MIR.t - MIR.lastT > MIR.ownS) MIR.ownOff = true;
     return false;
   }
@@ -1773,8 +1816,10 @@ const WATER = (() => {
       if ((MIR.mode === 'live' || MIR.mode === 'auto') && seenOk()) { const gl = timer.gl; oq = gl.createQuery(); ok = ownBit(kind, group); ot = MIR.own ? gl.ANY_SAMPLES_PASSED : gl.ANY_SAMPLES_PASSED_CONSERVATIVE; gl.beginQuery(ot, oq); }   // (?mirown: the exact answer)
       // (PERF-1 P1: the timer on the frames the flight recorder gives the subsystems - FLIGHT_REC.gpuMay)
       if (!timer.on || !timer.ext || !(typeof FLIGHT_REC === 'undefined' || !FLIGHT_REC.gpuMay || FLIGHT_REC.gpuMay())) return; q = timer.gl.createQuery(); timer.gl.beginQuery(timer.ext.TIME_ELAPSED_EXT, q); };
-    mesh.onAfterRender = () => {
+    mesh.onAfterRender = (r3, s3, c3, g3, m3, group) => {
+      const ask = oq && DOTS_PROG && MIR.dots && MIR.own && m3 === mat;
       if (oq) { const gl = timer.gl; gl.endQuery(ot); seen.pending.push({ q: oq, f: seen.frame, k: ok }); seen.issued[seen.frame] = (seen.issued[seen.frame] || 0) + 1; oq = null; }
+      if (ask) { const d = dotsGrid(r3, g3, m3, group); if (d) { seen.pending.push({ q: d, f: seen.frame, k: 16 }); seen.issued[seen.frame]++; } }
       if (!q) return; timer.gl.endQuery(timer.ext.TIME_ELAPSED_EXT); timer.pending.push({ q, f: timer.frame }); timer.issued[timer.frame] = (timer.issued[timer.frame] || 0) + 1; q = null; };
     return mesh;
   }
@@ -1804,6 +1849,7 @@ const WATER = (() => {
       envMapIntensity: (opts && opts.envMapIntensity != null) ? opts.envMapIntensity : 1.0,
     });
     mat.name = 'water';
+    if (DOTS_PROG) U.uWDots = { value: new THREE.Vector4() };   // (0 = the water's own draw)
     if (PROTO.hull) mat.defines = Object.assign(mat.defines || {}, { W_HULL: '' });   // (G2839: the default - its sampler fits the program: it linked and drew under ?wrefl=ring in every round)   // (G2831 prototype b: the hull's sampler and block exist only under ?wrefl=b / bc - the program's sampler budget)
     if (THREE.DataTexture) U.uWDetail.value = makeTile(THREE);
     U.uWDetailK.value.w = tile ? tile.userData.bake.w : 1;
@@ -2172,7 +2218,7 @@ const WATER = (() => {
   const API = { lamps, nightSea: NIGHT_SEA, glint: GLINT, NTR, S, PRESETS, BODIES, GLSL: { gerstner: GLSL_GERSTNER, gerstnerN: GLSL_GERSTNER_N, frag: GLSL_FRAG_PARS },
     make, material, tag, hook, setTime, time, bodyOptics, WATER_TYPES, setSea, seaChanged, setWind, setSDF, setInteraction, setNear, set, setTier, frame,
     gerstnerJS, gerstnerFromGLSL, sigma2JS, roughJS, bakeTile, bakeTileSteps, makeTile, makeTileSteps, paintTestV, watch, stats,
-    mirrorRender, mirrorOff, mirror: MIR, setCoast, setCalm, calmAt: calmAtCPU, waveK: waveKCPU, obliqueClip, mirrorPlane, waterSeen, seen, setLakeMesh, ownNeed, ownFrame, own: OWN, hullRender, hullOff, hull: HULL, proto: PROTO, perspBounds,   // (G2830: the plane's rule and THE WATER SEEN, for GATE WATER)
+    mirrorRender, mirrorOff, mirror: MIR, setCoast, setCalm, calmAt: calmAtCPU, waveK: waveKCPU, obliqueClip, mirrorPlane, waterSeen, seen, setLakeMesh, ownNeed, ownFrame, own: OWN, dots: DOTS, dotsN, hullRender, hullOff, hull: HULL, proto: PROTO, perspBounds,   // (G2830: the plane's rule and THE WATER SEEN, for GATE WATER)
     stamp, fieldStep, fieldOn, fieldProbe, warmList, setSubmerged, SUB_N: 12, setSlicks, SLICK_N: 6, setHullMask, hullMaskAt, dry: DRY, DRY_N, field: F, FIELD_N, FIELD_M, FIELD_LEVELS: LEVELS, fieldKernel, fieldKernelGain, kernelResponse, kernelSum, KERN_P,
     get uniforms() { return U; }, get trains() { return trains; }, get clock() { return T; } };
   if (typeof window !== 'undefined') window.WATER = API;
