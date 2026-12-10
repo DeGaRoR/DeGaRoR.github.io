@@ -147,3 +147,12 @@
    (no outcome line found; last line:)
   rejected-takeoff at 17.4 s (26 s wall)
 
+
+## step 4: run_gates PREMISES,PREMCOOK,STRIPSURF,SCENERYED,CONTRACTS on 0119c79b8 (full rows in run.log)
+GATE STRIPSURF: PASS
+GATE PREMISES: PASS
+GATE SCENERYED: FAIL (1)
+GATE PREMCOOK
+  FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.99 mm, p99.9 3.7 mm, worst 43.5 mm at (773.8, -582.4))
+GATE PREMCOOK: FAIL
+GATE CONTRACTS: PASS

@@ -411,3 +411,100 @@ GATE SCENERYED: FAIL (1)
 [run_gates] 4/5 jobs done · running PREMCOOK 240 s
 [run_gates] 4/5 jobs done · running PREMCOOK 270 s
 [run_gates] 4/5 jobs done · running PREMCOOK 300 s
+[run_gates] 4/5 jobs done · running PREMCOOK 330 s
+[run_gates] 4/5 jobs done · running PREMCOOK 360 s
+[run_gates] 4/5 jobs done · running PREMCOOK 390 s
+[run_gates] 4/5 jobs done · running PREMCOOK 420 s
+[run_gates] 4/5 jobs done · running PREMCOOK 450 s
+[run_gates] 4/5 jobs done · running PREMCOOK 480 s
+=== PREMCOOK ===
+GATE PREMCOOK
+1. the manifest
+  ok   src/core/premises_packs.json names jolene (tools/premises_cook.js --island jolene)
+  ok   its fixture tools/fixtures/island_jolene.json is on disk
+  ok   both variants cooked (default, town)
+  ok   G841: every variant ships its tallies (default 561, town 1045 entries)
+  ok   1015 cell files named, all on disk
+     raster 832 cells 111.31 MB; places default 76 cells 296.0 KB, town 105 cells 1064.4 KB (total 115345 KB)
+2. the cook is fresh
+     re-cooked in memory in 329.4 s
+  ok   the page's placement code (lifted from render_premises.js) is the one cooked (b2696a3bae87a7ad / b2696a3bae87a7ad)
+  ok   default: the record is the one cooked (a2983d52c8eb5a21 / a2983d52c8eb5a21)
+  ok   default: the placements hash as cooked - 561 things, 320dffdeb6a2f244 / 320dffdeb6a2f244
+  ok   default: every place cell as cooked, byte for byte (76 cells, 0 differ)
+  ok   default: the tallies as cooked, byte for byte (561 entries, b5e27f546b623846)
+  ok   town: the record is the one cooked (84d14dbee11b76f6 / 84d14dbee11b76f6)
+  ok   town: the placements hash as cooked - 1045 things, f2971b2c4b56e8c6 / f2971b2c4b56e8c6
+  ok   town: every place cell as cooked, byte for byte (105 cells, 0 differ)
+  ok   town: the tallies as cooked, byte for byte (1045 entries, 5cce1c424ab47a64)
+  ok   every raster cell as cooked: its signature and its bytes (832 cells, 0 differ)
+3. the raster, loaded
+     compose + load: 3542 ms with the cook, 3198 ms without (the difference: the cells' signatures and indexes)
+  ok   default: every cooked cell of the variant taken (635 taken, 113 refused; 635 cooked, 113 of the other variant's to refuse)
+  ok   under the cooked cells the ground is the lazy raster's: worst 0.0376 mm on 762000 points
+     inside a bumpy strip: worst 123.8 mm at (3967.5, -20598.1) (<= 120 mm: the bumpiness's named cost)
+  FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.99 mm, p99.9 3.7 mm, worst 43.5 mm at (773.8, -582.4))
+  ok   nothing baked under the cook, only decoded (43104 tiles decoded in 1938 ms, 0.045 ms a tile; 0 baked)
+     the lazy raster on the same points: 43104 tiles baked in 71272 ms (1.653 ms a tile)
+  ok   the stand's pad reads its level under the cook (30.600 m): 0.0e+0 m at 400 points
+  ok   the ceiling bounds the cooked ground: 44 rectangles, 60200 points, 0 above it
+4. a stale cook is detected
+  ok   a flatten under a cooked cell (t_pad)
+  ok   the edited cells are refused, the rest load (628 taken, 120 refused)
+  ok   the refused cells read the lazy bake of the edited record, exactly (2000 points on the edited pad, 0 differ)
+  ok   a fixture edit (the record's seed) changes the places' hash
+  ok   a generator edit (HOUSE_GEN.randomHouse, +1 cm) changes the places' hash
+  ok   a page edit (buildHouse's seed, premises_build.js genHouse) changes the places' hash
+  ok   ...and the unedited cook gives it back, twice (977f90f09e1bcf46)
+5. the flag
+  ok   off by default: no option, no environment - the analytic ground (the same bits as before)
+  ok   the page's island loader reads ?raster / flydiy.raster and fetches the raster cells only under the flag (ON unless 0 since 2026-09-27); the places' tallies whatever it says (G841)
+6. the cook's tallies (G841)
+  ok   default: the tallies read back (561 entries)
+  ok   default: the queue built BACKWARDS on the cooked tallies gives the cooked placements (561 things, hash 320dffdeb6a2f244 / 320dffdeb6a2f244, 0 cells differ; 20.1 s)
+  ok   default: makeTallies.at(rank) is the running sum at every rank (561 ranks, 0 differ)
+GATE PREMCOOK: FAIL
+[stderr]
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s80/i1 Cannot read properties of null (reading '0')
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s80/i1 Cannot read properties of null (reading '0')
+premises dress site:s80/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+(exit code 1)
+=== CONTRACTS ===
+2673 checks
+GATE CONTRACTS: PASS
+
+──────── summary ────────
+STRIPSURF PASS    24.9 s
+PREMISES  PASS    84.4 s
+SCENERYED FAIL    56.6 s
+PREMCOOK  FAIL   505.7 s
+CONTRACTS PASS    47.7 s
+total            719.3 s
+wall             505.7 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+##### step 4 exit: 1
