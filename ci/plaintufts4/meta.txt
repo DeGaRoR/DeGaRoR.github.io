@@ -1,0 +1,5 @@
+job: plaintufts4 (World · rocks & ground) - side worktrees /workspace/wt-m133 (ref/built), /workspace/wtfix (master)
+ref: 247fb3e08ce9a55ff0ef28cd293a6c2c72eb1067 (claude/plain-tufts; parents d38fb6f70da72e61e838b623aa6bd7f5bcd9e6b9)
+master: cfb9c1f46c7eec79d7ae7ec15ada172d15231e3d
+CHROME=/opt/pw-browsers/chromium (headless, software GL, no GPU)
+start: 2026-12-10T11:02:15Z
