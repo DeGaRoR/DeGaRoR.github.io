@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T10:40:05Z)
+# WORKER-3 status (2026-12-10T10:43:21Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -178,6 +178,7 @@ afb39-pave-m next.
   - cub_w20_a: taxi-timeout, 34.4 m from the stand. jodel_w20_a: taxi-timeout, 368.2 m.
   - c172_w20_a: NOW DEPARTS and completes (995 s); taxi-in timeout 445.1 m from the stand. c172_w20_b: completes (1086 s), taxi-in timeout 72.7 m.
   afb39-landprobe starting now, then r4's gates.
+[10:43Z] * World · map reds: afb39-landprobe cmd1/cmd2 (last arg 0) pushed: both ended before lift-off, as you said (cmd1: PROPELLER STRUCK at 14.7 s on the roll, engine seized, rejected-takeoff). cmd3 still running. JOB afb39-landprobe2 (cmd1/cmd2 with last arg 1, in the same M worktree, SCRIPT = N's landprobe.js) started beside cmd3; each pushed to claude/ci-results-afb39-landprobe2 as it ends. r4's gates follow.
 
 ## Running now
 afb39-r4
@@ -307,6 +308,7 @@ afb39-r4
 | afb39-landprobe | 0a8817442 | claude/ci-results-afb39-landprobe |
 | afb39-w9land | 995559057 | claude/ci-results-afb39-w9land |
 | deform-damp4-1 | ce13b6e6d | claude/ci-results-deform-damp4-1 |
+| afb39-landprobe2 | 0a8817442 | claude/ci-results-afb39-landprobe2 |
 | master-node-e2795-sk3of3 (batches 1-2 of 8) | e27956091 | claude/ci-results-master-node-e2795-sk3of3 |
 
 Dropped on request: mapreds-flat-g1/-g2 (-> mapreds-flat-r2), mapreds-parked-r3 (-> r4), ws252-battplace (-> -r2), ws233-trio-r2, fleet-probe-d1arch, pl-wt-c (-> pl-wt-g), pilot-ws175-c2 (sent to WORKER-2 by Pilot, 06:55Z).
