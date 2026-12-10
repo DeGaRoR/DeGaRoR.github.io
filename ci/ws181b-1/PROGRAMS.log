@@ -1,0 +1,12 @@
+=== PROGRAMS ===
+  ok   10 aa_resolve.js marks its six passes
+  ok   8 the standard boots' census: none pinned - NOT PINNED YET: garage-cold, world-noon, world-night (a boot on the box, then program_report.js --pin)
+GATE PROGRAMS: PASS
+
+──────── summary ────────
+PROGRAMS  PASS     7.4 s
+total              7.4 s
+wall               7.4 s  (jobs 4)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T07:39:38Z
