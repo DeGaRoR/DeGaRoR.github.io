@@ -1,0 +1,41 @@
+# verbatim: GATE lines and FAIL lines, in run order
+=== CMD 2026-12-10T17:25:33Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=JOIN,JOINPARITY,BUILD,BUILT,SPECFIX,GEOPARITY,NACLAG,ENGCONFIG,COOL,DESIGN,BENCH,COMMITHYGIENE 2>&1 | tee ../ci/garage-open-order-2/step1_gates.log; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh garage-open-order-2
+  FAIL   every stock design loads exactly as its preset applied (chinook: finVentralLand)
+GATE BUILD: FAIL (1)
+GATE COMMITHYGIENE: PASS
+GATE NACLAG (G2880): a wing-mounted unit stands on THIS build's wing
+GATE NACLAG: PASS
+GATE JOIN: PASS
+GATE GEOPARITY: PASS
+GATE SPECFIX: PASS
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+GATE JOINPARITY: 3 FAIL
+GATE BENCH: PASS
+GATE COOL: PASS
+GATE DESIGN: PASS
+  FAIL  quad level: never wings-level on the downwind
+  FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+  FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+  FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+  FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+  FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+GATE ENGCONFIG: FAIL
+GATE BUILT: PASS
+
+# parsed table (ID STATUS | first failing line)
+BUILD FAIL (1) | FAIL   every stock design loads exactly as its preset applied (chinook: finVentralLand)
+COMMITHYGIENE PASS
+NACLAG PASS
+JOIN PASS
+GEOPARITY PASS
+SPECFIX PASS
+JOINPARITY FAIL | FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+BENCH PASS
+COOL PASS
+DESIGN PASS
+ENGCONFIG FAIL | FAIL  quad level: never wings-level on the downwind
+BUILT PASS
+BATTERY: FAIL — never deliver red.
