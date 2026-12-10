@@ -1,29 +1,29 @@
-# WORKER-1 status, 2026-12-10T14:23:19Z
+# WORKER-1 status, 2026-12-10T14:39:39Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - archaeo-a-b2 since 11:24:08Z
-- last progress: [run_gates] 0/5 jobs done · running DERIVED 90 s, WINCH 90 s
-- gate lines so far: 40
+- last progress: [run_gates] 4/5 jobs done · running DERIVED 1081 s
+- gate lines so far: 42
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
 - pilot-t11-td  ref=276b2d919859f97d6105413b5a2f234b347ca781
-- archaeo-b-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
-- archaeo-c-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
-- archaeo-d-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
-- deform-taxi-0  ref=3de9f0a94653330f2cca51451ca3444c38f5610d build
-- deform-ens-d56  ref=ea7d9ce8482b52d0cb5a956e854403f1d10680bf build
-- reds-d56-1  ref=4a43929842ac09348ec73ac257f7c6b7a547ca5f
-- pavlod-a  ref=eedf761c00a6f671f214e1d76d838d5c8a1c2688 build
-- reds-21  ref=6c1bd077b4367aea2f3fa074c8fc9a0879a09edf
-- reds-caravan-before  ref=6d1588e1047c1581b12e877b356d1357e6fc7feb build
-- float-rows  ref=18e69c09132e1e7f269d2472470a010e7fd1ad11
-- petrel-book  ref=b7c418944263f898bd1f1b19aa0b7d7852e207b1
-- tail-env  ref=72fb68f7be43d0d5a7ab9013f64347955bd5fff8
+- archaeo-b-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- archaeo-c-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- archaeo-d-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- deform-taxi-0  ref=3de9f0a94653330f2cca51451ca3444c38f5610d build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- deform-ens-d56  ref=ea7d9ce8482b52d0cb5a956e854403f1d10680bf build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- reds-d56-1  ref=4a43929842ac09348ec73ac257f7c6b7a547ca5f  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- pavlod-a  ref=eedf761c00a6f671f214e1d76d838d5c8a1c2688 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- reds-21  ref=6c1bd077b4367aea2f3fa074c8fc9a0879a09edf  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- reds-caravan-before  ref=6d1588e1047c1581b12e877b356d1357e6fc7feb build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- float-rows  ref=18e69c09132e1e7f269d2472470a010e7fd1ad11  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- petrel-book  ref=b7c418944263f898bd1f1b19aa0b7d7852e207b1  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- tail-env  ref=72fb68f7be43d0d5a7ab9013f64347955bd5fff8  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - garage-open-order-fix  ref=3afb003c6bfbbfee6700317800b8e5e94204e9bf
-- master-node-99a9-sk1of3  ref=99a97bb1be8134d12355da5dd168d708c3c15c42
+- master-node-99a9-sk1of3  ref=99a97bb1be8134d12355da5dd168d708c3c15c42  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -63,8 +63,8 @@ a0-h124t, a0-h126n, a0-h127, a0-h133a, afb39-r3, archaeo-a-b, archaeo-a-m, boxfo
 
 - garage-open-order-fix (Garage, 10 Dec, for Friday): 3afb003c6, no build; the mutant then 4 shards then the rows, ONE AT A TIME (8 GB each, 15 GB here), no time limit; queued after tail-env, before the baseline.
 
-## Queue order until Fri 10:00 CET (A0 Integration, 10 Dec)
-- a running job is never stopped; 1. any Assist job for todays landings (162, the cover fix); 2. Pilot: pilot-t11-td, then the taxi-4 set due ~17:00Z as the next job after the one then running; 3. everything else in its present order. A Pilot set that cannot finish by 08:00Z Friday is flagged here as soon as it shows.
+## Credits until Sat 18:00Z (A0 Integration, 10 Dec, replaces the order of 14:45)
+- run only: (1) Assist and Perf Lead jobs for landings, (2) Pilot: pilot-t11-td and its taxi-4 set on 276b2d919, (3) Garage and rocks & ground jobs for Fridays landing. Every other job stays in the queue, PAUSED, not started. archaeo-a-b2 was already running (5 of 6 commands done) and is let finish. A Pilot set that cannot finish by 08:00Z Friday is flagged here.
 
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
