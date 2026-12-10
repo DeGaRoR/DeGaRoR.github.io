@@ -1,1 +1,2 @@
 ## step 1/4: bash /tmp/claude-0/s/289104190658/scratchpad/taxi3_fly.sh /tmp/claude-0/s/289104190658/scratchpad/t3_list1.txt; mkdir -p ci/afb39-taxi3 && python3 /tmp/claude-0/s/289104190658/scratchpad/taxi3_sum.py /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-taxi3/flights /tmp/claude-0/s/289104190658/scratchpad/t3_list1.txt > ci/afb39-taxi3/summary.txt; cat ci/afb39-taxi3/summary.txt   [exit running]
+  cub_w20_a exit 0
