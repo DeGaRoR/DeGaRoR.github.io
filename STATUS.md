@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-10T11:42:56Z
+# WORKER-1 status, 2026-12-10T12:02:59Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - archaeo-a-b2 since 11:24:08Z
-- last progress: [run_gates] 1/12 jobs done · running TOW 1081 s, UNIFY/0 381 s
+- last progress: [run_gates] 5/12 jobs done · running UNIFY/3 217 s, SAILPLANE 16 s
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
