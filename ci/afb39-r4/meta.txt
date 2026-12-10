@@ -9,3 +9,4 @@ cmd: cd flyDiy && { node tools/build.js && node tools/premises_cook.js --island 
 out: claude/ci-results-afb39-r4 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
 step 1 exit: 0 09:38:58
 cmd: [ -f /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r4/.cookfail ] && { echo 'skipped: a cook failed in step 1'; exit 9; }; bash /tmp/claude-0/s/289104190658/scratchpad/r4_fly.sh /tmp/claude-0/s/289104190658/scratchpad/r4_list.txt; mkdir -p ci/afb39-r4 && python3 /tmp/claude-0/s/289104190658/scratchpad/taxi3_sum.py /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r4/flights /tmp/claude-0/s/289104190658/scratchpad/r4_list.txt > ci/afb39-r4/summary.txt; bash /tmp/claude-0/s/289104190658/scratchpad/r4_tree.sh >/dev/null; cat ci/afb39-r4/summary.txt
+step 2 exit: 0 10:39:57
