@@ -11,3 +11,16 @@ wall              20.7 s  (jobs 4)
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-10T07:38:58Z
+===== 2/7 2026-12-10T07:39:01Z node flyDiy/tools/run_gates.js --no-build --only=BUILT
+=== BUILT ===
+  the working tree's outputs = the fresh build (7 files)
+  HEAD 5f902d317b's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+BUILT     PASS     4.5 s
+total              4.5 s
+wall               4.5 s  (jobs 4)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T07:39:06Z
