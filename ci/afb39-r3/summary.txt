@@ -1,4 +1,6 @@
 # verbatim: GATE lines and FAIL lines, in run order
 === CMD 2026-12-10T04:29:16Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/a2_afb39-r3.step1.sh ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh afb39-r3
+=== CMD 2026-12-10T04:37:13Z: [ -f ci/afb39-r3/STOPPED.txt ] && { echo "skipped: step 1 stopped ($(cat ci/afb39-r3/STOPPED.txt))"; exit 0; }; cd flyDiy && node --max-old-space-size=4096 /tmp/claude-0/s/347597138356/scratchpad/pave_near.js > ../ci/afb39-r3/pave_near.txt 2>&1; echo "pave_near exit $?" >> ../ci/afb39-r3/pave_near.txt; tail -1 ../ci/afb39-r3/pave_near.txt; true ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh afb39-r3
 
 # parsed table (ID STATUS | first failing line)
+=== CMD exit=0 2026-12-10T04:37:13Z

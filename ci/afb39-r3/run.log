@@ -377,3 +377,10 @@ tools/flight_core.js (5187.1 KB), index.html (20741.4 KB), dev.html (151.2 KB), 
 ?? flyDiy/media/world/jolene/premises/r_m5_m3.bfc554a9.bin
 ?? flyDiy/media/world/jolene/premises/t_default.4f1d5443.bin
 ?? flyDiy/media/world/jolene/premises/t_town.c5b978b7.bin
+remote: 
+remote: Create a pull request for 'claude/ci-results-afb39-r3' on GitHub by visiting:        
+remote:      https://github.com/DeGaRoR/DeGaRoR.github.io/pull/new/claude/ci-results-afb39-r3        
+remote: 
+=== CMD exit=0 2026-12-10T04:37:13Z
+=== CMD 2026-12-10T04:37:13Z: [ -f ci/afb39-r3/STOPPED.txt ] && { echo "skipped: step 1 stopped ($(cat ci/afb39-r3/STOPPED.txt))"; exit 0; }; cd flyDiy && node --max-old-space-size=4096 /tmp/claude-0/s/347597138356/scratchpad/pave_near.js > ../ci/afb39-r3/pave_near.txt 2>&1; echo "pave_near exit $?" >> ../ci/afb39-r3/pave_near.txt; tail -1 ../ci/afb39-r3/pave_near.txt; true ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh afb39-r3
+pave_near exit 0
