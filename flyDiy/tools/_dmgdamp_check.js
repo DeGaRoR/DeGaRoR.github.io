@@ -118,6 +118,8 @@ for (const key of KEYS) {
   const wDev = Math.max(...pOn.map((x, i) => Math.abs(x / pMean[i] - 1)));
   verdict(wDev <= 0.1, `${lab} pluck: every window against the old damper's, worst ${(100 * wDev).toFixed(2)} % (<= 10 %)`);
 }
+// the certificate flies its cases with this hold: a stored answer of the old one (version 7) must not be read again
+{ const V = C.GEN_CERT_V; verdict(V >= 8, `the structural certificate's version ${V} (>= 8: the twist hold that makes no torque moved its loads)`); }
 if (process.argv.includes('--json')) console.log('JSON ' + JSON.stringify(res));
 console.log(fails ? `GATE DMGDAMP: FAIL (${fails})` : 'GATE DMGDAMP: PASS');
 process.exit(fails ? 1 : 0);
