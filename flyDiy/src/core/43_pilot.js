@@ -3911,8 +3911,8 @@ function makePilot(sim, def, world, opts) {
       // PIVOT-BREAKOUT (the user, 10 Dec, the Beaver's 180s at Plateau and Fishing Village, 24 m across): A STEERED TAIL WHEEL THAT
       // HAS NOT BROKEN OUT DRIVES A CIRCLE, IT DOES NOT PIVOT. Linked at ~30 deg (30_solver twLine: the pawl lets go past TW_SCOTT.arc,
       // 35) the Beaver went round on 12 m at full power; broken out the same turn takes 4 m. To the left the prop wash breaks
-      // it out in 0.4 s, to the right it took 10 s or never did. The stick eased forward takes the weight off the tail: 1.3 s, 4.1 m
-      // (scratch bvr/piv.js). Only once the aeroplane has rolled linked for pivLinkS, never with the tail already light (noseDown)
+      // it out in 0.4 s, to the right it took 10 s or never did. The stick eased forward takes the weight off the tail (GATE TDLINE
+      // B holds the turn's size). Only once the aeroplane has rolled linked for pivLinkS, never with the tail already light (noseDown)
       const twst = sim.out && sim.out.twState;
       if (TWK === 1 && twst && twst[0] === 0 && (Vg > 0.3 || (piv.stuckT || 0) > 2)) piv.linkT = (piv.linkT || 0) + dt; else if (twst && twst[0] === 1) piv.linkT = 0;
       const ease = !near && !noseDown && (piv.linkT || 0) > (A.pivLinkS ?? 0.1);

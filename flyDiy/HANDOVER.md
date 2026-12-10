@@ -321848,13 +321848,15 @@ after arrival". Replayed from the log's own poses. It carries the pilot-taxi-1 /
 look-ahead the same Beaver never left Plateau to the west). All in src/core/43_pilot.js:
 - LINEUP-LOOK. LINEUP steered on lookC, the CRUISE's look-ahead (62_gen_aero: 8 x VCruise, 489 m on that Beaver): 23 m off the centreline it asked for 2.7 deg and
   drove beside it until the 120 s timeout. A taildragger's is now 1.2 x the circle its wheels steer at the line-up's rudder (36 m). Tricycles, floats, the swivel's 60 m: as they were.
-- The line-up that stops at the hold ends at 2 m / 4 deg (inside HOLD's own 2.5 m / 6 deg).
+- The line-up that stops at the hold ends at 2 m / 4 deg (inside HOLD's own 2.5 m / 6 deg); at 2.4 m for 10 s after a turn on the spot (0.3 m more to take out cost 15 m of Cannery's 310).
+- TURN-STRAIGHT. A steered tail wheel's turn before the hold ends inside 3.4 deg with the swing stopped. Let go at 9 deg, the wheel still broken out, the line-up swung past and drove back.
 - PIVOT-BREAKOUT. A steered tail wheel still linked drives a 12 m circle, broken out it turns in 3-6 m. While it is linked: the stick forward, and the INSIDE brake
   alone (both brakes at 1.2 m/s kept it linked). PIVOT-STUCK: full power after 2 s at the limit without turning (the Stearman to the left stood 60 s on 0.75).
 - WS-151's YAW_R brake gains are the TAXIWAY's only: in the turn and the line-up they took the DC-3 from 9 m to 22-27 m round.
 - LINE-TRIM. A full swivel needs 0.10-0.13 of toe brake just to run straight in 8 kt across: the line-up's heading error is integrated (the DC-3 ran parallel, 3-8 m off).
 - NEED-THERE. The planner's turn-round on a rough strip over 300 m reads the run it needs where HOLD will read it (runNeeded's stop is on the grade under the
-  aeroplane): the Beaver lined up at Plateau first time, found 509 m ahead for 564 and turned round twice more.
-GATE TDLINE (tools/_tdline_check.js, 3 shards): line-ups from 5 / 12 / 23 m, ten 180s each, the Beaver's departures from w3 and w15. --trace prints the controls, --spec=FILE flies a bare spec.
-TRAP: the planner's and the hold's number must come from the same place on the strip. TRAP: a brake law added for TAXI also runs in every phase that engages 'TAXI' (LINEUP, the pivots).
+  aeroplane): the Beaver lined up at Plateau first time, found 509 m ahead for 564 and turned round twice more. It also takes ROLL's own sum (over the ground, not
+  capped at 0.7 of the strip): lined up and rolling, it rejected both take-offs at 7 s ('will not reach Vr') with strip unused behind it.
+GATE TDLINE (tools/_tdline_check.js, 3 shards): line-ups from 5 / 12 / 23 m, ten 180s each, the Beaver's departures from w3 and w15, flown until it lifts off whole. --trace prints the controls, --spec=FILE flies a bare spec.
+TRAP: the planner's, the hold's and the roll's numbers must agree, and come from the same place on the strip. TRAP: a replay that stops at ROLL has not shown a take-off. TRAP: a brake law added for TAXI also runs in every phase that engages 'TAXI' (LINEUP, the pivots).
 OWED: HOME's taxi out (the user's Beaver weaves for its first 170 m, up to 9 m off; the last bend is drawn at 12 m radius, its wheels need 15.7).
