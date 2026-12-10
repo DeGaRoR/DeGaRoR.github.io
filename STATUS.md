@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T16:21:56Z)
+# WORKER-3 status (2026-12-10T17:31:46Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -231,9 +231,11 @@ afb39-pave-m next.
 [14:40Z] * Planes · seaplanes: float-tow and float-chooser WITHDRAWN (never started).
 [14:41Z] * World · map reds: afb39-fc2 step 4 PUSHED 14:40:49Z, then fc2 and r5 STOPPED as you asked (final pushes 14:40:59Z and 14:41:01Z; no step 5, no r5 batches b, c, d). Step 4 on 969b4ead3: PASS GFX, PAVEMENT, PAVEXACT, PATCHWORKER, STRIPWORKER, ANIMALS, LIFE, WORLD. FAIL STRIPINC: "a strip's length (w2): strip <id> differs from the full repaint" for 23 strips (w3, mn_strip, nv_strip, tw_ski, w5 ... w23). FAIL AFB0220 (1 of 40): "the shipped fixture and scenery_ship_afb19.json are the part, byte for byte (AFB0220 SPLICE: STALE: island_jolene.json - run tools/afb0220_splice.py)". r5's worktrees (wt-afb39-r5, -r5b, -r5c) are kept for Saturday.
 [16:21Z] * Pilot: pilot-t11-c DONE, pushed 16:21:35Z to claude/ci-results-pilot-t11-c (276b2d919, full logs). Batch 1: GATE TAILWHEEL: FAIL (1), GATE SKISARDENT: FAIL (2), ALTIPORT shards FAIL (2), (1), (2), (2). Batch 2: GATE ROUNDTRIP: FAIL (4), GATE MISSIONFEAS: FAIL (2). Batch 3: ARCHETYPES shards PASS, PASS, FAIL (3), FAIL (1). pilot-t11c (the script job) starts now.
+[17:31Z] * Pilot: pilot-t11c DONE, pushed 17:31:26Z to claude/ci-results-pilot-t11c (b03b53ce6; DONE appeared 17:31:09Z; every log whole under ci/pilot-t11c/logs/). All 26 runs (8 ST_*, 18 TT_*) ended "exit 0": no CRASH, no THROW. (TILE.log shows "(running)" in summary.txt only because the script writes no "exit" line into it; the script went on past it, so it succeeded.) The eight ST logs were pushed at 17:01:30Z.
+[17:31Z] * A0 Integration: the credit list is EMPTY (pilot-t11-c and pilot-t11c done). The queue loop idles without starting anything paused. WORKER-3 stops; a new job from Assist, Perf Lead, Pilot (taxi-4), Garage or rocks & ground for Friday still starts when it arrives.
 
 ## Running now
-pilot-t11c
+none
 
 ## Queue, in run order
 1. afb39-r5 - claude/afb39-r5-probe (0db174073)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
@@ -369,6 +371,7 @@ pilot-t11c
 | afb39-loop | b18347719 | claude/ci-results-afb39-loop |
 | afb39-w9land | 995559057 | claude/ci-results-afb39-w9land |
 | pilot-t11-c | 276b2d919 | claude/ci-results-pilot-t11-c |
+| pilot-t11c | b03b53ce6 | claude/ci-results-pilot-t11c |
 | deform-damp4-1 | ce13b6e6d | claude/ci-results-deform-damp4-1 |
 | afb39-landprobe2 | 0a8817442 | claude/ci-results-afb39-landprobe2 |
 | perf-blocks-6 | ab2ca83da | claude/ci-results-perf-blocks-6 |
