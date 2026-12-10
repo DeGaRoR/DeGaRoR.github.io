@@ -1,3 +1,4 @@
 job: fleet-jet (Planes · fleet fixes) - side worktree /workspace/wt-m139, after perf-blocks-4's alone runs; no build
 ref: 6488dfba2318fc8acc0d5a81a55181e8863c9618 (parent 6f69dfecb90b7e03af408d85a8684cd6197b1678)
 start: 2026-12-10T12:34:16Z; perf-blocks-4 still running then: no
+end: 2026-12-10T13:18:56Z
