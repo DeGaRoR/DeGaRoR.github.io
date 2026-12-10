@@ -3,3 +3,4 @@ ref: a293064fc58d10b64259ec072068c3b7d8928a5b (claude/ws181b-drybottom-3; parent
 CHROME=/opt/pw-browsers/chromium (headless, no GPU)
 start: 2026-12-10T09:24:52Z
 built commit: a5107cf759d2050686f079c0b3fff8e910b6296b (parent a293064fc58d10b64259ec072068c3b7d8928a5b), files: flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json; the tip of claude/ci-results-ws181b-2-built (a5107cf75)
+end: 2026-12-10T09:28:09Z (step 3 FRAMECOST skipped at the sender's word)
