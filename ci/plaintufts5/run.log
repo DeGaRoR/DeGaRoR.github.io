@@ -1,0 +1,12 @@
+===== 1 2026-12-10T17:16:25Z node flyDiy/tools/build.js
+tools/flight_core.js (5186.5 KB), index.html (20764.2 KB), dev.html (151.2 KB), career_core.2a5ef748.js (684.4 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 5d08371be3d5 (490 named inputs), 17441 ms
+build exit 0
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/sw.js
+ M flyDiy/version.json
+remote: 
+remote: Create a pull request for 'claude/ci-results-plaintufts5-built' on GitHub by visiting:        
+remote:      https://github.com/DeGaRoR/DeGaRoR.github.io/pull/new/claude/ci-results-plaintufts5-built        
+remote: 
+built commit: 491de31e98db844f16646fa2e65cf6eef63b3fa1 (parent 8ca25d16a811d69fea25b524150ed2fcc2626900), files: flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json; tip of claude/ci-results-plaintufts5-built (491de31e9)
