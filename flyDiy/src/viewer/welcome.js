@@ -655,12 +655,12 @@
     card.appendChild(el('h1', null, 'The graphics card stopped drawing'));
     card.appendChild(el('p', null, 'The browser took the graphics card away from the game, often because its memory ran out. The world cannot be drawn any more: reload the game to go on.'));
     card.appendChild(el('p', null, inFlight() && !loading() ? 'Your aeroplane and your progress are saved. This flight is not: it ends here.' : 'Your aeroplane and your progress are saved.'));
-    if (again2 && lighter) card.appendChild(el('p', null, 'It happened again soon after a reload. Lighter graphics use less of the card’s memory.'));
+    if (again2 && lighter) card.appendChild(el('p', null, 'It happened again soon after a reload. Lighter graphics (' + (LABEL[lighter] || lighter) + ') use less of the card’s memory.'));
     const foot = el('div', 'wfoot');
-    const button = (cls, text, preset) => { const b = el('button', cls, text); b.type = 'button'; b.onclick = () => reloadGame(preset); foot.appendChild(b); return b; };
-    const name = lighter && (LABEL[lighter] || lighter);
-    const main = again2 && lighter ? button('wplay', 'Reload on lighter graphics (' + name + ')', lighter) : button('wplay', 'Reload the game', null);
-    if (lighter) { if (again2) button('wlink', 'reload as it is', null); else button('wlink', 'reload on lighter graphics (' + name + ')', lighter); }
+    foot.style.flexWrap = 'wrap';   // each button's words on one line; a narrow screen puts the link under the button
+    const button = (cls, text, preset) => { const b = el('button', cls, text); b.type = 'button'; b.style.whiteSpace = 'nowrap'; b.onclick = () => reloadGame(preset); foot.appendChild(b); return b; };
+    const main = again2 && lighter ? button('wplay', 'Reload on lighter graphics', lighter) : button('wplay', 'Reload the game', null);
+    if (lighter) { if (again2) button('wlink', 'reload as it is', null); else button('wlink', 'reload on lighter graphics', lighter); }
     card.appendChild(foot);
     try { main.focus(); } catch (e) {}
   };

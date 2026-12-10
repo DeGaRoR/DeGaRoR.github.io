@@ -89,9 +89,9 @@ const tick = () => new Promise(r => setImmediate(r));
     const b = P.btn('wplay'); P.log.length = 0; b[0].onclick();
     ok(b.length === 1 && b[0].textContent === 'Reload the game' && P.log.join() === 'saved,reload', '2d one button, "Reload the game": the work saved, then the reload (' + P.log.join(', ') + ')');
     const l = P.btn('wlink'); P.log.length = 0; l[0].onclick();
-    ok(l.length === 1 && /1 laptop/.test(l[0].textContent) && P.log[0] === 'saved' && /^to .*world=jolene.*gfx=potato/.test(P.log[1]), '2e the lighter preset is one step down (retro -> 1 laptop), the address kept (' + P.log.join(', ') + ')'); }
+    ok(l.length === 1 && l[0].textContent === 'reload on lighter graphics' && P.log[0] === 'saved' && /^to .*world=jolene.*gfx=potato/.test(P.log[1]), '2e the lighter preset is one step down (retro -> 1 laptop), the address kept (' + P.log.join(', ') + ')'); }
   { const P = msgPage({ paused: true }); P.fire('webglcontextlost'); ok(!P.log.includes('pause'), '2f the player had paused: the pause is not pressed off');
-    const C = msgPage({ preset: 'custom' }); C.fire('webglcontextlost'); ok(/3 current/.test(C.btn('wlink')[0].textContent), '2g a custom mix steps down from the preset it was built on');
+    const C = msgPage({ preset: 'custom' }); C.fire('webglcontextlost'); C.btn('wlink')[0].onclick(); ok(/gfx=current/.test(C.log[C.log.length - 1]), '2g a custom mix steps down from the preset it was built on');
     const Z = msgPage({ preset: 'laptop' }); Z.fire('webglcontextlost'); ok(Z.btn('wlink').length === 0 && Z.btn('wplay').length === 1, '2h the lightest preset: the one button alone');
     const G = msgPage({ garage: true }); G.fire('webglcontextlost'); G.fire('webglcontextrestored'); ok(/Your aeroplane and your progress are saved/.test(G.text() || '') && !/This flight/.test(G.text()) && !G.log.includes('pause'), '2i the hangar: the aeroplane is kept, no flight spoken of; it stays too'); }
   { const F = msgPage({ phone: true, garage: true, noWorld: true }); F.fire('webglcontextlost'); const had = !!F.text(); F.fire('webglcontextrestored');
@@ -106,7 +106,7 @@ const tick = () => new Promise(r => setImmediate(r));
     ok(/stopped drawing/.test(t || '') && !/This flight/.test(t) && !p0 && V.log.filter(x => x === 'pause').length === 1, '2o lost while the world loads: the message, no flight spoken of, and the flight that begins under it is paused once');
     const ss = {}, A = msgPage({ ss }); A.fire('webglcontextlost'); A.fire('webglcontextrestored'); A.fire('webglcontextlost'); const one = A.btn('wplay')[0].textContent;
     const B = msgPage({ ss }); B.fire('webglcontextlost'); const b = B.btn('wplay'), l = B.btn('wlink'); B.log.length = 0; b[0].onclick(); const to = B.log.join(); B.log.length = 0; l[0].onclick();
-    ok(one === 'Reload the game' && b.length === 1 && b[0].textContent === 'Reload on lighter graphics (1 laptop)' && /saved,to .*gfx=potato/.test(to) && l.length === 1 && B.log.join() === 'saved,reload' && /happened again/.test(B.text()), '2p lost again soon after the reload: the lighter preset is the button, "reload as it is" the link; twice on ONE page is not that');
+    ok(one === 'Reload the game' && b.length === 1 && b[0].textContent === 'Reload on lighter graphics' && /Lighter graphics (1 laptop)/.test(B.text()) && /saved,to .*gfx=potato/.test(to) && l.length === 1 && B.log.join() === 'saved,reload' && /happened again/.test(B.text()), '2p lost again soon after the reload: the lighter preset is the button, "reload as it is" the link; twice on ONE page is not that');
     const Z = msgPage({ ss, preset: 'laptop' }); Z.fire('webglcontextlost'); ok(Z.btn('wplay')[0].textContent === 'Reload the game' && !/Lighter/.test(Z.text()), '2q again on the lightest: no lighter one promised');
     const O = msgPage({ ss: { 'flydiy.gl.at': String(Date.now() - 16 * 60e3) } }); O.fire('webglcontextlost'); ok(O.btn('wplay')[0].textContent === 'Reload the game', '2r a loss 16 minutes ago is not "again"'); }
   console.log('GATE GLLOSS: ' + (bad ? 'FAIL (' + bad + ')' : 'PASS'));
