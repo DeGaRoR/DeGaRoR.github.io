@@ -32,6 +32,18 @@ GATE STAGES
 GATE STAGES: PASS
 GATE WORLD: PASS
 GATE STORAGE selftest: PASS (14 of 14 caught)
+=== CMD 2026-12-10T05:12:17Z: [ -f ci/afb39-r3/STOPPED.txt ] && { echo "skipped: step 1 stopped ($(cat ci/afb39-r3/STOPPED.txt))"; exit 0; }; cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=2 --only=RWYLIGHTS,RWYKIT,GRASSSIDES,STRIPSURF,STRIPGROUND,STRIPINC,DRIVE-TRIP,LIFE ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh afb39-r3
+GATE STRIPSURF: PASS
+GATE DRIVE-TRIP: PASS
+GATE GRASSSIDES
+GATE GRASSSIDES: PASS
+GATE STRIPINC - build b58380acb5ee; 26 premises strips, 26 pavement meshes, 98 objects the strips stand, 0 merged at load
+GATE STRIPINC: PASS
+GATE RWYKIT - the runway kit (WS-138)
+GATE RWYKIT: PASS
+GATE RWYLIGHTS: PASS
+GATE LIFE: PASS
+GATE STRIPGROUND: PASS
 
 # parsed table (ID STATUS | first failing line)
 MAPBAKE PASS
@@ -53,8 +65,18 @@ STORAGE PASS
 CONTRACTS PASS
 STAGES PASS
 WORLD PASS
+STRIPSURF PASS
+DRIVE-TRIP PASS
+GRASSSIDES PASS
+STRIPINC PASS
+RWYKIT PASS
+RWYLIGHTS PASS
+LIFE PASS
+STRIPGROUND PASS
 === CMD exit=0 2026-12-10T04:37:13Z
 === CMD exit=0 2026-12-10T05:00:27Z
 BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-10T05:09:07Z
 BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-10T05:12:17Z
+BATTERY: PASS
