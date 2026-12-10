@@ -1,0 +1,14 @@
+STEP 1, the short strips (no verdict of their own; one line per take-off, as printed):
+  m.jodel NOT STARTED
+  p9.jodel NOT STARTED
+  m.pc6 NOT STARTED
+  p9.pc6 NOT STARTED
+STEP 2, TDLINE per plane (from its own GATE line):
+  beaver NOT STARTED
+  beaverF NOT STARTED
+  dc3 NOT STARTED
+  pc6 NOT STARTED
+  stearman NOT STARTED
+  spitfire NOT STARTED
+  cub NOT STARTED
+  jodel NOT STARTED
