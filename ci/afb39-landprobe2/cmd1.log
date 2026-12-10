@@ -1,0 +1,15 @@
+t 0.00 TAXI thr 0.00 brake 0.00 V 0.00 wheels 3 engines [{"run":true,"seized":false,"key":"both"}]
+t 171.42 STOP thr 0.00 brake 0.35 V 1.94 wheels 3 engines [{"run":true,"seized":false,"key":"both"}]
+t 172.20 HOLD thr 0.00 brake 0.70 V 0.26 wheels 3 engines [{"run":true,"seized":false,"key":"both"}]
+t 174.22 ROLL thr 0.03 brake 0.50 V 0.04 wheels 3 engines [{"run":true,"seized":false,"key":"both"}]
+t 188.23 LIFTOFF thr 1.00 brake 0.00 V 24.44 wheels 0 engines [{"run":true,"seized":false,"key":"both"}]
+t 202.78 CLIMB thr 1.00 brake 0.00 V 28.52 wheels 0 engines [{"run":true,"seized":false,"key":"both"}]
+t 244.25 CROSSWIND thr 1.00 brake 0.00 V 32.47 wheels 0 engines [{"run":true,"seized":false,"key":"both"}]
+t 294.57 DOWNWIND thr 0.52 brake 0.00 V 36.62 wheels 0 engines [{"run":true,"seized":false,"key":"both"}]
+t 368.78 BASE thr 0.16 brake 0.00 V 41.60 wheels 0 engines [{"run":true,"seized":false,"key":"both"}]
+t 426.52 FINAL thr 0.29 brake 0.00 V 30.37 wheels 0 engines [{"run":true,"seized":false,"key":"both"}]
+t 491.33 FLARE thr 0.45 brake 0.00 V 23.01 wheels 0 engines [{"run":true,"seized":false,"key":"both"}]
+t 497.02 ROLLOUT thr 0.00 brake 0.00 V 18.89 wheels 1 engines [{"run":true,"seized":false,"key":"both"}]
+PROPELLER STRUCK {"eng":0,"what":"ground","t":507.5000000269267} noseAt {"t":507.4833333602588,"what":"prop","surf":"hard","bite":0.0011674311954294812,"tier":1} | t 497.48 ROLLOUT thr 0.00 brake 0.05 V 18.39 wheels 2 engines [{"run":true,"seized":false,"key":"both"}] at 170.1,30.2,630.3
+t 517.42 STOPPED thr 0.00 brake 0.00 V 0.39 wheels 3 engines [{"run":false,"seized":true,"key":"both"}]
+flight ended completed at 517.4 struck 497.48333333333335
