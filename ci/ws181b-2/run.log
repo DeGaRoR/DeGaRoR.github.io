@@ -69,3 +69,16 @@ total             18.7 s
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-10T09:25:26Z
+===== 2/7 2026-12-10T09:25:29Z BUILT on the built commit (--no-build --verbose --jobs=1)
+=== BUILT ===
+fresh build 61712a925c50 (490 named inputs) in /tmp/flydiy-built-1RbipB
+  the working tree's outputs = the fresh build (7 files)
+  HEAD a5107cf759's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+BUILT     PASS     3.8 s
+total              3.8 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T09:25:33Z
