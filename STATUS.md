@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T10:50:22Z)
+# WORKER-3 status (2026-12-10T10:51:40Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -182,6 +182,8 @@ afb39-pave-m next.
 [10:46Z] * Perf Lead: JOB perf-dots-1 (claude/perf-lead-mirdots 9e4d43ab0, no build) started at once (perf first), out of band beside map reds' landprobe runs: _mirrown_check.js -> mirrown.txt (pushed as soon as it ends), then _water_check.js -> water.txt (that is the file registered as id 'WATER'); whole outputs.
 [10:47Z] * Perf Lead: perf-dots-1 DONE, pushed 10:47Z (mirrown.txt 24 lines, water.txt 159 lines, whole). GATE MIRROWN: FAIL (6): at 4160x1271 and 1920x1080 each, "HOME's dots, 100 s: 2960 captures past the first 40 frames (without the switch 2960)", "a lake of 1 % ... comes into view: whole after Infinity frames, then captured every frame (282 of 282)", "a lake right across the picture, 4 pixels high: whole after Infinity frames ... (210 of 210)". GATE WATER: FAIL (1): "nothing interpolated into the hook's GLSL (the cache key is the hook's source)". No build was run (none asked); ran beside 5 other node runs.
 [10:50Z] * Perf Lead: perf-dots-2 (c96032663) pushed. GATE MIRROWN: FAIL (3) (was 6): 4160x1271 and 1920x1080 "a lake right across the picture, 4 pixels high: whole after Infinity frames, then captured every frame (0 of 210)"; 1920x1080 "HOME's dots, 100 s: 61 captures past the first 40 frames (without the switch 2960)". The 4160x1271 dots row and both "lake of 1 %" rows now pass. WATER also run on c96032663: GATE WATER: FAIL (1), the same row as before ("nothing interpolated into the hook's GLSL").
+[10:51Z] * Perf Lead: perf-dots-3 (1fb43d3e4) pushed: GATE MIRROWN: PASS (mirrown.txt whole). WATER on this commit: GATE WATER: FAIL (1), the same row ("nothing interpolated into the hook's GLSL (the cache key is the hook's source)").
+[10:51Z] * World · map reds: afb39-landprobe cmd3 (N 0a8817442, c172 w20 -2,-3.4 1) pushed: PROPELLER STRUCK on the taxi-out (t 82.45, hard surface, tier 1, V 4.3); the engine kept running through the whole circuit (liftoff 156 s, rollout 472.5 s), then at t 490.78 run:false seized:true; END t 517.5 thr 1.00 V 0.00 - that is the "never moves at full throttle". afb39-landprobe2 cmd1 (MASTER d56dcfafc, c172 HOME 3,2.6 1): PROPELLER STRUCK on the rollout (t 497.5, hard, tier 1), engine seized, stopped 517.4 s ("completed"): master does it too. landprobe2 cmd2 still running.
 
 ## Running now
 afb39-r4
@@ -202,6 +204,7 @@ afb39-r4
 ## Done (pushed)
 | job | ref | branch |
 |---|---|---|
+| perf-dots-3 | 1fb43d3e4 | claude/ci-results-perf-dots-3 |
 | perf-dots-2 | c96032663 | claude/ci-results-perf-dots-2 |
 | perf-dots-1 | 9e4d43ab0 | claude/ci-results-perf-dots-1 |
 | perf-same-4 | 1ef43fb67 | claude/ci-results-perf-same-4 |
