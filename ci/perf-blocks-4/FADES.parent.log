@@ -1,0 +1,13 @@
+parent side at cfb9c1f46 (c1f012ff0 + its build)
+=== FADES ===
+  ok   5 the stream raises what it builds (inline and from the house worker)
+  ok   5 the prewarm (under the roll-out screen) does not (either way)
+GATE FADES: PASS
+
+──────── summary ────────
+FADES     PASS     1.1 s
+total              1.1 s
+wall               1.1 s  (jobs 3)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T11:15:24Z

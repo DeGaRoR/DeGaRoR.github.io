@@ -2,3 +2,7 @@
    branch: GATE COVERBLOCKS: FAIL (1)
        FAIL 4 a cell in the making is in no block; every plant drawn has its birth  (0 frames mid-cell, 0 without)
    parent: no GATE line
+== FADES, side by side: branch cf9810f1d | parent c1f012ff0
+   branch: GATE FADES: FAIL (1)
+       FAIL 4 planted in the open: every block instance carries aBorn = its birth  (16 meshes)
+   parent: GATE FADES: PASS
