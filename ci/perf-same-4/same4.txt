@@ -1,0 +1,4 @@
+step 0.02 ms, 25 m/s: 480 ring frames, 0 differ | plants read 107363886 107363886 | NaN births 0 0 | different births seen 673 673 | upgrades waiting, summed 245 245 | cut by the scars 18463 18463
+step 0.02 ms, 40 m/s: 480 ring frames, 0 differ | plants read 109080967 109080967 | NaN births 0 0 | different births seen 895 895 | upgrades waiting, summed 404 404 | cut by the scars 18302 18302
+step 0.3 ms, 25 m/s: 480 ring frames, 0 differ | plants read 74540818 74540818 | NaN births 0 0 | different births seen 534 534 | upgrades waiting, summed 606 606 | cut by the scars 17188 17188
+step 0.3 ms, 40 m/s: 480 ring frames, 0 differ | plants read 67693556 67693556 | NaN births 0 0 | different births seen 586 586 | upgrades waiting, summed 5009 5009 | cut by the scars 17631 17631

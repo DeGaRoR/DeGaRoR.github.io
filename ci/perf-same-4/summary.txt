@@ -1,0 +1,4 @@
+perf-same-4: node --max-old-space-size=6000 flyDiy/tools/_pl/births_same.js flyDiy/tools/_covergrow_check.js 8 flyDiy/tools/_pl/ring_v2b3.js flyDiy/tools/_pl/ring_blocks4.js > same4.txt 2>&1
+exit code: 0
+lines ending '0 differ': 4 of 4 lines
+(ran beside afb39-r4's flights, as Perf Lead said no quiet machine is needed; no timing in it)

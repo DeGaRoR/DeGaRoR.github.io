@@ -1,0 +1,10 @@
+job: perf-same-4
+ref: 1ef43fb676f827d9ab1bfc54c6ef35bd554e2c9e
+sha: 1ef43fb676f827d9ab1bfc54c6ef35bd554e2c9e
+start: 2026-12-10T10:10:45Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/same4_wrap.sh
+exit: 0
+end: 2026-12-10T10:12:15Z
+out: claude/ci-results-perf-same-4 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
