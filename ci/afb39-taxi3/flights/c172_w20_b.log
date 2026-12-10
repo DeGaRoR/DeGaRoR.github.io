@@ -1,0 +1,15 @@
+C172-alike (rule tail) w20 {"wind":{"base":[-2,0,-3.4],"gust":0,"refH":10}} · normal
+  TAXI@0 STOP@225 HOLD@225 DEPART@227 TAXI@227.1 STOP@468.3 HOLD@468.4 DEPART@470.4 TAXI@470.4 STOP@711.7 HOLD@711.7 DEPART@713.7 TAXI@713.7 STOP@955 HOLD@955 STOPPED@957
+  control reversals /min (da dr de): taxi 0 0.7 0 · landing 0 0 0
+  taxi in: NOT TAKEN, 51.2 m from the stand
+  ! 225s taxi-timeout: the route took 225 s — stopping where it is
+  ! 227.1s replan: not lined up with a run ahead (914 m, 34.6 m off) — planning the departure again
+  ! 468.3s taxi-timeout: the route took 241 s — stopping where it is
+  ! 470.4s replan: not lined up with a run ahead (914 m, 34.6 m off) — planning the departure again
+  ! 600s gave-up: still in TAXI at t=600 s — out of patience, not out of sky
+  ! 711.7s taxi-timeout: the route took 241 s — stopping where it is
+  ! 713.7s replan: not lined up with a run ahead (914 m, 34.6 m off) — planning the departure again
+  ! 955s taxi-timeout: the route took 241 s — stopping where it is
+  ! 957s taxi-lost: could not reach a lined-up hold in 3 plans — giving up on the ground
+  gave-up at 957 s (1618 s wall)
+{"key":"c172","name":"C172-alike","from":"w20","to":"w20","style":"normal","profile":"expert","seed":null,"floats":false,"tail":"rule","slope":0,"surface":null,"weather":{"wind":{"base":[-2,0,-3.4],"gust":0,"refH":10}},"day":"2026-06-21 10:00:00 AKDT","outcome":"gave-up","phase":"STOPPED","t":957,"phases":["TAXI@0","STOP@225","HOLD@225","DEPART@227","TAXI@227.1","STOP@468.3","HOLD@468.4","DEPART@470.4","TAXI@470.4","STOP@711.7","HOLD@711.7","DEPART@713.7","TAXI@713.7","STOP@955","HOLD@955","STOPPED@957"],"goArounds":0,"verdicts":["225s taxi-timeout: the route took 225 s — stopping where it is","227.1s replan: not lined up with a run ahead (914 m, 34.6 m off) — planning the departure again","468.3s taxi-timeout: the route took 241 s — stopping where it is","470.4s replan: not lined up with a run ahead (914 m, 34.6 m off) — planning the departure again","600s gave-up: still in TAXI at t=600 s — out of patience, not out of sky","711.7s taxi-timeout: the route took 241 s — stopping where it is","713.7s replan: not lined up with a run ahead (914 m, 34.6 m off) — planning the departure again","955s taxi-timeout: the route took 241 s — stopping where it is","957s taxi-lost: could not reach a lined-up hold in 3 plans — giving up on the ground"],"slopeRoll":null,"takeoff":null,"climb":{"hTurn":null,"vsMean":null},"legs":[],"final":null,"flare":null,"arrivals":[],"track":{"xtRms":null,"n":0},"bounces":0,"pitchMax":-99,"taxiIn":{"went":false,"off":51.2},"stab":null,"landing":null,"activity":{"taxi":{"s":957,"da":0,"dr":0.7,"de":0},"landing":{"s":0,"da":0,"dr":0,"de":0}},"rollout":null,"Vs":25.1,"VsLanding":20.7,"VAppr":26.9,"appr":null,"dep":null,"circuit":null,"mass":996,"sheet":{"Vs":24.4,"Vs0":20.73,"Vref":26.94,"Vrot":24.8,"Vx":30.1,"Vy":34.6,"Vbg":36.72,"Vms":27.91,"Vcruise":53.6,"climbMax":4.01,"sinkMin":2.8,"LDbest":11.49,"TORun":309,"LDGrun":219.49,"mass":995.62},"tecs":true,"path":true,"wall":1618,"csv":"/tmp/claude-0/s/289104190658/scratchpad/ci/afb39-taxi3/flights/c172_w20_b.csv"}
