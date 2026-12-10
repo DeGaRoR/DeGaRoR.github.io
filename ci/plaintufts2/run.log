@@ -1,0 +1,70 @@
+===== 2026-12-10T06:38:26Z cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --only=BUILT,COMMITHYGIENE,COVER,GREENGRASS,LAWN,WORLDRENDER,SWAY,COVERBOOT,GFX,SPLAT
+[run_gates] 0/10 jobs done · running COVERBOOT 30 s
+[run_gates] 0/10 jobs done · running COVERBOOT 60 s
+[run_gates] 0/10 jobs done · running COVERBOOT 90 s
+[run_gates] 0/10 jobs done · running COVERBOOT 120 s
+[run_gates] 0/10 jobs done · running COVERBOOT 150 s
+[run_gates] 0/10 jobs done · running COVERBOOT 180 s
+[run_gates] 0/10 jobs done · running COVERBOOT 210 s
+[run_gates] 0/10 jobs done · running COVERBOOT 240 s
+[run_gates] 0/10 jobs done · running COVERBOOT 270 s
+=== SWAY ===
+  ok    5d still and swaying are ONE program (the same text, the same cache key): no compile more on a first visit
+  ok    5a' (the detector: a loader that does not mark the rigid kinds is caught)  (16 of 16 sway)
+GATE SWAY: PASS
+[run_gates] 2/10 jobs done · running WORLDRENDER 1 s, GFX 1 s
+=== WORLDRENDER ===
+S4 60 m/s for 4 km: nearest unready chunk 3359 m (dense band 2500 m), near parts' worst wait 9 frames / 39 ms, parts 60, urgent false
+
+GATE WORLDRENDER: PASS
+=== GFX ===
+  ok   G3360: FLYDIY_CAREER_ID / _NAME are written by welcome.js alone (src/viewer/welcome.js)
+  ok   no device test outside welcome.js beyond the six of 6 Oct (rigs, records, the pill's CSS)
+GATE GFX: PASS
+[run_gates] 4/10 jobs done · running COVER 30 s, GREENGRASS 19 s
+=== COVER ===
+  ok   18d new fallen wood: every piece in the forest, ~0.1 of them (and smaller) 45 m out in the open, the classic back exactly  (forest 780 -> 780, open 530 -> 52 (x0.10), size 1.02 -> 0.62)
+  ok   18d new fallen wood is inert without the forest edge field (the same sticks)  (4224 / 4224)
+GATE COVER: PASS
+=== GREENGRASS ===
+  ok   11 a TALL cut stands at tallH (0.4 m), a lawn at the shortest grass (minH 0.3 m, the user: "no grass should be smaller than 30 cm")  (lawn h 0.3, tall h 0.4)
+  ok   11b minH 0: the lawn back at cutH (0.08 m)  (h 0.08)
+GATE GREENGRASS: PASS
+[run_gates] 9/10 jobs done · running LAWN 27 s
+=== LAWN ===
+  ok   10b the rungs: D 300 / 10 cm / 20 m, B 150 / 8 cm / 40 m, the phone nearer than D, off  ({"D":{"off":false,"dens":300,"cutH":0.1,"reach":20,"near":6,"cell":4,"block":8,"lean":1},"B":{"off":false,"dens":150,"cutH":0.08,"reach":40,"near":10,"cell":8,"block":4,"lean":1},"phone":{"off":false,"dens":300,"cutH":0.1,"reach":12,"near":4,"cell":4,"block":8,"lean":1}})
+  ok   10c the row is free with 'auto' its default (the desktop presets as train 31 shipped them)
+GATE LAWN: PASS
+=== SPLAT ===
+PASS render_world splices v2's text in the splat's place (common, map under the apron skip; no normal / roughness splice)
+4. (--gpu not asked: the sampler census on Jolene and the fxc probe need Chrome; node tools/_splat_check.js --gpu)
+GATE SPLAT: PASS
+=== COMMITHYGIENE ===
+note: 3 commit(s) since origin/master (merge-base 39d727578)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== COVERBOOT ===
+ok   4 no rock drawn twice: the cover ring keeps only the rocks under the rocks' ring's split  [rocks' ring on true, its split 0.6 m, the cover ring's 0.6 m]
+  at the start: cover ring 25074 inst, 203 live cells; rocks' ring 638 inst, 348 live cells; stand cards none
+GATE COVERBOOT: PASS
+=== BUILT ===
+  the working tree's outputs = the fresh build (7 files)
+  HEAD 2cf8b7aacb's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+SWAY      PASS     0.2 s
+WORLDRENDER PASS    12.0 s
+GFX       PASS     0.8 s
+COVER     PASS    33.1 s
+GREENGRASS PASS    35.8 s
+LAWN      PASS    29.6 s
+SPLAT     PASS     6.8 s
+COMMITHYGIENE PASS     1.2 s
+COVERBOOT PASS   299.4 s
+BUILT     PASS     4.8 s
+total            423.7 s
+wall             363.1 s  (jobs 2)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T06:44:29Z
