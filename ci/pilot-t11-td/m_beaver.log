@@ -18,3 +18,12 @@
   FAIL B beaver: 10 of 10 turns on the spot, within 7.9 m of where it stood  (6 of 10; worst 25.9 m; left 3/5, right 3/5)
   ok   B beaver: no damage in the turns
   ok   B beaver: both ways round were flown
+  ok   C beaver w3 the way the game took: it takes off, whole  (LIFTOFF)
+  FAIL C beaver w3 the way the game took: the roll begins lined up (2.5 m, 6 deg), no line-up over 60 s, no replan  (ROLL at 136 s, -1.38 m, -8.5 deg, the longest line-up 17 s, 0 timeouts/replans)
+  ok   C beaver w15 leaving west: it takes off, whole  (LIFTOFF)
+  ok   C beaver w15 leaving west: the roll begins lined up (2.5 m, 6 deg), no line-up over 60 s, no replan  (ROLL at 13 s, -0.57 m, 5.5 deg, the longest line-up 11 s, 0 timeouts/replans)
+  FAIL C beaver w15 leaving east: it takes off, whole  (ABORT)
+  FAIL C beaver w15 leaving east: the roll begins lined up (2.5 m, 6 deg), no line-up over 60 s, no replan  (ROLL at 218 s, -3.72 m, -8.1 deg, the longest line-up 47 s, 1 timeouts/replans)
+  FAIL D beaver out of HOME as the game starts it: it taxis out and takes off, the propeller clear, whole  (TAXI at 59 s, the nose -11.8 deg at its lowest, PROPELLER STRIKE)
+GATE TDLINE: FAIL (9)
+EXIT 1 after 1976 s (core: 99a97bb1be8134d12355da5dd168d708c3c15c42)
