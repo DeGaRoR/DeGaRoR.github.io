@@ -1,0 +1,10 @@
+=== INSTANT ===
+  wall metal: 757 s (boot 305 s; slowest rows noseDroop 33 s, dashBack 21 s, rimW 21 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANT: PASS
+
+──────── summary ────────
+INSTANT   PASS  1287.5 s
+total           1287.5 s
+
+BATTERY: PASS
