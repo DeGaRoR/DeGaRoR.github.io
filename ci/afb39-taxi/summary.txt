@@ -1,4 +1,65 @@
-## step 1/2: bash /tmp/claude-0/s/289104190658/scratchpad/taxi_fly.sh /tmp/claude-0/s/289104190658/scratchpad/taxi_list1.txt; mkdir -p ci/afb39-taxi && python3 /tmp/claude-0/s/289104190658/scratchpad/taxi_sum.py /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-taxi/flights /tmp/claude-0/s/289104190658/scratchpad/taxi_list1.txt > ci/afb39-taxi/summary.txt; cat ci/afb39-taxi/summary.txt   [exit 0]
-    ! 579.9s pivot: a turn of 93 deg that the wheels (9.2 m) cannot steer on the route - turning on the spot
-    ! 987.1s taxi-timeout: the route took 523 s — stopping where it is
-    completed at 987.1 s (2754 s wall)
+== cub_w20_a  (exit 0)
+  TAXI@0 STOP@189 HOLD@189.5 ROLL@191.5 LIFTOFF@202.5 CLIMB@211.4 CROSSWIND@269 DOWNWIND@301.7 BASE@386.2 FINAL@419.8 FLARE@516.5 ROLLOUT@521.2 TAXI@529.2 STOPPED@1026.1
+  taxi in: stopped 367.3 m from the stand
+  ! 211.4s vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear
+  ! 529.2s taxi-in: taxiing in to the stand, 1356 m
+  ! 724.7s pivot: a 174 deg turn tighter than the wheels steer (11.3 m) — turning on the spot
+  ! 1026.1s taxi-timeout: the route took 497 s — stopping where it is
+  completed at 1026.1 s (1733 s wall)
+
+== c172_w20_a  (exit 0)
+  TAXI@0 STOP@323.4 HOLD@323.4 DEPART@325.5 TAXI@325.5 STOP@653.6 HOLD@653.6 DEPART@655.6 TAXI@655.6 STOP@983.7 HOLD@983.7 DEPART@985.7 TAXI@985.7
+  taxi in: NOT TAKEN, 27.9 m from the stand
+  ! 323.4s taxi-timeout: the route took 323 s — stopping where it is
+  ! 325.5s replan: not lined up with a run ahead (469 m, 37.0 m off) — planning the departure again
+  ! 600s gave-up: still in TAXI at t=600 s — out of patience, not out of sky
+  ! 653.6s taxi-timeout: the route took 328 s — stopping where it is
+  ! 655.6s replan: not lined up with a run ahead (469 m, 37.0 m off) — planning the departure again
+  ! 983.7s taxi-timeout: the route took 328 s — stopping where it is
+  ! 985.7s replan: not lined up with a run ahead (469 m, 37.0 m off) — planning the departure again
+   (no outcome line found; last line:)
+  gave-up at 1200 s (4675 s wall)
+
+== jodel_w20_a  (exit 0)
+  TAXI@0 STOP@188.5 HOLD@189 ROLL@191 LIFTOFF@206.1 CLIMB@217.4 CROSSWIND@278.1 DOWNWIND@314.6 BASE@399.7 FINAL@439.4 FLARE@515 ROLLOUT@521.4 TAXI@528.4 STOPPED@1025.7
+  taxi in: stopped 367.4 m from the stand
+  ! 528.4s taxi-in: taxiing in to the stand, 1351 m
+  ! 723.2s pivot: a 174 deg turn tighter than the wheels steer (9.2 m) — turning on the spot
+  ! 1025.7s taxi-timeout: the route took 497 s — stopping where it is
+  completed at 1025.7 s (3142 s wall)
+
+== cub_w20_b  (exit 0)
+  TAXI@0 STOP@126.6 HOLD@126.7 ROLL@128.8 LIFTOFF@142.6 CLIMB@151.7 CROSSWIND@209.9 DOWNWIND@242.2 BASE@326.8 FINAL@360.5 FLARE@459.5 ROLLOUT@464.3 TAXI@472.1 STOPPED@1104.4
+  taxi in: stopped 770.3 m from the stand
+  ! 97.3s pivot: a 157 deg turn tighter than the wheels steer (11.3 m) — turning on the spot
+  ! 151.7s vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear
+  ! 472.1s taxi-in: taxiing in to the stand, 1758 m
+  ! 1104.4s taxi-timeout: the route took 632 s — stopping where it is
+  completed at 1104.4 s (1710 s wall)
+
+== c172_w20_b  (exit 0)
+  TAXI@0 STOP@225 HOLD@225 DEPART@227 TAXI@227 STOP@457.1 HOLD@457.1 DEPART@459.2 TAXI@459.2 STOP@689.3 HOLD@689.3 DEPART@691.3 TAXI@691.3 STOP@921.4 HOLD@921.4 STOPPED@923.4
+  taxi in: NOT TAKEN, 28.7 m from the stand
+  ! 225s taxi-timeout: the route took 225 s — stopping where it is
+  ! 227s replan: not lined up with a run ahead (880 m, 36.5 m off) — planning the departure again
+  ! 457.1s taxi-timeout: the route took 230 s — stopping where it is
+  ! 459.2s replan: not lined up with a run ahead (880 m, 36.5 m off) — planning the departure again
+  ! 600s gave-up: still in TAXI at t=600 s — out of patience, not out of sky
+  ! 689.3s taxi-timeout: the route took 230 s — stopping where it is
+  ! 691.3s replan: not lined up with a run ahead (880 m, 36.5 m off) — planning the departure again
+  ! 921.4s taxi-timeout: the route took 230 s — stopping where it is
+  ! 923.4s taxi-lost: could not reach a lined-up hold in 3 plans — giving up on the ground
+   (no outcome line found; last line:)
+  gave-up at 923.4 s (3578 s wall)
+
+== jodel_w20_b  (exit 0)
+  TAXI@0 STOP@123.6 HOLD@123.7 ROLL@125.8 LIFTOFF@144.7 CLIMB@155.8 CROSSWIND@217.4 DOWNWIND@253.6 BASE@339 FINAL@378.3 FLARE@455.4 ROLLOUT@461.8 TAXI@464.3 STOPPED@987.1
+  taxi in: stopped 367.6 m from the stand
+  ! 97s pivot: a 157 deg turn tighter than the wheels steer (9.2 m) — turning on the spot
+  ! 155.8s vx-climb: ground ahead above the aeroplane — climbing at Vx 24.6 m/s until clear
+  ! 461.4s wings-level: the rudder eased off: the aileron on its stop against 9 deg of bank (0 deg of sideslip)
+  ! 464.3s taxi-in: taxiing in to the stand, 632 m
+  ! 579.9s pivot: a turn of 93 deg that the wheels (9.2 m) cannot steer on the route - turning on the spot
+  ! 987.1s taxi-timeout: the route took 523 s — stopping where it is
+  completed at 987.1 s (2754 s wall)
+

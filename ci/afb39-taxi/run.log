@@ -71,3 +71,8 @@ c172_w20_b exit 0
   completed at 987.1 s (2754 s wall)
 
 ##### step 1 exit: 0
+##### step 2/2: bash /tmp/claude-0/s/289104190658/scratchpad/taxi_fly.sh /tmp/claude-0/s/289104190658/scratchpad/taxi_list2.txt; mkdir -p ci/afb39-taxi && python3 /tmp/claude-0/s/289104190658/scratchpad/taxi_sum.py /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-taxi/flights /tmp/claude-0/s/289104190658/scratchpad/taxi_list1.txt /tmp/claude-0/s/289104190658/scratchpad/taxi_list2.txt > ci/afb39-taxi/summary.txt; cat ci/afb39-taxi/summary.txt
+cub_tw_ski exit 0
+cub_w9 exit 0
+cub_w11 exit 0
+cub_HOME_a exit 0
