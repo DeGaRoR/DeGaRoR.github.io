@@ -37,6 +37,15 @@ GATE DESIGN: PASS
 GATE NEWPLANE: PASS
 GATE NEWPLANE-BUILDS: PASS
 GATE WINGFLEX: PASS
+=== CMD 2026-12-10T13:40:51Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=MEDIA,STOL,TECH,TANKMOUNT,MONOWHEEL,DESIGNCHECK ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-b2
+  FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 102.23 km/h, Vs0 78.64, TO 407 m)
+GATE STOL: FAIL
+GATE MONOWHEEL: PASS
+GATE MEDIA: PASS
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+GATE DESIGNCHECK: FAIL
+GATE TECH: PASS
+GATE TANKMOUNT: PASS
 
 # parsed table (ID STATUS | first failing line)
 GLIDE PASS
@@ -57,8 +66,16 @@ DESIGN PASS
 NEWPLANE PASS
 NEWPLANE-BUILDS PASS
 WINGFLEX PASS
+STOL FAIL | FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =,
+MONOWHEEL PASS
+MEDIA PASS
+DESIGNCHECK FAIL | FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+TECH PASS
+TANKMOUNT PASS
 BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-10T12:21:36Z
 BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-10T13:25:44Z
+BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-10T13:40:51Z
 BATTERY: FAIL — never deliver red.
