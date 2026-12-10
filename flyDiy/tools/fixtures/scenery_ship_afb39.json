@@ -18,6 +18,9 @@
  },
  "renamesWhy": "the save starts r1 on the town's junction mk_j26 and removes the old east road (mk_r_walden), whose end carried the named way out mk_c_east. r1 is the town's east road now, so the name sits on r1's junction; its id is an island one (jd) as every other join of an island road to a street, because mk_ ids are cut with the town switched off and r1 is not (GATE PREMISES 14q, 21d). No point moves",
  "fieldPatches": {
+  "HOME": {
+   "micro": null
+  },
   "r39": {
    "pts": [
     [
@@ -174,6 +177,6 @@
    ]
   }
  },
- "fieldPatchesWhy": "r39: master's crossing with r_taxi_e, landed after the save was made (mapreds-jd49x). tw_ski: the stand, which the save does not draw, 4 m toward the strip - the user's moved groomer garage stood 0.89 m from a parked aeroplane. w20: Pacific Airfield's stand and its two ways out, along the taxiway the user drew (r59); the save has none",
+ "fieldPatchesWhy": "HOME: flat, as on master, where the save has micro chaos 0.05 (which also gives a 17 cm crown and a ramp at each end) - the user, 10 Dec via A0: 'Leave the home runway flat. I did it indeed, but I think it's not a great idea for now, as we are still testing a lot'. r39: master's crossing with r_taxi_e, landed after the save was made (mapreds-jd49x). tw_ski: the stand, which the save does not draw, 4 m toward the strip - the user's moved groomer garage stood 0.89 m from a parked aeroplane. w20: Pacific Airfield's stand and its two ways out, along the taxiway the user drew (r59); the save has none",
  "kept": "m_turn_r39 (master's, landed after the save); every stage entry, which a save never carries"
 }

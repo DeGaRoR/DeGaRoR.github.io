@@ -16334,11 +16334,6 @@
      "beyond": 60,
      "taper": 0,
      "bushes": false
-    },
-    "micro": {
-     "chaos": 0.05,
-     "seed": 116,
-     "ruts": 0
     }
    },
    {
