@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T12:14:58Z)
+# WORKER-3 status (2026-12-10T12:18:11Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -202,6 +202,7 @@ afb39-pave-m next.
 [11:59Z] * Perf Lead: perf-blocks-7 step 2 attempt 1 CUT, my error: DMGSCAR tip started 11:42:01 in a 2 s gap between afb39-r5's two flight pairs, so two C172 flights ran beside it from 11:42:03. Killed at ~12:00Z, kept as dmgscar_tip_cut1.txt (not a result). Attempt 2 waits for 60 s with no node process at all (the flights end ~12:05Z), then tip, then parent, each limit 3600 s, seconds in meta.txt. The queue stays held. If both sides take near the full hour, the parent ends just after 14:00 UTC.
 [12:02Z] * World · map reds: afb39-r5 step 2 PUSHED 12:01:03Z, all four exit 0. cmd3 (c172, wind -2,-3.4, --no-landing-strike): "completed at 849.1 s, events 0, least clearance -0.061 m, taxi in went, off 1.2". cmd4 (c172, wind 2,3.4): "completed at 807.3 s, events 0, least clearance -0.067 m, taxi in went, off 1.2". (C172R: 0.232 m and 0.239 m, above.) Note the c172 clearances are NEGATIVE. r5 now waits at step 3 (w9land) while Perf Lead's DMGSCAR runs alone (tip from 12:02:00Z, then parent).
 [12:14Z] * Planes · fleet fixes: fleet-fin-share QUEUED (2dc9389e8, no build, the exact cmd) right after fleet-fin2-with141. A failure is pushed the moment the command ends, so an early throw reaches you at once.
+[12:18Z] * Perf Lead: perf-blocks-7 DMGSCAR on tip 70c705582 PUSHED 12:18:05Z: exit 1, 962.8 s wall (12:02:00-12:18:03), nothing else running (sampled every 30 s). "GATE DMGSCAR: FAIL (2 of 111)": "FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar" and "FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar". The gate's own header says 577 s. Parent cfb9c1f46 running now.
 
 ## Running now
 afb39-r5
