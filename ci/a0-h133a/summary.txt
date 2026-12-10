@@ -29,6 +29,11 @@ FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.
 FAIL no tool flies a validated build raw: _beta_check.js, _garagetaps_check.js, _muddeposit_check.js, _phonetap_check.js, _precise_check.js, _qscut_check.js, _tutorlock_check.js, _unify_check.js, large_hangar_shot.js, large_hangar_store_shot.js
 GATE JOINPARITY: 4 FAIL
 GATE SCENES: PASS
+=== CMD 2026-12-10T00:08:09Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=SIMWORKER,PHONEBENCH,BUILT,COMMITHYGIENE ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh a0-h133a
+GATE PHONEBENCH: PASS
+GATE COMMITHYGIENE: PASS
+GATE SIMWORKER: PASS
+GATE BUILT: PASS
 
 # parsed table (ID STATUS | first failing line)
 LIVERYREACH PASS
@@ -46,6 +51,10 @@ ENGCONFIG FAIL | FAIL  quad level: never wings-level on the downwind
 CHARS PASS
 JOINPARITY FAIL | FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
 SCENES PASS
+PHONEBENCH PASS
+COMMITHYGIENE PASS
+SIMWORKER PASS
+BUILT PASS
 BATTERY: PASS
 === CMD exit=0 2026-12-09T23:21:40Z
 BATTERY: PASS
@@ -53,3 +62,5 @@ BATTERY: PASS
 BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-10T00:04:58Z
 BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-10T00:08:09Z
+BATTERY: PASS
