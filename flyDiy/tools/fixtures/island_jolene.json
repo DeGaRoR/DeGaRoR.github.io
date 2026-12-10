@@ -15923,6 +15923,7 @@
      ]
     ],
     "w": 12,
+    "smooth": 30,
     "cls": "paved",
     "graded": true,
     "falloff": 6,
