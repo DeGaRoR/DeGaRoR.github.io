@@ -1,0 +1,10 @@
+note: 3c7f1b93d (claude/afb39-land-wip) in its own worktree. Step 1 = the 7 cooks/builds from flyDiy/ chained with && (stops at the first failure); nothing committed anywhere on the source branch; every changed or new file except the 5 built files copied under ci/afb39-r1/tree/<repo path>, the list in changed.txt (added / modified / deleted, built files included in the list). Step 2 = the Pacific runs, each with its own log under ci/afb39-r1/pacific/, carrying on past failures. Steps 3-7 = the five gate batches a..e (run_gates --verbose --no-build, one batch at a time, a push after each). If step 1 fails, the later steps print SKIPPED (no run on a half-cooked tree).
+job: afb39-r1
+ref: 3c7f1b93de2c78b882b83e631022bf2daa81dd10
+sha: 3c7f1b93de2c78b882b83e631022bf2daa81dd10
+start: 2026-12-10T00:11:15Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/steps.sh afb39-r1 /tmp/claude-0/s/289104190658/scratchpad/steps_afb39-r1.txt
+cmd: cd flyDiy && node tools/build.js && node tools/premises_cook.js --island jolene && node tools/town_kit.js --table && node tools/city_cook.js --island jolene && node tools/map_bake.js && node tools/fleet_spots.js --cook && node tools/build.js && touch /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r1/.cooks_ok; rc=$?; bash /tmp/claude-0/s/289104190658/scratchpad/afb39_tree.sh; exit $rc
+out: claude/ci-results-afb39-r1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
