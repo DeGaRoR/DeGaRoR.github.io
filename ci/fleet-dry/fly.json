@@ -1,0 +1,35 @@
+{
+ "when": "2026-12-10T13:19:00.188Z",
+ "repo": "/workspace/wt-gis",
+ "list": "102",
+ "soft": true,
+ "short": true,
+ "runs": [],
+ "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+ "bootS": 144,
+ "tile": "#102BeaverF-PGAROriginalLoadFiche",
+ "meta": {
+  "newPlane": {
+   "class": "n23",
+   "mission": "cargo",
+   "engArch": "nose",
+   "engType": "radial",
+   "body": "box",
+   "booms": "lofted",
+   "wing": "high",
+   "planform": "rect",
+   "bracing": "struts",
+   "gear": "tail",
+   "tail": "conv",
+   "fin": "straight",
+   "seats": "side",
+   "top": "cabin",
+   "bays": 2,
+   "canopy": "screen",
+   "material": 3,
+   "colour": 16052970
+  },
+  "name": "Beaver",
+  "reg": "F-PGAR"
+ }
+}

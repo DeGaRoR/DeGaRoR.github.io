@@ -1,0 +1,14 @@
+$ cd flyDiy && CHROME=/opt/pw-browsers/chromium node --max-old-space-size=4096 tools/_scratch_fly102.js .. ../../fleet-dry 102 steer,quick 4500 --soft --short   (2026-12-10T13:19:00Z)
+[13:19:01] PLANES list:102: gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[13:19:01] PLANES list:102: SEEDED localStorage before the load: flydiy.route, flydiy.flStart (a failure must be retried without the seed)
+[13:19:01] PLANES list:102: load http://localhost:43429/flyDiy/index.html?mode=sandbox&intro=0&beta=1&gfx=potato
+[13:21:25] PLANES list:102: boot gone after 144 s
+[13:21:26] PLANES list:102: PAGE_RIG ok
+[13:21:41] the Fleet: #102BeaverF-PGAROriginalLoadFiche > Load
+[13:22:15] on the stand: {"newPlane":{"class":"n23","mission":"cargo","engArch":"nose","engType":"radial","body":"box","booms":"lofted","wing":"high","planform":"rect","bracing":"struts
+[13:22:16] hand ready, lift-off at 24 m/s
+[13:22:17] pressed edRoll: Fly
+[13:22:22] waiting for the flight {"st":"loading","cls":"fl2 mode-ws","t":0,"rec":false,"over":false,"err":null,"tb":null,"n":0,"last":null}
+[13:23:27] waiting for the flight {"st":"loading","cls":"fl2 mode-ws","t":0,"rec":false,"over":false,"err":null,"tb":null,"n":0,"last":null}
+[13:24:29] waiting for the flight {"st":"loading","cls":"fl2 mode-ws","t":0,"rec":false,"over":false,"err":null,"tb":null,"n":0,"last":null}
+[13:28:55] waiting for the flight {"st":"loading","cls":"fl2 mode-ws","t":0,"rec":false,"over":false,"err":null,"tb":null,"n":0,"last":null}
