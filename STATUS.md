@@ -1,11 +1,11 @@
-# WORKER-1 status, 2026-12-10T18:23:55Z
+# WORKER-1 status, 2026-12-10T18:43:58Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - garage-open-order-2 since 17:25:19Z
 - last progress: [run_gates] 11/12 jobs done · running NACLAG 79 s
-- gate lines so far: 16
+- gate lines so far: 18
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
