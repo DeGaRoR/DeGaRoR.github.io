@@ -111,3 +111,194 @@ wall              16.2 s  (jobs 3)
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-10T01:02:30Z
+===== CMD 4/7 2026-12-10T01:02:32Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=3 --only=CLIMATE 2>&1 | tee /workspace/wt/ci/ws170-five/CLIMATE.log; if grep -q '^GATE CLIMATE: FAIL' /workspace/wt/ci/ws170-five/CLIMATE.log; then echo '----- CLIMATE FAILED on the branch: the same gate on master f1a3dfa03 (../wt-m5, --no-build, its committed built files) -----'; ( [ -d ../wt-m5 ] && git -C ../wt-m5 checkout -q --detach f1a3dfa0346e0b2eea411bd4a29e679f2ae3129a ) || git worktree add -q --detach ../wt-m5 f1a3dfa0346e0b2eea411bd4a29e679f2ae3129a; ( cd ../wt-m5/flyDiy && git log -1 --format='master side at %h' && node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=3 --only=CLIMATE ) 2>&1 | tee /workspace/wt/ci/ws170-five/CLIMATE.master-f1a3dfa03.log; fi
+=== CLIMATE ===
+1. the zero path
+  ok   no spec: the two calls return the SAME array of exact zeros
+  ok   mode is zero
+  ok   sample() is zero too, and its own array
+  ok   clearing the spec restores the shared zero
+2. the legacy field against the G72 copy
+  ok   a uniform column: 2000 samples bit-identical to the G72 field (0 differ)
+  ok   a gusty column: 2000 samples bit-identical to the G72 field (0 differ)
+  ok   a sheared column: 2000 samples bit-identical to the G72 field (0 differ)
+  ok   a rough sheared column: 2000 samples bit-identical to the G72 field (0 differ)
+  ok   10 kt from 270 blows +x at 5.144 m/s (-9.5e-16 across)
+  ok   from north (000) blows toward +z (south), the x component an exact 0
+  ok   setWind alone leaves the day untouched
+  ok   setDay({ wind }) round-trips the declared form through day.spec()
+  ok   and the climate resolved it
+  ok   setDay({ wind: null }) clears both
+  ok   the sea follows the wind: 32 trains, A 0.090 L 10.0
+  ok   the trains' golden 63eccad3
+3. determinism
+  ok   a spec with aloftK/veerDeg/terrain is rich
+  ok   4096 rich samples identical across two worlds (hash 5a105d9d)
+  ok   the relief rasters agree (07dcd716)
+4. the relief raster
+  ok   121 x 121 cells of 200 m over the bounds, built in 86 ms
+  ok   the raster built in 86 ms (52 quiet; the bound is the pool's, not the code's)
+  ok   the height channel is terrainH at every sampled centre (151 of 151)
+  ok   the smoothed slope peaks at 0.287 (a real relief, no spike)
+  ok   prominence in [-1, 1], heat in [0, 1] everywhere
+  ok   at sea (-9300,-11900) the coast distance is -400 m
+  ok   inland (2100,-11500) it is +5000 m
+  ok   water does not heat; land does
+  ok   the coast gradient points inland
+5. the ridge
+  ok   the steepest windward face (slope 0.247) lifts 5.96 m/s at 50 m agl in a 12.0 m/s wind
+  ok   the steepest lee face (slope -0.237) sinks -3.61 m/s
+  ok   the lift decays with height: 0.52 at 400 m
+  ok   and never more than the wind times the slope (5.96 <= 11.66; the true slope here 0.78)
+  ok   gust 0: the lee spreads 0.60 m/s over 30 s (the rotor), the windward face 0.00
+  ok   terrain 0: no vertical component
+6. the crest and the valley
+  ok   the crest (prominence 1.00, 42 m above its surroundings) speeds the wind up x1.17
+  ok   the valley floor (prominence -1.00, 40 m below) shelters it to x0.93
+7. the linearised sampler
+  ok   above 20 m agl the linearised HORIZONTAL wind is within 0.1163 m/s (0.87 %) of the full field over 803 pairs of the solver's footprint
+  ok   the VERTICAL within 0.725 m/s (the local band's slope, one per aeroplane, against the point's own)
+       (0.638 m/s at the 30 m radius; within 7 m of the ground the ground's own curvature costs up to 0.762 m/s)
+  ok   200 instants x 25 calls: 200 re-centres, 800 full, 4800 linear (ratio 6.0)
+  ok   a far call at the same instant is a full sample, not a re-centre
+       full sample 2.30 us
+  ok   a full sample is 2.30 us here (2.3 quiet; this bound only catches an order-of-magnitude regression)
+8. the thermals
+  ok   a summer afternoon convects: z_i 1800 m, the lid under a 1928 m base
+  ok   the beam is 525 W/m2 after the albedo and the cloud
+  ok   w* is 2.09 m/s over grass, 2.50 over rock, and exactly 0 over water
+  ok   6 live columns within 8 km, spaced 2700 m (1.5 z_i, Lenschow)
+  ok   the best of them peaks at 3.05 m/s in a 128 m core
+  ok   up the core: 2.5 / 3.8 / 3.7 / 3.0 / 2.0 / 0.6 / -0.0 m/s at 50 / 300 / 600 / 900 / 1200 / 1500 / 1790 m
+  ok   above the lid and under the ground there is nothing at all
+  ok   across it: 3.71 in the core, -0.79 in the sink ring, 0.00 outside (a 30 s mean: the layer is rough there, but the column is done)
+  ok   what the core lifts, the ring brings back: the net flux is 0.66 % of the gross
+  ok   at two in the morning there is no convection at all, and the field is an exact zero
+  ok   and the same hour is the same air again
+  ok   and the whole field walks downwind at 10.4 m/s of the boundary layer's wind
+  ok   all 14 columns stand on ground that heats (1 of them within a raster cell of open water, which is the 200 m raster's own edge)
+9. the breeze
+  ok   1.7 km inland at three in the afternoon the breeze blows ONSHORE at 2.68 m/s
+  ok   and the air it pushes inland has to rise: 0.037 m/s (broad, as a smeared front is - see the note in 09_climate.js)
+  ok   at two in the morning it has reversed and runs seaward (-0.79 m/s)
+  ok   an overcast afternoon kills it: 0.64 against 2.68 m/s in the clear
+  ok   it is 700 m deep: 0.00 m/s at 900 m against 1.79 at 100
+12. the sea
+  ok   the legacy sea is the sea it always was (63eccad3)
+  ok   thirty-two trains, eight of them felt - the swell band the hull rides
+  ok   setSea({A,L,n:2}) still gives the old pair, felt whole
+  ok   the felt band is the same eight trains at every wind from 2 to 25 m/s (111111110000...)
+  ok   with seaTau 0 a wind change steps the surface 0.277 m at once - which is what it has always done
+  ok   with seaTau 900 it steps 0.0e+0 m - the wind moved, the sea has not yet
+  ok   and builds to A 0.261 / L 23.3 over 1800 s of the day's clock
+  ok   within 120 m of the hull it never moves more than 0.0151 m in a second of it (the phase is anchored there); out at the probes 4-8 km away, 0.53 m - the slide, where the LOD has already eaten the ridges
+  ok   and the felt band came through the whole build unchanged
+16. two media, not one
+  ok   haze() hands over a COLUMN and a LAYER, and no bare rho0 to mistake for either
+  ok   the column is Koschmieder on the day's own visibility (35.6 km -> 1.10e-4 /m)
+  ok   the layer is the DAY's own density, read and not recomputed
+  ok   and it is a different medium: the layer is 10.9x denser than the column at rh 91 % (burn 80 % taken out first)
+  ok   at the surface the extinctions ADD: 11.2 km on the deck against 36 in the column
+  ok   so the deck is never rosier than the column - the fog morning cannot report 37 km any more
+  ok   a dry day has no layer at all (rho0 exactly 0)
+  ok   and then the deck IS the column, to the metre
+  ok   and a front still thickens the column
+13. one field, not two
+  ok   the climate reads the weather map the SKY is drawn from, by the day’s own seed
+  ok   38 % of 34 columns stand under cloud, where cloud covers 19 % of the ground that could hold one - twice over, because they are the same field
+  ok   and a covered sky weakens them (w* 2.09 -> 1.67 m/s)
+10. the column
+  ok   a cfg naming no shape runs the G72 closed form: sigma(0) is exactly 1 and the tables are the same numbers
+  ok   and says so: layered false
+  ok   the hot-and-high day is unlayered and reads DA 1133 m at the 420 m bench
+  ok   a mixed day is layered
+  ok   it starts at the declared temperature and QNH
+  ok   T and p are continuous across every layer edge (1.0e-8 K, 2.4e-10 rel)
+  ok   and hydrostatic to 2.6e-7 relative inside every layer
+  ok   the mixed layer lapses at the dry adiabatic (9.80 K/km)
+  ok   the inversion is an inversion: 8.28 C at 1400 m, 10.78 at 1550
+  ok   and the free atmosphere above it is the standard lapse again
+  ok   the derived condensation level IS the day's 125 m per degree rule under a mixed layer (worst 2.3e-11 m over five pairs)
+  ok   rh reaches exactly 1 at the base (2735 m) and is 41 % at the surface
+  ok   above it the air is saturated through the deck and dries out over 500 m
+  ok   a capped dry day has no base a thermal can reach (none)
+  ok   and with no dew point declared there is no water at all
+  ok   world.climate.profile(500) reads T 17.1 C, rho 1.147, rh 52 %
+  ok   the thermals' ceiling is the LOWER of the lid and the base (1600 m: the lid, under a 1855 m base)
+  ok   and the base when the lid is above it
+  ok   moving the humidity leaves world.atmos the SAME OBJECT
+  ok   while the water follows it live
+11. the front
+  ok   before it, nothing: I 0
+  ok   the wind rises ahead of it (7.1 -> 13.5 m/s at I 0.74)
+  ok   it veers through the passage (-0 -> 20 deg)
+  ok   the temperature drops 6.0 C and the pressure 9.0 hPa
+  ok   the sky closes to 0.95 cb and the visibility falls 60 -> 26 km
+  ok   and it clears: the day it leaves behind is the day it found
+  ok   and it arrives smoothly: never more than 0.14 m/s of change in a minute of the clock
+  ok   the wind's direction never moves more than 1.2 deg in a minute (the worst at 72 min) - no snap as it clears
+  ok   the temperature never moves more than 0.89 K in a minute (at 60 min) - a ramp at the passage, not a step
+  ok   and the front is half through its drop at its declared instant (3.00 K of 6)
+  ok   the clouds the renderer draws at the passage are the front's (0.95 cb)
+  ok   and the declared sky once it has cleared
+  ok   the diurnal swing: 9.3 C at 05:00, 20.9 at 15:00, 9.7 at 02:00
+  ok   and diurnalC 0 - the default - is exactly the declared temperature
+15. the two clocks
+  ok   the sim clock moves the gusts
+  ok   and moves neither the front nor the day (rate 0, and the solver never advances it)
+  ok   world.dayTick(600) walks the day and the front with it (I 0.74 -> 0.87)
+  ok   and the wind it has made is the wind the solver reads
+  ok   a day ticked to an instant and a day set to it are the same air, bit for bit
+14. the sources
+  ok   09_climate.js has no Date, no THREE, no DOM
+  ok   build.js MANIFEST.core carries 09_climate.js
+  ok   90_node_exports.js exports CLIMATE
+  ok   20_world.js has no wind() of its own: the climate makes it
+  ok   the G72 field lives in 09_climate.js verbatim
+  ok   the water is atmosWater(), outside makeAtmos: humidity cannot rebuild the density
+  ok   and the day's AIR_KEYS carry the column's shape but not the humidity
+  ok   07_day.js still has no Date, no THREE, no DOM
+  ok   the mist's density law is derived in 07_day.js, beside the visibility it is not
+  ok   and atmo.js carries no copy of it - it reads day.mistRho0
+  ok   the renderer reads the day for the density and owns only the SHAPE
+  ok   the link publishes what the RENDERER measured, so the panel can prefer it over the weather's own
+  ok   app.js has no windBase: every reader is on the climate now
+  ok   the #selCond handler is still the one keeper, and what it applies is a WEATHER panel preset
+  ok   and the panel's live rows tick on its own section (G760: the section built, not the flyout's name)
+  ok   build.js MANIFEST carries weather_ui.js
+  ok   the panel writes through the day, never through setWeather
+  ok   the WEATHER panel can set terrain - a declared term with no control is unreachable
+  ok   the WEATHER panel can set thermals - a declared term with no control is unreachable
+  ok   the WEATHER panel can set breeze - a declared term with no control is unreachable
+  ok   the WEATHER panel can set gust - a declared term with no control is unreachable
+  ok   day_clock.js parses ?wind= and ?storm=
+  ok   and saves the weather with the day
+  ok   and its tick is the world's, so a front reaches the wind
+  ok   the shed mounts the same panel (one panel, two rails)
+  ok   and the F8 panel has a climate fold
+  ok   the machine sheet carries the whole polar (sinkAt), not just two points of it
+  ok   and the pilot publishes it, as its own header has said since P0.4
+  ok   the HUD has a netto variometer, off until the instruments row asks for it
+  ok   the DAY owns the sky’s seed, so the clouds and the thermals are one field
+  ok   and the climate reads that same map to place its columns
+  ok   climate_link.js is the one place the picture asks the climate
+  ok   and the build carries it
+  ok   render_world runs it once a frame, and aims every sock in its OWN wind
+  ok   one sag law, two callers (the boot vector and the field)
+  ok   the impostor cards lean
+  ok   the leaves and the cover lean on one shared uniform
+  ok   and each is spliced ONCE however many hooks reach the material (G508: two uWind declarations stopped the bark compiling)
+  ok   and the sway bends the POSITION only - a cover tuft still shades with the ground's normal (G484)
+  ok   the clouds' drift is the link's integral, not wind x seconds
+  ok   and the graphics tier can switch the sway off without a recompile
+  ok   the sea can be re-applied without being redrawn, and walks after the wind
+  ok   the felt band is the draw’s, never re-decided
+GATE CLIMATE: PASS
+
+──────── summary ────────
+CLIMATE   PASS    19.3 s
+total             19.3 s
+wall              19.3 s  (jobs 3)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T01:02:51Z
