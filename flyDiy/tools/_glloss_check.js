@@ -51,7 +51,7 @@ function msgPage(o) {
   Object.assign(w, { BOOT: { state: o.loading ? 'loading' : 'gone' }, FLIGHT_PROBE: {}, WORLD: o.noWorld ? null : {}, GFX: { get: () => ({ preset: o.preset || 'retro', build: 'gamer' }) }, PROFILE: { is: (k, v) => k === 'room' && v === 'studio' && !!o.phone },
     FLYDIY_HOLDS: () => ({ inGarage: !!o.garage }), FLYDIY_UI_HOLD: on => log.push('draw ' + (on ? 'held' : 'on')), UPDATE_NOW: { saveAll: () => log.push('saved') } });
   const all = () => { const out = [], walk = x => { out.push(x); (x.children || []).forEach(walk); }; walk(body); return out; };
-  return { w, log, ss, pause, beat: () => every && every(), fire: k => (L[k] || []).forEach(f => f({ target: cv })), text: () => (byId.welcome ? byId.welcome.textContent : null), btn: c => all().filter(x => x.tagName === 'button' && x.className.split(' ').includes(c)) };
+  return { w, log, ss, pause, top: () => +(byId.welcome ? byId.welcome.style.zIndex : 0), beat: () => every && every(), fire: k => (L[k] || []).forEach(f => f({ target: cv })), text: () => (byId.welcome ? byId.welcome.textContent : null), btn: c => all().filter(x => x.tagName === 'button' && x.className.split(' ').includes(c)) };
 }
 const tick = () => new Promise(r => setImmediate(r));
 
@@ -102,6 +102,7 @@ const tick = () => new Promise(r => setImmediate(r));
     ok(N.text() === null, '2m the negative control: with the old restore line the message goes away over the broken world'); }
   { // a context never given back: 2b's message and 2d's button are there from the loss alone
     const U = msgPage(); U.fire('webglcontextlost'); U.log.length = 0; U.btn('wplay')[0].onclick(); ok(U.log.join() === 'saved,reload', '2n never given back: the button works from the loss alone');
+    ok(U.top() === 2147483647, '2s the message stands over every layer of the game (Tim\'s band is 2147482500)');
     const V = msgPage({ loading: true }); V.pause.hidden = true; V.fire('webglcontextlost'); const t = V.text(), p0 = V.log.includes('pause'); V.pause.hidden = false; V.beat(); V.beat();
     ok(/stopped drawing/.test(t || '') && !/This flight/.test(t) && !p0 && V.log.filter(x => x === 'pause').length === 1, '2o lost while the world loads: the message, no flight spoken of, and the flight that begins under it is paused once');
     const ss = {}, A = msgPage({ ss }); A.fire('webglcontextlost'); A.fire('webglcontextrestored'); A.fire('webglcontextlost'); const one = A.btn('wplay')[0].textContent;
@@ -109,6 +110,15 @@ const tick = () => new Promise(r => setImmediate(r));
     ok(one === 'Reload the game' && b.length === 1 && b[0].textContent === 'Reload on lighter graphics' && B.text().includes('Lighter graphics (1 laptop)') && /saved,to .*gfx=potato/.test(to) && l.length === 1 && B.log.join() === 'saved,reload' && /happened again/.test(B.text()), '2p lost again soon after the reload: the lighter preset is the button, "reload as it is" the link; twice on ONE page is not that');
     const Z = msgPage({ ss, preset: 'laptop' }); Z.fire('webglcontextlost'); ok(Z.btn('wplay')[0].textContent === 'Reload the game' && !/Lighter/.test(Z.text()), '2q again on the lightest: no lighter one promised');
     const O = msgPage({ ss: { 'flydiy.gl.at': String(Date.now() - 16 * 60e3) } }); O.fire('webglcontextlost'); ok(O.btn('wplay')[0].textContent === 'Reload the game', '2r a loss 16 minutes ago is not "again"'); }
+  // ---- 3. the story's tutorial does not hold the message (seen on the card, 10 Dec: a career's first step, the button dead) ---
+  { const A = src('src/viewer/app.js'), i = A.indexOf('  function storyTutorGuard(ev) {'), j = A.indexOf('\n  }\n', i), fn = A.slice(i, j + 4);
+    const held = (code, ids) => { let stop = false; const t = { closest: q => (q.split(',').some(x => ids.includes(x.trim())) ? t : null) };
+      const g = new Function('stTutLockV', 'renderer', code + '; return storyTutorGuard;')({ allow: '.step', deny: null }, null);
+      g({ type: 'click', target: t, cancelable: true, stopImmediatePropagation() { stop = true; }, stopPropagation() {}, preventDefault() {} }); return stop; };
+    const old = fn.replace(/\n[^\n]*closest\('#welcome'\)[^\n]*/, '');
+    ok(i > 0 && j > i && !held(fn, ['#welcome']), '3a the tutorial\'s guard lets a click on the message through');
+    ok(held(fn, ['#elsewhere']) && !held(fn, ['.step']), '3b it still holds a click outside the step, and lets the step\'s own through');
+    ok(old !== fn && held(old, ['#welcome']), '3c the negative control: without the line the click is held'); }
   console.log('GATE GLLOSS: ' + (bad ? 'FAIL (' + bad + ')' : 'PASS'));
   process.exit(bad ? 1 : 0);
 })().catch(e => { console.error(e && e.stack || e); console.log('GATE GLLOSS: FAIL (threw)'); process.exit(1); });

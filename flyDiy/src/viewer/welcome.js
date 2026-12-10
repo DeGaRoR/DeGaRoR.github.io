@@ -651,6 +651,8 @@
     if (!back) { holdGame(); if (!holdT && W.setInterval) holdT = W.setInterval(holdGame, 500); }
     if (W.document.getElementById('welcome') && !W.FLIGHT_PROBE) return;   // a start screen, nothing built yet
     const { card } = open();
+    // over EVERY layer: Tim's band, the Contracts pill and the HUD's round buttons (2147482xxx) stood on it and took the press
+    try { W.document.getElementById('welcome').style.zIndex = '2147483647'; } catch (e) {}
     const g = (W.GFX && W.GFX.get && W.GFX.get()) || {}, at = ORDER.indexOf(ORDER.indexOf(g.preset) >= 0 ? g.preset : g.build), lighter = at > 0 ? ORDER[at - 1] : null;
     card.appendChild(el('h1', null, 'The graphics card stopped drawing'));
     card.appendChild(el('p', null, 'The browser took the graphics card away from the game, often because its memory ran out. The world cannot be drawn any more: reload the game to go on.'));
