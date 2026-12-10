@@ -1,3 +1,5 @@
 t11 tile w12 s0 0.25 facing 1 | ROLL 74 s   | past the end -5.7 off 2.9 fastest 3.8 lowest nose 4.7 | stops 2.4 m/s > 0.8 m | guard -
 t11 tile w12 s0 0.25 facing -1 | ROLL 120 s   | past the end -6.2 off 8.6 fastest 3.1 lowest nose 3.5 | stops 2.9 m/s > 1.2 m | guard -
 t11 tile w12 s0 -0.25 facing 1 | ROLL 128 s   | past the end -5.7 off 2.9 fastest 3.9 lowest nose 3.8 | stops 2.9 m/s > 1.2 m, 2.4 m/s > 0.8 m | guard -
+t11 tile w12 s0 -0.25 facing -1 | ROLL 168 s   | past the end -5.9 off 8.1 fastest 3.2 lowest nose 4.7 | stops 2.5 m/s > 0.9 m | guard -
+exit 0
