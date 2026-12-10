@@ -6,3 +6,8 @@ GFX PASS
 CTXRESTORE PASS
 BACKGUARD PASS
 UPDATE PASS
+CARDS FAIL
+   master eb1367072: GATE CARDS: FAIL
+   rows, branch | master:
+     branch FAIL FAIL   S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host) - 1:
+     master FAIL FAIL   S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host) - 1:
