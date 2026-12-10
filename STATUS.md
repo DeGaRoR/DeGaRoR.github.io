@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-10 13:02Z
+# WORKER-2 status, 2026-12-10 13:08Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -6,7 +6,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **plaintufts4**, started 11:02Z: BUILT PASS; COMMITHYGIENE PASS; COVER PASS; COVERBOOT PASS; COVERIDLE PASS; FADES PASS; GFX PASS; GREENGRASS PASS; LAWN PASS; SPLAT PASS; STAND PASS; SWAY PASS; WORLDRENDER PASS
 - **fleet-page-1**, started 11:48Z
 - **perf-blocks-4 steps 3-4**, started 11:48Z
-- **pilot-t4rest**, started 12:34Z: early: GH_HOME_p9 and GH_HOME_m have ended, 2026-12-10T12:43:28Z:; CW_m: RUNNING; GH_HOME_m: exit 0; GH_HOME_p9: exit 0; GH_w3_m: RUNNING; GH_w3_p9: RUNNING; TILE: RUNNING
+- **pilot-t4rest**, started 12:34Z: partial, 2026-12-10T13:03:34Z:; CW_m: RUNNING; CW_nn: RUNNING; CW_p9: RUNNING; GH_HOME_m: exit 0; GH_HOME_p9: exit 0; GH_w3_m: exit 0; GH_w3_p9: exit 0; TILE: RUNNING
 - **fleet-jet**, started 12:34Z: step 1: exit 0 (a scratch script, no GATE line); 'done' seen
 
 ## Waiting beside the queue (side worktrees)
@@ -17,6 +17,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **fleet-dry** (Planes · fleet fixes; needed by 14:45Z): in /workspace/wt-gis right after fleet-jet (by 13:45Z at the latest, so before the 14:00Z drop line).
 - **pilot-t4rest** (Pilot): in /workspace/wt-b2 right after perf-blocks-4's last alone run (ROUNDTRIP on the parent, running now); built, no time limit; an early push when GH_HOME_p9 and GH_HOME_m end, then every 20 min.
 - master-node-e2795-sk2of3: RETIRED (A0 REDS), replaced by master-node-99a9-sk2of3 (queued last, 10 batches, 161 gates; see its meta.txt)
+- bench-sweep (Planes · seaplanes): side job in wt-m5, nice 19, waits for plaintufts4 part 4 to end, then runs (hours); push every 40 min to claude/ci-results-bench-sweep
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
