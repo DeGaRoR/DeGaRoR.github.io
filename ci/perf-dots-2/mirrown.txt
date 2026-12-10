@@ -1,0 +1,26 @@
+PASS the switches are off unless the page asks for them (own,dots for no query | ?mirown=1 | ?mirdots=1 | both 0): false,false | true,false | true,true | false,false
+PASS the same mirror: 14426 frames with a body in view and within reach, 0 without this frame's capture at the stock weight and plane
+PASS without the switch, the same flights: 14426 such frames, 0 missed
+PASS no old picture: 0 frames show a capture older than the hold (without the switch 1231: the last one stays bound)
+PASS no waste: 4219 frames with only water out of reach in view, or none: 0 captures (without the switch 3026)
+PASS a camera cut: 108, 0 without a capture at once at the full weight
+PASS captures: 22428 without the switch, 16176 with it, of 24000 frames
+PASS the slide from the sea to the pond: 22 captures nobody can read without the switch, 1 with it (the new groups' answers on their way); then the pond's own at weight 1
+PASS the groups: every lake's triangles once, the pond and the mere (2.55 m over it) in the first, the tarn in the other; one material
+PASS the control: a reach of 2 m misses 2975 frames
+PASS render_world tells the sea and the lakes apart, and hands the lakes over in the order of their quads
+PASS the shader's reach is still 3 m
+PASS 4160 x 1271, the grid 1 in 73 x 73: HOME's dots, 100 s: 60 captures past the first 40 frames (without the switch 2960)
+PASS 4160 x 1271: a lake of 1 % of the picture comes into view: whole after 12 frames, then captured every frame (282 of 282)
+FAIL 4160 x 1271: a lake right across the picture, 4 pixels high: whole after Infinity frames, then captured every frame (0 of 210)
+PASS 4160 x 1271: 100 s at one size, [pixels, times the mirror came or went, % of the frames with it]: [[529,1,"6"],[1057,1,"11"],[2115,0,"100"],[4230,0,"100"],[8460,0,"100"],[15862,0,"100"]]
+PASS 4160 x 1271: every change is a dissolve: the weight's largest step 0.133 a frame
+FAIL 1920 x 1080, the grid 1 in 46 x 46: HOME's dots, 100 s: 61 captures past the first 40 frames (without the switch 2960)
+PASS 1920 x 1080: a lake of 1 % of the picture comes into view: whole after 12 frames, then captured every frame (282 of 282)
+FAIL 1920 x 1080: a lake right across the picture, 4 pixels high: whole after Infinity frames, then captured every frame (0 of 210)
+PASS 1920 x 1080: 100 s at one size, [pixels, times the mirror came or went, % of the frames with it]: [[207,3,"9"],[415,4,"47"],[829,0,"100"],[1659,0,"100"],[3318,0,"100"],[6221,0,"100"]]
+PASS 1920 x 1080: every change is a dissolve: the weight's largest step 0.133 a frame
+PASS over the water the switch does nothing: 560 captures of 560 frames
+PASS along a shore, over the water 20 frames of every 40 for 20 s: the mirror stays (0 changes), then goes once (captures from 4 s after the last crossing: 0)
+PASS no water in view: the grid is drawn 0 times in 260 frames (with a few dots in view 560 in 560)
+GATE MIRROWN: FAIL (3)
