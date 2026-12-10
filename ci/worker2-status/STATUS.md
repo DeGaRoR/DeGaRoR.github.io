@@ -1,10 +1,11 @@
-# WORKER-2 status, 2026-12-10 11:47Z
+# WORKER-2 status, 2026-12-10 11:48Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **perf-blocks-4**, started 10:11Z: COMMITHYGIENE PASS; COVER PASS; COVERBLOCKS FAIL  FAIL 4 a cell in the making is in no block; every plant drawn has its birth  (0 frames mid-cell, 0 without); COVERBOOT PASS; COVERGROW PASS; COVERIDLE PASS; DMGSCAR NO VERDICT  ETIMEDOUT: [spawn error] ETIMEDOUT after 1800000 ms; FADES FAIL  FAIL 4 p
 - **plaintufts4**, started 11:02Z: BUILT PASS; COMMITHYGIENE PASS; COVER PASS; COVERBOOT PASS; COVERIDLE PASS; FADES PASS; GFX PASS; GREENGRASS PASS; LAWN PASS; SPLAT PASS; STAND PASS; SWAY PASS; WORLDRENDER PASS
+- **fleet-page-1**, started 11:48Z
 
 ## Waiting beside the queue (side worktrees)
 - **perf-blocks-4 steps 3-4** (Perf Lead): PAVEMENT 3+3 and ROUNDTRIP 1+1 alone (--jobs=1), when my side jobs and the running queue job are done (no new queue job starts then), by 13:00Z at the latest.
@@ -13,21 +14,20 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | fleet-page-1 | 51e23fa36 |
-| 2 | fleet-stand-2 | ecf7a210a |
-| 3 | fleet-save-2 | 4e19983d5 |
-| 4 | fleet-cards-4 | 6ad7e6c71 |
-| 5 | fleet-glass-roles | d46fbea42 |
-| 6 | reds-bootlift | 6b41abfec |
-| 7 | reds-jp-cap | d56dcfafc |
-| 8 | reds-d56-2 | d56dcfafc |
-| 9 | reds-page-2 | 39d727578 |
-| 10 | reds-21-derived | 1cdb76c15 |
-| 11 | garage-instant-sit-4 | ea27cd0d2 |
-| 12 | float-listed | 18e69c091 |
-| 13 | refusals | 889575606 |
-| 14 | petrel-load-7 | 9c809a485 |
-| 15 | petrel-nominal | 2962a726d |
+| 1 | fleet-stand-2 | ecf7a210a |
+| 2 | fleet-save-2 | 4e19983d5 |
+| 3 | fleet-cards-4 | 6ad7e6c71 |
+| 4 | fleet-glass-roles | d46fbea42 |
+| 5 | reds-bootlift | 6b41abfec |
+| 6 | reds-jp-cap | d56dcfafc |
+| 7 | reds-d56-2 | d56dcfafc |
+| 8 | reds-page-2 | 39d727578 |
+| 9 | reds-21-derived | 1cdb76c15 |
+| 10 | garage-instant-sit-4 | ea27cd0d2 |
+| 11 | float-listed | 18e69c091 |
+| 12 | refusals | 889575606 |
+| 13 | petrel-load-7 | 9c809a485 |
+| 14 | petrel-nominal | 2962a726d |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
