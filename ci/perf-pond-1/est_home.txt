@@ -1,0 +1,124 @@
+lakes within 3 m of 28.65: 35
+frame 1266 eye 208 35 665 agl 3.14
+   ON  level 29.2 box -4244 -4194 -7966 -7896 cells 15 in view 15 past the bare ground 0
+   ON  level 31.4 box -2384 -2344 -4386 -4356 cells 2 in view 2 past the bare ground 0
+   ON  level 26.2 box -2044 -1814 -3566 -3336 cells 139 in view 139 past the bare ground 0
+   ON  level 26.0 box -2054 -1954 -3166 -3066 cells 49 in view 49 past the bare ground 0
+   ON  level 25.8 box -454 -124 -646 -406 cells 389 in view 389 past the bare ground 0
+   ON  level 29.4 box -1544 -1514 -446 -406 cells 2 in view 2 past the bare ground 0
+   ON  level 25.8 box 186 406 -416 -296 cells 153 in view 80 past the bare ground 0
+   ON  level 25.8 box -1574 -1334 -396 -36 cells 251 in view 251 past the bare ground 0
+   ON  level 29.6 box -174 296 -66 284 cells 431 in view 416 past the bare ground 4 nearest 624 m at pixel 3384,413
+   ON  level 31.4 box -1674 -1604 44 164 cells 40 in view 40 past the bare ground 0
+   ON  level 29.1 box -674 -594 234 304 cells 26 in view 26 past the bare ground 0
+   ON  level 30.0 box -984 -924 244 344 cells 30 in view 30 past the bare ground 0
+   ON  level 30.4 box -1164 -1104 274 314 cells 9 in view 9 past the bare ground 0
+   ON  level 27.9 box 326 396 294 394 near, NOT in view
+   ON  level 28.0 box 166 256 344 424 cells 31 in view 23 past the bare ground 0
+   ON  level 28.6 box -614 -274 384 694 cells 480 in view 480 past the bare ground 165 nearest 641 m at pixel 1046,414
+   ON  level 30.1 box -774 -644 404 604 cells 98 in view 98 past the bare ground 20 nearest 909 m at pixel 1367,404
+   ON  level 28.5 box 306 336 434 474 near, NOT in view
+   ON  level 28.6 box 206 276 544 654 near, NOT in view
+   ON  level 30.4 box -414 -194 744 914 cells 212 in view 57 past the bare ground 57 nearest 469 m at pixel 68,421
+frame 1300 eye 195 36 654 agl 3.584
+   ON  level 29.2 box -4244 -4194 -7966 -7896 cells 15 in view 15 past the bare ground 0
+   ON  level 31.4 box -2384 -2344 -4386 -4356 cells 2 in view 2 past the bare ground 0
+   ON  level 26.2 box -2044 -1814 -3566 -3336 cells 139 in view 139 past the bare ground 0
+   ON  level 26.0 box -2054 -1954 -3166 -3066 cells 49 in view 49 past the bare ground 0
+   ON  level 25.8 box -454 -124 -646 -406 cells 389 in view 389 past the bare ground 0
+   ON  level 29.4 box -1544 -1514 -446 -406 cells 2 in view 2 past the bare ground 0
+   ON  level 25.8 box 186 406 -416 -296 cells 153 in view 70 past the bare ground 0
+   ON  level 25.8 box -1574 -1334 -396 -36 cells 251 in view 251 past the bare ground 0
+   ON  level 29.6 box -174 296 -66 284 cells 431 in view 408 past the bare ground 6 nearest 601 m at pixel 3420,416
+   ON  level 31.4 box -1674 -1604 44 164 cells 40 in view 40 past the bare ground 0
+   ON  level 29.1 box -674 -594 234 304 cells 26 in view 26 past the bare ground 0
+   ON  level 30.0 box -984 -924 244 344 cells 30 in view 30 past the bare ground 0
+   ON  level 30.4 box -1164 -1104 274 314 cells 9 in view 9 past the bare ground 0
+   ON  level 27.9 box 326 396 294 394 near, NOT in view
+   ON  level 28.0 box 166 256 344 424 cells 31 in view 16 past the bare ground 2 nearest 285 m at pixel 4062,464
+   ON  level 28.6 box -614 -274 384 694 cells 480 in view 480 past the bare ground 178 nearest 606 m at pixel 1011,417
+   ON  level 30.1 box -774 -644 404 604 cells 98 in view 98 past the bare ground 21 nearest 893 m at pixel 1346,405
+   ON  level 28.5 box 306 336 434 474 near, NOT in view
+   ON  level 28.6 box 206 276 544 654 near, NOT in view
+   ON  level 30.4 box -414 -194 744 914 cells 212 in view 33 past the bare ground 33 nearest 466 m at pixel 39,424
+frame 1350 eye 175 37 637 agl 4.302
+   ON  level 29.2 box -4244 -4194 -7966 -7896 cells 15 in view 15 past the bare ground 0
+   ON  level 31.4 box -2384 -2344 -4386 -4356 cells 2 in view 2 past the bare ground 0
+   ON  level 26.2 box -2044 -1814 -3566 -3336 cells 139 in view 139 past the bare ground 0
+   ON  level 26.0 box -2054 -1954 -3166 -3066 cells 49 in view 49 past the bare ground 0
+   ON  level 25.8 box -454 -124 -646 -406 cells 389 in view 389 past the bare ground 0
+   ON  level 29.4 box -1544 -1514 -446 -406 cells 2 in view 2 past the bare ground 0
+   ON  level 25.8 box 186 406 -416 -296 cells 153 in view 55 past the bare ground 0
+   ON  level 25.8 box -1574 -1334 -396 -36 cells 251 in view 251 past the bare ground 0
+   ON  level 29.6 box -174 296 -66 284 cells 431 in view 394 past the bare ground 13 nearest 572 m at pixel 3486,420
+   ON  level 31.4 box -1674 -1604 44 164 cells 40 in view 40 past the bare ground 0
+   ON  level 29.1 box -674 -594 234 304 cells 26 in view 26 past the bare ground 0
+   ON  level 30.0 box -984 -924 244 344 cells 30 in view 30 past the bare ground 0
+   ON  level 30.4 box -1164 -1104 274 314 cells 9 in view 9 past the bare ground 0
+   ON  level 27.9 box 326 396 294 394 near, NOT in view
+   ON  level 28.0 box 166 256 344 424 cells 31 in view 5 past the bare ground 0
+   ON  level 28.6 box -614 -274 384 694 cells 480 in view 480 past the bare ground 217 nearest 565 m at pixel 907,422
+   ON  level 30.1 box -774 -644 404 604 cells 98 in view 98 past the bare ground 21 nearest 869 m at pixel 1315,407
+   ON  level 28.5 box 306 336 434 474 near, NOT in view
+   ON  level 28.6 box 206 276 544 654 near, NOT in view
+   ON  level 30.4 box -414 -194 744 914 cells 212 in view 6 past the bare ground 6 nearest 538 m at pixel 19,424
+frame 1400 eye 155 38 620 agl 4.979
+   ON  level 29.2 box -4244 -4194 -7966 -7896 cells 15 in view 15 past the bare ground 0
+   ON  level 31.4 box -2384 -2344 -4386 -4356 cells 2 in view 2 past the bare ground 0
+   ON  level 26.2 box -2044 -1814 -3566 -3336 cells 139 in view 139 past the bare ground 0
+   ON  level 26.0 box -2054 -1954 -3166 -3066 cells 49 in view 49 past the bare ground 0
+   ON  level 25.8 box -454 -124 -646 -406 cells 389 in view 389 past the bare ground 0
+   ON  level 29.4 box -1544 -1514 -446 -406 cells 2 in view 2 past the bare ground 0
+   ON  level 25.8 box 186 406 -416 -296 cells 153 in view 40 past the bare ground 0
+   ON  level 25.8 box -1574 -1334 -396 -36 cells 251 in view 251 past the bare ground 0
+   ON  level 29.6 box -174 296 -66 284 cells 431 in view 377 past the bare ground 27 nearest 543 m at pixel 3565,426
+   ON  level 31.4 box -1674 -1604 44 164 cells 40 in view 40 past the bare ground 0
+   ON  level 29.1 box -674 -594 234 304 cells 26 in view 26 past the bare ground 0
+   ON  level 30.0 box -984 -924 244 344 cells 30 in view 30 past the bare ground 0
+   ON  level 30.4 box -1164 -1104 274 314 cells 9 in view 9 past the bare ground 0
+   ON  level 27.9 box 326 396 294 394 near, NOT in view
+   ON  level 28.0 box 166 256 344 424 near, NOT in view
+   ON  level 28.6 box -614 -274 384 694 cells 480 in view 480 past the bare ground 243 nearest 524 m at pixel 779,429
+   ON  level 30.1 box -774 -644 404 604 cells 98 in view 98 past the bare ground 27 nearest 846 m at pixel 1282,409
+   ON  level 28.5 box 306 336 434 474 near, NOT in view
+   ON  level 28.6 box 206 276 544 654 near, NOT in view
+frame 1500 eye 114 39 585 agl 6.536
+   ON  level 29.2 box -4244 -4194 -7966 -7896 cells 15 in view 15 past the bare ground 0
+   ON  level 31.4 box -2384 -2344 -4386 -4356 cells 2 in view 2 past the bare ground 0
+   ON  level 26.2 box -2044 -1814 -3566 -3336 cells 139 in view 139 past the bare ground 0
+   ON  level 26.0 box -2054 -1954 -3166 -3066 cells 49 in view 49 past the bare ground 0
+   ON  level 25.8 box -454 -124 -646 -406 cells 389 in view 389 past the bare ground 0
+   ON  level 29.4 box -1544 -1514 -446 -406 cells 2 in view 2 past the bare ground 0
+   ON  level 25.8 box 186 406 -416 -296 cells 153 in view 4 past the bare ground 0
+   ON  level 25.8 box -1574 -1334 -396 -36 cells 251 in view 251 past the bare ground 0
+   ON  level 29.6 box -174 296 -66 284 cells 431 in view 336 past the bare ground 54 nearest 466 m at pixel 3710,441
+   ON  level 31.4 box -1674 -1604 44 164 cells 40 in view 40 past the bare ground 0
+   ON  level 29.1 box -674 -594 234 304 cells 26 in view 26 past the bare ground 0
+   ON  level 30.0 box -984 -924 244 344 cells 30 in view 30 past the bare ground 0
+   ON  level 30.4 box -1164 -1104 274 314 cells 9 in view 9 past the bare ground 0
+   ON  level 27.9 box 326 396 294 394 near, NOT in view
+   ON  level 28.0 box 166 256 344 424 near, NOT in view
+   ON  level 28.6 box -614 -274 384 694 cells 480 in view 480 past the bare ground 292 nearest 454 m at pixel 613,445
+   ON  level 30.1 box -774 -644 404 604 cells 98 in view 98 past the bare ground 36 nearest 799 m at pixel 1210,415
+   ON  level 28.5 box 306 336 434 474 near, NOT in view
+   ON  level 28.6 box 206 276 544 654 near, NOT in view
+frame 1583 eye 80 41 555 agl 7.993
+   ON  level 29.2 box -4244 -4194 -7966 -7896 cells 15 in view 15 past the bare ground 0
+   ON  level 31.4 box -2384 -2344 -4386 -4356 cells 2 in view 2 past the bare ground 0
+   ON  level 26.2 box -2044 -1814 -3566 -3336 cells 139 in view 139 past the bare ground 0
+   ON  level 26.0 box -2054 -1954 -3166 -3066 cells 49 in view 49 past the bare ground 0
+   ON  level 25.8 box -454 -124 -646 -406 cells 389 in view 389 past the bare ground 0
+   ON  level 29.4 box -1544 -1514 -446 -406 cells 2 in view 2 past the bare ground 0
+   ON  level 25.8 box -1574 -1334 -396 -36 cells 251 in view 251 past the bare ground 0
+   ON  level 29.6 box -174 296 -66 284 cells 431 in view 291 past the bare ground 45 nearest 437 m at pixel 3970,458
+   ON  level 31.4 box -1674 -1604 44 164 cells 40 in view 40 past the bare ground 0
+   ON  level 29.1 box -674 -594 234 304 cells 26 in view 26 past the bare ground 0
+   ON  level 30.0 box -984 -924 244 344 cells 30 in view 30 past the bare ground 0
+   ON  level 30.4 box -1164 -1104 274 314 cells 9 in view 9 past the bare ground 0
+   ON  level 27.9 box 326 396 294 394 near, NOT in view
+   ON  level 28.0 box 166 256 344 424 near, NOT in view
+   ON  level 28.6 box -614 -274 384 694 cells 480 in view 480 past the bare ground 335 nearest 409 m at pixel 729,456
+   ON  level 30.1 box -774 -644 404 604 cells 98 in view 98 past the bare ground 39 nearest 759 m at pixel 1143,420
+   ON  level 28.5 box 306 336 434 474 near, NOT in view
+   ON  level 28.6 box 206 276 544 654 near, NOT in view
+   OFF level 32.0 past the bare ground 1 nearest 780 m at pixel 2594,413
