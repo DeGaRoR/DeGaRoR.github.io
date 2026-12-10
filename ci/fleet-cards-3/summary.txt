@@ -1,1 +1,2 @@
 1-seat-listed: exit 0 (a scratch script, no GATE line)
+step 2 DROPPED 2026-12-10T10:24:04Z: replaced by fleet-cards-4 (Planes · fleet fixes)
