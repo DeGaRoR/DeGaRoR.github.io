@@ -1513,3 +1513,139 @@ wall             475.8 s  (jobs 4)
 
 BATTERY: FAIL — never deliver red.
 ##### step 3 exit: 1
+##### (container restart: step 4 restarted)
+##### step 4/7: [ -f /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r1/.cooks_ok ] || { echo 'SKIPPED: the cooks (step 1) failed - nothing run on a half-cooked tree'; exit 3; }; node --max-old-space-size=4096 flyDiy/tools/run_gates.js --verbose --no-build --only=CONTRACTS,STAGES,SCENERYED,GAMEPREM,WORLD,SITE,STAND,FLEET,STORAGE; cd flyDiy && echo "----- node tools/_storage_check.js --selftest (the job asked for its whole output) -----" && node tools/_storage_check.js --selftest
+=== STAND ===
+GATE STAND
+  ok   1 mergeShell found in render_world.js (SHELL .. shedNode)
+  ok   1 the shell merged
+  ok   1 every visible triangle, the same three positions, in the group's frame  (50 of 50)
+  ok   1 every merged triangle wound to its normals (the mirrored piece re-wound)  (50 / 50)
+  ok   1 one mesh per (material, casts): the trim merged apart, casting nothing  (A+ B+ B-)
+  ok   1 the transparent pane carried across, where it stood
+  ok   1 the instanced mesh carried across, where it stood
+  ok   1 the hidden piece dropped
+  ok   1b the coarse rung (G1398): the walls and the door, not the trim, sharing the near rung's geometry  (A+ B+)
+  ok   1b3 ... the openings (the pane) as ONE opaque vertex-coloured mesh where the pane stood, casting nothing: no hole
+  ok   1b2 ... and only the materials named cast (the outer wall and roof in the game)
+  ok   1 castMin 0: every piece casts, as built
+  ok   1 standShed merges before the LOD takes the group
+  ok   1c standShed: the coarse rung from the merged shell (the box only when it did not merge), its switch by projected size (G1398)
+  ok   2 the near registry found in render_world.js
+  ok   2 the first pass: everything on the far layer, the craft left to shadow_near
+  ok   2 the near layer: the big caster within reach only (not the small, the far, the non-caster, the craft)
+  ok   2 a mesh added later is on the far layer at once (no walk)
+  ok   2 ...and on the near layer at the next pass
+  ok   2 a removed mesh leaves the registry
+  ok   2 a craft piece added later takes the craft's layers, never the registry
+  ok   2 a caster that moves (not frozen) is re-posed at each pass
+  ok   2 a frozen caster is read by its cached sphere (render_premises freezes what never moves)
+  ok   2 no scene walk after the first pass  (0 walks)
+  ok   2 a passenger's pieces are near casters by the whole person's sphere (a crate their size is not)
+  ok   2 ...and leave the near layer when the person walks out of reach
+  ok   3 the exterior build swaps M.glass for a non-transmissive pane, before the band uses it
+  ok   3 the room's own glass is untouched (on a card; G1460: plain panes on the software rung; G1520: and when the potato budget turns the shed glass off)
+  ok   4 update() makes no string key and splits none
+  ok   4 every cell lookup is by cellKey
+  ok   4 a block's InstancedMesh is made empty and handed its buffer
+GATE STAND: PASS
+=== FLEET ===
+selftest the render not held: red (ok)
+  selftest Load away without asking: red (ok)
+  selftest Sell without asking: red (ok)
+  selftest no spinner before the load: red (ok)
+  selftest the candidates first: red (ok)
+  selftest a confirm() back: red (ok)
+  selftest the old popup back: red (ok)
+GATE FLEET: PASS
+=== SITE ===
+262 checks
+GATE SITE: PASS
+[run_gates] 5/9 jobs done · running STAGES 30 s, SCENERYED 30 s, CONTRACTS 9 s, WORLD 8 s
+=== SCENERYED ===
+9 two island roads (4779 + 4400 drawn points): compose 78 ms; 25000 cover / surface / tree samples 139 ms (the walk 10467 ms); the drag's edit 141 ms
+     10 placed past the composed extent (they stand on the world ground, as in the editor): objects:a5
+     10 the user scenery: load 110 ms, traffic changed 58 ms, a point dragged 44 ms (headless: the record and its composition)
+     12 the user's rev 23 (sha256 277abdfa66b254bd): r1 244 points + handles bit for bit through load, compose + road graph (1 span), save; town put back (60 streets, 144 junction ids): r1's ground over 1979 samples differs by 0 m from the town without junctions
+     14 PLACER-FAST: an object released 0.2 ms (editor) vs 18 ms (editor + the composition a rebuild runs); road keys 25 ms for 130 roads
+     15 the user's scenery_user_jolene_afb30.json shipped: 118 roads in the save; the removals the save makes and the user has not confirmed (kept): r48, r49, r50, r51, r52, r53, r54, r55, r57, r58, r59, r60, r61, r62, w9, w10, w11, w12, w13, w14, w15, w20, w21, w22, w23, s44, s45, s46, s48, s47, s50, s51, s49, s52, s53, s54, s55, s56, s57, ws131_ramp, s67, s64, s65, s66, s68, s69, s70, s71, s72, s73, s74, s75, s76, s77, s78, s79, s80, o94, o95, o96, o97, o98, o99, o100, o101, o102, o103, o104, o105, o106, o107, o108, o109, o110, o111, o112, o113, o114, o115, o116, o117, o212, o222, o230, o232, o213, o214, o215, o216, o217, o218, o219, o220, o221, o223, o224, o225, o226, o227, o228, o229, o231, o233, o234, o235, o236, o237, o238, o239, o240, o241, o242, o243, o244, o245, o246, o247, o249, o248, o250, o251, o252, o253, o254, o255, o256, o257, o258, o259, o260, o261, o262, o263, a35, a36, a37, a38, a46, a47, a48, a49, a50, a51, a52, a53, a54, a55, a56, a57, a58, a59, a60, a61, a62, a63, a64, a65, a66, a67, a68, a69, a70, a71, a72, tw_m_platform~w, nv_dance~w, m_turn_r39
+     16 the lone road's patch (the town off): 2905 -> 1990 chunks of 64 m (1.00 M fewer 2 m samples); 575 of 1215 segments lone
+     20 EDITOR-PERF on the user's rev 26: 12732 roadDist + 38196 roadDistNear queries and 6802 polygons exact; compose 181 ms, with the town 3191 ms; load 158, select 14, roadDrag 132, areaDrag 341, siteDrag 247, objectDrag 0, traffic 162, rotate 0, deleteUndo 0, undo 0, redo 0 ms (headless)
+     22 the zones' memo: 36 of 36 zones kept warm over 5 records, 4 edits identical (6.1 s)
+  ! 13 the shipped r1 is the user's save's r1 bit for bit (254 points, save sha256 9578fe4a34567471)
+  ! 13 the shipped record loads, composes and saves r1 unchanged
+  ! 15 the shipped record is the save entry by entry (held back: sg_k_club:0, sg_k_club:1, sg_k_club:2, sg_k_club:3, sg_k_club:4, sg_k_club:5, sg_k_club:6, sg_k_club:7, sg_k_club:8, sg_k_club:9, sg_k_club:10, sg_k_club:11, sg_k_club:12, sg_k_club:13, sg_k_club:14, sg_k_club:15, sg_k_club:16, sg_k_club:17, sg_k_club:18, sg_k_club:19, sg_k_club:20, sg_k_club:21, sg_k_club:22, sg_k_club:frame, sg_k_club:clear, mk_sea, mk_mp_air, mk_mf_air, af_wk_fence, af_wk_pallets, af_wk_cinder, af_wk_tin1, af_wk_tin2, af_wk_bags, af_wk_junk, mk_sa00, mk_sa01, mk_sa02, mk_sa03, mk_sa04, mk_sa05, mk_sa06, mk_sa08, mk_sa12, mk_sa15, mk_sa17, mk_sa20, mk_sa22, mk_sa23, mk_sa29, mk_sa30, mk_sc33, mk_sc34, mk_sc35, mk_sc36, mk_sc37, mk_sc38, mk_sc40, mk_sc41, mk_sc42, mk_sc43, mk_sc44, mk_sc45, mk_sc46, mk_sc47, mk_sc48, mk_sc49, mk_sc50, mk_sc51, mk_sc52, mk_sc55, mk_sc56, mk_sc61, mk_sc63, mk_sc64, mk_sc65, mk_sc69, mk_sc70, mk_r_shore, mk_ax00, mk_ax01, mk_ax02, mk_ax03, mk_ax04, mk_ax05, mk_ax06, mk_ax07, mk_ax08, mk_ax09, mk_ax10, mk_r_walden, mk_r_airport, mk_r_skaters, mk_r_graveyard, mk_r_raven, mk_r_wolf, mk_r_breakwater, mk_z_core, mk_z_res_n, mk_z_res_e, mk_z_res_c, mk_z_res_w, mk_z_res_s, mk_z_res_sub, mk_z_ind, mk_z_park_hayward, mk_z_park_gardens, mk_z_bayside, mk_z_harbour, mk_z_town, mk_z_wood0, mk_z_wood1, mk_z_wood2, mk_z_wq_core, mk_z_wq_res_n, mk_z_wq_res_e, mk_z_wq_res_c, mk_z_wq_res_w, mk_z_wq_res_s, mk_z_wq_res_sub, mk_z_wq_town, mk_hall, mk_church_presb, mk_church_duncan, mk_church_cong, mk_kingdom_hall, mk_school_elem, mk_school_high, mk_store_acc, mk_cafe_als, mk_inn, mk_museum, mk_post, mk_police, mk_clinic, mk_fire, mk_credit_union, mk_employment, mk_senior, mk_longhouse, mk_harbormaster, mk_se_winds, mk_marine, mk_fuel_float, mk_boatshed, mk_power, mk_minimart, mk_gardens_shed, mk_coffee, mk_gas, mk_housing, mk_social, mk_landscaping, mk_wildlife, mk_ballpark, mk_court, mk_mp_west, mk_mf_harb_a, mk_mf_harb_b, mk_mw_cannery, mk_mw_small, mk_mf_small, mk_mp_bayside, mk_mn_bayside, mk_ma_outer_0, mk_ma_outer_1, mk_ma_outer_2, mk_ma_outer_3, mk_ma_outer_4, mk_ma_outer_5, mk_ma_ne_0, mk_ma_ne_1, mk_ma_ne_2, mk_ma_ne_3, mk_ma_ne_4, mk_ma_ne_5, mk_ma_small_0, mk_ma_small_1, mk_ma_bayside_0, mk_ma_bayside_1, mk_o_pole1, mk_o_pole2, mk_o_pole3, mk_o_pole4, mk_o_pole5, mk_o_pole6, mk_o_pole7, mk_o_pole8, mk_o_pole9, mk_o_pole10, mk_o_pole11, mk_o_pole12, mk_o_pole13, mk_o_pole14, mk_o_pole15, mk_o_pole16, mk_o_pole17, mk_o_pole18, mk_o_pole19, mk_o_pole20, mk_o_pole21, mk_o_pole22, mk_o_pole23, mk_o_pole24, mk_o_pole25, mk_o_pole26, mk_o_pole27, mk_o_pole28, mk_o_pole29, mk_o_pole30, mk_o_pole31, mk_o_pole32, mk_o_pole33, mk_o_pole34, mk_o_pole35, mk_o_pole36, mk_o_pole37, mk_o_pole38, mk_o_pole39, mk_o_pole40, mk_o_tractor_farm, mk_o_tractor_scan, mk_c_east, mk_c_north, mk_c_south, mk_y_bw_outer, mk_y_bw_ne, mk_y_bw_small, mk_y_bw_bayside, mk_y_harbour, mk_y_cannery, mk_y_gas, mk_y_bayside, mk_f_ferry_apron, mk_y_ferry, mk_x_lake, mk_x_ballpark, mk_x_quarry, mk_tt_walden, mk_tt_airport, mk_tt_skaters, mk_tt_cut0, mk_tt_cut1, mk_tt_cut2, mk_tt_cut3, mk_tt_bw_outer, mk_tt_bw_ne, mk_tt_bw_small, mk_tt_bw_bayside, mk_tt_wood00, mk_tt_wood02, mk_tt_wood03, mk_tt_wood04, mk_tt_wood05, mk_tt_wood06, x_fan13_0, xw_o_plough, xw_o_boneyard_jet, qy_o_loader_wreck) — roads tw_r_access differs; roads r1 differs; runways w2 differs; runways xw_rough differs; runways HOME differs; runways nv_strip differs
+  ! 20b ...and with Metlakatla put back under 2500 ms (3191 ms, 442 plots; 3.95 s before G3081 on the flight world)
+GATE SCENERYED: FAIL (4)
+(exit code 1)
+=== GAMEPREM ===
+690 checks
+GATE GAMEPREM: PASS
+=== STORAGE ===
+- PREM_STORE.spots is the cooked pack's count per aerodrome (w2 12, xw_rough 0, HOME 12, w3 12, SEA 12, mk_sea 12, mn_strip 0, nv_strip 3, tw_ski 0, w5 7, w6 3, w7 12, w4 12, w8 12, w1 3, cb_sea 12, mt_strip 0, w9 12, w10 0, w11 12, w12 0, w13 12, w14 12, w15 3, w16 1, w17 0, w18 12, w19 0, w20 12, w21 12, w22 0, w23 12)
+100 checks
+GATE STORAGE: FAIL (1 of 100)
+(exit code 1)
+[run_gates] 7/9 jobs done · running STAGES 60 s, CONTRACTS 39 s
+=== CONTRACTS ===
+DESIGNS x JOB CLASSES (jobs of the class each can physically do, of the sample):
+  cub   water 0 · short 1611 · altiport 1301 · group 0 · heavy 0 · bulk 0 · survey 684
+  jodel water 0 · short 614 · altiport 952 · group 0 · heavy 0 · bulk 0 · survey 684
+  c172  water 0 · short 0 · altiport 0 · group 76 · heavy 76 · bulk 48 · survey 210
+  c172stolwater 0 · short 1683 · altiport 1890 · group 899 · heavy 899 · bulk 215 · survey 684
+  c172f water 642 · short 0 · altiport 0 · group 8 · heavy 8 · bulk 15 · survey 273
+  twinf water 273 · short 0 · altiport 0 · group 0 · heavy 0 · bulk 0 · survey 273
+THE ROUTES (G2430: jobs of the sample, the share with 2+ destinations, the share starting at Jolene AFB):
+  field     1008  2+ destinations  76 %   AFB-first  14 %
+  minedock  1008  2+ destinations  61 %   AFB-first   5 %
+  resort    1008  2+ destinations  65 %   AFB-first  16 %
+  survey    1008  2+ destinations  70 %   AFB-first  35 %
+  clients   1008  2+ destinations  69 %   AFB-first  26 %
+  ALL       5040  2+ destinations  68 %   AFB-first  19 %
+  - night: every runway lit or unlit by 25_'s runwayLightStrips (land strips lit, the two water lanes unlit)
+2672 checks
+GATE CONTRACTS: FAIL (1 of 2672)
+(exit code 1)
+[run_gates] 8/9 jobs done · running STAGES 90 s
+[run_gates] 8/9 jobs done · running STAGES 120 s
+[run_gates] 8/9 jobs done · running STAGES 150 s
+=== STAGES ===
+GATE STAGES
+  37 stage values composed and censused (18759 rows) in 156 s
+GATE STAGES: PASS
+=== WORLD ===
+perf: 1e6 terrainH calls in 941 ms (0.94 us/call), checksum 30151143.638
+world: seed 0 | 24686 trees | 12 aerodromes | 42 checks, 0 failed
+GATE WORLD: PASS
+
+──────── summary ────────
+STAND     PASS     0.1 s
+FLEET     PASS     0.3 s
+SITE      PASS    22.0 s
+SCENERYED FAIL    56.8 s
+GAMEPREM  PASS    18.5 s
+STORAGE   FAIL     2.5 s
+CONTRACTS FAIL    43.9 s
+STAGES    PASS   156.4 s
+WORLD     PASS    19.5 s
+total            320.0 s
+wall             156.4 s  (jobs 4)
+
+BATTERY: FAIL — never deliver red.
+----- node tools/_storage_check.js --selftest (the job asked for its whole output) -----
+  caught  the club given 3 inside  (1 new)
+  MISSED  the spots table drifts from the cook
+  caught  a move that ignores a full apron  (6 new)
+  caught  the migration drops the overflow  (17 new)
+  caught  a field that loses its tie-down loses the aeroplane  (3 new)
+  caught  FLEET_STAND draws a long-term aeroplane  (1 new)
+  caught  FLEET_STAND ignores the apron slot  (1 new)
+  caught  an inside Fly from the door  (2 new)
+  caught  Fly from long-term allowed  (1 new)
+  caught  the page flies through a launcher of its own  (1 new)
+  caught  the floor stops following the load  (1 new)
+  caught  the panel in italics  (1 new)
+  caught  no tap-then-column  (1 new)
+  caught  Fly without asking  (1 new)
+GATE STORAGE selftest: FAIL (13 of 14 caught)
+##### step 4 exit: 1

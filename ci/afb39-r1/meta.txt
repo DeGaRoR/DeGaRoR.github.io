@@ -14,3 +14,4 @@ step 2 exit: 0 00:55:00
 cmd: [ -f /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r1/.cooks_ok ] || { echo 'SKIPPED: the cooks (step 1) failed - nothing run on a half-cooked tree'; exit 3; }; node --max-old-space-size=4096 flyDiy/tools/run_gates.js --verbose --no-build --only=BUILT,MEDIA,PREMCOOK,CITYCOOK,MAPBAKE,TOWNKIT,NAMES,PREMISES,GARAGEVIEW
 note: the container restarted during step 3; steps before it are kept as they ran, step 3 on was run again from its start at 01:00Z.
 step 3 exit: 1 01:08:15
+step 4 exit: 1 01:11:19

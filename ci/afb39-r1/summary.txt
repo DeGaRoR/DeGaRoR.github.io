@@ -41,3 +41,18 @@
   GATE CITYCOOK: PASS
   GATE NAMES: PASS
   GATE BUILT: PASS
+## step 4/7: [ -f /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r1/.cooks_ok ] || { echo 'SKIPPED: the cooks (step 1) failed - nothing run on a half-cooked tree'; exit 3; }; node --max-old-space-size=4096 flyDiy/tools/run_gates.js --verbose --no-build --only=CONTRACTS,STAGES,SCENERYED,GAMEPREM,WORLD,SITE,STAND,FLEET,STORAGE; cd flyDiy && echo "----- node tools/_storage_check.js --selftest (the job asked for its whole output) -----" && node tools/_storage_check.js --selftest   [exit 1]
+  NO VERDICT STORAGE; (no GATE line in log)
+  GATE STAND: PASS
+  GATE FLEET: PASS
+  GATE SITE: PASS
+    ! 13 the shipped r1 is the user's save's r1 bit for bit (254 points, save sha256 9578fe4a34567471)
+    ! 13 the shipped record loads, composes and saves r1 unchanged
+    ! 15 the shipped record is the save entry by entry (held back: sg_k_club:0, sg_k_club:1, sg_k_club:2, sg_k_club:3, sg_k_club:4, sg_k_club:5, sg_k_club:6, sg_k_club:7, sg_k_club:8, sg_k_club:9, sg_k_club:10, sg_k_club:11, sg_k_club:12, sg_k_club:13, sg_k_club:14, sg_k_club:15, sg_k_club:16, sg_k_cl
+    ! 20b ...and with Metlakatla put back under 2500 ms (3191 ms, 442 plots; 3.95 s before G3081 on the flight world)
+  GATE SCENERYED: FAIL (4)
+  GATE GAMEPREM: PASS
+  GATE STORAGE: FAIL (1 of 100)
+  GATE CONTRACTS: FAIL (1 of 2672)
+  GATE STAGES: PASS
+  GATE WORLD: PASS
