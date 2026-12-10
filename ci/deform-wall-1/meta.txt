@@ -1,0 +1,10 @@
+job: deform-wall-1
+ref: 7db76eb4a0176c4ba4af80546356b777182e481e
+sha: 7db76eb4a0176c4ba4af80546356b777182e481e
+start: 2026-12-10T14:06:21Z
+nproc: 4
+node: v22.23.5
+cmd: git worktree add --detach ../_wall_base 99a97bb1be8134d12355da5dd168d708c3c15c42; test "$(git -C ../_wall_base rev-parse HEAD)" = 99a97bb1be8134d12355da5dd168d708c3c15c42 || { echo "NO MASTER TREE"; exit 1; }; cd flyDiy && node tools/build.js > /tmp/wall_build.log 2>&1 || { echo "BUILD FAILED"; tail -5 /tmp/wall_build.log; exit 1; }; bash tools/_diag/wall_run.sh
+exit: 0
+end: 2026-12-10T14:12:36Z
+out: claude/ci-results-deform-wall-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
