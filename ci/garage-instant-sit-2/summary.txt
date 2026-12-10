@@ -7,6 +7,7 @@ FLOWNBAKE FAIL  FAIL 8 G1490 the way back (enterGarage) puts the flown model at 
     GATE FLOWNBAKE: FAIL
 HINGE PASS
 INSTANT PASS
+INSTANTREL NO VERDICT  ETIMEDOUT: [spawn error] ETIMEDOUT after 1800000 ms
 JOINPARITY FAIL  FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227  [chain computed]
     FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227  [chain computed]
     FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
@@ -50,3 +51,5 @@ TAILWHEEL FAIL  FAIL I down & out: takes off, flies HOME's circuit and lands (18
     GATE TAILWHEEL: FAIL (1)
 == 5-INSTANT.log
 INSTANT PASS
+== 6-INSTANTREL.log
+INSTANTREL NO VERDICT  ETIMEDOUT: [spawn error] ETIMEDOUT after 1800000 ms
