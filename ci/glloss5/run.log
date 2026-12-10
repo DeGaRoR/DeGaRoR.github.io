@@ -410,3 +410,14 @@ total              0.2 s
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-10T10:51:26Z
+===== 8/11 2026-12-10T10:51:30Z UPDATE on the built commit
+=== UPDATE ===
+67 checks ok
+GATE UPDATE: PASS
+
+──────── summary ────────
+UPDATE    PASS     0.4 s
+total              0.4 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T10:51:30Z
