@@ -479,6 +479,18 @@ const OBSTACLES = (() => {
   // out) and the hull was pushed up the flank, a slope with no friction, until it rolled over. Without `py0` (the
   // tools' census, GATE HITBOX's probes) the answer is the old shortest way.
   const MARGIN = 0.05;
+  // WS-189: HOW DEEP, for the solver's push (out[3], written only into an `out` four long; the way out itself is as it was).
+  // The grid's way out is a whole cell's, the same anywhere in it: a node a millimetre through a wall of 1 m cells was read
+  // 1.55 m deep, shoved back by a constant force and given its speed back on the way out. The depth is the distance to
+  // the drawn face: the distance field moved onto the cells' edges (the 3-4 chamfer counts whole cells: half a cell off each
+  // side) and read between the cells' centres - 0 on a straight face, a metre per metre inside it; a corner is rounded by
+  // a fraction of a cell. A piece's is its face's own distance; up and down are the column's
+  function gridDepth(S, lx, lz) {
+    const u = (lx - S.ox) / S.cell - 0.5, w = (lz - S.oz) / S.cell - 0.5, i0 = Math.floor(u), j0 = Math.floor(w), fu = u - i0, fw = w - j0, h = S.cell * 0.5;
+    const at = (i, j) => { if (i < 0 || j < 0 || i >= S.nx || j >= S.nz) return h; const d = S.d[j * S.nx + i]; return d < 0 ? d + h : d - h; };
+    const s = (at(i0, j0) * (1 - fu) + at(i0 + 1, j0) * fu) * (1 - fw) + (at(i0, j0 + 1) * (1 - fu) + at(i0 + 1, j0 + 1) * fu) * fw;
+    return s < 0 ? -s : 0;
+  }
   function penetration(rec, px, py, pz, out, py0) {
     const S = rec.shape;
     const dx = px - rec.x, dz = pz - rec.z;
@@ -490,6 +502,7 @@ const OBSTACLES = (() => {
       const q = penPieces(S, lx, py - rec.y0, lz, ly0); if (!q) return null;
       const o = out || [0, 0, 0], e = q[3] + MARGIN;
       o[0] = (q[0] * rec.c + q[2] * rec.s) * e; o[1] = q[1] * e; o[2] = (-q[0] * rec.s + q[2] * rec.c) * e;
+      if (o.length > 3) o[3] = q[3];
       return o;
     }
     const i = Math.floor((lx - S.ox) / S.cell), j = Math.floor((lz - S.oz) / S.cell);
@@ -511,10 +524,11 @@ const OBSTACLES = (() => {
     const fromUp = ly0 === undefined || ly0 >= S.hi[k], fromDown = ly0 === undefined || ly0 <= S.lo[k];
     // down only from under something that stands clear of the ground (a deck on posts, a wing): a
     // box on the ground never pushes a node into the ground
-    if (fromDown && S.lo[k] > 0.25 && (!fromUp || down < up) && down < side) { o[0] = 0; o[1] = -down; o[2] = 0; return o; }
-    if (fromUp && up <= side) { o[0] = 0; o[1] = up; o[2] = 0; return o; }
+    if (fromDown && S.lo[k] > 0.25 && (!fromUp || down < up) && down < side) { o[0] = 0; o[1] = -down; o[2] = 0; if (o.length > 3) o[3] = down; return o; }
+    if (fromUp && up <= side) { o[0] = 0; o[1] = up; o[2] = 0; if (o.length > 3) o[3] = up; return o; }
     // local (gx, gz) -> world through the yaw (world = R(yaw) local: wx = lx c + lz s, wz = -lx s + lz c)
     o[0] = (gx * rec.c + gz * rec.s) * side; o[1] = 0; o[2] = (-gx * rec.s + gz * rec.c) * side;
+    if (o.length > 3) o[3] = gridDepth(S, lx, lz);
     return o;
   }
 
